@@ -1,11 +1,12 @@
 package com.facebook.soloader.recovery;
 
+import com.facebook.react.views.textinput.ReactEditTextInputConnectionWrapper;
 import com.facebook.soloader.LogUtil;
 import com.facebook.soloader.SoLoader;
 import java.io.File;
 import javax.annotation.concurrent.ThreadSafe;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @ThreadSafe
 public class BaseApkPathHistory {
     private int mCounter;
@@ -27,9 +28,9 @@ public class BaseApkPathHistory {
         }
         StringBuilder sb = new StringBuilder("Recording new base apk path: ");
         sb.append(str);
-        sb.append("\n");
+        sb.append(ReactEditTextInputConnectionWrapper.NEWLINE_RAW_VALUE);
         report(sb);
-        LogUtil.m1411w(SoLoader.TAG, sb.toString());
+        LogUtil.w(SoLoader.TAG, sb.toString());
         String[] strArr = this.mPaths;
         int i = this.mCounter;
         strArr[i % strArr.length] = str;
@@ -52,7 +53,7 @@ public class BaseApkPathHistory {
                     int i2 = (this.mCounter - i) - 1;
                     if (i2 >= 0) {
                         String str = strArr[i2 % strArr.length];
-                        sb.append("\n");
+                        sb.append(ReactEditTextInputConnectionWrapper.NEWLINE_RAW_VALUE);
                         sb.append(str);
                         sb.append(" (");
                         sb.append(new File(str).exists() ? "exists" : "does not exist");

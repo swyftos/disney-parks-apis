@@ -4,15 +4,16 @@ import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.net.Uri;
 import android.util.Log;
-import androidx.media3.common.MimeTypes;
+import androidx.webkit.internal.AssetHelper;
 import cl.json.ShareFile;
-import com.disney.p026id.android.tracker.OneIDTrackerEvent;
+import com.amazonaws.services.s3.internal.Constants;
 import com.facebook.react.bridge.Arguments;
 import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.bridge.ReadableMap;
 import com.facebook.react.bridge.WritableMap;
+import com.urbanairship.android.framework.proxy.proxies.LiveUpdateRequest;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class InstagramShare extends SingleShareIntent {
     @Override // cl.json.social.ShareIntent
     protected String getDefaultWebLink() {
@@ -26,26 +27,26 @@ public class InstagramShare extends SingleShareIntent {
     @Override // cl.json.social.SingleShareIntent, cl.json.social.ShareIntent
     public void open(ReadableMap readableMap) throws ActivityNotFoundException {
         super.open(readableMap);
-        if (!ShareIntent.hasValidKey("type", readableMap)) {
+        if (!ShareIntent.hasValidKey(LiveUpdateRequest.TYPE, readableMap)) {
             Log.e("RNShare", "No type provided");
             return;
         }
-        String string = readableMap.getString("type");
+        String string = readableMap.getString(LiveUpdateRequest.TYPE);
         if (string.startsWith("text")) {
             openInstagramIntentChooserForText(this.chooserTitle);
             return;
         }
-        if (!ShareIntent.hasValidKey("url", readableMap)) {
+        if (!ShareIntent.hasValidKey(Constants.URL_ENCODING, readableMap)) {
             Log.e("RNShare", "No url provided");
             return;
         }
-        String string2 = readableMap.getString("url");
+        String string2 = readableMap.getString(Constants.URL_ENCODING);
         if (string2.startsWith("instagram://")) {
             openInstagramUrlScheme(string2);
             return;
         }
         String extension = getExtension(string);
-        openInstagramIntentChooserForMedia(string2, this.chooserTitle, Boolean.valueOf(string.startsWith(MimeTypes.BASE_TYPE_IMAGE)), extension);
+        openInstagramIntentChooserForMedia(string2, this.chooserTitle, Boolean.valueOf(string.startsWith("image")), extension);
     }
 
     protected void openInstagramUrlScheme(String str) {
@@ -62,7 +63,7 @@ public class InstagramShare extends SingleShareIntent {
 
     protected void openInstagramIntentChooserForText(String str) {
         getIntent().setPackage("com.instagram.android");
-        getIntent().setType("text/plain");
+        getIntent().setType(AssetHelper.DEFAULT_MIME_TYPE);
         getIntent().setAction("android.intent.action.SEND");
         super.openIntentChooser();
     }
@@ -71,9 +72,9 @@ public class InstagramShare extends SingleShareIntent {
         ShareFile shareFile;
         Boolean boolValueOf = Boolean.valueOf(ShareIntent.hasValidKey("useInternalStorage", this.options) && this.options.getBoolean("useInternalStorage"));
         if (bool.booleanValue()) {
-            shareFile = new ShareFile(str, "image/" + str3, MimeTypes.BASE_TYPE_IMAGE, boolValueOf, this.reactContext);
+            shareFile = new ShareFile(str, "image/" + str3, "image", boolValueOf, this.reactContext);
         } else {
-            shareFile = new ShareFile(str, "video/" + str3, MimeTypes.BASE_TYPE_VIDEO, boolValueOf, this.reactContext);
+            shareFile = new ShareFile(str, "video/" + str3, "video", boolValueOf, this.reactContext);
         }
         Uri uri = shareFile.getURI();
         Intent intent = new Intent("android.intent.action.SEND");
@@ -94,7 +95,7 @@ public class InstagramShare extends SingleShareIntent {
         this.reactContext.getCurrentActivity().grantUriPermission("com.instagram.android", uri, 1);
         this.reactContext.startActivity(intentCreateChooser);
         WritableMap writableMapCreateMap = Arguments.createMap();
-        writableMapCreateMap.putBoolean(OneIDTrackerEvent.EVENT_PARAM_SUCCESS, true);
+        writableMapCreateMap.putBoolean("success", true);
         writableMapCreateMap.putString("message", getIntent().getPackage());
         TargetChosenReceiver.callbackResolve(writableMapCreateMap);
     }

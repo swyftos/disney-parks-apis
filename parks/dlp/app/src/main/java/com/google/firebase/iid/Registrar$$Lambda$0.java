@@ -3,7 +3,7 @@ package com.google.firebase.iid;
 import com.google.firebase.components.ComponentContainer;
 import com.google.firebase.components.ComponentFactory;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final /* synthetic */ class Registrar$$Lambda$0 implements ComponentFactory {
     static final ComponentFactory $instance = new Registrar$$Lambda$0();
 

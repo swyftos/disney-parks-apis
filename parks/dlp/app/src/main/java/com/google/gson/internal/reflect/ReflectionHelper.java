@@ -1,16 +1,14 @@
 package com.google.gson.internal.reflect;
 
-import ch.qos.logback.core.CoreConstants;
 import com.google.gson.JsonIOException;
 import com.google.gson.internal.TroubleshootingGuide;
-import gherkin.GherkinLanguageConstants;
 import java.lang.reflect.AccessibleObject;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ReflectionHelper {
     private static final RecordHelper RECORD_HELPER;
 
@@ -54,7 +52,7 @@ public class ReflectionHelper {
             Method method = (Method) accessibleObject;
             StringBuilder sb = new StringBuilder(method.getName());
             appendExecutableParameters(method, sb);
-            str = "method '" + method.getDeclaringClass().getName() + GherkinLanguageConstants.COMMENT_PREFIX + sb.toString() + "'";
+            str = "method '" + method.getDeclaringClass().getName() + "#" + sb.toString() + "'";
         } else if (accessibleObject instanceof Constructor) {
             str = "constructor '" + constructorToString((Constructor) accessibleObject) + "'";
         } else {
@@ -67,7 +65,7 @@ public class ReflectionHelper {
     }
 
     public static String fieldToString(Field field) {
-        return field.getDeclaringClass().getName() + GherkinLanguageConstants.COMMENT_PREFIX + field.getName();
+        return field.getDeclaringClass().getName() + "#" + field.getName();
     }
 
     public static String constructorToString(Constructor<?> constructor) {
@@ -78,7 +76,7 @@ public class ReflectionHelper {
 
     private static void appendExecutableParameters(AccessibleObject accessibleObject, StringBuilder sb) {
         Class<?>[] parameterTypes;
-        sb.append(CoreConstants.LEFT_PARENTHESIS_CHAR);
+        sb.append('(');
         if (accessibleObject instanceof Method) {
             parameterTypes = ((Method) accessibleObject).getParameterTypes();
         } else {
@@ -90,7 +88,7 @@ public class ReflectionHelper {
             }
             sb.append(parameterTypes[i].getSimpleName());
         }
-        sb.append(CoreConstants.RIGHT_PARENTHESIS_CHAR);
+        sb.append(')');
     }
 
     public static boolean isStatic(Class<?> cls) {

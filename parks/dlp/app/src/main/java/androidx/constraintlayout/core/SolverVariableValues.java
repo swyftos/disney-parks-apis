@@ -1,9 +1,8 @@
 package androidx.constraintlayout.core;
 
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class SolverVariableValues implements ArrayRow.ArrayRowVariables {
     private static float epsilon = 0.001f;
     protected final Cache mCache;
@@ -65,10 +64,10 @@ public class SolverVariableValues implements ArrayRow.ArrayRowVariables {
             }
             i3 = this.next[i3];
             if (i3 == -1) {
-                return BitmapDescriptorFactory.HUE_RED;
+                return 0.0f;
             }
         }
-        return BitmapDescriptorFactory.HUE_RED;
+        return 0.0f;
     }
 
     @Override // androidx.constraintlayout.core.ArrayRow.ArrayRowVariables
@@ -79,7 +78,7 @@ public class SolverVariableValues implements ArrayRow.ArrayRowVariables {
     @Override // androidx.constraintlayout.core.ArrayRow.ArrayRowVariables
     public int indexOf(SolverVariable solverVariable) {
         if (this.mCount != 0 && solverVariable != null) {
-            int i = solverVariable.f30id;
+            int i = solverVariable.id;
             int i2 = this.keys[i % this.HASH_SIZE];
             if (i2 == -1) {
                 return -1;
@@ -103,7 +102,10 @@ public class SolverVariableValues implements ArrayRow.ArrayRowVariables {
     @Override // androidx.constraintlayout.core.ArrayRow.ArrayRowVariables
     public float get(SolverVariable solverVariable) {
         int iIndexOf = indexOf(solverVariable);
-        return iIndexOf != -1 ? this.values[iIndexOf] : BitmapDescriptorFactory.HUE_RED;
+        if (iIndexOf != -1) {
+            return this.values[iIndexOf];
+        }
+        return 0.0f;
     }
 
     @Override // androidx.constraintlayout.core.ArrayRow.ArrayRowVariables
@@ -171,7 +173,7 @@ public class SolverVariableValues implements ArrayRow.ArrayRowVariables {
 
     private void addToHashMap(SolverVariable solverVariable, int i) {
         int[] iArr;
-        int i2 = solverVariable.f30id % this.HASH_SIZE;
+        int i2 = solverVariable.id % this.HASH_SIZE;
         int[] iArr2 = this.keys;
         int i3 = iArr2[i2];
         if (i3 == -1) {
@@ -194,7 +196,7 @@ public class SolverVariableValues implements ArrayRow.ArrayRowVariables {
     private void removeFromHashMap(SolverVariable solverVariable) {
         int[] iArr;
         int i;
-        int i2 = solverVariable.f30id;
+        int i2 = solverVariable.id;
         int i3 = i2 % this.HASH_SIZE;
         int[] iArr2 = this.keys;
         int i4 = iArr2[i3];
@@ -224,7 +226,7 @@ public class SolverVariableValues implements ArrayRow.ArrayRowVariables {
     }
 
     private void addVariable(int i, SolverVariable solverVariable, float f) {
-        this.variables[i] = solverVariable.f30id;
+        this.variables[i] = solverVariable.id;
         this.values[i] = f;
         this.previous[i] = -1;
         this.next[i] = -1;
@@ -292,7 +294,7 @@ public class SolverVariableValues implements ArrayRow.ArrayRowVariables {
         int i3 = -1;
         for (int i4 = 0; i4 < i; i4++) {
             int i5 = this.variables[i2];
-            int i6 = solverVariable.f30id;
+            int i6 = solverVariable.id;
             if (i5 == i6) {
                 this.values[i2] = f;
                 return;
@@ -312,7 +314,7 @@ public class SolverVariableValues implements ArrayRow.ArrayRowVariables {
     public float remove(SolverVariable solverVariable, boolean z) {
         int iIndexOf = indexOf(solverVariable);
         if (iIndexOf == -1) {
-            return BitmapDescriptorFactory.HUE_RED;
+            return 0.0f;
         }
         removeFromHashMap(solverVariable);
         float f = this.values[iIndexOf];

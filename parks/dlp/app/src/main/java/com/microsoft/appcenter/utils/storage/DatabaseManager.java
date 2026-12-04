@@ -11,11 +11,12 @@ import android.database.sqlite.SQLiteQueryBuilder;
 import androidx.annotation.IntRange;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import com.google.android.material.transformation.FabTransformationScrimBehavior;
 import com.microsoft.appcenter.utils.AppCenterLog;
 import java.io.Closeable;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class DatabaseManager implements Closeable {
     public static final String PRIMARY_KEY = "oid";
     public static final String[] SELECT_PRIMARY_KEY = {PRIMARY_KEY};
@@ -108,25 +109,25 @@ public class DatabaseManager implements Closeable {
             try {
                 try {
                     lValueOf = Long.valueOf(getDatabase().insertOrThrow(this.mDefaultTable, null, contentValues));
-                } catch (SQLiteFullException e) {
-                    AppCenterLog.debug("AppCenter", "Storage is full, trying to delete the oldest log that has the lowest priority which is lower or equal priority than the new log");
-                    if (cursor == null) {
-                        String asString = contentValues.getAsString(str);
-                        SQLiteQueryBuilder sQLiteQueryBuilderNewSQLiteQueryBuilder = SQLiteUtils.newSQLiteQueryBuilder();
-                        sQLiteQueryBuilderNewSQLiteQueryBuilder.appendWhere(str + " <= ?");
-                        cursor = getCursor(sQLiteQueryBuilderNewSQLiteQueryBuilder, SELECT_PRIMARY_KEY, new String[]{asString}, str + " , " + PRIMARY_KEY);
-                    }
-                    if (cursor.moveToNext()) {
-                        long j = cursor.getLong(0);
-                        delete(j);
-                        AppCenterLog.debug("AppCenter", "Deleted log id=" + j);
-                    } else {
-                        throw e;
-                    }
+                } catch (RuntimeException e) {
+                    lValueOf = -1L;
+                    AppCenterLog.error("AppCenter", String.format("Failed to insert values (%s) to database %s.", contentValues.toString(), this.mDatabase), e);
                 }
-            } catch (RuntimeException e2) {
-                lValueOf = -1L;
-                AppCenterLog.error("AppCenter", String.format("Failed to insert values (%s) to database %s.", contentValues.toString(), this.mDatabase), e2);
+            } catch (SQLiteFullException e2) {
+                AppCenterLog.debug("AppCenter", "Storage is full, trying to delete the oldest log that has the lowest priority which is lower or equal priority than the new log");
+                if (cursor == null) {
+                    String asString = contentValues.getAsString(str);
+                    SQLiteQueryBuilder sQLiteQueryBuilderNewSQLiteQueryBuilder = SQLiteUtils.newSQLiteQueryBuilder();
+                    sQLiteQueryBuilderNewSQLiteQueryBuilder.appendWhere(str + " <= ?");
+                    cursor = getCursor(sQLiteQueryBuilderNewSQLiteQueryBuilder, SELECT_PRIMARY_KEY, new String[]{asString}, str + " , " + PRIMARY_KEY);
+                }
+                if (cursor.moveToNext()) {
+                    long j = cursor.getLong(0);
+                    delete(j);
+                    AppCenterLog.debug("AppCenter", "Deleted log id=" + j);
+                } else {
+                    throw e2;
+                }
             }
         }
         if (cursor != null) {
@@ -138,7 +139,7 @@ public class DatabaseManager implements Closeable {
         return lValueOf.longValue();
     }
 
-    public void delete(@IntRange(from = 0) long j) {
+    public void delete(@IntRange(from = FabTransformationScrimBehavior.COLLAPSE_DELAY) long j) {
         delete(this.mDefaultTable, PRIMARY_KEY, Long.valueOf(j));
     }
 

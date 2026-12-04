@@ -13,129 +13,114 @@ import org.jetbrains.annotations.NonNls;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes7.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class Timber {
     private static final Tree[] TREE_ARRAY_EMPTY;
     static volatile Tree[] forestAsArray;
     private static final List FOREST = new ArrayList();
     private static final Tree TREE_OF_SOULS = new Tree() { // from class: timber.log.Timber.1
         @Override // timber.log.Timber.Tree
-        /* JADX INFO: renamed from: v */
-        public void mo468v(String str, Object... objArr) {
+        public void v(String str, Object... objArr) {
             for (Tree tree : Timber.forestAsArray) {
-                tree.mo468v(str, objArr);
+                tree.v(str, objArr);
             }
         }
 
         @Override // timber.log.Timber.Tree
-        /* JADX INFO: renamed from: v */
-        public void mo470v(Throwable th, String str, Object... objArr) {
+        public void v(Throwable th, String str, Object... objArr) {
             for (Tree tree : Timber.forestAsArray) {
-                tree.mo470v(th, str, objArr);
+                tree.v(th, str, objArr);
             }
         }
 
         @Override // timber.log.Timber.Tree
-        /* JADX INFO: renamed from: v */
-        public void mo469v(Throwable th) {
+        public void v(Throwable th) {
             for (Tree tree : Timber.forestAsArray) {
-                tree.mo469v(th);
+                tree.v(th);
             }
         }
 
         @Override // timber.log.Timber.Tree
-        /* JADX INFO: renamed from: d */
-        public void mo459d(String str, Object... objArr) {
+        public void d(String str, Object... objArr) {
             for (Tree tree : Timber.forestAsArray) {
-                tree.mo459d(str, objArr);
+                tree.d(str, objArr);
             }
         }
 
         @Override // timber.log.Timber.Tree
-        /* JADX INFO: renamed from: d */
-        public void mo461d(Throwable th, String str, Object... objArr) {
+        public void d(Throwable th, String str, Object... objArr) {
             for (Tree tree : Timber.forestAsArray) {
-                tree.mo461d(th, str, objArr);
+                tree.d(th, str, objArr);
             }
         }
 
         @Override // timber.log.Timber.Tree
-        /* JADX INFO: renamed from: d */
-        public void mo460d(Throwable th) {
+        public void d(Throwable th) {
             for (Tree tree : Timber.forestAsArray) {
-                tree.mo460d(th);
+                tree.d(th);
             }
         }
 
         @Override // timber.log.Timber.Tree
-        /* JADX INFO: renamed from: i */
-        public void mo465i(String str, Object... objArr) {
+        public void i(String str, Object... objArr) {
             for (Tree tree : Timber.forestAsArray) {
-                tree.mo465i(str, objArr);
+                tree.i(str, objArr);
             }
         }
 
         @Override // timber.log.Timber.Tree
-        /* JADX INFO: renamed from: i */
-        public void mo467i(Throwable th, String str, Object... objArr) {
+        public void i(Throwable th, String str, Object... objArr) {
             for (Tree tree : Timber.forestAsArray) {
-                tree.mo467i(th, str, objArr);
+                tree.i(th, str, objArr);
             }
         }
 
         @Override // timber.log.Timber.Tree
-        /* JADX INFO: renamed from: i */
-        public void mo466i(Throwable th) {
+        public void i(Throwable th) {
             for (Tree tree : Timber.forestAsArray) {
-                tree.mo466i(th);
+                tree.i(th);
             }
         }
 
         @Override // timber.log.Timber.Tree
-        /* JADX INFO: renamed from: w */
-        public void mo471w(String str, Object... objArr) {
+        public void w(String str, Object... objArr) {
             for (Tree tree : Timber.forestAsArray) {
-                tree.mo471w(str, objArr);
+                tree.w(str, objArr);
             }
         }
 
         @Override // timber.log.Timber.Tree
-        /* JADX INFO: renamed from: w */
-        public void mo473w(Throwable th, String str, Object... objArr) {
+        public void w(Throwable th, String str, Object... objArr) {
             for (Tree tree : Timber.forestAsArray) {
-                tree.mo473w(th, str, objArr);
+                tree.w(th, str, objArr);
             }
         }
 
         @Override // timber.log.Timber.Tree
-        /* JADX INFO: renamed from: w */
-        public void mo472w(Throwable th) {
+        public void w(Throwable th) {
             for (Tree tree : Timber.forestAsArray) {
-                tree.mo472w(th);
+                tree.w(th);
             }
         }
 
         @Override // timber.log.Timber.Tree
-        /* JADX INFO: renamed from: e */
-        public void mo462e(String str, Object... objArr) {
+        public void e(String str, Object... objArr) {
             for (Tree tree : Timber.forestAsArray) {
-                tree.mo462e(str, objArr);
+                tree.e(str, objArr);
             }
         }
 
         @Override // timber.log.Timber.Tree
-        /* JADX INFO: renamed from: e */
-        public void mo464e(Throwable th, String str, Object... objArr) {
+        public void e(Throwable th, String str, Object... objArr) {
             for (Tree tree : Timber.forestAsArray) {
-                tree.mo464e(th, str, objArr);
+                tree.e(th, str, objArr);
             }
         }
 
         @Override // timber.log.Timber.Tree
-        /* JADX INFO: renamed from: e */
-        public void mo463e(Throwable th) {
+        public void e(Throwable th) {
             for (Tree tree : Timber.forestAsArray) {
-                tree.mo463e(th);
+                tree.e(th);
             }
         }
 
@@ -187,79 +172,64 @@ public final class Timber {
         }
     };
 
-    /* JADX INFO: renamed from: v */
-    public static void m2158v(@NonNls String str, Object... objArr) {
-        TREE_OF_SOULS.mo468v(str, objArr);
+    public static void v(@NonNls String str, Object... objArr) {
+        TREE_OF_SOULS.v(str, objArr);
     }
 
-    /* JADX INFO: renamed from: v */
-    public static void m2160v(Throwable th, @NonNls String str, Object... objArr) {
-        TREE_OF_SOULS.mo470v(th, str, objArr);
+    public static void v(Throwable th, @NonNls String str, Object... objArr) {
+        TREE_OF_SOULS.v(th, str, objArr);
     }
 
-    /* JADX INFO: renamed from: v */
-    public static void m2159v(Throwable th) {
-        TREE_OF_SOULS.mo469v(th);
+    public static void v(Throwable th) {
+        TREE_OF_SOULS.v(th);
     }
 
-    /* JADX INFO: renamed from: d */
-    public static void m2149d(@NonNls String str, Object... objArr) {
-        TREE_OF_SOULS.mo459d(str, objArr);
+    public static void d(@NonNls String str, Object... objArr) {
+        TREE_OF_SOULS.d(str, objArr);
     }
 
-    /* JADX INFO: renamed from: d */
-    public static void m2151d(Throwable th, @NonNls String str, Object... objArr) {
-        TREE_OF_SOULS.mo461d(th, str, objArr);
+    public static void d(Throwable th, @NonNls String str, Object... objArr) {
+        TREE_OF_SOULS.d(th, str, objArr);
     }
 
-    /* JADX INFO: renamed from: d */
-    public static void m2150d(Throwable th) {
-        TREE_OF_SOULS.mo460d(th);
+    public static void d(Throwable th) {
+        TREE_OF_SOULS.d(th);
     }
 
-    /* JADX INFO: renamed from: i */
-    public static void m2155i(@NonNls String str, Object... objArr) {
-        TREE_OF_SOULS.mo465i(str, objArr);
+    public static void i(@NonNls String str, Object... objArr) {
+        TREE_OF_SOULS.i(str, objArr);
     }
 
-    /* JADX INFO: renamed from: i */
-    public static void m2157i(Throwable th, @NonNls String str, Object... objArr) {
-        TREE_OF_SOULS.mo467i(th, str, objArr);
+    public static void i(Throwable th, @NonNls String str, Object... objArr) {
+        TREE_OF_SOULS.i(th, str, objArr);
     }
 
-    /* JADX INFO: renamed from: i */
-    public static void m2156i(Throwable th) {
-        TREE_OF_SOULS.mo466i(th);
+    public static void i(Throwable th) {
+        TREE_OF_SOULS.i(th);
     }
 
-    /* JADX INFO: renamed from: w */
-    public static void m2161w(@NonNls String str, Object... objArr) {
-        TREE_OF_SOULS.mo471w(str, objArr);
+    public static void w(@NonNls String str, Object... objArr) {
+        TREE_OF_SOULS.w(str, objArr);
     }
 
-    /* JADX INFO: renamed from: w */
-    public static void m2163w(Throwable th, @NonNls String str, Object... objArr) {
-        TREE_OF_SOULS.mo473w(th, str, objArr);
+    public static void w(Throwable th, @NonNls String str, Object... objArr) {
+        TREE_OF_SOULS.w(th, str, objArr);
     }
 
-    /* JADX INFO: renamed from: w */
-    public static void m2162w(Throwable th) {
-        TREE_OF_SOULS.mo472w(th);
+    public static void w(Throwable th) {
+        TREE_OF_SOULS.w(th);
     }
 
-    /* JADX INFO: renamed from: e */
-    public static void m2152e(@NonNls String str, Object... objArr) {
-        TREE_OF_SOULS.mo462e(str, objArr);
+    public static void e(@NonNls String str, Object... objArr) {
+        TREE_OF_SOULS.e(str, objArr);
     }
 
-    /* JADX INFO: renamed from: e */
-    public static void m2154e(Throwable th, @NonNls String str, Object... objArr) {
-        TREE_OF_SOULS.mo464e(th, str, objArr);
+    public static void e(Throwable th, @NonNls String str, Object... objArr) {
+        TREE_OF_SOULS.e(th, str, objArr);
     }
 
-    /* JADX INFO: renamed from: e */
-    public static void m2153e(Throwable th) {
-        TREE_OF_SOULS.mo463e(th);
+    public static void e(Throwable th) {
+        TREE_OF_SOULS.e(th);
     }
 
     public static void wtf(@NonNls String str, Object... objArr) {
@@ -397,78 +367,63 @@ public final class Timber {
             return str;
         }
 
-        /* JADX INFO: renamed from: v */
-        public void mo468v(String str, Object... objArr) {
+        public void v(String str, Object... objArr) {
             prepareLog(2, null, str, objArr);
         }
 
-        /* JADX INFO: renamed from: v */
-        public void mo470v(Throwable th, String str, Object... objArr) {
+        public void v(Throwable th, String str, Object... objArr) {
             prepareLog(2, th, str, objArr);
         }
 
-        /* JADX INFO: renamed from: v */
-        public void mo469v(Throwable th) {
+        public void v(Throwable th) {
             prepareLog(2, th, null, new Object[0]);
         }
 
-        /* JADX INFO: renamed from: d */
-        public void mo459d(String str, Object... objArr) {
+        public void d(String str, Object... objArr) {
             prepareLog(3, null, str, objArr);
         }
 
-        /* JADX INFO: renamed from: d */
-        public void mo461d(Throwable th, String str, Object... objArr) {
+        public void d(Throwable th, String str, Object... objArr) {
             prepareLog(3, th, str, objArr);
         }
 
-        /* JADX INFO: renamed from: d */
-        public void mo460d(Throwable th) {
+        public void d(Throwable th) {
             prepareLog(3, th, null, new Object[0]);
         }
 
-        /* JADX INFO: renamed from: i */
-        public void mo465i(String str, Object... objArr) {
+        public void i(String str, Object... objArr) {
             prepareLog(4, null, str, objArr);
         }
 
-        /* JADX INFO: renamed from: i */
-        public void mo467i(Throwable th, String str, Object... objArr) {
+        public void i(Throwable th, String str, Object... objArr) {
             prepareLog(4, th, str, objArr);
         }
 
-        /* JADX INFO: renamed from: i */
-        public void mo466i(Throwable th) {
+        public void i(Throwable th) {
             prepareLog(4, th, null, new Object[0]);
         }
 
-        /* JADX INFO: renamed from: w */
-        public void mo471w(String str, Object... objArr) {
+        public void w(String str, Object... objArr) {
             prepareLog(5, null, str, objArr);
         }
 
-        /* JADX INFO: renamed from: w */
-        public void mo473w(Throwable th, String str, Object... objArr) {
+        public void w(Throwable th, String str, Object... objArr) {
             prepareLog(5, th, str, objArr);
         }
 
-        /* JADX INFO: renamed from: w */
-        public void mo472w(Throwable th) {
+        public void w(Throwable th) {
             prepareLog(5, th, null, new Object[0]);
         }
 
-        /* JADX INFO: renamed from: e */
-        public void mo462e(String str, Object... objArr) {
+        public void e(String str, Object... objArr) {
             prepareLog(6, null, str, objArr);
         }
 
-        /* JADX INFO: renamed from: e */
-        public void mo464e(Throwable th, String str, Object... objArr) {
+        public void e(Throwable th, String str, Object... objArr) {
             prepareLog(6, th, str, objArr);
         }
 
-        /* JADX INFO: renamed from: e */
-        public void mo463e(Throwable th) {
+        public void e(Throwable th) {
             prepareLog(6, th, null, new Object[0]);
         }
 

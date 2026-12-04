@@ -6,7 +6,7 @@ import javax.xml.bind.Unmarshaller;
 import javax.xml.bind.UnmarshallerHandler;
 import javax.xml.transform.sax.SAXResult;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class JAXBResult extends SAXResult {
     private final UnmarshallerHandler unmarshallerHandler;
 

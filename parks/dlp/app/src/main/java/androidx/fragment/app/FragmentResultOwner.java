@@ -2,9 +2,9 @@ package androidx.fragment.app;
 
 import android.os.Bundle;
 import androidx.annotation.NonNull;
-import androidx.lifecycle.LifecycleOwner;
+import androidx.savedstate.LifecycleOwner;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public interface FragmentResultOwner {
     void clearFragmentResult(@NonNull String str);
 

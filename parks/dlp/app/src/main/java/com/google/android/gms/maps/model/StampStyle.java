@@ -9,7 +9,7 @@ import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 import com.google.android.gms.dynamic.IObjectWrapper;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "StampStyleCreator")
 @SafeParcelable.Reserved({1})
 public class StampStyle extends AbstractSafeParcelable {
@@ -18,7 +18,7 @@ public class StampStyle extends AbstractSafeParcelable {
     public static final Parcelable.Creator<StampStyle> CREATOR = new zzw();
 
     @NonNull
-    @SafeParcelable.Field(getter = "getWrappedStampBinder", m1451id = 2, type = "android.os.IBinder")
+    @SafeParcelable.Field(getter = "getWrappedStampBinder", id = 2, type = "android.os.IBinder")
     protected final BitmapDescriptor zza;
 
     static abstract class Builder {

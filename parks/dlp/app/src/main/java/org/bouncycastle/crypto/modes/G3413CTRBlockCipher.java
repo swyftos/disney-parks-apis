@@ -7,20 +7,16 @@ import org.bouncycastle.crypto.StreamBlockCipher;
 import org.bouncycastle.crypto.params.ParametersWithIV;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class G3413CTRBlockCipher extends StreamBlockCipher {
     private byte[] CTR;
-
-    /* JADX INFO: renamed from: IV */
-    private byte[] f4488IV;
+    private byte[] IV;
     private final int blockSize;
     private byte[] buf;
     private int byteCount;
     private final BlockCipher cipher;
     private boolean initialized;
-
-    /* JADX INFO: renamed from: s */
-    private final int f4489s;
+    private final int s;
 
     public G3413CTRBlockCipher(BlockCipher blockCipher) {
         this(blockCipher, blockCipher.getBlockSize() * 8);
@@ -35,7 +31,7 @@ public class G3413CTRBlockCipher extends StreamBlockCipher {
         this.cipher = blockCipher;
         int blockSize = blockCipher.getBlockSize();
         this.blockSize = blockSize;
-        this.f4489s = i / 8;
+        this.s = i / 8;
         this.CTR = new byte[blockSize];
     }
 
@@ -43,7 +39,7 @@ public class G3413CTRBlockCipher extends StreamBlockCipher {
         byte[] bArr = this.CTR;
         byte[] bArr2 = new byte[bArr.length];
         this.cipher.processBlock(bArr, 0, bArr2, 0);
-        return GOST3413CipherUtil.MSB(bArr2, this.f4489s);
+        return GOST3413CipherUtil.MSB(bArr2, this.s);
     }
 
     private void generateCRT() {
@@ -54,9 +50,9 @@ public class G3413CTRBlockCipher extends StreamBlockCipher {
 
     private void initArrays() {
         int i = this.blockSize;
-        this.f4488IV = new byte[i / 2];
+        this.IV = new byte[i / 2];
         this.CTR = new byte[i];
-        this.buf = new byte[this.f4489s];
+        this.buf = new byte[this.s];
     }
 
     @Override // org.bouncycastle.crypto.StreamBlockCipher
@@ -69,7 +65,7 @@ public class G3413CTRBlockCipher extends StreamBlockCipher {
         byte b2 = (byte) (b ^ bArr[i]);
         int i2 = i + 1;
         this.byteCount = i2;
-        if (i2 == this.f4489s) {
+        if (i2 == this.s) {
             this.byteCount = 0;
             generateCRT();
         }
@@ -83,7 +79,7 @@ public class G3413CTRBlockCipher extends StreamBlockCipher {
 
     @Override // org.bouncycastle.crypto.BlockCipher
     public int getBlockSize() {
-        return this.f4489s;
+        return this.s;
     }
 
     @Override // org.bouncycastle.crypto.BlockCipher
@@ -93,12 +89,12 @@ public class G3413CTRBlockCipher extends StreamBlockCipher {
             ParametersWithIV parametersWithIV = (ParametersWithIV) cipherParameters;
             initArrays();
             byte[] bArrClone = Arrays.clone(parametersWithIV.getIV());
-            this.f4488IV = bArrClone;
+            this.IV = bArrClone;
             if (bArrClone.length != this.blockSize / 2) {
                 throw new IllegalArgumentException("Parameter IV length must be == blockSize/2");
             }
             System.arraycopy(bArrClone, 0, this.CTR, 0, bArrClone.length);
-            for (int length = this.f4488IV.length; length < this.blockSize; length++) {
+            for (int length = this.IV.length; length < this.blockSize; length++) {
                 this.CTR[length] = 0;
             }
             if (parametersWithIV.getParameters() != null) {
@@ -118,16 +114,16 @@ public class G3413CTRBlockCipher extends StreamBlockCipher {
 
     @Override // org.bouncycastle.crypto.BlockCipher
     public int processBlock(byte[] bArr, int i, byte[] bArr2, int i2) throws IllegalStateException, DataLengthException {
-        processBytes(bArr, i, this.f4489s, bArr2, i2);
-        return this.f4489s;
+        processBytes(bArr, i, this.s, bArr2, i2);
+        return this.s;
     }
 
     @Override // org.bouncycastle.crypto.BlockCipher
     public void reset() {
         if (this.initialized) {
-            byte[] bArr = this.f4488IV;
+            byte[] bArr = this.IV;
             System.arraycopy(bArr, 0, this.CTR, 0, bArr.length);
-            for (int length = this.f4488IV.length; length < this.blockSize; length++) {
+            for (int length = this.IV.length; length < this.blockSize; length++) {
                 this.CTR[length] = 0;
             }
             this.byteCount = 0;

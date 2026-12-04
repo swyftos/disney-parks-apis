@@ -11,9 +11,8 @@ import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 import java.util.Comparator;
-import kotlinx.coroutines.debug.internal.DebugCoroutineInfoImplKt;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "DetectedActivityCreator")
 @SafeParcelable.Reserved({1000})
 public class DetectedActivity extends AbstractSafeParcelable {
@@ -35,7 +34,7 @@ public class DetectedActivity extends AbstractSafeParcelable {
     public static final Parcelable.Creator<DetectedActivity> CREATOR = new zzl();
 
     @SafeParcelable.Constructor
-    public DetectedActivity(@SafeParcelable.Param(m1452id = 1) int i, @SafeParcelable.Param(m1452id = 2) int i2) {
+    public DetectedActivity(@SafeParcelable.Param(id = 1) int i, @SafeParcelable.Param(id = 2) int i2) {
         this.zzb = i;
         this.zzc = i2;
     }
@@ -87,7 +86,7 @@ public class DetectedActivity extends AbstractSafeParcelable {
         } else if (type == 7) {
             string = "WALKING";
         } else if (type == 8) {
-            string = DebugCoroutineInfoImplKt.RUNNING;
+            string = "RUNNING";
         } else if (type != 16) {
             string = type != 17 ? Integer.toString(type) : "IN_RAIL_VEHICLE";
         } else {

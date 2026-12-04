@@ -4,16 +4,13 @@ import android.content.Context;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import ch.qos.logback.core.CoreConstants;
-import com.google.firebase.messaging.Constants;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
-import com.urbanairship.json.matchers.ExactValueMatcher;
 import kotlin.Metadata;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes2.dex */
-@Metadata(m1835d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\t\n\u0002\b\u000e\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0003\b\u0086\b\u0018\u0000 \u001a2\u00020\u0001:\u0001\u001aB%\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00020\u0003¢\u0006\u0002\u0010\bJ\t\u0010\u000f\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0010\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0011\u001a\u00020\u0006HÆ\u0003J\t\u0010\u0012\u001a\u00020\u0003HÆ\u0003J1\u0010\u0013\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00062\b\b\u0002\u0010\u0007\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\u0014\u001a\u00020\u00152\b\u0010\u0016\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u0017\u001a\u00020\u0018HÖ\u0001J\t\u0010\u0019\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0007\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\nR\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\n¨\u0006\u001b"}, m1836d2 = {"Lcom/contentsquare/android/error/analysis/crash/ApplicationData;", "", Constants.FirelogAnalytics.PARAM_PACKAGE_NAME, "", "versionName", "versionCode", "", "nativeMappingVersion", "(Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;)V", "getNativeMappingVersion", "()Ljava/lang/String;", "getPackageName", "getVersionCode", "()J", "getVersionName", "component1", "component2", "component3", "component4", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "hashCode", "", "toString", "Companion", "error-analysis_release"}, m1837k = 1, m1838mv = {1, 8, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\t\n\u0002\b\u000e\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0003\b\u0086\b\u0018\u0000 \u001a2\u00020\u0001:\u0001\u001aB%\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00020\u0003¢\u0006\u0002\u0010\bJ\t\u0010\u000f\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0010\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0011\u001a\u00020\u0006HÆ\u0003J\t\u0010\u0012\u001a\u00020\u0003HÆ\u0003J1\u0010\u0013\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00062\b\b\u0002\u0010\u0007\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\u0014\u001a\u00020\u00152\b\u0010\u0016\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u0017\u001a\u00020\u0018HÖ\u0001J\t\u0010\u0019\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0007\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\nR\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\n¨\u0006\u001b"}, d2 = {"Lcom/contentsquare/android/error/analysis/crash/ApplicationData;", "", "packageName", "", "versionName", "versionCode", "", "nativeMappingVersion", "(Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;)V", "getNativeMappingVersion", "()Ljava/lang/String;", "getPackageName", "getVersionCode", "()J", "getVersionName", "component1", "component2", "component3", "component4", "copy", "equals", "", "other", "hashCode", "", "toString", "Companion", "error-analysis_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
 public final /* data */ class ApplicationData {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -33,7 +30,7 @@ public final /* data */ class ApplicationData {
     @NotNull
     private final String versionName;
 
-    @Metadata(m1835d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\bR\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\t"}, m1836d2 = {"Lcom/contentsquare/android/error/analysis/crash/ApplicationData$Companion;", "", "()V", "MAPPING_ID_RESOURCE_IDENTIFIER", "", "fromContext", "Lcom/contentsquare/android/error/analysis/crash/ApplicationData;", "context", "Landroid/content/Context;", "error-analysis_release"}, m1837k = 1, m1838mv = {1, 8, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\bR\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\t"}, d2 = {"Lcom/contentsquare/android/error/analysis/crash/ApplicationData$Companion;", "", "()V", "MAPPING_ID_RESOURCE_IDENTIFIER", "", "fromContext", "Lcom/contentsquare/android/error/analysis/crash/ApplicationData;", CoreConstants.CONTEXT_SCOPE_VALUE, "Landroid/content/Context;", "error-analysis_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
     public static final class Companion {
         private Companion() {
         }
@@ -41,7 +38,7 @@ public final /* data */ class ApplicationData {
         @NotNull
         public final ApplicationData fromContext(Context context) throws PackageManager.NameNotFoundException {
             String str;
-            Intrinsics.checkNotNullParameter(context, "context");
+            Intrinsics.checkNotNullParameter(context, CoreConstants.CONTEXT_SCOPE_VALUE);
             String packageName = context.getPackageName();
             PackageInfo packageInfo = context.getPackageManager().getPackageInfo(packageName, 0);
             Intrinsics.checkNotNullExpressionValue(packageInfo, "context.packageManager.g…ckageInfo(packageName, 0)");
@@ -63,14 +60,14 @@ public final /* data */ class ApplicationData {
         }
     }
 
-    public ApplicationData(String packageName, String versionName, long j, String nativeMappingVersion) {
-        Intrinsics.checkNotNullParameter(packageName, "packageName");
-        Intrinsics.checkNotNullParameter(versionName, "versionName");
-        Intrinsics.checkNotNullParameter(nativeMappingVersion, "nativeMappingVersion");
-        this.packageName = packageName;
-        this.versionName = versionName;
+    public ApplicationData(String str, String str2, long j, String str3) {
+        Intrinsics.checkNotNullParameter(str, "packageName");
+        Intrinsics.checkNotNullParameter(str2, "versionName");
+        Intrinsics.checkNotNullParameter(str3, "nativeMappingVersion");
+        this.packageName = str;
+        this.versionName = str2;
         this.versionCode = j;
-        this.nativeMappingVersion = nativeMappingVersion;
+        this.nativeMappingVersion = str3;
     }
 
     public static /* synthetic */ ApplicationData copy$default(ApplicationData applicationData, String str, String str2, long j, String str3, int i, Object obj) {

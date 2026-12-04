@@ -9,6 +9,7 @@ import java.util.Date;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.StringJoiner;
+import org.apache.commons.lang3.StringUtils;
 import org.checkerframework.dataflow.qual.Pure;
 
 /* JADX WARN: Enum visitor error
@@ -23,14 +24,14 @@ jadx.core.utils.exceptions.JadxRuntimeException: Can't remove SSA var: r0v0 org.
 	at jadx.core.utils.InsnRemover.removeSsaVar(InsnRemover.java:164)
 	at jadx.core.utils.InsnRemover.unbindResult(InsnRemover.java:129)
 	at jadx.core.utils.InsnRemover.lambda$unbindInsns$1(InsnRemover.java:101)
-	at java.base/java.util.ArrayList.forEach(Unknown Source)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
 	at jadx.core.utils.InsnRemover.unbindInsns(InsnRemover.java:100)
 	at jadx.core.utils.InsnRemover.removeAllAndUnbind(InsnRemover.java:257)
 	at jadx.core.dex.visitors.EnumVisitor.convertToEnum(EnumVisitor.java:187)
 	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:102)
  */
 /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class ConversionCategory {
     GENERAL("bBhHsS", null),
     CHAR("cC", Character.class, Byte.class, Short.class, Integer.class),
@@ -203,7 +204,7 @@ public final class ConversionCategory {
         for (Class<?> cls : this.types) {
             stringJoiner.add(cls.getSimpleName());
         }
-        sb.append(" ");
+        sb.append(StringUtils.SPACE);
         sb.append(stringJoiner);
         return sb.toString();
     }

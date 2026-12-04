@@ -1,8 +1,5 @@
 package kotlin.reflect.jvm.internal.impl.load.java;
 
-import ch.qos.logback.core.CoreConstants;
-import ch.qos.logback.core.joran.action.ActionConst;
-import com.urbanairship.channel.AttributeMutation;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -28,7 +25,7 @@ import kotlin.reflect.jvm.internal.impl.resolve.jvm.JvmPrimitiveType;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nSpecialGenericSignatures.kt\nKotlin\n*S Kotlin\n*F\n+ 1 SpecialGenericSignatures.kt\norg/jetbrains/kotlin/load/java/SpecialGenericSignatures\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n+ 3 SignatureBuildingComponents.kt\norg/jetbrains/kotlin/load/kotlin/SignatureBuildingComponentsKt\n+ 4 Maps.kt\nkotlin/collections/MapsKt__MapsKt\n+ 5 _Maps.kt\nkotlin/collections/MapsKt___MapsKt\n*L\n1#1,155:1\n1557#2:156\n1628#2,3:157\n1557#2:160\n1628#2,3:161\n1557#2:164\n1628#2,3:165\n1246#2,4:171\n1557#2:175\n1628#2,3:176\n1557#2:179\n1628#2,3:180\n1246#2,4:186\n1628#2,3:193\n1557#2:196\n1628#2,3:197\n1216#2,2:200\n1246#2,4:202\n13#3:168\n13#3:183\n477#4:169\n423#4:170\n477#4:184\n423#4:185\n153#5,3:190\n*S KotlinDebug\n*F\n+ 1 SpecialGenericSignatures.kt\norg/jetbrains/kotlin/load/java/SpecialGenericSignatures\n*L\n57#1:156\n57#1:157,3\n59#1:160\n59#1:161,3\n60#1:164\n60#1:165,3\n98#1:171,4\n104#1:175\n104#1:176,3\n105#1:179\n105#1:180,3\n129#1:186,4\n137#1:193,3\n141#1:196\n141#1:197,3\n142#1:200,2\n142#1:202,4\n63#1:168\n114#1:183\n98#1:169\n98#1:170\n129#1:184\n129#1:185\n133#1:190,3\n*E\n"})
 public class SpecialGenericSignatures {
 
@@ -54,7 +51,7 @@ public class SpecialGenericSignatures {
         private static final /* synthetic */ EnumEntries $ENTRIES;
         private static final /* synthetic */ TypeSafeBarrierDescription[] $VALUES;
         private final Object defaultValue;
-        public static final TypeSafeBarrierDescription NULL = new TypeSafeBarrierDescription(ActionConst.NULL, 0, null);
+        public static final TypeSafeBarrierDescription NULL = new TypeSafeBarrierDescription("NULL", 0, null);
         public static final TypeSafeBarrierDescription INDEX = new TypeSafeBarrierDescription("INDEX", 1, -1);
         public static final TypeSafeBarrierDescription FALSE = new TypeSafeBarrierDescription("FALSE", 2, Boolean.FALSE);
         public static final TypeSafeBarrierDescription MAP_GET_OR_DEFAULT = new MAP_GET_OR_DEFAULT("MAP_GET_OR_DEFAULT", 3);
@@ -119,12 +116,12 @@ public class SpecialGenericSignatures {
         }
 
         @NotNull
-        public final SpecialSignatureInfo getSpecialSignatureInfo(@NotNull String builtinSignature) {
-            Intrinsics.checkNotNullParameter(builtinSignature, "builtinSignature");
-            if (getERASED_COLLECTION_PARAMETER_SIGNATURES().contains(builtinSignature)) {
+        public final SpecialSignatureInfo getSpecialSignatureInfo(@NotNull String str) {
+            Intrinsics.checkNotNullParameter(str, "builtinSignature");
+            if (getERASED_COLLECTION_PARAMETER_SIGNATURES().contains(str)) {
                 return SpecialSignatureInfo.ONE_COLLECTION_PARAMETER;
             }
-            if (((TypeSafeBarrierDescription) MapsKt.getValue(getSIGNATURE_TO_DEFAULT_VALUES_MAP(), builtinSignature)) == TypeSafeBarrierDescription.NULL) {
+            if (((TypeSafeBarrierDescription) MapsKt.getValue(getSIGNATURE_TO_DEFAULT_VALUES_MAP(), str)) == TypeSafeBarrierDescription.NULL) {
                 return SpecialSignatureInfo.OBJECT_PARAMETER_GENERIC;
             }
             return SpecialSignatureInfo.OBJECT_PARAMETER_NON_GENERIC;
@@ -154,12 +151,12 @@ public class SpecialGenericSignatures {
             }
 
             @NotNull
-            public final NameAndSignature copy(@NotNull String classInternalName, @NotNull Name name, @NotNull String parameters, @NotNull String returnType) {
-                Intrinsics.checkNotNullParameter(classInternalName, "classInternalName");
+            public final NameAndSignature copy(@NotNull String str, @NotNull Name name, @NotNull String str2, @NotNull String str3) {
+                Intrinsics.checkNotNullParameter(str, "classInternalName");
                 Intrinsics.checkNotNullParameter(name, "name");
-                Intrinsics.checkNotNullParameter(parameters, "parameters");
-                Intrinsics.checkNotNullParameter(returnType, "returnType");
-                return new NameAndSignature(classInternalName, name, parameters, returnType);
+                Intrinsics.checkNotNullParameter(str2, "parameters");
+                Intrinsics.checkNotNullParameter(str3, "returnType");
+                return new NameAndSignature(str, name, str2, str3);
             }
 
             public boolean equals(@Nullable Object obj) {
@@ -179,19 +176,19 @@ public class SpecialGenericSignatures {
 
             @NotNull
             public String toString() {
-                return "NameAndSignature(classInternalName=" + this.classInternalName + ", name=" + this.name + ", parameters=" + this.parameters + ", returnType=" + this.returnType + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+                return "NameAndSignature(classInternalName=" + this.classInternalName + ", name=" + this.name + ", parameters=" + this.parameters + ", returnType=" + this.returnType + ')';
             }
 
-            public NameAndSignature(@NotNull String classInternalName, @NotNull Name name, @NotNull String parameters, @NotNull String returnType) {
-                Intrinsics.checkNotNullParameter(classInternalName, "classInternalName");
+            public NameAndSignature(@NotNull String str, @NotNull Name name, @NotNull String str2, @NotNull String str3) {
+                Intrinsics.checkNotNullParameter(str, "classInternalName");
                 Intrinsics.checkNotNullParameter(name, "name");
-                Intrinsics.checkNotNullParameter(parameters, "parameters");
-                Intrinsics.checkNotNullParameter(returnType, "returnType");
-                this.classInternalName = classInternalName;
+                Intrinsics.checkNotNullParameter(str2, "parameters");
+                Intrinsics.checkNotNullParameter(str3, "returnType");
+                this.classInternalName = str;
                 this.name = name;
-                this.parameters = parameters;
-                this.returnType = returnType;
-                this.signature = SignatureBuildingComponents.INSTANCE.signature(classInternalName, name + CoreConstants.LEFT_PARENTHESIS_CHAR + parameters + CoreConstants.RIGHT_PARENTHESIS_CHAR + returnType);
+                this.parameters = str2;
+                this.returnType = str3;
+                this.signature = SignatureBuildingComponents.INSTANCE.signature(str, name + '(' + str2 + ')' + str3);
             }
 
             @NotNull
@@ -265,7 +262,7 @@ public class SpecialGenericSignatures {
     }
 
     static {
-        Set<String> of = SetsKt.setOf((Object[]) new String[]{"containsAll", "removeAll", "retainAll"});
+        Set<String> of = SetsKt.setOf(new String[]{"containsAll", "removeAll", "retainAll"});
         ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(of, 10));
         for (String str : of) {
             Companion companion = Companion;
@@ -295,46 +292,46 @@ public class SpecialGenericSignatures {
         Intrinsics.checkNotNullExpressionValue(desc2, "getDesc(...)");
         Companion.NameAndSignature nameAndSignatureMethod = companion2.method(strJavaUtil, "contains", "Ljava/lang/Object;", desc2);
         TypeSafeBarrierDescription typeSafeBarrierDescription = TypeSafeBarrierDescription.FALSE;
-        Pair pairM1842to = TuplesKt.m1842to(nameAndSignatureMethod, typeSafeBarrierDescription);
+        Pair pair = TuplesKt.to(nameAndSignatureMethod, typeSafeBarrierDescription);
         String strJavaUtil2 = signatureBuildingComponents.javaUtil("Collection");
         String desc3 = jvmPrimitiveType.getDesc();
         Intrinsics.checkNotNullExpressionValue(desc3, "getDesc(...)");
-        Pair pairM1842to2 = TuplesKt.m1842to(companion2.method(strJavaUtil2, AttributeMutation.ATTRIBUTE_ACTION_REMOVE, "Ljava/lang/Object;", desc3), typeSafeBarrierDescription);
+        Pair pair2 = TuplesKt.to(companion2.method(strJavaUtil2, "remove", "Ljava/lang/Object;", desc3), typeSafeBarrierDescription);
         String strJavaUtil3 = signatureBuildingComponents.javaUtil("Map");
         String desc4 = jvmPrimitiveType.getDesc();
         Intrinsics.checkNotNullExpressionValue(desc4, "getDesc(...)");
-        Pair pairM1842to3 = TuplesKt.m1842to(companion2.method(strJavaUtil3, "containsKey", "Ljava/lang/Object;", desc4), typeSafeBarrierDescription);
+        Pair pair3 = TuplesKt.to(companion2.method(strJavaUtil3, "containsKey", "Ljava/lang/Object;", desc4), typeSafeBarrierDescription);
         String strJavaUtil4 = signatureBuildingComponents.javaUtil("Map");
         String desc5 = jvmPrimitiveType.getDesc();
         Intrinsics.checkNotNullExpressionValue(desc5, "getDesc(...)");
-        Pair pairM1842to4 = TuplesKt.m1842to(companion2.method(strJavaUtil4, "containsValue", "Ljava/lang/Object;", desc5), typeSafeBarrierDescription);
+        Pair pair4 = TuplesKt.to(companion2.method(strJavaUtil4, "containsValue", "Ljava/lang/Object;", desc5), typeSafeBarrierDescription);
         String strJavaUtil5 = signatureBuildingComponents.javaUtil("Map");
         String desc6 = jvmPrimitiveType.getDesc();
         Intrinsics.checkNotNullExpressionValue(desc6, "getDesc(...)");
-        Pair pairM1842to5 = TuplesKt.m1842to(companion2.method(strJavaUtil5, AttributeMutation.ATTRIBUTE_ACTION_REMOVE, "Ljava/lang/Object;Ljava/lang/Object;", desc6), typeSafeBarrierDescription);
-        Pair pairM1842to6 = TuplesKt.m1842to(companion2.method(signatureBuildingComponents.javaUtil("Map"), "getOrDefault", "Ljava/lang/Object;Ljava/lang/Object;", "Ljava/lang/Object;"), TypeSafeBarrierDescription.MAP_GET_OR_DEFAULT);
+        Pair pair5 = TuplesKt.to(companion2.method(strJavaUtil5, "remove", "Ljava/lang/Object;Ljava/lang/Object;", desc6), typeSafeBarrierDescription);
+        Pair pair6 = TuplesKt.to(companion2.method(signatureBuildingComponents.javaUtil("Map"), "getOrDefault", "Ljava/lang/Object;Ljava/lang/Object;", "Ljava/lang/Object;"), TypeSafeBarrierDescription.MAP_GET_OR_DEFAULT);
         Companion.NameAndSignature nameAndSignatureMethod2 = companion2.method(signatureBuildingComponents.javaUtil("Map"), "get", "Ljava/lang/Object;", "Ljava/lang/Object;");
         TypeSafeBarrierDescription typeSafeBarrierDescription2 = TypeSafeBarrierDescription.NULL;
-        Pair pairM1842to7 = TuplesKt.m1842to(nameAndSignatureMethod2, typeSafeBarrierDescription2);
-        Pair pairM1842to8 = TuplesKt.m1842to(companion2.method(signatureBuildingComponents.javaUtil("Map"), AttributeMutation.ATTRIBUTE_ACTION_REMOVE, "Ljava/lang/Object;", "Ljava/lang/Object;"), typeSafeBarrierDescription2);
+        Pair pair7 = TuplesKt.to(nameAndSignatureMethod2, typeSafeBarrierDescription2);
+        Pair pair8 = TuplesKt.to(companion2.method(signatureBuildingComponents.javaUtil("Map"), "remove", "Ljava/lang/Object;", "Ljava/lang/Object;"), typeSafeBarrierDescription2);
         String strJavaUtil6 = signatureBuildingComponents.javaUtil("List");
         JvmPrimitiveType jvmPrimitiveType2 = JvmPrimitiveType.INT;
         String desc7 = jvmPrimitiveType2.getDesc();
         Intrinsics.checkNotNullExpressionValue(desc7, "getDesc(...)");
         Companion.NameAndSignature nameAndSignatureMethod3 = companion2.method(strJavaUtil6, "indexOf", "Ljava/lang/Object;", desc7);
         TypeSafeBarrierDescription typeSafeBarrierDescription3 = TypeSafeBarrierDescription.INDEX;
-        Pair pairM1842to9 = TuplesKt.m1842to(nameAndSignatureMethod3, typeSafeBarrierDescription3);
+        Pair pair9 = TuplesKt.to(nameAndSignatureMethod3, typeSafeBarrierDescription3);
         String strJavaUtil7 = signatureBuildingComponents.javaUtil("List");
         String desc8 = jvmPrimitiveType2.getDesc();
         Intrinsics.checkNotNullExpressionValue(desc8, "getDesc(...)");
-        Map mapMapOf = MapsKt.mapOf(pairM1842to, pairM1842to2, pairM1842to3, pairM1842to4, pairM1842to5, pairM1842to6, pairM1842to7, pairM1842to8, pairM1842to9, TuplesKt.m1842to(companion2.method(strJavaUtil7, "lastIndexOf", "Ljava/lang/Object;", desc8), typeSafeBarrierDescription3));
+        Map mapMapOf = MapsKt.mapOf(new Pair[]{pair, pair2, pair3, pair4, pair5, pair6, pair7, pair8, pair9, TuplesKt.to(companion2.method(strJavaUtil7, "lastIndexOf", "Ljava/lang/Object;", desc8), typeSafeBarrierDescription3)});
         GENERIC_PARAMETERS_METHODS_TO_DEFAULT_VALUES_MAP = mapMapOf;
         LinkedHashMap linkedHashMap = new LinkedHashMap(MapsKt.mapCapacity(mapMapOf.size()));
         for (Map.Entry entry : mapMapOf.entrySet()) {
             linkedHashMap.put(((Companion.NameAndSignature) entry.getKey()).getSignature(), entry.getValue());
         }
         SIGNATURE_TO_DEFAULT_VALUES_MAP = linkedHashMap;
-        Set setPlus = SetsKt.plus(GENERIC_PARAMETERS_METHODS_TO_DEFAULT_VALUES_MAP.keySet(), (Iterable) ERASED_COLLECTION_PARAMETER_NAME_AND_SIGNATURES);
+        Set setPlus = SetsKt.plus(GENERIC_PARAMETERS_METHODS_TO_DEFAULT_VALUES_MAP.keySet(), ERASED_COLLECTION_PARAMETER_NAME_AND_SIGNATURES);
         ArrayList arrayList4 = new ArrayList(CollectionsKt.collectionSizeOrDefault(setPlus, 10));
         Iterator it3 = setPlus.iterator();
         while (it3.hasNext()) {
@@ -357,34 +354,34 @@ public class SpecialGenericSignatures {
         String strJavaLang = signatureBuildingComponents2.javaLang("Number");
         String desc10 = JvmPrimitiveType.BYTE.getDesc();
         Intrinsics.checkNotNullExpressionValue(desc10, "getDesc(...)");
-        Pair pairM1842to10 = TuplesKt.m1842to(companion3.method(strJavaLang, "toByte", "", desc10), Name.identifier("byteValue"));
+        Pair pair10 = TuplesKt.to(companion3.method(strJavaLang, "toByte", "", desc10), Name.identifier("byteValue"));
         String strJavaLang2 = signatureBuildingComponents2.javaLang("Number");
         String desc11 = JvmPrimitiveType.SHORT.getDesc();
         Intrinsics.checkNotNullExpressionValue(desc11, "getDesc(...)");
-        Pair pairM1842to11 = TuplesKt.m1842to(companion3.method(strJavaLang2, "toShort", "", desc11), Name.identifier("shortValue"));
+        Pair pair11 = TuplesKt.to(companion3.method(strJavaLang2, "toShort", "", desc11), Name.identifier("shortValue"));
         String strJavaLang3 = signatureBuildingComponents2.javaLang("Number");
         String desc12 = jvmPrimitiveType3.getDesc();
         Intrinsics.checkNotNullExpressionValue(desc12, "getDesc(...)");
-        Pair pairM1842to12 = TuplesKt.m1842to(companion3.method(strJavaLang3, "toInt", "", desc12), Name.identifier("intValue"));
+        Pair pair12 = TuplesKt.to(companion3.method(strJavaLang3, "toInt", "", desc12), Name.identifier("intValue"));
         String strJavaLang4 = signatureBuildingComponents2.javaLang("Number");
         String desc13 = JvmPrimitiveType.LONG.getDesc();
         Intrinsics.checkNotNullExpressionValue(desc13, "getDesc(...)");
-        Pair pairM1842to13 = TuplesKt.m1842to(companion3.method(strJavaLang4, "toLong", "", desc13), Name.identifier("longValue"));
+        Pair pair13 = TuplesKt.to(companion3.method(strJavaLang4, "toLong", "", desc13), Name.identifier("longValue"));
         String strJavaLang5 = signatureBuildingComponents2.javaLang("Number");
         String desc14 = JvmPrimitiveType.FLOAT.getDesc();
         Intrinsics.checkNotNullExpressionValue(desc14, "getDesc(...)");
-        Pair pairM1842to14 = TuplesKt.m1842to(companion3.method(strJavaLang5, "toFloat", "", desc14), Name.identifier("floatValue"));
+        Pair pair14 = TuplesKt.to(companion3.method(strJavaLang5, "toFloat", "", desc14), Name.identifier("floatValue"));
         String strJavaLang6 = signatureBuildingComponents2.javaLang("Number");
         String desc15 = JvmPrimitiveType.DOUBLE.getDesc();
         Intrinsics.checkNotNullExpressionValue(desc15, "getDesc(...)");
-        Pair pairM1842to15 = TuplesKt.m1842to(companion3.method(strJavaLang6, "toDouble", "", desc15), Name.identifier("doubleValue"));
-        Pair pairM1842to16 = TuplesKt.m1842to(nameAndSignatureMethod4, Name.identifier(AttributeMutation.ATTRIBUTE_ACTION_REMOVE));
+        Pair pair15 = TuplesKt.to(companion3.method(strJavaLang6, "toDouble", "", desc15), Name.identifier("doubleValue"));
+        Pair pair16 = TuplesKt.to(nameAndSignatureMethod4, Name.identifier("remove"));
         String strJavaLang7 = signatureBuildingComponents2.javaLang("CharSequence");
         String desc16 = jvmPrimitiveType3.getDesc();
         Intrinsics.checkNotNullExpressionValue(desc16, "getDesc(...)");
         String desc17 = JvmPrimitiveType.CHAR.getDesc();
         Intrinsics.checkNotNullExpressionValue(desc17, "getDesc(...)");
-        Map mapMapOf2 = MapsKt.mapOf(pairM1842to10, pairM1842to11, pairM1842to12, pairM1842to13, pairM1842to14, pairM1842to15, pairM1842to16, TuplesKt.m1842to(companion3.method(strJavaLang7, "get", desc16, desc17), Name.identifier("charAt")));
+        Map mapMapOf2 = MapsKt.mapOf(new Pair[]{pair10, pair11, pair12, pair13, pair14, pair15, pair16, TuplesKt.to(companion3.method(strJavaLang7, "get", desc16, desc17), Name.identifier("charAt"))});
         NAME_AND_SIGNATURE_TO_JVM_REPRESENTATION_NAME_MAP = mapMapOf2;
         LinkedHashMap linkedHashMap2 = new LinkedHashMap(MapsKt.mapCapacity(mapMapOf2.size()));
         for (Map.Entry entry2 : mapMapOf2.entrySet()) {
@@ -410,8 +407,8 @@ public class SpecialGenericSignatures {
             arrayList6.add(new Pair(((Companion.NameAndSignature) entry4.getKey()).getName(), entry4.getValue()));
         }
         LinkedHashMap linkedHashMap3 = new LinkedHashMap(RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault(arrayList6, 10)), 16));
-        for (Pair pair : arrayList6) {
-            linkedHashMap3.put((Name) pair.getSecond(), (Name) pair.getFirst());
+        for (Pair pair17 : arrayList6) {
+            linkedHashMap3.put((Name) pair17.getSecond(), (Name) pair17.getFirst());
         }
         JVM_SHORT_NAME_TO_BUILTIN_SHORT_NAMES_MAP = linkedHashMap3;
     }

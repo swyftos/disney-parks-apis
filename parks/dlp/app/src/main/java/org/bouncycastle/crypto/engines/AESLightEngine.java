@@ -1,15 +1,11 @@
 package org.bouncycastle.crypto.engines;
 
-import androidx.recyclerview.widget.ItemTouchHelper;
-import com.amazonaws.services.p017s3.internal.crypto.JceEncryptionConstants;
-import com.facebook.imageutils.JfifUtil;
-import com.fasterxml.jackson.dataformat.cbor.CBORConstants;
-import com.google.common.base.Ascii;
-import com.microsoft.appcenter.crashes.utils.ErrorLogHelper;
 import java.lang.reflect.Array;
-import kotlin.p163io.encoding.Base64;
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
 import okio.Utf8;
 import org.bouncycastle.bcpg.PublicKeyAlgorithmTags;
+import org.bouncycastle.bcpg.sig.RevocationKeyTags;
+import org.bouncycastle.bcpg.sig.RevocationReasonTags;
 import org.bouncycastle.crypto.BlockCipher;
 import org.bouncycastle.crypto.CipherParameters;
 import org.bouncycastle.crypto.DataLengthException;
@@ -18,27 +14,15 @@ import org.bouncycastle.crypto.params.KeyParameter;
 import org.bouncycastle.crypto.signers.PSSSigner;
 import org.bouncycastle.util.Pack;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class AESLightEngine implements BlockCipher {
-
-    /* JADX INFO: renamed from: S */
-    private static final byte[] f4323S = {99, 124, 119, 123, -14, 107, 111, CBORConstants.BYTE_TAG_BIGFLOAT, 48, 1, 103, 43, -2, -41, -85, 118, -54, CBORConstants.BYTE_ARRAY_2_ELEMENTS, -55, 125, -6, 89, 71, -16, -83, -44, -94, -81, -100, -92, 114, -64, -73, -3, -109, 38, 54, Utf8.REPLACEMENT_BYTE, -9, -52, 52, -91, -27, -15, 113, -40, 49, Ascii.NAK, 4, -57, 35, CBORConstants.BYTE_TAG_BIGNUM_NEG, Ascii.CAN, -106, 5, -102, 7, Ascii.DC2, -128, -30, -21, 39, -78, 117, 9, -125, 44, Ascii.SUB, Ascii.ESC, 110, 90, -96, 82, 59, -42, -77, 41, -29, 47, -124, 83, -47, 0, -19, 32, -4, -79, 91, 106, -53, -66, 57, 74, 76, 88, -49, -48, -17, -86, -5, 67, 77, 51, -123, 69, -7, 2, 127, 80, 60, CBORConstants.BYTE_ARRAY_INDEFINITE, -88, 81, -93, 64, -113, -110, -99, 56, CBORConstants.BYTE_TRUE, PSSSigner.TRAILER_IMPLICIT, -74, -38, 33, Ascii.DLE, -1, -13, -46, -51, Ascii.f3524FF, 19, -20, 95, -105, 68, Ascii.ETB, CBORConstants.BYTE_TAG_DECIMAL_FRACTION, -89, 126, Base64.padSymbol, 100, 93, Ascii.f3523EM, 115, CBORConstants.BYTE_EMPTY_STRING, -127, 79, -36, 34, 42, -112, -120, 70, -18, -72, Ascii.DC4, -34, 94, Ascii.f3535VT, -37, -32, 50, 58, 10, 73, 6, 36, 92, CBORConstants.BYTE_TAG_BIGNUM_POS, -45, -84, 98, -111, -107, -28, CBORConstants.BYTE_STRING_2BYTE_LEN, -25, -56, 55, 109, -115, -43, 78, -87, 108, 86, CBORConstants.BYTE_FALSE, -22, 101, 122, -82, 8, -70, CBORConstants.BYTE_STRING_1BYTE_LEN, 37, 46, Ascii.f3525FS, -90, -76, -58, -24, -35, 116, Ascii.f3534US, 75, -67, -117, -118, 112, 62, -75, 102, 72, 3, -10, Ascii.f3532SO, 97, 53, 87, -71, -122, -63, Ascii.f3526GS, -98, -31, -8, -104, 17, 105, -39, -114, -108, -101, Ascii.f3530RS, -121, -23, -50, 85, 40, -33, -116, -95, -119, Ascii.f3522CR, -65, -26, 66, 104, 65, -103, 45, Ascii.f3531SI, -80, 84, -69, Ascii.SYN};
-
-    /* JADX INFO: renamed from: Si */
-    private static final byte[] f4324Si = {82, 9, 106, -43, 48, 54, -91, 56, -65, 64, -93, -98, -127, -13, -41, -5, 124, -29, 57, CBORConstants.BYTE_ARRAY_2_ELEMENTS, -101, 47, -1, -121, 52, -114, 67, 68, CBORConstants.BYTE_TAG_DECIMAL_FRACTION, -34, -23, -53, 84, 123, -108, 50, -90, CBORConstants.BYTE_TAG_BIGNUM_POS, 35, Base64.padSymbol, -18, 76, -107, Ascii.f3535VT, 66, -6, CBORConstants.BYTE_TAG_BIGNUM_NEG, 78, 8, 46, -95, 102, 40, -39, 36, -78, 118, 91, -94, 73, 109, -117, -47, 37, 114, -8, -10, 100, -122, 104, -104, Ascii.SYN, -44, -92, 92, -52, 93, 101, -74, -110, 108, 112, 72, 80, -3, -19, -71, -38, 94, Ascii.NAK, 70, 87, -89, -115, -99, -124, -112, -40, -85, 0, -116, PSSSigner.TRAILER_IMPLICIT, -45, 10, -9, -28, 88, 5, -72, -77, 69, 6, -48, 44, Ascii.f3530RS, -113, -54, Utf8.REPLACEMENT_BYTE, Ascii.f3531SI, 2, -63, -81, -67, 3, 1, 19, -118, 107, 58, -111, 17, 65, 79, 103, -36, -22, -105, -14, -49, -50, -16, -76, -26, 115, -106, -84, 116, 34, -25, -83, 53, -123, -30, -7, 55, -24, Ascii.f3525FS, 117, -33, 110, 71, -15, Ascii.SUB, 113, Ascii.f3526GS, 41, CBORConstants.BYTE_TAG_BIGFLOAT, -119, 111, -73, 98, Ascii.f3532SO, -86, Ascii.CAN, -66, Ascii.ESC, -4, 86, 62, 75, -58, -46, CBORConstants.BYTE_STRING_2BYTE_LEN, 32, -102, -37, -64, -2, CBORConstants.BYTE_STRING_1BYTE_LEN, -51, 90, CBORConstants.BYTE_FALSE, Ascii.f3534US, -35, -88, 51, -120, 7, -57, 49, -79, Ascii.DC2, Ascii.DLE, 89, 39, -128, -20, 95, CBORConstants.BYTE_EMPTY_STRING, 81, 127, -87, Ascii.f3523EM, -75, 74, Ascii.f3522CR, 45, -27, 122, CBORConstants.BYTE_ARRAY_INDEFINITE, -109, -55, -100, -17, -96, -32, 59, 77, -82, 42, CBORConstants.BYTE_TRUE, -80, -56, -21, -69, 60, -125, 83, -103, 97, Ascii.ETB, 43, 4, 126, -70, 119, -42, 38, -31, 105, Ascii.DC4, 99, 85, 33, Ascii.f3524FF, 125};
-    private static final int[] rcon = {1, 2, 4, 8, 16, 32, 64, 128, 27, 54, 108, JfifUtil.MARKER_SOI, 171, 77, 154, 47, 94, 188, 99, 198, 151, 53, PublicKeyAlgorithmTags.EXPERIMENTAL_7, 212, 179, ErrorLogHelper.MAX_PROPERTY_ITEM_LENGTH, ItemTouchHelper.Callback.DEFAULT_SWIPE_ANIMATION_DURATION, 239, 197, 145};
-
-    /* JADX INFO: renamed from: C0 */
-    private int f4325C0;
-
-    /* JADX INFO: renamed from: C1 */
-    private int f4326C1;
-
-    /* JADX INFO: renamed from: C2 */
-    private int f4327C2;
-
-    /* JADX INFO: renamed from: C3 */
-    private int f4328C3;
+    private static final byte[] S = {99, 124, 119, 123, -14, 107, 111, -59, 48, 1, 103, 43, -2, -41, -85, 118, -54, -126, -55, 125, -6, 89, 71, -16, -83, -44, -94, -81, -100, -92, 114, -64, -73, -3, -109, 38, 54, Utf8.REPLACEMENT_BYTE, -9, -52, 52, -91, -27, -15, 113, -40, 49, 21, 4, -57, 35, -61, 24, -106, 5, -102, 7, 18, RevocationKeyTags.CLASS_DEFAULT, -30, -21, 39, -78, 117, 9, -125, 44, 26, 27, 110, 90, -96, 82, 59, -42, -77, 41, -29, 47, -124, 83, -47, 0, -19, RevocationReasonTags.USER_NO_LONGER_VALID, -4, -79, 91, 106, -53, -66, 57, 74, 76, 88, -49, -48, -17, -86, -5, 67, 77, 51, -123, 69, -7, 2, AbstractJsonLexerKt.TC_INVALID, 80, 60, -97, -88, 81, -93, RevocationKeyTags.CLASS_SENSITIVE, -113, -110, -99, 56, -11, PSSSigner.TRAILER_IMPLICIT, -74, -38, 33, 16, -1, -13, -46, -51, 12, 19, -20, 95, -105, 68, 23, -60, -89, 126, 61, 100, 93, 25, 115, 96, -127, 79, -36, 34, 42, -112, -120, 70, -18, -72, 20, -34, 94, 11, -37, -32, 50, 58, 10, 73, 6, 36, 92, -62, -45, -84, 98, -111, -107, -28, 121, -25, -56, 55, 109, -115, -43, 78, -87, 108, 86, -12, -22, 101, 122, -82, 8, -70, 120, 37, 46, 28, -90, -76, -58, -24, -35, 116, 31, 75, -67, -117, -118, 112, 62, -75, 102, 72, 3, -10, 14, 97, 53, 87, -71, -122, -63, 29, -98, -31, -8, -104, 17, 105, -39, -114, -108, -101, 30, -121, -23, -50, 85, 40, -33, -116, -95, -119, 13, -65, -26, 66, 104, 65, -103, 45, 15, -80, 84, -69, 22};
+    private static final byte[] Si = {82, 9, 106, -43, 48, 54, -91, 56, -65, RevocationKeyTags.CLASS_SENSITIVE, -93, -98, -127, -13, -41, -5, 124, -29, 57, -126, -101, 47, -1, -121, 52, -114, 67, 68, -60, -34, -23, -53, 84, 123, -108, 50, -90, -62, 35, 61, -18, 76, -107, 11, 66, -6, -61, 78, 8, 46, -95, 102, 40, -39, 36, -78, 118, 91, -94, 73, 109, -117, -47, 37, 114, -8, -10, 100, -122, 104, -104, 22, -44, -92, 92, -52, 93, 101, -74, -110, 108, 112, 72, 80, -3, -19, -71, -38, 94, 21, 70, 87, -89, -115, -99, -124, -112, -40, -85, 0, -116, PSSSigner.TRAILER_IMPLICIT, -45, 10, -9, -28, 88, 5, -72, -77, 69, 6, -48, 44, 30, -113, -54, Utf8.REPLACEMENT_BYTE, 15, 2, -63, -81, -67, 3, 1, 19, -118, 107, 58, -111, 17, 65, 79, 103, -36, -22, -105, -14, -49, -50, -16, -76, -26, 115, -106, -84, 116, 34, -25, -83, 53, -123, -30, -7, 55, -24, 28, 117, -33, 110, 71, -15, 26, 113, 29, 41, -59, -119, 111, -73, 98, 14, -86, 24, -66, 27, -4, 86, 62, 75, -58, -46, 121, RevocationReasonTags.USER_NO_LONGER_VALID, -102, -37, -64, -2, 120, -51, 90, -12, 31, -35, -88, 51, -120, 7, -57, 49, -79, 18, 16, 89, 39, RevocationKeyTags.CLASS_DEFAULT, -20, 95, 96, 81, AbstractJsonLexerKt.TC_INVALID, -87, 25, -75, 74, 13, 45, -27, 122, -97, -109, -55, -100, -17, -96, -32, 59, 77, -82, 42, -11, -80, -56, -21, -69, 60, -125, 83, -103, 97, 23, 43, 4, 126, -70, 119, -42, 38, -31, 105, 20, 99, 85, 33, 12, 125};
+    private static final int[] rcon = {1, 2, 4, 8, 16, 32, 64, 128, 27, 54, PublicKeyAlgorithmTags.EXPERIMENTAL_9, 216, 171, 77, 154, 47, 94, 188, 99, 198, 151, 53, PublicKeyAlgorithmTags.EXPERIMENTAL_7, 212, 179, 125, 250, 239, 197, 145};
+    private int C0;
+    private int C1;
+    private int C2;
+    private int C3;
     private int ROUNDS;
     private int[][] WorkingKey = null;
     private boolean forEncryption;
@@ -55,41 +39,41 @@ public class AESLightEngine implements BlockCipher {
     }
 
     private void decryptBlock(int[][] iArr) {
-        int i = this.f4325C0;
+        int i = this.C0;
         int i2 = this.ROUNDS;
         int[] iArr2 = iArr[i2];
         int i3 = i ^ iArr2[0];
-        int i4 = this.f4326C1 ^ iArr2[1];
-        int i5 = this.f4327C2 ^ iArr2[2];
+        int i4 = this.C1 ^ iArr2[1];
+        int i5 = this.C2 ^ iArr2[2];
         int i6 = i2 - 1;
-        int iInv_mcol = iArr2[3] ^ this.f4328C3;
+        int iInv_mcol = iArr2[3] ^ this.C3;
         while (true) {
-            byte[] bArr = f4324Si;
+            byte[] bArr = Si;
             int i7 = i3 & 255;
             if (i6 <= 1) {
-                int iInv_mcol2 = inv_mcol((((bArr[i7] & 255) ^ ((bArr[(iInv_mcol >> 8) & 255] & 255) << 8)) ^ ((bArr[(i5 >> 16) & 255] & 255) << 16)) ^ (bArr[(i4 >> 24) & 255] << Ascii.CAN)) ^ iArr[i6][0];
-                int iInv_mcol3 = inv_mcol((((bArr[i4 & 255] & 255) ^ ((bArr[(i3 >> 8) & 255] & 255) << 8)) ^ ((bArr[(iInv_mcol >> 16) & 255] & 255) << 16)) ^ (bArr[(i5 >> 24) & 255] << Ascii.CAN)) ^ iArr[i6][1];
-                int iInv_mcol4 = inv_mcol((((bArr[i5 & 255] & 255) ^ ((bArr[(i4 >> 8) & 255] & 255) << 8)) ^ ((bArr[(i3 >> 16) & 255] & 255) << 16)) ^ (bArr[(iInv_mcol >> 24) & 255] << Ascii.CAN)) ^ iArr[i6][2];
-                int iInv_mcol5 = inv_mcol((bArr[(i3 >> 24) & 255] << Ascii.CAN) ^ (((bArr[iInv_mcol & 255] & 255) ^ ((bArr[(i5 >> 8) & 255] & 255) << 8)) ^ ((bArr[(i4 >> 16) & 255] & 255) << 16))) ^ iArr[i6][3];
-                int i8 = (((bArr[iInv_mcol2 & 255] & 255) ^ ((bArr[(iInv_mcol5 >> 8) & 255] & 255) << 8)) ^ ((bArr[(iInv_mcol4 >> 16) & 255] & 255) << 16)) ^ (bArr[(iInv_mcol3 >> 24) & 255] << Ascii.CAN);
+                int iInv_mcol2 = inv_mcol((((bArr[i7] & 255) ^ ((bArr[(iInv_mcol >> 8) & 255] & 255) << 8)) ^ ((bArr[(i5 >> 16) & 255] & 255) << 16)) ^ (bArr[(i4 >> 24) & 255] << 24)) ^ iArr[i6][0];
+                int iInv_mcol3 = inv_mcol((((bArr[i4 & 255] & 255) ^ ((bArr[(i3 >> 8) & 255] & 255) << 8)) ^ ((bArr[(iInv_mcol >> 16) & 255] & 255) << 16)) ^ (bArr[(i5 >> 24) & 255] << 24)) ^ iArr[i6][1];
+                int iInv_mcol4 = inv_mcol((((bArr[i5 & 255] & 255) ^ ((bArr[(i4 >> 8) & 255] & 255) << 8)) ^ ((bArr[(i3 >> 16) & 255] & 255) << 16)) ^ (bArr[(iInv_mcol >> 24) & 255] << 24)) ^ iArr[i6][2];
+                int iInv_mcol5 = inv_mcol((bArr[(i3 >> 24) & 255] << 24) ^ (((bArr[iInv_mcol & 255] & 255) ^ ((bArr[(i5 >> 8) & 255] & 255) << 8)) ^ ((bArr[(i4 >> 16) & 255] & 255) << 16))) ^ iArr[i6][3];
+                int i8 = (((bArr[iInv_mcol2 & 255] & 255) ^ ((bArr[(iInv_mcol5 >> 8) & 255] & 255) << 8)) ^ ((bArr[(iInv_mcol4 >> 16) & 255] & 255) << 16)) ^ (bArr[(iInv_mcol3 >> 24) & 255] << 24);
                 int[] iArr3 = iArr[0];
-                this.f4325C0 = i8 ^ iArr3[0];
-                this.f4326C1 = ((((bArr[iInv_mcol3 & 255] & 255) ^ ((bArr[(iInv_mcol2 >> 8) & 255] & 255) << 8)) ^ ((bArr[(iInv_mcol5 >> 16) & 255] & 255) << 16)) ^ (bArr[(iInv_mcol4 >> 24) & 255] << Ascii.CAN)) ^ iArr3[1];
-                this.f4327C2 = ((((bArr[iInv_mcol4 & 255] & 255) ^ ((bArr[(iInv_mcol3 >> 8) & 255] & 255) << 8)) ^ ((bArr[(iInv_mcol2 >> 16) & 255] & 255) << 16)) ^ (bArr[(iInv_mcol5 >> 24) & 255] << Ascii.CAN)) ^ iArr3[2];
-                this.f4328C3 = ((((bArr[iInv_mcol5 & 255] & 255) ^ ((bArr[(iInv_mcol4 >> 8) & 255] & 255) << 8)) ^ ((bArr[(iInv_mcol3 >> 16) & 255] & 255) << 16)) ^ (bArr[(iInv_mcol2 >> 24) & 255] << Ascii.CAN)) ^ iArr3[3];
+                this.C0 = i8 ^ iArr3[0];
+                this.C1 = ((((bArr[iInv_mcol3 & 255] & 255) ^ ((bArr[(iInv_mcol2 >> 8) & 255] & 255) << 8)) ^ ((bArr[(iInv_mcol5 >> 16) & 255] & 255) << 16)) ^ (bArr[(iInv_mcol4 >> 24) & 255] << 24)) ^ iArr3[1];
+                this.C2 = ((((bArr[iInv_mcol4 & 255] & 255) ^ ((bArr[(iInv_mcol3 >> 8) & 255] & 255) << 8)) ^ ((bArr[(iInv_mcol2 >> 16) & 255] & 255) << 16)) ^ (bArr[(iInv_mcol5 >> 24) & 255] << 24)) ^ iArr3[2];
+                this.C3 = ((((bArr[iInv_mcol5 & 255] & 255) ^ ((bArr[(iInv_mcol4 >> 8) & 255] & 255) << 8)) ^ ((bArr[(iInv_mcol3 >> 16) & 255] & 255) << 16)) ^ (bArr[(iInv_mcol2 >> 24) & 255] << 24)) ^ iArr3[3];
                 return;
             }
-            int iInv_mcol6 = inv_mcol((((bArr[i7] & 255) ^ ((bArr[(iInv_mcol >> 8) & 255] & 255) << 8)) ^ ((bArr[(i5 >> 16) & 255] & 255) << 16)) ^ (bArr[(i4 >> 24) & 255] << Ascii.CAN)) ^ iArr[i6][0];
-            int iInv_mcol7 = inv_mcol((((bArr[i4 & 255] & 255) ^ ((bArr[(i3 >> 8) & 255] & 255) << 8)) ^ ((bArr[(iInv_mcol >> 16) & 255] & 255) << 16)) ^ (bArr[(i5 >> 24) & 255] << Ascii.CAN)) ^ iArr[i6][1];
-            int iInv_mcol8 = inv_mcol((((bArr[i5 & 255] & 255) ^ ((bArr[(i4 >> 8) & 255] & 255) << 8)) ^ ((bArr[(i3 >> 16) & 255] & 255) << 16)) ^ (bArr[(iInv_mcol >> 24) & 255] << Ascii.CAN)) ^ iArr[i6][2];
-            int iInv_mcol9 = inv_mcol((bArr[(i3 >> 24) & 255] << Ascii.CAN) ^ (((bArr[iInv_mcol & 255] & 255) ^ ((bArr[(i5 >> 8) & 255] & 255) << 8)) ^ ((bArr[(i4 >> 16) & 255] & 255) << 16)));
+            int iInv_mcol6 = inv_mcol((((bArr[i7] & 255) ^ ((bArr[(iInv_mcol >> 8) & 255] & 255) << 8)) ^ ((bArr[(i5 >> 16) & 255] & 255) << 16)) ^ (bArr[(i4 >> 24) & 255] << 24)) ^ iArr[i6][0];
+            int iInv_mcol7 = inv_mcol((((bArr[i4 & 255] & 255) ^ ((bArr[(i3 >> 8) & 255] & 255) << 8)) ^ ((bArr[(iInv_mcol >> 16) & 255] & 255) << 16)) ^ (bArr[(i5 >> 24) & 255] << 24)) ^ iArr[i6][1];
+            int iInv_mcol8 = inv_mcol((((bArr[i5 & 255] & 255) ^ ((bArr[(i4 >> 8) & 255] & 255) << 8)) ^ ((bArr[(i3 >> 16) & 255] & 255) << 16)) ^ (bArr[(iInv_mcol >> 24) & 255] << 24)) ^ iArr[i6][2];
+            int iInv_mcol9 = inv_mcol((bArr[(i3 >> 24) & 255] << 24) ^ (((bArr[iInv_mcol & 255] & 255) ^ ((bArr[(i5 >> 8) & 255] & 255) << 8)) ^ ((bArr[(i4 >> 16) & 255] & 255) << 16)));
             int i9 = i6 - 1;
             int i10 = iInv_mcol9 ^ iArr[i6][3];
-            int iInv_mcol10 = inv_mcol((((bArr[iInv_mcol6 & 255] & 255) ^ ((bArr[(i10 >> 8) & 255] & 255) << 8)) ^ ((bArr[(iInv_mcol8 >> 16) & 255] & 255) << 16)) ^ (bArr[(iInv_mcol7 >> 24) & 255] << Ascii.CAN)) ^ iArr[i9][0];
-            int iInv_mcol11 = inv_mcol((((bArr[iInv_mcol7 & 255] & 255) ^ ((bArr[(iInv_mcol6 >> 8) & 255] & 255) << 8)) ^ ((bArr[(i10 >> 16) & 255] & 255) << 16)) ^ (bArr[(iInv_mcol8 >> 24) & 255] << Ascii.CAN)) ^ iArr[i9][1];
-            int iInv_mcol12 = inv_mcol((((bArr[iInv_mcol8 & 255] & 255) ^ ((bArr[(iInv_mcol7 >> 8) & 255] & 255) << 8)) ^ ((bArr[(iInv_mcol6 >> 16) & 255] & 255) << 16)) ^ (bArr[(i10 >> 24) & 255] << Ascii.CAN)) ^ iArr[i9][2];
+            int iInv_mcol10 = inv_mcol((((bArr[iInv_mcol6 & 255] & 255) ^ ((bArr[(i10 >> 8) & 255] & 255) << 8)) ^ ((bArr[(iInv_mcol8 >> 16) & 255] & 255) << 16)) ^ (bArr[(iInv_mcol7 >> 24) & 255] << 24)) ^ iArr[i9][0];
+            int iInv_mcol11 = inv_mcol((((bArr[iInv_mcol7 & 255] & 255) ^ ((bArr[(iInv_mcol6 >> 8) & 255] & 255) << 8)) ^ ((bArr[(i10 >> 16) & 255] & 255) << 16)) ^ (bArr[(iInv_mcol8 >> 24) & 255] << 24)) ^ iArr[i9][1];
+            int iInv_mcol12 = inv_mcol((((bArr[iInv_mcol8 & 255] & 255) ^ ((bArr[(iInv_mcol7 >> 8) & 255] & 255) << 8)) ^ ((bArr[(iInv_mcol6 >> 16) & 255] & 255) << 16)) ^ (bArr[(i10 >> 24) & 255] << 24)) ^ iArr[i9][2];
             i6 -= 2;
-            iInv_mcol = iArr[i9][3] ^ inv_mcol((((bArr[i10 & 255] & 255) ^ ((bArr[(iInv_mcol8 >> 8) & 255] & 255) << 8)) ^ ((bArr[(iInv_mcol7 >> 16) & 255] & 255) << 16)) ^ (bArr[(iInv_mcol6 >> 24) & 255] << Ascii.CAN));
+            iInv_mcol = iArr[i9][3] ^ inv_mcol((((bArr[i10 & 255] & 255) ^ ((bArr[(iInv_mcol8 >> 8) & 255] & 255) << 8)) ^ ((bArr[(iInv_mcol7 >> 16) & 255] & 255) << 16)) ^ (bArr[(iInv_mcol6 >> 24) & 255] << 24));
             i3 = iInv_mcol10;
             i4 = iInv_mcol11;
             i5 = iInv_mcol12;
@@ -97,41 +81,41 @@ public class AESLightEngine implements BlockCipher {
     }
 
     private void encryptBlock(int[][] iArr) {
-        int i = this.f4325C0;
+        int i = this.C0;
         int[] iArr2 = iArr[0];
         int i2 = i ^ iArr2[0];
-        int i3 = this.f4326C1 ^ iArr2[1];
-        int i4 = this.f4327C2 ^ iArr2[2];
-        int iMcol = iArr2[3] ^ this.f4328C3;
+        int i3 = this.C1 ^ iArr2[1];
+        int i4 = this.C2 ^ iArr2[2];
+        int iMcol = iArr2[3] ^ this.C3;
         int i5 = 1;
         while (i5 < this.ROUNDS - 1) {
-            byte[] bArr = f4323S;
-            int iMcol2 = mcol((((bArr[i2 & 255] & 255) ^ ((bArr[(i3 >> 8) & 255] & 255) << 8)) ^ ((bArr[(i4 >> 16) & 255] & 255) << 16)) ^ (bArr[(iMcol >> 24) & 255] << Ascii.CAN)) ^ iArr[i5][0];
-            int iMcol3 = mcol((((bArr[i3 & 255] & 255) ^ ((bArr[(i4 >> 8) & 255] & 255) << 8)) ^ ((bArr[(iMcol >> 16) & 255] & 255) << 16)) ^ (bArr[(i2 >> 24) & 255] << Ascii.CAN)) ^ iArr[i5][1];
-            int iMcol4 = mcol((((bArr[i4 & 255] & 255) ^ ((bArr[(iMcol >> 8) & 255] & 255) << 8)) ^ ((bArr[(i2 >> 16) & 255] & 255) << 16)) ^ (bArr[(i3 >> 24) & 255] << Ascii.CAN)) ^ iArr[i5][2];
-            int iMcol5 = mcol(((((bArr[(i2 >> 8) & 255] & 255) << 8) ^ (bArr[iMcol & 255] & 255)) ^ ((bArr[(i3 >> 16) & 255] & 255) << 16)) ^ (bArr[(i4 >> 24) & 255] << Ascii.CAN));
+            byte[] bArr = S;
+            int iMcol2 = mcol((((bArr[i2 & 255] & 255) ^ ((bArr[(i3 >> 8) & 255] & 255) << 8)) ^ ((bArr[(i4 >> 16) & 255] & 255) << 16)) ^ (bArr[(iMcol >> 24) & 255] << 24)) ^ iArr[i5][0];
+            int iMcol3 = mcol((((bArr[i3 & 255] & 255) ^ ((bArr[(i4 >> 8) & 255] & 255) << 8)) ^ ((bArr[(iMcol >> 16) & 255] & 255) << 16)) ^ (bArr[(i2 >> 24) & 255] << 24)) ^ iArr[i5][1];
+            int iMcol4 = mcol((((bArr[i4 & 255] & 255) ^ ((bArr[(iMcol >> 8) & 255] & 255) << 8)) ^ ((bArr[(i2 >> 16) & 255] & 255) << 16)) ^ (bArr[(i3 >> 24) & 255] << 24)) ^ iArr[i5][2];
+            int iMcol5 = mcol(((((bArr[(i2 >> 8) & 255] & 255) << 8) ^ (bArr[iMcol & 255] & 255)) ^ ((bArr[(i3 >> 16) & 255] & 255) << 16)) ^ (bArr[(i4 >> 24) & 255] << 24));
             int i6 = i5 + 1;
             int i7 = iMcol5 ^ iArr[i5][3];
-            int iMcol6 = mcol((((bArr[iMcol2 & 255] & 255) ^ ((bArr[(iMcol3 >> 8) & 255] & 255) << 8)) ^ ((bArr[(iMcol4 >> 16) & 255] & 255) << 16)) ^ (bArr[(i7 >> 24) & 255] << Ascii.CAN)) ^ iArr[i6][0];
-            int iMcol7 = mcol((((bArr[iMcol3 & 255] & 255) ^ ((bArr[(iMcol4 >> 8) & 255] & 255) << 8)) ^ ((bArr[(i7 >> 16) & 255] & 255) << 16)) ^ (bArr[(iMcol2 >> 24) & 255] << Ascii.CAN)) ^ iArr[i6][1];
-            int iMcol8 = mcol((((bArr[iMcol4 & 255] & 255) ^ ((bArr[(i7 >> 8) & 255] & 255) << 8)) ^ ((bArr[(iMcol2 >> 16) & 255] & 255) << 16)) ^ (bArr[(iMcol3 >> 24) & 255] << Ascii.CAN)) ^ iArr[i6][2];
+            int iMcol6 = mcol((((bArr[iMcol2 & 255] & 255) ^ ((bArr[(iMcol3 >> 8) & 255] & 255) << 8)) ^ ((bArr[(iMcol4 >> 16) & 255] & 255) << 16)) ^ (bArr[(i7 >> 24) & 255] << 24)) ^ iArr[i6][0];
+            int iMcol7 = mcol((((bArr[iMcol3 & 255] & 255) ^ ((bArr[(iMcol4 >> 8) & 255] & 255) << 8)) ^ ((bArr[(i7 >> 16) & 255] & 255) << 16)) ^ (bArr[(iMcol2 >> 24) & 255] << 24)) ^ iArr[i6][1];
+            int iMcol8 = mcol((((bArr[iMcol4 & 255] & 255) ^ ((bArr[(i7 >> 8) & 255] & 255) << 8)) ^ ((bArr[(iMcol2 >> 16) & 255] & 255) << 16)) ^ (bArr[(iMcol3 >> 24) & 255] << 24)) ^ iArr[i6][2];
             i5 += 2;
-            iMcol = iArr[i6][3] ^ mcol((((bArr[i7 & 255] & 255) ^ ((bArr[(iMcol2 >> 8) & 255] & 255) << 8)) ^ ((bArr[(iMcol3 >> 16) & 255] & 255) << 16)) ^ (bArr[(iMcol4 >> 24) & 255] << Ascii.CAN));
+            iMcol = iArr[i6][3] ^ mcol((((bArr[i7 & 255] & 255) ^ ((bArr[(iMcol2 >> 8) & 255] & 255) << 8)) ^ ((bArr[(iMcol3 >> 16) & 255] & 255) << 16)) ^ (bArr[(iMcol4 >> 24) & 255] << 24));
             i2 = iMcol6;
             i3 = iMcol7;
             i4 = iMcol8;
         }
-        byte[] bArr2 = f4323S;
-        int iMcol9 = mcol((((bArr2[i2 & 255] & 255) ^ ((bArr2[(i3 >> 8) & 255] & 255) << 8)) ^ ((bArr2[(i4 >> 16) & 255] & 255) << 16)) ^ (bArr2[(iMcol >> 24) & 255] << Ascii.CAN)) ^ iArr[i5][0];
-        int iMcol10 = mcol((((bArr2[i3 & 255] & 255) ^ ((bArr2[(i4 >> 8) & 255] & 255) << 8)) ^ ((bArr2[(iMcol >> 16) & 255] & 255) << 16)) ^ (bArr2[(i2 >> 24) & 255] << Ascii.CAN)) ^ iArr[i5][1];
-        int iMcol11 = mcol((((bArr2[i4 & 255] & 255) ^ ((bArr2[(iMcol >> 8) & 255] & 255) << 8)) ^ ((bArr2[(i2 >> 16) & 255] & 255) << 16)) ^ (bArr2[(i3 >> 24) & 255] << Ascii.CAN)) ^ iArr[i5][2];
-        int iMcol12 = mcol(((((bArr2[(i2 >> 8) & 255] & 255) << 8) ^ (bArr2[iMcol & 255] & 255)) ^ ((bArr2[(i3 >> 16) & 255] & 255) << 16)) ^ (bArr2[(i4 >> 24) & 255] << Ascii.CAN)) ^ iArr[i5][3];
-        int i8 = (((bArr2[iMcol9 & 255] & 255) ^ ((bArr2[(iMcol10 >> 8) & 255] & 255) << 8)) ^ ((bArr2[(iMcol11 >> 16) & 255] & 255) << 16)) ^ (bArr2[(iMcol12 >> 24) & 255] << Ascii.CAN);
+        byte[] bArr2 = S;
+        int iMcol9 = mcol((((bArr2[i2 & 255] & 255) ^ ((bArr2[(i3 >> 8) & 255] & 255) << 8)) ^ ((bArr2[(i4 >> 16) & 255] & 255) << 16)) ^ (bArr2[(iMcol >> 24) & 255] << 24)) ^ iArr[i5][0];
+        int iMcol10 = mcol((((bArr2[i3 & 255] & 255) ^ ((bArr2[(i4 >> 8) & 255] & 255) << 8)) ^ ((bArr2[(iMcol >> 16) & 255] & 255) << 16)) ^ (bArr2[(i2 >> 24) & 255] << 24)) ^ iArr[i5][1];
+        int iMcol11 = mcol((((bArr2[i4 & 255] & 255) ^ ((bArr2[(iMcol >> 8) & 255] & 255) << 8)) ^ ((bArr2[(i2 >> 16) & 255] & 255) << 16)) ^ (bArr2[(i3 >> 24) & 255] << 24)) ^ iArr[i5][2];
+        int iMcol12 = mcol(((((bArr2[(i2 >> 8) & 255] & 255) << 8) ^ (bArr2[iMcol & 255] & 255)) ^ ((bArr2[(i3 >> 16) & 255] & 255) << 16)) ^ (bArr2[(i4 >> 24) & 255] << 24)) ^ iArr[i5][3];
+        int i8 = (((bArr2[iMcol9 & 255] & 255) ^ ((bArr2[(iMcol10 >> 8) & 255] & 255) << 8)) ^ ((bArr2[(iMcol11 >> 16) & 255] & 255) << 16)) ^ (bArr2[(iMcol12 >> 24) & 255] << 24);
         int[] iArr3 = iArr[i5 + 1];
-        this.f4325C0 = iArr3[0] ^ i8;
-        this.f4326C1 = ((((bArr2[iMcol10 & 255] & 255) ^ ((bArr2[(iMcol11 >> 8) & 255] & 255) << 8)) ^ ((bArr2[(iMcol12 >> 16) & 255] & 255) << 16)) ^ (bArr2[(iMcol9 >> 24) & 255] << Ascii.CAN)) ^ iArr3[1];
-        this.f4327C2 = ((((bArr2[iMcol11 & 255] & 255) ^ ((bArr2[(iMcol12 >> 8) & 255] & 255) << 8)) ^ ((bArr2[(iMcol9 >> 16) & 255] & 255) << 16)) ^ (bArr2[(iMcol10 >> 24) & 255] << Ascii.CAN)) ^ iArr3[2];
-        this.f4328C3 = ((((bArr2[iMcol12 & 255] & 255) ^ ((bArr2[(iMcol9 >> 8) & 255] & 255) << 8)) ^ ((bArr2[(iMcol10 >> 16) & 255] & 255) << 16)) ^ (bArr2[(iMcol11 >> 24) & 255] << Ascii.CAN)) ^ iArr3[3];
+        this.C0 = iArr3[0] ^ i8;
+        this.C1 = ((((bArr2[iMcol10 & 255] & 255) ^ ((bArr2[(iMcol11 >> 8) & 255] & 255) << 8)) ^ ((bArr2[(iMcol12 >> 16) & 255] & 255) << 16)) ^ (bArr2[(iMcol9 >> 24) & 255] << 24)) ^ iArr3[1];
+        this.C2 = ((((bArr2[iMcol11 & 255] & 255) ^ ((bArr2[(iMcol12 >> 8) & 255] & 255) << 8)) ^ ((bArr2[(iMcol9 >> 16) & 255] & 255) << 16)) ^ (bArr2[(iMcol10 >> 24) & 255] << 24)) ^ iArr3[2];
+        this.C3 = ((((bArr2[iMcol12 & 255] & 255) ^ ((bArr2[(iMcol9 >> 8) & 255] & 255) << 8)) ^ ((bArr2[(iMcol10 >> 16) & 255] & 255) << 16)) ^ (bArr2[(iMcol11 >> 24) & 255] << 24)) ^ iArr3[3];
     }
 
     private int[][] generateWorkingKey(byte[] bArr, boolean z) {
@@ -290,22 +274,22 @@ public class AESLightEngine implements BlockCipher {
     }
 
     private void packBlock(byte[] bArr, int i) {
-        int i2 = this.f4325C0;
+        int i2 = this.C0;
         bArr[i] = (byte) i2;
         bArr[i + 1] = (byte) (i2 >> 8);
         bArr[i + 2] = (byte) (i2 >> 16);
         bArr[i + 3] = (byte) (i2 >> 24);
-        int i3 = this.f4326C1;
+        int i3 = this.C1;
         bArr[i + 4] = (byte) i3;
         bArr[i + 5] = (byte) (i3 >> 8);
         bArr[i + 6] = (byte) (i3 >> 16);
         bArr[i + 7] = (byte) (i3 >> 24);
-        int i4 = this.f4327C2;
+        int i4 = this.C2;
         bArr[i + 8] = (byte) i4;
         bArr[i + 9] = (byte) (i4 >> 8);
         bArr[i + 10] = (byte) (i4 >> 16);
         bArr[i + 11] = (byte) (i4 >> 24);
-        int i5 = this.f4328C3;
+        int i5 = this.C3;
         bArr[i + 12] = (byte) i5;
         bArr[i + 13] = (byte) (i5 >> 8);
         bArr[i + 14] = (byte) (i5 >> 16);
@@ -317,44 +301,44 @@ public class AESLightEngine implements BlockCipher {
     }
 
     private static int subWord(int i) {
-        byte[] bArr = f4323S;
-        return (bArr[(i >> 24) & 255] << Ascii.CAN) | (bArr[i & 255] & 255) | ((bArr[(i >> 8) & 255] & 255) << 8) | ((bArr[(i >> 16) & 255] & 255) << 16);
+        byte[] bArr = S;
+        return (bArr[(i >> 24) & 255] << 24) | (bArr[i & 255] & 255) | ((bArr[(i >> 8) & 255] & 255) << 8) | ((bArr[(i >> 16) & 255] & 255) << 16);
     }
 
     private void unpackBlock(byte[] bArr, int i) {
         int i2 = bArr[i] & 255;
-        this.f4325C0 = i2;
+        this.C0 = i2;
         int i3 = ((bArr[i + 1] & 255) << 8) | i2;
-        this.f4325C0 = i3;
+        this.C0 = i3;
         int i4 = i3 | ((bArr[i + 2] & 255) << 16);
-        this.f4325C0 = i4;
-        this.f4325C0 = i4 | (bArr[i + 3] << Ascii.CAN);
+        this.C0 = i4;
+        this.C0 = i4 | (bArr[i + 3] << 24);
         int i5 = bArr[i + 4] & 255;
-        this.f4326C1 = i5;
+        this.C1 = i5;
         int i6 = ((bArr[i + 5] & 255) << 8) | i5;
-        this.f4326C1 = i6;
+        this.C1 = i6;
         int i7 = i6 | ((bArr[i + 6] & 255) << 16);
-        this.f4326C1 = i7;
-        this.f4326C1 = i7 | (bArr[i + 7] << Ascii.CAN);
+        this.C1 = i7;
+        this.C1 = i7 | (bArr[i + 7] << 24);
         int i8 = bArr[i + 8] & 255;
-        this.f4327C2 = i8;
+        this.C2 = i8;
         int i9 = ((bArr[i + 9] & 255) << 8) | i8;
-        this.f4327C2 = i9;
+        this.C2 = i9;
         int i10 = i9 | ((bArr[i + 10] & 255) << 16);
-        this.f4327C2 = i10;
-        this.f4327C2 = i10 | (bArr[i + 11] << Ascii.CAN);
+        this.C2 = i10;
+        this.C2 = i10 | (bArr[i + 11] << 24);
         int i11 = bArr[i + 12] & 255;
-        this.f4328C3 = i11;
+        this.C3 = i11;
         int i12 = ((bArr[i + 13] & 255) << 8) | i11;
-        this.f4328C3 = i12;
+        this.C3 = i12;
         int i13 = i12 | ((bArr[i + 14] & 255) << 16);
-        this.f4328C3 = i13;
-        this.f4328C3 = (bArr[i + 15] << Ascii.CAN) | i13;
+        this.C3 = i13;
+        this.C3 = (bArr[i + 15] << 24) | i13;
     }
 
     @Override // org.bouncycastle.crypto.BlockCipher
     public String getAlgorithmName() {
-        return JceEncryptionConstants.SYMMETRIC_KEY_ALGORITHM;
+        return "AES";
     }
 
     @Override // org.bouncycastle.crypto.BlockCipher

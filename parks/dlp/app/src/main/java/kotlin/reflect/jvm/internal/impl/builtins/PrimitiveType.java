@@ -29,14 +29,14 @@ jadx.core.utils.exceptions.JadxRuntimeException: Can't remove SSA var: r4v0 kotl
 	at jadx.core.utils.InsnRemover.removeSsaVar(InsnRemover.java:164)
 	at jadx.core.utils.InsnRemover.unbindResult(InsnRemover.java:129)
 	at jadx.core.utils.InsnRemover.lambda$unbindInsns$1(InsnRemover.java:101)
-	at java.base/java.util.ArrayList.forEach(Unknown Source)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
 	at jadx.core.utils.InsnRemover.unbindInsns(InsnRemover.java:100)
 	at jadx.core.utils.InsnRemover.removeAllAndUnbind(InsnRemover.java:257)
 	at jadx.core.dex.visitors.EnumVisitor.convertToEnum(EnumVisitor.java:187)
 	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:102)
  */
 /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class PrimitiveType {
     BOOLEAN("Boolean"),
     CHAR("Char"),
@@ -58,7 +58,7 @@ public final class PrimitiveType {
 
     @JvmField
     @NotNull
-    public static final Set<PrimitiveType> NUMBER_TYPES = SetsKt.setOf((Object[]) new PrimitiveType[]{new PrimitiveType("Char"), new PrimitiveType("Byte"), new PrimitiveType("Short"), new PrimitiveType("Int"), new PrimitiveType("Float"), new PrimitiveType("Long"), new PrimitiveType("Double")});
+    public static final Set<PrimitiveType> NUMBER_TYPES = SetsKt.setOf(new PrimitiveType[]{new PrimitiveType("Char"), new PrimitiveType("Byte"), new PrimitiveType("Short"), new PrimitiveType("Int"), new PrimitiveType("Float"), new PrimitiveType("Long"), new PrimitiveType("Double")});
 
     private PrimitiveType(String str) {
         super(str, i);
@@ -76,7 +76,6 @@ public final class PrimitiveType {
                 this.arg$0 = this;
             }
 
-            @Override // kotlin.jvm.functions.Function0
             public Object invoke() {
                 return PrimitiveType.typeFqName_delegate$lambda$0(this.arg$0);
             }
@@ -88,7 +87,6 @@ public final class PrimitiveType {
                 this.arg$0 = this;
             }
 
-            @Override // kotlin.jvm.functions.Function0
             public Object invoke() {
                 return PrimitiveType.arrayTypeFqName_delegate$lambda$1(this.arg$0);
             }

@@ -8,10 +8,10 @@ import androidx.annotation.AttrRes;
 import androidx.annotation.NonNull;
 import androidx.core.graphics.PathParser;
 import androidx.core.view.animation.PathInterpolatorCompat;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.resources.MaterialAttributes;
+import com.tagcommander.lib.p000serverside.schemas.TCEventPropertiesNames;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class MotionUtils {
     public static int resolveThemeDuration(@NonNull Context context, @AttrRes int i, int i2) {
         return MaterialAttributes.resolveInteger(context, i, i2);
@@ -41,14 +41,14 @@ public class MotionUtils {
             }
             return PathInterpolatorCompat.create(getLegacyControlPoint(strArrSplit, 0), getLegacyControlPoint(strArrSplit, 1), getLegacyControlPoint(strArrSplit, 2), getLegacyControlPoint(strArrSplit, 3));
         }
-        if (isLegacyEasingType(str, "path")) {
-            return PathInterpolatorCompat.create(PathParser.createPathFromPathData(getLegacyEasingContent(str, "path")));
+        if (isLegacyEasingType(str, TCEventPropertiesNames.TCE_PATH)) {
+            return PathInterpolatorCompat.create(PathParser.createPathFromPathData(getLegacyEasingContent(str, TCEventPropertiesNames.TCE_PATH)));
         }
         throw new IllegalArgumentException("Invalid motion easing type: " + str);
     }
 
     private static boolean isLegacyEasingAttribute(String str) {
-        return isLegacyEasingType(str, "cubic-bezier") || isLegacyEasingType(str, "path");
+        return isLegacyEasingType(str, "cubic-bezier") || isLegacyEasingType(str, TCEventPropertiesNames.TCE_PATH);
     }
 
     private static boolean isLegacyEasingType(String str, String str2) {
@@ -64,7 +64,7 @@ public class MotionUtils {
 
     private static float getLegacyControlPoint(String[] strArr, int i) {
         float f = Float.parseFloat(strArr[i]);
-        if (f >= BitmapDescriptorFactory.HUE_RED && f <= 1.0f) {
+        if (f >= 0.0f && f <= 1.0f) {
             return f;
         }
         throw new IllegalArgumentException("Motion easing control point value must be between 0 and 1; instead got: " + f);

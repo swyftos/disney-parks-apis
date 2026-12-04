@@ -2,7 +2,7 @@ package org.bouncycastle.pqc.crypto.lms;
 
 import org.bouncycastle.util.Encodable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 class LMSSignedPubKey implements Encodable {
     private final LMSPublicKeyParameters publicKey;
     private final LMSSignature signature;

@@ -1,23 +1,23 @@
 package com.fasterxml.jackson.databind.jsonFormatVisitors;
 
-import androidx.autofill.HintConstants;
-import com.ReactNativeBlobUtil.ReactNativeBlobUtilConst;
+import com.facebook.react.uimanager.ViewProps;
 import com.fasterxml.jackson.annotation.JsonValue;
+import com.google.android.gms.common.Scopes;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public enum JsonValueFormat {
-    COLOR("color"),
+    COLOR(ViewProps.COLOR),
     DATE("date"),
     DATE_TIME("date-time"),
-    EMAIL("email"),
+    EMAIL(Scopes.EMAIL),
     HOST_NAME("host-name"),
     IP_ADDRESS("ip-address"),
     IPV6("ipv6"),
-    PHONE(HintConstants.AUTOFILL_HINT_PHONE),
+    PHONE("phone"),
     REGEX("regex"),
     STYLE("style"),
     TIME("time"),
-    URI(ReactNativeBlobUtilConst.DATA_ENCODE_URI),
+    URI("uri"),
     UTC_MILLISEC("utc-millisec"),
     UUID("uuid");
 

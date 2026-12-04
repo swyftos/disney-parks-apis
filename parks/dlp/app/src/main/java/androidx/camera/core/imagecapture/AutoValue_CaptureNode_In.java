@@ -5,8 +5,8 @@ import androidx.camera.core.ImageReaderProxyProvider;
 import androidx.camera.core.processing.Edge;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
-final class AutoValue_CaptureNode_In extends CaptureNode.AbstractC0234In {
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
+final class AutoValue_CaptureNode_In extends CaptureNode.In {
     private final Edge errorEdge;
     private final ImageReaderProxyProvider imageReaderProxyProvider;
     private final int inputFormat;
@@ -41,47 +41,47 @@ final class AutoValue_CaptureNode_In extends CaptureNode.AbstractC0234In {
         this.errorEdge = edge2;
     }
 
-    @Override // androidx.camera.core.imagecapture.CaptureNode.AbstractC0234In
+    @Override // androidx.camera.core.imagecapture.CaptureNode.In
     Size getSize() {
         return this.size;
     }
 
-    @Override // androidx.camera.core.imagecapture.CaptureNode.AbstractC0234In
+    @Override // androidx.camera.core.imagecapture.CaptureNode.In
     int getInputFormat() {
         return this.inputFormat;
     }
 
-    @Override // androidx.camera.core.imagecapture.CaptureNode.AbstractC0234In
+    @Override // androidx.camera.core.imagecapture.CaptureNode.In
     List getOutputFormats() {
         return this.outputFormats;
     }
 
-    @Override // androidx.camera.core.imagecapture.CaptureNode.AbstractC0234In
+    @Override // androidx.camera.core.imagecapture.CaptureNode.In
     boolean isVirtualCamera() {
         return this.virtualCamera;
     }
 
-    @Override // androidx.camera.core.imagecapture.CaptureNode.AbstractC0234In
+    @Override // androidx.camera.core.imagecapture.CaptureNode.In
     ImageReaderProxyProvider getImageReaderProxyProvider() {
         return this.imageReaderProxyProvider;
     }
 
-    @Override // androidx.camera.core.imagecapture.CaptureNode.AbstractC0234In
+    @Override // androidx.camera.core.imagecapture.CaptureNode.In
     Size getPostviewSize() {
         return this.postviewSize;
     }
 
-    @Override // androidx.camera.core.imagecapture.CaptureNode.AbstractC0234In
+    @Override // androidx.camera.core.imagecapture.CaptureNode.In
     int getPostviewImageFormat() {
         return this.postviewImageFormat;
     }
 
-    @Override // androidx.camera.core.imagecapture.CaptureNode.AbstractC0234In
+    @Override // androidx.camera.core.imagecapture.CaptureNode.In
     Edge getRequestEdge() {
         return this.requestEdge;
     }
 
-    @Override // androidx.camera.core.imagecapture.CaptureNode.AbstractC0234In
+    @Override // androidx.camera.core.imagecapture.CaptureNode.In
     Edge getErrorEdge() {
         return this.errorEdge;
     }
@@ -96,11 +96,11 @@ final class AutoValue_CaptureNode_In extends CaptureNode.AbstractC0234In {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof CaptureNode.AbstractC0234In)) {
+        if (!(obj instanceof CaptureNode.In)) {
             return false;
         }
-        CaptureNode.AbstractC0234In abstractC0234In = (CaptureNode.AbstractC0234In) obj;
-        return this.size.equals(abstractC0234In.getSize()) && this.inputFormat == abstractC0234In.getInputFormat() && this.outputFormats.equals(abstractC0234In.getOutputFormats()) && this.virtualCamera == abstractC0234In.isVirtualCamera() && ((imageReaderProxyProvider = this.imageReaderProxyProvider) != null ? imageReaderProxyProvider.equals(abstractC0234In.getImageReaderProxyProvider()) : abstractC0234In.getImageReaderProxyProvider() == null) && ((size = this.postviewSize) != null ? size.equals(abstractC0234In.getPostviewSize()) : abstractC0234In.getPostviewSize() == null) && this.postviewImageFormat == abstractC0234In.getPostviewImageFormat() && this.requestEdge.equals(abstractC0234In.getRequestEdge()) && this.errorEdge.equals(abstractC0234In.getErrorEdge());
+        CaptureNode.In in = (CaptureNode.In) obj;
+        return this.size.equals(in.getSize()) && this.inputFormat == in.getInputFormat() && this.outputFormats.equals(in.getOutputFormats()) && this.virtualCamera == in.isVirtualCamera() && ((imageReaderProxyProvider = this.imageReaderProxyProvider) != null ? imageReaderProxyProvider.equals(in.getImageReaderProxyProvider()) : in.getImageReaderProxyProvider() == null) && ((size = this.postviewSize) != null ? size.equals(in.getPostviewSize()) : in.getPostviewSize() == null) && this.postviewImageFormat == in.getPostviewImageFormat() && this.requestEdge.equals(in.getRequestEdge()) && this.errorEdge.equals(in.getErrorEdge());
     }
 
     public int hashCode() {

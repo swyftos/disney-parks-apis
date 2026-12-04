@@ -3,7 +3,7 @@ package expo.modules.core;
 import expo.modules.core.interfaces.CodedThrowable;
 import kotlin.Deprecated;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @Deprecated(message = "AsyncFunction will crash when called. Use expo.modules.kotlin.Promise instead")
 public interface Promise {
     public static final String UNKNOWN_ERROR = "E_UNKNOWN_ERROR";

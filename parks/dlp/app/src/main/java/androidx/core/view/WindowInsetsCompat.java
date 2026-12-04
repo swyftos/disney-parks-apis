@@ -18,7 +18,7 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class WindowInsetsCompat {
     public static final WindowInsetsCompat CONSUMED;
     private final Impl mImpl;
@@ -148,12 +148,12 @@ public class WindowInsetsCompat {
 
     @Deprecated
     public WindowInsetsCompat replaceSystemWindowInsets(int i, int i2, int i3, int i4) {
-        return new Builder(this).setSystemWindowInsets(Insets.m101of(i, i2, i3, i4)).build();
+        return new Builder(this).setSystemWindowInsets(Insets.of(i, i2, i3, i4)).build();
     }
 
     @Deprecated
     public WindowInsetsCompat replaceSystemWindowInsets(Rect rect) {
-        return new Builder(this).setSystemWindowInsets(Insets.m102of(rect)).build();
+        return new Builder(this).setSystemWindowInsets(Insets.of(rect)).build();
     }
 
     @Deprecated
@@ -442,18 +442,18 @@ public class WindowInsetsCompat {
             DisplayCutoutCompat displayCutout;
             if (i == 1) {
                 if (z) {
-                    return Insets.m101of(0, Math.max(getRootStableInsets().top, getSystemWindowInsets().top), 0, 0);
+                    return Insets.of(0, Math.max(getRootStableInsets().top, getSystemWindowInsets().top), 0, 0);
                 }
                 if ((this.mSystemUiVisibility & 4) != 0) {
                     return Insets.NONE;
                 }
-                return Insets.m101of(0, getSystemWindowInsets().top, 0, 0);
+                return Insets.of(0, getSystemWindowInsets().top, 0, 0);
             }
             if (i == 2) {
                 if (z) {
                     Insets rootStableInsets = getRootStableInsets();
                     Insets stableInsets2 = getStableInsets();
-                    return Insets.m101of(Math.max(rootStableInsets.left, stableInsets2.left), 0, Math.max(rootStableInsets.right, stableInsets2.right), Math.max(rootStableInsets.bottom, stableInsets2.bottom));
+                    return Insets.of(Math.max(rootStableInsets.left, stableInsets2.left), 0, Math.max(rootStableInsets.right, stableInsets2.right), Math.max(rootStableInsets.bottom, stableInsets2.bottom));
                 }
                 if ((this.mSystemUiVisibility & 2) != 0) {
                     return Insets.NONE;
@@ -465,7 +465,7 @@ public class WindowInsetsCompat {
                 if (stableInsets != null) {
                     iMin = Math.min(iMin, stableInsets.bottom);
                 }
-                return Insets.m101of(systemWindowInsets.left, 0, systemWindowInsets.right, iMin);
+                return Insets.of(systemWindowInsets.left, 0, systemWindowInsets.right, iMin);
             }
             if (i != 8) {
                 if (i == 16) {
@@ -485,7 +485,7 @@ public class WindowInsetsCompat {
                         displayCutout = getDisplayCutout();
                     }
                     if (displayCutout != null) {
-                        return Insets.m101of(displayCutout.getSafeInsetLeft(), displayCutout.getSafeInsetTop(), displayCutout.getSafeInsetRight(), displayCutout.getSafeInsetBottom());
+                        return Insets.of(displayCutout.getSafeInsetLeft(), displayCutout.getSafeInsetTop(), displayCutout.getSafeInsetRight(), displayCutout.getSafeInsetBottom());
                     }
                     return Insets.NONE;
                 }
@@ -500,11 +500,11 @@ public class WindowInsetsCompat {
             Insets rootStableInsets2 = getRootStableInsets();
             int i3 = systemWindowInsets2.bottom;
             if (i3 > rootStableInsets2.bottom) {
-                return Insets.m101of(0, 0, 0, i3);
+                return Insets.of(0, 0, 0, i3);
             }
             Insets insets = this.mRootViewVisibleInsets;
             if (insets != null && !insets.equals(Insets.NONE) && (i2 = this.mRootViewVisibleInsets.bottom) > rootStableInsets2.bottom) {
-                return Insets.m101of(0, 0, 0, i2);
+                return Insets.of(0, 0, 0, i2);
             }
             return Insets.NONE;
         }
@@ -524,7 +524,7 @@ public class WindowInsetsCompat {
         @Override // androidx.core.view.WindowInsetsCompat.Impl
         final Insets getSystemWindowInsets() {
             if (this.mSystemWindowInsets == null) {
-                this.mSystemWindowInsets = Insets.m101of(this.mPlatformInsets.getSystemWindowInsetLeft(), this.mPlatformInsets.getSystemWindowInsetTop(), this.mPlatformInsets.getSystemWindowInsetRight(), this.mPlatformInsets.getSystemWindowInsetBottom());
+                this.mSystemWindowInsets = Insets.of(this.mPlatformInsets.getSystemWindowInsetLeft(), this.mPlatformInsets.getSystemWindowInsetTop(), this.mPlatformInsets.getSystemWindowInsetRight(), this.mPlatformInsets.getSystemWindowInsetBottom());
             }
             return this.mSystemWindowInsets;
         }
@@ -593,7 +593,7 @@ public class WindowInsetsCompat {
                     }
                     Rect rect = (Rect) sVisibleInsetsField.get(sAttachInfoField.get(objInvoke));
                     if (rect != null) {
-                        return Insets.m102of(rect);
+                        return Insets.of(rect);
                     }
                     return null;
                 } catch (ReflectiveOperationException e) {
@@ -666,7 +666,7 @@ public class WindowInsetsCompat {
         @Override // androidx.core.view.WindowInsetsCompat.Impl
         final Insets getStableInsets() {
             if (this.mStableInsets == null) {
-                this.mStableInsets = Insets.m101of(this.mPlatformInsets.getStableInsetLeft(), this.mPlatformInsets.getStableInsetTop(), this.mPlatformInsets.getStableInsetRight(), this.mPlatformInsets.getStableInsetBottom());
+                this.mStableInsets = Insets.of(this.mPlatformInsets.getStableInsetLeft(), this.mPlatformInsets.getStableInsetTop(), this.mPlatformInsets.getStableInsetRight(), this.mPlatformInsets.getStableInsetBottom());
             }
             return this.mStableInsets;
         }
@@ -763,7 +763,7 @@ public class WindowInsetsCompat {
         int iMax2 = Math.max(0, insets.top - i2);
         int iMax3 = Math.max(0, insets.right - i3);
         int iMax4 = Math.max(0, insets.bottom - i4);
-        return (iMax == i && iMax2 == i2 && iMax3 == i3 && iMax4 == i4) ? insets : Insets.m101of(iMax, iMax2, iMax3, iMax4);
+        return (iMax == i && iMax2 == i2 && iMax3 == i3 && iMax4 == i4) ? insets : Insets.of(iMax, iMax2, iMax3, iMax4);
     }
 
     private static class Impl30 extends Impl29 {

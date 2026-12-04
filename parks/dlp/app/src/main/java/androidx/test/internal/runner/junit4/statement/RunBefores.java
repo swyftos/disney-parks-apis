@@ -5,7 +5,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.junit.runners.model.FrameworkMethod;
 import org.junit.runners.model.Statement;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class RunBefores extends UiThreadStatement {
     private final List befores;
     private final Statement next;
@@ -18,7 +18,7 @@ public class RunBefores extends UiThreadStatement {
         this.target = obj;
     }
 
-    @Override // androidx.test.internal.runner.junit4.statement.UiThreadStatement, org.junit.runners.model.Statement
+    @Override // androidx.test.internal.runner.junit4.statement.UiThreadStatement
     public void evaluate() throws Throwable {
         final AtomicReference atomicReference = new AtomicReference();
         for (final FrameworkMethod frameworkMethod : this.befores) {

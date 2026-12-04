@@ -1,9 +1,8 @@
 package com.google.android.datatransport.runtime.scheduling.persistence;
 
 import android.database.sqlite.SQLiteDatabase;
-import com.contentsquare.android.core.utils.UriBuilder;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final /* synthetic */ class SQLiteEventStore$$Lambda$13 implements SQLiteEventStore.Function {
     private final long arg$1;
 
@@ -17,6 +16,6 @@ final /* synthetic */ class SQLiteEventStore$$Lambda$13 implements SQLiteEventSt
 
     @Override // com.google.android.datatransport.runtime.scheduling.persistence.SQLiteEventStore.Function
     public Object apply(Object obj) {
-        return Integer.valueOf(((SQLiteDatabase) obj).delete(UriBuilder.ANALYTICS_EVENT_ENDPOINT, "timestamp_ms < ?", new String[]{String.valueOf(this.arg$1)}));
+        return SQLiteEventStore.lambda$cleanUp$10(this.arg$1, (SQLiteDatabase) obj);
     }
 }

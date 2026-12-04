@@ -8,8 +8,9 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.deser.imp
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.introspect.AnnotatedParameter;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.introspect.AnnotatedWithParams;
 import java.io.IOException;
+import org.picocontainer.Characteristics;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class ValueInstantiator {
 
     public interface Gettable {
@@ -143,10 +144,10 @@ public abstract class ValueInstantiator {
     protected Object _createFromStringFallbacks(DeserializationContext deserializationContext, String str) throws IOException {
         if (canCreateFromBoolean()) {
             String strTrim = str.trim();
-            if ("true".equals(strTrim)) {
+            if (Characteristics.TRUE.equals(strTrim)) {
                 return createFromBoolean(deserializationContext, true);
             }
-            if ("false".equals(strTrim)) {
+            if (Characteristics.FALSE.equals(strTrim)) {
                 return createFromBoolean(deserializationContext, false);
             }
         }

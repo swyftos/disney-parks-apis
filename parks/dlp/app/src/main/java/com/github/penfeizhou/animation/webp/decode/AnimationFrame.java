@@ -8,11 +8,11 @@ import android.graphics.PorterDuff;
 import android.graphics.PorterDuffXfermode;
 import android.graphics.Rect;
 import com.github.penfeizhou.animation.decode.Frame;
-import com.github.penfeizhou.animation.webp.p033io.WebPReader;
-import com.github.penfeizhou.animation.webp.p033io.WebPWriter;
+import com.github.penfeizhou.animation.webp.io.WebPReader;
+import com.github.penfeizhou.animation.webp.io.WebPWriter;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class AnimationFrame extends Frame<WebPReader, WebPWriter> {
     final boolean blendingMethod;
     final boolean disposalMethod;
@@ -47,7 +47,7 @@ public class AnimationFrame extends Frame<WebPReader, WebPWriter> {
         webPWriter.putFourCC("RIFF");
         webPWriter.putUInt32(i);
         webPWriter.putFourCC("WEBP");
-        webPWriter.putUInt32(VP8XChunk.f3446ID);
+        webPWriter.putUInt32(VP8XChunk.ID);
         webPWriter.putUInt32(10);
         webPWriter.putByte((byte) (this.useAlpha ? 16 : 0));
         webPWriter.putUInt24(0);

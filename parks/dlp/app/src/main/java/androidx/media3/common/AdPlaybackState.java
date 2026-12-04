@@ -9,7 +9,6 @@ import androidx.annotation.Nullable;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
-import ch.qos.logback.core.CoreConstants;
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
@@ -17,9 +16,8 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.ArrayList;
 import java.util.Arrays;
-import org.bouncycastle.pqc.math.linearalgebra.Matrix;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class AdPlaybackState {
     public static final int AD_STATE_AVAILABLE = 1;
@@ -35,7 +33,7 @@ public final class AdPlaybackState {
     public final Object adsId;
     public final long contentDurationUs;
     public final int removedAdGroupCount;
-    public static final AdPlaybackState NONE = new AdPlaybackState(null, new AdGroup[0], 0, C0740C.TIME_UNSET, 0);
+    public static final AdPlaybackState NONE = new AdPlaybackState(null, new AdGroup[0], 0, C.TIME_UNSET, 0);
     private static final AdGroup REMOVED_AD_GROUP = new AdGroup(0).withAdCount(0);
     private static final String FIELD_AD_GROUPS = Util.intToStringMaxRadix(1);
     private static final String FIELD_AD_RESUME_POSITION_US = Util.intToStringMaxRadix(2);
@@ -293,7 +291,7 @@ public final class AdPlaybackState {
             int length = jArr.length;
             int iMax = Math.max(i, length);
             long[] jArrCopyOf = Arrays.copyOf(jArr, iMax);
-            Arrays.fill(jArrCopyOf, length, iMax, C0740C.TIME_UNSET);
+            Arrays.fill(jArrCopyOf, length, iMax, C.TIME_UNSET);
             return jArrCopyOf;
         }
 
@@ -363,7 +361,7 @@ public final class AdPlaybackState {
     }
 
     public AdPlaybackState(Object obj, long... jArr) {
-        this(obj, createEmptyAdGroups(jArr), 0L, C0740C.TIME_UNSET, 0);
+        this(obj, createEmptyAdGroups(jArr), 0L, C.TIME_UNSET, 0);
     }
 
     private AdPlaybackState(Object obj, AdGroup[] adGroupArr, long j, long j2, int i) {
@@ -399,7 +397,7 @@ public final class AdPlaybackState {
         if (j == Long.MIN_VALUE) {
             return -1;
         }
-        if (j2 != C0740C.TIME_UNSET && j >= j2) {
+        if (j2 != C.TIME_UNSET && j >= j2) {
             return -1;
         }
         int i = this.removedAdGroupCount;
@@ -670,7 +668,7 @@ public final class AdPlaybackState {
                 if (i3 == 0) {
                     sb.append('_');
                 } else if (i3 == 1) {
-                    sb.append(Matrix.MATRIX_TYPE_RANDOM_REGULAR);
+                    sb.append('R');
                 } else if (i3 == 2) {
                     sb.append('S');
                 } else if (i3 == 3) {
@@ -682,7 +680,7 @@ public final class AdPlaybackState {
                 }
                 sb.append(", durationUs=");
                 sb.append(this.adGroups[i].durationsUs[i2]);
-                sb.append(CoreConstants.RIGHT_PARENTHESIS_CHAR);
+                sb.append(')');
                 if (i2 < this.adGroups[i].states.length - 1) {
                     sb.append(", ");
                 }
@@ -703,7 +701,7 @@ public final class AdPlaybackState {
         AdGroup adGroup = getAdGroup(i);
         long j3 = adGroup.timeUs;
         if (j3 == Long.MIN_VALUE) {
-            return j2 == C0740C.TIME_UNSET || (adGroup.isServerSideInserted && adGroup.count == -1) || j < j2;
+            return j2 == C.TIME_UNSET || (adGroup.isServerSideInserted && adGroup.count == -1) || j < j2;
         }
         return j < j3;
     }

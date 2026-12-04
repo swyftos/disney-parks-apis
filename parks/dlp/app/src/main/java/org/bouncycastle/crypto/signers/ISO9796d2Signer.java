@@ -1,6 +1,6 @@
 package org.bouncycastle.crypto.signers;
 
-import com.google.common.base.Ascii;
+import org.bouncycastle.bcpg.sig.RevocationReasonTags;
 import org.bouncycastle.crypto.AsymmetricBlockCipher;
 import org.bouncycastle.crypto.CipherParameters;
 import org.bouncycastle.crypto.CryptoException;
@@ -10,7 +10,7 @@ import org.bouncycastle.crypto.SignerWithRecovery;
 import org.bouncycastle.crypto.params.RSAKeyParameters;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ISO9796d2Signer implements SignerWithRecovery {
     public static final int TRAILER_IMPLICIT = 188;
     public static final int TRAILER_RIPEMD128 = 13004;
@@ -133,7 +133,7 @@ public class ISO9796d2Signer implements SignerWithRecovery {
             }
             byte[] bArr5 = this.block;
             bArr5[i8] = (byte) (bArr5[i8] ^ 1);
-            bArr5[0] = Ascii.f3535VT;
+            bArr5[0] = 11;
             bArr5[0] = (byte) (11 | i3);
         } else {
             byte[] bArr6 = this.block;
@@ -228,7 +228,7 @@ public class ISO9796d2Signer implements SignerWithRecovery {
         if (((bArrProcessBlock[0] & 192) ^ 64) != 0) {
             throw new InvalidCipherTextException("malformed signature");
         }
-        if (((bArrProcessBlock[bArrProcessBlock.length - 1] & Ascii.f3531SI) ^ 12) != 0) {
+        if (((bArrProcessBlock[bArrProcessBlock.length - 1] & 15) ^ 12) != 0) {
             throw new InvalidCipherTextException("malformed signature");
         }
         if (((bArrProcessBlock[bArrProcessBlock.length - 1] & 255) ^ 188) == 0) {
@@ -246,7 +246,7 @@ public class ISO9796d2Signer implements SignerWithRecovery {
             }
         }
         int i3 = 0;
-        while (i3 != bArrProcessBlock.length && ((bArrProcessBlock[i3] & Ascii.f3531SI) ^ 10) != 0) {
+        while (i3 != bArrProcessBlock.length && ((bArrProcessBlock[i3] & 15) ^ 10) != 0) {
             i3++;
         }
         int i4 = i3 + 1;
@@ -254,7 +254,7 @@ public class ISO9796d2Signer implements SignerWithRecovery {
         if (length <= 0) {
             throw new InvalidCipherTextException("malformed block");
         }
-        if ((bArrProcessBlock[0] & 32) == 0) {
+        if ((bArrProcessBlock[0] & RevocationReasonTags.USER_NO_LONGER_VALID) == 0) {
             this.fullMessage = true;
             byte[] bArr2 = new byte[length];
             this.recoveredMessage = bArr2;
@@ -294,7 +294,7 @@ public class ISO9796d2Signer implements SignerWithRecovery {
             this.preSig = null;
             this.preBlock = null;
         }
-        if (((bArrProcessBlock[0] & 192) ^ 64) == 0 && ((bArrProcessBlock[bArrProcessBlock.length - 1] & Ascii.f3531SI) ^ 12) == 0) {
+        if (((bArrProcessBlock[0] & 192) ^ 64) == 0 && ((bArrProcessBlock[bArrProcessBlock.length - 1] & 15) ^ 12) == 0) {
             if (((bArrProcessBlock[bArrProcessBlock.length - 1] & 255) ^ 188) == 0) {
                 i = 1;
             } else {
@@ -310,7 +310,7 @@ public class ISO9796d2Signer implements SignerWithRecovery {
                 }
             }
             int i3 = 0;
-            while (i3 != bArrProcessBlock.length && ((bArrProcessBlock[i3] & Ascii.f3531SI) ^ 10) != 0) {
+            while (i3 != bArrProcessBlock.length && ((bArrProcessBlock[i3] & 15) ^ 10) != 0) {
                 i3++;
             }
             int i4 = i3 + 1;
@@ -321,7 +321,7 @@ public class ISO9796d2Signer implements SignerWithRecovery {
             if (i5 <= 0) {
                 return returnFalse(bArrProcessBlock);
             }
-            if ((bArrProcessBlock[0] & 32) == 0) {
+            if ((bArrProcessBlock[0] & RevocationReasonTags.USER_NO_LONGER_VALID) == 0) {
                 this.fullMessage = true;
                 if (this.messageLength > i5) {
                     return returnFalse(bArrProcessBlock);

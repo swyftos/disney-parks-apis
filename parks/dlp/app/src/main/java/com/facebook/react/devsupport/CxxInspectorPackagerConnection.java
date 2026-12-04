@@ -14,7 +14,7 @@ import okhttp3.Response;
 import okhttp3.WebSocket;
 import okhttp3.WebSocketListener;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 class CxxInspectorPackagerConnection implements IInspectorPackagerConnection {
 
     @DoNotStrip
@@ -85,7 +85,6 @@ class CxxInspectorPackagerConnection implements IInspectorPackagerConnection {
             Request.Builder builderUrl = new Request.Builder().url(str);
             OkHttp3.Request.Builder.build.Enter(builderUrl);
             final WebSocket webSocketNewWebSocket = this.mHttpClient.newWebSocket(builderUrl.build(), new WebSocketListener() { // from class: com.facebook.react.devsupport.CxxInspectorPackagerConnection.DelegateImpl.1
-                @Override // okhttp3.WebSocketListener
                 public void onFailure(WebSocket webSocket, final Throwable th, @Nullable Response response) {
                     DelegateImpl.this.scheduleCallback(new Runnable() { // from class: com.facebook.react.devsupport.CxxInspectorPackagerConnection.DelegateImpl.1.1
                         @Override // java.lang.Runnable
@@ -101,7 +100,6 @@ class CxxInspectorPackagerConnection implements IInspectorPackagerConnection {
                     }, 0L);
                 }
 
-                @Override // okhttp3.WebSocketListener
                 public void onMessage(WebSocket webSocket, final String str2) {
                     DelegateImpl.this.scheduleCallback(new Runnable() { // from class: com.facebook.react.devsupport.CxxInspectorPackagerConnection.DelegateImpl.1.2
                         @Override // java.lang.Runnable
@@ -111,7 +109,6 @@ class CxxInspectorPackagerConnection implements IInspectorPackagerConnection {
                     }, 0L);
                 }
 
-                @Override // okhttp3.WebSocketListener
                 public void onOpen(WebSocket webSocket, Response response) {
                     DelegateImpl.this.scheduleCallback(new Runnable() { // from class: com.facebook.react.devsupport.CxxInspectorPackagerConnection.DelegateImpl.1.3
                         @Override // java.lang.Runnable
@@ -121,7 +118,6 @@ class CxxInspectorPackagerConnection implements IInspectorPackagerConnection {
                     }, 0L);
                 }
 
-                @Override // okhttp3.WebSocketListener
                 public void onClosed(WebSocket webSocket, int i, String str2) {
                     DelegateImpl.this.scheduleCallback(new Runnable() { // from class: com.facebook.react.devsupport.CxxInspectorPackagerConnection.DelegateImpl.1.4
                         @Override // java.lang.Runnable

@@ -10,22 +10,21 @@ import androidx.media3.exoplayer.upstream.Allocator;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 import java.io.IOException;
-import java.util.Collection;
 import java.util.List;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public class FilteringMediaSource extends WrappingMediaSource {
     private final ImmutableSet trackTypes;
 
     public FilteringMediaSource(MediaSource mediaSource, int i) {
-        this(mediaSource, ImmutableSet.m1564of(Integer.valueOf(i)));
+        this(mediaSource, (Set<Integer>) ImmutableSet.of(Integer.valueOf(i)));
     }
 
     public FilteringMediaSource(MediaSource mediaSource, Set<Integer> set) {
         super(mediaSource);
-        this.trackTypes = ImmutableSet.copyOf((Collection) set);
+        this.trackTypes = ImmutableSet.copyOf(set);
     }
 
     @Override // androidx.media3.exoplayer.source.WrappingMediaSource, androidx.media3.exoplayer.source.MediaSource

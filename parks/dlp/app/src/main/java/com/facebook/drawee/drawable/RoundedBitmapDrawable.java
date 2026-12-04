@@ -15,7 +15,7 @@ import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.lang.ref.WeakReference;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class RoundedBitmapDrawable extends RoundedDrawable {
     private static boolean sDefaultRepeatEdgePixels = false;

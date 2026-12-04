@@ -2,9 +2,8 @@ package com.google.android.gms.internal.mlkit_vision_barcode;
 
 import com.google.firebase.encoders.FieldDescriptor;
 import com.google.firebase.encoders.ObjectEncoder;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzjr implements ObjectEncoder {
     static final zzjr zza = new zzjr();
 
@@ -17,7 +16,7 @@ final class zzjr implements ObjectEncoder {
         zzfa zzfaVar2 = new zzfa();
         zzfaVar2.zza(2);
         builder2.withProperty(zzfaVar2.zzb()).build();
-        FieldDescriptor.Builder builder3 = FieldDescriptor.builder(TCEventPropertiesNames.TCP_BRAND);
+        FieldDescriptor.Builder builder3 = FieldDescriptor.builder("brand");
         zzfa zzfaVar3 = new zzfa();
         zzfaVar3.zza(3);
         builder3.withProperty(zzfaVar3.zzb()).build();
@@ -29,15 +28,15 @@ final class zzjr implements ObjectEncoder {
         zzfa zzfaVar5 = new zzfa();
         zzfaVar5.zza(5);
         builder5.withProperty(zzfaVar5.zzb()).build();
-        FieldDescriptor.Builder builder6 = FieldDescriptor.builder(TCEventPropertiesNames.TCD_MANUFACTURER);
+        FieldDescriptor.Builder builder6 = FieldDescriptor.builder("manufacturer");
         zzfa zzfaVar6 = new zzfa();
         zzfaVar6.zza(6);
         builder6.withProperty(zzfaVar6.zzb()).build();
-        FieldDescriptor.Builder builder7 = FieldDescriptor.builder(TCEventPropertiesNames.TCD_MODEL);
+        FieldDescriptor.Builder builder7 = FieldDescriptor.builder("model");
         zzfa zzfaVar7 = new zzfa();
         zzfaVar7.zza(7);
         builder7.withProperty(zzfaVar7.zzb()).build();
-        FieldDescriptor.Builder builder8 = FieldDescriptor.builder(TCEventPropertiesNames.TCI_PRODUCT);
+        FieldDescriptor.Builder builder8 = FieldDescriptor.builder("product");
         zzfa zzfaVar8 = new zzfa();
         zzfaVar8.zza(8);
         builder8.withProperty(zzfaVar8.zzb()).build();
@@ -58,7 +57,6 @@ final class zzjr implements ObjectEncoder {
     private zzjr() {
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoder
     public final /* bridge */ /* synthetic */ void encode(Object obj, Object obj2) {
         throw null;
     }

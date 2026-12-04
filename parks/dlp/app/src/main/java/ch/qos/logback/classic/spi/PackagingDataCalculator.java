@@ -1,10 +1,11 @@
 package ch.qos.logback.classic.spi;
 
+import ch.qos.logback.core.CoreConstants;
 import java.net.URL;
 import java.security.CodeSource;
 import java.util.HashMap;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class PackagingDataCalculator {
     static final StackTraceElementProxy[] STEP_ARRAY_TEMPLATE = new StackTraceElementProxy[0];
     HashMap cache = new HashMap();
@@ -55,7 +56,7 @@ public class PackagingDataCalculator {
             }
             String string = location.toString();
             String codeLocation = getCodeLocation(string, '/');
-            return codeLocation != null ? codeLocation : getCodeLocation(string, '\\');
+            return codeLocation != null ? codeLocation : getCodeLocation(string, CoreConstants.ESCAPE_CHAR);
         } catch (Exception unused) {
             return "na";
         }

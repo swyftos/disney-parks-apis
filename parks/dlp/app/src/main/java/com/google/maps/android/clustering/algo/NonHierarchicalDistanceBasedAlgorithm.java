@@ -1,6 +1,5 @@
 package com.google.maps.android.clustering.algo;
 
-import androidx.camera.video.AudioStats;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.maps.android.clustering.Cluster;
 import com.google.maps.android.clustering.ClusterItem;
@@ -16,12 +15,12 @@ import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class NonHierarchicalDistanceBasedAlgorithm<T extends ClusterItem> extends AbstractAlgorithm<T> {
     private static final SphericalMercatorProjection PROJECTION = new SphericalMercatorProjection(1.0d);
     private int mMaxDistance = 100;
     private final Collection mItems = new LinkedHashSet();
-    private final PointQuadTree mQuadTree = new PointQuadTree(AudioStats.AUDIO_AMPLITUDE_NONE, 1.0d, AudioStats.AUDIO_AMPLITUDE_NONE, 1.0d);
+    private final PointQuadTree mQuadTree = new PointQuadTree(0.0d, 1.0d, 0.0d, 1.0d);
 
     @Override // com.google.maps.android.clustering.algo.Algorithm
     public boolean addItem(T t) {
@@ -132,7 +131,7 @@ public class NonHierarchicalDistanceBasedAlgorithm<T extends ClusterItem> extend
                         if (collectionSearch.size() == 1) {
                             hashSet2.add(next);
                             hashSet.add(next);
-                            map.put(next, Double.valueOf(AudioStats.AUDIO_AMPLITUDE_NONE));
+                            map.put(next, Double.valueOf(0.0d));
                         } else {
                             StaticCluster staticCluster = new StaticCluster(((QuadItem) next).mClusterItem.getPosition());
                             hashSet2.add(staticCluster);
@@ -195,20 +194,20 @@ public class NonHierarchicalDistanceBasedAlgorithm<T extends ClusterItem> extend
     }
 
     private double distanceSquared(Point point, Point point2) {
-        double d = point.f3580x;
-        double d2 = point2.f3580x;
+        double d = point.x;
+        double d2 = point2.x;
         double d3 = (d - d2) * (d - d2);
-        double d4 = point.f3581y;
-        double d5 = point2.f3581y;
+        double d4 = point.y;
+        double d5 = point2.y;
         return d3 + ((d4 - d5) * (d4 - d5));
     }
 
     private Bounds createBoundsFromSpan(Point point, double d) {
         double d2 = d / 2.0d;
-        double d3 = point.f3580x;
+        double d3 = point.x;
         double d4 = d3 - d2;
         double d5 = d3 + d2;
-        double d6 = point.f3581y;
+        double d6 = point.y;
         return new Bounds(d4, d5, d6 - d2, d6 + d2);
     }
 

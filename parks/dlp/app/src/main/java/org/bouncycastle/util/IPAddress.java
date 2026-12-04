@@ -1,8 +1,6 @@
 package org.bouncycastle.util;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
-
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class IPAddress {
     private static boolean isMaskValue(String str, int i) {
         try {
@@ -22,7 +20,7 @@ public class IPAddress {
         if (str.length() == 0) {
             return false;
         }
-        String str2 = str + InstructionFileId.DOT;
+        String str2 = str + ".";
         int i = 0;
         int i2 = 0;
         while (i < str2.length() && (iIndexOf = str2.indexOf(46, i)) > i) {

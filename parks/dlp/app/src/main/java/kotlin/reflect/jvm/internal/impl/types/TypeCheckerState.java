@@ -18,7 +18,7 @@ import kotlin.reflect.jvm.internal.impl.utils.SmartSet;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nAbstractTypeChecker.kt\nKotlin\n*S Kotlin\n*F\n+ 1 AbstractTypeChecker.kt\norg/jetbrains/kotlin/types/TypeCheckerState\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,860:1\n1#2:861\n*E\n"})
 public class TypeCheckerState {
     private final boolean allowedTypeVariable;
@@ -41,28 +41,28 @@ public class TypeCheckerState {
     }
 
     @Nullable
-    public Boolean addSubtypeConstraint(@NotNull KotlinTypeMarker subType, @NotNull KotlinTypeMarker superType, boolean z) {
-        Intrinsics.checkNotNullParameter(subType, "subType");
-        Intrinsics.checkNotNullParameter(superType, "superType");
+    public Boolean addSubtypeConstraint(@NotNull KotlinTypeMarker kotlinTypeMarker, @NotNull KotlinTypeMarker kotlinTypeMarker2, boolean z) {
+        Intrinsics.checkNotNullParameter(kotlinTypeMarker, "subType");
+        Intrinsics.checkNotNullParameter(kotlinTypeMarker2, "superType");
         return null;
     }
 
-    public boolean customIsSubtypeOf(@NotNull KotlinTypeMarker subType, @NotNull KotlinTypeMarker superType) {
-        Intrinsics.checkNotNullParameter(subType, "subType");
-        Intrinsics.checkNotNullParameter(superType, "superType");
+    public boolean customIsSubtypeOf(@NotNull KotlinTypeMarker kotlinTypeMarker, @NotNull KotlinTypeMarker kotlinTypeMarker2) {
+        Intrinsics.checkNotNullParameter(kotlinTypeMarker, "subType");
+        Intrinsics.checkNotNullParameter(kotlinTypeMarker2, "superType");
         return true;
     }
 
-    public TypeCheckerState(boolean z, boolean z2, boolean z3, @NotNull TypeSystemContext typeSystemContext, @NotNull AbstractTypePreparator kotlinTypePreparator, @NotNull AbstractTypeRefiner kotlinTypeRefiner) {
+    public TypeCheckerState(boolean z, boolean z2, boolean z3, @NotNull TypeSystemContext typeSystemContext, @NotNull AbstractTypePreparator abstractTypePreparator, @NotNull AbstractTypeRefiner abstractTypeRefiner) {
         Intrinsics.checkNotNullParameter(typeSystemContext, "typeSystemContext");
-        Intrinsics.checkNotNullParameter(kotlinTypePreparator, "kotlinTypePreparator");
-        Intrinsics.checkNotNullParameter(kotlinTypeRefiner, "kotlinTypeRefiner");
+        Intrinsics.checkNotNullParameter(abstractTypePreparator, "kotlinTypePreparator");
+        Intrinsics.checkNotNullParameter(abstractTypeRefiner, "kotlinTypeRefiner");
         this.isErrorTypeEqualsToAnything = z;
         this.isStubTypeEqualsToAnything = z2;
         this.allowedTypeVariable = z3;
         this.typeSystemContext = typeSystemContext;
-        this.kotlinTypePreparator = kotlinTypePreparator;
-        this.kotlinTypeRefiner = kotlinTypeRefiner;
+        this.kotlinTypePreparator = abstractTypePreparator;
+        this.kotlinTypeRefiner = abstractTypeRefiner;
     }
 
     public final boolean isErrorTypeEqualsToAnything() {
@@ -79,21 +79,21 @@ public class TypeCheckerState {
     }
 
     @NotNull
-    public final KotlinTypeMarker refineType(@NotNull KotlinTypeMarker type) {
-        Intrinsics.checkNotNullParameter(type, "type");
-        return this.kotlinTypeRefiner.refineType(type);
+    public final KotlinTypeMarker refineType(@NotNull KotlinTypeMarker kotlinTypeMarker) {
+        Intrinsics.checkNotNullParameter(kotlinTypeMarker, "type");
+        return this.kotlinTypeRefiner.refineType(kotlinTypeMarker);
     }
 
     @NotNull
-    public final KotlinTypeMarker prepareType(@NotNull KotlinTypeMarker type) {
-        Intrinsics.checkNotNullParameter(type, "type");
-        return this.kotlinTypePreparator.prepareType(type);
+    public final KotlinTypeMarker prepareType(@NotNull KotlinTypeMarker kotlinTypeMarker) {
+        Intrinsics.checkNotNullParameter(kotlinTypeMarker, "type");
+        return this.kotlinTypePreparator.prepareType(kotlinTypeMarker);
     }
 
     @NotNull
-    public LowerCapturedTypePolicy getLowerCapturedTypePolicy(@NotNull SimpleTypeMarker subType, @NotNull CapturedTypeMarker superType) {
-        Intrinsics.checkNotNullParameter(subType, "subType");
-        Intrinsics.checkNotNullParameter(superType, "superType");
+    public LowerCapturedTypePolicy getLowerCapturedTypePolicy(@NotNull SimpleTypeMarker simpleTypeMarker, @NotNull CapturedTypeMarker capturedTypeMarker) {
+        Intrinsics.checkNotNullParameter(simpleTypeMarker, "subType");
+        Intrinsics.checkNotNullParameter(capturedTypeMarker, "superType");
         return LowerCapturedTypePolicy.CHECK_SUBTYPE_AND_LOWER;
     }
 
@@ -107,10 +107,10 @@ public class TypeCheckerState {
         return typeCheckerState.addSubtypeConstraint(kotlinTypeMarker, kotlinTypeMarker2, z);
     }
 
-    public boolean runForkingPoint(@NotNull Function1<? super ForkPointContext, Unit> block) {
-        Intrinsics.checkNotNullParameter(block, "block");
+    public boolean runForkingPoint(@NotNull Function1<? super ForkPointContext, Unit> function1) {
+        Intrinsics.checkNotNullParameter(function1, "block");
         ForkPointContext.Default r0 = new ForkPointContext.Default();
-        block.invoke(r0);
+        function1.invoke(r0);
         return r0.getResult();
     }
 
@@ -125,12 +125,12 @@ public class TypeCheckerState {
             }
 
             @Override // kotlin.reflect.jvm.internal.impl.types.TypeCheckerState.ForkPointContext
-            public void fork(@NotNull Function0<Boolean> block) {
-                Intrinsics.checkNotNullParameter(block, "block");
+            public void fork(@NotNull Function0<Boolean> function0) {
+                Intrinsics.checkNotNullParameter(function0, "block");
                 if (this.result) {
                     return;
                 }
-                this.result = block.invoke().booleanValue();
+                this.result = ((Boolean) function0.invoke()).booleanValue();
             }
         }
     }
@@ -172,7 +172,7 @@ public class TypeCheckerState {
 
         @NotNull
         /* JADX INFO: renamed from: transformType */
-        public abstract SimpleTypeMarker mo5743transformType(@NotNull TypeCheckerState typeCheckerState, @NotNull KotlinTypeMarker kotlinTypeMarker);
+        public abstract SimpleTypeMarker mo37transformType(@NotNull TypeCheckerState typeCheckerState, @NotNull KotlinTypeMarker kotlinTypeMarker);
 
         private SupertypesPolicy() {
         }
@@ -188,14 +188,14 @@ public class TypeCheckerState {
 
             @Override // kotlin.reflect.jvm.internal.impl.types.TypeCheckerState.SupertypesPolicy
             /* JADX INFO: renamed from: transformType, reason: collision with other method in class */
-            public /* bridge */ /* synthetic */ SimpleTypeMarker mo5743transformType(TypeCheckerState typeCheckerState, KotlinTypeMarker kotlinTypeMarker) {
+            public /* bridge */ /* synthetic */ SimpleTypeMarker mo37transformType(TypeCheckerState typeCheckerState, KotlinTypeMarker kotlinTypeMarker) {
                 return (SimpleTypeMarker) transformType(typeCheckerState, kotlinTypeMarker);
             }
 
             @NotNull
-            public Void transformType(@NotNull TypeCheckerState state, @NotNull KotlinTypeMarker type) {
-                Intrinsics.checkNotNullParameter(state, "state");
-                Intrinsics.checkNotNullParameter(type, "type");
+            public Void transformType(@NotNull TypeCheckerState typeCheckerState, @NotNull KotlinTypeMarker kotlinTypeMarker) {
+                Intrinsics.checkNotNullParameter(typeCheckerState, "state");
+                Intrinsics.checkNotNullParameter(kotlinTypeMarker, "type");
                 throw new UnsupportedOperationException("Should not be called");
             }
         }
@@ -213,10 +213,10 @@ public class TypeCheckerState {
             @Override // kotlin.reflect.jvm.internal.impl.types.TypeCheckerState.SupertypesPolicy
             @NotNull
             /* JADX INFO: renamed from: transformType */
-            public SimpleTypeMarker mo5743transformType(@NotNull TypeCheckerState state, @NotNull KotlinTypeMarker type) {
-                Intrinsics.checkNotNullParameter(state, "state");
-                Intrinsics.checkNotNullParameter(type, "type");
-                return state.getTypeSystemContext().upperBoundIfFlexible(type);
+            public SimpleTypeMarker mo37transformType(@NotNull TypeCheckerState typeCheckerState, @NotNull KotlinTypeMarker kotlinTypeMarker) {
+                Intrinsics.checkNotNullParameter(typeCheckerState, "state");
+                Intrinsics.checkNotNullParameter(kotlinTypeMarker, "type");
+                return typeCheckerState.getTypeSystemContext().upperBoundIfFlexible(kotlinTypeMarker);
             }
         }
 
@@ -233,10 +233,10 @@ public class TypeCheckerState {
             @Override // kotlin.reflect.jvm.internal.impl.types.TypeCheckerState.SupertypesPolicy
             @NotNull
             /* JADX INFO: renamed from: transformType */
-            public SimpleTypeMarker mo5743transformType(@NotNull TypeCheckerState state, @NotNull KotlinTypeMarker type) {
-                Intrinsics.checkNotNullParameter(state, "state");
-                Intrinsics.checkNotNullParameter(type, "type");
-                return state.getTypeSystemContext().lowerBoundIfFlexible(type);
+            public SimpleTypeMarker mo37transformType(@NotNull TypeCheckerState typeCheckerState, @NotNull KotlinTypeMarker kotlinTypeMarker) {
+                Intrinsics.checkNotNullParameter(typeCheckerState, "state");
+                Intrinsics.checkNotNullParameter(kotlinTypeMarker, "type");
+                return typeCheckerState.getTypeSystemContext().lowerBoundIfFlexible(kotlinTypeMarker);
             }
         }
 
@@ -247,8 +247,8 @@ public class TypeCheckerState {
         }
     }
 
-    public final boolean isAllowedTypeVariable(@NotNull KotlinTypeMarker type) {
-        Intrinsics.checkNotNullParameter(type, "type");
-        return this.allowedTypeVariable && this.typeSystemContext.isTypeVariableType(type);
+    public final boolean isAllowedTypeVariable(@NotNull KotlinTypeMarker kotlinTypeMarker) {
+        Intrinsics.checkNotNullParameter(kotlinTypeMarker, "type");
+        return this.allowedTypeVariable && this.typeSystemContext.isTypeVariableType(kotlinTypeMarker);
     }
 }

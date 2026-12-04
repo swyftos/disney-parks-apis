@@ -8,7 +8,7 @@ import com.google.maps.android.data.Feature;
 import com.google.maps.android.data.Geometry;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class KmlPlacemark extends Feature {
     private final KmlStyle mInlineStyle;
     private final String mStyle;

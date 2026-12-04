@@ -6,7 +6,7 @@ import kotlin.ULong;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.markers.KMappedMarker;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class ULongProgressionIterator implements Iterator, KMappedMarker {
     private final long finalElement;
     private boolean hasNext;
@@ -29,13 +29,13 @@ final class ULongProgressionIterator implements Iterator, KMappedMarker {
             z = true;
         }
         this.hasNext = z;
-        this.step = ULong.m5337constructorimpl(j3);
+        this.step = ULong.m276constructorimpl(j3);
         this.next = this.hasNext ? j : j2;
     }
 
     @Override // java.util.Iterator
     public /* bridge */ /* synthetic */ Object next() {
-        return ULong.m5336boximpl(m5697nextsVKNKU());
+        return ULong.m275boximpl(m636nextsVKNKU());
     }
 
     @Override // java.util.Iterator
@@ -44,7 +44,7 @@ final class ULongProgressionIterator implements Iterator, KMappedMarker {
     }
 
     /* JADX INFO: renamed from: next-s-VKNKU, reason: not valid java name */
-    public long m5697nextsVKNKU() {
+    public long m636nextsVKNKU() {
         long j = this.next;
         if (j == this.finalElement) {
             if (!this.hasNext) {
@@ -52,7 +52,7 @@ final class ULongProgressionIterator implements Iterator, KMappedMarker {
             }
             this.hasNext = false;
         } else {
-            this.next = ULong.m5337constructorimpl(this.step + j);
+            this.next = ULong.m276constructorimpl(this.step + j);
         }
         return j;
     }

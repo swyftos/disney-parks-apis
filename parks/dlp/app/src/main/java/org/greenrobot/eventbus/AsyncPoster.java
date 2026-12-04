@@ -1,6 +1,6 @@
 package org.greenrobot.eventbus;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 class AsyncPoster implements Runnable, Poster {
     private final EventBus eventBus;
     private final PendingPostQueue queue = new PendingPostQueue();

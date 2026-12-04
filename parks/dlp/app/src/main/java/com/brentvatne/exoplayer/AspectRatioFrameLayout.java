@@ -4,14 +4,13 @@ import android.content.Context;
 import android.view.View;
 import android.widget.FrameLayout;
 import androidx.media3.common.Format;
-import com.facebook.react.uimanager.ViewProps;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import ch.qos.logback.core.CoreConstants;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes2.dex */
-@Metadata(m1835d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0007\n\u0002\b\u0005\n\u0002\u0010\b\n\u0002\b\u0006\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\u0018\u0000 \u001b2\u00020\u0001:\u0001\u001bB\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0006\u0010\u0013\u001a\u00020\u0014J\u0018\u0010\u0015\u001a\u00020\u00142\u0006\u0010\u0016\u001a\u00020\r2\u0006\u0010\u0017\u001a\u00020\rH\u0014J\u000e\u0010\u0018\u001a\u00020\u00142\u0006\u0010\u0019\u001a\u00020\u001aR$\u0010\b\u001a\u00020\u00072\u0006\u0010\u0006\u001a\u00020\u0007@FX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\t\u0010\n\"\u0004\b\u000b\u0010\fR$\u0010\u000e\u001a\u00020\r2\u0006\u0010\u0006\u001a\u00020\r@FX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u000f\u0010\u0010\"\u0004\b\u0011\u0010\u0012¨\u0006\u001c"}, m1836d2 = {"Lcom/brentvatne/exoplayer/AspectRatioFrameLayout;", "Landroid/widget/FrameLayout;", "context", "Landroid/content/Context;", "<init>", "(Landroid/content/Context;)V", "value", "", "videoAspectRatio", "getVideoAspectRatio", "()F", "setVideoAspectRatio", "(F)V", "", ViewProps.RESIZE_MODE, "getResizeMode", "()I", "setResizeMode", "(I)V", "invalidateAspectRatio", "", "onMeasure", "widthMeasureSpec", "heightMeasureSpec", "updateAspectRatio", "format", "Landroidx/media3/common/Format;", "Companion", "react-native-video_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0007\n\u0002\b\u0005\n\u0002\u0010\b\n\u0002\b\u0006\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\u0018\u0000 \u001b2\u00020\u0001:\u0001\u001bB\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0006\u0010\u0013\u001a\u00020\u0014J\u0018\u0010\u0015\u001a\u00020\u00142\u0006\u0010\u0016\u001a\u00020\r2\u0006\u0010\u0017\u001a\u00020\rH\u0014J\u000e\u0010\u0018\u001a\u00020\u00142\u0006\u0010\u0019\u001a\u00020\u001aR$\u0010\b\u001a\u00020\u00072\u0006\u0010\u0006\u001a\u00020\u0007@FX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\t\u0010\n\"\u0004\b\u000b\u0010\fR$\u0010\u000e\u001a\u00020\r2\u0006\u0010\u0006\u001a\u00020\r@FX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u000f\u0010\u0010\"\u0004\b\u0011\u0010\u0012¨\u0006\u001c"}, d2 = {"Lcom/brentvatne/exoplayer/AspectRatioFrameLayout;", "Landroid/widget/FrameLayout;", CoreConstants.CONTEXT_SCOPE_VALUE, "Landroid/content/Context;", "<init>", "(Landroid/content/Context;)V", "value", "", "videoAspectRatio", "getVideoAspectRatio", "()F", "setVideoAspectRatio", "(F)V", "", "resizeMode", "getResizeMode", "()I", "setResizeMode", "(I)V", "invalidateAspectRatio", "", "onMeasure", "widthMeasureSpec", "heightMeasureSpec", "updateAspectRatio", "format", "Landroidx/media3/common/Format;", "Companion", "react-native-video_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
 public final class AspectRatioFrameLayout extends FrameLayout {
     private int resizeMode;
     private float videoAspectRatio;
@@ -19,7 +18,7 @@ public final class AspectRatioFrameLayout extends FrameLayout {
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public AspectRatioFrameLayout(@NotNull Context context) {
         super(context);
-        Intrinsics.checkNotNullParameter(context, "context");
+        Intrinsics.checkNotNullParameter(context, CoreConstants.CONTEXT_SCOPE_VALUE);
     }
 
     public final float getVideoAspectRatio() {
@@ -46,7 +45,7 @@ public final class AspectRatioFrameLayout extends FrameLayout {
     }
 
     public final void invalidateAspectRatio() {
-        setVideoAspectRatio(BitmapDescriptorFactory.HUE_RED);
+        setVideoAspectRatio(0.0f);
     }
 
     @Override // android.widget.FrameLayout, android.view.View
@@ -55,7 +54,7 @@ public final class AspectRatioFrameLayout extends FrameLayout {
         float f2;
         float f3;
         super.onMeasure(widthMeasureSpec, heightMeasureSpec);
-        if (this.videoAspectRatio == BitmapDescriptorFactory.HUE_RED) {
+        if (this.videoAspectRatio == 0.0f) {
             return;
         }
         int measuredWidth = getMeasuredWidth();
@@ -85,7 +84,7 @@ public final class AspectRatioFrameLayout extends FrameLayout {
                         } else {
                             measuredWidth = i2;
                         }
-                    } else if (f6 > BitmapDescriptorFactory.HUE_RED) {
+                    } else if (f6 > 0.0f) {
                         f = this.videoAspectRatio;
                     } else {
                         f3 = this.videoAspectRatio;

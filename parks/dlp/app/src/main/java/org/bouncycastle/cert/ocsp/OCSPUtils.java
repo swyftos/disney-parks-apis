@@ -11,7 +11,7 @@ import org.bouncycastle.asn1.ASN1GeneralizedTime;
 import org.bouncycastle.asn1.x509.Extensions;
 import org.bouncycastle.cert.X509CertificateHolder;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 abstract class OCSPUtils {
     static final X509CertificateHolder[] EMPTY_CERTS = new X509CertificateHolder[0];
     static Set EMPTY_SET = Collections.unmodifiableSet(new HashSet());

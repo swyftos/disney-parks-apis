@@ -5,8 +5,6 @@ import androidx.annotation.RestrictTo;
 import androidx.annotation.Size;
 import androidx.annotation.VisibleForTesting;
 import androidx.annotation.WorkerThread;
-import androidx.exifinterface.media.ExifInterface;
-import com.facebook.imageutils.JfifUtil;
 import com.urbanairship.AirshipComponent;
 import com.urbanairship.AirshipDispatchers;
 import com.urbanairship.PendingResult;
@@ -50,21 +48,24 @@ import kotlin.Result;
 import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.coroutines.Continuation;
+import kotlin.coroutines.CoroutineContext;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.Boxing;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
+import kotlin.io.ConstantsKt;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.IntCompanionObject;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.SourceDebugExtension;
-import kotlinx.coroutines.BuildersKt__BuildersKt;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineDispatcher;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
+import kotlinx.coroutines.CoroutineStart;
 import kotlinx.coroutines.Job;
 import kotlinx.coroutines.SupervisorKt;
 import kotlinx.coroutines.flow.Flow;
@@ -75,9 +76,9 @@ import kotlinx.coroutines.flow.StateFlow;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @OpenForTesting
-@Metadata(m1835d1 = {"\u0000È\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010$\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\b\u0004\n\u0002\u0010\t\n\u0002\b\u0014\b\u0017\u0018\u0000 ®\u00012\u00020\u0001:\u0002®\u0001B\u007f\b\u0000\u0012\u0006\u0010\u0003\u001a\u00020\u0002\u0012\u0006\u0010\u0005\u001a\u00020\u0004\u0012\u0006\u0010\u0007\u001a\u00020\u0006\u0012\u0006\u0010\t\u001a\u00020\b\u0012\u0006\u0010\u000b\u001a\u00020\n\u0012\u0006\u0010\r\u001a\u00020\f\u0012\u0006\u0010\u000f\u001a\u00020\u000e\u0012\u0006\u0010\u0011\u001a\u00020\u0010\u0012\u0006\u0010\u0013\u001a\u00020\u0012\u0012\u0006\u0010\u0015\u001a\u00020\u0014\u0012\u0006\u0010\u0017\u001a\u00020\u0016\u0012\b\b\u0002\u0010\u0019\u001a\u00020\u0018\u0012\b\b\u0002\u0010\u001b\u001a\u00020\u001a\u0012\b\b\u0002\u0010\u001d\u001a\u00020\u001c¢\u0006\u0004\b\u001e\u0010\u001fBQ\b\u0010\u0012\u0006\u0010\u0003\u001a\u00020\u0002\u0012\u0006\u0010\u0005\u001a\u00020\u0004\u0012\u0006\u0010\u0007\u001a\u00020\u0006\u0012\u0006\u0010\t\u001a\u00020\b\u0012\u0006\u0010\u000b\u001a\u00020\n\u0012\u0006\u0010!\u001a\u00020 \u0012\u0006\u0010\r\u001a\u00020\f\u0012\u0006\u0010\u0017\u001a\u00020\u0016\u0012\u0006\u0010\u0015\u001a\u00020\u0014¢\u0006\u0004\b\u001e\u0010\"J\u0010\u0010$\u001a\u00020#H\u0092@¢\u0006\u0004\b$\u0010%J\u000f\u0010'\u001a\u00020&H\u0012¢\u0006\u0004\b'\u0010(J\u000f\u0010)\u001a\u00020&H\u0012¢\u0006\u0004\b)\u0010(J\u0010\u0010,\u001a\u00020*H\u0090@¢\u0006\u0004\b+\u0010%J\u000f\u0010.\u001a\u00020-H\u0017¢\u0006\u0004\b.\u0010/J\u0019\u00101\u001a\u00020&2\b\b\u0001\u00100\u001a\u00020#H\u0016¢\u0006\u0004\b1\u00102J\u000f\u00103\u001a\u00020&H\u0016¢\u0006\u0004\b3\u0010(J\u000f\u00104\u001a\u00020&H\u0016¢\u0006\u0004\b4\u0010(J\u000f\u00106\u001a\u000205H\u0016¢\u0006\u0004\b6\u00107J\u001f\u0010;\u001a\u00020&2\u0006\u00108\u001a\u00020#2\u0006\u0010:\u001a\u000209H\u0016¢\u0006\u0004\b;\u0010<J\u001f\u0010?\u001a\u00020&2\u0006\u0010=\u001a\u00020#2\u0006\u0010:\u001a\u00020>H\u0016¢\u0006\u0004\b?\u0010@J\u001f\u0010B\u001a\u00020&2\u0006\u00108\u001a\u00020#2\u0006\u0010:\u001a\u00020AH\u0016¢\u0006\u0004\bB\u0010CJ\u001f\u0010G\u001a\u00020&2\u0006\u0010D\u001a\u00020#2\u0006\u0010F\u001a\u00020EH\u0016¢\u0006\u0004\bG\u0010HJ!\u0010M\u001a\u00020&2\u0006\u0010J\u001a\u00020I2\b\b\u0002\u0010L\u001a\u00020KH\u0016¢\u0006\u0004\bM\u0010NJ\u0017\u0010O\u001a\u00020&2\u0006\u0010J\u001a\u00020IH\u0016¢\u0006\u0004\bO\u0010PJ \u0010R\u001a\u00020K2\u0006\u0010=\u001a\u00020#2\u0006\u0010Q\u001a\u00020#H\u0096@¢\u0006\u0004\bR\u0010SJ\u0019\u0010V\u001a\u00020&2\b\u0010U\u001a\u0004\u0018\u00010TH\u0016¢\u0006\u0004\bV\u0010WJ\u000f\u0010Y\u001a\u00020XH\u0016¢\u0006\u0004\bY\u0010ZJ\u000f\u0010\\\u001a\u00020[H\u0016¢\u0006\u0004\b\\\u0010]J\u001f\u0010c\u001a\u00020b2\u0006\u0010_\u001a\u00020^2\u0006\u0010a\u001a\u00020`H\u0017¢\u0006\u0004\bc\u0010dJ.\u0010j\u001a\u001a\u0012\u0016\u0012\u0014\u0012\u0004\u0012\u00020#\u0012\n\u0012\b\u0012\u0004\u0012\u00020h0g0f0eH\u0096@ø\u0001\u0000ø\u0001\u0001¢\u0006\u0004\bi\u0010%J)\u0010l\u001a\u001c\u0012\u0018\u0012\u0016\u0012\u0004\u0012\u00020#\u0012\n\u0012\b\u0012\u0004\u0012\u00020h0g\u0018\u00010f0kH\u0016¢\u0006\u0004\bl\u0010mJ)\u0010n\u001a\u001c\u0012\u0018\u0012\u0016\u0012\u0004\u0012\u00020#\u0012\n\u0012\b\u0012\u0004\u0012\u00020h0g\u0018\u00010f0kH\u0017¢\u0006\u0004\bn\u0010mR\u0014\u0010\u0005\u001a\u00020\u00048\u0012X\u0092\u0004¢\u0006\u0006\n\u0004\b\u0005\u0010oR\u0014\u0010\u0007\u001a\u00020\u00068\u0012X\u0092\u0004¢\u0006\u0006\n\u0004\b\u0007\u0010pR\u0014\u0010\t\u001a\u00020\b8\u0012X\u0092\u0004¢\u0006\u0006\n\u0004\b\t\u0010qR\u0014\u0010\u000b\u001a\u00020\n8\u0012X\u0092\u0004¢\u0006\u0006\n\u0004\b\u000b\u0010rR\u0014\u0010\r\u001a\u00020\f8\u0012X\u0092\u0004¢\u0006\u0006\n\u0004\b\r\u0010sR\u0014\u0010\u0011\u001a\u00020\u00108\u0012X\u0092\u0004¢\u0006\u0006\n\u0004\b\u0011\u0010tR\u0014\u0010\u0013\u001a\u00020\u00128\u0012X\u0092\u0004¢\u0006\u0006\n\u0004\b\u0013\u0010uR\u0014\u0010\u0015\u001a\u00020\u00148\u0012X\u0092\u0004¢\u0006\u0006\n\u0004\b\u0015\u0010vR\u0014\u0010\u0019\u001a\u00020\u00188\u0012X\u0092\u0004¢\u0006\u0006\n\u0004\b\u0019\u0010wR\u0014\u0010\u001b\u001a\u00020\u001a8\u0012X\u0092\u0004¢\u0006\u0006\n\u0004\b\u001b\u0010xR\u001a\u0010z\u001a\u00020y8\u0016X\u0097\u0004¢\u0006\f\n\u0004\bz\u0010{\u001a\u0004\b|\u0010}R\u0015\u0010\u007f\u001a\u00020~8\u0012X\u0092\u0004¢\u0006\u0007\n\u0005\b\u007f\u0010\u0080\u0001R(\u0010\u0082\u0001\u001a\u000b\u0012\u0006\u0012\u0004\u0018\u00010#0\u0081\u00018\u0016X\u0096\u0004¢\u0006\u0010\n\u0006\b\u0082\u0001\u0010\u0083\u0001\u001a\u0006\b\u0084\u0001\u0010\u0085\u0001R)\u0010\u0088\u0001\u001a\f\u0012\u0007\u0012\u0005\u0018\u00010\u0087\u00010\u0086\u00018\u0010X\u0090\u0004¢\u0006\u0010\n\u0006\b\u0088\u0001\u0010\u0089\u0001\u001a\u0006\b\u008a\u0001\u0010\u008b\u0001R,\u0010\u008d\u0001\u001a\u0005\u0018\u00010\u008c\u00018\u0016@\u0016X\u0096\u000e¢\u0006\u0018\n\u0006\b\u008d\u0001\u0010\u008e\u0001\u001a\u0006\b\u008f\u0001\u0010\u0090\u0001\"\u0006\b\u0091\u0001\u0010\u0092\u0001R\u0018\u0010\u0094\u0001\u001a\u00030\u0093\u00018\u0012X\u0092\u0004¢\u0006\b\n\u0006\b\u0094\u0001\u0010\u0095\u0001R3\u0010\u0097\u0001\u001a\u0016\u0012\u0011\u0012\u000f\u0012\u000b\u0012\t\u0012\u0004\u0012\u00020I0\u0096\u00010e0\u0086\u00018\u0016X\u0096\u0004¢\u0006\u0010\n\u0006\b\u0097\u0001\u0010\u0089\u0001\u001a\u0006\b\u0098\u0001\u0010\u008b\u0001R>\u0010\u0099\u0001\u001a!\u0012\u001c\u0012\u001a\u0012\u0016\u0012\u0014\u0012\u0004\u0012\u00020#\u0012\n\u0012\b\u0012\u0004\u0012\u00020h0g0f0e0\u0086\u00018\u0016X\u0096\u0004¢\u0006\u0010\n\u0006\b\u0099\u0001\u0010\u0089\u0001\u001a\u0006\b\u009a\u0001\u0010\u008b\u0001R,\u0010¡\u0001\u001a\u00030\u009b\u00012\b\u0010\u009c\u0001\u001a\u00030\u009b\u00018R@RX\u0092\u000e¢\u0006\u0010\u001a\u0006\b\u009d\u0001\u0010\u009e\u0001\"\u0006\b\u009f\u0001\u0010 \u0001R\u0018\u0010£\u0001\u001a\u00030\u009b\u00018RX\u0092\u0004¢\u0006\b\u001a\u0006\b¢\u0001\u0010\u009e\u0001R\u0018\u0010¥\u0001\u001a\u00030\u009b\u00018RX\u0092\u0004¢\u0006\b\u001a\u0006\b¤\u0001\u0010\u009e\u0001R\u0019\u0010¨\u0001\u001a\u0004\u0018\u00010#8VX\u0096\u0004¢\u0006\b\u001a\u0006\b¦\u0001\u0010§\u0001R\u001a\u0010«\u0001\u001a\u0005\u0018\u00010\u0087\u00018PX\u0090\u0004¢\u0006\b\u001a\u0006\b©\u0001\u0010ª\u0001R\u0019\u0010\u00ad\u0001\u001a\u0004\u0018\u00010#8WX\u0096\u0004¢\u0006\b\u001a\u0006\b¬\u0001\u0010§\u0001\u0082\u0002\u000b\n\u0002\b!\n\u0005\b¡\u001e0\u0001¨\u0006¯\u0001"}, m1836d2 = {"Lcom/urbanairship/contacts/Contact;", "Lcom/urbanairship/AirshipComponent;", "Landroid/content/Context;", "context", "Lcom/urbanairship/PreferenceDataStore;", "preferenceDataStore", "Lcom/urbanairship/config/AirshipRuntimeConfig;", "config", "Lcom/urbanairship/PrivacyManager;", "privacyManager", "Lcom/urbanairship/channel/AirshipChannel;", "airshipChannel", "Lcom/urbanairship/audience/AudienceOverridesProvider;", "audienceOverridesProvider", "Lcom/urbanairship/app/ActivityMonitor;", "activityMonitor", "Lcom/urbanairship/util/Clock;", "clock", "Lcom/urbanairship/contacts/ContactManager;", "contactManager", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Validator;", "smsValidator", "Lcom/urbanairship/push/PushManager;", "pushManager", "Lcom/urbanairship/contacts/SubscriptionsProvider;", "subscriptionsProvider", "Lcom/urbanairship/contacts/ContactChannelsProvider;", "contactChannelsProvider", "Lkotlinx/coroutines/CoroutineDispatcher;", "subscriptionListDispatcher", "<init>", "(Landroid/content/Context;Lcom/urbanairship/PreferenceDataStore;Lcom/urbanairship/config/AirshipRuntimeConfig;Lcom/urbanairship/PrivacyManager;Lcom/urbanairship/channel/AirshipChannel;Lcom/urbanairship/audience/AudienceOverridesProvider;Lcom/urbanairship/app/ActivityMonitor;Lcom/urbanairship/util/Clock;Lcom/urbanairship/contacts/ContactManager;Lcom/urbanairship/inputvalidation/AirshipInputValidation$Validator;Lcom/urbanairship/push/PushManager;Lcom/urbanairship/contacts/SubscriptionsProvider;Lcom/urbanairship/contacts/ContactChannelsProvider;Lkotlinx/coroutines/CoroutineDispatcher;)V", "Lcom/urbanairship/locale/LocaleManager;", "localeManager", "(Landroid/content/Context;Lcom/urbanairship/PreferenceDataStore;Lcom/urbanairship/config/AirshipRuntimeConfig;Lcom/urbanairship/PrivacyManager;Lcom/urbanairship/channel/AirshipChannel;Lcom/urbanairship/locale/LocaleManager;Lcom/urbanairship/audience/AudienceOverridesProvider;Lcom/urbanairship/push/PushManager;Lcom/urbanairship/inputvalidation/AirshipInputValidation$Validator;)V", "", "stableVerifiedContactId", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "", "checkPrivacyManager", "()V", "migrateNamedUser", "Lcom/urbanairship/contacts/StableContactInfo;", "stableContactInfo$urbanairship_core_release", "stableContactInfo", "", "getComponentGroup", "()I", "externalId", "identify", "(Ljava/lang/String;)V", "notifyRemoteLogin", "reset", "Lcom/urbanairship/channel/TagGroupsEditor;", "editTagGroups", "()Lcom/urbanairship/channel/TagGroupsEditor;", "address", "Lcom/urbanairship/contacts/EmailRegistrationOptions;", "options", "registerEmail", "(Ljava/lang/String;Lcom/urbanairship/contacts/EmailRegistrationOptions;)V", "msisdn", "Lcom/urbanairship/contacts/SmsRegistrationOptions;", "registerSms", "(Ljava/lang/String;Lcom/urbanairship/contacts/SmsRegistrationOptions;)V", "Lcom/urbanairship/contacts/OpenChannelRegistrationOptions;", "registerOpenChannel", "(Ljava/lang/String;Lcom/urbanairship/contacts/OpenChannelRegistrationOptions;)V", "channelId", "Lcom/urbanairship/contacts/ChannelType;", "channelType", "associateChannel", "(Ljava/lang/String;Lcom/urbanairship/contacts/ChannelType;)V", "Lcom/urbanairship/contacts/ContactChannel;", "contactChannel", "", "optOut", "disassociateChannel", "(Lcom/urbanairship/contacts/ContactChannel;Z)V", "resendDoubleOptIn", "(Lcom/urbanairship/contacts/ContactChannel;)V", "sender", "validateSms", "(Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "Lcom/urbanairship/channel/SmsValidationHandler;", "handler", "setSmsValidationHandler", "(Lcom/urbanairship/channel/SmsValidationHandler;)V", "Lcom/urbanairship/channel/AttributeEditor;", "editAttributes", "()Lcom/urbanairship/channel/AttributeEditor;", "Lcom/urbanairship/contacts/ScopedSubscriptionListEditor;", "editSubscriptionLists", "()Lcom/urbanairship/contacts/ScopedSubscriptionListEditor;", "Lcom/urbanairship/UAirship;", "airship", "Lcom/urbanairship/job/JobInfo;", "jobInfo", "Lcom/urbanairship/job/JobResult;", "onPerformJob", "(Lcom/urbanairship/UAirship;Lcom/urbanairship/job/JobInfo;)Lcom/urbanairship/job/JobResult;", "Lkotlin/Result;", "", "", "Lcom/urbanairship/contacts/Scope;", "fetchSubscriptionLists-IoAF18A", "fetchSubscriptionLists", "Lcom/urbanairship/PendingResult;", "fetchSubscriptionListsPendingResult", "()Lcom/urbanairship/PendingResult;", "getSubscriptionLists", "Lcom/urbanairship/PreferenceDataStore;", "Lcom/urbanairship/config/AirshipRuntimeConfig;", "Lcom/urbanairship/PrivacyManager;", "Lcom/urbanairship/channel/AirshipChannel;", "Lcom/urbanairship/audience/AudienceOverridesProvider;", "Lcom/urbanairship/util/Clock;", "Lcom/urbanairship/contacts/ContactManager;", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Validator;", "Lcom/urbanairship/contacts/SubscriptionsProvider;", "Lcom/urbanairship/contacts/ContactChannelsProvider;", "Lcom/urbanairship/http/AuthTokenProvider;", "authTokenProvider", "Lcom/urbanairship/http/AuthTokenProvider;", "getAuthTokenProvider", "()Lcom/urbanairship/http/AuthTokenProvider;", "Lkotlinx/coroutines/CoroutineScope;", "subscriptionsScope", "Lkotlinx/coroutines/CoroutineScope;", "Lkotlinx/coroutines/flow/StateFlow;", "namedUserIdFlow", "Lkotlinx/coroutines/flow/StateFlow;", "getNamedUserIdFlow", "()Lkotlinx/coroutines/flow/StateFlow;", "Lkotlinx/coroutines/flow/Flow;", "Lcom/urbanairship/contacts/ContactIdUpdate;", "contactIdUpdateFlow", "Lkotlinx/coroutines/flow/Flow;", "getContactIdUpdateFlow$urbanairship_core_release", "()Lkotlinx/coroutines/flow/Flow;", "Lcom/urbanairship/contacts/ContactConflictListener;", "contactConflictListener", "Lcom/urbanairship/contacts/ContactConflictListener;", "getContactConflictListener", "()Lcom/urbanairship/contacts/ContactConflictListener;", "setContactConflictListener", "(Lcom/urbanairship/contacts/ContactConflictListener;)V", "Lcom/urbanairship/channel/AirshipChannel$Extender$Suspending;", "channelExtender", "Lcom/urbanairship/channel/AirshipChannel$Extender$Suspending;", "", "channelContacts", "getChannelContacts", "subscriptions", "getSubscriptions", "", "newValue", "getLastResolvedDate", "()J", "setLastResolvedDate", "(J)V", "lastResolvedDate", "getForegroundResolveInterval", "foregroundResolveInterval", "getChannelRegistrationMaxResolveAge", "channelRegistrationMaxResolveAge", "getNamedUserId", "()Ljava/lang/String;", "namedUserId", "getCurrentContactIdUpdate$urbanairship_core_release", "()Lcom/urbanairship/contacts/ContactIdUpdate;", "currentContactIdUpdate", "getLastContactId", "lastContactId", "Companion", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+@Metadata(d1 = {"\u0000È\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010$\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\b\u0004\n\u0002\u0010\t\n\u0002\b\u0014\b\u0017\u0018\u0000 ®\u00012\u00020\u0001:\u0002®\u0001B\u007f\b\u0000\u0012\u0006\u0010\u0003\u001a\u00020\u0002\u0012\u0006\u0010\u0005\u001a\u00020\u0004\u0012\u0006\u0010\u0007\u001a\u00020\u0006\u0012\u0006\u0010\t\u001a\u00020\b\u0012\u0006\u0010\u000b\u001a\u00020\n\u0012\u0006\u0010\r\u001a\u00020\f\u0012\u0006\u0010\u000f\u001a\u00020\u000e\u0012\u0006\u0010\u0011\u001a\u00020\u0010\u0012\u0006\u0010\u0013\u001a\u00020\u0012\u0012\u0006\u0010\u0015\u001a\u00020\u0014\u0012\u0006\u0010\u0017\u001a\u00020\u0016\u0012\b\b\u0002\u0010\u0019\u001a\u00020\u0018\u0012\b\b\u0002\u0010\u001b\u001a\u00020\u001a\u0012\b\b\u0002\u0010\u001d\u001a\u00020\u001c¢\u0006\u0004\b\u001e\u0010\u001fBQ\b\u0010\u0012\u0006\u0010\u0003\u001a\u00020\u0002\u0012\u0006\u0010\u0005\u001a\u00020\u0004\u0012\u0006\u0010\u0007\u001a\u00020\u0006\u0012\u0006\u0010\t\u001a\u00020\b\u0012\u0006\u0010\u000b\u001a\u00020\n\u0012\u0006\u0010!\u001a\u00020 \u0012\u0006\u0010\r\u001a\u00020\f\u0012\u0006\u0010\u0017\u001a\u00020\u0016\u0012\u0006\u0010\u0015\u001a\u00020\u0014¢\u0006\u0004\b\u001e\u0010\"J\u0010\u0010$\u001a\u00020#H\u0092@¢\u0006\u0004\b$\u0010%J\u000f\u0010'\u001a\u00020&H\u0012¢\u0006\u0004\b'\u0010(J\u000f\u0010)\u001a\u00020&H\u0012¢\u0006\u0004\b)\u0010(J\u0010\u0010,\u001a\u00020*H\u0090@¢\u0006\u0004\b+\u0010%J\u000f\u0010.\u001a\u00020-H\u0017¢\u0006\u0004\b.\u0010/J\u0019\u00101\u001a\u00020&2\b\b\u0001\u00100\u001a\u00020#H\u0016¢\u0006\u0004\b1\u00102J\u000f\u00103\u001a\u00020&H\u0016¢\u0006\u0004\b3\u0010(J\u000f\u00104\u001a\u00020&H\u0016¢\u0006\u0004\b4\u0010(J\u000f\u00106\u001a\u000205H\u0016¢\u0006\u0004\b6\u00107J\u001f\u0010;\u001a\u00020&2\u0006\u00108\u001a\u00020#2\u0006\u0010:\u001a\u000209H\u0016¢\u0006\u0004\b;\u0010<J\u001f\u0010?\u001a\u00020&2\u0006\u0010=\u001a\u00020#2\u0006\u0010:\u001a\u00020>H\u0016¢\u0006\u0004\b?\u0010@J\u001f\u0010B\u001a\u00020&2\u0006\u00108\u001a\u00020#2\u0006\u0010:\u001a\u00020AH\u0016¢\u0006\u0004\bB\u0010CJ\u001f\u0010G\u001a\u00020&2\u0006\u0010D\u001a\u00020#2\u0006\u0010F\u001a\u00020EH\u0016¢\u0006\u0004\bG\u0010HJ!\u0010M\u001a\u00020&2\u0006\u0010J\u001a\u00020I2\b\b\u0002\u0010L\u001a\u00020KH\u0016¢\u0006\u0004\bM\u0010NJ\u0017\u0010O\u001a\u00020&2\u0006\u0010J\u001a\u00020IH\u0016¢\u0006\u0004\bO\u0010PJ \u0010R\u001a\u00020K2\u0006\u0010=\u001a\u00020#2\u0006\u0010Q\u001a\u00020#H\u0096@¢\u0006\u0004\bR\u0010SJ\u0019\u0010V\u001a\u00020&2\b\u0010U\u001a\u0004\u0018\u00010TH\u0016¢\u0006\u0004\bV\u0010WJ\u000f\u0010Y\u001a\u00020XH\u0016¢\u0006\u0004\bY\u0010ZJ\u000f\u0010\\\u001a\u00020[H\u0016¢\u0006\u0004\b\\\u0010]J\u001f\u0010c\u001a\u00020b2\u0006\u0010_\u001a\u00020^2\u0006\u0010a\u001a\u00020`H\u0017¢\u0006\u0004\bc\u0010dJ.\u0010j\u001a\u001a\u0012\u0016\u0012\u0014\u0012\u0004\u0012\u00020#\u0012\n\u0012\b\u0012\u0004\u0012\u00020h0g0f0eH\u0096@ø\u0001\u0000ø\u0001\u0001¢\u0006\u0004\bi\u0010%J)\u0010l\u001a\u001c\u0012\u0018\u0012\u0016\u0012\u0004\u0012\u00020#\u0012\n\u0012\b\u0012\u0004\u0012\u00020h0g\u0018\u00010f0kH\u0016¢\u0006\u0004\bl\u0010mJ)\u0010n\u001a\u001c\u0012\u0018\u0012\u0016\u0012\u0004\u0012\u00020#\u0012\n\u0012\b\u0012\u0004\u0012\u00020h0g\u0018\u00010f0kH\u0017¢\u0006\u0004\bn\u0010mR\u0014\u0010\u0005\u001a\u00020\u00048\u0012X\u0092\u0004¢\u0006\u0006\n\u0004\b\u0005\u0010oR\u0014\u0010\u0007\u001a\u00020\u00068\u0012X\u0092\u0004¢\u0006\u0006\n\u0004\b\u0007\u0010pR\u0014\u0010\t\u001a\u00020\b8\u0012X\u0092\u0004¢\u0006\u0006\n\u0004\b\t\u0010qR\u0014\u0010\u000b\u001a\u00020\n8\u0012X\u0092\u0004¢\u0006\u0006\n\u0004\b\u000b\u0010rR\u0014\u0010\r\u001a\u00020\f8\u0012X\u0092\u0004¢\u0006\u0006\n\u0004\b\r\u0010sR\u0014\u0010\u0011\u001a\u00020\u00108\u0012X\u0092\u0004¢\u0006\u0006\n\u0004\b\u0011\u0010tR\u0014\u0010\u0013\u001a\u00020\u00128\u0012X\u0092\u0004¢\u0006\u0006\n\u0004\b\u0013\u0010uR\u0014\u0010\u0015\u001a\u00020\u00148\u0012X\u0092\u0004¢\u0006\u0006\n\u0004\b\u0015\u0010vR\u0014\u0010\u0019\u001a\u00020\u00188\u0012X\u0092\u0004¢\u0006\u0006\n\u0004\b\u0019\u0010wR\u0014\u0010\u001b\u001a\u00020\u001a8\u0012X\u0092\u0004¢\u0006\u0006\n\u0004\b\u001b\u0010xR\u001a\u0010z\u001a\u00020y8\u0016X\u0097\u0004¢\u0006\f\n\u0004\bz\u0010{\u001a\u0004\b|\u0010}R\u0015\u0010\u007f\u001a\u00020~8\u0012X\u0092\u0004¢\u0006\u0007\n\u0005\b\u007f\u0010\u0080\u0001R(\u0010\u0082\u0001\u001a\u000b\u0012\u0006\u0012\u0004\u0018\u00010#0\u0081\u00018\u0016X\u0096\u0004¢\u0006\u0010\n\u0006\b\u0082\u0001\u0010\u0083\u0001\u001a\u0006\b\u0084\u0001\u0010\u0085\u0001R)\u0010\u0088\u0001\u001a\f\u0012\u0007\u0012\u0005\u0018\u00010\u0087\u00010\u0086\u00018\u0010X\u0090\u0004¢\u0006\u0010\n\u0006\b\u0088\u0001\u0010\u0089\u0001\u001a\u0006\b\u008a\u0001\u0010\u008b\u0001R,\u0010\u008d\u0001\u001a\u0005\u0018\u00010\u008c\u00018\u0016@\u0016X\u0096\u000e¢\u0006\u0018\n\u0006\b\u008d\u0001\u0010\u008e\u0001\u001a\u0006\b\u008f\u0001\u0010\u0090\u0001\"\u0006\b\u0091\u0001\u0010\u0092\u0001R\u0018\u0010\u0094\u0001\u001a\u00030\u0093\u00018\u0012X\u0092\u0004¢\u0006\b\n\u0006\b\u0094\u0001\u0010\u0095\u0001R3\u0010\u0097\u0001\u001a\u0016\u0012\u0011\u0012\u000f\u0012\u000b\u0012\t\u0012\u0004\u0012\u00020I0\u0096\u00010e0\u0086\u00018\u0016X\u0096\u0004¢\u0006\u0010\n\u0006\b\u0097\u0001\u0010\u0089\u0001\u001a\u0006\b\u0098\u0001\u0010\u008b\u0001R>\u0010\u0099\u0001\u001a!\u0012\u001c\u0012\u001a\u0012\u0016\u0012\u0014\u0012\u0004\u0012\u00020#\u0012\n\u0012\b\u0012\u0004\u0012\u00020h0g0f0e0\u0086\u00018\u0016X\u0096\u0004¢\u0006\u0010\n\u0006\b\u0099\u0001\u0010\u0089\u0001\u001a\u0006\b\u009a\u0001\u0010\u008b\u0001R,\u0010¡\u0001\u001a\u00030\u009b\u00012\b\u0010\u009c\u0001\u001a\u00030\u009b\u00018R@RX\u0092\u000e¢\u0006\u0010\u001a\u0006\b\u009d\u0001\u0010\u009e\u0001\"\u0006\b\u009f\u0001\u0010 \u0001R\u0018\u0010£\u0001\u001a\u00030\u009b\u00018RX\u0092\u0004¢\u0006\b\u001a\u0006\b¢\u0001\u0010\u009e\u0001R\u0018\u0010¥\u0001\u001a\u00030\u009b\u00018RX\u0092\u0004¢\u0006\b\u001a\u0006\b¤\u0001\u0010\u009e\u0001R\u0019\u0010¨\u0001\u001a\u0004\u0018\u00010#8VX\u0096\u0004¢\u0006\b\u001a\u0006\b¦\u0001\u0010§\u0001R\u001a\u0010«\u0001\u001a\u0005\u0018\u00010\u0087\u00018PX\u0090\u0004¢\u0006\b\u001a\u0006\b©\u0001\u0010ª\u0001R\u0019\u0010\u00ad\u0001\u001a\u0004\u0018\u00010#8WX\u0096\u0004¢\u0006\b\u001a\u0006\b¬\u0001\u0010§\u0001\u0082\u0002\u000b\n\u0002\b!\n\u0005\b¡\u001e0\u0001¨\u0006¯\u0001"}, d2 = {"Lcom/urbanairship/contacts/Contact;", "Lcom/urbanairship/AirshipComponent;", "Landroid/content/Context;", "context", "Lcom/urbanairship/PreferenceDataStore;", "preferenceDataStore", "Lcom/urbanairship/config/AirshipRuntimeConfig;", "config", "Lcom/urbanairship/PrivacyManager;", "privacyManager", "Lcom/urbanairship/channel/AirshipChannel;", "airshipChannel", "Lcom/urbanairship/audience/AudienceOverridesProvider;", "audienceOverridesProvider", "Lcom/urbanairship/app/ActivityMonitor;", "activityMonitor", "Lcom/urbanairship/util/Clock;", "clock", "Lcom/urbanairship/contacts/ContactManager;", "contactManager", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Validator;", "smsValidator", "Lcom/urbanairship/push/PushManager;", "pushManager", "Lcom/urbanairship/contacts/SubscriptionsProvider;", "subscriptionsProvider", "Lcom/urbanairship/contacts/ContactChannelsProvider;", "contactChannelsProvider", "Lkotlinx/coroutines/CoroutineDispatcher;", "subscriptionListDispatcher", "<init>", "(Landroid/content/Context;Lcom/urbanairship/PreferenceDataStore;Lcom/urbanairship/config/AirshipRuntimeConfig;Lcom/urbanairship/PrivacyManager;Lcom/urbanairship/channel/AirshipChannel;Lcom/urbanairship/audience/AudienceOverridesProvider;Lcom/urbanairship/app/ActivityMonitor;Lcom/urbanairship/util/Clock;Lcom/urbanairship/contacts/ContactManager;Lcom/urbanairship/inputvalidation/AirshipInputValidation$Validator;Lcom/urbanairship/push/PushManager;Lcom/urbanairship/contacts/SubscriptionsProvider;Lcom/urbanairship/contacts/ContactChannelsProvider;Lkotlinx/coroutines/CoroutineDispatcher;)V", "Lcom/urbanairship/locale/LocaleManager;", "localeManager", "(Landroid/content/Context;Lcom/urbanairship/PreferenceDataStore;Lcom/urbanairship/config/AirshipRuntimeConfig;Lcom/urbanairship/PrivacyManager;Lcom/urbanairship/channel/AirshipChannel;Lcom/urbanairship/locale/LocaleManager;Lcom/urbanairship/audience/AudienceOverridesProvider;Lcom/urbanairship/push/PushManager;Lcom/urbanairship/inputvalidation/AirshipInputValidation$Validator;)V", "", "stableVerifiedContactId", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "", "checkPrivacyManager", "()V", "migrateNamedUser", "Lcom/urbanairship/contacts/StableContactInfo;", "stableContactInfo$urbanairship_core_release", "stableContactInfo", "", "getComponentGroup", "()I", "externalId", "identify", "(Ljava/lang/String;)V", "notifyRemoteLogin", "reset", "Lcom/urbanairship/channel/TagGroupsEditor;", "editTagGroups", "()Lcom/urbanairship/channel/TagGroupsEditor;", "address", "Lcom/urbanairship/contacts/EmailRegistrationOptions;", "options", "registerEmail", "(Ljava/lang/String;Lcom/urbanairship/contacts/EmailRegistrationOptions;)V", "msisdn", "Lcom/urbanairship/contacts/SmsRegistrationOptions;", "registerSms", "(Ljava/lang/String;Lcom/urbanairship/contacts/SmsRegistrationOptions;)V", "Lcom/urbanairship/contacts/OpenChannelRegistrationOptions;", "registerOpenChannel", "(Ljava/lang/String;Lcom/urbanairship/contacts/OpenChannelRegistrationOptions;)V", "channelId", "Lcom/urbanairship/contacts/ChannelType;", "channelType", "associateChannel", "(Ljava/lang/String;Lcom/urbanairship/contacts/ChannelType;)V", "Lcom/urbanairship/contacts/ContactChannel;", "contactChannel", "", "optOut", "disassociateChannel", "(Lcom/urbanairship/contacts/ContactChannel;Z)V", "resendDoubleOptIn", "(Lcom/urbanairship/contacts/ContactChannel;)V", "sender", "validateSms", "(Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "Lcom/urbanairship/channel/SmsValidationHandler;", "handler", "setSmsValidationHandler", "(Lcom/urbanairship/channel/SmsValidationHandler;)V", "Lcom/urbanairship/channel/AttributeEditor;", "editAttributes", "()Lcom/urbanairship/channel/AttributeEditor;", "Lcom/urbanairship/contacts/ScopedSubscriptionListEditor;", "editSubscriptionLists", "()Lcom/urbanairship/contacts/ScopedSubscriptionListEditor;", "Lcom/urbanairship/UAirship;", "airship", "Lcom/urbanairship/job/JobInfo;", "jobInfo", "Lcom/urbanairship/job/JobResult;", "onPerformJob", "(Lcom/urbanairship/UAirship;Lcom/urbanairship/job/JobInfo;)Lcom/urbanairship/job/JobResult;", "Lkotlin/Result;", "", "", "Lcom/urbanairship/contacts/Scope;", "fetchSubscriptionLists-IoAF18A", "fetchSubscriptionLists", "Lcom/urbanairship/PendingResult;", "fetchSubscriptionListsPendingResult", "()Lcom/urbanairship/PendingResult;", "getSubscriptionLists", "Lcom/urbanairship/PreferenceDataStore;", "Lcom/urbanairship/config/AirshipRuntimeConfig;", "Lcom/urbanairship/PrivacyManager;", "Lcom/urbanairship/channel/AirshipChannel;", "Lcom/urbanairship/audience/AudienceOverridesProvider;", "Lcom/urbanairship/util/Clock;", "Lcom/urbanairship/contacts/ContactManager;", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Validator;", "Lcom/urbanairship/contacts/SubscriptionsProvider;", "Lcom/urbanairship/contacts/ContactChannelsProvider;", "Lcom/urbanairship/http/AuthTokenProvider;", "authTokenProvider", "Lcom/urbanairship/http/AuthTokenProvider;", "getAuthTokenProvider", "()Lcom/urbanairship/http/AuthTokenProvider;", "Lkotlinx/coroutines/CoroutineScope;", "subscriptionsScope", "Lkotlinx/coroutines/CoroutineScope;", "Lkotlinx/coroutines/flow/StateFlow;", "namedUserIdFlow", "Lkotlinx/coroutines/flow/StateFlow;", "getNamedUserIdFlow", "()Lkotlinx/coroutines/flow/StateFlow;", "Lkotlinx/coroutines/flow/Flow;", "Lcom/urbanairship/contacts/ContactIdUpdate;", "contactIdUpdateFlow", "Lkotlinx/coroutines/flow/Flow;", "getContactIdUpdateFlow$urbanairship_core_release", "()Lkotlinx/coroutines/flow/Flow;", "Lcom/urbanairship/contacts/ContactConflictListener;", "contactConflictListener", "Lcom/urbanairship/contacts/ContactConflictListener;", "getContactConflictListener", "()Lcom/urbanairship/contacts/ContactConflictListener;", "setContactConflictListener", "(Lcom/urbanairship/contacts/ContactConflictListener;)V", "Lcom/urbanairship/channel/AirshipChannel$Extender$Suspending;", "channelExtender", "Lcom/urbanairship/channel/AirshipChannel$Extender$Suspending;", "", "channelContacts", "getChannelContacts", "subscriptions", "getSubscriptions", "", "newValue", "getLastResolvedDate", "()J", "setLastResolvedDate", "(J)V", "lastResolvedDate", "getForegroundResolveInterval", "foregroundResolveInterval", "getChannelRegistrationMaxResolveAge", "channelRegistrationMaxResolveAge", "getNamedUserId", "()Ljava/lang/String;", "namedUserId", "getCurrentContactIdUpdate$urbanairship_core_release", "()Lcom/urbanairship/contacts/ContactIdUpdate;", "currentContactIdUpdate", "getLastContactId", "lastContactId", "Companion", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 public class Contact extends AirshipComponent {
     private static final String CONTACT_UPDATE_PUSH_KEY;
     private static final long CRA_MAX_AGE;
@@ -109,47 +110,46 @@ public class Contact extends AirshipComponent {
     private static final String LEGACY_TAG_GROUP_MUTATIONS_KEY = "com.urbanairship.nameduser.PENDING_TAG_GROUP_MUTATIONS_KEY";
     private static final String ACTION_UPDATE_CONTACT = "ACTION_UPDATE_CONTACT";
 
-    /* JADX INFO: renamed from: com.urbanairship.contacts.Contact$stableVerifiedContactId$1 */
-    static final class C52201 extends ContinuationImpl {
+    /* JADX INFO: renamed from: com.urbanairship.contacts.Contact$stableVerifiedContactId$1, reason: invalid class name and case insensitive filesystem */
+    static final class C04261 extends ContinuationImpl {
         Object L$0;
         int label;
         /* synthetic */ Object result;
 
-        C52201(Continuation continuation) {
+        C04261(Continuation continuation) {
             super(continuation);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             this.result = obj;
-            this.label |= Integer.MIN_VALUE;
+            this.label |= IntCompanionObject.MIN_VALUE;
             return Contact.this.stableVerifiedContactId(this);
         }
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.contacts.Contact$validateSms$1 */
-    static final class C52211 extends ContinuationImpl {
+    /* JADX INFO: renamed from: com.urbanairship.contacts.Contact$validateSms$1, reason: invalid class name and case insensitive filesystem */
+    static final class C04271 extends ContinuationImpl {
         int label;
         /* synthetic */ Object result;
 
-        C52211(Continuation continuation) {
+        C04271(Continuation continuation) {
             super(continuation);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             this.result = obj;
-            this.label |= Integer.MIN_VALUE;
+            this.label |= IntCompanionObject.MIN_VALUE;
             return Contact.validateSms$suspendImpl(Contact.this, null, null, this);
         }
     }
 
     /* JADX INFO: renamed from: fetchSubscriptionLists-IoAF18A, reason: not valid java name */
-    public /* synthetic */ Object m5082fetchSubscriptionListsIoAF18A(Continuation continuation) {
-        return m5081fetchSubscriptionListsIoAF18A$suspendImpl(this, continuation);
+    public /* synthetic */ Object m13fetchSubscriptionListsIoAF18A(Continuation continuation) {
+        return m12fetchSubscriptionListsIoAF18A$suspendImpl(this, continuation);
     }
 
-    @Override // com.urbanairship.AirshipComponent
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
     public int getComponentGroup() {
         return 9;
@@ -166,7 +166,7 @@ public class Contact extends AirshipComponent {
     }
 
     public /* synthetic */ Contact(Context context, PreferenceDataStore preferenceDataStore, AirshipRuntimeConfig airshipRuntimeConfig, PrivacyManager privacyManager, AirshipChannel airshipChannel, AudienceOverridesProvider audienceOverridesProvider, ActivityMonitor activityMonitor, Clock clock, ContactManager contactManager, AirshipInputValidation.Validator validator, PushManager pushManager, SubscriptionsProvider subscriptionsProvider, ContactChannelsProvider contactChannelsProvider, CoroutineDispatcher coroutineDispatcher, int i, DefaultConstructorMarker defaultConstructorMarker) {
-        this(context, preferenceDataStore, airshipRuntimeConfig, privacyManager, airshipChannel, audienceOverridesProvider, activityMonitor, clock, contactManager, validator, pushManager, (i & 2048) != 0 ? new SubscriptionsProvider(airshipRuntimeConfig, privacyManager, ContactKt.getStableContactIdUpdates(contactManager), ContactKt.contactUpdates(audienceOverridesProvider, ContactKt.getStableContactIdUpdates(contactManager))) : subscriptionsProvider, (i & 4096) != 0 ? new ContactChannelsProvider(airshipRuntimeConfig, privacyManager, ContactKt.getStableContactIdUpdates(contactManager), ContactKt.contactUpdates(audienceOverridesProvider, ContactKt.getStableContactIdUpdates(contactManager))) : contactChannelsProvider, (i & 8192) != 0 ? AirshipDispatchers.INSTANCE.newSerialDispatcher() : coroutineDispatcher);
+        this(context, preferenceDataStore, airshipRuntimeConfig, privacyManager, airshipChannel, audienceOverridesProvider, activityMonitor, clock, contactManager, validator, pushManager, (i & 2048) != 0 ? new SubscriptionsProvider(airshipRuntimeConfig, privacyManager, ContactKt.getStableContactIdUpdates(contactManager), ContactKt.contactUpdates(audienceOverridesProvider, ContactKt.getStableContactIdUpdates(contactManager))) : subscriptionsProvider, (i & ConstantsKt.DEFAULT_BLOCK_SIZE) != 0 ? new ContactChannelsProvider(airshipRuntimeConfig, privacyManager, ContactKt.getStableContactIdUpdates(contactManager), ContactKt.contactUpdates(audienceOverridesProvider, ContactKt.getStableContactIdUpdates(contactManager))) : contactChannelsProvider, (i & ConstantsKt.DEFAULT_BUFFER_SIZE) != 0 ? AirshipDispatchers.INSTANCE.newSerialDispatcher() : coroutineDispatcher);
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -205,7 +205,6 @@ public class Contact extends AirshipComponent {
         this.channelExtender = contact$channelExtender$1;
         migrateNamedUser();
         activityMonitor.addApplicationListener(new SimpleApplicationListener() { // from class: com.urbanairship.contacts.Contact.1
-            @Override // com.urbanairship.app.SimpleApplicationListener, com.urbanairship.app.ApplicationListener
             public void onForeground(long time) {
                 if (Contact.this.clock.currentTimeMillis() >= Contact.this.getLastResolvedDate() + Contact.this.getForegroundResolveInterval()) {
                     if (ContactKt.isContactsEnabled(Contact.this.privacyManager)) {
@@ -223,17 +222,16 @@ public class Contact extends AirshipComponent {
                 Contact._init_$lambda$0(this.f$0, pushMessage, z);
             }
         });
-        BuildersKt__Builders_commonKt.launch$default(CoroutineScope, null, null, new C52033(null), 3, null);
+        BuildersKt.launch$default(CoroutineScope, (CoroutineContext) null, (CoroutineStart) null, new AnonymousClass3(null), 3, (Object) null);
         airshipChannel.addChannelListener(new AirshipChannelListener() { // from class: com.urbanairship.contacts.Contact$$ExternalSyntheticLambda1
             @Override // com.urbanairship.channel.AirshipChannelListener
             public final void onChannelCreated(String str) {
                 Contact._init_$lambda$1(this.f$0, str);
             }
         });
-        BuildersKt__Builders_commonKt.launch$default(CoroutineScope, null, null, new C52045(null), 3, null);
+        BuildersKt.launch$default(CoroutineScope, (CoroutineContext) null, (CoroutineStart) null, new AnonymousClass5(null), 3, (Object) null);
         airshipChannel.addChannelRegistrationPayloadExtender(contact$channelExtender$1);
         privacyManager.addListener(new PrivacyManager.Listener() { // from class: com.urbanairship.contacts.Contact$$ExternalSyntheticLambda2
-            @Override // com.urbanairship.PrivacyManager.Listener
             public final void onEnabledFeaturesChanged() {
                 Contact._init_$lambda$2(this.f$0);
             }
@@ -245,6 +243,7 @@ public class Contact extends AirshipComponent {
     }
 
     /* JADX WARN: Illegal instructions before constructor call */
+    /* JADX WARN: Multi-variable type inference failed */
     public Contact(@NotNull Context context, @NotNull PreferenceDataStore preferenceDataStore, @NotNull AirshipRuntimeConfig config, @NotNull PrivacyManager privacyManager, @NotNull AirshipChannel airshipChannel, @NotNull LocaleManager localeManager, @NotNull AudienceOverridesProvider audienceOverridesProvider, @NotNull PushManager pushManager, @NotNull AirshipInputValidation.Validator smsValidator) {
         Intrinsics.checkNotNullParameter(context, "context");
         Intrinsics.checkNotNullParameter(preferenceDataStore, "preferenceDataStore");
@@ -255,17 +254,17 @@ public class Contact extends AirshipComponent {
         Intrinsics.checkNotNullParameter(audienceOverridesProvider, "audienceOverridesProvider");
         Intrinsics.checkNotNullParameter(pushManager, "pushManager");
         Intrinsics.checkNotNullParameter(smsValidator, "smsValidator");
-        GlobalActivityMonitor globalActivityMonitorShared = GlobalActivityMonitor.INSTANCE.shared(context);
+        GlobalActivityMonitor globalActivityMonitorShared = GlobalActivityMonitor.Companion.shared(context);
         Clock DEFAULT_CLOCK = Clock.DEFAULT_CLOCK;
         Intrinsics.checkNotNullExpressionValue(DEFAULT_CLOCK, "DEFAULT_CLOCK");
         JobDispatcher jobDispatcherShared = JobDispatcher.shared(context);
         Intrinsics.checkNotNullExpressionValue(jobDispatcherShared, "shared(...)");
         CoroutineDispatcher coroutineDispatcher = null;
-        byte b = 0 == true ? 1 : 0;
+        Object[] objArr = 0 == true ? 1 : 0;
         SubscriptionsProvider subscriptionsProvider = null;
         ContactChannelsProvider contactChannelsProvider = null;
         CoroutineDispatcher coroutineDispatcher2 = null;
-        this(context, preferenceDataStore, config, privacyManager, airshipChannel, audienceOverridesProvider, globalActivityMonitorShared, DEFAULT_CLOCK, new ContactManager(preferenceDataStore, airshipChannel, jobDispatcherShared, new ContactApiClient(config, null, null, 6, null), localeManager, audienceOverridesProvider, b, coroutineDispatcher, 192, null), smsValidator, pushManager, subscriptionsProvider, contactChannelsProvider, coroutineDispatcher2, 14336, null);
+        this(context, preferenceDataStore, config, privacyManager, airshipChannel, audienceOverridesProvider, globalActivityMonitorShared, DEFAULT_CLOCK, new ContactManager(preferenceDataStore, airshipChannel, jobDispatcherShared, new ContactApiClient(config, null, null, 6, null), localeManager, audienceOverridesProvider, objArr, coroutineDispatcher, 192, null), smsValidator, pushManager, subscriptionsProvider, contactChannelsProvider, coroutineDispatcher2, 14336, null);
     }
 
     @NotNull
@@ -337,8 +336,8 @@ public class Contact extends AirshipComponent {
         if (continuation instanceof Contact$stableContactInfo$1) {
             contact$stableContactInfo$1 = (Contact$stableContactInfo$1) continuation;
             int i = contact$stableContactInfo$1.label;
-            if ((i & Integer.MIN_VALUE) != 0) {
-                contact$stableContactInfo$1.label = i - Integer.MIN_VALUE;
+            if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                contact$stableContactInfo$1.label = i - IntCompanionObject.MIN_VALUE;
             } else {
                 contact$stableContactInfo$1 = new Contact$stableContactInfo$1(contact, continuation);
             }
@@ -369,24 +368,24 @@ public class Contact extends AirshipComponent {
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX WARN: Code duplicated, block: B:7:0x0013  */
     public Object stableVerifiedContactId(Continuation continuation) {
-        C52201 c52201;
-        if (continuation instanceof C52201) {
-            c52201 = (C52201) continuation;
-            int i = c52201.label;
-            if ((i & Integer.MIN_VALUE) != 0) {
-                c52201.label = i - Integer.MIN_VALUE;
+        C04261 c04261;
+        if (continuation instanceof C04261) {
+            c04261 = (C04261) continuation;
+            int i = c04261.label;
+            if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                c04261.label = i - IntCompanionObject.MIN_VALUE;
             } else {
-                c52201 = new C52201(continuation);
+                c04261 = new C04261(continuation);
             }
         } else {
-            c52201 = new C52201(continuation);
+            c04261 = new C04261(continuation);
         }
-        Object objStableContactIdUpdate$urbanairship_core_release$default = c52201.result;
+        Object objStableContactIdUpdate$urbanairship_core_release$default = c04261.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i2 = c52201.label;
+        int i2 = c04261.label;
         if (i2 != 0) {
             if (i2 == 1) {
-                this = (Contact) c52201.L$0;
+                this = (Contact) c04261.L$0;
                 ResultKt.throwOnFailure(objStableContactIdUpdate$urbanairship_core_release$default);
             } else {
                 if (i2 != 2) {
@@ -398,9 +397,9 @@ public class Contact extends AirshipComponent {
         }
         ResultKt.throwOnFailure(objStableContactIdUpdate$urbanairship_core_release$default);
         ContactManager contactManager = this.contactManager;
-        c52201.L$0 = this;
-        c52201.label = 1;
-        objStableContactIdUpdate$urbanairship_core_release$default = ContactManager.stableContactIdUpdate$urbanairship_core_release$default(contactManager, 0L, c52201, 1, null);
+        c04261.L$0 = this;
+        c04261.label = 1;
+        objStableContactIdUpdate$urbanairship_core_release$default = ContactManager.stableContactIdUpdate$urbanairship_core_release$default(contactManager, 0L, c04261, 1, null);
         if (objStableContactIdUpdate$urbanairship_core_release$default == coroutine_suspended) {
             return coroutine_suspended;
         }
@@ -411,9 +410,9 @@ public class Contact extends AirshipComponent {
         long jCurrentTimeMillis = this.clock.currentTimeMillis();
         this.contactManager.addOperation$urbanairship_core_release(new ContactOperation.Verify(jCurrentTimeMillis, false, 2, null));
         ContactManager contactManager2 = this.contactManager;
-        c52201.L$0 = null;
-        c52201.label = 2;
-        objStableContactIdUpdate$urbanairship_core_release$default = contactManager2.stableContactIdUpdate$urbanairship_core_release(jCurrentTimeMillis, c52201);
+        c04261.L$0 = null;
+        c04261.label = 2;
+        objStableContactIdUpdate$urbanairship_core_release$default = contactManager2.stableContactIdUpdate$urbanairship_core_release(jCurrentTimeMillis, c04261);
         if (objStableContactIdUpdate$urbanairship_core_release$default == coroutine_suspended) {
             return coroutine_suspended;
         }
@@ -429,23 +428,23 @@ public class Contact extends AirshipComponent {
         }
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.contacts.Contact$3 */
-    static final class C52033 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: com.urbanairship.contacts.Contact$3, reason: invalid class name */
+    static final class AnonymousClass3 extends SuspendLambda implements Function2 {
         Object L$0;
         int label;
 
-        C52033(Continuation continuation) {
+        AnonymousClass3(Continuation continuation) {
             super(2, continuation);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            return Contact.this.new C52033(continuation);
+            return Contact.this.new AnonymousClass3(continuation);
         }
 
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-            return ((C52033) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return ((AnonymousClass3) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
         /* JADX WARN: Code duplicated, block: B:11:0x0037 A[RETURN] */
@@ -504,7 +503,7 @@ public class Contact extends AirshipComponent {
                 kotlin.Unit r4 = kotlin.Unit.INSTANCE
                 return r4
             */
-            throw new UnsupportedOperationException("Method not decompiled: com.urbanairship.contacts.Contact.C52033.invokeSuspend(java.lang.Object):java.lang.Object");
+            throw new UnsupportedOperationException("Method not decompiled: com.urbanairship.contacts.Contact.AnonymousClass3.invokeSuspend(java.lang.Object):java.lang.Object");
         }
     }
 
@@ -517,22 +516,22 @@ public class Contact extends AirshipComponent {
         }
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.contacts.Contact$5 */
-    static final class C52045 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: com.urbanairship.contacts.Contact$5, reason: invalid class name */
+    static final class AnonymousClass5 extends SuspendLambda implements Function2 {
         int label;
 
-        C52045(Continuation continuation) {
+        AnonymousClass5(Continuation continuation) {
             super(2, continuation);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            return Contact.this.new C52045(continuation);
+            return Contact.this.new AnonymousClass5(continuation);
         }
 
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-            return ((C52045) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return ((AnonymousClass5) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
@@ -543,22 +542,21 @@ public class Contact extends AirshipComponent {
                 ResultKt.throwOnFailure(obj);
                 final Flow flowDrop = FlowKt.drop(Contact.this.contactManager.getContactIdUpdates(), 1);
                 Flow flowDistinctUntilChanged = FlowKt.distinctUntilChanged(new Flow<String>() { // from class: com.urbanairship.contacts.Contact$5$invokeSuspend$$inlined$mapNotNull$1
-                    @Override // kotlinx.coroutines.flow.Flow
                     @Nullable
-                    public Object collect(@NotNull FlowCollector<? super String> flowCollector, @NotNull Continuation continuation) {
-                        Object objCollect = flowDrop.collect(new C52052(flowCollector), continuation);
+                    public Object collect(@NotNull FlowCollector flowCollector, @NotNull Continuation continuation) {
+                        Object objCollect = flowDrop.collect(new AnonymousClass2(flowCollector), continuation);
                         return objCollect == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objCollect : Unit.INSTANCE;
                     }
 
-                    /* JADX INFO: renamed from: com.urbanairship.contacts.Contact$5$invokeSuspend$$inlined$mapNotNull$1$2 */
-                    @Metadata(m1835d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\b"}, m1836d2 = {"<anonymous>", "", ExifInterface.GPS_DIRECTION_TRUE, "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$mapNotNull$$inlined$unsafeTransform$1$2"}, m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+                    /* JADX INFO: renamed from: com.urbanairship.contacts.Contact$5$invokeSuspend$$inlined$mapNotNull$1$2, reason: invalid class name */
+                    @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\b"}, d2 = {"<anonymous>", "", "T", "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$mapNotNull$$inlined$unsafeTransform$1$2"}, k = 3, mv = {1, 9, 0}, xi = 48)
                     @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1\n+ 2 Transform.kt\nkotlinx/coroutines/flow/FlowKt__TransformKt\n+ 3 Contact.kt\ncom/urbanairship/contacts/Contact$5\n*L\n1#1,222:1\n61#2:223\n62#2:225\n233#3:224\n*E\n"})
-                    public static final class C52052<T> implements FlowCollector {
+                    public static final class AnonymousClass2<T> implements FlowCollector {
                         final /* synthetic */ FlowCollector $this_unsafeFlow;
 
                         /* JADX INFO: renamed from: com.urbanairship.contacts.Contact$5$invokeSuspend$$inlined$mapNotNull$1$2$1, reason: invalid class name */
-                        @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
-                        @DebugMetadata(m1844c = "com.urbanairship.contacts.Contact$5$invokeSuspend$$inlined$mapNotNull$1$2", m1845f = "Contact.kt", m1846i = {}, m1847l = {JfifUtil.MARKER_APP1}, m1848m = "emit", m1849n = {}, m1850s = {})
+                        @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
+                        @DebugMetadata(c = "com.urbanairship.contacts.Contact$5$invokeSuspend$$inlined$mapNotNull$1$2", f = "Contact.kt", i = {}, l = {225}, m = "emit", n = {}, s = {})
                         @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1$emit$1\n*L\n1#1,222:1\n*E\n"})
                         public static final class AnonymousClass1 extends ContinuationImpl {
                             int label;
@@ -572,25 +570,24 @@ public class Contact extends AirshipComponent {
                             @Nullable
                             public final Object invokeSuspend(@NotNull Object obj) {
                                 this.result = obj;
-                                this.label |= Integer.MIN_VALUE;
-                                return C52052.this.emit(null, this);
+                                this.label |= IntCompanionObject.MIN_VALUE;
+                                return AnonymousClass2.this.emit(null, this);
                             }
                         }
 
-                        public C52052(FlowCollector flowCollector) {
+                        public AnonymousClass2(FlowCollector flowCollector) {
                             this.$this_unsafeFlow = flowCollector;
                         }
 
                         /* JADX WARN: Code duplicated, block: B:7:0x0013  */
-                        @Override // kotlinx.coroutines.flow.FlowCollector
                         @Nullable
                         public final Object emit(Object obj, @NotNull Continuation continuation) {
                             AnonymousClass1 anonymousClass1;
                             if (continuation instanceof AnonymousClass1) {
                                 anonymousClass1 = (AnonymousClass1) continuation;
                                 int i = anonymousClass1.label;
-                                if ((i & Integer.MIN_VALUE) != 0) {
-                                    anonymousClass1.label = i - Integer.MIN_VALUE;
+                                if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                                    anonymousClass1.label = i - IntCompanionObject.MIN_VALUE;
                                 } else {
                                     anonymousClass1 = new AnonymousClass1(continuation);
                                 }
@@ -623,7 +620,6 @@ public class Contact extends AirshipComponent {
                 });
                 final Contact contact = Contact.this;
                 FlowCollector flowCollector = new FlowCollector() { // from class: com.urbanairship.contacts.Contact.5.2
-                    @Override // kotlinx.coroutines.flow.FlowCollector
                     public final Object emit(String str, Continuation continuation) {
                         contact.airshipChannel.updateRegistration();
                         return Unit.INSTANCE;
@@ -661,7 +657,7 @@ public class Contact extends AirshipComponent {
 
     private void migrateNamedUser() {
         if (ContactKt.isContactsEnabled(this.privacyManager)) {
-            String string = this.preferenceDataStore.getString(LEGACY_NAMED_USER_ID_KEY, null);
+            String string = this.preferenceDataStore.getString(LEGACY_NAMED_USER_ID_KEY, (String) null);
             if (string == null) {
                 this.contactManager.generateDefaultContactIdIfNotSet$urbanairship_core_release();
             } else {
@@ -693,12 +689,12 @@ public class Contact extends AirshipComponent {
     public void identify(@Size(max = 128, min = 1) @NotNull String externalId) {
         Intrinsics.checkNotNullParameter(externalId, "externalId");
         if (!ContactKt.isContactsEnabled(this.privacyManager)) {
-            UALog.d$default(null, new Function0() { // from class: com.urbanairship.contacts.Contact.identify.1
+            UALog.d$default((Throwable) null, new Function0() { // from class: com.urbanairship.contacts.Contact.identify.1
                 @Override // kotlin.jvm.functions.Function0
                 public final String invoke() {
                     return "Contacts is disabled, ignoring contact identifying.";
                 }
-            }, 1, null);
+            }, 1, (Object) null);
         } else {
             this.contactManager.addOperation$urbanairship_core_release(new ContactOperation.Identify(externalId));
         }
@@ -706,12 +702,12 @@ public class Contact extends AirshipComponent {
 
     public void notifyRemoteLogin() {
         if (!ContactKt.isContactsEnabled(this.privacyManager)) {
-            UALog.d$default(null, new Function0() { // from class: com.urbanairship.contacts.Contact.notifyRemoteLogin.1
+            UALog.d$default((Throwable) null, new Function0() { // from class: com.urbanairship.contacts.Contact.notifyRemoteLogin.1
                 @Override // kotlin.jvm.functions.Function0
                 public final String invoke() {
                     return "Contacts is disabled, ignoring contact remote-login request.";
                 }
-            }, 1, null);
+            }, 1, (Object) null);
         } else {
             this.contactManager.addOperation$urbanairship_core_release(new ContactOperation.Verify(this.clock.currentTimeMillis(), true));
         }
@@ -719,12 +715,12 @@ public class Contact extends AirshipComponent {
 
     public void reset() {
         if (!ContactKt.isContactsEnabled(this.privacyManager)) {
-            UALog.d$default(null, new Function0() { // from class: com.urbanairship.contacts.Contact.reset.1
+            UALog.d$default((Throwable) null, new Function0() { // from class: com.urbanairship.contacts.Contact.reset.1
                 @Override // kotlin.jvm.functions.Function0
                 public final String invoke() {
                     return "Contacts is disabled, ignoring contact reset.";
                 }
-            }, 1, null);
+            }, 1, (Object) null);
         } else {
             this.contactManager.addOperation$urbanairship_core_release(ContactOperation.Reset.INSTANCE);
         }
@@ -738,12 +734,12 @@ public class Contact extends AirshipComponent {
                 Intrinsics.checkNotNullParameter(collapsedMutations, "collapsedMutations");
                 super.onApply(collapsedMutations);
                 if (!ContactKt.isContactsAudienceEnabled(Contact.this.privacyManager)) {
-                    UALog.w$default(null, new Function0() { // from class: com.urbanairship.contacts.Contact$editTagGroups$1$onApply$1
+                    UALog.w$default((Throwable) null, new Function0() { // from class: com.urbanairship.contacts.Contact$editTagGroups$1$onApply$1
                         @Override // kotlin.jvm.functions.Function0
                         public final String invoke() {
                             return "Ignoring contact tag edits while contacts and/or tags and attributes are disabled.";
                         }
-                    }, 1, null);
+                    }, 1, (Object) null);
                 } else {
                     if (collapsedMutations.isEmpty()) {
                         return;
@@ -759,12 +755,12 @@ public class Contact extends AirshipComponent {
         Intrinsics.checkNotNullParameter(address, "address");
         Intrinsics.checkNotNullParameter(options, "options");
         if (!ContactKt.isContactsEnabled(this.privacyManager)) {
-            UALog.w$default(null, new Function0() { // from class: com.urbanairship.contacts.Contact.registerEmail.1
+            UALog.w$default((Throwable) null, new Function0() { // from class: com.urbanairship.contacts.Contact.registerEmail.1
                 @Override // kotlin.jvm.functions.Function0
                 public final String invoke() {
                     return "Ignoring Email registration while contacts are disabled.";
                 }
-            }, 1, null);
+            }, 1, (Object) null);
         } else {
             this.contactManager.addOperation$urbanairship_core_release(new ContactOperation.RegisterEmail(address, options));
             this.audienceOverridesProvider.notifyPendingChanged$urbanairship_core_release();
@@ -775,12 +771,12 @@ public class Contact extends AirshipComponent {
         Intrinsics.checkNotNullParameter(msisdn, "msisdn");
         Intrinsics.checkNotNullParameter(options, "options");
         if (!ContactKt.isContactsEnabled(this.privacyManager)) {
-            UALog.w$default(null, new Function0() { // from class: com.urbanairship.contacts.Contact.registerSms.1
+            UALog.w$default((Throwable) null, new Function0() { // from class: com.urbanairship.contacts.Contact.registerSms.1
                 @Override // kotlin.jvm.functions.Function0
                 public final String invoke() {
                     return "Ignoring SMS registration while contacts are disabled.";
                 }
-            }, 1, null);
+            }, 1, (Object) null);
         } else {
             this.contactManager.addOperation$urbanairship_core_release(new ContactOperation.RegisterSms(msisdn, options));
             this.audienceOverridesProvider.notifyPendingChanged$urbanairship_core_release();
@@ -791,12 +787,12 @@ public class Contact extends AirshipComponent {
         Intrinsics.checkNotNullParameter(address, "address");
         Intrinsics.checkNotNullParameter(options, "options");
         if (!ContactKt.isContactsEnabled(this.privacyManager)) {
-            UALog.w$default(null, new Function0() { // from class: com.urbanairship.contacts.Contact.registerOpenChannel.1
+            UALog.w$default((Throwable) null, new Function0() { // from class: com.urbanairship.contacts.Contact.registerOpenChannel.1
                 @Override // kotlin.jvm.functions.Function0
                 public final String invoke() {
                     return "Ignoring open channel registration while contacts are disabled.";
                 }
-            }, 1, null);
+            }, 1, (Object) null);
         } else {
             this.contactManager.addOperation$urbanairship_core_release(new ContactOperation.RegisterOpen(address, options));
             this.audienceOverridesProvider.notifyPendingChanged$urbanairship_core_release();
@@ -807,12 +803,12 @@ public class Contact extends AirshipComponent {
         Intrinsics.checkNotNullParameter(channelId, "channelId");
         Intrinsics.checkNotNullParameter(channelType, "channelType");
         if (!ContactKt.isContactsEnabled(this.privacyManager)) {
-            UALog.w$default(null, new Function0() { // from class: com.urbanairship.contacts.Contact.associateChannel.1
+            UALog.w$default((Throwable) null, new Function0() { // from class: com.urbanairship.contacts.Contact.associateChannel.1
                 @Override // kotlin.jvm.functions.Function0
                 public final String invoke() {
                     return "Ignoring associate channel request while contacts are disabled.";
                 }
-            }, 1, null);
+            }, 1, (Object) null);
         } else {
             this.contactManager.addOperation$urbanairship_core_release(new ContactOperation.AssociateChannel(channelId, channelType));
             this.audienceOverridesProvider.notifyPendingChanged$urbanairship_core_release();
@@ -832,12 +828,12 @@ public class Contact extends AirshipComponent {
     public void disassociateChannel(@NotNull ContactChannel contactChannel, boolean optOut) {
         Intrinsics.checkNotNullParameter(contactChannel, "contactChannel");
         if (!ContactKt.isContactsEnabled(this.privacyManager)) {
-            UALog.w$default(null, new Function0() { // from class: com.urbanairship.contacts.Contact.disassociateChannel.1
+            UALog.w$default((Throwable) null, new Function0() { // from class: com.urbanairship.contacts.Contact.disassociateChannel.1
                 @Override // kotlin.jvm.functions.Function0
                 public final String invoke() {
                     return "Ignoring disassociate channel request while contacts are disabled.";
                 }
-            }, 1, null);
+            }, 1, (Object) null);
         } else {
             this.contactManager.addOperation$urbanairship_core_release(new ContactOperation.DisassociateChannel(contactChannel, optOut));
             this.audienceOverridesProvider.notifyPendingChanged$urbanairship_core_release();
@@ -847,41 +843,43 @@ public class Contact extends AirshipComponent {
     public void resendDoubleOptIn(@NotNull ContactChannel contactChannel) {
         Intrinsics.checkNotNullParameter(contactChannel, "contactChannel");
         if (!ContactKt.isContactsEnabled(this.privacyManager)) {
-            UALog.w$default(null, new Function0() { // from class: com.urbanairship.contacts.Contact.resendDoubleOptIn.1
+            UALog.w$default((Throwable) null, new Function0() { // from class: com.urbanairship.contacts.Contact.resendDoubleOptIn.1
                 @Override // kotlin.jvm.functions.Function0
                 public final String invoke() {
                     return "Ignoring resend double opt-in request while contacts are disabled.";
                 }
-            }, 1, null);
+            }, 1, (Object) null);
         } else {
             this.contactManager.addOperation$urbanairship_core_release(new ContactOperation.Resend(contactChannel));
         }
     }
 
     /* JADX WARN: Code duplicated, block: B:7:0x0013  */
+    /* JADX WARN: Multi-variable type inference failed */
     static /* synthetic */ Object validateSms$suspendImpl(Contact contact, String str, String str2, Continuation continuation) {
-        C52211 c52211;
-        if (continuation instanceof C52211) {
-            c52211 = (C52211) continuation;
-            int i = c52211.label;
-            if ((i & Integer.MIN_VALUE) != 0) {
-                c52211.label = i - Integer.MIN_VALUE;
+        C04271 c04271;
+        if (continuation instanceof C04271) {
+            c04271 = (C04271) continuation;
+            int i = c04271.label;
+            if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                c04271.label = i - IntCompanionObject.MIN_VALUE;
             } else {
-                c52211 = contact.new C52211(continuation);
+                c04271 = contact.new C04271(continuation);
             }
         } else {
-            c52211 = contact.new C52211(continuation);
+            c04271 = contact.new C04271(continuation);
         }
-        Object objValidate = c52211.result;
+        Object objValidate = c04271.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i2 = c52211.label;
+        int i2 = c04271.label;
         boolean z = true;
         if (i2 == 0) {
             ResultKt.throwOnFailure(objValidate);
             AirshipInputValidation.Validator validator = contact.smsValidator;
-            AirshipInputValidation.Request.ValidateSms validateSms = new AirshipInputValidation.Request.ValidateSms(new AirshipInputValidation.Request.Sms(str, new AirshipInputValidation.Request.Sms.ValidationOptions.Sender(str2, null, 2, null), null, 4, null));
-            c52211.label = 1;
-            objValidate = validator.validate(validateSms, c52211);
+            AirshipInputValidation.Request.Sms.ValidationHints validationHints = null;
+            AirshipInputValidation.Request.ValidateSms validateSms = new AirshipInputValidation.Request.ValidateSms(new AirshipInputValidation.Request.Sms(str, new AirshipInputValidation.Request.Sms.ValidationOptions.Sender(str2, null, 2, 0 == true ? 1 : 0), validationHints, 4, null));
+            c04271.label = 1;
+            objValidate = validator.validate(validateSms, c04271);
             if (objValidate == coroutine_suspended) {
                 return coroutine_suspended;
             }
@@ -911,7 +909,7 @@ public class Contact extends AirshipComponent {
             protected void onApply(@NotNull List<? extends AttributeMutation> collapsedMutations) {
                 Intrinsics.checkNotNullParameter(collapsedMutations, "collapsedMutations");
                 if (!ContactKt.isContactsAudienceEnabled(Contact.this.privacyManager)) {
-                    UALog.m1754w("Contact - Ignoring tag edits while contacts and/or tags and attributes are disabled.", new Object[0]);
+                    UALog.w("Contact - Ignoring tag edits while contacts and/or tags and attributes are disabled.", new Object[0]);
                 } else {
                     if (collapsedMutations.isEmpty()) {
                         return;
@@ -930,7 +928,7 @@ public class Contact extends AirshipComponent {
             protected void onApply(@NotNull List<? extends ScopedSubscriptionListMutation> mutations) {
                 Intrinsics.checkNotNullParameter(mutations, "mutations");
                 if (!ContactKt.isContactsAudienceEnabled(Contact.this.privacyManager)) {
-                    UALog.m1754w("Contact - Ignoring subscription list edits while contacts and/or tags and attributes are disabled.", new Object[0]);
+                    UALog.w("Contact - Ignoring subscription list edits while contacts and/or tags and attributes are disabled.", new Object[0]);
                 } else {
                     if (mutations.isEmpty()) {
                         return;
@@ -942,7 +940,6 @@ public class Contact extends AirshipComponent {
         };
     }
 
-    @Override // com.urbanairship.AirshipComponent
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
     @WorkerThread
     @NotNull
@@ -950,20 +947,20 @@ public class Contact extends AirshipComponent {
         Intrinsics.checkNotNullParameter(airship, "airship");
         Intrinsics.checkNotNullParameter(jobInfo, "jobInfo");
         if (Intrinsics.areEqual(ACTION_UPDATE_CONTACT, jobInfo.getAction())) {
-            return ((Boolean) BuildersKt__BuildersKt.runBlocking$default(null, new Contact$onPerformJob$result$1(this, null), 1, null)).booleanValue() ? JobResult.SUCCESS : JobResult.FAILURE;
+            return ((Boolean) BuildersKt.runBlocking$default((CoroutineContext) null, new Contact$onPerformJob$result$1(this, null), 1, (Object) null)).booleanValue() ? JobResult.SUCCESS : JobResult.FAILURE;
         }
         return JobResult.SUCCESS;
     }
 
     /* JADX WARN: Code duplicated, block: B:7:0x0013  */
     /* JADX INFO: renamed from: fetchSubscriptionLists-IoAF18A$suspendImpl, reason: not valid java name */
-    static /* synthetic */ Object m5081fetchSubscriptionListsIoAF18A$suspendImpl(Contact contact, Continuation continuation) {
+    static /* synthetic */ Object m12fetchSubscriptionListsIoAF18A$suspendImpl(Contact contact, Continuation continuation) {
         Contact$fetchSubscriptionLists$1 contact$fetchSubscriptionLists$1;
         if (continuation instanceof Contact$fetchSubscriptionLists$1) {
             contact$fetchSubscriptionLists$1 = (Contact$fetchSubscriptionLists$1) continuation;
             int i = contact$fetchSubscriptionLists$1.label;
-            if ((i & Integer.MIN_VALUE) != 0) {
-                contact$fetchSubscriptionLists$1.label = i - Integer.MIN_VALUE;
+            if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                contact$fetchSubscriptionLists$1.label = i - IntCompanionObject.MIN_VALUE;
             } else {
                 contact$fetchSubscriptionLists$1 = new Contact$fetchSubscriptionLists$1(contact, continuation);
             }
@@ -1000,15 +997,15 @@ public class Contact extends AirshipComponent {
         return this.subscriptions;
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.contacts.Contact$fetchSubscriptionListsPendingResult$1 */
-    static final class C52111 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: com.urbanairship.contacts.Contact$fetchSubscriptionListsPendingResult$1, reason: invalid class name and case insensitive filesystem */
+    static final class C04171 extends SuspendLambda implements Function2 {
         final /* synthetic */ PendingResult $pendingResult;
         Object L$0;
         int label;
         final /* synthetic */ Contact this$0;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C52111(PendingResult pendingResult, Contact contact, Continuation continuation) {
+        C04171(PendingResult pendingResult, Contact contact, Continuation continuation) {
             super(2, continuation);
             this.$pendingResult = pendingResult;
             this.this$0 = contact;
@@ -1016,17 +1013,17 @@ public class Contact extends AirshipComponent {
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            return new C52111(this.$pendingResult, this.this$0, continuation);
+            return new C04171(this.$pendingResult, this.this$0, continuation);
         }
 
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-            return ((C52111) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return ((C04171) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
-            Object value;
+            Object objM224unboximpl;
             PendingResult pendingResult;
             Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             int i = this.label;
@@ -1036,11 +1033,11 @@ public class Contact extends AirshipComponent {
                 Contact contact = this.this$0;
                 this.L$0 = pendingResult2;
                 this.label = 1;
-                Object objM5082fetchSubscriptionListsIoAF18A = contact.m5082fetchSubscriptionListsIoAF18A(this);
-                if (objM5082fetchSubscriptionListsIoAF18A == coroutine_suspended) {
+                Object objM13fetchSubscriptionListsIoAF18A = contact.m13fetchSubscriptionListsIoAF18A(this);
+                if (objM13fetchSubscriptionListsIoAF18A == coroutine_suspended) {
                     return coroutine_suspended;
                 }
-                value = objM5082fetchSubscriptionListsIoAF18A;
+                objM224unboximpl = objM13fetchSubscriptionListsIoAF18A;
                 pendingResult = pendingResult2;
             } else {
                 if (i != 1) {
@@ -1048,12 +1045,12 @@ public class Contact extends AirshipComponent {
                 }
                 pendingResult = (PendingResult) this.L$0;
                 ResultKt.throwOnFailure(obj);
-                value = ((Result) obj).getValue();
+                objM224unboximpl = ((Result) obj).getValue();
             }
-            if (Result.m5282isFailureimpl(value)) {
-                value = null;
+            if (Result.m221isFailureimpl(objM224unboximpl)) {
+                objM224unboximpl = null;
             }
-            pendingResult.setResult(value);
+            pendingResult.setResult(objM224unboximpl);
             return Unit.INSTANCE;
         }
     }
@@ -1061,19 +1058,19 @@ public class Contact extends AirshipComponent {
     @NotNull
     public PendingResult<Map<String, Set<Scope>>> fetchSubscriptionListsPendingResult() {
         PendingResult<Map<String, Set<Scope>>> pendingResult = new PendingResult<>();
-        BuildersKt__Builders_commonKt.launch$default(this.subscriptionsScope, null, null, new C52111(pendingResult, this, null), 3, null);
+        BuildersKt.launch$default(this.subscriptionsScope, (CoroutineContext) null, (CoroutineStart) null, new C04171(pendingResult, this, null), 3, (Object) null);
         return pendingResult;
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.contacts.Contact$getSubscriptionLists$1 */
-    static final class C52121 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: com.urbanairship.contacts.Contact$getSubscriptionLists$1, reason: invalid class name and case insensitive filesystem */
+    static final class C04181 extends SuspendLambda implements Function2 {
         final /* synthetic */ PendingResult $pendingResult;
         Object L$0;
         int label;
         final /* synthetic */ Contact this$0;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C52121(PendingResult pendingResult, Contact contact, Continuation continuation) {
+        C04181(PendingResult pendingResult, Contact contact, Continuation continuation) {
             super(2, continuation);
             this.$pendingResult = pendingResult;
             this.this$0 = contact;
@@ -1081,17 +1078,17 @@ public class Contact extends AirshipComponent {
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            return new C52121(this.$pendingResult, this.this$0, continuation);
+            return new C04181(this.$pendingResult, this.this$0, continuation);
         }
 
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-            return ((C52121) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return ((C04181) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
-            Object value;
+            Object objM224unboximpl;
             PendingResult pendingResult;
             Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             int i = this.label;
@@ -1101,11 +1098,11 @@ public class Contact extends AirshipComponent {
                 Contact contact = this.this$0;
                 this.L$0 = pendingResult2;
                 this.label = 1;
-                Object objM5082fetchSubscriptionListsIoAF18A = contact.m5082fetchSubscriptionListsIoAF18A(this);
-                if (objM5082fetchSubscriptionListsIoAF18A == coroutine_suspended) {
+                Object objM13fetchSubscriptionListsIoAF18A = contact.m13fetchSubscriptionListsIoAF18A(this);
+                if (objM13fetchSubscriptionListsIoAF18A == coroutine_suspended) {
                     return coroutine_suspended;
                 }
-                value = objM5082fetchSubscriptionListsIoAF18A;
+                objM224unboximpl = objM13fetchSubscriptionListsIoAF18A;
                 pendingResult = pendingResult2;
             } else {
                 if (i != 1) {
@@ -1113,12 +1110,12 @@ public class Contact extends AirshipComponent {
                 }
                 pendingResult = (PendingResult) this.L$0;
                 ResultKt.throwOnFailure(obj);
-                value = ((Result) obj).getValue();
+                objM224unboximpl = ((Result) obj).getValue();
             }
-            if (Result.m5282isFailureimpl(value)) {
-                value = null;
+            if (Result.m221isFailureimpl(objM224unboximpl)) {
+                objM224unboximpl = null;
             }
-            pendingResult.setResult(value);
+            pendingResult.setResult(objM224unboximpl);
             return Unit.INSTANCE;
         }
     }
@@ -1127,11 +1124,11 @@ public class Contact extends AirshipComponent {
     @NotNull
     public PendingResult<Map<String, Set<Scope>>> getSubscriptionLists() {
         PendingResult<Map<String, Set<Scope>>> pendingResult = new PendingResult<>();
-        BuildersKt__Builders_commonKt.launch$default(this.subscriptionsScope, null, null, new C52121(pendingResult, this, null), 3, null);
+        BuildersKt.launch$default(this.subscriptionsScope, (CoroutineContext) null, (CoroutineStart) null, new C04181(pendingResult, this, null), 3, (Object) null);
         return pendingResult;
     }
 
-    @Metadata(m1835d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0010\t\n\u0002\b\f\b\u0080\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002R\u001c\u0010\u0003\u001a\u00020\u00048\u0000X\u0081D¢\u0006\u000e\n\u0000\u0012\u0004\b\u0005\u0010\u0002\u001a\u0004\b\u0006\u0010\u0007R\u000e\u0010\b\u001a\u00020\u0004X\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u001c\u0010\r\u001a\u00020\u00048\u0000X\u0081D¢\u0006\u000e\n\u0000\u0012\u0004\b\u000e\u0010\u0002\u001a\u0004\b\u000f\u0010\u0007R\u001c\u0010\u0010\u001a\u00020\u00048\u0000X\u0081D¢\u0006\u000e\n\u0000\u0012\u0004\b\u0011\u0010\u0002\u001a\u0004\b\u0012\u0010\u0007R\u001c\u0010\u0013\u001a\u00020\u00048\u0000X\u0081D¢\u0006\u000e\n\u0000\u0012\u0004\b\u0014\u0010\u0002\u001a\u0004\b\u0015\u0010\u0007¨\u0006\u0016"}, m1836d2 = {"Lcom/urbanairship/contacts/Contact$Companion;", "", "()V", "ACTION_UPDATE_CONTACT", "", "getACTION_UPDATE_CONTACT$urbanairship_core_release$annotations", "getACTION_UPDATE_CONTACT$urbanairship_core_release", "()Ljava/lang/String;", "CONTACT_UPDATE_PUSH_KEY", "CRA_MAX_AGE", "", "FOREGROUND_INTERVAL", "LAST_RESOLVED_DATE_KEY", "LEGACY_ATTRIBUTE_MUTATION_STORE_KEY", "getLEGACY_ATTRIBUTE_MUTATION_STORE_KEY$urbanairship_core_release$annotations", "getLEGACY_ATTRIBUTE_MUTATION_STORE_KEY$urbanairship_core_release", "LEGACY_NAMED_USER_ID_KEY", "getLEGACY_NAMED_USER_ID_KEY$urbanairship_core_release$annotations", "getLEGACY_NAMED_USER_ID_KEY$urbanairship_core_release", "LEGACY_TAG_GROUP_MUTATIONS_KEY", "getLEGACY_TAG_GROUP_MUTATIONS_KEY$urbanairship_core_release$annotations", "getLEGACY_TAG_GROUP_MUTATIONS_KEY$urbanairship_core_release", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0010\t\n\u0002\b\f\b\u0080\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002R\u001c\u0010\u0003\u001a\u00020\u00048\u0000X\u0081D¢\u0006\u000e\n\u0000\u0012\u0004\b\u0005\u0010\u0002\u001a\u0004\b\u0006\u0010\u0007R\u000e\u0010\b\u001a\u00020\u0004X\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u001c\u0010\r\u001a\u00020\u00048\u0000X\u0081D¢\u0006\u000e\n\u0000\u0012\u0004\b\u000e\u0010\u0002\u001a\u0004\b\u000f\u0010\u0007R\u001c\u0010\u0010\u001a\u00020\u00048\u0000X\u0081D¢\u0006\u000e\n\u0000\u0012\u0004\b\u0011\u0010\u0002\u001a\u0004\b\u0012\u0010\u0007R\u001c\u0010\u0013\u001a\u00020\u00048\u0000X\u0081D¢\u0006\u000e\n\u0000\u0012\u0004\b\u0014\u0010\u0002\u001a\u0004\b\u0015\u0010\u0007¨\u0006\u0016"}, d2 = {"Lcom/urbanairship/contacts/Contact$Companion;", "", "()V", "ACTION_UPDATE_CONTACT", "", "getACTION_UPDATE_CONTACT$urbanairship_core_release$annotations", "getACTION_UPDATE_CONTACT$urbanairship_core_release", "()Ljava/lang/String;", "CONTACT_UPDATE_PUSH_KEY", "CRA_MAX_AGE", "", "FOREGROUND_INTERVAL", "LAST_RESOLVED_DATE_KEY", "LEGACY_ATTRIBUTE_MUTATION_STORE_KEY", "getLEGACY_ATTRIBUTE_MUTATION_STORE_KEY$urbanairship_core_release$annotations", "getLEGACY_ATTRIBUTE_MUTATION_STORE_KEY$urbanairship_core_release", "LEGACY_NAMED_USER_ID_KEY", "getLEGACY_NAMED_USER_ID_KEY$urbanairship_core_release$annotations", "getLEGACY_NAMED_USER_ID_KEY$urbanairship_core_release", "LEGACY_TAG_GROUP_MUTATIONS_KEY", "getLEGACY_TAG_GROUP_MUTATIONS_KEY$urbanairship_core_release$annotations", "getLEGACY_TAG_GROUP_MUTATIONS_KEY$urbanairship_core_release", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
@@ -1142,18 +1139,15 @@ public class Contact extends AirshipComponent {
         }
 
         @VisibleForTesting
-        /* JADX INFO: renamed from: getLEGACY_ATTRIBUTE_MUTATION_STORE_KEY$urbanairship_core_release$annotations */
-        public static /* synthetic */ void m1766xadd7991c() {
+        public static /* synthetic */ void getLEGACY_ATTRIBUTE_MUTATION_STORE_KEY$urbanairship_core_release$annotations() {
         }
 
         @VisibleForTesting
-        /* JADX INFO: renamed from: getLEGACY_NAMED_USER_ID_KEY$urbanairship_core_release$annotations */
-        public static /* synthetic */ void m1767xf2c00f37() {
+        public static /* synthetic */ void getLEGACY_NAMED_USER_ID_KEY$urbanairship_core_release$annotations() {
         }
 
         @VisibleForTesting
-        /* JADX INFO: renamed from: getLEGACY_TAG_GROUP_MUTATIONS_KEY$urbanairship_core_release$annotations */
-        public static /* synthetic */ void m1768x74d1b373() {
+        public static /* synthetic */ void getLEGACY_TAG_GROUP_MUTATIONS_KEY$urbanairship_core_release$annotations() {
         }
 
         private Companion() {

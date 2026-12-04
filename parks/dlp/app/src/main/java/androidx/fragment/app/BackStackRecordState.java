@@ -4,11 +4,11 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import android.text.TextUtils;
 import android.util.Log;
-import androidx.lifecycle.Lifecycle;
+import androidx.savedstate.Lifecycle;
 import java.util.ArrayList;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class BackStackRecordState implements Parcelable {
     public static final Parcelable.Creator<BackStackRecordState> CREATOR = new Parcelable.Creator() { // from class: androidx.fragment.app.BackStackRecordState.1
         @Override // android.os.Parcelable.Creator
@@ -52,22 +52,22 @@ final class BackStackRecordState implements Parcelable {
         this.mCurrentMaxLifecycleStates = new int[size];
         int i = 0;
         for (int i2 = 0; i2 < size; i2++) {
-            FragmentTransaction.C0653Op c0653Op = (FragmentTransaction.C0653Op) backStackRecord.mOps.get(i2);
+            FragmentTransaction.Op op = (FragmentTransaction.Op) backStackRecord.mOps.get(i2);
             int i3 = i + 1;
-            this.mOps[i] = c0653Op.mCmd;
+            this.mOps[i] = op.mCmd;
             ArrayList arrayList = this.mFragmentWhos;
-            Fragment fragment = c0653Op.mFragment;
+            Fragment fragment = op.mFragment;
             arrayList.add(fragment != null ? fragment.mWho : null);
             int[] iArr = this.mOps;
-            iArr[i3] = c0653Op.mFromExpandedOp ? 1 : 0;
-            iArr[i + 2] = c0653Op.mEnterAnim;
-            iArr[i + 3] = c0653Op.mExitAnim;
+            iArr[i3] = op.mFromExpandedOp ? 1 : 0;
+            iArr[i + 2] = op.mEnterAnim;
+            iArr[i + 3] = op.mExitAnim;
             int i4 = i + 5;
-            iArr[i + 4] = c0653Op.mPopEnterAnim;
+            iArr[i + 4] = op.mPopEnterAnim;
             i += 6;
-            iArr[i4] = c0653Op.mPopExitAnim;
-            this.mOldMaxLifecycleStates[i2] = c0653Op.mOldMaxState.ordinal();
-            this.mCurrentMaxLifecycleStates[i2] = c0653Op.mCurrentMaxState.ordinal();
+            iArr[i4] = op.mPopExitAnim;
+            this.mOldMaxLifecycleStates[i2] = op.mOldMaxState.ordinal();
+            this.mCurrentMaxLifecycleStates[i2] = op.mCurrentMaxState.ordinal();
         }
         this.mTransition = backStackRecord.mTransition;
         this.mName = backStackRecord.mName;
@@ -106,7 +106,7 @@ final class BackStackRecordState implements Parcelable {
         for (int i = 0; i < this.mFragmentWhos.size(); i++) {
             String str = (String) this.mFragmentWhos.get(i);
             if (str != null) {
-                ((FragmentTransaction.C0653Op) backStackRecord.mOps.get(i)).mFragment = fragmentManager.findActiveFragment(str);
+                ((FragmentTransaction.Op) backStackRecord.mOps.get(i)).mFragment = fragmentManager.findActiveFragment(str);
             }
         }
         backStackRecord.bumpBackStackNesting(1);
@@ -121,7 +121,7 @@ final class BackStackRecordState implements Parcelable {
             if (str != null) {
                 Fragment fragment = (Fragment) map.get(str);
                 if (fragment != null) {
-                    ((FragmentTransaction.C0653Op) backStackRecord.mOps.get(i)).mFragment = fragment;
+                    ((FragmentTransaction.Op) backStackRecord.mOps.get(i)).mFragment = fragment;
                 } else {
                     throw new IllegalStateException("Restoring FragmentTransaction " + this.mName + " failed due to missing saved state for Fragment (" + str + ")");
                 }
@@ -136,35 +136,35 @@ final class BackStackRecordState implements Parcelable {
         while (true) {
             boolean z = true;
             if (i < this.mOps.length) {
-                FragmentTransaction.C0653Op c0653Op = new FragmentTransaction.C0653Op();
+                FragmentTransaction.Op op = new FragmentTransaction.Op();
                 int i3 = i + 1;
-                c0653Op.mCmd = this.mOps[i];
+                op.mCmd = this.mOps[i];
                 if (FragmentManager.isLoggingEnabled(2)) {
                     Log.v(FragmentManager.TAG, "Instantiate " + backStackRecord + " op #" + i2 + " base fragment #" + this.mOps[i3]);
                 }
-                c0653Op.mOldMaxState = Lifecycle.State.values()[this.mOldMaxLifecycleStates[i2]];
-                c0653Op.mCurrentMaxState = Lifecycle.State.values()[this.mCurrentMaxLifecycleStates[i2]];
+                op.mOldMaxState = Lifecycle.State.values()[this.mOldMaxLifecycleStates[i2]];
+                op.mCurrentMaxState = Lifecycle.State.values()[this.mCurrentMaxLifecycleStates[i2]];
                 int[] iArr = this.mOps;
                 int i4 = i + 2;
                 if (iArr[i3] == 0) {
                     z = false;
                 }
-                c0653Op.mFromExpandedOp = z;
+                op.mFromExpandedOp = z;
                 int i5 = iArr[i4];
-                c0653Op.mEnterAnim = i5;
+                op.mEnterAnim = i5;
                 int i6 = iArr[i + 3];
-                c0653Op.mExitAnim = i6;
+                op.mExitAnim = i6;
                 int i7 = i + 5;
                 int i8 = iArr[i + 4];
-                c0653Op.mPopEnterAnim = i8;
+                op.mPopEnterAnim = i8;
                 i += 6;
                 int i9 = iArr[i7];
-                c0653Op.mPopExitAnim = i9;
+                op.mPopExitAnim = i9;
                 backStackRecord.mEnterAnim = i5;
                 backStackRecord.mExitAnim = i6;
                 backStackRecord.mPopEnterAnim = i8;
                 backStackRecord.mPopExitAnim = i9;
-                backStackRecord.addOp(c0653Op);
+                backStackRecord.addOp(op);
                 i2++;
             } else {
                 backStackRecord.mTransition = this.mTransition;

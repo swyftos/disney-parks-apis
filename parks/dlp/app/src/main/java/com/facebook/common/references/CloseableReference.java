@@ -17,7 +17,7 @@ import java.util.List;
 import javax.annotation.Nullable;
 import javax.annotation.concurrent.GuardedBy;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public abstract class CloseableReference<T> implements Cloneable, Closeable {
     public static final int REF_TYPE_DEFAULT = 0;
@@ -54,7 +54,7 @@ public abstract class CloseableReference<T> implements Cloneable, Closeable {
         @Override // com.facebook.common.references.CloseableReference.LeakHandler
         public void reportLeak(SharedReference sharedReference, Throwable th) {
             Object obj = sharedReference.get();
-            FLog.m1329w((Class<?>) CloseableReference.TAG, "Finalized without closing: %x %x (type = %s)", Integer.valueOf(System.identityHashCode(this)), Integer.valueOf(System.identityHashCode(sharedReference)), obj == null ? null : obj.getClass().getName());
+            FLog.w((Class<?>) CloseableReference.TAG, "Finalized without closing: %x %x (type = %s)", Integer.valueOf(System.identityHashCode(this)), Integer.valueOf(System.identityHashCode(sharedReference)), obj == null ? null : obj.getClass().getName());
         }
     };
 
@@ -69,7 +69,7 @@ public abstract class CloseableReference<T> implements Cloneable, Closeable {
 
     @Override // 
     /* JADX INFO: renamed from: clone, reason: merged with bridge method [inline-methods] */
-    public abstract CloseableReference<T> mo4126clone();
+    public abstract CloseableReference<T> mo1355clone();
 
     public static void setDisableCloseableReferencesForBitmaps(@CloseableRefType int i) {
         sBitmapCloseableRefType = i;
@@ -89,35 +89,30 @@ public abstract class CloseableReference<T> implements Cloneable, Closeable {
     }
 
     /* JADX WARN: Incorrect types in method signature: <T::Ljava/io/Closeable;>(TT;)Lcom/facebook/common/references/CloseableReference<TT;>; */
-    /* JADX INFO: renamed from: of */
-    public static CloseableReference m1345of(@PropagatesNullable Closeable closeable) {
-        return m1347of(closeable, (ResourceReleaser<Closeable>) DEFAULT_CLOSEABLE_RELEASER);
+    public static CloseableReference of(@PropagatesNullable Closeable closeable) {
+        return of(closeable, (ResourceReleaser<Closeable>) DEFAULT_CLOSEABLE_RELEASER);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <T> CloseableReference<T> m1347of(@PropagatesNullable T t, ResourceReleaser<T> resourceReleaser) {
-        return m1348of(t, resourceReleaser, DEFAULT_LEAK_HANDLER);
+    public static <T> CloseableReference<T> of(@PropagatesNullable T t, ResourceReleaser<T> resourceReleaser) {
+        return of(t, resourceReleaser, DEFAULT_LEAK_HANDLER);
     }
 
     /* JADX WARN: Incorrect types in method signature: <T::Ljava/io/Closeable;>(TT;Lcom/facebook/common/references/CloseableReference$LeakHandler;)Lcom/facebook/common/references/CloseableReference<TT;>; */
-    /* JADX INFO: renamed from: of */
-    public static CloseableReference m1346of(@PropagatesNullable @Nullable Closeable closeable, LeakHandler leakHandler) {
+    public static CloseableReference of(@PropagatesNullable @Nullable Closeable closeable, LeakHandler leakHandler) {
         if (closeable == null) {
             return null;
         }
-        return m1349of(closeable, DEFAULT_CLOSEABLE_RELEASER, leakHandler, leakHandler.requiresStacktrace() ? new Throwable() : null);
+        return of(closeable, DEFAULT_CLOSEABLE_RELEASER, leakHandler, leakHandler.requiresStacktrace() ? new Throwable() : null);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <T> CloseableReference<T> m1348of(@PropagatesNullable T t, ResourceReleaser<T> resourceReleaser, LeakHandler leakHandler) {
+    public static <T> CloseableReference<T> of(@PropagatesNullable T t, ResourceReleaser<T> resourceReleaser, LeakHandler leakHandler) {
         if (t == null) {
             return null;
         }
-        return m1349of(t, resourceReleaser, leakHandler, leakHandler.requiresStacktrace() ? new Throwable() : null);
+        return of(t, resourceReleaser, leakHandler, leakHandler.requiresStacktrace() ? new Throwable() : null);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <T> CloseableReference<T> m1349of(@PropagatesNullable T t, ResourceReleaser<T> resourceReleaser, LeakHandler leakHandler, @Nullable Throwable th) {
+    public static <T> CloseableReference<T> of(@PropagatesNullable T t, ResourceReleaser<T> resourceReleaser, LeakHandler leakHandler, @Nullable Throwable th) {
         if (t == null) {
             return null;
         }
@@ -146,7 +141,7 @@ public abstract class CloseableReference<T> implements Cloneable, Closeable {
         if (!isValid()) {
             return null;
         }
-        return mo4126clone();
+        return mo1355clone();
     }
 
     public synchronized boolean isValid() {

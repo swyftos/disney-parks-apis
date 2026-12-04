@@ -12,10 +12,9 @@ import com.airbnb.lottie.model.content.ShapeTrimPath;
 import com.airbnb.lottie.model.layer.BaseLayer;
 import com.airbnb.lottie.utils.MiscUtils;
 import com.airbnb.lottie.value.LottieValueCallback;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class EllipseContent implements PathContent, BaseKeyframeAnimation.AnimationListener, KeyPathElementContent {
     private final CircleShape circleShape;
     private boolean isPathValid;
@@ -87,34 +86,28 @@ public class EllipseContent implements PathContent, BaseKeyframeAnimation.Animat
         this.path.reset();
         if (this.circleShape.isReversed()) {
             float f5 = -f2;
-            this.path.moveTo(BitmapDescriptorFactory.HUE_RED, f5);
-            Path path = this.path;
-            float f6 = BitmapDescriptorFactory.HUE_RED - f3;
+            this.path.moveTo(0.0f, f5);
+            float f6 = 0.0f - f3;
             float f7 = -f;
-            float f8 = BitmapDescriptorFactory.HUE_RED - f4;
-            path.cubicTo(f6, f5, f7, f8, f7, BitmapDescriptorFactory.HUE_RED);
-            Path path2 = this.path;
-            float f9 = f4 + BitmapDescriptorFactory.HUE_RED;
-            path2.cubicTo(f7, f9, f6, f2, BitmapDescriptorFactory.HUE_RED, f2);
-            Path path3 = this.path;
-            float f10 = f3 + BitmapDescriptorFactory.HUE_RED;
-            path3.cubicTo(f10, f2, f, f9, f, BitmapDescriptorFactory.HUE_RED);
-            this.path.cubicTo(f, f8, f10, f5, BitmapDescriptorFactory.HUE_RED, f5);
+            float f8 = 0.0f - f4;
+            this.path.cubicTo(f6, f5, f7, f8, f7, 0.0f);
+            float f9 = f4 + 0.0f;
+            this.path.cubicTo(f7, f9, f6, f2, 0.0f, f2);
+            float f10 = f3 + 0.0f;
+            this.path.cubicTo(f10, f2, f, f9, f, 0.0f);
+            this.path.cubicTo(f, f8, f10, f5, 0.0f, f5);
         } else {
             float f11 = -f2;
-            this.path.moveTo(BitmapDescriptorFactory.HUE_RED, f11);
-            Path path4 = this.path;
-            float f12 = f3 + BitmapDescriptorFactory.HUE_RED;
-            float f13 = BitmapDescriptorFactory.HUE_RED - f4;
-            path4.cubicTo(f12, f11, f, f13, f, BitmapDescriptorFactory.HUE_RED);
-            Path path5 = this.path;
-            float f14 = f4 + BitmapDescriptorFactory.HUE_RED;
-            path5.cubicTo(f, f14, f12, f2, BitmapDescriptorFactory.HUE_RED, f2);
-            Path path6 = this.path;
-            float f15 = BitmapDescriptorFactory.HUE_RED - f3;
+            this.path.moveTo(0.0f, f11);
+            float f12 = f3 + 0.0f;
+            float f13 = 0.0f - f4;
+            this.path.cubicTo(f12, f11, f, f13, f, 0.0f);
+            float f14 = f4 + 0.0f;
+            this.path.cubicTo(f, f14, f12, f2, 0.0f, f2);
+            float f15 = 0.0f - f3;
             float f16 = -f;
-            path6.cubicTo(f15, f2, f16, f14, f16, BitmapDescriptorFactory.HUE_RED);
-            this.path.cubicTo(f16, f13, f15, f11, BitmapDescriptorFactory.HUE_RED, f11);
+            this.path.cubicTo(f15, f2, f16, f14, f16, 0.0f);
+            this.path.cubicTo(f16, f13, f15, f11, 0.0f, f11);
         }
         PointF pointF2 = (PointF) this.positionAnimation.getValue();
         this.path.offset(pointF2.x, pointF2.y);

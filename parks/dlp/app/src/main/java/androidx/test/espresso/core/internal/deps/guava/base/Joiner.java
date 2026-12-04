@@ -3,7 +3,7 @@ package androidx.test.espresso.core.internal.deps.guava.base;
 import java.io.IOException;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class Joiner {
     private final String separator;
 
@@ -11,21 +11,20 @@ public class Joiner {
         this.separator = (String) Preconditions.checkNotNull(str);
     }
 
-    /* JADX INFO: renamed from: on */
-    public static Joiner m384on(String str) {
+    public static Joiner on(String str) {
         return new Joiner(str);
     }
 
-    public <A extends Appendable> A appendTo(A a2, Iterator it) throws IOException {
-        Preconditions.checkNotNull(a2);
+    public <A extends Appendable> A appendTo(A a, Iterator it) throws IOException {
+        Preconditions.checkNotNull(a);
         if (it.hasNext()) {
-            a2.append(toString(it.next()));
+            a.append(toString(it.next()));
             while (it.hasNext()) {
-                a2.append(this.separator);
-                a2.append(toString(it.next()));
+                a.append(this.separator);
+                a.append(toString(it.next()));
             }
         }
-        return a2;
+        return a;
     }
 
     public final String join(Iterable<?> iterable) {

@@ -23,7 +23,7 @@ import com.google.android.material.theme.overlay.MaterialThemeOverlay;
 import java.util.List;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ChipGroup extends FlowLayout {
     private static final int DEF_STYLE_RES = R.style.Widget_MaterialComponents_ChipGroup;
     private final CheckableGroup checkableGroup;
@@ -221,7 +221,7 @@ public class ChipGroup extends FlowLayout {
         }
         int i = 0;
         for (int i2 = 0; i2 < getChildCount(); i2++) {
-            View childAt = getChildAt(i2);
+            Object childAt = getChildAt(i2);
             if ((childAt instanceof Chip) && isChildVisible(i2)) {
                 if (((Chip) childAt) == view) {
                     return i;
@@ -319,6 +319,7 @@ public class ChipGroup extends FlowLayout {
         private PassThroughHierarchyChangeListener() {
         }
 
+        /* JADX WARN: Multi-variable type inference failed */
         @Override // android.view.ViewGroup.OnHierarchyChangeListener
         public void onChildViewAdded(View view, View view2) {
             if (view == ChipGroup.this && (view2 instanceof Chip)) {
@@ -333,6 +334,7 @@ public class ChipGroup extends FlowLayout {
             }
         }
 
+        /* JADX WARN: Multi-variable type inference failed */
         @Override // android.view.ViewGroup.OnHierarchyChangeListener
         public void onChildViewRemoved(View view, View view2) {
             ChipGroup chipGroup = ChipGroup.this;

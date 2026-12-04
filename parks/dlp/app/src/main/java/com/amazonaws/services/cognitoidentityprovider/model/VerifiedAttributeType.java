@@ -1,12 +1,13 @@
 package com.amazonaws.services.cognitoidentityprovider.model;
 
+import com.amazonaws.regions.ServiceAbbreviations;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public enum VerifiedAttributeType {
     Phone_number("phone_number"),
-    Email("email");
+    Email(ServiceAbbreviations.Email);
 
     private static final Map enumMap;
     private String value;
@@ -17,7 +18,7 @@ public enum VerifiedAttributeType {
         HashMap map = new HashMap();
         enumMap = map;
         map.put("phone_number", verifiedAttributeType);
-        map.put("email", verifiedAttributeType2);
+        map.put(ServiceAbbreviations.Email, verifiedAttributeType2);
     }
 
     VerifiedAttributeType(String str) {

@@ -1,22 +1,22 @@
 package androidx.swiperefreshlayout;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class R {
 
     public static final class attr {
         public static int alpha = 0x7f04003d;
-        public static int font = 0x7f040240;
-        public static int fontProviderAuthority = 0x7f040242;
-        public static int fontProviderCerts = 0x7f040243;
-        public static int fontProviderFetchStrategy = 0x7f040245;
-        public static int fontProviderFetchTimeout = 0x7f040246;
-        public static int fontProviderPackage = 0x7f040247;
-        public static int fontProviderQuery = 0x7f040248;
-        public static int fontStyle = 0x7f04024a;
-        public static int fontVariationSettings = 0x7f04024b;
-        public static int fontWeight = 0x7f04024c;
-        public static int swipeRefreshLayoutProgressSpinnerBackgroundColor = 0x7f0404e3;
-        public static int ttcIndex = 0x7f0405a0;
+        public static int font = 0x7f04023f;
+        public static int fontProviderAuthority = 0x7f040241;
+        public static int fontProviderCerts = 0x7f040242;
+        public static int fontProviderFetchStrategy = 0x7f040244;
+        public static int fontProviderFetchTimeout = 0x7f040245;
+        public static int fontProviderPackage = 0x7f040246;
+        public static int fontProviderQuery = 0x7f040247;
+        public static int fontStyle = 0x7f040249;
+        public static int fontVariationSettings = 0x7f04024a;
+        public static int fontWeight = 0x7f04024b;
+        public static int swipeRefreshLayoutProgressSpinnerBackgroundColor = 0x7f0404e1;
+        public static int ttcIndex = 0x7f04059e;
     }
 
     public static final class color {
@@ -108,32 +108,32 @@ public final class R {
         public static int async = 0x7f0a0065;
         public static int blocking = 0x7f0a0077;
         public static int chronometer = 0x7f0a009a;
-        public static int dialog_button = 0x7f0a00f9;
-        public static int forever = 0x7f0a0183;
-        public static int icon = 0x7f0a019c;
-        public static int icon_group = 0x7f0a019f;
-        public static int info = 0x7f0a01a8;
-        public static int italic = 0x7f0a01ad;
-        public static int line1 = 0x7f0a01b9;
-        public static int line3 = 0x7f0a01ba;
-        public static int normal = 0x7f0a021f;
-        public static int notification_background = 0x7f0a0221;
-        public static int notification_main_column = 0x7f0a0222;
-        public static int notification_main_column_container = 0x7f0a0223;
-        public static int right_icon = 0x7f0a0263;
-        public static int right_side = 0x7f0a0264;
-        public static int tag_accessibility_actions = 0x7f0a02c2;
-        public static int tag_accessibility_clickable_spans = 0x7f0a02c3;
-        public static int tag_accessibility_heading = 0x7f0a02c4;
-        public static int tag_accessibility_pane_title = 0x7f0a02c5;
-        public static int tag_screen_reader_focusable = 0x7f0a02ca;
-        public static int tag_transition_group = 0x7f0a02cd;
-        public static int tag_unhandled_key_event_manager = 0x7f0a02ce;
-        public static int tag_unhandled_key_listeners = 0x7f0a02cf;
-        public static int text = 0x7f0a02d4;
-        public static int text2 = 0x7f0a02d5;
-        public static int time = 0x7f0a02e8;
-        public static int title = 0x7f0a02e9;
+        public static int dialog_button = 0x7f0a00f8;
+        public static int forever = 0x7f0a0182;
+        public static int icon = 0x7f0a019b;
+        public static int icon_group = 0x7f0a019e;
+        public static int info = 0x7f0a01a7;
+        public static int italic = 0x7f0a01ac;
+        public static int line1 = 0x7f0a01b8;
+        public static int line3 = 0x7f0a01b9;
+        public static int normal = 0x7f0a021e;
+        public static int notification_background = 0x7f0a0220;
+        public static int notification_main_column = 0x7f0a0221;
+        public static int notification_main_column_container = 0x7f0a0222;
+        public static int right_icon = 0x7f0a0262;
+        public static int right_side = 0x7f0a0263;
+        public static int tag_accessibility_actions = 0x7f0a02c1;
+        public static int tag_accessibility_clickable_spans = 0x7f0a02c2;
+        public static int tag_accessibility_heading = 0x7f0a02c3;
+        public static int tag_accessibility_pane_title = 0x7f0a02c4;
+        public static int tag_screen_reader_focusable = 0x7f0a02c9;
+        public static int tag_transition_group = 0x7f0a02cc;
+        public static int tag_unhandled_key_event_manager = 0x7f0a02cd;
+        public static int tag_unhandled_key_listeners = 0x7f0a02ce;
+        public static int text = 0x7f0a02d3;
+        public static int text2 = 0x7f0a02d4;
+        public static int time = 0x7f0a02e7;
+        public static int title = 0x7f0a02e8;
     }
 
     public static final class integer {
@@ -202,14 +202,12 @@ public final class R {
         public static int GradientColor_android_startY = 0x00000009;
         public static int GradientColor_android_tileMode = 0x00000006;
         public static int GradientColor_android_type = 0x00000002;
-
-        /* JADX INFO: renamed from: SwipeRefreshLayout_swipeRefreshLayoutProgressSpinnerBackgroundColor */
-        public static int f156xaa980688;
-        public static int[] ColorStateListItem = {android.R.attr.color, android.R.attr.alpha, android.R.attr.lStar, 2130968637, 2130969273};
-        public static int[] FontFamily = {2130969154, 2130969155, 2130969156, 2130969157, 2130969158, 2130969159, 2130969160, 2130969161};
-        public static int[] FontFamilyFont = {android.R.attr.font, android.R.attr.fontWeight, android.R.attr.fontStyle, android.R.attr.ttcIndex, android.R.attr.fontVariationSettings, 2130969152, 2130969162, 2130969163, 2130969164, 2130970016};
+        public static int SwipeRefreshLayout_swipeRefreshLayoutProgressSpinnerBackgroundColor;
+        public static int[] ColorStateListItem = {android.R.attr.color, android.R.attr.alpha, android.R.attr.lStar, 2130968637, 2130969272};
+        public static int[] FontFamily = {2130969153, 2130969154, 2130969155, 2130969156, 2130969157, 2130969158, 2130969159, 2130969160};
+        public static int[] FontFamilyFont = {android.R.attr.font, android.R.attr.fontWeight, android.R.attr.fontStyle, android.R.attr.ttcIndex, android.R.attr.fontVariationSettings, 2130969151, 2130969161, 2130969162, 2130969163, 2130970014};
         public static int[] GradientColor = {android.R.attr.startColor, android.R.attr.endColor, android.R.attr.type, android.R.attr.centerX, android.R.attr.centerY, android.R.attr.gradientRadius, android.R.attr.tileMode, android.R.attr.centerColor, android.R.attr.startX, android.R.attr.startY, android.R.attr.endX, android.R.attr.endY};
         public static int[] GradientColorItem = {android.R.attr.color, android.R.attr.offset};
-        public static int[] SwipeRefreshLayout = {2130969827};
+        public static int[] SwipeRefreshLayout = {2130969825};
     }
 }

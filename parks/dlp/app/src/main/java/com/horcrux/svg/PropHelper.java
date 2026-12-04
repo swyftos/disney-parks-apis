@@ -1,9 +1,8 @@
 package com.horcrux.svg;
 
-import androidx.camera.video.AudioStats;
 import com.facebook.react.bridge.ReadableArray;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class PropHelper {
     private static final int inputMatrixDataSize = 6;
 
@@ -32,7 +31,7 @@ class PropHelper {
         int length = strTrim.length();
         int i = length - 1;
         if (length == 0 || strTrim.equals("normal")) {
-            return AudioStats.AUDIO_AMPLITUDE_NONE;
+            return 0.0d;
         }
         if (strTrim.codePointAt(i) == 37) {
             return (Double.valueOf(strTrim.substring(0, i)).doubleValue() / 100.0d) * d;
@@ -116,7 +115,7 @@ class PropHelper {
         }
         SVGLength.UnitType unitType = sVGLength.unit;
         double d6 = sVGLength.value;
-        switch (C43681.$SwitchMap$com$horcrux$svg$SVGLength$UnitType[unitType.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$com$horcrux$svg$SVGLength$UnitType[unitType.ordinal()]) {
             case 1:
             case 2:
                 d4 = 1.0d;
@@ -167,8 +166,8 @@ class PropHelper {
         return d5 + d2;
     }
 
-    /* JADX INFO: renamed from: com.horcrux.svg.PropHelper$1 */
-    static /* synthetic */ class C43681 {
+    /* JADX INFO: renamed from: com.horcrux.svg.PropHelper$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$horcrux$svg$SVGLength$UnitType;
 
         static {

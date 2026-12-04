@@ -3,12 +3,11 @@ package com.urbanairship.android.layout.reporting;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.util.ObjectsCompat;
-import ch.qos.logback.core.CoreConstants;
-import com.tagcommander.lib.p193serverside.schemas.TCVideoEventPropertiesNames;
+import com.tagcommander.lib.p000serverside.schemas.TCVideoEventPropertiesNames;
 import com.urbanairship.json.JsonMap;
 import com.urbanairship.util.UAStringUtil;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class AttributeName {
     private final String channel;
     private final String contact;
@@ -53,7 +52,7 @@ public class AttributeName {
 
     @NonNull
     public String toString() {
-        return "AttributeName{channel='" + this.channel + CoreConstants.SINGLE_QUOTE_CHAR + ", contact='" + this.contact + CoreConstants.SINGLE_QUOTE_CHAR + '}';
+        return "AttributeName{channel='" + this.channel + "', contact='" + this.contact + "'}";
     }
 
     public boolean equals(Object obj) {
@@ -68,6 +67,6 @@ public class AttributeName {
     }
 
     public int hashCode() {
-        return ObjectsCompat.hash(this.channel, this.contact);
+        return ObjectsCompat.hash(new Object[]{this.channel, this.contact});
     }
 }

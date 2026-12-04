@@ -27,9 +27,8 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
 import javax.annotation.Nullable;
 import javax.annotation.concurrent.ThreadSafe;
-import org.apache.commons.lang3.SystemProperties;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @ThreadSafe
 public class SoLoader {
     public static final int SOLOADER_ALLOW_ASYNC_INIT = 2;
@@ -79,10 +78,10 @@ public class SoLoader {
 
     public static void init(Context context, int i, @Nullable SoFileLoader soFileLoader) throws IOException {
         if (isInitialized()) {
-            LogUtil.m1411w(TAG, "SoLoader already initialized");
+            LogUtil.w(TAG, "SoLoader already initialized");
             return;
         }
-        LogUtil.m1411w(TAG, "Initializing SoLoader: " + i);
+        LogUtil.w(TAG, "Initializing SoLoader: " + i);
         StrictMode.ThreadPolicy threadPolicyAllowThreadDiskWrites = StrictMode.allowThreadDiskWrites();
         try {
             boolean zInitEnableConfig = initEnableConfig(context);
@@ -95,14 +94,14 @@ public class SoLoader {
                 }
                 initSoLoader(context, soFileLoader, i);
                 initSoSources(context, i);
-                LogUtil.m1409v(TAG, "Init SoLoader delegate");
+                LogUtil.v(TAG, "Init SoLoader delegate");
                 NativeLoader.initIfUninitialized(new NativeLoaderToSoLoaderDelegate());
             } else {
                 initDummySoSource();
-                LogUtil.m1409v(TAG, "Init System Loader delegate");
+                LogUtil.v(TAG, "Init System Loader delegate");
                 NativeLoader.initIfUninitialized(new SystemDelegate());
             }
-            LogUtil.m1411w(TAG, "SoLoader initialized: " + i);
+            LogUtil.w(TAG, "SoLoader initialized: " + i);
         } finally {
             StrictMode.setThreadPolicy(threadPolicyAllowThreadDiskWrites);
         }
@@ -135,7 +134,7 @@ public class SoLoader {
                 bundle = context.getPackageManager().getApplicationInfo(packageName, 128).metaData;
             } catch (Exception e) {
                 e = e;
-                LogUtil.m1412w(TAG, "Unexpected issue with package manager (" + packageName + ")", e);
+                LogUtil.w(TAG, "Unexpected issue with package manager (" + packageName + ")", e);
             }
         } catch (Exception e2) {
             e = e2;
@@ -167,7 +166,7 @@ public class SoLoader {
                     if (context != null) {
                         if ((i & 1) != 0) {
                             addApplicationSoSource(arrayList, getApplicationSoSourceFlags());
-                            LogUtil.m1403d(TAG, "Adding exo package source: lib-main");
+                            LogUtil.d(TAG, "Adding exo package source: lib-main");
                             arrayList.add(0, new ExoSoSource(context, SO_STORE_NAME_MAIN));
                         } else {
                             if (SysUtil.isSupportedDirectLoad(context, sAppType)) {
@@ -187,7 +186,7 @@ public class SoLoader {
                 while (true) {
                     int i2 = length - 1;
                     if (length > 0) {
-                        LogUtil.m1407i(TAG, "Preparing SO source: " + soSourceArr[i2]);
+                        LogUtil.i(TAG, "Preparing SO source: " + soSourceArr[i2]);
                         boolean z4 = SYSTRACE_LIBRARY_LOADING;
                         if (z4) {
                             Api18TraceUtils.beginTraceSection(TAG, "_", soSourceArr[i2].getClass().getSimpleName());
@@ -200,7 +199,7 @@ public class SoLoader {
                     } else {
                         sSoSources = soSourceArr;
                         sSoSourcesVersion.getAndIncrement();
-                        LogUtil.m1407i(TAG, "init finish: " + sSoSources.length + " SO sources prepared");
+                        LogUtil.i(TAG, "init finish: " + sSoSources.length + " SO sources prepared");
                         sSoSourcesLock.writeLock().unlock();
                         return;
                     }
@@ -242,7 +241,7 @@ public class SoLoader {
 
     private static void addDirectApkSoSource(Context context, ArrayList arrayList) {
         DirectApkSoSource directApkSoSource = new DirectApkSoSource(context);
-        LogUtil.m1403d(TAG, "validating/adding directApk source: " + directApkSoSource.toString());
+        LogUtil.d(TAG, "validating/adding directApk source: " + directApkSoSource.toString());
         if (directApkSoSource.isValid()) {
             arrayList.add(0, directApkSoSource);
         }
@@ -250,7 +249,7 @@ public class SoLoader {
 
     private static void addApplicationSoSource(ArrayList arrayList, int i) {
         ApplicationSoSource applicationSoSource = new ApplicationSoSource(sApplicationContext, i);
-        LogUtil.m1403d(TAG, "Adding application source: " + applicationSoSource.toString());
+        LogUtil.d(TAG, "Adding application source: " + applicationSoSource.toString());
         arrayList.add(0, applicationSoSource);
     }
 
@@ -268,14 +267,14 @@ public class SoLoader {
             str = str2 + ":" + str;
         }
         for (String str3 : new HashSet(Arrays.asList(str.split(":")))) {
-            LogUtil.m1403d(TAG, "adding system library source: " + str3);
+            LogUtil.d(TAG, "adding system library source: " + str3);
             arrayList.add(new DirectorySoSource(new File(str3), 2));
         }
     }
 
     private static void addSystemLoadWrapperSoSource(Context context, ArrayList arrayList) {
         SystemLoadWrapperSoSource systemLoadWrapperSoSource = new SystemLoadWrapperSoSource();
-        LogUtil.m1403d(TAG, "adding systemLoadWrapper source: " + systemLoadWrapperSoSource);
+        LogUtil.d(TAG, "adding systemLoadWrapper source: " + systemLoadWrapperSoSource);
         arrayList.add(0, systemLoadWrapperSoSource);
     }
 
@@ -301,7 +300,7 @@ public class SoLoader {
             try {
                 Context applicationContext = context.getApplicationContext();
                 if (applicationContext == null) {
-                    LogUtil.m1411w(TAG, "context.getApplicationContext returned null, holding reference to original context.ApplicationSoSource fallbacks to: " + context.getApplicationInfo().nativeLibraryDir);
+                    LogUtil.w(TAG, "context.getApplicationContext returned null, holding reference to original context.ApplicationSoSource fallbacks to: " + context.getApplicationInfo().nativeLibraryDir);
                 } else {
                     context = applicationContext;
                 }
@@ -327,7 +326,7 @@ public class SoLoader {
         }
         int i2 = 1;
         if (context == null) {
-            LogUtil.m1403d(TAG, "context is null, fallback to THIRD_PARTY_APP appType");
+            LogUtil.d(TAG, "context is null, fallback to THIRD_PARTY_APP appType");
             return 1;
         }
         ApplicationInfo applicationInfo = context.getApplicationInfo();
@@ -335,7 +334,7 @@ public class SoLoader {
         if ((i3 & 1) != 0) {
             i2 = (i3 & 128) != 0 ? 3 : 2;
         }
-        LogUtil.m1403d(TAG, "ApplicationInfo.flags is: " + applicationInfo.flags + " appType is: " + i2);
+        LogUtil.d(TAG, "ApplicationInfo.flags is: " + applicationInfo.flags + " appType is: " + i2);
         return i2;
     }
 
@@ -500,7 +499,7 @@ public class SoLoader {
         reentrantReadWriteLock.readLock().lock();
         try {
             if (sSoSources == null) {
-                if ("http://www.android.com/".equals(System.getProperty(SystemProperties.JAVA_VENDOR_URL))) {
+                if ("http://www.android.com/".equals(System.getProperty("java.vendor.url"))) {
                     assertInitialized();
                 } else {
                     synchronized (SoLoader.class) {
@@ -558,7 +557,7 @@ public class SoLoader {
     }
 
     private static RecoveryStrategy recover(String str, UnsatisfiedLinkError unsatisfiedLinkError, RecoveryStrategy recoveryStrategy) {
-        LogUtil.m1411w(TAG, "Running a recovery step for " + str + " due to " + unsatisfiedLinkError.toString());
+        LogUtil.w(TAG, "Running a recovery step for " + str + " due to " + unsatisfiedLinkError.toString());
         ReentrantReadWriteLock reentrantReadWriteLock = sSoSourcesLock;
         reentrantReadWriteLock.writeLock().lock();
         try {
@@ -566,14 +565,14 @@ public class SoLoader {
                 try {
                     recoveryStrategy = getRecoveryStrategy();
                     if (recoveryStrategy == null) {
-                        LogUtil.m1411w(TAG, "No recovery strategy");
+                        LogUtil.w(TAG, "No recovery strategy");
                         throw unsatisfiedLinkError;
                     }
                 } catch (NoBaseApkException e) {
-                    LogUtil.m1406e(TAG, "Base APK not found during recovery", e);
+                    LogUtil.e(TAG, "Base APK not found during recovery", e);
                     throw e;
                 } catch (Exception e2) {
-                    LogUtil.m1406e(TAG, "Got an exception during recovery, will throw the initial error instead", e2);
+                    LogUtil.e(TAG, "Got an exception during recovery, will throw the initial error instead", e2);
                     throw unsatisfiedLinkError;
                 }
             }
@@ -583,7 +582,7 @@ public class SoLoader {
                 return recoveryStrategy;
             }
             reentrantReadWriteLock.writeLock().unlock();
-            LogUtil.m1411w(TAG, "Failed to recover");
+            LogUtil.w(TAG, "Failed to recover");
             throw unsatisfiedLinkError;
         } catch (Throwable th) {
             sSoSourcesLock.writeLock().unlock();
@@ -664,9 +663,9 @@ public class SoLoader {
                             }
                             if (!z) {
                                 try {
-                                    LogUtil.m1403d(TAG, "About to load: " + str);
+                                    LogUtil.d(TAG, "About to load: " + str);
                                     doLoadLibraryBySoName(str, str2, i, threadPolicy);
-                                    LogUtil.m1403d(TAG, "Loaded: " + str);
+                                    LogUtil.d(TAG, "Loaded: " + str);
                                     set.add(str);
                                 } catch (UnsatisfiedLinkError e) {
                                     String message = e.getMessage();
@@ -687,7 +686,7 @@ public class SoLoader {
                                         }
                                         try {
                                             try {
-                                                LogUtil.m1403d(TAG, "About to invoke JNI_OnLoad for merged library " + str2 + ", which was merged into " + str);
+                                                LogUtil.d(TAG, "About to invoke JNI_OnLoad for merged library " + str2 + ", which was merged into " + str);
                                                 ExternalSoMapping externalSoMapping2 = externalSoMapping;
                                                 if (externalSoMapping2 != null) {
                                                     externalSoMapping2.invokeJniOnload(str2);
@@ -698,14 +697,14 @@ public class SoLoader {
                                                 if (z2 && externalSoMapping == null) {
                                                     Api18TraceUtils.endSection();
                                                 }
-                                            } catch (UnsatisfiedLinkError e2) {
-                                                throw new RuntimeException("Failed to call JNI_OnLoad from '" + str2 + "', which has been merged into '" + str + "'.  See comment for details.", e2);
+                                            } catch (Throwable th) {
+                                                if (SYSTRACE_LIBRARY_LOADING && externalSoMapping == null) {
+                                                    Api18TraceUtils.endSection();
+                                                }
+                                                throw th;
                                             }
-                                        } catch (Throwable th) {
-                                            if (SYSTRACE_LIBRARY_LOADING && externalSoMapping == null) {
-                                                Api18TraceUtils.endSection();
-                                            }
-                                            throw th;
+                                        } catch (UnsatisfiedLinkError e2) {
+                                            throw new RuntimeException("Failed to call JNI_OnLoad from '" + str2 + "', which has been merged into '" + str + "'.  See comment for details.", e2);
                                         }
                                     }
                                 } catch (Throwable th2) {
@@ -741,7 +740,7 @@ public class SoLoader {
         reentrantReadWriteLock.readLock().lock();
         try {
             if (sSoSources == null) {
-                LogUtil.m1405e(TAG, "Could not load: " + str + " because SoLoader is not initialized");
+                LogUtil.e(TAG, "Could not load: " + str + " because SoLoader is not initialized");
                 throw new UnsatisfiedLinkError("SoLoader not initialized, couldn't find DSO to load: " + str);
             }
             reentrantReadWriteLock.readLock().unlock();
@@ -868,7 +867,7 @@ public class SoLoader {
             System.arraycopy(sSoSources, 0, soSourceArr, 1, sSoSources.length);
             sSoSources = soSourceArr;
             sSoSourcesVersion.getAndIncrement();
-            LogUtil.m1403d(TAG, "Prepended to SO sources: " + soSource);
+            LogUtil.d(TAG, "Prepended to SO sources: " + soSource);
         } finally {
             sSoSourcesLock.writeLock().unlock();
         }
@@ -886,7 +885,7 @@ public class SoLoader {
                 }
             }
             String strJoin = TextUtils.join(":", arrayList);
-            LogUtil.m1403d(TAG, "makeLdLibraryPath final path: " + strJoin);
+            LogUtil.d(TAG, "makeLdLibraryPath final path: " + strJoin);
             return strJoin;
         } finally {
             sSoSourcesLock.readLock().unlock();
@@ -906,7 +905,7 @@ public class SoLoader {
                             zEquals = str.equals(supportedAbis[i]);
                         }
                         if (!zEquals) {
-                            LogUtil.m1405e(TAG, "abi not supported: " + str);
+                            LogUtil.e(TAG, "abi not supported: " + str);
                             reentrantReadWriteLock = sSoSourcesLock;
                         }
                     }

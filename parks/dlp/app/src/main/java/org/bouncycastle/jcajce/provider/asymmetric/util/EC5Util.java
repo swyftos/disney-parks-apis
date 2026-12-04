@@ -15,24 +15,24 @@ import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.asn1.ASN1Sequence;
 import org.bouncycastle.asn1.cryptopro.ECGOST3410NamedCurves;
 import org.bouncycastle.asn1.cryptopro.GOST3410PublicKeyAlgParameters;
-import org.bouncycastle.asn1.p172x9.ECNamedCurveTable;
-import org.bouncycastle.asn1.p172x9.X962Parameters;
-import org.bouncycastle.asn1.p172x9.X9ECParameters;
-import org.bouncycastle.crypto.p176ec.CustomNamedCurves;
+import org.bouncycastle.asn1.x9.ECNamedCurveTable;
+import org.bouncycastle.asn1.x9.X962Parameters;
+import org.bouncycastle.asn1.x9.X9ECParameters;
+import org.bouncycastle.crypto.ec.CustomNamedCurves;
 import org.bouncycastle.crypto.params.ECDomainParameters;
 import org.bouncycastle.jcajce.provider.config.ProviderConfiguration;
 import org.bouncycastle.jce.ECGOST3410NamedCurveTable;
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
 import org.bouncycastle.jce.spec.ECNamedCurveParameterSpec;
 import org.bouncycastle.jce.spec.ECNamedCurveSpec;
+import org.bouncycastle.math.ec.ECAlgorithms;
+import org.bouncycastle.math.ec.ECCurve;
 import org.bouncycastle.math.field.FiniteField;
 import org.bouncycastle.math.field.Polynomial;
 import org.bouncycastle.math.field.PolynomialExtensionField;
-import org.bouncycastle.math.p183ec.ECAlgorithms;
-import org.bouncycastle.math.p183ec.ECCurve;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class EC5Util {
     private static Map customCurves = new HashMap();
 
@@ -46,7 +46,7 @@ public class EC5Util {
             }
         }
         ECCurve curve = CustomNamedCurves.getByName("Curve25519").getCurve();
-        customCurves.put(new ECCurve.C7835Fp(curve.getField().getCharacteristic(), curve.getA().toBigInteger(), curve.getB().toBigInteger(), curve.getOrder(), curve.getCofactor()), curve);
+        customCurves.put(new ECCurve.Fp(curve.getField().getCharacteristic(), curve.getA().toBigInteger(), curve.getB().toBigInteger(), curve.getOrder(), curve.getCofactor()), curve);
     }
 
     public static EllipticCurve convertCurve(ECCurve eCCurve, byte[] bArr) {
@@ -55,16 +55,16 @@ public class EC5Util {
 
     public static ECCurve convertCurve(EllipticCurve ellipticCurve) {
         ECField field = ellipticCurve.getField();
-        BigInteger a2 = ellipticCurve.getA();
+        BigInteger a = ellipticCurve.getA();
         BigInteger b = ellipticCurve.getB();
         if (field instanceof ECFieldFp) {
-            ECCurve.C7835Fp c7835Fp = new ECCurve.C7835Fp(((ECFieldFp) field).getP(), a2, b);
-            return customCurves.containsKey(c7835Fp) ? (ECCurve) customCurves.get(c7835Fp) : c7835Fp;
+            ECCurve.Fp fp = new ECCurve.Fp(((ECFieldFp) field).getP(), a, b);
+            return customCurves.containsKey(fp) ? (ECCurve) customCurves.get(fp) : fp;
         }
         ECFieldF2m eCFieldF2m = (ECFieldF2m) field;
         int m = eCFieldF2m.getM();
         int[] iArrConvertMidTerms = ECUtil.convertMidTerms(eCFieldF2m.getMidTermsOfReductionPolynomial());
-        return new ECCurve.F2m(m, iArrConvertMidTerms[0], iArrConvertMidTerms[1], iArrConvertMidTerms[2], a2, b);
+        return new ECCurve.F2m(m, iArrConvertMidTerms[0], iArrConvertMidTerms[1], iArrConvertMidTerms[2], a, b);
     }
 
     public static ECField convertField(FiniteField finiteField) {
@@ -76,16 +76,16 @@ public class EC5Util {
         return new ECFieldF2m(minimalPolynomial.getDegree(), Arrays.reverse(Arrays.copyOfRange(exponentsPresent, 1, exponentsPresent.length - 1)));
     }
 
-    public static ECPoint convertPoint(org.bouncycastle.math.p183ec.ECPoint eCPoint) {
-        org.bouncycastle.math.p183ec.ECPoint eCPointNormalize = eCPoint.normalize();
+    public static ECPoint convertPoint(org.bouncycastle.math.ec.ECPoint eCPoint) {
+        org.bouncycastle.math.ec.ECPoint eCPointNormalize = eCPoint.normalize();
         return new ECPoint(eCPointNormalize.getAffineXCoord().toBigInteger(), eCPointNormalize.getAffineYCoord().toBigInteger());
     }
 
-    public static org.bouncycastle.math.p183ec.ECPoint convertPoint(ECParameterSpec eCParameterSpec, ECPoint eCPoint) {
+    public static org.bouncycastle.math.ec.ECPoint convertPoint(ECParameterSpec eCParameterSpec, ECPoint eCPoint) {
         return convertPoint(convertCurve(eCParameterSpec.getCurve()), eCPoint);
     }
 
-    public static org.bouncycastle.math.p183ec.ECPoint convertPoint(ECCurve eCCurve, ECPoint eCPoint) {
+    public static org.bouncycastle.math.ec.ECPoint convertPoint(ECCurve eCCurve, ECPoint eCPoint) {
         return eCCurve.createPoint(eCPoint.getAffineX(), eCPoint.getAffineY());
     }
 
@@ -96,7 +96,7 @@ public class EC5Util {
 
     public static org.bouncycastle.jce.spec.ECParameterSpec convertSpec(ECParameterSpec eCParameterSpec) {
         ECCurve eCCurveConvertCurve = convertCurve(eCParameterSpec.getCurve());
-        org.bouncycastle.math.p183ec.ECPoint eCPointConvertPoint = convertPoint(eCCurveConvertCurve, eCParameterSpec.getGenerator());
+        org.bouncycastle.math.ec.ECPoint eCPointConvertPoint = convertPoint(eCCurveConvertCurve, eCParameterSpec.getGenerator());
         BigInteger order = eCParameterSpec.getOrder();
         BigInteger bigIntegerValueOf = BigInteger.valueOf(eCParameterSpec.getCofactor());
         byte[] seed = eCParameterSpec.getCurve().getSeed();

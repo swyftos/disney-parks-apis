@@ -5,17 +5,11 @@ import javax.crypto.spec.DHParameterSpec;
 import org.bouncycastle.crypto.params.DHParameters;
 import org.bouncycastle.crypto.params.DHValidationParameters;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class DHDomainParameterSpec extends DHParameterSpec {
-
-    /* JADX INFO: renamed from: j */
-    private final BigInteger f4649j;
-
-    /* JADX INFO: renamed from: m */
-    private final int f4650m;
-
-    /* JADX INFO: renamed from: q */
-    private final BigInteger f4651q;
+    private final BigInteger j;
+    private final int m;
+    private final BigInteger q;
     private DHValidationParameters validationParameters;
 
     public DHDomainParameterSpec(BigInteger bigInteger, BigInteger bigInteger2, BigInteger bigInteger3) {
@@ -32,9 +26,9 @@ public class DHDomainParameterSpec extends DHParameterSpec {
 
     public DHDomainParameterSpec(BigInteger bigInteger, BigInteger bigInteger2, BigInteger bigInteger3, BigInteger bigInteger4, int i, int i2) {
         super(bigInteger, bigInteger3, i2);
-        this.f4651q = bigInteger2;
-        this.f4649j = bigInteger4;
-        this.f4650m = i;
+        this.q = bigInteger2;
+        this.j = bigInteger4;
+        this.m = i;
     }
 
     public DHDomainParameterSpec(DHParameters dHParameters) {
@@ -43,18 +37,18 @@ public class DHDomainParameterSpec extends DHParameterSpec {
     }
 
     public DHParameters getDomainParameters() {
-        return new DHParameters(getP(), getG(), this.f4651q, this.f4650m, getL(), this.f4649j, this.validationParameters);
+        return new DHParameters(getP(), getG(), this.q, this.m, getL(), this.j, this.validationParameters);
     }
 
     public BigInteger getJ() {
-        return this.f4649j;
+        return this.j;
     }
 
     public int getM() {
-        return this.f4650m;
+        return this.m;
     }
 
     public BigInteger getQ() {
-        return this.f4651q;
+        return this.q;
     }
 }

@@ -5,9 +5,8 @@ import android.content.res.TypedArray;
 import android.util.AttributeSet;
 import android.util.Log;
 import android.view.ViewGroup;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class Constraints extends ViewGroup {
     public static final String TAG = "Constraints";
     ConstraintSet myConstraintSet;
@@ -57,51 +56,51 @@ public class Constraints extends ViewGroup {
             super(i, i2);
             this.alpha = 1.0f;
             this.applyElevation = false;
-            this.elevation = BitmapDescriptorFactory.HUE_RED;
-            this.rotation = BitmapDescriptorFactory.HUE_RED;
-            this.rotationX = BitmapDescriptorFactory.HUE_RED;
-            this.rotationY = BitmapDescriptorFactory.HUE_RED;
+            this.elevation = 0.0f;
+            this.rotation = 0.0f;
+            this.rotationX = 0.0f;
+            this.rotationY = 0.0f;
             this.scaleX = 1.0f;
             this.scaleY = 1.0f;
-            this.transformPivotX = BitmapDescriptorFactory.HUE_RED;
-            this.transformPivotY = BitmapDescriptorFactory.HUE_RED;
-            this.translationX = BitmapDescriptorFactory.HUE_RED;
-            this.translationY = BitmapDescriptorFactory.HUE_RED;
-            this.translationZ = BitmapDescriptorFactory.HUE_RED;
+            this.transformPivotX = 0.0f;
+            this.transformPivotY = 0.0f;
+            this.translationX = 0.0f;
+            this.translationY = 0.0f;
+            this.translationZ = 0.0f;
         }
 
         public LayoutParams(LayoutParams layoutParams) {
             super((ConstraintLayout.LayoutParams) layoutParams);
             this.alpha = 1.0f;
             this.applyElevation = false;
-            this.elevation = BitmapDescriptorFactory.HUE_RED;
-            this.rotation = BitmapDescriptorFactory.HUE_RED;
-            this.rotationX = BitmapDescriptorFactory.HUE_RED;
-            this.rotationY = BitmapDescriptorFactory.HUE_RED;
+            this.elevation = 0.0f;
+            this.rotation = 0.0f;
+            this.rotationX = 0.0f;
+            this.rotationY = 0.0f;
             this.scaleX = 1.0f;
             this.scaleY = 1.0f;
-            this.transformPivotX = BitmapDescriptorFactory.HUE_RED;
-            this.transformPivotY = BitmapDescriptorFactory.HUE_RED;
-            this.translationX = BitmapDescriptorFactory.HUE_RED;
-            this.translationY = BitmapDescriptorFactory.HUE_RED;
-            this.translationZ = BitmapDescriptorFactory.HUE_RED;
+            this.transformPivotX = 0.0f;
+            this.transformPivotY = 0.0f;
+            this.translationX = 0.0f;
+            this.translationY = 0.0f;
+            this.translationZ = 0.0f;
         }
 
         public LayoutParams(Context context, AttributeSet attributeSet) {
             super(context, attributeSet);
             this.alpha = 1.0f;
             this.applyElevation = false;
-            this.elevation = BitmapDescriptorFactory.HUE_RED;
-            this.rotation = BitmapDescriptorFactory.HUE_RED;
-            this.rotationX = BitmapDescriptorFactory.HUE_RED;
-            this.rotationY = BitmapDescriptorFactory.HUE_RED;
+            this.elevation = 0.0f;
+            this.rotation = 0.0f;
+            this.rotationX = 0.0f;
+            this.rotationY = 0.0f;
             this.scaleX = 1.0f;
             this.scaleY = 1.0f;
-            this.transformPivotX = BitmapDescriptorFactory.HUE_RED;
-            this.transformPivotY = BitmapDescriptorFactory.HUE_RED;
-            this.translationX = BitmapDescriptorFactory.HUE_RED;
-            this.translationY = BitmapDescriptorFactory.HUE_RED;
-            this.translationZ = BitmapDescriptorFactory.HUE_RED;
+            this.transformPivotX = 0.0f;
+            this.transformPivotY = 0.0f;
+            this.translationX = 0.0f;
+            this.translationY = 0.0f;
+            this.translationZ = 0.0f;
             TypedArray typedArrayObtainStyledAttributes = context.obtainStyledAttributes(attributeSet, R.styleable.ConstraintSet);
             int indexCount = typedArrayObtainStyledAttributes.getIndexCount();
             for (int i = 0; i < indexCount; i++) {

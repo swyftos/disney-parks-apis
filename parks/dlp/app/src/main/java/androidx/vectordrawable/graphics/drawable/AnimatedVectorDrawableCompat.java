@@ -20,7 +20,6 @@ import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.collection.ArrayMap;
-import androidx.constraintlayout.core.motion.utils.TypedValues;
 import androidx.core.content.res.ResourcesCompat;
 import androidx.core.content.res.TypedArrayUtils;
 import androidx.core.graphics.drawable.DrawableCompat;
@@ -29,7 +28,7 @@ import java.util.ArrayList;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implements Animatable2Compat {
     private AnimatedVectorDrawableCompatState mAnimatedVectorState;
     ArrayList mAnimationCallbacks;
@@ -267,7 +266,7 @@ public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implement
         return this.mAnimatedVectorState.mVectorDrawable.getColorFilter();
     }
 
-    @Override // android.graphics.drawable.Drawable, androidx.core.graphics.drawable.TintAwareDrawable
+    @Override // android.graphics.drawable.Drawable
     public void setTint(int i) {
         Drawable drawable = this.mDelegateDrawable;
         if (drawable != null) {
@@ -277,7 +276,7 @@ public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implement
         }
     }
 
-    @Override // android.graphics.drawable.Drawable, androidx.core.graphics.drawable.TintAwareDrawable
+    @Override // android.graphics.drawable.Drawable
     public void setTintList(ColorStateList colorStateList) {
         Drawable drawable = this.mDelegateDrawable;
         if (drawable != null) {
@@ -287,7 +286,7 @@ public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implement
         }
     }
 
-    @Override // android.graphics.drawable.Drawable, androidx.core.graphics.drawable.TintAwareDrawable
+    @Override // android.graphics.drawable.Drawable
     public void setTintMode(PorterDuff.Mode mode) {
         Drawable drawable = this.mDelegateDrawable;
         if (drawable != null) {
@@ -388,7 +387,7 @@ public class AnimatedVectorDrawableCompat extends VectorDrawableCommon implement
                         this.mAnimatedVectorState.mVectorDrawable = vectorDrawableCompatCreate;
                     }
                     typedArrayObtainAttributes.recycle();
-                } else if (TypedValues.AttributesType.S_TARGET.equals(name)) {
+                } else if ("target".equals(name)) {
                     TypedArray typedArrayObtainAttributes2 = resources.obtainAttributes(attributeSet, AndroidResources.STYLEABLE_ANIMATED_VECTOR_DRAWABLE_TARGET);
                     String string = typedArrayObtainAttributes2.getString(0);
                     int resourceId2 = typedArrayObtainAttributes2.getResourceId(1, 0);

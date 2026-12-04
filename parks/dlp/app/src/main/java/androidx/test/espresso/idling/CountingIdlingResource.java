@@ -6,7 +6,7 @@ import android.util.Log;
 import androidx.test.espresso.IdlingResource;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class CountingIdlingResource implements IdlingResource {
     private volatile long becameBusyAt;
     private volatile long becameIdleAt;

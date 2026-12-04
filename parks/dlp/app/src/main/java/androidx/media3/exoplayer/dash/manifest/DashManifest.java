@@ -2,7 +2,7 @@ package androidx.media3.exoplayer.dash.manifest;
 
 import android.net.Uri;
 import androidx.annotation.Nullable;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.StreamKey;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
@@ -12,7 +12,7 @@ import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public class DashManifest implements FilterableManifest<DashManifest> {
     public final long availabilityStartTimeMs;
@@ -71,8 +71,8 @@ public class DashManifest implements FilterableManifest<DashManifest> {
         long j2;
         if (i == this.periods.size() - 1) {
             j = this.durationMs;
-            if (j == C0740C.TIME_UNSET) {
-                return C0740C.TIME_UNSET;
+            if (j == C.TIME_UNSET) {
+                return C.TIME_UNSET;
             }
             j2 = ((Period) this.periods.get(i)).startMs;
         } else {
@@ -98,23 +98,23 @@ public class DashManifest implements FilterableManifest<DashManifest> {
         int i = 0;
         while (true) {
             int periodCount = getPeriodCount();
-            j = C0740C.TIME_UNSET;
+            j = C.TIME_UNSET;
             if (i >= periodCount) {
                 break;
             }
             if (((StreamKey) linkedList.peek()).periodIndex != i) {
                 long periodDurationMs = getPeriodDurationMs(i);
-                if (periodDurationMs != C0740C.TIME_UNSET) {
+                if (periodDurationMs != C.TIME_UNSET) {
                     j2 += periodDurationMs;
                 }
             } else {
                 Period period = getPeriod(i);
-                arrayList.add(new Period(period.f116id, period.startMs - j2, copyAdaptationSets(period.adaptationSets, linkedList), period.eventStreams));
+                arrayList.add(new Period(period.id, period.startMs - j2, copyAdaptationSets(period.adaptationSets, linkedList), period.eventStreams));
             }
             i++;
         }
         long j3 = this.durationMs;
-        if (j3 != C0740C.TIME_UNSET) {
+        if (j3 != C.TIME_UNSET) {
             j = j3 - j2;
         }
         return new DashManifest(this.availabilityStartTimeMs, j, this.minBufferTimeMs, this.dynamic, this.minUpdatePeriodMs, this.timeShiftBufferDepthMs, this.suggestedPresentationDelayMs, this.publishTimeMs, this.programInformation, this.utcTiming, this.serviceDescription, this.location, arrayList);
@@ -136,7 +136,7 @@ public class DashManifest implements FilterableManifest<DashManifest> {
                     break;
                 }
             } while (streamKey.groupIndex == i2);
-            arrayList.add(new AdaptationSet(adaptationSet.f114id, adaptationSet.type, arrayList2, adaptationSet.accessibilityDescriptors, adaptationSet.essentialProperties, adaptationSet.supplementalProperties));
+            arrayList.add(new AdaptationSet(adaptationSet.id, adaptationSet.type, arrayList2, adaptationSet.accessibilityDescriptors, adaptationSet.essentialProperties, adaptationSet.supplementalProperties));
         } while (streamKey.periodIndex == i);
         linkedList.addFirst(streamKey);
         return arrayList;

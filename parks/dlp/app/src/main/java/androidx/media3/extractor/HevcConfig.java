@@ -9,7 +9,7 @@ import androidx.media3.container.NalUnitUtil;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class HevcConfig {
     public final int bitdepthChroma;

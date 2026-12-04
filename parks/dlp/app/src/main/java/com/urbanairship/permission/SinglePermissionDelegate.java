@@ -6,7 +6,7 @@ import androidx.core.content.ContextCompat;
 import androidx.core.util.Consumer;
 import com.urbanairship.UALog;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class SinglePermissionDelegate implements PermissionDelegate {
     private final String permission;
 
@@ -24,7 +24,7 @@ public class SinglePermissionDelegate implements PermissionDelegate {
                 consumer.accept(PermissionStatus.DENIED);
             }
         } catch (Exception e) {
-            UALog.m1746e(e, "Failed to get permission status.", new Object[0]);
+            UALog.e(e, "Failed to get permission status.", new Object[0]);
             consumer.accept(PermissionStatus.NOT_DETERMINED);
         }
     }

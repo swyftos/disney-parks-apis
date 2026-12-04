@@ -5,14 +5,13 @@ import android.os.Looper;
 import android.text.TextUtils;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import com.google.android.gms.common.annotation.KeepForSdk;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import com.google.errorprone.annotations.FormatMethod;
 import com.google.errorprone.annotations.FormatString;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNull;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @KeepForSdk
 public final class Preconditions {
     @KeepForSdk
@@ -38,7 +37,7 @@ public final class Preconditions {
         Looper looperMyLooper = Looper.myLooper();
         if (looperMyLooper != handler.getLooper()) {
             String name = looperMyLooper != null ? looperMyLooper.getThread().getName() : "null current looper";
-            throw new IllegalStateException("Must be called on " + handler.getLooper().getThread().getName() + " thread, but got " + name + InstructionFileId.DOT);
+            throw new IllegalStateException("Must be called on " + handler.getLooper().getThread().getName() + " thread, but got " + name + ".");
         }
     }
 

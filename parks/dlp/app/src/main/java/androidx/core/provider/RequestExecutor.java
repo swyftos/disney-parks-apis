@@ -15,7 +15,7 @@ import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 abstract class RequestExecutor {
     static void execute(Executor executor, Callable callable, Consumer consumer) {
         executor.execute(new ReplyRunnable(CalleeHandler.create(), callable, consumer));

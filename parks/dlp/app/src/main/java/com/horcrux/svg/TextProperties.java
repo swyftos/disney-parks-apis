@@ -1,11 +1,11 @@
 package com.horcrux.svg;
 
-import com.facebook.react.uimanager.ViewProps;
+import com.urbanairship.AirshipConfigOptions;
 import java.util.HashMap;
 import java.util.Map;
 import javax.annotation.Nonnull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class TextProperties {
 
     enum Direction {
@@ -67,9 +67,9 @@ class TextProperties {
         central("central"),
         mathematical("mathematical"),
         textTop("text-top"),
-        bottom(ViewProps.BOTTOM),
+        bottom("bottom"),
         center("center"),
-        top(ViewProps.TOP),
+        top("top"),
         textBeforeEdge("text-before-edge"),
         textAfterEdge("text-after-edge"),
         beforeEdge("before-edge"),
@@ -148,7 +148,7 @@ class TextProperties {
     }
 
     enum TextDecoration {
-        None("none"),
+        None(AirshipConfigOptions.FEATURE_NONE),
         Underline("underline"),
         Overline("overline"),
         LineThrough("line-through"),

@@ -30,16 +30,14 @@ import androidx.core.content.res.ResourcesCompat;
 import androidx.core.content.res.TypedArrayUtils;
 import androidx.core.graphics.PathParser;
 import androidx.core.graphics.drawable.DrawableCompat;
-import androidx.core.view.ViewCompat;
-import com.facebook.react.uimanager.ViewProps;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import com.ReactNativeBlobUtil.ReactNativeBlobUtilConst;
 import java.io.IOException;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class VectorDrawableCompat extends VectorDrawableCommon {
     static final PorterDuff.Mode DEFAULT_TINT_MODE = PorterDuff.Mode.SRC_IN;
     private boolean mAllowCaching;
@@ -192,7 +190,7 @@ public class VectorDrawableCompat extends VectorDrawableCommon {
         float fAbs2 = Math.abs(this.mTmpFloats[4]);
         float fAbs3 = Math.abs(this.mTmpFloats[1]);
         float fAbs4 = Math.abs(this.mTmpFloats[3]);
-        if (fAbs3 != BitmapDescriptorFactory.HUE_RED || fAbs4 != BitmapDescriptorFactory.HUE_RED) {
+        if (fAbs3 != 0.0f || fAbs4 != 0.0f) {
             fAbs = 1.0f;
             fAbs2 = 1.0f;
         }
@@ -207,7 +205,7 @@ public class VectorDrawableCompat extends VectorDrawableCommon {
         Rect rect = this.mTmpBounds;
         canvas.translate(rect.left, rect.top);
         if (needMirroring()) {
-            canvas.translate(this.mTmpBounds.width(), BitmapDescriptorFactory.HUE_RED);
+            canvas.translate(this.mTmpBounds.width(), 0.0f);
             canvas.scale(-1.0f, 1.0f);
         }
         this.mTmpBounds.offsetTo(0, 0);
@@ -269,7 +267,7 @@ public class VectorDrawableCompat extends VectorDrawableCommon {
         return new PorterDuffColorFilter(colorStateList.getColorForState(getState(), 0), mode);
     }
 
-    @Override // android.graphics.drawable.Drawable, androidx.core.graphics.drawable.TintAwareDrawable
+    @Override // android.graphics.drawable.Drawable
     public void setTint(int i) {
         Drawable drawable = this.mDelegateDrawable;
         if (drawable != null) {
@@ -279,7 +277,7 @@ public class VectorDrawableCompat extends VectorDrawableCommon {
         }
     }
 
-    @Override // android.graphics.drawable.Drawable, androidx.core.graphics.drawable.TintAwareDrawable
+    @Override // android.graphics.drawable.Drawable
     public void setTintList(ColorStateList colorStateList) {
         Drawable drawable = this.mDelegateDrawable;
         if (drawable != null) {
@@ -294,7 +292,7 @@ public class VectorDrawableCompat extends VectorDrawableCommon {
         }
     }
 
-    @Override // android.graphics.drawable.Drawable, androidx.core.graphics.drawable.TintAwareDrawable
+    @Override // android.graphics.drawable.Drawable
     public void setTintMode(PorterDuff.Mode mode) {
         Drawable drawable = this.mDelegateDrawable;
         if (drawable != null) {
@@ -408,19 +406,19 @@ public class VectorDrawableCompat extends VectorDrawableCommon {
             return 1.0f;
         }
         float f = vPathRenderer.mBaseWidth;
-        if (f == BitmapDescriptorFactory.HUE_RED) {
+        if (f == 0.0f) {
             return 1.0f;
         }
         float f2 = vPathRenderer.mBaseHeight;
-        if (f2 == BitmapDescriptorFactory.HUE_RED) {
+        if (f2 == 0.0f) {
             return 1.0f;
         }
         float f3 = vPathRenderer.mViewportHeight;
-        if (f3 == BitmapDescriptorFactory.HUE_RED) {
+        if (f3 == 0.0f) {
             return 1.0f;
         }
         float f4 = vPathRenderer.mViewportWidth;
-        if (f4 == BitmapDescriptorFactory.HUE_RED) {
+        if (f4 == 0.0f) {
             return 1.0f;
         }
         return Math.min(f4 / f, f3 / f2);
@@ -441,7 +439,7 @@ public class VectorDrawableCompat extends VectorDrawableCommon {
     }
 
     static int applyAlpha(int i, float f) {
-        return (i & ViewCompat.MEASURED_SIZE_MASK) | (((int) (Color.alpha(i) * f)) << 24);
+        return (i & 16777215) | (((int) (Color.alpha(i) * f)) << 24);
     }
 
     @Override // android.graphics.drawable.Drawable
@@ -506,19 +504,19 @@ public class VectorDrawableCompat extends VectorDrawableCommon {
         vPathRenderer.mViewportWidth = TypedArrayUtils.getNamedFloat(typedArray, xmlPullParser, "viewportWidth", 7, vPathRenderer.mViewportWidth);
         float namedFloat = TypedArrayUtils.getNamedFloat(typedArray, xmlPullParser, "viewportHeight", 8, vPathRenderer.mViewportHeight);
         vPathRenderer.mViewportHeight = namedFloat;
-        if (vPathRenderer.mViewportWidth <= BitmapDescriptorFactory.HUE_RED) {
+        if (vPathRenderer.mViewportWidth <= 0.0f) {
             throw new XmlPullParserException(typedArray.getPositionDescription() + "<vector> tag requires viewportWidth > 0");
         }
-        if (namedFloat <= BitmapDescriptorFactory.HUE_RED) {
+        if (namedFloat <= 0.0f) {
             throw new XmlPullParserException(typedArray.getPositionDescription() + "<vector> tag requires viewportHeight > 0");
         }
         vPathRenderer.mBaseWidth = typedArray.getDimension(3, vPathRenderer.mBaseWidth);
         float dimension = typedArray.getDimension(2, vPathRenderer.mBaseHeight);
         vPathRenderer.mBaseHeight = dimension;
-        if (vPathRenderer.mBaseWidth <= BitmapDescriptorFactory.HUE_RED) {
+        if (vPathRenderer.mBaseWidth <= 0.0f) {
             throw new XmlPullParserException(typedArray.getPositionDescription() + "<vector> tag requires width > 0");
         }
-        if (dimension <= BitmapDescriptorFactory.HUE_RED) {
+        if (dimension <= 0.0f) {
             throw new XmlPullParserException(typedArray.getPositionDescription() + "<vector> tag requires height > 0");
         }
         vPathRenderer.setAlpha(TypedArrayUtils.getNamedFloat(typedArray, xmlPullParser, "alpha", 4, vPathRenderer.getAlpha()));
@@ -541,7 +539,7 @@ public class VectorDrawableCompat extends VectorDrawableCommon {
             if (eventType == 2) {
                 String name = xmlPullParser.getName();
                 VGroup vGroup = (VGroup) arrayDeque.peek();
-                if ("path".equals(name)) {
+                if (ReactNativeBlobUtilConst.RNFB_RESPONSE_PATH.equals(name)) {
                     VFullPath vFullPath = new VFullPath();
                     vFullPath.inflate(resources, attributeSet, theme, xmlPullParser);
                     vGroup.mChildren.add(vFullPath);
@@ -821,10 +819,10 @@ public class VectorDrawableCompat extends VectorDrawableCommon {
 
         public VPathRenderer() {
             this.mFinalPathMatrix = new Matrix();
-            this.mBaseWidth = BitmapDescriptorFactory.HUE_RED;
-            this.mBaseHeight = BitmapDescriptorFactory.HUE_RED;
-            this.mViewportWidth = BitmapDescriptorFactory.HUE_RED;
-            this.mViewportHeight = BitmapDescriptorFactory.HUE_RED;
+            this.mBaseWidth = 0.0f;
+            this.mBaseHeight = 0.0f;
+            this.mViewportWidth = 0.0f;
+            this.mViewportHeight = 0.0f;
             this.mRootAlpha = 255;
             this.mRootName = null;
             this.mIsStateful = null;
@@ -852,10 +850,10 @@ public class VectorDrawableCompat extends VectorDrawableCommon {
 
         public VPathRenderer(VPathRenderer vPathRenderer) {
             this.mFinalPathMatrix = new Matrix();
-            this.mBaseWidth = BitmapDescriptorFactory.HUE_RED;
-            this.mBaseHeight = BitmapDescriptorFactory.HUE_RED;
-            this.mViewportWidth = BitmapDescriptorFactory.HUE_RED;
-            this.mViewportHeight = BitmapDescriptorFactory.HUE_RED;
+            this.mBaseWidth = 0.0f;
+            this.mBaseHeight = 0.0f;
+            this.mViewportWidth = 0.0f;
+            this.mViewportHeight = 0.0f;
             this.mRootAlpha = 255;
             this.mRootName = null;
             this.mIsStateful = null;
@@ -905,7 +903,7 @@ public class VectorDrawableCompat extends VectorDrawableCommon {
             this.mFinalPathMatrix.set(matrix);
             this.mFinalPathMatrix.postScale(f, f2);
             float matrixScale = getMatrixScale(matrix);
-            if (matrixScale == BitmapDescriptorFactory.HUE_RED) {
+            if (matrixScale == 0.0f) {
                 return;
             }
             vPath.toPath(this.mPath);
@@ -919,7 +917,7 @@ public class VectorDrawableCompat extends VectorDrawableCommon {
             }
             VFullPath vFullPath = (VFullPath) vPath;
             float f3 = vFullPath.mTrimPathStart;
-            if (f3 != BitmapDescriptorFactory.HUE_RED || vFullPath.mTrimPathEnd != 1.0f) {
+            if (f3 != 0.0f || vFullPath.mTrimPathEnd != 1.0f) {
                 float f4 = vFullPath.mTrimPathOffset;
                 float f5 = (f3 + f4) % 1.0f;
                 float f6 = (vFullPath.mTrimPathEnd + f4) % 1.0f;
@@ -933,11 +931,11 @@ public class VectorDrawableCompat extends VectorDrawableCommon {
                 path.reset();
                 if (f7 > f8) {
                     this.mPathMeasure.getSegment(f7, length, path, true);
-                    this.mPathMeasure.getSegment(BitmapDescriptorFactory.HUE_RED, f8, path, true);
+                    this.mPathMeasure.getSegment(0.0f, f8, path, true);
                 } else {
                     this.mPathMeasure.getSegment(f7, f8, path, true);
                 }
-                path.rLineTo(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED);
+                path.rLineTo(0.0f, 0.0f);
             }
             this.mRenderPath.addPath(path, this.mFinalPathMatrix);
             if (vFullPath.mFillColor.willDraw()) {
@@ -996,13 +994,16 @@ public class VectorDrawableCompat extends VectorDrawableCommon {
         }
 
         private float getMatrixScale(Matrix matrix) {
-            float[] fArr = {BitmapDescriptorFactory.HUE_RED, 1.0f, 1.0f, BitmapDescriptorFactory.HUE_RED};
+            float[] fArr = {0.0f, 1.0f, 1.0f, 0.0f};
             matrix.mapVectors(fArr);
             float fHypot = (float) Math.hypot(fArr[0], fArr[1]);
             float fHypot2 = (float) Math.hypot(fArr[2], fArr[3]);
             float fCross = cross(fArr[0], fArr[1], fArr[2], fArr[3]);
             float fMax = Math.max(fHypot, fHypot2);
-            return fMax > BitmapDescriptorFactory.HUE_RED ? Math.abs(fCross) / fMax : BitmapDescriptorFactory.HUE_RED;
+            if (fMax > 0.0f) {
+                return Math.abs(fCross) / fMax;
+            }
+            return 0.0f;
         }
 
         public boolean isStateful() {
@@ -1050,13 +1051,13 @@ public class VectorDrawableCompat extends VectorDrawableCommon {
             super();
             this.mStackedMatrix = new Matrix();
             this.mChildren = new ArrayList();
-            this.mRotate = BitmapDescriptorFactory.HUE_RED;
-            this.mPivotX = BitmapDescriptorFactory.HUE_RED;
-            this.mPivotY = BitmapDescriptorFactory.HUE_RED;
+            this.mRotate = 0.0f;
+            this.mPivotX = 0.0f;
+            this.mPivotY = 0.0f;
             this.mScaleX = 1.0f;
             this.mScaleY = 1.0f;
-            this.mTranslateX = BitmapDescriptorFactory.HUE_RED;
-            this.mTranslateY = BitmapDescriptorFactory.HUE_RED;
+            this.mTranslateX = 0.0f;
+            this.mTranslateY = 0.0f;
             Matrix matrix = new Matrix();
             this.mLocalMatrix = matrix;
             this.mGroupName = null;
@@ -1101,13 +1102,13 @@ public class VectorDrawableCompat extends VectorDrawableCommon {
             super();
             this.mStackedMatrix = new Matrix();
             this.mChildren = new ArrayList();
-            this.mRotate = BitmapDescriptorFactory.HUE_RED;
-            this.mPivotX = BitmapDescriptorFactory.HUE_RED;
-            this.mPivotY = BitmapDescriptorFactory.HUE_RED;
+            this.mRotate = 0.0f;
+            this.mPivotX = 0.0f;
+            this.mPivotY = 0.0f;
             this.mScaleX = 1.0f;
             this.mScaleY = 1.0f;
-            this.mTranslateX = BitmapDescriptorFactory.HUE_RED;
-            this.mTranslateY = BitmapDescriptorFactory.HUE_RED;
+            this.mTranslateX = 0.0f;
+            this.mTranslateY = 0.0f;
             this.mLocalMatrix = new Matrix();
             this.mGroupName = null;
         }
@@ -1133,8 +1134,8 @@ public class VectorDrawableCompat extends VectorDrawableCommon {
             this.mPivotY = typedArray.getFloat(2, this.mPivotY);
             this.mScaleX = TypedArrayUtils.getNamedFloat(typedArray, xmlPullParser, "scaleX", 3, this.mScaleX);
             this.mScaleY = TypedArrayUtils.getNamedFloat(typedArray, xmlPullParser, "scaleY", 4, this.mScaleY);
-            this.mTranslateX = TypedArrayUtils.getNamedFloat(typedArray, xmlPullParser, ViewProps.TRANSLATE_X, 6, this.mTranslateX);
-            this.mTranslateY = TypedArrayUtils.getNamedFloat(typedArray, xmlPullParser, ViewProps.TRANSLATE_Y, 7, this.mTranslateY);
+            this.mTranslateX = TypedArrayUtils.getNamedFloat(typedArray, xmlPullParser, "translateX", 6, this.mTranslateX);
+            this.mTranslateY = TypedArrayUtils.getNamedFloat(typedArray, xmlPullParser, "translateY", 7, this.mTranslateY);
             String string = typedArray.getString(0);
             if (string != null) {
                 this.mGroupName = string;
@@ -1146,7 +1147,7 @@ public class VectorDrawableCompat extends VectorDrawableCommon {
             this.mLocalMatrix.reset();
             this.mLocalMatrix.postTranslate(-this.mPivotX, -this.mPivotY);
             this.mLocalMatrix.postScale(this.mScaleX, this.mScaleY);
-            this.mLocalMatrix.postRotate(this.mRotate, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED);
+            this.mLocalMatrix.postRotate(this.mRotate, 0.0f, 0.0f);
             this.mLocalMatrix.postTranslate(this.mTranslateX + this.mPivotX, this.mTranslateY + this.mPivotY);
         }
 
@@ -1346,12 +1347,12 @@ public class VectorDrawableCompat extends VectorDrawableCommon {
         float mTrimPathStart;
 
         VFullPath() {
-            this.mStrokeWidth = BitmapDescriptorFactory.HUE_RED;
+            this.mStrokeWidth = 0.0f;
             this.mStrokeAlpha = 1.0f;
             this.mFillAlpha = 1.0f;
-            this.mTrimPathStart = BitmapDescriptorFactory.HUE_RED;
+            this.mTrimPathStart = 0.0f;
             this.mTrimPathEnd = 1.0f;
-            this.mTrimPathOffset = BitmapDescriptorFactory.HUE_RED;
+            this.mTrimPathOffset = 0.0f;
             this.mStrokeLineCap = Paint.Cap.BUTT;
             this.mStrokeLineJoin = Paint.Join.MITER;
             this.mStrokeMiterlimit = 4.0f;
@@ -1359,12 +1360,12 @@ public class VectorDrawableCompat extends VectorDrawableCommon {
 
         VFullPath(VFullPath vFullPath) {
             super(vFullPath);
-            this.mStrokeWidth = BitmapDescriptorFactory.HUE_RED;
+            this.mStrokeWidth = 0.0f;
             this.mStrokeAlpha = 1.0f;
             this.mFillAlpha = 1.0f;
-            this.mTrimPathStart = BitmapDescriptorFactory.HUE_RED;
+            this.mTrimPathStart = 0.0f;
             this.mTrimPathEnd = 1.0f;
-            this.mTrimPathOffset = BitmapDescriptorFactory.HUE_RED;
+            this.mTrimPathOffset = 0.0f;
             this.mStrokeLineCap = Paint.Cap.BUTT;
             this.mStrokeLineJoin = Paint.Join.MITER;
             this.mStrokeMiterlimit = 4.0f;

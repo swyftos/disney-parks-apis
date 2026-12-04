@@ -13,7 +13,7 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.ser.Conte
 import java.io.IOException;
 import java.net.InetAddress;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class InetAddressSerializer extends StdScalarSerializer<InetAddress> implements ContextualSerializer {
     protected final boolean _asNumeric;
 

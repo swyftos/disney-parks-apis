@@ -5,16 +5,15 @@ import android.content.ActivityNotFoundException;
 import android.content.ComponentName;
 import android.content.Intent;
 import android.net.Uri;
-import androidx.core.app.NotificationCompat;
 import cl.json.RNShareImpl;
-import com.disney.p026id.android.tracker.OneIDTrackerEvent;
+import com.amazonaws.services.s3.internal.Constants;
 import com.facebook.react.bridge.Arguments;
 import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.bridge.ReadableMap;
 import com.facebook.react.bridge.WritableMap;
 import java.io.PrintStream;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class SingleShareIntent extends ShareIntent {
     protected String appStoreURL;
     protected String playStoreURL;
@@ -43,7 +42,7 @@ public abstract class SingleShareIntent extends ShareIntent {
             }
             printStream.println("NOT INSTALLED");
             if (getDefaultWebLink() != null) {
-                playStoreLink = getDefaultWebLink().replace("{url}", ShareIntent.urlEncode(readableMap.getString("url"))).replace("{message}", ShareIntent.urlEncode(readableMap.getString("message")));
+                playStoreLink = getDefaultWebLink().replace("{url}", ShareIntent.urlEncode(readableMap.getString(Constants.URL_ENCODING))).replace("{message}", ShareIntent.urlEncode(readableMap.getString("message")));
             } else if (getPlayStoreLink() == null) {
                 playStoreLink = "";
             } else {
@@ -66,7 +65,7 @@ public abstract class SingleShareIntent extends ShareIntent {
                 TargetChosenReceiver.callbackReject("Something went wrong");
                 return;
             }
-            if (readableMap != null && !ShareIntent.hasValidKey(NotificationCompat.CATEGORY_SOCIAL, readableMap)) {
+            if (readableMap != null && !ShareIntent.hasValidKey("social", readableMap)) {
                 throw new IllegalArgumentException("social is empty");
             }
             if (TargetChosenReceiver.isSupported()) {
@@ -79,7 +78,7 @@ public abstract class SingleShareIntent extends ShareIntent {
             intentCreateChooser2.addFlags(1073741824);
             currentActivity.startActivityForResult(intentCreateChooser2, RNShareImpl.SHARE_REQUEST_CODE);
             WritableMap writableMapCreateMap = Arguments.createMap();
-            writableMapCreateMap.putBoolean(OneIDTrackerEvent.EVENT_PARAM_SUCCESS, true);
+            writableMapCreateMap.putBoolean("success", true);
             writableMapCreateMap.putString("message", "OK");
             TargetChosenReceiver.callbackResolve(writableMapCreateMap);
             return;
@@ -87,7 +86,7 @@ public abstract class SingleShareIntent extends ShareIntent {
         getIntent().addFlags(268435456);
         this.reactContext.startActivity(getIntent());
         WritableMap writableMapCreateMap2 = Arguments.createMap();
-        writableMapCreateMap2.putBoolean(OneIDTrackerEvent.EVENT_PARAM_SUCCESS, true);
+        writableMapCreateMap2.putBoolean("success", true);
         writableMapCreateMap2.putString("message", getIntent().getPackage());
         TargetChosenReceiver.callbackResolve(writableMapCreateMap2);
     }

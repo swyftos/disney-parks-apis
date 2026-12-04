@@ -6,7 +6,7 @@ import androidx.media3.common.util.Util;
 import com.google.common.util.concurrent.AbstractFuture;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class MediaControllerHolder extends AbstractFuture implements MediaController.ConnectionCallback {
     private boolean accepted;
     private MediaController controller;

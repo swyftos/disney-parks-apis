@@ -2,7 +2,7 @@ package net.zetetic.database.sqlcipher;
 
 import android.os.StatFs;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class SQLiteGlobal {
     private static int sDefaultPageSize = 4096;
     private static final Object sLock = new Object();

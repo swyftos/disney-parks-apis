@@ -2,7 +2,7 @@ package org.bouncycastle.i18n;
 
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class LocalizedException extends Exception {
     private Throwable cause;
     protected ErrorBundle message;

@@ -1,6 +1,6 @@
 package androidx.media3.extractor.flv;
 
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.ParsableByteArray;
 import androidx.media3.common.util.UnstableApi;
@@ -11,10 +11,9 @@ import androidx.media3.extractor.ExtractorsFactory;
 import androidx.media3.extractor.IndexSeekMap;
 import androidx.media3.extractor.PositionHolder;
 import androidx.media3.extractor.SeekMap;
-import androidx.recyclerview.widget.ItemTouchHelper;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class FlvExtractor implements Extractor {
     public static final ExtractorsFactory FACTORY = new ExtractorsFactory() { // from class: androidx.media3.extractor.flv.FlvExtractor$$ExternalSyntheticLambda0
@@ -58,7 +57,7 @@ public final class FlvExtractor implements Extractor {
         }
         extractorInput.peekFully(this.scratch.getData(), 0, 2);
         this.scratch.setPosition(0);
-        if ((this.scratch.readUnsignedShort() & ItemTouchHelper.Callback.DEFAULT_SWIPE_ANIMATION_DURATION) != 0) {
+        if ((this.scratch.readUnsignedShort() & 250) != 0) {
             return false;
         }
         extractorInput.peekFully(this.scratch.getData(), 0, 4);
@@ -171,7 +170,7 @@ public final class FlvExtractor implements Extractor {
             if (i == 18 && !this.outputSeekMap) {
                 zConsume = this.metadataReader.consume(prepareTagData(extractorInput), currentTimestampUs);
                 long durationUs = this.metadataReader.getDurationUs();
-                if (durationUs != C0740C.TIME_UNSET) {
+                if (durationUs != C.TIME_UNSET) {
                     this.extractorOutput.seekMap(new IndexSeekMap(this.metadataReader.getKeyFrameTagPositions(), this.metadataReader.getKeyFrameTimesUs(), durationUs));
                     this.outputSeekMap = true;
                 }
@@ -182,7 +181,7 @@ public final class FlvExtractor implements Extractor {
             }
             if (!this.outputFirstSample && zConsume) {
                 this.outputFirstSample = true;
-                if (this.metadataReader.getDurationUs() == C0740C.TIME_UNSET) {
+                if (this.metadataReader.getDurationUs() == C.TIME_UNSET) {
                     j = -this.tagTimestampUs;
                 } else {
                     j = 0;
@@ -196,7 +195,7 @@ public final class FlvExtractor implements Extractor {
         z = true;
         if (!this.outputFirstSample) {
             this.outputFirstSample = true;
-            if (this.metadataReader.getDurationUs() == C0740C.TIME_UNSET) {
+            if (this.metadataReader.getDurationUs() == C.TIME_UNSET) {
                 j = -this.tagTimestampUs;
             } else {
                 j = 0;
@@ -224,7 +223,7 @@ public final class FlvExtractor implements Extractor {
         if (this.outputSeekMap) {
             return;
         }
-        this.extractorOutput.seekMap(new SeekMap.Unseekable(C0740C.TIME_UNSET));
+        this.extractorOutput.seekMap(new SeekMap.Unseekable(C.TIME_UNSET));
         this.outputSeekMap = true;
     }
 
@@ -232,7 +231,7 @@ public final class FlvExtractor implements Extractor {
         if (this.outputFirstSample) {
             return this.mediaTagTimestampOffsetUs + this.tagTimestampUs;
         }
-        if (this.metadataReader.getDurationUs() == C0740C.TIME_UNSET) {
+        if (this.metadataReader.getDurationUs() == C.TIME_UNSET) {
             return 0L;
         }
         return this.tagTimestampUs;

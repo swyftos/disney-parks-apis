@@ -7,18 +7,16 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class StatusUtil {
-
-    /* JADX INFO: renamed from: sm */
-    StatusManager f199sm;
+    StatusManager sm;
 
     public StatusUtil(Context context) {
-        this.f199sm = context.getStatusManager();
+        this.sm = context.getStatusManager();
     }
 
     public StatusUtil(StatusManager statusManager) {
-        this.f199sm = statusManager;
+        this.sm = statusManager;
     }
 
     public static boolean contextHasStatusListener(Context context) {
@@ -46,7 +44,7 @@ public class StatusUtil {
     }
 
     public void addStatus(Status status) {
-        StatusManager statusManager = this.f199sm;
+        StatusManager statusManager = this.sm;
         if (statusManager != null) {
             statusManager.add(status);
         }
@@ -57,7 +55,7 @@ public class StatusUtil {
     }
 
     public boolean containsException(Class<?> cls) {
-        Iterator<Status> it = this.f199sm.getCopyOfStatusList().iterator();
+        Iterator<Status> it = this.sm.getCopyOfStatusList().iterator();
         while (it.hasNext()) {
             for (Throwable throwable = it.next().getThrowable(); throwable != null; throwable = throwable.getCause()) {
                 if (throwable.getClass().getName().equals(cls.getName())) {
@@ -73,7 +71,7 @@ public class StatusUtil {
     }
 
     public boolean containsMatch(long j, int i, String str) {
-        List<Status> listFilterStatusListByTimeThreshold = filterStatusListByTimeThreshold(this.f199sm.getCopyOfStatusList(), j);
+        List<Status> listFilterStatusListByTimeThreshold = filterStatusListByTimeThreshold(this.sm.getCopyOfStatusList(), j);
         Pattern patternCompile = Pattern.compile(str);
         for (Status status : listFilterStatusListByTimeThreshold) {
             if (i == status.getLevel() && patternCompile.matcher(status.getMessage()).lookingAt()) {
@@ -85,7 +83,7 @@ public class StatusUtil {
 
     public boolean containsMatch(String str) {
         Pattern patternCompile = Pattern.compile(str);
-        Iterator<Status> it = this.f199sm.getCopyOfStatusList().iterator();
+        Iterator<Status> it = this.sm.getCopyOfStatusList().iterator();
         while (it.hasNext()) {
             if (patternCompile.matcher(it.next().getMessage()).lookingAt()) {
                 return true;
@@ -96,7 +94,7 @@ public class StatusUtil {
 
     public int getHighestLevel(long j) {
         int level = 0;
-        for (Status status : filterStatusListByTimeThreshold(this.f199sm.getCopyOfStatusList(), j)) {
+        for (Status status : filterStatusListByTimeThreshold(this.sm.getCopyOfStatusList(), j)) {
             if (status.getLevel() > level) {
                 level = status.getLevel();
             }
@@ -118,7 +116,7 @@ public class StatusUtil {
 
     public int matchCount(String str) {
         Pattern patternCompile = Pattern.compile(str);
-        Iterator<Status> it = this.f199sm.getCopyOfStatusList().iterator();
+        Iterator<Status> it = this.sm.getCopyOfStatusList().iterator();
         int i = 0;
         while (it.hasNext()) {
             if (patternCompile.matcher(it.next().getMessage()).lookingAt()) {
@@ -133,7 +131,7 @@ public class StatusUtil {
     }
 
     public long timeOfLastReset() {
-        List<Status> copyOfStatusList = this.f199sm.getCopyOfStatusList();
+        List<Status> copyOfStatusList = this.sm.getCopyOfStatusList();
         if (copyOfStatusList == null) {
             return -1L;
         }

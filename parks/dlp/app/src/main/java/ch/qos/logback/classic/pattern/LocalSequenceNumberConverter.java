@@ -3,7 +3,7 @@ package ch.qos.logback.classic.pattern;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import java.util.concurrent.atomic.AtomicLong;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class LocalSequenceNumberConverter extends ClassicConverter {
     AtomicLong sequenceNumber = new AtomicLong(System.currentTimeMillis());
 

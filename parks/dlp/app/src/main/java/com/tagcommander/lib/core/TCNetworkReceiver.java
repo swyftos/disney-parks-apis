@@ -8,9 +8,8 @@ import android.net.Network;
 import android.net.NetworkCapabilities;
 import android.net.NetworkInfo;
 import android.telephony.TelephonyManager;
-import androidx.autofill.HintConstants;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class TCNetworkReceiver extends BroadcastReceiver implements TCEventManager.TCServerSideStateListener {
     private final Context appContext;
     private String connectionType;
@@ -82,7 +81,7 @@ public class TCNetworkReceiver extends BroadcastReceiver implements TCEventManag
                 TCNetwork.getInstance().carrier = "";
                 return;
             }
-            TelephonyManager telephonyManager = (TelephonyManager) this.appContext.getSystemService(HintConstants.AUTOFILL_HINT_PHONE);
+            TelephonyManager telephonyManager = (TelephonyManager) this.appContext.getSystemService("phone");
             TCNetwork.getInstance().carrier = telephonyManager.getNetworkOperatorName();
             return;
         }
@@ -103,7 +102,7 @@ public class TCNetworkReceiver extends BroadcastReceiver implements TCEventManag
                 TCNetwork.getInstance().carrier = "";
                 return;
             } else {
-                TCNetwork.getInstance().carrier = ((TelephonyManager) this.appContext.getSystemService(HintConstants.AUTOFILL_HINT_PHONE)).getNetworkOperatorName();
+                TCNetwork.getInstance().carrier = ((TelephonyManager) this.appContext.getSystemService("phone")).getNetworkOperatorName();
                 return;
             }
         }

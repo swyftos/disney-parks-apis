@@ -1,7 +1,7 @@
 package androidx.media3.extractor.text.cea;
 
 import androidx.annotation.Nullable;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.Util;
 import androidx.media3.decoder.DecoderOutputBuffer;
@@ -12,7 +12,7 @@ import androidx.media3.extractor.text.SubtitleOutputBuffer;
 import java.util.ArrayDeque;
 import java.util.PriorityQueue;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 abstract class CeaDecoder implements SubtitleDecoder {
     private final ArrayDeque availableInputBuffers = new ArrayDeque();
     private final ArrayDeque availableOutputBuffers;
@@ -46,7 +46,7 @@ abstract class CeaDecoder implements SubtitleDecoder {
             }));
         }
         this.queuedInputBuffers = new PriorityQueue();
-        this.outputStartTimeUs = C0740C.TIME_UNSET;
+        this.outputStartTimeUs = C.TIME_UNSET;
     }
 
     @Override // androidx.media3.decoder.Decoder
@@ -77,7 +77,7 @@ abstract class CeaDecoder implements SubtitleDecoder {
         Assertions.checkArgument(subtitleInputBuffer == this.dequeuedInputBuffer);
         CeaInputBuffer ceaInputBuffer = (CeaInputBuffer) subtitleInputBuffer;
         long j = this.outputStartTimeUs;
-        if (j != C0740C.TIME_UNSET && ceaInputBuffer.timeUs < j) {
+        if (j != C.TIME_UNSET && ceaInputBuffer.timeUs < j) {
             releaseInputBuffer(ceaInputBuffer);
         } else {
             long j2 = this.queuedInputBufferCount;

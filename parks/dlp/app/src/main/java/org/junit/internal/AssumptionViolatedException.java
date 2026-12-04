@@ -5,7 +5,7 @@ import org.hamcrest.Matcher;
 import org.hamcrest.SelfDescribing;
 import org.hamcrest.StringDescription;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class AssumptionViolatedException extends RuntimeException implements SelfDescribing {
     private static final long serialVersionUID = 2;
     private final String fAssumption;
@@ -50,7 +50,6 @@ public class AssumptionViolatedException extends RuntimeException implements Sel
         return StringDescription.asString(this);
     }
 
-    @Override // org.hamcrest.SelfDescribing
     public void describeTo(Description description) {
         String str = this.fAssumption;
         if (str != null) {

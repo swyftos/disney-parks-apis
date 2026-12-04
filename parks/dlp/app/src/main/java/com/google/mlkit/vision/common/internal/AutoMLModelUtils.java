@@ -17,7 +17,7 @@ import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @KeepForSdk
 @WorkerThread
 public class AutoMLModelUtils {
@@ -31,7 +31,7 @@ public class AutoMLModelUtils {
             if (manifestFile == null) {
                 throw new IOException("Failed to parse manifest file.");
             }
-            Preconditions.checkState(Constants.AUTOML_IMAGE_LABELING_MODEL_TYPE.equals(manifestFile.getModelType()), "Model type should be: %s.", Constants.AUTOML_IMAGE_LABELING_MODEL_TYPE);
+            Preconditions.checkState(Constants.AUTOML_IMAGE_LABELING_MODEL_TYPE.equals(manifestFile.getModelType()), "Model type should be: %s.", new Object[]{Constants.AUTOML_IMAGE_LABELING_MODEL_TYPE});
             string2 = new File(new File(string2).getParent(), manifestFile.getModelFile()).toString();
             string = new File(new File(string2).getParent(), manifestFile.getLabelsFile()).toString();
         } else {

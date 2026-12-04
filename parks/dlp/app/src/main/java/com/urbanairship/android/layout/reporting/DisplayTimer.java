@@ -13,7 +13,7 @@ import com.urbanairship.app.FilteredActivityListener;
 import com.urbanairship.app.SimpleActivityListener;
 import java.lang.ref.WeakReference;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class DisplayTimer {
     private long displayTime;
@@ -82,7 +82,7 @@ public class DisplayTimer {
             if (displayTimer != null) {
                 displayTimer.onPause();
             } else {
-                UALog.m1754w("DisplayTimer ref was null!", new Object[0]);
+                UALog.w("DisplayTimer ref was null!", new Object[0]);
             }
         }
 
@@ -92,7 +92,7 @@ public class DisplayTimer {
             if (displayTimer != null) {
                 displayTimer.onResume();
             } else {
-                UALog.m1754w("DisplayTimer ref was null!", new Object[0]);
+                UALog.w("DisplayTimer ref was null!", new Object[0]);
             }
         }
     }
@@ -104,27 +104,24 @@ public class DisplayTimer {
             this.weakTimer = new WeakReference(displayTimer);
         }
 
-        @Override // androidx.lifecycle.DefaultLifecycleObserver
         public void onResume(LifecycleOwner lifecycleOwner) {
             DisplayTimer displayTimer = (DisplayTimer) this.weakTimer.get();
             if (displayTimer != null) {
                 displayTimer.onResume();
             } else {
-                UALog.m1754w("DisplayTimer ref was null!", new Object[0]);
+                UALog.w("DisplayTimer ref was null!", new Object[0]);
             }
         }
 
-        @Override // androidx.lifecycle.DefaultLifecycleObserver
         public void onPause(LifecycleOwner lifecycleOwner) {
             DisplayTimer displayTimer = (DisplayTimer) this.weakTimer.get();
             if (displayTimer != null) {
                 displayTimer.onPause();
             } else {
-                UALog.m1754w("DisplayTimer ref was null!", new Object[0]);
+                UALog.w("DisplayTimer ref was null!", new Object[0]);
             }
         }
 
-        @Override // androidx.lifecycle.DefaultLifecycleObserver
         public void onDestroy(LifecycleOwner lifecycleOwner) {
             lifecycleOwner.getLifecycle().removeObserver(this);
         }

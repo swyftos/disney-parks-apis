@@ -4,7 +4,7 @@ import com.google.common.annotations.GwtCompatible;
 import java.util.Arrays;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible
 public final class Objects extends ExtraObjectsMethodsForWeb {
     public static boolean equal(@CheckForNull Object obj, @CheckForNull Object obj2) {

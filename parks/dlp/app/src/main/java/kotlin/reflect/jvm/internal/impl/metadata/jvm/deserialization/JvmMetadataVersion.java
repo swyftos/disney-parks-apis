@@ -7,7 +7,7 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.reflect.jvm.internal.impl.metadata.deserialization.BinaryVersion;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class JvmMetadataVersion extends BinaryVersion {
 
     @NotNull
@@ -27,9 +27,9 @@ public final class JvmMetadataVersion extends BinaryVersion {
     private final boolean isStrictSemantics;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public JvmMetadataVersion(@NotNull int[] versionArray, boolean z) {
-        super(Arrays.copyOf(versionArray, versionArray.length));
-        Intrinsics.checkNotNullParameter(versionArray, "versionArray");
+    public JvmMetadataVersion(@NotNull int[] iArr, boolean z) {
+        super(Arrays.copyOf(iArr, iArr.length));
+        Intrinsics.checkNotNullParameter(iArr, "versionArray");
         this.isStrictSemantics = z;
     }
 
@@ -38,9 +38,9 @@ public final class JvmMetadataVersion extends BinaryVersion {
     }
 
     /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public JvmMetadataVersion(@NotNull int... numbers) {
-        this(numbers, false);
-        Intrinsics.checkNotNullParameter(numbers, "numbers");
+    public JvmMetadataVersion(@NotNull int... iArr) {
+        this(iArr, false);
+        Intrinsics.checkNotNullParameter(iArr, "numbers");
     }
 
     @NotNull
@@ -49,15 +49,15 @@ public final class JvmMetadataVersion extends BinaryVersion {
         return jvmMetadataVersion.newerThan(this) ? jvmMetadataVersion : this;
     }
 
-    public final boolean isCompatible(@NotNull JvmMetadataVersion metadataVersionFromLanguageVersion) {
-        Intrinsics.checkNotNullParameter(metadataVersionFromLanguageVersion, "metadataVersionFromLanguageVersion");
+    public final boolean isCompatible(@NotNull JvmMetadataVersion jvmMetadataVersion) {
+        Intrinsics.checkNotNullParameter(jvmMetadataVersion, "metadataVersionFromLanguageVersion");
         if (getMajor() == 2 && getMinor() == 0) {
-            JvmMetadataVersion jvmMetadataVersion = INSTANCE;
-            if (jvmMetadataVersion.getMajor() == 1 && jvmMetadataVersion.getMinor() == 8) {
+            JvmMetadataVersion jvmMetadataVersion2 = INSTANCE;
+            if (jvmMetadataVersion2.getMajor() == 1 && jvmMetadataVersion2.getMinor() == 8) {
                 return true;
             }
         }
-        return isCompatibleInternal(metadataVersionFromLanguageVersion.lastSupportedVersionWithThisLanguageVersion(this.isStrictSemantics));
+        return isCompatibleInternal(jvmMetadataVersion.lastSupportedVersionWithThisLanguageVersion(this.isStrictSemantics));
     }
 
     private final boolean isCompatibleInternal(JvmMetadataVersion jvmMetadataVersion) {

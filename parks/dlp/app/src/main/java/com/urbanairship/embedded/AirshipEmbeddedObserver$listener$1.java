@@ -11,7 +11,7 @@ import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.flow.Flow;
 import kotlinx.coroutines.flow.FlowCollector;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class AirshipEmbeddedObserver$listener$1 extends SuspendLambda implements Function2 {
     final /* synthetic */ AirshipEmbeddedObserver.Listener $value;
     int label;
@@ -42,8 +42,7 @@ final class AirshipEmbeddedObserver$listener$1 extends SuspendLambda implements 
             ResultKt.throwOnFailure(obj);
             Flow<List<AirshipEmbeddedInfo>> embeddedViewInfoFlow = this.this$0.getEmbeddedViewInfoFlow();
             final AirshipEmbeddedObserver.Listener listener = this.$value;
-            FlowCollector<? super List<AirshipEmbeddedInfo>> flowCollector = new FlowCollector() { // from class: com.urbanairship.embedded.AirshipEmbeddedObserver$listener$1.1
-                @Override // kotlinx.coroutines.flow.FlowCollector
+            FlowCollector flowCollector = new FlowCollector() { // from class: com.urbanairship.embedded.AirshipEmbeddedObserver$listener$1.1
                 public final Object emit(List list, Continuation continuation) {
                     listener.onEmbeddedViewInfoUpdate(list);
                     return Unit.INSTANCE;

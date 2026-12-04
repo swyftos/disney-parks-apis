@@ -1,6 +1,6 @@
 package net.zetetic.database;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class Logger {
     public static final int ASSERT = 7;
     public static final int DEBUG = 3;
@@ -29,53 +29,43 @@ public class Logger {
         return getTarget().isLoggable(str, i);
     }
 
-    /* JADX INFO: renamed from: i */
-    public static void m1918i(String str, String str2) {
+    public static void i(String str, String str2) {
         getTarget().log(4, str, str2, null);
     }
 
-    /* JADX INFO: renamed from: i */
-    public static void m1919i(String str, String str2, Throwable th) {
+    public static void i(String str, String str2, Throwable th) {
         getTarget().log(4, str, str2, th);
     }
 
-    /* JADX INFO: renamed from: d */
-    public static void m1914d(String str, String str2) {
+    public static void d(String str, String str2) {
         getTarget().log(3, str, str2, null);
     }
 
-    /* JADX INFO: renamed from: d */
-    public static void m1915d(String str, String str2, Throwable th) {
+    public static void d(String str, String str2, Throwable th) {
         getTarget().log(3, str, str2, th);
     }
 
-    /* JADX INFO: renamed from: e */
-    public static void m1916e(String str, String str2) {
+    public static void e(String str, String str2) {
         getTarget().log(6, str, str2, null);
     }
 
-    /* JADX INFO: renamed from: e */
-    public static void m1917e(String str, String str2, Throwable th) {
+    public static void e(String str, String str2, Throwable th) {
         getTarget().log(6, str, str2, th);
     }
 
-    /* JADX INFO: renamed from: v */
-    public static void m1920v(String str, String str2) {
+    public static void v(String str, String str2) {
         getTarget().log(2, str, str2, null);
     }
 
-    /* JADX INFO: renamed from: v */
-    public static void m1921v(String str, String str2, Throwable th) {
+    public static void v(String str, String str2, Throwable th) {
         getTarget().log(2, str, str2, th);
     }
 
-    /* JADX INFO: renamed from: w */
-    public static void m1922w(String str, String str2) {
+    public static void w(String str, String str2) {
         getTarget().log(5, str, str2, null);
     }
 
-    /* JADX INFO: renamed from: w */
-    public static void m1923w(String str, String str2, Throwable th) {
+    public static void w(String str, String str2, Throwable th) {
         getTarget().log(5, str, str2, th);
     }
 

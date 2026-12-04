@@ -2,19 +2,20 @@ package org.bouncycastle.openpgp.operator;
 
 import java.io.IOException;
 import java.io.OutputStream;
+import org.bouncycastle.asn1.eac.CertificateHolderAuthorization;
 import org.bouncycastle.bcpg.HashAlgorithmTags;
 import org.bouncycastle.bcpg.S2K;
 import org.bouncycastle.openpgp.PGPException;
 import org.bouncycastle.util.Strings;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 abstract class PGPUtil implements HashAlgorithmTags {
     /* JADX WARN: Code duplicated, block: B:50:0x00e1 A[Catch: IOException -> 0x0062, TryCatch #0 {IOException -> 0x0062, blocks: (B:23:0x005c, B:26:0x0065, B:31:0x0074, B:32:0x0081, B:35:0x0089, B:37:0x008f, B:38:0x0094, B:40:0x00a0, B:41:0x00a6, B:48:0x00d5, B:50:0x00e1, B:52:0x00e9, B:51:0x00e5, B:42:0x00ab, B:43:0x00c5, B:44:0x00c6, B:45:0x00c9, B:47:0x00cf), top: B:63:0x005c }] */
     /* JADX WARN: Code duplicated, block: B:51:0x00e5 A[Catch: IOException -> 0x0062, TryCatch #0 {IOException -> 0x0062, blocks: (B:23:0x005c, B:26:0x0065, B:31:0x0074, B:32:0x0081, B:35:0x0089, B:37:0x008f, B:38:0x0094, B:40:0x00a0, B:41:0x00a6, B:48:0x00d5, B:50:0x00e1, B:52:0x00e9, B:51:0x00e5, B:42:0x00ab, B:43:0x00c5, B:44:0x00c6, B:45:0x00c9, B:47:0x00cf), top: B:63:0x005c }] */
     static byte[] makeKeyFromPassPhrase(PGPDigestCalculator pGPDigestCalculator, int i, S2K s2k, char[] cArr) throws PGPException {
         byte[] digest;
         int i2;
-        int i3 = 192;
+        int i3 = CertificateHolderAuthorization.CVCA;
         switch (i) {
             case 1:
             case 3:

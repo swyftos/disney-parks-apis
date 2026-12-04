@@ -9,6 +9,7 @@ import com.facebook.react.modules.i18nmanager.I18nUtil;
 import com.facebook.react.uimanager.annotations.ReactProp;
 import com.facebook.react.uimanager.annotations.ReactPropGroup;
 import com.facebook.yoga.YogaAlign;
+import com.facebook.yoga.YogaConstants;
 import com.facebook.yoga.YogaDisplay;
 import com.facebook.yoga.YogaFlexDirection;
 import com.facebook.yoga.YogaJustify;
@@ -18,7 +19,7 @@ import com.facebook.yoga.YogaUnit;
 import com.facebook.yoga.YogaWrap;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class LayoutShadowNode extends ReactShadowNodeImpl {
     boolean mCollapsable;
     private final MutableYogaValue mTempYogaValue = new MutableYogaValue();
@@ -97,7 +98,7 @@ public class LayoutShadowNode extends ReactShadowNodeImpl {
                         this.value = Float.parseFloat(strAsString.substring(0, strAsString.length() - 1));
                         return;
                     }
-                    FLog.m1331w(ReactConstants.TAG, "Unknown value: " + strAsString);
+                    FLog.w(ReactConstants.TAG, "Unknown value: " + strAsString);
                     this.unit = YogaUnit.UNDEFINED;
                     this.value = Float.NaN;
                     return;
@@ -119,7 +120,7 @@ public class LayoutShadowNode extends ReactShadowNodeImpl {
             return;
         }
         this.mTempYogaValue.setFromDynamic(dynamic);
-        int i = C32761.$SwitchMap$com$facebook$yoga$YogaUnit[this.mTempYogaValue.unit.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$facebook$yoga$YogaUnit[this.mTempYogaValue.unit.ordinal()];
         if (i == 1 || i == 2) {
             setStyleWidth(this.mTempYogaValue.value);
         } else if (i == 3) {
@@ -130,8 +131,8 @@ public class LayoutShadowNode extends ReactShadowNodeImpl {
         dynamic.recycle();
     }
 
-    /* JADX INFO: renamed from: com.facebook.react.uimanager.LayoutShadowNode$1 */
-    static /* synthetic */ class C32761 {
+    /* JADX INFO: renamed from: com.facebook.react.uimanager.LayoutShadowNode$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$facebook$yoga$YogaUnit;
 
         static {
@@ -162,7 +163,7 @@ public class LayoutShadowNode extends ReactShadowNodeImpl {
             return;
         }
         this.mTempYogaValue.setFromDynamic(dynamic);
-        int i = C32761.$SwitchMap$com$facebook$yoga$YogaUnit[this.mTempYogaValue.unit.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$facebook$yoga$YogaUnit[this.mTempYogaValue.unit.ordinal()];
         if (i == 1 || i == 2) {
             setStyleMinWidth(this.mTempYogaValue.value);
         } else if (i == 4) {
@@ -182,7 +183,7 @@ public class LayoutShadowNode extends ReactShadowNodeImpl {
             return;
         }
         this.mTempYogaValue.setFromDynamic(dynamic);
-        int i = C32761.$SwitchMap$com$facebook$yoga$YogaUnit[this.mTempYogaValue.unit.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$facebook$yoga$YogaUnit[this.mTempYogaValue.unit.ordinal()];
         if (i == 1 || i == 2) {
             setStyleMaxWidth(this.mTempYogaValue.value);
         } else if (i == 4) {
@@ -197,7 +198,7 @@ public class LayoutShadowNode extends ReactShadowNodeImpl {
             return;
         }
         this.mTempYogaValue.setFromDynamic(dynamic);
-        int i = C32761.$SwitchMap$com$facebook$yoga$YogaUnit[this.mTempYogaValue.unit.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$facebook$yoga$YogaUnit[this.mTempYogaValue.unit.ordinal()];
         if (i == 1 || i == 2) {
             setStyleHeight(this.mTempYogaValue.value);
         } else if (i == 3) {
@@ -214,7 +215,7 @@ public class LayoutShadowNode extends ReactShadowNodeImpl {
             return;
         }
         this.mTempYogaValue.setFromDynamic(dynamic);
-        int i = C32761.$SwitchMap$com$facebook$yoga$YogaUnit[this.mTempYogaValue.unit.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$facebook$yoga$YogaUnit[this.mTempYogaValue.unit.ordinal()];
         if (i == 1 || i == 2) {
             setStyleMinHeight(this.mTempYogaValue.value);
         } else if (i == 4) {
@@ -229,7 +230,7 @@ public class LayoutShadowNode extends ReactShadowNodeImpl {
             return;
         }
         this.mTempYogaValue.setFromDynamic(dynamic);
-        int i = C32761.$SwitchMap$com$facebook$yoga$YogaUnit[this.mTempYogaValue.unit.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$facebook$yoga$YogaUnit[this.mTempYogaValue.unit.ordinal()];
         if (i == 1 || i == 2) {
             setStyleMaxHeight(this.mTempYogaValue.value);
         } else if (i == 4) {
@@ -262,7 +263,7 @@ public class LayoutShadowNode extends ReactShadowNodeImpl {
             return;
         }
         this.mTempYogaValue.setFromDynamic(dynamic);
-        int i = C32761.$SwitchMap$com$facebook$yoga$YogaUnit[this.mTempYogaValue.unit.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$facebook$yoga$YogaUnit[this.mTempYogaValue.unit.ordinal()];
         if (i == 1 || i == 2 || i == 3) {
             setRowGap(this.mTempYogaValue.value);
         } else if (i == 4) {
@@ -277,7 +278,7 @@ public class LayoutShadowNode extends ReactShadowNodeImpl {
             return;
         }
         this.mTempYogaValue.setFromDynamic(dynamic);
-        int i = C32761.$SwitchMap$com$facebook$yoga$YogaUnit[this.mTempYogaValue.unit.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$facebook$yoga$YogaUnit[this.mTempYogaValue.unit.ordinal()];
         if (i == 1 || i == 2 || i == 3) {
             setColumnGap(this.mTempYogaValue.value);
         } else if (i == 4) {
@@ -292,7 +293,7 @@ public class LayoutShadowNode extends ReactShadowNodeImpl {
             return;
         }
         this.mTempYogaValue.setFromDynamic(dynamic);
-        int i = C32761.$SwitchMap$com$facebook$yoga$YogaUnit[this.mTempYogaValue.unit.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$facebook$yoga$YogaUnit[this.mTempYogaValue.unit.ordinal()];
         if (i == 1 || i == 2 || i == 3) {
             setGap(this.mTempYogaValue.value);
         } else if (i == 4) {
@@ -316,7 +317,7 @@ public class LayoutShadowNode extends ReactShadowNodeImpl {
             return;
         }
         this.mTempYogaValue.setFromDynamic(dynamic);
-        int i = C32761.$SwitchMap$com$facebook$yoga$YogaUnit[this.mTempYogaValue.unit.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$facebook$yoga$YogaUnit[this.mTempYogaValue.unit.ordinal()];
         if (i == 1 || i == 2) {
             setFlexBasis(this.mTempYogaValue.value);
         } else if (i == 3) {
@@ -327,7 +328,7 @@ public class LayoutShadowNode extends ReactShadowNodeImpl {
         dynamic.recycle();
     }
 
-    @ReactProp(defaultFloat = Float.NaN, name = ViewProps.ASPECT_RATIO)
+    @ReactProp(defaultFloat = YogaConstants.UNDEFINED, name = ViewProps.ASPECT_RATIO)
     public void setAspectRatio(float f) {
         setStyleAspectRatio(f);
     }
@@ -354,7 +355,7 @@ public class LayoutShadowNode extends ReactShadowNodeImpl {
                 setFlexDirection(YogaFlexDirection.COLUMN_REVERSE);
                 break;
             default:
-                FLog.m1331w(ReactConstants.TAG, "invalid value for flexDirection: " + str);
+                FLog.w(ReactConstants.TAG, "invalid value for flexDirection: " + str);
                 setFlexDirection(YogaFlexDirection.COLUMN);
                 break;
         }
@@ -379,7 +380,7 @@ public class LayoutShadowNode extends ReactShadowNodeImpl {
                 setFlexWrap(YogaWrap.WRAP);
                 break;
             default:
-                FLog.m1331w(ReactConstants.TAG, "invalid value for flexWrap: " + str);
+                FLog.w(ReactConstants.TAG, "invalid value for flexWrap: " + str);
                 setFlexWrap(YogaWrap.NO_WRAP);
                 break;
         }
@@ -419,7 +420,7 @@ public class LayoutShadowNode extends ReactShadowNodeImpl {
                 setAlignSelf(YogaAlign.SPACE_AROUND);
                 break;
             default:
-                FLog.m1331w(ReactConstants.TAG, "invalid value for alignSelf: " + str);
+                FLog.w(ReactConstants.TAG, "invalid value for alignSelf: " + str);
                 setAlignSelf(YogaAlign.AUTO);
                 break;
         }
@@ -459,7 +460,7 @@ public class LayoutShadowNode extends ReactShadowNodeImpl {
                 setAlignItems(YogaAlign.SPACE_AROUND);
                 break;
             default:
-                FLog.m1331w(ReactConstants.TAG, "invalid value for alignItems: " + str);
+                FLog.w(ReactConstants.TAG, "invalid value for alignItems: " + str);
                 setAlignItems(YogaAlign.STRETCH);
                 break;
         }
@@ -502,7 +503,7 @@ public class LayoutShadowNode extends ReactShadowNodeImpl {
                 setAlignContent(YogaAlign.SPACE_EVENLY);
                 break;
             default:
-                FLog.m1331w(ReactConstants.TAG, "invalid value for alignContent: " + str);
+                FLog.w(ReactConstants.TAG, "invalid value for alignContent: " + str);
                 setAlignContent(YogaAlign.FLEX_START);
                 break;
         }
@@ -536,7 +537,7 @@ public class LayoutShadowNode extends ReactShadowNodeImpl {
                 setJustifyContent(YogaJustify.SPACE_EVENLY);
                 break;
             default:
-                FLog.m1331w(ReactConstants.TAG, "invalid value for justifyContent: " + str);
+                FLog.w(ReactConstants.TAG, "invalid value for justifyContent: " + str);
                 setJustifyContent(YogaJustify.FLEX_START);
                 break;
         }
@@ -561,13 +562,13 @@ public class LayoutShadowNode extends ReactShadowNodeImpl {
                 setOverflow(YogaOverflow.VISIBLE);
                 break;
             default:
-                FLog.m1331w(ReactConstants.TAG, "invalid value for overflow: " + str);
+                FLog.w(ReactConstants.TAG, "invalid value for overflow: " + str);
                 setOverflow(YogaOverflow.VISIBLE);
                 break;
         }
     }
 
-    @ReactProp(name = "display")
+    @ReactProp(name = ViewProps.DISPLAY)
     public void setDisplay(@Nullable String str) {
         if (isVirtual()) {
             return;
@@ -580,11 +581,11 @@ public class LayoutShadowNode extends ReactShadowNodeImpl {
             setDisplay(YogaDisplay.FLEX);
             return;
         }
-        if (str.equals("none")) {
+        if (str.equals(ViewProps.NONE)) {
             setDisplay(YogaDisplay.NONE);
             return;
         }
-        FLog.m1331w(ReactConstants.TAG, "invalid value for display: " + str);
+        FLog.w(ReactConstants.TAG, "invalid value for display: " + str);
         setDisplay(YogaDisplay.FLEX);
     }
 
@@ -595,7 +596,7 @@ public class LayoutShadowNode extends ReactShadowNodeImpl {
         }
         int iMaybeTransformLeftRightToStartEnd = maybeTransformLeftRightToStartEnd(ViewProps.PADDING_MARGIN_SPACING_TYPES[i]);
         this.mTempYogaValue.setFromDynamic(dynamic);
-        int i2 = C32761.$SwitchMap$com$facebook$yoga$YogaUnit[this.mTempYogaValue.unit.ordinal()];
+        int i2 = AnonymousClass1.$SwitchMap$com$facebook$yoga$YogaUnit[this.mTempYogaValue.unit.ordinal()];
         if (i2 == 1 || i2 == 2) {
             setMargin(iMaybeTransformLeftRightToStartEnd, this.mTempYogaValue.value);
         } else if (i2 == 3) {
@@ -613,7 +614,7 @@ public class LayoutShadowNode extends ReactShadowNodeImpl {
         }
         int iMaybeTransformLeftRightToStartEnd = maybeTransformLeftRightToStartEnd(ViewProps.PADDING_MARGIN_SPACING_TYPES[i]);
         this.mTempYogaValue.setFromDynamic(dynamic);
-        int i2 = C32761.$SwitchMap$com$facebook$yoga$YogaUnit[this.mTempYogaValue.unit.ordinal()];
+        int i2 = AnonymousClass1.$SwitchMap$com$facebook$yoga$YogaUnit[this.mTempYogaValue.unit.ordinal()];
         if (i2 == 1 || i2 == 2) {
             setPadding(iMaybeTransformLeftRightToStartEnd, this.mTempYogaValue.value);
         } else if (i2 == 4) {
@@ -622,7 +623,7 @@ public class LayoutShadowNode extends ReactShadowNodeImpl {
         dynamic.recycle();
     }
 
-    @ReactPropGroup(defaultFloat = Float.NaN, names = {ViewProps.BORDER_WIDTH, ViewProps.BORDER_START_WIDTH, ViewProps.BORDER_END_WIDTH, ViewProps.BORDER_TOP_WIDTH, ViewProps.BORDER_BOTTOM_WIDTH, ViewProps.BORDER_LEFT_WIDTH, ViewProps.BORDER_RIGHT_WIDTH})
+    @ReactPropGroup(defaultFloat = YogaConstants.UNDEFINED, names = {ViewProps.BORDER_WIDTH, ViewProps.BORDER_START_WIDTH, ViewProps.BORDER_END_WIDTH, ViewProps.BORDER_TOP_WIDTH, ViewProps.BORDER_BOTTOM_WIDTH, ViewProps.BORDER_LEFT_WIDTH, ViewProps.BORDER_RIGHT_WIDTH})
     public void setBorderWidths(int i, float f) {
         if (isVirtual()) {
             return;
@@ -637,7 +638,7 @@ public class LayoutShadowNode extends ReactShadowNodeImpl {
         }
         int iMaybeTransformLeftRightToStartEnd = maybeTransformLeftRightToStartEnd(new int[]{4, 5, 0, 2, 1, 3}[i]);
         this.mTempYogaValue.setFromDynamic(dynamic);
-        int i2 = C32761.$SwitchMap$com$facebook$yoga$YogaUnit[this.mTempYogaValue.unit.ordinal()];
+        int i2 = AnonymousClass1.$SwitchMap$com$facebook$yoga$YogaUnit[this.mTempYogaValue.unit.ordinal()];
         if (i2 == 1 || i2 == 2) {
             setPosition(iMaybeTransformLeftRightToStartEnd, this.mTempYogaValue.value);
         } else if (i2 == 4) {
@@ -676,7 +677,7 @@ public class LayoutShadowNode extends ReactShadowNodeImpl {
             setPositionType(YogaPositionType.ABSOLUTE);
             return;
         }
-        FLog.m1331w(ReactConstants.TAG, "invalid value for position: " + str);
+        FLog.w(ReactConstants.TAG, "invalid value for position: " + str);
         setPositionType(YogaPositionType.RELATIVE);
     }
 

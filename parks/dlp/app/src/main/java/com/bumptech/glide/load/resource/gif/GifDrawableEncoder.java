@@ -10,7 +10,7 @@ import com.bumptech.glide.util.ByteBufferUtil;
 import java.io.File;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class GifDrawableEncoder implements ResourceEncoder<GifDrawable> {
     @Override // com.bumptech.glide.load.ResourceEncoder
     @NonNull

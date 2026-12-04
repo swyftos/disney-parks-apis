@@ -1,12 +1,11 @@
 package org.apache.commons.lang3.util;
 
-import com.urbanairship.channel.AttributeMutation;
 import java.io.Serializable;
 import java.util.BitSet;
 import java.util.Objects;
 import java.util.stream.IntStream;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class FluentBitSet implements Cloneable, Serializable {
     private static final long serialVersionUID = 1;
     private final BitSet bitSet;
@@ -16,7 +15,7 @@ public final class FluentBitSet implements Cloneable, Serializable {
     }
 
     public FluentBitSet(BitSet bitSet) {
-        Objects.requireNonNull(bitSet, AttributeMutation.ATTRIBUTE_ACTION_SET);
+        Objects.requireNonNull(bitSet, "set");
         this.bitSet = bitSet;
     }
 
@@ -134,22 +133,19 @@ public final class FluentBitSet implements Cloneable, Serializable {
         return this.bitSet.nextSetBit(i);
     }
 
-    /* JADX INFO: renamed from: or */
-    public FluentBitSet m1985or(BitSet bitSet) {
+    public FluentBitSet or(BitSet bitSet) {
         this.bitSet.or(bitSet);
         return this;
     }
 
-    /* JADX INFO: renamed from: or */
-    public FluentBitSet m1987or(FluentBitSet... fluentBitSetArr) {
+    public FluentBitSet or(FluentBitSet... fluentBitSetArr) {
         for (FluentBitSet fluentBitSet : fluentBitSetArr) {
             this.bitSet.or(fluentBitSet.bitSet);
         }
         return this;
     }
 
-    /* JADX INFO: renamed from: or */
-    public FluentBitSet m1986or(FluentBitSet fluentBitSet) {
+    public FluentBitSet or(FluentBitSet fluentBitSet) {
         this.bitSet.or(fluentBitSet.bitSet);
         return this;
     }

@@ -5,10 +5,10 @@ import javax.crypto.Cipher;
 import org.bouncycastle.asn1.x509.AlgorithmIdentifier;
 import org.bouncycastle.cms.CMSException;
 import org.bouncycastle.cms.RecipientOperator;
-import org.bouncycastle.jcajce.p179io.CipherInputStream;
+import org.bouncycastle.jcajce.io.CipherInputStream;
 import org.bouncycastle.operator.InputDecryptor;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class JcePasswordEnvelopedRecipient extends JcePasswordRecipient {
     public JcePasswordEnvelopedRecipient(char[] cArr) {
         super(cArr);

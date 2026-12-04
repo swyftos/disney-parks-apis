@@ -1,6 +1,5 @@
 package org.bouncycastle.asn1.x509;
 
-import com.facebook.hermes.intl.Constants;
 import java.math.BigInteger;
 import java.util.Hashtable;
 import org.bouncycastle.asn1.ASN1Enumerated;
@@ -8,7 +7,7 @@ import org.bouncycastle.asn1.ASN1Object;
 import org.bouncycastle.asn1.ASN1Primitive;
 import org.bouncycastle.util.Integers;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class CRLReason extends ASN1Object {
     public static final int AA_COMPROMISE = 10;
     public static final int AFFILIATION_CHANGED = 3;
@@ -68,6 +67,6 @@ public class CRLReason extends ASN1Object {
 
     public String toString() {
         int iIntValue = getValue().intValue();
-        return "CRLReason: " + ((iIntValue < 0 || iIntValue > 10) ? Constants.COLLATION_INVALID : reasonString[iIntValue]);
+        return "CRLReason: " + ((iIntValue < 0 || iIntValue > 10) ? "invalid" : reasonString[iIntValue]);
     }
 }

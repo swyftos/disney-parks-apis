@@ -1,6 +1,5 @@
 package org.bouncycastle.cert;
 
-import com.google.common.base.Ascii;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.math.BigInteger;
@@ -11,9 +10,10 @@ import org.bouncycastle.asn1.x509.GeneralName;
 import org.bouncycastle.asn1.x509.GeneralNames;
 import org.bouncycastle.asn1.x509.SubjectKeyIdentifier;
 import org.bouncycastle.asn1.x509.SubjectPublicKeyInfo;
+import org.bouncycastle.bcpg.sig.RevocationKeyTags;
 import org.bouncycastle.operator.DigestCalculator;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class X509ExtensionUtils {
     private DigestCalculator calculator;
 
@@ -61,9 +61,9 @@ public class X509ExtensionUtils {
         byte[] bArrCalculateIdentifier = calculateIdentifier(subjectPublicKeyInfo);
         byte[] bArr = new byte[8];
         System.arraycopy(bArrCalculateIdentifier, bArrCalculateIdentifier.length - 8, bArr, 0, 8);
-        byte b = (byte) (bArr[0] & Ascii.f3531SI);
+        byte b = (byte) (bArr[0] & 15);
         bArr[0] = b;
-        bArr[0] = (byte) (b | 64);
+        bArr[0] = (byte) (b | RevocationKeyTags.CLASS_SENSITIVE);
         return new SubjectKeyIdentifier(bArr);
     }
 }

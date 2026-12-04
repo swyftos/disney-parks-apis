@@ -7,9 +7,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import kotlin.UShort;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class Manifest {
     public final String arch;
     public final List<String> libs;
@@ -25,7 +24,7 @@ public class Manifest {
 
     public static Manifest read(DataInputStream dataInputStream) throws IOException {
         String arch = readArch(dataInputStream);
-        int i = dataInputStream.readShort() & UShort.MAX_VALUE;
+        int i = dataInputStream.readShort() & 65535;
         ArrayList arrayList = new ArrayList();
         for (int i2 = 0; i2 < i; i2++) {
             arrayList.add(readLib(dataInputStream));
@@ -51,7 +50,7 @@ public class Manifest {
     }
 
     private static String readLib(DataInputStream dataInputStream) throws IOException {
-        byte[] bArr = new byte[dataInputStream.readShort() & UShort.MAX_VALUE];
+        byte[] bArr = new byte[dataInputStream.readShort() & 65535];
         dataInputStream.readFully(bArr);
         return new String(bArr, StandardCharsets.UTF_8);
     }

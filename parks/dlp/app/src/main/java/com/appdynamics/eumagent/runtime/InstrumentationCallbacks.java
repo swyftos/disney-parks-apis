@@ -13,25 +13,26 @@ import android.webkit.WebViewClient;
 import android.widget.AdapterView;
 import android.widget.Button;
 import android.widget.EditText;
+import com.amazonaws.services.s3.internal.Constants;
 import com.appdynamics.eumagent.runtime.logging.ADLog;
-import com.appdynamics.eumagent.runtime.p192private.C2063am;
-import com.appdynamics.eumagent.runtime.p192private.C2068ar;
-import com.appdynamics.eumagent.runtime.p192private.C2069as;
-import com.appdynamics.eumagent.runtime.p192private.C2075ay;
-import com.appdynamics.eumagent.runtime.p192private.C2079bb;
-import com.appdynamics.eumagent.runtime.p192private.C2082be;
-import com.appdynamics.eumagent.runtime.p192private.C2101bx;
-import com.appdynamics.eumagent.runtime.p192private.C2102by;
-import com.appdynamics.eumagent.runtime.p192private.C2103bz;
-import com.appdynamics.eumagent.runtime.p192private.C2105ca;
-import com.appdynamics.eumagent.runtime.p192private.C2106cb;
-import com.appdynamics.eumagent.runtime.p192private.C2108cd;
-import com.appdynamics.eumagent.runtime.p192private.C2112ch;
-import com.appdynamics.eumagent.runtime.p192private.C2119co;
-import com.appdynamics.eumagent.runtime.p192private.C2123cs;
-import com.appdynamics.eumagent.runtime.p192private.C2124ct;
-import com.appdynamics.eumagent.runtime.p192private.C2138q;
-import com.appdynamics.eumagent.runtime.p192private.C2144w;
+import com.appdynamics.eumagent.runtime.p000private.am;
+import com.appdynamics.eumagent.runtime.p000private.ar;
+import com.appdynamics.eumagent.runtime.p000private.as;
+import com.appdynamics.eumagent.runtime.p000private.ay;
+import com.appdynamics.eumagent.runtime.p000private.bb;
+import com.appdynamics.eumagent.runtime.p000private.be;
+import com.appdynamics.eumagent.runtime.p000private.bx;
+import com.appdynamics.eumagent.runtime.p000private.by;
+import com.appdynamics.eumagent.runtime.p000private.bz;
+import com.appdynamics.eumagent.runtime.p000private.ca;
+import com.appdynamics.eumagent.runtime.p000private.cb;
+import com.appdynamics.eumagent.runtime.p000private.cd;
+import com.appdynamics.eumagent.runtime.p000private.ch;
+import com.appdynamics.eumagent.runtime.p000private.co;
+import com.appdynamics.eumagent.runtime.p000private.cs;
+import com.appdynamics.eumagent.runtime.p000private.ct;
+import com.appdynamics.eumagent.runtime.p000private.q;
+import com.appdynamics.eumagent.runtime.p000private.w;
 import java.io.IOException;
 import java.io.InputStream;
 import java.lang.ref.WeakReference;
@@ -46,15 +47,15 @@ import org.apache.http.client.ResponseHandler;
 import org.apache.http.client.methods.HttpUriRequest;
 import org.apache.http.protocol.HttpContext;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class InstrumentationCallbacks {
     public static WeakReference<Activity> currentActivity;
 
     public static void webViewCrashed(Object obj, Throwable th) {
         try {
-            C2144w c2144w = Instrumentation.f399b;
-            if (c2144w != null) {
-                c2144w.m717a(Thread.currentThread(), th);
+            w wVar = Instrumentation.b;
+            if (wVar != null) {
+                wVar.a(Thread.currentThread(), th);
             } else {
                 ADLog.logInfo("Crash Reporting has been disabled, not reporting crash");
             }
@@ -76,17 +77,17 @@ public class InstrumentationCallbacks {
         currentActivity = new WeakReference<>(activity);
         if (Instrumentation.initializationStarted) {
             try {
-                C2112ch c2112ch = Instrumentation.f401d;
-                if (activity.getWindow() != null && c2112ch != null) {
-                    c2112ch.m647a(activity.getWindow().getDecorView());
+                ch chVar = Instrumentation.d;
+                if (activity.getWindow() != null && chVar != null) {
+                    chVar.a(activity.getWindow().getDecorView());
                 }
-                C2063am c2063am = Instrumentation.f398a;
-                if (c2063am != null) {
-                    View viewM622a = C2103bz.m622a(activity);
-                    if (viewM622a == null) {
-                        viewM622a = activity.getWindow().getDecorView().getRootView();
+                am amVar = Instrumentation.a;
+                if (amVar != null) {
+                    View viewA = bz.a(activity);
+                    if (viewA == null) {
+                        viewA = activity.getWindow().getDecorView().getRootView();
                     }
-                    c2063am.m562a(new C2082be(viewM622a));
+                    amVar.a(new be(viewA));
                 }
             } catch (Throwable th) {
                 ADLog.logAgentError("Exception while trying to watch root view", th);
@@ -113,8 +114,8 @@ public class InstrumentationCallbacks {
     public static void onConfigurationChangedCalled(Activity activity, Configuration configuration) {
         if (Instrumentation.initializationStarted) {
             try {
-                if (Instrumentation.f405h != null) {
-                    Instrumentation.f398a.m562a(new C2082be(C2103bz.m622a(activity)));
+                if (Instrumentation.h != null) {
+                    Instrumentation.a.a(new be(bz.a(activity)));
                 }
             } catch (Throwable th) {
                 ADLog.logAgentError("Exception while dispatching orientation changed event", th);
@@ -125,11 +126,11 @@ public class InstrumentationCallbacks {
     public static void dispatchTouchEventCalled(Activity activity, MotionEvent motionEvent) {
         if (Instrumentation.initializationStarted) {
             try {
-                Instrumentation instrumentation = Instrumentation.f405h;
+                Instrumentation instrumentation = Instrumentation.h;
                 if (instrumentation != null) {
-                    C2138q c2138q = instrumentation.f415l;
-                    if (c2138q.f903b.screenshotsEnabled && c2138q.f902a.f906a.booleanValue() && !Instrumentation.screenshotsBlocked() && c2138q.f902a.f908c.booleanValue()) {
-                        Instrumentation.f398a.m562a(MotionEvent.obtain(motionEvent));
+                    q qVar = instrumentation.l;
+                    if (qVar.b.screenshotsEnabled && qVar.a.a.booleanValue() && !Instrumentation.screenshotsBlocked() && qVar.a.c.booleanValue()) {
+                        Instrumentation.a.a(MotionEvent.obtain(motionEvent));
                     }
                 }
             } catch (Throwable th) {
@@ -148,9 +149,9 @@ public class InstrumentationCallbacks {
                 return;
             }
         } else {
-            name = "null";
+            name = Constants.NULL_VERSION_ID;
         }
-        Instrumentation.f398a.m562a(new C2102by(name, i));
+        Instrumentation.a.a(new by(name, i));
     }
 
     public static void onStartCalled(Fragment fragment) {
@@ -173,7 +174,7 @@ public class InstrumentationCallbacks {
         } else {
             name = "Unknown";
         }
-        Instrumentation.f398a.m562a(new C2108cd(name, fragment != null ? System.identityHashCode(fragment) : -1, i, new C2123cs()));
+        Instrumentation.a.a(new cd(name, fragment != null ? System.identityHashCode(fragment) : -1, i, new cs()));
     }
 
     public static void onPauseCalled(androidx.fragment.app.Fragment fragment) {
@@ -204,88 +205,87 @@ public class InstrumentationCallbacks {
         } else {
             name = "Unknown";
         }
-        Instrumentation.f398a.m562a(new C2108cd(name, fragment != null ? System.identityHashCode(fragment) : -1, i, new C2123cs()));
+        Instrumentation.a.a(new cd(name, fragment != null ? System.identityHashCode(fragment) : -1, i, new cs()));
     }
 
     public static void requestAboutToBeSent(URLConnection uRLConnection) {
-        C2079bb c2079bb;
+        bb bbVar;
         try {
             ADLog.logVerbose("InstrumentationCallbacks.requestAboutToBeSent called");
-            Instrumentation instrumentation = Instrumentation.f405h;
-            if (instrumentation == null || (c2079bb = instrumentation.f412i) == null || !(uRLConnection instanceof HttpURLConnection)) {
+            Instrumentation instrumentation = Instrumentation.h;
+            if (instrumentation == null || (bbVar = instrumentation.i) == null || !(uRLConnection instanceof HttpURLConnection)) {
                 return;
             }
-            c2079bb.m588b((HttpURLConnection) uRLConnection);
+            bbVar.b((HttpURLConnection) uRLConnection);
         } catch (Throwable th) {
             ADLog.logAgentError("Exception in pre-request handler", th);
         }
     }
 
     public static void requestSent(URLConnection uRLConnection) {
-        C2079bb c2079bb;
+        bb bbVar;
         try {
             ADLog.logVerbose("InstrumentationCallbacks.requestSent called");
-            Instrumentation instrumentation = Instrumentation.f405h;
-            if (instrumentation == null || (c2079bb = instrumentation.f412i) == null || !(uRLConnection instanceof HttpURLConnection)) {
+            Instrumentation instrumentation = Instrumentation.h;
+            if (instrumentation == null || (bbVar = instrumentation.i) == null || !(uRLConnection instanceof HttpURLConnection)) {
                 return;
             }
-            c2079bb.m589c((HttpURLConnection) uRLConnection);
+            bbVar.c((HttpURLConnection) uRLConnection);
         } catch (Throwable th) {
             ADLog.logAgentError("Exception in post-request handler", th);
         }
     }
 
     public static void requestHarvestable(URLConnection uRLConnection) {
-        C2079bb c2079bb;
+        bb bbVar;
         try {
             ADLog.logVerbose("InstrumentationCallbacks.requestHarvestable called");
-            Instrumentation instrumentation = Instrumentation.f405h;
-            if (instrumentation == null || (c2079bb = instrumentation.f412i) == null || !(uRLConnection instanceof HttpURLConnection)) {
+            Instrumentation instrumentation = Instrumentation.h;
+            if (instrumentation == null || (bbVar = instrumentation.i) == null || !(uRLConnection instanceof HttpURLConnection)) {
                 return;
             }
-            c2079bb.m589c((HttpURLConnection) uRLConnection);
-            instrumentation.f412i.m586a((HttpURLConnection) uRLConnection);
+            bbVar.c((HttpURLConnection) uRLConnection);
+            instrumentation.i.a((HttpURLConnection) uRLConnection);
         } catch (Throwable th) {
             ADLog.logAgentError("Exception in marking request as reportable", th);
         }
     }
 
     public static void networkError(URLConnection uRLConnection, IOException iOException) {
-        C2079bb c2079bb;
+        bb bbVar;
         try {
             ADLog.logVerbose("InstrumentationCallbacks.networkError called");
-            Instrumentation instrumentation = Instrumentation.f405h;
-            if (instrumentation == null || (c2079bb = instrumentation.f412i) == null || !(uRLConnection instanceof HttpURLConnection)) {
+            Instrumentation instrumentation = Instrumentation.h;
+            if (instrumentation == null || (bbVar = instrumentation.i) == null || !(uRLConnection instanceof HttpURLConnection)) {
                 return;
             }
-            c2079bb.m587a((HttpURLConnection) uRLConnection, iOException);
+            bbVar.a((HttpURLConnection) uRLConnection, iOException);
         } catch (Throwable th) {
             ADLog.logAgentError("Exception in network request handler", th);
         }
     }
 
-    public static InputStream getInputStream(URLConnection uRLConnection) {
-        final C2079bb c2079bb;
+    public static InputStream getInputStream(URLConnection uRLConnection) throws IOException {
+        final bb bbVar;
         try {
             ADLog.logVerbose("InstrumentationCallbacks.getInputStream called");
-            Instrumentation instrumentation = Instrumentation.f405h;
-            if (instrumentation != null && (c2079bb = instrumentation.f412i) != null && (uRLConnection instanceof HttpURLConnection)) {
+            Instrumentation instrumentation = Instrumentation.h;
+            if (instrumentation != null && (bbVar = instrumentation.i) != null && (uRLConnection instanceof HttpURLConnection)) {
                 final HttpURLConnection httpURLConnection = (HttpURLConnection) uRLConnection;
-                return new C2079bb.a(c2079bb) { // from class: com.appdynamics.eumagent.runtime.private.bb.3
+                return new bb.a(bbVar) { // from class: com.appdynamics.eumagent.runtime.private.bb.3
                     {
                         byte b = 0;
                     }
 
-                    @Override // com.appdynamics.eumagent.runtime.p192private.C2079bb.a
-                    /* JADX INFO: renamed from: a */
-                    final InputStream mo591a() {
+                    @Override // com.appdynamics.eumagent.runtime.private.bb.a
+                    final InputStream a() {
                         return httpURLConnection.getInputStream();
                     }
-                }.m592a(httpURLConnection);
+                }.a(httpURLConnection);
             }
-        } catch (C2119co e) {
+        } catch (co e) {
             strip(e.getCause());
-            e.m653a(IOException.class);
+            e.a(IOException.class);
         } catch (Throwable th) {
             ADLog.logAgentError("Exception while fetching input stream", th);
         }
@@ -301,26 +301,25 @@ public class InstrumentationCallbacks {
     }
 
     public static InputStream getErrorStream(final HttpURLConnection httpURLConnection) {
-        final C2079bb c2079bb;
+        final bb bbVar;
         try {
             ADLog.logVerbose("InstrumentationCallbacks.getErrorStream called");
-            Instrumentation instrumentation = Instrumentation.f405h;
-            if (instrumentation != null && (c2079bb = instrumentation.f412i) != null) {
-                return new C2079bb.a(c2079bb) { // from class: com.appdynamics.eumagent.runtime.private.bb.2
+            Instrumentation instrumentation = Instrumentation.h;
+            if (instrumentation != null && (bbVar = instrumentation.i) != null) {
+                return new bb.a(bbVar) { // from class: com.appdynamics.eumagent.runtime.private.bb.2
                     {
                         byte b = 0;
                     }
 
-                    @Override // com.appdynamics.eumagent.runtime.p192private.C2079bb.a
-                    /* JADX INFO: renamed from: a */
-                    final InputStream mo591a() {
+                    @Override // com.appdynamics.eumagent.runtime.private.bb.a
+                    final InputStream a() {
                         return httpURLConnection.getErrorStream();
                     }
-                }.m592a(httpURLConnection);
+                }.a(httpURLConnection);
             }
-        } catch (C2119co e) {
+        } catch (co e) {
             strip(e.getCause());
-            e.m652a();
+            e.a();
         } catch (Throwable th) {
             ADLog.logAgentError("Exception while fetching error stream", th);
         }
@@ -332,18 +331,17 @@ public class InstrumentationCallbacks {
         }
     }
 
-    /* JADX INFO: Thrown type has an unknown type hierarchy: T */
-    public static HttpResponse execute(HttpClient httpClient, HttpUriRequest httpUriRequest) throws T, IOException {
-        C2075ay c2075ay;
+    public static HttpResponse execute(HttpClient httpClient, HttpUriRequest httpUriRequest) throws IOException {
+        ay ayVar;
         try {
             ADLog.logVerbose("InstrumentationCallbacks.execute(HttpClient, HttpUriRequest) called");
-            Instrumentation instrumentation = Instrumentation.f405h;
-            if (instrumentation != null && (c2075ay = instrumentation.f413j) != null) {
-                return c2075ay.m579a(httpClient, httpUriRequest);
+            Instrumentation instrumentation = Instrumentation.h;
+            if (instrumentation != null && (ayVar = instrumentation.j) != null) {
+                return ayVar.a(httpClient, httpUriRequest);
             }
-        } catch (C2119co e) {
+        } catch (co e) {
             strip(e.getCause());
-            e.m653a(IOException.class);
+            e.a(IOException.class);
         } catch (Throwable th) {
             ADLog.logAgentError("Exception while executing http request", th);
         }
@@ -358,18 +356,17 @@ public class InstrumentationCallbacks {
         }
     }
 
-    /* JADX INFO: Thrown type has an unknown type hierarchy: T */
-    public static HttpResponse execute(HttpClient httpClient, HttpUriRequest httpUriRequest, HttpContext httpContext) throws T, IOException {
-        C2075ay c2075ay;
+    public static HttpResponse execute(HttpClient httpClient, HttpUriRequest httpUriRequest, HttpContext httpContext) throws IOException {
+        ay ayVar;
         try {
             ADLog.logVerbose("InstrumentationCallbacks.execute(HttpClient, HttpUriRequest, HttpContext) called");
-            Instrumentation instrumentation = Instrumentation.f405h;
-            if (instrumentation != null && (c2075ay = instrumentation.f413j) != null) {
-                return c2075ay.m580a(httpClient, httpUriRequest, httpContext);
+            Instrumentation instrumentation = Instrumentation.h;
+            if (instrumentation != null && (ayVar = instrumentation.j) != null) {
+                return ayVar.a(httpClient, httpUriRequest, httpContext);
             }
-        } catch (C2119co e) {
+        } catch (co e) {
             strip(e.getCause());
-            e.m653a(IOException.class);
+            e.a(IOException.class);
         } catch (Throwable th) {
             ADLog.logAgentError("Exception while executing http request", th);
         }
@@ -384,18 +381,17 @@ public class InstrumentationCallbacks {
         }
     }
 
-    /* JADX INFO: Thrown type has an unknown type hierarchy: T */
-    public static HttpResponse execute(HttpClient httpClient, HttpHost httpHost, HttpRequest httpRequest) throws T, IOException {
-        C2075ay c2075ay;
+    public static HttpResponse execute(HttpClient httpClient, HttpHost httpHost, HttpRequest httpRequest) throws IOException {
+        ay ayVar;
         try {
             ADLog.logVerbose("InstrumentationCallbacks.execute(HttpClient, HttpHost, HttpRequest) called");
-            Instrumentation instrumentation = Instrumentation.f405h;
-            if (instrumentation != null && (c2075ay = instrumentation.f413j) != null) {
-                return c2075ay.m577a(httpClient, httpHost, httpRequest);
+            Instrumentation instrumentation = Instrumentation.h;
+            if (instrumentation != null && (ayVar = instrumentation.j) != null) {
+                return ayVar.a(httpClient, httpHost, httpRequest);
             }
-        } catch (C2119co e) {
+        } catch (co e) {
             strip(e.getCause());
-            e.m653a(IOException.class);
+            e.a(IOException.class);
         } catch (Throwable th) {
             ADLog.logAgentError("Exception while executing http request", th);
         }
@@ -410,18 +406,17 @@ public class InstrumentationCallbacks {
         }
     }
 
-    /* JADX INFO: Thrown type has an unknown type hierarchy: T */
-    public static HttpResponse execute(HttpClient httpClient, HttpHost httpHost, HttpRequest httpRequest, HttpContext httpContext) throws T, IOException {
-        C2075ay c2075ay;
+    public static HttpResponse execute(HttpClient httpClient, HttpHost httpHost, HttpRequest httpRequest, HttpContext httpContext) throws IOException {
+        ay ayVar;
         try {
             ADLog.logVerbose("InstrumentationCallbacks.execute(HttpClient, HttpHost, HttpRequest, HttpContext) called");
-            Instrumentation instrumentation = Instrumentation.f405h;
-            if (instrumentation != null && (c2075ay = instrumentation.f413j) != null) {
-                return c2075ay.m578a(httpClient, httpHost, httpRequest, httpContext);
+            Instrumentation instrumentation = Instrumentation.h;
+            if (instrumentation != null && (ayVar = instrumentation.j) != null) {
+                return ayVar.a(httpClient, httpHost, httpRequest, httpContext);
             }
-        } catch (C2119co e) {
+        } catch (co e) {
             strip(e.getCause());
-            e.m653a(IOException.class);
+            e.a(IOException.class);
         } catch (Throwable th) {
             ADLog.logAgentError("Exception while executing http request", th);
         }
@@ -436,18 +431,17 @@ public class InstrumentationCallbacks {
         }
     }
 
-    /* JADX INFO: Thrown type has an unknown type hierarchy: T */
-    public static Object execute(HttpClient httpClient, HttpUriRequest httpUriRequest, ResponseHandler responseHandler) throws T, IOException {
-        C2075ay c2075ay;
+    public static Object execute(HttpClient httpClient, HttpUriRequest httpUriRequest, ResponseHandler responseHandler) throws IOException {
+        ay ayVar;
         try {
             ADLog.logVerbose("InstrumentationCallbacks.execute(HttpClient, HttpUriRequest, ResponseHandler) called");
-            Instrumentation instrumentation = Instrumentation.f405h;
-            if (instrumentation != null && (c2075ay = instrumentation.f413j) != null) {
-                return c2075ay.m575a(httpClient, httpUriRequest, responseHandler);
+            Instrumentation instrumentation = Instrumentation.h;
+            if (instrumentation != null && (ayVar = instrumentation.j) != null) {
+                return ayVar.a(httpClient, httpUriRequest, responseHandler);
             }
-        } catch (C2119co e) {
+        } catch (co e) {
             strip(e.getCause());
-            e.m653a(IOException.class);
+            e.a(IOException.class);
         } catch (Throwable th) {
             ADLog.logAgentError("Exception while executing http request", th);
         }
@@ -462,18 +456,17 @@ public class InstrumentationCallbacks {
         }
     }
 
-    /* JADX INFO: Thrown type has an unknown type hierarchy: T */
-    public static Object execute(HttpClient httpClient, HttpUriRequest httpUriRequest, ResponseHandler responseHandler, HttpContext httpContext) throws T, IOException {
-        C2075ay c2075ay;
+    public static Object execute(HttpClient httpClient, HttpUriRequest httpUriRequest, ResponseHandler responseHandler, HttpContext httpContext) throws IOException {
+        ay ayVar;
         try {
             ADLog.logVerbose("InstrumentationCallbacks.execute(HttpClient, HttpUriRequest, ResponseHandler, HttpContext) called");
-            Instrumentation instrumentation = Instrumentation.f405h;
-            if (instrumentation != null && (c2075ay = instrumentation.f413j) != null) {
-                return c2075ay.m576a(httpClient, httpUriRequest, responseHandler, httpContext);
+            Instrumentation instrumentation = Instrumentation.h;
+            if (instrumentation != null && (ayVar = instrumentation.j) != null) {
+                return ayVar.a(httpClient, httpUriRequest, responseHandler, httpContext);
             }
-        } catch (C2119co e) {
+        } catch (co e) {
             strip(e.getCause());
-            e.m653a(IOException.class);
+            e.a(IOException.class);
         } catch (Throwable th) {
             ADLog.logAgentError("Exception while executing http request", th);
         }
@@ -488,18 +481,17 @@ public class InstrumentationCallbacks {
         }
     }
 
-    /* JADX INFO: Thrown type has an unknown type hierarchy: T */
-    public static Object execute(HttpClient httpClient, HttpHost httpHost, HttpRequest httpRequest, ResponseHandler responseHandler) throws T, IOException {
-        C2075ay c2075ay;
+    public static Object execute(HttpClient httpClient, HttpHost httpHost, HttpRequest httpRequest, ResponseHandler responseHandler) throws IOException {
+        ay ayVar;
         try {
             ADLog.logVerbose("InstrumentationCallbacks.execute(HttpClient, HttpHost, HttpRequest, ResponseHandler) called");
-            Instrumentation instrumentation = Instrumentation.f405h;
-            if (instrumentation != null && (c2075ay = instrumentation.f413j) != null) {
-                return c2075ay.m573a(httpClient, httpHost, httpRequest, responseHandler);
+            Instrumentation instrumentation = Instrumentation.h;
+            if (instrumentation != null && (ayVar = instrumentation.j) != null) {
+                return ayVar.a(httpClient, httpHost, httpRequest, responseHandler);
             }
-        } catch (C2119co e) {
+        } catch (co e) {
             strip(e.getCause());
-            e.m653a(IOException.class);
+            e.a(IOException.class);
         } catch (Throwable th) {
             ADLog.logAgentError("Exception while executing http request", th);
         }
@@ -514,18 +506,17 @@ public class InstrumentationCallbacks {
         }
     }
 
-    /* JADX INFO: Thrown type has an unknown type hierarchy: T */
-    public static Object execute(HttpClient httpClient, HttpHost httpHost, HttpRequest httpRequest, ResponseHandler responseHandler, HttpContext httpContext) throws T, IOException {
-        C2075ay c2075ay;
+    public static Object execute(HttpClient httpClient, HttpHost httpHost, HttpRequest httpRequest, ResponseHandler responseHandler, HttpContext httpContext) throws IOException {
+        ay ayVar;
         try {
             ADLog.logVerbose("InstrumentationCallbacks.execute(HttpClient, HttpHost, HttpRequest, ResponseHandler, HttpContext) called");
-            Instrumentation instrumentation = Instrumentation.f405h;
-            if (instrumentation != null && (c2075ay = instrumentation.f413j) != null) {
-                return c2075ay.m574a(httpClient, httpHost, httpRequest, responseHandler, httpContext);
+            Instrumentation instrumentation = Instrumentation.h;
+            if (instrumentation != null && (ayVar = instrumentation.j) != null) {
+                return ayVar.a(httpClient, httpHost, httpRequest, responseHandler, httpContext);
             }
-        } catch (C2119co e) {
+        } catch (co e) {
             strip(e.getCause());
-            e.m653a(IOException.class);
+            e.a(IOException.class);
         } catch (Throwable th) {
             ADLog.logAgentError("Exception while executing http request", th);
         }
@@ -543,21 +534,21 @@ public class InstrumentationCallbacks {
     public static void setOnHierarchyChangeListenerCalled(ViewGroup viewGroup, ViewGroup.OnHierarchyChangeListener onHierarchyChangeListener) {
         try {
             ADLog.logVerbose("InstrumentationCallbacks.OnSetOnHierarchyChangeListener(ViewGroup, OnHierarchyChangeListener) called");
-            C2112ch c2112ch = Instrumentation.f401d;
-            if (Instrumentation.initializationStarted && c2112ch != null) {
-                if (!c2112ch.f793c.get().booleanValue()) {
-                    c2112ch.f793c.set(Boolean.TRUE);
-                    if (onHierarchyChangeListener == c2112ch.f792b) {
-                        c2112ch.f793c.set(Boolean.FALSE);
+            ch chVar = Instrumentation.d;
+            if (Instrumentation.initializationStarted && chVar != null) {
+                if (!chVar.c.get().booleanValue()) {
+                    chVar.c.set(Boolean.TRUE);
+                    if (onHierarchyChangeListener == chVar.b) {
+                        chVar.c.set(Boolean.FALSE);
                         return;
                     }
                     if (onHierarchyChangeListener != null) {
-                        c2112ch.f791a.put(viewGroup, onHierarchyChangeListener);
+                        chVar.a.put(viewGroup, onHierarchyChangeListener);
                     } else {
-                        c2112ch.f791a.remove(viewGroup);
+                        chVar.a.remove(viewGroup);
                     }
-                    viewGroup.setOnHierarchyChangeListener(c2112ch.f792b);
-                    c2112ch.f793c.set(Boolean.FALSE);
+                    viewGroup.setOnHierarchyChangeListener(chVar.b);
+                    chVar.c.set(Boolean.FALSE);
                     return;
                 }
                 ADLog.logWarning("setOnHierarchyChangeListener detected recursion.");
@@ -577,9 +568,9 @@ public class InstrumentationCallbacks {
     public static void setOnClickListenerCalled(View view, View.OnClickListener onClickListener) {
         try {
             ADLog.logVerbose("InstrumentationCallbacks.setOnClickListenerCalled(View, OnClickListener) called");
-            C2105ca c2105ca = Instrumentation.f402e;
-            if (Instrumentation.initializationStarted && (view instanceof Button) && c2105ca != null) {
-                c2105ca.m635a(view, onClickListener);
+            ca caVar = Instrumentation.e;
+            if (Instrumentation.initializationStarted && (view instanceof Button) && caVar != null) {
+                caVar.a(view, onClickListener);
                 return;
             }
         } catch (Throwable th) {
@@ -596,9 +587,9 @@ public class InstrumentationCallbacks {
     public static void setOnItemClickListenerCalled(AdapterView adapterView, AdapterView.OnItemClickListener onItemClickListener) {
         try {
             ADLog.logVerbose("InstrumentationCallbacks.setOnItemClickListenerCalled(AdapterView, OnItemClickListener) called");
-            C2101bx c2101bx = Instrumentation.f403f;
-            if (Instrumentation.initializationStarted && c2101bx != null) {
-                c2101bx.m621a(adapterView, onItemClickListener);
+            bx bxVar = Instrumentation.f;
+            if (Instrumentation.initializationStarted && bxVar != null) {
+                bxVar.a(adapterView, onItemClickListener);
                 return;
             }
         } catch (Throwable th) {
@@ -615,9 +606,9 @@ public class InstrumentationCallbacks {
     public static void setOnFocusChangeListenerCalled(View view, View.OnFocusChangeListener onFocusChangeListener) {
         try {
             ADLog.logVerbose("InstrumentationCallbacks.setOnFocusChangeListenerCalled(View, OnFocusChangeListener) called");
-            C2106cb c2106cb = Instrumentation.f404g;
-            if (Instrumentation.initializationStarted && (view instanceof EditText) && c2106cb != null) {
-                c2106cb.m636a(view, onFocusChangeListener);
+            cb cbVar = Instrumentation.g;
+            if (Instrumentation.initializationStarted && (view instanceof EditText) && cbVar != null) {
+                cbVar.a(view, onFocusChangeListener);
                 return;
             }
         } catch (Throwable th) {
@@ -655,29 +646,29 @@ public class InstrumentationCallbacks {
     }
 
     public static void reportAgentError(String str, Throwable th) {
-        Instrumentation instrumentation = Instrumentation.f405h;
+        Instrumentation instrumentation = Instrumentation.h;
         if (instrumentation != null) {
-            C2069as c2069as = instrumentation.f414k;
+            as asVar = instrumentation.k;
             long jUptimeMillis = SystemClock.uptimeMillis();
-            if (jUptimeMillis > c2069as.f574b + 60000) {
-                c2069as.f576d.m562a(new C2068ar(str, th, c2069as.f575c));
-                c2069as.f575c = 0;
-                c2069as.f574b = jUptimeMillis;
+            if (jUptimeMillis > asVar.b + 60000) {
+                asVar.d.a(new ar(str, th, asVar.c));
+                asVar.c = 0;
+                asVar.b = jUptimeMillis;
                 return;
             }
-            c2069as.f575c++;
+            asVar.c++;
         }
     }
 
     public static void loadUrlCalled(WebView webView) {
         try {
             ADLog.logVerbose("loadUrl(String url) called");
-            Instrumentation instrumentation = Instrumentation.f405h;
+            Instrumentation instrumentation = Instrumentation.h;
             if (webView == null || instrumentation == null) {
                 return;
             }
-            C2138q c2138q = instrumentation.f415l;
-            if (c2138q.f903b.jsAgentInjectionEnabled && c2138q.f902a.f910e.booleanValue()) {
+            q qVar = instrumentation.l;
+            if (qVar.b.jsAgentInjectionEnabled && qVar.a.e.booleanValue()) {
                 ADLog.logVerbose("adding JS callback handler to WebView");
                 webView.addJavascriptInterface(new JSAgentCallback(), "ADEUM_js_handler");
             }
@@ -689,12 +680,12 @@ public class InstrumentationCallbacks {
     public static void postUrlCalled(WebView webView) {
         try {
             ADLog.logVerbose("postUrl(String url) called");
-            Instrumentation instrumentation = Instrumentation.f405h;
+            Instrumentation instrumentation = Instrumentation.h;
             if (webView == null || instrumentation == null) {
                 return;
             }
-            C2138q c2138q = instrumentation.f415l;
-            if (c2138q.f903b.jsAgentInjectionEnabled && c2138q.f902a.f910e.booleanValue()) {
+            q qVar = instrumentation.l;
+            if (qVar.b.jsAgentInjectionEnabled && qVar.a.e.booleanValue()) {
                 ADLog.logVerbose("adding JS callback handler to WebView");
                 webView.addJavascriptInterface(new JSAgentCallback(), "ADEUM_js_handler");
             }
@@ -712,19 +703,19 @@ public class InstrumentationCallbacks {
             boolean z = true;
             if (webView.getClass().getName().contains("cordova")) {
                 ADLog.logVerbose("injecting JS Agent into Cordova WebView");
-                webView.loadUrl(C2124ct.m658a(true));
+                webView.loadUrl(ct.a(true));
                 return;
             }
-            Instrumentation instrumentation = Instrumentation.f405h;
+            Instrumentation instrumentation = Instrumentation.h;
             if (instrumentation != null) {
-                C2138q c2138q = instrumentation.f415l;
-                if (c2138q.f903b.jsAgentInjectionEnabled && c2138q.f902a.f910e.booleanValue()) {
+                q qVar = instrumentation.l;
+                if (qVar.b.jsAgentInjectionEnabled && qVar.a.e.booleanValue()) {
                     ADLog.logVerbose("injecting JS Agent");
-                    C2138q c2138q2 = instrumentation.f415l;
-                    if (!c2138q2.f903b.jsAgentInjectionEnabled || !c2138q2.f902a.f910e.booleanValue() || !c2138q2.f902a.f912g.booleanValue()) {
+                    q qVar2 = instrumentation.l;
+                    if (!qVar2.b.jsAgentInjectionEnabled || !qVar2.a.e.booleanValue() || !qVar2.a.g.booleanValue()) {
                         z = false;
                     }
-                    webView.loadUrl(C2124ct.m658a(z));
+                    webView.loadUrl(ct.a(z));
                 }
             }
         } catch (Throwable th) {

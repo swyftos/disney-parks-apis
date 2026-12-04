@@ -2,6 +2,7 @@ package androidx.media3.datasource;
 
 import android.net.Uri;
 import androidx.annotation.Nullable;
+import androidx.browser.trusted.sharing.ShareTarget;
 import androidx.media3.common.MediaLibraryInfo;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.UnstableApi;
@@ -15,7 +16,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class DataSpec {
     public static final int FLAG_ALLOW_CACHE_FRAGMENTATION = 4;
@@ -166,10 +167,10 @@ public final class DataSpec {
 
     public static String getStringForHttpMethod(int i) {
         if (i == 1) {
-            return "GET";
+            return ShareTarget.METHOD_GET;
         }
         if (i == 2) {
-            return "POST";
+            return ShareTarget.METHOD_POST;
         }
         if (i == 3) {
             return "HEAD";

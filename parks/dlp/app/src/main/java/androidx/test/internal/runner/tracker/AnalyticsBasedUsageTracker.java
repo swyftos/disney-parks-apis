@@ -8,6 +8,8 @@ import android.util.Log;
 import android.view.Display;
 import android.view.WindowManager;
 import androidx.test.internal.util.Checks;
+import androidx.vectordrawable.graphics.drawable.PathInterpolatorCompat;
+import androidx.webkit.ProxyConfig;
 import com.appdynamics.eumagent.runtime.InstrumentationCallbacks;
 import java.io.IOException;
 import java.io.OutputStream;
@@ -23,7 +25,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class AnalyticsBasedUsageTracker implements UsageTracker {
     private final URL analyticsURI;
     private final String apiLevel;
@@ -52,7 +54,7 @@ public final class AnalyticsBasedUsageTracker implements UsageTracker {
         private final Context targetContext;
         private String targetPackage;
         private String userId;
-        private Uri analyticsUri = new Uri.Builder().scheme("https").authority("www.google-analytics.com").path("collect").build();
+        private Uri analyticsUri = new Uri.Builder().scheme(ProxyConfig.MATCH_HTTPS).authority("www.google-analytics.com").path("collect").build();
         private String trackingId = "UA-36650409-3";
         private String apiLevel = String.valueOf(Build.VERSION.SDK_INT);
         private String model = Build.MODEL;
@@ -188,7 +190,7 @@ public final class AnalyticsBasedUsageTracker implements UsageTracker {
                         try {
                             try {
                                 byte[] bytes = (str + "&cd=" + URLEncoder.encode((String) entry.getKey(), "UTF-8") + "&av=" + URLEncoder.encode((String) entry.getValue(), "UTF-8")).getBytes();
-                                httpURLConnection.setConnectTimeout(3000);
+                                httpURLConnection.setConnectTimeout(PathInterpolatorCompat.MAX_NUM_POINTS);
                                 httpURLConnection.setReadTimeout(5000);
                                 httpURLConnection.setDoOutput(true);
                                 httpURLConnection.setFixedLengthStreamingMode(bytes.length);
@@ -228,7 +230,6 @@ public final class AnalyticsBasedUsageTracker implements UsageTracker {
                                                 throw e3;
                                             }
                                         }
-                                        httpURLConnection.disconnect();
                                     } catch (IOException e4) {
                                         InstrumentationCallbacks.networkError(httpURLConnection, e4);
                                         throw e4;
@@ -237,24 +238,24 @@ public final class AnalyticsBasedUsageTracker implements UsageTracker {
                                     InstrumentationCallbacks.networkError(httpURLConnection, e5);
                                     throw e5;
                                 }
-                            } catch (Throwable th) {
-                                th = th;
-                                httpURLConnection2 = httpURLConnection;
-                                if (httpURLConnection2 != null) {
-                                    httpURLConnection2.disconnect();
+                            } catch (IOException e6) {
+                                e = e6;
+                                String strValueOf2 = String.valueOf(entry);
+                                StringBuilder sb2 = new StringBuilder(strValueOf2.length() + 25);
+                                sb2.append("Analytics post: ");
+                                sb2.append(strValueOf2);
+                                sb2.append(" failed. ");
+                                Log.w("InfraTrack", sb2.toString(), e);
+                                if (httpURLConnection != null) {
                                 }
-                                throw th;
                             }
-                        } catch (IOException e6) {
-                            e = e6;
-                            String strValueOf2 = String.valueOf(entry);
-                            StringBuilder sb2 = new StringBuilder(strValueOf2.length() + 25);
-                            sb2.append("Analytics post: ");
-                            sb2.append(strValueOf2);
-                            sb2.append(" failed. ");
-                            Log.w("InfraTrack", sb2.toString(), e);
-                            if (httpURLConnection != null) {
+                        } catch (Throwable th) {
+                            th = th;
+                            httpURLConnection2 = httpURLConnection;
+                            if (httpURLConnection2 != null) {
+                                httpURLConnection2.disconnect();
                             }
+                            throw th;
                         }
                     } catch (IOException e7) {
                         e = e7;
@@ -262,6 +263,7 @@ public final class AnalyticsBasedUsageTracker implements UsageTracker {
                     } catch (Throwable th2) {
                         th = th2;
                     }
+                    httpURLConnection.disconnect();
                 }
             } catch (Throwable th3) {
                 throw th3;

@@ -12,7 +12,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 /* JADX INFO: Access modifiers changed from: package-private */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class CollectionsKt__IterablesKt extends CollectionsKt__CollectionsKt {
     @PublishedApi
     @Nullable
@@ -51,6 +51,6 @@ public abstract class CollectionsKt__IterablesKt extends CollectionsKt__Collecti
             arrayList.add(pair.getFirst());
             arrayList2.add(pair.getSecond());
         }
-        return TuplesKt.m1842to(arrayList, arrayList2);
+        return TuplesKt.to(arrayList, arrayList2);
     }
 }

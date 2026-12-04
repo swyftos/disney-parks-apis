@@ -12,7 +12,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class FileNamePattern extends ContextAwareBase {
     static final Map CONVERTER_MAP;
     Converter headTokenConverter;
@@ -21,7 +21,7 @@ public class FileNamePattern extends ContextAwareBase {
     static {
         HashMap map = new HashMap();
         CONVERTER_MAP = map;
-        map.put("i", IntegerTokenConverter.class.getName());
+        map.put(IntegerTokenConverter.CONVERTER_KEY, IntegerTokenConverter.class.getName());
         map.put("d", DateTokenConverter.class.getName());
     }
 

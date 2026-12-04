@@ -16,25 +16,18 @@ import androidx.media3.common.util.Log;
 import androidx.media3.common.util.ParsableBitArray;
 import androidx.media3.common.util.ParsableByteArray;
 import androidx.media3.common.util.UnstableApi;
-import androidx.media3.extractor.p007ts.TsExtractor;
 import androidx.media3.extractor.text.Subtitle;
 import androidx.media3.extractor.text.SubtitleDecoderException;
 import androidx.media3.extractor.text.SubtitleInputBuffer;
 import androidx.media3.extractor.text.SubtitleOutputBuffer;
-import ch.qos.logback.core.net.SyslogConstants;
-import com.contentsquare.android.api.Currencies;
-import com.microsoft.appcenter.crashes.utils.ErrorLogHelper;
+import androidx.media3.extractor.ts.TsExtractor;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
-import kotlin.text.Typography;
-import okhttp3.internal.p166ws.WebSocketProtocol;
-import okio.Utf8;
-import org.bouncycastle.asn1.eac.EACTags;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class Cea708Decoder extends CeaDecoder {
     private final CueInfoBuilder[] cueInfoBuilders;
@@ -132,10 +125,10 @@ public final class Cea708Decoder extends CeaDecoder {
                         int i3 = this.previousSequenceNumber;
                         if (i3 != -1 && i2 != (i3 + 1) % 4) {
                             resetCueBuilders();
-                            Log.m230w("Cea708Decoder", "Sequence number discontinuity. previous=" + this.previousSequenceNumber + " current=" + i2);
+                            Log.w("Cea708Decoder", "Sequence number discontinuity. previous=" + this.previousSequenceNumber + " current=" + i2);
                         }
                         this.previousSequenceNumber = i2;
-                        int i4 = unsignedByte2 & Utf8.REPLACEMENT_BYTE;
+                        int i4 = unsignedByte2 & 63;
                         if (i4 == 0) {
                             i4 = 64;
                         }
@@ -149,7 +142,7 @@ public final class Cea708Decoder extends CeaDecoder {
                         Assertions.checkArgument(i == 2);
                         DtvCcPacket dtvCcPacket2 = this.currentDtvCcPacket;
                         if (dtvCcPacket2 == null) {
-                            Log.m226e("Cea708Decoder", "Encountered DTVCC_PACKET_DATA before DTVCC_PACKET_START");
+                            Log.e("Cea708Decoder", "Encountered DTVCC_PACKET_DATA before DTVCC_PACKET_START");
                         } else {
                             byte[] bArr2 = dtvCcPacket2.packetData;
                             int i6 = dtvCcPacket2.currentIndex;
@@ -180,7 +173,7 @@ public final class Cea708Decoder extends CeaDecoder {
     private void processCurrentPacket() {
         DtvCcPacket dtvCcPacket = this.currentDtvCcPacket;
         if (dtvCcPacket.currentIndex != (dtvCcPacket.packetSize * 2) - 1) {
-            Log.m224d("Cea708Decoder", "DtvCcPacket ended prematurely; size is " + ((this.currentDtvCcPacket.packetSize * 2) - 1) + ", but current index is " + this.currentDtvCcPacket.currentIndex + " (sequence number " + this.currentDtvCcPacket.sequenceNumber + ");");
+            Log.d("Cea708Decoder", "DtvCcPacket ended prematurely; size is " + ((this.currentDtvCcPacket.packetSize * 2) - 1) + ", but current index is " + this.currentDtvCcPacket.currentIndex + " (sequence number " + this.currentDtvCcPacket.sequenceNumber + ");");
         }
         ParsableBitArray parsableBitArray = this.captionChannelPacketData;
         DtvCcPacket dtvCcPacket2 = this.currentDtvCcPacket;
@@ -193,14 +186,14 @@ public final class Cea708Decoder extends CeaDecoder {
                 this.captionChannelPacketData.skipBits(2);
                 bits = this.captionChannelPacketData.readBits(6);
                 if (bits < 7) {
-                    Log.m230w("Cea708Decoder", "Invalid extended service number: " + bits);
+                    Log.w("Cea708Decoder", "Invalid extended service number: " + bits);
                 }
             }
             if (bits2 == 0) {
                 if (bits == 0) {
                     break;
                 }
-                Log.m230w("Cea708Decoder", "serviceNumber is non-zero (" + bits + ") when blockSize is 0");
+                Log.w("Cea708Decoder", "serviceNumber is non-zero (" + bits + ") when blockSize is 0");
                 break;
             }
             if (bits != this.selectedServiceNumber) {
@@ -221,7 +214,7 @@ public final class Cea708Decoder extends CeaDecoder {
                             } else if (bits4 <= 255) {
                                 handleG3Character(bits4);
                             } else {
-                                Log.m230w("Cea708Decoder", "Invalid extended command: " + bits4);
+                                Log.w("Cea708Decoder", "Invalid extended command: " + bits4);
                             }
                             z = true;
                         }
@@ -235,7 +228,7 @@ public final class Cea708Decoder extends CeaDecoder {
                         } else if (bits3 <= 255) {
                             handleG1Character(bits3);
                         } else {
-                            Log.m230w("Cea708Decoder", "Invalid base command: " + bits3);
+                            Log.w("Cea708Decoder", "Invalid base command: " + bits3);
                         }
                         z = true;
                     }
@@ -267,13 +260,13 @@ public final class Cea708Decoder extends CeaDecoder {
                     break;
                 default:
                     if (i >= 17 && i <= 23) {
-                        Log.m230w("Cea708Decoder", "Currently unsupported COMMAND_EXT1 Command: " + i);
+                        Log.w("Cea708Decoder", "Currently unsupported COMMAND_EXT1 Command: " + i);
                         this.captionChannelPacketData.skipBits(8);
                     } else if (i >= 24 && i <= 31) {
-                        Log.m230w("Cea708Decoder", "Currently unsupported COMMAND_P16 Command: " + i);
+                        Log.w("Cea708Decoder", "Currently unsupported COMMAND_P16 Command: " + i);
                         this.captionChannelPacketData.skipBits(16);
                     } else {
-                        Log.m230w("Cea708Decoder", "Invalid C0 command: " + i);
+                        Log.w("Cea708Decoder", "Invalid C0 command: " + i);
                     }
                     break;
             }
@@ -288,7 +281,7 @@ public final class Cea708Decoder extends CeaDecoder {
             case TsExtractor.TS_STREAM_TYPE_AC3 /* 129 */:
             case TsExtractor.TS_STREAM_TYPE_HDMV_DTS /* 130 */:
             case 131:
-            case Currencies.CVE /* 132 */:
+            case 132:
             case 133:
             case TsExtractor.TS_STREAM_TYPE_SPLICE_INFO /* 134 */:
             case TsExtractor.TS_STREAM_TYPE_E_AC3 /* 135 */:
@@ -298,7 +291,7 @@ public final class Cea708Decoder extends CeaDecoder {
                     this.currentCueInfoBuilder = this.cueInfoBuilders[i3];
                 }
                 break;
-            case 136:
+            case TsExtractor.TS_STREAM_TYPE_DTS_HD /* 136 */:
                 while (i2 <= 8) {
                     if (this.captionChannelPacketData.readBit()) {
                         this.cueInfoBuilders[8 - i2].clear();
@@ -371,7 +364,7 @@ public final class Cea708Decoder extends CeaDecoder {
             case 149:
             case 150:
             default:
-                Log.m230w("Cea708Decoder", "Invalid C1 command: " + i);
+                Log.w("Cea708Decoder", "Invalid C1 command: " + i);
                 break;
             case 151:
                 if (!this.currentCueInfoBuilder.isDefined()) {
@@ -384,7 +377,7 @@ public final class Cea708Decoder extends CeaDecoder {
             case 153:
             case 154:
             case 155:
-            case Currencies.CNY /* 156 */:
+            case 156:
             case 157:
             case 158:
             case 159:
@@ -442,11 +435,11 @@ public final class Cea708Decoder extends CeaDecoder {
             return;
         }
         if (i == 33) {
-            this.currentCueInfoBuilder.append(Typography.nbsp);
+            this.currentCueInfoBuilder.append((char) 160);
             return;
         }
         if (i == 37) {
-            this.currentCueInfoBuilder.append(Typography.ellipsis);
+            this.currentCueInfoBuilder.append((char) 8230);
             return;
         }
         if (i == 42) {
@@ -462,7 +455,7 @@ public final class Cea708Decoder extends CeaDecoder {
             return;
         }
         if (i == 57) {
-            this.currentCueInfoBuilder.append(Typography.tm);
+            this.currentCueInfoBuilder.append((char) 8482);
             return;
         }
         if (i == 58) {
@@ -479,19 +472,19 @@ public final class Cea708Decoder extends CeaDecoder {
                     this.currentCueInfoBuilder.append((char) 9608);
                     break;
                 case 49:
-                    this.currentCueInfoBuilder.append(Typography.leftSingleQuote);
+                    this.currentCueInfoBuilder.append((char) 8216);
                     break;
                 case 50:
-                    this.currentCueInfoBuilder.append(Typography.rightSingleQuote);
+                    this.currentCueInfoBuilder.append((char) 8217);
                     break;
                 case 51:
-                    this.currentCueInfoBuilder.append(Typography.leftDoubleQuote);
+                    this.currentCueInfoBuilder.append((char) 8220);
                     break;
                 case 52:
-                    this.currentCueInfoBuilder.append(Typography.rightDoubleQuote);
+                    this.currentCueInfoBuilder.append((char) 8221);
                     break;
-                case EACTags.SEX /* 53 */:
-                    this.currentCueInfoBuilder.append(Typography.bullet);
+                case 53:
+                    this.currentCueInfoBuilder.append((char) 8226);
                     break;
                 default:
                     switch (i) {
@@ -501,7 +494,7 @@ public final class Cea708Decoder extends CeaDecoder {
                         case 119:
                             this.currentCueInfoBuilder.append((char) 8540);
                             break;
-                        case SyslogConstants.LOG_CLOCK /* 120 */:
+                        case 120:
                             this.currentCueInfoBuilder.append((char) 8541);
                             break;
                         case 121:
@@ -513,20 +506,20 @@ public final class Cea708Decoder extends CeaDecoder {
                         case 123:
                             this.currentCueInfoBuilder.append((char) 9488);
                             break;
-                        case Currencies.CAD /* 124 */:
+                        case 124:
                             this.currentCueInfoBuilder.append((char) 9492);
                             break;
-                        case ErrorLogHelper.MAX_PROPERTY_ITEM_LENGTH /* 125 */:
+                        case 125:
                             this.currentCueInfoBuilder.append((char) 9472);
                             break;
-                        case WebSocketProtocol.PAYLOAD_SHORT /* 126 */:
+                        case 126:
                             this.currentCueInfoBuilder.append((char) 9496);
                             break;
                         case 127:
                             this.currentCueInfoBuilder.append((char) 9484);
                             break;
                         default:
-                            Log.m230w("Cea708Decoder", "Invalid G2 character: " + i);
+                            Log.w("Cea708Decoder", "Invalid G2 character: " + i);
                             break;
                     }
                     break;
@@ -541,7 +534,7 @@ public final class Cea708Decoder extends CeaDecoder {
             this.currentCueInfoBuilder.append((char) 13252);
             return;
         }
-        Log.m230w("Cea708Decoder", "Invalid G3 character: " + i);
+        Log.w("Cea708Decoder", "Invalid G3 character: " + i);
         this.currentCueInfoBuilder.append('_');
     }
 

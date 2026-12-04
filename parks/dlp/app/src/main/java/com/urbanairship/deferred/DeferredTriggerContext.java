@@ -1,10 +1,6 @@
 package com.urbanairship.deferred;
 
 import androidx.annotation.RestrictTo;
-import androidx.camera.video.AudioStats;
-import ch.qos.logback.core.CoreConstants;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
 import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonExtensionsKt;
 import com.urbanairship.json.JsonList;
@@ -24,8 +20,8 @@ import kotlin.reflect.KClass;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u0006\n\u0000\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0004\b\u0087\b\u0018\u0000 \u001b2\u00020\u0001:\u0001\u001bB\u001d\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007¢\u0006\u0002\u0010\bJ\t\u0010\u000f\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0010\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0011\u001a\u00020\u0007HÆ\u0003J'\u0010\u0012\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u0007HÆ\u0001J\u0013\u0010\u0013\u001a\u00020\u00142\b\u0010\u0015\u001a\u0004\u0018\u00010\u0016HÖ\u0003J\t\u0010\u0017\u001a\u00020\u0018HÖ\u0001J\b\u0010\u0019\u001a\u00020\u0007H\u0016J\t\u0010\u001a\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u001c"}, m1836d2 = {"Lcom/urbanairship/deferred/DeferredTriggerContext;", "Lcom/urbanairship/json/JsonSerializable;", "type", "", "goal", "", "event", "Lcom/urbanairship/json/JsonValue;", "(Ljava/lang/String;DLcom/urbanairship/json/JsonValue;)V", "getEvent", "()Lcom/urbanairship/json/JsonValue;", "getGoal", "()D", "getType", "()Ljava/lang/String;", "component1", "component2", "component3", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toJsonValue", "toString", "Companion", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u0006\n\u0000\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0004\b\u0087\b\u0018\u0000 \u001b2\u00020\u0001:\u0001\u001bB\u001d\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007¢\u0006\u0002\u0010\bJ\t\u0010\u000f\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0010\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0011\u001a\u00020\u0007HÆ\u0003J'\u0010\u0012\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u0007HÆ\u0001J\u0013\u0010\u0013\u001a\u00020\u00142\b\u0010\u0015\u001a\u0004\u0018\u00010\u0016HÖ\u0003J\t\u0010\u0017\u001a\u00020\u0018HÖ\u0001J\b\u0010\u0019\u001a\u00020\u0007H\u0016J\t\u0010\u001a\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u001c"}, d2 = {"Lcom/urbanairship/deferred/DeferredTriggerContext;", "Lcom/urbanairship/json/JsonSerializable;", "type", "", "goal", "", "event", "Lcom/urbanairship/json/JsonValue;", "(Ljava/lang/String;DLcom/urbanairship/json/JsonValue;)V", "getEvent", "()Lcom/urbanairship/json/JsonValue;", "getGoal", "()D", "getType", "()Ljava/lang/String;", "component1", "component2", "component3", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toJsonValue", "toString", "Companion", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public final /* data */ class DeferredTriggerContext implements JsonSerializable {
 
@@ -90,7 +86,7 @@ public final /* data */ class DeferredTriggerContext implements JsonSerializable
 
     @NotNull
     public String toString() {
-        return "DeferredTriggerContext(type=" + this.type + ", goal=" + this.goal + ", event=" + this.event + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+        return "DeferredTriggerContext(type=" + this.type + ", goal=" + this.goal + ", event=" + this.event + ')';
     }
 
     public DeferredTriggerContext(@NotNull String type, double d, @NotNull JsonValue event) {
@@ -115,7 +111,7 @@ public final /* data */ class DeferredTriggerContext implements JsonSerializable
         return this.event;
     }
 
-    @Metadata(m1835d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0087\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\nR\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u000b"}, m1836d2 = {"Lcom/urbanairship/deferred/DeferredTriggerContext$Companion;", "", "()V", "KEY_EVENT", "", "KEY_GOAL", "KEY_TYPE", "fromJson", "Lcom/urbanairship/deferred/DeferredTriggerContext;", "value", "Lcom/urbanairship/json/JsonValue;", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0087\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\nR\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u000b"}, d2 = {"Lcom/urbanairship/deferred/DeferredTriggerContext$Companion;", "", "()V", "KEY_EVENT", "", "KEY_GOAL", "KEY_TYPE", "fromJson", "Lcom/urbanairship/deferred/DeferredTriggerContext;", "value", "Lcom/urbanairship/json/JsonValue;", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
     @SourceDebugExtension({"SMAP\nDeferredResult.kt\nKotlin\n*S Kotlin\n*F\n+ 1 DeferredResult.kt\ncom/urbanairship/deferred/DeferredTriggerContext$Companion\n+ 2 JsonExtensions.kt\ncom/urbanairship/json/JsonExtensionsKt\n*L\n1#1,87:1\n44#2,15:88\n44#2,15:103\n*S KotlinDebug\n*F\n+ 1 DeferredResult.kt\ncom/urbanairship/deferred/DeferredTriggerContext$Companion\n*L\n57#1:88,15\n58#1:103,15\n*E\n"})
     public static final class Companion {
@@ -135,7 +131,7 @@ public final /* data */ class DeferredTriggerContext implements JsonSerializable
             Intrinsics.checkNotNullExpressionValue(jsonMapRequireMap, "requireMap(...)");
             JsonValue jsonValue = jsonMapRequireMap.get("type");
             if (jsonValue == null) {
-                throw new JsonException("Missing required field: 'type" + CoreConstants.SINGLE_QUOTE_CHAR);
+                throw new JsonException("Missing required field: 'type'");
             }
             Intrinsics.checkNotNull(jsonValue);
             KClass orCreateKotlinClass = Reflection.getOrCreateKotlinClass(String.class);
@@ -154,15 +150,15 @@ public final /* data */ class DeferredTriggerContext implements JsonSerializable
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                 strOptString = (String) Long.valueOf(jsonValue.getLong(0L));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                strOptString = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue.getLong(0L)));
+                strOptString = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue.getLong(0L)));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                strOptString = (String) Double.valueOf(jsonValue.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                strOptString = (String) Double.valueOf(jsonValue.getDouble(0.0d));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                strOptString = (String) Float.valueOf(jsonValue.getFloat(BitmapDescriptorFactory.HUE_RED));
+                strOptString = (String) Float.valueOf(jsonValue.getFloat(0.0f));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
                 strOptString = (String) Integer.valueOf(jsonValue.getInt(0));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                strOptString = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue.getInt(0)));
+                strOptString = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue.getInt(0)));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                 Object objOptList = jsonValue.optList();
                 if (objOptList == null) {
@@ -177,7 +173,7 @@ public final /* data */ class DeferredTriggerContext implements JsonSerializable
                 strOptString = (String) objOptMap;
             } else {
                 if (!Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                    throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'type" + CoreConstants.SINGLE_QUOTE_CHAR);
+                    throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'type'");
                 }
                 Object jsonValue2 = jsonValue.getJsonValue();
                 if (jsonValue2 == null) {
@@ -187,7 +183,7 @@ public final /* data */ class DeferredTriggerContext implements JsonSerializable
             }
             JsonValue jsonValue3 = jsonMapRequireMap.get("goal");
             if (jsonValue3 == null) {
-                throw new JsonException("Missing required field: 'goal" + CoreConstants.SINGLE_QUOTE_CHAR);
+                throw new JsonException("Missing required field: 'goal'");
             }
             Intrinsics.checkNotNull(jsonValue3);
             KClass orCreateKotlinClass2 = Reflection.getOrCreateKotlinClass(Double.class);
@@ -208,15 +204,15 @@ public final /* data */ class DeferredTriggerContext implements JsonSerializable
             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                 dValueOf = (Double) Long.valueOf(jsonValue3.getLong(0L));
             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                dValueOf = (Double) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue3.getLong(0L)));
+                dValueOf = (Double) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue3.getLong(0L)));
             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                dValueOf = Double.valueOf(jsonValue3.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                dValueOf = Double.valueOf(jsonValue3.getDouble(0.0d));
             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                dValueOf = (Double) Float.valueOf(jsonValue3.getFloat(BitmapDescriptorFactory.HUE_RED));
+                dValueOf = (Double) Float.valueOf(jsonValue3.getFloat(0.0f));
             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class))) {
                 dValueOf = (Double) Integer.valueOf(jsonValue3.getInt(0));
             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                dValueOf = (Double) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue3.getInt(0)));
+                dValueOf = (Double) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue3.getInt(0)));
             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                 Object objOptList2 = jsonValue3.optList();
                 if (objOptList2 == null) {
@@ -231,7 +227,7 @@ public final /* data */ class DeferredTriggerContext implements JsonSerializable
                 dValueOf = (Double) objOptMap2;
             } else {
                 if (!Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                    throw new JsonException("Invalid type '" + Double.class.getSimpleName() + "' for field 'goal" + CoreConstants.SINGLE_QUOTE_CHAR);
+                    throw new JsonException("Invalid type '" + Double.class.getSimpleName() + "' for field 'goal'");
                 }
                 Object jsonValue4 = jsonValue3.getJsonValue();
                 if (jsonValue4 == null) {
@@ -250,7 +246,7 @@ public final /* data */ class DeferredTriggerContext implements JsonSerializable
     @NotNull
     /* JADX INFO: renamed from: toJsonValue */
     public JsonValue getJsonValue() {
-        JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.m1842to("type", this.type), TuplesKt.m1842to("goal", Double.valueOf(this.goal)), TuplesKt.m1842to("event", this.event)).getJsonValue();
+        JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.to("type", this.type), TuplesKt.to("goal", Double.valueOf(this.goal)), TuplesKt.to("event", this.event)).getJsonValue();
         Intrinsics.checkNotNullExpressionValue(jsonValue, "toJsonValue(...)");
         return jsonValue;
     }

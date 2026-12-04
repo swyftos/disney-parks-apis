@@ -1,13 +1,12 @@
 package org.hamcrest.core;
 
-import com.urbanairship.json.JsonPredicate;
 import java.util.ArrayList;
 import java.util.Arrays;
 import org.hamcrest.Description;
 import org.hamcrest.Factory;
 import org.hamcrest.Matcher;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class AnyOf<T> extends ShortcutCombination {
     @Override // org.hamcrest.core.ShortcutCombination
     public /* bridge */ /* synthetic */ void describeTo(Description description, String str) {
@@ -25,7 +24,7 @@ public class AnyOf<T> extends ShortcutCombination {
 
     @Override // org.hamcrest.SelfDescribing
     public void describeTo(Description description) {
-        describeTo(description, JsonPredicate.OR_PREDICATE_TYPE);
+        describeTo(description, "or");
     }
 
     @Factory

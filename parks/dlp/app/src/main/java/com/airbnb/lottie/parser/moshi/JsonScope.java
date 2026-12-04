@@ -1,20 +1,20 @@
 package com.airbnb.lottie.parser.moshi;
 
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
+import ch.qos.logback.core.CoreConstants;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 abstract class JsonScope {
     static String getPath(int i, int[] iArr, String[] strArr, int[] iArr2) {
         StringBuilder sb = new StringBuilder();
-        sb.append('$');
+        sb.append(CoreConstants.DOLLAR);
         for (int i2 = 0; i2 < i; i2++) {
             int i3 = iArr[i2];
             if (i3 == 1 || i3 == 2) {
-                sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+                sb.append('[');
                 sb.append(iArr2[i2]);
-                sb.append(AbstractJsonLexerKt.END_LIST);
+                sb.append(']');
             } else if (i3 == 3 || i3 == 4 || i3 == 5) {
-                sb.append('.');
+                sb.append(CoreConstants.DOT);
                 String str = strArr[i2];
                 if (str != null) {
                     sb.append(str);

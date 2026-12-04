@@ -1,6 +1,7 @@
 package com.tagcommander.lib.core;
 
 import android.content.Context;
+import com.microsoft.appcenter.crashes.utils.ErrorLogHelper;
 import java.io.IOException;
 import java.io.InputStream;
 import java.text.ParseException;
@@ -9,7 +10,7 @@ import java.util.Random;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class TCConfigurationFile implements TCEventManager.TCConfigurationListener {
     protected Context appContext;
     protected String baseURL;
@@ -43,7 +44,7 @@ public class TCConfigurationFile implements TCEventManager.TCConfigurationListen
         TCEventManager.getInstance().registerConfigurationListener(this);
         new Random(System.currentTimeMillis()).setSeed(System.currentTimeMillis());
         if (str3 == null) {
-            this.baseURL = String.format(this.baseURL, Integer.valueOf(i), Integer.valueOf(i2), str, ".json");
+            this.baseURL = String.format(this.baseURL, Integer.valueOf(i), Integer.valueOf(i2), str, ErrorLogHelper.ERROR_LOG_FILE_EXTENSION);
         } else {
             this.baseURL = str3;
         }
@@ -66,7 +67,7 @@ public class TCConfigurationFile implements TCEventManager.TCConfigurationListen
     void preSaveOfflineJSON() {
         String strRetrieveInfoFromSharedPreferences = TCSharedPreferences.retrieveInfoFromSharedPreferences(this.sharedName, this.appContext);
         try {
-            InputStream inputStreamOpen = this.appContext.getAssets().open(this.offlineName + ".json");
+            InputStream inputStreamOpen = this.appContext.getAssets().open(this.offlineName + ErrorLogHelper.ERROR_LOG_FILE_EXTENSION);
             byte[] bArr = new byte[inputStreamOpen.available()];
             inputStreamOpen.read(bArr);
             inputStreamOpen.close();

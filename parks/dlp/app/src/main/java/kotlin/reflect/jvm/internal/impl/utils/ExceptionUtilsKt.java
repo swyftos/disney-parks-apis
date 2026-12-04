@@ -3,12 +3,12 @@ package kotlin.reflect.jvm.internal.impl.utils;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class ExceptionUtilsKt {
     @NotNull
-    public static final RuntimeException rethrow(@NotNull Throwable e) throws Throwable {
-        Intrinsics.checkNotNullParameter(e, "e");
-        throw e;
+    public static final RuntimeException rethrow(@NotNull Throwable th) throws Throwable {
+        Intrinsics.checkNotNullParameter(th, "e");
+        throw th;
     }
 
     public static final boolean isProcessCanceledException(@NotNull Throwable th) {

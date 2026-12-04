@@ -2,9 +2,10 @@ package com.bumptech.glide.load.engine.prefill;
 
 import android.graphics.Bitmap;
 import androidx.annotation.Nullable;
+import ch.qos.logback.core.CoreConstants;
 import com.bumptech.glide.util.Preconditions;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class PreFillType {
     static final Bitmap.Config DEFAULT_CONFIG = Bitmap.Config.RGB_565;
     private final Bitmap.Config config;
@@ -48,7 +49,7 @@ public final class PreFillType {
     }
 
     public String toString() {
-        return "PreFillSize{width=" + this.width + ", height=" + this.height + ", config=" + this.config + ", weight=" + this.weight + '}';
+        return "PreFillSize{width=" + this.width + ", height=" + this.height + ", config=" + this.config + ", weight=" + this.weight + CoreConstants.CURLY_RIGHT;
     }
 
     public static class Builder {

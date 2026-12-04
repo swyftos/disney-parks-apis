@@ -1,9 +1,10 @@
 package com.appdynamics.repacked.gson;
 
+import ch.qos.logback.core.CoreConstants;
 import java.lang.reflect.Field;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public enum FieldNamingPolicy implements FieldNamingStrategy {
     IDENTITY { // from class: com.appdynamics.repacked.gson.FieldNamingPolicy.1
         @Override // com.appdynamics.repacked.gson.FieldNamingStrategy
@@ -38,13 +39,13 @@ public enum FieldNamingPolicy implements FieldNamingStrategy {
     LOWER_CASE_WITH_DASHES { // from class: com.appdynamics.repacked.gson.FieldNamingPolicy.6
         @Override // com.appdynamics.repacked.gson.FieldNamingStrategy
         public String translateName(Field field) {
-            return FieldNamingPolicy.separateCamelCase(field.getName(), '-').toLowerCase(Locale.ENGLISH);
+            return FieldNamingPolicy.separateCamelCase(field.getName(), CoreConstants.DASH_CHAR).toLowerCase(Locale.ENGLISH);
         }
     },
     LOWER_CASE_WITH_DOTS { // from class: com.appdynamics.repacked.gson.FieldNamingPolicy.7
         @Override // com.appdynamics.repacked.gson.FieldNamingStrategy
         public String translateName(Field field) {
-            return FieldNamingPolicy.separateCamelCase(field.getName(), '.').toLowerCase(Locale.ENGLISH);
+            return FieldNamingPolicy.separateCamelCase(field.getName(), CoreConstants.DOT).toLowerCase(Locale.ENGLISH);
         }
     };
 

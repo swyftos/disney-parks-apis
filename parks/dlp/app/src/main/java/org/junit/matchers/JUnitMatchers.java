@@ -5,7 +5,7 @@ import org.hamcrest.Matcher;
 import org.hamcrest.core.CombinableMatcher;
 import org.junit.internal.matchers.StacktracePrintingMatcher;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class JUnitMatchers {
     @Deprecated
     public static <T> Matcher<Iterable<? super T>> hasItem(T t) {
@@ -14,7 +14,7 @@ public class JUnitMatchers {
 
     @Deprecated
     public static <T> Matcher<Iterable<? super T>> hasItem(Matcher<? super T> matcher) {
-        return CoreMatchers.hasItem((Matcher) matcher);
+        return CoreMatchers.hasItem(matcher);
     }
 
     @Deprecated
@@ -24,7 +24,7 @@ public class JUnitMatchers {
 
     @Deprecated
     public static <T> Matcher<Iterable<T>> hasItems(Matcher<? super T>... matcherArr) {
-        return CoreMatchers.hasItems((Matcher[]) matcherArr);
+        return CoreMatchers.hasItems(matcherArr);
     }
 
     @Deprecated

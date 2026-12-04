@@ -1,8 +1,6 @@
 package ch.qos.logback.core.util;
 
-import okhttp3.internal.p166ws.WebSocketProtocol;
-
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class DefaultInvocationGate implements InvocationGate {
     private long invocationCounter;
     long lowerLimitForMaskMatch;
@@ -29,7 +27,7 @@ public class DefaultInvocationGate implements InvocationGate {
     }
 
     private void increaseMask() {
-        if (this.mask >= WebSocketProtocol.PAYLOAD_SHORT_MAX) {
+        if (this.mask >= 65535) {
             return;
         }
         this.mask = (this.mask << 1) | 1;

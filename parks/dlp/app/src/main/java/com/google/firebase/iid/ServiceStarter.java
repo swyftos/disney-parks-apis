@@ -11,14 +11,11 @@ import android.util.Log;
 import androidx.annotation.MainThread;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
-import androidx.constraintlayout.core.motion.utils.TypedValues;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
-import com.google.android.gms.cloudmessaging.CloudMessagingReceiver;
 import com.google.android.gms.common.annotation.KeepForSdk;
 import java.util.ArrayDeque;
 import java.util.Queue;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @KeepForSdk
 public class ServiceStarter {
     public static final String ACTION_MESSAGING_EVENT = "com.google.firebase.MESSAGING_EVENT";
@@ -59,13 +56,13 @@ public class ServiceStarter {
     private static Intent wrapServiceIntent(Context context, String str, Intent intent) {
         Intent intent2 = new Intent(context, (Class<?>) FirebaseInstanceIdReceiver.class);
         intent2.setAction(str);
-        intent2.putExtra(CloudMessagingReceiver.IntentKeys.WRAPPED_INTENT, intent);
+        intent2.putExtra("wrapped_intent", intent);
         return intent2;
     }
 
     @Nullable
     public static Intent unwrapServiceIntent(Intent intent) {
-        Parcelable parcelableExtra = intent.getParcelableExtra(CloudMessagingReceiver.IntentKeys.WRAPPED_INTENT);
+        Parcelable parcelableExtra = intent.getParcelableExtra("wrapped_intent");
         if (parcelableExtra instanceof Intent) {
             return (Intent) parcelableExtra;
         }
@@ -116,10 +113,10 @@ public class ServiceStarter {
             sb.append("Failed to start service while in background: ");
             sb.append(strValueOf);
             Log.e("FirebaseInstanceId", sb.toString());
-            return TypedValues.CycleType.TYPE_VISIBILITY;
+            return 402;
         } catch (SecurityException e2) {
             Log.e("FirebaseInstanceId", "Error while delivering the message to the serviceIntent", e2);
-            return TypedValues.CycleType.TYPE_CURVE_FIT;
+            return 401;
         }
     }
 
@@ -134,7 +131,7 @@ public class ServiceStarter {
             ResolveInfo resolveInfoResolveService = context.getPackageManager().resolveService(intent, 0);
             if (resolveInfoResolveService != null && (serviceInfo = resolveInfoResolveService.serviceInfo) != null) {
                 if (context.getPackageName().equals(serviceInfo.packageName) && (str = serviceInfo.name) != null) {
-                    if (str.startsWith(InstructionFileId.DOT)) {
+                    if (str.startsWith(".")) {
                         String strValueOf = String.valueOf(context.getPackageName());
                         String strValueOf2 = String.valueOf(serviceInfo.name);
                         this.firebaseMessagingServiceClassName = strValueOf2.length() != 0 ? strValueOf.concat(strValueOf2) : new String(strValueOf);

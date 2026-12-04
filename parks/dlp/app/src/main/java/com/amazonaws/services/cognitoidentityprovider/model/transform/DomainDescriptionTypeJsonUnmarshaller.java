@@ -1,5 +1,6 @@
 package com.amazonaws.services.cognitoidentityprovider.model.transform;
 
+import com.amazonaws.auth.policy.internal.JsonDocumentFields;
 import com.amazonaws.services.cognitoidentityprovider.model.DomainDescriptionType;
 import com.amazonaws.transform.JsonUnmarshallerContext;
 import com.amazonaws.transform.SimpleTypeJsonUnmarshallers;
@@ -7,7 +8,7 @@ import com.amazonaws.transform.Unmarshaller;
 import com.amazonaws.util.json.AwsJsonReader;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class DomainDescriptionTypeJsonUnmarshaller implements Unmarshaller<DomainDescriptionType, JsonUnmarshallerContext> {
     private static DomainDescriptionTypeJsonUnmarshaller instance;
 
@@ -35,7 +36,7 @@ class DomainDescriptionTypeJsonUnmarshaller implements Unmarshaller<DomainDescri
                 domainDescriptionType.setS3Bucket(SimpleTypeJsonUnmarshallers.StringJsonUnmarshaller.getInstance().unmarshall(jsonUnmarshallerContext));
             } else if (strNextName.equals("CloudFrontDistribution")) {
                 domainDescriptionType.setCloudFrontDistribution(SimpleTypeJsonUnmarshallers.StringJsonUnmarshaller.getInstance().unmarshall(jsonUnmarshallerContext));
-            } else if (strNextName.equals("Version")) {
+            } else if (strNextName.equals(JsonDocumentFields.VERSION)) {
                 domainDescriptionType.setVersion(SimpleTypeJsonUnmarshallers.StringJsonUnmarshaller.getInstance().unmarshall(jsonUnmarshallerContext));
             } else if (strNextName.equals("Status")) {
                 domainDescriptionType.setStatus(SimpleTypeJsonUnmarshallers.StringJsonUnmarshaller.getInstance().unmarshall(jsonUnmarshallerContext));

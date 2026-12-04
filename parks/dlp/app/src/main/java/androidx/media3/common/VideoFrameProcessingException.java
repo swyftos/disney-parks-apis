@@ -2,13 +2,13 @@ package androidx.media3.common;
 
 import androidx.media3.common.util.UnstableApi;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class VideoFrameProcessingException extends Exception {
     public final long presentationTimeUs;
 
     public static VideoFrameProcessingException from(Exception exc) {
-        return from(exc, C0740C.TIME_UNSET);
+        return from(exc, C.TIME_UNSET);
     }
 
     public static VideoFrameProcessingException from(Exception exc, long j) {
@@ -19,7 +19,7 @@ public final class VideoFrameProcessingException extends Exception {
     }
 
     public VideoFrameProcessingException(String str) {
-        this(str, C0740C.TIME_UNSET);
+        this(str, C.TIME_UNSET);
     }
 
     public VideoFrameProcessingException(String str, long j) {
@@ -28,7 +28,7 @@ public final class VideoFrameProcessingException extends Exception {
     }
 
     public VideoFrameProcessingException(String str, Throwable th) {
-        this(str, th, C0740C.TIME_UNSET);
+        this(str, th, C.TIME_UNSET);
     }
 
     public VideoFrameProcessingException(String str, Throwable th, long j) {
@@ -37,7 +37,7 @@ public final class VideoFrameProcessingException extends Exception {
     }
 
     public VideoFrameProcessingException(Throwable th) {
-        this(th, C0740C.TIME_UNSET);
+        this(th, C.TIME_UNSET);
     }
 
     public VideoFrameProcessingException(Throwable th, long j) {

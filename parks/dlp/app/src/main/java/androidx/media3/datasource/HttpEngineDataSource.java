@@ -16,10 +16,8 @@ import androidx.media3.common.util.Clock;
 import androidx.media3.common.util.ConditionVariable;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
-import com.facebook.react.animated.InterpolationAnimatedNode;
 import com.google.common.base.Ascii;
 import com.google.common.base.Predicate;
-import com.google.common.net.HttpHeaders;
 import com.google.common.primitives.Longs;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.io.IOException;
@@ -34,7 +32,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @RequiresApi(34)
 @UnstableApi
 public final class HttpEngineDataSource extends BaseDataSource implements HttpDataSource {
@@ -90,7 +88,7 @@ public final class HttpEngineDataSource extends BaseDataSource implements HttpDa
         }
 
         public Factory(HttpEngine httpEngine, Executor executor) {
-            this.httpEngine = HttpEngineDataSource$$ExternalSyntheticApiModelOutline2.m250m(Assertions.checkNotNull(httpEngine));
+            this.httpEngine = HttpEngineDataSource$$ExternalSyntheticApiModelOutline2.m(Assertions.checkNotNull(httpEngine));
             this.executor = executor;
         }
 
@@ -199,7 +197,7 @@ public final class HttpEngineDataSource extends BaseDataSource implements HttpDa
 
     HttpEngineDataSource(HttpEngine httpEngine, Executor executor, int i, int i2, int i3, boolean z, boolean z2, String str, HttpDataSource.RequestProperties requestProperties, Predicate predicate, boolean z3) {
         super(true);
-        this.httpEngine = HttpEngineDataSource$$ExternalSyntheticApiModelOutline2.m250m(Assertions.checkNotNull(httpEngine));
+        this.httpEngine = HttpEngineDataSource$$ExternalSyntheticApiModelOutline2.m(Assertions.checkNotNull(httpEngine));
         this.executor = (Executor) Assertions.checkNotNull(executor);
         this.requestPriority = i;
         this.connectTimeoutMs = i2;
@@ -289,9 +287,9 @@ public final class HttpEngineDataSource extends BaseDataSource implements HttpDa
                 if (!zBlockUntilConnectTimeout) {
                     throw new OpenException(new SocketTimeoutException(), dataSpec, PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT, urlRequestWrapperBuildRequestWrapper.getStatus());
                 }
-                UrlResponseInfo urlResponseInfoM253m = HttpEngineDataSource$$ExternalSyntheticApiModelOutline5.m253m(Assertions.checkNotNull(this.responseInfo));
-                int httpStatusCode = urlResponseInfoM253m.getHttpStatusCode();
-                Map asMap = urlResponseInfoM253m.getHeaders().getAsMap();
+                UrlResponseInfo urlResponseInfoM = HttpEngineDataSource$$ExternalSyntheticApiModelOutline5.m(Assertions.checkNotNull(this.responseInfo));
+                int httpStatusCode = urlResponseInfoM.getHttpStatusCode();
+                Map asMap = urlResponseInfoM.getHeaders().getAsMap();
                 long j = 0;
                 if (httpStatusCode < 200 || httpStatusCode > 299) {
                     if (httpStatusCode == 416) {
@@ -310,7 +308,7 @@ public final class HttpEngineDataSource extends BaseDataSource implements HttpDa
                     } catch (IOException unused) {
                         responseBody = Util.EMPTY_BYTE_ARRAY;
                     }
-                    throw new HttpDataSource.InvalidResponseCodeException(httpStatusCode, urlResponseInfoM253m.getHttpStatusText(), httpStatusCode == 416 ? new DataSourceException(2008) : null, asMap, dataSpec, responseBody);
+                    throw new HttpDataSource.InvalidResponseCodeException(httpStatusCode, urlResponseInfoM.getHttpStatusText(), httpStatusCode == 416 ? new DataSourceException(2008) : null, asMap, dataSpec, responseBody);
                 }
                 Predicate predicate = this.contentTypePredicate;
                 if (predicate != null && (firstHeader = getFirstHeader(asMap, "Content-Type")) != null && !predicate.apply(firstHeader)) {
@@ -322,7 +320,7 @@ public final class HttpEngineDataSource extends BaseDataSource implements HttpDa
                         j = j3;
                     }
                 }
-                if (!isCompressed(urlResponseInfoM253m)) {
+                if (!isCompressed(urlResponseInfoM)) {
                     long j4 = dataSpec.length;
                     if (j4 != -1) {
                         this.bytesRemaining = j4;
@@ -375,7 +373,7 @@ public final class HttpEngineDataSource extends BaseDataSource implements HttpDa
         if (j == -1) {
             j = Long.MAX_VALUE;
         }
-        int iMin = (int) Longs.min(j, orCreateReadBuffer.remaining(), i2);
+        int iMin = (int) Longs.min(new long[]{j, orCreateReadBuffer.remaining(), i2});
         orCreateReadBuffer.get(bArr, i, iMin);
         long j2 = this.bytesRemaining;
         if (j2 != -1) {
@@ -587,7 +585,7 @@ public final class HttpEngineDataSource extends BaseDataSource implements HttpDa
     private static boolean isCompressed(UrlResponseInfo urlResponseInfo) {
         for (Map.Entry entry : urlResponseInfo.getHeaders().getAsList()) {
             if (((String) entry.getKey()).equalsIgnoreCase("Content-Encoding")) {
-                return !((String) entry.getValue()).equalsIgnoreCase(InterpolationAnimatedNode.EXTRAPOLATE_TYPE_IDENTITY);
+                return !((String) entry.getValue()).equalsIgnoreCase("identity");
             }
         }
         return false;
@@ -678,7 +676,7 @@ public final class HttpEngineDataSource extends BaseDataSource implements HttpDa
                 }
                 boolean z = HttpEngineDataSource.this.keepPostFor302Redirects && dataSpec.httpMethod == 2 && httpStatusCode == 302;
                 if (z || HttpEngineDataSource.this.handleSetCookieRequests) {
-                    String cookies = HttpEngineDataSource.parseCookies((List) urlResponseInfo.getHeaders().getAsMap().get(HttpHeaders.SET_COOKIE));
+                    String cookies = HttpEngineDataSource.parseCookies((List) urlResponseInfo.getHeaders().getAsMap().get("Set-Cookie"));
                     if (!z && TextUtils.isEmpty(cookies)) {
                         urlRequest.followRedirect();
                         return;
@@ -692,7 +690,7 @@ public final class HttpEngineDataSource extends BaseDataSource implements HttpDa
                     if (!TextUtils.isEmpty(cookies)) {
                         HashMap map = new HashMap();
                         map.putAll(dataSpec.httpRequestHeaders);
-                        map.put(HttpHeaders.COOKIE, cookies);
+                        map.put("Cookie", cookies);
                         dataSpecWithUri = dataSpecWithUri.buildUpon().setHttpRequestHeaders(map).build();
                     }
                     try {
@@ -743,7 +741,7 @@ public final class HttpEngineDataSource extends BaseDataSource implements HttpDa
                 if (this.isClosed) {
                     return;
                 }
-                if (!AbstractC0771xa9fb8b1d.m258m(httpException) || AbstractC0772xa9fb8b1e.m259m(httpException).getErrorCode() != 1) {
+                if (!HttpEngineDataSource$UrlRequestCallback$$ExternalSyntheticApiModelOutline0.m(httpException) || HttpEngineDataSource$UrlRequestCallback$$ExternalSyntheticApiModelOutline1.m(httpException).getErrorCode() != 1) {
                     HttpEngineDataSource.this.exception = httpException;
                 } else {
                     HttpEngineDataSource.this.exception = new UnknownHostException();

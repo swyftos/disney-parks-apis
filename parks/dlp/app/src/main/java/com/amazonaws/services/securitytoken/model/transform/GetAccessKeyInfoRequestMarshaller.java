@@ -8,7 +8,7 @@ import com.amazonaws.services.securitytoken.model.GetAccessKeyInfoRequest;
 import com.amazonaws.transform.Marshaller;
 import com.amazonaws.util.StringUtils;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class GetAccessKeyInfoRequestMarshaller implements Marshaller<Request<GetAccessKeyInfoRequest>, GetAccessKeyInfoRequest> {
     @Override // com.amazonaws.transform.Marshaller
     public Request<GetAccessKeyInfoRequest> marshall(GetAccessKeyInfoRequest getAccessKeyInfoRequest) {
@@ -17,7 +17,7 @@ public class GetAccessKeyInfoRequestMarshaller implements Marshaller<Request<Get
         }
         DefaultRequest defaultRequest = new DefaultRequest(getAccessKeyInfoRequest, "AWSSecurityTokenService");
         defaultRequest.addParameter(JsonDocumentFields.ACTION, "GetAccessKeyInfo");
-        defaultRequest.addParameter("Version", "2011-06-15");
+        defaultRequest.addParameter(JsonDocumentFields.VERSION, "2011-06-15");
         if (getAccessKeyInfoRequest.getAccessKeyId() != null) {
             defaultRequest.addParameter("AccessKeyId", StringUtils.fromString(getAccessKeyInfoRequest.getAccessKeyId()));
         }

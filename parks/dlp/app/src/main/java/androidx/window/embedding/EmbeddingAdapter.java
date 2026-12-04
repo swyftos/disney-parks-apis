@@ -5,7 +5,6 @@ import android.app.Activity;
 import android.content.Intent;
 import android.util.Pair;
 import android.view.WindowMetrics;
-import androidx.exifinterface.media.ExifInterface;
 import androidx.window.core.ExperimentalWindowApi;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -17,9 +16,9 @@ import kotlin.collections.CollectionsKt;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @ExperimentalWindowApi
-@Metadata(m1835d1 = {"\u0000\\\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010 \n\u0000\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\b\u0001\u0018\u00002\u00020\u0001B\u0005¢\u0006\u0002\u0010\u0002J\u0010\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006H\u0002J\u001a\u0010\u0003\u001a\b\u0012\u0004\u0012\u00020\u00040\u00072\f\u0010\b\u001a\b\u0012\u0004\u0012\u00020\u00060\u0007J\u001a\u0010\u0003\u001a\b\u0012\u0004\u0012\u00020\n0\t2\f\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\f0\tJ(\u0010\r\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00020\u0010\u0012\u0004\u0012\u00020\u00110\u000f0\u000e2\f\u0010\u0012\u001a\b\u0012\u0004\u0012\u00020\u00130\tH\u0007J(\u0010\u0014\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00020\u0010\u0012\u0004\u0012\u00020\u00100\u000f0\u000e2\f\u0010\u0012\u001a\b\u0012\u0004\u0012\u00020\u00130\tH\u0007J\u001c\u0010\u0015\u001a\b\u0012\u0004\u0012\u00020\u00100\u000e2\f\u0010\u0016\u001a\b\u0012\u0004\u0012\u00020\u00170\tH\u0007J\u001c\u0010\u0018\u001a\b\u0012\u0004\u0012\u00020\u00110\u000e2\f\u0010\u0016\u001a\b\u0012\u0004\u0012\u00020\u00170\tH\u0007J\u0016\u0010\u0019\u001a\b\u0012\u0004\u0012\u00020\u001a0\u000e2\u0006\u0010\u001b\u001a\u00020\u001cH\u0007J*\u0010\u001d\u001a\u0002H\u001e\"\u0004\b\u0000\u0010\u001e\"\u0004\b\u0001\u0010\u001f*\u000e\u0012\u0004\u0012\u0002H\u001e\u0012\u0004\u0012\u0002H\u001f0\u000fH\u0082\u0002¢\u0006\u0002\u0010 J*\u0010!\u001a\u0002H\u001f\"\u0004\b\u0000\u0010\u001e\"\u0004\b\u0001\u0010\u001f*\u000e\u0012\u0004\u0012\u0002H\u001e\u0012\u0004\u0012\u0002H\u001f0\u000fH\u0082\u0002¢\u0006\u0002\u0010 ¨\u0006\""}, m1836d2 = {"Landroidx/window/embedding/EmbeddingAdapter;", "", "()V", "translate", "Landroidx/window/embedding/SplitInfo;", "splitInfo", "Landroidx/window/extensions/embedding/SplitInfo;", "", "splitInfoList", "", "Landroidx/window/extensions/embedding/EmbeddingRule;", "rules", "Landroidx/window/embedding/EmbeddingRule;", "translateActivityIntentPredicates", "Ljava/util/function/Predicate;", "Landroid/util/Pair;", "Landroid/app/Activity;", "Landroid/content/Intent;", "splitPairFilters", "Landroidx/window/embedding/SplitPairFilter;", "translateActivityPairPredicates", "translateActivityPredicates", "activityFilters", "Landroidx/window/embedding/ActivityFilter;", "translateIntentPredicates", "translateParentMetricsPredicate", "Landroid/view/WindowMetrics;", "splitRule", "Landroidx/window/embedding/SplitRule;", "component1", "F", ExifInterface.LATITUDE_SOUTH, "(Landroid/util/Pair;)Ljava/lang/Object;", "component2", "window_release"}, m1837k = 1, m1838mv = {1, 6, 0}, m1840xi = 48)
+@Metadata(d1 = {"\u0000\\\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010 \n\u0000\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\b\u0001\u0018\u00002\u00020\u0001B\u0005¢\u0006\u0002\u0010\u0002J\u0010\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006H\u0002J\u001a\u0010\u0003\u001a\b\u0012\u0004\u0012\u00020\u00040\u00072\f\u0010\b\u001a\b\u0012\u0004\u0012\u00020\u00060\u0007J\u001a\u0010\u0003\u001a\b\u0012\u0004\u0012\u00020\n0\t2\f\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\f0\tJ(\u0010\r\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00020\u0010\u0012\u0004\u0012\u00020\u00110\u000f0\u000e2\f\u0010\u0012\u001a\b\u0012\u0004\u0012\u00020\u00130\tH\u0007J(\u0010\u0014\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00020\u0010\u0012\u0004\u0012\u00020\u00100\u000f0\u000e2\f\u0010\u0012\u001a\b\u0012\u0004\u0012\u00020\u00130\tH\u0007J\u001c\u0010\u0015\u001a\b\u0012\u0004\u0012\u00020\u00100\u000e2\f\u0010\u0016\u001a\b\u0012\u0004\u0012\u00020\u00170\tH\u0007J\u001c\u0010\u0018\u001a\b\u0012\u0004\u0012\u00020\u00110\u000e2\f\u0010\u0016\u001a\b\u0012\u0004\u0012\u00020\u00170\tH\u0007J\u0016\u0010\u0019\u001a\b\u0012\u0004\u0012\u00020\u001a0\u000e2\u0006\u0010\u001b\u001a\u00020\u001cH\u0007J*\u0010\u001d\u001a\u0002H\u001e\"\u0004\b\u0000\u0010\u001e\"\u0004\b\u0001\u0010\u001f*\u000e\u0012\u0004\u0012\u0002H\u001e\u0012\u0004\u0012\u0002H\u001f0\u000fH\u0082\u0002¢\u0006\u0002\u0010 J*\u0010!\u001a\u0002H\u001f\"\u0004\b\u0000\u0010\u001e\"\u0004\b\u0001\u0010\u001f*\u000e\u0012\u0004\u0012\u0002H\u001e\u0012\u0004\u0012\u0002H\u001f0\u000fH\u0082\u0002¢\u0006\u0002\u0010 ¨\u0006\""}, d2 = {"Landroidx/window/embedding/EmbeddingAdapter;", "", "()V", "translate", "Landroidx/window/embedding/SplitInfo;", "splitInfo", "Landroidx/window/extensions/embedding/SplitInfo;", "", "splitInfoList", "", "Landroidx/window/extensions/embedding/EmbeddingRule;", "rules", "Landroidx/window/embedding/EmbeddingRule;", "translateActivityIntentPredicates", "Ljava/util/function/Predicate;", "Landroid/util/Pair;", "Landroid/app/Activity;", "Landroid/content/Intent;", "splitPairFilters", "Landroidx/window/embedding/SplitPairFilter;", "translateActivityPairPredicates", "translateActivityPredicates", "activityFilters", "Landroidx/window/embedding/ActivityFilter;", "translateIntentPredicates", "translateParentMetricsPredicate", "Landroid/view/WindowMetrics;", "splitRule", "Landroidx/window/embedding/SplitRule;", "component1", "F", "S", "(Landroid/util/Pair;)Ljava/lang/Object;", "component2", "window_release"}, k = 1, mv = {1, 6, 0}, xi = 48)
 public final class EmbeddingAdapter {
     private final SplitInfo translate(androidx.window.extensions.embedding.SplitInfo splitInfo) {
         boolean zIsEmpty;
@@ -52,23 +51,23 @@ public final class EmbeddingAdapter {
         return new Predicate() { // from class: androidx.window.embedding.EmbeddingAdapter$$ExternalSyntheticLambda2
             @Override // java.util.function.Predicate
             public final boolean test(Object obj) {
-                return EmbeddingAdapter.m2728translateActivityPairPredicates$lambda1(this.f$0, splitPairFilters, (Pair) obj);
+                return EmbeddingAdapter.m69translateActivityPairPredicates$lambda1(this.f$0, splitPairFilters, (Pair) obj);
             }
         };
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX INFO: renamed from: translateActivityPairPredicates$lambda-1, reason: not valid java name */
-    public static final boolean m2728translateActivityPairPredicates$lambda1(EmbeddingAdapter this$0, Set splitPairFilters, Pair pair) {
-        Intrinsics.checkNotNullParameter(this$0, "this$0");
-        Intrinsics.checkNotNullParameter(splitPairFilters, "$splitPairFilters");
+    public static final boolean m69translateActivityPairPredicates$lambda1(EmbeddingAdapter embeddingAdapter, Set set, Pair pair) {
+        Intrinsics.checkNotNullParameter(embeddingAdapter, "this$0");
+        Intrinsics.checkNotNullParameter(set, "$splitPairFilters");
         Intrinsics.checkNotNullExpressionValue(pair, "(first, second)");
-        Activity activity = (Activity) this$0.component1(pair);
-        Activity activity2 = (Activity) this$0.component2(pair);
-        if (splitPairFilters != null && splitPairFilters.isEmpty()) {
+        Activity activity = (Activity) embeddingAdapter.component1(pair);
+        Activity activity2 = (Activity) embeddingAdapter.component2(pair);
+        if (set != null && set.isEmpty()) {
             return false;
         }
-        Iterator it = splitPairFilters.iterator();
+        Iterator it = set.iterator();
         while (it.hasNext()) {
             if (((SplitPairFilter) it.next()).matchesActivityPair(activity, activity2)) {
                 return true;
@@ -84,23 +83,23 @@ public final class EmbeddingAdapter {
         return new Predicate() { // from class: androidx.window.embedding.EmbeddingAdapter$$ExternalSyntheticLambda3
             @Override // java.util.function.Predicate
             public final boolean test(Object obj) {
-                return EmbeddingAdapter.m2727translateActivityIntentPredicates$lambda3(this.f$0, splitPairFilters, (Pair) obj);
+                return EmbeddingAdapter.m68translateActivityIntentPredicates$lambda3(this.f$0, splitPairFilters, (Pair) obj);
             }
         };
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX INFO: renamed from: translateActivityIntentPredicates$lambda-3, reason: not valid java name */
-    public static final boolean m2727translateActivityIntentPredicates$lambda3(EmbeddingAdapter this$0, Set splitPairFilters, Pair pair) {
-        Intrinsics.checkNotNullParameter(this$0, "this$0");
-        Intrinsics.checkNotNullParameter(splitPairFilters, "$splitPairFilters");
+    public static final boolean m68translateActivityIntentPredicates$lambda3(EmbeddingAdapter embeddingAdapter, Set set, Pair pair) {
+        Intrinsics.checkNotNullParameter(embeddingAdapter, "this$0");
+        Intrinsics.checkNotNullParameter(set, "$splitPairFilters");
         Intrinsics.checkNotNullExpressionValue(pair, "(first, second)");
-        Activity activity = (Activity) this$0.component1(pair);
-        Intent intent = (Intent) this$0.component2(pair);
-        if (splitPairFilters != null && splitPairFilters.isEmpty()) {
+        Activity activity = (Activity) embeddingAdapter.component1(pair);
+        Intent intent = (Intent) embeddingAdapter.component2(pair);
+        if (set != null && set.isEmpty()) {
             return false;
         }
-        Iterator it = splitPairFilters.iterator();
+        Iterator it = set.iterator();
         while (it.hasNext()) {
             if (((SplitPairFilter) it.next()).matchesActivityIntentPair(activity, intent)) {
                 return true;
@@ -116,14 +115,14 @@ public final class EmbeddingAdapter {
         return new Predicate() { // from class: androidx.window.embedding.EmbeddingAdapter$$ExternalSyntheticLambda1
             @Override // java.util.function.Predicate
             public final boolean test(Object obj) {
-                return EmbeddingAdapter.m2731translateParentMetricsPredicate$lambda4(splitRule, (WindowMetrics) obj);
+                return EmbeddingAdapter.m72translateParentMetricsPredicate$lambda4(splitRule, (WindowMetrics) obj);
             }
         };
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX INFO: renamed from: translateParentMetricsPredicate$lambda-4, reason: not valid java name */
-    public static final boolean m2731translateParentMetricsPredicate$lambda4(SplitRule splitRule, WindowMetrics windowMetrics) {
+    public static final boolean m72translateParentMetricsPredicate$lambda4(SplitRule splitRule, WindowMetrics windowMetrics) {
         Intrinsics.checkNotNullParameter(splitRule, "$splitRule");
         Intrinsics.checkNotNullExpressionValue(windowMetrics, "windowMetrics");
         return splitRule.checkParentMetrics(windowMetrics);
@@ -136,7 +135,7 @@ public final class EmbeddingAdapter {
         return new Predicate() { // from class: androidx.window.embedding.EmbeddingAdapter$$ExternalSyntheticLambda4
             @Override // java.util.function.Predicate
             public final boolean test(Object obj) {
-                return EmbeddingAdapter.m2729translateActivityPredicates$lambda6(activityFilters, (Activity) obj);
+                return EmbeddingAdapter.m70translateActivityPredicates$lambda6(activityFilters, (Activity) obj);
             }
         };
     }
@@ -148,7 +147,7 @@ public final class EmbeddingAdapter {
         return new Predicate() { // from class: androidx.window.embedding.EmbeddingAdapter$$ExternalSyntheticLambda0
             @Override // java.util.function.Predicate
             public final boolean test(Object obj) {
-                return EmbeddingAdapter.m2730translateIntentPredicates$lambda8(activityFilters, (Intent) obj);
+                return EmbeddingAdapter.m71translateIntentPredicates$lambda8(activityFilters, (Intent) obj);
             }
         };
     }
@@ -202,12 +201,12 @@ public final class EmbeddingAdapter {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX INFO: renamed from: translateActivityPredicates$lambda-6, reason: not valid java name */
-    public static final boolean m2729translateActivityPredicates$lambda6(Set activityFilters, Activity activity) {
-        Intrinsics.checkNotNullParameter(activityFilters, "$activityFilters");
-        if (activityFilters != null && activityFilters.isEmpty()) {
+    public static final boolean m70translateActivityPredicates$lambda6(Set set, Activity activity) {
+        Intrinsics.checkNotNullParameter(set, "$activityFilters");
+        if (set != null && set.isEmpty()) {
             return false;
         }
-        Iterator it = activityFilters.iterator();
+        Iterator it = set.iterator();
         while (it.hasNext()) {
             ActivityFilter activityFilter = (ActivityFilter) it.next();
             Intrinsics.checkNotNullExpressionValue(activity, "activity");
@@ -220,12 +219,12 @@ public final class EmbeddingAdapter {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX INFO: renamed from: translateIntentPredicates$lambda-8, reason: not valid java name */
-    public static final boolean m2730translateIntentPredicates$lambda8(Set activityFilters, Intent intent) {
-        Intrinsics.checkNotNullParameter(activityFilters, "$activityFilters");
-        if (activityFilters != null && activityFilters.isEmpty()) {
+    public static final boolean m71translateIntentPredicates$lambda8(Set set, Intent intent) {
+        Intrinsics.checkNotNullParameter(set, "$activityFilters");
+        if (set != null && set.isEmpty()) {
             return false;
         }
-        Iterator it = activityFilters.iterator();
+        Iterator it = set.iterator();
         while (it.hasNext()) {
             ActivityFilter activityFilter = (ActivityFilter) it.next();
             Intrinsics.checkNotNullExpressionValue(intent, "intent");

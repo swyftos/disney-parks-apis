@@ -1,7 +1,7 @@
 package androidx.media3.exoplayer.image;
 
 import android.graphics.Bitmap;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.Format;
 import androidx.media3.common.PlaybackException;
 import androidx.media3.common.util.Assertions;
@@ -17,7 +17,7 @@ import androidx.media3.exoplayer.source.MediaSource;
 import java.nio.ByteBuffer;
 import java.util.ArrayDeque;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public class ImageRenderer extends BaseRenderer {
     private int currentTileIndex;
@@ -47,8 +47,8 @@ public class ImageRenderer extends BaseRenderer {
         this.flagsOnlyBuffer = DecoderInputBuffer.newNoDataInstance();
         this.outputStreamInfo = OutputStreamInfo.UNSET;
         this.pendingOutputStreamChanges = new ArrayDeque();
-        this.largestQueuedPresentationTimeUs = C0740C.TIME_UNSET;
-        this.lastProcessedOutputBufferTimeUs = C0740C.TIME_UNSET;
+        this.largestQueuedPresentationTimeUs = C.TIME_UNSET;
+        this.lastProcessedOutputBufferTimeUs = C.TIME_UNSET;
         this.decoderReinitializationState = 0;
         this.firstFrameState = 1;
     }
@@ -122,19 +122,19 @@ public class ImageRenderer extends BaseRenderer {
     */
     protected void onStreamChanged(Format[] formatArr, long j, long j2, MediaSource.MediaPeriodId mediaPeriodId) throws ExoPlaybackException {
         super.onStreamChanged(formatArr, j, j2, mediaPeriodId);
-        if (this.outputStreamInfo.streamOffsetUs != C0740C.TIME_UNSET) {
+        if (this.outputStreamInfo.streamOffsetUs != C.TIME_UNSET) {
             if (this.pendingOutputStreamChanges.isEmpty()) {
                 long j3 = this.largestQueuedPresentationTimeUs;
-                if (j3 != C0740C.TIME_UNSET) {
+                if (j3 != C.TIME_UNSET) {
                     long j4 = this.lastProcessedOutputBufferTimeUs;
-                    if (j4 != C0740C.TIME_UNSET) {
+                    if (j4 != C.TIME_UNSET) {
                     }
                 }
             }
             this.pendingOutputStreamChanges.add(new OutputStreamInfo(this.largestQueuedPresentationTimeUs, j2));
             return;
         }
-        this.outputStreamInfo = new OutputStreamInfo(C0740C.TIME_UNSET, j2);
+        this.outputStreamInfo = new OutputStreamInfo(C.TIME_UNSET, j2);
     }
 
     @Override // androidx.media3.exoplayer.BaseRenderer
@@ -355,7 +355,7 @@ public class ImageRenderer extends BaseRenderer {
     private void releaseDecoderResources() {
         this.inputBuffer = null;
         this.decoderReinitializationState = 0;
-        this.largestQueuedPresentationTimeUs = C0740C.TIME_UNSET;
+        this.largestQueuedPresentationTimeUs = C.TIME_UNSET;
         ImageDecoder imageDecoder = this.decoder;
         if (imageDecoder != null) {
             imageDecoder.release();
@@ -442,7 +442,7 @@ public class ImageRenderer extends BaseRenderer {
     }
 
     private static final class OutputStreamInfo {
-        public static final OutputStreamInfo UNSET = new OutputStreamInfo(C0740C.TIME_UNSET, C0740C.TIME_UNSET);
+        public static final OutputStreamInfo UNSET = new OutputStreamInfo(C.TIME_UNSET, C.TIME_UNSET);
         public final long previousStreamLastBufferTimeUs;
         public final long streamOffsetUs;
 

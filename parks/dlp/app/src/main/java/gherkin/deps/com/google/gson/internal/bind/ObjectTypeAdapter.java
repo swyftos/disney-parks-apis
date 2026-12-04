@@ -11,7 +11,7 @@ import gherkin.deps.com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class ObjectTypeAdapter extends TypeAdapter<Object> {
     public static final TypeAdapterFactory FACTORY = new TypeAdapterFactory() { // from class: gherkin.deps.com.google.gson.internal.bind.ObjectTypeAdapter.1
         @Override // gherkin.deps.com.google.gson.TypeAdapterFactory
@@ -28,8 +28,8 @@ public final class ObjectTypeAdapter extends TypeAdapter<Object> {
         this.gson = gson;
     }
 
-    /* JADX INFO: renamed from: gherkin.deps.com.google.gson.internal.bind.ObjectTypeAdapter$2 */
-    static /* synthetic */ class C66102 {
+    /* JADX INFO: renamed from: gherkin.deps.com.google.gson.internal.bind.ObjectTypeAdapter$2, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass2 {
         static final /* synthetic */ int[] $SwitchMap$com$google$gson$stream$JsonToken;
 
         static {
@@ -64,7 +64,7 @@ public final class ObjectTypeAdapter extends TypeAdapter<Object> {
 
     @Override // gherkin.deps.com.google.gson.TypeAdapter
     public Object read(JsonReader jsonReader) throws IOException {
-        switch (C66102.$SwitchMap$com$google$gson$stream$JsonToken[jsonReader.peek().ordinal()]) {
+        switch (AnonymousClass2.$SwitchMap$com$google$gson$stream$JsonToken[jsonReader.peek().ordinal()]) {
             case 1:
                 ArrayList arrayList = new ArrayList();
                 jsonReader.beginArray();

@@ -13,7 +13,7 @@ import java.util.Collections;
 import java.util.Set;
 import javax.inject.Singleton;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Singleton
 public class TransportRuntime implements TransportInternal {
     private static volatile TransportRuntimeComponent instance;
@@ -65,7 +65,7 @@ public class TransportRuntime implements TransportInternal {
         if (destination instanceof EncodedDestination) {
             return Collections.unmodifiableSet(((EncodedDestination) destination).getSupportedEncodings());
         }
-        return Collections.singleton(Encoding.m1428of("proto"));
+        return Collections.singleton(Encoding.of("proto"));
     }
 
     @RestrictTo({RestrictTo.Scope.LIBRARY})

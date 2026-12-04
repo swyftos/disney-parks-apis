@@ -4,7 +4,7 @@ import android.graphics.Color;
 import com.airbnb.lottie.parser.moshi.JsonReader;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ColorParser implements ValueParser {
     public static final ColorParser INSTANCE = new ColorParser();
 

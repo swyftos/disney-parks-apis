@@ -6,7 +6,7 @@ import android.os.Looper;
 import android.os.Message;
 import android.os.SystemClock;
 import androidx.annotation.Nullable;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.DrmInitData;
 import androidx.media3.common.Format;
 import androidx.media3.common.MimeTypes;
@@ -29,7 +29,6 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -37,7 +36,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public class DefaultDrmSessionManager implements DrmSessionManager {
     public static final long DEFAULT_SESSION_KEEPALIVE_MS = 300000;
@@ -81,7 +80,7 @@ public class DefaultDrmSessionManager implements DrmSessionManager {
     public static final class Builder {
         private boolean multiSession;
         private final HashMap keyRequestParameters = new HashMap();
-        private UUID uuid = C0740C.WIDEVINE_UUID;
+        private UUID uuid = C.WIDEVINE_UUID;
         private ExoMediaDrm.Provider exoMediaDrmProvider = FrameworkMediaDrm.DEFAULT_PROVIDER;
         private int[] useDrmSessionsForClearContentTrackTypes = new int[0];
         private boolean playClearSamplesWithoutKeys = true;
@@ -137,7 +136,7 @@ public class DefaultDrmSessionManager implements DrmSessionManager {
 
         @CanIgnoreReturnValue
         public Builder setSessionKeepaliveMs(long j) {
-            Assertions.checkArgument(j > 0 || j == C0740C.TIME_UNSET);
+            Assertions.checkArgument(j > 0 || j == C.TIME_UNSET);
             this.sessionKeepaliveMs = j;
             return this;
         }
@@ -155,7 +154,7 @@ public class DefaultDrmSessionManager implements DrmSessionManager {
 
     private DefaultDrmSessionManager(UUID uuid, ExoMediaDrm.Provider provider, MediaDrmCallback mediaDrmCallback, HashMap map, boolean z, int[] iArr, boolean z2, LoadErrorHandlingPolicy loadErrorHandlingPolicy, long j) {
         Assertions.checkNotNull(uuid);
-        Assertions.checkArgument(!C0740C.COMMON_PSSH_UUID.equals(uuid), "Use C.CLEARKEY_UUID instead");
+        Assertions.checkArgument(!C.COMMON_PSSH_UUID.equals(uuid), "Use C.CLEARKEY_UUID instead");
         this.uuid = uuid;
         this.exoMediaDrmProvider = provider;
         this.callback = mediaDrmCallback;
@@ -194,7 +193,7 @@ public class DefaultDrmSessionManager implements DrmSessionManager {
             ExoMediaDrm exoMediaDrmAcquireExoMediaDrm = this.exoMediaDrmProvider.acquireExoMediaDrm(this.uuid);
             this.exoMediaDrm = exoMediaDrmAcquireExoMediaDrm;
             exoMediaDrmAcquireExoMediaDrm.setOnEventListener(new MediaDrmEventListener());
-        } else if (this.sessionKeepaliveMs != C0740C.TIME_UNSET) {
+        } else if (this.sessionKeepaliveMs != C.TIME_UNSET) {
             for (int i2 = 0; i2 < this.sessions.size(); i2++) {
                 ((DefaultDrmSession) this.sessions.get(i2)).acquire(null);
             }
@@ -209,7 +208,7 @@ public class DefaultDrmSessionManager implements DrmSessionManager {
         if (i != 0) {
             return;
         }
-        if (this.sessionKeepaliveMs != C0740C.TIME_UNSET) {
+        if (this.sessionKeepaliveMs != C.TIME_UNSET) {
             ArrayList arrayList = new ArrayList(this.sessions);
             for (int i2 = 0; i2 < arrayList.size(); i2++) {
                 ((DefaultDrmSession) arrayList.get(i2)).release(null);
@@ -244,6 +243,7 @@ public class DefaultDrmSessionManager implements DrmSessionManager {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Multi-variable type inference failed */
     public DrmSession acquireSession(Looper looper, DrmSessionEventListener.EventDispatcher eventDispatcher, Format format, boolean z) {
         List schemeDatas;
         maybeCreateMediaDrmHandler(looper);
@@ -252,12 +252,12 @@ public class DefaultDrmSessionManager implements DrmSessionManager {
             return maybeAcquirePlaceholderSession(MimeTypes.getTrackType(format.sampleMimeType), z);
         }
         DefaultDrmSession defaultDrmSessionCreateAndAcquireSessionWithRetry = null;
-        byte b = 0;
+        Object[] objArr = 0;
         if (this.offlineLicenseKeySetId == null) {
             schemeDatas = getSchemeDatas((DrmInitData) Assertions.checkNotNull(drmInitData), this.uuid, false);
             if (schemeDatas.isEmpty()) {
                 MissingSchemeDataException missingSchemeDataException = new MissingSchemeDataException(this.uuid);
-                Log.m227e("DefaultDrmSessionMgr", "DRM error", missingSchemeDataException);
+                Log.e("DefaultDrmSessionMgr", "DRM error", missingSchemeDataException);
                 if (eventDispatcher != null) {
                     eventDispatcher.drmSessionManagerError(missingSchemeDataException);
                 }
@@ -312,7 +312,7 @@ public class DefaultDrmSessionManager implements DrmSessionManager {
         }
         DefaultDrmSession defaultDrmSession = this.placeholderDrmSession;
         if (defaultDrmSession == null) {
-            DefaultDrmSession defaultDrmSessionCreateAndAcquireSessionWithRetry = createAndAcquireSessionWithRetry(ImmutableList.m1516of(), true, null, z);
+            DefaultDrmSession defaultDrmSessionCreateAndAcquireSessionWithRetry = createAndAcquireSessionWithRetry(ImmutableList.of(), true, null, z);
             this.sessions.add(defaultDrmSessionCreateAndAcquireSessionWithRetry);
             this.placeholderDrmSession = defaultDrmSessionCreateAndAcquireSessionWithRetry;
         } else {
@@ -326,19 +326,19 @@ public class DefaultDrmSessionManager implements DrmSessionManager {
             return true;
         }
         if (getSchemeDatas(drmInitData, this.uuid, true).isEmpty()) {
-            if (drmInitData.schemeDataCount != 1 || !drmInitData.get(0).matches(C0740C.COMMON_PSSH_UUID)) {
+            if (drmInitData.schemeDataCount != 1 || !drmInitData.get(0).matches(C.COMMON_PSSH_UUID)) {
                 return false;
             }
-            Log.m230w("DefaultDrmSessionMgr", "DrmInitData only contains common PSSH SchemeData. Assuming support for: " + this.uuid);
+            Log.w("DefaultDrmSessionMgr", "DrmInitData only contains common PSSH SchemeData. Assuming support for: " + this.uuid);
         }
         String str = drmInitData.schemeType;
-        if (str == null || C0740C.CENC_TYPE_cenc.equals(str)) {
+        if (str == null || C.CENC_TYPE_cenc.equals(str)) {
             return true;
         }
-        if (C0740C.CENC_TYPE_cbcs.equals(str)) {
+        if (C.CENC_TYPE_cbcs.equals(str)) {
             return Util.SDK_INT >= 25;
         }
-        return (C0740C.CENC_TYPE_cbc1.equals(str) || C0740C.CENC_TYPE_cens.equals(str)) ? false : true;
+        return (C.CENC_TYPE_cbc1.equals(str) || C.CENC_TYPE_cens.equals(str)) ? false : true;
     }
 
     private synchronized void initPlaybackLooper(Looper looper) {
@@ -390,21 +390,20 @@ public class DefaultDrmSessionManager implements DrmSessionManager {
 
     private void undoAcquisition(DrmSession drmSession, DrmSessionEventListener.EventDispatcher eventDispatcher) {
         drmSession.release(eventDispatcher);
-        if (this.sessionKeepaliveMs != C0740C.TIME_UNSET) {
+        if (this.sessionKeepaliveMs != C.TIME_UNSET) {
             drmSession.release(null);
         }
     }
 
     private void releaseAllKeepaliveSessions() {
-        UnmodifiableIterator it = ImmutableSet.copyOf((Collection) this.keepaliveSessions).iterator();
+        UnmodifiableIterator it = ImmutableSet.copyOf(this.keepaliveSessions).iterator();
         while (it.hasNext()) {
             ((DrmSession) it.next()).release(null);
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private void releaseAllPreacquiredSessions() {
-        UnmodifiableIterator it = ImmutableSet.copyOf((Collection) this.preacquiredSessionReferences).iterator();
+        UnmodifiableIterator it = ImmutableSet.copyOf(this.preacquiredSessionReferences).iterator();
         while (it.hasNext()) {
             ((PreacquiredSessionReference) it.next()).release();
         }
@@ -414,7 +413,7 @@ public class DefaultDrmSessionManager implements DrmSessionManager {
         Assertions.checkNotNull(this.exoMediaDrm);
         DefaultDrmSession defaultDrmSession = new DefaultDrmSession(this.uuid, this.exoMediaDrm, this.provisioningManagerImpl, this.referenceCountListener, list, this.mode, this.playClearSamplesWithoutKeys | z, z, this.offlineLicenseKeySetId, this.keyRequestParameters, this.callback, (Looper) Assertions.checkNotNull(this.playbackLooper), this.loadErrorHandlingPolicy, (PlayerId) Assertions.checkNotNull(this.playerId));
         defaultDrmSession.acquire(eventDispatcher);
-        if (this.sessionKeepaliveMs != C0740C.TIME_UNSET) {
+        if (this.sessionKeepaliveMs != C.TIME_UNSET) {
             defaultDrmSession.acquire(null);
         }
         return defaultDrmSession;
@@ -430,11 +429,11 @@ public class DefaultDrmSessionManager implements DrmSessionManager {
 
     private void verifyPlaybackThread(boolean z) {
         if (z && this.playbackLooper == null) {
-            Log.m231w("DefaultDrmSessionMgr", "DefaultDrmSessionManager accessed before setPlayer(), possibly on the wrong thread.", new IllegalStateException());
+            Log.w("DefaultDrmSessionMgr", "DefaultDrmSessionManager accessed before setPlayer(), possibly on the wrong thread.", new IllegalStateException());
             return;
         }
         if (Thread.currentThread() != ((Looper) Assertions.checkNotNull(this.playbackLooper)).getThread()) {
-            Log.m231w("DefaultDrmSessionMgr", "DefaultDrmSessionManager accessed on the wrong thread.\nCurrent thread: " + Thread.currentThread().getName() + "\nExpected thread: " + this.playbackLooper.getThread().getName(), new IllegalStateException());
+            Log.w("DefaultDrmSessionMgr", "DefaultDrmSessionManager accessed on the wrong thread.\nCurrent thread: " + Thread.currentThread().getName() + "\nExpected thread: " + this.playbackLooper.getThread().getName(), new IllegalStateException());
         }
     }
 
@@ -442,7 +441,7 @@ public class DefaultDrmSessionManager implements DrmSessionManager {
         ArrayList arrayList = new ArrayList(drmInitData.schemeDataCount);
         for (int i = 0; i < drmInitData.schemeDataCount; i++) {
             DrmInitData.SchemeData schemeData = drmInitData.get(i);
-            if ((schemeData.matches(uuid) || (C0740C.CLEARKEY_UUID.equals(uuid) && schemeData.matches(C0740C.COMMON_PSSH_UUID))) && (schemeData.data != null || z)) {
+            if ((schemeData.matches(uuid) || (C.CLEARKEY_UUID.equals(uuid) && schemeData.matches(C.COMMON_PSSH_UUID))) && (schemeData.data != null || z)) {
                 arrayList.add(schemeData);
             }
         }
@@ -486,11 +485,10 @@ public class DefaultDrmSessionManager implements DrmSessionManager {
             defaultDrmSession.provision();
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         @Override // androidx.media3.exoplayer.drm.DefaultDrmSession.ProvisioningManager
         public void onProvisionCompleted() {
             this.provisioningSession = null;
-            ImmutableList immutableListCopyOf = ImmutableList.copyOf((Collection) this.sessionsAwaitingProvisioning);
+            ImmutableList immutableListCopyOf = ImmutableList.copyOf(this.sessionsAwaitingProvisioning);
             this.sessionsAwaitingProvisioning.clear();
             UnmodifiableIterator it = immutableListCopyOf.iterator();
             while (it.hasNext()) {
@@ -498,11 +496,10 @@ public class DefaultDrmSessionManager implements DrmSessionManager {
             }
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         @Override // androidx.media3.exoplayer.drm.DefaultDrmSession.ProvisioningManager
         public void onProvisionError(Exception exc, boolean z) {
             this.provisioningSession = null;
-            ImmutableList immutableListCopyOf = ImmutableList.copyOf((Collection) this.sessionsAwaitingProvisioning);
+            ImmutableList immutableListCopyOf = ImmutableList.copyOf(this.sessionsAwaitingProvisioning);
             this.sessionsAwaitingProvisioning.clear();
             UnmodifiableIterator it = immutableListCopyOf.iterator();
             while (it.hasNext()) {
@@ -531,7 +528,7 @@ public class DefaultDrmSessionManager implements DrmSessionManager {
 
         @Override // androidx.media3.exoplayer.drm.DefaultDrmSession.ReferenceCountListener
         public void onReferenceCountIncremented(DefaultDrmSession defaultDrmSession, int i) {
-            if (DefaultDrmSessionManager.this.sessionKeepaliveMs != C0740C.TIME_UNSET) {
+            if (DefaultDrmSessionManager.this.sessionKeepaliveMs != C.TIME_UNSET) {
                 DefaultDrmSessionManager.this.keepaliveSessions.remove(defaultDrmSession);
                 ((Handler) Assertions.checkNotNull(DefaultDrmSessionManager.this.playbackHandler)).removeCallbacksAndMessages(defaultDrmSession);
             }
@@ -539,7 +536,7 @@ public class DefaultDrmSessionManager implements DrmSessionManager {
 
         @Override // androidx.media3.exoplayer.drm.DefaultDrmSession.ReferenceCountListener
         public void onReferenceCountDecremented(final DefaultDrmSession defaultDrmSession, int i) {
-            if (i == 1 && DefaultDrmSessionManager.this.prepareCallsCount > 0 && DefaultDrmSessionManager.this.sessionKeepaliveMs != C0740C.TIME_UNSET) {
+            if (i == 1 && DefaultDrmSessionManager.this.prepareCallsCount > 0 && DefaultDrmSessionManager.this.sessionKeepaliveMs != C.TIME_UNSET) {
                 DefaultDrmSessionManager.this.keepaliveSessions.add(defaultDrmSession);
                 ((Handler) Assertions.checkNotNull(DefaultDrmSessionManager.this.playbackHandler)).postAtTime(new Runnable() { // from class: androidx.media3.exoplayer.drm.DefaultDrmSessionManager$ReferenceCountListenerImpl$$ExternalSyntheticLambda0
                     @Override // java.lang.Runnable
@@ -556,7 +553,7 @@ public class DefaultDrmSessionManager implements DrmSessionManager {
                     DefaultDrmSessionManager.this.noMultiSessionDrmSession = null;
                 }
                 DefaultDrmSessionManager.this.provisioningManagerImpl.onSessionFullyReleased(defaultDrmSession);
-                if (DefaultDrmSessionManager.this.sessionKeepaliveMs != C0740C.TIME_UNSET) {
+                if (DefaultDrmSessionManager.this.sessionKeepaliveMs != C.TIME_UNSET) {
                     ((Handler) Assertions.checkNotNull(DefaultDrmSessionManager.this.playbackHandler)).removeCallbacksAndMessages(defaultDrmSession);
                     DefaultDrmSessionManager.this.keepaliveSessions.remove(defaultDrmSession);
                 }

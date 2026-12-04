@@ -1,6 +1,8 @@
 package com.google.android.gms.internal.mlkit_vision_barcode_bundled;
 
-/* JADX INFO: loaded from: classes3.dex */
+import com.facebook.soloader.MinElf;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzdr {
     private final Object zza;
     private final int zzb;
@@ -19,6 +21,6 @@ final class zzdr {
     }
 
     public final int hashCode() {
-        return (System.identityHashCode(this.zza) * 65535) + this.zzb;
+        return (System.identityHashCode(this.zza) * MinElf.PN_XNUM) + this.zzb;
     }
 }

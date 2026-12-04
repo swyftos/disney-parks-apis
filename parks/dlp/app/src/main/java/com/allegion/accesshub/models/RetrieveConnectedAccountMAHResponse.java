@@ -1,20 +1,16 @@
 package com.allegion.accesshub.models;
 
-import androidx.media3.exoplayer.upstream.CmcdData;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.google.gson.annotations.SerializedName;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
-import com.urbanairship.json.matchers.ExactValueMatcher;
 import java.io.Serializable;
 import java.util.UUID;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes2.dex */
-@Metadata(m1834bv = {1, 0, 3}, m1835d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u000f\b\u0086\b\u0018\u00002\u00020\u0001B/\u0012\b\b\u0001\u0010\u000b\u001a\u00020\u0005\u0012\b\b\u0001\u0010\f\u001a\u00020\u0002\u0012\b\b\u0001\u0010\r\u001a\u00020\u0005\u0012\b\b\u0001\u0010\u000e\u001a\u00020\u0002¢\u0006\u0004\b#\u0010$J\u000f\u0010\u0003\u001a\u00020\u0002H\u0016¢\u0006\u0004\b\u0003\u0010\u0004J\u0010\u0010\u0006\u001a\u00020\u0005HÆ\u0003¢\u0006\u0004\b\u0006\u0010\u0007J\u0010\u0010\b\u001a\u00020\u0002HÆ\u0003¢\u0006\u0004\b\b\u0010\u0004J\u0010\u0010\t\u001a\u00020\u0005HÆ\u0003¢\u0006\u0004\b\t\u0010\u0007J\u0010\u0010\n\u001a\u00020\u0002HÆ\u0003¢\u0006\u0004\b\n\u0010\u0004J8\u0010\u000f\u001a\u00020\u00002\b\b\u0003\u0010\u000b\u001a\u00020\u00052\b\b\u0003\u0010\f\u001a\u00020\u00022\b\b\u0003\u0010\r\u001a\u00020\u00052\b\b\u0003\u0010\u000e\u001a\u00020\u0002HÆ\u0001¢\u0006\u0004\b\u000f\u0010\u0010J\u0010\u0010\u0012\u001a\u00020\u0011HÖ\u0001¢\u0006\u0004\b\u0012\u0010\u0013J\u001a\u0010\u0017\u001a\u00020\u00162\b\u0010\u0015\u001a\u0004\u0018\u00010\u0014HÖ\u0003¢\u0006\u0004\b\u0017\u0010\u0018R\u001c\u0010\u000e\u001a\u00020\u00028\u0006@\u0007X\u0087\u0004¢\u0006\f\n\u0004\b\u0019\u0010\u001a\u001a\u0004\b\u001b\u0010\u0004R\u001c\u0010\f\u001a\u00020\u00028\u0006@\u0007X\u0087\u0004¢\u0006\f\n\u0004\b\u001c\u0010\u001a\u001a\u0004\b\u001d\u0010\u0004R\u001c\u0010\r\u001a\u00020\u00058\u0006@\u0007X\u0087\u0004¢\u0006\f\n\u0004\b\u001e\u0010\u001f\u001a\u0004\b \u0010\u0007R\u001c\u0010\u000b\u001a\u00020\u00058\u0006@\u0007X\u0087\u0004¢\u0006\f\n\u0004\b!\u0010\u001f\u001a\u0004\b\"\u0010\u0007¨\u0006%"}, m1836d2 = {"Lcom/allegion/accesshub/models/RetrieveConnectedAccountMAHResponse;", "Ljava/io/Serializable;", "", "toString", "()Ljava/lang/String;", "Ljava/util/UUID;", "component1", "()Ljava/util/UUID;", "component2", "component3", "component4", "id", "integrationDisplayName", "integrationID", "assignmentIdentity", "copy", "(Ljava/util/UUID;Ljava/lang/String;Ljava/util/UUID;Ljava/lang/String;)Lcom/allegion/accesshub/models/RetrieveConnectedAccountMAHResponse;", "", "hashCode", "()I", "", ETCPaymentMethod.OTHER, "", ExactValueMatcher.EQUALS_VALUE_KEY, "(Ljava/lang/Object;)Z", "d", "Ljava/lang/String;", "getAssignmentIdentity", "b", "getIntegrationDisplayName", "c", "Ljava/util/UUID;", "getIntegrationID", CmcdData.Factory.OBJECT_TYPE_AUDIO_ONLY, "getId", "<init>", "(Ljava/util/UUID;Ljava/lang/String;Ljava/util/UUID;Ljava/lang/String;)V", "AccessHub_prodRelease"}, m1837k = 1, m1838mv = {1, 4, 0})
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@Metadata(bv = {1, 0, 3}, d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u000f\b\u0086\b\u0018\u00002\u00020\u0001B/\u0012\b\b\u0001\u0010\u000b\u001a\u00020\u0005\u0012\b\b\u0001\u0010\f\u001a\u00020\u0002\u0012\b\b\u0001\u0010\r\u001a\u00020\u0005\u0012\b\b\u0001\u0010\u000e\u001a\u00020\u0002¢\u0006\u0004\b#\u0010$J\u000f\u0010\u0003\u001a\u00020\u0002H\u0016¢\u0006\u0004\b\u0003\u0010\u0004J\u0010\u0010\u0006\u001a\u00020\u0005HÆ\u0003¢\u0006\u0004\b\u0006\u0010\u0007J\u0010\u0010\b\u001a\u00020\u0002HÆ\u0003¢\u0006\u0004\b\b\u0010\u0004J\u0010\u0010\t\u001a\u00020\u0005HÆ\u0003¢\u0006\u0004\b\t\u0010\u0007J\u0010\u0010\n\u001a\u00020\u0002HÆ\u0003¢\u0006\u0004\b\n\u0010\u0004J8\u0010\u000f\u001a\u00020\u00002\b\b\u0003\u0010\u000b\u001a\u00020\u00052\b\b\u0003\u0010\f\u001a\u00020\u00022\b\b\u0003\u0010\r\u001a\u00020\u00052\b\b\u0003\u0010\u000e\u001a\u00020\u0002HÆ\u0001¢\u0006\u0004\b\u000f\u0010\u0010J\u0010\u0010\u0012\u001a\u00020\u0011HÖ\u0001¢\u0006\u0004\b\u0012\u0010\u0013J\u001a\u0010\u0017\u001a\u00020\u00162\b\u0010\u0015\u001a\u0004\u0018\u00010\u0014HÖ\u0003¢\u0006\u0004\b\u0017\u0010\u0018R\u001c\u0010\u000e\u001a\u00020\u00028\u0006@\u0007X\u0087\u0004¢\u0006\f\n\u0004\b\u0019\u0010\u001a\u001a\u0004\b\u001b\u0010\u0004R\u001c\u0010\f\u001a\u00020\u00028\u0006@\u0007X\u0087\u0004¢\u0006\f\n\u0004\b\u001c\u0010\u001a\u001a\u0004\b\u001d\u0010\u0004R\u001c\u0010\r\u001a\u00020\u00058\u0006@\u0007X\u0087\u0004¢\u0006\f\n\u0004\b\u001e\u0010\u001f\u001a\u0004\b \u0010\u0007R\u001c\u0010\u000b\u001a\u00020\u00058\u0006@\u0007X\u0087\u0004¢\u0006\f\n\u0004\b!\u0010\u001f\u001a\u0004\b\"\u0010\u0007¨\u0006%"}, d2 = {"Lcom/allegion/accesshub/models/RetrieveConnectedAccountMAHResponse;", "Ljava/io/Serializable;", "", "toString", "()Ljava/lang/String;", "Ljava/util/UUID;", "component1", "()Ljava/util/UUID;", "component2", "component3", "component4", "id", "integrationDisplayName", "integrationID", "assignmentIdentity", "copy", "(Ljava/util/UUID;Ljava/lang/String;Ljava/util/UUID;Ljava/lang/String;)Lcom/allegion/accesshub/models/RetrieveConnectedAccountMAHResponse;", "", "hashCode", "()I", "", "other", "", "equals", "(Ljava/lang/Object;)Z", "d", "Ljava/lang/String;", "getAssignmentIdentity", "b", "getIntegrationDisplayName", "c", "Ljava/util/UUID;", "getIntegrationID", "a", "getId", "<init>", "(Ljava/util/UUID;Ljava/lang/String;Ljava/util/UUID;Ljava/lang/String;)V", "AccessHub_prodRelease"}, k = 1, mv = {1, 4, 0})
 public final /* data */ class RetrieveConnectedAccountMAHResponse implements Serializable {
 
     /* JADX INFO: renamed from: a, reason: from kotlin metadata */
@@ -37,15 +33,15 @@ public final /* data */ class RetrieveConnectedAccountMAHResponse implements Ser
     @NotNull
     private final String assignmentIdentity;
 
-    public RetrieveConnectedAccountMAHResponse(@JsonProperty("id") @NotNull UUID id, @JsonProperty("integrationDisplayName") @NotNull String integrationDisplayName, @JsonProperty("integrationId") @NotNull UUID integrationID, @JsonProperty("assignmentIdentity") @NotNull String assignmentIdentity) {
-        Intrinsics.checkParameterIsNotNull(id, "id");
-        Intrinsics.checkParameterIsNotNull(integrationDisplayName, "integrationDisplayName");
-        Intrinsics.checkParameterIsNotNull(integrationID, "integrationID");
-        Intrinsics.checkParameterIsNotNull(assignmentIdentity, "assignmentIdentity");
-        this.id = id;
-        this.integrationDisplayName = integrationDisplayName;
-        this.integrationID = integrationID;
-        this.assignmentIdentity = assignmentIdentity;
+    public RetrieveConnectedAccountMAHResponse(@JsonProperty("id") @NotNull UUID uuid, @JsonProperty("integrationDisplayName") @NotNull String str, @JsonProperty("integrationId") @NotNull UUID uuid2, @JsonProperty("assignmentIdentity") @NotNull String str2) {
+        Intrinsics.checkParameterIsNotNull(uuid, "id");
+        Intrinsics.checkParameterIsNotNull(str, "integrationDisplayName");
+        Intrinsics.checkParameterIsNotNull(uuid2, "integrationID");
+        Intrinsics.checkParameterIsNotNull(str2, "assignmentIdentity");
+        this.id = uuid;
+        this.integrationDisplayName = str;
+        this.integrationID = uuid2;
+        this.assignmentIdentity = str2;
     }
 
     public static /* synthetic */ RetrieveConnectedAccountMAHResponse copy$default(RetrieveConnectedAccountMAHResponse retrieveConnectedAccountMAHResponse, UUID uuid, String str, UUID uuid2, String str2, int i, Object obj) {
@@ -141,6 +137,6 @@ public final /* data */ class RetrieveConnectedAccountMAHResponse implements Ser
 
     @NotNull
     public String toString() {
-        return "RetrieveConnectedAccountMAHResponse: id: [" + this.id + "], integrationDisplayName: [" + this.integrationDisplayName + "], integrationID: [" + this.integrationID + "], assignmentIdentity: [" + this.assignmentIdentity + AbstractJsonLexerKt.END_LIST;
+        return "RetrieveConnectedAccountMAHResponse: id: [" + this.id + "], integrationDisplayName: [" + this.integrationDisplayName + "], integrationID: [" + this.integrationID + "], assignmentIdentity: [" + this.assignmentIdentity + ']';
     }
 }

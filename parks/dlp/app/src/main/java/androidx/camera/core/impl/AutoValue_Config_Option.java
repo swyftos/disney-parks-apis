@@ -1,10 +1,8 @@
 package androidx.camera.core.impl;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class AutoValue_Config_Option extends Config.Option {
-
-    /* JADX INFO: renamed from: id */
-    private final String f19id;
+    private final String id;
     private final Object token;
     private final Class valueClass;
 
@@ -12,7 +10,7 @@ final class AutoValue_Config_Option extends Config.Option {
         if (str == null) {
             throw new NullPointerException("Null id");
         }
-        this.f19id = str;
+        this.id = str;
         if (cls == null) {
             throw new NullPointerException("Null valueClass");
         }
@@ -22,7 +20,7 @@ final class AutoValue_Config_Option extends Config.Option {
 
     @Override // androidx.camera.core.impl.Config.Option
     public String getId() {
-        return this.f19id;
+        return this.id;
     }
 
     @Override // androidx.camera.core.impl.Config.Option
@@ -36,7 +34,7 @@ final class AutoValue_Config_Option extends Config.Option {
     }
 
     public String toString() {
-        return "Option{id=" + this.f19id + ", valueClass=" + this.valueClass + ", token=" + this.token + "}";
+        return "Option{id=" + this.id + ", valueClass=" + this.valueClass + ", token=" + this.token + "}";
     }
 
     public boolean equals(Object obj) {
@@ -47,7 +45,7 @@ final class AutoValue_Config_Option extends Config.Option {
             return false;
         }
         Config.Option option = (Config.Option) obj;
-        if (this.f19id.equals(option.getId()) && this.valueClass.equals(option.getValueClass())) {
+        if (this.id.equals(option.getId()) && this.valueClass.equals(option.getValueClass())) {
             Object obj2 = this.token;
             if (obj2 == null) {
                 if (option.getToken() == null) {
@@ -61,7 +59,7 @@ final class AutoValue_Config_Option extends Config.Option {
     }
 
     public int hashCode() {
-        int iHashCode = (((this.f19id.hashCode() ^ 1000003) * 1000003) ^ this.valueClass.hashCode()) * 1000003;
+        int iHashCode = (((this.id.hashCode() ^ 1000003) * 1000003) ^ this.valueClass.hashCode()) * 1000003;
         Object obj = this.token;
         return (obj == null ? 0 : obj.hashCode()) ^ iHashCode;
     }

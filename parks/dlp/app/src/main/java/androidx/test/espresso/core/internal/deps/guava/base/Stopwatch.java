@@ -1,17 +1,18 @@
 package androidx.test.espresso.core.internal.deps.guava.base;
 
-import androidx.media3.exoplayer.upstream.CmcdData;
+import com.allegion.analytics.tracker.AlAppCenterEventTracker;
+import com.contentsquare.android.core.system.DeviceInfo;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class Stopwatch {
     private long elapsedNanos;
     private boolean isRunning;
     private long startTick;
     private final Ticker ticker = Ticker.systemTicker();
 
-    /* JADX INFO: renamed from: androidx.test.espresso.core.internal.deps.guava.base.Stopwatch$1 */
-    static /* synthetic */ class C13611 {
+    /* JADX INFO: renamed from: androidx.test.espresso.core.internal.deps.guava.base.Stopwatch$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$java$util$concurrent$TimeUnit;
 
         static {
@@ -52,7 +53,7 @@ public final class Stopwatch {
     }
 
     private static String abbreviate(TimeUnit timeUnit) {
-        switch (C13611.$SwitchMap$java$util$concurrent$TimeUnit[timeUnit.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$java$util$concurrent$TimeUnit[timeUnit.ordinal()]) {
             case 1:
                 return "ns";
             case 2:
@@ -60,11 +61,11 @@ public final class Stopwatch {
             case 3:
                 return "ms";
             case 4:
-                return CmcdData.Factory.STREAMING_FORMAT_SS;
+                return "s";
             case 5:
                 return "min";
             case 6:
-                return "h";
+                return DeviceInfo.HEIGHT;
             case 7:
                 return "d";
             default:
@@ -124,7 +125,7 @@ public final class Stopwatch {
         String strAbbreviate = abbreviate(timeUnitChooseUnit);
         StringBuilder sb = new StringBuilder(String.valueOf(compact4Digits).length() + 1 + String.valueOf(strAbbreviate).length());
         sb.append(compact4Digits);
-        sb.append(" ");
+        sb.append(AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER);
         sb.append(strAbbreviate);
         return sb.toString();
     }

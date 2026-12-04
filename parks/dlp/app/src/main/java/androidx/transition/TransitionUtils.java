@@ -12,9 +12,8 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import androidx.annotation.DoNotInline;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 abstract class TransitionUtils {
     private static final boolean HAS_PICTURE_BITMAP = true;
 
@@ -23,7 +22,7 @@ abstract class TransitionUtils {
         matrix.setTranslate(-view2.getScrollX(), -view2.getScrollY());
         ViewUtils.transformMatrixToGlobal(view, matrix);
         ViewUtils.transformMatrixToLocal(viewGroup, matrix);
-        RectF rectF = new RectF(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, view.getWidth(), view.getHeight());
+        RectF rectF = new RectF(0.0f, 0.0f, view.getWidth(), view.getHeight());
         matrix.mapRect(rectF);
         int iRound = Math.round(rectF.left);
         int iRound2 = Math.round(rectF.top);

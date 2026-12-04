@@ -4,8 +4,6 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.camera.video.AudioStats;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.urbanairship.UALog;
 import com.urbanairship.util.UAStringUtil;
 import java.lang.reflect.Array;
@@ -20,7 +18,7 @@ import org.json.JSONObject;
 import org.json.JSONStringer;
 import org.json.JSONTokener;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class JsonValue implements Parcelable, JsonSerializable {
     private final Object value;
 
@@ -34,7 +32,7 @@ public class JsonValue implements Parcelable, JsonSerializable {
             try {
                 return JsonValue.parseString(parcel.readString());
             } catch (JsonException e) {
-                UALog.m1746e(e, "JsonValue - Unable to create JsonValue from parcel.", new Object[0]);
+                UALog.e(e, "JsonValue - Unable to create JsonValue from parcel.", new Object[0]);
                 return JsonValue.NULL;
             }
         }
@@ -124,7 +122,7 @@ public class JsonValue implements Parcelable, JsonSerializable {
             try {
                 return JSONObject.numberToString((Number) this.value);
             } catch (JSONException e) {
-                UALog.m1746e(e, "JsonValue - Failed to coerce JSON Number into String.", new Object[0]);
+                UALog.e(e, "JsonValue - Failed to coerce JSON Number into String.", new Object[0]);
                 return null;
             }
         }
@@ -292,10 +290,10 @@ public class JsonValue implements Parcelable, JsonSerializable {
         }
         if (isNumber() && jsonValue.isNumber()) {
             if (isDouble() || jsonValue.isDouble()) {
-                return Double.compare(getDouble(AudioStats.AUDIO_AMPLITUDE_NONE), jsonValue.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE)) == 0;
+                return Double.compare(getDouble(0.0d), jsonValue.getDouble(0.0d)) == 0;
             }
             if (isFloat() || jsonValue.isFloat()) {
-                return Float.compare(getFloat(BitmapDescriptorFactory.HUE_RED), jsonValue.getFloat(BitmapDescriptorFactory.HUE_RED)) == 0;
+                return Float.compare(getFloat(0.0f), jsonValue.getFloat(0.0f)) == 0;
             }
             return getLong(0L) == jsonValue.getLong(0L);
         }
@@ -336,12 +334,12 @@ public class JsonValue implements Parcelable, JsonSerializable {
             }
             return String.valueOf(obj);
         } catch (JSONException e) {
-            UALog.m1746e(e, "JsonValue - Failed to create JSON String.", new Object[0]);
+            UALog.e(e, "JsonValue - Failed to create JSON String.", new Object[0]);
             return "";
         }
     }
 
-    void write(JSONStringer jSONStringer, Boolean bool) throws JSONException {
+    void write(JSONStringer jSONStringer, Boolean bool) {
         if (isNull()) {
             jSONStringer.value((Object) null);
             return;

@@ -15,12 +15,14 @@ import android.widget.FrameLayout;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import com.urbanairship.UALog;
+import com.urbanairship.iam.legacy.LegacyInAppMessaging;
+import com.urbanairship.javascript.NativeBridge;
 import com.urbanairship.util.UriUtils;
 import java.lang.ref.WeakReference;
 import java.util.Arrays;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class AirshipWebChromeClient extends WebChromeClient {
     private static final List SPECIAL_SCHEMES = Arrays.asList("tel", "sms", "mailto");
     private View customView;
@@ -47,7 +49,7 @@ public class AirshipWebChromeClient extends WebChromeClient {
             ((ViewGroup) view2.getParent()).removeView(this.customView);
         }
         this.customView = view;
-        view.setBackgroundColor(-16777216);
+        view.setBackgroundColor(LegacyInAppMessaging.DEFAULT_SECONDARY_COLOR);
         activity.getWindow().setFlags(1024, 1024);
         activity.getWindow().addContentView(this.customView, new FrameLayout.LayoutParams(-1, -1, 17));
     }
@@ -76,7 +78,7 @@ public class AirshipWebChromeClient extends WebChromeClient {
                     return true;
                 }
                 Uri uri = Uri.parse(str);
-                boolean zEquals = "uairship".equals(uri.getScheme());
+                boolean zEquals = NativeBridge.UA_ACTION_SCHEME.equals(uri.getScheme());
                 if ((!AirshipWebChromeClient.SPECIAL_SCHEMES.contains(uri.getScheme()) && uri.getHost() == null) || zEquals) {
                     return false;
                 }
@@ -86,7 +88,7 @@ public class AirshipWebChromeClient extends WebChromeClient {
                     webView3.getContext().startActivity(intent);
                     return true;
                 } catch (ActivityNotFoundException e) {
-                    UALog.m1745e(e);
+                    UALog.e(e);
                     return true;
                 }
             }

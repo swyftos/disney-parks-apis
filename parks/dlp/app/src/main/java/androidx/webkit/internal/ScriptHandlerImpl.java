@@ -6,7 +6,7 @@ import java.lang.reflect.InvocationHandler;
 import org.chromium.support_lib_boundary.ScriptHandlerBoundaryInterface;
 import org.chromium.support_lib_boundary.util.BoundaryInterfaceReflectionUtil;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ScriptHandlerImpl implements ScriptHandler {
     private final ScriptHandlerBoundaryInterface mBoundaryInterface;
 

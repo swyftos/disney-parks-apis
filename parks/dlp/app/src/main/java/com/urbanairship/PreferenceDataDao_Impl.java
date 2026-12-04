@@ -1,6 +1,7 @@
 package com.urbanairship;
 
 import android.database.Cursor;
+import android.os.CancellationSignal;
 import androidx.annotation.NonNull;
 import androidx.room.EntityInsertionAdapter;
 import androidx.room.RoomDatabase;
@@ -8,12 +9,12 @@ import androidx.room.RoomSQLiteQuery;
 import androidx.room.SharedSQLiteStatement;
 import androidx.room.util.CursorUtil;
 import androidx.room.util.DBUtil;
-import androidx.sqlite.p009db.SupportSQLiteStatement;
+import androidx.sqlite.db.SupportSQLiteStatement;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class PreferenceDataDao_Impl extends PreferenceDataDao {
     private final RoomDatabase __db;
     private final EntityInsertionAdapter __insertionAdapterOfPreferenceData;
@@ -23,26 +24,22 @@ public final class PreferenceDataDao_Impl extends PreferenceDataDao {
     public PreferenceDataDao_Impl(@NonNull RoomDatabase roomDatabase) {
         this.__db = roomDatabase;
         this.__insertionAdapterOfPreferenceData = new EntityInsertionAdapter(roomDatabase) { // from class: com.urbanairship.PreferenceDataDao_Impl.1
-            @Override // androidx.room.SharedSQLiteStatement
             protected String createQuery() {
                 return "INSERT OR REPLACE INTO `preferences` (`_id`,`value`) VALUES (?,?)";
             }
 
             /* JADX INFO: Access modifiers changed from: protected */
-            @Override // androidx.room.EntityInsertionAdapter
             public void bind(SupportSQLiteStatement supportSQLiteStatement, PreferenceData preferenceData) {
                 supportSQLiteStatement.bindString(1, preferenceData._id);
                 supportSQLiteStatement.bindString(2, preferenceData.value);
             }
         };
         this.__preparedStmtOfDelete = new SharedSQLiteStatement(roomDatabase) { // from class: com.urbanairship.PreferenceDataDao_Impl.2
-            @Override // androidx.room.SharedSQLiteStatement
             public String createQuery() {
                 return "DELETE FROM preferences WHERE (`_id` == ?)";
             }
         };
         this.__preparedStmtOfDeleteAll = new SharedSQLiteStatement(roomDatabase) { // from class: com.urbanairship.PreferenceDataDao_Impl.3
-            @Override // androidx.room.SharedSQLiteStatement
             public String createQuery() {
                 return "DELETE FROM preferences";
             }
@@ -110,7 +107,7 @@ public final class PreferenceDataDao_Impl extends PreferenceDataDao {
         this.__db.assertNotSuspendingTransaction();
         this.__db.beginTransaction();
         try {
-            Cursor cursorQuery = DBUtil.query(this.__db, roomSQLiteQueryAcquire, false, null);
+            Cursor cursorQuery = DBUtil.query(this.__db, roomSQLiteQueryAcquire, false, (CancellationSignal) null);
             try {
                 int columnIndexOrThrow = CursorUtil.getColumnIndexOrThrow(cursorQuery, "_id");
                 int columnIndexOrThrow2 = CursorUtil.getColumnIndexOrThrow(cursorQuery, "value");
@@ -141,7 +138,7 @@ public final class PreferenceDataDao_Impl extends PreferenceDataDao {
         this.__db.assertNotSuspendingTransaction();
         this.__db.beginTransaction();
         try {
-            Cursor cursorQuery = DBUtil.query(this.__db, roomSQLiteQueryAcquire, false, null);
+            Cursor cursorQuery = DBUtil.query(this.__db, roomSQLiteQueryAcquire, false, (CancellationSignal) null);
             try {
                 PreferenceData preferenceData = cursorQuery.moveToFirst() ? new PreferenceData(cursorQuery.getString(CursorUtil.getColumnIndexOrThrow(cursorQuery, "_id")), cursorQuery.getString(CursorUtil.getColumnIndexOrThrow(cursorQuery, "value"))) : null;
                 this.__db.setTransactionSuccessful();
@@ -166,7 +163,7 @@ public final class PreferenceDataDao_Impl extends PreferenceDataDao {
         this.__db.assertNotSuspendingTransaction();
         this.__db.beginTransaction();
         try {
-            Cursor cursorQuery = DBUtil.query(this.__db, roomSQLiteQueryAcquire, false, null);
+            Cursor cursorQuery = DBUtil.query(this.__db, roomSQLiteQueryAcquire, false, (CancellationSignal) null);
             try {
                 ArrayList arrayList = new ArrayList(cursorQuery.getCount());
                 while (cursorQuery.moveToNext()) {

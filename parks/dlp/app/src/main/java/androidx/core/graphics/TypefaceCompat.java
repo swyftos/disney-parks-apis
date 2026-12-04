@@ -19,7 +19,7 @@ import androidx.core.util.Preconditions;
 import androidx.tracing.Trace;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class TypefaceCompat {
 
     @RestrictTo({RestrictTo.Scope.LIBRARY})
@@ -76,7 +76,7 @@ public class TypefaceCompat {
                 }
                 return systemFontFamily;
             }
-            typefaceCreateFromFontFamilyFilesResourceEntry = FontsContractCompat.requestFont(context, (List<FontRequest>) (providerResourceEntry.getFallbackRequest() != null ? ImageAnalysis$$ExternalSyntheticBackport2.m23m(new Object[]{providerResourceEntry.getRequest(), providerResourceEntry.getFallbackRequest()}) : ImageAnalysis$$ExternalSyntheticBackport2.m23m(new Object[]{providerResourceEntry.getRequest()})), i3, !z ? fontCallback != null : providerResourceEntry.getFetchStrategy() != 0, z ? providerResourceEntry.getTimeout() : -1, ResourcesCompat.FontCallback.getHandler(handler), new ResourcesCallbackAdapter(fontCallback));
+            typefaceCreateFromFontFamilyFilesResourceEntry = FontsContractCompat.requestFont(context, (List<FontRequest>) (providerResourceEntry.getFallbackRequest() != null ? ImageAnalysis$$ExternalSyntheticBackport2.m(new Object[]{providerResourceEntry.getRequest(), providerResourceEntry.getFallbackRequest()}) : ImageAnalysis$$ExternalSyntheticBackport2.m(new Object[]{providerResourceEntry.getRequest()})), i3, !z ? fontCallback != null : providerResourceEntry.getFetchStrategy() != 0, z ? providerResourceEntry.getTimeout() : -1, ResourcesCompat.FontCallback.getHandler(handler), new ResourcesCallbackAdapter(fontCallback));
         } else {
             typefaceCreateFromFontFamilyFilesResourceEntry = sTypefaceCompatImpl.createFromFontFamilyFilesResourceEntry(context, (FontResourcesParserCompat.FontFamilyFilesResourceEntry) familyResourceEntry, resources, i3);
             if (fontCallback != null) {
@@ -142,7 +142,7 @@ public class TypefaceCompat {
         return Typeface.create(typeface, i);
     }
 
-    public static Typeface create(Context context, Typeface typeface, @IntRange(from = 1, m4to = 1000) int i, boolean z) {
+    public static Typeface create(Context context, Typeface typeface, @IntRange(from = 1, to = 1000) int i, boolean z) {
         if (context == null) {
             throw new IllegalArgumentException("Context cannot be null");
         }

@@ -3,7 +3,7 @@ package androidx.core.view.insets;
 import android.graphics.drawable.ColorDrawable;
 import androidx.annotation.ColorInt;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class ColorProtection extends Protection {
     private int mColor;
     private final ColorDrawable mDrawable;

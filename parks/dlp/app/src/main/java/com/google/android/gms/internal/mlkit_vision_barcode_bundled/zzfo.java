@@ -1,6 +1,8 @@
 package com.google.android.gms.internal.mlkit_vision_barcode_bundled;
 
-import com.urbanairship.channel.AttributeMutation;
+import com.disney.id.android.crypto.BasicCrypto;
+import com.facebook.react.views.textinput.ReactEditTextInputConnectionWrapper;
+import com.fasterxml.jackson.core.JsonFactory;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.util.Arrays;
@@ -11,7 +13,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 abstract class zzfo {
     private static final char[] zza;
 
@@ -62,19 +64,19 @@ abstract class zzfo {
         if (obj instanceof String) {
             sb.append(": \"");
             sb.append(zzgq.zza(new zzde(((String) obj).getBytes(zzep.zza))));
-            sb.append('\"');
+            sb.append(JsonFactory.DEFAULT_QUOTE_CHAR);
             return;
         }
         if (obj instanceof zzdf) {
             sb.append(": \"");
             sb.append(zzgq.zza((zzdf) obj));
-            sb.append('\"');
+            sb.append(JsonFactory.DEFAULT_QUOTE_CHAR);
             return;
         }
         if (obj instanceof zzeh) {
             sb.append(" {");
             zzd((zzeh) obj, sb, i + 2);
-            sb.append("\n");
+            sb.append(ReactEditTextInputConnectionWrapper.NEWLINE_RAW_VALUE);
             zzc(i, sb);
             sb.append("}");
             return;
@@ -87,9 +89,9 @@ abstract class zzfo {
         int i3 = i + 2;
         sb.append(" {");
         Map.Entry entry = (Map.Entry) obj;
-        zzb(sb, i3, "key", entry.getKey());
+        zzb(sb, i3, BasicCrypto.KEY_STORAGE_KEY, entry.getKey());
         zzb(sb, i3, "value", entry.getValue());
-        sb.append("\n");
+        sb.append(ReactEditTextInputConnectionWrapper.NEWLINE_RAW_VALUE);
         zzc(i, sb);
         sb.append("}");
     }
@@ -124,7 +126,7 @@ abstract class zzfo {
             }
             Method method3 = declaredMethods[i3];
             if (!Modifier.isStatic(method3.getModifiers()) && method3.getName().length() >= 3) {
-                if (method3.getName().startsWith(AttributeMutation.ATTRIBUTE_ACTION_SET)) {
+                if (method3.getName().startsWith("set")) {
                     hashSet.add(method3.getName());
                 } else if (Modifier.isPublic(method3.getModifiers()) && method3.getParameterTypes().length == 0) {
                     if (method3.getName().startsWith("has")) {
@@ -142,7 +144,7 @@ abstract class zzfo {
                 zzb(sb, i, strSubstring.substring(0, strSubstring.length() - 4), zzeh.zzR(method2, zzfmVar, new Object[0]));
             } else if (strSubstring.endsWith("Map") && !strSubstring.equals("Map") && (method = (Method) entry.getValue()) != null && method.getReturnType().equals(Map.class) && !method.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method.getModifiers())) {
                 zzb(sb, i, strSubstring.substring(0, strSubstring.length() - 3), zzeh.zzR(method, zzfmVar, new Object[0]));
-            } else if (hashSet.contains(AttributeMutation.ATTRIBUTE_ACTION_SET.concat(strSubstring)) && (!strSubstring.endsWith("Bytes") || !treeMap.containsKey("get".concat(String.valueOf(strSubstring.substring(0, strSubstring.length() - 5)))))) {
+            } else if (hashSet.contains("set".concat(strSubstring)) && (!strSubstring.endsWith("Bytes") || !treeMap.containsKey("get".concat(String.valueOf(strSubstring.substring(0, strSubstring.length() - 5)))))) {
                 Method method4 = (Method) entry.getValue();
                 Method method5 = (Method) map.get("has".concat(strSubstring));
                 if (method4 != null) {

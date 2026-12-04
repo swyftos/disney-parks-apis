@@ -4,17 +4,17 @@ import java.util.Map;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.markers.KMutableMap;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class MutableMapEntry implements Map.Entry, KMutableMap.Entry {
     private final int index;
     private final Object[] keys;
     private final Object[] values;
 
-    public MutableMapEntry(Object[] keys, Object[] values, int i) {
-        Intrinsics.checkNotNullParameter(keys, "keys");
-        Intrinsics.checkNotNullParameter(values, "values");
-        this.keys = keys;
-        this.values = values;
+    public MutableMapEntry(Object[] objArr, Object[] objArr2, int i) {
+        Intrinsics.checkNotNullParameter(objArr, "keys");
+        Intrinsics.checkNotNullParameter(objArr2, "values");
+        this.keys = objArr;
+        this.values = objArr2;
         this.index = i;
     }
 

@@ -21,7 +21,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class SessionConfig {
     public static final int DEFAULT_SESSION_TYPE = 0;
     private static final List SUPPORTED_TEMPLATE_PRIORITY = Arrays.asList(1, 5, 3);
@@ -489,11 +489,11 @@ public final class SessionConfig {
             this.mOutputConfigs.addAll(sessionConfig.getOutputConfigs());
             this.mCaptureConfigBuilder.getSurfaces().addAll(repeatingCaptureConfig.getSurfaces());
             if (!getSurfaces().containsAll(this.mCaptureConfigBuilder.getSurfaces())) {
-                Logger.m28d("ValidatingBuilder", "Invalid configuration due to capture request surfaces are not a subset of surfaces");
+                Logger.d("ValidatingBuilder", "Invalid configuration due to capture request surfaces are not a subset of surfaces");
                 this.mValid = false;
             }
             if (sessionConfig.getSessionType() != this.mSessionType && sessionConfig.getSessionType() != 0 && this.mSessionType != 0) {
-                Logger.m28d("ValidatingBuilder", "Invalid configuration due to that two non-default session types are set");
+                Logger.d("ValidatingBuilder", "Invalid configuration due to that two non-default session types are set");
                 this.mValid = false;
             } else if (sessionConfig.getSessionType() != 0) {
                 this.mSessionType = sessionConfig.getSessionType();
@@ -502,7 +502,7 @@ public final class SessionConfig {
                 if (this.mPostviewOutputConfig == sessionConfig.mPostviewOutputConfig || this.mPostviewOutputConfig == null) {
                     this.mPostviewOutputConfig = sessionConfig.mPostviewOutputConfig;
                 } else {
-                    Logger.m28d("ValidatingBuilder", "Invalid configuration due to that two different postview output configs are set");
+                    Logger.d("ValidatingBuilder", "Invalid configuration due to that two different postview output configs are set");
                     this.mValid = false;
                 }
             }
@@ -521,7 +521,7 @@ public final class SessionConfig {
                     return;
                 }
                 this.mValid = false;
-                Logger.m28d("ValidatingBuilder", "Different ExpectedFrameRateRange values");
+                Logger.d("ValidatingBuilder", "Different ExpectedFrameRateRange values");
             }
         }
 

@@ -4,7 +4,7 @@ import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.annotation.RestrictTo;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public final class Logger {
     private static int sMinLogLevel = 3;
@@ -45,64 +45,56 @@ public final class Logger {
         return isLogLevelEnabled(truncateTag(str), 6);
     }
 
-    /* JADX INFO: renamed from: d */
-    public static void m28d(@NonNull String str, @NonNull String str2) {
+    public static void d(@NonNull String str, @NonNull String str2) {
         String strTruncateTag = truncateTag(str);
         if (isLogLevelEnabled(strTruncateTag, 3)) {
             Log.d(strTruncateTag, str2);
         }
     }
 
-    /* JADX INFO: renamed from: d */
-    public static void m29d(@NonNull String str, @NonNull String str2, @NonNull Throwable th) {
+    public static void d(@NonNull String str, @NonNull String str2, @NonNull Throwable th) {
         String strTruncateTag = truncateTag(str);
         if (isLogLevelEnabled(strTruncateTag, 3)) {
             Log.d(strTruncateTag, str2, th);
         }
     }
 
-    /* JADX INFO: renamed from: i */
-    public static void m32i(@NonNull String str, @NonNull String str2) {
+    public static void i(@NonNull String str, @NonNull String str2) {
         String strTruncateTag = truncateTag(str);
         if (isLogLevelEnabled(strTruncateTag, 4)) {
             Log.i(strTruncateTag, str2);
         }
     }
 
-    /* JADX INFO: renamed from: i */
-    public static void m33i(@NonNull String str, @NonNull String str2, @NonNull Throwable th) {
+    public static void i(@NonNull String str, @NonNull String str2, @NonNull Throwable th) {
         String strTruncateTag = truncateTag(str);
         if (isLogLevelEnabled(strTruncateTag, 4)) {
             Log.i(strTruncateTag, str2, th);
         }
     }
 
-    /* JADX INFO: renamed from: w */
-    public static void m34w(@NonNull String str, @NonNull String str2) {
+    public static void w(@NonNull String str, @NonNull String str2) {
         String strTruncateTag = truncateTag(str);
         if (isLogLevelEnabled(strTruncateTag, 5)) {
             Log.w(strTruncateTag, str2);
         }
     }
 
-    /* JADX INFO: renamed from: w */
-    public static void m35w(@NonNull String str, @NonNull String str2, @NonNull Throwable th) {
+    public static void w(@NonNull String str, @NonNull String str2, @NonNull Throwable th) {
         String strTruncateTag = truncateTag(str);
         if (isLogLevelEnabled(strTruncateTag, 5)) {
             Log.w(strTruncateTag, str2, th);
         }
     }
 
-    /* JADX INFO: renamed from: e */
-    public static void m30e(@NonNull String str, @NonNull String str2) {
+    public static void e(@NonNull String str, @NonNull String str2) {
         String strTruncateTag = truncateTag(str);
         if (isLogLevelEnabled(strTruncateTag, 6)) {
             Log.e(strTruncateTag, str2);
         }
     }
 
-    /* JADX INFO: renamed from: e */
-    public static void m31e(@NonNull String str, @NonNull String str2, @NonNull Throwable th) {
+    public static void e(@NonNull String str, @NonNull String str2, @NonNull Throwable th) {
         String strTruncateTag = truncateTag(str);
         if (isLogLevelEnabled(strTruncateTag, 6)) {
             Log.e(strTruncateTag, str2, th);

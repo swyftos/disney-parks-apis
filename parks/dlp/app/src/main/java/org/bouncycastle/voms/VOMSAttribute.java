@@ -9,7 +9,7 @@ import org.bouncycastle.asn1.x509.Attribute;
 import org.bouncycastle.asn1.x509.IetfAttrSyntax;
 import org.bouncycastle.cert.X509AttributeCertificateHolder;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class VOMSAttribute {
     public static final String VOMS_ATTR_OID = "1.3.6.1.4.1.8005.100.100.4";
     private X509AttributeCertificateHolder myAC;

@@ -10,14 +10,12 @@ import android.util.TypedValue;
 import android.util.Xml;
 import android.view.View;
 import androidx.core.view.ViewCompat;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.urbanairship.channel.AttributeMutation;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.HashMap;
 import org.xmlpull.v1.XmlPullParser;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class ConstraintAttribute {
     boolean mBooleanValue;
     private int mColorValue;
@@ -76,52 +74,50 @@ public class ConstraintAttribute {
         return this.mType;
     }
 
-    /* JADX INFO: renamed from: androidx.constraintlayout.widget.ConstraintAttribute$1 */
-    static /* synthetic */ class C04051 {
-
-        /* JADX INFO: renamed from: $SwitchMap$androidx$constraintlayout$widget$ConstraintAttribute$AttributeType */
-        static final /* synthetic */ int[] f74x66adad53;
+    /* JADX INFO: renamed from: androidx.constraintlayout.widget.ConstraintAttribute$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
+        static final /* synthetic */ int[] $SwitchMap$androidx$constraintlayout$widget$ConstraintAttribute$AttributeType;
 
         static {
             int[] iArr = new int[AttributeType.values().length];
-            f74x66adad53 = iArr;
+            $SwitchMap$androidx$constraintlayout$widget$ConstraintAttribute$AttributeType = iArr;
             try {
                 iArr[AttributeType.REFERENCE_TYPE.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f74x66adad53[AttributeType.BOOLEAN_TYPE.ordinal()] = 2;
+                $SwitchMap$androidx$constraintlayout$widget$ConstraintAttribute$AttributeType[AttributeType.BOOLEAN_TYPE.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                f74x66adad53[AttributeType.STRING_TYPE.ordinal()] = 3;
+                $SwitchMap$androidx$constraintlayout$widget$ConstraintAttribute$AttributeType[AttributeType.STRING_TYPE.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
             try {
-                f74x66adad53[AttributeType.COLOR_TYPE.ordinal()] = 4;
+                $SwitchMap$androidx$constraintlayout$widget$ConstraintAttribute$AttributeType[AttributeType.COLOR_TYPE.ordinal()] = 4;
             } catch (NoSuchFieldError unused4) {
             }
             try {
-                f74x66adad53[AttributeType.COLOR_DRAWABLE_TYPE.ordinal()] = 5;
+                $SwitchMap$androidx$constraintlayout$widget$ConstraintAttribute$AttributeType[AttributeType.COLOR_DRAWABLE_TYPE.ordinal()] = 5;
             } catch (NoSuchFieldError unused5) {
             }
             try {
-                f74x66adad53[AttributeType.INT_TYPE.ordinal()] = 6;
+                $SwitchMap$androidx$constraintlayout$widget$ConstraintAttribute$AttributeType[AttributeType.INT_TYPE.ordinal()] = 6;
             } catch (NoSuchFieldError unused6) {
             }
             try {
-                f74x66adad53[AttributeType.FLOAT_TYPE.ordinal()] = 7;
+                $SwitchMap$androidx$constraintlayout$widget$ConstraintAttribute$AttributeType[AttributeType.FLOAT_TYPE.ordinal()] = 7;
             } catch (NoSuchFieldError unused7) {
             }
             try {
-                f74x66adad53[AttributeType.DIMENSION_TYPE.ordinal()] = 8;
+                $SwitchMap$androidx$constraintlayout$widget$ConstraintAttribute$AttributeType[AttributeType.DIMENSION_TYPE.ordinal()] = 8;
             } catch (NoSuchFieldError unused8) {
             }
         }
     }
 
     public boolean isContinuous() {
-        int i = C04051.f74x66adad53[this.mType.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$androidx$constraintlayout$widget$ConstraintAttribute$AttributeType[this.mType.ordinal()];
         return (i == 1 || i == 2 || i == 3) ? false : true;
     }
 
@@ -142,17 +138,14 @@ public class ConstraintAttribute {
     }
 
     public int numberOfInterpolatedValues() {
-        int i = C04051.f74x66adad53[this.mType.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$androidx$constraintlayout$widget$ConstraintAttribute$AttributeType[this.mType.ordinal()];
         return (i == 4 || i == 5) ? 4 : 1;
     }
 
     public float getValueToInterpolate() {
-        switch (C04051.f74x66adad53[this.mType.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$androidx$constraintlayout$widget$ConstraintAttribute$AttributeType[this.mType.ordinal()]) {
             case 2:
-                if (this.mBooleanValue) {
-                    return 1.0f;
-                }
-                return BitmapDescriptorFactory.HUE_RED;
+                return this.mBooleanValue ? 1.0f : 0.0f;
             case 3:
                 throw new RuntimeException("Cannot interpolate String");
             case 4:
@@ -170,9 +163,9 @@ public class ConstraintAttribute {
     }
 
     public void getValuesToInterpolate(float[] fArr) {
-        switch (C04051.f74x66adad53[this.mType.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$androidx$constraintlayout$widget$ConstraintAttribute$AttributeType[this.mType.ordinal()]) {
             case 2:
-                fArr[0] = this.mBooleanValue ? 1.0f : BitmapDescriptorFactory.HUE_RED;
+                fArr[0] = this.mBooleanValue ? 1.0f : 0.0f;
                 return;
             case 3:
                 throw new RuntimeException("Color does not have a single color to interpolate");
@@ -203,7 +196,7 @@ public class ConstraintAttribute {
     }
 
     public void setValue(float[] fArr) {
-        switch (C04051.f74x66adad53[this.mType.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$androidx$constraintlayout$widget$ConstraintAttribute$AttributeType[this.mType.ordinal()]) {
             case 1:
             case 6:
                 this.mIntegerValue = (int) fArr[0];
@@ -235,7 +228,7 @@ public class ConstraintAttribute {
         if (constraintAttribute == null || (attributeType = this.mType) != constraintAttribute.mType) {
             return false;
         }
-        switch (C04051.f74x66adad53[attributeType.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$androidx$constraintlayout$widget$ConstraintAttribute$AttributeType[attributeType.ordinal()]) {
             case 1:
             case 6:
                 return this.mIntegerValue == constraintAttribute.mIntegerValue;
@@ -276,7 +269,7 @@ public class ConstraintAttribute {
     }
 
     public void setValue(Object obj) {
-        switch (C04051.f74x66adad53[this.mType.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$androidx$constraintlayout$widget$ConstraintAttribute$AttributeType[this.mType.ordinal()]) {
             case 1:
             case 6:
                 this.mIntegerValue = ((Integer) obj).intValue();
@@ -326,9 +319,9 @@ public class ConstraintAttribute {
         Class<?> cls = view.getClass();
         for (String str : map.keySet()) {
             ConstraintAttribute constraintAttribute = map.get(str);
-            String str2 = constraintAttribute.mMethod ? str : AttributeMutation.ATTRIBUTE_ACTION_SET + str;
+            String str2 = constraintAttribute.mMethod ? str : "set" + str;
             try {
-                switch (C04051.f74x66adad53[constraintAttribute.mType.ordinal()]) {
+                switch (AnonymousClass1.$SwitchMap$androidx$constraintlayout$widget$ConstraintAttribute$AttributeType[constraintAttribute.mType.ordinal()]) {
                     case 1:
                         cls.getMethod(str2, Integer.TYPE).invoke(view, Integer.valueOf(constraintAttribute.mIntegerValue));
                         break;
@@ -382,10 +375,10 @@ public class ConstraintAttribute {
         if (this.mMethod) {
             str = str2;
         } else {
-            str = AttributeMutation.ATTRIBUTE_ACTION_SET + str2;
+            str = "set" + str2;
         }
         try {
-            switch (C04051.f74x66adad53[this.mType.ordinal()]) {
+            switch (AnonymousClass1.$SwitchMap$androidx$constraintlayout$widget$ConstraintAttribute$AttributeType[this.mType.ordinal()]) {
                 case 1:
                 case 6:
                     cls.getMethod(str, Integer.TYPE).invoke(view, Integer.valueOf(this.mIntegerValue));
@@ -462,10 +455,10 @@ public class ConstraintAttribute {
                     objValueOf = Integer.valueOf(typedArrayObtainStyledAttributes.getColor(index, 0));
                 } else if (index == R.styleable.CustomAttribute_customPixelDimension) {
                     attributeType = AttributeType.DIMENSION_TYPE;
-                    objValueOf = Float.valueOf(TypedValue.applyDimension(1, typedArrayObtainStyledAttributes.getDimension(index, BitmapDescriptorFactory.HUE_RED), context.getResources().getDisplayMetrics()));
+                    objValueOf = Float.valueOf(TypedValue.applyDimension(1, typedArrayObtainStyledAttributes.getDimension(index, 0.0f), context.getResources().getDisplayMetrics()));
                 } else if (index == R.styleable.CustomAttribute_customDimension) {
                     attributeType = AttributeType.DIMENSION_TYPE;
-                    objValueOf = Float.valueOf(typedArrayObtainStyledAttributes.getDimension(index, BitmapDescriptorFactory.HUE_RED));
+                    objValueOf = Float.valueOf(typedArrayObtainStyledAttributes.getDimension(index, 0.0f));
                 } else if (index == R.styleable.CustomAttribute_customFloatValue) {
                     attributeType = AttributeType.FLOAT_TYPE;
                     objValueOf = Float.valueOf(typedArrayObtainStyledAttributes.getFloat(index, Float.NaN));

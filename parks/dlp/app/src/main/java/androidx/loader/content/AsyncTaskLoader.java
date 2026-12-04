@@ -13,7 +13,7 @@ import java.io.PrintWriter;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public abstract class AsyncTaskLoader<D> extends Loader<D> {
     volatile LoadTask mCancellingTask;
     private final Executor mExecutor;

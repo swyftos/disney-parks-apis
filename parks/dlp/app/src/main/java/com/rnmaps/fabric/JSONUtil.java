@@ -8,7 +8,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class JSONUtil {
     public static WritableMap convertJsonToWritable(JSONObject jSONObject) throws JSONException {
         WritableMap writableMapCreateMap = Arguments.createMap();

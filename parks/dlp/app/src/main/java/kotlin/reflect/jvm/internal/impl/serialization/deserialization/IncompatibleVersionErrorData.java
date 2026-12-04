@@ -1,12 +1,11 @@
 package kotlin.reflect.jvm.internal.impl.serialization.deserialization;
 
-import ch.qos.logback.core.CoreConstants;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.reflect.jvm.internal.impl.name.ClassId;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class IncompatibleVersionErrorData<T> {
     private final Object actualVersion;
     private final ClassId classId;
@@ -39,17 +38,17 @@ public final class IncompatibleVersionErrorData<T> {
 
     @NotNull
     public String toString() {
-        return "IncompatibleVersionErrorData(actualVersion=" + this.actualVersion + ", compilerVersion=" + this.compilerVersion + ", languageVersion=" + this.languageVersion + ", expectedVersion=" + this.expectedVersion + ", filePath=" + this.filePath + ", classId=" + this.classId + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+        return "IncompatibleVersionErrorData(actualVersion=" + this.actualVersion + ", compilerVersion=" + this.compilerVersion + ", languageVersion=" + this.languageVersion + ", expectedVersion=" + this.expectedVersion + ", filePath=" + this.filePath + ", classId=" + this.classId + ')';
     }
 
-    public IncompatibleVersionErrorData(T t, T t2, T t3, T t4, @NotNull String filePath, @NotNull ClassId classId) {
-        Intrinsics.checkNotNullParameter(filePath, "filePath");
+    public IncompatibleVersionErrorData(T t, T t2, T t3, T t4, @NotNull String str, @NotNull ClassId classId) {
+        Intrinsics.checkNotNullParameter(str, "filePath");
         Intrinsics.checkNotNullParameter(classId, "classId");
         this.actualVersion = t;
         this.compilerVersion = t2;
         this.languageVersion = t3;
         this.expectedVersion = t4;
-        this.filePath = filePath;
+        this.filePath = str;
         this.classId = classId;
     }
 }

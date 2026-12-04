@@ -4,7 +4,6 @@ import android.content.Context;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.widget.ImageView;
-import com.ReactNativeBlobUtil.ReactNativeBlobUtilConst;
 import com.bumptech.glide.Priority;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.bumptech.glide.load.model.Headers;
@@ -17,13 +16,12 @@ import com.facebook.react.bridge.ReadableArray;
 import com.facebook.react.bridge.ReadableMap;
 import com.facebook.react.bridge.ReadableMapKeySetIterator;
 import com.facebook.react.bridge.ReadableType;
+import com.facebook.react.devsupport.StackTraceHelper;
 import com.facebook.react.uimanager.ViewProps;
-import com.google.firebase.messaging.Constants;
-import com.urbanairship.push.PushMessage;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 abstract class FastImageViewConverter {
     private static final Drawable TRANSPARENT_DRAWABLE = new ColorDrawable(0);
     private static final Map FAST_IMAGE_CACHE_CONTROL_MAP = new HashMap() { // from class: com.dylanvann.fastimage.FastImageViewConverter.1
@@ -37,7 +35,7 @@ abstract class FastImageViewConverter {
         {
             put("low", Priority.LOW);
             put("normal", Priority.NORMAL);
-            put(PushMessage.PRIORITY_HIGH, Priority.HIGH);
+            put("high", Priority.HIGH);
         }
     };
     private static final Map FAST_IMAGE_RESIZE_MODE_MAP = new HashMap() { // from class: com.dylanvann.fastimage.FastImageViewConverter.3
@@ -53,7 +51,7 @@ abstract class FastImageViewConverter {
         if (readableMap == null) {
             return null;
         }
-        return new FastImageSource(context, readableMap.getString(ReactNativeBlobUtilConst.DATA_ENCODE_URI), getHeaders(readableMap));
+        return new FastImageSource(context, readableMap.getString("uri"), getHeaders(readableMap));
     }
 
     static Headers getHeaders(ReadableMap readableMap) {
@@ -81,7 +79,7 @@ abstract class FastImageViewConverter {
         LazyHeaders.Builder builder2 = new LazyHeaders.Builder();
         for (int i = 0; i < array.size(); i++) {
             ReadableMap map2 = array.getMap(i);
-            String string2 = map2.hasKey("name") ? map2.getString("name") : null;
+            String string2 = map2.hasKey(StackTraceHelper.NAME_KEY) ? map2.getString(StackTraceHelper.NAME_KEY) : null;
             String string3 = map2.hasKey("value") ? map2.getString("value") : null;
             if (string2 != null && string3 != null) {
                 builder2.addHeader(string2, string3);
@@ -94,7 +92,7 @@ abstract class FastImageViewConverter {
         Priority priority = getPriority(readableMap);
         FastImageCacheControl cacheControl = getCacheControl(readableMap);
         DiskCacheStrategy diskCacheStrategy = DiskCacheStrategy.AUTOMATIC;
-        int i = C30214.$SwitchMap$com$dylanvann$fastimage$FastImageCacheControl[cacheControl.ordinal()];
+        int i = AnonymousClass4.$SwitchMap$com$dylanvann$fastimage$FastImageCacheControl[cacheControl.ordinal()];
         boolean z = true;
         boolean z2 = false;
         if (i == 1) {
@@ -108,8 +106,8 @@ abstract class FastImageViewConverter {
         return fastImageSource.isResource() ? requestOptionsPlaceholder.apply(RequestOptions.signatureOf(ApplicationVersionSignature.obtain(context))) : requestOptionsPlaceholder;
     }
 
-    /* JADX INFO: renamed from: com.dylanvann.fastimage.FastImageViewConverter$4 */
-    static /* synthetic */ class C30214 {
+    /* JADX INFO: renamed from: com.dylanvann.fastimage.FastImageViewConverter$4, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass4 {
         static final /* synthetic */ int[] $SwitchMap$com$dylanvann$fastimage$FastImageCacheControl;
 
         static {
@@ -135,7 +133,7 @@ abstract class FastImageViewConverter {
     }
 
     private static Priority getPriority(ReadableMap readableMap) {
-        return (Priority) getValueFromSource(Constants.FirelogAnalytics.PARAM_PRIORITY, "normal", FAST_IMAGE_PRIORITY_MAP, readableMap);
+        return (Priority) getValueFromSource("priority", "normal", FAST_IMAGE_PRIORITY_MAP, readableMap);
     }
 
     static ImageView.ScaleType getScaleType(String str) {

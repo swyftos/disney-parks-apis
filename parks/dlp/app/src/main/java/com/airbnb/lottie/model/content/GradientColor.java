@@ -2,10 +2,9 @@ package com.airbnb.lottie.model.content;
 
 import com.airbnb.lottie.utils.GammaEvaluator;
 import com.airbnb.lottie.utils.MiscUtils;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class GradientColor {
     private final int[] colors;
     private final float[] positions;
@@ -33,7 +32,7 @@ public class GradientColor {
             copyFrom(gradientColor);
             return;
         }
-        if (f <= BitmapDescriptorFactory.HUE_RED) {
+        if (f <= 0.0f) {
             copyFrom(gradientColor);
             return;
         }

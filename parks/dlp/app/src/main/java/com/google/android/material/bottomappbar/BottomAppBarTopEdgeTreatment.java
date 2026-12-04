@@ -2,11 +2,10 @@ package com.google.android.material.bottomappbar;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.RestrictTo;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.shape.EdgeTreatment;
 import com.google.android.material.shape.ShapePath;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class BottomAppBarTopEdgeTreatment extends EdgeTreatment implements Cloneable {
     private float cradleVerticalOffset;
     private float fabCornerSize = -1.0f;
@@ -19,7 +18,7 @@ public class BottomAppBarTopEdgeTreatment extends EdgeTreatment implements Clone
         this.fabMargin = f;
         this.roundedCornerRadius = f2;
         setCradleVerticalOffset(f3);
-        this.horizontalOffset = BitmapDescriptorFactory.HUE_RED;
+        this.horizontalOffset = 0.0f;
     }
 
     @Override // com.google.android.material.shape.EdgeTreatment
@@ -27,8 +26,8 @@ public class BottomAppBarTopEdgeTreatment extends EdgeTreatment implements Clone
         float f4;
         float f5;
         float f6 = this.fabDiameter;
-        if (f6 == BitmapDescriptorFactory.HUE_RED) {
-            shapePath.lineTo(f, BitmapDescriptorFactory.HUE_RED);
+        if (f6 == 0.0f) {
+            shapePath.lineTo(f, 0.0f);
             return;
         }
         float f7 = ((this.fabMargin * 2.0f) + f6) / 2.0f;
@@ -36,7 +35,7 @@ public class BottomAppBarTopEdgeTreatment extends EdgeTreatment implements Clone
         float f9 = f2 + this.horizontalOffset;
         float f10 = (this.cradleVerticalOffset * f3) + ((1.0f - f3) * f7);
         if (f10 / f7 >= 1.0f) {
-            shapePath.lineTo(f, BitmapDescriptorFactory.HUE_RED);
+            shapePath.lineTo(f, 0.0f);
             return;
         }
         float f11 = this.fabCornerSize;
@@ -56,9 +55,9 @@ public class BottomAppBarTopEdgeTreatment extends EdgeTreatment implements Clone
         float f16 = f9 + fSqrt;
         float degrees = (float) Math.toDegrees(Math.atan(fSqrt / f14));
         float f17 = (90.0f - degrees) + f5;
-        shapePath.lineTo(f15, BitmapDescriptorFactory.HUE_RED);
+        shapePath.lineTo(f15, 0.0f);
         float f18 = f8 * 2.0f;
-        shapePath.addArc(f15 - f8, BitmapDescriptorFactory.HUE_RED, f15 + f8, f18, 270.0f, degrees);
+        shapePath.addArc(f15 - f8, 0.0f, f15 + f8, f18, 270.0f, degrees);
         if (z) {
             shapePath.addArc(f9 - f7, (-f7) - f4, f9 + f7, f7 - f4, 180.0f - f17, (f17 * 2.0f) - 180.0f);
         } else {
@@ -72,8 +71,8 @@ public class BottomAppBarTopEdgeTreatment extends EdgeTreatment implements Clone
             float f24 = this.fabMargin;
             shapePath.addArc(f22 - (f20 + f24), -(f12 + f24), f22, f24 + f12, 90.0f, f17 - 90.0f);
         }
-        shapePath.addArc(f16 - f8, BitmapDescriptorFactory.HUE_RED, f16 + f8, f18, 270.0f - degrees, degrees);
-        shapePath.lineTo(f, BitmapDescriptorFactory.HUE_RED);
+        shapePath.addArc(f16 - f8, 0.0f, f16 + f8, f18, 270.0f - degrees, degrees);
+        shapePath.lineTo(f, 0.0f);
     }
 
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
@@ -100,7 +99,7 @@ public class BottomAppBarTopEdgeTreatment extends EdgeTreatment implements Clone
     }
 
     void setCradleVerticalOffset(float f) {
-        if (f < BitmapDescriptorFactory.HUE_RED) {
+        if (f < 0.0f) {
             throw new IllegalArgumentException("cradleVerticalOffset must be positive.");
         }
         this.cradleVerticalOffset = f;

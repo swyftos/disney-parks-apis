@@ -33,7 +33,7 @@ import org.junit.rules.TestRule;
 import org.junit.runner.Description;
 import org.junit.runners.model.Statement;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @Beta
 public class ProviderTestRule implements TestRule {
     private final DelegatingContext context;
@@ -58,7 +58,6 @@ public class ProviderTestRule implements TestRule {
         return this.resolver;
     }
 
-    @Override // org.junit.rules.TestRule
     public Statement apply(Statement statement, Description description) {
         return new ProviderStatement(statement);
     }
@@ -148,11 +147,11 @@ public class ProviderTestRule implements TestRule {
                         throw th;
                     }
                 }
-            } catch (Throwable th2) {
-                th = th2;
+            } catch (IOException e2) {
+                e = e2;
             }
-        } catch (IOException e2) {
-            e = e2;
+        } catch (Throwable th2) {
+            th = th2;
         }
     }
 
@@ -305,7 +304,6 @@ public class ProviderTestRule implements TestRule {
             this.base = statement;
         }
 
-        @Override // org.junit.runners.model.Statement
         public void evaluate() {
             try {
                 ProviderTestRule.this.setUpProviders();

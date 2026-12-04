@@ -6,7 +6,7 @@ import com.google.android.gms.maps.model.PolygonOptions;
 import com.google.android.gms.maps.model.PolylineOptions;
 import java.util.Observable;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public abstract class Style extends Observable {
     protected MarkerOptions mMarkerOptions = new MarkerOptions();
     protected PolygonOptions mPolygonOptions;

@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class PushProviders {
     private final AirshipConfigOptions airshipConfigOptions;
@@ -36,7 +36,7 @@ public class PushProviders {
     private void init(Context context) {
         List<PushProvider> listCreateProviders = createProviders();
         if (listCreateProviders.isEmpty()) {
-            UALog.m1754w("No push providers found!. Make sure to install either `urbanairship-fcm` or `urbanairship-adm`.", new Object[0]);
+            UALog.w("No push providers found!. Make sure to install either `urbanairship-fcm` or `urbanairship-adm`.", new Object[0]);
             return;
         }
         for (PushProvider pushProvider : listCreateProviders) {
@@ -54,7 +54,7 @@ public class PushProviders {
         if (pushProvider instanceof AirshipVersionInfo) {
             AirshipVersionInfo airshipVersionInfo = (AirshipVersionInfo) pushProvider;
             if (!UAirship.getVersion().equals(airshipVersionInfo.getAirshipVersion())) {
-                UALog.m1744e("Provider: %s version %s does not match the SDK version %s. Make sure all Airship dependencies are the same version.", pushProvider, airshipVersionInfo.getAirshipVersion(), UAirship.getVersion());
+                UALog.e("Provider: %s version %s does not match the SDK version %s. Make sure all Airship dependencies are the same version.", pushProvider, airshipVersionInfo.getAirshipVersion(), UAirship.getVersion());
                 return false;
             }
         }
@@ -63,14 +63,14 @@ public class PushProviders {
         switch (deliveryType) {
             case "adm":
                 if (pushProvider.getPlatform() != 1) {
-                    UALog.m1744e("Invalid Provider: %s. ADM delivery is only available for Amazon platforms.", pushProvider);
+                    UALog.e("Invalid Provider: %s. ADM delivery is only available for Amazon platforms.", pushProvider);
                     return false;
                 }
                 return true;
             case "fcm":
             case "hms":
                 if (pushProvider.getPlatform() != 2) {
-                    UALog.m1744e("Invalid Provider: %s. %s delivery is only available for Android platforms.", pushProvider.getDeliveryType(), pushProvider);
+                    UALog.e("Invalid Provider: %s. %s delivery is only available for Android platforms.", pushProvider.getDeliveryType(), pushProvider);
                     return false;
                 }
                 return true;
@@ -93,25 +93,25 @@ public class PushProviders {
                 try {
                     pushProvider = (PushProvider) Class.forName(str).newInstance();
                     try {
-                        UALog.m1751v("Found provider: %s", pushProvider);
+                        UALog.v("Found provider: %s", pushProvider);
                     } catch (IllegalAccessException e3) {
                         e2 = e3;
-                        UALog.m1746e(e2, "Unable to create provider %s", str);
+                        UALog.e(e2, "Unable to create provider %s", str);
                     } catch (InstantiationException e4) {
                         e = e4;
-                        UALog.m1746e(e, "Unable to create provider %s", str);
+                        UALog.e(e, "Unable to create provider %s", str);
                     }
-                } catch (IllegalAccessException e5) {
-                    pushProvider = null;
-                    e2 = e5;
-                } catch (InstantiationException e6) {
-                    pushProvider = null;
-                    e = e6;
+                } catch (ClassNotFoundException unused) {
                 }
-                if (pushProvider != null) {
-                    arrayList.add(pushProvider);
-                }
-            } catch (ClassNotFoundException unused) {
+            } catch (IllegalAccessException e5) {
+                pushProvider = null;
+                e2 = e5;
+            } catch (InstantiationException e6) {
+                pushProvider = null;
+                e = e6;
+            }
+            if (pushProvider != null) {
+                arrayList.add(pushProvider);
             }
         }
         return arrayList;
@@ -181,8 +181,8 @@ public class PushProviders {
             this.config = airshipConfigOptions;
         }
 
-        @Override // com.urbanairship.base.Supplier
-        public synchronized PushProviders get() {
+        /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+        public synchronized PushProviders m540get() {
             try {
                 if (this.pushProviders == null) {
                     this.pushProviders = PushProviders.load(this.context, this.config);

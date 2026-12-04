@@ -1,13 +1,12 @@
 package com.google.common.collect;
 
-import ch.qos.logback.core.CoreConstants;
 import com.google.common.base.Objects;
 import com.google.common.base.Preconditions;
+import com.microsoft.appcenter.Constants;
 import java.io.Serializable;
 import java.util.Comparator;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class GeneralRange implements Serializable {
     private final Comparator comparator;
     private final boolean hasLowerBound;
@@ -148,14 +147,14 @@ final class GeneralRange implements Serializable {
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append(this.comparator);
-        sb.append(":");
+        sb.append(Constants.COMMON_SCHEMA_PREFIX_SEPARATOR);
         BoundType boundType = this.lowerBoundType;
         BoundType boundType2 = BoundType.CLOSED;
-        sb.append(boundType == boundType2 ? AbstractJsonLexerKt.BEGIN_LIST : CoreConstants.LEFT_PARENTHESIS_CHAR);
+        sb.append(boundType == boundType2 ? '[' : '(');
         sb.append(this.hasLowerBound ? this.lowerEndpoint : "-∞");
         sb.append(',');
         sb.append(this.hasUpperBound ? this.upperEndpoint : "∞");
-        sb.append(this.upperBoundType == boundType2 ? AbstractJsonLexerKt.END_LIST : CoreConstants.RIGHT_PARENTHESIS_CHAR);
+        sb.append(this.upperBoundType == boundType2 ? ']' : ')');
         return sb.toString();
     }
 

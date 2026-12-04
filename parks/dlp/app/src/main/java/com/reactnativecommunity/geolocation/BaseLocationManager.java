@@ -10,7 +10,7 @@ import com.facebook.react.bridge.WritableMap;
 import com.facebook.react.modules.core.DeviceEventManagerModule;
 import com.urbanairship.audience.AudienceOverridesProvider;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public abstract class BaseLocationManager {
     protected static final float RCT_DEFAULT_LOCATION_ACCURACY = 100.0f;
     public ReactApplicationContext mReactContext;
@@ -79,7 +79,7 @@ public abstract class BaseLocationManager {
     }
 
     protected void emitError(int i, String str) {
-        ((DeviceEventManagerModule.RCTDeviceEventEmitter) this.mReactContext.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class)).emit("geolocationError", PositionError.buildError(i, str));
+        this.mReactContext.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class).emit("geolocationError", PositionError.buildError(i, str));
     }
 
     protected static class LocationOptions {

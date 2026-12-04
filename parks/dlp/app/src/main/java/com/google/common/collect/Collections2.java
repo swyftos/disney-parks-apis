@@ -6,7 +6,7 @@ import com.google.common.base.Preconditions;
 import com.google.common.base.Predicate;
 import com.google.common.base.Predicates;
 import com.google.common.math.IntMath;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
+import com.tagcommander.lib.p000serverside.schemas.TCEventPropertiesNames;
 import java.util.AbstractCollection;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -16,9 +16,8 @@ import java.util.Comparator;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Objects;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible
 public final class Collections2 {
     public static <E> Collection<E> filter(Collection<E> collection, Predicate<? super E> predicate) {
@@ -204,7 +203,7 @@ public final class Collections2 {
 
     static String toStringImpl(Collection collection) {
         StringBuilder sbNewStringBuilderForCollection = newStringBuilderForCollection(collection.size());
-        sbNewStringBuilderForCollection.append(AbstractJsonLexerKt.BEGIN_LIST);
+        sbNewStringBuilderForCollection.append('[');
         boolean z = true;
         for (Object obj : collection) {
             if (!z) {
@@ -217,7 +216,7 @@ public final class Collections2 {
             }
             z = false;
         }
-        sbNewStringBuilderForCollection.append(AbstractJsonLexerKt.END_LIST);
+        sbNewStringBuilderForCollection.append(']');
         return sbNewStringBuilderForCollection.toString();
     }
 
@@ -388,33 +387,27 @@ public final class Collections2 {
     }
 
     private static class PermutationIterator extends AbstractIterator {
-
-        /* JADX INFO: renamed from: c */
-        final int[] f3540c;
-
-        /* JADX INFO: renamed from: j */
-        int f3541j;
+        final int[] c;
+        int j;
         final List list;
-
-        /* JADX INFO: renamed from: o */
-        final int[] f3542o;
+        final int[] o;
 
         PermutationIterator(List list) {
             this.list = new ArrayList(list);
             int size = list.size();
             int[] iArr = new int[size];
-            this.f3540c = iArr;
+            this.c = iArr;
             int[] iArr2 = new int[size];
-            this.f3542o = iArr2;
+            this.o = iArr2;
             Arrays.fill(iArr, 0);
             Arrays.fill(iArr2, 1);
-            this.f3541j = Integer.MAX_VALUE;
+            this.j = Integer.MAX_VALUE;
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
         @Override // com.google.common.collect.AbstractIterator
         public List computeNext() {
-            if (this.f3541j <= 0) {
+            if (this.j <= 0) {
                 return (List) endOfData();
             }
             ImmutableList immutableListCopyOf = ImmutableList.copyOf((Collection) this.list);
@@ -424,21 +417,21 @@ public final class Collections2 {
 
         void calculateNextPermutation() {
             int size = this.list.size() - 1;
-            this.f3541j = size;
+            this.j = size;
             if (size == -1) {
                 return;
             }
             int i = 0;
             while (true) {
-                int[] iArr = this.f3540c;
-                int i2 = this.f3541j;
+                int[] iArr = this.c;
+                int i2 = this.j;
                 int i3 = iArr[i2];
-                int i4 = this.f3542o[i2] + i3;
+                int i4 = this.o[i2] + i3;
                 if (i4 < 0) {
                     switchDirection();
                 } else if (i4 != i2 + 1) {
                     Collections.swap(this.list, (i2 - i3) + i, (i2 - i4) + i);
-                    this.f3540c[this.f3541j] = i4;
+                    this.c[this.j] = i4;
                     return;
                 } else {
                     if (i2 == 0) {
@@ -451,10 +444,10 @@ public final class Collections2 {
         }
 
         void switchDirection() {
-            int[] iArr = this.f3542o;
-            int i = this.f3541j;
+            int[] iArr = this.o;
+            int i = this.j;
             iArr[i] = -iArr[i];
-            this.f3541j = i - 1;
+            this.j = i - 1;
         }
     }
 

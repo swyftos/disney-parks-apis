@@ -10,7 +10,7 @@ import com.google.common.base.Charsets;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class AppInfoTableDecoder extends SimpleMetadataDecoder {
     public static final int APPLICATION_INFORMATION_TABLE_ID = 116;

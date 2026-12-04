@@ -2,7 +2,7 @@ package com.fasterxml.jackson.annotation;
 
 import java.util.UUID;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class ObjectIdGenerators {
 
     public static abstract class None extends ObjectIdGenerator<Object> {

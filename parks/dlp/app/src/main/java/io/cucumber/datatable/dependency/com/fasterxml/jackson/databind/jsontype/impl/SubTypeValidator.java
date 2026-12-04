@@ -8,7 +8,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class SubTypeValidator {
     protected static final Set<String> DEFAULT_NO_DESER_CLASS_NAMES;
     protected static final String PREFIX_C3P0 = "com.mchange.v2.c3p0.";

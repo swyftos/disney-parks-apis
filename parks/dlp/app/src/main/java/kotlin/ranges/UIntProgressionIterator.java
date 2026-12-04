@@ -6,7 +6,7 @@ import kotlin.UInt;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.markers.KMappedMarker;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class UIntProgressionIterator implements Iterator, KMappedMarker {
     private final int finalElement;
     private boolean hasNext;
@@ -30,13 +30,13 @@ final class UIntProgressionIterator implements Iterator, KMappedMarker {
             z = true;
         }
         this.hasNext = z;
-        this.step = UInt.m5312constructorimpl(i3);
+        this.step = UInt.m251constructorimpl(i3);
         this.next = this.hasNext ? i : i2;
     }
 
     @Override // java.util.Iterator
     public /* bridge */ /* synthetic */ Object next() {
-        return UInt.m5311boximpl(m5688nextpVg5ArA());
+        return UInt.m250boximpl(m627nextpVg5ArA());
     }
 
     @Override // java.util.Iterator
@@ -45,7 +45,7 @@ final class UIntProgressionIterator implements Iterator, KMappedMarker {
     }
 
     /* JADX INFO: renamed from: next-pVg5ArA, reason: not valid java name */
-    public int m5688nextpVg5ArA() {
+    public int m627nextpVg5ArA() {
         int i = this.next;
         if (i == this.finalElement) {
             if (!this.hasNext) {
@@ -53,7 +53,7 @@ final class UIntProgressionIterator implements Iterator, KMappedMarker {
             }
             this.hasNext = false;
         } else {
-            this.next = UInt.m5312constructorimpl(this.step + i);
+            this.next = UInt.m251constructorimpl(this.step + i);
         }
         return i;
     }

@@ -8,12 +8,10 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY})
 public final class DisplayArgsLoader implements Parcelable {
-
-    /* JADX INFO: renamed from: id */
-    private final String f3727id;
+    private final String id;
     private static final Map cached = new HashMap();
     public static final Parcelable.Creator<DisplayArgsLoader> CREATOR = new Parcelable.Creator() { // from class: com.urbanairship.android.layout.display.DisplayArgsLoader.1
         @Override // android.os.Parcelable.Creator
@@ -33,11 +31,11 @@ public final class DisplayArgsLoader implements Parcelable {
     }
 
     private DisplayArgsLoader(String str) {
-        this.f3727id = str;
+        this.id = str;
     }
 
     private DisplayArgsLoader(Parcel parcel) {
-        this.f3727id = parcel.readString();
+        this.id = parcel.readString();
     }
 
     public static DisplayArgsLoader newLoader(@NonNull DisplayArgs displayArgs) {
@@ -47,12 +45,12 @@ public final class DisplayArgsLoader implements Parcelable {
     }
 
     public void dispose() {
-        cached.remove(this.f3727id);
+        cached.remove(this.id);
     }
 
     @NonNull
     public DisplayArgs getDisplayArgs() throws LoadException {
-        DisplayArgs displayArgs = (DisplayArgs) cached.get(this.f3727id);
+        DisplayArgs displayArgs = (DisplayArgs) cached.get(this.id);
         if (displayArgs != null) {
             return displayArgs;
         }
@@ -61,7 +59,7 @@ public final class DisplayArgsLoader implements Parcelable {
 
     @Override // android.os.Parcelable
     public void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.f3727id);
+        parcel.writeString(this.id);
     }
 
     public static class LoadException extends Exception {

@@ -1,6 +1,5 @@
 package kotlin.reflect.jvm.internal.impl.descriptors;
 
-import ch.qos.logback.core.CoreConstants;
 import java.util.List;
 import java.util.Map;
 import kotlin.Pair;
@@ -11,7 +10,7 @@ import kotlin.reflect.jvm.internal.impl.name.Name;
 import kotlin.reflect.jvm.internal.impl.types.model.SimpleTypeMarker;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nMultiFieldValueClassRepresentation.kt\nKotlin\n*S Kotlin\n*F\n+ 1 MultiFieldValueClassRepresentation.kt\norg/jetbrains/kotlin/descriptors/MultiFieldValueClassRepresentation\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,24:1\n1#2:25\n*E\n"})
 public final class MultiFieldValueClassRepresentation<Type extends SimpleTypeMarker> extends ValueClassRepresentation<Type> {
     private final Map map;
@@ -23,10 +22,10 @@ public final class MultiFieldValueClassRepresentation<Type extends SimpleTypeMar
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public MultiFieldValueClassRepresentation(@NotNull List<? extends Pair<Name, ? extends Type>> underlyingPropertyNamesToTypes) {
+    public MultiFieldValueClassRepresentation(@NotNull List<? extends Pair<Name, ? extends Type>> list) {
         super(null);
-        Intrinsics.checkNotNullParameter(underlyingPropertyNamesToTypes, "underlyingPropertyNamesToTypes");
-        this.underlyingPropertyNamesToTypes = underlyingPropertyNamesToTypes;
+        Intrinsics.checkNotNullParameter(list, "underlyingPropertyNamesToTypes");
+        this.underlyingPropertyNamesToTypes = list;
         Map map = MapsKt.toMap(getUnderlyingPropertyNamesToTypes());
         if (map.size() == getUnderlyingPropertyNamesToTypes().size()) {
             this.map = map;
@@ -43,6 +42,6 @@ public final class MultiFieldValueClassRepresentation<Type extends SimpleTypeMar
 
     @NotNull
     public String toString() {
-        return "MultiFieldValueClassRepresentation(underlyingPropertyNamesToTypes=" + getUnderlyingPropertyNamesToTypes() + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+        return "MultiFieldValueClassRepresentation(underlyingPropertyNamesToTypes=" + getUnderlyingPropertyNamesToTypes() + ')';
     }
 }

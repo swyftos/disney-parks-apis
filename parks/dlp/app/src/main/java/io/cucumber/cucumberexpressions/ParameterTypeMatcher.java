@@ -2,7 +2,7 @@ package io.cucumber.cucumberexpressions;
 
 import java.util.regex.Matcher;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 class ParameterTypeMatcher implements Comparable {
     private final Matcher matcher;
     private final ParameterType parameterType;

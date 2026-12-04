@@ -5,7 +5,7 @@ import androidx.annotation.NonNull;
 import androidx.core.util.Preconditions;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class AudioUtils {
     public static int channelCountToChannelConfig(int i) {
         return i == 1 ? 16 : 12;

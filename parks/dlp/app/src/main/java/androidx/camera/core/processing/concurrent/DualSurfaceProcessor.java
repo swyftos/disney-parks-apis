@@ -29,7 +29,7 @@ import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.atomic.AtomicBoolean;
 import kotlin.jvm.functions.Function3;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class DualSurfaceProcessor implements SurfaceProcessorInternal, SurfaceTexture.OnFrameAvailableListener {
     private final Executor mGlExecutor;
     final Handler mGlHandler;
@@ -186,7 +186,7 @@ public class DualSurfaceProcessor implements SurfaceProcessorInternal, SurfaceTe
                 try {
                     this.mGlRenderer.render(surfaceTexture.getTimestamp(), surface, surfaceOutput, this.mPrimarySurfaceTexture, this.mSecondarySurfaceTexture);
                 } catch (RuntimeException e) {
-                    Logger.m31e("DualSurfaceProcessor", "Failed to render with OpenGL.", e);
+                    Logger.e("DualSurfaceProcessor", "Failed to render with OpenGL.", e);
                 }
             }
         }
@@ -251,7 +251,7 @@ public class DualSurfaceProcessor implements SurfaceProcessorInternal, SurfaceTe
                 }
             });
         } catch (RejectedExecutionException e) {
-            Logger.m35w("DualSurfaceProcessor", "Unable to executor runnable", e);
+            Logger.w("DualSurfaceProcessor", "Unable to executor runnable", e);
             runnable2.run();
         }
     }
@@ -279,7 +279,6 @@ public class DualSurfaceProcessor implements SurfaceProcessorInternal, SurfaceTe
 
     public static class Factory {
         private static Function3 sSupplier = new Function3() { // from class: androidx.camera.core.processing.concurrent.DualSurfaceProcessor$Factory$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function3
             public final Object invoke(Object obj, Object obj2, Object obj3) {
                 return new DualSurfaceProcessor((DynamicRange) obj, (CompositionSettings) obj2, (CompositionSettings) obj3);
             }

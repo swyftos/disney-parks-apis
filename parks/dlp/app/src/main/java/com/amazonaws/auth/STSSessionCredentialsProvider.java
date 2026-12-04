@@ -7,7 +7,7 @@ import com.amazonaws.services.securitytoken.model.Credentials;
 import com.amazonaws.services.securitytoken.model.GetSessionTokenRequest;
 import java.util.Date;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class STSSessionCredentialsProvider implements AWSCredentialsProvider {
     public static final int DEFAULT_DURATION_SECONDS = 3600;
     private final AWSSecurityTokenService securityTokenService;

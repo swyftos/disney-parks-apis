@@ -1,7 +1,6 @@
 package androidx.test.runner.internal.deps.desugar;
 
 import ch.qos.logback.core.CoreConstants;
-import com.urbanairship.reactnative.ReactMessageView;
 import java.io.Closeable;
 import java.io.PrintStream;
 import java.io.PrintWriter;
@@ -13,7 +12,7 @@ import java.util.List;
 import java.util.Vector;
 import java.util.concurrent.ConcurrentHashMap;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class ThrowableExtension {
     static final int API_LEVEL;
     static final AbstractDesugaringStrategy STRATEGY;
@@ -99,7 +98,7 @@ public final class ThrowableExtension {
                 return;
             }
             try {
-                obj.getClass().getMethod(ReactMessageView.EVENT_CLOSE, new Class[0]).invoke(obj, new Object[0]);
+                obj.getClass().getMethod("close", new Class[0]).invoke(obj, new Object[0]);
             } catch (ExceptionInInitializerError | IllegalAccessException | IllegalArgumentException e) {
                 String strValueOf = String.valueOf(obj.getClass());
                 StringBuilder sb = new StringBuilder(strValueOf.length() + 24);

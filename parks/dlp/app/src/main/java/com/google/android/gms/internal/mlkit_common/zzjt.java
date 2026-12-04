@@ -1,9 +1,10 @@
 package com.google.android.gms.internal.mlkit_common;
 
+import com.facebook.react.devsupport.StackTraceHelper;
 import com.google.firebase.encoders.FieldDescriptor;
 import com.google.firebase.encoders.ObjectEncoder;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzjt implements ObjectEncoder {
     static final zzjt zza = new zzjt();
 
@@ -12,7 +13,7 @@ final class zzjt implements ObjectEncoder {
         zzay zzayVar = new zzay();
         zzayVar.zza(1);
         builder.withProperty(zzayVar.zzb()).build();
-        FieldDescriptor.Builder builder2 = FieldDescriptor.builder("name");
+        FieldDescriptor.Builder builder2 = FieldDescriptor.builder(StackTraceHelper.NAME_KEY);
         zzay zzayVar2 = new zzay();
         zzayVar2.zza(2);
         builder2.withProperty(zzayVar2.zzb()).build();
@@ -41,7 +42,6 @@ final class zzjt implements ObjectEncoder {
     private zzjt() {
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoder
     public final /* bridge */ /* synthetic */ void encode(Object obj, Object obj2) {
         throw null;
     }

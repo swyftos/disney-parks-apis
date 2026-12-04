@@ -10,10 +10,9 @@ import androidx.camera.core.SafeCloseImageReaderProxy;
 import androidx.camera.core.internal.utils.ImageUtil;
 import androidx.camera.core.processing.Operation;
 import androidx.camera.core.processing.Packet;
-import com.facebook.imagepipeline.common.RotationOptions;
 import java.nio.ByteBuffer;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class Image2Bitmap implements Operation<Packet<ImageProxy>, Bitmap> {
     @Override // androidx.camera.core.processing.Operation
     @NonNull
@@ -25,7 +24,7 @@ public class Image2Bitmap implements Operation<Packet<ImageProxy>, Bitmap> {
             try {
                 if (packet.getFormat() == 35) {
                     ImageProxy data = packet.getData();
-                    boolean z = packet.getRotationDegrees() % RotationOptions.ROTATE_180 != 0;
+                    boolean z = packet.getRotationDegrees() % 180 != 0;
                     safeCloseImageReaderProxy = new SafeCloseImageReaderProxy(ImageReaderProxys.createIsolatedReader(z ? data.getHeight() : data.getWidth(), z ? data.getWidth() : data.getHeight(), 1, 2));
                     try {
                         ImageProxy imageProxyConvertYUVToRGB = ImageProcessingUtil.convertYUVToRGB(data, safeCloseImageReaderProxy, ByteBuffer.allocateDirect(data.getWidth() * data.getHeight() * 4), packet.getRotationDegrees(), false);

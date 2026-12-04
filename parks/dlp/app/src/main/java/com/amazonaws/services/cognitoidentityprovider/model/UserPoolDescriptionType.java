@@ -3,27 +3,25 @@ package com.amazonaws.services.cognitoidentityprovider.model;
 import java.io.Serializable;
 import java.util.Date;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class UserPoolDescriptionType implements Serializable {
     private Date creationDate;
-
-    /* JADX INFO: renamed from: id */
-    private String f364id;
+    private String id;
     private LambdaConfigType lambdaConfig;
     private Date lastModifiedDate;
     private String name;
     private String status;
 
     public String getId() {
-        return this.f364id;
+        return this.id;
     }
 
     public void setId(String str) {
-        this.f364id = str;
+        this.id = str;
     }
 
     public UserPoolDescriptionType withId(String str) {
-        this.f364id = str;
+        this.id = str;
         return this;
     }
 

@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class OrchestrationListenerManager {
     public static final String KEY_TEST_EVENT = "TestEvent";
     private final Instrumentation instrumentation;
@@ -79,7 +79,7 @@ public final class OrchestrationListenerManager {
         if (BundleJUnitUtils.getDescription(bundle) != null) {
             this.lastDescription = BundleJUnitUtils.getDescription(bundle);
         }
-        int i = C14621.f167x9b59c564[TestEvent.valueOf(bundle.getString(KEY_TEST_EVENT)).ordinal()];
+        int i = AnonymousClass1.$SwitchMap$androidx$test$orchestrator$listeners$OrchestrationListenerManager$TestEvent[TestEvent.valueOf(bundle.getString(KEY_TEST_EVENT)).ordinal()];
         if (i == 1) {
             this.markTerminationAsFailure = true;
         } else if (i == 2) {
@@ -92,48 +92,46 @@ public final class OrchestrationListenerManager {
         }
     }
 
-    /* JADX INFO: renamed from: androidx.test.orchestrator.listeners.OrchestrationListenerManager$1 */
-    static /* synthetic */ class C14621 {
-
-        /* JADX INFO: renamed from: $SwitchMap$androidx$test$orchestrator$listeners$OrchestrationListenerManager$TestEvent */
-        static final /* synthetic */ int[] f167x9b59c564;
+    /* JADX INFO: renamed from: androidx.test.orchestrator.listeners.OrchestrationListenerManager$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
+        static final /* synthetic */ int[] $SwitchMap$androidx$test$orchestrator$listeners$OrchestrationListenerManager$TestEvent;
 
         static {
             int[] iArr = new int[TestEvent.values().length];
-            f167x9b59c564 = iArr;
+            $SwitchMap$androidx$test$orchestrator$listeners$OrchestrationListenerManager$TestEvent = iArr;
             try {
                 iArr[TestEvent.TEST_RUN_STARTED.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f167x9b59c564[TestEvent.TEST_FAILURE.ordinal()] = 2;
+                $SwitchMap$androidx$test$orchestrator$listeners$OrchestrationListenerManager$TestEvent[TestEvent.TEST_FAILURE.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                f167x9b59c564[TestEvent.TEST_RUN_FINISHED.ordinal()] = 3;
+                $SwitchMap$androidx$test$orchestrator$listeners$OrchestrationListenerManager$TestEvent[TestEvent.TEST_RUN_FINISHED.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
             try {
-                f167x9b59c564[TestEvent.TEST_STARTED.ordinal()] = 4;
+                $SwitchMap$androidx$test$orchestrator$listeners$OrchestrationListenerManager$TestEvent[TestEvent.TEST_STARTED.ordinal()] = 4;
             } catch (NoSuchFieldError unused4) {
             }
             try {
-                f167x9b59c564[TestEvent.TEST_FINISHED.ordinal()] = 5;
+                $SwitchMap$androidx$test$orchestrator$listeners$OrchestrationListenerManager$TestEvent[TestEvent.TEST_FINISHED.ordinal()] = 5;
             } catch (NoSuchFieldError unused5) {
             }
             try {
-                f167x9b59c564[TestEvent.TEST_ASSUMPTION_FAILURE.ordinal()] = 6;
+                $SwitchMap$androidx$test$orchestrator$listeners$OrchestrationListenerManager$TestEvent[TestEvent.TEST_ASSUMPTION_FAILURE.ordinal()] = 6;
             } catch (NoSuchFieldError unused6) {
             }
             try {
-                f167x9b59c564[TestEvent.TEST_IGNORED.ordinal()] = 7;
+                $SwitchMap$androidx$test$orchestrator$listeners$OrchestrationListenerManager$TestEvent[TestEvent.TEST_IGNORED.ordinal()] = 7;
             } catch (NoSuchFieldError unused7) {
             }
         }
     }
 
     private void handleNotificationForListener(OrchestrationRunListener orchestrationRunListener, Bundle bundle) {
-        switch (C14621.f167x9b59c564[TestEvent.valueOf(bundle.getString(KEY_TEST_EVENT)).ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$androidx$test$orchestrator$listeners$OrchestrationListenerManager$TestEvent[TestEvent.valueOf(bundle.getString(KEY_TEST_EVENT)).ordinal()]) {
             case 1:
                 orchestrationRunListener.testRunStarted(BundleJUnitUtils.getDescription(bundle));
                 break;

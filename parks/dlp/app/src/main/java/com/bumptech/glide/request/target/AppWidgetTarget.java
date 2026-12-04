@@ -11,7 +11,7 @@ import androidx.annotation.Nullable;
 import com.bumptech.glide.request.transition.Transition;
 import com.bumptech.glide.util.Preconditions;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class AppWidgetTarget extends CustomTarget<Bitmap> {
     private final ComponentName componentName;
     private final Context context;

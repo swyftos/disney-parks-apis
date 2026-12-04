@@ -7,7 +7,7 @@ import androidx.camera.camera2.internal.compat.CameraCharacteristicsCompat;
 import androidx.camera.core.impl.StreamSpec;
 import androidx.camera.core.internal.compat.quirk.AeFpsRangeQuirk;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class AeFpsRangeLegacyQuirk implements AeFpsRangeQuirk {
     private final Range mAeFpsRange;
 

@@ -4,17 +4,16 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 import androidx.annotation.WorkerThread;
-import com.facebook.hermes.intl.Constants;
 import com.google.android.gms.common.annotation.KeepForSdk;
 import com.google.android.gms.common.internal.GmsLogger;
 import com.google.android.gms.common.internal.Preconditions;
 import com.google.mlkit.common.MlKitException;
+import com.google.mlkit.common.sdkinternal.Constants;
 import com.google.mlkit.common.sdkinternal.MlKitContext;
 import com.google.mlkit.common.sdkinternal.ModelType;
-import io.reactivex.annotations.SchedulerSupport;
 import java.io.File;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @KeepForSdk
 public class ModelFileHelper {
 
@@ -29,8 +28,8 @@ public class ModelFileHelper {
 
     @NonNull
     @VisibleForTesting
-    public static final String zzb = String.format("com.google.mlkit.%s.models", SchedulerSupport.CUSTOM);
-    static final String zzc = String.format("com.google.mlkit.%s.models", Constants.SENSITIVITY_BASE);
+    public static final String zzb = String.format("com.google.mlkit.%s.models", "custom");
+    static final String zzc = String.format("com.google.mlkit.%s.models", "base");
 
     public ModelFileHelper(@NonNull MlKitContext mlKitContext) {
         this.zze = mlKitContext;
@@ -39,7 +38,7 @@ public class ModelFileHelper {
     private final File zzc(String str, ModelType modelType, boolean z) throws MlKitException {
         File modelDirUnsafe = getModelDirUnsafe(str, modelType, z);
         if (!modelDirUnsafe.exists()) {
-            zzd.m1441d("ModelFileHelper", "model folder does not exist, creating one: ".concat(String.valueOf(modelDirUnsafe.getAbsolutePath())));
+            zzd.d("ModelFileHelper", "model folder does not exist, creating one: ".concat(String.valueOf(modelDirUnsafe.getAbsolutePath())));
             if (!modelDirUnsafe.mkdirs()) {
                 throw new MlKitException("Failed to create model folder: ".concat(String.valueOf(modelDirUnsafe)), 13);
             }
@@ -87,7 +86,7 @@ public class ModelFileHelper {
         if (deleteRecursively(fileZzc)) {
             return;
         }
-        zzd.m1443e("ModelFileHelper", "Failed to delete the temp labels file directory: ".concat(String.valueOf(fileZzc != null ? fileZzc.getAbsolutePath() : null)));
+        zzd.e("ModelFileHelper", "Failed to delete the temp labels file directory: ".concat(String.valueOf(fileZzc != null ? fileZzc.getAbsolutePath() : null)));
     }
 
     @KeepForSdk
@@ -100,7 +99,7 @@ public class ModelFileHelper {
                 try {
                     iMax = Math.max(iMax, Integer.parseInt(file2.getName()));
                 } catch (NumberFormatException unused) {
-                    zzd.m1441d("ModelFileHelper", "Contains non-integer file name ".concat(String.valueOf(file2.getName())));
+                    zzd.d("ModelFileHelper", "Contains non-integer file name ".concat(String.valueOf(file2.getName())));
                 }
             }
         }
@@ -154,7 +153,7 @@ public class ModelFileHelper {
             throw new MlKitException("Failed to delete the temp labels file: ".concat(String.valueOf(fileZzc.getAbsolutePath())), 13);
         }
         if (!fileZzc.exists()) {
-            zzd.m1441d("ModelFileHelper", "Temp labels folder does not exist, creating one: ".concat(String.valueOf(fileZzc.getAbsolutePath())));
+            zzd.d("ModelFileHelper", "Temp labels folder does not exist, creating one: ".concat(String.valueOf(fileZzc.getAbsolutePath())));
             if (!fileZzc.mkdirs()) {
                 throw new MlKitException("Failed to create a directory to hold the AutoML model's labels file.", 13);
             }
@@ -173,8 +172,8 @@ public class ModelFileHelper {
         if (!file.exists()) {
             return false;
         }
-        File file2 = new File(file, com.google.mlkit.common.sdkinternal.Constants.MODEL_FILE_NAME);
-        zzd.m1445i("ModelFileHelper", "Model file path: ".concat(String.valueOf(file2.getAbsolutePath())));
+        File file2 = new File(file, Constants.MODEL_FILE_NAME);
+        zzd.i("ModelFileHelper", "Model file path: ".concat(String.valueOf(file2.getAbsolutePath())));
         return file2.exists();
     }
 

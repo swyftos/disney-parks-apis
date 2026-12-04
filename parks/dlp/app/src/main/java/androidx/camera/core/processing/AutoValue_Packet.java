@@ -6,7 +6,7 @@ import android.util.Size;
 import androidx.camera.core.impl.CameraCaptureResult;
 import androidx.camera.core.impl.utils.Exif;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class AutoValue_Packet extends Packet {
     private final CameraCaptureResult cameraCaptureResult;
     private final Rect cropRect;

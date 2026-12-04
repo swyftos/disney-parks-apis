@@ -5,7 +5,6 @@ import android.content.Context;
 import android.content.res.Configuration;
 import androidx.annotation.NonNull;
 import androidx.annotation.VisibleForTesting;
-import com.amazonaws.services.p017s3.util.Mimetypes;
 import com.microsoft.appcenter.AbstractAppCenterService;
 import com.microsoft.appcenter.Constants;
 import com.microsoft.appcenter.channel.Channel;
@@ -49,7 +48,7 @@ import java.util.Map;
 import java.util.UUID;
 import org.json.JSONException;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class Crashes extends AbstractAppCenterService {
     public static final int ALWAYS_SEND = 2;
     public static final int DONT_SEND = 1;
@@ -677,7 +676,7 @@ public class Crashes extends AbstractAppCenterService {
                         }
                         if (minidumpFilePath != null) {
                             File file2 = new File(minidumpFilePath);
-                            errorAttachmentLogAttachmentWithBinary = ErrorAttachmentLog.attachmentWithBinary(FileManager.readBytes(file2), "minidump.dmp", Mimetypes.MIMETYPE_OCTET_STREAM);
+                            errorAttachmentLogAttachmentWithBinary = ErrorAttachmentLog.attachmentWithBinary(FileManager.readBytes(file2), "minidump.dmp", "application/octet-stream");
                             file = file2;
                         } else {
                             AppCenterLog.warn(Crashes.LOG_TAG, "NativeException found without minidump.");
@@ -747,7 +746,7 @@ public class Crashes extends AbstractAppCenterService {
         UUID id = managedErrorLog.getId();
         String string = id.toString();
         AppCenterLog.debug(LOG_TAG, "Saving uncaught exception.");
-        File file = new File(errorStorageDirectory, string + ".json");
+        File file = new File(errorStorageDirectory, string + ErrorLogHelper.ERROR_LOG_FILE_EXTENSION);
         FileManager.write(file, this.mLogSerializer.serializeLog(managedErrorLog));
         AppCenterLog.debug(LOG_TAG, "Saved JSON content for ingestion into " + file);
         File file2 = new File(errorStorageDirectory, string + ErrorLogHelper.THROWABLE_FILE_EXTENSION);

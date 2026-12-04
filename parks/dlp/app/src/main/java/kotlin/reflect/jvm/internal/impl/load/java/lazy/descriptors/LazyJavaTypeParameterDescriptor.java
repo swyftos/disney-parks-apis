@@ -22,27 +22,25 @@ import kotlin.reflect.jvm.internal.impl.types.TypeUsage;
 import kotlin.reflect.jvm.internal.impl.types.Variance;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nLazyJavaTypeParameterDescriptor.kt\nKotlin\n*S Kotlin\n*F\n+ 1 LazyJavaTypeParameterDescriptor.kt\norg/jetbrains/kotlin/load/java/lazy/descriptors/LazyJavaTypeParameterDescriptor\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,75:1\n1557#2:76\n1628#2,3:77\n*S KotlinDebug\n*F\n+ 1 LazyJavaTypeParameterDescriptor.kt\norg/jetbrains/kotlin/load/java/lazy/descriptors/LazyJavaTypeParameterDescriptor\n*L\n62#1:76\n62#1:77,3\n*E\n"})
 public final class LazyJavaTypeParameterDescriptor extends AbstractLazyTypeParameterDescriptor {
-
-    /* JADX INFO: renamed from: c */
-    private final LazyJavaResolverContext f3937c;
+    private final LazyJavaResolverContext c;
     private final JavaTypeParameter javaTypeParameter;
 
     @Override // kotlin.reflect.jvm.internal.impl.descriptors.impl.AbstractTypeParameterDescriptor
     /* JADX INFO: renamed from: reportSupertypeLoopError */
-    protected void mo5742reportSupertypeLoopError(@NotNull KotlinType type) {
-        Intrinsics.checkNotNullParameter(type, "type");
+    protected void mo36reportSupertypeLoopError(@NotNull KotlinType kotlinType) {
+        Intrinsics.checkNotNullParameter(kotlinType, "type");
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public LazyJavaTypeParameterDescriptor(@NotNull LazyJavaResolverContext c, @NotNull JavaTypeParameter javaTypeParameter, int i, @NotNull DeclarationDescriptor containingDeclaration) {
-        super(c.getStorageManager(), containingDeclaration, new LazyJavaAnnotations(c, javaTypeParameter, false, 4, null), javaTypeParameter.getName(), Variance.INVARIANT, false, i, SourceElement.NO_SOURCE, c.getComponents().getSupertypeLoopChecker());
-        Intrinsics.checkNotNullParameter(c, "c");
+    public LazyJavaTypeParameterDescriptor(@NotNull LazyJavaResolverContext lazyJavaResolverContext, @NotNull JavaTypeParameter javaTypeParameter, int i, @NotNull DeclarationDescriptor declarationDescriptor) {
+        super(lazyJavaResolverContext.getStorageManager(), declarationDescriptor, new LazyJavaAnnotations(lazyJavaResolverContext, javaTypeParameter, false, 4, null), javaTypeParameter.getName(), Variance.INVARIANT, false, i, SourceElement.NO_SOURCE, lazyJavaResolverContext.getComponents().getSupertypeLoopChecker());
+        Intrinsics.checkNotNullParameter(lazyJavaResolverContext, "c");
         Intrinsics.checkNotNullParameter(javaTypeParameter, "javaTypeParameter");
-        Intrinsics.checkNotNullParameter(containingDeclaration, "containingDeclaration");
-        this.f3937c = c;
+        Intrinsics.checkNotNullParameter(declarationDescriptor, "containingDeclaration");
+        this.c = lazyJavaResolverContext;
         this.javaTypeParameter = javaTypeParameter;
     }
 
@@ -55,24 +53,24 @@ public final class LazyJavaTypeParameterDescriptor extends AbstractLazyTypeParam
     private final List computeNotEnhancedBounds() {
         Collection<JavaClassifierType> upperBounds = this.javaTypeParameter.getUpperBounds();
         if (upperBounds.isEmpty()) {
-            SimpleType anyType = this.f3937c.getModule().getBuiltIns().getAnyType();
+            SimpleType anyType = this.c.getModule().getBuiltIns().getAnyType();
             Intrinsics.checkNotNullExpressionValue(anyType, "getAnyType(...)");
-            SimpleType nullableAnyType = this.f3937c.getModule().getBuiltIns().getNullableAnyType();
+            SimpleType nullableAnyType = this.c.getModule().getBuiltIns().getNullableAnyType();
             Intrinsics.checkNotNullExpressionValue(nullableAnyType, "getNullableAnyType(...)");
             return CollectionsKt.listOf(KotlinTypeFactory.flexibleType(anyType, nullableAnyType));
         }
         ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(upperBounds, 10));
         Iterator<T> it = upperBounds.iterator();
         while (it.hasNext()) {
-            arrayList.add(this.f3937c.getTypeResolver().transformJavaType((JavaClassifierType) it.next(), JavaTypeAttributesKt.toAttributes$default(TypeUsage.COMMON, false, false, this, 3, null)));
+            arrayList.add(this.c.getTypeResolver().transformJavaType((JavaClassifierType) it.next(), JavaTypeAttributesKt.toAttributes$default(TypeUsage.COMMON, false, false, this, 3, null)));
         }
         return arrayList;
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.descriptors.impl.AbstractTypeParameterDescriptor
     @NotNull
-    protected List<KotlinType> processBoundsWithoutCycles(@NotNull List<? extends KotlinType> bounds) {
-        Intrinsics.checkNotNullParameter(bounds, "bounds");
-        return this.f3937c.getComponents().getSignatureEnhancement().enhanceTypeParameterBounds(this, bounds, this.f3937c);
+    protected List<KotlinType> processBoundsWithoutCycles(@NotNull List<? extends KotlinType> list) {
+        Intrinsics.checkNotNullParameter(list, "bounds");
+        return this.c.getComponents().getSignatureEnhancement().enhanceTypeParameterBounds(this, list, this.c);
     }
 }

@@ -10,7 +10,7 @@ import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class HandlerChainFactory {
     public List<RequestHandler2> newRequestHandlerChain(String str) {
         return createRequestHandlerChain(str, RequestHandler.class);
@@ -70,11 +70,11 @@ public class HandlerChainFactory {
                         throw th;
                     }
                 }
-            } catch (Exception e2) {
-                e = e2;
+            } catch (Throwable th2) {
+                th = th2;
             }
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (Exception e2) {
+            e = e2;
         }
         throw new AmazonClientException("Unable to instantiate request handler chain for client: " + e.getMessage(), e);
     }

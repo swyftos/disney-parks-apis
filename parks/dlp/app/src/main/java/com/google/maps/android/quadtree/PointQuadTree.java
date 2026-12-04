@@ -10,7 +10,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class PointQuadTree<T extends Item> {
     private final Bounds mBounds;
     private List mChildren;
@@ -41,8 +41,8 @@ public class PointQuadTree<T extends Item> {
 
     public void add(T t) {
         Point point = t.getPoint();
-        if (this.mBounds.contains(point.f3580x, point.f3581y)) {
-            insert(point.f3580x, point.f3581y, t);
+        if (this.mBounds.contains(point.x, point.y)) {
+            insert(point.x, point.y, t);
         }
     }
 
@@ -94,14 +94,14 @@ public class PointQuadTree<T extends Item> {
         Set<Item> set = this.mItems;
         this.mItems = null;
         for (Item item : set) {
-            insert(item.getPoint().f3580x, item.getPoint().f3581y, item);
+            insert(item.getPoint().x, item.getPoint().y, item);
         }
     }
 
     public boolean remove(T t) {
         Point point = t.getPoint();
-        if (this.mBounds.contains(point.f3580x, point.f3581y)) {
-            return remove(point.f3580x, point.f3581y, t);
+        if (this.mBounds.contains(point.x, point.y)) {
+            return remove(point.x, point.y, t);
         }
         return false;
     }

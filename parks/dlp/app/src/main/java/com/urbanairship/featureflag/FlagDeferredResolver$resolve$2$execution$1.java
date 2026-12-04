@@ -10,7 +10,7 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class FlagDeferredResolver$resolve$2$execution$1 extends SuspendLambda implements Function2 {
     final /* synthetic */ FeatureFlagInfo $flagInfo;
     final /* synthetic */ DeferredRequest $request;
@@ -39,7 +39,7 @@ final class FlagDeferredResolver$resolve$2$execution$1 extends SuspendLambda imp
 
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
-        Object objM5110resolveBWLJW6A;
+        Object objM41resolveBWLJW6A;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
         if (i == 0) {
@@ -49,8 +49,8 @@ final class FlagDeferredResolver$resolve$2$execution$1 extends SuspendLambda imp
             FeatureFlagInfo featureFlagInfo = this.$flagInfo;
             String str = this.$requestId;
             this.label = 1;
-            objM5110resolveBWLJW6A = flagDeferredResolver.m5110resolveBWLJW6A(deferredRequest, featureFlagInfo, str, this);
-            if (objM5110resolveBWLJW6A == coroutine_suspended) {
+            objM41resolveBWLJW6A = flagDeferredResolver.m41resolveBWLJW6A(deferredRequest, featureFlagInfo, str, this);
+            if (objM41resolveBWLJW6A == coroutine_suspended) {
                 return coroutine_suspended;
             }
         } else {
@@ -58,8 +58,8 @@ final class FlagDeferredResolver$resolve$2$execution$1 extends SuspendLambda imp
                 throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
             ResultKt.throwOnFailure(obj);
-            objM5110resolveBWLJW6A = ((Result) obj).getValue();
+            objM41resolveBWLJW6A = ((Result) obj).getValue();
         }
-        return Result.m5276boximpl(objM5110resolveBWLJW6A);
+        return Result.m215boximpl(objM41resolveBWLJW6A);
     }
 }

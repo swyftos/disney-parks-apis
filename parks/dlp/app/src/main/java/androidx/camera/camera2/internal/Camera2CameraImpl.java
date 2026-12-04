@@ -50,9 +50,10 @@ import androidx.camera.core.impl.utils.futures.FutureChain;
 import androidx.camera.core.impl.utils.futures.Futures;
 import androidx.camera.core.streamsharing.StreamSharing;
 import androidx.concurrent.futures.CallbackToFutureAdapter;
+import androidx.constraintlayout.core.motion.utils.TypedValues;
 import androidx.core.util.Preconditions;
+import androidx.media3.exoplayer.ExoPlayer;
 import androidx.tracing.Trace;
-import com.contentsquare.android.api.Currencies;
 import com.google.common.util.concurrent.ListenableFuture;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -76,7 +77,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class Camera2CameraImpl implements CameraInternal {
     final CameraAvailability mCameraAvailability;
     private final CameraCharacteristicsCompat mCameraCharacteristicsCompat;
@@ -395,7 +396,7 @@ final class Camera2CameraImpl implements CameraInternal {
     public ListenableFuture configAndClose(CameraDevice cameraDevice) {
         final CaptureSession captureSession = new CaptureSession(this.mDynamicRangesCompat);
         final SurfaceTexture surfaceTexture = new SurfaceTexture(0);
-        surfaceTexture.setDefaultBufferSize(640, Currencies.MUR);
+        surfaceTexture.setDefaultBufferSize(640, 480);
         final Surface surface = new Surface(surfaceTexture);
         final ImmediateSurface immediateSurface = new ImmediateSurface(surface);
         immediateSurface.getTerminationFuture().addListener(new Runnable() { // from class: androidx.camera.camera2.internal.Camera2CameraImpl$$ExternalSyntheticLambda17
@@ -674,7 +675,6 @@ final class Camera2CameraImpl implements CameraInternal {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     boolean isMeteringRepeatingAttached() {
         try {
             return ((Boolean) CallbackToFutureAdapter.getFuture(new CallbackToFutureAdapter.Resolver() { // from class: androidx.camera.camera2.internal.Camera2CameraImpl$$ExternalSyntheticLambda16
@@ -924,7 +924,7 @@ final class Camera2CameraImpl implements CameraInternal {
                 addMeteringRepeating();
                 return;
             } else {
-                Logger.m30e("Camera2CameraImpl", "Failed to add a repeating surface, CameraControl and ImageCapture may encounter issues due to the absence of repeating surface. Please add a UseCase (Preview or ImageAnalysis) that can provide a repeating surface for CameraControl and ImageCapture to function properly.");
+                Logger.e("Camera2CameraImpl", "Failed to add a repeating surface, CameraControl and ImageCapture may encounter issues due to the absence of repeating surface. Please add a UseCase (Preview or ImageAnalysis) that can provide a repeating surface for CameraControl and ImageCapture to function properly.");
                 return;
             }
         }
@@ -940,7 +940,7 @@ final class Camera2CameraImpl implements CameraInternal {
             removeMeteringRepeating();
             return;
         }
-        Logger.m28d("Camera2CameraImpl", "No need to remove a previous mMeteringRepeating, SessionConfig Surfaces: " + size2 + ", CaptureConfig Surfaces: " + size);
+        Logger.d("Camera2CameraImpl", "No need to remove a previous mMeteringRepeating, SessionConfig Surfaces: " + size2 + ", CaptureConfig Surfaces: " + size);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -956,7 +956,7 @@ final class Camera2CameraImpl implements CameraInternal {
         for (UseCaseAttachState.UseCaseAttachInfo useCaseAttachInfo : this.mUseCaseAttachState.getAttachedUseCaseInfo()) {
             if (useCaseAttachInfo.getCaptureTypes() == null || useCaseAttachInfo.getCaptureTypes().get(0) != UseCaseConfigFactory.CaptureType.METERING_REPEATING) {
                 if (useCaseAttachInfo.getStreamSpec() == null || useCaseAttachInfo.getCaptureTypes() == null) {
-                    Logger.m34w("Camera2CameraImpl", "Invalid stream spec or capture types in " + useCaseAttachInfo);
+                    Logger.w("Camera2CameraImpl", "Invalid stream spec or capture types in " + useCaseAttachInfo);
                     return false;
                 }
                 SessionConfig sessionConfig = useCaseAttachInfo.getSessionConfig();
@@ -1130,7 +1130,7 @@ final class Camera2CameraImpl implements CameraInternal {
                     public final void run() {
                         this.f$0.execute();
                     }
-                }, 2000L, TimeUnit.MILLISECONDS);
+                }, ExoPlayer.DEFAULT_DETACH_SURFACE_TIMEOUT_MS, TimeUnit.MILLISECONDS);
             }
 
             /* JADX INFO: Access modifiers changed from: private */
@@ -1222,7 +1222,7 @@ final class Camera2CameraImpl implements CameraInternal {
                 if (internalState == internalState2) {
                     Camera2CameraImpl.this.setState(internalState2, CameraState.StateError.create(4, th));
                 }
-                Logger.m31e("Camera2CameraImpl", "Unable to configure camera " + Camera2CameraImpl.this, th);
+                Logger.e("Camera2CameraImpl", "Unable to configure camera " + Camera2CameraImpl.this, th);
                 Camera2CameraImpl camera2CameraImpl = Camera2CameraImpl.this;
                 if (camera2CameraImpl.mCaptureSession == captureSessionInterface) {
                     camera2CameraImpl.resetCaptureSession(false);
@@ -1293,7 +1293,7 @@ final class Camera2CameraImpl implements CameraInternal {
 
     private boolean checkAndAttachRepeatingSurface(CaptureConfig.Builder builder) {
         if (!builder.getSurfaces().isEmpty()) {
-            Logger.m34w("Camera2CameraImpl", "The capture config builder already has surface inside.");
+            Logger.w("Camera2CameraImpl", "The capture config builder already has surface inside.");
             return false;
         }
         Iterator<SessionConfig> it = this.mUseCaseAttachState.getActiveAndAttachedSessionConfigs().iterator();
@@ -1316,7 +1316,7 @@ final class Camera2CameraImpl implements CameraInternal {
         if (!builder.getSurfaces().isEmpty()) {
             return true;
         }
-        Logger.m34w("Camera2CameraImpl", "Unable to find a repeating surface to attach to CaptureConfig");
+        Logger.w("Camera2CameraImpl", "Unable to find a repeating surface to attach to CaptureConfig");
         return false;
     }
 
@@ -1366,7 +1366,7 @@ final class Camera2CameraImpl implements CameraInternal {
     }
 
     private void debugLog(String str, Throwable th) {
-        Logger.m29d("Camera2CameraImpl", String.format("{%s} %s", toString(), str), th);
+        Logger.d("Camera2CameraImpl", String.format("{%s} %s", toString(), str), th);
     }
 
     void setState(InternalState internalState) {
@@ -1572,25 +1572,25 @@ final class Camera2CameraImpl implements CameraInternal {
                     case 7:
                     case 8:
                     case 9:
-                        Logger.m28d("Camera2CameraImpl", String.format("CameraDevice.onError(): %s failed with %s while in %s state. Will attempt recovering from error.", cameraDevice.getId(), Camera2CameraImpl.getErrorMessage(i), Camera2CameraImpl.this.mState.name()));
+                        Logger.d("Camera2CameraImpl", String.format("CameraDevice.onError(): %s failed with %s while in %s state. Will attempt recovering from error.", cameraDevice.getId(), Camera2CameraImpl.getErrorMessage(i), Camera2CameraImpl.this.mState.name()));
                         handleErrorOnOpen(cameraDevice, i);
                         return;
                     default:
                         throw new IllegalStateException("onError() should not be possible from state: " + Camera2CameraImpl.this.mState);
                 }
             }
-            Logger.m30e("Camera2CameraImpl", String.format("CameraDevice.onError(): %s failed with %s while in %s state. Will finish closing camera.", cameraDevice.getId(), Camera2CameraImpl.getErrorMessage(i), Camera2CameraImpl.this.mState.name()));
+            Logger.e("Camera2CameraImpl", String.format("CameraDevice.onError(): %s failed with %s while in %s state. Will finish closing camera.", cameraDevice.getId(), Camera2CameraImpl.getErrorMessage(i), Camera2CameraImpl.this.mState.name()));
             Camera2CameraImpl.this.closeCamera(false);
         }
 
         private void handleErrorOnOpen(CameraDevice cameraDevice, int i) {
             Preconditions.checkState(Camera2CameraImpl.this.mState == InternalState.OPENING || Camera2CameraImpl.this.mState == InternalState.OPENED || Camera2CameraImpl.this.mState == InternalState.CONFIGURED || Camera2CameraImpl.this.mState == InternalState.REOPENING || Camera2CameraImpl.this.mState == InternalState.REOPENING_QUIRK, "Attempt to handle open error from non open state: " + Camera2CameraImpl.this.mState);
             if (i == 1 || i == 2 || i == 4) {
-                Logger.m28d("Camera2CameraImpl", String.format("Attempt to reopen camera[%s] after error[%s]", cameraDevice.getId(), Camera2CameraImpl.getErrorMessage(i)));
+                Logger.d("Camera2CameraImpl", String.format("Attempt to reopen camera[%s] after error[%s]", cameraDevice.getId(), Camera2CameraImpl.getErrorMessage(i)));
                 reopenCameraAfterError(i);
                 return;
             }
-            Logger.m30e("Camera2CameraImpl", "Error observed on open (or opening) camera device " + cameraDevice.getId() + ": " + Camera2CameraImpl.getErrorMessage(i) + " closing camera.");
+            Logger.e("Camera2CameraImpl", "Error observed on open (or opening) camera device " + cameraDevice.getId() + ": " + Camera2CameraImpl.getErrorMessage(i) + " closing camera.");
             Camera2CameraImpl.this.setState(InternalState.CLOSING, CameraState.StateError.create(i == 3 ? 5 : 6));
             Camera2CameraImpl.this.closeCamera(false);
         }
@@ -1616,7 +1616,7 @@ final class Camera2CameraImpl implements CameraInternal {
                 this.mScheduledReopenHandle = this.mScheduler.schedule(this.mScheduledReopenRunnable, (long) this.mCameraReopenMonitor.getReopenDelayMs(), TimeUnit.MILLISECONDS);
                 return;
             }
-            Logger.m30e("Camera2CameraImpl", "Camera reopening attempted for " + this.mCameraReopenMonitor.getReopenLimitMs() + "ms without success.");
+            Logger.e("Camera2CameraImpl", "Camera reopening attempted for " + this.mCameraReopenMonitor.getReopenLimitMs() + "ms without success.");
             Camera2CameraImpl.this.setState(InternalState.PENDING_OPEN, null, false);
         }
 
@@ -1688,7 +1688,7 @@ final class Camera2CameraImpl implements CameraInternal {
 
             int getReopenDelayMs() {
                 if (!StateCallback.this.shouldActiveResume()) {
-                    return 700;
+                    return TypedValues.TransitionType.TYPE_DURATION;
                 }
                 long elapsedTime = getElapsedTime();
                 if (elapsedTime <= 120000) {

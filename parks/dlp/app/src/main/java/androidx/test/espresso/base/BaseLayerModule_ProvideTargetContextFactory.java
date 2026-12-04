@@ -4,7 +4,7 @@ import android.content.Context;
 import androidx.test.espresso.core.internal.deps.dagger.internal.Preconditions;
 import javax.inject.Provider;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class BaseLayerModule_ProvideTargetContextFactory implements Provider<Context> {
     private final BaseLayerModule module;
 
@@ -20,10 +20,8 @@ public final class BaseLayerModule_ProvideTargetContextFactory implements Provid
         return (Context) Preconditions.checkNotNullFromProvides(baseLayerModule.provideTargetContext());
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // javax.inject.Provider
-    /* JADX INFO: renamed from: get */
-    public Context get2() {
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public Context m51get() {
         return provideTargetContext(this.module);
     }
 }

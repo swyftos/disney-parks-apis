@@ -1,16 +1,15 @@
 package com.reactlibrary.sqlcipher;
 
-import androidx.camera.video.AudioStats;
 import com.facebook.react.bridge.NoSuchKeyException;
 import com.facebook.react.bridge.ReadableArray;
 import com.facebook.react.bridge.ReadableMap;
 import com.facebook.react.bridge.ReadableType;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public abstract class SqlcipherPluginConverter {
 
-    /* JADX INFO: renamed from: com.reactlibrary.sqlcipher.SqlcipherPluginConverter$1 */
-    static /* synthetic */ class C45571 {
+    /* JADX INFO: renamed from: com.reactlibrary.sqlcipher.SqlcipherPluginConverter$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$facebook$react$bridge$ReadableType;
 
         static {
@@ -48,7 +47,7 @@ public abstract class SqlcipherPluginConverter {
             return str2;
         }
         try {
-            int i = C45571.$SwitchMap$com$facebook$react$bridge$ReadableType[readableMap.getType(str).ordinal()];
+            int i = AnonymousClass1.$SwitchMap$com$facebook$react$bridge$ReadableType[readableMap.getType(str).ordinal()];
             if (i == 1) {
                 double d = readableMap.getDouble(str);
                 long j = (long) d;
@@ -77,7 +76,7 @@ public abstract class SqlcipherPluginConverter {
             return i;
         }
         try {
-            int i2 = C45571.$SwitchMap$com$facebook$react$bridge$ReadableType[readableMap.getType(str).ordinal()];
+            int i2 = AnonymousClass1.$SwitchMap$com$facebook$react$bridge$ReadableType[readableMap.getType(str).ordinal()];
             if (i2 == 1) {
                 return (int) readableMap.getDouble(str);
             }
@@ -102,9 +101,9 @@ public abstract class SqlcipherPluginConverter {
             return z;
         }
         try {
-            int i = C45571.$SwitchMap$com$facebook$react$bridge$ReadableType[readableMap.getType(str).ordinal()];
+            int i = AnonymousClass1.$SwitchMap$com$facebook$react$bridge$ReadableType[readableMap.getType(str).ordinal()];
             if (i == 1) {
-                return readableMap.getDouble(str) != AudioStats.AUDIO_AMPLITUDE_NONE;
+                return readableMap.getDouble(str) != 0.0d;
             }
             if (i == 2) {
                 return readableMap.getBoolean(str);
@@ -131,7 +130,7 @@ public abstract class SqlcipherPluginConverter {
             return str;
         }
         try {
-            int i2 = C45571.$SwitchMap$com$facebook$react$bridge$ReadableType[readableArray.getType(i).ordinal()];
+            int i2 = AnonymousClass1.$SwitchMap$com$facebook$react$bridge$ReadableType[readableArray.getType(i).ordinal()];
             if (i2 == 1) {
                 double d = readableArray.getDouble(i);
                 long j = (long) d;
@@ -160,7 +159,7 @@ public abstract class SqlcipherPluginConverter {
             return obj;
         }
         try {
-            switch (C45571.$SwitchMap$com$facebook$react$bridge$ReadableType[readableMap.getType(str).ordinal()]) {
+            switch (AnonymousClass1.$SwitchMap$com$facebook$react$bridge$ReadableType[readableMap.getType(str).ordinal()]) {
                 case 1:
                     return Double.valueOf(readableMap.getDouble(str));
                 case 2:
@@ -186,7 +185,7 @@ public abstract class SqlcipherPluginConverter {
             return obj;
         }
         try {
-            int i2 = C45571.$SwitchMap$com$facebook$react$bridge$ReadableType[readableArray.getType(i).ordinal()];
+            int i2 = AnonymousClass1.$SwitchMap$com$facebook$react$bridge$ReadableType[readableArray.getType(i).ordinal()];
             if (i2 == 1) {
                 return Double.valueOf(readableArray.getDouble(i));
             }

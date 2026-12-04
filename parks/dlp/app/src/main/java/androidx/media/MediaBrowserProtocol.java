@@ -2,7 +2,7 @@ package androidx.media;
 
 import androidx.annotation.RestrictTo;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY})
 public class MediaBrowserProtocol {
     public static final int CLIENT_MSG_ADD_SUBSCRIPTION = 3;

@@ -8,7 +8,7 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.channels.ProducerScope;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class ChannelFlow$collectToFun$1 extends SuspendLambda implements Function2 {
     /* synthetic */ Object L$0;
     int label;
@@ -20,19 +20,16 @@ final class ChannelFlow$collectToFun$1 extends SuspendLambda implements Function
         this.this$0 = channelFlow;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Continuation create(Object obj, Continuation continuation) {
         ChannelFlow$collectToFun$1 channelFlow$collectToFun$1 = new ChannelFlow$collectToFun$1(this.this$0, continuation);
         channelFlow$collectToFun$1.L$0 = obj;
         return channelFlow$collectToFun$1;
     }
 
-    @Override // kotlin.jvm.functions.Function2
     public final Object invoke(ProducerScope producerScope, Continuation continuation) {
-        return ((ChannelFlow$collectToFun$1) create(producerScope, continuation)).invokeSuspend(Unit.INSTANCE);
+        return create(producerScope, continuation).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;

@@ -9,7 +9,7 @@ import com.google.common.base.Predicates;
 import com.google.common.math.IntMath;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import com.google.errorprone.annotations.DoNotCall;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
+import com.tagcommander.lib.p000serverside.schemas.TCEventPropertiesNames;
 import java.io.Serializable;
 import java.util.AbstractSet;
 import java.util.Arrays;
@@ -32,7 +32,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArraySet;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible(emulated = true)
 public final class Sets {
 
@@ -64,7 +64,7 @@ public final class Sets {
         if (iterable instanceof Collection) {
             Collection collection = (Collection) iterable;
             if (collection.isEmpty()) {
-                return ImmutableSet.m1563of();
+                return ImmutableSet.of();
             }
             return ImmutableEnumSet.asImmutable(EnumSet.copyOf(collection));
         }
@@ -74,7 +74,7 @@ public final class Sets {
             Iterators.addAll(enumSetOf, it);
             return ImmutableEnumSet.asImmutable(enumSetOf);
         }
-        return ImmutableSet.m1563of();
+        return ImmutableSet.of();
     }
 
     public static <E extends Enum<E>> EnumSet<E> newEnumSet(Iterable<E> iterable, Class<E> cls) {
@@ -696,7 +696,7 @@ public final class Sets {
             while (it.hasNext()) {
                 ImmutableSet immutableSetCopyOf = ImmutableSet.copyOf((Collection) it.next());
                 if (immutableSetCopyOf.isEmpty()) {
-                    return ImmutableSet.m1563of();
+                    return ImmutableSet.of();
                 }
                 builder.add(immutableSetCopyOf);
             }
@@ -902,20 +902,20 @@ public final class Sets {
         CollectPreconditions.checkNonnegative(i, TCEventPropertiesNames.TCP_SIZE);
         Preconditions.checkArgument(i <= immutableMapIndexMap.size(), "size (%s) must be <= set.size() (%s)", i, immutableMapIndexMap.size());
         if (i == 0) {
-            return ImmutableSet.m1564of(ImmutableSet.m1563of());
+            return ImmutableSet.of(ImmutableSet.of());
         }
         if (i == immutableMapIndexMap.size()) {
-            return ImmutableSet.m1564of(immutableMapIndexMap.keySet());
+            return ImmutableSet.of(immutableMapIndexMap.keySet());
         }
-        return new C39455(i, immutableMapIndexMap);
+        return new AnonymousClass5(i, immutableMapIndexMap);
     }
 
-    /* JADX INFO: renamed from: com.google.common.collect.Sets$5 */
-    class C39455 extends AbstractSet {
+    /* JADX INFO: renamed from: com.google.common.collect.Sets$5, reason: invalid class name */
+    class AnonymousClass5 extends AbstractSet {
         final /* synthetic */ ImmutableMap val$index;
         final /* synthetic */ int val$size;
 
-        C39455(int i, ImmutableMap immutableMap) {
+        AnonymousClass5(int i, ImmutableMap immutableMap) {
             this.val$size = i;
             this.val$index = immutableMap;
         }
@@ -934,18 +934,18 @@ public final class Sets {
             final BitSet bits;
 
             AnonymousClass1() {
-                this.bits = new BitSet(C39455.this.val$index.size());
+                this.bits = new BitSet(AnonymousClass5.this.val$index.size());
             }
 
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.google.common.collect.AbstractIterator
             public Set computeNext() {
                 if (this.bits.isEmpty()) {
-                    this.bits.set(0, C39455.this.val$size);
+                    this.bits.set(0, AnonymousClass5.this.val$size);
                 } else {
                     int iNextSetBit = this.bits.nextSetBit(0);
                     int iNextClearBit = this.bits.nextClearBit(iNextSetBit);
-                    if (iNextClearBit == C39455.this.val$index.size()) {
+                    if (iNextClearBit == AnonymousClass5.this.val$index.size()) {
                         return (Set) endOfData();
                     }
                     int i = (iNextClearBit - iNextSetBit) - 1;
@@ -957,32 +957,30 @@ public final class Sets {
                 return new AbstractSet() { // from class: com.google.common.collect.Sets.5.1.1
                     @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
                     public boolean contains(Object obj) {
-                        Integer num = (Integer) C39455.this.val$index.get(obj);
+                        Integer num = (Integer) AnonymousClass5.this.val$index.get(obj);
                         return num != null && bitSet.get(num.intValue());
                     }
 
                     @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
                     public Iterator iterator() {
                         return new AbstractIterator() { // from class: com.google.common.collect.Sets.5.1.1.1
-
-                            /* JADX INFO: renamed from: i */
-                            int f3544i = -1;
+                            int i = -1;
 
                             @Override // com.google.common.collect.AbstractIterator
                             protected Object computeNext() {
-                                int iNextSetBit2 = bitSet.nextSetBit(this.f3544i + 1);
-                                this.f3544i = iNextSetBit2;
+                                int iNextSetBit2 = bitSet.nextSetBit(this.i + 1);
+                                this.i = iNextSetBit2;
                                 if (iNextSetBit2 == -1) {
                                     return endOfData();
                                 }
-                                return C39455.this.val$index.keySet().asList().get(this.f3544i);
+                                return AnonymousClass5.this.val$index.keySet().asList().get(this.i);
                             }
                         };
                     }
 
                     @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
                     public int size() {
-                        return C39455.this.val$size;
+                        return AnonymousClass5.this.val$size;
                     }
                 };
             }

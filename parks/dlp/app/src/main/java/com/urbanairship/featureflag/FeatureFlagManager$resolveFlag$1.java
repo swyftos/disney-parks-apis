@@ -4,8 +4,9 @@ import kotlin.Result;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
+import kotlin.jvm.internal.IntCompanionObject;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class FeatureFlagManager$resolveFlag$1 extends ContinuationImpl {
     Object L$0;
     Object L$1;
@@ -24,8 +25,8 @@ final class FeatureFlagManager$resolveFlag$1 extends ContinuationImpl {
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         this.result = obj;
-        this.label |= Integer.MIN_VALUE;
-        Object objM5102resolveFlaggIAlus = this.this$0.m5102resolveFlaggIAlus(null, this);
-        return objM5102resolveFlaggIAlus == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objM5102resolveFlaggIAlus : Result.m5276boximpl(objM5102resolveFlaggIAlus);
+        this.label |= IntCompanionObject.MIN_VALUE;
+        Object objM33resolveFlaggIAlus = this.this$0.m33resolveFlaggIAlus(null, this);
+        return objM33resolveFlaggIAlus == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objM33resolveFlaggIAlus : Result.m215boximpl(objM33resolveFlaggIAlus);
     }
 }

@@ -2,7 +2,7 @@ package com.allegion.accesssdk.exceptions;
 
 import com.allegion.accesssdk.enums.AlErrorCode;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class AlDeviceEncryptionKeyException extends AlException {
     public AlDeviceEncryptionKeyException() {
         super(AlErrorCode.ENROLLMENT_DEVICE_ENCRYPTION_ERROR, "Invalid device encryption key. Please ensure you are using a proper context and your device supports secure storage.", "403");

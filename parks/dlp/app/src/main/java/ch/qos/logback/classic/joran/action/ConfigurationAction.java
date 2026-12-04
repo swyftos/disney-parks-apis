@@ -11,12 +11,13 @@ import ch.qos.logback.core.util.ContextUtil;
 import ch.qos.logback.core.util.Duration;
 import ch.qos.logback.core.util.OptionHelper;
 import ch.qos.logback.core.util.StatusListenerConfigHelper;
+import com.amazonaws.services.s3.internal.Constants;
 import java.net.URL;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import org.xml.sax.Attributes;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ConfigurationAction extends Action {
     static final Duration SCAN_PERIOD_DEFAULT = Duration.buildByMinutes(1.0d);
 
@@ -49,7 +50,7 @@ public class ConfigurationAction extends Action {
         if (systemProperty == null) {
             systemProperty = interpretationContext.subst(attributes.getValue("debug"));
         }
-        if (OptionHelper.isEmpty(systemProperty) || systemProperty.equalsIgnoreCase("false") || systemProperty.equalsIgnoreCase("null")) {
+        if (OptionHelper.isEmpty(systemProperty) || systemProperty.equalsIgnoreCase("false") || systemProperty.equalsIgnoreCase(Constants.NULL_VERSION_ID)) {
             addInfo("debug attribute not set");
         } else {
             StatusListenerConfigHelper.addOnConsoleListenerInstance(this.context, new OnConsoleStatusListener());

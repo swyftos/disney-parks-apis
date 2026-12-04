@@ -4,7 +4,6 @@ import android.app.Activity;
 import android.os.Looper;
 import android.util.Log;
 import android.view.View;
-import androidx.media3.extractor.p007ts.TsExtractor;
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.test.espresso.EspressoException;
 import androidx.test.espresso.NoActivityResumedException;
@@ -16,7 +15,7 @@ import androidx.test.espresso.core.internal.deps.guava.collect.ImmutableList;
 import androidx.test.espresso.core.internal.deps.guava.collect.Lists;
 import androidx.test.espresso.core.internal.deps.guava.collect.UnmodifiableIterator;
 import androidx.test.espresso.matcher.RootMatchers;
-import androidx.test.internal.platform.p012os.ControlledLooper;
+import androidx.test.internal.platform.os.ControlledLooper;
 import androidx.test.internal.util.LogUtil;
 import androidx.test.runner.lifecycle.ActivityLifecycleMonitor;
 import androidx.test.runner.lifecycle.Stage;
@@ -32,11 +31,11 @@ import java.util.concurrent.atomic.AtomicReference;
 import javax.inject.Provider;
 import org.hamcrest.Matcher;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @RootViewPickerScope
 public final class RootViewPicker implements Provider<View> {
-    private static final ImmutableList CREATED_WAIT_TIMES = ImmutableList.m389of((Integer) 10, (Integer) 50, (Integer) 150, Integer.valueOf(ItemTouchHelper.Callback.DEFAULT_SWIPE_ANIMATION_DURATION));
-    private static final ImmutableList RESUMED_WAIT_TIMES = ImmutableList.m390of(10, 50, 100, 500, 2000, 30000);
+    private static final ImmutableList CREATED_WAIT_TIMES = ImmutableList.of((Integer) 10, (Integer) 50, (Integer) 150, Integer.valueOf(ItemTouchHelper.Callback.DEFAULT_SWIPE_ANIMATION_DURATION));
+    private static final ImmutableList RESUMED_WAIT_TIMES = ImmutableList.of(10, 50, 100, 500, 2000, 30000);
     private static final String TAG = "RootViewPicker";
     private final ActivityLifecycleMonitor activityLifecycleMonitor;
     private final ControlledLooper controlledLooper;
@@ -44,25 +43,23 @@ public final class RootViewPicker implements Provider<View> {
     private final RootResultFetcher rootResultFetcher;
     private final UiController uiController;
 
-    /* JADX INFO: renamed from: androidx.test.espresso.base.RootViewPicker$1 */
-    static /* synthetic */ class C13421 {
-
-        /* JADX INFO: renamed from: $SwitchMap$androidx$test$espresso$base$RootViewPicker$RootResults$State */
-        static final /* synthetic */ int[] f164xebad5cb2;
+    /* JADX INFO: renamed from: androidx.test.espresso.base.RootViewPicker$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
+        static final /* synthetic */ int[] $SwitchMap$androidx$test$espresso$base$RootViewPicker$RootResults$State;
 
         static {
             int[] iArr = new int[RootResults.State.values().length];
-            f164xebad5cb2 = iArr;
+            $SwitchMap$androidx$test$espresso$base$RootViewPicker$RootResults$State = iArr;
             try {
                 iArr[RootResults.State.ROOTS_PICKED.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f164xebad5cb2[RootResults.State.NO_ROOTS_PRESENT.ordinal()] = 2;
+                $SwitchMap$androidx$test$espresso$base$RootViewPicker$RootResults$State[RootResults.State.NO_ROOTS_PRESENT.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                f164xebad5cb2[RootResults.State.NO_ROOTS_PICKED.ordinal()] = 3;
+                $SwitchMap$androidx$test$espresso$base$RootViewPicker$RootResults$State[RootResults.State.NO_ROOTS_PICKED.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
         }
@@ -92,7 +89,7 @@ public final class RootViewPicker implements Provider<View> {
     }
 
     private static final class NoActiveRootsBackoff extends BackOff {
-        private static final ImmutableList NO_ACTIVE_ROOTS_BACKOFF = ImmutableList.m392of((Integer) 10, (Integer) 10, (Integer) 20, (Integer) 30, (Integer) 50, (Integer) 80, Integer.valueOf(TsExtractor.TS_STREAM_TYPE_HDMV_DTS), (Integer) 210, Integer.valueOf(Currencies.HNL));
+        private static final ImmutableList NO_ACTIVE_ROOTS_BACKOFF = ImmutableList.of((Integer) 10, (Integer) 10, (Integer) 20, (Integer) 30, (Integer) 50, (Integer) 80, (Integer) 130, (Integer) 210, Integer.valueOf(Currencies.HNL));
 
         public NoActiveRootsBackoff() {
             super(NO_ACTIVE_ROOTS_BACKOFF, TimeUnit.MILLISECONDS);
@@ -107,7 +104,7 @@ public final class RootViewPicker implements Provider<View> {
     }
 
     private static final class NoMatchingRootBackoff extends BackOff {
-        private static final ImmutableList NO_MATCHING_ROOT_BACKOFF = ImmutableList.m390of(10, 20, 200, 400, 1000, 2000);
+        private static final ImmutableList NO_MATCHING_ROOT_BACKOFF = ImmutableList.of(10, 20, 200, (int) Integer.valueOf(Currencies.JOD), 1000, 2000);
 
         public NoMatchingRootBackoff() {
             super(NO_MATCHING_ROOT_BACKOFF, TimeUnit.MILLISECONDS);
@@ -122,7 +119,7 @@ public final class RootViewPicker implements Provider<View> {
     }
 
     private static final class RootReadyBackoff extends BackOff {
-        private static final ImmutableList ROOT_READY_BACKOFF = ImmutableList.m391of(10, 25, 50, 100, 200, 400, (int) Integer.valueOf(Currencies.UGX), 1000);
+        private static final ImmutableList ROOT_READY_BACKOFF = ImmutableList.of(10, 25, 50, 100, 200, (int) Integer.valueOf(Currencies.JOD), (int) Integer.valueOf(Currencies.UGX), 1000);
 
         public RootReadyBackoff() {
             super(ROOT_READY_BACKOFF, TimeUnit.MILLISECONDS);
@@ -180,7 +177,7 @@ public final class RootViewPicker implements Provider<View> {
         NoActiveRootsBackoff noActiveRootsBackoff = new NoActiveRootsBackoff();
         NoMatchingRootBackoff noMatchingRootBackoff = new NoMatchingRootBackoff();
         while (System.currentTimeMillis() <= jCurrentTimeMillis) {
-            int i = C13421.f164xebad5cb2[rootResultsFetch.getState().ordinal()];
+            int i = AnonymousClass1.$SwitchMap$androidx$test$espresso$base$RootViewPicker$RootResults$State[rootResultsFetch.getState().ordinal()];
             if (i == 1) {
                 return rootResultsFetch.getPickedRoot();
             }
@@ -263,10 +260,8 @@ public final class RootViewPicker implements Provider<View> {
         throw new RootViewWithoutFocusException(String.format(Locale.ROOT, "Waited for the root of the view hierarchy to have window focus and not request layout for 10 seconds. If you specified a non default root matcher, it may be picking a root that never takes focus. Root:\n%s", root), null);
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // javax.inject.Provider
-    /* JADX INFO: renamed from: get */
-    public View get2() {
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public View m55get() {
         Preconditions.checkState(Looper.getMainLooper().equals(Looper.myLooper()), "must be called on main thread.");
         if (((Boolean) this.needsActivity.get()).booleanValue()) {
             waitForAtLeastOneActivityToBeResumed();
@@ -279,7 +274,7 @@ public final class RootViewPicker implements Provider<View> {
             super(str);
         }
 
-        /* synthetic */ RootViewWithoutFocusException(String str, C13421 c13421) {
+        /* synthetic */ RootViewWithoutFocusException(String str, AnonymousClass1 anonymousClass1) {
             this(str);
         }
     }
@@ -338,7 +333,7 @@ public final class RootViewPicker implements Provider<View> {
             return this.pickedRoots.size() > 0 ? State.ROOTS_PICKED : State.NO_ROOTS_PICKED;
         }
 
-        /* synthetic */ RootResults(List list, List list2, Matcher matcher, C13421 c13421) {
+        /* synthetic */ RootResults(List list, List list2, Matcher matcher, AnonymousClass1 anonymousClass1) {
             this(list, list2, matcher);
         }
     }

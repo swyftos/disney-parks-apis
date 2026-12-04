@@ -5,7 +5,7 @@ import io.reactivex.Observer;
 import io.reactivex.functions.Consumer;
 import io.reactivex.internal.observers.BasicFuseableObserver;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class ObservableDoAfterNext<T> extends AbstractObservableWithUpstream {
     final Consumer onAfterNext;
 
@@ -47,7 +47,7 @@ public final class ObservableDoAfterNext<T> extends AbstractObservableWithUpstre
 
         @Override // io.reactivex.internal.fuseable.SimpleQueue
         public Object poll() throws Exception {
-            T tPoll = this.f3842qd.poll();
+            T tPoll = this.qd.poll();
             if (tPoll != null) {
                 this.onAfterNext.accept(tPoll);
             }

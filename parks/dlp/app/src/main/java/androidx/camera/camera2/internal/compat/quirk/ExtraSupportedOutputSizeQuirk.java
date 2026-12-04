@@ -5,9 +5,8 @@ import android.os.Build;
 import android.util.Size;
 import androidx.annotation.NonNull;
 import androidx.camera.core.impl.Quirk;
-import com.contentsquare.android.api.Currencies;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class ExtraSupportedOutputSizeQuirk implements Quirk {
     static boolean load() {
         return isMotoE5Play();
@@ -34,6 +33,6 @@ public class ExtraSupportedOutputSizeQuirk implements Quirk {
     }
 
     private Size[] getMotoE5PlayExtraSupportedResolutions() {
-        return new Size[]{new Size(1440, 1080), new Size(Currencies.XDR, 720)};
+        return new Size[]{new Size(1440, 1080), new Size(960, 720)};
     }
 }

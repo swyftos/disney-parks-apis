@@ -12,12 +12,10 @@ import org.bouncycastle.pqc.crypto.gmss.util.GMSSRandom;
 import org.bouncycastle.pqc.crypto.gmss.util.WinternitzOTSVerify;
 import org.bouncycastle.pqc.crypto.gmss.util.WinternitzOTSignature;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class GMSSKeyPairGenerator implements AsymmetricCipherKeyPairGenerator {
     public static final String OID = "1.3.6.1.4.1.8301.3.1.3.3";
-
-    /* JADX INFO: renamed from: K */
-    private int[] f4822K;
+    private int[] K;
     private byte[][] currentRootSigs;
     private byte[][] currentSeeds;
     private GMSSDigestProvider digestProvider;
@@ -70,11 +68,11 @@ public class GMSSKeyPairGenerator implements AsymmetricCipherKeyPairGenerator {
             Class cls = Byte.TYPE;
             bArr[i5] = (byte[][]) Array.newInstance((Class<?>) cls, iArr);
             int i7 = this.heightOfTrees[i5];
-            treehashArr[i5] = new Treehash[i7 - this.f4822K[i5]];
+            treehashArr[i5] = new Treehash[i7 - this.K[i5]];
             if (i5 > 0) {
                 int i8 = i5 - 1;
                 bArr2[i8] = (byte[][]) Array.newInstance((Class<?>) cls, i7, this.mdLength);
-                treehashArr2[i8] = new Treehash[this.heightOfTrees[i5] - this.f4822K[i5]];
+                treehashArr2[i8] = new Treehash[this.heightOfTrees[i5] - this.K[i5]];
             }
             vectorArr[i5] = new Vector();
             if (i5 > 0) {
@@ -141,7 +139,7 @@ public class GMSSKeyPairGenerator implements AsymmetricCipherKeyPairGenerator {
         byte[] bArr3 = new byte[i2];
         byte[] bArr4 = new byte[i2];
         byte[] bArrNextSeed = this.gmssRandom.nextSeed(bArr2);
-        GMSSRootCalc gMSSRootCalc = new GMSSRootCalc(this.heightOfTrees[i], this.f4822K[i], this.digestProvider);
+        GMSSRootCalc gMSSRootCalc = new GMSSRootCalc(this.heightOfTrees[i], this.K[i], this.digestProvider);
         gMSSRootCalc.initialize(vector);
         if (i == this.numLayer - 1) {
             bArrVerify = new WinternitzOTSignature(bArrNextSeed, this.digestProvider.get(), this.otsIndex[i]).getPublicKey();
@@ -158,7 +156,7 @@ public class GMSSKeyPairGenerator implements AsymmetricCipherKeyPairGenerator {
             if (i5 >= (1 << i6)) {
                 break;
             }
-            if (i5 == i3 && i4 < i6 - this.f4822K[i]) {
+            if (i5 == i3 && i4 < i6 - this.K[i]) {
                 gMSSRootCalc.initializeTreehashSeed(bArr2, i4);
                 i3 *= 2;
                 i4++;
@@ -175,7 +173,7 @@ public class GMSSKeyPairGenerator implements AsymmetricCipherKeyPairGenerator {
 
     private GMSSRootCalc generateNextAuthpathAndRoot(Vector vector, byte[] bArr, int i) {
         byte[] bArr2 = new byte[this.numLayer];
-        GMSSRootCalc gMSSRootCalc = new GMSSRootCalc(this.heightOfTrees[i], this.f4822K[i], this.digestProvider);
+        GMSSRootCalc gMSSRootCalc = new GMSSRootCalc(this.heightOfTrees[i], this.K[i], this.digestProvider);
         gMSSRootCalc.initialize(vector);
         int i2 = 3;
         int i3 = 0;
@@ -185,7 +183,7 @@ public class GMSSKeyPairGenerator implements AsymmetricCipherKeyPairGenerator {
             if (i3 >= (1 << i5)) {
                 break;
             }
-            if (i3 == i2 && i4 < i5 - this.f4822K[i]) {
+            if (i3 == i2 && i4 < i5 - this.K[i]) {
                 gMSSRootCalc.initializeTreehashSeed(bArr, i4);
                 i2 *= 2;
                 i4++;
@@ -232,7 +230,7 @@ public class GMSSKeyPairGenerator implements AsymmetricCipherKeyPairGenerator {
         this.numLayer = gMSSParameters.getNumOfLayers();
         this.heightOfTrees = this.gmssPS.getHeightOfTrees();
         this.otsIndex = this.gmssPS.getWinternitzParameter();
-        this.f4822K = this.gmssPS.getK();
+        this.K = this.gmssPS.getK();
         int[] iArr = {this.numLayer, this.mdLength};
         Class cls = Byte.TYPE;
         this.currentSeeds = (byte[][]) Array.newInstance((Class<?>) cls, iArr);

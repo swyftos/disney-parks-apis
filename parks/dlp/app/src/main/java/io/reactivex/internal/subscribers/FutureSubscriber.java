@@ -1,6 +1,6 @@
 package io.reactivex.internal.subscribers;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import io.reactivex.FlowableSubscriber;
 import io.reactivex.internal.subscriptions.SubscriptionHelper;
 import io.reactivex.internal.util.BlockingHelper;
@@ -14,9 +14,10 @@ import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicReference;
+import kotlin.jvm.internal.LongCompanionObject;
 import org.reactivestreams.Subscription;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class FutureSubscriber<T> extends CountDownLatch implements FlowableSubscriber<T>, Future<T>, Subscription {
     Throwable error;
     final AtomicReference upstream;
@@ -44,7 +45,7 @@ public final class FutureSubscriber<T> extends CountDownLatch implements Flowabl
             if (subscription == this || subscription == (subscriptionHelper = SubscriptionHelper.CANCELLED)) {
                 return false;
             }
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.upstream, subscription, subscriptionHelper));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.upstream, subscription, subscriptionHelper));
         if (subscription != null) {
             subscription.cancel();
         }
@@ -98,7 +99,7 @@ public final class FutureSubscriber<T> extends CountDownLatch implements Flowabl
 
     @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
     public void onSubscribe(Subscription subscription) {
-        SubscriptionHelper.setOnce(this.upstream, subscription, Long.MAX_VALUE);
+        SubscriptionHelper.setOnce(this.upstream, subscription, LongCompanionObject.MAX_VALUE);
     }
 
     @Override // org.reactivestreams.Subscriber
@@ -121,7 +122,7 @@ public final class FutureSubscriber<T> extends CountDownLatch implements Flowabl
                 return;
             }
             this.error = th;
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.upstream, subscription, this));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.upstream, subscription, this));
         countDown();
     }
 
@@ -137,7 +138,7 @@ public final class FutureSubscriber<T> extends CountDownLatch implements Flowabl
             if (subscription == this || subscription == SubscriptionHelper.CANCELLED) {
                 return;
             }
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.upstream, subscription, this));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.upstream, subscription, this));
         countDown();
     }
 }

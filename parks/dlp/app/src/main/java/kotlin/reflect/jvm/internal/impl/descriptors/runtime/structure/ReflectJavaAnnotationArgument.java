@@ -8,7 +8,7 @@ import kotlin.reflect.jvm.internal.impl.name.Name;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class ReflectJavaAnnotationArgument implements JavaAnnotationArgument {
 
     @NotNull
@@ -38,18 +38,18 @@ public abstract class ReflectJavaAnnotationArgument implements JavaAnnotationArg
         }
 
         @NotNull
-        public final ReflectJavaAnnotationArgument create(@NotNull Object value, @Nullable Name name) {
-            Intrinsics.checkNotNullParameter(value, "value");
-            if (ReflectClassUtilKt.isEnumClassOrSpecializedEnumEntryClass(value.getClass())) {
-                return new ReflectJavaEnumValueAnnotationArgument(name, (Enum) value);
+        public final ReflectJavaAnnotationArgument create(@NotNull Object obj, @Nullable Name name) {
+            Intrinsics.checkNotNullParameter(obj, "value");
+            if (ReflectClassUtilKt.isEnumClassOrSpecializedEnumEntryClass(obj.getClass())) {
+                return new ReflectJavaEnumValueAnnotationArgument(name, (Enum) obj);
             }
-            if (value instanceof Annotation) {
-                return new ReflectJavaAnnotationAsAnnotationArgument(name, (Annotation) value);
+            if (obj instanceof Annotation) {
+                return new ReflectJavaAnnotationAsAnnotationArgument(name, (Annotation) obj);
             }
-            if (value instanceof Object[]) {
-                return new ReflectJavaArrayAnnotationArgument(name, (Object[]) value);
+            if (obj instanceof Object[]) {
+                return new ReflectJavaArrayAnnotationArgument(name, (Object[]) obj);
             }
-            return value instanceof Class ? new ReflectJavaClassObjectAnnotationArgument(name, (Class) value) : new ReflectJavaLiteralAnnotationArgument(name, value);
+            return obj instanceof Class ? new ReflectJavaClassObjectAnnotationArgument(name, (Class) obj) : new ReflectJavaLiteralAnnotationArgument(name, obj);
         }
     }
 }

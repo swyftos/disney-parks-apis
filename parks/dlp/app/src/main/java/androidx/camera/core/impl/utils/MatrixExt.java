@@ -2,10 +2,9 @@ package androidx.camera.core.impl.utils;
 
 import android.opengl.Matrix;
 import androidx.annotation.NonNull;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class MatrixExt {
     private static final float[] sTemp = new float[16];
 
@@ -16,7 +15,7 @@ public final class MatrixExt {
 
     public static void preRotate(@NonNull float[] fArr, float f, float f2, float f3) {
         normalize(fArr, f2, f3);
-        Matrix.rotateM(fArr, 0, f, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, 1.0f);
+        Matrix.rotateM(fArr, 0, f, 0.0f, 0.0f, 1.0f);
         denormalize(fArr, f2, f3);
     }
 
@@ -25,16 +24,16 @@ public final class MatrixExt {
         synchronized (fArr2) {
             Matrix.setIdentityM(fArr2, 0);
             normalize(fArr2, f2, f3);
-            Matrix.rotateM(fArr2, 0, f, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, 1.0f);
+            Matrix.rotateM(fArr2, 0, f, 0.0f, 0.0f, 1.0f);
             denormalize(fArr2, f2, f3);
             Matrix.multiplyMM(fArr, 0, fArr2, 0, fArr, 0);
         }
     }
 
     public static void preVerticalFlip(@NonNull float[] fArr, float f) {
-        normalize(fArr, BitmapDescriptorFactory.HUE_RED, f);
+        normalize(fArr, 0.0f, f);
         Matrix.scaleM(fArr, 0, 1.0f, -1.0f, 1.0f);
-        denormalize(fArr, BitmapDescriptorFactory.HUE_RED, f);
+        denormalize(fArr, 0.0f, f);
     }
 
     @NonNull
@@ -43,10 +42,10 @@ public final class MatrixExt {
     }
 
     private static void normalize(float[] fArr, float f, float f2) {
-        Matrix.translateM(fArr, 0, f, f2, BitmapDescriptorFactory.HUE_RED);
+        Matrix.translateM(fArr, 0, f, f2, 0.0f);
     }
 
     private static void denormalize(float[] fArr, float f, float f2) {
-        Matrix.translateM(fArr, 0, -f, -f2, BitmapDescriptorFactory.HUE_RED);
+        Matrix.translateM(fArr, 0, -f, -f2, 0.0f);
     }
 }

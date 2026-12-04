@@ -1,13 +1,11 @@
 package androidx.test.uiautomator;
 
-import androidx.media3.common.C0740C;
-
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class Configurator {
     private static Configurator sConfigurator;
     private long mWaitForIdleTimeout = 10000;
     private long mWaitForSelector = 10000;
-    private long mWaitForActionAcknowledgment = C0740C.DEFAULT_MAX_SEEK_TO_PREVIOUS_POSITION_MS;
+    private long mWaitForActionAcknowledgment = 3000;
     private long mScrollEventWaitTimeout = 200;
     private long mKeyInjectionDelay = 0;
     private int mToolType = 1;

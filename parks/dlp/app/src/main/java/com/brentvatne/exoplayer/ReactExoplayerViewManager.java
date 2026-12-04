@@ -13,14 +13,15 @@ import com.facebook.react.bridge.ReadableMap;
 import com.facebook.react.uimanager.ThemedReactContext;
 import com.facebook.react.uimanager.ViewGroupManager;
 import com.facebook.react.uimanager.annotations.ReactProp;
+import com.urbanairship.android.framework.proxy.proxies.LiveUpdateRequest;
 import java.util.Map;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes2.dex */
-@Metadata(m1835d1 = {"\u0000X\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010$\n\u0002\u0010\u0000\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0002\b\u0012\n\u0002\u0010\u0007\n\u0002\b\u0016\n\u0002\u0010\b\n\u0002\b\u000f\u0018\u0000 T2\b\u0012\u0004\u0012\u00020\u00020\u0001:\u0001TB\u000f\u0012\u0006\u0010\u0003\u001a\u00020\u0004¢\u0006\u0004\b\u0005\u0010\u0006J\b\u0010\u0007\u001a\u00020\bH\u0016J\u0010\u0010\t\u001a\u00020\u00022\u0006\u0010\n\u001a\u00020\u000bH\u0014J\u0010\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u0002H\u0016J\u0014\u0010\u000f\u001a\u000e\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\u00110\u0010H\u0016J\u0018\u0010\u0012\u001a\u00020\r2\u0006\u0010\u0013\u001a\u00020\u000b2\u0006\u0010\u000e\u001a\u00020\u0002H\u0014J\u001a\u0010\u0014\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\b\u0010\u0016\u001a\u0004\u0018\u00010\u0017H\u0007J\u0018\u0010\u0018\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u0010\u0019\u001a\u00020\bH\u0007J\u0018\u0010\u001a\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u0010\u001b\u001a\u00020\u001cH\u0007J\u0018\u0010\u001d\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u0010\u001e\u001a\u00020\u001cH\u0007J\u001a\u0010\u001f\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\b\u0010 \u001a\u0004\u0018\u00010\u0017H\u0007J\u001a\u0010!\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\b\u0010\"\u001a\u0004\u0018\u00010\u0017H\u0007J\u001a\u0010#\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\b\u0010$\u001a\u0004\u0018\u00010\u0017H\u0007J\u0018\u0010%\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u0010&\u001a\u00020\u001cH\u0007J\u0018\u0010'\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u0010(\u001a\u00020\u001cH\u0007J\u0018\u0010)\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u0010*\u001a\u00020\u001cH\u0007J\u0018\u0010+\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u0010,\u001a\u00020\bH\u0007J\u0018\u0010-\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u0010.\u001a\u00020/H\u0007J\u0018\u00100\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u00101\u001a\u00020/H\u0007J\u0018\u00102\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u00103\u001a\u00020\u001cH\u0007J\u0018\u00104\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u00105\u001a\u00020/H\u0007J\u0018\u00106\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u00107\u001a\u00020/H\u0007J\u0018\u00108\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u00109\u001a\u00020\u001cH\u0007J\u0018\u0010:\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u0010;\u001a\u00020\u001cH\u0007J\u0018\u0010<\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u0010=\u001a\u00020\u001cH\u0007J\u0018\u0010>\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u0010?\u001a\u00020\bH\u0007J\u0018\u0010@\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u0010A\u001a\u00020\u001cH\u0007J\u0018\u0010B\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u0010C\u001a\u00020\u001cH\u0007J\u0018\u0010D\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u0010E\u001a\u00020FH\u0007J\u0018\u0010G\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u0010H\u001a\u00020\u001cH\u0007J\u0018\u0010I\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u0010J\u001a\u00020\u001cH\u0007J\u001a\u0010K\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\b\u0010\u0016\u001a\u0004\u0018\u00010\u0017H\u0007J\u0018\u0010L\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u0010M\u001a\u00020FH\u0007J\u0018\u0010N\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u0010O\u001a\u00020\u001cH\u0007J\u001a\u0010P\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\b\u0010Q\u001a\u0004\u0018\u00010\u0017H\u0007J\u001a\u0010R\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\b\u0010S\u001a\u0004\u0018\u00010\u0017H\u0007R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006U"}, m1836d2 = {"Lcom/brentvatne/exoplayer/ReactExoplayerViewManager;", "Lcom/facebook/react/uimanager/ViewGroupManager;", "Lcom/brentvatne/exoplayer/ReactExoplayerView;", "config", "Lcom/brentvatne/exoplayer/ReactExoplayerConfig;", "<init>", "(Lcom/brentvatne/exoplayer/ReactExoplayerConfig;)V", "getName", "", "createViewInstance", "themedReactContext", "Lcom/facebook/react/uimanager/ThemedReactContext;", "onDropViewInstance", "", "view", "getExportedCustomDirectEventTypeConstants", "", "", "addEventEmitters", "reactContext", "setSrc", "videoView", ReactExoplayerViewManager.PROP_SRC, "Lcom/facebook/react/bridge/ReadableMap;", "setResizeMode", "resizeMode", "setRepeat", ReactExoplayerViewManager.PROP_REPEAT, "", "setPreventsDisplaySleepDuringVideoPlayback", "preventsSleep", "setSelectedVideoTrack", ReactExoplayerViewManager.PROP_SELECTED_VIDEO_TRACK, "setSelectedAudioTrack", ReactExoplayerViewManager.PROP_SELECTED_AUDIO_TRACK, "setSelectedTextTrack", ReactExoplayerViewManager.PROP_SELECTED_TEXT_TRACK, "setPaused", ReactExoplayerViewManager.PROP_PAUSED, "setMuted", ReactExoplayerViewManager.PROP_MUTED, "setEnterPictureInPictureOnLeave", ReactExoplayerViewManager.PROP_ENTER_PICTURE_IN_PICTURE_ON_LEAVE, "setAudioOutput", ReactExoplayerViewManager.PROP_AUDIO_OUTPUT, "setVolume", ReactExoplayerViewManager.PROP_VOLUME, "", "setProgressUpdateInterval", ReactExoplayerViewManager.PROP_PROGRESS_UPDATE_INTERVAL, "setReportBandwidth", ReactExoplayerViewManager.PROP_REPORT_BANDWIDTH, "setRate", ReactExoplayerViewManager.PROP_RATE, "setMaxBitRate", ReactExoplayerViewManager.PROP_MAXIMUM_BIT_RATE, "setPlayInBackground", ReactExoplayerViewManager.PROP_PLAY_IN_BACKGROUND, "setDisableFocus", ReactExoplayerViewManager.PROP_DISABLE_FOCUS, "setFocusable", ReactExoplayerViewManager.PROP_FOCUSABLE, "setBufferingStrategy", ReactExoplayerViewManager.PROP_BUFFERING_STRATEGY, "setDisableDisconnectError", ReactExoplayerViewManager.PROP_DISABLE_DISCONNECT_ERROR, "setFullscreen", "fullscreen", "setViewType", ReactExoplayerViewManager.PROP_VIEW_TYPE, "", "setHideShutterView", ReactExoplayerViewManager.PROP_HIDE_SHUTTER_VIEW, "setControls", ReactExoplayerViewManager.PROP_CONTROLS, "setSubtitleStyle", "setShutterColor", "color", "setShowNotificationControls", ReactExoplayerViewManager.PROP_SHOW_NOTIFICATION_CONTROLS, "setDebug", "debugConfig", "setControlsStyles", ReactExoplayerViewManager.PROP_CONTROLS_STYLES, "Companion", "react-native-video_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@Metadata(d1 = {"\u0000X\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010$\n\u0002\u0010\u0000\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0002\b\u0012\n\u0002\u0010\u0007\n\u0002\b\u0016\n\u0002\u0010\b\n\u0002\b\u000f\u0018\u0000 T2\b\u0012\u0004\u0012\u00020\u00020\u0001:\u0001TB\u000f\u0012\u0006\u0010\u0003\u001a\u00020\u0004¢\u0006\u0004\b\u0005\u0010\u0006J\b\u0010\u0007\u001a\u00020\bH\u0016J\u0010\u0010\t\u001a\u00020\u00022\u0006\u0010\n\u001a\u00020\u000bH\u0014J\u0010\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u0002H\u0016J\u0014\u0010\u000f\u001a\u000e\u0012\u0004\u0012\u00020\b\u0012\u0004\u0012\u00020\u00110\u0010H\u0016J\u0018\u0010\u0012\u001a\u00020\r2\u0006\u0010\u0013\u001a\u00020\u000b2\u0006\u0010\u000e\u001a\u00020\u0002H\u0014J\u001a\u0010\u0014\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\b\u0010\u0016\u001a\u0004\u0018\u00010\u0017H\u0007J\u0018\u0010\u0018\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u0010\u0019\u001a\u00020\bH\u0007J\u0018\u0010\u001a\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u0010\u001b\u001a\u00020\u001cH\u0007J\u0018\u0010\u001d\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u0010\u001e\u001a\u00020\u001cH\u0007J\u001a\u0010\u001f\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\b\u0010 \u001a\u0004\u0018\u00010\u0017H\u0007J\u001a\u0010!\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\b\u0010\"\u001a\u0004\u0018\u00010\u0017H\u0007J\u001a\u0010#\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\b\u0010$\u001a\u0004\u0018\u00010\u0017H\u0007J\u0018\u0010%\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u0010&\u001a\u00020\u001cH\u0007J\u0018\u0010'\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u0010(\u001a\u00020\u001cH\u0007J\u0018\u0010)\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u0010*\u001a\u00020\u001cH\u0007J\u0018\u0010+\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u0010,\u001a\u00020\bH\u0007J\u0018\u0010-\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u0010.\u001a\u00020/H\u0007J\u0018\u00100\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u00101\u001a\u00020/H\u0007J\u0018\u00102\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u00103\u001a\u00020\u001cH\u0007J\u0018\u00104\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u00105\u001a\u00020/H\u0007J\u0018\u00106\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u00107\u001a\u00020/H\u0007J\u0018\u00108\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u00109\u001a\u00020\u001cH\u0007J\u0018\u0010:\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u0010;\u001a\u00020\u001cH\u0007J\u0018\u0010<\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u0010=\u001a\u00020\u001cH\u0007J\u0018\u0010>\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u0010?\u001a\u00020\bH\u0007J\u0018\u0010@\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u0010A\u001a\u00020\u001cH\u0007J\u0018\u0010B\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u0010C\u001a\u00020\u001cH\u0007J\u0018\u0010D\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u0010E\u001a\u00020FH\u0007J\u0018\u0010G\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u0010H\u001a\u00020\u001cH\u0007J\u0018\u0010I\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u0010J\u001a\u00020\u001cH\u0007J\u001a\u0010K\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\b\u0010\u0016\u001a\u0004\u0018\u00010\u0017H\u0007J\u0018\u0010L\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u0010M\u001a\u00020FH\u0007J\u0018\u0010N\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\u0006\u0010O\u001a\u00020\u001cH\u0007J\u001a\u0010P\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\b\u0010Q\u001a\u0004\u0018\u00010\u0017H\u0007J\u001a\u0010R\u001a\u00020\r2\u0006\u0010\u0015\u001a\u00020\u00022\b\u0010S\u001a\u0004\u0018\u00010\u0017H\u0007R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006U"}, d2 = {"Lcom/brentvatne/exoplayer/ReactExoplayerViewManager;", "Lcom/facebook/react/uimanager/ViewGroupManager;", "Lcom/brentvatne/exoplayer/ReactExoplayerView;", "config", "Lcom/brentvatne/exoplayer/ReactExoplayerConfig;", "<init>", "(Lcom/brentvatne/exoplayer/ReactExoplayerConfig;)V", "getName", "", "createViewInstance", "themedReactContext", "Lcom/facebook/react/uimanager/ThemedReactContext;", "onDropViewInstance", "", "view", "getExportedCustomDirectEventTypeConstants", "", "", "addEventEmitters", "reactContext", "setSrc", "videoView", ReactExoplayerViewManager.PROP_SRC, "Lcom/facebook/react/bridge/ReadableMap;", "setResizeMode", ReactExoplayerViewManager.PROP_RESIZE_MODE, "setRepeat", ReactExoplayerViewManager.PROP_REPEAT, "", "setPreventsDisplaySleepDuringVideoPlayback", "preventsSleep", "setSelectedVideoTrack", ReactExoplayerViewManager.PROP_SELECTED_VIDEO_TRACK, "setSelectedAudioTrack", ReactExoplayerViewManager.PROP_SELECTED_AUDIO_TRACK, "setSelectedTextTrack", ReactExoplayerViewManager.PROP_SELECTED_TEXT_TRACK, "setPaused", ReactExoplayerViewManager.PROP_PAUSED, "setMuted", ReactExoplayerViewManager.PROP_MUTED, "setEnterPictureInPictureOnLeave", ReactExoplayerViewManager.PROP_ENTER_PICTURE_IN_PICTURE_ON_LEAVE, "setAudioOutput", ReactExoplayerViewManager.PROP_AUDIO_OUTPUT, "setVolume", ReactExoplayerViewManager.PROP_VOLUME, "", "setProgressUpdateInterval", ReactExoplayerViewManager.PROP_PROGRESS_UPDATE_INTERVAL, "setReportBandwidth", ReactExoplayerViewManager.PROP_REPORT_BANDWIDTH, "setRate", ReactExoplayerViewManager.PROP_RATE, "setMaxBitRate", ReactExoplayerViewManager.PROP_MAXIMUM_BIT_RATE, "setPlayInBackground", ReactExoplayerViewManager.PROP_PLAY_IN_BACKGROUND, "setDisableFocus", ReactExoplayerViewManager.PROP_DISABLE_FOCUS, "setFocusable", ReactExoplayerViewManager.PROP_FOCUSABLE, "setBufferingStrategy", ReactExoplayerViewManager.PROP_BUFFERING_STRATEGY, "setDisableDisconnectError", ReactExoplayerViewManager.PROP_DISABLE_DISCONNECT_ERROR, "setFullscreen", ReactExoplayerViewManager.PROP_FULLSCREEN, "setViewType", ReactExoplayerViewManager.PROP_VIEW_TYPE, "", "setHideShutterView", ReactExoplayerViewManager.PROP_HIDE_SHUTTER_VIEW, "setControls", ReactExoplayerViewManager.PROP_CONTROLS, "setSubtitleStyle", "setShutterColor", "color", "setShowNotificationControls", ReactExoplayerViewManager.PROP_SHOW_NOTIFICATION_CONTROLS, "setDebug", "debugConfig", "setControlsStyles", ReactExoplayerViewManager.PROP_CONTROLS_STYLES, "Companion", "react-native-video_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
 public final class ReactExoplayerViewManager extends ViewGroupManager<ReactExoplayerView> {
 
     @NotNull
@@ -140,19 +141,17 @@ public final class ReactExoplayerViewManager extends ViewGroupManager<ReactExopl
     @NotNull
     private final ReactExoplayerConfig config;
 
-    public ReactExoplayerViewManager(@NotNull ReactExoplayerConfig config) {
-        Intrinsics.checkNotNullParameter(config, "config");
-        this.config = config;
+    public ReactExoplayerViewManager(@NotNull ReactExoplayerConfig reactExoplayerConfig) {
+        Intrinsics.checkNotNullParameter(reactExoplayerConfig, "config");
+        this.config = reactExoplayerConfig;
     }
 
-    @Override // com.facebook.react.uimanager.ViewManager, com.facebook.react.bridge.NativeModule
     @NotNull
     public String getName() {
         return REACT_CLASS;
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.facebook.react.uimanager.ViewManager
     @NotNull
     public ReactExoplayerView createViewInstance(@NotNull ThemedReactContext themedReactContext) {
         Intrinsics.checkNotNullParameter(themedReactContext, "themedReactContext");
@@ -160,7 +159,6 @@ public final class ReactExoplayerViewManager extends ViewGroupManager<ReactExopl
         return new ReactExoplayerView(themedReactContext, this.config);
     }
 
-    @Override // com.facebook.react.uimanager.ViewManager
     public void onDropViewInstance(@NotNull ReactExoplayerView view) {
         Intrinsics.checkNotNullParameter(view, "view");
         view.cleanUpResources();
@@ -168,18 +166,16 @@ public final class ReactExoplayerViewManager extends ViewGroupManager<ReactExopl
         ReactNativeVideoManager.INSTANCE.getInstance().unregisterView(this);
     }
 
-    @Override // com.facebook.react.uimanager.BaseViewManager, com.facebook.react.uimanager.ViewManager
     @NotNull
     public Map<String, Object> getExportedCustomDirectEventTypeConstants() {
         return EventTypes.INSTANCE.toMap();
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.facebook.react.uimanager.ViewManager
     public void addEventEmitters(@NotNull ThemedReactContext reactContext, @NotNull ReactExoplayerView view) {
         Intrinsics.checkNotNullParameter(reactContext, "reactContext");
         Intrinsics.checkNotNullParameter(view, "view");
-        super.addEventEmitters(reactContext, view);
+        super/*com.facebook.react.uimanager.ViewManager*/.addEventEmitters(reactContext, view);
         view.eventEmitter.addEventEmitters(reactContext, view);
     }
 
@@ -206,19 +202,19 @@ public final class ReactExoplayerViewManager extends ViewGroupManager<ReactExopl
         if (r4.equals("contain") == false) goto L17;
      */
     /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
-    @ReactProp(name = "resizeMode")
+    @ReactProp(name = PROP_RESIZE_MODE)
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void setResizeMode(@NotNull ReactExoplayerView videoView, @NotNull String resizeMode) {
         Intrinsics.checkNotNullParameter(videoView, "videoView");
-        Intrinsics.checkNotNullParameter(resizeMode, "resizeMode");
+        Intrinsics.checkNotNullParameter(resizeMode, PROP_RESIZE_MODE);
         switch (resizeMode.hashCode()) {
             case -1881872635:
                 if (resizeMode.equals("stretch")) {
                     videoView.setResizeModeModifier(3);
                 }
-                DebugLog.m733w(TAG, "Unsupported resize mode: " + resizeMode + " - falling back to fit");
+                DebugLog.w(TAG, "Unsupported resize mode: " + resizeMode + " - falling back to fit");
                 videoView.setResizeModeModifier(0);
                 break;
             case 3387192:
@@ -227,13 +223,13 @@ public final class ReactExoplayerViewManager extends ViewGroupManager<ReactExopl
                 if (resizeMode.equals("cover")) {
                     videoView.setResizeModeModifier(4);
                 }
-                DebugLog.m733w(TAG, "Unsupported resize mode: " + resizeMode + " - falling back to fit");
+                DebugLog.w(TAG, "Unsupported resize mode: " + resizeMode + " - falling back to fit");
                 videoView.setResizeModeModifier(0);
                 break;
             case 951526612:
                 break;
             default:
-                DebugLog.m733w(TAG, "Unsupported resize mode: " + resizeMode + " - falling back to fit");
+                DebugLog.w(TAG, "Unsupported resize mode: " + resizeMode + " - falling back to fit");
                 videoView.setResizeModeModifier(0);
                 break;
         }
@@ -257,7 +253,7 @@ public final class ReactExoplayerViewManager extends ViewGroupManager<ReactExopl
         String strSafeGetString2;
         Intrinsics.checkNotNullParameter(videoView, "videoView");
         if (selectedVideoTrack != null) {
-            strSafeGetString = ReactBridgeUtils.safeGetString(selectedVideoTrack, "type");
+            strSafeGetString = ReactBridgeUtils.safeGetString(selectedVideoTrack, LiveUpdateRequest.TYPE);
             strSafeGetString2 = ReactBridgeUtils.safeGetString(selectedVideoTrack, "value");
         } else {
             strSafeGetString = null;
@@ -272,7 +268,7 @@ public final class ReactExoplayerViewManager extends ViewGroupManager<ReactExopl
         String strSafeGetString2;
         Intrinsics.checkNotNullParameter(videoView, "videoView");
         if (selectedAudioTrack != null) {
-            strSafeGetString = ReactBridgeUtils.safeGetString(selectedAudioTrack, "type");
+            strSafeGetString = ReactBridgeUtils.safeGetString(selectedAudioTrack, LiveUpdateRequest.TYPE);
             strSafeGetString2 = ReactBridgeUtils.safeGetString(selectedAudioTrack, "value");
         } else {
             strSafeGetString = null;
@@ -287,7 +283,7 @@ public final class ReactExoplayerViewManager extends ViewGroupManager<ReactExopl
         String strSafeGetString2;
         Intrinsics.checkNotNullParameter(videoView, "videoView");
         if (selectedTextTrack != null) {
-            strSafeGetString = ReactBridgeUtils.safeGetString(selectedTextTrack, "type");
+            strSafeGetString = ReactBridgeUtils.safeGetString(selectedTextTrack, LiveUpdateRequest.TYPE);
             strSafeGetString2 = ReactBridgeUtils.safeGetString(selectedTextTrack, "value");
         } else {
             strSafeGetString = null;
@@ -317,7 +313,7 @@ public final class ReactExoplayerViewManager extends ViewGroupManager<ReactExopl
     @ReactProp(name = PROP_AUDIO_OUTPUT)
     public final void setAudioOutput(@NotNull ReactExoplayerView videoView, @NotNull String audioOutput) {
         Intrinsics.checkNotNullParameter(videoView, "videoView");
-        Intrinsics.checkNotNullParameter(audioOutput, "audioOutput");
+        Intrinsics.checkNotNullParameter(audioOutput, PROP_AUDIO_OUTPUT);
         videoView.setAudioOutput(AudioOutput.INSTANCE.get(audioOutput));
     }
 
@@ -372,7 +368,7 @@ public final class ReactExoplayerViewManager extends ViewGroupManager<ReactExopl
     @ReactProp(name = PROP_BUFFERING_STRATEGY)
     public final void setBufferingStrategy(@NotNull ReactExoplayerView videoView, @NotNull String bufferingStrategy) {
         Intrinsics.checkNotNullParameter(videoView, "videoView");
-        Intrinsics.checkNotNullParameter(bufferingStrategy, "bufferingStrategy");
+        Intrinsics.checkNotNullParameter(bufferingStrategy, PROP_BUFFERING_STRATEGY);
         videoView.setBufferingStrategy(BufferingStrategy.INSTANCE.parse(bufferingStrategy));
     }
 
@@ -382,7 +378,7 @@ public final class ReactExoplayerViewManager extends ViewGroupManager<ReactExopl
         videoView.setDisableDisconnectError(disableDisconnectError);
     }
 
-    @ReactProp(defaultBoolean = false, name = "fullscreen")
+    @ReactProp(defaultBoolean = false, name = PROP_FULLSCREEN)
     public final void setFullscreen(@NotNull ReactExoplayerView videoView, boolean fullscreen) {
         Intrinsics.checkNotNullParameter(videoView, "videoView");
         videoView.setFullscreen(fullscreen);

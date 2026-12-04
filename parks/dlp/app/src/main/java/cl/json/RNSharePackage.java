@@ -9,9 +9,8 @@ import com.facebook.react.module.model.ReactModuleInfoProvider;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class RNSharePackage extends TurboReactPackage {
-    @Override // com.facebook.react.BaseReactPackage, com.facebook.react.ReactPackage
     @Nullable
     public NativeModule getModule(String str, ReactApplicationContext reactApplicationContext) {
         if (str.equals("RNShare")) {
@@ -20,10 +19,8 @@ public class RNSharePackage extends TurboReactPackage {
         return null;
     }
 
-    @Override // com.facebook.react.BaseReactPackage
     public ReactModuleInfoProvider getReactModuleInfoProvider() {
         return new ReactModuleInfoProvider() { // from class: cl.json.RNSharePackage$$ExternalSyntheticLambda0
-            @Override // com.facebook.react.module.model.ReactModuleInfoProvider
             public final Map getReactModuleInfos() {
                 return RNSharePackage.lambda$getReactModuleInfoProvider$0();
             }

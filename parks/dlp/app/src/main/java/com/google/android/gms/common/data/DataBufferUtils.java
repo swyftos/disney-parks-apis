@@ -2,12 +2,12 @@ package com.google.android.gms.common.data;
 
 import android.os.Bundle;
 import androidx.annotation.NonNull;
-import com.amazonaws.internal.ListWithAutoConstructFlag;
+import com.facebook.common.internal.ImmutableList;
 import com.google.android.gms.common.annotation.KeepForSdk;
 import java.util.ArrayList;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class DataBufferUtils {
 
     @NonNull
@@ -20,14 +20,14 @@ public final class DataBufferUtils {
 
     @NonNull
     public static <T, E extends Freezable<T>> ArrayList<T> freezeAndClose(@NonNull DataBuffer<E> dataBuffer) {
-        ListWithAutoConstructFlag listWithAutoConstructFlag = (ArrayList<T>) new ArrayList(dataBuffer.getCount());
+        ImmutableList immutableList = (ArrayList<T>) new ArrayList(dataBuffer.getCount());
         try {
             Iterator<E> it = dataBuffer.iterator();
             while (it.hasNext()) {
-                listWithAutoConstructFlag.add(it.next().freeze());
+                immutableList.add(it.next().freeze());
             }
             dataBuffer.close();
-            return listWithAutoConstructFlag;
+            return immutableList;
         } catch (Throwable th) {
             dataBuffer.close();
             throw th;

@@ -7,10 +7,9 @@ import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffXfermode;
 import com.facebook.react.bridge.ReactContext;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.HashMap;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @SuppressLint({"ViewConstructor"})
 class FeCompositeView extends FilterPrimitiveView {
     String mIn1;
@@ -69,8 +68,8 @@ class FeCompositeView extends FilterPrimitiveView {
         Bitmap bitmapCreateBitmap = Bitmap.createBitmap(source.getWidth(), source.getHeight(), Bitmap.Config.ARGB_8888);
         Canvas canvas2 = new Canvas(bitmapCreateBitmap);
         Paint paint = new Paint(1);
-        canvas2.drawBitmap(source, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, paint);
-        switch (C43661.$SwitchMap$com$horcrux$svg$FilterProperties$FeCompositeOperator[this.mOperator.ordinal()]) {
+        canvas2.drawBitmap(source, 0.0f, 0.0f, paint);
+        switch (AnonymousClass1.$SwitchMap$com$horcrux$svg$FilterProperties$FeCompositeOperator[this.mOperator.ordinal()]) {
             case 1:
                 bitmap2 = source2;
                 canvas = canvas2;
@@ -141,13 +140,13 @@ class FeCompositeView extends FilterPrimitiveView {
                 break;
         }
         if (this.mOperator != FilterProperties.FeCompositeOperator.ARITHMETIC) {
-            canvas.drawBitmap(bitmap2, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, paint);
+            canvas.drawBitmap(bitmap2, 0.0f, 0.0f, paint);
         }
         return bitmapCreateBitmap;
     }
 
-    /* JADX INFO: renamed from: com.horcrux.svg.FeCompositeView$1 */
-    static /* synthetic */ class C43661 {
+    /* JADX INFO: renamed from: com.horcrux.svg.FeCompositeView$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$horcrux$svg$FilterProperties$FeCompositeOperator;
 
         static {

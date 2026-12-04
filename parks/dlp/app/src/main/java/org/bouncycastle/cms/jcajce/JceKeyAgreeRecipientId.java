@@ -6,7 +6,7 @@ import javax.security.auth.x500.X500Principal;
 import org.bouncycastle.asn1.x500.X500Name;
 import org.bouncycastle.cms.KeyAgreeRecipientId;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class JceKeyAgreeRecipientId extends KeyAgreeRecipientId {
     public JceKeyAgreeRecipientId(X509Certificate x509Certificate) {
         this(x509Certificate.getIssuerX500Principal(), x509Certificate.getSerialNumber());

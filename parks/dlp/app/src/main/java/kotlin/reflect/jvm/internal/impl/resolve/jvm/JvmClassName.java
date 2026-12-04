@@ -2,9 +2,10 @@ package kotlin.reflect.jvm.internal.impl.resolve.jvm;
 
 import kotlin.reflect.jvm.internal.impl.name.ClassId;
 import kotlin.reflect.jvm.internal.impl.name.FqName;
+import org.apache.commons.io.IOUtils;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class JvmClassName {
     private FqName fqName;
     private final String internalName;
@@ -145,7 +146,7 @@ public class JvmClassName {
         FqName packageFqName = classId.getPackageFqName();
         String strReplace = classId.getRelativeClassName().asString().replace('.', '$');
         if (!packageFqName.isRoot()) {
-            strReplace = packageFqName.asString().replace('.', '/') + "/" + strReplace;
+            strReplace = packageFqName.asString().replace('.', IOUtils.DIR_SEPARATOR_UNIX) + "/" + strReplace;
         }
         if (strReplace == null) {
             $$$reportNull$$$0(3);
@@ -158,7 +159,7 @@ public class JvmClassName {
         if (fqName == null) {
             $$$reportNull$$$0(4);
         }
-        JvmClassName jvmClassName = new JvmClassName(fqName.asString().replace('.', '/'));
+        JvmClassName jvmClassName = new JvmClassName(fqName.asString().replace('.', IOUtils.DIR_SEPARATOR_UNIX));
         jvmClassName.fqName = fqName;
         return jvmClassName;
     }
@@ -172,7 +173,7 @@ public class JvmClassName {
 
     @NotNull
     public FqName getFqNameForTopLevelClassMaybeWithDollars() {
-        return new FqName(this.internalName.replace('/', '.'));
+        return new FqName(this.internalName.replace(IOUtils.DIR_SEPARATOR_UNIX, '.'));
     }
 
     @NotNull
@@ -185,7 +186,7 @@ public class JvmClassName {
             }
             return fqName;
         }
-        return new FqName(this.internalName.substring(0, iLastIndexOf).replace('/', '.'));
+        return new FqName(this.internalName.substring(0, iLastIndexOf).replace(IOUtils.DIR_SEPARATOR_UNIX, '.'));
     }
 
     @NotNull

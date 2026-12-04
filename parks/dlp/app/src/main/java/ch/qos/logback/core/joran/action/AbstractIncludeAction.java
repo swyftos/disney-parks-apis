@@ -5,6 +5,7 @@ import ch.qos.logback.core.joran.spi.InterpretationContext;
 import ch.qos.logback.core.joran.spi.JoranException;
 import ch.qos.logback.core.util.Loader;
 import ch.qos.logback.core.util.OptionHelper;
+import com.amazonaws.services.s3.internal.Constants;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -14,7 +15,7 @@ import java.net.URL;
 import java.net.UnknownHostException;
 import org.xml.sax.Attributes;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class AbstractIncludeAction extends Action {
     private String attributeInUse;
     private boolean optional;
@@ -49,8 +50,8 @@ public abstract class AbstractIncludeAction extends Action {
 
     private boolean checkAttributes(Attributes attributes) {
         String str;
-        String value = attributes.getValue("file");
-        String value2 = attributes.getValue("url");
+        String value = attributes.getValue(Action.FILE_ATTRIBUTE);
+        String value2 = attributes.getValue(Constants.URL_ENCODING);
         String value3 = attributes.getValue("resource");
         int i = !OptionHelper.isEmpty(value) ? 1 : 0;
         if (!OptionHelper.isEmpty(value2)) {
@@ -60,7 +61,7 @@ public abstract class AbstractIncludeAction extends Action {
             i++;
         }
         if (i == 0) {
-            str = String.format("One of \"%1$s\", \"%2$s\" or \"%3$s\" attributes must be set.", "file", "resource", "url");
+            str = String.format("One of \"%1$s\", \"%2$s\" or \"%3$s\" attributes must be set.", Action.FILE_ATTRIBUTE, "resource", Constants.URL_ENCODING);
         } else {
             if (i <= 1) {
                 if (i == 1) {
@@ -68,7 +69,7 @@ public abstract class AbstractIncludeAction extends Action {
                 }
                 throw new IllegalStateException("Count value [" + i + "] is not expected");
             }
-            str = String.format("Only one of \"%1$s\", \"%2$s\" or \"%3$s\" attributes should be set.", "file", "resource", "url");
+            str = String.format("Only one of \"%1$s\", \"%2$s\" or \"%3$s\" attributes should be set.", Action.FILE_ATTRIBUTE, "resource", Constants.URL_ENCODING);
         }
         optionalWarning(str, null);
         return false;
@@ -89,8 +90,8 @@ public abstract class AbstractIncludeAction extends Action {
     }
 
     private URL getInputURL(InterpretationContext interpretationContext, Attributes attributes) {
-        String value = attributes.getValue("file");
-        String value2 = attributes.getValue("url");
+        String value = attributes.getValue(Action.FILE_ATTRIBUTE);
+        String value2 = attributes.getValue(Constants.URL_ENCODING);
         String value3 = attributes.getValue("resource");
         if (!OptionHelper.isEmpty(value)) {
             String strSubst = interpretationContext.subst(value);

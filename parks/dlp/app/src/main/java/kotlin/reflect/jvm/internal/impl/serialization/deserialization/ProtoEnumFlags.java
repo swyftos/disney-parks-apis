@@ -9,7 +9,7 @@ import kotlin.reflect.jvm.internal.impl.types.Variance;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class ProtoEnumFlags {
 
     @NotNull
@@ -235,8 +235,9 @@ public final class ProtoEnumFlags {
         }
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
     @NotNull
-    public final Variance variance(@NotNull ProtoBuf.TypeParameter.Variance variance) {
+    public final Variance variance(@NotNull ProtoBuf.TypeParameter.Variance variance) throws NoWhenBranchMatchedException {
         Intrinsics.checkNotNullParameter(variance, "variance");
         int i = WhenMappings.$EnumSwitchMapping$5[variance.ordinal()];
         if (i == 1) {
@@ -251,8 +252,9 @@ public final class ProtoEnumFlags {
         return Variance.INVARIANT;
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
     @NotNull
-    public final Variance variance(@NotNull ProtoBuf.Type.Argument.Projection projection) {
+    public final Variance variance(@NotNull ProtoBuf.Type.Argument.Projection projection) throws NoWhenBranchMatchedException {
         Intrinsics.checkNotNullParameter(projection, "projection");
         int i = WhenMappings.$EnumSwitchMapping$6[projection.ordinal()];
         if (i == 1) {

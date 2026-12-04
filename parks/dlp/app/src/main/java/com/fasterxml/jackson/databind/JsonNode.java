@@ -1,6 +1,5 @@
 package com.fasterxml.jackson.databind;
 
-import androidx.camera.video.AudioStats;
 import com.fasterxml.jackson.core.JsonPointer;
 import com.fasterxml.jackson.core.TreeNode;
 import com.fasterxml.jackson.databind.node.JsonNodeType;
@@ -16,7 +15,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class JsonNode extends JsonSerializable.Base implements TreeNode, Iterable<JsonNode> {
     protected abstract JsonNode _at(JsonPointer jsonPointer);
 
@@ -62,7 +61,7 @@ public abstract class JsonNode extends JsonSerializable.Base implements TreeNode
     public abstract <T extends JsonNode> T deepCopy();
 
     public double doubleValue() {
-        return AudioStats.AUDIO_AMPLITUDE_NONE;
+        return 0.0d;
     }
 
     public abstract boolean equals(Object obj);
@@ -184,8 +183,8 @@ public abstract class JsonNode extends JsonSerializable.Base implements TreeNode
         return size() == 0;
     }
 
-    /* JADX INFO: renamed from: com.fasterxml.jackson.databind.JsonNode$1 */
-    static /* synthetic */ class C33351 {
+    /* JADX INFO: renamed from: com.fasterxml.jackson.databind.JsonNode$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$fasterxml$jackson$databind$node$JsonNodeType;
 
         static {
@@ -208,7 +207,7 @@ public abstract class JsonNode extends JsonSerializable.Base implements TreeNode
 
     @Override // com.fasterxml.jackson.core.TreeNode
     public final boolean isValueNode() {
-        int i = C33351.$SwitchMap$com$fasterxml$jackson$databind$node$JsonNodeType[getNodeType().ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$fasterxml$jackson$databind$node$JsonNodeType[getNodeType().ordinal()];
         return (i == 1 || i == 2 || i == 3) ? false : true;
     }
 
@@ -224,8 +223,7 @@ public abstract class JsonNode extends JsonSerializable.Base implements TreeNode
     }
 
     @Override // com.fasterxml.jackson.core.TreeNode
-    /* JADX INFO: renamed from: at */
-    public final JsonNode mo1414at(JsonPointer jsonPointer) {
+    public final JsonNode at(JsonPointer jsonPointer) {
         if (jsonPointer.matches()) {
             return this;
         }
@@ -233,13 +231,12 @@ public abstract class JsonNode extends JsonSerializable.Base implements TreeNode
         if (jsonNode_at == null) {
             return MissingNode.getInstance();
         }
-        return jsonNode_at.mo1414at(jsonPointer.tail());
+        return jsonNode_at.at(jsonPointer.tail());
     }
 
     @Override // com.fasterxml.jackson.core.TreeNode
-    /* JADX INFO: renamed from: at */
-    public final JsonNode mo1415at(String str) {
-        return mo1414at(JsonPointer.compile(str));
+    public final JsonNode at(String str) {
+        return at(JsonPointer.compile(str));
     }
 
     public final boolean isPojo() {
@@ -288,7 +285,7 @@ public abstract class JsonNode extends JsonSerializable.Base implements TreeNode
     }
 
     public double asDouble() {
-        return asDouble(AudioStats.AUDIO_AMPLITUDE_NONE);
+        return asDouble(0.0d);
     }
 
     public boolean asBoolean() {

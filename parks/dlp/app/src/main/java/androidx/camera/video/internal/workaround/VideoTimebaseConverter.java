@@ -8,7 +8,7 @@ import androidx.camera.core.impl.Timebase;
 import androidx.camera.video.internal.compat.quirk.CameraUseInconsistentTimebaseQuirk;
 import androidx.camera.video.internal.encoder.TimeProvider;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class VideoTimebaseConverter {
     private final CameraUseInconsistentTimebaseQuirk mCameraUseInconsistentTimebaseQuirk;
     private final Timebase mInputTimebase;
@@ -26,7 +26,7 @@ public class VideoTimebaseConverter {
         if (this.mResolvedInputTimebase == null) {
             this.mResolvedInputTimebase = resolveInputTimebase(j);
         }
-        int i = C03371.$SwitchMap$androidx$camera$core$impl$Timebase[this.mResolvedInputTimebase.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$androidx$camera$core$impl$Timebase[this.mResolvedInputTimebase.ordinal()];
         if (i != 1) {
             if (i == 2) {
                 return j;
@@ -35,13 +35,13 @@ public class VideoTimebaseConverter {
         }
         if (this.mUptimeToRealtimeOffsetUs == -1) {
             this.mUptimeToRealtimeOffsetUs = calculateUptimeToRealtimeOffsetUs();
-            Logger.m28d("VideoTimebaseConverter", "mUptimeToRealtimeOffsetUs = " + this.mUptimeToRealtimeOffsetUs);
+            Logger.d("VideoTimebaseConverter", "mUptimeToRealtimeOffsetUs = " + this.mUptimeToRealtimeOffsetUs);
         }
         return j - this.mUptimeToRealtimeOffsetUs;
     }
 
-    /* JADX INFO: renamed from: androidx.camera.video.internal.workaround.VideoTimebaseConverter$1 */
-    static /* synthetic */ class C03371 {
+    /* JADX INFO: renamed from: androidx.camera.video.internal.workaround.VideoTimebaseConverter$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$androidx$camera$core$impl$Timebase;
 
         static {
@@ -62,7 +62,7 @@ public class VideoTimebaseConverter {
         boolean z;
         String str;
         if (this.mCameraUseInconsistentTimebaseQuirk != null) {
-            Logger.m34w("VideoTimebaseConverter", "CameraUseInconsistentTimebaseQuirk is enabled");
+            Logger.w("VideoTimebaseConverter", "CameraUseInconsistentTimebaseQuirk is enabled");
             z = false;
         } else {
             if (!exceedUptimeRealtimeDiffThreshold()) {
@@ -78,9 +78,9 @@ public class VideoTimebaseConverter {
             } else {
                 str = ", SOC: " + Build.SOC_MODEL;
             }
-            Logger.m30e("VideoTimebaseConverter", String.format("Detected camera timebase inconsistent. Please file an issue at https://issuetracker.google.com/issues/new?component=618491&template=1257717 with this error message [Manufacturer: %s, Model: %s, Hardware: %s, API Level: %d%s].\nCamera timebase is inconsistent. The timebase reported by the camera is %s, but the actual timebase contained in the frame is detected as %s.", Build.MANUFACTURER, Build.MODEL, Build.HARDWARE, Integer.valueOf(i), str, this.mInputTimebase, timebase));
+            Logger.e("VideoTimebaseConverter", String.format("Detected camera timebase inconsistent. Please file an issue at https://issuetracker.google.com/issues/new?component=618491&template=1257717 with this error message [Manufacturer: %s, Model: %s, Hardware: %s, API Level: %d%s].\nCamera timebase is inconsistent. The timebase reported by the camera is %s, but the actual timebase contained in the frame is detected as %s.", Build.MANUFACTURER, Build.MODEL, Build.HARDWARE, Integer.valueOf(i), str, this.mInputTimebase, timebase));
         } else {
-            Logger.m28d("VideoTimebaseConverter", "Detect input timebase = " + timebase);
+            Logger.d("VideoTimebaseConverter", "Detect input timebase = " + timebase);
         }
         return timebase;
     }

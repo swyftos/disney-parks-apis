@@ -1,6 +1,8 @@
 package kotlin.reflect.jvm.internal.impl.types;
 
-/* JADX INFO: loaded from: classes6.dex */
+import org.apache.commons.lang3.StringUtils;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class TypeProjectionBase implements TypeProjection {
     public String toString() {
         if (isStarProjection()) {
@@ -9,7 +11,7 @@ public abstract class TypeProjectionBase implements TypeProjection {
         if (getProjectionKind() == Variance.INVARIANT) {
             return getType().toString();
         }
-        return getProjectionKind() + " " + getType();
+        return getProjectionKind() + StringUtils.SPACE + getType();
     }
 
     public boolean equals(Object obj) {

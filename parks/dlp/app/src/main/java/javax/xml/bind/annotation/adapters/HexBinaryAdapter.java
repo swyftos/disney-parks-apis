@@ -2,7 +2,7 @@ package javax.xml.bind.annotation.adapters;
 
 import javax.xml.bind.DatatypeConverter;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class HexBinaryAdapter extends XmlAdapter<String, byte[]> {
     @Override // javax.xml.bind.annotation.adapters.XmlAdapter
     public byte[] unmarshal(String str) {

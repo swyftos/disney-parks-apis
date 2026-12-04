@@ -1,14 +1,13 @@
 package kotlin.text;
 
-import androidx.media3.common.C0740C;
-import ch.qos.logback.core.CoreConstants;
 import kotlin.SinceKotlin;
 import kotlin.jvm.internal.Intrinsics;
+import org.bouncycastle.asn1.cmp.PKIFailureInfo;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 /* JADX INFO: Access modifiers changed from: package-private */
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class StringsKt__StringNumberConversionsKt extends StringsKt__StringNumberConversionsJVMKt {
     @SinceKotlin(version = "1.1")
     @Nullable
@@ -69,9 +68,8 @@ public abstract class StringsKt__StringNumberConversionsKt extends StringsKt__St
         }
         int i4 = 0;
         char cCharAt = str.charAt(0);
-        int iCompare = Intrinsics.compare((int) cCharAt, 48);
-        int i5 = C0740C.RATE_UNSET_INT;
-        if (iCompare < 0) {
+        int i5 = -2147483647;
+        if (Intrinsics.compare(cCharAt, 48) < 0) {
             i2 = 1;
             if (length == 1) {
                 return null;
@@ -82,7 +80,7 @@ public abstract class StringsKt__StringNumberConversionsKt extends StringsKt__St
                 if (cCharAt != '-') {
                     return null;
                 }
-                i5 = Integer.MIN_VALUE;
+                i5 = PKIFailureInfo.systemUnavail;
                 z = true;
             }
         } else {
@@ -123,9 +121,8 @@ public abstract class StringsKt__StringNumberConversionsKt extends StringsKt__St
         }
         int i2 = 0;
         char cCharAt = str.charAt(0);
-        int iCompare = Intrinsics.compare((int) cCharAt, 48);
-        long j = C0740C.TIME_UNSET;
-        if (iCompare < 0) {
+        long j = -9223372036854775807L;
+        if (Intrinsics.compare(cCharAt, 48) < 0) {
             z = true;
             if (length == 1) {
                 return null;
@@ -172,8 +169,8 @@ public abstract class StringsKt__StringNumberConversionsKt extends StringsKt__St
     }
 
     @NotNull
-    public static final Void numberFormatError(@NotNull String input) {
-        Intrinsics.checkNotNullParameter(input, "input");
-        throw new NumberFormatException("Invalid number format: '" + input + CoreConstants.SINGLE_QUOTE_CHAR);
+    public static final Void numberFormatError(@NotNull String str) {
+        Intrinsics.checkNotNullParameter(str, "input");
+        throw new NumberFormatException("Invalid number format: '" + str + '\'');
     }
 }

@@ -3,7 +3,7 @@ package com.google.gson.internal;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class NumberLimits {
     private static void checkNumberStringLength(String str) {
         if (str.length() <= 10000) {

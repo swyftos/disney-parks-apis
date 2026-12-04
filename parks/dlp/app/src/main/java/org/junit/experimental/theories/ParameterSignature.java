@@ -10,7 +10,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class ParameterSignature {
     private static final Map CONVERTABLE_TYPES_MAP = buildConvertableTypesMap();
     private final Annotation[] annotations;

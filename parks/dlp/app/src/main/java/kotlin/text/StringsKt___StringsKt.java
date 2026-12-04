@@ -1,6 +1,5 @@
 package kotlin.text;
 
-import androidx.camera.video.AudioStats;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -42,7 +41,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 /* JADX INFO: Access modifiers changed from: package-private */
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
     public static final char first(@NotNull CharSequence charSequence) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
@@ -52,12 +51,12 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
         return charSequence.charAt(0);
     }
 
-    public static final char first(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Boolean> predicate) {
+    public static final char first(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Boolean> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         for (int i = 0; i < charSequence.length(); i++) {
             char cCharAt = charSequence.charAt(i);
-            if (predicate.invoke(Character.valueOf(cCharAt)).booleanValue()) {
+            if (((Boolean) function1.invoke(Character.valueOf(cCharAt))).booleanValue()) {
                 return cCharAt;
             }
         }
@@ -74,12 +73,12 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
     }
 
     @Nullable
-    public static final Character firstOrNull(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Boolean> predicate) {
+    public static final Character firstOrNull(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Boolean> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         for (int i = 0; i < charSequence.length(); i++) {
             char cCharAt = charSequence.charAt(i);
-            if (predicate.invoke(Character.valueOf(cCharAt)).booleanValue()) {
+            if (((Boolean) function1.invoke(Character.valueOf(cCharAt))).booleanValue()) {
                 return Character.valueOf(cCharAt);
             }
         }
@@ -95,26 +94,26 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
         return Character.valueOf(charSequence.charAt(i));
     }
 
-    public static final int indexOfFirst(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Boolean> predicate) {
+    public static final int indexOfFirst(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Boolean> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         int length = charSequence.length();
         for (int i = 0; i < length; i++) {
-            if (predicate.invoke(Character.valueOf(charSequence.charAt(i))).booleanValue()) {
+            if (((Boolean) function1.invoke(Character.valueOf(charSequence.charAt(i)))).booleanValue()) {
                 return i;
             }
         }
         return -1;
     }
 
-    public static final int indexOfLast(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Boolean> predicate) {
+    public static final int indexOfLast(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Boolean> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         int length = charSequence.length() - 1;
         if (length >= 0) {
             while (true) {
                 int i = length - 1;
-                if (predicate.invoke(Character.valueOf(charSequence.charAt(length))).booleanValue()) {
+                if (((Boolean) function1.invoke(Character.valueOf(charSequence.charAt(length)))).booleanValue()) {
                     return length;
                 }
                 if (i >= 0) {
@@ -133,15 +132,15 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
         return charSequence.charAt(StringsKt.getLastIndex(charSequence));
     }
 
-    public static final char last(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Boolean> predicate) {
+    public static final char last(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Boolean> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         int length = charSequence.length() - 1;
         if (length >= 0) {
             while (true) {
                 int i = length - 1;
                 char cCharAt = charSequence.charAt(length);
-                if (predicate.invoke(Character.valueOf(cCharAt)).booleanValue()) {
+                if (((Boolean) function1.invoke(Character.valueOf(cCharAt))).booleanValue()) {
                     return cCharAt;
                 }
                 if (i >= 0) {
@@ -162,9 +161,9 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
     }
 
     @Nullable
-    public static final Character lastOrNull(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Boolean> predicate) {
+    public static final Character lastOrNull(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Boolean> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         int length = charSequence.length() - 1;
         if (length < 0) {
             return null;
@@ -172,7 +171,7 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
         while (true) {
             int i = length - 1;
             char cCharAt = charSequence.charAt(length);
-            if (predicate.invoke(Character.valueOf(cCharAt)).booleanValue()) {
+            if (((Boolean) function1.invoke(Character.valueOf(cCharAt))).booleanValue()) {
                 return Character.valueOf(cCharAt);
             }
             if (i < 0) {
@@ -215,14 +214,14 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
         throw new IllegalArgumentException("Char sequence has more than one element.");
     }
 
-    public static final char single(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Boolean> predicate) {
+    public static final char single(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Boolean> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         Character chValueOf = null;
         boolean z = false;
         for (int i = 0; i < charSequence.length(); i++) {
             char cCharAt = charSequence.charAt(i);
-            if (predicate.invoke(Character.valueOf(cCharAt)).booleanValue()) {
+            if (((Boolean) function1.invoke(Character.valueOf(cCharAt))).booleanValue()) {
                 if (z) {
                     throw new IllegalArgumentException("Char sequence contains more than one matching element.");
                 }
@@ -247,14 +246,14 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
     }
 
     @Nullable
-    public static final Character singleOrNull(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Boolean> predicate) {
+    public static final Character singleOrNull(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Boolean> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         Character chValueOf = null;
         boolean z = false;
         for (int i = 0; i < charSequence.length(); i++) {
             char cCharAt = charSequence.charAt(i);
-            if (predicate.invoke(Character.valueOf(cCharAt)).booleanValue()) {
+            if (((Boolean) function1.invoke(Character.valueOf(cCharAt))).booleanValue()) {
                 if (z) {
                     return null;
                 }
@@ -307,11 +306,11 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
     }
 
     @NotNull
-    public static final CharSequence dropLastWhile(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Boolean> predicate) {
+    public static final CharSequence dropLastWhile(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Boolean> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         for (int lastIndex = StringsKt.getLastIndex(charSequence); -1 < lastIndex; lastIndex--) {
-            if (!predicate.invoke(Character.valueOf(charSequence.charAt(lastIndex))).booleanValue()) {
+            if (!((Boolean) function1.invoke(Character.valueOf(charSequence.charAt(lastIndex)))).booleanValue()) {
                 return charSequence.subSequence(0, lastIndex + 1);
             }
         }
@@ -319,11 +318,11 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
     }
 
     @NotNull
-    public static final String dropLastWhile(@NotNull String str, @NotNull Function1<? super Character, Boolean> predicate) {
+    public static final String dropLastWhile(@NotNull String str, @NotNull Function1<? super Character, Boolean> function1) {
         Intrinsics.checkNotNullParameter(str, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         for (int lastIndex = StringsKt.getLastIndex(str); -1 < lastIndex; lastIndex--) {
-            if (!predicate.invoke(Character.valueOf(str.charAt(lastIndex))).booleanValue()) {
+            if (!((Boolean) function1.invoke(Character.valueOf(str.charAt(lastIndex)))).booleanValue()) {
                 String strSubstring = str.substring(0, lastIndex + 1);
                 Intrinsics.checkNotNullExpressionValue(strSubstring, "substring(...)");
                 return strSubstring;
@@ -333,12 +332,12 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
     }
 
     @NotNull
-    public static final CharSequence dropWhile(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Boolean> predicate) {
+    public static final CharSequence dropWhile(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Boolean> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         int length = charSequence.length();
         for (int i = 0; i < length; i++) {
-            if (!predicate.invoke(Character.valueOf(charSequence.charAt(i))).booleanValue()) {
+            if (!((Boolean) function1.invoke(Character.valueOf(charSequence.charAt(i)))).booleanValue()) {
                 return charSequence.subSequence(i, charSequence.length());
             }
         }
@@ -346,12 +345,12 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
     }
 
     @NotNull
-    public static final String dropWhile(@NotNull String str, @NotNull Function1<? super Character, Boolean> predicate) {
+    public static final String dropWhile(@NotNull String str, @NotNull Function1<? super Character, Boolean> function1) {
         Intrinsics.checkNotNullParameter(str, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         int length = str.length();
         for (int i = 0; i < length; i++) {
-            if (!predicate.invoke(Character.valueOf(str.charAt(i))).booleanValue()) {
+            if (!((Boolean) function1.invoke(Character.valueOf(str.charAt(i)))).booleanValue()) {
                 String strSubstring = str.substring(i);
                 Intrinsics.checkNotNullExpressionValue(strSubstring, "substring(...)");
                 return strSubstring;
@@ -361,14 +360,14 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
     }
 
     @NotNull
-    public static final CharSequence filter(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Boolean> predicate) throws IOException {
+    public static final CharSequence filter(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Boolean> function1) throws IOException {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         StringBuilder sb = new StringBuilder();
         int length = charSequence.length();
         for (int i = 0; i < length; i++) {
             char cCharAt = charSequence.charAt(i);
-            if (predicate.invoke(Character.valueOf(cCharAt)).booleanValue()) {
+            if (((Boolean) function1.invoke(Character.valueOf(cCharAt))).booleanValue()) {
                 sb.append(cCharAt);
             }
         }
@@ -376,14 +375,14 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
     }
 
     @NotNull
-    public static final String filter(@NotNull String str, @NotNull Function1<? super Character, Boolean> predicate) throws IOException {
+    public static final String filter(@NotNull String str, @NotNull Function1<? super Character, Boolean> function1) throws IOException {
         Intrinsics.checkNotNullParameter(str, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         StringBuilder sb = new StringBuilder();
         int length = str.length();
         for (int i = 0; i < length; i++) {
             char cCharAt = str.charAt(i);
-            if (predicate.invoke(Character.valueOf(cCharAt)).booleanValue()) {
+            if (((Boolean) function1.invoke(Character.valueOf(cCharAt))).booleanValue()) {
                 sb.append(cCharAt);
             }
         }
@@ -393,16 +392,16 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
     }
 
     @NotNull
-    public static final CharSequence filterIndexed(@NotNull CharSequence charSequence, @NotNull Function2<? super Integer, ? super Character, Boolean> predicate) throws IOException {
+    public static final CharSequence filterIndexed(@NotNull CharSequence charSequence, @NotNull Function2<? super Integer, ? super Character, Boolean> function2) throws IOException {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(function2, "predicate");
         StringBuilder sb = new StringBuilder();
         int i = 0;
         int i2 = 0;
         while (i < charSequence.length()) {
             char cCharAt = charSequence.charAt(i);
             int i3 = i2 + 1;
-            if (predicate.invoke(Integer.valueOf(i2), Character.valueOf(cCharAt)).booleanValue()) {
+            if (((Boolean) function2.invoke(Integer.valueOf(i2), Character.valueOf(cCharAt))).booleanValue()) {
                 sb.append(cCharAt);
             }
             i++;
@@ -412,16 +411,16 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
     }
 
     @NotNull
-    public static final String filterIndexed(@NotNull String str, @NotNull Function2<? super Integer, ? super Character, Boolean> predicate) throws IOException {
+    public static final String filterIndexed(@NotNull String str, @NotNull Function2<? super Integer, ? super Character, Boolean> function2) throws IOException {
         Intrinsics.checkNotNullParameter(str, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(function2, "predicate");
         StringBuilder sb = new StringBuilder();
         int i = 0;
         int i2 = 0;
         while (i < str.length()) {
             char cCharAt = str.charAt(i);
             int i3 = i2 + 1;
-            if (predicate.invoke(Integer.valueOf(i2), Character.valueOf(cCharAt)).booleanValue()) {
+            if (((Boolean) function2.invoke(Integer.valueOf(i2), Character.valueOf(cCharAt))).booleanValue()) {
                 sb.append(cCharAt);
             }
             i++;
@@ -433,13 +432,13 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
     }
 
     @NotNull
-    public static final CharSequence filterNot(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Boolean> predicate) throws IOException {
+    public static final CharSequence filterNot(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Boolean> function1) throws IOException {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < charSequence.length(); i++) {
             char cCharAt = charSequence.charAt(i);
-            if (!predicate.invoke(Character.valueOf(cCharAt)).booleanValue()) {
+            if (!((Boolean) function1.invoke(Character.valueOf(cCharAt))).booleanValue()) {
                 sb.append(cCharAt);
             }
         }
@@ -447,13 +446,13 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
     }
 
     @NotNull
-    public static final String filterNot(@NotNull String str, @NotNull Function1<? super Character, Boolean> predicate) throws IOException {
+    public static final String filterNot(@NotNull String str, @NotNull Function1<? super Character, Boolean> function1) throws IOException {
         Intrinsics.checkNotNullParameter(str, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < str.length(); i++) {
             char cCharAt = str.charAt(i);
-            if (!predicate.invoke(Character.valueOf(cCharAt)).booleanValue()) {
+            if (!((Boolean) function1.invoke(Character.valueOf(cCharAt))).booleanValue()) {
                 sb.append(cCharAt);
             }
         }
@@ -463,58 +462,58 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
     }
 
     @NotNull
-    public static final <C extends Appendable> C filterNotTo(@NotNull CharSequence charSequence, @NotNull C destination, @NotNull Function1<? super Character, Boolean> predicate) throws IOException {
+    public static final <C extends Appendable> C filterNotTo(@NotNull CharSequence charSequence, @NotNull C c, @NotNull Function1<? super Character, Boolean> function1) throws IOException {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(destination, "destination");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(c, "destination");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         for (int i = 0; i < charSequence.length(); i++) {
             char cCharAt = charSequence.charAt(i);
-            if (!predicate.invoke(Character.valueOf(cCharAt)).booleanValue()) {
-                destination.append(cCharAt);
+            if (!((Boolean) function1.invoke(Character.valueOf(cCharAt))).booleanValue()) {
+                c.append(cCharAt);
             }
         }
-        return destination;
+        return c;
     }
 
     @NotNull
-    public static final <C extends Appendable> C filterTo(@NotNull CharSequence charSequence, @NotNull C destination, @NotNull Function1<? super Character, Boolean> predicate) throws IOException {
+    public static final <C extends Appendable> C filterTo(@NotNull CharSequence charSequence, @NotNull C c, @NotNull Function1<? super Character, Boolean> function1) throws IOException {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(destination, "destination");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(c, "destination");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         int length = charSequence.length();
         for (int i = 0; i < length; i++) {
             char cCharAt = charSequence.charAt(i);
-            if (predicate.invoke(Character.valueOf(cCharAt)).booleanValue()) {
-                destination.append(cCharAt);
+            if (((Boolean) function1.invoke(Character.valueOf(cCharAt))).booleanValue()) {
+                c.append(cCharAt);
             }
         }
-        return destination;
+        return c;
     }
 
     @NotNull
-    public static final CharSequence slice(@NotNull CharSequence charSequence, @NotNull IntRange indices) {
+    public static final CharSequence slice(@NotNull CharSequence charSequence, @NotNull IntRange intRange) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(indices, "indices");
-        return indices.isEmpty() ? "" : StringsKt__StringsKt.subSequence(charSequence, indices);
+        Intrinsics.checkNotNullParameter(intRange, "indices");
+        return intRange.isEmpty() ? "" : StringsKt__StringsKt.subSequence(charSequence, intRange);
     }
 
     @NotNull
-    public static final String slice(@NotNull String str, @NotNull IntRange indices) {
+    public static final String slice(@NotNull String str, @NotNull IntRange intRange) {
         Intrinsics.checkNotNullParameter(str, "<this>");
-        Intrinsics.checkNotNullParameter(indices, "indices");
-        return indices.isEmpty() ? "" : StringsKt__StringsKt.substring(str, indices);
+        Intrinsics.checkNotNullParameter(intRange, "indices");
+        return intRange.isEmpty() ? "" : StringsKt__StringsKt.substring(str, intRange);
     }
 
     @NotNull
-    public static final CharSequence slice(@NotNull CharSequence charSequence, @NotNull Iterable<Integer> indices) {
+    public static final CharSequence slice(@NotNull CharSequence charSequence, @NotNull Iterable<Integer> iterable) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(indices, "indices");
-        int iCollectionSizeOrDefault = CollectionsKt.collectionSizeOrDefault(indices, 10);
+        Intrinsics.checkNotNullParameter(iterable, "indices");
+        int iCollectionSizeOrDefault = CollectionsKt.collectionSizeOrDefault(iterable, 10);
         if (iCollectionSizeOrDefault == 0) {
             return "";
         }
         StringBuilder sb = new StringBuilder(iCollectionSizeOrDefault);
-        Iterator<Integer> it = indices.iterator();
+        Iterator<Integer> it = iterable.iterator();
         while (it.hasNext()) {
             sb.append(charSequence.charAt(it.next().intValue()));
         }
@@ -564,11 +563,11 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
     }
 
     @NotNull
-    public static final CharSequence takeLastWhile(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Boolean> predicate) {
+    public static final CharSequence takeLastWhile(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Boolean> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         for (int lastIndex = StringsKt.getLastIndex(charSequence); -1 < lastIndex; lastIndex--) {
-            if (!predicate.invoke(Character.valueOf(charSequence.charAt(lastIndex))).booleanValue()) {
+            if (!((Boolean) function1.invoke(Character.valueOf(charSequence.charAt(lastIndex)))).booleanValue()) {
                 return charSequence.subSequence(lastIndex + 1, charSequence.length());
             }
         }
@@ -576,11 +575,11 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
     }
 
     @NotNull
-    public static final String takeLastWhile(@NotNull String str, @NotNull Function1<? super Character, Boolean> predicate) {
+    public static final String takeLastWhile(@NotNull String str, @NotNull Function1<? super Character, Boolean> function1) {
         Intrinsics.checkNotNullParameter(str, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         for (int lastIndex = StringsKt.getLastIndex(str); -1 < lastIndex; lastIndex--) {
-            if (!predicate.invoke(Character.valueOf(str.charAt(lastIndex))).booleanValue()) {
+            if (!((Boolean) function1.invoke(Character.valueOf(str.charAt(lastIndex)))).booleanValue()) {
                 String strSubstring = str.substring(lastIndex + 1);
                 Intrinsics.checkNotNullExpressionValue(strSubstring, "substring(...)");
                 return strSubstring;
@@ -590,12 +589,12 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
     }
 
     @NotNull
-    public static final CharSequence takeWhile(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Boolean> predicate) {
+    public static final CharSequence takeWhile(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Boolean> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         int length = charSequence.length();
         for (int i = 0; i < length; i++) {
-            if (!predicate.invoke(Character.valueOf(charSequence.charAt(i))).booleanValue()) {
+            if (!((Boolean) function1.invoke(Character.valueOf(charSequence.charAt(i)))).booleanValue()) {
                 return charSequence.subSequence(0, i);
             }
         }
@@ -603,12 +602,12 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
     }
 
     @NotNull
-    public static final String takeWhile(@NotNull String str, @NotNull Function1<? super Character, Boolean> predicate) {
+    public static final String takeWhile(@NotNull String str, @NotNull Function1<? super Character, Boolean> function1) {
         Intrinsics.checkNotNullParameter(str, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         int length = str.length();
         for (int i = 0; i < length; i++) {
-            if (!predicate.invoke(Character.valueOf(str.charAt(i))).booleanValue()) {
+            if (!((Boolean) function1.invoke(Character.valueOf(str.charAt(i)))).booleanValue()) {
                 String strSubstring = str.substring(0, i);
                 Intrinsics.checkNotNullExpressionValue(strSubstring, "substring(...)");
                 return strSubstring;
@@ -625,114 +624,122 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
         return sbReverse;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @NotNull
-    public static final <K, V> Map<K, V> associate(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, ? extends Pair<? extends K, ? extends V>> transform) {
+    public static final <K, V> Map<K, V> associate(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, ? extends Pair<? extends K, ? extends V>> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(transform, "transform");
+        Intrinsics.checkNotNullParameter(function1, "transform");
         LinkedHashMap linkedHashMap = new LinkedHashMap(RangesKt.coerceAtLeast(MapsKt.mapCapacity(charSequence.length()), 16));
         for (int i = 0; i < charSequence.length(); i++) {
-            Pair<? extends K, ? extends V> pairInvoke = transform.invoke(Character.valueOf(charSequence.charAt(i)));
-            linkedHashMap.put(pairInvoke.getFirst(), pairInvoke.getSecond());
+            Pair pair = (Pair) function1.invoke(Character.valueOf(charSequence.charAt(i)));
+            linkedHashMap.put(pair.getFirst(), pair.getSecond());
         }
         return linkedHashMap;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @NotNull
-    public static final <K> Map<K, Character> associateBy(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, ? extends K> keySelector) {
+    public static final <K> Map<K, Character> associateBy(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, ? extends K> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(keySelector, "keySelector");
+        Intrinsics.checkNotNullParameter(function1, "keySelector");
         LinkedHashMap linkedHashMap = new LinkedHashMap(RangesKt.coerceAtLeast(MapsKt.mapCapacity(charSequence.length()), 16));
         for (int i = 0; i < charSequence.length(); i++) {
             char cCharAt = charSequence.charAt(i);
-            linkedHashMap.put(keySelector.invoke(Character.valueOf(cCharAt)), Character.valueOf(cCharAt));
+            linkedHashMap.put(function1.invoke(Character.valueOf(cCharAt)), Character.valueOf(cCharAt));
         }
         return linkedHashMap;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @NotNull
-    public static final <K, V> Map<K, V> associateBy(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, ? extends K> keySelector, @NotNull Function1<? super Character, ? extends V> valueTransform) {
+    public static final <K, V> Map<K, V> associateBy(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, ? extends K> function1, @NotNull Function1<? super Character, ? extends V> function2) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(keySelector, "keySelector");
-        Intrinsics.checkNotNullParameter(valueTransform, "valueTransform");
+        Intrinsics.checkNotNullParameter(function1, "keySelector");
+        Intrinsics.checkNotNullParameter(function2, "valueTransform");
         LinkedHashMap linkedHashMap = new LinkedHashMap(RangesKt.coerceAtLeast(MapsKt.mapCapacity(charSequence.length()), 16));
         for (int i = 0; i < charSequence.length(); i++) {
             char cCharAt = charSequence.charAt(i);
-            linkedHashMap.put(keySelector.invoke(Character.valueOf(cCharAt)), valueTransform.invoke(Character.valueOf(cCharAt)));
+            linkedHashMap.put(function1.invoke(Character.valueOf(cCharAt)), function2.invoke(Character.valueOf(cCharAt)));
         }
         return linkedHashMap;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @NotNull
-    public static final <K, M extends Map<? super K, ? super Character>> M associateByTo(@NotNull CharSequence charSequence, @NotNull M destination, @NotNull Function1<? super Character, ? extends K> keySelector) {
+    public static final <K, M extends Map<? super K, ? super Character>> M associateByTo(@NotNull CharSequence charSequence, @NotNull M m, @NotNull Function1<? super Character, ? extends K> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(destination, "destination");
-        Intrinsics.checkNotNullParameter(keySelector, "keySelector");
+        Intrinsics.checkNotNullParameter(m, "destination");
+        Intrinsics.checkNotNullParameter(function1, "keySelector");
         for (int i = 0; i < charSequence.length(); i++) {
             char cCharAt = charSequence.charAt(i);
-            destination.put(keySelector.invoke(Character.valueOf(cCharAt)), Character.valueOf(cCharAt));
+            m.put(function1.invoke(Character.valueOf(cCharAt)), Character.valueOf(cCharAt));
         }
-        return destination;
+        return m;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @NotNull
-    public static final <K, V, M extends Map<? super K, ? super V>> M associateByTo(@NotNull CharSequence charSequence, @NotNull M destination, @NotNull Function1<? super Character, ? extends K> keySelector, @NotNull Function1<? super Character, ? extends V> valueTransform) {
+    public static final <K, V, M extends Map<? super K, ? super V>> M associateByTo(@NotNull CharSequence charSequence, @NotNull M m, @NotNull Function1<? super Character, ? extends K> function1, @NotNull Function1<? super Character, ? extends V> function2) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(destination, "destination");
-        Intrinsics.checkNotNullParameter(keySelector, "keySelector");
-        Intrinsics.checkNotNullParameter(valueTransform, "valueTransform");
+        Intrinsics.checkNotNullParameter(m, "destination");
+        Intrinsics.checkNotNullParameter(function1, "keySelector");
+        Intrinsics.checkNotNullParameter(function2, "valueTransform");
         for (int i = 0; i < charSequence.length(); i++) {
             char cCharAt = charSequence.charAt(i);
-            destination.put(keySelector.invoke(Character.valueOf(cCharAt)), valueTransform.invoke(Character.valueOf(cCharAt)));
+            m.put(function1.invoke(Character.valueOf(cCharAt)), function2.invoke(Character.valueOf(cCharAt)));
         }
-        return destination;
+        return m;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @NotNull
-    public static final <K, V, M extends Map<? super K, ? super V>> M associateTo(@NotNull CharSequence charSequence, @NotNull M destination, @NotNull Function1<? super Character, ? extends Pair<? extends K, ? extends V>> transform) {
+    public static final <K, V, M extends Map<? super K, ? super V>> M associateTo(@NotNull CharSequence charSequence, @NotNull M m, @NotNull Function1<? super Character, ? extends Pair<? extends K, ? extends V>> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(destination, "destination");
-        Intrinsics.checkNotNullParameter(transform, "transform");
+        Intrinsics.checkNotNullParameter(m, "destination");
+        Intrinsics.checkNotNullParameter(function1, "transform");
         for (int i = 0; i < charSequence.length(); i++) {
-            Pair<? extends K, ? extends V> pairInvoke = transform.invoke(Character.valueOf(charSequence.charAt(i)));
-            destination.put(pairInvoke.getFirst(), pairInvoke.getSecond());
+            Pair pair = (Pair) function1.invoke(Character.valueOf(charSequence.charAt(i)));
+            m.put(pair.getFirst(), pair.getSecond());
         }
-        return destination;
+        return m;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @SinceKotlin(version = "1.3")
     @NotNull
-    public static final <V> Map<Character, V> associateWith(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, ? extends V> valueSelector) {
+    public static final <V> Map<Character, V> associateWith(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, ? extends V> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(valueSelector, "valueSelector");
+        Intrinsics.checkNotNullParameter(function1, "valueSelector");
         LinkedHashMap linkedHashMap = new LinkedHashMap(RangesKt.coerceAtLeast(MapsKt.mapCapacity(RangesKt.coerceAtMost(charSequence.length(), 128)), 16));
         for (int i = 0; i < charSequence.length(); i++) {
             char cCharAt = charSequence.charAt(i);
-            linkedHashMap.put(Character.valueOf(cCharAt), valueSelector.invoke(Character.valueOf(cCharAt)));
+            linkedHashMap.put(Character.valueOf(cCharAt), function1.invoke(Character.valueOf(cCharAt)));
         }
         return linkedHashMap;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @SinceKotlin(version = "1.3")
     @NotNull
-    public static final <V, M extends Map<? super Character, ? super V>> M associateWithTo(@NotNull CharSequence charSequence, @NotNull M destination, @NotNull Function1<? super Character, ? extends V> valueSelector) {
+    public static final <V, M extends Map<? super Character, ? super V>> M associateWithTo(@NotNull CharSequence charSequence, @NotNull M m, @NotNull Function1<? super Character, ? extends V> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(destination, "destination");
-        Intrinsics.checkNotNullParameter(valueSelector, "valueSelector");
+        Intrinsics.checkNotNullParameter(m, "destination");
+        Intrinsics.checkNotNullParameter(function1, "valueSelector");
         for (int i = 0; i < charSequence.length(); i++) {
             char cCharAt = charSequence.charAt(i);
-            destination.put(Character.valueOf(cCharAt), valueSelector.invoke(Character.valueOf(cCharAt)));
+            m.put(Character.valueOf(cCharAt), function1.invoke(Character.valueOf(cCharAt)));
         }
-        return destination;
+        return m;
     }
 
     @NotNull
-    public static final <C extends Collection<? super Character>> C toCollection(@NotNull CharSequence charSequence, @NotNull C destination) {
+    public static final <C extends Collection<? super Character>> C toCollection(@NotNull CharSequence charSequence, @NotNull C c) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(destination, "destination");
+        Intrinsics.checkNotNullParameter(c, "destination");
         for (int i = 0; i < charSequence.length(); i++) {
-            destination.add(Character.valueOf(charSequence.charAt(i)));
+            c.add(Character.valueOf(charSequence.charAt(i)));
         }
-        return destination;
+        return c;
     }
 
     @NotNull
@@ -774,144 +781,143 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
     }
 
     @NotNull
-    public static final <R> List<R> flatMap(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, ? extends Iterable<? extends R>> transform) {
+    public static final <R> List<R> flatMap(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, ? extends Iterable<? extends R>> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(transform, "transform");
+        Intrinsics.checkNotNullParameter(function1, "transform");
         ArrayList arrayList = new ArrayList();
         for (int i = 0; i < charSequence.length(); i++) {
-            CollectionsKt.addAll(arrayList, transform.invoke(Character.valueOf(charSequence.charAt(i))));
+            CollectionsKt.addAll(arrayList, (Iterable) function1.invoke(Character.valueOf(charSequence.charAt(i))));
         }
         return arrayList;
     }
 
     @NotNull
-    public static final <R, C extends Collection<? super R>> C flatMapTo(@NotNull CharSequence charSequence, @NotNull C destination, @NotNull Function1<? super Character, ? extends Iterable<? extends R>> transform) {
+    public static final <R, C extends Collection<? super R>> C flatMapTo(@NotNull CharSequence charSequence, @NotNull C c, @NotNull Function1<? super Character, ? extends Iterable<? extends R>> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(destination, "destination");
-        Intrinsics.checkNotNullParameter(transform, "transform");
+        Intrinsics.checkNotNullParameter(c, "destination");
+        Intrinsics.checkNotNullParameter(function1, "transform");
         for (int i = 0; i < charSequence.length(); i++) {
-            CollectionsKt.addAll(destination, transform.invoke(Character.valueOf(charSequence.charAt(i))));
+            CollectionsKt.addAll(c, (Iterable) function1.invoke(Character.valueOf(charSequence.charAt(i))));
         }
-        return destination;
+        return c;
     }
 
     @NotNull
-    public static final <K> Map<K, List<Character>> groupBy(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, ? extends K> keySelector) {
+    public static final <K> Map<K, List<Character>> groupBy(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, ? extends K> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(keySelector, "keySelector");
+        Intrinsics.checkNotNullParameter(function1, "keySelector");
         LinkedHashMap linkedHashMap = new LinkedHashMap();
         for (int i = 0; i < charSequence.length(); i++) {
             char cCharAt = charSequence.charAt(i);
-            K kInvoke = keySelector.invoke(Character.valueOf(cCharAt));
-            Object arrayList = linkedHashMap.get(kInvoke);
+            Object objInvoke = function1.invoke(Character.valueOf(cCharAt));
+            Object arrayList = linkedHashMap.get(objInvoke);
             if (arrayList == null) {
                 arrayList = new ArrayList();
-                linkedHashMap.put(kInvoke, arrayList);
+                linkedHashMap.put(objInvoke, arrayList);
             }
             ((List) arrayList).add(Character.valueOf(cCharAt));
         }
         return linkedHashMap;
-    }
-
-    @NotNull
-    public static final <K, V> Map<K, List<V>> groupBy(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, ? extends K> keySelector, @NotNull Function1<? super Character, ? extends V> valueTransform) {
-        Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(keySelector, "keySelector");
-        Intrinsics.checkNotNullParameter(valueTransform, "valueTransform");
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
-        for (int i = 0; i < charSequence.length(); i++) {
-            char cCharAt = charSequence.charAt(i);
-            K kInvoke = keySelector.invoke(Character.valueOf(cCharAt));
-            List<V> arrayList = linkedHashMap.get(kInvoke);
-            if (arrayList == null) {
-                arrayList = new ArrayList<>();
-                linkedHashMap.put(kInvoke, arrayList);
-            }
-            arrayList.add(valueTransform.invoke(Character.valueOf(cCharAt)));
-        }
-        return linkedHashMap;
-    }
-
-    @NotNull
-    public static final <K, M extends Map<? super K, List<Character>>> M groupByTo(@NotNull CharSequence charSequence, @NotNull M destination, @NotNull Function1<? super Character, ? extends K> keySelector) {
-        Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(destination, "destination");
-        Intrinsics.checkNotNullParameter(keySelector, "keySelector");
-        for (int i = 0; i < charSequence.length(); i++) {
-            char cCharAt = charSequence.charAt(i);
-            K kInvoke = keySelector.invoke(Character.valueOf(cCharAt));
-            Object arrayList = destination.get(kInvoke);
-            if (arrayList == null) {
-                arrayList = new ArrayList();
-                destination.put(kInvoke, arrayList);
-            }
-            ((List) arrayList).add(Character.valueOf(cCharAt));
-        }
-        return destination;
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     @NotNull
-    public static final <K, V, M extends Map<? super K, List<V>>> M groupByTo(@NotNull CharSequence charSequence, @NotNull M destination, @NotNull Function1<? super Character, ? extends K> keySelector, @NotNull Function1<? super Character, ? extends V> valueTransform) {
+    public static final <K, V> Map<K, List<V>> groupBy(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, ? extends K> function1, @NotNull Function1<? super Character, ? extends V> function2) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(destination, "destination");
-        Intrinsics.checkNotNullParameter(keySelector, "keySelector");
-        Intrinsics.checkNotNullParameter(valueTransform, "valueTransform");
+        Intrinsics.checkNotNullParameter(function1, "keySelector");
+        Intrinsics.checkNotNullParameter(function2, "valueTransform");
+        LinkedHashMap linkedHashMap = new LinkedHashMap();
         for (int i = 0; i < charSequence.length(); i++) {
             char cCharAt = charSequence.charAt(i);
-            K kInvoke = keySelector.invoke(Character.valueOf(cCharAt));
-            Object arrayList = destination.get(kInvoke);
+            Object objInvoke = function1.invoke(Character.valueOf(cCharAt));
+            Object arrayList = linkedHashMap.get(objInvoke);
             if (arrayList == null) {
                 arrayList = new ArrayList();
-                destination.put(kInvoke, arrayList);
+                linkedHashMap.put(objInvoke, arrayList);
             }
-            ((List) arrayList).add(valueTransform.invoke(Character.valueOf(cCharAt)));
+            ((List) arrayList).add(function2.invoke(Character.valueOf(cCharAt)));
         }
-        return destination;
+        return linkedHashMap;
+    }
+
+    @NotNull
+    public static final <K, M extends Map<? super K, List<Character>>> M groupByTo(@NotNull CharSequence charSequence, @NotNull M m, @NotNull Function1<? super Character, ? extends K> function1) {
+        Intrinsics.checkNotNullParameter(charSequence, "<this>");
+        Intrinsics.checkNotNullParameter(m, "destination");
+        Intrinsics.checkNotNullParameter(function1, "keySelector");
+        for (int i = 0; i < charSequence.length(); i++) {
+            char cCharAt = charSequence.charAt(i);
+            Object objInvoke = function1.invoke(Character.valueOf(cCharAt));
+            Object arrayList = m.get(objInvoke);
+            if (arrayList == null) {
+                arrayList = new ArrayList();
+                m.put(objInvoke, arrayList);
+            }
+            ((List) arrayList).add(Character.valueOf(cCharAt));
+        }
+        return m;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @NotNull
+    public static final <K, V, M extends Map<? super K, List<V>>> M groupByTo(@NotNull CharSequence charSequence, @NotNull M m, @NotNull Function1<? super Character, ? extends K> function1, @NotNull Function1<? super Character, ? extends V> function2) {
+        Intrinsics.checkNotNullParameter(charSequence, "<this>");
+        Intrinsics.checkNotNullParameter(m, "destination");
+        Intrinsics.checkNotNullParameter(function1, "keySelector");
+        Intrinsics.checkNotNullParameter(function2, "valueTransform");
+        for (int i = 0; i < charSequence.length(); i++) {
+            char cCharAt = charSequence.charAt(i);
+            Object objInvoke = function1.invoke(Character.valueOf(cCharAt));
+            Object arrayList = m.get(objInvoke);
+            if (arrayList == null) {
+                arrayList = new ArrayList();
+                m.put(objInvoke, arrayList);
+            }
+            ((List) arrayList).add(function2.invoke(Character.valueOf(cCharAt)));
+        }
+        return m;
     }
 
     @SinceKotlin(version = "1.1")
     @NotNull
-    public static final <K> Grouping<Character, K> groupingBy(@NotNull final CharSequence charSequence, @NotNull final Function1<? super Character, ? extends K> keySelector) {
+    public static final <K> Grouping<Character, K> groupingBy(@NotNull final CharSequence charSequence, @NotNull final Function1<? super Character, ? extends K> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(keySelector, "keySelector");
+        Intrinsics.checkNotNullParameter(function1, "keySelector");
         return new Grouping<Character, K>() { // from class: kotlin.text.StringsKt___StringsKt.groupingBy.1
-            @Override // kotlin.collections.Grouping
-            public /* bridge */ /* synthetic */ Object keyOf(Character ch2) {
-                return keyOf(ch2.charValue());
+            public /* bridge */ /* synthetic */ Object keyOf(Object obj) {
+                return keyOf(((Character) obj).charValue());
             }
 
-            @Override // kotlin.collections.Grouping
             public Iterator<Character> sourceIterator() {
                 return StringsKt__StringsKt.iterator(charSequence);
             }
 
             public K keyOf(char element) {
-                return (K) keySelector.invoke(Character.valueOf(element));
+                return (K) function1.invoke(Character.valueOf(element));
             }
         };
     }
 
     @NotNull
-    public static final <R> List<R> map(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, ? extends R> transform) {
+    public static final <R> List<R> map(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, ? extends R> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(transform, "transform");
+        Intrinsics.checkNotNullParameter(function1, "transform");
         ArrayList arrayList = new ArrayList(charSequence.length());
         for (int i = 0; i < charSequence.length(); i++) {
-            arrayList.add(transform.invoke(Character.valueOf(charSequence.charAt(i))));
+            arrayList.add(function1.invoke(Character.valueOf(charSequence.charAt(i))));
         }
         return arrayList;
     }
 
     @NotNull
-    public static final <R> List<R> mapIndexed(@NotNull CharSequence charSequence, @NotNull Function2<? super Integer, ? super Character, ? extends R> transform) {
+    public static final <R> List<R> mapIndexed(@NotNull CharSequence charSequence, @NotNull Function2<? super Integer, ? super Character, ? extends R> function2) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(transform, "transform");
+        Intrinsics.checkNotNullParameter(function2, "transform");
         ArrayList arrayList = new ArrayList(charSequence.length());
         int i = 0;
         int i2 = 0;
         while (i < charSequence.length()) {
-            arrayList.add(transform.invoke(Integer.valueOf(i2), Character.valueOf(charSequence.charAt(i))));
+            arrayList.add(function2.invoke(Integer.valueOf(i2), Character.valueOf(charSequence.charAt(i))));
             i++;
             i2++;
         }
@@ -919,17 +925,17 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
     }
 
     @NotNull
-    public static final <R> List<R> mapIndexedNotNull(@NotNull CharSequence charSequence, @NotNull Function2<? super Integer, ? super Character, ? extends R> transform) {
+    public static final <R> List<R> mapIndexedNotNull(@NotNull CharSequence charSequence, @NotNull Function2<? super Integer, ? super Character, ? extends R> function2) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(transform, "transform");
+        Intrinsics.checkNotNullParameter(function2, "transform");
         ArrayList arrayList = new ArrayList();
         int i = 0;
         int i2 = 0;
         while (i < charSequence.length()) {
             int i3 = i2 + 1;
-            R rInvoke = transform.invoke(Integer.valueOf(i2), Character.valueOf(charSequence.charAt(i)));
-            if (rInvoke != null) {
-                arrayList.add(rInvoke);
+            Object objInvoke = function2.invoke(Integer.valueOf(i2), Character.valueOf(charSequence.charAt(i)));
+            if (objInvoke != null) {
+                arrayList.add(objInvoke);
             }
             i++;
             i2 = i3;
@@ -938,43 +944,43 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
     }
 
     @NotNull
-    public static final <R, C extends Collection<? super R>> C mapIndexedTo(@NotNull CharSequence charSequence, @NotNull C destination, @NotNull Function2<? super Integer, ? super Character, ? extends R> transform) {
+    public static final <R, C extends Collection<? super R>> C mapIndexedTo(@NotNull CharSequence charSequence, @NotNull C c, @NotNull Function2<? super Integer, ? super Character, ? extends R> function2) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(destination, "destination");
-        Intrinsics.checkNotNullParameter(transform, "transform");
+        Intrinsics.checkNotNullParameter(c, "destination");
+        Intrinsics.checkNotNullParameter(function2, "transform");
         int i = 0;
         int i2 = 0;
         while (i < charSequence.length()) {
-            destination.add(transform.invoke(Integer.valueOf(i2), Character.valueOf(charSequence.charAt(i))));
+            c.add(function2.invoke(Integer.valueOf(i2), Character.valueOf(charSequence.charAt(i))));
             i++;
             i2++;
         }
-        return destination;
+        return c;
     }
 
     @NotNull
-    public static final <R> List<R> mapNotNull(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, ? extends R> transform) {
+    public static final <R> List<R> mapNotNull(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, ? extends R> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(transform, "transform");
+        Intrinsics.checkNotNullParameter(function1, "transform");
         ArrayList arrayList = new ArrayList();
         for (int i = 0; i < charSequence.length(); i++) {
-            R rInvoke = transform.invoke(Character.valueOf(charSequence.charAt(i)));
-            if (rInvoke != null) {
-                arrayList.add(rInvoke);
+            Object objInvoke = function1.invoke(Character.valueOf(charSequence.charAt(i)));
+            if (objInvoke != null) {
+                arrayList.add(objInvoke);
             }
         }
         return arrayList;
     }
 
     @NotNull
-    public static final <R, C extends Collection<? super R>> C mapTo(@NotNull CharSequence charSequence, @NotNull C destination, @NotNull Function1<? super Character, ? extends R> transform) {
+    public static final <R, C extends Collection<? super R>> C mapTo(@NotNull CharSequence charSequence, @NotNull C c, @NotNull Function1<? super Character, ? extends R> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(destination, "destination");
-        Intrinsics.checkNotNullParameter(transform, "transform");
+        Intrinsics.checkNotNullParameter(c, "destination");
+        Intrinsics.checkNotNullParameter(function1, "transform");
         for (int i = 0; i < charSequence.length(); i++) {
-            destination.add(transform.invoke(Character.valueOf(charSequence.charAt(i))));
+            c.add(function1.invoke(Character.valueOf(charSequence.charAt(i))));
         }
-        return destination;
+        return c;
     }
 
     @NotNull
@@ -986,18 +992,17 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
                 super(0);
             }
 
-            @Override // kotlin.jvm.functions.Function0
             public final Iterator invoke() {
                 return StringsKt__StringsKt.iterator(charSequence);
             }
         });
     }
 
-    public static final boolean all(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Boolean> predicate) {
+    public static final boolean all(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Boolean> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         for (int i = 0; i < charSequence.length(); i++) {
-            if (!predicate.invoke(Character.valueOf(charSequence.charAt(i))).booleanValue()) {
+            if (!((Boolean) function1.invoke(Character.valueOf(charSequence.charAt(i)))).booleanValue()) {
                 return false;
             }
         }
@@ -1009,150 +1014,150 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
         return !(charSequence.length() == 0);
     }
 
-    public static final boolean any(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Boolean> predicate) {
+    public static final boolean any(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Boolean> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         for (int i = 0; i < charSequence.length(); i++) {
-            if (predicate.invoke(Character.valueOf(charSequence.charAt(i))).booleanValue()) {
+            if (((Boolean) function1.invoke(Character.valueOf(charSequence.charAt(i)))).booleanValue()) {
                 return true;
             }
         }
         return false;
     }
 
-    public static final int count(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Boolean> predicate) {
+    public static final int count(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Boolean> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         int i = 0;
         for (int i2 = 0; i2 < charSequence.length(); i2++) {
-            if (predicate.invoke(Character.valueOf(charSequence.charAt(i2))).booleanValue()) {
+            if (((Boolean) function1.invoke(Character.valueOf(charSequence.charAt(i2)))).booleanValue()) {
                 i++;
             }
         }
         return i;
     }
 
-    public static final <R> R fold(@NotNull CharSequence charSequence, R r, @NotNull Function2<? super R, ? super Character, ? extends R> operation) {
+    public static final <R> R fold(@NotNull CharSequence charSequence, R r, @NotNull Function2<? super R, ? super Character, ? extends R> function2) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(operation, "operation");
+        Intrinsics.checkNotNullParameter(function2, "operation");
         for (int i = 0; i < charSequence.length(); i++) {
-            r = operation.invoke(r, Character.valueOf(charSequence.charAt(i)));
+            r = (R) function2.invoke(r, Character.valueOf(charSequence.charAt(i)));
         }
         return r;
     }
 
-    public static final <R> R foldIndexed(@NotNull CharSequence charSequence, R r, @NotNull Function3<? super Integer, ? super R, ? super Character, ? extends R> operation) {
+    public static final <R> R foldIndexed(@NotNull CharSequence charSequence, R r, @NotNull Function3<? super Integer, ? super R, ? super Character, ? extends R> function3) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(operation, "operation");
+        Intrinsics.checkNotNullParameter(function3, "operation");
         int i = 0;
         int i2 = 0;
         while (i < charSequence.length()) {
-            r = operation.invoke(Integer.valueOf(i2), r, Character.valueOf(charSequence.charAt(i)));
+            r = (R) function3.invoke(Integer.valueOf(i2), r, Character.valueOf(charSequence.charAt(i)));
             i++;
             i2++;
         }
         return r;
     }
 
-    public static final <R> R foldRight(@NotNull CharSequence charSequence, R r, @NotNull Function2<? super Character, ? super R, ? extends R> operation) {
+    public static final <R> R foldRight(@NotNull CharSequence charSequence, R r, @NotNull Function2<? super Character, ? super R, ? extends R> function2) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(operation, "operation");
+        Intrinsics.checkNotNullParameter(function2, "operation");
         for (int lastIndex = StringsKt.getLastIndex(charSequence); lastIndex >= 0; lastIndex--) {
-            r = operation.invoke(Character.valueOf(charSequence.charAt(lastIndex)), r);
+            r = (R) function2.invoke(Character.valueOf(charSequence.charAt(lastIndex)), r);
         }
         return r;
     }
 
-    public static final <R> R foldRightIndexed(@NotNull CharSequence charSequence, R r, @NotNull Function3<? super Integer, ? super Character, ? super R, ? extends R> operation) {
+    public static final <R> R foldRightIndexed(@NotNull CharSequence charSequence, R r, @NotNull Function3<? super Integer, ? super Character, ? super R, ? extends R> function3) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(operation, "operation");
+        Intrinsics.checkNotNullParameter(function3, "operation");
         for (int lastIndex = StringsKt.getLastIndex(charSequence); lastIndex >= 0; lastIndex--) {
-            r = operation.invoke(Integer.valueOf(lastIndex), Character.valueOf(charSequence.charAt(lastIndex)), r);
+            r = (R) function3.invoke(Integer.valueOf(lastIndex), Character.valueOf(charSequence.charAt(lastIndex)), r);
         }
         return r;
     }
 
-    public static final void forEach(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Unit> action) {
+    public static final void forEach(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Unit> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(action, "action");
+        Intrinsics.checkNotNullParameter(function1, "action");
         for (int i = 0; i < charSequence.length(); i++) {
-            action.invoke(Character.valueOf(charSequence.charAt(i)));
+            function1.invoke(Character.valueOf(charSequence.charAt(i)));
         }
     }
 
     @NotNull
-    public static final <R, C extends Collection<? super R>> C mapNotNullTo(@NotNull CharSequence charSequence, @NotNull C destination, @NotNull Function1<? super Character, ? extends R> transform) {
+    public static final <R, C extends Collection<? super R>> C mapNotNullTo(@NotNull CharSequence charSequence, @NotNull C c, @NotNull Function1<? super Character, ? extends R> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(destination, "destination");
-        Intrinsics.checkNotNullParameter(transform, "transform");
+        Intrinsics.checkNotNullParameter(c, "destination");
+        Intrinsics.checkNotNullParameter(function1, "transform");
         for (int i = 0; i < charSequence.length(); i++) {
-            R rInvoke = transform.invoke(Character.valueOf(charSequence.charAt(i)));
-            if (rInvoke != null) {
-                destination.add(rInvoke);
+            Object objInvoke = function1.invoke(Character.valueOf(charSequence.charAt(i)));
+            if (objInvoke != null) {
+                c.add(objInvoke);
             }
         }
-        return destination;
+        return c;
     }
 
     @NotNull
-    public static final <C extends Appendable> C filterIndexedTo(@NotNull CharSequence charSequence, @NotNull C destination, @NotNull Function2<? super Integer, ? super Character, Boolean> predicate) throws IOException {
+    public static final <C extends Appendable> C filterIndexedTo(@NotNull CharSequence charSequence, @NotNull C c, @NotNull Function2<? super Integer, ? super Character, Boolean> function2) throws IOException {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(destination, "destination");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(c, "destination");
+        Intrinsics.checkNotNullParameter(function2, "predicate");
         int i = 0;
         int i2 = 0;
         while (i < charSequence.length()) {
             char cCharAt = charSequence.charAt(i);
             int i3 = i2 + 1;
-            if (predicate.invoke(Integer.valueOf(i2), Character.valueOf(cCharAt)).booleanValue()) {
-                destination.append(cCharAt);
+            if (((Boolean) function2.invoke(Integer.valueOf(i2), Character.valueOf(cCharAt))).booleanValue()) {
+                c.append(cCharAt);
             }
             i++;
             i2 = i3;
         }
-        return destination;
+        return c;
     }
 
-    public static final void forEachIndexed(@NotNull CharSequence charSequence, @NotNull Function2<? super Integer, ? super Character, Unit> action) {
+    public static final void forEachIndexed(@NotNull CharSequence charSequence, @NotNull Function2<? super Integer, ? super Character, Unit> function2) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(action, "action");
+        Intrinsics.checkNotNullParameter(function2, "action");
         int i = 0;
         int i2 = 0;
         while (i < charSequence.length()) {
-            action.invoke(Integer.valueOf(i2), Character.valueOf(charSequence.charAt(i)));
+            function2.invoke(Integer.valueOf(i2), Character.valueOf(charSequence.charAt(i)));
             i++;
             i2++;
         }
     }
 
     @NotNull
-    public static final <R, C extends Collection<? super R>> C mapIndexedNotNullTo(@NotNull CharSequence charSequence, @NotNull C destination, @NotNull Function2<? super Integer, ? super Character, ? extends R> transform) {
+    public static final <R, C extends Collection<? super R>> C mapIndexedNotNullTo(@NotNull CharSequence charSequence, @NotNull C c, @NotNull Function2<? super Integer, ? super Character, ? extends R> function2) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(destination, "destination");
-        Intrinsics.checkNotNullParameter(transform, "transform");
+        Intrinsics.checkNotNullParameter(c, "destination");
+        Intrinsics.checkNotNullParameter(function2, "transform");
         int i = 0;
         int i2 = 0;
         while (i < charSequence.length()) {
             int i3 = i2 + 1;
-            R rInvoke = transform.invoke(Integer.valueOf(i2), Character.valueOf(charSequence.charAt(i)));
-            if (rInvoke != null) {
-                destination.add(rInvoke);
+            Object objInvoke = function2.invoke(Integer.valueOf(i2), Character.valueOf(charSequence.charAt(i)));
+            if (objInvoke != null) {
+                c.add(objInvoke);
             }
             i++;
             i2 = i3;
         }
-        return destination;
+        return c;
     }
 
     @SinceKotlin(version = "1.4")
     @NotNull
-    public static final <S extends CharSequence> S onEachIndexed(@NotNull S s, @NotNull Function2<? super Integer, ? super Character, Unit> action) {
+    public static final <S extends CharSequence> S onEachIndexed(@NotNull S s, @NotNull Function2<? super Integer, ? super Character, Unit> function2) {
         Intrinsics.checkNotNullParameter(s, "<this>");
-        Intrinsics.checkNotNullParameter(action, "action");
+        Intrinsics.checkNotNullParameter(function2, "action");
         int i = 0;
         int i2 = 0;
         while (i < s.length()) {
-            action.invoke(Integer.valueOf(i2), Character.valueOf(s.charAt(i)));
+            function2.invoke(Integer.valueOf(i2), Character.valueOf(s.charAt(i)));
             i++;
             i2++;
         }
@@ -1172,7 +1177,7 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
         if (1 <= lastIndex) {
             while (true) {
                 char cCharAt2 = charSequence.charAt(i);
-                if (Intrinsics.compare((int) cCharAt, (int) cCharAt2) < 0) {
+                if (Intrinsics.compare(cCharAt, cCharAt2) < 0) {
                     cCharAt = cCharAt2;
                 }
                 if (i == lastIndex) {
@@ -1186,9 +1191,9 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
 
     @SinceKotlin(version = "1.7")
     @JvmName(name = "maxByOrThrow")
-    public static final <R extends Comparable<? super R>> char maxByOrThrow(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, ? extends R> selector) {
+    public static final <R extends Comparable<? super R>> char maxByOrThrow(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, ? extends R> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(selector, "selector");
+        Intrinsics.checkNotNullParameter(function1, "selector");
         if (charSequence.length() == 0) {
             throw new NoSuchElementException();
         }
@@ -1197,15 +1202,15 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
         if (lastIndex == 0) {
             return cCharAt;
         }
-        R rInvoke = selector.invoke(Character.valueOf(cCharAt));
+        Comparable comparable = (Comparable) function1.invoke(Character.valueOf(cCharAt));
         int i = 1;
         if (1 <= lastIndex) {
             while (true) {
                 char cCharAt2 = charSequence.charAt(i);
-                R rInvoke2 = selector.invoke(Character.valueOf(cCharAt2));
-                if (rInvoke.compareTo(rInvoke2) < 0) {
+                Comparable comparable2 = (Comparable) function1.invoke(Character.valueOf(cCharAt2));
+                if (comparable.compareTo(comparable2) < 0) {
                     cCharAt = cCharAt2;
-                    rInvoke = rInvoke2;
+                    comparable = comparable2;
                 }
                 if (i == lastIndex) {
                     break;
@@ -1218,9 +1223,9 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
 
     @SinceKotlin(version = "1.4")
     @Nullable
-    public static final <R extends Comparable<? super R>> Character maxByOrNull(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, ? extends R> selector) {
+    public static final <R extends Comparable<? super R>> Character maxByOrNull(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, ? extends R> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(selector, "selector");
+        Intrinsics.checkNotNullParameter(function1, "selector");
         if (charSequence.length() == 0) {
             return null;
         }
@@ -1229,15 +1234,15 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
         if (lastIndex == 0) {
             return Character.valueOf(cCharAt);
         }
-        R rInvoke = selector.invoke(Character.valueOf(cCharAt));
+        Comparable comparable = (Comparable) function1.invoke(Character.valueOf(cCharAt));
         int i = 1;
         if (1 <= lastIndex) {
             while (true) {
                 char cCharAt2 = charSequence.charAt(i);
-                R rInvoke2 = selector.invoke(Character.valueOf(cCharAt2));
-                if (rInvoke.compareTo(rInvoke2) < 0) {
+                Comparable comparable2 = (Comparable) function1.invoke(Character.valueOf(cCharAt2));
+                if (comparable.compareTo(comparable2) < 0) {
                     cCharAt = cCharAt2;
-                    rInvoke = rInvoke2;
+                    comparable = comparable2;
                 }
                 if (i == lastIndex) {
                     break;
@@ -1261,7 +1266,7 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
         if (1 <= lastIndex) {
             while (true) {
                 char cCharAt2 = charSequence.charAt(i);
-                if (Intrinsics.compare((int) cCharAt, (int) cCharAt2) < 0) {
+                if (Intrinsics.compare(cCharAt, cCharAt2) < 0) {
                     cCharAt = cCharAt2;
                 }
                 if (i == lastIndex) {
@@ -1338,7 +1343,7 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
         if (1 <= lastIndex) {
             while (true) {
                 char cCharAt2 = charSequence.charAt(i);
-                if (Intrinsics.compare((int) cCharAt, (int) cCharAt2) > 0) {
+                if (Intrinsics.compare(cCharAt, cCharAt2) > 0) {
                     cCharAt = cCharAt2;
                 }
                 if (i == lastIndex) {
@@ -1352,9 +1357,9 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
 
     @SinceKotlin(version = "1.7")
     @JvmName(name = "minByOrThrow")
-    public static final <R extends Comparable<? super R>> char minByOrThrow(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, ? extends R> selector) {
+    public static final <R extends Comparable<? super R>> char minByOrThrow(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, ? extends R> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(selector, "selector");
+        Intrinsics.checkNotNullParameter(function1, "selector");
         if (charSequence.length() == 0) {
             throw new NoSuchElementException();
         }
@@ -1363,15 +1368,15 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
         if (lastIndex == 0) {
             return cCharAt;
         }
-        R rInvoke = selector.invoke(Character.valueOf(cCharAt));
+        Comparable comparable = (Comparable) function1.invoke(Character.valueOf(cCharAt));
         int i = 1;
         if (1 <= lastIndex) {
             while (true) {
                 char cCharAt2 = charSequence.charAt(i);
-                R rInvoke2 = selector.invoke(Character.valueOf(cCharAt2));
-                if (rInvoke.compareTo(rInvoke2) > 0) {
+                Comparable comparable2 = (Comparable) function1.invoke(Character.valueOf(cCharAt2));
+                if (comparable.compareTo(comparable2) > 0) {
                     cCharAt = cCharAt2;
-                    rInvoke = rInvoke2;
+                    comparable = comparable2;
                 }
                 if (i == lastIndex) {
                     break;
@@ -1384,9 +1389,9 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
 
     @SinceKotlin(version = "1.4")
     @Nullable
-    public static final <R extends Comparable<? super R>> Character minByOrNull(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, ? extends R> selector) {
+    public static final <R extends Comparable<? super R>> Character minByOrNull(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, ? extends R> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(selector, "selector");
+        Intrinsics.checkNotNullParameter(function1, "selector");
         if (charSequence.length() == 0) {
             return null;
         }
@@ -1395,15 +1400,15 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
         if (lastIndex == 0) {
             return Character.valueOf(cCharAt);
         }
-        R rInvoke = selector.invoke(Character.valueOf(cCharAt));
+        Comparable comparable = (Comparable) function1.invoke(Character.valueOf(cCharAt));
         int i = 1;
         if (1 <= lastIndex) {
             while (true) {
                 char cCharAt2 = charSequence.charAt(i);
-                R rInvoke2 = selector.invoke(Character.valueOf(cCharAt2));
-                if (rInvoke.compareTo(rInvoke2) > 0) {
+                Comparable comparable2 = (Comparable) function1.invoke(Character.valueOf(cCharAt2));
+                if (comparable.compareTo(comparable2) > 0) {
                     cCharAt = cCharAt2;
-                    rInvoke = rInvoke2;
+                    comparable = comparable2;
                 }
                 if (i == lastIndex) {
                     break;
@@ -1427,7 +1432,7 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
         if (1 <= lastIndex) {
             while (true) {
                 char cCharAt2 = charSequence.charAt(i);
-                if (Intrinsics.compare((int) cCharAt, (int) cCharAt2) > 0) {
+                if (Intrinsics.compare(cCharAt, cCharAt2) > 0) {
                     cCharAt = cCharAt2;
                 }
                 if (i == lastIndex) {
@@ -1496,11 +1501,11 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
         return charSequence.length() == 0;
     }
 
-    public static final boolean none(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Boolean> predicate) {
+    public static final boolean none(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Boolean> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         for (int i = 0; i < charSequence.length(); i++) {
-            if (predicate.invoke(Character.valueOf(charSequence.charAt(i))).booleanValue()) {
+            if (((Boolean) function1.invoke(Character.valueOf(charSequence.charAt(i)))).booleanValue()) {
                 return false;
             }
         }
@@ -1509,18 +1514,18 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
 
     @SinceKotlin(version = "1.1")
     @NotNull
-    public static final <S extends CharSequence> S onEach(@NotNull S s, @NotNull Function1<? super Character, Unit> action) {
+    public static final <S extends CharSequence> S onEach(@NotNull S s, @NotNull Function1<? super Character, Unit> function1) {
         Intrinsics.checkNotNullParameter(s, "<this>");
-        Intrinsics.checkNotNullParameter(action, "action");
+        Intrinsics.checkNotNullParameter(function1, "action");
         for (int i = 0; i < s.length(); i++) {
-            action.invoke(Character.valueOf(s.charAt(i)));
+            function1.invoke(Character.valueOf(s.charAt(i)));
         }
         return s;
     }
 
-    public static final char reduce(@NotNull CharSequence charSequence, @NotNull Function2<? super Character, ? super Character, Character> operation) {
+    public static final char reduce(@NotNull CharSequence charSequence, @NotNull Function2<? super Character, ? super Character, Character> function2) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(operation, "operation");
+        Intrinsics.checkNotNullParameter(function2, "operation");
         if (charSequence.length() == 0) {
             throw new UnsupportedOperationException("Empty char sequence can't be reduced.");
         }
@@ -1529,7 +1534,7 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
         int i = 1;
         if (1 <= lastIndex) {
             while (true) {
-                cCharAt = operation.invoke(Character.valueOf(cCharAt), Character.valueOf(charSequence.charAt(i))).charValue();
+                cCharAt = ((Character) function2.invoke(Character.valueOf(cCharAt), Character.valueOf(charSequence.charAt(i)))).charValue();
                 if (i == lastIndex) {
                     break;
                 }
@@ -1539,9 +1544,9 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
         return cCharAt;
     }
 
-    public static final char reduceIndexed(@NotNull CharSequence charSequence, @NotNull Function3<? super Integer, ? super Character, ? super Character, Character> operation) {
+    public static final char reduceIndexed(@NotNull CharSequence charSequence, @NotNull Function3<? super Integer, ? super Character, ? super Character, Character> function3) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(operation, "operation");
+        Intrinsics.checkNotNullParameter(function3, "operation");
         if (charSequence.length() == 0) {
             throw new UnsupportedOperationException("Empty char sequence can't be reduced.");
         }
@@ -1550,7 +1555,7 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
         int i = 1;
         if (1 <= lastIndex) {
             while (true) {
-                cCharAt = operation.invoke(Integer.valueOf(i), Character.valueOf(cCharAt), Character.valueOf(charSequence.charAt(i))).charValue();
+                cCharAt = ((Character) function3.invoke(Integer.valueOf(i), Character.valueOf(cCharAt), Character.valueOf(charSequence.charAt(i)))).charValue();
                 if (i == lastIndex) {
                     break;
                 }
@@ -1562,9 +1567,9 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
 
     @SinceKotlin(version = "1.4")
     @Nullable
-    public static final Character reduceIndexedOrNull(@NotNull CharSequence charSequence, @NotNull Function3<? super Integer, ? super Character, ? super Character, Character> operation) {
+    public static final Character reduceIndexedOrNull(@NotNull CharSequence charSequence, @NotNull Function3<? super Integer, ? super Character, ? super Character, Character> function3) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(operation, "operation");
+        Intrinsics.checkNotNullParameter(function3, "operation");
         if (charSequence.length() == 0) {
             return null;
         }
@@ -1573,30 +1578,7 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
         int i = 1;
         if (1 <= lastIndex) {
             while (true) {
-                cCharAt = operation.invoke(Integer.valueOf(i), Character.valueOf(cCharAt), Character.valueOf(charSequence.charAt(i))).charValue();
-                if (i == lastIndex) {
-                    break;
-                }
-                i++;
-            }
-        }
-        return Character.valueOf(cCharAt);
-    }
-
-    @SinceKotlin(version = "1.4")
-    @Nullable
-    public static final Character reduceOrNull(@NotNull CharSequence charSequence, @NotNull Function2<? super Character, ? super Character, Character> operation) {
-        Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(operation, "operation");
-        if (charSequence.length() == 0) {
-            return null;
-        }
-        char cCharAt = charSequence.charAt(0);
-        int lastIndex = StringsKt.getLastIndex(charSequence);
-        int i = 1;
-        if (1 <= lastIndex) {
-            while (true) {
-                cCharAt = operation.invoke(Character.valueOf(cCharAt), Character.valueOf(charSequence.charAt(i))).charValue();
+                cCharAt = ((Character) function3.invoke(Integer.valueOf(i), Character.valueOf(cCharAt), Character.valueOf(charSequence.charAt(i)))).charValue();
                 if (i == lastIndex) {
                     break;
                 }
@@ -1606,78 +1588,101 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
         return Character.valueOf(cCharAt);
     }
 
-    public static final char reduceRight(@NotNull CharSequence charSequence, @NotNull Function2<? super Character, ? super Character, Character> operation) {
+    @SinceKotlin(version = "1.4")
+    @Nullable
+    public static final Character reduceOrNull(@NotNull CharSequence charSequence, @NotNull Function2<? super Character, ? super Character, Character> function2) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(operation, "operation");
+        Intrinsics.checkNotNullParameter(function2, "operation");
+        if (charSequence.length() == 0) {
+            return null;
+        }
+        char cCharAt = charSequence.charAt(0);
+        int lastIndex = StringsKt.getLastIndex(charSequence);
+        int i = 1;
+        if (1 <= lastIndex) {
+            while (true) {
+                cCharAt = ((Character) function2.invoke(Character.valueOf(cCharAt), Character.valueOf(charSequence.charAt(i)))).charValue();
+                if (i == lastIndex) {
+                    break;
+                }
+                i++;
+            }
+        }
+        return Character.valueOf(cCharAt);
+    }
+
+    public static final char reduceRight(@NotNull CharSequence charSequence, @NotNull Function2<? super Character, ? super Character, Character> function2) {
+        Intrinsics.checkNotNullParameter(charSequence, "<this>");
+        Intrinsics.checkNotNullParameter(function2, "operation");
         int lastIndex = StringsKt.getLastIndex(charSequence);
         if (lastIndex < 0) {
             throw new UnsupportedOperationException("Empty char sequence can't be reduced.");
         }
         char cCharAt = charSequence.charAt(lastIndex);
         for (int i = lastIndex - 1; i >= 0; i--) {
-            cCharAt = operation.invoke(Character.valueOf(charSequence.charAt(i)), Character.valueOf(cCharAt)).charValue();
+            cCharAt = ((Character) function2.invoke(Character.valueOf(charSequence.charAt(i)), Character.valueOf(cCharAt))).charValue();
         }
         return cCharAt;
     }
 
-    public static final char reduceRightIndexed(@NotNull CharSequence charSequence, @NotNull Function3<? super Integer, ? super Character, ? super Character, Character> operation) {
+    public static final char reduceRightIndexed(@NotNull CharSequence charSequence, @NotNull Function3<? super Integer, ? super Character, ? super Character, Character> function3) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(operation, "operation");
+        Intrinsics.checkNotNullParameter(function3, "operation");
         int lastIndex = StringsKt.getLastIndex(charSequence);
         if (lastIndex < 0) {
             throw new UnsupportedOperationException("Empty char sequence can't be reduced.");
         }
         char cCharAt = charSequence.charAt(lastIndex);
         for (int i = lastIndex - 1; i >= 0; i--) {
-            cCharAt = operation.invoke(Integer.valueOf(i), Character.valueOf(charSequence.charAt(i)), Character.valueOf(cCharAt)).charValue();
+            cCharAt = ((Character) function3.invoke(Integer.valueOf(i), Character.valueOf(charSequence.charAt(i)), Character.valueOf(cCharAt))).charValue();
         }
         return cCharAt;
     }
 
     @SinceKotlin(version = "1.4")
     @Nullable
-    public static final Character reduceRightIndexedOrNull(@NotNull CharSequence charSequence, @NotNull Function3<? super Integer, ? super Character, ? super Character, Character> operation) {
+    public static final Character reduceRightIndexedOrNull(@NotNull CharSequence charSequence, @NotNull Function3<? super Integer, ? super Character, ? super Character, Character> function3) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(operation, "operation");
+        Intrinsics.checkNotNullParameter(function3, "operation");
         int lastIndex = StringsKt.getLastIndex(charSequence);
         if (lastIndex < 0) {
             return null;
         }
         char cCharAt = charSequence.charAt(lastIndex);
         for (int i = lastIndex - 1; i >= 0; i--) {
-            cCharAt = operation.invoke(Integer.valueOf(i), Character.valueOf(charSequence.charAt(i)), Character.valueOf(cCharAt)).charValue();
+            cCharAt = ((Character) function3.invoke(Integer.valueOf(i), Character.valueOf(charSequence.charAt(i)), Character.valueOf(cCharAt))).charValue();
         }
         return Character.valueOf(cCharAt);
     }
 
     @SinceKotlin(version = "1.4")
     @Nullable
-    public static final Character reduceRightOrNull(@NotNull CharSequence charSequence, @NotNull Function2<? super Character, ? super Character, Character> operation) {
+    public static final Character reduceRightOrNull(@NotNull CharSequence charSequence, @NotNull Function2<? super Character, ? super Character, Character> function2) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(operation, "operation");
+        Intrinsics.checkNotNullParameter(function2, "operation");
         int lastIndex = StringsKt.getLastIndex(charSequence);
         if (lastIndex < 0) {
             return null;
         }
         char cCharAt = charSequence.charAt(lastIndex);
         for (int i = lastIndex - 1; i >= 0; i--) {
-            cCharAt = operation.invoke(Character.valueOf(charSequence.charAt(i)), Character.valueOf(cCharAt)).charValue();
+            cCharAt = ((Character) function2.invoke(Character.valueOf(charSequence.charAt(i)), Character.valueOf(cCharAt))).charValue();
         }
         return Character.valueOf(cCharAt);
     }
 
     @SinceKotlin(version = "1.4")
     @NotNull
-    public static final <R> List<R> runningFold(@NotNull CharSequence charSequence, R r, @NotNull Function2<? super R, ? super Character, ? extends R> operation) {
+    public static final <R> List<R> runningFold(@NotNull CharSequence charSequence, R r, @NotNull Function2<? super R, ? super Character, ? extends R> function2) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(operation, "operation");
+        Intrinsics.checkNotNullParameter(function2, "operation");
         if (charSequence.length() == 0) {
             return CollectionsKt.listOf(r);
         }
         ArrayList arrayList = new ArrayList(charSequence.length() + 1);
         arrayList.add(r);
         for (int i = 0; i < charSequence.length(); i++) {
-            r = operation.invoke(r, Character.valueOf(charSequence.charAt(i)));
+            r = (R) function2.invoke(r, Character.valueOf(charSequence.charAt(i)));
             arrayList.add(r);
         }
         return arrayList;
@@ -1685,16 +1690,16 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
 
     @SinceKotlin(version = "1.4")
     @NotNull
-    public static final <R> List<R> scan(@NotNull CharSequence charSequence, R r, @NotNull Function2<? super R, ? super Character, ? extends R> operation) {
+    public static final <R> List<R> scan(@NotNull CharSequence charSequence, R r, @NotNull Function2<? super R, ? super Character, ? extends R> function2) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(operation, "operation");
+        Intrinsics.checkNotNullParameter(function2, "operation");
         if (charSequence.length() == 0) {
             return CollectionsKt.listOf(r);
         }
         ArrayList arrayList = new ArrayList(charSequence.length() + 1);
         arrayList.add(r);
         for (int i = 0; i < charSequence.length(); i++) {
-            r = operation.invoke(r, Character.valueOf(charSequence.charAt(i)));
+            r = (R) function2.invoke(r, Character.valueOf(charSequence.charAt(i)));
             arrayList.add(r);
         }
         return arrayList;
@@ -1702,9 +1707,9 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
 
     @SinceKotlin(version = "1.4")
     @NotNull
-    public static final <R> List<R> runningFoldIndexed(@NotNull CharSequence charSequence, R r, @NotNull Function3<? super Integer, ? super R, ? super Character, ? extends R> operation) {
+    public static final <R> List<R> runningFoldIndexed(@NotNull CharSequence charSequence, R r, @NotNull Function3<? super Integer, ? super R, ? super Character, ? extends R> function3) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(operation, "operation");
+        Intrinsics.checkNotNullParameter(function3, "operation");
         if (charSequence.length() == 0) {
             return CollectionsKt.listOf(r);
         }
@@ -1712,7 +1717,7 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
         arrayList.add(r);
         int length = charSequence.length();
         for (int i = 0; i < length; i++) {
-            r = operation.invoke(Integer.valueOf(i), r, Character.valueOf(charSequence.charAt(i)));
+            r = (R) function3.invoke(Integer.valueOf(i), r, Character.valueOf(charSequence.charAt(i)));
             arrayList.add(r);
         }
         return arrayList;
@@ -1720,9 +1725,9 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
 
     @SinceKotlin(version = "1.4")
     @NotNull
-    public static final <R> List<R> scanIndexed(@NotNull CharSequence charSequence, R r, @NotNull Function3<? super Integer, ? super R, ? super Character, ? extends R> operation) {
+    public static final <R> List<R> scanIndexed(@NotNull CharSequence charSequence, R r, @NotNull Function3<? super Integer, ? super R, ? super Character, ? extends R> function3) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(operation, "operation");
+        Intrinsics.checkNotNullParameter(function3, "operation");
         if (charSequence.length() == 0) {
             return CollectionsKt.listOf(r);
         }
@@ -1730,7 +1735,7 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
         arrayList.add(r);
         int length = charSequence.length();
         for (int i = 0; i < length; i++) {
-            r = operation.invoke(Integer.valueOf(i), r, Character.valueOf(charSequence.charAt(i)));
+            r = (R) function3.invoke(Integer.valueOf(i), r, Character.valueOf(charSequence.charAt(i)));
             arrayList.add(r);
         }
         return arrayList;
@@ -1738,9 +1743,9 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
 
     @SinceKotlin(version = "1.4")
     @NotNull
-    public static final List<Character> runningReduce(@NotNull CharSequence charSequence, @NotNull Function2<? super Character, ? super Character, Character> operation) {
+    public static final List<Character> runningReduce(@NotNull CharSequence charSequence, @NotNull Function2<? super Character, ? super Character, Character> function2) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(operation, "operation");
+        Intrinsics.checkNotNullParameter(function2, "operation");
         if (charSequence.length() == 0) {
             return CollectionsKt.emptyList();
         }
@@ -1750,9 +1755,9 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
         int length = charSequence.length();
         int i = 1;
         while (i < length) {
-            Character chInvoke = operation.invoke(Character.valueOf(cCharAt), Character.valueOf(charSequence.charAt(i)));
-            char cCharValue = chInvoke.charValue();
-            arrayList.add(chInvoke);
+            Character ch = (Character) function2.invoke(Character.valueOf(cCharAt), Character.valueOf(charSequence.charAt(i)));
+            char cCharValue = ch.charValue();
+            arrayList.add(ch);
             i++;
             cCharAt = cCharValue;
         }
@@ -1761,9 +1766,9 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
 
     @SinceKotlin(version = "1.4")
     @NotNull
-    public static final List<Character> runningReduceIndexed(@NotNull CharSequence charSequence, @NotNull Function3<? super Integer, ? super Character, ? super Character, Character> operation) {
+    public static final List<Character> runningReduceIndexed(@NotNull CharSequence charSequence, @NotNull Function3<? super Integer, ? super Character, ? super Character, Character> function3) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(operation, "operation");
+        Intrinsics.checkNotNullParameter(function3, "operation");
         if (charSequence.length() == 0) {
             return CollectionsKt.emptyList();
         }
@@ -1773,9 +1778,9 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
         int length = charSequence.length();
         int i = 1;
         while (i < length) {
-            Character chInvoke = operation.invoke(Integer.valueOf(i), Character.valueOf(cCharAt), Character.valueOf(charSequence.charAt(i)));
-            char cCharValue = chInvoke.charValue();
-            arrayList.add(chInvoke);
+            Character ch = (Character) function3.invoke(Integer.valueOf(i), Character.valueOf(cCharAt), Character.valueOf(charSequence.charAt(i)));
+            char cCharValue = ch.charValue();
+            arrayList.add(ch);
             i++;
             cCharAt = cCharValue;
         }
@@ -1784,24 +1789,24 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
 
     @Deprecated(message = "Use sumOf instead.", replaceWith = @ReplaceWith(expression = "this.sumOf(selector)", imports = {}))
     @DeprecatedSinceKotlin(warningSince = "1.5")
-    public static final int sumBy(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Integer> selector) {
+    public static final int sumBy(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Integer> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(selector, "selector");
+        Intrinsics.checkNotNullParameter(function1, "selector");
         int iIntValue = 0;
         for (int i = 0; i < charSequence.length(); i++) {
-            iIntValue += selector.invoke(Character.valueOf(charSequence.charAt(i))).intValue();
+            iIntValue += ((Number) function1.invoke(Character.valueOf(charSequence.charAt(i)))).intValue();
         }
         return iIntValue;
     }
 
     @Deprecated(message = "Use sumOf instead.", replaceWith = @ReplaceWith(expression = "this.sumOf(selector)", imports = {}))
     @DeprecatedSinceKotlin(warningSince = "1.5")
-    public static final double sumByDouble(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Double> selector) {
+    public static final double sumByDouble(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Double> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(selector, "selector");
-        double dDoubleValue = AudioStats.AUDIO_AMPLITUDE_NONE;
+        Intrinsics.checkNotNullParameter(function1, "selector");
+        double dDoubleValue = 0.0d;
         for (int i = 0; i < charSequence.length(); i++) {
-            dDoubleValue += selector.invoke(Character.valueOf(charSequence.charAt(i))).doubleValue();
+            dDoubleValue += ((Number) function1.invoke(Character.valueOf(charSequence.charAt(i)))).doubleValue();
         }
         return dDoubleValue;
     }
@@ -1815,10 +1820,10 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
 
     @SinceKotlin(version = "1.2")
     @NotNull
-    public static final <R> List<R> chunked(@NotNull CharSequence charSequence, int i, @NotNull Function1<? super CharSequence, ? extends R> transform) {
+    public static final <R> List<R> chunked(@NotNull CharSequence charSequence, int i, @NotNull Function1<? super CharSequence, ? extends R> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(transform, "transform");
-        return windowed(charSequence, i, i, true, transform);
+        Intrinsics.checkNotNullParameter(function1, "transform");
+        return windowed(charSequence, i, i, true, function1);
     }
 
     @SinceKotlin(version = "1.2")
@@ -1826,31 +1831,30 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
     public static final Sequence<String> chunkedSequence(@NotNull CharSequence charSequence, int i) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
         return chunkedSequence(charSequence, i, new Function1() { // from class: kotlin.text.StringsKt___StringsKt.chunkedSequence.1
-            @Override // kotlin.jvm.functions.Function1
-            public final String invoke(CharSequence it) {
-                Intrinsics.checkNotNullParameter(it, "it");
-                return it.toString();
+            public final String invoke(CharSequence charSequence2) {
+                Intrinsics.checkNotNullParameter(charSequence2, "it");
+                return charSequence2.toString();
             }
         });
     }
 
     @SinceKotlin(version = "1.2")
     @NotNull
-    public static final <R> Sequence<R> chunkedSequence(@NotNull CharSequence charSequence, int i, @NotNull Function1<? super CharSequence, ? extends R> transform) {
+    public static final <R> Sequence<R> chunkedSequence(@NotNull CharSequence charSequence, int i, @NotNull Function1<? super CharSequence, ? extends R> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(transform, "transform");
-        return windowedSequence(charSequence, i, i, true, transform);
+        Intrinsics.checkNotNullParameter(function1, "transform");
+        return windowedSequence(charSequence, i, i, true, function1);
     }
 
     @NotNull
-    public static final Pair<CharSequence, CharSequence> partition(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Boolean> predicate) {
+    public static final Pair<CharSequence, CharSequence> partition(@NotNull CharSequence charSequence, @NotNull Function1<? super Character, Boolean> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         StringBuilder sb = new StringBuilder();
         StringBuilder sb2 = new StringBuilder();
         for (int i = 0; i < charSequence.length(); i++) {
             char cCharAt = charSequence.charAt(i);
-            if (predicate.invoke(Character.valueOf(cCharAt)).booleanValue()) {
+            if (((Boolean) function1.invoke(Character.valueOf(cCharAt))).booleanValue()) {
                 sb.append(cCharAt);
             } else {
                 sb2.append(cCharAt);
@@ -1860,15 +1864,15 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
     }
 
     @NotNull
-    public static final Pair<String, String> partition(@NotNull String str, @NotNull Function1<? super Character, Boolean> predicate) {
+    public static final Pair<String, String> partition(@NotNull String str, @NotNull Function1<? super Character, Boolean> function1) {
         Intrinsics.checkNotNullParameter(str, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         StringBuilder sb = new StringBuilder();
         StringBuilder sb2 = new StringBuilder();
         int length = str.length();
         for (int i = 0; i < length; i++) {
             char cCharAt = str.charAt(i);
-            if (predicate.invoke(Character.valueOf(cCharAt)).booleanValue()) {
+            if (((Boolean) function1.invoke(Character.valueOf(cCharAt))).booleanValue()) {
                 sb.append(cCharAt);
             } else {
                 sb2.append(cCharAt);
@@ -1896,10 +1900,9 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
     public static final List<String> windowed(@NotNull CharSequence charSequence, int i, int i2, boolean z) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
         return windowed(charSequence, i, i2, z, new Function1() { // from class: kotlin.text.StringsKt___StringsKt.windowed.1
-            @Override // kotlin.jvm.functions.Function1
-            public final String invoke(CharSequence it) {
-                Intrinsics.checkNotNullParameter(it, "it");
-                return it.toString();
+            public final String invoke(CharSequence charSequence2) {
+                Intrinsics.checkNotNullParameter(charSequence2, "it");
+                return charSequence2.toString();
             }
         });
     }
@@ -1916,9 +1919,9 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
 
     @SinceKotlin(version = "1.2")
     @NotNull
-    public static final <R> List<R> windowed(@NotNull CharSequence charSequence, int i, int i2, boolean z, @NotNull Function1<? super CharSequence, ? extends R> transform) {
+    public static final <R> List<R> windowed(@NotNull CharSequence charSequence, int i, int i2, boolean z, @NotNull Function1<? super CharSequence, ? extends R> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(transform, "transform");
+        Intrinsics.checkNotNullParameter(function1, "transform");
         SlidingWindowKt.checkWindowSizeStep(i, i2);
         int length = charSequence.length();
         int i3 = 0;
@@ -1931,7 +1934,7 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
                 }
                 i4 = length;
             }
-            arrayList.add(transform.invoke(charSequence.subSequence(i3, i4)));
+            arrayList.add(function1.invoke(charSequence.subSequence(i3, i4)));
             i3 += i2;
         }
         return arrayList;
@@ -1952,10 +1955,9 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
     public static final Sequence<String> windowedSequence(@NotNull CharSequence charSequence, int i, int i2, boolean z) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
         return windowedSequence(charSequence, i, i2, z, new Function1() { // from class: kotlin.text.StringsKt___StringsKt.windowedSequence.1
-            @Override // kotlin.jvm.functions.Function1
-            public final String invoke(CharSequence it) {
-                Intrinsics.checkNotNullParameter(it, "it");
-                return it.toString();
+            public final String invoke(CharSequence charSequence2) {
+                Intrinsics.checkNotNullParameter(charSequence2, "it");
+                return charSequence2.toString();
             }
         });
     }
@@ -1972,9 +1974,9 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
 
     @SinceKotlin(version = "1.2")
     @NotNull
-    public static final <R> Sequence<R> windowedSequence(@NotNull final CharSequence charSequence, final int i, int i2, boolean z, @NotNull final Function1<? super CharSequence, ? extends R> transform) {
+    public static final <R> Sequence<R> windowedSequence(@NotNull final CharSequence charSequence, final int i, int i2, boolean z, @NotNull final Function1<? super CharSequence, ? extends R> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(transform, "transform");
+        Intrinsics.checkNotNullParameter(function1, "transform");
         SlidingWindowKt.checkWindowSizeStep(i, i2);
         return SequencesKt.map(CollectionsKt.asSequence(RangesKt.step(z ? StringsKt.getIndices(charSequence) : RangesKt.until(0, (charSequence.length() - i) + 1), i2)), new Function1() { // from class: kotlin.text.StringsKt___StringsKt.windowedSequence.2
             /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -1982,7 +1984,6 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public /* bridge */ /* synthetic */ Object invoke(Object obj) {
                 return invoke(((Number) obj).intValue());
             }
@@ -1992,32 +1993,32 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
                 if (length < 0 || length > charSequence.length()) {
                     length = charSequence.length();
                 }
-                return transform.invoke(charSequence.subSequence(i3, length));
+                return function1.invoke(charSequence.subSequence(i3, length));
             }
         });
     }
 
     @NotNull
-    public static final List<Pair<Character, Character>> zip(@NotNull CharSequence charSequence, @NotNull CharSequence other) {
+    public static final List<Pair<Character, Character>> zip(@NotNull CharSequence charSequence, @NotNull CharSequence charSequence2) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(other, "other");
-        int iMin = Math.min(charSequence.length(), other.length());
+        Intrinsics.checkNotNullParameter(charSequence2, "other");
+        int iMin = Math.min(charSequence.length(), charSequence2.length());
         ArrayList arrayList = new ArrayList(iMin);
         for (int i = 0; i < iMin; i++) {
-            arrayList.add(TuplesKt.m1842to(Character.valueOf(charSequence.charAt(i)), Character.valueOf(other.charAt(i))));
+            arrayList.add(TuplesKt.to(Character.valueOf(charSequence.charAt(i)), Character.valueOf(charSequence2.charAt(i))));
         }
         return arrayList;
     }
 
     @NotNull
-    public static final <V> List<V> zip(@NotNull CharSequence charSequence, @NotNull CharSequence other, @NotNull Function2<? super Character, ? super Character, ? extends V> transform) {
+    public static final <V> List<V> zip(@NotNull CharSequence charSequence, @NotNull CharSequence charSequence2, @NotNull Function2<? super Character, ? super Character, ? extends V> function2) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(other, "other");
-        Intrinsics.checkNotNullParameter(transform, "transform");
-        int iMin = Math.min(charSequence.length(), other.length());
+        Intrinsics.checkNotNullParameter(charSequence2, "other");
+        Intrinsics.checkNotNullParameter(function2, "transform");
+        int iMin = Math.min(charSequence.length(), charSequence2.length());
         ArrayList arrayList = new ArrayList(iMin);
         for (int i = 0; i < iMin; i++) {
-            arrayList.add(transform.invoke(Character.valueOf(charSequence.charAt(i)), Character.valueOf(other.charAt(i))));
+            arrayList.add(function2.invoke(Character.valueOf(charSequence.charAt(i)), Character.valueOf(charSequence2.charAt(i))));
         }
         return arrayList;
     }
@@ -2035,16 +2036,16 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
         while (i < length) {
             char cCharAt = charSequence.charAt(i);
             i++;
-            arrayList.add(TuplesKt.m1842to(Character.valueOf(cCharAt), Character.valueOf(charSequence.charAt(i))));
+            arrayList.add(TuplesKt.to(Character.valueOf(cCharAt), Character.valueOf(charSequence.charAt(i))));
         }
         return arrayList;
     }
 
     @SinceKotlin(version = "1.2")
     @NotNull
-    public static final <R> List<R> zipWithNext(@NotNull CharSequence charSequence, @NotNull Function2<? super Character, ? super Character, ? extends R> transform) {
+    public static final <R> List<R> zipWithNext(@NotNull CharSequence charSequence, @NotNull Function2<? super Character, ? super Character, ? extends R> function2) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(transform, "transform");
+        Intrinsics.checkNotNullParameter(function2, "transform");
         int length = charSequence.length() - 1;
         if (length < 1) {
             return CollectionsKt.emptyList();
@@ -2054,7 +2055,7 @@ public abstract class StringsKt___StringsKt extends StringsKt___StringsJvmKt {
         while (i < length) {
             Character chValueOf = Character.valueOf(charSequence.charAt(i));
             i++;
-            arrayList.add(transform.invoke(chValueOf, Character.valueOf(charSequence.charAt(i))));
+            arrayList.add(function2.invoke(chValueOf, Character.valueOf(charSequence.charAt(i))));
         }
         return arrayList;
     }

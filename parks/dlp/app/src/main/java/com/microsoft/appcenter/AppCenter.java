@@ -6,11 +6,6 @@ import android.os.Handler;
 import android.os.HandlerThread;
 import androidx.annotation.IntRange;
 import androidx.annotation.VisibleForTesting;
-import androidx.constraintlayout.core.motion.utils.TypedValues;
-import androidx.media3.common.C0740C;
-import ch.qos.logback.classic.net.SyslogAppender;
-import ch.qos.logback.core.rolling.SizeBasedTriggeringPolicy;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import com.microsoft.appcenter.channel.Channel;
 import com.microsoft.appcenter.channel.DefaultChannel;
 import com.microsoft.appcenter.channel.OneCollectorChannelListener;
@@ -30,6 +25,7 @@ import com.microsoft.appcenter.utils.DeviceInfoHelper;
 import com.microsoft.appcenter.utils.IdHelper;
 import com.microsoft.appcenter.utils.InstrumentationRegistryHelper;
 import com.microsoft.appcenter.utils.NetworkStateHelper;
+import com.microsoft.appcenter.utils.PrefStorageConstants;
 import com.microsoft.appcenter.utils.async.AppCenterFuture;
 import com.microsoft.appcenter.utils.async.DefaultAppCenterFuture;
 import com.microsoft.appcenter.utils.context.SessionContext;
@@ -45,7 +41,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class AppCenter {
     public static final String LOG_TAG = "AppCenter";
     private static AppCenter sInstance;
@@ -67,7 +63,7 @@ public class AppCenter {
     private String mTransmissionTargetToken;
     private UncaughtExceptionHandler mUncaughtExceptionHandler;
     private final List mStartedServicesNamesToLog = new ArrayList();
-    private long mMaxStorageSizeInBytes = SizeBasedTriggeringPolicy.DEFAULT_MAX_FILE_SIZE;
+    private long mMaxStorageSizeInBytes = 10485760;
 
     public static synchronized AppCenter getInstance() {
         try {
@@ -84,12 +80,12 @@ public class AppCenter {
         getInstance().setInstanceWrapperSdk(wrapperSdk);
     }
 
-    @IntRange(from = 2, m4to = 8)
+    @IntRange(from = 2, to = 8)
     public static int getLogLevel() {
         return AppCenterLog.getLogLevel();
     }
 
-    public static void setLogLevel(@IntRange(from = 2, m4to = 8) int i) {
+    public static void setLogLevel(@IntRange(from = 2, to = 8) int i) {
         getInstance().setInstanceLogLevel(i);
     }
 
@@ -356,7 +352,7 @@ public class AppCenter {
                     String str4 = strArrSplit[1];
                     if ("appsecret".equals(str3)) {
                         this.mAppSecret = str4;
-                    } else if (TypedValues.AttributesType.S_TARGET.equals(str3)) {
+                    } else if ("target".equals(str3)) {
                         this.mTransmissionTargetToken = str4;
                     }
                 }
@@ -415,10 +411,10 @@ public class AppCenter {
         if (z) {
             applyStorageMaxSize();
         } else {
-            defaultChannel.setMaxStorageSize(SizeBasedTriggeringPolicy.DEFAULT_MAX_FILE_SIZE);
+            defaultChannel.setMaxStorageSize(10485760L);
         }
         this.mChannel.setEnabled(zIsInstanceEnabled);
-        this.mChannel.addGroup("group_core", 50, C0740C.DEFAULT_MAX_SEEK_TO_PREVIOUS_POSITION_MS, 3, null, null);
+        this.mChannel.addGroup("group_core", 50, 3000L, 3, null, null);
         this.mOneCollectorChannelListener = new OneCollectorChannelListener(this.mChannel, this.mLogSerializer, httpClient, IdHelper.getInstallId());
         if (this.mLogUrl != null) {
             if (this.mAppSecret != null) {
@@ -458,7 +454,7 @@ public class AppCenter {
         if (this.mApplication == null) {
             StringBuilder sb = new StringBuilder();
             for (Class cls : clsArr) {
-                sb.append(SyslogAppender.DEFAULT_STACKTRACE_PATTERN);
+                sb.append("\t");
                 sb.append(cls.getName());
                 sb.append("\n");
             }
@@ -508,7 +504,7 @@ public class AppCenter {
             return;
         }
         if (this.mAppSecret == null && appCenterService.isAppSecretRequired()) {
-            AppCenterLog.error("AppCenter", "App Center was started without app secret, but the service requires it; not starting service " + serviceName + InstructionFileId.DOT);
+            AppCenterLog.error("AppCenter", "App Center was started without app secret, but the service requires it; not starting service " + serviceName + ".");
             return;
         }
         startService(appCenterService, collection);
@@ -517,7 +513,7 @@ public class AppCenter {
     private void startServiceFromLibrary(AppCenterService appCenterService, Collection collection) {
         String serviceName = appCenterService.getServiceName();
         if (appCenterService.isAppSecretRequired()) {
-            AppCenterLog.error("AppCenter", "This service cannot be started from a library: " + serviceName + InstructionFileId.DOT);
+            AppCenterLog.error("AppCenter", "This service cannot be started from a library: " + serviceName + ".");
             return;
         }
         if (startService(appCenterService, collection)) {
@@ -528,7 +524,7 @@ public class AppCenter {
     private boolean startService(AppCenterService appCenterService, Collection collection) {
         String serviceName = appCenterService.getServiceName();
         if (ServiceInstrumentationUtils.isServiceDisabledByInstrumentation(serviceName)) {
-            AppCenterLog.debug("AppCenter", "Instrumentation variable to disable service has been set; not starting service " + serviceName + InstructionFileId.DOT);
+            AppCenterLog.debug("AppCenter", "Instrumentation variable to disable service has been set; not starting service " + serviceName + ".");
             return false;
         }
         appCenterService.onStarting(this.mAppCenterHandler);
@@ -661,7 +657,7 @@ public class AppCenter {
     }
 
     boolean isInstanceEnabled() {
-        return SharedPreferencesManager.getBoolean("enabled", true);
+        return SharedPreferencesManager.getBoolean(PrefStorageConstants.KEY_ENABLED, true);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -677,8 +673,9 @@ public class AppCenter {
             this.mUncaughtExceptionHandler.unregister();
             NetworkStateHelper.getSharedInstance(this.mApplication).close();
         }
+        String str = PrefStorageConstants.KEY_ENABLED;
         if (z) {
-            SharedPreferencesManager.putBoolean("enabled", true);
+            SharedPreferencesManager.putBoolean(PrefStorageConstants.KEY_ENABLED, true);
         }
         if (!this.mStartedServicesNamesToLog.isEmpty() && z3) {
             sendStartServiceLog();
@@ -689,7 +686,7 @@ public class AppCenter {
             }
         }
         if (!z) {
-            SharedPreferencesManager.putBoolean("enabled", false);
+            SharedPreferencesManager.putBoolean(PrefStorageConstants.KEY_ENABLED, false);
         }
         if (z2) {
             AppCenterLog.info("AppCenter", "App Center has been disabled.");
@@ -701,8 +698,11 @@ public class AppCenter {
         }
         StringBuilder sb = new StringBuilder();
         sb.append("App Center has already been ");
-        sb.append(z ? "enabled" : "disabled");
-        sb.append(InstructionFileId.DOT);
+        if (!z) {
+            str = "disabled";
+        }
+        sb.append(str);
+        sb.append(".");
         AppCenterLog.info("AppCenter", sb.toString());
     }
 

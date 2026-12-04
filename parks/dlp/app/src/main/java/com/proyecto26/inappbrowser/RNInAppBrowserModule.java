@@ -9,7 +9,7 @@ import com.facebook.react.bridge.ReadableArray;
 import com.facebook.react.bridge.ReadableMap;
 import com.facebook.react.module.annotations.ReactModule;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @ReactModule(name = RNInAppBrowserModule.NAME)
 public class RNInAppBrowserModule extends ReactContextBaseJavaModule {
     public static final String NAME = "RNInAppBrowser";
@@ -20,7 +20,6 @@ public class RNInAppBrowserModule extends ReactContextBaseJavaModule {
         this.reactContext = reactApplicationContext;
     }
 
-    @Override // com.facebook.react.bridge.NativeModule
     public String getName() {
         return NAME;
     }

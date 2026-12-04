@@ -2,8 +2,9 @@ package com.airbnb.lottie.model;
 
 import androidx.annotation.RestrictTo;
 import androidx.core.util.Pair;
+import com.allegion.analytics.tracker.AlAppCenterEventTracker;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY})
 public class MutablePair<T> {
     Object first;
@@ -34,6 +35,6 @@ public class MutablePair<T> {
     }
 
     public String toString() {
-        return "Pair{" + this.first + " " + this.second + "}";
+        return "Pair{" + this.first + AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER + this.second + "}";
     }
 }

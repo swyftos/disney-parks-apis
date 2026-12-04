@@ -22,7 +22,7 @@ import com.appdynamics.eumagent.runtime.InstrumentationCallbacks;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class BrowserActionsFallbackMenuUi implements AdapterView.OnItemClickListener {
     private BrowserActionsFallbackMenuDialog mBrowserActionsDialog;
     final Context mContext;

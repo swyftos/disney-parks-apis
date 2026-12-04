@@ -9,7 +9,7 @@ import com.facebook.react.module.model.ReactModuleInfoProvider;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class RNExitAppPackage extends TurboReactPackage {
     @Override // com.facebook.react.BaseReactPackage, com.facebook.react.ReactPackage
     @Nullable

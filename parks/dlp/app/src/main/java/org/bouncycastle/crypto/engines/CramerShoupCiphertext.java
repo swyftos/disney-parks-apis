@@ -4,87 +4,79 @@ import java.math.BigInteger;
 import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.Pack;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class CramerShoupCiphertext {
-
-    /* JADX INFO: renamed from: e */
-    BigInteger f4348e;
-
-    /* JADX INFO: renamed from: u1 */
-    BigInteger f4349u1;
-
-    /* JADX INFO: renamed from: u2 */
-    BigInteger f4350u2;
-
-    /* JADX INFO: renamed from: v */
-    BigInteger f4351v;
+    BigInteger e;
+    BigInteger u1;
+    BigInteger u2;
+    BigInteger v;
 
     public CramerShoupCiphertext() {
     }
 
     public CramerShoupCiphertext(BigInteger bigInteger, BigInteger bigInteger2, BigInteger bigInteger3, BigInteger bigInteger4) {
-        this.f4349u1 = bigInteger;
-        this.f4350u2 = bigInteger2;
-        this.f4348e = bigInteger3;
-        this.f4351v = bigInteger4;
+        this.u1 = bigInteger;
+        this.u2 = bigInteger2;
+        this.e = bigInteger3;
+        this.v = bigInteger4;
     }
 
     public CramerShoupCiphertext(byte[] bArr) {
         int iBigEndianToInt = Pack.bigEndianToInt(bArr, 0);
         int i = 4 + iBigEndianToInt;
-        this.f4349u1 = new BigInteger(Arrays.copyOfRange(bArr, 4, i));
+        this.u1 = new BigInteger(Arrays.copyOfRange(bArr, 4, i));
         int i2 = iBigEndianToInt + 8;
         int iBigEndianToInt2 = Pack.bigEndianToInt(bArr, i) + i2;
-        this.f4350u2 = new BigInteger(Arrays.copyOfRange(bArr, i2, iBigEndianToInt2));
+        this.u2 = new BigInteger(Arrays.copyOfRange(bArr, i2, iBigEndianToInt2));
         int iBigEndianToInt3 = Pack.bigEndianToInt(bArr, iBigEndianToInt2);
         int i3 = iBigEndianToInt2 + 4;
         int i4 = iBigEndianToInt3 + i3;
-        this.f4348e = new BigInteger(Arrays.copyOfRange(bArr, i3, i4));
+        this.e = new BigInteger(Arrays.copyOfRange(bArr, i3, i4));
         int iBigEndianToInt4 = Pack.bigEndianToInt(bArr, i4);
         int i5 = i4 + 4;
-        this.f4351v = new BigInteger(Arrays.copyOfRange(bArr, i5, iBigEndianToInt4 + i5));
+        this.v = new BigInteger(Arrays.copyOfRange(bArr, i5, iBigEndianToInt4 + i5));
     }
 
     public BigInteger getE() {
-        return this.f4348e;
+        return this.e;
     }
 
     public BigInteger getU1() {
-        return this.f4349u1;
+        return this.u1;
     }
 
     public BigInteger getU2() {
-        return this.f4350u2;
+        return this.u2;
     }
 
     public BigInteger getV() {
-        return this.f4351v;
+        return this.v;
     }
 
     public void setE(BigInteger bigInteger) {
-        this.f4348e = bigInteger;
+        this.e = bigInteger;
     }
 
     public void setU1(BigInteger bigInteger) {
-        this.f4349u1 = bigInteger;
+        this.u1 = bigInteger;
     }
 
     public void setU2(BigInteger bigInteger) {
-        this.f4350u2 = bigInteger;
+        this.u2 = bigInteger;
     }
 
     public void setV(BigInteger bigInteger) {
-        this.f4351v = bigInteger;
+        this.v = bigInteger;
     }
 
     public byte[] toByteArray() {
-        byte[] byteArray = this.f4349u1.toByteArray();
+        byte[] byteArray = this.u1.toByteArray();
         int length = byteArray.length;
-        byte[] byteArray2 = this.f4350u2.toByteArray();
+        byte[] byteArray2 = this.u2.toByteArray();
         int length2 = byteArray2.length;
-        byte[] byteArray3 = this.f4348e.toByteArray();
+        byte[] byteArray3 = this.e.toByteArray();
         int length3 = byteArray3.length;
-        byte[] byteArray4 = this.f4351v.toByteArray();
+        byte[] byteArray4 = this.v.toByteArray();
         int length4 = byteArray4.length;
         byte[] bArr = new byte[length + length2 + length3 + length4 + 16];
         Pack.intToBigEndian(length, bArr, 0);
@@ -104,10 +96,10 @@ public class CramerShoupCiphertext {
 
     public String toString() {
         StringBuffer stringBuffer = new StringBuffer();
-        stringBuffer.append("u1: " + this.f4349u1.toString());
-        stringBuffer.append("\nu2: " + this.f4350u2.toString());
-        stringBuffer.append("\ne: " + this.f4348e.toString());
-        stringBuffer.append("\nv: " + this.f4351v.toString());
+        stringBuffer.append("u1: " + this.u1.toString());
+        stringBuffer.append("\nu2: " + this.u2.toString());
+        stringBuffer.append("\ne: " + this.e.toString());
+        stringBuffer.append("\nv: " + this.v.toString());
         return stringBuffer.toString();
     }
 }

@@ -9,10 +9,8 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.util.concurrent.atomic.AtomicLongArray;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-import okhttp3.HttpUrl;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @J2ktIncompatible
 @GwtIncompatible
 public class AtomicDoubleArray implements Serializable {
@@ -86,15 +84,15 @@ public class AtomicDoubleArray implements Serializable {
         int length = length();
         int i = length - 1;
         if (i == -1) {
-            return HttpUrl.PATH_SEGMENT_ENCODE_SET_URI;
+            return "[]";
         }
         StringBuilder sb = new StringBuilder(length * 19);
-        sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+        sb.append('[');
         int i2 = 0;
         while (true) {
             sb.append(Double.longBitsToDouble(this.longs.get(i2)));
             if (i2 == i) {
-                sb.append(AbstractJsonLexerKt.END_LIST);
+                sb.append(']');
                 return sb.toString();
             }
             sb.append(',');

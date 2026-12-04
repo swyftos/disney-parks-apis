@@ -3,7 +3,7 @@ package com.facebook.imagepipeline.producers;
 import java.util.Map;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public interface ProducerListener2 {
     void onProducerEvent(ProducerContext producerContext, String str, String str2);
 

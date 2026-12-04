@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class MaterialVisibility extends Visibility {
     private final List additionalAnimatorProviders = new ArrayList();
     private final VisibilityAnimatorProvider primaryAnimatorProvider;

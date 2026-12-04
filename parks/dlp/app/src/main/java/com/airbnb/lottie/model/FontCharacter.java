@@ -4,7 +4,7 @@ import androidx.annotation.RestrictTo;
 import com.airbnb.lottie.model.content.ShapeGroup;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY})
 public class FontCharacter {
     private final char character;

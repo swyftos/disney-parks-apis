@@ -1,5 +1,6 @@
 package com.allegion.alsecurity;
 
+import ch.qos.logback.core.joran.action.Action;
 import com.allegion.alsecurity.enums.AlKeyType;
 import com.allegion.alsecurity.enums.AlPaddingType;
 import com.allegion.alsecurity.exceptions.AlSecurityException;
@@ -24,11 +25,11 @@ import org.bouncycastle.crypto.params.KeyParameter;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes2.dex */
-@Metadata(m1834bv = {1, 0, 3}, m1835d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0012\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0002\u0018\u00002\u00020\u0001B\u0005¢\u0006\u0002\u0010\u0002J*\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\u00042\u0006\u0010\b\u001a\u00020\t2\b\u0010\n\u001a\u0004\u0018\u00010\u0004H\u0016J \u0010\u000b\u001a\u00020\u00042\u0006\u0010\f\u001a\u00020\u00062\u0006\u0010\r\u001a\u00020\u00042\u0006\u0010\n\u001a\u00020\u000eH\u0002J\u0018\u0010\u000f\u001a\u00020\u00042\u0006\u0010\f\u001a\u00020\u00062\u0006\u0010\r\u001a\u00020\u0004H\u0002J*\u0010\u0010\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\u00042\u0006\u0010\b\u001a\u00020\t2\b\u0010\n\u001a\u0004\u0018\u00010\u0004H\u0016J \u0010\u0011\u001a\u00020\u00042\u0006\u0010\f\u001a\u00020\u00062\u0006\u0010\u0012\u001a\u00020\u00042\u0006\u0010\n\u001a\u00020\u000eH\u0002J\u0018\u0010\u0013\u001a\u00020\u00042\u0006\u0010\f\u001a\u00020\u00062\u0006\u0010\u0012\u001a\u00020\u0004H\u0002J\b\u0010\u0014\u001a\u00020\u0015H\u0002J\u0010\u0010\u0016\u001a\u00020\u00042\u0006\u0010\u0012\u001a\u00020\u0004H\u0002¨\u0006\u0017"}, m1836d2 = {"Lcom/allegion/alsecurity/AlAes;", "Lcom/allegion/alsecurity/interfaces/IAlAes;", "()V", "decrypt", "", "secretKey", "Ljavax/crypto/SecretKey;", "data", "paddingType", "Lcom/allegion/alsecurity/enums/AlPaddingType;", "iv", "decryptCbcAes", "key", "encryptedData", "Ljavax/crypto/spec/IvParameterSpec;", "decryptPKCS7PaddingAes", "encrypt", "encryptCbcAes", "input", "encryptPKCS7PaddingAes", "initializePaddedCipher", "Lorg/bouncycastle/crypto/paddings/PaddedBufferedBlockCipher;", "manualPadding", "AlSecurity_release"}, m1837k = 1, m1838mv = {1, 1, 15})
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@Metadata(bv = {1, 0, 3}, d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0012\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0002\u0018\u00002\u00020\u0001B\u0005¢\u0006\u0002\u0010\u0002J*\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\u00042\u0006\u0010\b\u001a\u00020\t2\b\u0010\n\u001a\u0004\u0018\u00010\u0004H\u0016J \u0010\u000b\u001a\u00020\u00042\u0006\u0010\f\u001a\u00020\u00062\u0006\u0010\r\u001a\u00020\u00042\u0006\u0010\n\u001a\u00020\u000eH\u0002J\u0018\u0010\u000f\u001a\u00020\u00042\u0006\u0010\f\u001a\u00020\u00062\u0006\u0010\r\u001a\u00020\u0004H\u0002J*\u0010\u0010\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\u00042\u0006\u0010\b\u001a\u00020\t2\b\u0010\n\u001a\u0004\u0018\u00010\u0004H\u0016J \u0010\u0011\u001a\u00020\u00042\u0006\u0010\f\u001a\u00020\u00062\u0006\u0010\u0012\u001a\u00020\u00042\u0006\u0010\n\u001a\u00020\u000eH\u0002J\u0018\u0010\u0013\u001a\u00020\u00042\u0006\u0010\f\u001a\u00020\u00062\u0006\u0010\u0012\u001a\u00020\u0004H\u0002J\b\u0010\u0014\u001a\u00020\u0015H\u0002J\u0010\u0010\u0016\u001a\u00020\u00042\u0006\u0010\u0012\u001a\u00020\u0004H\u0002¨\u0006\u0017"}, d2 = {"Lcom/allegion/alsecurity/AlAes;", "Lcom/allegion/alsecurity/interfaces/IAlAes;", "()V", "decrypt", "", "secretKey", "Ljavax/crypto/SecretKey;", "data", "paddingType", "Lcom/allegion/alsecurity/enums/AlPaddingType;", "iv", "decryptCbcAes", Action.KEY_ATTRIBUTE, "encryptedData", "Ljavax/crypto/spec/IvParameterSpec;", "decryptPKCS7PaddingAes", "encrypt", "encryptCbcAes", "input", "encryptPKCS7PaddingAes", "initializePaddedCipher", "Lorg/bouncycastle/crypto/paddings/PaddedBufferedBlockCipher;", "manualPadding", "AlSecurity_release"}, k = 1, mv = {1, 1, 15})
 public final class AlAes implements IAlAes {
 
-    @Metadata(m1834bv = {1, 0, 3}, m1837k = 3, m1838mv = {1, 1, 15})
+    @Metadata(bv = {1, 0, 3}, k = 3, mv = {1, 1, 15})
     public final /* synthetic */ class WhenMappings {
         public static final /* synthetic */ int[] $EnumSwitchMapping$0;
         public static final /* synthetic */ int[] $EnumSwitchMapping$1;
@@ -62,7 +63,7 @@ public final class AlAes implements IAlAes {
                 try {
                     return decryptPKCS7PaddingAes(secretKey, data);
                 } catch (InvalidCipherTextException e) {
-                    throw new AlSecurityException(e);
+                    throw new AlSecurityException((Throwable) e);
                 }
             }
             throw new AlSecurityException("Invalid padding type");
@@ -102,7 +103,7 @@ public final class AlAes implements IAlAes {
                 try {
                     return encryptPKCS7PaddingAes(secretKey, data);
                 } catch (InvalidCipherTextException e) {
-                    throw new AlSecurityException(e);
+                    throw new AlSecurityException((Throwable) e);
                 }
             }
             throw new AlSecurityException("Invalid padding type");

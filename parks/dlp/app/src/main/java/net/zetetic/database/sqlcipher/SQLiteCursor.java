@@ -7,7 +7,7 @@ import net.zetetic.database.CursorWindow;
 import net.zetetic.database.DatabaseUtils;
 import net.zetetic.database.Logger;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class SQLiteCursor extends AbstractWindowedCursor {
     private static boolean CURSOR_WINDOW_NEEDS_RECREATED = false;
     public static int PREFERRED_CURSOR_WINDOW_SIZE = -1;
@@ -93,7 +93,7 @@ public class SQLiteCursor extends AbstractWindowedCursor {
                 this.mCount = this.mQuery.fillWindow(this.mWindow, DatabaseUtils.cursorPickFillWindowStartPosition(i, 0), i, true);
                 this.mCursorWindowCapacity = this.mWindow.getNumRows();
                 if (Logger.isLoggable("SQLiteCursor", 3)) {
-                    Logger.m1914d("SQLiteCursor", "received count(*) from native_fill_window: " + this.mCount);
+                    Logger.d("SQLiteCursor", "received count(*) from native_fill_window: " + this.mCount);
                     return;
                 }
                 return;
@@ -118,7 +118,7 @@ public class SQLiteCursor extends AbstractWindowedCursor {
         }
         int iLastIndexOf = str.lastIndexOf(46);
         if (iLastIndexOf != -1) {
-            Logger.m1917e("SQLiteCursor", "requesting column name with table name -- " + str, new Exception());
+            Logger.e("SQLiteCursor", "requesting column name with table name -- " + str, new Exception());
             str = str.substring(iLastIndexOf + 1);
         }
         Integer num = (Integer) this.mColumnNameMap.get(str);
@@ -168,7 +168,7 @@ public class SQLiteCursor extends AbstractWindowedCursor {
                 try {
                     return super.requery();
                 } catch (IllegalStateException e) {
-                    Logger.m1923w("SQLiteCursor", "requery() failed " + e.getMessage(), e);
+                    Logger.w("SQLiteCursor", "requery() failed " + e.getMessage(), e);
                     return false;
                 }
             } catch (Throwable th) {

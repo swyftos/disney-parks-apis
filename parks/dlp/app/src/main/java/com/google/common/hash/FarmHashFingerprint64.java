@@ -1,9 +1,9 @@
 package com.google.common.hash;
 
 import com.google.common.base.Preconditions;
-import org.bouncycastle.asn1.cmc.BodyPartID;
+import com.google.common.primitives.UnsignedBytes;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class FarmHashFingerprint64 extends AbstractNonStreamingHashFunction {
     static final HashFunction FARMHASH_FINGERPRINT_64 = new FarmHashFingerprint64();
 
@@ -68,12 +68,12 @@ final class FarmHashFingerprint64 extends AbstractNonStreamingHashFunction {
             return hashLength16((Long.rotateRight(jLoad65, 37) * j) + jLoad64, (Long.rotateRight(jLoad64, 25) + jLoad65) * j, j);
         }
         if (i2 >= 4) {
-            return hashLength16(((long) i2) + ((((long) LittleEndianByteArray.load32(bArr, i)) & BodyPartID.bodyIdMax) << 3), ((long) LittleEndianByteArray.load32(bArr, (i + i2) - 4)) & BodyPartID.bodyIdMax, ((long) (i2 * 2)) - 7286425919675154353L);
+            return hashLength16(((long) i2) + ((((long) LittleEndianByteArray.load32(bArr, i)) & 4294967295L) << 3), ((long) LittleEndianByteArray.load32(bArr, (i + i2) - 4)) & 4294967295L, ((long) (i2 * 2)) - 7286425919675154353L);
         }
         if (i2 <= 0) {
             return -7286425919675154353L;
         }
-        return shiftMix((((long) ((bArr[i] & 255) + ((bArr[(i2 >> 1) + i] & 255) << 8))) * (-7286425919675154353L)) ^ (((long) (i2 + ((bArr[i + (i2 - 1)] & 255) << 2))) * (-4348849565147123417L))) * (-7286425919675154353L);
+        return shiftMix((((long) ((bArr[i] & UnsignedBytes.MAX_VALUE) + ((bArr[(i2 >> 1) + i] & UnsignedBytes.MAX_VALUE) << 8))) * (-7286425919675154353L)) ^ (((long) (i2 + ((bArr[i + (i2 - 1)] & 255) << 2))) * (-4348849565147123417L))) * (-7286425919675154353L);
     }
 
     private static long hashLength17to32(byte[] bArr, int i, int i2) {

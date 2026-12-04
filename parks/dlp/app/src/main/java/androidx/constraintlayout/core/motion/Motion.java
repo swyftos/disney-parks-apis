@@ -18,7 +18,6 @@ import androidx.constraintlayout.core.motion.utils.TimeCycleSplineSet;
 import androidx.constraintlayout.core.motion.utils.TypedValues;
 import androidx.constraintlayout.core.motion.utils.Utils;
 import androidx.constraintlayout.core.motion.utils.ViewState;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -27,7 +26,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class Motion implements TypedValues {
     public static final int DRAW_PATH_AS_CONFIGURED = 4;
     public static final int DRAW_PATH_BASIC = 1;
@@ -65,7 +64,7 @@ public class Motion implements TypedValues {
     private MotionConstrainedPoint mStartPoint = new MotionConstrainedPoint();
     private MotionConstrainedPoint mEndPoint = new MotionConstrainedPoint();
     float mMotionStagger = Float.NaN;
-    float mStaggerOffset = BitmapDescriptorFactory.HUE_RED;
+    float mStaggerOffset = 0.0f;
     float mStaggerScale = 1.0f;
     private int MAX_DIMENSION = 4;
     private float[] mValuesBuff = new float[4];
@@ -113,19 +112,19 @@ public class Motion implements TypedValues {
     }
 
     public float getStartX() {
-        return this.mStartMotionPath.f35x;
+        return this.mStartMotionPath.x;
     }
 
     public float getStartY() {
-        return this.mStartMotionPath.f36y;
+        return this.mStartMotionPath.y;
     }
 
     public float getFinalX() {
-        return this.mEndMotionPath.f35x;
+        return this.mEndMotionPath.x;
     }
 
     public float getFinalY() {
-        return this.mEndMotionPath.f36y;
+        return this.mEndMotionPath.y;
     }
 
     public float getStartWidth() {
@@ -166,7 +165,7 @@ public class Motion implements TypedValues {
         double[] dArr2 = new double[4];
         this.mSpline[0].getPos(d, dArr);
         this.mSpline[0].getSlope(d, dArr2);
-        Arrays.fill(fArr2, BitmapDescriptorFactory.HUE_RED);
+        Arrays.fill(fArr2, 0.0f);
         this.mStartMotionPath.getCenter(d, this.mInterpolateVariables, dArr, fArr, dArr2, fArr2);
     }
 
@@ -186,7 +185,7 @@ public class Motion implements TypedValues {
         while (i3 < i2) {
             float fMin = i3 * f2;
             float f3 = this.mStaggerScale;
-            float f4 = BitmapDescriptorFactory.HUE_RED;
+            float f4 = 0.0f;
             if (f3 != f) {
                 float f5 = this.mStaggerOffset;
                 if (fMin < f5) {
@@ -265,14 +264,14 @@ public class Motion implements TypedValues {
         float f = 1.0f / 99;
         double d = 0.0d;
         double d2 = 0.0d;
-        float f2 = BitmapDescriptorFactory.HUE_RED;
+        float f2 = 0.0f;
         int i = 0;
         while (i < 100) {
             float f3 = i * f;
             double d3 = f3;
             Easing easing = this.mStartMotionPath.mKeyFrameEasing;
             float f4 = Float.NaN;
-            float f5 = BitmapDescriptorFactory.HUE_RED;
+            float f5 = 0.0f;
             for (MotionPaths motionPaths : this.mMotionPaths) {
                 Easing easing2 = motionPaths.mKeyFrameEasing;
                 if (easing2 != null) {
@@ -634,8 +633,8 @@ public class Motion implements TypedValues {
                 iArr4[i23] = motionPaths2.mPathMotionArc;
                 dArr5[i23] = motionPaths2.time;
                 double[] dArr7 = dArr6[i23];
-                dArr7[0] = motionPaths2.f35x;
-                dArr7[1] = motionPaths2.f36y;
+                dArr7[0] = motionPaths2.x;
+                dArr7[1] = motionPaths2.y;
             }
             this.mArcSpline = CurveFit.getArc(iArr4, dArr5, dArr6);
         }
@@ -665,7 +664,7 @@ public class Motion implements TypedValues {
     }
 
     public String toString() {
-        return " start: x: " + this.mStartMotionPath.f35x + " y: " + this.mStartMotionPath.f36y + " end: x: " + this.mEndMotionPath.f35x + " y: " + this.mEndMotionPath.f36y;
+        return " start: x: " + this.mStartMotionPath.x + " y: " + this.mStartMotionPath.y + " end: x: " + this.mEndMotionPath.x + " y: " + this.mEndMotionPath.y;
     }
 
     private void readView(MotionPaths motionPaths) {
@@ -682,8 +681,8 @@ public class Motion implements TypedValues {
 
     public void setStart(MotionWidget motionWidget) {
         MotionPaths motionPaths = this.mStartMotionPath;
-        motionPaths.time = BitmapDescriptorFactory.HUE_RED;
-        motionPaths.position = BitmapDescriptorFactory.HUE_RED;
+        motionPaths.time = 0.0f;
+        motionPaths.position = 0.0f;
         motionPaths.setBounds(motionWidget.getX(), motionWidget.getY(), motionWidget.getWidth(), motionWidget.getHeight());
         this.mStartMotionPath.applyParameters(motionWidget);
         this.mStartPoint.setState(motionWidget);
@@ -701,8 +700,8 @@ public class Motion implements TypedValues {
 
     public void setStartState(ViewState viewState, MotionWidget motionWidget, int i, int i2, int i3) {
         MotionPaths motionPaths = this.mStartMotionPath;
-        motionPaths.time = BitmapDescriptorFactory.HUE_RED;
-        motionPaths.position = BitmapDescriptorFactory.HUE_RED;
+        motionPaths.time = 0.0f;
+        motionPaths.position = 0.0f;
         Rect rect = new Rect();
         if (i == 1) {
             int i4 = viewState.left + viewState.right;
@@ -727,25 +726,23 @@ public class Motion implements TypedValues {
         }
         final Easing interpolator = Easing.getInterpolator(str);
         return new DifferentialInterpolator() { // from class: androidx.constraintlayout.core.motion.Motion.1
-
-            /* JADX INFO: renamed from: mX */
-            float f32mX;
+            float mX;
 
             @Override // androidx.constraintlayout.core.motion.utils.DifferentialInterpolator
             public float getInterpolation(float f) {
-                this.f32mX = f;
+                this.mX = f;
                 return (float) interpolator.get(f);
             }
 
             @Override // androidx.constraintlayout.core.motion.utils.DifferentialInterpolator
             public float getVelocity() {
-                return (float) interpolator.getDiff(this.f32mX);
+                return (float) interpolator.getDiff(this.mX);
             }
         };
     }
 
     private float getAdjustedPosition(float f, float[] fArr) {
-        float f2 = BitmapDescriptorFactory.HUE_RED;
+        float f2 = 0.0f;
         if (fArr != null) {
             fArr[0] = 1.0f;
         } else {
@@ -857,7 +854,7 @@ public class Motion implements TypedValues {
             }
             MotionConstrainedPoint motionConstrainedPoint = this.mStartPoint;
             if (motionConstrainedPoint.mVisibilityMode == 0) {
-                if (f4 <= BitmapDescriptorFactory.HUE_RED) {
+                if (f4 <= 0.0f) {
                     motionWidget.setVisibility(motionConstrainedPoint.visibility);
                 } else if (f4 >= 1.0f) {
                     motionWidget.setVisibility(this.mEndPoint.visibility);
@@ -878,11 +875,11 @@ public class Motion implements TypedValues {
             }
         } else {
             MotionPaths motionPaths = this.mStartMotionPath;
-            float f5 = motionPaths.f35x;
+            float f5 = motionPaths.x;
             MotionPaths motionPaths2 = this.mEndMotionPath;
-            float f6 = f5 + ((motionPaths2.f35x - f5) * f4);
-            float f7 = motionPaths.f36y;
-            float f8 = f7 + ((motionPaths2.f36y - f7) * f4);
+            float f6 = f5 + ((motionPaths2.x - f5) * f4);
+            float f7 = motionPaths.y;
+            float f8 = f7 + ((motionPaths2.y - f7) * f4);
             float f9 = motionPaths.width;
             float f10 = f9 + ((motionPaths2.width - f9) * f4);
             float f11 = motionPaths.height;

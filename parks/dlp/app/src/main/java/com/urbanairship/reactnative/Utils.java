@@ -1,6 +1,5 @@
 package com.urbanairship.reactnative;
 
-import androidx.camera.video.AudioStats;
 import com.facebook.react.bridge.Arguments;
 import com.facebook.react.bridge.Dynamic;
 import com.facebook.react.bridge.ReadableArray;
@@ -25,15 +24,15 @@ import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000@\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010$\n\u0002\u0010\u000e\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\bÆ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0010\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fJ\u0012\u0010\r\u001a\u00020\n2\b\u0010\u000e\u001a\u0004\u0018\u00010\u000fH\u0007J\u0012\u0010\u0010\u001a\u00020\u00112\b\u0010\u0012\u001a\u0004\u0018\u00010\u0013H\u0007J\u0012\u0010\u0014\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0015\u001a\u00020\nH\u0007J\u0014\u0010\u0016\u001a\b\u0012\u0004\u0012\u00020\b0\u00072\u0006\u0010\u0017\u001a\u00020\u0006R \u0010\u0004\u001a\u0014\u0012\u0004\u0012\u00020\u0006\u0012\n\u0012\b\u0012\u0004\u0012\u00020\b0\u00070\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0018"}, m1836d2 = {"Lcom/urbanairship/reactnative/Utils;", "", "<init>", "()V", "eventMap", "", "", "", "Lcom/urbanairship/android/framework/proxy/EventType;", "convertArray", "Lcom/urbanairship/json/JsonValue;", "array", "Lcom/facebook/react/bridge/ReadableArray;", "convertDynamic", "obj", "Lcom/facebook/react/bridge/Dynamic;", "convertMap", "Lcom/urbanairship/json/JsonMap;", "map", "Lcom/facebook/react/bridge/ReadableMap;", "convertJsonValue", "value", "parseEventTypes", "string", "ua_react-native-airship_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u0000@\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010$\n\u0002\u0010\u000e\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\bÆ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0010\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fJ\u0012\u0010\r\u001a\u00020\n2\b\u0010\u000e\u001a\u0004\u0018\u00010\u000fH\u0007J\u0012\u0010\u0010\u001a\u00020\u00112\b\u0010\u0012\u001a\u0004\u0018\u00010\u0013H\u0007J\u0012\u0010\u0014\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u0015\u001a\u00020\nH\u0007J\u0014\u0010\u0016\u001a\b\u0012\u0004\u0012\u00020\b0\u00072\u0006\u0010\u0017\u001a\u00020\u0006R \u0010\u0004\u001a\u0014\u0012\u0004\u0012\u00020\u0006\u0012\n\u0012\b\u0012\u0004\u0012\u00020\b0\u00070\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0018"}, d2 = {"Lcom/urbanairship/reactnative/Utils;", "", "<init>", "()V", "eventMap", "", "", "", "Lcom/urbanairship/android/framework/proxy/EventType;", "convertArray", "Lcom/urbanairship/json/JsonValue;", "array", "Lcom/facebook/react/bridge/ReadableArray;", "convertDynamic", "obj", "Lcom/facebook/react/bridge/Dynamic;", "convertMap", "Lcom/urbanairship/json/JsonMap;", "map", "Lcom/facebook/react/bridge/ReadableMap;", "convertJsonValue", "value", "parseEventTypes", "string", "ua_react-native-airship_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
 public final class Utils {
 
     @NotNull
     public static final Utils INSTANCE = new Utils();
-    private static final Map eventMap = MapsKt.mapOf(TuplesKt.m1842to("com.airship.deep_link", CollectionsKt.listOf(EventType.DEEP_LINK_RECEIVED)), TuplesKt.m1842to("com.airship.channel_created", CollectionsKt.listOf(EventType.CHANNEL_CREATED)), TuplesKt.m1842to("com.airship.push_token_received", CollectionsKt.listOf(EventType.PUSH_TOKEN_RECEIVED)), TuplesKt.m1842to("com.airship.message_center_updated", CollectionsKt.listOf(EventType.MESSAGE_CENTER_UPDATED)), TuplesKt.m1842to("com.airship.display_message_center", CollectionsKt.listOf(EventType.DISPLAY_MESSAGE_CENTER)), TuplesKt.m1842to("com.airship.display_preference_center", CollectionsKt.listOf(EventType.DISPLAY_PREFERENCE_CENTER)), TuplesKt.m1842to("com.airship.notification_response", CollectionsKt.listOf((Object[]) new EventType[]{EventType.FOREGROUND_NOTIFICATION_RESPONSE_RECEIVED, EventType.BACKGROUND_NOTIFICATION_RESPONSE_RECEIVED})), TuplesKt.m1842to("com.airship.push_received", CollectionsKt.listOf((Object[]) new EventType[]{EventType.FOREGROUND_PUSH_RECEIVED, EventType.BACKGROUND_PUSH_RECEIVED})), TuplesKt.m1842to("com.airship.notification_status_changed", CollectionsKt.listOf(EventType.NOTIFICATION_STATUS_CHANGED)), TuplesKt.m1842to("com.airship.pending_embedded_updated", CollectionsKt.listOf(EventType.PENDING_EMBEDDED_UPDATED)));
+    private static final Map eventMap = MapsKt.mapOf(TuplesKt.to("com.airship.deep_link", CollectionsKt.listOf(EventType.DEEP_LINK_RECEIVED)), TuplesKt.to("com.airship.channel_created", CollectionsKt.listOf(EventType.CHANNEL_CREATED)), TuplesKt.to("com.airship.push_token_received", CollectionsKt.listOf(EventType.PUSH_TOKEN_RECEIVED)), TuplesKt.to("com.airship.message_center_updated", CollectionsKt.listOf(EventType.MESSAGE_CENTER_UPDATED)), TuplesKt.to("com.airship.display_message_center", CollectionsKt.listOf(EventType.DISPLAY_MESSAGE_CENTER)), TuplesKt.to("com.airship.display_preference_center", CollectionsKt.listOf(EventType.DISPLAY_PREFERENCE_CENTER)), TuplesKt.to("com.airship.notification_response", CollectionsKt.listOf((Object[]) new EventType[]{EventType.FOREGROUND_NOTIFICATION_RESPONSE_RECEIVED, EventType.BACKGROUND_NOTIFICATION_RESPONSE_RECEIVED})), TuplesKt.to("com.airship.push_received", CollectionsKt.listOf((Object[]) new EventType[]{EventType.FOREGROUND_PUSH_RECEIVED, EventType.BACKGROUND_PUSH_RECEIVED})), TuplesKt.to("com.airship.notification_status_changed", CollectionsKt.listOf(EventType.NOTIFICATION_STATUS_CHANGED)), TuplesKt.to("com.airship.pending_embedded_updated", CollectionsKt.listOf(EventType.PENDING_EMBEDDED_UPDATED)));
 
-    @Metadata(m1837k = 3, m1838mv = {2, 0, 0}, m1840xi = 48)
+    @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
     public /* synthetic */ class WhenMappings {
         public static final /* synthetic */ int[] $EnumSwitchMapping$0;
 
@@ -164,7 +163,7 @@ public final class Utils {
                 } else if (next.isInteger()) {
                     writableArrayCreateArray.pushInt(next.getInt(0));
                 } else if (next.isDouble() || next.isNumber()) {
-                    writableArrayCreateArray.pushDouble(next.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                    writableArrayCreateArray.pushDouble(next.getDouble(0.0d));
                 } else if (next.isString()) {
                     writableArrayCreateArray.pushString(next.getString());
                 } else if (next.isJsonList()) {
@@ -194,7 +193,7 @@ public final class Utils {
                     writableMapCreateMap.putInt(key, value2.getInt(0));
                 } else if (value2.isDouble() || value2.isNumber()) {
                     Intrinsics.checkNotNull(key);
-                    writableMapCreateMap.putDouble(key, value2.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                    writableMapCreateMap.putDouble(key, value2.getDouble(0.0d));
                 } else if (value2.isString()) {
                     Intrinsics.checkNotNull(key);
                     writableMapCreateMap.putString(key, value2.getString());

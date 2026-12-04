@@ -1,7 +1,7 @@
 package cucumber.runtime.model;
 
 import cucumber.runtime.CucumberException;
-import cucumber.runtime.p101io.Resource;
+import cucumber.runtime.io.Resource;
 import cucumber.util.Encoding;
 import gherkin.AstBuilder;
 import gherkin.Parser;
@@ -19,7 +19,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class FeatureParser {
     public static CucumberFeature parseResource(Resource resource) {
         Objects.requireNonNull(resource);

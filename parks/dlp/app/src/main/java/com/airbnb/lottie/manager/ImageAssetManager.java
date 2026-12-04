@@ -9,6 +9,7 @@ import android.text.TextUtils;
 import android.util.Base64;
 import android.view.View;
 import androidx.annotation.Nullable;
+import ch.qos.logback.core.net.SyslogConstants;
 import com.airbnb.lottie.ImageAssetDelegate;
 import com.airbnb.lottie.LottieImageAsset;
 import com.airbnb.lottie.utils.Logger;
@@ -16,7 +17,7 @@ import com.airbnb.lottie.utils.Utils;
 import java.io.IOException;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ImageAssetManager {
     private static final Object bitmapHashLock = new Object();
     private final Context context;
@@ -86,7 +87,7 @@ public class ImageAssetManager {
         String fileName = lottieImageAsset.getFileName();
         BitmapFactory.Options options = new BitmapFactory.Options();
         options.inScaled = true;
-        options.inDensity = 160;
+        options.inDensity = SyslogConstants.LOG_LOCAL4;
         if (fileName.startsWith("data:") && fileName.indexOf("base64,") > 0) {
             try {
                 byte[] bArrDecode = Base64.decode(fileName.substring(fileName.indexOf(44) + 1), 0);

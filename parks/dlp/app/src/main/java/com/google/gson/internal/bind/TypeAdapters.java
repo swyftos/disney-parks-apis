@@ -13,6 +13,7 @@ import com.google.gson.reflect.TypeToken;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
 import com.google.gson.stream.JsonWriter;
+import com.google.maps.android.BuildConfig;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.math.BigInteger;
@@ -31,9 +32,8 @@ import java.util.UUID;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicIntegerArray;
-import org.slf4j.Marker;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class TypeAdapters {
     public static final TypeAdapter<AtomicBoolean> ATOMIC_BOOLEAN;
     public static final TypeAdapterFactory ATOMIC_BOOLEAN_FACTORY;
@@ -108,7 +108,7 @@ public final class TypeAdapters {
                 JsonToken jsonTokenPeek = jsonReader.peek();
                 int i = 0;
                 while (jsonTokenPeek != JsonToken.END_ARRAY) {
-                    int i2 = C427533.$SwitchMap$com$google$gson$stream$JsonToken[jsonTokenPeek.ordinal()];
+                    int i2 = AnonymousClass33.$SwitchMap$com$google$gson$stream$JsonToken[jsonTokenPeek.ordinal()];
                     boolean zNextBoolean = true;
                     if (i2 == 1 || i2 == 2) {
                         int iNextInt = jsonReader.nextInt();
@@ -176,7 +176,7 @@ public final class TypeAdapters {
 
             @Override // com.google.gson.TypeAdapter
             public void write(JsonWriter jsonWriter, Boolean bool) throws IOException {
-                jsonWriter.value(bool == null ? "null" : bool.toString());
+                jsonWriter.value(bool == null ? BuildConfig.TRAVIS : bool.toString());
             }
         };
         BOOLEAN_FACTORY = newFactory(Boolean.TYPE, Boolean.class, typeAdapter);
@@ -405,8 +405,8 @@ public final class TypeAdapters {
             }
 
             @Override // com.google.gson.TypeAdapter
-            public void write(JsonWriter jsonWriter, Character ch2) throws IOException {
-                jsonWriter.value(ch2 == null ? null : String.valueOf(ch2));
+            public void write(JsonWriter jsonWriter, Character ch) throws IOException {
+                jsonWriter.value(ch == null ? null : String.valueOf(ch));
             }
         };
         CHARACTER = typeAdapter5;
@@ -529,7 +529,7 @@ public final class TypeAdapters {
                     return null;
                 }
                 String strNextString = jsonReader.nextString();
-                if (strNextString.equals("null")) {
+                if (strNextString.equals(BuildConfig.TRAVIS)) {
                     return null;
                 }
                 return new URL(strNextString);
@@ -551,7 +551,7 @@ public final class TypeAdapters {
                 }
                 try {
                     String strNextString = jsonReader.nextString();
-                    if (strNextString.equals("null")) {
+                    if (strNextString.equals(BuildConfig.TRAVIS)) {
                         return null;
                     }
                     return new URI(strNextString);
@@ -724,8 +724,8 @@ public final class TypeAdapters {
         ENUM_FACTORY = EnumTypeAdapter.FACTORY;
     }
 
-    /* JADX INFO: renamed from: com.google.gson.internal.bind.TypeAdapters$33 */
-    static /* synthetic */ class C427533 {
+    /* JADX INFO: renamed from: com.google.gson.internal.bind.TypeAdapters$33, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass33 {
         static final /* synthetic */ int[] $SwitchMap$com$google$gson$stream$JsonToken;
 
         static {
@@ -786,7 +786,7 @@ public final class TypeAdapters {
             }
 
             public String toString() {
-                return "Factory[type=" + cls2.getName() + Marker.ANY_NON_NULL_MARKER + cls.getName() + ",adapter=" + typeAdapter + "]";
+                return "Factory[type=" + cls2.getName() + "+" + cls.getName() + ",adapter=" + typeAdapter + "]";
             }
         };
     }
@@ -803,7 +803,7 @@ public final class TypeAdapters {
             }
 
             public String toString() {
-                return "Factory[type=" + cls.getName() + Marker.ANY_NON_NULL_MARKER + cls2.getName() + ",adapter=" + typeAdapter + "]";
+                return "Factory[type=" + cls.getName() + "+" + cls2.getName() + ",adapter=" + typeAdapter + "]";
             }
         };
     }

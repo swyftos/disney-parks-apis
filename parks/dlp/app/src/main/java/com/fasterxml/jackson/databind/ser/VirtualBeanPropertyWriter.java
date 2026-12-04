@@ -14,7 +14,7 @@ import com.fasterxml.jackson.databind.ser.impl.PropertySerializerMap;
 import com.fasterxml.jackson.databind.util.Annotations;
 import java.io.Serializable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class VirtualBeanPropertyWriter extends BeanPropertyWriter implements Serializable {
     private static final long serialVersionUID = 1;
 

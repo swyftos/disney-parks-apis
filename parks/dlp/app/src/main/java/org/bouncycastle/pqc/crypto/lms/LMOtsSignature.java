@@ -5,22 +5,18 @@ import java.io.DataInputStream;
 import java.io.InputStream;
 import java.util.Arrays;
 import org.bouncycastle.util.Encodable;
-import org.bouncycastle.util.p190io.Streams;
+import org.bouncycastle.util.io.Streams;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 class LMOtsSignature implements Encodable {
-
-    /* JADX INFO: renamed from: C */
-    private final byte[] f4846C;
+    private final byte[] C;
     private final LMOtsParameters type;
-
-    /* JADX INFO: renamed from: y */
-    private final byte[] f4847y;
+    private final byte[] y;
 
     public LMOtsSignature(LMOtsParameters lMOtsParameters, byte[] bArr, byte[] bArr2) {
         this.type = lMOtsParameters;
-        this.f4846C = bArr;
-        this.f4847y = bArr2;
+        this.C = bArr;
+        this.y = bArr2;
     }
 
     public static LMOtsSignature getInstance(Object obj) throws Throwable {
@@ -74,19 +70,19 @@ class LMOtsSignature implements Encodable {
         if (lMOtsParameters == null ? lMOtsSignature.type != null : !lMOtsParameters.equals(lMOtsSignature.type)) {
             return false;
         }
-        if (Arrays.equals(this.f4846C, lMOtsSignature.f4846C)) {
-            return Arrays.equals(this.f4847y, lMOtsSignature.f4847y);
+        if (Arrays.equals(this.C, lMOtsSignature.C)) {
+            return Arrays.equals(this.y, lMOtsSignature.y);
         }
         return false;
     }
 
     public byte[] getC() {
-        return this.f4846C;
+        return this.C;
     }
 
     @Override // org.bouncycastle.util.Encodable
     public byte[] getEncoded() {
-        return Composer.compose().u32str(this.type.getType()).bytes(this.f4846C).bytes(this.f4847y).build();
+        return Composer.compose().u32str(this.type.getType()).bytes(this.C).bytes(this.y).build();
     }
 
     public LMOtsParameters getType() {
@@ -94,11 +90,11 @@ class LMOtsSignature implements Encodable {
     }
 
     public byte[] getY() {
-        return this.f4847y;
+        return this.y;
     }
 
     public int hashCode() {
         LMOtsParameters lMOtsParameters = this.type;
-        return ((((lMOtsParameters != null ? lMOtsParameters.hashCode() : 0) * 31) + Arrays.hashCode(this.f4846C)) * 31) + Arrays.hashCode(this.f4847y);
+        return ((((lMOtsParameters != null ? lMOtsParameters.hashCode() : 0) * 31) + Arrays.hashCode(this.C)) * 31) + Arrays.hashCode(this.y);
     }
 }

@@ -3,7 +3,7 @@ package com.google.maps.android.data.kml;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.maps.android.data.Point;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class KmlPoint extends Point {
     private final Double mAltitude;
 

@@ -11,7 +11,7 @@ import java.util.Calendar;
 import java.util.Iterator;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class YearGridAdapter extends RecyclerView.Adapter {
     private final MaterialCalendar materialCalendar;
 
@@ -28,12 +28,10 @@ class YearGridAdapter extends RecyclerView.Adapter {
         this.materialCalendar = materialCalendar;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public ViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
         return new ViewHolder((TextView) LayoutInflater.from(viewGroup.getContext()).inflate(R.layout.mtrl_calendar_year, viewGroup, false));
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public void onBindViewHolder(ViewHolder viewHolder, int i) {
         int yearForPosition = getYearForPosition(i);
         viewHolder.textView.setText(String.format(Locale.getDefault(), "%d", Integer.valueOf(yearForPosition)));
@@ -63,7 +61,6 @@ class YearGridAdapter extends RecyclerView.Adapter {
         };
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public int getItemCount() {
         return this.materialCalendar.getCalendarConstraints().getYearSpan();
     }

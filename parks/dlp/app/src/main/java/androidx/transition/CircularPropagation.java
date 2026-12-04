@@ -4,14 +4,13 @@ import android.graphics.Rect;
 import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class CircularPropagation extends VisibilityPropagation {
     private float mPropagationSpeed = 3.0f;
 
     public void setPropagationSpeed(float f) {
-        if (f == BitmapDescriptorFactory.HUE_RED) {
+        if (f == 0.0f) {
             throw new IllegalArgumentException("propagationSpeed may not be 0");
         }
         this.mPropagationSpeed = f;
@@ -44,7 +43,7 @@ public class CircularPropagation extends VisibilityPropagation {
             iRound = Math.round(iArr[1] + (viewGroup.getHeight() / 2) + viewGroup.getTranslationY());
             iCenterX = iRound2;
         }
-        float fDistance = distance(viewX, viewY, iCenterX, iRound) / distance(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, viewGroup.getWidth(), viewGroup.getHeight());
+        float fDistance = distance(viewX, viewY, iCenterX, iRound) / distance(0.0f, 0.0f, viewGroup.getWidth(), viewGroup.getHeight());
         long duration = transition.getDuration();
         if (duration < 0) {
             duration = 300;

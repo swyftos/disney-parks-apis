@@ -6,7 +6,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class ImmutableMapParameter<K, V> implements Map<K, V> {
     private final Map map;
 
@@ -18,21 +18,18 @@ public final class ImmutableMapParameter<K, V> implements Map<K, V> {
         return new Builder<>();
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableMapParameter<K, V> m475of(K k, V v) {
+    public static <K, V> ImmutableMapParameter<K, V> of(K k, V v) {
         return new ImmutableMapParameter<>(Collections.singletonMap(k, v));
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableMapParameter<K, V> m476of(K k, V v, K k2, V v2) {
+    public static <K, V> ImmutableMapParameter<K, V> of(K k, V v, K k2, V v2) {
         HashMap map = new HashMap();
         putAndWarnDuplicateKeys(map, k, v);
         putAndWarnDuplicateKeys(map, k2, v2);
         return new ImmutableMapParameter<>(map);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableMapParameter<K, V> m477of(K k, V v, K k2, V v2, K k3, V v3) {
+    public static <K, V> ImmutableMapParameter<K, V> of(K k, V v, K k2, V v2, K k3, V v3) {
         HashMap map = new HashMap();
         putAndWarnDuplicateKeys(map, k, v);
         putAndWarnDuplicateKeys(map, k2, v2);
@@ -40,8 +37,7 @@ public final class ImmutableMapParameter<K, V> implements Map<K, V> {
         return new ImmutableMapParameter<>(map);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableMapParameter<K, V> m478of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4) {
+    public static <K, V> ImmutableMapParameter<K, V> of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4) {
         HashMap map = new HashMap();
         putAndWarnDuplicateKeys(map, k, v);
         putAndWarnDuplicateKeys(map, k2, v2);
@@ -50,8 +46,7 @@ public final class ImmutableMapParameter<K, V> implements Map<K, V> {
         return new ImmutableMapParameter<>(map);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableMapParameter<K, V> m479of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5) {
+    public static <K, V> ImmutableMapParameter<K, V> of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5) {
         HashMap map = new HashMap();
         putAndWarnDuplicateKeys(map, k, v);
         putAndWarnDuplicateKeys(map, k2, v2);

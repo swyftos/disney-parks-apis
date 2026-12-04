@@ -9,7 +9,7 @@ import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "StreetViewSourceCreator")
 @SafeParcelable.Reserved({1})
 public final class StreetViewSource extends AbstractSafeParcelable {
@@ -25,7 +25,7 @@ public final class StreetViewSource extends AbstractSafeParcelable {
     private final int zza;
 
     @SafeParcelable.Constructor
-    public StreetViewSource(@SafeParcelable.Param(m1452id = 2) int i) {
+    public StreetViewSource(@SafeParcelable.Param(id = 2) int i) {
         this.zza = i;
     }
 

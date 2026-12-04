@@ -2,9 +2,10 @@ package com.urbanairship.analytics;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import com.google.firebase.messaging.Constants;
 import java.math.BigDecimal;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class MediaEventTemplate {
 
     @NonNull
@@ -27,9 +28,7 @@ public class MediaEventTemplate {
     private final String eventName;
     private boolean feature;
     private boolean featureSet;
-
-    /* JADX INFO: renamed from: id */
-    private String f3713id;
+    private String id;
     private String medium;
     private String publishedDate;
     private String source;
@@ -97,7 +96,7 @@ public class MediaEventTemplate {
 
     @NonNull
     public MediaEventTemplate setId(@Nullable String str) {
-        this.f3713id = str;
+        this.id = str;
         return this;
     }
 
@@ -148,7 +147,7 @@ public class MediaEventTemplate {
         } else {
             builderNewBuilder.addProperty("ltv", false);
         }
-        String str = this.f3713id;
+        String str = this.id;
         if (str != null) {
             builderNewBuilder.addProperty("id", str);
         }
@@ -177,11 +176,11 @@ public class MediaEventTemplate {
         }
         String str7 = this.source;
         if (str7 != null) {
-            builderNewBuilder.addProperty("source", str7);
+            builderNewBuilder.addProperty(Constants.ScionAnalytics.PARAM_SOURCE, str7);
         }
         String str8 = this.medium;
         if (str8 != null) {
-            builderNewBuilder.addProperty("medium", str8);
+            builderNewBuilder.addProperty(Constants.ScionAnalytics.PARAM_MEDIUM, str8);
         }
         builderNewBuilder.setTemplateType("media");
         return builderNewBuilder.build();

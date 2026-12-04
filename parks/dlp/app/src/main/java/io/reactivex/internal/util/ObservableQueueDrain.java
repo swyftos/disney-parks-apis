@@ -2,7 +2,7 @@ package io.reactivex.internal.util;
 
 import io.reactivex.Observer;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public interface ObservableQueueDrain<T, U> {
     void accept(Observer<? super U> observer, T t);
 

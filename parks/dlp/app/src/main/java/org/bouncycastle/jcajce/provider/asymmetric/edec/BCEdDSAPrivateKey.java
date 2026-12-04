@@ -20,7 +20,7 @@ import org.bouncycastle.jcajce.spec.EdDSAParameterSpec;
 import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.Properties;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class BCEdDSAPrivateKey implements EdDSAPrivateKey {
     static final long serialVersionUID = 1;
     private final byte[] attributes;

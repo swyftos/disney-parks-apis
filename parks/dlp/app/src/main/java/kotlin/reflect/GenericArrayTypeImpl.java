@@ -3,9 +3,8 @@ package kotlin.reflect;
 import java.lang.reflect.GenericArrayType;
 import java.lang.reflect.Type;
 import kotlin.jvm.internal.Intrinsics;
-import okhttp3.HttpUrl;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class GenericArrayTypeImpl implements GenericArrayType, Type {
     private final Type elementType;
 
@@ -21,7 +20,7 @@ final class GenericArrayTypeImpl implements GenericArrayType, Type {
 
     @Override // java.lang.reflect.Type
     public String getTypeName() {
-        return TypesJVMKt.typeToString(this.elementType) + HttpUrl.PATH_SEGMENT_ENCODE_SET_URI;
+        return TypesJVMKt.typeToString(this.elementType) + "[]";
     }
 
     public boolean equals(Object obj) {

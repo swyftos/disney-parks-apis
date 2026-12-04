@@ -9,7 +9,7 @@ import kotlin.reflect.jvm.internal.impl.name.FqName;
 import kotlin.reflect.jvm.internal.impl.name.Name;
 import kotlin.reflect.jvm.internal.impl.resolve.jvm.JvmClassName;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class JvmAnnotationNames {
     public static final Name DEFAULT_ANNOTATION_MEMBER_NAME;
     public static final FqName DEPRECATED_ANNOTATION;

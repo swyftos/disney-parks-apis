@@ -6,7 +6,7 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import org.junit.experimental.theories.internal.SpecificDataPointsSupplier;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @Target({ElementType.PARAMETER})
 @ParametersSuppliedBy(SpecificDataPointsSupplier.class)
 @Retention(RetentionPolicy.RUNTIME)

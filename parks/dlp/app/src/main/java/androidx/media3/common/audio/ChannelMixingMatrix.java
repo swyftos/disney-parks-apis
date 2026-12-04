@@ -2,9 +2,8 @@ package androidx.media3.common.audio;
 
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.UnstableApi;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class ChannelMixingMatrix {
     private final float[] coefficients;
@@ -38,7 +37,7 @@ public final class ChannelMixingMatrix {
                 if (mixingCoefficient != 1.0f && z5) {
                     z4 = false;
                 }
-                if (mixingCoefficient != BitmapDescriptorFactory.HUE_RED) {
+                if (mixingCoefficient != 0.0f) {
                     z2 = false;
                     if (!z5) {
                         z3 = false;
@@ -122,7 +121,7 @@ public final class ChannelMixingMatrix {
 
     private static float[] checkCoefficientsValid(float[] fArr) {
         for (int i = 0; i < fArr.length; i++) {
-            if (fArr[i] < BitmapDescriptorFactory.HUE_RED) {
+            if (fArr[i] < 0.0f) {
                 throw new IllegalArgumentException("Coefficient at index " + i + " is negative.");
             }
         }

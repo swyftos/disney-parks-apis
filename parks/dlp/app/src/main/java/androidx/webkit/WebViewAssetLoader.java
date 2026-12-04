@@ -15,7 +15,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class WebViewAssetLoader {
     public static final String DEFAULT_DOMAIN = "appassets.androidplatform.net";
     private final List mMatchers;
@@ -137,10 +137,10 @@ public final class WebViewAssetLoader {
         }
 
         public PathHandler match(Uri uri) {
-            if (uri.getScheme().equals("http") && !this.mHttpEnabled) {
+            if (uri.getScheme().equals(ProxyConfig.MATCH_HTTP) && !this.mHttpEnabled) {
                 return null;
             }
-            if ((uri.getScheme().equals("http") || uri.getScheme().equals("https")) && uri.getAuthority().equals(this.mAuthority) && uri.getPath().startsWith(this.mPath)) {
+            if ((uri.getScheme().equals(ProxyConfig.MATCH_HTTP) || uri.getScheme().equals(ProxyConfig.MATCH_HTTPS)) && uri.getAuthority().equals(this.mAuthority) && uri.getPath().startsWith(this.mPath)) {
                 return this.mHandler;
             }
             return null;
@@ -174,7 +174,6 @@ public final class WebViewAssetLoader {
             return this;
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         @NonNull
         public WebViewAssetLoader build() {
             ArrayList arrayList = new ArrayList();

@@ -5,7 +5,7 @@ import androidx.test.internal.platform.util.TestOutputEmitter;
 import java.util.List;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class IdlingResourceTimeoutException extends RuntimeException implements EspressoException {
     public IdlingResourceTimeoutException(List<String> list) {
         super(String.format(Locale.ROOT, "Wait for %s to become idle timed out", Preconditions.checkNotNull(list)));

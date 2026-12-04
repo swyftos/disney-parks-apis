@@ -1,6 +1,6 @@
 package com.amazonaws.http;
 
-import androidx.constraintlayout.core.motion.utils.TypedValues;
+import com.allegion.analytics.tracker.AlAppCenterEventTracker;
 import com.amazonaws.AmazonClientException;
 import com.amazonaws.AmazonServiceException;
 import com.amazonaws.AmazonWebServiceRequest;
@@ -36,7 +36,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.UUID;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class AmazonHttpClient {
     private static final Log REQUEST_LOG = LogFactory.getLog("com.amazonaws.request");
     static final Log log = LogFactory.getLog(AmazonHttpClient.class);
@@ -233,68 +233,68 @@ public class AmazonHttpClient {
                                             if (content2 != null && content2.markSupported()) {
                                                 content2.reset();
                                             }
-                                        } catch (Error e) {
+                                        } catch (IOException e) {
                                             e = e;
-                                            throw ((Error) handleUnexpectedFailure(e, awsRequestMetrics));
-                                        } catch (RuntimeException e2) {
-                                            e = e2;
-                                            throw ((RuntimeException) handleUnexpectedFailure(e, awsRequestMetrics));
+                                            str = "Cannot close the response content.";
+                                            signer = signerByURI;
+                                            linkedHashMap = linkedHashMap2;
+                                            str2 = str;
+                                            try {
+                                                log2 = log;
+                                                if (log2.isDebugEnabled()) {
+                                                    log2.debug("Unable to execute HTTP request: " + e.getMessage(), e);
+                                                }
+                                                MetricType metricType2 = AWSRequestMetrics.Field.Exception;
+                                                awsRequestMetrics.incrementCounter(metricType2);
+                                                awsRequestMetrics.addProperty(metricType2, e);
+                                                awsRequestMetrics.addProperty(AWSRequestMetrics.Field.AWSRequestID, (Object) null);
+                                                amazonClientException = new AmazonClientException("Unable to execute HTTP request: " + e.getMessage(), e);
+                                                if (!shouldRetry(request.getOriginalRequest(), httpRequest.getContent(), amazonClientException, i2, this.config.getRetryPolicy())) {
+                                                    throw amazonClientException;
+                                                }
+                                                resetRequestAfterError(request, e);
+                                                if (!z2 && httpResponse != null) {
+                                                    try {
+                                                        if (httpResponse.getRawContent() != null) {
+                                                            httpResponse.getRawContent().close();
+                                                        }
+                                                    } catch (IOException e2) {
+                                                        log.warn(str2, e2);
+                                                    }
+                                                }
+                                                z = z2;
+                                                j = jPauseBeforeNextRetry;
+                                                httpResponse3 = httpResponse;
+                                                amazonClientException3 = amazonClientException;
+                                                signerByURI = signer;
+                                                i = i2;
+                                                linkedHashMap2 = linkedHashMap;
+                                            } catch (Throwable th3) {
+                                                th2 = th3;
+                                                th = th2;
+                                                str3 = str2;
+                                                zNeedsConnectionLeftOpen2 = z2;
+                                                httpResponse3 = httpResponse;
+                                                executionContext2 = str3;
+                                                if (zNeedsConnectionLeftOpen2) {
+                                                    throw th;
+                                                }
+                                                throw th;
+                                            }
                                         }
-                                    } catch (Throwable th3) {
-                                        th = th3;
+                                    } catch (Throwable th4) {
+                                        th = th4;
                                         str3 = "Cannot close the response content.";
                                         zNeedsConnectionLeftOpen2 = z2;
                                         httpResponse3 = httpResponse;
                                         executionContext2 = str3;
                                     }
-                                } catch (IOException e3) {
+                                } catch (Error e3) {
                                     e = e3;
-                                    str = "Cannot close the response content.";
-                                    signer = signerByURI;
-                                    linkedHashMap = linkedHashMap2;
-                                    str2 = str;
-                                    try {
-                                        log2 = log;
-                                        if (log2.isDebugEnabled()) {
-                                            log2.debug("Unable to execute HTTP request: " + e.getMessage(), e);
-                                        }
-                                        MetricType metricType2 = AWSRequestMetrics.Field.Exception;
-                                        awsRequestMetrics.incrementCounter(metricType2);
-                                        awsRequestMetrics.addProperty(metricType2, e);
-                                        awsRequestMetrics.addProperty(AWSRequestMetrics.Field.AWSRequestID, (Object) null);
-                                        amazonClientException = new AmazonClientException("Unable to execute HTTP request: " + e.getMessage(), e);
-                                        if (!shouldRetry(request.getOriginalRequest(), httpRequest.getContent(), amazonClientException, i2, this.config.getRetryPolicy())) {
-                                            throw amazonClientException;
-                                        }
-                                        resetRequestAfterError(request, e);
-                                        if (!z2 && httpResponse != null) {
-                                            try {
-                                                if (httpResponse.getRawContent() != null) {
-                                                    httpResponse.getRawContent().close();
-                                                }
-                                            } catch (IOException e4) {
-                                                log.warn(str2, e4);
-                                            }
-                                        }
-                                        z = z2;
-                                        j = jPauseBeforeNextRetry;
-                                        httpResponse3 = httpResponse;
-                                        amazonClientException3 = amazonClientException;
-                                        signerByURI = signer;
-                                        i = i2;
-                                        linkedHashMap2 = linkedHashMap;
-                                    } catch (Throwable th4) {
-                                        th2 = th4;
-                                        th = th2;
-                                        str3 = str2;
-                                        zNeedsConnectionLeftOpen2 = z2;
-                                        httpResponse3 = httpResponse;
-                                        executionContext2 = str3;
-                                        if (zNeedsConnectionLeftOpen2) {
-                                            throw th;
-                                        }
-                                        throw th;
-                                    }
+                                    throw ((Error) handleUnexpectedFailure(e, awsRequestMetrics));
+                                } catch (RuntimeException e4) {
+                                    e = e4;
+                                    throw ((RuntimeException) handleUnexpectedFailure(e, awsRequestMetrics));
                                 }
                             } catch (Throwable th5) {
                                 th = th5;
@@ -398,7 +398,7 @@ public class AmazonHttpClient {
                                     }
                                     jPauseBeforeNextRetry = j2;
                                     if (isTemporaryRedirect(httpResponseExecute)) {
-                                        String str8 = httpResponseExecute.getHeaders().get("Location");
+                                        String str8 = httpResponseExecute.getHeaders().get(HttpHeader.LOCATION);
                                         Log log4 = log;
                                         StringBuilder sb = new StringBuilder();
                                         str5 = "Cannot close the response content.";
@@ -570,28 +570,28 @@ public class AmazonHttpClient {
                                                     } catch (IOException e14) {
                                                         e = e14;
                                                     }
-                                                } catch (Error e15) {
+                                                } catch (IOException e15) {
                                                     e = e15;
-                                                } catch (RuntimeException e16) {
-                                                    e = e16;
-                                                    throw ((RuntimeException) handleUnexpectedFailure(e, awsRequestMetrics));
-                                                } catch (Throwable th10) {
-                                                    th = th10;
-                                                    obj = "Cannot close the response content.";
-                                                    httpResponse3 = httpResponseExecute;
-                                                    zNeedsConnectionLeftOpen2 = z2;
-                                                    executionContext2 = obj;
+                                                    jPauseBeforeNextRetry = j2;
                                                 }
-                                            } catch (IOException e17) {
+                                            } catch (Error e16) {
+                                                e = e16;
+                                            } catch (RuntimeException e17) {
                                                 e = e17;
-                                                jPauseBeforeNextRetry = j2;
+                                                throw ((RuntimeException) handleUnexpectedFailure(e, awsRequestMetrics));
+                                            } catch (Throwable th10) {
+                                                th = th10;
+                                                obj = "Cannot close the response content.";
+                                                httpResponse3 = httpResponseExecute;
+                                                zNeedsConnectionLeftOpen2 = z2;
+                                                executionContext2 = obj;
                                             }
                                         } else {
                                             jPauseBeforeNextRetry = j2;
                                             try {
                                                 if (isTemporaryRedirect(httpResponseExecute)) {
                                                     try {
-                                                        String str9 = httpResponseExecute.getHeaders().get("Location");
+                                                        String str9 = httpResponseExecute.getHeaders().get(HttpHeader.LOCATION);
                                                         Log log5 = log;
                                                         StringBuilder sb2 = new StringBuilder();
                                                         str5 = "Cannot close the response content.";
@@ -858,17 +858,17 @@ public class AmazonHttpClient {
                                             i = i2;
                                             linkedHashMap2 = linkedHashMap;
                                         }
-                                    } catch (Error e35) {
+                                    } catch (IOException e35) {
                                         e = e35;
-                                    } catch (RuntimeException e36) {
-                                        e = e36;
-                                    } catch (Throwable th16) {
-                                        th = th16;
-                                        obj2 = "Cannot close the response content.";
+                                        jPauseBeforeNextRetry = j2;
                                     }
-                                } catch (IOException e37) {
+                                } catch (Error e36) {
+                                    e = e36;
+                                } catch (RuntimeException e37) {
                                     e = e37;
-                                    jPauseBeforeNextRetry = j2;
+                                } catch (Throwable th16) {
+                                    th = th16;
+                                    obj2 = "Cannot close the response content.";
                                 }
                             } catch (Throwable th17) {
                                 jPauseBeforeNextRetry = j2;
@@ -925,21 +925,21 @@ public class AmazonHttpClient {
                             linkedHashMap = linkedHashMap2;
                         }
                         throw ((Error) handleUnexpectedFailure(e, awsRequestMetrics));
-                    } catch (IOException e42) {
-                        e = e42;
-                        jPauseBeforeNextRetry = j2;
+                    } catch (Throwable th18) {
+                        th2 = th18;
                         str2 = "Cannot close the response content.";
-                        linkedHashMap = linkedHashMap2;
-                        signer = signerByURI;
+                        th = th2;
+                        str3 = str2;
+                        zNeedsConnectionLeftOpen2 = z2;
+                        httpResponse3 = httpResponse;
+                        executionContext2 = str3;
                     }
-                } catch (Throwable th18) {
-                    th2 = th18;
+                } catch (IOException e42) {
+                    e = e42;
+                    jPauseBeforeNextRetry = j2;
                     str2 = "Cannot close the response content.";
-                    th = th2;
-                    str3 = str2;
-                    zNeedsConnectionLeftOpen2 = z2;
-                    httpResponse3 = httpResponse;
-                    executionContext2 = str3;
+                    linkedHashMap = linkedHashMap2;
+                    signer = signerByURI;
                 }
             } catch (Throwable th19) {
                 th = th19;
@@ -994,14 +994,14 @@ public class AmazonHttpClient {
         if (this.config.getUserAgentOverride() != null) {
             strCreateUserAgentString = this.config.getUserAgentOverride();
         }
-        request.addHeader("User-Agent", strCreateUserAgentString);
+        request.addHeader(HttpHeader.USER_AGENT, strCreateUserAgentString);
     }
 
     static String createUserAgentString(String str, String str2) {
         if (str.contains(str2)) {
             return str;
         }
-        return str.trim() + " " + str2.trim();
+        return str.trim() + AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER + str2.trim();
     }
 
     public void shutdown() {
@@ -1029,7 +1029,7 @@ public class AmazonHttpClient {
 
     private static boolean isTemporaryRedirect(HttpResponse httpResponse) {
         int statusCode = httpResponse.getStatusCode();
-        String str = httpResponse.getHeaders().get("Location");
+        String str = httpResponse.getHeaders().get(HttpHeader.LOCATION);
         return (statusCode != 307 || str == null || str.isEmpty()) ? false : true;
     }
 
@@ -1084,7 +1084,7 @@ public class AmazonHttpClient {
             } else if (statusCode == 503 && "Service Unavailable".equalsIgnoreCase(httpResponse.getStatusText())) {
                 amazonServiceException = new AmazonServiceException("Service unavailable");
                 amazonServiceException.setServiceName(request.getServiceName());
-                amazonServiceException.setStatusCode(TypedValues.PositionType.TYPE_PERCENT_WIDTH);
+                amazonServiceException.setStatusCode(503);
                 amazonServiceException.setErrorType(AmazonServiceException.ErrorType.Service);
                 amazonServiceException.setErrorCode("Service unavailable");
             } else {

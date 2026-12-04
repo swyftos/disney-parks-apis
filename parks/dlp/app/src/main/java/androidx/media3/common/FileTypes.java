@@ -3,7 +3,6 @@ package androidx.media3.common;
 import android.net.Uri;
 import androidx.annotation.Nullable;
 import androidx.media3.common.util.UnstableApi;
-import com.google.common.base.Ascii;
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
@@ -12,7 +11,7 @@ import java.lang.annotation.Target;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class FileTypes {
     public static final int AC3 = 0;
@@ -32,12 +31,8 @@ public final class FileTypes {
     public static final int MP4 = 8;
     public static final int OGG = 9;
     public static final int PNG = 17;
-
-    /* JADX INFO: renamed from: PS */
-    public static final int f100PS = 10;
-
-    /* JADX INFO: renamed from: TS */
-    public static final int f101TS = 11;
+    public static final int PS = 10;
+    public static final int TS = 11;
     public static final int UNKNOWN = -1;
     public static final int WAV = 12;
     public static final int WEBP = 18;
@@ -54,168 +49,65 @@ public final class FileTypes {
         return inferFileTypeFromMimeType((list == null || list.isEmpty()) ? null : list.get(0));
     }
 
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
     public static int inferFileTypeFromMimeType(@Nullable String str) {
-        byte b;
         if (str == null) {
             return -1;
         }
         String strNormalizeMimeType = MimeTypes.normalizeMimeType(str);
         strNormalizeMimeType.hashCode();
-        switch (strNormalizeMimeType.hashCode()) {
-            case -2123537834:
-                b = !strNormalizeMimeType.equals(MimeTypes.AUDIO_E_AC3_JOC) ? (byte) -1 : (byte) 0;
-                break;
-            case -1662384011:
-                b = !strNormalizeMimeType.equals(MimeTypes.VIDEO_PS) ? (byte) -1 : (byte) 1;
-                break;
-            case -1662384007:
-                b = !strNormalizeMimeType.equals(MimeTypes.VIDEO_MP2T) ? (byte) -1 : (byte) 2;
-                break;
-            case -1662095187:
-                b = !strNormalizeMimeType.equals(MimeTypes.VIDEO_WEBM) ? (byte) -1 : (byte) 3;
-                break;
-            case -1606874997:
-                b = !strNormalizeMimeType.equals(MimeTypes.AUDIO_AMR_WB) ? (byte) -1 : (byte) 4;
-                break;
-            case -1487656890:
-                b = !strNormalizeMimeType.equals(MimeTypes.IMAGE_AVIF) ? (byte) -1 : (byte) 5;
-                break;
-            case -1487464693:
-                b = !strNormalizeMimeType.equals("image/heic") ? (byte) -1 : (byte) 6;
-                break;
-            case -1487464690:
-                b = !strNormalizeMimeType.equals("image/heif") ? (byte) -1 : (byte) 7;
-                break;
-            case -1487394660:
-                b = !strNormalizeMimeType.equals("image/jpeg") ? (byte) -1 : (byte) 8;
-                break;
-            case -1487018032:
-                b = !strNormalizeMimeType.equals("image/webp") ? (byte) -1 : (byte) 9;
-                break;
-            case -1248337486:
-                b = !strNormalizeMimeType.equals(MimeTypes.APPLICATION_MP4) ? (byte) -1 : (byte) 10;
-                break;
-            case -1079884372:
-                b = !strNormalizeMimeType.equals(MimeTypes.VIDEO_AVI) ? (byte) -1 : Ascii.f3535VT;
-                break;
-            case -1004728940:
-                b = !strNormalizeMimeType.equals(MimeTypes.TEXT_VTT) ? (byte) -1 : (byte) 12;
-                break;
-            case -879272239:
-                b = !strNormalizeMimeType.equals(MimeTypes.IMAGE_BMP) ? (byte) -1 : (byte) 13;
-                break;
-            case -879258763:
-                b = !strNormalizeMimeType.equals("image/png") ? (byte) -1 : (byte) 14;
-                break;
-            case -387023398:
-                b = !strNormalizeMimeType.equals(MimeTypes.AUDIO_MATROSKA) ? (byte) -1 : (byte) 15;
-                break;
-            case -43467528:
-                b = !strNormalizeMimeType.equals(MimeTypes.APPLICATION_WEBM) ? (byte) -1 : (byte) 16;
-                break;
-            case 13915911:
-                b = !strNormalizeMimeType.equals(MimeTypes.VIDEO_FLV) ? (byte) -1 : (byte) 17;
-                break;
-            case 187078296:
-                b = !strNormalizeMimeType.equals(MimeTypes.AUDIO_AC3) ? (byte) -1 : (byte) 18;
-                break;
-            case 187078297:
-                b = !strNormalizeMimeType.equals(MimeTypes.AUDIO_AC4) ? (byte) -1 : (byte) 19;
-                break;
-            case 187078669:
-                b = !strNormalizeMimeType.equals(MimeTypes.AUDIO_AMR) ? (byte) -1 : (byte) 20;
-                break;
-            case 187090232:
-                b = !strNormalizeMimeType.equals(MimeTypes.AUDIO_MP4) ? (byte) -1 : (byte) 21;
-                break;
-            case 187091926:
-                b = !strNormalizeMimeType.equals(MimeTypes.AUDIO_OGG) ? (byte) -1 : Ascii.SYN;
-                break;
-            case 187099443:
-                b = !strNormalizeMimeType.equals(MimeTypes.AUDIO_WAV) ? (byte) -1 : Ascii.ETB;
-                break;
-            case 1331848029:
-                b = !strNormalizeMimeType.equals(MimeTypes.VIDEO_MP4) ? (byte) -1 : Ascii.CAN;
-                break;
-            case 1503095341:
-                b = !strNormalizeMimeType.equals(MimeTypes.AUDIO_AMR_NB) ? (byte) -1 : Ascii.f3523EM;
-                break;
-            case 1504578661:
-                b = !strNormalizeMimeType.equals(MimeTypes.AUDIO_E_AC3) ? (byte) -1 : Ascii.SUB;
-                break;
-            case 1504619009:
-                b = !strNormalizeMimeType.equals(MimeTypes.AUDIO_FLAC) ? (byte) -1 : Ascii.ESC;
-                break;
-            case 1504824762:
-                b = !strNormalizeMimeType.equals(MimeTypes.AUDIO_MIDI) ? (byte) -1 : Ascii.f3525FS;
-                break;
-            case 1504831518:
-                b = !strNormalizeMimeType.equals(MimeTypes.AUDIO_MPEG) ? (byte) -1 : Ascii.f3526GS;
-                break;
-            case 1505118770:
-                b = !strNormalizeMimeType.equals(MimeTypes.AUDIO_WEBM) ? (byte) -1 : Ascii.f3530RS;
-                break;
-            case 2039520277:
-                b = !strNormalizeMimeType.equals(MimeTypes.VIDEO_MATROSKA) ? (byte) -1 : Ascii.f3534US;
-                break;
-            default:
-                b = -1;
-                break;
-        }
-        switch (b) {
-            case 0:
-            case 18:
-            case 26:
+        switch (strNormalizeMimeType) {
+            case "audio/eac3-joc":
+            case "audio/ac3":
+            case "audio/eac3":
                 return 0;
-            case 1:
+            case "video/mp2p":
                 return 10;
-            case 2:
+            case "video/mp2t":
                 return 11;
-            case 3:
-            case 15:
-            case 16:
-            case 30:
-            case 31:
+            case "video/webm":
+            case "audio/x-matroska":
+            case "application/webm":
+            case "audio/webm":
+            case "video/x-matroska":
                 return 6;
-            case 4:
-            case 20:
-            case 25:
+            case "audio/amr-wb":
+            case "audio/amr":
+            case "audio/3gpp":
                 return 3;
-            case 5:
+            case "image/avif":
                 return 21;
-            case 6:
-            case 7:
+            case "image/heic":
+            case "image/heif":
                 return 20;
-            case 8:
+            case "image/jpeg":
                 return 14;
-            case 9:
+            case "image/webp":
                 return 18;
-            case 10:
-            case 21:
-            case 24:
+            case "application/mp4":
+            case "audio/mp4":
+            case "video/mp4":
                 return 8;
-            case 11:
+            case "video/x-msvideo":
                 return 16;
-            case 12:
+            case "text/vtt":
                 return 13;
-            case 13:
+            case "image/bmp":
                 return 19;
-            case 14:
+            case "image/png":
                 return 17;
-            case 17:
+            case "video/x-flv":
                 return 5;
-            case 19:
+            case "audio/ac4":
                 return 1;
-            case 22:
+            case "audio/ogg":
                 return 9;
-            case 23:
+            case "audio/wav":
                 return 12;
-            case 27:
+            case "audio/flac":
                 return 4;
-            case 28:
+            case "audio/midi":
                 return 15;
-            case 29:
+            case "audio/mpeg":
                 return 7;
             default:
                 return -1;

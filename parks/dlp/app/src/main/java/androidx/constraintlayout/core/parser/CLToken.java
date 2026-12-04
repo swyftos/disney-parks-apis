@@ -1,6 +1,6 @@
 package androidx.constraintlayout.core.parser;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class CLToken extends CLElement {
     int index;
     char[] tokenFalse;
@@ -66,8 +66,8 @@ public class CLToken extends CLElement {
         return this.type;
     }
 
-    /* JADX INFO: renamed from: androidx.constraintlayout.core.parser.CLToken$1 */
-    static /* synthetic */ class C03721 {
+    /* JADX INFO: renamed from: androidx.constraintlayout.core.parser.CLToken$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$androidx$constraintlayout$core$parser$CLToken$Type;
 
         static {
@@ -93,7 +93,7 @@ public class CLToken extends CLElement {
     }
 
     public boolean validate(char c, long j) {
-        int i = C03721.$SwitchMap$androidx$constraintlayout$core$parser$CLToken$Type[this.type.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$androidx$constraintlayout$core$parser$CLToken$Type[this.type.ordinal()];
         boolean z = false;
         if (i == 1) {
             char[] cArr = this.tokenTrue;

@@ -9,10 +9,11 @@ import kotlin.reflect.jvm.internal.impl.load.kotlin.header.KotlinClassHeader;
 import kotlin.reflect.jvm.internal.impl.load.kotlin.header.ReadKotlinClassHeaderAnnotationVisitor;
 import kotlin.reflect.jvm.internal.impl.name.ClassId;
 import kotlin.text.StringsKt;
+import org.apache.commons.io.IOUtils;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class ReflectKotlinClass implements KotlinJvmBinaryClass {
 
     @NotNull
@@ -49,16 +50,16 @@ public final class ReflectKotlinClass implements KotlinJvmBinaryClass {
         }
 
         @Nullable
-        public final ReflectKotlinClass create(@NotNull Class<?> klass) throws InvocationTargetException {
-            Intrinsics.checkNotNullParameter(klass, "klass");
+        public final ReflectKotlinClass create(@NotNull Class<?> cls) throws InvocationTargetException {
+            Intrinsics.checkNotNullParameter(cls, "klass");
             ReadKotlinClassHeaderAnnotationVisitor readKotlinClassHeaderAnnotationVisitor = new ReadKotlinClassHeaderAnnotationVisitor();
-            ReflectClassStructure.INSTANCE.loadClassAnnotations(klass, readKotlinClassHeaderAnnotationVisitor);
+            ReflectClassStructure.INSTANCE.loadClassAnnotations(cls, readKotlinClassHeaderAnnotationVisitor);
             KotlinClassHeader kotlinClassHeaderCreateHeaderWithDefaultMetadataVersion = readKotlinClassHeaderAnnotationVisitor.createHeaderWithDefaultMetadataVersion();
             DefaultConstructorMarker defaultConstructorMarker = null;
             if (kotlinClassHeaderCreateHeaderWithDefaultMetadataVersion == null) {
                 return null;
             }
-            return new ReflectKotlinClass(klass, kotlinClassHeaderCreateHeaderWithDefaultMetadataVersion, defaultConstructorMarker);
+            return new ReflectKotlinClass(cls, kotlinClassHeaderCreateHeaderWithDefaultMetadataVersion, defaultConstructorMarker);
         }
     }
 
@@ -68,7 +69,7 @@ public final class ReflectKotlinClass implements KotlinJvmBinaryClass {
         StringBuilder sb = new StringBuilder();
         String name = this.klass.getName();
         Intrinsics.checkNotNullExpressionValue(name, "getName(...)");
-        sb.append(StringsKt.replace$default(name, '.', '/', false, 4, (Object) null));
+        sb.append(StringsKt.replace$default(name, '.', IOUtils.DIR_SEPARATOR_UNIX, false, 4, (Object) null));
         sb.append(".class");
         return sb.toString();
     }
@@ -80,15 +81,15 @@ public final class ReflectKotlinClass implements KotlinJvmBinaryClass {
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.load.kotlin.KotlinJvmBinaryClass
-    public void loadClassAnnotations(@NotNull KotlinJvmBinaryClass.AnnotationVisitor visitor, @Nullable byte[] bArr) throws InvocationTargetException {
-        Intrinsics.checkNotNullParameter(visitor, "visitor");
-        ReflectClassStructure.INSTANCE.loadClassAnnotations(this.klass, visitor);
+    public void loadClassAnnotations(@NotNull KotlinJvmBinaryClass.AnnotationVisitor annotationVisitor, @Nullable byte[] bArr) throws InvocationTargetException {
+        Intrinsics.checkNotNullParameter(annotationVisitor, "visitor");
+        ReflectClassStructure.INSTANCE.loadClassAnnotations(this.klass, annotationVisitor);
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.load.kotlin.KotlinJvmBinaryClass
-    public void visitMembers(@NotNull KotlinJvmBinaryClass.MemberVisitor visitor, @Nullable byte[] bArr) throws InvocationTargetException {
-        Intrinsics.checkNotNullParameter(visitor, "visitor");
-        ReflectClassStructure.INSTANCE.visitMembers(this.klass, visitor);
+    public void visitMembers(@NotNull KotlinJvmBinaryClass.MemberVisitor memberVisitor, @Nullable byte[] bArr) throws InvocationTargetException {
+        Intrinsics.checkNotNullParameter(memberVisitor, "visitor");
+        ReflectClassStructure.INSTANCE.visitMembers(this.klass, memberVisitor);
     }
 
     public boolean equals(@Nullable Object obj) {

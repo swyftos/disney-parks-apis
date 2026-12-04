@@ -7,14 +7,12 @@ import android.widget.GridLayout;
 import android.widget.GridView;
 import android.widget.ListView;
 import android.widget.TableLayout;
-import androidx.autofill.HintConstants;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
-import com.urbanairship.json.matchers.ArrayContainsMatcher;
+import com.amazonaws.services.s3.model.InstructionFileId;
 import java.io.IOException;
 import java.io.OutputStream;
 import org.xmlpull.v1.XmlSerializer;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 abstract class AccessibilityNodeInfoDumper {
     private static final String LOGTAG = "AccessibilityNodeInfoDumper";
     private static final String[] NAF_EXCLUDED_CLASSES = {GridView.class.getName(), GridLayout.class.getName(), ListView.class.getName(), TableLayout.class.getName()};
@@ -38,7 +36,7 @@ abstract class AccessibilityNodeInfoDumper {
         if (!nafExcludedClass(accessibilityNodeInfo) && !nafCheck(accessibilityNodeInfo)) {
             xmlSerializer.attribute("", "NAF", Boolean.toString(true));
         }
-        xmlSerializer.attribute("", ArrayContainsMatcher.INDEX_KEY, Integer.toString(i));
+        xmlSerializer.attribute("", "index", Integer.toString(i));
         xmlSerializer.attribute("", "text", safeCharSeqToString(accessibilityNodeInfo.getText()));
         xmlSerializer.attribute("", "resource-id", safeCharSeqToString(accessibilityNodeInfo.getViewIdResourceName()));
         xmlSerializer.attribute("", "class", safeCharSeqToString(accessibilityNodeInfo.getClassName()));
@@ -52,7 +50,7 @@ abstract class AccessibilityNodeInfoDumper {
         xmlSerializer.attribute("", "focused", Boolean.toString(accessibilityNodeInfo.isFocused()));
         xmlSerializer.attribute("", "scrollable", Boolean.toString(accessibilityNodeInfo.isScrollable()));
         xmlSerializer.attribute("", "long-clickable", Boolean.toString(accessibilityNodeInfo.isLongClickable()));
-        xmlSerializer.attribute("", HintConstants.AUTOFILL_HINT_PASSWORD, Boolean.toString(accessibilityNodeInfo.isPassword()));
+        xmlSerializer.attribute("", "password", Boolean.toString(accessibilityNodeInfo.isPassword()));
         xmlSerializer.attribute("", "selected", Boolean.toString(accessibilityNodeInfo.isSelected()));
         xmlSerializer.attribute("", "visible-to-user", Boolean.toString(accessibilityNodeInfo.isVisibleToUser()));
         xmlSerializer.attribute("", "bounds", AccessibilityNodeInfoHelper.getVisibleBoundsInScreen(accessibilityNodeInfo, i2, i3).toShortString());

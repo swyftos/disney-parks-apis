@@ -13,15 +13,13 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.Future;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class TimeBasedArchiveRemover extends ContextAwareBase implements ArchiveRemover {
     private final DateParser dateParser;
     protected final FileNamePattern fileNamePattern;
     private final FileProvider fileProvider;
     private final FileSorter fileSorter;
-
-    /* JADX INFO: renamed from: rc */
-    private final RollingCalendar f198rc;
+    private final RollingCalendar rc;
     private int maxHistory = 0;
     private long totalSizeCap = 0;
 
@@ -40,7 +38,7 @@ public class TimeBasedArchiveRemover extends ContextAwareBase implements Archive
 
     public TimeBasedArchiveRemover(FileNamePattern fileNamePattern, RollingCalendar rollingCalendar, FileProvider fileProvider) {
         this.fileNamePattern = fileNamePattern;
-        this.f198rc = rollingCalendar;
+        this.rc = rollingCalendar;
         this.fileProvider = fileProvider;
         DateParser dateParser = new DateParser(fileNamePattern);
         this.dateParser = dateParser;
@@ -71,7 +69,7 @@ public class TimeBasedArchiveRemover extends ContextAwareBase implements Archive
         return new FilenameFilter() { // from class: ch.qos.logback.core.rolling.helper.TimeBasedArchiveRemover.1
             @Override // java.io.FilenameFilter
             public boolean accept(File file, String str) {
-                return TimeBasedArchiveRemover.this.f198rc.normalizeDate(TimeBasedArchiveRemover.this.dateParser.parseFilename(str)).compareTo(TimeBasedArchiveRemover.this.f198rc.normalizeDate(TimeBasedArchiveRemover.this.f198rc.getEndOfNextNthPeriod(date, -TimeBasedArchiveRemover.this.maxHistory))) < 0;
+                return TimeBasedArchiveRemover.this.rc.normalizeDate(TimeBasedArchiveRemover.this.dateParser.parseFilename(str)).compareTo(TimeBasedArchiveRemover.this.rc.normalizeDate(TimeBasedArchiveRemover.this.rc.getEndOfNextNthPeriod(date, -TimeBasedArchiveRemover.this.maxHistory))) < 0;
             }
         };
     }

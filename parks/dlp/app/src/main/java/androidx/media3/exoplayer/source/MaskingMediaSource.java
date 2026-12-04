@@ -4,7 +4,7 @@ import android.util.Pair;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 import androidx.media3.common.AdPlaybackState;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.MediaItem;
 import androidx.media3.common.Timeline;
 import androidx.media3.common.util.Assertions;
@@ -12,7 +12,7 @@ import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
 import androidx.media3.exoplayer.upstream.Allocator;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class MaskingMediaSource extends WrappingMediaSource {
     private boolean hasRealTimeline;
@@ -130,7 +130,7 @@ public final class MaskingMediaSource extends WrappingMediaSource {
             MaskingMediaPeriod maskingMediaPeriod2 = this.unpreparedMaskingMediaPeriod;
             if (maskingMediaPeriod2 != null) {
                 long preparePositionUs = maskingMediaPeriod2.getPreparePositionUs();
-                this.timeline.getPeriodByUid(this.unpreparedMaskingMediaPeriod.f120id.periodUid, this.period);
+                this.timeline.getPeriodByUid(this.unpreparedMaskingMediaPeriod.id.periodUid, this.period);
                 long positionInWindowUs = this.period.getPositionInWindowUs() + preparePositionUs;
                 if (positionInWindowUs != this.timeline.getWindow(0, this.window).getDefaultPositionUs()) {
                     j = positionInWindowUs;
@@ -151,7 +151,7 @@ public final class MaskingMediaSource extends WrappingMediaSource {
             this.timeline = maskingTimelineCreateWithRealTimeline;
             MaskingMediaPeriod maskingMediaPeriod3 = this.unpreparedMaskingMediaPeriod;
             if (maskingMediaPeriod3 != null && setPreparePositionOverrideToUnpreparedMaskingPeriod(jLongValue)) {
-                MediaSource.MediaPeriodId mediaPeriodId = maskingMediaPeriod3.f120id;
+                MediaSource.MediaPeriodId mediaPeriodId = maskingMediaPeriod3.id;
                 mediaPeriodIdCopyWithPeriodUid = mediaPeriodId.copyWithPeriodUid(getInternalPeriodUid(mediaPeriodId.periodUid));
             }
             this.hasRealTimeline = true;
@@ -186,12 +186,12 @@ public final class MaskingMediaSource extends WrappingMediaSource {
 
     private boolean setPreparePositionOverrideToUnpreparedMaskingPeriod(long j) {
         MaskingMediaPeriod maskingMediaPeriod = this.unpreparedMaskingMediaPeriod;
-        int indexOfPeriod = this.timeline.getIndexOfPeriod(maskingMediaPeriod.f120id.periodUid);
+        int indexOfPeriod = this.timeline.getIndexOfPeriod(maskingMediaPeriod.id.periodUid);
         if (indexOfPeriod == -1) {
             return false;
         }
         long j2 = this.timeline.getPeriod(indexOfPeriod, this.period).durationUs;
-        if (j2 != C0740C.TIME_UNSET && j >= j2) {
+        if (j2 != C.TIME_UNSET && j >= j2) {
             j = Math.max(0L, j2 - 1);
         }
         maskingMediaPeriod.overridePreparePositionUs(j);
@@ -276,14 +276,14 @@ public final class MaskingMediaSource extends WrappingMediaSource {
 
         @Override // androidx.media3.common.Timeline
         public Timeline.Window getWindow(int i, Timeline.Window window, long j) {
-            window.set(Timeline.Window.SINGLE_WINDOW_UID, this.mediaItem, null, C0740C.TIME_UNSET, C0740C.TIME_UNSET, C0740C.TIME_UNSET, false, true, null, 0L, C0740C.TIME_UNSET, 0, 0, 0L);
+            window.set(Timeline.Window.SINGLE_WINDOW_UID, this.mediaItem, null, C.TIME_UNSET, C.TIME_UNSET, C.TIME_UNSET, false, true, null, 0L, C.TIME_UNSET, 0, 0, 0L);
             window.isPlaceholder = true;
             return window;
         }
 
         @Override // androidx.media3.common.Timeline
         public Timeline.Period getPeriod(int i, Timeline.Period period, boolean z) {
-            period.set(z ? 0 : null, z ? MaskingTimeline.MASKING_EXTERNAL_PERIOD_UID : null, 0, C0740C.TIME_UNSET, 0L, AdPlaybackState.NONE, true);
+            period.set(z ? 0 : null, z ? MaskingTimeline.MASKING_EXTERNAL_PERIOD_UID : null, 0, C.TIME_UNSET, 0L, AdPlaybackState.NONE, true);
             return period;
         }
 

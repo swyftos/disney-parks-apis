@@ -12,7 +12,7 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.jsontype.
 import java.io.IOException;
 import java.lang.reflect.Type;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class StdScalarSerializer<T> extends StdSerializer<T> {
     protected StdScalarSerializer(Class<T> cls) {
         super(cls);

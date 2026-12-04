@@ -9,14 +9,13 @@ import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.BundleCollectionUtil;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
-import com.facebook.imageutils.JfifUtil;
 import com.google.common.base.Function;
 import com.google.common.collect.ImmutableList;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import com.google.errorprone.annotations.InlineMe;
 import java.util.ArrayList;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public abstract class Timeline {
     public static final Timeline EMPTY = new Timeline() { // from class: androidx.media3.common.Timeline.1
         @Override // androidx.media3.common.Timeline
@@ -180,7 +179,7 @@ public abstract class Timeline {
         }
 
         public int hashCode() {
-            int iHashCode = (((JfifUtil.MARKER_EOI + this.uid.hashCode()) * 31) + this.mediaItem.hashCode()) * 31;
+            int iHashCode = (((217 + this.uid.hashCode()) * 31) + this.mediaItem.hashCode()) * 31;
             Object obj = this.manifest;
             int iHashCode2 = (iHashCode + (obj == null ? 0 : obj.hashCode())) * 31;
             MediaItem.LiveConfiguration liveConfiguration = this.liveConfiguration;
@@ -206,15 +205,15 @@ public abstract class Timeline {
                 bundle.putBundle(FIELD_MEDIA_ITEM, this.mediaItem.toBundle());
             }
             long j = this.presentationStartTimeMs;
-            if (j != C0740C.TIME_UNSET) {
+            if (j != C.TIME_UNSET) {
                 bundle.putLong(FIELD_PRESENTATION_START_TIME_MS, j);
             }
             long j2 = this.windowStartTimeMs;
-            if (j2 != C0740C.TIME_UNSET) {
+            if (j2 != C.TIME_UNSET) {
                 bundle.putLong(FIELD_WINDOW_START_TIME_MS, j2);
             }
             long j3 = this.elapsedRealtimeEpochOffsetMs;
-            if (j3 != C0740C.TIME_UNSET) {
+            if (j3 != C.TIME_UNSET) {
                 bundle.putLong(FIELD_ELAPSED_REALTIME_EPOCH_OFFSET_MS, j3);
             }
             boolean z = this.isSeekable;
@@ -238,7 +237,7 @@ public abstract class Timeline {
                 bundle.putLong(FIELD_DEFAULT_POSITION_US, j4);
             }
             long j5 = this.durationUs;
-            if (j5 != C0740C.TIME_UNSET) {
+            if (j5 != C.TIME_UNSET) {
                 bundle.putLong(FIELD_DURATION_US, j5);
             }
             int i = this.firstPeriodIndex;
@@ -260,16 +259,16 @@ public abstract class Timeline {
         public static Window fromBundle(Bundle bundle) {
             Bundle bundle2 = bundle.getBundle(FIELD_MEDIA_ITEM);
             MediaItem mediaItemFromBundle = bundle2 != null ? MediaItem.fromBundle(bundle2) : MediaItem.EMPTY;
-            long j = bundle.getLong(FIELD_PRESENTATION_START_TIME_MS, C0740C.TIME_UNSET);
-            long j2 = bundle.getLong(FIELD_WINDOW_START_TIME_MS, C0740C.TIME_UNSET);
-            long j3 = bundle.getLong(FIELD_ELAPSED_REALTIME_EPOCH_OFFSET_MS, C0740C.TIME_UNSET);
+            long j = bundle.getLong(FIELD_PRESENTATION_START_TIME_MS, C.TIME_UNSET);
+            long j2 = bundle.getLong(FIELD_WINDOW_START_TIME_MS, C.TIME_UNSET);
+            long j3 = bundle.getLong(FIELD_ELAPSED_REALTIME_EPOCH_OFFSET_MS, C.TIME_UNSET);
             boolean z = bundle.getBoolean(FIELD_IS_SEEKABLE, false);
             boolean z2 = bundle.getBoolean(FIELD_IS_DYNAMIC, false);
             Bundle bundle3 = bundle.getBundle(FIELD_LIVE_CONFIGURATION);
             MediaItem.LiveConfiguration liveConfigurationFromBundle = bundle3 != null ? MediaItem.LiveConfiguration.fromBundle(bundle3) : null;
             boolean z3 = bundle.getBoolean(FIELD_IS_PLACEHOLDER, false);
             long j4 = bundle.getLong(FIELD_DEFAULT_POSITION_US, 0L);
-            long j5 = bundle.getLong(FIELD_DURATION_US, C0740C.TIME_UNSET);
+            long j5 = bundle.getLong(FIELD_DURATION_US, C.TIME_UNSET);
             int i = bundle.getInt(FIELD_FIRST_PERIOD_INDEX, 0);
             int i2 = bundle.getInt(FIELD_LAST_PERIOD_INDEX, 0);
             long j6 = bundle.getLong(FIELD_POSITION_IN_FIRST_PERIOD_US, 0L);
@@ -286,9 +285,8 @@ public abstract class Timeline {
         @UnstableApi
         public long durationUs;
 
-        /* JADX INFO: renamed from: id */
         @Nullable
-        public Object f106id;
+        public Object id;
         public boolean isPlaceholder;
 
         @UnstableApi
@@ -312,7 +310,7 @@ public abstract class Timeline {
         @CanIgnoreReturnValue
         @UnstableApi
         public Period set(@Nullable Object obj, @Nullable Object obj2, int i, long j, long j2, AdPlaybackState adPlaybackState, boolean z) {
-            this.f106id = obj;
+            this.id = obj;
             this.uid = obj2;
             this.windowIndex = i;
             this.durationUs = j;
@@ -381,7 +379,7 @@ public abstract class Timeline {
 
         public long getAdDurationUs(int i, int i2) {
             AdPlaybackState.AdGroup adGroup = this.adPlaybackState.getAdGroup(i);
-            return adGroup.count != -1 ? adGroup.durationsUs[i2] : C0740C.TIME_UNSET;
+            return adGroup.count != -1 ? adGroup.durationsUs[i2] : C.TIME_UNSET;
         }
 
         @UnstableApi
@@ -420,12 +418,12 @@ public abstract class Timeline {
                 return false;
             }
             Period period = (Period) obj;
-            return Util.areEqual(this.f106id, period.f106id) && Util.areEqual(this.uid, period.uid) && this.windowIndex == period.windowIndex && this.durationUs == period.durationUs && this.positionInWindowUs == period.positionInWindowUs && this.isPlaceholder == period.isPlaceholder && Util.areEqual(this.adPlaybackState, period.adPlaybackState);
+            return Util.areEqual(this.id, period.id) && Util.areEqual(this.uid, period.uid) && this.windowIndex == period.windowIndex && this.durationUs == period.durationUs && this.positionInWindowUs == period.positionInWindowUs && this.isPlaceholder == period.isPlaceholder && Util.areEqual(this.adPlaybackState, period.adPlaybackState);
         }
 
         public int hashCode() {
-            Object obj = this.f106id;
-            int iHashCode = (JfifUtil.MARKER_EOI + (obj == null ? 0 : obj.hashCode())) * 31;
+            Object obj = this.id;
+            int iHashCode = (217 + (obj == null ? 0 : obj.hashCode())) * 31;
             Object obj2 = this.uid;
             int iHashCode2 = (((iHashCode + (obj2 != null ? obj2.hashCode() : 0)) * 31) + this.windowIndex) * 31;
             long j = this.durationUs;
@@ -442,7 +440,7 @@ public abstract class Timeline {
                 bundle.putInt(FIELD_WINDOW_INDEX, i);
             }
             long j = this.durationUs;
-            if (j != C0740C.TIME_UNSET) {
+            if (j != C.TIME_UNSET) {
                 bundle.putLong(FIELD_DURATION_US, j);
             }
             long j2 = this.positionInWindowUs;
@@ -463,7 +461,7 @@ public abstract class Timeline {
         public static Period fromBundle(Bundle bundle) {
             AdPlaybackState adPlaybackStateFromBundle;
             int i = bundle.getInt(FIELD_WINDOW_INDEX, 0);
-            long j = bundle.getLong(FIELD_DURATION_US, C0740C.TIME_UNSET);
+            long j = bundle.getLong(FIELD_DURATION_US, C.TIME_UNSET);
             long j2 = bundle.getLong(FIELD_POSITION_IN_WINDOW_US, 0L);
             boolean z = bundle.getBoolean(FIELD_PLACEHOLDER, false);
             Bundle bundle2 = bundle.getBundle(FIELD_AD_PLAYBACK_STATE);
@@ -573,9 +571,9 @@ public abstract class Timeline {
     public final Pair<Object, Long> getPeriodPositionUs(Window window, Period period, int i, long j, long j2) {
         Assertions.checkIndex(i, 0, getWindowCount());
         getWindow(i, window, j2);
-        if (j == C0740C.TIME_UNSET) {
+        if (j == C.TIME_UNSET) {
             j = window.getDefaultPositionUs();
-            if (j == C0740C.TIME_UNSET) {
+            if (j == C.TIME_UNSET) {
                 return null;
             }
         }
@@ -591,7 +589,7 @@ public abstract class Timeline {
         getPeriod(i2, period, true);
         long jMin = j - period.positionInWindowUs;
         long j3 = period.durationUs;
-        if (j3 != C0740C.TIME_UNSET) {
+        if (j3 != C.TIME_UNSET) {
             jMin = Math.min(jMin, j3 - 1);
         }
         return Pair.create(Assertions.checkNotNull(period.uid), Long.valueOf(Math.max(0L, jMin)));
@@ -648,7 +646,7 @@ public abstract class Timeline {
     public int hashCode() {
         Window window = new Window();
         Period period = new Period();
-        int windowCount = JfifUtil.MARKER_EOI + getWindowCount();
+        int windowCount = 217 + getWindowCount();
         for (int i = 0; i < getWindowCount(); i++) {
             windowCount = (windowCount * 31) + getWindow(i, window).hashCode();
         }
@@ -710,7 +708,7 @@ public abstract class Timeline {
             } else {
                 window.lastPeriodIndex = i3 - window.firstPeriodIndex;
                 window.firstPeriodIndex = 0;
-                return new RemotableTimeline(ImmutableList.m1517of(window), builder.build(), new int[]{0});
+                return new RemotableTimeline(ImmutableList.of(window), builder.build(), new int[]{0});
             }
         }
     }
@@ -718,13 +716,11 @@ public abstract class Timeline {
     @UnstableApi
     public static Timeline fromBundle(Bundle bundle) {
         ImmutableList immutableListFromBundleListRetriever = fromBundleListRetriever(new Function() { // from class: androidx.media3.common.Timeline$$ExternalSyntheticLambda0
-            @Override // com.google.common.base.Function
             public final Object apply(Object obj) {
                 return Timeline.Window.fromBundle((Bundle) obj);
             }
         }, bundle.getBinder(FIELD_WINDOWS));
         ImmutableList immutableListFromBundleListRetriever2 = fromBundleListRetriever(new Function() { // from class: androidx.media3.common.Timeline$$ExternalSyntheticLambda1
-            @Override // com.google.common.base.Function
             public final Object apply(Object obj) {
                 return Timeline.Period.fromBundle((Bundle) obj);
             }
@@ -738,7 +734,7 @@ public abstract class Timeline {
 
     private static ImmutableList fromBundleListRetriever(Function function, IBinder iBinder) {
         if (iBinder == null) {
-            return ImmutableList.m1516of();
+            return ImmutableList.of();
         }
         return BundleCollectionUtil.fromBundleList(function, BundleListRetriever.getList(iBinder));
     }
@@ -774,7 +770,6 @@ public abstract class Timeline {
             return this.windows.size();
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         @Override // androidx.media3.common.Timeline
         public Window getWindow(int i, Window window, long j) {
             Window window2 = (Window) this.windows.get(i);
@@ -838,11 +833,10 @@ public abstract class Timeline {
             return this.periods.size();
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         @Override // androidx.media3.common.Timeline
         public Period getPeriod(int i, Period period, boolean z) {
             Period period2 = (Period) this.periods.get(i);
-            period.set(period2.f106id, period2.uid, period2.windowIndex, period2.durationUs, period2.positionInWindowUs, period2.adPlaybackState, period2.isPlaceholder);
+            period.set(period2.id, period2.uid, period2.windowIndex, period2.durationUs, period2.positionInWindowUs, period2.adPlaybackState, period2.isPlaceholder);
             return period;
         }
 

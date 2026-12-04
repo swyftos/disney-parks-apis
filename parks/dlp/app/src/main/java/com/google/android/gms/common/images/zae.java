@@ -4,14 +4,13 @@ import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.widget.ImageView;
 import androidx.annotation.Nullable;
-import androidx.recyclerview.widget.ItemTouchHelper;
 import com.google.android.gms.common.internal.Asserts;
 import com.google.android.gms.common.internal.Objects;
 import com.google.android.gms.internal.base.zak;
 import com.google.android.gms.internal.base.zal;
 import java.lang.ref.WeakReference;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class zae extends zag {
     private final WeakReference zac;
 
@@ -64,7 +63,7 @@ public final class zae extends zag {
             if (drawable == null || !z4) {
                 return;
             }
-            ((zak) drawable).zab(ItemTouchHelper.Callback.DEFAULT_SWIPE_ANIMATION_DURATION);
+            ((zak) drawable).zab(250);
         }
     }
 

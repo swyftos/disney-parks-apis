@@ -3,14 +3,12 @@ package com.google.android.gms.location;
 import androidx.annotation.FloatRange;
 import androidx.annotation.IntRange;
 import androidx.annotation.NonNull;
-import androidx.camera.video.AudioStats;
 import com.google.android.gms.common.internal.Preconditions;
 import com.google.android.gms.common.util.DefaultClock;
-import com.google.android.gms.internal.identity.zzek;
+import com.google.android.gms.libs.identity.zzek;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.urbanairship.analytics.location.RegionEvent;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public interface Geofence {
     public static final int GEOFENCE_TRANSITION_DWELL = 4;
     public static final int GEOFENCE_TRANSITION_ENTER = 1;
@@ -53,7 +51,7 @@ public interface Geofence {
         }
 
         @NonNull
-        public Builder setCircularRegion(@FloatRange(from = RegionEvent.MIN_LATITUDE, m3to = RegionEvent.MAX_LATITUDE) double d, @FloatRange(from = RegionEvent.MIN_LONGITUDE, m3to = RegionEvent.MAX_LONGITUDE) double d2, @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, fromInclusive = false) float f) {
+        public Builder setCircularRegion(@FloatRange(from = -90.0d, to = 90.0d) double d, @FloatRange(from = -180.0d, to = 180.0d) double d2, @FloatRange(from = 0.0d, fromInclusive = false) float f) {
             boolean z = d >= -90.0d && d <= 90.0d;
             StringBuilder sb = new StringBuilder(String.valueOf(d).length() + 18);
             sb.append("Invalid latitude: ");

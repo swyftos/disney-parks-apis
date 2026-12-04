@@ -2,15 +2,13 @@ package com.fasterxml.jackson.core;
 
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public interface TreeNode {
     JsonToken asToken();
 
-    /* JADX INFO: renamed from: at */
-    TreeNode mo1414at(JsonPointer jsonPointer);
+    TreeNode at(JsonPointer jsonPointer);
 
-    /* JADX INFO: renamed from: at */
-    TreeNode mo1415at(String str) throws IllegalArgumentException;
+    TreeNode at(String str) throws IllegalArgumentException;
 
     Iterator<String> fieldNames();
 

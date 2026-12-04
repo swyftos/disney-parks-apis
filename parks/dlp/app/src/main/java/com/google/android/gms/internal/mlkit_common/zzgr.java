@@ -1,13 +1,13 @@
 package com.google.android.gms.internal.mlkit_common;
 
-import com.ReactNativeBlobUtil.ReactNativeBlobUtilConst;
+import com.disney.id.android.localdata.EncryptedSharedPreferences;
+import com.disney.id.android.tracker.OneIDTrackerEvent;
+import com.facebook.react.devsupport.StackTraceHelper;
 import com.google.firebase.encoders.FieldDescriptor;
 import com.google.firebase.encoders.ObjectEncoder;
 import com.google.firebase.encoders.ObjectEncoderContext;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
-import java.io.IOException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzgr implements ObjectEncoder {
     static final zzgr zza = new zzgr();
     private static final FieldDescriptor zzb;
@@ -21,19 +21,19 @@ final class zzgr implements ObjectEncoder {
     private static final FieldDescriptor zzj;
 
     static {
-        FieldDescriptor.Builder builder = FieldDescriptor.builder("name");
+        FieldDescriptor.Builder builder = FieldDescriptor.builder(StackTraceHelper.NAME_KEY);
         zzay zzayVar = new zzay();
         zzayVar.zza(1);
         zzb = builder.withProperty(zzayVar.zzb()).build();
-        FieldDescriptor.Builder builder2 = FieldDescriptor.builder("version");
+        FieldDescriptor.Builder builder2 = FieldDescriptor.builder(EncryptedSharedPreferences.STORAGE_VERSION_KEY);
         zzay zzayVar2 = new zzay();
         zzayVar2.zza(2);
         zzc = builder2.withProperty(zzayVar2.zzb()).build();
-        FieldDescriptor.Builder builder3 = FieldDescriptor.builder("source");
+        FieldDescriptor.Builder builder3 = FieldDescriptor.builder(OneIDTrackerEvent.EVENT_PARAM_REPORTING_SOURCE);
         zzay zzayVar3 = new zzay();
         zzayVar3.zza(3);
         zzd = builder3.withProperty(zzayVar3.zzb()).build();
-        FieldDescriptor.Builder builder4 = FieldDescriptor.builder(ReactNativeBlobUtilConst.DATA_ENCODE_URI);
+        FieldDescriptor.Builder builder4 = FieldDescriptor.builder("uri");
         zzay zzayVar4 = new zzay();
         zzayVar4.zza(4);
         zze = builder4.withProperty(zzayVar4.zzb()).build();
@@ -45,7 +45,7 @@ final class zzgr implements ObjectEncoder {
         zzay zzayVar6 = new zzay();
         zzayVar6.zza(6);
         zzg = builder6.withProperty(zzayVar6.zzb()).build();
-        FieldDescriptor.Builder builder7 = FieldDescriptor.builder(TCEventPropertiesNames.TCP_SIZE);
+        FieldDescriptor.Builder builder7 = FieldDescriptor.builder("size");
         zzay zzayVar7 = new zzay();
         zzayVar7.zza(7);
         zzh = builder7.withProperty(zzayVar7.zzb()).build();
@@ -62,8 +62,7 @@ final class zzgr implements ObjectEncoder {
     private zzgr() {
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoder
-    public final /* bridge */ /* synthetic */ void encode(Object obj, Object obj2) throws IOException {
+    public final /* bridge */ /* synthetic */ void encode(Object obj, Object obj2) {
         zznh zznhVar = (zznh) obj;
         ObjectEncoderContext objectEncoderContext = (ObjectEncoderContext) obj2;
         objectEncoderContext.add(zzb, zznhVar.zzd());

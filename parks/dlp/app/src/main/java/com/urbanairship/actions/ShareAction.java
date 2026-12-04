@@ -3,10 +3,11 @@ package com.urbanairship.actions;
 import android.content.Context;
 import android.content.Intent;
 import androidx.annotation.NonNull;
+import com.microsoft.appcenter.crashes.ingestion.models.ErrorAttachmentLog;
 import com.urbanairship.R;
 import com.urbanairship.UAirship;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ShareAction extends Action {
 
     @NonNull
@@ -30,7 +31,7 @@ public class ShareAction extends Action {
     @NonNull
     public ActionResult perform(@NonNull ActionArguments actionArguments) {
         Context applicationContext = UAirship.getApplicationContext();
-        applicationContext.startActivity(Intent.createChooser(new Intent("android.intent.action.SEND").setType("text/plain").putExtra("android.intent.extra.TEXT", actionArguments.getValue().getString()), applicationContext.getString(R.string.ua_share_dialog_title)).setFlags(268435456));
+        applicationContext.startActivity(Intent.createChooser(new Intent("android.intent.action.SEND").setType(ErrorAttachmentLog.CONTENT_TYPE_TEXT_PLAIN).putExtra("android.intent.extra.TEXT", actionArguments.getValue().getString()), applicationContext.getString(R.string.ua_share_dialog_title)).setFlags(268435456));
         return ActionResult.newEmptyResult();
     }
 }

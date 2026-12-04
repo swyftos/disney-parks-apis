@@ -7,7 +7,7 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.Serialize
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.jsontype.TypeSerializer;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.ser.std.StdSerializer;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class ContainerSerializer<T> extends StdSerializer<T> {
     protected abstract ContainerSerializer<?> _withValueTypeSerializer(TypeSerializer typeSerializer);
 

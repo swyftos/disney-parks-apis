@@ -1,6 +1,5 @@
 package org.bouncycastle.jce.provider;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import java.security.InvalidAlgorithmParameterException;
 import java.security.cert.CertPath;
 import java.security.cert.CertPathBuilderException;
@@ -27,7 +26,7 @@ import org.bouncycastle.jcajce.util.JcaJceHelper;
 import org.bouncycastle.x509.ExtendedPKIXBuilderParameters;
 import org.bouncycastle.x509.ExtendedPKIXParameters;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class PKIXCertPathBuilderSpi_8 extends CertPathBuilderSpi {
     private Exception certPathException;
     private final JcaJceHelper helper;
@@ -129,7 +128,7 @@ public class PKIXCertPathBuilderSpi_8 extends CertPathBuilderSpi {
             pKIXExtendedBuilderParametersBuild = builder.build();
         } else {
             if (!(certPathParameters instanceof PKIXExtendedBuilderParameters)) {
-                throw new InvalidAlgorithmParameterException("Parameters must be an instance of " + PKIXBuilderParameters.class.getName() + " or " + PKIXExtendedBuilderParameters.class.getName() + InstructionFileId.DOT);
+                throw new InvalidAlgorithmParameterException("Parameters must be an instance of " + PKIXBuilderParameters.class.getName() + " or " + PKIXExtendedBuilderParameters.class.getName() + ".");
             }
             pKIXExtendedBuilderParametersBuild = (PKIXExtendedBuilderParameters) certPathParameters;
         }

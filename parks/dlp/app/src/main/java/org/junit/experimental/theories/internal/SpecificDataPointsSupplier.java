@@ -11,7 +11,7 @@ import org.junit.experimental.theories.ParameterSignature;
 import org.junit.runners.model.FrameworkMethod;
 import org.junit.runners.model.TestClass;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class SpecificDataPointsSupplier extends AllMembersSupplier {
     public SpecificDataPointsSupplier(TestClass testClass) {
         super(testClass);

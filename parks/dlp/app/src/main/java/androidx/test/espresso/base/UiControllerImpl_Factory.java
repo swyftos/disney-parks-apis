@@ -3,7 +3,7 @@ package androidx.test.espresso.base;
 import android.os.Looper;
 import javax.inject.Provider;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class UiControllerImpl_Factory implements Provider<UiControllerImpl> {
     private final Provider asyncIdleProvider;
     private final Provider compatIdleProvider;
@@ -29,10 +29,8 @@ public final class UiControllerImpl_Factory implements Provider<UiControllerImpl
         return new UiControllerImpl((EventInjector) obj, (IdleNotifier) obj2, (IdleNotifier) obj3, provider, looper, idlingResourceRegistry);
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // javax.inject.Provider
-    /* JADX INFO: renamed from: get */
-    public UiControllerImpl get2() {
-        return newInstance(this.eventInjectorProvider.get2(), this.asyncIdleProvider.get2(), this.compatIdleProvider.get2(), this.dynamicIdleProvider, (Looper) this.mainLooperProvider.get2(), (IdlingResourceRegistry) this.idlingResourceRegistryProvider.get2());
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public UiControllerImpl m60get() {
+        return newInstance(this.eventInjectorProvider.get(), this.asyncIdleProvider.get(), this.compatIdleProvider.get(), this.dynamicIdleProvider, (Looper) this.mainLooperProvider.get(), (IdlingResourceRegistry) this.idlingResourceRegistryProvider.get());
     }
 }

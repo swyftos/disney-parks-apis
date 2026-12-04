@@ -4,7 +4,7 @@ import android.net.Uri;
 import android.text.TextUtils;
 import android.util.Base64;
 import androidx.annotation.Nullable;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.DrmInitData;
 import androidx.media3.common.Format;
 import androidx.media3.common.Metadata;
@@ -17,10 +17,9 @@ import androidx.media3.common.util.UriUtil;
 import androidx.media3.common.util.Util;
 import androidx.media3.exoplayer.hls.HlsTrackMetadataEntry;
 import androidx.media3.exoplayer.upstream.ParsingLoadable;
+import androidx.media3.extractor.metadata.icy.IcyHeaders;
 import androidx.media3.extractor.mp4.PsshAtomUtil;
-import com.facebook.react.animated.InterpolationAnimatedNode;
 import com.google.common.collect.Iterables;
-import gherkin.GherkinLanguageConstants;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
@@ -40,7 +39,7 @@ import java.util.UUID;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class HlsPlaylistParser implements ParsingLoadable.Parser<HlsPlaylist> {
     private final HlsMultivariantPlaylist multivariantPlaylist;
@@ -221,7 +220,7 @@ public final class HlsPlaylistParser implements ParsingLoadable.Parser<HlsPlayli
                     } else if (next.startsWith("#EXT-X-MEDIA")) {
                         arrayList7.add(next);
                     } else if (next.startsWith("#EXT-X-SESSION-KEY")) {
-                        DrmInitData.SchemeData drmSchemeData = parseDrmSchemeData(next, parseOptionalStringAttr(next, REGEX_KEYFORMAT, InterpolationAnimatedNode.EXTRAPOLATE_TYPE_IDENTITY, map3), map3);
+                        DrmInitData.SchemeData drmSchemeData = parseDrmSchemeData(next, parseOptionalStringAttr(next, REGEX_KEYFORMAT, "identity", map3), map3);
                         if (drmSchemeData != null) {
                             arrayList8.add(new DrmInitData(parseEncryptionScheme(parseStringAttr(next, REGEX_METHOD, map3)), drmSchemeData));
                         }
@@ -350,7 +349,7 @@ public final class HlsPlaylistParser implements ParsingLoadable.Parser<HlsPlayli
                                 arrayList13.add(rendition);
                             } else {
                                 arrayList13 = arrayList13;
-                                Log.m230w("HlsPlaylistParser", "EXT-X-MEDIA tag with missing mandatory URI attribute: skipping");
+                                Log.w("HlsPlaylistParser", "EXT-X-MEDIA tag with missing mandatory URI attribute: skipping");
                             }
                             i2 = 1;
                             break;
@@ -490,7 +489,7 @@ public final class HlsPlaylistParser implements ParsingLoadable.Parser<HlsPlayli
         ArrayList arrayList4 = new ArrayList();
         ArrayList arrayList5 = new ArrayList();
         ArrayList arrayList6 = new ArrayList();
-        HlsMediaPlaylist.ServerControl serverControl = new HlsMediaPlaylist.ServerControl(C0740C.TIME_UNSET, false, C0740C.TIME_UNSET, C0740C.TIME_UNSET, false);
+        HlsMediaPlaylist.ServerControl serverControl = new HlsMediaPlaylist.ServerControl(C.TIME_UNSET, false, C.TIME_UNSET, C.TIME_UNSET, false);
         TreeMap treeMap = new TreeMap();
         boolean z4 = false;
         String str3 = "";
@@ -506,12 +505,12 @@ public final class HlsPlaylistParser implements ParsingLoadable.Parser<HlsPlayli
         boolean z9 = false;
         String optionalStringAttr2 = str3;
         String stringAttr = null;
-        long doubleAttr = C0740C.TIME_UNSET;
+        long doubleAttr = C.TIME_UNSET;
         long jMsToUs = 0;
         long j5 = 0;
         int intAttr = 1;
-        long intAttr2 = C0740C.TIME_UNSET;
-        long doubleAttr2 = C0740C.TIME_UNSET;
+        long intAttr2 = C.TIME_UNSET;
+        long doubleAttr2 = C.TIME_UNSET;
         DrmInitData playlistProtectionSchemes = null;
         long j6 = 0;
         Object obj = null;
@@ -551,7 +550,7 @@ public final class HlsPlaylistParser implements ParsingLoadable.Parser<HlsPlayli
                 String stringAttr3 = parseStringAttr(next, REGEX_URI, map);
                 String optionalStringAttr3 = parseOptionalStringAttr(next, REGEX_ATTR_BYTERANGE, map);
                 if (optionalStringAttr3 != null) {
-                    String[] strArrSplit = Util.split(optionalStringAttr3, GherkinLanguageConstants.TAG_PREFIX);
+                    String[] strArrSplit = Util.split(optionalStringAttr3, "@");
                     j8 = Long.parseLong(strArrSplit[z4 ? 1 : 0]);
                     if (strArrSplit.length > 1) {
                         j6 = Long.parseLong(strArrSplit[1]);
@@ -656,14 +655,14 @@ public final class HlsPlaylistParser implements ParsingLoadable.Parser<HlsPlayli
                                 str3 = str8;
                                 if (next.startsWith("#EXT-X-KEY")) {
                                     String stringAttr4 = parseStringAttr(next, REGEX_METHOD, map);
-                                    String optionalStringAttr5 = parseOptionalStringAttr(next, REGEX_KEYFORMAT, InterpolationAnimatedNode.EXTRAPOLATE_TYPE_IDENTITY, map);
+                                    String optionalStringAttr5 = parseOptionalStringAttr(next, REGEX_KEYFORMAT, "identity", map);
                                     if ("NONE".equals(stringAttr4)) {
                                         treeMap.clear();
                                         optionalStringAttr = null;
                                         stringAttr = null;
                                     } else {
                                         optionalStringAttr = parseOptionalStringAttr(next, REGEX_IV, map);
-                                        if (InterpolationAnimatedNode.EXTRAPOLATE_TYPE_IDENTITY.equals(optionalStringAttr5)) {
+                                        if ("identity".equals(optionalStringAttr5)) {
                                             if ("AES-128".equals(stringAttr4)) {
                                                 stringAttr = parseStringAttr(next, REGEX_URI, map);
                                             }
@@ -686,7 +685,7 @@ public final class HlsPlaylistParser implements ParsingLoadable.Parser<HlsPlayli
                                 } else {
                                     String str13 = encryptionScheme;
                                     if (next.startsWith("#EXT-X-BYTERANGE")) {
-                                        String[] strArrSplit2 = Util.split(parseStringAttr(next, REGEX_BYTERANGE, map), GherkinLanguageConstants.TAG_PREFIX);
+                                        String[] strArrSplit2 = Util.split(parseStringAttr(next, REGEX_BYTERANGE, map), "@");
                                         j8 = Long.parseLong(strArrSplit2[0]);
                                         if (strArrSplit2.length > 1) {
                                             j6 = Long.parseLong(strArrSplit2[1]);
@@ -783,7 +782,7 @@ public final class HlsPlaylistParser implements ParsingLoadable.Parser<HlsPlayli
                                                     boolean optionalBooleanAttribute3 = parseOptionalBooleanAttribute(next, REGEX_GAP, false);
                                                     String optionalStringAttr6 = parseOptionalStringAttr(next, REGEX_ATTR_BYTERANGE, map);
                                                     if (optionalStringAttr6 != null) {
-                                                        String[] strArrSplit3 = Util.split(optionalStringAttr6, GherkinLanguageConstants.TAG_PREFIX);
+                                                        String[] strArrSplit3 = Util.split(optionalStringAttr6, "@");
                                                         j2 = Long.parseLong(strArrSplit3[0]);
                                                         if (strArrSplit3.length > 1) {
                                                             j10 = Long.parseLong(strArrSplit3[1]);
@@ -821,7 +820,7 @@ public final class HlsPlaylistParser implements ParsingLoadable.Parser<HlsPlayli
                                                 } else {
                                                     part = part2;
                                                     arrayList = arrayList10;
-                                                    if (next.startsWith(GherkinLanguageConstants.COMMENT_PREFIX)) {
+                                                    if (next.startsWith("#")) {
                                                         z = false;
                                                         hlsMultivariantPlaylist = hlsMultivariantPlaylist;
                                                         str4 = str6;
@@ -918,16 +917,16 @@ public final class HlsPlaylistParser implements ParsingLoadable.Parser<HlsPlayli
         HlsMediaPlaylist.Part part4 = part2;
         ArrayList arrayList11 = arrayList7;
         ArrayList arrayList12 = arrayList6;
-        byte b = z4 ? 1 : 0;
+        Object[] objArr = z4 ? 1 : 0;
         HashMap map3 = new HashMap();
-        for (int i9 = b == true ? 1 : 0; i9 < arrayList5.size(); i9++) {
+        for (int i9 = objArr == true ? 1 : 0; i9 < arrayList5.size(); i9++) {
             HlsMediaPlaylist.RenditionReport renditionReport = (HlsMediaPlaylist.RenditionReport) arrayList5.get(i9);
             long size = renditionReport.lastMediaSequence;
             if (size == -1) {
                 size = (j5 + ((long) arrayList3.size())) - (arrayList11.isEmpty() ? 1L : 0L);
             }
             int size2 = renditionReport.lastPartIndex;
-            if (size2 == -1 && doubleAttr2 != C0740C.TIME_UNSET) {
+            if (size2 == -1 && doubleAttr2 != C.TIME_UNSET) {
                 size2 = (arrayList11.isEmpty() ? ((HlsMediaPlaylist.Segment) Iterables.getLast(arrayList3)).parts : arrayList11).size() - 1;
             }
             Uri uri = renditionReport.playlistUri;
@@ -984,26 +983,26 @@ public final class HlsPlaylistParser implements ParsingLoadable.Parser<HlsPlayli
     }
 
     private static DrmInitData.SchemeData parseDrmSchemeData(String str, String str2, Map map) throws ParserException {
-        String optionalStringAttr = parseOptionalStringAttr(str, REGEX_KEYFORMATVERSIONS, "1", map);
+        String optionalStringAttr = parseOptionalStringAttr(str, REGEX_KEYFORMATVERSIONS, IcyHeaders.REQUEST_HEADER_ENABLE_METADATA_VALUE, map);
         if ("urn:uuid:edef8ba9-79d6-4ace-a3c8-27dcd51d21ed".equals(str2)) {
             String stringAttr = parseStringAttr(str, REGEX_URI, map);
-            return new DrmInitData.SchemeData(C0740C.WIDEVINE_UUID, MimeTypes.VIDEO_MP4, Base64.decode(stringAttr.substring(stringAttr.indexOf(44)), 0));
+            return new DrmInitData.SchemeData(C.WIDEVINE_UUID, MimeTypes.VIDEO_MP4, Base64.decode(stringAttr.substring(stringAttr.indexOf(44)), 0));
         }
         if ("com.widevine".equals(str2)) {
-            return new DrmInitData.SchemeData(C0740C.WIDEVINE_UUID, "hls", Util.getUtf8Bytes(str));
+            return new DrmInitData.SchemeData(C.WIDEVINE_UUID, "hls", Util.getUtf8Bytes(str));
         }
-        if (!"com.microsoft.playready".equals(str2) || !"1".equals(optionalStringAttr)) {
+        if (!"com.microsoft.playready".equals(str2) || !IcyHeaders.REQUEST_HEADER_ENABLE_METADATA_VALUE.equals(optionalStringAttr)) {
             return null;
         }
         String stringAttr2 = parseStringAttr(str, REGEX_URI, map);
         byte[] bArrDecode = Base64.decode(stringAttr2.substring(stringAttr2.indexOf(44)), 0);
-        UUID uuid = C0740C.PLAYREADY_UUID;
+        UUID uuid = C.PLAYREADY_UUID;
         return new DrmInitData.SchemeData(uuid, MimeTypes.VIDEO_MP4, PsshAtomUtil.buildPsshAtom(uuid, bArrDecode));
     }
 
     private static HlsMediaPlaylist.ServerControl parseServerControl(String str) {
         double optionalDoubleAttr = parseOptionalDoubleAttr(str, REGEX_CAN_SKIP_UNTIL, -9.223372036854776E18d);
-        long j = C0740C.TIME_UNSET;
+        long j = C.TIME_UNSET;
         long j2 = optionalDoubleAttr == -9.223372036854776E18d ? -9223372036854775807L : (long) (optionalDoubleAttr * 1000000.0d);
         boolean optionalBooleanAttribute = parseOptionalBooleanAttribute(str, REGEX_CAN_SKIP_DATE_RANGES, false);
         double optionalDoubleAttr2 = parseOptionalDoubleAttr(str, REGEX_HOLD_BACK, -9.223372036854776E18d);
@@ -1017,9 +1016,9 @@ public final class HlsPlaylistParser implements ParsingLoadable.Parser<HlsPlayli
 
     private static String parseEncryptionScheme(String str) {
         if ("SAMPLE-AES-CENC".equals(str) || "SAMPLE-AES-CTR".equals(str)) {
-            return C0740C.CENC_TYPE_cenc;
+            return C.CENC_TYPE_cenc;
         }
-        return C0740C.CENC_TYPE_cbcs;
+        return C.CENC_TYPE_cbcs;
     }
 
     private static int parseIntAttr(String str, Pattern pattern) {
@@ -1092,7 +1091,7 @@ public final class HlsPlaylistParser implements ParsingLoadable.Parser<HlsPlayli
     }
 
     private static Pattern compileBooleanAttrPattern(String str) {
-        return Pattern.compile(str + "=(NO" + GherkinLanguageConstants.TABLE_CELL_SEPARATOR + "YES)");
+        return Pattern.compile(str + "=(NO|YES)");
     }
 
     private static class LineIterator {

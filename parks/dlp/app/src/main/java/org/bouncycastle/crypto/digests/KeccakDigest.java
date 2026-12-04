@@ -1,11 +1,12 @@
 package org.bouncycastle.crypto.digests;
 
+import org.bouncycastle.asn1.eac.CertificateHolderAuthorization;
 import org.bouncycastle.crypto.ExtendedDigest;
 import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.Pack;
 import org.bouncycastle.util.encoders.Hex;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class KeccakDigest implements ExtendedDigest {
     private static long[] KeccakRoundConstants = {1, 32898, -9223372036854742902L, -9223372034707259392L, 32907, 2147483649L, -9223372034707259263L, -9223372036854743031L, 138, 136, 2147516425L, 2147483658L, 2147516555L, -9223372036854775669L, -9223372036854742903L, -9223372036854743037L, -9223372036854743038L, -9223372036854775680L, 32778, -9223372034707292150L, -9223372034707259263L, -9223372036854742912L, 2147483649L, -9223372034707259384L};
     protected int bitsInQueue;
@@ -21,14 +22,14 @@ public class KeccakDigest implements ExtendedDigest {
 
     public KeccakDigest(int i) {
         this.state = new long[25];
-        this.dataQueue = new byte[192];
+        this.dataQueue = new byte[CertificateHolderAuthorization.CVCA];
         init(i);
     }
 
     public KeccakDigest(KeccakDigest keccakDigest) {
         long[] jArr = new long[25];
         this.state = jArr;
-        this.dataQueue = new byte[192];
+        this.dataQueue = new byte[CertificateHolderAuthorization.CVCA];
         long[] jArr2 = keccakDigest.state;
         System.arraycopy(jArr2, 0, jArr, 0, jArr2.length);
         byte[] bArr = keccakDigest.dataQueue;

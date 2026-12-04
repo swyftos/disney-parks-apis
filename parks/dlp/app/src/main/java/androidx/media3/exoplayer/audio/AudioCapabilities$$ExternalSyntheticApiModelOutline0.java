@@ -2,10 +2,9 @@ package androidx.media3.exoplayer.audio;
 
 import android.media.AudioProfile;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public abstract /* synthetic */ class AudioCapabilities$$ExternalSyntheticApiModelOutline0 {
-    /* JADX INFO: renamed from: m */
-    public static /* bridge */ /* synthetic */ AudioProfile m320m(Object obj) {
+    public static /* bridge */ /* synthetic */ AudioProfile m(Object obj) {
         return (AudioProfile) obj;
     }
 }

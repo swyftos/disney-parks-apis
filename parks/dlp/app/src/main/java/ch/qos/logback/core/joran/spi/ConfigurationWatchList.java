@@ -1,5 +1,6 @@
 package ch.qos.logback.core.joran.spi;
 
+import ch.qos.logback.core.joran.action.Action;
 import ch.qos.logback.core.spi.ContextAwareBase;
 import java.io.File;
 import java.net.URL;
@@ -7,7 +8,7 @@ import java.net.URLDecoder;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ConfigurationWatchList extends ContextAwareBase {
     List fileWatchList = new ArrayList();
     List lastModifiedList = new ArrayList();
@@ -50,7 +51,7 @@ public class ConfigurationWatchList extends ContextAwareBase {
     }
 
     File convertToFile(URL url) {
-        if ("file".equals(url.getProtocol())) {
+        if (Action.FILE_ATTRIBUTE.equals(url.getProtocol())) {
             return new File(URLDecoder.decode(url.getFile()));
         }
         addInfo("URL [" + url + "] is not of type file");

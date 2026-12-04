@@ -8,7 +8,7 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.util.VersionU
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.BeanProperty;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class TypeSerializer {
     public abstract TypeSerializer forProperty(BeanProperty beanProperty);
 
@@ -16,37 +16,37 @@ public abstract class TypeSerializer {
 
     public abstract TypeIdResolver getTypeIdResolver();
 
-    public abstract JsonTypeInfo.EnumC6683As getTypeInclusion();
+    public abstract JsonTypeInfo.As getTypeInclusion();
 
     public abstract WritableTypeId writeTypePrefix(JsonGenerator jsonGenerator, WritableTypeId writableTypeId) throws IOException;
 
     public abstract WritableTypeId writeTypeSuffix(JsonGenerator jsonGenerator, WritableTypeId writableTypeId) throws IOException;
 
-    /* JADX INFO: renamed from: io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.jsontype.TypeSerializer$1 */
-    static /* synthetic */ class C67081 {
+    /* JADX INFO: renamed from: io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.jsontype.TypeSerializer$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$fasterxml$jackson$annotation$JsonTypeInfo$As;
 
         static {
-            int[] iArr = new int[JsonTypeInfo.EnumC6683As.values().length];
+            int[] iArr = new int[JsonTypeInfo.As.values().length];
             $SwitchMap$com$fasterxml$jackson$annotation$JsonTypeInfo$As = iArr;
             try {
-                iArr[JsonTypeInfo.EnumC6683As.EXISTING_PROPERTY.ordinal()] = 1;
+                iArr[JsonTypeInfo.As.EXISTING_PROPERTY.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                $SwitchMap$com$fasterxml$jackson$annotation$JsonTypeInfo$As[JsonTypeInfo.EnumC6683As.EXTERNAL_PROPERTY.ordinal()] = 2;
+                $SwitchMap$com$fasterxml$jackson$annotation$JsonTypeInfo$As[JsonTypeInfo.As.EXTERNAL_PROPERTY.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                $SwitchMap$com$fasterxml$jackson$annotation$JsonTypeInfo$As[JsonTypeInfo.EnumC6683As.PROPERTY.ordinal()] = 3;
+                $SwitchMap$com$fasterxml$jackson$annotation$JsonTypeInfo$As[JsonTypeInfo.As.PROPERTY.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
             try {
-                $SwitchMap$com$fasterxml$jackson$annotation$JsonTypeInfo$As[JsonTypeInfo.EnumC6683As.WRAPPER_ARRAY.ordinal()] = 4;
+                $SwitchMap$com$fasterxml$jackson$annotation$JsonTypeInfo$As[JsonTypeInfo.As.WRAPPER_ARRAY.ordinal()] = 4;
             } catch (NoSuchFieldError unused4) {
             }
             try {
-                $SwitchMap$com$fasterxml$jackson$annotation$JsonTypeInfo$As[JsonTypeInfo.EnumC6683As.WRAPPER_OBJECT.ordinal()] = 5;
+                $SwitchMap$com$fasterxml$jackson$annotation$JsonTypeInfo$As[JsonTypeInfo.As.WRAPPER_OBJECT.ordinal()] = 5;
             } catch (NoSuchFieldError unused5) {
             }
         }
@@ -54,7 +54,7 @@ public abstract class TypeSerializer {
 
     public WritableTypeId typeId(Object obj, JsonToken jsonToken) {
         WritableTypeId writableTypeId = new WritableTypeId(obj, jsonToken);
-        int i = C67081.$SwitchMap$com$fasterxml$jackson$annotation$JsonTypeInfo$As[getTypeInclusion().ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$fasterxml$jackson$annotation$JsonTypeInfo$As[getTypeInclusion().ordinal()];
         if (i == 1) {
             writableTypeId.include = WritableTypeId.Inclusion.PAYLOAD_PROPERTY;
             writableTypeId.asProperty = getPropertyName();
@@ -76,7 +76,7 @@ public abstract class TypeSerializer {
 
     public WritableTypeId typeId(Object obj, JsonToken jsonToken, Object obj2) {
         WritableTypeId writableTypeIdTypeId = typeId(obj, jsonToken);
-        writableTypeIdTypeId.f3820id = obj2;
+        writableTypeIdTypeId.id = obj2;
         return writableTypeIdTypeId;
     }
 

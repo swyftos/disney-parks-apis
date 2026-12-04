@@ -6,11 +6,12 @@ import android.os.IInterface;
 import android.os.Parcel;
 import android.os.RemoteException;
 import androidx.annotation.RestrictTo;
+import ch.qos.logback.core.CoreConstants;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY})
 public interface IWorkManagerImplCallback extends IInterface {
-    public static final String DESCRIPTOR = "androidx$work$multiprocess$IWorkManagerImplCallback".replace('$', '.');
+    public static final String DESCRIPTOR = "androidx$work$multiprocess$IWorkManagerImplCallback".replace(CoreConstants.DOLLAR, CoreConstants.DOT);
 
     public static class Default implements IWorkManagerImplCallback {
         @Override // android.os.IInterface

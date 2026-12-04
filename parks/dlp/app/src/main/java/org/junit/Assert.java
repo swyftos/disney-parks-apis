@@ -1,6 +1,7 @@
 package org.junit;
 
-import gherkin.GherkinLanguageConstants;
+import com.allegion.analytics.tracker.AlAppCenterEventTracker;
+import com.amazonaws.services.s3.internal.Constants;
 import org.hamcrest.Matcher;
 import org.hamcrest.MatcherAssert;
 import org.junit.function.ThrowingRunnable;
@@ -8,7 +9,7 @@ import org.junit.internal.ArrayComparisonFailure;
 import org.junit.internal.ExactComparisonCriteria;
 import org.junit.internal.InexactComparisonCriteria;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class Assert {
     protected Assert() {
     }
@@ -120,7 +121,8 @@ public class Assert {
         internalArrayEquals(str, objArr, objArr2);
     }
 
-    public static void assertArrayEquals(Object[] objArr, Object[] objArr2) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: org.junit.internal.ArrayComparisonFailure */
+    public static void assertArrayEquals(Object[] objArr, Object[] objArr2) throws ArrayComparisonFailure {
         assertArrayEquals((String) null, objArr, objArr2);
     }
 
@@ -128,7 +130,8 @@ public class Assert {
         internalArrayEquals(str, zArr, zArr2);
     }
 
-    public static void assertArrayEquals(boolean[] zArr, boolean[] zArr2) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: org.junit.internal.ArrayComparisonFailure */
+    public static void assertArrayEquals(boolean[] zArr, boolean[] zArr2) throws ArrayComparisonFailure {
         assertArrayEquals((String) null, zArr, zArr2);
     }
 
@@ -136,7 +139,8 @@ public class Assert {
         internalArrayEquals(str, bArr, bArr2);
     }
 
-    public static void assertArrayEquals(byte[] bArr, byte[] bArr2) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: org.junit.internal.ArrayComparisonFailure */
+    public static void assertArrayEquals(byte[] bArr, byte[] bArr2) throws ArrayComparisonFailure {
         assertArrayEquals((String) null, bArr, bArr2);
     }
 
@@ -144,7 +148,8 @@ public class Assert {
         internalArrayEquals(str, cArr, cArr2);
     }
 
-    public static void assertArrayEquals(char[] cArr, char[] cArr2) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: org.junit.internal.ArrayComparisonFailure */
+    public static void assertArrayEquals(char[] cArr, char[] cArr2) throws ArrayComparisonFailure {
         assertArrayEquals((String) null, cArr, cArr2);
     }
 
@@ -152,7 +157,8 @@ public class Assert {
         internalArrayEquals(str, sArr, sArr2);
     }
 
-    public static void assertArrayEquals(short[] sArr, short[] sArr2) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: org.junit.internal.ArrayComparisonFailure */
+    public static void assertArrayEquals(short[] sArr, short[] sArr2) throws ArrayComparisonFailure {
         assertArrayEquals((String) null, sArr, sArr2);
     }
 
@@ -160,7 +166,8 @@ public class Assert {
         internalArrayEquals(str, iArr, iArr2);
     }
 
-    public static void assertArrayEquals(int[] iArr, int[] iArr2) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: org.junit.internal.ArrayComparisonFailure */
+    public static void assertArrayEquals(int[] iArr, int[] iArr2) throws ArrayComparisonFailure {
         assertArrayEquals((String) null, iArr, iArr2);
     }
 
@@ -168,7 +175,8 @@ public class Assert {
         internalArrayEquals(str, jArr, jArr2);
     }
 
-    public static void assertArrayEquals(long[] jArr, long[] jArr2) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: org.junit.internal.ArrayComparisonFailure */
+    public static void assertArrayEquals(long[] jArr, long[] jArr2) throws ArrayComparisonFailure {
         assertArrayEquals((String) null, jArr, jArr2);
     }
 
@@ -176,7 +184,8 @@ public class Assert {
         new InexactComparisonCriteria(d).arrayEquals(str, dArr, dArr2);
     }
 
-    public static void assertArrayEquals(double[] dArr, double[] dArr2, double d) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: org.junit.internal.ArrayComparisonFailure */
+    public static void assertArrayEquals(double[] dArr, double[] dArr2, double d) throws ArrayComparisonFailure {
         assertArrayEquals((String) null, dArr, dArr2, d);
     }
 
@@ -184,7 +193,8 @@ public class Assert {
         new InexactComparisonCriteria(f).arrayEquals(str, fArr, fArr2);
     }
 
-    public static void assertArrayEquals(float[] fArr, float[] fArr2, float f) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: org.junit.internal.ArrayComparisonFailure */
+    public static void assertArrayEquals(float[] fArr, float[] fArr2, float f) throws ArrayComparisonFailure {
         assertArrayEquals((String) null, fArr, fArr2, f);
     }
 
@@ -271,7 +281,7 @@ public class Assert {
         if (str == null) {
             str2 = "";
         } else {
-            str2 = str + " ";
+            str2 = str + AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER;
         }
         fail(str2 + "expected null, but was:<" + obj + ">");
     }
@@ -302,7 +312,7 @@ public class Assert {
         if (str == null) {
             str2 = "";
         } else {
-            str2 = str + " ";
+            str2 = str + AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER;
         }
         fail(str2 + "expected not same");
     }
@@ -312,7 +322,7 @@ public class Assert {
         if (str == null) {
             str2 = "";
         } else {
-            str2 = str + " ";
+            str2 = str + AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER;
         }
         fail(str2 + "expected same:<" + obj + "> was not:<" + obj2 + ">");
     }
@@ -324,7 +334,7 @@ public class Assert {
     static String format(String str, Object obj, Object obj2) {
         String str2 = "";
         if (str != null && !"".equals(str)) {
-            str2 = str + " ";
+            str2 = str + AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER;
         }
         String strValueOf = String.valueOf(obj);
         String strValueOf2 = String.valueOf(obj2);
@@ -340,16 +350,18 @@ public class Assert {
     }
 
     private static String formatClassAndValue(Object obj, String str) {
-        return (obj == null ? "null" : obj.getClass().getName()) + "<" + str + ">";
+        return (obj == null ? Constants.NULL_VERSION_ID : obj.getClass().getName()) + "<" + str + ">";
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: org.junit.internal.ArrayComparisonFailure */
     @Deprecated
-    public static void assertEquals(String str, Object[] objArr, Object[] objArr2) {
+    public static void assertEquals(String str, Object[] objArr, Object[] objArr2) throws ArrayComparisonFailure {
         assertArrayEquals(str, objArr, objArr2);
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: org.junit.internal.ArrayComparisonFailure */
     @Deprecated
-    public static void assertEquals(Object[] objArr, Object[] objArr2) {
+    public static void assertEquals(Object[] objArr, Object[] objArr2) throws ArrayComparisonFailure {
         assertArrayEquals(objArr, objArr2);
     }
 
@@ -379,8 +391,8 @@ public class Assert {
             Class<?> cls2 = th.getClass();
             String str3 = formatClass(cls2);
             if (str2.equals(str3)) {
-                String str4 = str2 + GherkinLanguageConstants.TAG_PREFIX + Integer.toHexString(System.identityHashCode(cls));
-                str3 = str3 + GherkinLanguageConstants.TAG_PREFIX + Integer.toHexString(System.identityHashCode(cls2));
+                String str4 = str2 + "@" + Integer.toHexString(System.identityHashCode(cls));
+                str3 = str3 + "@" + Integer.toHexString(System.identityHashCode(cls2));
                 str2 = str4;
             }
             AssertionError assertionError = new AssertionError(buildPrefix(str) + format("unexpected exception type thrown;", str2, str3));

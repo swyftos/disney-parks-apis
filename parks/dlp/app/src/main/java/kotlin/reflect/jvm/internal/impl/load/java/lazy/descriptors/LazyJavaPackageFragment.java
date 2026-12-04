@@ -40,15 +40,13 @@ import kotlin.reflect.jvm.internal.impl.utils.DeserializationHelpersKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nLazyJavaPackageFragment.kt\nKotlin\n*S Kotlin\n*F\n+ 1 LazyJavaPackageFragment.kt\norg/jetbrains/kotlin/load/java/lazy/descriptors/LazyJavaPackageFragment\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n+ 3 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,97:1\n1611#2,9:98\n1863#2:107\n1864#2:110\n1620#2:111\n1557#2:112\n1628#2,3:113\n1#3:108\n1#3:109\n*S KotlinDebug\n*F\n+ 1 LazyJavaPackageFragment.kt\norg/jetbrains/kotlin/load/java/lazy/descriptors/LazyJavaPackageFragment\n*L\n47#1:98,9\n47#1:107\n47#1:110\n47#1:111\n56#1:112\n56#1:113,3\n47#1:109\n*E\n"})
 public final class LazyJavaPackageFragment extends PackageFragmentDescriptorImpl {
     static final /* synthetic */ KProperty[] $$delegatedProperties = {Reflection.property1(new PropertyReference1Impl(Reflection.getOrCreateKotlinClass(LazyJavaPackageFragment.class), "binaryClasses", "getBinaryClasses$descriptors_jvm()Ljava/util/Map;")), Reflection.property1(new PropertyReference1Impl(Reflection.getOrCreateKotlinClass(LazyJavaPackageFragment.class), "partToFacade", "getPartToFacade()Ljava/util/HashMap;"))};
     private final Annotations annotations;
     private final NotNullLazyValue binaryClasses$delegate;
-
-    /* JADX INFO: renamed from: c */
-    private final LazyJavaResolverContext f3935c;
+    private final LazyJavaResolverContext c;
     private final JavaPackage jPackage;
     private final JvmMetadataVersion jvmMetadataVersion;
     private final NotNullLazyValue partToFacade$delegate;
@@ -73,14 +71,14 @@ public final class LazyJavaPackageFragment extends PackageFragmentDescriptorImpl
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public LazyJavaPackageFragment(@NotNull LazyJavaResolverContext outerContext, @NotNull JavaPackage jPackage) {
-        super(outerContext.getModule(), jPackage.getFqName());
-        Intrinsics.checkNotNullParameter(outerContext, "outerContext");
-        Intrinsics.checkNotNullParameter(jPackage, "jPackage");
-        this.jPackage = jPackage;
-        LazyJavaResolverContext lazyJavaResolverContextChildForClassOrPackage$default = ContextKt.childForClassOrPackage$default(outerContext, this, null, 0, 6, null);
-        this.f3935c = lazyJavaResolverContextChildForClassOrPackage$default;
-        this.jvmMetadataVersion = DeserializationHelpersKt.jvmMetadataVersionOrDefault(outerContext.getComponents().getDeserializedDescriptorResolver().getComponents().getConfiguration());
+    public LazyJavaPackageFragment(@NotNull LazyJavaResolverContext lazyJavaResolverContext, @NotNull JavaPackage javaPackage) {
+        super(lazyJavaResolverContext.getModule(), javaPackage.getFqName());
+        Intrinsics.checkNotNullParameter(lazyJavaResolverContext, "outerContext");
+        Intrinsics.checkNotNullParameter(javaPackage, "jPackage");
+        this.jPackage = javaPackage;
+        LazyJavaResolverContext lazyJavaResolverContextChildForClassOrPackage$default = ContextKt.childForClassOrPackage$default(lazyJavaResolverContext, this, null, 0, 6, null);
+        this.c = lazyJavaResolverContextChildForClassOrPackage$default;
+        this.jvmMetadataVersion = DeserializationHelpersKt.jvmMetadataVersionOrDefault(lazyJavaResolverContext.getComponents().getDeserializedDescriptorResolver().getComponents().getConfiguration());
         this.binaryClasses$delegate = lazyJavaResolverContextChildForClassOrPackage$default.getStorageManager().createLazyValue(new Function0(this) { // from class: kotlin.reflect.jvm.internal.impl.load.java.lazy.descriptors.LazyJavaPackageFragment$$Lambda$0
             private final LazyJavaPackageFragment arg$0;
 
@@ -88,12 +86,11 @@ public final class LazyJavaPackageFragment extends PackageFragmentDescriptorImpl
                 this.arg$0 = this;
             }
 
-            @Override // kotlin.jvm.functions.Function0
             public Object invoke() {
                 return LazyJavaPackageFragment.binaryClasses_delegate$lambda$2(this.arg$0);
             }
         });
-        this.scope = new JvmPackageScope(lazyJavaResolverContextChildForClassOrPackage$default, jPackage, this);
+        this.scope = new JvmPackageScope(lazyJavaResolverContextChildForClassOrPackage$default, javaPackage, this);
         this.subPackages = lazyJavaResolverContextChildForClassOrPackage$default.getStorageManager().createRecursionTolerantLazyValue(new Function0(this) { // from class: kotlin.reflect.jvm.internal.impl.load.java.lazy.descriptors.LazyJavaPackageFragment$$Lambda$1
             private final LazyJavaPackageFragment arg$0;
 
@@ -101,12 +98,11 @@ public final class LazyJavaPackageFragment extends PackageFragmentDescriptorImpl
                 this.arg$0 = this;
             }
 
-            @Override // kotlin.jvm.functions.Function0
             public Object invoke() {
                 return LazyJavaPackageFragment.subPackages$lambda$3(this.arg$0);
             }
         }, CollectionsKt.emptyList());
-        this.annotations = lazyJavaResolverContextChildForClassOrPackage$default.getComponents().getJavaTypeEnhancementState().getDisabledDefaultAnnotations() ? Annotations.Companion.getEMPTY() : LazyJavaAnnotationsKt.resolveAnnotations(lazyJavaResolverContextChildForClassOrPackage$default, jPackage);
+        this.annotations = lazyJavaResolverContextChildForClassOrPackage$default.getComponents().getJavaTypeEnhancementState().getDisabledDefaultAnnotations() ? Annotations.Companion.getEMPTY() : LazyJavaAnnotationsKt.resolveAnnotations(lazyJavaResolverContextChildForClassOrPackage$default, javaPackage);
         this.partToFacade$delegate = lazyJavaResolverContextChildForClassOrPackage$default.getStorageManager().createLazyValue(new Function0(this) { // from class: kotlin.reflect.jvm.internal.impl.load.java.lazy.descriptors.LazyJavaPackageFragment$$Lambda$2
             private final LazyJavaPackageFragment arg$0;
 
@@ -114,7 +110,6 @@ public final class LazyJavaPackageFragment extends PackageFragmentDescriptorImpl
                 this.arg$0 = this;
             }
 
-            @Override // kotlin.jvm.functions.Function0
             public Object invoke() {
                 return LazyJavaPackageFragment.partToFacade_delegate$lambda$4(this.arg$0);
             }
@@ -128,7 +123,7 @@ public final class LazyJavaPackageFragment extends PackageFragmentDescriptorImpl
 
     /* JADX INFO: Access modifiers changed from: private */
     public static final Map binaryClasses_delegate$lambda$2(LazyJavaPackageFragment lazyJavaPackageFragment) {
-        PackagePartProvider packagePartProvider = lazyJavaPackageFragment.f3935c.getComponents().getPackagePartProvider();
+        PackagePartProvider packagePartProvider = lazyJavaPackageFragment.c.getComponents().getPackagePartProvider();
         String strAsString = lazyJavaPackageFragment.getFqName().asString();
         Intrinsics.checkNotNullExpressionValue(strAsString, "asString(...)");
         List<String> listFindPackageParts = packagePartProvider.findPackageParts(strAsString);
@@ -137,10 +132,10 @@ public final class LazyJavaPackageFragment extends PackageFragmentDescriptorImpl
             ClassId.Companion companion = ClassId.Companion;
             FqName fqNameForTopLevelClassMaybeWithDollars = JvmClassName.byInternalName(str).getFqNameForTopLevelClassMaybeWithDollars();
             Intrinsics.checkNotNullExpressionValue(fqNameForTopLevelClassMaybeWithDollars, "getFqNameForTopLevelClassMaybeWithDollars(...)");
-            KotlinJvmBinaryClass kotlinJvmBinaryClassFindKotlinClass = KotlinClassFinderKt.findKotlinClass(lazyJavaPackageFragment.f3935c.getComponents().getKotlinClassFinder(), companion.topLevel(fqNameForTopLevelClassMaybeWithDollars), lazyJavaPackageFragment.jvmMetadataVersion);
-            Pair pairM1842to = kotlinJvmBinaryClassFindKotlinClass != null ? TuplesKt.m1842to(str, kotlinJvmBinaryClassFindKotlinClass) : null;
-            if (pairM1842to != null) {
-                arrayList.add(pairM1842to);
+            KotlinJvmBinaryClass kotlinJvmBinaryClassFindKotlinClass = KotlinClassFinderKt.findKotlinClass(lazyJavaPackageFragment.c.getComponents().getKotlinClassFinder(), companion.topLevel(fqNameForTopLevelClassMaybeWithDollars), lazyJavaPackageFragment.jvmMetadataVersion);
+            Pair pair = kotlinJvmBinaryClassFindKotlinClass != null ? TuplesKt.to(str, kotlinJvmBinaryClassFindKotlinClass) : null;
+            if (pair != null) {
+                arrayList.add(pair);
             }
         }
         return MapsKt.toMap(arrayList);
@@ -169,9 +164,9 @@ public final class LazyJavaPackageFragment extends PackageFragmentDescriptorImpl
     }
 
     @Nullable
-    public final ClassDescriptor findClassifierByJavaClass$descriptors_jvm(@NotNull JavaClass jClass) {
-        Intrinsics.checkNotNullParameter(jClass, "jClass");
-        return this.scope.getJavaScope$descriptors_jvm().findClassifierByJavaClass$descriptors_jvm(jClass);
+    public final ClassDescriptor findClassifierByJavaClass$descriptors_jvm(@NotNull JavaClass javaClass) {
+        Intrinsics.checkNotNullParameter(javaClass, "jClass");
+        return this.scope.getJavaScope$descriptors_jvm().findClassifierByJavaClass$descriptors_jvm(javaClass);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -205,7 +200,7 @@ public final class LazyJavaPackageFragment extends PackageFragmentDescriptorImpl
     @Override // kotlin.reflect.jvm.internal.impl.descriptors.impl.PackageFragmentDescriptorImpl, kotlin.reflect.jvm.internal.impl.descriptors.impl.DeclarationDescriptorImpl
     @NotNull
     public String toString() {
-        return "Lazy Java package fragment: " + getFqName() + " of module " + this.f3935c.getComponents().getModule();
+        return "Lazy Java package fragment: " + getFqName() + " of module " + this.c.getComponents().getModule();
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.descriptors.impl.PackageFragmentDescriptorImpl, kotlin.reflect.jvm.internal.impl.descriptors.impl.DeclarationDescriptorNonRootImpl, kotlin.reflect.jvm.internal.impl.descriptors.DeclarationDescriptorWithSource

@@ -2,7 +2,9 @@ package com.microsoft.appcenter.ingestion.models;
 
 import com.microsoft.appcenter.ingestion.models.json.JSONDateUtils;
 import com.microsoft.appcenter.ingestion.models.json.JSONUtils;
+import com.microsoft.appcenter.ingestion.models.properties.BooleanTypedProperty;
 import com.microsoft.appcenter.ingestion.models.properties.DateTimeTypedProperty;
+import com.microsoft.appcenter.ingestion.models.properties.StringTypedProperty;
 import com.urbanairship.analytics.CustomEvent;
 import java.util.Date;
 import java.util.HashMap;
@@ -12,7 +14,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 import org.json.JSONStringer;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class CustomPropertiesLog extends AbstractLog {
     public static final String TYPE = "customProperties";
     private Map properties;
@@ -32,7 +34,7 @@ public class CustomPropertiesLog extends AbstractLog {
         if (string.equals("clear")) {
             return null;
         }
-        if (string.equals("boolean")) {
+        if (string.equals(BooleanTypedProperty.TYPE)) {
             return Boolean.valueOf(jSONObject.getBoolean("value"));
         }
         if (string.equals("number")) {
@@ -45,7 +47,7 @@ public class CustomPropertiesLog extends AbstractLog {
         if (string.equals(DateTimeTypedProperty.TYPE)) {
             return JSONDateUtils.toDate(jSONObject.getString("value"));
         }
-        if (string.equals("string")) {
+        if (string.equals(StringTypedProperty.TYPE)) {
             return jSONObject.getString("value");
         }
         throw new JSONException("Invalid value type");
@@ -72,7 +74,7 @@ public class CustomPropertiesLog extends AbstractLog {
             return;
         }
         if (obj instanceof Boolean) {
-            JSONUtils.write(jSONStringer, "type", "boolean");
+            JSONUtils.write(jSONStringer, "type", BooleanTypedProperty.TYPE);
             JSONUtils.write(jSONStringer, "value", obj);
             return;
         }
@@ -84,7 +86,7 @@ public class CustomPropertiesLog extends AbstractLog {
             JSONUtils.write(jSONStringer, "value", JSONDateUtils.toString((Date) obj));
         } else {
             if (obj instanceof String) {
-                JSONUtils.write(jSONStringer, "type", "string");
+                JSONUtils.write(jSONStringer, "type", StringTypedProperty.TYPE);
                 JSONUtils.write(jSONStringer, "value", obj);
                 return;
             }

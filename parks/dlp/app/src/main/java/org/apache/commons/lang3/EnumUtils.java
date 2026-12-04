@@ -14,7 +14,7 @@ import java.util.function.ToIntFunction;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class EnumUtils {
     private static Class asEnum(Class cls) {
         Objects.requireNonNull(cls, "EnumClass must be defined.");
@@ -198,7 +198,7 @@ public class EnumUtils {
     }
 
     public static <T> Stream<T> stream(Class<T> cls) {
-        return cls != null ? org.apache.commons.lang3.stream.Streams.m1973of(cls.getEnumConstants()) : Stream.empty();
+        return cls != null ? org.apache.commons.lang3.stream.Streams.of(cls.getEnumConstants()) : Stream.empty();
     }
 
     @Deprecated

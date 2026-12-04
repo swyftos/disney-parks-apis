@@ -10,28 +10,22 @@ import org.bouncycastle.asn1.DEROctetString;
 import org.bouncycastle.asn1.DERSequence;
 import org.bouncycastle.pqc.math.linearalgebra.GF2Matrix;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class McEliecePublicKey extends ASN1Object {
-
-    /* JADX INFO: renamed from: g */
-    private final GF2Matrix f4812g;
-
-    /* JADX INFO: renamed from: n */
-    private final int f4813n;
-
-    /* JADX INFO: renamed from: t */
-    private final int f4814t;
+    private final GF2Matrix g;
+    private final int n;
+    private final int t;
 
     public McEliecePublicKey(int i, int i2, GF2Matrix gF2Matrix) {
-        this.f4813n = i;
-        this.f4814t = i2;
-        this.f4812g = new GF2Matrix(gF2Matrix);
+        this.n = i;
+        this.t = i2;
+        this.g = new GF2Matrix(gF2Matrix);
     }
 
     private McEliecePublicKey(ASN1Sequence aSN1Sequence) {
-        this.f4813n = ((ASN1Integer) aSN1Sequence.getObjectAt(0)).intValueExact();
-        this.f4814t = ((ASN1Integer) aSN1Sequence.getObjectAt(1)).intValueExact();
-        this.f4812g = new GF2Matrix(((ASN1OctetString) aSN1Sequence.getObjectAt(2)).getOctets());
+        this.n = ((ASN1Integer) aSN1Sequence.getObjectAt(0)).intValueExact();
+        this.t = ((ASN1Integer) aSN1Sequence.getObjectAt(1)).intValueExact();
+        this.g = new GF2Matrix(((ASN1OctetString) aSN1Sequence.getObjectAt(2)).getOctets());
     }
 
     public static McEliecePublicKey getInstance(Object obj) {
@@ -45,23 +39,23 @@ public class McEliecePublicKey extends ASN1Object {
     }
 
     public GF2Matrix getG() {
-        return new GF2Matrix(this.f4812g);
+        return new GF2Matrix(this.g);
     }
 
     public int getN() {
-        return this.f4813n;
+        return this.n;
     }
 
     public int getT() {
-        return this.f4814t;
+        return this.t;
     }
 
     @Override // org.bouncycastle.asn1.ASN1Object, org.bouncycastle.asn1.ASN1Encodable
     public ASN1Primitive toASN1Primitive() {
         ASN1EncodableVector aSN1EncodableVector = new ASN1EncodableVector();
-        aSN1EncodableVector.add(new ASN1Integer(this.f4813n));
-        aSN1EncodableVector.add(new ASN1Integer(this.f4814t));
-        aSN1EncodableVector.add(new DEROctetString(this.f4812g.getEncoded()));
+        aSN1EncodableVector.add(new ASN1Integer(this.n));
+        aSN1EncodableVector.add(new ASN1Integer(this.t));
+        aSN1EncodableVector.add(new DEROctetString(this.g.getEncoded()));
         return new DERSequence(aSN1EncodableVector);
     }
 }

@@ -29,7 +29,7 @@ import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
 import org.xml.sax.XMLReader;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class AbstractUnmarshallerImpl implements Unmarshaller {
     private ValidationEventHandler eventHandler = new DefaultValidationEventHandler();
     protected boolean validating = false;
@@ -237,7 +237,7 @@ public abstract class AbstractUnmarshallerImpl implements Unmarshaller {
     }
 
     @Override // javax.xml.bind.Unmarshaller
-    public <A extends XmlAdapter> void setAdapter(Class<A> cls, A a2) {
+    public <A extends XmlAdapter> void setAdapter(Class<A> cls, A a) {
         throw new UnsupportedOperationException();
     }
 

@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageLite<MessageType, BuilderType>, BuilderType extends Builder<MessageType, BuilderType>> extends AbstractMessageLite<MessageType, BuilderType> {
     private static final int MEMOIZED_SERIALIZED_SIZE_MASK = Integer.MAX_VALUE;
     private static final int MUTABLE_FLAG_MASK = Integer.MIN_VALUE;
@@ -48,7 +48,7 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
     protected abstract Object dynamicMethod(MethodToInvoke methodToInvoke, Object obj, Object obj2);
 
     boolean isMutable() {
-        return (this.memoizedSerializedSize & Integer.MIN_VALUE) != 0;
+        return (this.memoizedSerializedSize & MUTABLE_FLAG_MASK) != 0;
     }
 
     void markImmutable() {
@@ -187,7 +187,7 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
         if (i < 0) {
             throw new IllegalStateException("serialized size must be non-negative, was " + i);
         }
-        this.memoizedSerializedSize = (i & Integer.MAX_VALUE) | (this.memoizedSerializedSize & Integer.MIN_VALUE);
+        this.memoizedSerializedSize = (i & Integer.MAX_VALUE) | (this.memoizedSerializedSize & MUTABLE_FLAG_MASK);
     }
 
     @Override // com.google.protobuf.MessageLite
@@ -306,7 +306,7 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
 
         @Override // com.google.protobuf.AbstractMessageLite.Builder
         /* JADX INFO: renamed from: clone, reason: merged with bridge method [inline-methods] */
-        public BuilderType mo4747clone() {
+        public BuilderType mo260clone() {
             BuilderType buildertype = (BuilderType) getDefaultInstanceForType().newBuilderForType();
             buildertype.instance = (MessageType) buildPartial();
             return buildertype;
@@ -409,7 +409,7 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
 
         protected final void mergeExtensionFields(MessageType messagetype) {
             if (this.extensions.isImmutable()) {
-                this.extensions = this.extensions.m4759clone();
+                this.extensions = this.extensions.m272clone();
             }
             this.extensions.mergeFrom(messagetype.extensions);
         }
@@ -463,7 +463,7 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
                 }
                 codedInputStream.popLimit(iPushLimit);
             } else {
-                int i3 = C43221.$SwitchMap$com$google$protobuf$WireFormat$JavaType[generatedExtension.descriptor.getLiteJavaType().ordinal()];
+                int i3 = AnonymousClass1.$SwitchMap$com$google$protobuf$WireFormat$JavaType[generatedExtension.descriptor.getLiteJavaType().ordinal()];
                 if (i3 == 1) {
                     MessageLite.Builder builder = (generatedExtension.descriptor.isRepeated() || (messageLite = (MessageLite) this.extensions.getField(generatedExtension.descriptor)) == null) ? null : messageLite.toBuilder();
                     if (builder == null) {
@@ -558,7 +558,7 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
 
         FieldSet ensureExtensionsAreMutable() {
             if (this.extensions.isImmutable()) {
-                this.extensions = this.extensions.m4759clone();
+                this.extensions = this.extensions.m272clone();
             }
             return this.extensions;
         }
@@ -610,7 +610,7 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
             private final boolean messageSetWireFormat;
             private Map.Entry next;
 
-            /* synthetic */ ExtensionWriter(ExtendableMessage extendableMessage, boolean z, C43221 c43221) {
+            /* synthetic */ ExtensionWriter(ExtendableMessage extendableMessage, boolean z, AnonymousClass1 anonymousClass1) {
                 this(z);
             }
 
@@ -661,8 +661,8 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
         }
     }
 
-    /* JADX INFO: renamed from: com.google.protobuf.GeneratedMessageLite$1 */
-    static /* synthetic */ class C43221 {
+    /* JADX INFO: renamed from: com.google.protobuf.GeneratedMessageLite$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$WireFormat$JavaType;
 
         static {
@@ -689,7 +689,7 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
             super.copyOnWriteInternal();
             if (((ExtendableMessage) this.instance).extensions != FieldSet.emptySet()) {
                 MessageType messagetype = this.instance;
-                ((ExtendableMessage) messagetype).extensions = ((ExtendableMessage) messagetype).extensions.m4759clone();
+                ((ExtendableMessage) messagetype).extensions = ((ExtendableMessage) messagetype).extensions.m272clone();
             }
         }
 
@@ -698,7 +698,7 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
             if (!fieldSet.isImmutable()) {
                 return fieldSet;
             }
-            FieldSet fieldSetClone = fieldSet.m4759clone();
+            FieldSet fieldSetClone = fieldSet.m272clone();
             ((ExtendableMessage) this.instance).extensions = fieldSetClone;
             return fieldSetClone;
         }
@@ -954,8 +954,7 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
         private final Class messageClass;
         private final String messageClassName;
 
-        /* JADX INFO: renamed from: of */
-        public static SerializedForm m1682of(MessageLite messageLite) {
+        public static SerializedForm of(MessageLite messageLite) {
             return new SerializedForm(messageLite);
         }
 
@@ -1071,8 +1070,7 @@ public abstract class GeneratedMessageLite<MessageType extends GeneratedMessageL
         return protobufList.mutableCopyWithCapacity2(size == 0 ? 10 : size * 2);
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    public static class DefaultInstanceBasedParser<T extends GeneratedMessageLite<T, ?>> extends AbstractParser<T> {
+    protected static class DefaultInstanceBasedParser<T extends GeneratedMessageLite<T, ?>> extends AbstractParser<T> {
         private final GeneratedMessageLite defaultInstance;
 
         public DefaultInstanceBasedParser(T t) {

@@ -7,7 +7,7 @@ import org.junit.runner.Description;
 import org.junit.runners.model.MultipleFailureException;
 import org.junit.runners.model.Statement;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class TestWatcher implements TestRule {
     protected void failed(Throwable th, Description description) {
     }
@@ -36,19 +36,19 @@ public abstract class TestWatcher implements TestRule {
                     try {
                         statement.evaluate();
                         TestWatcher.this.succeededQuietly(description, arrayList);
-                    } catch (AssumptionViolatedException e) {
-                        arrayList.add(e);
-                        TestWatcher.this.skippedQuietly(e, description, arrayList);
                     } catch (Throwable th) {
-                        arrayList.add(th);
-                        TestWatcher.this.failedQuietly(th, description, arrayList);
+                        TestWatcher.this.finishedQuietly(description, arrayList);
+                        throw th;
                     }
-                    TestWatcher.this.finishedQuietly(description, arrayList);
-                    MultipleFailureException.assertEmpty(arrayList);
+                } catch (AssumptionViolatedException e) {
+                    arrayList.add(e);
+                    TestWatcher.this.skippedQuietly(e, description, arrayList);
                 } catch (Throwable th2) {
-                    TestWatcher.this.finishedQuietly(description, arrayList);
-                    throw th2;
+                    arrayList.add(th2);
+                    TestWatcher.this.failedQuietly(th2, description, arrayList);
                 }
+                TestWatcher.this.finishedQuietly(description, arrayList);
+                MultipleFailureException.assertEmpty(arrayList);
             }
         };
     }

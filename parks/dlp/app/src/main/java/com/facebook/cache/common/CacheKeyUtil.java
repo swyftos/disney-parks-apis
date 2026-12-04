@@ -1,5 +1,6 @@
 package com.facebook.cache.common;
 
+import com.disney.id.android.crypto.BasicCrypto;
 import com.facebook.common.util.SecureHashUtil;
 import java.io.UnsupportedEncodingException;
 import java.nio.charset.Charset;
@@ -10,8 +11,8 @@ import kotlin.jvm.JvmStatic;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes3.dex */
-@Metadata(m1835d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\bÆ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0016\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u00052\u0006\u0010\u0007\u001a\u00020\bH\u0007J\u0010\u0010\t\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\bH\u0007J\u0010\u0010\n\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\bH\u0002¨\u0006\u000b"}, m1836d2 = {"Lcom/facebook/cache/common/CacheKeyUtil;", "", "<init>", "()V", "getResourceIds", "", "", "key", "Lcom/facebook/cache/common/CacheKey;", "getFirstResourceId", "secureHashKey", "imagepipeline-base_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
+@Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\bÆ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0016\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u00052\u0006\u0010\u0007\u001a\u00020\bH\u0007J\u0010\u0010\t\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\bH\u0007J\u0010\u0010\n\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\bH\u0002¨\u0006\u000b"}, d2 = {"Lcom/facebook/cache/common/CacheKeyUtil;", "", "<init>", "()V", "getResourceIds", "", "", BasicCrypto.KEY_STORAGE_KEY, "Lcom/facebook/cache/common/CacheKey;", "getFirstResourceId", "secureHashKey", "imagepipeline-base_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
 public final class CacheKeyUtil {
 
     @NotNull
@@ -24,7 +25,7 @@ public final class CacheKeyUtil {
     @NotNull
     public static final List<String> getResourceIds(@NotNull CacheKey key) {
         ArrayList arrayList;
-        Intrinsics.checkNotNullParameter(key, "key");
+        Intrinsics.checkNotNullParameter(key, BasicCrypto.KEY_STORAGE_KEY);
         try {
             if (key instanceof MultiCacheKey) {
                 List<CacheKey> cacheKeys = ((MultiCacheKey) key).getCacheKeys();
@@ -50,7 +51,7 @@ public final class CacheKeyUtil {
     @JvmStatic
     @NotNull
     public static final String getFirstResourceId(@NotNull CacheKey key) {
-        Intrinsics.checkNotNullParameter(key, "key");
+        Intrinsics.checkNotNullParameter(key, BasicCrypto.KEY_STORAGE_KEY);
         try {
             if (key instanceof MultiCacheKey) {
                 List<CacheKey> cacheKeys = ((MultiCacheKey) key).getCacheKeys();

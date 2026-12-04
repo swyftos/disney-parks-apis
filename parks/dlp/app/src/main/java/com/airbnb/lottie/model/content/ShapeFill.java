@@ -2,6 +2,7 @@ package com.airbnb.lottie.model.content;
 
 import android.graphics.Path;
 import androidx.annotation.Nullable;
+import ch.qos.logback.core.CoreConstants;
 import com.airbnb.lottie.LottieComposition;
 import com.airbnb.lottie.LottieDrawable;
 import com.airbnb.lottie.animation.content.Content;
@@ -10,7 +11,7 @@ import com.airbnb.lottie.model.animatable.AnimatableColorValue;
 import com.airbnb.lottie.model.animatable.AnimatableIntegerValue;
 import com.airbnb.lottie.model.layer.BaseLayer;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ShapeFill implements ContentModel {
     private final AnimatableColorValue color;
     private final boolean fillEnabled;
@@ -56,6 +57,6 @@ public class ShapeFill implements ContentModel {
     }
 
     public String toString() {
-        return "ShapeFill{color=, fillEnabled=" + this.fillEnabled + '}';
+        return "ShapeFill{color=, fillEnabled=" + this.fillEnabled + CoreConstants.CURLY_RIGHT;
     }
 }

@@ -4,10 +4,11 @@ import java.io.EOFException;
 import java.io.IOException;
 import java.io.InputStream;
 import okio.Utf8;
+import org.apache.commons.codec.language.Soundex;
 import org.bouncycastle.util.StringList;
 import org.bouncycastle.util.Strings;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ArmoredInputStream extends InputStream {
     private static final byte[] decodingTable = new byte[128];
     int bufPtr;
@@ -17,9 +18,7 @@ public class ArmoredInputStream extends InputStream {
     boolean hasHeaders;
     String header;
     StringList headerList;
-
-    /* JADX INFO: renamed from: in */
-    InputStream f4089in;
+    InputStream in;
     boolean isEndOfStream;
     int lastC;
     boolean newLineFound;
@@ -68,7 +67,7 @@ public class ArmoredInputStream extends InputStream {
         this.restart = false;
         this.headerList = Strings.newList();
         this.lastC = 0;
-        this.f4089in = inputStream;
+        this.in = inputStream;
         this.hasHeaders = z;
         if (z) {
             parseHeaders();
@@ -124,7 +123,7 @@ public class ArmoredInputStream extends InputStream {
         if (!this.restart) {
             i = 0;
             while (true) {
-                int i2 = this.f4089in.read();
+                int i2 = this.in.read();
                 if (i2 < 0) {
                     z = false;
                     break;
@@ -142,12 +141,12 @@ public class ArmoredInputStream extends InputStream {
         if (z) {
             StringBuffer stringBuffer = new StringBuffer("-");
             if (this.restart) {
-                stringBuffer.append('-');
+                stringBuffer.append(Soundex.SILENT_MARKER);
             }
             boolean z2 = false;
             boolean z3 = false;
             while (true) {
-                int i3 = this.f4089in.read();
+                int i3 = this.in.read();
                 if (i3 >= 0) {
                     if (i == 13 && i3 == 10) {
                         z3 = true;
@@ -175,7 +174,7 @@ public class ArmoredInputStream extends InputStream {
                 }
             }
             if (z3) {
-                this.f4089in.read();
+                this.in.read();
             }
         }
         if (this.headerList.size() > 0) {
@@ -189,7 +188,7 @@ public class ArmoredInputStream extends InputStream {
     private int readIgnoreSpace() throws IOException {
         int i;
         while (true) {
-            i = this.f4089in.read();
+            i = this.in.read();
             if (i != 32 && i != 9) {
                 break;
             }
@@ -202,12 +201,12 @@ public class ArmoredInputStream extends InputStream {
 
     @Override // java.io.InputStream
     public int available() throws IOException {
-        return this.f4089in.available();
+        return this.in.available();
     }
 
     @Override // java.io.InputStream, java.io.Closeable, java.lang.AutoCloseable
     public void close() throws IOException {
-        this.f4089in.close();
+        this.in.close();
     }
 
     public String getArmorHeaderLine() {
@@ -243,18 +242,18 @@ public class ArmoredInputStream extends InputStream {
             this.start = false;
         }
         if (this.clearText) {
-            int i2 = this.f4089in.read();
+            int i2 = this.in.read();
             if (i2 == 13 || (i2 == 10 && this.lastC != 13)) {
                 this.newLineFound = true;
             } else {
                 if (this.newLineFound && i2 == 45) {
-                    i2 = this.f4089in.read();
+                    i2 = this.in.read();
                     if (i2 == 45) {
                         this.clearText = false;
                         this.start = true;
                         this.restart = true;
                     } else {
-                        i2 = this.f4089in.read();
+                        i2 = this.in.read();
                     }
                 } else if (i2 != 10 && this.lastC != 13) {
                 }
@@ -295,7 +294,7 @@ public class ArmoredInputStream extends InputStream {
                 }
                 if (ignoreSpace == 45) {
                     do {
-                        i = this.f4089in.read();
+                        i = this.in.read();
                         if (i < 0 || i == 10) {
                             break;
                         }

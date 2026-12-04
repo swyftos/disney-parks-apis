@@ -2,16 +2,13 @@ package com.urbanairship.analytics;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import com.google.android.gms.actions.SearchIntents;
 import java.math.BigDecimal;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class SearchEventTemplate {
     private String category;
     private final String eventName;
-
-    /* JADX INFO: renamed from: id */
-    private String f3715id;
+    private String id;
     private String query;
     private long total_results;
     private String type;
@@ -22,7 +19,7 @@ public class SearchEventTemplate {
     }
 
     public static SearchEventTemplate newSearchTemplate() {
-        return new SearchEventTemplate("search");
+        return new SearchEventTemplate(com.urbanairship.analytics.templates.SearchEventTemplate.TEMPLATE_NAME);
     }
 
     @NonNull
@@ -70,7 +67,7 @@ public class SearchEventTemplate {
 
     @NonNull
     public SearchEventTemplate setId(String str) {
-        this.f3715id = str;
+        this.id = str;
         return this;
     }
 
@@ -96,18 +93,18 @@ public class SearchEventTemplate {
         }
         String str2 = this.query;
         if (str2 != null) {
-            builderNewBuilder.addProperty(SearchIntents.EXTRA_QUERY, str2);
+            builderNewBuilder.addProperty("query", str2);
         }
         String str3 = this.category;
         if (str3 != null) {
             builderNewBuilder.addProperty("category", str3);
         }
-        String str4 = this.f3715id;
+        String str4 = this.id;
         if (str4 != null) {
             builderNewBuilder.addProperty("id", str4);
         }
         builderNewBuilder.addProperty("total_results", this.total_results);
-        builderNewBuilder.setTemplateType("search");
+        builderNewBuilder.setTemplateType(com.urbanairship.analytics.templates.SearchEventTemplate.TEMPLATE_NAME);
         return builderNewBuilder.build();
     }
 }

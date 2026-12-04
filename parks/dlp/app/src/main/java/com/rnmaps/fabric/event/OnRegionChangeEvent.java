@@ -6,8 +6,9 @@ import com.facebook.react.bridge.WritableNativeMap;
 import com.facebook.react.uimanager.events.Event;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.LatLngBounds;
+import com.tagcommander.lib.p000serverside.schemas.TCEventPropertiesNames;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class OnRegionChangeEvent extends Event<OnRegionChangeEvent> {
     public static final String EVENT_NAME = "topRegionChange";
     private final WritableMap payload;
@@ -26,20 +27,17 @@ public class OnRegionChangeEvent extends Event<OnRegionChangeEvent> {
         writableNativeMap2.putDouble("longitude", center.longitude);
         writableNativeMap2.putDouble("latitudeDelta", latLngBounds.northeast.latitude - latLngBounds.southwest.latitude);
         writableNativeMap2.putDouble("longitudeDelta", latLngBounds.northeast.longitude - latLngBounds.southwest.longitude);
-        writableNativeMap.putMap("region", writableNativeMap2);
+        writableNativeMap.putMap(TCEventPropertiesNames.TCD_REGION, writableNativeMap2);
         writableNativeMap.putBoolean("isGesture", z2);
         return writableNativeMap;
     }
 
-    @Override // com.facebook.react.uimanager.events.Event
     @NonNull
     public String getEventName() {
         return EVENT_NAME;
     }
 
-    @Override // com.facebook.react.uimanager.events.Event
-    /* JADX INFO: renamed from: getEventData */
-    protected WritableMap getData() {
+    protected WritableMap getEventData() {
         return this.payload;
     }
 }

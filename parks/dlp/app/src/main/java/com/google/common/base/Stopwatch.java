@@ -1,11 +1,10 @@
 package com.google.common.base;
 
-import androidx.media3.exoplayer.upstream.CmcdData;
 import com.google.common.annotations.GwtCompatible;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible(emulated = true)
 public final class Stopwatch {
     private long elapsedNanos;
@@ -105,8 +104,8 @@ public final class Stopwatch {
         return timeUnit7.convert(j, timeUnit2) > 0 ? timeUnit7 : timeUnit2;
     }
 
-    /* JADX INFO: renamed from: com.google.common.base.Stopwatch$1 */
-    static /* synthetic */ class C37721 {
+    /* JADX INFO: renamed from: com.google.common.base.Stopwatch$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$java$util$concurrent$TimeUnit;
 
         static {
@@ -144,7 +143,7 @@ public final class Stopwatch {
     }
 
     private static String abbreviate(TimeUnit timeUnit) {
-        switch (C37721.$SwitchMap$java$util$concurrent$TimeUnit[timeUnit.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$java$util$concurrent$TimeUnit[timeUnit.ordinal()]) {
             case 1:
                 return "ns";
             case 2:
@@ -152,7 +151,7 @@ public final class Stopwatch {
             case 3:
                 return "ms";
             case 4:
-                return CmcdData.Factory.STREAMING_FORMAT_SS;
+                return "s";
             case 5:
                 return "min";
             case 6:

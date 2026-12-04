@@ -3,7 +3,7 @@ package com.urbanairship.audience;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class AudienceOverridesProvider$contactOverrides$1 extends ContinuationImpl {
     Object L$0;
     int label;
@@ -16,7 +16,6 @@ final class AudienceOverridesProvider$contactOverrides$1 extends ContinuationImp
         this.this$0 = audienceOverridesProvider;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         this.result = obj;
         this.label |= Integer.MIN_VALUE;

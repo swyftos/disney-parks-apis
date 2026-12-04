@@ -1,5 +1,6 @@
 package org.bouncycastle.jcajce.provider.symmetric;
 
+import org.bouncycastle.asn1.eac.CertificateHolderAuthorization;
 import org.bouncycastle.asn1.gnu.GNUObjectIdentifiers;
 import org.bouncycastle.crypto.BlockCipher;
 import org.bouncycastle.crypto.BufferedBlockCipher;
@@ -19,7 +20,7 @@ import org.bouncycastle.jcajce.provider.symmetric.util.BaseMac;
 import org.bouncycastle.jcajce.provider.symmetric.util.BlockCipherProvider;
 import org.bouncycastle.jcajce.provider.symmetric.util.IvAlgorithmParameters;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class Serpent {
 
     public static class AlgParams extends IvAlgorithmParameters {
@@ -54,7 +55,7 @@ public final class Serpent {
 
     public static class KeyGen extends BaseKeyGenerator {
         public KeyGen() {
-            super("Serpent", 192, new CipherKeyGenerator());
+            super("Serpent", CertificateHolderAuthorization.CVCA, new CipherKeyGenerator());
         }
     }
 
@@ -135,7 +136,7 @@ public final class Serpent {
 
     public static class TKeyGen extends BaseKeyGenerator {
         public TKeyGen() {
-            super("Tnepres", 192, new CipherKeyGenerator());
+            super("Tnepres", CertificateHolderAuthorization.CVCA, new CipherKeyGenerator());
         }
     }
 

@@ -17,8 +17,10 @@ import javax.crypto.Mac;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
 import okio.internal.ResourceFileSystem;
+import okio.internal.ZipFilesKt;
+import org.bouncycastle.cms.CMSAttributeTableGenerator;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 abstract /* synthetic */ class Okio__JvmOkioKt {
     private static final Logger logger = Logger.getLogger("okio.Okio");
 
@@ -75,18 +77,18 @@ abstract /* synthetic */ class Okio__JvmOkioKt {
         return new InputStreamSource(new FileInputStream(file), Timeout.NONE);
     }
 
-    public static final Sink sink(java.nio.file.Path path, OpenOption... options) throws IOException {
+    public static final Sink sink(java.nio.file.Path path, OpenOption... openOptionArr) throws IOException {
         Intrinsics.checkNotNullParameter(path, "<this>");
-        Intrinsics.checkNotNullParameter(options, "options");
-        OutputStream outputStreamNewOutputStream = Files.newOutputStream(path, (OpenOption[]) Arrays.copyOf(options, options.length));
+        Intrinsics.checkNotNullParameter(openOptionArr, "options");
+        OutputStream outputStreamNewOutputStream = Files.newOutputStream(path, (OpenOption[]) Arrays.copyOf(openOptionArr, openOptionArr.length));
         Intrinsics.checkNotNullExpressionValue(outputStreamNewOutputStream, "newOutputStream(...)");
         return Okio.sink(outputStreamNewOutputStream);
     }
 
-    public static final Source source(java.nio.file.Path path, OpenOption... options) throws IOException {
+    public static final Source source(java.nio.file.Path path, OpenOption... openOptionArr) throws IOException {
         Intrinsics.checkNotNullParameter(path, "<this>");
-        Intrinsics.checkNotNullParameter(options, "options");
-        InputStream inputStreamNewInputStream = Files.newInputStream(path, (OpenOption[]) Arrays.copyOf(options, options.length));
+        Intrinsics.checkNotNullParameter(openOptionArr, "options");
+        InputStream inputStreamNewInputStream = Files.newInputStream(path, (OpenOption[]) Arrays.copyOf(openOptionArr, openOptionArr.length));
         Intrinsics.checkNotNullExpressionValue(inputStreamNewInputStream, "newInputStream(...)");
         return Okio.source(inputStreamNewInputStream);
     }
@@ -115,16 +117,22 @@ abstract /* synthetic */ class Okio__JvmOkioKt {
         return new HashingSource(source, mac);
     }
 
-    public static final HashingSink hashingSink(Sink sink, MessageDigest digest) {
+    public static final HashingSink hashingSink(Sink sink, MessageDigest messageDigest) {
         Intrinsics.checkNotNullParameter(sink, "<this>");
-        Intrinsics.checkNotNullParameter(digest, "digest");
-        return new HashingSink(sink, digest);
+        Intrinsics.checkNotNullParameter(messageDigest, CMSAttributeTableGenerator.DIGEST);
+        return new HashingSink(sink, messageDigest);
     }
 
-    public static final HashingSource hashingSource(Source source, MessageDigest digest) {
+    public static final HashingSource hashingSource(Source source, MessageDigest messageDigest) {
         Intrinsics.checkNotNullParameter(source, "<this>");
-        Intrinsics.checkNotNullParameter(digest, "digest");
-        return new HashingSource(source, digest);
+        Intrinsics.checkNotNullParameter(messageDigest, CMSAttributeTableGenerator.DIGEST);
+        return new HashingSource(source, messageDigest);
+    }
+
+    public static final FileSystem openZip(FileSystem fileSystem, Path path) {
+        Intrinsics.checkNotNullParameter(fileSystem, "<this>");
+        Intrinsics.checkNotNullParameter(path, "zipPath");
+        return ZipFilesKt.openZip$default(path, fileSystem, null, 4, null);
     }
 
     public static final FileSystem asResourceFileSystem(ClassLoader classLoader) {

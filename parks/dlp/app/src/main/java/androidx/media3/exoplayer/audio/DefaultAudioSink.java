@@ -16,9 +16,10 @@ import androidx.annotation.RequiresApi;
 import androidx.emoji2.text.ConcurrencyHelpers$$ExternalSyntheticLambda0;
 import androidx.media3.common.AudioAttributes;
 import androidx.media3.common.AuxEffectInfo;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.Format;
 import androidx.media3.common.MimeTypes;
+import androidx.media3.common.PlaybackException;
 import androidx.media3.common.PlaybackParameters;
 import androidx.media3.common.audio.AudioProcessingPipeline;
 import androidx.media3.common.audio.AudioProcessor;
@@ -36,7 +37,6 @@ import androidx.media3.extractor.Ac4Util;
 import androidx.media3.extractor.DtsUtil;
 import androidx.media3.extractor.MpegAudioUtil;
 import androidx.media3.extractor.OpusUtil;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.UnmodifiableIterator;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
@@ -51,7 +51,7 @@ import java.util.ArrayDeque;
 import java.util.Objects;
 import java.util.concurrent.ExecutorService;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class DefaultAudioSink implements AudioSink {
     public static final float DEFAULT_PLAYBACK_SPEED = 1.0f;
@@ -321,11 +321,11 @@ public final class DefaultAudioSink implements AudioSink {
         this.channelMappingAudioProcessor = channelMappingAudioProcessor;
         TrimmingAudioProcessor trimmingAudioProcessor = new TrimmingAudioProcessor();
         this.trimmingAudioProcessor = trimmingAudioProcessor;
-        this.toIntPcmAvailableAudioProcessors = ImmutableList.m1519of((TrimmingAudioProcessor) new ToInt16PcmAudioProcessor(), (TrimmingAudioProcessor) channelMappingAudioProcessor, trimmingAudioProcessor);
-        this.toFloatPcmAvailableAudioProcessors = ImmutableList.m1517of(new ToFloatPcmAudioProcessor());
+        this.toIntPcmAvailableAudioProcessors = ImmutableList.of(new ToInt16PcmAudioProcessor(), channelMappingAudioProcessor, trimmingAudioProcessor);
+        this.toFloatPcmAvailableAudioProcessors = ImmutableList.of(new ToFloatPcmAudioProcessor());
         this.volume = 1.0f;
         this.audioSessionId = 0;
-        this.auxEffectInfo = new AuxEffectInfo(0, BitmapDescriptorFactory.HUE_RED);
+        this.auxEffectInfo = new AuxEffectInfo(0, 0.0f);
         PlaybackParameters playbackParameters = PlaybackParameters.DEFAULT;
         this.mediaPositionParameters = new MediaPositionParameters(playbackParameters, 0L, 0L);
         this.playbackParameters = playbackParameters;
@@ -363,7 +363,7 @@ public final class DefaultAudioSink implements AudioSink {
             return this.audioCapabilities.isPassthroughPlaybackSupported(format, this.audioAttributes) ? 2 : 0;
         }
         if (!Util.isEncodingLinearPcm(format.pcmEncoding)) {
-            Log.m230w("DefaultAudioSink", "Invalid PCM encoding: " + format.pcmEncoding);
+            Log.w("DefaultAudioSink", "Invalid PCM encoding: " + format.pcmEncoding);
             return 0;
         }
         int i = format.pcmEncoding;
@@ -406,10 +406,10 @@ public final class DefaultAudioSink implements AudioSink {
             int pcmFrameSize2 = Util.getPcmFrameSize(format.pcmEncoding, format.channelCount);
             ImmutableList.Builder builder = new ImmutableList.Builder();
             if (shouldUseFloatOutput(format.pcmEncoding)) {
-                builder.addAll((Iterable) this.toFloatPcmAvailableAudioProcessors);
+                builder.addAll(this.toFloatPcmAvailableAudioProcessors);
             } else {
-                builder.addAll((Iterable) this.toIntPcmAvailableAudioProcessors);
-                builder.add((Object[]) this.audioProcessorChain.getAudioProcessors());
+                builder.addAll(this.toIntPcmAvailableAudioProcessors);
+                builder.add(this.audioProcessorChain.getAudioProcessors());
             }
             AudioProcessingPipeline audioProcessingPipeline2 = new AudioProcessingPipeline(builder.build());
             if (audioProcessingPipeline2.equals(this.audioProcessingPipeline)) {
@@ -443,7 +443,7 @@ public final class DefaultAudioSink implements AudioSink {
                 throw new AudioSink.ConfigurationException(e, format);
             }
         } else {
-            audioProcessingPipeline = new AudioProcessingPipeline(ImmutableList.m1516of());
+            audioProcessingPipeline = new AudioProcessingPipeline(ImmutableList.of());
             i2 = format.sampleRate;
             if (this.offloadMode != 0) {
                 formatOffloadSupport = getFormatOffloadSupport(format);
@@ -686,7 +686,7 @@ public final class DefaultAudioSink implements AudioSink {
         if (!this.audioTrackPositionTracker.isStalled(getWrittenFrames())) {
             return false;
         }
-        Log.m230w("DefaultAudioSink", "Resetting stalled audio track");
+        Log.w("DefaultAudioSink", "Resetting stalled audio track");
         flush();
         return true;
     }
@@ -697,7 +697,7 @@ public final class DefaultAudioSink implements AudioSink {
         } catch (AudioSink.InitializationException e) {
             Configuration configuration = this.configuration;
             if (configuration.bufferSize > 1000000) {
-                Configuration configurationCopyWithBufferSize = configuration.copyWithBufferSize(1000000);
+                Configuration configurationCopyWithBufferSize = configuration.copyWithBufferSize(PlaybackException.CUSTOM_ERROR_CODE_BASE);
                 try {
                     AudioTrack audioTrackBuildAudioTrack = buildAudioTrack(configurationCopyWithBufferSize);
                     this.configuration = configurationCopyWithBufferSize;
@@ -819,7 +819,7 @@ public final class DefaultAudioSink implements AudioSink {
                     iWriteNonBlockingV21 = 0;
                 }
             } else if (this.tunneling) {
-                Assertions.checkState(j != C0740C.TIME_UNSET);
+                Assertions.checkState(j != C.TIME_UNSET);
                 if (j == Long.MIN_VALUE) {
                     j = this.lastTunnelingAvSyncPresentationTimeUs;
                 } else {
@@ -1172,7 +1172,7 @@ public final class DefaultAudioSink implements AudioSink {
             try {
                 this.audioTrack.setPlaybackParams(new PlaybackParams().allowDefaults().setSpeed(this.playbackParameters.speed).setPitch(this.playbackParameters.pitch).setAudioFallbackMode(2));
             } catch (IllegalArgumentException e) {
-                Log.m231w("DefaultAudioSink", "Failed to set playback params", e);
+                Log.w("DefaultAudioSink", "Failed to set playback params", e);
             }
             PlaybackParameters playbackParameters = new PlaybackParameters(this.audioTrack.getPlaybackParams().getSpeed(), this.audioTrack.getPlaybackParams().getPitch());
             this.playbackParameters = playbackParameters;
@@ -1181,7 +1181,7 @@ public final class DefaultAudioSink implements AudioSink {
     }
 
     private void setAudioProcessorPlaybackParameters(PlaybackParameters playbackParameters) {
-        MediaPositionParameters mediaPositionParameters = new MediaPositionParameters(playbackParameters, C0740C.TIME_UNSET, C0740C.TIME_UNSET);
+        MediaPositionParameters mediaPositionParameters = new MediaPositionParameters(playbackParameters, C.TIME_UNSET, C.TIME_UNSET);
         if (isAudioTrackInitialized()) {
             this.afterDrainParameters = mediaPositionParameters;
         } else {
@@ -1596,7 +1596,7 @@ public final class DefaultAudioSink implements AudioSink {
             if (DefaultAudioSink.failOnSpuriousAudioTimestamp) {
                 throw new InvalidAudioTrackTimestampException(str);
             }
-            Log.m230w("DefaultAudioSink", str);
+            Log.w("DefaultAudioSink", str);
         }
 
         @Override // androidx.media3.exoplayer.audio.AudioTrackPositionTracker.Listener
@@ -1605,12 +1605,12 @@ public final class DefaultAudioSink implements AudioSink {
             if (DefaultAudioSink.failOnSpuriousAudioTimestamp) {
                 throw new InvalidAudioTrackTimestampException(str);
             }
-            Log.m230w("DefaultAudioSink", str);
+            Log.w("DefaultAudioSink", str);
         }
 
         @Override // androidx.media3.exoplayer.audio.AudioTrackPositionTracker.Listener
         public void onInvalidLatency(long j) {
-            Log.m230w("DefaultAudioSink", "Ignoring impossibly large audio latency: " + j);
+            Log.w("DefaultAudioSink", "Ignoring impossibly large audio latency: " + j);
         }
 
         @Override // androidx.media3.exoplayer.audio.AudioTrackPositionTracker.Listener

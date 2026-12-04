@@ -13,7 +13,7 @@ import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @KeepForSdk
 public class MlKitThreadPool extends zzav {
     private static final ThreadLocal zza = new ThreadLocal();
@@ -55,7 +55,6 @@ public class MlKitThreadPool extends zzav {
         }
     }
 
-    @Override // com.google.android.gms.internal.mlkit_common.zzav, java.util.concurrent.Executor
     public final void execute(@NonNull final Runnable runnable) {
         Deque deque = (Deque) zza.get();
         if (deque == null || deque.size() > 1) {
@@ -70,13 +69,11 @@ public class MlKitThreadPool extends zzav {
         }
     }
 
-    @Override // com.google.android.gms.internal.mlkit_common.zzav, com.google.android.gms.internal.mlkit_common.zzx
     @NonNull
     protected final /* synthetic */ Object zza() {
         return this.zzb;
     }
 
-    @Override // com.google.android.gms.internal.mlkit_common.zzav
     @NonNull
     protected final ExecutorService zzb() {
         return this.zzb;

@@ -4,7 +4,7 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import com.urbanairship.UAirship;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ToastAction extends Action {
 
     @NonNull

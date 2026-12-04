@@ -2,8 +2,9 @@ package com.bumptech.glide.util;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import ch.qos.logback.core.CoreConstants;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class MultiClassKey {
     private Class first;
     private Class second;
@@ -31,7 +32,7 @@ public class MultiClassKey {
     }
 
     public String toString() {
-        return "MultiClassKey{first=" + this.first + ", second=" + this.second + '}';
+        return "MultiClassKey{first=" + this.first + ", second=" + this.second + CoreConstants.CURLY_RIGHT;
     }
 
     public boolean equals(Object obj) {

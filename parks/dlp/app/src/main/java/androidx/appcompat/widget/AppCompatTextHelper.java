@@ -21,10 +21,9 @@ import androidx.core.util.TypedValueCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.inputmethod.EditorInfoCompat;
 import androidx.core.widget.TextViewCompat;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.lang.ref.WeakReference;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class AppCompatTextHelper {
     private boolean mAsyncFontPending;
     private final AppCompatTextViewAutoSizeHelper mAutoSizeTextHelper;
@@ -117,7 +116,7 @@ class AppCompatTextHelper {
             string2 = tintTypedArrayObtainStyledAttributes3.getString(R.styleable.TextAppearance_fontVariationSettings);
         }
         if (tintTypedArrayObtainStyledAttributes3.hasValue(R.styleable.TextAppearance_android_textSize) && tintTypedArrayObtainStyledAttributes3.getDimensionPixelSize(R.styleable.TextAppearance_android_textSize, -1) == 0) {
-            this.mView.setTextSize(0, BitmapDescriptorFactory.HUE_RED);
+            this.mView.setTextSize(0, 0.0f);
         }
         updateTypefaceAndStyle(context, tintTypedArrayObtainStyledAttributes3);
         tintTypedArrayObtainStyledAttributes3.recycle();
@@ -313,7 +312,7 @@ class AppCompatTextHelper {
             setAllCaps(tintTypedArrayObtainStyledAttributes.getBoolean(R.styleable.TextAppearance_textAllCaps, false));
         }
         if (tintTypedArrayObtainStyledAttributes.hasValue(R.styleable.TextAppearance_android_textSize) && tintTypedArrayObtainStyledAttributes.getDimensionPixelSize(R.styleable.TextAppearance_android_textSize, -1) == 0) {
-            this.mView.setTextSize(0, BitmapDescriptorFactory.HUE_RED);
+            this.mView.setTextSize(0, 0.0f);
         }
         updateTypefaceAndStyle(context, tintTypedArrayObtainStyledAttributes);
         if (tintTypedArrayObtainStyledAttributes.hasValue(R.styleable.TextAppearance_fontVariationSettings) && (string = tintTypedArrayObtainStyledAttributes.getString(R.styleable.TextAppearance_fontVariationSettings)) != null) {

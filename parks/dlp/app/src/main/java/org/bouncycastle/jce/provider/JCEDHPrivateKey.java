@@ -18,21 +18,19 @@ import org.bouncycastle.asn1.x509.AlgorithmIdentifier;
 import org.bouncycastle.jcajce.provider.asymmetric.util.PKCS12BagAttributeCarrierImpl;
 import org.bouncycastle.jce.interfaces.PKCS12BagAttributeCarrier;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class JCEDHPrivateKey implements DHPrivateKey, PKCS12BagAttributeCarrier {
     static final long serialVersionUID = 311058815616901812L;
     private PKCS12BagAttributeCarrier attrCarrier = new PKCS12BagAttributeCarrierImpl();
     private DHParameterSpec dhSpec;
     private PrivateKeyInfo info;
-
-    /* JADX INFO: renamed from: x */
-    BigInteger f4655x;
+    BigInteger x;
 
     protected JCEDHPrivateKey() {
     }
 
     private void readObject(ObjectInputStream objectInputStream) throws IOException, ClassNotFoundException {
-        this.f4655x = (BigInteger) objectInputStream.readObject();
+        this.x = (BigInteger) objectInputStream.readObject();
         this.dhSpec = new DHParameterSpec((BigInteger) objectInputStream.readObject(), (BigInteger) objectInputStream.readObject(), objectInputStream.readInt());
     }
 
@@ -80,7 +78,7 @@ public class JCEDHPrivateKey implements DHPrivateKey, PKCS12BagAttributeCarrier 
 
     @Override // javax.crypto.interfaces.DHPrivateKey
     public BigInteger getX() {
-        return this.f4655x;
+        return this.x;
     }
 
     @Override // org.bouncycastle.jce.interfaces.PKCS12BagAttributeCarrier

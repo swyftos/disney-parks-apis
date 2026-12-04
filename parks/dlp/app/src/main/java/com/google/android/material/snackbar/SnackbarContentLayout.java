@@ -12,13 +12,12 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
 import androidx.core.view.ViewCompat;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.R;
 import com.google.android.material.animation.AnimationUtils;
 import com.google.android.material.color.MaterialColors;
 import com.google.android.material.motion.MotionUtils;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class SnackbarContentLayout extends LinearLayout implements ContentViewCallback {
     private Button actionView;
@@ -106,12 +105,12 @@ public class SnackbarContentLayout extends LinearLayout implements ContentViewCa
 
     @Override // com.google.android.material.snackbar.ContentViewCallback
     public void animateContentIn(int i, int i2) {
-        this.messageView.setAlpha(BitmapDescriptorFactory.HUE_RED);
+        this.messageView.setAlpha(0.0f);
         long j = i2;
         long j2 = i;
         this.messageView.animate().alpha(1.0f).setDuration(j).setInterpolator(this.contentInterpolator).setStartDelay(j2).start();
         if (this.actionView.getVisibility() == 0) {
-            this.actionView.setAlpha(BitmapDescriptorFactory.HUE_RED);
+            this.actionView.setAlpha(0.0f);
             this.actionView.animate().alpha(1.0f).setDuration(j).setInterpolator(this.contentInterpolator).setStartDelay(j2).start();
         }
     }
@@ -121,10 +120,10 @@ public class SnackbarContentLayout extends LinearLayout implements ContentViewCa
         this.messageView.setAlpha(1.0f);
         long j = i2;
         long j2 = i;
-        this.messageView.animate().alpha(BitmapDescriptorFactory.HUE_RED).setDuration(j).setInterpolator(this.contentInterpolator).setStartDelay(j2).start();
+        this.messageView.animate().alpha(0.0f).setDuration(j).setInterpolator(this.contentInterpolator).setStartDelay(j2).start();
         if (this.actionView.getVisibility() == 0) {
             this.actionView.setAlpha(1.0f);
-            this.actionView.animate().alpha(BitmapDescriptorFactory.HUE_RED).setDuration(j).setInterpolator(this.contentInterpolator).setStartDelay(j2).start();
+            this.actionView.animate().alpha(0.0f).setDuration(j).setInterpolator(this.contentInterpolator).setStartDelay(j2).start();
         }
     }
 

@@ -10,7 +10,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class UseCaseAttachState {
     private final Map mAttachedUseCasesToInfoMap = new LinkedHashMap();
     private final String mCameraId;
@@ -133,7 +133,7 @@ public final class UseCaseAttachState {
                 arrayList.add(str);
             }
         }
-        Logger.m28d("UseCaseAttachState", "Active and attached use case: " + arrayList + " for camera: " + this.mCameraId);
+        Logger.d("UseCaseAttachState", "Active and attached use case: " + arrayList + " for camera: " + this.mCameraId);
         return validatingBuilder;
     }
 
@@ -148,7 +148,7 @@ public final class UseCaseAttachState {
                 arrayList.add((String) entry.getKey());
             }
         }
-        Logger.m28d("UseCaseAttachState", "All use case: " + arrayList + " for camera: " + this.mCameraId);
+        Logger.d("UseCaseAttachState", "All use case: " + arrayList + " for camera: " + this.mCameraId);
         return validatingBuilder;
     }
 

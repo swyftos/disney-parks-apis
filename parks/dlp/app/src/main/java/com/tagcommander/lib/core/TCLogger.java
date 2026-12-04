@@ -4,7 +4,7 @@ import android.util.Log;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class TCLogger implements TCEventManager.TCConfigurationListener, TCEventManager.TCHTTPListener, TCEventManager.TCNetworkListener, TCEventManager.TCLocationListener, TCEventManager.TCLifecycleListener, TCEventManager.TCServerSideStateListener {
     private static volatile TCLogger INSTANCE;
     public Boolean logNotification = Boolean.FALSE;

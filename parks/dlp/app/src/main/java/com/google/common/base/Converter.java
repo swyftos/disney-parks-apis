@@ -8,7 +8,7 @@ import java.io.Serializable;
 import java.util.Iterator;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible
 public abstract class Converter<A, B> implements Function<A, B> {
     private final boolean handleNullAutomatically;
@@ -18,7 +18,7 @@ public abstract class Converter<A, B> implements Function<A, B> {
     protected abstract A doBackward(B b);
 
     @ForOverride
-    protected abstract B doForward(A a2);
+    protected abstract B doForward(A a);
 
     protected Converter() {
         this(true);
@@ -29,8 +29,8 @@ public abstract class Converter<A, B> implements Function<A, B> {
     }
 
     @CheckForNull
-    public final B convert(@CheckForNull A a2) {
-        return (B) correctedDoForward(a2);
+    public final B convert(@CheckForNull A a) {
+        return (B) correctedDoForward(a);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -217,8 +217,8 @@ public abstract class Converter<A, B> implements Function<A, B> {
     @Override // com.google.common.base.Function
     @InlineMe(replacement = "this.convert(a)")
     @Deprecated
-    public final B apply(A a2) {
-        return convert(a2);
+    public final B apply(A a) {
+        return convert(a);
     }
 
     @Override // com.google.common.base.Function

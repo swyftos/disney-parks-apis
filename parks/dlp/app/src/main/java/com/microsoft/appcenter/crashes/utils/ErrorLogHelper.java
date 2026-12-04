@@ -7,6 +7,7 @@ import android.os.Process;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
+import com.google.mlkit.vision.barcode.common.Barcode;
 import com.microsoft.appcenter.Constants;
 import com.microsoft.appcenter.crashes.Crashes;
 import com.microsoft.appcenter.crashes.ingestion.models.Exception;
@@ -19,7 +20,7 @@ import com.microsoft.appcenter.utils.AppCenterLog;
 import com.microsoft.appcenter.utils.DeviceInfoHelper;
 import com.microsoft.appcenter.utils.context.UserIdContext;
 import com.microsoft.appcenter.utils.storage.FileManager;
-import com.tagcommander.lib.p193serverside.ETCPurchaseStatus;
+import com.tagcommander.lib.p000serverside.ETCPurchaseStatus;
 import java.io.File;
 import java.io.FilenameFilter;
 import java.io.IOException;
@@ -35,7 +36,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 import org.json.JSONStringer;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ErrorLogHelper {
     public static final String DEVICE_INFO_FILE = "deviceInfo";
     public static final String ERROR_LOG_FILE_EXTENSION = ".json";
@@ -172,7 +173,7 @@ public class ErrorLogHelper {
         File[] fileArrListFiles = getErrorStorageDirectory().listFiles(new FilenameFilter() { // from class: com.microsoft.appcenter.crashes.utils.ErrorLogHelper.1
             @Override // java.io.FilenameFilter
             public boolean accept(File file, String str) {
-                return str.endsWith(".json");
+                return str.endsWith(ErrorLogHelper.ERROR_LOG_FILE_EXTENSION);
             }
         });
         return fileArrListFiles != null ? fileArrListFiles : new File[0];
@@ -243,7 +244,7 @@ public class ErrorLogHelper {
         return FileManager.lastModifiedFile(getErrorStorageDirectory(), new FilenameFilter() { // from class: com.microsoft.appcenter.crashes.utils.ErrorLogHelper.4
             @Override // java.io.FilenameFilter
             public boolean accept(File file, String str) {
-                return str.endsWith(".json");
+                return str.endsWith(ErrorLogHelper.ERROR_LOG_FILE_EXTENSION);
             }
         });
     }
@@ -262,7 +263,7 @@ public class ErrorLogHelper {
     }
 
     static File getStoredErrorLogFile(UUID uuid) {
-        return getStoredFile(uuid, ".json");
+        return getStoredFile(uuid, ERROR_LOG_FILE_EXTENSION);
     }
 
     public static void removeStoredErrorLogFile(@NonNull UUID uuid) {
@@ -330,8 +331,8 @@ public class ErrorLogHelper {
         StackTraceElement[] stackTrace = th.getStackTrace();
         if (stackTrace.length > 256) {
             StackTraceElement[] stackTraceElementArr = new StackTraceElement[256];
-            System.arraycopy(stackTrace, 0, stackTraceElementArr, 0, 128);
-            System.arraycopy(stackTrace, stackTrace.length - 128, stackTraceElementArr, 128, 128);
+            System.arraycopy(stackTrace, 0, stackTraceElementArr, 0, Barcode.FORMAT_ITF);
+            System.arraycopy(stackTrace, stackTrace.length - Barcode.FORMAT_ITF, stackTraceElementArr, Barcode.FORMAT_ITF, Barcode.FORMAT_ITF);
             th.setStackTrace(stackTraceElementArr);
             AppCenterLog.warn(Crashes.LOG_TAG, "Crash frames truncated from " + stackTrace.length + " to 256 frames.");
             stackTrace = stackTraceElementArr;

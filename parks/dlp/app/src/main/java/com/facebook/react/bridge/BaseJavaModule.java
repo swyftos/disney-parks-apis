@@ -9,7 +9,7 @@ import com.facebook.react.common.ReactConstants;
 import com.facebook.react.common.build.ReactBuildConfig;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class BaseJavaModule implements NativeModule {
     public static final String METHOD_TYPE_ASYNC = "async";
     public static final String METHOD_TYPE_PROMISE = "promise";
@@ -47,7 +47,8 @@ public abstract class BaseJavaModule implements NativeModule {
         this.mReactApplicationContext = reactApplicationContext;
     }
 
-    protected final ReactApplicationContext getReactApplicationContext() {
+    /* JADX INFO: Access modifiers changed from: protected */
+    public final ReactApplicationContext getReactApplicationContext() {
         return (ReactApplicationContext) Assertions.assertNotNull(this.mReactApplicationContext, "Tried to get ReactApplicationContext even though NativeModule wasn't instantiated with one");
     }
 
@@ -59,7 +60,7 @@ public abstract class BaseJavaModule implements NativeModule {
         }
         String str = "React Native Instance has already disappeared: requested by " + getName();
         if (ReactBuildConfig.DEBUG) {
-            FLog.m1331w(ReactConstants.TAG, str);
+            FLog.w(ReactConstants.TAG, str);
             return null;
         }
         ReactSoftExceptionLogger.logSoftException(ReactConstants.TAG, new RuntimeException(str));

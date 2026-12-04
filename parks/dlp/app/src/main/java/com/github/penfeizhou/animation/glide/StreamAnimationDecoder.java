@@ -9,14 +9,14 @@ import com.github.penfeizhou.animation.apng.decode.APNGParser;
 import com.github.penfeizhou.animation.avif.decode.AVIFParser;
 import com.github.penfeizhou.animation.decode.FrameSeqDecoder;
 import com.github.penfeizhou.animation.gif.decode.GifParser;
-import com.github.penfeizhou.animation.p032io.StreamReader;
+import com.github.penfeizhou.animation.io.StreamReader;
 import com.github.penfeizhou.animation.webp.decode.WebPParser;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class StreamAnimationDecoder implements ResourceDecoder<InputStream, FrameSeqDecoder> {
     private final ResourceDecoder byteBufferDecoder;
 
@@ -24,12 +24,10 @@ public class StreamAnimationDecoder implements ResourceDecoder<InputStream, Fram
         this.byteBufferDecoder = resourceDecoder;
     }
 
-    @Override // com.bumptech.glide.load.ResourceDecoder
     public boolean handles(@NonNull InputStream inputStream, @NonNull Options options) {
         return (!((Boolean) options.get(AnimationDecoderOption.DISABLE_ANIMATION_WEBP_DECODER)).booleanValue() && WebPParser.isAWebP(new StreamReader(inputStream))) || (!((Boolean) options.get(AnimationDecoderOption.DISABLE_ANIMATION_APNG_DECODER)).booleanValue() && APNGParser.isAPNG(new StreamReader(inputStream))) || ((!((Boolean) options.get(AnimationDecoderOption.DISABLE_ANIMATION_GIF_DECODER)).booleanValue() && GifParser.isGif(new StreamReader(inputStream))) || (!((Boolean) options.get(AnimationDecoderOption.DISABLE_ANIMATION_AVIF_DECODER)).booleanValue() && AVIFParser.isAVIF(new StreamReader(inputStream))));
     }
 
-    @Override // com.bumptech.glide.load.ResourceDecoder
     @Nullable
     public Resource<FrameSeqDecoder> decode(@NonNull InputStream inputStream, int i, int i2, @NonNull Options options) throws IOException {
         byte[] bArrInputStreamToBytes = inputStreamToBytes(inputStream);

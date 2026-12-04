@@ -5,10 +5,10 @@ import org.bouncycastle.crypto.Signer;
 import org.bouncycastle.crypto.Xof;
 import org.bouncycastle.crypto.params.Ed448PrivateKeyParameters;
 import org.bouncycastle.crypto.params.Ed448PublicKeyParameters;
-import org.bouncycastle.math.p183ec.rfc8032.Ed448;
+import org.bouncycastle.math.ec.rfc8032.Ed448;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class Ed448phSigner implements Signer {
     private final byte[] context;
     private boolean forSigning;

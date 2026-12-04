@@ -12,9 +12,8 @@ import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
 import android.util.DisplayMetrics;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public abstract class RoundedBitmapDrawable extends Drawable {
     final Bitmap mBitmap;
     private int mBitmapHeight;
@@ -186,7 +185,7 @@ public abstract class RoundedBitmapDrawable extends Drawable {
             invalidateSelf();
             return;
         }
-        setCornerRadius(BitmapDescriptorFactory.HUE_RED);
+        setCornerRadius(0.0f);
     }
 
     private void updateCircularCornerRadius() {

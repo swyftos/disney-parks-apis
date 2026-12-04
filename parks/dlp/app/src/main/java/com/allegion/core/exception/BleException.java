@@ -1,6 +1,6 @@
 package com.allegion.core.exception;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class BleException extends Exception {
     public static final String BLE_FAILED_TO_CONNECT = "ble_failed_to_connect";
     public static final String BLE_NOT_COMPATIBLE_KEY = "ble_not_compatible";

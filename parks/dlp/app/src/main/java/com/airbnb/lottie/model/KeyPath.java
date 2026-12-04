@@ -3,11 +3,13 @@ package com.airbnb.lottie.model;
 import androidx.annotation.CheckResult;
 import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
+import androidx.webkit.ProxyConfig;
+import ch.qos.logback.core.CoreConstants;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class KeyPath {
     public static final KeyPath COMPOSITION = new KeyPath("COMPOSITION");
     private final List keys;
@@ -51,7 +53,7 @@ public class KeyPath {
         if (i >= this.keys.size()) {
             return false;
         }
-        return ((String) this.keys.get(i)).equals(str) || ((String) this.keys.get(i)).equals("**") || ((String) this.keys.get(i)).equals("*");
+        return ((String) this.keys.get(i)).equals(str) || ((String) this.keys.get(i)).equals("**") || ((String) this.keys.get(i)).equals(ProxyConfig.MATCH_ALL_SCHEMES);
     }
 
     @RestrictTo({RestrictTo.Scope.LIBRARY})
@@ -73,7 +75,7 @@ public class KeyPath {
         boolean z = i == this.keys.size() - 1;
         String str2 = (String) this.keys.get(i);
         if (!str2.equals("**")) {
-            return (z || (i == this.keys.size() + (-2) && endsWithGlobstar())) && (str2.equals(str) || str2.equals("*"));
+            return (z || (i == this.keys.size() + (-2) && endsWithGlobstar())) && (str2.equals(str) || str2.equals(ProxyConfig.MATCH_ALL_SCHEMES));
         }
         if (!z && ((String) this.keys.get(i + 1)).equals(str)) {
             return i == this.keys.size() + (-2) || (i == this.keys.size() + (-3) && endsWithGlobstar());
@@ -136,7 +138,7 @@ public class KeyPath {
         sb.append(this.keys);
         sb.append(",resolved=");
         sb.append(this.resolvedElement != null);
-        sb.append('}');
+        sb.append(CoreConstants.CURLY_RIGHT);
         return sb.toString();
     }
 }

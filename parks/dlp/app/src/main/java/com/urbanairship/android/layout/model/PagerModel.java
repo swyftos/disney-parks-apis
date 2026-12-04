@@ -3,9 +3,8 @@ package com.urbanairship.android.layout.model;
 import android.content.Context;
 import android.view.View;
 import android.view.accessibility.AccessibilityManager;
-import androidx.exifinterface.media.ExifInterface;
-import ch.qos.logback.core.CoreConstants;
-import com.facebook.react.uimanager.ViewProps;
+import com.microsoft.appcenter.utils.PrefStorageConstants;
+import com.tagcommander.lib.p000serverside.schemas.TCEventPropertiesNames;
 import com.urbanairship.UALog;
 import com.urbanairship.analytics.CustomEvent;
 import com.urbanairship.android.layout.environment.LayoutEvent;
@@ -34,7 +33,6 @@ import com.urbanairship.android.layout.reporting.PagerData;
 import com.urbanairship.android.layout.util.Timer;
 import com.urbanairship.android.layout.view.PagerView;
 import com.urbanairship.json.JsonPredicate;
-import com.urbanairship.json.JsonSerializable;
 import com.urbanairship.json.JsonValue;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -51,6 +49,7 @@ import kotlin.TuplesKt;
 import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
 import kotlin.coroutines.Continuation;
+import kotlin.coroutines.CoroutineContext;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.Boxing;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
@@ -60,14 +59,16 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.AdaptedFunctionReference;
+import kotlin.jvm.internal.CallableReference;
 import kotlin.jvm.internal.FunctionReferenceImpl;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.SourceDebugExtension;
 import kotlin.time.Duration;
 import kotlin.time.DurationKt;
 import kotlin.time.DurationUnit;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
+import kotlinx.coroutines.CoroutineStart;
 import kotlinx.coroutines.Job;
 import kotlinx.coroutines.flow.Flow;
 import kotlinx.coroutines.flow.FlowCollector;
@@ -78,8 +79,8 @@ import kotlinx.coroutines.flow.StateFlowKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000Ú\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010%\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010$\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\b\u000e\b\u0000\u0018\u00002\u0014\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u00040\u0001:\u0002ijB9\u0012\u0006\u0010\u0005\u001a\u00020\u0003\u0012\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\b0\u0007\u0012\f\u0010\t\u001a\b\u0012\u0004\u0012\u00020\u000b0\n\u0012\u0006\u0010\f\u001a\u00020\r\u0012\u0006\u0010\u000e\u001a\u00020\u000f¢\u0006\u0002\u0010\u0010J\u0019\u0010-\u001a\u00020.2\n\b\u0002\u0010/\u001a\u0004\u0018\u00010\"H\u0002¢\u0006\u0002\u00100J\u0016\u00101\u001a\u00020.2\f\u00102\u001a\b\u0012\u0004\u0012\u0002030\u0007H\u0002J\u000e\u00104\u001a\u00020\"2\u0006\u00105\u001a\u00020\"J\u0018\u00106\u001a\u00020.2\u0006\u00107\u001a\u0002082\u0006\u0010\t\u001a\u00020\u000bH\u0002J\b\u00109\u001a\u00020.H\u0002J\u0010\u0010:\u001a\u00020.2\u0006\u0010;\u001a\u00020<H\u0002J4\u0010=\u001a\u00020.2\u0014\u0010>\u001a\u0010\u0012\u0004\u0012\u00020\u001e\u0012\u0004\u0012\u00020@\u0018\u00010?2\u000e\u0010A\u001a\n\u0012\u0004\u0012\u00020B\u0018\u00010\u0007H\u0082@¢\u0006\u0002\u0010CJ\u0010\u0010D\u001a\u00020.2\u0006\u0010E\u001a\u00020FH\u0002J\b\u0010G\u001a\u00020.H\u0002J\u0012\u0010H\u001a\u0004\u0018\u00010I2\u0006\u0010J\u001a\u00020\"H\u0002J\"\u0010K\u001a\u00020\u00022\u0006\u0010L\u001a\u00020M2\u0006\u0010N\u001a\u00020O2\b\u0010P\u001a\u0004\u0018\u00010QH\u0014J\u0016\u0010R\u001a\u00020.2\f\u0010S\u001a\b\u0012\u0004\u0012\u00020\b0\u0007H\u0002J\u0015\u0010T\u001a\u00020.2\u0006\u0010U\u001a\u00020\u0002H\u0010¢\u0006\u0002\bVJ\u0015\u0010W\u001a\u00020.2\u0006\u0010U\u001a\u00020\u0002H\u0010¢\u0006\u0002\bXJ\b\u0010Y\u001a\u00020.H\u0002J\u0018\u0010Z\u001a\u00020.2\u0006\u00107\u001a\u00020B2\u0006\u0010\t\u001a\u00020\u000bH\u0002J\u0018\u0010[\u001a\u00020.2\u0006\u0010\\\u001a\u00020]2\u0006\u0010\t\u001a\u00020\u000bH\u0002J\u0010\u0010^\u001a\u00020.2\u0006\u0010\t\u001a\u00020\u000bH\u0002J\u0010\u0010_\u001a\u00020\u001a2\u0006\u0010`\u001a\u00020IH\u0002J\b\u0010a\u001a\u00020.H\u0002J\u0010\u0010b\u001a\u00020.2\u0006\u00107\u001a\u00020BH\u0002J\u0010\u0010c\u001a\u00020.2\u0006\u0010d\u001a\u00020\u001aH\u0002J\u0010\u0010e\u001a\u00020.2\u0006\u0010f\u001a\u00020\u0018H\u0002J\u000e\u0010g\u001a\u00020.H\u0082@¢\u0006\u0002\u0010hR\u0014\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\b0\u0007X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0012\u001a\u0004\u0018\u00010\u0013X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u0014\u001a\b\u0012\u0004\u0012\u00020\u00160\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0017\u001a\u0004\u0018\u00010\u0018X\u0082\u0004¢\u0006\u0002\n\u0000R\u0011\u0010\u0019\u001a\u00020\u001a8F¢\u0006\u0006\u001a\u0004\b\u0019\u0010\u001bR\u0016\u0010\u001c\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u001e0\u001dX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u001f\u001a\u0004\u0018\u00010\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010 \u001a\u000e\u0012\u0004\u0012\u00020\"\u0012\u0004\u0012\u00020\"0!X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\t\u001a\b\u0012\u0004\u0012\u00020\u000b0\nX\u0082\u0004¢\u0006\u0002\n\u0000RJ\u0010%\u001a\u0018\u0012\u0014\u0012\u0012\u0012\u0002\b\u0003\u0012\u0002\b\u0003\u0012\u0002\b\u00030\u0001j\u0002`$0\u00072\u001c\u0010#\u001a\u0018\u0012\u0014\u0012\u0012\u0012\u0002\b\u0003\u0012\u0002\b\u0003\u0012\u0002\b\u00030\u0001j\u0002`$0\u0007@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b&\u0010'R\u0011\u0010(\u001a\u00020\"¢\u0006\b\n\u0000\u001a\u0004\b)\u0010*R\u0010\u0010+\u001a\u0004\u0018\u00010,X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006k"}, m1836d2 = {"Lcom/urbanairship/android/layout/model/PagerModel;", "Lcom/urbanairship/android/layout/model/BaseModel;", "Lcom/urbanairship/android/layout/view/PagerView;", "Lcom/urbanairship/android/layout/info/PagerInfo;", "Lcom/urbanairship/android/layout/model/PagerModel$Listener;", "viewInfo", "availablePages", "", "Lcom/urbanairship/android/layout/model/PagerModel$Item;", "pagerState", "Lcom/urbanairship/android/layout/environment/SharedState;", "Lcom/urbanairship/android/layout/environment/State$Pager;", "environment", "Lcom/urbanairship/android/layout/environment/ModelEnvironment;", CustomEvent.PROPERTIES, "Lcom/urbanairship/android/layout/model/ModelProperties;", "(Lcom/urbanairship/android/layout/info/PagerInfo;Ljava/util/List;Lcom/urbanairship/android/layout/environment/SharedState;Lcom/urbanairship/android/layout/environment/ModelEnvironment;Lcom/urbanairship/android/layout/model/ModelProperties;)V", "_allPages", "accessibilityListener", "Landroid/view/accessibility/AccessibilityManager$TouchExplorationStateChangeListener;", "automatedActionsTimers", "", "Lcom/urbanairship/android/layout/util/Timer;", "branchControl", "Lcom/urbanairship/android/layout/model/PagerBranchControl;", "isSinglePage", "", "()Z", "lastDisplayedPageId", "Lkotlinx/coroutines/flow/MutableStateFlow;", "", "navigationActionTimer", "pageViewIds", "", "", "<set-?>", "Lcom/urbanairship/android/layout/model/AnyModel;", "pages", "getPages", "()Ljava/util/List;", "recyclerViewId", "getRecyclerViewId", "()I", "scheduledJob", "Lkotlinx/coroutines/Job;", "clearAutomatedActions", "", "pageIndex", "(Ljava/lang/Integer;)V", "evaluateClickBehaviors", "behaviors", "Lcom/urbanairship/android/layout/property/ButtonClickBehaviorType;", "getPageViewId", ViewProps.POSITION, "handleAccessibilityAction", "action", "Lcom/urbanairship/android/layout/info/AccessibilityAction;", "handleDismiss", "handleGesture", "event", "Lcom/urbanairship/android/layout/gestures/PagerGestureEvent;", "handlePageActions", "displayActions", "", "Lcom/urbanairship/json/JsonValue;", "automatedActions", "Lcom/urbanairship/android/layout/property/AutomatedAction;", "(Ljava/util/Map;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "handlePagerNext", "fallback", "Lcom/urbanairship/android/layout/model/PagerNextFallback;", "handlePagerPrevious", "makePageRequest", "Lcom/urbanairship/android/layout/model/PageRequest;", "toPosition", "onCreateView", "context", "Landroid/content/Context;", "viewEnvironment", "Lcom/urbanairship/android/layout/environment/ViewEnvironment;", "itemProperties", "Lcom/urbanairship/android/layout/model/ItemProperties;", "onPagesDataUpdated", "updated", "onViewAttached", "view", "onViewAttached$urbanairship_layout_release", "onViewDetached", "onViewDetached$urbanairship_layout_release", "pauseStory", "reportAutomatedAction", "reportGesture", "gesture", "Lcom/urbanairship/android/layout/property/PagerGesture;", "reportPageSwipe", "resolve", "request", "resumeStory", "scheduleAutomatedAction", "updateTouchExplorationState", "enabled", "wireBranchControlFlows", "control", "wireSwipeSelector", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "Item", "Listener", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
+@Metadata(d1 = {"\u0000Ú\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010%\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010$\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\b\u000e\b\u0000\u0018\u00002\u0014\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u00040\u0001:\u0002ijB9\u0012\u0006\u0010\u0005\u001a\u00020\u0003\u0012\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\b0\u0007\u0012\f\u0010\t\u001a\b\u0012\u0004\u0012\u00020\u000b0\n\u0012\u0006\u0010\f\u001a\u00020\r\u0012\u0006\u0010\u000e\u001a\u00020\u000f¢\u0006\u0002\u0010\u0010J\u0019\u0010-\u001a\u00020.2\n\b\u0002\u0010/\u001a\u0004\u0018\u00010\"H\u0002¢\u0006\u0002\u00100J\u0016\u00101\u001a\u00020.2\f\u00102\u001a\b\u0012\u0004\u0012\u0002030\u0007H\u0002J\u000e\u00104\u001a\u00020\"2\u0006\u00105\u001a\u00020\"J\u0018\u00106\u001a\u00020.2\u0006\u00107\u001a\u0002082\u0006\u0010\t\u001a\u00020\u000bH\u0002J\b\u00109\u001a\u00020.H\u0002J\u0010\u0010:\u001a\u00020.2\u0006\u0010;\u001a\u00020<H\u0002J4\u0010=\u001a\u00020.2\u0014\u0010>\u001a\u0010\u0012\u0004\u0012\u00020\u001e\u0012\u0004\u0012\u00020@\u0018\u00010?2\u000e\u0010A\u001a\n\u0012\u0004\u0012\u00020B\u0018\u00010\u0007H\u0082@¢\u0006\u0002\u0010CJ\u0010\u0010D\u001a\u00020.2\u0006\u0010E\u001a\u00020FH\u0002J\b\u0010G\u001a\u00020.H\u0002J\u0012\u0010H\u001a\u0004\u0018\u00010I2\u0006\u0010J\u001a\u00020\"H\u0002J\"\u0010K\u001a\u00020\u00022\u0006\u0010L\u001a\u00020M2\u0006\u0010N\u001a\u00020O2\b\u0010P\u001a\u0004\u0018\u00010QH\u0014J\u0016\u0010R\u001a\u00020.2\f\u0010S\u001a\b\u0012\u0004\u0012\u00020\b0\u0007H\u0002J\u0015\u0010T\u001a\u00020.2\u0006\u0010U\u001a\u00020\u0002H\u0010¢\u0006\u0002\bVJ\u0015\u0010W\u001a\u00020.2\u0006\u0010U\u001a\u00020\u0002H\u0010¢\u0006\u0002\bXJ\b\u0010Y\u001a\u00020.H\u0002J\u0018\u0010Z\u001a\u00020.2\u0006\u00107\u001a\u00020B2\u0006\u0010\t\u001a\u00020\u000bH\u0002J\u0018\u0010[\u001a\u00020.2\u0006\u0010\\\u001a\u00020]2\u0006\u0010\t\u001a\u00020\u000bH\u0002J\u0010\u0010^\u001a\u00020.2\u0006\u0010\t\u001a\u00020\u000bH\u0002J\u0010\u0010_\u001a\u00020\u001a2\u0006\u0010`\u001a\u00020IH\u0002J\b\u0010a\u001a\u00020.H\u0002J\u0010\u0010b\u001a\u00020.2\u0006\u00107\u001a\u00020BH\u0002J\u0010\u0010c\u001a\u00020.2\u0006\u0010d\u001a\u00020\u001aH\u0002J\u0010\u0010e\u001a\u00020.2\u0006\u0010f\u001a\u00020\u0018H\u0002J\u000e\u0010g\u001a\u00020.H\u0082@¢\u0006\u0002\u0010hR\u0014\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\b0\u0007X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0012\u001a\u0004\u0018\u00010\u0013X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u0014\u001a\b\u0012\u0004\u0012\u00020\u00160\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0017\u001a\u0004\u0018\u00010\u0018X\u0082\u0004¢\u0006\u0002\n\u0000R\u0011\u0010\u0019\u001a\u00020\u001a8F¢\u0006\u0006\u001a\u0004\b\u0019\u0010\u001bR\u0016\u0010\u001c\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u001e0\u001dX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u001f\u001a\u0004\u0018\u00010\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010 \u001a\u000e\u0012\u0004\u0012\u00020\"\u0012\u0004\u0012\u00020\"0!X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\t\u001a\b\u0012\u0004\u0012\u00020\u000b0\nX\u0082\u0004¢\u0006\u0002\n\u0000RJ\u0010%\u001a\u0018\u0012\u0014\u0012\u0012\u0012\u0002\b\u0003\u0012\u0002\b\u0003\u0012\u0002\b\u00030\u0001j\u0002`$0\u00072\u001c\u0010#\u001a\u0018\u0012\u0014\u0012\u0012\u0012\u0002\b\u0003\u0012\u0002\b\u0003\u0012\u0002\b\u00030\u0001j\u0002`$0\u0007@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b&\u0010'R\u0011\u0010(\u001a\u00020\"¢\u0006\b\n\u0000\u001a\u0004\b)\u0010*R\u0010\u0010+\u001a\u0004\u0018\u00010,X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006k"}, d2 = {"Lcom/urbanairship/android/layout/model/PagerModel;", "Lcom/urbanairship/android/layout/model/BaseModel;", "Lcom/urbanairship/android/layout/view/PagerView;", "Lcom/urbanairship/android/layout/info/PagerInfo;", "Lcom/urbanairship/android/layout/model/PagerModel$Listener;", "viewInfo", "availablePages", "", "Lcom/urbanairship/android/layout/model/PagerModel$Item;", "pagerState", "Lcom/urbanairship/android/layout/environment/SharedState;", "Lcom/urbanairship/android/layout/environment/State$Pager;", "environment", "Lcom/urbanairship/android/layout/environment/ModelEnvironment;", CustomEvent.PROPERTIES, "Lcom/urbanairship/android/layout/model/ModelProperties;", "(Lcom/urbanairship/android/layout/info/PagerInfo;Ljava/util/List;Lcom/urbanairship/android/layout/environment/SharedState;Lcom/urbanairship/android/layout/environment/ModelEnvironment;Lcom/urbanairship/android/layout/model/ModelProperties;)V", "_allPages", "accessibilityListener", "Landroid/view/accessibility/AccessibilityManager$TouchExplorationStateChangeListener;", "automatedActionsTimers", "", "Lcom/urbanairship/android/layout/util/Timer;", "branchControl", "Lcom/urbanairship/android/layout/model/PagerBranchControl;", "isSinglePage", "", "()Z", "lastDisplayedPageId", "Lkotlinx/coroutines/flow/MutableStateFlow;", "", "navigationActionTimer", "pageViewIds", "", "", "<set-?>", "Lcom/urbanairship/android/layout/model/AnyModel;", "pages", "getPages", "()Ljava/util/List;", "recyclerViewId", "getRecyclerViewId", "()I", "scheduledJob", "Lkotlinx/coroutines/Job;", "clearAutomatedActions", "", "pageIndex", "(Ljava/lang/Integer;)V", "evaluateClickBehaviors", "behaviors", "Lcom/urbanairship/android/layout/property/ButtonClickBehaviorType;", "getPageViewId", "position", "handleAccessibilityAction", "action", "Lcom/urbanairship/android/layout/info/AccessibilityAction;", "handleDismiss", "handleGesture", "event", "Lcom/urbanairship/android/layout/gestures/PagerGestureEvent;", "handlePageActions", "displayActions", "", "Lcom/urbanairship/json/JsonValue;", "automatedActions", "Lcom/urbanairship/android/layout/property/AutomatedAction;", "(Ljava/util/Map;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "handlePagerNext", "fallback", "Lcom/urbanairship/android/layout/model/PagerNextFallback;", "handlePagerPrevious", "makePageRequest", "Lcom/urbanairship/android/layout/model/PageRequest;", "toPosition", "onCreateView", TCEventPropertiesNames.TCE_CONTEXT, "Landroid/content/Context;", "viewEnvironment", "Lcom/urbanairship/android/layout/environment/ViewEnvironment;", "itemProperties", "Lcom/urbanairship/android/layout/model/ItemProperties;", "onPagesDataUpdated", "updated", "onViewAttached", "view", "onViewAttached$urbanairship_layout_release", "onViewDetached", "onViewDetached$urbanairship_layout_release", "pauseStory", "reportAutomatedAction", "reportGesture", "gesture", "Lcom/urbanairship/android/layout/property/PagerGesture;", "reportPageSwipe", "resolve", "request", "resumeStory", "scheduleAutomatedAction", "updateTouchExplorationState", PrefStorageConstants.KEY_ENABLED, "wireBranchControlFlows", "control", "wireSwipeSelector", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "Item", "Listener", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nPagerModel.kt\nKotlin\n*S Kotlin\n*F\n+ 1 PagerModel.kt\ncom/urbanairship/android/layout/model/PagerModel\n+ 2 Transform.kt\nkotlinx/coroutines/flow/FlowKt__TransformKt\n+ 3 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt\n+ 4 SafeCollector.common.kt\nkotlinx/coroutines/flow/internal/SafeCollector_commonKt\n+ 5 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n+ 6 Maps.kt\nkotlin/collections/MapsKt__MapsKt\n+ 7 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,620:1\n17#2:621\n19#2:625\n46#3:622\n51#3:624\n105#4:623\n1549#5:626\n1620#5,3:627\n766#5:638\n857#5,2:639\n1855#5,2:641\n800#5,11:643\n766#5:654\n857#5,2:655\n1549#5:657\n1620#5,3:658\n800#5,11:661\n766#5:672\n857#5,2:673\n1549#5:675\n1620#5,3:676\n800#5,11:679\n1549#5:690\n1620#5,3:691\n1855#5,2:694\n372#6,7:630\n1#7:637\n*S KotlinDebug\n*F\n+ 1 PagerModel.kt\ncom/urbanairship/android/layout/model/PagerModel\n*L\n169#1:621\n169#1:625\n169#1:622\n169#1:624\n169#1:623\n182#1:626\n182#1:627,3\n425#1:638\n425#1:639,2\n425#1:641,2\n459#1:643,11\n460#1:654\n460#1:655,2\n461#1:657\n461#1:658,3\n464#1:661,11\n464#1:672\n464#1:673,2\n465#1:675\n465#1:676,3\n467#1:679,11\n467#1:690\n467#1:691,3\n475#1:694,2\n319#1:630,7\n*E\n"})
 public final class PagerModel extends BaseModel<PagerView, PagerInfo, Listener> {
     private List _allPages;
@@ -94,7 +95,7 @@ public final class PagerModel extends BaseModel<PagerView, PagerInfo, Listener> 
     private final int recyclerViewId;
     private Job scheduledJob;
 
-    @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
     public /* synthetic */ class WhenMappings {
         public static final /* synthetic */ int[] $EnumSwitchMapping$0;
         public static final /* synthetic */ int[] $EnumSwitchMapping$1;
@@ -127,16 +128,15 @@ public final class PagerModel extends BaseModel<PagerView, PagerInfo, Listener> 
         }
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.android.layout.model.PagerModel$wireSwipeSelector$1 */
-    static final class C48071 extends ContinuationImpl {
+    /* JADX INFO: renamed from: com.urbanairship.android.layout.model.PagerModel$wireSwipeSelector$1, reason: invalid class name and case insensitive filesystem */
+    static final class C01071 extends ContinuationImpl {
         int label;
         /* synthetic */ Object result;
 
-        C48071(Continuation continuation) {
+        C01071(Continuation continuation) {
             super(continuation);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             this.result = obj;
             this.label |= Integer.MIN_VALUE;
@@ -145,43 +145,43 @@ public final class PagerModel extends BaseModel<PagerView, PagerInfo, Listener> 
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public PagerModel(@NotNull PagerInfo viewInfo, @NotNull List<Item> availablePages, @NotNull SharedState<State.Pager> pagerState, @NotNull ModelEnvironment environment, @NotNull ModelProperties properties) {
-        super(viewInfo, environment, properties, null, 8, null);
-        Intrinsics.checkNotNullParameter(viewInfo, "viewInfo");
-        Intrinsics.checkNotNullParameter(availablePages, "availablePages");
-        Intrinsics.checkNotNullParameter(pagerState, "pagerState");
-        Intrinsics.checkNotNullParameter(environment, "environment");
-        Intrinsics.checkNotNullParameter(properties, "properties");
-        this.pagerState = pagerState;
+    public PagerModel(@NotNull PagerInfo pagerInfo, @NotNull List<Item> list, @NotNull SharedState<State.Pager> sharedState, @NotNull ModelEnvironment modelEnvironment, @NotNull ModelProperties modelProperties) {
+        super(pagerInfo, modelEnvironment, modelProperties, null, 8, null);
+        Intrinsics.checkNotNullParameter(pagerInfo, "viewInfo");
+        Intrinsics.checkNotNullParameter(list, "availablePages");
+        Intrinsics.checkNotNullParameter(sharedState, "pagerState");
+        Intrinsics.checkNotNullParameter(modelEnvironment, "environment");
+        Intrinsics.checkNotNullParameter(modelProperties, CustomEvent.PROPERTIES);
+        this.pagerState = sharedState;
         this.recyclerViewId = View.generateViewId();
         this._allPages = CollectionsKt.emptyList();
         this.pages = CollectionsKt.emptyList();
         this.pageViewIds = new LinkedHashMap();
         this.automatedActionsTimers = new ArrayList();
-        this.lastDisplayedPageId = StateFlowKt.MutableStateFlow(null);
-        PagerControllerBranching branching = pagerState.getValue().getBranching();
+        this.lastDisplayedPageId = StateFlowKt.MutableStateFlow((Object) null);
+        PagerControllerBranching branching = sharedState.getValue().getBranching();
         if (branching != null) {
-            PagerBranchControl pagerBranchControl = new PagerBranchControl(availablePages, branching, environment.getLayoutState().getThomasState(), new C47811(this), new C47822(this), null, 32, null);
+            PagerBranchControl pagerBranchControl = new PagerBranchControl(list, branching, modelEnvironment.getLayoutState().getThomasState(), new AnonymousClass1(this), new AnonymousClass2(this), null, 32, null);
             this.branchControl = pagerBranchControl;
             wireBranchControlFlows(pagerBranchControl);
         } else {
             this.branchControl = null;
-            onPagesDataUpdated(availablePages);
+            onPagesDataUpdated(list);
         }
-        BuildersKt__Builders_commonKt.launch$default(getModelScope(), null, null, new C47833(null), 3, null);
-        BuildersKt__Builders_commonKt.launch$default(getModelScope(), null, null, new C47854(null), 3, null);
-        final Flow<LayoutEvent> layoutEvents = environment.getLayoutEvents();
+        BuildersKt.launch$default(getModelScope(), (CoroutineContext) null, (CoroutineStart) null, new AnonymousClass3(null), 3, (Object) null);
+        BuildersKt.launch$default(getModelScope(), (CoroutineContext) null, (CoroutineStart) null, new AnonymousClass4(null), 3, (Object) null);
+        final Flow<LayoutEvent> layoutEvents = modelEnvironment.getLayoutEvents();
         FlowKt.launchIn(FlowKt.onEach(new Flow<LayoutEvent>() { // from class: com.urbanairship.android.layout.model.PagerModel$special$$inlined$filter$1
 
-            /* JADX INFO: renamed from: com.urbanairship.android.layout.model.PagerModel$special$$inlined$filter$1$2 */
-            @Metadata(m1835d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\b"}, m1836d2 = {"<anonymous>", "", ExifInterface.GPS_DIRECTION_TRUE, "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$filter$$inlined$unsafeTransform$1$2"}, m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+            /* JADX INFO: renamed from: com.urbanairship.android.layout.model.PagerModel$special$$inlined$filter$1$2, reason: invalid class name */
+            @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\b"}, d2 = {"<anonymous>", "", "T", "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$filter$$inlined$unsafeTransform$1$2"}, k = 3, mv = {1, 9, 0}, xi = 48)
             @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1\n+ 2 Transform.kt\nkotlinx/coroutines/flow/FlowKt__TransformKt\n+ 3 PagerModel.kt\ncom/urbanairship/android/layout/model/PagerModel\n*L\n1#1,218:1\n18#2:219\n19#2:221\n169#3:220\n*E\n"})
-            public static final class C48042<T> implements FlowCollector {
+            public static final class AnonymousClass2<T> implements FlowCollector {
                 final /* synthetic */ FlowCollector $this_unsafeFlow;
 
                 /* JADX INFO: renamed from: com.urbanairship.android.layout.model.PagerModel$special$$inlined$filter$1$2$1, reason: invalid class name */
-                @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
-                @DebugMetadata(m1844c = "com.urbanairship.android.layout.model.PagerModel$special$$inlined$filter$1$2", m1845f = "PagerModel.kt", m1846i = {}, m1847l = {219}, m1848m = "emit", m1849n = {}, m1850s = {})
+                @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
+                @DebugMetadata(c = "com.urbanairship.android.layout.model.PagerModel$special$$inlined$filter$1$2", f = "PagerModel.kt", i = {}, l = {219}, m = "emit", n = {}, s = {})
                 @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1$emit$1\n*L\n1#1,218:1\n*E\n"})
                 public static final class AnonymousClass1 extends ContinuationImpl {
                     int label;
@@ -191,21 +191,19 @@ public final class PagerModel extends BaseModel<PagerView, PagerInfo, Listener> 
                         super(continuation);
                     }
 
-                    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
                     @Nullable
                     public final Object invokeSuspend(@NotNull Object obj) {
                         this.result = obj;
                         this.label |= Integer.MIN_VALUE;
-                        return C48042.this.emit(null, this);
+                        return AnonymousClass2.this.emit(null, this);
                     }
                 }
 
-                public C48042(FlowCollector flowCollector) {
+                public AnonymousClass2(FlowCollector flowCollector) {
                     this.$this_unsafeFlow = flowCollector;
                 }
 
                 /* JADX WARN: Code duplicated, block: B:7:0x0013  */
-                @Override // kotlinx.coroutines.flow.FlowCollector
                 @Nullable
                 public final Object emit(Object obj, @NotNull Continuation continuation) {
                     AnonymousClass1 anonymousClass1;
@@ -243,16 +241,15 @@ public final class PagerModel extends BaseModel<PagerView, PagerInfo, Listener> 
                 }
             }
 
-            @Override // kotlinx.coroutines.flow.Flow
             @Nullable
-            public Object collect(@NotNull FlowCollector<? super LayoutEvent> flowCollector, @NotNull Continuation continuation) {
-                Object objCollect = layoutEvents.collect(new C48042(flowCollector), continuation);
+            public Object collect(@NotNull FlowCollector flowCollector, @NotNull Continuation continuation) {
+                Object objCollect = layoutEvents.collect(new AnonymousClass2(flowCollector), continuation);
                 return objCollect == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objCollect : Unit.INSTANCE;
             }
-        }, new C47866(null)), getModelScope());
+        }, new AnonymousClass6(null)), getModelScope());
     }
 
-    @Metadata(m1835d1 = {"\u0000B\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010$\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u000e\u0018\u00002\u00020\u0001Bu\u0012\u0016\u0010\u0002\u001a\u0012\u0012\u0002\b\u0003\u0012\u0002\b\u0003\u0012\u0002\b\u00030\u0003j\u0002`\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0014\u0010\u0007\u001a\u0010\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\t\u0018\u00010\b\u0012\u000e\u0010\n\u001a\n\u0012\u0004\u0012\u00020\f\u0018\u00010\u000b\u0012\u000e\u0010\r\u001a\n\u0012\u0004\u0012\u00020\u000e\u0018\u00010\u000b\u0012\u000e\u0010\u000f\u001a\n\u0012\u0004\u0012\u00020\u0010\u0018\u00010\u000b\u0012\b\u0010\u0011\u001a\u0004\u0018\u00010\u0012¢\u0006\u0002\u0010\u0013R\u0019\u0010\r\u001a\n\u0012\u0004\u0012\u00020\u000e\u0018\u00010\u000b¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0015R\u0019\u0010\n\u001a\n\u0012\u0004\u0012\u00020\f\u0018\u00010\u000b¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0015R\u0013\u0010\u0011\u001a\u0004\u0018\u00010\u0012¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\u0018R\u001f\u0010\u0007\u001a\u0010\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\t\u0018\u00010\b¢\u0006\b\n\u0000\u001a\u0004\b\u0019\u0010\u001aR\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u001b\u0010\u001cR\u0019\u0010\u000f\u001a\n\u0012\u0004\u0012\u00020\u0010\u0018\u00010\u000b¢\u0006\b\n\u0000\u001a\u0004\b\u001d\u0010\u0015R!\u0010\u0002\u001a\u0012\u0012\u0002\b\u0003\u0012\u0002\b\u0003\u0012\u0002\b\u00030\u0003j\u0002`\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u001e\u0010\u001f¨\u0006 "}, m1836d2 = {"Lcom/urbanairship/android/layout/model/PagerModel$Item;", "", "view", "Lcom/urbanairship/android/layout/model/BaseModel;", "Lcom/urbanairship/android/layout/model/AnyModel;", "identifier", "", "displayActions", "", "Lcom/urbanairship/json/JsonValue;", "automatedActions", "", "Lcom/urbanairship/android/layout/property/AutomatedAction;", ViewProps.ACCESSIBILITY_ACTIONS, "Lcom/urbanairship/android/layout/info/AccessibilityAction;", "stateActions", "Lcom/urbanairship/android/layout/property/StateAction;", "branching", "Lcom/urbanairship/android/layout/property/PageBranching;", "(Lcom/urbanairship/android/layout/model/BaseModel;Ljava/lang/String;Ljava/util/Map;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lcom/urbanairship/android/layout/property/PageBranching;)V", "getAccessibilityActions", "()Ljava/util/List;", "getAutomatedActions", "getBranching", "()Lcom/urbanairship/android/layout/property/PageBranching;", "getDisplayActions", "()Ljava/util/Map;", "getIdentifier", "()Ljava/lang/String;", "getStateActions", "getView", "()Lcom/urbanairship/android/layout/model/BaseModel;", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000B\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010$\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u000e\u0018\u00002\u00020\u0001Bu\u0012\u0016\u0010\u0002\u001a\u0012\u0012\u0002\b\u0003\u0012\u0002\b\u0003\u0012\u0002\b\u00030\u0003j\u0002`\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0014\u0010\u0007\u001a\u0010\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\t\u0018\u00010\b\u0012\u000e\u0010\n\u001a\n\u0012\u0004\u0012\u00020\f\u0018\u00010\u000b\u0012\u000e\u0010\r\u001a\n\u0012\u0004\u0012\u00020\u000e\u0018\u00010\u000b\u0012\u000e\u0010\u000f\u001a\n\u0012\u0004\u0012\u00020\u0010\u0018\u00010\u000b\u0012\b\u0010\u0011\u001a\u0004\u0018\u00010\u0012¢\u0006\u0002\u0010\u0013R\u0019\u0010\r\u001a\n\u0012\u0004\u0012\u00020\u000e\u0018\u00010\u000b¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0015R\u0019\u0010\n\u001a\n\u0012\u0004\u0012\u00020\f\u0018\u00010\u000b¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0015R\u0013\u0010\u0011\u001a\u0004\u0018\u00010\u0012¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\u0018R\u001f\u0010\u0007\u001a\u0010\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\t\u0018\u00010\b¢\u0006\b\n\u0000\u001a\u0004\b\u0019\u0010\u001aR\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u001b\u0010\u001cR\u0019\u0010\u000f\u001a\n\u0012\u0004\u0012\u00020\u0010\u0018\u00010\u000b¢\u0006\b\n\u0000\u001a\u0004\b\u001d\u0010\u0015R!\u0010\u0002\u001a\u0012\u0012\u0002\b\u0003\u0012\u0002\b\u0003\u0012\u0002\b\u00030\u0003j\u0002`\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u001e\u0010\u001f¨\u0006 "}, d2 = {"Lcom/urbanairship/android/layout/model/PagerModel$Item;", "", "view", "Lcom/urbanairship/android/layout/model/BaseModel;", "Lcom/urbanairship/android/layout/model/AnyModel;", "identifier", "", "displayActions", "", "Lcom/urbanairship/json/JsonValue;", "automatedActions", "", "Lcom/urbanairship/android/layout/property/AutomatedAction;", "accessibilityActions", "Lcom/urbanairship/android/layout/info/AccessibilityAction;", "stateActions", "Lcom/urbanairship/android/layout/property/StateAction;", "branching", "Lcom/urbanairship/android/layout/property/PageBranching;", "(Lcom/urbanairship/android/layout/model/BaseModel;Ljava/lang/String;Ljava/util/Map;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lcom/urbanairship/android/layout/property/PageBranching;)V", "getAccessibilityActions", "()Ljava/util/List;", "getAutomatedActions", "getBranching", "()Lcom/urbanairship/android/layout/property/PageBranching;", "getDisplayActions", "()Ljava/util/Map;", "getIdentifier", "()Ljava/lang/String;", "getStateActions", "getView", "()Lcom/urbanairship/android/layout/model/BaseModel;", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final class Item {
         private final List accessibilityActions;
         private final List automatedActions;
@@ -262,11 +259,11 @@ public final class PagerModel extends BaseModel<PagerView, PagerInfo, Listener> 
         private final List stateActions;
         private final BaseModel view;
 
-        public Item(@NotNull BaseModel<?, ?, ?> view, @NotNull String identifier, @Nullable Map<String, ? extends JsonValue> map, @Nullable List<AutomatedAction> list, @Nullable List<AccessibilityAction> list2, @Nullable List<? extends StateAction> list3, @Nullable PageBranching pageBranching) {
-            Intrinsics.checkNotNullParameter(view, "view");
-            Intrinsics.checkNotNullParameter(identifier, "identifier");
-            this.view = view;
-            this.identifier = identifier;
+        public Item(@NotNull BaseModel<?, ?, ?> baseModel, @NotNull String str, @Nullable Map<String, ? extends JsonValue> map, @Nullable List<AutomatedAction> list, @Nullable List<AccessibilityAction> list2, @Nullable List<? extends StateAction> list3, @Nullable PageBranching pageBranching) {
+            Intrinsics.checkNotNullParameter(baseModel, "view");
+            Intrinsics.checkNotNullParameter(str, "identifier");
+            this.view = baseModel;
+            this.identifier = str;
             this.displayActions = map;
             this.automatedActions = list;
             this.accessibilityActions = list2;
@@ -310,18 +307,18 @@ public final class PagerModel extends BaseModel<PagerView, PagerInfo, Listener> 
         }
     }
 
-    @Metadata(m1835d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\bf\u0018\u00002\u00020\u0001J\b\u0010\u0002\u001a\u00020\u0003H&J\u0010\u0010\u0004\u001a\u00020\u00032\u0006\u0010\u0005\u001a\u00020\u0006H&¨\u0006\u0007À\u0006\u0003"}, m1836d2 = {"Lcom/urbanairship/android/layout/model/PagerModel$Listener;", "Lcom/urbanairship/android/layout/model/BaseModel$Listener;", "onDataUpdated", "", "scrollTo", ViewProps.POSITION, "", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\bf\u0018\u00002\u00020\u0001J\b\u0010\u0002\u001a\u00020\u0003H&J\u0010\u0010\u0004\u001a\u00020\u00032\u0006\u0010\u0005\u001a\u00020\u0006H&¨\u0006\u0007À\u0006\u0003"}, d2 = {"Lcom/urbanairship/android/layout/model/PagerModel$Listener;", "Lcom/urbanairship/android/layout/model/BaseModel$Listener;", "onDataUpdated", "", "scrollTo", "position", "", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public interface Listener extends BaseModel.Listener {
         void onDataUpdated();
 
         void scrollTo(int position);
 
-        @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
         public static final class DefaultImpls {
             @Deprecated
-            public static void onStateUpdated(@NotNull Listener listener, @NotNull ThomasState state) {
-                Intrinsics.checkNotNullParameter(state, "state");
-                Listener.super.onStateUpdated(state);
+            public static void onStateUpdated(@NotNull Listener listener, @NotNull ThomasState thomasState) {
+                Intrinsics.checkNotNullParameter(thomasState, "state");
+                Listener.super.onStateUpdated(thomasState);
             }
         }
     }
@@ -339,60 +336,55 @@ public final class PagerModel extends BaseModel<PagerView, PagerInfo, Listener> 
         return this.branchControl == null && this.pages.size() < 2;
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.android.layout.model.PagerModel$1 */
-    /* synthetic */ class C47811 extends FunctionReferenceImpl implements Function1 {
-        C47811(Object obj) {
+    /* JADX INFO: renamed from: com.urbanairship.android.layout.model.PagerModel$1, reason: invalid class name */
+    /* synthetic */ class AnonymousClass1 extends FunctionReferenceImpl implements Function1 {
+        AnonymousClass1(Object obj) {
             super(1, obj, PagerModel.class, "onPagesDataUpdated", "onPagesDataUpdated(Ljava/util/List;)V", 0);
         }
 
-        @Override // kotlin.jvm.functions.Function1
-        public /* bridge */ /* synthetic */ Object invoke(Object obj) {
-            invoke((List) obj);
-            return Unit.INSTANCE;
-        }
-
-        public final void invoke(List p0) {
-            Intrinsics.checkNotNullParameter(p0, "p0");
-            ((PagerModel) this.receiver).onPagesDataUpdated(p0);
-        }
-    }
-
-    /* JADX INFO: renamed from: com.urbanairship.android.layout.model.PagerModel$2 */
-    /* synthetic */ class C47822 extends AdaptedFunctionReference implements Function1 {
-        C47822(Object obj) {
-            super(1, obj, PagerModel.class, "runStateActions", "runStateActions(Ljava/util/List;Ljava/lang/Object;)V", 0);
-        }
-
-        @Override // kotlin.jvm.functions.Function1
         public /* bridge */ /* synthetic */ Object invoke(Object obj) {
             invoke((List) obj);
             return Unit.INSTANCE;
         }
 
         public final void invoke(List list) {
-            BaseModel.runStateActions$default((PagerModel) this.receiver, list, null, 2, null);
+            Intrinsics.checkNotNullParameter(list, "p0");
+            ((PagerModel) ((CallableReference) this).receiver).onPagesDataUpdated(list);
         }
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.android.layout.model.PagerModel$3 */
-    static final class C47833 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: com.urbanairship.android.layout.model.PagerModel$2, reason: invalid class name */
+    /* synthetic */ class AnonymousClass2 extends AdaptedFunctionReference implements Function1 {
+        AnonymousClass2(Object obj) {
+            super(1, obj, PagerModel.class, "runStateActions", "runStateActions(Ljava/util/List;Ljava/lang/Object;)V", 0);
+        }
+
+        public /* bridge */ /* synthetic */ Object invoke(Object obj) {
+            invoke((List) obj);
+            return Unit.INSTANCE;
+        }
+
+        public final void invoke(List list) {
+            BaseModel.runStateActions$default((PagerModel) ((AdaptedFunctionReference) this).receiver, list, null, 2, null);
+        }
+    }
+
+    /* JADX INFO: renamed from: com.urbanairship.android.layout.model.PagerModel$3, reason: invalid class name */
+    static final class AnonymousClass3 extends SuspendLambda implements Function2 {
         int label;
 
-        C47833(Continuation continuation) {
+        AnonymousClass3(Continuation continuation) {
             super(2, continuation);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            return PagerModel.this.new C47833(continuation);
+            return PagerModel.this.new AnonymousClass3(continuation);
         }
 
-        @Override // kotlin.jvm.functions.Function2
         public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-            return ((C47833) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return create(coroutineScope, continuation).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             int i = this.label;
@@ -401,15 +393,15 @@ public final class PagerModel extends BaseModel<PagerView, PagerInfo, Listener> 
                 final StateFlow changes = PagerModel.this.pagerState.getChanges();
                 Flow<State.Pager> flow = new Flow<State.Pager>() { // from class: com.urbanairship.android.layout.model.PagerModel$3$invokeSuspend$$inlined$filter$1
 
-                    /* JADX INFO: renamed from: com.urbanairship.android.layout.model.PagerModel$3$invokeSuspend$$inlined$filter$1$2 */
-                    @Metadata(m1835d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\b"}, m1836d2 = {"<anonymous>", "", ExifInterface.GPS_DIRECTION_TRUE, "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$filter$$inlined$unsafeTransform$1$2"}, m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+                    /* JADX INFO: renamed from: com.urbanairship.android.layout.model.PagerModel$3$invokeSuspend$$inlined$filter$1$2, reason: invalid class name */
+                    @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\b"}, d2 = {"<anonymous>", "", "T", "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$filter$$inlined$unsafeTransform$1$2"}, k = 3, mv = {1, 9, 0}, xi = 48)
                     @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1\n+ 2 Transform.kt\nkotlinx/coroutines/flow/FlowKt__TransformKt\n+ 3 PagerModel.kt\ncom/urbanairship/android/layout/model/PagerModel$3\n*L\n1#1,218:1\n18#2:219\n19#2:221\n124#3:220\n*E\n"})
-                    public static final class C47842<T> implements FlowCollector {
+                    public static final class AnonymousClass2<T> implements FlowCollector {
                         final /* synthetic */ FlowCollector $this_unsafeFlow;
 
                         /* JADX INFO: renamed from: com.urbanairship.android.layout.model.PagerModel$3$invokeSuspend$$inlined$filter$1$2$1, reason: invalid class name */
-                        @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
-                        @DebugMetadata(m1844c = "com.urbanairship.android.layout.model.PagerModel$3$invokeSuspend$$inlined$filter$1$2", m1845f = "PagerModel.kt", m1846i = {}, m1847l = {219}, m1848m = "emit", m1849n = {}, m1850s = {})
+                        @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
+                        @DebugMetadata(c = "com.urbanairship.android.layout.model.PagerModel$3$invokeSuspend$$inlined$filter$1$2", f = "PagerModel.kt", i = {}, l = {219}, m = "emit", n = {}, s = {})
                         @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1$emit$1\n*L\n1#1,218:1\n*E\n"})
                         public static final class AnonymousClass1 extends ContinuationImpl {
                             int label;
@@ -419,21 +411,19 @@ public final class PagerModel extends BaseModel<PagerView, PagerInfo, Listener> 
                                 super(continuation);
                             }
 
-                            @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
                             @Nullable
                             public final Object invokeSuspend(@NotNull Object obj) {
                                 this.result = obj;
                                 this.label |= Integer.MIN_VALUE;
-                                return C47842.this.emit(null, this);
+                                return AnonymousClass2.this.emit(null, this);
                             }
                         }
 
-                        public C47842(FlowCollector flowCollector) {
+                        public AnonymousClass2(FlowCollector flowCollector) {
                             this.$this_unsafeFlow = flowCollector;
                         }
 
                         /* JADX WARN: Code duplicated, block: B:7:0x0013  */
-                        @Override // kotlinx.coroutines.flow.FlowCollector
                         @Nullable
                         public final Object emit(Object obj, @NotNull Continuation continuation) {
                             AnonymousClass1 anonymousClass1;
@@ -471,10 +461,9 @@ public final class PagerModel extends BaseModel<PagerView, PagerInfo, Listener> 
                         }
                     }
 
-                    @Override // kotlinx.coroutines.flow.Flow
                     @Nullable
-                    public Object collect(@NotNull FlowCollector<? super State.Pager> flowCollector, @NotNull Continuation continuation) {
-                        Object objCollect = changes.collect(new C47842(flowCollector), continuation);
+                    public Object collect(@NotNull FlowCollector flowCollector, @NotNull Continuation continuation) {
+                        Object objCollect = changes.collect(new AnonymousClass2(flowCollector), continuation);
                         return objCollect == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objCollect : Unit.INSTANCE;
                     }
                 };
@@ -501,7 +490,6 @@ public final class PagerModel extends BaseModel<PagerView, PagerInfo, Listener> 
             }
 
             /* JADX WARN: Code duplicated, block: B:7:0x0013  */
-            @Override // kotlinx.coroutines.flow.FlowCollector
             public final Object emit(State.Pager pager, Continuation continuation) {
                 PagerModel$3$2$emit$1 pagerModel$3$2$emit$1;
                 Object next;
@@ -588,25 +576,22 @@ public final class PagerModel extends BaseModel<PagerView, PagerInfo, Listener> 
         }
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.android.layout.model.PagerModel$4 */
-    static final class C47854 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: com.urbanairship.android.layout.model.PagerModel$4, reason: invalid class name */
+    static final class AnonymousClass4 extends SuspendLambda implements Function2 {
         int label;
 
-        C47854(Continuation continuation) {
+        AnonymousClass4(Continuation continuation) {
             super(2, continuation);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            return PagerModel.this.new C47854(continuation);
+            return PagerModel.this.new AnonymousClass4(continuation);
         }
 
-        @Override // kotlin.jvm.functions.Function2
         public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-            return ((C47854) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return create(coroutineScope, continuation).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             int i = this.label;
@@ -627,28 +612,25 @@ public final class PagerModel extends BaseModel<PagerView, PagerInfo, Listener> 
         }
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.android.layout.model.PagerModel$6 */
-    static final class C47866 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: com.urbanairship.android.layout.model.PagerModel$6, reason: invalid class name */
+    static final class AnonymousClass6 extends SuspendLambda implements Function2 {
         /* synthetic */ Object L$0;
         int label;
 
-        C47866(Continuation continuation) {
+        AnonymousClass6(Continuation continuation) {
             super(2, continuation);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            C47866 c47866 = PagerModel.this.new C47866(continuation);
-            c47866.L$0 = obj;
-            return c47866;
+            AnonymousClass6 anonymousClass6 = PagerModel.this.new AnonymousClass6(continuation);
+            anonymousClass6.L$0 = obj;
+            return anonymousClass6;
         }
 
-        @Override // kotlin.jvm.functions.Function2
         public final Object invoke(LayoutEvent layoutEvent, Continuation continuation) {
-            return ((C47866) create(layoutEvent, continuation)).invokeSuspend(Unit.INSTANCE);
+            return create(layoutEvent, continuation).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             IntrinsicsKt.getCOROUTINE_SUSPENDED();
             if (this.label != 0) {
@@ -680,12 +662,11 @@ public final class PagerModel extends BaseModel<PagerView, PagerInfo, Listener> 
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public final State.Pager invoke(State.Pager state) {
+            public final State.Pager invoke(State.Pager pager) {
                 boolean completed;
                 boolean z;
                 AutomatedAction earliestNavigationAction;
-                Intrinsics.checkNotNullParameter(state, "state");
+                Intrinsics.checkNotNullParameter(pager, "state");
                 List list = updated;
                 ArrayList arrayList2 = new ArrayList(CollectionsKt.collectionSizeOrDefault(list, 10));
                 Iterator it2 = list.iterator();
@@ -699,41 +680,38 @@ public final class PagerModel extends BaseModel<PagerView, PagerInfo, Listener> 
                     List<AutomatedAction> automatedActions = ((Item) it3.next()).getAutomatedActions();
                     arrayList3.add((automatedActions == null || (earliestNavigationAction = AutomatedActionKt.getEarliestNavigationAction(automatedActions)) == null) ? null : Integer.valueOf(earliestNavigationAction.getDelay()));
                 }
-                if (state.getBranching() == null) {
+                if (pager.getBranching() == null) {
                     if (updated.size() == 1) {
                         z = true;
                     } else {
                         completed = false;
                     }
-                    return State.Pager.copy$default(state, null, 0, 0, z, arrayList2, arrayList3, 0, false, false, false, false, null, false, 8135, null);
+                    return State.Pager.copy$default(pager, null, 0, 0, z, arrayList2, arrayList3, 0, false, false, false, false, null, false, 8135, null);
                 }
-                completed = state.getCompleted();
+                completed = pager.getCompleted();
                 z = completed;
-                return State.Pager.copy$default(state, null, 0, 0, z, arrayList2, arrayList3, 0, false, false, false, false, null, false, 8135, null);
+                return State.Pager.copy$default(pager, null, 0, 0, z, arrayList2, arrayList3, 0, false, false, false, false, null, false, 8135, null);
             }
         });
-        BuildersKt__Builders_commonKt.launch$default(getViewScope(), null, null, new C47913(null), 3, null);
+        BuildersKt.launch$default(getViewScope(), (CoroutineContext) null, (CoroutineStart) null, new C00993(null), 3, (Object) null);
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.android.layout.model.PagerModel$onPagesDataUpdated$3 */
-    static final class C47913 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: com.urbanairship.android.layout.model.PagerModel$onPagesDataUpdated$3, reason: invalid class name and case insensitive filesystem */
+    static final class C00993 extends SuspendLambda implements Function2 {
         int label;
 
-        C47913(Continuation continuation) {
+        C00993(Continuation continuation) {
             super(2, continuation);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            return PagerModel.this.new C47913(continuation);
+            return PagerModel.this.new C00993(continuation);
         }
 
-        @Override // kotlin.jvm.functions.Function2
         public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-            return ((C47913) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return create(coroutineScope, continuation).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             IntrinsicsKt.getCOROUTINE_SUSPENDED();
             if (this.label != 0) {
@@ -748,39 +726,36 @@ public final class PagerModel extends BaseModel<PagerView, PagerInfo, Listener> 
         }
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.android.layout.model.PagerModel$wireBranchControlFlows$1 */
-    static final class C48061 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: com.urbanairship.android.layout.model.PagerModel$wireBranchControlFlows$1, reason: invalid class name and case insensitive filesystem */
+    static final class C01061 extends SuspendLambda implements Function2 {
         final /* synthetic */ PagerBranchControl $control;
         int label;
         final /* synthetic */ PagerModel this$0;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C48061(PagerBranchControl pagerBranchControl, PagerModel pagerModel, Continuation continuation) {
+        C01061(PagerBranchControl pagerBranchControl, PagerModel pagerModel, Continuation continuation) {
             super(2, continuation);
             this.$control = pagerBranchControl;
             this.this$0 = pagerModel;
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            return new C48061(this.$control, this.this$0, continuation);
+            return new C01061(this.$control, this.this$0, continuation);
         }
 
-        @Override // kotlin.jvm.functions.Function2
         public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-            return ((C48061) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return create(coroutineScope, continuation).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
-        public final Object invokeSuspend(Object obj) {
+        /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.KotlinNothingValueException */
+        public final Object invokeSuspend(Object obj) throws KotlinNothingValueException {
             Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             int i = this.label;
             if (i == 0) {
                 ResultKt.throwOnFailure(obj);
                 StateFlow<Boolean> stateFlowIsComplete = this.$control.isComplete();
                 final PagerModel pagerModel = this.this$0;
-                FlowCollector<? super Boolean> flowCollector = new FlowCollector() { // from class: com.urbanairship.android.layout.model.PagerModel.wireBranchControlFlows.1.1
-                    @Override // kotlinx.coroutines.flow.FlowCollector
+                FlowCollector flowCollector = new FlowCollector() { // from class: com.urbanairship.android.layout.model.PagerModel.wireBranchControlFlows.1.1
                     public /* bridge */ /* synthetic */ Object emit(Object obj2, Continuation continuation) {
                         return emit(((Boolean) obj2).booleanValue(), continuation);
                     }
@@ -792,10 +767,9 @@ public final class PagerModel extends BaseModel<PagerView, PagerInfo, Listener> 
                                 super(1);
                             }
 
-                            @Override // kotlin.jvm.functions.Function1
-                            public final State.Pager invoke(State.Pager it) {
-                                Intrinsics.checkNotNullParameter(it, "it");
-                                return State.Pager.copy$default(it, null, 0, 0, z, null, null, 0, false, false, false, false, null, false, 8183, null);
+                            public final State.Pager invoke(State.Pager pager) {
+                                Intrinsics.checkNotNullParameter(pager, "it");
+                                return State.Pager.copy$default(pager, null, 0, 0, z, null, null, 0, false, false, false, false, null, false, 8183, null);
                             }
                         });
                         return Unit.INSTANCE;
@@ -816,27 +790,28 @@ public final class PagerModel extends BaseModel<PagerView, PagerInfo, Listener> 
     }
 
     private final void wireBranchControlFlows(PagerBranchControl control) {
-        BuildersKt__Builders_commonKt.launch$default(getModelScope(), null, null, new C48061(control, this, null), 3, null);
+        BuildersKt.launch$default(getModelScope(), (CoroutineContext) null, (CoroutineStart) null, new C01061(control, this, null), 3, (Object) null);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.KotlinNothingValueException */
     /* JADX WARN: Code duplicated, block: B:7:0x0013  */
-    public final Object wireSwipeSelector(Continuation continuation) {
-        C48071 c48071;
-        if (continuation instanceof C48071) {
-            c48071 = (C48071) continuation;
-            int i = c48071.label;
+    public final Object wireSwipeSelector(Continuation continuation) throws KotlinNothingValueException {
+        C01071 c01071;
+        if (continuation instanceof C01071) {
+            c01071 = (C01071) continuation;
+            int i = c01071.label;
             if ((i & Integer.MIN_VALUE) != 0) {
-                c48071.label = i - Integer.MIN_VALUE;
+                c01071.label = i - Integer.MIN_VALUE;
             } else {
-                c48071 = new C48071(continuation);
+                c01071 = new C01071(continuation);
             }
         } else {
-            c48071 = new C48071(continuation);
+            c01071 = new C01071(continuation);
         }
-        Object obj = c48071.result;
+        Object obj = c01071.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i2 = c48071.label;
+        int i2 = c01071.label;
         if (i2 == 0) {
             ResultKt.throwOnFailure(obj);
             final List<DisableSwipeSelector> disableSwipeWhen = getViewInfo().getDisableSwipeWhen();
@@ -844,10 +819,10 @@ public final class PagerModel extends BaseModel<PagerView, PagerInfo, Listener> 
                 return Unit.INSTANCE;
             }
             StateFlow<ThomasState> thomasState = getEnvironment().getLayoutState().getThomasState();
-            FlowCollector<? super ThomasState> flowCollector = new FlowCollector() { // from class: com.urbanairship.android.layout.model.PagerModel.wireSwipeSelector.2
+            FlowCollector flowCollector = new FlowCollector() { // from class: com.urbanairship.android.layout.model.PagerModel.wireSwipeSelector.2
 
                 /* JADX INFO: renamed from: com.urbanairship.android.layout.model.PagerModel$wireSwipeSelector$2$WhenMappings */
-                @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+                @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
                 public /* synthetic */ class WhenMappings {
                     public static final /* synthetic */ int[] $EnumSwitchMapping$0;
 
@@ -861,7 +836,6 @@ public final class PagerModel extends BaseModel<PagerView, PagerInfo, Listener> 
                     }
                 }
 
-                @Override // kotlinx.coroutines.flow.FlowCollector
                 public final Object emit(ThomasState thomasState2, Continuation continuation2) {
                     Object next;
                     JsonPredicate predicate;
@@ -873,34 +847,32 @@ public final class PagerModel extends BaseModel<PagerView, PagerInfo, Listener> 
                         }
                         next = it.next();
                         predicate = ((DisableSwipeSelector) next).getPredicate();
-                    } while (!(predicate != null ? predicate.apply((JsonSerializable) thomasState2) : true));
+                    } while (!(predicate != null ? predicate.apply(thomasState2) : true));
                     DisableSwipeSelector disableSwipeSelector = (DisableSwipeSelector) next;
                     DisableSwipeSelector.Direction direction = disableSwipeSelector != null ? disableSwipeSelector.getDirection() : null;
                     int i3 = direction == null ? -1 : WhenMappings.$EnumSwitchMapping$0[direction.ordinal()];
                     if (i3 != -1) {
                         if (i3 == 1) {
                             this.pagerState.update(new Function1() { // from class: com.urbanairship.android.layout.model.PagerModel.wireSwipeSelector.2.1
-                                @Override // kotlin.jvm.functions.Function1
-                                public final State.Pager invoke(State.Pager it2) {
-                                    Intrinsics.checkNotNullParameter(it2, "it");
-                                    return State.Pager.copy$default(it2, null, 0, 0, false, null, null, 0, false, false, false, false, null, true, 4095, null);
+                                public final State.Pager invoke(State.Pager pager) {
+                                    Intrinsics.checkNotNullParameter(pager, "it");
+                                    return State.Pager.copy$default(pager, null, 0, 0, false, null, null, 0, false, false, false, false, null, true, 4095, null);
                                 }
                             });
                         }
                     } else if (((State.Pager) this.pagerState.getChanges().getValue()).isScrollDisabled()) {
                         this.pagerState.update(new Function1() { // from class: com.urbanairship.android.layout.model.PagerModel.wireSwipeSelector.2.2
-                            @Override // kotlin.jvm.functions.Function1
-                            public final State.Pager invoke(State.Pager it2) {
-                                Intrinsics.checkNotNullParameter(it2, "it");
-                                return State.Pager.copy$default(it2, null, 0, 0, false, null, null, 0, false, false, false, false, null, false, 4095, null);
+                            public final State.Pager invoke(State.Pager pager) {
+                                Intrinsics.checkNotNullParameter(pager, "it");
+                                return State.Pager.copy$default(pager, null, 0, 0, false, null, null, 0, false, false, false, false, null, false, 4095, null);
                             }
                         });
                     }
                     return Unit.INSTANCE;
                 }
             };
-            c48071.label = 1;
-            if (thomasState.collect(flowCollector, c48071) == coroutine_suspended) {
+            c01071.label = 1;
+            if (thomasState.collect(flowCollector, c01071) == coroutine_suspended) {
                 return coroutine_suspended;
             }
         } else {
@@ -920,12 +892,12 @@ public final class PagerModel extends BaseModel<PagerView, PagerInfo, Listener> 
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public final State.Pager invoke(State.Pager it) {
+            /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
+            public final State.Pager invoke(State.Pager pager) throws NoWhenBranchMatchedException {
                 PagerBranchControl pagerBranchControl;
-                Intrinsics.checkNotNullParameter(it, "it");
-                State.Pager pagerCopyWithPageRequest = it.copyWithPageRequest(request);
-                if (pagerCopyWithPageRequest.getPageIndex() != it.getPageIndex() && (pagerBranchControl = this.branchControl) != null) {
+                Intrinsics.checkNotNullParameter(pager, "it");
+                State.Pager pagerCopyWithPageRequest = pager.copyWithPageRequest(request);
+                if (pagerCopyWithPageRequest.getPageIndex() != pager.getPageIndex() && (pagerBranchControl = this.branchControl) != null) {
                     pagerBranchControl.onPageRequest(request);
                 }
                 return pagerCopyWithPageRequest;
@@ -938,7 +910,7 @@ public final class PagerModel extends BaseModel<PagerView, PagerInfo, Listener> 
     @Override // com.urbanairship.android.layout.model.BaseModel
     @NotNull
     public PagerView onCreateView(@NotNull Context context, @NotNull ViewEnvironment viewEnvironment, @Nullable ItemProperties itemProperties) {
-        Intrinsics.checkNotNullParameter(context, "context");
+        Intrinsics.checkNotNullParameter(context, TCEventPropertiesNames.TCE_CONTEXT);
         Intrinsics.checkNotNullParameter(viewEnvironment, "viewEnvironment");
         PagerView pagerView = new PagerView(context, this, viewEnvironment);
         pagerView.setId(getViewId());
@@ -948,13 +920,12 @@ public final class PagerModel extends BaseModel<PagerView, PagerInfo, Listener> 
     @Override // com.urbanairship.android.layout.model.BaseModel
     public void onViewAttached$urbanairship_layout_release(@NotNull PagerView view) {
         Intrinsics.checkNotNullParameter(view, "view");
-        BuildersKt__Builders_commonKt.launch$default(getViewScope(), null, null, new PagerModel$onViewAttached$1(this, null), 3, null);
-        BuildersKt__Builders_commonKt.launch$default(getViewScope(), null, null, new PagerModel$onViewAttached$2(view, this, null), 3, null);
+        BuildersKt.launch$default(getViewScope(), (CoroutineContext) null, (CoroutineStart) null, new PagerModel$onViewAttached$1(this, null), 3, (Object) null);
+        BuildersKt.launch$default(getViewScope(), (CoroutineContext) null, (CoroutineStart) null, new PagerModel$onViewAttached$2(view, this, null), 3, (Object) null);
         if (getViewInfo().getGestures() != null) {
-            BuildersKt__Builders_commonKt.launch$default(getViewScope(), null, null, new PagerModel$onViewAttached$3(view, this, null), 3, null);
+            BuildersKt.launch$default(getViewScope(), (CoroutineContext) null, (CoroutineStart) null, new PagerModel$onViewAttached$3(view, this, null), 3, (Object) null);
         } else {
             UALog.v$default(null, new Function0() { // from class: com.urbanairship.android.layout.model.PagerModel$onViewAttached$4
-                @Override // kotlin.jvm.functions.Function0
                 public final String invoke() {
                     return "No gestures defined.";
                 }
@@ -973,13 +944,13 @@ public final class PagerModel extends BaseModel<PagerView, PagerInfo, Listener> 
             this.accessibilityListener = touchExplorationStateChangeListener;
             updateTouchExplorationState(accessibilityManager.isTouchExplorationEnabled());
         }
-        BuildersKt__Builders_commonKt.launch$default(getViewScope(), null, null, new PagerModel$onViewAttached$6(this, view, null), 3, null);
+        BuildersKt.launch$default(getViewScope(), (CoroutineContext) null, (CoroutineStart) null, new PagerModel$onViewAttached$6(this, view, null), 3, (Object) null);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void onViewAttached$lambda$5$lambda$3(PagerModel this$0, boolean z) {
-        Intrinsics.checkNotNullParameter(this$0, "this$0");
-        this$0.updateTouchExplorationState(z);
+    public static final void onViewAttached$lambda$5$lambda$3(PagerModel pagerModel, boolean z) {
+        Intrinsics.checkNotNullParameter(pagerModel, "this$0");
+        pagerModel.updateTouchExplorationState(z);
     }
 
     @Override // com.urbanairship.android.layout.model.BaseModel
@@ -1076,7 +1047,7 @@ public final class PagerModel extends BaseModel<PagerView, PagerInfo, Listener> 
                     }
                 };
                 r3.start();
-                this.scheduledJob = BuildersKt__Builders_commonKt.launch$default(getModelScope(), null, null, new PagerModel$handlePageActions$2$1$2$1(this, r3, null), 3, null);
+                this.scheduledJob = BuildersKt.launch$default(getModelScope(), (CoroutineContext) null, (CoroutineStart) null, new PagerModel$handlePageActions$2$1$2$1(this, r3, null), 3, (Object) null);
                 this.navigationActionTimer = r3;
             }
             ArrayList<AutomatedAction> arrayList = new ArrayList();
@@ -1127,7 +1098,8 @@ public final class PagerModel extends BaseModel<PagerView, PagerInfo, Listener> 
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public final void handleGesture(final PagerGestureEvent event) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
+    public final void handleGesture(final PagerGestureEvent event) throws NoWhenBranchMatchedException {
         ArrayList<Pair> arrayList;
         PagerGestureBehavior pressBehavior;
         UALog.v$default(null, new Function0() { // from class: com.urbanairship.android.layout.model.PagerModel.handleGesture.1
@@ -1135,7 +1107,6 @@ public final class PagerModel extends BaseModel<PagerView, PagerInfo, Listener> 
                 super(0);
             }
 
-            @Override // kotlin.jvm.functions.Function0
             public final String invoke() {
                 return "handleGesture: " + event;
             }
@@ -1164,7 +1135,7 @@ public final class PagerModel extends BaseModel<PagerView, PagerInfo, Listener> 
                             }
                             pressBehavior = hold.getReleaseBehavior();
                         }
-                        arrayList3.add(TuplesKt.m1842to(hold, pressBehavior));
+                        arrayList3.add(TuplesKt.to(hold, pressBehavior));
                     }
                     arrayList = arrayList3;
                 } else {
@@ -1189,7 +1160,7 @@ public final class PagerModel extends BaseModel<PagerView, PagerInfo, Listener> 
                 }
                 arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(arrayList5, 10));
                 for (PagerGesture.Swipe swipe : arrayList5) {
-                    arrayList.add(TuplesKt.m1842to(swipe, swipe.getBehavior()));
+                    arrayList.add(TuplesKt.to(swipe, swipe.getBehavior()));
                 }
             }
         } else {
@@ -1212,7 +1183,7 @@ public final class PagerModel extends BaseModel<PagerView, PagerInfo, Listener> 
             }
             arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(arrayList7, 10));
             for (PagerGesture.Tap tap2 : arrayList7) {
-                arrayList.add(TuplesKt.m1842to(tap2, tap2.getBehavior()));
+                arrayList.add(TuplesKt.to(tap2, tap2.getBehavior()));
             }
         }
         for (Pair pair : arrayList) {
@@ -1275,7 +1246,7 @@ public final class PagerModel extends BaseModel<PagerView, PagerInfo, Listener> 
     private final void handleDismiss() {
         clearAutomatedActions$default(this, null, 1, null);
         ReportingEvent.DismissData.UserDismissed userDismissed = ReportingEvent.DismissData.UserDismissed.INSTANCE;
-        Duration.Companion companion = Duration.INSTANCE;
+        Duration.Companion companion = Duration.Companion;
         report(new ReportingEvent.Dismiss(userDismissed, DurationKt.toDuration(getEnvironment().getDisplayTimer().getTime(), DurationUnit.MILLISECONDS), LayoutState.reportingContext$default(getLayoutState(), null, null, null, 7, null), null));
         broadcast(LayoutEvent.Finish.INSTANCE);
     }
@@ -1285,7 +1256,6 @@ public final class PagerModel extends BaseModel<PagerView, PagerInfo, Listener> 
         Timer timer = this.navigationActionTimer;
         if ((timer != null && timer.isStarted()) || !this.automatedActionsTimers.isEmpty()) {
             UALog.v$default(null, new Function0() { // from class: com.urbanairship.android.layout.model.PagerModel.pauseStory.1
-                @Override // kotlin.jvm.functions.Function0
                 public final String invoke() {
                     return "pause story";
                 }
@@ -1300,10 +1270,9 @@ public final class PagerModel extends BaseModel<PagerView, PagerInfo, Listener> 
             ((Timer) it.next()).stop();
         }
         this.pagerState.update(new Function1() { // from class: com.urbanairship.android.layout.model.PagerModel.pauseStory.2
-            @Override // kotlin.jvm.functions.Function1
-            public final State.Pager invoke(State.Pager it2) {
-                Intrinsics.checkNotNullParameter(it2, "it");
-                return it2.copyWithStoryPaused(true);
+            public final State.Pager invoke(State.Pager pager) {
+                Intrinsics.checkNotNullParameter(pager, "it");
+                return pager.copyWithStoryPaused(true);
             }
         });
     }
@@ -1313,7 +1282,6 @@ public final class PagerModel extends BaseModel<PagerView, PagerInfo, Listener> 
         Timer timer = this.navigationActionTimer;
         if ((timer != null && !timer.isStarted()) || !this.automatedActionsTimers.isEmpty()) {
             UALog.v$default(null, new Function0() { // from class: com.urbanairship.android.layout.model.PagerModel.resumeStory.1
-                @Override // kotlin.jvm.functions.Function0
                 public final String invoke() {
                     return "resume story";
                 }
@@ -1328,10 +1296,9 @@ public final class PagerModel extends BaseModel<PagerView, PagerInfo, Listener> 
             ((Timer) it.next()).start();
         }
         this.pagerState.update(new Function1() { // from class: com.urbanairship.android.layout.model.PagerModel.resumeStory.2
-            @Override // kotlin.jvm.functions.Function1
-            public final State.Pager invoke(State.Pager it2) {
-                Intrinsics.checkNotNullParameter(it2, "it");
-                return it2.copyWithStoryPaused(false);
+            public final State.Pager invoke(State.Pager pager) {
+                Intrinsics.checkNotNullParameter(pager, "it");
+                return pager.copyWithStoryPaused(false);
             }
         });
     }
@@ -1364,12 +1331,11 @@ public final class PagerModel extends BaseModel<PagerView, PagerInfo, Listener> 
                     super(0);
                 }
 
-                @Override // kotlin.jvm.functions.Function0
                 public final String invoke() {
                     if (pageIndex != null) {
-                        return "Cleared all automated actions! For page: '" + pageIndex + CoreConstants.SINGLE_QUOTE_CHAR;
+                        return "Cleared all automated actions! For page: '" + pageIndex + '\'';
                     }
-                    return "Cleared all automated actions! For pager: '" + ((State.Pager) this.pagerState.getValue()).getIdentifier() + CoreConstants.SINGLE_QUOTE_CHAR;
+                    return "Cleared all automated actions! For pager: '" + ((State.Pager) this.pagerState.getValue()).getIdentifier() + '\'';
                 }
             }, 1, null);
         }
@@ -1383,10 +1349,9 @@ public final class PagerModel extends BaseModel<PagerView, PagerInfo, Listener> 
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public final State.Pager invoke(State.Pager it) {
-                Intrinsics.checkNotNullParameter(it, "it");
-                return it.copyWithTouchExplorationState(enabled);
+            public final State.Pager invoke(State.Pager pager) {
+                Intrinsics.checkNotNullParameter(pager, "it");
+                return pager.copyWithTouchExplorationState(enabled);
             }
         });
         if (enabled) {

@@ -5,7 +5,7 @@ import org.hamcrest.Description;
 import org.hamcrest.Factory;
 import org.hamcrest.Matcher;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class ThrowableMessageMatcher<T extends Throwable> extends org.hamcrest.TypeSafeMatcher<T> {
     private final Matcher matcher;
 
@@ -13,20 +13,17 @@ public class ThrowableMessageMatcher<T extends Throwable> extends org.hamcrest.T
         this.matcher = matcher;
     }
 
-    @Override // org.hamcrest.SelfDescribing
     public void describeTo(Description description) {
         description.appendText("exception with message ");
         description.appendDescriptionOf(this.matcher);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
-    @Override // org.hamcrest.TypeSafeMatcher
     public boolean matchesSafely(T t) {
         return this.matcher.matches(t.getMessage());
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
-    @Override // org.hamcrest.TypeSafeMatcher
     public void describeMismatchSafely(T t, Description description) {
         description.appendText("message ");
         this.matcher.describeMismatch(t.getMessage(), description);

@@ -3,7 +3,6 @@ package com.reactnativecommunity.viewpager;
 import android.view.View;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.fragment.app.FragmentActivity;
 import androidx.viewpager2.widget.ViewPager2;
 import com.facebook.infer.annotation.Assertions;
 import com.facebook.react.bridge.ReadableArray;
@@ -14,13 +13,13 @@ import com.facebook.react.uimanager.UIManagerModule;
 import com.facebook.react.uimanager.ViewGroupManager;
 import com.facebook.react.uimanager.annotations.ReactProp;
 import com.facebook.react.uimanager.events.EventDispatcher;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import com.google.common.primitives.Ints;
 import com.reactnativecommunity.viewpager.event.PageScrollEvent;
 import com.reactnativecommunity.viewpager.event.PageScrollStateChangedEvent;
 import com.reactnativecommunity.viewpager.event.PageSelectedEvent;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ReactViewPagerManager extends ViewGroupManager<ViewPager2> {
     private static final int COMMAND_SET_PAGE = 1;
     private static final int COMMAND_SET_PAGE_WITHOUT_ANIMATION = 2;
@@ -28,39 +27,33 @@ public class ReactViewPagerManager extends ViewGroupManager<ViewPager2> {
     private static final String REACT_CLASS = "RNCViewPager";
     private EventDispatcher eventDispatcher;
 
-    @Override // com.facebook.react.uimanager.ViewGroupManager, com.facebook.react.uimanager.IViewManagerWithChildren
     public boolean needsCustomLayoutForChildren() {
         return true;
     }
 
-    @Override // com.facebook.react.uimanager.ViewManager, com.facebook.react.bridge.NativeModule
     @NonNull
     public String getName() {
         return REACT_CLASS;
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.facebook.react.uimanager.ViewManager
     @NonNull
     public ViewPager2 createViewInstance(@NonNull ThemedReactContext themedReactContext) {
         final ViewPager2 viewPager2 = new ViewPager2(themedReactContext);
-        viewPager2.setAdapter(new FragmentAdapter((FragmentActivity) themedReactContext.getCurrentActivity()));
+        viewPager2.setAdapter(new FragmentAdapter(themedReactContext.getCurrentActivity()));
         viewPager2.setSaveEnabled(false);
-        this.eventDispatcher = ((UIManagerModule) themedReactContext.getNativeModule(UIManagerModule.class)).getEventDispatcher();
+        this.eventDispatcher = themedReactContext.getNativeModule(UIManagerModule.class).getEventDispatcher();
         viewPager2.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() { // from class: com.reactnativecommunity.viewpager.ReactViewPagerManager.1
-            @Override // androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
             public void onPageScrolled(int i, float f, int i2) {
                 super.onPageScrolled(i, f, i2);
                 ReactViewPagerManager.this.eventDispatcher.dispatchEvent(new PageScrollEvent(viewPager2.getId(), i, f));
             }
 
-            @Override // androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
             public void onPageSelected(int i) {
                 super.onPageSelected(i);
                 ReactViewPagerManager.this.eventDispatcher.dispatchEvent(new PageSelectedEvent(viewPager2.getId(), i));
             }
 
-            @Override // androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
             public void onPageScrollStateChanged(int i) {
                 String str;
                 super.onPageScrollStateChanged(i);
@@ -84,7 +77,7 @@ public class ReactViewPagerManager extends ViewGroupManager<ViewPager2> {
             @Override // java.lang.Runnable
             public void run() {
                 ViewPager2 viewPager3 = viewPager2;
-                viewPager3.measure(View.MeasureSpec.makeMeasureSpec(viewPager3.getWidth(), 1073741824), View.MeasureSpec.makeMeasureSpec(viewPager2.getHeight(), 1073741824));
+                viewPager3.measure(View.MeasureSpec.makeMeasureSpec(viewPager3.getWidth(), Ints.MAX_POWER_OF_TWO), View.MeasureSpec.makeMeasureSpec(viewPager2.getHeight(), Ints.MAX_POWER_OF_TWO));
                 ViewPager2 viewPager4 = viewPager2;
                 viewPager4.layout(viewPager4.getLeft(), viewPager2.getTop(), viewPager2.getRight(), viewPager2.getBottom());
             }
@@ -92,38 +85,32 @@ public class ReactViewPagerManager extends ViewGroupManager<ViewPager2> {
         viewPager2.setCurrentItem(i, z);
     }
 
-    @Override // com.facebook.react.uimanager.ViewGroupManager
     public void addView(ViewPager2 viewPager2, View view, int i) {
         if (view == null) {
             return;
         }
-        ((FragmentAdapter) viewPager2.getAdapter()).addFragment(view, i);
+        viewPager2.getAdapter().addFragment(view, i);
     }
 
-    @Override // com.facebook.react.uimanager.ViewGroupManager
     public int getChildCount(ViewPager2 viewPager2) {
         return viewPager2.getAdapter().getItemCount();
     }
 
-    @Override // com.facebook.react.uimanager.ViewGroupManager
     public View getChildAt(ViewPager2 viewPager2, int i) {
-        return ((FragmentAdapter) viewPager2.getAdapter()).getChildViewAt(i);
+        return viewPager2.getAdapter().getChildViewAt(i);
     }
 
-    @Override // com.facebook.react.uimanager.ViewGroupManager
     public void removeView(ViewPager2 viewPager2, View view) {
-        ((FragmentAdapter) viewPager2.getAdapter()).removeFragment(view);
+        viewPager2.getAdapter().removeFragment(view);
     }
 
-    @Override // com.facebook.react.uimanager.IViewGroupManager
     public void removeAllViews(ViewPager2 viewPager2) {
         viewPager2.setUserInputEnabled(false);
-        ((FragmentAdapter) viewPager2.getAdapter()).removeAll();
+        viewPager2.getAdapter().removeAll();
     }
 
-    @Override // com.facebook.react.uimanager.ViewGroupManager
     public void removeViewAt(ViewPager2 viewPager2, int i) {
-        ((FragmentAdapter) viewPager2.getAdapter()).removeFragmentAt(i);
+        viewPager2.getAdapter().removeFragmentAt(i);
     }
 
     @ReactProp(defaultBoolean = true, name = "scrollEnabled")
@@ -153,19 +140,16 @@ public class ReactViewPagerManager extends ViewGroupManager<ViewPager2> {
         }
     }
 
-    @Override // com.facebook.react.uimanager.BaseViewManager, com.facebook.react.uimanager.ViewManager
     public Map getExportedCustomDirectEventTypeConstants() {
-        return MapBuilder.m1375of(PageScrollEvent.EVENT_NAME, MapBuilder.m1373of("registrationName", "onPageScroll"), PageScrollStateChangedEvent.EVENT_NAME, MapBuilder.m1373of("registrationName", "onPageScrollStateChanged"), PageSelectedEvent.EVENT_NAME, MapBuilder.m1373of("registrationName", "onPageSelected"));
+        return MapBuilder.of(PageScrollEvent.EVENT_NAME, MapBuilder.of("registrationName", "onPageScroll"), PageScrollStateChangedEvent.EVENT_NAME, MapBuilder.of("registrationName", "onPageScrollStateChanged"), PageSelectedEvent.EVENT_NAME, MapBuilder.of("registrationName", "onPageSelected"));
     }
 
-    @Override // com.facebook.react.uimanager.ViewManager
     public Map<String, Integer> getCommandsMap() {
-        return MapBuilder.m1375of("setPage", 1, "setPageWithoutAnimation", 2, "setScrollEnabled", 3);
+        return MapBuilder.of("setPage", 1, "setPageWithoutAnimation", 2, "setScrollEnabled", 3);
     }
 
-    @Override // com.facebook.react.uimanager.ViewManager
     public void receiveCommand(@NonNull ViewPager2 viewPager2, int i, @Nullable ReadableArray readableArray) {
-        super.receiveCommand(viewPager2, i, readableArray);
+        super/*com.facebook.react.uimanager.ViewManager*/.receiveCommand(viewPager2, i, readableArray);
         Assertions.assertNotNull(viewPager2);
         Assertions.assertNotNull(readableArray);
         if (i == 1) {
@@ -183,11 +167,10 @@ public class ReactViewPagerManager extends ViewGroupManager<ViewPager2> {
         }
     }
 
-    @ReactProp(defaultFloat = BitmapDescriptorFactory.HUE_RED, name = "pageMargin")
+    @ReactProp(defaultFloat = 0.0f, name = "pageMargin")
     public void setPageMargin(final ViewPager2 viewPager2, float f) {
         final int pixelFromDIP = (int) PixelUtil.toPixelFromDIP(f);
         viewPager2.setPageTransformer(new ViewPager2.PageTransformer() { // from class: com.reactnativecommunity.viewpager.ReactViewPagerManager.3
-            @Override // androidx.viewpager2.widget.ViewPager2.PageTransformer
             public void transformPage(View view, float f2) {
                 float f3 = pixelFromDIP * f2;
                 if (viewPager2.getOrientation() == 0) {

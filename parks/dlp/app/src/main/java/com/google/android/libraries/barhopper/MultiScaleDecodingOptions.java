@@ -3,7 +3,7 @@ package com.google.android.libraries.barhopper;
 import androidx.annotation.NonNull;
 import com.google.android.apps.common.proguard.UsedByNative;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @UsedByNative("jni_common.cc")
 public final class MultiScaleDecodingOptions {
 

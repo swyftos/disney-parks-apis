@@ -4,13 +4,13 @@ import android.content.DialogInterface;
 import android.os.Handler;
 import android.os.Looper;
 import androidx.annotation.RestrictTo;
-import androidx.lifecycle.LiveData;
-import androidx.lifecycle.MutableLiveData;
-import androidx.lifecycle.ViewModel;
+import androidx.savedstate.LiveData;
+import androidx.savedstate.MutableLiveData;
+import androidx.savedstate.ViewModel;
 import java.lang.ref.WeakReference;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY})
 public class BiometricViewModel extends ViewModel {
     private AuthenticationCallbackProvider mAuthenticationCallbackProvider;

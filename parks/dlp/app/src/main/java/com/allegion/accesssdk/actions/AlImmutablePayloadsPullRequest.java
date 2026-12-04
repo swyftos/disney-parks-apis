@@ -9,7 +9,7 @@ import com.allegion.accesssdk.models.AlPullPayloadsRequest;
 import com.allegion.accesssdk.models.AlPullPayloadsResponse;
 import com.allegion.altranslation.AlUUIDUtilityKt;
 import com.amazonaws.cognito.clientcontext.datacollection.DataRecordKey;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
+import com.amazonaws.services.s3.model.InstructionFileId;
 import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
@@ -17,7 +17,7 @@ import javax.annotation.Nonnull;
 import org.apache.commons.lang3.StringUtils;
 import org.bouncycastle.util.encoders.Hex;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final class AlImmutablePayloadsPullRequest extends AccessPayloadsMAHWebRequest implements IAlImmutableRequestCacheable<AlPullPayloadsResponse> {
     private final UUID accountId;
     private final UUID deviceId;

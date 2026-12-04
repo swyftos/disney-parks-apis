@@ -8,17 +8,16 @@ import androidx.media3.common.PlaybackException;
 import androidx.media3.common.util.ParsableBitArray;
 import androidx.media3.common.util.ParsableByteArray;
 import androidx.media3.common.util.UnstableApi;
-import com.contentsquare.android.api.Currencies;
 import java.nio.ByteBuffer;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class Ac4Util {
     public static final int AC40_SYNCWORD = 44096;
     public static final int AC41_SYNCWORD = 44097;
     public static final int HEADER_SIZE_FOR_PARSER = 16;
     public static final int MAX_RATE_BYTES_PER_SECOND = 336000;
-    private static final int[] SAMPLE_COUNT = {PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT, 2000, 1920, 1601, 1600, 1001, 1000, Currencies.XDR, Currencies.UGX, Currencies.UGX, Currencies.MUR, 400, 400, 2048};
+    private static final int[] SAMPLE_COUNT = {PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT, 2000, 1920, 1601, 1600, 1001, 1000, 960, 800, 800, 480, 400, 400, 2048};
     public static final int SAMPLE_HEADER_SIZE = 7;
 
     public static final class SyncFrameInfo {

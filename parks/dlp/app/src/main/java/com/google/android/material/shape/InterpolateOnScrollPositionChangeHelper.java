@@ -4,9 +4,8 @@ import android.view.View;
 import android.view.ViewTreeObserver;
 import android.widget.ScrollView;
 import androidx.annotation.NonNull;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class InterpolateOnScrollPositionChangeHelper {
     private ScrollView containingScrollView;
     private MaterialShapeDrawable materialShapeDrawable;
@@ -56,13 +55,13 @@ public class InterpolateOnScrollPositionChangeHelper {
         int height = this.shapedView.getHeight();
         int height2 = this.containingScrollView.getHeight();
         if (top < 0) {
-            this.materialShapeDrawable.setInterpolation(Math.max(BitmapDescriptorFactory.HUE_RED, Math.min(1.0f, (top / height) + 1.0f)));
+            this.materialShapeDrawable.setInterpolation(Math.max(0.0f, Math.min(1.0f, (top / height) + 1.0f)));
             this.shapedView.invalidate();
             return;
         }
         int i = top + height;
         if (i > height2) {
-            this.materialShapeDrawable.setInterpolation(Math.max(BitmapDescriptorFactory.HUE_RED, Math.min(1.0f, 1.0f - ((i - height2) / height))));
+            this.materialShapeDrawable.setInterpolation(Math.max(0.0f, Math.min(1.0f, 1.0f - ((i - height2) / height))));
             this.shapedView.invalidate();
         } else if (this.materialShapeDrawable.getInterpolation() != 1.0f) {
             this.materialShapeDrawable.setInterpolation(1.0f);

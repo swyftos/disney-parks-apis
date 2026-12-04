@@ -1,6 +1,6 @@
 package com.amazonaws.mobileconnectors.cognitoidentityprovider;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class CognitoMfaSettings {
     public static final String SMS_MFA = "SMS_MFA";
     public static final String TOTP_MFA = "TOTP_MFA";

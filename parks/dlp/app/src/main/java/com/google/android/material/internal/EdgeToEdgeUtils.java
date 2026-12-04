@@ -9,8 +9,9 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
 import androidx.core.view.WindowCompat;
 import com.google.android.material.color.MaterialColors;
+import com.urbanairship.android.layout.property.Color;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class EdgeToEdgeUtils {
     public static void applyEdgeToEdge(@NonNull Window window, boolean z) {
@@ -21,7 +22,7 @@ public class EdgeToEdgeUtils {
         boolean z2 = num == null || num.intValue() == 0;
         boolean z3 = num2 == null || num2.intValue() == 0;
         if (z2 || z3) {
-            int color = MaterialColors.getColor(window.getContext(), R.attr.colorBackground, -16777216);
+            int color = MaterialColors.getColor(window.getContext(), R.attr.colorBackground, Color.BLACK);
             if (z2) {
                 num = Integer.valueOf(color);
             }
@@ -50,14 +51,14 @@ public class EdgeToEdgeUtils {
         if (z) {
             return 0;
         }
-        return MaterialColors.getColor(context, R.attr.statusBarColor, -16777216);
+        return MaterialColors.getColor(context, R.attr.statusBarColor, Color.BLACK);
     }
 
     private static int getNavigationBarColor(Context context, boolean z) {
         if (z) {
             return 0;
         }
-        return MaterialColors.getColor(context, R.attr.navigationBarColor, -16777216);
+        return MaterialColors.getColor(context, R.attr.navigationBarColor, Color.BLACK);
     }
 
     private static boolean isUsingLightSystemBar(int i, boolean z) {

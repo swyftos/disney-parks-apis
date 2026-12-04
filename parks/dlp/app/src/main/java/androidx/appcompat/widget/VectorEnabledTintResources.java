@@ -21,7 +21,7 @@ import java.io.InputStream;
 import java.lang.ref.WeakReference;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP_PREFIX})
 public class VectorEnabledTintResources extends ResourcesWrapper {
     public static final int MAX_SDK_WHERE_REQUIRED = 20;

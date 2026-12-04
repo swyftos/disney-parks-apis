@@ -1,17 +1,18 @@
 package org.bouncycastle.crypto.prng.drbg;
 
 import java.math.BigInteger;
+import org.bouncycastle.asn1.eac.CertificateHolderAuthorization;
 import org.bouncycastle.asn1.nist.NISTNamedCurves;
 import org.bouncycastle.crypto.Digest;
 import org.bouncycastle.crypto.prng.EntropySource;
-import org.bouncycastle.math.p183ec.ECCurve;
-import org.bouncycastle.math.p183ec.ECMultiplier;
-import org.bouncycastle.math.p183ec.ECPoint;
-import org.bouncycastle.math.p183ec.FixedPointCombMultiplier;
+import org.bouncycastle.math.ec.ECCurve;
+import org.bouncycastle.math.ec.ECMultiplier;
+import org.bouncycastle.math.ec.ECPoint;
+import org.bouncycastle.math.ec.FixedPointCombMultiplier;
 import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.BigIntegers;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class DualECSP800DRBG implements SP80090DRBG {
     private static final DualECPoints[] nistPoints;
     private static final BigInteger p256_Px;
@@ -26,20 +27,14 @@ public class DualECSP800DRBG implements SP80090DRBG {
     private static final BigInteger p521_Py;
     private static final BigInteger p521_Qx;
     private static final BigInteger p521_Qy;
-
-    /* JADX INFO: renamed from: _P */
-    private ECPoint f4601_P;
-
-    /* JADX INFO: renamed from: _Q */
-    private ECPoint f4602_Q;
+    private ECPoint _P;
+    private ECPoint _Q;
     private Digest _digest;
     private EntropySource _entropySource;
     private ECMultiplier _fixedPointMultiplier;
     private int _outlen;
     private long _reseedCounter;
-
-    /* JADX INFO: renamed from: _s */
-    private byte[] f4603_s;
+    private byte[] _s;
     private int _sLength;
     private int _securityStrength;
     private int _seedlen;
@@ -69,10 +64,10 @@ public class DualECSP800DRBG implements SP80090DRBG {
         p521_Qx = bigInteger11;
         BigInteger bigInteger12 = new BigInteger("1f3bdba585295d9a1110d1df1f9430ef8442c5018976ff3437ef91b81dc0b8132c8d5c39c32d0e004a3092b7d327c0e7a4d26d2c7b69b58f9066652911e457779de", 16);
         p521_Qy = bigInteger12;
-        nistPoints = new DualECPoints[]{new DualECPoints(128, c7835Fp.createPoint(bigInteger, bigInteger2), c7835Fp.createPoint(bigInteger3, bigInteger4), 1), new DualECPoints(192, c7835Fp.createPoint(bigInteger5, bigInteger6), c7835Fp.createPoint(bigInteger7, bigInteger8), 1), new DualECPoints(256, c7835Fp.createPoint(bigInteger9, bigInteger10), c7835Fp.createPoint(bigInteger11, bigInteger12), 1)};
-        ECCurve.C7835Fp c7835Fp = (ECCurve.C7835Fp) NISTNamedCurves.getByName("P-256").getCurve();
-        ECCurve.C7835Fp c7835Fp2 = (ECCurve.C7835Fp) NISTNamedCurves.getByName("P-384").getCurve();
-        ECCurve.C7835Fp c7835Fp3 = (ECCurve.C7835Fp) NISTNamedCurves.getByName("P-521").getCurve();
+        nistPoints = new DualECPoints[]{new DualECPoints(128, fp.createPoint(bigInteger, bigInteger2), fp.createPoint(bigInteger3, bigInteger4), 1), new DualECPoints(CertificateHolderAuthorization.CVCA, fp.createPoint(bigInteger5, bigInteger6), fp.createPoint(bigInteger7, bigInteger8), 1), new DualECPoints(256, fp.createPoint(bigInteger9, bigInteger10), fp.createPoint(bigInteger11, bigInteger12), 1)};
+        ECCurve.Fp fp = (ECCurve.Fp) NISTNamedCurves.getByName("P-256").getCurve();
+        ECCurve.Fp fp2 = (ECCurve.Fp) NISTNamedCurves.getByName("P-384").getCurve();
+        ECCurve.Fp fp3 = (ECCurve.Fp) NISTNamedCurves.getByName("P-521").getCurve();
     }
 
     public DualECSP800DRBG(Digest digest, int i, EntropySource entropySource, byte[] bArr, byte[] bArr2) {
@@ -98,16 +93,16 @@ public class DualECSP800DRBG implements SP80090DRBG {
                 }
                 this._seedlen = dualECPointsArr[i2].getSeedLen();
                 this._outlen = dualECPointsArr[i2].getMaxOutlen() / 8;
-                this.f4601_P = dualECPointsArr[i2].getP();
-                this.f4602_Q = dualECPointsArr[i2].getQ();
+                this._P = dualECPointsArr[i2].getP();
+                this._Q = dualECPointsArr[i2].getQ();
                 break;
             }
         }
-        if (this.f4601_P == null) {
+        if (this._P == null) {
             throw new IllegalArgumentException("security strength cannot be greater than 256 bits");
         }
         byte[] bArrHash_df = Utils.hash_df(this._digest, bArrConcatenate, this._seedlen);
-        this.f4603_s = bArrHash_df;
+        this._s = bArrHash_df;
         this._sLength = bArrHash_df.length;
         this._reseedCounter = 0L;
     }
@@ -167,13 +162,13 @@ public class DualECSP800DRBG implements SP80090DRBG {
             reseed(bArr2);
             bArr2 = null;
         }
-        BigInteger bigInteger = bArr2 != null ? new BigInteger(1, xor(this.f4603_s, Utils.hash_df(this._digest, bArr2, this._seedlen))) : new BigInteger(1, this.f4603_s);
+        BigInteger bigInteger = bArr2 != null ? new BigInteger(1, xor(this._s, Utils.hash_df(this._digest, bArr2, this._seedlen))) : new BigInteger(1, this._s);
         int length3 = 0;
         Arrays.fill(bArr, (byte) 0);
         int length4 = 0;
         for (int i = 0; i < length2; i++) {
-            bigInteger = getScalarMultipleXCoord(this.f4601_P, bigInteger);
-            byte[] byteArray = getScalarMultipleXCoord(this.f4602_Q, bigInteger).toByteArray();
+            bigInteger = getScalarMultipleXCoord(this._P, bigInteger);
+            byte[] byteArray = getScalarMultipleXCoord(this._Q, bigInteger).toByteArray();
             int length5 = byteArray.length;
             int i2 = this._outlen;
             if (length5 > i2) {
@@ -185,8 +180,8 @@ public class DualECSP800DRBG implements SP80090DRBG {
             this._reseedCounter++;
         }
         if (length4 < bArr.length) {
-            bigInteger = getScalarMultipleXCoord(this.f4601_P, bigInteger);
-            byte[] byteArray2 = getScalarMultipleXCoord(this.f4602_Q, bigInteger).toByteArray();
+            bigInteger = getScalarMultipleXCoord(this._P, bigInteger);
+            byte[] byteArray2 = getScalarMultipleXCoord(this._Q, bigInteger).toByteArray();
             int length6 = bArr.length - length4;
             int length7 = byteArray2.length;
             int i3 = this._outlen;
@@ -198,7 +193,7 @@ public class DualECSP800DRBG implements SP80090DRBG {
             System.arraycopy(byteArray2, length3, bArr, length4, length6);
             this._reseedCounter++;
         }
-        this.f4603_s = BigIntegers.asUnsignedByteArray(this._sLength, getScalarMultipleXCoord(this.f4601_P, bigInteger));
+        this._s = BigIntegers.asUnsignedByteArray(this._sLength, getScalarMultipleXCoord(this._P, bigInteger));
         return length;
     }
 
@@ -212,7 +207,7 @@ public class DualECSP800DRBG implements SP80090DRBG {
         if (Utils.isTooLarge(bArr, 512)) {
             throw new IllegalArgumentException("Additional input string too large");
         }
-        this.f4603_s = Utils.hash_df(this._digest, Arrays.concatenate(pad8(this.f4603_s, this._seedlen), getEntropy(), bArr), this._seedlen);
+        this._s = Utils.hash_df(this._digest, Arrays.concatenate(pad8(this._s, this._seedlen), getEntropy(), bArr), this._seedlen);
         this._reseedCounter = 0L;
     }
 }

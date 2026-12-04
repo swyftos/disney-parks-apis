@@ -13,7 +13,7 @@ import javax.xml.validation.Schema;
 import org.w3c.dom.Node;
 import org.xml.sax.InputSource;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public interface Unmarshaller {
 
     public static abstract class Listener {
@@ -40,7 +40,7 @@ public interface Unmarshaller {
 
     boolean isValidating() throws JAXBException;
 
-    <A extends XmlAdapter> void setAdapter(Class<A> cls, A a2);
+    <A extends XmlAdapter> void setAdapter(Class<A> cls, A a);
 
     void setAdapter(XmlAdapter xmlAdapter);
 

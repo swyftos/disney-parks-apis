@@ -13,7 +13,7 @@ import kotlin.reflect.jvm.internal.impl.name.Name;
 import kotlin.reflect.jvm.internal.impl.resolve.DescriptorUtils;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface ClassifierNamePolicy {
     @NotNull
     String renderClassifier(@NotNull ClassifierDescriptor classifierDescriptor, @NotNull DescriptorRenderer descriptorRenderer);
@@ -32,19 +32,19 @@ public interface ClassifierNamePolicy {
         /* JADX WARN: Type inference failed for: r1v2, types: [kotlin.reflect.jvm.internal.impl.descriptors.DeclarationDescriptor] */
         @Override // kotlin.reflect.jvm.internal.impl.renderer.ClassifierNamePolicy
         @NotNull
-        public String renderClassifier(@NotNull ClassifierDescriptor classifier, @NotNull DescriptorRenderer renderer) {
-            Intrinsics.checkNotNullParameter(classifier, "classifier");
-            Intrinsics.checkNotNullParameter(renderer, "renderer");
-            if (classifier instanceof TypeParameterDescriptor) {
-                Name name = ((TypeParameterDescriptor) classifier).getName();
+        public String renderClassifier(@NotNull ClassifierDescriptor classifierDescriptor, @NotNull DescriptorRenderer descriptorRenderer) {
+            Intrinsics.checkNotNullParameter((Object) classifierDescriptor, "classifier");
+            Intrinsics.checkNotNullParameter(descriptorRenderer, "renderer");
+            if (classifierDescriptor instanceof TypeParameterDescriptor) {
+                Name name = ((TypeParameterDescriptor) classifierDescriptor).getName();
                 Intrinsics.checkNotNullExpressionValue(name, "getName(...)");
-                return renderer.renderName(name, false);
+                return descriptorRenderer.renderName(name, false);
             }
             ArrayList arrayList = new ArrayList();
             do {
-                arrayList.add(classifier.getName());
-                classifier = classifier.getContainingDeclaration();
-            } while (classifier instanceof ClassDescriptor);
+                arrayList.add(classifierDescriptor.getName());
+                classifierDescriptor = classifierDescriptor.getContainingDeclaration();
+            } while (classifierDescriptor instanceof ClassDescriptor);
             return RenderingUtilsKt.renderFqName(CollectionsKt.asReversedMutable(arrayList));
         }
     }
@@ -59,17 +59,17 @@ public interface ClassifierNamePolicy {
 
         @Override // kotlin.reflect.jvm.internal.impl.renderer.ClassifierNamePolicy
         @NotNull
-        public String renderClassifier(@NotNull ClassifierDescriptor classifier, @NotNull DescriptorRenderer renderer) {
-            Intrinsics.checkNotNullParameter(classifier, "classifier");
-            Intrinsics.checkNotNullParameter(renderer, "renderer");
-            if (classifier instanceof TypeParameterDescriptor) {
-                Name name = ((TypeParameterDescriptor) classifier).getName();
+        public String renderClassifier(@NotNull ClassifierDescriptor classifierDescriptor, @NotNull DescriptorRenderer descriptorRenderer) {
+            Intrinsics.checkNotNullParameter(classifierDescriptor, "classifier");
+            Intrinsics.checkNotNullParameter(descriptorRenderer, "renderer");
+            if (classifierDescriptor instanceof TypeParameterDescriptor) {
+                Name name = ((TypeParameterDescriptor) classifierDescriptor).getName();
                 Intrinsics.checkNotNullExpressionValue(name, "getName(...)");
-                return renderer.renderName(name, false);
+                return descriptorRenderer.renderName(name, false);
             }
-            FqNameUnsafe fqName = DescriptorUtils.getFqName(classifier);
+            FqNameUnsafe fqName = DescriptorUtils.getFqName(classifierDescriptor);
             Intrinsics.checkNotNullExpressionValue(fqName, "getFqName(...)");
-            return renderer.renderFqName(fqName);
+            return descriptorRenderer.renderFqName(fqName);
         }
     }
 
@@ -83,10 +83,10 @@ public interface ClassifierNamePolicy {
 
         @Override // kotlin.reflect.jvm.internal.impl.renderer.ClassifierNamePolicy
         @NotNull
-        public String renderClassifier(@NotNull ClassifierDescriptor classifier, @NotNull DescriptorRenderer renderer) {
-            Intrinsics.checkNotNullParameter(classifier, "classifier");
-            Intrinsics.checkNotNullParameter(renderer, "renderer");
-            return qualifiedNameForSourceCode(classifier);
+        public String renderClassifier(@NotNull ClassifierDescriptor classifierDescriptor, @NotNull DescriptorRenderer descriptorRenderer) {
+            Intrinsics.checkNotNullParameter(classifierDescriptor, "classifier");
+            Intrinsics.checkNotNullParameter(descriptorRenderer, "renderer");
+            return qualifiedNameForSourceCode(classifierDescriptor);
         }
 
         private final String qualifiedNameForSourceCode(ClassifierDescriptor classifierDescriptor) {

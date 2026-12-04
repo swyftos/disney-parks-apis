@@ -10,7 +10,7 @@ import kotlin.reflect.jvm.internal.impl.name.FqName;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface Annotations extends Iterable<AnnotationDescriptor>, KMappedMarker {
 
     @NotNull
@@ -18,7 +18,7 @@ public interface Annotations extends Iterable<AnnotationDescriptor>, KMappedMark
 
     @Nullable
     /* JADX INFO: renamed from: findAnnotation */
-    AnnotationDescriptor mo5734findAnnotation(@NotNull FqName fqName);
+    AnnotationDescriptor mo18findAnnotation(@NotNull FqName fqName);
 
     boolean hasAnnotation(@NotNull FqName fqName);
 
@@ -28,7 +28,7 @@ public interface Annotations extends Iterable<AnnotationDescriptor>, KMappedMark
     public static final class DefaultImpls {
         public static boolean hasAnnotation(@NotNull Annotations annotations, @NotNull FqName fqName) {
             Intrinsics.checkNotNullParameter(fqName, "fqName");
-            return annotations.mo5734findAnnotation(fqName) != null;
+            return annotations.mo18findAnnotation(fqName) != null;
         }
 
         @Nullable
@@ -62,7 +62,7 @@ public interface Annotations extends Iterable<AnnotationDescriptor>, KMappedMark
 
             @Override // kotlin.reflect.jvm.internal.impl.descriptors.annotations.Annotations
             /* JADX INFO: renamed from: findAnnotation, reason: collision with other method in class */
-            public /* bridge */ /* synthetic */ AnnotationDescriptor mo5734findAnnotation(FqName fqName) {
+            public /* bridge */ /* synthetic */ AnnotationDescriptor mo18findAnnotation(FqName fqName) {
                 return (AnnotationDescriptor) findAnnotation(fqName);
             }
 
@@ -90,9 +90,9 @@ public interface Annotations extends Iterable<AnnotationDescriptor>, KMappedMark
         }
 
         @NotNull
-        public final Annotations create(@NotNull List<? extends AnnotationDescriptor> annotations) {
-            Intrinsics.checkNotNullParameter(annotations, "annotations");
-            return annotations.isEmpty() ? EMPTY : new AnnotationsImpl(annotations);
+        public final Annotations create(@NotNull List<? extends AnnotationDescriptor> list) {
+            Intrinsics.checkNotNullParameter(list, "annotations");
+            return list.isEmpty() ? EMPTY : new AnnotationsImpl(list);
         }
     }
 }

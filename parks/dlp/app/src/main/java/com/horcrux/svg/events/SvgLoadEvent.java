@@ -1,21 +1,20 @@
 package com.horcrux.svg.events;
 
-import com.ReactNativeBlobUtil.ReactNativeBlobUtilConst;
 import com.facebook.react.bridge.Arguments;
 import com.facebook.react.bridge.ReactContext;
 import com.facebook.react.bridge.WritableMap;
 import com.facebook.react.uimanager.events.Event;
 import com.facebook.react.uimanager.events.RCTEventEmitter;
 import com.facebook.react.views.imagehelper.ImageSource;
+import com.google.firebase.messaging.Constants;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class SvgLoadEvent extends Event<SvgLoadEvent> {
     public static final String EVENT_NAME = "topLoad";
     private final float height;
     private final String uri;
     private final float width;
 
-    @Override // com.facebook.react.uimanager.events.Event
     public short getCoalescingKey() {
         return (short) 0;
     }
@@ -27,25 +26,21 @@ public class SvgLoadEvent extends Event<SvgLoadEvent> {
         this.height = f2;
     }
 
-    @Override // com.facebook.react.uimanager.events.Event
     public String getEventName() {
         return EVENT_NAME;
     }
 
-    @Override // com.facebook.react.uimanager.events.Event
     public void dispatch(RCTEventEmitter rCTEventEmitter) {
-        rCTEventEmitter.receiveEvent(getViewTag(), getEventName(), getData());
+        rCTEventEmitter.receiveEvent(getViewTag(), getEventName(), getEventData());
     }
 
-    @Override // com.facebook.react.uimanager.events.Event
-    /* JADX INFO: renamed from: getEventData */
-    protected WritableMap getData() {
+    protected WritableMap getEventData() {
         WritableMap writableMapCreateMap = Arguments.createMap();
         writableMapCreateMap.putDouble("width", this.width);
         writableMapCreateMap.putDouble("height", this.height);
-        writableMapCreateMap.putString(ReactNativeBlobUtilConst.DATA_ENCODE_URI, this.uri);
+        writableMapCreateMap.putString("uri", this.uri);
         WritableMap writableMapCreateMap2 = Arguments.createMap();
-        writableMapCreateMap2.putMap("source", writableMapCreateMap);
+        writableMapCreateMap2.putMap(Constants.ScionAnalytics.PARAM_SOURCE, writableMapCreateMap);
         return writableMapCreateMap2;
     }
 }

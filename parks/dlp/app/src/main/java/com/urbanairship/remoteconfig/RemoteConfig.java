@@ -1,12 +1,6 @@
 package com.urbanairship.remoteconfig;
 
 import androidx.annotation.RestrictTo;
-import androidx.camera.video.AudioStats;
-import ch.qos.logback.core.CoreConstants;
-import ch.qos.logback.core.net.SyslogConstants;
-import com.contentsquare.android.api.Currencies;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
 import com.urbanairship.PrivacyManager;
 import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonExtensionsKt;
@@ -27,12 +21,11 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Reflection;
 import kotlin.jvm.internal.SourceDebugExtension;
 import kotlin.reflect.KClass;
-import okhttp3.internal.p166ws.WebSocketProtocol;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000P\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u001c\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\b\u0087\b\u0018\u0000 32\u00020\u0001:\u00013B[\b\u0007\u0012\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0007\u0012\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\t\u0012\n\b\u0002\u0010\n\u001a\u0004\u0018\u00010\u000b\u0012\n\b\u0002\u0010\f\u001a\u0004\u0018\u00010\r\u0012\n\b\u0002\u0010\u000e\u001a\u0004\u0018\u00010\u000f¢\u0006\u0002\u0010\u0010J\u000b\u0010!\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u000b\u0010\"\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\u0010\u0010#\u001a\u0004\u0018\u00010\u0007HÆ\u0003¢\u0006\u0002\u0010\u0018J\u000b\u0010$\u001a\u0004\u0018\u00010\tHÆ\u0003J\u000b\u0010%\u001a\u0004\u0018\u00010\u000bHÆ\u0003J\u0010\u0010&\u001a\u0004\u0018\u00010\rHÆ\u0003¢\u0006\u0002\u0010\u001fJ\u000b\u0010'\u001a\u0004\u0018\u00010\u000fHÆ\u0003Jb\u0010(\u001a\u00020\u00002\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u00052\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u00072\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\t2\n\b\u0002\u0010\n\u001a\u0004\u0018\u00010\u000b2\n\b\u0002\u0010\f\u001a\u0004\u0018\u00010\r2\n\b\u0002\u0010\u000e\u001a\u0004\u0018\u00010\u000fHÆ\u0001¢\u0006\u0002\u0010)J\u0013\u0010*\u001a\u00020\u00072\b\u0010+\u001a\u0004\u0018\u00010,HÖ\u0003J\t\u0010-\u001a\u00020.HÖ\u0001J\b\u0010/\u001a\u000200H\u0016J\t\u00101\u001a\u000202HÖ\u0001R\u0013\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R\u0013\u0010\b\u001a\u0004\u0018\u00010\t¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014R\u0013\u0010\n\u001a\u0004\u0018\u00010\u000b¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0016R\u0015\u0010\u0006\u001a\u0004\u0018\u00010\u0007¢\u0006\n\n\u0002\u0010\u0019\u001a\u0004\b\u0017\u0010\u0018R\u0013\u0010\u000e\u001a\u0004\u0018\u00010\u000f¢\u0006\b\n\u0000\u001a\u0004\b\u001a\u0010\u001bR\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u001c\u0010\u001dR\u0015\u0010\f\u001a\u0004\u0018\u00010\r¢\u0006\n\n\u0002\u0010 \u001a\u0004\b\u001e\u0010\u001f¨\u00064"}, m1836d2 = {"Lcom/urbanairship/remoteconfig/RemoteConfig;", "Lcom/urbanairship/json/JsonSerializable;", "airshipConfig", "Lcom/urbanairship/remoteconfig/RemoteAirshipConfig;", "meteredUsageConfig", "Lcom/urbanairship/remoteconfig/MeteredUsageConfig;", "fetchContactRemoteData", "", "contactConfig", "Lcom/urbanairship/remoteconfig/ContactConfig;", "disabledFeatures", "Lcom/urbanairship/PrivacyManager$Feature;", "remoteDataRefreshInterval", "", "iaaConfig", "Lcom/urbanairship/remoteconfig/IAAConfig;", "(Lcom/urbanairship/remoteconfig/RemoteAirshipConfig;Lcom/urbanairship/remoteconfig/MeteredUsageConfig;Ljava/lang/Boolean;Lcom/urbanairship/remoteconfig/ContactConfig;Lcom/urbanairship/PrivacyManager$Feature;Ljava/lang/Long;Lcom/urbanairship/remoteconfig/IAAConfig;)V", "getAirshipConfig", "()Lcom/urbanairship/remoteconfig/RemoteAirshipConfig;", "getContactConfig", "()Lcom/urbanairship/remoteconfig/ContactConfig;", "getDisabledFeatures", "()Lcom/urbanairship/PrivacyManager$Feature;", "getFetchContactRemoteData", "()Ljava/lang/Boolean;", "Ljava/lang/Boolean;", "getIaaConfig", "()Lcom/urbanairship/remoteconfig/IAAConfig;", "getMeteredUsageConfig", "()Lcom/urbanairship/remoteconfig/MeteredUsageConfig;", "getRemoteDataRefreshInterval", "()Ljava/lang/Long;", "Ljava/lang/Long;", "component1", "component2", "component3", "component4", "component5", "component6", "component7", "copy", "(Lcom/urbanairship/remoteconfig/RemoteAirshipConfig;Lcom/urbanairship/remoteconfig/MeteredUsageConfig;Ljava/lang/Boolean;Lcom/urbanairship/remoteconfig/ContactConfig;Lcom/urbanairship/PrivacyManager$Feature;Ljava/lang/Long;Lcom/urbanairship/remoteconfig/IAAConfig;)Lcom/urbanairship/remoteconfig/RemoteConfig;", ExactValueMatcher.EQUALS_VALUE_KEY, ETCPaymentMethod.OTHER, "", "hashCode", "", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "toString", "", "Companion", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u0000P\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u001c\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\b\u0087\b\u0018\u0000 32\u00020\u0001:\u00013B[\b\u0007\u0012\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0007\u0012\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\t\u0012\n\b\u0002\u0010\n\u001a\u0004\u0018\u00010\u000b\u0012\n\b\u0002\u0010\f\u001a\u0004\u0018\u00010\r\u0012\n\b\u0002\u0010\u000e\u001a\u0004\u0018\u00010\u000f¢\u0006\u0002\u0010\u0010J\u000b\u0010!\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u000b\u0010\"\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\u0010\u0010#\u001a\u0004\u0018\u00010\u0007HÆ\u0003¢\u0006\u0002\u0010\u0018J\u000b\u0010$\u001a\u0004\u0018\u00010\tHÆ\u0003J\u000b\u0010%\u001a\u0004\u0018\u00010\u000bHÆ\u0003J\u0010\u0010&\u001a\u0004\u0018\u00010\rHÆ\u0003¢\u0006\u0002\u0010\u001fJ\u000b\u0010'\u001a\u0004\u0018\u00010\u000fHÆ\u0003Jb\u0010(\u001a\u00020\u00002\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u00052\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u00072\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\t2\n\b\u0002\u0010\n\u001a\u0004\u0018\u00010\u000b2\n\b\u0002\u0010\f\u001a\u0004\u0018\u00010\r2\n\b\u0002\u0010\u000e\u001a\u0004\u0018\u00010\u000fHÆ\u0001¢\u0006\u0002\u0010)J\u0013\u0010*\u001a\u00020\u00072\b\u0010+\u001a\u0004\u0018\u00010,HÖ\u0003J\t\u0010-\u001a\u00020.HÖ\u0001J\b\u0010/\u001a\u000200H\u0016J\t\u00101\u001a\u000202HÖ\u0001R\u0013\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R\u0013\u0010\b\u001a\u0004\u0018\u00010\t¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014R\u0013\u0010\n\u001a\u0004\u0018\u00010\u000b¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0016R\u0015\u0010\u0006\u001a\u0004\u0018\u00010\u0007¢\u0006\n\n\u0002\u0010\u0019\u001a\u0004\b\u0017\u0010\u0018R\u0013\u0010\u000e\u001a\u0004\u0018\u00010\u000f¢\u0006\b\n\u0000\u001a\u0004\b\u001a\u0010\u001bR\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u001c\u0010\u001dR\u0015\u0010\f\u001a\u0004\u0018\u00010\r¢\u0006\n\n\u0002\u0010 \u001a\u0004\b\u001e\u0010\u001f¨\u00064"}, d2 = {"Lcom/urbanairship/remoteconfig/RemoteConfig;", "Lcom/urbanairship/json/JsonSerializable;", "airshipConfig", "Lcom/urbanairship/remoteconfig/RemoteAirshipConfig;", "meteredUsageConfig", "Lcom/urbanairship/remoteconfig/MeteredUsageConfig;", "fetchContactRemoteData", "", "contactConfig", "Lcom/urbanairship/remoteconfig/ContactConfig;", "disabledFeatures", "Lcom/urbanairship/PrivacyManager$Feature;", "remoteDataRefreshInterval", "", "iaaConfig", "Lcom/urbanairship/remoteconfig/IAAConfig;", "(Lcom/urbanairship/remoteconfig/RemoteAirshipConfig;Lcom/urbanairship/remoteconfig/MeteredUsageConfig;Ljava/lang/Boolean;Lcom/urbanairship/remoteconfig/ContactConfig;Lcom/urbanairship/PrivacyManager$Feature;Ljava/lang/Long;Lcom/urbanairship/remoteconfig/IAAConfig;)V", "getAirshipConfig", "()Lcom/urbanairship/remoteconfig/RemoteAirshipConfig;", "getContactConfig", "()Lcom/urbanairship/remoteconfig/ContactConfig;", "getDisabledFeatures", "()Lcom/urbanairship/PrivacyManager$Feature;", "getFetchContactRemoteData", "()Ljava/lang/Boolean;", "Ljava/lang/Boolean;", "getIaaConfig", "()Lcom/urbanairship/remoteconfig/IAAConfig;", "getMeteredUsageConfig", "()Lcom/urbanairship/remoteconfig/MeteredUsageConfig;", "getRemoteDataRefreshInterval", "()Ljava/lang/Long;", "Ljava/lang/Long;", "component1", "component2", "component3", "component4", "component5", "component6", "component7", "copy", "(Lcom/urbanairship/remoteconfig/RemoteAirshipConfig;Lcom/urbanairship/remoteconfig/MeteredUsageConfig;Ljava/lang/Boolean;Lcom/urbanairship/remoteconfig/ContactConfig;Lcom/urbanairship/PrivacyManager$Feature;Ljava/lang/Long;Lcom/urbanairship/remoteconfig/IAAConfig;)Lcom/urbanairship/remoteconfig/RemoteConfig;", ExactValueMatcher.EQUALS_VALUE_KEY, "other", "", "hashCode", "", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "toString", "", "Companion", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public final /* data */ class RemoteConfig implements JsonSerializable {
 
@@ -54,22 +47,22 @@ public final /* data */ class RemoteConfig implements JsonSerializable {
 
     @JvmOverloads
     public RemoteConfig(@Nullable RemoteAirshipConfig remoteAirshipConfig) {
-        this(remoteAirshipConfig, null, null, null, null, null, null, WebSocketProtocol.PAYLOAD_SHORT, null);
+        this(remoteAirshipConfig, null, null, null, null, null, null, 126, null);
     }
 
     @JvmOverloads
     public RemoteConfig(@Nullable RemoteAirshipConfig remoteAirshipConfig, @Nullable MeteredUsageConfig meteredUsageConfig) {
-        this(remoteAirshipConfig, meteredUsageConfig, null, null, null, null, null, Currencies.CAD, null);
+        this(remoteAirshipConfig, meteredUsageConfig, null, null, null, null, null, 124, null);
     }
 
     @JvmOverloads
     public RemoteConfig(@Nullable RemoteAirshipConfig remoteAirshipConfig, @Nullable MeteredUsageConfig meteredUsageConfig, @Nullable Boolean bool) {
-        this(remoteAirshipConfig, meteredUsageConfig, bool, null, null, null, null, SyslogConstants.LOG_CLOCK, null);
+        this(remoteAirshipConfig, meteredUsageConfig, bool, null, null, null, null, 120, null);
     }
 
     @JvmOverloads
     public RemoteConfig(@Nullable RemoteAirshipConfig remoteAirshipConfig, @Nullable MeteredUsageConfig meteredUsageConfig, @Nullable Boolean bool, @Nullable ContactConfig contactConfig) {
-        this(remoteAirshipConfig, meteredUsageConfig, bool, contactConfig, null, null, null, SyslogConstants.LOG_ALERT, null);
+        this(remoteAirshipConfig, meteredUsageConfig, bool, contactConfig, null, null, null, 112, null);
     }
 
     @JvmOverloads
@@ -201,7 +194,7 @@ public final /* data */ class RemoteConfig implements JsonSerializable {
 
     @NotNull
     public String toString() {
-        return "RemoteConfig(airshipConfig=" + this.airshipConfig + ", meteredUsageConfig=" + this.meteredUsageConfig + ", fetchContactRemoteData=" + this.fetchContactRemoteData + ", contactConfig=" + this.contactConfig + ", disabledFeatures=" + this.disabledFeatures + ", remoteDataRefreshInterval=" + this.remoteDataRefreshInterval + ", iaaConfig=" + this.iaaConfig + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+        return "RemoteConfig(airshipConfig=" + this.airshipConfig + ", meteredUsageConfig=" + this.meteredUsageConfig + ", fetchContactRemoteData=" + this.fetchContactRemoteData + ", contactConfig=" + this.contactConfig + ", disabledFeatures=" + this.disabledFeatures + ", remoteDataRefreshInterval=" + this.remoteDataRefreshInterval + ", iaaConfig=" + this.iaaConfig + ')';
     }
 
     @JvmOverloads
@@ -259,17 +252,17 @@ public final /* data */ class RemoteConfig implements JsonSerializable {
     /* JADX INFO: renamed from: toJsonValue */
     public JsonValue getJsonValue() {
         RemoteAirshipConfig remoteAirshipConfig = this.airshipConfig;
-        Pair pairM1842to = TuplesKt.m1842to("airship_config", remoteAirshipConfig != null ? remoteAirshipConfig.getJsonValue() : null);
+        Pair pair = TuplesKt.to("airship_config", remoteAirshipConfig != null ? remoteAirshipConfig.getJsonValue() : null);
         MeteredUsageConfig meteredUsageConfig = this.meteredUsageConfig;
-        Pair pairM1842to2 = TuplesKt.m1842to("metered_usage", meteredUsageConfig != null ? meteredUsageConfig.getJsonValue() : null);
-        Pair pairM1842to3 = TuplesKt.m1842to("fetch_contact_remote_data", this.fetchContactRemoteData);
+        Pair pair2 = TuplesKt.to("metered_usage", meteredUsageConfig != null ? meteredUsageConfig.getJsonValue() : null);
+        Pair pair3 = TuplesKt.to("fetch_contact_remote_data", this.fetchContactRemoteData);
         ContactConfig contactConfig = this.contactConfig;
-        JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(pairM1842to, pairM1842to2, pairM1842to3, TuplesKt.m1842to("contact_config", contactConfig != null ? contactConfig.getJsonValue() : null), TuplesKt.m1842to("disabled_features", this.disabledFeatures), TuplesKt.m1842to("remote_data_refresh_interval", this.remoteDataRefreshInterval), TuplesKt.m1842to("in_app_config", this.iaaConfig)).getJsonValue();
+        JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(pair, pair2, pair3, TuplesKt.to("contact_config", contactConfig != null ? contactConfig.getJsonValue() : null), TuplesKt.to("disabled_features", this.disabledFeatures), TuplesKt.to("remote_data_refresh_interval", this.remoteDataRefreshInterval), TuplesKt.to("in_app_config", this.iaaConfig)).getJsonValue();
         Intrinsics.checkNotNullExpressionValue(jsonValue, "toJsonValue(...)");
         return jsonValue;
     }
 
-    @Metadata(m1835d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b\u0087\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0010\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000eH\u0007J\u0010\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000fH\u0007R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0010"}, m1836d2 = {"Lcom/urbanairship/remoteconfig/RemoteConfig$Companion;", "", "()V", "AIRSHIP_CONFIG_KEY", "", "CONTACT_CONFIG_KEY", "DISABLED_FEATURES_KEY", "FETCH_CONTACT_REMOTE_DATA_KEY", "IAA_CONFIG", "METERED_USAGE_CONFIG_KEY", "REMOTE_DATA_REFRESH_INTERVAL_KEY", "fromJson", "Lcom/urbanairship/remoteconfig/RemoteConfig;", "json", "Lcom/urbanairship/json/JsonMap;", "Lcom/urbanairship/json/JsonValue;", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b\u0087\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0010\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000eH\u0007J\u0010\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000fH\u0007R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0010"}, d2 = {"Lcom/urbanairship/remoteconfig/RemoteConfig$Companion;", "", "()V", "AIRSHIP_CONFIG_KEY", "", "CONTACT_CONFIG_KEY", "DISABLED_FEATURES_KEY", "FETCH_CONTACT_REMOTE_DATA_KEY", "IAA_CONFIG", "METERED_USAGE_CONFIG_KEY", "REMOTE_DATA_REFRESH_INTERVAL_KEY", "fromJson", "Lcom/urbanairship/remoteconfig/RemoteConfig;", "json", "Lcom/urbanairship/json/JsonMap;", "Lcom/urbanairship/json/JsonValue;", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
     @SourceDebugExtension({"SMAP\nRemoteConfig.kt\nKotlin\n*S Kotlin\n*F\n+ 1 RemoteConfig.kt\ncom/urbanairship/remoteconfig/RemoteConfig$Companion\n+ 2 JsonExtensions.kt\ncom/urbanairship/json/JsonExtensionsKt\n+ 3 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,283:1\n79#2,16:284\n79#2,16:300\n79#2,16:316\n79#2,16:332\n79#2,16:349\n1#3:348\n*S KotlinDebug\n*F\n+ 1 RemoteConfig.kt\ncom/urbanairship/remoteconfig/RemoteConfig$Companion\n*L\n51#1:284,16\n54#1:300,16\n57#1:316,16\n58#1:332,16\n62#1:349,16\n*E\n"})
     public static final class Companion {
@@ -291,7 +284,7 @@ public final /* data */ class RemoteConfig implements JsonSerializable {
 
         @JvmStatic
         @NotNull
-        public final RemoteConfig fromJson(@NotNull JsonMap json) {
+        public final RemoteConfig fromJson(@NotNull JsonMap json) throws JsonException {
             JsonValue jsonValue;
             JsonValue jsonValue2;
             String str;
@@ -324,15 +317,15 @@ public final /* data */ class RemoteConfig implements JsonSerializable {
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                     jsonValue = (JsonValue) Long.valueOf(jsonValue4.getLong(0L));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                    jsonValue = (JsonValue) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue4.getLong(0L)));
+                    jsonValue = (JsonValue) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue4.getLong(0L)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                    jsonValue = (JsonValue) Double.valueOf(jsonValue4.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                    jsonValue = (JsonValue) Double.valueOf(jsonValue4.getDouble(0.0d));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                    jsonValue = (JsonValue) Float.valueOf(jsonValue4.getFloat(BitmapDescriptorFactory.HUE_RED));
+                    jsonValue = (JsonValue) Float.valueOf(jsonValue4.getFloat(0.0f));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class)) || Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.TYPE))) {
                     jsonValue = (JsonValue) Integer.valueOf(jsonValue4.getInt(0));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                    jsonValue = (JsonValue) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue4.getInt(0)));
+                    jsonValue = (JsonValue) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue4.getInt(0)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                     JsonSerializable jsonSerializableOptList = jsonValue4.optList();
                     if (jsonSerializableOptList == null) {
@@ -347,7 +340,7 @@ public final /* data */ class RemoteConfig implements JsonSerializable {
                     jsonValue = (JsonValue) jsonSerializableOptMap;
                 } else {
                     if (!Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                        throw new JsonException("Invalid type '" + JsonValue.class.getSimpleName() + "' for field 'airship_config" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Invalid type '" + JsonValue.class.getSimpleName() + "' for field 'airship_config'");
                     }
                     jsonValue = jsonValue4.getJsonValue();
                     if (jsonValue == null) {
@@ -379,15 +372,15 @@ public final /* data */ class RemoteConfig implements JsonSerializable {
                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                     jsonValue2 = (JsonValue) Long.valueOf(jsonValue5.getLong(0L));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                    jsonValue2 = (JsonValue) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue5.getLong(0L)));
+                    jsonValue2 = (JsonValue) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue5.getLong(0L)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                    jsonValue2 = (JsonValue) Double.valueOf(jsonValue5.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                    jsonValue2 = (JsonValue) Double.valueOf(jsonValue5.getDouble(0.0d));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                    jsonValue2 = (JsonValue) Float.valueOf(jsonValue5.getFloat(BitmapDescriptorFactory.HUE_RED));
+                    jsonValue2 = (JsonValue) Float.valueOf(jsonValue5.getFloat(0.0f));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class)) || Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.TYPE))) {
                     jsonValue2 = (JsonValue) Integer.valueOf(jsonValue5.getInt(0));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                    jsonValue2 = (JsonValue) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue5.getInt(0)));
+                    jsonValue2 = (JsonValue) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue5.getInt(0)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                     JsonSerializable jsonSerializableOptList2 = jsonValue5.optList();
                     if (jsonSerializableOptList2 == null) {
@@ -402,7 +395,7 @@ public final /* data */ class RemoteConfig implements JsonSerializable {
                     jsonValue2 = (JsonValue) jsonSerializableOptMap2;
                 } else {
                     if (!Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                        throw new JsonException("Invalid type '" + JsonValue.class.getSimpleName() + "' for field 'metered_usage" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Invalid type '" + JsonValue.class.getSimpleName() + "' for field 'metered_usage'");
                     }
                     jsonValue2 = jsonValue5.getJsonValue();
                     if (jsonValue2 == null) {
@@ -439,15 +432,15 @@ public final /* data */ class RemoteConfig implements JsonSerializable {
                     } else {
                         str = "null cannot be cast to non-null type com.urbanairship.json.JsonValue";
                         if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                            boolValueOf = (Boolean) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue6.getLong(0L)));
+                            boolValueOf = (Boolean) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue6.getLong(0L)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                            boolValueOf = (Boolean) Double.valueOf(jsonValue6.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                            boolValueOf = (Boolean) Double.valueOf(jsonValue6.getDouble(0.0d));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                            boolValueOf = (Boolean) Float.valueOf(jsonValue6.getFloat(BitmapDescriptorFactory.HUE_RED));
+                            boolValueOf = (Boolean) Float.valueOf(jsonValue6.getFloat(0.0f));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.class)) || Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.TYPE))) {
                             boolValueOf = (Boolean) Integer.valueOf(jsonValue6.getInt(0));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                            boolValueOf = (Boolean) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue6.getInt(0)));
+                            boolValueOf = (Boolean) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue6.getInt(0)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                             Object objOptList = jsonValue6.optList();
                             if (objOptList == null) {
@@ -462,7 +455,7 @@ public final /* data */ class RemoteConfig implements JsonSerializable {
                             boolValueOf = (Boolean) objOptMap;
                         } else {
                             if (!Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                throw new JsonException("Invalid type '" + Boolean.class.getSimpleName() + "' for field 'fetch_contact_remote_data" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException("Invalid type '" + Boolean.class.getSimpleName() + "' for field 'fetch_contact_remote_data'");
                             }
                             Object jsonValue7 = jsonValue6.getJsonValue();
                             if (jsonValue7 == null) {
@@ -501,15 +494,15 @@ public final /* data */ class RemoteConfig implements JsonSerializable {
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                         jsonValue3 = (JsonValue) Long.valueOf(jsonValue8.getLong(0L));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                        jsonValue3 = (JsonValue) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue8.getLong(0L)));
+                        jsonValue3 = (JsonValue) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue8.getLong(0L)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        jsonValue3 = (JsonValue) Double.valueOf(jsonValue8.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        jsonValue3 = (JsonValue) Double.valueOf(jsonValue8.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                        jsonValue3 = (JsonValue) Float.valueOf(jsonValue8.getFloat(BitmapDescriptorFactory.HUE_RED));
+                        jsonValue3 = (JsonValue) Float.valueOf(jsonValue8.getFloat(0.0f));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.class)) || Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.TYPE))) {
                         jsonValue3 = (JsonValue) Integer.valueOf(jsonValue8.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                        jsonValue3 = (JsonValue) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue8.getInt(0)));
+                        jsonValue3 = (JsonValue) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue8.getInt(0)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                         JsonSerializable jsonSerializableOptList3 = jsonValue8.optList();
                         if (jsonSerializableOptList3 == null) {
@@ -524,7 +517,7 @@ public final /* data */ class RemoteConfig implements JsonSerializable {
                         jsonValue3 = (JsonValue) jsonSerializableOptMap3;
                     } else {
                         if (!Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                            throw new JsonException("Invalid type '" + JsonValue.class.getSimpleName() + "' for field 'contact_config" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Invalid type '" + JsonValue.class.getSimpleName() + "' for field 'contact_config'");
                         }
                         jsonValue3 = jsonValue8.getJsonValue();
                         if (jsonValue3 == null) {
@@ -535,7 +528,7 @@ public final /* data */ class RemoteConfig implements JsonSerializable {
             }
             ContactConfig contactConfigFromJson = jsonValue3 != null ? ContactConfig.INSTANCE.fromJson(jsonValue3) : null;
             JsonValue jsonValue9 = json.get("disabled_features");
-            PrivacyManager.Feature featureFromJson = jsonValue9 != null ? PrivacyManager.Feature.INSTANCE.fromJson(jsonValue9) : null;
+            PrivacyManager.Feature featureFromJson = jsonValue9 != null ? PrivacyManager.Feature.Companion.fromJson(jsonValue9) : null;
             JsonValue jsonValue10 = json.get("remote_data_refresh_interval");
             if (jsonValue10 == null) {
                 l = null;
@@ -549,22 +542,22 @@ public final /* data */ class RemoteConfig implements JsonSerializable {
                 } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                     lValueOf = Long.valueOf(jsonValue10.getLong(0L));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                    lValueOf = (Long) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue10.getLong(0L)));
+                    lValueOf = (Long) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue10.getLong(0L)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                    lValueOf = (Long) Double.valueOf(jsonValue10.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                    lValueOf = (Long) Double.valueOf(jsonValue10.getDouble(0.0d));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                    lValueOf = (Long) Float.valueOf(jsonValue10.getFloat(BitmapDescriptorFactory.HUE_RED));
+                    lValueOf = (Long) Float.valueOf(jsonValue10.getFloat(0.0f));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Integer.class)) || Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Integer.TYPE))) {
                     lValueOf = (Long) Integer.valueOf(jsonValue10.getInt(0));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                    lValueOf = (Long) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue10.getInt(0)));
+                    lValueOf = (Long) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue10.getInt(0)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                     lValueOf = (Long) jsonValue10.optList();
                 } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
                     lValueOf = (Long) jsonValue10.optMap();
                 } else {
                     if (!Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                        throw new JsonException("Invalid type '" + Long.class.getSimpleName() + "' for field 'remote_data_refresh_interval" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Invalid type '" + Long.class.getSimpleName() + "' for field 'remote_data_refresh_interval'");
                     }
                     lValueOf = (Long) jsonValue10.getJsonValue();
                 }

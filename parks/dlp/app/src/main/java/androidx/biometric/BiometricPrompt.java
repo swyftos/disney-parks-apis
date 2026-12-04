@@ -11,17 +11,17 @@ import androidx.annotation.RequiresApi;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentManager;
-import androidx.lifecycle.Lifecycle;
-import androidx.lifecycle.LifecycleObserver;
-import androidx.lifecycle.OnLifecycleEvent;
-import androidx.lifecycle.ViewModelProvider;
+import androidx.savedstate.Lifecycle;
+import androidx.savedstate.LifecycleObserver;
+import androidx.savedstate.OnLifecycleEvent;
+import androidx.savedstate.ViewModelProvider;
 import java.lang.ref.WeakReference;
 import java.security.Signature;
 import java.util.concurrent.Executor;
 import javax.crypto.Cipher;
 import javax.crypto.Mac;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class BiometricPrompt {
     public static final int AUTHENTICATION_RESULT_TYPE_BIOMETRIC = 2;
     public static final int AUTHENTICATION_RESULT_TYPE_DEVICE_CREDENTIAL = 1;

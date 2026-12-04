@@ -7,10 +7,9 @@ import android.graphics.PointF;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import androidx.core.math.MathUtils;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.color.MaterialColors;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class LinearDrawingDelegate extends DrawingDelegate {
     private float displayedCornerRadius;
     private float displayedTrackThickness;
@@ -37,7 +36,7 @@ final class LinearDrawingDelegate extends DrawingDelegate {
     void adjustCanvas(Canvas canvas, Rect rect, float f, boolean z, boolean z2) {
         this.trackLength = rect.width();
         float f2 = ((LinearProgressIndicatorSpec) this.spec).trackThickness;
-        canvas.translate(rect.left + (rect.width() / 2.0f), rect.top + (rect.height() / 2.0f) + Math.max(BitmapDescriptorFactory.HUE_RED, (rect.height() - f2) / 2.0f));
+        canvas.translate(rect.left + (rect.width() / 2.0f), rect.top + (rect.height() / 2.0f) + Math.max(0.0f, (rect.height() - f2) / 2.0f));
         if (((LinearProgressIndicatorSpec) this.spec).drawHorizontallyInverse) {
             canvas.scale(-1.0f, 1.0f);
         }
@@ -53,7 +52,7 @@ final class LinearDrawingDelegate extends DrawingDelegate {
                 canvas.scale(1.0f, -1.0f);
             }
             if (z || (z2 && ((LinearProgressIndicatorSpec) this.spec).hideAnimationBehavior != 3)) {
-                canvas.translate(BitmapDescriptorFactory.HUE_RED, (((LinearProgressIndicatorSpec) this.spec).trackThickness * (1.0f - f)) / 2.0f);
+                canvas.translate(0.0f, (((LinearProgressIndicatorSpec) this.spec).trackThickness * (1.0f - f)) / 2.0f);
             }
         }
         if (z2 && ((LinearProgressIndicatorSpec) this.spec).hideAnimationBehavior == 3) {
@@ -78,11 +77,11 @@ final class LinearDrawingDelegate extends DrawingDelegate {
     }
 
     private void drawLine(Canvas canvas, Paint paint, float f, float f2, int i, int i2, int i3) {
-        float fClamp = MathUtils.clamp(f, BitmapDescriptorFactory.HUE_RED, 1.0f);
-        float fClamp2 = MathUtils.clamp(f2, BitmapDescriptorFactory.HUE_RED, 1.0f);
+        float fClamp = MathUtils.clamp(f, 0.0f, 1.0f);
+        float fClamp2 = MathUtils.clamp(f2, 0.0f, 1.0f);
         float fLerp = com.google.android.material.math.MathUtils.lerp(1.0f - this.totalTrackLengthFraction, 1.0f, fClamp);
         float fLerp2 = com.google.android.material.math.MathUtils.lerp(1.0f - this.totalTrackLengthFraction, 1.0f, fClamp2);
-        int iClamp = (int) ((i2 * MathUtils.clamp(fLerp, BitmapDescriptorFactory.HUE_RED, 0.01f)) / 0.01f);
+        int iClamp = (int) ((i2 * MathUtils.clamp(fLerp, 0.0f, 0.01f)) / 0.01f);
         int iClamp2 = (int) ((i3 * (1.0f - MathUtils.clamp(fLerp2, 0.99f, 1.0f))) / 0.01f);
         float f3 = this.trackLength;
         int i4 = (int) ((fLerp * f3) + iClamp);
@@ -97,23 +96,23 @@ final class LinearDrawingDelegate extends DrawingDelegate {
             paint.setAntiAlias(true);
             paint.setStrokeWidth(this.displayedTrackThickness);
             if (f6 >= f7) {
-                drawRoundedBlock(canvas, paint, new PointF(f6 + f4, BitmapDescriptorFactory.HUE_RED), new PointF(f7 + f4, BitmapDescriptorFactory.HUE_RED), f8, this.displayedTrackThickness);
+                drawRoundedBlock(canvas, paint, new PointF(f6 + f4, 0.0f), new PointF(f7 + f4, 0.0f), f8, this.displayedTrackThickness);
                 return;
             }
             paint.setStyle(Paint.Style.STROKE);
             paint.setStrokeCap(this.useStrokeCap ? Paint.Cap.ROUND : Paint.Cap.BUTT);
             float f9 = f6 + f4;
             float f10 = f7 + f4;
-            canvas.drawLine(f9, BitmapDescriptorFactory.HUE_RED, f10, BitmapDescriptorFactory.HUE_RED, paint);
-            if (this.useStrokeCap || this.displayedCornerRadius <= BitmapDescriptorFactory.HUE_RED) {
+            canvas.drawLine(f9, 0.0f, f10, 0.0f, paint);
+            if (this.useStrokeCap || this.displayedCornerRadius <= 0.0f) {
                 return;
             }
             paint.setStyle(Paint.Style.FILL);
-            if (f6 > BitmapDescriptorFactory.HUE_RED) {
-                drawRoundedBlock(canvas, paint, new PointF(f9, BitmapDescriptorFactory.HUE_RED), f8, this.displayedTrackThickness);
+            if (f6 > 0.0f) {
+                drawRoundedBlock(canvas, paint, new PointF(f9, 0.0f), f8, this.displayedTrackThickness);
             }
             if (f7 < this.trackLength) {
-                drawRoundedBlock(canvas, paint, new PointF(f10, BitmapDescriptorFactory.HUE_RED), f8, this.displayedTrackThickness);
+                drawRoundedBlock(canvas, paint, new PointF(f10, 0.0f), f8, this.displayedTrackThickness);
             }
         }
     }
@@ -126,7 +125,7 @@ final class LinearDrawingDelegate extends DrawingDelegate {
         }
         paint.setStyle(Paint.Style.FILL);
         paint.setColor(iCompositeARGBWithAlpha);
-        PointF pointF = new PointF((this.trackLength / 2.0f) - (this.displayedTrackThickness / 2.0f), BitmapDescriptorFactory.HUE_RED);
+        PointF pointF = new PointF((this.trackLength / 2.0f) - (this.displayedTrackThickness / 2.0f), 0.0f);
         BaseProgressIndicatorSpec baseProgressIndicatorSpec = this.spec;
         drawRoundedBlock(canvas, paint, pointF, ((LinearProgressIndicatorSpec) baseProgressIndicatorSpec).trackStopIndicatorSize, ((LinearProgressIndicatorSpec) baseProgressIndicatorSpec).trackStopIndicatorSize);
     }

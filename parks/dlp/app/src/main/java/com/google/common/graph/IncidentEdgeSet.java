@@ -3,7 +3,7 @@ package com.google.common.graph;
 import java.util.AbstractSet;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class IncidentEdgeSet extends AbstractSet {
     final BaseGraph graph;
     final Object node;

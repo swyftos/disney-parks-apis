@@ -4,7 +4,7 @@ import com.amazonaws.mobileconnectors.cognitoidentityprovider.util.CognitoServic
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public enum ExplicitAuthFlowsType {
     ADMIN_NO_SRP_AUTH("ADMIN_NO_SRP_AUTH"),
     CUSTOM_AUTH_FLOW_ONLY("CUSTOM_AUTH_FLOW_ONLY"),

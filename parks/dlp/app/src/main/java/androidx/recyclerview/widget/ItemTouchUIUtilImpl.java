@@ -4,9 +4,8 @@ import android.graphics.Canvas;
 import android.view.View;
 import androidx.core.view.ViewCompat;
 import androidx.recyclerview.R;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class ItemTouchUIUtilImpl implements ItemTouchUIUtil {
     static final ItemTouchUIUtil INSTANCE = new ItemTouchUIUtilImpl();
 
@@ -34,7 +33,7 @@ class ItemTouchUIUtilImpl implements ItemTouchUIUtil {
 
     private static float findMaxElevation(RecyclerView recyclerView, View view) {
         int childCount = recyclerView.getChildCount();
-        float f = BitmapDescriptorFactory.HUE_RED;
+        float f = 0.0f;
         for (int i = 0; i < childCount; i++) {
             View childAt = recyclerView.getChildAt(i);
             if (childAt != view) {
@@ -54,7 +53,7 @@ class ItemTouchUIUtilImpl implements ItemTouchUIUtil {
             ViewCompat.setElevation(view, ((Float) tag).floatValue());
         }
         view.setTag(R.id.item_touch_helper_previous_elevation, null);
-        view.setTranslationX(BitmapDescriptorFactory.HUE_RED);
-        view.setTranslationY(BitmapDescriptorFactory.HUE_RED);
+        view.setTranslationX(0.0f);
+        view.setTranslationY(0.0f);
     }
 }

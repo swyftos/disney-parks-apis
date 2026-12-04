@@ -6,11 +6,9 @@ import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
-import ch.qos.logback.core.net.SyslogConstants;
-import com.google.android.gms.stats.CodePackage;
 import com.google.common.base.Ascii;
 import com.google.firebase.FirebaseApp;
-import gherkin.GherkinLanguageConstants;
+import com.microsoft.appcenter.Constants;
 import java.security.KeyFactory;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
@@ -20,9 +18,9 @@ import java.security.spec.X509EncodedKeySpec;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class IidStore {
-    private static final String[] ALLOWABLE_SCOPES = {"*", "FCM", CodePackage.GCM, ""};
+    private static final String[] ALLOWABLE_SCOPES = {"*", "FCM", "GCM", ""};
     private final String defaultSenderId;
     private final SharedPreferences iidPrefs;
 
@@ -46,7 +44,7 @@ public class IidStore {
         if (!applicationId.startsWith("1:") && !applicationId.startsWith("2:")) {
             return applicationId;
         }
-        String[] strArrSplit = applicationId.split(":");
+        String[] strArrSplit = applicationId.split(Constants.COMMON_SCHEMA_PREFIX_SEPARATOR);
         if (strArrSplit.length != 4) {
             return null;
         }
@@ -58,7 +56,7 @@ public class IidStore {
     }
 
     private String createTokenKey(String str, String str2) {
-        return "|T|" + str + GherkinLanguageConstants.TABLE_CELL_SEPARATOR + str2;
+        return "|T|" + str + "|" + str2;
     }
 
     @Nullable
@@ -133,7 +131,7 @@ public class IidStore {
     private static String getIdFromPublicKey(PublicKey publicKey) {
         try {
             byte[] bArrDigest = MessageDigest.getInstance("SHA1").digest(publicKey.getEncoded());
-            bArrDigest[0] = (byte) (((bArrDigest[0] & Ascii.f3531SI) + SyslogConstants.LOG_ALERT) & 255);
+            bArrDigest[0] = (byte) (((bArrDigest[0] & Ascii.SI) + 112) & 255);
             return Base64.encodeToString(bArrDigest, 0, 8, 11);
         } catch (NoSuchAlgorithmException unused) {
             Log.w("ContentValues", "Unexpected error, device missing required algorithms");

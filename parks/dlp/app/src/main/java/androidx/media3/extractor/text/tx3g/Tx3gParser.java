@@ -5,7 +5,7 @@ import android.text.style.ForegroundColorSpan;
 import android.text.style.StyleSpan;
 import android.text.style.TypefaceSpan;
 import android.text.style.UnderlineSpan;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.text.Cue;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.Consumer;
@@ -15,14 +15,12 @@ import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
 import androidx.media3.extractor.text.CuesWithTiming;
 import androidx.media3.extractor.text.SubtitleParser;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.google.common.base.Ascii;
 import com.google.common.base.Charsets;
 import com.google.common.collect.ImmutableList;
 import java.nio.charset.Charset;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class Tx3gParser implements SubtitleParser {
     public static final int CUE_REPLACEMENT_BEHAVIOR = 2;
@@ -41,18 +39,18 @@ public final class Tx3gParser implements SubtitleParser {
 
     public Tx3gParser(List<byte[]> list) {
         int size = list.size();
-        String str = C0740C.SANS_SERIF_NAME;
+        String str = C.SANS_SERIF_NAME;
         if (size == 1 && (list.get(0).length == 48 || list.get(0).length == 53)) {
             byte[] bArr = list.get(0);
             this.defaultFontFace = bArr[24];
             this.defaultColorRgba = ((bArr[26] & 255) << 24) | ((bArr[27] & 255) << 16) | ((bArr[28] & 255) << 8) | (bArr[29] & 255);
-            this.defaultFontFamily = "Serif".equals(Util.fromUtf8Bytes(bArr, 43, bArr.length - 43)) ? C0740C.SERIF_NAME : str;
-            int i = bArr[25] * Ascii.DC4;
+            this.defaultFontFamily = "Serif".equals(Util.fromUtf8Bytes(bArr, 43, bArr.length - 43)) ? C.SERIF_NAME : str;
+            int i = bArr[25] * 20;
             this.calculatedVideoTrackHeight = i;
             boolean z = (bArr[0] & 32) != 0;
             this.customVerticalPlacement = z;
             if (z) {
-                this.defaultVerticalPlacement = Util.constrainValue(((bArr[11] & 255) | ((bArr[10] & 255) << 8)) / i, BitmapDescriptorFactory.HUE_RED, 0.95f);
+                this.defaultVerticalPlacement = Util.constrainValue(((bArr[11] & 255) | ((bArr[10] & 255) << 8)) / i, 0.0f, 0.95f);
                 return;
             } else {
                 this.defaultVerticalPlacement = 0.85f;
@@ -61,7 +59,7 @@ public final class Tx3gParser implements SubtitleParser {
         }
         this.defaultFontFace = 0;
         this.defaultColorRgba = -1;
-        this.defaultFontFamily = C0740C.SANS_SERIF_NAME;
+        this.defaultFontFamily = C.SANS_SERIF_NAME;
         this.customVerticalPlacement = false;
         this.defaultVerticalPlacement = 0.85f;
         this.calculatedVideoTrackHeight = -1;
@@ -73,7 +71,7 @@ public final class Tx3gParser implements SubtitleParser {
         this.parsableByteArray.setPosition(i);
         String subtitleText = readSubtitleText(this.parsableByteArray);
         if (subtitleText.isEmpty()) {
-            consumer.accept(new CuesWithTiming(ImmutableList.m1516of(), C0740C.TIME_UNSET, C0740C.TIME_UNSET));
+            consumer.accept(new CuesWithTiming(ImmutableList.of(), C.TIME_UNSET, C.TIME_UNSET));
             return;
         }
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(subtitleText);
@@ -93,11 +91,11 @@ public final class Tx3gParser implements SubtitleParser {
                 }
             } else if (i4 == 1952608120 && this.customVerticalPlacement) {
                 Assertions.checkArgument(this.parsableByteArray.bytesLeft() >= 2);
-                fConstrainValue = Util.constrainValue(this.parsableByteArray.readUnsignedShort() / this.calculatedVideoTrackHeight, BitmapDescriptorFactory.HUE_RED, 0.95f);
+                fConstrainValue = Util.constrainValue(this.parsableByteArray.readUnsignedShort() / this.calculatedVideoTrackHeight, 0.0f, 0.95f);
             }
             this.parsableByteArray.setPosition(position + i3);
         }
-        consumer.accept(new CuesWithTiming(ImmutableList.m1517of(new Cue.Builder().setText(spannableStringBuilder).setLine(fConstrainValue, 0).setLineAnchor(0).build()), C0740C.TIME_UNSET, C0740C.TIME_UNSET));
+        consumer.accept(new CuesWithTiming(ImmutableList.of(new Cue.Builder().setText(spannableStringBuilder).setLine(fConstrainValue, 0).setLineAnchor(0).build()), C.TIME_UNSET, C.TIME_UNSET));
     }
 
     private static String readSubtitleText(ParsableByteArray parsableByteArray) {
@@ -124,11 +122,11 @@ public final class Tx3gParser implements SubtitleParser {
         parsableByteArray.skipBytes(1);
         int i = parsableByteArray.readInt();
         if (unsignedShort2 > spannableStringBuilder.length()) {
-            Log.m230w("Tx3gParser", "Truncating styl end (" + unsignedShort2 + ") to cueText.length() (" + spannableStringBuilder.length() + ").");
+            Log.w("Tx3gParser", "Truncating styl end (" + unsignedShort2 + ") to cueText.length() (" + spannableStringBuilder.length() + ").");
             unsignedShort2 = spannableStringBuilder.length();
         }
         if (unsignedShort >= unsignedShort2) {
-            Log.m230w("Tx3gParser", "Ignoring styl with start (" + unsignedShort + ") >= end (" + unsignedShort2 + ").");
+            Log.w("Tx3gParser", "Ignoring styl with start (" + unsignedShort + ") >= end (" + unsignedShort2 + ").");
             return;
         }
         int i2 = unsignedShort2;
@@ -168,7 +166,7 @@ public final class Tx3gParser implements SubtitleParser {
     }
 
     private static void attachFontFamily(SpannableStringBuilder spannableStringBuilder, String str, int i, int i2) {
-        if (str != C0740C.SANS_SERIF_NAME) {
+        if (str != C.SANS_SERIF_NAME) {
             spannableStringBuilder.setSpan(new TypefaceSpan(str), i, i2, 16711713);
         }
     }

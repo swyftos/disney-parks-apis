@@ -14,7 +14,7 @@ import com.google.mlkit.common.sdkinternal.model.BaseModel;
 import java.util.EnumMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public abstract class RemoteModel {
     private final String zzc;
     private final BaseModel zzd;
@@ -93,7 +93,7 @@ public abstract class RemoteModel {
     }
 
     public int hashCode() {
-        return Objects.hashCode(this.zzc, this.zzd, this.zze);
+        return Objects.hashCode(new Object[]{this.zzc, this.zzd, this.zze});
     }
 
     @KeepForSdk

@@ -1,6 +1,8 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.core;
 
-/* JADX INFO: loaded from: classes5.dex */
+import org.picocontainer.Characteristics;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public enum JsonToken {
     NOT_AVAILABLE(null, -1),
     START_OBJECT("{", 1),
@@ -12,8 +14,8 @@ public enum JsonToken {
     VALUE_STRING(null, 6),
     VALUE_NUMBER_INT(null, 7),
     VALUE_NUMBER_FLOAT(null, 8),
-    VALUE_TRUE("true", 9),
-    VALUE_FALSE("false", 10),
+    VALUE_TRUE(Characteristics.TRUE, 9),
+    VALUE_FALSE(Characteristics.FALSE, 10),
     VALUE_NULL("null", 11);
 
     final int _id;
@@ -55,8 +57,7 @@ public enum JsonToken {
         this._isScalar = z;
     }
 
-    /* JADX INFO: renamed from: id */
-    public final int m1809id() {
+    public final int id() {
         return this._id;
     }
 

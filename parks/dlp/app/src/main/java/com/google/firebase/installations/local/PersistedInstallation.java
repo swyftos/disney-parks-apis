@@ -2,6 +2,7 @@ package com.google.firebase.installations.local;
 
 import androidx.annotation.NonNull;
 import com.google.firebase.FirebaseApp;
+import com.microsoft.appcenter.crashes.utils.ErrorLogHelper;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
@@ -10,7 +11,7 @@ import java.io.IOException;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class PersistedInstallation {
     private final File dataFile;
     private final FirebaseApp firebaseApp;
@@ -24,7 +25,7 @@ public class PersistedInstallation {
     }
 
     public PersistedInstallation(@NonNull FirebaseApp firebaseApp) {
-        this.dataFile = new File(firebaseApp.getApplicationContext().getFilesDir(), "PersistedInstallation." + firebaseApp.getPersistenceKey() + ".json");
+        this.dataFile = new File(firebaseApp.getApplicationContext().getFilesDir(), "PersistedInstallation." + firebaseApp.getPersistenceKey() + ErrorLogHelper.ERROR_LOG_FILE_EXTENSION);
         this.firebaseApp = firebaseApp;
     }
 

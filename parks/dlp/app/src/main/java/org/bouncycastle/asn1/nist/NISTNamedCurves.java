@@ -3,12 +3,12 @@ package org.bouncycastle.asn1.nist;
 import java.util.Enumeration;
 import java.util.Hashtable;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
-import org.bouncycastle.asn1.p172x9.X9ECParameters;
 import org.bouncycastle.asn1.sec.SECNamedCurves;
 import org.bouncycastle.asn1.sec.SECObjectIdentifiers;
+import org.bouncycastle.asn1.x9.X9ECParameters;
 import org.bouncycastle.util.Strings;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class NISTNamedCurves {
     static final Hashtable objIds = new Hashtable();
     static final Hashtable names = new Hashtable();

@@ -2,7 +2,7 @@ package ch.qos.logback.core.net;
 
 import java.util.concurrent.LinkedBlockingDeque;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class QueueFactory {
     public <E> LinkedBlockingDeque<E> newLinkedBlockingDeque(int i) {
         if (i < 1) {

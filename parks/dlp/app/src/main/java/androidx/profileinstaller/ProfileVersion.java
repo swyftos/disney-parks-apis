@@ -3,9 +3,10 @@ package androidx.profileinstaller;
 import androidx.annotation.RestrictTo;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY})
 public class ProfileVersion {
+    public static final int MAX_SUPPORTED_SDK = 34;
     public static final int MIN_SUPPORTED_SDK = 24;
     static final byte[] V015_S = {48, 49, 53, 0};
     static final byte[] V010_P = {48, 49, 48, 0};

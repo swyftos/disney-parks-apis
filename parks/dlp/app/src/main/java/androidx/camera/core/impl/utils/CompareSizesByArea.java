@@ -4,7 +4,7 @@ import android.util.Size;
 import androidx.annotation.NonNull;
 import java.util.Comparator;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class CompareSizesByArea implements Comparator<Size> {
     private boolean mReverse;
 

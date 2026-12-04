@@ -10,7 +10,7 @@ import kotlin.reflect.jvm.internal.impl.types.KotlinType;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class AnnotationDescriptorImpl implements AnnotationDescriptor {
     private final KotlinType annotationType;
     private final SourceElement source;

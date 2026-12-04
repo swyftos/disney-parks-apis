@@ -2,7 +2,7 @@ package androidx.test.espresso;
 
 import android.view.View;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public interface ViewFinder {
     View getView() throws NoMatchingViewException, AmbiguousViewMatcherException;
 }

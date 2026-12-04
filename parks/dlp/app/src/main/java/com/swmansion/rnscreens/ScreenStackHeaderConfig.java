@@ -1,9 +1,11 @@
 package com.swmansion.rnscreens;
 
+import android.app.Activity;
 import android.content.Context;
 import android.content.res.AssetManager;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
+import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
 import android.util.TypedValue;
@@ -15,23 +17,18 @@ import android.widget.TextView;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
-import androidx.core.view.GravityCompat;
 import androidx.fragment.app.Fragment;
-import androidx.media3.exoplayer.upstream.CmcdData;
 import com.facebook.react.ReactApplication;
 import com.facebook.react.bridge.JSApplicationIllegalArgumentException;
 import com.facebook.react.bridge.ReactContext;
 import com.facebook.react.uimanager.PointerEvents;
 import com.facebook.react.uimanager.ReactPointerEventsView;
 import com.facebook.react.uimanager.UIManagerHelper;
-import com.facebook.react.uimanager.ViewProps;
 import com.facebook.react.uimanager.events.EventDispatcher;
 import com.facebook.react.views.text.ReactTypefaceUtils;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.swmansion.rnscreens.events.HeaderAttachedEvent;
 import com.swmansion.rnscreens.events.HeaderDetachedEvent;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
-import com.urbanairship.json.matchers.ArrayContainsMatcher;
+import com.tagcommander.lib.p000serverside.schemas.TCEventPropertiesNames;
 import java.util.ArrayList;
 import java.util.Iterator;
 import kotlin.Metadata;
@@ -41,9 +38,9 @@ import kotlin.jvm.internal.SourceDebugExtension;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes4.dex */
-@Metadata(m1835d1 = {"\u0000\u0080\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0006\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u0007\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b#\n\u0002\u0018\u0002\n\u0002\b\u0005\u0018\u0000 v2\u00020\u00012\u00020\u0002:\u0002uvB\u0017\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0002¢\u0006\u0004\b\u0006\u0010\u0007B\u0011\b\u0016\u0012\u0006\u0010\u0003\u001a\u00020\u0004¢\u0006\u0004\b\u0006\u0010\bJ\u0006\u00108\u001a\u000209J\u0016\u0010:\u001a\u0002092\u0006\u0010\r\u001a\u00020;2\u0006\u0010<\u001a\u00020\u0012J0\u0010=\u001a\u0002092\u0006\u0010>\u001a\u00020\u00122\u0006\u0010?\u001a\u00020\u001b2\u0006\u0010@\u001a\u00020\u001b2\u0006\u0010A\u001a\u00020\u001b2\u0006\u0010B\u001a\u00020\u001bH\u0014J\b\u0010C\u001a\u000209H\u0014J\b\u0010D\u001a\u000209H\u0014J\u0006\u0010Q\u001a\u000209J\b\u0010R\u001a\u000209H\u0002J\u000e\u0010S\u001a\u00020\u000b2\u0006\u0010T\u001a\u00020\u001bJ\u000e\u0010W\u001a\u0002092\u0006\u0010T\u001a\u00020\u001bJ\u0006\u0010X\u001a\u000209J\u0016\u0010Y\u001a\u0002092\u0006\u0010Z\u001a\u00020\u000b2\u0006\u0010T\u001a\u00020\u001bJ\u0010\u0010[\u001a\u0002092\b\u0010\u0018\u001a\u0004\u0018\u00010\u0019J\u0010\u0010\\\u001a\u0002092\b\u0010\u001c\u001a\u0004\u0018\u00010\u0019J\u0010\u0010]\u001a\u0002092\b\u0010^\u001a\u0004\u0018\u00010\u0019J\u000e\u0010_\u001a\u0002092\u0006\u0010\u001e\u001a\u00020\u001fJ\u000e\u0010`\u001a\u0002092\u0006\u0010a\u001a\u00020\u001bJ\u000e\u0010b\u001a\u0002092\u0006\u0010a\u001a\u00020\u001bJ\u000e\u0010c\u001a\u0002092\u0006\u0010d\u001a\u00020\u0012J\u0015\u0010e\u001a\u0002092\b\u0010a\u001a\u0004\u0018\u00010\u001b¢\u0006\u0002\u0010fJ\u000e\u0010g\u001a\u0002092\u0006\u0010h\u001a\u00020\u0012J\u000e\u0010i\u001a\u0002092\u0006\u0010j\u001a\u00020\u0012J\u000e\u0010k\u001a\u0002092\u0006\u0010l\u001a\u00020\u0012J\u000e\u0010m\u001a\u0002092\u0006\u0010n\u001a\u00020\u0012J\u000e\u0010o\u001a\u0002092\u0006\u0010&\u001a\u00020\u0012J\u0010\u0010p\u001a\u0002092\b\u0010\u001d\u001a\u0004\u0018\u00010\u0019R\u000e\u0010\u0005\u001a\u00020\u0002X\u0082\u0004¢\u0006\u0002\n\u0000R\u001e\u0010\t\u001a\u0012\u0012\u0004\u0012\u00020\u000b0\nj\b\u0012\u0004\u0012\u00020\u000b`\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0011\u0010\r\u001a\u00020\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u001a\u0010\u0011\u001a\u00020\u0012X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0011\u0010\u0013\"\u0004\b\u0014\u0010\u0015R\u001a\u0010\u0016\u001a\u00020\u0012X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0016\u0010\u0013\"\u0004\b\u0017\u0010\u0015R\u0010\u0010\u0018\u001a\u0004\u0018\u00010\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\u001bX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u001c\u001a\u0004\u0018\u00010\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u001d\u001a\u0004\u0018\u00010\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001e\u001a\u00020\u001fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010 \u001a\u00020\u001bX\u0082\u000e¢\u0006\u0002\n\u0000R\u0012\u0010!\u001a\u0004\u0018\u00010\u001bX\u0082\u000e¢\u0006\u0004\n\u0002\u0010\"R\u000e\u0010#\u001a\u00020\u0012X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010$\u001a\u00020\u0012X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010%\u001a\u00020\u0012X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010&\u001a\u00020\u0012X\u0082\u000e¢\u0006\u0002\n\u0000R\u001e\u0010(\u001a\u00020\u00122\u0006\u0010'\u001a\u00020\u0012@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b(\u0010\u0013R\u000e\u0010)\u001a\u00020\u001bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010*\u001a\u00020\u0012X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010+\u001a\u00020\u001bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010,\u001a\u00020\u001bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010-\u001a\u00020.X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010/\u001a\u00020\u0012X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b/\u0010\u0013\"\u0004\b0\u0010\u0015R\u0011\u00101\u001a\u00020\u001b8F¢\u0006\u0006\u001a\u0004\b2\u00103R\u0011\u00104\u001a\u00020\u001b8F¢\u0006\u0006\u001a\u0004\b5\u00103R\u0011\u00106\u001a\u00020\u001b8F¢\u0006\u0006\u001a\u0004\b7\u00103R\u0016\u0010E\u001a\u0004\u0018\u00010F8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\bG\u0010HR\u0016\u0010I\u001a\u0004\u0018\u00010J8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\bK\u0010LR\u0013\u0010M\u001a\u0004\u0018\u00010N8F¢\u0006\u0006\u001a\u0004\bO\u0010PR\u0011\u0010U\u001a\u00020\u001b8F¢\u0006\u0006\u001a\u0004\bV\u00103R\u0012\u0010q\u001a\u00020rX\u0096\u0005¢\u0006\u0006\u001a\u0004\bs\u0010t¨\u0006w"}, m1836d2 = {"Lcom/swmansion/rnscreens/ScreenStackHeaderConfig;", "Lcom/swmansion/rnscreens/FabricEnabledHeaderConfigViewGroup;", "Lcom/facebook/react/uimanager/ReactPointerEventsView;", "context", "Landroid/content/Context;", "pointerEventsImpl", "<init>", "(Landroid/content/Context;Lcom/facebook/react/uimanager/ReactPointerEventsView;)V", "(Landroid/content/Context;)V", "configSubviews", "Ljava/util/ArrayList;", "Lcom/swmansion/rnscreens/ScreenStackHeaderSubview;", "Lkotlin/collections/ArrayList;", "toolbar", "Lcom/swmansion/rnscreens/CustomToolbar;", "getToolbar", "()Lcom/swmansion/rnscreens/CustomToolbar;", "isHeaderHidden", "", "()Z", "setHeaderHidden", "(Z)V", "isHeaderTranslucent", "setHeaderTranslucent", "title", "", "titleColor", "", "titleFontFamily", "direction", "titleFontSize", "", "titleFontWeight", ViewProps.BACKGROUND_COLOR, "Ljava/lang/Integer;", "isBackButtonHidden", "isShadowHidden", "isDestroyed", "backButtonInCustomView", "value", "isTopInsetEnabled", "tintColor", "isAttachedToWindow", "defaultStartInset", "defaultStartInsetWithNavigation", "backClickListener", "Landroid/view/View$OnClickListener;", "isTitleEmpty", "setTitleEmpty", "preferredContentInsetStart", "getPreferredContentInsetStart", "()I", "preferredContentInsetEnd", "getPreferredContentInsetEnd", "preferredContentInsetStartWithNavigation", "getPreferredContentInsetStartWithNavigation", "destroy", "", "onNativeToolbarLayout", "Landroidx/appcompat/widget/Toolbar;", "shouldUpdateShadowStateHint", "onLayout", "changed", CmcdData.Factory.STREAM_TYPE_LIVE, "t", "r", "b", "onAttachedToWindow", "onDetachedFromWindow", TCEventPropertiesNames.TCD_SCREEN, "Lcom/swmansion/rnscreens/Screen;", "getScreen", "()Lcom/swmansion/rnscreens/Screen;", "screenStack", "Lcom/swmansion/rnscreens/ScreenStack;", "getScreenStack", "()Lcom/swmansion/rnscreens/ScreenStack;", "screenFragment", "Lcom/swmansion/rnscreens/ScreenStackFragment;", "getScreenFragment", "()Lcom/swmansion/rnscreens/ScreenStackFragment;", "onUpdate", "maybeUpdate", "getConfigSubview", ArrayContainsMatcher.INDEX_KEY, "configSubviewsCount", "getConfigSubviewsCount", "removeConfigSubview", "removeAllConfigSubviews", "addConfigSubview", "child", "setTitle", "setTitleFontFamily", "setTitleFontWeight", "fontWeightString", "setTitleFontSize", "setTitleColor", "color", "setTintColor", "setTopInsetEnabled", "topInsetEnabled", "setBackgroundColor", "(Ljava/lang/Integer;)V", "setHideShadow", "hideShadow", "setHideBackButton", "hideBackButton", "setHidden", ViewProps.HIDDEN, "setTranslucent", "translucent", "setBackButtonInCustomView", "setDirection", ViewProps.POINTER_EVENTS, "Lcom/facebook/react/uimanager/PointerEvents;", "getPointerEvents", "()Lcom/facebook/react/uimanager/PointerEvents;", "DebugMenuToolbar", "Companion", "react-native-screens_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
-@SourceDebugExtension({"SMAP\nScreenStackHeaderConfig.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ScreenStackHeaderConfig.kt\ncom/swmansion/rnscreens/ScreenStackHeaderConfig\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n+ 3 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,471:1\n295#2,2:472\n1#3:474\n*S KotlinDebug\n*F\n+ 1 ScreenStackHeaderConfig.kt\ncom/swmansion/rnscreens/ScreenStackHeaderConfig\n*L\n127#1:472,2\n*E\n"})
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
+@Metadata(d1 = {"\u0000\u0080\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0006\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u0007\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b!\n\u0002\u0018\u0002\n\u0002\b\u0005\u0018\u0000 r2\u00020\u00012\u00020\u0002:\u0002qrB\u0017\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0002¢\u0006\u0004\b\u0006\u0010\u0007B\u0011\b\u0016\u0012\u0006\u0010\u0003\u001a\u00020\u0004¢\u0006\u0004\b\u0006\u0010\bJ\u0006\u00106\u001a\u000207J\u0016\u00108\u001a\u0002072\u0006\u0010\r\u001a\u0002092\u0006\u0010:\u001a\u00020\u0012J0\u0010;\u001a\u0002072\u0006\u0010<\u001a\u00020\u00122\u0006\u0010=\u001a\u00020\u001b2\u0006\u0010>\u001a\u00020\u001b2\u0006\u0010?\u001a\u00020\u001b2\u0006\u0010@\u001a\u00020\u001bH\u0014J\b\u0010A\u001a\u000207H\u0014J\b\u0010B\u001a\u000207H\u0014J\u0006\u0010O\u001a\u000207J\b\u0010P\u001a\u000207H\u0002J\u000e\u0010Q\u001a\u00020\u000b2\u0006\u0010R\u001a\u00020\u001bJ\u000e\u0010U\u001a\u0002072\u0006\u0010R\u001a\u00020\u001bJ\u0006\u0010V\u001a\u000207J\u0016\u0010W\u001a\u0002072\u0006\u0010X\u001a\u00020\u000b2\u0006\u0010R\u001a\u00020\u001bJ\u0010\u0010Y\u001a\u0002072\b\u0010\u0018\u001a\u0004\u0018\u00010\u0019J\u0010\u0010Z\u001a\u0002072\b\u0010\u001c\u001a\u0004\u0018\u00010\u0019J\u0010\u0010[\u001a\u0002072\b\u0010\\\u001a\u0004\u0018\u00010\u0019J\u000e\u0010]\u001a\u0002072\u0006\u0010\u001e\u001a\u00020\u001fJ\u000e\u0010^\u001a\u0002072\u0006\u0010_\u001a\u00020\u001bJ\u000e\u0010`\u001a\u0002072\u0006\u0010_\u001a\u00020\u001bJ\u0015\u0010a\u001a\u0002072\b\u0010_\u001a\u0004\u0018\u00010\u001b¢\u0006\u0002\u0010bJ\u000e\u0010c\u001a\u0002072\u0006\u0010d\u001a\u00020\u0012J\u000e\u0010e\u001a\u0002072\u0006\u0010f\u001a\u00020\u0012J\u000e\u0010g\u001a\u0002072\u0006\u0010h\u001a\u00020\u0012J\u000e\u0010i\u001a\u0002072\u0006\u0010j\u001a\u00020\u0012J\u000e\u0010k\u001a\u0002072\u0006\u0010&\u001a\u00020\u0012J\u0010\u0010l\u001a\u0002072\b\u0010\u001d\u001a\u0004\u0018\u00010\u0019R\u000e\u0010\u0005\u001a\u00020\u0002X\u0082\u0004¢\u0006\u0002\n\u0000R\u001e\u0010\t\u001a\u0012\u0012\u0004\u0012\u00020\u000b0\nj\b\u0012\u0004\u0012\u00020\u000b`\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0011\u0010\r\u001a\u00020\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u001a\u0010\u0011\u001a\u00020\u0012X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0011\u0010\u0013\"\u0004\b\u0014\u0010\u0015R\u001a\u0010\u0016\u001a\u00020\u0012X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0016\u0010\u0013\"\u0004\b\u0017\u0010\u0015R\u0010\u0010\u0018\u001a\u0004\u0018\u00010\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\u001bX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u001c\u001a\u0004\u0018\u00010\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u001d\u001a\u0004\u0018\u00010\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001e\u001a\u00020\u001fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010 \u001a\u00020\u001bX\u0082\u000e¢\u0006\u0002\n\u0000R\u0012\u0010!\u001a\u0004\u0018\u00010\u001bX\u0082\u000e¢\u0006\u0004\n\u0002\u0010\"R\u000e\u0010#\u001a\u00020\u0012X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010$\u001a\u00020\u0012X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010%\u001a\u00020\u0012X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010&\u001a\u00020\u0012X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010'\u001a\u00020\u001bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010(\u001a\u00020\u0012X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010)\u001a\u00020\u001bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010*\u001a\u00020\u001bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010+\u001a\u00020,X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010-\u001a\u00020\u0012X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b-\u0010\u0013\"\u0004\b.\u0010\u0015R\u0011\u0010/\u001a\u00020\u001b8F¢\u0006\u0006\u001a\u0004\b0\u00101R\u0011\u00102\u001a\u00020\u001b8F¢\u0006\u0006\u001a\u0004\b3\u00101R\u0011\u00104\u001a\u00020\u001b8F¢\u0006\u0006\u001a\u0004\b5\u00101R\u0016\u0010C\u001a\u0004\u0018\u00010D8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\bE\u0010FR\u0016\u0010G\u001a\u0004\u0018\u00010H8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\bI\u0010JR\u0013\u0010K\u001a\u0004\u0018\u00010L8F¢\u0006\u0006\u001a\u0004\bM\u0010NR\u0011\u0010S\u001a\u00020\u001b8F¢\u0006\u0006\u001a\u0004\bT\u00101R\u0012\u0010m\u001a\u00020nX\u0096\u0005¢\u0006\u0006\u001a\u0004\bo\u0010p¨\u0006s"}, d2 = {"Lcom/swmansion/rnscreens/ScreenStackHeaderConfig;", "Lcom/swmansion/rnscreens/FabricEnabledHeaderConfigViewGroup;", "Lcom/facebook/react/uimanager/ReactPointerEventsView;", TCEventPropertiesNames.TCE_CONTEXT, "Landroid/content/Context;", "pointerEventsImpl", "<init>", "(Landroid/content/Context;Lcom/facebook/react/uimanager/ReactPointerEventsView;)V", "(Landroid/content/Context;)V", "configSubviews", "Ljava/util/ArrayList;", "Lcom/swmansion/rnscreens/ScreenStackHeaderSubview;", "Lkotlin/collections/ArrayList;", "toolbar", "Lcom/swmansion/rnscreens/CustomToolbar;", "getToolbar", "()Lcom/swmansion/rnscreens/CustomToolbar;", "isHeaderHidden", "", "()Z", "setHeaderHidden", "(Z)V", "isHeaderTranslucent", "setHeaderTranslucent", "title", "", "titleColor", "", "titleFontFamily", "direction", "titleFontSize", "", "titleFontWeight", "backgroundColor", "Ljava/lang/Integer;", "isBackButtonHidden", "isShadowHidden", "isDestroyed", "backButtonInCustomView", "tintColor", "isAttachedToWindow", "defaultStartInset", "defaultStartInsetWithNavigation", "backClickListener", "Landroid/view/View$OnClickListener;", "isTitleEmpty", "setTitleEmpty", "preferredContentInsetStart", "getPreferredContentInsetStart", "()I", "preferredContentInsetEnd", "getPreferredContentInsetEnd", "preferredContentInsetStartWithNavigation", "getPreferredContentInsetStartWithNavigation", "destroy", "", "onNativeToolbarLayout", "Landroidx/appcompat/widget/Toolbar;", "shouldUpdateShadowStateHint", "onLayout", "changed", "l", "t", "r", "b", "onAttachedToWindow", "onDetachedFromWindow", TCEventPropertiesNames.TCD_SCREEN, "Lcom/swmansion/rnscreens/Screen;", "getScreen", "()Lcom/swmansion/rnscreens/Screen;", "screenStack", "Lcom/swmansion/rnscreens/ScreenStack;", "getScreenStack", "()Lcom/swmansion/rnscreens/ScreenStack;", "screenFragment", "Lcom/swmansion/rnscreens/ScreenStackFragment;", "getScreenFragment", "()Lcom/swmansion/rnscreens/ScreenStackFragment;", "onUpdate", "maybeUpdate", "getConfigSubview", "index", "configSubviewsCount", "getConfigSubviewsCount", "removeConfigSubview", "removeAllConfigSubviews", "addConfigSubview", "child", "setTitle", "setTitleFontFamily", "setTitleFontWeight", "fontWeightString", "setTitleFontSize", "setTitleColor", "color", "setTintColor", "setBackgroundColor", "(Ljava/lang/Integer;)V", "setHideShadow", "hideShadow", "setHideBackButton", "hideBackButton", "setHidden", "hidden", "setTranslucent", "translucent", "setBackButtonInCustomView", "setDirection", "pointerEvents", "Lcom/facebook/react/uimanager/PointerEvents;", "getPointerEvents", "()Lcom/facebook/react/uimanager/PointerEvents;", "DebugMenuToolbar", "Companion", "react-native-screens_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
+@SourceDebugExtension({"SMAP\nScreenStackHeaderConfig.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ScreenStackHeaderConfig.kt\ncom/swmansion/rnscreens/ScreenStackHeaderConfig\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n+ 3 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,464:1\n295#2,2:465\n1#3:467\n*S KotlinDebug\n*F\n+ 1 ScreenStackHeaderConfig.kt\ncom/swmansion/rnscreens/ScreenStackHeaderConfig\n*L\n124#1:465,2\n*E\n"})
 public final class ScreenStackHeaderConfig extends FabricEnabledHeaderConfigViewGroup implements ReactPointerEventsView {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -71,7 +68,6 @@ public final class ScreenStackHeaderConfig extends FabricEnabledHeaderConfigView
     private boolean isHeaderTranslucent;
     private boolean isShadowHidden;
     private boolean isTitleEmpty;
-    private boolean isTopInsetEnabled;
 
     @NotNull
     private final ReactPointerEventsView pointerEventsImpl;
@@ -89,7 +85,7 @@ public final class ScreenStackHeaderConfig extends FabricEnabledHeaderConfigView
     @NotNull
     private final CustomToolbar toolbar;
 
-    @Metadata(m1837k = 3, m1838mv = {2, 0, 0}, m1840xi = 48)
+    @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
     public /* synthetic */ class WhenMappings {
         public static final /* synthetic */ int[] $EnumSwitchMapping$0;
 
@@ -111,7 +107,6 @@ public final class ScreenStackHeaderConfig extends FabricEnabledHeaderConfigView
         }
     }
 
-    @Override // com.facebook.react.uimanager.ReactPointerEventsView
     @NotNull
     public PointerEvents getPointerEvents() {
         return this.pointerEventsImpl.getPointerEvents();
@@ -122,13 +117,13 @@ public final class ScreenStackHeaderConfig extends FabricEnabledHeaderConfigView
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ScreenStackHeaderConfig(@NotNull Context context, @NotNull ReactPointerEventsView pointerEventsImpl) {
+    /* JADX WARN: Type inference failed for: r4v4, types: [android.view.View, android.view.ViewGroup, androidx.appcompat.widget.Toolbar, com.swmansion.rnscreens.CustomToolbar] */
+    public ScreenStackHeaderConfig(@NotNull Context context, @NotNull ReactPointerEventsView reactPointerEventsView) {
         super(context);
-        Intrinsics.checkNotNullParameter(context, "context");
-        Intrinsics.checkNotNullParameter(pointerEventsImpl, "pointerEventsImpl");
-        this.pointerEventsImpl = pointerEventsImpl;
+        Intrinsics.checkNotNullParameter(context, TCEventPropertiesNames.TCE_CONTEXT);
+        Intrinsics.checkNotNullParameter(reactPointerEventsView, "pointerEventsImpl");
+        this.pointerEventsImpl = reactPointerEventsView;
         this.configSubviews = new ArrayList<>(3);
-        this.isTopInsetEnabled = true;
         this.backClickListener = new View.OnClickListener() { // from class: com.swmansion.rnscreens.ScreenStackHeaderConfig$$ExternalSyntheticLambda0
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
@@ -136,7 +131,7 @@ public final class ScreenStackHeaderConfig extends FabricEnabledHeaderConfigView
             }
         };
         setVisibility(8);
-        CustomToolbar customToolbar = new CustomToolbar(context, this);
+        ?? customToolbar = new CustomToolbar(context, this);
         this.toolbar = customToolbar;
         this.defaultStartInset = customToolbar.getContentInsetStart();
         this.defaultStartInsetWithNavigation = customToolbar.getContentInsetStartWithNavigation();
@@ -150,7 +145,7 @@ public final class ScreenStackHeaderConfig extends FabricEnabledHeaderConfigView
     /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
     public ScreenStackHeaderConfig(@NotNull Context context) {
         this(context, new PointerEventsBoxNoneImpl());
-        Intrinsics.checkNotNullParameter(context, "context");
+        Intrinsics.checkNotNullParameter(context, TCEventPropertiesNames.TCE_CONTEXT);
     }
 
     @NotNull
@@ -174,11 +169,6 @@ public final class ScreenStackHeaderConfig extends FabricEnabledHeaderConfigView
 
     public final void setHeaderTranslucent(boolean z) {
         this.isHeaderTranslucent = z;
-    }
-
-    /* JADX INFO: renamed from: isTopInsetEnabled, reason: from getter */
-    public final boolean getIsTopInsetEnabled() {
-        return this.isTopInsetEnabled;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -263,14 +253,15 @@ public final class ScreenStackHeaderConfig extends FabricEnabledHeaderConfigView
         }
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.facebook.react.bridge.JSApplicationIllegalArgumentException */
     @Override // android.view.ViewGroup, android.view.View
-    protected void onAttachedToWindow() {
+    protected void onAttachedToWindow() throws JSApplicationIllegalArgumentException {
         super.onAttachedToWindow();
         this.isAttachedToWindow = true;
         int surfaceId = UIManagerHelper.getSurfaceId(this);
-        Context context = getContext();
+        ReactContext context = getContext();
         Intrinsics.checkNotNull(context, "null cannot be cast to non-null type com.facebook.react.bridge.ReactContext");
-        EventDispatcher eventDispatcherForReactTag = UIManagerHelper.getEventDispatcherForReactTag((ReactContext) context, getId());
+        EventDispatcher eventDispatcherForReactTag = UIManagerHelper.getEventDispatcherForReactTag(context, getId());
         if (eventDispatcherForReactTag != null) {
             eventDispatcherForReactTag.dispatchEvent(new HeaderAttachedEvent(surfaceId, getId()));
         }
@@ -282,9 +273,9 @@ public final class ScreenStackHeaderConfig extends FabricEnabledHeaderConfigView
         super.onDetachedFromWindow();
         this.isAttachedToWindow = false;
         int surfaceId = UIManagerHelper.getSurfaceId(this);
-        Context context = getContext();
+        ReactContext context = getContext();
         Intrinsics.checkNotNull(context, "null cannot be cast to non-null type com.facebook.react.bridge.ReactContext");
-        EventDispatcher eventDispatcherForReactTag = UIManagerHelper.getEventDispatcherForReactTag((ReactContext) context, getId());
+        EventDispatcher eventDispatcherForReactTag = UIManagerHelper.getEventDispatcherForReactTag(context, getId());
         if (eventDispatcherForReactTag != null) {
             eventDispatcherForReactTag.dispatchEvent(new HeaderDetachedEvent(surfaceId, getId()));
         }
@@ -320,6 +311,7 @@ public final class ScreenStackHeaderConfig extends FabricEnabledHeaderConfigView
         return null;
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.facebook.react.bridge.JSApplicationIllegalArgumentException */
     /* JADX WARN: Type inference fix 'apply assigned field type' failed
     java.lang.UnsupportedOperationException: ArgType.getObject(), call class: class jadx.core.dex.instructions.args.ArgType$UnknownArg
     	at jadx.core.dex.instructions.args.ArgType.getObject(ArgType.java:596)
@@ -330,7 +322,7 @@ public final class ScreenStackHeaderConfig extends FabricEnabledHeaderConfigView
     	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.applyFieldType(FixTypesVisitor.java:309)
     	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.visit(FixTypesVisitor.java:94)
      */
-    public final void onUpdate() {
+    public final void onUpdate() throws JSApplicationIllegalArgumentException {
         Drawable navigationIcon;
         ScreenStackFragment screenFragment;
         ScreenStackFragment screenFragment2;
@@ -339,8 +331,8 @@ public final class ScreenStackHeaderConfig extends FabricEnabledHeaderConfigView
         boolean z = screenStack == null || Intrinsics.areEqual(screenStack.getTopScreen(), getParent());
         if (this.isAttachedToWindow && z && !this.isDestroyed) {
             ScreenStackFragment screenFragment3 = getScreenFragment();
-            AppCompatActivity appCompatActivity = (AppCompatActivity) (screenFragment3 != null ? screenFragment3.getActivity() : null);
-            if (appCompatActivity == null) {
+            Activity activity = (AppCompatActivity) (screenFragment3 != null ? screenFragment3.getActivity() : null);
+            if (activity == null) {
                 return;
             }
             String str = this.direction;
@@ -361,7 +353,7 @@ public final class ScreenStackHeaderConfig extends FabricEnabledHeaderConfigView
                     ScreenFragmentWrapper fragmentWrapper = screen.getFragmentWrapper();
                     reactContextTryGetContext = fragmentWrapper != null ? fragmentWrapper.tryGetContext() : null;
                 }
-                ScreenWindowTraits.INSTANCE.trySetWindowTraits$react_native_screens_release(screen, appCompatActivity, reactContextTryGetContext);
+                ScreenWindowTraits.INSTANCE.trySetWindowTraits$react_native_screens_release(screen, activity, reactContextTryGetContext);
             }
             if (this.isHeaderHidden) {
                 if (this.toolbar.getParent() == null || (screenFragment2 = getScreenFragment()) == null) {
@@ -373,8 +365,8 @@ public final class ScreenStackHeaderConfig extends FabricEnabledHeaderConfigView
             if (this.toolbar.getParent() == null && (screenFragment = getScreenFragment()) != null) {
                 screenFragment.setToolbar(this.toolbar);
             }
-            appCompatActivity.setSupportActionBar(this.toolbar);
-            ActionBar supportActionBar = appCompatActivity.getSupportActionBar();
+            activity.setSupportActionBar(this.toolbar);
+            ActionBar supportActionBar = activity.getSupportActionBar();
             if (supportActionBar == null) {
                 throw new IllegalArgumentException("Required value was null.");
             }
@@ -405,10 +397,10 @@ public final class ScreenStackHeaderConfig extends FabricEnabledHeaderConfigView
                     int i2 = this.titleFontWeight;
                     AssetManager assets = getContext().getAssets();
                     Intrinsics.checkNotNullExpressionValue(assets, "getAssets(...)");
-                    textViewFindTitleTextViewInToolbar.setTypeface(ReactTypefaceUtils.applyStyles(null, 0, i2, str2, assets));
+                    textViewFindTitleTextViewInToolbar.setTypeface(ReactTypefaceUtils.applyStyles((Typeface) null, 0, i2, str2, assets));
                 }
                 float f = this.titleFontSize;
-                if (f > BitmapDescriptorFactory.HUE_RED) {
+                if (f > 0.0f) {
                     textViewFindTitleTextViewInToolbar.setTextSize(f);
                 }
             }
@@ -445,12 +437,12 @@ public final class ScreenStackHeaderConfig extends FabricEnabledHeaderConfigView
                             this.toolbar.setNavigationIcon((Drawable) null);
                         }
                         this.toolbar.setTitle((CharSequence) null);
-                        layoutParams.gravity = GravityCompat.START;
+                        ((ActionBar.LayoutParams) layoutParams).gravity = 8388611;
                     } else if (i4 == 2) {
-                        layoutParams.gravity = GravityCompat.END;
+                        ((ActionBar.LayoutParams) layoutParams).gravity = 8388613;
                     } else if (i4 == 3) {
                         ((ViewGroup.MarginLayoutParams) layoutParams).width = -1;
-                        layoutParams.gravity = 1;
+                        ((ActionBar.LayoutParams) layoutParams).gravity = 1;
                         this.toolbar.setTitle((CharSequence) null);
                     }
                     screenStackHeaderSubview2.setLayoutParams(layoutParams);
@@ -460,7 +452,8 @@ public final class ScreenStackHeaderConfig extends FabricEnabledHeaderConfigView
         }
     }
 
-    private final void maybeUpdate() {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.facebook.react.bridge.JSApplicationIllegalArgumentException */
+    private final void maybeUpdate() throws JSApplicationIllegalArgumentException {
         Screen screen;
         if (getParent() == null || this.isDestroyed || (screen = getScreen()) == null || screen.getIsBeingRemoved()) {
             return;
@@ -479,17 +472,20 @@ public final class ScreenStackHeaderConfig extends FabricEnabledHeaderConfigView
         return this.configSubviews.size();
     }
 
-    public final void removeConfigSubview(int index) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.facebook.react.bridge.JSApplicationIllegalArgumentException */
+    public final void removeConfigSubview(int index) throws JSApplicationIllegalArgumentException {
         this.configSubviews.remove(index);
         maybeUpdate();
     }
 
-    public final void removeAllConfigSubviews() {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.facebook.react.bridge.JSApplicationIllegalArgumentException */
+    public final void removeAllConfigSubviews() throws JSApplicationIllegalArgumentException {
         this.configSubviews.clear();
         maybeUpdate();
     }
 
-    public final void addConfigSubview(@NotNull ScreenStackHeaderSubview child, int index) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.facebook.react.bridge.JSApplicationIllegalArgumentException */
+    public final void addConfigSubview(@NotNull ScreenStackHeaderSubview child, int index) throws JSApplicationIllegalArgumentException {
         Intrinsics.checkNotNullParameter(child, "child");
         this.configSubviews.add(index, child);
         maybeUpdate();
@@ -517,10 +513,6 @@ public final class ScreenStackHeaderConfig extends FabricEnabledHeaderConfigView
 
     public final void setTintColor(int color) {
         this.tintColor = color;
-    }
-
-    public final void setTopInsetEnabled(boolean topInsetEnabled) {
-        this.isTopInsetEnabled = topInsetEnabled;
     }
 
     public final void setBackgroundColor(@Nullable Integer color) {
@@ -551,25 +543,25 @@ public final class ScreenStackHeaderConfig extends FabricEnabledHeaderConfigView
         this.direction = direction;
     }
 
-    @Metadata(m1835d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\b\u0002\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\b\u0010\b\u001a\u00020\tH\u0016¨\u0006\n"}, m1836d2 = {"Lcom/swmansion/rnscreens/ScreenStackHeaderConfig$DebugMenuToolbar;", "Lcom/swmansion/rnscreens/CustomToolbar;", "context", "Landroid/content/Context;", "config", "Lcom/swmansion/rnscreens/ScreenStackHeaderConfig;", "<init>", "(Landroid/content/Context;Lcom/swmansion/rnscreens/ScreenStackHeaderConfig;)V", "showOverflowMenu", "", "react-native-screens_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\b\u0002\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\b\u0010\b\u001a\u00020\tH\u0016¨\u0006\n"}, d2 = {"Lcom/swmansion/rnscreens/ScreenStackHeaderConfig$DebugMenuToolbar;", "Lcom/swmansion/rnscreens/CustomToolbar;", TCEventPropertiesNames.TCE_CONTEXT, "Landroid/content/Context;", "config", "Lcom/swmansion/rnscreens/ScreenStackHeaderConfig;", "<init>", "(Landroid/content/Context;Lcom/swmansion/rnscreens/ScreenStackHeaderConfig;)V", "showOverflowMenu", "", "react-native-screens_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
     private static final class DebugMenuToolbar extends CustomToolbar {
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        public DebugMenuToolbar(@NotNull Context context, @NotNull ScreenStackHeaderConfig config) {
-            super(context, config);
-            Intrinsics.checkNotNullParameter(context, "context");
-            Intrinsics.checkNotNullParameter(config, "config");
+        public DebugMenuToolbar(@NotNull Context context, @NotNull ScreenStackHeaderConfig screenStackHeaderConfig) {
+            super(context, screenStackHeaderConfig);
+            Intrinsics.checkNotNullParameter(context, TCEventPropertiesNames.TCE_CONTEXT);
+            Intrinsics.checkNotNullParameter(screenStackHeaderConfig, "config");
         }
 
-        @Override // androidx.appcompat.widget.Toolbar
+        /* JADX WARN: Multi-variable type inference failed */
         public boolean showOverflowMenu() {
-            Object applicationContext = getContext().getApplicationContext();
+            ReactApplication applicationContext = getContext().getApplicationContext();
             Intrinsics.checkNotNull(applicationContext, "null cannot be cast to non-null type com.facebook.react.ReactApplication");
-            ((ReactApplication) applicationContext).getReactNativeHost().getReactInstanceManager().showDevOptionsDialog();
+            applicationContext.getReactNativeHost().getReactInstanceManager().showDevOptionsDialog();
             return true;
         }
     }
 
-    @Metadata(m1835d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0010\u0010\u0004\u001a\u0004\u0018\u00010\u00052\u0006\u0010\u0006\u001a\u00020\u0007¨\u0006\b"}, m1836d2 = {"Lcom/swmansion/rnscreens/ScreenStackHeaderConfig$Companion;", "", "<init>", "()V", "findTitleTextViewInToolbar", "Landroid/widget/TextView;", "toolbar", "Landroidx/appcompat/widget/Toolbar;", "react-native-screens_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0010\u0010\u0004\u001a\u0004\u0018\u00010\u00052\u0006\u0010\u0006\u001a\u00020\u0007¨\u0006\b"}, d2 = {"Lcom/swmansion/rnscreens/ScreenStackHeaderConfig$Companion;", "", "<init>", "()V", "findTitleTextViewInToolbar", "Landroid/widget/TextView;", "toolbar", "Landroidx/appcompat/widget/Toolbar;", "react-native-screens_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();

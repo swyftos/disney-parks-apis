@@ -1,10 +1,9 @@
 package org.apache.commons.lang3.tuple;
 
-import com.facebook.react.uimanager.ViewProps;
 import java.util.Map;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class MutablePair<L, R> extends Pair<L, R> {
     public static final MutablePair<?, ?>[] EMPTY_ARRAY = new MutablePair[0];
     private static final long serialVersionUID = 4954918890077093841L;
@@ -16,13 +15,11 @@ public class MutablePair<L, R> extends Pair<L, R> {
         return (MutablePair<L, R>[]) EMPTY_ARRAY;
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <L, R> MutablePair<L, R> m1979of(L l, R r) {
+    public static <L, R> MutablePair<L, R> of(L l, R r) {
         return new MutablePair<>(l, r);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <L, R> MutablePair<L, R> m1980of(Map.Entry<L, R> entry) {
+    public static <L, R> MutablePair<L, R> of(Map.Entry<L, R> entry) {
         L key;
         R value;
         if (entry != null) {
@@ -36,14 +33,14 @@ public class MutablePair<L, R> extends Pair<L, R> {
     }
 
     public static <L, R> MutablePair<L, R> ofNonNull(L l, R r) {
-        Objects.requireNonNull(l, ViewProps.LEFT);
-        Objects.requireNonNull(r, ViewProps.RIGHT);
-        return m1979of((Object) l, (Object) r);
+        Objects.requireNonNull(l, "left");
+        Objects.requireNonNull(r, "right");
+        return of((Object) l, (Object) r);
     }
 
     public static <L, R> MutablePair<L, R> ofNonNull(Map.Entry<L, R> entry) {
         Objects.requireNonNull(entry, "pair");
-        return m1980of((Map.Entry) entry);
+        return of((Map.Entry) entry);
     }
 
     public MutablePair() {

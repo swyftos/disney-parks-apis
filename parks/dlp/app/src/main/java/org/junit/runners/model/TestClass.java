@@ -19,7 +19,7 @@ import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.internal.MethodSorter;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class TestClass implements Annotatable {
     private static final FieldComparator FIELD_COMPARATOR;
     private static final MethodComparator METHOD_COMPARATOR;

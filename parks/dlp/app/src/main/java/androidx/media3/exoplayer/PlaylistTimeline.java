@@ -11,7 +11,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class PlaylistTimeline extends AbstractConcatenatedTimeline {
     private final HashMap childIndexByUid;
     private final int[] firstPeriodInChildIndices;
@@ -120,7 +120,7 @@ final class PlaylistTimeline extends AbstractConcatenatedTimeline {
                     public Timeline.Period getPeriod(int i2, Timeline.Period period, boolean z) {
                         Timeline.Period period2 = super.getPeriod(i2, period, z);
                         if (super.getWindow(period2.windowIndex, this.window).isLive()) {
-                            period2.set(period.f106id, period.uid, period.windowIndex, period.durationUs, period.positionInWindowUs, AdPlaybackState.NONE, true);
+                            period2.set(period.id, period.uid, period.windowIndex, period.durationUs, period.positionInWindowUs, AdPlaybackState.NONE, true);
                         } else {
                             period2.isPlaceholder = true;
                         }

@@ -10,7 +10,7 @@ import android.view.ViewGroup;
 import android.view.ViewParent;
 import androidx.annotation.Nullable;
 import com.facebook.common.logging.FLog;
-import com.facebook.react.C3142R;
+import com.facebook.react.R;
 import com.facebook.react.bridge.Callback;
 import com.facebook.react.bridge.JSApplicationIllegalArgumentException;
 import com.facebook.react.bridge.NativeModule;
@@ -23,6 +23,7 @@ import com.facebook.react.common.build.ReactBuildConfig;
 import com.facebook.react.touch.JSResponderHandler;
 import com.facebook.react.uimanager.layoutanimation.LayoutAnimationController;
 import com.facebook.react.uimanager.layoutanimation.LayoutAnimationListener;
+import com.facebook.react.views.textinput.ReactEditTextInputConnectionWrapper;
 import com.facebook.systrace.Systrace;
 import com.facebook.systrace.SystraceMessage;
 import com.facebook.yoga.YogaDirection;
@@ -32,7 +33,7 @@ import java.util.HashSet;
 import java.util.Set;
 import javax.annotation.concurrent.NotThreadSafe;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @NotThreadSafe
 public class NativeViewHierarchyManager {
     private static final String TAG = "NativeViewHierarchyManager";
@@ -92,14 +93,14 @@ public class NativeViewHierarchyManager {
         try {
             updateInstanceHandle(resolveView(i), j);
         } catch (IllegalViewOperationException e) {
-            FLog.m1292e(TAG, "Unable to update properties for view tag " + i, e);
+            FLog.e(TAG, "Unable to update properties for view tag " + i, e);
         }
     }
 
     public synchronized void updateProperties(int i, ReactStylesDiffMap reactStylesDiffMap) {
         try {
             if (this.DEBUG_MODE) {
-                FLog.m1281d(TAG, "updateProperties[%d]: %s", Integer.valueOf(i), reactStylesDiffMap.toString());
+                FLog.d(TAG, "updateProperties[%d]: %s", Integer.valueOf(i), reactStylesDiffMap.toString());
             }
             UiThreadUtil.assertOnUiThread();
             try {
@@ -109,7 +110,7 @@ public class NativeViewHierarchyManager {
                     viewManagerResolveViewManager.updateProperties(viewResolveView, reactStylesDiffMap);
                 }
             } catch (IllegalViewOperationException e) {
-                FLog.m1292e(TAG, "Unable to update properties for view tag " + i, e);
+                FLog.e(TAG, "Unable to update properties for view tag " + i, e);
             }
         } catch (Throwable th) {
             throw th;
@@ -119,7 +120,7 @@ public class NativeViewHierarchyManager {
     public synchronized void updateViewExtraData(int i, Object obj) {
         try {
             if (this.DEBUG_MODE) {
-                FLog.m1281d(TAG, "updateViewExtraData[%d]: %s", Integer.valueOf(i), obj.toString());
+                FLog.d(TAG, "updateViewExtraData[%d]: %s", Integer.valueOf(i), obj.toString());
             }
             UiThreadUtil.assertOnUiThread();
             resolveViewManager(i).updateExtraData(resolveView(i), obj);
@@ -136,7 +137,7 @@ public class NativeViewHierarchyManager {
     public synchronized void updateLayout(int i, int i2, int i3, int i4, int i5, int i6, YogaDirection yogaDirection) {
         try {
             if (this.DEBUG_MODE) {
-                FLog.m1285d(TAG, "updateLayout[%d]->[%d]: %d %d %d %d", Integer.valueOf(i2), Integer.valueOf(i), Integer.valueOf(i3), Integer.valueOf(i4), Integer.valueOf(i5), Integer.valueOf(i6));
+                FLog.d(TAG, "updateLayout[%d]->[%d]: %d %d %d %d", Integer.valueOf(i2), Integer.valueOf(i), Integer.valueOf(i3), Integer.valueOf(i4), Integer.valueOf(i5), Integer.valueOf(i6));
             }
             UiThreadUtil.assertOnUiThread();
             SystraceMessage.beginSection(0L, "NativeViewHierarchyManager_updateLayout").arg("parentTag", i).arg("tag", i2).flush();
@@ -173,7 +174,7 @@ public class NativeViewHierarchyManager {
 
     private void updateInstanceHandle(View view, long j) {
         UiThreadUtil.assertOnUiThread();
-        view.setTag(C3142R.id.view_tag_instance_handle, Long.valueOf(j));
+        view.setTag(R.id.view_tag_instance_handle, Long.valueOf(j));
     }
 
     @Nullable
@@ -183,7 +184,7 @@ public class NativeViewHierarchyManager {
         if (view == null) {
             throw new IllegalViewOperationException("Unable to find view for tag: " + i);
         }
-        l = (Long) view.getTag(C3142R.id.view_tag_instance_handle);
+        l = (Long) view.getTag(R.id.view_tag_instance_handle);
         if (l == null) {
             throw new IllegalViewOperationException("Unable to find instanceHandle for tag: " + i);
         }
@@ -201,7 +202,7 @@ public class NativeViewHierarchyManager {
     public synchronized void createView(ThemedReactContext themedReactContext, int i, String str, @Nullable ReactStylesDiffMap reactStylesDiffMap) {
         try {
             if (this.DEBUG_MODE) {
-                FLog.m1282d(TAG, "createView[%d]: %s %s", Integer.valueOf(i), str, reactStylesDiffMap != null ? reactStylesDiffMap.toString() : "<null>");
+                FLog.d(TAG, "createView[%d]: %s %s", Integer.valueOf(i), str, reactStylesDiffMap != null ? reactStylesDiffMap.toString() : "<null>");
             }
             UiThreadUtil.assertOnUiThread();
             SystraceMessage.beginSection(0L, "NativeViewHierarchyManager_createView").arg("tag", i).arg("className", str).flush();
@@ -222,7 +223,7 @@ public class NativeViewHierarchyManager {
     private static String constructManageChildrenErrorMessage(ViewGroup viewGroup, ViewGroupManager viewGroupManager, @Nullable int[] iArr, @Nullable ViewAtIndex[] viewAtIndexArr, @Nullable int[] iArr2) {
         StringBuilder sb = new StringBuilder();
         if (viewGroup != null) {
-            sb.append("View tag:" + viewGroup.getId() + " View Type:" + viewGroup.getClass().toString() + "\n");
+            sb.append("View tag:" + viewGroup.getId() + " View Type:" + viewGroup.getClass().toString() + ReactEditTextInputConnectionWrapper.NEWLINE_RAW_VALUE);
             StringBuilder sb2 = new StringBuilder();
             sb2.append("  children(");
             sb2.append(viewGroupManager.getChildCount(viewGroup));
@@ -238,7 +239,7 @@ public class NativeViewHierarchyManager {
                     sb.append(viewGroupManager.getChildAt(viewGroup, i3).getId() + ",");
                     i2++;
                 }
-                sb.append("\n");
+                sb.append(ReactEditTextInputConnectionWrapper.NEWLINE_RAW_VALUE);
             }
             sb.append(" ],\n");
         }
@@ -254,7 +255,7 @@ public class NativeViewHierarchyManager {
                     sb.append(iArr[i6] + ",");
                     i5++;
                 }
-                sb.append("\n");
+                sb.append(ReactEditTextInputConnectionWrapper.NEWLINE_RAW_VALUE);
             }
             sb.append(" ],\n");
         }
@@ -270,7 +271,7 @@ public class NativeViewHierarchyManager {
                     sb.append("[" + viewAtIndexArr[i9].mIndex + "," + viewAtIndexArr[i9].mTag + "],");
                     i8++;
                 }
-                sb.append("\n");
+                sb.append(ReactEditTextInputConnectionWrapper.NEWLINE_RAW_VALUE);
             }
             sb.append(" ],\n");
         }
@@ -286,7 +287,7 @@ public class NativeViewHierarchyManager {
                     sb.append(iArr2[i12] + ",");
                     i11++;
                 }
-                sb.append("\n");
+                sb.append(ReactEditTextInputConnectionWrapper.NEWLINE_RAW_VALUE);
             }
             sb.append(" ]\n");
         }
@@ -308,7 +309,7 @@ public class NativeViewHierarchyManager {
         synchronized (this) {
             try {
                 if (this.DEBUG_MODE) {
-                    FLog.m1283d(TAG, "createView[%d]: %s %s %s", Integer.valueOf(i), iArr3 != null ? iArr.toString() : "<null>", viewAtIndexArr != null ? viewAtIndexArr.toString() : "<null>", iArr2 != null ? iArr2.toString() : "<null>");
+                    FLog.d(TAG, "createView[%d]: %s %s %s", Integer.valueOf(i), iArr3 != null ? iArr.toString() : "<null>", viewAtIndexArr != null ? viewAtIndexArr.toString() : "<null>", iArr2 != null ? iArr2.toString() : "<null>");
                 }
                 UiThreadUtil.assertOnUiThread();
                 final Set<Integer> pendingDeletionsForTag = getPendingDeletionsForTag(i);
@@ -424,7 +425,7 @@ public class NativeViewHierarchyManager {
     public synchronized void setChildren(int i, ReadableArray readableArray) {
         try {
             if (this.DEBUG_MODE) {
-                FLog.m1281d(TAG, "setChildren[%d]: %s", Integer.valueOf(i), readableArray != null ? readableArray.toString() : "<null>");
+                FLog.d(TAG, "setChildren[%d]: %s", Integer.valueOf(i), readableArray != null ? readableArray.toString() : "<null>");
             }
             UiThreadUtil.assertOnUiThread();
             ViewGroup viewGroup = (ViewGroup) this.mTagsToViews.get(i);
@@ -448,10 +449,10 @@ public class NativeViewHierarchyManager {
     protected final synchronized void addRootViewGroup(int i, View view) {
         try {
             if (this.DEBUG_MODE) {
-                FLog.m1281d(TAG, "addRootViewGroup[%d]: %s", Integer.valueOf(i), view != null ? view.toString() : "<null>");
+                FLog.d(TAG, "addRootViewGroup[%d]: %s", Integer.valueOf(i), view != null ? view.toString() : "<null>");
             }
             if (view.getId() != -1) {
-                FLog.m1291e(TAG, "Trying to add a root view with an explicit id (" + view.getId() + ") already set. React Native uses the id field to track react tags and will overwrite this field. If that is fine, explicitly overwrite the id field to View.NO_ID before calling addRootView.");
+                FLog.e(TAG, "Trying to add a root view with an explicit id (" + view.getId() + ") already set. React Native uses the id field to track react tags and will overwrite this field. If that is fine, explicitly overwrite the id field to View.NO_ID before calling addRootView.");
             }
             this.mTagsToViews.put(i, view);
             this.mTagsToViewManagers.put(i, this.mRootViewManager);
@@ -465,7 +466,7 @@ public class NativeViewHierarchyManager {
     protected synchronized void dropView(View view) {
         try {
             if (this.DEBUG_MODE) {
-                FLog.m1280d(TAG, "dropView[%d]", Integer.valueOf(view != null ? view.getId() : -1));
+                FLog.d(TAG, "dropView[%d]", Integer.valueOf(view != null ? view.getId() : -1));
             }
             UiThreadUtil.assertOnUiThread();
             if (view == null) {
@@ -484,7 +485,7 @@ public class NativeViewHierarchyManager {
                 for (int childCount = viewGroupManager.getChildCount(viewGroup) - 1; childCount >= 0; childCount--) {
                     View childAt = viewGroupManager.getChildAt(viewGroup, childCount);
                     if (childAt == null) {
-                        FLog.m1291e(TAG, "Unable to drop null child view");
+                        FLog.e(TAG, "Unable to drop null child view");
                     } else if (this.mTagsToViews.get(childAt.getId()) != null) {
                         dropView(childAt);
                     }
@@ -501,7 +502,7 @@ public class NativeViewHierarchyManager {
     public synchronized void removeRootView(int i) {
         try {
             if (this.DEBUG_MODE) {
-                FLog.m1280d(TAG, "removeRootView[%d]", Integer.valueOf(i));
+                FLog.d(TAG, "removeRootView[%d]", Integer.valueOf(i));
             }
             UiThreadUtil.assertOnUiThread();
             if (!this.mRootTags.get(i)) {
@@ -525,7 +526,7 @@ public class NativeViewHierarchyManager {
     public synchronized void measure(int i, int[] iArr) {
         try {
             if (this.DEBUG_MODE) {
-                FLog.m1280d(TAG, "measure[%d]", Integer.valueOf(i));
+                FLog.d(TAG, "measure[%d]", Integer.valueOf(i));
             }
             UiThreadUtil.assertOnUiThread();
             View view = this.mTagsToViews.get(i);
@@ -580,7 +581,7 @@ public class NativeViewHierarchyManager {
     public synchronized void measureInWindow(int i, int[] iArr) {
         try {
             if (this.DEBUG_MODE) {
-                FLog.m1280d(TAG, "measureInWindow[%d]", Integer.valueOf(i));
+                FLog.d(TAG, "measureInWindow[%d]", Integer.valueOf(i));
             }
             UiThreadUtil.assertOnUiThread();
             View view = this.mTagsToViews.get(i);
@@ -603,7 +604,7 @@ public class NativeViewHierarchyManager {
         View view;
         try {
             if (this.DEBUG_MODE) {
-                FLog.m1282d(TAG, "findTargetTagForTouch[%d]: %f %f", Integer.valueOf(i), Float.valueOf(f), Float.valueOf(f2));
+                FLog.d(TAG, "findTargetTagForTouch[%d]: %f %f", Integer.valueOf(i), Float.valueOf(f), Float.valueOf(f2));
             }
             UiThreadUtil.assertOnUiThread();
             view = this.mTagsToViews.get(i);
@@ -653,7 +654,7 @@ public class NativeViewHierarchyManager {
     public synchronized void dispatchCommand(int i, int i2, @Nullable ReadableArray readableArray) {
         try {
             if (this.DEBUG_MODE) {
-                FLog.m1282d(TAG, "dispatchCommand[%d]: %d %s", Integer.valueOf(i), Integer.valueOf(i2), readableArray != null ? readableArray.toString() : "<null>");
+                FLog.d(TAG, "dispatchCommand[%d]: %d %s", Integer.valueOf(i), Integer.valueOf(i2), readableArray != null ? readableArray.toString() : "<null>");
             }
             UiThreadUtil.assertOnUiThread();
             View view = this.mTagsToViews.get(i);
@@ -669,7 +670,7 @@ public class NativeViewHierarchyManager {
     public synchronized void dispatchCommand(int i, String str, @Nullable ReadableArray readableArray) {
         try {
             if (this.DEBUG_MODE) {
-                FLog.m1282d(TAG, "dispatchCommand[%d]: %s %s", Integer.valueOf(i), str, readableArray != null ? readableArray.toString() : "<null>");
+                FLog.d(TAG, "dispatchCommand[%d]: %s %s", Integer.valueOf(i), str, readableArray != null ? readableArray.toString() : "<null>");
             }
             UiThreadUtil.assertOnUiThread();
             View view = this.mTagsToViews.get(i);

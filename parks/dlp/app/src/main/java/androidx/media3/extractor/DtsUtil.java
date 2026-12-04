@@ -1,7 +1,7 @@
 package androidx.media3.extractor;
 
 import androidx.annotation.Nullable;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.DrmInitData;
 import androidx.media3.common.Format;
 import androidx.media3.common.MimeTypes;
@@ -9,9 +9,8 @@ import androidx.media3.common.ParserException;
 import androidx.media3.common.util.ParsableBitArray;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
-import ch.qos.logback.core.net.SyslogConstants;
-import com.contentsquare.android.api.Currencies;
-import com.google.android.material.internal.ViewUtils;
+import androidx.media3.exoplayer.RendererCapabilities;
+import androidx.media3.extractor.ts.PsExtractor;
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
@@ -21,7 +20,7 @@ import java.nio.ByteBuffer;
 import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class DtsUtil {
     public static final int DTS_EXPRESS_MAX_RATE_BITS_PER_SECOND = 768000;
@@ -33,7 +32,7 @@ public final class DtsUtil {
     public static final int FRAME_TYPE_UNKNOWN = 0;
     private static final int[] CHANNELS_BY_AMODE = {1, 2, 2, 2, 2, 3, 3, 4, 4, 5, 6, 6, 6, 7, 8, 8};
     private static final int[] SAMPLE_RATE_BY_SFREQ = {-1, 8000, AacUtil.AAC_HE_V1_MAX_RATE_BYTES_PER_SECOND, 32000, -1, -1, 11025, 22050, 44100, -1, -1, 12000, 24000, OpusUtil.SAMPLE_RATE, -1, -1};
-    private static final int[] TWICE_BITRATE_KBPS_BY_RATE = {64, SyslogConstants.LOG_ALERT, 128, 192, 224, 256, 384, 448, 512, 640, ViewUtils.EDGE_TO_EDGE_FLAGS, 896, 1024, 1152, 1280, 1536, 1920, 2048, 2304, 2560, 2688, 2816, 2823, 2944, 3072, 3840, 4096, 6144, 7680};
+    private static final int[] TWICE_BITRATE_KBPS_BY_RATE = {64, 112, 128, PsExtractor.AUDIO_STREAM, 224, 256, RendererCapabilities.DECODER_SUPPORT_MASK, 448, 512, 640, 768, 896, 1024, 1152, 1280, 1536, 1920, 2048, 2304, 2560, 2688, 2816, 2823, 2944, 3072, 3840, 4096, 6144, 7680};
     public static final int DTS_MAX_RATE_BYTES_PER_SECOND = 192000;
     private static final int[] SAMPLE_RATE_BY_INDEX = {8000, AacUtil.AAC_HE_V1_MAX_RATE_BYTES_PER_SECOND, 32000, 64000, 128000, 22050, 44100, 88200, 176400, 352800, 12000, 24000, OpusUtil.SAMPLE_RATE, 96000, DTS_MAX_RATE_BYTES_PER_SECOND, 384000};
     private static final int[] UHD_FTOC_PAYLOAD_LENGTH_TABLE = {5, 8, 10, 12};
@@ -279,7 +278,7 @@ public final class DtsUtil {
             }
             jScaleLargeTimestamp = Util.scaleLargeTimestamp(i5, 1000000L, i4);
         } else {
-            jScaleLargeTimestamp = C0740C.TIME_UNSET;
+            jScaleLargeTimestamp = C.TIME_UNSET;
         }
         return new DtsHeader(MimeTypes.AUDIO_DTS_EXPRESS, bits2, i3, bits4, jScaleLargeTimestamp, 0);
     }
@@ -299,8 +298,8 @@ public final class DtsUtil {
         int i3 = normalizedFrame.readBits(32) == 1078008818 ? 1 : 0;
         int unsignedVarInt = parseUnsignedVarInt(normalizedFrame, UHD_FTOC_PAYLOAD_LENGTH_TABLE, true) + 1;
         if (i3 == 0) {
-            bits = C0740C.RATE_UNSET_INT;
-            jScaleLargeTimestamp = C0740C.TIME_UNSET;
+            bits = C.RATE_UNSET_INT;
+            jScaleLargeTimestamp = C.TIME_UNSET;
         } else {
             if (!normalizedFrame.readBit()) {
                 throw ParserException.createForUnsupportedContainerFeature("Only supports full channel mask-based audio presentation");
@@ -310,12 +309,12 @@ public final class DtsUtil {
             if (bits2 == 0) {
                 i = 512;
             } else if (bits2 == 1) {
-                i = Currencies.MUR;
+                i = 480;
             } else {
                 if (bits2 != 2) {
                     throw ParserException.createForMalformedContainer("Unsupported base duration index in DTS UHD header: " + bits2, null);
                 }
-                i = 384;
+                i = RendererCapabilities.DECODER_SUPPORT_MASK;
             }
             int bits3 = i * (normalizedFrame.readBits(3) + 1);
             int bits4 = normalizedFrame.readBits(2);

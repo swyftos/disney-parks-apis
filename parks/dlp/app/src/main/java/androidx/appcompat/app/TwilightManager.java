@@ -5,11 +5,9 @@ import android.location.Location;
 import android.location.LocationManager;
 import android.util.Log;
 import androidx.core.content.PermissionChecker;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
-import com.urbanairship.actions.EnableFeatureAction;
 import java.util.Calendar;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class TwilightManager {
     private static TwilightManager sInstance;
     private final Context mContext;
@@ -19,7 +17,7 @@ class TwilightManager {
     static TwilightManager getInstance(Context context) {
         if (sInstance == null) {
             Context applicationContext = context.getApplicationContext();
-            sInstance = new TwilightManager(applicationContext, (LocationManager) applicationContext.getSystemService(EnableFeatureAction.FEATURE_LOCATION));
+            sInstance = new TwilightManager(applicationContext, (LocationManager) applicationContext.getSystemService("location"));
         }
         return sInstance;
     }
@@ -45,7 +43,7 @@ class TwilightManager {
     }
 
     private Location getLastKnownLocation() {
-        Location lastKnownLocationForProvider = PermissionChecker.checkSelfPermission(this.mContext, "android.permission.ACCESS_COARSE_LOCATION") == 0 ? getLastKnownLocationForProvider(TCEventPropertiesNames.TCN_NETWORK) : null;
+        Location lastKnownLocationForProvider = PermissionChecker.checkSelfPermission(this.mContext, "android.permission.ACCESS_COARSE_LOCATION") == 0 ? getLastKnownLocationForProvider("network") : null;
         Location lastKnownLocationForProvider2 = PermissionChecker.checkSelfPermission(this.mContext, "android.permission.ACCESS_FINE_LOCATION") == 0 ? getLastKnownLocationForProvider("gps") : null;
         if (lastKnownLocationForProvider2 == null || lastKnownLocationForProvider == null) {
             return lastKnownLocationForProvider2 != null ? lastKnownLocationForProvider2 : lastKnownLocationForProvider;

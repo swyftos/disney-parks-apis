@@ -12,7 +12,7 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.TreeMap;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 abstract class ProfileTranscoder {
     static final byte[] MAGIC_PROF = {112, 114, 111, 0};
     static final byte[] MAGIC_PROFM = {112, 114, 109, 0};
@@ -181,13 +181,13 @@ abstract class ProfileTranscoder {
             try {
                 DexProfileData dexProfileData = dexProfileDataArr[i2];
                 int iComputeMethodFlags = computeMethodFlags(dexProfileData);
-                byte[] bArrCreateMethodBitmapRegionForS = createMethodBitmapRegionForS(iComputeMethodFlags, dexProfileData);
+                byte[] bArrCreateMethodBitmapRegion = createMethodBitmapRegion(dexProfileData);
                 byte[] bArrCreateMethodsWithInlineCaches = createMethodsWithInlineCaches(dexProfileData);
                 Encoding.writeUInt16(byteArrayOutputStream, i2);
-                int length = bArrCreateMethodBitmapRegionForS.length + 2 + bArrCreateMethodsWithInlineCaches.length;
+                int length = bArrCreateMethodBitmapRegion.length + 2 + bArrCreateMethodsWithInlineCaches.length;
                 Encoding.writeUInt32(byteArrayOutputStream, length);
                 Encoding.writeUInt16(byteArrayOutputStream, iComputeMethodFlags);
-                byteArrayOutputStream.write(bArrCreateMethodBitmapRegionForS);
+                byteArrayOutputStream.write(bArrCreateMethodBitmapRegion);
                 byteArrayOutputStream.write(bArrCreateMethodsWithInlineCaches);
                 i = i + 6 + length;
             } catch (Throwable th) {
@@ -208,10 +208,10 @@ abstract class ProfileTranscoder {
         return writableFileSection;
     }
 
-    private static byte[] createMethodBitmapRegionForS(int i, DexProfileData dexProfileData) throws IOException {
+    private static byte[] createMethodBitmapRegion(DexProfileData dexProfileData) throws IOException {
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         try {
-            writeMethodBitmapForS(byteArrayOutputStream, i, dexProfileData);
+            writeMethodBitmap(byteArrayOutputStream, dexProfileData);
             byte[] byteArray = byteArrayOutputStream.toByteArray();
             byteArrayOutputStream.close();
             return byteArray;
@@ -319,10 +319,6 @@ abstract class ProfileTranscoder {
         return roundUpToByte(i * 2) / 8;
     }
 
-    private static int getMethodBitmapStorageSizeForS(int i, int i2) {
-        return roundUpToByte(Integer.bitCount(i & (-2)) * i2) / 8;
-    }
-
     private static void setMethodBitmapBit(byte[] bArr, int i, int i2, DexProfileData dexProfileData) {
         int iMethodFlagBitmapIndex = methodFlagBitmapIndex(i, i2, dexProfileData.numMethodIds);
         int i3 = iMethodFlagBitmapIndex / 8;
@@ -367,26 +363,6 @@ abstract class ProfileTranscoder {
             i++;
             i2 = i3;
         }
-    }
-
-    private static void writeMethodBitmapForS(OutputStream outputStream, int i, DexProfileData dexProfileData) throws IOException {
-        byte[] bArr = new byte[getMethodBitmapStorageSizeForS(i, dexProfileData.numMethodIds)];
-        for (Map.Entry entry : dexProfileData.methods.entrySet()) {
-            int iIntValue = ((Integer) entry.getKey()).intValue();
-            int iIntValue2 = ((Integer) entry.getValue()).intValue();
-            int i2 = 0;
-            for (int i3 = 1; i3 <= 4; i3 <<= 1) {
-                if (i3 != 1 && (i3 & i) != 0) {
-                    if ((i3 & iIntValue2) == i3) {
-                        int i4 = (dexProfileData.numMethodIds * i2) + iIntValue;
-                        int i5 = i4 / 8;
-                        bArr[i5] = (byte) ((1 << (i4 % 8)) | bArr[i5]);
-                    }
-                    i2++;
-                }
-            }
-        }
-        outputStream.write(bArr);
     }
 
     private static void writeMethodBitmap(OutputStream outputStream, DexProfileData dexProfileData) throws IOException {

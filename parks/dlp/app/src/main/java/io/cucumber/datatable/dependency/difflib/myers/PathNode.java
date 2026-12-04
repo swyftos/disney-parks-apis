@@ -1,25 +1,21 @@
 package io.cucumber.datatable.dependency.difflib.myers;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class PathNode {
-
-    /* JADX INFO: renamed from: i */
-    public final int f3827i;
-
-    /* JADX INFO: renamed from: j */
-    public final int f3828j;
+    public final int i;
+    public final int j;
     public final PathNode prev;
 
     public abstract boolean isSnake();
 
     public PathNode(int i, int i2, PathNode pathNode) {
-        this.f3827i = i;
-        this.f3828j = i2;
+        this.i = i;
+        this.j = i2;
         this.prev = pathNode;
     }
 
     public boolean isBootstrap() {
-        return this.f3827i < 0 || this.f3828j < 0;
+        return this.i < 0 || this.j < 0;
     }
 
     public final PathNode previousSnake() {
@@ -34,9 +30,9 @@ public abstract class PathNode {
         StringBuffer stringBuffer = new StringBuffer("[");
         while (this != null) {
             stringBuffer.append("(");
-            stringBuffer.append(Integer.toString(this.f3827i));
+            stringBuffer.append(Integer.toString(this.i));
             stringBuffer.append(",");
-            stringBuffer.append(Integer.toString(this.f3828j));
+            stringBuffer.append(Integer.toString(this.j));
             stringBuffer.append(")");
             this = this.prev;
         }

@@ -18,7 +18,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class RequestMonitor {
     private final boolean mQuirkEnabled;
     private final List mRequestTasks = Collections.synchronizedList(new ArrayList());

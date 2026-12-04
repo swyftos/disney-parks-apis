@@ -10,12 +10,11 @@ import androidx.camera.core.impl.utils.futures.Futures;
 import androidx.camera.core.internal.compat.ImageWriterCompat;
 import androidx.concurrent.futures.CallbackToFutureAdapter;
 import androidx.core.os.OperationCanceledException;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.common.util.concurrent.ListenableFuture;
 import java.nio.ByteBuffer;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 abstract class ImageAnalysisAbstractAnalyzer implements ImageReaderProxy.OnImageAvailableListener {
     private volatile boolean mOnePixelShiftEnabled;
     private volatile boolean mOutputImageRotationEnabled;
@@ -54,7 +53,7 @@ abstract class ImageAnalysisAbstractAnalyzer implements ImageReaderProxy.OnImage
                 onValidImageAvailable(imageProxyAcquireImage);
             }
         } catch (IllegalStateException e) {
-            Logger.m31e("ImageAnalysisAnalyzer", "Failed to acquire image.", e);
+            Logger.e("ImageAnalysisAnalyzer", "Failed to acquire image.", e);
         }
     }
 
@@ -278,9 +277,9 @@ abstract class ImageAnalysisAbstractAnalyzer implements ImageReaderProxy.OnImage
     static Matrix getAdditionalTransformMatrixAppliedByProcessor(int i, int i2, int i3, int i4, int i5) {
         Matrix matrix = new Matrix();
         if (i5 > 0) {
-            matrix.setRectToRect(new RectF(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, i, i2), TransformUtils.NORMALIZED_RECT, Matrix.ScaleToFit.FILL);
+            matrix.setRectToRect(new RectF(0.0f, 0.0f, i, i2), TransformUtils.NORMALIZED_RECT, Matrix.ScaleToFit.FILL);
             matrix.postRotate(i5);
-            matrix.postConcat(TransformUtils.getNormalizedToBuffer(new RectF(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, i3, i4)));
+            matrix.postConcat(TransformUtils.getNormalizedToBuffer(new RectF(0.0f, 0.0f, i3, i4)));
         }
         return matrix;
     }

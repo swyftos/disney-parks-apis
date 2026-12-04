@@ -1,6 +1,5 @@
 package org.apache.commons.lang3.text;
 
-import ch.qos.logback.core.CoreConstants;
 import java.text.Format;
 import java.text.MessageFormat;
 import java.text.ParsePosition;
@@ -9,11 +8,12 @@ import java.util.Collection;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
 import org.apache.commons.lang3.LocaleUtils;
 import org.apache.commons.lang3.ObjectUtils$$ExternalSyntheticLambda0;
 import org.apache.commons.lang3.Validate;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @Deprecated
 public class ExtendedMessageFormat extends MessageFormat {
     private static final long serialVersionUID = -2362048321261811743L;
@@ -41,7 +41,7 @@ public class ExtendedMessageFormat extends MessageFormat {
 
     private StringBuilder appendQuotedString(String str, ParsePosition parsePosition, StringBuilder sb) {
         if (sb != null) {
-            sb.append(CoreConstants.SINGLE_QUOTE_CHAR);
+            sb.append('\'');
         }
         next(parsePosition);
         int index = parsePosition.getIndex();
@@ -86,14 +86,14 @@ public class ExtendedMessageFormat extends MessageFormat {
                     seekNonWs(str, parsePosition);
                     int index = parsePosition.getIndex();
                     int argumentIndex = readArgumentIndex(str, next(parsePosition));
-                    sb.append('{');
+                    sb.append(AbstractJsonLexerKt.BEGIN_OBJ);
                     sb.append(argumentIndex);
                     seekNonWs(str, parsePosition);
                     if (charArray[parsePosition.getIndex()] == ',') {
                         formatDescription = parseFormatDescription(str, next(parsePosition));
                         format = getFormat(formatDescription);
                         if (format == null) {
-                            sb.append(',');
+                            sb.append(AbstractJsonLexerKt.COMMA);
                             sb.append(formatDescription);
                         }
                     } else {
@@ -187,13 +187,13 @@ public class ExtendedMessageFormat extends MessageFormat {
                 appendQuotedString(str, parsePosition, sb);
             } else if (cCharAt == '{') {
                 i++;
-                sb.append('{');
+                sb.append(AbstractJsonLexerKt.BEGIN_OBJ);
                 sb.append(readArgumentIndex(str, next(parsePosition)));
                 if (i == 1) {
                     i2++;
                     String str2 = (String) arrayList.get(i2);
                     if (str2 != null) {
-                        sb.append(',');
+                        sb.append(AbstractJsonLexerKt.COMMA);
                         sb.append(str2);
                     }
                 }

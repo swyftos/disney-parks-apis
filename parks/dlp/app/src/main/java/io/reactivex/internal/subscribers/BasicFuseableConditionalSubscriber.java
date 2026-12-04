@@ -7,13 +7,11 @@ import io.reactivex.internal.subscriptions.SubscriptionHelper;
 import io.reactivex.plugins.RxJavaPlugins;
 import org.reactivestreams.Subscription;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class BasicFuseableConditionalSubscriber<T, R> implements ConditionalSubscriber<T>, QueueSubscription<R> {
     protected boolean done;
     protected final ConditionalSubscriber<? super R> downstream;
-
-    /* JADX INFO: renamed from: qs */
-    protected QueueSubscription<T> f3913qs;
+    protected QueueSubscription<T> qs;
     protected int sourceMode;
     protected Subscription upstream;
 
@@ -33,7 +31,7 @@ public abstract class BasicFuseableConditionalSubscriber<T, R> implements Condit
         if (SubscriptionHelper.validate(this.upstream, subscription)) {
             this.upstream = subscription;
             if (subscription instanceof QueueSubscription) {
-                this.f3913qs = (QueueSubscription) subscription;
+                this.qs = (QueueSubscription) subscription;
             }
             if (beforeDownstream()) {
                 this.downstream.onSubscribe(this);
@@ -68,7 +66,7 @@ public abstract class BasicFuseableConditionalSubscriber<T, R> implements Condit
     }
 
     protected final int transitiveBoundaryFusion(int i) {
-        QueueSubscription<T> queueSubscription = this.f3913qs;
+        QueueSubscription<T> queueSubscription = this.qs;
         if (queueSubscription == null || (i & 4) != 0) {
             return 0;
         }
@@ -91,12 +89,12 @@ public abstract class BasicFuseableConditionalSubscriber<T, R> implements Condit
 
     @Override // io.reactivex.internal.fuseable.SimpleQueue
     public boolean isEmpty() {
-        return this.f3913qs.isEmpty();
+        return this.qs.isEmpty();
     }
 
     @Override // io.reactivex.internal.fuseable.SimpleQueue
     public void clear() {
-        this.f3913qs.clear();
+        this.qs.clear();
     }
 
     @Override // io.reactivex.internal.fuseable.SimpleQueue

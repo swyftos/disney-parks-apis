@@ -7,17 +7,18 @@ import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.Rect;
 import android.util.Log;
+import com.fasterxml.jackson.dataformat.cbor.CBORConstants;
 import com.github.penfeizhou.animation.decode.Frame;
 import com.github.penfeizhou.animation.decode.FrameSeqDecoder;
-import com.github.penfeizhou.animation.gif.p031io.GifReader;
-import com.github.penfeizhou.animation.gif.p031io.GifWriter;
+import com.github.penfeizhou.animation.gif.io.GifReader;
+import com.github.penfeizhou.animation.gif.io.GifWriter;
+import com.github.penfeizhou.animation.io.Reader;
 import com.github.penfeizhou.animation.loader.Loader;
-import com.github.penfeizhou.animation.p032io.Reader;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class GifDecoder extends FrameSeqDecoder<GifReader, GifWriter> {
     private int bgColor;
     private GifWriter mGifWriter;
@@ -89,7 +90,7 @@ public class GifDecoder extends FrameSeqDecoder<GifReader, GifWriter> {
                 i2 = logicalScreenDescriptor.screenWidth;
                 i3 = logicalScreenDescriptor.screenHeight;
                 if (logicalScreenDescriptor.gColorTableFlag()) {
-                    i = logicalScreenDescriptor.bgColorIndex & 255;
+                    i = logicalScreenDescriptor.bgColorIndex & CBORConstants.BYTE_BREAK;
                 }
             } else if (block instanceof ColorTable) {
                 colorTable = (ColorTable) block;

@@ -9,7 +9,7 @@ import ch.qos.logback.core.spi.ScanException;
 import ch.qos.logback.core.subst.NodeToStringTransformer;
 import java.util.Properties;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class OptionHelper {
     public static String[] extractDefaultReplacement(String str) {
         String[] strArr = new String[2];

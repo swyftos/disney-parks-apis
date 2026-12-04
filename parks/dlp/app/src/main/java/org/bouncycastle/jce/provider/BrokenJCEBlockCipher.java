@@ -20,6 +20,7 @@ import javax.crypto.spec.PBEParameterSpec;
 import javax.crypto.spec.RC2ParameterSpec;
 import javax.crypto.spec.RC5ParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
+import org.bouncycastle.asn1.eac.CertificateHolderAuthorization;
 import org.bouncycastle.crypto.BlockCipher;
 import org.bouncycastle.crypto.BufferedBlockCipher;
 import org.bouncycastle.crypto.CipherParameters;
@@ -41,7 +42,7 @@ import org.bouncycastle.crypto.params.RC5Parameters;
 import org.bouncycastle.jcajce.provider.symmetric.util.BCPBEKey;
 import org.bouncycastle.util.Strings;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class BrokenJCEBlockCipher implements BrokenPBE {
     private Class[] availableSpecs;
     private BufferedBlockCipher cipher;
@@ -73,13 +74,13 @@ public class BrokenJCEBlockCipher implements BrokenPBE {
 
     public static class BrokePBEWithSHAAndDES3Key extends BrokenJCEBlockCipher {
         public BrokePBEWithSHAAndDES3Key() {
-            super(new CBCBlockCipher(new DESedeEngine()), 2, 1, 192, 64);
+            super(new CBCBlockCipher(new DESedeEngine()), 2, 1, CertificateHolderAuthorization.CVCA, 64);
         }
     }
 
     public static class OldPBEWithSHAAndDES3Key extends BrokenJCEBlockCipher {
         public OldPBEWithSHAAndDES3Key() {
-            super(new CBCBlockCipher(new DESedeEngine()), 3, 1, 192, 64);
+            super(new CBCBlockCipher(new DESedeEngine()), 3, 1, CertificateHolderAuthorization.CVCA, 64);
         }
     }
 
@@ -164,7 +165,7 @@ public class BrokenJCEBlockCipher implements BrokenPBE {
                 algorithmName = algorithmName.substring(0, algorithmName.indexOf(47));
             }
             try {
-                AlgorithmParameters algorithmParameters = AlgorithmParameters.getInstance(algorithmName, "BC");
+                AlgorithmParameters algorithmParameters = AlgorithmParameters.getInstance(algorithmName, BouncyCastleProvider.PROVIDER_NAME);
                 this.engineParams = algorithmParameters;
                 algorithmParameters.init(this.ivParam.getIV());
             } catch (Exception e) {
@@ -366,7 +367,7 @@ public class BrokenJCEBlockCipher implements BrokenPBE {
                 return new SecretKeySpec(bArrEngineDoFinal, str);
             }
             try {
-                KeyFactory keyFactory = KeyFactory.getInstance(str, "BC");
+                KeyFactory keyFactory = KeyFactory.getInstance(str, BouncyCastleProvider.PROVIDER_NAME);
                 if (i == 1) {
                     return keyFactory.generatePublic(new X509EncodedKeySpec(bArrEngineDoFinal));
                 }

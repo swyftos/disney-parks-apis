@@ -9,7 +9,7 @@ import java.util.Collection;
 import java.util.Iterator;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class FilteredMultimapValues extends AbstractCollection {
     private final FilteredMultimap multimap;
 
@@ -48,12 +48,12 @@ final class FilteredMultimapValues extends AbstractCollection {
 
     @Override // java.util.AbstractCollection, java.util.Collection
     public boolean removeAll(Collection collection) {
-        return Iterables.removeIf(this.multimap.unfiltered().entries(), Predicates.and(this.multimap.entryPredicate(), Maps.valuePredicateOnEntries(Predicates.m1491in(collection))));
+        return Iterables.removeIf(this.multimap.unfiltered().entries(), Predicates.and(this.multimap.entryPredicate(), Maps.valuePredicateOnEntries(Predicates.in(collection))));
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection
     public boolean retainAll(Collection collection) {
-        return Iterables.removeIf(this.multimap.unfiltered().entries(), Predicates.and(this.multimap.entryPredicate(), Maps.valuePredicateOnEntries(Predicates.not(Predicates.m1491in(collection)))));
+        return Iterables.removeIf(this.multimap.unfiltered().entries(), Predicates.and(this.multimap.entryPredicate(), Maps.valuePredicateOnEntries(Predicates.not(Predicates.in(collection)))));
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection

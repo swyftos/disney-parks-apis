@@ -9,17 +9,15 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class TableDiffer {
     private final DataTable from;
-
-    /* JADX INFO: renamed from: to */
-    private final DataTable f3799to;
+    private final DataTable to;
 
     public TableDiffer(DataTable dataTable, DataTable dataTable2) {
         checkColumns(dataTable, dataTable2);
         this.from = dataTable;
-        this.f3799to = dataTable2;
+        this.to = dataTable2;
     }
 
     private void checkColumns(DataTable dataTable, DataTable dataTable2) {
@@ -36,9 +34,9 @@ public class TableDiffer {
     public DataTableDiff calculateUnorderedDiffs() {
         ArrayList arrayList = new ArrayList();
         ArrayList arrayList2 = new ArrayList();
-        arrayList2.addAll(this.f3799to.cells());
+        arrayList2.addAll(this.to.cells());
         for (List<String> list : this.from.cells()) {
-            if (!this.f3799to.cells().contains(list)) {
+            if (!this.to.cells().contains(list)) {
                 arrayList.add(new AbstractMap.SimpleEntry(list, DiffType.DELETE));
             } else {
                 arrayList.add(new AbstractMap.SimpleEntry(list, DiffType.NONE));
@@ -61,7 +59,7 @@ public class TableDiffer {
     }
 
     private Map createDeltasByLine() {
-        List<Delta> deltas = DiffUtils.diff(getDiffableRows(this.from), getDiffableRows(this.f3799to)).getDeltas();
+        List<Delta> deltas = DiffUtils.diff(getDiffableRows(this.from), getDiffableRows(this.to)).getDeltas();
         HashMap map = new HashMap();
         for (Delta delta : deltas) {
             map.put(Integer.valueOf(delta.getOriginal().getPosition()), delta);

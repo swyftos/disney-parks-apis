@@ -1,6 +1,5 @@
 package com.airbnb.lottie.parser;
 
-import androidx.media3.exoplayer.upstream.CmcdData;
 import com.airbnb.lottie.LottieComposition;
 import com.airbnb.lottie.model.animatable.AnimatableColorValue;
 import com.airbnb.lottie.model.animatable.AnimatableFloatValue;
@@ -14,11 +13,11 @@ import com.airbnb.lottie.value.Keyframe;
 import java.io.IOException;
 import java.util.Collections;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class AnimatableTextPropertiesParser {
-    private static final JsonReader.Options PROPERTIES_NAMES = JsonReader.Options.m434of(CmcdData.Factory.STREAMING_FORMAT_SS, CmcdData.Factory.OBJECT_TYPE_AUDIO_ONLY);
-    private static final JsonReader.Options ANIMATABLE_RANGE_PROPERTIES_NAMES = JsonReader.Options.m434of(CmcdData.Factory.STREAMING_FORMAT_SS, "e", "o", "r");
-    private static final JsonReader.Options ANIMATABLE_PROPERTIES_NAMES = JsonReader.Options.m434of("fc", "sc", "sw", "t", "o");
+    private static final JsonReader.Options PROPERTIES_NAMES = JsonReader.Options.of("s", "a");
+    private static final JsonReader.Options ANIMATABLE_RANGE_PROPERTIES_NAMES = JsonReader.Options.of("s", "e", "o", "r");
+    private static final JsonReader.Options ANIMATABLE_PROPERTIES_NAMES = JsonReader.Options.of("fc", "sc", "sw", "t", "o");
 
     public static AnimatableTextProperties parse(JsonReader jsonReader, LottieComposition lottieComposition) throws IOException {
         jsonReader.beginObject();

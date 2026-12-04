@@ -10,13 +10,13 @@ import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
 import androidx.media3.extractor.metadata.flac.PictureFrame;
 import androidx.media3.extractor.metadata.vorbis.VorbisComment;
-import androidx.media3.extractor.p007ts.PsExtractor;
+import androidx.media3.extractor.ts.PsExtractor;
 import com.google.common.collect.ImmutableList;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class VorbisUtil {
     public static int iLog(int i) {
@@ -122,7 +122,7 @@ public final class VorbisUtil {
         int length = bArr.length - i3;
         byte[] bArr3 = new byte[length];
         System.arraycopy(bArr, i3, bArr3, 0, length);
-        return ImmutableList.m1518of(bArr2, bArr3);
+        return ImmutableList.of(bArr2, bArr3);
     }
 
     public static VorbisIdHeader readVorbisIdentificationHeader(ParsableByteArray parsableByteArray) throws ParserException {
@@ -177,12 +177,12 @@ public final class VorbisUtil {
             String str = list.get(i);
             String[] strArrSplitAtFirst = Util.splitAtFirst(str, "=");
             if (strArrSplitAtFirst.length != 2) {
-                Log.m230w("VorbisUtil", "Failed to parse Vorbis comment: " + str);
+                Log.w("VorbisUtil", "Failed to parse Vorbis comment: " + str);
             } else if (strArrSplitAtFirst[0].equals("METADATA_BLOCK_PICTURE")) {
                 try {
                     arrayList.add(PictureFrame.fromPictureBlock(new ParsableByteArray(Base64.decode(strArrSplitAtFirst[1], 0))));
                 } catch (RuntimeException e) {
-                    Log.m231w("VorbisUtil", "Failed to parse vorbis picture", e);
+                    Log.w("VorbisUtil", "Failed to parse vorbis picture", e);
                 }
             } else {
                 arrayList.add(new VorbisComment(strArrSplitAtFirst[0], strArrSplitAtFirst[1]));
@@ -254,7 +254,7 @@ public final class VorbisUtil {
         for (int i2 = 0; i2 < bits; i2++) {
             int bits2 = vorbisBitArray.readBits(16);
             if (bits2 != 0) {
-                Log.m226e("VorbisUtil", "mapping type other than 0 not supported: " + bits2);
+                Log.e("VorbisUtil", "mapping type other than 0 not supported: " + bits2);
             } else {
                 int bits3 = vorbisBitArray.readBit() ? vorbisBitArray.readBits(4) + 1 : 1;
                 if (vorbisBitArray.readBit()) {

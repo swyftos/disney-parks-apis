@@ -1,10 +1,8 @@
 package com.tagcommander.lib.core;
 
-import expo.modules.interfaces.permissions.PermissionsResponse;
-
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public enum ETCGoogleConsentType {
-    GRANTED(PermissionsResponse.GRANTED_KEY),
+    GRANTED("granted"),
     DENIED("denied");
 
     private final String value;

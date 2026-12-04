@@ -1,7 +1,5 @@
 package kotlin.reflect.jvm.internal.impl.builtins;
 
-import ch.qos.logback.core.CoreConstants;
-import com.urbanairship.json.matchers.ExactValueMatcher;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -18,9 +16,10 @@ import kotlin.reflect.jvm.internal.impl.name.ClassId;
 import kotlin.reflect.jvm.internal.impl.name.FqName;
 import kotlin.reflect.jvm.internal.impl.name.FqNameUnsafe;
 import kotlin.reflect.jvm.internal.impl.name.Name;
+import org.bouncycastle.i18n.TextBundle;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class StandardNames {
 
     @JvmField
@@ -171,7 +170,7 @@ public final class StandardNames {
         Name nameIdentifier4 = Name.identifier("entries");
         Intrinsics.checkNotNullExpressionValue(nameIdentifier4, "identifier(...)");
         ENUM_ENTRIES = nameIdentifier4;
-        Name nameIdentifier5 = Name.identifier(CoreConstants.VALUE_OF);
+        Name nameIdentifier5 = Name.identifier("valueOf");
         Intrinsics.checkNotNullExpressionValue(nameIdentifier5, "identifier(...)");
         ENUM_VALUE_OF = nameIdentifier5;
         Name nameIdentifier6 = Name.identifier("copy");
@@ -184,7 +183,7 @@ public final class StandardNames {
         Name nameIdentifier8 = Name.identifier("toString");
         Intrinsics.checkNotNullExpressionValue(nameIdentifier8, "identifier(...)");
         TO_STRING_NAME = nameIdentifier8;
-        Name nameIdentifier9 = Name.identifier(ExactValueMatcher.EQUALS_VALUE_KEY);
+        Name nameIdentifier9 = Name.identifier("equals");
         Intrinsics.checkNotNullExpressionValue(nameIdentifier9, "identifier(...)");
         EQUALS_NAME = nameIdentifier9;
         Name nameIdentifier10 = Name.identifier("code");
@@ -216,7 +215,7 @@ public final class StandardNames {
         RESULT_FQ_NAME = new FqName("kotlin.Result");
         FqName fqName2 = new FqName("kotlin.reflect");
         KOTLIN_REFLECT_FQ_NAME = fqName2;
-        PREFIXES = CollectionsKt.listOf((Object[]) new String[]{"KProperty", "KMutableProperty", "KFunction", "KSuspendFunction"});
+        PREFIXES = CollectionsKt.listOf(new String[]{"KProperty", "KMutableProperty", "KFunction", "KSuspendFunction"});
         Name nameIdentifier16 = Name.identifier("kotlin");
         Intrinsics.checkNotNullExpressionValue(nameIdentifier16, "identifier(...)");
         BUILT_INS_PACKAGE_NAME = nameIdentifier16;
@@ -232,14 +231,14 @@ public final class StandardNames {
         FqName fqNameChild4 = fqName3.child(Name.identifier("ranges"));
         Intrinsics.checkNotNullExpressionValue(fqNameChild4, "child(...)");
         RANGES_PACKAGE_FQ_NAME = fqNameChild4;
-        FqName fqNameChild5 = fqName3.child(Name.identifier("text"));
+        FqName fqNameChild5 = fqName3.child(Name.identifier(TextBundle.TEXT_ENTRY));
         Intrinsics.checkNotNullExpressionValue(fqNameChild5, "child(...)");
         TEXT_PACKAGE_FQ_NAME = fqNameChild5;
         FqName fqNameChild6 = fqName3.child(Name.identifier("internal"));
         Intrinsics.checkNotNullExpressionValue(fqNameChild6, "child(...)");
         KOTLIN_INTERNAL_FQ_NAME = fqNameChild6;
         NON_EXISTENT_CLASS = new FqName("error.NonExistentClass");
-        BUILT_INS_PACKAGE_FQ_NAMES = SetsKt.setOf((Object[]) new FqName[]{fqName3, fqNameChild3, fqNameChild4, fqNameChild2, fqName2, fqNameChild6, fqName});
+        BUILT_INS_PACKAGE_FQ_NAMES = SetsKt.setOf(new FqName[]{fqName3, fqNameChild3, fqNameChild4, fqNameChild2, fqName2, fqNameChild6, fqName});
     }
 
     @SourceDebugExtension({"SMAP\nStandardNames.kt\nKotlin\n*S Kotlin\n*F\n+ 1 StandardNames.kt\norg/jetbrains/kotlin/builtins/StandardNames$FqNames\n+ 2 _Arrays.kt\nkotlin/collections/ArraysKt___ArraysKt\n*L\n1#1,307:1\n11500#2,3:308\n11500#2,3:311\n*S KotlinDebug\n*F\n+ 1 StandardNames.kt\norg/jetbrains/kotlin/builtins/StandardNames$FqNames\n*L\n203#1:308,3\n207#1:311,3\n*E\n"})
@@ -783,9 +782,9 @@ public final class StandardNames {
 
         @JvmStatic
         @NotNull
-        public static final FqNameUnsafe reflect(@NotNull String simpleName) {
-            Intrinsics.checkNotNullParameter(simpleName, "simpleName");
-            FqNameUnsafe unsafe = StandardNames.KOTLIN_REFLECT_FQ_NAME.child(Name.identifier(simpleName)).toUnsafe();
+        public static final FqNameUnsafe reflect(@NotNull String str) {
+            Intrinsics.checkNotNullParameter(str, "simpleName");
+            FqNameUnsafe unsafe = StandardNames.KOTLIN_REFLECT_FQ_NAME.child(Name.identifier(str)).toUnsafe();
             Intrinsics.checkNotNullExpressionValue(unsafe, "toUnsafe(...)");
             return unsafe;
         }
@@ -825,9 +824,9 @@ public final class StandardNames {
     }
 
     @JvmStatic
-    public static final boolean isPrimitiveArray(@NotNull FqNameUnsafe arrayFqName) {
-        Intrinsics.checkNotNullParameter(arrayFqName, "arrayFqName");
-        return FqNames.arrayClassFqNameToPrimitiveType.get(arrayFqName) != null;
+    public static final boolean isPrimitiveArray(@NotNull FqNameUnsafe fqNameUnsafe) {
+        Intrinsics.checkNotNullParameter(fqNameUnsafe, "arrayFqName");
+        return FqNames.arrayClassFqNameToPrimitiveType.get(fqNameUnsafe) != null;
     }
 
     @JvmStatic

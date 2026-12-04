@@ -1,16 +1,11 @@
 package com.urbanairship.android.layout.info;
 
-import androidx.camera.video.AudioStats;
-import ch.qos.logback.core.CoreConstants;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
+import com.tagcommander.lib.p000serverside.ETCPaymentMethod;
 import com.urbanairship.analytics.CustomEvent;
-import com.urbanairship.automation.AutomationSchedule;
 import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonList;
 import com.urbanairship.json.JsonMap;
 import com.urbanairship.json.JsonValue;
-import com.urbanairship.json.matchers.ExactValueMatcher;
 import java.util.Locale;
 import kotlin.Metadata;
 import kotlin.NoWhenBranchMatchedException;
@@ -26,15 +21,15 @@ import kotlin.reflect.KClass;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b6\u0018\u0000 \b2\u00020\u0001:\u0005\u0007\b\t\n\u000bB\u0007\b\u0004¢\u0006\u0002\u0010\u0002R\u0012\u0010\u0003\u001a\u00020\u0004X¦\u0004¢\u0006\u0006\u001a\u0004\b\u0005\u0010\u0006\u0082\u0001\u0003\f\r\u000e¨\u0006\u000f"}, m1836d2 = {"Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions;", "", "()V", "type", "Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions$Type;", "getType", "()Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions$Type;", "Commercial", "Companion", "DoubleOptIn", "Transactional", "Type", "Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions$Commercial;", "Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions$DoubleOptIn;", "Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions$Transactional;", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
+@Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b6\u0018\u0000 \b2\u00020\u0001:\u0005\u0007\b\t\n\u000bB\u0007\b\u0004¢\u0006\u0002\u0010\u0002R\u0012\u0010\u0003\u001a\u00020\u0004X¦\u0004¢\u0006\u0006\u001a\u0004\b\u0005\u0010\u0006\u0082\u0001\u0003\f\r\u000e¨\u0006\u000f"}, d2 = {"Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions;", "", "()V", "type", "Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions$Type;", "getType", "()Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions$Type;", "Commercial", "Companion", "DoubleOptIn", "Transactional", "Type", "Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions$Commercial;", "Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions$DoubleOptIn;", "Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions$Transactional;", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 public abstract class ThomasEmailRegistrationOptions {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
     @NotNull
     public static final Companion INSTANCE = new Companion(null);
 
-    @Metadata(m1835d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\u0005\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002j\u0002\b\u0003j\u0002\b\u0004j\u0002\b\u0005¨\u0006\u0006"}, m1836d2 = {"Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions$Type;", "", "(Ljava/lang/String;I)V", "DOUBLE_OPT_IN", "COMMERCIAL", "TRANSACTIONAL", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\u0005\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002j\u0002\b\u0003j\u0002\b\u0004j\u0002\b\u0005¨\u0006\u0006"}, d2 = {"Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions$Type;", "", "(Ljava/lang/String;I)V", "DOUBLE_OPT_IN", "COMMERCIAL", "TRANSACTIONAL", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public enum Type {
         DOUBLE_OPT_IN,
         COMMERCIAL,
@@ -58,7 +53,7 @@ public abstract class ThomasEmailRegistrationOptions {
     private ThomasEmailRegistrationOptions() {
     }
 
-    @Metadata(m1835d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\u0017\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\u000b\u0010\u000f\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\t\u0010\u0010\u001a\u00020\u0005HÆ\u0003J\u001f\u0010\u0011\u001a\u00020\u00002\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0005HÆ\u0001J\u0013\u0010\u0012\u001a\u00020\u00052\b\u0010\u0013\u001a\u0004\u0018\u00010\u0014HÖ\u0003J\t\u0010\u0015\u001a\u00020\u0016HÖ\u0001J\t\u0010\u0017\u001a\u00020\u0018HÖ\u0001R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0013\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0014\u0010\u000b\u001a\u00020\fX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u0019"}, m1836d2 = {"Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions$Commercial;", "Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions;", CustomEvent.PROPERTIES, "Lcom/urbanairship/json/JsonMap;", "optedIn", "", "(Lcom/urbanairship/json/JsonMap;Z)V", "getOptedIn", "()Z", "getProperties", "()Lcom/urbanairship/json/JsonMap;", "type", "Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions$Type;", "getType", "()Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions$Type;", "component1", "component2", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\u0017\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\u000b\u0010\u000f\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\t\u0010\u0010\u001a\u00020\u0005HÆ\u0003J\u001f\u0010\u0011\u001a\u00020\u00002\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0005HÆ\u0001J\u0013\u0010\u0012\u001a\u00020\u00052\b\u0010\u0013\u001a\u0004\u0018\u00010\u0014HÖ\u0003J\t\u0010\u0015\u001a\u00020\u0016HÖ\u0001J\t\u0010\u0017\u001a\u00020\u0018HÖ\u0001R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0013\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0014\u0010\u000b\u001a\u00020\fX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u0019"}, d2 = {"Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions$Commercial;", "Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions;", CustomEvent.PROPERTIES, "Lcom/urbanairship/json/JsonMap;", "optedIn", "", "(Lcom/urbanairship/json/JsonMap;Z)V", "getOptedIn", "()Z", "getProperties", "()Lcom/urbanairship/json/JsonMap;", "type", "Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions$Type;", "getType", "()Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions$Type;", "component1", "component2", "copy", "equals", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class Commercial extends ThomasEmailRegistrationOptions {
         private final boolean optedIn;
         private final JsonMap properties;
@@ -108,7 +103,7 @@ public abstract class ThomasEmailRegistrationOptions {
 
         @NotNull
         public String toString() {
-            return "Commercial(properties=" + this.properties + ", optedIn=" + this.optedIn + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "Commercial(properties=" + this.properties + ", optedIn=" + this.optedIn + ')';
         }
 
         public Commercial(@Nullable JsonMap jsonMap, boolean z) {
@@ -134,7 +129,7 @@ public abstract class ThomasEmailRegistrationOptions {
         }
     }
 
-    @Metadata(m1835d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\u000f\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\u0002\u0010\u0004J\u000b\u0010\u000b\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u0015\u0010\f\u001a\u00020\u00002\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003HÆ\u0001J\u0013\u0010\r\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u0010HÖ\u0003J\t\u0010\u0011\u001a\u00020\u0012HÖ\u0001J\t\u0010\u0013\u001a\u00020\u0014HÖ\u0001R\u0013\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006R\u0014\u0010\u0007\u001a\u00020\bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\n¨\u0006\u0015"}, m1836d2 = {"Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions$Transactional;", "Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions;", CustomEvent.PROPERTIES, "Lcom/urbanairship/json/JsonMap;", "(Lcom/urbanairship/json/JsonMap;)V", "getProperties", "()Lcom/urbanairship/json/JsonMap;", "type", "Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions$Type;", "getType", "()Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions$Type;", "component1", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\u000f\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\u0002\u0010\u0004J\u000b\u0010\u000b\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u0015\u0010\f\u001a\u00020\u00002\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003HÆ\u0001J\u0013\u0010\r\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u0010HÖ\u0003J\t\u0010\u0011\u001a\u00020\u0012HÖ\u0001J\t\u0010\u0013\u001a\u00020\u0014HÖ\u0001R\u0013\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006R\u0014\u0010\u0007\u001a\u00020\bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\n¨\u0006\u0015"}, d2 = {"Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions$Transactional;", "Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions;", CustomEvent.PROPERTIES, "Lcom/urbanairship/json/JsonMap;", "(Lcom/urbanairship/json/JsonMap;)V", "getProperties", "()Lcom/urbanairship/json/JsonMap;", "type", "Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions$Type;", "getType", "()Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions$Type;", "component1", "copy", "equals", "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class Transactional extends ThomasEmailRegistrationOptions {
         private final JsonMap properties;
         private final Type type;
@@ -174,7 +169,7 @@ public abstract class ThomasEmailRegistrationOptions {
 
         @NotNull
         public String toString() {
-            return "Transactional(properties=" + this.properties + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "Transactional(properties=" + this.properties + ')';
         }
 
         public Transactional(@Nullable JsonMap jsonMap) {
@@ -195,7 +190,7 @@ public abstract class ThomasEmailRegistrationOptions {
         }
     }
 
-    @Metadata(m1835d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\u000f\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\u0002\u0010\u0004J\u000b\u0010\u000b\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u0015\u0010\f\u001a\u00020\u00002\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003HÆ\u0001J\u0013\u0010\r\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u0010HÖ\u0003J\t\u0010\u0011\u001a\u00020\u0012HÖ\u0001J\t\u0010\u0013\u001a\u00020\u0014HÖ\u0001R\u0013\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006R\u0014\u0010\u0007\u001a\u00020\bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\n¨\u0006\u0015"}, m1836d2 = {"Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions$DoubleOptIn;", "Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions;", CustomEvent.PROPERTIES, "Lcom/urbanairship/json/JsonMap;", "(Lcom/urbanairship/json/JsonMap;)V", "getProperties", "()Lcom/urbanairship/json/JsonMap;", "type", "Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions$Type;", "getType", "()Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions$Type;", "component1", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\u000f\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\u0002\u0010\u0004J\u000b\u0010\u000b\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u0015\u0010\f\u001a\u00020\u00002\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003HÆ\u0001J\u0013\u0010\r\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u0010HÖ\u0003J\t\u0010\u0011\u001a\u00020\u0012HÖ\u0001J\t\u0010\u0013\u001a\u00020\u0014HÖ\u0001R\u0013\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006R\u0014\u0010\u0007\u001a\u00020\bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\n¨\u0006\u0015"}, d2 = {"Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions$DoubleOptIn;", "Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions;", CustomEvent.PROPERTIES, "Lcom/urbanairship/json/JsonMap;", "(Lcom/urbanairship/json/JsonMap;)V", "getProperties", "()Lcom/urbanairship/json/JsonMap;", "type", "Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions$Type;", "getType", "()Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions$Type;", "component1", "copy", "equals", "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class DoubleOptIn extends ThomasEmailRegistrationOptions {
         private final JsonMap properties;
         private final Type type;
@@ -235,7 +230,7 @@ public abstract class ThomasEmailRegistrationOptions {
 
         @NotNull
         public String toString() {
-            return "DoubleOptIn(properties=" + this.properties + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "DoubleOptIn(properties=" + this.properties + ')';
         }
 
         public DoubleOptIn(@Nullable JsonMap jsonMap) {
@@ -256,11 +251,11 @@ public abstract class ThomasEmailRegistrationOptions {
         }
     }
 
-    @Metadata(m1835d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006J\u0010\u0010\u0007\u001a\u00020\b2\u0006\u0010\u0005\u001a\u00020\tH\u0002¨\u0006\n"}, m1836d2 = {"Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions$Companion;", "", "()V", "fromJson", "Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions;", "value", "Lcom/urbanairship/json/JsonValue;", "parseType", "Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions$Type;", "", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006J\u0010\u0010\u0007\u001a\u00020\b2\u0006\u0010\u0005\u001a\u00020\tH\u0002¨\u0006\n"}, d2 = {"Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions$Companion;", "", "()V", "fromJson", "Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions;", "value", "Lcom/urbanairship/json/JsonValue;", "parseType", "Lcom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions$Type;", "", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     @SourceDebugExtension({"SMAP\nEmailRegistrationOptions.kt\nKotlin\n*S Kotlin\n*F\n+ 1 EmailRegistrationOptions.kt\ncom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions$Companion\n+ 2 JsonExtensions.kt\ncom/urbanairship/json/JsonExtensionsKt\n*L\n1#1,77:1\n44#2,15:78\n79#2,16:93\n44#2,15:109\n*S KotlinDebug\n*F\n+ 1 EmailRegistrationOptions.kt\ncom/urbanairship/android/layout/info/ThomasEmailRegistrationOptions$Companion\n*L\n53#1:78,15\n54#1:93,16\n65#1:109,15\n*E\n"})
     public static final class Companion {
 
-        @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
         public /* synthetic */ class WhenMappings {
             public static final /* synthetic */ int[] $EnumSwitchMapping$0;
 
@@ -289,6 +284,7 @@ public abstract class ThomasEmailRegistrationOptions {
         private Companion() {
         }
 
+        /* JADX INFO: Thrown type has an unknown type hierarchy: com.urbanairship.json.JsonException */
         private final Type parseType(String value) throws JsonException {
             String lowerCase = value.toLowerCase(Locale.ROOT);
             Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
@@ -298,7 +294,7 @@ public abstract class ThomasEmailRegistrationOptions {
                     if (iHashCode == 902347594 && lowerCase.equals("commercial")) {
                         return Type.COMMERCIAL;
                     }
-                } else if (lowerCase.equals(AutomationSchedule.DEFAULT_MESSAGE_TYPE)) {
+                } else if (lowerCase.equals("transactional")) {
                     return Type.TRANSACTIONAL;
                 }
             } else if (lowerCase.equals("double_opt_in")) {
@@ -307,6 +303,8 @@ public abstract class ThomasEmailRegistrationOptions {
             throw new JsonException("Invalid email registration type: " + value);
         }
 
+        /* JADX INFO: Thrown type has an unknown type hierarchy: com.urbanairship.json.JsonException */
+        /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
         /* JADX WARN: Code duplicated, block: B:103:0x029a  */
         /* JADX WARN: Code duplicated, block: B:105:0x029d  */
         /* JADX WARN: Code duplicated, block: B:107:0x02a0  */
@@ -352,240 +350,240 @@ public abstract class ThomasEmailRegistrationOptions {
         /* JADX WARN: Instruction removed from duplicated block: B:171:0x03f4, please report this as an issue */
         /* JADX WARN: Instruction removed from duplicated block: B:173:0x0418, please report this as an issue */
         @NotNull
-        public final ThomasEmailRegistrationOptions fromJson(@NotNull JsonValue value) throws JsonException {
+        public final ThomasEmailRegistrationOptions fromJson(@NotNull JsonValue value) throws NoWhenBranchMatchedException, JsonException {
             String strOptString;
             String str;
-            JsonMap jsonMapOptMap;
+            JsonMap jsonValue;
             int i;
-            JsonValue jsonValue;
+            JsonValue jsonValue2;
             KClass orCreateKotlinClass;
-            Object jsonValue2;
+            Boolean jsonValue3;
             Boolean boolValueOf;
-            Object objOptMap;
-            Object objOptList;
+            JsonMap jsonMapOptMap;
+            JsonList jsonListOptList;
             Object objOptString;
             Object objOptString2;
             Intrinsics.checkNotNullParameter(value, "value");
             JsonMap jsonMapRequireMap = value.requireMap();
             Intrinsics.checkNotNullExpressionValue(jsonMapRequireMap, "requireMap(...)");
-            JsonValue jsonValue3 = jsonMapRequireMap.get("type");
-            if (jsonValue3 == null) {
-                throw new JsonException("Missing required field: 'type" + CoreConstants.SINGLE_QUOTE_CHAR);
+            JsonValue jsonValue4 = jsonMapRequireMap.get("type");
+            if (jsonValue4 == null) {
+                throw new JsonException("Missing required field: 'type'");
             }
             KClass orCreateKotlinClass2 = Reflection.getOrCreateKotlinClass(String.class);
             if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(String.class))) {
-                strOptString = jsonValue3.optString();
+                strOptString = jsonValue4.optString();
                 if (strOptString == null) {
                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                 }
             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
-                strOptString = jsonValue3.optString();
+                strOptString = jsonValue4.optString();
                 if (strOptString == null) {
                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                 }
             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
-                strOptString = (String) Boolean.valueOf(jsonValue3.getBoolean(false));
+                strOptString = (String) Boolean.valueOf(jsonValue4.getBoolean(false));
             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
-                strOptString = (String) Long.valueOf(jsonValue3.getLong(0L));
+                strOptString = (String) Long.valueOf(jsonValue4.getLong(0L));
             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                strOptString = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue3.getLong(0L)));
+                strOptString = (String) ULong.box-impl(ULong.constructor-impl(jsonValue4.getLong(0L)));
             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                strOptString = (String) Double.valueOf(jsonValue3.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                strOptString = (String) Double.valueOf(jsonValue4.getDouble(0.0d));
             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                strOptString = (String) Float.valueOf(jsonValue3.getFloat(BitmapDescriptorFactory.HUE_RED));
+                strOptString = (String) Float.valueOf(jsonValue4.getFloat(0.0f));
             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class))) {
-                strOptString = (String) Integer.valueOf(jsonValue3.getInt(0));
+                strOptString = (String) Integer.valueOf(jsonValue4.getInt(0));
             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                strOptString = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue3.getInt(0)));
+                strOptString = (String) UInt.box-impl(UInt.constructor-impl(jsonValue4.getInt(0)));
             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                Object objOptList2 = jsonValue3.optList();
-                if (objOptList2 == null) {
+                JsonList jsonListOptList2 = jsonValue4.optList();
+                if (jsonListOptList2 == null) {
                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                 }
-                strOptString = (String) objOptList2;
+                strOptString = (String) jsonListOptList2;
             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                Object objOptMap2 = jsonValue3.optMap();
-                if (objOptMap2 == null) {
+                JsonMap jsonMapOptMap2 = jsonValue4.optMap();
+                if (jsonMapOptMap2 == null) {
                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                 }
-                strOptString = (String) objOptMap2;
+                strOptString = (String) jsonMapOptMap2;
             } else {
                 if (!Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                    throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'type" + CoreConstants.SINGLE_QUOTE_CHAR);
+                    throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'type'");
                 }
-                Object jsonValue4 = jsonValue3.toJsonValue();
-                if (jsonValue4 == null) {
+                JsonValue jsonValue5 = jsonValue4.toJsonValue();
+                if (jsonValue5 == null) {
                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                 }
-                strOptString = (String) jsonValue4;
+                strOptString = (String) jsonValue5;
             }
             Type type = parseType(strOptString);
-            JsonValue jsonValue5 = jsonMapRequireMap.get(CustomEvent.PROPERTIES);
-            if (jsonValue5 == null) {
-                jsonMapOptMap = null;
+            JsonValue jsonValue6 = jsonMapRequireMap.get(CustomEvent.PROPERTIES);
+            if (jsonValue6 == null) {
+                jsonValue = null;
             } else {
                 KClass orCreateKotlinClass3 = Reflection.getOrCreateKotlinClass(JsonMap.class);
                 if (!Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(String.class)) && !Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
                     if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
-                        jsonMapOptMap = (JsonMap) Boolean.valueOf(jsonValue5.getBoolean(false));
+                        jsonValue = (JsonMap) Boolean.valueOf(jsonValue6.getBoolean(false));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                         str = "' for field '";
-                        jsonMapOptMap = (JsonMap) Long.valueOf(jsonValue5.getLong(0L));
+                        jsonValue = (JsonMap) Long.valueOf(jsonValue6.getLong(0L));
                     } else {
                         str = "' for field '";
                         if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                            jsonMapOptMap = (JsonMap) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue5.getLong(0L)));
+                            jsonValue = (JsonMap) ULong.box-impl(ULong.constructor-impl(jsonValue6.getLong(0L)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                            jsonMapOptMap = (JsonMap) Double.valueOf(jsonValue5.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                            jsonValue = (JsonMap) Double.valueOf(jsonValue6.getDouble(0.0d));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                            jsonMapOptMap = (JsonMap) Float.valueOf(jsonValue5.getFloat(BitmapDescriptorFactory.HUE_RED));
+                            jsonValue = (JsonMap) Float.valueOf(jsonValue6.getFloat(0.0f));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.class)) || Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.TYPE))) {
-                            jsonMapOptMap = (JsonMap) Integer.valueOf(jsonValue5.getInt(0));
+                            jsonValue = (JsonMap) Integer.valueOf(jsonValue6.getInt(0));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                            jsonMapOptMap = (JsonMap) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue5.getInt(0)));
+                            jsonValue = (JsonMap) UInt.box-impl(UInt.constructor-impl(jsonValue6.getInt(0)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                            jsonMapOptMap = (JsonMap) jsonValue5.optList();
+                            jsonValue = (JsonMap) jsonValue6.optList();
                         } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                            jsonMapOptMap = jsonValue5.optMap();
+                            jsonValue = jsonValue6.optMap();
                         } else {
                             if (!Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                throw new JsonException("Invalid type '" + JsonMap.class.getSimpleName() + str + CustomEvent.PROPERTIES + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException("Invalid type '" + JsonMap.class.getSimpleName() + str + CustomEvent.PROPERTIES + '\'');
                             }
-                            jsonMapOptMap = (JsonMap) jsonValue5.toJsonValue();
+                            jsonValue = jsonValue6.toJsonValue();
                         }
                     }
                     i = WhenMappings.$EnumSwitchMapping$0[type.ordinal()];
                     if (i != 1) {
-                        return new DoubleOptIn(jsonMapOptMap);
+                        return new DoubleOptIn(jsonValue);
                     }
                     if (i != 2) {
                         if (i == 3) {
-                            return new Transactional(jsonMapOptMap);
+                            return new Transactional(jsonValue);
                         }
                         throw new NoWhenBranchMatchedException();
                     }
-                    jsonValue = jsonMapRequireMap.get("commercial_opted_in");
-                    if (jsonValue != null) {
-                        throw new JsonException("Missing required field: 'commercial_opted_in" + CoreConstants.SINGLE_QUOTE_CHAR);
+                    jsonValue2 = jsonMapRequireMap.get("commercial_opted_in");
+                    if (jsonValue2 != null) {
+                        throw new JsonException("Missing required field: 'commercial_opted_in'");
                     }
                     orCreateKotlinClass = Reflection.getOrCreateKotlinClass(Boolean.class);
                     if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(String.class))) {
-                        objOptString2 = jsonValue.optString();
+                        objOptString2 = jsonValue2.optString();
                         if (objOptString2 != null) {
                             throw new NullPointerException("null cannot be cast to non-null type kotlin.Boolean");
                         }
                         boolValueOf = (Boolean) objOptString2;
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
-                        objOptString = jsonValue.optString();
+                        objOptString = jsonValue2.optString();
                         if (objOptString != null) {
                             throw new NullPointerException("null cannot be cast to non-null type kotlin.Boolean");
                         }
                         boolValueOf = (Boolean) objOptString;
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
-                        boolValueOf = Boolean.valueOf(jsonValue.getBoolean(false));
+                        boolValueOf = Boolean.valueOf(jsonValue2.getBoolean(false));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
-                        boolValueOf = (Boolean) Long.valueOf(jsonValue.getLong(0L));
+                        boolValueOf = (Boolean) Long.valueOf(jsonValue2.getLong(0L));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                        boolValueOf = (Boolean) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue.getLong(0L)));
+                        boolValueOf = (Boolean) ULong.box-impl(ULong.constructor-impl(jsonValue2.getLong(0L)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        boolValueOf = (Boolean) Double.valueOf(jsonValue.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        boolValueOf = (Boolean) Double.valueOf(jsonValue2.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                        boolValueOf = (Boolean) Float.valueOf(jsonValue.getFloat(BitmapDescriptorFactory.HUE_RED));
+                        boolValueOf = (Boolean) Float.valueOf(jsonValue2.getFloat(0.0f));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
-                        boolValueOf = (Boolean) Integer.valueOf(jsonValue.getInt(0));
+                        boolValueOf = (Boolean) Integer.valueOf(jsonValue2.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                        boolValueOf = (Boolean) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue.getInt(0)));
+                        boolValueOf = (Boolean) UInt.box-impl(UInt.constructor-impl(jsonValue2.getInt(0)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                        objOptList = jsonValue.optList();
-                        if (objOptList != null) {
+                        jsonListOptList = jsonValue2.optList();
+                        if (jsonListOptList != null) {
                             throw new NullPointerException("null cannot be cast to non-null type kotlin.Boolean");
                         }
-                        boolValueOf = (Boolean) objOptList;
+                        boolValueOf = (Boolean) jsonListOptList;
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                        objOptMap = jsonValue.optMap();
-                        if (objOptMap != null) {
+                        jsonMapOptMap = jsonValue2.optMap();
+                        if (jsonMapOptMap != null) {
                             throw new NullPointerException("null cannot be cast to non-null type kotlin.Boolean");
                         }
-                        boolValueOf = (Boolean) objOptMap;
+                        boolValueOf = (Boolean) jsonMapOptMap;
                     } else {
                         if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                            throw new JsonException("Invalid type '" + Boolean.class.getSimpleName() + str + "commercial_opted_in" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Invalid type '" + Boolean.class.getSimpleName() + str + "commercial_opted_in'");
                         }
-                        jsonValue2 = jsonValue.toJsonValue();
-                        if (jsonValue2 != null) {
+                        jsonValue3 = jsonValue2.toJsonValue();
+                        if (jsonValue3 != null) {
                             throw new NullPointerException("null cannot be cast to non-null type kotlin.Boolean");
                         }
-                        boolValueOf = (Boolean) jsonValue2;
+                        boolValueOf = jsonValue3;
                     }
-                    return new Commercial(jsonMapOptMap, boolValueOf.booleanValue());
+                    return new Commercial(jsonValue, boolValueOf.booleanValue());
                 }
-                jsonMapOptMap = (JsonMap) jsonValue5.optString();
+                jsonValue = (JsonMap) jsonValue6.optString();
             }
             str = "' for field '";
             i = WhenMappings.$EnumSwitchMapping$0[type.ordinal()];
             if (i != 1) {
-                return new DoubleOptIn(jsonMapOptMap);
+                return new DoubleOptIn(jsonValue);
             }
             if (i != 2) {
                 if (i == 3) {
-                    return new Transactional(jsonMapOptMap);
+                    return new Transactional(jsonValue);
                 }
                 throw new NoWhenBranchMatchedException();
             }
-            jsonValue = jsonMapRequireMap.get("commercial_opted_in");
-            if (jsonValue != null) {
-                throw new JsonException("Missing required field: 'commercial_opted_in" + CoreConstants.SINGLE_QUOTE_CHAR);
+            jsonValue2 = jsonMapRequireMap.get("commercial_opted_in");
+            if (jsonValue2 != null) {
+                throw new JsonException("Missing required field: 'commercial_opted_in'");
             }
             orCreateKotlinClass = Reflection.getOrCreateKotlinClass(Boolean.class);
             if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(String.class))) {
-                objOptString2 = jsonValue.optString();
+                objOptString2 = jsonValue2.optString();
                 if (objOptString2 != null) {
                     throw new NullPointerException("null cannot be cast to non-null type kotlin.Boolean");
                 }
                 boolValueOf = (Boolean) objOptString2;
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
-                objOptString = jsonValue.optString();
+                objOptString = jsonValue2.optString();
                 if (objOptString != null) {
                     throw new NullPointerException("null cannot be cast to non-null type kotlin.Boolean");
                 }
                 boolValueOf = (Boolean) objOptString;
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
-                boolValueOf = Boolean.valueOf(jsonValue.getBoolean(false));
+                boolValueOf = Boolean.valueOf(jsonValue2.getBoolean(false));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
-                boolValueOf = (Boolean) Long.valueOf(jsonValue.getLong(0L));
+                boolValueOf = (Boolean) Long.valueOf(jsonValue2.getLong(0L));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                boolValueOf = (Boolean) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue.getLong(0L)));
+                boolValueOf = (Boolean) ULong.box-impl(ULong.constructor-impl(jsonValue2.getLong(0L)));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                boolValueOf = (Boolean) Double.valueOf(jsonValue.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                boolValueOf = (Boolean) Double.valueOf(jsonValue2.getDouble(0.0d));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                boolValueOf = (Boolean) Float.valueOf(jsonValue.getFloat(BitmapDescriptorFactory.HUE_RED));
+                boolValueOf = (Boolean) Float.valueOf(jsonValue2.getFloat(0.0f));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
-                boolValueOf = (Boolean) Integer.valueOf(jsonValue.getInt(0));
+                boolValueOf = (Boolean) Integer.valueOf(jsonValue2.getInt(0));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                boolValueOf = (Boolean) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue.getInt(0)));
+                boolValueOf = (Boolean) UInt.box-impl(UInt.constructor-impl(jsonValue2.getInt(0)));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                objOptList = jsonValue.optList();
-                if (objOptList != null) {
+                jsonListOptList = jsonValue2.optList();
+                if (jsonListOptList != null) {
                     throw new NullPointerException("null cannot be cast to non-null type kotlin.Boolean");
                 }
-                boolValueOf = (Boolean) objOptList;
+                boolValueOf = (Boolean) jsonListOptList;
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                objOptMap = jsonValue.optMap();
-                if (objOptMap != null) {
+                jsonMapOptMap = jsonValue2.optMap();
+                if (jsonMapOptMap != null) {
                     throw new NullPointerException("null cannot be cast to non-null type kotlin.Boolean");
                 }
-                boolValueOf = (Boolean) objOptMap;
+                boolValueOf = (Boolean) jsonMapOptMap;
             } else {
                 if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                    throw new JsonException("Invalid type '" + Boolean.class.getSimpleName() + str + "commercial_opted_in" + CoreConstants.SINGLE_QUOTE_CHAR);
+                    throw new JsonException("Invalid type '" + Boolean.class.getSimpleName() + str + "commercial_opted_in'");
                 }
-                jsonValue2 = jsonValue.toJsonValue();
-                if (jsonValue2 != null) {
+                jsonValue3 = jsonValue2.toJsonValue();
+                if (jsonValue3 != null) {
                     throw new NullPointerException("null cannot be cast to non-null type kotlin.Boolean");
                 }
-                boolValueOf = (Boolean) jsonValue2;
+                boolValueOf = jsonValue3;
             }
-            return new Commercial(jsonMapOptMap, boolValueOf.booleanValue());
+            return new Commercial(jsonValue, boolValueOf.booleanValue());
         }
     }
 }

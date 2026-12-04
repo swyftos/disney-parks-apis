@@ -5,19 +5,19 @@ import kotlin.reflect.jvm.internal.impl.descriptors.TypeParameterDescriptor;
 import kotlin.reflect.jvm.internal.impl.types.KotlinType;
 import kotlin.reflect.jvm.internal.impl.types.checker.KotlinTypeChecker;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class TypeArgument {
     private final KotlinType inProjection;
     private final KotlinType outProjection;
     private final TypeParameterDescriptor typeParameter;
 
-    public TypeArgument(TypeParameterDescriptor typeParameter, KotlinType inProjection, KotlinType outProjection) {
-        Intrinsics.checkNotNullParameter(typeParameter, "typeParameter");
-        Intrinsics.checkNotNullParameter(inProjection, "inProjection");
-        Intrinsics.checkNotNullParameter(outProjection, "outProjection");
-        this.typeParameter = typeParameter;
-        this.inProjection = inProjection;
-        this.outProjection = outProjection;
+    public TypeArgument(TypeParameterDescriptor typeParameterDescriptor, KotlinType kotlinType, KotlinType kotlinType2) {
+        Intrinsics.checkNotNullParameter(typeParameterDescriptor, "typeParameter");
+        Intrinsics.checkNotNullParameter(kotlinType, "inProjection");
+        Intrinsics.checkNotNullParameter(kotlinType2, "outProjection");
+        this.typeParameter = typeParameterDescriptor;
+        this.inProjection = kotlinType;
+        this.outProjection = kotlinType2;
     }
 
     public final TypeParameterDescriptor getTypeParameter() {

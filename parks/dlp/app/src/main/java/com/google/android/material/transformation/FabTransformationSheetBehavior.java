@@ -3,19 +3,17 @@ package com.google.android.material.transformation;
 import android.content.Context;
 import android.util.AttributeSet;
 import android.view.View;
-import android.view.ViewParent;
 import androidx.annotation.CallSuper;
 import androidx.annotation.NonNull;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.core.view.ViewCompat;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.R;
 import com.google.android.material.animation.MotionSpec;
 import com.google.android.material.animation.Positioning;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @Deprecated
 public class FabTransformationSheetBehavior extends FabTransformationBehavior {
     private Map importantForAccessibilityMap;
@@ -38,7 +36,7 @@ public class FabTransformationSheetBehavior extends FabTransformationBehavior {
         }
         FabTransformationBehavior.FabTransformationSpec fabTransformationSpec = new FabTransformationBehavior.FabTransformationSpec();
         fabTransformationSpec.timings = MotionSpec.createFromResource(context, i);
-        fabTransformationSpec.positioning = new Positioning(17, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED);
+        fabTransformationSpec.positioning = new Positioning(17, 0.0f, 0.0f);
         return fabTransformationSpec;
     }
 
@@ -50,16 +48,16 @@ public class FabTransformationSheetBehavior extends FabTransformationBehavior {
     }
 
     private void updateImportantForAccessibility(View view, boolean z) {
-        ViewParent parent = view.getParent();
+        CoordinatorLayout parent = view.getParent();
         if (parent instanceof CoordinatorLayout) {
-            CoordinatorLayout coordinatorLayout = (CoordinatorLayout) parent;
+            CoordinatorLayout coordinatorLayout = parent;
             int childCount = coordinatorLayout.getChildCount();
             if (z) {
                 this.importantForAccessibilityMap = new HashMap(childCount);
             }
             for (int i = 0; i < childCount; i++) {
                 View childAt = coordinatorLayout.getChildAt(i);
-                boolean z2 = (childAt.getLayoutParams() instanceof CoordinatorLayout.LayoutParams) && (((CoordinatorLayout.LayoutParams) childAt.getLayoutParams()).getBehavior() instanceof FabTransformationScrimBehavior);
+                boolean z2 = (childAt.getLayoutParams() instanceof CoordinatorLayout.LayoutParams) && (childAt.getLayoutParams().getBehavior() instanceof FabTransformationScrimBehavior);
                 if (childAt != view && !z2) {
                     if (!z) {
                         Map map = this.importantForAccessibilityMap;

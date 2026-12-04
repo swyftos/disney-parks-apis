@@ -2,10 +2,11 @@ package kotlin.reflect.jvm.internal.impl.metadata.jvm.deserialization;
 
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class JvmMemberSignature {
     public /* synthetic */ JvmMemberSignature(DefaultConstructorMarker defaultConstructorMarker) {
         this();
@@ -32,10 +33,10 @@ public abstract class JvmMemberSignature {
         }
 
         @NotNull
-        public final Method copy(@NotNull String name, @NotNull String desc) {
-            Intrinsics.checkNotNullParameter(name, "name");
-            Intrinsics.checkNotNullParameter(desc, "desc");
-            return new Method(name, desc);
+        public final Method copy(@NotNull String str, @NotNull String str2) {
+            Intrinsics.checkNotNullParameter(str, "name");
+            Intrinsics.checkNotNullParameter(str2, "desc");
+            return new Method(str, str2);
         }
 
         public boolean equals(@Nullable Object obj) {
@@ -54,12 +55,12 @@ public abstract class JvmMemberSignature {
         }
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        public Method(@NotNull String name, @NotNull String desc) {
+        public Method(@NotNull String str, @NotNull String str2) {
             super(null);
-            Intrinsics.checkNotNullParameter(name, "name");
-            Intrinsics.checkNotNullParameter(desc, "desc");
-            this.name = name;
-            this.desc = desc;
+            Intrinsics.checkNotNullParameter(str, "name");
+            Intrinsics.checkNotNullParameter(str2, "desc");
+            this.name = str;
+            this.desc = str2;
         }
 
         @NotNull
@@ -109,12 +110,12 @@ public abstract class JvmMemberSignature {
         }
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        public Field(@NotNull String name, @NotNull String desc) {
+        public Field(@NotNull String str, @NotNull String str2) {
             super(null);
-            Intrinsics.checkNotNullParameter(name, "name");
-            Intrinsics.checkNotNullParameter(desc, "desc");
-            this.name = name;
-            this.desc = desc;
+            Intrinsics.checkNotNullParameter(str, "name");
+            Intrinsics.checkNotNullParameter(str2, "desc");
+            this.name = str;
+            this.desc = str2;
         }
 
         @NotNull
@@ -130,7 +131,7 @@ public abstract class JvmMemberSignature {
         @Override // kotlin.reflect.jvm.internal.impl.metadata.jvm.deserialization.JvmMemberSignature
         @NotNull
         public String asString() {
-            return getName() + ':' + getDesc();
+            return getName() + AbstractJsonLexerKt.COLON + getDesc();
         }
     }
 

@@ -1,28 +1,25 @@
 package com.microsoft.appcenter.ingestion.models.one;
 
-import com.facebook.hermes.intl.Constants;
 import com.microsoft.appcenter.ingestion.models.Model;
 import com.microsoft.appcenter.ingestion.models.json.JSONUtils;
 import org.json.JSONException;
 import org.json.JSONObject;
 import org.json.JSONStringer;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class AppExtension implements Model {
-
-    /* JADX INFO: renamed from: id */
-    private String f3665id;
+    private String id;
     private String locale;
     private String name;
     private String userId;
     private String ver;
 
     public String getId() {
-        return this.f3665id;
+        return this.id;
     }
 
     public void setId(String str) {
-        this.f3665id = str;
+        this.id = str;
     }
 
     public String getName() {
@@ -62,7 +59,7 @@ public class AppExtension implements Model {
         setId(jSONObject.optString("id", null));
         setVer(jSONObject.optString("ver", null));
         setName(jSONObject.optString("name", null));
-        setLocale(jSONObject.optString(Constants.LOCALE, null));
+        setLocale(jSONObject.optString("locale", null));
         setUserId(jSONObject.optString("userId", null));
     }
 
@@ -71,7 +68,7 @@ public class AppExtension implements Model {
         JSONUtils.write(jSONStringer, "id", getId());
         JSONUtils.write(jSONStringer, "ver", getVer());
         JSONUtils.write(jSONStringer, "name", getName());
-        JSONUtils.write(jSONStringer, Constants.LOCALE, getLocale());
+        JSONUtils.write(jSONStringer, "locale", getLocale());
         JSONUtils.write(jSONStringer, "userId", getUserId());
     }
 
@@ -83,8 +80,8 @@ public class AppExtension implements Model {
             return false;
         }
         AppExtension appExtension = (AppExtension) obj;
-        String str = this.f3665id;
-        if (str == null ? appExtension.f3665id != null : !str.equals(appExtension.f3665id)) {
+        String str = this.id;
+        if (str == null ? appExtension.id != null : !str.equals(appExtension.id)) {
             return false;
         }
         String str2 = this.ver;
@@ -107,7 +104,7 @@ public class AppExtension implements Model {
     }
 
     public int hashCode() {
-        String str = this.f3665id;
+        String str = this.id;
         int iHashCode = (str != null ? str.hashCode() : 0) * 31;
         String str2 = this.ver;
         int iHashCode2 = (iHashCode + (str2 != null ? str2.hashCode() : 0)) * 31;

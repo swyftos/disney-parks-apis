@@ -1,8 +1,6 @@
 package com.urbanairship.contacts;
 
 import androidx.core.util.ObjectsCompat;
-import ch.qos.logback.core.CoreConstants;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
 import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonMap;
 import com.urbanairship.json.JsonSerializable;
@@ -18,8 +16,8 @@ import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010$\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u0000 \u00142\u00020\u0001:\u0001\u0014B%\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0014\u0010\u0004\u001a\u0010\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u0003\u0018\u00010\u0005¢\u0006\u0002\u0010\u0006J\u0013\u0010\u000b\u001a\u00020\f2\b\u0010\r\u001a\u0004\u0018\u00010\u000eH\u0096\u0002J\b\u0010\u000f\u001a\u00020\u0010H\u0016J\b\u0010\u0011\u001a\u00020\u0012H\u0016J\b\u0010\u0013\u001a\u00020\u0003H\u0016R\u001f\u0010\u0004\u001a\u0010\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u0003\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\n¨\u0006\u0015"}, m1836d2 = {"Lcom/urbanairship/contacts/OpenChannelRegistrationOptions;", "Lcom/urbanairship/json/JsonSerializable;", "platformName", "", "identifiers", "", "(Ljava/lang/String;Ljava/util/Map;)V", "getIdentifiers", "()Ljava/util/Map;", "getPlatformName", "()Ljava/lang/String;", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "toString", "Companion", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010$\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u0000 \u00142\u00020\u0001:\u0001\u0014B%\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0014\u0010\u0004\u001a\u0010\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u0003\u0018\u00010\u0005¢\u0006\u0002\u0010\u0006J\u0013\u0010\u000b\u001a\u00020\f2\b\u0010\r\u001a\u0004\u0018\u00010\u000eH\u0096\u0002J\b\u0010\u000f\u001a\u00020\u0010H\u0016J\b\u0010\u0011\u001a\u00020\u0012H\u0016J\b\u0010\u0013\u001a\u00020\u0003H\u0016R\u001f\u0010\u0004\u001a\u0010\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u0003\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\n¨\u0006\u0015"}, d2 = {"Lcom/urbanairship/contacts/OpenChannelRegistrationOptions;", "Lcom/urbanairship/json/JsonSerializable;", "platformName", "", "identifiers", "", "(Ljava/lang/String;Ljava/util/Map;)V", "getIdentifiers", "()Ljava/util/Map;", "getPlatformName", "()Ljava/lang/String;", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "toString", "Companion", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 public final class OpenChannelRegistrationOptions implements JsonSerializable {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -63,8 +61,9 @@ public final class OpenChannelRegistrationOptions implements JsonSerializable {
 
     @Override // com.urbanairship.json.JsonSerializable
     @NotNull
-    public JsonValue toJsonValue() {
-        JsonValue jsonValue = JsonMap.newBuilder().put("platform_name", this.platformName).putOpt("identifiers", this.identifiers).build().toJsonValue();
+    /* JADX INFO: renamed from: toJsonValue */
+    public JsonValue getJsonValue() {
+        JsonValue jsonValue = JsonMap.newBuilder().put("platform_name", this.platformName).putOpt("identifiers", this.identifiers).build().getJsonValue();
         Intrinsics.checkNotNullExpressionValue(jsonValue, "toJsonValue(...)");
         return jsonValue;
     }
@@ -82,15 +81,15 @@ public final class OpenChannelRegistrationOptions implements JsonSerializable {
     }
 
     public int hashCode() {
-        return ObjectsCompat.hash(this.platformName, this.identifiers);
+        return ObjectsCompat.hash(new Object[]{this.platformName, this.identifiers});
     }
 
     @NotNull
     public String toString() {
-        return "OpenChannelRegistrationOptions(platformName='" + this.platformName + "', identifiers=" + this.identifiers + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+        return "OpenChannelRegistrationOptions(platformName='" + this.platformName + "', identifiers=" + this.identifiers + ')';
     }
 
-    @Metadata(m1835d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010$\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0015\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0000¢\u0006\u0002\b\nJ(\u0010\u000b\u001a\u00020\u00072\u0006\u0010\f\u001a\u00020\u00042\u0016\b\u0002\u0010\r\u001a\u0010\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u0004\u0018\u00010\u000eH\u0007R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u000f"}, m1836d2 = {"Lcom/urbanairship/contacts/OpenChannelRegistrationOptions$Companion;", "", "()V", "IDENTIFIERS_KEY", "", "PLATFORM_NAME_KEY", "fromJson", "Lcom/urbanairship/contacts/OpenChannelRegistrationOptions;", "value", "Lcom/urbanairship/json/JsonValue;", "fromJson$urbanairship_core_release", "options", "platformName", "identifiers", "", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010$\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0015\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0000¢\u0006\u0002\b\nJ(\u0010\u000b\u001a\u00020\u00072\u0006\u0010\f\u001a\u00020\u00042\u0016\b\u0002\u0010\r\u001a\u0010\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u0004\u0018\u00010\u000eH\u0007R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u000f"}, d2 = {"Lcom/urbanairship/contacts/OpenChannelRegistrationOptions$Companion;", "", "()V", "IDENTIFIERS_KEY", "", "PLATFORM_NAME_KEY", "fromJson", "Lcom/urbanairship/contacts/OpenChannelRegistrationOptions;", "value", "Lcom/urbanairship/json/JsonValue;", "fromJson$urbanairship_core_release", "options", "platformName", "identifiers", "", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();

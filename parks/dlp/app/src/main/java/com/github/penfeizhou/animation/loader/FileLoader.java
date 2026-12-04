@@ -1,11 +1,11 @@
 package com.github.penfeizhou.animation.loader;
 
-import com.github.penfeizhou.animation.p032io.FileReader;
-import com.github.penfeizhou.animation.p032io.Reader;
+import com.github.penfeizhou.animation.io.FileReader;
+import com.github.penfeizhou.animation.io.Reader;
 import java.io.File;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class FileLoader implements Loader {
     private final File mFile;
 

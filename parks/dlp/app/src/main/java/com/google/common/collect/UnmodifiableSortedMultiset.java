@@ -3,7 +3,7 @@ package com.google.common.collect;
 import java.util.Comparator;
 import java.util.NavigableSet;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class UnmodifiableSortedMultiset extends Multisets.UnmodifiableMultiset implements SortedMultiset {
     private static final long serialVersionUID = 0;
     private transient UnmodifiableSortedMultiset descendingMultiset;

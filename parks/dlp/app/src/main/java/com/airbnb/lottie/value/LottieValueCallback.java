@@ -4,7 +4,7 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
 import com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class LottieValueCallback<T> {
     private BaseKeyframeAnimation animation;
     private final LottieFrameInfo frameInfo;

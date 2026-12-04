@@ -7,7 +7,7 @@ import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.Util;
 import java.util.ArrayList;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 abstract class CustomSpanBundler {
     private static final String FIELD_START_INDEX = Util.intToStringMaxRadix(0);
     private static final String FIELD_END_INDEX = Util.intToStringMaxRadix(1);

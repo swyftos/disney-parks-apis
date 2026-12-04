@@ -2,7 +2,7 @@ package com.facebook.react.viewmanagers;
 
 import android.view.View;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public interface RNMapsCalloutManagerInterface<T extends View> {
     void setAlphaHitTest(T t, boolean z);
 

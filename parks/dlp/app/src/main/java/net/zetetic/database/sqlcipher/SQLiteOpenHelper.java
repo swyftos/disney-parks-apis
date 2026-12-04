@@ -2,7 +2,7 @@ package net.zetetic.database.sqlcipher;
 
 import android.content.Context;
 import android.database.sqlite.SQLiteException;
-import androidx.sqlite.p009db.SupportSQLiteOpenHelper;
+import androidx.sqlite.db.SupportSQLiteOpenHelper;
 import java.io.File;
 import java.nio.ByteBuffer;
 import java.nio.CharBuffer;
@@ -10,7 +10,7 @@ import java.nio.charset.Charset;
 import net.zetetic.database.DatabaseErrorHandler;
 import net.zetetic.database.Logger;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class SQLiteOpenHelper implements SupportSQLiteOpenHelper {
     private static final String TAG = "SQLiteOpenHelper";
     private final Context mContext;
@@ -69,13 +69,10 @@ public abstract class SQLiteOpenHelper implements SupportSQLiteOpenHelper {
         this.mMinimumSupportedVersion = Math.max(0, i2);
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteOpenHelper
-    /* JADX INFO: renamed from: getDatabaseName */
-    public String getName() {
+    public String getDatabaseName() {
         return this.mName;
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteOpenHelper
     public void setWriteAheadLoggingEnabled(boolean z) {
         synchronized (this) {
             try {
@@ -96,7 +93,6 @@ public abstract class SQLiteOpenHelper implements SupportSQLiteOpenHelper {
         }
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteOpenHelper
     public SQLiteDatabase getWritableDatabase() {
         SQLiteDatabase databaseLocked;
         synchronized (this) {
@@ -105,7 +101,6 @@ public abstract class SQLiteOpenHelper implements SupportSQLiteOpenHelper {
         return databaseLocked;
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteOpenHelper
     public SQLiteDatabase getReadableDatabase() {
         SQLiteDatabase databaseLocked;
         synchronized (this) {
@@ -147,12 +142,12 @@ public abstract class SQLiteOpenHelper implements SupportSQLiteOpenHelper {
                         if (!file.exists()) {
                             file.mkdirs();
                         }
-                        sQLiteDatabaseOpenDatabase = SQLiteDatabase.openDatabase(str, this.mPassword, this.mFactory, this.mEnableWriteAheadLogging ? 805306368 : 268435456, this.mErrorHandler, this.mDatabaseHook);
+                        sQLiteDatabaseOpenDatabase = SQLiteDatabase.openDatabase(str, this.mPassword, this.mFactory, this.mEnableWriteAheadLogging ? 805306368 : SQLiteDatabase.CREATE_IF_NECESSARY, this.mErrorHandler, this.mDatabaseHook);
                     } catch (SQLiteException e) {
                         if (z) {
                             throw e;
                         }
-                        Logger.m1917e(TAG, "Couldn't open " + this.mName + " for writing (will try read-only):", e);
+                        Logger.e(TAG, "Couldn't open " + this.mName + " for writing (will try read-only):", e);
                         sQLiteDatabaseOpenDatabase = SQLiteDatabase.openDatabase(this.mContext.getDatabasePath(this.mName).getPath(), this.mPassword, this.mFactory, 1, this.mErrorHandler, this.mDatabaseHook);
                     }
                 }
@@ -200,7 +195,7 @@ public abstract class SQLiteOpenHelper implements SupportSQLiteOpenHelper {
             }
             onOpen(sQLiteDatabaseOpenDatabase);
             if (sQLiteDatabaseOpenDatabase.isReadOnly()) {
-                Logger.m1922w(TAG, "Opened " + this.mName + " in read-only mode");
+                Logger.w(TAG, "Opened " + this.mName + " in read-only mode");
             }
             this.mDatabase = sQLiteDatabaseOpenDatabase;
             this.mIsInitializing = false;
@@ -214,7 +209,6 @@ public abstract class SQLiteOpenHelper implements SupportSQLiteOpenHelper {
         }
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteOpenHelper, java.io.Closeable, java.lang.AutoCloseable
     public synchronized void close() {
         if (this.mIsInitializing) {
             throw new IllegalStateException("Closed during initialization");

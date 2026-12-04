@@ -1,6 +1,6 @@
 package com.google.gson.internal;
 
-import ch.qos.logback.classic.spi.CallerData;
+import com.google.maps.android.BuildConfig;
 import java.io.Serializable;
 import java.lang.reflect.Array;
 import java.lang.reflect.GenericArrayType;
@@ -17,9 +17,8 @@ import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.Objects;
 import java.util.Properties;
-import okhttp3.HttpUrl;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class GsonTypes {
     static final Type[] EMPTY_TYPE_ARRAY = new Type[0];
 
@@ -86,7 +85,7 @@ public final class GsonTypes {
         if (type instanceof WildcardType) {
             return getRawType(((WildcardType) type).getUpperBounds()[0]);
         }
-        throw new IllegalArgumentException("Expected a Class, ParameterizedType, or GenericArrayType, but <" + type + "> is of type " + (type == null ? "null" : type.getClass().getName()));
+        throw new IllegalArgumentException("Expected a Class, ParameterizedType, or GenericArrayType, but <" + type + "> is of type " + (type == null ? BuildConfig.TRAVIS : type.getClass().getName()));
     }
 
     private static boolean equal(Object obj, Object obj2) {
@@ -537,7 +536,7 @@ public final class GsonTypes {
         }
 
         public String toString() {
-            return GsonTypes.typeToString(this.componentType) + HttpUrl.PATH_SEGMENT_ENCODE_SET_URI;
+            return GsonTypes.typeToString(this.componentType) + "[]";
         }
     }
 
@@ -594,7 +593,7 @@ public final class GsonTypes {
                 return "? super " + GsonTypes.typeToString(this.lowerBound);
             }
             if (this.upperBound == Object.class) {
-                return CallerData.f188NA;
+                return "?";
             }
             return "? extends " + GsonTypes.typeToString(this.upperBound);
         }

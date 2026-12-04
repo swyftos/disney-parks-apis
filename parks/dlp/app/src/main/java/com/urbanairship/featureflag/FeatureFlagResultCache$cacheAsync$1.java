@@ -11,7 +11,7 @@ import kotlin.time.DurationKt;
 import kotlin.time.DurationUnit;
 import kotlinx.coroutines.CoroutineScope;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class FeatureFlagResultCache$cacheAsync$1 extends SuspendLambda implements Function2 {
     final /* synthetic */ FeatureFlag $flag;
     final /* synthetic */ long $ttlMilliseconds;
@@ -44,10 +44,10 @@ final class FeatureFlagResultCache$cacheAsync$1 extends SuspendLambda implements
             ResultKt.throwOnFailure(obj);
             FeatureFlagResultCache featureFlagResultCache = this.this$0;
             FeatureFlag featureFlag = this.$flag;
-            Duration.Companion companion = Duration.INSTANCE;
+            Duration.Companion companion = Duration.Companion;
             long duration = DurationKt.toDuration(this.$ttlMilliseconds, DurationUnit.MILLISECONDS);
             this.label = 1;
-            if (featureFlagResultCache.m5105cache8Mi8wO0(featureFlag, duration, this) == coroutine_suspended) {
+            if (featureFlagResultCache.m36cache8Mi8wO0(featureFlag, duration, this) == coroutine_suspended) {
                 return coroutine_suspended;
             }
         } else {

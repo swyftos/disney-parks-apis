@@ -1,18 +1,16 @@
 package org.bouncycastle.crypto.digests;
 
-import com.fasterxml.jackson.dataformat.cbor.CBORConstants;
-import com.google.common.base.Ascii;
-import kotlin.p163io.encoding.Base64;
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
 import okio.Utf8;
+import org.bouncycastle.bcpg.sig.RevocationKeyTags;
+import org.bouncycastle.bcpg.sig.RevocationReasonTags;
 import org.bouncycastle.crypto.Digest;
 import org.bouncycastle.crypto.signers.PSSSigner;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class HarakaBase implements Digest {
     protected static final int DIGEST_SIZE = 32;
-
-    /* JADX INFO: renamed from: S */
-    private static final byte[][] f4202S = {new byte[]{99, 124, 119, 123, -14, 107, 111, CBORConstants.BYTE_TAG_BIGFLOAT, 48, 1, 103, 43, -2, -41, -85, 118}, new byte[]{-54, CBORConstants.BYTE_ARRAY_2_ELEMENTS, -55, 125, -6, 89, 71, -16, -83, -44, -94, -81, -100, -92, 114, -64}, new byte[]{-73, -3, -109, 38, 54, Utf8.REPLACEMENT_BYTE, -9, -52, 52, -91, -27, -15, 113, -40, 49, Ascii.NAK}, new byte[]{4, -57, 35, CBORConstants.BYTE_TAG_BIGNUM_NEG, Ascii.CAN, -106, 5, -102, 7, Ascii.DC2, -128, -30, -21, 39, -78, 117}, new byte[]{9, -125, 44, Ascii.SUB, Ascii.ESC, 110, 90, -96, 82, 59, -42, -77, 41, -29, 47, -124}, new byte[]{83, -47, 0, -19, 32, -4, -79, 91, 106, -53, -66, 57, 74, 76, 88, -49}, new byte[]{-48, -17, -86, -5, 67, 77, 51, -123, 69, -7, 2, 127, 80, 60, CBORConstants.BYTE_ARRAY_INDEFINITE, -88}, new byte[]{81, -93, 64, -113, -110, -99, 56, CBORConstants.BYTE_TRUE, PSSSigner.TRAILER_IMPLICIT, -74, -38, 33, Ascii.DLE, -1, -13, -46}, new byte[]{-51, Ascii.f3524FF, 19, -20, 95, -105, 68, Ascii.ETB, CBORConstants.BYTE_TAG_DECIMAL_FRACTION, -89, 126, Base64.padSymbol, 100, 93, Ascii.f3523EM, 115}, new byte[]{CBORConstants.BYTE_EMPTY_STRING, -127, 79, -36, 34, 42, -112, -120, 70, -18, -72, Ascii.DC4, -34, 94, Ascii.f3535VT, -37}, new byte[]{-32, 50, 58, 10, 73, 6, 36, 92, CBORConstants.BYTE_TAG_BIGNUM_POS, -45, -84, 98, -111, -107, -28, CBORConstants.BYTE_STRING_2BYTE_LEN}, new byte[]{-25, -56, 55, 109, -115, -43, 78, -87, 108, 86, CBORConstants.BYTE_FALSE, -22, 101, 122, -82, 8}, new byte[]{-70, CBORConstants.BYTE_STRING_1BYTE_LEN, 37, 46, Ascii.f3525FS, -90, -76, -58, -24, -35, 116, Ascii.f3534US, 75, -67, -117, -118}, new byte[]{112, 62, -75, 102, 72, 3, -10, Ascii.f3532SO, 97, 53, 87, -71, -122, -63, Ascii.f3526GS, -98}, new byte[]{-31, -8, -104, 17, 105, -39, -114, -108, -101, Ascii.f3530RS, -121, -23, -50, 85, 40, -33}, new byte[]{-116, -95, -119, Ascii.f3522CR, -65, -26, 66, 104, 65, -103, 45, Ascii.f3531SI, -80, 84, -69, Ascii.SYN}};
+    private static final byte[][] S = {new byte[]{99, 124, 119, 123, -14, 107, 111, -59, 48, 1, 103, 43, -2, -41, -85, 118}, new byte[]{-54, -126, -55, 125, -6, 89, 71, -16, -83, -44, -94, -81, -100, -92, 114, -64}, new byte[]{-73, -3, -109, 38, 54, Utf8.REPLACEMENT_BYTE, -9, -52, 52, -91, -27, -15, 113, -40, 49, 21}, new byte[]{4, -57, 35, -61, 24, -106, 5, -102, 7, 18, RevocationKeyTags.CLASS_DEFAULT, -30, -21, 39, -78, 117}, new byte[]{9, -125, 44, 26, 27, 110, 90, -96, 82, 59, -42, -77, 41, -29, 47, -124}, new byte[]{83, -47, 0, -19, RevocationReasonTags.USER_NO_LONGER_VALID, -4, -79, 91, 106, -53, -66, 57, 74, 76, 88, -49}, new byte[]{-48, -17, -86, -5, 67, 77, 51, -123, 69, -7, 2, AbstractJsonLexerKt.TC_INVALID, 80, 60, -97, -88}, new byte[]{81, -93, RevocationKeyTags.CLASS_SENSITIVE, -113, -110, -99, 56, -11, PSSSigner.TRAILER_IMPLICIT, -74, -38, 33, 16, -1, -13, -46}, new byte[]{-51, 12, 19, -20, 95, -105, 68, 23, -60, -89, 126, 61, 100, 93, 25, 115}, new byte[]{96, -127, 79, -36, 34, 42, -112, -120, 70, -18, -72, 20, -34, 94, 11, -37}, new byte[]{-32, 50, 58, 10, 73, 6, 36, 92, -62, -45, -84, 98, -111, -107, -28, 121}, new byte[]{-25, -56, 55, 109, -115, -43, 78, -87, 108, 86, -12, -22, 101, 122, -82, 8}, new byte[]{-70, 120, 37, 46, 28, -90, -76, -58, -24, -35, 116, 31, 75, -67, -117, -118}, new byte[]{112, 62, -75, 102, 72, 3, -10, 14, 97, 53, 87, -71, -122, -63, 29, -98}, new byte[]{-31, -8, -104, 17, 105, -39, -114, -108, -101, 30, -121, -23, -50, 85, 40, -33}, new byte[]{-116, -95, -119, 13, -65, -26, 66, 104, 65, -103, 45, 15, -80, 84, -69, 22}};
 
     static byte[] aesEnc(byte[] bArr, byte[] bArr2) {
         byte[] bArrMixColumns = mixColumns(shiftRows(subBytes(bArr)));
@@ -39,7 +37,7 @@ public abstract class HarakaBase implements Digest {
     }
 
     static byte sBox(byte b) {
-        return f4202S[(b & 255) >>> 4][b & Ascii.f3531SI];
+        return S[(b & 255) >>> 4][b & 15];
     }
 
     static byte[] shiftRows(byte[] bArr) {

@@ -1,10 +1,11 @@
 package org.bouncycastle.asn1;
 
 import java.math.BigInteger;
+import org.bouncycastle.bcpg.sig.RevocationKeyTags;
 import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.Properties;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ASN1Integer extends ASN1Primitive {
     private final byte[] bytes;
     private final int start;
@@ -140,7 +141,7 @@ public class ASN1Integer extends ASN1Primitive {
         int length = bArr.length;
         int i = this.start;
         int i2 = length - i;
-        if (i2 > 4 || (i2 == 4 && (bArr[i] & 128) != 0)) {
+        if (i2 > 4 || (i2 == 4 && (bArr[i] & RevocationKeyTags.CLASS_DEFAULT) != 0)) {
             throw new ArithmeticException("ASN.1 Integer out of positive int range");
         }
         return intValue(bArr, i, 255);

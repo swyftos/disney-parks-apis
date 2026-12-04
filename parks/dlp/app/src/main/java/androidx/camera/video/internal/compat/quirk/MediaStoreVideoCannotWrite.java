@@ -3,7 +3,7 @@ package androidx.camera.video.internal.compat.quirk;
 import android.os.Build;
 import androidx.camera.core.impl.Quirk;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class MediaStoreVideoCannotWrite implements Quirk {
     public static boolean isPositivoTwist2Pro() {
         return "positivo".equalsIgnoreCase(Build.BRAND) && "twist 2 pro".equalsIgnoreCase(Build.MODEL);

@@ -3,7 +3,7 @@ package org.bouncycastle.its.asn1;
 import org.bouncycastle.asn1.ASN1Enumerated;
 import org.bouncycastle.asn1.ASN1Primitive;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class CertificateType {
     public static final CertificateType Explicit = new CertificateType(0);
     public static final CertificateType Implicit = new CertificateType(1);

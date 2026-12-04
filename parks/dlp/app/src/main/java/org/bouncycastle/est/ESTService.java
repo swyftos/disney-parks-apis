@@ -1,7 +1,5 @@
 package org.bouncycastle.est;
 
-import com.amazonaws.util.DateUtils;
-import com.google.common.net.HttpHeaders;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -14,6 +12,7 @@ import java.util.Locale;
 import java.util.Set;
 import java.util.TimeZone;
 import java.util.regex.Pattern;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.time.TimeZones;
 import org.bouncycastle.asn1.ASN1InputStream;
 import org.bouncycastle.asn1.ASN1Sequence;
@@ -32,7 +31,7 @@ import org.bouncycastle.util.Selector;
 import org.bouncycastle.util.Store;
 import org.bouncycastle.util.encoders.Base64;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ESTService {
     protected static final String CACERTS = "/cacerts";
     protected static final String CSRATTRS = "/csrattrs";
@@ -172,7 +171,7 @@ public class ESTService {
                         store = certificates;
                         store2 = cRLs;
                     } catch (Throwable th) {
-                        throw new ESTException("Decoding CACerts: " + url.toString() + " " + th.getMessage(), th, eSTResponseDoRequest.getStatusCode(), eSTResponseDoRequest.getInputStream());
+                        throw new ESTException("Decoding CACerts: " + url.toString() + StringUtils.SPACE + th.getMessage(), th, eSTResponseDoRequest.getStatusCode(), eSTResponseDoRequest.getInputStream());
                     }
                 } else {
                     if (eSTResponseDoRequest.getStatusCode() != 204) {
@@ -252,7 +251,7 @@ public class ESTService {
                             }
                             throw new ESTException(e.getMessage(), e, eSTResponseDoRequest.getStatusCode(), null);
                         } catch (Throwable th2) {
-                            throw new ESTException("Decoding CACerts: " + url.toString() + " " + th2.getMessage(), th2, eSTResponseDoRequest.getStatusCode(), eSTResponseDoRequest.getInputStream());
+                            throw new ESTException("Decoding CACerts: " + url.toString() + StringUtils.SPACE + th2.getMessage(), th2, eSTResponseDoRequest.getStatusCode(), eSTResponseDoRequest.getInputStream());
                         }
                     }
                     if (statusCode != 204 && statusCode != 404) {
@@ -307,22 +306,22 @@ public class ESTService {
             }
             throw new ESTException("Simple Enroll: " + originalRequest.getURL().toString(), null, eSTResponse.getStatusCode(), eSTResponse.getInputStream());
         }
-        String header = eSTResponse.getHeader(HttpHeaders.RETRY_AFTER);
+        String header = eSTResponse.getHeader("Retry-After");
         if (header == null) {
             throw new ESTException("Got Status 202 but not Retry-After header from: " + originalRequest.getURL().toString());
         }
         try {
             try {
                 time = System.currentTimeMillis() + (Long.parseLong(header) * 1000);
-            } catch (Exception e2) {
-                throw new ESTException("Unable to parse Retry-After header:" + originalRequest.getURL().toString() + " " + e2.getMessage(), null, eSTResponse.getStatusCode(), eSTResponse.getInputStream());
+            } catch (NumberFormatException unused) {
+                SimpleDateFormat simpleDateFormat = new SimpleDateFormat("EEE, dd MMM yyyy HH:mm:ss z", Locale.US);
+                simpleDateFormat.setTimeZone(TimeZone.getTimeZone(TimeZones.GMT_ID));
+                time = simpleDateFormat.parse(header).getTime();
             }
-        } catch (NumberFormatException unused) {
-            SimpleDateFormat simpleDateFormat = new SimpleDateFormat(DateUtils.RFC822_DATE_PATTERN, Locale.US);
-            simpleDateFormat.setTimeZone(TimeZone.getTimeZone(TimeZones.GMT_ID));
-            time = simpleDateFormat.parse(header).getTime();
+            return new EnrollmentResponse(null, time, originalRequest, eSTResponse.getSource());
+        } catch (Exception e2) {
+            throw new ESTException("Unable to parse Retry-After header:" + originalRequest.getURL().toString() + StringUtils.SPACE + e2.getMessage(), null, eSTResponse.getStatusCode(), eSTResponse.getInputStream());
         }
-        return new EnrollmentResponse(null, time, originalRequest, eSTResponse.getSource());
     }
 
     public EnrollmentResponse simpleEnroll(EnrollmentResponse enrollmentResponse) throws Exception {

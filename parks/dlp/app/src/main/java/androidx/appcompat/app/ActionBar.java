@@ -17,11 +17,10 @@ import androidx.annotation.StringRes;
 import androidx.appcompat.R;
 import androidx.appcompat.view.ActionMode;
 import androidx.fragment.app.FragmentTransaction;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public abstract class ActionBar {
     public static final int DISPLAY_HOME_AS_UP = 4;
     public static final int DISPLAY_SHOW_CUSTOM = 16;
@@ -138,7 +137,7 @@ public abstract class ActionBar {
     public abstract int getDisplayOptions();
 
     public float getElevation() {
-        return BitmapDescriptorFactory.HUE_RED;
+        return 0.0f;
     }
 
     public abstract int getHeight();
@@ -333,7 +332,7 @@ public abstract class ActionBar {
     }
 
     public void setElevation(float f) {
-        if (f != BitmapDescriptorFactory.HUE_RED) {
+        if (f != 0.0f) {
             throw new UnsupportedOperationException("Setting a non-zero elevation is not supported in this action bar configuration.");
         }
     }

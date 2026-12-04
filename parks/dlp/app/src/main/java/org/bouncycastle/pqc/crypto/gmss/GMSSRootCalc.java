@@ -3,17 +3,16 @@ package org.bouncycastle.pqc.crypto.gmss;
 import java.lang.reflect.Array;
 import java.util.Enumeration;
 import java.util.Vector;
+import org.apache.commons.lang3.StringUtils;
 import org.bouncycastle.crypto.Digest;
 import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.Integers;
 import org.bouncycastle.util.encoders.Hex;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class GMSSRootCalc {
     private byte[][] AuthPath;
-
-    /* JADX INFO: renamed from: K */
-    private int f4828K;
+    private int K;
     private GMSSDigestProvider digestProvider;
     private int heightOfNextSeed;
     private Vector heightOfNodes;
@@ -36,12 +35,12 @@ public class GMSSRootCalc {
         this.messDigestTree = digest;
         int digestSize = digest.getDigestSize();
         this.mdLength = digestSize;
-        this.f4828K = i2;
+        this.K = i2;
         this.index = new int[i];
         int[] iArr = {i, digestSize};
         this.AuthPath = (byte[][]) Array.newInstance((Class<?>) Byte.TYPE, iArr);
         this.root = new byte[this.mdLength];
-        this.retain = new Vector[this.f4828K - 1];
+        this.retain = new Vector[this.K - 1];
         for (int i3 = 0; i3 < i2 - 1; i3++) {
             this.retain[i3] = new Vector();
         }
@@ -92,7 +91,7 @@ public class GMSSRootCalc {
         int[] iArr = new int[i + 8 + size];
         iArr[0] = i;
         iArr[1] = this.mdLength;
-        iArr[2] = this.f4828K;
+        iArr[2] = this.K;
         iArr[3] = this.indexForNextSeed;
         iArr[4] = this.heightOfNextSeed;
         if (this.isFinished) {
@@ -121,11 +120,11 @@ public class GMSSRootCalc {
 
     public void initialize(Vector vector) {
         int i;
-        this.treehash = new Treehash[this.heightOfTree - this.f4828K];
+        this.treehash = new Treehash[this.heightOfTree - this.K];
         int i2 = 0;
         while (true) {
             i = this.heightOfTree;
-            if (i2 >= i - this.f4828K) {
+            if (i2 >= i - this.K) {
                 break;
             }
             this.treehash[i2] = new Treehash(vector, i2, this.digestProvider.get());
@@ -141,8 +140,8 @@ public class GMSSRootCalc {
         for (int i3 = 0; i3 < this.heightOfTree; i3++) {
             this.index[i3] = -1;
         }
-        this.retain = new Vector[this.f4828K - 1];
-        for (int i4 = 0; i4 < this.f4828K - 1; i4++) {
+        this.retain = new Vector[this.K - 1];
+        for (int i4 = 0; i4 < this.K - 1; i4++) {
             this.retain[i4] = new Vector();
         }
         this.indexForNextSeed = 3;
@@ -158,10 +157,10 @@ public class GMSSRootCalc {
         int size = vector == null ? 0 : vector.size();
         String str = "";
         for (int i = 0; i < this.heightOfTree + 8 + size; i++) {
-            str = str + getStatInt()[i] + " ";
+            str = str + getStatInt()[i] + StringUtils.SPACE;
         }
         for (int i2 = 0; i2 < this.heightOfTree + 1 + size; i2++) {
-            str = str + new String(Hex.encode(getStatByte()[i2])) + " ";
+            str = str + new String(Hex.encode(getStatByte()[i2])) + StringUtils.SPACE;
         }
         return str + "  " + this.digestProvider.get().getDigestSize();
     }
@@ -180,11 +179,11 @@ public class GMSSRootCalc {
         iArr[0] = i;
         if (i == 1) {
             System.arraycopy(bArr, 0, this.AuthPath[0], 0, this.mdLength);
-        } else if (i == 3 && this.heightOfTree > this.f4828K) {
+        } else if (i == 3 && this.heightOfTree > this.K) {
             this.treehash[0].setFirstNode(bArr);
         }
         int i2 = this.index[0];
-        if ((i2 - 3) % 2 == 0 && i2 >= 3 && this.heightOfTree == this.f4828K) {
+        if ((i2 - 3) % 2 == 0 && i2 >= 3 && this.heightOfTree == this.K) {
             this.retain[0].insertElementAt(bArr, 0);
         }
         if (this.index[0] == 0) {
@@ -217,13 +216,13 @@ public class GMSSRootCalc {
                 if (i7 == 1) {
                     System.arraycopy(bArr2, 0, this.AuthPath[i5], 0, this.mdLength);
                 }
-                if (i5 >= this.heightOfTree - this.f4828K) {
+                if (i5 >= this.heightOfTree - this.K) {
                     if (i5 == 0) {
                         System.out.println("M���P");
                     }
                     int i8 = this.index[i5];
                     if ((i8 - 3) % 2 == 0 && i8 >= 3) {
-                        this.retain[i5 - (this.heightOfTree - this.f4828K)].insertElementAt(bArr2, 0);
+                        this.retain[i5 - (this.heightOfTree - this.K)].insertElementAt(bArr2, 0);
                     }
                 } else if (this.index[i5] == 3) {
                     this.treehash[i5].setFirstNode(bArr2);
@@ -241,7 +240,7 @@ public class GMSSRootCalc {
 
     public void update(byte[] bArr, byte[] bArr2) {
         int i = this.heightOfNextSeed;
-        if (i < this.heightOfTree - this.f4828K && this.indexForNextSeed - 2 == this.index[0]) {
+        if (i < this.heightOfTree - this.K && this.indexForNextSeed - 2 == this.index[0]) {
             initializeTreehashSeed(bArr, i);
             this.heightOfNextSeed++;
             this.indexForNextSeed *= 2;

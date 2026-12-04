@@ -10,7 +10,7 @@ import java.security.cert.X509Certificate;
 import org.bouncycastle.crypto.util.PBKDF2Config;
 import org.bouncycastle.crypto.util.PBKDFConfig;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class BCFKSLoadStoreParameter extends BCLoadStoreParameter {
     private final X509Certificate[] certificates;
     private final EncryptionAlgorithm encAlg;
@@ -23,9 +23,7 @@ public class BCFKSLoadStoreParameter extends BCLoadStoreParameter {
     public static class Builder {
         private X509Certificate[] certs;
         private EncryptionAlgorithm encAlg;
-
-        /* JADX INFO: renamed from: in */
-        private final InputStream f4617in;
+        private final InputStream in;
         private MacAlgorithm macAlg;
         private final OutputStream out;
         private final KeyStore.ProtectionParameter protectionParameter;
@@ -44,7 +42,7 @@ public class BCFKSLoadStoreParameter extends BCLoadStoreParameter {
             this.macAlg = MacAlgorithm.HmacSHA512;
             this.sigAlg = SignatureAlgorithm.SHA512withECDSA;
             this.certs = null;
-            this.f4617in = inputStream;
+            this.in = inputStream;
             this.out = null;
             this.protectionParameter = protectionParameter;
             this.sigKey = null;
@@ -56,7 +54,7 @@ public class BCFKSLoadStoreParameter extends BCLoadStoreParameter {
             this.macAlg = MacAlgorithm.HmacSHA512;
             this.sigAlg = SignatureAlgorithm.SHA512withECDSA;
             this.certs = null;
-            this.f4617in = inputStream;
+            this.in = inputStream;
             this.out = null;
             this.protectionParameter = null;
             this.sigKey = publicKey;
@@ -68,7 +66,7 @@ public class BCFKSLoadStoreParameter extends BCLoadStoreParameter {
             this.macAlg = MacAlgorithm.HmacSHA512;
             this.sigAlg = SignatureAlgorithm.SHA512withECDSA;
             this.certs = null;
-            this.f4617in = inputStream;
+            this.in = inputStream;
             this.out = null;
             this.protectionParameter = null;
             this.validator = certChainValidator;
@@ -85,7 +83,7 @@ public class BCFKSLoadStoreParameter extends BCLoadStoreParameter {
             this.macAlg = MacAlgorithm.HmacSHA512;
             this.sigAlg = SignatureAlgorithm.SHA512withECDSA;
             this.certs = null;
-            this.f4617in = null;
+            this.in = null;
             this.out = outputStream;
             this.protectionParameter = protectionParameter;
             this.sigKey = null;
@@ -97,7 +95,7 @@ public class BCFKSLoadStoreParameter extends BCLoadStoreParameter {
             this.macAlg = MacAlgorithm.HmacSHA512;
             this.sigAlg = SignatureAlgorithm.SHA512withECDSA;
             this.certs = null;
-            this.f4617in = null;
+            this.in = null;
             this.out = outputStream;
             this.protectionParameter = null;
             this.sigKey = privateKey;
@@ -164,7 +162,7 @@ public class BCFKSLoadStoreParameter extends BCLoadStoreParameter {
     }
 
     private BCFKSLoadStoreParameter(Builder builder) {
-        super(builder.f4617in, builder.out, builder.protectionParameter);
+        super(builder.in, builder.out, builder.protectionParameter);
         this.storeConfig = builder.storeConfig;
         this.encAlg = builder.encAlg;
         this.macAlg = builder.macAlg;

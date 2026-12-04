@@ -1,8 +1,6 @@
 package com.fasterxml.jackson.dataformat.cbor;
 
-import androidx.media3.extractor.p007ts.PsExtractor;
-
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class CBORConstants {
     public static final byte BYTE_ARRAY_2_ELEMENTS = -126;
     public static final byte BYTE_ARRAY_INDEFINITE = -97;
@@ -62,7 +60,7 @@ public final class CBORConstants {
         for (int i2 = 128; i2 < 256; i2++) {
             if ((i2 & 224) == 192) {
                 i = 1;
-            } else if ((i2 & PsExtractor.VIDEO_STREAM_MASK) == 224) {
+            } else if ((i2 & 240) == 224) {
                 i = 2;
             } else {
                 i = (i2 & 248) == 240 ? 3 : -1;

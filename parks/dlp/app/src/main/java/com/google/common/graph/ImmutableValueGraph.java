@@ -1,6 +1,5 @@
 package com.google.common.graph;
 
-import androidx.exifinterface.media.ExifInterface;
 import com.google.common.annotations.Beta;
 import com.google.common.base.Function;
 import com.google.common.base.Preconditions;
@@ -12,8 +11,8 @@ import java.util.Objects;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
-@Immutable(containerOf = {"N", ExifInterface.GPS_MEASUREMENT_INTERRUPTED})
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
+@Immutable(containerOf = {"N", "V"})
 @Beta
 public final class ImmutableValueGraph<N, V> extends StandardValueGraph {
     @Override // com.google.common.graph.StandardValueGraph, com.google.common.graph.BaseGraph, com.google.common.graph.Graph

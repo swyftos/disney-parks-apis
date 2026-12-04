@@ -10,7 +10,7 @@ import com.urbanairship.Autopilot;
 import com.urbanairship.UALog;
 import com.urbanairship.UAirship;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class LocaleChangeReceiver extends BroadcastReceiver {
     @Override // android.content.BroadcastReceiver
@@ -19,7 +19,7 @@ public class LocaleChangeReceiver extends BroadcastReceiver {
             return;
         }
         if (!UAirship.isTakingOff() && !UAirship.isFlying()) {
-            UALog.m1744e("LocaleChangedReceiver - unable to receive intent, takeOff not called.", new Object[0]);
+            UALog.e("LocaleChangedReceiver - unable to receive intent, takeOff not called.", new Object[0]);
         } else {
             Autopilot.automaticTakeOff(context);
             UAirship.shared().getLocaleManager().onDeviceLocaleChanged();

@@ -1,6 +1,6 @@
 package com.tagcommander.lib.core;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class TCCoreConstants {
     public static final String IAB_TRANSLATE_FILE_PREFIX = "purposes-";
     public static String TCN_BLUETOOTH = "bluetooth";

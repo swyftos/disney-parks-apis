@@ -4,10 +4,9 @@ import ch.qos.logback.classic.LoggerContext;
 import ch.qos.logback.classic.encoder.PatternLayoutEncoder;
 import ch.qos.logback.core.status.InfoStatus;
 import ch.qos.logback.core.status.StatusManager;
-import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class BasicLogcatConfigurator {
     public static void configure(LoggerContext loggerContext) {
         StatusManager statusManager = loggerContext.getStatusManager();
@@ -23,7 +22,7 @@ public class BasicLogcatConfigurator {
         patternLayoutEncoder.start();
         logcatAppender.setEncoder(patternLayoutEncoder);
         logcatAppender.start();
-        loggerContext.getLogger(Logger.ROOT_LOGGER_NAME).addAppender(logcatAppender);
+        loggerContext.m96getLogger("ROOT").addAppender(logcatAppender);
     }
 
     public static void configureDefaultContext() {

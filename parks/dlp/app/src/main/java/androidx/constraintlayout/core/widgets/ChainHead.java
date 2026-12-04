@@ -1,9 +1,8 @@
 package androidx.constraintlayout.core.widgets;
 
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.ArrayList;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class ChainHead {
     private boolean mDefined;
     protected ConstraintWidget mFirst;
@@ -22,7 +21,7 @@ public class ChainHead {
     private int mOrientation;
     int mTotalMargins;
     int mTotalSize;
-    protected float mTotalWeight = BitmapDescriptorFactory.HUE_RED;
+    protected float mTotalWeight = 0.0f;
     int mVisibleWidgets;
     protected ArrayList<ConstraintWidget> mWeightedMatchConstraintsWidgets;
     protected int mWidgetsCount;
@@ -77,11 +76,11 @@ public class ChainHead {
                     if (i5 == 0 || i5 == 3 || i5 == 2) {
                         this.mWidgetsMatchCount++;
                         float f = constraintWidget.mWeight[i4];
-                        if (f > BitmapDescriptorFactory.HUE_RED) {
+                        if (f > 0.0f) {
                             this.mTotalWeight += f;
                         }
                         if (isMatchConstraintEqualityCandidate(constraintWidget, i4)) {
-                            if (f < BitmapDescriptorFactory.HUE_RED) {
+                            if (f < 0.0f) {
                                 this.mHasUndefinedWeights = true;
                             } else {
                                 this.mHasDefinedWeights = true;
@@ -107,7 +106,7 @@ public class ChainHead {
                     } else if (constraintWidget.mMatchConstraintDefaultHeight != 0 || constraintWidget.mMatchConstraintMinHeight != 0 || constraintWidget.mMatchConstraintMaxHeight != 0) {
                         this.mOptimizable = false;
                     }
-                    if (constraintWidget.mDimensionRatio != BitmapDescriptorFactory.HUE_RED) {
+                    if (constraintWidget.mDimensionRatio != 0.0f) {
                         this.mOptimizable = false;
                         this.mHasRatio = true;
                     }

@@ -15,7 +15,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public interface Renderer extends PlayerMessage.Target {
     public static final long DEFAULT_DURATION_TO_PROGRESS_US = 10000;
@@ -68,7 +68,7 @@ public interface Renderer extends PlayerMessage.Target {
     RendererCapabilities getCapabilities();
 
     default long getDurationToProgressUs(long j, long j2) {
-        return 10000L;
+        return DEFAULT_DURATION_TO_PROGRESS_US;
     }
 
     @Nullable

@@ -2,7 +2,7 @@ package com.bumptech.glide.request;
 
 import androidx.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class ErrorRequestCoordinator implements RequestCoordinator, Request {
     private volatile Request error;
     private RequestCoordinator.RequestState errorState;

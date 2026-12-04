@@ -6,7 +6,7 @@ import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.bridge.ReadableMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class RNShare extends NativeRNShareSpec {
     private final RNShareImpl delegate;
 
@@ -15,7 +15,7 @@ public class RNShare extends NativeRNShareSpec {
         this.delegate = new RNShareImpl(reactApplicationContext);
     }
 
-    @Override // cl.json.NativeRNShareSpec, com.facebook.react.bridge.NativeModule
+    @Override // cl.json.NativeRNShareSpec
     @NonNull
     public String getName() {
         return "RNShare";

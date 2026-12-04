@@ -23,7 +23,6 @@ import androidx.annotation.StringRes;
 import androidx.annotation.StyleRes;
 import androidx.annotation.XmlRes;
 import androidx.core.view.ViewCompat;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.R;
 import com.google.android.material.animation.AnimationUtils;
 import com.google.android.material.internal.TextDrawableHelper;
@@ -37,9 +36,8 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.ref.WeakReference;
 import java.text.NumberFormat;
 import java.util.Locale;
-import org.slf4j.Marker;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @OptIn(markerClass = {ExperimentalBadgeUtils.class})
 public class BadgeDrawable extends Drawable implements TextDrawableHelper.TextDrawableDelegate {
     public static final int BADGE_CONTENT_NOT_TRUNCATED = -2;
@@ -701,7 +699,7 @@ public class BadgeDrawable extends Drawable implements TextDrawableHelper.TextDr
             verticalOffsetWithoutText = this.state.getVerticalOffsetWithText();
             Context context = (Context) this.contextRef.get();
             if (context != null) {
-                verticalOffsetWithoutText = AnimationUtils.lerp(verticalOffsetWithoutText, verticalOffsetWithoutText - this.state.getLargeFontVerticalOffsetAdjustment(), AnimationUtils.lerp(BitmapDescriptorFactory.HUE_RED, 1.0f, 0.3f, 1.0f, MaterialResources.getFontScale(context) - 1.0f));
+                verticalOffsetWithoutText = AnimationUtils.lerp(verticalOffsetWithoutText, verticalOffsetWithoutText - this.state.getLargeFontVerticalOffsetAdjustment(), AnimationUtils.lerp(0.0f, 1.0f, 0.3f, 1.0f, MaterialResources.getFontScale(context) - 1.0f));
             }
         }
         if (this.state.offsetAlignmentMode == 0) {
@@ -798,16 +796,16 @@ public class BadgeDrawable extends Drawable implements TextDrawableHelper.TextDr
         float leftCutOff = getLeftCutOff(customBadgeParent, x);
         float bottomCutOff = getBottomCutOff(customBadgeParent, y);
         float rightCutoff = getRightCutoff(customBadgeParent, x);
-        if (topCutOff < BitmapDescriptorFactory.HUE_RED) {
+        if (topCutOff < 0.0f) {
             this.badgeCenterY += Math.abs(topCutOff);
         }
-        if (leftCutOff < BitmapDescriptorFactory.HUE_RED) {
+        if (leftCutOff < 0.0f) {
             this.badgeCenterX += Math.abs(leftCutOff);
         }
-        if (bottomCutOff > BitmapDescriptorFactory.HUE_RED) {
+        if (bottomCutOff > 0.0f) {
             this.badgeCenterY -= Math.abs(bottomCutOff);
         }
-        if (rightCutoff > BitmapDescriptorFactory.HUE_RED) {
+        if (rightCutoff > 0.0f) {
             this.badgeCenterX -= Math.abs(rightCutoff);
         }
     }
@@ -822,14 +820,14 @@ public class BadgeDrawable extends Drawable implements TextDrawableHelper.TextDr
 
     private float getBottomCutOff(View view, float f) {
         if (!(view.getParent() instanceof View)) {
-            return BitmapDescriptorFactory.HUE_RED;
+            return 0.0f;
         }
         return ((this.badgeCenterY + this.halfBadgeHeight) - (((View) view.getParent()).getHeight() - view.getY())) + f;
     }
 
     private float getRightCutoff(View view, float f) {
         if (!(view.getParent() instanceof View)) {
-            return BitmapDescriptorFactory.HUE_RED;
+            return 0.0f;
         }
         return ((this.badgeCenterX + this.halfBadgeWidth) - (((View) view.getParent()).getWidth() - view.getX())) + f;
     }
@@ -879,7 +877,7 @@ public class BadgeDrawable extends Drawable implements TextDrawableHelper.TextDr
         if (context == null) {
             return "";
         }
-        return String.format(this.state.getNumberLocale(), context.getString(R.string.mtrl_exceed_max_badge_number_suffix), Integer.valueOf(this.maxBadgeNumber), Marker.ANY_NON_NULL_MARKER);
+        return String.format(this.state.getNumberLocale(), context.getString(R.string.mtrl_exceed_max_badge_number_suffix), Integer.valueOf(this.maxBadgeNumber), "+");
     }
 
     private void onBadgeContentUpdated() {

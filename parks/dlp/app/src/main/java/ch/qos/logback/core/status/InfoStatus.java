@@ -1,6 +1,6 @@
 package ch.qos.logback.core.status;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class InfoStatus extends StatusBase {
     public InfoStatus(String str, Object obj) {
         super(0, str, obj);

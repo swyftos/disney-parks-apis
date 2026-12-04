@@ -40,7 +40,7 @@ import org.bouncycastle.x509.X509CertPairStoreSelector;
 import org.bouncycastle.x509.X509CertStoreSelector;
 import org.bouncycastle.x509.X509CertificatePair;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class LDAPStoreHelper {
     private static String LDAP_PROVIDER = "com.sun.jndi.ldap.LdapCtxFactory";
     private static String REFERRALS_IGNORE = "ignore";
@@ -250,15 +250,15 @@ public class LDAPStoreHelper {
                     X509CertPairParser x509CertPairParser = new X509CertPairParser();
                     x509CertPairParser.engineInit(new ByteArrayInputStream((byte[]) list.get(i)));
                     x509CertificatePair = (X509CertificatePair) x509CertPairParser.engineRead();
-                } catch (StreamParsingException unused) {
-                    int i2 = i + 1;
-                    i = i2;
-                    x509CertificatePair = new X509CertificatePair(new CertificatePair(Certificate.getInstance(new ASN1InputStream((byte[]) list.get(i)).readObject()), Certificate.getInstance(new ASN1InputStream((byte[]) list.get(i2)).readObject())));
+                } catch (IOException | CertificateParsingException unused) {
                 }
-                if (x509CertPairStoreSelector.match(x509CertificatePair)) {
-                    hashSet.add(x509CertificatePair);
-                }
-            } catch (IOException | CertificateParsingException unused2) {
+            } catch (StreamParsingException unused2) {
+                int i2 = i + 1;
+                i = i2;
+                x509CertificatePair = new X509CertificatePair(new CertificatePair(Certificate.getInstance(new ASN1InputStream((byte[]) list.get(i)).readObject()), Certificate.getInstance(new ASN1InputStream((byte[]) list.get(i2)).readObject())));
+            }
+            if (x509CertPairStoreSelector.match(x509CertificatePair)) {
+                hashSet.add(x509CertificatePair);
             }
             i++;
         }
@@ -364,33 +364,33 @@ public class LDAPStoreHelper {
         }
         ArrayList arrayList = new ArrayList();
         try {
-            dirContextConnectLDAP = connectLDAP();
-            SearchControls searchControls = new SearchControls();
-            searchControls.setSearchScope(2);
-            searchControls.setCountLimit(0L);
-            searchControls.setReturningAttributes(strArr2);
-            NamingEnumeration namingEnumerationSearch = dirContextConnectLDAP.search(this.params.getBaseDN(), str7, searchControls);
-            while (namingEnumerationSearch.hasMoreElements()) {
-                NamingEnumeration all = ((Attribute) ((SearchResult) namingEnumerationSearch.next()).getAttributes().getAll().next()).getAll();
-                while (all.hasMore()) {
-                    arrayList.add(all.next());
+            try {
+                dirContextConnectLDAP = connectLDAP();
+                SearchControls searchControls = new SearchControls();
+                searchControls.setSearchScope(2);
+                searchControls.setCountLimit(0L);
+                searchControls.setReturningAttributes(strArr2);
+                NamingEnumeration namingEnumerationSearch = dirContextConnectLDAP.search(this.params.getBaseDN(), str7, searchControls);
+                while (namingEnumerationSearch.hasMoreElements()) {
+                    NamingEnumeration all = ((Attribute) ((SearchResult) namingEnumerationSearch.next()).getAttributes().getAll().next()).getAll();
+                    while (all.hasMore()) {
+                        arrayList.add(all.next());
+                    }
                 }
-            }
-            addToCache(str7, arrayList);
-        } catch (NamingException unused) {
-            if (dirContextConnectLDAP != null) {
-            }
-            return arrayList;
-        } catch (Throwable th) {
-            if (dirContextConnectLDAP != null) {
-                try {
-                    dirContextConnectLDAP.close();
-                } catch (Exception unused2) {
+                addToCache(str7, arrayList);
+            } catch (NamingException unused) {
+                if (dirContextConnectLDAP != null) {
                 }
+                return arrayList;
+            } catch (Throwable th) {
+                if (dirContextConnectLDAP != null) {
+                    try {
+                        dirContextConnectLDAP.close();
+                    } catch (Exception unused2) {
+                    }
+                }
+                throw th;
             }
-            throw th;
-        }
-        try {
             dirContextConnectLDAP.close();
         } catch (Exception unused3) {
         }

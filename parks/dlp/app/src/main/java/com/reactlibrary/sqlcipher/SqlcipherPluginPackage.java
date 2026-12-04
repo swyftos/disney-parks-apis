@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class SqlcipherPluginPackage implements ReactPackage {
     public SqlcipherPluginPackage(Activity activity) {
         this();
@@ -20,7 +20,6 @@ public class SqlcipherPluginPackage implements ReactPackage {
         System.loadLibrary("sqlcipher");
     }
 
-    @Override // com.facebook.react.ReactPackage
     public List<NativeModule> createNativeModules(ReactApplicationContext reactApplicationContext) {
         ArrayList arrayList = new ArrayList();
         arrayList.add(new SqlcipherPlugin(reactApplicationContext));
@@ -31,7 +30,6 @@ public class SqlcipherPluginPackage implements ReactPackage {
         return Collections.emptyList();
     }
 
-    @Override // com.facebook.react.ReactPackage
     public List<ViewManager> createViewManagers(ReactApplicationContext reactApplicationContext) {
         return Collections.emptyList();
     }

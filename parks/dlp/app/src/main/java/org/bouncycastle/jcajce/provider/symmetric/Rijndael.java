@@ -1,5 +1,6 @@
 package org.bouncycastle.jcajce.provider.symmetric;
 
+import org.bouncycastle.asn1.eac.CertificateHolderAuthorization;
 import org.bouncycastle.crypto.BlockCipher;
 import org.bouncycastle.crypto.CipherKeyGenerator;
 import org.bouncycastle.crypto.engines.RijndaelEngine;
@@ -10,7 +11,7 @@ import org.bouncycastle.jcajce.provider.symmetric.util.BlockCipherProvider;
 import org.bouncycastle.jcajce.provider.symmetric.util.IvAlgorithmParameters;
 import org.bouncycastle.jcajce.provider.util.AlgorithmProvider;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class Rijndael {
 
     public static class AlgParams extends IvAlgorithmParameters {
@@ -33,7 +34,7 @@ public final class Rijndael {
 
     public static class KeyGen extends BaseKeyGenerator {
         public KeyGen() {
-            super("Rijndael", 192, new CipherKeyGenerator());
+            super("Rijndael", CertificateHolderAuthorization.CVCA, new CipherKeyGenerator());
         }
     }
 

@@ -14,7 +14,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class DrmInitData implements Comparator<SchemeData>, Parcelable {
     public static final Parcelable.Creator<DrmInitData> CREATOR = new Parcelable.Creator() { // from class: androidx.media3.common.DrmInitData.1
@@ -144,7 +144,7 @@ public final class DrmInitData implements Comparator<SchemeData>, Parcelable {
 
     @Override // java.util.Comparator
     public int compare(SchemeData schemeData, SchemeData schemeData2) {
-        UUID uuid = C0740C.UUID_NIL;
+        UUID uuid = C.UUID_NIL;
         if (uuid.equals(schemeData.uuid)) {
             return uuid.equals(schemeData2.uuid) ? 0 : 1;
         }
@@ -212,7 +212,7 @@ public final class DrmInitData implements Comparator<SchemeData>, Parcelable {
         }
 
         public boolean matches(UUID uuid) {
-            return C0740C.UUID_NIL.equals(this.uuid) || uuid.equals(this.uuid);
+            return C.UUID_NIL.equals(this.uuid) || uuid.equals(this.uuid);
         }
 
         public boolean canReplace(SchemeData schemeData) {

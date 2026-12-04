@@ -1,6 +1,6 @@
 package org.apache.commons.lang3;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class SerializationException extends RuntimeException {
     private static final long serialVersionUID = 4029025366392702726L;
 

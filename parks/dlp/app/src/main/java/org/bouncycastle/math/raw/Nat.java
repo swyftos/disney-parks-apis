@@ -2,9 +2,10 @@ package org.bouncycastle.math.raw;
 
 import java.math.BigInteger;
 import org.bouncycastle.asn1.cmc.BodyPartID;
+import org.bouncycastle.asn1.cmp.PKIFailureInfo;
 import org.bouncycastle.util.Pack;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class Nat {
     public static int add(int i, int[] iArr, int[] iArr2, int[] iArr3) {
         long j = 0;
@@ -239,7 +240,7 @@ public abstract class Nat {
 
     public static int compare(int i, int[] iArr, int i2, int[] iArr2, int i3) {
         for (int i4 = i - 1; i4 >= 0; i4--) {
-            int i5 = iArr[i2 + i4] ^ Integer.MIN_VALUE;
+            int i5 = iArr[i2 + i4] ^ PKIFailureInfo.systemUnavail;
             int i6 = Integer.MIN_VALUE ^ iArr2[i3 + i4];
             if (i5 < i6) {
                 return -1;
@@ -253,7 +254,7 @@ public abstract class Nat {
 
     public static int compare(int i, int[] iArr, int[] iArr2) {
         for (int i2 = i - 1; i2 >= 0; i2--) {
-            int i3 = iArr[i2] ^ Integer.MIN_VALUE;
+            int i3 = iArr[i2] ^ PKIFailureInfo.systemUnavail;
             int i4 = Integer.MIN_VALUE ^ iArr2[i2];
             if (i3 < i4) {
                 return -1;
@@ -386,8 +387,7 @@ public abstract class Nat {
         return zGte;
     }
 
-    /* JADX INFO: renamed from: eq */
-    public static boolean m2099eq(int i, int[] iArr, int[] iArr2) {
+    public static boolean eq(int i, int[] iArr, int[] iArr2) {
         for (int i2 = i - 1; i2 >= 0; i2--) {
             if (iArr[i2] != iArr2[i2]) {
                 return false;
@@ -486,7 +486,7 @@ public abstract class Nat {
 
     public static boolean gte(int i, int[] iArr, int i2, int[] iArr2, int i3) {
         for (int i4 = i - 1; i4 >= 0; i4--) {
-            int i5 = iArr[i2 + i4] ^ Integer.MIN_VALUE;
+            int i5 = iArr[i2 + i4] ^ PKIFailureInfo.systemUnavail;
             int i6 = Integer.MIN_VALUE ^ iArr2[i3 + i4];
             if (i5 < i6) {
                 return false;
@@ -500,7 +500,7 @@ public abstract class Nat {
 
     public static boolean gte(int i, int[] iArr, int[] iArr2) {
         for (int i2 = i - 1; i2 >= 0; i2--) {
-            int i3 = iArr[i2] ^ Integer.MIN_VALUE;
+            int i3 = iArr[i2] ^ PKIFailureInfo.systemUnavail;
             int i4 = Integer.MIN_VALUE ^ iArr2[i2];
             if (i3 < i4) {
                 return false;

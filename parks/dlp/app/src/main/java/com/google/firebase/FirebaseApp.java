@@ -12,7 +12,7 @@ import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import androidx.collection.ArrayMap;
 import androidx.core.os.UserManagerCompat;
 import com.google.android.gms.common.annotation.KeepForSdk;
@@ -44,9 +44,8 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
-import org.slf4j.Marker;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class FirebaseApp {
 
     @NonNull
@@ -242,7 +241,7 @@ public class FirebaseApp {
         this.options = (FirebaseOptions) Preconditions.checkNotNull(firebaseOptions);
         List<ComponentRegistrar> listDiscover = ComponentDiscovery.forContext(context, ComponentDiscoveryService.class).discover();
         String strDetectVersion = KotlinDetector.detectVersion();
-        this.componentRuntime = new ComponentRuntime(UI_EXECUTOR, listDiscover, (Component<?>[]) new Component[]{Component.m1674of(context, Context.class, new Class[0]), Component.m1674of(this, FirebaseApp.class, new Class[0]), Component.m1674of(firebaseOptions, FirebaseOptions.class, new Class[0]), LibraryVersionComponent.create("fire-android", ""), LibraryVersionComponent.create("fire-core", BuildConfig.VERSION_NAME), strDetectVersion != null ? LibraryVersionComponent.create("kotlin", strDetectVersion) : null, DefaultUserAgentPublisher.component(), DefaultHeartBeatInfo.component()});
+        this.componentRuntime = new ComponentRuntime(UI_EXECUTOR, listDiscover, (Component<?>[]) new Component[]{Component.of(context, Context.class, new Class[0]), Component.of(this, FirebaseApp.class, new Class[0]), Component.of(firebaseOptions, FirebaseOptions.class, new Class[0]), LibraryVersionComponent.create("fire-android", ""), LibraryVersionComponent.create("fire-core", BuildConfig.VERSION_NAME), strDetectVersion != null ? LibraryVersionComponent.create("kotlin", strDetectVersion) : null, DefaultUserAgentPublisher.component(), DefaultHeartBeatInfo.component()});
         this.dataCollectionConfigStorage = new Lazy(FirebaseApp$$Lambda$1.lambdaFactory$(this, context));
     }
 
@@ -286,7 +285,7 @@ public class FirebaseApp {
 
     @KeepForSdk
     public String getPersistenceKey() {
-        return Base64Utils.encodeUrlSafeNoPadding(getName().getBytes(Charset.defaultCharset())) + Marker.ANY_NON_NULL_MARKER + Base64Utils.encodeUrlSafeNoPadding(getOptions().getApplicationId().getBytes(Charset.defaultCharset()));
+        return Base64Utils.encodeUrlSafeNoPadding(getName().getBytes(Charset.defaultCharset())) + "+" + Base64Utils.encodeUrlSafeNoPadding(getOptions().getApplicationId().getBytes(Charset.defaultCharset()));
     }
 
     @KeepForSdk
@@ -319,7 +318,7 @@ public class FirebaseApp {
 
     @KeepForSdk
     public static String getPersistenceKey(String str, FirebaseOptions firebaseOptions) {
-        return Base64Utils.encodeUrlSafeNoPadding(str.getBytes(Charset.defaultCharset())) + Marker.ANY_NON_NULL_MARKER + Base64Utils.encodeUrlSafeNoPadding(firebaseOptions.getApplicationId().getBytes(Charset.defaultCharset()));
+        return Base64Utils.encodeUrlSafeNoPadding(str.getBytes(Charset.defaultCharset())) + "+" + Base64Utils.encodeUrlSafeNoPadding(firebaseOptions.getApplicationId().getBytes(Charset.defaultCharset()));
     }
 
     private static List getAllAppNames() {
@@ -363,7 +362,7 @@ public class FirebaseApp {
         public static void ensureReceiverRegistered(Context context) {
             if (INSTANCE.get() == null) {
                 UserUnlockReceiver userUnlockReceiver = new UserUnlockReceiver(context);
-                if (PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(INSTANCE, null, userUnlockReceiver)) {
+                if (PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(INSTANCE, (Object) null, userUnlockReceiver)) {
                     context.registerReceiver(userUnlockReceiver, new IntentFilter("android.intent.action.USER_UNLOCKED"));
                 }
             }
@@ -401,7 +400,7 @@ public class FirebaseApp {
                 Application application = (Application) context.getApplicationContext();
                 if (INSTANCE.get() == null) {
                     GlobalBackgroundStateListener globalBackgroundStateListener = new GlobalBackgroundStateListener();
-                    if (PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(INSTANCE, null, globalBackgroundStateListener)) {
+                    if (PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(INSTANCE, (Object) null, globalBackgroundStateListener)) {
                         BackgroundDetector.initialize(application);
                         BackgroundDetector.getInstance().addListener(globalBackgroundStateListener);
                     }
@@ -409,7 +408,6 @@ public class FirebaseApp {
             }
         }
 
-        @Override // com.google.android.gms.common.api.internal.BackgroundDetector.BackgroundStateChangeListener
         public void onBackgroundStateChanged(boolean z) {
             synchronized (FirebaseApp.LOCK) {
                 try {

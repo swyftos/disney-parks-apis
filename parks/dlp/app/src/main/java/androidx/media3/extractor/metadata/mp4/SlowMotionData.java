@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class SlowMotionData implements Metadata.Entry {
     public static final Parcelable.Creator<SlowMotionData> CREATOR = new Parcelable.Creator() { // from class: androidx.media3.extractor.metadata.mp4.SlowMotionData.1
@@ -91,7 +91,7 @@ public final class SlowMotionData implements Metadata.Entry {
         }
 
         public int hashCode() {
-            return Objects.hashCode(Long.valueOf(this.startTimeMs), Long.valueOf(this.endTimeMs), Integer.valueOf(this.speedDivisor));
+            return Objects.hashCode(new Object[]{Long.valueOf(this.startTimeMs), Long.valueOf(this.endTimeMs), Integer.valueOf(this.speedDivisor)});
         }
 
         @Override // android.os.Parcelable

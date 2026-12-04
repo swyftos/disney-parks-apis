@@ -1,13 +1,13 @@
 package com.google.android.material.color.utilities;
 
 import androidx.annotation.RestrictTo;
-import androidx.camera.video.AudioStats;
+import com.urbanairship.android.layout.property.Color;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public final class QuantizerWu {
     Box[] cubes;
@@ -127,9 +127,9 @@ public final class QuantizerWu {
         }
         double[] dArr = new double[i];
         Box box = this.cubes[0];
-        box.f3500r1 = 32;
-        box.f3498g1 = 32;
-        box.f3496b1 = 32;
+        box.r1 = 32;
+        box.g1 = 32;
+        box.b1 = 32;
         int i4 = 0;
         int i5 = 1;
         while (i5 < i) {
@@ -152,7 +152,7 @@ public final class QuantizerWu {
                     d = d2;
                 }
             }
-            if (d <= AudioStats.AUDIO_AMPLITUDE_NONE) {
+            if (d <= 0.0d) {
                 i2 = i5 + 1;
                 return new CreateBoxesResult(i, i2);
             }
@@ -171,7 +171,7 @@ public final class QuantizerWu {
             if (iVolume > 0) {
                 int iVolume2 = volume(box, this.momentsR) / iVolume;
                 int iVolume3 = volume(box, this.momentsG) / iVolume;
-                arrayList.add(Integer.valueOf(((volume(box, this.momentsB) / iVolume) & 255) | ((iVolume2 & 255) << 16) | (-16777216) | ((iVolume3 & 255) << 8)));
+                arrayList.add(Integer.valueOf(((volume(box, this.momentsB) / iVolume) & 255) | ((iVolume2 & 255) << 16) | Color.BLACK | ((iVolume3 & 255) << 8)));
             }
         }
         return arrayList;
@@ -181,7 +181,7 @@ public final class QuantizerWu {
         int iVolume = volume(box, this.momentsR);
         int iVolume2 = volume(box, this.momentsG);
         int iVolume3 = volume(box, this.momentsB);
-        return (((((((this.moments[getIndex(box.f3500r1, box.f3498g1, box.f3496b1)] - this.moments[getIndex(box.f3500r1, box.f3498g1, box.f3495b0)]) - this.moments[getIndex(box.f3500r1, box.f3497g0, box.f3496b1)]) + this.moments[getIndex(box.f3500r1, box.f3497g0, box.f3495b0)]) - this.moments[getIndex(box.f3499r0, box.f3498g1, box.f3496b1)]) + this.moments[getIndex(box.f3499r0, box.f3498g1, box.f3495b0)]) + this.moments[getIndex(box.f3499r0, box.f3497g0, box.f3496b1)]) - this.moments[getIndex(box.f3499r0, box.f3497g0, box.f3495b0)]) - (((double) (((iVolume * iVolume) + (iVolume2 * iVolume2)) + (iVolume3 * iVolume3))) / ((double) volume(box, this.weights)));
+        return (((((((this.moments[getIndex(box.r1, box.g1, box.b1)] - this.moments[getIndex(box.r1, box.g1, box.b0)]) - this.moments[getIndex(box.r1, box.g0, box.b1)]) + this.moments[getIndex(box.r1, box.g0, box.b0)]) - this.moments[getIndex(box.r0, box.g1, box.b1)]) + this.moments[getIndex(box.r0, box.g1, box.b0)]) + this.moments[getIndex(box.r0, box.g0, box.b1)]) - this.moments[getIndex(box.r0, box.g0, box.b0)]) - (((double) (((iVolume * iVolume) + (iVolume2 * iVolume2)) + (iVolume3 * iVolume3))) / ((double) volume(box, this.weights)));
     }
 
     Boolean cut(Box box, Box box2) {
@@ -190,11 +190,11 @@ public final class QuantizerWu {
         int iVolume3 = volume(box, this.momentsB);
         int iVolume4 = volume(box, this.weights);
         Direction direction = Direction.RED;
-        MaximizeResult maximizeResultMaximize = maximize(box, direction, box.f3499r0 + 1, box.f3500r1, iVolume, iVolume2, iVolume3, iVolume4);
+        MaximizeResult maximizeResultMaximize = maximize(box, direction, box.r0 + 1, box.r1, iVolume, iVolume2, iVolume3, iVolume4);
         Direction direction2 = Direction.GREEN;
-        MaximizeResult maximizeResultMaximize2 = maximize(box, direction2, box.f3497g0 + 1, box.f3498g1, iVolume, iVolume2, iVolume3, iVolume4);
+        MaximizeResult maximizeResultMaximize2 = maximize(box, direction2, box.g0 + 1, box.g1, iVolume, iVolume2, iVolume3, iVolume4);
         Direction direction3 = Direction.BLUE;
-        MaximizeResult maximizeResultMaximize3 = maximize(box, direction3, box.f3495b0 + 1, box.f3496b1, iVolume, iVolume2, iVolume3, iVolume4);
+        MaximizeResult maximizeResultMaximize3 = maximize(box, direction3, box.b0 + 1, box.b1, iVolume, iVolume2, iVolume3, iVolume4);
         double d = maximizeResultMaximize.maximum;
         double d2 = maximizeResultMaximize2.maximum;
         double d3 = maximizeResultMaximize3.maximum;
@@ -203,53 +203,51 @@ public final class QuantizerWu {
         } else if (maximizeResultMaximize.cutLocation < 0) {
             return Boolean.FALSE;
         }
-        box2.f3500r1 = box.f3500r1;
-        box2.f3498g1 = box.f3498g1;
-        box2.f3496b1 = box.f3496b1;
-        int i = C34991.f3494x8739cebf[direction.ordinal()];
+        box2.r1 = box.r1;
+        box2.g1 = box.g1;
+        box2.b1 = box.b1;
+        int i = AnonymousClass1.$SwitchMap$com$google$android$material$color$utilities$QuantizerWu$Direction[direction.ordinal()];
         if (i == 1) {
             int i2 = maximizeResultMaximize.cutLocation;
-            box.f3500r1 = i2;
-            box2.f3499r0 = i2;
-            box2.f3497g0 = box.f3497g0;
-            box2.f3495b0 = box.f3495b0;
+            box.r1 = i2;
+            box2.r0 = i2;
+            box2.g0 = box.g0;
+            box2.b0 = box.b0;
         } else if (i == 2) {
             int i3 = maximizeResultMaximize2.cutLocation;
-            box.f3498g1 = i3;
-            box2.f3499r0 = box.f3499r0;
-            box2.f3497g0 = i3;
-            box2.f3495b0 = box.f3495b0;
+            box.g1 = i3;
+            box2.r0 = box.r0;
+            box2.g0 = i3;
+            box2.b0 = box.b0;
         } else if (i == 3) {
             int i4 = maximizeResultMaximize3.cutLocation;
-            box.f3496b1 = i4;
-            box2.f3499r0 = box.f3499r0;
-            box2.f3497g0 = box.f3497g0;
-            box2.f3495b0 = i4;
+            box.b1 = i4;
+            box2.r0 = box.r0;
+            box2.g0 = box.g0;
+            box2.b0 = i4;
         }
-        box.vol = (box.f3500r1 - box.f3499r0) * (box.f3498g1 - box.f3497g0) * (box.f3496b1 - box.f3495b0);
-        box2.vol = (box2.f3500r1 - box2.f3499r0) * (box2.f3498g1 - box2.f3497g0) * (box2.f3496b1 - box2.f3495b0);
+        box.vol = (box.r1 - box.r0) * (box.g1 - box.g0) * (box.b1 - box.b0);
+        box2.vol = (box2.r1 - box2.r0) * (box2.g1 - box2.g0) * (box2.b1 - box2.b0);
         return Boolean.TRUE;
     }
 
-    /* JADX INFO: renamed from: com.google.android.material.color.utilities.QuantizerWu$1 */
-    static /* synthetic */ class C34991 {
-
-        /* JADX INFO: renamed from: $SwitchMap$com$google$android$material$color$utilities$QuantizerWu$Direction */
-        static final /* synthetic */ int[] f3494x8739cebf;
+    /* JADX INFO: renamed from: com.google.android.material.color.utilities.QuantizerWu$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
+        static final /* synthetic */ int[] $SwitchMap$com$google$android$material$color$utilities$QuantizerWu$Direction;
 
         static {
             int[] iArr = new int[Direction.values().length];
-            f3494x8739cebf = iArr;
+            $SwitchMap$com$google$android$material$color$utilities$QuantizerWu$Direction = iArr;
             try {
                 iArr[Direction.RED.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f3494x8739cebf[Direction.GREEN.ordinal()] = 2;
+                $SwitchMap$com$google$android$material$color$utilities$QuantizerWu$Direction[Direction.GREEN.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                f3494x8739cebf[Direction.BLUE.ordinal()] = 3;
+                $SwitchMap$com$google$android$material$color$utilities$QuantizerWu$Direction[Direction.BLUE.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
         }
@@ -299,22 +297,22 @@ public final class QuantizerWu {
     }
 
     static int volume(Box box, int[] iArr) {
-        return ((((((iArr[getIndex(box.f3500r1, box.f3498g1, box.f3496b1)] - iArr[getIndex(box.f3500r1, box.f3498g1, box.f3495b0)]) - iArr[getIndex(box.f3500r1, box.f3497g0, box.f3496b1)]) + iArr[getIndex(box.f3500r1, box.f3497g0, box.f3495b0)]) - iArr[getIndex(box.f3499r0, box.f3498g1, box.f3496b1)]) + iArr[getIndex(box.f3499r0, box.f3498g1, box.f3495b0)]) + iArr[getIndex(box.f3499r0, box.f3497g0, box.f3496b1)]) - iArr[getIndex(box.f3499r0, box.f3497g0, box.f3495b0)];
+        return ((((((iArr[getIndex(box.r1, box.g1, box.b1)] - iArr[getIndex(box.r1, box.g1, box.b0)]) - iArr[getIndex(box.r1, box.g0, box.b1)]) + iArr[getIndex(box.r1, box.g0, box.b0)]) - iArr[getIndex(box.r0, box.g1, box.b1)]) + iArr[getIndex(box.r0, box.g1, box.b0)]) + iArr[getIndex(box.r0, box.g0, box.b1)]) - iArr[getIndex(box.r0, box.g0, box.b0)];
     }
 
     static int bottom(Box box, Direction direction, int[] iArr) {
         int i;
         int i2;
-        int i3 = C34991.f3494x8739cebf[direction.ordinal()];
+        int i3 = AnonymousClass1.$SwitchMap$com$google$android$material$color$utilities$QuantizerWu$Direction[direction.ordinal()];
         if (i3 == 1) {
-            i = (-iArr[getIndex(box.f3499r0, box.f3498g1, box.f3496b1)]) + iArr[getIndex(box.f3499r0, box.f3498g1, box.f3495b0)] + iArr[getIndex(box.f3499r0, box.f3497g0, box.f3496b1)];
-            i2 = iArr[getIndex(box.f3499r0, box.f3497g0, box.f3495b0)];
+            i = (-iArr[getIndex(box.r0, box.g1, box.b1)]) + iArr[getIndex(box.r0, box.g1, box.b0)] + iArr[getIndex(box.r0, box.g0, box.b1)];
+            i2 = iArr[getIndex(box.r0, box.g0, box.b0)];
         } else if (i3 == 2) {
-            i = (-iArr[getIndex(box.f3500r1, box.f3497g0, box.f3496b1)]) + iArr[getIndex(box.f3500r1, box.f3497g0, box.f3495b0)] + iArr[getIndex(box.f3499r0, box.f3497g0, box.f3496b1)];
-            i2 = iArr[getIndex(box.f3499r0, box.f3497g0, box.f3495b0)];
+            i = (-iArr[getIndex(box.r1, box.g0, box.b1)]) + iArr[getIndex(box.r1, box.g0, box.b0)] + iArr[getIndex(box.r0, box.g0, box.b1)];
+            i2 = iArr[getIndex(box.r0, box.g0, box.b0)];
         } else if (i3 == 3) {
-            i = (-iArr[getIndex(box.f3500r1, box.f3498g1, box.f3495b0)]) + iArr[getIndex(box.f3500r1, box.f3497g0, box.f3495b0)] + iArr[getIndex(box.f3499r0, box.f3498g1, box.f3495b0)];
-            i2 = iArr[getIndex(box.f3499r0, box.f3497g0, box.f3495b0)];
+            i = (-iArr[getIndex(box.r1, box.g1, box.b0)]) + iArr[getIndex(box.r1, box.g0, box.b0)] + iArr[getIndex(box.r0, box.g1, box.b0)];
+            i2 = iArr[getIndex(box.r0, box.g0, box.b0)];
         } else {
             throw new IllegalArgumentException("unexpected direction " + direction);
         }
@@ -324,16 +322,16 @@ public final class QuantizerWu {
     static int top(Box box, Direction direction, int i, int[] iArr) {
         int i2;
         int i3;
-        int i4 = C34991.f3494x8739cebf[direction.ordinal()];
+        int i4 = AnonymousClass1.$SwitchMap$com$google$android$material$color$utilities$QuantizerWu$Direction[direction.ordinal()];
         if (i4 == 1) {
-            i2 = (iArr[getIndex(i, box.f3498g1, box.f3496b1)] - iArr[getIndex(i, box.f3498g1, box.f3495b0)]) - iArr[getIndex(i, box.f3497g0, box.f3496b1)];
-            i3 = iArr[getIndex(i, box.f3497g0, box.f3495b0)];
+            i2 = (iArr[getIndex(i, box.g1, box.b1)] - iArr[getIndex(i, box.g1, box.b0)]) - iArr[getIndex(i, box.g0, box.b1)];
+            i3 = iArr[getIndex(i, box.g0, box.b0)];
         } else if (i4 == 2) {
-            i2 = (iArr[getIndex(box.f3500r1, i, box.f3496b1)] - iArr[getIndex(box.f3500r1, i, box.f3495b0)]) - iArr[getIndex(box.f3499r0, i, box.f3496b1)];
-            i3 = iArr[getIndex(box.f3499r0, i, box.f3495b0)];
+            i2 = (iArr[getIndex(box.r1, i, box.b1)] - iArr[getIndex(box.r1, i, box.b0)]) - iArr[getIndex(box.r0, i, box.b1)];
+            i3 = iArr[getIndex(box.r0, i, box.b0)];
         } else if (i4 == 3) {
-            i2 = (iArr[getIndex(box.f3500r1, box.f3498g1, i)] - iArr[getIndex(box.f3500r1, box.f3497g0, i)]) - iArr[getIndex(box.f3499r0, box.f3498g1, i)];
-            i3 = iArr[getIndex(box.f3499r0, box.f3497g0, i)];
+            i2 = (iArr[getIndex(box.r1, box.g1, i)] - iArr[getIndex(box.r1, box.g0, i)]) - iArr[getIndex(box.r0, box.g1, i)];
+            i3 = iArr[getIndex(box.r0, box.g0, i)];
         } else {
             throw new IllegalArgumentException("unexpected direction " + direction);
         }
@@ -359,37 +357,25 @@ public final class QuantizerWu {
     }
 
     private static final class Box {
-
-        /* JADX INFO: renamed from: b0 */
-        int f3495b0;
-
-        /* JADX INFO: renamed from: b1 */
-        int f3496b1;
-
-        /* JADX INFO: renamed from: g0 */
-        int f3497g0;
-
-        /* JADX INFO: renamed from: g1 */
-        int f3498g1;
-
-        /* JADX INFO: renamed from: r0 */
-        int f3499r0;
-
-        /* JADX INFO: renamed from: r1 */
-        int f3500r1;
+        int b0;
+        int b1;
+        int g0;
+        int g1;
+        int r0;
+        int r1;
         int vol;
 
         private Box() {
-            this.f3499r0 = 0;
-            this.f3500r1 = 0;
-            this.f3497g0 = 0;
-            this.f3498g1 = 0;
-            this.f3495b0 = 0;
-            this.f3496b1 = 0;
+            this.r0 = 0;
+            this.r1 = 0;
+            this.g0 = 0;
+            this.g1 = 0;
+            this.b0 = 0;
+            this.b1 = 0;
             this.vol = 0;
         }
 
-        /* synthetic */ Box(C34991 c34991) {
+        /* synthetic */ Box(AnonymousClass1 anonymousClass1) {
             this();
         }
     }

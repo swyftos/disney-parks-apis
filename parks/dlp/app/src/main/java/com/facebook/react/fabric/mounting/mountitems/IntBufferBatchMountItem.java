@@ -14,7 +14,7 @@ import com.facebook.react.internal.featureflags.ReactNativeFeatureFlags;
 import com.facebook.react.uimanager.StateWrapper;
 import com.facebook.systrace.Systrace;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @DoNotStrip
 @Nullsafe(Nullsafe.Mode.LOCAL)
 final class IntBufferBatchMountItem implements BatchMountItem {
@@ -72,15 +72,15 @@ final class IntBufferBatchMountItem implements BatchMountItem {
         int i5;
         SurfaceMountingManager surfaceManager = mountingManager.getSurfaceManager(this.mSurfaceId);
         if (surfaceManager == null) {
-            FLog.m1293e(TAG, "Skipping batch of MountItems; no SurfaceMountingManager found for [%d].", Integer.valueOf(this.mSurfaceId));
+            FLog.e(TAG, "Skipping batch of MountItems; no SurfaceMountingManager found for [%d].", Integer.valueOf(this.mSurfaceId));
             return;
         }
         if (surfaceManager.isStopped()) {
-            FLog.m1293e(TAG, "Skipping batch of MountItems; was stopped [%d].", Integer.valueOf(this.mSurfaceId));
+            FLog.e(TAG, "Skipping batch of MountItems; was stopped [%d].", Integer.valueOf(this.mSurfaceId));
             return;
         }
         if (ReactNativeFeatureFlags.enableFabricLogs()) {
-            FLog.m1280d(TAG, "Executing IntBufferBatchMountItem on surface [%d]", Integer.valueOf(this.mSurfaceId));
+            FLog.d(TAG, "Executing IntBufferBatchMountItem on surface [%d]", Integer.valueOf(this.mSurfaceId));
         }
         beginMarkers("mountViews");
         int i6 = 0;
@@ -289,7 +289,7 @@ final class IntBufferBatchMountItem implements BatchMountItem {
                             sb.append(String.format("UPDATE EVENTEMITTER [%d]\n", Integer.valueOf(this.mIntBuffer[i3])));
                             i3++;
                         } else {
-                            FLog.m1291e(TAG, "String so far: " + sb.toString());
+                            FLog.e(TAG, "String so far: " + sb.toString());
                             throw new IllegalArgumentException("Invalid type argument to IntBufferBatchMountItem: " + i7 + " at index: " + i3);
                         }
                         i3 = i2;
@@ -299,17 +299,17 @@ final class IntBufferBatchMountItem implements BatchMountItem {
             }
             return sb.toString();
         } catch (Exception e) {
-            FLog.m1292e(TAG, "Caught exception trying to print", e);
+            FLog.e(TAG, "Caught exception trying to print", e);
             StringBuilder sb2 = new StringBuilder();
             for (int i23 = 0; i23 < this.mIntBufferLen; i23++) {
                 sb2.append(this.mIntBuffer[i23]);
                 sb2.append(", ");
             }
-            FLog.m1291e(TAG, sb2.toString());
+            FLog.e(TAG, sb2.toString());
             for (int i24 = 0; i24 < this.mObjBufferLen; i24++) {
                 String str = TAG;
                 Object obj2 = this.mObjBuffer[i24];
-                FLog.m1291e(str, obj2 != null ? obj2.toString() : "null");
+                FLog.e(str, obj2 != null ? obj2.toString() : "null");
             }
             return "";
         }

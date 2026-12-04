@@ -29,7 +29,7 @@ import com.google.mlkit.common.sdkinternal.model.RemoteModelManagerInterface;
 import java.util.Set;
 import java.util.concurrent.Callable;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class zzg implements RemoteModelManagerInterface {
     private final MlKitContext zza;
     private final zzsh zzb;
@@ -57,7 +57,6 @@ public final class zzg implements RemoteModelManagerInterface {
             }
         });
         return taskCompletionSource.getTask().addOnCompleteListener(new OnCompleteListener() { // from class: com.google.mlkit.common.internal.model.zzc
-            @Override // com.google.android.gms.tasks.OnCompleteListener
             public final void onComplete(Task task) {
                 this.zza.zzc(task);
             }
@@ -68,8 +67,7 @@ public final class zzg implements RemoteModelManagerInterface {
     public final /* bridge */ /* synthetic */ Task download(RemoteModel remoteModel, DownloadConditions downloadConditions) {
         final RemoteModelDownloadManager remoteModelDownloadManagerZze = zze((CustomRemoteModel) remoteModel);
         remoteModelDownloadManagerZze.setDownloadConditions(downloadConditions);
-        return Tasks.forResult(null).onSuccessTask(MLTaskExecutor.workerThreadExecutor(), new SuccessContinuation() { // from class: com.google.mlkit.common.internal.model.zzd
-            @Override // com.google.android.gms.tasks.SuccessContinuation
+        return Tasks.forResult((Object) null).onSuccessTask(MLTaskExecutor.workerThreadExecutor(), new SuccessContinuation() { // from class: com.google.mlkit.common.internal.model.zzd
             public final Task then(Object obj) {
                 return remoteModelDownloadManagerZze.ensureModelDownloaded();
             }
@@ -90,7 +88,6 @@ public final class zzg implements RemoteModelManagerInterface {
                 return this.zza.zza(customRemoteModel);
             }
         }).addOnCompleteListener(new OnCompleteListener() { // from class: com.google.mlkit.common.internal.model.zzf
-            @Override // com.google.android.gms.tasks.OnCompleteListener
             public final void onComplete(Task task) {
                 this.zza.zzd(task);
             }
@@ -104,7 +101,7 @@ public final class zzg implements RemoteModelManagerInterface {
     final /* synthetic */ void zzb(CustomRemoteModel customRemoteModel, TaskCompletionSource taskCompletionSource) {
         try {
             new ModelFileHelper(this.zza).deleteAllModels(ModelType.CUSTOM, (String) Preconditions.checkNotNull(customRemoteModel.getModelName()));
-            taskCompletionSource.setResult(null);
+            taskCompletionSource.setResult((Object) null);
         } catch (RuntimeException e) {
             taskCompletionSource.setException(new MlKitException("Internal error has occurred when executing ML Kit tasks", 13, e));
         }
@@ -114,10 +111,10 @@ public final class zzg implements RemoteModelManagerInterface {
         boolean zIsSuccessful = task.isSuccessful();
         zzmw zzmwVar = new zzmw();
         zzlm zzlmVar = new zzlm();
-        zzlmVar.zzb(zzne.CUSTOM);
+        zzlmVar.zzb(zzne.zzb);
         zzlmVar.zza(Boolean.valueOf(zIsSuccessful));
         zzmwVar.zze(zzlmVar.zzc());
-        this.zzb.zzd(zzsk.zzf(zzmwVar), zzmv.REMOTE_MODEL_DELETE_ON_DEVICE);
+        this.zzb.zzd(zzsk.zzf(zzmwVar), zzmv.zzaZ);
     }
 
     final /* synthetic */ void zzd(Task task) {
@@ -125,9 +122,9 @@ public final class zzg implements RemoteModelManagerInterface {
         bool.booleanValue();
         zzmw zzmwVar = new zzmw();
         zzmh zzmhVar = new zzmh();
-        zzmhVar.zzb(zzne.CUSTOM);
+        zzmhVar.zzb(zzne.zzb);
         zzmhVar.zza(bool);
         zzmwVar.zzg(zzmhVar.zzc());
-        this.zzb.zzd(zzsk.zzf(zzmwVar), zzmv.REMOTE_MODEL_IS_DOWNLOADED);
+        this.zzb.zzd(zzsk.zzf(zzmwVar), zzmv.zzaY);
     }
 }

@@ -12,7 +12,7 @@ import androidx.camera.core.processing.Operation;
 import androidx.camera.core.processing.Packet;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class BitmapEffect implements Operation<Packet<Bitmap>, Packet<Bitmap>> {
     private final InternalImageProcessor mProcessor;
 
@@ -28,6 +28,6 @@ public class BitmapEffect implements Operation<Packet<Bitmap>, Packet<Bitmap>> {
         Bitmap bitmapCreateBitmapFromPlane = ImageUtil.createBitmapFromPlane(outputImage.getPlanes(), outputImage.getWidth(), outputImage.getHeight());
         Exif exif = packet.getExif();
         Objects.requireNonNull(exif);
-        return Packet.m56of(bitmapCreateBitmapFromPlane, exif, packet.getCropRect(), packet.getRotationDegrees(), packet.getSensorToBufferTransform(), packet.getCameraCaptureResult());
+        return Packet.of(bitmapCreateBitmapFromPlane, exif, packet.getCropRect(), packet.getRotationDegrees(), packet.getSensorToBufferTransform(), packet.getCameraCaptureResult());
     }
 }

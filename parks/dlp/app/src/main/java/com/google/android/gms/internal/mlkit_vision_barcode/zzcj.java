@@ -1,6 +1,8 @@
 package com.google.android.gms.internal.mlkit_vision_barcode;
 
-/* JADX INFO: loaded from: classes3.dex */
+import com.fasterxml.jackson.dataformat.cbor.CBORConstants;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 abstract class zzcj {
     static int zza(int i) {
         return (i < 32 ? 4 : 2) * (i + 1);
@@ -39,7 +41,7 @@ abstract class zzcj {
 
     static int zzc(Object obj, int i) {
         if (obj instanceof byte[]) {
-            return ((byte[]) obj)[i] & 255;
+            return ((byte[]) obj)[i] & CBORConstants.BYTE_BREAK;
         }
         return obj instanceof short[] ? (char) ((short[]) obj)[i] : ((int[]) obj)[i];
     }

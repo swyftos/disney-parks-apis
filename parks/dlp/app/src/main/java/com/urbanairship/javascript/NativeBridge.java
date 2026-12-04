@@ -22,6 +22,7 @@ import com.urbanairship.actions.ActionValue;
 import com.urbanairship.actions.DefaultActionRunner;
 import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonValue;
+import com.urbanairship.preferencecenter.data.PreferenceCenterConfig;
 import com.urbanairship.util.UAStringUtil;
 import com.urbanairship.util.UriUtils;
 import java.util.ArrayList;
@@ -33,7 +34,7 @@ import java.util.Map;
 import java.util.concurrent.Executor;
 import org.json.JSONObject;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class NativeBridge {
 
@@ -68,42 +69,42 @@ public class NativeBridge {
             return false;
         }
         Uri uri = Uri.parse(str);
-        if (uri.getHost() == null || !"uairship".equals(uri.getScheme())) {
+        if (uri.getHost() == null || !UA_ACTION_SCHEME.equals(uri.getScheme())) {
             return false;
         }
-        UALog.m1751v("Intercepting: %s", str);
+        UALog.v("Intercepting: %s", new Object[]{str});
         String host = uri.getHost();
         host.hashCode();
         switch (host) {
             case "run-actions":
-                UALog.m1748i("Running run actions command for URL: %s", str);
+                UALog.i("Running run actions command for URL: %s", new Object[]{str});
                 runActions(actionRunRequestExtender, decodeActionArguments(uri, false));
                 return true;
             case "run-action-cb":
-                UALog.m1748i("Running run actions command with callback for URL: %s", str);
+                UALog.i("Running run actions command with callback for URL: %s", new Object[]{str});
                 List<String> pathSegments = uri.getPathSegments();
                 if (pathSegments.size() == 3) {
-                    UALog.m1748i("Action: %s, Args: %s, Callback: %s", pathSegments.get(0), pathSegments.get(1), pathSegments.get(2));
+                    UALog.i("Action: %s, Args: %s, Callback: %s", new Object[]{pathSegments.get(0), pathSegments.get(1), pathSegments.get(2)});
                     runAction(actionRunRequestExtender, javaScriptExecutor, pathSegments.get(0), pathSegments.get(1), pathSegments.get(2));
                 } else {
-                    UALog.m1744e("Unable to run action, invalid number of arguments.", new Object[0]);
+                    UALog.e("Unable to run action, invalid number of arguments.", new Object[0]);
                 }
                 return true;
             case "named_user":
-                UALog.m1748i("Running set Named User command for URL: %s", uri);
+                UALog.i("Running set Named User command for URL: %s", new Object[]{uri});
                 Map<String, List<String>> queryParameters = UriUtils.getQueryParameters(uri);
-                if (queryParameters.get("id") != null) {
-                    setNamedUserCommand(queryParameters.get("id").get(0));
-                } else if (queryParameters.get("id").get(0) == null) {
+                if (queryParameters.get(PreferenceCenterConfig.KEY_ID) != null) {
+                    setNamedUserCommand(queryParameters.get(PreferenceCenterConfig.KEY_ID).get(0));
+                } else if (queryParameters.get(PreferenceCenterConfig.KEY_ID).get(0) == null) {
                     setNamedUserCommand(null);
                 }
                 return true;
             case "run-basic-actions":
-                UALog.m1748i("Running run basic actions command for URL: %s", str);
+                UALog.i("Running run basic actions command for URL: %s", new Object[]{str});
                 runActions(actionRunRequestExtender, decodeActionArguments(uri, true));
                 return true;
             case "close":
-                UALog.m1748i("Running close command for URL: %s", str);
+                UALog.i("Running close command for URL: %s", new Object[]{str});
                 commandDelegate.onClose();
                 return true;
             case "multi":
@@ -123,10 +124,9 @@ public class NativeBridge {
 
     @NonNull
     public Cancelable loadJavaScriptEnvironment(@NonNull final Context context, @NonNull final JavaScriptEnvironment javaScriptEnvironment, @NonNull final JavaScriptExecutor javaScriptExecutor) {
-        UALog.m1748i("Loading Airship Javascript interface.", new Object[0]);
+        UALog.i("Loading Airship Javascript interface.", new Object[0]);
         final PendingResult pendingResult = new PendingResult();
         pendingResult.addResultCallback(Looper.myLooper(), new ResultCallback() { // from class: com.urbanairship.javascript.NativeBridge$$ExternalSyntheticLambda0
-            @Override // com.urbanairship.ResultCallback
             public final void onResult(Object obj) {
                 NativeBridge.lambda$loadJavaScriptEnvironment$0(javaScriptExecutor, (String) obj);
             }
@@ -170,7 +170,6 @@ public class NativeBridge {
     private void runAction(ActionRunRequestExtender actionRunRequestExtender, final JavaScriptExecutor javaScriptExecutor, final String str, String str2, final String str3) {
         try {
             this.actionRunner.run(str, new ActionValue(JsonValue.parseString(str2)), 3, actionRunRequestExtender, new ActionCompletionCallback() { // from class: com.urbanairship.javascript.NativeBridge.1
-                @Override // com.urbanairship.actions.ActionCompletionCallback
                 public void onFinish(ActionArguments actionArguments, ActionResult actionResult) {
                     String message;
                     int status = actionResult.getStatus();
@@ -198,7 +197,7 @@ public class NativeBridge {
                 }
             });
         } catch (JsonException e) {
-            UALog.m1746e(e, "Unable to parse action argument value: %s", str2);
+            UALog.e(e, "Unable to parse action argument value: %s", new Object[]{str2});
             triggerCallback(javaScriptExecutor, "Unable to decode arguments payload", new ActionValue(), str3);
         }
     }
@@ -222,7 +221,7 @@ public class NativeBridge {
         for (String str : queryParameters.keySet()) {
             ArrayList arrayList = new ArrayList();
             if (queryParameters.get(str) == null) {
-                UALog.m1754w("No arguments to decode for actionName: %s", str);
+                UALog.w("No arguments to decode for actionName: %s", new Object[]{str});
                 return null;
             }
             List<String> list = queryParameters.get(str);
@@ -232,7 +231,7 @@ public class NativeBridge {
                         try {
                             jsonValueWrap = JsonValue.wrap(str2);
                         } catch (JsonException e) {
-                            UALog.m1756w(e, "Invalid json. Unable to create action argument " + str + " with args: " + str2, new Object[0]);
+                            UALog.w(e, "Invalid json. Unable to create action argument " + str + " with args: " + str2, new Object[0]);
                             return null;
                         }
                     } else {
@@ -246,7 +245,7 @@ public class NativeBridge {
         if (!map.isEmpty()) {
             return map;
         }
-        UALog.m1754w("Error no action names are present in the actions key set", new Object[0]);
+        UALog.w("Error no action names are present in the actions key set", new Object[0]);
         return null;
     }
 

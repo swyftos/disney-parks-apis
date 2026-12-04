@@ -7,12 +7,12 @@ import ch.qos.logback.core.pattern.Converter;
 import ch.qos.logback.core.pattern.ConverterUtil;
 import ch.qos.logback.core.pattern.parser.Parser;
 import ch.qos.logback.core.spi.ScanException;
-import com.amazonaws.services.p017s3.util.Mimetypes;
+import com.amazonaws.services.s3.util.Mimetypes;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class HTMLLayoutBase<E> extends LayoutBase<E> {
     protected CssBuilder cssBuilder;
     protected Converter<E> head;

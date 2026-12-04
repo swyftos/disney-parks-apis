@@ -3,7 +3,7 @@ package kotlinx.coroutines;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.FunctionReferenceImpl;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 /* synthetic */ class JobSupport$onAwaitInternal$2 extends FunctionReferenceImpl implements Function3 {
     public static final JobSupport$onAwaitInternal$2 INSTANCE = new JobSupport$onAwaitInternal$2();
 
@@ -11,7 +11,6 @@ import kotlin.jvm.internal.FunctionReferenceImpl;
         super(3, JobSupport.class, "onAwaitInternalProcessResFunc", "onAwaitInternalProcessResFunc(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", 0);
     }
 
-    @Override // kotlin.jvm.functions.Function3
     public final Object invoke(JobSupport jobSupport, Object obj, Object obj2) {
         return jobSupport.onAwaitInternalProcessResFunc(obj, obj2);
     }

@@ -1,6 +1,6 @@
 package com.google.protobuf;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class ExtensionSchemas {
     private static final ExtensionSchema LITE_SCHEMA = new ExtensionSchemaLite();
     private static final ExtensionSchema FULL_SCHEMA = loadSchemaForFullRuntime();

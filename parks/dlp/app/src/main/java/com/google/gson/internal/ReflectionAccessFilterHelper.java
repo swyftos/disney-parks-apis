@@ -6,7 +6,7 @@ import java.lang.reflect.Method;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ReflectionAccessFilterHelper {
     public static boolean isJavaType(Class<?> cls) {
         return isJavaType(cls.getName());

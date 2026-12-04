@@ -1,6 +1,6 @@
 package org.bouncycastle.dvcs;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class DVCSException extends Exception {
     private static final long serialVersionUID = 389345256020131488L;
     private Throwable cause;

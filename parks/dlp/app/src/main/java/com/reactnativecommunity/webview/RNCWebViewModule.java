@@ -8,7 +8,7 @@ import com.facebook.react.bridge.Promise;
 import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.module.annotations.ReactModule;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @ReactModule(name = "RNCWebViewModule")
 public class RNCWebViewModule extends NativeRNCWebViewModuleSpec {
     private final RNCWebViewModuleImpl mRNCWebViewModuleImpl;
@@ -48,7 +48,7 @@ public class RNCWebViewModule extends NativeRNCWebViewModuleSpec {
         return this.mRNCWebViewModuleImpl.grantFileDownloaderPermissions(str, str2);
     }
 
-    @Override // com.reactnativecommunity.webview.NativeRNCWebViewModuleSpec, com.facebook.react.bridge.NativeModule
+    @Override // com.reactnativecommunity.webview.NativeRNCWebViewModuleSpec
     @NonNull
     public String getName() {
         return "RNCWebViewModule";

@@ -9,11 +9,9 @@ import org.bouncycastle.crypto.params.KeyParameter;
 import org.bouncycastle.crypto.params.ParametersWithRandom;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class DSTU7624WrapEngine implements Wrapper {
-
-    /* JADX INFO: renamed from: B */
-    private byte[] f4361B;
+    private byte[] B;
     private ArrayList Btemp;
     private byte[] checkSumArray;
     private DSTU7624Engine engine;
@@ -24,7 +22,7 @@ public class DSTU7624WrapEngine implements Wrapper {
     public DSTU7624WrapEngine(int i) {
         DSTU7624Engine dSTU7624Engine = new DSTU7624Engine(i);
         this.engine = dSTU7624Engine;
-        this.f4361B = new byte[dSTU7624Engine.getBlockSize() / 2];
+        this.B = new byte[dSTU7624Engine.getBlockSize() / 2];
         this.checkSumArray = new byte[this.engine.getBlockSize()];
         this.zeroArray = new byte[this.engine.getBlockSize()];
         this.Btemp = new ArrayList();
@@ -128,7 +126,7 @@ public class DSTU7624WrapEngine implements Wrapper {
         int blockSize2 = this.engine.getBlockSize() + i2;
         byte[] bArr2 = new byte[blockSize2];
         System.arraycopy(bArr, i, bArr2, 0, i2);
-        System.arraycopy(bArr2, 0, this.f4361B, 0, this.engine.getBlockSize() / 2);
+        System.arraycopy(bArr2, 0, this.B, 0, this.engine.getBlockSize() / 2);
         this.Btemp.clear();
         int blockSize3 = blockSize2 - (this.engine.getBlockSize() / 2);
         int blockSize4 = this.engine.getBlockSize() / 2;
@@ -141,7 +139,7 @@ public class DSTU7624WrapEngine implements Wrapper {
         }
         int i5 = 0;
         while (i5 < i4) {
-            System.arraycopy(this.f4361B, 0, bArr2, 0, this.engine.getBlockSize() / 2);
+            System.arraycopy(this.B, 0, bArr2, 0, this.engine.getBlockSize() / 2);
             System.arraycopy(this.Btemp.get(0), 0, bArr2, this.engine.getBlockSize() / 2, this.engine.getBlockSize() / 2);
             this.engine.processBlock(bArr2, 0, bArr2, 0);
             i5++;
@@ -150,13 +148,13 @@ public class DSTU7624WrapEngine implements Wrapper {
                 int blockSize5 = (this.engine.getBlockSize() / 2) + i6;
                 bArr2[blockSize5] = (byte) (bArr2[blockSize5] ^ this.intArray[i6]);
             }
-            System.arraycopy(bArr2, this.engine.getBlockSize() / 2, this.f4361B, 0, this.engine.getBlockSize() / 2);
+            System.arraycopy(bArr2, this.engine.getBlockSize() / 2, this.B, 0, this.engine.getBlockSize() / 2);
             for (int i7 = 2; i7 < blockSize; i7++) {
                 System.arraycopy(this.Btemp.get(i7 - 1), 0, this.Btemp.get(i7 - 2), 0, this.engine.getBlockSize() / 2);
             }
             System.arraycopy(bArr2, 0, this.Btemp.get(blockSize - 2), 0, this.engine.getBlockSize() / 2);
         }
-        System.arraycopy(this.f4361B, 0, bArr2, 0, this.engine.getBlockSize() / 2);
+        System.arraycopy(this.B, 0, bArr2, 0, this.engine.getBlockSize() / 2);
         int blockSize6 = this.engine.getBlockSize() / 2;
         for (int i8 = 0; i8 < i3; i8++) {
             System.arraycopy(this.Btemp.get(i8), 0, bArr2, blockSize6, this.engine.getBlockSize() / 2);

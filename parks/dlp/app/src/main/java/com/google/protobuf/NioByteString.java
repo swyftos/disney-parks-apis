@@ -1,5 +1,6 @@
 package com.google.protobuf;
 
+import com.google.common.primitives.UnsignedBytes;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InvalidObjectException;
@@ -12,7 +13,7 @@ import java.nio.charset.Charset;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class NioByteString extends ByteString.LeafByteString {
     private final ByteBuffer buffer;
 
@@ -193,7 +194,7 @@ final class NioByteString extends ByteString.LeafByteString {
             @Override // java.io.InputStream
             public int read() {
                 if (this.buf.hasRemaining()) {
-                    return this.buf.get() & 255;
+                    return this.buf.get() & UnsignedBytes.MAX_VALUE;
                 }
                 return -1;
             }

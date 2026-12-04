@@ -1,6 +1,6 @@
 package org.junit;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class TestCouldNotBeSkippedException extends RuntimeException {
     private static final long serialVersionUID = 1;
 

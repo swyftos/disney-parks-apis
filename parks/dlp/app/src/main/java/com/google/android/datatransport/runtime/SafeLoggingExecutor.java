@@ -3,7 +3,7 @@ package com.google.android.datatransport.runtime;
 import com.google.android.datatransport.runtime.logging.Logging;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 class SafeLoggingExecutor implements Executor {
     private final Executor delegate;
 
@@ -28,7 +28,7 @@ class SafeLoggingExecutor implements Executor {
             try {
                 this.delegate.run();
             } catch (Exception e) {
-                Logging.m1434e("Executor", "Background execution failure.", e);
+                Logging.e("Executor", "Background execution failure.", e);
             }
         }
     }

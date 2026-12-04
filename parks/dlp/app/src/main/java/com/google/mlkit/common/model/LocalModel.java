@@ -3,14 +3,13 @@ package com.google.mlkit.common.model;
 import android.net.Uri;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import com.ReactNativeBlobUtil.ReactNativeBlobUtilConst;
 import com.google.android.gms.common.annotation.KeepForSdk;
 import com.google.android.gms.common.internal.Objects;
 import com.google.android.gms.common.internal.Preconditions;
 import com.google.android.gms.internal.mlkit_common.zzq;
 import com.google.android.gms.internal.mlkit_common.zzr;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class LocalModel {
     private final String zza;
     private final String zzb;
@@ -136,7 +135,7 @@ public class LocalModel {
     }
 
     public int hashCode() {
-        return Objects.hashCode(this.zza, this.zzb, this.zzc, Boolean.valueOf(this.zzd));
+        return Objects.hashCode(new Object[]{this.zza, this.zzb, this.zzc, Boolean.valueOf(this.zzd)});
     }
 
     @KeepForSdk
@@ -149,7 +148,7 @@ public class LocalModel {
         zzq zzqVarZza = zzr.zza(this);
         zzqVarZza.zza("absoluteFilePath", this.zza);
         zzqVarZza.zza("assetFilePath", this.zzb);
-        zzqVarZza.zza(ReactNativeBlobUtilConst.DATA_ENCODE_URI, this.zzc);
+        zzqVarZza.zza("uri", this.zzc);
         zzqVarZza.zzb("isManifestFile", this.zzd);
         return zzqVarZza.toString();
     }

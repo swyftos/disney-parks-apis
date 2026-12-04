@@ -1,16 +1,14 @@
 package org.apache.commons.lang3;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class DoubleRange extends NumberRange<Double> {
     private static final long serialVersionUID = 1;
 
-    /* JADX INFO: renamed from: of */
-    public static DoubleRange m1942of(double d, double d2) {
-        return m1943of(Double.valueOf(d), Double.valueOf(d2));
+    public static DoubleRange of(double d, double d2) {
+        return of(Double.valueOf(d), Double.valueOf(d2));
     }
 
-    /* JADX INFO: renamed from: of */
-    public static DoubleRange m1943of(Double d, Double d2) {
+    public static DoubleRange of(Double d, Double d2) {
         return new DoubleRange(d, d2);
     }
 

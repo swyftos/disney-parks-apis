@@ -6,7 +6,7 @@ import androidx.annotation.RestrictTo;
 import com.google.auto.value.AutoValue;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @AutoValue
 @RestrictTo({RestrictTo.Scope.LIBRARY})
 public abstract class VideoSpec {
@@ -36,7 +36,7 @@ public abstract class VideoSpec {
 
     static {
         Quality quality = Quality.FHD;
-        QUALITY_SELECTOR_AUTO = QualitySelector.fromOrderedList(Arrays.asList(quality, Quality.f28HD, Quality.f29SD), FallbackStrategy.higherQualityOrLowerThan(quality));
+        QUALITY_SELECTOR_AUTO = QualitySelector.fromOrderedList(Arrays.asList(quality, Quality.HD, Quality.SD), FallbackStrategy.higherQualityOrLowerThan(quality));
     }
 
     VideoSpec() {

@@ -18,7 +18,7 @@ import com.bumptech.glide.load.resource.gif.GifBitmapProvider;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ByteBufferWebpDecoder implements ResourceDecoder<ByteBuffer, WebpDrawable> {
     public static final Option<Boolean> DISABLE_ANIMATION = Option.memory("com.bumptech.glide.integration.webp.decoder.ByteBufferWebpDecoder.DisableAnimation", Boolean.FALSE);
     private final BitmapPool mBitmapPool;

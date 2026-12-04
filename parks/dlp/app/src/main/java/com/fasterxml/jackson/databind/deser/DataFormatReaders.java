@@ -4,7 +4,7 @@ import com.fasterxml.jackson.core.JsonFactory;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.core.format.InputAccessor;
 import com.fasterxml.jackson.core.format.MatchStrength;
-import com.fasterxml.jackson.core.p028io.MergedStream;
+import com.fasterxml.jackson.core.io.MergedStream;
 import com.fasterxml.jackson.databind.DeserializationConfig;
 import com.fasterxml.jackson.databind.JavaType;
 import com.fasterxml.jackson.databind.ObjectReader;
@@ -12,9 +12,8 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Collection;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class DataFormatReaders {
     public static final int DEFAULT_MAX_INPUT_LOOKAHEAD = 64;
     protected final int _maxInputLookahead;
@@ -85,7 +84,7 @@ public class DataFormatReaders {
 
     public String toString() {
         StringBuilder sb = new StringBuilder();
-        sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+        sb.append('[');
         ObjectReader[] objectReaderArr = this._readers;
         int length = objectReaderArr.length;
         if (length > 0) {
@@ -95,7 +94,7 @@ public class DataFormatReaders {
                 sb.append(this._readers[i].getFactory().getFormatName());
             }
         }
-        sb.append(AbstractJsonLexerKt.END_LIST);
+        sb.append(']');
         return sb.toString();
     }
 

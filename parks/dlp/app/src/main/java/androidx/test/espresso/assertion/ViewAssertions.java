@@ -18,7 +18,7 @@ import org.hamcrest.Matcher;
 import org.hamcrest.Matchers;
 import org.hamcrest.StringDescription;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class ViewAssertions {
     private static final String TAG = "ViewAssertions";
 
@@ -27,11 +27,12 @@ public final class ViewAssertions {
         private DoesNotExistViewAssertion() {
         }
 
+        /* JADX INFO: Thrown type has an unknown type hierarchy: junit.framework.AssertionFailedError */
         @Override // androidx.test.espresso.ViewAssertion
-        public void check(View view, NoMatchingViewException noMatchingViewException) {
+        public void check(View view, NoMatchingViewException noMatchingViewException) throws AssertionFailedError {
             if (view != null) {
                 String strValueOf = String.valueOf(HumanReadables.describe(view));
-                ViewMatchers.assertThat(strValueOf.length() != 0 ? "View is present in the hierarchy: ".concat(strValueOf) : new String("View is present in the hierarchy: "), Boolean.TRUE, Matchers.m2121is(Boolean.FALSE));
+                ViewMatchers.assertThat(strValueOf.length() != 0 ? "View is present in the hierarchy: ".concat(strValueOf) : new String("View is present in the hierarchy: "), Boolean.TRUE, Matchers.is(Boolean.FALSE));
             }
         }
     }
@@ -43,8 +44,9 @@ public final class ViewAssertions {
             this.viewMatcher = matcher;
         }
 
+        /* JADX INFO: Thrown type has an unknown type hierarchy: junit.framework.AssertionFailedError */
         @Override // androidx.test.espresso.ViewAssertion
-        public void check(View view, NoMatchingViewException noMatchingViewException) {
+        public void check(View view, NoMatchingViewException noMatchingViewException) throws AssertionFailedError {
             StringDescription stringDescription = new StringDescription();
             stringDescription.appendText("'");
             this.viewMatcher.describeTo(stringDescription);
@@ -72,8 +74,9 @@ public final class ViewAssertions {
             this.matcher = matcher2;
         }
 
+        /* JADX INFO: Thrown type has an unknown type hierarchy: junit.framework.AssertionFailedError */
         @Override // androidx.test.espresso.ViewAssertion
-        public void check(View view, NoMatchingViewException noMatchingViewException) {
+        public void check(View view, NoMatchingViewException noMatchingViewException) throws AssertionFailedError {
             Preconditions.checkNotNull(view);
             ArrayList arrayList = new ArrayList();
             for (View view2 : Iterables.filter(TreeIterables.breadthFirstViewTraversal(view), new Predicate<View>() { // from class: androidx.test.espresso.assertion.ViewAssertions.SelectedDescendantsMatchViewAssertion.1

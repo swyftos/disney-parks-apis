@@ -11,7 +11,7 @@ import androidx.camera.core.impl.Quirks;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class ForceCloseDeferrableSurface {
     private final boolean mHasConfigureSurfaceToSecondarySessionFailQuirk;
     private final boolean mHasPreviewOrientationIncorrectQuirk;
@@ -35,6 +35,6 @@ public class ForceCloseDeferrableSurface {
         while (it.hasNext()) {
             it.next().close();
         }
-        Logger.m28d("ForceCloseDeferrableSurface", "deferrableSurface closed");
+        Logger.d("ForceCloseDeferrableSurface", "deferrableSurface closed");
     }
 }

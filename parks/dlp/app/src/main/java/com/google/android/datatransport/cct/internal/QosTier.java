@@ -3,7 +3,7 @@ package com.google.android.datatransport.cct.internal;
 import android.util.SparseArray;
 import androidx.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public enum QosTier {
     DEFAULT(0),
     UNMETERED_ONLY(1),

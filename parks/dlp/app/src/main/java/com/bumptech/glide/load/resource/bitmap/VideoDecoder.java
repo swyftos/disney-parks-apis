@@ -11,7 +11,7 @@ import android.os.ParcelFileDescriptor;
 import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
-import androidx.media3.common.MimeTypes;
+import androidx.work.impl.WorkManagerImpl;
 import com.bumptech.glide.load.Option;
 import com.bumptech.glide.load.Options;
 import com.bumptech.glide.load.ResourceDecoder;
@@ -25,7 +25,7 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class VideoDecoder<T> implements ResourceDecoder<T, Bitmap> {
     public static final long DEFAULT_FRAME = -1;
     private final BitmapPool bitmapPool;
@@ -81,7 +81,7 @@ public class VideoDecoder<T> implements ResourceDecoder<T, Bitmap> {
         return new VideoDecoder(bitmapPool, new ParcelFileDescriptorInitializer());
     }
 
-    @RequiresApi(api = 23)
+    @RequiresApi(api = WorkManagerImpl.MIN_JOB_SCHEDULER_API_LEVEL)
     public static ResourceDecoder<ByteBuffer, Bitmap> byteBuffer(BitmapPool bitmapPool) {
         return new VideoDecoder(bitmapPool, new ByteBufferInitializer());
     }
@@ -215,7 +215,7 @@ public class VideoDecoder<T> implements ResourceDecoder<T, Bitmap> {
         MediaExtractor mediaExtractor = null;
         try {
             try {
-                if (!MimeTypes.VIDEO_WEBM.equals(mediaMetadataRetriever.extractMetadata(12))) {
+                if (!"video/webm".equals(mediaMetadataRetriever.extractMetadata(12))) {
                     return false;
                 }
                 MediaExtractor mediaExtractor2 = new MediaExtractor();
@@ -223,7 +223,7 @@ public class VideoDecoder<T> implements ResourceDecoder<T, Bitmap> {
                     this.initializer.initializeExtractor(mediaExtractor2, obj);
                     int trackCount = mediaExtractor2.getTrackCount();
                     for (int i = 0; i < trackCount; i++) {
-                        if (MimeTypes.VIDEO_VP8.equals(mediaExtractor2.getTrackFormat(i).getString("mime"))) {
+                        if ("video/x-vnd.on2.vp8".equals(mediaExtractor2.getTrackFormat(i).getString("mime"))) {
                             mediaExtractor2.release();
                             return true;
                         }
@@ -237,17 +237,17 @@ public class VideoDecoder<T> implements ResourceDecoder<T, Bitmap> {
                     }
                 }
                 return false;
-                if (Log.isLoggable("VideoDecoder", 3)) {
-                    Log.d("VideoDecoder", "Exception trying to extract track info for a webm video on CrOS.", th);
-                }
-                return false;
-            } finally {
-                if (mediaExtractor != null) {
-                    mediaExtractor.release();
-                }
+            } catch (Throwable th2) {
+                th = th2;
             }
-        } catch (Throwable th2) {
-            th = th2;
+            if (Log.isLoggable("VideoDecoder", 3)) {
+                Log.d("VideoDecoder", "Exception trying to extract track info for a webm video on CrOS.", th);
+            }
+            return false;
+        } finally {
+            if (mediaExtractor != null) {
+                mediaExtractor.release();
+            }
         }
     }
 

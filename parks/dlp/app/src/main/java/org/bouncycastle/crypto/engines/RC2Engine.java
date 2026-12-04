@@ -1,9 +1,9 @@
 package org.bouncycastle.crypto.engines;
 
-import com.fasterxml.jackson.dataformat.cbor.CBORConstants;
-import com.google.common.base.Ascii;
-import kotlin.p163io.encoding.Base64;
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
 import okio.Utf8;
+import org.bouncycastle.bcpg.sig.RevocationKeyTags;
+import org.bouncycastle.bcpg.sig.RevocationReasonTags;
 import org.bouncycastle.crypto.BlockCipher;
 import org.bouncycastle.crypto.CipherParameters;
 import org.bouncycastle.crypto.DataLengthException;
@@ -12,9 +12,9 @@ import org.bouncycastle.crypto.params.KeyParameter;
 import org.bouncycastle.crypto.params.RC2Parameters;
 import org.bouncycastle.crypto.signers.PSSSigner;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class RC2Engine implements BlockCipher {
-    private static byte[] piTable = {-39, CBORConstants.BYTE_STRING_1BYTE_LEN, -7, CBORConstants.BYTE_TAG_DECIMAL_FRACTION, Ascii.f3523EM, -35, -75, -19, 40, -23, -3, CBORConstants.BYTE_STRING_2BYTE_LEN, 74, -96, -40, -99, -58, 126, 55, -125, 43, 118, 83, -114, 98, 76, 100, -120, 68, -117, -5, -94, Ascii.ETB, -102, 89, CBORConstants.BYTE_TRUE, -121, -77, 79, 19, 97, 69, 109, -115, 9, -127, 125, 50, -67, -113, 64, -21, -122, -73, 123, Ascii.f3535VT, -16, -107, 33, 34, 92, 107, 78, CBORConstants.BYTE_ARRAY_2_ELEMENTS, 84, -42, 101, -109, -50, CBORConstants.BYTE_EMPTY_STRING, -78, Ascii.f3525FS, 115, 86, -64, Ascii.DC4, -89, -116, -15, -36, Ascii.DC2, 117, -54, Ascii.f3534US, 59, -66, -28, -47, 66, Base64.padSymbol, -44, 48, -93, 60, -74, 38, 111, -65, Ascii.f3532SO, -38, 70, 105, 7, 87, 39, -14, Ascii.f3526GS, -101, PSSSigner.TRAILER_IMPLICIT, -108, 67, 3, -8, 17, -57, -10, -112, -17, 62, -25, 6, CBORConstants.BYTE_TAG_BIGNUM_NEG, -43, 47, -56, 102, Ascii.f3530RS, -41, 8, -24, -22, -34, -128, 82, -18, -9, -124, -86, 114, -84, 53, 77, 106, 42, -106, Ascii.SUB, -46, 113, 90, Ascii.NAK, 73, 116, 75, CBORConstants.BYTE_ARRAY_INDEFINITE, -48, 94, 4, Ascii.CAN, -92, -20, CBORConstants.BYTE_TAG_BIGNUM_POS, -32, 65, 110, Ascii.f3531SI, 81, -53, -52, 36, -111, -81, 80, -95, CBORConstants.BYTE_FALSE, 112, 57, -103, 124, 58, -123, 35, -72, -76, 122, -4, 2, 54, 91, 37, 85, -105, 49, 45, 93, -6, -104, -29, -118, -110, -82, 5, -33, 41, Ascii.DLE, 103, 108, -70, -55, -45, 0, -26, -49, -31, -98, -88, 44, 99, Ascii.SYN, 1, Utf8.REPLACEMENT_BYTE, 88, -30, -119, -87, Ascii.f3522CR, 56, 52, Ascii.ESC, -85, 51, -1, -80, -69, 72, Ascii.f3524FF, 95, -71, -79, -51, 46, CBORConstants.BYTE_TAG_BIGFLOAT, -13, -37, 71, -27, -91, -100, 119, 10, -90, 32, 104, -2, 127, -63, -83};
+    private static byte[] piTable = {-39, 120, -7, -60, 25, -35, -75, -19, 40, -23, -3, 121, 74, -96, -40, -99, -58, 126, 55, -125, 43, 118, 83, -114, 98, 76, 100, -120, 68, -117, -5, -94, 23, -102, 89, -11, -121, -77, 79, 19, 97, 69, 109, -115, 9, -127, 125, 50, -67, -113, RevocationKeyTags.CLASS_SENSITIVE, -21, -122, -73, 123, 11, -16, -107, 33, 34, 92, 107, 78, -126, 84, -42, 101, -109, -50, 96, -78, 28, 115, 86, -64, 20, -89, -116, -15, -36, 18, 117, -54, 31, 59, -66, -28, -47, 66, 61, -44, 48, -93, 60, -74, 38, 111, -65, 14, -38, 70, 105, 7, 87, 39, -14, 29, -101, PSSSigner.TRAILER_IMPLICIT, -108, 67, 3, -8, 17, -57, -10, -112, -17, 62, -25, 6, -61, -43, 47, -56, 102, 30, -41, 8, -24, -22, -34, RevocationKeyTags.CLASS_DEFAULT, 82, -18, -9, -124, -86, 114, -84, 53, 77, 106, 42, -106, 26, -46, 113, 90, 21, 73, 116, 75, -97, -48, 94, 4, 24, -92, -20, -62, -32, 65, 110, 15, 81, -53, -52, 36, -111, -81, 80, -95, -12, 112, 57, -103, 124, 58, -123, 35, -72, -76, 122, -4, 2, 54, 91, 37, 85, -105, 49, 45, 93, -6, -104, -29, -118, -110, -82, 5, -33, 41, 16, 103, 108, -70, -55, -45, 0, -26, -49, -31, -98, -88, 44, 99, 22, 1, Utf8.REPLACEMENT_BYTE, 88, -30, -119, -87, 13, 56, 52, 27, -85, 51, -1, -80, -69, 72, 12, 95, -71, -79, -51, 46, -59, -13, -37, 71, -27, -91, -100, 119, 10, -90, RevocationReasonTags.USER_NO_LONGER_VALID, 104, -2, AbstractJsonLexerKt.TC_INVALID, -63, -83};
     private boolean encrypting;
     private int[] workingKey;
 

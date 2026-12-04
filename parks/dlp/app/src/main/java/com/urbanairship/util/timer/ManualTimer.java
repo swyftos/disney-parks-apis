@@ -1,7 +1,6 @@
 package com.urbanairship.util.timer;
 
 import androidx.annotation.RestrictTo;
-import com.facebook.react.uimanager.ViewProps;
 import com.urbanairship.util.Clock;
 import kotlin.Metadata;
 import kotlin.jvm.internal.DefaultConstructorMarker;
@@ -14,8 +13,8 @@ import kotlinx.coroutines.flow.MutableStateFlow;
 import kotlinx.coroutines.flow.StateFlowKt;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u00004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\t\n\u0002\b\u0006\n\u0002\u0010\u0002\n\u0002\b\u0002\b\u0007\u0018\u00002\u00020\u0001B\u000f\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\u0015\u0010\u0012\u001a\u00020\tH\u0002ø\u0001\u0001ø\u0001\u0000¢\u0006\u0004\b\u0013\u0010\u0011J\b\u0010\u0014\u001a\u00020\u0015H\u0016J\b\u0010\u0016\u001a\u00020\u0015H\u0016R\u0014\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00070\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\b\u001a\u00020\tX\u0082\u000eø\u0001\u0000ø\u0001\u0001¢\u0006\u0004\n\u0002\u0010\nR\u0011\u0010\u000b\u001a\u00020\u00078F¢\u0006\u0006\u001a\u0004\b\u000b\u0010\fR\u0016\u0010\r\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u000e0\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u000f\u001a\u00020\t8VX\u0096\u0004ø\u0001\u0000ø\u0001\u0001¢\u0006\u0006\u001a\u0004\b\u0010\u0010\u0011\u0082\u0002\u000b\n\u0005\b¡\u001e0\u0001\n\u0002\b!¨\u0006\u0017"}, m1836d2 = {"Lcom/urbanairship/util/timer/ManualTimer;", "Lcom/urbanairship/util/timer/Timer;", "clock", "Lcom/urbanairship/util/Clock;", "(Lcom/urbanairship/util/Clock;)V", "_isStarted", "Lkotlinx/coroutines/flow/MutableStateFlow;", "", "elapsed", "Lkotlin/time/Duration;", "J", "isStarted", "()Z", "startDate", "", "time", "getTime-UwyO8pc", "()J", "currentSessionTime", "currentSessionTime-UwyO8pc", ViewProps.START, "", "stop", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u00004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\t\n\u0002\b\u0006\n\u0002\u0010\u0002\n\u0002\b\u0002\b\u0007\u0018\u00002\u00020\u0001B\u000f\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\u0015\u0010\u0012\u001a\u00020\tH\u0002ø\u0001\u0001ø\u0001\u0000¢\u0006\u0004\b\u0013\u0010\u0011J\b\u0010\u0014\u001a\u00020\u0015H\u0016J\b\u0010\u0016\u001a\u00020\u0015H\u0016R\u0014\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00070\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\b\u001a\u00020\tX\u0082\u000eø\u0001\u0000ø\u0001\u0001¢\u0006\u0004\n\u0002\u0010\nR\u0011\u0010\u000b\u001a\u00020\u00078F¢\u0006\u0006\u001a\u0004\b\u000b\u0010\fR\u0016\u0010\r\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u000e0\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u000f\u001a\u00020\t8VX\u0096\u0004ø\u0001\u0000ø\u0001\u0001¢\u0006\u0006\u001a\u0004\b\u0010\u0010\u0011\u0082\u0002\u000b\n\u0005\b¡\u001e0\u0001\n\u0002\b!¨\u0006\u0017"}, d2 = {"Lcom/urbanairship/util/timer/ManualTimer;", "Lcom/urbanairship/util/timer/Timer;", "clock", "Lcom/urbanairship/util/Clock;", "(Lcom/urbanairship/util/Clock;)V", "_isStarted", "Lkotlinx/coroutines/flow/MutableStateFlow;", "", "elapsed", "Lkotlin/time/Duration;", "J", "isStarted", "()Z", "startDate", "", "time", "getTime-UwyO8pc", "()J", "currentSessionTime", "currentSessionTime-UwyO8pc", "start", "", "stop", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 @SourceDebugExtension({"SMAP\nManualTimer.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ManualTimer.kt\ncom/urbanairship/util/timer/ManualTimer\n+ 2 StateFlow.kt\nkotlinx/coroutines/flow/StateFlowKt\n*L\n1#1,50:1\n230#2,5:51\n230#2,5:56\n230#2,5:61\n230#2,5:66\n*S KotlinDebug\n*F\n+ 1 ManualTimer.kt\ncom/urbanairship/util/timer/ManualTimer\n*L\n33#1:51,5\n34#1:56,5\n41#1:61,5\n42#1:66,5\n*E\n"})
 public final class ManualTimer implements Timer {
@@ -24,6 +23,7 @@ public final class ManualTimer implements Timer {
     private long elapsed;
     private final MutableStateFlow startDate;
 
+    /* JADX WARN: Multi-variable type inference failed */
     public ManualTimer() {
         this(null, 1, 0 == true ? 1 : 0);
     }
@@ -32,8 +32,8 @@ public final class ManualTimer implements Timer {
         Intrinsics.checkNotNullParameter(clock, "clock");
         this.clock = clock;
         this._isStarted = StateFlowKt.MutableStateFlow(Boolean.FALSE);
-        this.startDate = StateFlowKt.MutableStateFlow(null);
-        Duration.Companion companion = Duration.INSTANCE;
+        this.startDate = StateFlowKt.MutableStateFlow((Object) null);
+        Duration.Companion companion = Duration.Companion;
         this.elapsed = DurationKt.toDuration(0, DurationUnit.SECONDS);
     }
 
@@ -48,8 +48,8 @@ public final class ManualTimer implements Timer {
 
     @Override // com.urbanairship.util.timer.Timer
     /* JADX INFO: renamed from: getTime-UwyO8pc */
-    public long mo5202getTimeUwyO8pc() {
-        return Duration.m5807plusLRDsOJo(this.elapsed, m5204currentSessionTimeUwyO8pc());
+    public long mo138getTimeUwyO8pc() {
+        return Duration.plus-LRDsOJo(this.elapsed, m140currentSessionTimeUwyO8pc());
     }
 
     public final boolean isStarted() {
@@ -79,11 +79,11 @@ public final class ManualTimer implements Timer {
         Object value;
         Object value2;
         if (((Boolean) this._isStarted.getValue()).booleanValue()) {
-            this.elapsed = Duration.m5807plusLRDsOJo(this.elapsed, m5204currentSessionTimeUwyO8pc());
+            this.elapsed = Duration.plus-LRDsOJo(this.elapsed, m140currentSessionTimeUwyO8pc());
             MutableStateFlow mutableStateFlow = this.startDate;
             do {
                 value = mutableStateFlow.getValue();
-            } while (!mutableStateFlow.compareAndSet(value, null));
+            } while (!mutableStateFlow.compareAndSet(value, (Object) null));
             MutableStateFlow mutableStateFlow2 = this._isStarted;
             do {
                 value2 = mutableStateFlow2.getValue();
@@ -93,14 +93,14 @@ public final class ManualTimer implements Timer {
     }
 
     /* JADX INFO: renamed from: currentSessionTime-UwyO8pc, reason: not valid java name */
-    private final long m5204currentSessionTimeUwyO8pc() {
+    private final long m140currentSessionTimeUwyO8pc() {
         Long l = (Long) this.startDate.getValue();
         if (l == null) {
-            Duration.Companion companion = Duration.INSTANCE;
+            Duration.Companion companion = Duration.Companion;
             return DurationKt.toDuration(0, DurationUnit.SECONDS);
         }
         long jLongValue = l.longValue();
-        Duration.Companion companion2 = Duration.INSTANCE;
+        Duration.Companion companion2 = Duration.Companion;
         return DurationKt.toDuration(this.clock.currentTimeMillis() - jLongValue, DurationUnit.MILLISECONDS);
     }
 }

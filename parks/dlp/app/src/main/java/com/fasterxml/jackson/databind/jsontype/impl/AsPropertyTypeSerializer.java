@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.databind.BeanProperty;
 import com.fasterxml.jackson.databind.jsontype.TypeIdResolver;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class AsPropertyTypeSerializer extends AsArrayTypeSerializer {
     protected final String _typePropertyName;
 
@@ -24,7 +24,7 @@ public class AsPropertyTypeSerializer extends AsArrayTypeSerializer {
     }
 
     @Override // com.fasterxml.jackson.databind.jsontype.impl.AsArrayTypeSerializer, com.fasterxml.jackson.databind.jsontype.impl.TypeSerializerBase, com.fasterxml.jackson.databind.jsontype.TypeSerializer
-    public JsonTypeInfo.EnumC3332As getTypeInclusion() {
-        return JsonTypeInfo.EnumC3332As.PROPERTY;
+    public JsonTypeInfo.As getTypeInclusion() {
+        return JsonTypeInfo.As.PROPERTY;
     }
 }

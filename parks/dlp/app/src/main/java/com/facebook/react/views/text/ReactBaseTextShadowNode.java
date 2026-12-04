@@ -5,7 +5,6 @@ import android.text.Spannable;
 import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
 import androidx.annotation.Nullable;
-import androidx.room.FtsOptions;
 import com.facebook.common.logging.FLog;
 import com.facebook.infer.annotation.Assertions;
 import com.facebook.react.bridge.ReadableArray;
@@ -36,6 +35,7 @@ import com.facebook.react.views.text.internal.span.SetSpanOperation;
 import com.facebook.react.views.text.internal.span.ShadowStyleSpan;
 import com.facebook.react.views.text.internal.span.TextInlineImageSpan;
 import com.facebook.react.views.text.internal.span.TextInlineViewPlaceholderSpan;
+import com.facebook.yoga.YogaConstants;
 import com.facebook.yoga.YogaDirection;
 import com.facebook.yoga.YogaUnit;
 import com.facebook.yoga.YogaValue;
@@ -45,7 +45,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class ReactBaseTextShadowNode extends LayoutShadowNode {
     public static final int DEFAULT_TEXT_SHADOW_COLOR = 1426063360;
     private static final String INLINE_VIEW_PLACEHOLDER = "0";
@@ -277,7 +277,7 @@ public abstract class ReactBaseTextShadowNode extends LayoutShadowNode {
         markUpdated();
     }
 
-    @ReactProp(defaultFloat = Float.NaN, name = ViewProps.LINE_HEIGHT)
+    @ReactProp(defaultFloat = YogaConstants.UNDEFINED, name = ViewProps.LINE_HEIGHT)
     public void setLineHeight(float f) {
         this.mTextAttributes.setLineHeight(f);
         markUpdated();
@@ -297,7 +297,7 @@ public abstract class ReactBaseTextShadowNode extends LayoutShadowNode {
         }
     }
 
-    @ReactProp(defaultFloat = Float.NaN, name = ViewProps.MAX_FONT_SIZE_MULTIPLIER)
+    @ReactProp(defaultFloat = YogaConstants.UNDEFINED, name = ViewProps.MAX_FONT_SIZE_MULTIPLIER)
     public void setMaxFontSizeMultiplier(float f) {
         if (f != this.mTextAttributes.getMaxFontSizeMultiplier()) {
             this.mTextAttributes.setMaxFontSizeMultiplier(f);
@@ -321,20 +321,20 @@ public abstract class ReactBaseTextShadowNode extends LayoutShadowNode {
             } else if ("center".equals(str)) {
                 this.mTextAlign = 1;
             } else {
-                FLog.m1331w(ReactConstants.TAG, "Invalid textAlign: " + str);
+                FLog.w(ReactConstants.TAG, "Invalid textAlign: " + str);
                 this.mTextAlign = 0;
             }
         }
         markUpdated();
     }
 
-    @ReactProp(defaultFloat = Float.NaN, name = ViewProps.FONT_SIZE)
+    @ReactProp(defaultFloat = YogaConstants.UNDEFINED, name = ViewProps.FONT_SIZE)
     public void setFontSize(float f) {
         this.mTextAttributes.setFontSize(f);
         markUpdated();
     }
 
-    @ReactProp(customType = "Color", name = "color")
+    @ReactProp(customType = "Color", name = ViewProps.COLOR)
     public void setColor(@Nullable Integer num) {
         boolean z = num != null;
         this.mIsColorSet = z;
@@ -431,12 +431,12 @@ public abstract class ReactBaseTextShadowNode extends LayoutShadowNode {
     public void setTextBreakStrategy(@Nullable String str) {
         if (str == null || "highQuality".equals(str)) {
             this.mTextBreakStrategy = 1;
-        } else if (FtsOptions.TOKENIZER_SIMPLE.equals(str)) {
+        } else if ("simple".equals(str)) {
             this.mTextBreakStrategy = 0;
         } else if ("balanced".equals(str)) {
             this.mTextBreakStrategy = 2;
         } else {
-            FLog.m1331w(ReactConstants.TAG, "Invalid textBreakStrategy: " + str);
+            FLog.w(ReactConstants.TAG, "Invalid textBreakStrategy: " + str);
             this.mTextBreakStrategy = 1;
         }
         markUpdated();
@@ -477,7 +477,7 @@ public abstract class ReactBaseTextShadowNode extends LayoutShadowNode {
     public void setTextTransform(@Nullable String str) {
         if (str == null) {
             this.mTextAttributes.setTextTransform(TextTransform.UNSET);
-        } else if ("none".equals(str)) {
+        } else if (ViewProps.NONE.equals(str)) {
             this.mTextAttributes.setTextTransform(TextTransform.NONE);
         } else if ("uppercase".equals(str)) {
             this.mTextAttributes.setTextTransform(TextTransform.UPPERCASE);
@@ -486,7 +486,7 @@ public abstract class ReactBaseTextShadowNode extends LayoutShadowNode {
         } else if ("capitalize".equals(str)) {
             this.mTextAttributes.setTextTransform(TextTransform.CAPITALIZE);
         } else {
-            FLog.m1331w(ReactConstants.TAG, "Invalid textTransform: " + str);
+            FLog.w(ReactConstants.TAG, "Invalid textTransform: " + str);
             this.mTextAttributes.setTextTransform(TextTransform.UNSET);
         }
         markUpdated();

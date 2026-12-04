@@ -12,7 +12,7 @@ import com.google.android.gms.common.util.BiConsumer;
 import com.google.android.gms.tasks.TaskCompletionSource;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @KeepForSdk
 public abstract class TaskApiCall<A extends Api.AnyClient, ResultT> {
     private final Feature[] zaa;
@@ -109,7 +109,7 @@ public abstract class TaskApiCall<A extends Api.AnyClient, ResultT> {
     }
 
     @KeepForSdk
-    protected abstract void doExecute(@NonNull A a2, @NonNull TaskCompletionSource<ResultT> taskCompletionSource) throws RemoteException;
+    protected abstract void doExecute(@NonNull A a, @NonNull TaskCompletionSource<ResultT> taskCompletionSource) throws RemoteException;
 
     @KeepForSdk
     public boolean shouldAutoResolveMissingFeatures() {

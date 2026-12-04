@@ -1,8 +1,8 @@
 package org.bouncycastle.crypto.modes;
 
-import androidx.media3.extractor.p007ts.TsExtractor;
 import java.util.Vector;
 import okio.Utf8;
+import org.bouncycastle.bcpg.sig.RevocationKeyTags;
 import org.bouncycastle.crypto.BlockCipher;
 import org.bouncycastle.crypto.CipherParameters;
 import org.bouncycastle.crypto.DataLengthException;
@@ -13,12 +13,10 @@ import org.bouncycastle.crypto.params.KeyParameter;
 import org.bouncycastle.crypto.params.ParametersWithIV;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class OCBBlockCipher implements AEADBlockCipher {
     private byte[] Checksum;
-
-    /* JADX INFO: renamed from: L */
-    private Vector f4505L;
+    private Vector L;
     private byte[] L_Asterisk;
     private byte[] L_Dollar;
     private byte[] OffsetHASH;
@@ -62,13 +60,12 @@ public class OCBBlockCipher implements AEADBlockCipher {
 
     protected static byte[] OCB_double(byte[] bArr) {
         byte[] bArr2 = new byte[16];
-        int iShiftLeft = shiftLeft(bArr, bArr2);
-        bArr2[15] = (byte) ((TsExtractor.TS_STREAM_TYPE_E_AC3 >>> ((1 - iShiftLeft) << 3)) ^ bArr2[15]);
+        bArr2[15] = (byte) ((135 >>> ((1 - shiftLeft(bArr, bArr2)) << 3)) ^ bArr2[15]);
         return bArr2;
     }
 
     protected static void OCB_extend(byte[] bArr, int i) {
-        bArr[i] = -128;
+        bArr[i] = RevocationKeyTags.CLASS_DEFAULT;
         while (true) {
             i++;
             if (i >= 16) {
@@ -192,11 +189,11 @@ public class OCBBlockCipher implements AEADBlockCipher {
     }
 
     protected byte[] getLSub(int i) {
-        while (i >= this.f4505L.size()) {
-            Vector vector = this.f4505L;
+        while (i >= this.L.size()) {
+            Vector vector = this.L;
             vector.addElement(OCB_double((byte[]) vector.lastElement()));
         }
-        return (byte[]) this.f4505L.elementAt(i);
+        return (byte[]) this.L.elementAt(i);
     }
 
     @Override // org.bouncycastle.crypto.modes.AEADCipher
@@ -284,7 +281,7 @@ public class OCBBlockCipher implements AEADBlockCipher {
         this.hashCipher.processBlock(bArr, 0, bArr, 0);
         this.L_Dollar = OCB_double(this.L_Asterisk);
         Vector vector = new Vector();
-        this.f4505L = vector;
+        this.L = vector;
         vector.addElement(OCB_double(this.L_Dollar));
         int iProcessNonce = processNonce(iv);
         int i = iProcessNonce % 8;

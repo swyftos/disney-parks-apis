@@ -30,7 +30,7 @@ import org.bouncycastle.asn1.ASN1InputStream;
 import org.bouncycastle.asn1.x509.CertificatePair;
 import org.bouncycastle.jce.X509LDAPCertStoreParameters;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class X509LDAPCertStoreSpi extends CertStoreSpi {
     private static String LDAP_PROVIDER = "com.sun.jndi.ldap.LdapCtxFactory";
     private static String REFERRALS_IGNORE = "ignore";
@@ -164,17 +164,17 @@ public class X509LDAPCertStoreSpi extends CertStoreSpi {
                     }
                 }
                 return hashSet;
-            } catch (Throwable th) {
-                if (dirContextConnectLDAP != null) {
-                    try {
-                        dirContextConnectLDAP.close();
-                    } catch (Exception unused2) {
-                    }
-                }
-                throw th;
+            } catch (Exception e) {
+                throw new CertStoreException("Error getting results from LDAP directory " + e);
             }
-        } catch (Exception e) {
-            throw new CertStoreException("Error getting results from LDAP directory " + e);
+        } catch (Throwable th) {
+            if (dirContextConnectLDAP != null) {
+                try {
+                    dirContextConnectLDAP.close();
+                } catch (Exception unused2) {
+                }
+            }
+            throw th;
         }
     }
 
@@ -207,7 +207,7 @@ public class X509LDAPCertStoreSpi extends CertStoreSpi {
         hashSet2.addAll(search(null, "*", strArr));
         Iterator it = hashSet2.iterator();
         try {
-            CertificateFactory certificateFactory = CertificateFactory.getInstance("X.509", "BC");
+            CertificateFactory certificateFactory = CertificateFactory.getInstance("X.509", BouncyCastleProvider.PROVIDER_NAME);
             while (it.hasNext()) {
                 CRL crlGenerateCRL = certificateFactory.generateCRL(new ByteArrayInputStream((byte[]) it.next()));
                 if (x509CRLSelector.match(crlGenerateCRL)) {
@@ -231,7 +231,7 @@ public class X509LDAPCertStoreSpi extends CertStoreSpi {
         endCertificates.addAll(getCACertificates(x509CertSelector));
         endCertificates.addAll(getCrossCertificates(x509CertSelector));
         try {
-            CertificateFactory certificateFactory = CertificateFactory.getInstance("X.509", "BC");
+            CertificateFactory certificateFactory = CertificateFactory.getInstance("X.509", BouncyCastleProvider.PROVIDER_NAME);
             for (byte[] bArr : endCertificates) {
                 if (bArr != null && bArr.length != 0) {
                     ArrayList arrayList = new ArrayList();

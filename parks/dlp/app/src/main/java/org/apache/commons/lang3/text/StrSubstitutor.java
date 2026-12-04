@@ -1,6 +1,5 @@
 package org.apache.commons.lang3.text;
 
-import ch.qos.logback.core.CoreConstants;
 import java.util.ArrayList;
 import java.util.Enumeration;
 import java.util.HashMap;
@@ -10,13 +9,13 @@ import java.util.Objects;
 import java.util.Properties;
 import org.apache.commons.lang3.StringUtils;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @Deprecated
 public class StrSubstitutor {
     public static final char DEFAULT_ESCAPE = '$';
     public static final StrMatcher DEFAULT_PREFIX = StrMatcher.stringMatcher("${");
     public static final StrMatcher DEFAULT_SUFFIX = StrMatcher.stringMatcher("}");
-    public static final StrMatcher DEFAULT_VALUE_DELIMITER = StrMatcher.stringMatcher(CoreConstants.DEFAULT_VALUE_SEPARATOR);
+    public static final StrMatcher DEFAULT_VALUE_DELIMITER = StrMatcher.stringMatcher(":-");
     private boolean enableSubstitutionInVariables;
     private char escapeChar;
     private StrMatcher prefixMatcher;

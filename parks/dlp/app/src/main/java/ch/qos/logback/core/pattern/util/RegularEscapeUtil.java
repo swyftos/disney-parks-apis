@@ -1,8 +1,6 @@
 package ch.qos.logback.core.pattern.util;
 
-import org.apache.commons.lang3.CharUtils;
-
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class RegularEscapeUtil implements IEscapeUtil {
     public static String basicEscape(String str) {
         int length = str.length();
@@ -17,7 +15,7 @@ public class RegularEscapeUtil implements IEscapeUtil {
                 if (cCharAt == 'n') {
                     cCharAt = '\n';
                 } else if (cCharAt == 'r') {
-                    cCharAt = CharUtils.f3982CR;
+                    cCharAt = '\r';
                 } else if (cCharAt == 't') {
                     cCharAt = '\t';
                 } else if (cCharAt == 'f') {
@@ -42,7 +40,7 @@ public class RegularEscapeUtil implements IEscapeUtil {
             if (c == 'n') {
                 c2 = '\n';
             } else if (c == 'r') {
-                c2 = CharUtils.f3982CR;
+                c2 = '\r';
             } else {
                 if (c != 't') {
                     throw new IllegalArgumentException("Illegal char '" + c + " at column " + i + ". Only \\\\, \\_" + formatEscapeCharsForListing(str) + ", \\t, \\n, \\r combinations are allowed as escape characters.");

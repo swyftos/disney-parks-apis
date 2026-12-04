@@ -18,9 +18,9 @@ import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @ReactModule(name = NativeExceptionsManagerSpec.NAME)
-@Metadata(m1835d1 = {"\u00004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0006\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0017\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J$\u0010\u0006\u001a\u00020\u00072\b\u0010\b\u001a\u0004\u0018\u00010\t2\b\u0010\n\u001a\u0004\u0018\u00010\u000b2\u0006\u0010\f\u001a\u00020\rH\u0016J$\u0010\u000e\u001a\u00020\u00072\b\u0010\b\u001a\u0004\u0018\u00010\t2\b\u0010\n\u001a\u0004\u0018\u00010\u000b2\u0006\u0010\f\u001a\u00020\rH\u0016J\u0010\u0010\u000f\u001a\u00020\u00072\u0006\u0010\u0010\u001a\u00020\u0011H\u0016J\b\u0010\u0012\u001a\u00020\u0007H\u0016R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0013"}, m1836d2 = {"Lcom/facebook/react/modules/core/ExceptionsManagerModule;", "Lcom/facebook/fbreact/specs/NativeExceptionsManagerSpec;", "devSupportManager", "Lcom/facebook/react/devsupport/interfaces/DevSupportManager;", "<init>", "(Lcom/facebook/react/devsupport/interfaces/DevSupportManager;)V", "reportFatalException", "", "message", "", "stack", "Lcom/facebook/react/bridge/ReadableArray;", "idDouble", "", "reportSoftException", "reportException", "data", "Lcom/facebook/react/bridge/ReadableMap;", "dismissRedbox", "ReactAndroid_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+@Metadata(d1 = {"\u00004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0006\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0017\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J$\u0010\u0006\u001a\u00020\u00072\b\u0010\b\u001a\u0004\u0018\u00010\t2\b\u0010\n\u001a\u0004\u0018\u00010\u000b2\u0006\u0010\f\u001a\u00020\rH\u0016J$\u0010\u000e\u001a\u00020\u00072\b\u0010\b\u001a\u0004\u0018\u00010\t2\b\u0010\n\u001a\u0004\u0018\u00010\u000b2\u0006\u0010\f\u001a\u00020\rH\u0016J\u0010\u0010\u000f\u001a\u00020\u00072\u0006\u0010\u0010\u001a\u00020\u0011H\u0016J\b\u0010\u0012\u001a\u00020\u0007H\u0016R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0013"}, d2 = {"Lcom/facebook/react/modules/core/ExceptionsManagerModule;", "Lcom/facebook/fbreact/specs/NativeExceptionsManagerSpec;", "devSupportManager", "Lcom/facebook/react/devsupport/interfaces/DevSupportManager;", "<init>", "(Lcom/facebook/react/devsupport/interfaces/DevSupportManager;)V", "reportFatalException", "", StackTraceHelper.MESSAGE_KEY, "", StackTraceHelper.STACK_KEY, "Lcom/facebook/react/bridge/ReadableArray;", "idDouble", "", "reportSoftException", "reportException", "data", "Lcom/facebook/react/bridge/ReadableMap;", "dismissRedbox", "ReactAndroid_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
 public class ExceptionsManagerModule extends NativeExceptionsManagerSpec {
 
     @NotNull
@@ -36,8 +36,8 @@ public class ExceptionsManagerModule extends NativeExceptionsManagerSpec {
     @Override // com.facebook.fbreact.specs.NativeExceptionsManagerSpec
     public void reportFatalException(@Nullable String message, @Nullable ReadableArray stack, double idDouble) {
         JavaOnlyMap javaOnlyMap = new JavaOnlyMap();
-        javaOnlyMap.putString("message", message);
-        javaOnlyMap.putArray("stack", stack);
+        javaOnlyMap.putString(StackTraceHelper.MESSAGE_KEY, message);
+        javaOnlyMap.putArray(StackTraceHelper.STACK_KEY, stack);
         javaOnlyMap.putInt("id", (int) idDouble);
         javaOnlyMap.putBoolean(StackTraceHelper.IS_FATAL_KEY, true);
         reportException(javaOnlyMap);
@@ -46,8 +46,8 @@ public class ExceptionsManagerModule extends NativeExceptionsManagerSpec {
     @Override // com.facebook.fbreact.specs.NativeExceptionsManagerSpec
     public void reportSoftException(@Nullable String message, @Nullable ReadableArray stack, double idDouble) {
         JavaOnlyMap javaOnlyMap = new JavaOnlyMap();
-        javaOnlyMap.putString("message", message);
-        javaOnlyMap.putArray("stack", stack);
+        javaOnlyMap.putString(StackTraceHelper.MESSAGE_KEY, message);
+        javaOnlyMap.putArray(StackTraceHelper.STACK_KEY, stack);
         javaOnlyMap.putInt("id", (int) idDouble);
         javaOnlyMap.putBoolean(StackTraceHelper.IS_FATAL_KEY, false);
         reportException(javaOnlyMap);
@@ -56,11 +56,11 @@ public class ExceptionsManagerModule extends NativeExceptionsManagerSpec {
     @Override // com.facebook.fbreact.specs.NativeExceptionsManagerSpec
     public void reportException(@NotNull ReadableMap data) {
         Intrinsics.checkNotNullParameter(data, "data");
-        String string = data.getString("message");
+        String string = data.getString(StackTraceHelper.MESSAGE_KEY);
         if (string == null) {
             string = "";
         }
-        ReadableArray array = data.getArray("stack");
+        ReadableArray array = data.getArray(StackTraceHelper.STACK_KEY);
         if (array == null) {
             array = Arguments.createArray();
         }
@@ -73,9 +73,9 @@ public class ExceptionsManagerModule extends NativeExceptionsManagerSpec {
             throw javascriptException;
         }
         Intrinsics.checkNotNull(array);
-        FLog.m1291e(ReactConstants.TAG, JSStackTrace.format(string, array));
+        FLog.e(ReactConstants.TAG, JSStackTrace.format(string, array));
         if (extraDataAsJson != null) {
-            FLog.m1280d(ReactConstants.TAG, "extraData: %s", extraDataAsJson);
+            FLog.d(ReactConstants.TAG, "extraData: %s", extraDataAsJson);
         }
     }
 

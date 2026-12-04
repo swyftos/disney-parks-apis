@@ -7,28 +7,25 @@ import androidx.lifecycle.LifecycleService;
 import androidx.work.Logger;
 import androidx.work.impl.utils.WakeLocks;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class SystemAlarmService extends LifecycleService implements SystemAlarmDispatcher.CommandsCompletedListener {
     private static final String TAG = Logger.tagWithPrefix("SystemAlarmService");
     private SystemAlarmDispatcher mDispatcher;
     private boolean mIsShutdown;
 
-    @Override // androidx.lifecycle.LifecycleService, android.app.Service
     public void onCreate() {
         super.onCreate();
         initializeDispatcher();
         this.mIsShutdown = false;
     }
 
-    @Override // androidx.lifecycle.LifecycleService, android.app.Service
     public void onDestroy() {
         super.onDestroy();
         this.mIsShutdown = true;
         this.mDispatcher.onDestroy();
     }
 
-    @Override // androidx.lifecycle.LifecycleService, android.app.Service
     public int onStartCommand(Intent intent, int i, int i2) {
         super.onStartCommand(intent, i, i2);
         if (this.mIsShutdown) {
@@ -44,6 +41,7 @@ public class SystemAlarmService extends LifecycleService implements SystemAlarmD
         return 3;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // androidx.work.impl.background.systemalarm.SystemAlarmDispatcher.CommandsCompletedListener
     @MainThread
     public void onAllCommandsCompleted() {
@@ -53,6 +51,7 @@ public class SystemAlarmService extends LifecycleService implements SystemAlarmD
         stopSelf();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void initializeDispatcher() {
         SystemAlarmDispatcher systemAlarmDispatcher = new SystemAlarmDispatcher(this);
         this.mDispatcher = systemAlarmDispatcher;

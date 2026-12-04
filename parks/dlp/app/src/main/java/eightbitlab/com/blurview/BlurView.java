@@ -11,8 +11,9 @@ import android.widget.FrameLayout;
 import androidx.annotation.ColorInt;
 import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.deser.std.StdKeyDeserializer;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class BlurView extends FrameLayout {
     private static final String TAG = "BlurView";
     BlurController blurController;
@@ -78,7 +79,7 @@ public class BlurView extends FrameLayout {
         return preDrawBlurController;
     }
 
-    @RequiresApi(api = 17)
+    @RequiresApi(api = StdKeyDeserializer.TYPE_BYTE_ARRAY)
     public BlurViewFacade setupWith(@NonNull ViewGroup viewGroup) {
         return setupWith(viewGroup, getBlurAlgorithm());
     }
@@ -101,7 +102,7 @@ public class BlurView extends FrameLayout {
     }
 
     @NonNull
-    @RequiresApi(api = 17)
+    @RequiresApi(api = StdKeyDeserializer.TYPE_BYTE_ARRAY)
     private BlurAlgorithm getBlurAlgorithm() {
         if (Build.VERSION.SDK_INT >= 31) {
             return new RenderEffectBlur();

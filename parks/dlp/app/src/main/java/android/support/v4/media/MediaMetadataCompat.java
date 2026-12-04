@@ -14,7 +14,7 @@ import androidx.annotation.RestrictTo;
 import androidx.collection.ArrayMap;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @SuppressLint({"BanParcelableUsage"})
 public final class MediaMetadataCompat implements Parcelable {
     public static final Parcelable.Creator<MediaMetadataCompat> CREATOR;

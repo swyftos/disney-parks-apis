@@ -1,10 +1,9 @@
 package kotlin.properties;
 
-import ch.qos.logback.core.CoreConstants;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.reflect.KProperty;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class NotNullVar implements ReadWriteProperty {
     private Object value;
 
@@ -35,7 +34,7 @@ final class NotNullVar implements ReadWriteProperty {
             str = "value not initialized yet";
         }
         sb.append(str);
-        sb.append(CoreConstants.RIGHT_PARENTHESIS_CHAR);
+        sb.append(')');
         return sb.toString();
     }
 }

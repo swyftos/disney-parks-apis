@@ -4,11 +4,10 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Rect;
 import android.graphics.RectF;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.color.MaterialColors;
 import com.google.android.material.math.MathUtils;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class CircularDrawingDelegate extends DrawingDelegate {
     private float adjustedRadius;
     private float displayedCornerRadius;
@@ -95,15 +94,15 @@ final class CircularDrawingDelegate extends DrawingDelegate {
             }
         }
         float degrees = (float) Math.toDegrees(this.displayedCornerRadius / this.adjustedRadius);
-        if (f4 == BitmapDescriptorFactory.HUE_RED && f3 >= 0.99f) {
+        if (f4 == 0.0f && f3 >= 0.99f) {
             f3 += ((f3 - 0.99f) * ((degrees * 2.0f) / 360.0f)) / 0.01f;
         }
         float fLerp = MathUtils.lerp(1.0f - this.totalTrackLengthFraction, 1.0f, f4);
-        float fLerp2 = MathUtils.lerp(BitmapDescriptorFactory.HUE_RED, this.totalTrackLengthFraction, f3);
+        float fLerp2 = MathUtils.lerp(0.0f, this.totalTrackLengthFraction, f3);
         float degrees2 = (float) Math.toDegrees(i2 / this.adjustedRadius);
         float degrees3 = ((fLerp2 * 360.0f) - degrees2) - ((float) Math.toDegrees(i3 / this.adjustedRadius));
         float f6 = (fLerp * 360.0f) + degrees2;
-        if (degrees3 <= BitmapDescriptorFactory.HUE_RED) {
+        if (degrees3 <= 0.0f) {
             return;
         }
         paint.setAntiAlias(true);
@@ -122,7 +121,7 @@ final class CircularDrawingDelegate extends DrawingDelegate {
         paint.setStrokeCap(this.useStrokeCap ? Paint.Cap.ROUND : Paint.Cap.BUTT);
         float f10 = f6 + degrees;
         canvas.drawArc(rectF, f10, degrees3 - f7, false, paint);
-        if (this.useStrokeCap || this.displayedCornerRadius <= BitmapDescriptorFactory.HUE_RED) {
+        if (this.useStrokeCap || this.displayedCornerRadius <= 0.0f) {
             return;
         }
         paint.setStyle(Paint.Style.FILL);

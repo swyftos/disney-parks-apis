@@ -3,12 +3,11 @@ package androidx.test.espresso.action;
 import android.view.MotionEvent;
 import androidx.test.espresso.UiController;
 import androidx.test.espresso.core.internal.deps.guava.base.Preconditions;
-import com.google.android.gms.common.ConnectionResult;
 import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public enum Swipe implements Swiper {
     FAST { // from class: androidx.test.espresso.action.Swipe.1
         @Override // androidx.test.espresso.action.Swiper
@@ -19,7 +18,7 @@ public enum Swipe implements Swiper {
     SLOW { // from class: androidx.test.espresso.action.Swipe.2
         @Override // androidx.test.espresso.action.Swiper
         public Swiper.Status sendSwipe(UiController uiController, float[] fArr, float[] fArr2, float[] fArr3) {
-            return Swipe.sendLinearSwipe(uiController, fArr, fArr2, fArr3, ConnectionResult.DRIVE_EXTERNAL_STORAGE_REQUIRED);
+            return Swipe.sendLinearSwipe(uiController, fArr, fArr2, fArr3, 1500);
         }
     };
 

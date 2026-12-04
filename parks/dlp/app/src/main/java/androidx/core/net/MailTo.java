@@ -3,13 +3,11 @@ package androidx.core.net;
 import android.net.Uri;
 import androidx.constraintlayout.core.motion.utils.TypedValues;
 import androidx.core.util.Preconditions;
-import com.urbanairship.actions.RateAppAction;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
-import kotlin.text.Typography;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class MailTo {
     public static final String MAILTO_SCHEME = "mailto:";
     private HashMap mHeaders = new HashMap();
@@ -82,7 +80,7 @@ public final class MailTo {
     }
 
     public String getBody() {
-        return (String) this.mHeaders.get(RateAppAction.BODY_KEY);
+        return (String) this.mHeaders.get("body");
     }
 
     public Map<String, String> getHeaders() {
@@ -96,7 +94,7 @@ public final class MailTo {
             sb.append(Uri.encode((String) entry.getKey()));
             sb.append('=');
             sb.append(Uri.encode((String) entry.getValue()));
-            sb.append(Typography.amp);
+            sb.append('&');
         }
         return sb.toString();
     }

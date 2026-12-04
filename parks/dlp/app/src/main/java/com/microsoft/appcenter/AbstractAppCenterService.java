@@ -5,17 +5,17 @@ import android.content.Context;
 import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.WorkerThread;
-import androidx.media3.common.C0740C;
 import com.microsoft.appcenter.channel.Channel;
 import com.microsoft.appcenter.ingestion.models.json.LogFactory;
 import com.microsoft.appcenter.utils.AppCenterLog;
 import com.microsoft.appcenter.utils.HandlerUtils;
+import com.microsoft.appcenter.utils.PrefStorageConstants;
 import com.microsoft.appcenter.utils.async.AppCenterFuture;
 import com.microsoft.appcenter.utils.async.DefaultAppCenterFuture;
 import com.microsoft.appcenter.utils.storage.SharedPreferencesManager;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public abstract class AbstractAppCenterService implements AppCenterService {
     protected Channel mChannel;
     private AppCenterHandler mHandler;
@@ -38,7 +38,7 @@ public abstract class AbstractAppCenterService implements AppCenterService {
     }
 
     protected long getTriggerInterval() {
-        return C0740C.DEFAULT_MAX_SEEK_TO_PREVIOUS_POSITION_MS;
+        return 3000L;
     }
 
     protected int getTriggerMaxParallelRequests() {
@@ -135,7 +135,7 @@ public abstract class AbstractAppCenterService implements AppCenterService {
     public synchronized void setInstanceEnabled(boolean z) {
         try {
             if (z == isInstanceEnabled()) {
-                AppCenterLog.info(getLoggerTag(), String.format("%s service has already been %s.", getServiceName(), z ? "enabled" : "disabled"));
+                AppCenterLog.info(getLoggerTag(), String.format("%s service has already been %s.", getServiceName(), z ? PrefStorageConstants.KEY_ENABLED : "disabled"));
                 return;
             }
             String groupName = getGroupName();
@@ -149,7 +149,7 @@ public abstract class AbstractAppCenterService implements AppCenterService {
                 }
             }
             SharedPreferencesManager.putBoolean(getEnabledPreferenceKey(), z);
-            AppCenterLog.info(getLoggerTag(), String.format("%s service has been %s.", getServiceName(), z ? "enabled" : "disabled"));
+            AppCenterLog.info(getLoggerTag(), String.format("%s service has been %s.", getServiceName(), z ? PrefStorageConstants.KEY_ENABLED : "disabled"));
             if (this.mChannel != null) {
                 applyEnabledState(z);
             }
@@ -245,7 +245,7 @@ public abstract class AbstractAppCenterService implements AppCenterService {
                 HandlerUtils.runOnUiThread(new Runnable() { // from class: com.microsoft.appcenter.AbstractAppCenterService.7.1
                     @Override // java.lang.Runnable
                     public void run() {
-                        RunnableC44337 runnableC44337 = RunnableC44337.this;
+                        AnonymousClass7 anonymousClass7 = AnonymousClass7.this;
                         AbstractAppCenterService.this.runIfEnabled(runnable);
                     }
                 });

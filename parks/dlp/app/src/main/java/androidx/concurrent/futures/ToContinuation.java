@@ -6,7 +6,7 @@ import kotlin.Result;
 import kotlin.ResultKt;
 import kotlinx.coroutines.CancellableContinuation;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class ToContinuation implements Runnable {
     private final CancellableContinuation continuation;
     private final ListenableFuture futureToObserve;
@@ -19,17 +19,17 @@ final class ToContinuation implements Runnable {
     @Override // java.lang.Runnable
     public void run() {
         if (this.futureToObserve.isCancelled()) {
-            CancellableContinuation.DefaultImpls.cancel$default(this.continuation, null, 1, null);
+            CancellableContinuation.DefaultImpls.cancel$default(this.continuation, (Throwable) null, 1, (Object) null);
             return;
         }
         try {
             CancellableContinuation cancellableContinuation = this.continuation;
-            Result.Companion companion = Result.INSTANCE;
-            cancellableContinuation.resumeWith(Result.m5277constructorimpl(AbstractResolvableFuture.getUninterruptibly(this.futureToObserve)));
+            Result.Companion companion = Result.Companion;
+            cancellableContinuation.resumeWith(Result.constructor-impl(AbstractResolvableFuture.getUninterruptibly(this.futureToObserve)));
         } catch (ExecutionException e) {
             CancellableContinuation cancellableContinuation2 = this.continuation;
-            Result.Companion companion2 = Result.INSTANCE;
-            cancellableContinuation2.resumeWith(Result.m5277constructorimpl(ResultKt.createFailure(ListenableFutureKt.nonNullCause(e))));
+            Result.Companion companion2 = Result.Companion;
+            cancellableContinuation2.resumeWith(Result.constructor-impl(ResultKt.createFailure(ListenableFutureKt.nonNullCause(e))));
         }
     }
 }

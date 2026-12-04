@@ -2,6 +2,7 @@ package org.bouncycastle.crypto.modes;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import org.bouncycastle.bcpg.sig.RevocationKeyTags;
 import org.bouncycastle.crypto.BlockCipher;
 import org.bouncycastle.crypto.CipherParameters;
 import org.bouncycastle.crypto.DataLengthException;
@@ -12,7 +13,7 @@ import org.bouncycastle.crypto.params.AEADParameters;
 import org.bouncycastle.crypto.params.ParametersWithIV;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class CCMBlockCipher implements AEADBlockCipher {
     private int blockSize;
     private BlockCipher cipher;
@@ -49,7 +50,7 @@ public class CCMBlockCipher implements AEADBlockCipher {
         cBCBlockCipherMac.init(this.keyParam);
         byte[] bArr3 = new byte[16];
         if (hasAssociatedText()) {
-            bArr3[0] = (byte) (bArr3[0] | 64);
+            bArr3[0] = (byte) (bArr3[0] | RevocationKeyTags.CLASS_SENSITIVE);
         }
         int i3 = 2;
         byte macSize = (byte) (bArr3[0] | ((((cBCBlockCipherMac.getMacSize() - 2) / 2) & 7) << 3));

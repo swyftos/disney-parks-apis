@@ -13,7 +13,7 @@ import androidx.camera.video.internal.compat.quirk.VideoQualityQuirk;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class QualityValidatedEncoderProfilesProvider implements EncoderProfilesProvider {
     private static final Map CAMCORDER_TO_VIDEO_QUALITY_MAP;
     private final CameraInfoInternal mCameraInfo;
@@ -26,8 +26,8 @@ public class QualityValidatedEncoderProfilesProvider implements EncoderProfilesP
         map.put(1, Quality.HIGHEST);
         map.put(8, Quality.UHD);
         map.put(6, Quality.FHD);
-        map.put(5, Quality.f28HD);
-        map.put(4, Quality.f29SD);
+        map.put(5, Quality.HD);
+        map.put(4, Quality.SD);
         map.put(0, Quality.LOWEST);
     }
 

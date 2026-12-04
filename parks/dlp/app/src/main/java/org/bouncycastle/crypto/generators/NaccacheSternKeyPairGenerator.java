@@ -1,12 +1,10 @@
 package org.bouncycastle.crypto.generators;
 
-import androidx.constraintlayout.core.motion.utils.TypedValues;
-import androidx.media3.extractor.p007ts.TsExtractor;
-import com.contentsquare.android.api.Currencies;
 import java.io.PrintStream;
 import java.math.BigInteger;
 import java.security.SecureRandom;
 import java.util.Vector;
+import okhttp3.internal.http.StatusLine;
 import org.bouncycastle.bcpg.PublicKeyAlgorithmTags;
 import org.bouncycastle.crypto.AsymmetricCipherKeyPair;
 import org.bouncycastle.crypto.AsymmetricCipherKeyPairGenerator;
@@ -18,10 +16,10 @@ import org.bouncycastle.crypto.params.NaccacheSternPrivateKeyParameters;
 import org.bouncycastle.math.Primes;
 import org.bouncycastle.util.BigIntegers;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class NaccacheSternKeyPairGenerator implements AsymmetricCipherKeyPairGenerator {
     private NaccacheSternKeyGenerationParameters param;
-    private static int[] smallPrimes = {3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, PublicKeyAlgorithmTags.EXPERIMENTAL_4, PublicKeyAlgorithmTags.EXPERIMENTAL_8, 109, 113, 127, 131, 137, TsExtractor.TS_STREAM_TYPE_DTS_UHD, 149, 151, 157, 163, 167, 173, 179, 181, Currencies.HRK, 193, 197, 199, Primes.SMALL_FACTOR_LIMIT, 223, 227, 229, 233, 239, 241, 251, 257, 263, 269, 271, 277, 281, 283, 293, 307, 311, 313, TypedValues.AttributesType.TYPE_EASING, 331, 337, 347, 349, 353, 359, 367, 373, 379, 383, 389, 397, TypedValues.CycleType.TYPE_CURVE_FIT, 409, 419, 421, 431, 433, 439, 443, 449, 457, 461, 463, 467, 479, 487, 491, 499, TypedValues.PositionType.TYPE_PERCENT_WIDTH, 509, 521, 523, 541, 547, 557};
+    private static int[] smallPrimes = {3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, PublicKeyAlgorithmTags.EXPERIMENTAL_4, PublicKeyAlgorithmTags.EXPERIMENTAL_8, PublicKeyAlgorithmTags.EXPERIMENTAL_10, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199, Primes.SMALL_FACTOR_LIMIT, 223, 227, 229, 233, 239, 241, 251, 257, 263, 269, 271, 277, 281, 283, 293, StatusLine.HTTP_TEMP_REDIRECT, 311, 313, 317, 331, 337, 347, 349, 353, 359, 367, 373, 379, 383, 389, 397, 401, 409, 419, StatusLine.HTTP_MISDIRECTED_REQUEST, 431, 433, 439, 443, 449, 457, 461, 463, 467, 479, 487, 491, 499, 503, 509, 521, 523, 541, 547, 557};
     private static final BigInteger ONE = BigInteger.valueOf(1);
 
     private static Vector findFirstPrimes(int i) {

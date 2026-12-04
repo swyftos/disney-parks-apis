@@ -15,7 +15,6 @@ import android.os.UserManager;
 import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import com.amazonaws.mobileconnectors.p016s3.transferutility.TransferService;
 import com.google.android.gms.common.annotation.KeepForSdk;
 import com.google.android.gms.common.internal.HideFirstParty;
 import com.google.android.gms.common.internal.Preconditions;
@@ -28,11 +27,10 @@ import com.google.android.gms.common.util.UidVerifier;
 import com.google.android.gms.common.wrappers.Wrappers;
 import com.google.errorprone.annotations.InlineMe;
 import com.google.errorprone.annotations.ResultIgnorabilityUnspecified;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
 import java.util.Iterator;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @ShowFirstParty
 @KeepForSdk
 public class GooglePlayServicesUtilLight {
@@ -65,7 +63,7 @@ public class GooglePlayServicesUtilLight {
             return;
         }
         try {
-            NotificationManager notificationManager = (NotificationManager) context.getSystemService(TransferService.INTENT_KEY_NOTIFICATION);
+            NotificationManager notificationManager = (NotificationManager) context.getSystemService("notification");
             if (notificationManager != null) {
                 notificationManager.cancel(10436);
             }
@@ -223,7 +221,7 @@ public class GooglePlayServicesUtilLight {
         if (!PlatformVersion.isAtLeastJellyBeanMR2()) {
             return false;
         }
-        Object systemService = context.getSystemService(TCEventPropertiesNames.TCE_USER);
+        Object systemService = context.getSystemService("user");
         Preconditions.checkNotNull(systemService);
         Bundle applicationRestrictions = ((UserManager) systemService).getApplicationRestrictions(context.getPackageName());
         return applicationRestrictions != null && "true".equals(applicationRestrictions.getString("restricted_profile"));

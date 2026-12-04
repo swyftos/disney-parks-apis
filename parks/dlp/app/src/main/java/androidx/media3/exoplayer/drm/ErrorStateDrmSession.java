@@ -1,14 +1,14 @@
 package androidx.media3.exoplayer.drm;
 
 import androidx.annotation.Nullable;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.decoder.CryptoConfig;
 import java.util.Map;
 import java.util.UUID;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class ErrorStateDrmSession implements DrmSession {
     private final DrmSession.DrmSessionException error;
@@ -66,6 +66,6 @@ public final class ErrorStateDrmSession implements DrmSession {
 
     @Override // androidx.media3.exoplayer.drm.DrmSession
     public final UUID getSchemeUuid() {
-        return C0740C.UUID_NIL;
+        return C.UUID_NIL;
     }
 }

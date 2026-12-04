@@ -16,17 +16,11 @@ import org.bouncycastle.crypto.params.ParametersWithIV;
 import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.Pack;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class GCMBlockCipher implements AEADBlockCipher {
-
-    /* JADX INFO: renamed from: H */
-    private byte[] f4494H;
-
-    /* JADX INFO: renamed from: J0 */
-    private byte[] f4495J0;
-
-    /* JADX INFO: renamed from: S */
-    private byte[] f4496S;
+    private byte[] H;
+    private byte[] J0;
+    private byte[] S;
     private byte[] S_at;
     private byte[] S_atPre;
     private byte[] atBlock;
@@ -121,7 +115,7 @@ public class GCMBlockCipher implements AEADBlockCipher {
             this.atLengthPre += (long) this.atBlockPos;
         }
         if (this.atLengthPre > 0) {
-            System.arraycopy(this.S_atPre, 0, this.f4496S, 0, 16);
+            System.arraycopy(this.S_atPre, 0, this.S, 0, 16);
         }
     }
 
@@ -136,10 +130,10 @@ public class GCMBlockCipher implements AEADBlockCipher {
         getNextCTRBlock(bArr3);
         if (this.forEncryption) {
             GCMUtil.xor(bArr3, bArr, i);
-            gHASHBlock(this.f4496S, bArr3);
+            gHASHBlock(this.S, bArr3);
             System.arraycopy(bArr3, 0, bArr2, i2, 16);
         } else {
-            gHASHBlock(this.f4496S, bArr, i);
+            gHASHBlock(this.S, bArr, i);
             GCMUtil.xor(bArr3, 0, bArr, i, bArr2, i2);
         }
         this.totalLength += 16;
@@ -150,9 +144,9 @@ public class GCMBlockCipher implements AEADBlockCipher {
         getNextCTRBlock(bArr3);
         if (this.forEncryption) {
             GCMUtil.xor(bArr, i, bArr3, 0, i2);
-            gHASHPartial(this.f4496S, bArr, i, i2);
+            gHASHPartial(this.S, bArr, i, i2);
         } else {
-            gHASHPartial(this.f4496S, bArr, i, i2);
+            gHASHPartial(this.S, bArr, i, i2);
             GCMUtil.xor(bArr, i, bArr3, 0, i2);
         }
         System.arraycopy(bArr, i, bArr2, i3, i2);
@@ -161,14 +155,14 @@ public class GCMBlockCipher implements AEADBlockCipher {
 
     private void reset(boolean z) {
         this.cipher.reset();
-        this.f4496S = new byte[16];
+        this.S = new byte[16];
         this.S_at = new byte[16];
         this.S_atPre = new byte[16];
         this.atBlock = new byte[16];
         this.atBlockPos = 0;
         this.atLength = 0L;
         this.atLengthPre = 0L;
-        this.counter = Arrays.clone(this.f4495J0);
+        this.counter = Arrays.clone(this.J0);
         this.blocksRemaining = -2;
         this.bufOff = 0;
         this.totalLength = 0L;
@@ -227,19 +221,19 @@ public class GCMBlockCipher implements AEADBlockCipher {
             if (this.exp == null) {
                 BasicGCMExponentiator basicGCMExponentiator = new BasicGCMExponentiator();
                 this.exp = basicGCMExponentiator;
-                basicGCMExponentiator.init(this.f4494H);
+                basicGCMExponentiator.init(this.H);
             }
             this.exp.exponentiateX(j3, bArr2);
             GCMUtil.multiply(this.S_at, bArr2);
-            GCMUtil.xor(this.f4496S, this.S_at);
+            GCMUtil.xor(this.S, this.S_at);
         }
         byte[] bArr3 = new byte[16];
         Pack.longToBigEndian(this.atLength * 8, bArr3, 0);
         Pack.longToBigEndian(this.totalLength * 8, bArr3, 8);
-        gHASHBlock(this.f4496S, bArr3);
+        gHASHBlock(this.S, bArr3);
         byte[] bArr4 = new byte[16];
-        this.cipher.processBlock(this.f4495J0, 0, bArr4, 0);
-        GCMUtil.xor(bArr4, this.f4496S);
+        this.cipher.processBlock(this.J0, 0, bArr4, 0);
+        GCMUtil.xor(bArr4, this.S);
         int i5 = this.macSize;
         byte[] bArr5 = new byte[i5];
         this.macBlock = bArr5;
@@ -350,33 +344,33 @@ public class GCMBlockCipher implements AEADBlockCipher {
         if (key != null) {
             this.cipher.init(true, key);
             byte[] bArr3 = new byte[16];
-            this.f4494H = bArr3;
+            this.H = bArr3;
             this.cipher.processBlock(bArr3, 0, bArr3, 0);
-            this.multiplier.init(this.f4494H);
+            this.multiplier.init(this.H);
             this.exp = null;
-        } else if (this.f4494H == null) {
+        } else if (this.H == null) {
             throw new IllegalArgumentException("Key must be specified in initial init");
         }
         byte[] bArr4 = new byte[16];
-        this.f4495J0 = bArr4;
+        this.J0 = bArr4;
         byte[] bArr5 = this.nonce;
         if (bArr5.length == 12) {
             System.arraycopy(bArr5, 0, bArr4, 0, bArr5.length);
-            this.f4495J0[15] = 1;
+            this.J0[15] = 1;
         } else {
             gHASH(bArr4, bArr5, bArr5.length);
             byte[] bArr6 = new byte[16];
             Pack.longToBigEndian(((long) this.nonce.length) * 8, bArr6, 8);
-            gHASHBlock(this.f4495J0, bArr6);
+            gHASHBlock(this.J0, bArr6);
         }
-        this.f4496S = new byte[16];
+        this.S = new byte[16];
         this.S_at = new byte[16];
         this.S_atPre = new byte[16];
         this.atBlock = new byte[16];
         this.atBlockPos = 0;
         this.atLength = 0L;
         this.atLengthPre = 0L;
-        this.counter = Arrays.clone(this.f4495J0);
+        this.counter = Arrays.clone(this.J0);
         this.blocksRemaining = -2;
         this.bufOff = 0;
         this.totalLength = 0L;

@@ -4,7 +4,7 @@ import androidx.media3.common.audio.AudioProcessor;
 import androidx.media3.common.util.Util;
 import java.nio.ByteBuffer;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class TrimmingAudioProcessor extends androidx.media3.common.audio.BaseAudioProcessor {
     private byte[] endBuffer = Util.EMPTY_BYTE_ARRAY;
     private int endBufferSize;

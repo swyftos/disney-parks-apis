@@ -6,12 +6,10 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.SerializableS
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.SerializerProvider;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class WritableObjectId {
     public final ObjectIdGenerator<?> generator;
-
-    /* JADX INFO: renamed from: id */
-    public Object f3823id;
+    public Object id;
     protected boolean idWritten = false;
 
     public WritableObjectId(ObjectIdGenerator<?> objectIdGenerator) {
@@ -19,38 +17,38 @@ public final class WritableObjectId {
     }
 
     public boolean writeAsId(JsonGenerator jsonGenerator, SerializerProvider serializerProvider, ObjectIdWriter objectIdWriter) throws IOException {
-        if (this.f3823id == null) {
+        if (this.id == null) {
             return false;
         }
         if (!this.idWritten && !objectIdWriter.alwaysAsId) {
             return false;
         }
         if (jsonGenerator.canWriteObjectId()) {
-            jsonGenerator.writeObjectRef(String.valueOf(this.f3823id));
+            jsonGenerator.writeObjectRef(String.valueOf(this.id));
             return true;
         }
-        objectIdWriter.serializer.serialize(this.f3823id, jsonGenerator, serializerProvider);
+        objectIdWriter.serializer.serialize(this.id, jsonGenerator, serializerProvider);
         return true;
     }
 
     public Object generateId(Object obj) {
-        if (this.f3823id == null) {
-            this.f3823id = this.generator.generateId(obj);
+        if (this.id == null) {
+            this.id = this.generator.generateId(obj);
         }
-        return this.f3823id;
+        return this.id;
     }
 
     public void writeAsField(JsonGenerator jsonGenerator, SerializerProvider serializerProvider, ObjectIdWriter objectIdWriter) throws IOException {
         this.idWritten = true;
         if (jsonGenerator.canWriteObjectId()) {
-            Object obj = this.f3823id;
+            Object obj = this.id;
             jsonGenerator.writeObjectId(obj == null ? null : String.valueOf(obj));
             return;
         }
         SerializableString serializableString = objectIdWriter.propertyName;
         if (serializableString != null) {
             jsonGenerator.writeFieldName(serializableString);
-            objectIdWriter.serializer.serialize(this.f3823id, jsonGenerator, serializerProvider);
+            objectIdWriter.serializer.serialize(this.id, jsonGenerator, serializerProvider);
         }
     }
 }

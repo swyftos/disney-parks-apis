@@ -4,17 +4,13 @@ import androidx.camera.video.AudioStats;
 import java.lang.reflect.Array;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class MonotonicCurveFit extends CurveFit {
     private boolean mExtrapolate = true;
     double[] mSlopeTemp;
-
-    /* JADX INFO: renamed from: mT */
-    private double[] f47mT;
+    private double[] mT;
     private double[][] mTangent;
-
-    /* JADX INFO: renamed from: mY */
-    private double[][] f48mY;
+    private double[][] mY;
 
     private static double diff(double d, double d2, double d3, double d4, double d5, double d6) {
         double d7 = d2 * d2;
@@ -79,23 +75,23 @@ public class MonotonicCurveFit extends CurveFit {
                 }
             }
         }
-        this.f47mT = dArr;
-        this.f48mY = dArr2;
+        this.mT = dArr;
+        this.mY = dArr2;
         this.mTangent = dArr4;
     }
 
     @Override // androidx.constraintlayout.core.motion.utils.CurveFit
     public void getPos(double d, double[] dArr) {
-        double[] dArr2 = this.f47mT;
+        double[] dArr2 = this.mT;
         int length = dArr2.length;
         int i = 0;
-        int length2 = this.f48mY[0].length;
+        int length2 = this.mY[0].length;
         if (this.mExtrapolate) {
             double d2 = dArr2[0];
             if (d <= d2) {
                 getSlope(d2, this.mSlopeTemp);
                 for (int i2 = 0; i2 < length2; i2++) {
-                    dArr[i2] = this.f48mY[0][i2] + ((d - this.f47mT[0]) * this.mSlopeTemp[i2]);
+                    dArr[i2] = this.mY[0][i2] + ((d - this.mT[0]) * this.mSlopeTemp[i2]);
                 }
                 return;
             }
@@ -104,7 +100,7 @@ public class MonotonicCurveFit extends CurveFit {
             if (d >= d3) {
                 getSlope(d3, this.mSlopeTemp);
                 while (i < length2) {
-                    dArr[i] = this.f48mY[i3][i] + ((d - this.f47mT[i3]) * this.mSlopeTemp[i]);
+                    dArr[i] = this.mY[i3][i] + ((d - this.mT[i3]) * this.mSlopeTemp[i]);
                     i++;
                 }
                 return;
@@ -112,14 +108,14 @@ public class MonotonicCurveFit extends CurveFit {
         } else {
             if (d <= dArr2[0]) {
                 for (int i4 = 0; i4 < length2; i4++) {
-                    dArr[i4] = this.f48mY[0][i4];
+                    dArr[i4] = this.mY[0][i4];
                 }
                 return;
             }
             int i5 = length - 1;
             if (d >= dArr2[i5]) {
                 while (i < length2) {
-                    dArr[i] = this.f48mY[i5][i];
+                    dArr[i] = this.mY[i5][i];
                     i++;
                 }
                 return;
@@ -127,12 +123,12 @@ public class MonotonicCurveFit extends CurveFit {
         }
         int i6 = 0;
         while (i6 < length - 1) {
-            if (d == this.f47mT[i6]) {
+            if (d == this.mT[i6]) {
                 for (int i7 = 0; i7 < length2; i7++) {
-                    dArr[i7] = this.f48mY[i6][i7];
+                    dArr[i7] = this.mY[i6][i7];
                 }
             }
-            double[] dArr3 = this.f47mT;
+            double[] dArr3 = this.mT;
             int i8 = i6 + 1;
             double d4 = dArr3[i8];
             if (d < d4) {
@@ -140,7 +136,7 @@ public class MonotonicCurveFit extends CurveFit {
                 double d6 = d4 - d5;
                 double d7 = (d - d5) / d6;
                 while (i < length2) {
-                    double[][] dArr4 = this.f48mY;
+                    double[][] dArr4 = this.mY;
                     double d8 = dArr4[i6][i];
                     double d9 = dArr4[i8][i];
                     double[][] dArr5 = this.mTangent;
@@ -155,16 +151,16 @@ public class MonotonicCurveFit extends CurveFit {
 
     @Override // androidx.constraintlayout.core.motion.utils.CurveFit
     public void getPos(double d, float[] fArr) {
-        double[] dArr = this.f47mT;
+        double[] dArr = this.mT;
         int length = dArr.length;
         int i = 0;
-        int length2 = this.f48mY[0].length;
+        int length2 = this.mY[0].length;
         if (this.mExtrapolate) {
             double d2 = dArr[0];
             if (d <= d2) {
                 getSlope(d2, this.mSlopeTemp);
                 for (int i2 = 0; i2 < length2; i2++) {
-                    fArr[i2] = (float) (this.f48mY[0][i2] + ((d - this.f47mT[0]) * this.mSlopeTemp[i2]));
+                    fArr[i2] = (float) (this.mY[0][i2] + ((d - this.mT[0]) * this.mSlopeTemp[i2]));
                 }
                 return;
             }
@@ -173,7 +169,7 @@ public class MonotonicCurveFit extends CurveFit {
             if (d >= d3) {
                 getSlope(d3, this.mSlopeTemp);
                 while (i < length2) {
-                    fArr[i] = (float) (this.f48mY[i3][i] + ((d - this.f47mT[i3]) * this.mSlopeTemp[i]));
+                    fArr[i] = (float) (this.mY[i3][i] + ((d - this.mT[i3]) * this.mSlopeTemp[i]));
                     i++;
                 }
                 return;
@@ -181,14 +177,14 @@ public class MonotonicCurveFit extends CurveFit {
         } else {
             if (d <= dArr[0]) {
                 for (int i4 = 0; i4 < length2; i4++) {
-                    fArr[i4] = (float) this.f48mY[0][i4];
+                    fArr[i4] = (float) this.mY[0][i4];
                 }
                 return;
             }
             int i5 = length - 1;
             if (d >= dArr[i5]) {
                 while (i < length2) {
-                    fArr[i] = (float) this.f48mY[i5][i];
+                    fArr[i] = (float) this.mY[i5][i];
                     i++;
                 }
                 return;
@@ -196,12 +192,12 @@ public class MonotonicCurveFit extends CurveFit {
         }
         int i6 = 0;
         while (i6 < length - 1) {
-            if (d == this.f47mT[i6]) {
+            if (d == this.mT[i6]) {
                 for (int i7 = 0; i7 < length2; i7++) {
-                    fArr[i7] = (float) this.f48mY[i6][i7];
+                    fArr[i7] = (float) this.mY[i6][i7];
                 }
             }
-            double[] dArr2 = this.f47mT;
+            double[] dArr2 = this.mT;
             int i8 = i6 + 1;
             double d4 = dArr2[i8];
             if (d < d4) {
@@ -209,7 +205,7 @@ public class MonotonicCurveFit extends CurveFit {
                 double d6 = d4 - d5;
                 double d7 = (d - d5) / d6;
                 while (i < length2) {
-                    double[][] dArr3 = this.f48mY;
+                    double[][] dArr3 = this.mY;
                     double d8 = dArr3[i6][i];
                     double d9 = dArr3[i8][i];
                     double[][] dArr4 = this.mTangent;
@@ -227,20 +223,20 @@ public class MonotonicCurveFit extends CurveFit {
         double d2;
         double d3;
         double slope;
-        double[] dArr = this.f47mT;
+        double[] dArr = this.mT;
         int length = dArr.length;
         int i2 = 0;
         if (this.mExtrapolate) {
             double d4 = dArr[0];
             if (d <= d4) {
-                d2 = this.f48mY[0][i];
+                d2 = this.mY[0][i];
                 d3 = d - d4;
                 slope = getSlope(d4, i);
             } else {
                 int i3 = length - 1;
                 double d5 = dArr[i3];
                 if (d >= d5) {
-                    d2 = this.f48mY[i3][i];
+                    d2 = this.mY[i3][i];
                     d3 = d - d5;
                     slope = getSlope(d5, i);
                 }
@@ -248,24 +244,24 @@ public class MonotonicCurveFit extends CurveFit {
             return d2 + (d3 * slope);
         }
         if (d <= dArr[0]) {
-            return this.f48mY[0][i];
+            return this.mY[0][i];
         }
         int i4 = length - 1;
         if (d >= dArr[i4]) {
-            return this.f48mY[i4][i];
+            return this.mY[i4][i];
         }
         while (i2 < length - 1) {
-            double[] dArr2 = this.f47mT;
+            double[] dArr2 = this.mT;
             double d6 = dArr2[i2];
             if (d == d6) {
-                return this.f48mY[i2][i];
+                return this.mY[i2][i];
             }
             int i5 = i2 + 1;
             double d7 = dArr2[i5];
             if (d < d7) {
                 double d8 = d7 - d6;
                 double d9 = (d - d6) / d8;
-                double[][] dArr3 = this.f48mY;
+                double[][] dArr3 = this.mY;
                 double d10 = dArr3[i2][i];
                 double d11 = dArr3[i5][i];
                 double[][] dArr4 = this.mTangent;
@@ -278,9 +274,9 @@ public class MonotonicCurveFit extends CurveFit {
 
     @Override // androidx.constraintlayout.core.motion.utils.CurveFit
     public void getSlope(double d, double[] dArr) {
-        double[] dArr2 = this.f47mT;
+        double[] dArr2 = this.mT;
         int length = dArr2.length;
-        int length2 = this.f48mY[0].length;
+        int length2 = this.mY[0].length;
         double d2 = dArr2[0];
         if (d > d2) {
             d2 = dArr2[length - 1];
@@ -290,7 +286,7 @@ public class MonotonicCurveFit extends CurveFit {
         }
         int i = 0;
         while (i < length - 1) {
-            double[] dArr3 = this.f47mT;
+            double[] dArr3 = this.mT;
             int i2 = i + 1;
             double d3 = dArr3[i2];
             if (d2 <= d3) {
@@ -298,7 +294,7 @@ public class MonotonicCurveFit extends CurveFit {
                 double d5 = d3 - d4;
                 double d6 = (d2 - d4) / d5;
                 for (int i3 = 0; i3 < length2; i3++) {
-                    double[][] dArr4 = this.f48mY;
+                    double[][] dArr4 = this.mY;
                     double d7 = dArr4[i][i3];
                     double d8 = dArr4[i2][i3];
                     double[][] dArr5 = this.mTangent;
@@ -312,7 +308,7 @@ public class MonotonicCurveFit extends CurveFit {
 
     @Override // androidx.constraintlayout.core.motion.utils.CurveFit
     public double getSlope(double d, int i) {
-        double[] dArr = this.f47mT;
+        double[] dArr = this.mT;
         int length = dArr.length;
         int i2 = 0;
         double d2 = dArr[0];
@@ -323,14 +319,14 @@ public class MonotonicCurveFit extends CurveFit {
             }
         }
         while (i2 < length - 1) {
-            double[] dArr2 = this.f47mT;
+            double[] dArr2 = this.mT;
             int i3 = i2 + 1;
             double d3 = dArr2[i3];
             if (d2 <= d3) {
                 double d4 = dArr2[i2];
                 double d5 = d3 - d4;
                 double d6 = (d2 - d4) / d5;
-                double[][] dArr3 = this.f48mY;
+                double[][] dArr3 = this.mY;
                 double d7 = dArr3[i2][i];
                 double d8 = dArr3[i3][i];
                 double[][] dArr4 = this.mTangent;
@@ -343,7 +339,7 @@ public class MonotonicCurveFit extends CurveFit {
 
     @Override // androidx.constraintlayout.core.motion.utils.CurveFit
     public double[] getTimePoints() {
-        return this.f47mT;
+        return this.mT;
     }
 
     public static MonotonicCurveFit buildWave(String str) {

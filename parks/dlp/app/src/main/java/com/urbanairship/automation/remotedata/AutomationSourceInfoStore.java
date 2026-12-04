@@ -1,6 +1,7 @@
 package com.urbanairship.automation.remotedata;
 
-import com.disney.p026id.android.tracker.OneIDTrackerEvent;
+import ch.qos.logback.core.CoreConstants;
+import ch.qos.logback.core.joran.action.Action;
 import com.urbanairship.PreferenceDataStore;
 import com.urbanairship.json.JsonValue;
 import com.urbanairship.remotedata.RemoteDataSource;
@@ -10,12 +11,12 @@ import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0007\n\u0002\u0010\u0002\n\u0002\b\u0003\b\u0000\u0018\u0000 \u00142\u00020\u0001:\u0001\u0014B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\u001a\u0010\u0005\u001a\u0004\u0018\u00010\u00062\u0006\u0010\u0007\u001a\u00020\b2\b\u0010\t\u001a\u0004\u0018\u00010\nJ\u001a\u0010\u000b\u001a\u00020\n2\u0006\u0010\u0007\u001a\u00020\b2\b\u0010\t\u001a\u0004\u0018\u00010\nH\u0002J\u001c\u0010\f\u001a\u0004\u0018\u00010\u00062\u0006\u0010\u0007\u001a\u00020\b2\b\u0010\t\u001a\u0004\u0018\u00010\nH\u0002J\"\u0010\r\u001a\u0004\u0018\u00010\u00062\u0006\u0010\u000e\u001a\u00020\n2\u0006\u0010\u000f\u001a\u00020\n2\u0006\u0010\u0010\u001a\u00020\nH\u0002J \u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\b2\b\u0010\t\u001a\u0004\u0018\u00010\nR\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0015"}, m1836d2 = {"Lcom/urbanairship/automation/remotedata/AutomationSourceInfoStore;", "", "dataStore", "Lcom/urbanairship/PreferenceDataStore;", "(Lcom/urbanairship/PreferenceDataStore;)V", "getSourceInfo", "Lcom/urbanairship/automation/remotedata/AutomationSourceInfo;", "source", "Lcom/urbanairship/remotedata/RemoteDataSource;", "contactID", "", "makeInfoKey", "recoverSource", "recoverStore", "key", "legacyTimestampKey", "legacySdkVersionKey", "setSourceInfo", "", OneIDTrackerEvent.EVENT_PARAM_ERROR_INFO, "Companion", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0007\n\u0002\u0010\u0002\n\u0002\b\u0003\b\u0000\u0018\u0000 \u00142\u00020\u0001:\u0001\u0014B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\u001a\u0010\u0005\u001a\u0004\u0018\u00010\u00062\u0006\u0010\u0007\u001a\u00020\b2\b\u0010\t\u001a\u0004\u0018\u00010\nJ\u001a\u0010\u000b\u001a\u00020\n2\u0006\u0010\u0007\u001a\u00020\b2\b\u0010\t\u001a\u0004\u0018\u00010\nH\u0002J\u001c\u0010\f\u001a\u0004\u0018\u00010\u00062\u0006\u0010\u0007\u001a\u00020\b2\b\u0010\t\u001a\u0004\u0018\u00010\nH\u0002J\"\u0010\r\u001a\u0004\u0018\u00010\u00062\u0006\u0010\u000e\u001a\u00020\n2\u0006\u0010\u000f\u001a\u00020\n2\u0006\u0010\u0010\u001a\u00020\nH\u0002J \u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\b2\b\u0010\t\u001a\u0004\u0018\u00010\nR\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0015"}, d2 = {"Lcom/urbanairship/automation/remotedata/AutomationSourceInfoStore;", "", "dataStore", "Lcom/urbanairship/PreferenceDataStore;", "(Lcom/urbanairship/PreferenceDataStore;)V", "getSourceInfo", "Lcom/urbanairship/automation/remotedata/AutomationSourceInfo;", "source", "Lcom/urbanairship/remotedata/RemoteDataSource;", "contactID", "", "makeInfoKey", "recoverSource", "recoverStore", Action.KEY_ATTRIBUTE, "legacyTimestampKey", "legacySdkVersionKey", "setSourceInfo", "", "info", "Companion", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 public final class AutomationSourceInfoStore {
     private final PreferenceDataStore dataStore;
 
-    @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
     public /* synthetic */ class WhenMappings {
         public static final /* synthetic */ int[] $EnumSwitchMapping$0;
 
@@ -33,9 +34,9 @@ public final class AutomationSourceInfoStore {
         }
     }
 
-    public AutomationSourceInfoStore(@NotNull PreferenceDataStore dataStore) {
-        Intrinsics.checkNotNullParameter(dataStore, "dataStore");
-        this.dataStore = dataStore;
+    public AutomationSourceInfoStore(@NotNull PreferenceDataStore preferenceDataStore) {
+        Intrinsics.checkNotNullParameter(preferenceDataStore, "dataStore");
+        this.dataStore = preferenceDataStore;
     }
 
     @Nullable
@@ -60,7 +61,7 @@ public final class AutomationSourceInfoStore {
             StringBuilder sb = new StringBuilder();
             sb.append("AutomationSourceInfo.");
             sb.append(source);
-            sb.append('.');
+            sb.append(CoreConstants.DOT);
             if (contactID == null) {
                 contactID = "";
             }
@@ -70,7 +71,8 @@ public final class AutomationSourceInfoStore {
         return "AutomationSourceInfo." + source;
     }
 
-    private final AutomationSourceInfo recoverSource(RemoteDataSource source, String contactID) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
+    private final AutomationSourceInfo recoverSource(RemoteDataSource source, String contactID) throws NoWhenBranchMatchedException {
         String strMakeInfoKey = makeInfoKey(source, contactID);
         int i = WhenMappings.$EnumSwitchMapping$0[source.ordinal()];
         if (i == 1) {
@@ -83,7 +85,7 @@ public final class AutomationSourceInfoStore {
     }
 
     private final AutomationSourceInfo recoverStore(String key, String legacyTimestampKey, String legacySdkVersionKey) {
-        String string = this.dataStore.getString(legacySdkVersionKey, null);
+        String string = this.dataStore.getString(legacySdkVersionKey, (String) null);
         long j = this.dataStore.getLong(legacyTimestampKey, -1L);
         if (string == null || j == -1) {
             return null;

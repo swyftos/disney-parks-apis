@@ -5,9 +5,10 @@ import android.view.View;
 import androidx.annotation.NonNull;
 import com.facebook.react.uimanager.SimpleViewManager;
 import com.facebook.react.uimanager.ThemedReactContext;
+import com.facebook.react.uimanager.ViewProps;
 import com.facebook.react.uimanager.annotations.ReactProp;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class FantasiaDsMobileViewManager extends SimpleViewManager<View> {
     public static final String REACT_CLASS = "FantasiaDsMobileView";
 
@@ -23,7 +24,7 @@ public class FantasiaDsMobileViewManager extends SimpleViewManager<View> {
         return new View(themedReactContext);
     }
 
-    @ReactProp(name = "color")
+    @ReactProp(name = ViewProps.COLOR)
     public void setColor(View view, String str) {
         view.setBackgroundColor(Color.parseColor(str));
     }

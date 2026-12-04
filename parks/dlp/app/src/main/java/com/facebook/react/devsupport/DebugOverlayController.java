@@ -13,7 +13,7 @@ import com.facebook.react.bridge.ReactContext;
 import com.facebook.react.bridge.UiThreadUtil;
 import com.facebook.react.common.ReactConstants;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 class DebugOverlayController {
 
     @Nullable
@@ -27,7 +27,7 @@ class DebugOverlayController {
         }
         Intent intent = new Intent("android.settings.action.MANAGE_OVERLAY_PERMISSION", Uri.parse("package:" + context.getPackageName()));
         intent.setFlags(268435456);
-        FLog.m1331w(ReactConstants.TAG, "Overlay permissions needs to be granted in order for react native apps to run in dev mode");
+        FLog.w(ReactConstants.TAG, "Overlay permissions needs to be granted in order for react native apps to run in dev mode");
         if (canHandleIntent(context, intent)) {
             context.startActivity(intent);
         }
@@ -49,7 +49,7 @@ class DebugOverlayController {
                 }
             }
         } catch (PackageManager.NameNotFoundException e) {
-            FLog.m1292e(ReactConstants.TAG, "Error while retrieving package info", e);
+            FLog.e(ReactConstants.TAG, "Error while retrieving package info", e);
         }
         return false;
     }
@@ -69,7 +69,7 @@ class DebugOverlayController {
             public void run() {
                 if (z && DebugOverlayController.this.mFPSDebugViewContainer == null) {
                     if (!DebugOverlayController.permissionCheck(DebugOverlayController.this.mReactContext)) {
-                        FLog.m1279d(ReactConstants.TAG, "Wait for overlay permission to be set");
+                        FLog.d(ReactConstants.TAG, "Wait for overlay permission to be set");
                         return;
                     }
                     DebugOverlayController.this.mFPSDebugViewContainer = new FpsView(DebugOverlayController.this.mReactContext);

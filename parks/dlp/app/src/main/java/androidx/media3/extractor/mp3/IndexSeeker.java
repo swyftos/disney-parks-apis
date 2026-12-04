@@ -1,6 +1,6 @@
 package androidx.media3.extractor.mp3;
 
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.util.LongArray;
 import androidx.media3.common.util.Util;
 import androidx.media3.exoplayer.audio.SilenceSkippingAudioProcessor;
@@ -8,7 +8,7 @@ import androidx.media3.extractor.SeekMap;
 import androidx.media3.extractor.SeekPoint;
 import java.math.RoundingMode;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class IndexSeeker implements Seeker {
     private final int averageBitrate;
     private final long dataEndPosition;
@@ -30,8 +30,8 @@ final class IndexSeeker implements Seeker {
         this.positions = longArray2;
         longArray.add(0L);
         longArray2.add(j2);
-        int i = C0740C.RATE_UNSET_INT;
-        if (j != C0740C.TIME_UNSET) {
+        int i = C.RATE_UNSET_INT;
+        if (j != C.TIME_UNSET) {
             long jScaleLargeValue = Util.scaleLargeValue(j2 - j3, 8L, j, RoundingMode.HALF_UP);
             if (jScaleLargeValue > 0 && jScaleLargeValue <= 2147483647L) {
                 i = (int) jScaleLargeValue;
@@ -39,7 +39,7 @@ final class IndexSeeker implements Seeker {
             this.averageBitrate = i;
             return;
         }
-        this.averageBitrate = C0740C.RATE_UNSET_INT;
+        this.averageBitrate = C.RATE_UNSET_INT;
     }
 
     @Override // androidx.media3.extractor.mp3.Seeker

@@ -22,7 +22,7 @@ import java.util.Collection;
 import java.util.Iterator;
 import java.util.concurrent.CopyOnWriteArraySet;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class ReactContext extends ContextWrapper {
     private static final String TAG = "ReactContext";
     private final CopyOnWriteArraySet<ActivityEventListener> mActivityEventListeners;
@@ -63,7 +63,7 @@ public abstract class ReactContext extends ContextWrapper {
         void emit(@NonNull String str, @Nullable Object obj);
     }
 
-    @ThreadConfined(ThreadConfined.f3385UI)
+    @ThreadConfined(ThreadConfined.UI)
     public abstract void destroy();
 
     public abstract CatalystInstance getCatalystInstance();
@@ -127,7 +127,7 @@ public abstract class ReactContext extends ContextWrapper {
     }
 
     public synchronized void initializeMessageQueueThreads(ReactQueueConfiguration reactQueueConfiguration) {
-        FLog.m1279d(TAG, "initializeMessageQueueThreads() is called.");
+        FLog.d(TAG, "initializeMessageQueueThreads() is called.");
         if (this.mUiMessageQueueThread != null || this.mNativeModulesMessageQueueThread != null || this.mJSMessageQueueThread != null) {
             throw new IllegalStateException("Message queue threads already initialized");
         }
@@ -196,7 +196,7 @@ public abstract class ReactContext extends ContextWrapper {
     public void addLifecycleEventListener(final LifecycleEventListener lifecycleEventListener) {
         int i;
         this.mLifecycleEventListeners.add(lifecycleEventListener);
-        if ((!hasActiveReactInstance() && !isBridgeless()) || (i = C31992.$SwitchMap$com$facebook$react$common$LifecycleState[this.mLifecycleState.ordinal()]) == 1 || i == 2) {
+        if ((!hasActiveReactInstance() && !isBridgeless()) || (i = AnonymousClass2.$SwitchMap$com$facebook$react$common$LifecycleState[this.mLifecycleState.ordinal()]) == 1 || i == 2) {
             return;
         }
         if (i == 3) {
@@ -217,8 +217,8 @@ public abstract class ReactContext extends ContextWrapper {
         throw new IllegalStateException("Unhandled lifecycle state.");
     }
 
-    /* JADX INFO: renamed from: com.facebook.react.bridge.ReactContext$2 */
-    static /* synthetic */ class C31992 {
+    /* JADX INFO: renamed from: com.facebook.react.bridge.ReactContext$2, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass2 {
         static final /* synthetic */ int[] $SwitchMap$com$facebook$react$common$LifecycleState;
 
         static {
@@ -259,7 +259,7 @@ public abstract class ReactContext extends ContextWrapper {
         this.mWindowFocusEventListeners.remove(windowFocusChangeListener);
     }
 
-    @ThreadConfined(ThreadConfined.f3385UI)
+    @ThreadConfined(ThreadConfined.UI)
     public void onHostResume(@Nullable Activity activity) {
         this.mLifecycleState = LifecycleState.RESUMED;
         this.mCurrentActivity = new WeakReference<>(activity);
@@ -275,7 +275,7 @@ public abstract class ReactContext extends ContextWrapper {
         ReactMarker.logMarker(ReactMarkerConstants.ON_HOST_RESUME_END);
     }
 
-    @ThreadConfined(ThreadConfined.f3385UI)
+    @ThreadConfined(ThreadConfined.UI)
     public void onUserLeaveHint(@Nullable Activity activity) {
         ReactMarker.logMarker(ReactMarkerConstants.ON_USER_LEAVE_HINT_START);
         Iterator<ActivityEventListener> it = this.mActivityEventListeners.iterator();
@@ -289,7 +289,7 @@ public abstract class ReactContext extends ContextWrapper {
         ReactMarker.logMarker(ReactMarkerConstants.ON_USER_LEAVE_HINT_END);
     }
 
-    @ThreadConfined(ThreadConfined.f3385UI)
+    @ThreadConfined(ThreadConfined.UI)
     public void onNewIntent(@Nullable Activity activity, Intent intent) {
         UiThreadUtil.assertOnUiThread();
         this.mCurrentActivity = new WeakReference<>(activity);
@@ -303,7 +303,7 @@ public abstract class ReactContext extends ContextWrapper {
         }
     }
 
-    @ThreadConfined(ThreadConfined.f3385UI)
+    @ThreadConfined(ThreadConfined.UI)
     public void onHostPause() {
         this.mLifecycleState = LifecycleState.BEFORE_RESUME;
         ReactMarker.logMarker(ReactMarkerConstants.ON_HOST_PAUSE_START);
@@ -318,13 +318,13 @@ public abstract class ReactContext extends ContextWrapper {
         ReactMarker.logMarker(ReactMarkerConstants.ON_HOST_PAUSE_END);
     }
 
-    @ThreadConfined(ThreadConfined.f3385UI)
+    @ThreadConfined(ThreadConfined.UI)
     public void onHostDestroy() {
         onHostDestroyImpl();
         this.mCurrentActivity = null;
     }
 
-    @ThreadConfined(ThreadConfined.f3385UI)
+    @ThreadConfined(ThreadConfined.UI)
     public void onHostDestroy(boolean z) {
         if (!z) {
             onHostDestroy();
@@ -333,7 +333,7 @@ public abstract class ReactContext extends ContextWrapper {
         }
     }
 
-    @ThreadConfined(ThreadConfined.f3385UI)
+    @ThreadConfined(ThreadConfined.UI)
     private void onHostDestroyImpl() {
         UiThreadUtil.assertOnUiThread();
         this.mLifecycleState = LifecycleState.BEFORE_CREATE;
@@ -358,7 +358,7 @@ public abstract class ReactContext extends ContextWrapper {
         }
     }
 
-    @ThreadConfined(ThreadConfined.f3385UI)
+    @ThreadConfined(ThreadConfined.UI)
     public void onWindowFocusChange(boolean z) {
         UiThreadUtil.assertOnUiThread();
         Iterator<WindowFocusChangeListener> it = this.mWindowFocusEventListeners.iterator();

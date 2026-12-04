@@ -3,7 +3,7 @@ package kotlinx.coroutines.flow;
 import kotlin.Unit;
 import kotlin.coroutines.Continuation;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class EmptyFlow implements Flow {
     public static final EmptyFlow INSTANCE = new EmptyFlow();
 

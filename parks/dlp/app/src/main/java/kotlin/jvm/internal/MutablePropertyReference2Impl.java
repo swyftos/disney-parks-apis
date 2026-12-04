@@ -4,7 +4,7 @@ import kotlin.SinceKotlin;
 import kotlin.reflect.KClass;
 import kotlin.reflect.KDeclarationContainer;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class MutablePropertyReference2Impl extends MutablePropertyReference2 {
     public MutablePropertyReference2Impl(KDeclarationContainer kDeclarationContainer, String str, String str2) {
         super(((ClassBasedDeclarationContainer) kDeclarationContainer).getJClass(), str, str2, !(kDeclarationContainer instanceof KClass) ? 1 : 0);

@@ -6,6 +6,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
 import androidx.annotation.VisibleForTesting;
+import com.urbanairship.AirshipConfigOptions;
 import com.urbanairship.UALog;
 import com.urbanairship.UAirship;
 import com.urbanairship.json.JsonMap;
@@ -17,7 +18,7 @@ import java.util.Date;
 import java.util.Locale;
 import java.util.UUID;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public abstract class Event {
     public static final int HIGH_PRIORITY = 2;
     public static final int LOW_PRIORITY = 0;
@@ -89,7 +90,7 @@ public abstract class Event {
         if (type == 6) {
             return "wimax";
         }
-        return "none";
+        return AirshipConfigOptions.FEATURE_NONE;
     }
 
     @NonNull
@@ -102,7 +103,7 @@ public abstract class Event {
             }
             return activeNetworkInfo.getSubtypeName();
         } catch (ClassCastException e) {
-            UALog.m1744e("Connection subtype lookup failed", e);
+            UALog.e("Connection subtype lookup failed", e);
             return "";
         }
     }

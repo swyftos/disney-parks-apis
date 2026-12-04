@@ -5,7 +5,7 @@ import com.amazonaws.services.securitytoken.model.MalformedPolicyDocumentExcepti
 import com.amazonaws.transform.StandardErrorUnmarshaller;
 import org.w3c.dom.Node;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class MalformedPolicyDocumentExceptionUnmarshaller extends StandardErrorUnmarshaller {
     public MalformedPolicyDocumentExceptionUnmarshaller() {
         super(MalformedPolicyDocumentException.class);

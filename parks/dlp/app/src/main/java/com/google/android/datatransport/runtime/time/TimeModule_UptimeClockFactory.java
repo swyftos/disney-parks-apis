@@ -3,10 +3,10 @@ package com.google.android.datatransport.runtime.time;
 import com.google.android.datatransport.runtime.dagger.internal.Factory;
 import com.google.android.datatransport.runtime.dagger.internal.Preconditions;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class TimeModule_UptimeClockFactory implements Factory<Clock> {
-    @Override // javax.inject.Provider
-    public Clock get() {
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public Clock m1784get() {
         return uptimeClock();
     }
 

@@ -8,7 +8,7 @@ import androidx.camera.camera2.internal.compat.quirk.FlashAvailabilityBufferUnde
 import androidx.camera.core.Logger;
 import java.nio.BufferUnderflowException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class FlashAvailabilityChecker {
     public static boolean isFlashAvailable(@NonNull CameraCharacteristicsProvider cameraCharacteristicsProvider) {
         return isFlashAvailable(false, cameraCharacteristicsProvider);
@@ -20,9 +20,9 @@ public final class FlashAvailabilityChecker {
             bool = (Boolean) cameraCharacteristicsProvider.get(CameraCharacteristics.FLASH_INFO_AVAILABLE);
         } catch (BufferUnderflowException e) {
             if (DeviceQuirks.get(FlashAvailabilityBufferUnderflowQuirk.class) != null) {
-                Logger.m28d("FlashAvailability", String.format("Device is known to throw an exception while checking flash availability. Flash is not available. [Manufacturer: %s, Model: %s, API Level: %d].", Build.MANUFACTURER, Build.MODEL, Integer.valueOf(Build.VERSION.SDK_INT)));
+                Logger.d("FlashAvailability", String.format("Device is known to throw an exception while checking flash availability. Flash is not available. [Manufacturer: %s, Model: %s, API Level: %d].", Build.MANUFACTURER, Build.MODEL, Integer.valueOf(Build.VERSION.SDK_INT)));
             } else {
-                Logger.m31e("FlashAvailability", String.format("Exception thrown while checking for flash availability on device not known to throw exceptions during this check. Please file an issue at https://issuetracker.google.com/issues/new?component=618491&template=1257717 with this error message [Manufacturer: %s, Model: %s, API Level: %d].\nFlash is not available.", Build.MANUFACTURER, Build.MODEL, Integer.valueOf(Build.VERSION.SDK_INT)), e);
+                Logger.e("FlashAvailability", String.format("Exception thrown while checking for flash availability on device not known to throw exceptions during this check. Please file an issue at https://issuetracker.google.com/issues/new?component=618491&template=1257717 with this error message [Manufacturer: %s, Model: %s, API Level: %d].\nFlash is not available.", Build.MANUFACTURER, Build.MODEL, Integer.valueOf(Build.VERSION.SDK_INT)), e);
             }
             if (z) {
                 throw e;
@@ -30,7 +30,7 @@ public final class FlashAvailabilityChecker {
             bool = Boolean.FALSE;
         }
         if (bool == null) {
-            Logger.m34w("FlashAvailability", "Characteristics did not contain key FLASH_INFO_AVAILABLE. Flash is not available.");
+            Logger.w("FlashAvailability", "Characteristics did not contain key FLASH_INFO_AVAILABLE. Flash is not available.");
         }
         if (bool != null) {
             return bool.booleanValue();

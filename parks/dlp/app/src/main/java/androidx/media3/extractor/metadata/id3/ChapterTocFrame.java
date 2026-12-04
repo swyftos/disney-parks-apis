@@ -7,7 +7,7 @@ import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class ChapterTocFrame extends Id3Frame {
     public static final Parcelable.Creator<ChapterTocFrame> CREATOR = new Parcelable.Creator() { // from class: androidx.media3.extractor.metadata.id3.ChapterTocFrame.1
@@ -21,9 +21,7 @@ public final class ChapterTocFrame extends Id3Frame {
             return new ChapterTocFrame[i];
         }
     };
-
-    /* JADX INFO: renamed from: ID */
-    public static final String f128ID = "CTOC";
+    public static final String ID = "CTOC";
     public final String[] children;
     public final String elementId;
     public final boolean isOrdered;
@@ -31,7 +29,7 @@ public final class ChapterTocFrame extends Id3Frame {
     private final Id3Frame[] subFrames;
 
     public ChapterTocFrame(String str, boolean z, boolean z2, String[] strArr, Id3Frame[] id3FrameArr) {
-        super(f128ID);
+        super(ID);
         this.elementId = str;
         this.isRoot = z;
         this.isOrdered = z2;
@@ -40,7 +38,7 @@ public final class ChapterTocFrame extends Id3Frame {
     }
 
     ChapterTocFrame(Parcel parcel) {
-        super(f128ID);
+        super(ID);
         this.elementId = (String) Util.castNonNull(parcel.readString());
         this.isRoot = parcel.readByte() != 0;
         this.isOrdered = parcel.readByte() != 0;

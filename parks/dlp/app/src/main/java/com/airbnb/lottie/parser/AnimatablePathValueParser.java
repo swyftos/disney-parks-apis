@@ -11,9 +11,9 @@ import com.airbnb.lottie.value.Keyframe;
 import java.io.IOException;
 import java.util.ArrayList;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class AnimatablePathValueParser {
-    private static final JsonReader.Options NAMES = JsonReader.Options.m434of("k", "x", "y");
+    private static final JsonReader.Options NAMES = JsonReader.Options.of("k", "x", "y");
 
     public static AnimatablePathValue parse(JsonReader jsonReader, LottieComposition lottieComposition) throws IOException {
         ArrayList arrayList = new ArrayList();

@@ -1,7 +1,6 @@
 package kotlin.collections;
 
-import androidx.camera.video.AudioStats;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import android.R;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -42,10 +41,9 @@ import kotlin.sequences.SequencesKt;
 import kotlin.text.StringsKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import p000.WrappingViewGroup;
 
 /* JADX INFO: Access modifiers changed from: package-private */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
     public static <T> boolean contains(@NotNull T[] tArr, T t) {
         Intrinsics.checkNotNullParameter(tArr, "<this>");
@@ -5374,7 +5372,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
         Intrinsics.checkNotNullParameter(tArr, "<this>");
         Intrinsics.checkNotNullParameter(selector, "selector");
         if (tArr.length > 1) {
-            ArraysKt___ArraysJvmKt.sortWith(tArr, new ComparisonsKt__ComparisonsKt.C69922(selector));
+            ArraysKt___ArraysJvmKt.sortWith(tArr, new ComparisonsKt__ComparisonsKt.AnonymousClass2(selector));
         }
     }
 
@@ -5720,63 +5718,63 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
     public static final <T, R extends Comparable<? super R>> List<T> sortedBy(@NotNull T[] tArr, @NotNull Function1<? super T, ? extends R> selector) {
         Intrinsics.checkNotNullParameter(tArr, "<this>");
         Intrinsics.checkNotNullParameter(selector, "selector");
-        return ArraysKt.sortedWith(tArr, new ComparisonsKt__ComparisonsKt.C69922(selector));
+        return ArraysKt.sortedWith(tArr, new ComparisonsKt__ComparisonsKt.AnonymousClass2(selector));
     }
 
     @NotNull
     public static final <R extends Comparable<? super R>> List<Byte> sortedBy(@NotNull byte[] bArr, @NotNull Function1<? super Byte, ? extends R> selector) {
         Intrinsics.checkNotNullParameter(bArr, "<this>");
         Intrinsics.checkNotNullParameter(selector, "selector");
-        return sortedWith(bArr, (Comparator<? super Byte>) new ComparisonsKt__ComparisonsKt.C69922(selector));
+        return sortedWith(bArr, (Comparator<? super Byte>) new ComparisonsKt__ComparisonsKt.AnonymousClass2(selector));
     }
 
     @NotNull
     public static final <R extends Comparable<? super R>> List<Short> sortedBy(@NotNull short[] sArr, @NotNull Function1<? super Short, ? extends R> selector) {
         Intrinsics.checkNotNullParameter(sArr, "<this>");
         Intrinsics.checkNotNullParameter(selector, "selector");
-        return sortedWith(sArr, (Comparator<? super Short>) new ComparisonsKt__ComparisonsKt.C69922(selector));
+        return sortedWith(sArr, (Comparator<? super Short>) new ComparisonsKt__ComparisonsKt.AnonymousClass2(selector));
     }
 
     @NotNull
     public static final <R extends Comparable<? super R>> List<Integer> sortedBy(@NotNull int[] iArr, @NotNull Function1<? super Integer, ? extends R> selector) {
         Intrinsics.checkNotNullParameter(iArr, "<this>");
         Intrinsics.checkNotNullParameter(selector, "selector");
-        return sortedWith(iArr, (Comparator<? super Integer>) new ComparisonsKt__ComparisonsKt.C69922(selector));
+        return sortedWith(iArr, (Comparator<? super Integer>) new ComparisonsKt__ComparisonsKt.AnonymousClass2(selector));
     }
 
     @NotNull
     public static final <R extends Comparable<? super R>> List<Long> sortedBy(@NotNull long[] jArr, @NotNull Function1<? super Long, ? extends R> selector) {
         Intrinsics.checkNotNullParameter(jArr, "<this>");
         Intrinsics.checkNotNullParameter(selector, "selector");
-        return sortedWith(jArr, (Comparator<? super Long>) new ComparisonsKt__ComparisonsKt.C69922(selector));
+        return sortedWith(jArr, (Comparator<? super Long>) new ComparisonsKt__ComparisonsKt.AnonymousClass2(selector));
     }
 
     @NotNull
     public static final <R extends Comparable<? super R>> List<Float> sortedBy(@NotNull float[] fArr, @NotNull Function1<? super Float, ? extends R> selector) {
         Intrinsics.checkNotNullParameter(fArr, "<this>");
         Intrinsics.checkNotNullParameter(selector, "selector");
-        return sortedWith(fArr, (Comparator<? super Float>) new ComparisonsKt__ComparisonsKt.C69922(selector));
+        return sortedWith(fArr, (Comparator<? super Float>) new ComparisonsKt__ComparisonsKt.AnonymousClass2(selector));
     }
 
     @NotNull
     public static final <R extends Comparable<? super R>> List<Double> sortedBy(@NotNull double[] dArr, @NotNull Function1<? super Double, ? extends R> selector) {
         Intrinsics.checkNotNullParameter(dArr, "<this>");
         Intrinsics.checkNotNullParameter(selector, "selector");
-        return sortedWith(dArr, new ComparisonsKt__ComparisonsKt.C69922(selector));
+        return sortedWith(dArr, new ComparisonsKt__ComparisonsKt.AnonymousClass2(selector));
     }
 
     @NotNull
     public static final <R extends Comparable<? super R>> List<Boolean> sortedBy(@NotNull boolean[] zArr, @NotNull Function1<? super Boolean, ? extends R> selector) {
         Intrinsics.checkNotNullParameter(zArr, "<this>");
         Intrinsics.checkNotNullParameter(selector, "selector");
-        return sortedWith(zArr, new ComparisonsKt__ComparisonsKt.C69922(selector));
+        return sortedWith(zArr, new ComparisonsKt__ComparisonsKt.AnonymousClass2(selector));
     }
 
     @NotNull
     public static final <R extends Comparable<? super R>> List<Character> sortedBy(@NotNull char[] cArr, @NotNull Function1<? super Character, ? extends R> selector) {
         Intrinsics.checkNotNullParameter(cArr, "<this>");
         Intrinsics.checkNotNullParameter(selector, "selector");
-        return sortedWith(cArr, (Comparator<? super Character>) new ComparisonsKt__ComparisonsKt.C69922(selector));
+        return sortedWith(cArr, (Comparator<? super Character>) new ComparisonsKt__ComparisonsKt.AnonymousClass2(selector));
     }
 
     @NotNull
@@ -6238,8 +6236,8 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
         Intrinsics.checkNotNullParameter(tArr, "<this>");
         Intrinsics.checkNotNullParameter(transform, "transform");
         LinkedHashMap linkedHashMap = new LinkedHashMap(RangesKt.coerceAtLeast(MapsKt.mapCapacity(tArr.length), 16));
-        for (WrappingViewGroup wrappingViewGroup : tArr) {
-            Pair<? extends K, ? extends V> pairInvoke = transform.invoke(wrappingViewGroup);
+        for (R.bool boolVar : tArr) {
+            Pair<? extends K, ? extends V> pairInvoke = transform.invoke(boolVar);
             linkedHashMap.put(pairInvoke.getFirst(), pairInvoke.getSecond());
         }
         return linkedHashMap;
@@ -7737,14 +7735,14 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
         Intrinsics.checkNotNullParameter(keySelector, "keySelector");
         Intrinsics.checkNotNullParameter(valueTransform, "valueTransform");
         LinkedHashMap linkedHashMap = new LinkedHashMap();
-        for (WrappingViewGroup wrappingViewGroup : tArr) {
-            K kInvoke = keySelector.invoke(wrappingViewGroup);
+        for (R.bool boolVar : tArr) {
+            K kInvoke = keySelector.invoke(boolVar);
             List<V> arrayList = linkedHashMap.get(kInvoke);
             if (arrayList == null) {
                 arrayList = new ArrayList<>();
                 linkedHashMap.put(kInvoke, arrayList);
             }
-            arrayList.add(valueTransform.invoke(wrappingViewGroup));
+            arrayList.add(valueTransform.invoke(boolVar));
         }
         return linkedHashMap;
     }
@@ -9755,8 +9753,8 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
     public static final <T, R> R fold(@NotNull T[] tArr, R r, @NotNull Function2<? super R, ? super T, ? extends R> operation) {
         Intrinsics.checkNotNullParameter(tArr, "<this>");
         Intrinsics.checkNotNullParameter(operation, "operation");
-        for (WrappingViewGroup wrappingViewGroup : tArr) {
-            r = operation.invoke(r, wrappingViewGroup);
+        for (R.bool boolVar : tArr) {
+            r = operation.invoke(r, boolVar);
         }
         return r;
     }
@@ -15056,8 +15054,8 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
         }
         ArrayList arrayList = new ArrayList(tArr.length + 1);
         arrayList.add(r);
-        for (WrappingViewGroup wrappingViewGroup : tArr) {
-            r = operation.invoke(r, wrappingViewGroup);
+        for (R.bool boolVar : tArr) {
+            r = operation.invoke(r, boolVar);
             arrayList.add(r);
         }
         return arrayList;
@@ -15074,8 +15072,8 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
         }
         ArrayList arrayList = new ArrayList(tArr.length + 1);
         arrayList.add(r);
-        for (WrappingViewGroup wrappingViewGroup : tArr) {
-            r = operation.invoke(r, wrappingViewGroup);
+        for (R.bool boolVar : tArr) {
+            r = operation.invoke(r, boolVar);
             arrayList.add(r);
         }
         return arrayList;
@@ -15270,7 +15268,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
     public static final <T> double sumByDouble(@NotNull T[] tArr, @NotNull Function1<? super T, Double> selector) {
         Intrinsics.checkNotNullParameter(tArr, "<this>");
         Intrinsics.checkNotNullParameter(selector, "selector");
-        double dDoubleValue = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double dDoubleValue = 0.0d;
         for (T t : tArr) {
             dDoubleValue += selector.invoke(t).doubleValue();
         }
@@ -15282,7 +15280,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
     public static final double sumByDouble(@NotNull byte[] bArr, @NotNull Function1<? super Byte, Double> selector) {
         Intrinsics.checkNotNullParameter(bArr, "<this>");
         Intrinsics.checkNotNullParameter(selector, "selector");
-        double dDoubleValue = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double dDoubleValue = 0.0d;
         for (byte b : bArr) {
             dDoubleValue += selector.invoke(Byte.valueOf(b)).doubleValue();
         }
@@ -15294,7 +15292,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
     public static final double sumByDouble(@NotNull short[] sArr, @NotNull Function1<? super Short, Double> selector) {
         Intrinsics.checkNotNullParameter(sArr, "<this>");
         Intrinsics.checkNotNullParameter(selector, "selector");
-        double dDoubleValue = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double dDoubleValue = 0.0d;
         for (short s : sArr) {
             dDoubleValue += selector.invoke(Short.valueOf(s)).doubleValue();
         }
@@ -15306,7 +15304,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
     public static final double sumByDouble(@NotNull int[] iArr, @NotNull Function1<? super Integer, Double> selector) {
         Intrinsics.checkNotNullParameter(iArr, "<this>");
         Intrinsics.checkNotNullParameter(selector, "selector");
-        double dDoubleValue = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double dDoubleValue = 0.0d;
         for (int i : iArr) {
             dDoubleValue += selector.invoke(Integer.valueOf(i)).doubleValue();
         }
@@ -15318,7 +15316,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
     public static final double sumByDouble(@NotNull long[] jArr, @NotNull Function1<? super Long, Double> selector) {
         Intrinsics.checkNotNullParameter(jArr, "<this>");
         Intrinsics.checkNotNullParameter(selector, "selector");
-        double dDoubleValue = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double dDoubleValue = 0.0d;
         for (long j : jArr) {
             dDoubleValue += selector.invoke(Long.valueOf(j)).doubleValue();
         }
@@ -15330,7 +15328,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
     public static final double sumByDouble(@NotNull float[] fArr, @NotNull Function1<? super Float, Double> selector) {
         Intrinsics.checkNotNullParameter(fArr, "<this>");
         Intrinsics.checkNotNullParameter(selector, "selector");
-        double dDoubleValue = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double dDoubleValue = 0.0d;
         for (float f : fArr) {
             dDoubleValue += selector.invoke(Float.valueOf(f)).doubleValue();
         }
@@ -15342,7 +15340,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
     public static final double sumByDouble(@NotNull double[] dArr, @NotNull Function1<? super Double, Double> selector) {
         Intrinsics.checkNotNullParameter(dArr, "<this>");
         Intrinsics.checkNotNullParameter(selector, "selector");
-        double dDoubleValue = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double dDoubleValue = 0.0d;
         for (double d : dArr) {
             dDoubleValue += selector.invoke(Double.valueOf(d)).doubleValue();
         }
@@ -15354,7 +15352,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
     public static final double sumByDouble(@NotNull boolean[] zArr, @NotNull Function1<? super Boolean, Double> selector) {
         Intrinsics.checkNotNullParameter(zArr, "<this>");
         Intrinsics.checkNotNullParameter(selector, "selector");
-        double dDoubleValue = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double dDoubleValue = 0.0d;
         for (boolean z : zArr) {
             dDoubleValue += selector.invoke(Boolean.valueOf(z)).doubleValue();
         }
@@ -15366,7 +15364,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
     public static final double sumByDouble(@NotNull char[] cArr, @NotNull Function1<? super Character, Double> selector) {
         Intrinsics.checkNotNullParameter(cArr, "<this>");
         Intrinsics.checkNotNullParameter(selector, "selector");
-        double dDoubleValue = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double dDoubleValue = 0.0d;
         for (char c : cArr) {
             dDoubleValue += selector.invoke(Character.valueOf(c)).doubleValue();
         }
@@ -15535,7 +15533,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
         int iMin = Math.min(tArr.length, other.length);
         ArrayList arrayList = new ArrayList(iMin);
         for (int i = 0; i < iMin; i++) {
-            arrayList.add(TuplesKt.m1842to(tArr[i], other[i]));
+            arrayList.add(TuplesKt.to(tArr[i], other[i]));
         }
         return arrayList;
     }
@@ -15561,7 +15559,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
         ArrayList arrayList = new ArrayList(iMin);
         for (int i = 0; i < iMin; i++) {
             byte b = bArr[i];
-            arrayList.add(TuplesKt.m1842to(Byte.valueOf(b), other[i]));
+            arrayList.add(TuplesKt.to(Byte.valueOf(b), other[i]));
         }
         return arrayList;
     }
@@ -15587,7 +15585,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
         ArrayList arrayList = new ArrayList(iMin);
         for (int i = 0; i < iMin; i++) {
             short s = sArr[i];
-            arrayList.add(TuplesKt.m1842to(Short.valueOf(s), other[i]));
+            arrayList.add(TuplesKt.to(Short.valueOf(s), other[i]));
         }
         return arrayList;
     }
@@ -15613,7 +15611,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
         ArrayList arrayList = new ArrayList(iMin);
         for (int i = 0; i < iMin; i++) {
             int i2 = iArr[i];
-            arrayList.add(TuplesKt.m1842to(Integer.valueOf(i2), other[i]));
+            arrayList.add(TuplesKt.to(Integer.valueOf(i2), other[i]));
         }
         return arrayList;
     }
@@ -15639,7 +15637,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
         ArrayList arrayList = new ArrayList(iMin);
         for (int i = 0; i < iMin; i++) {
             long j = jArr[i];
-            arrayList.add(TuplesKt.m1842to(Long.valueOf(j), other[i]));
+            arrayList.add(TuplesKt.to(Long.valueOf(j), other[i]));
         }
         return arrayList;
     }
@@ -15665,7 +15663,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
         ArrayList arrayList = new ArrayList(iMin);
         for (int i = 0; i < iMin; i++) {
             float f = fArr[i];
-            arrayList.add(TuplesKt.m1842to(Float.valueOf(f), other[i]));
+            arrayList.add(TuplesKt.to(Float.valueOf(f), other[i]));
         }
         return arrayList;
     }
@@ -15691,7 +15689,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
         ArrayList arrayList = new ArrayList(iMin);
         for (int i = 0; i < iMin; i++) {
             double d = dArr[i];
-            arrayList.add(TuplesKt.m1842to(Double.valueOf(d), other[i]));
+            arrayList.add(TuplesKt.to(Double.valueOf(d), other[i]));
         }
         return arrayList;
     }
@@ -15717,7 +15715,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
         ArrayList arrayList = new ArrayList(iMin);
         for (int i = 0; i < iMin; i++) {
             boolean z = zArr[i];
-            arrayList.add(TuplesKt.m1842to(Boolean.valueOf(z), other[i]));
+            arrayList.add(TuplesKt.to(Boolean.valueOf(z), other[i]));
         }
         return arrayList;
     }
@@ -15743,7 +15741,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
         ArrayList arrayList = new ArrayList(iMin);
         for (int i = 0; i < iMin; i++) {
             char c = cArr[i];
-            arrayList.add(TuplesKt.m1842to(Character.valueOf(c), other[i]));
+            arrayList.add(TuplesKt.to(Character.valueOf(c), other[i]));
         }
         return arrayList;
     }
@@ -15772,7 +15770,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
             if (i >= length) {
                 break;
             }
-            arrayList.add(TuplesKt.m1842to(tArr[i], r));
+            arrayList.add(TuplesKt.to(tArr[i], r));
             i++;
         }
         return arrayList;
@@ -15808,7 +15806,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
             if (i >= length) {
                 break;
             }
-            arrayList.add(TuplesKt.m1842to(Byte.valueOf(bArr[i]), r));
+            arrayList.add(TuplesKt.to(Byte.valueOf(bArr[i]), r));
             i++;
         }
         return arrayList;
@@ -15843,7 +15841,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
             if (i >= length) {
                 break;
             }
-            arrayList.add(TuplesKt.m1842to(Short.valueOf(sArr[i]), r));
+            arrayList.add(TuplesKt.to(Short.valueOf(sArr[i]), r));
             i++;
         }
         return arrayList;
@@ -15878,7 +15876,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
             if (i >= length) {
                 break;
             }
-            arrayList.add(TuplesKt.m1842to(Integer.valueOf(iArr[i]), r));
+            arrayList.add(TuplesKt.to(Integer.valueOf(iArr[i]), r));
             i++;
         }
         return arrayList;
@@ -15913,7 +15911,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
             if (i >= length) {
                 break;
             }
-            arrayList.add(TuplesKt.m1842to(Long.valueOf(jArr[i]), r));
+            arrayList.add(TuplesKt.to(Long.valueOf(jArr[i]), r));
             i++;
         }
         return arrayList;
@@ -15948,7 +15946,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
             if (i >= length) {
                 break;
             }
-            arrayList.add(TuplesKt.m1842to(Float.valueOf(fArr[i]), r));
+            arrayList.add(TuplesKt.to(Float.valueOf(fArr[i]), r));
             i++;
         }
         return arrayList;
@@ -15983,7 +15981,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
             if (i >= length) {
                 break;
             }
-            arrayList.add(TuplesKt.m1842to(Double.valueOf(dArr[i]), r));
+            arrayList.add(TuplesKt.to(Double.valueOf(dArr[i]), r));
             i++;
         }
         return arrayList;
@@ -16018,7 +16016,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
             if (i >= length) {
                 break;
             }
-            arrayList.add(TuplesKt.m1842to(Boolean.valueOf(zArr[i]), r));
+            arrayList.add(TuplesKt.to(Boolean.valueOf(zArr[i]), r));
             i++;
         }
         return arrayList;
@@ -16053,7 +16051,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
             if (i >= length) {
                 break;
             }
-            arrayList.add(TuplesKt.m1842to(Character.valueOf(cArr[i]), r));
+            arrayList.add(TuplesKt.to(Character.valueOf(cArr[i]), r));
             i++;
         }
         return arrayList;
@@ -16084,7 +16082,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
         int iMin = Math.min(bArr.length, other.length);
         ArrayList arrayList = new ArrayList(iMin);
         for (int i = 0; i < iMin; i++) {
-            arrayList.add(TuplesKt.m1842to(Byte.valueOf(bArr[i]), Byte.valueOf(other[i])));
+            arrayList.add(TuplesKt.to(Byte.valueOf(bArr[i]), Byte.valueOf(other[i])));
         }
         return arrayList;
     }
@@ -16109,7 +16107,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
         int iMin = Math.min(sArr.length, other.length);
         ArrayList arrayList = new ArrayList(iMin);
         for (int i = 0; i < iMin; i++) {
-            arrayList.add(TuplesKt.m1842to(Short.valueOf(sArr[i]), Short.valueOf(other[i])));
+            arrayList.add(TuplesKt.to(Short.valueOf(sArr[i]), Short.valueOf(other[i])));
         }
         return arrayList;
     }
@@ -16134,7 +16132,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
         int iMin = Math.min(iArr.length, other.length);
         ArrayList arrayList = new ArrayList(iMin);
         for (int i = 0; i < iMin; i++) {
-            arrayList.add(TuplesKt.m1842to(Integer.valueOf(iArr[i]), Integer.valueOf(other[i])));
+            arrayList.add(TuplesKt.to(Integer.valueOf(iArr[i]), Integer.valueOf(other[i])));
         }
         return arrayList;
     }
@@ -16159,7 +16157,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
         int iMin = Math.min(jArr.length, other.length);
         ArrayList arrayList = new ArrayList(iMin);
         for (int i = 0; i < iMin; i++) {
-            arrayList.add(TuplesKt.m1842to(Long.valueOf(jArr[i]), Long.valueOf(other[i])));
+            arrayList.add(TuplesKt.to(Long.valueOf(jArr[i]), Long.valueOf(other[i])));
         }
         return arrayList;
     }
@@ -16184,7 +16182,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
         int iMin = Math.min(fArr.length, other.length);
         ArrayList arrayList = new ArrayList(iMin);
         for (int i = 0; i < iMin; i++) {
-            arrayList.add(TuplesKt.m1842to(Float.valueOf(fArr[i]), Float.valueOf(other[i])));
+            arrayList.add(TuplesKt.to(Float.valueOf(fArr[i]), Float.valueOf(other[i])));
         }
         return arrayList;
     }
@@ -16209,7 +16207,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
         int iMin = Math.min(dArr.length, other.length);
         ArrayList arrayList = new ArrayList(iMin);
         for (int i = 0; i < iMin; i++) {
-            arrayList.add(TuplesKt.m1842to(Double.valueOf(dArr[i]), Double.valueOf(other[i])));
+            arrayList.add(TuplesKt.to(Double.valueOf(dArr[i]), Double.valueOf(other[i])));
         }
         return arrayList;
     }
@@ -16234,7 +16232,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
         int iMin = Math.min(zArr.length, other.length);
         ArrayList arrayList = new ArrayList(iMin);
         for (int i = 0; i < iMin; i++) {
-            arrayList.add(TuplesKt.m1842to(Boolean.valueOf(zArr[i]), Boolean.valueOf(other[i])));
+            arrayList.add(TuplesKt.to(Boolean.valueOf(zArr[i]), Boolean.valueOf(other[i])));
         }
         return arrayList;
     }
@@ -16259,7 +16257,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
         int iMin = Math.min(cArr.length, other.length);
         ArrayList arrayList = new ArrayList(iMin);
         for (int i = 0; i < iMin; i++) {
-            arrayList.add(TuplesKt.m1842to(Character.valueOf(cArr[i]), Character.valueOf(other[i])));
+            arrayList.add(TuplesKt.to(Character.valueOf(cArr[i]), Character.valueOf(other[i])));
         }
         return arrayList;
     }
@@ -16898,7 +16896,6 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
     public static <T> Sequence<T> asSequence(@NotNull final T[] tArr) {
         Intrinsics.checkNotNullParameter(tArr, "<this>");
         return tArr.length == 0 ? SequencesKt.emptySequence() : new Sequence<T>() { // from class: kotlin.collections.ArraysKt___ArraysKt$asSequence$$inlined$Sequence$1
-            @Override // kotlin.sequences.Sequence
             public Iterator<T> iterator() {
                 return ArrayIteratorKt.iterator(tArr);
             }
@@ -16909,7 +16906,6 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
     public static final Sequence<Byte> asSequence(@NotNull final byte[] bArr) {
         Intrinsics.checkNotNullParameter(bArr, "<this>");
         return bArr.length == 0 ? SequencesKt.emptySequence() : new Sequence<Byte>() { // from class: kotlin.collections.ArraysKt___ArraysKt$asSequence$$inlined$Sequence$2
-            @Override // kotlin.sequences.Sequence
             public Iterator<Byte> iterator() {
                 return ArrayIteratorsKt.iterator(bArr);
             }
@@ -16920,7 +16916,6 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
     public static final Sequence<Short> asSequence(@NotNull final short[] sArr) {
         Intrinsics.checkNotNullParameter(sArr, "<this>");
         return sArr.length == 0 ? SequencesKt.emptySequence() : new Sequence<Short>() { // from class: kotlin.collections.ArraysKt___ArraysKt$asSequence$$inlined$Sequence$3
-            @Override // kotlin.sequences.Sequence
             public Iterator<Short> iterator() {
                 return ArrayIteratorsKt.iterator(sArr);
             }
@@ -16931,7 +16926,6 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
     public static final Sequence<Integer> asSequence(@NotNull final int[] iArr) {
         Intrinsics.checkNotNullParameter(iArr, "<this>");
         return iArr.length == 0 ? SequencesKt.emptySequence() : new Sequence<Integer>() { // from class: kotlin.collections.ArraysKt___ArraysKt$asSequence$$inlined$Sequence$4
-            @Override // kotlin.sequences.Sequence
             public Iterator<Integer> iterator() {
                 return ArrayIteratorsKt.iterator(iArr);
             }
@@ -16942,7 +16936,6 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
     public static final Sequence<Long> asSequence(@NotNull final long[] jArr) {
         Intrinsics.checkNotNullParameter(jArr, "<this>");
         return jArr.length == 0 ? SequencesKt.emptySequence() : new Sequence<Long>() { // from class: kotlin.collections.ArraysKt___ArraysKt$asSequence$$inlined$Sequence$5
-            @Override // kotlin.sequences.Sequence
             public Iterator<Long> iterator() {
                 return ArrayIteratorsKt.iterator(jArr);
             }
@@ -16953,7 +16946,6 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
     public static final Sequence<Float> asSequence(@NotNull final float[] fArr) {
         Intrinsics.checkNotNullParameter(fArr, "<this>");
         return fArr.length == 0 ? SequencesKt.emptySequence() : new Sequence<Float>() { // from class: kotlin.collections.ArraysKt___ArraysKt$asSequence$$inlined$Sequence$6
-            @Override // kotlin.sequences.Sequence
             public Iterator<Float> iterator() {
                 return ArrayIteratorsKt.iterator(fArr);
             }
@@ -16964,7 +16956,6 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
     public static final Sequence<Double> asSequence(@NotNull final double[] dArr) {
         Intrinsics.checkNotNullParameter(dArr, "<this>");
         return dArr.length == 0 ? SequencesKt.emptySequence() : new Sequence<Double>() { // from class: kotlin.collections.ArraysKt___ArraysKt$asSequence$$inlined$Sequence$7
-            @Override // kotlin.sequences.Sequence
             public Iterator<Double> iterator() {
                 return ArrayIteratorsKt.iterator(dArr);
             }
@@ -16975,7 +16966,6 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
     public static final Sequence<Boolean> asSequence(@NotNull final boolean[] zArr) {
         Intrinsics.checkNotNullParameter(zArr, "<this>");
         return zArr.length == 0 ? SequencesKt.emptySequence() : new Sequence<Boolean>() { // from class: kotlin.collections.ArraysKt___ArraysKt$asSequence$$inlined$Sequence$8
-            @Override // kotlin.sequences.Sequence
             public Iterator<Boolean> iterator() {
                 return ArrayIteratorsKt.iterator(zArr);
             }
@@ -16986,7 +16976,6 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
     public static final Sequence<Character> asSequence(@NotNull final char[] cArr) {
         Intrinsics.checkNotNullParameter(cArr, "<this>");
         return cArr.length == 0 ? SequencesKt.emptySequence() : new Sequence<Character>() { // from class: kotlin.collections.ArraysKt___ArraysKt$asSequence$$inlined$Sequence$9
-            @Override // kotlin.sequences.Sequence
             public Iterator<Character> iterator() {
                 return ArrayIteratorsKt.iterator(cArr);
             }
@@ -16996,7 +16985,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
     @JvmName(name = "averageOfByte")
     public static final double averageOfByte(@NotNull Byte[] bArr) {
         Intrinsics.checkNotNullParameter(bArr, "<this>");
-        double dByteValue = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double dByteValue = 0.0d;
         int i = 0;
         for (Byte b : bArr) {
             dByteValue += (double) b.byteValue();
@@ -17011,7 +17000,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
     @JvmName(name = "averageOfShort")
     public static final double averageOfShort(@NotNull Short[] shArr) {
         Intrinsics.checkNotNullParameter(shArr, "<this>");
-        double dShortValue = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double dShortValue = 0.0d;
         int i = 0;
         for (Short sh : shArr) {
             dShortValue += (double) sh.shortValue();
@@ -17026,7 +17015,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
     @JvmName(name = "averageOfInt")
     public static final double averageOfInt(@NotNull Integer[] numArr) {
         Intrinsics.checkNotNullParameter(numArr, "<this>");
-        double dIntValue = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double dIntValue = 0.0d;
         int i = 0;
         for (Integer num : numArr) {
             dIntValue += (double) num.intValue();
@@ -17041,7 +17030,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
     @JvmName(name = "averageOfLong")
     public static final double averageOfLong(@NotNull Long[] lArr) {
         Intrinsics.checkNotNullParameter(lArr, "<this>");
-        double dLongValue = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double dLongValue = 0.0d;
         int i = 0;
         for (Long l : lArr) {
             dLongValue += l.longValue();
@@ -17056,7 +17045,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
     @JvmName(name = "averageOfFloat")
     public static final double averageOfFloat(@NotNull Float[] fArr) {
         Intrinsics.checkNotNullParameter(fArr, "<this>");
-        double dFloatValue = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double dFloatValue = 0.0d;
         int i = 0;
         for (Float f : fArr) {
             dFloatValue += (double) f.floatValue();
@@ -17071,7 +17060,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
     @JvmName(name = "averageOfDouble")
     public static final double averageOfDouble(@NotNull Double[] dArr) {
         Intrinsics.checkNotNullParameter(dArr, "<this>");
-        double dDoubleValue = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double dDoubleValue = 0.0d;
         int i = 0;
         for (Double d : dArr) {
             dDoubleValue += d.doubleValue();
@@ -17085,7 +17074,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
 
     public static final double average(@NotNull byte[] bArr) {
         Intrinsics.checkNotNullParameter(bArr, "<this>");
-        double d = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double d = 0.0d;
         int i = 0;
         for (byte b : bArr) {
             d += (double) b;
@@ -17099,7 +17088,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
 
     public static final double average(@NotNull short[] sArr) {
         Intrinsics.checkNotNullParameter(sArr, "<this>");
-        double d = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double d = 0.0d;
         int i = 0;
         for (short s : sArr) {
             d += (double) s;
@@ -17113,7 +17102,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
 
     public static final double average(@NotNull int[] iArr) {
         Intrinsics.checkNotNullParameter(iArr, "<this>");
-        double d = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double d = 0.0d;
         int i = 0;
         for (int i2 : iArr) {
             d += (double) i2;
@@ -17127,7 +17116,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
 
     public static double average(@NotNull long[] jArr) {
         Intrinsics.checkNotNullParameter(jArr, "<this>");
-        double d = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double d = 0.0d;
         int i = 0;
         for (long j : jArr) {
             d += j;
@@ -17141,7 +17130,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
 
     public static final double average(@NotNull float[] fArr) {
         Intrinsics.checkNotNullParameter(fArr, "<this>");
-        double d = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double d = 0.0d;
         int i = 0;
         for (float f : fArr) {
             d += (double) f;
@@ -17155,7 +17144,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
 
     public static final double average(@NotNull double[] dArr) {
         Intrinsics.checkNotNullParameter(dArr, "<this>");
-        double d = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double d = 0.0d;
         int i = 0;
         for (double d2 : dArr) {
             d += d2;
@@ -17210,7 +17199,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
     @JvmName(name = "sumOfFloat")
     public static final float sumOfFloat(@NotNull Float[] fArr) {
         Intrinsics.checkNotNullParameter(fArr, "<this>");
-        float fFloatValue = BitmapDescriptorFactory.HUE_RED;
+        float fFloatValue = 0.0f;
         for (Float f : fArr) {
             fFloatValue += f.floatValue();
         }
@@ -17220,7 +17209,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
     @JvmName(name = "sumOfDouble")
     public static final double sumOfDouble(@NotNull Double[] dArr) {
         Intrinsics.checkNotNullParameter(dArr, "<this>");
-        double dDoubleValue = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double dDoubleValue = 0.0d;
         for (Double d : dArr) {
             dDoubleValue += d.doubleValue();
         }
@@ -17265,7 +17254,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
 
     public static final float sum(@NotNull float[] fArr) {
         Intrinsics.checkNotNullParameter(fArr, "<this>");
-        float f = BitmapDescriptorFactory.HUE_RED;
+        float f = 0.0f;
         for (float f2 : fArr) {
             f += f2;
         }
@@ -17274,7 +17263,7 @@ public abstract class ArraysKt___ArraysKt extends ArraysKt___ArraysJvmKt {
 
     public static final double sum(@NotNull double[] dArr) {
         Intrinsics.checkNotNullParameter(dArr, "<this>");
-        double d = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double d = 0.0d;
         for (double d2 : dArr) {
             d += d2;
         }

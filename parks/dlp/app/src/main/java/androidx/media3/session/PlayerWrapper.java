@@ -10,7 +10,7 @@ import android.view.SurfaceView;
 import android.view.TextureView;
 import androidx.annotation.Nullable;
 import androidx.media3.common.AudioAttributes;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.DeviceInfo;
 import androidx.media3.common.ForwardingPlayer;
 import androidx.media3.common.MediaItem;
@@ -29,11 +29,10 @@ import androidx.media3.common.util.Size;
 import androidx.media3.common.util.Util;
 import androidx.media3.session.legacy.PlaybackStateCompat;
 import androidx.media3.session.legacy.VolumeProviderCompat;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.common.collect.ImmutableList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class PlayerWrapper extends ForwardingPlayer {
     private Player.Commands availablePlayerCommands;
     private SessionCommands availableSessionCommands;
@@ -89,7 +88,7 @@ final class PlayerWrapper extends ForwardingPlayer {
         @Nullable
         public final String message;
 
-        /* synthetic */ LegacyError(boolean z, int i, String str, Bundle bundle, C10621 c10621) {
+        /* synthetic */ LegacyError(boolean z, int i, String str, Bundle bundle, AnonymousClass1 anonymousClass1) {
             this(z, i, str, bundle);
         }
 
@@ -294,7 +293,7 @@ final class PlayerWrapper extends ForwardingPlayer {
     }
 
     public long getDurationWithCommandCheck() {
-        return isCommandAvailable(16) ? getDuration() : C0740C.TIME_UNSET;
+        return isCommandAvailable(16) ? getDuration() : C.TIME_UNSET;
     }
 
     @Override // androidx.media3.common.ForwardingPlayer, androidx.media3.common.Player
@@ -737,7 +736,10 @@ final class PlayerWrapper extends ForwardingPlayer {
     }
 
     public float getVolumeWithCommandCheck() {
-        return isCommandAvailable(22) ? getVolume() : BitmapDescriptorFactory.HUE_RED;
+        if (isCommandAvailable(22)) {
+            return getVolume();
+        }
+        return 0.0f;
     }
 
     @Override // androidx.media3.common.ForwardingPlayer, androidx.media3.common.Player
@@ -971,7 +973,6 @@ final class PlayerWrapper extends ForwardingPlayer {
         return super.getSurfaceSize();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public PlaybackStateCompat createPlaybackStateCompat() {
         LegacyError legacyError = this.legacyError;
         if (legacyError != null && legacyError.isFatal) {
@@ -980,7 +981,7 @@ final class PlayerWrapper extends ForwardingPlayer {
             if (bundle2 != null) {
                 bundle.putAll(bundle2);
             }
-            return new PlaybackStateCompat.Builder().setState(7, -1L, BitmapDescriptorFactory.HUE_RED, SystemClock.elapsedRealtime()).setActions(0L).setBufferedPosition(0L).setExtras(bundle).setErrorMessage(legacyError.code, (CharSequence) Assertions.checkNotNull(legacyError.message)).setExtras(legacyError.extras).build();
+            return new PlaybackStateCompat.Builder().setState(7, -1L, 0.0f, SystemClock.elapsedRealtime()).setActions(0L).setBufferedPosition(0L).setExtras(bundle).setErrorMessage(legacyError.code, (CharSequence) Assertions.checkNotNull(legacyError.message)).setExtras(legacyError.extras).build();
         }
         PlaybackException playerError = getPlayerError();
         int iConvertToPlaybackStateCompatState = LegacyConversions.convertToPlaybackStateCompatState(this, this.playIfSuppressed);
@@ -1039,16 +1040,16 @@ final class PlayerWrapper extends ForwardingPlayer {
         Handler handler = new Handler(getApplicationLooper());
         int deviceVolumeWithCommandCheck = getDeviceVolumeWithCommandCheck();
         DeviceInfo deviceInfo = getDeviceInfo();
-        return new C10621(i2, deviceInfo.maxVolume, deviceVolumeWithCommandCheck, deviceInfo.routingControllerId, handler, 1);
+        return new AnonymousClass1(i2, deviceInfo.maxVolume, deviceVolumeWithCommandCheck, deviceInfo.routingControllerId, handler, 1);
     }
 
-    /* JADX INFO: renamed from: androidx.media3.session.PlayerWrapper$1 */
-    class C10621 extends VolumeProviderCompat {
+    /* JADX INFO: renamed from: androidx.media3.session.PlayerWrapper$1, reason: invalid class name */
+    class AnonymousClass1 extends VolumeProviderCompat {
         final /* synthetic */ Handler val$handler;
         final /* synthetic */ int val$legacyVolumeFlag;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C10621(int i, int i2, int i3, String str, Handler handler, int i4) {
+        AnonymousClass1(int i, int i2, int i3, String str, Handler handler, int i4) {
             super(i, i2, i3, str);
             this.val$handler = handler;
             this.val$legacyVolumeFlag = i4;
@@ -1139,7 +1140,7 @@ final class PlayerWrapper extends ForwardingPlayer {
                         return;
                     }
                 }
-                Log.m230w("VolumeProviderCompat", "onAdjustVolume: Ignoring unknown direction: " + i);
+                Log.w("VolumeProviderCompat", "onAdjustVolume: Ignoring unknown direction: " + i);
             }
         }
     }
@@ -1155,7 +1156,7 @@ final class PlayerWrapper extends ForwardingPlayer {
         Player.PositionInfo positionInfoCreatePositionInfoForBundling = createPositionInfoForBundling();
         boolean z = zIsCommandAvailable && isPlayingAd();
         long jElapsedRealtime = SystemClock.elapsedRealtime();
-        long contentDuration = C0740C.TIME_UNSET;
+        long contentDuration = C.TIME_UNSET;
         long duration = zIsCommandAvailable ? getDuration() : -9223372036854775807L;
         long bufferedPosition = zIsCommandAvailable ? getBufferedPosition() : 0L;
         int bufferedPercentage = zIsCommandAvailable ? getBufferedPercentage() : 0;
@@ -1203,7 +1204,7 @@ final class PlayerWrapper extends ForwardingPlayer {
 
         @Override // androidx.media3.common.Timeline
         public Timeline.Window getWindow(int i, Timeline.Window window, long j) {
-            window.set(UID, this.mediaItem, null, C0740C.TIME_UNSET, C0740C.TIME_UNSET, C0740C.TIME_UNSET, this.isSeekable, this.isDynamic, this.liveConfiguration, 0L, this.durationUs, 0, 0, 0L);
+            window.set(UID, this.mediaItem, null, C.TIME_UNSET, C.TIME_UNSET, C.TIME_UNSET, this.isSeekable, this.isDynamic, this.liveConfiguration, 0L, this.durationUs, 0, 0, 0L);
             return window;
         }
 

@@ -1,6 +1,5 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.ser.std;
 
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.annotation.JsonFormat;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonGenerator;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonToken;
@@ -26,7 +25,7 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.ser.impl.
 import java.io.IOException;
 import java.lang.reflect.Type;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class AsArraySerializerBase<T> extends ContainerSerializer<T> implements ContextualSerializer {
     protected PropertySerializerMap _dynamicSerializers;
     protected final JsonSerializer<Object> _elementSerializer;
@@ -166,7 +165,7 @@ public abstract class AsArraySerializerBase<T> extends ContainerSerializer<T> im
             if (schema == null) {
                 schema = JsonSchema.getDefaultSchemaNode();
             }
-            objectNodeCreateSchemaNode.set(TCEventPropertiesNames.TCE_ITEMS, schema);
+            objectNodeCreateSchemaNode.set("items", schema);
         }
         return objectNodeCreateSchemaNode;
     }

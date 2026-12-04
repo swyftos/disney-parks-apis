@@ -8,6 +8,7 @@ import android.util.Log;
 import com.android.installreferrer.api.InstallReferrerClient;
 import com.android.installreferrer.api.InstallReferrerStateListener;
 import com.android.installreferrer.api.ReferrerDetails;
+import com.tagcommander.lib.p000serverside.schemas.TCEventPropertiesNames;
 import java.io.PrintStream;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
@@ -15,7 +16,7 @@ import java.lang.reflect.Proxy;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class RNInstallReferrerClient {
     private static Class InstallReferrerClientClazz;
     private static Class InstallReferrerStateListenerClazz;
@@ -56,7 +57,7 @@ public class RNInstallReferrerClient {
     public /* synthetic */ void lambda$new$0(Context context) {
         try {
             Object objInvoke = InstallReferrerClientClazz.getMethod("newBuilder", Context.class).invoke(null, context);
-            this.mReferrerClient = objInvoke.getClass().getMethod("build", new Class[0]).invoke(objInvoke, new Object[0]);
+            this.mReferrerClient = objInvoke.getClass().getMethod(TCEventPropertiesNames.TCA_BUILD, new Class[0]).invoke(objInvoke, new Object[0]);
             this.installReferrerStateListener = Proxy.newProxyInstance(InstallReferrerStateListenerClazz.getClassLoader(), new Class[]{InstallReferrerStateListenerClazz}, new InstallReferrerStateListenerProxy());
             InstallReferrerClientClazz.getMethod("startConnection", InstallReferrerStateListenerClazz).invoke(this.mReferrerClient, this.installReferrerStateListener);
         } catch (Exception e) {

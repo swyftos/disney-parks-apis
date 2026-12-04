@@ -32,7 +32,7 @@ import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class ZslControlImpl implements ZslControl {
     private final CameraCharacteristicsCompat mCameraCharacteristicsCompat;
     final ZslRingBuffer mImageRingBuffer;
@@ -137,7 +137,7 @@ final class ZslControlImpl implements ZslControl {
                 this.mImageRingBuffer.enqueue(imageProxyAcquireLatestImage);
             }
         } catch (IllegalStateException e) {
-            Logger.m30e("ZslControlImpl", "Failed to acquire latest image IllegalStateException = " + e.getMessage());
+            Logger.e("ZslControlImpl", "Failed to acquire latest image IllegalStateException = " + e.getMessage());
         }
     }
 
@@ -146,7 +146,7 @@ final class ZslControlImpl implements ZslControl {
         try {
             return this.mImageRingBuffer.dequeue();
         } catch (NoSuchElementException unused) {
-            Logger.m30e("ZslControlImpl", "dequeueImageFromBuffer no such element");
+            Logger.e("ZslControlImpl", "dequeueImageFromBuffer no such element");
             return null;
         }
     }
@@ -160,7 +160,7 @@ final class ZslControlImpl implements ZslControl {
                 ImageWriterCompat.queueInputImage(imageWriter, image);
                 return true;
             } catch (IllegalStateException e) {
-                Logger.m30e("ZslControlImpl", "enqueueImageToImageWriter throws IllegalStateException = " + e.getMessage());
+                Logger.e("ZslControlImpl", "enqueueImageToImageWriter throws IllegalStateException = " + e.getMessage());
             }
         }
         return false;
@@ -193,7 +193,7 @@ final class ZslControlImpl implements ZslControl {
         try {
             streamConfigurationMap = (StreamConfigurationMap) cameraCharacteristicsCompat.get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP);
         } catch (AssertionError e) {
-            Logger.m30e("ZslControlImpl", "Failed to retrieve StreamConfigurationMap, error = " + e.getMessage());
+            Logger.e("ZslControlImpl", "Failed to retrieve StreamConfigurationMap, error = " + e.getMessage());
             streamConfigurationMap = null;
         }
         if (streamConfigurationMap == null || streamConfigurationMap.getInputFormats() == null) {

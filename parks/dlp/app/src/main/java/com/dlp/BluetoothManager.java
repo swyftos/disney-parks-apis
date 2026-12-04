@@ -16,7 +16,7 @@ import com.facebook.react.modules.core.DeviceEventManagerModule;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class BluetoothManager extends ReactContextBaseJavaModule implements LifecycleEventListener {
     public static final String BLE_STATE_CHANGED_EVENT = "BLE_STATE_CHANGED";
     public static final String BLE_STATUS_OFF = "off";
@@ -89,12 +89,12 @@ public class BluetoothManager extends ReactContextBaseJavaModule implements Life
     /* JADX INFO: Access modifiers changed from: private */
     public String mapBluetoothStateToString(int i) {
         if (i == 10) {
-            return "off";
+            return BLE_STATUS_OFF;
         }
         if (i == 12) {
             return "on";
         }
-        return "unknown";
+        return BLE_STATUS_UNKNOWN;
     }
 
     @Override // com.facebook.react.bridge.LifecycleEventListener

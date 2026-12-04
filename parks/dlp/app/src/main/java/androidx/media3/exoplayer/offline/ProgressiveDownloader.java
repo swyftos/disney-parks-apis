@@ -15,7 +15,7 @@ import java.io.IOException;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class ProgressiveDownloader implements Downloader {
     private final CacheWriter cacheWriter;
@@ -47,7 +47,11 @@ public final class ProgressiveDownloader implements Downloader {
         this.priorityTaskManager = factory.getUpstreamPriorityTaskManager();
     }
 
+    /* JADX WARN: Bottom block not found for handler: all -> 0x0021 */
     @Override // androidx.media3.exoplayer.offline.Downloader
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public void download(@Nullable Downloader.ProgressListener progressListener) throws InterruptedException, IOException {
         this.progressListener = progressListener;
         PriorityTaskManager priorityTaskManager = this.priorityTaskManager;
@@ -56,53 +60,44 @@ public final class ProgressiveDownloader implements Downloader {
         }
         boolean z = false;
         while (!z) {
-            try {
-                if (this.isCanceled) {
-                    break;
+            if (this.isCanceled) {
+                break;
+            }
+            this.downloadRunnable = new RunnableFutureTask() { // from class: androidx.media3.exoplayer.offline.ProgressiveDownloader.1
+                /* JADX INFO: Access modifiers changed from: protected */
+                @Override // androidx.media3.common.util.RunnableFutureTask
+                public Void doWork() throws IOException {
+                    ProgressiveDownloader.this.cacheWriter.cache();
+                    return null;
                 }
-                this.downloadRunnable = new RunnableFutureTask() { // from class: androidx.media3.exoplayer.offline.ProgressiveDownloader.1
-                    /* JADX INFO: Access modifiers changed from: protected */
-                    @Override // androidx.media3.common.util.RunnableFutureTask
-                    public Void doWork() throws IOException {
-                        ProgressiveDownloader.this.cacheWriter.cache();
-                        return null;
-                    }
 
-                    @Override // androidx.media3.common.util.RunnableFutureTask
-                    protected void cancelWork() {
-                        ProgressiveDownloader.this.cacheWriter.cancel();
+                @Override // androidx.media3.common.util.RunnableFutureTask
+                protected void cancelWork() {
+                    ProgressiveDownloader.this.cacheWriter.cancel();
+                }
+            };
+            PriorityTaskManager priorityTaskManager2 = this.priorityTaskManager;
+            if (priorityTaskManager2 != null) {
+                priorityTaskManager2.proceed(-4000);
+            }
+            this.executor.execute(this.downloadRunnable);
+            try {
+                this.downloadRunnable.get();
+                z = true;
+            } catch (ExecutionException e) {
+                Throwable th = (Throwable) Assertions.checkNotNull(e.getCause());
+                if (!(th instanceof PriorityTaskManager.PriorityTooLowException)) {
+                    if (th instanceof IOException) {
+                        throw ((IOException) th);
                     }
-                };
-                PriorityTaskManager priorityTaskManager2 = this.priorityTaskManager;
-                if (priorityTaskManager2 != null) {
-                    priorityTaskManager2.proceed(-4000);
+                    Util.sneakyThrow(th);
                 }
-                this.executor.execute(this.downloadRunnable);
-                try {
-                    this.downloadRunnable.get();
-                    z = true;
-                } catch (ExecutionException e) {
-                    Throwable th = (Throwable) Assertions.checkNotNull(e.getCause());
-                    if (!(th instanceof PriorityTaskManager.PriorityTooLowException)) {
-                        if (th instanceof IOException) {
-                            throw ((IOException) th);
-                        }
-                        Util.sneakyThrow(th);
-                    }
-                }
-            } catch (Throwable th2) {
-                ((RunnableFutureTask) Assertions.checkNotNull(this.downloadRunnable)).blockUntilFinished();
-                PriorityTaskManager priorityTaskManager3 = this.priorityTaskManager;
-                if (priorityTaskManager3 != null) {
-                    priorityTaskManager3.remove(-4000);
-                }
-                throw th2;
             }
         }
         ((RunnableFutureTask) Assertions.checkNotNull(this.downloadRunnable)).blockUntilFinished();
-        PriorityTaskManager priorityTaskManager4 = this.priorityTaskManager;
-        if (priorityTaskManager4 != null) {
-            priorityTaskManager4.remove(-4000);
+        PriorityTaskManager priorityTaskManager3 = this.priorityTaskManager;
+        if (priorityTaskManager3 != null) {
+            priorityTaskManager3.remove(-4000);
         }
     }
 

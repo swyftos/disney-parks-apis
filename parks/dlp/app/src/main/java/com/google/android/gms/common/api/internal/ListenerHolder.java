@@ -6,10 +6,9 @@ import androidx.annotation.Nullable;
 import com.google.android.gms.common.annotation.KeepForSdk;
 import com.google.android.gms.common.internal.Preconditions;
 import com.google.android.gms.common.util.concurrent.HandlerExecutor;
-import gherkin.GherkinLanguageConstants;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @KeepForSdk
 public final class ListenerHolder<L> {
     private final Executor zaa;
@@ -46,7 +45,7 @@ public final class ListenerHolder<L> {
         @NonNull
         @KeepForSdk
         public String toIdString() {
-            return this.zab + GherkinLanguageConstants.TAG_PREFIX + System.identityHashCode(this.zaa);
+            return this.zab + "@" + System.identityHashCode(this.zaa);
         }
     }
 

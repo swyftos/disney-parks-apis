@@ -6,7 +6,7 @@ import android.hardware.camera2.params.SessionConfiguration;
 import androidx.camera.camera2.internal.compat.params.SessionConfigurationCompat;
 import androidx.core.util.Preconditions;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class CameraDeviceCompatApi28Impl extends CameraDeviceCompatApi24Impl {
     CameraDeviceCompatApi28Impl(CameraDevice cameraDevice) {
         super((CameraDevice) Preconditions.checkNotNull(cameraDevice), null);

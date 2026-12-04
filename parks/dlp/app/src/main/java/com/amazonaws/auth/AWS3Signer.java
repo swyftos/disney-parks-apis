@@ -1,9 +1,11 @@
 package com.amazonaws.auth;
 
+import com.allegion.analytics.tracker.AlAppCenterEventTracker;
 import com.amazonaws.Request;
+import com.amazonaws.http.HttpHeader;
 import com.amazonaws.logging.Log;
 import com.amazonaws.logging.LogFactory;
-import com.amazonaws.services.p017s3.Headers;
+import com.amazonaws.services.s3.Headers;
 import com.amazonaws.util.DateUtils;
 import com.amazonaws.util.HttpUtils;
 import com.amazonaws.util.StringUtils;
@@ -15,7 +17,7 @@ import java.util.Map;
 import java.util.TreeMap;
 import java.util.UUID;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class AWS3Signer extends AbstractAWSSigner {
     private static final Log log = LogFactory.getLog(AWS3Signer.class);
     private String overriddenDate;
@@ -39,7 +41,7 @@ public class AWS3Signer extends AbstractAWSSigner {
         if (HttpUtils.isUsingNonDefaultPort(request.getEndpoint())) {
             host = host + ":" + request.getEndpoint().getPort();
         }
-        request.addHeader("Host", host);
+        request.addHeader(HttpHeader.HOST, host);
         if (aWSCredentialsSanitizeCredentials instanceof AWSSessionCredentials) {
             addSessionCredentials(request, (AWSSessionCredentials) aWSCredentialsSanitizeCredentials);
         }
@@ -49,7 +51,7 @@ public class AWS3Signer extends AbstractAWSSigner {
         String strSignAndBase64Encode = signAndBase64Encode(bArrHash, aWSCredentialsSanitizeCredentials.getAWSSecretKey(), signingAlgorithm);
         StringBuilder sb = new StringBuilder();
         sb.append("AWS3");
-        sb.append(" ");
+        sb.append(AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER);
         sb.append("AWSAccessKeyId=" + aWSCredentialsSanitizeCredentials.getAWSAccessKeyId() + ",");
         sb.append("Algorithm=" + signingAlgorithm.toString() + ",");
         StringBuilder sb2 = new StringBuilder();

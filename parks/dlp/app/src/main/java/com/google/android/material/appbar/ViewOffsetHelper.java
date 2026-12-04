@@ -3,7 +3,7 @@ package com.google.android.material.appbar;
 import android.view.View;
 import androidx.core.view.ViewCompat;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class ViewOffsetHelper {
     private int layoutLeft;
     private int layoutTop;

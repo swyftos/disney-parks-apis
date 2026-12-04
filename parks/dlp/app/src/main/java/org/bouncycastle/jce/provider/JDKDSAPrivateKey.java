@@ -12,27 +12,25 @@ import org.bouncycastle.asn1.ASN1Encodable;
 import org.bouncycastle.asn1.ASN1Encoding;
 import org.bouncycastle.asn1.ASN1Integer;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
-import org.bouncycastle.asn1.p172x9.X9ObjectIdentifiers;
 import org.bouncycastle.asn1.pkcs.PrivateKeyInfo;
 import org.bouncycastle.asn1.x509.AlgorithmIdentifier;
 import org.bouncycastle.asn1.x509.DSAParameter;
+import org.bouncycastle.asn1.x9.X9ObjectIdentifiers;
 import org.bouncycastle.jcajce.provider.asymmetric.util.PKCS12BagAttributeCarrierImpl;
 import org.bouncycastle.jce.interfaces.PKCS12BagAttributeCarrier;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class JDKDSAPrivateKey implements DSAPrivateKey, PKCS12BagAttributeCarrier {
     private static final long serialVersionUID = -4677259546958385734L;
     private PKCS12BagAttributeCarrierImpl attrCarrier = new PKCS12BagAttributeCarrierImpl();
     DSAParams dsaSpec;
-
-    /* JADX INFO: renamed from: x */
-    BigInteger f4661x;
+    BigInteger x;
 
     protected JDKDSAPrivateKey() {
     }
 
     private void readObject(ObjectInputStream objectInputStream) throws ClassNotFoundException, IOException {
-        this.f4661x = (BigInteger) objectInputStream.readObject();
+        this.x = (BigInteger) objectInputStream.readObject();
         this.dsaSpec = new DSAParameterSpec((BigInteger) objectInputStream.readObject(), (BigInteger) objectInputStream.readObject(), (BigInteger) objectInputStream.readObject());
         PKCS12BagAttributeCarrierImpl pKCS12BagAttributeCarrierImpl = new PKCS12BagAttributeCarrierImpl();
         this.attrCarrier = pKCS12BagAttributeCarrierImpl;
@@ -40,7 +38,7 @@ public class JDKDSAPrivateKey implements DSAPrivateKey, PKCS12BagAttributeCarrie
     }
 
     private void writeObject(ObjectOutputStream objectOutputStream) throws IOException {
-        objectOutputStream.writeObject(this.f4661x);
+        objectOutputStream.writeObject(this.x);
         objectOutputStream.writeObject(this.dsaSpec.getP());
         objectOutputStream.writeObject(this.dsaSpec.getQ());
         objectOutputStream.writeObject(this.dsaSpec.getG());
@@ -91,7 +89,7 @@ public class JDKDSAPrivateKey implements DSAPrivateKey, PKCS12BagAttributeCarrie
 
     @Override // java.security.interfaces.DSAPrivateKey
     public BigInteger getX() {
-        return this.f4661x;
+        return this.x;
     }
 
     public int hashCode() {

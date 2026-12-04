@@ -2,20 +2,20 @@ package androidx.media3.common;
 
 import android.text.TextUtils;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AppCompatDelegate;
+import androidx.constraintlayout.core.motion.utils.TypedValues;
+import androidx.core.location.LocationRequestCompat;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
-import androidx.media3.extractor.p007ts.TsExtractor;
-import com.contentsquare.android.api.Currencies;
+import androidx.media3.extractor.ts.TsExtractor;
 import com.google.common.base.Ascii;
 import java.util.ArrayList;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import net.zetetic.database.DatabaseUtils;
-import org.bouncycastle.bcpg.PublicKeyAlgorithmTags;
 import org.checkerframework.dataflow.qual.Pure;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class MimeTypes {
     public static final String APPLICATION_AIT = "application/vnd.dvb.ait";
 
@@ -217,7 +217,7 @@ public final class MimeTypes {
     @UnstableApi
     @Pure
     public static boolean isText(@Nullable String str) {
-        return "text".equals(getTopLevelType(str)) || APPLICATION_MEDIA3_CUES.equals(str) || APPLICATION_CEA608.equals(str) || APPLICATION_CEA708.equals(str) || APPLICATION_MP4CEA608.equals(str) || APPLICATION_SUBRIP.equals(str) || APPLICATION_TTML.equals(str) || APPLICATION_TX3G.equals(str) || APPLICATION_MP4VTT.equals(str) || APPLICATION_RAWCC.equals(str) || APPLICATION_VOBSUB.equals(str) || APPLICATION_PGS.equals(str) || APPLICATION_DVBSUBS.equals(str);
+        return BASE_TYPE_TEXT.equals(getTopLevelType(str)) || APPLICATION_MEDIA3_CUES.equals(str) || APPLICATION_CEA608.equals(str) || APPLICATION_CEA708.equals(str) || APPLICATION_MP4CEA608.equals(str) || APPLICATION_SUBRIP.equals(str) || APPLICATION_TTML.equals(str) || APPLICATION_TX3G.equals(str) || APPLICATION_MP4VTT.equals(str) || APPLICATION_RAWCC.equals(str) || APPLICATION_VOBSUB.equals(str) || APPLICATION_PGS.equals(str) || APPLICATION_DVBSUBS.equals(str);
     }
 
     @UnstableApi
@@ -461,32 +461,32 @@ public final class MimeTypes {
                 case 96:
                 case 97:
                 case 98:
-                case DatabaseUtils.STATEMENT_OTHER /* 99 */:
+                case 99:
                 case 100:
-                case 101:
+                case TypedValues.TYPE_TARGET /* 101 */:
                     return VIDEO_MPEG2;
-                case 102:
-                case PublicKeyAlgorithmTags.EXPERIMENTAL_4 /* 103 */:
-                case 104:
+                case LocationRequestCompat.QUALITY_BALANCED_POWER_ACCURACY /* 102 */:
+                case 103:
+                case LocationRequestCompat.QUALITY_LOW_POWER /* 104 */:
                     return AUDIO_AAC;
                 case 105:
-                case PublicKeyAlgorithmTags.EXPERIMENTAL_8 /* 107 */:
+                case 107:
                     return AUDIO_MPEG;
-                case PublicKeyAlgorithmTags.EXPERIMENTAL_7 /* 106 */:
+                case 106:
                     return VIDEO_MPEG;
-                case 108:
-                    return "image/jpeg";
+                case AppCompatDelegate.FEATURE_SUPPORT_ACTION_BAR /* 108 */:
+                    return IMAGE_JPEG;
                 default:
                     switch (i) {
                         case 169:
                         case TsExtractor.TS_STREAM_TYPE_AC4 /* 172 */:
                             return AUDIO_DTS;
-                        case Currencies.COP /* 170 */:
+                        case 170:
                         case 171:
                             return AUDIO_DTS_HD;
                         case 173:
                             return AUDIO_OPUS;
-                        case Currencies.KMF /* 174 */:
+                        case 174:
                             return AUDIO_AC4;
                         default:
                             return null;
@@ -522,101 +522,37 @@ public final class MimeTypes {
         return getTrackTypeForCustomMimeType(str);
     }
 
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
     @UnstableApi
     public static int getEncoding(String str, @Nullable String str2) {
         Mp4aObjectType objectTypeFromMp4aRFC6381CodecString;
         str.hashCode();
-        byte b = -1;
-        switch (str.hashCode()) {
-            case -2123537834:
-                if (str.equals(AUDIO_E_AC3_JOC)) {
-                    b = 0;
-                }
-                break;
-            case -1365340241:
-                if (str.equals(AUDIO_DTS_EXPRESS)) {
-                    b = 1;
-                }
-                break;
-            case -1095064472:
-                if (str.equals(AUDIO_DTS)) {
-                    b = 2;
-                }
-                break;
-            case -53558318:
-                if (str.equals(AUDIO_AAC)) {
-                    b = 3;
-                }
-                break;
-            case 187078296:
-                if (str.equals(AUDIO_AC3)) {
-                    b = 4;
-                }
-                break;
-            case 187078297:
-                if (str.equals(AUDIO_AC4)) {
-                    b = 5;
-                }
-                break;
-            case 550520934:
-                if (str.equals(AUDIO_DTS_X)) {
-                    b = 6;
-                }
-                break;
-            case 1504578661:
-                if (str.equals(AUDIO_E_AC3)) {
-                    b = 7;
-                }
-                break;
-            case 1504831518:
-                if (str.equals(AUDIO_MPEG)) {
-                    b = 8;
-                }
-                break;
-            case 1504891608:
-                if (str.equals(AUDIO_OPUS)) {
-                    b = 9;
-                }
-                break;
-            case 1505942594:
-                if (str.equals(AUDIO_DTS_HD)) {
-                    b = 10;
-                }
-                break;
-            case 1556697186:
-                if (str.equals(AUDIO_TRUEHD)) {
-                    b = Ascii.f3535VT;
-                }
-                break;
-        }
-        switch (b) {
-            case 0:
+        switch (str) {
+            case "audio/eac3-joc":
                 return 18;
-            case 1:
+            case "audio/vnd.dts.hd;profile=lbr":
                 return 8;
-            case 2:
+            case "audio/vnd.dts":
                 return 7;
-            case 3:
+            case "audio/mp4a-latm":
                 if (str2 == null || (objectTypeFromMp4aRFC6381CodecString = getObjectTypeFromMp4aRFC6381CodecString(str2)) == null) {
                     return 0;
                 }
                 return objectTypeFromMp4aRFC6381CodecString.getEncoding();
-            case 4:
+            case "audio/ac3":
                 return 5;
-            case 5:
+            case "audio/ac4":
                 return 17;
-            case 6:
+            case "audio/vnd.dts.uhd;profile=p2":
                 return 30;
-            case 7:
+            case "audio/eac3":
                 return 6;
-            case 8:
+            case "audio/mpeg":
                 return 9;
-            case 9:
+            case "audio/opus":
                 return 20;
-            case 10:
+            case "audio/vnd.dts.hd":
                 return 8;
-            case 11:
+            case "audio/true-hd":
                 return 14;
             default:
                 return 0;

@@ -11,7 +11,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "LocationSettingsRequestCreator")
 @SafeParcelable.Reserved({4, 5, 1000})
 public final class LocationSettingsRequest extends AbstractSafeParcelable {

@@ -3,6 +3,7 @@ package com.microsoft.appcenter.http;
 import android.net.TrafficStats;
 import android.os.AsyncTask;
 import com.appdynamics.eumagent.runtime.InstrumentationCallbacks;
+import com.google.common.net.HttpHeaders;
 import com.microsoft.appcenter.utils.AppCenterLog;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -18,7 +19,7 @@ import java.util.zip.GZIPOutputStream;
 import javax.net.ssl.HttpsURLConnection;
 import org.json.JSONObject;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class DefaultHttpClientCallTask extends AsyncTask {
     private final HttpClient.CallTemplate mCallTemplate;
     private final boolean mCompressionEnabled;
@@ -107,7 +108,7 @@ class DefaultHttpClientCallTask extends AsyncTask {
         try {
             httpsURLConnectionCreateHttpsConnection.setRequestMethod(this.mMethod);
             boolean z = false;
-            if (!this.mMethod.equals("POST") || (callTemplate = this.mCallTemplate) == null) {
+            if (!this.mMethod.equals(DefaultHttpClient.METHOD_POST) || (callTemplate = this.mCallTemplate) == null) {
                 strReplaceAll = null;
                 byteArray = null;
             } else {
@@ -121,7 +122,7 @@ class DefaultHttpClientCallTask extends AsyncTask {
                 }
             }
             if (z) {
-                this.mHeaders.put("Content-Encoding", "gzip");
+                this.mHeaders.put(HttpHeaders.CONTENT_ENCODING, "gzip");
             }
             for (Map.Entry entry : this.mHeaders.entrySet()) {
                 httpsURLConnectionCreateHttpsConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());

@@ -1,13 +1,12 @@
 package kotlin.reflect.jvm.internal.impl.resolve.constants;
 
-import ch.qos.logback.classic.spi.CallerData;
 import java.util.Arrays;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.reflect.jvm.internal.impl.descriptors.ModuleDescriptor;
 import kotlin.reflect.jvm.internal.impl.types.SimpleType;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class CharValue extends IntegerValueConstant<Character> {
     public CharValue(char c) {
         super(Character.valueOf(c));
@@ -15,9 +14,9 @@ public final class CharValue extends IntegerValueConstant<Character> {
 
     @Override // kotlin.reflect.jvm.internal.impl.resolve.constants.ConstantValue
     @NotNull
-    public SimpleType getType(@NotNull ModuleDescriptor module) {
-        Intrinsics.checkNotNullParameter(module, "module");
-        SimpleType charType = module.getBuiltIns().getCharType();
+    public SimpleType getType(@NotNull ModuleDescriptor moduleDescriptor) {
+        Intrinsics.checkNotNullParameter(moduleDescriptor, "module");
+        SimpleType charType = moduleDescriptor.getBuiltIns().getCharType();
         Intrinsics.checkNotNullExpressionValue(charType, "getCharType(...)");
         return charType;
     }
@@ -40,7 +39,7 @@ public final class CharValue extends IntegerValueConstant<Character> {
                 return "\\n";
             case 11:
             default:
-                return isPrintableUnicode(c) ? String.valueOf(c) : CallerData.f188NA;
+                return isPrintableUnicode(c) ? String.valueOf(c) : "?";
             case '\f':
                 return "\\f";
             case '\r':

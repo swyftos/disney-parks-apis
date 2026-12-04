@@ -11,10 +11,11 @@ import androidx.core.view.ViewCompat;
 import com.google.android.material.R;
 import com.google.android.material.navigation.NavigationBarItemView;
 import com.google.android.material.navigation.NavigationBarMenuView;
+import com.google.common.primitives.Ints;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class BottomNavigationMenuView extends NavigationBarMenuView {
     private final int activeItemMaxWidth;
@@ -47,7 +48,7 @@ public class BottomNavigationMenuView extends NavigationBarMenuView {
         int childCount = getChildCount();
         this.tempChildWidths.clear();
         int size3 = View.MeasureSpec.getSize(i2);
-        int iMakeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size3, 1073741824);
+        int iMakeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size3, Ints.MAX_POWER_OF_TWO);
         if (isShifting(getLabelVisibilityMode(), size2) && isItemHorizontalTranslationEnabled()) {
             View childAt = getChildAt(getSelectedItemPosition());
             int iMax = this.activeItemMinWidth;
@@ -93,7 +94,7 @@ public class BottomNavigationMenuView extends NavigationBarMenuView {
         for (int i11 = 0; i11 < childCount; i11++) {
             View childAt2 = getChildAt(i11);
             if (childAt2.getVisibility() != 8) {
-                childAt2.measure(View.MeasureSpec.makeMeasureSpec(((Integer) this.tempChildWidths.get(i11)).intValue(), 1073741824), iMakeMeasureSpec);
+                childAt2.measure(View.MeasureSpec.makeMeasureSpec(((Integer) this.tempChildWidths.get(i11)).intValue(), Ints.MAX_POWER_OF_TWO), iMakeMeasureSpec);
                 childAt2.getLayoutParams().width = childAt2.getMeasuredWidth();
                 measuredWidth += childAt2.getMeasuredWidth();
             }

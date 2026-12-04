@@ -5,22 +5,19 @@ import android.view.WindowManager;
 import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.uimanager.ThemedReactContext;
 import com.facebook.react.uimanager.ViewGroupManager;
-import com.facebook.react.uimanager.ViewProps;
 import com.facebook.react.uimanager.annotations.ReactProp;
-import com.google.android.gms.maps.model.GroundOverlayOptions;
+import com.google.android.material.color.MaterialColors;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class MapWMSTileManager extends ViewGroupManager<MapWMSTile> {
     public MapWMSTileManager(ReactApplicationContext reactApplicationContext) {
         ((WindowManager) reactApplicationContext.getSystemService("window")).getDefaultDisplay().getRealMetrics(new DisplayMetrics());
     }
 
-    @Override // com.facebook.react.uimanager.ViewManager, com.facebook.react.bridge.NativeModule
     public String getName() {
         return "AIRMapWMSTile";
     }
 
-    @Override // com.facebook.react.uimanager.ViewManager
     public MapWMSTile createViewInstance(ThemedReactContext themedReactContext) {
         return new MapWMSTile(themedReactContext);
     }
@@ -30,8 +27,7 @@ public class MapWMSTileManager extends ViewGroupManager<MapWMSTile> {
         mapWMSTile.setUrlTemplate(str);
     }
 
-    @Override // com.facebook.react.uimanager.BaseViewManager
-    @ReactProp(defaultFloat = GroundOverlayOptions.NO_DIMENSION, name = ViewProps.Z_INDEX)
+    @ReactProp(defaultFloat = -1.0f, name = "zIndex")
     public void setZIndex(MapWMSTile mapWMSTile, float f) {
         mapWMSTile.setZIndex(f);
     }
@@ -71,8 +67,7 @@ public class MapWMSTileManager extends ViewGroupManager<MapWMSTile> {
         mapWMSTile.setOfflineMode(z);
     }
 
-    @Override // com.facebook.react.uimanager.BaseViewManager
-    @ReactProp(defaultFloat = 1.0f, name = ViewProps.OPACITY)
+    @ReactProp(defaultFloat = MaterialColors.ALPHA_FULL, name = "opacity")
     public void setOpacity(MapWMSTile mapWMSTile, float f) {
         mapWMSTile.setOpacity(f);
     }

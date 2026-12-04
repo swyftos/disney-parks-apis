@@ -15,7 +15,7 @@ import org.junit.runners.Suite;
 import org.junit.runners.model.InitializationError;
 import org.junit.runners.model.RunnerBuilder;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class Categories extends Suite {
 
     @Retention(RetentionPolicy.RUNTIME)
@@ -88,7 +88,6 @@ public class Categories extends Suite {
             this.excluded = Categories.createSet(clsArr2);
         }
 
-        @Override // org.junit.runner.manipulation.Filter
         public String describe() {
             return toString();
         }
@@ -103,14 +102,13 @@ public class Categories extends Suite {
             return sb.toString();
         }
 
-        @Override // org.junit.runner.manipulation.Filter
         public boolean shouldRun(Description description) {
             if (hasCorrectCategoryAnnotation(description)) {
                 return true;
             }
-            Iterator<Description> it = description.getChildren().iterator();
+            Iterator it = description.getChildren().iterator();
             while (it.hasNext()) {
-                if (shouldRun(it.next())) {
+                if (shouldRun((Description) it.next())) {
                     return true;
                 }
             }
@@ -168,7 +166,7 @@ public class Categories extends Suite {
         }
 
         private static Description parentDescription(Description description) {
-            Class<?> testClass = description.getTestClass();
+            Class testClass = description.getTestClass();
             if (testClass == null) {
                 return null;
             }
@@ -193,6 +191,7 @@ public class Categories extends Suite {
         }
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: org.junit.runners.model.InitializationError */
     public Categories(Class<?> cls, RunnerBuilder runnerBuilder) throws InitializationError {
         super(cls, runnerBuilder);
         try {

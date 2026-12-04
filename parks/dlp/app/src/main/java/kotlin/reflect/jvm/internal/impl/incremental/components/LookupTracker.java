@@ -3,7 +3,7 @@ package kotlin.reflect.jvm.internal.impl.incremental.components;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface LookupTracker {
     boolean getRequiresPosition();
 
@@ -20,12 +20,12 @@ public interface LookupTracker {
         }
 
         @Override // kotlin.reflect.jvm.internal.impl.incremental.components.LookupTracker
-        public void record(@NotNull String filePath, @NotNull Position position, @NotNull String scopeFqName, @NotNull ScopeKind scopeKind, @NotNull String name) {
-            Intrinsics.checkNotNullParameter(filePath, "filePath");
+        public void record(@NotNull String str, @NotNull Position position, @NotNull String str2, @NotNull ScopeKind scopeKind, @NotNull String str3) {
+            Intrinsics.checkNotNullParameter(str, "filePath");
             Intrinsics.checkNotNullParameter(position, "position");
-            Intrinsics.checkNotNullParameter(scopeFqName, "scopeFqName");
+            Intrinsics.checkNotNullParameter(str2, "scopeFqName");
             Intrinsics.checkNotNullParameter(scopeKind, "scopeKind");
-            Intrinsics.checkNotNullParameter(name, "name");
+            Intrinsics.checkNotNullParameter(str3, "name");
         }
 
         private DO_NOTHING() {

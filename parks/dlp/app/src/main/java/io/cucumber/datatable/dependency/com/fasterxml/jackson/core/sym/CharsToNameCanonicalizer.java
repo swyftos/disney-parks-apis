@@ -1,13 +1,13 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.core.sym;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonFactory;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.util.InternCache;
 import java.util.Arrays;
 import java.util.BitSet;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class CharsToNameCanonicalizer {
     public static final int HASH_MULT = 33;
     private Bucket[] _buckets;
@@ -85,7 +85,7 @@ public final class CharsToNameCanonicalizer {
         if (i > 12000) {
             tableInfo = TableInfo.createInitial(64);
         }
-        PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this._tableInfo, tableInfo2, tableInfo);
+        PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this._tableInfo, tableInfo2, tableInfo);
     }
 
     public int size() {

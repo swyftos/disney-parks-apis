@@ -7,11 +7,10 @@ import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import com.bumptech.glide.load.Options;
-import com.facebook.common.util.UriUtil;
 import java.io.InputStream;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class ResourceUriLoader<DataT> implements ModelLoader<Uri, DataT> {
     private final Context context;
     private final ModelLoader delegate;
@@ -79,7 +78,7 @@ public final class ResourceUriLoader<DataT> implements ModelLoader<Uri, DataT> {
 
     @Override // com.bumptech.glide.load.model.ModelLoader
     public boolean handles(@NonNull Uri uri) {
-        return UriUtil.QUALIFIED_RESOURCE_SCHEME.equals(uri.getScheme()) && this.context.getPackageName().equals(uri.getAuthority());
+        return "android.resource".equals(uri.getScheme()) && this.context.getPackageName().equals(uri.getAuthority());
     }
 
     private static final class InputStreamFactory implements ModelLoaderFactory {

@@ -1,8 +1,9 @@
 package org.hamcrest;
 
+import org.apache.commons.lang3.StringUtils;
 import org.hamcrest.internal.ReflectiveTypeFinder;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class FeatureMatcher<T, U> extends TypeSafeDiagnosingMatcher<T> {
     private static final ReflectiveTypeFinder TYPE_FINDER = new ReflectiveTypeFinder("featureValueOf", 1, 0);
     private final String featureDescription;
@@ -24,13 +25,13 @@ public abstract class FeatureMatcher<T, U> extends TypeSafeDiagnosingMatcher<T> 
         if (this.subMatcher.matches(uFeatureValueOf)) {
             return true;
         }
-        description.appendText(this.featureName).appendText(" ");
+        description.appendText(this.featureName).appendText(StringUtils.SPACE);
         this.subMatcher.describeMismatch(uFeatureValueOf, description);
         return false;
     }
 
     @Override // org.hamcrest.SelfDescribing
     public final void describeTo(Description description) {
-        description.appendText(this.featureDescription).appendText(" ").appendDescriptionOf(this.subMatcher);
+        description.appendText(this.featureDescription).appendText(StringUtils.SPACE).appendDescriptionOf(this.subMatcher);
     }
 }

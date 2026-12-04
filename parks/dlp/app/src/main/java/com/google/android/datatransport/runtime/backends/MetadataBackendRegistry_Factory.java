@@ -4,7 +4,7 @@ import android.content.Context;
 import com.google.android.datatransport.runtime.dagger.internal.Factory;
 import javax.inject.Provider;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class MetadataBackendRegistry_Factory implements Factory<MetadataBackendRegistry> {
     private final Provider applicationContextProvider;
     private final Provider creationContextFactoryProvider;
@@ -14,10 +14,9 @@ public final class MetadataBackendRegistry_Factory implements Factory<MetadataBa
         this.creationContextFactoryProvider = provider2;
     }
 
-    @Override // javax.inject.Provider
-    /* JADX INFO: renamed from: get */
-    public MetadataBackendRegistry get2() {
-        return newInstance((Context) this.applicationContextProvider.get2(), this.creationContextFactoryProvider.get2());
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public MetadataBackendRegistry m1769get() {
+        return newInstance((Context) this.applicationContextProvider.get(), this.creationContextFactoryProvider.get());
     }
 
     public static MetadataBackendRegistry_Factory create(Provider<Context> provider, Provider<CreationContextFactory> provider2) {

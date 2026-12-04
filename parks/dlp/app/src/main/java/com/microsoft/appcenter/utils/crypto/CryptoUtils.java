@@ -6,7 +6,7 @@ import android.util.Base64;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
+import com.microsoft.appcenter.Constants;
 import com.microsoft.appcenter.utils.AppCenterLog;
 import java.security.InvalidAlgorithmParameterException;
 import java.security.InvalidKeyException;
@@ -24,7 +24,7 @@ import javax.crypto.Cipher;
 import javax.crypto.KeyGenerator;
 import javax.crypto.NoSuchPaddingException;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class CryptoUtils {
     static final ICryptoFactory DEFAULT_CRYPTO_FACTORY = new ICryptoFactory() { // from class: com.microsoft.appcenter.utils.crypto.CryptoUtils.1
         @Override // com.microsoft.appcenter.utils.crypto.CryptoUtils.ICryptoFactory
@@ -180,7 +180,7 @@ public class CryptoUtils {
     }
 
     private String getAlias(CryptoHandler cryptoHandler, int i) {
-        return "appcenter." + i + InstructionFileId.DOT + cryptoHandler.getAlgorithm();
+        return "appcenter." + i + "." + cryptoHandler.getAlgorithm();
     }
 
     private KeyStore.Entry getKeyStoreEntry(CryptoHandlerEntry cryptoHandlerEntry) {
@@ -203,7 +203,7 @@ public class CryptoUtils {
             CryptoHandlerEntry cryptoHandlerEntry = (CryptoHandlerEntry) this.mCryptoHandlers.values().iterator().next();
             CryptoHandler cryptoHandler = cryptoHandlerEntry.mCryptoHandler;
             try {
-                return cryptoHandler.getAlgorithm() + ":" + Base64.encodeToString(cryptoHandler.encrypt(this.mCryptoFactory, this.mApiLevel, getKeyStoreEntry(cryptoHandlerEntry), str.getBytes("UTF-8")), 0);
+                return cryptoHandler.getAlgorithm() + Constants.COMMON_SCHEMA_PREFIX_SEPARATOR + Base64.encodeToString(cryptoHandler.encrypt(this.mCryptoFactory, this.mApiLevel, getKeyStoreEntry(cryptoHandlerEntry), str.getBytes("UTF-8")), 0);
             } catch (InvalidKeyException e) {
                 if (!(e.getCause() instanceof CertificateExpiredException) && !"android.security.keystore.KeyExpiredException".equals(e.getClass().getName())) {
                     throw e;
@@ -231,7 +231,7 @@ public class CryptoUtils {
         if (str == null) {
             return new DecryptedData(null, null);
         }
-        String[] strArrSplit = str.split(":");
+        String[] strArrSplit = str.split(Constants.COMMON_SCHEMA_PREFIX_SEPARATOR);
         CryptoHandlerEntry cryptoHandlerEntry = strArrSplit.length == 2 ? (CryptoHandlerEntry) this.mCryptoHandlers.get(strArrSplit[0]) : null;
         CryptoHandler cryptoHandler = cryptoHandlerEntry == null ? null : cryptoHandlerEntry.mCryptoHandler;
         if (cryptoHandler == null) {
@@ -242,11 +242,11 @@ public class CryptoUtils {
             try {
                 return getDecryptedData(cryptoHandler, cryptoHandlerEntry.mAliasIndex, strArrSplit[1]);
             } catch (Exception unused) {
-                AppCenterLog.error("AppCenter", "Failed to decrypt data.");
-                return new DecryptedData(str, null);
+                return getDecryptedData(cryptoHandler, cryptoHandlerEntry.mAliasIndex ^ 1, strArrSplit[1]);
             }
         } catch (Exception unused2) {
-            return getDecryptedData(cryptoHandler, cryptoHandlerEntry.mAliasIndex ^ 1, strArrSplit[1]);
+            AppCenterLog.error("AppCenter", "Failed to decrypt data.");
+            return new DecryptedData(str, null);
         }
     }
 

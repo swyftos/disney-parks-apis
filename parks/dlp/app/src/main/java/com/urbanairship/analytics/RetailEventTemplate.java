@@ -2,10 +2,11 @@ package com.urbanairship.analytics;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
+import com.google.firebase.messaging.Constants;
+import com.tagcommander.lib.p000serverside.schemas.TCEventPropertiesNames;
 import java.math.BigDecimal;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class RetailEventTemplate {
 
     @NonNull
@@ -33,9 +34,7 @@ public class RetailEventTemplate {
     private String currency;
     private String description;
     private final String eventName;
-
-    /* JADX INFO: renamed from: id */
-    private String f3714id;
+    private String id;
     private String medium;
     private boolean newItem;
     private boolean newItemSet;
@@ -130,7 +129,7 @@ public class RetailEventTemplate {
 
     @NonNull
     public RetailEventTemplate setId(@Nullable String str) {
-        this.f3714id = str;
+        this.id = str;
         return this;
     }
 
@@ -181,7 +180,7 @@ public class RetailEventTemplate {
         if (str != null) {
             builderNewBuilder.setTransactionId(str);
         }
-        String str2 = this.f3714id;
+        String str2 = this.id;
         if (str2 != null) {
             builderNewBuilder.addProperty("id", str2);
         }
@@ -202,11 +201,11 @@ public class RetailEventTemplate {
         }
         String str6 = this.source;
         if (str6 != null) {
-            builderNewBuilder.addProperty("source", str6);
+            builderNewBuilder.addProperty(Constants.ScionAnalytics.PARAM_SOURCE, str6);
         }
         String str7 = this.medium;
         if (str7 != null) {
-            builderNewBuilder.addProperty("medium", str7);
+            builderNewBuilder.addProperty(Constants.ScionAnalytics.PARAM_MEDIUM, str7);
         }
         String str8 = this.wishlistName;
         if (str8 != null) {

@@ -1,6 +1,5 @@
 package org.bouncycastle.asn1.x509;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import java.io.IOException;
 import java.util.Collection;
 import java.util.Collections;
@@ -22,7 +21,7 @@ import org.bouncycastle.util.Integers;
 import org.bouncycastle.util.Strings;
 import org.bouncycastle.util.encoders.Hex;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class PKIXNameConstraintValidator implements NameConstraintValidator {
     private Set permittedSubtreesDN;
     private Set permittedSubtreesDNS;
@@ -365,7 +364,7 @@ public class PKIXNameConstraintValidator implements NameConstraintValidator {
                 if (!str.equalsIgnoreCase(str2)) {
                     return;
                 }
-            } else if (str2.startsWith(InstructionFileId.DOT)) {
+            } else if (str2.startsWith(".")) {
                 if (!withinDomain(strSubstring, str2)) {
                     return;
                 }
@@ -373,12 +372,12 @@ public class PKIXNameConstraintValidator implements NameConstraintValidator {
                 return;
             }
         } else {
-            if (str.startsWith(InstructionFileId.DOT)) {
+            if (str.startsWith(".")) {
                 if (str2.indexOf(64) != -1) {
                     if (!withinDomain(str2.substring(str.indexOf(64) + 1), str)) {
                         return;
                     }
-                } else if (str2.startsWith(InstructionFileId.DOT)) {
+                } else if (str2.startsWith(".")) {
                     if (!withinDomain(str, str2) && !str.equalsIgnoreCase(str2)) {
                         if (!withinDomain(str2, str)) {
                             return;
@@ -396,7 +395,7 @@ public class PKIXNameConstraintValidator implements NameConstraintValidator {
                 }
                 set.add(str2);
                 return;
-            } else if (str2.startsWith(InstructionFileId.DOT)) {
+            } else if (str2.startsWith(".")) {
                 if (!withinDomain(str, str2)) {
                     return;
                 }
@@ -434,7 +433,7 @@ public class PKIXNameConstraintValidator implements NameConstraintValidator {
         byte[] bArr5 = bArrExtractIPsAndSubnetMasks[2];
         byte[] bArr6 = bArrExtractIPsAndSubnetMasks[3];
         byte[][] bArrMinMaxIPs = minMaxIPs(bArr3, bArr4, bArr5, bArr6);
-        return compareTo(max(bArrMinMaxIPs[0], bArrMinMaxIPs[2]), min(bArrMinMaxIPs[1], bArrMinMaxIPs[3])) == 1 ? Collections.EMPTY_SET : Collections.singleton(ipWithSubnetMask(m1989or(bArrMinMaxIPs[0], bArrMinMaxIPs[2]), m1989or(bArr4, bArr6)));
+        return compareTo(max(bArrMinMaxIPs[0], bArrMinMaxIPs[2]), min(bArrMinMaxIPs[1], bArrMinMaxIPs[3])) == 1 ? Collections.EMPTY_SET : Collections.singleton(ipWithSubnetMask(or(bArrMinMaxIPs[0], bArrMinMaxIPs[2]), or(bArr4, bArr6)));
     }
 
     private Set intersectOtherName(Set set, Set set2) {
@@ -484,7 +483,7 @@ public class PKIXNameConstraintValidator implements NameConstraintValidator {
                 if (!str.equalsIgnoreCase(str2)) {
                     return;
                 }
-            } else if (str2.startsWith(InstructionFileId.DOT)) {
+            } else if (str2.startsWith(".")) {
                 if (!withinDomain(strSubstring, str2)) {
                     return;
                 }
@@ -492,12 +491,12 @@ public class PKIXNameConstraintValidator implements NameConstraintValidator {
                 return;
             }
         } else {
-            if (str.startsWith(InstructionFileId.DOT)) {
+            if (str.startsWith(".")) {
                 if (str2.indexOf(64) != -1) {
                     if (!withinDomain(str2.substring(str.indexOf(64) + 1), str)) {
                         return;
                     }
-                } else if (str2.startsWith(InstructionFileId.DOT)) {
+                } else if (str2.startsWith(".")) {
                     if (!withinDomain(str, str2) && !str.equalsIgnoreCase(str2)) {
                         if (!withinDomain(str2, str)) {
                             return;
@@ -515,7 +514,7 @@ public class PKIXNameConstraintValidator implements NameConstraintValidator {
                 }
                 set.add(str2);
                 return;
-            } else if (str2.startsWith(InstructionFileId.DOT)) {
+            } else if (str2.startsWith(".")) {
                 if (!withinDomain(str, str2)) {
                     return;
                 }
@@ -552,7 +551,7 @@ public class PKIXNameConstraintValidator implements NameConstraintValidator {
 
     private boolean isUriConstrained(String str, String str2) {
         String strExtractHostFromURL = extractHostFromURL(str);
-        if (str2.startsWith(InstructionFileId.DOT)) {
+        if (str2.startsWith(".")) {
             return withinDomain(strExtractHostFromURL, str2);
         }
         return strExtractHostFromURL.equalsIgnoreCase(str2);
@@ -595,8 +594,7 @@ public class PKIXNameConstraintValidator implements NameConstraintValidator {
         return new byte[][]{bArr5, bArr6, bArr7, bArr8};
     }
 
-    /* JADX INFO: renamed from: or */
-    private static byte[] m1989or(byte[] bArr, byte[] bArr2) {
+    private static byte[] or(byte[] bArr, byte[] bArr2) {
         byte[] bArr3 = new byte[bArr.length];
         for (int i = 0; i < bArr.length; i++) {
             bArr3[i] = (byte) (bArr[i] | bArr2[i]);
@@ -612,7 +610,7 @@ public class PKIXNameConstraintValidator implements NameConstraintValidator {
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < bArr.length / 2; i++) {
             if (sb.length() > 0) {
-                sb.append(InstructionFileId.DOT);
+                sb.append(".");
             }
             sb.append(Integer.toString(bArr[i] & 255));
         }
@@ -622,7 +620,7 @@ public class PKIXNameConstraintValidator implements NameConstraintValidator {
             if (z) {
                 z = false;
             } else {
-                sb.append(InstructionFileId.DOT);
+                sb.append(".");
             }
             sb.append(Integer.toString(bArr[length] & 255));
         }
@@ -766,19 +764,19 @@ public class PKIXNameConstraintValidator implements NameConstraintValidator {
         if (str.indexOf(64) != -1) {
             String strSubstring = str.substring(str.indexOf(64) + 1);
             if (str2.indexOf(64) == -1) {
-                if (!str2.startsWith(InstructionFileId.DOT) ? !strSubstring.equalsIgnoreCase(str2) : !withinDomain(strSubstring, str2)) {
+                if (!str2.startsWith(".") ? !strSubstring.equalsIgnoreCase(str2) : !withinDomain(strSubstring, str2)) {
                 }
             }
             set.add(str);
-        } else if (str.startsWith(InstructionFileId.DOT)) {
+        } else if (str.startsWith(".")) {
             if (str2.indexOf(64) == -1) {
-                if (str2.startsWith(InstructionFileId.DOT)) {
+                if (str2.startsWith(".")) {
                     if (!withinDomain(str, str2) && !str.equalsIgnoreCase(str2)) {
                     }
                 }
             }
         } else if (str2.indexOf(64) == -1) {
-            if (str2.startsWith(InstructionFileId.DOT)) {
+            if (str2.startsWith(".")) {
                 if (!withinDomain(str, str2)) {
                 }
             }
@@ -874,19 +872,19 @@ public class PKIXNameConstraintValidator implements NameConstraintValidator {
         if (str.indexOf(64) != -1) {
             String strSubstring = str.substring(str.indexOf(64) + 1);
             if (str2.indexOf(64) == -1) {
-                if (!str2.startsWith(InstructionFileId.DOT) ? !strSubstring.equalsIgnoreCase(str2) : !withinDomain(strSubstring, str2)) {
+                if (!str2.startsWith(".") ? !strSubstring.equalsIgnoreCase(str2) : !withinDomain(strSubstring, str2)) {
                 }
             }
             set.add(str);
-        } else if (str.startsWith(InstructionFileId.DOT)) {
+        } else if (str.startsWith(".")) {
             if (str2.indexOf(64) == -1) {
-                if (str2.startsWith(InstructionFileId.DOT)) {
+                if (str2.startsWith(".")) {
                     if (!withinDomain(str, str2) && !str.equalsIgnoreCase(str2)) {
                     }
                 }
             }
         } else if (str2.indexOf(64) == -1) {
-            if (str2.startsWith(InstructionFileId.DOT)) {
+            if (str2.startsWith(".")) {
                 if (!withinDomain(str, str2)) {
                 }
             }
@@ -934,7 +932,7 @@ public class PKIXNameConstraintValidator implements NameConstraintValidator {
     }
 
     private boolean withinDomain(String str, String str2) {
-        if (str2.startsWith(InstructionFileId.DOT)) {
+        if (str2.startsWith(".")) {
             str2 = str2.substring(1);
         }
         String[] strArrSplit = Strings.split(str2, '.');

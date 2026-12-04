@@ -1,6 +1,5 @@
 package io.cucumber.junit;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import cucumber.runtime.ClassFinder;
 import dalvik.system.DexFile;
 import io.cucumber.core.model.Classpath;
@@ -11,7 +10,7 @@ import java.util.Enumeration;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class DexClassFinder implements ClassFinder {
     private static final ClassLoader CLASS_LOADER = DexClassFinder.class.getClassLoader();
     private static final Pattern PATH_SEPARATOR_PATTERN = Pattern.compile("/", 16);
@@ -24,7 +23,7 @@ final class DexClassFinder implements ClassFinder {
     @Override // cucumber.runtime.ClassFinder
     public Collection getDescendants(Class cls, URI uri) {
         ArrayList arrayList = new ArrayList();
-        String strReplaceAll = PATH_SEPARATOR_PATTERN.matcher(Classpath.resourceName(uri)).replaceAll(Matcher.quoteReplacement(InstructionFileId.DOT));
+        String strReplaceAll = PATH_SEPARATOR_PATTERN.matcher(Classpath.resourceName(uri)).replaceAll(Matcher.quoteReplacement("."));
         Enumeration<String> enumerationEntries = this.dexFile.entries();
         while (enumerationEntries.hasMoreElements()) {
             String strNextElement = enumerationEntries.nextElement();
@@ -47,7 +46,7 @@ final class DexClassFinder implements ClassFinder {
     }
 
     private boolean isInPackage(String str, String str2) {
-        int iLastIndexOf = str.lastIndexOf(InstructionFileId.DOT);
+        int iLastIndexOf = str.lastIndexOf(".");
         return (iLastIndexOf == -1 ? "" : str.substring(0, iLastIndexOf)).startsWith(str2);
     }
 
@@ -56,7 +55,7 @@ final class DexClassFinder implements ClassFinder {
     }
 
     private static boolean isAndroidGenerated(String str) {
-        int iLastIndexOf = str.lastIndexOf(InstructionFileId.DOT);
+        int iLastIndexOf = str.lastIndexOf(".");
         if (iLastIndexOf != -1) {
             str = str.substring(iLastIndexOf + 1);
         }

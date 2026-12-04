@@ -6,7 +6,7 @@ import java.security.cert.X509CertSelector;
 import java.security.cert.X509Certificate;
 import org.bouncycastle.util.Selector;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class X509CertStoreSelector extends X509CertSelector implements Selector {
     public static X509CertStoreSelector getInstance(X509CertSelector x509CertSelector) {
         if (x509CertSelector == null) {

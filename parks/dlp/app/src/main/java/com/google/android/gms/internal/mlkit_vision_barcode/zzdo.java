@@ -1,9 +1,8 @@
 package com.google.android.gms.internal.mlkit_vision_barcode;
 
-import com.urbanairship.json.matchers.ArrayContainsMatcher;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzdo extends zzcs {
     private final transient Object[] zza;
     private final transient int zzb;
@@ -16,7 +15,7 @@ final class zzdo extends zzcs {
 
     @Override // java.util.List
     public final Object get(int i) {
-        zzaz.zza(i, this.zzc, ArrayContainsMatcher.INDEX_KEY);
+        zzaz.zza(i, this.zzc, "index");
         Object obj = this.zza[i + i + this.zzb];
         Objects.requireNonNull(obj);
         return obj;

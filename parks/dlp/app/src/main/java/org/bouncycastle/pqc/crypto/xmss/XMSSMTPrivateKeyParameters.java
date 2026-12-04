@@ -4,7 +4,7 @@ import java.io.IOException;
 import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.Encodable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class XMSSMTPrivateKeyParameters extends XMSSMTKeyParameters implements XMSSStoreableObjectInterface, Encodable {
     private volatile BDSStateMap bdsState;
     private volatile long index;

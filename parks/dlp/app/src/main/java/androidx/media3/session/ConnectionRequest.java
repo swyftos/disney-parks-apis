@@ -5,7 +5,7 @@ import androidx.media3.common.MediaLibraryInfo;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.Util;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class ConnectionRequest {
     public final Bundle connectionHints;
     public final int controllerInterfaceVersion;

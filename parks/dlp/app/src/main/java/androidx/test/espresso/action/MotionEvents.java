@@ -8,10 +8,9 @@ import androidx.test.espresso.InjectEventSecurityException;
 import androidx.test.espresso.PerformException;
 import androidx.test.espresso.UiController;
 import androidx.test.espresso.core.internal.deps.guava.base.Preconditions;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class MotionEvents {
     private static final String TAG = "MotionEvents";
 
@@ -32,7 +31,7 @@ public final class MotionEvents {
         MotionEvent.PointerCoords pointerCoords = pointerCoordsArr[0];
         pointerCoords.x = fArr[0];
         pointerCoords.y = fArr[1];
-        pointerCoords.pressure = BitmapDescriptorFactory.HUE_RED;
+        pointerCoords.pressure = 0.0f;
         pointerCoords.size = 1.0f;
         return MotionEvent.obtain(j, SystemClock.uptimeMillis(), 0, 1, pointerProperties, pointerCoordsArr, 0, i2, fArr2[0], fArr2[1], 0, 0, i, 0);
     }
@@ -149,7 +148,7 @@ public final class MotionEvents {
         MotionEvent.PointerCoords pointerCoords = pointerCoordsArr[0];
         pointerCoords.x = fArr[0];
         pointerCoords.y = fArr[1];
-        pointerCoords.pressure = BitmapDescriptorFactory.HUE_RED;
+        pointerCoords.pressure = 0.0f;
         pointerCoords.size = 1.0f;
         return MotionEvent.obtain(motionEvent.getDownTime(), SystemClock.uptimeMillis(), 1, 1, pointerProperties, pointerCoordsArr, 0, motionEvent.getButtonState(), motionEvent.getXPrecision(), motionEvent.getYPrecision(), 0, 0, motionEvent.getSource(), 0);
     }

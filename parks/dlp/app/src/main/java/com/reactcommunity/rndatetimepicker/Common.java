@@ -7,22 +7,20 @@ import android.os.Bundle;
 import android.util.TypedValue;
 import android.widget.Button;
 import androidx.annotation.NonNull;
-import androidx.camera.video.AudioStats;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.FragmentActivity;
-import com.disney.p026id.android.tracker.OneIDTracker;
 import com.facebook.react.bridge.Arguments;
 import com.facebook.react.bridge.Promise;
+import com.facebook.react.bridge.ReactContext;
 import com.facebook.react.bridge.ReadableMap;
 import com.facebook.react.util.RNLog;
 import java.util.Calendar;
 import java.util.Locale;
 import java.util.SimpleTimeZone;
 import java.util.TimeZone;
-import org.apache.commons.lang3.time.TimeZones;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class Common {
     public static final String LABEL = "label";
     public static final String NEGATIVE = "negative";
@@ -36,10 +34,10 @@ public class Common {
             return;
         }
         try {
-            DialogFragment dialogFragment = (DialogFragment) fragmentActivity.getSupportFragmentManager().findFragmentByTag(str);
-            boolean z = dialogFragment != null;
+            DialogFragment dialogFragmentFindFragmentByTag = fragmentActivity.getSupportFragmentManager().findFragmentByTag(str);
+            boolean z = dialogFragmentFindFragmentByTag != null;
             if (z) {
-                dialogFragment.dismiss();
+                dialogFragmentFindFragmentByTag.dismiss();
             }
             promise.resolve(Boolean.valueOf(z));
         } catch (Exception e) {
@@ -95,7 +93,7 @@ public class Common {
         Bundle bundle2;
         int i;
         Bundle bundle3 = bundle.getBundle(RNConstants.ARG_DIALOG_BUTTONS);
-        if (bundle3 == null || (bundle2 = bundle3.getBundle(str)) == null || (i = (int) bundle2.getDouble(TEXT_COLOR, AudioStats.AUDIO_AMPLITUDE_NONE)) == 0) {
+        if (bundle3 == null || (bundle2 = bundle3.getBundle(str)) == null || (i = (int) bundle2.getDouble(TEXT_COLOR, 0.0d)) == 0) {
             return null;
         }
         return Integer.valueOf(i);
@@ -132,17 +130,17 @@ public class Common {
 
     public static TimeZone getTimeZone(Bundle bundle) {
         if (bundle != null && bundle.containsKey(RNConstants.ARG_TZOFFSET_MINS)) {
-            return new SimpleTimeZone(((int) bundle.getLong(RNConstants.ARG_TZOFFSET_MINS)) * OneIDTracker.CONTEXT_TIMEOUT_MILLI_SEC, TimeZones.GMT_ID);
+            return new SimpleTimeZone(((int) bundle.getLong(RNConstants.ARG_TZOFFSET_MINS)) * 60000, "GMT");
         }
         if (bundle != null && bundle.containsKey(RNConstants.ARG_TZ_NAME)) {
             String string = bundle.getString(RNConstants.ARG_TZ_NAME);
-            if (!TimeZones.GMT_ID.equals(string)) {
-                if (!TimeZones.GMT_ID.equals(TimeZone.getTimeZone(string).getID())) {
+            if (!"GMT".equals(string)) {
+                if (!"GMT".equals(TimeZone.getTimeZone(string).getID())) {
                     return TimeZone.getTimeZone(string);
                 }
-                RNLog.m1400w(null, "'" + string + "' does not exist in TimeZone.getAvailableIDs(). Falling back to TimeZone.getDefault()=" + TimeZone.getDefault().getID());
+                RNLog.w((ReactContext) null, "'" + string + "' does not exist in TimeZone.getAvailableIDs(). Falling back to TimeZone.getDefault()=" + TimeZone.getDefault().getID());
             } else {
-                return TimeZone.getTimeZone(TimeZones.GMT_ID);
+                return TimeZone.getTimeZone("GMT");
             }
         }
         return TimeZone.getDefault();
@@ -208,8 +206,8 @@ public class Common {
         if (readableMap.hasKey(RNConstants.ARG_TZOFFSET_MINS) && !readableMap.isNull(RNConstants.ARG_TZOFFSET_MINS)) {
             bundleCreateFragmentArguments.putLong(RNConstants.ARG_TZOFFSET_MINS, (long) readableMap.getDouble(RNConstants.ARG_TZOFFSET_MINS));
         }
-        if (readableMap.hasKey("testID") && !readableMap.isNull("testID")) {
-            bundleCreateFragmentArguments.putString("testID", readableMap.getString("testID"));
+        if (readableMap.hasKey(RNConstants.ARG_TESTID) && !readableMap.isNull(RNConstants.ARG_TESTID)) {
+            bundleCreateFragmentArguments.putString(RNConstants.ARG_TESTID, readableMap.getString(RNConstants.ARG_TESTID));
         }
         if (readableMap.hasKey(RNConstants.ARG_FULLSCREEN) && !readableMap.isNull(RNConstants.ARG_FULLSCREEN)) {
             bundleCreateFragmentArguments.putBoolean(RNConstants.ARG_FULLSCREEN, readableMap.getBoolean(RNConstants.ARG_FULLSCREEN));

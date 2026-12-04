@@ -2,7 +2,7 @@ package com.allegion.accesssdk.exceptions;
 
 import com.allegion.accesssdk.enums.AlErrorCode;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class AlInvalidResponseException extends AlException {
     public AlInvalidResponseException() {
         super(AlErrorCode.MAH_INVALID_RESPONSE, "Response invalid, retry request.", "500");

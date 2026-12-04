@@ -8,15 +8,14 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.TimeZone;
 import java.util.concurrent.TimeUnit;
-import org.apache.commons.lang3.time.TimeZones;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class DateUtils {
     public static final String ALTERNATE_ISO8601_DATE_PATTERN = "yyyy-MM-dd'T'HH:mm:ss'Z'";
     public static final String COMPRESSED_DATE_PATTERN = "yyyyMMdd'T'HHmmss'Z'";
     public static final String ISO8601_DATE_PATTERN = "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'";
     public static final String RFC822_DATE_PATTERN = "EEE, dd MMM yyyy HH:mm:ss z";
-    private static final TimeZone GMT_TIMEZONE = TimeZone.getTimeZone(TimeZones.GMT_ID);
+    private static final TimeZone GMT_TIMEZONE = TimeZone.getTimeZone("GMT");
     private static final Map SDF_MAP = new HashMap();
 
     private static ThreadLocal getSimpleDateFormat(final String str) {

@@ -17,7 +17,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class DirectedGraphConnections implements GraphConnections {
     private static final Object PRED = new Object();
     private final Map adjacentNodeValues;
@@ -84,8 +84,8 @@ final class DirectedGraphConnections implements GraphConnections {
         Preconditions.checkState(i <= map.size() && i2 <= map.size());
     }
 
-    /* JADX INFO: renamed from: com.google.common.graph.DirectedGraphConnections$5 */
-    static /* synthetic */ class C40165 {
+    /* JADX INFO: renamed from: com.google.common.graph.DirectedGraphConnections$5, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass5 {
         static final /* synthetic */ int[] $SwitchMap$com$google$common$graph$ElementOrder$Type;
 
         static {
@@ -102,10 +102,9 @@ final class DirectedGraphConnections implements GraphConnections {
         }
     }
 
-    /* JADX INFO: renamed from: of */
-    static DirectedGraphConnections m1626of(ElementOrder elementOrder) {
+    static DirectedGraphConnections of(ElementOrder elementOrder) {
         ArrayList arrayList;
-        int i = C40165.$SwitchMap$com$google$common$graph$ElementOrder$Type[elementOrder.type().ordinal()];
+        int i = AnonymousClass5.$SwitchMap$com$google$common$graph$ElementOrder$Type[elementOrder.type().ordinal()];
         if (i == 1) {
             arrayList = null;
         } else if (i == 2) {

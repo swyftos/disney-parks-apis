@@ -1,5 +1,6 @@
 package com.appdynamics.repacked.gson.internal.bind;
 
+import ch.qos.logback.core.CoreConstants;
 import com.appdynamics.repacked.gson.JsonArray;
 import com.appdynamics.repacked.gson.JsonElement;
 import com.appdynamics.repacked.gson.JsonNull;
@@ -13,9 +14,8 @@ import java.io.Reader;
 import java.util.Arrays;
 import java.util.Iterator;
 import java.util.Map;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class JsonTreeReader extends JsonReader {
     private int[] pathIndices;
     private String[] pathNames;
@@ -284,8 +284,8 @@ public final class JsonTreeReader extends JsonReader {
         this.stackSize = 1;
     }
 
-    /* JADX INFO: renamed from: com.appdynamics.repacked.gson.internal.bind.JsonTreeReader$2 */
-    static /* synthetic */ class C22082 {
+    /* JADX INFO: renamed from: com.appdynamics.repacked.gson.internal.bind.JsonTreeReader$2, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass2 {
         static final /* synthetic */ int[] $SwitchMap$com$google$gson$stream$JsonToken;
 
         static {
@@ -312,7 +312,7 @@ public final class JsonTreeReader extends JsonReader {
 
     @Override // com.appdynamics.repacked.gson.stream.JsonReader
     public void skipValue() throws IOException {
-        int i = C22082.$SwitchMap$com$google$gson$stream$JsonToken[peek().ordinal()];
+        int i = AnonymousClass2.$SwitchMap$com$google$gson$stream$JsonToken[peek().ordinal()];
         if (i == 1) {
             nextName(true);
             return;
@@ -365,7 +365,7 @@ public final class JsonTreeReader extends JsonReader {
 
     private String getPath(boolean z) {
         StringBuilder sb = new StringBuilder();
-        sb.append('$');
+        sb.append(CoreConstants.DOLLAR);
         int i = 0;
         while (true) {
             int i2 = this.stackSize;
@@ -379,12 +379,12 @@ public final class JsonTreeReader extends JsonReader {
                         if (z && i3 > 0 && (i == i2 - 1 || i == i2 - 2)) {
                             i3--;
                         }
-                        sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+                        sb.append('[');
                         sb.append(i3);
-                        sb.append(AbstractJsonLexerKt.END_LIST);
+                        sb.append(']');
                     }
                 } else if ((obj instanceof JsonObject) && (i = i + 1) < i2 && (objArr[i] instanceof Iterator)) {
-                    sb.append('.');
+                    sb.append(CoreConstants.DOT);
                     String str = this.pathNames[i];
                     if (str != null) {
                         sb.append(str);

@@ -8,9 +8,8 @@ import android.content.res.Resources;
 import android.view.LayoutInflater;
 import androidx.annotation.StyleRes;
 import androidx.appcompat.R;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class ContextThemeWrapper extends ContextWrapper {
     private static Configuration sEmptyConfig;
     private LayoutInflater mInflater;
@@ -128,7 +127,7 @@ public class ContextThemeWrapper extends ContextWrapper {
         }
         if (sEmptyConfig == null) {
             Configuration configuration2 = new Configuration();
-            configuration2.fontScale = BitmapDescriptorFactory.HUE_RED;
+            configuration2.fontScale = 0.0f;
             sEmptyConfig = configuration2;
         }
         return configuration.equals(sEmptyConfig);

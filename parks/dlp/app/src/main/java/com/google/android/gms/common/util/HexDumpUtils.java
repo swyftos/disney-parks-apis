@@ -2,10 +2,11 @@ package com.google.android.gms.common.util;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import com.fasterxml.jackson.dataformat.cbor.CBORConstants;
 import com.google.android.gms.common.annotation.KeepForSdk;
 import com.google.errorprone.annotations.ResultIgnorabilityUnspecified;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @KeepForSdk
 public final class HexDumpUtils {
     @Nullable
@@ -31,7 +32,7 @@ public final class HexDumpUtils {
             } else if (i4 == 8) {
                 sb.append(" -");
             }
-            sb.append(String.format(" %02X", Integer.valueOf(bArr[i] & 255)));
+            sb.append(String.format(" %02X", Integer.valueOf(bArr[i] & CBORConstants.BYTE_BREAK)));
             i3--;
             i4++;
             if (z && (i4 == 16 || i3 == 0)) {

@@ -2,7 +2,7 @@ package com.google.android.gms.internal.mlkit_common;
 
 import com.google.mlkit.common.sdkinternal.ModelType;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class zzsi {
     public abstract zzsi zza(zzna zznaVar);
 

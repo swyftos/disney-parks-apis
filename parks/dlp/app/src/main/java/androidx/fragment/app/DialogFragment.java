@@ -21,13 +21,13 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
 import androidx.annotation.StyleRes;
-import androidx.lifecycle.LifecycleOwner;
-import androidx.lifecycle.Observer;
-import androidx.lifecycle.ViewTreeLifecycleOwner;
-import androidx.lifecycle.ViewTreeViewModelStoreOwner;
+import androidx.savedstate.LifecycleOwner;
+import androidx.savedstate.Observer;
+import androidx.savedstate.ViewTreeLifecycleOwner;
 import androidx.savedstate.ViewTreeSavedStateRegistryOwner;
+import androidx.savedstate.ViewTreeViewModelStoreOwner;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class DialogFragment extends Fragment implements DialogInterface.OnCancelListener, DialogInterface.OnDismissListener {
     private static final String SAVED_BACK_STACK_ID = "android:backStackId";
     private static final String SAVED_CANCELABLE = "android:cancelable";
@@ -93,7 +93,7 @@ public class DialogFragment extends Fragment implements DialogInterface.OnCancel
         this.mShowsDialog = true;
         this.mBackStackId = -1;
         this.mObserver = new Observer() { // from class: androidx.fragment.app.DialogFragment.4
-            @Override // androidx.lifecycle.Observer
+            @Override // androidx.savedstate.Observer
             public void onChanged(LifecycleOwner lifecycleOwner) {
                 if (lifecycleOwner == null || !DialogFragment.this.mShowsDialog) {
                     return;
@@ -147,7 +147,7 @@ public class DialogFragment extends Fragment implements DialogInterface.OnCancel
         this.mShowsDialog = true;
         this.mBackStackId = -1;
         this.mObserver = new Observer() { // from class: androidx.fragment.app.DialogFragment.4
-            @Override // androidx.lifecycle.Observer
+            @Override // androidx.savedstate.Observer
             public void onChanged(LifecycleOwner lifecycleOwner) {
                 if (lifecycleOwner == null || !DialogFragment.this.mShowsDialog) {
                     return;

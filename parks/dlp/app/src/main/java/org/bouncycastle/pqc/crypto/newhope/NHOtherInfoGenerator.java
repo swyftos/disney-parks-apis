@@ -2,6 +2,7 @@ package org.bouncycastle.pqc.crypto.newhope;
 
 import java.io.IOException;
 import java.security.SecureRandom;
+import org.bouncycastle.asn1.cmp.PKIFailureInfo;
 import org.bouncycastle.asn1.x509.AlgorithmIdentifier;
 import org.bouncycastle.asn1.x509.SubjectPublicKeyInfo;
 import org.bouncycastle.crypto.AsymmetricCipherKeyPair;
@@ -10,7 +11,7 @@ import org.bouncycastle.crypto.util.DEROtherInfo;
 import org.bouncycastle.pqc.asn1.PQCObjectIdentifiers;
 import org.bouncycastle.pqc.crypto.ExchangePair;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class NHOtherInfoGenerator {
     protected final DEROtherInfo.Builder otherInfoBuilder;
     protected final SecureRandom random;
@@ -24,7 +25,7 @@ public class NHOtherInfoGenerator {
             super(algorithmIdentifier, bArr, bArr2, secureRandom);
             this.agreement = new NHAgreement();
             NHKeyPairGenerator nHKeyPairGenerator = new NHKeyPairGenerator();
-            nHKeyPairGenerator.init(new KeyGenerationParameters(secureRandom, 2048));
+            nHKeyPairGenerator.init(new KeyGenerationParameters(secureRandom, PKIFailureInfo.wrongIntegrity));
             AsymmetricCipherKeyPair asymmetricCipherKeyPairGenerateKeyPair = nHKeyPairGenerator.generateKeyPair();
             this.aKp = asymmetricCipherKeyPairGenerateKeyPair;
             this.agreement.init(asymmetricCipherKeyPairGenerateKeyPair.getPrivate());

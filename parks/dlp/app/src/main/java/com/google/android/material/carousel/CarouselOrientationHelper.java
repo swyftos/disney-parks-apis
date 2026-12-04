@@ -5,9 +5,8 @@ import android.graphics.RectF;
 import android.view.View;
 import android.view.ViewGroup;
 import androidx.recyclerview.widget.RecyclerView;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class CarouselOrientationHelper {
     final int orientation;
 
@@ -82,7 +81,7 @@ abstract class CarouselOrientationHelper {
             }
 
             int getDecoratedCrossAxisMeasurement(View view) {
-                RecyclerView.LayoutParams layoutParams = (RecyclerView.LayoutParams) view.getLayoutParams();
+                RecyclerView.LayoutParams layoutParams = view.getLayoutParams();
                 return carouselLayoutManager.getDecoratedMeasuredWidth(view) + ((ViewGroup.MarginLayoutParams) layoutParams).leftMargin + ((ViewGroup.MarginLayoutParams) layoutParams).rightMargin;
             }
 
@@ -99,7 +98,7 @@ abstract class CarouselOrientationHelper {
 
             @Override // com.google.android.material.carousel.CarouselOrientationHelper
             public RectF getMaskRect(float f, float f2, float f3, float f4) {
-                return new RectF(BitmapDescriptorFactory.HUE_RED, f3, f2, f - f3);
+                return new RectF(0.0f, f3, f2, f - f3);
             }
 
             @Override // com.google.android.material.carousel.CarouselOrientationHelper
@@ -175,7 +174,7 @@ abstract class CarouselOrientationHelper {
             }
 
             int getDecoratedCrossAxisMeasurement(View view) {
-                RecyclerView.LayoutParams layoutParams = (RecyclerView.LayoutParams) view.getLayoutParams();
+                RecyclerView.LayoutParams layoutParams = view.getLayoutParams();
                 return carouselLayoutManager.getDecoratedMeasuredHeight(view) + ((ViewGroup.MarginLayoutParams) layoutParams).topMargin + ((ViewGroup.MarginLayoutParams) layoutParams).bottomMargin;
             }
 
@@ -192,7 +191,7 @@ abstract class CarouselOrientationHelper {
 
             @Override // com.google.android.material.carousel.CarouselOrientationHelper
             public RectF getMaskRect(float f, float f2, float f3, float f4) {
-                return new RectF(f4, BitmapDescriptorFactory.HUE_RED, f2 - f4, f);
+                return new RectF(f4, 0.0f, f2 - f4, f);
             }
 
             @Override // com.google.android.material.carousel.CarouselOrientationHelper

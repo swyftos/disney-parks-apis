@@ -1,10 +1,10 @@
 package androidx.media3.decoder;
 
 import androidx.annotation.CallSuper;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.util.UnstableApi;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public abstract class Buffer {
     private int flags;
@@ -15,7 +15,7 @@ public abstract class Buffer {
     }
 
     public final boolean isFirstSample() {
-        return getFlag(C0740C.BUFFER_FLAG_FIRST_SAMPLE);
+        return getFlag(C.BUFFER_FLAG_FIRST_SAMPLE);
     }
 
     public final boolean isEndOfStream() {
@@ -27,7 +27,7 @@ public abstract class Buffer {
     }
 
     public final boolean isLastSample() {
-        return getFlag(536870912);
+        return getFlag(C.BUFFER_FLAG_LAST_SAMPLE);
     }
 
     public final boolean hasSupplementalData() {

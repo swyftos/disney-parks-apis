@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 import org.json.JSONObject;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class TCDynamicStore implements ITCDynamicStore, Serializable {
     public final ConcurrentHashMap<String, String> dynamicStore = new ConcurrentHashMap<>();
     public final ConcurrentHashMap<String, JSONObject> jsonStore = new ConcurrentHashMap<>();

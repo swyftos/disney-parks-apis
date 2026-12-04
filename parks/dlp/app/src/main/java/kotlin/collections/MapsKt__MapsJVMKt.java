@@ -11,11 +11,12 @@ import kotlin.PublishedApi;
 import kotlin.SinceKotlin;
 import kotlin.collections.builders.MapBuilder;
 import kotlin.jvm.functions.Function0;
+import kotlin.jvm.internal.IntCompanionObject;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 
 /* JADX INFO: Access modifiers changed from: package-private */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class MapsKt__MapsJVMKt extends MapsKt__MapWithDefaultKt {
     @PublishedApi
     public static int mapCapacity(int i) {
@@ -25,10 +26,7 @@ public abstract class MapsKt__MapsJVMKt extends MapsKt__MapWithDefaultKt {
         if (i < 3) {
             return i + 1;
         }
-        if (i < 1073741824) {
-            return (int) ((i / 0.75f) + 1.0f);
-        }
-        return Integer.MAX_VALUE;
+        return i < 1073741824 ? (int) ((i / 0.75f) + 1.0f) : IntCompanionObject.MAX_VALUE;
     }
 
     @NotNull

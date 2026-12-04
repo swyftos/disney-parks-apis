@@ -1,17 +1,18 @@
 package ch.qos.logback.core.subst;
 
+import ch.qos.logback.core.CoreConstants;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class Tokenizer {
     final String pattern;
     final int patternLength;
     TokenizerState state = TokenizerState.LITERAL_STATE;
     int pointer = 0;
 
-    /* JADX INFO: renamed from: ch.qos.logback.core.subst.Tokenizer$1 */
-    static /* synthetic */ class C17431 {
+    /* JADX INFO: renamed from: ch.qos.logback.core.subst.Tokenizer$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$ch$qos$logback$core$subst$Tokenizer$TokenizerState;
 
         static {
@@ -55,7 +56,7 @@ public class Tokenizer {
         Token token;
         if (c != '$') {
             if (c != '-') {
-                sb.append(':');
+                sb.append(CoreConstants.COLON_CHAR);
                 if (c != '{') {
                     sb.append(c);
                 } else {
@@ -70,7 +71,7 @@ public class Tokenizer {
             list.add(token);
             tokenizerState = TokenizerState.LITERAL_STATE;
         } else {
-            sb.append(':');
+            sb.append(CoreConstants.COLON_CHAR);
             addLiteralToken(list, sb);
             sb.setLength(0);
             tokenizerState = TokenizerState.START_STATE;
@@ -112,7 +113,7 @@ public class Tokenizer {
         if (c == '{') {
             list.add(Token.START_TOKEN);
         } else {
-            sb.append('$');
+            sb.append(CoreConstants.DOLLAR);
             sb.append(c);
         }
         this.state = TokenizerState.LITERAL_STATE;
@@ -129,7 +130,7 @@ public class Tokenizer {
             }
             char cCharAt = this.pattern.charAt(i);
             this.pointer++;
-            int i2 = C17431.$SwitchMap$ch$qos$logback$core$subst$Tokenizer$TokenizerState[this.state.ordinal()];
+            int i2 = AnonymousClass1.$SwitchMap$ch$qos$logback$core$subst$Tokenizer$TokenizerState[this.state.ordinal()];
             if (i2 == 1) {
                 handleLiteralState(cCharAt, arrayList, sb);
             } else if (i2 == 2) {
@@ -138,12 +139,14 @@ public class Tokenizer {
                 handleDefaultValueState(cCharAt, arrayList, sb);
             }
         }
-        int i3 = C17431.$SwitchMap$ch$qos$logback$core$subst$Tokenizer$TokenizerState[this.state.ordinal()];
+        int i3 = AnonymousClass1.$SwitchMap$ch$qos$logback$core$subst$Tokenizer$TokenizerState[this.state.ordinal()];
         if (i3 == 1) {
             addLiteralToken(arrayList, sb);
         } else {
-            if (i3 != 2) {
-                c = i3 == 3 ? ':' : '$';
+            if (i3 == 2) {
+                c = CoreConstants.DOLLAR;
+            } else if (i3 == 3) {
+                c = CoreConstants.COLON_CHAR;
             }
             sb.append(c);
             addLiteralToken(arrayList, sb);

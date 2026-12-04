@@ -3,7 +3,7 @@ package javax.xml.bind;
 import java.io.PrintStream;
 import java.io.PrintWriter;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class JAXBException extends Exception {
     static final long serialVersionUID = -5621384651494307979L;
     private String errorCode;

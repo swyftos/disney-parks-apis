@@ -3,7 +3,7 @@ package org.junit.runner.notification;
 import org.junit.runner.Description;
 import org.junit.runner.Result;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class SynchronizedRunListener extends RunListener {
     private final RunListener listener;
     private final Object monitor;

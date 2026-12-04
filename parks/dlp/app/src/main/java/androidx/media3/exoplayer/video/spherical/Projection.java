@@ -1,14 +1,13 @@
 package androidx.media3.exoplayer.video.spherical;
 
 import androidx.media3.common.util.Assertions;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class Projection {
     public final Mesh leftMesh;
     public final Mesh rightMesh;
@@ -33,11 +32,11 @@ final class Projection {
         int i7;
         int i8 = i;
         int i9 = i2;
-        Assertions.checkArgument(f > BitmapDescriptorFactory.HUE_RED);
+        Assertions.checkArgument(f > 0.0f);
         Assertions.checkArgument(i8 >= 1);
         Assertions.checkArgument(i9 >= 1);
-        Assertions.checkArgument(f2 > BitmapDescriptorFactory.HUE_RED && f2 <= 180.0f);
-        Assertions.checkArgument(f3 > BitmapDescriptorFactory.HUE_RED && f3 <= 360.0f);
+        Assertions.checkArgument(f2 > 0.0f && f2 <= 180.0f);
+        Assertions.checkArgument(f3 > 0.0f && f3 <= 360.0f);
         float radians = (float) Math.toRadians(f2);
         float radians2 = (float) Math.toRadians(f3);
         float f4 = radians / i8;

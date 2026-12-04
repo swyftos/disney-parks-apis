@@ -11,7 +11,7 @@ import kotlin.reflect.jvm.internal.impl.resolve.DescriptorUtils;
 import kotlin.reflect.jvm.internal.impl.storage.StorageManager;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ClassTypeConstructorImpl extends AbstractClassTypeConstructor {
     private final ClassDescriptor classDescriptor;
     private final List parameters;
@@ -103,7 +103,7 @@ public class ClassTypeConstructorImpl extends AbstractClassTypeConstructor {
     @Override // kotlin.reflect.jvm.internal.impl.types.AbstractClassTypeConstructor, kotlin.reflect.jvm.internal.impl.types.ClassifierBasedTypeConstructor, kotlin.reflect.jvm.internal.impl.types.TypeConstructor
     @NotNull
     /* JADX INFO: renamed from: getDeclarationDescriptor */
-    public ClassDescriptor mo5739getDeclarationDescriptor() {
+    public ClassDescriptor mo32getDeclarationDescriptor() {
         ClassDescriptor classDescriptor = this.classDescriptor;
         if (classDescriptor == null) {
             $$$reportNull$$$0(5);

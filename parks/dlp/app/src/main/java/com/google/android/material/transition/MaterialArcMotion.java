@@ -5,9 +5,8 @@ import android.graphics.PointF;
 import androidx.annotation.NonNull;
 import androidx.transition.PathMotion;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class MaterialArcMotion extends PathMotion {
-    @Override // androidx.transition.PathMotion
     @NonNull
     public Path getPath(float f, float f2, float f3, float f4) {
         Path path = new Path();

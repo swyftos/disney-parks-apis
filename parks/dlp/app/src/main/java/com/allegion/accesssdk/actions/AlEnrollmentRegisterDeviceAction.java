@@ -5,7 +5,7 @@ import com.allegion.accesssdk.exceptions.AlObjects;
 import io.reactivex.Single;
 import io.reactivex.functions.Consumer;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final class AlEnrollmentRegisterDeviceAction implements IAlActionSingleExecution<AlImmutableEnrollmentRegisterDeviceRequest, RegisterDeviceMAHResponse> {
     private final IAlEnrollmentProvidable enrollmentService = (IAlEnrollmentProvidable) AlObjects.requireNonNull((IAlEnrollmentProvidable) AlSdkConfiguration.getServiceProvider().locateService(IAlEnrollmentProvidable.class), "Enrollment service must not be null");
 
@@ -30,7 +30,6 @@ final class AlEnrollmentRegisterDeviceAction implements IAlActionSingleExecution
     @Override // com.allegion.accesssdk.actions.interfaces.IAlAction
     public Single<RegisterDeviceMAHResponse> run(AlImmutableEnrollmentRegisterDeviceRequest alImmutableEnrollmentRegisterDeviceRequest) {
         return this.enrollmentService.registerDevice(alImmutableEnrollmentRegisterDeviceRequest).doOnSuccess(new Consumer() { // from class: com.allegion.accesssdk.actions.AlEnrollmentRegisterDeviceAction$$ExternalSyntheticLambda0
-            @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj) throws Exception {
                 AlEnrollmentRegisterDeviceAction.lambda$run$1((RegisterDeviceMAHResponse) obj);
             }

@@ -2,7 +2,7 @@ package com.google.common.collect;
 
 import java.io.Serializable;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class UsingToStringOrdering extends Ordering implements Serializable {
     static final UsingToStringOrdering INSTANCE = new UsingToStringOrdering();
     private static final long serialVersionUID = 0;

@@ -2,9 +2,8 @@ package com.google.android.gms.internal.mlkit_vision_barcode;
 
 import com.google.firebase.encoders.FieldDescriptor;
 import com.google.firebase.encoders.ObjectEncoder;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzli implements ObjectEncoder {
     static final zzli zza = new zzli();
 
@@ -17,11 +16,11 @@ final class zzli implements ObjectEncoder {
         zzfa zzfaVar2 = new zzfa();
         zzfaVar2.zza(2);
         builder2.withProperty(zzfaVar2.zzb()).build();
-        FieldDescriptor.Builder builder3 = FieldDescriptor.builder(TCEventPropertiesNames.TCD_MODEL);
+        FieldDescriptor.Builder builder3 = FieldDescriptor.builder("model");
         zzfa zzfaVar3 = new zzfa();
         zzfaVar3.zza(3);
         builder3.withProperty(zzfaVar3.zzb()).build();
-        FieldDescriptor.Builder builder4 = FieldDescriptor.builder(TCEventPropertiesNames.TCD_LANGUAGE);
+        FieldDescriptor.Builder builder4 = FieldDescriptor.builder("language");
         zzfa zzfaVar4 = new zzfa();
         zzfaVar4.zza(4);
         builder4.withProperty(zzfaVar4.zzb()).build();
@@ -58,7 +57,6 @@ final class zzli implements ObjectEncoder {
     private zzli() {
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoder
     public final /* bridge */ /* synthetic */ void encode(Object obj, Object obj2) {
         throw null;
     }

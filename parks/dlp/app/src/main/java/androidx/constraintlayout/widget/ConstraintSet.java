@@ -20,13 +20,12 @@ import androidx.constraintlayout.core.widgets.HelperWidget;
 import androidx.constraintlayout.motion.widget.Debug;
 import androidx.constraintlayout.motion.widget.MotionLayout;
 import androidx.constraintlayout.motion.widget.MotionScene;
+import androidx.core.os.EnvironmentCompat;
+import androidx.core.text.HtmlCompat;
+import androidx.core.view.MotionEventCompat;
 import androidx.exifinterface.media.ExifInterface;
-import androidx.media3.extractor.p007ts.TsExtractor;
-import ch.qos.logback.core.net.SyslogConstants;
-import com.contentsquare.android.api.Currencies;
-import com.facebook.imagepipeline.transcoder.JpegTranscoderUtils;
-import com.facebook.react.uimanager.ViewProps;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import androidx.media3.container.MdtaMetadataEntry;
+import androidx.media3.extractor.ts.TsExtractor;
 import java.io.IOException;
 import java.io.Writer;
 import java.lang.reflect.Field;
@@ -38,13 +37,10 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Locale;
 import java.util.Set;
-import net.zetetic.database.DatabaseUtils;
-import org.bouncycastle.asn1.eac.EACTags;
-import org.bouncycastle.bcpg.PacketTags;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class ConstraintSet {
     public static final int BASELINE = 5;
     public static final int BOTTOM = 4;
@@ -523,7 +519,7 @@ public class ConstraintSet {
                     if (strSubstring2.length() > 0 && strSubstring3.length() > 0) {
                         float f = Float.parseFloat(strSubstring2);
                         float f2 = Float.parseFloat(strSubstring3);
-                        if (f > BitmapDescriptorFactory.HUE_RED && f2 > BitmapDescriptorFactory.HUE_RED) {
+                        if (f > 0.0f && f2 > 0.0f) {
                             if (i == 1) {
                                 fAbs = Math.abs(f2 / f);
                             } else {
@@ -616,7 +612,7 @@ public class ConstraintSet {
                     if (!"parent".equalsIgnoreCase(strTrim)) {
                         return;
                     }
-                    float fMax = Math.max(BitmapDescriptorFactory.HUE_RED, Math.min(1.0f, Float.parseFloat(strTrim2)));
+                    float fMax = Math.max(0.0f, Math.min(1.0f, Float.parseFloat(strTrim2)));
                     if (obj instanceof ConstraintLayout.LayoutParams) {
                         ConstraintLayout.LayoutParams layoutParams3 = (ConstraintLayout.LayoutParams) obj;
                         if (i == 0) {
@@ -691,7 +687,7 @@ public class ConstraintSet {
         public String dimensionRatio = null;
         public int circleConstraint = -1;
         public int circleRadius = 0;
-        public float circleAngle = BitmapDescriptorFactory.HUE_RED;
+        public float circleAngle = 0.0f;
         public int editorAbsoluteX = -1;
         public int editorAbsoluteY = -1;
         public int orientation = -1;
@@ -987,19 +983,19 @@ public class ConstraintSet {
                     case 36:
                         this.verticalBias = typedArrayObtainStyledAttributes.getFloat(index, this.verticalBias);
                         break;
-                    case 37:
+                    case MotionEventCompat.AXIS_GENERIC_6 /* 37 */:
                         this.horizontalWeight = typedArrayObtainStyledAttributes.getFloat(index, this.horizontalWeight);
                         break;
                     case 38:
                         this.verticalWeight = typedArrayObtainStyledAttributes.getFloat(index, this.verticalWeight);
                         break;
-                    case 39:
+                    case MotionEventCompat.AXIS_GENERIC_8 /* 39 */:
                         this.horizontalChainStyle = typedArrayObtainStyledAttributes.getInt(index, this.horizontalChainStyle);
                         break;
-                    case 40:
+                    case MotionEventCompat.AXIS_GENERIC_9 /* 40 */:
                         this.verticalChainStyle = typedArrayObtainStyledAttributes.getInt(index, this.verticalChainStyle);
                         break;
-                    case 41:
+                    case MotionEventCompat.AXIS_GENERIC_10 /* 41 */:
                         ConstraintSet.parseDimensionConstraints(this, typedArrayObtainStyledAttributes, index, 0);
                         break;
                     case 42:
@@ -1010,21 +1006,21 @@ public class ConstraintSet {
                             case 61:
                                 this.circleConstraint = ConstraintSet.lookupID(typedArrayObtainStyledAttributes, index, this.circleConstraint);
                                 break;
-                            case PacketTags.EXPERIMENTAL_3 /* 62 */:
+                            case 62:
                                 this.circleRadius = typedArrayObtainStyledAttributes.getDimensionPixelSize(index, this.circleRadius);
                                 break;
-                            case 63:
+                            case HtmlCompat.FROM_HTML_MODE_COMPACT /* 63 */:
                                 this.circleAngle = typedArrayObtainStyledAttributes.getFloat(index, this.circleAngle);
                                 break;
                             default:
                                 switch (i2) {
-                                    case EACTags.DISPLAY_IMAGE /* 69 */:
+                                    case 69:
                                         this.widthPercent = typedArrayObtainStyledAttributes.getFloat(index, 1.0f);
                                         break;
                                     case 70:
                                         this.heightPercent = typedArrayObtainStyledAttributes.getFloat(index, 1.0f);
                                         break;
-                                    case 71:
+                                    case TsExtractor.TS_SYNC_BYTE /* 71 */:
                                         Log.e("ConstraintSet", "CURRENTLY UNSUPPORTED");
                                         break;
                                     case 72:
@@ -1033,16 +1029,16 @@ public class ConstraintSet {
                                     case 73:
                                         this.mBarrierMargin = typedArrayObtainStyledAttributes.getDimensionPixelSize(index, this.mBarrierMargin);
                                         break;
-                                    case EACTags.CERTIFICATION_AUTHORITY_PUBLIC_KEY /* 74 */:
+                                    case 74:
                                         this.mReferenceIdString = typedArrayObtainStyledAttributes.getString(index);
                                         break;
-                                    case EACTags.DEPRECATED /* 75 */:
+                                    case 75:
                                         this.mBarrierAllowsGoneWidgets = typedArrayObtainStyledAttributes.getBoolean(index, this.mBarrierAllowsGoneWidgets);
                                         break;
                                     case 76:
                                         this.mWrapBehavior = typedArrayObtainStyledAttributes.getInt(index, this.mWrapBehavior);
                                         break;
-                                    case EACTags.INTEGRATED_CIRCUIT_MANUFACTURER_ID /* 77 */:
+                                    case 77:
                                         this.baselineToTop = ConstraintSet.lookupID(typedArrayObtainStyledAttributes, index, this.baselineToTop);
                                         break;
                                     case 78:
@@ -1054,19 +1050,19 @@ public class ConstraintSet {
                                     case 80:
                                         this.baselineMargin = typedArrayObtainStyledAttributes.getDimensionPixelSize(index, this.baselineMargin);
                                         break;
-                                    case EACTags.ANSWER_TO_RESET /* 81 */:
+                                    case 81:
                                         this.widthDefault = typedArrayObtainStyledAttributes.getInt(index, this.widthDefault);
                                         break;
-                                    case EACTags.HISTORICAL_BYTES /* 82 */:
+                                    case 82:
                                         this.heightDefault = typedArrayObtainStyledAttributes.getInt(index, this.heightDefault);
                                         break;
                                     case 83:
                                         this.heightMax = typedArrayObtainStyledAttributes.getDimensionPixelSize(index, this.heightMax);
                                         break;
-                                    case Currencies.BZD /* 84 */:
+                                    case 84:
                                         this.widthMax = typedArrayObtainStyledAttributes.getDimensionPixelSize(index, this.widthMax);
                                         break;
-                                    case JpegTranscoderUtils.DEFAULT_JPEG_QUALITY /* 85 */:
+                                    case 85:
                                         this.heightMin = typedArrayObtainStyledAttributes.getDimensionPixelSize(index, this.heightMin);
                                         break;
                                     case 86:
@@ -1075,7 +1071,7 @@ public class ConstraintSet {
                                     case 87:
                                         this.constrainedWidth = typedArrayObtainStyledAttributes.getBoolean(index, this.constrainedWidth);
                                         break;
-                                    case SyslogConstants.LOG_FTP /* 88 */:
+                                    case 88:
                                         this.constrainedHeight = typedArrayObtainStyledAttributes.getBoolean(index, this.constrainedHeight);
                                         break;
                                     case TsExtractor.TS_STREAM_TYPE_DVBSUBS /* 89 */:
@@ -1139,19 +1135,19 @@ public class ConstraintSet {
     public static class Transform {
         private static SparseIntArray mapToConstant;
         public boolean mApply = false;
-        public float rotation = BitmapDescriptorFactory.HUE_RED;
-        public float rotationX = BitmapDescriptorFactory.HUE_RED;
-        public float rotationY = BitmapDescriptorFactory.HUE_RED;
+        public float rotation = 0.0f;
+        public float rotationX = 0.0f;
+        public float rotationY = 0.0f;
         public float scaleX = 1.0f;
         public float scaleY = 1.0f;
         public float transformPivotX = Float.NaN;
         public float transformPivotY = Float.NaN;
         public int transformPivotTarget = -1;
-        public float translationX = BitmapDescriptorFactory.HUE_RED;
-        public float translationY = BitmapDescriptorFactory.HUE_RED;
-        public float translationZ = BitmapDescriptorFactory.HUE_RED;
+        public float translationX = 0.0f;
+        public float translationY = 0.0f;
+        public float translationZ = 0.0f;
         public boolean applyElevation = false;
-        public float elevation = BitmapDescriptorFactory.HUE_RED;
+        public float elevation = 0.0f;
 
         public void copyFrom(Transform transform) {
             this.mApply = transform.mApply;
@@ -1500,7 +1496,7 @@ public class ConstraintSet {
                 for (int i3 = 0; i3 < this.mCountString; i3++) {
                     Log.v(str, this.mTypeString[i3] + " = " + this.mValueString[i3]);
                 }
-                Log.v(str, "boolean");
+                Log.v(str, TypedValues.Custom.S_BOOLEAN);
                 for (int i4 = 0; i4 < this.mCountBoolean; i4++) {
                     Log.v(str, this.mTypeBoolean[i4] + " = " + this.mValueBoolean[i4]);
                 }
@@ -1557,7 +1553,7 @@ public class ConstraintSet {
         }
 
         /* JADX INFO: renamed from: clone, reason: merged with bridge method [inline-methods] */
-        public Constraint m2368clone() {
+        public Constraint m221clone() {
             Constraint constraint = new Constraint();
             constraint.layout.copyFrom(this.layout);
             constraint.motion.copyFrom(this.motion);
@@ -1738,7 +1734,7 @@ public class ConstraintSet {
         for (Integer num : constraintSet.mConstraints.keySet()) {
             Constraint constraint = (Constraint) constraintSet.mConstraints.get(num);
             if (constraint != null) {
-                this.mConstraints.put(num, constraint.m2368clone());
+                this.mConstraints.put(num, constraint.m221clone());
             }
         }
     }
@@ -1997,7 +1993,7 @@ public class ConstraintSet {
         if (i7 < 0) {
             throw new IllegalArgumentException("margin must be > 0");
         }
-        if (f <= BitmapDescriptorFactory.HUE_RED || f > 1.0f) {
+        if (f <= 0.0f || f > 1.0f) {
             throw new IllegalArgumentException("bias must be between 0 and 1 inclusive");
         }
         if (i3 == 1 || i3 == 2) {
@@ -3022,25 +3018,25 @@ public class ConstraintSet {
     private String sideToString(int i) {
         switch (i) {
             case 1:
-                return ViewProps.LEFT;
+                return "left";
             case 2:
-                return ViewProps.RIGHT;
+                return "right";
             case 3:
-                return ViewProps.TOP;
+                return "top";
             case 4:
-                return ViewProps.BOTTOM;
+                return "bottom";
             case 5:
                 return "baseline";
             case 6:
-                return ViewProps.START;
+                return "start";
             case 7:
-                return ViewProps.END;
+                return "end";
             default:
                 return "undefined";
         }
     }
 
-    public void load(Context context, int i) throws XmlPullParserException, IOException {
+    public void load(Context context, int i) {
         XmlResourceParser xml = context.getResources().getXml(i);
         try {
             for (int eventType = xml.getEventType(); eventType != 1; eventType = xml.next()) {
@@ -3212,7 +3208,7 @@ public class ConstraintSet {
                 case 35:
                 case 36:
                 case 61:
-                case SyslogConstants.LOG_FTP /* 88 */:
+                case 88:
                 case TsExtractor.TS_STREAM_TYPE_DVBSUBS /* 89 */:
                 case 90:
                 case 91:
@@ -3286,7 +3282,7 @@ public class ConstraintSet {
                 case 34:
                     delta.add(34, typedArray.getDimensionPixelSize(index, constraint.layout.topMargin));
                     break;
-                case 37:
+                case MotionEventCompat.AXIS_GENERIC_6 /* 37 */:
                     delta.add(37, typedArray.getFloat(index, constraint.layout.verticalBias));
                     break;
                 case 38:
@@ -3294,32 +3290,32 @@ public class ConstraintSet {
                     constraint.mViewId = resourceId;
                     delta.add(38, resourceId);
                     break;
-                case 39:
+                case MotionEventCompat.AXIS_GENERIC_8 /* 39 */:
                     delta.add(39, typedArray.getFloat(index, constraint.layout.horizontalWeight));
                     break;
-                case 40:
+                case MotionEventCompat.AXIS_GENERIC_9 /* 40 */:
                     delta.add(40, typedArray.getFloat(index, constraint.layout.verticalWeight));
                     break;
-                case 41:
+                case MotionEventCompat.AXIS_GENERIC_10 /* 41 */:
                     delta.add(41, typedArray.getInt(index, constraint.layout.horizontalChainStyle));
                     break;
                 case 42:
                     delta.add(42, typedArray.getInt(index, constraint.layout.verticalChainStyle));
                     break;
-                case 43:
+                case MotionEventCompat.AXIS_GENERIC_12 /* 43 */:
                     delta.add(43, typedArray.getFloat(index, constraint.propertySet.alpha));
                     break;
-                case 44:
+                case MotionEventCompat.AXIS_GENERIC_13 /* 44 */:
                     delta.add(44, true);
                     delta.add(44, typedArray.getDimension(index, constraint.transform.elevation));
                     break;
                 case 45:
                     delta.add(45, typedArray.getFloat(index, constraint.transform.rotationX));
                     break;
-                case 46:
+                case MotionEventCompat.AXIS_GENERIC_15 /* 46 */:
                     delta.add(46, typedArray.getFloat(index, constraint.transform.rotationY));
                     break;
-                case 47:
+                case MotionEventCompat.AXIS_GENERIC_16 /* 47 */:
                     delta.add(47, typedArray.getFloat(index, constraint.transform.scaleX));
                     break;
                 case 48:
@@ -3337,10 +3333,10 @@ public class ConstraintSet {
                 case 52:
                     delta.add(52, typedArray.getDimension(index, constraint.transform.translationY));
                     break;
-                case EACTags.SEX /* 53 */:
+                case 53:
                     delta.add(53, typedArray.getDimension(index, constraint.transform.translationZ));
                     break;
-                case EACTags.CURRENCY_EXPONENT /* 54 */:
+                case 54:
                     delta.add(54, typedArray.getInt(index, constraint.layout.widthDefault));
                     break;
                 case 55:
@@ -3355,44 +3351,44 @@ public class ConstraintSet {
                 case 58:
                     delta.add(58, typedArray.getDimensionPixelSize(index, constraint.layout.widthMin));
                     break;
-                case EACTags.DYNAMIC_EXTERNAL_AUTHENTIFICATION /* 59 */:
+                case 59:
                     delta.add(59, typedArray.getDimensionPixelSize(index, constraint.layout.heightMin));
                     break;
                 case 60:
                     delta.add(60, typedArray.getFloat(index, constraint.transform.rotation));
                     break;
-                case PacketTags.EXPERIMENTAL_3 /* 62 */:
+                case 62:
                     delta.add(62, typedArray.getDimensionPixelSize(index, constraint.layout.circleRadius));
                     break;
-                case 63:
+                case HtmlCompat.FROM_HTML_MODE_COMPACT /* 63 */:
                     delta.add(63, typedArray.getFloat(index, constraint.layout.circleAngle));
                     break;
                 case 64:
                     delta.add(64, lookupID(typedArray, index, constraint.motion.mAnimateRelativeTo));
                     break;
-                case EACTags.ELEMENT_LIST /* 65 */:
+                case 65:
                     if (typedArray.peekValue(index).type == 3) {
                         delta.add(65, typedArray.getString(index));
                     } else {
                         delta.add(65, Easing.NAMED_EASING[typedArray.getInteger(index, 0)]);
                     }
                     break;
-                case EACTags.ADDRESS /* 66 */:
+                case 66:
                     delta.add(66, typedArray.getInt(index, 0));
                     break;
-                case 67:
+                case MdtaMetadataEntry.TYPE_INDICATOR_INT32 /* 67 */:
                     delta.add(67, typedArray.getFloat(index, constraint.motion.mPathRotate));
                     break;
                 case 68:
                     delta.add(68, typedArray.getFloat(index, constraint.propertySet.mProgress));
                     break;
-                case EACTags.DISPLAY_IMAGE /* 69 */:
+                case 69:
                     delta.add(69, typedArray.getFloat(index, 1.0f));
                     break;
                 case 70:
                     delta.add(70, typedArray.getFloat(index, 1.0f));
                     break;
-                case 71:
+                case TsExtractor.TS_SYNC_BYTE /* 71 */:
                     Log.e("ConstraintSet", "CURRENTLY UNSUPPORTED");
                     break;
                 case 72:
@@ -3401,16 +3397,16 @@ public class ConstraintSet {
                 case 73:
                     delta.add(73, typedArray.getDimensionPixelSize(index, constraint.layout.mBarrierMargin));
                     break;
-                case EACTags.CERTIFICATION_AUTHORITY_PUBLIC_KEY /* 74 */:
+                case 74:
                     delta.add(74, typedArray.getString(index));
                     break;
-                case EACTags.DEPRECATED /* 75 */:
+                case 75:
                     delta.add(75, typedArray.getBoolean(index, constraint.layout.mBarrierAllowsGoneWidgets));
                     break;
                 case 76:
                     delta.add(76, typedArray.getInt(index, constraint.motion.mPathMotionArc));
                     break;
-                case EACTags.INTEGRATED_CIRCUIT_MANUFACTURER_ID /* 77 */:
+                case 77:
                     delta.add(77, typedArray.getString(index));
                     break;
                 case 78:
@@ -3422,19 +3418,19 @@ public class ConstraintSet {
                 case 80:
                     delta.add(80, typedArray.getBoolean(index, constraint.layout.constrainedWidth));
                     break;
-                case EACTags.ANSWER_TO_RESET /* 81 */:
+                case 81:
                     delta.add(81, typedArray.getBoolean(index, constraint.layout.constrainedHeight));
                     break;
-                case EACTags.HISTORICAL_BYTES /* 82 */:
+                case 82:
                     delta.add(82, typedArray.getInteger(index, constraint.motion.mAnimateCircleAngleTo));
                     break;
                 case 83:
                     delta.add(83, lookupID(typedArray, index, constraint.transform.transformPivotTarget));
                     break;
-                case Currencies.BZD /* 84 */:
+                case 84:
                     delta.add(84, typedArray.getInteger(index, constraint.motion.mQuantizeMotionSteps));
                     break;
-                case JpegTranscoderUtils.DEFAULT_JPEG_QUALITY /* 85 */:
+                case 85:
                     delta.add(85, typedArray.getFloat(index, constraint.motion.mQuantizeMotionPhase));
                     break;
                 case 86:
@@ -3496,7 +3492,7 @@ public class ConstraintSet {
                         constraint.mViewId = typedArray.getResourceId(index, constraint.mViewId);
                     }
                     break;
-                case DatabaseUtils.STATEMENT_OTHER /* 99 */:
+                case 99:
                     delta.add(99, typedArray.getBoolean(index, constraint.layout.guidelineUseRtl));
                     break;
             }
@@ -3540,10 +3536,10 @@ public class ConstraintSet {
             }
             if (i != 40) {
                 switch (i) {
-                    case 43:
+                    case MotionEventCompat.AXIS_GENERIC_12 /* 43 */:
                         constraint.propertySet.alpha = f;
                         break;
-                    case 44:
+                    case MotionEventCompat.AXIS_GENERIC_13 /* 44 */:
                         Transform transform = constraint.transform;
                         transform.elevation = f;
                         transform.applyElevation = true;
@@ -3551,10 +3547,10 @@ public class ConstraintSet {
                     case 45:
                         constraint.transform.rotationX = f;
                         break;
-                    case 46:
+                    case MotionEventCompat.AXIS_GENERIC_15 /* 46 */:
                         constraint.transform.rotationY = f;
                         break;
-                    case 47:
+                    case MotionEventCompat.AXIS_GENERIC_16 /* 47 */:
                         constraint.transform.scaleX = f;
                         break;
                     case 48:
@@ -3572,18 +3568,18 @@ public class ConstraintSet {
                     case 52:
                         constraint.transform.translationY = f;
                         break;
-                    case EACTags.SEX /* 53 */:
+                    case 53:
                         constraint.transform.translationZ = f;
                         break;
                     default:
                         switch (i) {
-                            case 67:
+                            case MdtaMetadataEntry.TYPE_INDICATOR_INT32 /* 67 */:
                                 constraint.motion.mPathRotate = f;
                                 break;
                             case 68:
                                 constraint.propertySet.mProgress = f;
                                 break;
-                            case EACTags.DISPLAY_IMAGE /* 69 */:
+                            case 69:
                                 constraint.layout.widthPercent = f;
                                 break;
                             case 70:
@@ -3684,7 +3680,7 @@ public class ConstraintSet {
                 case 64:
                     constraint.motion.mAnimateRelativeTo = i2;
                     break;
-                case EACTags.ADDRESS /* 66 */:
+                case 66:
                     constraint.motion.mDrawPath = i2;
                     break;
                 case 76:
@@ -3718,7 +3714,7 @@ public class ConstraintSet {
                             break;
                         default:
                             switch (i) {
-                                case EACTags.CURRENCY_EXPONENT /* 54 */:
+                                case 54:
                                     constraint.layout.widthDefault = i2;
                                     break;
                                 case 55:
@@ -3733,25 +3729,25 @@ public class ConstraintSet {
                                 case 58:
                                     constraint.layout.widthMin = i2;
                                     break;
-                                case EACTags.DYNAMIC_EXTERNAL_AUTHENTIFICATION /* 59 */:
+                                case 59:
                                     constraint.layout.heightMin = i2;
                                     break;
                                 default:
                                     switch (i) {
-                                        case EACTags.HISTORICAL_BYTES /* 82 */:
+                                        case 82:
                                             constraint.motion.mAnimateCircleAngleTo = i2;
                                             break;
                                         case 83:
                                             constraint.transform.transformPivotTarget = i2;
                                             break;
-                                        case Currencies.BZD /* 84 */:
+                                        case 84:
                                             constraint.motion.mQuantizeMotionSteps = i2;
                                             break;
                                         default:
                                             switch (i) {
                                                 case 87:
                                                     break;
-                                                case SyslogConstants.LOG_FTP /* 88 */:
+                                                case 88:
                                                     constraint.motion.mQuantizeInterpolatorType = i2;
                                                     break;
                                                 case TsExtractor.TS_STREAM_TYPE_DVBSUBS /* 89 */:
@@ -3980,22 +3976,22 @@ public class ConstraintSet {
                     Layout layout34 = constraint.layout;
                     layout34.topToTop = lookupID(typedArray, index, layout34.topToTop);
                     break;
-                case 37:
+                case MotionEventCompat.AXIS_GENERIC_6 /* 37 */:
                     Layout layout35 = constraint.layout;
                     layout35.verticalBias = typedArray.getFloat(index, layout35.verticalBias);
                     break;
                 case 38:
                     constraint.mViewId = typedArray.getResourceId(index, constraint.mViewId);
                     break;
-                case 39:
+                case MotionEventCompat.AXIS_GENERIC_8 /* 39 */:
                     Layout layout36 = constraint.layout;
                     layout36.horizontalWeight = typedArray.getFloat(index, layout36.horizontalWeight);
                     break;
-                case 40:
+                case MotionEventCompat.AXIS_GENERIC_9 /* 40 */:
                     Layout layout37 = constraint.layout;
                     layout37.verticalWeight = typedArray.getFloat(index, layout37.verticalWeight);
                     break;
-                case 41:
+                case MotionEventCompat.AXIS_GENERIC_10 /* 41 */:
                     Layout layout38 = constraint.layout;
                     layout38.horizontalChainStyle = typedArray.getInt(index, layout38.horizontalChainStyle);
                     break;
@@ -4003,11 +3999,11 @@ public class ConstraintSet {
                     Layout layout39 = constraint.layout;
                     layout39.verticalChainStyle = typedArray.getInt(index, layout39.verticalChainStyle);
                     break;
-                case 43:
+                case MotionEventCompat.AXIS_GENERIC_12 /* 43 */:
                     PropertySet propertySet3 = constraint.propertySet;
                     propertySet3.alpha = typedArray.getFloat(index, propertySet3.alpha);
                     break;
-                case 44:
+                case MotionEventCompat.AXIS_GENERIC_13 /* 44 */:
                     Transform transform = constraint.transform;
                     transform.applyElevation = true;
                     transform.elevation = typedArray.getDimension(index, transform.elevation);
@@ -4016,11 +4012,11 @@ public class ConstraintSet {
                     Transform transform2 = constraint.transform;
                     transform2.rotationX = typedArray.getFloat(index, transform2.rotationX);
                     break;
-                case 46:
+                case MotionEventCompat.AXIS_GENERIC_15 /* 46 */:
                     Transform transform3 = constraint.transform;
                     transform3.rotationY = typedArray.getFloat(index, transform3.rotationY);
                     break;
-                case 47:
+                case MotionEventCompat.AXIS_GENERIC_16 /* 47 */:
                     Transform transform4 = constraint.transform;
                     transform4.scaleX = typedArray.getFloat(index, transform4.scaleX);
                     break;
@@ -4044,11 +4040,11 @@ public class ConstraintSet {
                     Transform transform9 = constraint.transform;
                     transform9.translationY = typedArray.getDimension(index, transform9.translationY);
                     break;
-                case EACTags.SEX /* 53 */:
+                case 53:
                     Transform transform10 = constraint.transform;
                     transform10.translationZ = typedArray.getDimension(index, transform10.translationZ);
                     break;
-                case EACTags.CURRENCY_EXPONENT /* 54 */:
+                case 54:
                     Layout layout40 = constraint.layout;
                     layout40.widthDefault = typedArray.getInt(index, layout40.widthDefault);
                     break;
@@ -4068,7 +4064,7 @@ public class ConstraintSet {
                     Layout layout44 = constraint.layout;
                     layout44.widthMin = typedArray.getDimensionPixelSize(index, layout44.widthMin);
                     break;
-                case EACTags.DYNAMIC_EXTERNAL_AUTHENTIFICATION /* 59 */:
+                case 59:
                     Layout layout45 = constraint.layout;
                     layout45.heightMin = typedArray.getDimensionPixelSize(index, layout45.heightMin);
                     break;
@@ -4080,11 +4076,11 @@ public class ConstraintSet {
                     Layout layout46 = constraint.layout;
                     layout46.circleConstraint = lookupID(typedArray, index, layout46.circleConstraint);
                     break;
-                case PacketTags.EXPERIMENTAL_3 /* 62 */:
+                case 62:
                     Layout layout47 = constraint.layout;
                     layout47.circleRadius = typedArray.getDimensionPixelSize(index, layout47.circleRadius);
                     break;
-                case 63:
+                case HtmlCompat.FROM_HTML_MODE_COMPACT /* 63 */:
                     Layout layout48 = constraint.layout;
                     layout48.circleAngle = typedArray.getFloat(index, layout48.circleAngle);
                     break;
@@ -4092,17 +4088,17 @@ public class ConstraintSet {
                     Motion motion = constraint.motion;
                     motion.mAnimateRelativeTo = lookupID(typedArray, index, motion.mAnimateRelativeTo);
                     break;
-                case EACTags.ELEMENT_LIST /* 65 */:
+                case 65:
                     if (typedArray.peekValue(index).type == 3) {
                         constraint.motion.mTransitionEasing = typedArray.getString(index);
                     } else {
                         constraint.motion.mTransitionEasing = Easing.NAMED_EASING[typedArray.getInteger(index, 0)];
                     }
                     break;
-                case EACTags.ADDRESS /* 66 */:
+                case 66:
                     constraint.motion.mDrawPath = typedArray.getInt(index, 0);
                     break;
-                case 67:
+                case MdtaMetadataEntry.TYPE_INDICATOR_INT32 /* 67 */:
                     Motion motion2 = constraint.motion;
                     motion2.mPathRotate = typedArray.getFloat(index, motion2.mPathRotate);
                     break;
@@ -4110,13 +4106,13 @@ public class ConstraintSet {
                     PropertySet propertySet4 = constraint.propertySet;
                     propertySet4.mProgress = typedArray.getFloat(index, propertySet4.mProgress);
                     break;
-                case EACTags.DISPLAY_IMAGE /* 69 */:
+                case 69:
                     constraint.layout.widthPercent = typedArray.getFloat(index, 1.0f);
                     break;
                 case 70:
                     constraint.layout.heightPercent = typedArray.getFloat(index, 1.0f);
                     break;
-                case 71:
+                case TsExtractor.TS_SYNC_BYTE /* 71 */:
                     Log.e("ConstraintSet", "CURRENTLY UNSUPPORTED");
                     break;
                 case 72:
@@ -4127,10 +4123,10 @@ public class ConstraintSet {
                     Layout layout50 = constraint.layout;
                     layout50.mBarrierMargin = typedArray.getDimensionPixelSize(index, layout50.mBarrierMargin);
                     break;
-                case EACTags.CERTIFICATION_AUTHORITY_PUBLIC_KEY /* 74 */:
+                case 74:
                     constraint.layout.mReferenceIdString = typedArray.getString(index);
                     break;
-                case EACTags.DEPRECATED /* 75 */:
+                case 75:
                     Layout layout51 = constraint.layout;
                     layout51.mBarrierAllowsGoneWidgets = typedArray.getBoolean(index, layout51.mBarrierAllowsGoneWidgets);
                     break;
@@ -4138,7 +4134,7 @@ public class ConstraintSet {
                     Motion motion3 = constraint.motion;
                     motion3.mPathMotionArc = typedArray.getInt(index, motion3.mPathMotionArc);
                     break;
-                case EACTags.INTEGRATED_CIRCUIT_MANUFACTURER_ID /* 77 */:
+                case 77:
                     constraint.layout.mConstraintTag = typedArray.getString(index);
                     break;
                 case 78:
@@ -4153,11 +4149,11 @@ public class ConstraintSet {
                     Layout layout52 = constraint.layout;
                     layout52.constrainedWidth = typedArray.getBoolean(index, layout52.constrainedWidth);
                     break;
-                case EACTags.ANSWER_TO_RESET /* 81 */:
+                case 81:
                     Layout layout53 = constraint.layout;
                     layout53.constrainedHeight = typedArray.getBoolean(index, layout53.constrainedHeight);
                     break;
-                case EACTags.HISTORICAL_BYTES /* 82 */:
+                case 82:
                     Motion motion5 = constraint.motion;
                     motion5.mAnimateCircleAngleTo = typedArray.getInteger(index, motion5.mAnimateCircleAngleTo);
                     break;
@@ -4165,11 +4161,11 @@ public class ConstraintSet {
                     Transform transform12 = constraint.transform;
                     transform12.transformPivotTarget = lookupID(typedArray, index, transform12.transformPivotTarget);
                     break;
-                case Currencies.BZD /* 84 */:
+                case 84:
                     Motion motion6 = constraint.motion;
                     motion6.mQuantizeMotionSteps = typedArray.getInteger(index, motion6.mQuantizeMotionSteps);
                     break;
-                case JpegTranscoderUtils.DEFAULT_JPEG_QUALITY /* 85 */:
+                case 85:
                     Motion motion7 = constraint.motion;
                     motion7.mQuantizeMotionPhase = typedArray.getFloat(index, motion7.mQuantizeMotionPhase);
                     break;
@@ -4197,7 +4193,7 @@ public class ConstraintSet {
                 case 87:
                     Log.w("ConstraintSet", "unused attribute 0x" + Integer.toHexString(index) + "   " + mapToConstant.get(index));
                     break;
-                case SyslogConstants.LOG_FTP /* 88 */:
+                case 88:
                 case TsExtractor.TS_STREAM_TYPE_DVBSUBS /* 89 */:
                 case 90:
                 default:
@@ -4369,15 +4365,15 @@ public class ConstraintSet {
                 writeVariable("app:layout_constraintVertical_bias", layout.verticalBias, 0.5f);
                 writeVariable("app:layout_constraintDimensionRatio", layout.dimensionRatio, (String) null);
                 writeXmlConstraint("app:layout_constraintCircle", layout.circleConstraint);
-                writeVariable("app:layout_constraintCircleRadius", layout.circleRadius, BitmapDescriptorFactory.HUE_RED);
-                writeVariable("app:layout_constraintCircleAngle", layout.circleAngle, BitmapDescriptorFactory.HUE_RED);
+                writeVariable("app:layout_constraintCircleRadius", layout.circleRadius, 0.0f);
+                writeVariable("app:layout_constraintCircleAngle", layout.circleAngle, 0.0f);
                 writeVariable("android:orientation", layout.orientation, -1.0f);
                 writeVariable("app:layout_constraintVertical_weight", layout.verticalWeight, -1.0f);
                 writeVariable("app:layout_constraintHorizontal_weight", layout.horizontalWeight, -1.0f);
-                writeVariable("app:layout_constraintHorizontal_chainStyle", layout.horizontalChainStyle, BitmapDescriptorFactory.HUE_RED);
-                writeVariable("app:layout_constraintVertical_chainStyle", layout.verticalChainStyle, BitmapDescriptorFactory.HUE_RED);
+                writeVariable("app:layout_constraintHorizontal_chainStyle", layout.horizontalChainStyle, 0.0f);
+                writeVariable("app:layout_constraintVertical_chainStyle", layout.verticalChainStyle, 0.0f);
                 writeVariable("app:barrierDirection", layout.mBarrierDirection, -1.0f);
-                writeVariable("app:barrierMargin", layout.mBarrierMargin, BitmapDescriptorFactory.HUE_RED);
+                writeVariable("app:barrierMargin", layout.mBarrierMargin, 0.0f);
                 writeDimension("app:layout_marginLeft", layout.leftMargin, 0);
                 writeDimension("app:layout_goneMarginLeft", layout.goneLeftMargin, Integer.MIN_VALUE);
                 writeDimension("app:layout_marginRight", layout.rightMargin, 0);
@@ -4395,7 +4391,7 @@ public class ConstraintSet {
                 writeBoolen("app:layout_constrainedWidth", layout.constrainedWidth, false);
                 writeBoolen("app:layout_constrainedHeight", layout.constrainedHeight, false);
                 writeBoolen("app:barrierAllowsGoneWidgets", layout.mBarrierAllowsGoneWidgets, true);
-                writeVariable("app:layout_wrapBehaviorInParent", layout.mWrapBehavior, BitmapDescriptorFactory.HUE_RED);
+                writeVariable("app:layout_wrapBehaviorInParent", layout.mWrapBehavior, 0.0f);
                 writeXmlConstraint("app:baselineToBaseline", layout.baselineToBaseline);
                 writeXmlConstraint("app:baselineToBottom", layout.baselineToBottom);
                 writeXmlConstraint("app:baselineToTop", layout.baselineToTop);
@@ -4426,7 +4422,7 @@ public class ConstraintSet {
                 writeVariable("app:layout_constraintHorizontal_weight", layout.horizontalWeight, -1.0f);
                 writeVariable("app:layout_constraintHorizontal_chainStyle", layout.horizontalChainStyle);
                 writeVariable("app:layout_constraintVertical_chainStyle", layout.verticalChainStyle);
-                writeEnum("app:barrierDirection", layout.mBarrierDirection, new String[]{ViewProps.LEFT, ViewProps.RIGHT, ViewProps.TOP, ViewProps.BOTTOM, ViewProps.START, ViewProps.END}, -1);
+                writeEnum("app:barrierDirection", layout.mBarrierDirection, new String[]{"left", "right", "top", "bottom", "start", "end"}, -1);
                 writeVariable("app:layout_constraintTag", layout.mConstraintTag, (String) null);
                 int[] iArr = layout.mReferenceIds;
                 if (iArr != null) {
@@ -4487,14 +4483,14 @@ public class ConstraintSet {
                     return this.context.getResources().getResourceEntryName(i);
                 }
                 StringBuilder sb = new StringBuilder();
-                sb.append("unknown");
+                sb.append(EnvironmentCompat.MEDIA_UNKNOWN);
                 int i2 = this.unknownCount + 1;
                 this.unknownCount = i2;
                 sb.append(i2);
                 return sb.toString();
             } catch (Exception unused) {
                 StringBuilder sb2 = new StringBuilder();
-                sb2.append("unknown");
+                sb2.append(EnvironmentCompat.MEDIA_UNKNOWN);
                 int i3 = this.unknownCount + 1;
                 this.unknownCount = i3;
                 sb2.append(i3);
@@ -4681,14 +4677,14 @@ public class ConstraintSet {
                     return this.context.getResources().getResourceEntryName(i);
                 }
                 StringBuilder sb = new StringBuilder();
-                sb.append("unknown");
+                sb.append(EnvironmentCompat.MEDIA_UNKNOWN);
                 int i2 = this.unknownCount + 1;
                 this.unknownCount = i2;
                 sb.append(i2);
                 return sb.toString();
             } catch (Exception unused) {
                 StringBuilder sb2 = new StringBuilder();
-                sb2.append("unknown");
+                sb2.append(EnvironmentCompat.MEDIA_UNKNOWN);
                 int i3 = this.unknownCount + 1;
                 this.unknownCount = i3;
                 sb2.append(i3);

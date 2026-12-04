@@ -3,7 +3,7 @@ package androidx.constraintlayout.core.motion.utils;
 import androidx.camera.video.AudioStats;
 import java.lang.reflect.Array;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class HyperSpline {
     double[][] mCtl;
     Cubic[][] mCurve;
@@ -215,32 +215,24 @@ public class HyperSpline {
     }
 
     public static class Cubic {
-
-        /* JADX INFO: renamed from: mA */
-        double f41mA;
-
-        /* JADX INFO: renamed from: mB */
-        double f42mB;
-
-        /* JADX INFO: renamed from: mC */
-        double f43mC;
-
-        /* JADX INFO: renamed from: mD */
-        double f44mD;
+        double mA;
+        double mB;
+        double mC;
+        double mD;
 
         public Cubic(double d, double d2, double d3, double d4) {
-            this.f41mA = d;
-            this.f42mB = d2;
-            this.f43mC = d3;
-            this.f44mD = d4;
+            this.mA = d;
+            this.mB = d2;
+            this.mC = d3;
+            this.mD = d4;
         }
 
         public double eval(double d) {
-            return (((((this.f44mD * d) + this.f43mC) * d) + this.f42mB) * d) + this.f41mA;
+            return (((((this.mD * d) + this.mC) * d) + this.mB) * d) + this.mA;
         }
 
         public double vel(double d) {
-            return (((this.f44mD * 3.0d * d) + (this.f43mC * 2.0d)) * d) + this.f42mB;
+            return (((this.mD * 3.0d * d) + (this.mC * 2.0d)) * d) + this.mB;
         }
     }
 }

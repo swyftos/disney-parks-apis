@@ -7,7 +7,7 @@ import java.io.File;
 import java.io.IOException;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class SystemLoadWrapperSoSource extends SoSource {
     @Override // com.facebook.soloader.SoSource
     @Nullable
@@ -22,7 +22,7 @@ public class SystemLoadWrapperSoSource extends SoSource {
             System.loadLibrary(str.substring(3, str.length() - 3));
             return 1;
         } catch (Exception e) {
-            LogUtil.m1406e(SoLoader.TAG, "Error loading library: " + str, e);
+            LogUtil.e(SoLoader.TAG, "Error loading library: " + str, e);
             return 0;
         }
     }

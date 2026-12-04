@@ -10,7 +10,7 @@ import java.io.Closeable;
 import java.io.IOException;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class XmlConfigParser extends AttributeSetConfigParser implements Closeable {
     private final XmlResourceParser parser;

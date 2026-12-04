@@ -1,13 +1,11 @@
 package com.github.penfeizhou.animation.apng.decode;
 
-import com.github.penfeizhou.animation.apng.p029io.APNGReader;
+import com.github.penfeizhou.animation.apng.io.APNGReader;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 class IHDRChunk extends Chunk {
-
-    /* JADX INFO: renamed from: ID */
-    static final int f3437ID = Chunk.fourCCToInt("IHDR");
+    static final int ID = Chunk.fourCCToInt("IHDR");
     byte[] data = new byte[5];
     int height;
     int width;

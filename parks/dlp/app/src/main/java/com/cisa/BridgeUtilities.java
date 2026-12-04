@@ -3,20 +3,20 @@ package com.cisa;
 import com.facebook.react.bridge.ReadableArray;
 import com.facebook.react.bridge.ReadableType;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 abstract class BridgeUtilities {
     public static String[] toLockIdsArray(ReadableArray readableArray) {
         String[] strArr = new String[readableArray.size()];
         for (int i = 0; i < readableArray.size(); i++) {
-            if (C23571.$SwitchMap$com$facebook$react$bridge$ReadableType[readableArray.getType(i).ordinal()] == 1) {
+            if (AnonymousClass1.$SwitchMap$com$facebook$react$bridge$ReadableType[readableArray.getType(i).ordinal()] == 1) {
                 strArr[i] = readableArray.getString(i);
             }
         }
         return strArr;
     }
 
-    /* JADX INFO: renamed from: com.cisa.BridgeUtilities$1 */
-    static /* synthetic */ class C23571 {
+    /* JADX INFO: renamed from: com.cisa.BridgeUtilities$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$facebook$react$bridge$ReadableType;
 
         static {

@@ -1,6 +1,5 @@
 package com.google.common.primitives;
 
-import androidx.constraintlayout.core.motion.utils.TypedValues;
 import com.google.common.annotations.GwtCompatible;
 import com.google.common.annotations.GwtIncompatible;
 import com.google.common.base.Preconditions;
@@ -12,11 +11,8 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.RandomAccess;
-import kotlin.jvm.internal.CharCompanionObject;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-import okhttp3.internal.p166ws.WebSocketProtocol;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible(emulated = true)
 public final class Chars {
     public static final int BYTES = 2;
@@ -27,7 +23,7 @@ public final class Chars {
 
     @GwtIncompatible
     public static char fromBytes(byte b, byte b2) {
-        return (char) ((b << 8) | (b2 & 255));
+        return (char) ((b << 8) | (b2 & UnsignedBytes.MAX_VALUE));
     }
 
     public static int hashCode(char c) {
@@ -35,8 +31,8 @@ public final class Chars {
     }
 
     public static char saturatedCast(long j) {
-        if (j > WebSocketProtocol.PAYLOAD_SHORT_MAX) {
-            return CharCompanionObject.MAX_VALUE;
+        if (j > 65535) {
+            return (char) 65535;
         }
         if (j < 0) {
             return (char) 0;
@@ -76,7 +72,7 @@ public final class Chars {
 
     public static int indexOf(char[] cArr, char[] cArr2) {
         Preconditions.checkNotNull(cArr, "array");
-        Preconditions.checkNotNull(cArr2, TypedValues.AttributesType.S_TARGET);
+        Preconditions.checkNotNull(cArr2, "target");
         if (cArr2.length == 0) {
             return 0;
         }
@@ -335,12 +331,12 @@ public final class Chars {
         }
 
         @Override // java.util.AbstractList, java.util.List
-        public Character set(int i, Character ch2) {
+        public Character set(int i, Character ch) {
             Preconditions.checkElementIndex(i, size());
             char[] cArr = this.array;
             int i2 = this.start;
             char c = cArr[i2 + i];
-            cArr[i2 + i] = ((Character) Preconditions.checkNotNull(ch2)).charValue();
+            cArr[i2 + i] = ((Character) Preconditions.checkNotNull(ch)).charValue();
             return Character.valueOf(c);
         }
 
@@ -388,7 +384,7 @@ public final class Chars {
         @Override // java.util.AbstractCollection
         public String toString() {
             StringBuilder sb = new StringBuilder(size() * 3);
-            sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+            sb.append('[');
             sb.append(this.array[this.start]);
             int i = this.start;
             while (true) {
@@ -397,7 +393,7 @@ public final class Chars {
                     sb.append(", ");
                     sb.append(this.array[i]);
                 } else {
-                    sb.append(AbstractJsonLexerKt.END_LIST);
+                    sb.append(']');
                     return sb.toString();
                 }
             }

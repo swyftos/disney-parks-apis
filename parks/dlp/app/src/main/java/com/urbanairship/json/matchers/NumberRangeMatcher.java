@@ -3,12 +3,11 @@ package com.urbanairship.json.matchers;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
-import androidx.camera.video.AudioStats;
 import com.urbanairship.json.JsonMap;
 import com.urbanairship.json.JsonValue;
 import com.urbanairship.json.ValueMatcher;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class NumberRangeMatcher extends ValueMatcher {
 
@@ -54,15 +53,16 @@ public class NumberRangeMatcher extends ValueMatcher {
 
     @Override // com.urbanairship.json.ValueMatcher
     protected boolean apply(@NonNull JsonValue jsonValue, boolean z) {
-        if (this.min == null || (jsonValue.isNumber() && jsonValue.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE) >= this.min.doubleValue())) {
-            return this.max == null || (jsonValue.isNumber() && jsonValue.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE) <= this.max.doubleValue());
+        if (this.min == null || (jsonValue.isNumber() && jsonValue.getDouble(0.0d) >= this.min.doubleValue())) {
+            return this.max == null || (jsonValue.isNumber() && jsonValue.getDouble(0.0d) <= this.max.doubleValue());
         }
         return false;
     }
 
     @Override // com.urbanairship.json.JsonSerializable
     @NonNull
-    public JsonValue toJsonValue() {
-        return JsonMap.newBuilder().putOpt(MIN_VALUE_KEY, this.min).putOpt(MAX_VALUE_KEY, this.max).build().toJsonValue();
+    /* JADX INFO: renamed from: toJsonValue */
+    public JsonValue getJsonValue() {
+        return JsonMap.newBuilder().putOpt(MIN_VALUE_KEY, this.min).putOpt(MAX_VALUE_KEY, this.max).build().getJsonValue();
     }
 }

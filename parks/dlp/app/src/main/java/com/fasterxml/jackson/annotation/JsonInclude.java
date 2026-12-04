@@ -1,13 +1,12 @@
 package com.fasterxml.jackson.annotation;
 
-import ch.qos.logback.core.CoreConstants;
 import java.io.Serializable;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @JacksonAnnotation
 @Target({ElementType.ANNOTATION_TYPE, ElementType.METHOD, ElementType.FIELD, ElementType.TYPE, ElementType.PARAMETER})
 @Retention(RetentionPolicy.RUNTIME)
@@ -215,7 +214,7 @@ public @interface JsonInclude {
                 sb.append(this._contentFilter.getName());
                 sb.append(".class");
             }
-            sb.append(CoreConstants.RIGHT_PARENTHESIS_CHAR);
+            sb.append(')');
             return sb.toString();
         }
 

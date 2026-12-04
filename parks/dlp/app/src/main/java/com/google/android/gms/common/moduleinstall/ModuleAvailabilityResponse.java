@@ -10,7 +10,7 @@ import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "ModuleAvailabilityResponseCreator")
 public class ModuleAvailabilityResponse extends AbstractSafeParcelable {
 
@@ -28,7 +28,7 @@ public class ModuleAvailabilityResponse extends AbstractSafeParcelable {
 
     @SafeParcelable.Constructor
     @KeepForSdk
-    public ModuleAvailabilityResponse(@SafeParcelable.Param(m1452id = 1) boolean z, @SafeParcelable.Param(m1452id = 2) int i) {
+    public ModuleAvailabilityResponse(@SafeParcelable.Param(id = 1) boolean z, @SafeParcelable.Param(id = 2) int i) {
         this.zaa = z;
         this.zab = i;
     }

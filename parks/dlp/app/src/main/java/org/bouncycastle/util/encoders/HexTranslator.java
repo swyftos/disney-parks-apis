@@ -1,8 +1,6 @@
 package org.bouncycastle.util.encoders;
 
-import com.google.common.base.Ascii;
-
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class HexTranslator implements Translator {
     private static final byte[] hexTable = {48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 97, 98, 99, 100, 101, 102};
 
@@ -37,7 +35,7 @@ public class HexTranslator implements Translator {
             int i7 = i3 + i6;
             byte[] bArr3 = hexTable;
             bArr2[i7] = bArr3[(bArr[i5] >> 4) & 15];
-            bArr2[i7 + 1] = bArr3[bArr[i5] & Ascii.f3531SI];
+            bArr2[i7 + 1] = bArr3[bArr[i5] & 15];
             i5++;
             i4++;
             i6 += 2;

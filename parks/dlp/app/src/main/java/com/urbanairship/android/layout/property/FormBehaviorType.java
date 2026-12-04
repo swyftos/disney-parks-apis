@@ -4,7 +4,7 @@ import androidx.annotation.NonNull;
 import com.urbanairship.json.JsonException;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public enum FormBehaviorType {
     SUBMIT_EVENT("submit_event");
 
@@ -14,6 +14,7 @@ public enum FormBehaviorType {
         this.value = str;
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.urbanairship.json.JsonException */
     @NonNull
     public static FormBehaviorType from(@NonNull String str) throws JsonException {
         for (FormBehaviorType formBehaviorType : values()) {

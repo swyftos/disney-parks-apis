@@ -1,13 +1,12 @@
 package kotlin.reflect.jvm.internal.impl.util;
 
-import androidx.media3.exoplayer.upstream.CmcdData;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.reflect.jvm.internal.impl.descriptors.FunctionDescriptor;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class ValueParameterCountCheck implements Check {
     private final String description;
 
@@ -64,41 +63,37 @@ public abstract class ValueParameterCountCheck implements Check {
     }
 
     public static final class AtLeast extends ValueParameterCountCheck {
-
-        /* JADX INFO: renamed from: n */
-        private final int f3953n;
+        private final int n;
 
         public AtLeast(int i) {
             StringBuilder sb = new StringBuilder();
             sb.append("must have at least ");
             sb.append(i);
             sb.append(" value parameter");
-            sb.append(i > 1 ? CmcdData.Factory.STREAMING_FORMAT_SS : "");
+            sb.append(i > 1 ? "s" : "");
             super(sb.toString(), null);
-            this.f3953n = i;
+            this.n = i;
         }
 
         @Override // kotlin.reflect.jvm.internal.impl.util.Check
         public boolean check(@NotNull FunctionDescriptor functionDescriptor) {
             Intrinsics.checkNotNullParameter(functionDescriptor, "functionDescriptor");
-            return functionDescriptor.getValueParameters().size() >= this.f3953n;
+            return functionDescriptor.getValueParameters().size() >= this.n;
         }
     }
 
     public static final class Equals extends ValueParameterCountCheck {
-
-        /* JADX INFO: renamed from: n */
-        private final int f3954n;
+        private final int n;
 
         public Equals(int i) {
             super("must have exactly " + i + " value parameters", null);
-            this.f3954n = i;
+            this.n = i;
         }
 
         @Override // kotlin.reflect.jvm.internal.impl.util.Check
         public boolean check(@NotNull FunctionDescriptor functionDescriptor) {
             Intrinsics.checkNotNullParameter(functionDescriptor, "functionDescriptor");
-            return functionDescriptor.getValueParameters().size() == this.f3954n;
+            return functionDescriptor.getValueParameters().size() == this.n;
         }
     }
 }

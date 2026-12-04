@@ -7,7 +7,7 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Reflection;
 import kotlin.reflect.KDeclarationContainer;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 /* synthetic */ class ReflectJavaClass$fields$2 extends FunctionReference implements Function1 {
     public static final ReflectJavaClass$fields$2 INSTANCE = new ReflectJavaClass$fields$2();
 
@@ -15,24 +15,20 @@ import kotlin.reflect.KDeclarationContainer;
         super(1);
     }
 
-    @Override // kotlin.jvm.internal.CallableReference
     public final KDeclarationContainer getOwner() {
         return Reflection.getOrCreateKotlinClass(ReflectJavaField.class);
     }
 
-    @Override // kotlin.jvm.internal.CallableReference, kotlin.reflect.KCallable
     public final String getName() {
         return "<init>";
     }
 
-    @Override // kotlin.jvm.internal.CallableReference
     public final String getSignature() {
         return "<init>(Ljava/lang/reflect/Field;)V";
     }
 
-    @Override // kotlin.jvm.functions.Function1
-    public final ReflectJavaField invoke(Field p0) {
-        Intrinsics.checkNotNullParameter(p0, "p0");
-        return new ReflectJavaField(p0);
+    public final ReflectJavaField invoke(Field field) {
+        Intrinsics.checkNotNullParameter(field, "p0");
+        return new ReflectJavaField(field);
     }
 }

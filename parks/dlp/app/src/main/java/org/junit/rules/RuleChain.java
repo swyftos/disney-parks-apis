@@ -6,7 +6,7 @@ import java.util.List;
 import org.junit.runner.Description;
 import org.junit.runners.model.Statement;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class RuleChain implements TestRule {
     private static final RuleChain EMPTY_CHAIN = new RuleChain(Collections.emptyList());
     private List rulesStartingWithInnerMost;

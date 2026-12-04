@@ -6,7 +6,7 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.annotation.JsonIgn
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.annotation.JsonInclude;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.annotation.JsonSetter;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class ConfigOverride {
     protected JsonFormat.Value _format;
     protected JsonIgnoreProperties.Value _ignorals;

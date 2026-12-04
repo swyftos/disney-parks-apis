@@ -7,6 +7,7 @@ import android.os.IInterface;
 import android.os.Looper;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import com.facebook.imagepipeline.common.RotationOptions;
 import com.google.android.gms.common.Feature;
 import com.google.android.gms.common.api.internal.ConnectionCallbacks;
 import com.google.android.gms.common.api.internal.OnConnectionFailedListener;
@@ -14,12 +15,12 @@ import com.google.android.gms.common.internal.ClientSettings;
 import com.google.android.gms.common.internal.GmsClient;
 import com.google.android.gms.common.internal.TelemetryLoggingOptions;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class zap extends GmsClient {
     private final TelemetryLoggingOptions zaa;
 
     public zap(Context context, Looper looper, ClientSettings clientSettings, TelemetryLoggingOptions telemetryLoggingOptions, ConnectionCallbacks connectionCallbacks, OnConnectionFailedListener onConnectionFailedListener) {
-        super(context, looper, 270, clientSettings, connectionCallbacks, onConnectionFailedListener);
+        super(context, looper, RotationOptions.ROTATE_270, clientSettings, connectionCallbacks, onConnectionFailedListener);
         this.zaa = telemetryLoggingOptions;
     }
 

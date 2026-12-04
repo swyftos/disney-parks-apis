@@ -4,9 +4,8 @@ import android.os.Looper;
 import androidx.test.internal.platform.ServiceLoaderWrapper;
 import androidx.test.internal.platform.ThreadChecker;
 import java.util.List;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class Checks {
     private static final ThreadChecker THREAD_CHECKER;
 
@@ -116,7 +115,7 @@ public final class Checks {
                 sb.append(", ");
                 sb.append(objArr[i3]);
             }
-            sb.append(AbstractJsonLexerKt.END_LIST);
+            sb.append(']');
         }
         return sb.toString();
     }

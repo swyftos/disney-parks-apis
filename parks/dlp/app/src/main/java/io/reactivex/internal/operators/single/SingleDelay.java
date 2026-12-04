@@ -8,7 +8,7 @@ import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.disposables.SequentialDisposable;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class SingleDelay<T> extends Single<T> {
     final boolean delayError;
     final Scheduler scheduler;
@@ -33,23 +33,21 @@ public final class SingleDelay<T> extends Single<T> {
 
     final class Delay implements SingleObserver {
         final SingleObserver downstream;
-
-        /* JADX INFO: renamed from: sd */
-        private final SequentialDisposable f3905sd;
+        private final SequentialDisposable sd;
 
         Delay(SequentialDisposable sequentialDisposable, SingleObserver singleObserver) {
-            this.f3905sd = sequentialDisposable;
+            this.sd = sequentialDisposable;
             this.downstream = singleObserver;
         }
 
         @Override // io.reactivex.SingleObserver
         public void onSubscribe(Disposable disposable) {
-            this.f3905sd.replace(disposable);
+            this.sd.replace(disposable);
         }
 
         @Override // io.reactivex.SingleObserver
         public void onSuccess(Object obj) {
-            SequentialDisposable sequentialDisposable = this.f3905sd;
+            SequentialDisposable sequentialDisposable = this.sd;
             Scheduler scheduler = SingleDelay.this.scheduler;
             OnSuccess onSuccess = new OnSuccess(obj);
             SingleDelay singleDelay = SingleDelay.this;
@@ -58,7 +56,7 @@ public final class SingleDelay<T> extends Single<T> {
 
         @Override // io.reactivex.SingleObserver
         public void onError(Throwable th) {
-            SequentialDisposable sequentialDisposable = this.f3905sd;
+            SequentialDisposable sequentialDisposable = this.sd;
             Scheduler scheduler = SingleDelay.this.scheduler;
             OnError onError = new OnError(th);
             SingleDelay singleDelay = SingleDelay.this;
@@ -80,17 +78,15 @@ public final class SingleDelay<T> extends Single<T> {
         }
 
         final class OnError implements Runnable {
-
-            /* JADX INFO: renamed from: e */
-            private final Throwable f3906e;
+            private final Throwable e;
 
             OnError(Throwable th) {
-                this.f3906e = th;
+                this.e = th;
             }
 
             @Override // java.lang.Runnable
             public void run() {
-                Delay.this.downstream.onError(this.f3906e);
+                Delay.this.downstream.onError(this.e);
             }
         }
     }

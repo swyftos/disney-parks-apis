@@ -28,7 +28,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class AdvancedVendorExtender implements VendorExtender {
     private final AdvancedExtenderImpl mAdvancedExtenderImpl;
     private String mCameraId;
@@ -119,7 +119,7 @@ public class AdvancedVendorExtender implements VendorExtender {
         try {
             return Collections.unmodifiableList(this.mAdvancedExtenderImpl.getAvailableCaptureRequestKeys());
         } catch (Exception e) {
-            Logger.m31e("AdvancedVendorExtender", "AdvancedExtenderImpl.getAvailableCaptureRequestKeys throws exceptions", e);
+            Logger.e("AdvancedVendorExtender", "AdvancedExtenderImpl.getAvailableCaptureRequestKeys throws exceptions", e);
             return listEmptyList;
         }
     }
@@ -134,7 +134,7 @@ public class AdvancedVendorExtender implements VendorExtender {
         try {
             return Collections.unmodifiableList(this.mAdvancedExtenderImpl.getAvailableCaptureResultKeys());
         } catch (Exception e) {
-            Logger.m31e("AdvancedVendorExtender", "AdvancedExtenderImpl.getAvailableCaptureResultKeys throws exceptions", e);
+            Logger.e("AdvancedVendorExtender", "AdvancedExtenderImpl.getAvailableCaptureResultKeys throws exceptions", e);
             return listEmptyList;
         }
     }

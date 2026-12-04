@@ -5,34 +5,32 @@ import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Parcel;
 import android.os.RemoteException;
-import com.google.android.p035a.BinderC3408b;
-import com.google.android.p035a.C3407a;
-import com.google.android.p035a.C3409c;
+import com.google.android.a.a;
+import com.google.android.a.b;
+import com.google.android.a.c;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public interface IGetInstallReferrerService extends IInterface {
 
-    public static abstract class Stub extends BinderC3408b implements IGetInstallReferrerService {
+    public static abstract class Stub extends b implements IGetInstallReferrerService {
 
-        public static class Proxy extends C3407a implements IGetInstallReferrerService {
+        public static class Proxy extends a implements IGetInstallReferrerService {
             Proxy(IBinder iBinder) {
                 super(iBinder);
             }
 
             @Override // com.google.android.finsky.externalreferrer.IGetInstallReferrerService
-            /* JADX INFO: renamed from: c */
-            public final Bundle mo1437c(Bundle bundle) throws RemoteException {
-                Parcel parcelM1422a = m1422a();
-                C3409c.m1426b(parcelM1422a, bundle);
-                Parcel parcelM1423b = m1423b(parcelM1422a);
-                Bundle bundle2 = (Bundle) C3409c.m1425a(parcelM1423b, Bundle.CREATOR);
-                parcelM1423b.recycle();
+            public final Bundle c(Bundle bundle) throws RemoteException {
+                Parcel parcelA = a();
+                c.b(parcelA, bundle);
+                Parcel parcelB = b(parcelA);
+                Bundle bundle2 = (Bundle) c.a(parcelB, Bundle.CREATOR);
+                parcelB.recycle();
                 return bundle2;
             }
         }
 
-        /* JADX INFO: renamed from: b */
-        public static IGetInstallReferrerService m1438b(IBinder iBinder) {
+        public static IGetInstallReferrerService b(IBinder iBinder) {
             if (iBinder == null) {
                 return null;
             }
@@ -40,19 +38,17 @@ public interface IGetInstallReferrerService extends IInterface {
             return iInterfaceQueryLocalInterface instanceof IGetInstallReferrerService ? (IGetInstallReferrerService) iInterfaceQueryLocalInterface : new Proxy(iBinder);
         }
 
-        @Override // com.google.android.p035a.BinderC3408b
-        /* JADX INFO: renamed from: a */
-        protected final boolean mo1424a(int i, Parcel parcel, Parcel parcel2) throws RemoteException {
+        @Override // com.google.android.a.b
+        protected final boolean a(int i, Parcel parcel, Parcel parcel2) throws RemoteException {
             if (i != 1) {
                 return false;
             }
-            Bundle bundleMo1437c = mo1437c((Bundle) C3409c.m1425a(parcel, Bundle.CREATOR));
+            Bundle bundleC = c((Bundle) c.a(parcel, Bundle.CREATOR));
             parcel2.writeNoException();
-            C3409c.m1427c(parcel2, bundleMo1437c);
+            c.c(parcel2, bundleC);
             return true;
         }
     }
 
-    /* JADX INFO: renamed from: c */
-    Bundle mo1437c(Bundle bundle) throws RemoteException;
+    Bundle c(Bundle bundle) throws RemoteException;
 }

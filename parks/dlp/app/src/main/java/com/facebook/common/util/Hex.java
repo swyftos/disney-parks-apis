@@ -1,9 +1,9 @@
 package com.facebook.common.util;
 
 import com.facebook.infer.annotation.Nullsafe;
-import org.bouncycastle.bcpg.PublicKeyAlgorithmTags;
+import com.fasterxml.jackson.dataformat.cbor.CBORConstants;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class Hex {
     private static final byte[] DIGITS;
@@ -18,7 +18,7 @@ public class Hex {
             cArr[i] = cArr2[(i >> 4) & 15];
             SECOND_CHAR[i] = cArr2[i & 15];
         }
-        DIGITS = new byte[PublicKeyAlgorithmTags.EXPERIMENTAL_4];
+        DIGITS = new byte[103];
         for (int i2 = 0; i2 <= 70; i2++) {
             DIGITS[i2] = -1;
         }
@@ -44,7 +44,7 @@ public class Hex {
         int i;
         char[] cArr = new char[bArr.length * 2];
         int i2 = 0;
-        for (int i3 = 0; i3 < bArr.length && ((i = bArr[i3] & 255) != 0 || !z); i3++) {
+        for (int i3 = 0; i3 < bArr.length && ((i = bArr[i3] & CBORConstants.BYTE_BREAK) != 0 || !z); i3++) {
             int i4 = i2 + 1;
             cArr[i2] = FIRST_CHAR[i];
             i2 += 2;

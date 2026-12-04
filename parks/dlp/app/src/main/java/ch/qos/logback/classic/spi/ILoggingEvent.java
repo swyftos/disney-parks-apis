@@ -5,7 +5,7 @@ import ch.qos.logback.core.spi.DeferredProcessingAware;
 import java.util.Map;
 import org.slf4j.Marker;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public interface ILoggingEvent extends DeferredProcessingAware {
     Object[] getArgumentArray();
 

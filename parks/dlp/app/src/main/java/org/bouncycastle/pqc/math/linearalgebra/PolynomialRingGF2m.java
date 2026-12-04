@@ -1,24 +1,22 @@
 package org.bouncycastle.pqc.math.linearalgebra;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class PolynomialRingGF2m {
     private GF2mField field;
-
-    /* JADX INFO: renamed from: p */
-    private PolynomialGF2mSmallM f4939p;
+    private PolynomialGF2mSmallM p;
     protected PolynomialGF2mSmallM[] sqMatrix;
     protected PolynomialGF2mSmallM[] sqRootMatrix;
 
     public PolynomialRingGF2m(GF2mField gF2mField, PolynomialGF2mSmallM polynomialGF2mSmallM) {
         this.field = gF2mField;
-        this.f4939p = polynomialGF2mSmallM;
+        this.p = polynomialGF2mSmallM;
         computeSquaringMatrix();
         computeSquareRootMatrix();
     }
 
     private void computeSquareRootMatrix() {
         int coefficient;
-        int degree = this.f4939p.getDegree();
+        int degree = this.p.getDegree();
         PolynomialGF2mSmallM[] polynomialGF2mSmallMArr = new PolynomialGF2mSmallM[degree];
         int i = degree - 1;
         for (int i2 = i; i2 >= 0; i2--) {
@@ -62,7 +60,7 @@ public class PolynomialRingGF2m {
 
     private void computeSquaringMatrix() {
         int i;
-        int degree = this.f4939p.getDegree();
+        int degree = this.p.getDegree();
         this.sqMatrix = new PolynomialGF2mSmallM[degree];
         int i2 = 0;
         while (true) {
@@ -80,7 +78,7 @@ public class PolynomialRingGF2m {
             int i4 = i << 1;
             int[] iArr2 = new int[i4 + 1];
             iArr2[i4] = 1;
-            this.sqMatrix[i] = new PolynomialGF2mSmallM(this.field, iArr2).mod(this.f4939p);
+            this.sqMatrix[i] = new PolynomialGF2mSmallM(this.field, iArr2).mod(this.p);
             i++;
         }
     }

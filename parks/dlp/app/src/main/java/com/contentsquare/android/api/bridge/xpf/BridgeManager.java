@@ -2,6 +2,7 @@ package com.contentsquare.android.api.bridge.xpf;
 
 import android.webkit.WebView;
 import androidx.annotation.VisibleForTesting;
+import ch.qos.logback.core.joran.action.Action;
 import com.contentsquare.android.core.CoreModule;
 import com.contentsquare.android.core.communication.error.ErrorAnalysisInterface;
 import com.contentsquare.android.core.features.config.Configuration;
@@ -10,10 +11,11 @@ import com.contentsquare.android.core.features.logging.Logger;
 import com.contentsquare.android.core.features.preferences.PreferencesKey;
 import com.contentsquare.android.core.features.preferences.PreferencesStore;
 import com.contentsquare.android.core.utils.JsonConfigFeatureFlagNames;
-import com.contentsquare.android.sdk.C2557M0;
-import com.contentsquare.android.sdk.C2624S8;
-import com.contentsquare.android.sdk.C2714c3;
-import com.contentsquare.android.sdk.C2921x0;
+import com.contentsquare.android.sdk.C0118c3;
+import com.contentsquare.android.sdk.C0322x0;
+import com.contentsquare.android.sdk.M0;
+import com.contentsquare.android.sdk.S8;
+import com.urbanairship.android.framework.proxy.proxies.LiveUpdateRequest;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -26,8 +28,8 @@ import kotlinx.serialization.json.Json;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes2.dex */
-@Metadata(m1835d1 = {"\u0000h\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0004\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0000\u0018\u00002\u00020\u0001B\u0015\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\u0010\u0010\u0015\u001a\u00020\u00162\u0006\u0010\u0017\u001a\u00020\u0010H\u0002J\u000e\u0010\u0018\u001a\u00020\u00162\u0006\u0010\u0019\u001a\u00020\nJ\b\u0010\u001a\u001a\u00020\bH\u0002J\u0010\u0010\u001b\u001a\u00020\n2\u0006\u0010\u001c\u001a\u00020\nH\u0002J\b\u0010\u001d\u001a\u00020\nH\u0002J\b\u0010\u001e\u001a\u00020\nH\u0002J!\u0010\u001f\u001a\u00020 2\b\u0010!\u001a\u0004\u0018\u00010\n2\b\u0010\"\u001a\u0004\u0018\u00010\nH\u0002¢\u0006\u0002\u0010#J\b\u0010$\u001a\u00020\nH\u0002J\b\u0010%\u001a\u00020\bH\u0002J\u0012\u0010&\u001a\u0004\u0018\u00010'2\u0006\u0010(\u001a\u00020)H\u0002J\b\u0010*\u001a\u00020\u0016H\u0002J\u0006\u0010+\u001a\u00020\nJ\u0006\u0010\f\u001a\u00020\nJ\b\u0010,\u001a\u00020\u0016H\u0002J\u0006\u0010-\u001a\u00020\u0016J\u0006\u0010.\u001a\u00020\u0016J\u0006\u0010/\u001a\u00020\u0016J\u0006\u00100\u001a\u00020\u0016J)\u00101\u001a\u00020\u00162\u0006\u00102\u001a\u0002032\b\u0010!\u001a\u0004\u0018\u00010\n2\b\u0010\"\u001a\u0004\u0018\u00010\nH\u0002¢\u0006\u0002\u00104J\b\u00105\u001a\u00020\u0016H\u0002J\u0006\u00106\u001a\u00020\u0016J\u0010\u00107\u001a\u00020\u00162\u0006\u00108\u001a\u00020\u0010H\u0002J\u0006\u00109\u001a\u00020\u0016J\b\u0010:\u001a\u00020\u0016H\u0002J\u0010\u0010;\u001a\u00020\u00162\u0006\u0010<\u001a\u00020=H\u0016J\u000e\u0010>\u001a\u00020\u00162\u0006\u0010\u0017\u001a\u00020\u0010J\u0010\u0010?\u001a\u00020\u00162\b\u0010@\u001a\u0004\u0018\u00010AJ\u000e\u0010B\u001a\u00020\u00162\u0006\u0010\u0017\u001a\u00020\u0010R\u0010\u0010\u0007\u001a\u0004\u0018\u00010\bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u0012\u0010\t\u001a\u0004\u0018\u00010\nX\u0082\u000e¢\u0006\u0004\n\u0002\u0010\u000bR\u0012\u0010\f\u001a\u0004\u0018\u00010\nX\u0082\u000e¢\u0006\u0004\n\u0002\u0010\u000bR\u0012\u0010\r\u001a\u0004\u0018\u00010\nX\u0082\u000e¢\u0006\u0004\n\u0002\u0010\u000bR\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\"\u0010\u000e\u001a\b\u0012\u0004\u0012\u00020\u00100\u000f8\u0006X\u0087\u0004¢\u0006\u000e\n\u0000\u0012\u0004\b\u0011\u0010\u0012\u001a\u0004\b\u0013\u0010\u0014¨\u0006C"}, m1836d2 = {"Lcom/contentsquare/android/api/bridge/xpf/BridgeManager;", "Lcom/contentsquare/android/core/features/preferences/PreferencesStore$PreferencesStoreListener;", "configuration", "Lcom/contentsquare/android/core/features/config/Configuration;", "preferencesStore", "Lcom/contentsquare/android/core/features/preferences/PreferencesStore;", "(Lcom/contentsquare/android/core/features/config/Configuration;Lcom/contentsquare/android/core/features/preferences/PreferencesStore;)V", "bridgeConfig", "Lcom/contentsquare/android/api/bridge/xpf/BridgeConfig;", "isCsInAppEnabled", "", "Ljava/lang/Boolean;", "isSessionReplayEnabled", "isSessionReplayMaskingEnabled", "registeredExternalBridges", "", "Lcom/contentsquare/android/api/bridge/xpf/ExternalBridgeInterface;", "getRegisteredExternalBridges$annotations", "()V", "getRegisteredExternalBridges", "()Ljava/util/List;", "configureBridge", "", "externalBridge", "enableSessionReplay", "enable", "getBridgeConfig", "getCsInAppState", "fromPreferenceStore", "getCurrentApiErrorEnabledState", "getCurrentCrashReportingEnabledState", "getCurrentSDKState", "Lcom/contentsquare/android/api/bridge/xpf/SDKState;", "isOptIn", "isTracking", "(Ljava/lang/Boolean;Ljava/lang/Boolean;)Lcom/contentsquare/android/api/bridge/xpf/SDKState;", "getCurrentSessionReplayMaskingState", "getUpdatedBridgeConfig", "getWebViewHandleDataAssetFeatureFlag", "Lcom/contentsquare/android/core/features/config/model/JsonConfig$FeatureFlag;", "projectConfig", "Lcom/contentsquare/android/core/features/config/model/JsonConfig$ProjectConfiguration;", "handleConfigurationForWebViews", "isFlutterRegistered", "notifyExternalBridgesOnInAppFeatureEnable", "notifyForgetMe", "notifyOptIn", "notifyOptOut", "notifyResumeTracking", "notifySdkStateChanges", "type", "Lcom/contentsquare/android/api/bridge/xpf/SDKStateChangeType;", "(Lcom/contentsquare/android/api/bridge/xpf/SDKStateChangeType;Ljava/lang/Boolean;Ljava/lang/Boolean;)V", "notifySessionReplayMaskingConfigurationChanged", "notifyStart", "notifyStartSdkOnBridge", "bridge", "notifyStopTracking", "onConfigurationChanged", "onPreferenceChanged", "key", "Lcom/contentsquare/android/core/features/preferences/PreferencesKey;", "registerExternalBridge", "setSessionReplayCapture", "capture", "Lcom/contentsquare/android/api/bridge/xpf/ExternalBridgeSessionReplayCapture;", "unregisterExternalBridge", "library_release"}, m1837k = 1, m1838mv = {1, 8, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@Metadata(d1 = {"\u0000h\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0004\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0000\u0018\u00002\u00020\u0001B\u0015\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\u0010\u0010\u0015\u001a\u00020\u00162\u0006\u0010\u0017\u001a\u00020\u0010H\u0002J\u000e\u0010\u0018\u001a\u00020\u00162\u0006\u0010\u0019\u001a\u00020\nJ\b\u0010\u001a\u001a\u00020\bH\u0002J\u0010\u0010\u001b\u001a\u00020\n2\u0006\u0010\u001c\u001a\u00020\nH\u0002J\b\u0010\u001d\u001a\u00020\nH\u0002J\b\u0010\u001e\u001a\u00020\nH\u0002J!\u0010\u001f\u001a\u00020 2\b\u0010!\u001a\u0004\u0018\u00010\n2\b\u0010\"\u001a\u0004\u0018\u00010\nH\u0002¢\u0006\u0002\u0010#J\b\u0010$\u001a\u00020\nH\u0002J\b\u0010%\u001a\u00020\bH\u0002J\u0012\u0010&\u001a\u0004\u0018\u00010'2\u0006\u0010(\u001a\u00020)H\u0002J\b\u0010*\u001a\u00020\u0016H\u0002J\u0006\u0010+\u001a\u00020\nJ\u0006\u0010\f\u001a\u00020\nJ\b\u0010,\u001a\u00020\u0016H\u0002J\u0006\u0010-\u001a\u00020\u0016J\u0006\u0010.\u001a\u00020\u0016J\u0006\u0010/\u001a\u00020\u0016J\u0006\u00100\u001a\u00020\u0016J)\u00101\u001a\u00020\u00162\u0006\u00102\u001a\u0002032\b\u0010!\u001a\u0004\u0018\u00010\n2\b\u0010\"\u001a\u0004\u0018\u00010\nH\u0002¢\u0006\u0002\u00104J\b\u00105\u001a\u00020\u0016H\u0002J\u0006\u00106\u001a\u00020\u0016J\u0010\u00107\u001a\u00020\u00162\u0006\u00108\u001a\u00020\u0010H\u0002J\u0006\u00109\u001a\u00020\u0016J\b\u0010:\u001a\u00020\u0016H\u0002J\u0010\u0010;\u001a\u00020\u00162\u0006\u0010<\u001a\u00020=H\u0016J\u000e\u0010>\u001a\u00020\u00162\u0006\u0010\u0017\u001a\u00020\u0010J\u0010\u0010?\u001a\u00020\u00162\b\u0010@\u001a\u0004\u0018\u00010AJ\u000e\u0010B\u001a\u00020\u00162\u0006\u0010\u0017\u001a\u00020\u0010R\u0010\u0010\u0007\u001a\u0004\u0018\u00010\bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u0012\u0010\t\u001a\u0004\u0018\u00010\nX\u0082\u000e¢\u0006\u0004\n\u0002\u0010\u000bR\u0012\u0010\f\u001a\u0004\u0018\u00010\nX\u0082\u000e¢\u0006\u0004\n\u0002\u0010\u000bR\u0012\u0010\r\u001a\u0004\u0018\u00010\nX\u0082\u000e¢\u0006\u0004\n\u0002\u0010\u000bR\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\"\u0010\u000e\u001a\b\u0012\u0004\u0012\u00020\u00100\u000f8\u0006X\u0087\u0004¢\u0006\u000e\n\u0000\u0012\u0004\b\u0011\u0010\u0012\u001a\u0004\b\u0013\u0010\u0014¨\u0006C"}, d2 = {"Lcom/contentsquare/android/api/bridge/xpf/BridgeManager;", "Lcom/contentsquare/android/core/features/preferences/PreferencesStore$PreferencesStoreListener;", "configuration", "Lcom/contentsquare/android/core/features/config/Configuration;", "preferencesStore", "Lcom/contentsquare/android/core/features/preferences/PreferencesStore;", "(Lcom/contentsquare/android/core/features/config/Configuration;Lcom/contentsquare/android/core/features/preferences/PreferencesStore;)V", "bridgeConfig", "Lcom/contentsquare/android/api/bridge/xpf/BridgeConfig;", "isCsInAppEnabled", "", "Ljava/lang/Boolean;", "isSessionReplayEnabled", "isSessionReplayMaskingEnabled", "registeredExternalBridges", "", "Lcom/contentsquare/android/api/bridge/xpf/ExternalBridgeInterface;", "getRegisteredExternalBridges$annotations", "()V", "getRegisteredExternalBridges", "()Ljava/util/List;", "configureBridge", "", "externalBridge", "enableSessionReplay", "enable", "getBridgeConfig", "getCsInAppState", "fromPreferenceStore", "getCurrentApiErrorEnabledState", "getCurrentCrashReportingEnabledState", "getCurrentSDKState", "Lcom/contentsquare/android/api/bridge/xpf/SDKState;", "isOptIn", "isTracking", "(Ljava/lang/Boolean;Ljava/lang/Boolean;)Lcom/contentsquare/android/api/bridge/xpf/SDKState;", "getCurrentSessionReplayMaskingState", "getUpdatedBridgeConfig", "getWebViewHandleDataAssetFeatureFlag", "Lcom/contentsquare/android/core/features/config/model/JsonConfig$FeatureFlag;", "projectConfig", "Lcom/contentsquare/android/core/features/config/model/JsonConfig$ProjectConfiguration;", "handleConfigurationForWebViews", "isFlutterRegistered", "notifyExternalBridgesOnInAppFeatureEnable", "notifyForgetMe", "notifyOptIn", "notifyOptOut", "notifyResumeTracking", "notifySdkStateChanges", LiveUpdateRequest.TYPE, "Lcom/contentsquare/android/api/bridge/xpf/SDKStateChangeType;", "(Lcom/contentsquare/android/api/bridge/xpf/SDKStateChangeType;Ljava/lang/Boolean;Ljava/lang/Boolean;)V", "notifySessionReplayMaskingConfigurationChanged", "notifyStart", "notifyStartSdkOnBridge", "bridge", "notifyStopTracking", "onConfigurationChanged", "onPreferenceChanged", Action.KEY_ATTRIBUTE, "Lcom/contentsquare/android/core/features/preferences/PreferencesKey;", "registerExternalBridge", "setSessionReplayCapture", "capture", "Lcom/contentsquare/android/api/bridge/xpf/ExternalBridgeSessionReplayCapture;", "unregisterExternalBridge", "library_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nBridgeManager.kt\nKotlin\n*S Kotlin\n*F\n+ 1 BridgeManager.kt\ncom/contentsquare/android/api/bridge/xpf/BridgeManager\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n+ 3 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 4 SerialFormat.kt\nkotlinx/serialization/SerialFormatKt\n+ 5 ModuleStarter.kt\ncom/contentsquare/android/internal/features/initialize/ModuleStarter\n*L\n1#1,330:1\n1747#2,3:331\n1855#2,2:337\n288#2,2:339\n800#2,11:342\n800#2,11:354\n1855#2,2:365\n1855#2,2:367\n1855#2,2:369\n1#3:334\n113#4:335\n113#4:336\n63#5:341\n63#5:353\n*S KotlinDebug\n*F\n+ 1 BridgeManager.kt\ncom/contentsquare/android/api/bridge/xpf/BridgeManager\n*L\n58#1:331,3\n129#1:337,2\n135#1:339,2\n155#1:342,11\n165#1:354,11\n198#1:365,2\n211#1:367,2\n260#1:369,2\n93#1:335\n128#1:336\n155#1:341\n165#1:353\n*E\n"})
 public final class BridgeManager implements PreferencesStore.PreferencesStoreListener {
 
@@ -64,9 +66,9 @@ public final class BridgeManager implements PreferencesStore.PreferencesStoreLis
 
     private final void configureBridge(ExternalBridgeInterface externalBridge) {
         BridgeConfig bridgeConfig = getBridgeConfig();
-        Json.Companion companion = Json.INSTANCE;
-        companion.getSerializersModule();
-        externalBridge.updateBridgeConfig(companion.encodeToString(BridgeConfig.INSTANCE.serializer(), bridgeConfig));
+        Json.Default r1 = Json.Default;
+        r1.getSerializersModule();
+        externalBridge.updateBridgeConfig(r1.encodeToString(BridgeConfig.INSTANCE.serializer(), bridgeConfig));
         boolean csInAppState = getCsInAppState(false);
         Boolean boolValueOf = Boolean.valueOf(csInAppState);
         externalBridge.notifyCsInAppEnabled(csInAppState);
@@ -95,14 +97,14 @@ public final class BridgeManager implements PreferencesStore.PreferencesStoreLis
     }
 
     private final boolean getCurrentApiErrorEnabledState() {
-        ArrayList arrayList = C2714c3.f2439b;
+        ArrayList arrayList = C0118c3.b;
         ArrayList arrayList2 = new ArrayList();
         for (Object obj : arrayList) {
             if (obj instanceof ErrorAnalysisInterface) {
                 arrayList2.add(obj);
             }
         }
-        ErrorAnalysisInterface errorAnalysisInterface = (ErrorAnalysisInterface) CollectionsKt.firstOrNull((List) arrayList2);
+        ErrorAnalysisInterface errorAnalysisInterface = (ErrorAnalysisInterface) CollectionsKt.firstOrNull(arrayList2);
         if (errorAnalysisInterface != null) {
             return errorAnalysisInterface.isApiErrorEnabled();
         }
@@ -110,14 +112,14 @@ public final class BridgeManager implements PreferencesStore.PreferencesStoreLis
     }
 
     private final boolean getCurrentCrashReportingEnabledState() {
-        ArrayList arrayList = C2714c3.f2439b;
+        ArrayList arrayList = C0118c3.b;
         ArrayList arrayList2 = new ArrayList();
         for (Object obj : arrayList) {
             if (obj instanceof ErrorAnalysisInterface) {
                 arrayList2.add(obj);
             }
         }
-        ErrorAnalysisInterface errorAnalysisInterface = (ErrorAnalysisInterface) CollectionsKt.firstOrNull((List) arrayList2);
+        ErrorAnalysisInterface errorAnalysisInterface = (ErrorAnalysisInterface) CollectionsKt.firstOrNull(arrayList2);
         if (errorAnalysisInterface != null) {
             return errorAnalysisInterface.isCrashReportingEnabled();
         }
@@ -173,21 +175,21 @@ public final class BridgeManager implements PreferencesStore.PreferencesStoreLis
     }
 
     private final void handleConfigurationForWebViews() {
-        JsonConfig.FeatureFlag featureFlag;
+        JsonConfig.FeatureFlag webViewHandleDataAssetFeatureFlag;
         JsonConfig.ProjectConfiguration projectConfig = this.configuration.getProjectConfig();
-        if (projectConfig == null || (featureFlag = getWebViewHandleDataAssetFeatureFlag(projectConfig)) == null) {
+        if (projectConfig == null || (webViewHandleDataAssetFeatureFlag = getWebViewHandleDataAssetFeatureFlag(projectConfig)) == null) {
             return;
         }
-        C2624S8.f2118a.getClass();
-        Intrinsics.checkNotNullParameter(featureFlag, "featureFlag");
-        boolean zM1230a = C2921x0.m1230a(CoreModule.INSTANCE.getInstance(), featureFlag.getName());
-        if (C2624S8.f2123f != zM1230a) {
-            C2624S8.f2123f = zM1230a;
-            Iterator<Map.Entry<WebView, C2557M0>> it = C2624S8.f2124g.entrySet().iterator();
+        S8.a.getClass();
+        Intrinsics.checkNotNullParameter(webViewHandleDataAssetFeatureFlag, "featureFlag");
+        boolean zA = C0322x0.a(CoreModule.INSTANCE.getInstance(), webViewHandleDataAssetFeatureFlag.getName());
+        if (S8.f != zA) {
+            S8.f = zA;
+            Iterator<Map.Entry<WebView, M0>> it = S8.g.entrySet().iterator();
             while (it.hasNext()) {
-                it.next().getValue().f1848g.f1799b = zM1230a;
+                it.next().getValue().g.b = zA;
             }
-            C2624S8.m1029a();
+            S8.a();
         }
     }
 
@@ -230,9 +232,9 @@ public final class BridgeManager implements PreferencesStore.PreferencesStoreLis
     private final void onConfigurationChanged() {
         BridgeConfig updatedBridgeConfig = getUpdatedBridgeConfig();
         this.bridgeConfig = updatedBridgeConfig;
-        Json.Companion companion = Json.INSTANCE;
-        companion.getSerializersModule();
-        String strEncodeToString = companion.encodeToString(BridgeConfig.INSTANCE.serializer(), updatedBridgeConfig);
+        Json.Default r1 = Json.Default;
+        r1.getSerializersModule();
+        String strEncodeToString = r1.encodeToString(BridgeConfig.INSTANCE.serializer(), updatedBridgeConfig);
         Iterator<T> it = this.registeredExternalBridges.iterator();
         while (it.hasNext()) {
             ((ExternalBridgeInterface) it.next()).updateBridgeConfig(strEncodeToString);
@@ -245,13 +247,13 @@ public final class BridgeManager implements PreferencesStore.PreferencesStoreLis
             it.next().notifySessionReplayEnabled(enable);
         }
         this.isSessionReplayEnabled = Boolean.valueOf(enable);
-        C2624S8.f2118a.getClass();
-        ((Logger) C2624S8.f2119b.getValue()).m827d("enableSessionReplay " + enable);
-        for (C2557M0 c2557m0 : C2624S8.f2124g.values()) {
+        S8.a.getClass();
+        ((Logger) S8.b.getValue()).d("enableSessionReplay " + enable);
+        for (M0 m0 : S8.g.values()) {
             if (!enable) {
-                c2557m0.f1848g.m975d();
-            } else if (c2557m0.m984a()) {
-                c2557m0.f1848g.m973b();
+                m0.g.d();
+            } else if (m0.a()) {
+                m0.g.b();
             }
         }
     }
@@ -308,7 +310,7 @@ public final class BridgeManager implements PreferencesStore.PreferencesStoreLis
 
     @Override // com.contentsquare.android.core.features.preferences.PreferencesStore.PreferencesStoreListener
     public void onPreferenceChanged(@NotNull PreferencesKey key) {
-        Intrinsics.checkNotNullParameter(key, "key");
+        Intrinsics.checkNotNullParameter(key, Action.KEY_ATTRIBUTE);
         if (key == PreferencesKey.RAW_CONFIGURATION_AS_JSON) {
             onConfigurationChanged();
             handleConfigurationForWebViews();

@@ -8,7 +8,7 @@ import android.util.Size;
 import androidx.camera.core.MeteringPointFactory;
 import androidx.camera.core.impl.utils.Threads;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class PreviewViewMeteringPointFactory extends MeteringPointFactory {
     static final PointF INVALID_POINT = new PointF(2.0f, 2.0f);
     private Matrix mMatrix;

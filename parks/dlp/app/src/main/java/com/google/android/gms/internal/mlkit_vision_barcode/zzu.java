@@ -7,61 +7,61 @@ import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "BarcodeCreator")
 @SafeParcelable.Reserved({1})
 public final class zzu extends AbstractSafeParcelable {
     public static final Parcelable.Creator<zzu> CREATOR = new zzv();
 
-    @SafeParcelable.Field(m1451id = 2)
+    @SafeParcelable.Field(id = 2)
     public int zza;
 
-    @SafeParcelable.Field(m1451id = 3)
+    @SafeParcelable.Field(id = 3)
     public String zzb;
 
-    @SafeParcelable.Field(m1451id = 4)
+    @SafeParcelable.Field(id = 4)
     public String zzc;
 
-    @SafeParcelable.Field(m1451id = 5)
+    @SafeParcelable.Field(id = 5)
     public int zzd;
 
-    @SafeParcelable.Field(m1451id = 6)
+    @SafeParcelable.Field(id = 6)
     public Point[] zze;
 
-    @SafeParcelable.Field(m1451id = 7)
+    @SafeParcelable.Field(id = 7)
     public zzn zzf;
 
-    @SafeParcelable.Field(m1451id = 8)
+    @SafeParcelable.Field(id = 8)
     public zzq zzg;
 
-    @SafeParcelable.Field(m1451id = 9)
+    @SafeParcelable.Field(id = 9)
     public zzr zzh;
 
-    @SafeParcelable.Field(m1451id = 10)
+    @SafeParcelable.Field(id = 10)
     public zzt zzi;
 
-    @SafeParcelable.Field(m1451id = 11)
+    @SafeParcelable.Field(id = 11)
     public zzs zzj;
 
-    @SafeParcelable.Field(m1451id = 12)
+    @SafeParcelable.Field(id = 12)
     public zzo zzk;
 
-    @SafeParcelable.Field(m1451id = 13)
+    @SafeParcelable.Field(id = 13)
     public zzk zzl;
 
-    @SafeParcelable.Field(m1451id = 14)
+    @SafeParcelable.Field(id = 14)
     public zzl zzm;
 
-    @SafeParcelable.Field(m1451id = 15)
+    @SafeParcelable.Field(id = 15)
     public zzm zzn;
 
-    @SafeParcelable.Field(m1451id = 16)
+    @SafeParcelable.Field(id = 16)
     public byte[] zzo;
 
-    @SafeParcelable.Field(m1451id = 17)
+    @SafeParcelable.Field(id = 17)
     public boolean zzp;
 
-    @SafeParcelable.Field(m1451id = 18)
+    @SafeParcelable.Field(id = 18)
     public double zzq;
 
     public zzu() {
@@ -91,7 +91,7 @@ public final class zzu extends AbstractSafeParcelable {
     }
 
     @SafeParcelable.Constructor
-    public zzu(@SafeParcelable.Param(m1452id = 2) int i, @SafeParcelable.Param(m1452id = 3) String str, @SafeParcelable.Param(m1452id = 4) String str2, @SafeParcelable.Param(m1452id = 5) int i2, @SafeParcelable.Param(m1452id = 6) Point[] pointArr, @SafeParcelable.Param(m1452id = 7) zzn zznVar, @SafeParcelable.Param(m1452id = 8) zzq zzqVar, @SafeParcelable.Param(m1452id = 9) zzr zzrVar, @SafeParcelable.Param(m1452id = 10) zzt zztVar, @SafeParcelable.Param(m1452id = 11) zzs zzsVar, @SafeParcelable.Param(m1452id = 12) zzo zzoVar, @SafeParcelable.Param(m1452id = 13) zzk zzkVar, @SafeParcelable.Param(m1452id = 14) zzl zzlVar, @SafeParcelable.Param(m1452id = 15) zzm zzmVar, @SafeParcelable.Param(m1452id = 16) byte[] bArr, @SafeParcelable.Param(m1452id = 17) boolean z, @SafeParcelable.Param(m1452id = 18) double d) {
+    public zzu(@SafeParcelable.Param(id = 2) int i, @SafeParcelable.Param(id = 3) String str, @SafeParcelable.Param(id = 4) String str2, @SafeParcelable.Param(id = 5) int i2, @SafeParcelable.Param(id = 6) Point[] pointArr, @SafeParcelable.Param(id = 7) zzn zznVar, @SafeParcelable.Param(id = 8) zzq zzqVar, @SafeParcelable.Param(id = 9) zzr zzrVar, @SafeParcelable.Param(id = 10) zzt zztVar, @SafeParcelable.Param(id = 11) zzs zzsVar, @SafeParcelable.Param(id = 12) zzo zzoVar, @SafeParcelable.Param(id = 13) zzk zzkVar, @SafeParcelable.Param(id = 14) zzl zzlVar, @SafeParcelable.Param(id = 15) zzm zzmVar, @SafeParcelable.Param(id = 16) byte[] bArr, @SafeParcelable.Param(id = 17) boolean z, @SafeParcelable.Param(id = 18) double d) {
         this.zza = i;
         this.zzb = str;
         this.zzo = bArr;

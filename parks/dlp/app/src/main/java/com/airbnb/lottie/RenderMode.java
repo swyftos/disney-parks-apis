@@ -1,13 +1,13 @@
 package com.airbnb.lottie;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public enum RenderMode {
     AUTOMATIC,
     HARDWARE,
     SOFTWARE;
 
-    /* JADX INFO: renamed from: com.airbnb.lottie.RenderMode$1 */
-    static /* synthetic */ class C18151 {
+    /* JADX INFO: renamed from: com.airbnb.lottie.RenderMode$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$airbnb$lottie$RenderMode;
 
         static {
@@ -29,7 +29,7 @@ public enum RenderMode {
     }
 
     public boolean useSoftwareRendering(int i, boolean z, int i2) {
-        int i3 = C18151.$SwitchMap$com$airbnb$lottie$RenderMode[ordinal()];
+        int i3 = AnonymousClass1.$SwitchMap$com$airbnb$lottie$RenderMode[ordinal()];
         if (i3 == 1) {
             return false;
         }

@@ -9,12 +9,10 @@ import org.bouncycastle.asn1.rosstandart.RosstandartObjectIdentifiers;
 import org.bouncycastle.crypto.engines.GOST28147Engine;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class GOST28147ParameterSpec implements AlgorithmParameterSpec {
     private static Map oidMappings;
-
-    /* JADX INFO: renamed from: iv */
-    private byte[] f4652iv;
+    private byte[] iv;
     private byte[] sBox;
 
     static {
@@ -28,7 +26,7 @@ public class GOST28147ParameterSpec implements AlgorithmParameterSpec {
     }
 
     public GOST28147ParameterSpec(String str) {
-        this.f4652iv = null;
+        this.iv = null;
         this.sBox = null;
         this.sBox = GOST28147Engine.getSBox(str);
     }
@@ -36,17 +34,17 @@ public class GOST28147ParameterSpec implements AlgorithmParameterSpec {
     public GOST28147ParameterSpec(String str, byte[] bArr) {
         this(str);
         byte[] bArr2 = new byte[bArr.length];
-        this.f4652iv = bArr2;
+        this.iv = bArr2;
         System.arraycopy(bArr, 0, bArr2, 0, bArr.length);
     }
 
     public GOST28147ParameterSpec(ASN1ObjectIdentifier aSN1ObjectIdentifier, byte[] bArr) {
         this(getName(aSN1ObjectIdentifier));
-        this.f4652iv = Arrays.clone(bArr);
+        this.iv = Arrays.clone(bArr);
     }
 
     public GOST28147ParameterSpec(byte[] bArr) {
-        this.f4652iv = null;
+        this.iv = null;
         this.sBox = null;
         byte[] bArr2 = new byte[bArr.length];
         this.sBox = bArr2;
@@ -56,7 +54,7 @@ public class GOST28147ParameterSpec implements AlgorithmParameterSpec {
     public GOST28147ParameterSpec(byte[] bArr, byte[] bArr2) {
         this(bArr);
         byte[] bArr3 = new byte[bArr2.length];
-        this.f4652iv = bArr3;
+        this.iv = bArr3;
         System.arraycopy(bArr2, 0, bArr3, 0, bArr2.length);
     }
 
@@ -69,7 +67,7 @@ public class GOST28147ParameterSpec implements AlgorithmParameterSpec {
     }
 
     public byte[] getIV() {
-        return Arrays.clone(this.f4652iv);
+        return Arrays.clone(this.iv);
     }
 
     public byte[] getSBox() {

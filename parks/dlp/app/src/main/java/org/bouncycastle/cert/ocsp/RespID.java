@@ -10,19 +10,17 @@ import org.bouncycastle.asn1.x509.AlgorithmIdentifier;
 import org.bouncycastle.asn1.x509.SubjectPublicKeyInfo;
 import org.bouncycastle.operator.DigestCalculator;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class RespID {
     public static final AlgorithmIdentifier HASH_SHA1 = new AlgorithmIdentifier(OIWObjectIdentifiers.idSHA1, DERNull.INSTANCE);
-
-    /* JADX INFO: renamed from: id */
-    ResponderID f4118id;
+    ResponderID id;
 
     public RespID(ResponderID responderID) {
-        this.f4118id = responderID;
+        this.id = responderID;
     }
 
     public RespID(X500Name x500Name) {
-        this.f4118id = new ResponderID(x500Name);
+        this.id = new ResponderID(x500Name);
     }
 
     public RespID(SubjectPublicKeyInfo subjectPublicKeyInfo, DigestCalculator digestCalculator) throws OCSPException {
@@ -33,7 +31,7 @@ public class RespID {
             OutputStream outputStream = digestCalculator.getOutputStream();
             outputStream.write(subjectPublicKeyInfo.getPublicKeyData().getBytes());
             outputStream.close();
-            this.f4118id = new ResponderID(new DEROctetString(digestCalculator.getDigest()));
+            this.id = new ResponderID(new DEROctetString(digestCalculator.getDigest()));
         } catch (Exception e) {
             throw new OCSPException("problem creating ID: " + e, e);
         }
@@ -41,16 +39,16 @@ public class RespID {
 
     public boolean equals(Object obj) {
         if (obj instanceof RespID) {
-            return this.f4118id.equals(((RespID) obj).f4118id);
+            return this.id.equals(((RespID) obj).id);
         }
         return false;
     }
 
     public int hashCode() {
-        return this.f4118id.hashCode();
+        return this.id.hashCode();
     }
 
     public ResponderID toASN1Primitive() {
-        return this.f4118id;
+        return this.id;
     }
 }

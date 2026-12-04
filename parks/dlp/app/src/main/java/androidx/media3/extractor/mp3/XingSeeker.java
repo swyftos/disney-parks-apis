@@ -1,14 +1,14 @@
 package androidx.media3.extractor.mp3;
 
 import androidx.camera.video.AudioStats;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.Util;
 import androidx.media3.extractor.MpegAudioUtil;
 import androidx.media3.extractor.SeekMap;
 import androidx.media3.extractor.SeekPoint;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class XingSeeker implements Seeker {
     private final int bitrate;
     private final long dataEndPosition;
@@ -21,7 +21,7 @@ final class XingSeeker implements Seeker {
     public static XingSeeker create(XingFrame xingFrame, long j) {
         long[] jArr;
         long jComputeDurationUs = xingFrame.computeDurationUs();
-        if (jComputeDurationUs == C0740C.TIME_UNSET) {
+        if (jComputeDurationUs == C.TIME_UNSET) {
             return null;
         }
         long j2 = xingFrame.dataSize;

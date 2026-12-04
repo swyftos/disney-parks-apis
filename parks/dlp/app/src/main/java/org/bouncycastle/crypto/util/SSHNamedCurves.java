@@ -6,15 +6,15 @@ import java.util.HashMap;
 import java.util.Map;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.asn1.nist.NISTNamedCurves;
-import org.bouncycastle.asn1.p172x9.X9ECParameters;
 import org.bouncycastle.asn1.sec.SECObjectIdentifiers;
-import org.bouncycastle.crypto.p176ec.CustomNamedCurves;
+import org.bouncycastle.asn1.x9.X9ECParameters;
+import org.bouncycastle.crypto.ec.CustomNamedCurves;
 import org.bouncycastle.crypto.params.ECDomainParameters;
 import org.bouncycastle.crypto.params.ECNamedDomainParameters;
-import org.bouncycastle.math.p183ec.ECCurve;
+import org.bouncycastle.math.ec.ECCurve;
 import org.bouncycastle.util.Strings;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class SSHNamedCurves {
     private static final Map oidMap = Collections.unmodifiableMap(new HashMap() { // from class: org.bouncycastle.crypto.util.SSHNamedCurves.1
         {

@@ -12,6 +12,7 @@ import java.security.spec.AlgorithmParameterSpec;
 import java.security.spec.MGF1ParameterSpec;
 import java.security.spec.PSSParameterSpec;
 import java.util.List;
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
 import org.bouncycastle.asn1.ASN1Encodable;
 import org.bouncycastle.asn1.ASN1EncodableVector;
 import org.bouncycastle.asn1.ASN1Encoding;
@@ -24,7 +25,7 @@ import org.bouncycastle.asn1.pkcs.PKCSObjectIdentifiers;
 import org.bouncycastle.asn1.pkcs.RSASSAPSSparams;
 import org.bouncycastle.asn1.x509.AlgorithmIdentifier;
 import org.bouncycastle.jcajce.CompositePrivateKey;
-import org.bouncycastle.jcajce.p179io.OutputStreamFactory;
+import org.bouncycastle.jcajce.io.OutputStreamFactory;
 import org.bouncycastle.jcajce.spec.CompositeAlgorithmSpec;
 import org.bouncycastle.jcajce.util.DefaultJcaJceHelper;
 import org.bouncycastle.jcajce.util.NamedJcaJceHelper;
@@ -34,9 +35,9 @@ import org.bouncycastle.operator.DefaultDigestAlgorithmIdentifierFinder;
 import org.bouncycastle.operator.DefaultSignatureAlgorithmIdentifierFinder;
 import org.bouncycastle.operator.OperatorCreationException;
 import org.bouncycastle.operator.RuntimeOperatorException;
-import org.bouncycastle.util.p190io.TeeOutputStream;
+import org.bouncycastle.util.io.TeeOutputStream;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class JcaContentSignerBuilder {
     private OperatorHelper helper;
     private SecureRandom random;
@@ -63,7 +64,7 @@ public class JcaContentSignerBuilder {
             if (!(algorithmParameterSpec instanceof CompositeAlgorithmSpec)) {
                 StringBuilder sb = new StringBuilder();
                 sb.append("unknown sigParamSpec: ");
-                sb.append(algorithmParameterSpec == null ? "null" : algorithmParameterSpec.getClass().getName());
+                sb.append(algorithmParameterSpec == null ? AbstractJsonLexerKt.NULL : algorithmParameterSpec.getClass().getName());
                 throw new IllegalArgumentException(sb.toString());
             }
             CompositeAlgorithmSpec compositeAlgorithmSpec = (CompositeAlgorithmSpec) algorithmParameterSpec;

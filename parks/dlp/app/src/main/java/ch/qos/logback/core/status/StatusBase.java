@@ -1,10 +1,11 @@
 package ch.qos.logback.core.status;
 
+import com.allegion.analytics.tracker.AlAppCenterEventTracker;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class StatusBase implements Status {
     private static final List EMPTY_LIST = new ArrayList(0);
     List childrenList;
@@ -151,10 +152,10 @@ public abstract class StatusBase implements Status {
                     sb.append(this.origin);
                     sb.append(" -");
                 }
-                sb.append(" ");
+                sb.append(AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER);
                 sb.append(this.message);
                 if (this.throwable != null) {
-                    sb.append(" ");
+                    sb.append(AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER);
                     sb.append(this.throwable);
                 }
                 return sb.toString();
@@ -167,10 +168,10 @@ public abstract class StatusBase implements Status {
             sb.append(this.origin);
             sb.append(" -");
         }
-        sb.append(" ");
+        sb.append(AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER);
         sb.append(this.message);
         if (this.throwable != null) {
-            sb.append(" ");
+            sb.append(AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER);
             sb.append(this.throwable);
         }
         return sb.toString();

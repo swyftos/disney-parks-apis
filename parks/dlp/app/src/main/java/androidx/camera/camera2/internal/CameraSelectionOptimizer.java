@@ -8,12 +8,13 @@ import androidx.camera.core.CameraSelector;
 import androidx.camera.core.CameraUnavailableException;
 import androidx.camera.core.InitializationException;
 import androidx.camera.core.impl.CameraInfoInternal;
+import androidx.media3.extractor.metadata.icy.IcyHeaders;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 abstract class CameraSelectionOptimizer {
     static List getSelectedAvailableCameraIds(Camera2CameraFactory camera2CameraFactory, CameraSelector cameraSelector) throws InitializationException {
         String strDecideSkippedCameraIdByHeuristic;
@@ -51,16 +52,16 @@ abstract class CameraSelectionOptimizer {
     }
 
     private static String decideSkippedCameraIdByHeuristic(CameraManagerCompat cameraManagerCompat, Integer num, List list) {
-        if (num == null || !list.contains("0") || !list.contains("1")) {
+        if (num == null || !list.contains("0") || !list.contains(IcyHeaders.REQUEST_HEADER_ENABLE_METADATA_VALUE)) {
             return null;
         }
         if (num.intValue() == 1) {
             if (((Integer) cameraManagerCompat.getCameraCharacteristicsCompat("0").get(CameraCharacteristics.LENS_FACING)).intValue() == 1) {
-                return "1";
+                return IcyHeaders.REQUEST_HEADER_ENABLE_METADATA_VALUE;
             }
             return null;
         }
-        if (num.intValue() == 0 && ((Integer) cameraManagerCompat.getCameraCharacteristicsCompat("1").get(CameraCharacteristics.LENS_FACING)).intValue() == 0) {
+        if (num.intValue() == 0 && ((Integer) cameraManagerCompat.getCameraCharacteristicsCompat(IcyHeaders.REQUEST_HEADER_ENABLE_METADATA_VALUE).get(CameraCharacteristics.LENS_FACING)).intValue() == 0) {
             return "0";
         }
         return null;

@@ -16,7 +16,7 @@ import androidx.core.content.res.TypedArrayUtils;
 import java.util.ArrayList;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class TransitionSet extends Transition {
     public static final int ORDERING_SEQUENTIAL = 1;
     public static final int ORDERING_TOGETHER = 0;
@@ -631,12 +631,12 @@ public class TransitionSet extends Transition {
     @Override // androidx.transition.Transition
     @NonNull
     /* JADX INFO: renamed from: clone */
-    public Transition mo2723clone() {
-        TransitionSet transitionSet = (TransitionSet) super.mo2723clone();
+    public Transition mo63clone() {
+        TransitionSet transitionSet = (TransitionSet) super.mo63clone();
         transitionSet.mTransitions = new ArrayList();
         int size = this.mTransitions.size();
         for (int i = 0; i < size; i++) {
-            transitionSet.addTransitionInternal(((Transition) this.mTransitions.get(i)).mo2723clone());
+            transitionSet.addTransitionInternal(((Transition) this.mTransitions.get(i)).mo63clone());
         }
         return transitionSet;
     }

@@ -1,10 +1,10 @@
 package com.google.common.collect;
 
 import com.google.common.base.Objects;
+import com.google.common.primitives.UnsignedBytes;
 import java.util.Arrays;
-import kotlin.UShort;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class CompactHashing {
     static int getHashPrefix(int i, int i2) {
         return i & (~i2);
@@ -51,10 +51,10 @@ abstract class CompactHashing {
 
     static int tableGet(Object obj, int i) {
         if (obj instanceof byte[]) {
-            return ((byte[]) obj)[i] & 255;
+            return ((byte[]) obj)[i] & UnsignedBytes.MAX_VALUE;
         }
         if (obj instanceof short[]) {
-            return ((short[]) obj)[i] & UShort.MAX_VALUE;
+            return ((short[]) obj)[i] & 65535;
         }
         return ((int[]) obj)[i];
     }

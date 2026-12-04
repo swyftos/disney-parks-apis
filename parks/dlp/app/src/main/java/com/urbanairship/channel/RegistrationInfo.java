@@ -1,9 +1,5 @@
 package com.urbanairship.channel;
 
-import androidx.camera.video.AudioStats;
-import ch.qos.logback.core.CoreConstants;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.urbanairship.actions.EnableFeatureAction;
 import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonExtensionsKt;
 import com.urbanairship.json.JsonList;
@@ -18,7 +14,7 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Reflection;
 import kotlin.reflect.KClass;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class RegistrationInfo implements JsonSerializable {
     private static final Companion Companion = new Companion(null);
     private final long dateMillis;
@@ -44,7 +40,7 @@ final class RegistrationInfo implements JsonSerializable {
     }
 
     public String toString() {
-        return "RegistrationInfo(dateMillis=" + this.dateMillis + ", lastFullUploadMillis=" + this.lastFullUploadMillis + ", payload=" + this.payload + ", location=" + this.location + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+        return "RegistrationInfo(dateMillis=" + this.dateMillis + ", lastFullUploadMillis=" + this.lastFullUploadMillis + ", payload=" + this.payload + ", location=" + this.location + ')';
     }
 
     /* JADX WARN: Code duplicated, block: B:100:0x025d  */
@@ -142,7 +138,7 @@ final class RegistrationInfo implements JsonSerializable {
         Intrinsics.checkNotNullParameter(json, "json");
         JsonValue jsonValue5 = json.get("date");
         if (jsonValue5 == null) {
-            throw new JsonException("Missing required field: 'date" + CoreConstants.SINGLE_QUOTE_CHAR);
+            throw new JsonException("Missing required field: 'date'");
         }
         Intrinsics.checkNotNull(jsonValue5);
         KClass orCreateKotlinClass3 = Reflection.getOrCreateKotlinClass(Long.class);
@@ -162,15 +158,15 @@ final class RegistrationInfo implements JsonSerializable {
                 } else {
                     str = "null cannot be cast to non-null type kotlin.Long";
                     if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                        lValueOf = (Long) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue5.getLong(0L)));
+                        lValueOf = (Long) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue5.getLong(0L)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        lValueOf = (Long) Double.valueOf(jsonValue5.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        lValueOf = (Long) Double.valueOf(jsonValue5.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                        lValueOf = (Long) Float.valueOf(jsonValue5.getFloat(BitmapDescriptorFactory.HUE_RED));
+                        lValueOf = (Long) Float.valueOf(jsonValue5.getFloat(0.0f));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.class))) {
                         lValueOf = (Long) Integer.valueOf(jsonValue5.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                        lValueOf = (Long) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue5.getInt(0)));
+                        lValueOf = (Long) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue5.getInt(0)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                         Object objOptList3 = jsonValue5.optList();
                         if (objOptList3 == null) {
@@ -185,7 +181,7 @@ final class RegistrationInfo implements JsonSerializable {
                         lValueOf = (Long) objOptMap3;
                     } else {
                         if (!Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                            throw new JsonException("Invalid type '" + Long.class.getSimpleName() + "' for field 'date" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Invalid type '" + Long.class.getSimpleName() + "' for field 'date'");
                         }
                         Object jsonValue6 = jsonValue5.getJsonValue();
                         if (jsonValue6 == null) {
@@ -218,15 +214,15 @@ final class RegistrationInfo implements JsonSerializable {
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                         lValueOf2 = Long.valueOf(jsonValue.getLong(0L));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                        lValueOf2 = (Long) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue.getLong(0L)));
+                        lValueOf2 = (Long) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue.getLong(0L)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        lValueOf2 = (Long) Double.valueOf(jsonValue.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        lValueOf2 = (Long) Double.valueOf(jsonValue.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                        lValueOf2 = (Long) Float.valueOf(jsonValue.getFloat(BitmapDescriptorFactory.HUE_RED));
+                        lValueOf2 = (Long) Float.valueOf(jsonValue.getFloat(0.0f));
                     } else if (!Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class)) || Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.TYPE))) {
                         lValueOf2 = (Long) Integer.valueOf(jsonValue.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                        lValueOf2 = (Long) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue.getInt(0)));
+                        lValueOf2 = (Long) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue.getInt(0)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                         objOptList = jsonValue.optList();
                         if (objOptList != null) {
@@ -241,7 +237,7 @@ final class RegistrationInfo implements JsonSerializable {
                         lValueOf2 = (Long) objOptMap;
                     } else {
                         if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                            throw new JsonException("Invalid type '" + Long.class.getSimpleName() + "' for field 'last_full_upload_date" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Invalid type '" + Long.class.getSimpleName() + "' for field 'last_full_upload_date'");
                         }
                         jsonValue2 = jsonValue.getJsonValue();
                         if (jsonValue2 != null) {
@@ -253,9 +249,9 @@ final class RegistrationInfo implements JsonSerializable {
                 l = lValueOf2;
                 channelRegistrationPayloadFromJson = ChannelRegistrationPayload.fromJson(json.require("payload"));
                 Intrinsics.checkNotNullExpressionValue(channelRegistrationPayloadFromJson, "fromJson(...)");
-                jsonValue3 = json.get(EnableFeatureAction.FEATURE_LOCATION);
+                jsonValue3 = json.get("location");
                 if (jsonValue3 != null) {
-                    throw new JsonException("Missing required field: '" + EnableFeatureAction.FEATURE_LOCATION + CoreConstants.SINGLE_QUOTE_CHAR);
+                    throw new JsonException("Missing required field: 'location'");
                 }
                 Intrinsics.checkNotNull(jsonValue3);
                 orCreateKotlinClass2 = Reflection.getOrCreateKotlinClass(String.class);
@@ -274,15 +270,15 @@ final class RegistrationInfo implements JsonSerializable {
                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                     strOptString = (String) Long.valueOf(jsonValue3.getLong(0L));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                    strOptString = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue3.getLong(0L)));
+                    strOptString = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue3.getLong(0L)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                    strOptString = (String) Double.valueOf(jsonValue3.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                    strOptString = (String) Double.valueOf(jsonValue3.getDouble(0.0d));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                    strOptString = (String) Float.valueOf(jsonValue3.getFloat(BitmapDescriptorFactory.HUE_RED));
+                    strOptString = (String) Float.valueOf(jsonValue3.getFloat(0.0f));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class))) {
                     strOptString = (String) Integer.valueOf(jsonValue3.getInt(0));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                    strOptString = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue3.getInt(0)));
+                    strOptString = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue3.getInt(0)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                     objOptList2 = jsonValue3.optList();
                     if (objOptList2 != null) {
@@ -297,7 +293,7 @@ final class RegistrationInfo implements JsonSerializable {
                     strOptString = (String) objOptMap2;
                 } else {
                     if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field '" + EnableFeatureAction.FEATURE_LOCATION + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'location'");
                     }
                     jsonValue4 = jsonValue3.getJsonValue();
                     if (jsonValue4 != null) {
@@ -338,15 +334,15 @@ final class RegistrationInfo implements JsonSerializable {
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                 lValueOf2 = Long.valueOf(jsonValue.getLong(0L));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                lValueOf2 = (Long) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue.getLong(0L)));
+                lValueOf2 = (Long) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue.getLong(0L)));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                lValueOf2 = (Long) Double.valueOf(jsonValue.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                lValueOf2 = (Long) Double.valueOf(jsonValue.getDouble(0.0d));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                lValueOf2 = (Long) Float.valueOf(jsonValue.getFloat(BitmapDescriptorFactory.HUE_RED));
+                lValueOf2 = (Long) Float.valueOf(jsonValue.getFloat(0.0f));
             } else if (!Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
                 lValueOf2 = (Long) Integer.valueOf(jsonValue.getInt(0));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                lValueOf2 = (Long) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue.getInt(0)));
+                lValueOf2 = (Long) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue.getInt(0)));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                 objOptList = jsonValue.optList();
                 if (objOptList != null) {
@@ -361,7 +357,7 @@ final class RegistrationInfo implements JsonSerializable {
                 lValueOf2 = (Long) objOptMap;
             } else {
                 if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                    throw new JsonException("Invalid type '" + Long.class.getSimpleName() + "' for field 'last_full_upload_date" + CoreConstants.SINGLE_QUOTE_CHAR);
+                    throw new JsonException("Invalid type '" + Long.class.getSimpleName() + "' for field 'last_full_upload_date'");
                 }
                 jsonValue2 = jsonValue.getJsonValue();
                 if (jsonValue2 != null) {
@@ -373,9 +369,9 @@ final class RegistrationInfo implements JsonSerializable {
         l = lValueOf2;
         channelRegistrationPayloadFromJson = ChannelRegistrationPayload.fromJson(json.require("payload"));
         Intrinsics.checkNotNullExpressionValue(channelRegistrationPayloadFromJson, "fromJson(...)");
-        jsonValue3 = json.get(EnableFeatureAction.FEATURE_LOCATION);
+        jsonValue3 = json.get("location");
         if (jsonValue3 != null) {
-            throw new JsonException("Missing required field: '" + EnableFeatureAction.FEATURE_LOCATION + CoreConstants.SINGLE_QUOTE_CHAR);
+            throw new JsonException("Missing required field: 'location'");
         }
         Intrinsics.checkNotNull(jsonValue3);
         orCreateKotlinClass2 = Reflection.getOrCreateKotlinClass(String.class);
@@ -394,15 +390,15 @@ final class RegistrationInfo implements JsonSerializable {
         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
             strOptString = (String) Long.valueOf(jsonValue3.getLong(0L));
         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(ULong.class))) {
-            strOptString = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue3.getLong(0L)));
+            strOptString = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue3.getLong(0L)));
         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-            strOptString = (String) Double.valueOf(jsonValue3.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+            strOptString = (String) Double.valueOf(jsonValue3.getDouble(0.0d));
         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-            strOptString = (String) Float.valueOf(jsonValue3.getFloat(BitmapDescriptorFactory.HUE_RED));
+            strOptString = (String) Float.valueOf(jsonValue3.getFloat(0.0f));
         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class))) {
             strOptString = (String) Integer.valueOf(jsonValue3.getInt(0));
         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(UInt.class))) {
-            strOptString = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue3.getInt(0)));
+            strOptString = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue3.getInt(0)));
         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
             objOptList2 = jsonValue3.optList();
             if (objOptList2 != null) {
@@ -417,7 +413,7 @@ final class RegistrationInfo implements JsonSerializable {
             strOptString = (String) objOptMap2;
         } else {
             if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field '" + EnableFeatureAction.FEATURE_LOCATION + CoreConstants.SINGLE_QUOTE_CHAR);
+                throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'location'");
             }
             jsonValue4 = jsonValue3.getJsonValue();
             if (jsonValue4 != null) {
@@ -456,7 +452,7 @@ final class RegistrationInfo implements JsonSerializable {
     @Override // com.urbanairship.json.JsonSerializable
     /* JADX INFO: renamed from: toJsonValue */
     public JsonValue getJsonValue() {
-        JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.m1842to("date", Long.valueOf(this.dateMillis)), TuplesKt.m1842to("last_full_upload_date", this.lastFullUploadMillis), TuplesKt.m1842to("payload", this.payload), TuplesKt.m1842to(EnableFeatureAction.FEATURE_LOCATION, this.location)).getJsonValue();
+        JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.to("date", Long.valueOf(this.dateMillis)), TuplesKt.to("last_full_upload_date", this.lastFullUploadMillis), TuplesKt.to("payload", this.payload), TuplesKt.to("location", this.location)).getJsonValue();
         Intrinsics.checkNotNullExpressionValue(jsonValue, "toJsonValue(...)");
         return jsonValue;
     }

@@ -7,7 +7,7 @@ import java.security.PrivilegedAction;
 import org.picocontainer.PicoException;
 import org.picocontainer.PicoVisitor;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class AbstractPicoVisitor implements PicoVisitor {
     private boolean traversal;
 
@@ -34,18 +34,18 @@ public abstract class AbstractPicoVisitor implements PicoVisitor {
                     Class cls = Void.TYPE;
                     this.traversal = false;
                     return cls;
-                } catch (IllegalAccessException | NoSuchMethodException unused) {
+                } catch (InvocationTargetException e) {
+                    Throwable targetException = e.getTargetException();
+                    if (targetException instanceof RuntimeException) {
+                        throw ((RuntimeException) targetException);
+                    }
+                    if (targetException instanceof Error) {
+                        throw ((Error) targetException);
+                    }
                     this.traversal = false;
                     throw new IllegalArgumentException(obj.getClass().getName() + " is not a valid type for traversal");
                 }
-            } catch (InvocationTargetException e) {
-                Throwable targetException = e.getTargetException();
-                if (targetException instanceof RuntimeException) {
-                    throw ((RuntimeException) targetException);
-                }
-                if (targetException instanceof Error) {
-                    throw ((Error) targetException);
-                }
+            } catch (IllegalAccessException | NoSuchMethodException unused) {
                 this.traversal = false;
                 throw new IllegalArgumentException(obj.getClass().getName() + " is not a valid type for traversal");
             }

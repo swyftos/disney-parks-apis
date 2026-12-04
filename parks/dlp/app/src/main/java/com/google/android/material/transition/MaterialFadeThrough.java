@@ -8,7 +8,7 @@ import androidx.annotation.Nullable;
 import androidx.transition.TransitionValues;
 import com.google.android.material.R;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class MaterialFadeThrough extends MaterialVisibility {
     private static final int DEFAULT_THEMED_DURATION_ATTR = R.attr.motionDurationLong1;
     private static final int DEFAULT_THEMED_EASING_ATTR = R.attr.motionEasingEmphasizedInterpolator;
@@ -35,17 +35,17 @@ public final class MaterialFadeThrough extends MaterialVisibility {
         return super.getSecondaryAnimatorProvider();
     }
 
-    @Override // com.google.android.material.transition.MaterialVisibility, androidx.transition.Transition
+    @Override // com.google.android.material.transition.MaterialVisibility
     public /* bridge */ /* synthetic */ boolean isSeekingSupported() {
         return super.isSeekingSupported();
     }
 
-    @Override // com.google.android.material.transition.MaterialVisibility, androidx.transition.Visibility
+    @Override // com.google.android.material.transition.MaterialVisibility
     public /* bridge */ /* synthetic */ Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
         return super.onAppear(viewGroup, view, transitionValues, transitionValues2);
     }
 
-    @Override // com.google.android.material.transition.MaterialVisibility, androidx.transition.Visibility
+    @Override // com.google.android.material.transition.MaterialVisibility
     public /* bridge */ /* synthetic */ Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
         return super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
     }

@@ -4,9 +4,9 @@ import java.io.EOFException;
 import java.io.IOException;
 import java.io.InputStream;
 import org.bouncycastle.util.Arrays;
-import org.bouncycastle.util.p190io.Streams;
+import org.bouncycastle.util.io.Streams;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class X25519PublicKeyParameters extends AsymmetricKeyParameter {
     public static final int KEY_SIZE = 32;
     private final byte[] data;

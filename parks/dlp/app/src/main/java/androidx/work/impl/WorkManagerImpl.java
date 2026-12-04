@@ -11,7 +11,6 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
 import androidx.arch.core.util.Function;
 import androidx.lifecycle.LiveData;
-import androidx.media3.common.C0740C;
 import androidx.work.Configuration;
 import androidx.work.ExistingPeriodicWorkPolicy;
 import androidx.work.ExistingWorkPolicy;
@@ -48,7 +47,7 @@ import java.util.List;
 import java.util.UUID;
 import kotlinx.coroutines.flow.Flow;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class WorkManagerImpl extends WorkManager {
     public static final int CONTENT_URI_TRIGGER_API_LEVEL = 24;
@@ -300,7 +299,7 @@ public class WorkManagerImpl extends WorkManager {
     @Override // androidx.work.WorkManager
     @NonNull
     public PendingIntent createCancelPendingIntent(@NonNull UUID uuid) {
-        return PendingIntent.getService(this.mContext, 0, SystemForegroundDispatcher.createCancelWorkIntent(this.mContext, uuid.toString()), Build.VERSION.SDK_INT >= 31 ? 167772160 : C0740C.BUFFER_FLAG_FIRST_SAMPLE);
+        return PendingIntent.getService(this.mContext, 0, SystemForegroundDispatcher.createCancelWorkIntent(this.mContext, uuid.toString()), Build.VERSION.SDK_INT >= 31 ? 167772160 : 134217728);
     }
 
     @Override // androidx.work.WorkManager
@@ -339,7 +338,6 @@ public class WorkManagerImpl extends WorkManager {
     @NonNull
     public LiveData<WorkInfo> getWorkInfoByIdLiveData(@NonNull UUID uuid) {
         return LiveDataUtils.dedupedMappedLiveDataFor(this.mWorkDatabase.workSpecDao().getWorkStatusPojoLiveDataForIds(Collections.singletonList(uuid.toString())), new Function() { // from class: androidx.work.impl.WorkManagerImpl.2
-            @Override // androidx.arch.core.util.Function
             public WorkInfo apply(List list) {
                 if (list == null || list.size() <= 0) {
                     return null;

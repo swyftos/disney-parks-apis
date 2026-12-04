@@ -7,9 +7,9 @@ import android.os.SystemClock;
 import android.util.Log;
 import android.view.MotionEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
-import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
+import androidx.profileinstaller.ProfileVerifier;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class UiObject {
     protected static final int FINGER_TOUCH_HALF_WIDTH = 20;
     private static final String LOG_TAG = "UiObject";
@@ -299,7 +299,7 @@ public class UiObject {
                 throw new UiObjectNotFoundException(getSelector().toString());
             }
             Bundle bundle = new Bundle();
-            bundle.putCharSequence(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, str);
+            bundle.putCharSequence("ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE", str);
             return accessibilityNodeInfoFindAccessibilityNodeInfo.performAction(2097152, bundle);
         }
         clearTextField();
@@ -321,12 +321,12 @@ public class UiObject {
             return;
         }
         Bundle bundle = new Bundle();
-        bundle.putInt(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_SELECTION_START_INT, 0);
-        bundle.putInt(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_SELECTION_END_INT, text.length());
+        bundle.putInt("ACTION_ARGUMENT_SELECTION_START_INT", 0);
+        bundle.putInt("ACTION_ARGUMENT_SELECTION_END_INT", text.length());
         if (!accessibilityNodeInfoFindAccessibilityNodeInfo.performAction(1)) {
             Log.w(LOG_TAG, "ACTION_FOCUS on text field failed.");
         }
-        if (!accessibilityNodeInfoFindAccessibilityNodeInfo.performAction(131072, bundle)) {
+        if (!accessibilityNodeInfoFindAccessibilityNodeInfo.performAction(ProfileVerifier.CompilationStatus.RESULT_CODE_ERROR_CACHE_FILE_EXISTS_BUT_CANNOT_BE_READ, bundle)) {
             Log.w(LOG_TAG, "ACTION_SET_SELECTION on text field failed.");
         }
         getInteractionController().sendKey(67, 0);

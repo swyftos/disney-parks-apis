@@ -3,8 +3,6 @@ package com.google.firebase.messaging;
 import android.content.Context;
 import android.util.Log;
 import androidx.collection.ArrayMap;
-import androidx.exifinterface.media.ExifInterface;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.TaskCompletionSource;
 import com.google.android.gms.tasks.Tasks;
@@ -24,7 +22,7 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class TopicsSubscriber {
     private static final long MAX_DELAY_SEC = TimeUnit.HOURS.toSeconds(8);
     private final Context context;
@@ -72,13 +70,15 @@ class TopicsSubscriber {
         this.syncExecutor = scheduledExecutorService;
     }
 
-    Task subscribeToTopic(String str) {
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public Task subscribeToTopic(String str) {
         Task taskScheduleTopicOperation = scheduleTopicOperation(TopicOperation.subscribe(str));
         startTopicsSyncIfNecessary();
         return taskScheduleTopicOperation;
     }
 
-    Task unsubscribeFromTopic(String str) {
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public Task unsubscribeFromTopic(String str) {
         Task taskScheduleTopicOperation = scheduleTopicOperation(TopicOperation.unsubscribe(str));
         startTopicsSyncIfNecessary();
         return taskScheduleTopicOperation;
@@ -167,7 +167,7 @@ class TopicsSubscriber {
                     ArrayDeque arrayDeque = (ArrayDeque) this.pendingOperations.get(strSerialize);
                     TaskCompletionSource taskCompletionSource = (TaskCompletionSource) arrayDeque.poll();
                     if (taskCompletionSource != null) {
-                        taskCompletionSource.setResult(null);
+                        taskCompletionSource.setResult((Object) null);
                     }
                     if (arrayDeque.isEmpty()) {
                         this.pendingOperations.remove(strSerialize);
@@ -191,7 +191,7 @@ class TopicsSubscriber {
                 } else {
                     b = -1;
                 }
-            } else if (operation.equals(ExifInterface.LATITUDE_SOUTH)) {
+            } else if (operation.equals("S")) {
                 b = 0;
             } else {
                 b = -1;
@@ -221,7 +221,7 @@ class TopicsSubscriber {
                 StringBuilder sb3 = new StringBuilder(strValueOf.length() + 24);
                 sb3.append("Unknown topic operation");
                 sb3.append(strValueOf);
-                sb3.append(InstructionFileId.DOT);
+                sb3.append(".");
                 Log.d(Constants.TAG, sb3.toString());
             }
             return true;

@@ -3,22 +3,21 @@ package androidx.emoji2.text;
 import android.content.Context;
 import androidx.annotation.NonNull;
 import androidx.core.os.TraceCompat;
-import androidx.lifecycle.DefaultLifecycleObserver;
-import androidx.lifecycle.Lifecycle;
-import androidx.lifecycle.LifecycleOwner;
-import androidx.lifecycle.ProcessLifecycleInitializer;
+import androidx.savedstate.DefaultLifecycleObserver;
+import androidx.savedstate.Lifecycle;
+import androidx.savedstate.LifecycleOwner;
+import androidx.savedstate.ProcessLifecycleInitializer;
 import androidx.startup.AppInitializer;
 import androidx.startup.Initializer;
 import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.ThreadPoolExecutor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class EmojiCompatInitializer implements Initializer<Boolean> {
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // androidx.startup.Initializer
     @NonNull
-    public Boolean create(@NonNull Context context) {
+    /* JADX INFO: renamed from: create, reason: merged with bridge method [inline-methods] */
+    public Boolean m254create(@NonNull Context context) {
         EmojiCompat.init(new BackgroundDefaultConfig(context));
         delayUntilFirstResume(context);
         return Boolean.TRUE;
@@ -27,7 +26,7 @@ public class EmojiCompatInitializer implements Initializer<Boolean> {
     void delayUntilFirstResume(Context context) {
         final Lifecycle lifecycle = ((LifecycleOwner) AppInitializer.getInstance(context).initializeComponent(ProcessLifecycleInitializer.class)).getLifecycle();
         lifecycle.addObserver(new DefaultLifecycleObserver() { // from class: androidx.emoji2.text.EmojiCompatInitializer.1
-            @Override // androidx.lifecycle.DefaultLifecycleObserver
+            @Override // androidx.savedstate.DefaultLifecycleObserver
             public void onResume(LifecycleOwner lifecycleOwner) {
                 EmojiCompatInitializer.this.loadEmojiCompatAfterDelay();
                 lifecycle.removeObserver(this);
@@ -39,7 +38,6 @@ public class EmojiCompatInitializer implements Initializer<Boolean> {
         ConcurrencyHelpers.mainHandlerAsync().postDelayed(new LoadEmojiCompatRunnable(), 500L);
     }
 
-    @Override // androidx.startup.Initializer
     @NonNull
     public List<Class<? extends Initializer<?>>> dependencies() {
         return Collections.singletonList(ProcessLifecycleInitializer.class);

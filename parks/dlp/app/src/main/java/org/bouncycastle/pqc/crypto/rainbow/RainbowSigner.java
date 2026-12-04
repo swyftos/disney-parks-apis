@@ -8,24 +8,20 @@ import org.bouncycastle.pqc.crypto.MessageSigner;
 import org.bouncycastle.pqc.crypto.rainbow.util.ComputeInField;
 import org.bouncycastle.pqc.crypto.rainbow.util.GF2Field;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class RainbowSigner implements MessageSigner {
-
-    /* JADX INFO: renamed from: cf */
-    private ComputeInField f4912cf = new ComputeInField();
+    private ComputeInField cf = new ComputeInField();
     RainbowKeyParameters key;
     private SecureRandom random;
     int signableDocumentLength;
-
-    /* JADX INFO: renamed from: x */
-    private short[] f4913x;
+    private short[] x;
 
     private short[] initSign(Layer[] layerArr, short[] sArr) {
         short[] sArr2 = new short[sArr.length];
-        short[] sArrMultiplyMatrix = this.f4912cf.multiplyMatrix(((RainbowPrivateKeyParameters) this.key).getInvA1(), this.f4912cf.addVect(((RainbowPrivateKeyParameters) this.key).getB1(), sArr));
+        short[] sArrMultiplyMatrix = this.cf.multiplyMatrix(((RainbowPrivateKeyParameters) this.key).getInvA1(), this.cf.addVect(((RainbowPrivateKeyParameters) this.key).getB1(), sArr));
         for (int i = 0; i < layerArr[0].getVi(); i++) {
-            this.f4913x[i] = (short) this.random.nextInt();
-            short[] sArr3 = this.f4913x;
+            this.x[i] = (short) this.random.nextInt();
+            short[] sArr3 = this.x;
             sArr3[i] = (short) (sArr3[i] & 255);
         }
         return sArrMultiplyMatrix;
@@ -73,7 +69,7 @@ public class RainbowSigner implements MessageSigner {
     public byte[] generateSignature(byte[] bArr) {
         Layer[] layers = ((RainbowPrivateKeyParameters) this.key).getLayers();
         int length = layers.length;
-        this.f4913x = new short[((RainbowPrivateKeyParameters) this.key).getInvA2().length];
+        this.x = new short[((RainbowPrivateKeyParameters) this.key).getInvA2().length];
         int viNext = layers[length - 1].getViNext();
         byte[] bArr2 = new byte[viNext];
         short[] sArrMakeMessageRepresentative = makeMessageRepresentative(bArr);
@@ -89,15 +85,15 @@ public class RainbowSigner implements MessageSigner {
                         sArr[i4] = sArrInitSign[i2];
                         i2++;
                     }
-                    short[] sArrSolveEquation = this.f4912cf.solveEquation(layers[i3].plugInVinegars(this.f4913x), sArr);
+                    short[] sArrSolveEquation = this.cf.solveEquation(layers[i3].plugInVinegars(this.x), sArr);
                     if (sArrSolveEquation == null) {
                         throw new Exception("LES is not solveable!");
                     }
                     for (int i5 = 0; i5 < sArrSolveEquation.length; i5++) {
-                        this.f4913x[layers[i3].getVi() + i5] = sArrSolveEquation[i5];
+                        this.x[layers[i3].getVi() + i5] = sArrSolveEquation[i5];
                     }
                 }
-                short[] sArrMultiplyMatrix = this.f4912cf.multiplyMatrix(((RainbowPrivateKeyParameters) this.key).getInvA2(), this.f4912cf.addVect(((RainbowPrivateKeyParameters) this.key).getB2(), this.f4913x));
+                short[] sArrMultiplyMatrix = this.cf.multiplyMatrix(((RainbowPrivateKeyParameters) this.key).getInvA2(), this.cf.addVect(((RainbowPrivateKeyParameters) this.key).getB2(), this.x));
                 for (int i6 = 0; i6 < viNext; i6++) {
                     bArr2[i6] = (byte) sArrMultiplyMatrix[i6];
                 }

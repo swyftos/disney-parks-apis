@@ -9,8 +9,8 @@ import kotlin.ResultKt;
 import kotlin.jvm.internal.SourceDebugExtension;
 import kotlinx.coroutines.CancellableContinuation;
 
-/* JADX INFO: loaded from: classes2.dex */
-@Metadata(m1835d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002H\n¢\u0006\u0002\b\u0003"}, m1836d2 = {"<anonymous>", "", "R", "run"}, m1837k = 3, m1838mv = {1, 8, 0}, m1840xi = SyslogConstants.LOG_LOCAL6)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002H\n¢\u0006\u0002\b\u0003"}, d2 = {"<anonymous>", "", "R", "run"}, k = 3, mv = {1, 8, 0}, xi = SyslogConstants.LOG_LOCAL6)
 @SourceDebugExtension({"SMAP\nListenableFuture.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ListenableFuture.kt\nandroidx/work/ListenableFutureKt$await$2$1\n*L\n1#1,91:1\n*E\n"})
 public final class ListenableFutureKt$await$2$1 implements Runnable {
     final /* synthetic */ CancellableContinuation $cancellableContinuation;
@@ -25,8 +25,8 @@ public final class ListenableFutureKt$await$2$1 implements Runnable {
     public final void run() {
         try {
             CancellableContinuation cancellableContinuation = this.$cancellableContinuation;
-            Result.Companion companion = Result.INSTANCE;
-            cancellableContinuation.resumeWith(Result.m5277constructorimpl(this.$this_await.get()));
+            Result.Companion companion = Result.Companion;
+            cancellableContinuation.resumeWith(Result.constructor-impl(this.$this_await.get()));
         } catch (Throwable th) {
             Throwable cause = th.getCause();
             if (cause == null) {
@@ -37,8 +37,8 @@ public final class ListenableFutureKt$await$2$1 implements Runnable {
                 return;
             }
             CancellableContinuation cancellableContinuation2 = this.$cancellableContinuation;
-            Result.Companion companion2 = Result.INSTANCE;
-            cancellableContinuation2.resumeWith(Result.m5277constructorimpl(ResultKt.createFailure(cause)));
+            Result.Companion companion2 = Result.Companion;
+            cancellableContinuation2.resumeWith(Result.constructor-impl(ResultKt.createFailure(cause)));
         }
     }
 }

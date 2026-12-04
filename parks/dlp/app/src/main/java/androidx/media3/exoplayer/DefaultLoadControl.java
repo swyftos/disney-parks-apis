@@ -1,6 +1,6 @@
 package androidx.media3.exoplayer;
 
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.Timeline;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.Log;
@@ -16,7 +16,7 @@ import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.util.HashMap;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public class DefaultLoadControl implements LoadControl {
     public static final int DEFAULT_AUDIO_BUFFER_SIZE = 13107200;
@@ -53,7 +53,7 @@ public class DefaultLoadControl implements LoadControl {
         private int minBufferMs = 50000;
         private int maxBufferMs = 50000;
         private int bufferForPlaybackMs = DefaultLoadControl.DEFAULT_BUFFER_FOR_PLAYBACK_MS;
-        private int bufferForPlaybackAfterRebufferMs = 5000;
+        private int bufferForPlaybackAfterRebufferMs = DefaultLoadControl.DEFAULT_BUFFER_FOR_PLAYBACK_AFTER_REBUFFER_MS;
         private int targetBufferBytes = -1;
         private boolean prioritizeTimeOverSizeThresholds = false;
         private int backBufferDurationMs = 0;
@@ -115,7 +115,7 @@ public class DefaultLoadControl implements LoadControl {
     }
 
     public DefaultLoadControl() {
-        this(new DefaultAllocator(true, 65536), 50000, 50000, DEFAULT_BUFFER_FOR_PLAYBACK_MS, 5000, -1, false, 0, false);
+        this(new DefaultAllocator(true, 65536), 50000, 50000, DEFAULT_BUFFER_FOR_PLAYBACK_MS, DEFAULT_BUFFER_FOR_PLAYBACK_AFTER_REBUFFER_MS, -1, false, 0, false);
     }
 
     protected DefaultLoadControl(DefaultAllocator defaultAllocator, int i, int i2, int i3, int i4, int i5, boolean z, int i6, boolean z2) {
@@ -207,7 +207,7 @@ public class DefaultLoadControl implements LoadControl {
             }
             playerLoadingState.isLoading = z;
             if (!z && j < 500000) {
-                Log.m230w("DefaultLoadControl", "Target buffer size reached with less than 500ms of buffered media data.");
+                Log.w("DefaultLoadControl", "Target buffer size reached with less than 500ms of buffered media data.");
             }
         } else if (j >= this.maxBufferUs || z2) {
             playerLoadingState.isLoading = false;
@@ -220,7 +220,7 @@ public class DefaultLoadControl implements LoadControl {
         long playoutDurationForMediaDuration = Util.getPlayoutDurationForMediaDuration(parameters.bufferedDurationUs, parameters.playbackSpeed);
         long jMin = parameters.rebuffering ? this.bufferForPlaybackAfterRebufferUs : this.bufferForPlaybackUs;
         long j = parameters.targetLiveOffsetUs;
-        if (j != C0740C.TIME_UNSET) {
+        if (j != C.TIME_UNSET) {
             jMin = Math.min(j / 2, jMin);
         }
         return jMin <= 0 || playoutDurationForMediaDuration >= jMin || (!this.prioritizeTimeOverSizeThresholds && this.allocator.getTotalBytesAllocated() >= calculateTotalTargetBufferBytes());

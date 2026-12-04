@@ -1,9 +1,8 @@
 package com.google.android.gms.internal.mlkit_common;
 
-import com.urbanairship.json.matchers.ArrayContainsMatcher;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzal extends zzaf {
     static final zzaf zza = new zzal(new Object[0], 0);
     final transient Object[] zzb;
@@ -16,7 +15,7 @@ final class zzal extends zzaf {
 
     @Override // java.util.List
     public final Object get(int i) {
-        zzt.zza(i, this.zzc, ArrayContainsMatcher.INDEX_KEY);
+        zzt.zza(i, this.zzc, "index");
         Object obj = this.zzb[i];
         Objects.requireNonNull(obj);
         return obj;

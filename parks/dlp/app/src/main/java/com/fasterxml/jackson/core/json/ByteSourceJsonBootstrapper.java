@@ -6,12 +6,12 @@ import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.core.ObjectCodec;
 import com.fasterxml.jackson.core.format.InputAccessor;
 import com.fasterxml.jackson.core.format.MatchStrength;
-import com.fasterxml.jackson.core.p028io.IOContext;
-import com.fasterxml.jackson.core.p028io.MergedStream;
-import com.fasterxml.jackson.core.p028io.UTF32Reader;
+import com.fasterxml.jackson.core.io.IOContext;
+import com.fasterxml.jackson.core.io.MergedStream;
+import com.fasterxml.jackson.core.io.UTF32Reader;
 import com.fasterxml.jackson.core.sym.ByteQuadsCanonicalizer;
 import com.fasterxml.jackson.core.sym.CharsToNameCanonicalizer;
-import com.google.common.base.Ascii;
+import com.fasterxml.jackson.dataformat.cbor.CBORConstants;
 import java.io.ByteArrayInputStream;
 import java.io.CharConversionException;
 import java.io.DataInput;
@@ -20,7 +20,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.Reader;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class ByteSourceJsonBootstrapper {
     public static final byte UTF8_BOM_1 = -17;
     public static final byte UTF8_BOM_2 = -69;
@@ -71,7 +71,7 @@ public final class ByteSourceJsonBootstrapper {
         if (ensureLoaded(4)) {
             byte[] bArr = this._inputBuffer;
             int i2 = this._inputPtr;
-            int i3 = (bArr[i2 + 3] & 255) | (bArr[i2] << Ascii.CAN) | ((bArr[i2 + 1] & 255) << 16) | ((bArr[i2 + 2] & 255) << 8);
+            int i3 = (bArr[i2 + 3] & CBORConstants.BYTE_BREAK) | (bArr[i2] << 24) | ((bArr[i2 + 1] & CBORConstants.BYTE_BREAK) << 16) | ((bArr[i2 + 2] & CBORConstants.BYTE_BREAK) << 8);
             if (!handleBOM(i3) && !checkUTF32(i3) && !checkUTF16(i3 >>> 16)) {
                 jsonEncoding = JsonEncoding.UTF8;
             } else {
@@ -98,7 +98,7 @@ public final class ByteSourceJsonBootstrapper {
             if (ensureLoaded(2)) {
                 byte[] bArr2 = this._inputBuffer;
                 int i4 = this._inputPtr;
-                if (checkUTF16((bArr2[i4 + 1] & 255) | ((bArr2[i4] & 255) << 8))) {
+                if (checkUTF16((bArr2[i4 + 1] & CBORConstants.BYTE_BREAK) | ((bArr2[i4] & CBORConstants.BYTE_BREAK) << 8))) {
                     i = this._bytesPerChar;
                     if (i != 1) {
                         jsonEncoding = JsonEncoding.UTF8;
@@ -265,7 +265,7 @@ public final class ByteSourceJsonBootstrapper {
 
     private static int skipSpace(InputAccessor inputAccessor, byte b) throws IOException {
         while (true) {
-            int i = b & 255;
+            int i = b & CBORConstants.BYTE_BREAK;
             if (i != 32 && i != 13 && i != 10 && i != 9) {
                 return i;
             }

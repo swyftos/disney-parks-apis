@@ -16,7 +16,7 @@ import androidx.media3.decoder.CryptoInfo;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class SynchronousMediaCodecAdapter implements MediaCodecAdapter {
     private final MediaCodec codec;
@@ -29,10 +29,11 @@ public final class SynchronousMediaCodecAdapter implements MediaCodecAdapter {
     }
 
     public static class Factory implements MediaCodecAdapter.Factory {
+        /* JADX WARN: Multi-variable type inference failed */
         @Override // androidx.media3.exoplayer.mediacodec.MediaCodecAdapter.Factory
         public MediaCodecAdapter createAdapter(MediaCodecAdapter.Configuration configuration) throws Throwable {
             MediaCodec mediaCodec = null;
-            byte b = 0;
+            Object[] objArr = 0;
             try {
                 MediaCodec mediaCodecCreateCodec = createCodec(configuration);
                 try {

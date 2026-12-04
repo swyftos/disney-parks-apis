@@ -3,7 +3,7 @@ package androidx.camera.core;
 import android.graphics.Matrix;
 import android.graphics.Rect;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class AutoValue_SurfaceRequest_TransformationInfo extends SurfaceRequest.TransformationInfo {
     private final Rect getCropRect;
     private final int getRotationDegrees;

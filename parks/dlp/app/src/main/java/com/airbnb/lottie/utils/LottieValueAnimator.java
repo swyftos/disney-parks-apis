@@ -4,19 +4,18 @@ import android.view.Choreographer;
 import androidx.annotation.FloatRange;
 import androidx.annotation.MainThread;
 import androidx.annotation.VisibleForTesting;
-import androidx.camera.video.AudioStats;
-import com.airbnb.lottie.C1806L;
+import com.airbnb.lottie.L;
 import com.airbnb.lottie.LottieComposition;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import com.brentvatne.exoplayer.ReactExoplayerView;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class LottieValueAnimator extends BaseLottieAnimator implements Choreographer.FrameCallback {
     private LottieComposition composition;
     private float speed = 1.0f;
     private boolean speedReversedForRepeatMode = false;
     private long lastFrameTimeNs = 0;
-    private float frameRaw = BitmapDescriptorFactory.HUE_RED;
-    private float frame = BitmapDescriptorFactory.HUE_RED;
+    private float frameRaw = 0.0f;
+    private float frame = 0.0f;
     private int repeatCount = 0;
     private float minFrame = -2.1474836E9f;
     private float maxFrame = 2.1474836E9f;
@@ -30,20 +29,23 @@ public class LottieValueAnimator extends BaseLottieAnimator implements Choreogra
         return Float.valueOf(getAnimatedValueAbsolute());
     }
 
-    @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d)
+    @FloatRange(from = 0.0d, to = ReactExoplayerView.DEFAULT_MAX_HEAP_ALLOCATION_PERCENT)
     public float getAnimatedValueAbsolute() {
         LottieComposition lottieComposition = this.composition;
-        return lottieComposition == null ? BitmapDescriptorFactory.HUE_RED : (this.frame - lottieComposition.getStartFrame()) / (this.composition.getEndFrame() - this.composition.getStartFrame());
+        if (lottieComposition == null) {
+            return 0.0f;
+        }
+        return (this.frame - lottieComposition.getStartFrame()) / (this.composition.getEndFrame() - this.composition.getStartFrame());
     }
 
     @Override // android.animation.ValueAnimator
-    @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d)
+    @FloatRange(from = 0.0d, to = ReactExoplayerView.DEFAULT_MAX_HEAP_ALLOCATION_PERCENT)
     public float getAnimatedFraction() {
         float minFrame;
         float maxFrame;
         float minFrame2;
         if (this.composition == null) {
-            return BitmapDescriptorFactory.HUE_RED;
+            return 0.0f;
         }
         if (isReversed()) {
             minFrame = getMaxFrame() - this.frame;
@@ -85,8 +87,8 @@ public class LottieValueAnimator extends BaseLottieAnimator implements Choreogra
         if (this.composition == null || !isRunning()) {
             return;
         }
-        if (C1806L.isTraceEnabled()) {
-            C1806L.beginSection("LottieValueAnimator#doFrame");
+        if (L.isTraceEnabled()) {
+            L.beginSection("LottieValueAnimator#doFrame");
         }
         long j2 = this.lastFrameTimeNs;
         float frameDurationNs = (j2 != 0 ? j - j2 : 0L) / getFrameDurationNs();
@@ -109,7 +111,7 @@ public class LottieValueAnimator extends BaseLottieAnimator implements Choreogra
         }
         if (!zContains) {
             if (getRepeatCount() != -1 && this.repeatCount >= getRepeatCount()) {
-                float minFrame = this.speed < BitmapDescriptorFactory.HUE_RED ? getMinFrame() : getMaxFrame();
+                float minFrame = this.speed < 0.0f ? getMinFrame() : getMaxFrame();
                 this.frameRaw = minFrame;
                 this.frame = minFrame;
                 removeFrameCallback();
@@ -129,8 +131,8 @@ public class LottieValueAnimator extends BaseLottieAnimator implements Choreogra
             }
         }
         verifyFrame();
-        if (C1806L.isTraceEnabled()) {
-            C1806L.endSection("LottieValueAnimator#doFrame");
+        if (L.isTraceEnabled()) {
+            L.endSection("LottieValueAnimator#doFrame");
         }
     }
 
@@ -157,8 +159,8 @@ public class LottieValueAnimator extends BaseLottieAnimator implements Choreogra
             setMinAndMaxFrames((int) lottieComposition.getStartFrame(), (int) lottieComposition.getEndFrame());
         }
         float f = this.frame;
-        this.frame = BitmapDescriptorFactory.HUE_RED;
-        this.frameRaw = BitmapDescriptorFactory.HUE_RED;
+        this.frame = 0.0f;
+        this.frameRaw = 0.0f;
         setFrame((int) f);
         notifyUpdate();
     }
@@ -268,13 +270,13 @@ public class LottieValueAnimator extends BaseLottieAnimator implements Choreogra
     }
 
     private boolean isReversed() {
-        return getSpeed() < BitmapDescriptorFactory.HUE_RED;
+        return getSpeed() < 0.0f;
     }
 
     public float getMinFrame() {
         LottieComposition lottieComposition = this.composition;
         if (lottieComposition == null) {
-            return BitmapDescriptorFactory.HUE_RED;
+            return 0.0f;
         }
         float f = this.minFrame;
         return f == -2.1474836E9f ? lottieComposition.getStartFrame() : f;
@@ -283,7 +285,7 @@ public class LottieValueAnimator extends BaseLottieAnimator implements Choreogra
     public float getMaxFrame() {
         LottieComposition lottieComposition = this.composition;
         if (lottieComposition == null) {
-            return BitmapDescriptorFactory.HUE_RED;
+            return 0.0f;
         }
         float f = this.maxFrame;
         return f == 2.1474836E9f ? lottieComposition.getEndFrame() : f;

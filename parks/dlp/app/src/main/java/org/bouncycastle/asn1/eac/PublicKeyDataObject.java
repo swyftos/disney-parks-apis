@@ -4,7 +4,7 @@ import org.bouncycastle.asn1.ASN1Object;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.asn1.ASN1Sequence;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class PublicKeyDataObject extends ASN1Object {
     public static PublicKeyDataObject getInstance(Object obj) {
         if (obj instanceof PublicKeyDataObject) {
@@ -14,7 +14,7 @@ public abstract class PublicKeyDataObject extends ASN1Object {
             return null;
         }
         ASN1Sequence aSN1Sequence = ASN1Sequence.getInstance(obj);
-        return ASN1ObjectIdentifier.getInstance(aSN1Sequence.getObjectAt(0)).m1988on(EACObjectIdentifiers.id_TA_ECDSA) ? new ECDSAPublicKey(aSN1Sequence) : new RSAPublicKey(aSN1Sequence);
+        return ASN1ObjectIdentifier.getInstance(aSN1Sequence.getObjectAt(0)).on(EACObjectIdentifiers.id_TA_ECDSA) ? new ECDSAPublicKey(aSN1Sequence) : new RSAPublicKey(aSN1Sequence);
     }
 
     public abstract ASN1ObjectIdentifier getUsage();

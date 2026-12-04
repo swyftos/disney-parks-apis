@@ -4,9 +4,8 @@ import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
 import android.view.animation.PathInterpolator;
 import androidx.annotation.ColorInt;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class GradientProtection extends Protection {
     private static final float[] ALPHAS;
     private int mColor;
@@ -18,7 +17,7 @@ public class GradientProtection extends Protection {
     static {
         float[] fArr = new float[100];
         ALPHAS = fArr;
-        PathInterpolator pathInterpolator = new PathInterpolator(0.42f, BitmapDescriptorFactory.HUE_RED, 0.58f, 1.0f);
+        PathInterpolator pathInterpolator = new PathInterpolator(0.42f, 0.0f, 0.58f, 1.0f);
         int length = fArr.length - 1;
         for (int i = length; i >= 0; i--) {
             ALPHAS[i] = pathInterpolator.getInterpolation((length - i) / length);
@@ -92,7 +91,7 @@ public class GradientProtection extends Protection {
     }
 
     public void setScale(float f) {
-        if (f < BitmapDescriptorFactory.HUE_RED) {
+        if (f < 0.0f) {
             throw new IllegalArgumentException("Scale must not be negative.");
         }
         this.mScale = f;

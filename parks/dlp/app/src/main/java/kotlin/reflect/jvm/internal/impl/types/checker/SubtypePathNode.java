@@ -3,14 +3,14 @@ package kotlin.reflect.jvm.internal.impl.types.checker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.reflect.jvm.internal.impl.types.KotlinType;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class SubtypePathNode {
     private final SubtypePathNode previous;
     private final KotlinType type;
 
-    public SubtypePathNode(KotlinType type, SubtypePathNode subtypePathNode) {
-        Intrinsics.checkNotNullParameter(type, "type");
-        this.type = type;
+    public SubtypePathNode(KotlinType kotlinType, SubtypePathNode subtypePathNode) {
+        Intrinsics.checkNotNullParameter(kotlinType, "type");
+        this.type = kotlinType;
         this.previous = subtypePathNode;
     }
 

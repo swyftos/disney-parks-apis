@@ -4,13 +4,12 @@ import android.app.Activity;
 import androidx.annotation.NonNull;
 import com.google.android.gms.common.annotation.KeepForSdk;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @KeepForSdk
 public abstract class ActivityLifecycleObserver {
     @NonNull
     @KeepForSdk
-    /* JADX INFO: renamed from: of */
-    public static final ActivityLifecycleObserver m1440of(@NonNull Activity activity) {
+    public static final ActivityLifecycleObserver of(@NonNull Activity activity) {
         return new zab(zaa.zaa(activity));
     }
 

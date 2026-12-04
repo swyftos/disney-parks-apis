@@ -1,21 +1,16 @@
 package androidx.test.core.view;
 
 import android.view.MotionEvent;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class PointerCoordsBuilder {
     private float orientation;
     private float toolMajor;
     private float toolMinor;
     private float touchMajor;
     private float touchMinor;
-
-    /* JADX INFO: renamed from: x */
-    private float f157x = BitmapDescriptorFactory.HUE_RED;
-
-    /* JADX INFO: renamed from: y */
-    private float f158y = BitmapDescriptorFactory.HUE_RED;
+    private float x = 0.0f;
+    private float y = 0.0f;
     private float pressure = 1.0f;
     private float size = 1.0f;
 
@@ -27,8 +22,8 @@ public class PointerCoordsBuilder {
     }
 
     public PointerCoordsBuilder setCoords(float f, float f2) {
-        this.f157x = f;
-        this.f158y = f2;
+        this.x = f;
+        this.y = f2;
         return this;
     }
 
@@ -61,8 +56,8 @@ public class PointerCoordsBuilder {
 
     public MotionEvent.PointerCoords build() {
         MotionEvent.PointerCoords pointerCoords = new MotionEvent.PointerCoords();
-        pointerCoords.x = this.f157x;
-        pointerCoords.y = this.f158y;
+        pointerCoords.x = this.x;
+        pointerCoords.y = this.y;
         pointerCoords.pressure = this.pressure;
         pointerCoords.size = this.size;
         pointerCoords.touchMajor = this.touchMajor;

@@ -1,16 +1,11 @@
 package com.urbanairship.android.layout.environment;
 
-import androidx.camera.video.AudioStats;
-import ch.qos.logback.core.CoreConstants;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
+import com.tagcommander.lib.p000serverside.ETCPaymentMethod;
 import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonList;
 import com.urbanairship.json.JsonMap;
 import com.urbanairship.json.JsonPredicate;
-import com.urbanairship.json.JsonSerializable;
 import com.urbanairship.json.JsonValue;
-import com.urbanairship.json.matchers.ExactValueMatcher;
 import kotlin.Metadata;
 import kotlin.UInt;
 import kotlin.ULong;
@@ -22,8 +17,8 @@ import kotlin.reflect.KClass;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0003\b\u0080\b\u0018\u0000 \u001c2\u00020\u0001:\u0001\u001cB)\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0005\u0012\u0006\u0010\u0007\u001a\u00020\b¢\u0006\u0002\u0010\tJ\t\u0010\u0011\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0012\u001a\u00020\u0005HÆ\u0003J\u000b\u0010\u0013\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\t\u0010\u0014\u001a\u00020\bHÆ\u0003J3\u0010\u0015\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u00052\b\b\u0002\u0010\u0007\u001a\u00020\bHÆ\u0001J\u0013\u0010\u0016\u001a\u00020\u00172\b\u0010\u0018\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u0019\u001a\u00020\u001aHÖ\u0001J\t\u0010\u001b\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0011\u0010\u0007\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0013\u0010\u0006\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u000f¨\u0006\u001d"}, m1836d2 = {"Lcom/urbanairship/android/layout/environment/ThomasStateTrigger;", "", "id", "", "triggerWhenStateMatches", "Lcom/urbanairship/json/JsonPredicate;", "resetWhenStateMatches", "onTrigger", "Lcom/urbanairship/android/layout/environment/TriggerActions;", "(Ljava/lang/String;Lcom/urbanairship/json/JsonPredicate;Lcom/urbanairship/json/JsonPredicate;Lcom/urbanairship/android/layout/environment/TriggerActions;)V", "getId", "()Ljava/lang/String;", "getOnTrigger", "()Lcom/urbanairship/android/layout/environment/TriggerActions;", "getResetWhenStateMatches", "()Lcom/urbanairship/json/JsonPredicate;", "getTriggerWhenStateMatches", "component1", "component2", "component3", "component4", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "hashCode", "", "toString", "Companion", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
+@Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0003\b\u0080\b\u0018\u0000 \u001c2\u00020\u0001:\u0001\u001cB)\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0005\u0012\u0006\u0010\u0007\u001a\u00020\b¢\u0006\u0002\u0010\tJ\t\u0010\u0011\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0012\u001a\u00020\u0005HÆ\u0003J\u000b\u0010\u0013\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\t\u0010\u0014\u001a\u00020\bHÆ\u0003J3\u0010\u0015\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u00052\b\b\u0002\u0010\u0007\u001a\u00020\bHÆ\u0001J\u0013\u0010\u0016\u001a\u00020\u00172\b\u0010\u0018\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u0019\u001a\u00020\u001aHÖ\u0001J\t\u0010\u001b\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0011\u0010\u0007\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0013\u0010\u0006\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u000f¨\u0006\u001d"}, d2 = {"Lcom/urbanairship/android/layout/environment/ThomasStateTrigger;", "", "id", "", "triggerWhenStateMatches", "Lcom/urbanairship/json/JsonPredicate;", "resetWhenStateMatches", "onTrigger", "Lcom/urbanairship/android/layout/environment/TriggerActions;", "(Ljava/lang/String;Lcom/urbanairship/json/JsonPredicate;Lcom/urbanairship/json/JsonPredicate;Lcom/urbanairship/android/layout/environment/TriggerActions;)V", "getId", "()Ljava/lang/String;", "getOnTrigger", "()Lcom/urbanairship/android/layout/environment/TriggerActions;", "getResetWhenStateMatches", "()Lcom/urbanairship/json/JsonPredicate;", "getTriggerWhenStateMatches", "component1", "component2", "component3", "component4", "copy", "equals", "", ETCPaymentMethod.OTHER, "hashCode", "", "toString", "Companion", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 public final /* data */ class ThomasStateTrigger {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -101,17 +96,17 @@ public final /* data */ class ThomasStateTrigger {
 
     @NotNull
     public String toString() {
-        return "ThomasStateTrigger(id=" + this.id + ", triggerWhenStateMatches=" + this.triggerWhenStateMatches + ", resetWhenStateMatches=" + this.resetWhenStateMatches + ", onTrigger=" + this.onTrigger + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+        return "ThomasStateTrigger(id=" + this.id + ", triggerWhenStateMatches=" + this.triggerWhenStateMatches + ", resetWhenStateMatches=" + this.resetWhenStateMatches + ", onTrigger=" + this.onTrigger + ')';
     }
 
-    public ThomasStateTrigger(@NotNull String id, @NotNull JsonPredicate triggerWhenStateMatches, @Nullable JsonPredicate jsonPredicate, @NotNull TriggerActions onTrigger) {
-        Intrinsics.checkNotNullParameter(id, "id");
-        Intrinsics.checkNotNullParameter(triggerWhenStateMatches, "triggerWhenStateMatches");
-        Intrinsics.checkNotNullParameter(onTrigger, "onTrigger");
-        this.id = id;
-        this.triggerWhenStateMatches = triggerWhenStateMatches;
-        this.resetWhenStateMatches = jsonPredicate;
-        this.onTrigger = onTrigger;
+    public ThomasStateTrigger(@NotNull String str, @NotNull JsonPredicate jsonPredicate, @Nullable JsonPredicate jsonPredicate2, @NotNull TriggerActions triggerActions) {
+        Intrinsics.checkNotNullParameter(str, "id");
+        Intrinsics.checkNotNullParameter(jsonPredicate, "triggerWhenStateMatches");
+        Intrinsics.checkNotNullParameter(triggerActions, "onTrigger");
+        this.id = str;
+        this.triggerWhenStateMatches = jsonPredicate;
+        this.resetWhenStateMatches = jsonPredicate2;
+        this.onTrigger = triggerActions;
     }
 
     public /* synthetic */ ThomasStateTrigger(String str, JsonPredicate jsonPredicate, JsonPredicate jsonPredicate2, TriggerActions triggerActions, int i, DefaultConstructorMarker defaultConstructorMarker) {
@@ -138,7 +133,7 @@ public final /* data */ class ThomasStateTrigger {
         return this.onTrigger;
     }
 
-    @Metadata(m1835d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006¨\u0006\u0007"}, m1836d2 = {"Lcom/urbanairship/android/layout/environment/ThomasStateTrigger$Companion;", "", "()V", "fromJson", "Lcom/urbanairship/android/layout/environment/ThomasStateTrigger;", "json", "Lcom/urbanairship/json/JsonMap;", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006¨\u0006\u0007"}, d2 = {"Lcom/urbanairship/android/layout/environment/ThomasStateTrigger$Companion;", "", "()V", "fromJson", "Lcom/urbanairship/android/layout/environment/ThomasStateTrigger;", "json", "Lcom/urbanairship/json/JsonMap;", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     @SourceDebugExtension({"SMAP\nThomasStateTrigger.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ThomasStateTrigger.kt\ncom/urbanairship/android/layout/environment/ThomasStateTrigger$Companion\n+ 2 JsonExtensions.kt\ncom/urbanairship/json/JsonExtensionsKt\n*L\n1#1,41:1\n44#2,15:42\n44#2,15:57\n44#2,15:72\n*S KotlinDebug\n*F\n+ 1 ThomasStateTrigger.kt\ncom/urbanairship/android/layout/environment/ThomasStateTrigger$Companion\n*L\n22#1:42,15\n23#1:57,15\n25#1:72,15\n*E\n"})
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
@@ -148,6 +143,7 @@ public final /* data */ class ThomasStateTrigger {
         private Companion() {
         }
 
+        /* JADX INFO: Thrown type has an unknown type hierarchy: com.urbanairship.json.JsonException */
         /* JADX WARN: Code duplicated, block: B:101:0x0293  */
         /* JADX WARN: Code duplicated, block: B:103:0x0299  */
         /* JADX WARN: Code duplicated, block: B:104:0x029d  */
@@ -195,15 +191,15 @@ public final /* data */ class ThomasStateTrigger {
             TriggerActions.Companion companion;
             JsonValue jsonValue2;
             KClass orCreateKotlinClass;
-            JsonSerializable jsonValue3;
+            JsonValue jsonValue3;
             JsonMap jsonMapOptMap;
-            JsonSerializable jsonSerializableOptList;
-            Object objOptString;
-            Object objOptString2;
+            JsonList jsonListOptList;
+            String strOptString2;
+            String strOptString3;
             Intrinsics.checkNotNullParameter(json, "json");
             JsonValue jsonValue4 = json.get("identifier");
             if (jsonValue4 == null) {
-                throw new JsonException("Missing required field: 'identifier" + CoreConstants.SINGLE_QUOTE_CHAR);
+                throw new JsonException("Missing required field: 'identifier'");
             }
             KClass orCreateKotlinClass2 = Reflection.getOrCreateKotlinClass(String.class);
             if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(String.class))) {
@@ -221,40 +217,40 @@ public final /* data */ class ThomasStateTrigger {
             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                 strOptString = (String) Long.valueOf(jsonValue4.getLong(0L));
             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                strOptString = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue4.getLong(0L)));
+                strOptString = (String) ULong.box-impl(ULong.constructor-impl(jsonValue4.getLong(0L)));
             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                strOptString = (String) Double.valueOf(jsonValue4.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                strOptString = (String) Double.valueOf(jsonValue4.getDouble(0.0d));
             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                strOptString = (String) Float.valueOf(jsonValue4.getFloat(BitmapDescriptorFactory.HUE_RED));
+                strOptString = (String) Float.valueOf(jsonValue4.getFloat(0.0f));
             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class))) {
                 strOptString = (String) Integer.valueOf(jsonValue4.getInt(0));
             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                strOptString = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue4.getInt(0)));
+                strOptString = (String) UInt.box-impl(UInt.constructor-impl(jsonValue4.getInt(0)));
             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                Object objOptList = jsonValue4.optList();
-                if (objOptList == null) {
+                JsonList jsonListOptList2 = jsonValue4.optList();
+                if (jsonListOptList2 == null) {
                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                 }
-                strOptString = (String) objOptList;
+                strOptString = (String) jsonListOptList2;
             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                Object objOptMap = jsonValue4.optMap();
-                if (objOptMap == null) {
+                JsonMap jsonMapOptMap2 = jsonValue4.optMap();
+                if (jsonMapOptMap2 == null) {
                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                 }
-                strOptString = (String) objOptMap;
+                strOptString = (String) jsonMapOptMap2;
             } else {
                 if (!Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                    throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'identifier" + CoreConstants.SINGLE_QUOTE_CHAR);
+                    throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'identifier'");
                 }
-                Object jsonValue5 = jsonValue4.getJsonValue();
+                String jsonValue5 = jsonValue4.toJsonValue();
                 if (jsonValue5 == null) {
                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                 }
-                strOptString = (String) jsonValue5;
+                strOptString = jsonValue5;
             }
             JsonValue jsonValue6 = json.get("trigger_when_state_matches");
             if (jsonValue6 == null) {
-                throw new JsonException("Missing required field: 'trigger_when_state_matches" + CoreConstants.SINGLE_QUOTE_CHAR);
+                throw new JsonException("Missing required field: 'trigger_when_state_matches'");
             }
             KClass orCreateKotlinClass3 = Reflection.getOrCreateKotlinClass(JsonValue.class);
             if (!Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(String.class)) && !Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
@@ -266,24 +262,24 @@ public final /* data */ class ThomasStateTrigger {
                 } else {
                     str = "' for field '";
                     if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                        jsonValue = (JsonValue) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue6.getLong(0L)));
+                        jsonValue = (JsonValue) ULong.box-impl(ULong.constructor-impl(jsonValue6.getLong(0L)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        jsonValue = (JsonValue) Double.valueOf(jsonValue6.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        jsonValue = (JsonValue) Double.valueOf(jsonValue6.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                        jsonValue = (JsonValue) Float.valueOf(jsonValue6.getFloat(BitmapDescriptorFactory.HUE_RED));
+                        jsonValue = (JsonValue) Float.valueOf(jsonValue6.getFloat(0.0f));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.class))) {
                         jsonValue = (JsonValue) Integer.valueOf(jsonValue6.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                        jsonValue = (JsonValue) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue6.getInt(0)));
+                        jsonValue = (JsonValue) UInt.box-impl(UInt.constructor-impl(jsonValue6.getInt(0)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                         jsonValue = (JsonValue) jsonValue6.optList();
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
                         jsonValue = (JsonValue) jsonValue6.optMap();
                     } else {
                         if (!Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                            throw new JsonException("Invalid type '" + JsonValue.class.getSimpleName() + str + "trigger_when_state_matches" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Invalid type '" + JsonValue.class.getSimpleName() + str + "trigger_when_state_matches'");
                         }
-                        jsonValue = jsonValue6.getJsonValue();
+                        jsonValue = jsonValue6.toJsonValue();
                     }
                 }
                 jsonPredicate = JsonPredicate.parse(jsonValue);
@@ -292,41 +288,41 @@ public final /* data */ class ThomasStateTrigger {
                 companion = TriggerActions.INSTANCE;
                 jsonValue2 = json.get("on_trigger");
                 if (jsonValue2 != null) {
-                    throw new JsonException("Missing required field: 'on_trigger" + CoreConstants.SINGLE_QUOTE_CHAR);
+                    throw new JsonException("Missing required field: 'on_trigger'");
                 }
                 orCreateKotlinClass = Reflection.getOrCreateKotlinClass(JsonMap.class);
                 if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(String.class))) {
-                    objOptString2 = jsonValue2.optString();
-                    if (objOptString2 != null) {
+                    strOptString3 = jsonValue2.optString();
+                    if (strOptString3 != null) {
                         throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonMap");
                     }
-                    jsonMapOptMap = (JsonMap) objOptString2;
+                    jsonMapOptMap = (JsonMap) strOptString3;
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
-                    objOptString = jsonValue2.optString();
-                    if (objOptString != null) {
+                    strOptString2 = jsonValue2.optString();
+                    if (strOptString2 != null) {
                         throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonMap");
                     }
-                    jsonMapOptMap = (JsonMap) objOptString;
+                    jsonMapOptMap = (JsonMap) strOptString2;
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
                     jsonMapOptMap = (JsonMap) Boolean.valueOf(jsonValue2.getBoolean(false));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                     jsonMapOptMap = (JsonMap) Long.valueOf(jsonValue2.getLong(0L));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                    jsonMapOptMap = (JsonMap) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue2.getLong(0L)));
+                    jsonMapOptMap = (JsonMap) ULong.box-impl(ULong.constructor-impl(jsonValue2.getLong(0L)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                    jsonMapOptMap = (JsonMap) Double.valueOf(jsonValue2.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                    jsonMapOptMap = (JsonMap) Double.valueOf(jsonValue2.getDouble(0.0d));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                    jsonMapOptMap = (JsonMap) Float.valueOf(jsonValue2.getFloat(BitmapDescriptorFactory.HUE_RED));
+                    jsonMapOptMap = (JsonMap) Float.valueOf(jsonValue2.getFloat(0.0f));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
                     jsonMapOptMap = (JsonMap) Integer.valueOf(jsonValue2.getInt(0));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                    jsonMapOptMap = (JsonMap) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue2.getInt(0)));
+                    jsonMapOptMap = (JsonMap) UInt.box-impl(UInt.constructor-impl(jsonValue2.getInt(0)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                    jsonSerializableOptList = jsonValue2.optList();
-                    if (jsonSerializableOptList != null) {
+                    jsonListOptList = jsonValue2.optList();
+                    if (jsonListOptList != null) {
                         throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonMap");
                     }
-                    jsonMapOptMap = (JsonMap) jsonSerializableOptList;
+                    jsonMapOptMap = (JsonMap) jsonListOptList;
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
                     jsonMapOptMap = jsonValue2.optMap();
                     if (jsonMapOptMap == null) {
@@ -334,9 +330,9 @@ public final /* data */ class ThomasStateTrigger {
                     }
                 } else {
                     if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                        throw new JsonException("Invalid type '" + JsonMap.class.getSimpleName() + str + "on_trigger" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Invalid type '" + JsonMap.class.getSimpleName() + str + "on_trigger'");
                     }
-                    jsonValue3 = jsonValue2.getJsonValue();
+                    jsonValue3 = jsonValue2.toJsonValue();
                     if (jsonValue3 != null) {
                         throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonMap");
                     }
@@ -352,41 +348,41 @@ public final /* data */ class ThomasStateTrigger {
             companion = TriggerActions.INSTANCE;
             jsonValue2 = json.get("on_trigger");
             if (jsonValue2 != null) {
-                throw new JsonException("Missing required field: 'on_trigger" + CoreConstants.SINGLE_QUOTE_CHAR);
+                throw new JsonException("Missing required field: 'on_trigger'");
             }
             orCreateKotlinClass = Reflection.getOrCreateKotlinClass(JsonMap.class);
             if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(String.class))) {
-                objOptString2 = jsonValue2.optString();
-                if (objOptString2 != null) {
+                strOptString3 = jsonValue2.optString();
+                if (strOptString3 != null) {
                     throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonMap");
                 }
-                jsonMapOptMap = (JsonMap) objOptString2;
+                jsonMapOptMap = (JsonMap) strOptString3;
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
-                objOptString = jsonValue2.optString();
-                if (objOptString != null) {
+                strOptString2 = jsonValue2.optString();
+                if (strOptString2 != null) {
                     throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonMap");
                 }
-                jsonMapOptMap = (JsonMap) objOptString;
+                jsonMapOptMap = (JsonMap) strOptString2;
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
                 jsonMapOptMap = (JsonMap) Boolean.valueOf(jsonValue2.getBoolean(false));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                 jsonMapOptMap = (JsonMap) Long.valueOf(jsonValue2.getLong(0L));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                jsonMapOptMap = (JsonMap) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue2.getLong(0L)));
+                jsonMapOptMap = (JsonMap) ULong.box-impl(ULong.constructor-impl(jsonValue2.getLong(0L)));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                jsonMapOptMap = (JsonMap) Double.valueOf(jsonValue2.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                jsonMapOptMap = (JsonMap) Double.valueOf(jsonValue2.getDouble(0.0d));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                jsonMapOptMap = (JsonMap) Float.valueOf(jsonValue2.getFloat(BitmapDescriptorFactory.HUE_RED));
+                jsonMapOptMap = (JsonMap) Float.valueOf(jsonValue2.getFloat(0.0f));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
                 jsonMapOptMap = (JsonMap) Integer.valueOf(jsonValue2.getInt(0));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                jsonMapOptMap = (JsonMap) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue2.getInt(0)));
+                jsonMapOptMap = (JsonMap) UInt.box-impl(UInt.constructor-impl(jsonValue2.getInt(0)));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                jsonSerializableOptList = jsonValue2.optList();
-                if (jsonSerializableOptList != null) {
+                jsonListOptList = jsonValue2.optList();
+                if (jsonListOptList != null) {
                     throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonMap");
                 }
-                jsonMapOptMap = (JsonMap) jsonSerializableOptList;
+                jsonMapOptMap = (JsonMap) jsonListOptList;
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
                 jsonMapOptMap = jsonValue2.optMap();
                 if (jsonMapOptMap == null) {
@@ -394,9 +390,9 @@ public final /* data */ class ThomasStateTrigger {
                 }
             } else {
                 if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                    throw new JsonException("Invalid type '" + JsonMap.class.getSimpleName() + str + "on_trigger" + CoreConstants.SINGLE_QUOTE_CHAR);
+                    throw new JsonException("Invalid type '" + JsonMap.class.getSimpleName() + str + "on_trigger'");
                 }
-                jsonValue3 = jsonValue2.getJsonValue();
+                jsonValue3 = jsonValue2.toJsonValue();
                 if (jsonValue3 != null) {
                     throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonMap");
                 }

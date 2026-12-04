@@ -9,7 +9,7 @@ import com.google.common.primitives.Longs;
 import java.util.Arrays;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class Metadata implements Parcelable {
     public static final Parcelable.Creator<Metadata> CREATOR = new Parcelable.Creator() { // from class: androidx.media3.common.Metadata.1
@@ -47,7 +47,7 @@ public final class Metadata implements Parcelable {
     }
 
     public Metadata(Entry... entryArr) {
-        this(C0740C.TIME_UNSET, entryArr);
+        this(C.TIME_UNSET, entryArr);
     }
 
     public Metadata(long j, Entry... entryArr) {
@@ -118,7 +118,7 @@ public final class Metadata implements Parcelable {
         StringBuilder sb = new StringBuilder();
         sb.append("entries=");
         sb.append(Arrays.toString(this.entries));
-        if (this.presentationTimeUs == C0740C.TIME_UNSET) {
+        if (this.presentationTimeUs == C.TIME_UNSET) {
             str = "";
         } else {
             str = ", presentationTimeUs=" + this.presentationTimeUs;

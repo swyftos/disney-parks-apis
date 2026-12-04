@@ -6,7 +6,7 @@ import android.graphics.drawable.Drawable;
 import android.widget.CheckedTextView;
 import androidx.annotation.ReplaceWith;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class CheckedTextViewCompat {
     public static void setCheckMarkTintList(CheckedTextView checkedTextView, ColorStateList colorStateList) {
         Api21Impl.setCheckMarkTintList(checkedTextView, colorStateList);

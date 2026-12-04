@@ -1,6 +1,8 @@
 package com.google.common.collect;
 
-/* JADX INFO: loaded from: classes4.dex */
+import com.google.common.primitives.Ints;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class Hashing {
     static boolean needsResizing(int i, int i2, double d) {
         return ((double) i) > d * ((double) i2) && i2 < 1073741824;
@@ -21,9 +23,6 @@ abstract class Hashing {
             return iHighestOneBit;
         }
         int i2 = iHighestOneBit << 1;
-        if (i2 > 0) {
-            return i2;
-        }
-        return 1073741824;
+        return i2 > 0 ? i2 : Ints.MAX_POWER_OF_TWO;
     }
 }

@@ -1,7 +1,7 @@
 package androidx.media3.extractor;
 
 import androidx.annotation.Nullable;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.Format;
 import androidx.media3.common.Metadata;
 import androidx.media3.common.MimeTypes;
@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class FlacStreamMetadata {
     public static final int NOT_IN_LOOKUP_TABLE = -1;
@@ -135,7 +135,7 @@ public final class FlacStreamMetadata {
 
     public long getDurationUs() {
         long j = this.totalSamples;
-        return j == 0 ? C0740C.TIME_UNSET : (j * 1000000) / ((long) this.sampleRate);
+        return j == 0 ? C.TIME_UNSET : (j * 1000000) / ((long) this.sampleRate);
     }
 
     public long getSampleNumber(long j) {

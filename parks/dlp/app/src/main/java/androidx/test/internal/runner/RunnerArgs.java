@@ -9,9 +9,6 @@ import android.text.TextUtils;
 import android.util.Log;
 import androidx.test.runner.lifecycle.ApplicationLifecycleCallback;
 import androidx.test.runner.screenshot.ScreenCaptureProcessor;
-import com.facebook.react.uimanager.ViewProps;
-import com.google.android.gms.common.internal.ServiceSpecificExtraArgs;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -31,7 +28,7 @@ import org.junit.runner.manipulation.Filter;
 import org.junit.runner.notification.RunListener;
 import org.junit.runners.model.RunnerBuilder;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class RunnerArgs {
     public final List<String> annotations;
     public final List<ApplicationLifecycleCallback> appListeners;
@@ -194,10 +191,10 @@ public class RunnerArgs {
             TestFileArgs fromFile2 = parseFromFile(instrumentation, bundle.getString("notTestFile"));
             this.notTests.addAll(fromFile2.tests);
             this.notTestPackages.addAll(fromFile2.packages);
-            this.listeners.addAll(parseLoadAndInstantiateClasses(bundle.getString(ServiceSpecificExtraArgs.CastExtraArgs.LISTENER), RunListener.class, null));
-            this.filters.addAll(parseLoadAndInstantiateClasses(bundle.getString(ViewProps.FILTER), Filter.class, bundle));
+            this.listeners.addAll(parseLoadAndInstantiateClasses(bundle.getString("listener"), RunListener.class, null));
+            this.filters.addAll(parseLoadAndInstantiateClasses(bundle.getString("filter"), Filter.class, bundle));
             this.runnerBuilderClasses.addAll(parseAndLoadClasses(bundle.getString("runnerBuilder"), RunnerBuilder.class));
-            this.testSize = bundle.getString(TCEventPropertiesNames.TCP_SIZE);
+            this.testSize = bundle.getString("size");
             this.annotations.addAll(parseStrings(bundle.getString("annotation")));
             this.notAnnotations.addAll(parseStrings(bundle.getString("notAnnotation")));
             this.testTimeout = parseUnsignedLong(bundle.getString("timeout_msec"), "timeout_msec");
@@ -425,24 +422,24 @@ public class RunnerArgs {
                     }
                     constructor.setAccessible(true);
                     list.add(constructor.newInstance(objArr));
-                } catch (ClassCastException unused) {
-                    String name = cls.getName();
-                    StringBuilder sb = new StringBuilder(str.length() + 17 + name.length());
-                    sb.append(str);
-                    sb.append(" does not extend ");
-                    sb.append(name);
-                    throw new IllegalArgumentException(sb.toString());
-                } catch (ClassNotFoundException unused2) {
-                    throw new IllegalArgumentException(str.length() != 0 ? "Could not find extra class ".concat(str) : new String("Could not find extra class "));
-                } catch (IllegalAccessException e3) {
-                    throw new IllegalArgumentException(str.length() != 0 ? "Failed to create listener: ".concat(str) : new String("Failed to create listener: "), e3);
-                } catch (InstantiationException e4) {
-                    throw new IllegalArgumentException(str.length() != 0 ? "Failed to create: ".concat(str) : new String("Failed to create: "), e4);
-                } catch (InvocationTargetException e5) {
-                    throw new IllegalArgumentException(str.length() != 0 ? "Failed to create: ".concat(str) : new String("Failed to create: "), e5);
+                } catch (NoSuchMethodException unused) {
+                    throw new IllegalArgumentException(str.length() != 0 ? "Must have no argument constructor for class ".concat(str) : new String("Must have no argument constructor for class "));
                 }
-            } catch (NoSuchMethodException unused3) {
-                throw new IllegalArgumentException(str.length() != 0 ? "Must have no argument constructor for class ".concat(str) : new String("Must have no argument constructor for class "));
+            } catch (ClassCastException unused2) {
+                String name = cls.getName();
+                StringBuilder sb = new StringBuilder(str.length() + 17 + name.length());
+                sb.append(str);
+                sb.append(" does not extend ");
+                sb.append(name);
+                throw new IllegalArgumentException(sb.toString());
+            } catch (ClassNotFoundException unused3) {
+                throw new IllegalArgumentException(str.length() != 0 ? "Could not find extra class ".concat(str) : new String("Could not find extra class "));
+            } catch (IllegalAccessException e3) {
+                throw new IllegalArgumentException(str.length() != 0 ? "Failed to create listener: ".concat(str) : new String("Failed to create listener: "), e3);
+            } catch (InstantiationException e4) {
+                throw new IllegalArgumentException(str.length() != 0 ? "Failed to create: ".concat(str) : new String("Failed to create: "), e4);
+            } catch (InvocationTargetException e5) {
+                throw new IllegalArgumentException(str.length() != 0 ? "Failed to create: ".concat(str) : new String("Failed to create: "), e5);
             }
         }
 

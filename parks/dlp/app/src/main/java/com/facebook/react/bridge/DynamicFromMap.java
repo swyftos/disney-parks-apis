@@ -4,7 +4,7 @@ import androidx.annotation.Nullable;
 import androidx.core.util.Pools;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 class DynamicFromMap implements Dynamic {
     private static final ThreadLocal<Pools.SimplePool<DynamicFromMap>> sPool = new ThreadLocal<Pools.SimplePool<DynamicFromMap>>() { // from class: com.facebook.react.bridge.DynamicFromMap.1
         /* JADX INFO: Access modifiers changed from: protected */
@@ -25,13 +25,13 @@ class DynamicFromMap implements Dynamic {
     }
 
     public static DynamicFromMap create(ReadableMap readableMap, String str) {
-        DynamicFromMap dynamicFromMapAcquire = sPool.get().acquire();
-        if (dynamicFromMapAcquire == null) {
-            dynamicFromMapAcquire = new DynamicFromMap();
+        DynamicFromMap dynamicFromMap = (DynamicFromMap) sPool.get().acquire();
+        if (dynamicFromMap == null) {
+            dynamicFromMap = new DynamicFromMap();
         }
-        dynamicFromMapAcquire.mMap = readableMap;
-        dynamicFromMapAcquire.mName = str;
-        return dynamicFromMapAcquire;
+        dynamicFromMap.mMap = readableMap;
+        dynamicFromMap.mName = str;
+        return dynamicFromMap;
     }
 
     @Override // com.facebook.react.bridge.Dynamic

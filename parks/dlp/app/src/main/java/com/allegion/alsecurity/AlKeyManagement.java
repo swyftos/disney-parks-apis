@@ -2,11 +2,14 @@ package com.allegion.alsecurity;
 
 import android.content.Context;
 import android.security.keystore.KeyGenParameterSpec;
+import ch.qos.logback.core.CoreConstants;
+import ch.qos.logback.core.joran.action.Action;
 import com.allegion.alsecurity.enums.AlKeyType;
 import com.allegion.alsecurity.exceptions.AlSecurityException;
 import com.allegion.alsecurity.interfaces.IAlKeyManagement;
 import com.allegion.logging.AlLog;
-import com.amazonaws.services.p017s3.internal.crypto.JceEncryptionConstants;
+import com.amazonaws.services.s3.internal.crypto.JceEncryptionConstants;
+import com.urbanairship.android.framework.proxy.proxies.LiveUpdateRequest;
 import java.io.IOException;
 import java.math.BigInteger;
 import java.security.InvalidAlgorithmParameterException;
@@ -52,8 +55,8 @@ import org.bouncycastle.jce.ECPointUtil;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes2.dex */
-@Metadata(m1834bv = {1, 0, 3}, m1835d1 = {"\u0000Z\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0012\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u000b\u0018\u0000 52\u00020\u0001:\u00015B#\b\u0007\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0007¢\u0006\u0002\u0010\bJ\u0010\u0010\r\u001a\u00020\u00052\u0006\u0010\u000e\u001a\u00020\u0007H\u0016J\u0018\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u00102\u0006\u0010\u0012\u001a\u00020\u0007H\u0016J$\u0010\u000f\u001a\u00020\u00102\b\u0010\u0011\u001a\u0004\u0018\u00010\u00102\b\u0010\u0012\u001a\u0004\u0018\u00010\u00072\u0006\u0010\u0013\u001a\u00020\u0007H\u0016J\u0018\u0010\u0014\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u00102\u0006\u0010\u0012\u001a\u00020\u0007H\u0016J$\u0010\u0014\u001a\u00020\u00102\b\u0010\u0011\u001a\u0004\u0018\u00010\u00102\b\u0010\u0012\u001a\u0004\u0018\u00010\u00072\u0006\u0010\u0013\u001a\u00020\u0007H\u0016J\u0010\u0010\u0015\u001a\u00020\u00102\u0006\u0010\u0016\u001a\u00020\u0017H\u0016J\"\u0010\u0018\u001a\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u00072\u0006\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u0007H\u0002J\u0010\u0010\u001b\u001a\u00020\u00052\u0006\u0010\u001c\u001a\u00020\u0007H\u0002J\u0016\u0010\u001d\u001a\u00020\u001e2\u0006\u0010\u001f\u001a\u00020\u00102\u0006\u0010 \u001a\u00020\u0010J \u0010!\u001a\u00020\u00052\u0006\u0010\"\u001a\u00020\u00072\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010#\u001a\u00020\u0007H\u0002J\u0018\u0010$\u001a\u00020\u00052\u0006\u0010\"\u001a\u00020\u00072\u0006\u0010#\u001a\u00020\u0007H\u0002J\u0018\u0010%\u001a\u00020\u00052\u0006\u0010&\u001a\u00020'2\u0006\u0010\u000e\u001a\u00020\u0007H\u0016J \u0010(\u001a\u00020\u00052\u0006\u0010&\u001a\u00020'2\u0006\u0010\u000e\u001a\u00020\u00072\u0006\u0010)\u001a\u00020\u0005H\u0016J\u0012\u0010*\u001a\u0004\u0018\u00010+2\u0006\u0010\u0012\u001a\u00020\u0007H\u0016J\u0010\u0010,\u001a\u00020\u001e2\u0006\u0010\u000e\u001a\u00020\u0007H\u0016J\u0012\u0010-\u001a\u0004\u0018\u00010\u001e2\u0006\u0010\u000e\u001a\u00020\u0007H\u0016J\u0012\u0010.\u001a\u0004\u0018\u00010+2\u0006\u0010\u0012\u001a\u00020\u0007H\u0016J\u0010\u0010/\u001a\u00020\u00102\u0006\u00100\u001a\u00020\u0010H\u0002J\u0010\u00101\u001a\u00020\u00052\u0006\u0010\u000e\u001a\u00020\u0007H\u0016J\u0010\u00102\u001a\u00020\u00192\u0006\u0010\u0012\u001a\u00020\u0007H\u0002J\u0018\u00103\u001a\u00020\u00052\u0006\u0010\u0016\u001a\u00020\u00102\u0006\u0010\u0012\u001a\u00020\u0007H\u0016J\u0018\u00104\u001a\u00020\u00052\u0006\u0010\u0016\u001a\u00020\u001e2\u0006\u0010\u0012\u001a\u00020\u0007H\u0016R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000¨\u00066"}, m1836d2 = {"Lcom/allegion/alsecurity/AlKeyManagement;", "Lcom/allegion/alsecurity/interfaces/IAlKeyManagement;", "context", "Landroid/content/Context;", "requireAuthentication", "", "keyProp", "", "(Landroid/content/Context;ZLjava/lang/String;)V", "keyStore", "Ljava/security/KeyStore;", "sharedPreferences", "Lcom/allegion/alsecurity/AlSharedPreferences;", "containsKeySecureReference", "keyReference", "decryptData", "", "data", "reference", "alKeyType", "encryptData", "exportPublicKeyX963Uncompressed", "key", "Ljava/security/interfaces/ECPublicKey;", "generateAesKeystore", "", "aesReference", "generateAesSoftware", "referenceId", "generateEcKeyPair", "Ljava/security/KeyPair;", "publicKey", "privateKey", "generateEccKeystore", "eccReference", "curve", "generateEccSoftware", "generateKey", "type", "Lcom/allegion/alsecurity/enums/AlKeyType;", "generateKeySecure", "requireAuth", "getKey", "Ljavax/crypto/SecretKey;", "getKeyPair", "getKeyPairSecureReference", "getKeySecureReference", "manualPadding", "input", "removeKey", "removeKeyReference", "storeKey", "storeKeyPair", "Companion", "AlSecurity_release"}, m1837k = 1, m1838mv = {1, 1, 15})
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@Metadata(bv = {1, 0, 3}, d1 = {"\u0000Z\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0012\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u000b\u0018\u0000 52\u00020\u0001:\u00015B#\b\u0007\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0007¢\u0006\u0002\u0010\bJ\u0010\u0010\r\u001a\u00020\u00052\u0006\u0010\u000e\u001a\u00020\u0007H\u0016J\u0018\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u00102\u0006\u0010\u0012\u001a\u00020\u0007H\u0016J$\u0010\u000f\u001a\u00020\u00102\b\u0010\u0011\u001a\u0004\u0018\u00010\u00102\b\u0010\u0012\u001a\u0004\u0018\u00010\u00072\u0006\u0010\u0013\u001a\u00020\u0007H\u0016J\u0018\u0010\u0014\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u00102\u0006\u0010\u0012\u001a\u00020\u0007H\u0016J$\u0010\u0014\u001a\u00020\u00102\b\u0010\u0011\u001a\u0004\u0018\u00010\u00102\b\u0010\u0012\u001a\u0004\u0018\u00010\u00072\u0006\u0010\u0013\u001a\u00020\u0007H\u0016J\u0010\u0010\u0015\u001a\u00020\u00102\u0006\u0010\u0016\u001a\u00020\u0017H\u0016J\"\u0010\u0018\u001a\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u00072\u0006\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u0007H\u0002J\u0010\u0010\u001b\u001a\u00020\u00052\u0006\u0010\u001c\u001a\u00020\u0007H\u0002J\u0016\u0010\u001d\u001a\u00020\u001e2\u0006\u0010\u001f\u001a\u00020\u00102\u0006\u0010 \u001a\u00020\u0010J \u0010!\u001a\u00020\u00052\u0006\u0010\"\u001a\u00020\u00072\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010#\u001a\u00020\u0007H\u0002J\u0018\u0010$\u001a\u00020\u00052\u0006\u0010\"\u001a\u00020\u00072\u0006\u0010#\u001a\u00020\u0007H\u0002J\u0018\u0010%\u001a\u00020\u00052\u0006\u0010&\u001a\u00020'2\u0006\u0010\u000e\u001a\u00020\u0007H\u0016J \u0010(\u001a\u00020\u00052\u0006\u0010&\u001a\u00020'2\u0006\u0010\u000e\u001a\u00020\u00072\u0006\u0010)\u001a\u00020\u0005H\u0016J\u0012\u0010*\u001a\u0004\u0018\u00010+2\u0006\u0010\u0012\u001a\u00020\u0007H\u0016J\u0010\u0010,\u001a\u00020\u001e2\u0006\u0010\u000e\u001a\u00020\u0007H\u0016J\u0012\u0010-\u001a\u0004\u0018\u00010\u001e2\u0006\u0010\u000e\u001a\u00020\u0007H\u0016J\u0012\u0010.\u001a\u0004\u0018\u00010+2\u0006\u0010\u0012\u001a\u00020\u0007H\u0016J\u0010\u0010/\u001a\u00020\u00102\u0006\u00100\u001a\u00020\u0010H\u0002J\u0010\u00101\u001a\u00020\u00052\u0006\u0010\u000e\u001a\u00020\u0007H\u0016J\u0010\u00102\u001a\u00020\u00192\u0006\u0010\u0012\u001a\u00020\u0007H\u0002J\u0018\u00103\u001a\u00020\u00052\u0006\u0010\u0016\u001a\u00020\u00102\u0006\u0010\u0012\u001a\u00020\u0007H\u0016J\u0018\u00104\u001a\u00020\u00052\u0006\u0010\u0016\u001a\u00020\u001e2\u0006\u0010\u0012\u001a\u00020\u0007H\u0016R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000¨\u00066"}, d2 = {"Lcom/allegion/alsecurity/AlKeyManagement;", "Lcom/allegion/alsecurity/interfaces/IAlKeyManagement;", CoreConstants.CONTEXT_SCOPE_VALUE, "Landroid/content/Context;", "requireAuthentication", "", "keyProp", "", "(Landroid/content/Context;ZLjava/lang/String;)V", "keyStore", "Ljava/security/KeyStore;", "sharedPreferences", "Lcom/allegion/alsecurity/AlSharedPreferences;", "containsKeySecureReference", "keyReference", "decryptData", "", "data", "reference", "alKeyType", "encryptData", "exportPublicKeyX963Uncompressed", Action.KEY_ATTRIBUTE, "Ljava/security/interfaces/ECPublicKey;", "generateAesKeystore", "", "aesReference", "generateAesSoftware", "referenceId", "generateEcKeyPair", "Ljava/security/KeyPair;", "publicKey", "privateKey", "generateEccKeystore", "eccReference", "curve", "generateEccSoftware", "generateKey", LiveUpdateRequest.TYPE, "Lcom/allegion/alsecurity/enums/AlKeyType;", "generateKeySecure", "requireAuth", "getKey", "Ljavax/crypto/SecretKey;", "getKeyPair", "getKeyPairSecureReference", "getKeySecureReference", "manualPadding", "input", "removeKey", "removeKeyReference", "storeKey", "storeKeyPair", "Companion", "AlSecurity_release"}, k = 1, mv = {1, 1, 15})
 public final class AlKeyManagement implements IAlKeyManagement {
     private static final String ALGORITHM = "algorithm";
     private static final String ANDROID_KEYSTORE_NAME = "AndroidKeyStore";
@@ -61,9 +64,7 @@ public final class AlKeyManagement implements IAlKeyManagement {
     private static final String EXCEPTION_KEY_NULL = "Key is null";
     private static final String EXCEPTION_REFERENCE_NULL = "Reference is null";
     private static final String FORMAT = "format";
-
-    /* JADX INFO: renamed from: IV */
-    private static final String f317IV = "iv";
+    private static final String IV = "iv";
     private static final String PRIVATE = "private";
     private static final String PUBLIC = "public";
     private static final String STORE_ALIAS = "StoreAlias";
@@ -81,9 +82,9 @@ public final class AlKeyManagement implements IAlKeyManagement {
     }
 
     @JvmOverloads
-    public AlKeyManagement(@NotNull Context context, boolean z, @NotNull String keyProp) throws AlSecurityException {
-        Intrinsics.checkParameterIsNotNull(context, "context");
-        Intrinsics.checkParameterIsNotNull(keyProp, "keyProp");
+    public AlKeyManagement(@NotNull Context context, boolean z, @NotNull String str) throws AlSecurityException {
+        Intrinsics.checkParameterIsNotNull(context, CoreConstants.CONTEXT_SCOPE_VALUE);
+        Intrinsics.checkParameterIsNotNull(str, "keyProp");
         Objects.requireNonNull(context, EXCEPTION_CONTEXT_NULL);
         Intrinsics.checkExpressionValueIsNotNull(context, "Objects.requireNonNull(c…, EXCEPTION_CONTEXT_NULL)");
         this.sharedPreferences = new AlSharedPreferences(context);
@@ -92,7 +93,7 @@ public final class AlKeyManagement implements IAlKeyManagement {
             Intrinsics.checkExpressionValueIsNotNull(keyStore, "KeyStore.getInstance(ANDROID_KEYSTORE_NAME)");
             this.keyStore = keyStore;
             keyStore.load(null);
-            generateAesKeystore(STORE_ALIAS, z, keyProp);
+            generateAesKeystore(STORE_ALIAS, z, str);
         } catch (IOException e) {
             throw new AlSecurityException(e);
         } catch (KeyStoreException e2) {
@@ -110,7 +111,7 @@ public final class AlKeyManagement implements IAlKeyManagement {
 
     @Override // com.allegion.alsecurity.interfaces.IAlKeyManagement
     public boolean generateKeySecure(@NotNull AlKeyType type, @NotNull String keyReference, boolean requireAuth) throws AlSecurityException {
-        Intrinsics.checkParameterIsNotNull(type, "type");
+        Intrinsics.checkParameterIsNotNull(type, LiveUpdateRequest.TYPE);
         Intrinsics.checkParameterIsNotNull(keyReference, "keyReference");
         if (AlKeyType.AES_CBC_256_NO_PADDING == type) {
             generateAesKeystore$default(this, keyReference, requireAuth, null, 4, null);
@@ -128,7 +129,7 @@ public final class AlKeyManagement implements IAlKeyManagement {
 
     @Override // com.allegion.alsecurity.interfaces.IAlKeyManagement
     public boolean generateKey(@NotNull AlKeyType type, @NotNull String keyReference) throws AlSecurityException {
-        Intrinsics.checkParameterIsNotNull(type, "type");
+        Intrinsics.checkParameterIsNotNull(type, LiveUpdateRequest.TYPE);
         Intrinsics.checkParameterIsNotNull(keyReference, "keyReference");
         if (AlKeyType.AES_CBC_256_NO_PADDING == type) {
             return generateAesSoftware(keyReference);
@@ -153,14 +154,15 @@ public final class AlKeyManagement implements IAlKeyManagement {
 
     @Override // com.allegion.alsecurity.interfaces.IAlKeyManagement
     public boolean storeKey(@NotNull byte[] key, @NotNull String reference) throws AlSecurityException {
-        Intrinsics.checkParameterIsNotNull(key, "key");
+        Intrinsics.checkParameterIsNotNull(key, Action.KEY_ATTRIBUTE);
         Intrinsics.checkParameterIsNotNull(reference, "reference");
         return this.sharedPreferences.storeByteArray(encryptData(key, reference), reference);
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.TypeCastException */
     @Override // com.allegion.alsecurity.interfaces.IAlKeyManagement
-    public boolean storeKeyPair(@NotNull KeyPair key, @NotNull String reference) throws AlSecurityException {
-        Intrinsics.checkParameterIsNotNull(key, "key");
+    public boolean storeKeyPair(@NotNull KeyPair key, @NotNull String reference) throws AlSecurityException, TypeCastException {
+        Intrinsics.checkParameterIsNotNull(key, Action.KEY_ATTRIBUTE);
         Intrinsics.checkParameterIsNotNull(reference, "reference");
         PrivateKey privateKey = key.getPrivate();
         if (privateKey == null) {
@@ -193,9 +195,10 @@ public final class AlKeyManagement implements IAlKeyManagement {
         return null;
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.TypeCastException */
     @Override // com.allegion.alsecurity.interfaces.IAlKeyManagement
     @Nullable
-    public SecretKey getKeySecureReference(@NotNull String reference) throws AlSecurityException {
+    public SecretKey getKeySecureReference(@NotNull String reference) throws AlSecurityException, TypeCastException {
         Intrinsics.checkParameterIsNotNull(reference, "reference");
         try {
             if (!this.keyStore.isKeyEntry(reference)) {
@@ -228,9 +231,10 @@ public final class AlKeyManagement implements IAlKeyManagement {
         return generateEcKeyPair(bArrDecryptData, bArrDecryptData2);
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.TypeCastException */
     @Override // com.allegion.alsecurity.interfaces.IAlKeyManagement
     @Nullable
-    public KeyPair getKeyPairSecureReference(@NotNull String keyReference) throws AlSecurityException {
+    public KeyPair getKeyPairSecureReference(@NotNull String keyReference) throws AlSecurityException, TypeCastException {
         Intrinsics.checkParameterIsNotNull(keyReference, "keyReference");
         try {
             if (!this.keyStore.isKeyEntry(keyReference)) {
@@ -256,7 +260,7 @@ public final class AlKeyManagement implements IAlKeyManagement {
     @Override // com.allegion.alsecurity.interfaces.IAlKeyManagement
     @NotNull
     public byte[] exportPublicKeyX963Uncompressed(@NotNull ECPublicKey key) throws AlSecurityException {
-        Intrinsics.checkParameterIsNotNull(key, "key");
+        Intrinsics.checkParameterIsNotNull(key, Action.KEY_ATTRIBUTE);
         ECParameterSpec params = key.getParams();
         Intrinsics.checkExpressionValueIsNotNull(params, "key.params");
         int iBitLength = (params.getOrder().bitLength() + 7) / 8;
@@ -304,9 +308,10 @@ public final class AlKeyManagement implements IAlKeyManagement {
         return decryptData(data, reference, AlKeyType.AES_CBC_256_NO_PADDING.getValue());
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.TypeCastException */
     @Override // com.allegion.alsecurity.interfaces.IAlKeyManagement
     @NotNull
-    public byte[] decryptData(@Nullable byte[] data, @Nullable String reference, @NotNull String alKeyType) throws AlSecurityException {
+    public byte[] decryptData(@Nullable byte[] data, @Nullable String reference, @NotNull String alKeyType) throws AlSecurityException, TypeCastException {
         Intrinsics.checkParameterIsNotNull(alKeyType, "alKeyType");
         if (data == null || reference == null) {
             throw new AlSecurityException(EXCEPTION_REFERENCE_NULL);
@@ -315,7 +320,7 @@ public final class AlKeyManagement implements IAlKeyManagement {
         try {
             Cipher cipher = Cipher.getInstance(alKeyType);
             Intrinsics.checkExpressionValueIsNotNull(cipher, "Cipher.getInstance(alKeyType)");
-            cipher.init(2, keySecureReference, new IvParameterSpec(this.sharedPreferences.retrieveByteArray(reference + f317IV)));
+            cipher.init(2, keySecureReference, new IvParameterSpec(this.sharedPreferences.retrieveByteArray(reference + IV)));
             byte[] bArrDoFinal = cipher.doFinal(data);
             Intrinsics.checkExpressionValueIsNotNull(bArrDoFinal, "cipher.doFinal(data)");
             return bArrDoFinal;
@@ -345,9 +350,10 @@ public final class AlKeyManagement implements IAlKeyManagement {
         return encryptData(data, reference, AlKeyType.AES_CBC_256_NO_PADDING.getValue());
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.TypeCastException */
     @Override // com.allegion.alsecurity.interfaces.IAlKeyManagement
     @NotNull
-    public byte[] encryptData(@Nullable byte[] data, @Nullable String reference, @NotNull String alKeyType) throws AlSecurityException {
+    public byte[] encryptData(@Nullable byte[] data, @Nullable String reference, @NotNull String alKeyType) throws AlSecurityException, TypeCastException {
         Intrinsics.checkParameterIsNotNull(alKeyType, "alKeyType");
         if (data == null || reference == null) {
             throw new AlSecurityException(EXCEPTION_REFERENCE_NULL);
@@ -360,7 +366,7 @@ public final class AlKeyManagement implements IAlKeyManagement {
             Intrinsics.checkExpressionValueIsNotNull(cipher, "cipher");
             byte[] iv = cipher.getIV();
             Intrinsics.checkExpressionValueIsNotNull(iv, "cipher.iv");
-            alSharedPreferences.storeByteArray(iv, reference + f317IV);
+            alSharedPreferences.storeByteArray(iv, reference + IV);
             byte[] bArrDoFinal = cipher.doFinal(data);
             Intrinsics.checkExpressionValueIsNotNull(bArrDoFinal, "cipher.doFinal(data)");
             return bArrDoFinal;
@@ -395,7 +401,7 @@ public final class AlKeyManagement implements IAlKeyManagement {
                 try {
                     keyGenerator.init(new KeyGenParameterSpec.Builder(aesReference, 3).setBlockModes("CBC").setUserAuthenticationRequired(requireAuthentication).setEncryptionPaddings(keyProp).build());
                     keyGenerator.generateKey();
-                    AlLog.m450i("AES key generated successfully and loaded into keystore", new Object[0]);
+                    AlLog.i("AES key generated successfully and loaded into keystore", new Object[0]);
                 } catch (InvalidAlgorithmParameterException e) {
                     throw new AlSecurityException(e);
                 }
@@ -413,9 +419,9 @@ public final class AlKeyManagement implements IAlKeyManagement {
         try {
             KeyGenerator keyGenerator = KeyGenerator.getInstance(JceEncryptionConstants.SYMMETRIC_KEY_ALGORITHM);
             keyGenerator.init(256);
-            SecretKey secretKey = keyGenerator.generateKey();
-            Intrinsics.checkExpressionValueIsNotNull(secretKey, "secretKey");
-            byte[] encoded = secretKey.getEncoded();
+            SecretKey secretKeyGenerateKey = keyGenerator.generateKey();
+            Intrinsics.checkExpressionValueIsNotNull(secretKeyGenerateKey, "secretKey");
+            byte[] encoded = secretKeyGenerateKey.getEncoded();
             Intrinsics.checkExpressionValueIsNotNull(encoded, "secretKey.encoded");
             storeKey(encoded, referenceId);
             return true;
@@ -445,15 +451,16 @@ public final class AlKeyManagement implements IAlKeyManagement {
         }
     }
 
-    private final boolean generateEccSoftware(String eccReference, String curve) throws AlSecurityException {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.TypeCastException */
+    private final boolean generateEccSoftware(String eccReference, String curve) throws AlSecurityException, TypeCastException {
         ECGenParameterSpec eCGenParameterSpec = new ECGenParameterSpec(curve);
         try {
             KeyPairGenerator keyPairGenerator = KeyPairGenerator.getInstance("EC");
             Intrinsics.checkExpressionValueIsNotNull(keyPairGenerator, "KeyPairGenerator.getInstance(\"EC\")");
             keyPairGenerator.initialize(eCGenParameterSpec);
-            KeyPair keyPair = keyPairGenerator.generateKeyPair();
-            Intrinsics.checkExpressionValueIsNotNull(keyPair, "keyPair");
-            storeKeyPair(keyPair, eccReference);
+            KeyPair keyPairGenerateKeyPair = keyPairGenerator.generateKeyPair();
+            Intrinsics.checkExpressionValueIsNotNull(keyPairGenerateKeyPair, "keyPair");
+            storeKeyPair(keyPairGenerateKeyPair, eccReference);
             return true;
         } catch (InvalidAlgorithmParameterException e) {
             throw new AlSecurityException(e);
@@ -470,12 +477,12 @@ public final class AlKeyManagement implements IAlKeyManagement {
             }
             this.sharedPreferences.removeData(reference + PUBLIC);
             this.sharedPreferences.removeData(reference + PRIVATE);
-            this.sharedPreferences.removeData(reference + PUBLIC + f317IV);
-            this.sharedPreferences.removeData(reference + PRIVATE + f317IV);
+            this.sharedPreferences.removeData(reference + PUBLIC + IV);
+            this.sharedPreferences.removeData(reference + PRIVATE + IV);
             this.sharedPreferences.removeData(reference + FORMAT);
             this.sharedPreferences.removeData(reference + ALGORITHM);
             this.sharedPreferences.removeData(reference);
-            this.sharedPreferences.removeData(reference + f317IV);
+            this.sharedPreferences.removeData(reference + IV);
         } catch (KeyStoreException e) {
             throw new AlSecurityException(e);
         }
@@ -492,8 +499,9 @@ public final class AlKeyManagement implements IAlKeyManagement {
         return bArr;
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.TypeCastException */
     @NotNull
-    public final KeyPair generateEcKeyPair(@NotNull byte[] publicKey, @NotNull byte[] privateKey) throws AlSecurityException, InvalidAlgorithmParameterException {
+    public final KeyPair generateEcKeyPair(@NotNull byte[] publicKey, @NotNull byte[] privateKey) throws AlSecurityException, TypeCastException, InvalidAlgorithmParameterException {
         Intrinsics.checkParameterIsNotNull(publicKey, "publicKey");
         Intrinsics.checkParameterIsNotNull(privateKey, "privateKey");
         if (publicKey.length == 0 || privateKey.length == 0) {
@@ -513,10 +521,10 @@ public final class AlKeyManagement implements IAlKeyManagement {
             if (publicKey2 == null) {
                 throw new TypeCastException("null cannot be cast to non-null type java.security.interfaces.ECPublicKey");
             }
-            ECParameterSpec ecParameterSpec = ((ECPublicKey) publicKey2).getParams();
-            Intrinsics.checkExpressionValueIsNotNull(ecParameterSpec, "ecParameterSpec");
-            ECPublicKeySpec eCPublicKeySpec = new ECPublicKeySpec(ECPointUtil.decodePoint(ecParameterSpec.getCurve(), bArrCopyOf), ecParameterSpec);
-            ECPrivateKeySpec eCPrivateKeySpec = new ECPrivateKeySpec(new BigInteger(bArrCopyOfRange), ecParameterSpec);
+            ECParameterSpec params = ((ECPublicKey) publicKey2).getParams();
+            Intrinsics.checkExpressionValueIsNotNull(params, "ecParameterSpec");
+            ECPublicKeySpec eCPublicKeySpec = new ECPublicKeySpec(ECPointUtil.decodePoint(params.getCurve(), bArrCopyOf), params);
+            ECPrivateKeySpec eCPrivateKeySpec = new ECPrivateKeySpec(new BigInteger(bArrCopyOfRange), params);
             PublicKey publicKeyGeneratePublic = keyFactory.generatePublic(eCPublicKeySpec);
             if (publicKeyGeneratePublic == null) {
                 throw new TypeCastException("null cannot be cast to non-null type java.security.interfaces.ECPublicKey");

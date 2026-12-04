@@ -1,14 +1,15 @@
 package com.google.android.gms.internal.mlkit_vision_barcode;
 
+import com.disney.id.android.tracker.OneIDTrackerEvent;
 import com.google.firebase.encoders.FieldDescriptor;
 import com.google.firebase.encoders.ObjectEncoder;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzkl implements ObjectEncoder {
     static final zzkl zza = new zzkl();
 
     static {
-        FieldDescriptor.Builder builder = FieldDescriptor.builder("source");
+        FieldDescriptor.Builder builder = FieldDescriptor.builder(OneIDTrackerEvent.EVENT_PARAM_REPORTING_SOURCE);
         zzfa zzfaVar = new zzfa();
         zzfaVar.zza(1);
         builder.withProperty(zzfaVar.zzb()).build();
@@ -21,7 +22,6 @@ final class zzkl implements ObjectEncoder {
     private zzkl() {
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoder
     public final /* bridge */ /* synthetic */ void encode(Object obj, Object obj2) {
         throw null;
     }

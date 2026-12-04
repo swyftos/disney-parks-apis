@@ -4,7 +4,7 @@ import java.io.IOException;
 import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.Strings;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class UserID {
     private final long lengthOfUserId;
     private final long offsetToUserId;
@@ -30,7 +30,7 @@ public class UserID {
         long jU32 = keyBoxByteBufferWrap.u32();
         long jU33 = keyBoxByteBufferWrap.u32();
         long j = ((long) i) + jU32;
-        return new UserID(jU32, jU33, keyBoxByteBufferWrap.u16(), keyBoxByteBufferWrap.m2095u8(), keyBoxByteBufferWrap.m2095u8(), keyBoxByteBufferWrap.rangeOf((int) j, (int) (j + jU33)));
+        return new UserID(jU32, jU33, keyBoxByteBufferWrap.u16(), keyBoxByteBufferWrap.u8(), keyBoxByteBufferWrap.u8(), keyBoxByteBufferWrap.rangeOf((int) j, (int) (j + jU33)));
     }
 
     public long getLengthOfUserId() {

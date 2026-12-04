@@ -1,7 +1,7 @@
 package com.facebook.react.jstasks;
 
 import android.util.SparseArray;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
+import com.disney.id.android.tracker.OneIDTrackerEvent;
 import com.facebook.infer.annotation.Assertions;
 import com.facebook.react.bridge.ReactContext;
 import com.facebook.react.bridge.ReactSoftExceptionLogger;
@@ -24,8 +24,8 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.SourceDebugExtension;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes3.dex */
-@Metadata(m1835d1 = {"\u0000\\\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010#\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010%\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\t\n\u0002\u0010\t\n\u0002\b\u0002\u0018\u0000 %2\u00020\u0001:\u0001%B\u0011\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u000e\u0010\u0015\u001a\u00020\u00162\u0006\u0010\u0017\u001a\u00020\nJ\u000e\u0010\u0018\u001a\u00020\u00162\u0006\u0010\u0017\u001a\u00020\nJ\u0006\u0010\u0019\u001a\u00020\u001aJ\u000e\u0010\u001b\u001a\u00020\u000e2\u0006\u0010\u001c\u001a\u00020\u0011J\u0018\u0010\u001b\u001a\u00020\u00162\u0006\u0010\u001c\u001a\u00020\u00112\u0006\u0010\u001d\u001a\u00020\u000eH\u0002J\u000e\u0010\u001e\u001a\u00020\u001a2\u0006\u0010\u001d\u001a\u00020\u000eJ\u000e\u0010\u001f\u001a\u00020\u00162\u0006\u0010\u001d\u001a\u00020\u000eJ\u0010\u0010 \u001a\u00020\u00162\u0006\u0010\u001d\u001a\u00020\u000eH\u0002J\u000e\u0010!\u001a\u00020\u001a2\u0006\u0010\u001d\u001a\u00020\u000eJ\u0018\u0010\"\u001a\u00020\u00162\u0006\u0010\u001d\u001a\u00020\u000e2\u0006\u0010#\u001a\u00020$H\u0002R\u001c\u0010\u0002\u001a\u0010\u0012\f\u0012\n \u0007*\u0004\u0018\u00010\u00030\u00030\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\b\u001a\b\u0012\u0004\u0012\u00020\n0\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\r\u001a\b\u0012\u0004\u0012\u00020\u000e0\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u000f\u001a\u000e\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020\u00110\u0010X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0012\u001a\b\u0012\u0004\u0012\u00020\u00140\u0013X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006&"}, m1836d2 = {"Lcom/facebook/react/jstasks/HeadlessJsTaskContext;", "", "reactContext", "Lcom/facebook/react/bridge/ReactContext;", "<init>", "(Lcom/facebook/react/bridge/ReactContext;)V", "Ljava/lang/ref/WeakReference;", "kotlin.jvm.PlatformType", "headlessJsTaskEventListeners", "", "Lcom/facebook/react/jstasks/HeadlessJsTaskEventListener;", "lastTaskId", "Ljava/util/concurrent/atomic/AtomicInteger;", "activeTasks", "", "activeTaskConfigs", "", "Lcom/facebook/react/jstasks/HeadlessJsTaskConfig;", "taskTimeouts", "Landroid/util/SparseArray;", "Ljava/lang/Runnable;", "addTaskEventListener", "", ServiceSpecificExtraArgs.CastExtraArgs.LISTENER, "removeTaskEventListener", "hasActiveTasks", "", "startTask", "taskConfig", "taskId", "retryTask", "finishTask", "removeTimeout", "isTaskRunning", "scheduleTaskTimeout", "timeout", "", "Companion", "ReactAndroid_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
+@Metadata(d1 = {"\u0000\\\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010#\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010%\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\t\n\u0002\u0010\t\n\u0002\b\u0002\u0018\u0000 %2\u00020\u0001:\u0001%B\u0011\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u000e\u0010\u0015\u001a\u00020\u00162\u0006\u0010\u0017\u001a\u00020\nJ\u000e\u0010\u0018\u001a\u00020\u00162\u0006\u0010\u0017\u001a\u00020\nJ\u0006\u0010\u0019\u001a\u00020\u001aJ\u000e\u0010\u001b\u001a\u00020\u000e2\u0006\u0010\u001c\u001a\u00020\u0011J\u0018\u0010\u001b\u001a\u00020\u00162\u0006\u0010\u001c\u001a\u00020\u00112\u0006\u0010\u001d\u001a\u00020\u000eH\u0002J\u000e\u0010\u001e\u001a\u00020\u001a2\u0006\u0010\u001d\u001a\u00020\u000eJ\u000e\u0010\u001f\u001a\u00020\u00162\u0006\u0010\u001d\u001a\u00020\u000eJ\u0010\u0010 \u001a\u00020\u00162\u0006\u0010\u001d\u001a\u00020\u000eH\u0002J\u000e\u0010!\u001a\u00020\u001a2\u0006\u0010\u001d\u001a\u00020\u000eJ\u0018\u0010\"\u001a\u00020\u00162\u0006\u0010\u001d\u001a\u00020\u000e2\u0006\u0010#\u001a\u00020$H\u0002R\u001c\u0010\u0002\u001a\u0010\u0012\f\u0012\n \u0007*\u0004\u0018\u00010\u00030\u00030\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\b\u001a\b\u0012\u0004\u0012\u00020\n0\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\r\u001a\b\u0012\u0004\u0012\u00020\u000e0\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u000f\u001a\u000e\u0012\u0004\u0012\u00020\u000e\u0012\u0004\u0012\u00020\u00110\u0010X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0012\u001a\b\u0012\u0004\u0012\u00020\u00140\u0013X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006&"}, d2 = {"Lcom/facebook/react/jstasks/HeadlessJsTaskContext;", "", "reactContext", "Lcom/facebook/react/bridge/ReactContext;", "<init>", "(Lcom/facebook/react/bridge/ReactContext;)V", "Ljava/lang/ref/WeakReference;", "kotlin.jvm.PlatformType", "headlessJsTaskEventListeners", "", "Lcom/facebook/react/jstasks/HeadlessJsTaskEventListener;", "lastTaskId", "Ljava/util/concurrent/atomic/AtomicInteger;", "activeTasks", "", "activeTaskConfigs", "", "Lcom/facebook/react/jstasks/HeadlessJsTaskConfig;", "taskTimeouts", "Landroid/util/SparseArray;", "Ljava/lang/Runnable;", "addTaskEventListener", "", ServiceSpecificExtraArgs.CastExtraArgs.LISTENER, "removeTaskEventListener", "hasActiveTasks", "", "startTask", "taskConfig", "taskId", "retryTask", "finishTask", "removeTimeout", "isTaskRunning", "scheduleTaskTimeout", "timeout", "", "Companion", "ReactAndroid_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nHeadlessJsTaskContext.kt\nKotlin\n*S Kotlin\n*F\n+ 1 HeadlessJsTaskContext.kt\ncom/facebook/react/jstasks/HeadlessJsTaskContext\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,186:1\n1#2:187\n*E\n"})
 public final class HeadlessJsTaskContext {
 
@@ -74,7 +74,7 @@ public final class HeadlessJsTaskContext {
     }
 
     public final synchronized void addTaskEventListener(@NotNull HeadlessJsTaskEventListener listener) {
-        Intrinsics.checkNotNullParameter(listener, "listener");
+        Intrinsics.checkNotNullParameter(listener, ServiceSpecificExtraArgs.CastExtraArgs.LISTENER);
         this.headlessJsTaskEventListeners.add(listener);
         Iterator<Integer> it = this.activeTasks.iterator();
         while (it.hasNext()) {
@@ -83,7 +83,7 @@ public final class HeadlessJsTaskContext {
     }
 
     public final void removeTaskEventListener(@NotNull HeadlessJsTaskEventListener listener) {
-        Intrinsics.checkNotNullParameter(listener, "listener");
+        Intrinsics.checkNotNullParameter(listener, ServiceSpecificExtraArgs.CastExtraArgs.LISTENER);
         this.headlessJsTaskEventListeners.remove(listener);
     }
 
@@ -129,7 +129,7 @@ public final class HeadlessJsTaskContext {
     public final synchronized boolean retryTask(final int taskId) {
         HeadlessJsTaskConfig headlessJsTaskConfig = this.activeTaskConfigs.get(Integer.valueOf(taskId));
         if (headlessJsTaskConfig == null) {
-            throw new IllegalStateException(("Tried to retrieve non-existent task config with id " + taskId + InstructionFileId.DOT).toString());
+            throw new IllegalStateException(("Tried to retrieve non-existent task config with id " + taskId + ".").toString());
         }
         HeadlessJsTaskRetryPolicy retryPolicy = headlessJsTaskConfig.getRetryPolicy();
         if (retryPolicy != null && retryPolicy.canRetry()) {
@@ -191,7 +191,7 @@ public final class HeadlessJsTaskContext {
         UiThreadUtil.runOnUiThread(runnable, timeout);
     }
 
-    @Metadata(m1835d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0010\u0010\b\u001a\u00020\u00072\u0006\u0010\t\u001a\u00020\u0006H\u0007R\u001a\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00070\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\n"}, m1836d2 = {"Lcom/facebook/react/jstasks/HeadlessJsTaskContext$Companion;", "", "<init>", "()V", "INSTANCES", "Ljava/util/WeakHashMap;", "Lcom/facebook/react/bridge/ReactContext;", "Lcom/facebook/react/jstasks/HeadlessJsTaskContext;", "getInstance", "context", "ReactAndroid_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0010\u0010\b\u001a\u00020\u00072\u0006\u0010\t\u001a\u00020\u0006H\u0007R\u001a\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00070\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\n"}, d2 = {"Lcom/facebook/react/jstasks/HeadlessJsTaskContext$Companion;", "", "<init>", "()V", "INSTANCES", "Ljava/util/WeakHashMap;", "Lcom/facebook/react/bridge/ReactContext;", "Lcom/facebook/react/jstasks/HeadlessJsTaskContext;", "getInstance", OneIDTrackerEvent.EVENT_PARAM_REPORTING_CONTEXT, "ReactAndroid_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
     @SourceDebugExtension({"SMAP\nHeadlessJsTaskContext.kt\nKotlin\n*S Kotlin\n*F\n+ 1 HeadlessJsTaskContext.kt\ncom/facebook/react/jstasks/HeadlessJsTaskContext$Companion\n+ 2 Maps.kt\nkotlin/collections/MapsKt__MapsKt\n*L\n1#1,186:1\n381#2,7:187\n*S KotlinDebug\n*F\n+ 1 HeadlessJsTaskContext.kt\ncom/facebook/react/jstasks/HeadlessJsTaskContext$Companion\n*L\n183#1:187,7\n*E\n"})
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
@@ -204,7 +204,7 @@ public final class HeadlessJsTaskContext {
         @JvmStatic
         @NotNull
         public final HeadlessJsTaskContext getInstance(@NotNull ReactContext context) {
-            Intrinsics.checkNotNullParameter(context, "context");
+            Intrinsics.checkNotNullParameter(context, OneIDTrackerEvent.EVENT_PARAM_REPORTING_CONTEXT);
             WeakHashMap weakHashMap = HeadlessJsTaskContext.INSTANCES;
             Object headlessJsTaskContext = weakHashMap.get(context);
             if (headlessJsTaskContext == null) {

@@ -2,10 +2,9 @@ package com.horcrux.svg;
 
 import android.graphics.Paint;
 import android.graphics.Path;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.ArrayList;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class GlyphPathBag {
     private final int[][] data;
     private final Paint paint;
@@ -26,7 +25,7 @@ class GlyphPathBag {
             path = this.paths.get(index);
         } else {
             Path path2 = new Path();
-            this.paint.getTextPath(str, 0, 1, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, path2);
+            this.paint.getTextPath(str, 0, 1, 0.0f, 0.0f, path2);
             int[][] iArr = this.data;
             int i = c >> '\b';
             int[] iArr2 = iArr[i];

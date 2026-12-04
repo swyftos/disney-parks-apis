@@ -20,7 +20,7 @@ import junit.framework.AssertionFailedError;
 import org.hamcrest.Matcher;
 import org.hamcrest.Matchers;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class LayoutAssertions {
 
     static class NoOverlapsViewAssertion implements ViewAssertion {
@@ -30,8 +30,9 @@ public final class LayoutAssertions {
             this.selector = matcher;
         }
 
+        /* JADX INFO: Thrown type has an unknown type hierarchy: junit.framework.AssertionFailedError */
         @Override // androidx.test.espresso.ViewAssertion
-        public void check(View view, NoMatchingViewException noMatchingViewException) {
+        public void check(View view, NoMatchingViewException noMatchingViewException) throws AssertionFailedError {
             Predicate<View> predicate = new Predicate<View>() { // from class: androidx.test.espresso.assertion.LayoutAssertions.NoOverlapsViewAssertion.1
                 @Override // androidx.test.espresso.core.internal.deps.guava.base.Predicate
                 public boolean apply(View view2) {
@@ -79,11 +80,11 @@ public final class LayoutAssertions {
     }
 
     public static ViewAssertion noEllipsizedText() {
-        return ViewAssertions.selectedDescendantsMatch(ViewMatchers.isAssignableFrom(TextView.class), Matchers.not((Matcher) LayoutMatchers.hasEllipsizedText()));
+        return ViewAssertions.selectedDescendantsMatch(ViewMatchers.isAssignableFrom(TextView.class), Matchers.not(LayoutMatchers.hasEllipsizedText()));
     }
 
     public static ViewAssertion noMultilineButtons() {
-        return ViewAssertions.selectedDescendantsMatch(ViewMatchers.isAssignableFrom(Button.class), Matchers.not((Matcher) LayoutMatchers.hasMultilineText()));
+        return ViewAssertions.selectedDescendantsMatch(ViewMatchers.isAssignableFrom(Button.class), Matchers.not(LayoutMatchers.hasMultilineText()));
     }
 
     public static ViewAssertion noOverlaps() {

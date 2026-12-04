@@ -1,18 +1,12 @@
 package com.urbanairship.android.layout.property;
 
 import androidx.annotation.Dimension;
-import androidx.camera.video.AudioStats;
-import ch.qos.logback.core.CoreConstants;
-import com.facebook.react.uimanager.ViewProps;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
+import com.tagcommander.lib.p000serverside.ETCPaymentMethod;
 import com.urbanairship.android.layout.shape.Shape;
 import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonList;
 import com.urbanairship.json.JsonMap;
-import com.urbanairship.json.JsonSerializable;
 import com.urbanairship.json.JsonValue;
-import com.urbanairship.json.matchers.ExactValueMatcher;
 import java.util.ArrayList;
 import java.util.List;
 import kotlin.Metadata;
@@ -27,8 +21,8 @@ import kotlin.reflect.KClass;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b0\u0018\u0000 \t2\u00020\u0001:\u0005\u0007\b\t\n\u000bB\u000f\b\u0004\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006\u0082\u0001\u0002\f\r¨\u0006\u000e"}, m1836d2 = {"Lcom/urbanairship/android/layout/property/ScoreStyle;", "", "type", "Lcom/urbanairship/android/layout/property/ScoreType;", "(Lcom/urbanairship/android/layout/property/ScoreType;)V", "getType", "()Lcom/urbanairship/android/layout/property/ScoreType;", "Binding", "Bindings", "Companion", "NumberRange", "WrappingNumberRange", "Lcom/urbanairship/android/layout/property/ScoreStyle$NumberRange;", "Lcom/urbanairship/android/layout/property/ScoreStyle$WrappingNumberRange;", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
+@Metadata(d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b0\u0018\u0000 \t2\u00020\u0001:\u0005\u0007\b\t\n\u000bB\u000f\b\u0004\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006\u0082\u0001\u0002\f\r¨\u0006\u000e"}, d2 = {"Lcom/urbanairship/android/layout/property/ScoreStyle;", "", "type", "Lcom/urbanairship/android/layout/property/ScoreType;", "(Lcom/urbanairship/android/layout/property/ScoreType;)V", "getType", "()Lcom/urbanairship/android/layout/property/ScoreType;", "Binding", "Bindings", "Companion", "NumberRange", "WrappingNumberRange", "Lcom/urbanairship/android/layout/property/ScoreStyle$NumberRange;", "Lcom/urbanairship/android/layout/property/ScoreStyle$WrappingNumberRange;", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 public abstract class ScoreStyle {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -49,7 +43,7 @@ public abstract class ScoreStyle {
         return this.type;
     }
 
-    @Metadata(m1835d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\b\u0086\b\u0018\u0000 \u001b2\u00020\u0001:\u0001\u001bB%\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0003\u0012\u0006\u0010\u0006\u001a\u00020\u0007¢\u0006\u0002\u0010\bJ\t\u0010\u000f\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0010\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0011\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0012\u001a\u00020\u0007HÆ\u0003J1\u0010\u0013\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00032\b\b\u0002\u0010\u0006\u001a\u00020\u0007HÆ\u0001J\u0013\u0010\u0014\u001a\u00020\u00152\b\u0010\u0016\u001a\u0004\u0018\u00010\u0017HÖ\u0003J\t\u0010\u0018\u001a\u00020\u0003HÖ\u0001J\t\u0010\u0019\u001a\u00020\u001aHÖ\u0001R\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0013\u0010\u0005\u001a\u00020\u00038\u0007¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\fR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\f¨\u0006\u001c"}, m1836d2 = {"Lcom/urbanairship/android/layout/property/ScoreStyle$NumberRange;", "Lcom/urbanairship/android/layout/property/ScoreStyle;", ViewProps.START, "", ViewProps.END, "spacing", "bindings", "Lcom/urbanairship/android/layout/property/ScoreStyle$Bindings;", "(IIILcom/urbanairship/android/layout/property/ScoreStyle$Bindings;)V", "getBindings", "()Lcom/urbanairship/android/layout/property/ScoreStyle$Bindings;", "getEnd", "()I", "getSpacing", "getStart", "component1", "component2", "component3", "component4", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "toString", "", "Companion", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\b\u0086\b\u0018\u0000 \u001b2\u00020\u0001:\u0001\u001bB%\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0003\u0012\u0006\u0010\u0006\u001a\u00020\u0007¢\u0006\u0002\u0010\bJ\t\u0010\u000f\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0010\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0011\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0012\u001a\u00020\u0007HÆ\u0003J1\u0010\u0013\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00032\b\b\u0002\u0010\u0006\u001a\u00020\u0007HÆ\u0001J\u0013\u0010\u0014\u001a\u00020\u00152\b\u0010\u0016\u001a\u0004\u0018\u00010\u0017HÖ\u0003J\t\u0010\u0018\u001a\u00020\u0003HÖ\u0001J\t\u0010\u0019\u001a\u00020\u001aHÖ\u0001R\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0013\u0010\u0005\u001a\u00020\u00038\u0007¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\fR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\f¨\u0006\u001c"}, d2 = {"Lcom/urbanairship/android/layout/property/ScoreStyle$NumberRange;", "Lcom/urbanairship/android/layout/property/ScoreStyle;", "start", "", "end", "spacing", "bindings", "Lcom/urbanairship/android/layout/property/ScoreStyle$Bindings;", "(IIILcom/urbanairship/android/layout/property/ScoreStyle$Bindings;)V", "getBindings", "()Lcom/urbanairship/android/layout/property/ScoreStyle$Bindings;", "getEnd", "()I", "getSpacing", "getStart", "component1", "component2", "component3", "component4", "copy", "equals", "", ETCPaymentMethod.OTHER, "", "hashCode", "toString", "", "Companion", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class NumberRange extends ScoreStyle {
 
         /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -120,7 +114,7 @@ public abstract class ScoreStyle {
 
         @NotNull
         public String toString() {
-            return "NumberRange(start=" + this.start + ", end=" + this.end + ", spacing=" + this.spacing + ", bindings=" + this.bindings + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "NumberRange(start=" + this.start + ", end=" + this.end + ", spacing=" + this.spacing + ", bindings=" + this.bindings + ')';
         }
 
         public final int getStart() {
@@ -151,7 +145,7 @@ public abstract class ScoreStyle {
             this.bindings = bindings;
         }
 
-        @Metadata(m1835d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006¨\u0006\u0007"}, m1836d2 = {"Lcom/urbanairship/android/layout/property/ScoreStyle$NumberRange$Companion;", "", "()V", "fromJson", "Lcom/urbanairship/android/layout/property/ScoreStyle;", "json", "Lcom/urbanairship/json/JsonMap;", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006¨\u0006\u0007"}, d2 = {"Lcom/urbanairship/android/layout/property/ScoreStyle$NumberRange$Companion;", "", "()V", "fromJson", "Lcom/urbanairship/android/layout/property/ScoreStyle;", "json", "Lcom/urbanairship/json/JsonMap;", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         public static final class Companion {
             public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
                 this();
@@ -163,8 +157,8 @@ public abstract class ScoreStyle {
             @NotNull
             public final ScoreStyle fromJson(@NotNull JsonMap json) throws JsonException {
                 Intrinsics.checkNotNullParameter(json, "json");
-                int i = json.opt(ViewProps.START).getInt(0);
-                int i2 = json.opt(ViewProps.END).getInt(10);
+                int i = json.opt("start").getInt(0);
+                int i2 = json.opt("end").getInt(10);
                 int i3 = json.opt("spacing").getInt(0);
                 JsonMap jsonMapOptMap = json.opt("bindings").optMap();
                 Intrinsics.checkNotNullExpressionValue(jsonMapOptMap, "optMap(...)");
@@ -173,11 +167,11 @@ public abstract class ScoreStyle {
         }
     }
 
-    @Metadata(m1835d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006¨\u0006\u0007"}, m1836d2 = {"Lcom/urbanairship/android/layout/property/ScoreStyle$Companion;", "", "()V", "fromJson", "Lcom/urbanairship/android/layout/property/ScoreStyle;", "json", "Lcom/urbanairship/json/JsonMap;", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006¨\u0006\u0007"}, d2 = {"Lcom/urbanairship/android/layout/property/ScoreStyle$Companion;", "", "()V", "fromJson", "Lcom/urbanairship/android/layout/property/ScoreStyle;", "json", "Lcom/urbanairship/json/JsonMap;", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     @SourceDebugExtension({"SMAP\nScoreStyle.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ScoreStyle.kt\ncom/urbanairship/android/layout/property/ScoreStyle$Companion\n+ 2 JsonExtensions.kt\ncom/urbanairship/json/JsonExtensionsKt\n+ 3 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,167:1\n44#2,15:168\n79#2,16:184\n1#3:183\n*S KotlinDebug\n*F\n+ 1 ScoreStyle.kt\ncom/urbanairship/android/layout/property/ScoreStyle$Companion\n*L\n149#1:168,15\n153#1:184,16\n*E\n"})
     public static final class Companion {
 
-        @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
         public /* synthetic */ class WhenMappings {
             public static final /* synthetic */ int[] $EnumSwitchMapping$0;
 
@@ -195,14 +189,16 @@ public abstract class ScoreStyle {
             this();
         }
 
+        /* JADX INFO: Thrown type has an unknown type hierarchy: com.urbanairship.json.JsonException */
+        /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
         @NotNull
-        public final ScoreStyle fromJson(@NotNull JsonMap json) throws JsonException {
+        public final ScoreStyle fromJson(@NotNull JsonMap json) throws NoWhenBranchMatchedException, JsonException {
             String strOptString;
             JsonMap jsonMapOptMap;
             Intrinsics.checkNotNullParameter(json, "json");
             JsonValue jsonValue = json.get("type");
             if (jsonValue == null) {
-                throw new JsonException("Missing required field: 'type" + CoreConstants.SINGLE_QUOTE_CHAR);
+                throw new JsonException("Missing required field: 'type'");
             }
             KClass orCreateKotlinClass = Reflection.getOrCreateKotlinClass(String.class);
             if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(String.class))) {
@@ -220,36 +216,36 @@ public abstract class ScoreStyle {
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                 strOptString = (String) Long.valueOf(jsonValue.getLong(0L));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                strOptString = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue.getLong(0L)));
+                strOptString = (String) ULong.box-impl(ULong.constructor-impl(jsonValue.getLong(0L)));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                strOptString = (String) Double.valueOf(jsonValue.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                strOptString = (String) Double.valueOf(jsonValue.getDouble(0.0d));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                strOptString = (String) Float.valueOf(jsonValue.getFloat(BitmapDescriptorFactory.HUE_RED));
+                strOptString = (String) Float.valueOf(jsonValue.getFloat(0.0f));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
                 strOptString = (String) Integer.valueOf(jsonValue.getInt(0));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                strOptString = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue.getInt(0)));
+                strOptString = (String) UInt.box-impl(UInt.constructor-impl(jsonValue.getInt(0)));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                Object objOptList = jsonValue.optList();
-                if (objOptList == null) {
+                JsonList jsonListOptList = jsonValue.optList();
+                if (jsonListOptList == null) {
                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                 }
-                strOptString = (String) objOptList;
+                strOptString = (String) jsonListOptList;
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                Object objOptMap = jsonValue.optMap();
-                if (objOptMap == null) {
+                JsonMap jsonMapOptMap2 = jsonValue.optMap();
+                if (jsonMapOptMap2 == null) {
                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                 }
-                strOptString = (String) objOptMap;
+                strOptString = (String) jsonMapOptMap2;
             } else {
                 if (!Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                    throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'type" + CoreConstants.SINGLE_QUOTE_CHAR);
+                    throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'type'");
                 }
-                Object jsonValue2 = jsonValue.getJsonValue();
+                String jsonValue2 = jsonValue.toJsonValue();
                 if (jsonValue2 == null) {
                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                 }
-                strOptString = (String) jsonValue2;
+                strOptString = jsonValue2;
             }
             if (WhenMappings.$EnumSwitchMapping$0[ScoreType.INSTANCE.from(strOptString).ordinal()] == 1) {
                 JsonValue jsonValue3 = json.get("wrapping");
@@ -258,37 +254,37 @@ public abstract class ScoreStyle {
                 } else {
                     KClass orCreateKotlinClass2 = Reflection.getOrCreateKotlinClass(JsonMap.class);
                     if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(String.class))) {
-                        Object objOptString = jsonValue3.optString();
-                        if (objOptString == null) {
+                        String strOptString2 = jsonValue3.optString();
+                        if (strOptString2 == null) {
                             throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonMap");
                         }
-                        jsonMapOptMap = (JsonMap) objOptString;
+                        jsonMapOptMap = (JsonMap) strOptString2;
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
-                        Object objOptString2 = jsonValue3.optString();
-                        if (objOptString2 == null) {
+                        String strOptString3 = jsonValue3.optString();
+                        if (strOptString3 == null) {
                             throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonMap");
                         }
-                        jsonMapOptMap = (JsonMap) objOptString2;
+                        jsonMapOptMap = (JsonMap) strOptString3;
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
                         jsonMapOptMap = (JsonMap) Boolean.valueOf(jsonValue3.getBoolean(false));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                         jsonMapOptMap = (JsonMap) Long.valueOf(jsonValue3.getLong(0L));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                        jsonMapOptMap = (JsonMap) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue3.getLong(0L)));
+                        jsonMapOptMap = (JsonMap) ULong.box-impl(ULong.constructor-impl(jsonValue3.getLong(0L)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        jsonMapOptMap = (JsonMap) Double.valueOf(jsonValue3.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        jsonMapOptMap = (JsonMap) Double.valueOf(jsonValue3.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                        jsonMapOptMap = (JsonMap) Float.valueOf(jsonValue3.getFloat(BitmapDescriptorFactory.HUE_RED));
+                        jsonMapOptMap = (JsonMap) Float.valueOf(jsonValue3.getFloat(0.0f));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class)) || Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.TYPE))) {
                         jsonMapOptMap = (JsonMap) Integer.valueOf(jsonValue3.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                        jsonMapOptMap = (JsonMap) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue3.getInt(0)));
+                        jsonMapOptMap = (JsonMap) UInt.box-impl(UInt.constructor-impl(jsonValue3.getInt(0)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                        JsonSerializable jsonSerializableOptList = jsonValue3.optList();
-                        if (jsonSerializableOptList == null) {
+                        JsonList jsonListOptList2 = jsonValue3.optList();
+                        if (jsonListOptList2 == null) {
                             throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonMap");
                         }
-                        jsonMapOptMap = (JsonMap) jsonSerializableOptList;
+                        jsonMapOptMap = (JsonMap) jsonListOptList2;
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
                         jsonMapOptMap = jsonValue3.optMap();
                         if (jsonMapOptMap == null) {
@@ -296,13 +292,13 @@ public abstract class ScoreStyle {
                         }
                     } else {
                         if (!Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                            throw new JsonException("Invalid type '" + JsonMap.class.getSimpleName() + "' for field 'wrapping" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Invalid type '" + JsonMap.class.getSimpleName() + "' for field 'wrapping'");
                         }
-                        JsonSerializable jsonValue4 = jsonValue3.getJsonValue();
+                        JsonMap jsonValue4 = jsonValue3.toJsonValue();
                         if (jsonValue4 == null) {
                             throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonMap");
                         }
-                        jsonMapOptMap = (JsonMap) jsonValue4;
+                        jsonMapOptMap = jsonValue4;
                     }
                 }
                 if ((jsonMapOptMap != null ? WrappingNumberRange.Wrapping.INSTANCE.fromJson(jsonMapOptMap) : null) != null) {
@@ -317,7 +313,7 @@ public abstract class ScoreStyle {
         }
     }
 
-    @Metadata(m1835d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0010\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\b\u0086\b\u0018\u0000  2\u00020\u0001:\u0002 !B-\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0003\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t¢\u0006\u0002\u0010\nJ\t\u0010\u0013\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0014\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0015\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0016\u001a\u00020\u0007HÆ\u0003J\t\u0010\u0017\u001a\u00020\tHÆ\u0003J;\u0010\u0018\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00032\b\b\u0002\u0010\u0006\u001a\u00020\u00072\b\b\u0002\u0010\b\u001a\u00020\tHÆ\u0001J\u0013\u0010\u0019\u001a\u00020\u001a2\b\u0010\u001b\u001a\u0004\u0018\u00010\u001cHÖ\u0003J\t\u0010\u001d\u001a\u00020\u0003HÖ\u0001J\t\u0010\u001e\u001a\u00020\u001fHÖ\u0001R\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0013\u0010\u0005\u001a\u00020\u00038\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u000eR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u000eR\u0011\u0010\b\u001a\u00020\t¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012¨\u0006\""}, m1836d2 = {"Lcom/urbanairship/android/layout/property/ScoreStyle$WrappingNumberRange;", "Lcom/urbanairship/android/layout/property/ScoreStyle;", ViewProps.START, "", ViewProps.END, "spacing", "bindings", "Lcom/urbanairship/android/layout/property/ScoreStyle$Bindings;", "wrapping", "Lcom/urbanairship/android/layout/property/ScoreStyle$WrappingNumberRange$Wrapping;", "(IIILcom/urbanairship/android/layout/property/ScoreStyle$Bindings;Lcom/urbanairship/android/layout/property/ScoreStyle$WrappingNumberRange$Wrapping;)V", "getBindings", "()Lcom/urbanairship/android/layout/property/ScoreStyle$Bindings;", "getEnd", "()I", "getSpacing", "getStart", "getWrapping", "()Lcom/urbanairship/android/layout/property/ScoreStyle$WrappingNumberRange$Wrapping;", "component1", "component2", "component3", "component4", "component5", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "toString", "", "Companion", "Wrapping", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0010\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\b\u0086\b\u0018\u0000  2\u00020\u0001:\u0002 !B-\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0003\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t¢\u0006\u0002\u0010\nJ\t\u0010\u0013\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0014\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0015\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0016\u001a\u00020\u0007HÆ\u0003J\t\u0010\u0017\u001a\u00020\tHÆ\u0003J;\u0010\u0018\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00032\b\b\u0002\u0010\u0006\u001a\u00020\u00072\b\b\u0002\u0010\b\u001a\u00020\tHÆ\u0001J\u0013\u0010\u0019\u001a\u00020\u001a2\b\u0010\u001b\u001a\u0004\u0018\u00010\u001cHÖ\u0003J\t\u0010\u001d\u001a\u00020\u0003HÖ\u0001J\t\u0010\u001e\u001a\u00020\u001fHÖ\u0001R\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0013\u0010\u0005\u001a\u00020\u00038\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u000eR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u000eR\u0011\u0010\b\u001a\u00020\t¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012¨\u0006\""}, d2 = {"Lcom/urbanairship/android/layout/property/ScoreStyle$WrappingNumberRange;", "Lcom/urbanairship/android/layout/property/ScoreStyle;", "start", "", "end", "spacing", "bindings", "Lcom/urbanairship/android/layout/property/ScoreStyle$Bindings;", "wrapping", "Lcom/urbanairship/android/layout/property/ScoreStyle$WrappingNumberRange$Wrapping;", "(IIILcom/urbanairship/android/layout/property/ScoreStyle$Bindings;Lcom/urbanairship/android/layout/property/ScoreStyle$WrappingNumberRange$Wrapping;)V", "getBindings", "()Lcom/urbanairship/android/layout/property/ScoreStyle$Bindings;", "getEnd", "()I", "getSpacing", "getStart", "getWrapping", "()Lcom/urbanairship/android/layout/property/ScoreStyle$WrappingNumberRange$Wrapping;", "component1", "component2", "component3", "component4", "component5", "copy", "equals", "", ETCPaymentMethod.OTHER, "", "hashCode", "toString", "", "Companion", "Wrapping", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class WrappingNumberRange extends ScoreStyle {
 
         /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -402,7 +398,7 @@ public abstract class ScoreStyle {
 
         @NotNull
         public String toString() {
-            return "WrappingNumberRange(start=" + this.start + ", end=" + this.end + ", spacing=" + this.spacing + ", bindings=" + this.bindings + ", wrapping=" + this.wrapping + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "WrappingNumberRange(start=" + this.start + ", end=" + this.end + ", spacing=" + this.spacing + ", bindings=" + this.bindings + ", wrapping=" + this.wrapping + ')';
         }
 
         public final int getStart() {
@@ -440,7 +436,7 @@ public abstract class ScoreStyle {
             this.wrapping = wrapping;
         }
 
-        @Metadata(m1835d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\t\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0002\b\u0086\b\u0018\u0000 \u00122\u00020\u0001:\u0001\u0012B\u0015\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003¢\u0006\u0002\u0010\u0005J\t\u0010\t\u001a\u00020\u0003HÆ\u0003J\t\u0010\n\u001a\u00020\u0003HÆ\u0003J\u001d\u0010\u000b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\f\u001a\u00020\r2\b\u0010\u000e\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u000f\u001a\u00020\u0003HÖ\u0001J\t\u0010\u0010\u001a\u00020\u0011HÖ\u0001R\u0013\u0010\u0004\u001a\u00020\u00038\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\u0007¨\u0006\u0013"}, m1836d2 = {"Lcom/urbanairship/android/layout/property/ScoreStyle$WrappingNumberRange$Wrapping;", "", "maxItemsPerLine", "", "lineSpacing", "(II)V", "getLineSpacing", "()I", "getMaxItemsPerLine", "component1", "component2", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "hashCode", "toString", "", "Companion", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\t\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0002\b\u0086\b\u0018\u0000 \u00122\u00020\u0001:\u0001\u0012B\u0015\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003¢\u0006\u0002\u0010\u0005J\t\u0010\t\u001a\u00020\u0003HÆ\u0003J\t\u0010\n\u001a\u00020\u0003HÆ\u0003J\u001d\u0010\u000b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\f\u001a\u00020\r2\b\u0010\u000e\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u000f\u001a\u00020\u0003HÖ\u0001J\t\u0010\u0010\u001a\u00020\u0011HÖ\u0001R\u0013\u0010\u0004\u001a\u00020\u00038\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\u0007¨\u0006\u0013"}, d2 = {"Lcom/urbanairship/android/layout/property/ScoreStyle$WrappingNumberRange$Wrapping;", "", "maxItemsPerLine", "", "lineSpacing", "(II)V", "getLineSpacing", "()I", "getMaxItemsPerLine", "component1", "component2", "copy", "equals", "", ETCPaymentMethod.OTHER, "hashCode", "toString", "", "Companion", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         public static final /* data */ class Wrapping {
 
             /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -491,7 +487,7 @@ public abstract class ScoreStyle {
 
             @NotNull
             public String toString() {
-                return "Wrapping(maxItemsPerLine=" + this.maxItemsPerLine + ", lineSpacing=" + this.lineSpacing + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+                return "Wrapping(maxItemsPerLine=" + this.maxItemsPerLine + ", lineSpacing=" + this.lineSpacing + ')';
             }
 
             public Wrapping(int i, int i2) {
@@ -508,7 +504,7 @@ public abstract class ScoreStyle {
                 return this.lineSpacing;
             }
 
-            @Metadata(m1835d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006¨\u0006\u0007"}, m1836d2 = {"Lcom/urbanairship/android/layout/property/ScoreStyle$WrappingNumberRange$Wrapping$Companion;", "", "()V", "fromJson", "Lcom/urbanairship/android/layout/property/ScoreStyle$WrappingNumberRange$Wrapping;", "json", "Lcom/urbanairship/json/JsonMap;", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+            @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006¨\u0006\u0007"}, d2 = {"Lcom/urbanairship/android/layout/property/ScoreStyle$WrappingNumberRange$Wrapping$Companion;", "", "()V", "fromJson", "Lcom/urbanairship/android/layout/property/ScoreStyle$WrappingNumberRange$Wrapping;", "json", "Lcom/urbanairship/json/JsonMap;", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
             public static final class Companion {
                 public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
                     this();
@@ -525,7 +521,7 @@ public abstract class ScoreStyle {
             }
         }
 
-        @Metadata(m1835d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006¨\u0006\u0007"}, m1836d2 = {"Lcom/urbanairship/android/layout/property/ScoreStyle$WrappingNumberRange$Companion;", "", "()V", "fromJson", "Lcom/urbanairship/android/layout/property/ScoreStyle;", "json", "Lcom/urbanairship/json/JsonMap;", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006¨\u0006\u0007"}, d2 = {"Lcom/urbanairship/android/layout/property/ScoreStyle$WrappingNumberRange$Companion;", "", "()V", "fromJson", "Lcom/urbanairship/android/layout/property/ScoreStyle;", "json", "Lcom/urbanairship/json/JsonMap;", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         @SourceDebugExtension({"SMAP\nScoreStyle.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ScoreStyle.kt\ncom/urbanairship/android/layout/property/ScoreStyle$WrappingNumberRange$Companion\n+ 2 JsonExtensions.kt\ncom/urbanairship/json/JsonExtensionsKt\n*L\n1#1,167:1\n44#2,15:168\n*S KotlinDebug\n*F\n+ 1 ScoreStyle.kt\ncom/urbanairship/android/layout/property/ScoreStyle$WrappingNumberRange$Companion\n*L\n94#1:168,15\n*E\n"})
         public static final class Companion {
             public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
@@ -535,53 +531,54 @@ public abstract class ScoreStyle {
             private Companion() {
             }
 
+            /* JADX INFO: Thrown type has an unknown type hierarchy: com.urbanairship.json.JsonException */
             @NotNull
             public final ScoreStyle fromJson(@NotNull JsonMap json) throws JsonException {
                 JsonMap jsonMapOptMap;
                 Intrinsics.checkNotNullParameter(json, "json");
-                int i = json.opt(ViewProps.START).getInt(0);
-                int i2 = json.opt(ViewProps.END).getInt(10);
+                int i = json.opt("start").getInt(0);
+                int i2 = json.opt("end").getInt(10);
                 int i3 = json.opt("spacing").getInt(0);
                 JsonMap jsonMapOptMap2 = json.opt("bindings").optMap();
                 Intrinsics.checkNotNullExpressionValue(jsonMapOptMap2, "optMap(...)");
                 Bindings bindingsFromJson = Bindings.INSTANCE.fromJson(jsonMapOptMap2);
                 JsonValue jsonValue = json.get("wrapping");
                 if (jsonValue == null) {
-                    throw new JsonException("Missing required field: 'wrapping" + CoreConstants.SINGLE_QUOTE_CHAR);
+                    throw new JsonException("Missing required field: 'wrapping'");
                 }
                 KClass orCreateKotlinClass = Reflection.getOrCreateKotlinClass(JsonMap.class);
                 if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(String.class))) {
-                    Object objOptString = jsonValue.optString();
-                    if (objOptString == null) {
+                    String strOptString = jsonValue.optString();
+                    if (strOptString == null) {
                         throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonMap");
                     }
-                    jsonMapOptMap = (JsonMap) objOptString;
+                    jsonMapOptMap = (JsonMap) strOptString;
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
-                    Object objOptString2 = jsonValue.optString();
-                    if (objOptString2 == null) {
+                    String strOptString2 = jsonValue.optString();
+                    if (strOptString2 == null) {
                         throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonMap");
                     }
-                    jsonMapOptMap = (JsonMap) objOptString2;
+                    jsonMapOptMap = (JsonMap) strOptString2;
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
                     jsonMapOptMap = (JsonMap) Boolean.valueOf(jsonValue.getBoolean(false));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                     jsonMapOptMap = (JsonMap) Long.valueOf(jsonValue.getLong(0L));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                    jsonMapOptMap = (JsonMap) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue.getLong(0L)));
+                    jsonMapOptMap = (JsonMap) ULong.box-impl(ULong.constructor-impl(jsonValue.getLong(0L)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                    jsonMapOptMap = (JsonMap) Double.valueOf(jsonValue.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                    jsonMapOptMap = (JsonMap) Double.valueOf(jsonValue.getDouble(0.0d));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                    jsonMapOptMap = (JsonMap) Float.valueOf(jsonValue.getFloat(BitmapDescriptorFactory.HUE_RED));
+                    jsonMapOptMap = (JsonMap) Float.valueOf(jsonValue.getFloat(0.0f));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
                     jsonMapOptMap = (JsonMap) Integer.valueOf(jsonValue.getInt(0));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                    jsonMapOptMap = (JsonMap) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue.getInt(0)));
+                    jsonMapOptMap = (JsonMap) UInt.box-impl(UInt.constructor-impl(jsonValue.getInt(0)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                    JsonSerializable jsonSerializableOptList = jsonValue.optList();
-                    if (jsonSerializableOptList == null) {
+                    JsonList jsonListOptList = jsonValue.optList();
+                    if (jsonListOptList == null) {
                         throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonMap");
                     }
-                    jsonMapOptMap = (JsonMap) jsonSerializableOptList;
+                    jsonMapOptMap = (JsonMap) jsonListOptList;
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
                     jsonMapOptMap = jsonValue.optMap();
                     if (jsonMapOptMap == null) {
@@ -589,20 +586,20 @@ public abstract class ScoreStyle {
                     }
                 } else {
                     if (!Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                        throw new JsonException("Invalid type '" + JsonMap.class.getSimpleName() + "' for field 'wrapping" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Invalid type '" + JsonMap.class.getSimpleName() + "' for field 'wrapping'");
                     }
-                    JsonSerializable jsonValue2 = jsonValue.getJsonValue();
+                    JsonMap jsonValue2 = jsonValue.toJsonValue();
                     if (jsonValue2 == null) {
                         throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonMap");
                     }
-                    jsonMapOptMap = (JsonMap) jsonValue2;
+                    jsonMapOptMap = jsonValue2;
                 }
                 return new WrappingNumberRange(i, i2, i3, bindingsFromJson, Wrapping.INSTANCE.fromJson(jsonMapOptMap));
             }
         }
     }
 
-    @Metadata(m1835d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\b\u0086\b\u0018\u0000 \u00132\u00020\u0001:\u0001\u0013B\u0015\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003¢\u0006\u0002\u0010\u0005J\t\u0010\t\u001a\u00020\u0003HÆ\u0003J\t\u0010\n\u001a\u00020\u0003HÆ\u0003J\u001d\u0010\u000b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\f\u001a\u00020\r2\b\u0010\u000e\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u000f\u001a\u00020\u0010HÖ\u0001J\t\u0010\u0011\u001a\u00020\u0012HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\u0007¨\u0006\u0014"}, m1836d2 = {"Lcom/urbanairship/android/layout/property/ScoreStyle$Bindings;", "", "selected", "Lcom/urbanairship/android/layout/property/ScoreStyle$Binding;", "unselected", "(Lcom/urbanairship/android/layout/property/ScoreStyle$Binding;Lcom/urbanairship/android/layout/property/ScoreStyle$Binding;)V", "getSelected", "()Lcom/urbanairship/android/layout/property/ScoreStyle$Binding;", "getUnselected", "component1", "component2", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "hashCode", "", "toString", "", "Companion", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\b\u0086\b\u0018\u0000 \u00132\u00020\u0001:\u0001\u0013B\u0015\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003¢\u0006\u0002\u0010\u0005J\t\u0010\t\u001a\u00020\u0003HÆ\u0003J\t\u0010\n\u001a\u00020\u0003HÆ\u0003J\u001d\u0010\u000b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\f\u001a\u00020\r2\b\u0010\u000e\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u000f\u001a\u00020\u0010HÖ\u0001J\t\u0010\u0011\u001a\u00020\u0012HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\u0007¨\u0006\u0014"}, d2 = {"Lcom/urbanairship/android/layout/property/ScoreStyle$Bindings;", "", "selected", "Lcom/urbanairship/android/layout/property/ScoreStyle$Binding;", "unselected", "(Lcom/urbanairship/android/layout/property/ScoreStyle$Binding;Lcom/urbanairship/android/layout/property/ScoreStyle$Binding;)V", "getSelected", "()Lcom/urbanairship/android/layout/property/ScoreStyle$Binding;", "getUnselected", "component1", "component2", "copy", "equals", "", ETCPaymentMethod.OTHER, "hashCode", "", "toString", "", "Companion", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class Bindings {
 
         /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -657,14 +654,14 @@ public abstract class ScoreStyle {
 
         @NotNull
         public String toString() {
-            return "Bindings(selected=" + this.selected + ", unselected=" + this.unselected + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "Bindings(selected=" + this.selected + ", unselected=" + this.unselected + ')';
         }
 
-        public Bindings(@NotNull Binding selected, @NotNull Binding unselected) {
-            Intrinsics.checkNotNullParameter(selected, "selected");
-            Intrinsics.checkNotNullParameter(unselected, "unselected");
-            this.selected = selected;
-            this.unselected = unselected;
+        public Bindings(@NotNull Binding binding, @NotNull Binding binding2) {
+            Intrinsics.checkNotNullParameter(binding, "selected");
+            Intrinsics.checkNotNullParameter(binding2, "unselected");
+            this.selected = binding;
+            this.unselected = binding2;
         }
 
         @NotNull
@@ -677,7 +674,7 @@ public abstract class ScoreStyle {
             return this.unselected;
         }
 
-        @Metadata(m1835d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006¨\u0006\u0007"}, m1836d2 = {"Lcom/urbanairship/android/layout/property/ScoreStyle$Bindings$Companion;", "", "()V", "fromJson", "Lcom/urbanairship/android/layout/property/ScoreStyle$Bindings;", "json", "Lcom/urbanairship/json/JsonMap;", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006¨\u0006\u0007"}, d2 = {"Lcom/urbanairship/android/layout/property/ScoreStyle$Bindings$Companion;", "", "()V", "fromJson", "Lcom/urbanairship/android/layout/property/ScoreStyle$Bindings;", "json", "Lcom/urbanairship/json/JsonMap;", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         public static final class Companion {
             public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
                 this();
@@ -699,7 +696,7 @@ public abstract class ScoreStyle {
         }
     }
 
-    @Metadata(m1835d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\b\u0086\b\u0018\u0000 \u00162\u00020\u0001:\u0001\u0016B\u001b\u0012\f\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0002\u0010\u0007J\u000f\u0010\f\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003HÆ\u0003J\t\u0010\r\u001a\u00020\u0006HÆ\u0003J#\u0010\u000e\u001a\u00020\u00002\u000e\b\u0002\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u0006HÆ\u0001J\u0013\u0010\u000f\u001a\u00020\u00102\b\u0010\u0011\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u0012\u001a\u00020\u0013HÖ\u0001J\t\u0010\u0014\u001a\u00020\u0015HÖ\u0001R\u0017\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000b¨\u0006\u0017"}, m1836d2 = {"Lcom/urbanairship/android/layout/property/ScoreStyle$Binding;", "", "shapes", "", "Lcom/urbanairship/android/layout/shape/Shape;", "textAppearance", "Lcom/urbanairship/android/layout/property/TextAppearance;", "(Ljava/util/List;Lcom/urbanairship/android/layout/property/TextAppearance;)V", "getShapes", "()Ljava/util/List;", "getTextAppearance", "()Lcom/urbanairship/android/layout/property/TextAppearance;", "component1", "component2", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "hashCode", "", "toString", "", "Companion", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\b\u0086\b\u0018\u0000 \u00162\u00020\u0001:\u0001\u0016B\u001b\u0012\f\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0002\u0010\u0007J\u000f\u0010\f\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003HÆ\u0003J\t\u0010\r\u001a\u00020\u0006HÆ\u0003J#\u0010\u000e\u001a\u00020\u00002\u000e\b\u0002\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u0006HÆ\u0001J\u0013\u0010\u000f\u001a\u00020\u00102\b\u0010\u0011\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u0012\u001a\u00020\u0013HÖ\u0001J\t\u0010\u0014\u001a\u00020\u0015HÖ\u0001R\u0017\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000b¨\u0006\u0017"}, d2 = {"Lcom/urbanairship/android/layout/property/ScoreStyle$Binding;", "", "shapes", "", "Lcom/urbanairship/android/layout/shape/Shape;", "textAppearance", "Lcom/urbanairship/android/layout/property/TextAppearance;", "(Ljava/util/List;Lcom/urbanairship/android/layout/property/TextAppearance;)V", "getShapes", "()Ljava/util/List;", "getTextAppearance", "()Lcom/urbanairship/android/layout/property/TextAppearance;", "component1", "component2", "copy", "equals", "", ETCPaymentMethod.OTHER, "hashCode", "", "toString", "", "Companion", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class Binding {
 
         /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -754,13 +751,13 @@ public abstract class ScoreStyle {
 
         @NotNull
         public String toString() {
-            return "Binding(shapes=" + this.shapes + ", textAppearance=" + this.textAppearance + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "Binding(shapes=" + this.shapes + ", textAppearance=" + this.textAppearance + ')';
         }
 
-        public Binding(@NotNull List<? extends Shape> shapes, @NotNull TextAppearance textAppearance) {
-            Intrinsics.checkNotNullParameter(shapes, "shapes");
+        public Binding(@NotNull List<? extends Shape> list, @NotNull TextAppearance textAppearance) {
+            Intrinsics.checkNotNullParameter(list, "shapes");
             Intrinsics.checkNotNullParameter(textAppearance, "textAppearance");
-            this.shapes = shapes;
+            this.shapes = list;
             this.textAppearance = textAppearance;
         }
 
@@ -774,7 +771,7 @@ public abstract class ScoreStyle {
             return this.textAppearance;
         }
 
-        @Metadata(m1835d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006¨\u0006\u0007"}, m1836d2 = {"Lcom/urbanairship/android/layout/property/ScoreStyle$Binding$Companion;", "", "()V", "fromJson", "Lcom/urbanairship/android/layout/property/ScoreStyle$Binding;", "json", "Lcom/urbanairship/json/JsonMap;", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006¨\u0006\u0007"}, d2 = {"Lcom/urbanairship/android/layout/property/ScoreStyle$Binding$Companion;", "", "()V", "fromJson", "Lcom/urbanairship/android/layout/property/ScoreStyle$Binding;", "json", "Lcom/urbanairship/json/JsonMap;", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         public static final class Companion {
             public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
                 this();
@@ -783,6 +780,7 @@ public abstract class ScoreStyle {
             private Companion() {
             }
 
+            /* JADX INFO: Thrown type has an unknown type hierarchy: com.urbanairship.json.JsonException */
             @NotNull
             public final Binding fromJson(@NotNull JsonMap json) throws JsonException {
                 Intrinsics.checkNotNullParameter(json, "json");

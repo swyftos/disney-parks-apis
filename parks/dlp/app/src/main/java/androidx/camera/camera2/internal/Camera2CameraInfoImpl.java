@@ -36,9 +36,9 @@ import androidx.camera.core.impl.Timebase;
 import androidx.camera.core.impl.utils.CameraOrientationUtil;
 import androidx.camera.video.AudioStats;
 import androidx.core.util.Preconditions;
-import androidx.lifecycle.LiveData;
-import androidx.lifecycle.MediatorLiveData;
-import androidx.lifecycle.Observer;
+import androidx.savedstate.LiveData;
+import androidx.savedstate.MediatorLiveData;
+import androidx.savedstate.Observer;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -51,7 +51,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @OptIn(markerClass = {ExperimentalCamera2Interop.class})
 public final class Camera2CameraInfoImpl implements CameraInfoInternal {
     private Camera2CameraControlImpl mCamera2CameraControlImpl;
@@ -171,7 +171,7 @@ public final class Camera2CameraInfoImpl implements CameraInfoInternal {
         } else {
             str = "Unknown value: " + supportedHardwareLevel;
         }
-        Logger.m32i("Camera2CameraInfo", "Device Level: " + str);
+        Logger.i("Camera2CameraInfo", "Device Level: " + str);
     }
 
     @Override // androidx.camera.core.CameraInfo
@@ -265,7 +265,7 @@ public final class Camera2CameraInfoImpl implements CameraInfoInternal {
         try {
             return FovUtil.getDeviceDefaultViewAngleDegrees(this.mCameraManager, num.intValue()) / FovUtil.focalLengthToViewAngleDegrees(FovUtil.getDefaultFocalLength(this.mCameraCharacteristicsCompat), FovUtil.getSensorHorizontalLength(this.mCameraCharacteristicsCompat));
         } catch (Exception e) {
-            Logger.m30e("Camera2CameraInfo", "The camera is unable to provide necessary information to resolve its intrinsic zoom ratio with error: " + e);
+            Logger.e("Camera2CameraInfo", "The camera is unable to provide necessary information to resolve its intrinsic zoom ratio with error: " + e);
             return 1.0f;
         }
     }
@@ -465,7 +465,7 @@ public final class Camera2CameraInfoImpl implements CameraInfoInternal {
             }
             return null;
         } catch (CameraAccessExceptionCompat e) {
-            Logger.m31e("Camera2CameraInfo", "Failed to get CameraCharacteristics for cameraId " + str, e);
+            Logger.e("Camera2CameraInfo", "Failed to get CameraCharacteristics for cameraId " + str, e);
             return null;
         }
     }
@@ -479,7 +479,7 @@ public final class Camera2CameraInfoImpl implements CameraInfoInternal {
                 try {
                     linkedHashMap.put(str, this.mCameraManager.getCameraCharacteristicsCompat(str).toCameraCharacteristics());
                 } catch (CameraAccessExceptionCompat e) {
-                    Logger.m31e("Camera2CameraInfo", "Failed to get CameraCharacteristics for cameraId " + str, e);
+                    Logger.e("Camera2CameraInfo", "Failed to get CameraCharacteristics for cameraId " + str, e);
                 }
             }
         }
@@ -495,7 +495,7 @@ public final class Camera2CameraInfoImpl implements CameraInfoInternal {
                 try {
                     this.mPhysicalCameraInfos.add(new Camera2PhysicalCameraInfoImpl(str, this.mCameraManager));
                 } catch (CameraAccessExceptionCompat e) {
-                    Logger.m31e("Camera2CameraInfo", "Failed to get CameraCharacteristics for cameraId " + str, e);
+                    Logger.e("Camera2CameraInfo", "Failed to get CameraCharacteristics for cameraId " + str, e);
                     return Collections.emptySet();
                 }
             }
@@ -518,19 +518,19 @@ public final class Camera2CameraInfoImpl implements CameraInfoInternal {
             }
             this.mLiveDataSource = liveData;
             super.addSource(liveData, new Observer() { // from class: androidx.camera.camera2.internal.Camera2CameraInfoImpl$RedirectableLiveData$$ExternalSyntheticLambda0
-                @Override // androidx.lifecycle.Observer
+                @Override // androidx.savedstate.Observer
                 public final void onChanged(Object obj) {
                     this.f$0.setValue(obj);
                 }
             });
         }
 
-        @Override // androidx.lifecycle.MediatorLiveData
+        @Override // androidx.savedstate.MediatorLiveData
         public void addSource(LiveData liveData, Observer observer) {
             throw new UnsupportedOperationException();
         }
 
-        @Override // androidx.lifecycle.LiveData
+        @Override // androidx.savedstate.LiveData
         public Object getValue() {
             LiveData liveData = this.mLiveDataSource;
             return liveData == null ? this.mInitialValue : liveData.getValue();

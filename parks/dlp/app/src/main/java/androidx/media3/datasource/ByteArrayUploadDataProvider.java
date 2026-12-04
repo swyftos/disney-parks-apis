@@ -4,7 +4,7 @@ import android.net.http.UploadDataProvider;
 import android.net.http.UploadDataSink;
 import java.nio.ByteBuffer;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class ByteArrayUploadDataProvider extends UploadDataProvider {
     private final byte[] data;
     private int position;

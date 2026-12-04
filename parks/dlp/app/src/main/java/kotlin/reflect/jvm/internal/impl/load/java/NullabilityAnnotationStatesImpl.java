@@ -10,15 +10,15 @@ import kotlin.reflect.jvm.internal.impl.storage.MemoizedFunctionToNullable;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class NullabilityAnnotationStatesImpl<T> implements NullabilityAnnotationStates<T> {
     private final MemoizedFunctionToNullable cache;
     private final Map states;
     private final LockBasedStorageManager storageManager;
 
-    public NullabilityAnnotationStatesImpl(@NotNull Map<FqName, ? extends T> states) {
-        Intrinsics.checkNotNullParameter(states, "states");
-        this.states = states;
+    public NullabilityAnnotationStatesImpl(@NotNull Map<FqName, ? extends T> map) {
+        Intrinsics.checkNotNullParameter(map, "states");
+        this.states = map;
         LockBasedStorageManager lockBasedStorageManager = new LockBasedStorageManager("Java nullability annotation states");
         this.storageManager = lockBasedStorageManager;
         MemoizedFunctionToNullable memoizedFunctionToNullableCreateMemoizedFunctionWithNullableValues = lockBasedStorageManager.createMemoizedFunctionWithNullableValues(new Function1(this) { // from class: kotlin.reflect.jvm.internal.impl.load.java.NullabilityAnnotationStatesImpl$$Lambda$0
@@ -28,7 +28,6 @@ public final class NullabilityAnnotationStatesImpl<T> implements NullabilityAnno
                 this.arg$0 = this;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
                 return NullabilityAnnotationStatesImpl.cache$lambda$0(this.arg$0, (FqName) obj);
             }

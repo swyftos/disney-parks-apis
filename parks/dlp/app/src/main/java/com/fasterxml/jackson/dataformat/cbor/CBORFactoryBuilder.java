@@ -2,7 +2,7 @@ package com.fasterxml.jackson.dataformat.cbor;
 
 import com.fasterxml.jackson.core.TSFBuilder;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class CBORFactoryBuilder extends TSFBuilder<CBORFactory, CBORFactoryBuilder> {
     protected int _formatGeneratorFeatures;
     protected int _formatParserFeatures;

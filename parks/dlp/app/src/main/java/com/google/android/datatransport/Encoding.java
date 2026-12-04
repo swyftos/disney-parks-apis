@@ -3,12 +3,11 @@ package com.google.android.datatransport;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class Encoding {
     private final String name;
 
-    /* JADX INFO: renamed from: of */
-    public static Encoding m1428of(@NonNull String str) {
+    public static Encoding of(@NonNull String str) {
         return new Encoding(str);
     }
 

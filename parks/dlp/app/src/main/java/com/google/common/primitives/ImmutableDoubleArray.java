@@ -12,10 +12,8 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.RandomAccess;
 import javax.annotation.CheckForNull;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-import okhttp3.HttpUrl;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @Immutable
 @GwtCompatible
 public final class ImmutableDoubleArray implements Serializable {
@@ -24,43 +22,35 @@ public final class ImmutableDoubleArray implements Serializable {
     private final int end;
     private final transient int start;
 
-    /* JADX INFO: renamed from: of */
-    public static ImmutableDoubleArray m1643of() {
+    public static ImmutableDoubleArray of() {
         return EMPTY;
     }
 
-    /* JADX INFO: renamed from: of */
-    public static ImmutableDoubleArray m1644of(double d) {
+    public static ImmutableDoubleArray of(double d) {
         return new ImmutableDoubleArray(new double[]{d});
     }
 
-    /* JADX INFO: renamed from: of */
-    public static ImmutableDoubleArray m1645of(double d, double d2) {
+    public static ImmutableDoubleArray of(double d, double d2) {
         return new ImmutableDoubleArray(new double[]{d, d2});
     }
 
-    /* JADX INFO: renamed from: of */
-    public static ImmutableDoubleArray m1646of(double d, double d2, double d3) {
+    public static ImmutableDoubleArray of(double d, double d2, double d3) {
         return new ImmutableDoubleArray(new double[]{d, d2, d3});
     }
 
-    /* JADX INFO: renamed from: of */
-    public static ImmutableDoubleArray m1647of(double d, double d2, double d3, double d4) {
+    public static ImmutableDoubleArray of(double d, double d2, double d3, double d4) {
         return new ImmutableDoubleArray(new double[]{d, d2, d3, d4});
     }
 
-    /* JADX INFO: renamed from: of */
-    public static ImmutableDoubleArray m1648of(double d, double d2, double d3, double d4, double d5) {
+    public static ImmutableDoubleArray of(double d, double d2, double d3, double d4, double d5) {
         return new ImmutableDoubleArray(new double[]{d, d2, d3, d4, d5});
     }
 
-    /* JADX INFO: renamed from: of */
-    public static ImmutableDoubleArray m1649of(double d, double d2, double d3, double d4, double d5, double d6) {
+    public static ImmutableDoubleArray of(double d, double d2, double d3, double d4, double d5, double d6) {
         return new ImmutableDoubleArray(new double[]{d, d2, d3, d4, d5, d6});
     }
 
-    /* JADX INFO: renamed from: of */
-    public static ImmutableDoubleArray m1650of(double d, double... dArr) {
+    public static ImmutableDoubleArray of(double d, double... dArr) {
         Preconditions.checkArgument(dArr.length <= 2147483646, "the total number of elements must fit in an int");
         double[] dArr2 = new double[dArr.length + 1];
         dArr2[0] = d;
@@ -361,10 +351,10 @@ public final class ImmutableDoubleArray implements Serializable {
 
     public String toString() {
         if (isEmpty()) {
-            return HttpUrl.PATH_SEGMENT_ENCODE_SET_URI;
+            return "[]";
         }
         StringBuilder sb = new StringBuilder(length() * 5);
-        sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+        sb.append('[');
         sb.append(this.array[this.start]);
         int i = this.start;
         while (true) {
@@ -373,7 +363,7 @@ public final class ImmutableDoubleArray implements Serializable {
                 sb.append(", ");
                 sb.append(this.array[i]);
             } else {
-                sb.append(AbstractJsonLexerKt.END_LIST);
+                sb.append(']');
                 return sb.toString();
             }
         }

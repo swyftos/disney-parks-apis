@@ -1,12 +1,12 @@
 package org.apache.commons.lang3.concurrent;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class EventCountCircuitBreaker extends AbstractCircuitBreaker<Integer> {
     private static final Map STRATEGY_MAP = createStrategyMap();
     private final AtomicReference checkIntervalData;
@@ -185,6 +185,6 @@ public class EventCountCircuitBreaker extends AbstractCircuitBreaker<Integer> {
     }
 
     private boolean updateCheckIntervalData(CheckIntervalData checkIntervalData, CheckIntervalData checkIntervalData2) {
-        return checkIntervalData == checkIntervalData2 || PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.checkIntervalData, checkIntervalData, checkIntervalData2);
+        return checkIntervalData == checkIntervalData2 || PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.checkIntervalData, checkIntervalData, checkIntervalData2);
     }
 }

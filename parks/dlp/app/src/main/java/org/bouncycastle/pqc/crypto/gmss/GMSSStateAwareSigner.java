@@ -7,7 +7,7 @@ import org.bouncycastle.crypto.params.ParametersWithRandom;
 import org.bouncycastle.pqc.crypto.StateAwareMessageSigner;
 import org.bouncycastle.util.Memoable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class GMSSStateAwareSigner implements StateAwareMessageSigner {
     private final GMSSSigner gmssSigner;
     private GMSSPrivateKeyParameters key;

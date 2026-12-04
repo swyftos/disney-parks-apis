@@ -6,9 +6,8 @@ import com.google.common.annotations.J2ktIncompatible;
 import com.google.common.base.Preconditions;
 import java.math.BigInteger;
 import javax.annotation.CheckForNull;
-import org.bouncycastle.asn1.cmc.BodyPartID;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible(emulated = true)
 public final class UnsignedInteger extends Number implements Comparable<UnsignedInteger> {
     private final int value;
@@ -25,7 +24,7 @@ public final class UnsignedInteger extends Number implements Comparable<Unsigned
     }
 
     public static UnsignedInteger valueOf(long j) {
-        Preconditions.checkArgument((BodyPartID.bodyIdMax & j) == j, "value (%s) is outside the range for an unsigned integer value", j);
+        Preconditions.checkArgument((4294967295L & j) == j, "value (%s) is outside the range for an unsigned integer value", j);
         return fromIntBits((int) j);
     }
 

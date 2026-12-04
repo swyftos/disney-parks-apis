@@ -1,9 +1,8 @@
 package com.urbanairship.embedded;
 
-import ch.qos.logback.core.CoreConstants;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class EmbeddedSize {
     private final EmbeddedDimension height;
     private final EmbeddedDimension width;
@@ -32,7 +31,7 @@ final class EmbeddedSize {
     }
 
     public String toString() {
-        return "EmbeddedSize(width=" + this.width + ", height=" + this.height + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+        return "EmbeddedSize(width=" + this.width + ", height=" + this.height + ')';
     }
 
     public EmbeddedSize(EmbeddedDimension width, EmbeddedDimension height) {

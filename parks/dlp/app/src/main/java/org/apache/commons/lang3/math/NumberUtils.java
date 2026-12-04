@@ -1,8 +1,5 @@
 package org.apache.commons.lang3.math;
 
-import androidx.camera.video.AudioStats;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import gherkin.GherkinLanguageConstants;
 import java.lang.reflect.Array;
 import java.math.BigDecimal;
 import java.math.BigInteger;
@@ -12,7 +9,7 @@ import org.apache.commons.lang3.CharUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Validate;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class NumberUtils {
     public static final Long LONG_ZERO = 0L;
     public static final Long LONG_ONE = 1L;
@@ -27,10 +24,10 @@ public class NumberUtils {
     public static final Byte BYTE_ZERO = (byte) 0;
     public static final Byte BYTE_ONE = (byte) 1;
     public static final Byte BYTE_MINUS_ONE = (byte) -1;
-    public static final Double DOUBLE_ZERO = Double.valueOf(AudioStats.AUDIO_AMPLITUDE_NONE);
+    public static final Double DOUBLE_ZERO = Double.valueOf(0.0d);
     public static final Double DOUBLE_ONE = Double.valueOf(1.0d);
     public static final Double DOUBLE_MINUS_ONE = Double.valueOf(-1.0d);
-    public static final Float FLOAT_ZERO = Float.valueOf(BitmapDescriptorFactory.HUE_RED);
+    public static final Float FLOAT_ZERO = Float.valueOf(0.0f);
     public static final Float FLOAT_ONE = Float.valueOf(1.0f);
     public static final Float FLOAT_MINUS_ONE = Float.valueOf(-1.0f);
     public static final Long LONG_INT_MAX_VALUE = 2147483647L;
@@ -148,7 +145,7 @@ public class NumberUtils {
         int i3 = 16;
         if (str.startsWith("0x", i2) || str.startsWith("0X", i2)) {
             i2 += 2;
-        } else if (str.startsWith(GherkinLanguageConstants.COMMENT_PREFIX, i2)) {
+        } else if (str.startsWith("#", i2)) {
             i2++;
         } else if (!str.startsWith("0", i2) || str.length() <= (i = i2 + 1)) {
             i3 = 10;
@@ -213,7 +210,7 @@ public class NumberUtils {
         if (StringUtils.isBlank(str)) {
             throw new NumberFormatException("A blank string is not a valid number");
         }
-        String[] strArr = {"0x", "0X", GherkinLanguageConstants.COMMENT_PREFIX};
+        String[] strArr = {"0x", "0X", "#"};
         int length2 = str.length();
         char cCharAt = 0;
         boolean zIsSign = isSign(str.charAt(0));
@@ -254,11 +251,11 @@ public class NumberUtils {
         int iIndexOf = str.indexOf(46);
         int iIndexOf2 = str.indexOf(101) + str.indexOf(69);
         int i5 = iIndexOf2 + 1;
-        byte b = (Character.isDigit(cCharAt2) || cCharAt2 == '.') ? false : true;
+        Object[] objArr = (Character.isDigit(cCharAt2) || cCharAt2 == '.') ? false : true;
         if (iIndexOf > -1) {
             if (i5 <= -1) {
                 int i6 = iIndexOf + 1;
-                if (b != false) {
+                if (objArr != false) {
                     length2 = i4;
                 }
                 strSubstring = str.substring(i6, length2);
@@ -271,7 +268,7 @@ public class NumberUtils {
             mantissa2 = getMantissa(str, iIndexOf);
         } else {
             if (i5 <= -1) {
-                if (b != false) {
+                if (objArr != false) {
                     length2 = i4;
                 }
                 mantissa = getMantissa(str, length2);
@@ -284,7 +281,7 @@ public class NumberUtils {
             mantissa2 = mantissa;
             strSubstring = null;
         }
-        if (b != true) {
+        if (objArr != true) {
             if (i5 > -1 && i5 < i4) {
                 strSubstring2 = str.substring(iIndexOf2 + 2);
             }
@@ -293,19 +290,19 @@ public class NumberUtils {
                     try {
                         return createInteger(str);
                     } catch (NumberFormatException unused) {
-                        return createLong(str);
+                        return createBigInteger(str);
                     }
                 } catch (NumberFormatException unused2) {
-                    return createBigInteger(str);
+                    return createLong(str);
                 }
             }
             try {
                 Float fCreateFloat2 = createFloat(str);
                 Double dCreateDouble2 = createDouble(str);
-                if (!fCreateFloat2.isInfinite() && ((fCreateFloat2.floatValue() != BitmapDescriptorFactory.HUE_RED || isZero(mantissa2, strSubstring)) && fCreateFloat2.toString().equals(dCreateDouble2.toString()))) {
+                if (!fCreateFloat2.isInfinite() && ((fCreateFloat2.floatValue() != 0.0f || isZero(mantissa2, strSubstring)) && fCreateFloat2.toString().equals(dCreateDouble2.toString()))) {
                     return fCreateFloat2;
                 }
-                if (!dCreateDouble2.isInfinite() && (dCreateDouble2.doubleValue() != AudioStats.AUDIO_AMPLITUDE_NONE || isZero(mantissa2, strSubstring))) {
+                if (!dCreateDouble2.isInfinite() && (dCreateDouble2.doubleValue() != 0.0d || isZero(mantissa2, strSubstring))) {
                     BigDecimal bigDecimalCreateBigDecimal = createBigDecimal(str);
                     return bigDecimalCreateBigDecimal.compareTo(BigDecimal.valueOf(dCreateDouble2.doubleValue())) == 0 ? dCreateDouble2 : bigDecimalCreateBigDecimal;
                 }
@@ -350,7 +347,7 @@ public class NumberUtils {
             }
             try {
                 fCreateFloat = createFloat(str);
-                if (!fCreateFloat.isInfinite() && (fCreateFloat.floatValue() != BitmapDescriptorFactory.HUE_RED || isZero(mantissa2, strSubstring))) {
+                if (!fCreateFloat.isInfinite() && (fCreateFloat.floatValue() != 0.0f || isZero(mantissa2, strSubstring))) {
                     return fCreateFloat;
                 }
             } catch (NumberFormatException unused5) {
@@ -363,7 +360,7 @@ public class NumberUtils {
         }
         try {
             dCreateDouble = createDouble(str);
-            if (!dCreateDouble.isInfinite() && (dCreateDouble.doubleValue() != AudioStats.AUDIO_AMPLITUDE_NONE || isZero(mantissa2, strSubstring))) {
+            if (!dCreateDouble.isInfinite() && (dCreateDouble.doubleValue() != 0.0d || isZero(mantissa2, strSubstring))) {
                 return dCreateDouble;
             }
         } catch (NumberFormatException unused6) {
@@ -705,7 +702,7 @@ public class NumberUtils {
     }
 
     public static double toDouble(BigDecimal bigDecimal) {
-        return toDouble(bigDecimal, AudioStats.AUDIO_AMPLITUDE_NONE);
+        return toDouble(bigDecimal, 0.0d);
     }
 
     public static double toDouble(BigDecimal bigDecimal, double d) {
@@ -713,7 +710,7 @@ public class NumberUtils {
     }
 
     public static double toDouble(String str) {
-        return toDouble(str, AudioStats.AUDIO_AMPLITUDE_NONE);
+        return toDouble(str, 0.0d);
     }
 
     public static double toDouble(String str, double d) {
@@ -725,7 +722,7 @@ public class NumberUtils {
     }
 
     public static float toFloat(String str) {
-        return toFloat(str, BitmapDescriptorFactory.HUE_RED);
+        return toFloat(str, 0.0f);
     }
 
     public static float toFloat(String str, float f) {

@@ -1,6 +1,5 @@
 package com.google.common.primitives;
 
-import androidx.constraintlayout.core.motion.utils.TypedValues;
 import com.google.common.annotations.GwtCompatible;
 import com.google.common.annotations.GwtIncompatible;
 import com.google.common.base.Converter;
@@ -15,9 +14,8 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.RandomAccess;
 import javax.annotation.CheckForNull;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible(emulated = true)
 public final class Floats extends FloatsMethodsForWeb {
     public static final int BYTES = 4;
@@ -60,7 +58,7 @@ public final class Floats extends FloatsMethodsForWeb {
 
     public static int indexOf(float[] fArr, float[] fArr2) {
         Preconditions.checkNotNull(fArr, "array");
-        Preconditions.checkNotNull(fArr2, TypedValues.AttributesType.S_TARGET);
+        Preconditions.checkNotNull(fArr2, "target");
         if (fArr2.length == 0) {
             return 0;
         }
@@ -387,7 +385,7 @@ public final class Floats extends FloatsMethodsForWeb {
         @Override // java.util.AbstractCollection
         public String toString() {
             StringBuilder sb = new StringBuilder(size() * 12);
-            sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+            sb.append('[');
             sb.append(this.array[this.start]);
             int i = this.start;
             while (true) {
@@ -396,7 +394,7 @@ public final class Floats extends FloatsMethodsForWeb {
                     sb.append(", ");
                     sb.append(this.array[i]);
                 } else {
-                    sb.append(AbstractJsonLexerKt.END_LIST);
+                    sb.append(']');
                     return sb.toString();
                 }
             }

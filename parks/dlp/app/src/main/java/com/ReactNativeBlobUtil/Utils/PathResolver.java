@@ -8,13 +8,14 @@ import android.database.Cursor;
 import android.net.Uri;
 import android.provider.DocumentsContract;
 import android.provider.MediaStore;
-import androidx.media3.common.MimeTypes;
+import ch.qos.logback.core.joran.action.Action;
 import com.ReactNativeBlobUtil.ReactNativeBlobUtilUtils;
+import com.urbanairship.android.framework.proxy.proxies.LiveUpdateRequest;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class PathResolver {
     @TargetApi(19)
     public static String getRealPathFromURI(Context context, Uri uri) {
@@ -51,16 +52,16 @@ public class PathResolver {
                 if (isMediaDocument(uri)) {
                     String[] strArrSplit2 = DocumentsContract.getDocumentId(uri).split(":");
                     String str = strArrSplit2[0];
-                    if (MimeTypes.BASE_TYPE_IMAGE.equals(str)) {
+                    if ("image".equals(str)) {
                         uri2 = MediaStore.Images.Media.EXTERNAL_CONTENT_URI;
-                    } else if (MimeTypes.BASE_TYPE_VIDEO.equals(str)) {
+                    } else if ("video".equals(str)) {
                         uri2 = MediaStore.Video.Media.EXTERNAL_CONTENT_URI;
-                    } else if (MimeTypes.BASE_TYPE_AUDIO.equals(str)) {
+                    } else if ("audio".equals(str)) {
                         uri2 = MediaStore.Audio.Media.EXTERNAL_CONTENT_URI;
                     }
                     return getDataColumn(context, uri2, "_id=?", new String[]{strArrSplit2[1]});
                 }
-                if ("content".equalsIgnoreCase(uri.getScheme())) {
+                if (LiveUpdateRequest.CONTENT.equalsIgnoreCase(uri.getScheme())) {
                     if (isGooglePhotosUri(uri)) {
                         return uri.getLastPathSegment();
                     }
@@ -85,13 +86,13 @@ public class PathResolver {
                 }
             }
         } else {
-            if ("content".equalsIgnoreCase(uri.getScheme())) {
+            if (LiveUpdateRequest.CONTENT.equalsIgnoreCase(uri.getScheme())) {
                 if (isGooglePhotosUri(uri)) {
                     return uri.getLastPathSegment();
                 }
                 return getDataColumn(context, uri, null, null);
             }
-            if ("file".equalsIgnoreCase(uri.getScheme())) {
+            if (Action.FILE_ATTRIBUTE.equalsIgnoreCase(uri.getScheme())) {
                 return uri.getPath();
             }
         }
@@ -141,19 +142,19 @@ public class PathResolver {
                     cursorQuery.close();
                 }
                 return string;
-            } catch (Exception e2) {
-                e = e2;
-                cursorQuery = null;
             } catch (Throwable th) {
                 th = th;
+                r7 = context;
                 if (r7 != 0) {
                     r7.close();
                 }
                 throw th;
             }
+        } catch (Exception e2) {
+            e = e2;
+            cursorQuery = null;
         } catch (Throwable th2) {
             th = th2;
-            r7 = context;
             if (r7 != 0) {
                 r7.close();
             }

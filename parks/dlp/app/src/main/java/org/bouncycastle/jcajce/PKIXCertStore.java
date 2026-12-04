@@ -6,7 +6,7 @@ import org.bouncycastle.util.Selector;
 import org.bouncycastle.util.Store;
 import org.bouncycastle.util.StoreException;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface PKIXCertStore<T extends Certificate> extends Store<T> {
     @Override // org.bouncycastle.util.Store
     Collection<T> getMatches(Selector<T> selector) throws StoreException;

@@ -7,11 +7,9 @@ import org.bouncycastle.pqc.crypto.gmss.util.GMSSRandom;
 import org.bouncycastle.pqc.crypto.gmss.util.WinternitzOTSignature;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class GMSSPrivateKeyParameters extends GMSSKeyParameters {
-
-    /* JADX INFO: renamed from: K */
-    private int[] f4827K;
+    private int[] K;
     private byte[][][] currentAuthPaths;
     private Vector[][] currentRetain;
     private byte[][] currentRootSig;
@@ -70,7 +68,7 @@ public class GMSSPrivateKeyParameters extends GMSSKeyParameters {
         this.digestProvider = gMSSPrivateKeyParameters.digestProvider;
         this.heightOfTrees = gMSSPrivateKeyParameters.heightOfTrees;
         this.otsIndex = gMSSPrivateKeyParameters.otsIndex;
-        this.f4827K = gMSSPrivateKeyParameters.f4827K;
+        this.K = gMSSPrivateKeyParameters.K;
         this.numLayer = gMSSPrivateKeyParameters.numLayer;
         this.messDigestTrees = gMSSPrivateKeyParameters.messDigestTrees;
         this.mdLength = gMSSPrivateKeyParameters.mdLength;
@@ -86,7 +84,7 @@ public class GMSSPrivateKeyParameters extends GMSSKeyParameters {
         this.mdLength = digest.getDigestSize();
         this.gmssPS = gMSSParameters;
         this.otsIndex = gMSSParameters.getWinternitzParameter();
-        this.f4827K = gMSSParameters.getK();
+        this.K = gMSSParameters.getK();
         this.heightOfTrees = gMSSParameters.getHeightOfTrees();
         int numOfLayers = this.gmssPS.getNumOfLayers();
         this.numLayer = numOfLayers;
@@ -143,7 +141,7 @@ public class GMSSPrivateKeyParameters extends GMSSKeyParameters {
             int i7 = 0;
             for (int i8 = 1; i7 < this.numLayer - i8; i8 = 1) {
                 int i9 = i7 + 1;
-                this.nextNextRoot[i7] = new GMSSRootCalc(this.heightOfTrees[i9], this.f4827K[i9], this.digestProvider);
+                this.nextNextRoot[i7] = new GMSSRootCalc(this.heightOfTrees[i9], this.K[i9], this.digestProvider);
                 i7 = i9;
             }
         } else {
@@ -230,7 +228,7 @@ public class GMSSPrivateKeyParameters extends GMSSKeyParameters {
         byte[] publicKey;
         int i3 = this.index[i];
         int i4 = this.heightOfTrees[i];
-        int i5 = this.f4827K[i];
+        int i5 = this.K[i];
         int i6 = 0;
         while (true) {
             i2 = i4 - i5;
@@ -320,7 +318,7 @@ public class GMSSPrivateKeyParameters extends GMSSKeyParameters {
 
     private int getMinTreehashIndex(int i) {
         int i2 = -1;
-        for (int i3 = 0; i3 < this.heightOfTrees[i] - this.f4827K[i]; i3++) {
+        for (int i3 = 0; i3 < this.heightOfTrees[i] - this.K[i]; i3++) {
             if (this.currentTreehash[i][i3].wasInitialized() && !this.currentTreehash[i][i3].wasFinished() && (i2 == -1 || this.currentTreehash[i][i3].getLowestNodeHeight() < this.currentTreehash[i][i2].getLowestNodeHeight())) {
                 i2 = i3;
             }
@@ -395,7 +393,7 @@ public class GMSSPrivateKeyParameters extends GMSSKeyParameters {
             }
             updateNextNextAuthRoot(i);
             this.currentRootSig[i2] = this.nextRootSig[i2].getSig();
-            for (int i5 = 0; i5 < this.heightOfTrees[i] - this.f4827K[i]; i5++) {
+            for (int i5 = 0; i5 < this.heightOfTrees[i] - this.K[i]; i5++) {
                 Treehash[] treehashArr = this.currentTreehash[i];
                 Treehash[][] treehashArr2 = this.nextTreehash;
                 treehashArr[i5] = treehashArr2[i2][i5];
@@ -405,7 +403,7 @@ public class GMSSPrivateKeyParameters extends GMSSKeyParameters {
                 System.arraycopy(this.nextAuthPaths[i2][i6], 0, this.currentAuthPaths[i][i6], 0, this.mdLength);
                 System.arraycopy(this.nextNextRoot[i2].getAuthPath()[i6], 0, this.nextAuthPaths[i2][i6], 0, this.mdLength);
             }
-            for (int i7 = 0; i7 < this.f4827K[i] - 1; i7++) {
+            for (int i7 = 0; i7 < this.K[i] - 1; i7++) {
                 Vector[] vectorArr = this.currentRetain[i];
                 Vector[][] vectorArr2 = this.nextRetain;
                 vectorArr[i7] = vectorArr2[i2][i7];
@@ -438,7 +436,7 @@ public class GMSSPrivateKeyParameters extends GMSSKeyParameters {
             GMSSLeaf[] gMSSLeafArr2 = this.upperLeaf;
             int i3 = i - 1;
             gMSSLeafArr2[i3] = gMSSLeafArr2[i3].nextLeaf();
-            int iFloor = (int) Math.floor(((double) (getNumLeafs(i) * 2)) / ((double) (this.heightOfTrees[i3] - this.f4827K[i3])));
+            int iFloor = (int) Math.floor(((double) (getNumLeafs(i) * 2)) / ((double) (this.heightOfTrees[i3] - this.K[i3])));
             int i4 = this.index[i];
             if (i4 % iFloor == 1) {
                 if (i4 > 1 && this.minTreehash[i3] >= 0) {

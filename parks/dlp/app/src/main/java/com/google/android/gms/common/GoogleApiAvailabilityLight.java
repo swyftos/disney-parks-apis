@@ -8,7 +8,6 @@ import android.net.Uri;
 import android.text.TextUtils;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.media3.common.C0740C;
 import com.google.android.gms.common.annotation.KeepForSdk;
 import com.google.android.gms.common.internal.HideFirstParty;
 import com.google.android.gms.common.internal.ShowFirstParty;
@@ -16,7 +15,7 @@ import com.google.android.gms.common.util.DeviceProperties;
 import com.google.android.gms.common.wrappers.Wrappers;
 import com.google.errorprone.annotations.ResultIgnorabilityUnspecified;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @ShowFirstParty
 @KeepForSdk
 public class GoogleApiAvailabilityLight {
@@ -170,7 +169,7 @@ public class GoogleApiAvailabilityLight {
         if (errorResolutionIntent == null) {
             return null;
         }
-        return PendingIntent.getActivity(context, i2, errorResolutionIntent, com.google.android.gms.internal.common.zzd.zza | C0740C.BUFFER_FLAG_FIRST_SAMPLE);
+        return PendingIntent.getActivity(context, i2, errorResolutionIntent, com.google.android.gms.internal.common.zzd.zza | 134217728);
     }
 
     @KeepForSdk

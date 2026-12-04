@@ -8,7 +8,7 @@ import org.w3c.dom.Node;
 import org.xml.sax.Locator;
 import org.xml.sax.SAXParseException;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class ValidationEventLocatorImpl implements ValidationEventLocator {
     private int columnNumber;
     private int lineNumber;

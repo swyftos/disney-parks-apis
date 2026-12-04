@@ -3,12 +3,11 @@ package com.fasterxml.jackson.core.util;
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.core.PrettyPrinter;
 import com.fasterxml.jackson.core.SerializableString;
-import com.fasterxml.jackson.core.p028io.SerializedString;
+import com.fasterxml.jackson.core.io.SerializedString;
 import java.io.IOException;
 import java.io.Serializable;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class DefaultPrettyPrinter implements PrettyPrinter, Instantiatable<DefaultPrettyPrinter>, Serializable {
     public static final SerializedString DEFAULT_ROOT_VALUE_SEPARATOR = new SerializedString(" ");
     private static final long serialVersionUID = 1;
@@ -206,7 +205,7 @@ public class DefaultPrettyPrinter implements PrettyPrinter, Instantiatable<Defau
         if (!this._arrayIndenter.isInline()) {
             this._nesting++;
         }
-        jsonGenerator.writeRaw(AbstractJsonLexerKt.BEGIN_LIST);
+        jsonGenerator.writeRaw('[');
     }
 
     @Override // com.fasterxml.jackson.core.PrettyPrinter
@@ -230,7 +229,7 @@ public class DefaultPrettyPrinter implements PrettyPrinter, Instantiatable<Defau
         } else {
             jsonGenerator.writeRaw(' ');
         }
-        jsonGenerator.writeRaw(AbstractJsonLexerKt.END_LIST);
+        jsonGenerator.writeRaw(']');
     }
 
     public static class FixedSpaceIndenter extends NopIndenter {

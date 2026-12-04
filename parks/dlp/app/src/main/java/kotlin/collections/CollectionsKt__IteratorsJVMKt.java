@@ -7,13 +7,13 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.markers.KMappedMarker;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 abstract class CollectionsKt__IteratorsJVMKt extends CollectionsKt__IterablesKt {
 
     /* JADX INFO: Add missing generic type declarations: [T] */
-    /* JADX INFO: renamed from: kotlin.collections.CollectionsKt__IteratorsJVMKt$iterator$1 */
-    @Metadata(m1835d1 = {"\u0000\u0013\n\u0000\n\u0002\u0010(\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003*\u0001\u0000\b\n\u0018\u00002\b\u0012\u0004\u0012\u00028\u00000\u0001J\t\u0010\u0002\u001a\u00020\u0003H\u0096\u0002J\u000e\u0010\u0004\u001a\u00028\u0000H\u0096\u0002¢\u0006\u0002\u0010\u0005¨\u0006\u0006"}, m1836d2 = {"kotlin/collections/CollectionsKt__IteratorsJVMKt$iterator$1", "", "hasNext", "", "next", "()Ljava/lang/Object;", "kotlin-stdlib"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
-    public static final class C69841<T> implements Iterator<T>, KMappedMarker {
+    /* JADX INFO: renamed from: kotlin.collections.CollectionsKt__IteratorsJVMKt$iterator$1, reason: invalid class name */
+    @Metadata(d1 = {"\u0000\u0013\n\u0000\n\u0002\u0010(\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003*\u0001\u0000\b\n\u0018\u00002\b\u0012\u0004\u0012\u00028\u00000\u0001J\t\u0010\u0002\u001a\u00020\u0003H\u0096\u0002J\u000e\u0010\u0004\u001a\u00028\u0000H\u0096\u0002¢\u0006\u0002\u0010\u0005¨\u0006\u0006"}, d2 = {"kotlin/collections/CollectionsKt__IteratorsJVMKt$iterator$1", "", "hasNext", "", "next", "()Ljava/lang/Object;", "kotlin-stdlib"}, k = 1, mv = {1, 9, 0}, xi = 48)
+    public static final class AnonymousClass1<T> implements Iterator<T>, KMappedMarker {
         final /* synthetic */ Enumeration $this_iterator;
 
         @Override // java.util.Iterator
@@ -21,7 +21,7 @@ abstract class CollectionsKt__IteratorsJVMKt extends CollectionsKt__IterablesKt 
             throw new UnsupportedOperationException("Operation is not supported for read-only collection");
         }
 
-        C69841(Enumeration enumeration) {
+        AnonymousClass1(Enumeration enumeration) {
             this.$this_iterator = enumeration;
         }
 
@@ -39,6 +39,6 @@ abstract class CollectionsKt__IteratorsJVMKt extends CollectionsKt__IterablesKt 
     @NotNull
     public static final <T> Iterator<T> iterator(@NotNull Enumeration<T> enumeration) {
         Intrinsics.checkNotNullParameter(enumeration, "<this>");
-        return new C69841(enumeration);
+        return new AnonymousClass1(enumeration);
     }
 }

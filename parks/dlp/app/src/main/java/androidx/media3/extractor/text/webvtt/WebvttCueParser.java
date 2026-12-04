@@ -24,9 +24,6 @@ import androidx.media3.common.util.Log;
 import androidx.media3.common.util.ParsableByteArray;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
-import com.facebook.react.uimanager.ViewProps;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -39,9 +36,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import kotlin.text.Typography;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class WebvttCueParser {
     public static final Pattern CUE_HEADER_PATTERN = Pattern.compile("^(\\S+)\\s+-->\\s+(\\S+)(.*)?$");
@@ -197,7 +193,7 @@ public final class WebvttCueParser {
             webvttCueInfoBuilder.text = parseCueText(str, sb.toString(), list);
             return webvttCueInfoBuilder.build();
         } catch (NumberFormatException unused) {
-            Log.m230w("WebvttCueParser", "Skipping cue with bad header: " + matcher.group());
+            Log.w("WebvttCueParser", "Skipping cue with bad header: " + matcher.group());
             return null;
         }
     }
@@ -212,17 +208,17 @@ public final class WebvttCueParser {
                     parseLineAttribute(str3, webvttCueInfoBuilder);
                 } else if ("align".equals(str2)) {
                     webvttCueInfoBuilder.textAlignment = parseTextAlignment(str3);
-                } else if (ViewProps.POSITION.equals(str2)) {
+                } else if ("position".equals(str2)) {
                     parsePositionAttribute(str3, webvttCueInfoBuilder);
-                } else if (TCEventPropertiesNames.TCP_SIZE.equals(str2)) {
+                } else if ("size".equals(str2)) {
                     webvttCueInfoBuilder.size = WebvttParserUtil.parsePercentage(str3);
                 } else if ("vertical".equals(str2)) {
                     webvttCueInfoBuilder.verticalType = parseVerticalAttribute(str3);
                 } else {
-                    Log.m230w("WebvttCueParser", "Unknown cue setting " + str2 + ":" + str3);
+                    Log.w("WebvttCueParser", "Unknown cue setting " + str2 + ":" + str3);
                 }
             } catch (NumberFormatException unused) {
-                Log.m230w("WebvttCueParser", "Skipping bad cue setting: " + matcher.group());
+                Log.w("WebvttCueParser", "Skipping bad cue setting: " + matcher.group());
             }
         }
     }
@@ -253,7 +249,7 @@ public final class WebvttCueParser {
             case "start":
                 return 0;
             default:
-                Log.m230w("WebvttCueParser", "Invalid anchor value: " + str);
+                Log.w("WebvttCueParser", "Invalid anchor value: " + str);
                 return Integer.MIN_VALUE;
         }
     }
@@ -280,7 +276,7 @@ public final class WebvttCueParser {
             case "end":
                 return 2;
             default:
-                Log.m230w("WebvttCueParser", "Invalid anchor value: " + str);
+                Log.w("WebvttCueParser", "Invalid anchor value: " + str);
                 return Integer.MIN_VALUE;
         }
     }
@@ -293,7 +289,7 @@ public final class WebvttCueParser {
         if (str.equals("rl")) {
             return 1;
         }
-        Log.m230w("WebvttCueParser", "Invalid 'vertical' value: " + str);
+        Log.w("WebvttCueParser", "Invalid 'vertical' value: " + str);
         return Integer.MIN_VALUE;
     }
 
@@ -312,7 +308,7 @@ public final class WebvttCueParser {
             case "start":
                 return 1;
             default:
-                Log.m230w("WebvttCueParser", "Invalid alignment value: " + str);
+                Log.w("WebvttCueParser", "Invalid alignment value: " + str);
                 return 2;
         }
     }
@@ -326,19 +322,19 @@ public final class WebvttCueParser {
         str.hashCode();
         switch (str) {
             case "gt":
-                spannableStringBuilder.append(Typography.greater);
+                spannableStringBuilder.append('>');
                 break;
             case "lt":
-                spannableStringBuilder.append(Typography.less);
+                spannableStringBuilder.append('<');
                 break;
             case "amp":
-                spannableStringBuilder.append(Typography.amp);
+                spannableStringBuilder.append('&');
                 break;
             case "nbsp":
                 spannableStringBuilder.append(' ');
                 break;
             default:
-                Log.m230w("WebvttCueParser", "ignoring unsupported entity: '&" + str + ";'");
+                Log.w("WebvttCueParser", "ignoring unsupported entity: '&" + str + ";'");
                 break;
         }
     }
@@ -524,7 +520,7 @@ public final class WebvttCueParser {
         public int verticalType = Integer.MIN_VALUE;
 
         private static float computeLine(float f, int i) {
-            if (f != -3.4028235E38f && i == 0 && (f < BitmapDescriptorFactory.HUE_RED || f > 1.0f)) {
+            if (f != -3.4028235E38f && i == 0 && (f < 0.0f || f > 1.0f)) {
                 return 1.0f;
             }
             if (f != -3.4028235E38f) {
@@ -537,7 +533,7 @@ public final class WebvttCueParser {
             if (i != 4) {
                 return i != 5 ? 0.5f : 1.0f;
             }
-            return BitmapDescriptorFactory.HUE_RED;
+            return 0.0f;
         }
 
         private static int derivePositionAnchor(int i) {
@@ -582,7 +578,7 @@ public final class WebvttCueParser {
                 if (i != 3) {
                     if (i != 4) {
                         if (i != 5) {
-                            Log.m230w("WebvttCueParser", "Unknown textAlignment: " + i);
+                            Log.w("WebvttCueParser", "Unknown textAlignment: " + i);
                             return null;
                         }
                     }

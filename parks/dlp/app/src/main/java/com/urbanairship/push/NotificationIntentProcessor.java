@@ -25,7 +25,7 @@ import java.util.Map;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 class NotificationIntentProcessor {
     private final NotificationActionButtonInfo actionButtonInfo;
     private final UAirship airship;
@@ -50,11 +50,11 @@ class NotificationIntentProcessor {
     PendingResult process() {
         final PendingResult pendingResult = new PendingResult();
         if (this.intent.getAction() == null || this.notificationInfo == null) {
-            UALog.m1744e("NotificationIntentProcessor - invalid intent %s", this.intent);
+            UALog.e("NotificationIntentProcessor - invalid intent %s", new Object[]{this.intent});
             pendingResult.setResult(Boolean.FALSE);
             return pendingResult;
         }
-        UALog.m1751v("Processing intent: %s", this.intent.getAction());
+        UALog.v("Processing intent: %s", new Object[]{this.intent.getAction()});
         String action = this.intent.getAction();
         action.hashCode();
         if (action.equals(PushManager.ACTION_NOTIFICATION_DISMISSED)) {
@@ -68,14 +68,14 @@ class NotificationIntentProcessor {
                 }
             });
         } else {
-            UALog.m1744e("NotificationIntentProcessor - Invalid intent action: %s", this.intent.getAction());
+            UALog.e("NotificationIntentProcessor - Invalid intent action: %s", new Object[]{this.intent.getAction()});
             pendingResult.setResult(Boolean.FALSE);
         }
         return pendingResult;
     }
 
     private void onNotificationResponse(Runnable runnable) {
-        UALog.m1748i("Notification response: %s, %s", this.notificationInfo, this.actionButtonInfo);
+        UALog.i("Notification response: %s, %s", new Object[]{this.notificationInfo, this.actionButtonInfo});
         NotificationActionButtonInfo notificationActionButtonInfo = this.actionButtonInfo;
         if (notificationActionButtonInfo == null || notificationActionButtonInfo.isForeground()) {
             this.airship.getAnalytics().setConversionSendId(this.notificationInfo.getMessage().getSendId());
@@ -105,12 +105,12 @@ class NotificationIntentProcessor {
 
     private void onNotificationDismissed() {
         PendingIntent pendingIntent;
-        UALog.m1748i("Notification dismissed: %s", this.notificationInfo);
+        UALog.i("Notification dismissed: %s", new Object[]{this.notificationInfo});
         if (this.intent.getExtras() != null && (pendingIntent = (PendingIntent) this.intent.getExtras().get(PushManager.EXTRA_NOTIFICATION_DELETE_INTENT)) != null) {
             try {
                 pendingIntent.send();
             } catch (PendingIntent.CanceledException unused) {
-                UALog.m1741d("Failed to send notification's deleteIntent, already canceled.", new Object[0]);
+                UALog.d("Failed to send notification's deleteIntent, already canceled.", new Object[0]);
             }
         }
         NotificationListener notificationListener = this.airship.getPushManager().getNotificationListener();
@@ -125,7 +125,7 @@ class NotificationIntentProcessor {
             try {
                 pendingIntent.send();
             } catch (PendingIntent.CanceledException unused) {
-                UALog.m1741d("Failed to send notification's contentIntent, already canceled.", new Object[0]);
+                UALog.d("Failed to send notification's contentIntent, already canceled.", new Object[0]);
             }
         } else if (this.airship.getAirshipConfigOptions().autoLaunchApplication) {
             Intent launchIntentForPackage = this.context.getPackageManager().getLaunchIntentForPackage(UAirship.getPackageName());
@@ -133,11 +133,11 @@ class NotificationIntentProcessor {
                 launchIntentForPackage.setFlags(805306368);
                 launchIntentForPackage.putExtra(PushManager.EXTRA_PUSH_MESSAGE_BUNDLE, this.notificationInfo.getMessage().getPushBundle());
                 launchIntentForPackage.setPackage(null);
-                UALog.m1748i("Starting application's launch intent.", new Object[0]);
+                UALog.i("Starting application's launch intent.", new Object[0]);
                 this.context.startActivity(launchIntentForPackage);
                 return;
             }
-            UALog.m1748i("Unable to launch application. Launch intent is unavailable.", new Object[0]);
+            UALog.i("Unable to launch application. Launch intent is unavailable.", new Object[0]);
         }
     }
 
@@ -145,7 +145,7 @@ class NotificationIntentProcessor {
         Map<String, ActionValue> actions;
         int i;
         Bundle bundle = new Bundle();
-        bundle.putParcelable(ActionArguments.PUSH_MESSAGE_METADATA, this.notificationInfo.getMessage());
+        bundle.putParcelable("com.urbanairship.PUSH_MESSAGE", this.notificationInfo.getMessage());
         if (this.actionButtonInfo != null) {
             String stringExtra = this.intent.getStringExtra(PushManager.EXTRA_NOTIFICATION_BUTTON_ACTIONS_PAYLOAD);
             if (UAStringUtil.isEmpty(stringExtra)) {
@@ -154,7 +154,7 @@ class NotificationIntentProcessor {
             } else {
                 actions = parseActionValues(stringExtra);
                 if (this.actionButtonInfo.getRemoteInput() != null) {
-                    bundle.putBundle(ActionArguments.REMOTE_INPUT_METADATA, this.actionButtonInfo.getRemoteInput());
+                    bundle.putBundle("com.urbanairship.REMOTE_INPUT", this.actionButtonInfo.getRemoteInput());
                 }
                 i = this.actionButtonInfo.isForeground() ? 4 : 5;
             }
@@ -176,7 +176,6 @@ class NotificationIntentProcessor {
                 final CountDownLatch countDownLatch = new CountDownLatch(map.size());
                 for (Map.Entry entry : map.entrySet()) {
                     ActionRunRequest.createRequest((String) entry.getKey()).setMetadata(bundle).setSituation(i).setValue((ActionValue) entry.getValue()).run(new ActionCompletionCallback() { // from class: com.urbanairship.push.NotificationIntentProcessor.2.1
-                        @Override // com.urbanairship.actions.ActionCompletionCallback
                         public void onFinish(ActionArguments actionArguments, ActionResult actionResult) {
                             countDownLatch.countDown();
                         }
@@ -185,7 +184,7 @@ class NotificationIntentProcessor {
                 try {
                     countDownLatch.await();
                 } catch (InterruptedException e) {
-                    UALog.m1746e(e, "Failed to wait for actions", new Object[0]);
+                    UALog.e(e, "Failed to wait for actions", new Object[0]);
                     Thread.currentThread().interrupt();
                 }
                 runnable.run();
@@ -203,7 +202,7 @@ class NotificationIntentProcessor {
                 }
             }
         } catch (JsonException e) {
-            UALog.m1746e(e, "Failed to parse actions for push.", new Object[0]);
+            UALog.e(e, "Failed to parse actions for push.", new Object[0]);
         }
         return map;
     }

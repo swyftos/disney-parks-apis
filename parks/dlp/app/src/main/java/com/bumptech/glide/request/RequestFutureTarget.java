@@ -14,7 +14,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class RequestFutureTarget<R> implements FutureTarget<R>, RequestListener<R> {
     private static final Waiter DEFAULT_WAITER = new Waiter();
     private final boolean assertBackgroundThread;

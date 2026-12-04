@@ -1,8 +1,8 @@
 package androidx.constraintlayout.core.parser;
 
-import org.bouncycastle.asn1.eac.EACTags;
+import androidx.core.view.MotionEventCompat;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class CLParser {
     static boolean DEBUG = false;
     private boolean hasComment = false;
@@ -263,24 +263,24 @@ public class CLParser {
             }
             if (c != '}') {
                 switch (c) {
-                    case '+':
+                    case MotionEventCompat.AXIS_GENERIC_12 /* 43 */:
                     case '-':
-                    case '.':
+                    case MotionEventCompat.AXIS_GENERIC_15 /* 46 */:
                     case '0':
                     case '1':
                     case '2':
                     case '3':
                     case '4':
-                    case EACTags.SEX /* 53 */:
-                    case EACTags.CURRENCY_EXPONENT /* 54 */:
+                    case '5':
+                    case '6':
                     case '7':
                     case '8':
                     case '9':
                         return createElement(cLElement, i, TYPE.NUMBER, true, cArr);
-                    case ',':
+                    case MotionEventCompat.AXIS_GENERIC_13 /* 44 */:
                     case ':':
                         return cLElement;
-                    case '/':
+                    case MotionEventCompat.AXIS_GENERIC_16 /* 47 */:
                         int i2 = i + 1;
                         if (i2 >= cArr.length || cArr[i2] != '/') {
                             return cLElement;
@@ -311,7 +311,7 @@ public class CLParser {
         if (DEBUG) {
             System.out.println("CREATE " + type + " at " + cArr[i]);
         }
-        switch (C03711.$SwitchMap$androidx$constraintlayout$core$parser$CLParser$TYPE[type.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$androidx$constraintlayout$core$parser$CLParser$TYPE[type.ordinal()]) {
             case 1:
                 cLElementAllocate = CLObject.allocate(cArr);
                 i++;
@@ -349,8 +349,8 @@ public class CLParser {
         return cLElementAllocate;
     }
 
-    /* JADX INFO: renamed from: androidx.constraintlayout.core.parser.CLParser$1 */
-    static /* synthetic */ class C03711 {
+    /* JADX INFO: renamed from: androidx.constraintlayout.core.parser.CLParser$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$androidx$constraintlayout$core$parser$CLParser$TYPE;
 
         static {

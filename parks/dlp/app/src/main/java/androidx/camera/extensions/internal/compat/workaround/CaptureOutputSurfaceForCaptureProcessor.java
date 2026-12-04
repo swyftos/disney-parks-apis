@@ -15,7 +15,7 @@ import androidx.camera.core.impl.utils.executor.CameraXExecutors;
 import androidx.camera.extensions.internal.compat.quirk.CaptureOutputSurfaceOccupiedQuirk;
 import androidx.camera.extensions.internal.compat.quirk.DeviceQuirks;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @OptIn(markerClass = {ExperimentalGetImage.class})
 public class CaptureOutputSurfaceForCaptureProcessor {
     private final ImageWriter mImageWriter;
@@ -32,7 +32,7 @@ public class CaptureOutputSurfaceForCaptureProcessor {
         boolean z2 = DeviceQuirks.get(CaptureOutputSurfaceOccupiedQuirk.class) != null || z;
         this.mNeedIntermediaSurface = z2;
         if (z2) {
-            Logger.m28d("CaptureOutputSurface", "Enabling intermediate surface");
+            Logger.d("CaptureOutputSurface", "Enabling intermediate surface");
             ImageReaderProxy imageReaderProxyCreateIsolatedReader = ImageReaderProxys.createIsolatedReader(size.getWidth(), size.getHeight(), 35, 2);
             this.mIntermediateImageReader = imageReaderProxyCreateIsolatedReader;
             this.mOutputSurface = imageReaderProxyCreateIsolatedReader.getSurface();

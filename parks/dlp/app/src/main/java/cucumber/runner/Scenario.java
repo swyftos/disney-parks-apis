@@ -3,6 +3,7 @@ package cucumber.runner;
 import cucumber.api.Result;
 import cucumber.api.event.EmbedEvent;
 import cucumber.api.event.WriteEvent;
+import gherkin.GherkinLanguageConstants;
 import gherkin.pickles.PickleTag;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -11,7 +12,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 class Scenario implements cucumber.api.Scenario {
     private final EventBus bus;
     private final List stepResults = new ArrayList();
@@ -74,7 +75,7 @@ class Scenario implements cucumber.api.Scenario {
 
     @Override // cucumber.api.Scenario
     public String getId() {
-        return this.testCase.getUri() + ":" + this.testCase.getLine();
+        return this.testCase.getUri() + GherkinLanguageConstants.TITLE_KEYWORD_SEPARATOR + this.testCase.getLine();
     }
 
     @Override // cucumber.api.Scenario

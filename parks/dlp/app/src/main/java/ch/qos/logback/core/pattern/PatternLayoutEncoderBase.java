@@ -3,7 +3,7 @@ package ch.qos.logback.core.pattern;
 import ch.qos.logback.core.Layout;
 import ch.qos.logback.core.encoder.LayoutWrappingEncoder;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class PatternLayoutEncoderBase<E> extends LayoutWrappingEncoder<E> {
     protected boolean outputPatternAsHeader = false;
     String pattern;

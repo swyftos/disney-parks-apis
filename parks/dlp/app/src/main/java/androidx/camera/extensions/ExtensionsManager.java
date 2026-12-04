@@ -23,7 +23,7 @@ import androidx.concurrent.futures.CallbackToFutureAdapter;
 import com.google.common.util.concurrent.ListenableFuture;
 import java.util.concurrent.ExecutionException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class ExtensionsManager {
     private static final Object EXTENSIONS_LOCK = new Object();
     private static ListenableFuture sDeinitializeFuture;
@@ -88,22 +88,22 @@ public final class ExtensionsManager {
         try {
             InitializerImpl.init(clientVersion.toVersionString(), ContextUtil.getApplicationContext(context), new InitializerImpl.OnExtensionsInitializedCallback() { // from class: androidx.camera.extensions.ExtensionsManager.1
                 public void onSuccess() {
-                    Logger.m28d("ExtensionsManager", "Successfully initialized extensions");
+                    Logger.d("ExtensionsManager", "Successfully initialized extensions");
                     completer.set(ExtensionsManager.getOrCreateExtensionsManager(ExtensionsAvailability.LIBRARY_AVAILABLE, cameraProvider));
                 }
 
                 public void onFailure(int i) {
-                    Logger.m30e("ExtensionsManager", "Failed to initialize extensions");
+                    Logger.e("ExtensionsManager", "Failed to initialize extensions");
                     completer.set(ExtensionsManager.getOrCreateExtensionsManager(ExtensionsAvailability.LIBRARY_UNAVAILABLE_ERROR_LOADING, cameraProvider));
                 }
             }, CameraXExecutors.directExecutor());
             return "Initialize extensions";
         } catch (AbstractMethodError | NoClassDefFoundError | NoSuchMethodError e) {
-            Logger.m30e("ExtensionsManager", "Failed to initialize extensions. Some classes or methods are missed in the vendor library. " + e);
+            Logger.e("ExtensionsManager", "Failed to initialize extensions. Some classes or methods are missed in the vendor library. " + e);
             completer.set(getOrCreateExtensionsManager(ExtensionsAvailability.LIBRARY_UNAVAILABLE_MISSING_IMPLEMENTATION, cameraProvider));
             return "Initialize extensions";
         } catch (RuntimeException e2) {
-            Logger.m30e("ExtensionsManager", "Failed to initialize extensions. Something wents wrong when initializing the vendor library. " + e2);
+            Logger.e("ExtensionsManager", "Failed to initialize extensions. Something wents wrong when initializing the vendor library. " + e2);
             completer.set(getOrCreateExtensionsManager(ExtensionsAvailability.LIBRARY_UNAVAILABLE_ERROR_LOADING, cameraProvider));
             return "Initialize extensions";
         }

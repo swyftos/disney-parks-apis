@@ -25,7 +25,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 /* JADX INFO: Access modifiers changed from: package-private */
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class SequencesKt__SequencesKt extends SequencesKt__SequencesJVMKt {
     @NotNull
     public static <T> Sequence<T> asSequence(@NotNull final Iterator<? extends T> it) {
@@ -39,9 +39,9 @@ public abstract class SequencesKt__SequencesKt extends SequencesKt__SequencesJVM
     }
 
     @NotNull
-    public static <T> Sequence<T> sequenceOf(@NotNull T... elements) {
-        Intrinsics.checkNotNullParameter(elements, "elements");
-        return ArraysKt.asSequence(elements);
+    public static <T> Sequence<T> sequenceOf(@NotNull T... tArr) {
+        Intrinsics.checkNotNullParameter(tArr, "elements");
+        return ArraysKt.asSequence(tArr);
     }
 
     @NotNull
@@ -49,33 +49,30 @@ public abstract class SequencesKt__SequencesKt extends SequencesKt__SequencesJVM
         return EmptySequence.INSTANCE;
     }
 
-    /* JADX INFO: renamed from: kotlin.sequences.SequencesKt__SequencesKt$ifEmpty$1 */
-    static final class C72111 extends RestrictedSuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: kotlin.sequences.SequencesKt__SequencesKt$ifEmpty$1, reason: invalid class name and case insensitive filesystem */
+    static final class C00191 extends RestrictedSuspendLambda implements Function2 {
         final /* synthetic */ Function0 $defaultValue;
         final /* synthetic */ Sequence $this_ifEmpty;
         private /* synthetic */ Object L$0;
         int label;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C72111(Sequence sequence, Function0 function0, Continuation continuation) {
+        C00191(Sequence sequence, Function0 function0, Continuation continuation) {
             super(2, continuation);
             this.$this_ifEmpty = sequence;
             this.$defaultValue = function0;
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            C72111 c72111 = new C72111(this.$this_ifEmpty, this.$defaultValue, continuation);
-            c72111.L$0 = obj;
-            return c72111;
+            C00191 c00191 = new C00191(this.$this_ifEmpty, this.$defaultValue, continuation);
+            c00191.L$0 = obj;
+            return c00191;
         }
 
-        @Override // kotlin.jvm.functions.Function2
         public final Object invoke(SequenceScope sequenceScope, Continuation continuation) {
-            return ((C72111) create(sequenceScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return create(sequenceScope, continuation).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             int i = this.label;
@@ -85,13 +82,13 @@ public abstract class SequencesKt__SequencesKt extends SequencesKt__SequencesJVM
                 Iterator it = this.$this_ifEmpty.iterator();
                 if (it.hasNext()) {
                     this.label = 1;
-                    if (sequenceScope.yieldAll(it, this) == coroutine_suspended) {
+                    if (sequenceScope.yieldAll(it, (Continuation<? super Unit>) this) == coroutine_suspended) {
                         return coroutine_suspended;
                     }
                 } else {
                     Sequence sequence = (Sequence) this.$defaultValue.invoke();
                     this.label = 2;
-                    if (sequenceScope.yieldAll(sequence, this) == coroutine_suspended) {
+                    if (sequenceScope.yieldAll(sequence, (Continuation<? super Unit>) this) == coroutine_suspended) {
                         return coroutine_suspended;
                     }
                 }
@@ -107,20 +104,19 @@ public abstract class SequencesKt__SequencesKt extends SequencesKt__SequencesJVM
 
     @SinceKotlin(version = "1.3")
     @NotNull
-    public static final <T> Sequence<T> ifEmpty(@NotNull Sequence<? extends T> sequence, @NotNull Function0<? extends Sequence<? extends T>> defaultValue) {
+    public static final <T> Sequence<T> ifEmpty(@NotNull Sequence<? extends T> sequence, @NotNull Function0<? extends Sequence<? extends T>> function0) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(defaultValue, "defaultValue");
-        return SequencesKt.sequence(new C72111(sequence, defaultValue, null));
+        Intrinsics.checkNotNullParameter(function0, "defaultValue");
+        return SequencesKt.sequence(new C00191(sequence, function0, null));
     }
 
     @NotNull
     public static final <T> Sequence<T> flatten(@NotNull Sequence<? extends Sequence<? extends T>> sequence) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
         return flatten$SequencesKt__SequencesKt(sequence, new Function1() { // from class: kotlin.sequences.SequencesKt__SequencesKt.flatten.1
-            @Override // kotlin.jvm.functions.Function1
-            public final Iterator invoke(Sequence it) {
-                Intrinsics.checkNotNullParameter(it, "it");
-                return it.iterator();
+            public final Iterator invoke(Sequence sequence2) {
+                Intrinsics.checkNotNullParameter(sequence2, "it");
+                return sequence2.iterator();
             }
         });
     }
@@ -130,10 +126,9 @@ public abstract class SequencesKt__SequencesKt extends SequencesKt__SequencesJVM
     public static <T> Sequence<T> flattenSequenceOfIterable(@NotNull Sequence<? extends Iterable<? extends T>> sequence) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
         return flatten$SequencesKt__SequencesKt(sequence, new Function1() { // from class: kotlin.sequences.SequencesKt__SequencesKt.flatten.2
-            @Override // kotlin.jvm.functions.Function1
-            public final Iterator invoke(Iterable it) {
-                Intrinsics.checkNotNullParameter(it, "it");
-                return it.iterator();
+            public final Iterator invoke(Iterable iterable) {
+                Intrinsics.checkNotNullParameter(iterable, "it");
+                return iterable.iterator();
             }
         });
     }
@@ -143,7 +138,6 @@ public abstract class SequencesKt__SequencesKt extends SequencesKt__SequencesJVM
             return ((TransformingSequence) sequence).flatten$kotlin_stdlib(function1);
         }
         return new FlatteningSequence(sequence, new Function1() { // from class: kotlin.sequences.SequencesKt__SequencesKt.flatten.3
-            @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
                 return obj;
             }
@@ -159,18 +153,18 @@ public abstract class SequencesKt__SequencesKt extends SequencesKt__SequencesJVM
             arrayList.add(pair.getFirst());
             arrayList2.add(pair.getSecond());
         }
-        return TuplesKt.m1842to(arrayList, arrayList2);
+        return TuplesKt.to(arrayList, arrayList2);
     }
 
     @SinceKotlin(version = "1.4")
     @NotNull
     public static final <T> Sequence<T> shuffled(@NotNull Sequence<? extends T> sequence) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        return shuffled(sequence, Random.INSTANCE);
+        return shuffled(sequence, Random.Default);
     }
 
-    /* JADX INFO: renamed from: kotlin.sequences.SequencesKt__SequencesKt$shuffled$1 */
-    static final class C72121 extends RestrictedSuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: kotlin.sequences.SequencesKt__SequencesKt$shuffled$1, reason: invalid class name and case insensitive filesystem */
+    static final class C00201 extends RestrictedSuspendLambda implements Function2 {
         final /* synthetic */ Random $random;
         final /* synthetic */ Sequence $this_shuffled;
         private /* synthetic */ Object L$0;
@@ -178,25 +172,22 @@ public abstract class SequencesKt__SequencesKt extends SequencesKt__SequencesJVM
         int label;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C72121(Sequence sequence, Random random, Continuation continuation) {
+        C00201(Sequence sequence, Random random, Continuation continuation) {
             super(2, continuation);
             this.$this_shuffled = sequence;
             this.$random = random;
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            C72121 c72121 = new C72121(this.$this_shuffled, this.$random, continuation);
-            c72121.L$0 = obj;
-            return c72121;
+            C00201 c00201 = new C00201(this.$this_shuffled, this.$random, continuation);
+            c00201.L$0 = obj;
+            return c00201;
         }
 
-        @Override // kotlin.jvm.functions.Function2
         public final Object invoke(SequenceScope sequenceScope, Continuation continuation) {
-            return ((C72121) create(sequenceScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return create(sequenceScope, continuation).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             List mutableList;
             SequenceScope sequenceScope;
@@ -237,11 +228,11 @@ public abstract class SequencesKt__SequencesKt extends SequencesKt__SequencesJVM
     public static final <T> Sequence<T> shuffled(@NotNull Sequence<? extends T> sequence, @NotNull Random random) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
         Intrinsics.checkNotNullParameter(random, "random");
-        return SequencesKt.sequence(new C72121(sequence, random, null));
+        return SequencesKt.sequence(new C00201(sequence, random, null));
     }
 
-    /* JADX INFO: renamed from: kotlin.sequences.SequencesKt__SequencesKt$flatMapIndexed$1 */
-    static final class C72051 extends RestrictedSuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: kotlin.sequences.SequencesKt__SequencesKt$flatMapIndexed$1, reason: invalid class name */
+    static final class AnonymousClass1 extends RestrictedSuspendLambda implements Function2 {
         final /* synthetic */ Function1 $iterator;
         final /* synthetic */ Sequence $source;
         final /* synthetic */ Function2 $transform;
@@ -251,26 +242,23 @@ public abstract class SequencesKt__SequencesKt extends SequencesKt__SequencesJVM
         int label;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C72051(Sequence sequence, Function2 function2, Function1 function1, Continuation continuation) {
+        AnonymousClass1(Sequence sequence, Function2 function2, Function1 function1, Continuation continuation) {
             super(2, continuation);
             this.$source = sequence;
             this.$transform = function2;
             this.$iterator = function1;
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            C72051 c72051 = new C72051(this.$source, this.$transform, this.$iterator, continuation);
-            c72051.L$0 = obj;
-            return c72051;
+            AnonymousClass1 anonymousClass1 = new AnonymousClass1(this.$source, this.$transform, this.$iterator, continuation);
+            anonymousClass1.L$0 = obj;
+            return anonymousClass1;
         }
 
-        @Override // kotlin.jvm.functions.Function2
         public final Object invoke(SequenceScope sequenceScope, Continuation continuation) {
-            return ((C72051) create(sequenceScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return create(sequenceScope, continuation).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             SequenceScope sequenceScope;
             int i;
@@ -304,7 +292,7 @@ public abstract class SequencesKt__SequencesKt extends SequencesKt__SequencesJVM
                 this.L$1 = it;
                 this.I$0 = i4;
                 this.label = 1;
-                if (sequenceScope.yieldAll(it2, this) == coroutine_suspended) {
+                if (sequenceScope.yieldAll(it2, (Continuation<? super Unit>) this) == coroutine_suspended) {
                     return coroutine_suspended;
                 }
                 i = i4;
@@ -314,11 +302,11 @@ public abstract class SequencesKt__SequencesKt extends SequencesKt__SequencesJVM
     }
 
     @NotNull
-    public static final <T, C, R> Sequence<R> flatMapIndexed(@NotNull Sequence<? extends T> source, @NotNull Function2<? super Integer, ? super T, ? extends C> transform, @NotNull Function1<? super C, ? extends Iterator<? extends R>> iterator) {
-        Intrinsics.checkNotNullParameter(source, "source");
-        Intrinsics.checkNotNullParameter(transform, "transform");
-        Intrinsics.checkNotNullParameter(iterator, "iterator");
-        return SequencesKt.sequence(new C72051(source, transform, iterator, null));
+    public static final <T, C, R> Sequence<R> flatMapIndexed(@NotNull Sequence<? extends T> sequence, @NotNull Function2<? super Integer, ? super T, ? extends C> function2, @NotNull Function1<? super C, ? extends Iterator<? extends R>> function1) {
+        Intrinsics.checkNotNullParameter(sequence, "source");
+        Intrinsics.checkNotNullParameter(function2, "transform");
+        Intrinsics.checkNotNullParameter(function1, "iterator");
+        return SequencesKt.sequence(new AnonymousClass1(sequence, function2, function1, null));
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -329,25 +317,25 @@ public abstract class SequencesKt__SequencesKt extends SequencesKt__SequencesJVM
     }
 
     @NotNull
-    public static <T> Sequence<T> generateSequence(@NotNull final Function0<? extends T> nextFunction) {
-        Intrinsics.checkNotNullParameter(nextFunction, "nextFunction");
-        return SequencesKt.constrainOnce(new GeneratorSequence(nextFunction, new Function1() { // from class: kotlin.sequences.SequencesKt__SequencesKt.generateSequence.1
+    public static <T> Sequence<T> generateSequence(@NotNull final Function0<? extends T> function0) {
+        Intrinsics.checkNotNullParameter(function0, "nextFunction");
+        return SequencesKt.constrainOnce(new GeneratorSequence(function0, new Function1() { // from class: kotlin.sequences.SequencesKt__SequencesKt.generateSequence.1
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public final Object invoke(Object it) {
-                Intrinsics.checkNotNullParameter(it, "it");
-                return nextFunction.invoke();
+            public final Object invoke(Object obj) {
+                Intrinsics.checkNotNullParameter(obj, "it");
+                return function0.invoke();
             }
         }));
     }
 
     @LowPriorityInOverloadResolution
     @NotNull
-    public static <T> Sequence<T> generateSequence(@Nullable final T t, @NotNull Function1<? super T, ? extends T> nextFunction) {
-        Intrinsics.checkNotNullParameter(nextFunction, "nextFunction");
+    public static <T> Sequence<T> generateSequence(@Nullable final T t, @NotNull Function1<? super T, ? extends T> function1) {
+        Intrinsics.checkNotNullParameter(function1, "nextFunction");
         if (t == null) {
             return EmptySequence.INSTANCE;
         }
@@ -357,17 +345,16 @@ public abstract class SequencesKt__SequencesKt extends SequencesKt__SequencesJVM
                 super(0);
             }
 
-            @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
                 return t;
             }
-        }, nextFunction);
+        }, function1);
     }
 
     @NotNull
-    public static <T> Sequence<T> generateSequence(@NotNull Function0<? extends T> seedFunction, @NotNull Function1<? super T, ? extends T> nextFunction) {
-        Intrinsics.checkNotNullParameter(seedFunction, "seedFunction");
-        Intrinsics.checkNotNullParameter(nextFunction, "nextFunction");
-        return new GeneratorSequence(seedFunction, nextFunction);
+    public static <T> Sequence<T> generateSequence(@NotNull Function0<? extends T> function0, @NotNull Function1<? super T, ? extends T> function1) {
+        Intrinsics.checkNotNullParameter(function0, "seedFunction");
+        Intrinsics.checkNotNullParameter(function1, "nextFunction");
+        return new GeneratorSequence(function0, function1);
     }
 }

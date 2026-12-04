@@ -21,7 +21,7 @@ import java.util.Deque;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class AstBuilder implements Parser.Builder<GherkinDocument> {
     private List comments;
     private Deque stack;
@@ -63,8 +63,8 @@ public class AstBuilder implements Parser.Builder<GherkinDocument> {
         currentNode().add(astNode.ruleType, getTransformedNode(astNode));
     }
 
-    /* JADX INFO: renamed from: gherkin.AstBuilder$2 */
-    static /* synthetic */ class C65462 {
+    /* JADX INFO: renamed from: gherkin.AstBuilder$2, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass2 {
         static final /* synthetic */ int[] $SwitchMap$gherkin$Parser$RuleType;
 
         static {
@@ -117,7 +117,7 @@ public class AstBuilder implements Parser.Builder<GherkinDocument> {
     private Object getTransformedNode(AstNode astNode) {
         listSubList = null;
         List listSubList = null;
-        switch (C65462.$SwitchMap$gherkin$Parser$RuleType[astNode.ruleType.ordinal()]) {
+        switch (AnonymousClass2.$SwitchMap$gherkin$Parser$RuleType[astNode.ruleType.ordinal()]) {
             case 1:
                 Token token = astNode.getToken(Parser.TokenType.StepLine);
                 Node node = (Node) astNode.getSingle(Parser.RuleType.DataTable, null);
@@ -130,13 +130,13 @@ public class AstBuilder implements Parser.Builder<GherkinDocument> {
                 String str = token2.matchedText.length() > 0 ? token2.matchedText : null;
                 List<Token> tokens = astNode.getTokens(Parser.TokenType.Other);
                 StringBuilder sb = new StringBuilder();
-                byte b = false;
+                Object[] objArr = false;
                 for (Token token3 : tokens) {
-                    if (b != false) {
+                    if (objArr != false) {
                         sb.append("\n");
                     }
                     sb.append(token3.matchedText);
-                    b = true;
+                    objArr = true;
                 }
                 return new DocString(getLocation(token2, 0), str, sb.toString());
             case 3:

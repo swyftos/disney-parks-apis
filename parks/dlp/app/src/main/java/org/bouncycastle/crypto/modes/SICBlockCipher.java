@@ -9,11 +9,9 @@ import org.bouncycastle.crypto.params.ParametersWithIV;
 import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.Pack;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class SICBlockCipher extends StreamBlockCipher implements SkippingStreamCipher {
-
-    /* JADX INFO: renamed from: IV */
-    private byte[] f4511IV;
+    private byte[] IV;
     private final int blockSize;
     private int byteCount;
     private final BlockCipher cipher;
@@ -25,7 +23,7 @@ public class SICBlockCipher extends StreamBlockCipher implements SkippingStreamC
         this.cipher = blockCipher;
         int blockSize = blockCipher.getBlockSize();
         this.blockSize = blockSize;
-        this.f4511IV = new byte[blockSize];
+        this.IV = new byte[blockSize];
         this.counter = new byte[blockSize];
         this.counterOut = new byte[blockSize];
         this.byteCount = 0;
@@ -75,12 +73,12 @@ public class SICBlockCipher extends StreamBlockCipher implements SkippingStreamC
     }
 
     private void checkCounter() {
-        if (this.f4511IV.length >= this.blockSize) {
+        if (this.IV.length >= this.blockSize) {
             return;
         }
         int i = 0;
         while (true) {
-            byte[] bArr = this.f4511IV;
+            byte[] bArr = this.IV;
             if (i == bArr.length) {
                 return;
             }
@@ -170,7 +168,7 @@ public class SICBlockCipher extends StreamBlockCipher implements SkippingStreamC
         System.arraycopy(bArr, 0, bArr2, 0, length);
         int i = length - 1;
         while (i >= 1) {
-            byte[] bArr3 = this.f4511IV;
+            byte[] bArr3 = this.IV;
             int i2 = i < bArr3.length ? (bArr2[i] & 255) - (bArr3[i] & 255) : bArr2[i] & 255;
             if (i2 < 0) {
                 int i3 = i - 1;
@@ -190,7 +188,7 @@ public class SICBlockCipher extends StreamBlockCipher implements SkippingStreamC
         }
         ParametersWithIV parametersWithIV = (ParametersWithIV) cipherParameters;
         byte[] bArrClone = Arrays.clone(parametersWithIV.getIV());
-        this.f4511IV = bArrClone;
+        this.IV = bArrClone;
         int i = this.blockSize;
         if (i < bArrClone.length) {
             throw new IllegalArgumentException("CTR/SIC mode requires IV no greater than: " + this.blockSize + " bytes.");
@@ -215,7 +213,7 @@ public class SICBlockCipher extends StreamBlockCipher implements SkippingStreamC
     @Override // org.bouncycastle.crypto.BlockCipher
     public void reset() {
         Arrays.fill(this.counter, (byte) 0);
-        byte[] bArr = this.f4511IV;
+        byte[] bArr = this.IV;
         System.arraycopy(bArr, 0, this.counter, 0, bArr.length);
         this.cipher.reset();
         this.byteCount = 0;

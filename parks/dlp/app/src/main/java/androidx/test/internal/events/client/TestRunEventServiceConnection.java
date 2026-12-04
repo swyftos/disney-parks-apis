@@ -6,7 +6,7 @@ import androidx.test.internal.util.Checks;
 import androidx.test.services.events.run.ITestRunEvent;
 import androidx.test.services.events.run.TestRunEvent;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class TestRunEventServiceConnection extends TestEventServiceConnectionBase<ITestRunEvent> implements TestRunEventService {
     TestRunEventServiceConnection(String str, TestEventClientConnectListener testEventClientConnectListener) {
         super(str, TestRunEventServiceConnection$$Lambda$0.$instance, testEventClientConnectListener);

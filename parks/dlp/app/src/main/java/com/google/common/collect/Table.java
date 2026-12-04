@@ -1,6 +1,5 @@
 package com.google.common.collect;
 
-import androidx.exifinterface.media.ExifInterface;
 import com.google.common.annotations.GwtCompatible;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import com.google.errorprone.annotations.CompatibleWith;
@@ -10,7 +9,7 @@ import java.util.Map;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @DoNotMock("Use ImmutableTable, HashBasedTable, or another implementation")
 @GwtCompatible
 public interface Table<R, C, V> {
@@ -43,7 +42,7 @@ public interface Table<R, C, V> {
 
     boolean containsRow(@CheckForNull @CompatibleWith("R") Object obj);
 
-    boolean containsValue(@CheckForNull @CompatibleWith(ExifInterface.GPS_MEASUREMENT_INTERRUPTED) Object obj);
+    boolean containsValue(@CheckForNull @CompatibleWith("V") Object obj);
 
     boolean equals(@CheckForNull Object obj);
 

@@ -1,6 +1,6 @@
 package com.amazonaws.mobileconnectors.cognitoidentityprovider.exceptions;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class CognitoCodeMismatchException extends CognitoIdentityProviderException {
     private static final long serialVersionUID = -267743909862371391L;
 

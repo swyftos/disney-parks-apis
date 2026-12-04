@@ -1,15 +1,15 @@
 package com.google.android.gms.base;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class R {
 
     public static final class attr {
         public static int buttonSize = 0x7f0400b4;
         public static int circleCrop = 0x7f0400f9;
         public static int colorScheme = 0x7f040144;
-        public static int imageAspectRatio = 0x7f04027c;
-        public static int imageAspectRatioAdjust = 0x7f04027d;
-        public static int scopeUris = 0x7f04045b;
+        public static int imageAspectRatio = 0x7f04027b;
+        public static int imageAspectRatioAdjust = 0x7f04027c;
+        public static int scopeUris = 0x7f04045a;
     }
 
     public static final class color {
@@ -54,12 +54,12 @@ public final class R {
         public static int adjust_height = 0x7f0a0052;
         public static int adjust_width = 0x7f0a0053;
         public static int auto = 0x7f0a0066;
-        public static int dark = 0x7f0a00e3;
-        public static int icon_only = 0x7f0a01a0;
-        public static int light = 0x7f0a01b8;
-        public static int none = 0x7f0a021e;
-        public static int standard = 0x7f0a02b1;
-        public static int wide = 0x7f0a032b;
+        public static int dark = 0x7f0a00e2;
+        public static int icon_only = 0x7f0a019f;
+        public static int light = 0x7f0a01b7;
+        public static int none = 0x7f0a021d;
+        public static int standard = 0x7f0a02b0;
+        public static int wide = 0x7f0a032a;
     }
 
     public static final class string {
@@ -89,7 +89,7 @@ public final class R {
         public static int SignInButton_buttonSize = 0x00000000;
         public static int SignInButton_colorScheme = 0x00000001;
         public static int SignInButton_scopeUris = 0x00000002;
-        public static int[] LoadingImageView = {2130968825, 2130969212, 2130969213};
-        public static int[] SignInButton = {2130968756, 2130968900, 2130969691};
+        public static int[] LoadingImageView = {2130968825, 2130969211, 2130969212};
+        public static int[] SignInButton = {2130968756, 2130968900, 2130969690};
     }
 }

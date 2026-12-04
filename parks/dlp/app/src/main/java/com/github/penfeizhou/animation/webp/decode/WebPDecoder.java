@@ -9,13 +9,13 @@ import android.graphics.PorterDuffXfermode;
 import android.graphics.Rect;
 import com.github.penfeizhou.animation.decode.Frame;
 import com.github.penfeizhou.animation.decode.FrameSeqDecoder;
+import com.github.penfeizhou.animation.io.Reader;
 import com.github.penfeizhou.animation.loader.Loader;
-import com.github.penfeizhou.animation.p032io.Reader;
-import com.github.penfeizhou.animation.webp.p033io.WebPReader;
-import com.github.penfeizhou.animation.webp.p033io.WebPWriter;
+import com.github.penfeizhou.animation.webp.io.WebPReader;
+import com.github.penfeizhou.animation.webp.io.WebPWriter;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class WebPDecoder extends FrameSeqDecoder<WebPReader, WebPWriter> {
     private boolean alpha;
     private int backgroundColor;

@@ -24,7 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class DecodeJob implements DataFetcherGenerator.FetcherReadyCallback, Runnable, Comparable, FactoryPools.Poolable {
     private Callback callback;
     private Key currentAttemptingKey;
@@ -194,32 +194,32 @@ class DecodeJob implements DataFetcherGenerator.FetcherReadyCallback, Runnable, 
                     dataFetcher.cleanup();
                 }
                 GlideTrace.endSection();
-            } catch (CallbackException e) {
-                throw e;
             } catch (Throwable th) {
-                if (Log.isLoggable("DecodeJob", 3)) {
-                    Log.d("DecodeJob", "DecodeJob threw unexpectedly, isCancelled: " + this.isCancelled + ", stage: " + this.stage, th);
+                if (dataFetcher != null) {
+                    dataFetcher.cleanup();
                 }
-                if (this.stage != Stage.ENCODE) {
-                    this.throwables.add(th);
-                    notifyFailed();
-                }
-                if (!this.isCancelled) {
-                    throw th;
-                }
+                GlideTrace.endSection();
                 throw th;
             }
+        } catch (CallbackException e) {
+            throw e;
         } catch (Throwable th2) {
-            if (dataFetcher != null) {
-                dataFetcher.cleanup();
+            if (Log.isLoggable("DecodeJob", 3)) {
+                Log.d("DecodeJob", "DecodeJob threw unexpectedly, isCancelled: " + this.isCancelled + ", stage: " + this.stage, th2);
             }
-            GlideTrace.endSection();
+            if (this.stage != Stage.ENCODE) {
+                this.throwables.add(th2);
+                notifyFailed();
+            }
+            if (!this.isCancelled) {
+                throw th2;
+            }
             throw th2;
         }
     }
 
     private void runWrapped() {
-        int i = C22961.$SwitchMap$com$bumptech$glide$load$engine$DecodeJob$RunReason[this.runReason.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$bumptech$glide$load$engine$DecodeJob$RunReason[this.runReason.ordinal()];
         if (i == 1) {
             this.stage = getNextStage(Stage.INITIALIZE);
             this.currentGenerator = getNextGenerator();
@@ -236,7 +236,7 @@ class DecodeJob implements DataFetcherGenerator.FetcherReadyCallback, Runnable, 
     }
 
     private DataFetcherGenerator getNextGenerator() {
-        int i = C22961.$SwitchMap$com$bumptech$glide$load$engine$DecodeJob$Stage[this.stage.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$bumptech$glide$load$engine$DecodeJob$Stage[this.stage.ordinal()];
         if (i == 1) {
             return new ResourceCacheGenerator(this.decodeHelper, this);
         }
@@ -296,7 +296,7 @@ class DecodeJob implements DataFetcherGenerator.FetcherReadyCallback, Runnable, 
     }
 
     private Stage getNextStage(Stage stage) {
-        int i = C22961.$SwitchMap$com$bumptech$glide$load$engine$DecodeJob$Stage[stage.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$bumptech$glide$load$engine$DecodeJob$Stage[stage.ordinal()];
         if (i == 1) {
             if (this.diskCacheStrategy.decodeCachedData()) {
                 return Stage.DATA_CACHE;
@@ -521,7 +521,7 @@ class DecodeJob implements DataFetcherGenerator.FetcherReadyCallback, Runnable, 
         if (resourceEncoder == null) {
             throw new Registry.NoResultEncoderAvailableException(resourceTransform.get().getClass());
         }
-        int i = C22961.$SwitchMap$com$bumptech$glide$load$EncodeStrategy[encodeStrategy.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$bumptech$glide$load$EncodeStrategy[encodeStrategy.ordinal()];
         if (i == 1) {
             dataCacheKey = new DataCacheKey(this.currentSourceKey, this.signature);
         } else if (i == 2) {
@@ -534,8 +534,8 @@ class DecodeJob implements DataFetcherGenerator.FetcherReadyCallback, Runnable, 
         return lockedResourceObtain;
     }
 
-    /* JADX INFO: renamed from: com.bumptech.glide.load.engine.DecodeJob$1 */
-    static /* synthetic */ class C22961 {
+    /* JADX INFO: renamed from: com.bumptech.glide.load.engine.DecodeJob$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$bumptech$glide$load$EncodeStrategy;
         static final /* synthetic */ int[] $SwitchMap$com$bumptech$glide$load$engine$DecodeJob$RunReason;
         static final /* synthetic */ int[] $SwitchMap$com$bumptech$glide$load$engine$DecodeJob$Stage;

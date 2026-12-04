@@ -20,9 +20,8 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.Set;
-import kotlinx.coroutines.internal.LockFreeTaskQueueCore;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class CompactHashMap extends AbstractMap implements Serializable {
     private static final Object NOT_FOUND = new Object();
     transient int[] entries;
@@ -66,7 +65,7 @@ class CompactHashMap extends AbstractMap implements Serializable {
 
     void init(int i) {
         Preconditions.checkArgument(i >= 0, "Expected size must be >= 0");
-        this.metadata = Ints.constrainToRange(i, 1, LockFreeTaskQueueCore.MAX_CAPACITY_MASK);
+        this.metadata = Ints.constrainToRange(i, 1, 1073741823);
     }
 
     boolean needsAllocArrays() {
@@ -197,7 +196,7 @@ class CompactHashMap extends AbstractMap implements Serializable {
     private void resizeMeMaybe(int i) {
         int iMin;
         int length = requireEntries().length;
-        if (i <= length || (iMin = Math.min(LockFreeTaskQueueCore.MAX_CAPACITY_MASK, (Math.max(1, length >>> 1) + length) | 1)) == length) {
+        if (i <= length || (iMin = Math.min(1073741823, (Math.max(1, length >>> 1) + length) | 1)) == length) {
             return;
         }
         resizeEntries(iMin);
@@ -694,7 +693,7 @@ class CompactHashMap extends AbstractMap implements Serializable {
         incrementModCount();
         Map mapDelegateOrNull = delegateOrNull();
         if (mapDelegateOrNull != null) {
-            this.metadata = Ints.constrainToRange(size(), 3, LockFreeTaskQueueCore.MAX_CAPACITY_MASK);
+            this.metadata = Ints.constrainToRange(size(), 3, 1073741823);
             mapDelegateOrNull.clear();
             this.table = null;
             this.size = 0;

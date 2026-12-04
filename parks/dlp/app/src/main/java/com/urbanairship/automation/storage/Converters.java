@@ -8,7 +8,7 @@ import com.urbanairship.json.JsonValue;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public final class Converters {
     @TypeConverter
@@ -22,7 +22,7 @@ public final class Converters {
             }
             return arrayList;
         } catch (JsonException e) {
-            UALog.m1746e(e, "Unable to parse string array from string: " + str, new Object[0]);
+            UALog.e(e, "Unable to parse string array from string: " + str, new Object[0]);
             return null;
         }
     }

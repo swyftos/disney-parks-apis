@@ -12,10 +12,10 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 abstract class ShapeStrokeParser {
-    private static final JsonReader.Options NAMES = JsonReader.Options.m434of("nm", "c", DeviceInfo.WIDTH, "o", "lc", "lj", "ml", "hd", "d");
-    private static final JsonReader.Options DASH_PATTERN_NAMES = JsonReader.Options.m434of("n", "v");
+    private static final JsonReader.Options NAMES = JsonReader.Options.of("nm", "c", DeviceInfo.WIDTH, "o", "lc", "lj", "ml", "hd", "d");
+    private static final JsonReader.Options DASH_PATTERN_NAMES = JsonReader.Options.of("n", "v");
 
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
     /* JADX WARN: Code duplicated, block: B:22:0x0062  */

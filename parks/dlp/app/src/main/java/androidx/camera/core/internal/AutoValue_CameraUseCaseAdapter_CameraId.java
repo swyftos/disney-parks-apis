@@ -2,7 +2,7 @@ package androidx.camera.core.internal;
 
 import androidx.camera.core.impl.Identifier;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class AutoValue_CameraUseCaseAdapter_CameraId extends CameraUseCaseAdapter.CameraId {
     private final Identifier cameraConfigId;
     private final String cameraIdString;

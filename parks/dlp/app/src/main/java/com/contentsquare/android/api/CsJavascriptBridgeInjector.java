@@ -8,11 +8,11 @@ import android.webkit.ValueCallback;
 import android.webkit.WebMessage;
 import android.webkit.WebMessagePort;
 import android.webkit.WebView;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
+import com.amazonaws.services.s3.internal.Constants;
+import com.amazonaws.services.s3.model.InstructionFileId;
 import com.appdynamics.eumagent.runtime.InstrumentationCallbacks;
 import com.contentsquare.android.core.features.logging.Logger;
-import com.contentsquare.android.sdk.C2557M0;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
+import com.contentsquare.android.sdk.M0;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.Arrays;
@@ -29,8 +29,8 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* JADX INFO: loaded from: classes2.dex */
-@Metadata(m1835d1 = {"\u0000J\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0006\bÀ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J'\u0010\u000b\u001a\u00020\n2\u0006\u0010\u0005\u001a\u00020\u00042\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\t\u001a\u00020\bH\u0002¢\u0006\u0004\b\u000b\u0010\fJ\u001f\u0010\r\u001a\u00020\b2\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\t\u001a\u00020\bH\u0002¢\u0006\u0004\b\r\u0010\u000eJ#\u0010\u0012\u001a\u00020\n2\n\u0010\u0011\u001a\u00060\u000fj\u0002`\u00102\u0006\u0010\t\u001a\u00020\bH\u0002¢\u0006\u0004\b\u0012\u0010\u0013J\u001f\u0010\u0014\u001a\u00020\n2\u0006\u0010\u0005\u001a\u00020\u00042\u0006\u0010\u0007\u001a\u00020\u0006H\u0003¢\u0006\u0004\b\u0014\u0010\u0015J\u001f\u0010\u0018\u001a\u00020\n2\u0006\u0010\u0017\u001a\u00020\u00162\u0006\u0010\u0007\u001a\u00020\u0006H\u0002¢\u0006\u0004\b\u0018\u0010\u0019J'\u0010\u001d\u001a\u00020\n2\u0006\u0010\u001a\u001a\u00020\b2\u0006\u0010\u001c\u001a\u00020\u001b2\u0006\u0010\u0007\u001a\u00020\u0006H\u0002¢\u0006\u0004\b\u001d\u0010\u001eJ%\u0010\u001f\u001a\u00020\n2\u0006\u0010\u0005\u001a\u00020\u00042\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\t\u001a\u00020\b¢\u0006\u0004\b\u001f\u0010\fR\u001b\u0010%\u001a\u00020 8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b!\u0010\"\u001a\u0004\b#\u0010$¨\u0006&"}, m1836d2 = {"Lcom/contentsquare/android/api/CsJavascriptBridgeInjector;", "", "<init>", "()V", "Landroid/webkit/WebView;", "webView", "Lcom/contentsquare/android/sdk/M0;", "jsInterface", "", "jsInterfaceName", "", "injectJavascriptBridge", "(Landroid/webkit/WebView;Lcom/contentsquare/android/sdk/M0;Ljava/lang/String;)V", "serializeJavascriptInterface", "(Lcom/contentsquare/android/sdk/M0;Ljava/lang/String;)Ljava/lang/String;", "Ljava/lang/StringBuilder;", "Lkotlin/text/StringBuilder;", "jsBuilder", "addCSJavascriptBridgeObject", "(Ljava/lang/StringBuilder;Ljava/lang/String;)V", "initializeBridge", "(Landroid/webkit/WebView;Lcom/contentsquare/android/sdk/M0;)V", "Landroid/webkit/WebMessage;", "webMessage", "handleMessage", "(Landroid/webkit/WebMessage;Lcom/contentsquare/android/sdk/M0;)V", "methodName", "Lorg/json/JSONArray;", "jsonArgs", "evaluateMethod", "(Ljava/lang/String;Lorg/json/JSONArray;Lcom/contentsquare/android/sdk/M0;)V", "ensureBridgeInjected", "Lcom/contentsquare/android/core/features/logging/Logger;", "logger$delegate", "Lkotlin/Lazy;", "getLogger", "()Lcom/contentsquare/android/core/features/logging/Logger;", "logger", "library_release"}, m1837k = 1, m1838mv = {1, 8, 0})
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@Metadata(d1 = {"\u0000J\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0006\bÀ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J'\u0010\u000b\u001a\u00020\n2\u0006\u0010\u0005\u001a\u00020\u00042\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\t\u001a\u00020\bH\u0002¢\u0006\u0004\b\u000b\u0010\fJ\u001f\u0010\r\u001a\u00020\b2\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\t\u001a\u00020\bH\u0002¢\u0006\u0004\b\r\u0010\u000eJ#\u0010\u0012\u001a\u00020\n2\n\u0010\u0011\u001a\u00060\u000fj\u0002`\u00102\u0006\u0010\t\u001a\u00020\bH\u0002¢\u0006\u0004\b\u0012\u0010\u0013J\u001f\u0010\u0014\u001a\u00020\n2\u0006\u0010\u0005\u001a\u00020\u00042\u0006\u0010\u0007\u001a\u00020\u0006H\u0003¢\u0006\u0004\b\u0014\u0010\u0015J\u001f\u0010\u0018\u001a\u00020\n2\u0006\u0010\u0017\u001a\u00020\u00162\u0006\u0010\u0007\u001a\u00020\u0006H\u0002¢\u0006\u0004\b\u0018\u0010\u0019J'\u0010\u001d\u001a\u00020\n2\u0006\u0010\u001a\u001a\u00020\b2\u0006\u0010\u001c\u001a\u00020\u001b2\u0006\u0010\u0007\u001a\u00020\u0006H\u0002¢\u0006\u0004\b\u001d\u0010\u001eJ%\u0010\u001f\u001a\u00020\n2\u0006\u0010\u0005\u001a\u00020\u00042\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\t\u001a\u00020\b¢\u0006\u0004\b\u001f\u0010\fR\u001b\u0010%\u001a\u00020 8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b!\u0010\"\u001a\u0004\b#\u0010$¨\u0006&"}, d2 = {"Lcom/contentsquare/android/api/CsJavascriptBridgeInjector;", "", "<init>", "()V", "Landroid/webkit/WebView;", "webView", "Lcom/contentsquare/android/sdk/M0;", "jsInterface", "", "jsInterfaceName", "", "injectJavascriptBridge", "(Landroid/webkit/WebView;Lcom/contentsquare/android/sdk/M0;Ljava/lang/String;)V", "serializeJavascriptInterface", "(Lcom/contentsquare/android/sdk/M0;Ljava/lang/String;)Ljava/lang/String;", "Ljava/lang/StringBuilder;", "Lkotlin/text/StringBuilder;", "jsBuilder", "addCSJavascriptBridgeObject", "(Ljava/lang/StringBuilder;Ljava/lang/String;)V", "initializeBridge", "(Landroid/webkit/WebView;Lcom/contentsquare/android/sdk/M0;)V", "Landroid/webkit/WebMessage;", "webMessage", "handleMessage", "(Landroid/webkit/WebMessage;Lcom/contentsquare/android/sdk/M0;)V", "methodName", "Lorg/json/JSONArray;", "jsonArgs", "evaluateMethod", "(Ljava/lang/String;Lorg/json/JSONArray;Lcom/contentsquare/android/sdk/M0;)V", "ensureBridgeInjected", "Lcom/contentsquare/android/core/features/logging/Logger;", "logger$delegate", "Lkotlin/Lazy;", "getLogger", "()Lcom/contentsquare/android/core/features/logging/Logger;", "logger", "library_release"}, k = 1, mv = {1, 8, 0})
 public final class CsJavascriptBridgeInjector {
 
     @NotNull
@@ -38,20 +38,16 @@ public final class CsJavascriptBridgeInjector {
 
     /* JADX INFO: renamed from: logger$delegate, reason: from kotlin metadata */
     @NotNull
-    private static final Lazy logger = LazyKt.lazy(C2371a.f1203a);
+    private static final Lazy logger = LazyKt.lazy(a.a);
 
-    /* JADX INFO: renamed from: com.contentsquare.android.api.CsJavascriptBridgeInjector$a */
-    public static final class C2371a extends Lambda implements Function0<Logger> {
+    public static final class a extends Lambda implements Function0<Logger> {
+        public static final a a = new a();
 
-        /* JADX INFO: renamed from: a */
-        public static final C2371a f1203a = new C2371a();
-
-        public C2371a() {
+        public a() {
             super(0);
         }
 
-        @Override // kotlin.jvm.functions.Function0
-        public final Logger invoke() {
+        public final Object invoke() {
             return new Logger("CsJavascriptBridgeInjector");
         }
     }
@@ -64,20 +60,20 @@ public final class CsJavascriptBridgeInjector {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void ensureBridgeInjected$lambda$0(WebView webView, C2557M0 jsInterface, String jsInterfaceName, String str) {
+    public static final void ensureBridgeInjected$lambda$0(WebView webView, M0 m0, String str, String str2) {
         Intrinsics.checkNotNullParameter(webView, "$webView");
-        Intrinsics.checkNotNullParameter(jsInterface, "$jsInterface");
-        Intrinsics.checkNotNullParameter(jsInterfaceName, "$jsInterfaceName");
-        if (!TextUtils.isEmpty(str) && !str.equals("undefined") && !str.equals("null")) {
-            INSTANCE.getLogger().m831i("Javascript bridge already injected");
+        Intrinsics.checkNotNullParameter(m0, "$jsInterface");
+        Intrinsics.checkNotNullParameter(str, "$jsInterfaceName");
+        if (!TextUtils.isEmpty(str2) && !str2.equals("undefined") && !str2.equals(Constants.NULL_VERSION_ID)) {
+            INSTANCE.getLogger().i("Javascript bridge already injected");
             return;
         }
         CsJavascriptBridgeInjector csJavascriptBridgeInjector = INSTANCE;
-        csJavascriptBridgeInjector.getLogger().m831i("Injecting Javascript bridge");
-        csJavascriptBridgeInjector.injectJavascriptBridge(webView, jsInterface, jsInterfaceName);
+        csJavascriptBridgeInjector.getLogger().i("Injecting Javascript bridge");
+        csJavascriptBridgeInjector.injectJavascriptBridge(webView, m0, str);
     }
 
-    private final void evaluateMethod(String methodName, JSONArray jsonArgs, C2557M0 jsInterface) throws IllegalAccessException, InvocationTargetException {
+    private final void evaluateMethod(String methodName, JSONArray jsonArgs, M0 jsInterface) throws IllegalAccessException, InvocationTargetException {
         Method[] methods = jsInterface.getClass().getMethods();
         Intrinsics.checkNotNullExpressionValue(methods, "jsInterface.javaClass.methods");
         for (Method method : methods) {
@@ -99,25 +95,25 @@ public final class CsJavascriptBridgeInjector {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public final void handleMessage(WebMessage webMessage, C2557M0 jsInterface) throws IllegalAccessException, InvocationTargetException {
+    public final void handleMessage(WebMessage webMessage, M0 jsInterface) throws IllegalAccessException, InvocationTargetException {
         String data = webMessage.getData();
         if (TextUtils.isEmpty(data)) {
             return;
         }
         try {
             JSONObject jSONObject = new JSONObject(data);
-            String methodName = jSONObject.getString(TCEventPropertiesNames.TCE_METHOD);
-            JSONArray jsonArgs = jSONObject.getJSONArray("args");
-            Intrinsics.checkNotNullExpressionValue(methodName, "methodName");
-            Intrinsics.checkNotNullExpressionValue(jsonArgs, "jsonArgs");
-            evaluateMethod(methodName, jsonArgs, jsInterface);
+            String string = jSONObject.getString("method");
+            JSONArray jSONArray = jSONObject.getJSONArray("args");
+            Intrinsics.checkNotNullExpressionValue(string, "methodName");
+            Intrinsics.checkNotNullExpressionValue(jSONArray, "jsonArgs");
+            evaluateMethod(string, jSONArray, jsInterface);
         } catch (JSONException e) {
-            getLogger().m829e(e.getMessage());
+            getLogger().e(e.getMessage());
         }
     }
 
     @SuppressLint({"WebViewApiAvailability"})
-    private final void initializeBridge(WebView webView, final C2557M0 jsInterface) {
+    private final void initializeBridge(WebView webView, final M0 jsInterface) {
         WebMessagePort[] webMessagePortArrCreateWebMessageChannel = webView.createWebMessageChannel();
         Intrinsics.checkNotNullExpressionValue(webMessagePortArrCreateWebMessageChannel, "webView.createWebMessageChannel()");
         WebMessagePort webMessagePort = webMessagePortArrCreateWebMessageChannel[0];
@@ -134,14 +130,14 @@ public final class CsJavascriptBridgeInjector {
         webView.postWebMessage(new WebMessage("cs:bridge:initialize", new WebMessagePort[]{webMessagePort2}), Uri.EMPTY);
     }
 
-    private final void injectJavascriptBridge(WebView webView, C2557M0 jsInterface, String jsInterfaceName) {
+    private final void injectJavascriptBridge(WebView webView, M0 jsInterface, String jsInterfaceName) {
         String str = "javascript: " + serializeJavascriptInterface(jsInterface, jsInterfaceName);
         InstrumentationCallbacks.loadUrlCalled(webView);
         webView.loadUrl(str);
         initializeBridge(webView, jsInterface);
     }
 
-    private final String serializeJavascriptInterface(C2557M0 jsInterface, String jsInterfaceName) throws IllegalAccessException, InvocationTargetException {
+    private final String serializeJavascriptInterface(M0 jsInterface, String jsInterfaceName) throws IllegalAccessException, InvocationTargetException {
         Object objInvoke;
         StringBuilder sb;
         StringBuilder sb2 = new StringBuilder();
@@ -186,7 +182,7 @@ public final class CsJavascriptBridgeInjector {
         return string2;
     }
 
-    public final void ensureBridgeInjected(@NotNull final WebView webView, @NotNull final C2557M0 jsInterface, @NotNull final String jsInterfaceName) {
+    public final void ensureBridgeInjected(@NotNull final WebView webView, @NotNull final M0 jsInterface, @NotNull final String jsInterfaceName) {
         Intrinsics.checkNotNullParameter(webView, "webView");
         Intrinsics.checkNotNullParameter(jsInterface, "jsInterface");
         Intrinsics.checkNotNullParameter(jsInterfaceName, "jsInterfaceName");

@@ -8,7 +8,7 @@ import com.google.android.gms.common.annotation.KeepForSdk;
 import com.google.android.gms.stats.WakeLock;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @KeepForSdk
 public final class WakeLockHolder {
     private static final long WAKE_LOCK_ACQUIRE_TIMEOUT_MILLIS = TimeUnit.MINUTES.toMillis(1);

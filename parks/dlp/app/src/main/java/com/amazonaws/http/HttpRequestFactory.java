@@ -1,19 +1,18 @@
 package com.amazonaws.http;
 
 import ch.qos.logback.classic.spi.CallerData;
+import com.allegion.analytics.tracker.AlAppCenterEventTracker;
 import com.amazonaws.ClientConfiguration;
 import com.amazonaws.Request;
 import com.amazonaws.util.HttpUtils;
 import com.amazonaws.util.StringUtils;
-import com.facebook.react.animated.InterpolationAnimatedNode;
-import com.google.common.net.HttpHeaders;
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 import java.net.URI;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class HttpRequestFactory {
     public HttpRequest createHttpRequest(Request<?> request, ClientConfiguration clientConfiguration, ExecutionContext executionContext) {
         boolean z = true;
@@ -26,7 +25,7 @@ public class HttpRequestFactory {
             z = false;
         }
         if (strEncodeParameters != null && z) {
-            strAppendUri = strAppendUri + CallerData.f188NA + strEncodeParameters;
+            strAppendUri = strAppendUri + CallerData.NA + strEncodeParameters;
         }
         HashMap map = new HashMap();
         configureHeaders(map, request, executionContext, clientConfiguration);
@@ -42,10 +41,10 @@ public class HttpRequestFactory {
             map.put("Content-Length", String.valueOf(bytes.length));
             content = byteArrayInputStream;
         }
-        if (clientConfiguration.isEnableGzip() && map.get(HttpHeaders.ACCEPT_ENCODING) == null) {
-            map.put(HttpHeaders.ACCEPT_ENCODING, "gzip");
+        if (clientConfiguration.isEnableGzip() && map.get("Accept-Encoding") == null) {
+            map.put("Accept-Encoding", "gzip");
         } else {
-            map.put(HttpHeaders.ACCEPT_ENCODING, InterpolationAnimatedNode.EXTRAPOLATE_TYPE_IDENTITY);
+            map.put("Accept-Encoding", "identity");
         }
         HttpRequest httpRequest = new HttpRequest(httpMethod.toString(), URI.create(strAppendUri), map, content);
         httpRequest.setStreaming(request.isStreaming());
@@ -58,7 +57,7 @@ public class HttpRequestFactory {
         if (HttpUtils.isUsingNonDefaultPort(endpoint)) {
             host = host + ":" + endpoint.getPort();
         }
-        map.put("Host", host);
+        map.put(HttpHeader.HOST, host);
         for (Map.Entry<String, String> entry : request.getHeaders().entrySet()) {
             map.put(entry.getKey(), entry.getValue());
         }
@@ -68,13 +67,13 @@ public class HttpRequestFactory {
         if (executionContext == null || executionContext.getContextUserAgent() == null) {
             return;
         }
-        map.put("User-Agent", createUserAgentString(clientConfiguration, executionContext.getContextUserAgent()));
+        map.put(HttpHeader.USER_AGENT, createUserAgentString(clientConfiguration, executionContext.getContextUserAgent()));
     }
 
     private String createUserAgentString(ClientConfiguration clientConfiguration, String str) {
         if (clientConfiguration.getUserAgent().contains(str)) {
             return clientConfiguration.getUserAgent();
         }
-        return clientConfiguration.getUserAgent() + " " + str;
+        return clientConfiguration.getUserAgent() + AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER + str;
     }
 }

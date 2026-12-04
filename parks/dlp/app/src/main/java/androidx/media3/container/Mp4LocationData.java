@@ -8,9 +8,8 @@ import androidx.media3.common.Metadata;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.UnstableApi;
 import com.google.common.primitives.Floats;
-import com.urbanairship.analytics.location.RegionEvent;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class Mp4LocationData implements Metadata.Entry {
     public static final Parcelable.Creator<Mp4LocationData> CREATOR = new Parcelable.Creator() { // from class: androidx.media3.container.Mp4LocationData.1
@@ -32,7 +31,7 @@ public final class Mp4LocationData implements Metadata.Entry {
         return 0;
     }
 
-    public Mp4LocationData(@FloatRange(from = RegionEvent.MIN_LATITUDE, m3to = RegionEvent.MAX_LATITUDE) float f, @FloatRange(from = RegionEvent.MIN_LONGITUDE, m3to = RegionEvent.MAX_LONGITUDE) float f2) {
+    public Mp4LocationData(@FloatRange(from = -90.0d, to = 90.0d) float f, @FloatRange(from = -180.0d, to = 180.0d) float f2) {
         Assertions.checkArgument(f >= -90.0f && f <= 90.0f && f2 >= -180.0f && f2 <= 180.0f, "Invalid latitude or longitude");
         this.latitude = f;
         this.longitude = f2;

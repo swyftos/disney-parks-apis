@@ -1,6 +1,6 @@
 package com.google.protobuf;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class MapFieldSchemas {
     private static final MapFieldSchema FULL_SCHEMA = loadSchemaForFullRuntime();
     private static final MapFieldSchema LITE_SCHEMA = new MapFieldSchemaLite();

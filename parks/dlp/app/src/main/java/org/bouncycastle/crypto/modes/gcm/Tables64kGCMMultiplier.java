@@ -4,28 +4,24 @@ import java.lang.reflect.Array;
 import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.Pack;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class Tables64kGCMMultiplier implements GCMMultiplier {
-
-    /* JADX INFO: renamed from: H */
-    private byte[] f4516H;
-
-    /* JADX INFO: renamed from: T */
-    private long[][][] f4517T;
+    private byte[] H;
+    private long[][][] T;
 
     @Override // org.bouncycastle.crypto.modes.gcm.GCMMultiplier
     public void init(byte[] bArr) {
-        if (this.f4517T == null) {
-            this.f4517T = (long[][][]) Array.newInstance((Class<?>) Long.TYPE, 16, 256, 2);
-        } else if (Arrays.areEqual(this.f4516H, bArr)) {
+        if (this.T == null) {
+            this.T = (long[][][]) Array.newInstance((Class<?>) Long.TYPE, 16, 256, 2);
+        } else if (Arrays.areEqual(this.H, bArr)) {
             return;
         }
-        this.f4516H = Arrays.clone(bArr);
+        this.H = Arrays.clone(bArr);
         for (int i = 0; i < 16; i++) {
-            long[][][] jArr = this.f4517T;
+            long[][][] jArr = this.T;
             long[][] jArr2 = jArr[i];
             if (i == 0) {
-                GCMUtil.asLongs(this.f4516H, jArr2[1]);
+                GCMUtil.asLongs(this.H, jArr2[1]);
                 long[] jArr3 = jArr2[1];
                 GCMUtil.multiplyP7(jArr3, jArr3);
             } else {
@@ -40,11 +36,11 @@ public class Tables64kGCMMultiplier implements GCMMultiplier {
 
     @Override // org.bouncycastle.crypto.modes.gcm.GCMMultiplier
     public void multiplyH(byte[] bArr) {
-        long[] jArr = this.f4517T[15][bArr[15] & 255];
+        long[] jArr = this.T[15][bArr[15] & 255];
         long j = jArr[0];
         long j2 = jArr[1];
         for (int i = 14; i >= 0; i--) {
-            long[] jArr2 = this.f4517T[i][bArr[i] & 255];
+            long[] jArr2 = this.T[i][bArr[i] & 255];
             j ^= jArr2[0];
             j2 ^= jArr2[1];
         }

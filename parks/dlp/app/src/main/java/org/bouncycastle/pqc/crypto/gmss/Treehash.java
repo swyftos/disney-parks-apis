@@ -3,12 +3,13 @@ package org.bouncycastle.pqc.crypto.gmss;
 import java.io.PrintStream;
 import java.lang.reflect.Array;
 import java.util.Vector;
+import org.apache.commons.lang3.StringUtils;
 import org.bouncycastle.crypto.Digest;
 import org.bouncycastle.pqc.crypto.gmss.util.GMSSRandom;
 import org.bouncycastle.util.Integers;
 import org.bouncycastle.util.encoders.Hex;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class Treehash {
     private byte[] firstNode;
     private int firstNodeHeight;
@@ -167,14 +168,14 @@ public class Treehash {
         StringBuilder sb;
         String string = "Treehash    : ";
         for (int i = 0; i < this.tailLength + 6; i++) {
-            string = string + getStatInt()[i] + " ";
+            string = string + getStatInt()[i] + StringUtils.SPACE;
         }
         for (int i2 = 0; i2 < this.tailLength + 3; i2++) {
             if (getStatByte()[i2] != null) {
                 sb = new StringBuilder();
                 sb.append(string);
                 sb.append(new String(Hex.encode(getStatByte()[i2])));
-                sb.append(" ");
+                sb.append(StringUtils.SPACE);
             } else {
                 sb = new StringBuilder();
                 sb.append(string);

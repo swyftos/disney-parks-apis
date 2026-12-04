@@ -3,7 +3,7 @@ package com.facebook.common.references;
 import com.facebook.common.internal.Preconditions;
 import com.facebook.infer.annotation.Nullsafe;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class RefCountCloseableReference<T> extends CloseableReference<T> {
     private RefCountCloseableReference(SharedReference sharedReference, CloseableReference.LeakHandler leakHandler, Throwable th) {
@@ -16,7 +16,7 @@ public class RefCountCloseableReference<T> extends CloseableReference<T> {
 
     @Override // com.facebook.common.references.CloseableReference
     /* JADX INFO: renamed from: clone */
-    public CloseableReference<T> mo4126clone() {
+    public CloseableReference<T> mo1355clone() {
         Preconditions.checkState(isValid());
         return new RefCountCloseableReference(this.mSharedReference, this.mLeakHandler, this.mStacktrace);
     }

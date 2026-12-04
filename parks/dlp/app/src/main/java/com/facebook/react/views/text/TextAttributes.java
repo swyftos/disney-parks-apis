@@ -6,7 +6,7 @@ import com.facebook.react.common.ReactConstants;
 import com.facebook.react.uimanager.PixelUtil;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class TextAttributes {
     public static final float DEFAULT_MAX_FONT_SIZE_MULTIPLIER = 0.0f;
     private boolean mAllowFontScaling = true;
@@ -85,7 +85,7 @@ public class TextAttributes {
 
     public void setMaxFontSizeMultiplier(float f) {
         if (f != BitmapDescriptorFactory.HUE_RED && f < 1.0f) {
-            FLog.m1331w(ReactConstants.TAG, "maxFontSizeMultiplier must be NaN, 0, or >= 1");
+            FLog.w(ReactConstants.TAG, "maxFontSizeMultiplier must be NaN, 0, or >= 1");
             this.mMaxFontSizeMultiplier = Float.NaN;
         } else {
             this.mMaxFontSizeMultiplier = f;

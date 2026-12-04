@@ -2,7 +2,7 @@ package org.apache.commons.lang3.function;
 
 import java.util.function.Predicate;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class Predicates {
     private static final Predicate TRUE = new Predicate() { // from class: org.apache.commons.lang3.function.Predicates$$ExternalSyntheticLambda0
         @Override // java.util.function.Predicate

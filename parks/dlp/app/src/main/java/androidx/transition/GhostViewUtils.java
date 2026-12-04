@@ -4,7 +4,7 @@ import android.graphics.Matrix;
 import android.view.View;
 import android.view.ViewGroup;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 abstract class GhostViewUtils {
     static GhostView addGhost(View view, ViewGroup viewGroup, Matrix matrix) {
         return GhostViewPort.addGhost(view, viewGroup, matrix);

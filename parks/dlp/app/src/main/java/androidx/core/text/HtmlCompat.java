@@ -4,7 +4,7 @@ import android.annotation.SuppressLint;
 import android.text.Html;
 import android.text.Spanned;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @SuppressLint({"InlinedApi"})
 public final class HtmlCompat {
     public static final int FROM_HTML_MODE_COMPACT = 63;

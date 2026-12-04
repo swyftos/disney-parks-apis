@@ -1,39 +1,38 @@
 package com.fasterxml.jackson.databind.util;
 
+import com.fasterxml.jackson.dataformat.cbor.CBORConstants;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class ByteBufferBackedInputStream extends InputStream {
-
-    /* JADX INFO: renamed from: _b */
-    protected final ByteBuffer f3430_b;
+    protected final ByteBuffer _b;
 
     public ByteBufferBackedInputStream(ByteBuffer byteBuffer) {
-        this.f3430_b = byteBuffer;
+        this._b = byteBuffer;
     }
 
     @Override // java.io.InputStream
     public int available() {
-        return this.f3430_b.remaining();
+        return this._b.remaining();
     }
 
     @Override // java.io.InputStream
     public int read() throws IOException {
-        if (this.f3430_b.hasRemaining()) {
-            return this.f3430_b.get() & 255;
+        if (this._b.hasRemaining()) {
+            return this._b.get() & CBORConstants.BYTE_BREAK;
         }
         return -1;
     }
 
     @Override // java.io.InputStream
     public int read(byte[] bArr, int i, int i2) throws IOException {
-        if (!this.f3430_b.hasRemaining()) {
+        if (!this._b.hasRemaining()) {
             return -1;
         }
-        int iMin = Math.min(i2, this.f3430_b.remaining());
-        this.f3430_b.get(bArr, i, iMin);
+        int iMin = Math.min(i2, this._b.remaining());
+        this._b.get(bArr, i, iMin);
         return iMin;
     }
 }

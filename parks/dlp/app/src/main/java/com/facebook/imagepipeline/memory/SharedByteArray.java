@@ -12,7 +12,7 @@ import com.facebook.infer.annotation.Nullsafe;
 import java.util.concurrent.Semaphore;
 import javax.annotation.concurrent.ThreadSafe;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @ThreadSafe
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class SharedByteArray implements MemoryTrimmable {
@@ -44,7 +44,7 @@ public class SharedByteArray implements MemoryTrimmable {
         Preconditions.checkArgument(i <= this.mMaxByteArraySize, "Requested size is too big");
         this.mSemaphore.acquireUninterruptibly();
         try {
-            return CloseableReference.m1347of(getByteArray(i), (ResourceReleaser<byte[]>) this.mResourceReleaser);
+            return CloseableReference.of(getByteArray(i), (ResourceReleaser<byte[]>) this.mResourceReleaser);
         } catch (Throwable th) {
             this.mSemaphore.release();
             throw Throwables.propagate(th);

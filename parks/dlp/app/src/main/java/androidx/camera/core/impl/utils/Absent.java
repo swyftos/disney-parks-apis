@@ -3,7 +3,7 @@ package androidx.camera.core.impl.utils;
 import androidx.core.util.Preconditions;
 import androidx.core.util.Supplier;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class Absent extends Optional {
     static final Absent sInstance = new Absent();
     private static final long serialVersionUID = 0;
@@ -41,20 +41,17 @@ final class Absent extends Optional {
     }
 
     @Override // androidx.camera.core.impl.utils.Optional
-    /* JADX INFO: renamed from: or */
-    public Object mo53or(Object obj) {
+    public Object or(Object obj) {
         return Preconditions.checkNotNull(obj, "use Optional.orNull() instead of Optional.or(null)");
     }
 
     @Override // androidx.camera.core.impl.utils.Optional
-    /* JADX INFO: renamed from: or */
-    public Optional mo51or(Optional optional) {
+    public Optional or(Optional optional) {
         return (Optional) Preconditions.checkNotNull(optional);
     }
 
     @Override // androidx.camera.core.impl.utils.Optional
-    /* JADX INFO: renamed from: or */
-    public Object mo52or(Supplier supplier) {
+    public Object or(Supplier supplier) {
         return Preconditions.checkNotNull(supplier.get(), "use Optional.orNull() instead of a Supplier that returns null");
     }
 

@@ -17,7 +17,7 @@ import java.net.MalformedURLException;
 import java.net.URL;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class UriUtil {
     public static final String DATA_SCHEME = "data";
@@ -44,7 +44,7 @@ public class UriUtil {
 
     public static boolean isNetworkUri(@Nullable Uri uri) {
         String schemeOrNull = getSchemeOrNull(uri);
-        return "https".equals(schemeOrNull) || "http".equals(schemeOrNull);
+        return HTTPS_SCHEME.equals(schemeOrNull) || HTTP_SCHEME.equals(schemeOrNull);
     }
 
     public static boolean isLocalFileUri(@Nullable Uri uri) {
@@ -52,7 +52,7 @@ public class UriUtil {
     }
 
     public static boolean isLocalContentUri(@Nullable Uri uri) {
-        return "content".equals(getSchemeOrNull(uri));
+        return LOCAL_CONTENT_SCHEME.equals(getSchemeOrNull(uri));
     }
 
     public static boolean isLocalContactUri(Uri uri) {

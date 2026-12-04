@@ -9,7 +9,7 @@ import kotlin.reflect.jvm.internal.impl.descriptors.TypeParameterDescriptor;
 import kotlin.reflect.jvm.internal.impl.types.checker.KotlinTypeRefiner;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class StarProjectionImpl extends TypeProjectionBase {
     private final Lazy _type$delegate;
     private final TypeParameterDescriptor typeParameter;
@@ -26,9 +26,9 @@ public final class StarProjectionImpl extends TypeProjectionBase {
         return this;
     }
 
-    public StarProjectionImpl(@NotNull TypeParameterDescriptor typeParameter) {
-        Intrinsics.checkNotNullParameter(typeParameter, "typeParameter");
-        this.typeParameter = typeParameter;
+    public StarProjectionImpl(@NotNull TypeParameterDescriptor typeParameterDescriptor) {
+        Intrinsics.checkNotNullParameter(typeParameterDescriptor, "typeParameter");
+        this.typeParameter = typeParameterDescriptor;
         this._type$delegate = LazyKt.lazy(LazyThreadSafetyMode.PUBLICATION, new Function0(this) { // from class: kotlin.reflect.jvm.internal.impl.types.StarProjectionImpl$$Lambda$0
             private final StarProjectionImpl arg$0;
 
@@ -36,7 +36,6 @@ public final class StarProjectionImpl extends TypeProjectionBase {
                 this.arg$0 = this;
             }
 
-            @Override // kotlin.jvm.functions.Function0
             public Object invoke() {
                 return StarProjectionImpl._type_delegate$lambda$0(this.arg$0);
             }

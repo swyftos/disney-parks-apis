@@ -11,15 +11,13 @@ import androidx.collection.ArrayMap;
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
-import com.google.firebase.messaging.Constants;
-import com.urbanairship.push.PushMessage;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "CloudMessageCreator")
 public final class CloudMessage extends AbstractSafeParcelable {
 
@@ -37,7 +35,7 @@ public final class CloudMessage extends AbstractSafeParcelable {
     }
 
     @SafeParcelable.Constructor
-    public CloudMessage(@NonNull @SafeParcelable.Param(m1452id = 1) Intent intent) {
+    public CloudMessage(@NonNull @SafeParcelable.Param(id = 1) Intent intent) {
         this.zza = intent;
     }
 
@@ -55,7 +53,7 @@ public final class CloudMessage extends AbstractSafeParcelable {
 
     @Nullable
     public final String getSenderId() {
-        return this.zza.getStringExtra(Constants.MessagePayloadKeys.SENDER_ID);
+        return this.zza.getStringExtra("google.c.sender.id");
     }
 
     @Nullable
@@ -65,7 +63,7 @@ public final class CloudMessage extends AbstractSafeParcelable {
 
     @Nullable
     public final String getTo() {
-        return this.zza.getStringExtra(Constants.MessagePayloadKeys.f3574TO);
+        return this.zza.getStringExtra("google.to");
     }
 
     @NonNull
@@ -79,7 +77,7 @@ public final class CloudMessage extends AbstractSafeParcelable {
                         Object obj = extras.get(str);
                         if (obj instanceof String) {
                             String str2 = (String) obj;
-                            if (!str.startsWith(Constants.MessagePayloadKeys.RESERVED_PREFIX) && !str.equals("from") && !str.equals(Constants.MessagePayloadKeys.MESSAGE_TYPE) && !str.equals(Constants.MessagePayloadKeys.COLLAPSE_KEY)) {
+                            if (!str.startsWith("google.") && !str.equals("from") && !str.equals("message_type") && !str.equals("collapse_key")) {
                                 arrayMap.put(str, str2);
                             }
                         }
@@ -95,28 +93,28 @@ public final class CloudMessage extends AbstractSafeParcelable {
 
     @Nullable
     public final byte[] getRawData() {
-        return this.zza.getByteArrayExtra(Constants.MessagePayloadKeys.RAW_DATA);
+        return this.zza.getByteArrayExtra("rawData");
     }
 
     @Nullable
     public final String getCollapseKey() {
-        return this.zza.getStringExtra(Constants.MessagePayloadKeys.COLLAPSE_KEY);
+        return this.zza.getStringExtra("collapse_key");
     }
 
     @Nullable
     public final String getMessageId() {
-        String stringExtra = this.zza.getStringExtra(Constants.MessagePayloadKeys.MSGID);
+        String stringExtra = this.zza.getStringExtra("google.message_id");
         return stringExtra == null ? this.zza.getStringExtra("message_id") : stringExtra;
     }
 
     @Nullable
     public final String getMessageType() {
-        return this.zza.getStringExtra(Constants.MessagePayloadKeys.MESSAGE_TYPE);
+        return this.zza.getStringExtra("message_type");
     }
 
     public final long getSentTime() {
         Bundle extras = this.zza.getExtras();
-        Object obj = extras != null ? extras.get(Constants.MessagePayloadKeys.SENT_TIME) : null;
+        Object obj = extras != null ? extras.get("google.sent_time") : null;
         if (obj instanceof Long) {
             return ((Long) obj).longValue();
         }
@@ -137,7 +135,7 @@ public final class CloudMessage extends AbstractSafeParcelable {
 
     public final int getTtl() {
         Bundle extras = this.zza.getExtras();
-        Object obj = extras != null ? extras.get(Constants.MessagePayloadKeys.TTL) : null;
+        Object obj = extras != null ? extras.get("google.ttl") : null;
         if (obj instanceof Integer) {
             return ((Integer) obj).intValue();
         }
@@ -157,26 +155,26 @@ public final class CloudMessage extends AbstractSafeParcelable {
     }
 
     public final int getOriginalPriority() {
-        String stringExtra = this.zza.getStringExtra(Constants.MessagePayloadKeys.ORIGINAL_PRIORITY);
+        String stringExtra = this.zza.getStringExtra("google.original_priority");
         if (stringExtra == null) {
-            stringExtra = this.zza.getStringExtra(Constants.MessagePayloadKeys.PRIORITY_V19);
+            stringExtra = this.zza.getStringExtra("google.priority");
         }
         return zza(stringExtra);
     }
 
     public final int getPriority() {
-        String stringExtra = this.zza.getStringExtra(Constants.MessagePayloadKeys.DELIVERED_PRIORITY);
+        String stringExtra = this.zza.getStringExtra("google.delivered_priority");
         if (stringExtra == null) {
-            if ("1".equals(this.zza.getStringExtra(Constants.MessagePayloadKeys.PRIORITY_REDUCED_V19))) {
+            if ("1".equals(this.zza.getStringExtra("google.priority_reduced"))) {
                 return 2;
             }
-            stringExtra = this.zza.getStringExtra(Constants.MessagePayloadKeys.PRIORITY_V19);
+            stringExtra = this.zza.getStringExtra("google.priority");
         }
         return zza(stringExtra);
     }
 
     private static int zza(String str) {
-        if (PushMessage.PRIORITY_HIGH.equals(str)) {
+        if ("high".equals(str)) {
             return 1;
         }
         return "normal".equals(str) ? 2 : 0;

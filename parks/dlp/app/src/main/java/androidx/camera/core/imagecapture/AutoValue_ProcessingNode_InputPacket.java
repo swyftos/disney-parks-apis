@@ -2,7 +2,7 @@ package androidx.camera.core.imagecapture;
 
 import androidx.camera.core.ImageProxy;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class AutoValue_ProcessingNode_InputPacket extends ProcessingNode.InputPacket {
     private final ImageProxy imageProxy;
     private final ProcessingRequest processingRequest;

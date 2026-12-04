@@ -1,13 +1,17 @@
 package androidx.webkit.internal;
 
-import androidx.media3.common.MimeTypes;
-import coil3.svg.internal.UtilsKt;
-import com.amazonaws.services.p017s3.util.Mimetypes;
-import com.google.common.base.Ascii;
-import com.rnmaps.maps.MapModule;
+import androidx.media3.ui.DefaultTimeBar;
+import androidx.profileinstaller.ProfileVersion;
+import androidx.work.impl.WorkDatabaseVersions;
+import androidx.work.impl.WorkManagerImpl;
+import ch.qos.logback.core.CoreConstants;
+import ch.qos.logback.core.net.SyslogConstants;
+import com.amazonaws.services.s3.util.Mimetypes;
+import com.bumptech.glide.integration.webp.WebpHeaderParser;
+import com.contentsquare.android.api.Currencies;
 import java.net.URLConnection;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 abstract class MimeUtil {
     public static String getMimeFromFileName(String str) {
         if (str == null) {
@@ -50,7 +54,7 @@ abstract class MimeUtil {
                 b = !lowerCase.equals("ico") ? (byte) -1 : (byte) 6;
                 break;
             case 105441:
-                b = !lowerCase.equals(MapModule.SNAPSHOT_FORMAT_JPG) ? (byte) -1 : (byte) 7;
+                b = !lowerCase.equals("jpg") ? (byte) -1 : (byte) 7;
                 break;
             case 106458:
                 b = !lowerCase.equals("m4a") ? (byte) -1 : (byte) 8;
@@ -62,67 +66,67 @@ abstract class MimeUtil {
                 b = !lowerCase.equals("mht") ? (byte) -1 : (byte) 10;
                 break;
             case 108150:
-                b = !lowerCase.equals("mjs") ? (byte) -1 : Ascii.f3535VT;
+                b = !lowerCase.equals("mjs") ? (byte) -1 : (byte) 11;
                 break;
             case 108272:
-                b = !lowerCase.equals("mp3") ? (byte) -1 : Ascii.f3524FF;
+                b = !lowerCase.equals("mp3") ? (byte) -1 : (byte) 12;
                 break;
             case 108273:
-                b = !lowerCase.equals("mp4") ? (byte) -1 : Ascii.f3522CR;
+                b = !lowerCase.equals("mp4") ? (byte) -1 : (byte) 13;
                 break;
             case 108324:
-                b = !lowerCase.equals("mpg") ? (byte) -1 : Ascii.f3532SO;
+                b = !lowerCase.equals("mpg") ? (byte) -1 : (byte) 14;
                 break;
             case 109961:
-                b = !lowerCase.equals("oga") ? (byte) -1 : Ascii.f3531SI;
+                b = !lowerCase.equals("oga") ? (byte) -1 : (byte) 15;
                 break;
             case 109967:
-                b = !lowerCase.equals("ogg") ? (byte) -1 : Ascii.DLE;
+                b = !lowerCase.equals("ogg") ? (byte) -1 : (byte) 16;
                 break;
             case 109973:
                 b = !lowerCase.equals("ogm") ? (byte) -1 : (byte) 17;
                 break;
             case 109982:
-                b = !lowerCase.equals("ogv") ? (byte) -1 : Ascii.DC2;
+                b = !lowerCase.equals("ogv") ? (byte) -1 : (byte) 18;
                 break;
             case 110834:
                 b = !lowerCase.equals("pdf") ? (byte) -1 : (byte) 19;
                 break;
             case 111030:
-                b = !lowerCase.equals("pjp") ? (byte) -1 : Ascii.DC4;
+                b = !lowerCase.equals("pjp") ? (byte) -1 : (byte) 20;
                 break;
             case 111145:
-                b = !lowerCase.equals(MapModule.SNAPSHOT_FORMAT_PNG) ? (byte) -1 : Ascii.NAK;
+                b = !lowerCase.equals("png") ? (byte) -1 : (byte) 21;
                 break;
             case 114276:
-                b = !lowerCase.equals("svg") ? (byte) -1 : Ascii.SYN;
+                b = !lowerCase.equals("svg") ? (byte) -1 : (byte) 22;
                 break;
             case 114791:
-                b = !lowerCase.equals("tgz") ? (byte) -1 : Ascii.ETB;
+                b = !lowerCase.equals("tgz") ? (byte) -1 : (byte) 23;
                 break;
             case 114833:
-                b = !lowerCase.equals("tif") ? (byte) -1 : Ascii.CAN;
+                b = !lowerCase.equals("tif") ? (byte) -1 : (byte) 24;
                 break;
             case 117484:
-                b = !lowerCase.equals("wav") ? (byte) -1 : Ascii.f3523EM;
+                b = !lowerCase.equals("wav") ? (byte) -1 : (byte) 25;
                 break;
             case 118660:
-                b = !lowerCase.equals("xht") ? (byte) -1 : Ascii.SUB;
+                b = !lowerCase.equals("xht") ? (byte) -1 : (byte) 26;
                 break;
             case 118807:
-                b = !lowerCase.equals("xml") ? (byte) -1 : Ascii.ESC;
+                b = !lowerCase.equals("xml") ? (byte) -1 : (byte) 27;
                 break;
             case 120609:
-                b = !lowerCase.equals("zip") ? (byte) -1 : Ascii.f3525FS;
+                b = !lowerCase.equals("zip") ? (byte) -1 : (byte) 28;
                 break;
             case 3000872:
-                b = !lowerCase.equals("apng") ? (byte) -1 : Ascii.f3526GS;
+                b = !lowerCase.equals("apng") ? (byte) -1 : (byte) 29;
                 break;
             case 3145576:
-                b = !lowerCase.equals("flac") ? (byte) -1 : Ascii.f3530RS;
+                b = !lowerCase.equals("flac") ? (byte) -1 : (byte) 30;
                 break;
             case 3213227:
-                b = !lowerCase.equals("html") ? (byte) -1 : Ascii.f3534US;
+                b = !lowerCase.equals("html") ? (byte) -1 : (byte) 31;
                 break;
             case 3259225:
                 b = !lowerCase.equals("jfif") ? (byte) -1 : (byte) 32;
@@ -184,13 +188,13 @@ abstract class MimeUtil {
         }
         switch (b) {
             case 0:
-            case 23:
+            case WorkManagerImpl.MIN_JOB_SCHEDULER_API_LEVEL /* 23 */:
                 return "application/gzip";
             case 1:
             case 11:
                 return "application/javascript";
             case 2:
-                return MimeTypes.IMAGE_BMP;
+                return "image/bmp";
             case 3:
                 return "text/css";
             case 4:
@@ -213,52 +217,52 @@ abstract class MimeUtil {
                 return "audio/x-m4a";
             case 9:
             case 13:
-                return MimeTypes.VIDEO_MP4;
+                return "video/mp4";
             case 10:
             case 46:
                 return "multipart/related";
             case 12:
-                return MimeTypes.AUDIO_MPEG;
+                return "audio/mpeg";
             case 14:
             case 35:
-                return MimeTypes.VIDEO_MPEG;
+                return "video/mpeg";
             case 15:
             case 16:
-            case 36:
-                return MimeTypes.AUDIO_OGG;
-            case 17:
-            case 18:
-                return MimeTypes.VIDEO_OGG;
+            case Currencies.AUD /* 36 */:
+                return "audio/ogg";
+            case WorkDatabaseVersions.VERSION_17 /* 17 */:
+            case WorkDatabaseVersions.VERSION_18 /* 18 */:
+                return "video/ogg";
             case 19:
                 return "application/pdf";
-            case 21:
+            case WebpHeaderParser.MAX_WEBP_HEADER_SIZE /* 21 */:
                 return "image/png";
-            case 22:
+            case WorkManagerImpl.MAX_PRE_JOB_SCHEDULER_API_LEVEL /* 22 */:
             case 38:
-                return UtilsKt.MIME_TYPE_SVG;
+                return "image/svg+xml";
             case 24:
             case 39:
                 return "image/tiff";
             case 25:
-                return MimeTypes.AUDIO_WAV;
-            case 26:
-            case 44:
+                return "audio/wav";
+            case DefaultTimeBar.DEFAULT_TOUCH_TARGET_HEIGHT_DP /* 26 */:
+            case Currencies.BSD /* 44 */:
             case 49:
                 return "application/xhtml+xml";
             case 27:
-                return coil3.content.UtilsKt.MIME_TYPE_XML;
+                return "text/xml";
             case 28:
                 return "application/zip";
             case 29:
                 return "image/apng";
-            case 30:
-                return MimeTypes.AUDIO_FLAC;
-            case 34:
+            case CoreConstants.SECONDS_TO_WAIT_FOR_COMPRESSION_JOBS /* 30 */:
+                return "audio/flac";
+            case ProfileVersion.MAX_SUPPORTED_SDK /* 34 */:
                 return "application/json";
-            case 40:
+            case SyslogConstants.LOG_SYSLOG /* 40 */:
                 return "application/wasm";
             case 41:
-                return MimeTypes.VIDEO_WEBM;
+                return "video/webm";
             case 42:
                 return "image/webp";
             case 43:

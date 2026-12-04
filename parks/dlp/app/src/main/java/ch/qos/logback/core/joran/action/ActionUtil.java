@@ -5,11 +5,11 @@ import ch.qos.logback.core.util.ContextUtil;
 import ch.qos.logback.core.util.OptionHelper;
 import java.util.Properties;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ActionUtil {
 
-    /* JADX INFO: renamed from: ch.qos.logback.core.joran.action.ActionUtil$1 */
-    static /* synthetic */ class C17181 {
+    /* JADX INFO: renamed from: ch.qos.logback.core.joran.action.ActionUtil$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$ch$qos$logback$core$joran$action$ActionUtil$Scope;
 
         static {
@@ -37,7 +37,7 @@ public class ActionUtil {
     }
 
     public static void setProperties(InterpretationContext interpretationContext, Properties properties, Scope scope) {
-        int i = C17181.$SwitchMap$ch$qos$logback$core$joran$action$ActionUtil$Scope[scope.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$ch$qos$logback$core$joran$action$ActionUtil$Scope[scope.ordinal()];
         if (i == 1) {
             interpretationContext.addSubstitutionProperties(properties);
         } else if (i == 2) {
@@ -51,7 +51,7 @@ public class ActionUtil {
     }
 
     public static void setProperty(InterpretationContext interpretationContext, String str, String str2, Scope scope) {
-        int i = C17181.$SwitchMap$ch$qos$logback$core$joran$action$ActionUtil$Scope[scope.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$ch$qos$logback$core$joran$action$ActionUtil$Scope[scope.ordinal()];
         if (i == 1) {
             interpretationContext.addSubstitutionProperty(str, str2);
         } else if (i == 2) {

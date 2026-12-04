@@ -11,7 +11,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final class SingletonConnectivityReceiver {
     private static volatile SingletonConnectivityReceiver instance;
     private final FrameworkConnectivityMonitor frameworkConnectivityMonitor;
@@ -89,11 +89,11 @@ final class SingletonConnectivityReceiver {
         private final GlideSuppliers.GlideSupplier connectivityManager;
         boolean isConnected;
         final ConnectivityMonitor.ConnectivityListener listener;
-        private final ConnectivityManager.NetworkCallback networkCallback = new C23401();
+        private final ConnectivityManager.NetworkCallback networkCallback = new AnonymousClass1();
 
-        /* JADX INFO: renamed from: com.bumptech.glide.manager.SingletonConnectivityReceiver$FrameworkConnectivityMonitorPostApi24$1 */
-        class C23401 extends ConnectivityManager.NetworkCallback {
-            C23401() {
+        /* JADX INFO: renamed from: com.bumptech.glide.manager.SingletonConnectivityReceiver$FrameworkConnectivityMonitorPostApi24$1, reason: invalid class name */
+        class AnonymousClass1 extends ConnectivityManager.NetworkCallback {
+            AnonymousClass1() {
             }
 
             @Override // android.net.ConnectivityManager.NetworkCallback
@@ -110,7 +110,7 @@ final class SingletonConnectivityReceiver {
                 Util.postOnUiThread(new Runnable() { // from class: com.bumptech.glide.manager.SingletonConnectivityReceiver.FrameworkConnectivityMonitorPostApi24.1.1
                     @Override // java.lang.Runnable
                     public void run() {
-                        C23401.this.onConnectivityChange(z);
+                        AnonymousClass1.this.onConnectivityChange(z);
                     }
                 });
             }

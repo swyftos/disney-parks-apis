@@ -5,13 +5,11 @@ import com.airbnb.lottie.model.animatable.AnimatableFloatValue;
 import com.airbnb.lottie.model.animatable.AnimatableValue;
 import com.airbnb.lottie.model.content.PolystarShape;
 import com.airbnb.lottie.parser.moshi.JsonReader;
-import com.facebook.common.callercontext.ContextChain;
-import com.urbanairship.json.JsonPredicate;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 abstract class PolystarShapeParser {
-    private static final JsonReader.Options NAMES = JsonReader.Options.m434of("nm", "sy", "pt", ContextChain.TAG_PRODUCT, "r", JsonPredicate.OR_PREDICATE_TYPE, "os", "ir", "is", "hd", "d");
+    private static final JsonReader.Options NAMES = JsonReader.Options.of("nm", "sy", "pt", "p", "r", "or", "os", "ir", "is", "hd", "d");
 
     static PolystarShape parse(JsonReader jsonReader, LottieComposition lottieComposition, int i) throws IOException {
         boolean zNextBoolean = false;

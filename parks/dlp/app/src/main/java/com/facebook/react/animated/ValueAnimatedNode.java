@@ -1,7 +1,5 @@
 package com.facebook.react.animated;
 
-import androidx.camera.video.AudioStats;
-import androidx.constraintlayout.core.motion.utils.TypedValues;
 import com.facebook.react.bridge.ReadableMap;
 import com.google.android.gms.common.internal.ServiceSpecificExtraArgs;
 import kotlin.Metadata;
@@ -10,8 +8,8 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
-@Metadata(m1835d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0006\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0010\u000e\n\u0000\b\u0010\u0018\u00002\u00020\u0001B\u0013\u0012\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0006\u0010\u000b\u001a\u00020\u0007J\n\u0010\f\u001a\u0004\u0018\u00010\rH\u0016J\u0006\u0010\u000e\u001a\u00020\u000fJ\u0006\u0010\u0010\u001a\u00020\u000fJ\u0006\u0010\u0011\u001a\u00020\u000fJ\u0010\u0010\u0012\u001a\u00020\u000f2\b\u0010\u0013\u001a\u0004\u0018\u00010\nJ\b\u0010\u0014\u001a\u00020\u0015H\u0016R\u0012\u0010\u0006\u001a\u00020\u00078\u0000@\u0000X\u0081\u000e¢\u0006\u0002\n\u0000R\u0012\u0010\b\u001a\u00020\u00078\u0000@\u0000X\u0081\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\t\u001a\u0004\u0018\u00010\nX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u0016"}, m1836d2 = {"Lcom/facebook/react/animated/ValueAnimatedNode;", "Lcom/facebook/react/animated/AnimatedNode;", "config", "Lcom/facebook/react/bridge/ReadableMap;", "<init>", "(Lcom/facebook/react/bridge/ReadableMap;)V", "nodeValue", "", TypedValues.CycleType.S_WAVE_OFFSET, "valueListener", "Lcom/facebook/react/animated/AnimatedNodeValueListener;", "getValue", "getAnimatedObject", "", "flattenOffset", "", "extractOffset", "onValueUpdate", "setValueListener", ServiceSpecificExtraArgs.CastExtraArgs.LISTENER, "prettyPrint", "", "ReactAndroid_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
+@Metadata(d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0006\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0010\u000e\n\u0000\b\u0010\u0018\u00002\u00020\u0001B\u0013\u0012\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0006\u0010\u000b\u001a\u00020\u0007J\n\u0010\f\u001a\u0004\u0018\u00010\rH\u0016J\u0006\u0010\u000e\u001a\u00020\u000fJ\u0006\u0010\u0010\u001a\u00020\u000fJ\u0006\u0010\u0011\u001a\u00020\u000fJ\u0010\u0010\u0012\u001a\u00020\u000f2\b\u0010\u0013\u001a\u0004\u0018\u00010\nJ\b\u0010\u0014\u001a\u00020\u0015H\u0016R\u0012\u0010\u0006\u001a\u00020\u00078\u0000@\u0000X\u0081\u000e¢\u0006\u0002\n\u0000R\u0012\u0010\b\u001a\u00020\u00078\u0000@\u0000X\u0081\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\t\u001a\u0004\u0018\u00010\nX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u0016"}, d2 = {"Lcom/facebook/react/animated/ValueAnimatedNode;", "Lcom/facebook/react/animated/AnimatedNode;", "config", "Lcom/facebook/react/bridge/ReadableMap;", "<init>", "(Lcom/facebook/react/bridge/ReadableMap;)V", "nodeValue", "", "offset", "valueListener", "Lcom/facebook/react/animated/AnimatedNodeValueListener;", "getValue", "getAnimatedObject", "", "flattenOffset", "", "extractOffset", "onValueUpdate", "setValueListener", ServiceSpecificExtraArgs.CastExtraArgs.LISTENER, "prettyPrint", "", "ReactAndroid_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
 public class ValueAnimatedNode extends AnimatedNode {
 
     @JvmField
@@ -23,8 +21,10 @@ public class ValueAnimatedNode extends AnimatedNode {
     @Nullable
     private AnimatedNodeValueListener valueListener;
 
+    /* JADX WARN: Illegal instructions before constructor call */
     public ValueAnimatedNode() {
-        this(null, 1, 0 == true ? 1 : 0);
+        ReadableMap readableMap = null;
+        this(readableMap, 1, readableMap);
     }
 
     @Nullable
@@ -34,7 +34,7 @@ public class ValueAnimatedNode extends AnimatedNode {
 
     public ValueAnimatedNode(@Nullable ReadableMap readableMap) {
         this.nodeValue = readableMap != null ? readableMap.getDouble("value") : Double.NaN;
-        this.offset = readableMap != null ? readableMap.getDouble(TypedValues.CycleType.S_WAVE_OFFSET) : AudioStats.AUDIO_AMPLITUDE_NONE;
+        this.offset = readableMap != null ? readableMap.getDouble("offset") : 0.0d;
     }
 
     public /* synthetic */ ValueAnimatedNode(ReadableMap readableMap, int i, DefaultConstructorMarker defaultConstructorMarker) {
@@ -50,12 +50,12 @@ public class ValueAnimatedNode extends AnimatedNode {
 
     public final void flattenOffset() {
         this.nodeValue += this.offset;
-        this.offset = AudioStats.AUDIO_AMPLITUDE_NONE;
+        this.offset = 0.0d;
     }
 
     public final void extractOffset() {
         this.offset += this.nodeValue;
-        this.nodeValue = AudioStats.AUDIO_AMPLITUDE_NONE;
+        this.nodeValue = 0.0d;
     }
 
     public final void onValueUpdate() {

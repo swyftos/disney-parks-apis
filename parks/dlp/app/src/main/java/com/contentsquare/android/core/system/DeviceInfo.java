@@ -6,17 +6,13 @@ import android.telephony.TelephonyManager;
 import android.util.DisplayMetrics;
 import android.view.WindowManager;
 import android.view.WindowMetrics;
-import androidx.autofill.HintConstants;
-import androidx.exifinterface.media.ExifInterface;
-import androidx.media3.common.MimeTypes;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
-import com.contentsquare.android.core.C2384R;
+import ch.qos.logback.core.CoreConstants;
+import com.amazonaws.services.s3.model.InstructionFileId;
+import com.contentsquare.android.core.R;
 import com.contentsquare.android.core.features.logging.Logger;
 import com.contentsquare.android.core.utils.BuildConfigInstantiable;
 import com.contentsquare.android.core.utils.BuildInformation;
 import com.contentsquare.android.core.utils.BuildInstantiable;
-import com.facebook.fbreact.specs.NativeDeviceInfoSpec;
-import com.google.android.gms.common.internal.ServiceSpecificExtraArgs;
 import java.util.List;
 import java.util.Locale;
 import java.util.TimeZone;
@@ -36,8 +32,8 @@ import org.jetbrains.annotations.Nullable;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* JADX INFO: loaded from: classes2.dex */
-@Metadata(m1835d1 = {"\u0000~\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\b\n\u0002\b\u0004\n\u0002\u0010\u000e\n\u0002\b\b\n\u0002\u0010\u0007\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\u0018\u0000 I2\u00020\u0001:\u0003IJKB?\b\u0007\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0007\u0012\b\b\u0002\u0010\b\u001a\u00020\t\u0012\b\b\u0002\u0010\n\u001a\u00020\u000b\u0012\b\b\u0002\u0010\f\u001a\u00020\r¢\u0006\u0002\u0010\u000eJ\u0006\u0010:\u001a\u00020;J\u000e\u0010<\u001a\u00020;2\u0006\u0010\u0006\u001a\u00020\u0007J\b\u0010=\u001a\u00020\u001bH\u0002J\u000e\u0010>\u001a\u00020\u00162\u0006\u0010?\u001a\u00020\u0016J\u000e\u0010@\u001a\u00020A2\u0006\u0010B\u001a\u00020CJ\n\u0010D\u001a\u0004\u0018\u00010\u001bH\u0002J\b\u0010E\u001a\u00020AH\u0002J\n\u0010F\u001a\u0004\u0018\u00010\u001bH\u0002J\b\u0010G\u001a\u00020\u001bH\u0002J\u0006\u0010H\u001a\u00020;R\u0011\u0010\u000f\u001a\u00020\u00108F¢\u0006\u0006\u001a\u0004\b\u0011\u0010\u0012R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u001e\u0010\u0017\u001a\u00020\u00162\u0006\u0010\u0015\u001a\u00020\u0016@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u0018\u0010\u0019R\u0013\u0010\u001a\u001a\u0004\u0018\u00010\u001b8F¢\u0006\u0006\u001a\u0004\b\u001c\u0010\u001dR\u0013\u0010\u001e\u001a\u0004\u0018\u00010\u001b8F¢\u0006\u0006\u001a\u0004\b\u001f\u0010\u001dR\u0011\u0010 \u001a\u00020\u001b8F¢\u0006\u0006\u001a\u0004\b!\u0010\u001dR\u0011\u0010\"\u001a\u00020\u00168F¢\u0006\u0006\u001a\u0004\b#\u0010\u0019R\u001e\u0010%\u001a\u00020$2\u0006\u0010\u0015\u001a\u00020$@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b&\u0010'R\u0011\u0010(\u001a\u00020)8F¢\u0006\u0006\u001a\u0004\b*\u0010+R\u001e\u0010,\u001a\u00020\u00162\u0006\u0010\u0015\u001a\u00020\u0016@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b-\u0010\u0019R\u000e\u0010.\u001a\u00020/X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u0011\u00100\u001a\u00020\u001b8F¢\u0006\u0006\u001a\u0004\b1\u0010\u001dR\u0011\u00102\u001a\u0002038F¢\u0006\u0006\u001a\u0004\b4\u00105R\u0011\u00106\u001a\u00020\u001b8F¢\u0006\u0006\u001a\u0004\b7\u0010\u001dR\u0011\u00108\u001a\u00020\u001b8F¢\u0006\u0006\u001a\u0004\b9\u0010\u001d¨\u0006L"}, m1836d2 = {"Lcom/contentsquare/android/core/system/DeviceInfo;", "", MimeTypes.BASE_TYPE_APPLICATION, "Landroid/app/Application;", "metrics", "Landroid/util/DisplayMetrics;", "buildInformation", "Lcom/contentsquare/android/core/utils/BuildInformation;", "networkInfoProvider", "Lcom/contentsquare/android/core/system/NetworkInfoProvider;", "buildConfigInstantiable", "Lcom/contentsquare/android/core/utils/BuildConfigInstantiable;", "buildInstantiable", "Lcom/contentsquare/android/core/utils/BuildInstantiable;", "(Landroid/app/Application;Landroid/util/DisplayMetrics;Lcom/contentsquare/android/core/utils/BuildInformation;Lcom/contentsquare/android/core/system/NetworkInfoProvider;Lcom/contentsquare/android/core/utils/BuildConfigInstantiable;Lcom/contentsquare/android/core/utils/BuildInstantiable;)V", "activeConnectionType", "Lcom/contentsquare/android/core/system/ConnectionType;", "getActiveConnectionType", "()Lcom/contentsquare/android/core/system/ConnectionType;", "getBuildInformation", "()Lcom/contentsquare/android/core/utils/BuildInformation;", "<set-?>", "", "deviceHeight", "getDeviceHeight", "()I", "deviceManufacturer", "", "getDeviceManufacturer", "()Ljava/lang/String;", "deviceModel", "getDeviceModel", "deviceOs", "getDeviceOs", "deviceOsApi", "getDeviceOsApi", "", "deviceScale", "getDeviceScale", "()F", "deviceType", "Lcom/contentsquare/android/core/system/DeviceInfo$DeviceType;", "getDeviceType", "()Lcom/contentsquare/android/core/system/DeviceInfo$DeviceType;", "deviceWidth", "getDeviceWidth", "logger", "Lcom/contentsquare/android/core/features/logging/Logger;", "networkOperator", "getNetworkOperator", "screenOrientation", "Lcom/contentsquare/android/core/system/DeviceInfo$Orientation;", "getScreenOrientation", "()Lcom/contentsquare/android/core/system/DeviceInfo$Orientation;", "userLanguage", "getUserLanguage", "userTimezone", "getUserTimezone", "deviceResolutionJson", "Lorg/json/JSONObject;", "getVersionOrigin", "parseOsReleaseVersion", "pixelsToDp", "pixels", "registerOnNetworkStateChangedListener", "", ServiceSpecificExtraArgs.CastExtraArgs.LISTENER, "Lcom/contentsquare/android/core/system/OnNetworkStateChangeListener;", "resolveDeviceModel", "resolveDeviceResolution", "resolveManufacturer", "resolveNetworkOperatorName", "typeOrigin", "Companion", "DeviceType", ExifInterface.TAG_ORIENTATION, "core_release"}, m1837k = 1, m1838mv = {1, 8, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@Metadata(d1 = {"\u0000~\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\b\n\u0002\b\u0004\n\u0002\u0010\u000e\n\u0002\b\b\n\u0002\u0010\u0007\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\u0018\u0000 I2\u00020\u0001:\u0003IJKB?\b\u0007\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0007\u0012\b\b\u0002\u0010\b\u001a\u00020\t\u0012\b\b\u0002\u0010\n\u001a\u00020\u000b\u0012\b\b\u0002\u0010\f\u001a\u00020\r¢\u0006\u0002\u0010\u000eJ\u0006\u0010:\u001a\u00020;J\u000e\u0010<\u001a\u00020;2\u0006\u0010\u0006\u001a\u00020\u0007J\b\u0010=\u001a\u00020\u001bH\u0002J\u000e\u0010>\u001a\u00020\u00162\u0006\u0010?\u001a\u00020\u0016J\u000e\u0010@\u001a\u00020A2\u0006\u0010B\u001a\u00020CJ\n\u0010D\u001a\u0004\u0018\u00010\u001bH\u0002J\b\u0010E\u001a\u00020AH\u0002J\n\u0010F\u001a\u0004\u0018\u00010\u001bH\u0002J\b\u0010G\u001a\u00020\u001bH\u0002J\u0006\u0010H\u001a\u00020;R\u0011\u0010\u000f\u001a\u00020\u00108F¢\u0006\u0006\u001a\u0004\b\u0011\u0010\u0012R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u001e\u0010\u0017\u001a\u00020\u00162\u0006\u0010\u0015\u001a\u00020\u0016@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u0018\u0010\u0019R\u0013\u0010\u001a\u001a\u0004\u0018\u00010\u001b8F¢\u0006\u0006\u001a\u0004\b\u001c\u0010\u001dR\u0013\u0010\u001e\u001a\u0004\u0018\u00010\u001b8F¢\u0006\u0006\u001a\u0004\b\u001f\u0010\u001dR\u0011\u0010 \u001a\u00020\u001b8F¢\u0006\u0006\u001a\u0004\b!\u0010\u001dR\u0011\u0010\"\u001a\u00020\u00168F¢\u0006\u0006\u001a\u0004\b#\u0010\u0019R\u001e\u0010%\u001a\u00020$2\u0006\u0010\u0015\u001a\u00020$@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b&\u0010'R\u0011\u0010(\u001a\u00020)8F¢\u0006\u0006\u001a\u0004\b*\u0010+R\u001e\u0010,\u001a\u00020\u00162\u0006\u0010\u0015\u001a\u00020\u0016@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b-\u0010\u0019R\u000e\u0010.\u001a\u00020/X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u0011\u00100\u001a\u00020\u001b8F¢\u0006\u0006\u001a\u0004\b1\u0010\u001dR\u0011\u00102\u001a\u0002038F¢\u0006\u0006\u001a\u0004\b4\u00105R\u0011\u00106\u001a\u00020\u001b8F¢\u0006\u0006\u001a\u0004\b7\u0010\u001dR\u0011\u00108\u001a\u00020\u001b8F¢\u0006\u0006\u001a\u0004\b9\u0010\u001d¨\u0006L"}, d2 = {"Lcom/contentsquare/android/core/system/DeviceInfo;", "", "application", "Landroid/app/Application;", "metrics", "Landroid/util/DisplayMetrics;", "buildInformation", "Lcom/contentsquare/android/core/utils/BuildInformation;", "networkInfoProvider", "Lcom/contentsquare/android/core/system/NetworkInfoProvider;", "buildConfigInstantiable", "Lcom/contentsquare/android/core/utils/BuildConfigInstantiable;", "buildInstantiable", "Lcom/contentsquare/android/core/utils/BuildInstantiable;", "(Landroid/app/Application;Landroid/util/DisplayMetrics;Lcom/contentsquare/android/core/utils/BuildInformation;Lcom/contentsquare/android/core/system/NetworkInfoProvider;Lcom/contentsquare/android/core/utils/BuildConfigInstantiable;Lcom/contentsquare/android/core/utils/BuildInstantiable;)V", "activeConnectionType", "Lcom/contentsquare/android/core/system/ConnectionType;", "getActiveConnectionType", "()Lcom/contentsquare/android/core/system/ConnectionType;", "getBuildInformation", "()Lcom/contentsquare/android/core/utils/BuildInformation;", "<set-?>", "", "deviceHeight", "getDeviceHeight", "()I", "deviceManufacturer", "", "getDeviceManufacturer", "()Ljava/lang/String;", "deviceModel", "getDeviceModel", "deviceOs", "getDeviceOs", "deviceOsApi", "getDeviceOsApi", "", "deviceScale", "getDeviceScale", "()F", "deviceType", "Lcom/contentsquare/android/core/system/DeviceInfo$DeviceType;", "getDeviceType", "()Lcom/contentsquare/android/core/system/DeviceInfo$DeviceType;", "deviceWidth", "getDeviceWidth", "logger", "Lcom/contentsquare/android/core/features/logging/Logger;", "networkOperator", "getNetworkOperator", "screenOrientation", "Lcom/contentsquare/android/core/system/DeviceInfo$Orientation;", "getScreenOrientation", "()Lcom/contentsquare/android/core/system/DeviceInfo$Orientation;", "userLanguage", "getUserLanguage", "userTimezone", "getUserTimezone", "deviceResolutionJson", "Lorg/json/JSONObject;", "getVersionOrigin", "parseOsReleaseVersion", "pixelsToDp", "pixels", "registerOnNetworkStateChangedListener", "", "listener", "Lcom/contentsquare/android/core/system/OnNetworkStateChangeListener;", "resolveDeviceModel", "resolveDeviceResolution", "resolveManufacturer", "resolveNetworkOperatorName", "typeOrigin", "Companion", "DeviceType", "Orientation", "core_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nDeviceInfo.kt\nKotlin\n*S Kotlin\n*F\n+ 1 DeviceInfo.kt\ncom/contentsquare/android/core/system/DeviceInfo\n+ 2 Strings.kt\nkotlin/text/StringsKt__StringsKt\n+ 3 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,360:1\n107#2:361\n79#2,22:362\n1#3:384\n*S KotlinDebug\n*F\n+ 1 DeviceInfo.kt\ncom/contentsquare/android/core/system/DeviceInfo\n*L\n220#1:361\n220#1:362,22\n*E\n"})
 public final class DeviceInfo {
 
@@ -108,7 +104,7 @@ public final class DeviceInfo {
     @NotNull
     private final NetworkInfoProvider networkInfoProvider;
 
-    @Metadata(m1835d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0000\n\u0002\u0010\b\n\u0002\b\u0006\b\u0086\u0001\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\u000f\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006j\u0002\b\u0007j\u0002\b\b¨\u0006\t"}, m1836d2 = {"Lcom/contentsquare/android/core/system/DeviceInfo$DeviceType;", "", "value", "", "(Ljava/lang/String;II)V", "getValue", "()I", "PHONE", "TABLET", "core_release"}, m1837k = 1, m1838mv = {1, 8, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0000\n\u0002\u0010\b\n\u0002\b\u0006\b\u0086\u0001\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\u000f\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006j\u0002\b\u0007j\u0002\b\b¨\u0006\t"}, d2 = {"Lcom/contentsquare/android/core/system/DeviceInfo$DeviceType;", "", "value", "", "(Ljava/lang/String;II)V", "getValue", "()I", "PHONE", "TABLET", "core_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
     public enum DeviceType {
         PHONE(4),
         TABLET(5);
@@ -124,7 +120,7 @@ public final class DeviceInfo {
         }
     }
 
-    @Metadata(m1835d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0000\n\u0002\u0010\b\n\u0002\b\u0006\b\u0086\u0001\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\u000f\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006j\u0002\b\u0007j\u0002\b\b¨\u0006\t"}, m1836d2 = {"Lcom/contentsquare/android/core/system/DeviceInfo$Orientation;", "", "value", "", "(Ljava/lang/String;II)V", "getValue", "()I", "PORTRAIT", "LANDSCAPE", "core_release"}, m1837k = 1, m1838mv = {1, 8, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0000\n\u0002\u0010\b\n\u0002\b\u0006\b\u0086\u0001\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\u000f\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006j\u0002\b\u0007j\u0002\b\b¨\u0006\t"}, d2 = {"Lcom/contentsquare/android/core/system/DeviceInfo$Orientation;", "", "value", "", "(Ljava/lang/String;II)V", "getValue", "()I", "PORTRAIT", "LANDSCAPE", "core_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
     public enum Orientation {
         PORTRAIT(0),
         LANDSCAPE(1);
@@ -142,20 +138,19 @@ public final class DeviceInfo {
 
     /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
     @JvmOverloads
-    public DeviceInfo(Application application, DisplayMetrics metrics) {
-        this(application, metrics, null, null, null, null, 60, null);
+    public DeviceInfo(Application application, DisplayMetrics displayMetrics) {
+        this(application, displayMetrics, null, null, null, null, 60, null);
         Intrinsics.checkNotNullParameter(application, "application");
-        Intrinsics.checkNotNullParameter(metrics, "metrics");
+        Intrinsics.checkNotNullParameter(displayMetrics, "metrics");
     }
 
     private final String parseOsReleaseVersion() {
         Object obj = null;
-        List list = SequencesKt.toList(SequencesKt.map(Regex.findAll$default(new Regex("^[0-9]*|\\.[0-9]*"), new Regex("^\\.").replaceFirst(this.buildInstantiable.getOsReleaseVersion(), "0."), 0, 2, null), new Function1<MatchResult, String>() { // from class: com.contentsquare.android.core.system.DeviceInfo$parseOsReleaseVersion$matches$1
-            @Override // kotlin.jvm.functions.Function1
+        List list = SequencesKt.toList(SequencesKt.map(Regex.findAll$default(new Regex("^[0-9]*|\\.[0-9]*"), new Regex("^\\.").replaceFirst(this.buildInstantiable.getOsReleaseVersion(), "0."), 0, 2, (Object) null), new Function1<MatchResult, String>() { // from class: com.contentsquare.android.core.system.DeviceInfo$parseOsReleaseVersion$matches$1
             @NotNull
-            public final String invoke(MatchResult it) {
-                Intrinsics.checkNotNullParameter(it, "it");
-                return StringsKt.replace$default(it.getValue(), InstructionFileId.DOT, "", false, 4, (Object) null);
+            public final String invoke(MatchResult matchResult) {
+                Intrinsics.checkNotNullParameter(matchResult, "it");
+                return StringsKt.replace$default(matchResult.getValue(), InstructionFileId.DOT, "", false, 4, (Object) null);
             }
         }));
         Object orNull = CollectionsKt.getOrNull(list, 0);
@@ -182,7 +177,7 @@ public final class DeviceInfo {
             obj = orNull3;
         }
         String str6 = (String) obj;
-        return str2 + '.' + str4 + '.' + (str6 != null ? str6 : "0");
+        return str2 + CoreConstants.DOT + str4 + CoreConstants.DOT + (str6 != null ? str6 : "0");
     }
 
     private final String resolveDeviceModel() {
@@ -205,7 +200,7 @@ public final class DeviceInfo {
             int i = 0;
             boolean z = false;
             while (i <= length) {
-                boolean z2 = Intrinsics.compare((int) strSubstring.charAt(!z ? i : length), 32) <= 0;
+                boolean z2 = Intrinsics.compare(strSubstring.charAt(!z ? i : length), 32) <= 0;
                 if (z) {
                     if (!z2) {
                         break;
@@ -268,7 +263,7 @@ public final class DeviceInfo {
             density = displayMetrics.density;
             this.deviceScale = density;
         }
-        this.logger.m827d("DeviceWidth: " + this.deviceHeight + "  DeviceHeight: " + this.deviceWidth + "  DeviceScale: " + this.deviceScale);
+        this.logger.d("DeviceWidth: " + this.deviceHeight + "  DeviceHeight: " + this.deviceWidth + "  DeviceScale: " + this.deviceScale);
     }
 
     private final String resolveManufacturer() {
@@ -292,7 +287,7 @@ public final class DeviceInfo {
     }
 
     private final String resolveNetworkOperatorName() {
-        TelephonyManager telephonyManager = (TelephonyManager) this.application.getSystemService(HintConstants.AUTOFILL_HINT_PHONE);
+        TelephonyManager telephonyManager = (TelephonyManager) this.application.getSystemService("phone");
         String networkOperatorName = telephonyManager != null ? telephonyManager.getNetworkOperatorName() : null;
         return networkOperatorName == null ? "" : networkOperatorName;
     }
@@ -302,10 +297,10 @@ public final class DeviceInfo {
         JSONObject jSONObject = new JSONObject();
         try {
             jSONObject.put(WIDTH, pixelsToDp(this.deviceWidth));
-            jSONObject.put("h", pixelsToDp(this.deviceHeight));
+            jSONObject.put(HEIGHT, pixelsToDp(this.deviceHeight));
             jSONObject.put("d", this.deviceScale);
         } catch (JSONException e) {
-            this.logger.m830e(e, "Failed to process device resolution for bundle.");
+            this.logger.e(e, "Failed to process device resolution for bundle.");
         }
         return jSONObject;
     }
@@ -349,7 +344,7 @@ public final class DeviceInfo {
 
     @NotNull
     public final DeviceType getDeviceType() {
-        return this.application.getResources().getBoolean(C2384R.bool.contentsquare_isTablet) ? DeviceType.TABLET : DeviceType.PHONE;
+        return this.application.getResources().getBoolean(R.bool.contentsquare_isTablet) ? DeviceType.TABLET : DeviceType.PHONE;
     }
 
     public final int getDeviceWidth() {
@@ -387,10 +382,10 @@ public final class DeviceInfo {
         try {
             jSONObject.put(LABEL_SDK_VERSION, buildInformation.getSdkVersion());
             jSONObject.put(LABEL_SDK_BUILD, buildInformation.getSdkBuild());
-            jSONObject.put("av", buildInformation.getApplicationVersion());
+            jSONObject.put(LABEL_APP_VERSION, buildInformation.getApplicationVersion());
             jSONObject.put(LABEL_APP_BUILD_NUMBER, buildInformation.getApplicationVersionCode());
         } catch (JSONException e) {
-            this.logger.m830e(e, "Failed to get json version Origin for DeviceInfo.");
+            this.logger.e(e, "Failed to get json version Origin for DeviceInfo.");
         }
         return jSONObject;
     }
@@ -408,60 +403,60 @@ public final class DeviceInfo {
     public final JSONObject typeOrigin() {
         JSONObject jSONObject = new JSONObject();
         try {
-            jSONObject.put("sf", this.buildConfigInstantiable.isDebug() ? ANDROID_SDK_DEBUG : "release");
+            jSONObject.put(BATCH_SDK_FLAVOR, this.buildConfigInstantiable.isDebug() ? ANDROID_SDK_DEBUG : "release");
             jSONObject.put(BATCH_APP_NAME, this.buildInformation.getApplicationName());
-            jSONObject.put("st", ANDROID_SDK_IDENTIFIER);
+            jSONObject.put(BATCH_SDK_TYPE, ANDROID_SDK_IDENTIFIER);
         } catch (JSONException e) {
-            this.logger.m830e(e, "Failed to get Type Origin json for event.");
+            this.logger.e(e, "Failed to get Type Origin json for event.");
         }
         return jSONObject;
     }
 
     /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
     @JvmOverloads
-    public DeviceInfo(Application application, DisplayMetrics metrics, BuildInformation buildInformation) {
-        this(application, metrics, buildInformation, null, null, null, 56, null);
+    public DeviceInfo(Application application, DisplayMetrics displayMetrics, BuildInformation buildInformation) {
+        this(application, displayMetrics, buildInformation, null, null, null, 56, null);
         Intrinsics.checkNotNullParameter(application, "application");
-        Intrinsics.checkNotNullParameter(metrics, "metrics");
+        Intrinsics.checkNotNullParameter(displayMetrics, "metrics");
         Intrinsics.checkNotNullParameter(buildInformation, "buildInformation");
     }
 
     /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
     @JvmOverloads
-    public DeviceInfo(Application application, DisplayMetrics metrics, BuildInformation buildInformation, NetworkInfoProvider networkInfoProvider) {
-        this(application, metrics, buildInformation, networkInfoProvider, null, null, 48, null);
+    public DeviceInfo(Application application, DisplayMetrics displayMetrics, BuildInformation buildInformation, NetworkInfoProvider networkInfoProvider) {
+        this(application, displayMetrics, buildInformation, networkInfoProvider, null, null, 48, null);
         Intrinsics.checkNotNullParameter(application, "application");
-        Intrinsics.checkNotNullParameter(metrics, "metrics");
+        Intrinsics.checkNotNullParameter(displayMetrics, "metrics");
         Intrinsics.checkNotNullParameter(buildInformation, "buildInformation");
         Intrinsics.checkNotNullParameter(networkInfoProvider, "networkInfoProvider");
     }
 
     /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
     @JvmOverloads
-    public DeviceInfo(Application application, DisplayMetrics metrics, BuildInformation buildInformation, NetworkInfoProvider networkInfoProvider, BuildConfigInstantiable buildConfigInstantiable) {
-        this(application, metrics, buildInformation, networkInfoProvider, buildConfigInstantiable, null, 32, null);
+    public DeviceInfo(Application application, DisplayMetrics displayMetrics, BuildInformation buildInformation, NetworkInfoProvider networkInfoProvider, BuildConfigInstantiable buildConfigInstantiable) {
+        this(application, displayMetrics, buildInformation, networkInfoProvider, buildConfigInstantiable, null, 32, null);
         Intrinsics.checkNotNullParameter(application, "application");
-        Intrinsics.checkNotNullParameter(metrics, "metrics");
+        Intrinsics.checkNotNullParameter(displayMetrics, "metrics");
         Intrinsics.checkNotNullParameter(buildInformation, "buildInformation");
         Intrinsics.checkNotNullParameter(networkInfoProvider, "networkInfoProvider");
         Intrinsics.checkNotNullParameter(buildConfigInstantiable, "buildConfigInstantiable");
     }
 
     @JvmOverloads
-    public DeviceInfo(Application application, DisplayMetrics metrics, BuildInformation buildInformation, NetworkInfoProvider networkInfoProvider, BuildConfigInstantiable buildConfigInstantiable, BuildInstantiable buildInstantiable) {
+    public DeviceInfo(Application application, DisplayMetrics displayMetrics, BuildInformation buildInformation, NetworkInfoProvider networkInfoProvider, BuildConfigInstantiable buildConfigInstantiable, BuildInstantiable buildInstantiable) {
         Intrinsics.checkNotNullParameter(application, "application");
-        Intrinsics.checkNotNullParameter(metrics, "metrics");
+        Intrinsics.checkNotNullParameter(displayMetrics, "metrics");
         Intrinsics.checkNotNullParameter(buildInformation, "buildInformation");
         Intrinsics.checkNotNullParameter(networkInfoProvider, "networkInfoProvider");
         Intrinsics.checkNotNullParameter(buildConfigInstantiable, "buildConfigInstantiable");
         Intrinsics.checkNotNullParameter(buildInstantiable, "buildInstantiable");
         this.application = application;
-        this.metrics = metrics;
+        this.metrics = displayMetrics;
         this.buildInformation = buildInformation;
         this.networkInfoProvider = networkInfoProvider;
         this.buildConfigInstantiable = buildConfigInstantiable;
         this.buildInstantiable = buildInstantiable;
-        this.logger = new Logger(NativeDeviceInfoSpec.NAME);
+        this.logger = new Logger("DeviceInfo");
         resolveDeviceResolution();
     }
 

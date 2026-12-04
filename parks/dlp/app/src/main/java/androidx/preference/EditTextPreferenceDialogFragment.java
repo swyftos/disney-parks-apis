@@ -6,8 +6,9 @@ import android.widget.EditText;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
+import ch.qos.logback.core.joran.action.Action;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @Deprecated
 public class EditTextPreferenceDialogFragment extends PreferenceDialogFragment {
     private EditText mEditText;
@@ -28,7 +29,7 @@ public class EditTextPreferenceDialogFragment extends PreferenceDialogFragment {
     public static EditTextPreferenceDialogFragment newInstance(String str) {
         EditTextPreferenceDialogFragment editTextPreferenceDialogFragment = new EditTextPreferenceDialogFragment();
         Bundle bundle = new Bundle(1);
-        bundle.putString("key", str);
+        bundle.putString(Action.KEY_ATTRIBUTE, str);
         editTextPreferenceDialogFragment.setArguments(bundle);
         return editTextPreferenceDialogFragment;
     }

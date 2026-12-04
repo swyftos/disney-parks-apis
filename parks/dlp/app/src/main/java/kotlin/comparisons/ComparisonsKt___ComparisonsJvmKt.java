@@ -4,35 +4,34 @@ import kotlin.SinceKotlin;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: Access modifiers changed from: package-private */
-/* JADX INFO: loaded from: classes4.dex */
-public abstract class ComparisonsKt___ComparisonsJvmKt extends ComparisonsKt__ComparisonsKt {
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+abstract class ComparisonsKt___ComparisonsJvmKt extends ComparisonsKt__ComparisonsKt {
     @SinceKotlin(version = "1.1")
     @NotNull
-    public static <T extends Comparable<? super T>> T maxOf(@NotNull T a2, @NotNull T b) {
-        Intrinsics.checkNotNullParameter(a2, "a");
+    public static <T extends Comparable<? super T>> T maxOf(@NotNull T a, @NotNull T b) {
+        Intrinsics.checkNotNullParameter(a, "a");
         Intrinsics.checkNotNullParameter(b, "b");
-        return a2.compareTo(b) >= 0 ? a2 : b;
+        return a.compareTo(b) >= 0 ? a : b;
     }
 
     @SinceKotlin(version = "1.1")
     @NotNull
-    public static final <T extends Comparable<? super T>> T maxOf(@NotNull T a2, @NotNull T b, @NotNull T c) {
-        Intrinsics.checkNotNullParameter(a2, "a");
+    public static final <T extends Comparable<? super T>> T maxOf(@NotNull T a, @NotNull T b, @NotNull T c) {
+        Intrinsics.checkNotNullParameter(a, "a");
         Intrinsics.checkNotNullParameter(b, "b");
         Intrinsics.checkNotNullParameter(c, "c");
-        return (T) ComparisonsKt.maxOf(a2, ComparisonsKt.maxOf(b, c));
+        return (T) ComparisonsKt.maxOf(a, ComparisonsKt.maxOf(b, c));
     }
 
     @SinceKotlin(version = "1.4")
     @NotNull
-    public static final <T extends Comparable<? super T>> T maxOf(@NotNull T a2, @NotNull T... other) {
-        Intrinsics.checkNotNullParameter(a2, "a");
+    public static final <T extends Comparable<? super T>> T maxOf(@NotNull T a, @NotNull T... other) {
+        Intrinsics.checkNotNullParameter(a, "a");
         Intrinsics.checkNotNullParameter(other, "other");
         for (T t : other) {
-            a2 = (T) ComparisonsKt.maxOf(a2, t);
+            a = (T) ComparisonsKt.maxOf(a, t);
         }
-        return a2;
+        return a;
     }
 
     @SinceKotlin(version = "1.4")
@@ -91,30 +90,30 @@ public abstract class ComparisonsKt___ComparisonsJvmKt extends ComparisonsKt__Co
 
     @SinceKotlin(version = "1.1")
     @NotNull
-    public static <T extends Comparable<? super T>> T minOf(@NotNull T a2, @NotNull T b) {
-        Intrinsics.checkNotNullParameter(a2, "a");
+    public static <T extends Comparable<? super T>> T minOf(@NotNull T a, @NotNull T b) {
+        Intrinsics.checkNotNullParameter(a, "a");
         Intrinsics.checkNotNullParameter(b, "b");
-        return a2.compareTo(b) <= 0 ? a2 : b;
+        return a.compareTo(b) <= 0 ? a : b;
     }
 
     @SinceKotlin(version = "1.1")
     @NotNull
-    public static final <T extends Comparable<? super T>> T minOf(@NotNull T a2, @NotNull T b, @NotNull T c) {
-        Intrinsics.checkNotNullParameter(a2, "a");
+    public static final <T extends Comparable<? super T>> T minOf(@NotNull T a, @NotNull T b, @NotNull T c) {
+        Intrinsics.checkNotNullParameter(a, "a");
         Intrinsics.checkNotNullParameter(b, "b");
         Intrinsics.checkNotNullParameter(c, "c");
-        return (T) ComparisonsKt.minOf(a2, ComparisonsKt.minOf(b, c));
+        return (T) ComparisonsKt.minOf(a, ComparisonsKt.minOf(b, c));
     }
 
     @SinceKotlin(version = "1.4")
     @NotNull
-    public static final <T extends Comparable<? super T>> T minOf(@NotNull T a2, @NotNull T... other) {
-        Intrinsics.checkNotNullParameter(a2, "a");
+    public static final <T extends Comparable<? super T>> T minOf(@NotNull T a, @NotNull T... other) {
+        Intrinsics.checkNotNullParameter(a, "a");
         Intrinsics.checkNotNullParameter(other, "other");
         for (T t : other) {
-            a2 = (T) ComparisonsKt.minOf(a2, t);
+            a = (T) ComparisonsKt.minOf(a, t);
         }
-        return a2;
+        return a;
     }
 
     @SinceKotlin(version = "1.4")

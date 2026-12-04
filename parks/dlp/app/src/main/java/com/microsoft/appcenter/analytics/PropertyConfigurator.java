@@ -12,7 +12,7 @@ import com.microsoft.appcenter.utils.context.UserIdContext;
 import java.util.Date;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class PropertyConfigurator extends AbstractChannelListener {
     private String mAppLocale;
     private String mAppName;

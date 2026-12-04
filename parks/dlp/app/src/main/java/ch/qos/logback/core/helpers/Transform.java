@@ -2,7 +2,7 @@ package ch.qos.logback.core.helpers;
 
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class Transform {
     private static final int CDATA_END_LEN = 3;
     private static final Pattern UNSAFE_XML_CHARS = Pattern.compile("[\u0000-\b\u000b\f\u000e-\u001f<>&'\"]");

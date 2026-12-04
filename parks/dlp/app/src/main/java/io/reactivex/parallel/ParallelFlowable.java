@@ -43,11 +43,12 @@ import io.reactivex.plugins.RxJavaPlugins;
 import java.util.Comparator;
 import java.util.List;
 import java.util.concurrent.Callable;
+import kotlin.jvm.internal.IntCompanionObject;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class ParallelFlowable<T> {
     public abstract int parallelism();
 
@@ -87,8 +88,7 @@ public abstract class ParallelFlowable<T> {
 
     @CheckReturnValue
     @NonNull
-    /* JADX INFO: renamed from: as */
-    public final <R> R m1830as(@NonNull ParallelFlowableConverter<T, R> parallelFlowableConverter) {
+    public final <R> R as(@NonNull ParallelFlowableConverter<T, R> parallelFlowableConverter) {
         return (R) ((ParallelFlowableConverter) ObjectHelper.requireNonNull(parallelFlowableConverter, "converter is null")).apply(this);
     }
 
@@ -345,8 +345,7 @@ public abstract class ParallelFlowable<T> {
 
     @CheckReturnValue
     @NonNull
-    /* JADX INFO: renamed from: to */
-    public final <U> U m1831to(@NonNull Function<? super ParallelFlowable<T>, U> function) {
+    public final <U> U to(@NonNull Function<? super ParallelFlowable<T>, U> function) {
         try {
             return (U) ((Function) ObjectHelper.requireNonNull(function, "converter is null")).apply(this);
         } catch (Throwable th) {
@@ -364,13 +363,13 @@ public abstract class ParallelFlowable<T> {
     @CheckReturnValue
     @NonNull
     public final <R> ParallelFlowable<R> flatMap(@NonNull Function<? super T, ? extends Publisher<? extends R>> function) {
-        return flatMap(function, false, Integer.MAX_VALUE, Flowable.bufferSize());
+        return flatMap(function, false, IntCompanionObject.MAX_VALUE, Flowable.bufferSize());
     }
 
     @CheckReturnValue
     @NonNull
     public final <R> ParallelFlowable<R> flatMap(@NonNull Function<? super T, ? extends Publisher<? extends R>> function, boolean z) {
-        return flatMap(function, z, Integer.MAX_VALUE, Flowable.bufferSize());
+        return flatMap(function, z, IntCompanionObject.MAX_VALUE, Flowable.bufferSize());
     }
 
     @CheckReturnValue

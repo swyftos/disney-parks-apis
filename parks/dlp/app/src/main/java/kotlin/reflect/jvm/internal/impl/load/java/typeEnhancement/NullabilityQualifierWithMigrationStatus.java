@@ -1,12 +1,11 @@
 package kotlin.reflect.jvm.internal.impl.load.java.typeEnhancement;
 
-import ch.qos.logback.core.CoreConstants;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class NullabilityQualifierWithMigrationStatus {
     private final boolean isForWarningOnly;
     private final NullabilityQualifier qualifier;
@@ -22,9 +21,9 @@ public final class NullabilityQualifierWithMigrationStatus {
     }
 
     @NotNull
-    public final NullabilityQualifierWithMigrationStatus copy(@NotNull NullabilityQualifier qualifier, boolean z) {
-        Intrinsics.checkNotNullParameter(qualifier, "qualifier");
-        return new NullabilityQualifierWithMigrationStatus(qualifier, z);
+    public final NullabilityQualifierWithMigrationStatus copy(@NotNull NullabilityQualifier nullabilityQualifier, boolean z) {
+        Intrinsics.checkNotNullParameter(nullabilityQualifier, "qualifier");
+        return new NullabilityQualifierWithMigrationStatus(nullabilityQualifier, z);
     }
 
     public boolean equals(@Nullable Object obj) {
@@ -44,12 +43,12 @@ public final class NullabilityQualifierWithMigrationStatus {
 
     @NotNull
     public String toString() {
-        return "NullabilityQualifierWithMigrationStatus(qualifier=" + this.qualifier + ", isForWarningOnly=" + this.isForWarningOnly + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+        return "NullabilityQualifierWithMigrationStatus(qualifier=" + this.qualifier + ", isForWarningOnly=" + this.isForWarningOnly + ')';
     }
 
-    public NullabilityQualifierWithMigrationStatus(@NotNull NullabilityQualifier qualifier, boolean z) {
-        Intrinsics.checkNotNullParameter(qualifier, "qualifier");
-        this.qualifier = qualifier;
+    public NullabilityQualifierWithMigrationStatus(@NotNull NullabilityQualifier nullabilityQualifier, boolean z) {
+        Intrinsics.checkNotNullParameter(nullabilityQualifier, "qualifier");
+        this.qualifier = nullabilityQualifier;
         this.isForWarningOnly = z;
     }
 

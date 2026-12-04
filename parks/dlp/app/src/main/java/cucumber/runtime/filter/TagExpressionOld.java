@@ -11,7 +11,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 class TagExpressionOld {
     private static final Logger logger = LoggerFactory.getLogger(TagExpressionOld.class);
     private final Map limits = new HashMap();
@@ -47,7 +47,7 @@ class TagExpressionOld {
 
     private void add(String[] strArr) {
         boolean z;
-        C6030Or c6030Or = new C6030Or();
+        Or or = new Or();
         for (String str : strArr) {
             String strTrim = str.trim();
             if (strTrim.startsWith("~")) {
@@ -56,7 +56,7 @@ class TagExpressionOld {
             } else {
                 z = false;
             }
-            String[] strArrSplit = strTrim.split(":");
+            String[] strArrSplit = strTrim.split(GherkinLanguageConstants.TITLE_KEYWORD_SEPARATOR);
             if (strArrSplit.length == 2) {
                 strTrim = strArrSplit[0];
                 int i = Integer.parseInt(strArrSplit[1]);
@@ -66,12 +66,12 @@ class TagExpressionOld {
                 this.limits.put(strTrim, Integer.valueOf(i));
             }
             if (z) {
-                c6030Or.add(new Not(new TagExp(strTrim)));
+                or.add(new Not(new TagExp(strTrim)));
             } else {
-                c6030Or.add(new TagExp(strTrim));
+                or.add(new TagExp(strTrim));
             }
         }
-        this.and.add(c6030Or);
+        this.and.add(or);
     }
 
     private class Not implements Expression {
@@ -112,11 +112,10 @@ class TagExpressionOld {
         }
     }
 
-    /* JADX INFO: renamed from: cucumber.runtime.filter.TagExpressionOld$Or */
-    private class C6030Or implements Expression {
+    private class Or implements Expression {
         private List expressions;
 
-        private C6030Or() {
+        private Or() {
             this.expressions = new ArrayList();
         }
 

@@ -1,6 +1,6 @@
 package androidx.media3.exoplayer.upstream.experimental;
 
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.util.Clock;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
@@ -9,7 +9,7 @@ import androidx.media3.exoplayer.upstream.TimeToFirstByteEstimator;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class ExponentialWeightedAverageTimeToFirstByteEstimator implements TimeToFirstByteEstimator {
     public static final double DEFAULT_SMOOTHING_FACTOR = 0.85d;
@@ -30,7 +30,7 @@ public final class ExponentialWeightedAverageTimeToFirstByteEstimator implements
         this.smoothingFactor = d;
         this.clock = clock;
         this.initializedDataSpecs = new FixedSizeLinkedHashMap(10);
-        this.estimateUs = C0740C.TIME_UNSET;
+        this.estimateUs = C.TIME_UNSET;
     }
 
     @Override // androidx.media3.exoplayer.upstream.TimeToFirstByteEstimator
@@ -40,7 +40,7 @@ public final class ExponentialWeightedAverageTimeToFirstByteEstimator implements
 
     @Override // androidx.media3.exoplayer.upstream.TimeToFirstByteEstimator
     public void reset() {
-        this.estimateUs = C0740C.TIME_UNSET;
+        this.estimateUs = C.TIME_UNSET;
     }
 
     @Override // androidx.media3.exoplayer.upstream.TimeToFirstByteEstimator
@@ -57,7 +57,7 @@ public final class ExponentialWeightedAverageTimeToFirstByteEstimator implements
         }
         long jMsToUs = Util.msToUs(this.clock.elapsedRealtime()) - l.longValue();
         long j = this.estimateUs;
-        if (j == C0740C.TIME_UNSET) {
+        if (j == C.TIME_UNSET) {
             this.estimateUs = jMsToUs;
         } else {
             double d = this.smoothingFactor;

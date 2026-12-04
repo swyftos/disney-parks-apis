@@ -1,11 +1,9 @@
 package com.urbanairship.analytics.data;
 
-import androidx.work.Data;
-import com.disney.p026id.android.tracker.OneIDTracker;
 import com.urbanairship.util.UAMathUtil;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class EventResponse {
     private final Map headers;
 
@@ -15,16 +13,25 @@ class EventResponse {
 
     int getMaxTotalSize() {
         String str = (String) this.headers.get("X-UA-Max-Total");
-        return str != null ? UAMathUtil.constrain(Integer.parseInt(str) * 1024, Data.MAX_DATA_BYTES, 5242880) : Data.MAX_DATA_BYTES;
+        if (str != null) {
+            return UAMathUtil.constrain(Integer.parseInt(str) * 1024, 10240, 5242880);
+        }
+        return 10240;
     }
 
     int getMaxBatchSize() {
         String str = (String) this.headers.get("X-UA-Max-Batch");
-        return str != null ? UAMathUtil.constrain(Integer.parseInt(str) * 1024, Data.MAX_DATA_BYTES, 512000) : Data.MAX_DATA_BYTES;
+        if (str != null) {
+            return UAMathUtil.constrain(Integer.parseInt(str) * 1024, 10240, 512000);
+        }
+        return 10240;
     }
 
     int getMinBatchInterval() {
         String str = (String) this.headers.get("X-UA-Min-Batch-Interval");
-        return str != null ? UAMathUtil.constrain(Integer.parseInt(str), OneIDTracker.CONTEXT_TIMEOUT_MILLI_SEC, 604800000) : OneIDTracker.CONTEXT_TIMEOUT_MILLI_SEC;
+        if (str != null) {
+            return UAMathUtil.constrain(Integer.parseInt(str), 60000, 604800000);
+        }
+        return 60000;
     }
 }

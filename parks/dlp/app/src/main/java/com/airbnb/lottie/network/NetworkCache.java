@@ -4,7 +4,7 @@ import android.util.Pair;
 import androidx.annotation.NonNull;
 import androidx.annotation.RestrictTo;
 import com.airbnb.lottie.utils.Logger;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
+import com.amazonaws.services.s3.model.InstructionFileId;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
@@ -13,9 +13,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
-import org.apache.commons.codec.digest.MessageDigestAlgorithms;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY})
 public class NetworkCache {
     private final LottieNetworkCacheProvider cacheProvider;
@@ -136,7 +135,7 @@ public class NetworkCache {
 
     private static String getMD5(String str, int i) {
         try {
-            byte[] bArrDigest = MessageDigest.getInstance(MessageDigestAlgorithms.MD5).digest(str.getBytes());
+            byte[] bArrDigest = MessageDigest.getInstance("MD5").digest(str.getBytes());
             StringBuilder sb = new StringBuilder();
             for (byte b : bArrDigest) {
                 sb.append(String.format("%02x", Byte.valueOf(b)));

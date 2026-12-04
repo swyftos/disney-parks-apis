@@ -10,8 +10,6 @@ import com.facebook.react.bridge.ReadableArray;
 import com.facebook.react.bridge.WritableArray;
 import com.facebook.react.bridge.WritableMap;
 import com.facebook.react.modules.core.DeviceEventManagerModule;
-import com.facebook.react.uimanager.ViewProps;
-import com.google.firebase.messaging.Constants;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
@@ -24,15 +22,15 @@ import java.nio.charset.Charset;
 import java.util.HashMap;
 import java.util.UUID;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ReactNativeBlobUtilStream {
     private static final HashMap fileStreams = new HashMap();
     private final DeviceEventManagerModule.RCTDeviceEventEmitter emitter;
-    private String encoding = "base64";
+    private String encoding = ReactNativeBlobUtilConst.RNFB_RESPONSE_BASE64;
     private OutputStream writeStreamInstance = null;
 
     ReactNativeBlobUtilStream(ReactApplicationContext reactApplicationContext) {
-        this.emitter = (DeviceEventManagerModule.RCTDeviceEventEmitter) reactApplicationContext.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class);
+        this.emitter = reactApplicationContext.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class);
     }
 
     void readStream(String str, String str2, int i, int i2, String str3, ReactApplicationContext reactApplicationContext) {
@@ -40,7 +38,7 @@ public class ReactNativeBlobUtilStream {
         String strNormalizePath = ReactNativeBlobUtilUtils.normalizePath(str);
         String str4 = strNormalizePath != null ? strNormalizePath : str;
         try {
-            int i3 = str2.equalsIgnoreCase("base64") ? 4095 : 4096;
+            int i3 = str2.equalsIgnoreCase(ReactNativeBlobUtilConst.RNFB_RESPONSE_BASE64) ? 4095 : 4096;
             if (i > 0) {
                 i3 = i;
             }
@@ -89,7 +87,7 @@ public class ReactNativeBlobUtilStream {
                     }
                 }
             } else {
-                if (str2.equalsIgnoreCase("base64")) {
+                if (str2.equalsIgnoreCase(ReactNativeBlobUtilConst.RNFB_RESPONSE_BASE64)) {
                     byte[] bArr2 = new byte[i3];
                     while (true) {
                         int i9 = fileInputStream.read(bArr2);
@@ -108,16 +106,16 @@ public class ReactNativeBlobUtilStream {
                         }
                     }
                 } else {
-                    emitStreamEvent(str3, Constants.IPC_BUNDLE_KEY_SEND_ERROR, "EINVAL", "Unrecognized encoding `" + str2 + "`, should be one of `base64`, `utf8`, `ascii`");
+                    emitStreamEvent(str3, "error", "EINVAL", "Unrecognized encoding `" + str2 + "`, should be one of `base64`, `utf8`, `ascii`");
                 }
                 fileInputStream.close();
             }
-            emitStreamEvent(str3, ViewProps.END, "");
+            emitStreamEvent(str3, "end", "");
             fileInputStream.close();
         } catch (FileNotFoundException unused) {
-            emitStreamEvent(str3, Constants.IPC_BUNDLE_KEY_SEND_ERROR, "ENOENT", "No such file '" + str4 + "'");
+            emitStreamEvent(str3, "error", "ENOENT", "No such file '" + str4 + "'");
         } catch (Exception e) {
-            emitStreamEvent(str3, Constants.IPC_BUNDLE_KEY_SEND_ERROR, "EUNSPECIFIED", "Failed to convert data to " + str2 + " encoded string. This might be because this encoding cannot be used for this data.");
+            emitStreamEvent(str3, "error", "EUNSPECIFIED", "Failed to convert data to " + str2 + " encoded string. This might be because this encoding cannot be used for this data.");
             e.printStackTrace();
         }
     }
@@ -133,15 +131,15 @@ public class ReactNativeBlobUtilStream {
             File parentFile = file.getParentFile();
             if (strNormalizePath != null && !file.exists()) {
                 if (parentFile != null && !parentFile.exists() && !parentFile.mkdirs()) {
-                    callback.invoke("ENOTDIR", "Failed to create parent directory of '" + str + "'");
+                    callback.invoke(new Object[]{"ENOTDIR", "Failed to create parent directory of '" + str + "'"});
                     return;
                 }
                 if (!file.createNewFile()) {
-                    callback.invoke("ENOENT", "File '" + str + "' does not exist and could not be created");
+                    callback.invoke(new Object[]{"ENOENT", "File '" + str + "' does not exist and could not be created"});
                     return;
                 }
             } else if (file.isDirectory()) {
-                callback.invoke("EISDIR", "Expecting a file but '" + str + "' is a directory");
+                callback.invoke(new Object[]{"EISDIR", "Expecting a file but '" + str + "' is a directory"});
                 return;
             }
             if (strNormalizePath != null && str.startsWith(ReactNativeBlobUtilConst.FILE_PREFIX_BUNDLE_ASSET)) {
@@ -155,9 +153,9 @@ public class ReactNativeBlobUtilStream {
             String string = UUID.randomUUID().toString();
             fileStreams.put(string, this);
             this.writeStreamInstance = fileOutputStream;
-            callback.invoke(null, null, string);
+            callback.invoke(new Object[]{null, null, string});
         } catch (Exception e) {
-            callback.invoke("EUNSPECIFIED", "Failed to create write stream at path `" + str + "`; " + e.getLocalizedMessage());
+            callback.invoke(new Object[]{"EUNSPECIFIED", "Failed to create write stream at path `" + str + "`; " + e.getLocalizedMessage()});
         }
     }
 
@@ -167,7 +165,7 @@ public class ReactNativeBlobUtilStream {
             reactNativeBlobUtilStream.writeStreamInstance.write(ReactNativeBlobUtilUtils.stringToBytes(str2, reactNativeBlobUtilStream.encoding));
             callback.invoke(new Object[0]);
         } catch (Exception e) {
-            callback.invoke(e.getLocalizedMessage());
+            callback.invoke(new Object[]{e.getLocalizedMessage()});
         }
     }
 
@@ -181,7 +179,7 @@ public class ReactNativeBlobUtilStream {
             outputStream.write(bArr);
             callback.invoke(new Object[0]);
         } catch (Exception e) {
-            callback.invoke(e.getLocalizedMessage());
+            callback.invoke(new Object[]{e.getLocalizedMessage()});
         }
     }
 
@@ -193,7 +191,7 @@ public class ReactNativeBlobUtilStream {
             outputStream.close();
             callback.invoke(new Object[0]);
         } catch (Exception e) {
-            callback.invoke(e.getLocalizedMessage());
+            callback.invoke(new Object[]{e.getLocalizedMessage()});
         }
     }
 

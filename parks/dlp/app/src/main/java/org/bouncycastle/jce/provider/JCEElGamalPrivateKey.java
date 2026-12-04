@@ -19,20 +19,18 @@ import org.bouncycastle.jce.interfaces.ElGamalPrivateKey;
 import org.bouncycastle.jce.interfaces.PKCS12BagAttributeCarrier;
 import org.bouncycastle.jce.spec.ElGamalParameterSpec;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class JCEElGamalPrivateKey implements ElGamalPrivateKey, DHPrivateKey, PKCS12BagAttributeCarrier {
     static final long serialVersionUID = 4819350091141529678L;
     private PKCS12BagAttributeCarrierImpl attrCarrier = new PKCS12BagAttributeCarrierImpl();
     ElGamalParameterSpec elSpec;
-
-    /* JADX INFO: renamed from: x */
-    BigInteger f4659x;
+    BigInteger x;
 
     protected JCEElGamalPrivateKey() {
     }
 
     private void readObject(ObjectInputStream objectInputStream) throws IOException, ClassNotFoundException {
-        this.f4659x = (BigInteger) objectInputStream.readObject();
+        this.x = (BigInteger) objectInputStream.readObject();
         this.elSpec = new ElGamalParameterSpec((BigInteger) objectInputStream.readObject(), (BigInteger) objectInputStream.readObject());
     }
 
@@ -79,7 +77,7 @@ public class JCEElGamalPrivateKey implements ElGamalPrivateKey, DHPrivateKey, PK
 
     @Override // org.bouncycastle.jce.interfaces.ElGamalPrivateKey, javax.crypto.interfaces.DHPrivateKey
     public BigInteger getX() {
-        return this.f4659x;
+        return this.x;
     }
 
     @Override // org.bouncycastle.jce.interfaces.PKCS12BagAttributeCarrier

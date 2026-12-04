@@ -1,9 +1,8 @@
 package io.cucumber.junit;
 
 import android.os.Bundle;
-import com.urbanairship.actions.FetchDeviceInfoAction;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class Arguments {
     private final boolean countEnabled;
     private final String coverageDataFilePath;
@@ -77,7 +76,7 @@ public class Arguments {
                 appendOption(sb, "--format", bundle.getString(str));
             } else if ("plugin".equals(str)) {
                 appendOption(sb, "--plugin", bundle.getString(str));
-            } else if (FetchDeviceInfoAction.TAGS_KEY.equals(str)) {
+            } else if ("tags".equals(str)) {
                 appendOption(sb, "--tags", bundle.getString(str));
             } else if ("name".equals(str)) {
                 appendOption(sb, "--name", bundle.getString(str));

@@ -1,6 +1,5 @@
 package kotlin.reflect.jvm.internal.impl.load.java;
 
-import ch.qos.logback.core.CoreConstants;
 import java.util.List;
 import java.util.Map;
 import kotlin.Lazy;
@@ -12,10 +11,11 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.SourceDebugExtension;
 import kotlin.reflect.jvm.internal.impl.name.FqName;
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nJsr305Settings.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Jsr305Settings.kt\norg/jetbrains/kotlin/load/java/Jsr305Settings\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 3 _Maps.kt\nkotlin/collections/MapsKt___MapsKt\n+ 4 ArraysJVM.kt\nkotlin/collections/ArraysKt__ArraysJVMKt\n*L\n1#1,26:1\n1#2:27\n216#3,2:28\n37#4,2:30\n*S KotlinDebug\n*F\n+ 1 Jsr305Settings.kt\norg/jetbrains/kotlin/load/java/Jsr305Settings\n*L\n19#1:28,2\n20#1:30,2\n*E\n"})
 public final class Jsr305Settings {
     private final Lazy description$delegate;
@@ -43,15 +43,15 @@ public final class Jsr305Settings {
 
     @NotNull
     public String toString() {
-        return "Jsr305Settings(globalLevel=" + this.globalLevel + ", migrationLevel=" + this.migrationLevel + ", userDefinedLevelForSpecificAnnotation=" + this.userDefinedLevelForSpecificAnnotation + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+        return "Jsr305Settings(globalLevel=" + this.globalLevel + ", migrationLevel=" + this.migrationLevel + ", userDefinedLevelForSpecificAnnotation=" + this.userDefinedLevelForSpecificAnnotation + ')';
     }
 
-    public Jsr305Settings(@NotNull ReportLevel globalLevel, @Nullable ReportLevel reportLevel, @NotNull Map<FqName, ? extends ReportLevel> userDefinedLevelForSpecificAnnotation) {
-        Intrinsics.checkNotNullParameter(globalLevel, "globalLevel");
-        Intrinsics.checkNotNullParameter(userDefinedLevelForSpecificAnnotation, "userDefinedLevelForSpecificAnnotation");
-        this.globalLevel = globalLevel;
-        this.migrationLevel = reportLevel;
-        this.userDefinedLevelForSpecificAnnotation = userDefinedLevelForSpecificAnnotation;
+    public Jsr305Settings(@NotNull ReportLevel reportLevel, @Nullable ReportLevel reportLevel2, @NotNull Map<FqName, ? extends ReportLevel> map) {
+        Intrinsics.checkNotNullParameter(reportLevel, "globalLevel");
+        Intrinsics.checkNotNullParameter(map, "userDefinedLevelForSpecificAnnotation");
+        this.globalLevel = reportLevel;
+        this.migrationLevel = reportLevel2;
+        this.userDefinedLevelForSpecificAnnotation = map;
         this.description$delegate = LazyKt.lazy(new Function0(this) { // from class: kotlin.reflect.jvm.internal.impl.load.java.Jsr305Settings$$Lambda$0
             private final Jsr305Settings arg$0;
 
@@ -59,13 +59,12 @@ public final class Jsr305Settings {
                 this.arg$0 = this;
             }
 
-            @Override // kotlin.jvm.functions.Function0
             public Object invoke() {
                 return Jsr305Settings.description_delegate$lambda$3(this.arg$0);
             }
         });
-        ReportLevel reportLevel2 = ReportLevel.IGNORE;
-        this.isDisabled = globalLevel == reportLevel2 && reportLevel == reportLevel2 && userDefinedLevelForSpecificAnnotation.isEmpty();
+        ReportLevel reportLevel3 = ReportLevel.IGNORE;
+        this.isDisabled = reportLevel == reportLevel3 && reportLevel2 == reportLevel3 && map.isEmpty();
     }
 
     @NotNull
@@ -96,7 +95,7 @@ public final class Jsr305Settings {
             listCreateListBuilder.add("under-migration:" + reportLevel.getDescription());
         }
         for (Map.Entry entry : jsr305Settings.userDefinedLevelForSpecificAnnotation.entrySet()) {
-            listCreateListBuilder.add('@' + entry.getKey() + ':' + ((ReportLevel) entry.getValue()).getDescription());
+            listCreateListBuilder.add('@' + entry.getKey() + AbstractJsonLexerKt.COLON + ((ReportLevel) entry.getValue()).getDescription());
         }
         return (String[]) CollectionsKt.build(listCreateListBuilder).toArray(new String[0]);
     }

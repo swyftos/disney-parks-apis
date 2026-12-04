@@ -1,12 +1,11 @@
 package kotlin.math;
 
-import androidx.camera.video.AudioStats;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import kotlin.SinceKotlin;
 import kotlin.internal.InlineOnly;
+import kotlin.jvm.internal.IntCompanionObject;
 
 /* JADX INFO: Access modifiers changed from: package-private */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class MathKt__MathJVMKt extends MathKt__MathHKt {
     @SinceKotlin(version = "1.2")
     @InlineOnly
@@ -106,7 +105,7 @@ public abstract class MathKt__MathJVMKt extends MathKt__MathHKt {
 
     @SinceKotlin(version = "1.2")
     public static final double log(double d, double d2) {
-        if (d2 <= AudioStats.AUDIO_AMPLITUDE_NONE || d2 == 1.0d) {
+        if (d2 <= 0.0d || d2 == 1.0d) {
             return Double.NaN;
         }
         return Math.log(d) / Math.log(d2);
@@ -122,7 +121,7 @@ public abstract class MathKt__MathJVMKt extends MathKt__MathHKt {
         if (Double.isNaN(d) || Double.isInfinite(d)) {
             return d;
         }
-        if (d > AudioStats.AUDIO_AMPLITUDE_NONE) {
+        if (d > 0.0d) {
             return Math.floor(d);
         }
         return Math.ceil(d);
@@ -134,12 +133,9 @@ public abstract class MathKt__MathJVMKt extends MathKt__MathHKt {
             throw new IllegalArgumentException("Cannot round NaN value.");
         }
         if (d > 2.147483647E9d) {
-            return Integer.MAX_VALUE;
+            return IntCompanionObject.MAX_VALUE;
         }
-        if (d < -2.147483648E9d) {
-            return Integer.MIN_VALUE;
-        }
-        return (int) Math.round(d);
+        return d < -2.147483648E9d ? IntCompanionObject.MIN_VALUE : (int) Math.round(d);
     }
 
     @SinceKotlin(version = "1.2")
@@ -152,7 +148,7 @@ public abstract class MathKt__MathJVMKt extends MathKt__MathHKt {
 
     @SinceKotlin(version = "1.2")
     public static final float log(float f, float f2) {
-        if (f2 <= BitmapDescriptorFactory.HUE_RED || f2 == 1.0f) {
+        if (f2 <= 0.0f || f2 == 1.0f) {
             return Float.NaN;
         }
         return (float) (Math.log(f) / Math.log(f2));
@@ -169,7 +165,7 @@ public abstract class MathKt__MathJVMKt extends MathKt__MathHKt {
         if (Float.isNaN(f) || Float.isInfinite(f)) {
             return f;
         }
-        if (f > BitmapDescriptorFactory.HUE_RED) {
+        if (f > 0.0f) {
             dCeil = Math.floor(f);
         } else {
             dCeil = Math.ceil(f);

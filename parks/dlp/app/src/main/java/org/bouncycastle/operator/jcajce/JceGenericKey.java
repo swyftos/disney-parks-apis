@@ -4,7 +4,7 @@ import java.security.Key;
 import org.bouncycastle.asn1.x509.AlgorithmIdentifier;
 import org.bouncycastle.operator.GenericKey;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class JceGenericKey extends GenericKey {
     public JceGenericKey(AlgorithmIdentifier algorithmIdentifier, Key key) {
         super(algorithmIdentifier, getRepresentation(key));

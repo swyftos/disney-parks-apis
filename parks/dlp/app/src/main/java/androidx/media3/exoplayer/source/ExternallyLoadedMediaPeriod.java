@@ -1,7 +1,7 @@
 package androidx.media3.exoplayer.source;
 
 import android.net.Uri;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.Format;
 import androidx.media3.common.TrackGroup;
 import androidx.media3.decoder.DecoderInputBuffer;
@@ -18,7 +18,7 @@ import java.io.IOException;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class ExternallyLoadedMediaPeriod implements MediaPeriod {
     private final ExternalLoader externalLoader;
     private final AtomicBoolean loadingFinished;
@@ -43,7 +43,7 @@ final class ExternallyLoadedMediaPeriod implements MediaPeriod {
 
     @Override // androidx.media3.exoplayer.source.MediaPeriod
     public long readDiscontinuity() {
-        return C0740C.TIME_UNSET;
+        return C.TIME_UNSET;
     }
 
     @Override // androidx.media3.exoplayer.source.MediaPeriod, androidx.media3.exoplayer.source.SequenceableLoader
@@ -71,12 +71,10 @@ final class ExternallyLoadedMediaPeriod implements MediaPeriod {
         ListenableFuture<?> listenableFutureLoad = this.externalLoader.load(new ExternalLoader.LoadRequest(this.uri));
         this.loadingFuture = listenableFutureLoad;
         Futures.addCallback(listenableFutureLoad, new FutureCallback() { // from class: androidx.media3.exoplayer.source.ExternallyLoadedMediaPeriod.1
-            @Override // com.google.common.util.concurrent.FutureCallback
             public void onSuccess(Object obj) {
                 ExternallyLoadedMediaPeriod.this.loadingFinished.set(true);
             }
 
-            @Override // com.google.common.util.concurrent.FutureCallback
             public void onFailure(Throwable th) {
                 ExternallyLoadedMediaPeriod.this.loadingThrowable.set(th);
             }

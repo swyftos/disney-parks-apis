@@ -2,19 +2,15 @@ package org.bouncycastle.pqc.crypto.rainbow.util;
 
 import java.lang.reflect.Array;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ComputeInField {
-
-    /* JADX INFO: renamed from: A */
-    private short[][] f4914A;
-
-    /* JADX INFO: renamed from: x */
-    short[] f4915x;
+    private short[][] A;
+    short[] x;
 
     private void computeZerosAbove() {
-        for (int length = this.f4914A.length - 1; length > 0; length--) {
+        for (int length = this.A.length - 1; length > 0; length--) {
             for (int i = length - 1; i >= 0; i--) {
-                short[][] sArr = this.f4914A;
+                short[][] sArr = this.A;
                 short s = sArr[i][length];
                 short sInvElem = GF2Field.invElem(sArr[length][length]);
                 if (sInvElem == 0) {
@@ -22,10 +18,10 @@ public class ComputeInField {
                 }
                 int i2 = length;
                 while (true) {
-                    short[][] sArr2 = this.f4914A;
+                    short[][] sArr2 = this.A;
                     if (i2 < sArr2.length * 2) {
                         short sMultElem = GF2Field.multElem(s, GF2Field.multElem(sArr2[length][i2], sInvElem));
-                        short[] sArr3 = this.f4914A[i];
+                        short[] sArr3 = this.A[i];
                         sArr3[i2] = GF2Field.addElem(sArr3[i2], sMultElem);
                         i2++;
                     }
@@ -35,13 +31,13 @@ public class ComputeInField {
     }
 
     private void computeZerosUnder(boolean z) {
-        int length = z ? this.f4914A.length * 2 : this.f4914A.length + 1;
+        int length = z ? this.A.length * 2 : this.A.length + 1;
         int i = 0;
-        while (i < this.f4914A.length - 1) {
+        while (i < this.A.length - 1) {
             int i2 = i + 1;
             int i3 = i2;
             while (true) {
-                short[][] sArr = this.f4914A;
+                short[][] sArr = this.A;
                 if (i3 < sArr.length) {
                     short s = sArr[i3][i];
                     short sInvElem = GF2Field.invElem(sArr[i][i]);
@@ -49,8 +45,8 @@ public class ComputeInField {
                         throw new IllegalStateException("Matrix not invertible! We have to choose another one!");
                     }
                     for (int i4 = i; i4 < length; i4++) {
-                        short sMultElem = GF2Field.multElem(s, GF2Field.multElem(this.f4914A[i][i4], sInvElem));
-                        short[] sArr2 = this.f4914A[i3];
+                        short sMultElem = GF2Field.multElem(s, GF2Field.multElem(this.A[i][i4], sInvElem));
+                        short[] sArr2 = this.A[i3];
                         sArr2[i4] = GF2Field.addElem(sArr2[i4], sMultElem);
                     }
                     i3++;
@@ -61,25 +57,25 @@ public class ComputeInField {
     }
 
     private void substitute() {
-        short[][] sArr = this.f4914A;
+        short[][] sArr = this.A;
         short sInvElem = GF2Field.invElem(sArr[sArr.length - 1][sArr.length - 1]);
         if (sInvElem == 0) {
             throw new IllegalStateException("The equation system is not solvable");
         }
-        short[] sArr2 = this.f4915x;
-        short[][] sArr3 = this.f4914A;
+        short[] sArr2 = this.x;
+        short[][] sArr3 = this.A;
         sArr2[sArr3.length - 1] = GF2Field.multElem(sArr3[sArr3.length - 1][sArr3.length], sInvElem);
-        for (int length = this.f4914A.length - 2; length >= 0; length--) {
-            short[][] sArr4 = this.f4914A;
+        for (int length = this.A.length - 2; length >= 0; length--) {
+            short[][] sArr4 = this.A;
             short sAddElem = sArr4[length][sArr4.length];
             for (int length2 = sArr4.length - 1; length2 > length; length2--) {
-                sAddElem = GF2Field.addElem(sAddElem, GF2Field.multElem(this.f4914A[length][length2], this.f4915x[length2]));
+                sAddElem = GF2Field.addElem(sAddElem, GF2Field.multElem(this.A[length][length2], this.x[length2]));
             }
-            short sInvElem2 = GF2Field.invElem(this.f4914A[length][length]);
+            short sInvElem2 = GF2Field.invElem(this.A[length][length]);
             if (sInvElem2 == 0) {
                 throw new IllegalStateException("Not solvable equation system");
             }
-            this.f4915x[length] = GF2Field.multElem(sAddElem, sInvElem2);
+            this.x[length] = GF2Field.multElem(sAddElem, sInvElem2);
         }
     }
 
@@ -111,31 +107,31 @@ public class ComputeInField {
     public short[][] inverse(short[][] sArr) {
         try {
             int i = 0;
-            this.f4914A = (short[][]) Array.newInstance((Class<?>) Short.TYPE, sArr.length, sArr.length * 2);
+            this.A = (short[][]) Array.newInstance((Class<?>) Short.TYPE, sArr.length, sArr.length * 2);
             if (sArr.length != sArr[0].length) {
                 throw new RuntimeException("The matrix is not invertible. Please choose another one!");
             }
             for (int i2 = 0; i2 < sArr.length; i2++) {
                 for (int i3 = 0; i3 < sArr.length; i3++) {
-                    this.f4914A[i2][i3] = sArr[i2][i3];
+                    this.A[i2][i3] = sArr[i2][i3];
                 }
                 for (int length = sArr.length; length < sArr.length * 2; length++) {
-                    this.f4914A[i2][length] = 0;
+                    this.A[i2][length] = 0;
                 }
-                short[][] sArr2 = this.f4914A;
+                short[][] sArr2 = this.A;
                 sArr2[i2][sArr2.length + i2] = 1;
             }
             computeZerosUnder(true);
             int i4 = 0;
             while (true) {
-                short[][] sArr3 = this.f4914A;
+                short[][] sArr3 = this.A;
                 if (i4 >= sArr3.length) {
                     break;
                 }
                 short sInvElem = GF2Field.invElem(sArr3[i4][i4]);
                 int i5 = i4;
                 while (true) {
-                    short[][] sArr4 = this.f4914A;
+                    short[][] sArr4 = this.A;
                     if (i5 < sArr4.length * 2) {
                         short[] sArr5 = sArr4[i4];
                         sArr5[i5] = GF2Field.multElem(sArr5[i5], sInvElem);
@@ -145,16 +141,16 @@ public class ComputeInField {
                 i4++;
             }
             computeZerosAbove();
-            short[][] sArr6 = this.f4914A;
+            short[][] sArr6 = this.A;
             short[][] sArr7 = (short[][]) Array.newInstance((Class<?>) Short.TYPE, sArr6.length, sArr6.length);
             while (true) {
-                short[][] sArr8 = this.f4914A;
+                short[][] sArr8 = this.A;
                 if (i >= sArr8.length) {
                     return sArr7;
                 }
                 int length2 = sArr8.length;
                 while (true) {
-                    short[][] sArr9 = this.f4914A;
+                    short[][] sArr9 = this.A;
                     if (length2 < sArr9.length * 2) {
                         sArr7[i][length2 - sArr9.length] = sArr9[i][length2];
                         length2++;
@@ -216,17 +212,17 @@ public class ComputeInField {
         if (sArr[0].length != sArr2.length) {
             throw new RuntimeException("Multiplication is not possible!");
         }
-        this.f4914A = (short[][]) Array.newInstance((Class<?>) Short.TYPE, sArr.length, sArr2[0].length);
+        this.A = (short[][]) Array.newInstance((Class<?>) Short.TYPE, sArr.length, sArr2[0].length);
         for (int i = 0; i < sArr.length; i++) {
             for (int i2 = 0; i2 < sArr2.length; i2++) {
                 for (int i3 = 0; i3 < sArr2[0].length; i3++) {
                     short sMultElem = GF2Field.multElem(sArr[i][i2], sArr2[i2][i3]);
-                    short[] sArr3 = this.f4914A[i];
+                    short[] sArr3 = this.A[i];
                     sArr3[i3] = GF2Field.addElem(sArr3[i3], sMultElem);
                 }
             }
         }
-        return this.f4914A;
+        return this.A;
     }
 
     public short[] solveEquation(short[][] sArr, short[] sArr2) {
@@ -234,20 +230,20 @@ public class ComputeInField {
             return null;
         }
         try {
-            this.f4914A = (short[][]) Array.newInstance((Class<?>) Short.TYPE, sArr.length, sArr.length + 1);
-            this.f4915x = new short[sArr.length];
+            this.A = (short[][]) Array.newInstance((Class<?>) Short.TYPE, sArr.length, sArr.length + 1);
+            this.x = new short[sArr.length];
             for (int i = 0; i < sArr.length; i++) {
                 for (int i2 = 0; i2 < sArr[0].length; i2++) {
-                    this.f4914A[i][i2] = sArr[i][i2];
+                    this.A[i][i2] = sArr[i][i2];
                 }
             }
             for (int i3 = 0; i3 < sArr2.length; i3++) {
-                short[] sArr3 = this.f4914A[i3];
+                short[] sArr3 = this.A[i3];
                 sArr3[sArr2.length] = GF2Field.addElem(sArr2[i3], sArr3[sArr2.length]);
             }
             computeZerosUnder(false);
             substitute();
-            return this.f4915x;
+            return this.x;
         } catch (RuntimeException unused) {
             return null;
         }

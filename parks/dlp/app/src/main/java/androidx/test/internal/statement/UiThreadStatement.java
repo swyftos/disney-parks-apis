@@ -4,7 +4,7 @@ import androidx.test.platform.app.InstrumentationRegistry;
 import java.util.concurrent.atomic.AtomicReference;
 import org.junit.runners.model.Statement;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class UiThreadStatement extends Statement {
     private final Statement base;
     private final boolean runOnUiThread;
@@ -14,7 +14,6 @@ public class UiThreadStatement extends Statement {
         this.runOnUiThread = z;
     }
 
-    @Override // org.junit.runners.model.Statement
     public void evaluate() throws Throwable {
         if (this.runOnUiThread) {
             final AtomicReference atomicReference = new AtomicReference();

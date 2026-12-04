@@ -2,7 +2,7 @@ package org.bouncycastle.pqc.crypto.sphincs;
 
 import org.bouncycastle.crypto.params.AsymmetricKeyParameter;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class SPHINCSKeyParameters extends AsymmetricKeyParameter {
     public static final String SHA3_256 = "SHA3-256";
     public static final String SHA512_256 = "SHA-512/256";

@@ -4,9 +4,8 @@ import android.os.Bundle;
 import androidx.media3.common.MediaItem;
 import com.google.common.base.Function;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final /* synthetic */ class LibraryResult$$ExternalSyntheticLambda1 implements Function {
-    @Override // com.google.common.base.Function
     public final Object apply(Object obj) {
         return MediaItem.fromBundle((Bundle) obj);
     }

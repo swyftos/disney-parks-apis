@@ -3,8 +3,8 @@ package androidx.camera.core.imagecapture;
 import androidx.camera.core.processing.Edge;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
-final class AutoValue_ProcessingNode_In extends ProcessingNode.AbstractC0238In {
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
+final class AutoValue_ProcessingNode_In extends ProcessingNode.In {
     private final Edge edge;
     private final int inputFormat;
     private final List outputFormats;
@@ -26,22 +26,22 @@ final class AutoValue_ProcessingNode_In extends ProcessingNode.AbstractC0238In {
         this.outputFormats = list;
     }
 
-    @Override // androidx.camera.core.imagecapture.ProcessingNode.AbstractC0238In
+    @Override // androidx.camera.core.imagecapture.ProcessingNode.In
     Edge getEdge() {
         return this.edge;
     }
 
-    @Override // androidx.camera.core.imagecapture.ProcessingNode.AbstractC0238In
+    @Override // androidx.camera.core.imagecapture.ProcessingNode.In
     Edge getPostviewEdge() {
         return this.postviewEdge;
     }
 
-    @Override // androidx.camera.core.imagecapture.ProcessingNode.AbstractC0238In
+    @Override // androidx.camera.core.imagecapture.ProcessingNode.In
     int getInputFormat() {
         return this.inputFormat;
     }
 
-    @Override // androidx.camera.core.imagecapture.ProcessingNode.AbstractC0238In
+    @Override // androidx.camera.core.imagecapture.ProcessingNode.In
     List getOutputFormats() {
         return this.outputFormats;
     }
@@ -54,11 +54,11 @@ final class AutoValue_ProcessingNode_In extends ProcessingNode.AbstractC0238In {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof ProcessingNode.AbstractC0238In)) {
+        if (!(obj instanceof ProcessingNode.In)) {
             return false;
         }
-        ProcessingNode.AbstractC0238In abstractC0238In = (ProcessingNode.AbstractC0238In) obj;
-        return this.edge.equals(abstractC0238In.getEdge()) && this.postviewEdge.equals(abstractC0238In.getPostviewEdge()) && this.inputFormat == abstractC0238In.getInputFormat() && this.outputFormats.equals(abstractC0238In.getOutputFormats());
+        ProcessingNode.In in = (ProcessingNode.In) obj;
+        return this.edge.equals(in.getEdge()) && this.postviewEdge.equals(in.getPostviewEdge()) && this.inputFormat == in.getInputFormat() && this.outputFormats.equals(in.getOutputFormats());
     }
 
     public int hashCode() {

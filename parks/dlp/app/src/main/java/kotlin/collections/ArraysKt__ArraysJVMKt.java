@@ -1,6 +1,5 @@
 package kotlin.collections;
 
-import androidx.exifinterface.media.ExifInterface;
 import java.lang.reflect.Array;
 import java.util.Arrays;
 import java.util.Collection;
@@ -11,13 +10,13 @@ import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 abstract class ArraysKt__ArraysJVMKt {
     public static final /* synthetic */ <T> T[] orEmpty(T[] tArr) {
         if (tArr != null) {
             return tArr;
         }
-        Intrinsics.reifiedOperationMarker(0, ExifInterface.GPS_DIRECTION_TRUE);
+        Intrinsics.reifiedOperationMarker(0, "T");
         return (T[]) new Object[0];
     }
 

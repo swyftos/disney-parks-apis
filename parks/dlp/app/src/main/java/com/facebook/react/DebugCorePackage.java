@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.Map;
 import javax.inject.Provider;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class DebugCorePackage extends BaseReactPackage implements ViewManagerOnDemandReactPackage {
 
     @Nullable
@@ -42,9 +42,7 @@ public class DebugCorePackage extends BaseReactPackage implements ViewManagerOnD
         if (this.mViewManagers == null) {
             HashMap map = new HashMap();
             map.put(DebuggingOverlayManager.REACT_CLASS, ModuleSpec.viewManagerSpec(new Provider() { // from class: com.facebook.react.DebugCorePackage$$ExternalSyntheticLambda0
-                @Override // javax.inject.Provider
-                /* JADX INFO: renamed from: get */
-                public final Object get2() {
+                public final Object get() {
                     return new DebuggingOverlayManager();
                 }
             }));
@@ -68,7 +66,7 @@ public class DebugCorePackage extends BaseReactPackage implements ViewManagerOnD
     public ViewManager createViewManager(ReactApplicationContext reactApplicationContext, String str) {
         ModuleSpec moduleSpec = getViewManagersMap().get(str);
         if (moduleSpec != null) {
-            return (ViewManager) moduleSpec.getProvider().get2();
+            return (ViewManager) moduleSpec.getProvider().get();
         }
         return null;
     }

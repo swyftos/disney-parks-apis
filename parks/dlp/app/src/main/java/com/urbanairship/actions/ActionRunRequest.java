@@ -14,7 +14,7 @@ import com.urbanairship.UAirship;
 import java.util.concurrent.Executor;
 import java.util.concurrent.Semaphore;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ActionRunRequest {
     private Action action;
     private String actionName;
@@ -108,7 +108,7 @@ public class ActionRunRequest {
             semaphore.acquire();
             return actionRunnable.result;
         } catch (InterruptedException e) {
-            UALog.m1744e("Failed to run action with arguments %s", actionArgumentsCreateActionArguments);
+            UALog.e("Failed to run action with arguments %s", actionArgumentsCreateActionArguments);
             Thread.currentThread().interrupt();
             return ActionResult.newErrorResult(e);
         }
@@ -193,7 +193,7 @@ public class ActionRunRequest {
                 return ActionResult.newEmptyResultWithStatus(3);
             }
             if (entryLookUpAction.getPredicate() != null && !entryLookUpAction.getPredicate().apply(actionArguments)) {
-                UALog.m1748i("Action %s will not be run. Registry predicate rejected the arguments: %s", this.actionName, actionArguments);
+                UALog.i("Action %s will not be run. Registry predicate rejected the arguments: %s", this.actionName, actionArguments);
                 return ActionResult.newEmptyResultWithStatus(2);
             }
             return entryLookUpAction.getActionForSituation(this.situation).run(actionArguments);

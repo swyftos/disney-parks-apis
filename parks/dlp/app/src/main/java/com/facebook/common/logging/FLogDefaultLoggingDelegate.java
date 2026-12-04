@@ -1,13 +1,14 @@
 package com.facebook.common.logging;
 
 import android.util.Log;
+import com.dlp.BluetoothManager;
 import com.facebook.infer.annotation.Nullsafe;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class FLogDefaultLoggingDelegate implements LoggingDelegate {
     public static final FLogDefaultLoggingDelegate sInstance = new FLogDefaultLoggingDelegate();
-    private String mApplicationTag = "unknown";
+    private String mApplicationTag = BluetoothManager.BLE_STATUS_UNKNOWN;
     private int mMinimumLoggingLevel = 5;
 
     public static FLogDefaultLoggingDelegate getInstance() {
@@ -37,62 +38,52 @@ public class FLogDefaultLoggingDelegate implements LoggingDelegate {
     }
 
     @Override // com.facebook.common.logging.LoggingDelegate
-    /* JADX INFO: renamed from: v */
-    public void mo1341v(String str, String str2) {
+    public void v(String str, String str2) {
         println(2, str, str2);
     }
 
     @Override // com.facebook.common.logging.LoggingDelegate
-    /* JADX INFO: renamed from: v */
-    public void mo1342v(String str, String str2, Throwable th) {
+    public void v(String str, String str2, Throwable th) {
         println(2, str, str2, th);
     }
 
     @Override // com.facebook.common.logging.LoggingDelegate
-    /* JADX INFO: renamed from: d */
-    public void mo1335d(String str, String str2) {
+    public void d(String str, String str2) {
         println(3, str, str2);
     }
 
     @Override // com.facebook.common.logging.LoggingDelegate
-    /* JADX INFO: renamed from: d */
-    public void mo1336d(String str, String str2, Throwable th) {
+    public void d(String str, String str2, Throwable th) {
         println(3, str, str2, th);
     }
 
     @Override // com.facebook.common.logging.LoggingDelegate
-    /* JADX INFO: renamed from: i */
-    public void mo1339i(String str, String str2) {
+    public void i(String str, String str2) {
         println(4, str, str2);
     }
 
     @Override // com.facebook.common.logging.LoggingDelegate
-    /* JADX INFO: renamed from: i */
-    public void mo1340i(String str, String str2, Throwable th) {
+    public void i(String str, String str2, Throwable th) {
         println(4, str, str2, th);
     }
 
     @Override // com.facebook.common.logging.LoggingDelegate
-    /* JADX INFO: renamed from: w */
-    public void mo1343w(String str, String str2) {
+    public void w(String str, String str2) {
         println(5, str, str2);
     }
 
     @Override // com.facebook.common.logging.LoggingDelegate
-    /* JADX INFO: renamed from: w */
-    public void mo1344w(String str, String str2, Throwable th) {
+    public void w(String str, String str2, Throwable th) {
         println(5, str, str2, th);
     }
 
     @Override // com.facebook.common.logging.LoggingDelegate
-    /* JADX INFO: renamed from: e */
-    public void mo1337e(String str, String str2) {
+    public void e(String str, String str2) {
         println(6, str, str2);
     }
 
     @Override // com.facebook.common.logging.LoggingDelegate
-    /* JADX INFO: renamed from: e */
-    public void mo1338e(String str, String str2, Throwable th) {
+    public void e(String str, String str2, Throwable th) {
         println(6, str, str2, th);
     }
 

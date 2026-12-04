@@ -6,7 +6,7 @@ import androidx.test.espresso.core.internal.deps.guava.base.Predicate;
 import java.util.Collection;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class Iterables {
     private static Collection castOrCopyToCollection(Iterable iterable) {
         return iterable instanceof Collection ? (Collection) iterable : Lists.newArrayList(iterable.iterator());

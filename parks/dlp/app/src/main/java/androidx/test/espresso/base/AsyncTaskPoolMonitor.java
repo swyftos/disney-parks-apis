@@ -1,6 +1,6 @@
 package androidx.test.espresso.base;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import androidx.test.espresso.core.internal.deps.guava.base.Preconditions;
 import java.util.concurrent.BrokenBarrierException;
 import java.util.concurrent.CyclicBarrier;
@@ -8,7 +8,7 @@ import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class AsyncTaskPoolMonitor {
     private final ThreadPoolExecutor pool;
     private final AtomicReference monitor = new AtomicReference(null);
@@ -45,7 +45,7 @@ class AsyncTaskPoolMonitor {
                     if (!AsyncTaskPoolMonitor.this.pool.getQueue().isEmpty()) {
                         IdleMonitor.this.monitorForIdle();
                     } else {
-                        PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(AsyncTaskPoolMonitor.this.monitor, IdleMonitor.this, null);
+                        PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(AsyncTaskPoolMonitor.this.monitor, IdleMonitor.this, (Object) null);
                         runnable.run();
                     }
                 }
@@ -58,7 +58,7 @@ class AsyncTaskPoolMonitor {
                 return;
             }
             if (AsyncTaskPoolMonitor.this.isIdleNow()) {
-                PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(AsyncTaskPoolMonitor.this.monitor, this, null);
+                PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(AsyncTaskPoolMonitor.this.monitor, this, (Object) null);
                 this.onIdle.run();
                 return;
             }
@@ -138,7 +138,7 @@ class AsyncTaskPoolMonitor {
     void notifyWhenIdle(Runnable runnable) {
         Preconditions.checkNotNull(runnable);
         IdleMonitor idleMonitor = new IdleMonitor(runnable);
-        Preconditions.checkState(PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.monitor, null, idleMonitor), "cannot monitor for idle recursively!");
+        Preconditions.checkState(PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.monitor, (Object) null, idleMonitor), "cannot monitor for idle recursively!");
         idleMonitor.monitorForIdle();
     }
 }

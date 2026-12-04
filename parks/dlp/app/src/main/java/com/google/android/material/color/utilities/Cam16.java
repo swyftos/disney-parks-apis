@@ -1,29 +1,20 @@
 package com.google.android.material.color.utilities;
 
 import androidx.annotation.RestrictTo;
-import androidx.camera.video.AudioStats;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public final class Cam16 {
     private final double astar;
     private final double bstar;
     private final double chroma;
     private final double hue;
-
-    /* JADX INFO: renamed from: j */
-    private final double f3485j;
+    private final double j;
     private final double jstar;
-
-    /* JADX INFO: renamed from: m */
-    private final double f3486m;
-
-    /* JADX INFO: renamed from: q */
-    private final double f3487q;
-
-    /* JADX INFO: renamed from: s */
-    private final double f3488s;
-    private final double[] tempArray = {AudioStats.AUDIO_AMPLITUDE_NONE, AudioStats.AUDIO_AMPLITUDE_NONE, AudioStats.AUDIO_AMPLITUDE_NONE};
+    private final double m;
+    private final double q;
+    private final double s;
+    private final double[] tempArray = {0.0d, 0.0d, 0.0d};
     static final double[][] XYZ_TO_CAM16RGB = {new double[]{0.401288d, 0.650173d, -0.051461d}, new double[]{-0.250268d, 1.204414d, 0.045854d}, new double[]{-0.002079d, 0.048952d, 0.953127d}};
     static final double[][] CAM16RGB_TO_XYZ = {new double[]{1.8620678d, -1.0112547d, 0.14918678d}, new double[]{0.38752654d, 0.62144744d, -0.00897398d}, new double[]{-0.0158415d, -0.03412294d, 1.0499644d}};
 
@@ -36,19 +27,19 @@ public final class Cam16 {
     }
 
     public double getJ() {
-        return this.f3485j;
+        return this.j;
     }
 
     public double getQ() {
-        return this.f3487q;
+        return this.q;
     }
 
     public double getM() {
-        return this.f3486m;
+        return this.m;
     }
 
     public double getS() {
-        return this.f3488s;
+        return this.s;
     }
 
     public double getJstar() {
@@ -66,10 +57,10 @@ public final class Cam16 {
     private Cam16(double d, double d2, double d3, double d4, double d5, double d6, double d7, double d8, double d9) {
         this.hue = d;
         this.chroma = d2;
-        this.f3485j = d3;
-        this.f3487q = d4;
-        this.f3486m = d5;
-        this.f3488s = d6;
+        this.j = d3;
+        this.q = d4;
+        this.m = d5;
+        this.s = d6;
         this.jstar = d7;
         this.astar = d8;
         this.bstar = d9;
@@ -109,7 +100,7 @@ public final class Cam16 {
         double d13 = (((dSignum * 20.0d) + d12) + (21.0d * dSignum3)) / 20.0d;
         double d14 = (((dSignum * 40.0d) + d12) + dSignum3) / 20.0d;
         double degrees = Math.toDegrees(Math.atan2(d11, d10));
-        if (degrees < AudioStats.AUDIO_AMPLITUDE_NONE) {
+        if (degrees < 0.0d) {
             degrees += 360.0d;
         } else if (degrees >= 360.0d) {
             degrees -= 360.0d;
@@ -144,7 +135,7 @@ public final class Cam16 {
     public static Cam16 fromUcsInViewingConditions(double d, double d2, double d3, ViewingConditions viewingConditions) {
         double dExpm1 = (Math.expm1(Math.hypot(d2, d3) * 0.0228d) / 0.0228d) / viewingConditions.getFlRoot();
         double dAtan2 = Math.atan2(d3, d2) * 57.29577951308232d;
-        if (dAtan2 < AudioStats.AUDIO_AMPLITUDE_NONE) {
+        if (dAtan2 < 0.0d) {
             dAtan2 += 360.0d;
         }
         return fromJchInViewingConditions(d / (1.0d - ((d - 100.0d) * 0.007d)), dExpm1, dAtan2, viewingConditions);
@@ -160,7 +151,7 @@ public final class Cam16 {
     }
 
     double[] xyzInViewingConditions(ViewingConditions viewingConditions, double[] dArr) {
-        double dPow = Math.pow(((getChroma() == AudioStats.AUDIO_AMPLITUDE_NONE || getJ() == AudioStats.AUDIO_AMPLITUDE_NONE) ? 0.0d : getChroma() / Math.sqrt(getJ() / 100.0d)) / Math.pow(1.64d - Math.pow(0.29d, viewingConditions.getN()), 0.73d), 1.1111111111111112d);
+        double dPow = Math.pow(((getChroma() == 0.0d || getJ() == 0.0d) ? 0.0d : getChroma() / Math.sqrt(getJ() / 100.0d)) / Math.pow(1.64d - Math.pow(0.29d, viewingConditions.getN()), 0.73d), 1.1111111111111112d);
         double radians = Math.toRadians(getHue());
         double dCos = (Math.cos(2.0d + radians) + 3.8d) * 0.25d;
         double aw = viewingConditions.getAw() * Math.pow(getJ() / 100.0d, (1.0d / viewingConditions.getC()) / viewingConditions.getZ());
@@ -175,9 +166,9 @@ public final class Cam16 {
         double d5 = (((451.0d * d2) + d4) + (288.0d * d3)) / 1403.0d;
         double d6 = ((d4 - (891.0d * d2)) - (261.0d * d3)) / 1403.0d;
         double d7 = ((d4 - (d2 * 220.0d)) - (d3 * 6300.0d)) / 1403.0d;
-        double dSignum = Math.signum(d5) * (100.0d / viewingConditions.getFl()) * Math.pow(Math.max(AudioStats.AUDIO_AMPLITUDE_NONE, (Math.abs(d5) * 27.13d) / (400.0d - Math.abs(d5))), 2.380952380952381d);
-        double dSignum2 = Math.signum(d6) * (100.0d / viewingConditions.getFl()) * Math.pow(Math.max(AudioStats.AUDIO_AMPLITUDE_NONE, (Math.abs(d6) * 27.13d) / (400.0d - Math.abs(d6))), 2.380952380952381d);
-        double dSignum3 = Math.signum(d7) * (100.0d / viewingConditions.getFl()) * Math.pow(Math.max(AudioStats.AUDIO_AMPLITUDE_NONE, (Math.abs(d7) * 27.13d) / (400.0d - Math.abs(d7))), 2.380952380952381d);
+        double dSignum = Math.signum(d5) * (100.0d / viewingConditions.getFl()) * Math.pow(Math.max(0.0d, (Math.abs(d5) * 27.13d) / (400.0d - Math.abs(d5))), 2.380952380952381d);
+        double dSignum2 = Math.signum(d6) * (100.0d / viewingConditions.getFl()) * Math.pow(Math.max(0.0d, (Math.abs(d6) * 27.13d) / (400.0d - Math.abs(d6))), 2.380952380952381d);
+        double dSignum3 = Math.signum(d7) * (100.0d / viewingConditions.getFl()) * Math.pow(Math.max(0.0d, (Math.abs(d7) * 27.13d) / (400.0d - Math.abs(d7))), 2.380952380952381d);
         double d8 = dSignum / viewingConditions.getRgbD()[0];
         double d9 = dSignum2 / viewingConditions.getRgbD()[1];
         double d10 = dSignum3 / viewingConditions.getRgbD()[2];

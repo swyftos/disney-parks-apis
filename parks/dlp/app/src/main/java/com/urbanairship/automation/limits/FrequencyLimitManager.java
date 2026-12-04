@@ -1,6 +1,8 @@
 package com.urbanairship.automation.limits;
 
 import android.content.Context;
+import ch.qos.logback.core.CoreConstants;
+import ch.qos.logback.core.joran.action.Action;
 import com.urbanairship.AirshipDispatchers;
 import com.urbanairship.automation.limits.storage.FrequencyLimitDao;
 import com.urbanairship.automation.limits.storage.FrequencyLimitDatabase;
@@ -21,6 +23,7 @@ import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
 import kotlin.coroutines.Continuation;
+import kotlin.coroutines.CoroutineContext;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
@@ -32,18 +35,19 @@ import kotlin.jvm.internal.SourceDebugExtension;
 import kotlin.time.Duration;
 import kotlin.time.DurationKt;
 import kotlin.time.DurationUnit;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineDispatcher;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
+import kotlinx.coroutines.CoroutineStart;
 import kotlinx.coroutines.Job;
 import kotlinx.coroutines.SupervisorKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.VisibleForTesting;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000\u0088\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010%\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010 \n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u001e\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\b\u0000\u0018\u00002\u00020\u0001B\u0017\b\u0010\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006B!\u0012\u0006\u0010\u0007\u001a\u00020\b\u0012\b\b\u0002\u0010\t\u001a\u00020\n\u0012\b\b\u0002\u0010\u000b\u001a\u00020\f¢\u0006\u0002\u0010\rJ\u001b\u0010\u001b\u001a\u00020\u001c2\f\u0010\u001d\u001a\b\u0012\u0004\u0012\u00020\u00100\u001eH\u0001¢\u0006\u0002\b\u001fJ.\u0010 \u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\"0!2\u000e\u0010#\u001a\n\u0012\u0004\u0012\u00020\u0010\u0018\u00010\u001eH\u0086@ø\u0001\u0000ø\u0001\u0001¢\u0006\u0004\b$\u0010%J\u001b\u0010&\u001a\u00020\u001c2\f\u0010\u001d\u001a\b\u0012\u0004\u0012\u00020\u00100'H\u0001¢\u0006\u0002\b(J\u0016\u0010)\u001a\u00020*2\f\u0010\u001d\u001a\b\u0012\u0004\u0012\u00020\u00100\u001eH\u0002J*\u0010+\u001a\b\u0012\u0004\u0012\u00020*0!2\f\u0010,\u001a\b\u0012\u0004\u0012\u00020-0\u001eH\u0086@ø\u0001\u0000ø\u0001\u0001¢\u0006\u0004\b.\u0010%J\u000e\u0010/\u001a\u00020*H\u0082@¢\u0006\u0002\u00100J\u000e\u00101\u001a\u00020*H\u0087@¢\u0006\u0002\u00100R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u000e\u001a\u000e\u0012\u0004\u0012\u00020\u0010\u0012\u0004\u0012\u00020\u00110\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0014\u001a\b\u0012\u0004\u0012\u00020\u00160\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0018X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u001aX\u0082\u0004¢\u0006\u0002\n\u0000\u0082\u0002\u000b\n\u0002\b!\n\u0005\b¡\u001e0\u0001¨\u00062"}, m1836d2 = {"Lcom/urbanairship/automation/limits/FrequencyLimitManager;", "", "context", "Landroid/content/Context;", "config", "Lcom/urbanairship/config/AirshipRuntimeConfig;", "(Landroid/content/Context;Lcom/urbanairship/config/AirshipRuntimeConfig;)V", "dao", "Lcom/urbanairship/automation/limits/storage/FrequencyLimitDao;", "clock", "Lcom/urbanairship/util/Clock;", "dispatcher", "Lkotlinx/coroutines/CoroutineDispatcher;", "(Lcom/urbanairship/automation/limits/storage/FrequencyLimitDao;Lcom/urbanairship/util/Clock;Lkotlinx/coroutines/CoroutineDispatcher;)V", "constraintMap", "", "", "Lcom/urbanairship/automation/limits/ConstraintInfo;", "lock", "Ljava/util/concurrent/locks/ReentrantLock;", "pendingOccurrences", "", "Lcom/urbanairship/automation/limits/storage/OccurrenceEntity;", "queue", "Lcom/urbanairship/util/SerialQueue;", "scope", "Lkotlinx/coroutines/CoroutineScope;", "checkAndIncrement", "", "constraintIDs", "", "checkAndIncrement$urbanairship_automation_release", "getFrequencyChecker", "Lkotlin/Result;", "Lcom/urbanairship/automation/limits/FrequencyChecker;", "constraintIds", "getFrequencyChecker-gIAlu-s", "(Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "isOverLimit", "", "isOverLimit$urbanairship_automation_release", "recordOccurrence", "", "setConstraints", "constraints", "Lcom/urbanairship/automation/limits/FrequencyConstraint;", "setConstraints-gIAlu-s", "writePending", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "writePendingInQueue", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@Metadata(d1 = {"\u0000\u0088\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010%\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010 \n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u001e\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\b\u0000\u0018\u00002\u00020\u0001B\u0017\b\u0010\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006B!\u0012\u0006\u0010\u0007\u001a\u00020\b\u0012\b\b\u0002\u0010\t\u001a\u00020\n\u0012\b\b\u0002\u0010\u000b\u001a\u00020\f¢\u0006\u0002\u0010\rJ\u001b\u0010\u001b\u001a\u00020\u001c2\f\u0010\u001d\u001a\b\u0012\u0004\u0012\u00020\u00100\u001eH\u0001¢\u0006\u0002\b\u001fJ.\u0010 \u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\"0!2\u000e\u0010#\u001a\n\u0012\u0004\u0012\u00020\u0010\u0018\u00010\u001eH\u0086@ø\u0001\u0000ø\u0001\u0001¢\u0006\u0004\b$\u0010%J\u001b\u0010&\u001a\u00020\u001c2\f\u0010\u001d\u001a\b\u0012\u0004\u0012\u00020\u00100'H\u0001¢\u0006\u0002\b(J\u0016\u0010)\u001a\u00020*2\f\u0010\u001d\u001a\b\u0012\u0004\u0012\u00020\u00100\u001eH\u0002J*\u0010+\u001a\b\u0012\u0004\u0012\u00020*0!2\f\u0010,\u001a\b\u0012\u0004\u0012\u00020-0\u001eH\u0086@ø\u0001\u0000ø\u0001\u0001¢\u0006\u0004\b.\u0010%J\u000e\u0010/\u001a\u00020*H\u0082@¢\u0006\u0002\u00100J\u000e\u00101\u001a\u00020*H\u0087@¢\u0006\u0002\u00100R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u000e\u001a\u000e\u0012\u0004\u0012\u00020\u0010\u0012\u0004\u0012\u00020\u00110\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0014\u001a\b\u0012\u0004\u0012\u00020\u00160\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0018X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u001aX\u0082\u0004¢\u0006\u0002\n\u0000\u0082\u0002\u000b\n\u0002\b!\n\u0005\b¡\u001e0\u0001¨\u00062"}, d2 = {"Lcom/urbanairship/automation/limits/FrequencyLimitManager;", "", CoreConstants.CONTEXT_SCOPE_VALUE, "Landroid/content/Context;", "config", "Lcom/urbanairship/config/AirshipRuntimeConfig;", "(Landroid/content/Context;Lcom/urbanairship/config/AirshipRuntimeConfig;)V", "dao", "Lcom/urbanairship/automation/limits/storage/FrequencyLimitDao;", "clock", "Lcom/urbanairship/util/Clock;", "dispatcher", "Lkotlinx/coroutines/CoroutineDispatcher;", "(Lcom/urbanairship/automation/limits/storage/FrequencyLimitDao;Lcom/urbanairship/util/Clock;Lkotlinx/coroutines/CoroutineDispatcher;)V", "constraintMap", "", "", "Lcom/urbanairship/automation/limits/ConstraintInfo;", "lock", "Ljava/util/concurrent/locks/ReentrantLock;", "pendingOccurrences", "", "Lcom/urbanairship/automation/limits/storage/OccurrenceEntity;", "queue", "Lcom/urbanairship/util/SerialQueue;", Action.SCOPE_ATTRIBUTE, "Lkotlinx/coroutines/CoroutineScope;", "checkAndIncrement", "", "constraintIDs", "", "checkAndIncrement$urbanairship_automation_release", "getFrequencyChecker", "Lkotlin/Result;", "Lcom/urbanairship/automation/limits/FrequencyChecker;", "constraintIds", "getFrequencyChecker-gIAlu-s", "(Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "isOverLimit", "", "isOverLimit$urbanairship_automation_release", "recordOccurrence", "", "setConstraints", "constraints", "Lcom/urbanairship/automation/limits/FrequencyConstraint;", "setConstraints-gIAlu-s", "writePending", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "writePendingInQueue", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nFrequencyLimitManager.kt\nKotlin\n*S Kotlin\n*F\n+ 1 FrequencyLimitManager.kt\ncom/urbanairship/automation/limits/FrequencyLimitManager\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,235:1\n1747#2,3:236\n1855#2,2:239\n1549#2:241\n1620#2,3:242\n1855#2,2:245\n*S KotlinDebug\n*F\n+ 1 FrequencyLimitManager.kt\ncom/urbanairship/automation/limits/FrequencyLimitManager\n*L\n49#1:236,3\n87#1:239,2\n114#1:241\n114#1:242,3\n119#1:245,2\n*E\n"})
 public final class FrequencyLimitManager {
     private final Clock clock;
@@ -54,18 +58,17 @@ public final class FrequencyLimitManager {
     private final SerialQueue queue;
     private final CoroutineScope scope;
 
-    /* JADX INFO: renamed from: com.urbanairship.automation.limits.FrequencyLimitManager$writePending$1 */
-    static final class C51041 extends ContinuationImpl {
+    /* JADX INFO: renamed from: com.urbanairship.automation.limits.FrequencyLimitManager$writePending$1, reason: invalid class name */
+    static final class AnonymousClass1 extends ContinuationImpl {
         Object L$0;
         Object L$1;
         int label;
         /* synthetic */ Object result;
 
-        C51041(Continuation continuation) {
+        AnonymousClass1(Continuation continuation) {
             super(continuation);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             this.result = obj;
             this.label |= Integer.MIN_VALUE;
@@ -73,33 +76,33 @@ public final class FrequencyLimitManager {
         }
     }
 
-    public FrequencyLimitManager(@NotNull FrequencyLimitDao dao, @NotNull Clock clock, @NotNull CoroutineDispatcher dispatcher) {
-        Intrinsics.checkNotNullParameter(dao, "dao");
+    public FrequencyLimitManager(@NotNull FrequencyLimitDao frequencyLimitDao, @NotNull Clock clock, @NotNull CoroutineDispatcher coroutineDispatcher) {
+        Intrinsics.checkNotNullParameter(frequencyLimitDao, "dao");
         Intrinsics.checkNotNullParameter(clock, "clock");
-        Intrinsics.checkNotNullParameter(dispatcher, "dispatcher");
-        this.dao = dao;
+        Intrinsics.checkNotNullParameter(coroutineDispatcher, "dispatcher");
+        this.dao = frequencyLimitDao;
         this.clock = clock;
         this.lock = new ReentrantLock();
-        this.scope = CoroutineScopeKt.CoroutineScope(dispatcher.plus(SupervisorKt.SupervisorJob$default((Job) null, 1, (Object) null)));
+        this.scope = CoroutineScopeKt.CoroutineScope(coroutineDispatcher.plus(SupervisorKt.SupervisorJob$default((Job) null, 1, (Object) null)));
         this.constraintMap = new LinkedHashMap();
         this.pendingOccurrences = new ArrayList();
         this.queue = new SerialQueue();
     }
 
     /* JADX WARN: Illegal instructions before constructor call */
-    public /* synthetic */ FrequencyLimitManager(FrequencyLimitDao frequencyLimitDao, Clock DEFAULT_CLOCK, CoroutineDispatcher coroutineDispatcher, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public /* synthetic */ FrequencyLimitManager(FrequencyLimitDao frequencyLimitDao, Clock clock, CoroutineDispatcher coroutineDispatcher, int i, DefaultConstructorMarker defaultConstructorMarker) {
         if ((i & 2) != 0) {
-            DEFAULT_CLOCK = Clock.DEFAULT_CLOCK;
-            Intrinsics.checkNotNullExpressionValue(DEFAULT_CLOCK, "DEFAULT_CLOCK");
+            clock = Clock.DEFAULT_CLOCK;
+            Intrinsics.checkNotNullExpressionValue(clock, "DEFAULT_CLOCK");
         }
-        this(frequencyLimitDao, DEFAULT_CLOCK, (i & 4) != 0 ? AirshipDispatchers.INSTANCE.getIO() : coroutineDispatcher);
+        this(frequencyLimitDao, clock, (i & 4) != 0 ? AirshipDispatchers.INSTANCE.getIO() : coroutineDispatcher);
     }
 
     /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public FrequencyLimitManager(@NotNull Context context, @NotNull AirshipRuntimeConfig config) {
-        this(FrequencyLimitDatabase.INSTANCE.createDatabase(context, config).getDao(), null, null, 6, null);
-        Intrinsics.checkNotNullParameter(context, "context");
-        Intrinsics.checkNotNullParameter(config, "config");
+    public FrequencyLimitManager(@NotNull Context context, @NotNull AirshipRuntimeConfig airshipRuntimeConfig) {
+        this(FrequencyLimitDatabase.INSTANCE.createDatabase(context, airshipRuntimeConfig).getDao(), null, null, 6, null);
+        Intrinsics.checkNotNullParameter(context, CoreConstants.CONTEXT_SCOPE_VALUE);
+        Intrinsics.checkNotNullParameter(airshipRuntimeConfig, "config");
     }
 
     @VisibleForTesting
@@ -119,8 +122,8 @@ public final class FrequencyLimitManager {
                     if (constraintInfo != null && constraintInfo.getOccurrences().size() >= constraintInfo.getConstraint().getCount()) {
                         CollectionsKt.sortWith(constraintInfo.getOccurrences(), new OccurrenceEntity.Comparator());
                         long timeStamp = ((OccurrenceEntity) constraintInfo.getOccurrences().get(constraintInfo.getOccurrences().size() - constraintInfo.getConstraint().getCount())).getTimeStamp();
-                        Duration.Companion companion = Duration.INSTANCE;
-                        if (Duration.m5771compareToLRDsOJo(DurationKt.toDuration(this.clock.currentTimeMillis() - timeStamp, DurationUnit.MILLISECONDS), constraintInfo.getConstraint().m5059getRangeUwyO8pc()) <= 0) {
+                        Duration.Companion companion = Duration.Companion;
+                        if (Duration.compareTo-LRDsOJo(DurationKt.toDuration(this.clock.currentTimeMillis() - timeStamp, DurationUnit.MILLISECONDS), constraintInfo.getConstraint().m416getRangeUwyO8pc()) <= 0) {
                             z = true;
                             break;
                         }
@@ -168,32 +171,29 @@ public final class FrequencyLimitManager {
             }
             Unit unit = Unit.INSTANCE;
             reentrantLock.unlock();
-            BuildersKt__Builders_commonKt.launch$default(this.scope, null, null, new C51022(null), 3, null);
+            BuildersKt.launch$default(this.scope, (CoroutineContext) null, (CoroutineStart) null, new AnonymousClass2(null), 3, (Object) null);
         } catch (Throwable th) {
             reentrantLock.unlock();
             throw th;
         }
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.automation.limits.FrequencyLimitManager$recordOccurrence$2 */
-    static final class C51022 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: com.urbanairship.automation.limits.FrequencyLimitManager$recordOccurrence$2, reason: invalid class name */
+    static final class AnonymousClass2 extends SuspendLambda implements Function2 {
         int label;
 
-        C51022(Continuation continuation) {
+        AnonymousClass2(Continuation continuation) {
             super(2, continuation);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            return FrequencyLimitManager.this.new C51022(continuation);
+            return FrequencyLimitManager.this.new AnonymousClass2(continuation);
         }
 
-        @Override // kotlin.jvm.functions.Function2
         public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-            return ((C51022) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return create(coroutineScope, continuation).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             int i = this.label;
@@ -214,25 +214,22 @@ public final class FrequencyLimitManager {
         }
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.automation.limits.FrequencyLimitManager$writePendingInQueue$2 */
-    static final class C51052 extends SuspendLambda implements Function1 {
+    /* JADX INFO: renamed from: com.urbanairship.automation.limits.FrequencyLimitManager$writePendingInQueue$2, reason: invalid class name and case insensitive filesystem */
+    static final class C04222 extends SuspendLambda implements Function1 {
         int label;
 
-        C51052(Continuation continuation) {
+        C04222(Continuation continuation) {
             super(1, continuation);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Continuation continuation) {
-            return FrequencyLimitManager.this.new C51052(continuation);
+            return FrequencyLimitManager.this.new C04222(continuation);
         }
 
-        @Override // kotlin.jvm.functions.Function1
         public final Object invoke(Continuation continuation) {
-            return ((C51052) create(continuation)).invokeSuspend(Unit.INSTANCE);
+            return create(continuation).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             int i = this.label;
@@ -256,7 +253,7 @@ public final class FrequencyLimitManager {
     @VisibleForTesting
     @Nullable
     public final Object writePendingInQueue(@NotNull Continuation<? super Unit> continuation) {
-        Object objRun = this.queue.run(new C51052(null), continuation);
+        Object objRun = this.queue.run(new C04222(null), continuation);
         return objRun == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objRun : Unit.INSTANCE;
     }
 
@@ -275,10 +272,10 @@ public final class FrequencyLimitManager {
     public final java.lang.Object writePending(kotlin.coroutines.Continuation r8) {
         /*
             r7 = this;
-            boolean r0 = r8 instanceof com.urbanairship.automation.limits.FrequencyLimitManager.C51041
+            boolean r0 = r8 instanceof com.urbanairship.automation.limits.FrequencyLimitManager.AnonymousClass1
             if (r0 == 0) goto L13
             r0 = r8
-            com.urbanairship.automation.limits.FrequencyLimitManager$writePending$1 r0 = (com.urbanairship.automation.limits.FrequencyLimitManager.C51041) r0
+            com.urbanairship.automation.limits.FrequencyLimitManager$writePending$1 r0 = (com.urbanairship.automation.limits.FrequencyLimitManager.AnonymousClass1) r0
             int r1 = r0.label
             r2 = -2147483648(0xffffffff80000000, float:-0.0)
             r3 = r1 & r2
@@ -361,7 +358,7 @@ public final class FrequencyLimitManager {
             r2 = r8
             r8 = r6
         L98:
-            com.urbanairship.UALog.m1752v(r8)
+            com.urbanairship.UALog.v(r8)
             goto L92
         L9c:
             kotlin.Unit r7 = kotlin.Unit.INSTANCE
@@ -376,7 +373,7 @@ public final class FrequencyLimitManager {
     /* JADX WARN: Code duplicated, block: B:7:0x0013  */
     @Nullable
     /* JADX INFO: renamed from: getFrequencyChecker-gIAlu-s, reason: not valid java name */
-    public final Object m5057getFrequencyCheckergIAlus(@Nullable List<String> list, @NotNull Continuation<? super Result<? extends FrequencyChecker>> continuation) {
+    public final Object m413getFrequencyCheckergIAlus(@Nullable List<String> list, @NotNull Continuation<? super Result<? extends FrequencyChecker>> continuation) {
         FrequencyLimitManager$getFrequencyChecker$1 frequencyLimitManager$getFrequencyChecker$1;
         if (continuation instanceof FrequencyLimitManager$getFrequencyChecker$1) {
             frequencyLimitManager$getFrequencyChecker$1 = (FrequencyLimitManager$getFrequencyChecker$1) continuation;
@@ -395,7 +392,7 @@ public final class FrequencyLimitManager {
         if (i2 == 0) {
             ResultKt.throwOnFailure(objRun);
             if (list == null || list.isEmpty()) {
-                return Result.m5277constructorimpl(null);
+                return Result.constructor-impl((Object) null);
             }
             SerialQueue serialQueue = this.queue;
             FrequencyLimitManager$getFrequencyChecker$2 frequencyLimitManager$getFrequencyChecker$2 = new FrequencyLimitManager$getFrequencyChecker$2(this, list, null);
@@ -410,13 +407,13 @@ public final class FrequencyLimitManager {
             }
             ResultKt.throwOnFailure(objRun);
         }
-        return ((Result) objRun).getValue();
+        return ((Result) objRun).unbox-impl();
     }
 
     /* JADX WARN: Code duplicated, block: B:7:0x0013  */
     @Nullable
     /* JADX INFO: renamed from: setConstraints-gIAlu-s, reason: not valid java name */
-    public final Object m5058setConstraintsgIAlus(@NotNull List<FrequencyConstraint> list, @NotNull Continuation<? super Result<Unit>> continuation) {
+    public final Object m414setConstraintsgIAlus(@NotNull List<FrequencyConstraint> list, @NotNull Continuation<? super Result<Unit>> continuation) {
         FrequencyLimitManager$setConstraints$1 frequencyLimitManager$setConstraints$1;
         if (continuation instanceof FrequencyLimitManager$setConstraints$1) {
             frequencyLimitManager$setConstraints$1 = (FrequencyLimitManager$setConstraints$1) continuation;
@@ -447,6 +444,6 @@ public final class FrequencyLimitManager {
             }
             ResultKt.throwOnFailure(objRun);
         }
-        return ((Result) objRun).getValue();
+        return ((Result) objRun).unbox-impl();
     }
 }

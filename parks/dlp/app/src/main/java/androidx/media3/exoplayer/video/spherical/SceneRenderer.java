@@ -13,7 +13,7 @@ import androidx.media3.exoplayer.video.VideoFrameMetadataListener;
 import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class SceneRenderer implements VideoFrameMetadataListener, CameraMotionListener {
     private byte[] lastProjectionData;
     private SurfaceTexture surfaceTexture;
@@ -41,7 +41,7 @@ final class SceneRenderer implements VideoFrameMetadataListener, CameraMotionLis
             GlUtil.checkGlError();
             this.textureId = GlUtil.createExternalTexture();
         } catch (GlUtil.GlException e) {
-            Log.m227e("SceneRenderer", "Failed to initialize the renderer", e);
+            Log.e("SceneRenderer", "Failed to initialize the renderer", e);
         }
         SurfaceTexture surfaceTexture = new SurfaceTexture(this.textureId);
         this.surfaceTexture = surfaceTexture;
@@ -64,14 +64,14 @@ final class SceneRenderer implements VideoFrameMetadataListener, CameraMotionLis
         try {
             GlUtil.checkGlError();
         } catch (GlUtil.GlException e) {
-            Log.m227e("SceneRenderer", "Failed to draw a frame", e);
+            Log.e("SceneRenderer", "Failed to draw a frame", e);
         }
         if (this.frameAvailable.compareAndSet(true, false)) {
             ((SurfaceTexture) Assertions.checkNotNull(this.surfaceTexture)).updateTexImage();
             try {
                 GlUtil.checkGlError();
             } catch (GlUtil.GlException e2) {
-                Log.m227e("SceneRenderer", "Failed to draw a frame", e2);
+                Log.e("SceneRenderer", "Failed to draw a frame", e2);
             }
             if (this.resetRotationAtNextFrame.compareAndSet(true, false)) {
                 GlUtil.setToIdentity(this.rotationMatrix);

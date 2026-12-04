@@ -4,7 +4,7 @@ import java.io.Serializable;
 import org.picocontainer.ComponentAdapter;
 import org.picocontainer.LifecycleStrategy;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class NullLifecycleStrategy implements LifecycleStrategy, Serializable {
     @Override // org.picocontainer.LifecycleStrategy
     public void dispose(Object obj) {

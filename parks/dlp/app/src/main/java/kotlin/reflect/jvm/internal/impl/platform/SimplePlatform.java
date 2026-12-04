@@ -1,9 +1,8 @@
 package kotlin.reflect.jvm.internal.impl.platform;
 
-import ch.qos.logback.core.CoreConstants;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class SimplePlatform {
     private final String platformName;
     private final TargetPlatformVersion targetPlatformVersion;
@@ -14,7 +13,7 @@ public abstract class SimplePlatform {
         if (targetName.length() <= 0) {
             return this.platformName;
         }
-        return this.platformName + " (" + targetName + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+        return this.platformName + " (" + targetName + ')';
     }
 
     @NotNull

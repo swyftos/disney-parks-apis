@@ -11,7 +11,7 @@ import java.io.Reader;
 import java.io.StringReader;
 import java.io.Writer;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public abstract class TypeAdapter<T> {
     public abstract T read(JsonReader jsonReader) throws IOException;
 

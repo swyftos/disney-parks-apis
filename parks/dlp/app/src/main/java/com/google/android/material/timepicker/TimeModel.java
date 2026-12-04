@@ -6,7 +6,7 @@ import android.os.Parcelable;
 import com.google.android.material.R;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class TimeModel implements Parcelable {
     public static final Parcelable.Creator<TimeModel> CREATOR = new Parcelable.Creator() { // from class: com.google.android.material.timepicker.TimeModel.1
         @Override // android.os.Parcelable.Creator

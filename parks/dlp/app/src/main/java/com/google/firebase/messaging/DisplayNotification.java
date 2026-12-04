@@ -9,7 +9,6 @@ import android.os.Process;
 import android.os.SystemClock;
 import android.util.Log;
 import androidx.core.app.NotificationCompat;
-import com.amazonaws.mobileconnectors.p016s3.transferutility.TransferService;
 import com.google.android.gms.common.util.PlatformVersion;
 import com.google.android.gms.tasks.Tasks;
 import java.util.List;
@@ -18,7 +17,7 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class DisplayNotification {
     private final Context context;
     private final Executor networkIoExecutor;
@@ -101,6 +100,6 @@ class DisplayNotification {
         if (Log.isLoggable(Constants.TAG, 3)) {
             Log.d(Constants.TAG, "Showing notification");
         }
-        ((NotificationManager) this.context.getSystemService(TransferService.INTENT_KEY_NOTIFICATION)).notify(displayNotificationInfo.tag, displayNotificationInfo.f3573id, displayNotificationInfo.notificationBuilder.build());
+        ((NotificationManager) this.context.getSystemService("notification")).notify(displayNotificationInfo.tag, displayNotificationInfo.id, displayNotificationInfo.notificationBuilder.build());
     }
 }

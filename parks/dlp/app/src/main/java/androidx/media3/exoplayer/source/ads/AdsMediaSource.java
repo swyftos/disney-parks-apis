@@ -6,7 +6,7 @@ import android.os.SystemClock;
 import androidx.annotation.Nullable;
 import androidx.media3.common.AdPlaybackState;
 import androidx.media3.common.AdViewProvider;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.MediaItem;
 import androidx.media3.common.Timeline;
 import androidx.media3.common.util.Assertions;
@@ -31,7 +31,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class AdsMediaSource extends CompositeMediaSource<MediaSource.MediaPeriodId> {
     private static final MediaSource.MediaPeriodId CHILD_SOURCE_MEDIA_PERIOD_ID = new MediaSource.MediaPeriodId(new Object());
@@ -162,7 +162,7 @@ public final class AdsMediaSource extends CompositeMediaSource<MediaSource.Media
     @Override // androidx.media3.exoplayer.source.MediaSource
     public void releasePeriod(MediaPeriod mediaPeriod) {
         MaskingMediaPeriod maskingMediaPeriod = (MaskingMediaPeriod) mediaPeriod;
-        MediaSource.MediaPeriodId mediaPeriodId = maskingMediaPeriod.f120id;
+        MediaSource.MediaPeriodId mediaPeriodId = maskingMediaPeriod.id;
         if (mediaPeriodId.isAd()) {
             AdMediaSourceHolder adMediaSourceHolder = (AdMediaSourceHolder) Assertions.checkNotNull(this.adMediaSourceHolders[mediaPeriodId.adGroupIndex][mediaPeriodId.adIndexInAdGroup]);
             adMediaSourceHolder.releaseMediaPeriod(maskingMediaPeriod);
@@ -288,7 +288,7 @@ public final class AdsMediaSource extends CompositeMediaSource<MediaSource.Media
                 AdMediaSourceHolder[] adMediaSourceHolderArr2 = this.adMediaSourceHolders[i];
                 if (i2 < adMediaSourceHolderArr2.length) {
                     AdMediaSourceHolder adMediaSourceHolder = adMediaSourceHolderArr2[i2];
-                    jArr[i][i2] = adMediaSourceHolder == null ? C0740C.TIME_UNSET : adMediaSourceHolder.getDurationUs();
+                    jArr[i][i2] = adMediaSourceHolder == null ? C.TIME_UNSET : adMediaSourceHolder.getDurationUs();
                     i2++;
                 }
             }
@@ -391,13 +391,11 @@ public final class AdsMediaSource extends CompositeMediaSource<MediaSource.Media
         private final List activeMediaPeriods = new ArrayList();
         private MediaItem adMediaItem;
         private MediaSource adMediaSource;
-
-        /* JADX INFO: renamed from: id */
-        private final MediaSource.MediaPeriodId f122id;
+        private final MediaSource.MediaPeriodId id;
         private Timeline timeline;
 
         public AdMediaSourceHolder(MediaSource.MediaPeriodId mediaPeriodId) {
-            this.f122id = mediaPeriodId;
+            this.id = mediaPeriodId;
         }
 
         public void initializeWithMediaSource(MediaSource mediaSource, MediaItem mediaItem) {
@@ -408,7 +406,7 @@ public final class AdsMediaSource extends CompositeMediaSource<MediaSource.Media
                 maskingMediaPeriod.setMediaSource(mediaSource);
                 maskingMediaPeriod.setPrepareListener(AdsMediaSource.this.new AdPrepareListener(mediaItem));
             }
-            AdsMediaSource.this.prepareChildSource(this.f122id, mediaSource);
+            AdsMediaSource.this.prepareChildSource(this.id, mediaSource);
         }
 
         public MediaPeriod createMediaPeriod(MediaSource.MediaPeriodId mediaPeriodId, Allocator allocator, long j) {
@@ -432,7 +430,7 @@ public final class AdsMediaSource extends CompositeMediaSource<MediaSource.Media
                 Object uidOfPeriod = timeline.getUidOfPeriod(0);
                 for (int i = 0; i < this.activeMediaPeriods.size(); i++) {
                     MaskingMediaPeriod maskingMediaPeriod = (MaskingMediaPeriod) this.activeMediaPeriods.get(i);
-                    maskingMediaPeriod.createPeriod(new MediaSource.MediaPeriodId(uidOfPeriod, maskingMediaPeriod.f120id.windowSequenceNumber));
+                    maskingMediaPeriod.createPeriod(new MediaSource.MediaPeriodId(uidOfPeriod, maskingMediaPeriod.id.windowSequenceNumber));
                 }
             }
             this.timeline = timeline;
@@ -440,7 +438,7 @@ public final class AdsMediaSource extends CompositeMediaSource<MediaSource.Media
 
         public long getDurationUs() {
             Timeline timeline = this.timeline;
-            return timeline == null ? C0740C.TIME_UNSET : timeline.getPeriod(0, AdsMediaSource.this.period).getDurationUs();
+            return timeline == null ? C.TIME_UNSET : timeline.getPeriod(0, AdsMediaSource.this.period).getDurationUs();
         }
 
         public void releaseMediaPeriod(MaskingMediaPeriod maskingMediaPeriod) {
@@ -450,7 +448,7 @@ public final class AdsMediaSource extends CompositeMediaSource<MediaSource.Media
 
         public void release() {
             if (hasMediaSource()) {
-                AdsMediaSource.this.releaseChildSource(this.f122id);
+                AdsMediaSource.this.releaseChildSource(this.id);
             }
         }
 

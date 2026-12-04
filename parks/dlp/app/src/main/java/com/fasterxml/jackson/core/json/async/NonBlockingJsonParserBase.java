@@ -1,25 +1,22 @@
 package com.fasterxml.jackson.core.json.async;
 
-import androidx.media3.exoplayer.analytics.AnalyticsListener;
-import androidx.media3.extractor.p007ts.PsExtractor;
 import com.fasterxml.jackson.core.Base64Variant;
 import com.fasterxml.jackson.core.JsonLocation;
 import com.fasterxml.jackson.core.JsonParseException;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.core.JsonToken;
 import com.fasterxml.jackson.core.ObjectCodec;
+import com.fasterxml.jackson.core.base.GeneratorBase;
 import com.fasterxml.jackson.core.base.ParserBase;
+import com.fasterxml.jackson.core.io.IOContext;
 import com.fasterxml.jackson.core.json.JsonReadContext;
-import com.fasterxml.jackson.core.p028io.IOContext;
 import com.fasterxml.jackson.core.sym.ByteQuadsCanonicalizer;
 import com.fasterxml.jackson.core.util.ByteArrayBuilder;
-import com.microsoft.appcenter.crashes.utils.ErrorLogHelper;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.io.Writer;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class NonBlockingJsonParserBase extends ParserBase {
     protected static final int MAJOR_ARRAY_ELEMENT_FIRST = 5;
     protected static final int MAJOR_ARRAY_ELEMENT_NEXT = 6;
@@ -176,14 +173,14 @@ public abstract class NonBlockingJsonParserBase extends ParserBase {
     }
 
     protected final String _getText2(JsonToken jsonToken) {
-        int iM1413id;
-        if (jsonToken == null || (iM1413id = jsonToken.m1413id()) == -1) {
+        int iId;
+        if (jsonToken == null || (iId = jsonToken.id()) == -1) {
             return null;
         }
-        if (iM1413id == 5) {
+        if (iId == 5) {
             return this._parsingContext.getCurrentName();
         }
-        if (iM1413id == 6 || iM1413id == 7 || iM1413id == 8) {
+        if (iId == 6 || iId == 7 || iId == 8) {
             return this._textBuffer.contentsAsString();
         }
         return jsonToken.asString();
@@ -244,9 +241,9 @@ public abstract class NonBlockingJsonParserBase extends ParserBase {
         if (jsonToken == null) {
             return null;
         }
-        int iM1413id = jsonToken.m1413id();
-        if (iM1413id != 5) {
-            if (iM1413id == 6 || iM1413id == 7 || iM1413id == 8) {
+        int iId = jsonToken.id();
+        if (iId != 5) {
+            if (iId == 6 || iId == 7 || iId == 8) {
                 return this._textBuffer.getTextBuffer();
             }
             return this._currToken.asCharArray();
@@ -272,11 +269,11 @@ public abstract class NonBlockingJsonParserBase extends ParserBase {
         if (jsonToken == null) {
             return 0;
         }
-        int iM1413id = jsonToken.m1413id();
-        if (iM1413id == 5) {
+        int iId = jsonToken.id();
+        if (iId == 5) {
             return this._parsingContext.getCurrentName().length();
         }
-        if (iM1413id == 6 || iM1413id == 7 || iM1413id == 8) {
+        if (iId == 6 || iId == 7 || iId == 8) {
             return this._textBuffer.size();
         }
         return this._currToken.asCharArray().length;
@@ -288,8 +285,8 @@ public abstract class NonBlockingJsonParserBase extends ParserBase {
         if (jsonToken == null) {
             return 0;
         }
-        int iM1413id = jsonToken.m1413id();
-        if (iM1413id == 6 || iM1413id == 7 || iM1413id == 8) {
+        int iId = jsonToken.id();
+        if (iId == 6 || iId == 7 || iId == 8) {
             return this._textBuffer.getTextOffset();
         }
         return 0;
@@ -364,7 +361,7 @@ public abstract class NonBlockingJsonParserBase extends ParserBase {
     protected final JsonToken _closeObjectScope() throws IOException {
         int i;
         if (!this._parsingContext.inObject()) {
-            _reportMismatchedEndMarker(ErrorLogHelper.MAX_PROPERTY_ITEM_LENGTH, AbstractJsonLexerKt.END_LIST);
+            _reportMismatchedEndMarker(125, ']');
         }
         JsonReadContext parent = this._parsingContext.getParent();
         this._parsingContext = parent;
@@ -457,7 +454,7 @@ public abstract class NonBlockingJsonParserBase extends ParserBase {
                 if ((i16 & 224) == 192) {
                     i4 = i16 & 31;
                 } else {
-                    if ((i16 & PsExtractor.VIDEO_STREAM_MASK) == 224) {
+                    if ((i16 & 240) == 224) {
                         i4 = i16 & 15;
                         i5 = 2;
                     } else if ((i16 & 248) == 240) {
@@ -505,8 +502,8 @@ public abstract class NonBlockingJsonParserBase extends ParserBase {
                         if (i15 >= cArrEmptyAndGetCurrentSegment.length) {
                             cArrEmptyAndGetCurrentSegment = this._textBuffer.expandCurrentSegment();
                         }
-                        cArrEmptyAndGetCurrentSegment[i15] = (char) ((i19 >> 10) + 55296);
-                        i17 = (i19 & AnalyticsListener.EVENT_DRM_KEYS_LOADED) | 56320;
+                        cArrEmptyAndGetCurrentSegment[i15] = (char) ((i19 >> 10) + GeneratorBase.SURR1_FIRST);
+                        i17 = (i19 & 1023) | GeneratorBase.SURR2_FIRST;
                         i15++;
                     }
                 }
@@ -549,8 +546,8 @@ public abstract class NonBlockingJsonParserBase extends ParserBase {
                     if (i15 >= cArrEmptyAndGetCurrentSegment.length) {
                         cArrEmptyAndGetCurrentSegment = this._textBuffer.expandCurrentSegment();
                     }
-                    cArrEmptyAndGetCurrentSegment[i15] = (char) ((i110 >> 10) + 55296);
-                    i17 = (i110 & AnalyticsListener.EVENT_DRM_KEYS_LOADED) | 56320;
+                    cArrEmptyAndGetCurrentSegment[i15] = (char) ((i110 >> 10) + GeneratorBase.SURR1_FIRST);
+                    i17 = (i110 & 1023) | GeneratorBase.SURR2_FIRST;
                     i15++;
                 }
             }

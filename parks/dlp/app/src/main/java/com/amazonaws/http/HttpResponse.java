@@ -1,5 +1,6 @@
 package com.amazonaws.http;
 
+import com.amazonaws.services.s3.Headers;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Collections;
@@ -7,7 +8,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.zip.GZIPInputStream;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class HttpResponse {
     private InputStream content;
     private final Map headers;
@@ -30,7 +31,7 @@ public class HttpResponse {
         if (this.content == null) {
             synchronized (this) {
                 try {
-                    if (this.rawContent != null && "gzip".equals(this.headers.get("Content-Encoding"))) {
+                    if (this.rawContent != null && "gzip".equals(this.headers.get(Headers.CONTENT_ENCODING))) {
                         this.content = new GZIPInputStream(this.rawContent);
                     } else {
                         this.content = this.rawContent;

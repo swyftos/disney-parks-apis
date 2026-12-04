@@ -1,10 +1,9 @@
 package com.google.android.gms.internal.mlkit_common;
 
-import com.urbanairship.json.matchers.ArrayContainsMatcher;
 import java.util.AbstractMap;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzam extends zzaf {
     final /* synthetic */ zzan zza;
 
@@ -14,7 +13,7 @@ final class zzam extends zzaf {
 
     @Override // java.util.List
     public final /* bridge */ /* synthetic */ Object get(int i) {
-        zzt.zza(i, this.zza.zzc, ArrayContainsMatcher.INDEX_KEY);
+        zzt.zza(i, this.zza.zzc, "index");
         int i2 = i + i;
         Object obj = this.zza.zzb[i2];
         Objects.requireNonNull(obj);

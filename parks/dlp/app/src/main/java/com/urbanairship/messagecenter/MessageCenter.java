@@ -6,13 +6,7 @@ import android.net.Uri;
 import androidx.annotation.RestrictTo;
 import androidx.annotation.VisibleForTesting;
 import androidx.annotation.WorkerThread;
-import com.ReactNativeBlobUtil.ReactNativeBlobUtilConst;
-import com.google.android.gms.common.internal.ServiceSpecificExtraArgs;
-import com.google.firebase.messaging.Constants;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
-import com.tagcommander.lib.p193serverside.schemas.TCVideoEventPropertiesNames;
 import com.urbanairship.AirshipComponent;
-import com.urbanairship.AirshipConfigOptions;
 import com.urbanairship.AirshipExecutors;
 import com.urbanairship.Predicate;
 import com.urbanairship.PreferenceDataStore;
@@ -24,16 +18,18 @@ import com.urbanairship.config.AirshipRuntimeConfig;
 import com.urbanairship.job.JobDispatcher;
 import com.urbanairship.job.JobInfo;
 import com.urbanairship.job.JobResult;
-import com.urbanairship.messagecenter.p040ui.MessageCenterActivity;
+import com.urbanairship.messagecenter.ui.MessageCenterActivity;
 import com.urbanairship.push.PushListener;
 import com.urbanairship.push.PushManager;
 import com.urbanairship.push.PushMessage;
+import expo.modules.interfaces.permissions.PermissionsResponse;
 import java.util.List;
 import kotlin.Metadata;
 import kotlin.Result;
 import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.coroutines.Continuation;
+import kotlin.coroutines.CoroutineContext;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.JvmOverloads;
@@ -45,20 +41,20 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.SourceDebugExtension;
 import kotlin.text.StringsKt;
-import kotlinx.coroutines.BuildersKt__BuildersKt;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CompletableJob;
 import kotlinx.coroutines.CoroutineDispatcher;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
+import kotlinx.coroutines.CoroutineStart;
 import kotlinx.coroutines.Dispatchers;
 import kotlinx.coroutines.Job;
 import kotlinx.coroutines.SupervisorKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000 \u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000e\n\u0002\b\u0006\u0018\u0000 A2\u00020\u0001:\u0002ABB7\b\u0011\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t\u0012\u0006\u0010\n\u001a\u00020\u000b\u0012\u0006\u0010\f\u001a\u00020\r¢\u0006\u0002\u0010\u000eB7\b\u0001\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\b\u001a\u00020\t\u0012\u0006\u0010\u000f\u001a\u00020\u0010\u0012\u0006\u0010\f\u001a\u00020\r\u0012\u0006\u0010\u0011\u001a\u00020\u0012¢\u0006\u0002\u0010\u0013J\b\u0010)\u001a\u00020*H\u0017J\b\u0010+\u001a\u00020,H\u0015J\r\u0010-\u001a\u00020,H\u0001¢\u0006\u0002\b.J\u0010\u0010/\u001a\u0002002\u0006\u00101\u001a\u000202H\u0016J\u0018\u00103\u001a\u0002042\u0006\u00105\u001a\u0002062\u0006\u00107\u001a\u000208H\u0017J\u0010\u00109\u001a\u00020,2\b\u0010:\u001a\u0004\u0018\u00010\u0019J\u0014\u0010;\u001a\u00020,2\n\b\u0002\u0010<\u001a\u0004\u0018\u00010=H\u0007J\b\u0010>\u001a\u00020,H\u0017J\r\u0010?\u001a\u00020,H\u0001¢\u0006\u0002\b@R\u0011\u0010\u000f\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0015R\u000e\u0010\u0016\u001a\u00020\u0017X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0018\u001a\u0004\u0018\u00010\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\"\u0010\u001a\u001a\n\u0012\u0004\u0012\u00020\u001c\u0018\u00010\u001bX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001d\u0010\u001e\"\u0004\b\u001f\u0010 R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010!\u001a\u00020\"X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010#\u001a\u00020$X\u0082\u0004¢\u0006\u0002\n\u0000R\u0011\u0010%\u001a\u00020&8F¢\u0006\u0006\u001a\u0004\b'\u0010(¨\u0006C"}, m1836d2 = {"Lcom/urbanairship/messagecenter/MessageCenter;", "Lcom/urbanairship/AirshipComponent;", "context", "Landroid/content/Context;", "dataStore", "Lcom/urbanairship/PreferenceDataStore;", "config", "Lcom/urbanairship/config/AirshipRuntimeConfig;", "privacyManager", "Lcom/urbanairship/PrivacyManager;", TCVideoEventPropertiesNames.TCV_CHANNEL, "Lcom/urbanairship/channel/AirshipChannel;", "pushManager", "Lcom/urbanairship/push/PushManager;", "(Landroid/content/Context;Lcom/urbanairship/PreferenceDataStore;Lcom/urbanairship/config/AirshipRuntimeConfig;Lcom/urbanairship/PrivacyManager;Lcom/urbanairship/channel/AirshipChannel;Lcom/urbanairship/push/PushManager;)V", "inbox", "Lcom/urbanairship/messagecenter/Inbox;", "dispatcher", "Lkotlinx/coroutines/CoroutineDispatcher;", "(Landroid/content/Context;Lcom/urbanairship/PreferenceDataStore;Lcom/urbanairship/PrivacyManager;Lcom/urbanairship/messagecenter/Inbox;Lcom/urbanairship/push/PushManager;Lkotlinx/coroutines/CoroutineDispatcher;)V", "getInbox", "()Lcom/urbanairship/messagecenter/Inbox;", "job", "Lkotlinx/coroutines/CompletableJob;", "onShowMessageCenterListener", "Lcom/urbanairship/messagecenter/MessageCenter$OnShowMessageCenterListener;", "predicate", "Lcom/urbanairship/Predicate;", "Lcom/urbanairship/messagecenter/Message;", "getPredicate", "()Lcom/urbanairship/Predicate;", "setPredicate", "(Lcom/urbanairship/Predicate;)V", "pushListener", "Lcom/urbanairship/push/PushListener;", "scope", "Lkotlinx/coroutines/CoroutineScope;", TCEventPropertiesNames.TCE_USER, "Lcom/urbanairship/messagecenter/User;", "getUser", "()Lcom/urbanairship/messagecenter/User;", "getComponentGroup", "", "init", "", "initialize", "initialize$urbanairship_message_center_release", "onAirshipDeepLink", "", ReactNativeBlobUtilConst.DATA_ENCODE_URI, "Landroid/net/Uri;", "onPerformJob", "Lcom/urbanairship/job/JobResult;", "airship", "Lcom/urbanairship/UAirship;", "jobInfo", "Lcom/urbanairship/job/JobInfo;", "setOnShowMessageCenterListener", ServiceSpecificExtraArgs.CastExtraArgs.LISTENER, "showMessageCenter", Constants.FirelogAnalytics.PARAM_MESSAGE_ID, "", "tearDown", "updateInboxEnabledState", "updateInboxEnabledState$urbanairship_message_center_release", "Companion", "OnShowMessageCenterListener", "urbanairship-message-center_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u0000 \u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000e\n\u0002\b\u0006\u0018\u0000 A2\u00020\u0001:\u0002ABB7\b\u0011\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t\u0012\u0006\u0010\n\u001a\u00020\u000b\u0012\u0006\u0010\f\u001a\u00020\r¢\u0006\u0002\u0010\u000eB7\b\u0001\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\b\u001a\u00020\t\u0012\u0006\u0010\u000f\u001a\u00020\u0010\u0012\u0006\u0010\f\u001a\u00020\r\u0012\u0006\u0010\u0011\u001a\u00020\u0012¢\u0006\u0002\u0010\u0013J\b\u0010)\u001a\u00020*H\u0017J\b\u0010+\u001a\u00020,H\u0015J\r\u0010-\u001a\u00020,H\u0001¢\u0006\u0002\b.J\u0010\u0010/\u001a\u0002002\u0006\u00101\u001a\u000202H\u0016J\u0018\u00103\u001a\u0002042\u0006\u00105\u001a\u0002062\u0006\u00107\u001a\u000208H\u0017J\u0010\u00109\u001a\u00020,2\b\u0010:\u001a\u0004\u0018\u00010\u0019J\u0014\u0010;\u001a\u00020,2\n\b\u0002\u0010<\u001a\u0004\u0018\u00010=H\u0007J\b\u0010>\u001a\u00020,H\u0017J\r\u0010?\u001a\u00020,H\u0001¢\u0006\u0002\b@R\u0011\u0010\u000f\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0015R\u000e\u0010\u0016\u001a\u00020\u0017X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0018\u001a\u0004\u0018\u00010\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\"\u0010\u001a\u001a\n\u0012\u0004\u0012\u00020\u001c\u0018\u00010\u001bX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001d\u0010\u001e\"\u0004\b\u001f\u0010 R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010!\u001a\u00020\"X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010#\u001a\u00020$X\u0082\u0004¢\u0006\u0002\n\u0000R\u0011\u0010%\u001a\u00020&8F¢\u0006\u0006\u001a\u0004\b'\u0010(¨\u0006C"}, d2 = {"Lcom/urbanairship/messagecenter/MessageCenter;", "Lcom/urbanairship/AirshipComponent;", "context", "Landroid/content/Context;", "dataStore", "Lcom/urbanairship/PreferenceDataStore;", "config", "Lcom/urbanairship/config/AirshipRuntimeConfig;", "privacyManager", "Lcom/urbanairship/PrivacyManager;", "channel", "Lcom/urbanairship/channel/AirshipChannel;", "pushManager", "Lcom/urbanairship/push/PushManager;", "(Landroid/content/Context;Lcom/urbanairship/PreferenceDataStore;Lcom/urbanairship/config/AirshipRuntimeConfig;Lcom/urbanairship/PrivacyManager;Lcom/urbanairship/channel/AirshipChannel;Lcom/urbanairship/push/PushManager;)V", "inbox", "Lcom/urbanairship/messagecenter/Inbox;", "dispatcher", "Lkotlinx/coroutines/CoroutineDispatcher;", "(Landroid/content/Context;Lcom/urbanairship/PreferenceDataStore;Lcom/urbanairship/PrivacyManager;Lcom/urbanairship/messagecenter/Inbox;Lcom/urbanairship/push/PushManager;Lkotlinx/coroutines/CoroutineDispatcher;)V", "getInbox", "()Lcom/urbanairship/messagecenter/Inbox;", "job", "Lkotlinx/coroutines/CompletableJob;", "onShowMessageCenterListener", "Lcom/urbanairship/messagecenter/MessageCenter$OnShowMessageCenterListener;", "predicate", "Lcom/urbanairship/Predicate;", "Lcom/urbanairship/messagecenter/Message;", "getPredicate", "()Lcom/urbanairship/Predicate;", "setPredicate", "(Lcom/urbanairship/Predicate;)V", "pushListener", "Lcom/urbanairship/push/PushListener;", PermissionsResponse.SCOPE_KEY, "Lkotlinx/coroutines/CoroutineScope;", "user", "Lcom/urbanairship/messagecenter/User;", "getUser", "()Lcom/urbanairship/messagecenter/User;", "getComponentGroup", "", "init", "", "initialize", "initialize$urbanairship_message_center_release", "onAirshipDeepLink", "", "uri", "Landroid/net/Uri;", "onPerformJob", "Lcom/urbanairship/job/JobResult;", "airship", "Lcom/urbanairship/UAirship;", "jobInfo", "Lcom/urbanairship/job/JobInfo;", "setOnShowMessageCenterListener", "listener", "showMessageCenter", "messageId", "", "tearDown", "updateInboxEnabledState", "updateInboxEnabledState$urbanairship_message_center_release", "Companion", "OnShowMessageCenterListener", "urbanairship-message-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nMessageCenter.kt\nKotlin\n*S Kotlin\n*F\n+ 1 MessageCenter.kt\ncom/urbanairship/messagecenter/MessageCenter\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,341:1\n1#2:342\n*E\n"})
 public final class MessageCenter extends AirshipComponent {
 
@@ -86,7 +82,7 @@ public final class MessageCenter extends AirshipComponent {
     private final PushManager pushManager;
     private final CoroutineScope scope;
 
-    @Metadata(m1835d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u000e\n\u0000\bæ\u0080\u0001\u0018\u00002\u00020\u0001J\u0012\u0010\u0002\u001a\u00020\u00032\b\u0010\u0004\u001a\u0004\u0018\u00010\u0005H&¨\u0006\u0006À\u0006\u0003"}, m1836d2 = {"Lcom/urbanairship/messagecenter/MessageCenter$OnShowMessageCenterListener;", "", "onShowMessageCenter", "", Constants.FirelogAnalytics.PARAM_MESSAGE_ID, "", "urbanairship-message-center_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u000e\n\u0000\bæ\u0080\u0001\u0018\u00002\u00020\u0001J\u0012\u0010\u0002\u001a\u00020\u00032\b\u0010\u0004\u001a\u0004\u0018\u00010\u0005H&¨\u0006\u0006À\u0006\u0003"}, d2 = {"Lcom/urbanairship/messagecenter/MessageCenter$OnShowMessageCenterListener;", "", "onShowMessageCenter", "", "messageId", "", "urbanairship-message-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public interface OnShowMessageCenterListener {
         boolean onShowMessageCenter(@Nullable String messageId);
     }
@@ -103,7 +99,6 @@ public final class MessageCenter extends AirshipComponent {
         return INSTANCE.shared();
     }
 
-    @Override // com.urbanairship.AirshipComponent
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
     public int getComponentGroup() {
         return 2;
@@ -157,8 +152,8 @@ public final class MessageCenter extends AirshipComponent {
     public static final void pushListener$lambda$0(MessageCenter this$0, PushMessage message, boolean z) {
         Intrinsics.checkNotNullParameter(this$0, "this$0");
         Intrinsics.checkNotNullParameter(message, "message");
-        if (this$0.privacyManager.isEnabled(PrivacyManager.Feature.MESSAGE_CENTER)) {
-            BuildersKt__Builders_commonKt.launch$default(this$0.scope, null, null, new MessageCenter$pushListener$1$1(message, this$0, null), 3, null);
+        if (this$0.privacyManager.isEnabled(new PrivacyManager.Feature[]{PrivacyManager.Feature.MESSAGE_CENTER})) {
+            BuildersKt.launch$default(this$0.scope, (CoroutineContext) null, (CoroutineStart) null, new MessageCenter$pushListener$1$1(message, this$0, null), 3, (Object) null);
         }
     }
 
@@ -192,7 +187,6 @@ public final class MessageCenter extends AirshipComponent {
         Intrinsics.checkNotNullParameter(pushManager, "pushManager");
     }
 
-    @Override // com.urbanairship.AirshipComponent
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
     protected void init() {
         super.init();
@@ -203,7 +197,6 @@ public final class MessageCenter extends AirshipComponent {
     public final void initialize$urbanairship_message_center_release() {
         this.pushManager.addInternalPushListener(this.pushListener);
         this.privacyManager.addListener(new PrivacyManager.Listener() { // from class: com.urbanairship.messagecenter.MessageCenter$$ExternalSyntheticLambda0
-            @Override // com.urbanairship.PrivacyManager.Listener
             public final void onEnabledFeaturesChanged() {
                 MessageCenter.initialize$lambda$2(this.f$0);
             }
@@ -230,38 +223,38 @@ public final class MessageCenter extends AirshipComponent {
 
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
     public final void updateInboxEnabledState$urbanairship_message_center_release() {
-        this.inbox.setEnabled$urbanairship_message_center_release(this.privacyManager.isEnabled(PrivacyManager.Feature.MESSAGE_CENTER));
+        this.inbox.setEnabled$urbanairship_message_center_release(this.privacyManager.isEnabled(new PrivacyManager.Feature[]{PrivacyManager.Feature.MESSAGE_CENTER}));
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.messagecenter.MessageCenter$onPerformJob$1 */
-    static final class C55061 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: com.urbanairship.messagecenter.MessageCenter$onPerformJob$1, reason: invalid class name and case insensitive filesystem */
+    static final class C05451 extends SuspendLambda implements Function2 {
         int label;
 
-        C55061(Continuation continuation) {
+        C05451(Continuation continuation) {
             super(2, continuation);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            return MessageCenter.this.new C55061(continuation);
+            return MessageCenter.this.new C05451(continuation);
         }
 
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-            return ((C55061) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return ((C05451) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
-            Object objM5148performUpdateIoAF18A$urbanairship_message_center_release;
+            Object objM81performUpdateIoAF18A$urbanairship_message_center_release;
             Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             int i = this.label;
             if (i == 0) {
                 ResultKt.throwOnFailure(obj);
                 Inbox inbox = MessageCenter.this.getInbox();
                 this.label = 1;
-                objM5148performUpdateIoAF18A$urbanairship_message_center_release = inbox.m5148performUpdateIoAF18A$urbanairship_message_center_release(this);
-                if (objM5148performUpdateIoAF18A$urbanairship_message_center_release == coroutine_suspended) {
+                objM81performUpdateIoAF18A$urbanairship_message_center_release = inbox.m81performUpdateIoAF18A$urbanairship_message_center_release(this);
+                if (objM81performUpdateIoAF18A$urbanairship_message_center_release == coroutine_suspended) {
                     return coroutine_suspended;
                 }
             } else {
@@ -269,32 +262,30 @@ public final class MessageCenter extends AirshipComponent {
                     throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
                 }
                 ResultKt.throwOnFailure(obj);
-                objM5148performUpdateIoAF18A$urbanairship_message_center_release = ((Result) obj).getValue();
+                objM81performUpdateIoAF18A$urbanairship_message_center_release = ((Result) obj).getValue();
             }
-            if (Result.m5280exceptionOrNullimpl(objM5148performUpdateIoAF18A$urbanairship_message_center_release) != null) {
+            if (Result.m219exceptionOrNullimpl(objM81performUpdateIoAF18A$urbanairship_message_center_release) != null) {
                 return JobResult.FAILURE;
             }
-            if (((Boolean) objM5148performUpdateIoAF18A$urbanairship_message_center_release).booleanValue()) {
+            if (((Boolean) objM81performUpdateIoAF18A$urbanairship_message_center_release).booleanValue()) {
                 return JobResult.SUCCESS;
             }
             return JobResult.RETRY;
         }
     }
 
-    @Override // com.urbanairship.AirshipComponent
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
     @WorkerThread
     @NotNull
     public JobResult onPerformJob(@NotNull UAirship airship, @NotNull JobInfo jobInfo) {
         Intrinsics.checkNotNullParameter(airship, "airship");
         Intrinsics.checkNotNullParameter(jobInfo, "jobInfo");
-        if (this.privacyManager.isEnabled(PrivacyManager.Feature.MESSAGE_CENTER)) {
-            return (JobResult) BuildersKt__BuildersKt.runBlocking$default(null, new C55061(null), 1, null);
+        if (this.privacyManager.isEnabled(new PrivacyManager.Feature[]{PrivacyManager.Feature.MESSAGE_CENTER})) {
+            return (JobResult) BuildersKt.runBlocking$default((CoroutineContext) null, new C05451(null), 1, (Object) null);
         }
         return JobResult.SUCCESS;
     }
 
-    @Override // com.urbanairship.AirshipComponent
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
     public void tearDown() {
         this.inbox.tearDown$urbanairship_message_center_release();
@@ -319,13 +310,13 @@ public final class MessageCenter extends AirshipComponent {
 
     @JvmOverloads
     public final void showMessageCenter(@Nullable String messageId) {
-        if (!this.privacyManager.isEnabled(PrivacyManager.Feature.MESSAGE_CENTER)) {
-            UALog.w$default(null, new Function0() { // from class: com.urbanairship.messagecenter.MessageCenter.showMessageCenter.1
+        if (!this.privacyManager.isEnabled(new PrivacyManager.Feature[]{PrivacyManager.Feature.MESSAGE_CENTER})) {
+            UALog.w$default((Throwable) null, new Function0() { // from class: com.urbanairship.messagecenter.MessageCenter.showMessageCenter.1
                 @Override // kotlin.jvm.functions.Function0
                 public final String invoke() {
                     return "Unable to show Message Center. FEATURE_MESSAGE_CENTER is not enabled in PrivacyManager.";
                 }
-            }, 1, null);
+            }, 1, (Object) null);
             return;
         }
         OnShowMessageCenterListener onShowMessageCenterListener = this.onShowMessageCenterListener;
@@ -333,7 +324,7 @@ public final class MessageCenter extends AirshipComponent {
             Intent intentAddFlags = new Intent(VIEW_MESSAGE_CENTER_INTENT_ACTION).setPackage(getContext().getPackageName()).addFlags(805306368);
             Intrinsics.checkNotNullExpressionValue(intentAddFlags, "addFlags(...)");
             if (messageId != null) {
-                intentAddFlags.setData(Uri.fromParts("message", messageId, null));
+                intentAddFlags.setData(Uri.fromParts(MESSAGE_DATA_SCHEME, messageId, null));
             }
             if (intentAddFlags.resolveActivity(getContext().getPackageManager()) != null) {
                 getContext().startActivity(intentAddFlags);
@@ -351,10 +342,9 @@ public final class MessageCenter extends AirshipComponent {
         }
     }
 
-    @Override // com.urbanairship.AirshipComponent
     public boolean onAirshipDeepLink(@NotNull Uri uri) {
         Intrinsics.checkNotNullParameter(uri, "uri");
-        if (Intrinsics.areEqual(AirshipConfigOptions.FEATURE_MESSAGE_CENTER, uri.getEncodedAuthority())) {
+        if (Intrinsics.areEqual("message_center", uri.getEncodedAuthority())) {
             List<String> pathSegments = uri.getPathSegments();
             if (pathSegments.size() == 0) {
                 showMessageCenter$default(this, null, 1, null);
@@ -368,7 +358,7 @@ public final class MessageCenter extends AirshipComponent {
         return false;
     }
 
-    @Metadata(m1835d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0014\u0010\t\u001a\u0004\u0018\u00010\u00042\b\u0010\n\u001a\u0004\u0018\u00010\u000bH\u0007J\b\u0010\f\u001a\u00020\rH\u0007R\u000e\u0010\u0003\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0004X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0004X\u0086T¢\u0006\u0002\n\u0000¨\u0006\u000e"}, m1836d2 = {"Lcom/urbanairship/messagecenter/MessageCenter$Companion;", "", "()V", MessageCenter.ACTION_UPDATE_INBOX, "", "DEEP_LINK_HOST", "MESSAGE_DATA_SCHEME", "VIEW_MESSAGE_CENTER_INTENT_ACTION", "VIEW_MESSAGE_INTENT_ACTION", "parseMessageId", "intent", "Landroid/content/Intent;", "shared", "Lcom/urbanairship/messagecenter/MessageCenter;", "urbanairship-message-center_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0014\u0010\t\u001a\u0004\u0018\u00010\u00042\b\u0010\n\u001a\u0004\u0018\u00010\u000bH\u0007J\b\u0010\f\u001a\u00020\rH\u0007R\u000e\u0010\u0003\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0004X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0004X\u0086T¢\u0006\u0002\n\u0000¨\u0006\u000e"}, d2 = {"Lcom/urbanairship/messagecenter/MessageCenter$Companion;", "", "()V", MessageCenter.ACTION_UPDATE_INBOX, "", "DEEP_LINK_HOST", "MESSAGE_DATA_SCHEME", "VIEW_MESSAGE_CENTER_INTENT_ACTION", "VIEW_MESSAGE_INTENT_ACTION", "parseMessageId", "intent", "Landroid/content/Intent;", "shared", "Lcom/urbanairship/messagecenter/MessageCenter;", "urbanairship-message-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
@@ -393,7 +383,7 @@ public final class MessageCenter extends AirshipComponent {
                 return null;
             }
             Uri data = intent.getData();
-            if (!StringsKt.equals("message", data != null ? data.getScheme() : null, true) || (action = intent.getAction()) == null) {
+            if (!StringsKt.equals(MessageCenter.MESSAGE_DATA_SCHEME, data != null ? data.getScheme() : null, true) || (action = intent.getAction()) == null) {
                 return null;
             }
             int iHashCode = action.hashCode();

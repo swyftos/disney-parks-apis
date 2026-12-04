@@ -9,7 +9,7 @@ import java.io.Serializable;
 import java.lang.reflect.Modifier;
 import java.util.HashMap;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class SimpleAbstractTypeResolver extends AbstractTypeResolver implements Serializable {
     private static final long serialVersionUID = 8635483102371490919L;
     protected final HashMap<ClassKey, Class<?>> _mappings = new HashMap<>();

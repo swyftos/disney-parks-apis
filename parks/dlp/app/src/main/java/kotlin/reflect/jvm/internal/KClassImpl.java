@@ -1,10 +1,5 @@
 package kotlin.reflect.jvm.internal;
 
-import androidx.exifinterface.media.ExifInterface;
-import ch.qos.logback.core.CoreConstants;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
-import com.urbanairship.json.matchers.ArrayContainsMatcher;
-import com.urbanairship.json.matchers.ExactValueMatcher;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
@@ -81,13 +76,13 @@ import kotlin.text.StringsKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
-@Metadata(m1835d1 = {"\u0000º\u0001\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\u0010\u001b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u001e\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0012\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0000\u0018\u0000*\b\b\u0000\u0010\u0001*\u00020\u00022\u00020\u00032\b\u0012\u0004\u0012\u0002H\u00010\u00042\u00020\u00052\u00020\u0006:\u0001eB\u0015\u0012\f\u0010\u0007\u001a\b\u0012\u0004\u0012\u00028\u00000\b¢\u0006\u0004\b\t\u0010\nJ\u0016\u0010-\u001a\b\u0012\u0004\u0012\u00020.0&2\u0006\u0010/\u001a\u000200H\u0016J\u0016\u00101\u001a\b\u0012\u0004\u0012\u0002020&2\u0006\u0010/\u001a\u000200H\u0016J\u0012\u00103\u001a\u0004\u0018\u00010.2\u0006\u00104\u001a\u000205H\u0016J\u0012\u0010D\u001a\u00020E2\b\u0010F\u001a\u0004\u0018\u00010\u0002H\u0016J\u0013\u0010]\u001a\u00020E2\b\u0010^\u001a\u0004\u0018\u00010\u0002H\u0096\u0002J\b\u0010_\u001a\u000205H\u0016J\b\u0010`\u001a\u000207H\u0016J\u0018\u0010a\u001a\u00020\u00132\u0006\u0010\u001b\u001a\u00020\u001c2\u0006\u0010b\u001a\u00020cH\u0002J\u0018\u0010d\u001a\u00020\u00132\u0006\u0010\u001b\u001a\u00020\u001c2\u0006\u0010b\u001a\u00020cH\u0002R\u001a\u0010\u0007\u001a\b\u0012\u0004\u0012\u00028\u00000\bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR!\u0010\r\u001a\u0012\u0012\u000e\u0012\f0\u000fR\b\u0012\u0004\u0012\u00028\u00000\u00000\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R\u0014\u0010\u0012\u001a\u00020\u00138VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0014\u0010\u0015R\u001a\u0010\u0016\u001a\b\u0012\u0004\u0012\u00020\u00180\u00178VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0019\u0010\u001aR\u0014\u0010\u001b\u001a\u00020\u001c8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u001d\u0010\u001eR\u0014\u0010\u001f\u001a\u00020 8@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b!\u0010\"R\u0014\u0010#\u001a\u00020 8@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b$\u0010\"R\u001e\u0010%\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030'0&8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b(\u0010)R\u001a\u0010*\u001a\b\u0012\u0004\u0012\u00020+0&8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b,\u0010)R\u0016\u00106\u001a\u0004\u0018\u0001078VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b8\u00109R\u0016\u0010:\u001a\u0004\u0018\u0001078VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b;\u00109R \u0010<\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00028\u00000=0&8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b>\u0010)R\u001e\u0010?\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00040&8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b@\u0010)R\u0016\u0010A\u001a\u0004\u0018\u00018\u00008VX\u0096\u0004¢\u0006\u0006\u001a\u0004\bB\u0010CR\u001a\u0010G\u001a\b\u0012\u0004\u0012\u00020H0\u00178VX\u0096\u0004¢\u0006\u0006\u001a\u0004\bI\u0010\u001aR\u001a\u0010J\u001a\b\u0012\u0004\u0012\u00020K0\u00178VX\u0096\u0004¢\u0006\u0006\u001a\u0004\bL\u0010\u001aR\"\u0010M\u001a\u0010\u0012\f\u0012\n\u0012\u0006\b\u0001\u0012\u00028\u00000\u00040\u00178VX\u0096\u0004¢\u0006\u0006\u001a\u0004\bN\u0010\u001aR\u0016\u0010O\u001a\u0004\u0018\u00010P8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\bQ\u0010RR\u0014\u0010S\u001a\u00020E8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\bS\u0010TR\u0014\u0010U\u001a\u00020E8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\bU\u0010TR\u0014\u0010V\u001a\u00020E8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\bV\u0010TR\u0014\u0010W\u001a\u00020E8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\bW\u0010TR\u0014\u0010X\u001a\u00020E8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\bX\u0010TR\u0014\u0010Y\u001a\u00020E8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\bY\u0010TR\u0014\u0010Z\u001a\u00020E8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\bZ\u0010TR\u0014\u0010[\u001a\u00020E8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b[\u0010TR\u0014\u0010\\\u001a\u00020E8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\\\u0010T¨\u0006f"}, m1836d2 = {"Lkotlin/reflect/jvm/internal/KClassImpl;", ExifInterface.GPS_DIRECTION_TRUE, "", "Lkotlin/reflect/jvm/internal/KDeclarationContainerImpl;", "Lkotlin/reflect/KClass;", "Lkotlin/reflect/jvm/internal/KClassifierImpl;", "Lkotlin/reflect/jvm/internal/KTypeParameterOwnerImpl;", "jClass", "Ljava/lang/Class;", "<init>", "(Ljava/lang/Class;)V", "getJClass", "()Ljava/lang/Class;", "data", "Lkotlin/Lazy;", "Lkotlin/reflect/jvm/internal/KClassImpl$Data;", "getData", "()Lkotlin/Lazy;", "descriptor", "Lkotlin/reflect/jvm/internal/impl/descriptors/ClassDescriptor;", "getDescriptor", "()Lorg/jetbrains/kotlin/descriptors/ClassDescriptor;", "annotations", "", "", "getAnnotations", "()Ljava/util/List;", "classId", "Lkotlin/reflect/jvm/internal/impl/name/ClassId;", "getClassId", "()Lorg/jetbrains/kotlin/name/ClassId;", "memberScope", "Lkotlin/reflect/jvm/internal/impl/resolve/scopes/MemberScope;", "getMemberScope$kotlin_reflection", "()Lorg/jetbrains/kotlin/resolve/scopes/MemberScope;", "staticScope", "getStaticScope$kotlin_reflection", "members", "", "Lkotlin/reflect/KCallable;", "getMembers", "()Ljava/util/Collection;", "constructorDescriptors", "Lkotlin/reflect/jvm/internal/impl/descriptors/ConstructorDescriptor;", "getConstructorDescriptors", "getProperties", "Lkotlin/reflect/jvm/internal/impl/descriptors/PropertyDescriptor;", "name", "Lkotlin/reflect/jvm/internal/impl/name/Name;", "getFunctions", "Lkotlin/reflect/jvm/internal/impl/descriptors/FunctionDescriptor;", "getLocalProperty", ArrayContainsMatcher.INDEX_KEY, "", "simpleName", "", "getSimpleName", "()Ljava/lang/String;", "qualifiedName", "getQualifiedName", "constructors", "Lkotlin/reflect/KFunction;", "getConstructors", "nestedClasses", "getNestedClasses", "objectInstance", "getObjectInstance", "()Ljava/lang/Object;", "isInstance", "", "value", "typeParameters", "Lkotlin/reflect/KTypeParameter;", "getTypeParameters", "supertypes", "Lkotlin/reflect/KType;", "getSupertypes", "sealedSubclasses", "getSealedSubclasses", "visibility", "Lkotlin/reflect/KVisibility;", "getVisibility", "()Lkotlin/reflect/KVisibility;", "isFinal", "()Z", "isOpen", "isAbstract", "isSealed", "isData", "isInner", "isCompanion", "isFun", "isValue", ExactValueMatcher.EQUALS_VALUE_KEY, ETCPaymentMethod.OTHER, "hashCode", "toString", "createSyntheticClassOrFail", "moduleData", "Lkotlin/reflect/jvm/internal/impl/descriptors/runtime/components/RuntimeModuleData;", "createSyntheticClass", "Data", "kotlin-reflection"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
+@Metadata(d1 = {"\u0000º\u0001\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\u0010\u001b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u001e\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0012\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0000\u0018\u0000*\b\b\u0000\u0010\u0001*\u00020\u00022\u00020\u00032\b\u0012\u0004\u0012\u0002H\u00010\u00042\u00020\u00052\u00020\u0006:\u0001eB\u0015\u0012\f\u0010\u0007\u001a\b\u0012\u0004\u0012\u00028\u00000\b¢\u0006\u0004\b\t\u0010\nJ\u0016\u0010-\u001a\b\u0012\u0004\u0012\u00020.0&2\u0006\u0010/\u001a\u000200H\u0016J\u0016\u00101\u001a\b\u0012\u0004\u0012\u0002020&2\u0006\u0010/\u001a\u000200H\u0016J\u0012\u00103\u001a\u0004\u0018\u00010.2\u0006\u00104\u001a\u000205H\u0016J\u0012\u0010D\u001a\u00020E2\b\u0010F\u001a\u0004\u0018\u00010\u0002H\u0016J\u0013\u0010]\u001a\u00020E2\b\u0010^\u001a\u0004\u0018\u00010\u0002H\u0096\u0002J\b\u0010_\u001a\u000205H\u0016J\b\u0010`\u001a\u000207H\u0016J\u0018\u0010a\u001a\u00020\u00132\u0006\u0010\u001b\u001a\u00020\u001c2\u0006\u0010b\u001a\u00020cH\u0002J\u0018\u0010d\u001a\u00020\u00132\u0006\u0010\u001b\u001a\u00020\u001c2\u0006\u0010b\u001a\u00020cH\u0002R\u001a\u0010\u0007\u001a\b\u0012\u0004\u0012\u00028\u00000\bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR!\u0010\r\u001a\u0012\u0012\u000e\u0012\f0\u000fR\b\u0012\u0004\u0012\u00028\u00000\u00000\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R\u0014\u0010\u0012\u001a\u00020\u00138VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0014\u0010\u0015R\u001a\u0010\u0016\u001a\b\u0012\u0004\u0012\u00020\u00180\u00178VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0019\u0010\u001aR\u0014\u0010\u001b\u001a\u00020\u001c8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u001d\u0010\u001eR\u0014\u0010\u001f\u001a\u00020 8@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b!\u0010\"R\u0014\u0010#\u001a\u00020 8@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b$\u0010\"R\u001e\u0010%\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030'0&8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b(\u0010)R\u001a\u0010*\u001a\b\u0012\u0004\u0012\u00020+0&8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b,\u0010)R\u0016\u00106\u001a\u0004\u0018\u0001078VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b8\u00109R\u0016\u0010:\u001a\u0004\u0018\u0001078VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b;\u00109R \u0010<\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00028\u00000=0&8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b>\u0010)R\u001e\u0010?\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00040&8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b@\u0010)R\u0016\u0010A\u001a\u0004\u0018\u00018\u00008VX\u0096\u0004¢\u0006\u0006\u001a\u0004\bB\u0010CR\u001a\u0010G\u001a\b\u0012\u0004\u0012\u00020H0\u00178VX\u0096\u0004¢\u0006\u0006\u001a\u0004\bI\u0010\u001aR\u001a\u0010J\u001a\b\u0012\u0004\u0012\u00020K0\u00178VX\u0096\u0004¢\u0006\u0006\u001a\u0004\bL\u0010\u001aR\"\u0010M\u001a\u0010\u0012\f\u0012\n\u0012\u0006\b\u0001\u0012\u00028\u00000\u00040\u00178VX\u0096\u0004¢\u0006\u0006\u001a\u0004\bN\u0010\u001aR\u0016\u0010O\u001a\u0004\u0018\u00010P8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\bQ\u0010RR\u0014\u0010S\u001a\u00020E8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\bS\u0010TR\u0014\u0010U\u001a\u00020E8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\bU\u0010TR\u0014\u0010V\u001a\u00020E8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\bV\u0010TR\u0014\u0010W\u001a\u00020E8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\bW\u0010TR\u0014\u0010X\u001a\u00020E8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\bX\u0010TR\u0014\u0010Y\u001a\u00020E8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\bY\u0010TR\u0014\u0010Z\u001a\u00020E8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\bZ\u0010TR\u0014\u0010[\u001a\u00020E8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b[\u0010TR\u0014\u0010\\\u001a\u00020E8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\\\u0010T¨\u0006f"}, d2 = {"Lkotlin/reflect/jvm/internal/KClassImpl;", "T", "", "Lkotlin/reflect/jvm/internal/KDeclarationContainerImpl;", "Lkotlin/reflect/KClass;", "Lkotlin/reflect/jvm/internal/KClassifierImpl;", "Lkotlin/reflect/jvm/internal/KTypeParameterOwnerImpl;", "jClass", "Ljava/lang/Class;", "<init>", "(Ljava/lang/Class;)V", "getJClass", "()Ljava/lang/Class;", "data", "Lkotlin/Lazy;", "Lkotlin/reflect/jvm/internal/KClassImpl$Data;", "getData", "()Lkotlin/Lazy;", "descriptor", "Lkotlin/reflect/jvm/internal/impl/descriptors/ClassDescriptor;", "getDescriptor", "()Lorg/jetbrains/kotlin/descriptors/ClassDescriptor;", "annotations", "", "", "getAnnotations", "()Ljava/util/List;", "classId", "Lkotlin/reflect/jvm/internal/impl/name/ClassId;", "getClassId", "()Lorg/jetbrains/kotlin/name/ClassId;", "memberScope", "Lkotlin/reflect/jvm/internal/impl/resolve/scopes/MemberScope;", "getMemberScope$kotlin_reflection", "()Lorg/jetbrains/kotlin/resolve/scopes/MemberScope;", "staticScope", "getStaticScope$kotlin_reflection", "members", "", "Lkotlin/reflect/KCallable;", "getMembers", "()Ljava/util/Collection;", "constructorDescriptors", "Lkotlin/reflect/jvm/internal/impl/descriptors/ConstructorDescriptor;", "getConstructorDescriptors", "getProperties", "Lkotlin/reflect/jvm/internal/impl/descriptors/PropertyDescriptor;", "name", "Lkotlin/reflect/jvm/internal/impl/name/Name;", "getFunctions", "Lkotlin/reflect/jvm/internal/impl/descriptors/FunctionDescriptor;", "getLocalProperty", "index", "", "simpleName", "", "getSimpleName", "()Ljava/lang/String;", "qualifiedName", "getQualifiedName", "constructors", "Lkotlin/reflect/KFunction;", "getConstructors", "nestedClasses", "getNestedClasses", "objectInstance", "getObjectInstance", "()Ljava/lang/Object;", "isInstance", "", "value", "typeParameters", "Lkotlin/reflect/KTypeParameter;", "getTypeParameters", "supertypes", "Lkotlin/reflect/KType;", "getSupertypes", "sealedSubclasses", "getSealedSubclasses", "visibility", "Lkotlin/reflect/KVisibility;", "getVisibility", "()Lkotlin/reflect/KVisibility;", "isFinal", "()Z", "isOpen", "isAbstract", "isSealed", "isData", "isInner", "isCompanion", "isFun", "isValue", "equals", "other", "hashCode", "toString", "createSyntheticClassOrFail", "moduleData", "Lkotlin/reflect/jvm/internal/impl/descriptors/runtime/components/RuntimeModuleData;", "createSyntheticClass", "Data", "kotlin-reflection"}, k = 1, mv = {2, 0, 0}, xi = 48)
 public final class KClassImpl<T> extends KDeclarationContainerImpl implements KClass<T>, KClassifierImpl, KTypeParameterOwnerImpl {
     private final Lazy data;
     private final Class jClass;
 
-    @Metadata(m1837k = 3, m1838mv = {2, 0, 0}, m1840xi = 48)
+    @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
     public /* synthetic */ class WhenMappings {
         public static final /* synthetic */ int[] $EnumSwitchMapping$0;
 
@@ -121,13 +116,12 @@ public final class KClassImpl<T> extends KDeclarationContainerImpl implements KC
         }
     }
 
-    @Override // kotlin.jvm.internal.ClassBasedDeclarationContainer
     @NotNull
     public Class<T> getJClass() {
         return this.jClass;
     }
 
-    @Metadata(m1835d1 = {"\u0000^\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010 \n\u0002\u0010\u001b\n\u0002\b\u0004\n\u0002\u0010\u000e\n\u0002\b\b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u001e\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0018\b\u0086\u0004\u0018\u00002\u00060\u0001R\u00020\u0002B\u0007¢\u0006\u0004\b\u0003\u0010\u0004J\u0014\u0010\u0019\u001a\u00020\u00122\n\u0010\u001a\u001a\u0006\u0012\u0002\b\u00030\u001bH\u0002R\u001b\u0010\u0005\u001a\u00020\u00068FX\u0086\u0084\u0002¢\u0006\f\n\u0004\b\t\u0010\n\u001a\u0004\b\u0007\u0010\bR!\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\r0\f8FX\u0086\u0084\u0002¢\u0006\f\n\u0004\b\u0010\u0010\n\u001a\u0004\b\u000e\u0010\u000fR\u001d\u0010\u0011\u001a\u0004\u0018\u00010\u00128FX\u0086\u0084\u0002¢\u0006\f\n\u0004\b\u0015\u0010\n\u001a\u0004\b\u0013\u0010\u0014R\u001d\u0010\u0016\u001a\u0004\u0018\u00010\u00128FX\u0086\u0084\u0002¢\u0006\f\n\u0004\b\u0018\u0010\n\u001a\u0004\b\u0017\u0010\u0014R-\u0010\u001c\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00028\u00000\u001e0\u001d8FX\u0086\u0084\u0002¢\u0006\u0012\n\u0004\b#\u0010\n\u0012\u0004\b\u001f\u0010 \u001a\u0004\b!\u0010\"R%\u0010$\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030%0\u001d8FX\u0086\u0084\u0002¢\u0006\f\n\u0004\b'\u0010\n\u001a\u0004\b&\u0010\"R#\u0010(\u001a\u0004\u0018\u00018\u00008FX\u0086\u0084\u0002¢\u0006\u0012\n\u0004\b,\u0010-\u0012\u0004\b)\u0010 \u001a\u0004\b*\u0010+R!\u0010.\u001a\b\u0012\u0004\u0012\u00020/0\f8FX\u0086\u0084\u0002¢\u0006\f\n\u0004\b1\u0010\n\u001a\u0004\b0\u0010\u000fR!\u00102\u001a\b\u0012\u0004\u0012\u0002030\f8FX\u0086\u0084\u0002¢\u0006\f\n\u0004\b5\u0010\n\u001a\u0004\b4\u0010\u000fR)\u00106\u001a\u0010\u0012\f\u0012\n\u0012\u0006\b\u0001\u0012\u00028\u00000%0\f8FX\u0086\u0084\u0002¢\u0006\f\n\u0004\b8\u0010\n\u001a\u0004\b7\u0010\u000fR%\u00109\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030:0\u001d8FX\u0086\u0084\u0002¢\u0006\f\n\u0004\b<\u0010\n\u001a\u0004\b;\u0010\"R%\u0010=\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030:0\u001d8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b?\u0010\n\u001a\u0004\b>\u0010\"R%\u0010@\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030:0\u001d8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\bB\u0010\n\u001a\u0004\bA\u0010\"R%\u0010C\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030:0\u001d8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\bE\u0010\n\u001a\u0004\bD\u0010\"R%\u0010F\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030:0\u001d8FX\u0086\u0084\u0002¢\u0006\f\n\u0004\bH\u0010\n\u001a\u0004\bG\u0010\"R%\u0010I\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030:0\u001d8FX\u0086\u0084\u0002¢\u0006\f\n\u0004\bK\u0010\n\u001a\u0004\bJ\u0010\"R%\u0010L\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030:0\u001d8FX\u0086\u0084\u0002¢\u0006\f\n\u0004\bN\u0010\n\u001a\u0004\bM\u0010\"R%\u0010O\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030:0\u001d8FX\u0086\u0084\u0002¢\u0006\f\n\u0004\bQ\u0010\n\u001a\u0004\bP\u0010\"¨\u0006R"}, m1836d2 = {"Lkotlin/reflect/jvm/internal/KClassImpl$Data;", "Lkotlin/reflect/jvm/internal/KDeclarationContainerImpl$Data;", "Lkotlin/reflect/jvm/internal/KDeclarationContainerImpl;", "<init>", "(Lkotlin/reflect/jvm/internal/KClassImpl;)V", "descriptor", "Lkotlin/reflect/jvm/internal/impl/descriptors/ClassDescriptor;", "getDescriptor", "()Lorg/jetbrains/kotlin/descriptors/ClassDescriptor;", "descriptor$delegate", "Lkotlin/reflect/jvm/internal/ReflectProperties$LazySoftVal;", "annotations", "", "", "getAnnotations", "()Ljava/util/List;", "annotations$delegate", "simpleName", "", "getSimpleName", "()Ljava/lang/String;", "simpleName$delegate", "qualifiedName", "getQualifiedName", "qualifiedName$delegate", "calculateLocalClassName", "jClass", "Ljava/lang/Class;", "constructors", "", "Lkotlin/reflect/KFunction;", "getConstructors$annotations", "()V", "getConstructors", "()Ljava/util/Collection;", "constructors$delegate", "nestedClasses", "Lkotlin/reflect/KClass;", "getNestedClasses", "nestedClasses$delegate", "objectInstance", "getObjectInstance$annotations", "getObjectInstance", "()Ljava/lang/Object;", "objectInstance$delegate", "Lkotlin/Lazy;", "typeParameters", "Lkotlin/reflect/KTypeParameter;", "getTypeParameters", "typeParameters$delegate", "supertypes", "Lkotlin/reflect/KType;", "getSupertypes", "supertypes$delegate", "sealedSubclasses", "getSealedSubclasses", "sealedSubclasses$delegate", "declaredNonStaticMembers", "Lkotlin/reflect/jvm/internal/KCallableImpl;", "getDeclaredNonStaticMembers", "declaredNonStaticMembers$delegate", "declaredStaticMembers", "getDeclaredStaticMembers", "declaredStaticMembers$delegate", "inheritedNonStaticMembers", "getInheritedNonStaticMembers", "inheritedNonStaticMembers$delegate", "inheritedStaticMembers", "getInheritedStaticMembers", "inheritedStaticMembers$delegate", "allNonStaticMembers", "getAllNonStaticMembers", "allNonStaticMembers$delegate", "allStaticMembers", "getAllStaticMembers", "allStaticMembers$delegate", "declaredMembers", "getDeclaredMembers", "declaredMembers$delegate", "allMembers", "getAllMembers", "allMembers$delegate", "kotlin-reflection"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000^\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010 \n\u0002\u0010\u001b\n\u0002\b\u0004\n\u0002\u0010\u000e\n\u0002\b\b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u001e\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0018\b\u0086\u0004\u0018\u00002\u00060\u0001R\u00020\u0002B\u0007¢\u0006\u0004\b\u0003\u0010\u0004J\u0014\u0010\u0019\u001a\u00020\u00122\n\u0010\u001a\u001a\u0006\u0012\u0002\b\u00030\u001bH\u0002R\u001b\u0010\u0005\u001a\u00020\u00068FX\u0086\u0084\u0002¢\u0006\f\n\u0004\b\t\u0010\n\u001a\u0004\b\u0007\u0010\bR!\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\r0\f8FX\u0086\u0084\u0002¢\u0006\f\n\u0004\b\u0010\u0010\n\u001a\u0004\b\u000e\u0010\u000fR\u001d\u0010\u0011\u001a\u0004\u0018\u00010\u00128FX\u0086\u0084\u0002¢\u0006\f\n\u0004\b\u0015\u0010\n\u001a\u0004\b\u0013\u0010\u0014R\u001d\u0010\u0016\u001a\u0004\u0018\u00010\u00128FX\u0086\u0084\u0002¢\u0006\f\n\u0004\b\u0018\u0010\n\u001a\u0004\b\u0017\u0010\u0014R-\u0010\u001c\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00028\u00000\u001e0\u001d8FX\u0086\u0084\u0002¢\u0006\u0012\n\u0004\b#\u0010\n\u0012\u0004\b\u001f\u0010 \u001a\u0004\b!\u0010\"R%\u0010$\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030%0\u001d8FX\u0086\u0084\u0002¢\u0006\f\n\u0004\b'\u0010\n\u001a\u0004\b&\u0010\"R#\u0010(\u001a\u0004\u0018\u00018\u00008FX\u0086\u0084\u0002¢\u0006\u0012\n\u0004\b,\u0010-\u0012\u0004\b)\u0010 \u001a\u0004\b*\u0010+R!\u0010.\u001a\b\u0012\u0004\u0012\u00020/0\f8FX\u0086\u0084\u0002¢\u0006\f\n\u0004\b1\u0010\n\u001a\u0004\b0\u0010\u000fR!\u00102\u001a\b\u0012\u0004\u0012\u0002030\f8FX\u0086\u0084\u0002¢\u0006\f\n\u0004\b5\u0010\n\u001a\u0004\b4\u0010\u000fR)\u00106\u001a\u0010\u0012\f\u0012\n\u0012\u0006\b\u0001\u0012\u00028\u00000%0\f8FX\u0086\u0084\u0002¢\u0006\f\n\u0004\b8\u0010\n\u001a\u0004\b7\u0010\u000fR%\u00109\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030:0\u001d8FX\u0086\u0084\u0002¢\u0006\f\n\u0004\b<\u0010\n\u001a\u0004\b;\u0010\"R%\u0010=\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030:0\u001d8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b?\u0010\n\u001a\u0004\b>\u0010\"R%\u0010@\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030:0\u001d8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\bB\u0010\n\u001a\u0004\bA\u0010\"R%\u0010C\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030:0\u001d8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\bE\u0010\n\u001a\u0004\bD\u0010\"R%\u0010F\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030:0\u001d8FX\u0086\u0084\u0002¢\u0006\f\n\u0004\bH\u0010\n\u001a\u0004\bG\u0010\"R%\u0010I\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030:0\u001d8FX\u0086\u0084\u0002¢\u0006\f\n\u0004\bK\u0010\n\u001a\u0004\bJ\u0010\"R%\u0010L\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030:0\u001d8FX\u0086\u0084\u0002¢\u0006\f\n\u0004\bN\u0010\n\u001a\u0004\bM\u0010\"R%\u0010O\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030:0\u001d8FX\u0086\u0084\u0002¢\u0006\f\n\u0004\bQ\u0010\n\u001a\u0004\bP\u0010\"¨\u0006R"}, d2 = {"Lkotlin/reflect/jvm/internal/KClassImpl$Data;", "Lkotlin/reflect/jvm/internal/KDeclarationContainerImpl$Data;", "Lkotlin/reflect/jvm/internal/KDeclarationContainerImpl;", "<init>", "(Lkotlin/reflect/jvm/internal/KClassImpl;)V", "descriptor", "Lkotlin/reflect/jvm/internal/impl/descriptors/ClassDescriptor;", "getDescriptor", "()Lorg/jetbrains/kotlin/descriptors/ClassDescriptor;", "descriptor$delegate", "Lkotlin/reflect/jvm/internal/ReflectProperties$LazySoftVal;", "annotations", "", "", "getAnnotations", "()Ljava/util/List;", "annotations$delegate", "simpleName", "", "getSimpleName", "()Ljava/lang/String;", "simpleName$delegate", "qualifiedName", "getQualifiedName", "qualifiedName$delegate", "calculateLocalClassName", "jClass", "Ljava/lang/Class;", "constructors", "", "Lkotlin/reflect/KFunction;", "getConstructors$annotations", "()V", "getConstructors", "()Ljava/util/Collection;", "constructors$delegate", "nestedClasses", "Lkotlin/reflect/KClass;", "getNestedClasses", "nestedClasses$delegate", "objectInstance", "getObjectInstance$annotations", "getObjectInstance", "()Ljava/lang/Object;", "objectInstance$delegate", "Lkotlin/Lazy;", "typeParameters", "Lkotlin/reflect/KTypeParameter;", "getTypeParameters", "typeParameters$delegate", "supertypes", "Lkotlin/reflect/KType;", "getSupertypes", "supertypes$delegate", "sealedSubclasses", "getSealedSubclasses", "sealedSubclasses$delegate", "declaredNonStaticMembers", "Lkotlin/reflect/jvm/internal/KCallableImpl;", "getDeclaredNonStaticMembers", "declaredNonStaticMembers$delegate", "declaredStaticMembers", "getDeclaredStaticMembers", "declaredStaticMembers$delegate", "inheritedNonStaticMembers", "getInheritedNonStaticMembers", "inheritedNonStaticMembers$delegate", "inheritedStaticMembers", "getInheritedStaticMembers", "inheritedStaticMembers$delegate", "allNonStaticMembers", "getAllNonStaticMembers", "allNonStaticMembers$delegate", "allStaticMembers", "getAllStaticMembers", "allStaticMembers$delegate", "declaredMembers", "getDeclaredMembers", "declaredMembers$delegate", "allMembers", "getAllMembers", "allMembers$delegate", "kotlin-reflection"}, k = 1, mv = {2, 0, 0}, xi = 48)
     @SourceDebugExtension({"SMAP\nKClassImpl.kt\nKotlin\n*S Kotlin\n*F\n+ 1 KClassImpl.kt\nkotlin/reflect/jvm/internal/KClassImpl$Data\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n+ 3 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,361:1\n1557#2:362\n1628#2,3:363\n827#2:366\n855#2,2:367\n1611#2,9:369\n1863#2:378\n1864#2:381\n1620#2:382\n1557#2:383\n1628#2,3:384\n1628#2,3:387\n1734#2,3:390\n1611#2,9:393\n1863#2:402\n1864#2:404\n1620#2:405\n1#3:379\n1#3:380\n1#3:403\n*S KotlinDebug\n*F\n+ 1 KClassImpl.kt\nkotlin/reflect/jvm/internal/KClassImpl$Data\n*L\n105#1:362\n105#1:363,3\n111#1:366\n111#1:367,2\n112#1:369,9\n112#1:378\n112#1:381\n112#1:382\n132#1:383\n132#1:384,3\n138#1:387,3\n155#1:390,3\n165#1:393,9\n165#1:402\n165#1:404\n165#1:405\n112#1:380\n165#1:403\n*E\n"})
     public final class Data extends KDeclarationContainerImpl.Data {
         static final /* synthetic */ KProperty[] $$delegatedProperties = {Reflection.property1(new PropertyReference1Impl(Reflection.getOrCreateKotlinClass(Data.class), "descriptor", "getDescriptor()Lorg/jetbrains/kotlin/descriptors/ClassDescriptor;")), Reflection.property1(new PropertyReference1Impl(Reflection.getOrCreateKotlinClass(Data.class), "annotations", "getAnnotations()Ljava/util/List;")), Reflection.property1(new PropertyReference1Impl(Reflection.getOrCreateKotlinClass(Data.class), "simpleName", "getSimpleName()Ljava/lang/String;")), Reflection.property1(new PropertyReference1Impl(Reflection.getOrCreateKotlinClass(Data.class), "qualifiedName", "getQualifiedName()Ljava/lang/String;")), Reflection.property1(new PropertyReference1Impl(Reflection.getOrCreateKotlinClass(Data.class), "constructors", "getConstructors()Ljava/util/Collection;")), Reflection.property1(new PropertyReference1Impl(Reflection.getOrCreateKotlinClass(Data.class), "nestedClasses", "getNestedClasses()Ljava/util/Collection;")), Reflection.property1(new PropertyReference1Impl(Reflection.getOrCreateKotlinClass(Data.class), "typeParameters", "getTypeParameters()Ljava/util/List;")), Reflection.property1(new PropertyReference1Impl(Reflection.getOrCreateKotlinClass(Data.class), "supertypes", "getSupertypes()Ljava/util/List;")), Reflection.property1(new PropertyReference1Impl(Reflection.getOrCreateKotlinClass(Data.class), "sealedSubclasses", "getSealedSubclasses()Ljava/util/List;")), Reflection.property1(new PropertyReference1Impl(Reflection.getOrCreateKotlinClass(Data.class), "declaredNonStaticMembers", "getDeclaredNonStaticMembers()Ljava/util/Collection;")), Reflection.property1(new PropertyReference1Impl(Reflection.getOrCreateKotlinClass(Data.class), "declaredStaticMembers", "getDeclaredStaticMembers()Ljava/util/Collection;")), Reflection.property1(new PropertyReference1Impl(Reflection.getOrCreateKotlinClass(Data.class), "inheritedNonStaticMembers", "getInheritedNonStaticMembers()Ljava/util/Collection;")), Reflection.property1(new PropertyReference1Impl(Reflection.getOrCreateKotlinClass(Data.class), "inheritedStaticMembers", "getInheritedStaticMembers()Ljava/util/Collection;")), Reflection.property1(new PropertyReference1Impl(Reflection.getOrCreateKotlinClass(Data.class), "allNonStaticMembers", "getAllNonStaticMembers()Ljava/util/Collection;")), Reflection.property1(new PropertyReference1Impl(Reflection.getOrCreateKotlinClass(Data.class), "allStaticMembers", "getAllStaticMembers()Ljava/util/Collection;")), Reflection.property1(new PropertyReference1Impl(Reflection.getOrCreateKotlinClass(Data.class), "declaredMembers", "getDeclaredMembers()Ljava/util/Collection;")), Reflection.property1(new PropertyReference1Impl(Reflection.getOrCreateKotlinClass(Data.class), "allMembers", "getAllMembers()Ljava/util/Collection;"))};
@@ -195,7 +189,6 @@ public final class KClassImpl<T> extends KDeclarationContainerImpl implements KC
                     this.arg$0 = kClassImpl;
                 }
 
-                @Override // kotlin.jvm.functions.Function0
                 public Object invoke() {
                     return KClassImpl.Data.descriptor_delegate$lambda$0(this.arg$0);
                 }
@@ -207,7 +200,6 @@ public final class KClassImpl<T> extends KDeclarationContainerImpl implements KC
                     this.arg$0 = this;
                 }
 
-                @Override // kotlin.jvm.functions.Function0
                 public Object invoke() {
                     return KClassImpl.Data.annotations_delegate$lambda$1(this.arg$0);
                 }
@@ -221,7 +213,6 @@ public final class KClassImpl<T> extends KDeclarationContainerImpl implements KC
                     this.arg$1 = this;
                 }
 
-                @Override // kotlin.jvm.functions.Function0
                 public Object invoke() {
                     return KClassImpl.Data.simpleName_delegate$lambda$2(this.arg$0, this.arg$1);
                 }
@@ -233,7 +224,6 @@ public final class KClassImpl<T> extends KDeclarationContainerImpl implements KC
                     this.arg$0 = kClassImpl;
                 }
 
-                @Override // kotlin.jvm.functions.Function0
                 public Object invoke() {
                     return KClassImpl.Data.qualifiedName_delegate$lambda$3(this.arg$0);
                 }
@@ -245,7 +235,6 @@ public final class KClassImpl<T> extends KDeclarationContainerImpl implements KC
                     this.arg$0 = kClassImpl;
                 }
 
-                @Override // kotlin.jvm.functions.Function0
                 public Object invoke() {
                     return KClassImpl.Data.constructors_delegate$lambda$7(this.arg$0);
                 }
@@ -257,7 +246,6 @@ public final class KClassImpl<T> extends KDeclarationContainerImpl implements KC
                     this.arg$0 = this;
                 }
 
-                @Override // kotlin.jvm.functions.Function0
                 public Object invoke() {
                     return KClassImpl.Data.nestedClasses_delegate$lambda$10(this.arg$0);
                 }
@@ -271,7 +259,6 @@ public final class KClassImpl<T> extends KDeclarationContainerImpl implements KC
                     this.arg$1 = kClassImpl;
                 }
 
-                @Override // kotlin.jvm.functions.Function0
                 public Object invoke() {
                     return KClassImpl.Data.objectInstance_delegate$lambda$11(this.arg$0, this.arg$1);
                 }
@@ -285,7 +272,6 @@ public final class KClassImpl<T> extends KDeclarationContainerImpl implements KC
                     this.arg$1 = kClassImpl;
                 }
 
-                @Override // kotlin.jvm.functions.Function0
                 public Object invoke() {
                     return KClassImpl.Data.typeParameters_delegate$lambda$13(this.arg$0, this.arg$1);
                 }
@@ -299,7 +285,6 @@ public final class KClassImpl<T> extends KDeclarationContainerImpl implements KC
                     this.arg$1 = kClassImpl;
                 }
 
-                @Override // kotlin.jvm.functions.Function0
                 public Object invoke() {
                     return KClassImpl.Data.supertypes_delegate$lambda$18(this.arg$0, this.arg$1);
                 }
@@ -311,7 +296,6 @@ public final class KClassImpl<T> extends KDeclarationContainerImpl implements KC
                     this.arg$0 = this;
                 }
 
-                @Override // kotlin.jvm.functions.Function0
                 public Object invoke() {
                     return KClassImpl.Data.sealedSubclasses_delegate$lambda$21(this.arg$0);
                 }
@@ -323,7 +307,6 @@ public final class KClassImpl<T> extends KDeclarationContainerImpl implements KC
                     this.arg$0 = kClassImpl;
                 }
 
-                @Override // kotlin.jvm.functions.Function0
                 public Object invoke() {
                     return KClassImpl.Data.declaredNonStaticMembers_delegate$lambda$22(this.arg$0);
                 }
@@ -335,7 +318,6 @@ public final class KClassImpl<T> extends KDeclarationContainerImpl implements KC
                     this.arg$0 = kClassImpl;
                 }
 
-                @Override // kotlin.jvm.functions.Function0
                 public Object invoke() {
                     return KClassImpl.Data.declaredStaticMembers_delegate$lambda$23(this.arg$0);
                 }
@@ -347,7 +329,6 @@ public final class KClassImpl<T> extends KDeclarationContainerImpl implements KC
                     this.arg$0 = kClassImpl;
                 }
 
-                @Override // kotlin.jvm.functions.Function0
                 public Object invoke() {
                     return KClassImpl.Data.inheritedNonStaticMembers_delegate$lambda$24(this.arg$0);
                 }
@@ -359,7 +340,6 @@ public final class KClassImpl<T> extends KDeclarationContainerImpl implements KC
                     this.arg$0 = kClassImpl;
                 }
 
-                @Override // kotlin.jvm.functions.Function0
                 public Object invoke() {
                     return KClassImpl.Data.inheritedStaticMembers_delegate$lambda$25(this.arg$0);
                 }
@@ -371,7 +351,6 @@ public final class KClassImpl<T> extends KDeclarationContainerImpl implements KC
                     this.arg$0 = this;
                 }
 
-                @Override // kotlin.jvm.functions.Function0
                 public Object invoke() {
                     return KClassImpl.Data.allNonStaticMembers_delegate$lambda$26(this.arg$0);
                 }
@@ -383,7 +362,6 @@ public final class KClassImpl<T> extends KDeclarationContainerImpl implements KC
                     this.arg$0 = this;
                 }
 
-                @Override // kotlin.jvm.functions.Function0
                 public Object invoke() {
                     return KClassImpl.Data.allStaticMembers_delegate$lambda$27(this.arg$0);
                 }
@@ -395,7 +373,6 @@ public final class KClassImpl<T> extends KDeclarationContainerImpl implements KC
                     this.arg$0 = this;
                 }
 
-                @Override // kotlin.jvm.functions.Function0
                 public Object invoke() {
                     return KClassImpl.Data.declaredMembers_delegate$lambda$28(this.arg$0);
                 }
@@ -407,7 +384,6 @@ public final class KClassImpl<T> extends KDeclarationContainerImpl implements KC
                     this.arg$0 = this;
                 }
 
-                @Override // kotlin.jvm.functions.Function0
                 public Object invoke() {
                     return KClassImpl.Data.allMembers_delegate$lambda$29(this.arg$0);
                 }
@@ -425,7 +401,7 @@ public final class KClassImpl<T> extends KDeclarationContainerImpl implements KC
         public static final ClassDescriptor descriptor_delegate$lambda$0(KClassImpl kClassImpl) {
             ClassDescriptor classDescriptorFindClassAcrossModuleDependencies;
             ClassId classId = kClassImpl.getClassId();
-            RuntimeModuleData moduleData = kClassImpl.getData().getValue().getModuleData();
+            RuntimeModuleData moduleData = ((Data) kClassImpl.getData().getValue()).getModuleData();
             ModuleDescriptor module = moduleData.getModule();
             if (classId.isLocal() && kClassImpl.getJClass().isAnnotationPresent(Metadata.class)) {
                 classDescriptorFindClassAcrossModuleDependencies = moduleData.getDeserialization().deserializeClass(classId);
@@ -595,10 +571,10 @@ public final class KClassImpl<T> extends KDeclarationContainerImpl implements KC
 
         /* JADX INFO: Access modifiers changed from: private */
         public static final List supertypes_delegate$lambda$18(final Data data, final KClassImpl kClassImpl) {
-            Collection<KotlinType> collectionMo5740getSupertypes = data.getDescriptor().getTypeConstructor().mo5740getSupertypes();
-            Intrinsics.checkNotNullExpressionValue(collectionMo5740getSupertypes, "getSupertypes(...)");
-            ArrayList arrayList = new ArrayList(collectionMo5740getSupertypes.size());
-            for (final KotlinType kotlinType : collectionMo5740getSupertypes) {
+            Collection<KotlinType> collectionMo33getSupertypes = data.getDescriptor().getTypeConstructor().mo33getSupertypes();
+            Intrinsics.checkNotNullExpressionValue(collectionMo33getSupertypes, "getSupertypes(...)");
+            ArrayList arrayList = new ArrayList(collectionMo33getSupertypes.size());
+            for (final KotlinType kotlinType : collectionMo33getSupertypes) {
                 Intrinsics.checkNotNull(kotlinType);
                 arrayList.add(new KTypeImpl(kotlinType, new Function0(kotlinType, data, kClassImpl) { // from class: kotlin.reflect.jvm.internal.KClassImpl$Data$$Lambda$18
                     private final KotlinType arg$0;
@@ -611,7 +587,6 @@ public final class KClassImpl<T> extends KDeclarationContainerImpl implements KC
                         this.arg$2 = kClassImpl;
                     }
 
-                    @Override // kotlin.jvm.functions.Function0
                     public Object invoke() {
                         return KClassImpl.Data.supertypes_delegate$lambda$18$lambda$15$lambda$14(this.arg$0, this.arg$1, this.arg$2);
                     }
@@ -622,7 +597,6 @@ public final class KClassImpl<T> extends KDeclarationContainerImpl implements KC
                     SimpleType anyType = DescriptorUtilsKt.getBuiltIns(data.getDescriptor()).getAnyType();
                     Intrinsics.checkNotNullExpressionValue(anyType, "getAnyType(...)");
                     arrayList.add(new KTypeImpl(anyType, new Function0() { // from class: kotlin.reflect.jvm.internal.KClassImpl$Data$$Lambda$19
-                        @Override // kotlin.jvm.functions.Function0
                         public Object invoke() {
                             return KClassImpl.Data.supertypes_delegate$lambda$18$lambda$17();
                         }
@@ -638,7 +612,6 @@ public final class KClassImpl<T> extends KDeclarationContainerImpl implements KC
                     SimpleType anyType2 = DescriptorUtilsKt.getBuiltIns(data.getDescriptor()).getAnyType();
                     Intrinsics.checkNotNullExpressionValue(anyType2, "getAnyType(...)");
                     arrayList.add(new KTypeImpl(anyType2, new Function0() { // from class: kotlin.reflect.jvm.internal.KClassImpl$Data$$Lambda$19
-                        @Override // kotlin.jvm.functions.Function0
                         public Object invoke() {
                             return KClassImpl.Data.supertypes_delegate$lambda$18$lambda$17();
                         }
@@ -650,13 +623,13 @@ public final class KClassImpl<T> extends KDeclarationContainerImpl implements KC
 
         /* JADX INFO: Access modifiers changed from: private */
         public static final Type supertypes_delegate$lambda$18$lambda$15$lambda$14(KotlinType kotlinType, Data data, KClassImpl kClassImpl) {
-            ClassifierDescriptor classifierDescriptorMo5739getDeclarationDescriptor = kotlinType.getConstructor().mo5739getDeclarationDescriptor();
-            if (!(classifierDescriptorMo5739getDeclarationDescriptor instanceof ClassDescriptor)) {
-                throw new KotlinReflectionInternalError("Supertype not a class: " + classifierDescriptorMo5739getDeclarationDescriptor);
+            ClassifierDescriptor classifierDescriptorMo32getDeclarationDescriptor = kotlinType.getConstructor().mo32getDeclarationDescriptor();
+            if (!(classifierDescriptorMo32getDeclarationDescriptor instanceof ClassDescriptor)) {
+                throw new KotlinReflectionInternalError("Supertype not a class: " + classifierDescriptorMo32getDeclarationDescriptor);
             }
-            Class<?> javaClass = UtilKt.toJavaClass((ClassDescriptor) classifierDescriptorMo5739getDeclarationDescriptor);
+            Class<?> javaClass = UtilKt.toJavaClass((ClassDescriptor) classifierDescriptorMo32getDeclarationDescriptor);
             if (javaClass == null) {
-                throw new KotlinReflectionInternalError("Unsupported superclass of " + data + ": " + classifierDescriptorMo5739getDeclarationDescriptor);
+                throw new KotlinReflectionInternalError("Unsupported superclass of " + data + ": " + classifierDescriptorMo32getDeclarationDescriptor);
             }
             if (Intrinsics.areEqual(kClassImpl.getJClass().getSuperclass(), javaClass)) {
                 Type genericSuperclass = kClassImpl.getJClass().getGenericSuperclass();
@@ -671,7 +644,7 @@ public final class KClassImpl<T> extends KDeclarationContainerImpl implements KC
                 Intrinsics.checkNotNull(type);
                 return type;
             }
-            throw new KotlinReflectionInternalError("No superclass of " + data + " in Java reflection for " + classifierDescriptorMo5739getDeclarationDescriptor);
+            throw new KotlinReflectionInternalError("No superclass of " + data + " in Java reflection for " + classifierDescriptorMo32getDeclarationDescriptor);
         }
 
         /* JADX INFO: Access modifiers changed from: private */
@@ -749,7 +722,7 @@ public final class KClassImpl<T> extends KDeclarationContainerImpl implements KC
 
         /* JADX INFO: Access modifiers changed from: private */
         public static final List allNonStaticMembers_delegate$lambda$26(Data data) {
-            return CollectionsKt.plus((Collection) data.getDeclaredNonStaticMembers(), (Iterable) data.getInheritedNonStaticMembers());
+            return CollectionsKt.plus(data.getDeclaredNonStaticMembers(), data.getInheritedNonStaticMembers());
         }
 
         @NotNull
@@ -761,7 +734,7 @@ public final class KClassImpl<T> extends KDeclarationContainerImpl implements KC
 
         /* JADX INFO: Access modifiers changed from: private */
         public static final List allStaticMembers_delegate$lambda$27(Data data) {
-            return CollectionsKt.plus(data.getDeclaredStaticMembers(), (Iterable) data.getInheritedStaticMembers());
+            return CollectionsKt.plus(data.getDeclaredStaticMembers(), data.getInheritedStaticMembers());
         }
 
         @NotNull
@@ -773,7 +746,7 @@ public final class KClassImpl<T> extends KDeclarationContainerImpl implements KC
 
         /* JADX INFO: Access modifiers changed from: private */
         public static final List declaredMembers_delegate$lambda$28(Data data) {
-            return CollectionsKt.plus((Collection) data.getDeclaredNonStaticMembers(), (Iterable) data.getDeclaredStaticMembers());
+            return CollectionsKt.plus(data.getDeclaredNonStaticMembers(), data.getDeclaredStaticMembers());
         }
 
         @NotNull
@@ -785,7 +758,7 @@ public final class KClassImpl<T> extends KDeclarationContainerImpl implements KC
 
         /* JADX INFO: Access modifiers changed from: private */
         public static final List allMembers_delegate$lambda$29(Data data) {
-            return CollectionsKt.plus((Collection) data.getAllNonStaticMembers(), (Iterable) data.getAllStaticMembers());
+            return CollectionsKt.plus(data.getAllNonStaticMembers(), data.getAllStaticMembers());
         }
 
         @NotNull
@@ -796,9 +769,9 @@ public final class KClassImpl<T> extends KDeclarationContainerImpl implements KC
         }
     }
 
-    public KClassImpl(@NotNull Class<T> jClass) {
-        Intrinsics.checkNotNullParameter(jClass, "jClass");
-        this.jClass = jClass;
+    public KClassImpl(@NotNull Class<T> cls) {
+        Intrinsics.checkNotNullParameter(cls, "jClass");
+        this.jClass = cls;
         this.data = LazyKt.lazy(LazyThreadSafetyMode.PUBLICATION, new Function0(this) { // from class: kotlin.reflect.jvm.internal.KClassImpl$$Lambda$0
             private final KClassImpl arg$0;
 
@@ -806,7 +779,6 @@ public final class KClassImpl<T> extends KDeclarationContainerImpl implements KC
                 this.arg$0 = this;
             }
 
-            @Override // kotlin.jvm.functions.Function0
             public Object invoke() {
                 return KClassImpl.data$lambda$0(this.arg$0);
             }
@@ -829,7 +801,6 @@ public final class KClassImpl<T> extends KDeclarationContainerImpl implements KC
         return ((Data) this.data.getValue()).getDescriptor();
     }
 
-    @Override // kotlin.reflect.KAnnotatedElement
     @NotNull
     public List<Annotation> getAnnotations() {
         return ((Data) this.data.getValue()).getAnnotations();
@@ -852,7 +823,6 @@ public final class KClassImpl<T> extends KDeclarationContainerImpl implements KC
         return staticScope;
     }
 
-    @Override // kotlin.reflect.KDeclarationContainer
     @NotNull
     public Collection<KCallable<?>> getMembers() {
         return ((Data) this.data.getValue()).getAllMembers();
@@ -876,7 +846,7 @@ public final class KClassImpl<T> extends KDeclarationContainerImpl implements KC
         Intrinsics.checkNotNullParameter(name, "name");
         MemberScope memberScope$kotlin_reflection = getMemberScope$kotlin_reflection();
         NoLookupLocation noLookupLocation = NoLookupLocation.FROM_REFLECTION;
-        return CollectionsKt.plus((Collection) memberScope$kotlin_reflection.getContributedVariables(name, noLookupLocation), (Iterable) getStaticScope$kotlin_reflection().getContributedVariables(name, noLookupLocation));
+        return CollectionsKt.plus(memberScope$kotlin_reflection.getContributedVariables(name, noLookupLocation), getStaticScope$kotlin_reflection().getContributedVariables(name, noLookupLocation));
     }
 
     @Override // kotlin.reflect.jvm.internal.KDeclarationContainerImpl
@@ -885,7 +855,7 @@ public final class KClassImpl<T> extends KDeclarationContainerImpl implements KC
         Intrinsics.checkNotNullParameter(name, "name");
         MemberScope memberScope$kotlin_reflection = getMemberScope$kotlin_reflection();
         NoLookupLocation noLookupLocation = NoLookupLocation.FROM_REFLECTION;
-        return CollectionsKt.plus((Collection) memberScope$kotlin_reflection.getContributedFunctions(name, noLookupLocation), (Iterable) getStaticScope$kotlin_reflection().getContributedFunctions(name, noLookupLocation));
+        return CollectionsKt.plus(memberScope$kotlin_reflection.getContributedFunctions(name, noLookupLocation), getStaticScope$kotlin_reflection().getContributedFunctions(name, noLookupLocation));
     }
 
     @Override // kotlin.reflect.jvm.internal.KDeclarationContainerImpl
@@ -903,46 +873,40 @@ public final class KClassImpl<T> extends KDeclarationContainerImpl implements KC
             return null;
         }
         ProtoBuf.Class classProto = deserializedClassDescriptor.getClassProto();
-        GeneratedMessageLite.GeneratedExtension<ProtoBuf.Class, List<ProtoBuf.Property>> classLocalVariable = JvmProtoBuf.classLocalVariable;
-        Intrinsics.checkNotNullExpressionValue(classLocalVariable, "classLocalVariable");
-        ProtoBuf.Property property = (ProtoBuf.Property) ProtoBufUtilKt.getExtensionOrNull(classProto, classLocalVariable, index);
+        GeneratedMessageLite.GeneratedExtension<ProtoBuf.Class, List<ProtoBuf.Property>> generatedExtension = JvmProtoBuf.classLocalVariable;
+        Intrinsics.checkNotNullExpressionValue(generatedExtension, "classLocalVariable");
+        ProtoBuf.Property property = (ProtoBuf.Property) ProtoBufUtilKt.getExtensionOrNull(classProto, generatedExtension, index);
         if (property != null) {
             return (PropertyDescriptor) UtilKt.deserializeToDescriptor(getJClass(), property, deserializedClassDescriptor.getC().getNameResolver(), deserializedClassDescriptor.getC().getTypeTable(), deserializedClassDescriptor.getMetadataVersion(), KClassImpl$getLocalProperty$2$1$1.INSTANCE);
         }
         return null;
     }
 
-    @Override // kotlin.reflect.KClass
     @Nullable
     public String getSimpleName() {
         return ((Data) this.data.getValue()).getSimpleName();
     }
 
-    @Override // kotlin.reflect.KClass
     @Nullable
     public String getQualifiedName() {
         return ((Data) this.data.getValue()).getQualifiedName();
     }
 
-    @Override // kotlin.reflect.KClass
     @NotNull
     public Collection<KFunction<T>> getConstructors() {
         return ((Data) this.data.getValue()).getConstructors();
     }
 
-    @Override // kotlin.reflect.KClass
     @NotNull
     public Collection<KClass<?>> getNestedClasses() {
         return ((Data) this.data.getValue()).getNestedClasses();
     }
 
-    @Override // kotlin.reflect.KClass
     @Nullable
     public T getObjectInstance() {
         return (T) ((Data) this.data.getValue()).getObjectInstance();
     }
 
-    @Override // kotlin.reflect.KClass
     public boolean isInstance(@Nullable Object value) {
         Integer functionClassArity = ReflectClassUtilKt.getFunctionClassArity(getJClass());
         if (functionClassArity != null) {
@@ -955,25 +919,21 @@ public final class KClassImpl<T> extends KDeclarationContainerImpl implements KC
         return wrapperByPrimitive.isInstance(value);
     }
 
-    @Override // kotlin.reflect.KClass
     @NotNull
     public List<KTypeParameter> getTypeParameters() {
         return ((Data) this.data.getValue()).getTypeParameters();
     }
 
-    @Override // kotlin.reflect.KClass
     @NotNull
     public List<KType> getSupertypes() {
         return ((Data) this.data.getValue()).getSupertypes();
     }
 
-    @Override // kotlin.reflect.KClass
     @NotNull
     public List<KClass<? extends T>> getSealedSubclasses() {
         return ((Data) this.data.getValue()).getSealedSubclasses();
     }
 
-    @Override // kotlin.reflect.KClass
     @Nullable
     public KVisibility getVisibility() {
         DescriptorVisibility visibility = getDescriptor().getVisibility();
@@ -981,57 +941,46 @@ public final class KClassImpl<T> extends KDeclarationContainerImpl implements KC
         return UtilKt.toKVisibility(visibility);
     }
 
-    @Override // kotlin.reflect.KClass
     public boolean isFinal() {
         return getDescriptor().getModality() == Modality.FINAL;
     }
 
-    @Override // kotlin.reflect.KClass
     public boolean isOpen() {
         return getDescriptor().getModality() == Modality.OPEN;
     }
 
-    @Override // kotlin.reflect.KClass
     public boolean isAbstract() {
         return getDescriptor().getModality() == Modality.ABSTRACT;
     }
 
-    @Override // kotlin.reflect.KClass
     public boolean isSealed() {
         return getDescriptor().getModality() == Modality.SEALED;
     }
 
-    @Override // kotlin.reflect.KClass
     public boolean isData() {
         return getDescriptor().isData();
     }
 
-    @Override // kotlin.reflect.KClass
     public boolean isInner() {
         return getDescriptor().isInner();
     }
 
-    @Override // kotlin.reflect.KClass
     public boolean isCompanion() {
         return getDescriptor().isCompanionObject();
     }
 
-    @Override // kotlin.reflect.KClass
     public boolean isFun() {
         return getDescriptor().isFun();
     }
 
-    @Override // kotlin.reflect.KClass
     public boolean isValue() {
         return getDescriptor().isValue();
     }
 
-    @Override // kotlin.reflect.KClass
     public boolean equals(@Nullable Object other) {
         return (other instanceof KClassImpl) && Intrinsics.areEqual(JvmClassMappingKt.getJavaObjectType(this), JvmClassMappingKt.getJavaObjectType((KClass) other));
     }
 
-    @Override // kotlin.reflect.KClass
     public int hashCode() {
         return JvmClassMappingKt.getJavaObjectType(this).hashCode();
     }
@@ -1055,7 +1004,8 @@ public final class KClassImpl<T> extends KDeclarationContainerImpl implements KC
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public final ClassDescriptor createSyntheticClassOrFail(ClassId classId, RuntimeModuleData moduleData) throws InvocationTargetException {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
+    public final ClassDescriptor createSyntheticClassOrFail(ClassId classId, RuntimeModuleData moduleData) throws NoWhenBranchMatchedException, InvocationTargetException {
         KotlinClassHeader classHeader;
         if (getJClass().isSynthetic()) {
             return createSyntheticClass(classId, moduleData);
@@ -1065,7 +1015,7 @@ public final class KClassImpl<T> extends KDeclarationContainerImpl implements KC
         switch (kind == null ? -1 : WhenMappings.$EnumSwitchMapping$0[kind.ordinal()]) {
             case -1:
             case 6:
-                throw new KotlinReflectionInternalError("Unresolved class: " + getJClass() + " (kind = " + kind + CoreConstants.RIGHT_PARENTHESIS_CHAR);
+                throw new KotlinReflectionInternalError("Unresolved class: " + getJClass() + " (kind = " + kind + ')');
             case 0:
             default:
                 throw new NoWhenBranchMatchedException();
@@ -1075,7 +1025,7 @@ public final class KClassImpl<T> extends KDeclarationContainerImpl implements KC
             case 4:
                 return createSyntheticClass(classId, moduleData);
             case 5:
-                throw new KotlinReflectionInternalError("Unknown class: " + getJClass() + " (kind = " + kind + CoreConstants.RIGHT_PARENTHESIS_CHAR);
+                throw new KotlinReflectionInternalError("Unknown class: " + getJClass() + " (kind = " + kind + ')');
         }
     }
 

@@ -4,7 +4,7 @@ import android.media.Image;
 import android.media.ImageWriter;
 import android.view.Surface;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 abstract class ImageWriterCompatApi23Impl {
     static ImageWriter newInstance(Surface surface, int i) {
         return ImageWriter.newInstance(surface, i);

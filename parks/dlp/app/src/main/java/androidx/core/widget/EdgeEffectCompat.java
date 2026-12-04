@@ -5,9 +5,8 @@ import android.graphics.Canvas;
 import android.os.Build;
 import android.util.AttributeSet;
 import android.widget.EdgeEffect;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class EdgeEffectCompat {
     private final EdgeEffect mEdgeEffect;
 
@@ -24,7 +23,10 @@ public final class EdgeEffectCompat {
     }
 
     public static float getDistance(EdgeEffect edgeEffect) {
-        return Build.VERSION.SDK_INT >= 31 ? Api31Impl.getDistance(edgeEffect) : BitmapDescriptorFactory.HUE_RED;
+        if (Build.VERSION.SDK_INT >= 31) {
+            return Api31Impl.getDistance(edgeEffect);
+        }
+        return 0.0f;
     }
 
     @Deprecated
@@ -97,7 +99,7 @@ public final class EdgeEffectCompat {
                 return edgeEffect.onPullDistance(f, f2);
             } catch (Throwable unused) {
                 edgeEffect.onPull(f, f2);
-                return BitmapDescriptorFactory.HUE_RED;
+                return 0.0f;
             }
         }
 
@@ -105,7 +107,7 @@ public final class EdgeEffectCompat {
             try {
                 return edgeEffect.getDistance();
             } catch (Throwable unused) {
-                return BitmapDescriptorFactory.HUE_RED;
+                return 0.0f;
             }
         }
     }

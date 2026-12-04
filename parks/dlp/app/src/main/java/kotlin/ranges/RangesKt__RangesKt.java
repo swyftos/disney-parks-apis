@@ -6,9 +6,8 @@ import kotlin.WasExperimental;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: Access modifiers changed from: package-private */
-/* JADX INFO: loaded from: classes4.dex */
-public abstract class RangesKt__RangesKt {
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+abstract class RangesKt__RangesKt {
     @NotNull
     public static <T extends Comparable<? super T>> ClosedRange<T> rangeTo(@NotNull T t, @NotNull T that) {
         Intrinsics.checkNotNullParameter(t, "<this>");

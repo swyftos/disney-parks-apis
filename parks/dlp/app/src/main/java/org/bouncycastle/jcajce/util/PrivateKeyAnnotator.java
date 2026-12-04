@@ -5,7 +5,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class PrivateKeyAnnotator {
     public static AnnotatedPrivateKey annotate(PrivateKey privateKey, String str) {
         return new AnnotatedPrivateKey(privateKey, str);

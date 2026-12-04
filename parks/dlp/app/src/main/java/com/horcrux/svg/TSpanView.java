@@ -8,24 +8,22 @@ import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.PathMeasure;
 import android.graphics.Rect;
+import android.graphics.RectF;
 import android.graphics.Region;
 import android.graphics.Typeface;
 import android.text.Layout;
 import android.text.SpannableString;
 import android.text.StaticLayout;
 import android.text.TextPaint;
-import android.view.View;
 import android.view.ViewParent;
-import androidx.camera.video.AudioStats;
 import com.facebook.react.bridge.ReactContext;
 import com.facebook.react.bridge.ReadableMap;
 import com.facebook.react.views.text.ReactFontManager;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.text.Bidi;
 import java.util.ArrayList;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @SuppressLint({"ViewConstructor"})
 class TSpanView extends TextView {
     private static final String FONTS = "fonts/";
@@ -59,7 +57,7 @@ class TSpanView extends TextView {
         invalidate();
     }
 
-    @Override // com.horcrux.svg.TextView, com.horcrux.svg.VirtualView, android.view.View
+    @Override // com.horcrux.svg.TextView, com.horcrux.svg.VirtualView
     public void invalidate() {
         this.mCachedPath = null;
         super.invalidate();
@@ -75,7 +73,7 @@ class TSpanView extends TextView {
     void draw(Canvas canvas, Paint paint, float f) {
         if (this.mContent != null) {
             SVGLength sVGLength = this.mInlineSize;
-            if (sVGLength != null && sVGLength.value != AudioStats.AUDIO_AMPLITUDE_NONE) {
+            if (sVGLength != null && sVGLength.value != 0.0d) {
                 if (setupFillPaint(paint, this.fillOpacity * f)) {
                     drawWrappedText(canvas, paint);
                 }
@@ -93,7 +91,7 @@ class TSpanView extends TextView {
                     Matrix matrix = this.emojiTransforms.get(i);
                     canvas.save();
                     canvas.concat(matrix);
-                    canvas.drawText(str, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, paint);
+                    canvas.drawText(str, 0.0f, 0.0f, paint);
                     canvas.restore();
                 }
             }
@@ -113,7 +111,7 @@ class TSpanView extends TextView {
         applyTextPropertiesToPaint(textPaint, font);
         applySpacingAndFeatures(textPaint, font);
         double fontSize = textRootGlyphContext.getFontSize();
-        int i = C44061.$SwitchMap$com$horcrux$svg$TextProperties$TextAnchor[font.textAnchor.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$horcrux$svg$TextProperties$TextAnchor[font.textAnchor.ordinal()];
         if (i == 2) {
             alignment = Layout.Alignment.ALIGN_CENTER;
         } else if (i != 3) {
@@ -121,9 +119,9 @@ class TSpanView extends TextView {
         } else {
             alignment = Layout.Alignment.ALIGN_OPPOSITE;
         }
-        StaticLayout staticLayout = getStaticLayout(textPaint, alignment, true, new SpannableString(this.mContent), (int) PropHelper.fromRelative(this.mInlineSize, canvas.getWidth(), AudioStats.AUDIO_AMPLITUDE_NONE, this.mScale, fontSize));
+        StaticLayout staticLayout = getStaticLayout(textPaint, alignment, true, new SpannableString(this.mContent), (int) PropHelper.fromRelative(this.mInlineSize, canvas.getWidth(), 0.0d, this.mScale, fontSize));
         int lineAscent = staticLayout.getLineAscent(0);
-        float fNextX = (float) textRootGlyphContext.nextX(AudioStats.AUDIO_AMPLITUDE_NONE);
+        float fNextX = (float) textRootGlyphContext.nextX(0.0d);
         float fNextY = (float) (textRootGlyphContext.nextY() + ((double) lineAscent));
         popGlyphContext();
         canvas.save();
@@ -133,7 +131,7 @@ class TSpanView extends TextView {
     }
 
     private StaticLayout getStaticLayout(TextPaint textPaint, Layout.Alignment alignment, boolean z, SpannableString spannableString, int i) {
-        return StaticLayout.Builder.obtain(spannableString, 0, spannableString.length(), textPaint, i).setAlignment(alignment).setLineSpacing(BitmapDescriptorFactory.HUE_RED, 1.0f).setIncludePad(z).setBreakStrategy(1).setHyphenationFrequency(1).build();
+        return StaticLayout.Builder.obtain(spannableString, 0, spannableString.length(), textPaint, i).setAlignment(alignment).setLineSpacing(0.0f, 1.0f).setIncludePad(z).setBreakStrategy(1).setHyphenationFrequency(1).build();
     }
 
     public static String visualToLogical(String str) {
@@ -189,16 +187,17 @@ class TSpanView extends TextView {
         return this.mCachedPath;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // com.horcrux.svg.TextView
     double getSubtreeTextChunksTotalAdvance(Paint paint) {
         if (!Double.isNaN(this.cachedAdvance)) {
             return this.cachedAdvance;
         }
         String str = this.mContent;
-        double subtreeTextChunksTotalAdvance = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double subtreeTextChunksTotalAdvance = 0.0d;
         if (str == null) {
             for (int i = 0; i < getChildCount(); i++) {
-                View childAt = getChildAt(i);
+                Object childAt = getChildAt(i);
                 if (childAt instanceof TextView) {
                     subtreeTextChunksTotalAdvance += ((TextView) childAt).getSubtreeTextChunksTotalAdvance(paint);
                 }
@@ -207,8 +206,8 @@ class TSpanView extends TextView {
             return subtreeTextChunksTotalAdvance;
         }
         if (str.length() == 0) {
-            this.cachedAdvance = AudioStats.AUDIO_AMPLITUDE_NONE;
-            return AudioStats.AUDIO_AMPLITUDE_NONE;
+            this.cachedAdvance = 0.0d;
+            return 0.0d;
         }
         FontData font = getTextRootGlyphContext().getFont();
         applyTextPropertiesToPaint(paint, font);
@@ -221,7 +220,7 @@ class TSpanView extends TextView {
     private void applySpacingAndFeatures(Paint paint, FontData fontData) {
         double d = fontData.letterSpacing;
         paint.setLetterSpacing((float) (d / (fontData.fontSize * ((double) this.mScale))));
-        if (d == AudioStats.AUDIO_AMPLITUDE_NONE && fontData.fontVariantLigatures == TextProperties.FontVariantLigatures.normal) {
+        if (d == 0.0d && fontData.fontVariantLigatures == TextProperties.FontVariantLigatures.normal) {
             paint.setFontFeatureSettings("'rlig', 'liga', 'clig', 'calt', 'locl', 'ccmp', 'mark', 'mkmk','kern', 'hlig', 'cala', " + fontData.fontFeatureSettings);
         } else {
             paint.setFontFeatureSettings("'rlig', 'liga', 'clig', 'calt', 'locl', 'ccmp', 'mark', 'mkmk','kern', 'liga' 0, 'clig' 0, 'dlig' 0, 'hlig' 0, 'cala' 0, " + fontData.fontFeatureSettings);
@@ -378,7 +377,7 @@ class TSpanView extends TextView {
             PathMeasure pathMeasure2 = new PathMeasure(this.textPath.getTextPath(canvas, paint), false);
             double length2 = pathMeasure2.getLength();
             boolean zIsClosed = pathMeasure2.isClosed();
-            if (length2 == AudioStats.AUDIO_AMPLITUDE_NONE) {
+            if (length2 == 0.0d) {
                 return path;
             }
             pathMeasure = pathMeasure2;
@@ -401,7 +400,7 @@ class TSpanView extends TextView {
         double d26 = font.letterSpacing;
         double d27 = d25;
         boolean z12 = font.manualKerning;
-        if (d26 == AudioStats.AUDIO_AMPLITUDE_NONE) {
+        if (d26 == 0.0d) {
             zArr = zArr2;
             z2 = font.fontVariantLigatures == TextProperties.FontVariantLigatures.normal;
             if (z2) {
@@ -462,11 +461,11 @@ class TSpanView extends TextView {
                 d6 = d2;
                 z4 = z3;
                 d5 = d3;
-                dFromRelative2 = PropHelper.fromRelative(sVGLength, canvas.getWidth(), AudioStats.AUDIO_AMPLITUDE_NONE, this.mScale, fontSize);
-                if (dFromRelative2 >= AudioStats.AUDIO_AMPLITUDE_NONE) {
+                dFromRelative2 = PropHelper.fromRelative(sVGLength, canvas.getWidth(), 0.0d, this.mScale, fontSize);
+                if (dFromRelative2 >= 0.0d) {
                     throw new IllegalArgumentException("Negative textLength value");
                 }
-                if (C44061.$SwitchMap$com$horcrux$svg$TextProperties$TextLengthAdjust[this.mLengthAdjust.ordinal()] != 2) {
+                if (AnonymousClass1.$SwitchMap$com$horcrux$svg$TextProperties$TextLengthAdjust[this.mLengthAdjust.ordinal()] != 2) {
                     d26 += (dFromRelative2 - subtreeTextChunksTotalAdvance) / ((double) (length - 1));
                 } else {
                     d4 = dFromRelative2 / subtreeTextChunksTotalAdvance;
@@ -492,7 +491,7 @@ class TSpanView extends TextView {
             baselineShift = getBaselineShift();
             alignmentBaseline = getAlignmentBaseline();
             if (alignmentBaseline != null) {
-                switch (C44061.$SwitchMap$com$horcrux$svg$TextProperties$AlignmentBaseline[alignmentBaseline.ordinal()]) {
+                switch (AnonymousClass1.$SwitchMap$com$horcrux$svg$TextProperties$AlignmentBaseline[alignmentBaseline.ordinal()]) {
                     case 2:
                     case 3:
                     case 4:
@@ -563,7 +562,7 @@ class TSpanView extends TextView {
                 z5 = false;
                 dFromRelative = 0.0d;
             }
-            if (baselineShift == null && !baselineShift.isEmpty() && (i7 = C44061.$SwitchMap$com$horcrux$svg$TextProperties$AlignmentBaseline[alignmentBaseline.ordinal()]) != 14 && i7 != 16) {
+            if (baselineShift == null && !baselineShift.isEmpty() && (i7 = AnonymousClass1.$SwitchMap$com$horcrux$svg$TextProperties$AlignmentBaseline[alignmentBaseline.ordinal()]) != 14 && i7 != 16) {
                 switch (baselineShift.hashCode()) {
                     case -1720785339:
                         if (!baselineShift.equals("baseline")) {
@@ -596,210 +595,692 @@ class TSpanView extends TextView {
                         break;
                     case 1:
                         d14 = d6;
-                        if (
-                        /*  JADX ERROR: Method code generation error
-                            jadx.core.utils.exceptions.JadxRuntimeException: Code variable not set in r30v0 ??
-                            	at jadx.core.dex.instructions.args.SSAVar.getCodeVar(SSAVar.java:236)
-                            */
-                        /*
-                            Method dump skipped, instruction units count: 1502
-                            To view this dump change 'Code comments level' option to 'DEBUG'
-                        */
-                        throw new UnsupportedOperationException("Method not decompiled: com.horcrux.svg.TSpanView.getLinePath(java.lang.String, android.graphics.Paint, android.graphics.Canvas):android.graphics.Path");
-                    }
-
-                    /* JADX INFO: renamed from: com.horcrux.svg.TSpanView$1 */
-                    static /* synthetic */ class C44061 {
-                        static final /* synthetic */ int[] $SwitchMap$com$horcrux$svg$TextProperties$AlignmentBaseline;
-                        static final /* synthetic */ int[] $SwitchMap$com$horcrux$svg$TextProperties$TextAnchor;
-                        static final /* synthetic */ int[] $SwitchMap$com$horcrux$svg$TextProperties$TextLengthAdjust;
-
-                        static {
-                            int[] iArr = new int[TextProperties.AlignmentBaseline.values().length];
-                            $SwitchMap$com$horcrux$svg$TextProperties$AlignmentBaseline = iArr;
-                            try {
-                                iArr[TextProperties.AlignmentBaseline.baseline.ordinal()] = 1;
-                            } catch (NoSuchFieldError unused) {
-                            }
-                            try {
-                                $SwitchMap$com$horcrux$svg$TextProperties$AlignmentBaseline[TextProperties.AlignmentBaseline.textBottom.ordinal()] = 2;
-                            } catch (NoSuchFieldError unused2) {
-                            }
-                            try {
-                                $SwitchMap$com$horcrux$svg$TextProperties$AlignmentBaseline[TextProperties.AlignmentBaseline.afterEdge.ordinal()] = 3;
-                            } catch (NoSuchFieldError unused3) {
-                            }
-                            try {
-                                $SwitchMap$com$horcrux$svg$TextProperties$AlignmentBaseline[TextProperties.AlignmentBaseline.textAfterEdge.ordinal()] = 4;
-                            } catch (NoSuchFieldError unused4) {
-                            }
-                            try {
-                                $SwitchMap$com$horcrux$svg$TextProperties$AlignmentBaseline[TextProperties.AlignmentBaseline.alphabetic.ordinal()] = 5;
-                            } catch (NoSuchFieldError unused5) {
-                            }
-                            try {
-                                $SwitchMap$com$horcrux$svg$TextProperties$AlignmentBaseline[TextProperties.AlignmentBaseline.ideographic.ordinal()] = 6;
-                            } catch (NoSuchFieldError unused6) {
-                            }
-                            try {
-                                $SwitchMap$com$horcrux$svg$TextProperties$AlignmentBaseline[TextProperties.AlignmentBaseline.middle.ordinal()] = 7;
-                            } catch (NoSuchFieldError unused7) {
-                            }
-                            try {
-                                $SwitchMap$com$horcrux$svg$TextProperties$AlignmentBaseline[TextProperties.AlignmentBaseline.central.ordinal()] = 8;
-                            } catch (NoSuchFieldError unused8) {
-                            }
-                            try {
-                                $SwitchMap$com$horcrux$svg$TextProperties$AlignmentBaseline[TextProperties.AlignmentBaseline.mathematical.ordinal()] = 9;
-                            } catch (NoSuchFieldError unused9) {
-                            }
-                            try {
-                                $SwitchMap$com$horcrux$svg$TextProperties$AlignmentBaseline[TextProperties.AlignmentBaseline.hanging.ordinal()] = 10;
-                            } catch (NoSuchFieldError unused10) {
-                            }
-                            try {
-                                $SwitchMap$com$horcrux$svg$TextProperties$AlignmentBaseline[TextProperties.AlignmentBaseline.textTop.ordinal()] = 11;
-                            } catch (NoSuchFieldError unused11) {
-                            }
-                            try {
-                                $SwitchMap$com$horcrux$svg$TextProperties$AlignmentBaseline[TextProperties.AlignmentBaseline.beforeEdge.ordinal()] = 12;
-                            } catch (NoSuchFieldError unused12) {
-                            }
-                            try {
-                                $SwitchMap$com$horcrux$svg$TextProperties$AlignmentBaseline[TextProperties.AlignmentBaseline.textBeforeEdge.ordinal()] = 13;
-                            } catch (NoSuchFieldError unused13) {
-                            }
-                            try {
-                                $SwitchMap$com$horcrux$svg$TextProperties$AlignmentBaseline[TextProperties.AlignmentBaseline.bottom.ordinal()] = 14;
-                            } catch (NoSuchFieldError unused14) {
-                            }
-                            try {
-                                $SwitchMap$com$horcrux$svg$TextProperties$AlignmentBaseline[TextProperties.AlignmentBaseline.center.ordinal()] = 15;
-                            } catch (NoSuchFieldError unused15) {
-                            }
-                            try {
-                                $SwitchMap$com$horcrux$svg$TextProperties$AlignmentBaseline[TextProperties.AlignmentBaseline.top.ordinal()] = 16;
-                            } catch (NoSuchFieldError unused16) {
-                            }
-                            int[] iArr2 = new int[TextProperties.TextLengthAdjust.values().length];
-                            $SwitchMap$com$horcrux$svg$TextProperties$TextLengthAdjust = iArr2;
-                            try {
-                                iArr2[TextProperties.TextLengthAdjust.spacing.ordinal()] = 1;
-                            } catch (NoSuchFieldError unused17) {
-                            }
-                            try {
-                                $SwitchMap$com$horcrux$svg$TextProperties$TextLengthAdjust[TextProperties.TextLengthAdjust.spacingAndGlyphs.ordinal()] = 2;
-                            } catch (NoSuchFieldError unused18) {
-                            }
-                            int[] iArr3 = new int[TextProperties.TextAnchor.values().length];
-                            $SwitchMap$com$horcrux$svg$TextProperties$TextAnchor = iArr3;
-                            try {
-                                iArr3[TextProperties.TextAnchor.start.ordinal()] = 1;
-                            } catch (NoSuchFieldError unused19) {
-                            }
-                            try {
-                                $SwitchMap$com$horcrux$svg$TextProperties$TextAnchor[TextProperties.TextAnchor.middle.ordinal()] = 2;
-                            } catch (NoSuchFieldError unused20) {
-                            }
-                            try {
-                                $SwitchMap$com$horcrux$svg$TextProperties$TextAnchor[TextProperties.TextAnchor.end.ordinal()] = 3;
-                            } catch (NoSuchFieldError unused21) {
+                        if (r30 != 0 && r30.hasKey("tables") && r30.hasKey("unitsPerEm")) {
+                            int i9 = r30.getInt("unitsPerEm");
+                            ReadableMap map = r30.getMap("tables");
+                            if (map.hasKey("os2")) {
+                                ReadableMap map2 = map.getMap("os2");
+                                if (map2.hasKey("ySubscriptYOffset")) {
+                                    dFromRelative += ((((double) this.mScale) * fontSize) * map2.getDouble("ySubscriptYOffset")) / ((double) i9);
+                                }
                             }
                         }
-                    }
-
-                    private double getAbsoluteStartOffset(SVGLength sVGLength, double d, double d2) {
-                        return PropHelper.fromRelative(sVGLength, d, AudioStats.AUDIO_AMPLITUDE_NONE, this.mScale, d2);
-                    }
-
-                    private double getTextAnchorOffset(TextProperties.TextAnchor textAnchor, double d) {
-                        int i = C44061.$SwitchMap$com$horcrux$svg$TextProperties$TextAnchor[textAnchor.ordinal()];
-                        if (i != 2) {
-                            return i != 3 ? AudioStats.AUDIO_AMPLITUDE_NONE : -d;
-                        }
-                        return (-d) / 2.0d;
-                    }
-
-                    private void applyTextPropertiesToPaint(Paint paint, FontData fontData) {
-                        Typeface typeface;
-                        int i = 0;
-                        boolean z = fontData.fontWeight == TextProperties.FontWeight.Bold || fontData.absoluteFontWeight >= 550;
-                        boolean z2 = fontData.fontStyle == TextProperties.FontStyle.italic;
-                        if (z && z2) {
-                            i = 3;
-                        } else if (z) {
-                            i = 1;
-                        } else if (z2) {
-                            i = 2;
-                        }
-                        int i2 = fontData.absoluteFontWeight;
-                        String str = fontData.fontFamily;
-                        if (str == null || str.length() <= 0) {
-                            typeface = null;
-                        } else {
-                            String str2 = FONTS + str + OTF;
-                            String str3 = FONTS + str + TTF;
-                            Typeface.Builder builder = new Typeface.Builder(this.assets, str2);
-                            builder.setFontVariationSettings(fontWeightTag + i2 + fontData.fontVariationSettings);
-                            builder.setWeight(i2);
-                            builder.setItalic(z2);
-                            typeface = builder.build();
-                            if (typeface == null) {
-                                Typeface.Builder builder2 = new Typeface.Builder(this.assets, str3);
-                                builder2.setFontVariationSettings(fontWeightTag + i2 + fontData.fontVariationSettings);
-                                builder2.setWeight(i2);
-                                builder2.setItalic(z2);
-                                typeface = builder2.build();
-                            }
-                        }
-                        if (typeface == null) {
-                            try {
-                                typeface = ReactFontManager.getInstance().getTypeface(str, i, this.assets);
-                            } catch (Exception unused) {
-                            }
-                        }
-                        Typeface typefaceCreate = Typeface.create(typeface, i2, z2);
-                        paint.setLinearText(true);
-                        paint.setSubpixelText(true);
-                        paint.setTypeface(typefaceCreate);
-                        paint.setTextSize((float) (fontData.fontSize * ((double) this.mScale)));
-                        paint.setLetterSpacing(BitmapDescriptorFactory.HUE_RED);
-                    }
-
-                    private void setupTextPath() {
-                        for (ViewParent parent = getParent(); parent != null; parent = parent.getParent()) {
-                            if (parent.getClass() == TextPathView.class) {
-                                this.textPath = (TextPathView) parent;
-                                return;
+                        break;
+                    case 2:
+                        if (r30 != 0 && r30.hasKey("tables") && r30.hasKey("unitsPerEm")) {
+                            int i10 = r30.getInt("unitsPerEm");
+                            ReadableMap map3 = readableMap.getMap("tables");
+                            if (!map3.hasKey("os2")) {
+                                d14 = d6;
                             } else {
-                                if (!(parent instanceof TextView)) {
-                                    return;
+                                ReadableMap map4 = map3.getMap("os2");
+                                if (!map4.hasKey("ySuperscriptYOffset")) {
+                                    d14 = d6;
+                                } else {
+                                    d14 = d6;
+                                    dFromRelative -= ((((double) this.mScale) * fontSize) * map4.getDouble("ySuperscriptYOffset")) / ((double) i10);
                                 }
                             }
+                        } else {
+                            d14 = d6;
                         }
-                    }
-
-                    @Override // com.horcrux.svg.GroupView, com.horcrux.svg.RenderableView, com.horcrux.svg.VirtualView
-                    int hitTest(float[] fArr) {
-                        Region region;
-                        if (this.mContent == null) {
-                            return super.hitTest(fArr);
-                        }
-                        if (this.mPath != null && this.mInvertible) {
-                            float[] fArr2 = new float[2];
-                            this.mInvMatrix.mapPoints(fArr2, fArr);
-                            this.mInvTransform.mapPoints(fArr2);
-                            int iRound = Math.round(fArr2[0]);
-                            int iRound2 = Math.round(fArr2[1]);
-                            initBounds();
-                            Region region2 = this.mRegion;
-                            if ((region2 != null && region2.contains(iRound, iRound2)) || ((region = this.mStrokeRegion) != null && region.contains(iRound, iRound2))) {
-                                if (getClipPath() == null || this.mClipRegion.contains(iRound, iRound2)) {
-                                    return getId();
-                                }
-                                return -1;
-                            }
-                        }
-                        return -1;
-                    }
+                        break;
+                    default:
+                        float f2 = this.mScale;
+                        dFromRelative -= PropHelper.fromRelative(baselineShift, ((double) f2) * fontSize, f2, fontSize);
+                        d14 = d6;
+                        break;
                 }
+            } else {
+                d14 = d6;
+            }
+            matrix = new Matrix();
+            Matrix matrix2 = new Matrix();
+            Matrix matrix3 = new Matrix();
+            float[] fArr4 = new float[9];
+            fArr3 = new float[9];
+            d15 = d24;
+            i3 = 0;
+            while (i3 < length) {
+                c = charArray[i3];
+                strValueOf = String.valueOf(c);
+                z6 = zArr[i3];
+                if (z6) {
+                    d16 = d15;
+                    str3 = "";
+                    z7 = false;
+                } else {
+                    i4 = i3;
+                    str2 = strValueOf;
+                    z7 = false;
+                    while (true) {
+                        i5 = i4 + 1;
+                        if (i5 >= length && fArr2[i5] <= 0.0f) {
+                            str2 = str2 + charArray[i5];
+                            zArr[i5] = true;
+                            i4 = i5;
+                            d15 = d15;
+                            z7 = true;
+                        }
+                    }
+                    d16 = d15;
+                    str3 = str2;
+                }
+                dMeasureText = ((double) paint.measureText(str3)) * d4;
+                if (!z12) {
+                    d16 = (((double) fArr2[i3]) * d4) - dMeasureText;
+                }
+                if (c == ' ') {
+                    z8 = true;
+                } else {
+                    z8 = false;
+                }
+                if (z8) {
+                    d17 = d27;
+                } else {
+                    d17 = 0.0d;
+                }
+                d18 = dMeasureText + d17 + d7;
+                if (z6) {
+                    d19 = 0.0d;
+                } else {
+                    d19 = d16 + d18;
+                }
+                double dNextX = textRootGlyphContext.nextX(d19);
+                double d30 = dFromRelative;
+                double dNextY = textRootGlyphContext.nextY();
+                double dNextDeltaX = textRootGlyphContext.nextDeltaX();
+                double dNextDeltaY = textRootGlyphContext.nextDeltaY();
+                double dNextRotation = textRootGlyphContext.nextRotation();
+                if (!z6 || z8) {
+                    glyphContext = textRootGlyphContext;
+                } else {
+                    double d31 = dMeasureText * d11;
+                    double d32 = (textAnchorOffset + ((dNextX + dNextDeltaX) * d11)) - (d18 * d11);
+                    if (z11) {
+                        double d33 = d32 + d31;
+                        double d34 = d31 / 2.0d;
+                        double d35 = d32 + d34;
+                        if (d35 <= d29 && d35 >= d5) {
+                            if (z4) {
+                                glyphContext = textRootGlyphContext;
+                                PathMeasure pathMeasure4 = pathMeasure3;
+                                pathMeasure4.getMatrix((float) d35, matrix2, 3);
+                                str3 = str3;
+                                d14 = d14;
+                                c2 = 2;
+                                pathMeasure3 = pathMeasure4;
+                            } else {
+                                PathMeasure pathMeasure5 = pathMeasure3;
+                                if (d32 < 0.0d) {
+                                    glyphContext = textRootGlyphContext;
+                                    pathMeasure5.getMatrix(0.0f, matrix, 3);
+                                    matrix.preTranslate((float) d32, 0.0f);
+                                    i6 = 1;
+                                } else {
+                                    glyphContext = textRootGlyphContext;
+                                    i6 = 1;
+                                    pathMeasure5.getMatrix((float) d32, matrix, 1);
+                                }
+                                pathMeasure5.getMatrix((float) d35, matrix2, i6);
+                                if (d33 > d14) {
+                                    d20 = d14;
+                                    pathMeasure5.getMatrix((float) d20, matrix3, 3);
+                                    matrix3.preTranslate((float) (d33 - d20), 0.0f);
+                                } else {
+                                    d20 = d14;
+                                    pathMeasure5.getMatrix((float) d33, matrix3, i6);
+                                }
+                                matrix.getValues(fArr4);
+                                matrix3.getValues(fArr3);
+                                c2 = 2;
+                                d14 = d20;
+                                pathMeasure3 = pathMeasure5;
+                                matrix2.preRotate((float) (Math.atan2(((double) fArr3[5]) - ((double) fArr4[5]), ((double) fArr3[2]) - ((double) fArr4[2])) * radToDeg * d11));
+                            }
+                            matrix2.preTranslate((float) (-d34), (float) (dNextDeltaY + d30));
+                            d9 = d9;
+                            i2 = i2;
+                            matrix2.preScale((float) d9, i2);
+                            matrix2.postTranslate(0.0f, (float) dNextY);
+                        } else {
+                            glyphContext = textRootGlyphContext;
+                            glyphContext = textRootGlyphContext;
+                            glyphContext = glyphContext;
+                        }
+                    } else {
+                        str3 = str3;
+                        glyphContext = textRootGlyphContext;
+                        i2 = i2;
+                        pathMeasure3 = pathMeasure3;
+                        d14 = d14;
+                        c2 = 2;
+                        matrix = matrix;
+                        c = c;
+                        d9 = d9;
+                        matrix2.setTranslate((float) d32, (float) (dNextY + dNextDeltaY + d30));
+                    }
+                    matrix2.preRotate((float) dNextRotation);
+                    if (z7) {
+                        Path path2 = new Path();
+                        str4 = str3;
+                        z9 = true;
+                        paint.getTextPath(str4, 0, str3.length(), 0.0f, 0.0f, path2);
+                        orCreateAndCache = path2;
+                        glyphPathBag = glyphPathBag2;
+                    } else {
+                        glyphPathBag = glyphPathBag2;
+                        str4 = str3;
+                        z9 = true;
+                        orCreateAndCache = glyphPathBag.getOrCreateAndCache(c, str4);
+                    }
+                    RectF rectF = new RectF();
+                    orCreateAndCache.computeBounds(rectF, z9);
+                    if (rectF.width() == 0.0f) {
+                        canvas.save();
+                        glyphPathBag2 = glyphPathBag;
+                        canvas.concat(matrix2);
+                        this = this;
+                        this.emoji.add(str4);
+                        this.emojiTransforms.add(new Matrix(matrix2));
+                        canvas.drawText(str4, 0.0f, 0.0f, paint);
+                        canvas.restore();
+                    } else {
+                        this = this;
+                        glyphPathBag2 = glyphPathBag;
+                        orCreateAndCache.transform(matrix2);
+                        path.addPath(orCreateAndCache);
+                    }
+                    i3++;
+                    paint = paint;
+                    path = path;
+                    glyphPathBag2 = glyphPathBag2;
+                    length = r32;
+                    z12 = z12;
+                    fArr3 = fArr3;
+                    d27 = d27;
+                    d15 = d16;
+                    d11 = d11;
+                    matrix = matrix;
+                    pathMeasure3 = pathMeasure3;
+                    d14 = d14;
+                    d9 = d9;
+                    d7 = d7;
+                    textRootGlyphContext = glyphContext;
+                    i2 = i2;
+                    dFromRelative = d30;
+                }
+                paint = paint;
+                i3++;
+                paint = paint;
+                path = path;
+                glyphPathBag2 = glyphPathBag2;
+                length = r32;
+                z12 = z12;
+                fArr3 = fArr3;
+                d27 = d27;
+                d15 = d16;
+                d11 = d11;
+                matrix = matrix;
+                pathMeasure3 = pathMeasure3;
+                d14 = d14;
+                d9 = d9;
+                d7 = d7;
+                textRootGlyphContext = glyphContext;
+                i2 = i2;
+                dFromRelative = d30;
+            }
+            return path;
+        }
+        zArr = zArr2;
+        if (z2) {
+            paint2 = paint;
+            paint2.setFontFeatureSettings("'rlig', 'liga', 'clig', 'calt', 'locl', 'ccmp', 'mark', 'mkmk','kern', 'hlig', 'cala', " + font.fontFeatureSettings);
+        } else {
+            paint2 = paint;
+            paint2.setFontFeatureSettings("'rlig', 'liga', 'clig', 'calt', 'locl', 'ccmp', 'mark', 'mkmk','kern', 'liga' 0, 'clig' 0, 'dlig' 0, 'hlig' 0, 'cala' 0, " + font.fontFeatureSettings);
+        }
+        paint2.setFontVariationSettings(fontWeightTag + font.absoluteFontWeight + font.fontVariationSettings);
+        ReadableMap readableMap2 = font.fontData;
+        fArr = new float[length];
+        paint2.getTextWidths(str, fArr);
+        textAnchor = font.textAnchor;
+        subtreeTextChunksTotalAdvance = getTextAnchorRoot().getSubtreeTextChunksTotalAdvance(paint2);
+        textAnchorOffset = getTextAnchorOffset(textAnchor, subtreeTextChunksTotalAdvance);
+        fontSize = textRootGlyphContext.getFontSize();
+        if (z11) {
+            if (this.textPath.getMidLine() == TextProperties.TextPathMidLine.sharp) {
+                z10 = true;
+            } else {
+                z10 = false;
+            }
+            if (this.textPath.getSide() == TextProperties.TextPathSide.right) {
+                i8 = -1;
+            } else {
+                i8 = 1;
+            }
+            fArr2 = fArr;
+            d2 = d;
+            absoluteStartOffset = getAbsoluteStartOffset(this.textPath.getStartOffset(), d, fontSize);
+            textAnchorOffset += absoluteStartOffset;
+            if (z) {
+                d22 = d2 / 2.0d;
+                if (textAnchor == TextProperties.TextAnchor.middle) {
+                    d23 = -d22;
+                } else {
+                    d23 = 0.0d;
+                }
+                d3 = absoluteStartOffset + d23;
+                d = d3 + d2;
+            } else {
+                d = d2;
+                d3 = 0.0d;
+            }
+            z3 = z10;
+            i = i8;
+        } else {
+            fArr2 = fArr;
+            d2 = d;
+            d3 = 0.0d;
+            z3 = false;
+            i = 1;
+        }
+        sVGLength = this.mTextLength;
+        d4 = 1.0d;
+        if (sVGLength != null) {
+            d6 = d2;
+            z4 = z3;
+            d5 = d3;
+            dFromRelative2 = PropHelper.fromRelative(sVGLength, canvas.getWidth(), 0.0d, this.mScale, fontSize);
+            if (dFromRelative2 >= 0.0d) {
+                throw new IllegalArgumentException("Negative textLength value");
+            }
+            if (AnonymousClass1.$SwitchMap$com$horcrux$svg$TextProperties$TextLengthAdjust[this.mLengthAdjust.ordinal()] != 2) {
+                d26 += (dFromRelative2 - subtreeTextChunksTotalAdvance) / ((double) (length - 1));
+            } else {
+                d4 = dFromRelative2 / subtreeTextChunksTotalAdvance;
+            }
+        } else {
+            d5 = d3;
+            z4 = z3;
+            d6 = d2;
+        }
+        d7 = d26;
+        double d210 = i;
+        Paint.FontMetrics fontMetrics2 = paint.getFontMetrics();
+        d8 = fontMetrics2.descent;
+        float f3 = fontMetrics2.leading;
+        d9 = d4 * d210;
+        d10 = ((double) f3) + d8;
+        i2 = i;
+        double d211 = d;
+        dFromRelative = (-fontMetrics2.ascent) + f3;
+        d11 = d210;
+        d12 = -fontMetrics2.top;
+        d13 = d12 + d10;
+        baselineShift = getBaselineShift();
+        alignmentBaseline = getAlignmentBaseline();
+        if (alignmentBaseline != null) {
+            switch (AnonymousClass1.$SwitchMap$com$horcrux$svg$TextProperties$AlignmentBaseline[alignmentBaseline.ordinal()]) {
+                case 2:
+                case 3:
+                case 4:
+                case 6:
+                    paint = paint;
+                    z5 = false;
+                    dFromRelative = -d8;
+                    break;
+                case 5:
+                    paint = paint;
+                    z5 = false;
+                    dFromRelative = 0.0d;
+                    break;
+                case 7:
+                    Rect rect2 = new Rect();
+                    paint = paint;
+                    z5 = false;
+                    paint.getTextBounds("x", 0, 1, rect2);
+                    dFromRelative = ((double) rect2.height()) / 2.0d;
+                    break;
+                case 8:
+                    d10 = (dFromRelative - d8) / 2.0d;
+                    dFromRelative = d10;
+                    z5 = false;
+                    paint = paint;
+                    break;
+                case 9:
+                    d21 = 0.5d;
+                    d10 = dFromRelative * d21;
+                    dFromRelative = d10;
+                    z5 = false;
+                    paint = paint;
+                    break;
+                case 10:
+                    d21 = 0.8d;
+                    d10 = dFromRelative * d21;
+                    dFromRelative = d10;
+                    z5 = false;
+                    paint = paint;
+                    break;
+                case 11:
+                case 12:
+                case 13:
+                    z5 = false;
+                    break;
+                case 14:
+                    dFromRelative = d10;
+                    z5 = false;
+                    paint = paint;
+                    break;
+                case 15:
+                    d10 = d13 / 2.0d;
+                    dFromRelative = d10;
+                    z5 = false;
+                    paint = paint;
+                    break;
+                case 16:
+                    dFromRelative = d12;
+                    z5 = false;
+                    break;
+                default:
+                    dFromRelative = 0.0d;
+                    z5 = false;
+                    break;
+            }
+        } else {
+            paint = paint;
+            z5 = false;
+            dFromRelative = 0.0d;
+        }
+        if (baselineShift == null) {
+            d14 = d6;
+        } else {
+            d14 = d6;
+        }
+        matrix = new Matrix();
+        Matrix matrix4 = new Matrix();
+        Matrix matrix5 = new Matrix();
+        float[] fArr5 = new float[9];
+        fArr3 = new float[9];
+        d15 = d24;
+        i3 = 0;
+        while (i3 < length) {
+            c = charArray[i3];
+            strValueOf = String.valueOf(c);
+            z6 = zArr[i3];
+            if (z6) {
+                d16 = d15;
+                str3 = "";
+                z7 = false;
+            } else {
+                i4 = i3;
+                str2 = strValueOf;
+                z7 = false;
+                while (true) {
+                    i5 = i4 + 1;
+                    if (i5 >= length) {
+                    }
+                    d16 = d15;
+                    str3 = str2;
+                    str2 = str2 + charArray[i5];
+                    zArr[i5] = true;
+                    i4 = i5;
+                    d15 = d15;
+                    z7 = true;
+                }
+            }
+            dMeasureText = ((double) paint.measureText(str3)) * d4;
+            if (!z12) {
+                d16 = (((double) fArr2[i3]) * d4) - dMeasureText;
+            }
+            if (c == ' ') {
+                z8 = true;
+            } else {
+                z8 = false;
+            }
+            if (z8) {
+                d17 = d27;
+            } else {
+                d17 = 0.0d;
+            }
+            d18 = dMeasureText + d17 + d7;
+            if (z6) {
+                d19 = 0.0d;
+            } else {
+                d19 = d16 + d18;
+            }
+            double dNextX2 = textRootGlyphContext.nextX(d19);
+            double d36 = dFromRelative;
+            double dNextY2 = textRootGlyphContext.nextY();
+            double dNextDeltaX2 = textRootGlyphContext.nextDeltaX();
+            double dNextDeltaY2 = textRootGlyphContext.nextDeltaY();
+            double dNextRotation2 = textRootGlyphContext.nextRotation();
+            if (z6) {
+                glyphContext = textRootGlyphContext;
+                paint = paint;
+            } else {
+                glyphContext = textRootGlyphContext;
+                paint = paint;
+            }
+            i3++;
+            paint = paint;
+            path = path;
+            glyphPathBag2 = glyphPathBag2;
+            length = r32;
+            z12 = z12;
+            fArr3 = fArr3;
+            d27 = d27;
+            d15 = d16;
+            d11 = d11;
+            matrix = matrix;
+            pathMeasure3 = pathMeasure3;
+            d14 = d14;
+            d9 = d9;
+            d7 = d7;
+            textRootGlyphContext = glyphContext;
+            i2 = i2;
+            dFromRelative = d36;
+        }
+        return path;
+    }
+
+    /* JADX INFO: renamed from: com.horcrux.svg.TSpanView$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
+        static final /* synthetic */ int[] $SwitchMap$com$horcrux$svg$TextProperties$AlignmentBaseline;
+        static final /* synthetic */ int[] $SwitchMap$com$horcrux$svg$TextProperties$TextAnchor;
+        static final /* synthetic */ int[] $SwitchMap$com$horcrux$svg$TextProperties$TextLengthAdjust;
+
+        static {
+            int[] iArr = new int[TextProperties.AlignmentBaseline.values().length];
+            $SwitchMap$com$horcrux$svg$TextProperties$AlignmentBaseline = iArr;
+            try {
+                iArr[TextProperties.AlignmentBaseline.baseline.ordinal()] = 1;
+            } catch (NoSuchFieldError unused) {
+            }
+            try {
+                $SwitchMap$com$horcrux$svg$TextProperties$AlignmentBaseline[TextProperties.AlignmentBaseline.textBottom.ordinal()] = 2;
+            } catch (NoSuchFieldError unused2) {
+            }
+            try {
+                $SwitchMap$com$horcrux$svg$TextProperties$AlignmentBaseline[TextProperties.AlignmentBaseline.afterEdge.ordinal()] = 3;
+            } catch (NoSuchFieldError unused3) {
+            }
+            try {
+                $SwitchMap$com$horcrux$svg$TextProperties$AlignmentBaseline[TextProperties.AlignmentBaseline.textAfterEdge.ordinal()] = 4;
+            } catch (NoSuchFieldError unused4) {
+            }
+            try {
+                $SwitchMap$com$horcrux$svg$TextProperties$AlignmentBaseline[TextProperties.AlignmentBaseline.alphabetic.ordinal()] = 5;
+            } catch (NoSuchFieldError unused5) {
+            }
+            try {
+                $SwitchMap$com$horcrux$svg$TextProperties$AlignmentBaseline[TextProperties.AlignmentBaseline.ideographic.ordinal()] = 6;
+            } catch (NoSuchFieldError unused6) {
+            }
+            try {
+                $SwitchMap$com$horcrux$svg$TextProperties$AlignmentBaseline[TextProperties.AlignmentBaseline.middle.ordinal()] = 7;
+            } catch (NoSuchFieldError unused7) {
+            }
+            try {
+                $SwitchMap$com$horcrux$svg$TextProperties$AlignmentBaseline[TextProperties.AlignmentBaseline.central.ordinal()] = 8;
+            } catch (NoSuchFieldError unused8) {
+            }
+            try {
+                $SwitchMap$com$horcrux$svg$TextProperties$AlignmentBaseline[TextProperties.AlignmentBaseline.mathematical.ordinal()] = 9;
+            } catch (NoSuchFieldError unused9) {
+            }
+            try {
+                $SwitchMap$com$horcrux$svg$TextProperties$AlignmentBaseline[TextProperties.AlignmentBaseline.hanging.ordinal()] = 10;
+            } catch (NoSuchFieldError unused10) {
+            }
+            try {
+                $SwitchMap$com$horcrux$svg$TextProperties$AlignmentBaseline[TextProperties.AlignmentBaseline.textTop.ordinal()] = 11;
+            } catch (NoSuchFieldError unused11) {
+            }
+            try {
+                $SwitchMap$com$horcrux$svg$TextProperties$AlignmentBaseline[TextProperties.AlignmentBaseline.beforeEdge.ordinal()] = 12;
+            } catch (NoSuchFieldError unused12) {
+            }
+            try {
+                $SwitchMap$com$horcrux$svg$TextProperties$AlignmentBaseline[TextProperties.AlignmentBaseline.textBeforeEdge.ordinal()] = 13;
+            } catch (NoSuchFieldError unused13) {
+            }
+            try {
+                $SwitchMap$com$horcrux$svg$TextProperties$AlignmentBaseline[TextProperties.AlignmentBaseline.bottom.ordinal()] = 14;
+            } catch (NoSuchFieldError unused14) {
+            }
+            try {
+                $SwitchMap$com$horcrux$svg$TextProperties$AlignmentBaseline[TextProperties.AlignmentBaseline.center.ordinal()] = 15;
+            } catch (NoSuchFieldError unused15) {
+            }
+            try {
+                $SwitchMap$com$horcrux$svg$TextProperties$AlignmentBaseline[TextProperties.AlignmentBaseline.top.ordinal()] = 16;
+            } catch (NoSuchFieldError unused16) {
+            }
+            int[] iArr2 = new int[TextProperties.TextLengthAdjust.values().length];
+            $SwitchMap$com$horcrux$svg$TextProperties$TextLengthAdjust = iArr2;
+            try {
+                iArr2[TextProperties.TextLengthAdjust.spacing.ordinal()] = 1;
+            } catch (NoSuchFieldError unused17) {
+            }
+            try {
+                $SwitchMap$com$horcrux$svg$TextProperties$TextLengthAdjust[TextProperties.TextLengthAdjust.spacingAndGlyphs.ordinal()] = 2;
+            } catch (NoSuchFieldError unused18) {
+            }
+            int[] iArr3 = new int[TextProperties.TextAnchor.values().length];
+            $SwitchMap$com$horcrux$svg$TextProperties$TextAnchor = iArr3;
+            try {
+                iArr3[TextProperties.TextAnchor.start.ordinal()] = 1;
+            } catch (NoSuchFieldError unused19) {
+            }
+            try {
+                $SwitchMap$com$horcrux$svg$TextProperties$TextAnchor[TextProperties.TextAnchor.middle.ordinal()] = 2;
+            } catch (NoSuchFieldError unused20) {
+            }
+            try {
+                $SwitchMap$com$horcrux$svg$TextProperties$TextAnchor[TextProperties.TextAnchor.end.ordinal()] = 3;
+            } catch (NoSuchFieldError unused21) {
+            }
+        }
+    }
+
+    private double getAbsoluteStartOffset(SVGLength sVGLength, double d, double d2) {
+        return PropHelper.fromRelative(sVGLength, d, 0.0d, this.mScale, d2);
+    }
+
+    private double getTextAnchorOffset(TextProperties.TextAnchor textAnchor, double d) {
+        int i = AnonymousClass1.$SwitchMap$com$horcrux$svg$TextProperties$TextAnchor[textAnchor.ordinal()];
+        if (i == 2) {
+            return (-d) / 2.0d;
+        }
+        if (i != 3) {
+            return 0.0d;
+        }
+        return -d;
+    }
+
+    private void applyTextPropertiesToPaint(Paint paint, FontData fontData) {
+        Typeface typeface;
+        int i = 0;
+        boolean z = fontData.fontWeight == TextProperties.FontWeight.Bold || fontData.absoluteFontWeight >= 550;
+        boolean z2 = fontData.fontStyle == TextProperties.FontStyle.italic;
+        if (z && z2) {
+            i = 3;
+        } else if (z) {
+            i = 1;
+        } else if (z2) {
+            i = 2;
+        }
+        int i2 = fontData.absoluteFontWeight;
+        String str = fontData.fontFamily;
+        if (str == null || str.length() <= 0) {
+            typeface = null;
+        } else {
+            String str2 = FONTS + str + OTF;
+            String str3 = FONTS + str + TTF;
+            Typeface.Builder builder = new Typeface.Builder(this.assets, str2);
+            builder.setFontVariationSettings(fontWeightTag + i2 + fontData.fontVariationSettings);
+            builder.setWeight(i2);
+            builder.setItalic(z2);
+            typeface = builder.build();
+            if (typeface == null) {
+                Typeface.Builder builder2 = new Typeface.Builder(this.assets, str3);
+                builder2.setFontVariationSettings(fontWeightTag + i2 + fontData.fontVariationSettings);
+                builder2.setWeight(i2);
+                builder2.setItalic(z2);
+                typeface = builder2.build();
+            }
+        }
+        if (typeface == null) {
+            try {
+                typeface = ReactFontManager.getInstance().getTypeface(str, i, this.assets);
+            } catch (Exception unused) {
+            }
+        }
+        Typeface typefaceCreate = Typeface.create(typeface, i2, z2);
+        paint.setLinearText(true);
+        paint.setSubpixelText(true);
+        paint.setTypeface(typefaceCreate);
+        paint.setTextSize((float) (fontData.fontSize * ((double) this.mScale)));
+        paint.setLetterSpacing(0.0f);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    private void setupTextPath() {
+        for (ViewParent parent = getParent(); parent != 0; parent = parent.getParent()) {
+            if (parent.getClass() == TextPathView.class) {
+                this.textPath = (TextPathView) parent;
+                return;
+            } else {
+                if (!(parent instanceof TextView)) {
+                    return;
+                }
+            }
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // com.horcrux.svg.GroupView, com.horcrux.svg.RenderableView, com.horcrux.svg.VirtualView
+    int hitTest(float[] fArr) {
+        Region region;
+        if (this.mContent == null) {
+            return super.hitTest(fArr);
+        }
+        if (this.mPath != null && this.mInvertible) {
+            float[] fArr2 = new float[2];
+            this.mInvMatrix.mapPoints(fArr2, fArr);
+            this.mInvTransform.mapPoints(fArr2);
+            int iRound = Math.round(fArr2[0]);
+            int iRound2 = Math.round(fArr2[1]);
+            initBounds();
+            Region region2 = this.mRegion;
+            if ((region2 != null && region2.contains(iRound, iRound2)) || ((region = this.mStrokeRegion) != null && region.contains(iRound, iRound2))) {
+                if (getClipPath() == null || this.mClipRegion.contains(iRound, iRound2)) {
+                    return getId();
+                }
+                return -1;
+            }
+        }
+        return -1;
+    }
+}

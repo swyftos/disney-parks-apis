@@ -2,13 +2,13 @@ package androidx.media3.exoplayer.upstream;
 
 import android.os.Handler;
 import androidx.annotation.Nullable;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.datasource.TransferListener;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public interface BandwidthMeter {
     void addEventListener(Handler handler, EventListener eventListener);
@@ -16,7 +16,7 @@ public interface BandwidthMeter {
     long getBitrateEstimate();
 
     default long getTimeToFirstByteEstimateUs() {
-        return C0740C.TIME_UNSET;
+        return C.TIME_UNSET;
     }
 
     @Nullable

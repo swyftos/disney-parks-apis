@@ -1,16 +1,16 @@
 package com.github.penfeizhou.animation.webp.decode;
 
 import android.content.Context;
-import com.github.penfeizhou.animation.p032io.Reader;
-import com.github.penfeizhou.animation.p032io.StreamReader;
-import com.github.penfeizhou.animation.webp.p033io.WebPReader;
+import com.github.penfeizhou.animation.io.Reader;
+import com.github.penfeizhou.animation.io.StreamReader;
+import com.github.penfeizhou.animation.webp.io.WebPReader;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class WebPParser {
 
     static class FormatException extends IOException {
@@ -155,23 +155,23 @@ public class WebPParser {
         int iPosition = webPReader.position();
         int fourCC = webPReader.getFourCC();
         int uInt32 = webPReader.getUInt32();
-        if (VP8XChunk.f3446ID == fourCC) {
+        if (VP8XChunk.ID == fourCC) {
             baseChunk = new VP8XChunk();
-        } else if (ANIMChunk.f3440ID == fourCC) {
+        } else if (ANIMChunk.ID == fourCC) {
             baseChunk = new ANIMChunk();
-        } else if (ANMFChunk.f3441ID == fourCC) {
+        } else if (ANMFChunk.ID == fourCC) {
             baseChunk = new ANMFChunk();
-        } else if (ALPHChunk.f3439ID == fourCC) {
+        } else if (ALPHChunk.ID == fourCC) {
             baseChunk = new ALPHChunk();
-        } else if (VP8Chunk.f3444ID == fourCC) {
+        } else if (VP8Chunk.ID == fourCC) {
             baseChunk = new VP8Chunk();
-        } else if (VP8LChunk.f3445ID == fourCC) {
+        } else if (VP8LChunk.ID == fourCC) {
             baseChunk = new VP8LChunk();
-        } else if (ICCPChunk.f3443ID == fourCC) {
+        } else if (ICCPChunk.ID == fourCC) {
             baseChunk = new ICCPChunk();
-        } else if (XMPChunk.f3447ID == fourCC) {
+        } else if (XMPChunk.ID == fourCC) {
             baseChunk = new XMPChunk();
-        } else if (EXIFChunk.f3442ID == fourCC) {
+        } else if (EXIFChunk.ID == fourCC) {
             baseChunk = new EXIFChunk();
         } else {
             baseChunk = new BaseChunk();

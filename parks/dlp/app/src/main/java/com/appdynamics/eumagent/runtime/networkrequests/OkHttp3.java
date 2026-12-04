@@ -11,7 +11,7 @@ import java.util.Map;
 import okhttp3.Interceptor;
 import okhttp3.Response;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class OkHttp3 {
     public static final String OKHTTP3_INSTRUMENTATION_SOURCE = "AppDynamics.OkHttp3Client";
 
@@ -22,9 +22,9 @@ public class OkHttp3 {
             public static class INIT {
                 public static okhttp3.OkHttpClient.Builder WrapLastArg(okhttp3.OkHttpClient.Builder builder) {
                     try {
-                        Iterator<Interceptor> it = builder.interceptors().iterator();
+                        Iterator it = builder.interceptors().iterator();
                         while (it.hasNext()) {
-                            if (it.next() instanceof AppDynamicsInterceptor) {
+                            if (((Interceptor) it.next()) instanceof AppDynamicsInterceptor) {
                                 return builder;
                             }
                         }
@@ -73,7 +73,6 @@ public class OkHttp3 {
     }
 
     public static class AppDynamicsInterceptor implements Interceptor {
-        @Override // okhttp3.Interceptor
         public Response intercept(Interceptor.Chain chain) throws IOException {
             HttpRequestTracker httpRequestTrackerBeginHttpRequest;
             RuntimeException runtimeException;

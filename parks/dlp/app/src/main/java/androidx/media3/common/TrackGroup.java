@@ -14,16 +14,15 @@ import com.google.common.collect.ImmutableList;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class TrackGroup {
     private static final String FIELD_FORMATS = Util.intToStringMaxRadix(0);
     private static final String FIELD_ID = Util.intToStringMaxRadix(1);
     private final Format[] formats;
     private int hashCode;
 
-    /* JADX INFO: renamed from: id */
     @UnstableApi
-    public final String f107id;
+    public final String id;
 
     @UnstableApi
     public final int length;
@@ -43,7 +42,7 @@ public final class TrackGroup {
     @UnstableApi
     public TrackGroup(String str, Format... formatArr) {
         Assertions.checkArgument(formatArr.length > 0);
-        this.f107id = str;
+        this.id = str;
         this.formats = formatArr;
         this.length = formatArr.length;
         int trackType = MimeTypes.getTrackType(formatArr[0].sampleMimeType);
@@ -79,7 +78,7 @@ public final class TrackGroup {
 
     public int hashCode() {
         if (this.hashCode == 0) {
-            this.hashCode = ((527 + this.f107id.hashCode()) * 31) + Arrays.hashCode(this.formats);
+            this.hashCode = ((527 + this.id.hashCode()) * 31) + Arrays.hashCode(this.formats);
         }
         return this.hashCode;
     }
@@ -92,7 +91,7 @@ public final class TrackGroup {
             return false;
         }
         TrackGroup trackGroup = (TrackGroup) obj;
-        return this.f107id.equals(trackGroup.f107id) && Arrays.equals(this.formats, trackGroup.formats);
+        return this.id.equals(trackGroup.id) && Arrays.equals(this.formats, trackGroup.formats);
     }
 
     @UnstableApi
@@ -103,7 +102,7 @@ public final class TrackGroup {
             arrayList.add(format.toBundle(true));
         }
         bundle.putParcelableArrayList(FIELD_FORMATS, arrayList);
-        bundle.putString(FIELD_ID, this.f107id);
+        bundle.putString(FIELD_ID, this.id);
         return bundle;
     }
 
@@ -112,10 +111,9 @@ public final class TrackGroup {
         ImmutableList immutableListFromBundleList;
         ArrayList parcelableArrayList = bundle.getParcelableArrayList(FIELD_FORMATS);
         if (parcelableArrayList == null) {
-            immutableListFromBundleList = ImmutableList.m1516of();
+            immutableListFromBundleList = ImmutableList.of();
         } else {
             immutableListFromBundleList = BundleCollectionUtil.fromBundleList(new Function() { // from class: androidx.media3.common.TrackGroup$$ExternalSyntheticLambda0
-                @Override // com.google.common.base.Function
                 public final Object apply(Object obj) {
                     return Format.fromBundle((Bundle) obj);
                 }
@@ -148,10 +146,10 @@ public final class TrackGroup {
     }
 
     private static String normalizeLanguage(String str) {
-        return (str == null || str.equals(C0740C.LANGUAGE_UNDETERMINED)) ? "" : str;
+        return (str == null || str.equals(C.LANGUAGE_UNDETERMINED)) ? "" : str;
     }
 
     private static void logErrorMessage(String str, String str2, String str3, int i) {
-        Log.m227e("TrackGroup", "", new IllegalStateException("Different " + str + " combined in one TrackGroup: '" + str2 + "' (track 0) and '" + str3 + "' (track " + i + ")"));
+        Log.e("TrackGroup", "", new IllegalStateException("Different " + str + " combined in one TrackGroup: '" + str2 + "' (track 0) and '" + str3 + "' (track " + i + ")"));
     }
 }

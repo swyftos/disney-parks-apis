@@ -2,7 +2,7 @@ package androidx.camera.core.processing;
 
 import androidx.camera.core.SurfaceOutput;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final /* synthetic */ class DefaultSurfaceProcessor$$ExternalSyntheticLambda1 implements Runnable {
     public final /* synthetic */ SurfaceOutput f$0;
 

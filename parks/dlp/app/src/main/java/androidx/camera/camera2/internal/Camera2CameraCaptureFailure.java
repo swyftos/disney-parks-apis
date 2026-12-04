@@ -4,7 +4,7 @@ import android.hardware.camera2.CaptureFailure;
 import androidx.annotation.NonNull;
 import androidx.camera.core.impl.CameraCaptureFailure;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class Camera2CameraCaptureFailure extends CameraCaptureFailure {
     private final CaptureFailure mCaptureFailure;
 

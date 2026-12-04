@@ -2,7 +2,7 @@ package com.google.common.base;
 
 import com.google.common.annotations.GwtCompatible;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible(emulated = true)
 public final class Utf8 {
     public static int encodedLength(CharSequence charSequence) {
@@ -92,7 +92,7 @@ public final class Utf8 {
                 }
                 int i5 = i + 2;
                 byte b3 = bArr[i3];
-                if (b3 <= -65 && (((b2 << Ascii.f3525FS) + (b3 + 112)) >> 30) == 0) {
+                if (b3 <= -65 && (((b2 << Ascii.FS) + (b3 + 112)) >> 30) == 0) {
                     int i6 = i + 3;
                     if (bArr[i5] <= -65) {
                         i += 4;

@@ -8,7 +8,7 @@ import androidx.annotation.RestrictTo;
 import androidx.appcompat.view.menu.MenuBuilder;
 import androidx.appcompat.view.menu.MenuItemImpl;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public final class NavigationBarMenu extends MenuBuilder {
     private final int maxItemCount;
@@ -24,13 +24,11 @@ public final class NavigationBarMenu extends MenuBuilder {
         return this.maxItemCount;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuBuilder, android.view.Menu
     @NonNull
     public SubMenu addSubMenu(int i, int i2, int i3, @NonNull CharSequence charSequence) {
         throw new UnsupportedOperationException(this.viewClass.getSimpleName() + " does not support submenus");
     }
 
-    @Override // androidx.appcompat.view.menu.MenuBuilder
     @NonNull
     protected MenuItem addInternal(int i, int i2, int i3, @NonNull CharSequence charSequence) {
         if (size() + 1 > this.maxItemCount) {
@@ -38,11 +36,11 @@ public final class NavigationBarMenu extends MenuBuilder {
             throw new IllegalArgumentException("Maximum number of items supported by " + simpleName + " is " + this.maxItemCount + ". Limit can be checked with " + simpleName + "#getMaxItemCount()");
         }
         stopDispatchingItemsChanged();
-        MenuItem menuItemAddInternal = super.addInternal(i, i2, i3, charSequence);
-        if (menuItemAddInternal instanceof MenuItemImpl) {
-            ((MenuItemImpl) menuItemAddInternal).setExclusiveCheckable(true);
+        MenuItemImpl menuItemImplAddInternal = super.addInternal(i, i2, i3, charSequence);
+        if (menuItemImplAddInternal instanceof MenuItemImpl) {
+            menuItemImplAddInternal.setExclusiveCheckable(true);
         }
         startDispatchingItemsChanged();
-        return menuItemAddInternal;
+        return menuItemImplAddInternal;
     }
 }

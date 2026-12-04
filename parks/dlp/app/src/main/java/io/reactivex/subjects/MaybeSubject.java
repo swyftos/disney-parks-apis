@@ -1,6 +1,7 @@
 package io.reactivex.subjects;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import android.R;
+import androidx.camera.view.PreviewView$1$;
 import io.reactivex.Maybe;
 import io.reactivex.MaybeObserver;
 import io.reactivex.annotations.CheckReturnValue;
@@ -11,9 +12,8 @@ import io.reactivex.internal.functions.ObjectHelper;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
-import p000.WrappingViewGroup;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class MaybeSubject<T> extends Maybe<T> implements MaybeObserver<T> {
     static final MaybeDisposable[] EMPTY = new MaybeDisposable[0];
     static final MaybeDisposable[] TERMINATED = new MaybeDisposable[0];
@@ -87,11 +87,11 @@ public final class MaybeSubject<T> extends Maybe<T> implements MaybeObserver<T> 
             maybeObserver.onError(th);
             return;
         }
-        WrappingViewGroup wrappingViewGroup = (Object) this.value;
-        if (wrappingViewGroup == null) {
+        R.bool boolVar = (Object) this.value;
+        if (boolVar == null) {
             maybeObserver.onComplete();
         } else {
-            maybeObserver.onSuccess(wrappingViewGroup);
+            maybeObserver.onSuccess(boolVar);
         }
     }
 
@@ -107,7 +107,7 @@ public final class MaybeSubject<T> extends Maybe<T> implements MaybeObserver<T> 
             maybeDisposableArr2 = new MaybeDisposable[length + 1];
             System.arraycopy(maybeDisposableArr, 0, maybeDisposableArr2, 0, length);
             maybeDisposableArr2[length] = maybeDisposable;
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.observers, maybeDisposableArr, maybeDisposableArr2));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.observers, maybeDisposableArr, maybeDisposableArr2));
         return true;
     }
 
@@ -142,7 +142,7 @@ public final class MaybeSubject<T> extends Maybe<T> implements MaybeObserver<T> 
                 System.arraycopy(maybeDisposableArr, i + 1, maybeDisposableArr3, i, (length - i) - 1);
                 maybeDisposableArr2 = maybeDisposableArr3;
             }
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.observers, maybeDisposableArr, maybeDisposableArr2));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.observers, maybeDisposableArr, maybeDisposableArr2));
     }
 
     @Nullable

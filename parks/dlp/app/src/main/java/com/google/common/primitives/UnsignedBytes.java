@@ -2,13 +2,14 @@ package com.google.common.primitives;
 
 import com.google.common.annotations.GwtIncompatible;
 import com.google.common.annotations.J2ktIncompatible;
+import com.google.common.base.Ascii;
 import com.google.common.base.Preconditions;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @J2ktIncompatible
 @GwtIncompatible
 public final class UnsignedBytes {
@@ -16,11 +17,11 @@ public final class UnsignedBytes {
     public static final byte MAX_VALUE = -1;
 
     private static byte flip(byte b) {
-        return (byte) (b ^ 128);
+        return (byte) (b ^ MAX_POWER_OF_TWO);
     }
 
     public static int toInt(byte b) {
-        return b & 255;
+        return b & MAX_VALUE;
     }
 
     @CanIgnoreReturnValue
@@ -175,11 +176,11 @@ public final class UnsignedBytes {
         Preconditions.checkNotNull(bArr);
         Preconditions.checkPositionIndexes(i, i2, bArr.length);
         for (int i3 = i; i3 < i2; i3++) {
-            bArr[i3] = (byte) (bArr[i3] ^ 127);
+            bArr[i3] = (byte) (bArr[i3] ^ Ascii.DEL);
         }
         Arrays.sort(bArr, i, i2);
         while (i < i2) {
-            bArr[i] = (byte) (bArr[i] ^ 127);
+            bArr[i] = (byte) (bArr[i] ^ Ascii.DEL);
             i++;
         }
     }

@@ -2,8 +2,8 @@ package androidx.camera.core.imagecapture;
 
 import androidx.camera.core.processing.Packet;
 
-/* JADX INFO: loaded from: classes.dex */
-final class AutoValue_Image2JpegBytes_In extends Image2JpegBytes.AbstractC0236In {
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
+final class AutoValue_Image2JpegBytes_In extends Image2JpegBytes.In {
     private final int jpegQuality;
     private final Packet packet;
 
@@ -15,12 +15,12 @@ final class AutoValue_Image2JpegBytes_In extends Image2JpegBytes.AbstractC0236In
         this.jpegQuality = i;
     }
 
-    @Override // androidx.camera.core.imagecapture.Image2JpegBytes.AbstractC0236In
+    @Override // androidx.camera.core.imagecapture.Image2JpegBytes.In
     Packet getPacket() {
         return this.packet;
     }
 
-    @Override // androidx.camera.core.imagecapture.Image2JpegBytes.AbstractC0236In
+    @Override // androidx.camera.core.imagecapture.Image2JpegBytes.In
     int getJpegQuality() {
         return this.jpegQuality;
     }
@@ -33,11 +33,11 @@ final class AutoValue_Image2JpegBytes_In extends Image2JpegBytes.AbstractC0236In
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof Image2JpegBytes.AbstractC0236In)) {
+        if (!(obj instanceof Image2JpegBytes.In)) {
             return false;
         }
-        Image2JpegBytes.AbstractC0236In abstractC0236In = (Image2JpegBytes.AbstractC0236In) obj;
-        return this.packet.equals(abstractC0236In.getPacket()) && this.jpegQuality == abstractC0236In.getJpegQuality();
+        Image2JpegBytes.In in = (Image2JpegBytes.In) obj;
+        return this.packet.equals(in.getPacket()) && this.jpegQuality == in.getJpegQuality();
     }
 
     public int hashCode() {

@@ -27,9 +27,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CancellationException;
 
-/* JADX INFO: loaded from: classes.dex */
-public class DualSurfaceProcessorNode implements Node<AbstractC0280In, Out> {
-    private AbstractC0280In mInput;
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
+public class DualSurfaceProcessorNode implements Node<In, Out> {
+    private In mInput;
     private Out mOutput;
     final CameraInternal mPrimaryCameraInternal;
     final CameraInternal mSecondaryCameraInternal;
@@ -47,9 +47,9 @@ public class DualSurfaceProcessorNode implements Node<AbstractC0280In, Out> {
     @Override // androidx.camera.core.processing.Node
     @NonNull
     @MainThread
-    public Out transform(@NonNull AbstractC0280In abstractC0280In) {
+    public Out transform(@NonNull In in) {
         Threads.checkMainThread();
-        this.mInput = abstractC0280In;
+        this.mInput = in;
         this.mOutput = new Out();
         SurfaceEdge primarySurfaceEdge = this.mInput.getPrimarySurfaceEdge();
         SurfaceEdge secondarySurfaceEdge = this.mInput.getSecondarySurfaceEdge();
@@ -76,7 +76,7 @@ public class DualSurfaceProcessorNode implements Node<AbstractC0280In, Out> {
         try {
             this.mSurfaceProcessor.onInputSurface(surfaceEdge.createSurfaceRequest(cameraInternal, z));
         } catch (ProcessingException e) {
-            Logger.m31e("DualSurfaceProcessorNode", "Failed to send SurfaceRequest to SurfaceProcessor.", e);
+            Logger.e("DualSurfaceProcessorNode", "Failed to send SurfaceRequest to SurfaceProcessor.", e);
         }
     }
 
@@ -101,30 +101,30 @@ public class DualSurfaceProcessorNode implements Node<AbstractC0280In, Out> {
         if (!surfaceEdge.hasCameraTransform()) {
             cameraInternal = null;
         }
-        SurfaceOutput.CameraInputInfo cameraInputInfoM38of = SurfaceOutput.CameraInputInfo.m38of(resolution, cropRect, cameraInternal, ((DualOutConfig) entry.getKey()).getPrimaryOutConfig().getRotationDegrees(), ((DualOutConfig) entry.getKey()).getPrimaryOutConfig().isMirroring());
+        SurfaceOutput.CameraInputInfo cameraInputInfoOf = SurfaceOutput.CameraInputInfo.of(resolution, cropRect, cameraInternal, ((DualOutConfig) entry.getKey()).getPrimaryOutConfig().getRotationDegrees(), ((DualOutConfig) entry.getKey()).getPrimaryOutConfig().isMirroring());
         Size resolution2 = surfaceEdge2.getStreamSpec().getResolution();
         Rect cropRect2 = ((DualOutConfig) entry.getKey()).getSecondaryOutConfig().getCropRect();
         if (!surfaceEdge2.hasCameraTransform()) {
             cameraInternal2 = null;
         }
-        Futures.addCallback(surfaceEdge3.createSurfaceOutputFuture(((DualOutConfig) entry.getKey()).getPrimaryOutConfig().getFormat(), cameraInputInfoM38of, SurfaceOutput.CameraInputInfo.m38of(resolution2, cropRect2, cameraInternal2, ((DualOutConfig) entry.getKey()).getSecondaryOutConfig().getRotationDegrees(), ((DualOutConfig) entry.getKey()).getSecondaryOutConfig().isMirroring())), new FutureCallback() { // from class: androidx.camera.core.processing.concurrent.DualSurfaceProcessorNode.1
+        Futures.addCallback(surfaceEdge3.createSurfaceOutputFuture(((DualOutConfig) entry.getKey()).getPrimaryOutConfig().getFormat(), cameraInputInfoOf, SurfaceOutput.CameraInputInfo.of(resolution2, cropRect2, cameraInternal2, ((DualOutConfig) entry.getKey()).getSecondaryOutConfig().getRotationDegrees(), ((DualOutConfig) entry.getKey()).getSecondaryOutConfig().isMirroring())), new FutureCallback() { // from class: androidx.camera.core.processing.concurrent.DualSurfaceProcessorNode.1
             @Override // androidx.camera.core.impl.utils.futures.FutureCallback
             public void onSuccess(SurfaceOutput surfaceOutput) {
                 Preconditions.checkNotNull(surfaceOutput);
                 try {
                     DualSurfaceProcessorNode.this.mSurfaceProcessor.onOutputSurface(surfaceOutput);
                 } catch (ProcessingException e) {
-                    Logger.m31e("DualSurfaceProcessorNode", "Failed to send SurfaceOutput to SurfaceProcessor.", e);
+                    Logger.e("DualSurfaceProcessorNode", "Failed to send SurfaceOutput to SurfaceProcessor.", e);
                 }
             }
 
             @Override // androidx.camera.core.impl.utils.futures.FutureCallback
             public void onFailure(Throwable th) {
                 if (surfaceEdge3.getTargets() == 2 && (th instanceof CancellationException)) {
-                    Logger.m28d("DualSurfaceProcessorNode", "Downstream VideoCapture failed to provide Surface.");
+                    Logger.d("DualSurfaceProcessorNode", "Downstream VideoCapture failed to provide Surface.");
                     return;
                 }
-                Logger.m35w("DualSurfaceProcessorNode", "Downstream node failed to provide Surface. Target: " + TargetUtils.getHumanReadableName(surfaceEdge3.getTargets()), th);
+                Logger.w("DualSurfaceProcessorNode", "Downstream node failed to provide Surface. Target: " + TargetUtils.getHumanReadableName(surfaceEdge3.getTargets()), th);
             }
         }, CameraXExecutors.mainThreadExecutor());
     }
@@ -151,9 +151,8 @@ public class DualSurfaceProcessorNode implements Node<AbstractC0280In, Out> {
         }
     }
 
-    /* JADX INFO: renamed from: androidx.camera.core.processing.concurrent.DualSurfaceProcessorNode$In */
     @AutoValue
-    public static abstract class AbstractC0280In {
+    public static abstract class In {
         @NonNull
         public abstract List<DualOutConfig> getOutConfigs();
 
@@ -164,8 +163,7 @@ public class DualSurfaceProcessorNode implements Node<AbstractC0280In, Out> {
         public abstract SurfaceEdge getSecondarySurfaceEdge();
 
         @NonNull
-        /* JADX INFO: renamed from: of */
-        public static AbstractC0280In m62of(@NonNull SurfaceEdge surfaceEdge, @NonNull SurfaceEdge surfaceEdge2, @NonNull List<DualOutConfig> list) {
+        public static In of(@NonNull SurfaceEdge surfaceEdge, @NonNull SurfaceEdge surfaceEdge2, @NonNull List<DualOutConfig> list) {
             return new AutoValue_DualSurfaceProcessorNode_In(surfaceEdge, surfaceEdge2, list);
         }
     }

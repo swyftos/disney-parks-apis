@@ -2,7 +2,7 @@ package org.bouncycastle.math.field;
 
 import java.math.BigInteger;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class FiniteFields {
     static final FiniteField GF_2 = new PrimeField(BigInteger.valueOf(2));
     static final FiniteField GF_3 = new PrimeField(BigInteger.valueOf(3));

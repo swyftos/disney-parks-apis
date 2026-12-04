@@ -5,7 +5,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class AbstractMessageLite implements MessageLite {
     protected int memoizedHashCode = 0;
 
@@ -24,7 +24,7 @@ public abstract class AbstractMessageLite implements MessageLite {
     public static abstract class Builder<BuilderType extends Builder> implements MessageLite.Builder {
         @Override // 
         /* JADX INFO: renamed from: clone */
-        public abstract BuilderType mo5737clone();
+        public abstract BuilderType mo30clone();
 
         @Override // kotlin.reflect.jvm.internal.impl.protobuf.MessageLite.Builder
         public abstract BuilderType mergeFrom(CodedInputStream codedInputStream, ExtensionRegistryLite extensionRegistryLite) throws IOException;

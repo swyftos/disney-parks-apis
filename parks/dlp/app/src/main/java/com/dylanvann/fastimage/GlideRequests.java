@@ -20,170 +20,148 @@ import com.bumptech.glide.request.RequestOptions;
 import java.io.File;
 import java.net.URL;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class GlideRequests extends RequestManager {
-    @Override // com.bumptech.glide.RequestManager
     @NonNull
     public /* bridge */ /* synthetic */ RequestManager addDefaultRequestListener(RequestListener requestListener) {
-        return addDefaultRequestListener((RequestListener<Object>) requestListener);
+        return m1292addDefaultRequestListener((RequestListener<Object>) requestListener);
     }
 
     public GlideRequests(@NonNull Glide glide, @NonNull Lifecycle lifecycle, @NonNull RequestManagerTreeNode requestManagerTreeNode, @NonNull Context context) {
         super(glide, lifecycle, requestManagerTreeNode, context);
     }
 
-    @Override // com.bumptech.glide.RequestManager
     @NonNull
     @CheckResult
-    /* JADX INFO: renamed from: as */
-    public <ResourceType> GlideRequest<ResourceType> mo738as(@NonNull Class<ResourceType> cls) {
-        return new GlideRequest<>(this.glide, this, cls, this.context);
+    public <ResourceType> GlideRequest<ResourceType> as(@NonNull Class<ResourceType> cls) {
+        return new GlideRequest<>(((RequestManager) this).glide, this, cls, ((RequestManager) this).context);
     }
 
-    @Override // com.bumptech.glide.RequestManager
     @NonNull
     public synchronized GlideRequests applyDefaultRequestOptions(@NonNull RequestOptions requestOptions) {
         return (GlideRequests) super.applyDefaultRequestOptions(requestOptions);
     }
 
-    @Override // com.bumptech.glide.RequestManager
     @NonNull
     public synchronized GlideRequests setDefaultRequestOptions(@NonNull RequestOptions requestOptions) {
         return (GlideRequests) super.setDefaultRequestOptions(requestOptions);
     }
 
-    @Override // com.bumptech.glide.RequestManager
     @NonNull
     public synchronized GlideRequests clearOnStop() {
         return (GlideRequests) super.clearOnStop();
     }
 
-    @Override // com.bumptech.glide.RequestManager
     @NonNull
-    public GlideRequests addDefaultRequestListener(RequestListener<Object> requestListener) {
+    /* JADX INFO: renamed from: addDefaultRequestListener, reason: collision with other method in class */
+    public GlideRequests m1292addDefaultRequestListener(RequestListener<Object> requestListener) {
         return (GlideRequests) super.addDefaultRequestListener(requestListener);
     }
 
-    @Override // com.bumptech.glide.RequestManager
     @NonNull
     @CheckResult
     public GlideRequest<Bitmap> asBitmap() {
         return (GlideRequest) super.asBitmap();
     }
 
-    @Override // com.bumptech.glide.RequestManager
     @NonNull
     @CheckResult
     public GlideRequest<GifDrawable> asGif() {
         return (GlideRequest) super.asGif();
     }
 
-    @Override // com.bumptech.glide.RequestManager
     @NonNull
     @CheckResult
     public GlideRequest<Drawable> asDrawable() {
         return (GlideRequest) super.asDrawable();
     }
 
-    @Override // com.bumptech.glide.RequestManager
     @NonNull
     @CheckResult
-    /* JADX INFO: renamed from: load */
-    public GlideRequest<Drawable> mo2956load(@Nullable Bitmap bitmap) {
-        return (GlideRequest) super.mo2956load(bitmap);
+    /* JADX INFO: renamed from: load, reason: collision with other method in class and merged with bridge method [inline-methods] and merged with bridge method [inline-methods] */
+    public GlideRequest<Drawable> m1311load(@Nullable Bitmap bitmap) {
+        return (GlideRequest) super.load(bitmap);
     }
 
-    @Override // com.bumptech.glide.RequestManager
     @NonNull
     @CheckResult
-    /* JADX INFO: renamed from: load */
-    public GlideRequest<Drawable> mo2957load(@Nullable Drawable drawable) {
-        return (GlideRequest) super.mo2957load(drawable);
+    /* JADX INFO: renamed from: load, reason: collision with other method in class and merged with bridge method [inline-methods] and merged with bridge method [inline-methods] */
+    public GlideRequest<Drawable> m1312load(@Nullable Drawable drawable) {
+        return (GlideRequest) super.load(drawable);
     }
 
-    @Override // com.bumptech.glide.RequestManager
     @NonNull
     @CheckResult
-    /* JADX INFO: renamed from: load */
-    public GlideRequest<Drawable> mo2962load(@Nullable String str) {
-        return (GlideRequest) super.mo2962load(str);
+    /* JADX INFO: renamed from: load, reason: collision with other method in class and merged with bridge method [inline-methods] and merged with bridge method [inline-methods] */
+    public GlideRequest<Drawable> m1317load(@Nullable String str) {
+        return (GlideRequest) super.load(str);
     }
 
-    @Override // com.bumptech.glide.RequestManager
     @NonNull
     @CheckResult
-    /* JADX INFO: renamed from: load */
-    public GlideRequest<Drawable> mo2958load(@Nullable Uri uri) {
-        return (GlideRequest) super.mo2958load(uri);
+    /* JADX INFO: renamed from: load, reason: collision with other method in class and merged with bridge method [inline-methods] and merged with bridge method [inline-methods] */
+    public GlideRequest<Drawable> m1313load(@Nullable Uri uri) {
+        return (GlideRequest) super.load(uri);
     }
 
-    @Override // com.bumptech.glide.RequestManager
     @NonNull
     @CheckResult
-    /* JADX INFO: renamed from: load */
-    public GlideRequest<Drawable> mo2959load(@Nullable File file) {
-        return (GlideRequest) super.mo2959load(file);
+    /* JADX INFO: renamed from: load, reason: collision with other method in class and merged with bridge method [inline-methods] and merged with bridge method [inline-methods] */
+    public GlideRequest<Drawable> m1314load(@Nullable File file) {
+        return (GlideRequest) super.load(file);
     }
 
-    @Override // com.bumptech.glide.RequestManager
     @NonNull
     @CheckResult
-    /* JADX INFO: renamed from: load */
-    public GlideRequest<Drawable> mo2960load(@Nullable @DrawableRes @RawRes Integer num) {
-        return (GlideRequest) super.mo2960load(num);
+    /* JADX INFO: renamed from: load, reason: collision with other method in class and merged with bridge method [inline-methods] and merged with bridge method [inline-methods] */
+    public GlideRequest<Drawable> m1315load(@Nullable @DrawableRes @RawRes Integer num) {
+        return (GlideRequest) super.load(num);
     }
 
-    @Override // com.bumptech.glide.RequestManager
     @CheckResult
     @Deprecated
-    /* JADX INFO: renamed from: load */
-    public GlideRequest<Drawable> mo2963load(@Nullable URL url) {
-        return (GlideRequest) super.mo2963load(url);
+    /* JADX INFO: renamed from: load, reason: collision with other method in class and merged with bridge method [inline-methods] and merged with bridge method [inline-methods] */
+    public GlideRequest<Drawable> m1318load(@Nullable URL url) {
+        return (GlideRequest) super.load(url);
     }
 
-    @Override // com.bumptech.glide.RequestManager
     @NonNull
     @CheckResult
-    /* JADX INFO: renamed from: load */
-    public GlideRequest<Drawable> mo2964load(@Nullable byte[] bArr) {
-        return (GlideRequest) super.mo2964load(bArr);
+    /* JADX INFO: renamed from: load, reason: collision with other method in class and merged with bridge method [inline-methods] and merged with bridge method [inline-methods] */
+    public GlideRequest<Drawable> m1319load(@Nullable byte[] bArr) {
+        return (GlideRequest) super.load(bArr);
     }
 
-    @Override // com.bumptech.glide.RequestManager
     @NonNull
     @CheckResult
-    /* JADX INFO: renamed from: load */
-    public GlideRequest<Drawable> mo2961load(@Nullable Object obj) {
-        return (GlideRequest) super.mo2961load(obj);
+    /* JADX INFO: renamed from: load, reason: collision with other method in class and merged with bridge method [inline-methods] and merged with bridge method [inline-methods] */
+    public GlideRequest<Drawable> m1316load(@Nullable Object obj) {
+        return (GlideRequest) super.load(obj);
     }
 
-    @Override // com.bumptech.glide.RequestManager
     @NonNull
     @CheckResult
     public GlideRequest<File> downloadOnly() {
         return (GlideRequest) super.downloadOnly();
     }
 
-    @Override // com.bumptech.glide.RequestManager
     @NonNull
     @CheckResult
     public GlideRequest<File> download(@Nullable Object obj) {
         return (GlideRequest) super.download(obj);
     }
 
-    @Override // com.bumptech.glide.RequestManager
     @NonNull
     @CheckResult
     public GlideRequest<File> asFile() {
         return (GlideRequest) super.asFile();
     }
 
-    @Override // com.bumptech.glide.RequestManager
     protected void setRequestOptions(@NonNull RequestOptions requestOptions) {
         if (requestOptions instanceof GlideOptions) {
             super.setRequestOptions(requestOptions);
         } else {
-            super.setRequestOptions(new GlideOptions().apply((BaseRequestOptions<?>) requestOptions));
+            super.setRequestOptions(new GlideOptions().m1168apply((BaseRequestOptions<?>) requestOptions));
         }
     }
 }

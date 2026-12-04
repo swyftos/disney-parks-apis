@@ -1,9 +1,8 @@
 package org.bouncycastle.asn1.cryptopro;
 
-import androidx.exifinterface.media.ExifInterface;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface CryptoProObjectIdentifiers {
     public static final ASN1ObjectIdentifier GOST_id;
     public static final ASN1ObjectIdentifier gostR28147_gcfb;
@@ -54,7 +53,7 @@ public interface CryptoProObjectIdentifiers {
         gostR3410_94 = aSN1ObjectIdentifier.branch("20");
         gostR3410_2001 = aSN1ObjectIdentifier.branch("19");
         gostR3411_94_with_gostR3410_94 = aSN1ObjectIdentifier.branch("4");
-        gostR3411_94_with_gostR3410_2001 = aSN1ObjectIdentifier.branch(ExifInterface.GPS_MEASUREMENT_3D);
+        gostR3411_94_with_gostR3410_2001 = aSN1ObjectIdentifier.branch("3");
         gostR3411_94_CryptoProParamSet = aSN1ObjectIdentifier.branch("30.1");
         gostR3410_94_CryptoPro_A = aSN1ObjectIdentifier.branch("32.2");
         gostR3410_94_CryptoPro_B = aSN1ObjectIdentifier.branch("32.3");

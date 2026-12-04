@@ -5,12 +5,11 @@ import android.graphics.RectF;
 import android.view.View;
 import android.view.ViewOutlineProvider;
 import androidx.annotation.DoNotInline;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class ShapeableDelegateV22 extends ShapeableDelegate {
     private boolean canUseViewOutline = false;
-    private float cornerRadius = BitmapDescriptorFactory.HUE_RED;
+    private float cornerRadius = 0.0f;
 
     ShapeableDelegateV22(View view) {
         initMaskOutlineProvider(view);
@@ -36,7 +35,10 @@ class ShapeableDelegateV22 extends ShapeableDelegate {
     private float getDefaultCornerRadius() {
         RectF rectF;
         ShapeAppearanceModel shapeAppearanceModel = this.shapeAppearanceModel;
-        return (shapeAppearanceModel == null || (rectF = this.maskBounds) == null) ? BitmapDescriptorFactory.HUE_RED : shapeAppearanceModel.topRightCornerSize.getCornerSize(rectF);
+        if (shapeAppearanceModel == null || (rectF = this.maskBounds) == null) {
+            return 0.0f;
+        }
+        return shapeAppearanceModel.topRightCornerSize.getCornerSize(rectF);
     }
 
     private boolean isShapeRoundRect() {
@@ -54,25 +56,25 @@ class ShapeableDelegateV22 extends ShapeableDelegate {
             float cornerSize2 = this.shapeAppearanceModel.getTopRightCornerSize().getCornerSize(this.maskBounds);
             float cornerSize3 = this.shapeAppearanceModel.getBottomLeftCornerSize().getCornerSize(this.maskBounds);
             float cornerSize4 = this.shapeAppearanceModel.getBottomRightCornerSize().getCornerSize(this.maskBounds);
-            if (cornerSize == BitmapDescriptorFactory.HUE_RED && cornerSize3 == BitmapDescriptorFactory.HUE_RED && cornerSize2 == cornerSize4) {
+            if (cornerSize == 0.0f && cornerSize3 == 0.0f && cornerSize2 == cornerSize4) {
                 RectF rectF = this.maskBounds;
                 rectF.set(rectF.left - cornerSize2, rectF.top, rectF.right, rectF.bottom);
                 this.cornerRadius = cornerSize2;
                 return true;
             }
-            if (cornerSize == BitmapDescriptorFactory.HUE_RED && cornerSize2 == BitmapDescriptorFactory.HUE_RED && cornerSize3 == cornerSize4) {
+            if (cornerSize == 0.0f && cornerSize2 == 0.0f && cornerSize3 == cornerSize4) {
                 RectF rectF2 = this.maskBounds;
                 rectF2.set(rectF2.left, rectF2.top - cornerSize3, rectF2.right, rectF2.bottom);
                 this.cornerRadius = cornerSize3;
                 return true;
             }
-            if (cornerSize2 == BitmapDescriptorFactory.HUE_RED && cornerSize4 == BitmapDescriptorFactory.HUE_RED && cornerSize == cornerSize3) {
+            if (cornerSize2 == 0.0f && cornerSize4 == 0.0f && cornerSize == cornerSize3) {
                 RectF rectF3 = this.maskBounds;
                 rectF3.set(rectF3.left, rectF3.top, rectF3.right + cornerSize, rectF3.bottom);
                 this.cornerRadius = cornerSize;
                 return true;
             }
-            if (cornerSize3 == BitmapDescriptorFactory.HUE_RED && cornerSize4 == BitmapDescriptorFactory.HUE_RED && cornerSize == cornerSize2) {
+            if (cornerSize3 == 0.0f && cornerSize4 == 0.0f && cornerSize == cornerSize2) {
                 RectF rectF4 = this.maskBounds;
                 rectF4.set(rectF4.left, rectF4.top, rectF4.right, rectF4.bottom + cornerSize);
                 this.cornerRadius = cornerSize;

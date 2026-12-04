@@ -1,11 +1,12 @@
 package com.amazonaws.util;
 
+import ch.qos.logback.core.CoreConstants;
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import java.util.jar.JarFile;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public enum Classes {
     ;
 
@@ -30,7 +31,7 @@ public enum Classes {
     }
 
     public static JarFile jarFileOf(Class<?> cls) {
-        URL resource = cls.getResource("/" + cls.getName().replace('.', '/') + ".class");
+        URL resource = cls.getResource("/" + cls.getName().replace(CoreConstants.DOT, '/') + ".class");
         if (resource == null) {
             return null;
         }

@@ -1,15 +1,12 @@
 package com.contentsquare.android.error.analysis.crash;
 
-import androidx.constraintlayout.core.motion.utils.TypedValues;
 import com.contentsquare.android.core.communication.error.ErrorAnalysisLibraryInterface;
 import com.contentsquare.android.core.communication.error.analysis.CrashWrapped;
 import com.contentsquare.android.core.features.logging.Logger;
-import com.contentsquare.proto.mobilestacktrace.p021v1.AndroidThreadReportKt;
-import com.contentsquare.proto.mobilestacktrace.p021v1.MobileStacktrace;
-import com.google.firebase.messaging.Constants;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
+import com.contentsquare.proto.mobilestacktrace.v1.AndroidThreadReportKt;
+import com.contentsquare.proto.mobilestacktrace.v1.MobileStacktrace;
+import com.google.protobuf.GeneratedMessageLite;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -21,8 +18,8 @@ import kotlin.jvm.internal.SourceDebugExtension;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes2.dex */
-@Metadata(m1835d1 = {"\u0000r\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0003\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0010\u0011\n\u0002\u0018\u0002\n\u0002\b\u0006\b\u0000\u0018\u0000 02\u00020\u0001:\u00010B'\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0001\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00020\b¢\u0006\u0002\u0010\tJ*\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u00132\u0006\u0010\u0014\u001a\u00020\u00152\b\b\u0002\u0010\u0016\u001a\u00020\u0017H\u0002J\u0018\u0010\u0018\u001a\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u001bH\u0002J\u000e\u0010\u001d\u001a\b\u0012\u0004\u0012\u00020\u001f0\u001eH\u0002J\u001d\u0010 \u001a\u00020\u00172\b\u0010!\u001a\u0004\u0018\u00010\u00132\b\b\u0002\u0010\"\u001a\u00020\u0017H\u0082\u0010J\u0018\u0010#\u001a\u00020$2\u0006\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u0013H\u0002J\u0010\u0010%\u001a\u00020\u001b2\u0006\u0010\u001a\u001a\u00020\u001bH\u0002J\u001c\u0010&\u001a\b\u0012\u0004\u0012\u00020\u001b0\u001e2\f\u0010'\u001a\b\u0012\u0004\u0012\u00020\u001b0\u001eH\u0002J!\u0010(\u001a\b\u0012\u0004\u0012\u00020\u001b0\u001e2\f\u0010)\u001a\b\u0012\u0004\u0012\u00020+0*H\u0002¢\u0006\u0002\u0010,J\u0010\u0010-\u001a\u00020\u001f2\u0006\u0010\u0010\u001a\u00020\u0011H\u0002J\u001c\u0010.\u001a\b\u0012\u0004\u0012\u00020\u001b0\u001e2\f\u0010'\u001a\b\u0012\u0004\u0012\u00020\u001b0\u001eH\u0002J\u0018\u0010/\u001a\u00020$2\u0006\u0010\u0010\u001a\u00020\u00112\u0006\u0010!\u001a\u00020\u0013H\u0016R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u0013\u0010\u0002\u001a\u0004\u0018\u00010\u0001¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u000e\u0010\u0005\u001a\u00020\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000¨\u00061"}, m1836d2 = {"Lcom/contentsquare/android/error/analysis/crash/ErrorAnalysisCrashHandler;", "Ljava/lang/Thread$UncaughtExceptionHandler;", "chainedHandler", "appData", "Lcom/contentsquare/android/error/analysis/crash/ApplicationData;", "crashEventReporter", "Lcom/contentsquare/android/error/analysis/crash/CrashEventReporter;", "libraryInterface", "Lcom/contentsquare/android/core/communication/error/ErrorAnalysisLibraryInterface;", "(Ljava/lang/Thread$UncaughtExceptionHandler;Lcom/contentsquare/android/error/analysis/crash/ApplicationData;Lcom/contentsquare/android/error/analysis/crash/CrashEventReporter;Lcom/contentsquare/android/core/communication/error/ErrorAnalysisLibraryInterface;)V", "getChainedHandler", "()Ljava/lang/Thread$UncaughtExceptionHandler;", "logger", "Lcom/contentsquare/android/core/features/logging/Logger;", "buildErrorStackTrace", "Lcom/contentsquare/proto/mobilestacktrace/v1/MobileStacktrace$AndroidThreadReport$ErrorStacktrace;", "thread", "Ljava/lang/Thread;", "throwable", "", "appPackage", "", "causeDepth", "", "compareJavaFrames", "", TypedValues.AttributesType.S_FRAME, "Lcom/contentsquare/proto/mobilestacktrace/v1/MobileStacktrace$AndroidThreadReport$Frame;", ETCPaymentMethod.OTHER, "gatherThreads", "", "Lcom/contentsquare/proto/mobilestacktrace/v1/MobileStacktrace$AndroidThreadReport$Thread;", "getCauseDepth", Constants.IPC_BUNDLE_KEY_SEND_ERROR, "result", "handleException", "", "incrementRepeatedCount", "removeRepeatedFrames", "list", "stackTraceToFrames", "stackTrace", "", "Ljava/lang/StackTraceElement;", "([Ljava/lang/StackTraceElement;)Ljava/util/List;", "threadToThreadData", "trimFrames", "uncaughtException", "Companion", "error-analysis_release"}, m1837k = 1, m1838mv = {1, 8, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@Metadata(d1 = {"\u0000r\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0003\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0010\u0011\n\u0002\u0018\u0002\n\u0002\b\u0006\b\u0000\u0018\u0000 02\u00020\u0001:\u00010B'\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0001\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00020\b¢\u0006\u0002\u0010\tJ*\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u00132\u0006\u0010\u0014\u001a\u00020\u00152\b\b\u0002\u0010\u0016\u001a\u00020\u0017H\u0002J\u0018\u0010\u0018\u001a\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u001bH\u0002J\u000e\u0010\u001d\u001a\b\u0012\u0004\u0012\u00020\u001f0\u001eH\u0002J\u001d\u0010 \u001a\u00020\u00172\b\u0010!\u001a\u0004\u0018\u00010\u00132\b\b\u0002\u0010\"\u001a\u00020\u0017H\u0082\u0010J\u0018\u0010#\u001a\u00020$2\u0006\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u0013H\u0002J\u0010\u0010%\u001a\u00020\u001b2\u0006\u0010\u001a\u001a\u00020\u001bH\u0002J\u001c\u0010&\u001a\b\u0012\u0004\u0012\u00020\u001b0\u001e2\f\u0010'\u001a\b\u0012\u0004\u0012\u00020\u001b0\u001eH\u0002J!\u0010(\u001a\b\u0012\u0004\u0012\u00020\u001b0\u001e2\f\u0010)\u001a\b\u0012\u0004\u0012\u00020+0*H\u0002¢\u0006\u0002\u0010,J\u0010\u0010-\u001a\u00020\u001f2\u0006\u0010\u0010\u001a\u00020\u0011H\u0002J\u001c\u0010.\u001a\b\u0012\u0004\u0012\u00020\u001b0\u001e2\f\u0010'\u001a\b\u0012\u0004\u0012\u00020\u001b0\u001eH\u0002J\u0018\u0010/\u001a\u00020$2\u0006\u0010\u0010\u001a\u00020\u00112\u0006\u0010!\u001a\u00020\u0013H\u0016R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u0013\u0010\u0002\u001a\u0004\u0018\u00010\u0001¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u000e\u0010\u0005\u001a\u00020\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000¨\u00061"}, d2 = {"Lcom/contentsquare/android/error/analysis/crash/ErrorAnalysisCrashHandler;", "Ljava/lang/Thread$UncaughtExceptionHandler;", "chainedHandler", "appData", "Lcom/contentsquare/android/error/analysis/crash/ApplicationData;", "crashEventReporter", "Lcom/contentsquare/android/error/analysis/crash/CrashEventReporter;", "libraryInterface", "Lcom/contentsquare/android/core/communication/error/ErrorAnalysisLibraryInterface;", "(Ljava/lang/Thread$UncaughtExceptionHandler;Lcom/contentsquare/android/error/analysis/crash/ApplicationData;Lcom/contentsquare/android/error/analysis/crash/CrashEventReporter;Lcom/contentsquare/android/core/communication/error/ErrorAnalysisLibraryInterface;)V", "getChainedHandler", "()Ljava/lang/Thread$UncaughtExceptionHandler;", "logger", "Lcom/contentsquare/android/core/features/logging/Logger;", "buildErrorStackTrace", "Lcom/contentsquare/proto/mobilestacktrace/v1/MobileStacktrace$AndroidThreadReport$ErrorStacktrace;", "thread", "Ljava/lang/Thread;", "throwable", "", "appPackage", "", "causeDepth", "", "compareJavaFrames", "", "frame", "Lcom/contentsquare/proto/mobilestacktrace/v1/MobileStacktrace$AndroidThreadReport$Frame;", "other", "gatherThreads", "", "Lcom/contentsquare/proto/mobilestacktrace/v1/MobileStacktrace$AndroidThreadReport$Thread;", "getCauseDepth", "error", "result", "handleException", "", "incrementRepeatedCount", "removeRepeatedFrames", "list", "stackTraceToFrames", "stackTrace", "", "Ljava/lang/StackTraceElement;", "([Ljava/lang/StackTraceElement;)Ljava/util/List;", "threadToThreadData", "trimFrames", "uncaughtException", "Companion", "error-analysis_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nErrorAnalysisCrashHandler.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ErrorAnalysisCrashHandler.kt\ncom/contentsquare/android/error/analysis/crash/ErrorAnalysisCrashHandler\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 3 _Arrays.kt\nkotlin/collections/ArraysKt___ArraysKt\n+ 4 Maps.kt\nkotlin/collections/MapsKt__MapsKt\n+ 5 _Maps.kt\nkotlin/collections/MapsKt___MapsKt\n+ 6 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n+ 7 AndroidThreadReportKt.kt\ncom/contentsquare/proto/mobilestacktrace/v1/AndroidThreadReportKtKt\n*L\n1#1,217:1\n1#2:218\n1#2:240\n1#2:242\n11425#3:219\n11536#3,4:220\n515#4:224\n500#4,6:225\n125#5:231\n152#5,3:232\n1549#6:235\n1620#6,3:236\n783#7:239\n789#7:241\n*S KotlinDebug\n*F\n+ 1 ErrorAnalysisCrashHandler.kt\ncom/contentsquare/android/error/analysis/crash/ErrorAnalysisCrashHandler\n*L\n202#1:240\n203#1:242\n120#1:219\n120#1:220,4\n154#1:224\n154#1:225,6\n155#1:231\n155#1:232,3\n157#1:235\n157#1:236,3\n202#1:239\n203#1:241\n*E\n"})
 public final class ErrorAnalysisCrashHandler implements Thread.UncaughtExceptionHandler {
 
@@ -49,14 +46,14 @@ public final class ErrorAnalysisCrashHandler implements Thread.UncaughtException
     @NotNull
     private final Logger logger;
 
-    public ErrorAnalysisCrashHandler(Thread.UncaughtExceptionHandler uncaughtExceptionHandler, ApplicationData appData, CrashEventReporter crashEventReporter, ErrorAnalysisLibraryInterface libraryInterface) {
-        Intrinsics.checkNotNullParameter(appData, "appData");
+    public ErrorAnalysisCrashHandler(Thread.UncaughtExceptionHandler uncaughtExceptionHandler, ApplicationData applicationData, CrashEventReporter crashEventReporter, ErrorAnalysisLibraryInterface errorAnalysisLibraryInterface) {
+        Intrinsics.checkNotNullParameter(applicationData, "appData");
         Intrinsics.checkNotNullParameter(crashEventReporter, "crashEventReporter");
-        Intrinsics.checkNotNullParameter(libraryInterface, "libraryInterface");
+        Intrinsics.checkNotNullParameter(errorAnalysisLibraryInterface, "libraryInterface");
         this.chainedHandler = uncaughtExceptionHandler;
-        this.appData = appData;
+        this.appData = applicationData;
         this.crashEventReporter = crashEventReporter;
-        this.libraryInterface = libraryInterface;
+        this.libraryInterface = errorAnalysisLibraryInterface;
         this.logger = new Logger("ErrorAnalysisCrashHandler");
     }
 
@@ -114,9 +111,9 @@ public final class ErrorAnalysisCrashHandler implements Thread.UncaughtException
         }
         List<Thread> listTake = CollectionsKt.take(arrayList, 64);
         ArrayList arrayList2 = new ArrayList(CollectionsKt.collectionSizeOrDefault(listTake, 10));
-        for (Thread it2 : listTake) {
-            Intrinsics.checkNotNullExpressionValue(it2, "it");
-            arrayList2.add(threadToThreadData(it2));
+        for (Thread thread : listTake) {
+            Intrinsics.checkNotNullExpressionValue(thread, "it");
+            arrayList2.add(threadToThreadData(thread));
         }
         return arrayList2;
     }
@@ -141,29 +138,29 @@ public final class ErrorAnalysisCrashHandler implements Thread.UncaughtException
     private final void handleException(Thread thread, Throwable throwable) {
         try {
             if (EXCEPTIONS_TO_IGNORE.contains(throwable.getClass().getName())) {
-                this.logger.m827d("Discarding crash of type ".concat(throwable.getClass().getName()));
+                this.logger.d("Discarding crash of type ".concat(throwable.getClass().getName()));
                 return;
             }
             long jCurrentTimeMillis = System.currentTimeMillis();
             CrashBuilder crashBuilder = CrashBuilder.INSTANCE;
             ErrorAnalysisLibraryInterface errorAnalysisLibraryInterface = this.libraryInterface;
-            MobileStacktrace.ThreadReport threadReportBuild = MobileStacktrace.ThreadReport.newBuilder().setAndroid(MobileStacktrace.AndroidThreadReport.newBuilder().setPackageName(this.appData.getPackageName()).setApplicationVersion(this.appData.getVersionName()).setMappingVersion(this.appData.getNativeMappingVersion()).setErrorStacktrace(buildErrorStackTrace$default(this, thread, throwable, this.appData.getPackageName(), 0, 8, null)).addAllThreads(gatherThreads()).build()).build();
-            Intrinsics.checkNotNullExpressionValue(threadReportBuild, "newBuilder().setAndroid(…                ).build()");
-            this.crashEventReporter.saveCrashEvent(new CrashWrapped(jCurrentTimeMillis, crashBuilder.buildCrash(errorAnalysisLibraryInterface, threadReportBuild, "native", jCurrentTimeMillis)));
+            GeneratedMessageLite generatedMessageLiteBuild = MobileStacktrace.ThreadReport.newBuilder().setAndroid(MobileStacktrace.AndroidThreadReport.newBuilder().setPackageName(this.appData.getPackageName()).setApplicationVersion(this.appData.getVersionName()).setMappingVersion(this.appData.getNativeMappingVersion()).setErrorStacktrace(buildErrorStackTrace$default(this, thread, throwable, this.appData.getPackageName(), 0, 8, null)).addAllThreads(gatherThreads()).build()).build();
+            Intrinsics.checkNotNullExpressionValue(generatedMessageLiteBuild, "newBuilder().setAndroid(…                ).build()");
+            this.crashEventReporter.saveCrashEvent(new CrashWrapped(jCurrentTimeMillis, crashBuilder.buildCrash(errorAnalysisLibraryInterface, (MobileStacktrace.ThreadReport) generatedMessageLiteBuild, "native", jCurrentTimeMillis)));
         } catch (Throwable th) {
-            this.logger.m830e(th, "Failed to deal with crash");
+            this.logger.e(th, "Failed to deal with crash");
         }
     }
 
     private final MobileStacktrace.AndroidThreadReport.Frame incrementRepeatedCount(MobileStacktrace.AndroidThreadReport.Frame frame) {
         int repeatedCount = frame.getJavaFrame().getRepeatedCount() + 1;
-        AndroidThreadReportKt.FrameKt.Dsl.Companion companion = AndroidThreadReportKt.FrameKt.Dsl.INSTANCE;
+        AndroidThreadReportKt.FrameKt.Dsl.Companion companion = AndroidThreadReportKt.FrameKt.Dsl.Companion;
         MobileStacktrace.AndroidThreadReport.Frame.Builder builder = frame.toBuilder();
         Intrinsics.checkNotNullExpressionValue(builder, "this.toBuilder()");
         AndroidThreadReportKt.FrameKt.Dsl dsl_create = companion._create(builder);
         MobileStacktrace.AndroidThreadReport.JavaFrame javaFrame = frame.getJavaFrame();
         Intrinsics.checkNotNullExpressionValue(javaFrame, "frame.javaFrame");
-        AndroidThreadReportKt.JavaFrameKt.Dsl.Companion companion2 = AndroidThreadReportKt.JavaFrameKt.Dsl.INSTANCE;
+        AndroidThreadReportKt.JavaFrameKt.Dsl.Companion companion2 = AndroidThreadReportKt.JavaFrameKt.Dsl.Companion;
         MobileStacktrace.AndroidThreadReport.JavaFrame.Builder builder2 = javaFrame.toBuilder();
         Intrinsics.checkNotNullExpressionValue(builder2, "this.toBuilder()");
         AndroidThreadReportKt.JavaFrameKt.Dsl dsl_create2 = companion2._create(builder2);
@@ -216,7 +213,7 @@ public final class ErrorAnalysisCrashHandler implements Thread.UncaughtException
             if (methodName != null) {
                 str = methodName;
             }
-            arrayList.add(MobileStacktrace.AndroidThreadReport.Frame.newBuilder().setJavaFrame(class_.setMethod(str).setLine(stackTraceElement.getLineNumber()).setRepeatedCount(0).build()).build());
+            arrayList.add((MobileStacktrace.AndroidThreadReport.Frame) MobileStacktrace.AndroidThreadReport.Frame.newBuilder().setJavaFrame(class_.setMethod(str).setLine(stackTraceElement.getLineNumber()).setRepeatedCount(0).build()).build());
             i++;
             i2 = i3;
         }
@@ -233,7 +230,7 @@ public final class ErrorAnalysisCrashHandler implements Thread.UncaughtException
     }
 
     private final List<MobileStacktrace.AndroidThreadReport.Frame> trimFrames(List<MobileStacktrace.AndroidThreadReport.Frame> list) {
-        return list.size() <= 30 ? list : CollectionsKt.plus((Collection) CollectionsKt.take(list, 15), (Iterable) CollectionsKt.takeLast(list, 15));
+        return list.size() <= 30 ? list : CollectionsKt.plus(CollectionsKt.take(list, 15), CollectionsKt.takeLast(list, 15));
     }
 
     @Nullable

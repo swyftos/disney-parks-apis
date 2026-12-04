@@ -3,7 +3,7 @@ package com.amazonaws.metrics;
 import com.amazonaws.Request;
 import com.amazonaws.Response;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class RequestMetricCollector {
     public static final RequestMetricCollector NONE = new RequestMetricCollector() { // from class: com.amazonaws.metrics.RequestMetricCollector.1
         @Override // com.amazonaws.metrics.RequestMetricCollector

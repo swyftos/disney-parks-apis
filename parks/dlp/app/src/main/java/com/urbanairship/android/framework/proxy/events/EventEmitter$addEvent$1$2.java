@@ -10,7 +10,7 @@ import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.flow.MutableSharedFlow;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final class EventEmitter$addEvent$1$2 extends SuspendLambda implements Function2 {
     final /* synthetic */ Event $event;
     int label;
@@ -23,17 +23,14 @@ final class EventEmitter$addEvent$1$2 extends SuspendLambda implements Function2
         this.$event = event;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Continuation create(Object obj, Continuation continuation) {
         return new EventEmitter$addEvent$1$2(this.this$0, this.$event, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
     public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-        return ((EventEmitter$addEvent$1$2) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+        return create(coroutineScope, continuation).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;

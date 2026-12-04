@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class QualityRatioToResolutionsTable {
     private static final Map sAspectRatioMap;
     private static final Map sQualityRangeMap;
@@ -26,8 +26,8 @@ class QualityRatioToResolutionsTable {
         sQualityRangeMap = map;
         map.put(Quality.UHD, Range.create(2160, 4319));
         map.put(Quality.FHD, Range.create(1080, 1439));
-        map.put(Quality.f28HD, Range.create(720, 1079));
-        map.put(Quality.f29SD, Range.create(241, Integer.valueOf(AdaptiveTrackSelection.DEFAULT_MAX_HEIGHT_TO_DISCARD)));
+        map.put(Quality.HD, Range.create(720, 1079));
+        map.put(Quality.SD, Range.create(241, Integer.valueOf(AdaptiveTrackSelection.DEFAULT_MAX_HEIGHT_TO_DISCARD)));
         HashMap map2 = new HashMap();
         sAspectRatioMap = map2;
         map2.put(0, AspectRatioUtil.ASPECT_RATIO_4_3);
@@ -36,10 +36,10 @@ class QualityRatioToResolutionsTable {
 
     QualityRatioToResolutionsTable(List list, Map map) {
         for (Quality quality : sQualityRangeMap.keySet()) {
-            this.mTable.put(QualityRatio.m76of(quality, -1), new ArrayList());
+            this.mTable.put(QualityRatio.of(quality, -1), new ArrayList());
             Iterator it = sAspectRatioMap.keySet().iterator();
             while (it.hasNext()) {
-                this.mTable.put(QualityRatio.m76of(quality, ((Integer) it.next()).intValue()), new ArrayList());
+                this.mTable.put(QualityRatio.of(quality, ((Integer) it.next()).intValue()), new ArrayList());
             }
         }
         addProfileSizesToTable(map);
@@ -113,7 +113,7 @@ class QualityRatioToResolutionsTable {
     }
 
     private List getQualityRatioRow(Quality quality, int i) {
-        return (List) this.mTable.get(QualityRatio.m76of(quality, i));
+        return (List) this.mTable.get(QualityRatio.of(quality, i));
     }
 
     static abstract class QualityRatio {
@@ -124,8 +124,7 @@ class QualityRatioToResolutionsTable {
         QualityRatio() {
         }
 
-        /* JADX INFO: renamed from: of */
-        static QualityRatio m76of(Quality quality, int i) {
+        static QualityRatio of(Quality quality, int i) {
             return new AutoValue_QualityRatioToResolutionsTable_QualityRatio(quality, i);
         }
     }

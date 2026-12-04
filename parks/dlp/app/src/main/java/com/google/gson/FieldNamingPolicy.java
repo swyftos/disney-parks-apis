@@ -3,7 +3,7 @@ package com.google.gson;
 import java.lang.reflect.Field;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public enum FieldNamingPolicy implements FieldNamingStrategy {
     IDENTITY { // from class: com.google.gson.FieldNamingPolicy.1
         @Override // com.google.gson.FieldNamingStrategy

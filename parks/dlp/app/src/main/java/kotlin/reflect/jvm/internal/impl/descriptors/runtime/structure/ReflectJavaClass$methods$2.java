@@ -7,7 +7,7 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Reflection;
 import kotlin.reflect.KDeclarationContainer;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 /* synthetic */ class ReflectJavaClass$methods$2 extends FunctionReference implements Function1 {
     public static final ReflectJavaClass$methods$2 INSTANCE = new ReflectJavaClass$methods$2();
 
@@ -15,24 +15,20 @@ import kotlin.reflect.KDeclarationContainer;
         super(1);
     }
 
-    @Override // kotlin.jvm.internal.CallableReference
     public final KDeclarationContainer getOwner() {
         return Reflection.getOrCreateKotlinClass(ReflectJavaMethod.class);
     }
 
-    @Override // kotlin.jvm.internal.CallableReference, kotlin.reflect.KCallable
     public final String getName() {
         return "<init>";
     }
 
-    @Override // kotlin.jvm.internal.CallableReference
     public final String getSignature() {
         return "<init>(Ljava/lang/reflect/Method;)V";
     }
 
-    @Override // kotlin.jvm.functions.Function1
-    public final ReflectJavaMethod invoke(Method p0) {
-        Intrinsics.checkNotNullParameter(p0, "p0");
-        return new ReflectJavaMethod(p0);
+    public final ReflectJavaMethod invoke(Method method) {
+        Intrinsics.checkNotNullParameter(method, "p0");
+        return new ReflectJavaMethod(method);
     }
 }

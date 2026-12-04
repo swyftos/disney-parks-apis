@@ -7,12 +7,10 @@ import org.bouncycastle.crypto.Digest;
 import org.bouncycastle.crypto.OutputLengthException;
 import org.bouncycastle.crypto.params.KDFParameters;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class BrokenKDF2BytesGenerator implements DerivationFunction {
     private Digest digest;
-
-    /* JADX INFO: renamed from: iv */
-    private byte[] f4654iv;
+    private byte[] iv;
     private byte[] shared;
 
     public BrokenKDF2BytesGenerator(Digest digest) {
@@ -40,7 +38,7 @@ public class BrokenKDF2BytesGenerator implements DerivationFunction {
             this.digest.update((byte) ((i3 >> 16) & 255));
             this.digest.update((byte) ((i3 >> 24) & 255));
             Digest digest2 = this.digest;
-            byte[] bArr4 = this.f4654iv;
+            byte[] bArr4 = this.iv;
             digest2.update(bArr4, 0, bArr4.length);
             this.digest.doFinal(bArr2, 0);
             int i4 = i2 - i;
@@ -66,6 +64,6 @@ public class BrokenKDF2BytesGenerator implements DerivationFunction {
         }
         KDFParameters kDFParameters = (KDFParameters) derivationParameters;
         this.shared = kDFParameters.getSharedSecret();
-        this.f4654iv = kDFParameters.getIV();
+        this.iv = kDFParameters.getIV();
     }
 }

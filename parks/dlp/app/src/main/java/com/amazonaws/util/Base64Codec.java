@@ -1,9 +1,6 @@
 package com.amazonaws.util;
 
-import com.google.common.base.Ascii;
-import okio.Utf8;
-
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class Base64Codec {
     private final byte[] alpahbets = CodecUtils.toBytesDirect("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/");
 
@@ -69,10 +66,9 @@ class Base64Codec {
         bArr2[i2] = bArr3[(b >>> 2) & 63];
         byte b2 = bArr[i + 1];
         bArr2[i2 + 1] = bArr3[((b & 3) << 4) | ((b2 >>> 4) & 15)];
-        int i3 = (b2 & Ascii.f3531SI) << 2;
         byte b3 = bArr[i + 2];
-        bArr2[i2 + 2] = bArr3[((b3 >>> 6) & 3) | i3];
-        bArr2[i2 + 3] = bArr3[b3 & Utf8.REPLACEMENT_BYTE];
+        bArr2[i2 + 2] = bArr3[((b3 >>> 6) & 3) | ((b2 & 15) << 2)];
+        bArr2[i2 + 3] = bArr3[b3 & 63];
     }
 
     void encode2bytes(byte[] bArr, int i, byte[] bArr2, int i2) {
@@ -82,8 +78,8 @@ class Base64Codec {
         bArr2[i2] = bArr3[(b >>> 2) & 63];
         byte b2 = bArr[i3];
         bArr2[i2 + 1] = bArr3[((b & 3) << 4) | ((b2 >>> 4) & 15)];
-        bArr2[i2 + 2] = bArr3[(b2 & Ascii.f3531SI) << 2];
-        bArr2[i2 + 3] = kotlin.p163io.encoding.Base64.padSymbol;
+        bArr2[i2 + 2] = bArr3[(b2 & 15) << 2];
+        bArr2[i2 + 3] = 61;
     }
 
     void encode1byte(byte[] bArr, int i, byte[] bArr2, int i2) {
@@ -91,8 +87,8 @@ class Base64Codec {
         byte b = bArr[i];
         bArr2[i2] = bArr3[(b >>> 2) & 63];
         bArr2[i2 + 1] = bArr3[(b & 3) << 4];
-        bArr2[i2 + 2] = kotlin.p163io.encoding.Base64.padSymbol;
-        bArr2[i2 + 3] = kotlin.p163io.encoding.Base64.padSymbol;
+        bArr2[i2 + 2] = 61;
+        bArr2[i2 + 3] = 61;
     }
 
     void decode4bytes(byte[] bArr, int i, byte[] bArr2, int i2) {

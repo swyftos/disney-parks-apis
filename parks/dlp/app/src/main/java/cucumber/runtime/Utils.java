@@ -6,7 +6,7 @@ import java.lang.reflect.Modifier;
 import java.net.MalformedURLException;
 import java.net.URL;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class Utils {
     public static boolean isInstantiable(Class<?> cls) {
         return (!Modifier.isPublic(cls.getModifiers()) || Modifier.isAbstract(cls.getModifiers()) || (!Modifier.isStatic(cls.getModifiers()) && cls.getEnclosingClass() != null)) ? false : true;
@@ -25,13 +25,13 @@ public class Utils {
                             Object objInvoke = methodTargetMethod.invoke(obj, objArr);
                             methodTargetMethod.setAccessible(zIsAccessible);
                             return objInvoke;
-                        } catch (IllegalAccessException e) {
+                        } catch (IllegalArgumentException e) {
                             throw new CucumberException("Failed to invoke " + MethodFormat.FULL.format(methodTargetMethod) + ", caused by " + e.getClass().getName() + ": " + e.getMessage(), e);
-                        } catch (InvocationTargetException e2) {
-                            throw e2.getTargetException();
                         }
-                    } catch (IllegalArgumentException e3) {
-                        throw new CucumberException("Failed to invoke " + MethodFormat.FULL.format(methodTargetMethod) + ", caused by " + e3.getClass().getName() + ": " + e3.getMessage(), e3);
+                    } catch (IllegalAccessException e2) {
+                        throw new CucumberException("Failed to invoke " + MethodFormat.FULL.format(methodTargetMethod) + ", caused by " + e2.getClass().getName() + ": " + e2.getMessage(), e2);
+                    } catch (InvocationTargetException e3) {
+                        throw e3.getTargetException();
                     }
                 } catch (Throwable th) {
                     methodTargetMethod.setAccessible(zIsAccessible);

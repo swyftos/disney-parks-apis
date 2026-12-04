@@ -1,10 +1,10 @@
 package com.google.android.gms.internal.mlkit_vision_barcode;
 
 import androidx.annotation.Nullable;
+import com.fasterxml.jackson.core.sym.CharsToNameCanonicalizer;
 import com.google.firebase.encoders.annotations.Encodable;
-import org.bouncycastle.bcpg.PublicKeyAlgorithmTags;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Encodable
 public final class zzrf {
     private final zzvd zza;
@@ -26,7 +26,7 @@ public final class zzrf {
     }
 
     @Nullable
-    @zzfe(zza = 33)
+    @zzfe(zza = CharsToNameCanonicalizer.HASH_MULT)
     public final zzfv zza() {
         return this.zzf;
     }
@@ -56,7 +56,7 @@ public final class zzrf {
     }
 
     @Nullable
-    @zzfe(zza = PublicKeyAlgorithmTags.EXPERIMENTAL_7)
+    @zzfe(zza = 106)
     public final zzut zzf() {
         return this.zzg;
     }

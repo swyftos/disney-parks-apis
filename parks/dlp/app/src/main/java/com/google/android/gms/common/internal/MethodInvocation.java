@@ -10,7 +10,7 @@ import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 import com.google.errorprone.annotations.InlineMe;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @KeepForSdk
 @SafeParcelable.Class(creator = "MethodInvocationCreator")
 public class MethodInvocation extends AbstractSafeParcelable {
@@ -51,7 +51,7 @@ public class MethodInvocation extends AbstractSafeParcelable {
     }
 
     @SafeParcelable.Constructor
-    public MethodInvocation(@SafeParcelable.Param(m1452id = 1) int i, @SafeParcelable.Param(m1452id = 2) int i2, @SafeParcelable.Param(m1452id = 3) int i3, @SafeParcelable.Param(m1452id = 4) long j, @SafeParcelable.Param(m1452id = 5) long j2, @Nullable @SafeParcelable.Param(m1452id = 6) String str, @Nullable @SafeParcelable.Param(m1452id = 7) String str2, @SafeParcelable.Param(m1452id = 8) int i4, @SafeParcelable.Param(m1452id = 9) int i5) {
+    public MethodInvocation(@SafeParcelable.Param(id = 1) int i, @SafeParcelable.Param(id = 2) int i2, @SafeParcelable.Param(id = 3) int i3, @SafeParcelable.Param(id = 4) long j, @SafeParcelable.Param(id = 5) long j2, @Nullable @SafeParcelable.Param(id = 6) String str, @Nullable @SafeParcelable.Param(id = 7) String str2, @SafeParcelable.Param(id = 8) int i4, @SafeParcelable.Param(id = 9) int i5) {
         this.zaa = i;
         this.zab = i2;
         this.zac = i3;

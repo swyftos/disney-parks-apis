@@ -1,12 +1,12 @@
 package androidx.media3.extractor;
 
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.Log;
 import androidx.media3.common.util.ParsableByteArray;
 import androidx.media3.common.util.UnstableApi;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class CeaUtil {
     public static final int USER_DATA_IDENTIFIER_GA94 = 1195456820;
@@ -21,7 +21,7 @@ public final class CeaUtil {
             int non255TerminatedValue2 = readNon255TerminatedValue(parsableByteArray);
             int position = parsableByteArray.getPosition() + non255TerminatedValue2;
             if (non255TerminatedValue2 == -1 || non255TerminatedValue2 > parsableByteArray.bytesLeft()) {
-                Log.m230w("CeaUtil", "Skipping remainder of malformed SEI NAL unit.");
+                Log.w("CeaUtil", "Skipping remainder of malformed SEI NAL unit.");
                 position = parsableByteArray.limit();
             } else if (non255TerminatedValue == 4 && non255TerminatedValue2 >= 8) {
                 int unsignedByte = parsableByteArray.readUnsignedByte();
@@ -52,7 +52,7 @@ public final class CeaUtil {
             for (TrackOutput trackOutput : trackOutputArr) {
                 parsableByteArray.setPosition(position);
                 trackOutput.sampleData(parsableByteArray, i);
-                Assertions.checkState(j != C0740C.TIME_UNSET);
+                Assertions.checkState(j != C.TIME_UNSET);
                 trackOutput.sampleMetadata(j, 1, i, 0, null);
             }
         }

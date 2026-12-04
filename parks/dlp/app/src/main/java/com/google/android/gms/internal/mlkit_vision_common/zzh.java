@@ -1,15 +1,14 @@
 package com.google.android.gms.internal.mlkit_vision_common;
 
-import com.urbanairship.json.matchers.ArrayContainsMatcher;
 import java.util.NoSuchElementException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 abstract class zzh extends zzac {
     private final int zza;
     private int zzb;
 
     protected zzh(int i, int i2) {
-        zzf.zzb(i2, i, ArrayContainsMatcher.INDEX_KEY);
+        zzf.zzb(i2, i, "index");
         this.zza = i;
         this.zzb = i2;
     }

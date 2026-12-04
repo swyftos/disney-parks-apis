@@ -15,7 +15,7 @@ import com.google.android.material.shape.MaterialShapeDrawable;
 import com.google.android.material.shape.ShapeAppearanceModel;
 import com.google.android.material.shape.Shapeable;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class RippleDrawableCompat extends Drawable implements Shapeable, TintAwareDrawable {
     private RippleDrawableCompatState drawableState;
@@ -33,17 +33,17 @@ public class RippleDrawableCompat extends Drawable implements Shapeable, TintAwa
         this.drawableState = rippleDrawableCompatState;
     }
 
-    @Override // android.graphics.drawable.Drawable, androidx.core.graphics.drawable.TintAwareDrawable
+    @Override // android.graphics.drawable.Drawable
     public void setTint(@ColorInt int i) {
         this.drawableState.delegate.setTint(i);
     }
 
-    @Override // android.graphics.drawable.Drawable, androidx.core.graphics.drawable.TintAwareDrawable
+    @Override // android.graphics.drawable.Drawable
     public void setTintMode(@Nullable PorterDuff.Mode mode) {
         this.drawableState.delegate.setTintMode(mode);
     }
 
-    @Override // android.graphics.drawable.Drawable, androidx.core.graphics.drawable.TintAwareDrawable
+    @Override // android.graphics.drawable.Drawable
     public void setTintList(@Nullable ColorStateList colorStateList) {
         this.drawableState.delegate.setTintList(colorStateList);
     }

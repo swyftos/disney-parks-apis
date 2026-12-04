@@ -7,7 +7,7 @@ import androidx.camera.camera2.internal.compat.quirk.StillCaptureFlashStopRepeat
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class StillCaptureFlow {
     private final boolean mShouldStopRepeatingBeforeStillCapture;
 

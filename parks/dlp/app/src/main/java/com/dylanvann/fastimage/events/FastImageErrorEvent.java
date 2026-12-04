@@ -6,9 +6,8 @@ import com.facebook.react.bridge.Arguments;
 import com.facebook.react.bridge.ReadableMap;
 import com.facebook.react.bridge.WritableMap;
 import com.facebook.react.uimanager.events.Event;
-import com.google.firebase.messaging.Constants;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class FastImageErrorEvent extends Event<FastImageErrorEvent> {
 
     @Nullable
@@ -26,11 +25,10 @@ public class FastImageErrorEvent extends Event<FastImageErrorEvent> {
     }
 
     @Override // com.facebook.react.uimanager.events.Event
-    /* JADX INFO: renamed from: getEventData */
-    protected WritableMap getData() {
+    protected WritableMap getEventData() {
         WritableMap writableMapCreateMap = Arguments.createMap();
         if (this.mSource != null) {
-            writableMapCreateMap.putString(Constants.IPC_BUNDLE_KEY_SEND_ERROR, "Invalid source prop:" + this.mSource);
+            writableMapCreateMap.putString("error", "Invalid source prop:" + this.mSource);
         }
         return writableMapCreateMap;
     }

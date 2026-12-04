@@ -1,10 +1,9 @@
 package org.apache.commons.lang3.tuple;
 
-import com.facebook.react.uimanager.ViewProps;
 import java.util.Map;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ImmutablePair<L, R> extends Pair<L, R> {
     public static final ImmutablePair<?, ?>[] EMPTY_ARRAY = new ImmutablePair[0];
     private static final ImmutablePair NULL = new ImmutablePair(null, null);
@@ -18,31 +17,29 @@ public class ImmutablePair<L, R> extends Pair<L, R> {
     }
 
     public static <L, R> Pair<L, R> left(L l) {
-        return m1976of((Object) l, (Object) null);
+        return of((Object) l, (Object) null);
     }
 
     public static <L, R> ImmutablePair<L, R> nullPair() {
         return NULL;
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <L, R> ImmutablePair<L, R> m1976of(L l, R r) {
+    public static <L, R> ImmutablePair<L, R> of(L l, R r) {
         return (l == null && r == null) ? nullPair() : new ImmutablePair<>(l, r);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <L, R> ImmutablePair<L, R> m1977of(Map.Entry<L, R> entry) {
+    public static <L, R> ImmutablePair<L, R> of(Map.Entry<L, R> entry) {
         return entry != null ? new ImmutablePair<>(entry.getKey(), entry.getValue()) : nullPair();
     }
 
     public static <L, R> ImmutablePair<L, R> ofNonNull(L l, R r) {
-        Objects.requireNonNull(l, ViewProps.LEFT);
-        Objects.requireNonNull(r, ViewProps.RIGHT);
-        return m1976of((Object) l, (Object) r);
+        Objects.requireNonNull(l, "left");
+        Objects.requireNonNull(r, "right");
+        return of((Object) l, (Object) r);
     }
 
     public static <L, R> Pair<L, R> right(R r) {
-        return m1976of((Object) null, (Object) r);
+        return of((Object) null, (Object) r);
     }
 
     public ImmutablePair(L l, R r) {

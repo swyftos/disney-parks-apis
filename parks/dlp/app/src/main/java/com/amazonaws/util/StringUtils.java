@@ -7,7 +7,7 @@ import java.nio.charset.Charset;
 import java.util.Date;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class StringUtils {
     public static final Charset UTF8 = Charset.forName("UTF-8");
 

@@ -22,7 +22,7 @@ import com.bumptech.glide.util.pool.FactoryPools;
 import java.util.Map;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class Engine implements EngineJobListener, MemoryCache.ResourceRemovedListener, EngineResource.ResourceListener {
     private static final boolean VERBOSE_IS_LOGGABLE = Log.isLoggable("Engine", 2);
     private final ActiveResources activeResources;
@@ -197,19 +197,17 @@ public class Engine implements EngineJobListener, MemoryCache.ResourceRemovedLis
     }
 
     public class LoadStatus {
-
-        /* JADX INFO: renamed from: cb */
-        private final ResourceCallback f1022cb;
+        private final ResourceCallback cb;
         private final EngineJob engineJob;
 
         LoadStatus(ResourceCallback resourceCallback, EngineJob engineJob) {
-            this.f1022cb = resourceCallback;
+            this.cb = resourceCallback;
             this.engineJob = engineJob;
         }
 
         public void cancel() {
             synchronized (Engine.this) {
-                this.engineJob.removeCallback(this.f1022cb);
+                this.engineJob.removeCallback(this.cb);
             }
         }
     }

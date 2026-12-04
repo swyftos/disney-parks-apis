@@ -7,7 +7,7 @@ import com.bumptech.glide.util.MultiClassKey;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ModelToResourceClassCache {
     private final AtomicReference resourceClassKeyRef = new AtomicReference();
     private final ArrayMap registeredResourceClassCache = new ArrayMap();

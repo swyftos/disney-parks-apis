@@ -3,7 +3,7 @@ package com.tagcommander.lib.core;
 import android.content.Context;
 import java.util.HashMap;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class TCConfigurationFileFactory {
     private static volatile TCConfigurationFileFactory INSTANCE;
     Context appContext;

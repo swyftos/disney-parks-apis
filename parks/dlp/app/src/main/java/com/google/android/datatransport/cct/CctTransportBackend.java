@@ -6,9 +6,10 @@ import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.os.Build;
 import android.telephony.TelephonyManager;
-import androidx.autofill.HintConstants;
 import com.appdynamics.eumagent.runtime.InstrumentationCallbacks;
 import com.facebook.hermes.intl.Constants;
+import com.facebook.imagepipeline.producers.HttpUrlConnectionNetworkFetcher;
+import com.fasterxml.jackson.core.JsonLocation;
 import com.google.android.datatransport.Encoding;
 import com.google.android.datatransport.backend.cct.BuildConfig;
 import com.google.android.datatransport.cct.internal.AndroidClientInfo;
@@ -27,11 +28,8 @@ import com.google.android.datatransport.runtime.backends.TransportBackend;
 import com.google.android.datatransport.runtime.logging.Logging;
 import com.google.android.datatransport.runtime.retries.Retries;
 import com.google.android.datatransport.runtime.time.Clock;
-import com.google.common.net.HttpHeaders;
 import com.google.firebase.encoders.DataEncoder;
 import com.google.firebase.encoders.EncodingException;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
-import com.urbanairship.util.Attributes;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.IOException;
@@ -55,7 +53,7 @@ import java.util.TimeZone;
 import java.util.zip.GZIPInputStream;
 import java.util.zip.GZIPOutputStream;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class CctTransportBackend implements TransportBackend {
     private final Context applicationContext;
     private final ConnectivityManager connectivityManager;
@@ -88,14 +86,14 @@ final class CctTransportBackend implements TransportBackend {
     }
 
     private static TelephonyManager getTelephonyManager(Context context) {
-        return (TelephonyManager) context.getSystemService(HintConstants.AUTOFILL_HINT_PHONE);
+        return (TelephonyManager) context.getSystemService("phone");
     }
 
     private static int getPackageVersionCode(Context context) {
         try {
             return context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionCode;
         } catch (PackageManager.NameNotFoundException e) {
-            Logging.m1434e("CctTransportBackend", "Unable to find version code for package", e);
+            Logging.e("CctTransportBackend", "Unable to find version code for package", e);
             return -1;
         }
     }
@@ -103,7 +101,7 @@ final class CctTransportBackend implements TransportBackend {
     @Override // com.google.android.datatransport.runtime.backends.TransportBackend
     public EventInternal decorate(EventInternal eventInternal) {
         NetworkInfo activeNetworkInfo = this.connectivityManager.getActiveNetworkInfo();
-        return eventInternal.toBuilder().addMetadata("sdk-version", Build.VERSION.SDK_INT).addMetadata(TCEventPropertiesNames.TCD_MODEL, Build.MODEL).addMetadata("hardware", Build.HARDWARE).addMetadata("device", Build.DEVICE).addMetadata(TCEventPropertiesNames.TCI_PRODUCT, Build.PRODUCT).addMetadata("os-uild", Build.ID).addMetadata(TCEventPropertiesNames.TCD_MANUFACTURER, Build.MANUFACTURER).addMetadata("fingerprint", Build.FINGERPRINT).addMetadata("tz-offset", getTzOffset()).addMetadata("net-type", getNetTypeValue(activeNetworkInfo)).addMetadata("mobile-subtype", getNetSubtypeValue(activeNetworkInfo)).addMetadata(Attributes.COUNTRY, Locale.getDefault().getCountry()).addMetadata(Constants.LOCALE, Locale.getDefault().getLanguage()).addMetadata("mcc_mnc", getTelephonyManager(this.applicationContext).getSimOperator()).addMetadata("application_build", Integer.toString(getPackageVersionCode(this.applicationContext))).build();
+        return eventInternal.toBuilder().addMetadata("sdk-version", Build.VERSION.SDK_INT).addMetadata("model", Build.MODEL).addMetadata("hardware", Build.HARDWARE).addMetadata("device", Build.DEVICE).addMetadata("product", Build.PRODUCT).addMetadata("os-uild", Build.ID).addMetadata("manufacturer", Build.MANUFACTURER).addMetadata("fingerprint", Build.FINGERPRINT).addMetadata("tz-offset", getTzOffset()).addMetadata("net-type", getNetTypeValue(activeNetworkInfo)).addMetadata("mobile-subtype", getNetSubtypeValue(activeNetworkInfo)).addMetadata("country", Locale.getDefault().getCountry()).addMetadata(Constants.LOCALE, Locale.getDefault().getLanguage()).addMetadata("mcc_mnc", getTelephonyManager(this.applicationContext).getSimOperator()).addMetadata("application_build", Integer.toString(getPackageVersionCode(this.applicationContext))).build();
     }
 
     private static int getNetTypeValue(NetworkInfo networkInfo) {
@@ -143,7 +141,7 @@ final class CctTransportBackend implements TransportBackend {
         ArrayList arrayList2 = new ArrayList();
         for (Map.Entry entry : map.entrySet()) {
             EventInternal eventInternal2 = (EventInternal) ((List) entry.getValue()).get(0);
-            LogRequest.Builder clientInfo = LogRequest.builder().setQosTier(QosTier.DEFAULT).setRequestTimeMs(this.wallTimeClock.getTime()).setRequestUptimeMs(this.uptimeClock.getTime()).setClientInfo(ClientInfo.builder().setClientType(ClientInfo.ClientType.ANDROID_FIREBASE).setAndroidClientInfo(AndroidClientInfo.builder().setSdkVersion(Integer.valueOf(eventInternal2.getInteger("sdk-version"))).setModel(eventInternal2.get(TCEventPropertiesNames.TCD_MODEL)).setHardware(eventInternal2.get("hardware")).setDevice(eventInternal2.get("device")).setProduct(eventInternal2.get(TCEventPropertiesNames.TCI_PRODUCT)).setOsBuild(eventInternal2.get("os-uild")).setManufacturer(eventInternal2.get(TCEventPropertiesNames.TCD_MANUFACTURER)).setFingerprint(eventInternal2.get("fingerprint")).setCountry(eventInternal2.get(Attributes.COUNTRY)).setLocale(eventInternal2.get(Constants.LOCALE)).setMccMnc(eventInternal2.get("mcc_mnc")).setApplicationBuild(eventInternal2.get("application_build")).build()).build());
+            LogRequest.Builder clientInfo = LogRequest.builder().setQosTier(QosTier.DEFAULT).setRequestTimeMs(this.wallTimeClock.getTime()).setRequestUptimeMs(this.uptimeClock.getTime()).setClientInfo(ClientInfo.builder().setClientType(ClientInfo.ClientType.ANDROID_FIREBASE).setAndroidClientInfo(AndroidClientInfo.builder().setSdkVersion(Integer.valueOf(eventInternal2.getInteger("sdk-version"))).setModel(eventInternal2.get("model")).setHardware(eventInternal2.get("hardware")).setDevice(eventInternal2.get("device")).setProduct(eventInternal2.get("product")).setOsBuild(eventInternal2.get("os-uild")).setManufacturer(eventInternal2.get("manufacturer")).setFingerprint(eventInternal2.get("fingerprint")).setCountry(eventInternal2.get("country")).setLocale(eventInternal2.get(Constants.LOCALE)).setMccMnc(eventInternal2.get("mcc_mnc")).setApplicationBuild(eventInternal2.get("application_build")).build()).build());
             try {
                 clientInfo.setSource(Integer.parseInt((String) entry.getKey()));
             } catch (NumberFormatException unused) {
@@ -153,12 +151,12 @@ final class CctTransportBackend implements TransportBackend {
             for (EventInternal eventInternal3 : (List) entry.getValue()) {
                 EncodedPayload encodedPayload = eventInternal3.getEncodedPayload();
                 Encoding encoding = encodedPayload.getEncoding();
-                if (encoding.equals(Encoding.m1428of("proto"))) {
+                if (encoding.equals(Encoding.of("proto"))) {
                     builderProtoBuilder = LogEvent.protoBuilder(encodedPayload.getBytes());
-                } else if (encoding.equals(Encoding.m1428of("json"))) {
+                } else if (encoding.equals(Encoding.of("json"))) {
                     builderProtoBuilder = LogEvent.jsonBuilder(new String(encodedPayload.getBytes(), Charset.forName("UTF-8")));
                 } else {
-                    Logging.m1436w("CctTransportBackend", "Received event of unsupported encoding %s. Skipping...", encoding);
+                    Logging.w("CctTransportBackend", "Received event of unsupported encoding %s. Skipping...", encoding);
                 }
                 builderProtoBuilder.setEventTimeMs(eventInternal3.getEventMillis()).setEventUptimeMs(eventInternal3.getUptimeMillis()).setTimezoneOffsetSeconds(eventInternal3.getLong("tz-offset")).setNetworkConnectionInfo(NetworkConnectionInfo.builder().setNetworkType(NetworkConnectionInfo.NetworkType.forNumber(eventInternal3.getInteger("net-type"))).setMobileSubtype(NetworkConnectionInfo.MobileSubtype.forNumber(eventInternal3.getInteger("mobile-subtype"))).build());
                 if (eventInternal3.getCode() != null) {
@@ -174,9 +172,9 @@ final class CctTransportBackend implements TransportBackend {
 
     /* JADX INFO: Access modifiers changed from: private */
     public HttpResponse doSend(HttpRequest httpRequest) throws IOException {
-        Logging.m1431d("CctTransportBackend", "Making request to: %s", httpRequest.url);
+        Logging.d("CctTransportBackend", "Making request to: %s", httpRequest.url);
         HttpURLConnection httpURLConnection = (HttpURLConnection) httpRequest.url.openConnection();
-        httpURLConnection.setConnectTimeout(30000);
+        httpURLConnection.setConnectTimeout(HttpUrlConnectionNetworkFetcher.HTTP_DEFAULT_TIMEOUT);
         httpURLConnection.setReadTimeout(this.readTimeout);
         httpURLConnection.setDoOutput(true);
         httpURLConnection.setInstanceFollowRedirects(false);
@@ -184,7 +182,7 @@ final class CctTransportBackend implements TransportBackend {
         httpURLConnection.setRequestProperty("User-Agent", String.format("datatransport/%s android/", BuildConfig.VERSION_NAME));
         httpURLConnection.setRequestProperty("Content-Encoding", "gzip");
         httpURLConnection.setRequestProperty("Content-Type", "application/json");
-        httpURLConnection.setRequestProperty(HttpHeaders.ACCEPT_ENCODING, "gzip");
+        httpURLConnection.setRequestProperty("Accept-Encoding", "gzip");
         String str = httpRequest.apiKey;
         if (str != null) {
             httpURLConnection.setRequestProperty("X-Goog-Api-Key", str);
@@ -207,7 +205,7 @@ final class CctTransportBackend implements TransportBackend {
                             try {
                                 int responseCode = httpURLConnection.getResponseCode();
                                 InstrumentationCallbacks.requestHarvestable(httpURLConnection);
-                                Logging.m1435i("CctTransportBackend", "Status Code: " + responseCode);
+                                Logging.i("CctTransportBackend", "Status Code: " + responseCode);
                                 StringBuilder sb = new StringBuilder();
                                 sb.append("Content-Type: ");
                                 InstrumentationCallbacks.requestAboutToBeSent(httpURLConnection);
@@ -215,7 +213,7 @@ final class CctTransportBackend implements TransportBackend {
                                     String headerField = httpURLConnection.getHeaderField("Content-Type");
                                     InstrumentationCallbacks.requestHarvestable(httpURLConnection);
                                     sb.append(headerField);
-                                    Logging.m1435i("CctTransportBackend", sb.toString());
+                                    Logging.i("CctTransportBackend", sb.toString());
                                     StringBuilder sb2 = new StringBuilder();
                                     sb2.append("Content-Encoding: ");
                                     InstrumentationCallbacks.requestAboutToBeSent(httpURLConnection);
@@ -223,7 +221,7 @@ final class CctTransportBackend implements TransportBackend {
                                         String headerField2 = httpURLConnection.getHeaderField("Content-Encoding");
                                         InstrumentationCallbacks.requestHarvestable(httpURLConnection);
                                         sb2.append(headerField2);
-                                        Logging.m1435i("CctTransportBackend", sb2.toString());
+                                        Logging.i("CctTransportBackend", sb2.toString());
                                         if (responseCode == 302 || responseCode == 301 || responseCode == 307) {
                                             InstrumentationCallbacks.requestAboutToBeSent(httpURLConnection);
                                             try {
@@ -308,13 +306,13 @@ final class CctTransportBackend implements TransportBackend {
                     InstrumentationCallbacks.networkError(httpURLConnection, e6);
                     throw e6;
                 }
-            } catch (ConnectException | UnknownHostException e7) {
-                Logging.m1434e("CctTransportBackend", "Couldn't open connection, returning with 500", e7);
-                return new HttpResponse(500, null, 0L);
+            } catch (EncodingException | IOException e7) {
+                Logging.e("CctTransportBackend", "Couldn't encode request, returning with 400", e7);
+                return new HttpResponse(400, null, 0L);
             }
-        } catch (EncodingException | IOException e8) {
-            Logging.m1434e("CctTransportBackend", "Couldn't encode request, returning with 400", e8);
-            return new HttpResponse(400, null, 0L);
+        } catch (ConnectException | UnknownHostException e8) {
+            Logging.e("CctTransportBackend", "Couldn't open connection, returning with 500", e8);
+            return new HttpResponse(JsonLocation.MAX_CONTENT_SNIPPET, null, 0L);
         }
     }
 
@@ -342,14 +340,14 @@ final class CctTransportBackend implements TransportBackend {
             HttpResponse httpResponse = (HttpResponse) Retries.retry(5, new HttpRequest(urlOrThrow, requestBody, aPIKey), CctTransportBackend$$Lambda$1.lambdaFactory$(this), CctTransportBackend$$Lambda$4.instance);
             int i = httpResponse.code;
             if (i == 200) {
-                return BackendResponse.m1429ok(httpResponse.nextRequestMillis);
+                return BackendResponse.ok(httpResponse.nextRequestMillis);
             }
             if (i < 500 && i != 404) {
                 return BackendResponse.fatalError();
             }
             return BackendResponse.transientError();
         } catch (IOException e) {
-            Logging.m1434e("CctTransportBackend", "Could not make request to the backend", e);
+            Logging.e("CctTransportBackend", "Could not make request to the backend", e);
             return BackendResponse.transientError();
         }
     }
@@ -359,7 +357,7 @@ final class CctTransportBackend implements TransportBackend {
         if (url == null) {
             return null;
         }
-        Logging.m1431d("CctTransportBackend", "Following redirect to: %s", url);
+        Logging.d("CctTransportBackend", "Following redirect to: %s", url);
         return httpRequest.withUrl(httpResponse.redirectUrl);
     }
 

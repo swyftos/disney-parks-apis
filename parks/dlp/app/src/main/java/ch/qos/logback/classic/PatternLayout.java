@@ -1,6 +1,5 @@
 package ch.qos.logback.classic;
 
-import androidx.core.app.NotificationCompat;
 import ch.qos.logback.classic.pattern.CallerDataConverter;
 import ch.qos.logback.classic.pattern.ClassOfCallerConverter;
 import ch.qos.logback.classic.pattern.ContextNameConverter;
@@ -24,14 +23,13 @@ import ch.qos.logback.classic.pattern.RootCauseFirstThrowableProxyConverter;
 import ch.qos.logback.classic.pattern.ThreadConverter;
 import ch.qos.logback.classic.pattern.ThrowableProxyConverter;
 import ch.qos.logback.classic.spi.ILoggingEvent;
+import ch.qos.logback.core.joran.action.Action;
 import ch.qos.logback.core.pattern.PatternLayoutBase;
 import ch.qos.logback.core.pattern.parser.Parser;
-import com.facebook.common.callercontext.ContextChain;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class PatternLayout extends PatternLayoutBase<ILoggingEvent> {
     public static final Map<String, String> defaultConverterMap;
 
@@ -45,23 +43,23 @@ public class PatternLayout extends PatternLayoutBase<ILoggingEvent> {
         map.put("relative", RelativeTimeConverter.class.getName());
         map.put("level", LevelConverter.class.getName());
         map.put("le", LevelConverter.class.getName());
-        map.put(ContextChain.TAG_PRODUCT, LevelConverter.class.getName());
+        map.put("p", LevelConverter.class.getName());
         map.put("t", ThreadConverter.class.getName());
         map.put("thread", ThreadConverter.class.getName());
         map.put("lo", LoggerConverter.class.getName());
         map.put("logger", LoggerConverter.class.getName());
         map.put("c", LoggerConverter.class.getName());
         map.put("m", MessageConverter.class.getName());
-        map.put(NotificationCompat.CATEGORY_MESSAGE, MessageConverter.class.getName());
+        map.put("msg", MessageConverter.class.getName());
         map.put("message", MessageConverter.class.getName());
         map.put("C", ClassOfCallerConverter.class.getName());
         map.put("class", ClassOfCallerConverter.class.getName());
         map.put("M", MethodOfCallerConverter.class.getName());
-        map.put(TCEventPropertiesNames.TCE_METHOD, MethodOfCallerConverter.class.getName());
+        map.put("method", MethodOfCallerConverter.class.getName());
         map.put("L", LineOfCallerConverter.class.getName());
         map.put("line", LineOfCallerConverter.class.getName());
         map.put("F", FileOfCallerConverter.class.getName());
-        map.put("file", FileOfCallerConverter.class.getName());
+        map.put(Action.FILE_ATTRIBUTE, FileOfCallerConverter.class.getName());
         map.put("X", MDCConverter.class.getName());
         map.put("mdc", MDCConverter.class.getName());
         map.put("ex", ThrowableProxyConverter.class.getName());

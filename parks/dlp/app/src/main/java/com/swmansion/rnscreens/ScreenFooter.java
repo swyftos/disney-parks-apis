@@ -7,11 +7,8 @@ import android.view.ViewParent;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsAnimationCompat;
 import androidx.core.view.WindowInsetsCompat;
-import com.dlp.BluetoothManager;
 import com.facebook.react.bridge.ReactContext;
-import com.facebook.react.uimanager.ViewProps;
 import com.facebook.react.views.view.ReactViewGroup;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.math.MathUtils;
 import com.swmansion.rnscreens.bottomsheet.SheetUtils;
@@ -21,8 +18,8 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.SourceDebugExtension;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes4.dex */
-@Metadata(m1835d1 = {"\u0000L\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0007\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0002\b\u0006\n\u0002\b\u0013*\u0002\".\b\u0007\u0018\u0000 ?2\u00020\u0001:\u0001?B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\b\u0010$\u001a\u00020\u0012H\u0002J\u000e\u0010%\u001a\b\u0012\u0004\u0012\u00020\u00120\u0016H\u0002J0\u0010&\u001a\u00020'2\u0006\u0010(\u001a\u00020\f2\u0006\u0010)\u001a\u00020\t2\u0006\u0010*\u001a\u00020\t2\u0006\u0010+\u001a\u00020\t2\u0006\u0010,\u001a\u00020\tH\u0014J\u0014\u00100\u001a\u00020'2\f\u00101\u001a\b\u0012\u0004\u0012\u00020\u00120\u0016J\u0014\u00102\u001a\u00020'2\f\u00101\u001a\b\u0012\u0004\u0012\u00020\u00120\u0016J\b\u00103\u001a\u00020'H\u0014J\b\u00104\u001a\u00020'H\u0014J\u0010\u00105\u001a\u00020\t2\u0006\u00106\u001a\u00020\tH\u0002J\u0010\u00107\u001a\u00020\t2\u0006\u00108\u001a\u00020\u000eH\u0002J6\u00109\u001a\u00020'2\u0006\u0010(\u001a\u00020\f2\u0006\u0010)\u001a\u00020\t2\u0006\u0010*\u001a\u00020\t2\u0006\u0010+\u001a\u00020\t2\u0006\u0010,\u001a\u00020\t2\u0006\u0010:\u001a\u00020\tJ(\u0010;\u001a\u00020'2\u0006\u0010:\u001a\u00020\t2\u0006\u0010<\u001a\u00020\t2\u0006\u0010=\u001a\u00020\t2\b\b\u0002\u0010>\u001a\u00020\tR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u000e\u0010\b\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010\u0011\u001a\u0004\u0018\u00010\u00128BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u0013\u0010\u0014R\u001c\u0010\u0015\u001a\n\u0012\u0004\u0012\u00020\u0012\u0018\u00010\u00168BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u0017\u0010\u0018R\u0014\u0010\u0019\u001a\u00020\f8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u001a\u0010\u001bR\u0014\u0010\u001c\u001a\u00020\t8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u001d\u0010\u001eR\u0014\u0010\u001f\u001a\u00020\t8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b \u0010\u001eR\u0010\u0010!\u001a\u00020\"X\u0082\u0004¢\u0006\u0004\n\u0002\u0010#R\u0010\u0010-\u001a\u00020.X\u0082\u000e¢\u0006\u0004\n\u0002\u0010/¨\u0006@"}, m1836d2 = {"Lcom/swmansion/rnscreens/ScreenFooter;", "Lcom/facebook/react/views/view/ReactViewGroup;", "reactContext", "Lcom/facebook/react/bridge/ReactContext;", "<init>", "(Lcom/facebook/react/bridge/ReactContext;)V", "getReactContext", "()Lcom/facebook/react/bridge/ReactContext;", "lastContainerHeight", "", "lastStableSheetState", "isAnimationControlledByKeyboard", "", "lastSlideOffset", "", "lastBottomInset", "isCallbackRegistered", "screenParent", "Lcom/swmansion/rnscreens/Screen;", "getScreenParent", "()Lcom/swmansion/rnscreens/Screen;", "sheetBehavior", "Lcom/google/android/material/bottomsheet/BottomSheetBehavior;", "getSheetBehavior", "()Lcom/google/android/material/bottomsheet/BottomSheetBehavior;", "hasReceivedInitialLayoutFromParent", "getHasReceivedInitialLayoutFromParent", "()Z", "reactHeight", "getReactHeight", "()I", "reactWidth", "getReactWidth", "insetsAnimation", "com/swmansion/rnscreens/ScreenFooter$insetsAnimation$1", "Lcom/swmansion/rnscreens/ScreenFooter$insetsAnimation$1;", "requireScreenParent", "requireSheetBehavior", "onLayout", "", "changed", ViewProps.LEFT, ViewProps.TOP, ViewProps.RIGHT, ViewProps.BOTTOM, "footerCallback", "com/swmansion/rnscreens/ScreenFooter$footerCallback$1", "Lcom/swmansion/rnscreens/ScreenFooter$footerCallback$1;", "registerWithSheetBehavior", "behavior", "unregisterWithSheetBehavior", "onAttachedToWindow", "onDetachedFromWindow", "sheetTopInStableState", BluetoothManager.BLE_STATUS_PARAM, "sheetTopWhileDragging", "slideOffset", "onParentLayout", "containerHeight", "layoutFooterOnYAxis", "footerHeight", "sheetTop", "bottomInset", "Companion", "react-native-screens_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
+@Metadata(d1 = {"\u0000L\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0007\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0002\b\u0006\n\u0002\b\u0013*\u0002\".\b\u0007\u0018\u0000 ?2\u00020\u0001:\u0001?B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\b\u0010$\u001a\u00020\u0012H\u0002J\u000e\u0010%\u001a\b\u0012\u0004\u0012\u00020\u00120\u0016H\u0002J0\u0010&\u001a\u00020'2\u0006\u0010(\u001a\u00020\f2\u0006\u0010)\u001a\u00020\t2\u0006\u0010*\u001a\u00020\t2\u0006\u0010+\u001a\u00020\t2\u0006\u0010,\u001a\u00020\tH\u0014J\u0014\u00100\u001a\u00020'2\f\u00101\u001a\b\u0012\u0004\u0012\u00020\u00120\u0016J\u0014\u00102\u001a\u00020'2\f\u00101\u001a\b\u0012\u0004\u0012\u00020\u00120\u0016J\b\u00103\u001a\u00020'H\u0014J\b\u00104\u001a\u00020'H\u0014J\u0010\u00105\u001a\u00020\t2\u0006\u00106\u001a\u00020\tH\u0002J\u0010\u00107\u001a\u00020\t2\u0006\u00108\u001a\u00020\u000eH\u0002J6\u00109\u001a\u00020'2\u0006\u0010(\u001a\u00020\f2\u0006\u0010)\u001a\u00020\t2\u0006\u0010*\u001a\u00020\t2\u0006\u0010+\u001a\u00020\t2\u0006\u0010,\u001a\u00020\t2\u0006\u0010:\u001a\u00020\tJ(\u0010;\u001a\u00020'2\u0006\u0010:\u001a\u00020\t2\u0006\u0010<\u001a\u00020\t2\u0006\u0010=\u001a\u00020\t2\b\b\u0002\u0010>\u001a\u00020\tR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u000e\u0010\b\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010\u0011\u001a\u0004\u0018\u00010\u00128BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u0013\u0010\u0014R\u001c\u0010\u0015\u001a\n\u0012\u0004\u0012\u00020\u0012\u0018\u00010\u00168BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u0017\u0010\u0018R\u0014\u0010\u0019\u001a\u00020\f8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u001a\u0010\u001bR\u0014\u0010\u001c\u001a\u00020\t8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u001d\u0010\u001eR\u0014\u0010\u001f\u001a\u00020\t8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b \u0010\u001eR\u0010\u0010!\u001a\u00020\"X\u0082\u0004¢\u0006\u0004\n\u0002\u0010#R\u0010\u0010-\u001a\u00020.X\u0082\u000e¢\u0006\u0004\n\u0002\u0010/¨\u0006@"}, d2 = {"Lcom/swmansion/rnscreens/ScreenFooter;", "Lcom/facebook/react/views/view/ReactViewGroup;", "reactContext", "Lcom/facebook/react/bridge/ReactContext;", "<init>", "(Lcom/facebook/react/bridge/ReactContext;)V", "getReactContext", "()Lcom/facebook/react/bridge/ReactContext;", "lastContainerHeight", "", "lastStableSheetState", "isAnimationControlledByKeyboard", "", "lastSlideOffset", "", "lastBottomInset", "isCallbackRegistered", "screenParent", "Lcom/swmansion/rnscreens/Screen;", "getScreenParent", "()Lcom/swmansion/rnscreens/Screen;", "sheetBehavior", "Lcom/google/android/material/bottomsheet/BottomSheetBehavior;", "getSheetBehavior", "()Lcom/google/android/material/bottomsheet/BottomSheetBehavior;", "hasReceivedInitialLayoutFromParent", "getHasReceivedInitialLayoutFromParent", "()Z", "reactHeight", "getReactHeight", "()I", "reactWidth", "getReactWidth", "insetsAnimation", "com/swmansion/rnscreens/ScreenFooter$insetsAnimation$1", "Lcom/swmansion/rnscreens/ScreenFooter$insetsAnimation$1;", "requireScreenParent", "requireSheetBehavior", "onLayout", "", "changed", "left", "top", "right", "bottom", "footerCallback", "com/swmansion/rnscreens/ScreenFooter$footerCallback$1", "Lcom/swmansion/rnscreens/ScreenFooter$footerCallback$1;", "registerWithSheetBehavior", "behavior", "unregisterWithSheetBehavior", "onAttachedToWindow", "onDetachedFromWindow", "sheetTopInStableState", "state", "sheetTopWhileDragging", "slideOffset", "onParentLayout", "containerHeight", "layoutFooterOnYAxis", "footerHeight", "sheetTop", "bottomInset", "Companion", "react-native-screens_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
 @SuppressLint({"ViewConstructor"})
 @SourceDebugExtension({"SMAP\nScreenFooter.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ScreenFooter.kt\ncom/swmansion/rnscreens/ScreenFooter\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,300:1\n1#2:301\n*E\n"})
 public final class ScreenFooter extends ReactViewGroup {
@@ -63,7 +60,6 @@ public final class ScreenFooter extends ReactViewGroup {
                 super(0);
             }
 
-            @Override // androidx.core.view.WindowInsetsAnimationCompat.Callback
             public WindowInsetsAnimationCompat.BoundsCompat onStart(WindowInsetsAnimationCompat animation, WindowInsetsAnimationCompat.BoundsCompat bounds) {
                 Intrinsics.checkNotNullParameter(animation, "animation");
                 Intrinsics.checkNotNullParameter(bounds, "bounds");
@@ -73,7 +69,6 @@ public final class ScreenFooter extends ReactViewGroup {
                 return boundsCompatOnStart;
             }
 
-            @Override // androidx.core.view.WindowInsetsAnimationCompat.Callback
             public WindowInsetsCompat onProgress(WindowInsetsCompat insets, List<WindowInsetsAnimationCompat> runningAnimations) {
                 Intrinsics.checkNotNullParameter(insets, "insets");
                 Intrinsics.checkNotNullParameter(runningAnimations, "runningAnimations");
@@ -86,7 +81,6 @@ public final class ScreenFooter extends ReactViewGroup {
                 return insets;
             }
 
-            @Override // androidx.core.view.WindowInsetsAnimationCompat.Callback
             public void onEnd(WindowInsetsAnimationCompat animation) {
                 Intrinsics.checkNotNullParameter(animation, "animation");
                 this.this$0.isAnimationControlledByKeyboard = false;
@@ -99,7 +93,7 @@ public final class ScreenFooter extends ReactViewGroup {
         }
         View decorView = currentActivity.getWindow().getDecorView();
         Intrinsics.checkNotNullExpressionValue(decorView, "getDecorView(...)");
-        ViewCompat.setWindowInsetsAnimationCallback(decorView, r0);
+        ViewCompat.setWindowInsetsAnimationCallback(decorView, (WindowInsetsAnimationCompat.Callback) r0);
         this.footerCallback = new BottomSheetBehavior.BottomSheetCallback() { // from class: com.swmansion.rnscreens.ScreenFooter$footerCallback$1
             @Override // com.google.android.material.bottomsheet.BottomSheetBehavior.BottomSheetCallback
             public void onStateChanged(View bottomSheet, int newState) {
@@ -116,7 +110,7 @@ public final class ScreenFooter extends ReactViewGroup {
             @Override // com.google.android.material.bottomsheet.BottomSheetBehavior.BottomSheetCallback
             public void onSlide(View bottomSheet, float slideOffset) {
                 Intrinsics.checkNotNullParameter(bottomSheet, "bottomSheet");
-                this.this$0.lastSlideOffset = Math.max(slideOffset, BitmapDescriptorFactory.HUE_RED);
+                this.this$0.lastSlideOffset = Math.max(slideOffset, 0.0f);
                 if (this.this$0.isAnimationControlledByKeyboard) {
                     return;
                 }
@@ -129,6 +123,7 @@ public final class ScreenFooter extends ReactViewGroup {
         };
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private final Screen getScreenParent() {
         ViewParent parent = getParent();
         if (parent instanceof Screen) {
@@ -146,10 +141,12 @@ public final class ScreenFooter extends ReactViewGroup {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Multi-variable type inference failed */
     public final int getReactHeight() {
         return getMeasuredHeight();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private final int getReactWidth() {
         return getMeasuredWidth();
     }
@@ -170,7 +167,6 @@ public final class ScreenFooter extends ReactViewGroup {
         throw new IllegalArgumentException("Required value was null.");
     }
 
-    @Override // com.facebook.react.views.view.ReactViewGroup, android.view.ViewGroup, android.view.View
     protected void onLayout(boolean changed, int left, int top, int right, int bottom) {
         super.onLayout(changed, left, top, right, bottom);
         if (getHasReceivedInitialLayoutFromParent()) {
@@ -195,7 +191,6 @@ public final class ScreenFooter extends ReactViewGroup {
         }
     }
 
-    @Override // com.facebook.react.views.view.ReactViewGroup, android.view.ViewGroup, android.view.View
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         BottomSheetBehavior<Screen> sheetBehavior = getSheetBehavior();
@@ -204,9 +199,9 @@ public final class ScreenFooter extends ReactViewGroup {
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
+        super/*android.view.View*/.onDetachedFromWindow();
         BottomSheetBehavior<Screen> sheetBehavior = getSheetBehavior();
         if (sheetBehavior != null) {
             unregisterWithSheetBehavior(sheetBehavior);
@@ -249,6 +244,7 @@ public final class ScreenFooter extends ReactViewGroup {
         screenFooter.layoutFooterOnYAxis(i, i2, i3, i4);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public final void layoutFooterOnYAxis(int containerHeight, int footerHeight, int sheetTop, int bottomInset) {
         int iMax = ((containerHeight - footerHeight) - sheetTop) - Math.max(bottomInset, 0);
         int reactHeight = getReactHeight();

@@ -1,14 +1,12 @@
 package com.google.protobuf;
 
-import androidx.media3.exoplayer.analytics.AnalyticsListener;
-import androidx.media3.extractor.p007ts.PsExtractor;
-import com.contentsquare.android.api.Currencies;
 import com.google.common.base.Ascii;
+import com.google.mlkit.vision.barcode.common.Barcode;
 import java.nio.ByteBuffer;
 import java.nio.charset.Charset;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class Utf8 {
     private static final Processor processor;
 
@@ -273,7 +271,7 @@ abstract class Utf8 {
                     b = b6;
                     i4 = i7;
                 }
-                if (b5 <= -65 && (((b2 << Ascii.f3525FS) + (b5 + 112)) >> 30) == 0 && b <= -65) {
+                if (b5 <= -65 && (((b2 << Ascii.FS) + (b5 + 112)) >> 30) == 0 && b <= -65) {
                     i2 = i4 + 1;
                 }
                 return -1;
@@ -304,7 +302,7 @@ abstract class Utf8 {
                         }
                         int i4 = iEstimateConsecutiveAscii + 2;
                         byte b2 = byteBuffer.get(i3);
-                        if (b2 <= -65 && (((b << Ascii.f3525FS) + (b2 + 112)) >> 30) == 0) {
+                        if (b2 <= -65 && (((b << Ascii.FS) + (b2 + 112)) >> 30) == 0) {
                             int i5 = iEstimateConsecutiveAscii + 3;
                             if (byteBuffer.get(i4) <= -65) {
                                 iEstimateConsecutiveAscii += 4;
@@ -441,7 +439,7 @@ abstract class Utf8 {
                     int i2 = iPosition + 1;
                     try {
                         byteBuffer.put(iPosition, (byte) ((cCharAt2 >>> 6) | 192));
-                        byteBuffer.put(i2, (byte) ((cCharAt2 & '?') | 128));
+                        byteBuffer.put(i2, (byte) ((cCharAt2 & '?') | Barcode.FORMAT_ITF));
                         iPosition = i2;
                     } catch (IndexOutOfBoundsException unused2) {
                         iPosition = i2;
@@ -450,8 +448,8 @@ abstract class Utf8 {
                     int i3 = iPosition + 1;
                     byteBuffer.put(iPosition, (byte) ((cCharAt2 >>> '\f') | 224));
                     iPosition += 2;
-                    byteBuffer.put(i3, (byte) (((cCharAt2 >>> 6) & 63) | 128));
-                    byteBuffer.put(iPosition, (byte) ((cCharAt2 & '?') | 128));
+                    byteBuffer.put(i3, (byte) (((cCharAt2 >>> 6) & 63) | Barcode.FORMAT_ITF));
+                    byteBuffer.put(iPosition, (byte) ((cCharAt2 & '?') | Barcode.FORMAT_ITF));
                 } else {
                     int i4 = i + 1;
                     if (i4 != length) {
@@ -461,13 +459,13 @@ abstract class Utf8 {
                                 int codePoint = Character.toCodePoint(cCharAt2, cCharAt3);
                                 int i5 = iPosition + 1;
                                 try {
-                                    byteBuffer.put(iPosition, (byte) ((codePoint >>> 18) | PsExtractor.VIDEO_STREAM_MASK));
+                                    byteBuffer.put(iPosition, (byte) ((codePoint >>> 18) | 240));
                                     int i6 = iPosition + 2;
                                     try {
-                                        byteBuffer.put(i5, (byte) (((codePoint >>> 12) & 63) | 128));
+                                        byteBuffer.put(i5, (byte) (((codePoint >>> 12) & 63) | Barcode.FORMAT_ITF));
                                         iPosition += 3;
-                                        byteBuffer.put(i6, (byte) (((codePoint >>> 6) & 63) | 128));
-                                        byteBuffer.put(iPosition, (byte) ((codePoint & 63) | 128));
+                                        byteBuffer.put(i6, (byte) (((codePoint >>> 6) & 63) | Barcode.FORMAT_ITF));
+                                        byteBuffer.put(iPosition, (byte) ((codePoint & 63) | Barcode.FORMAT_ITF));
                                         i = i4;
                                     } catch (IndexOutOfBoundsException unused3) {
                                         i = i4;
@@ -566,7 +564,7 @@ abstract class Utf8 {
                     b = b6;
                     i4 = i7;
                 }
-                if (b5 <= -65 && (((b2 << Ascii.f3525FS) + (b5 + 112)) >> 30) == 0 && b <= -65) {
+                if (b5 <= -65 && (((b2 << Ascii.FS) + (b5 + 112)) >> 30) == 0 && b <= -65) {
                     i2 = i4 + 1;
                 }
                 return -1;
@@ -673,9 +671,9 @@ abstract class Utf8 {
                     i7++;
                 } else if (cCharAt2 < 2048 && i7 <= i5 - 2) {
                     int i8 = i7 + 1;
-                    bArr[i7] = (byte) ((cCharAt2 >>> 6) | Currencies.XDR);
+                    bArr[i7] = (byte) ((cCharAt2 >>> 6) | 960);
                     i7 += 2;
-                    bArr[i8] = (byte) ((cCharAt2 & '?') | 128);
+                    bArr[i8] = (byte) ((cCharAt2 & '?') | Barcode.FORMAT_ITF);
                 } else {
                     if ((cCharAt2 >= 55296 && 57343 >= cCharAt2) || i7 > i5 - 3) {
                         if (i7 <= i5 - 4) {
@@ -684,12 +682,12 @@ abstract class Utf8 {
                                 char cCharAt3 = str.charAt(i9);
                                 if (Character.isSurrogatePair(cCharAt2, cCharAt3)) {
                                     int codePoint = Character.toCodePoint(cCharAt2, cCharAt3);
-                                    bArr[i7] = (byte) ((codePoint >>> 18) | PsExtractor.VIDEO_STREAM_MASK);
-                                    bArr[i7 + 1] = (byte) (((codePoint >>> 12) & 63) | 128);
+                                    bArr[i7] = (byte) ((codePoint >>> 18) | 240);
+                                    bArr[i7 + 1] = (byte) (((codePoint >>> 12) & 63) | Barcode.FORMAT_ITF);
                                     int i10 = i7 + 3;
-                                    bArr[i7 + 2] = (byte) (((codePoint >>> 6) & 63) | 128);
+                                    bArr[i7 + 2] = (byte) (((codePoint >>> 6) & 63) | Barcode.FORMAT_ITF);
                                     i7 += 4;
-                                    bArr[i10] = (byte) ((codePoint & 63) | 128);
+                                    bArr[i10] = (byte) ((codePoint & 63) | Barcode.FORMAT_ITF);
                                     i6 = i9;
                                 } else {
                                     i6 = i9;
@@ -702,11 +700,11 @@ abstract class Utf8 {
                         }
                         throw new ArrayIndexOutOfBoundsException("Failed writing " + cCharAt2 + " at index " + i7);
                     }
-                    bArr[i7] = (byte) ((cCharAt2 >>> '\f') | Currencies.MUR);
+                    bArr[i7] = (byte) ((cCharAt2 >>> '\f') | 480);
                     int i11 = i7 + 2;
-                    bArr[i7 + 1] = (byte) (((cCharAt2 >>> 6) & 63) | 128);
+                    bArr[i7 + 1] = (byte) (((cCharAt2 >>> 6) & 63) | Barcode.FORMAT_ITF);
                     i7 += 3;
-                    bArr[i11] = (byte) ((cCharAt2 & '?') | 128);
+                    bArr[i11] = (byte) ((cCharAt2 & '?') | Barcode.FORMAT_ITF);
                 }
                 i6++;
             }
@@ -750,7 +748,7 @@ abstract class Utf8 {
                         }
                         int i4 = i + 2;
                         byte b2 = bArr[i3];
-                        if (b2 <= -65 && (((b << Ascii.f3525FS) + (b2 + 112)) >> 30) == 0) {
+                        if (b2 <= -65 && (((b << Ascii.FS) + (b2 + 112)) >> 30) == 0) {
                             int i5 = i + 3;
                             if (bArr[i4] <= -65) {
                                 i += 4;
@@ -855,7 +853,7 @@ abstract class Utf8 {
                     }
                     j2 = j7;
                 }
-                if (b4 <= -65 && (((b2 << Ascii.f3525FS) + (b4 + 112)) >> 30) == 0 && b <= -65) {
+                if (b4 <= -65 && (((b2 << Ascii.FS) + (b4 + 112)) >> 30) == 0 && b <= -65) {
                     j = j2 + 1;
                 }
                 return -1;
@@ -933,7 +931,7 @@ abstract class Utf8 {
                     }
                     jAddressOffset = j6;
                 }
-                if (b4 <= -65 && (((b2 << Ascii.f3525FS) + (b4 + 112)) >> 30) == 0 && b <= -65) {
+                if (b4 <= -65 && (((b2 << Ascii.FS) + (b4 + 112)) >> 30) == 0 && b <= -65) {
                     j = jAddressOffset + 1;
                 }
                 return -1;
@@ -946,7 +944,7 @@ abstract class Utf8 {
         String decodeUtf8(byte[] bArr, int i, int i2) throws InvalidProtocolBufferException {
             Charset charset = Internal.UTF_8;
             String str = new String(bArr, i, i2, charset);
-            if (str.indexOf(okio.Utf8.REPLACEMENT_CODE_POINT) >= 0 && !Arrays.equals(str.getBytes(charset), Arrays.copyOfRange(bArr, i, i2 + i))) {
+            if (str.indexOf(65533) >= 0 && !Arrays.equals(str.getBytes(charset), Arrays.copyOfRange(bArr, i, i2 + i))) {
                 throw InvalidProtocolBufferException.invalidUtf8();
             }
             return str;
@@ -1061,12 +1059,12 @@ abstract class Utf8 {
                                     if (Character.isSurrogatePair(cCharAt2, cCharAt3)) {
                                         int codePoint = Character.toCodePoint(cCharAt2, cCharAt3);
                                         j2 = 1;
-                                        UnsafeUtil.putByte(bArr, j3, (byte) ((codePoint >>> 18) | PsExtractor.VIDEO_STREAM_MASK));
-                                        UnsafeUtil.putByte(bArr, j3 + 1, (byte) (((codePoint >>> 12) & 63) | 128));
+                                        UnsafeUtil.putByte(bArr, j3, (byte) ((codePoint >>> 18) | 240));
+                                        UnsafeUtil.putByte(bArr, j3 + 1, (byte) (((codePoint >>> 12) & 63) | Barcode.FORMAT_ITF));
                                         long j5 = j3 + 3;
-                                        UnsafeUtil.putByte(bArr, j3 + 2, (byte) (((codePoint >>> 6) & 63) | 128));
+                                        UnsafeUtil.putByte(bArr, j3 + 2, (byte) (((codePoint >>> 6) & 63) | Barcode.FORMAT_ITF));
                                         j3 += 4;
-                                        UnsafeUtil.putByte(bArr, j5, (byte) ((codePoint & 63) | 128));
+                                        UnsafeUtil.putByte(bArr, j5, (byte) ((codePoint & 63) | Barcode.FORMAT_ITF));
                                         i4 = i5;
                                     } else {
                                         i4 = i5;
@@ -1079,18 +1077,18 @@ abstract class Utf8 {
                             }
                             throw new ArrayIndexOutOfBoundsException(str3 + cCharAt2 + str2 + j3);
                         }
-                        UnsafeUtil.putByte(bArr, j3, (byte) ((cCharAt2 >>> '\f') | Currencies.MUR));
+                        UnsafeUtil.putByte(bArr, j3, (byte) ((cCharAt2 >>> '\f') | 480));
                         long j6 = j3 + 2;
-                        UnsafeUtil.putByte(bArr, j3 + 1, (byte) (((cCharAt2 >>> 6) & 63) | 128));
+                        UnsafeUtil.putByte(bArr, j3 + 1, (byte) (((cCharAt2 >>> 6) & 63) | Barcode.FORMAT_ITF));
                         j3 += 3;
-                        UnsafeUtil.putByte(bArr, j6, (byte) ((cCharAt2 & '?') | 128));
+                        UnsafeUtil.putByte(bArr, j6, (byte) ((cCharAt2 & '?') | Barcode.FORMAT_ITF));
                     } else {
                         str2 = str4;
                         str3 = str5;
                         long j7 = j3 + j;
-                        UnsafeUtil.putByte(bArr, j3, (byte) ((cCharAt2 >>> 6) | Currencies.XDR));
+                        UnsafeUtil.putByte(bArr, j3, (byte) ((cCharAt2 >>> 6) | 960));
                         j3 += 2;
-                        UnsafeUtil.putByte(bArr, j7, (byte) ((cCharAt2 & '?') | 128));
+                        UnsafeUtil.putByte(bArr, j7, (byte) ((cCharAt2 & '?') | Barcode.FORMAT_ITF));
                     }
                     j2 = 1;
                 } else {
@@ -1152,13 +1150,13 @@ abstract class Utf8 {
                                     char cCharAt3 = str.charAt(i2);
                                     if (Character.isSurrogatePair(cCharAt2, cCharAt3)) {
                                         int codePoint = Character.toCodePoint(cCharAt2, cCharAt3);
-                                        UnsafeUtil.putByte(jPosition, (byte) ((codePoint >>> 18) | PsExtractor.VIDEO_STREAM_MASK));
+                                        UnsafeUtil.putByte(jPosition, (byte) ((codePoint >>> 18) | 240));
                                         c2 = 128;
-                                        UnsafeUtil.putByte(jPosition + 1, (byte) (((codePoint >>> 12) & 63) | 128));
+                                        UnsafeUtil.putByte(jPosition + 1, (byte) (((codePoint >>> 12) & 63) | Barcode.FORMAT_ITF));
                                         long j3 = jPosition + 3;
-                                        UnsafeUtil.putByte(jPosition + 2, (byte) (((codePoint >>> 6) & 63) | 128));
+                                        UnsafeUtil.putByte(jPosition + 2, (byte) (((codePoint >>> 6) & 63) | Barcode.FORMAT_ITF));
                                         jPosition += 4;
-                                        UnsafeUtil.putByte(j3, (byte) ((codePoint & 63) | 128));
+                                        UnsafeUtil.putByte(j3, (byte) ((codePoint & 63) | Barcode.FORMAT_ITF));
                                     } else {
                                         i3 = i2;
                                     }
@@ -1171,17 +1169,17 @@ abstract class Utf8 {
                             throw new UnpairedSurrogateException(i3, length);
                         }
                         long j4 = jPosition + j;
-                        UnsafeUtil.putByte(jPosition, (byte) ((cCharAt2 >>> '\f') | Currencies.MUR));
+                        UnsafeUtil.putByte(jPosition, (byte) ((cCharAt2 >>> '\f') | 480));
                         long j5 = jPosition + 2;
-                        UnsafeUtil.putByte(j4, (byte) (((cCharAt2 >>> 6) & 63) | 128));
+                        UnsafeUtil.putByte(j4, (byte) (((cCharAt2 >>> 6) & 63) | Barcode.FORMAT_ITF));
                         jPosition += 3;
-                        UnsafeUtil.putByte(j5, (byte) ((cCharAt2 & '?') | 128));
+                        UnsafeUtil.putByte(j5, (byte) ((cCharAt2 & '?') | Barcode.FORMAT_ITF));
                     } else {
                         j2 = jAddressOffset;
                         long j6 = jPosition + j;
-                        UnsafeUtil.putByte(jPosition, (byte) ((cCharAt2 >>> 6) | Currencies.XDR));
+                        UnsafeUtil.putByte(jPosition, (byte) ((cCharAt2 >>> 6) | 960));
                         jPosition += 2;
-                        UnsafeUtil.putByte(j6, (byte) ((cCharAt2 & '?') | 128));
+                        UnsafeUtil.putByte(j6, (byte) ((cCharAt2 & '?') | Barcode.FORMAT_ITF));
                     }
                     i2 = i3;
                     c2 = 128;
@@ -1295,7 +1293,7 @@ abstract class Utf8 {
                     i2 -= 4;
                     long j5 = 1 + j2;
                     byte b2 = UnsafeUtil.getByte(bArr, j2);
-                    if (b2 <= -65 && (((b << Ascii.f3525FS) + (b2 + 112)) >> 30) == 0) {
+                    if (b2 <= -65 && (((b << Ascii.FS) + (b2 + 112)) >> 30) == 0) {
                         long j6 = 2 + j2;
                         if (UnsafeUtil.getByte(bArr, j5) <= -65) {
                             j2 += 3;
@@ -1360,7 +1358,7 @@ abstract class Utf8 {
                     i2 -= 4;
                     long j5 = 1 + j2;
                     byte b2 = UnsafeUtil.getByte(j2);
-                    if (b2 <= -65 && (((b << Ascii.f3525FS) + (b2 + 112)) >> 30) == 0) {
+                    if (b2 <= -65 && (((b << Ascii.FS) + (b2 + 112)) >> 30) == 0) {
                         long j6 = 2 + j2;
                         if (UnsafeUtil.getByte(j5) <= -65) {
                             j2 += 3;
@@ -1414,7 +1412,7 @@ abstract class Utf8 {
 
     private static class DecodeUtil {
         private static char highSurrogate(int i) {
-            return (char) ((i >>> 10) + okio.Utf8.HIGH_SURROGATE_HEADER);
+            return (char) ((i >>> 10) + 55232);
         }
 
         private static boolean isNotTrailingByte(byte b) {
@@ -1437,11 +1435,11 @@ abstract class Utf8 {
         }
 
         private static char lowSurrogate(int i) {
-            return (char) ((i & AnalyticsListener.EVENT_DRM_KEYS_LOADED) + 56320);
+            return (char) ((i & 1023) + 56320);
         }
 
         private static int trailingByteValue(byte b) {
-            return b & okio.Utf8.REPLACEMENT_BYTE;
+            return b & 63;
         }
 
         /* JADX INFO: Access modifiers changed from: private */
@@ -1454,7 +1452,7 @@ abstract class Utf8 {
             if (b < -62 || isNotTrailingByte(b2)) {
                 throw InvalidProtocolBufferException.invalidUtf8();
             }
-            cArr[i] = (char) (((b & Ascii.f3534US) << 6) | trailingByteValue(b2));
+            cArr[i] = (char) (((b & Ascii.US) << 6) | trailingByteValue(b2));
         }
 
         /* JADX INFO: Access modifiers changed from: private */
@@ -1462,12 +1460,12 @@ abstract class Utf8 {
             if (isNotTrailingByte(b2) || ((b == -32 && b2 < -96) || ((b == -19 && b2 >= -96) || isNotTrailingByte(b3)))) {
                 throw InvalidProtocolBufferException.invalidUtf8();
             }
-            cArr[i] = (char) (((b & Ascii.f3531SI) << 12) | (trailingByteValue(b2) << 6) | trailingByteValue(b3));
+            cArr[i] = (char) (((b & Ascii.SI) << 12) | (trailingByteValue(b2) << 6) | trailingByteValue(b3));
         }
 
         /* JADX INFO: Access modifiers changed from: private */
         public static void handleFourBytes(byte b, byte b2, byte b3, byte b4, char[] cArr, int i) throws InvalidProtocolBufferException {
-            if (isNotTrailingByte(b2) || (((b << Ascii.f3525FS) + (b2 + 112)) >> 30) != 0 || isNotTrailingByte(b3) || isNotTrailingByte(b4)) {
+            if (isNotTrailingByte(b2) || (((b << Ascii.FS) + (b2 + 112)) >> 30) != 0 || isNotTrailingByte(b3) || isNotTrailingByte(b4)) {
                 throw InvalidProtocolBufferException.invalidUtf8();
             }
             int iTrailingByteValue = ((b & 7) << 18) | (trailingByteValue(b2) << 12) | (trailingByteValue(b3) << 6) | trailingByteValue(b4);

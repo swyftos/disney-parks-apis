@@ -67,7 +67,7 @@ import java.util.ArrayList;
 import java.util.List;
 import org.w3c.dom.Node;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class AWSSecurityTokenServiceClient extends AmazonWebServiceClient implements AWSSecurityTokenService {
     private AWSCredentialsProvider awsCredentialsProvider;
     protected final List<Unmarshaller<AmazonServiceException, Node>> exceptionUnmarshallers;

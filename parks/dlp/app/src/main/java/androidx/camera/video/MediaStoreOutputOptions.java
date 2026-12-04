@@ -9,7 +9,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.util.Preconditions;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class MediaStoreOutputOptions extends OutputOptions {
 
     @NonNull
@@ -77,7 +77,7 @@ public final class MediaStoreOutputOptions extends OutputOptions {
         }
 
         public Builder(@NonNull ContentResolver contentResolver, @NonNull Uri uri) {
-            super(new C0307xb232ee01.Builder());
+            super(new AutoValue_MediaStoreOutputOptions_MediaStoreOutputOptionsInternal.Builder());
             Preconditions.checkNotNull(contentResolver, "Content resolver can't be null.");
             Preconditions.checkNotNull(uri, "Collection Uri can't be null.");
             MediaStoreOutputOptionsInternal.Builder builder = (MediaStoreOutputOptionsInternal.Builder) this.mRootInternalBuilder;
@@ -94,7 +94,7 @@ public final class MediaStoreOutputOptions extends OutputOptions {
 
         @NonNull
         /* JADX INFO: renamed from: build, reason: merged with bridge method [inline-methods] */
-        public MediaStoreOutputOptions m2288build() {
+        public MediaStoreOutputOptions m138build() {
             return new MediaStoreOutputOptions(this.mInternalBuilder.build());
         }
     }

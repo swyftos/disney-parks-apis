@@ -5,6 +5,7 @@ import android.content.res.Resources;
 import android.graphics.Typeface;
 import android.os.CancellationSignal;
 import android.util.Log;
+import androidx.constraintlayout.core.motion.utils.TypedValues;
 import androidx.core.content.res.FontResourcesParserCompat;
 import androidx.core.provider.FontsContractCompat;
 import java.io.File;
@@ -13,7 +14,7 @@ import java.lang.reflect.Field;
 import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 abstract class TypefaceCompatBaseImpl {
     private ConcurrentHashMap mFontFamilies = new ConcurrentHashMap();
 
@@ -31,7 +32,7 @@ abstract class TypefaceCompatBaseImpl {
     }
 
     private static Object findBestFont(Object[] objArr, int i, StyleExtractor styleExtractor) {
-        return findBestFont(objArr, (i & 1) == 0 ? 400 : 700, (i & 2) != 0, styleExtractor);
+        return findBestFont(objArr, (i & 1) == 0 ? 400 : TypedValues.TransitionType.TYPE_DURATION, (i & 2) != 0, styleExtractor);
     }
 
     private static Object findBestFont(Object[] objArr, int i, boolean z, StyleExtractor styleExtractor) {

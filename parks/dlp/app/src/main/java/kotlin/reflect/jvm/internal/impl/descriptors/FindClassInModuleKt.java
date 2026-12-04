@@ -17,12 +17,12 @@ import kotlin.sequences.SequencesKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nfindClassInModule.kt\nKotlin\n*S Kotlin\n*F\n+ 1 findClassInModule.kt\norg/jetbrains/kotlin/descriptors/FindClassInModuleKt\n*L\n1#1,66:1\n43#1,2:67\n*S KotlinDebug\n*F\n+ 1 findClassInModule.kt\norg/jetbrains/kotlin/descriptors/FindClassInModuleKt\n*L\n23#1:67,2\n*E\n"})
 public final class FindClassInModuleKt {
     /* JADX INFO: Access modifiers changed from: private */
-    public static final int findNonGenericClassAcrossDependencies$lambda$1(ClassId it) {
-        Intrinsics.checkNotNullParameter(it, "it");
+    public static final int findNonGenericClassAcrossDependencies$lambda$1(ClassId classId) {
+        Intrinsics.checkNotNullParameter(classId, "it");
         return 0;
     }
 
@@ -43,28 +43,23 @@ public final class FindClassInModuleKt {
         Intrinsics.checkNotNullParameter(classId, "classId");
         Intrinsics.checkNotNullParameter(notFoundClasses, "notFoundClasses");
         ClassDescriptor classDescriptorFindClassAcrossModuleDependencies = findClassAcrossModuleDependencies(moduleDescriptor, classId);
-        return classDescriptorFindClassAcrossModuleDependencies != null ? classDescriptorFindClassAcrossModuleDependencies : notFoundClasses.getClass(classId, SequencesKt.toList(SequencesKt.map(SequencesKt.generateSequence(classId, new PropertyReference1() { // from class: kotlin.reflect.jvm.internal.impl.descriptors.FindClassInModuleKt$findNonGenericClassAcrossDependencies$typeParametersCount$1
-            @Override // kotlin.jvm.internal.CallableReference
+        return classDescriptorFindClassAcrossModuleDependencies != null ? classDescriptorFindClassAcrossModuleDependencies : notFoundClasses.getClass(classId, SequencesKt.toList(SequencesKt.map(SequencesKt.generateSequence(classId, (Function1<? super ClassId, ? extends ClassId>) new PropertyReference1() { // from class: kotlin.reflect.jvm.internal.impl.descriptors.FindClassInModuleKt$findNonGenericClassAcrossDependencies$typeParametersCount$1
             public KDeclarationContainer getOwner() {
                 return Reflection.getOrCreateKotlinClass(ClassId.class);
             }
 
-            @Override // kotlin.reflect.KProperty1
             public Object get(Object obj) {
                 return ((ClassId) obj).getOuterClassId();
             }
 
-            @Override // kotlin.jvm.internal.CallableReference, kotlin.reflect.KCallable
             public String getName() {
                 return "outerClassId";
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
             public String getSignature() {
                 return "getOuterClassId()Lorg/jetbrains/kotlin/name/ClassId;";
             }
         }), new Function1() { // from class: kotlin.reflect.jvm.internal.impl.descriptors.FindClassInModuleKt$$Lambda$0
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
                 return Integer.valueOf(FindClassInModuleKt.findNonGenericClassAcrossDependencies$lambda$1((ClassId) obj));
             }
@@ -84,7 +79,7 @@ public final class FindClassInModuleKt {
 
     @Nullable
     public static final ClassifierDescriptor findClassifierAcrossModuleDependencies(@NotNull ModuleDescriptor moduleDescriptor, @NotNull ClassId classId) {
-        ClassifierDescriptor classifierDescriptorMo5741getContributedClassifier;
+        ClassifierDescriptor classifierDescriptorMo34getContributedClassifier;
         Intrinsics.checkNotNullParameter(moduleDescriptor, "<this>");
         Intrinsics.checkNotNullParameter(classId, "classId");
         ModuleDescriptor resolutionAnchorIfAny = ResolutionAnchorProviderKt.getResolutionAnchorIfAny(moduleDescriptor);
@@ -93,21 +88,21 @@ public final class FindClassInModuleKt {
             List<Name> listPathSegments = classId.getRelativeClassName().pathSegments();
             Intrinsics.checkNotNullExpressionValue(listPathSegments, "pathSegments(...)");
             MemberScope memberScope = packageViewDescriptor.getMemberScope();
-            Object objFirst = CollectionsKt.first((List<? extends Object>) listPathSegments);
+            Object objFirst = CollectionsKt.first(listPathSegments);
             Intrinsics.checkNotNullExpressionValue(objFirst, "first(...)");
-            classifierDescriptorMo5741getContributedClassifier = memberScope.mo5741getContributedClassifier((Name) objFirst, NoLookupLocation.FROM_DESERIALIZATION);
-            if (classifierDescriptorMo5741getContributedClassifier == null) {
+            classifierDescriptorMo34getContributedClassifier = memberScope.mo34getContributedClassifier((Name) objFirst, NoLookupLocation.FROM_DESERIALIZATION);
+            if (classifierDescriptorMo34getContributedClassifier == null) {
                 return null;
             }
             for (Name name : listPathSegments.subList(1, listPathSegments.size())) {
-                if (!(classifierDescriptorMo5741getContributedClassifier instanceof ClassDescriptor)) {
+                if (!(classifierDescriptorMo34getContributedClassifier instanceof ClassDescriptor)) {
                     return null;
                 }
-                MemberScope unsubstitutedInnerClassesScope = ((ClassDescriptor) classifierDescriptorMo5741getContributedClassifier).getUnsubstitutedInnerClassesScope();
+                MemberScope unsubstitutedInnerClassesScope = ((ClassDescriptor) classifierDescriptorMo34getContributedClassifier).getUnsubstitutedInnerClassesScope();
                 Intrinsics.checkNotNull(name);
-                ClassifierDescriptor classifierDescriptorMo5741getContributedClassifier2 = unsubstitutedInnerClassesScope.mo5741getContributedClassifier(name, NoLookupLocation.FROM_DESERIALIZATION);
-                classifierDescriptorMo5741getContributedClassifier = classifierDescriptorMo5741getContributedClassifier2 instanceof ClassDescriptor ? (ClassDescriptor) classifierDescriptorMo5741getContributedClassifier2 : null;
-                if (classifierDescriptorMo5741getContributedClassifier == null) {
+                ClassifierDescriptor classifierDescriptorMo34getContributedClassifier2 = unsubstitutedInnerClassesScope.mo34getContributedClassifier(name, NoLookupLocation.FROM_DESERIALIZATION);
+                classifierDescriptorMo34getContributedClassifier = classifierDescriptorMo34getContributedClassifier2 instanceof ClassDescriptor ? (ClassDescriptor) classifierDescriptorMo34getContributedClassifier2 : null;
+                if (classifierDescriptorMo34getContributedClassifier == null) {
                     return null;
                 }
             }
@@ -116,50 +111,50 @@ public final class FindClassInModuleKt {
             List<Name> listPathSegments2 = classId.getRelativeClassName().pathSegments();
             Intrinsics.checkNotNullExpressionValue(listPathSegments2, "pathSegments(...)");
             MemberScope memberScope2 = packageViewDescriptor2.getMemberScope();
-            Object objFirst2 = CollectionsKt.first((List<? extends Object>) listPathSegments2);
+            Object objFirst2 = CollectionsKt.first(listPathSegments2);
             Intrinsics.checkNotNullExpressionValue(objFirst2, "first(...)");
-            ClassifierDescriptor classifierDescriptorMo5741getContributedClassifier3 = memberScope2.mo5741getContributedClassifier((Name) objFirst2, NoLookupLocation.FROM_DESERIALIZATION);
-            if (classifierDescriptorMo5741getContributedClassifier3 == null) {
-                classifierDescriptorMo5741getContributedClassifier3 = null;
+            ClassifierDescriptor classifierDescriptorMo34getContributedClassifier3 = memberScope2.mo34getContributedClassifier((Name) objFirst2, NoLookupLocation.FROM_DESERIALIZATION);
+            if (classifierDescriptorMo34getContributedClassifier3 == null) {
+                classifierDescriptorMo34getContributedClassifier3 = null;
                 break;
             }
             for (Name name2 : listPathSegments2.subList(1, listPathSegments2.size())) {
-                if (classifierDescriptorMo5741getContributedClassifier3 instanceof ClassDescriptor) {
-                    MemberScope unsubstitutedInnerClassesScope2 = ((ClassDescriptor) classifierDescriptorMo5741getContributedClassifier3).getUnsubstitutedInnerClassesScope();
+                if (classifierDescriptorMo34getContributedClassifier3 instanceof ClassDescriptor) {
+                    MemberScope unsubstitutedInnerClassesScope2 = ((ClassDescriptor) classifierDescriptorMo34getContributedClassifier3).getUnsubstitutedInnerClassesScope();
                     Intrinsics.checkNotNull(name2);
-                    ClassifierDescriptor classifierDescriptorMo5741getContributedClassifier4 = unsubstitutedInnerClassesScope2.mo5741getContributedClassifier(name2, NoLookupLocation.FROM_DESERIALIZATION);
-                    classifierDescriptorMo5741getContributedClassifier3 = classifierDescriptorMo5741getContributedClassifier4 instanceof ClassDescriptor ? (ClassDescriptor) classifierDescriptorMo5741getContributedClassifier4 : null;
-                    if (classifierDescriptorMo5741getContributedClassifier3 != null) {
+                    ClassifierDescriptor classifierDescriptorMo34getContributedClassifier4 = unsubstitutedInnerClassesScope2.mo34getContributedClassifier(name2, NoLookupLocation.FROM_DESERIALIZATION);
+                    classifierDescriptorMo34getContributedClassifier3 = classifierDescriptorMo34getContributedClassifier4 instanceof ClassDescriptor ? (ClassDescriptor) classifierDescriptorMo34getContributedClassifier4 : null;
+                    if (classifierDescriptorMo34getContributedClassifier3 != null) {
                     }
                 }
-                classifierDescriptorMo5741getContributedClassifier3 = null;
+                classifierDescriptorMo34getContributedClassifier3 = null;
             }
-            if (classifierDescriptorMo5741getContributedClassifier3 != null) {
-                return classifierDescriptorMo5741getContributedClassifier3;
+            if (classifierDescriptorMo34getContributedClassifier3 != null) {
+                return classifierDescriptorMo34getContributedClassifier3;
             }
             PackageViewDescriptor packageViewDescriptor3 = moduleDescriptor.getPackage(classId.getPackageFqName());
             List<Name> listPathSegments3 = classId.getRelativeClassName().pathSegments();
             Intrinsics.checkNotNullExpressionValue(listPathSegments3, "pathSegments(...)");
             MemberScope memberScope3 = packageViewDescriptor3.getMemberScope();
-            Object objFirst3 = CollectionsKt.first((List<? extends Object>) listPathSegments3);
+            Object objFirst3 = CollectionsKt.first(listPathSegments3);
             Intrinsics.checkNotNullExpressionValue(objFirst3, "first(...)");
-            classifierDescriptorMo5741getContributedClassifier = memberScope3.mo5741getContributedClassifier((Name) objFirst3, NoLookupLocation.FROM_DESERIALIZATION);
-            if (classifierDescriptorMo5741getContributedClassifier == null) {
+            classifierDescriptorMo34getContributedClassifier = memberScope3.mo34getContributedClassifier((Name) objFirst3, NoLookupLocation.FROM_DESERIALIZATION);
+            if (classifierDescriptorMo34getContributedClassifier == null) {
                 return null;
             }
             for (Name name3 : listPathSegments3.subList(1, listPathSegments3.size())) {
-                if (!(classifierDescriptorMo5741getContributedClassifier instanceof ClassDescriptor)) {
+                if (!(classifierDescriptorMo34getContributedClassifier instanceof ClassDescriptor)) {
                     return null;
                 }
-                MemberScope unsubstitutedInnerClassesScope3 = ((ClassDescriptor) classifierDescriptorMo5741getContributedClassifier).getUnsubstitutedInnerClassesScope();
+                MemberScope unsubstitutedInnerClassesScope3 = ((ClassDescriptor) classifierDescriptorMo34getContributedClassifier).getUnsubstitutedInnerClassesScope();
                 Intrinsics.checkNotNull(name3);
-                ClassifierDescriptor classifierDescriptorMo5741getContributedClassifier5 = unsubstitutedInnerClassesScope3.mo5741getContributedClassifier(name3, NoLookupLocation.FROM_DESERIALIZATION);
-                classifierDescriptorMo5741getContributedClassifier = classifierDescriptorMo5741getContributedClassifier5 instanceof ClassDescriptor ? (ClassDescriptor) classifierDescriptorMo5741getContributedClassifier5 : null;
-                if (classifierDescriptorMo5741getContributedClassifier == null) {
+                ClassifierDescriptor classifierDescriptorMo34getContributedClassifier5 = unsubstitutedInnerClassesScope3.mo34getContributedClassifier(name3, NoLookupLocation.FROM_DESERIALIZATION);
+                classifierDescriptorMo34getContributedClassifier = classifierDescriptorMo34getContributedClassifier5 instanceof ClassDescriptor ? (ClassDescriptor) classifierDescriptorMo34getContributedClassifier5 : null;
+                if (classifierDescriptorMo34getContributedClassifier == null) {
                     return null;
                 }
             }
         }
-        return classifierDescriptorMo5741getContributedClassifier;
+        return classifierDescriptorMo34getContributedClassifier;
     }
 }

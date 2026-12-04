@@ -4,7 +4,7 @@ import android.view.View;
 import javax.inject.Provider;
 import org.hamcrest.Matcher;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class ViewFinderImpl_Factory implements Provider<ViewFinderImpl> {
     private final Provider rootViewProvider;
     private final Provider viewMatcherProvider;
@@ -22,10 +22,8 @@ public final class ViewFinderImpl_Factory implements Provider<ViewFinderImpl> {
         return new ViewFinderImpl(matcher, provider);
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // javax.inject.Provider
-    /* JADX INFO: renamed from: get */
-    public ViewFinderImpl get2() {
-        return newInstance((Matcher) this.viewMatcherProvider.get2(), this.rootViewProvider);
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public ViewFinderImpl m62get() {
+        return newInstance((Matcher) this.viewMatcherProvider.get(), this.rootViewProvider);
     }
 }

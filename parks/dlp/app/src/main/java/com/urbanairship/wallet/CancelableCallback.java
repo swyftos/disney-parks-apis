@@ -3,7 +3,7 @@ package com.urbanairship.wallet;
 import android.os.Looper;
 import com.urbanairship.CancelableOperation;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 class CancelableCallback extends CancelableOperation {
     private Callback callback;
     private Pass pass;
@@ -14,7 +14,6 @@ class CancelableCallback extends CancelableOperation {
         this.callback = callback;
     }
 
-    @Override // com.urbanairship.CancelableOperation
     protected void onRun() {
         Callback callback = this.callback;
         if (callback != null) {
@@ -27,7 +26,6 @@ class CancelableCallback extends CancelableOperation {
         }
     }
 
-    @Override // com.urbanairship.CancelableOperation
     protected void onCancel() {
         this.callback = null;
         this.pass = null;

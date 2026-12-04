@@ -19,6 +19,7 @@ import com.google.android.gms.common.internal.ClientSettings;
 import com.google.android.gms.common.internal.Preconditions;
 import com.google.android.gms.common.internal.service.Common;
 import com.google.android.gms.common.util.ClientLibraryUtils;
+import com.google.android.gms.location.DeviceOrientationRequest;
 import com.google.errorprone.annotations.ResultIgnorabilityUnspecified;
 import com.google.errorprone.annotations.concurrent.GuardedBy;
 import java.io.FileDescriptor;
@@ -36,7 +37,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.concurrent.locks.Lock;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class zabe extends GoogleApiClient implements zabz {
     zabx zab;
     final Map zac;
@@ -65,7 +66,7 @@ public final class zabe extends GoogleApiClient implements zabz {
 
     public zabe(Context context, Lock lock, Looper looper, ClientSettings clientSettings, GoogleApiAvailability googleApiAvailability, Api.AbstractClientBuilder abstractClientBuilder, Map map, List list, List list2, Map map2, int i, int i2, ArrayList arrayList) {
         this.zaq = true != ClientLibraryUtils.isPackageSide() ? 120000L : 10000L;
-        this.zar = 5000L;
+        this.zar = DeviceOrientationRequest.OUTPUT_PERIOD_FAST;
         this.zad = new HashSet();
         this.zau = new ListenerHolders();
         this.zaw = null;

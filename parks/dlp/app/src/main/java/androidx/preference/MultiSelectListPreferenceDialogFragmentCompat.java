@@ -5,11 +5,12 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
+import ch.qos.logback.core.joran.action.Action;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class MultiSelectListPreferenceDialogFragmentCompat extends PreferenceDialogFragmentCompat {
     CharSequence[] mEntries;
     CharSequence[] mEntryValues;
@@ -20,12 +21,12 @@ public class MultiSelectListPreferenceDialogFragmentCompat extends PreferenceDia
     public static MultiSelectListPreferenceDialogFragmentCompat newInstance(String str) {
         MultiSelectListPreferenceDialogFragmentCompat multiSelectListPreferenceDialogFragmentCompat = new MultiSelectListPreferenceDialogFragmentCompat();
         Bundle bundle = new Bundle(1);
-        bundle.putString("key", str);
+        bundle.putString(Action.KEY_ATTRIBUTE, str);
         multiSelectListPreferenceDialogFragmentCompat.setArguments(bundle);
         return multiSelectListPreferenceDialogFragmentCompat;
     }
 
-    @Override // androidx.preference.PreferenceDialogFragmentCompat, androidx.fragment.app.DialogFragment, androidx.fragment.app.Fragment
+    @Override // androidx.preference.PreferenceDialogFragmentCompat
     public void onCreate(@Nullable Bundle bundle) {
         super.onCreate(bundle);
         if (bundle == null) {
@@ -47,7 +48,7 @@ public class MultiSelectListPreferenceDialogFragmentCompat extends PreferenceDia
         this.mEntryValues = bundle.getCharSequenceArray("MultiSelectListPreferenceDialogFragmentCompat.entryValues");
     }
 
-    @Override // androidx.preference.PreferenceDialogFragmentCompat, androidx.fragment.app.DialogFragment, androidx.fragment.app.Fragment
+    @Override // androidx.preference.PreferenceDialogFragmentCompat
     public void onSaveInstanceState(@NonNull Bundle bundle) {
         super.onSaveInstanceState(bundle);
         bundle.putStringArrayList("MultiSelectListPreferenceDialogFragmentCompat.values", new ArrayList<>(this.mNewValues));

@@ -1,25 +1,22 @@
 package org.bouncycastle.crypto.engines;
 
-import com.google.common.base.Ascii;
 import org.bouncycastle.crypto.BlockCipher;
 import org.bouncycastle.crypto.CipherParameters;
 import org.bouncycastle.crypto.DataLengthException;
 import org.bouncycastle.crypto.OutputLengthException;
 import org.bouncycastle.crypto.params.KeyParameter;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class XTEAEngine implements BlockCipher {
     private boolean _forEncryption;
-
-    /* JADX INFO: renamed from: _S */
-    private int[] f4417_S = new int[4];
+    private int[] _S = new int[4];
     private int[] _sum0 = new int[32];
     private int[] _sum1 = new int[32];
     private boolean _initialised = false;
 
     private int bytesToInt(byte[] bArr, int i) {
         int i2 = i + 2;
-        return ((bArr[i + 1] & 255) << 16) | (bArr[i] << Ascii.CAN) | ((bArr[i2] & 255) << 8) | (bArr[i + 3] & 255);
+        return ((bArr[i + 1] & 255) << 16) | (bArr[i] << 24) | ((bArr[i2] & 255) << 8) | (bArr[i + 3] & 255);
     }
 
     private int decryptBlock(byte[] bArr, int i, byte[] bArr2, int i2) {
@@ -53,14 +50,14 @@ public class XTEAEngine implements BlockCipher {
         int i = 0;
         int i2 = 0;
         while (i < 4) {
-            this.f4417_S[i] = bytesToInt(bArr, i2);
+            this._S[i] = bytesToInt(bArr, i2);
             i++;
             i2 += 4;
         }
         int i3 = 0;
         for (int i4 = 0; i4 < 32; i4++) {
             int[] iArr = this._sum0;
-            int[] iArr2 = this.f4417_S;
+            int[] iArr2 = this._S;
             iArr[i4] = iArr2[i3 & 3] + i3;
             i3 -= 1640531527;
             this._sum1[i4] = iArr2[(i3 >>> 11) & 3] + i3;

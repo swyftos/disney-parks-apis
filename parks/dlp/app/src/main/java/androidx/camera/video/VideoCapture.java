@@ -82,7 +82,7 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class VideoCapture<T extends VideoOutput> extends UseCase {
     private static final Defaults DEFAULT_CONFIG = new Defaults();
     private SurfaceEdge mCameraEdge;
@@ -121,7 +121,7 @@ public final class VideoCapture<T extends VideoOutput> extends UseCase {
                 if (VideoCapture.this.mSourceState == VideoOutput.SourceState.INACTIVE) {
                     return;
                 }
-                Logger.m28d("VideoCapture", "Stream info update: old: " + VideoCapture.this.mStreamInfo + " new: " + streamInfo);
+                Logger.d("VideoCapture", "Stream info update: old: " + VideoCapture.this.mStreamInfo + " new: " + streamInfo);
                 VideoCapture videoCapture = VideoCapture.this;
                 StreamInfo streamInfo2 = videoCapture.mStreamInfo;
                 videoCapture.mStreamInfo = streamInfo;
@@ -134,7 +134,7 @@ public final class VideoCapture<T extends VideoOutput> extends UseCase {
                     VideoCapture videoCapture2 = VideoCapture.this;
                     videoCapture2.applyStreamInfoAndStreamSpecToSessionConfigBuilder(videoCapture2.mSessionConfigBuilder, streamInfo, streamSpec);
                     VideoCapture videoCapture3 = VideoCapture.this;
-                    videoCapture3.updateSessionConfig(ImageAnalysis$$ExternalSyntheticBackport2.m23m(new Object[]{videoCapture3.mSessionConfigBuilder.build()}));
+                    videoCapture3.updateSessionConfig(ImageAnalysis$$ExternalSyntheticBackport2.m(new Object[]{videoCapture3.mSessionConfigBuilder.build()}));
                     VideoCapture.this.notifyReset();
                     return;
                 }
@@ -142,14 +142,14 @@ public final class VideoCapture<T extends VideoOutput> extends UseCase {
                     VideoCapture videoCapture4 = VideoCapture.this;
                     videoCapture4.applyStreamInfoAndStreamSpecToSessionConfigBuilder(videoCapture4.mSessionConfigBuilder, streamInfo, streamSpec);
                     VideoCapture videoCapture5 = VideoCapture.this;
-                    videoCapture5.updateSessionConfig(ImageAnalysis$$ExternalSyntheticBackport2.m23m(new Object[]{videoCapture5.mSessionConfigBuilder.build()}));
+                    videoCapture5.updateSessionConfig(ImageAnalysis$$ExternalSyntheticBackport2.m(new Object[]{videoCapture5.mSessionConfigBuilder.build()}));
                     VideoCapture.this.notifyUpdated();
                 }
             }
 
             @Override // androidx.camera.core.impl.Observable.Observer
             public void onError(Throwable th) {
-                Logger.m35w("VideoCapture", "Receive onError from StreamState observer", th);
+                Logger.w("VideoCapture", "Receive onError from StreamState observer", th);
             }
         };
     }
@@ -190,10 +190,10 @@ public final class VideoCapture<T extends VideoOutput> extends UseCase {
     @NonNull
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
     protected StreamSpec onSuggestedStreamSpecUpdated(@NonNull StreamSpec streamSpec, @Nullable StreamSpec streamSpec2) {
-        Logger.m28d("VideoCapture", "onSuggestedStreamSpecUpdated: " + streamSpec);
+        Logger.d("VideoCapture", "onSuggestedStreamSpecUpdated: " + streamSpec);
         List<Size> customOrderedResolutions = ((VideoCaptureConfig) getCurrentConfig()).getCustomOrderedResolutions(null);
         if (customOrderedResolutions != null && !customOrderedResolutions.contains(streamSpec.getResolution())) {
-            Logger.m34w("VideoCapture", "suggested resolution " + streamSpec.getResolution() + " is not in custom ordered resolutions " + customOrderedResolutions);
+            Logger.w("VideoCapture", "suggested resolution " + streamSpec.getResolution() + " is not in custom ordered resolutions " + customOrderedResolutions);
         }
         return streamSpec;
     }
@@ -207,7 +207,7 @@ public final class VideoCapture<T extends VideoOutput> extends UseCase {
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
     public void onStateAttached() {
         super.onStateAttached();
-        Logger.m28d("VideoCapture", "VideoCapture#onStateAttached: cameraID = " + getCameraId());
+        Logger.d("VideoCapture", "VideoCapture#onStateAttached: cameraID = " + getCameraId());
         if (getAttachedStreamSpec() == null || this.mSurfaceRequest != null) {
             return;
         }
@@ -216,7 +216,7 @@ public final class VideoCapture<T extends VideoOutput> extends UseCase {
         SessionConfig.Builder builderCreatePipeline = createPipeline((VideoCaptureConfig) getCurrentConfig(), streamSpec);
         this.mSessionConfigBuilder = builderCreatePipeline;
         applyStreamInfoAndStreamSpecToSessionConfigBuilder(builderCreatePipeline, this.mStreamInfo, streamSpec);
-        updateSessionConfig(ImageAnalysis$$ExternalSyntheticBackport2.m23m(new Object[]{this.mSessionConfigBuilder.build()}));
+        updateSessionConfig(ImageAnalysis$$ExternalSyntheticBackport2.m(new Object[]{this.mSessionConfigBuilder.build()}));
         notifyActive();
         getOutput().getStreamInfo().addObserver(CameraXExecutors.mainThreadExecutor(), this.mStreamInfoObserver);
         SourceStreamRequirementObserver sourceStreamRequirementObserver = this.mSourceStreamRequirementObserver;
@@ -238,7 +238,7 @@ public final class VideoCapture<T extends VideoOutput> extends UseCase {
     @Override // androidx.camera.core.UseCase
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
     public void onStateDetached() {
-        Logger.m28d("VideoCapture", "VideoCapture#onStateDetached");
+        Logger.d("VideoCapture", "VideoCapture#onStateDetached");
         Preconditions.checkState(Threads.isMainThread(), "VideoCapture can only be detached on the main thread.");
         if (this.mSourceStreamRequirementObserver != null) {
             getOutput().isSourceStreamRequired().removeObserver(this.mSourceStreamRequirementObserver);
@@ -249,7 +249,7 @@ public final class VideoCapture<T extends VideoOutput> extends UseCase {
         getOutput().getStreamInfo().removeObserver(this.mStreamInfoObserver);
         ListenableFuture listenableFuture = this.mSurfaceUpdateFuture;
         if (listenableFuture != null && listenableFuture.cancel(false)) {
-            Logger.m28d("VideoCapture", "VideoCapture is detached from the camera. Surface update cancelled.");
+            Logger.d("VideoCapture", "VideoCapture is detached from the camera. Surface update cancelled.");
         }
         clearPipeline();
     }
@@ -259,7 +259,7 @@ public final class VideoCapture<T extends VideoOutput> extends UseCase {
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
     protected StreamSpec onSuggestedStreamSpecImplementationOptionsUpdated(@NonNull Config config) {
         this.mSessionConfigBuilder.addImplementationOptions(config);
-        updateSessionConfig(ImageAnalysis$$ExternalSyntheticBackport2.m23m(new Object[]{this.mSessionConfigBuilder.build()}));
+        updateSessionConfig(ImageAnalysis$$ExternalSyntheticBackport2.m(new Object[]{this.mSessionConfigBuilder.build()}));
         StreamSpec attachedStreamSpec = getAttachedStreamSpec();
         Objects.requireNonNull(attachedStreamSpec);
         return attachedStreamSpec.toBuilder().setImplementationOptions(config).build();
@@ -378,15 +378,15 @@ public final class VideoCapture<T extends VideoOutput> extends UseCase {
         SurfaceProcessorNode surfaceProcessorNodeCreateNodeIfNeeded = createNodeIfNeeded(cameraInternal, videoCaptureConfig, rectAdjustCropRectByQuirk, resolution, dynamicRange);
         this.mNode = surfaceProcessorNodeCreateNodeIfNeeded;
         final Timebase timebaseResolveTimebase = resolveTimebase(cameraInternal, surfaceProcessorNodeCreateNodeIfNeeded);
-        Logger.m28d("VideoCapture", "camera timebase = " + cameraInternal.getCameraInfoInternal().getTimebase() + ", processing timebase = " + timebaseResolveTimebase);
+        Logger.d("VideoCapture", "camera timebase = " + cameraInternal.getCameraInfoInternal().getTimebase() + ", processing timebase = " + timebaseResolveTimebase);
         StreamSpec streamSpecBuild = streamSpec.toBuilder().setResolution(sizeAdjustResolutionWithInProgressTransformation).setExpectedFrameRateRange(rangeResolveFrameRate).build();
         Preconditions.checkState(this.mCameraEdge == null);
         SurfaceEdge surfaceEdge = new SurfaceEdge(2, 34, streamSpecBuild, getSensorToBufferTransformMatrix(), cameraInternal.getHasTransform(), this.mCropRect, this.mRotationDegrees, getAppTargetRotation(), shouldMirror(cameraInternal));
         this.mCameraEdge = surfaceEdge;
         surfaceEdge.addOnInvalidatedListener(runnable);
         if (this.mNode != null) {
-            OutConfig outConfigM65of = OutConfig.m65of(this.mCameraEdge);
-            final SurfaceEdge surfaceEdge2 = this.mNode.transform(SurfaceProcessorNode.AbstractC0278In.m60of(this.mCameraEdge, Collections.singletonList(outConfigM65of))).get(outConfigM65of);
+            OutConfig outConfigOf = OutConfig.of(this.mCameraEdge);
+            final SurfaceEdge surfaceEdge2 = this.mNode.transform(SurfaceProcessorNode.In.of(this.mCameraEdge, Collections.singletonList(outConfigOf))).get(outConfigOf);
             Objects.requireNonNull(surfaceEdge2);
             surfaceEdge2.addOnInvalidatedListener(new Runnable() { // from class: androidx.camera.video.VideoCapture$$ExternalSyntheticLambda4
                 @Override // java.lang.Runnable
@@ -491,7 +491,7 @@ public final class VideoCapture<T extends VideoOutput> extends UseCase {
         SessionConfig.Builder builderCreatePipeline = createPipeline((VideoCaptureConfig) getCurrentConfig(), (StreamSpec) Preconditions.checkNotNull(getAttachedStreamSpec()));
         this.mSessionConfigBuilder = builderCreatePipeline;
         applyStreamInfoAndStreamSpecToSessionConfigBuilder(builderCreatePipeline, this.mStreamInfo, getAttachedStreamSpec());
-        updateSessionConfig(ImageAnalysis$$ExternalSyntheticBackport2.m23m(new Object[]{this.mSessionConfigBuilder.build()}));
+        updateSessionConfig(ImageAnalysis$$ExternalSyntheticBackport2.m(new Object[]{this.mSessionConfigBuilder.build()}));
         notifyReset();
     }
 
@@ -550,7 +550,7 @@ public final class VideoCapture<T extends VideoOutput> extends UseCase {
 
         @Override // androidx.camera.core.impl.Observable.Observer
         public void onError(Throwable th) {
-            Logger.m35w("VideoCapture", "SourceStreamRequirementObserver#onError", th);
+            Logger.w("VideoCapture", "SourceStreamRequirementObserver#onError", th);
         }
 
         private void updateVideoUsageInCamera(boolean z) {
@@ -560,7 +560,7 @@ public final class VideoCapture<T extends VideoOutput> extends UseCase {
             this.mIsSourceStreamRequired = z;
             CameraControlInternal cameraControlInternal = this.mCameraControl;
             if (cameraControlInternal == null) {
-                Logger.m28d("VideoCapture", "SourceStreamRequirementObserver#isSourceStreamRequired: Received new data despite being closed already");
+                Logger.d("VideoCapture", "SourceStreamRequirementObserver#isSourceStreamRequired: Received new data despite being closed already");
             } else if (z) {
                 cameraControlInternal.incrementVideoUsage();
             } else {
@@ -570,9 +570,9 @@ public final class VideoCapture<T extends VideoOutput> extends UseCase {
 
         public void close() {
             Preconditions.checkState(Threads.isMainThread(), "SourceStreamRequirementObserver can be closed from main thread only");
-            Logger.m28d("VideoCapture", "SourceStreamRequirementObserver#close: mIsSourceStreamRequired = " + this.mIsSourceStreamRequired);
+            Logger.d("VideoCapture", "SourceStreamRequirementObserver#close: mIsSourceStreamRequired = " + this.mIsSourceStreamRequired);
             if (this.mCameraControl == null) {
-                Logger.m28d("VideoCapture", "SourceStreamRequirementObserver#close: Already closed!");
+                Logger.d("VideoCapture", "SourceStreamRequirementObserver#close: Already closed!");
             } else {
                 updateVideoUsageInCamera(false);
                 this.mCameraControl = null;
@@ -607,7 +607,7 @@ public final class VideoCapture<T extends VideoOutput> extends UseCase {
         if (!isCreateNodeNeeded(cameraInternal, videoCaptureConfig, rect, size)) {
             return null;
         }
-        Logger.m28d("VideoCapture", "Surface processing is enabled.");
+        Logger.d("VideoCapture", "Surface processing is enabled.");
         CameraInternal camera = getCamera();
         Objects.requireNonNull(camera);
         return new SurfaceProcessorNode(camera, getEffect() != null ? getEffect().createSurfaceProcessorInternal() : DefaultSurfaceProcessor.Factory.newInstance(dynamicRange));
@@ -625,7 +625,7 @@ public final class VideoCapture<T extends VideoOutput> extends UseCase {
     }
 
     private static Rect adjustCropRectToValidSize(final Rect rect, Size size, VideoEncoderInfo videoEncoderInfo) {
-        Logger.m28d("VideoCapture", String.format("Adjust cropRect %s by width/height alignment %d/%d and supported widths %s / supported heights %s", TransformUtils.rectToString(rect), Integer.valueOf(videoEncoderInfo.getWidthAlignment()), Integer.valueOf(videoEncoderInfo.getHeightAlignment()), videoEncoderInfo.getSupportedWidths(), videoEncoderInfo.getSupportedHeights()));
+        Logger.d("VideoCapture", String.format("Adjust cropRect %s by width/height alignment %d/%d and supported widths %s / supported heights %s", TransformUtils.rectToString(rect), Integer.valueOf(videoEncoderInfo.getWidthAlignment()), Integer.valueOf(videoEncoderInfo.getHeightAlignment()), videoEncoderInfo.getSupportedWidths(), videoEncoderInfo.getSupportedHeights()));
         if ((!videoEncoderInfo.getSupportedWidths().contains(Integer.valueOf(rect.width())) || !videoEncoderInfo.getSupportedHeights().contains(Integer.valueOf(rect.height()))) && videoEncoderInfo.canSwapWidthHeight() && videoEncoderInfo.getSupportedHeights().contains(Integer.valueOf(rect.width())) && videoEncoderInfo.getSupportedWidths().contains(Integer.valueOf(rect.height()))) {
             videoEncoderInfo = new SwappedVideoEncoderInfo(videoEncoderInfo);
         }
@@ -643,23 +643,23 @@ public final class VideoCapture<T extends VideoOutput> extends UseCase {
         addBySupportedSize(hashSet, iAlignUp, iAlignDown2, size, videoEncoderInfo);
         addBySupportedSize(hashSet, iAlignUp, iAlignUp2, size, videoEncoderInfo);
         if (hashSet.isEmpty()) {
-            Logger.m34w("VideoCapture", "Can't find valid cropped size");
+            Logger.w("VideoCapture", "Can't find valid cropped size");
             return rect;
         }
         ArrayList arrayList = new ArrayList(hashSet);
-        Logger.m28d("VideoCapture", "candidatesList = " + arrayList);
+        Logger.d("VideoCapture", "candidatesList = " + arrayList);
         Collections.sort(arrayList, new Comparator() { // from class: androidx.camera.video.VideoCapture$$ExternalSyntheticLambda9
             @Override // java.util.Comparator
             public final int compare(Object obj, Object obj2) {
                 return VideoCapture.lambda$adjustCropRectToValidSize$4(rect, (Size) obj, (Size) obj2);
             }
         });
-        Logger.m28d("VideoCapture", "sorted candidatesList = " + arrayList);
+        Logger.d("VideoCapture", "sorted candidatesList = " + arrayList);
         Size size2 = (Size) arrayList.get(0);
         int width = size2.getWidth();
         int height = size2.getHeight();
         if (width == rect.width() && height == rect.height()) {
-            Logger.m28d("VideoCapture", "No need to adjust cropRect because crop size is valid.");
+            Logger.d("VideoCapture", "No need to adjust cropRect because crop size is valid.");
             return rect;
         }
         Preconditions.checkState(width % 2 == 0 && height % 2 == 0 && width <= size.getWidth() && height <= size.getHeight());
@@ -686,7 +686,7 @@ public final class VideoCapture<T extends VideoOutput> extends UseCase {
                 rect2.top = height2 - height;
             }
         }
-        Logger.m28d("VideoCapture", String.format("Adjust cropRect from %s to %s", TransformUtils.rectToString(rect), TransformUtils.rectToString(rect2)));
+        Logger.d("VideoCapture", String.format("Adjust cropRect from %s to %s", TransformUtils.rectToString(rect), TransformUtils.rectToString(rect2)));
         return rect2;
     }
 
@@ -702,12 +702,12 @@ public final class VideoCapture<T extends VideoOutput> extends UseCase {
         try {
             set.add(new Size(i, ((Integer) videoEncoderInfo.getSupportedHeightsFor(i).clamp(Integer.valueOf(i2))).intValue()));
         } catch (IllegalArgumentException e) {
-            Logger.m35w("VideoCapture", "No supportedHeights for width: " + i, e);
+            Logger.w("VideoCapture", "No supportedHeights for width: " + i, e);
         }
         try {
             set.add(new Size(((Integer) videoEncoderInfo.getSupportedWidthsFor(i2).clamp(Integer.valueOf(i))).intValue(), i2));
         } catch (IllegalArgumentException e2) {
-            Logger.m35w("VideoCapture", "No supportedWidths for height: " + i2, e2);
+            Logger.w("VideoCapture", "No supportedWidths for height: " + i2, e2);
         }
     }
 
@@ -771,7 +771,7 @@ public final class VideoCapture<T extends VideoOutput> extends UseCase {
     private static VideoEncoderInfo resolveVideoEncoderInfo(Function function, VideoValidatedEncoderProfilesProxy videoValidatedEncoderProfilesProxy, MediaSpec mediaSpec, Size size, DynamicRange dynamicRange, Range range) {
         VideoEncoderInfo videoEncoderInfo = (VideoEncoderInfo) function.apply(VideoConfigUtil.resolveVideoEncoderConfig(VideoConfigUtil.resolveVideoMimeInfo(mediaSpec, dynamicRange, videoValidatedEncoderProfilesProxy), Timebase.UPTIME, mediaSpec.getVideoSpec(), size, dynamicRange, range));
         if (videoEncoderInfo == null) {
-            Logger.m34w("VideoCapture", "Can't find videoEncoderInfo");
+            Logger.w("VideoCapture", "Can't find videoEncoderInfo");
             return null;
         }
         return VideoEncoderInfoWrapper.from(videoEncoderInfo, videoValidatedEncoderProfilesProxy != null ? new Size(videoValidatedEncoderProfilesProxy.getDefaultVideoProfile().getWidth(), videoValidatedEncoderProfilesProxy.getDefaultVideoProfile().getHeight()) : null);
@@ -780,7 +780,7 @@ public final class VideoCapture<T extends VideoOutput> extends UseCase {
     private void setupSurfaceUpdateNotifier(final SessionConfig.Builder builder, final boolean z) {
         ListenableFuture listenableFuture = this.mSurfaceUpdateFuture;
         if (listenableFuture != null && listenableFuture.cancel(false)) {
-            Logger.m28d("VideoCapture", "A newer surface update is requested. Previous surface update cancelled.");
+            Logger.d("VideoCapture", "A newer surface update is requested. Previous surface update cancelled.");
         }
         final ListenableFuture future = CallbackToFutureAdapter.getFuture(new CallbackToFutureAdapter.Resolver() { // from class: androidx.camera.video.VideoCapture$$ExternalSyntheticLambda7
             @Override // androidx.concurrent.futures.CallbackToFutureAdapter.Resolver
@@ -805,7 +805,7 @@ public final class VideoCapture<T extends VideoOutput> extends UseCase {
                 if (th instanceof CancellationException) {
                     return;
                 }
-                Logger.m31e("VideoCapture", "Surface update completed with unexpected exception", th);
+                Logger.e("VideoCapture", "Surface update completed with unexpected exception", th);
             }
         }, CameraXExecutors.mainThreadExecutor());
     }
@@ -814,25 +814,25 @@ public final class VideoCapture<T extends VideoOutput> extends UseCase {
     public /* synthetic */ Object lambda$setupSurfaceUpdateNotifier$6(final SessionConfig.Builder builder, CallbackToFutureAdapter.Completer completer) {
         builder.addTag("androidx.camera.video.VideoCapture.streamUpdate", Integer.valueOf(completer.hashCode()));
         final AtomicBoolean atomicBoolean = new AtomicBoolean(false);
-        final C03232 c03232 = new C03232(atomicBoolean, completer, builder);
+        final AnonymousClass2 anonymousClass2 = new AnonymousClass2(atomicBoolean, completer, builder);
         completer.addCancellationListener(new Runnable() { // from class: androidx.camera.video.VideoCapture$$ExternalSyntheticLambda8
             @Override // java.lang.Runnable
             public final void run() {
-                VideoCapture.lambda$setupSurfaceUpdateNotifier$5(atomicBoolean, builder, c03232);
+                VideoCapture.lambda$setupSurfaceUpdateNotifier$5(atomicBoolean, builder, anonymousClass2);
             }
         }, CameraXExecutors.directExecutor());
-        builder.addRepeatingCameraCaptureCallback(c03232);
+        builder.addRepeatingCameraCaptureCallback(anonymousClass2);
         return String.format("%s[0x%x]", "androidx.camera.video.VideoCapture.streamUpdate", Integer.valueOf(completer.hashCode()));
     }
 
-    /* JADX INFO: renamed from: androidx.camera.video.VideoCapture$2 */
-    class C03232 extends CameraCaptureCallback {
+    /* JADX INFO: renamed from: androidx.camera.video.VideoCapture$2, reason: invalid class name */
+    class AnonymousClass2 extends CameraCaptureCallback {
         private boolean mIsFirstCaptureResult = true;
         final /* synthetic */ CallbackToFutureAdapter.Completer val$completer;
         final /* synthetic */ SessionConfig.Builder val$sessionConfigBuilder;
         final /* synthetic */ AtomicBoolean val$surfaceUpdateComplete;
 
-        C03232(AtomicBoolean atomicBoolean, CallbackToFutureAdapter.Completer completer, SessionConfig.Builder builder) {
+        AnonymousClass2(AtomicBoolean atomicBoolean, CallbackToFutureAdapter.Completer completer, SessionConfig.Builder builder) {
             this.val$surfaceUpdateComplete = atomicBoolean;
             this.val$completer = completer;
             this.val$sessionConfigBuilder = builder;
@@ -844,7 +844,7 @@ public final class VideoCapture<T extends VideoOutput> extends UseCase {
             super.onCaptureCompleted(i, cameraCaptureResult);
             if (this.mIsFirstCaptureResult) {
                 this.mIsFirstCaptureResult = false;
-                Logger.m28d("VideoCapture", "cameraCaptureResult timestampNs = " + cameraCaptureResult.getTimestamp() + ", current system uptimeMs = " + SystemClock.uptimeMillis() + ", current system realtimeMs = " + SystemClock.elapsedRealtime());
+                Logger.d("VideoCapture", "cameraCaptureResult timestampNs = " + cameraCaptureResult.getTimestamp() + ", current system uptimeMs = " + SystemClock.uptimeMillis() + ", current system realtimeMs = " + SystemClock.elapsedRealtime());
             }
             if (this.val$surfaceUpdateComplete.get() || (tag = cameraCaptureResult.getTagBundle().getTag("androidx.camera.video.VideoCapture.streamUpdate")) == null || ((Integer) tag).intValue() != this.val$completer.hashCode() || !this.val$completer.set(null) || this.val$surfaceUpdateComplete.getAndSet(true)) {
                 return;
@@ -879,13 +879,13 @@ public final class VideoCapture<T extends VideoOutput> extends UseCase {
         VideoCapabilities videoCapabilities = getVideoCapabilities(cameraInfoInternal);
         List<Quality> supportedQualities = videoCapabilities.getSupportedQualities(dynamicRange);
         if (supportedQualities.isEmpty()) {
-            Logger.m34w("VideoCapture", "Can't find any supported quality on the device.");
+            Logger.w("VideoCapture", "Can't find any supported quality on the device.");
             return;
         }
         VideoSpec videoSpec = mediaSpec.getVideoSpec();
         QualitySelector qualitySelector = videoSpec.getQualitySelector();
         List<Quality> prioritizedQualities = qualitySelector.getPrioritizedQualities(supportedQualities);
-        Logger.m28d("VideoCapture", "Found selectedQualities " + prioritizedQualities + " by " + qualitySelector);
+        Logger.d("VideoCapture", "Found selectedQualities " + prioritizedQualities + " by " + qualitySelector);
         if (prioritizedQualities.isEmpty()) {
             throw new IllegalArgumentException("Unable to find supported quality by QualitySelector");
         }
@@ -898,7 +898,7 @@ public final class VideoCapture<T extends VideoOutput> extends UseCase {
             arrayList.addAll(qualityRatioToResolutionsTable.getResolutions(it.next(), aspectRatio));
         }
         List listFilterOutEncoderUnsupportedResolutions = filterOutEncoderUnsupportedResolutions((VideoCaptureConfig) builder.getUseCaseConfig(), mediaSpec, dynamicRange, videoCapabilities, arrayList, qualityToResolutionMap);
-        Logger.m28d("VideoCapture", "Set custom ordered resolutions = " + listFilterOutEncoderUnsupportedResolutions);
+        Logger.d("VideoCapture", "Set custom ordered resolutions = " + listFilterOutEncoderUnsupportedResolutions);
         builder.getMutableConfig().insertOption(ImageOutputConfig.OPTION_CUSTOM_ORDERED_RESOLUTIONS, listFilterOutEncoderUnsupportedResolutions);
     }
 

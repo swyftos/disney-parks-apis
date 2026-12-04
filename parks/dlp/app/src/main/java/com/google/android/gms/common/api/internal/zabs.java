@@ -1,9 +1,10 @@
 package com.google.android.gms.common.api.internal;
 
+import com.disney.id.android.crypto.BasicCrypto;
 import com.google.android.gms.common.Feature;
 import com.google.android.gms.common.internal.Objects;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zabs {
     private final ApiKey zaa;
     private final Feature zab;
@@ -28,6 +29,6 @@ final class zabs {
     }
 
     public final String toString() {
-        return Objects.toStringHelper(this).add("key", this.zaa).add("feature", this.zab).toString();
+        return Objects.toStringHelper(this).add(BasicCrypto.KEY_STORAGE_KEY, this.zaa).add("feature", this.zab).toString();
     }
 }

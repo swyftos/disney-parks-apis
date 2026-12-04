@@ -1,17 +1,10 @@
 package com.google.android.gms.internal.mlkit_vision_barcode;
 
-import androidx.media3.extractor.p007ts.TsExtractor;
-import ch.qos.logback.core.net.SyslogConstants;
-import com.contentsquare.android.api.Currencies;
 import com.google.firebase.encoders.FieldDescriptor;
 import com.google.firebase.encoders.ObjectEncoder;
 import com.google.firebase.encoders.ObjectEncoderContext;
-import com.microsoft.appcenter.crashes.utils.ErrorLogHelper;
-import java.io.IOException;
-import okhttp3.internal.p166ws.WebSocketProtocol;
-import org.bouncycastle.bcpg.PublicKeyAlgorithmTags;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzkv implements ObjectEncoder {
     private static final FieldDescriptor zzA;
     private static final FieldDescriptor zzB;
@@ -542,7 +535,7 @@ final class zzkv implements ObjectEncoder {
         zzaV = builder99.withProperty(zzfaVar99.zzb()).build();
         FieldDescriptor.Builder builder100 = FieldDescriptor.builder("onDeviceDocumentEnhancementLoadLogEvent");
         zzfa zzfaVar100 = new zzfa();
-        zzfaVar100.zza(PublicKeyAlgorithmTags.EXPERIMENTAL_4);
+        zzfaVar100.zza(103);
         zzaW = builder100.withProperty(zzfaVar100.zzb()).build();
         FieldDescriptor.Builder builder101 = FieldDescriptor.builder("onDeviceDocumentEnhancementLogEvent");
         zzfa zzfaVar101 = new zzfa();
@@ -554,11 +547,11 @@ final class zzkv implements ObjectEncoder {
         zzaY = builder102.withProperty(zzfaVar102.zzb()).build();
         FieldDescriptor.Builder builder103 = FieldDescriptor.builder("scannerAutoZoomEvent");
         zzfa zzfaVar103 = new zzfa();
-        zzfaVar103.zza(PublicKeyAlgorithmTags.EXPERIMENTAL_7);
+        zzfaVar103.zza(106);
         zzaZ = builder103.withProperty(zzfaVar103.zzb()).build();
         FieldDescriptor.Builder builder104 = FieldDescriptor.builder("lowLightAutoExposureComputationEvent");
         zzfa zzfaVar104 = new zzfa();
-        zzfaVar104.zza(PublicKeyAlgorithmTags.EXPERIMENTAL_8);
+        zzfaVar104.zza(107);
         zzba = builder104.withProperty(zzfaVar104.zzb()).build();
         FieldDescriptor.Builder builder105 = FieldDescriptor.builder("lowLightFrameProcessEvent");
         zzfa zzfaVar105 = new zzfa();
@@ -570,7 +563,7 @@ final class zzkv implements ObjectEncoder {
         zzbc = builder106.withProperty(zzfaVar106.zzb()).build();
         FieldDescriptor.Builder builder107 = FieldDescriptor.builder("onDeviceStainRemovalLogEvent");
         zzfa zzfaVar107 = new zzfa();
-        zzfaVar107.zza(PublicKeyAlgorithmTags.EXPERIMENTAL_11);
+        zzfaVar107.zza(110);
         zzbd = builder107.withProperty(zzfaVar107.zzb()).build();
         FieldDescriptor.Builder builder108 = FieldDescriptor.builder("aggregatedOnDeviceStainRemovalLogEvent");
         zzfa zzfaVar108 = new zzfa();
@@ -578,7 +571,7 @@ final class zzkv implements ObjectEncoder {
         zzbe = builder108.withProperty(zzfaVar108.zzb()).build();
         FieldDescriptor.Builder builder109 = FieldDescriptor.builder("stainRemovalOptionalModuleLogEvent");
         zzfa zzfaVar109 = new zzfa();
-        zzfaVar109.zza(SyslogConstants.LOG_ALERT);
+        zzfaVar109.zza(112);
         zzbf = builder109.withProperty(zzfaVar109.zzb()).build();
         FieldDescriptor.Builder builder110 = FieldDescriptor.builder("onDeviceShadowRemovalLogEvent");
         zzfa zzfaVar110 = new zzfa();
@@ -610,7 +603,7 @@ final class zzkv implements ObjectEncoder {
         zzbm = builder116.withProperty(zzfaVar116.zzb()).build();
         FieldDescriptor.Builder builder117 = FieldDescriptor.builder("onDeviceDocumentScannerUiFinishLogEvent");
         zzfa zzfaVar117 = new zzfa();
-        zzfaVar117.zza(SyslogConstants.LOG_CLOCK);
+        zzfaVar117.zza(120);
         zzbn = builder117.withProperty(zzfaVar117.zzb()).build();
         FieldDescriptor.Builder builder118 = FieldDescriptor.builder("documentScannerUiOptionalModuleSessionStartLogEvent");
         zzfa zzfaVar118 = new zzfa();
@@ -626,15 +619,15 @@ final class zzkv implements ObjectEncoder {
         zzbq = builder120.withProperty(zzfaVar120.zzb()).build();
         FieldDescriptor.Builder builder121 = FieldDescriptor.builder("onDeviceSubjectSegmentationCreateLogEvent");
         zzfa zzfaVar121 = new zzfa();
-        zzfaVar121.zza(Currencies.CAD);
+        zzfaVar121.zza(124);
         zzbr = builder121.withProperty(zzfaVar121.zzb()).build();
         FieldDescriptor.Builder builder122 = FieldDescriptor.builder("onDeviceSubjectSegmentationLoadLogEvent");
         zzfa zzfaVar122 = new zzfa();
-        zzfaVar122.zza(ErrorLogHelper.MAX_PROPERTY_ITEM_LENGTH);
+        zzfaVar122.zza(125);
         zzbs = builder122.withProperty(zzfaVar122.zzb()).build();
         FieldDescriptor.Builder builder123 = FieldDescriptor.builder("onDeviceSubjectSegmentationInferenceLogEvent");
         zzfa zzfaVar123 = new zzfa();
-        zzfaVar123.zza(WebSocketProtocol.PAYLOAD_SHORT);
+        zzfaVar123.zza(126);
         zzbt = builder123.withProperty(zzfaVar123.zzb()).build();
         FieldDescriptor.Builder builder124 = FieldDescriptor.builder("aggregatedOnDeviceSubjectSegmentationLogEvent");
         zzfa zzfaVar124 = new zzfa();
@@ -646,11 +639,11 @@ final class zzkv implements ObjectEncoder {
         zzbv = builder125.withProperty(zzfaVar125.zzb()).build();
         FieldDescriptor.Builder builder126 = FieldDescriptor.builder("documentScannerUiModuleScreenViewEvent");
         zzfa zzfaVar126 = new zzfa();
-        zzfaVar126.zza(TsExtractor.TS_STREAM_TYPE_AC3);
+        zzfaVar126.zza(129);
         zzbw = builder126.withProperty(zzfaVar126.zzb()).build();
         FieldDescriptor.Builder builder127 = FieldDescriptor.builder("documentScannerUiModuleScreenClickEvent");
         zzfa zzfaVar127 = new zzfa();
-        zzfaVar127.zza(TsExtractor.TS_STREAM_TYPE_HDMV_DTS);
+        zzfaVar127.zza(130);
         zzbx = builder127.withProperty(zzfaVar127.zzb()).build();
         FieldDescriptor.Builder builder128 = FieldDescriptor.builder("documentScannerUiModuleScreenErrorEvent");
         zzfa zzfaVar128 = new zzfa();
@@ -661,8 +654,7 @@ final class zzkv implements ObjectEncoder {
     private zzkv() {
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoder
-    public final /* bridge */ /* synthetic */ void encode(Object obj, Object obj2) throws IOException {
+    public final /* bridge */ /* synthetic */ void encode(Object obj, Object obj2) {
         zzrf zzrfVar = (zzrf) obj;
         ObjectEncoderContext objectEncoderContext = (ObjectEncoderContext) obj2;
         objectEncoderContext.add(zzb, zzrfVar.zzg());

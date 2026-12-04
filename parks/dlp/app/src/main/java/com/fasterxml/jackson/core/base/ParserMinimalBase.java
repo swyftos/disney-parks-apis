@@ -1,22 +1,20 @@
 package com.fasterxml.jackson.core.base;
 
-import androidx.camera.video.AudioStats;
 import com.fasterxml.jackson.core.Base64Variant;
 import com.fasterxml.jackson.core.JsonParseException;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.core.JsonStreamContext;
 import com.fasterxml.jackson.core.JsonToken;
 import com.fasterxml.jackson.core.exc.InputCoercionException;
-import com.fasterxml.jackson.core.p028io.JsonEOFException;
-import com.fasterxml.jackson.core.p028io.NumberInput;
+import com.fasterxml.jackson.core.io.JsonEOFException;
+import com.fasterxml.jackson.core.io.NumberInput;
 import com.fasterxml.jackson.core.util.ByteArrayBuilder;
 import com.fasterxml.jackson.core.util.VersionUtil;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.math.BigInteger;
-import org.apache.commons.codec.CharEncoding;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class ParserMinimalBase extends JsonParser {
     protected static final BigDecimal BD_MAX_INT;
     protected static final BigDecimal BD_MAX_LONG;
@@ -140,7 +138,7 @@ public abstract class ParserMinimalBase extends JsonParser {
         if (jsonToken == null) {
             return 0;
         }
-        return jsonToken.m1413id();
+        return jsonToken.id();
     }
 
     @Override // com.fasterxml.jackson.core.JsonParser
@@ -154,7 +152,7 @@ public abstract class ParserMinimalBase extends JsonParser {
         if (jsonToken == null) {
             return 0;
         }
-        return jsonToken.m1413id();
+        return jsonToken.id();
     }
 
     @Override // com.fasterxml.jackson.core.JsonParser
@@ -168,7 +166,7 @@ public abstract class ParserMinimalBase extends JsonParser {
         if (jsonToken == null) {
             return i == 0;
         }
-        return jsonToken.m1413id() == i;
+        return jsonToken.id() == i;
     }
 
     @Override // com.fasterxml.jackson.core.JsonParser
@@ -237,7 +235,7 @@ public abstract class ParserMinimalBase extends JsonParser {
     public boolean getValueAsBoolean(boolean z) throws IOException {
         JsonToken jsonToken = this._currToken;
         if (jsonToken != null) {
-            switch (jsonToken.m1413id()) {
+            switch (jsonToken.id()) {
                 case 6:
                     String strTrim = getText().trim();
                     if ("true".equals(strTrim)) {
@@ -281,15 +279,15 @@ public abstract class ParserMinimalBase extends JsonParser {
             return getIntValue();
         }
         if (jsonToken != null) {
-            int iM1413id = jsonToken.m1413id();
-            if (iM1413id == 6) {
+            int iId = jsonToken.id();
+            if (iId == 6) {
                 String text = getText();
                 if (_hasTextualNull(text)) {
                     return 0;
                 }
                 return NumberInput.parseAsInt(text, i);
             }
-            switch (iM1413id) {
+            switch (iId) {
                 case 9:
                     return 1;
                 case 10:
@@ -323,15 +321,15 @@ public abstract class ParserMinimalBase extends JsonParser {
             return getLongValue();
         }
         if (jsonToken != null) {
-            int iM1413id = jsonToken.m1413id();
-            if (iM1413id == 6) {
+            int iId = jsonToken.id();
+            if (iId == 6) {
                 String text = getText();
                 if (_hasTextualNull(text)) {
                     return 0L;
                 }
                 return NumberInput.parseAsLong(text, j);
             }
-            switch (iM1413id) {
+            switch (iId) {
                 case 9:
                     return 1L;
                 case 10:
@@ -353,10 +351,13 @@ public abstract class ParserMinimalBase extends JsonParser {
     public double getValueAsDouble(double d) throws IOException {
         JsonToken jsonToken = this._currToken;
         if (jsonToken != null) {
-            switch (jsonToken.m1413id()) {
+            switch (jsonToken.id()) {
                 case 6:
                     String text = getText();
-                    return _hasTextualNull(text) ? AudioStats.AUDIO_AMPLITUDE_NONE : NumberInput.parseAsDouble(text, d);
+                    if (_hasTextualNull(text)) {
+                        return 0.0d;
+                    }
+                    return NumberInput.parseAsDouble(text, d);
                 case 7:
                 case 8:
                     return getDoubleValue();
@@ -364,7 +365,7 @@ public abstract class ParserMinimalBase extends JsonParser {
                     return 1.0d;
                 case 10:
                 case 11:
-                    return AudioStats.AUDIO_AMPLITUDE_NONE;
+                    return 0.0d;
                 case 12:
                     Object embeddedObject = getEmbeddedObject();
                     if (embeddedObject instanceof Number) {
@@ -570,7 +571,7 @@ public abstract class ParserMinimalBase extends JsonParser {
 
     protected static String _ascii(byte[] bArr) {
         try {
-            return new String(bArr, CharEncoding.US_ASCII);
+            return new String(bArr, "US-ASCII");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

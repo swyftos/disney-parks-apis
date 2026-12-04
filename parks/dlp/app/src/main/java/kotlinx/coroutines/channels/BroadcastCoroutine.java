@@ -12,7 +12,7 @@ import kotlinx.coroutines.JobCancellationException;
 import kotlinx.coroutines.JobSupport;
 import kotlinx.coroutines.selects.SelectClause2;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 class BroadcastCoroutine extends AbstractCoroutine implements ProducerScope, BroadcastChannel {
     private final BroadcastChannel _channel;
 
@@ -53,8 +53,8 @@ class BroadcastCoroutine extends AbstractCoroutine implements ProducerScope, Bro
 
     @Override // kotlinx.coroutines.channels.SendChannel
     /* JADX INFO: renamed from: trySend-JP2dKIU */
-    public Object mo5925trySendJP2dKIU(Object obj) {
-        return this._channel.mo5925trySendJP2dKIU(obj);
+    public Object mo234trySendJP2dKIU(Object obj) {
+        return this._channel.mo234trySendJP2dKIU(obj);
     }
 
     protected final BroadcastChannel get_channel() {
@@ -90,7 +90,7 @@ class BroadcastCoroutine extends AbstractCoroutine implements ProducerScope, Bro
         if (this._channel.close(th) || z) {
             return;
         }
-        CoroutineExceptionHandlerKt.handleCoroutineException(get$context(), th);
+        CoroutineExceptionHandlerKt.handleCoroutineException(getContext(), th);
     }
 
     @Override // kotlinx.coroutines.channels.SendChannel

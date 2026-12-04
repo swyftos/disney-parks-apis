@@ -4,7 +4,7 @@ import androidx.annotation.VisibleForTesting;
 import androidx.test.filters.LargeTest;
 import androidx.test.filters.MediumTest;
 import androidx.test.filters.SmallTest;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import com.allegion.accesssdk.BuildConfig;
 import java.lang.annotation.Annotation;
 import java.util.Arrays;
 import java.util.Collections;
@@ -12,7 +12,7 @@ import java.util.HashSet;
 import java.util.Set;
 import org.junit.runner.Description;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class TestSize {
     private static final Set ALL_SIZES;
     public static final TestSize LARGE;
@@ -27,11 +27,11 @@ public final class TestSize {
     static {
         TestSize testSize = new TestSize("small", SmallTest.class, "android.test.suitebuilder.annotation.SmallTest", 200.0f);
         SMALL = testSize;
-        TestSize testSize2 = new TestSize("medium", MediumTest.class, "android.test.suitebuilder.annotation.MediumTest", 1000.0f);
+        TestSize testSize2 = new TestSize(BuildConfig.Library.CONNECTEDTESTSUITE, MediumTest.class, "android.test.suitebuilder.annotation.MediumTest", 1000.0f);
         MEDIUM = testSize2;
         TestSize testSize3 = new TestSize("large", LargeTest.class, "android.test.suitebuilder.annotation.LargeTest", Float.MAX_VALUE);
         LARGE = testSize3;
-        NONE = new TestSize("", null, null, BitmapDescriptorFactory.HUE_RED);
+        NONE = new TestSize("", null, null, 0.0f);
         ALL_SIZES = Collections.unmodifiableSet(new HashSet(Arrays.asList(testSize, testSize2, testSize3)));
     }
 
@@ -63,7 +63,7 @@ public final class TestSize {
     }
 
     public boolean testClassIsAnnotatedWithTestSize(Description description) {
-        Class<?> testClass = description.getTestClass();
+        Class testClass = description.getTestClass();
         if (testClass == null) {
             return false;
         }

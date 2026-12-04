@@ -11,13 +11,14 @@ import androidx.test.annotation.Beta;
 import androidx.test.internal.platform.content.PermissionGranter;
 import androidx.test.internal.util.Checks;
 import androidx.test.platform.app.InstrumentationRegistry;
+import androidx.work.impl.WorkManagerImpl;
 import java.util.HashSet;
 import java.util.Iterator;
 import junit.framework.Assert;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @Beta
-@TargetApi(23)
+@TargetApi(WorkManagerImpl.MIN_JOB_SCHEDULER_API_LEVEL)
 public class PermissionRequester implements PermissionGranter {
     private int androidRuntimeVersion;
     final HashSet requestedPermissions;

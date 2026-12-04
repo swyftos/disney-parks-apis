@@ -19,7 +19,7 @@ import java.util.Map;
 import java.util.Objects;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible(emulated = true, serializable = true)
 public class ImmutableSetMultimap<K, V> extends ImmutableMultimap<K, V> implements SetMultimap<K, V> {
 
@@ -34,28 +34,24 @@ public class ImmutableSetMultimap<K, V> extends ImmutableMultimap<K, V> implemen
         static final Serialization.FieldSetter EMPTY_SET_FIELD_SETTER = Serialization.getFieldSetter(ImmutableSetMultimap.class, "emptySet");
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableSetMultimap<K, V> m1570of() {
+    public static <K, V> ImmutableSetMultimap<K, V> of() {
         return EmptyImmutableSetMultimap.INSTANCE;
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableSetMultimap<K, V> m1571of(K k, V v) {
+    public static <K, V> ImmutableSetMultimap<K, V> of(K k, V v) {
         Builder builder = builder();
         builder.put((Object) k, (Object) v);
         return builder.build();
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableSetMultimap<K, V> m1572of(K k, V v, K k2, V v2) {
+    public static <K, V> ImmutableSetMultimap<K, V> of(K k, V v, K k2, V v2) {
         Builder builder = builder();
         builder.put((Object) k, (Object) v);
         builder.put((Object) k2, (Object) v2);
         return builder.build();
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableSetMultimap<K, V> m1573of(K k, V v, K k2, V v2, K k3, V v3) {
+    public static <K, V> ImmutableSetMultimap<K, V> of(K k, V v, K k2, V v2, K k3, V v3) {
         Builder builder = builder();
         builder.put((Object) k, (Object) v);
         builder.put((Object) k2, (Object) v2);
@@ -63,8 +59,7 @@ public class ImmutableSetMultimap<K, V> extends ImmutableMultimap<K, V> implemen
         return builder.build();
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableSetMultimap<K, V> m1574of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4) {
+    public static <K, V> ImmutableSetMultimap<K, V> of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4) {
         Builder builder = builder();
         builder.put((Object) k, (Object) v);
         builder.put((Object) k2, (Object) v2);
@@ -73,8 +68,7 @@ public class ImmutableSetMultimap<K, V> extends ImmutableMultimap<K, V> implemen
         return builder.build();
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableSetMultimap<K, V> m1575of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5) {
+    public static <K, V> ImmutableSetMultimap<K, V> of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5) {
         Builder builder = builder();
         builder.put((Object) k, (Object) v);
         builder.put((Object) k2, (Object) v2);
@@ -169,7 +163,7 @@ public class ImmutableSetMultimap<K, V> extends ImmutableMultimap<K, V> implemen
     private static ImmutableSetMultimap copyOf(Multimap multimap, Comparator comparator) {
         Preconditions.checkNotNull(multimap);
         if (multimap.isEmpty() && comparator == null) {
-            return m1570of();
+            return of();
         }
         if (multimap instanceof ImmutableSetMultimap) {
             ImmutableSetMultimap immutableSetMultimap = (ImmutableSetMultimap) multimap;
@@ -187,7 +181,7 @@ public class ImmutableSetMultimap<K, V> extends ImmutableMultimap<K, V> implemen
     /* JADX WARN: Multi-variable type inference failed */
     static ImmutableSetMultimap fromMapEntries(Collection collection, Comparator comparator) {
         if (collection.isEmpty()) {
-            return m1570of();
+            return of();
         }
         ImmutableMap.Builder builder = new ImmutableMap.Builder(collection.size());
         Iterator it = collection.iterator();
@@ -312,7 +306,7 @@ public class ImmutableSetMultimap<K, V> extends ImmutableMultimap<K, V> implemen
 
     private static ImmutableSet emptySet(Comparator comparator) {
         if (comparator == null) {
-            return ImmutableSet.m1563of();
+            return ImmutableSet.of();
         }
         return ImmutableSortedSet.emptySet(comparator);
     }

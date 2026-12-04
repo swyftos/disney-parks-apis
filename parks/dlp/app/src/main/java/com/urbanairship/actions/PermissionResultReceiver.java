@@ -10,7 +10,7 @@ import com.urbanairship.json.JsonValue;
 import com.urbanairship.permission.Permission;
 import com.urbanairship.permission.PermissionStatus;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public abstract class PermissionResultReceiver extends ResultReceiver {
     public abstract void onResult(@NonNull Permission permission, @NonNull PermissionStatus permissionStatus, @NonNull PermissionStatus permissionStatus2);
 
@@ -24,7 +24,7 @@ public abstract class PermissionResultReceiver extends ResultReceiver {
         try {
             onResult(parsePermission(bundle, "permission"), parseStatus(bundle, PromptPermissionAction.BEFORE_PERMISSION_STATUS_RESULT_KEY), parseStatus(bundle, PromptPermissionAction.AFTER_PERMISSION_STATUS_RESULT_KEY));
         } catch (JsonException e) {
-            UALog.m1746e(e, "Failed to parse result", new Object[0]);
+            UALog.e(e, "Failed to parse result", new Object[0]);
         }
     }
 

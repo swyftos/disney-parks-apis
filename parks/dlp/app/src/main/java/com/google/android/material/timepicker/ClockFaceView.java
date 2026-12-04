@@ -26,12 +26,12 @@ import androidx.appcompat.content.res.AppCompatResources;
 import androidx.core.view.AccessibilityDelegateCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.R;
 import com.google.android.material.resources.MaterialResources;
+import com.google.common.primitives.Ints;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class ClockFaceView extends RadialViewGroup implements ClockHandView.OnRotateListener {
     private final int clockHandPadding;
     private final ClockHandView clockHandView;
@@ -53,13 +53,14 @@ class ClockFaceView extends RadialViewGroup implements ClockHandView.OnRotateLis
         this(context, attributeSet, R.attr.materialClockStyle);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public ClockFaceView(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
         this.textViewRect = new Rect();
         this.scratch = new RectF();
         this.scratchLineBounds = new Rect();
         this.textViewPool = new SparseArray();
-        this.gradientPositions = new float[]{BitmapDescriptorFactory.HUE_RED, 0.9f, 1.0f};
+        this.gradientPositions = new float[]{0.0f, 0.9f, 1.0f};
         TypedArray typedArrayObtainStyledAttributes = context.obtainStyledAttributes(attributeSet, R.styleable.ClockFaceView, i, R.style.Widget_MaterialComponents_TimePicker_Clock);
         Resources resources = getResources();
         ColorStateList colorStateList = MaterialResources.getColorStateList(context, typedArrayObtainStyledAttributes, R.styleable.ClockFaceView_clockNumberTextColor);
@@ -88,7 +89,6 @@ class ClockFaceView extends RadialViewGroup implements ClockHandView.OnRotateLis
         setFocusable(true);
         typedArrayObtainStyledAttributes.recycle();
         this.valueAccessibilityDelegate = new AccessibilityDelegateCompat() { // from class: com.google.android.material.timepicker.ClockFaceView.2
-            @Override // androidx.core.view.AccessibilityDelegateCompat
             public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
                 super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfoCompat);
                 int iIntValue = ((Integer) view.getTag(R.id.material_value_index)).intValue();
@@ -100,7 +100,6 @@ class ClockFaceView extends RadialViewGroup implements ClockHandView.OnRotateLis
                 accessibilityNodeInfoCompat.addAction(AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_CLICK);
             }
 
-            @Override // androidx.core.view.AccessibilityDelegateCompat
             public boolean performAccessibilityAction(View view, int i2, Bundle bundle) {
                 if (i2 == 16) {
                     long jUptimeMillis = SystemClock.uptimeMillis();
@@ -127,6 +126,7 @@ class ClockFaceView extends RadialViewGroup implements ClockHandView.OnRotateLis
         updateTextViews(i);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void updateTextViews(int i) {
         LayoutInflater layoutInflaterFrom = LayoutInflater.from(getContext());
         int size = this.textViewPool.size();
@@ -167,9 +167,9 @@ class ClockFaceView extends RadialViewGroup implements ClockHandView.OnRotateLis
         }
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        super/*android.view.View*/.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         AccessibilityNodeInfoCompat.wrap(accessibilityNodeInfo).setCollectionInfo(AccessibilityNodeInfoCompat.CollectionInfoCompat.obtain(1, this.values.length, false, 1));
     }
 
@@ -181,7 +181,6 @@ class ClockFaceView extends RadialViewGroup implements ClockHandView.OnRotateLis
         }
     }
 
-    @Override // androidx.constraintlayout.widget.ConstraintLayout, android.view.ViewGroup, android.view.View
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         findIntersectingTextView();
@@ -240,11 +239,11 @@ class ClockFaceView extends RadialViewGroup implements ClockHandView.OnRotateLis
         }
     }
 
-    @Override // androidx.constraintlayout.widget.ConstraintLayout, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onMeasure(int i, int i2) {
         DisplayMetrics displayMetrics = getResources().getDisplayMetrics();
         int iMax3 = (int) (this.clockSize / max3(this.minimumHeight / displayMetrics.heightPixels, this.minimumWidth / displayMetrics.widthPixels, 1.0f));
-        int iMakeMeasureSpec = View.MeasureSpec.makeMeasureSpec(iMax3, 1073741824);
+        int iMakeMeasureSpec = View.MeasureSpec.makeMeasureSpec(iMax3, Ints.MAX_POWER_OF_TWO);
         setMeasuredDimension(iMax3, iMax3);
         super.onMeasure(iMakeMeasureSpec, iMakeMeasureSpec);
     }

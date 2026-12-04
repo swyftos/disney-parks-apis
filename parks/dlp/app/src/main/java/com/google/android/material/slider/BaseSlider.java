@@ -41,7 +41,6 @@ import androidx.core.math.MathUtils;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.customview.widget.ExploreByTouchHelper;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.R;
 import com.google.android.material.animation.AnimationUtils;
 import com.google.android.material.drawable.DrawableUtils;
@@ -58,6 +57,7 @@ import com.google.android.material.slider.BaseOnSliderTouchListener;
 import com.google.android.material.slider.BaseSlider;
 import com.google.android.material.theme.overlay.MaterialThemeOverlay;
 import com.google.android.material.tooltip.TooltipDrawable;
+import com.google.common.primitives.Ints;
 import java.math.BigDecimal;
 import java.math.MathContext;
 import java.util.ArrayList;
@@ -66,7 +66,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOnChangeListener<S>, T extends BaseOnSliderTouchListener<S>> extends View {
     private static final String TAG = "BaseSlider";
     private AccessibilityEventSender accessibilityEventSender;
@@ -154,7 +154,7 @@ abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOnChangeL
     }
 
     protected float getMinSeparation() {
-        return BitmapDescriptorFactory.HUE_RED;
+        return 0.0f;
     }
 
     public BaseSlider(Context context, AttributeSet attributeSet, int i) {
@@ -169,7 +169,7 @@ abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOnChangeL
         this.values = new ArrayList();
         this.activeThumbIdx = -1;
         this.focusedThumbIdx = -1;
-        this.stepSize = BitmapDescriptorFactory.HUE_RED;
+        this.stepSize = 0.0f;
         this.tickVisible = true;
         this.isLongPress = false;
         this.trackPath = new Path();
@@ -238,10 +238,10 @@ abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOnChangeL
     private void processAttributes(Context context, AttributeSet attributeSet, int i) {
         TypedArray typedArrayObtainStyledAttributes = ThemeEnforcement.obtainStyledAttributes(context, attributeSet, R.styleable.Slider, i, DEF_STYLE_RES, new int[0]);
         this.labelStyle = typedArrayObtainStyledAttributes.getResourceId(R.styleable.Slider_labelStyle, R.style.Widget_MaterialComponents_Tooltip);
-        this.valueFrom = typedArrayObtainStyledAttributes.getFloat(R.styleable.Slider_android_valueFrom, BitmapDescriptorFactory.HUE_RED);
+        this.valueFrom = typedArrayObtainStyledAttributes.getFloat(R.styleable.Slider_android_valueFrom, 0.0f);
         this.valueTo = typedArrayObtainStyledAttributes.getFloat(R.styleable.Slider_android_valueTo, 1.0f);
         setValues(Float.valueOf(this.valueFrom));
-        this.stepSize = typedArrayObtainStyledAttributes.getFloat(R.styleable.Slider_android_stepSize, BitmapDescriptorFactory.HUE_RED);
+        this.stepSize = typedArrayObtainStyledAttributes.getFloat(R.styleable.Slider_android_stepSize, 0.0f);
         this.minTouchTargetSize = (int) Math.ceil(typedArrayObtainStyledAttributes.getDimension(R.styleable.Slider_minTouchTargetSize, (float) Math.ceil(ViewUtils.dpToPx(getContext(), 48))));
         boolean zHasValue = typedArrayObtainStyledAttributes.hasValue(R.styleable.Slider_trackColor);
         int i2 = zHasValue ? R.styleable.Slider_trackColor : R.styleable.Slider_trackColorInactive;
@@ -260,7 +260,7 @@ abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOnChangeL
         if (typedArrayObtainStyledAttributes.hasValue(R.styleable.Slider_thumbStrokeColor)) {
             setThumbStrokeColor(MaterialResources.getColorStateList(context, typedArrayObtainStyledAttributes, R.styleable.Slider_thumbStrokeColor));
         }
-        setThumbStrokeWidth(typedArrayObtainStyledAttributes.getDimension(R.styleable.Slider_thumbStrokeWidth, BitmapDescriptorFactory.HUE_RED));
+        setThumbStrokeWidth(typedArrayObtainStyledAttributes.getDimension(R.styleable.Slider_thumbStrokeWidth, 0.0f));
         ColorStateList colorStateList3 = MaterialResources.getColorStateList(context, typedArrayObtainStyledAttributes, R.styleable.Slider_haloColor);
         if (colorStateList3 == null) {
             colorStateList3 = AppCompatResources.getColorStateList(context, R.color.material_slider_halo_color);
@@ -289,7 +289,7 @@ abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOnChangeL
         setThumbWidth(dimensionPixelSize2);
         setThumbHeight(dimensionPixelSize3);
         setHaloRadius(typedArrayObtainStyledAttributes.getDimensionPixelSize(R.styleable.Slider_haloRadius, 0));
-        setThumbElevation(typedArrayObtainStyledAttributes.getDimension(R.styleable.Slider_thumbElevation, BitmapDescriptorFactory.HUE_RED));
+        setThumbElevation(typedArrayObtainStyledAttributes.getDimension(R.styleable.Slider_thumbElevation, 0.0f));
         setTrackHeight(typedArrayObtainStyledAttributes.getDimensionPixelSize(R.styleable.Slider_trackHeight, 0));
         setTickActiveRadius(typedArrayObtainStyledAttributes.getDimensionPixelSize(R.styleable.Slider_tickRadiusActive, this.trackStopIndicatorSize / 2));
         setTickInactiveRadius(typedArrayObtainStyledAttributes.getDimensionPixelSize(R.styleable.Slider_tickRadiusInactive, this.trackStopIndicatorSize / 2));
@@ -335,7 +335,7 @@ abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOnChangeL
     }
 
     private void validateStepSize() {
-        if (this.stepSize > BitmapDescriptorFactory.HUE_RED && !valueLandsOnTick(this.valueTo)) {
+        if (this.stepSize > 0.0f && !valueLandsOnTick(this.valueTo)) {
             throw new IllegalStateException(String.format("The stepSize(%s) must be 0, or a factor of the valueFrom(%s)-valueTo(%s) range", Float.valueOf(this.stepSize), Float.valueOf(this.valueFrom), Float.valueOf(this.valueTo)));
         }
     }
@@ -345,7 +345,7 @@ abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOnChangeL
             if (f.floatValue() < this.valueFrom || f.floatValue() > this.valueTo) {
                 throw new IllegalStateException(String.format("Slider value(%s) must be greater or equal to valueFrom(%s), and lower or equal to valueTo(%s)", f, Float.valueOf(this.valueFrom), Float.valueOf(this.valueTo)));
             }
-            if (this.stepSize > BitmapDescriptorFactory.HUE_RED && !valueLandsOnTick(f.floatValue())) {
+            if (this.stepSize > 0.0f && !valueLandsOnTick(f.floatValue())) {
                 throw new IllegalStateException(String.format("Value(%s) must be equal to valueFrom(%s) plus a multiple of stepSize(%s) when using stepSize(%s)", f, Float.valueOf(this.valueFrom), Float.valueOf(this.stepSize), Float.valueOf(this.stepSize)));
             }
         }
@@ -353,11 +353,11 @@ abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOnChangeL
 
     private void validateMinSeparation() {
         float minSeparation = getMinSeparation();
-        if (minSeparation < BitmapDescriptorFactory.HUE_RED) {
+        if (minSeparation < 0.0f) {
             throw new IllegalStateException(String.format("minSeparation(%s) must be greater or equal to 0", Float.valueOf(minSeparation)));
         }
         float f = this.stepSize;
-        if (f <= BitmapDescriptorFactory.HUE_RED || minSeparation <= BitmapDescriptorFactory.HUE_RED) {
+        if (f <= 0.0f || minSeparation <= 0.0f) {
             return;
         }
         if (this.separationUnit != 1) {
@@ -370,7 +370,7 @@ abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOnChangeL
 
     private void warnAboutFloatingPointError() {
         float f = this.stepSize;
-        if (f == BitmapDescriptorFactory.HUE_RED) {
+        if (f == 0.0f) {
             return;
         }
         if (((int) f) != f) {
@@ -482,7 +482,7 @@ abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOnChangeL
     }
 
     public void setStepSize(float f) {
-        if (f < BitmapDescriptorFactory.HUE_RED) {
+        if (f < 0.0f) {
             throw new IllegalArgumentException(String.format("The stepSize(%s) must be 0, or a factor of the valueFrom(%s)-valueTo(%s) range", Float.valueOf(f), Float.valueOf(this.valueFrom), Float.valueOf(this.valueTo)));
         }
         if (this.stepSize != f) {
@@ -1009,7 +1009,7 @@ abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOnChangeL
 
     @Override // android.view.View
     protected void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.widgetHeight + ((this.labelBehavior == 1 || shouldAlwaysShowLabel()) ? ((TooltipDrawable) this.labels.get(0)).getIntrinsicHeight() : 0), 1073741824));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.widgetHeight + ((this.labelBehavior == 1 || shouldAlwaysShowLabel()) ? ((TooltipDrawable) this.labels.get(0)).getIntrinsicHeight() : 0), Ints.MAX_POWER_OF_TWO));
     }
 
     @Override // android.view.View
@@ -1019,7 +1019,7 @@ abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOnChangeL
     }
 
     private void maybeCalculateTicksCoordinates() {
-        if (this.stepSize <= BitmapDescriptorFactory.HUE_RED) {
+        if (this.stepSize <= 0.0f) {
             return;
         }
         validateConfigurationIfDirty();
@@ -1169,7 +1169,7 @@ abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOnChangeL
                         f2 = fValueToX2;
                     }
                 }
-                int i6 = C36393.f3511xd982e6cc[fullCornerDirection.ordinal()];
+                int i6 = AnonymousClass3.$SwitchMap$com$google$android$material$slider$BaseSlider$FullCornerDirection[fullCornerDirection.ordinal()];
                 if (i6 != 1) {
                     if (i6 == 2) {
                         fValueToX -= this.trackHeight / 2.0f;
@@ -1206,29 +1206,27 @@ abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOnChangeL
         canvas.drawLine(fValueToX, f5, f2, f5, this.activeTrackPaint);
     }
 
-    /* JADX INFO: renamed from: com.google.android.material.slider.BaseSlider$3 */
-    static /* synthetic */ class C36393 {
-
-        /* JADX INFO: renamed from: $SwitchMap$com$google$android$material$slider$BaseSlider$FullCornerDirection */
-        static final /* synthetic */ int[] f3511xd982e6cc;
+    /* JADX INFO: renamed from: com.google.android.material.slider.BaseSlider$3, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass3 {
+        static final /* synthetic */ int[] $SwitchMap$com$google$android$material$slider$BaseSlider$FullCornerDirection;
 
         static {
             int[] iArr = new int[FullCornerDirection.values().length];
-            f3511xd982e6cc = iArr;
+            $SwitchMap$com$google$android$material$slider$BaseSlider$FullCornerDirection = iArr;
             try {
                 iArr[FullCornerDirection.NONE.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f3511xd982e6cc[FullCornerDirection.LEFT.ordinal()] = 2;
+                $SwitchMap$com$google$android$material$slider$BaseSlider$FullCornerDirection[FullCornerDirection.LEFT.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                f3511xd982e6cc[FullCornerDirection.RIGHT.ordinal()] = 3;
+                $SwitchMap$com$google$android$material$slider$BaseSlider$FullCornerDirection[FullCornerDirection.RIGHT.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
             try {
-                f3511xd982e6cc[FullCornerDirection.BOTH.ordinal()] = 4;
+                $SwitchMap$com$google$android$material$slider$BaseSlider$FullCornerDirection[FullCornerDirection.BOTH.ordinal()] = 4;
             } catch (NoSuchFieldError unused4) {
             }
         }
@@ -1251,7 +1249,7 @@ abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOnChangeL
         int i3 = this.trackHeight;
         float f = i3 / 2.0f;
         float f2 = i3 / 2.0f;
-        int[] iArr = C36393.f3511xd982e6cc;
+        int[] iArr = AnonymousClass3.$SwitchMap$com$google$android$material$slider$BaseSlider$FullCornerDirection;
         int i4 = iArr[fullCornerDirection.ordinal()];
         if (i4 == 1) {
             i = this.trackInsideCornerSize;
@@ -1327,7 +1325,7 @@ abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOnChangeL
     }
 
     private void maybeDrawTicks(Canvas canvas) {
-        if (!this.tickVisible || this.stepSize <= BitmapDescriptorFactory.HUE_RED) {
+        if (!this.tickVisible || this.stepSize <= 0.0f) {
             return;
         }
         float[] activeRange = getActiveRange();
@@ -1413,7 +1411,7 @@ abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOnChangeL
         float x = motionEvent.getX();
         float f = (x - this.trackSidePadding) / this.trackWidth;
         this.touchPosition = f;
-        float fMax = Math.max(BitmapDescriptorFactory.HUE_RED, f);
+        float fMax = Math.max(0.0f, f);
         this.touchPosition = fMax;
         this.touchPosition = Math.min(1.0f, fMax);
         int actionMasked = motionEvent.getActionMasked();
@@ -1495,7 +1493,7 @@ abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOnChangeL
 
     private double snapPosition(float f) {
         float f2 = this.stepSize;
-        if (f2 <= BitmapDescriptorFactory.HUE_RED) {
+        if (f2 <= 0.0f) {
             return f;
         }
         int i = (int) ((this.valueTo - this.valueFrom) / f2);
@@ -1516,7 +1514,7 @@ abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOnChangeL
             if (Float.compare(fAbs2, fAbs) > 0) {
                 break;
             }
-            boolean z = !isRtl() ? fValueToX2 - fValueToX >= BitmapDescriptorFactory.HUE_RED : fValueToX2 - fValueToX <= BitmapDescriptorFactory.HUE_RED;
+            boolean z = !isRtl() ? fValueToX2 - fValueToX >= 0.0f : fValueToX2 - fValueToX <= 0.0f;
             if (Float.compare(fAbs2, fAbs) < 0) {
                 this.activeThumbIdx = i;
             } else {
@@ -1580,8 +1578,8 @@ abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOnChangeL
     }
 
     private float dimenToValue(float f) {
-        if (f == BitmapDescriptorFactory.HUE_RED) {
-            return BitmapDescriptorFactory.HUE_RED;
+        if (f == 0.0f) {
+            return 0.0f;
         }
         float f2 = (f - this.trackSidePadding) / this.trackWidth;
         float f3 = this.valueFrom;
@@ -1960,7 +1958,7 @@ abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOnChangeL
 
     private float calculateStepIncrement() {
         float f = this.stepSize;
-        if (f == BitmapDescriptorFactory.HUE_RED) {
+        if (f == 0.0f) {
             return 1.0f;
         }
         return f;
@@ -2137,7 +2135,6 @@ abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOnChangeL
             this.slider = baseSlider;
         }
 
-        @Override // androidx.customview.widget.ExploreByTouchHelper
         protected int getVirtualViewAt(float f, float f2) {
             for (int i = 0; i < this.slider.getValues().size(); i++) {
                 this.slider.updateBoundsForVirtualViewId(i, this.virtualViewBounds);
@@ -2148,14 +2145,12 @@ abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOnChangeL
             return -1;
         }
 
-        @Override // androidx.customview.widget.ExploreByTouchHelper
         protected void getVisibleVirtualViews(List list) {
             for (int i = 0; i < this.slider.getValues().size(); i++) {
                 list.add(Integer.valueOf(i));
             }
         }
 
-        @Override // androidx.customview.widget.ExploreByTouchHelper
         protected void onPopulateNodeForVirtualView(int i, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
             accessibilityNodeInfoCompat.addAction(AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_SET_PROGRESS);
             List<Float> values = this.slider.getValues();
@@ -2198,7 +2193,6 @@ abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOnChangeL
             return "";
         }
 
-        @Override // androidx.customview.widget.ExploreByTouchHelper
         protected boolean onPerformActionForVirtualView(int i, int i2, Bundle bundle) {
             if (!this.slider.isEnabled()) {
                 return false;
@@ -2219,8 +2213,8 @@ abstract class BaseSlider<S extends BaseSlider<S, L, T>, L extends BaseOnChangeL
                 invalidateVirtualView(i);
                 return true;
             }
-            if (i2 == 16908349 && bundle != null && bundle.containsKey(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_PROGRESS_VALUE)) {
-                if (this.slider.snapThumbToValue(i, bundle.getFloat(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_PROGRESS_VALUE))) {
+            if (i2 == 16908349 && bundle != null && bundle.containsKey("android.view.accessibility.action.ARGUMENT_PROGRESS_VALUE")) {
+                if (this.slider.snapThumbToValue(i, bundle.getFloat("android.view.accessibility.action.ARGUMENT_PROGRESS_VALUE"))) {
                     this.slider.updateHaloHotspot();
                     this.slider.postInvalidate();
                     invalidateVirtualView(i);

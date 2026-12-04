@@ -3,7 +3,7 @@ package io.reactivex.internal.subscriptions;
 import io.reactivex.annotations.Nullable;
 import org.reactivestreams.Subscriber;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class DeferredScalarSubscription<T> extends BasicIntQueueSubscription<T> {
     private static final long serialVersionUID = -2151279923272604993L;
     protected final Subscriber<? super T> downstream;

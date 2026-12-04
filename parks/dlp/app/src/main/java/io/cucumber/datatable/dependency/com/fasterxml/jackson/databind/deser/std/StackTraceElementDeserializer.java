@@ -6,7 +6,7 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.Deseriali
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.DeserializationFeature;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class StackTraceElementDeserializer extends StdScalarDeserializer<StackTraceElement> {
     private static final long serialVersionUID = 1;
 

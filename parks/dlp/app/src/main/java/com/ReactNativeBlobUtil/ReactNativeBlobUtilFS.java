@@ -8,7 +8,8 @@ import android.os.Environment;
 import android.os.StatFs;
 import android.util.Base64;
 import androidx.work.Data;
-import com.facebook.common.util.UriUtil;
+import ch.qos.logback.core.joran.action.Action;
+import com.amazonaws.services.s3.internal.Constants;
 import com.facebook.react.bridge.Arguments;
 import com.facebook.react.bridge.Callback;
 import com.facebook.react.bridge.Promise;
@@ -17,7 +18,7 @@ import com.facebook.react.bridge.ReadableArray;
 import com.facebook.react.bridge.WritableArray;
 import com.facebook.react.bridge.WritableMap;
 import com.facebook.react.modules.core.DeviceEventManagerModule;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
+import com.urbanairship.android.framework.proxy.proxies.LiveUpdateRequest;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
@@ -30,19 +31,18 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Locale;
 import java.util.Map;
-import org.apache.commons.codec.digest.MessageDigestAlgorithms;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class ReactNativeBlobUtilFS {
     private DeviceEventManagerModule.RCTDeviceEventEmitter emitter;
     private ReactApplicationContext mCtx;
 
     ReactNativeBlobUtilFS(ReactApplicationContext reactApplicationContext) {
         this.mCtx = reactApplicationContext;
-        this.emitter = (DeviceEventManagerModule.RCTDeviceEventEmitter) reactApplicationContext.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class);
+        this.emitter = reactApplicationContext.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class);
     }
 
-    static void writeFile(String str, String str2, String str3, boolean z, boolean z2, Promise promise) {
+    static void writeFile(String str, String str2, String str3, boolean z, boolean z2, Promise promise) throws Throwable {
         int length;
         FileOutputStream fileOutputStream;
         try {
@@ -251,7 +251,7 @@ class ReactNativeBlobUtilFS {
             } else {
                 b = -1;
             }
-        } else if (lowerCase.equals("base64")) {
+        } else if (lowerCase.equals(ReactNativeBlobUtilConst.RNFB_RESPONSE_BASE64)) {
             b = 0;
         } else {
             b = -1;
@@ -377,9 +377,9 @@ class ReactNativeBlobUtilFS {
     static void unlink(String str, Callback callback) {
         try {
             deleteRecursive(new File(ReactNativeBlobUtilUtils.normalizePath(str)));
-            callback.invoke(null, Boolean.TRUE);
+            callback.invoke(new Object[]{null, Boolean.TRUE});
         } catch (Exception e) {
-            callback.invoke(e.getLocalizedMessage(), Boolean.FALSE);
+            callback.invoke(new Object[]{e.getLocalizedMessage(), Boolean.FALSE});
         }
     }
 
@@ -426,8 +426,7 @@ class ReactNativeBlobUtilFS {
     /* JADX WARN: Code duplicated, block: B:63:0x010b A[DONT_INVERT] */
     /* JADX WARN: Code duplicated, block: B:64:0x010d A[Catch: Exception -> 0x0109, TRY_LEAVE, TryCatch #4 {Exception -> 0x0109, blocks: (B:60:0x0105, B:64:0x010d), top: B:70:0x0105 }] */
     /* JADX WARN: Code duplicated, block: B:70:0x0105 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /* JADX INFO: renamed from: cp */
-    static void m424cp(String str, String str2, Callback callback) {
+    static void cp(String str, String str2, Callback callback) throws Throwable {
         FileOutputStream fileOutputStream;
         String str3;
         String strNormalizePath = ReactNativeBlobUtilUtils.normalizePath(str2);
@@ -436,7 +435,7 @@ class ReactNativeBlobUtilFS {
             InputStream inputStreamInputStreamFromPath = inputStreamFromPath(str);
             try {
                 if (inputStreamInputStreamFromPath == null) {
-                    callback.invoke("Source file at path`" + str + "` does not exist or can not be opened");
+                    callback.invoke(new Object[]{"Source file at path`" + str + "` does not exist or can not be opened"});
                     if (inputStreamInputStreamFromPath != null) {
                         try {
                             inputStreamInputStreamFromPath.close();
@@ -449,7 +448,7 @@ class ReactNativeBlobUtilFS {
                     return;
                 }
                 if (!new File(strNormalizePath).exists() && !new File(strNormalizePath).createNewFile()) {
-                    callback.invoke("Destination file at '" + strNormalizePath + "' already exists");
+                    callback.invoke(new Object[]{"Destination file at '" + strNormalizePath + "' already exists"});
                     try {
                         inputStreamInputStreamFromPath.close();
                         return;
@@ -526,7 +525,7 @@ class ReactNativeBlobUtilFS {
                     throw th;
                 }
                 if (str3 != "") {
-                    callback.invoke(str3);
+                    callback.invoke(new Object[]{str3});
                 } else {
                     callback.invoke(new Object[0]);
                 }
@@ -548,32 +547,31 @@ class ReactNativeBlobUtilFS {
         }
     }
 
-    /* JADX INFO: renamed from: mv */
-    static void m427mv(String str, String str2, Callback callback) {
+    static void mv(String str, String str2, Callback callback) {
         String strNormalizePath = ReactNativeBlobUtilUtils.normalizePath(str);
         String strNormalizePath2 = ReactNativeBlobUtilUtils.normalizePath(str2);
         File file = new File(strNormalizePath);
         if (!file.exists()) {
-            callback.invoke("Source file at path `" + strNormalizePath + "` does not exist");
+            callback.invoke(new Object[]{"Source file at path `" + strNormalizePath + "` does not exist"});
             return;
         }
         try {
             File file2 = new File(strNormalizePath2);
             File parentFile = file2.getParentFile();
             if (parentFile != null && !parentFile.exists()) {
-                callback.invoke("mv failed because the destination directory doesn't exist");
+                callback.invoke(new Object[]{"mv failed because the destination directory doesn't exist"});
                 return;
             }
             if (file2.exists()) {
                 file2.delete();
             }
             if (!file.renameTo(file2)) {
-                callback.invoke("mv failed for unknown reasons");
+                callback.invoke(new Object[]{"mv failed for unknown reasons"});
             } else {
                 callback.invoke(new Object[0]);
             }
         } catch (Exception e) {
-            callback.invoke(e.toString());
+            callback.invoke(new Object[]{e.toString()});
         }
     }
 
@@ -581,25 +579,24 @@ class ReactNativeBlobUtilFS {
         if (isAsset(str)) {
             try {
                 ReactNativeBlobUtilImpl.RCTContext.getAssets().openFd(str.replace(ReactNativeBlobUtilConst.FILE_PREFIX_BUNDLE_ASSET, ""));
-                callback.invoke(Boolean.TRUE, Boolean.FALSE);
+                callback.invoke(new Object[]{Boolean.TRUE, Boolean.FALSE});
                 return;
             } catch (IOException unused) {
                 Boolean bool = Boolean.FALSE;
-                callback.invoke(bool, bool);
+                callback.invoke(new Object[]{bool, bool});
                 return;
             }
         }
         String strNormalizePath = ReactNativeBlobUtilUtils.normalizePath(str);
         if (strNormalizePath != null) {
-            callback.invoke(Boolean.valueOf(new File(strNormalizePath).exists()), Boolean.valueOf(new File(strNormalizePath).isDirectory()));
+            callback.invoke(new Object[]{Boolean.valueOf(new File(strNormalizePath).exists()), Boolean.valueOf(new File(strNormalizePath).isDirectory())});
         } else {
             Boolean bool2 = Boolean.FALSE;
-            callback.invoke(bool2, bool2);
+            callback.invoke(new Object[]{bool2, bool2});
         }
     }
 
-    /* JADX INFO: renamed from: ls */
-    static void m426ls(String str, Promise promise) {
+    static void ls(String str, Promise promise) {
         try {
             String strNormalizePath = ReactNativeBlobUtilUtils.normalizePath(str);
             File file = new File(strNormalizePath);
@@ -668,12 +665,12 @@ class ReactNativeBlobUtilFS {
             public Integer doInBackground(String... strArr) {
                 WritableArray writableArrayCreateArray = Arguments.createArray();
                 if (strArr[0] == null) {
-                    callback.invoke("the path specified for lstat is either `null` or `undefined`.");
+                    callback.invoke(new Object[]{"the path specified for lstat is either `null` or `undefined`."});
                     return 0;
                 }
                 File file = new File(strArr[0]);
                 if (!file.exists()) {
-                    callback.invoke("failed to lstat path `" + strArr[0] + "` because it does not exist or it is not a folder");
+                    callback.invoke(new Object[]{"failed to lstat path `" + strArr[0] + "` because it does not exist or it is not a folder"});
                     return 0;
                 }
                 if (file.isDirectory()) {
@@ -683,7 +680,7 @@ class ReactNativeBlobUtilFS {
                 } else {
                     writableArrayCreateArray.pushMap(ReactNativeBlobUtilFS.statFile(file.getAbsolutePath()));
                 }
-                callback.invoke(null, writableArrayCreateArray);
+                callback.invoke(new Object[]{null, writableArrayCreateArray});
                 return 0;
             }
         }.execute(ReactNativeBlobUtilUtils.normalizePath(str));
@@ -694,12 +691,12 @@ class ReactNativeBlobUtilFS {
             String strNormalizePath = ReactNativeBlobUtilUtils.normalizePath(str);
             WritableMap writableMapStatFile = statFile(strNormalizePath);
             if (writableMapStatFile == null) {
-                callback.invoke("failed to stat path `" + strNormalizePath + "` because it does not exist or it is not a folder", null);
+                callback.invoke(new Object[]{"failed to stat path `" + strNormalizePath + "` because it does not exist or it is not a folder", null});
             } else {
-                callback.invoke(null, writableMapStatFile);
+                callback.invoke(new Object[]{null, writableMapStatFile});
             }
         } catch (Exception e) {
-            callback.invoke(e.getLocalizedMessage());
+            callback.invoke(new Object[]{e.getLocalizedMessage()});
         }
     }
 
@@ -711,9 +708,9 @@ class ReactNativeBlobUtilFS {
                 String strReplace = strNormalizePath.replace(ReactNativeBlobUtilConst.FILE_PREFIX_BUNDLE_ASSET, "");
                 AssetFileDescriptor assetFileDescriptorOpenFd = ReactNativeBlobUtilImpl.RCTContext.getAssets().openFd(strReplace);
                 writableMapCreateMap.putString("filename", strReplace);
-                writableMapCreateMap.putString("path", strNormalizePath);
-                writableMapCreateMap.putString("type", UriUtil.LOCAL_ASSET_SCHEME);
-                writableMapCreateMap.putString(TCEventPropertiesNames.TCP_SIZE, String.valueOf(assetFileDescriptorOpenFd.getLength()));
+                writableMapCreateMap.putString(ReactNativeBlobUtilConst.RNFB_RESPONSE_PATH, strNormalizePath);
+                writableMapCreateMap.putString(LiveUpdateRequest.TYPE, "asset");
+                writableMapCreateMap.putString("size", String.valueOf(assetFileDescriptorOpenFd.getLength()));
                 writableMapCreateMap.putInt("lastModified", 0);
             } else {
                 File file = new File(strNormalizePath);
@@ -721,9 +718,9 @@ class ReactNativeBlobUtilFS {
                     return null;
                 }
                 writableMapCreateMap.putString("filename", file.getName());
-                writableMapCreateMap.putString("path", file.getPath());
-                writableMapCreateMap.putString("type", file.isDirectory() ? "directory" : "file");
-                writableMapCreateMap.putString(TCEventPropertiesNames.TCP_SIZE, String.valueOf(file.length()));
+                writableMapCreateMap.putString(ReactNativeBlobUtilConst.RNFB_RESPONSE_PATH, file.getPath());
+                writableMapCreateMap.putString(LiveUpdateRequest.TYPE, file.isDirectory() ? "directory" : Action.FILE_ATTRIBUTE);
+                writableMapCreateMap.putString("size", String.valueOf(file.length()));
                 writableMapCreateMap.putString("lastModified", String.valueOf(file.lastModified()));
             }
             return writableMapCreateMap;
@@ -737,11 +734,11 @@ class ReactNativeBlobUtilFS {
             MediaScannerConnection.scanFile(this.mCtx, strArr, strArr2, new MediaScannerConnection.OnScanCompletedListener() { // from class: com.ReactNativeBlobUtil.ReactNativeBlobUtilFS.2
                 @Override // android.media.MediaScannerConnection.OnScanCompletedListener
                 public void onScanCompleted(String str, Uri uri) {
-                    callback.invoke(null, Boolean.TRUE);
+                    callback.invoke(new Object[]{null, Boolean.TRUE});
                 }
             });
         } catch (Exception e) {
-            callback.invoke(e.getLocalizedMessage(), null);
+            callback.invoke(new Object[]{e.getLocalizedMessage(), null});
         }
     }
 
@@ -749,7 +746,7 @@ class ReactNativeBlobUtilFS {
         int i;
         try {
             HashMap map = new HashMap();
-            map.put("md5", MessageDigestAlgorithms.MD5);
+            map.put("md5", "MD5");
             map.put("sha1", "SHA-1");
             map.put("sha224", "SHA-224");
             map.put("sha256", "SHA-256");
@@ -769,7 +766,7 @@ class ReactNativeBlobUtilFS {
                 promise.reject("ENOENT", "No such file '" + str + "'");
                 return;
             }
-            byte[] bArr = new byte[1048576];
+            byte[] bArr = new byte[Constants.MB];
             while (true) {
                 int i2 = inputStreamInputStreamFromPath.read(bArr);
                 if (i2 == -1) {
@@ -841,8 +838,7 @@ class ReactNativeBlobUtilFS {
         }
     }
 
-    /* JADX INFO: renamed from: df */
-    static void m425df(Callback callback, ReactApplicationContext reactApplicationContext) {
+    static void df(Callback callback, ReactApplicationContext reactApplicationContext) {
         StatFs statFs = new StatFs(reactApplicationContext.getFilesDir().getPath());
         WritableMap writableMapCreateMap = Arguments.createMap();
         writableMapCreateMap.putString("internal_free", String.valueOf(statFs.getFreeBytes()));
@@ -856,7 +852,7 @@ class ReactNativeBlobUtilFS {
             writableMapCreateMap.putString("external_free", "-1");
             writableMapCreateMap.putString("external_total", "-1");
         }
-        callback.invoke(null, writableMapCreateMap);
+        callback.invoke(new Object[]{null, writableMapCreateMap});
     }
 
     static void removeSession(ReadableArray readableArray, final Callback callback) {
@@ -874,7 +870,7 @@ class ReactNativeBlobUtilFS {
                         }
                     }
                     if (arrayList.isEmpty()) {
-                        callback.invoke(null, Boolean.TRUE);
+                        callback.invoke(new Object[]{null, Boolean.TRUE});
                     } else {
                         StringBuilder sb = new StringBuilder();
                         sb.append("Failed to delete: ");
@@ -883,10 +879,10 @@ class ReactNativeBlobUtilFS {
                             sb.append((String) it.next());
                             sb.append(", ");
                         }
-                        callback.invoke(sb.toString());
+                        callback.invoke(new Object[]{sb.toString()});
                     }
                 } catch (Exception e) {
-                    callback.invoke(e.getLocalizedMessage());
+                    callback.invoke(new Object[]{e.getLocalizedMessage()});
                 }
                 return Integer.valueOf(readableArrayArr[0].size());
             }

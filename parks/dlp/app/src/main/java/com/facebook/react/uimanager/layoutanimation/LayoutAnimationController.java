@@ -6,13 +6,12 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.animation.Animation;
 import androidx.annotation.Nullable;
-import androidx.constraintlayout.core.motion.utils.TypedValues;
 import com.facebook.react.bridge.Callback;
 import com.facebook.react.bridge.ReadableMap;
 import com.facebook.react.bridge.UiThreadUtil;
 import javax.annotation.concurrent.NotThreadSafe;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @NotThreadSafe
 public class LayoutAnimationController {
 
@@ -31,7 +30,7 @@ public class LayoutAnimationController {
             return;
         }
         this.mShouldAnimateLayout = false;
-        int i = readableMap.hasKey(TypedValues.TransitionType.S_DURATION) ? readableMap.getInt(TypedValues.TransitionType.S_DURATION) : 0;
+        int i = readableMap.hasKey("duration") ? readableMap.getInt("duration") : 0;
         LayoutAnimationType layoutAnimationType = LayoutAnimationType.CREATE;
         if (readableMap.hasKey(LayoutAnimationType.toString(layoutAnimationType))) {
             this.mLayoutCreateAnimation.initializeFromConfig(readableMap.getMap(LayoutAnimationType.toString(layoutAnimationType)), i);

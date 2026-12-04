@@ -2,7 +2,7 @@ package androidx.media3.decoder;
 
 import androidx.annotation.CallSuper;
 import androidx.annotation.Nullable;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.decoder.DecoderException;
@@ -10,7 +10,7 @@ import androidx.media3.decoder.DecoderInputBuffer;
 import androidx.media3.decoder.DecoderOutputBuffer;
 import java.util.ArrayDeque;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public abstract class SimpleDecoder<I extends DecoderInputBuffer, O extends DecoderOutputBuffer, E extends DecoderException> implements Decoder<I, O, E> {
     private int availableInputBufferCount;
@@ -22,7 +22,7 @@ public abstract class SimpleDecoder<I extends DecoderInputBuffer, O extends Deco
     private DecoderException exception;
     private boolean flushed;
     private final Object lock = new Object();
-    private long outputStartTimeUs = C0740C.TIME_UNSET;
+    private long outputStartTimeUs = C.TIME_UNSET;
     private final ArrayDeque queuedInputBuffers = new ArrayDeque();
     private final ArrayDeque queuedOutputBuffers = new ArrayDeque();
     private boolean released;
@@ -69,7 +69,7 @@ public abstract class SimpleDecoder<I extends DecoderInputBuffer, O extends Deco
         boolean z;
         synchronized (this.lock) {
             long j2 = this.outputStartTimeUs;
-            z = j2 == C0740C.TIME_UNSET || j >= j2;
+            z = j2 == C.TIME_UNSET || j >= j2;
         }
         return z;
     }
@@ -228,7 +228,7 @@ public abstract class SimpleDecoder<I extends DecoderInputBuffer, O extends Deco
             } else {
                 decoderOutputBuffer.timeUs = decoderInputBuffer.timeUs;
                 if (decoderInputBuffer.isFirstSample()) {
-                    decoderOutputBuffer.addFlag(C0740C.BUFFER_FLAG_FIRST_SAMPLE);
+                    decoderOutputBuffer.addFlag(C.BUFFER_FLAG_FIRST_SAMPLE);
                 }
                 if (!isAtLeastOutputStartTimeUs(decoderInputBuffer.timeUs)) {
                     decoderOutputBuffer.shouldBeSkipped = true;

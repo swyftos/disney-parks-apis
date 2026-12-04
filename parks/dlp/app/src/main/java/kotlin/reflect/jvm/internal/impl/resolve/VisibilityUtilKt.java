@@ -6,15 +6,15 @@ import kotlin.reflect.jvm.internal.impl.descriptors.CallableMemberDescriptor;
 import kotlin.reflect.jvm.internal.impl.descriptors.DescriptorVisibilities;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class VisibilityUtilKt {
     @NotNull
-    public static final CallableMemberDescriptor findMemberWithMaxVisibility(@NotNull Collection<? extends CallableMemberDescriptor> descriptors) {
+    public static final CallableMemberDescriptor findMemberWithMaxVisibility(@NotNull Collection<? extends CallableMemberDescriptor> collection) {
         Integer numCompare;
-        Intrinsics.checkNotNullParameter(descriptors, "descriptors");
-        descriptors.isEmpty();
+        Intrinsics.checkNotNullParameter(collection, "descriptors");
+        collection.isEmpty();
         CallableMemberDescriptor callableMemberDescriptor = null;
-        for (CallableMemberDescriptor callableMemberDescriptor2 : descriptors) {
+        for (CallableMemberDescriptor callableMemberDescriptor2 : collection) {
             if (callableMemberDescriptor == null || ((numCompare = DescriptorVisibilities.compare(callableMemberDescriptor.getVisibility(), callableMemberDescriptor2.getVisibility())) != null && numCompare.intValue() < 0)) {
                 callableMemberDescriptor = callableMemberDescriptor2;
             }

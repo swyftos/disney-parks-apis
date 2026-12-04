@@ -28,7 +28,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class SurfaceEdge {
     private final Rect mCropRect;
     private final int mFormat;
@@ -279,14 +279,14 @@ public class SurfaceEdge {
 
     private void notifyTransformationInfoUpdate() {
         Threads.checkMainThread();
-        SurfaceRequest.TransformationInfo transformationInfoM41of = SurfaceRequest.TransformationInfo.m41of(this.mCropRect, this.mRotationDegrees, this.mTargetRotation, hasCameraTransform(), this.mSensorToBufferTransform, this.mMirroring);
+        SurfaceRequest.TransformationInfo transformationInfoOf = SurfaceRequest.TransformationInfo.of(this.mCropRect, this.mRotationDegrees, this.mTargetRotation, hasCameraTransform(), this.mSensorToBufferTransform, this.mMirroring);
         SurfaceRequest surfaceRequest = this.mProviderSurfaceRequest;
         if (surfaceRequest != null) {
-            surfaceRequest.updateTransformationInfo(transformationInfoM41of);
+            surfaceRequest.updateTransformationInfo(transformationInfoOf);
         }
         Iterator it = this.mTransformationUpdatesListeners.iterator();
         while (it.hasNext()) {
-            ((Consumer) it.next()).accept(transformationInfoM41of);
+            ((Consumer) it.next()).accept(transformationInfoOf);
         }
     }
 

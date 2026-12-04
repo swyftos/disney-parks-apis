@@ -12,13 +12,12 @@ import androidx.camera.core.impl.utils.TransformUtils;
 import androidx.concurrent.futures.CallbackToFutureAdapter;
 import androidx.core.util.Consumer;
 import androidx.core.util.Preconditions;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.common.util.concurrent.ListenableFuture;
 import java.util.concurrent.Executor;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class SurfaceOutputImpl implements SurfaceOutput {
     private final float[] mAdditionalTransform;
     private final SurfaceOutput.CameraInputInfo mCameraInputInfo;
@@ -112,14 +111,14 @@ final class SurfaceOutputImpl implements SurfaceOutput {
                     }
                 });
             } catch (RejectedExecutionException e) {
-                Logger.m29d("SurfaceOutputImpl", "Processor executor closed. Close request not posted.", e);
+                Logger.d("SurfaceOutputImpl", "Processor executor closed. Close request not posted.", e);
             }
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$requestClose$1(AtomicReference atomicReference) {
-        ((Consumer) atomicReference.get()).accept(SurfaceOutput.Event.m39of(0, this));
+        ((Consumer) atomicReference.get()).accept(SurfaceOutput.Event.of(0, this));
     }
 
     @Override // androidx.camera.core.SurfaceOutput
@@ -178,7 +177,7 @@ final class SurfaceOutputImpl implements SurfaceOutput {
         MatrixExt.preVerticalFlip(fArr, 0.5f);
         MatrixExt.preRotate(fArr, cameraInputInfo.getRotationDegrees(), 0.5f, 0.5f);
         if (cameraInputInfo.getMirroring()) {
-            android.opengl.Matrix.translateM(fArr, 0, 1.0f, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED);
+            android.opengl.Matrix.translateM(fArr, 0, 1.0f, 0.0f, 0.0f);
             android.opengl.Matrix.scaleM(fArr, 0, -1.0f, 1.0f, 1.0f);
         }
         Size sizeRotateSize = TransformUtils.rotateSize(cameraInputInfo.getInputSize(), cameraInputInfo.getRotationDegrees());
@@ -189,7 +188,7 @@ final class SurfaceOutputImpl implements SurfaceOutput {
         float height = ((sizeRotateSize.getHeight() - rectF.height()) - rectF.top) / sizeRotateSize.getHeight();
         float fWidth = rectF.width() / sizeRotateSize.getWidth();
         float fHeight = rectF.height() / sizeRotateSize.getHeight();
-        android.opengl.Matrix.translateM(fArr, 0, width, height, BitmapDescriptorFactory.HUE_RED);
+        android.opengl.Matrix.translateM(fArr, 0, width, height, 0.0f);
         android.opengl.Matrix.scaleM(fArr, 0, fWidth, fHeight, 1.0f);
         calculateInvertedTextureTransform(fArr2, cameraInputInfo.getCameraInternal());
         android.opengl.Matrix.multiplyMM(fArr, 0, fArr2, 0, fArr, 0);
@@ -202,7 +201,7 @@ final class SurfaceOutputImpl implements SurfaceOutput {
             Preconditions.checkState(cameraInternal.getHasTransform(), "Camera has no transform.");
             MatrixExt.preRotate(fArr, cameraInternal.getCameraInfo().getSensorRotationDegrees(), 0.5f, 0.5f);
             if (cameraInternal.isFrontFacing()) {
-                android.opengl.Matrix.translateM(fArr, 0, 1.0f, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED);
+                android.opengl.Matrix.translateM(fArr, 0, 1.0f, 0.0f, 0.0f);
                 android.opengl.Matrix.scaleM(fArr, 0, -1.0f, 1.0f, 1.0f);
             }
         }

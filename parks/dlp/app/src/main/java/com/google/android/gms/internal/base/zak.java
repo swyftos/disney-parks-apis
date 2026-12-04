@@ -6,11 +6,10 @@ import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 import android.os.SystemClock;
 import androidx.annotation.Nullable;
-import androidx.recyclerview.widget.ItemTouchHelper;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class zak extends Drawable implements Drawable.Callback {
     private int zaa;
     private long zab;
@@ -143,7 +142,7 @@ public final class zak extends Drawable implements Drawable.Callback {
     public final void zab(int i) {
         this.zac = this.zad;
         this.zaf = 0;
-        this.zae = ItemTouchHelper.Callback.DEFAULT_SWIPE_ANIMATION_DURATION;
+        this.zae = 250;
         this.zaa = 1;
         invalidateSelf();
     }

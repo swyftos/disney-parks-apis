@@ -1,6 +1,5 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.databind;
 
-import ch.qos.logback.core.CoreConstants;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.annotation.JsonIgnore;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonGenerator;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonLocation;
@@ -14,10 +13,8 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-import okhttp3.HttpUrl;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class JsonMappingException extends JsonProcessingException {
     private static final long serialVersionUID = 1;
     protected LinkedList<Reference> _path;
@@ -85,10 +82,10 @@ public class JsonMappingException extends JsonProcessingException {
                         if (i < 0) {
                             break;
                         }
-                        sb.append(HttpUrl.PATH_SEGMENT_ENCODE_SET_URI);
+                        sb.append("[]");
                     }
                 }
-                sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+                sb.append('[');
                 if (this._fieldName != null) {
                     sb.append('\"');
                     sb.append(this._fieldName);
@@ -101,7 +98,7 @@ public class JsonMappingException extends JsonProcessingException {
                         sb.append('?');
                     }
                 }
-                sb.append(AbstractJsonLexerKt.END_LIST);
+                sb.append(']');
                 this._desc = sb.toString();
             }
             return this._desc;
@@ -287,7 +284,7 @@ public class JsonMappingException extends JsonProcessingException {
         StringBuilder sb = message == null ? new StringBuilder() : new StringBuilder(message);
         sb.append(" (through reference chain: ");
         StringBuilder pathReference = getPathReference(sb);
-        pathReference.append(CoreConstants.RIGHT_PARENTHESIS_CHAR);
+        pathReference.append(')');
         return pathReference.toString();
     }
 

@@ -2,7 +2,7 @@ package com.bumptech.glide.load.resource.bitmap;
 
 import com.bumptech.glide.load.Option;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class DownsampleStrategy {
     public static final DownsampleStrategy CENTER_OUTSIDE;
     public static final DownsampleStrategy DEFAULT;

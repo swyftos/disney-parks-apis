@@ -10,14 +10,14 @@ import com.urbanairship.json.JsonMap;
 import com.urbanairship.json.JsonSerializable;
 import com.urbanairship.json.JsonValue;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ActionValue implements JsonSerializable, Parcelable {
 
     @NonNull
     public static final Parcelable.Creator<ActionValue> CREATOR = new Parcelable.Creator() { // from class: com.urbanairship.actions.ActionValue.1
         @Override // android.os.Parcelable.Creator
         public ActionValue createFromParcel(Parcel parcel) {
-            return new ActionValue((JsonValue) parcel.readParcelable(JsonValue.class.getClassLoader()));
+            return new ActionValue(parcel.readParcelable(JsonValue.class.getClassLoader()));
         }
 
         @Override // android.os.Parcelable.Creator
@@ -135,7 +135,6 @@ public class ActionValue implements JsonSerializable, Parcelable {
         return this.jsonValue.toString();
     }
 
-    @Override // com.urbanairship.json.JsonSerializable
     @NonNull
     public JsonValue toJsonValue() {
         return this.jsonValue;

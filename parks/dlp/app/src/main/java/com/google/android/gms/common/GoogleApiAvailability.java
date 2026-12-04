@@ -24,8 +24,6 @@ import androidx.annotation.Nullable;
 import androidx.core.app.NotificationCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
-import androidx.media3.common.C0740C;
-import com.amazonaws.mobileconnectors.p016s3.transferutility.TransferService;
 import com.google.android.gms.common.annotation.KeepForSdk;
 import com.google.android.gms.common.api.GoogleApi;
 import com.google.android.gms.common.api.GoogleApiActivity;
@@ -53,7 +51,7 @@ import com.google.errorprone.annotations.ResultIgnorabilityUnspecified;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @RestrictedInheritance(allowedOnPath = ".*java.*/com/google/android/gms.*", allowlistAnnotations = {com.google.android.gms.internal.base.zad.class, zae.class}, explanation = "Sub classing of GMS Core's APIs are restricted to GMS Core client libs and testing fakes.", link = "go/gmscore-restrictedinheritance")
 public class GoogleApiAvailability extends GoogleApiAvailabilityLight {
 
@@ -153,7 +151,7 @@ public class GoogleApiAvailability extends GoogleApiAvailabilityLight {
     @TargetApi(26)
     public void setDefaultNotificationChannelId(@NonNull Context context, @NonNull String str) {
         if (PlatformVersion.isAtLeastO()) {
-            Preconditions.checkNotNull(((NotificationManager) Preconditions.checkNotNull(context.getSystemService(TransferService.INTENT_KEY_NOTIFICATION))).getNotificationChannel(str));
+            Preconditions.checkNotNull(((NotificationManager) Preconditions.checkNotNull(context.getSystemService("notification"))).getNotificationChannel(str));
         }
         synchronized (zaa) {
             this.zac = str;
@@ -264,7 +262,7 @@ public class GoogleApiAvailability extends GoogleApiAvailabilityLight {
         String strZae = com.google.android.gms.common.internal.zac.zae(context, i);
         String strZad = com.google.android.gms.common.internal.zac.zad(context, i);
         Resources resources = context.getResources();
-        NotificationManager notificationManager = (NotificationManager) Preconditions.checkNotNull(context.getSystemService(TransferService.INTENT_KEY_NOTIFICATION));
+        NotificationManager notificationManager = (NotificationManager) Preconditions.checkNotNull(context.getSystemService("notification"));
         NotificationCompat.Builder style = new NotificationCompat.Builder(context).setLocalOnly(true).setAutoCancel(true).setContentTitle(strZae).setStyle(new NotificationCompat.BigTextStyle().bigText(strZad));
         if (DeviceProperties.isWearable(context)) {
             Preconditions.checkState(PlatformVersion.isAtLeastKitKatWatch());
@@ -315,7 +313,7 @@ public class GoogleApiAvailability extends GoogleApiAvailabilityLight {
         if (dialogZaa == null) {
             return false;
         }
-        zad(activity, dialogZaa, "GooglePlayServicesErrorDialog", onCancelListener);
+        zad(activity, dialogZaa, GooglePlayServicesUtil.GMS_ERROR_DIALOG, onCancelListener);
         return true;
     }
 
@@ -324,7 +322,7 @@ public class GoogleApiAvailability extends GoogleApiAvailabilityLight {
         if (InstantApps.isInstantApp(context) || (errorResolutionPendingIntent = getErrorResolutionPendingIntent(context, connectionResult)) == null) {
             return false;
         }
-        zae(context, connectionResult.getErrorCode(), null, PendingIntent.getActivity(context, 0, GoogleApiActivity.zaa(context, errorResolutionPendingIntent, i, true), zap.zaa | C0740C.BUFFER_FLAG_FIRST_SAMPLE));
+        zae(context, connectionResult.getErrorCode(), null, PendingIntent.getActivity(context, 0, GoogleApiActivity.zaa(context, errorResolutionPendingIntent, i, true), zap.zaa | 134217728));
         return true;
     }
 
@@ -351,7 +349,7 @@ public class GoogleApiAvailability extends GoogleApiAvailabilityLight {
         if (errorDialog == null) {
             return false;
         }
-        zad(activity, errorDialog, "GooglePlayServicesErrorDialog", onCancelListener);
+        zad(activity, errorDialog, GooglePlayServicesUtil.GMS_ERROR_DIALOG, onCancelListener);
         return true;
     }
 
@@ -380,7 +378,7 @@ public class GoogleApiAvailability extends GoogleApiAvailabilityLight {
         if (dialogZaa == null) {
             return false;
         }
-        zad(activity, dialogZaa, "GooglePlayServicesErrorDialog", onCancelListener);
+        zad(activity, dialogZaa, GooglePlayServicesUtil.GMS_ERROR_DIALOG, onCancelListener);
         return true;
     }
 

@@ -7,7 +7,7 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import org.checkerframework.framework.qual.SubtypeOf;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @Target({ElementType.TYPE_PARAMETER, ElementType.TYPE_USE})
 @Documented
 @Retention(RetentionPolicy.RUNTIME)
@@ -15,6 +15,5 @@ import org.checkerframework.framework.qual.SubtypeOf;
 public @interface ArrayLenRange {
     int from() default 0;
 
-    /* JADX INFO: renamed from: to */
-    int m2115to() default Integer.MAX_VALUE;
+    int to() default Integer.MAX_VALUE;
 }

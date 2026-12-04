@@ -4,7 +4,7 @@ import androidx.annotation.NonNull;
 import com.urbanairship.json.JsonException;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public enum Platform {
     ANDROID("android"),
     IOS("ios"),
@@ -16,6 +16,7 @@ public enum Platform {
         this.value = str;
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.urbanairship.json.JsonException */
     @NonNull
     public static Platform from(@NonNull String str) throws JsonException {
         for (Platform platform : values()) {

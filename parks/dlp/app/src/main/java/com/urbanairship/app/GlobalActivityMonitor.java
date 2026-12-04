@@ -8,8 +8,7 @@ import android.os.Looper;
 import androidx.annotation.MainThread;
 import androidx.annotation.RestrictTo;
 import androidx.annotation.VisibleForTesting;
-import com.facebook.react.uimanager.ViewProps;
-import com.google.android.gms.common.internal.ServiceSpecificExtraArgs;
+import com.tagcommander.lib.p000serverside.schemas.TCEventPropertiesNames;
 import com.urbanairship.Predicate;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -25,8 +24,8 @@ import kotlinx.coroutines.flow.StateFlowKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000t\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010 \n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\u0018\u0000 .2\u00020\u0001:\u0001.B\u0007\b\u0007¢\u0006\u0002\u0010\u0002J\u0010\u0010\u001f\u001a\u00020 2\u0006\u0010!\u001a\u00020\"H\u0016J\u0010\u0010#\u001a\u00020 2\u0006\u0010!\u001a\u00020$H\u0016J\u001e\u0010\u001b\u001a\b\u0012\u0004\u0012\u00020\b0%2\u000e\u0010&\u001a\n\u0012\u0004\u0012\u00020\b\u0018\u00010'H\u0017J\u0010\u0010(\u001a\u00020 2\u0006\u0010)\u001a\u00020*H\u0007J\u0010\u0010+\u001a\u00020 2\u0006\u0010!\u001a\u00020\"H\u0016J\u0010\u0010,\u001a\u00020 2\u0006\u0010!\u001a\u00020$H\u0016J\u0010\u0010-\u001a\u00020 2\u0006\u0010)\u001a\u00020*H\u0007R\u0014\u0010\u0003\u001a\b\u0012\u0004\u0012\u00020\u00050\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\b0\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010\r\u001a\b\u0012\u0004\u0012\u00020\u00050\u000eX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u000e\u0010\u0011\u001a\u00020\u0012X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0016X\u0082\u0004¢\u0006\u0002\n\u0000R\u001e\u0010\u0018\u001a\u00020\u00052\u0006\u0010\u0017\u001a\u00020\u0005@RX\u0096\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u0018\u0010\u0019R\u001a\u0010\u001a\u001a\b\u0012\u0004\u0012\u00020\b0\u00078VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u001b\u0010\u001cR\u000e\u0010\u001d\u001a\u00020\u001eX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006/"}, m1836d2 = {"Lcom/urbanairship/app/GlobalActivityMonitor;", "Lcom/urbanairship/app/ActivityMonitor;", "()V", "_foregroundState", "Lkotlinx/coroutines/flow/MutableStateFlow;", "", "_resumedActivities", "", "Landroid/app/Activity;", "backgroundRunnable", "Ljava/lang/Runnable;", "backgroundTime", "", "foregroundState", "Lkotlinx/coroutines/flow/StateFlow;", "getForegroundState", "()Lkotlinx/coroutines/flow/StateFlow;", "forwardingActivityListener", "Lcom/urbanairship/app/ForwardingActivityListener;", "forwardingApplicationListener", "Lcom/urbanairship/app/ForwardingApplicationListener;", "handler", "Landroid/os/Handler;", "<set-?>", "isAppForegrounded", "()Z", "resumedActivities", "getResumedActivities", "()Ljava/util/List;", "startedActivities", "", "addActivityListener", "", ServiceSpecificExtraArgs.CastExtraArgs.LISTENER, "Lcom/urbanairship/app/ActivityListener;", "addApplicationListener", "Lcom/urbanairship/app/ApplicationListener;", "", ViewProps.FILTER, "Lcom/urbanairship/Predicate;", "registerListener", "context", "Landroid/content/Context;", "removeActivityListener", "removeApplicationListener", "unregisterListener", "Companion", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
+@Metadata(d1 = {"\u0000t\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010 \n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\u0018\u0000 .2\u00020\u0001:\u0001.B\u0007\b\u0007¢\u0006\u0002\u0010\u0002J\u0010\u0010\u001f\u001a\u00020 2\u0006\u0010!\u001a\u00020\"H\u0016J\u0010\u0010#\u001a\u00020 2\u0006\u0010!\u001a\u00020$H\u0016J\u001e\u0010\u001b\u001a\b\u0012\u0004\u0012\u00020\b0%2\u000e\u0010&\u001a\n\u0012\u0004\u0012\u00020\b\u0018\u00010'H\u0017J\u0010\u0010(\u001a\u00020 2\u0006\u0010)\u001a\u00020*H\u0007J\u0010\u0010+\u001a\u00020 2\u0006\u0010!\u001a\u00020\"H\u0016J\u0010\u0010,\u001a\u00020 2\u0006\u0010!\u001a\u00020$H\u0016J\u0010\u0010-\u001a\u00020 2\u0006\u0010)\u001a\u00020*H\u0007R\u0014\u0010\u0003\u001a\b\u0012\u0004\u0012\u00020\u00050\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\b0\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010\r\u001a\b\u0012\u0004\u0012\u00020\u00050\u000eX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u000e\u0010\u0011\u001a\u00020\u0012X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0016X\u0082\u0004¢\u0006\u0002\n\u0000R\u001e\u0010\u0018\u001a\u00020\u00052\u0006\u0010\u0017\u001a\u00020\u0005@RX\u0096\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u0018\u0010\u0019R\u001a\u0010\u001a\u001a\b\u0012\u0004\u0012\u00020\b0\u00078VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u001b\u0010\u001cR\u000e\u0010\u001d\u001a\u00020\u001eX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006/"}, d2 = {"Lcom/urbanairship/app/GlobalActivityMonitor;", "Lcom/urbanairship/app/ActivityMonitor;", "()V", "_foregroundState", "Lkotlinx/coroutines/flow/MutableStateFlow;", "", "_resumedActivities", "", "Landroid/app/Activity;", "backgroundRunnable", "Ljava/lang/Runnable;", "backgroundTime", "", "foregroundState", "Lkotlinx/coroutines/flow/StateFlow;", "getForegroundState", "()Lkotlinx/coroutines/flow/StateFlow;", "forwardingActivityListener", "Lcom/urbanairship/app/ForwardingActivityListener;", "forwardingApplicationListener", "Lcom/urbanairship/app/ForwardingApplicationListener;", "handler", "Landroid/os/Handler;", "<set-?>", "isAppForegrounded", "()Z", "resumedActivities", "getResumedActivities", "()Ljava/util/List;", "startedActivities", "", "addActivityListener", "", "listener", "Lcom/urbanairship/app/ActivityListener;", "addApplicationListener", "Lcom/urbanairship/app/ApplicationListener;", "", "filter", "Lcom/urbanairship/Predicate;", "registerListener", TCEventPropertiesNames.TCE_CONTEXT, "Landroid/content/Context;", "removeActivityListener", "removeApplicationListener", "unregisterListener", "Companion", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 public final class GlobalActivityMonitor implements ActivityMonitor {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -114,11 +113,11 @@ public final class GlobalActivityMonitor implements ActivityMonitor {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void backgroundRunnable$lambda$0(GlobalActivityMonitor this$0) {
-        Intrinsics.checkNotNullParameter(this$0, "this$0");
-        this$0.isAppForegrounded = false;
-        this$0._foregroundState.setValue(Boolean.FALSE);
-        this$0.forwardingApplicationListener.onBackground(this$0.backgroundTime);
+    public static final void backgroundRunnable$lambda$0(GlobalActivityMonitor globalActivityMonitor) {
+        Intrinsics.checkNotNullParameter(globalActivityMonitor, "this$0");
+        globalActivityMonitor.isAppForegrounded = false;
+        globalActivityMonitor._foregroundState.setValue(Boolean.FALSE);
+        globalActivityMonitor.forwardingApplicationListener.onBackground(globalActivityMonitor.backgroundTime);
     }
 
     @Override // com.urbanairship.app.ActivityMonitor
@@ -137,7 +136,7 @@ public final class GlobalActivityMonitor implements ActivityMonitor {
 
     @VisibleForTesting
     public final void registerListener(@NotNull Context context) {
-        Intrinsics.checkNotNullParameter(context, "context");
+        Intrinsics.checkNotNullParameter(context, TCEventPropertiesNames.TCE_CONTEXT);
         Context applicationContext = context.getApplicationContext();
         Intrinsics.checkNotNull(applicationContext, "null cannot be cast to non-null type android.app.Application");
         ((Application) applicationContext).registerActivityLifecycleCallbacks(this.forwardingActivityListener);
@@ -145,7 +144,7 @@ public final class GlobalActivityMonitor implements ActivityMonitor {
 
     @VisibleForTesting
     public final void unregisterListener(@NotNull Context context) {
-        Intrinsics.checkNotNullParameter(context, "context");
+        Intrinsics.checkNotNullParameter(context, TCEventPropertiesNames.TCE_CONTEXT);
         Context applicationContext = context.getApplicationContext();
         Intrinsics.checkNotNull(applicationContext, "null cannot be cast to non-null type android.app.Application");
         ((Application) applicationContext).unregisterActivityLifecycleCallbacks(this.forwardingActivityListener);
@@ -188,7 +187,7 @@ public final class GlobalActivityMonitor implements ActivityMonitor {
         return arrayList;
     }
 
-    @Metadata(m1835d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0010\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\tH\u0007R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u0010\u0010\u0005\u001a\u0004\u0018\u00010\u0006X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\n"}, m1836d2 = {"Lcom/urbanairship/app/GlobalActivityMonitor$Companion;", "", "()V", "BACKGROUND_DELAY_MS", "", "singleton", "Lcom/urbanairship/app/GlobalActivityMonitor;", "shared", "context", "Landroid/content/Context;", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0010\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\tH\u0007R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u0010\u0010\u0005\u001a\u0004\u0018\u00010\u0006X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\n"}, d2 = {"Lcom/urbanairship/app/GlobalActivityMonitor$Companion;", "", "()V", "BACKGROUND_DELAY_MS", "", "singleton", "Lcom/urbanairship/app/GlobalActivityMonitor;", "shared", TCEventPropertiesNames.TCE_CONTEXT, "Landroid/content/Context;", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
@@ -201,7 +200,7 @@ public final class GlobalActivityMonitor implements ActivityMonitor {
         @NotNull
         public final GlobalActivityMonitor shared(@NotNull Context context) {
             GlobalActivityMonitor globalActivityMonitor;
-            Intrinsics.checkNotNullParameter(context, "context");
+            Intrinsics.checkNotNullParameter(context, TCEventPropertiesNames.TCE_CONTEXT);
             GlobalActivityMonitor globalActivityMonitor2 = GlobalActivityMonitor.singleton;
             if (globalActivityMonitor2 != null) {
                 return globalActivityMonitor2;

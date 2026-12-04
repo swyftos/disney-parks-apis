@@ -1,8 +1,10 @@
 package ch.qos.logback.core.pattern;
 
-/* JADX INFO: loaded from: classes2.dex */
+import com.allegion.analytics.tracker.AlAppCenterEventTracker;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class SpacePadder {
-    static final String[] SPACES = {" ", "  ", "    ", "        ", "                ", "                                "};
+    static final String[] SPACES = {AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER, "  ", "    ", "        ", "                ", "                                "};
 
     public static final void leftPad(StringBuilder sb, String str, int i) {
         int length = str != null ? str.length() : 0;

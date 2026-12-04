@@ -8,22 +8,20 @@ import org.bouncycastle.asn1.ASN1Primitive;
 import org.bouncycastle.asn1.ASN1TaggedObject;
 import org.bouncycastle.asn1.DERTaggedObject;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class RecipientIdentifier extends ASN1Object implements ASN1Choice {
-
-    /* JADX INFO: renamed from: id */
-    private ASN1Encodable f4005id;
+    private ASN1Encodable id;
 
     public RecipientIdentifier(ASN1OctetString aSN1OctetString) {
-        this.f4005id = new DERTaggedObject(false, 0, aSN1OctetString);
+        this.id = new DERTaggedObject(false, 0, aSN1OctetString);
     }
 
     public RecipientIdentifier(ASN1Primitive aSN1Primitive) {
-        this.f4005id = aSN1Primitive;
+        this.id = aSN1Primitive;
     }
 
     public RecipientIdentifier(IssuerAndSerialNumber issuerAndSerialNumber) {
-        this.f4005id = issuerAndSerialNumber;
+        this.id = issuerAndSerialNumber;
     }
 
     public static RecipientIdentifier getInstance(Object obj) {
@@ -43,16 +41,16 @@ public class RecipientIdentifier extends ASN1Object implements ASN1Choice {
     }
 
     public ASN1Encodable getId() {
-        ASN1Encodable aSN1Encodable = this.f4005id;
+        ASN1Encodable aSN1Encodable = this.id;
         return aSN1Encodable instanceof ASN1TaggedObject ? ASN1OctetString.getInstance((ASN1TaggedObject) aSN1Encodable, false) : IssuerAndSerialNumber.getInstance(aSN1Encodable);
     }
 
     public boolean isTagged() {
-        return this.f4005id instanceof ASN1TaggedObject;
+        return this.id instanceof ASN1TaggedObject;
     }
 
     @Override // org.bouncycastle.asn1.ASN1Object, org.bouncycastle.asn1.ASN1Encodable
     public ASN1Primitive toASN1Primitive() {
-        return this.f4005id.toASN1Primitive();
+        return this.id.toASN1Primitive();
     }
 }

@@ -4,13 +4,13 @@ import ch.qos.logback.core.CoreConstants;
 import ch.qos.logback.core.spi.ScanException;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class Parser {
     int pointer = 0;
     final List tokenList;
 
-    /* JADX INFO: renamed from: ch.qos.logback.core.subst.Parser$1 */
-    static /* synthetic */ class C17421 {
+    /* JADX INFO: renamed from: ch.qos.logback.core.subst.Parser$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$ch$qos$logback$core$subst$Token$Type;
 
         static {
@@ -35,41 +35,38 @@ public class Parser {
         this.tokenList = list;
     }
 
-    /* JADX INFO: renamed from: C */
-    private Node m416C() throws ScanException {
-        Node nodeM417E = m417E();
+    private Node C() throws ScanException {
+        Node nodeE = E();
         if (isDefaultToken(peekAtCurentToken())) {
             advanceTokenPointer();
-            nodeM417E.append(makeNewLiteralNode(CoreConstants.DEFAULT_VALUE_SEPARATOR));
-            nodeM417E.append(m417E());
+            nodeE.append(makeNewLiteralNode(CoreConstants.DEFAULT_VALUE_SEPARATOR));
+            nodeE.append(E());
         }
-        return nodeM417E;
+        return nodeE;
     }
 
-    /* JADX INFO: renamed from: E */
-    private Node m417E() throws ScanException {
-        Node nodeM418T = m418T();
-        if (nodeM418T == null) {
+    private Node E() throws ScanException {
+        Node nodeT = T();
+        if (nodeT == null) {
             return null;
         }
         Node nodeEopt = Eopt();
         if (nodeEopt != null) {
-            nodeM418T.append(nodeEopt);
+            nodeT.append(nodeEopt);
         }
-        return nodeM418T;
+        return nodeT;
     }
 
     private Node Eopt() {
         if (peekAtCurentToken() == null) {
             return null;
         }
-        return m417E();
+        return E();
     }
 
-    /* JADX INFO: renamed from: T */
-    private Node m418T() throws ScanException {
+    private Node T() throws ScanException {
         Token tokenPeekAtCurentToken = peekAtCurentToken();
-        int i = C17421.$SwitchMap$ch$qos$logback$core$subst$Token$Type[tokenPeekAtCurentToken.type.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$ch$qos$logback$core$subst$Token$Type[tokenPeekAtCurentToken.type.ordinal()];
         if (i == 1) {
             advanceTokenPointer();
             return makeNewLiteralNode(tokenPeekAtCurentToken.payload);
@@ -79,27 +76,26 @@ public class Parser {
                 return null;
             }
             advanceTokenPointer();
-            Node nodeM419V = m419V();
+            Node nodeV = V();
             expectCurlyRight(peekAtCurentToken());
             advanceTokenPointer();
-            return nodeM419V;
+            return nodeV;
         }
         advanceTokenPointer();
-        Node nodeM416C = m416C();
+        Node nodeC = C();
         expectCurlyRight(peekAtCurentToken());
         advanceTokenPointer();
         Node nodeMakeNewLiteralNode = makeNewLiteralNode(CoreConstants.LEFT_ACCOLADE);
-        nodeMakeNewLiteralNode.append(nodeM416C);
+        nodeMakeNewLiteralNode.append(nodeC);
         nodeMakeNewLiteralNode.append(makeNewLiteralNode(CoreConstants.RIGHT_ACCOLADE));
         return nodeMakeNewLiteralNode;
     }
 
-    /* JADX INFO: renamed from: V */
-    private Node m419V() {
-        Node node = new Node(Node.Type.VARIABLE, m417E());
+    private Node V() {
+        Node node = new Node(Node.Type.VARIABLE, E());
         if (isDefaultToken(peekAtCurentToken())) {
             advanceTokenPointer();
-            node.defaultPart = m417E();
+            node.defaultPart = E();
         }
         return node;
     }
@@ -135,7 +131,7 @@ public class Parser {
         if (list == null || list.isEmpty()) {
             return null;
         }
-        return m417E();
+        return E();
     }
 
     Token peekAtCurentToken() {

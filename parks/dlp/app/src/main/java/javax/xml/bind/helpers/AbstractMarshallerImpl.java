@@ -1,5 +1,6 @@
 package javax.xml.bind.helpers;
 
+import cucumber.util.Encoding;
 import java.io.BufferedOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -19,15 +20,14 @@ import javax.xml.transform.dom.DOMResult;
 import javax.xml.transform.sax.SAXResult;
 import javax.xml.transform.stream.StreamResult;
 import javax.xml.validation.Schema;
-import org.apache.commons.codec.CharEncoding;
 import org.w3c.dom.Node;
 import org.xml.sax.ContentHandler;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class AbstractMarshallerImpl implements Marshaller {
-    static String[] aliases = {"UTF-8", "UTF8", CharEncoding.UTF_16, "Unicode", CharEncoding.UTF_16BE, "UnicodeBigUnmarked", CharEncoding.UTF_16LE, "UnicodeLittleUnmarked", CharEncoding.US_ASCII, "ASCII", "TIS-620", "TIS620", "ISO-10646-UCS-2", "Unicode", "EBCDIC-CP-US", "cp037", "EBCDIC-CP-CA", "cp037", "EBCDIC-CP-NL", "cp037", "EBCDIC-CP-WT", "cp037", "EBCDIC-CP-DK", "cp277", "EBCDIC-CP-NO", "cp277", "EBCDIC-CP-FI", "cp278", "EBCDIC-CP-SE", "cp278", "EBCDIC-CP-IT", "cp280", "EBCDIC-CP-ES", "cp284", "EBCDIC-CP-GB", "cp285", "EBCDIC-CP-FR", "cp297", "EBCDIC-CP-AR1", "cp420", "EBCDIC-CP-HE", "cp424", "EBCDIC-CP-BE", "cp500", "EBCDIC-CP-CH", "cp500", "EBCDIC-CP-ROECE", "cp870", "EBCDIC-CP-YU", "cp870", "EBCDIC-CP-IS", "cp871", "EBCDIC-CP-AR2", "cp918"};
+    static String[] aliases = {Encoding.DEFAULT_ENCODING, "UTF8", "UTF-16", "Unicode", "UTF-16BE", "UnicodeBigUnmarked", "UTF-16LE", "UnicodeLittleUnmarked", "US-ASCII", "ASCII", "TIS-620", "TIS620", "ISO-10646-UCS-2", "Unicode", "EBCDIC-CP-US", "cp037", "EBCDIC-CP-CA", "cp037", "EBCDIC-CP-NL", "cp037", "EBCDIC-CP-WT", "cp037", "EBCDIC-CP-DK", "cp277", "EBCDIC-CP-NO", "cp277", "EBCDIC-CP-FI", "cp278", "EBCDIC-CP-SE", "cp278", "EBCDIC-CP-IT", "cp280", "EBCDIC-CP-ES", "cp284", "EBCDIC-CP-GB", "cp285", "EBCDIC-CP-FR", "cp297", "EBCDIC-CP-AR1", "cp420", "EBCDIC-CP-HE", "cp424", "EBCDIC-CP-BE", "cp500", "EBCDIC-CP-CH", "cp500", "EBCDIC-CP-ROECE", "cp870", "EBCDIC-CP-YU", "cp870", "EBCDIC-CP-IS", "cp871", "EBCDIC-CP-AR2", "cp918"};
     private ValidationEventHandler eventHandler = new DefaultValidationEventHandler();
-    private String encoding = "UTF-8";
+    private String encoding = Encoding.DEFAULT_ENCODING;
     private String schemaLocation = null;
     private String noNSSchemaLocation = null;
     private boolean formattedOutput = false;
@@ -258,7 +258,7 @@ public abstract class AbstractMarshallerImpl implements Marshaller {
     }
 
     @Override // javax.xml.bind.Marshaller
-    public <A extends XmlAdapter> void setAdapter(Class<A> cls, A a2) {
+    public <A extends XmlAdapter> void setAdapter(Class<A> cls, A a) {
         throw new UnsupportedOperationException();
     }
 

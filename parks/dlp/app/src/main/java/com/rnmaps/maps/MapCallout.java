@@ -6,7 +6,7 @@ import com.facebook.react.views.view.ReactViewGroup;
 import com.rnmaps.fabric.event.OnPressEvent;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class MapCallout extends ReactViewGroup {
     public int height;
     private boolean tooltip;
@@ -25,7 +25,6 @@ public class MapCallout extends ReactViewGroup {
         return this.tooltip;
     }
 
-    @Override // com.facebook.react.views.view.ReactViewGroup, android.view.ViewGroup, android.view.View
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         this.width = i3 - i;
         this.height = i4 - i2;
@@ -33,7 +32,7 @@ public class MapCallout extends ReactViewGroup {
 
     public static Map<String, Object> getExportedCustomBubblingEventTypeConstants() {
         MapBuilder.Builder builder = MapBuilder.builder();
-        builder.put(OnPressEvent.EVENT_NAME, MapBuilder.m1373of("registrationName", OnPressEvent.EVENT_NAME));
+        builder.put(OnPressEvent.EVENT_NAME, MapBuilder.of("registrationName", OnPressEvent.EVENT_NAME));
         return builder.build();
     }
 }

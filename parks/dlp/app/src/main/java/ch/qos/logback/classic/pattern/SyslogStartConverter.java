@@ -3,14 +3,13 @@ package ch.qos.logback.classic.pattern;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.classic.util.LevelToSyslogSeverity;
 import ch.qos.logback.core.net.SyslogAppenderBase;
-import com.facebook.react.modules.systeminfo.AndroidInfoHelpers;
 import java.text.DateFormatSymbols;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class SyslogStartConverter extends ClassicConverter {
     int facility;
     SimpleDateFormat simpleMonthFormat;
@@ -18,7 +17,7 @@ public class SyslogStartConverter extends ClassicConverter {
     long lastTimestamp = -1;
     String timesmapStr = null;
     private final Calendar calendar = Calendar.getInstance(Locale.US);
-    final String localHostName = AndroidInfoHelpers.DEVICE_LOCALHOST;
+    final String localHostName = "localhost";
 
     private String computeTimeStampString(long j) {
         String str;
@@ -47,7 +46,7 @@ public class SyslogStartConverter extends ClassicConverter {
         sb.append(">");
         sb.append(computeTimeStampString(iLoggingEvent.getTimeStamp()));
         sb.append(' ');
-        sb.append(AndroidInfoHelpers.DEVICE_LOCALHOST);
+        sb.append("localhost");
         sb.append(' ');
         return sb.toString();
     }

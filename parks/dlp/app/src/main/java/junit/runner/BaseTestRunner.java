@@ -1,6 +1,6 @@
 package junit.runner;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonLocation;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
@@ -19,13 +19,14 @@ import junit.framework.Test;
 import junit.framework.TestListener;
 import junit.framework.TestSuite;
 import org.junit.internal.Throwables;
+import org.picocontainer.Characteristics;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class BaseTestRunner implements TestListener {
     public static final String SUITE_METHODNAME = "suite";
     private static Properties fPreferences = null;
     static boolean fgFilterStack = true;
-    static int fgMaxMessageLength = getPreference("maxmessage", 500);
+    static int fgMaxMessageLength = getPreference("maxmessage", JsonLocation.MAX_CONTENT_SNIPPET);
     boolean fLoading = true;
 
     protected void clearStatus() {
@@ -52,8 +53,8 @@ public abstract class BaseTestRunner implements TestListener {
         if (fPreferences == null) {
             Properties properties = new Properties();
             fPreferences = properties;
-            properties.put("loading", "true");
-            fPreferences.put("filterstack", "true");
+            properties.put("loading", Characteristics.TRUE);
+            fPreferences.put("filterstack", Characteristics.TRUE);
             readPreferences();
         }
         return fPreferences;
@@ -163,7 +164,7 @@ public abstract class BaseTestRunner implements TestListener {
     }
 
     public String extractClassName(String str) {
-        return str.startsWith("Default package for") ? str.substring(str.lastIndexOf(InstructionFileId.DOT) + 1) : str;
+        return str.startsWith("Default package for") ? str.substring(str.lastIndexOf(".") + 1) : str;
     }
 
     public static String truncate(String str) {
@@ -178,7 +179,7 @@ public abstract class BaseTestRunner implements TestListener {
     }
 
     protected boolean useReloadingTestSuiteLoader() {
-        return getPreference("loading").equals("true") && this.fLoading;
+        return getPreference("loading").equals(Characteristics.TRUE) && this.fLoading;
     }
 
     private static File getPreferencesFile() {
@@ -219,12 +220,12 @@ public abstract class BaseTestRunner implements TestListener {
                     throw th;
                 }
             } catch (IOException unused4) {
-            } catch (SecurityException unused5) {
-            } catch (Throwable th3) {
-                fileInputStream = null;
-                th = th3;
             }
-        } catch (IOException unused6) {
+        } catch (IOException unused5) {
+        } catch (SecurityException unused6) {
+        } catch (Throwable th3) {
+            fileInputStream = null;
+            th = th3;
         }
     }
 
@@ -272,7 +273,7 @@ public abstract class BaseTestRunner implements TestListener {
     }
 
     protected static boolean showStackRaw() {
-        return (getPreference("filterstack").equals("true") && fgFilterStack) ? false : true;
+        return (getPreference("filterstack").equals(Characteristics.TRUE) && fgFilterStack) ? false : true;
     }
 
     static boolean filterLine(String str) {

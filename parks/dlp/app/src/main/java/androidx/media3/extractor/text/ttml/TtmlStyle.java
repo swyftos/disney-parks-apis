@@ -7,7 +7,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class TtmlStyle {
     private int backgroundColor;
     private int fontColor;
@@ -15,9 +15,7 @@ final class TtmlStyle {
     private float fontSize;
     private boolean hasBackgroundColor;
     private boolean hasFontColor;
-
-    /* JADX INFO: renamed from: id */
-    private String f141id;
+    private String id;
     private Layout.Alignment multiRowAlign;
     private Layout.Alignment textAlign;
     private TextEmphasis textEmphasis;
@@ -198,12 +196,12 @@ final class TtmlStyle {
     }
 
     public TtmlStyle setId(String str) {
-        this.f141id = str;
+        this.id = str;
         return this;
     }
 
     public String getId() {
-        return this.f141id;
+        return this.id;
     }
 
     public TtmlStyle setRubyType(int i) {

@@ -27,7 +27,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.SortedSet;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible(emulated = true)
 public final class Multimaps {
     /* JADX INFO: Access modifiers changed from: package-private */
@@ -658,14 +658,12 @@ public final class Multimaps {
                 @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
                 public Iterator iterator() {
                     return new Iterator() { // from class: com.google.common.collect.Multimaps.MapMultimap.1.1
-
-                        /* JADX INFO: renamed from: i */
-                        int f3543i;
+                        int i;
 
                         @Override // java.util.Iterator
                         public boolean hasNext() {
-                            if (this.f3543i == 0) {
-                                C39241 c39241 = C39241.this;
+                            if (this.i == 0) {
+                                AnonymousClass1 anonymousClass1 = AnonymousClass1.this;
                                 if (MapMultimap.this.map.containsKey(obj)) {
                                     return true;
                                 }
@@ -678,16 +676,16 @@ public final class Multimaps {
                             if (!hasNext()) {
                                 throw new NoSuchElementException();
                             }
-                            this.f3543i++;
-                            C39241 c39241 = C39241.this;
+                            this.i++;
+                            AnonymousClass1 anonymousClass1 = AnonymousClass1.this;
                             return NullnessCasts.uncheckedCastNullableTToT(MapMultimap.this.map.get(obj));
                         }
 
                         @Override // java.util.Iterator
                         public void remove() {
-                            CollectPreconditions.checkRemove(this.f3543i == 1);
-                            this.f3543i = -1;
-                            C39241 c39241 = C39241.this;
+                            CollectPreconditions.checkRemove(this.i == 1);
+                            this.i = -1;
+                            AnonymousClass1 anonymousClass1 = AnonymousClass1.this;
                             MapMultimap.this.map.remove(obj);
                         }
                     };

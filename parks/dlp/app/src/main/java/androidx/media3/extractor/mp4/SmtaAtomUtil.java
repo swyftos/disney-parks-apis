@@ -1,15 +1,14 @@
 package androidx.media3.extractor.mp4;
 
 import androidx.annotation.Nullable;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.Metadata;
 import androidx.media3.common.util.ParsableByteArray;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.extractor.metadata.mp4.SmtaMetadataEntry;
-import androidx.media3.extractor.p007ts.PsExtractor;
-import ch.qos.logback.core.net.SyslogConstants;
+import androidx.media3.extractor.ts.PsExtractor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class SmtaAtomUtil {
     @Nullable
@@ -50,7 +49,7 @@ public final class SmtaAtomUtil {
             return PsExtractor.VIDEO_STREAM_MASK;
         }
         if (i == 13) {
-            return SyslogConstants.LOG_CLOCK;
+            return 120;
         }
         if (i == 21 && parsableByteArray.bytesLeft() >= 8 && parsableByteArray.getPosition() + 8 <= i2) {
             int i3 = parsableByteArray.readInt();
@@ -59,6 +58,6 @@ public final class SmtaAtomUtil {
                 return parsableByteArray.readUnsignedFixedPoint1616();
             }
         }
-        return C0740C.RATE_UNSET_INT;
+        return C.RATE_UNSET_INT;
     }
 }

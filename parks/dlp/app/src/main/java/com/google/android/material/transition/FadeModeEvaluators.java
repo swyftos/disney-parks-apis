@@ -1,10 +1,8 @@
 package com.google.android.material.transition;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class FadeModeEvaluators {
-
-    /* JADX INFO: renamed from: IN */
-    private static final FadeModeEvaluator f3513IN = new FadeModeEvaluator() { // from class: com.google.android.material.transition.FadeModeEvaluators.1
+    private static final FadeModeEvaluator IN = new FadeModeEvaluator() { // from class: com.google.android.material.transition.FadeModeEvaluators.1
         @Override // com.google.android.material.transition.FadeModeEvaluator
         public FadeModeResult evaluate(float f, float f2, float f3, float f4) {
             return FadeModeResult.endOnTop(255, TransitionUtils.lerp(0, 255, f2, f3, f));
@@ -32,10 +30,10 @@ abstract class FadeModeEvaluators {
 
     static FadeModeEvaluator get(int i, boolean z) {
         if (i == 0) {
-            return z ? f3513IN : OUT;
+            return z ? IN : OUT;
         }
         if (i == 1) {
-            return z ? OUT : f3513IN;
+            return z ? OUT : IN;
         }
         if (i == 2) {
             return CROSS;

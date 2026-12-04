@@ -2,7 +2,7 @@ package org.bouncycastle.asn1;
 
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class DERTaggedObject extends ASN1TaggedObject {
     public DERTaggedObject(int i, ASN1Encodable aSN1Encodable) {
         super(true, i, aSN1Encodable);

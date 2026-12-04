@@ -1,13 +1,12 @@
 package androidx.core.view;
 
 import android.view.MotionEvent;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class VelocityTrackerFallback {
     private final float[] mMovements = new float[20];
     private final long[] mEventTimes = new long[20];
-    private float mLastComputedVelocity = BitmapDescriptorFactory.HUE_RED;
+    private float mLastComputedVelocity = 0.0f;
     private int mDataPointsBufferSize = 0;
     private int mDataPointsBufferLastUsedIndex = 0;
 
@@ -40,12 +39,15 @@ class VelocityTrackerFallback {
     }
 
     float getAxisVelocity(int i) {
-        return i != 26 ? BitmapDescriptorFactory.HUE_RED : this.mLastComputedVelocity;
+        if (i != 26) {
+            return 0.0f;
+        }
+        return this.mLastComputedVelocity;
     }
 
     private void clear() {
         this.mDataPointsBufferSize = 0;
-        this.mLastComputedVelocity = BitmapDescriptorFactory.HUE_RED;
+        this.mLastComputedVelocity = 0.0f;
     }
 
     private float getCurrentVelocity() {
@@ -53,7 +55,7 @@ class VelocityTrackerFallback {
         long j;
         int i = this.mDataPointsBufferSize;
         if (i < 2) {
-            return BitmapDescriptorFactory.HUE_RED;
+            return 0.0f;
         }
         int i2 = this.mDataPointsBufferLastUsedIndex;
         int i3 = ((i2 + 20) - (i - 1)) % 20;
@@ -69,12 +71,15 @@ class VelocityTrackerFallback {
         }
         int i4 = this.mDataPointsBufferSize;
         if (i4 < 2) {
-            return BitmapDescriptorFactory.HUE_RED;
+            return 0.0f;
         }
         if (i4 == 2) {
             int i5 = (i3 + 1) % 20;
             long j3 = jArr[i5];
-            return j == j3 ? BitmapDescriptorFactory.HUE_RED : this.mMovements[i5] / (j3 - j);
+            if (j == j3) {
+                return 0.0f;
+            }
+            return this.mMovements[i5] / (j3 - j);
         }
         float fAbs = 0.0f;
         int i6 = 0;
@@ -97,6 +102,6 @@ class VelocityTrackerFallback {
     }
 
     private static float kineticEnergyToVelocity(float f) {
-        return (f < BitmapDescriptorFactory.HUE_RED ? -1.0f : 1.0f) * ((float) Math.sqrt(Math.abs(f) * 2.0f));
+        return (f < 0.0f ? -1.0f : 1.0f) * ((float) Math.sqrt(Math.abs(f) * 2.0f));
     }
 }

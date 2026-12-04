@@ -37,12 +37,10 @@ import androidx.core.view.accessibility.AccessibilityViewCommand;
 import androidx.customview.view.AbsSavedState;
 import androidx.customview.widget.Openable;
 import androidx.customview.widget.ViewDragHelper;
-import ch.qos.logback.core.net.SyslogConstants;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class DrawerLayout extends ViewGroup implements Openable {
     private static final String ACCESSIBILITY_CLASS_NAME = "androidx.drawerlayout.widget.DrawerLayout";
     private static final boolean ALLOW_EDGE_LOCK = false;
@@ -208,7 +206,7 @@ public class DrawerLayout extends ViewGroup implements Openable {
         TypedArray typedArrayObtainStyledAttributes2 = context.obtainStyledAttributes(attributeSet, androidx.drawerlayout.R.styleable.DrawerLayout, i, 0);
         try {
             if (typedArrayObtainStyledAttributes2.hasValue(androidx.drawerlayout.R.styleable.DrawerLayout_elevation)) {
-                this.mDrawerElevation = typedArrayObtainStyledAttributes2.getDimension(androidx.drawerlayout.R.styleable.DrawerLayout_elevation, BitmapDescriptorFactory.HUE_RED);
+                this.mDrawerElevation = typedArrayObtainStyledAttributes2.getDimension(androidx.drawerlayout.R.styleable.DrawerLayout_elevation, 0.0f);
             } else {
                 this.mDrawerElevation = getResources().getDimension(androidx.drawerlayout.R.dimen.def_drawer_elevation);
             }
@@ -231,7 +229,10 @@ public class DrawerLayout extends ViewGroup implements Openable {
     }
 
     public float getDrawerElevation() {
-        return SET_DRAWER_SHADOW_FROM_ELEVATION ? this.mDrawerElevation : BitmapDescriptorFactory.HUE_RED;
+        if (SET_DRAWER_SHADOW_FROM_ELEVATION) {
+            return this.mDrawerElevation;
+        }
+        return 0.0f;
     }
 
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP_PREFIX})
@@ -470,7 +471,7 @@ public class DrawerLayout extends ViewGroup implements Openable {
         }
         if (view != null && i == 0) {
             float f = ((LayoutParams) view.getLayoutParams()).onScreen;
-            if (f == BitmapDescriptorFactory.HUE_RED) {
+            if (f == 0.0f) {
                 dispatchOnDrawerClosed(view);
             } else if (f == 1.0f) {
                 dispatchOnDrawerOpened(view);
@@ -793,7 +794,7 @@ public class DrawerLayout extends ViewGroup implements Openable {
                         i5 = i9;
                     }
                     boolean z3 = f != layoutParams.onScreen ? z2 : false;
-                    int i10 = layoutParams.gravity & SyslogConstants.LOG_ALERT;
+                    int i10 = layoutParams.gravity & 112;
                     if (i10 == 16) {
                         int i11 = i4 - i2;
                         int i12 = (i11 - measuredHeight) / 2;
@@ -818,7 +819,7 @@ public class DrawerLayout extends ViewGroup implements Openable {
                     if (z3) {
                         setDrawerViewOffset(childAt, f);
                     }
-                    int i18 = layoutParams.onScreen > BitmapDescriptorFactory.HUE_RED ? 0 : 4;
+                    int i18 = layoutParams.onScreen > 0.0f ? 0 : 4;
                     if (childAt.getVisibility() != i18) {
                         childAt.setVisibility(i18);
                     }
@@ -849,7 +850,7 @@ public class DrawerLayout extends ViewGroup implements Openable {
     @Override // android.view.View
     public void computeScroll() {
         int childCount = getChildCount();
-        float fMax = BitmapDescriptorFactory.HUE_RED;
+        float fMax = 0.0f;
         for (int i = 0; i < childCount; i++) {
             fMax = Math.max(fMax, ((LayoutParams) getChildAt(i).getLayoutParams()).onScreen);
         }
@@ -937,21 +938,21 @@ public class DrawerLayout extends ViewGroup implements Openable {
         boolean zDrawChild = super.drawChild(canvas, view, j);
         canvas.restoreToCount(iSave);
         float f = this.mScrimOpacity;
-        if (f > BitmapDescriptorFactory.HUE_RED && zIsContentView) {
+        if (f > 0.0f && zIsContentView) {
             int i4 = this.mScrimColor;
             this.mScrimPaint.setColor((i4 & ViewCompat.MEASURED_SIZE_MASK) | (((int) ((((-16777216) & i4) >>> 24) * f)) << 24));
-            canvas.drawRect(i, BitmapDescriptorFactory.HUE_RED, width, getHeight(), this.mScrimPaint);
+            canvas.drawRect(i, 0.0f, width, getHeight(), this.mScrimPaint);
         } else if (this.mShadowLeftResolved != null && checkDrawerViewAbsoluteGravity(view, 3)) {
             int intrinsicWidth = this.mShadowLeftResolved.getIntrinsicWidth();
             int right2 = view.getRight();
-            float fMax = Math.max(BitmapDescriptorFactory.HUE_RED, Math.min(right2 / this.mLeftDragger.getEdgeSize(), 1.0f));
+            float fMax = Math.max(0.0f, Math.min(right2 / this.mLeftDragger.getEdgeSize(), 1.0f));
             this.mShadowLeftResolved.setBounds(right2, view.getTop(), intrinsicWidth + right2, view.getBottom());
             this.mShadowLeftResolved.setAlpha((int) (fMax * 255.0f));
             this.mShadowLeftResolved.draw(canvas);
         } else if (this.mShadowRightResolved != null && checkDrawerViewAbsoluteGravity(view, 5)) {
             int intrinsicWidth2 = this.mShadowRightResolved.getIntrinsicWidth();
             int left2 = view.getLeft();
-            float fMax2 = Math.max(BitmapDescriptorFactory.HUE_RED, Math.min((getWidth() - left2) / this.mRightDragger.getEdgeSize(), 1.0f));
+            float fMax2 = Math.max(0.0f, Math.min((getWidth() - left2) / this.mRightDragger.getEdgeSize(), 1.0f));
             this.mShadowRightResolved.setBounds(left2 - intrinsicWidth2, view.getTop(), left2, view.getBottom());
             this.mShadowRightResolved.setAlpha((int) (fMax2 * 255.0f));
             this.mShadowRightResolved.draw(canvas);
@@ -994,7 +995,7 @@ public class DrawerLayout extends ViewGroup implements Openable {
             float y = motionEvent.getY();
             this.mInitialMotionX = x;
             this.mInitialMotionY = y;
-            z = this.mScrimOpacity > BitmapDescriptorFactory.HUE_RED && (viewFindTopChildUnder = this.mLeftDragger.findTopChildUnder((int) x, (int) y)) != null && isContentView(viewFindTopChildUnder);
+            z = this.mScrimOpacity > 0.0f && (viewFindTopChildUnder = this.mLeftDragger.findTopChildUnder((int) x, (int) y)) != null && isContentView(viewFindTopChildUnder);
             this.mChildrenCanceledTouch = false;
         }
         return zShouldInterceptTouchEvent || z || hasPeekingDrawer() || this.mChildrenCanceledTouch;
@@ -1002,7 +1003,7 @@ public class DrawerLayout extends ViewGroup implements Openable {
 
     @Override // android.view.View
     public boolean dispatchGenericMotionEvent(MotionEvent motionEvent) {
-        if ((motionEvent.getSource() & 2) == 0 || motionEvent.getAction() == 10 || this.mScrimOpacity <= BitmapDescriptorFactory.HUE_RED) {
+        if ((motionEvent.getSource() & 2) == 0 || motionEvent.getAction() == 10 || this.mScrimOpacity <= 0.0f) {
             return super.dispatchGenericMotionEvent(motionEvent);
         }
         int childCount = getChildCount();
@@ -1150,7 +1151,7 @@ public class DrawerLayout extends ViewGroup implements Openable {
         }
         LayoutParams layoutParams = (LayoutParams) view.getLayoutParams();
         if (this.mFirstLayout) {
-            layoutParams.onScreen = BitmapDescriptorFactory.HUE_RED;
+            layoutParams.onScreen = 0.0f;
             layoutParams.openState = 0;
         } else if (z) {
             layoutParams.openState |= 4;
@@ -1160,7 +1161,7 @@ public class DrawerLayout extends ViewGroup implements Openable {
                 this.mRightDragger.smoothSlideViewTo(view, getWidth(), view.getTop());
             }
         } else {
-            moveDrawerToOffset(view, BitmapDescriptorFactory.HUE_RED);
+            moveDrawerToOffset(view, 0.0f);
             updateDrawerState(0, view);
             view.setVisibility(4);
         }
@@ -1201,7 +1202,7 @@ public class DrawerLayout extends ViewGroup implements Openable {
 
     public boolean isDrawerVisible(@NonNull View view) {
         if (isDrawerView(view)) {
-            return ((LayoutParams) view.getLayoutParams()).onScreen > BitmapDescriptorFactory.HUE_RED;
+            return ((LayoutParams) view.getLayoutParams()).onScreen > 0.0f;
         }
         throw new IllegalArgumentException("View " + view + " is not a drawer");
     }
@@ -1300,7 +1301,7 @@ public class DrawerLayout extends ViewGroup implements Openable {
             return;
         }
         long jUptimeMillis = SystemClock.uptimeMillis();
-        MotionEvent motionEventObtain = MotionEvent.obtain(jUptimeMillis, jUptimeMillis, 3, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, 0);
+        MotionEvent motionEventObtain = MotionEvent.obtain(jUptimeMillis, jUptimeMillis, 3, 0.0f, 0.0f, 0);
         int childCount = getChildCount();
         for (int i = 0; i < childCount; i++) {
             getChildAt(i).dispatchTouchEvent(motionEventObtain);
@@ -1491,7 +1492,7 @@ public class DrawerLayout extends ViewGroup implements Openable {
             int width = view.getWidth();
             float width2 = (DrawerLayout.this.checkDrawerViewAbsoluteGravity(view, 3) ? i + width : DrawerLayout.this.getWidth() - i) / width;
             DrawerLayout.this.setDrawerViewOffset(view, width2);
-            view.setVisibility(width2 == BitmapDescriptorFactory.HUE_RED ? 4 : 0);
+            view.setVisibility(width2 == 0.0f ? 4 : 0);
             DrawerLayout.this.invalidate();
         }
 
@@ -1514,10 +1515,10 @@ public class DrawerLayout extends ViewGroup implements Openable {
             float drawerViewOffset = DrawerLayout.this.getDrawerViewOffset(view);
             int width = view.getWidth();
             if (DrawerLayout.this.checkDrawerViewAbsoluteGravity(view, 3)) {
-                i = (f > BitmapDescriptorFactory.HUE_RED || (f == BitmapDescriptorFactory.HUE_RED && drawerViewOffset > 0.5f)) ? 0 : -width;
+                i = (f > 0.0f || (f == 0.0f && drawerViewOffset > 0.5f)) ? 0 : -width;
             } else {
                 int width2 = DrawerLayout.this.getWidth();
-                if (f < BitmapDescriptorFactory.HUE_RED || (f == BitmapDescriptorFactory.HUE_RED && drawerViewOffset > 0.5f)) {
+                if (f < 0.0f || (f == 0.0f && drawerViewOffset > 0.5f)) {
                     width2 -= width;
                 }
                 i = width2;

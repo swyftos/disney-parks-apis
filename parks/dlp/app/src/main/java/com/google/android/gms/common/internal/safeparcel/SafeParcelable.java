@@ -3,7 +3,7 @@ package com.google.android.gms.common.internal.safeparcel;
 import android.os.Parcelable;
 import androidx.annotation.NonNull;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public interface SafeParcelable extends Parcelable {
 
     @NonNull
@@ -33,8 +33,7 @@ public interface SafeParcelable extends Parcelable {
         @NonNull
         String getter() default "SAFE_PARCELABLE_NULL_STRING";
 
-        /* JADX INFO: renamed from: id */
-        int m1451id();
+        int id();
 
         @NonNull
         String type() default "SAFE_PARCELABLE_NULL_STRING";
@@ -46,8 +45,7 @@ public interface SafeParcelable extends Parcelable {
     }
 
     public @interface Param {
-        /* JADX INFO: renamed from: id */
-        int m1452id();
+        int id();
     }
 
     public @interface RemovedParam {
@@ -57,8 +55,7 @@ public interface SafeParcelable extends Parcelable {
         @NonNull
         String defaultValueUnchecked() default "SAFE_PARCELABLE_NULL_STRING";
 
-        /* JADX INFO: renamed from: id */
-        int m1453id();
+        int id();
     }
 
     public @interface Reserved {
@@ -70,8 +67,7 @@ public interface SafeParcelable extends Parcelable {
         @NonNull
         String getter() default "SAFE_PARCELABLE_NULL_STRING";
 
-        /* JADX INFO: renamed from: id */
-        int m1454id();
+        int id();
 
         @NonNull
         String type() default "SAFE_PARCELABLE_NULL_STRING";

@@ -2,7 +2,7 @@ package androidx.media3.common.util;
 
 import java.util.NoSuchElementException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class LongArrayQueue {
     public static final int DEFAULT_INITIAL_CAPACITY = 16;

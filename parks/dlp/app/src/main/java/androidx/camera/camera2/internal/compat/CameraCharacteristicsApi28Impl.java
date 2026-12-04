@@ -5,7 +5,7 @@ import androidx.camera.core.Logger;
 import java.util.Collections;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class CameraCharacteristicsApi28Impl extends CameraCharacteristicsBaseImpl {
     CameraCharacteristicsApi28Impl(CameraCharacteristics cameraCharacteristics) {
         super(cameraCharacteristics);
@@ -16,7 +16,7 @@ class CameraCharacteristicsApi28Impl extends CameraCharacteristicsBaseImpl {
         try {
             return this.mCameraCharacteristics.getPhysicalCameraIds();
         } catch (Exception e) {
-            Logger.m31e("CameraCharacteristicsImpl", "CameraCharacteristics.getPhysicalCameraIds throws an exception.", e);
+            Logger.e("CameraCharacteristicsImpl", "CameraCharacteristics.getPhysicalCameraIds throws an exception.", e);
             return Collections.emptySet();
         }
     }

@@ -1,18 +1,16 @@
 package com.airbnb.lottie.parser;
 
-import androidx.media3.exoplayer.upstream.CmcdData;
 import com.airbnb.lottie.LottieComposition;
 import com.airbnb.lottie.model.animatable.AnimatableFloatValue;
 import com.airbnb.lottie.model.animatable.AnimatablePointValue;
 import com.airbnb.lottie.model.animatable.AnimatableValue;
 import com.airbnb.lottie.model.content.RectangleShape;
 import com.airbnb.lottie.parser.moshi.JsonReader;
-import com.facebook.common.callercontext.ContextChain;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 abstract class RectangleShapeParser {
-    private static final JsonReader.Options NAMES = JsonReader.Options.m434of("nm", ContextChain.TAG_PRODUCT, CmcdData.Factory.STREAMING_FORMAT_SS, "r", "hd");
+    private static final JsonReader.Options NAMES = JsonReader.Options.of("nm", "p", "s", "r", "hd");
 
     static RectangleShape parse(JsonReader jsonReader, LottieComposition lottieComposition) throws IOException {
         String strNextString = null;

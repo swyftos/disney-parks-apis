@@ -1,16 +1,17 @@
 package com.google.android.gms.internal.mlkit_vision_common;
 
+import com.disney.id.android.tracker.OneIDTrackerEvent;
 import com.google.firebase.encoders.FieldDescriptor;
 import com.google.firebase.encoders.ObjectEncoder;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzei implements ObjectEncoder {
     static final zzei zza = new zzei();
     private static final FieldDescriptor zzb;
     private static final FieldDescriptor zzc;
 
     static {
-        FieldDescriptor.Builder builder = FieldDescriptor.builder("source");
+        FieldDescriptor.Builder builder = FieldDescriptor.builder(OneIDTrackerEvent.EVENT_PARAM_REPORTING_SOURCE);
         zzae zzaeVar = new zzae();
         zzaeVar.zza(1);
         zzb = builder.withProperty(zzaeVar.zzb()).build();
@@ -23,7 +24,6 @@ final class zzei implements ObjectEncoder {
     private zzei() {
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoder
     public final /* bridge */ /* synthetic */ void encode(Object obj, Object obj2) {
         throw null;
     }

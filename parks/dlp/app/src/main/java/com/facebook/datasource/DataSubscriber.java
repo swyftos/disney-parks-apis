@@ -2,7 +2,7 @@ package com.facebook.datasource;
 
 import javax.annotation.Nonnull;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public interface DataSubscriber<T> {
     void onCancellation(@Nonnull DataSource<T> dataSource);
 

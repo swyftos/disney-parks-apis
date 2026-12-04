@@ -11,10 +11,10 @@ import androidx.core.math.MathUtils;
 import androidx.core.view.GravityCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import com.google.common.primitives.Ints;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class HeaderScrollingViewBehavior extends ViewOffsetBehavior {
     private int overlayTop;
     final Rect tempRect1;
@@ -49,7 +49,6 @@ abstract class HeaderScrollingViewBehavior extends ViewOffsetBehavior {
         this.verticalLayoutGap = 0;
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
     public boolean onMeasureChild(CoordinatorLayout coordinatorLayout, View view, int i, int i2, int i3, int i4) {
         View viewFindFirstDependency;
         WindowInsetsCompat lastWindowInsets;
@@ -70,10 +69,10 @@ abstract class HeaderScrollingViewBehavior extends ViewOffsetBehavior {
         if (shouldHeaderOverlapScrollingChild()) {
             view.setTranslationY(-measuredHeight);
         } else {
-            view.setTranslationY(BitmapDescriptorFactory.HUE_RED);
+            view.setTranslationY(0.0f);
             scrollRange -= measuredHeight;
         }
-        coordinatorLayout.onMeasureChild(view, i, i2, View.MeasureSpec.makeMeasureSpec(scrollRange, i5 == -1 ? 1073741824 : Integer.MIN_VALUE), i4);
+        coordinatorLayout.onMeasureChild(view, i, i2, View.MeasureSpec.makeMeasureSpec(scrollRange, i5 == -1 ? Ints.MAX_POWER_OF_TWO : Integer.MIN_VALUE), i4);
         return true;
     }
 
@@ -81,7 +80,7 @@ abstract class HeaderScrollingViewBehavior extends ViewOffsetBehavior {
     protected void layoutChild(@NonNull CoordinatorLayout coordinatorLayout, @NonNull View view, int i) {
         View viewFindFirstDependency = findFirstDependency(coordinatorLayout.getDependencies(view));
         if (viewFindFirstDependency != null) {
-            CoordinatorLayout.LayoutParams layoutParams = (CoordinatorLayout.LayoutParams) view.getLayoutParams();
+            CoordinatorLayout.LayoutParams layoutParams = view.getLayoutParams();
             Rect rect = this.tempRect1;
             rect.set(coordinatorLayout.getPaddingLeft() + ((ViewGroup.MarginLayoutParams) layoutParams).leftMargin, viewFindFirstDependency.getBottom() + ((ViewGroup.MarginLayoutParams) layoutParams).topMargin, (coordinatorLayout.getWidth() - coordinatorLayout.getPaddingRight()) - ((ViewGroup.MarginLayoutParams) layoutParams).rightMargin, ((coordinatorLayout.getHeight() + viewFindFirstDependency.getBottom()) - coordinatorLayout.getPaddingBottom()) - ((ViewGroup.MarginLayoutParams) layoutParams).bottomMargin);
             WindowInsetsCompat lastWindowInsets = coordinatorLayout.getLastWindowInsets();

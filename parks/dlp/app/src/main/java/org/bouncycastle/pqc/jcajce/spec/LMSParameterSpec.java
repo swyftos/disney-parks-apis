@@ -4,7 +4,7 @@ import java.security.spec.AlgorithmParameterSpec;
 import org.bouncycastle.pqc.crypto.lms.LMOtsParameters;
 import org.bouncycastle.pqc.crypto.lms.LMSigParameters;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class LMSParameterSpec implements AlgorithmParameterSpec {
     private final LMOtsParameters lmOtsParameters;
     private final LMSigParameters lmSigParams;

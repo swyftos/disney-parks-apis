@@ -19,9 +19,8 @@ import androidx.annotation.RequiresApi;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.appcompat.widget.AppCompatImageView;
 import androidx.constraintlayout.widget.R;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class ImageFilterView extends AppCompatImageView {
     private Drawable mAltDrawable;
     private float mCrossfade;
@@ -41,9 +40,7 @@ public class ImageFilterView extends AppCompatImageView {
     float mZoom;
 
     static class ImageMatrix {
-
-        /* JADX INFO: renamed from: m */
-        float[] f73m = new float[20];
+        float[] m = new float[20];
         ColorMatrix mColorMatrix = new ColorMatrix();
         ColorMatrix mTmpColorMatrix = new ColorMatrix();
         float mBrightness = 1.0f;
@@ -59,7 +56,7 @@ public class ImageFilterView extends AppCompatImageView {
             float f3 = 0.2999f * f2;
             float f4 = 0.587f * f2;
             float f5 = f2 * 0.114f;
-            float[] fArr = this.f73m;
+            float[] fArr = this.m;
             fArr[0] = f3 + f;
             fArr[1] = f4;
             fArr[2] = f5;
@@ -86,7 +83,7 @@ public class ImageFilterView extends AppCompatImageView {
             float fLog;
             float fPow;
             float fLog2;
-            if (f <= BitmapDescriptorFactory.HUE_RED) {
+            if (f <= 0.0f) {
                 f = 0.01f;
             }
             float f2 = (5000.0f / f) / 100.0f;
@@ -103,15 +100,15 @@ public class ImageFilterView extends AppCompatImageView {
             } else {
                 fLog2 = 255.0f;
             }
-            float fMin = Math.min(255.0f, Math.max(fPow, BitmapDescriptorFactory.HUE_RED));
-            float fMin2 = Math.min(255.0f, Math.max(fLog, BitmapDescriptorFactory.HUE_RED));
-            float fMin3 = Math.min(255.0f, Math.max(fLog2, BitmapDescriptorFactory.HUE_RED));
+            float fMin = Math.min(255.0f, Math.max(fPow, 0.0f));
+            float fMin2 = Math.min(255.0f, Math.max(fLog, 0.0f));
+            float fMin3 = Math.min(255.0f, Math.max(fLog2, 0.0f));
             float fLog3 = (((float) Math.log(50.0f)) * 99.4708f) - 161.11957f;
             float fLog4 = (((float) Math.log(40.0f)) * 138.51773f) - 305.0448f;
-            float fMin4 = Math.min(255.0f, Math.max(255.0f, BitmapDescriptorFactory.HUE_RED));
-            float fMin5 = Math.min(255.0f, Math.max(fLog3, BitmapDescriptorFactory.HUE_RED));
-            float fMin6 = fMin3 / Math.min(255.0f, Math.max(fLog4, BitmapDescriptorFactory.HUE_RED));
-            float[] fArr = this.f73m;
+            float fMin4 = Math.min(255.0f, Math.max(255.0f, 0.0f));
+            float fMin5 = Math.min(255.0f, Math.max(fLog3, 0.0f));
+            float fMin6 = fMin3 / Math.min(255.0f, Math.max(fLog4, 0.0f));
+            float[] fArr = this.m;
             fArr[0] = fMin / fMin4;
             fArr[1] = 0.0f;
             fArr[2] = 0.0f;
@@ -135,7 +132,7 @@ public class ImageFilterView extends AppCompatImageView {
         }
 
         private void brightness(float f) {
-            float[] fArr = this.f73m;
+            float[] fArr = this.m;
             fArr[0] = f;
             fArr[1] = 0.0f;
             fArr[2] = 0.0f;
@@ -165,7 +162,7 @@ public class ImageFilterView extends AppCompatImageView {
             boolean z2 = true;
             if (f != 1.0f) {
                 saturation(f);
-                this.mColorMatrix.set(this.f73m);
+                this.mColorMatrix.set(this.m);
                 z = true;
             } else {
                 z = false;
@@ -179,14 +176,14 @@ public class ImageFilterView extends AppCompatImageView {
             float f3 = this.mWarmth;
             if (f3 != 1.0f) {
                 warmth(f3);
-                this.mTmpColorMatrix.set(this.f73m);
+                this.mTmpColorMatrix.set(this.m);
                 this.mColorMatrix.postConcat(this.mTmpColorMatrix);
                 z = true;
             }
             float f4 = this.mBrightness;
             if (f4 != 1.0f) {
                 brightness(f4);
-                this.mTmpColorMatrix.set(this.f73m);
+                this.mTmpColorMatrix.set(this.m);
                 this.mColorMatrix.postConcat(this.mTmpColorMatrix);
             } else {
                 z2 = z;
@@ -293,26 +290,22 @@ public class ImageFilterView extends AppCompatImageView {
         if (Float.isNaN(this.mPanX) && Float.isNaN(this.mPanY) && Float.isNaN(this.mZoom) && Float.isNaN(this.mRotate)) {
             return;
         }
-        boolean zIsNaN = Float.isNaN(this.mPanX);
-        float f = BitmapDescriptorFactory.HUE_RED;
-        float f2 = zIsNaN ? 0.0f : this.mPanX;
-        float f3 = Float.isNaN(this.mPanY) ? 0.0f : this.mPanY;
-        float f4 = Float.isNaN(this.mZoom) ? 1.0f : this.mZoom;
-        if (!Float.isNaN(this.mRotate)) {
-            f = this.mRotate;
-        }
+        float f = Float.isNaN(this.mPanX) ? 0.0f : this.mPanX;
+        float f2 = Float.isNaN(this.mPanY) ? 0.0f : this.mPanY;
+        float f3 = Float.isNaN(this.mZoom) ? 1.0f : this.mZoom;
+        float f4 = Float.isNaN(this.mRotate) ? 0.0f : this.mRotate;
         Matrix matrix = new Matrix();
         matrix.reset();
         float intrinsicWidth = getDrawable().getIntrinsicWidth();
         float intrinsicHeight = getDrawable().getIntrinsicHeight();
         float width = getWidth();
         float height = getHeight();
-        float f5 = f4 * (intrinsicWidth * height < intrinsicHeight * width ? width / intrinsicWidth : height / intrinsicHeight);
+        float f5 = f3 * (intrinsicWidth * height < intrinsicHeight * width ? width / intrinsicWidth : height / intrinsicHeight);
         matrix.postScale(f5, f5);
         float f6 = intrinsicWidth * f5;
         float f7 = f5 * intrinsicHeight;
-        matrix.postTranslate((((f2 * (width - f6)) + width) - f6) * 0.5f, (((f3 * (height - f7)) + height) - f7) * 0.5f);
-        matrix.postRotate(f, width / 2.0f, height / 2.0f);
+        matrix.postTranslate((((f * (width - f6)) + width) - f6) * 0.5f, (((f2 * (height - f7)) + height) - f7) * 0.5f);
+        matrix.postRotate(f4, width / 2.0f, height / 2.0f);
         setImageMatrix(matrix);
         setScaleType(ImageView.ScaleType.MATRIX);
     }
@@ -323,8 +316,8 @@ public class ImageFilterView extends AppCompatImageView {
         this.mOverlay = true;
         this.mAltDrawable = null;
         this.mDrawable = null;
-        this.mCrossfade = BitmapDescriptorFactory.HUE_RED;
-        this.mRoundPercent = BitmapDescriptorFactory.HUE_RED;
+        this.mCrossfade = 0.0f;
+        this.mRoundPercent = 0.0f;
         this.mRound = Float.NaN;
         this.mLayers = new Drawable[2];
         this.mPanX = Float.NaN;
@@ -340,8 +333,8 @@ public class ImageFilterView extends AppCompatImageView {
         this.mOverlay = true;
         this.mAltDrawable = null;
         this.mDrawable = null;
-        this.mCrossfade = BitmapDescriptorFactory.HUE_RED;
-        this.mRoundPercent = BitmapDescriptorFactory.HUE_RED;
+        this.mCrossfade = 0.0f;
+        this.mRoundPercent = 0.0f;
         this.mRound = Float.NaN;
         this.mLayers = new Drawable[2];
         this.mPanX = Float.NaN;
@@ -357,8 +350,8 @@ public class ImageFilterView extends AppCompatImageView {
         this.mOverlay = true;
         this.mAltDrawable = null;
         this.mDrawable = null;
-        this.mCrossfade = BitmapDescriptorFactory.HUE_RED;
-        this.mRoundPercent = BitmapDescriptorFactory.HUE_RED;
+        this.mCrossfade = 0.0f;
+        this.mRoundPercent = 0.0f;
         this.mRound = Float.NaN;
         this.mLayers = new Drawable[2];
         this.mPanX = Float.NaN;
@@ -376,19 +369,19 @@ public class ImageFilterView extends AppCompatImageView {
             for (int i = 0; i < indexCount; i++) {
                 int index = typedArrayObtainStyledAttributes.getIndex(i);
                 if (index == R.styleable.ImageFilterView_crossfade) {
-                    this.mCrossfade = typedArrayObtainStyledAttributes.getFloat(index, BitmapDescriptorFactory.HUE_RED);
+                    this.mCrossfade = typedArrayObtainStyledAttributes.getFloat(index, 0.0f);
                 } else if (index == R.styleable.ImageFilterView_warmth) {
-                    setWarmth(typedArrayObtainStyledAttributes.getFloat(index, BitmapDescriptorFactory.HUE_RED));
+                    setWarmth(typedArrayObtainStyledAttributes.getFloat(index, 0.0f));
                 } else if (index == R.styleable.ImageFilterView_saturation) {
-                    setSaturation(typedArrayObtainStyledAttributes.getFloat(index, BitmapDescriptorFactory.HUE_RED));
+                    setSaturation(typedArrayObtainStyledAttributes.getFloat(index, 0.0f));
                 } else if (index == R.styleable.ImageFilterView_contrast) {
-                    setContrast(typedArrayObtainStyledAttributes.getFloat(index, BitmapDescriptorFactory.HUE_RED));
+                    setContrast(typedArrayObtainStyledAttributes.getFloat(index, 0.0f));
                 } else if (index == R.styleable.ImageFilterView_brightness) {
-                    setBrightness(typedArrayObtainStyledAttributes.getFloat(index, BitmapDescriptorFactory.HUE_RED));
+                    setBrightness(typedArrayObtainStyledAttributes.getFloat(index, 0.0f));
                 } else if (index == R.styleable.ImageFilterView_round) {
-                    setRound(typedArrayObtainStyledAttributes.getDimension(index, BitmapDescriptorFactory.HUE_RED));
+                    setRound(typedArrayObtainStyledAttributes.getDimension(index, 0.0f));
                 } else if (index == R.styleable.ImageFilterView_roundPercent) {
-                    setRoundPercent(typedArrayObtainStyledAttributes.getFloat(index, BitmapDescriptorFactory.HUE_RED));
+                    setRoundPercent(typedArrayObtainStyledAttributes.getFloat(index, 0.0f));
                 } else if (index == R.styleable.ImageFilterView_overlay) {
                     setOverlay(typedArrayObtainStyledAttributes.getBoolean(index, this.mOverlay));
                 } else if (index == R.styleable.ImageFilterView_imagePanX) {
@@ -493,7 +486,7 @@ public class ImageFilterView extends AppCompatImageView {
     public void setRoundPercent(float f) {
         boolean z = this.mRoundPercent != f;
         this.mRoundPercent = f;
-        if (f != BitmapDescriptorFactory.HUE_RED) {
+        if (f != 0.0f) {
             if (this.mPath == null) {
                 this.mPath = new Path();
             }
@@ -516,7 +509,7 @@ public class ImageFilterView extends AppCompatImageView {
             int width = getWidth();
             int height = getHeight();
             float fMin = (Math.min(width, height) * this.mRoundPercent) / 2.0f;
-            this.mRect.set(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, width, height);
+            this.mRect.set(0.0f, 0.0f, width, height);
             this.mPath.reset();
             this.mPath.addRoundRect(this.mRect, fMin, fMin, Path.Direction.CW);
         } else {
@@ -538,7 +531,7 @@ public class ImageFilterView extends AppCompatImageView {
         }
         boolean z = this.mRound != f;
         this.mRound = f;
-        if (f != BitmapDescriptorFactory.HUE_RED) {
+        if (f != 0.0f) {
             if (this.mPath == null) {
                 this.mPath = new Path();
             }
@@ -556,7 +549,7 @@ public class ImageFilterView extends AppCompatImageView {
                 setOutlineProvider(viewOutlineProvider);
             }
             setClipToOutline(true);
-            this.mRect.set(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, getWidth(), getHeight());
+            this.mRect.set(0.0f, 0.0f, getWidth(), getHeight());
             this.mPath.reset();
             Path path = this.mPath;
             RectF rectF = this.mRect;

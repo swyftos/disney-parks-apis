@@ -2,7 +2,7 @@ package io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.type;
 
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.JavaType;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class PlaceholderForType extends TypeBase {
     private static final long serialVersionUID = 1;
     protected JavaType _actualType;

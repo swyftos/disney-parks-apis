@@ -49,7 +49,7 @@ import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.atomic.AtomicLong;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @OptIn(markerClass = {ExperimentalCamera2Interop.class})
 public class Camera2CameraControlImpl implements CameraControlInternal {
     private final AutoFlashAEModeDisabler mAutoFlashAEModeDisabler;
@@ -205,7 +205,7 @@ public class Camera2CameraControlImpl implements CameraControlInternal {
     }
 
     void setActive(boolean z) {
-        Logger.m28d("Camera2CameraControlImp", "setActive: isActive = " + z);
+        Logger.d("Camera2CameraControlImp", "setActive: isActive = " + z);
         this.mFocusMeteringControl.setActive(z);
         this.mZoomControl.setActive(z);
         this.mTorchControl.setActive(z);
@@ -266,11 +266,11 @@ public class Camera2CameraControlImpl implements CameraControlInternal {
     @Override // androidx.camera.core.impl.CameraControlInternal
     public void setFlashMode(int i) {
         if (!isControlInUse()) {
-            Logger.m34w("Camera2CameraControlImp", "Camera is not active.");
+            Logger.w("Camera2CameraControlImp", "Camera is not active.");
             return;
         }
         this.mFlashMode = i;
-        Logger.m28d("Camera2CameraControlImp", "setFlashMode: mFlashMode = " + this.mFlashMode);
+        Logger.d("Camera2CameraControlImp", "setFlashMode: mFlashMode = " + this.mFlashMode);
         ZslControl zslControl = this.mZslControl;
         boolean z = true;
         if (this.mFlashMode != 1 && this.mFlashMode != 0) {
@@ -365,7 +365,7 @@ public class Camera2CameraControlImpl implements CameraControlInternal {
     @NonNull
     public ListenableFuture<List<Void>> submitStillCaptureRequests(@NonNull final List<CaptureConfig> list, final int i, final int i2) {
         if (!isControlInUse()) {
-            Logger.m34w("Camera2CameraControlImp", "Camera is not active.");
+            Logger.w("Camera2CameraControlImp", "Camera is not active.");
             return Futures.immediateFailedFuture(new CameraControl.OperationCanceledException("Camera is not active."));
         }
         final int flashMode = getFlashMode();
@@ -386,7 +386,7 @@ public class Camera2CameraControlImpl implements CameraControlInternal {
     @NonNull
     public ListenableFuture<CameraCapturePipeline> getCameraCapturePipelineAsync(final int i, final int i2) {
         if (!isControlInUse()) {
-            Logger.m34w("Camera2CameraControlImp", "Camera is not active.");
+            Logger.w("Camera2CameraControlImp", "Camera is not active.");
             return Futures.immediateFailedFuture(new CameraControl.OperationCanceledException("Camera is not active."));
         }
         final int flashMode = getFlashMode();
@@ -654,7 +654,7 @@ public class Camera2CameraControlImpl implements CameraControlInternal {
     @Override // androidx.camera.core.impl.CameraControlInternal
     public boolean isInVideoUsage() {
         int usage = this.mVideoUsageControl.getUsage();
-        Logger.m28d("Camera2CameraControlImp", "isInVideoUsage: mVideoUsageControl value = " + usage);
+        Logger.d("Camera2CameraControlImp", "isInVideoUsage: mVideoUsageControl value = " + usage);
         return usage > 0;
     }
 
@@ -727,7 +727,7 @@ public class Camera2CameraControlImpl implements CameraControlInternal {
                         }
                     });
                 } catch (RejectedExecutionException e) {
-                    Logger.m31e("Camera2CameraControlImp", "Executor rejected to invoke onCaptureCompleted.", e);
+                    Logger.e("Camera2CameraControlImp", "Executor rejected to invoke onCaptureCompleted.", e);
                 }
             }
         }
@@ -743,7 +743,7 @@ public class Camera2CameraControlImpl implements CameraControlInternal {
                         }
                     });
                 } catch (RejectedExecutionException e) {
-                    Logger.m31e("Camera2CameraControlImp", "Executor rejected to invoke onCaptureFailed.", e);
+                    Logger.e("Camera2CameraControlImp", "Executor rejected to invoke onCaptureFailed.", e);
                 }
             }
         }
@@ -759,7 +759,7 @@ public class Camera2CameraControlImpl implements CameraControlInternal {
                         }
                     });
                 } catch (RejectedExecutionException e) {
-                    Logger.m31e("Camera2CameraControlImp", "Executor rejected to invoke onCaptureCancelled.", e);
+                    Logger.e("Camera2CameraControlImp", "Executor rejected to invoke onCaptureCancelled.", e);
                 }
             }
         }

@@ -3,7 +3,7 @@ package expo.modules.interfaces.taskManager;
 import android.os.Bundle;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public interface TaskManagerInterface {
     public static final String ERR_TASK_SERVICE_NOT_FOUND = "ERR_TASK_SERVICE_NOT_FOUND";
     public static final String EVENT_NAME = "TaskManager.executeTask";

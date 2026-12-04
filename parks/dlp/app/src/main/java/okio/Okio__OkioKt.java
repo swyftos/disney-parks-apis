@@ -6,7 +6,7 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.InlineMarker;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 abstract /* synthetic */ class Okio__OkioKt {
     public static final BufferedSource buffer(Source source) {
         Intrinsics.checkNotNullParameter(source, "<this>");
@@ -22,16 +22,12 @@ abstract /* synthetic */ class Okio__OkioKt {
         return new BlackholeSink();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r4v2, types: [java.lang.Throwable] */
-    /* JADX WARN: Type inference failed for: r4v4 */
-    /* JADX WARN: Type inference failed for: r4v5 */
-    public static final Object use(Closeable closeable, Function1 block) {
-        ?? r4;
-        Intrinsics.checkNotNullParameter(block, "block");
-        Object th = null;
+    public static final Object use(Closeable closeable, Function1 function1) throws Throwable {
+        Object objInvoke;
+        Intrinsics.checkNotNullParameter(function1, "block");
+        Throwable th = null;
         try {
-            Object objInvoke = block.invoke(closeable);
+            objInvoke = function1.invoke(closeable);
             InlineMarker.finallyStart(1);
             if (closeable != null) {
                 try {
@@ -41,9 +37,6 @@ abstract /* synthetic */ class Okio__OkioKt {
                 }
             }
             InlineMarker.finallyEnd(1);
-            Object obj = th;
-            th = objInvoke;
-            r4 = obj;
         } catch (Throwable th3) {
             InlineMarker.finallyStart(1);
             if (closeable != null) {
@@ -54,11 +47,13 @@ abstract /* synthetic */ class Okio__OkioKt {
                 }
             }
             InlineMarker.finallyEnd(1);
-            r4 = th3;
+            th = th3;
+            objInvoke = null;
         }
-        if (r4 == 0) {
-            return th;
+        if (th != null) {
+            throw th;
         }
-        throw r4;
+        Intrinsics.checkNotNull(objInvoke);
+        return objInvoke;
     }
 }

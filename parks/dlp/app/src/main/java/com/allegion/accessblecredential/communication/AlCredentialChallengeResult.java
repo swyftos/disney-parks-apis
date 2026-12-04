@@ -2,7 +2,7 @@ package com.allegion.accessblecredential.communication;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class AlCredentialChallengeResult {
 
     @JsonProperty

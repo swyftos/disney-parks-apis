@@ -3,10 +3,9 @@ package androidx.media3.common.util;
 import androidx.annotation.FloatRange;
 import androidx.annotation.IntRange;
 import androidx.camera.video.AudioStats;
-import androidx.media3.common.C0740C;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import androidx.media3.common.C;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class ConstantRateTimestampIterator implements TimestampIterator {
     private final long endPositionUs;
@@ -23,7 +22,7 @@ public final class ConstantRateTimestampIterator implements TimestampIterator {
     public ConstantRateTimestampIterator(@IntRange(from = 0) long j, @IntRange(from = 1) long j2, @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, fromInclusive = false) float f) {
         boolean z = false;
         Assertions.checkArgument(j2 > 0);
-        Assertions.checkArgument(f > BitmapDescriptorFactory.HUE_RED);
+        Assertions.checkArgument(f > 0.0f);
         if (0 <= j && j < j2) {
             z = true;
         }
@@ -56,7 +55,7 @@ public final class ConstantRateTimestampIterator implements TimestampIterator {
     @Override // androidx.media3.common.util.TimestampIterator
     public long getLastTimestampUs() {
         int i = this.totalNumberOfFramesToAdd;
-        return i == 0 ? C0740C.TIME_UNSET : getTimestampUsAfter(i - 1);
+        return i == 0 ? C.TIME_UNSET : getTimestampUsAfter(i - 1);
     }
 
     private long getTimestampUsAfter(int i) {

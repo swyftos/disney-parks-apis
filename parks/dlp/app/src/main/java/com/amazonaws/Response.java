@@ -2,7 +2,7 @@ package com.amazonaws;
 
 import com.amazonaws.http.HttpResponse;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class Response<T> {
     private final HttpResponse httpResponse;
     private final Object response;

@@ -1,17 +1,17 @@
 package com.urbanairship.contacts;
 
 import androidx.annotation.NonNull;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
 import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonSerializable;
 import com.urbanairship.json.JsonValue;
+import com.urbanairship.util.Attributes;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public enum Scope implements JsonSerializable {
-    APP(TCEventPropertiesNames.TCA_APP),
+    APP("app"),
     WEB("web"),
-    EMAIL("email"),
+    EMAIL(Attributes.EMAIL),
     SMS("sms");
 
     private final String value;

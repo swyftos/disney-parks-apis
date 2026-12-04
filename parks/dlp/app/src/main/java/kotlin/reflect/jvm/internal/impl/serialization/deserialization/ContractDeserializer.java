@@ -9,7 +9,7 @@ import kotlin.reflect.jvm.internal.impl.metadata.deserialization.TypeTable;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface ContractDeserializer {
 
     @NotNull
@@ -22,9 +22,9 @@ public interface ContractDeserializer {
         static final /* synthetic */ Companion $$INSTANCE = new Companion();
         private static final ContractDeserializer DEFAULT = new ContractDeserializer() { // from class: kotlin.reflect.jvm.internal.impl.serialization.deserialization.ContractDeserializer$Companion$DEFAULT$1
             @Override // kotlin.reflect.jvm.internal.impl.serialization.deserialization.ContractDeserializer
-            public Pair deserializeContractFromFunction(ProtoBuf.Function proto, FunctionDescriptor ownerFunction, TypeTable typeTable, TypeDeserializer typeDeserializer) {
-                Intrinsics.checkNotNullParameter(proto, "proto");
-                Intrinsics.checkNotNullParameter(ownerFunction, "ownerFunction");
+            public Pair deserializeContractFromFunction(ProtoBuf.Function function, FunctionDescriptor functionDescriptor, TypeTable typeTable, TypeDeserializer typeDeserializer) {
+                Intrinsics.checkNotNullParameter(function, "proto");
+                Intrinsics.checkNotNullParameter(functionDescriptor, "ownerFunction");
                 Intrinsics.checkNotNullParameter(typeTable, "typeTable");
                 Intrinsics.checkNotNullParameter(typeDeserializer, "typeDeserializer");
                 return null;

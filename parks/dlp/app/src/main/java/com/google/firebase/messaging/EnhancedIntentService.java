@@ -15,7 +15,7 @@ import com.google.firebase.iid.WakeLockHolder;
 import com.google.firebase.iid.WithinAppServiceBinder;
 import java.util.concurrent.ExecutorService;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @SuppressLint({"UnwrappedWakefulBroadcastReceiver"})
 public abstract class EnhancedIntentService extends Service {
     private Binder binder;
@@ -57,7 +57,7 @@ public abstract class EnhancedIntentService extends Service {
     /* JADX INFO: Access modifiers changed from: private */
     public Task processIntent(final Intent intent) {
         if (handleIntentOnMainThread(intent)) {
-            return Tasks.forResult(null);
+            return Tasks.forResult((Object) null);
         }
         final TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
         this.executor.execute(new Runnable(this, intent, taskCompletionSource) { // from class: com.google.firebase.messaging.EnhancedIntentService$$Lambda$0
@@ -104,7 +104,6 @@ public abstract class EnhancedIntentService extends Service {
                 this.arg$2 = intent;
             }
 
-            @Override // com.google.android.gms.tasks.OnCompleteListener
             public final void onComplete(Task task) {
                 this.arg$1.lambda$onStartCommand$1$EnhancedIntentService(this.arg$2, task);
             }
@@ -148,7 +147,7 @@ public abstract class EnhancedIntentService extends Service {
         try {
             handleIntent(intent);
         } finally {
-            taskCompletionSource.setResult(null);
+            taskCompletionSource.setResult((Object) null);
         }
     }
 }

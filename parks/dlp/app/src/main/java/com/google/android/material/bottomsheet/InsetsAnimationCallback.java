@@ -3,12 +3,11 @@ package com.google.android.material.bottomsheet;
 import android.view.View;
 import androidx.core.view.WindowInsetsAnimationCompat;
 import androidx.core.view.WindowInsetsCompat;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.animation.AnimationUtils;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class InsetsAnimationCallback extends WindowInsetsAnimationCompat.Callback {
     private int startTranslationY;
     private int startY;
@@ -21,13 +20,11 @@ class InsetsAnimationCallback extends WindowInsetsAnimationCompat.Callback {
         this.view = view;
     }
 
-    @Override // androidx.core.view.WindowInsetsAnimationCompat.Callback
     public void onPrepare(WindowInsetsAnimationCompat windowInsetsAnimationCompat) {
         this.view.getLocationOnScreen(this.tmpLocation);
         this.startY = this.tmpLocation[1];
     }
 
-    @Override // androidx.core.view.WindowInsetsAnimationCompat.Callback
     public WindowInsetsAnimationCompat.BoundsCompat onStart(WindowInsetsAnimationCompat windowInsetsAnimationCompat, WindowInsetsAnimationCompat.BoundsCompat boundsCompat) {
         this.view.getLocationOnScreen(this.tmpLocation);
         int i = this.startY - this.tmpLocation[1];
@@ -36,7 +33,6 @@ class InsetsAnimationCallback extends WindowInsetsAnimationCompat.Callback {
         return boundsCompat;
     }
 
-    @Override // androidx.core.view.WindowInsetsAnimationCompat.Callback
     public WindowInsetsCompat onProgress(WindowInsetsCompat windowInsetsCompat, List list) {
         Iterator it = list.iterator();
         while (it.hasNext()) {
@@ -49,8 +45,7 @@ class InsetsAnimationCallback extends WindowInsetsAnimationCompat.Callback {
         return windowInsetsCompat;
     }
 
-    @Override // androidx.core.view.WindowInsetsAnimationCompat.Callback
     public void onEnd(WindowInsetsAnimationCompat windowInsetsAnimationCompat) {
-        this.view.setTranslationY(BitmapDescriptorFactory.HUE_RED);
+        this.view.setTranslationY(0.0f);
     }
 }

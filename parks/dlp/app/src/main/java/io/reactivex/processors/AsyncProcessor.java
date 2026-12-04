@@ -1,6 +1,6 @@
 package io.reactivex.processors;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import io.reactivex.annotations.CheckReturnValue;
 import io.reactivex.annotations.NonNull;
 import io.reactivex.annotations.Nullable;
@@ -9,10 +9,11 @@ import io.reactivex.internal.subscriptions.DeferredScalarSubscription;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicReference;
+import kotlin.jvm.internal.LongCompanionObject;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class AsyncProcessor<T> extends FlowableProcessor<T> {
     static final AsyncSubscription[] EMPTY = new AsyncSubscription[0];
     static final AsyncSubscription[] TERMINATED = new AsyncSubscription[0];
@@ -34,7 +35,7 @@ public final class AsyncProcessor<T> extends FlowableProcessor<T> {
         if (this.subscribers.get() == TERMINATED) {
             subscription.cancel();
         } else {
-            subscription.request(Long.MAX_VALUE);
+            subscription.request(LongCompanionObject.MAX_VALUE);
         }
     }
 
@@ -151,7 +152,7 @@ public final class AsyncProcessor<T> extends FlowableProcessor<T> {
             asyncSubscriptionArr2 = new AsyncSubscription[length + 1];
             System.arraycopy(asyncSubscriptionArr, 0, asyncSubscriptionArr2, 0, length);
             asyncSubscriptionArr2[length] = asyncSubscription;
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.subscribers, asyncSubscriptionArr, asyncSubscriptionArr2));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.subscribers, asyncSubscriptionArr, asyncSubscriptionArr2));
         return true;
     }
 
@@ -186,7 +187,7 @@ public final class AsyncProcessor<T> extends FlowableProcessor<T> {
                 System.arraycopy(asyncSubscriptionArr, i + 1, asyncSubscriptionArr3, i, (length - i) - 1);
                 asyncSubscriptionArr2 = asyncSubscriptionArr3;
             }
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.subscribers, asyncSubscriptionArr, asyncSubscriptionArr2));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.subscribers, asyncSubscriptionArr, asyncSubscriptionArr2));
     }
 
     public boolean hasValue() {

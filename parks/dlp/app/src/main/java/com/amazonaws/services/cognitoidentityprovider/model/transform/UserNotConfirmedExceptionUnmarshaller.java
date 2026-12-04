@@ -5,7 +5,7 @@ import com.amazonaws.http.JsonErrorResponseHandler;
 import com.amazonaws.services.cognitoidentityprovider.model.UserNotConfirmedException;
 import com.amazonaws.transform.JsonErrorUnmarshaller;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class UserNotConfirmedExceptionUnmarshaller extends JsonErrorUnmarshaller {
     public UserNotConfirmedExceptionUnmarshaller() {
         super(UserNotConfirmedException.class);

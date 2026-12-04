@@ -1,5 +1,6 @@
 package com.contentsquare.android.internal.core.logmonitor.processing;
 
+import com.urbanairship.android.framework.proxy.proxies.LiveUpdateRequest;
 import kotlin.Deprecated;
 import kotlin.DeprecationLevel;
 import kotlin.Metadata;
@@ -17,40 +18,37 @@ import kotlinx.serialization.internal.PluginGeneratedSerialDescriptor;
 import kotlinx.serialization.internal.StringSerializer;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes2.dex */
-@Metadata(m1835d1 = {"\u0000\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\bÇ\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0003\u0010\u0004¨\u0006\u0005"}, m1836d2 = {"com/contentsquare/android/internal/core/logmonitor/processing/LogError.$serializer", "Lkotlinx/serialization/internal/GeneratedSerializer;", "Lcom/contentsquare/android/internal/core/logmonitor/processing/LogError;", "<init>", "()V", "library_release"}, m1837k = 1, m1838mv = {1, 8, 0})
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@Metadata(d1 = {"\u0000\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\bÇ\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0003\u0010\u0004¨\u0006\u0005"}, d2 = {"com/contentsquare/android/internal/core/logmonitor/processing/LogError.$serializer", "Lkotlinx/serialization/internal/GeneratedSerializer;", "Lcom/contentsquare/android/internal/core/logmonitor/processing/LogError;", "<init>", "()V", "library_release"}, k = 1, mv = {1, 8, 0})
 @Deprecated(level = DeprecationLevel.HIDDEN, message = "This synthesized declaration should not be used directly", replaceWith = @ReplaceWith(expression = "", imports = {}))
 public final class LogError$$serializer implements GeneratedSerializer<LogError> {
 
     @NotNull
     public static final LogError$$serializer INSTANCE;
-
-    /* JADX INFO: renamed from: a */
-    public static final /* synthetic */ PluginGeneratedSerialDescriptor f1229a;
+    public static final /* synthetic */ PluginGeneratedSerialDescriptor a;
 
     static {
         LogError$$serializer logError$$serializer = new LogError$$serializer();
         INSTANCE = logError$$serializer;
         PluginGeneratedSerialDescriptor pluginGeneratedSerialDescriptor = new PluginGeneratedSerialDescriptor("com.contentsquare.android.internal.core.logmonitor.processing.LogError", logError$$serializer, 2);
-        pluginGeneratedSerialDescriptor.addElement("type", false);
-        pluginGeneratedSerialDescriptor.addElement("content", false);
-        f1229a = pluginGeneratedSerialDescriptor;
+        pluginGeneratedSerialDescriptor.addElement(LiveUpdateRequest.TYPE, false);
+        pluginGeneratedSerialDescriptor.addElement(LiveUpdateRequest.CONTENT, false);
+        a = pluginGeneratedSerialDescriptor;
     }
 
-    @Override // kotlinx.serialization.internal.GeneratedSerializer
     @NotNull
     public final KSerializer<?>[] childSerializers() {
         StringSerializer stringSerializer = StringSerializer.INSTANCE;
         return new KSerializer[]{stringSerializer, stringSerializer};
     }
 
-    @Override // kotlinx.serialization.DeserializationStrategy
-    public final Object deserialize(Decoder decoder) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlinx.serialization.UnknownFieldException */
+    public final Object deserialize(Decoder decoder) throws UnknownFieldException {
         String strDecodeStringElement;
         String strDecodeStringElement2;
         int i;
         Intrinsics.checkNotNullParameter(decoder, "decoder");
-        PluginGeneratedSerialDescriptor pluginGeneratedSerialDescriptor = f1229a;
+        PluginGeneratedSerialDescriptor pluginGeneratedSerialDescriptor = a;
         CompositeDecoder compositeDecoderBeginStructure = decoder.beginStructure(pluginGeneratedSerialDescriptor);
         if (compositeDecoderBeginStructure.decodeSequentially()) {
             strDecodeStringElement = compositeDecoderBeginStructure.decodeStringElement(pluginGeneratedSerialDescriptor, 0);
@@ -83,25 +81,22 @@ public final class LogError$$serializer implements GeneratedSerializer<LogError>
         return new LogError(i, strDecodeStringElement, strDecodeStringElement2);
     }
 
-    @Override // kotlinx.serialization.KSerializer, kotlinx.serialization.SerializationStrategy, kotlinx.serialization.DeserializationStrategy
     @NotNull
     public final SerialDescriptor getDescriptor() {
-        return f1229a;
+        return a;
     }
 
-    @Override // kotlinx.serialization.SerializationStrategy
     public final void serialize(Encoder encoder, Object obj) {
-        LogError value = (LogError) obj;
+        LogError logError = (LogError) obj;
         Intrinsics.checkNotNullParameter(encoder, "encoder");
-        Intrinsics.checkNotNullParameter(value, "value");
-        PluginGeneratedSerialDescriptor pluginGeneratedSerialDescriptor = f1229a;
+        Intrinsics.checkNotNullParameter(logError, "value");
+        PluginGeneratedSerialDescriptor pluginGeneratedSerialDescriptor = a;
         CompositeEncoder compositeEncoderBeginStructure = encoder.beginStructure(pluginGeneratedSerialDescriptor);
-        compositeEncoderBeginStructure.encodeStringElement(pluginGeneratedSerialDescriptor, 0, value.f1227a);
-        compositeEncoderBeginStructure.encodeStringElement(pluginGeneratedSerialDescriptor, 1, value.f1228b);
+        compositeEncoderBeginStructure.encodeStringElement(pluginGeneratedSerialDescriptor, 0, logError.a);
+        compositeEncoderBeginStructure.encodeStringElement(pluginGeneratedSerialDescriptor, 1, logError.b);
         compositeEncoderBeginStructure.endStructure(pluginGeneratedSerialDescriptor);
     }
 
-    @Override // kotlinx.serialization.internal.GeneratedSerializer
     @NotNull
     public final KSerializer<?>[] typeParametersSerializers() {
         return GeneratedSerializer.DefaultImpls.typeParametersSerializers(this);

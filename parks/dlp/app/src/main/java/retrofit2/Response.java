@@ -8,7 +8,7 @@ import okhttp3.Protocol;
 import okhttp3.Request;
 import okhttp3.ResponseBody;
 
-/* JADX INFO: loaded from: classes7.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class Response<T> {
     private final Object body;
     private final ResponseBody errorBody;

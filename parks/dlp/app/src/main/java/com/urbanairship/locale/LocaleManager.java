@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class LocaleManager {
     public static final String LOCALE_OVERRIDE_COUNTRY_KEY = "com.urbanairship.LOCALE_OVERRIDE_COUNTRY";
@@ -41,7 +41,7 @@ public class LocaleManager {
         synchronized (this) {
             try {
                 this.deviceLocale = ConfigurationCompat.getLocales(this.context.getResources().getConfiguration()).get(0);
-                UALog.m1741d("Device Locale changed. Locale: %s.", this.deviceLocale);
+                UALog.d("Device Locale changed. Locale: %s.", new Object[]{this.deviceLocale});
                 if (getLocaleOverride() == null) {
                     notifyLocaleChanged(this.deviceLocale);
                 }
@@ -81,9 +81,9 @@ public class LocaleManager {
     }
 
     private Locale getLocaleOverride() {
-        String string = this.preferenceDataStore.getString(LOCALE_OVERRIDE_LANGUAGE_KEY, null);
-        String string2 = this.preferenceDataStore.getString(LOCALE_OVERRIDE_COUNTRY_KEY, null);
-        String string3 = this.preferenceDataStore.getString(LOCALE_OVERRIDE_VARIANT_KEY, null);
+        String string = this.preferenceDataStore.getString(LOCALE_OVERRIDE_LANGUAGE_KEY, (String) null);
+        String string2 = this.preferenceDataStore.getString(LOCALE_OVERRIDE_COUNTRY_KEY, (String) null);
+        String string3 = this.preferenceDataStore.getString(LOCALE_OVERRIDE_VARIANT_KEY, (String) null);
         if (string == null || string2 == null || string3 == null) {
             return null;
         }

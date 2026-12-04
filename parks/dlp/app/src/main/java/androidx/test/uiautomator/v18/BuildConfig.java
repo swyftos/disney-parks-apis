@@ -1,6 +1,6 @@
 package androidx.test.uiautomator.v18;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class BuildConfig {
     public static final String APPLICATION_ID = "androidx.test.uiautomator.v18";
     public static final String BUILD_TYPE = "release";

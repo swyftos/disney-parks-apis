@@ -7,7 +7,7 @@ import ch.qos.logback.core.pattern.Converter;
 import ch.qos.logback.core.pattern.ConverterUtil;
 import ch.qos.logback.core.pattern.PostCompileProcessor;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class EnsureExceptionHandling implements PostCompileProcessor<ILoggingEvent> {
     public boolean chainHandlesThrowable(Converter<ILoggingEvent> converter) {
         while (converter != null) {

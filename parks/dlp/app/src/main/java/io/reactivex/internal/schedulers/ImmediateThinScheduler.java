@@ -6,7 +6,7 @@ import io.reactivex.disposables.Disposable;
 import io.reactivex.disposables.Disposables;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class ImmediateThinScheduler extends Scheduler {
     static final Disposable DISPOSED;
     public static final Scheduler INSTANCE = new ImmediateThinScheduler();

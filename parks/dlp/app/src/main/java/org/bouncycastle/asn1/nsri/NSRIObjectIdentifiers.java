@@ -1,10 +1,8 @@
 package org.bouncycastle.asn1.nsri;
 
-import androidx.exifinterface.media.ExifInterface;
-import androidx.room.RoomMasterTable;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface NSRIObjectIdentifiers {
     public static final ASN1ObjectIdentifier id_algorithm;
     public static final ASN1ObjectIdentifier id_aria128_cbc;
@@ -53,12 +51,12 @@ public interface NSRIObjectIdentifiers {
         id_algorithm = aSN1ObjectIdentifierBranch;
         ASN1ObjectIdentifier aSN1ObjectIdentifierBranch2 = aSN1ObjectIdentifierBranch.branch("1");
         id_sea = aSN1ObjectIdentifierBranch2;
-        id_pad = aSN1ObjectIdentifierBranch.branch(ExifInterface.GPS_MEASUREMENT_2D);
+        id_pad = aSN1ObjectIdentifierBranch.branch("2");
         id_pad_null = aSN1ObjectIdentifierBranch.branch("0");
         id_pad_1 = aSN1ObjectIdentifierBranch.branch("1");
         id_aria128_ecb = aSN1ObjectIdentifierBranch2.branch("1");
-        id_aria128_cbc = aSN1ObjectIdentifierBranch2.branch(ExifInterface.GPS_MEASUREMENT_2D);
-        id_aria128_cfb = aSN1ObjectIdentifierBranch2.branch(ExifInterface.GPS_MEASUREMENT_3D);
+        id_aria128_cbc = aSN1ObjectIdentifierBranch2.branch("2");
+        id_aria128_cfb = aSN1ObjectIdentifierBranch2.branch("3");
         id_aria128_ofb = aSN1ObjectIdentifierBranch2.branch("4");
         id_aria128_ctr = aSN1ObjectIdentifierBranch2.branch("5");
         id_aria192_ecb = aSN1ObjectIdentifierBranch2.branch("6");
@@ -85,7 +83,7 @@ public interface NSRIObjectIdentifiers {
         id_aria256_ccm = aSN1ObjectIdentifierBranch2.branch("39");
         id_aria128_kw = aSN1ObjectIdentifierBranch2.branch("40");
         id_aria192_kw = aSN1ObjectIdentifierBranch2.branch("41");
-        id_aria256_kw = aSN1ObjectIdentifierBranch2.branch(RoomMasterTable.DEFAULT_ID);
+        id_aria256_kw = aSN1ObjectIdentifierBranch2.branch("42");
         id_aria128_kwp = aSN1ObjectIdentifierBranch2.branch("43");
         id_aria192_kwp = aSN1ObjectIdentifierBranch2.branch("44");
         id_aria256_kwp = aSN1ObjectIdentifierBranch2.branch("45");

@@ -5,9 +5,8 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonProcessin
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonStreamContext;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonToken;
 import java.io.IOException;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class TokenFilterContext extends JsonStreamContext {
     protected TokenFilterContext _child;
     protected String _currentName;
@@ -261,9 +260,9 @@ public class TokenFilterContext extends JsonStreamContext {
         int i = this._type;
         if (i != 2) {
             if (i == 1) {
-                sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+                sb.append('[');
                 sb.append(getCurrentIndex());
-                sb.append(AbstractJsonLexerKt.END_LIST);
+                sb.append(']');
                 return;
             }
             sb.append("/");

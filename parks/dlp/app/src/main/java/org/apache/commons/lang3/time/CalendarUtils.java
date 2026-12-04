@@ -1,6 +1,5 @@
 package org.apache.commons.lang3.time;
 
-import com.facebook.hermes.intl.Constants;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.OffsetDateTime;
@@ -12,7 +11,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.function.BiConsumer;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class CalendarUtils {
     public static final CalendarUtils INSTANCE = getInstance();
     private final Calendar calendar;
@@ -49,7 +48,7 @@ public class CalendarUtils {
     CalendarUtils(Calendar calendar, Locale locale) {
         Objects.requireNonNull(calendar, "calendar");
         this.calendar = calendar;
-        Objects.requireNonNull(locale, Constants.LOCALE);
+        Objects.requireNonNull(locale, "locale");
         this.locale = locale;
     }
 

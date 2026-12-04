@@ -8,12 +8,13 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.webkit.WebMessageCompat;
 import androidx.webkit.WebMessagePortCompat;
+import androidx.work.impl.WorkManagerImpl;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Proxy;
 import org.chromium.support_lib_boundary.WebMessagePortBoundaryInterface;
 import org.chromium.support_lib_boundary.util.BoundaryInterfaceReflectionUtil;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class WebMessagePortImpl extends WebMessagePortCompat {
     private WebMessagePortBoundaryInterface mBoundaryInterface;
     private WebMessagePort mFrameworksImpl;
@@ -42,11 +43,11 @@ public class WebMessagePortImpl extends WebMessagePortCompat {
 
     @Override // androidx.webkit.WebMessagePortCompat
     public void postMessage(@NonNull WebMessageCompat webMessageCompat) {
-        ApiFeature.C1589M c1589m = WebViewFeatureInternal.WEB_MESSAGE_PORT_POST_MESSAGE;
-        if (c1589m.isSupportedByFramework() && webMessageCompat.getType() == 0) {
+        ApiFeature.M m = WebViewFeatureInternal.WEB_MESSAGE_PORT_POST_MESSAGE;
+        if (m.isSupportedByFramework() && webMessageCompat.getType() == 0) {
             ApiHelperForM.postMessage(getFrameworksImpl(), compatToFrameworkMessage(webMessageCompat));
         } else {
-            if (c1589m.isSupportedByWebView() && WebMessageAdapter.isMessagePayloadTypeSupportedByWebView(webMessageCompat.getType())) {
+            if (m.isSupportedByWebView() && WebMessageAdapter.isMessagePayloadTypeSupportedByWebView(webMessageCompat.getType())) {
                 getBoundaryInterface().postMessage(BoundaryInterfaceReflectionUtil.createInvocationHandlerFor(new WebMessageAdapter(webMessageCompat)));
                 return;
             }
@@ -56,11 +57,11 @@ public class WebMessagePortImpl extends WebMessagePortCompat {
 
     @Override // androidx.webkit.WebMessagePortCompat
     public void close() {
-        ApiFeature.C1589M c1589m = WebViewFeatureInternal.WEB_MESSAGE_PORT_CLOSE;
-        if (c1589m.isSupportedByFramework()) {
+        ApiFeature.M m = WebViewFeatureInternal.WEB_MESSAGE_PORT_CLOSE;
+        if (m.isSupportedByFramework()) {
             ApiHelperForM.close(getFrameworksImpl());
         } else {
-            if (c1589m.isSupportedByWebView()) {
+            if (m.isSupportedByWebView()) {
                 getBoundaryInterface().close();
                 return;
             }
@@ -70,11 +71,11 @@ public class WebMessagePortImpl extends WebMessagePortCompat {
 
     @Override // androidx.webkit.WebMessagePortCompat
     public void setWebMessageCallback(@NonNull WebMessagePortCompat.WebMessageCallbackCompat webMessageCallbackCompat) {
-        ApiFeature.C1589M c1589m = WebViewFeatureInternal.WEB_MESSAGE_PORT_SET_MESSAGE_CALLBACK;
-        if (c1589m.isSupportedByWebView()) {
+        ApiFeature.M m = WebViewFeatureInternal.WEB_MESSAGE_PORT_SET_MESSAGE_CALLBACK;
+        if (m.isSupportedByWebView()) {
             getBoundaryInterface().setWebMessageCallback(BoundaryInterfaceReflectionUtil.createInvocationHandlerFor(new WebMessageCallbackAdapter(webMessageCallbackCompat)));
         } else {
-            if (c1589m.isSupportedByFramework()) {
+            if (m.isSupportedByFramework()) {
                 ApiHelperForM.setWebMessageCallback(getFrameworksImpl(), webMessageCallbackCompat);
                 return;
             }
@@ -84,11 +85,11 @@ public class WebMessagePortImpl extends WebMessagePortCompat {
 
     @Override // androidx.webkit.WebMessagePortCompat
     public void setWebMessageCallback(@Nullable Handler handler, @NonNull WebMessagePortCompat.WebMessageCallbackCompat webMessageCallbackCompat) {
-        ApiFeature.C1589M c1589m = WebViewFeatureInternal.CREATE_WEB_MESSAGE_CHANNEL;
-        if (c1589m.isSupportedByWebView()) {
+        ApiFeature.M m = WebViewFeatureInternal.CREATE_WEB_MESSAGE_CHANNEL;
+        if (m.isSupportedByWebView()) {
             getBoundaryInterface().setWebMessageCallback(BoundaryInterfaceReflectionUtil.createInvocationHandlerFor(new WebMessageCallbackAdapter(webMessageCallbackCompat)), handler);
         } else {
-            if (c1589m.isSupportedByFramework()) {
+            if (m.isSupportedByFramework()) {
                 ApiHelperForM.setWebMessageCallback(getFrameworksImpl(), webMessageCallbackCompat, handler);
                 return;
             }
@@ -98,7 +99,7 @@ public class WebMessagePortImpl extends WebMessagePortCompat {
 
     @Override // androidx.webkit.WebMessagePortCompat
     @NonNull
-    @RequiresApi(23)
+    @RequiresApi(WorkManagerImpl.MIN_JOB_SCHEDULER_API_LEVEL)
     public WebMessagePort getFrameworkPort() {
         return getFrameworksImpl();
     }
@@ -122,7 +123,7 @@ public class WebMessagePortImpl extends WebMessagePortCompat {
     }
 
     @Nullable
-    @RequiresApi(23)
+    @RequiresApi(WorkManagerImpl.MIN_JOB_SCHEDULER_API_LEVEL)
     public static WebMessagePort[] compatToPorts(@Nullable WebMessagePortCompat[] webMessagePortCompatArr) {
         if (webMessagePortCompatArr == null) {
             return null;
@@ -136,13 +137,13 @@ public class WebMessagePortImpl extends WebMessagePortCompat {
     }
 
     @NonNull
-    @RequiresApi(23)
+    @RequiresApi(WorkManagerImpl.MIN_JOB_SCHEDULER_API_LEVEL)
     public static WebMessage compatToFrameworkMessage(@NonNull WebMessageCompat webMessageCompat) {
         return ApiHelperForM.createWebMessage(webMessageCompat);
     }
 
     @NonNull
-    @RequiresApi(23)
+    @RequiresApi(WorkManagerImpl.MIN_JOB_SCHEDULER_API_LEVEL)
     public static WebMessageCompat frameworkMessageToCompat(@NonNull WebMessage webMessage) {
         return ApiHelperForM.createWebMessageCompat(webMessage);
     }

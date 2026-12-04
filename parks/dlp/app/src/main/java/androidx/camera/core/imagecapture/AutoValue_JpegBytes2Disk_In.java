@@ -3,8 +3,8 @@ package androidx.camera.core.imagecapture;
 import androidx.camera.core.ImageCapture;
 import androidx.camera.core.processing.Packet;
 
-/* JADX INFO: loaded from: classes.dex */
-final class AutoValue_JpegBytes2Disk_In extends JpegBytes2Disk.AbstractC0237In {
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
+final class AutoValue_JpegBytes2Disk_In extends JpegBytes2Disk.In {
     private final ImageCapture.OutputFileOptions outputFileOptions;
     private final Packet packet;
 
@@ -19,12 +19,12 @@ final class AutoValue_JpegBytes2Disk_In extends JpegBytes2Disk.AbstractC0237In {
         this.outputFileOptions = outputFileOptions;
     }
 
-    @Override // androidx.camera.core.imagecapture.JpegBytes2Disk.AbstractC0237In
+    @Override // androidx.camera.core.imagecapture.JpegBytes2Disk.In
     Packet getPacket() {
         return this.packet;
     }
 
-    @Override // androidx.camera.core.imagecapture.JpegBytes2Disk.AbstractC0237In
+    @Override // androidx.camera.core.imagecapture.JpegBytes2Disk.In
     ImageCapture.OutputFileOptions getOutputFileOptions() {
         return this.outputFileOptions;
     }
@@ -37,11 +37,11 @@ final class AutoValue_JpegBytes2Disk_In extends JpegBytes2Disk.AbstractC0237In {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof JpegBytes2Disk.AbstractC0237In)) {
+        if (!(obj instanceof JpegBytes2Disk.In)) {
             return false;
         }
-        JpegBytes2Disk.AbstractC0237In abstractC0237In = (JpegBytes2Disk.AbstractC0237In) obj;
-        return this.packet.equals(abstractC0237In.getPacket()) && this.outputFileOptions.equals(abstractC0237In.getOutputFileOptions());
+        JpegBytes2Disk.In in = (JpegBytes2Disk.In) obj;
+        return this.packet.equals(in.getPacket()) && this.outputFileOptions.equals(in.getOutputFileOptions());
     }
 
     public int hashCode() {

@@ -1,5 +1,6 @@
 package io.reactivex.internal.operators.single;
 
+import android.R;
 import io.reactivex.Single;
 import io.reactivex.SingleObserver;
 import io.reactivex.disposables.Disposable;
@@ -8,9 +9,8 @@ import io.reactivex.exceptions.Exceptions;
 import io.reactivex.internal.functions.ObjectHelper;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.Callable;
-import p000.WrappingViewGroup;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class SingleFromCallable<T> extends Single<T> {
     final Callable callable;
 
@@ -26,11 +26,11 @@ public final class SingleFromCallable<T> extends Single<T> {
             return;
         }
         try {
-            WrappingViewGroup wrappingViewGroup = (Object) ObjectHelper.requireNonNull(this.callable.call(), "The callable returned a null value");
+            R.color colorVar = (Object) ObjectHelper.requireNonNull(this.callable.call(), "The callable returned a null value");
             if (disposableEmpty.isDisposed()) {
                 return;
             }
-            singleObserver.onSuccess(wrappingViewGroup);
+            singleObserver.onSuccess(colorVar);
         } catch (Throwable th) {
             Exceptions.throwIfFatal(th);
             if (!disposableEmpty.isDisposed()) {

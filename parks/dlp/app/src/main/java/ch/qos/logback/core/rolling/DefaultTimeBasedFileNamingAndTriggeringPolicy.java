@@ -6,7 +6,7 @@ import ch.qos.logback.core.rolling.helper.TimeBasedArchiveRemover;
 import java.io.File;
 import java.util.Date;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @NoAutoStart
 public class DefaultTimeBasedFileNamingAndTriggeringPolicy<E> extends TimeBasedFileNamingAndTriggeringPolicyBase<E> {
     @Override // ch.qos.logback.core.rolling.TriggeringPolicy
@@ -28,7 +28,7 @@ public class DefaultTimeBasedFileNamingAndTriggeringPolicy<E> extends TimeBasedF
         super.start();
         if (super.isErrorFree()) {
             if (!this.tbrp.fileNamePattern.hasIntegerTokenCOnverter()) {
-                TimeBasedArchiveRemover timeBasedArchiveRemover = new TimeBasedArchiveRemover(this.tbrp.fileNamePattern, this.f196rc, new DefaultFileProvider());
+                TimeBasedArchiveRemover timeBasedArchiveRemover = new TimeBasedArchiveRemover(this.tbrp.fileNamePattern, this.rc, new DefaultFileProvider());
                 this.archiveRemover = timeBasedArchiveRemover;
                 timeBasedArchiveRemover.setContext(this.context);
                 this.started = true;

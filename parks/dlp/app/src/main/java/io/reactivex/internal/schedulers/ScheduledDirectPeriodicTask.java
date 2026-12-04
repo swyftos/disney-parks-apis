@@ -2,7 +2,7 @@ package io.reactivex.internal.schedulers;
 
 import io.reactivex.plugins.RxJavaPlugins;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class ScheduledDirectPeriodicTask extends AbstractDirectTask implements Runnable {
     private static final long serialVersionUID = 1811839108042568751L;
 

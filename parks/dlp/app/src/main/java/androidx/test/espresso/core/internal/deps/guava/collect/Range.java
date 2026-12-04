@@ -6,7 +6,7 @@ import ch.qos.logback.classic.pattern.CallerDataConverter;
 import java.io.Serializable;
 import java.lang.Comparable;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class Range<C extends Comparable> extends RangeGwtSerializationDependencies implements Predicate<C>, Serializable {
     private static final Range ALL = new Range(Cut.belowAll(), Cut.aboveAll());
     private static final long serialVersionUID = 0;

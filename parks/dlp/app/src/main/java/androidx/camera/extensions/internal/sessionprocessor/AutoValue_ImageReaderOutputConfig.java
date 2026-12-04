@@ -3,11 +3,9 @@ package androidx.camera.extensions.internal.sessionprocessor;
 import android.util.Size;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class AutoValue_ImageReaderOutputConfig extends ImageReaderOutputConfig {
-
-    /* JADX INFO: renamed from: id */
-    private final int f24id;
+    private final int id;
     private final int imageFormat;
     private final int maxImages;
     private final String physicalCameraId;
@@ -16,7 +14,7 @@ final class AutoValue_ImageReaderOutputConfig extends ImageReaderOutputConfig {
     private final List surfaceSharingOutputConfigs;
 
     AutoValue_ImageReaderOutputConfig(int i, int i2, String str, List list, Size size, int i3, int i4) {
-        this.f24id = i;
+        this.id = i;
         this.surfaceGroupId = i2;
         this.physicalCameraId = str;
         if (list == null) {
@@ -33,7 +31,7 @@ final class AutoValue_ImageReaderOutputConfig extends ImageReaderOutputConfig {
 
     @Override // androidx.camera.extensions.internal.sessionprocessor.ImageReaderOutputConfig, androidx.camera.extensions.internal.sessionprocessor.Camera2OutputConfig
     public int getId() {
-        return this.f24id;
+        return this.id;
     }
 
     @Override // androidx.camera.extensions.internal.sessionprocessor.ImageReaderOutputConfig, androidx.camera.extensions.internal.sessionprocessor.Camera2OutputConfig
@@ -67,7 +65,7 @@ final class AutoValue_ImageReaderOutputConfig extends ImageReaderOutputConfig {
     }
 
     public String toString() {
-        return "ImageReaderOutputConfig{id=" + this.f24id + ", surfaceGroupId=" + this.surfaceGroupId + ", physicalCameraId=" + this.physicalCameraId + ", surfaceSharingOutputConfigs=" + this.surfaceSharingOutputConfigs + ", size=" + this.size + ", imageFormat=" + this.imageFormat + ", maxImages=" + this.maxImages + "}";
+        return "ImageReaderOutputConfig{id=" + this.id + ", surfaceGroupId=" + this.surfaceGroupId + ", physicalCameraId=" + this.physicalCameraId + ", surfaceSharingOutputConfigs=" + this.surfaceSharingOutputConfigs + ", size=" + this.size + ", imageFormat=" + this.imageFormat + ", maxImages=" + this.maxImages + "}";
     }
 
     public boolean equals(Object obj) {
@@ -79,11 +77,11 @@ final class AutoValue_ImageReaderOutputConfig extends ImageReaderOutputConfig {
             return false;
         }
         ImageReaderOutputConfig imageReaderOutputConfig = (ImageReaderOutputConfig) obj;
-        return this.f24id == imageReaderOutputConfig.getId() && this.surfaceGroupId == imageReaderOutputConfig.getSurfaceGroupId() && ((str = this.physicalCameraId) != null ? str.equals(imageReaderOutputConfig.getPhysicalCameraId()) : imageReaderOutputConfig.getPhysicalCameraId() == null) && this.surfaceSharingOutputConfigs.equals(imageReaderOutputConfig.getSurfaceSharingOutputConfigs()) && this.size.equals(imageReaderOutputConfig.getSize()) && this.imageFormat == imageReaderOutputConfig.getImageFormat() && this.maxImages == imageReaderOutputConfig.getMaxImages();
+        return this.id == imageReaderOutputConfig.getId() && this.surfaceGroupId == imageReaderOutputConfig.getSurfaceGroupId() && ((str = this.physicalCameraId) != null ? str.equals(imageReaderOutputConfig.getPhysicalCameraId()) : imageReaderOutputConfig.getPhysicalCameraId() == null) && this.surfaceSharingOutputConfigs.equals(imageReaderOutputConfig.getSurfaceSharingOutputConfigs()) && this.size.equals(imageReaderOutputConfig.getSize()) && this.imageFormat == imageReaderOutputConfig.getImageFormat() && this.maxImages == imageReaderOutputConfig.getMaxImages();
     }
 
     public int hashCode() {
-        int i = (((this.f24id ^ 1000003) * 1000003) ^ this.surfaceGroupId) * 1000003;
+        int i = (((this.id ^ 1000003) * 1000003) ^ this.surfaceGroupId) * 1000003;
         String str = this.physicalCameraId;
         return this.maxImages ^ ((((((((i ^ (str == null ? 0 : str.hashCode())) * 1000003) ^ this.surfaceSharingOutputConfigs.hashCode()) * 1000003) ^ this.size.hashCode()) * 1000003) ^ this.imageFormat) * 1000003);
     }

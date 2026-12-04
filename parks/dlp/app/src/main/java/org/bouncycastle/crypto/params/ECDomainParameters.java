@@ -1,28 +1,21 @@
 package org.bouncycastle.crypto.params;
 
-import androidx.media3.exoplayer.analytics.AnalyticsListener;
 import java.math.BigInteger;
-import org.bouncycastle.asn1.p172x9.X9ECParameters;
-import org.bouncycastle.math.p183ec.ECAlgorithms;
-import org.bouncycastle.math.p183ec.ECConstants;
-import org.bouncycastle.math.p183ec.ECCurve;
-import org.bouncycastle.math.p183ec.ECPoint;
+import org.bouncycastle.asn1.x9.X9ECParameters;
+import org.bouncycastle.math.ec.ECAlgorithms;
+import org.bouncycastle.math.ec.ECConstants;
+import org.bouncycastle.math.ec.ECCurve;
+import org.bouncycastle.math.ec.ECPoint;
 import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.BigIntegers;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ECDomainParameters implements ECConstants {
-
-    /* JADX INFO: renamed from: G */
-    private final ECPoint f4554G;
+    private final ECPoint G;
     private final ECCurve curve;
-
-    /* JADX INFO: renamed from: h */
-    private final BigInteger f4555h;
+    private final BigInteger h;
     private BigInteger hInv;
-
-    /* JADX INFO: renamed from: n */
-    private final BigInteger f4556n;
+    private final BigInteger n;
     private final byte[] seed;
 
     public ECDomainParameters(X9ECParameters x9ECParameters) {
@@ -46,9 +39,9 @@ public class ECDomainParameters implements ECConstants {
             throw new NullPointerException("n");
         }
         this.curve = eCCurve;
-        this.f4554G = validatePublicPoint(eCCurve, eCPoint);
-        this.f4556n = bigInteger;
-        this.f4555h = bigInteger2;
+        this.G = validatePublicPoint(eCCurve, eCPoint);
+        this.n = bigInteger;
+        this.h = bigInteger2;
         this.seed = Arrays.clone(bArr);
     }
 
@@ -74,7 +67,7 @@ public class ECDomainParameters implements ECConstants {
             return false;
         }
         ECDomainParameters eCDomainParameters = (ECDomainParameters) obj;
-        return this.curve.equals(eCDomainParameters.curve) && this.f4554G.equals(eCDomainParameters.f4554G) && this.f4556n.equals(eCDomainParameters.f4556n);
+        return this.curve.equals(eCDomainParameters.curve) && this.G.equals(eCDomainParameters.G) && this.n.equals(eCDomainParameters.n);
     }
 
     public ECCurve getCurve() {
@@ -82,17 +75,17 @@ public class ECDomainParameters implements ECConstants {
     }
 
     public ECPoint getG() {
-        return this.f4554G;
+        return this.G;
     }
 
     public BigInteger getH() {
-        return this.f4555h;
+        return this.h;
     }
 
     public synchronized BigInteger getHInv() {
         try {
             if (this.hInv == null) {
-                this.hInv = BigIntegers.modOddInverseVar(this.f4556n, this.f4555h);
+                this.hInv = BigIntegers.modOddInverseVar(this.n, this.h);
             }
         } catch (Throwable th) {
             throw th;
@@ -101,7 +94,7 @@ public class ECDomainParameters implements ECConstants {
     }
 
     public BigInteger getN() {
-        return this.f4556n;
+        return this.n;
     }
 
     public byte[] getSeed() {
@@ -109,7 +102,7 @@ public class ECDomainParameters implements ECConstants {
     }
 
     public int hashCode() {
-        return this.f4556n.hashCode() ^ ((((this.curve.hashCode() ^ AnalyticsListener.EVENT_PLAYER_RELEASED) * 257) ^ this.f4554G.hashCode()) * 257);
+        return this.n.hashCode() ^ ((((this.curve.hashCode() ^ 1028) * 257) ^ this.G.hashCode()) * 257);
     }
 
     public BigInteger validatePrivateScalar(BigInteger bigInteger) {

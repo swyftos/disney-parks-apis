@@ -2,7 +2,7 @@ package org.bouncycastle.pqc.jcajce.spec;
 
 import java.security.spec.AlgorithmParameterSpec;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class SPHINCS256KeyGenParameterSpec implements AlgorithmParameterSpec {
     public static final String SHA3_256 = "SHA3-256";
     public static final String SHA512_256 = "SHA512-256";

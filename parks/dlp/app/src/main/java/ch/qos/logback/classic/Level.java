@@ -1,13 +1,12 @@
 package ch.qos.logback.classic;
 
+import com.contentsquare.android.api.Currencies;
 import java.io.Serializable;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class Level implements Serializable {
     public static final int ALL_INT = Integer.MIN_VALUE;
     public static final int DEBUG_INT = 10000;
-    public static final int ERROR_INT = 40000;
-    public static final int INFO_INT = 20000;
     public static final int OFF_INT = Integer.MAX_VALUE;
     public static final int TRACE_INT = 5000;
     public static final int WARN_INT = 30000;
@@ -15,19 +14,21 @@ public final class Level implements Serializable {
     public final int levelInt;
     public final String levelStr;
     public static final Integer OFF_INTEGER = Integer.MAX_VALUE;
-    public static final Integer ERROR_INTEGER = 40000;
+    public static final int ERROR_INT = 40000;
+    public static final Integer ERROR_INTEGER = Integer.valueOf(ERROR_INT);
     public static final Integer WARN_INTEGER = 30000;
-    public static final Integer INFO_INTEGER = 20000;
+    public static final int INFO_INT = 20000;
+    public static final Integer INFO_INTEGER = Integer.valueOf(INFO_INT);
     public static final Integer DEBUG_INTEGER = 10000;
     public static final Integer TRACE_INTEGER = 5000;
     public static final Integer ALL_INTEGER = Integer.MIN_VALUE;
     public static final Level OFF = new Level(Integer.MAX_VALUE, "OFF");
-    public static final Level ERROR = new Level(40000, "ERROR");
+    public static final Level ERROR = new Level(ERROR_INT, "ERROR");
     public static final Level WARN = new Level(30000, "WARN");
-    public static final Level INFO = new Level(20000, "INFO");
+    public static final Level INFO = new Level(INFO_INT, "INFO");
     public static final Level DEBUG = new Level(10000, "DEBUG");
     public static final Level TRACE = new Level(5000, "TRACE");
-    public static final Level ALL = new Level(Integer.MIN_VALUE, "ALL");
+    public static final Level ALL = new Level(Integer.MIN_VALUE, Currencies.AlphabeticCode.ALL_STR);
 
     private Level(int i, String str) {
         this.levelInt = i;
@@ -92,7 +93,7 @@ public final class Level implements Serializable {
             return level;
         }
         String strTrim = str.trim();
-        if (strTrim.equalsIgnoreCase("ALL")) {
+        if (strTrim.equalsIgnoreCase(Currencies.AlphabeticCode.ALL_STR)) {
             return ALL;
         }
         if (strTrim.equalsIgnoreCase("TRACE")) {

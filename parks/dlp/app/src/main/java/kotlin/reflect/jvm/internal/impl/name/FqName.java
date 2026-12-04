@@ -1,10 +1,9 @@
 package kotlin.reflect.jvm.internal.impl.name;
 
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
 import java.util.List;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class FqName {
     public static final FqName ROOT = new FqName("");
     private final FqNameUnsafe fqName;
@@ -66,7 +65,7 @@ public final class FqName {
                 objArr[0] = "segment";
                 break;
             case 13:
-                objArr[0] = ETCPaymentMethod.OTHER;
+                objArr[0] = "other";
                 break;
             case 14:
                 objArr[0] = "shortName";

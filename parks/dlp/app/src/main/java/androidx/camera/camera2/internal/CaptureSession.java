@@ -42,7 +42,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CancellationException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class CaptureSession implements CaptureSessionInterface {
     private final List mCaptureConfigs;
     private final StateCallback mCaptureSessionStateCallback;
@@ -127,10 +127,10 @@ final class CaptureSession implements CaptureSessionInterface {
                             return;
                         }
                         if (!this.mConfiguredSurfaceMap.keySet().containsAll(sessionConfig.getSurfaces())) {
-                            Logger.m30e("CaptureSession", "Does not have the proper configured lists");
+                            Logger.e("CaptureSession", "Does not have the proper configured lists");
                             return;
                         } else {
-                            Logger.m28d("CaptureSession", "Attempting to submit CaptureRequest after setting");
+                            Logger.d("CaptureSession", "Attempting to submit CaptureRequest after setting");
                             issueRepeatingCaptureRequests(this.mSessionConfig);
                         }
                         break;
@@ -172,7 +172,7 @@ final class CaptureSession implements CaptureSessionInterface {
                                     CaptureSession.this.mSessionOpener.stop();
                                     int iOrdinal = CaptureSession.this.mState.ordinal();
                                     if ((iOrdinal == 3 || iOrdinal == 5 || iOrdinal == 6) && !(th instanceof CancellationException)) {
-                                        Logger.m35w("CaptureSession", "Opening session with fail " + CaptureSession.this.mState, th);
+                                        Logger.w("CaptureSession", "Opening session with fail " + CaptureSession.this.mState, th);
                                         CaptureSession.this.finishClose();
                                     }
                                 } catch (Throwable th2) {
@@ -183,7 +183,7 @@ final class CaptureSession implements CaptureSessionInterface {
                     }, this.mSessionOpener.getExecutor());
                     return Futures.nonCancellationPropagating(futureChainTransformAsync);
                 }
-                Logger.m30e("CaptureSession", "Open not allowed in state: " + this.mState);
+                Logger.e("CaptureSession", "Open not allowed in state: " + this.mState);
                 return Futures.immediateFailedFuture(new IllegalStateException("open() should not allow the state: " + this.mState));
             } catch (Throwable th) {
                 throw th;
@@ -204,7 +204,7 @@ final class CaptureSession implements CaptureSessionInterface {
                             this.mConfiguredSurfaceMap.put((DeferrableSurface) this.mConfiguredDeferrableSurfaces.get(i), (Surface) list.get(i));
                         }
                         this.mState = State.OPENING;
-                        Logger.m28d("CaptureSession", "Opening capture session.");
+                        Logger.d("CaptureSession", "Opening capture session.");
                         SynchronizedCaptureSession.StateCallback stateCallbackCreateComboCallback = SynchronizedCaptureSessionStateCallbacks.createComboCallback(this.mCaptureSessionStateCallback, new SynchronizedCaptureSessionStateCallbacks.Adapter(sessionConfig.getSessionStateCallbacks()));
                         Camera2ImplConfig camera2ImplConfig = new Camera2ImplConfig(sessionConfig.getImplementationOptions());
                         CaptureConfig.Builder builderFrom = CaptureConfig.Builder.from(sessionConfig.getRepeatingCaptureConfig());
@@ -287,7 +287,7 @@ final class CaptureSession implements CaptureSessionInterface {
             DynamicRange dynamicRange = outputConfig.getDynamicRange();
             Long lDynamicRangeToFirstSupportedProfile = DynamicRangeConversions.dynamicRangeToFirstSupportedProfile(dynamicRange, dynamicRangeProfiles);
             if (lDynamicRangeToFirstSupportedProfile == null) {
-                Logger.m30e("CaptureSession", "Requested dynamic range is not supported. Defaulting to STANDARD dynamic range profile.\nRequested dynamic range:\n  " + dynamicRange);
+                Logger.e("CaptureSession", "Requested dynamic range is not supported. Defaulting to STANDARD dynamic range profile.\nRequested dynamic range:\n  " + dynamicRange);
                 jLongValue = 1;
             } else {
                 jLongValue = lDynamicRangeToFirstSupportedProfile.longValue();
@@ -324,40 +324,18 @@ final class CaptureSession implements CaptureSessionInterface {
         }
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Code duplicated, block: B:19:0x0051 A[Catch: all -> 0x0018, TryCatch #0 {, blocks: (B:4:0x0003, B:5:0x0009, B:28:0x0089, B:7:0x000e, B:10:0x0014, B:16:0x0023, B:15:0x001c, B:17:0x0028, B:19:0x0051, B:20:0x0055, B:22:0x0059, B:23:0x0064, B:24:0x0066, B:26:0x0068, B:27:0x0085, B:31:0x0090, B:32:0x00a8), top: B:35:0x0003, inners: #1 }] */
-    /* JADX WARN: Code duplicated, block: B:22:0x0059 A[Catch: all -> 0x0018, TryCatch #0 {, blocks: (B:4:0x0003, B:5:0x0009, B:28:0x0089, B:7:0x000e, B:10:0x0014, B:16:0x0023, B:15:0x001c, B:17:0x0028, B:19:0x0051, B:20:0x0055, B:22:0x0059, B:23:0x0064, B:24:0x0066, B:26:0x0068, B:27:0x0085, B:31:0x0090, B:32:0x00a8), top: B:35:0x0003, inners: #1 }] */
     @Override // androidx.camera.camera2.internal.CaptureSessionInterface
     public ListenableFuture release(boolean z) {
         synchronized (this.mSessionLock) {
             switch (this.mState) {
                 case UNINITIALIZED:
                     throw new IllegalStateException("release() should not be possible in state: " + this.mState);
-                case INITIALIZED:
-                    this.mState = State.RELEASED;
-                    return Futures.immediateFuture(null);
                 case GET_SURFACE:
                     Preconditions.checkNotNull(this.mSessionOpener, "The Opener shouldn't null in state:" + this.mState);
                     this.mSessionOpener.stop();
+                case INITIALIZED:
                     this.mState = State.RELEASED;
                     return Futures.immediateFuture(null);
-                case OPENING:
-                    this.mState = State.RELEASING;
-                    this.mRequestMonitor.stop();
-                    Preconditions.checkNotNull(this.mSessionOpener, "The Opener shouldn't null in state:" + this.mState);
-                    if (this.mSessionOpener.stop()) {
-                        finishClose();
-                        return Futures.immediateFuture(null);
-                    }
-                    if (this.mReleaseFuture == null) {
-                        this.mReleaseFuture = CallbackToFutureAdapter.getFuture(new CallbackToFutureAdapter.Resolver() { // from class: androidx.camera.camera2.internal.CaptureSession$$ExternalSyntheticLambda1
-                            @Override // androidx.concurrent.futures.CallbackToFutureAdapter.Resolver
-                            public final Object attachCompleter(CallbackToFutureAdapter.Completer completer) {
-                                return this.f$0.lambda$release$1(completer);
-                            }
-                        });
-                    }
-                    return this.mReleaseFuture;
                 case OPENED:
                 case CLOSED:
                     SynchronizedCaptureSession synchronizedCaptureSession = this.mSynchronizedCaptureSession;
@@ -366,12 +344,13 @@ final class CaptureSession implements CaptureSessionInterface {
                             try {
                                 synchronizedCaptureSession.abortCaptures();
                             } catch (CameraAccessException e) {
-                                Logger.m31e("CaptureSession", "Unable to abort captures.", e);
+                                Logger.e("CaptureSession", "Unable to abort captures.", e);
                             }
                         }
                         this.mSynchronizedCaptureSession.close();
                         break;
                     }
+                case OPENING:
                     this.mState = State.RELEASING;
                     this.mRequestMonitor.stop();
                     Preconditions.checkNotNull(this.mSessionOpener, "The Opener shouldn't null in state:" + this.mState);
@@ -379,15 +358,6 @@ final class CaptureSession implements CaptureSessionInterface {
                         finishClose();
                         return Futures.immediateFuture(null);
                     }
-                    if (this.mReleaseFuture == null) {
-                        this.mReleaseFuture = CallbackToFutureAdapter.getFuture(new CallbackToFutureAdapter.Resolver() { // from class: androidx.camera.camera2.internal.CaptureSession$$ExternalSyntheticLambda1
-                            @Override // androidx.concurrent.futures.CallbackToFutureAdapter.Resolver
-                            public final Object attachCompleter(CallbackToFutureAdapter.Completer completer) {
-                                return this.f$0.lambda$release$1(completer);
-                            }
-                        });
-                    }
-                    return this.mReleaseFuture;
                 case RELEASING:
                     if (this.mReleaseFuture == null) {
                         this.mReleaseFuture = CallbackToFutureAdapter.getFuture(new CallbackToFutureAdapter.Resolver() { // from class: androidx.camera.camera2.internal.CaptureSession$$ExternalSyntheticLambda1
@@ -469,7 +439,7 @@ final class CaptureSession implements CaptureSessionInterface {
         State state = this.mState;
         State state2 = State.RELEASED;
         if (state == state2) {
-            Logger.m28d("CaptureSession", "Skipping finishClose due to being state RELEASED.");
+            Logger.d("CaptureSession", "Skipping finishClose due to being state RELEASED.");
             return;
         }
         this.mState = state2;
@@ -485,34 +455,34 @@ final class CaptureSession implements CaptureSessionInterface {
         synchronized (this.mSessionLock) {
             try {
                 if (sessionConfig == null) {
-                    Logger.m28d("CaptureSession", "Skipping issueRepeatingCaptureRequests for no configuration case.");
+                    Logger.d("CaptureSession", "Skipping issueRepeatingCaptureRequests for no configuration case.");
                     return -1;
                 }
                 if (this.mState != State.OPENED) {
-                    Logger.m28d("CaptureSession", "Skipping issueRepeatingCaptureRequests due to session closed");
+                    Logger.d("CaptureSession", "Skipping issueRepeatingCaptureRequests due to session closed");
                     return -1;
                 }
                 CaptureConfig repeatingCaptureConfig = sessionConfig.getRepeatingCaptureConfig();
                 if (repeatingCaptureConfig.getSurfaces().isEmpty()) {
-                    Logger.m28d("CaptureSession", "Skipping issueRepeatingCaptureRequests for no surface.");
+                    Logger.d("CaptureSession", "Skipping issueRepeatingCaptureRequests for no surface.");
                     try {
                         this.mSynchronizedCaptureSession.stopRepeating();
                     } catch (CameraAccessException e) {
-                        Logger.m30e("CaptureSession", "Unable to access camera: " + e.getMessage());
+                        Logger.e("CaptureSession", "Unable to access camera: " + e.getMessage());
                         Thread.dumpStack();
                     }
                     return -1;
                 }
                 try {
-                    Logger.m28d("CaptureSession", "Issuing request for session.");
+                    Logger.d("CaptureSession", "Issuing request for session.");
                     CaptureRequest captureRequestBuild = Camera2CaptureRequestBuilder.build(repeatingCaptureConfig, this.mSynchronizedCaptureSession.getDevice(), this.mConfiguredSurfaceMap, true, this.mTemplateParamsOverride);
                     if (captureRequestBuild == null) {
-                        Logger.m28d("CaptureSession", "Skipping issuing empty request for session.");
+                        Logger.d("CaptureSession", "Skipping issuing empty request for session.");
                         return -1;
                     }
                     return this.mSynchronizedCaptureSession.setSingleRepeatingRequest(captureRequestBuild, this.mRequestMonitor.createMonitorListener(createCamera2CaptureCallback(repeatingCaptureConfig.getCameraCaptureCallbacks(), new CameraCaptureSession.CaptureCallback[0])));
                 } catch (CameraAccessException e2) {
-                    Logger.m30e("CaptureSession", "Unable to access camera: " + e2.getMessage());
+                    Logger.e("CaptureSession", "Unable to access camera: " + e2.getMessage());
                     Thread.dumpStack();
                     return -1;
                 }
@@ -552,7 +522,7 @@ final class CaptureSession implements CaptureSessionInterface {
         synchronized (this.mSessionLock) {
             try {
                 if (this.mState != State.OPENED) {
-                    Logger.m28d("CaptureSession", "Skipping issueBurstCaptureRequest due to session closed");
+                    Logger.d("CaptureSession", "Skipping issueBurstCaptureRequest due to session closed");
                     return -1;
                 }
                 if (list.isEmpty()) {
@@ -561,20 +531,20 @@ final class CaptureSession implements CaptureSessionInterface {
                 try {
                     CameraBurstCaptureCallback cameraBurstCaptureCallback = new CameraBurstCaptureCallback();
                     ArrayList arrayList = new ArrayList();
-                    Logger.m28d("CaptureSession", "Issuing capture request.");
+                    Logger.d("CaptureSession", "Issuing capture request.");
                     Iterator it = list.iterator();
                     boolean z = false;
                     while (it.hasNext()) {
                         CaptureConfig captureConfig = (CaptureConfig) it.next();
                         if (captureConfig.getSurfaces().isEmpty()) {
-                            Logger.m28d("CaptureSession", "Skipping issuing empty capture request.");
+                            Logger.d("CaptureSession", "Skipping issuing empty capture request.");
                         } else {
                             Iterator<DeferrableSurface> it2 = captureConfig.getSurfaces().iterator();
                             while (true) {
                                 if (it2.hasNext()) {
                                     DeferrableSurface next = it2.next();
                                     if (!this.mConfiguredSurfaceMap.containsKey(next)) {
-                                        Logger.m28d("CaptureSession", "Skipping capture request with invalid surface: " + next);
+                                        Logger.d("CaptureSession", "Skipping capture request with invalid surface: " + next);
                                         break;
                                     }
                                 } else {
@@ -592,7 +562,7 @@ final class CaptureSession implements CaptureSessionInterface {
                                     builderFrom.addImplementationOptions(captureConfig.getImplementationOptions());
                                     CaptureRequest captureRequestBuild = Camera2CaptureRequestBuilder.build(builderFrom.build(), this.mSynchronizedCaptureSession.getDevice(), this.mConfiguredSurfaceMap, false, this.mTemplateParamsOverride);
                                     if (captureRequestBuild == null) {
-                                        Logger.m28d("CaptureSession", "Skipping issuing request without surface.");
+                                        Logger.d("CaptureSession", "Skipping issuing request without surface.");
                                         return -1;
                                     }
                                     ArrayList arrayList2 = new ArrayList();
@@ -628,7 +598,7 @@ final class CaptureSession implements CaptureSessionInterface {
                                                 return;
                                             }
                                             CaptureConfig repeatingCaptureConfig = sessionConfig2.getRepeatingCaptureConfig();
-                                            Logger.m28d("CaptureSession", "Submit FLASH_MODE_OFF request");
+                                            Logger.d("CaptureSession", "Submit FLASH_MODE_OFF request");
                                             CaptureSession captureSession = CaptureSession.this;
                                             captureSession.issueCaptureRequests(Collections.singletonList(captureSession.mTorchStateReset.createTorchResetRequest(repeatingCaptureConfig)));
                                         } catch (Throwable th) {
@@ -640,10 +610,10 @@ final class CaptureSession implements CaptureSessionInterface {
                         }
                         return this.mSynchronizedCaptureSession.captureBurstRequests(arrayList, cameraBurstCaptureCallback);
                     }
-                    Logger.m28d("CaptureSession", "Skipping issuing burst request due to no valid request elements");
+                    Logger.d("CaptureSession", "Skipping issuing burst request due to no valid request elements");
                     return -1;
                 } catch (CameraAccessException e) {
-                    Logger.m30e("CaptureSession", "Unable to access camera: " + e.getMessage());
+                    Logger.e("CaptureSession", "Unable to access camera: " + e.getMessage());
                     Thread.dumpStack();
                 }
             } catch (Throwable th) {
@@ -668,13 +638,13 @@ final class CaptureSession implements CaptureSessionInterface {
     void abortCaptures() {
         synchronized (this.mSessionLock) {
             if (this.mState != State.OPENED) {
-                Logger.m30e("CaptureSession", "Unable to abort captures. Incorrect state:" + this.mState);
+                Logger.e("CaptureSession", "Unable to abort captures. Incorrect state:" + this.mState);
                 return;
             }
             try {
                 this.mSynchronizedCaptureSession.abortCaptures();
             } catch (CameraAccessException e) {
-                Logger.m31e("CaptureSession", "Unable to abort captures.", e);
+                Logger.e("CaptureSession", "Unable to abort captures.", e);
             }
         }
     }
@@ -682,13 +652,13 @@ final class CaptureSession implements CaptureSessionInterface {
     void stopRepeating() {
         synchronized (this.mSessionLock) {
             if (this.mState != State.OPENED) {
-                Logger.m30e("CaptureSession", "Unable to stop repeating. Incorrect state:" + this.mState);
+                Logger.e("CaptureSession", "Unable to stop repeating. Incorrect state:" + this.mState);
                 return;
             }
             try {
                 this.mSynchronizedCaptureSession.stopRepeating();
             } catch (CameraAccessException e) {
-                Logger.m31e("CaptureSession", "Unable to stop repeating.", e);
+                Logger.e("CaptureSession", "Unable to stop repeating.", e);
             }
         }
     }
@@ -747,7 +717,7 @@ final class CaptureSession implements CaptureSessionInterface {
                             CaptureSession captureSession = CaptureSession.this;
                             captureSession.mState = State.OPENED;
                             captureSession.mSynchronizedCaptureSession = synchronizedCaptureSession;
-                            Logger.m28d("CaptureSession", "Attempting to send capture request onConfigured");
+                            Logger.d("CaptureSession", "Attempting to send capture request onConfigured");
                             CaptureSession captureSession2 = CaptureSession.this;
                             captureSession2.issueRepeatingCaptureRequests(captureSession2.mSessionConfig);
                             CaptureSession.this.issuePendingCaptureRequest();
@@ -759,7 +729,7 @@ final class CaptureSession implements CaptureSessionInterface {
                             synchronizedCaptureSession.close();
                             break;
                     }
-                    Logger.m28d("CaptureSession", "CameraCaptureSession.onConfigured() mState=" + CaptureSession.this.mState);
+                    Logger.d("CaptureSession", "CameraCaptureSession.onConfigured() mState=" + CaptureSession.this.mState);
                 } catch (Throwable th) {
                     throw th;
                 }
@@ -773,7 +743,7 @@ final class CaptureSession implements CaptureSessionInterface {
                     if (CaptureSession.this.mState.ordinal() == 0) {
                         throw new IllegalStateException("onReady() should not be possible in state: " + CaptureSession.this.mState);
                     }
-                    Logger.m28d("CaptureSession", "CameraCaptureSession.onReady() " + CaptureSession.this.mState);
+                    Logger.d("CaptureSession", "CameraCaptureSession.onReady() " + CaptureSession.this.mState);
                 } catch (Throwable th) {
                     throw th;
                 }
@@ -787,7 +757,7 @@ final class CaptureSession implements CaptureSessionInterface {
                     if (CaptureSession.this.mState == State.UNINITIALIZED) {
                         throw new IllegalStateException("onSessionFinished() should not be possible in state: " + CaptureSession.this.mState);
                     }
-                    Logger.m28d("CaptureSession", "onSessionFinished()");
+                    Logger.d("CaptureSession", "onSessionFinished()");
                     CaptureSession.this.finishClose();
                 } catch (Throwable th) {
                     throw th;
@@ -811,10 +781,10 @@ final class CaptureSession implements CaptureSessionInterface {
                             CaptureSession.this.finishClose();
                             break;
                         case RELEASED:
-                            Logger.m28d("CaptureSession", "ConfigureFailed callback after change to RELEASED state");
+                            Logger.d("CaptureSession", "ConfigureFailed callback after change to RELEASED state");
                             break;
                     }
-                    Logger.m30e("CaptureSession", "CameraCaptureSession.onConfigureFailed() " + CaptureSession.this.mState);
+                    Logger.e("CaptureSession", "CameraCaptureSession.onConfigureFailed() " + CaptureSession.this.mState);
                 } catch (Throwable th) {
                     throw th;
                 }

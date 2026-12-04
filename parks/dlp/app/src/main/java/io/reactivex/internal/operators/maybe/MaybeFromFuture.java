@@ -1,5 +1,6 @@
 package io.reactivex.internal.operators.maybe;
 
+import android.R;
 import io.reactivex.Maybe;
 import io.reactivex.MaybeObserver;
 import io.reactivex.disposables.Disposable;
@@ -8,9 +9,8 @@ import io.reactivex.exceptions.Exceptions;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
-import p000.WrappingViewGroup;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class MaybeFromFuture<T> extends Maybe<T> {
     final Future future;
     final long timeout;
@@ -24,7 +24,7 @@ public final class MaybeFromFuture<T> extends Maybe<T> {
 
     @Override // io.reactivex.Maybe
     protected void subscribeActual(MaybeObserver<? super T> maybeObserver) {
-        WrappingViewGroup wrappingViewGroup;
+        R.color colorVar;
         Disposable disposableEmpty = Disposables.empty();
         maybeObserver.onSubscribe(disposableEmpty);
         if (disposableEmpty.isDisposed()) {
@@ -33,17 +33,17 @@ public final class MaybeFromFuture<T> extends Maybe<T> {
         try {
             long j = this.timeout;
             if (j <= 0) {
-                wrappingViewGroup = (Object) this.future.get();
+                colorVar = (Object) this.future.get();
             } else {
-                wrappingViewGroup = (Object) this.future.get(j, this.unit);
+                colorVar = (Object) this.future.get(j, this.unit);
             }
             if (disposableEmpty.isDisposed()) {
                 return;
             }
-            if (wrappingViewGroup == null) {
+            if (colorVar == null) {
                 maybeObserver.onComplete();
             } else {
-                maybeObserver.onSuccess(wrappingViewGroup);
+                maybeObserver.onSuccess(colorVar);
             }
         } catch (Throwable th) {
             th = th;

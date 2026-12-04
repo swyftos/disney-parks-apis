@@ -4,7 +4,7 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.JavaType;
 import java.lang.reflect.Type;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 abstract class TypeFactory {
     private static final io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.type.TypeFactory typeFactory = io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.type.TypeFactory.defaultInstance();
 

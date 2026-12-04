@@ -10,7 +10,7 @@ import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class RegularImmutableTable extends ImmutableTable {
     abstract Table.Cell getCell(int i);
 
@@ -27,7 +27,7 @@ abstract class RegularImmutableTable extends ImmutableTable {
     /* JADX INFO: Access modifiers changed from: package-private */
     @Override // com.google.common.collect.ImmutableTable, com.google.common.collect.AbstractTable
     public final ImmutableSet createCellSet() {
-        return isEmpty() ? ImmutableSet.m1563of() : new CellSet();
+        return isEmpty() ? ImmutableSet.of() : new CellSet();
     }
 
     private final class CellSet extends IndexedImmutableSet {
@@ -71,7 +71,7 @@ abstract class RegularImmutableTable extends ImmutableTable {
     /* JADX INFO: Access modifiers changed from: package-private */
     @Override // com.google.common.collect.ImmutableTable, com.google.common.collect.AbstractTable
     public final ImmutableCollection createValues() {
-        return isEmpty() ? ImmutableList.m1516of() : new Values();
+        return isEmpty() ? ImmutableList.of() : new Values();
     }
 
     private final class Values extends ImmutableList {

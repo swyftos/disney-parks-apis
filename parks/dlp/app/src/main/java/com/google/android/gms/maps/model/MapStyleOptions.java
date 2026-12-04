@@ -12,7 +12,7 @@ import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 import com.google.android.gms.common.util.IOUtils;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "MapStyleOptionsCreator")
 @SafeParcelable.Reserved({1})
 public final class MapStyleOptions extends AbstractSafeParcelable {
@@ -22,7 +22,7 @@ public final class MapStyleOptions extends AbstractSafeParcelable {
     private final String zza;
 
     @SafeParcelable.Constructor
-    public MapStyleOptions(@NonNull @SafeParcelable.Param(m1452id = 2) String str) {
+    public MapStyleOptions(@NonNull @SafeParcelable.Param(id = 2) String str) {
         Preconditions.checkNotNull(str, "json must not be null");
         this.zza = str;
     }

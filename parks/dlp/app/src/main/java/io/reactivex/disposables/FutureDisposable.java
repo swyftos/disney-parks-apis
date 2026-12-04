@@ -3,7 +3,7 @@ package io.reactivex.disposables;
 import java.util.concurrent.Future;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class FutureDisposable extends AtomicReference implements Disposable {
     private static final long serialVersionUID = 6545242830671168775L;
     private final boolean allowInterrupt;

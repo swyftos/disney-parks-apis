@@ -5,7 +5,7 @@ import java.util.Map;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class AnnotationsContainerWithConstants<A, C> extends AbstractBinaryClassAnnotationLoader.AnnotationsContainer<A> {
     private final Map annotationParametersDefaultValues;
     private final Map memberAnnotations;
@@ -27,12 +27,12 @@ public final class AnnotationsContainerWithConstants<A, C> extends AbstractBinar
         return this.annotationParametersDefaultValues;
     }
 
-    public AnnotationsContainerWithConstants(@NotNull Map<MemberSignature, ? extends List<? extends A>> memberAnnotations, @NotNull Map<MemberSignature, ? extends C> propertyConstants, @NotNull Map<MemberSignature, ? extends C> annotationParametersDefaultValues) {
-        Intrinsics.checkNotNullParameter(memberAnnotations, "memberAnnotations");
-        Intrinsics.checkNotNullParameter(propertyConstants, "propertyConstants");
-        Intrinsics.checkNotNullParameter(annotationParametersDefaultValues, "annotationParametersDefaultValues");
-        this.memberAnnotations = memberAnnotations;
-        this.propertyConstants = propertyConstants;
-        this.annotationParametersDefaultValues = annotationParametersDefaultValues;
+    public AnnotationsContainerWithConstants(@NotNull Map<MemberSignature, ? extends List<? extends A>> map, @NotNull Map<MemberSignature, ? extends C> map2, @NotNull Map<MemberSignature, ? extends C> map3) {
+        Intrinsics.checkNotNullParameter(map, "memberAnnotations");
+        Intrinsics.checkNotNullParameter(map2, "propertyConstants");
+        Intrinsics.checkNotNullParameter(map3, "annotationParametersDefaultValues");
+        this.memberAnnotations = map;
+        this.propertyConstants = map2;
+        this.annotationParametersDefaultValues = map3;
     }
 }

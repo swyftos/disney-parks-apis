@@ -4,7 +4,7 @@ import androidx.test.espresso.core.internal.deps.guava.base.Preconditions;
 import androidx.test.internal.platform.util.TestOutputEmitter;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class PerformException extends RuntimeException implements EspressoException {
     private final String actionDescription;
     private final String viewDescription;

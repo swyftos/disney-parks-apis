@@ -7,9 +7,9 @@ import org.junit.runner.FilterFactory;
 import org.junit.runner.FilterFactoryParams;
 import org.junit.runner.manipulation.Filter;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class IncludeCategories extends CategoryFilterFactory {
-    @Override // org.junit.experimental.categories.CategoryFilterFactory, org.junit.runner.FilterFactory
+    @Override // org.junit.experimental.categories.CategoryFilterFactory
     public /* bridge */ /* synthetic */ Filter createFilter(FilterFactoryParams filterFactoryParams) throws FilterFactory.FilterNotCreatedException {
         return super.createFilter(filterFactoryParams);
     }
@@ -28,7 +28,7 @@ public final class IncludeCategories extends CategoryFilterFactory {
             super(true, (Set<Class<?>>) set, true, (Set<Class<?>>) null);
         }
 
-        @Override // org.junit.experimental.categories.Categories.CategoryFilter, org.junit.runner.manipulation.Filter
+        @Override // org.junit.experimental.categories.Categories.CategoryFilter
         public String describe() {
             return "includes " + super.describe();
         }

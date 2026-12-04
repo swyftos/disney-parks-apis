@@ -12,10 +12,11 @@ import io.reactivex.internal.util.AtomicThrowable;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
+import kotlin.jvm.internal.LongCompanionObject;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscription;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class CompletableMerge extends Completable {
     final boolean delayErrors;
     final int maxConcurrency;
@@ -66,7 +67,7 @@ public final class CompletableMerge extends Completable {
                 this.downstream.onSubscribe(this);
                 int i = this.maxConcurrency;
                 if (i == Integer.MAX_VALUE) {
-                    subscription.request(Long.MAX_VALUE);
+                    subscription.request(LongCompanionObject.MAX_VALUE);
                 } else {
                     subscription.request(i);
                 }

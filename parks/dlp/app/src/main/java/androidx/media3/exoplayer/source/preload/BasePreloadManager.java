@@ -2,7 +2,7 @@ package androidx.media3.exoplayer.source.preload;
 
 import android.os.Handler;
 import androidx.annotation.Nullable;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.MediaItem;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.UnstableApi;
@@ -14,7 +14,7 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.PriorityQueue;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public abstract class BasePreloadManager<T> {
     private final MediaSource.Factory mediaSourceFactory;
@@ -198,7 +198,7 @@ public abstract class BasePreloadManager<T> {
         public final long startPositionUs;
 
         public MediaSourceHolder(BasePreloadManager basePreloadManager, MediaSource mediaSource, Object obj) {
-            this(mediaSource, obj, C0740C.TIME_UNSET);
+            this(mediaSource, obj, C.TIME_UNSET);
         }
 
         public MediaSourceHolder(MediaSource mediaSource, Object obj, long j) {

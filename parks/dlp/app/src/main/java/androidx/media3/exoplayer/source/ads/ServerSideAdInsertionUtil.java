@@ -2,14 +2,14 @@ package androidx.media3.exoplayer.source.ads;
 
 import androidx.annotation.CheckResult;
 import androidx.media3.common.AdPlaybackState;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.Player;
 import androidx.media3.common.Timeline;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
 import androidx.media3.exoplayer.source.MediaSource;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class ServerSideAdInsertionUtil {
     @CheckResult
@@ -30,11 +30,11 @@ public final class ServerSideAdInsertionUtil {
     public static long getStreamPositionUs(Player player, AdPlaybackState adPlaybackState) {
         Timeline currentTimeline = player.getCurrentTimeline();
         if (currentTimeline.isEmpty()) {
-            return C0740C.TIME_UNSET;
+            return C.TIME_UNSET;
         }
         Timeline.Period period = currentTimeline.getPeriod(player.getCurrentPeriodIndex(), new Timeline.Period());
         if (!Util.areEqual(period.getAdsId(), adPlaybackState.adsId)) {
-            return C0740C.TIME_UNSET;
+            return C.TIME_UNSET;
         }
         if (player.isPlayingAd()) {
             return getStreamPositionUsForAd(Util.msToUs(player.getCurrentPosition()), player.getCurrentAdGroupIndex(), player.getCurrentAdIndexInAdGroup(), adPlaybackState);

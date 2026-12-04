@@ -10,7 +10,7 @@ import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "LocationSettingsResultCreator")
 @SafeParcelable.Reserved({1000})
 public final class LocationSettingsResult extends AbstractSafeParcelable implements Result {
@@ -21,7 +21,7 @@ public final class LocationSettingsResult extends AbstractSafeParcelable impleme
     private final LocationSettingsStates zzb;
 
     @SafeParcelable.Constructor
-    public LocationSettingsResult(@NonNull @SafeParcelable.Param(m1452id = 1) Status status, @Nullable @SafeParcelable.Param(m1452id = 2) LocationSettingsStates locationSettingsStates) {
+    public LocationSettingsResult(@NonNull @SafeParcelable.Param(id = 1) Status status, @Nullable @SafeParcelable.Param(id = 2) LocationSettingsStates locationSettingsStates) {
         this.zza = status;
         this.zzb = locationSettingsStates;
     }

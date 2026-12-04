@@ -1,7 +1,6 @@
 package com.airbnb.lottie.parser;
 
 import android.graphics.Path;
-import androidx.media3.exoplayer.upstream.CmcdData;
 import com.airbnb.lottie.LottieComposition;
 import com.airbnb.lottie.model.animatable.AnimatableGradientColorValue;
 import com.airbnb.lottie.model.animatable.AnimatableIntegerValue;
@@ -10,14 +9,13 @@ import com.airbnb.lottie.model.content.GradientFill;
 import com.airbnb.lottie.model.content.GradientType;
 import com.airbnb.lottie.parser.moshi.JsonReader;
 import com.airbnb.lottie.value.Keyframe;
-import com.facebook.common.callercontext.ContextChain;
 import java.io.IOException;
 import java.util.Collections;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 abstract class GradientFillParser {
-    private static final JsonReader.Options NAMES = JsonReader.Options.m434of("nm", "g", "o", "t", CmcdData.Factory.STREAMING_FORMAT_SS, "e", "r", "hd");
-    private static final JsonReader.Options GRADIENT_NAMES = JsonReader.Options.m434of(ContextChain.TAG_PRODUCT, "k");
+    private static final JsonReader.Options NAMES = JsonReader.Options.of("nm", "g", "o", "t", "s", "e", "r", "hd");
+    private static final JsonReader.Options GRADIENT_NAMES = JsonReader.Options.of("p", "k");
 
     static GradientFill parse(JsonReader jsonReader, LottieComposition lottieComposition) throws IOException {
         AnimatableIntegerValue integer = null;

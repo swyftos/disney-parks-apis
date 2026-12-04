@@ -29,9 +29,9 @@ import org.bouncycastle.operator.DigestCalculator;
 import org.bouncycastle.operator.OperatorCreationException;
 import org.bouncycastle.operator.RawContentVerifier;
 import org.bouncycastle.util.Arrays;
-import org.bouncycastle.util.p190io.TeeOutputStream;
+import org.bouncycastle.util.io.TeeOutputStream;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class SignerInformation {
     private final CMSProcessable content;
     private final ASN1ObjectIdentifier contentType;

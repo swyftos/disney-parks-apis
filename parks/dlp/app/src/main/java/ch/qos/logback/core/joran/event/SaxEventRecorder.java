@@ -20,7 +20,7 @@ import org.xml.sax.SAXParseException;
 import org.xml.sax.helpers.DefaultHandler;
 import org.xmlpull.v1.sax2.Driver;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class SaxEventRecorder extends DefaultHandler implements ContextAware {
     private final ContextAwareImpl cai;
     ElementPath globalElementPath;

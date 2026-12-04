@@ -1,6 +1,5 @@
 package kotlin.reflect.jvm.internal.impl.utils;
 
-import androidx.media3.exoplayer.upstream.CmcdData;
 import java.lang.reflect.Array;
 import java.util.AbstractList;
 import java.util.Arrays;
@@ -11,7 +10,7 @@ import java.util.NoSuchElementException;
 import java.util.RandomAccess;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class SmartList<E> extends AbstractList<E> implements RandomAccess {
     private Object myElem;
     private int mySize;
@@ -28,7 +27,7 @@ public class SmartList<E> extends AbstractList<E> implements RandomAccess {
                 objArr[0] = "kotlin/reflect/jvm/internal/impl/utils/SmartList";
                 break;
             case 4:
-                objArr[0] = CmcdData.Factory.OBJECT_TYPE_AUDIO_ONLY;
+                objArr[0] = "a";
                 break;
             default:
                 objArr[0] = "elements";

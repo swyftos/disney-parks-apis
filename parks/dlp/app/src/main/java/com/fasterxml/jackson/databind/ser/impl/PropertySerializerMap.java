@@ -7,7 +7,7 @@ import com.fasterxml.jackson.databind.JsonSerializer;
 import com.fasterxml.jackson.databind.SerializerProvider;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class PropertySerializerMap {
     protected final boolean _resetWhenFull;
 
@@ -181,100 +181,46 @@ public abstract class PropertySerializerMap {
             this._entries = typeAndSerializerArr;
         }
 
-        /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-        /* JADX WARN: Code duplicated, block: B:23:0x0036  */
-        /* JADX WARN: Code duplicated, block: B:27:0x0040  */
-        /* JADX WARN: Code duplicated, block: B:31:0x004a  */
-        /* JADX WARN: Code duplicated, block: B:35:0x0054  */
-        /* JADX WARN: Code duplicated, block: B:37:0x0057 A[ORIG_RETURN, RETURN] */
         @Override // com.fasterxml.jackson.databind.ser.impl.PropertySerializerMap
         public JsonSerializer serializerFor(Class cls) {
-            TypeAndSerializer typeAndSerializer;
-            TypeAndSerializer typeAndSerializer2;
-            TypeAndSerializer typeAndSerializer3;
-            TypeAndSerializer typeAndSerializer4;
             TypeAndSerializer[] typeAndSerializerArr = this._entries;
-            TypeAndSerializer typeAndSerializer5 = typeAndSerializerArr[0];
-            if (typeAndSerializer5.type == cls) {
-                return typeAndSerializer5.serializer;
+            TypeAndSerializer typeAndSerializer = typeAndSerializerArr[0];
+            if (typeAndSerializer.type == cls) {
+                return typeAndSerializer.serializer;
             }
-            TypeAndSerializer typeAndSerializer6 = typeAndSerializerArr[1];
-            if (typeAndSerializer6.type == cls) {
-                return typeAndSerializer6.serializer;
+            TypeAndSerializer typeAndSerializer2 = typeAndSerializerArr[1];
+            if (typeAndSerializer2.type == cls) {
+                return typeAndSerializer2.serializer;
             }
-            TypeAndSerializer typeAndSerializer7 = typeAndSerializerArr[2];
-            if (typeAndSerializer7.type == cls) {
-                return typeAndSerializer7.serializer;
+            TypeAndSerializer typeAndSerializer3 = typeAndSerializerArr[2];
+            if (typeAndSerializer3.type == cls) {
+                return typeAndSerializer3.serializer;
             }
             switch (typeAndSerializerArr.length) {
-                case 4:
-                    typeAndSerializer = typeAndSerializerArr[3];
-                    if (typeAndSerializer.type == cls) {
-                        return typeAndSerializer.serializer;
-                    }
-                    return null;
-                case 5:
-                    typeAndSerializer2 = typeAndSerializerArr[4];
-                    if (typeAndSerializer2.type == cls) {
-                        return typeAndSerializer2.serializer;
-                    }
-                    typeAndSerializer = typeAndSerializerArr[3];
-                    if (typeAndSerializer.type == cls) {
-                        return typeAndSerializer.serializer;
-                    }
-                    return null;
-                case 6:
-                    typeAndSerializer3 = typeAndSerializerArr[5];
-                    if (typeAndSerializer3.type == cls) {
-                        return typeAndSerializer3.serializer;
-                    }
-                    typeAndSerializer2 = typeAndSerializerArr[4];
-                    if (typeAndSerializer2.type == cls) {
-                        return typeAndSerializer2.serializer;
-                    }
-                    typeAndSerializer = typeAndSerializerArr[3];
-                    if (typeAndSerializer.type == cls) {
-                        return typeAndSerializer.serializer;
-                    }
-                    return null;
-                case 7:
-                    typeAndSerializer4 = typeAndSerializerArr[6];
+                case 8:
+                    TypeAndSerializer typeAndSerializer4 = typeAndSerializerArr[7];
                     if (typeAndSerializer4.type == cls) {
                         return typeAndSerializer4.serializer;
                     }
-                    typeAndSerializer3 = typeAndSerializerArr[5];
-                    if (typeAndSerializer3.type == cls) {
-                        return typeAndSerializer3.serializer;
+                case 7:
+                    TypeAndSerializer typeAndSerializer5 = typeAndSerializerArr[6];
+                    if (typeAndSerializer5.type == cls) {
+                        return typeAndSerializer5.serializer;
                     }
-                    typeAndSerializer2 = typeAndSerializerArr[4];
-                    if (typeAndSerializer2.type == cls) {
-                        return typeAndSerializer2.serializer;
+                case 6:
+                    TypeAndSerializer typeAndSerializer6 = typeAndSerializerArr[5];
+                    if (typeAndSerializer6.type == cls) {
+                        return typeAndSerializer6.serializer;
                     }
-                    typeAndSerializer = typeAndSerializerArr[3];
-                    if (typeAndSerializer.type == cls) {
-                        return typeAndSerializer.serializer;
+                case 5:
+                    TypeAndSerializer typeAndSerializer7 = typeAndSerializerArr[4];
+                    if (typeAndSerializer7.type == cls) {
+                        return typeAndSerializer7.serializer;
                     }
-                    return null;
-                case 8:
-                    TypeAndSerializer typeAndSerializer8 = typeAndSerializerArr[7];
+                case 4:
+                    TypeAndSerializer typeAndSerializer8 = typeAndSerializerArr[3];
                     if (typeAndSerializer8.type == cls) {
                         return typeAndSerializer8.serializer;
-                    }
-                    typeAndSerializer4 = typeAndSerializerArr[6];
-                    if (typeAndSerializer4.type == cls) {
-                        return typeAndSerializer4.serializer;
-                    }
-                    typeAndSerializer3 = typeAndSerializerArr[5];
-                    if (typeAndSerializer3.type == cls) {
-                        return typeAndSerializer3.serializer;
-                    }
-                    typeAndSerializer2 = typeAndSerializerArr[4];
-                    if (typeAndSerializer2.type == cls) {
-                        return typeAndSerializer2.serializer;
-                    }
-                    typeAndSerializer = typeAndSerializerArr[3];
-                    if (typeAndSerializer.type == cls) {
-                        return typeAndSerializer.serializer;
                     }
                     return null;
                 default:

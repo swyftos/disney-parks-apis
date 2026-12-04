@@ -1,11 +1,11 @@
 package org.apache.commons.lang3.concurrent;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class AbstractCircuitBreaker<T> implements CircuitBreaker<T> {
     public static final String PROPERTY_NAME = "open";
     protected final AtomicReference<State> state = new AtomicReference<>(State.CLOSED);
@@ -43,7 +43,7 @@ public abstract class AbstractCircuitBreaker<T> implements CircuitBreaker<T> {
     }
 
     protected void changeState(State state) {
-        if (PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.state, state.oppositeState(), state)) {
+        if (PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.state, state.oppositeState(), state)) {
             this.changeSupport.firePropertyChange(PROPERTY_NAME, !isOpen(state), isOpen(state));
         }
     }

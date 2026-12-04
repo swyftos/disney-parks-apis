@@ -3,11 +3,12 @@ package com.urbanairship.android.layout.widget;
 import android.view.View;
 import android.view.ViewGroup;
 import androidx.annotation.NonNull;
+import com.google.common.primitives.Ints;
 import com.urbanairship.android.layout.property.ConstrainedSize;
 import com.urbanairship.android.layout.util.ResourceUtils;
 import java.lang.ref.WeakReference;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ConstrainedViewDelegate {
     private final ConstrainedSize size;
     private final WeakReference weakView;
@@ -55,8 +56,8 @@ public class ConstrainedViewDelegate {
             }
             int iConstrainDimension = constrainDimension(this.size.getMinWidth(), this.size.getMaxWidth(), size, iMax);
             int iConstrainDimension2 = constrainDimension(this.size.getMinHeight(), this.size.getMaxHeight(), size2, iMax2);
-            iMakeMeasureSpec = View.MeasureSpec.makeMeasureSpec(iConstrainDimension, 1073741824);
-            iMakeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(iConstrainDimension2, 1073741824);
+            iMakeMeasureSpec = View.MeasureSpec.makeMeasureSpec(iConstrainDimension, Ints.MAX_POWER_OF_TWO);
+            iMakeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(iConstrainDimension2, Ints.MAX_POWER_OF_TWO);
         } else {
             iMakeMeasureSpec = i;
             iMakeMeasureSpec2 = i2;
@@ -71,7 +72,7 @@ public class ConstrainedViewDelegate {
             return i2;
         }
         if (constrainedDimension != null) {
-            int i3 = C49481.f3736x1524574e[constrainedDimension.getType().ordinal()];
+            int i3 = AnonymousClass1.$SwitchMap$com$urbanairship$android$layout$property$ConstrainedSize$ConstrainedDimensionType[constrainedDimension.getType().ordinal()];
             int iDpToPx = Integer.MIN_VALUE;
             if (i3 != 1) {
                 if (i3 == 2) {
@@ -87,7 +88,7 @@ public class ConstrainedViewDelegate {
         if (constrainedDimension2 == null) {
             return i2;
         }
-        int i4 = C49481.f3736x1524574e[constrainedDimension2.getType().ordinal()];
+        int i4 = AnonymousClass1.$SwitchMap$com$urbanairship$android$layout$property$ConstrainedSize$ConstrainedDimensionType[constrainedDimension2.getType().ordinal()];
         int i5 = Integer.MAX_VALUE;
         if (i4 != 1) {
             if (i4 == 2) {
@@ -101,21 +102,19 @@ public class ConstrainedViewDelegate {
         return i2 > i5 ? i5 : i2;
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.android.layout.widget.ConstrainedViewDelegate$1 */
-    static /* synthetic */ class C49481 {
-
-        /* JADX INFO: renamed from: $SwitchMap$com$urbanairship$android$layout$property$ConstrainedSize$ConstrainedDimensionType */
-        static final /* synthetic */ int[] f3736x1524574e;
+    /* JADX INFO: renamed from: com.urbanairship.android.layout.widget.ConstrainedViewDelegate$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
+        static final /* synthetic */ int[] $SwitchMap$com$urbanairship$android$layout$property$ConstrainedSize$ConstrainedDimensionType;
 
         static {
             int[] iArr = new int[ConstrainedSize.ConstrainedDimensionType.values().length];
-            f3736x1524574e = iArr;
+            $SwitchMap$com$urbanairship$android$layout$property$ConstrainedSize$ConstrainedDimensionType = iArr;
             try {
                 iArr[ConstrainedSize.ConstrainedDimensionType.PERCENT.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f3736x1524574e[ConstrainedSize.ConstrainedDimensionType.ABSOLUTE.ordinal()] = 2;
+                $SwitchMap$com$urbanairship$android$layout$property$ConstrainedSize$ConstrainedDimensionType[ConstrainedSize.ConstrainedDimensionType.ABSOLUTE.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
         }

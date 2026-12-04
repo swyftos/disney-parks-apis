@@ -4,7 +4,7 @@ import org.picocontainer.ComponentAdapter;
 import org.picocontainer.ObjectReference;
 import org.picocontainer.references.SimpleReference;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class Cached<T> extends Stored<T> {
     public Cached(ComponentAdapter componentAdapter) {
         this(componentAdapter, new SimpleReference());

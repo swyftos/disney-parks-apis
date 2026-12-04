@@ -1,11 +1,7 @@
 package com.facebook.hermes.intl;
 
-import androidx.core.text.util.LocalePreferences;
-import com.disney.p026id.android.Guest;
+import com.disney.id.android.Guest;
 import com.facebook.proguard.annotations.DoNotStrip;
-import com.microsoft.appcenter.ingestion.models.properties.LongTypedProperty;
-import com.reactcommunity.rndatetimepicker.RNConstants;
-import com.urbanairship.AirshipConfigOptions;
 import java.text.AttributedCharacterIterator;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -15,9 +11,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TimeZone;
-import org.apache.commons.codec.language.p167bm.Languages;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @DoNotStrip
 public class DateTimeFormat {
     private String mCalendar;
@@ -52,7 +47,7 @@ public class DateTimeFormat {
             throw new JSRangeErrorException("Invalid options object !");
         }
         boolean z = true;
-        if (str.equals("date") || str.equals(Languages.ANY)) {
+        if (str.equals("date") || str.equals("any")) {
             String[] strArr = {"weekday", "year", "month", "day"};
             for (int i = 0; i < 4; i++) {
                 if (!JSObjects.isUndefined(JSObjects.Get(obj, strArr[i]))) {
@@ -60,7 +55,7 @@ public class DateTimeFormat {
                 }
             }
         }
-        if (str.equals("time") || str.equals(Languages.ANY)) {
+        if (str.equals("time") || str.equals("any")) {
             String[] strArr2 = {"hour", "minute", "second"};
             for (int i2 = 0; i2 < 3; i2++) {
                 if (!JSObjects.isUndefined(JSObjects.Get(obj, strArr2[i2]))) {
@@ -71,13 +66,13 @@ public class DateTimeFormat {
         if (!JSObjects.isUndefined(JSObjects.Get(obj, "dateStyle")) || !JSObjects.isUndefined(JSObjects.Get(obj, "timeStyle"))) {
             z = false;
         }
-        if (z && (str2.equals("date") || str2.equals(AirshipConfigOptions.FEATURE_ALL))) {
+        if (z && (str2.equals("date") || str2.equals("all"))) {
             String[] strArr3 = {"year", "month", "day"};
             for (int i3 = 0; i3 < 3; i3++) {
                 JSObjects.Put(obj, strArr3[i3], Constants.COLLATION_OPTION_NUMERIC);
             }
         }
-        if (z && (str2.equals("time") || str2.equals(AirshipConfigOptions.FEATURE_ALL))) {
+        if (z && (str2.equals("time") || str2.equals("all"))) {
             String[] strArr4 = {"hour", "minute", "second"};
             for (int i4 = 0; i4 < 3; i4++) {
                 JSObjects.Put(obj, strArr4[i4], Constants.COLLATION_OPTION_NUMERIC);
@@ -115,7 +110,7 @@ public class DateTimeFormat {
     private void initializeDateTimeFormat(List list, Map map) throws JSRangeErrorException {
         Object objNormalizeTimeZone;
         List listAsList = Arrays.asList("ca", "nu", "hc");
-        Object objToDateTimeOptions = ToDateTimeOptions(map, Languages.ANY, "date");
+        Object objToDateTimeOptions = ToDateTimeOptions(map, "any", "date");
         Object objNewObject = JSObjects.newObject();
         OptionHelpers.OptionType optionType = OptionHelpers.OptionType.STRING;
         JSObjects.Put(objNewObject, Constants.LOCALEMATCHER, OptionHelpers.GetOption(objToDateTimeOptions, Constants.LOCALEMATCHER, optionType, Constants.LOCALEMATCHER_POSSIBLE_VALUES, Constants.LOCALEMATCHER_BESTFIT));
@@ -130,7 +125,7 @@ public class DateTimeFormat {
         }
         JSObjects.Put(objNewObject, "nu", objGetOption2);
         Object objGetOption3 = OptionHelpers.GetOption(objToDateTimeOptions, "hour12", OptionHelpers.OptionType.BOOLEAN, JSObjects.Undefined(), JSObjects.Undefined());
-        Object objGetOption4 = OptionHelpers.GetOption(objToDateTimeOptions, "hourCycle", optionType, new String[]{LocalePreferences.HourCycle.H11, LocalePreferences.HourCycle.H12, LocalePreferences.HourCycle.H23, LocalePreferences.HourCycle.H24}, JSObjects.Undefined());
+        Object objGetOption4 = OptionHelpers.GetOption(objToDateTimeOptions, "hourCycle", optionType, new String[]{"h11", "h12", "h23", "h24"}, JSObjects.Undefined());
         if (!JSObjects.isUndefined(objGetOption3)) {
             objGetOption4 = JSObjects.Null();
         }
@@ -164,18 +159,18 @@ public class DateTimeFormat {
         }
         this.mTimeZone = objNormalizeTimeZone;
         this.mFormatMatcher = (IPlatformDateTimeFormatter.FormatMatcher) OptionHelpers.searchEnum(IPlatformDateTimeFormatter.FormatMatcher.class, JSObjects.getJavaString(OptionHelpers.GetOption(objToDateTimeOptions, "formatMatcher", optionType, new String[]{"basic", Constants.LOCALEMATCHER_BESTFIT}, Constants.LOCALEMATCHER_BESTFIT)));
-        this.mWeekDay = (IPlatformDateTimeFormatter.WeekDay) OptionHelpers.searchEnum(IPlatformDateTimeFormatter.WeekDay.class, OptionHelpers.GetOption(objToDateTimeOptions, "weekday", optionType, new String[]{LongTypedProperty.TYPE, "short", "narrow"}, JSObjects.Undefined()));
-        this.mEra = (IPlatformDateTimeFormatter.Era) OptionHelpers.searchEnum(IPlatformDateTimeFormatter.Era.class, OptionHelpers.GetOption(objToDateTimeOptions, "era", optionType, new String[]{LongTypedProperty.TYPE, "short", "narrow"}, JSObjects.Undefined()));
+        this.mWeekDay = (IPlatformDateTimeFormatter.WeekDay) OptionHelpers.searchEnum(IPlatformDateTimeFormatter.WeekDay.class, OptionHelpers.GetOption(objToDateTimeOptions, "weekday", optionType, new String[]{"long", "short", "narrow"}, JSObjects.Undefined()));
+        this.mEra = (IPlatformDateTimeFormatter.Era) OptionHelpers.searchEnum(IPlatformDateTimeFormatter.Era.class, OptionHelpers.GetOption(objToDateTimeOptions, "era", optionType, new String[]{"long", "short", "narrow"}, JSObjects.Undefined()));
         this.mYear = (IPlatformDateTimeFormatter.Year) OptionHelpers.searchEnum(IPlatformDateTimeFormatter.Year.class, OptionHelpers.GetOption(objToDateTimeOptions, "year", optionType, new String[]{Constants.COLLATION_OPTION_NUMERIC, "2-digit"}, JSObjects.Undefined()));
-        this.mMonth = (IPlatformDateTimeFormatter.Month) OptionHelpers.searchEnum(IPlatformDateTimeFormatter.Month.class, OptionHelpers.GetOption(objToDateTimeOptions, "month", optionType, new String[]{Constants.COLLATION_OPTION_NUMERIC, "2-digit", LongTypedProperty.TYPE, "short", "narrow"}, JSObjects.Undefined()));
+        this.mMonth = (IPlatformDateTimeFormatter.Month) OptionHelpers.searchEnum(IPlatformDateTimeFormatter.Month.class, OptionHelpers.GetOption(objToDateTimeOptions, "month", optionType, new String[]{Constants.COLLATION_OPTION_NUMERIC, "2-digit", "long", "short", "narrow"}, JSObjects.Undefined()));
         this.mDay = (IPlatformDateTimeFormatter.Day) OptionHelpers.searchEnum(IPlatformDateTimeFormatter.Day.class, OptionHelpers.GetOption(objToDateTimeOptions, "day", optionType, new String[]{Constants.COLLATION_OPTION_NUMERIC, "2-digit"}, JSObjects.Undefined()));
         Object objGetOption5 = OptionHelpers.GetOption(objToDateTimeOptions, "hour", optionType, new String[]{Constants.COLLATION_OPTION_NUMERIC, "2-digit"}, JSObjects.Undefined());
         this.mHour = (IPlatformDateTimeFormatter.Hour) OptionHelpers.searchEnum(IPlatformDateTimeFormatter.Hour.class, objGetOption5);
         this.mMinute = (IPlatformDateTimeFormatter.Minute) OptionHelpers.searchEnum(IPlatformDateTimeFormatter.Minute.class, OptionHelpers.GetOption(objToDateTimeOptions, "minute", optionType, new String[]{Constants.COLLATION_OPTION_NUMERIC, "2-digit"}, JSObjects.Undefined()));
         this.mSecond = (IPlatformDateTimeFormatter.Second) OptionHelpers.searchEnum(IPlatformDateTimeFormatter.Second.class, OptionHelpers.GetOption(objToDateTimeOptions, "second", optionType, new String[]{Constants.COLLATION_OPTION_NUMERIC, "2-digit"}, JSObjects.Undefined()));
-        this.mTimeZoneName = (IPlatformDateTimeFormatter.TimeZoneName) OptionHelpers.searchEnum(IPlatformDateTimeFormatter.TimeZoneName.class, OptionHelpers.GetOption(objToDateTimeOptions, RNConstants.ARG_TZ_NAME, optionType, new String[]{LongTypedProperty.TYPE, "longOffset", "longGeneric", "short", "shortOffset", "shortGeneric"}, JSObjects.Undefined()));
-        this.mDateStyle = (IPlatformDateTimeFormatter.DateStyle) OptionHelpers.searchEnum(IPlatformDateTimeFormatter.DateStyle.class, OptionHelpers.GetOption(objToDateTimeOptions, "dateStyle", optionType, new String[]{Guest.PAYLOAD_FULL, LongTypedProperty.TYPE, "medium", "short"}, JSObjects.Undefined()));
-        Object objGetOption6 = OptionHelpers.GetOption(objToDateTimeOptions, "timeStyle", optionType, new String[]{Guest.PAYLOAD_FULL, LongTypedProperty.TYPE, "medium", "short"}, JSObjects.Undefined());
+        this.mTimeZoneName = (IPlatformDateTimeFormatter.TimeZoneName) OptionHelpers.searchEnum(IPlatformDateTimeFormatter.TimeZoneName.class, OptionHelpers.GetOption(objToDateTimeOptions, "timeZoneName", optionType, new String[]{"long", "longOffset", "longGeneric", "short", "shortOffset", "shortGeneric"}, JSObjects.Undefined()));
+        this.mDateStyle = (IPlatformDateTimeFormatter.DateStyle) OptionHelpers.searchEnum(IPlatformDateTimeFormatter.DateStyle.class, OptionHelpers.GetOption(objToDateTimeOptions, "dateStyle", optionType, new String[]{Guest.PAYLOAD_FULL, "long", "medium", "short"}, JSObjects.Undefined()));
+        Object objGetOption6 = OptionHelpers.GetOption(objToDateTimeOptions, "timeStyle", optionType, new String[]{Guest.PAYLOAD_FULL, "long", "medium", "short"}, JSObjects.Undefined());
         this.mTimeStyle = (IPlatformDateTimeFormatter.TimeStyle) OptionHelpers.searchEnum(IPlatformDateTimeFormatter.TimeStyle.class, objGetOption6);
         if (JSObjects.isUndefined(objGetOption5) && JSObjects.isUndefined(objGetOption6)) {
             this.mHourCycle = IPlatformDateTimeFormatter.HourCycle.UNDEFINED;
@@ -264,7 +259,7 @@ public class DateTimeFormat {
         }
         IPlatformDateTimeFormatter.TimeZoneName timeZoneName = this.mTimeZoneName;
         if (timeZoneName != IPlatformDateTimeFormatter.TimeZoneName.UNDEFINED) {
-            linkedHashMap.put(RNConstants.ARG_TZ_NAME, timeZoneName.toString());
+            linkedHashMap.put("timeZoneName", timeZoneName.toString());
         }
         IPlatformDateTimeFormatter.DateStyle dateStyle = this.mDateStyle;
         if (dateStyle != IPlatformDateTimeFormatter.DateStyle.UNDEFINED) {

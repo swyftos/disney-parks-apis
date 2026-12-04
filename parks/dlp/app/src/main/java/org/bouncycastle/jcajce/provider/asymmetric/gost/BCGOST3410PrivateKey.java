@@ -26,14 +26,12 @@ import org.bouncycastle.jce.spec.GOST3410ParameterSpec;
 import org.bouncycastle.jce.spec.GOST3410PrivateKeySpec;
 import org.bouncycastle.jce.spec.GOST3410PublicKeyParameterSetSpec;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class BCGOST3410PrivateKey implements GOST3410PrivateKey, PKCS12BagAttributeCarrier {
     static final long serialVersionUID = 8581661527592305464L;
     private transient PKCS12BagAttributeCarrier attrCarrier = new PKCS12BagAttributeCarrierImpl();
     private transient GOST3410Params gost3410Spec;
-
-    /* JADX INFO: renamed from: x */
-    private BigInteger f4634x;
+    private BigInteger x;
 
     protected BCGOST3410PrivateKey() {
     }
@@ -52,12 +50,12 @@ public class BCGOST3410PrivateKey implements GOST3410PrivateKey, PKCS12BagAttrib
             }
             bigInteger = new BigInteger(1, bArr);
         }
-        this.f4634x = bigInteger;
+        this.x = bigInteger;
         this.gost3410Spec = GOST3410ParameterSpec.fromPublicKeyAlg(gOST3410PublicKeyAlgParameters);
     }
 
     BCGOST3410PrivateKey(GOST3410PrivateKeyParameters gOST3410PrivateKeyParameters, GOST3410ParameterSpec gOST3410ParameterSpec) {
-        this.f4634x = gOST3410PrivateKeyParameters.getX();
+        this.x = gOST3410PrivateKeyParameters.getX();
         this.gost3410Spec = gOST3410ParameterSpec;
         if (gOST3410ParameterSpec == null) {
             throw new IllegalArgumentException("spec is null");
@@ -65,12 +63,12 @@ public class BCGOST3410PrivateKey implements GOST3410PrivateKey, PKCS12BagAttrib
     }
 
     BCGOST3410PrivateKey(GOST3410PrivateKey gOST3410PrivateKey) {
-        this.f4634x = gOST3410PrivateKey.getX();
+        this.x = gOST3410PrivateKey.getX();
         this.gost3410Spec = gOST3410PrivateKey.getParameters();
     }
 
     BCGOST3410PrivateKey(GOST3410PrivateKeySpec gOST3410PrivateKeySpec) {
-        this.f4634x = gOST3410PrivateKeySpec.getX();
+        this.x = gOST3410PrivateKeySpec.getX();
         this.gost3410Spec = new GOST3410ParameterSpec(new GOST3410PublicKeyParameterSetSpec(gOST3410PrivateKeySpec.getP(), gOST3410PrivateKeySpec.getQ(), gOST3410PrivateKeySpec.getA()));
     }
 
@@ -98,17 +96,17 @@ public class BCGOST3410PrivateKey implements GOST3410PrivateKey, PKCS12BagAttrib
     }
 
     private void writeObject(ObjectOutputStream objectOutputStream) throws IOException {
-        Object a2;
+        Object a;
         objectOutputStream.defaultWriteObject();
         if (this.gost3410Spec.getPublicKeyParamSetOID() != null) {
-            a2 = this.gost3410Spec.getPublicKeyParamSetOID();
+            a = this.gost3410Spec.getPublicKeyParamSetOID();
         } else {
             objectOutputStream.writeObject(null);
             objectOutputStream.writeObject(this.gost3410Spec.getPublicKeyParameters().getP());
             objectOutputStream.writeObject(this.gost3410Spec.getPublicKeyParameters().getQ());
-            a2 = this.gost3410Spec.getPublicKeyParameters().getA();
+            a = this.gost3410Spec.getPublicKeyParameters().getA();
         }
-        objectOutputStream.writeObject(a2);
+        objectOutputStream.writeObject(a);
         objectOutputStream.writeObject(this.gost3410Spec.getDigestParamSetOID());
         objectOutputStream.writeObject(this.gost3410Spec.getEncryptionParamSetOID());
     }
@@ -162,7 +160,7 @@ public class BCGOST3410PrivateKey implements GOST3410PrivateKey, PKCS12BagAttrib
 
     @Override // org.bouncycastle.jce.interfaces.GOST3410PrivateKey
     public BigInteger getX() {
-        return this.f4634x;
+        return this.x;
     }
 
     public int hashCode() {
@@ -176,7 +174,7 @@ public class BCGOST3410PrivateKey implements GOST3410PrivateKey, PKCS12BagAttrib
 
     public String toString() {
         try {
-            return GOSTUtil.privateKeyToString("GOST3410", this.f4634x, ((GOST3410PrivateKeyParameters) GOST3410Util.generatePrivateKeyParameter(this)).getParameters());
+            return GOSTUtil.privateKeyToString("GOST3410", this.x, ((GOST3410PrivateKeyParameters) GOST3410Util.generatePrivateKeyParameter(this)).getParameters());
         } catch (InvalidKeyException e) {
             throw new IllegalStateException(e.getMessage());
         }

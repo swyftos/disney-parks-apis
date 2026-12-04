@@ -1,5 +1,7 @@
 package com.appdynamics.repacked.gson.stream;
 
+import ch.qos.logback.core.CoreConstants;
+import com.amazonaws.services.s3.internal.Constants;
 import java.io.Closeable;
 import java.io.Flushable;
 import java.io.IOException;
@@ -11,9 +13,8 @@ import java.util.Objects;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.regex.Pattern;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class JsonWriter implements Closeable, Flushable {
     private static final String[] HTML_SAFE_REPLACEMENT_CHARS;
     private String deferredName;
@@ -93,20 +94,20 @@ public class JsonWriter implements Closeable, Flushable {
 
     public JsonWriter beginArray() throws IOException {
         writeDeferredName();
-        return open(1, AbstractJsonLexerKt.BEGIN_LIST);
+        return open(1, '[');
     }
 
     public JsonWriter endArray() throws IOException {
-        return close(1, 2, AbstractJsonLexerKt.END_LIST);
+        return close(1, 2, ']');
     }
 
     public JsonWriter beginObject() throws IOException {
         writeDeferredName();
-        return open(3, '{');
+        return open(3, CoreConstants.CURLY_LEFT);
     }
 
     public JsonWriter endObject() throws IOException {
-        return close(3, 5, '}');
+        return close(3, 5, CoreConstants.CURLY_RIGHT);
     }
 
     private JsonWriter open(int i, char c) throws IOException {
@@ -206,7 +207,7 @@ public class JsonWriter implements Closeable, Flushable {
             }
         }
         beforeValue();
-        this.out.write("null");
+        this.out.write(Constants.NULL_VERSION_ID);
         return this;
     }
 
@@ -363,7 +364,7 @@ public class JsonWriter implements Closeable, Flushable {
             return;
         }
         if (iPeek == 2) {
-            this.out.append(',');
+            this.out.append(CoreConstants.COMMA_CHAR);
             newline();
         } else {
             if (iPeek != 4) {

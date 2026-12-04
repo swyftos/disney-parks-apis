@@ -2,7 +2,6 @@ package androidx.media3.common.util;
 
 import android.text.TextUtils;
 import androidx.annotation.Nullable;
-import ch.qos.logback.classic.net.SyslogAppender;
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
@@ -11,7 +10,7 @@ import java.lang.annotation.Target;
 import java.net.UnknownHostException;
 import org.checkerframework.dataflow.qual.Pure;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class Log {
     public static final int LOG_LEVEL_ALL = 0;
@@ -33,41 +32,33 @@ public final class Log {
     public interface Logger {
         public static final Logger DEFAULT = new Logger() { // from class: androidx.media3.common.util.Log.Logger.1
             @Override // androidx.media3.common.util.Log.Logger
-            /* JADX INFO: renamed from: d */
-            public void mo232d(String str, String str2, Throwable th) {
+            public void d(String str, String str2, Throwable th) {
                 android.util.Log.d(str, Log.appendThrowableString(str2, th));
             }
 
             @Override // androidx.media3.common.util.Log.Logger
-            /* JADX INFO: renamed from: i */
-            public void mo234i(String str, String str2, Throwable th) {
+            public void i(String str, String str2, Throwable th) {
                 android.util.Log.i(str, Log.appendThrowableString(str2, th));
             }
 
             @Override // androidx.media3.common.util.Log.Logger
-            /* JADX INFO: renamed from: w */
-            public void mo235w(String str, String str2, Throwable th) {
+            public void w(String str, String str2, Throwable th) {
                 android.util.Log.w(str, Log.appendThrowableString(str2, th));
             }
 
             @Override // androidx.media3.common.util.Log.Logger
-            /* JADX INFO: renamed from: e */
-            public void mo233e(String str, String str2, Throwable th) {
+            public void e(String str, String str2, Throwable th) {
                 android.util.Log.e(str, Log.appendThrowableString(str2, th));
             }
         };
 
-        /* JADX INFO: renamed from: d */
-        void mo232d(String str, String str2, @Nullable Throwable th);
+        void d(String str, String str2, @Nullable Throwable th);
 
-        /* JADX INFO: renamed from: e */
-        void mo233e(String str, String str2, @Nullable Throwable th);
+        void e(String str, String str2, @Nullable Throwable th);
 
-        /* JADX INFO: renamed from: i */
-        void mo234i(String str, String str2, @Nullable Throwable th);
+        void i(String str, String str2, @Nullable Throwable th);
 
-        /* JADX INFO: renamed from: w */
-        void mo235w(String str, String str2, @Nullable Throwable th);
+        void w(String str, String str2, @Nullable Throwable th);
     }
 
     @Pure
@@ -98,12 +89,11 @@ public final class Log {
     }
 
     @Pure
-    /* JADX INFO: renamed from: d */
-    public static void m224d(@androidx.annotation.Size(max = 23) String str, String str2) {
+    public static void d(@androidx.annotation.Size(max = 23) String str, String str2) {
         synchronized (lock) {
             try {
                 if (logLevel == 0) {
-                    logger.mo232d(str, str2, null);
+                    logger.d(str, str2, null);
                 }
             } catch (Throwable th) {
                 throw th;
@@ -112,12 +102,11 @@ public final class Log {
     }
 
     @Pure
-    /* JADX INFO: renamed from: d */
-    public static void m225d(@androidx.annotation.Size(max = 23) String str, String str2, @Nullable Throwable th) {
+    public static void d(@androidx.annotation.Size(max = 23) String str, String str2, @Nullable Throwable th) {
         synchronized (lock) {
             try {
                 if (logLevel == 0) {
-                    logger.mo232d(str, str2, th);
+                    logger.d(str, str2, th);
                 }
             } catch (Throwable th2) {
                 throw th2;
@@ -126,12 +115,11 @@ public final class Log {
     }
 
     @Pure
-    /* JADX INFO: renamed from: i */
-    public static void m228i(@androidx.annotation.Size(max = 23) String str, String str2) {
+    public static void i(@androidx.annotation.Size(max = 23) String str, String str2) {
         synchronized (lock) {
             try {
                 if (logLevel <= 1) {
-                    logger.mo234i(str, str2, null);
+                    logger.i(str, str2, null);
                 }
             } catch (Throwable th) {
                 throw th;
@@ -140,12 +128,11 @@ public final class Log {
     }
 
     @Pure
-    /* JADX INFO: renamed from: i */
-    public static void m229i(@androidx.annotation.Size(max = 23) String str, String str2, @Nullable Throwable th) {
+    public static void i(@androidx.annotation.Size(max = 23) String str, String str2, @Nullable Throwable th) {
         synchronized (lock) {
             try {
                 if (logLevel <= 1) {
-                    logger.mo234i(str, str2, th);
+                    logger.i(str, str2, th);
                 }
             } catch (Throwable th2) {
                 throw th2;
@@ -154,12 +141,11 @@ public final class Log {
     }
 
     @Pure
-    /* JADX INFO: renamed from: w */
-    public static void m230w(@androidx.annotation.Size(max = 23) String str, String str2) {
+    public static void w(@androidx.annotation.Size(max = 23) String str, String str2) {
         synchronized (lock) {
             try {
                 if (logLevel <= 2) {
-                    logger.mo235w(str, str2, null);
+                    logger.w(str, str2, null);
                 }
             } catch (Throwable th) {
                 throw th;
@@ -168,12 +154,11 @@ public final class Log {
     }
 
     @Pure
-    /* JADX INFO: renamed from: w */
-    public static void m231w(@androidx.annotation.Size(max = 23) String str, String str2, @Nullable Throwable th) {
+    public static void w(@androidx.annotation.Size(max = 23) String str, String str2, @Nullable Throwable th) {
         synchronized (lock) {
             try {
                 if (logLevel <= 2) {
-                    logger.mo235w(str, str2, th);
+                    logger.w(str, str2, th);
                 }
             } catch (Throwable th2) {
                 throw th2;
@@ -182,12 +167,11 @@ public final class Log {
     }
 
     @Pure
-    /* JADX INFO: renamed from: e */
-    public static void m226e(@androidx.annotation.Size(max = 23) String str, String str2) {
+    public static void e(@androidx.annotation.Size(max = 23) String str, String str2) {
         synchronized (lock) {
             try {
                 if (logLevel <= 3) {
-                    logger.mo233e(str, str2, null);
+                    logger.e(str, str2, null);
                 }
             } catch (Throwable th) {
                 throw th;
@@ -196,12 +180,11 @@ public final class Log {
     }
 
     @Pure
-    /* JADX INFO: renamed from: e */
-    public static void m227e(@androidx.annotation.Size(max = 23) String str, String str2, @Nullable Throwable th) {
+    public static void e(@androidx.annotation.Size(max = 23) String str, String str2, @Nullable Throwable th) {
         synchronized (lock) {
             try {
                 if (logLevel <= 3) {
-                    logger.mo233e(str, str2, th);
+                    logger.e(str, str2, th);
                 }
             } catch (Throwable th2) {
                 throw th2;
@@ -223,7 +206,7 @@ public final class Log {
                 if (!logStackTraces) {
                     return th.getMessage();
                 }
-                return android.util.Log.getStackTraceString(th).trim().replace(SyslogAppender.DEFAULT_STACKTRACE_PATTERN, "    ");
+                return android.util.Log.getStackTraceString(th).trim().replace("\t", "    ");
             } catch (Throwable th2) {
                 throw th2;
             }

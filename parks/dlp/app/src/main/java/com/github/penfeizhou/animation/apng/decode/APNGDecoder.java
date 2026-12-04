@@ -6,18 +6,18 @@ import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.Rect;
 import android.util.Log;
-import com.github.penfeizhou.animation.apng.p029io.APNGReader;
-import com.github.penfeizhou.animation.apng.p029io.APNGWriter;
+import com.github.penfeizhou.animation.apng.io.APNGReader;
+import com.github.penfeizhou.animation.apng.io.APNGWriter;
 import com.github.penfeizhou.animation.decode.Frame;
 import com.github.penfeizhou.animation.decode.FrameSeqDecoder;
+import com.github.penfeizhou.animation.io.Reader;
 import com.github.penfeizhou.animation.loader.Loader;
-import com.github.penfeizhou.animation.p032io.Reader;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class APNGDecoder extends FrameSeqDecoder<APNGReader, APNGWriter> {
     private static final String TAG = "APNGDecoder";
     private APNGWriter apngWriter;

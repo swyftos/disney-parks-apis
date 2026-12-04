@@ -10,35 +10,38 @@ import com.facebook.react.bridge.Arguments;
 import com.facebook.react.bridge.LifecycleEventListener;
 import com.facebook.react.bridge.ReactContext;
 import com.facebook.react.bridge.WritableMap;
-import com.google.firebase.messaging.Constants;
 import com.urbanairship.messagecenter.Inbox;
 import com.urbanairship.messagecenter.Message;
 import com.urbanairship.messagecenter.MessageCenter;
-import com.urbanairship.messagecenter.p040ui.widget.MessageWebView;
-import com.urbanairship.messagecenter.p040ui.widget.MessageWebViewClient;
+import com.urbanairship.messagecenter.ui.widget.MessageWebView;
+import com.urbanairship.messagecenter.ui.widget.MessageWebViewClient;
+import expo.modules.interfaces.permissions.PermissionsResponse;
 import java.util.concurrent.CancellationException;
 import kotlin.Metadata;
 import kotlin.NoWhenBranchMatchedException;
 import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.coroutines.Continuation;
+import kotlin.coroutines.CoroutineContext;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
+import kotlin.jvm.internal.IntCompanionObject;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Ref;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
+import kotlinx.coroutines.CoroutineStart;
 import kotlinx.coroutines.DelayKt;
 import kotlinx.coroutines.Dispatchers;
 import kotlinx.coroutines.Job;
 import kotlinx.coroutines.SupervisorKt;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000Z\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0006\b\u0007\u0018\u0000 '2\u00020\u00012\u00020\u0002:\u0001'B\u000f\u0012\u0006\u0010\u0003\u001a\u00020\u0004¢\u0006\u0004\b\u0005\u0010\u0006J\u0016\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u0014H\u0082@¢\u0006\u0002\u0010\u0015J\u000e\u0010\u0016\u001a\u00020\u00172\u0006\u0010\u0013\u001a\u00020\u0014J \u0010\u0018\u001a\u00020\u00172\u0006\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0019\u001a\u00020\u00142\u0006\u0010\u001a\u001a\u00020\u001bH\u0002J\u0010\u0010\u001c\u001a\u00020\u00172\u0006\u0010\u0013\u001a\u00020\u0014H\u0002J\u0010\u0010\u001d\u001a\u00020\u00172\u0006\u0010\u0013\u001a\u00020\u0014H\u0002J\u0010\u0010\u001e\u001a\u00020\u00172\u0006\u0010\u0013\u001a\u00020\u0014H\u0002J\u0018\u0010\u001f\u001a\u00020\u00172\u0006\u0010 \u001a\u00020\u00142\u0006\u0010!\u001a\u00020\"H\u0002J\b\u0010#\u001a\u00020\u0017H\u0016J\b\u0010$\u001a\u00020\u0017H\u0016J\b\u0010%\u001a\u00020\u0017H\u0016J\u0006\u0010&\u001a\u00020\u0017R\u0010\u0010\u0007\u001a\u0004\u0018\u00010\bX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\t\u001a\u0004\u0018\u00010\nX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\r\u001a\u0004\u0018\u00010\u000eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0010X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006("}, m1836d2 = {"Lcom/urbanairship/reactnative/ReactMessageView;", "Landroid/widget/FrameLayout;", "Lcom/facebook/react/bridge/LifecycleEventListener;", "context", "Landroid/content/Context;", "<init>", "(Landroid/content/Context;)V", "message", "Lcom/urbanairship/messagecenter/Message;", "webView", "Lcom/urbanairship/messagecenter/ui/widget/MessageWebView;", "scope", "Lkotlinx/coroutines/CoroutineScope;", "loadJob", "Lkotlinx/coroutines/Job;", "webViewClient", "Landroid/webkit/WebViewClient;", "fetchMessage", "Lcom/urbanairship/reactnative/FetchMessageResult;", Constants.FirelogAnalytics.PARAM_MESSAGE_ID, "", "(Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "loadMessage", "", "notifyLoadError", Constants.IPC_BUNDLE_KEY_SEND_ERROR, "retryable", "", "notifyLoadFinished", "notifyLoadStarted", "notifyClose", "notify", "eventName", "event", "Lcom/facebook/react/bridge/WritableMap;", "onHostResume", "onHostPause", "onHostDestroy", "cleanup", "Companion", "ua_react-native-airship_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u0000Z\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0006\b\u0007\u0018\u0000 '2\u00020\u00012\u00020\u0002:\u0001'B\u000f\u0012\u0006\u0010\u0003\u001a\u00020\u0004¢\u0006\u0004\b\u0005\u0010\u0006J\u0016\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u0014H\u0082@¢\u0006\u0002\u0010\u0015J\u000e\u0010\u0016\u001a\u00020\u00172\u0006\u0010\u0013\u001a\u00020\u0014J \u0010\u0018\u001a\u00020\u00172\u0006\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0019\u001a\u00020\u00142\u0006\u0010\u001a\u001a\u00020\u001bH\u0002J\u0010\u0010\u001c\u001a\u00020\u00172\u0006\u0010\u0013\u001a\u00020\u0014H\u0002J\u0010\u0010\u001d\u001a\u00020\u00172\u0006\u0010\u0013\u001a\u00020\u0014H\u0002J\u0010\u0010\u001e\u001a\u00020\u00172\u0006\u0010\u0013\u001a\u00020\u0014H\u0002J\u0018\u0010\u001f\u001a\u00020\u00172\u0006\u0010 \u001a\u00020\u00142\u0006\u0010!\u001a\u00020\"H\u0002J\b\u0010#\u001a\u00020\u0017H\u0016J\b\u0010$\u001a\u00020\u0017H\u0016J\b\u0010%\u001a\u00020\u0017H\u0016J\u0006\u0010&\u001a\u00020\u0017R\u0010\u0010\u0007\u001a\u0004\u0018\u00010\bX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\t\u001a\u0004\u0018\u00010\nX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\r\u001a\u0004\u0018\u00010\u000eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0010X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006("}, d2 = {"Lcom/urbanairship/reactnative/ReactMessageView;", "Landroid/widget/FrameLayout;", "Lcom/facebook/react/bridge/LifecycleEventListener;", "context", "Landroid/content/Context;", "<init>", "(Landroid/content/Context;)V", MessageCenter.MESSAGE_DATA_SCHEME, "Lcom/urbanairship/messagecenter/Message;", "webView", "Lcom/urbanairship/messagecenter/ui/widget/MessageWebView;", PermissionsResponse.SCOPE_KEY, "Lkotlinx/coroutines/CoroutineScope;", "loadJob", "Lkotlinx/coroutines/Job;", "webViewClient", "Landroid/webkit/WebViewClient;", "fetchMessage", "Lcom/urbanairship/reactnative/FetchMessageResult;", "messageId", "", "(Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "loadMessage", "", "notifyLoadError", "error", "retryable", "", "notifyLoadFinished", "notifyLoadStarted", "notifyClose", "notify", "eventName", "event", "Lcom/facebook/react/bridge/WritableMap;", "onHostResume", "onHostPause", "onHostDestroy", "cleanup", "Companion", "ua_react-native-airship_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
 @SuppressLint({"RestrictedApi"})
 public final class ReactMessageView extends FrameLayout implements LifecycleEventListener {
 
@@ -83,20 +86,20 @@ public final class ReactMessageView extends FrameLayout implements LifecycleEven
     private MessageWebView webView;
     private final WebViewClient webViewClient;
 
-    /* JADX INFO: renamed from: com.urbanairship.reactnative.ReactMessageView$fetchMessage$1 */
-    static final class C58391 extends ContinuationImpl {
+    /* JADX INFO: renamed from: com.urbanairship.reactnative.ReactMessageView$fetchMessage$1, reason: invalid class name */
+    static final class AnonymousClass1 extends ContinuationImpl {
         Object L$0;
         int label;
         /* synthetic */ Object result;
 
-        C58391(Continuation continuation) {
+        AnonymousClass1(Continuation continuation) {
             super(continuation);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             this.result = obj;
-            this.label |= Integer.MIN_VALUE;
+            this.label |= IntCompanionObject.MIN_VALUE;
             return ReactMessageView.this.fetchMessage(null, this);
         }
     }
@@ -154,36 +157,36 @@ public final class ReactMessageView extends FrameLayout implements LifecycleEven
     /* JADX WARN: Code duplicated, block: B:32:0x009d A[RETURN] */
     /* JADX WARN: Code duplicated, block: B:7:0x0013  */
     public final Object fetchMessage(String str, Continuation continuation) {
-        C58391 c58391;
+        AnonymousClass1 anonymousClass1;
         Message message;
-        if (continuation instanceof C58391) {
-            c58391 = (C58391) continuation;
-            int i = c58391.label;
-            if ((i & Integer.MIN_VALUE) != 0) {
-                c58391.label = i - Integer.MIN_VALUE;
+        if (continuation instanceof AnonymousClass1) {
+            anonymousClass1 = (AnonymousClass1) continuation;
+            int i = anonymousClass1.label;
+            if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                anonymousClass1.label = i - IntCompanionObject.MIN_VALUE;
             } else {
-                c58391 = new C58391(continuation);
+                anonymousClass1 = new AnonymousClass1(continuation);
             }
         } else {
-            c58391 = new C58391(continuation);
+            anonymousClass1 = new AnonymousClass1(continuation);
         }
-        Object message2 = c58391.result;
+        Object message2 = anonymousClass1.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i2 = c58391.label;
+        int i2 = anonymousClass1.label;
         if (i2 != 0) {
             if (i2 == 1) {
-                str = (String) c58391.L$0;
+                str = (String) anonymousClass1.L$0;
                 ResultKt.throwOnFailure(message2);
             } else if (i2 == 2) {
-                str = (String) c58391.L$0;
+                str = (String) anonymousClass1.L$0;
                 ResultKt.throwOnFailure(message2);
                 if (!((Boolean) message2).booleanValue()) {
                     return new FetchMessageResult.Error("FAILED_TO_FETCH_MESSAGE", true);
                 }
                 Inbox inbox = MessageCenter.INSTANCE.shared().getInbox();
-                c58391.L$0 = null;
-                c58391.label = 3;
-                message2 = inbox.getMessage(str, c58391);
+                anonymousClass1.L$0 = null;
+                anonymousClass1.label = 3;
+                message2 = inbox.getMessage(str, anonymousClass1);
                 if (message2 == coroutine_suspended) {
                     return coroutine_suspended;
                 }
@@ -201,18 +204,18 @@ public final class ReactMessageView extends FrameLayout implements LifecycleEven
         }
         ResultKt.throwOnFailure(message2);
         Inbox inbox2 = MessageCenter.INSTANCE.shared().getInbox();
-        c58391.L$0 = str;
-        c58391.label = 1;
-        message2 = inbox2.getMessage(str, c58391);
+        anonymousClass1.L$0 = str;
+        anonymousClass1.label = 1;
+        message2 = inbox2.getMessage(str, anonymousClass1);
         if (message2 == coroutine_suspended) {
             return coroutine_suspended;
         }
         message = (Message) message2;
         if (message == null) {
             Inbox inbox3 = MessageCenter.INSTANCE.shared().getInbox();
-            c58391.L$0 = str;
-            c58391.label = 2;
-            message2 = inbox3.fetchMessages(c58391);
+            anonymousClass1.L$0 = str;
+            anonymousClass1.label = 2;
+            message2 = inbox3.fetchMessages(anonymousClass1);
             if (message2 == coroutine_suspended) {
                 return coroutine_suspended;
             }
@@ -220,9 +223,9 @@ public final class ReactMessageView extends FrameLayout implements LifecycleEven
                 return new FetchMessageResult.Error("FAILED_TO_FETCH_MESSAGE", true);
             }
             Inbox inbox4 = MessageCenter.INSTANCE.shared().getInbox();
-            c58391.L$0 = null;
-            c58391.label = 3;
-            message2 = inbox4.getMessage(str, c58391);
+            anonymousClass1.L$0 = null;
+            anonymousClass1.label = 3;
+            message2 = inbox4.getMessage(str, anonymousClass1);
             if (message2 == coroutine_suspended) {
                 return coroutine_suspended;
             }
@@ -250,11 +253,11 @@ public final class ReactMessageView extends FrameLayout implements LifecycleEven
             booleanRef.element = true;
         }
         this.message = null;
-        this.loadJob = BuildersKt__Builders_commonKt.launch$default(this.scope, null, null, new C58401(booleanRef, this, messageId, null), 3, null);
+        this.loadJob = BuildersKt.launch$default(this.scope, (CoroutineContext) null, (CoroutineStart) null, new C07131(booleanRef, this, messageId, null), 3, (Object) null);
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.reactnative.ReactMessageView$loadMessage$1 */
-    static final class C58401 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: com.urbanairship.reactnative.ReactMessageView$loadMessage$1, reason: invalid class name and case insensitive filesystem */
+    static final class C07131 extends SuspendLambda implements Function2 {
         final /* synthetic */ Ref.BooleanRef $delayLoading;
         final /* synthetic */ String $messageId;
         private /* synthetic */ Object L$0;
@@ -262,7 +265,7 @@ public final class ReactMessageView extends FrameLayout implements LifecycleEven
         final /* synthetic */ ReactMessageView this$0;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C58401(Ref.BooleanRef booleanRef, ReactMessageView reactMessageView, String str, Continuation continuation) {
+        C07131(Ref.BooleanRef booleanRef, ReactMessageView reactMessageView, String str, Continuation continuation) {
             super(2, continuation);
             this.$delayLoading = booleanRef;
             this.this$0 = reactMessageView;
@@ -271,14 +274,14 @@ public final class ReactMessageView extends FrameLayout implements LifecycleEven
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            C58401 c58401 = new C58401(this.$delayLoading, this.this$0, this.$messageId, continuation);
-            c58401.L$0 = obj;
-            return c58401;
+            C07131 c07131 = new C07131(this.$delayLoading, this.this$0, this.$messageId, continuation);
+            c07131.L$0 = obj;
+            return c07131;
         }
 
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-            return ((C58401) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return ((C07131) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
         /* JADX WARN: Code duplicated, block: B:25:0x0069  */
@@ -375,9 +378,9 @@ public final class ReactMessageView extends FrameLayout implements LifecycleEven
     /* JADX INFO: Access modifiers changed from: private */
     public final void notifyLoadError(String messageId, String error, boolean retryable) {
         WritableMap writableMapCreateMap = Arguments.createMap();
-        writableMapCreateMap.putString(Constants.FirelogAnalytics.PARAM_MESSAGE_ID, messageId);
+        writableMapCreateMap.putString("messageId", messageId);
         writableMapCreateMap.putBoolean("retryable", retryable);
-        writableMapCreateMap.putString(Constants.IPC_BUNDLE_KEY_SEND_ERROR, error);
+        writableMapCreateMap.putString("error", error);
         Intrinsics.checkNotNull(writableMapCreateMap);
         notify(EVENT_LOAD_ERROR, writableMapCreateMap);
     }
@@ -385,7 +388,7 @@ public final class ReactMessageView extends FrameLayout implements LifecycleEven
     /* JADX INFO: Access modifiers changed from: private */
     public final void notifyLoadFinished(String messageId) {
         WritableMap writableMapCreateMap = Arguments.createMap();
-        writableMapCreateMap.putString(Constants.FirelogAnalytics.PARAM_MESSAGE_ID, messageId);
+        writableMapCreateMap.putString("messageId", messageId);
         Intrinsics.checkNotNull(writableMapCreateMap);
         notify(EVENT_LOAD_FINISHED, writableMapCreateMap);
     }
@@ -393,7 +396,7 @@ public final class ReactMessageView extends FrameLayout implements LifecycleEven
     /* JADX INFO: Access modifiers changed from: private */
     public final void notifyLoadStarted(String messageId) {
         WritableMap writableMapCreateMap = Arguments.createMap();
-        writableMapCreateMap.putString(Constants.FirelogAnalytics.PARAM_MESSAGE_ID, messageId);
+        writableMapCreateMap.putString("messageId", messageId);
         Intrinsics.checkNotNull(writableMapCreateMap);
         notify(EVENT_LOAD_STARTED, writableMapCreateMap);
     }
@@ -401,18 +404,17 @@ public final class ReactMessageView extends FrameLayout implements LifecycleEven
     /* JADX INFO: Access modifiers changed from: private */
     public final void notifyClose(String messageId) {
         WritableMap writableMapCreateMap = Arguments.createMap();
-        writableMapCreateMap.putString(Constants.FirelogAnalytics.PARAM_MESSAGE_ID, messageId);
+        writableMapCreateMap.putString("messageId", messageId);
         Intrinsics.checkNotNull(writableMapCreateMap);
         notify(EVENT_CLOSE, writableMapCreateMap);
     }
 
     private final void notify(String eventName, WritableMap event) {
-        Context context = getContext();
+        ReactContext context = getContext();
         Intrinsics.checkNotNull(context, "null cannot be cast to non-null type com.facebook.react.bridge.ReactContext");
-        ReactContextExtensionsKt.airshipDispatchEvent((ReactContext) context, getId(), eventName, event);
+        ReactContextExtensionsKt.airshipDispatchEvent(context, getId(), eventName, event);
     }
 
-    @Override // com.facebook.react.bridge.LifecycleEventListener
     public void onHostResume() {
         MessageWebView messageWebView = this.webView;
         if (messageWebView != null) {
@@ -424,7 +426,6 @@ public final class ReactMessageView extends FrameLayout implements LifecycleEven
         }
     }
 
-    @Override // com.facebook.react.bridge.LifecycleEventListener
     public void onHostPause() {
         MessageWebView messageWebView = this.webView;
         if (messageWebView != null) {
@@ -436,7 +437,6 @@ public final class ReactMessageView extends FrameLayout implements LifecycleEven
         }
     }
 
-    @Override // com.facebook.react.bridge.LifecycleEventListener
     public void onHostDestroy() {
         cleanup();
     }

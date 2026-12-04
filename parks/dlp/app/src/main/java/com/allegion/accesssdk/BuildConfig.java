@@ -4,7 +4,7 @@ import com.allegion.accesssdk.enums.AlSdkEnvironment;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class BuildConfig {
     public static final String ACCESS_TOKEN = "REDACTED_ALLEGION_JWT";
     public static final String ACCESS_TOKEN_FOR_INVALID_CRED = "REDACTED_ALLEGION_JWT";
@@ -19,7 +19,7 @@ public final class BuildConfig {
     public static final boolean DEBUG = false;
     public static final String DEVICE_KEY = "LE/NoTour";
     public static final String DEVICE_KEY_REFERENCE = "device";
-    public static final String DEVICE_SIGNATURE = "3044022004bc27bce57dacfd0ee6abf036679d737c34f9ad5dcaf1182328d63be50990c002204c56def805cb2cdac37bf9dc966cf509f1f972257132cd825271d4be1e966204";
+    public static final String DEVICE_SIGNATURE = "REDACTED_ALLEGION_VALUE";
     public static final String DIVERSIFIED_KEY_INPUT_REFERENCE = "diversified_key";
     public static final String DIVERSIFIED_KEY_REFERENCE = "diversified";
     public static final String FLAVOR = "qa";
@@ -41,7 +41,7 @@ public final class BuildConfig {
     public static final String MAA_TOKEN = "Maa ZTBhYjA5ZTQtOTM0Zi1lYjExLTk4ODktMDA1MGYyZTY4Zjc1XzIwMjEtMDEtNVQyMToyMzo0MS45MzRaOjMwNDUwMjIwNzEyNzdjNmUzYWMzMWIwZmNjODFlNjMyNjJhMTAwMDYyNGFhNzRhMzkxMWRkOGExMTY4ZDJhN2Y2MzMxMWI0ODAyMjEwMGRmNzcwMWEyY2M3NDE1YmI4OTk3Mjc0NWM5NmM1NGFmNGIyYzhmNGUwOTgwZWZlNWNkNWQ3NmFjM2QyY2Q1ZTc=";
     public static final String MAH_BASE_URL = "https://api.securewebserv.com/test/mobileaccess/provider";
     public static final String NDE_DEVICE_SERIAL_NUMBER = "0000000000000000A20000000F15158D";
-    public static final String PINSET = "sha256/3dmwy492PJdvEXGyeg0t+FIXTP9NESboDD6KnS4pquo=";
+    public static final String PINSET = "REDACTED_ALLEGION_VALUE";
     public static final String PINSETKEY = "api.securewebserv.com";
     public static final String RIGHT_ID_FOR_INVALID_CRED = "698a3358-15c5-e911-bcd0-000d3a12a1c2";
     public static final String SESSION_KEY_REFERENCE = "session";
@@ -102,8 +102,7 @@ public final class BuildConfig {
         public static final Boolean TRACKCRASHES = Boolean.FALSE;
     }
 
-    /* JADX INFO: renamed from: com.allegion.accesssdk.BuildConfig$Qa */
-    public static final class C1848Qa {
+    public static final class Qa {
         public static final String APPCENTERAPPID = "0c794fd5-412e-432a-8353-1f5c1bb0e692";
         public static final String BASEACCESSHUBURL = "https://api.securewebserv.com/test/mobileaccess/";
         public static final String BASEAPIMANAGEMENTURL = "https://api.securewebserv.com";

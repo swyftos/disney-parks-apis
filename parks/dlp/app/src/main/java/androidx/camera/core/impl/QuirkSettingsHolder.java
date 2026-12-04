@@ -7,7 +7,7 @@ import androidx.core.util.Consumer;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class QuirkSettingsHolder {
     public static final QuirkSettings DEFAULT = QuirkSettings.withDefaultBehavior();
     private static final QuirkSettingsHolder sInstance = new QuirkSettingsHolder();
@@ -55,7 +55,7 @@ public final class QuirkSettingsHolder {
 
         @Override // androidx.camera.core.impl.Observable.Observer
         public void onError(Throwable th) {
-            Logger.m31e("ObserverToConsumerAdapter", "Unexpected error in Observable", th);
+            Logger.e("ObserverToConsumerAdapter", "Unexpected error in Observable", th);
         }
     }
 }

@@ -12,12 +12,11 @@ import androidx.annotation.RestrictTo;
 import androidx.core.os.CancellationSignal;
 import androidx.core.view.OneShotPreDrawListener;
 import androidx.core.view.ViewCompat;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @SuppressLint({"UnknownNullness"})
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP_PREFIX})
 public abstract class FragmentTransitionImpl {
@@ -74,7 +73,7 @@ public abstract class FragmentTransitionImpl {
     protected void getBoundsOnScreen(View view, Rect rect) {
         if (view.isAttachedToWindow()) {
             RectF rectF = new RectF();
-            rectF.set(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, view.getWidth(), view.getHeight());
+            rectF.set(0.0f, 0.0f, view.getWidth(), view.getHeight());
             view.getMatrix().mapRect(rectF);
             rectF.offset(view.getLeft(), view.getTop());
             Object parent = view.getParent();

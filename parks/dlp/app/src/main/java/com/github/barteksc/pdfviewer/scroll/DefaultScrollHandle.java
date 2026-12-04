@@ -12,7 +12,7 @@ import com.github.barteksc.pdfviewer.R;
 import com.github.barteksc.pdfviewer.util.Util;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class DefaultScrollHandle extends RelativeLayout implements ScrollHandle {
     protected Context context;
     private float currentPos;

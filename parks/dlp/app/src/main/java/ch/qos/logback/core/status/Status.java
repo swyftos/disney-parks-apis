@@ -2,7 +2,7 @@ package ch.qos.logback.core.status;
 
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public interface Status {
     public static final int ERROR = 2;
     public static final int INFO = 0;

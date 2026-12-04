@@ -1,8 +1,5 @@
 package org.bouncycastle.crypto.engines;
 
-import androidx.core.app.FrameMetricsAggregator;
-import androidx.media3.exoplayer.analytics.AnalyticsListener;
-import com.google.android.material.internal.ViewUtils;
 import org.bouncycastle.crypto.CipherParameters;
 import org.bouncycastle.crypto.DataLengthException;
 import org.bouncycastle.crypto.OutputLengthException;
@@ -10,19 +7,13 @@ import org.bouncycastle.crypto.StreamCipher;
 import org.bouncycastle.crypto.params.KeyParameter;
 import org.bouncycastle.crypto.params.ParametersWithIV;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class HC128Engine implements StreamCipher {
     private boolean initialised;
-
-    /* JADX INFO: renamed from: iv */
-    private byte[] f4367iv;
+    private byte[] iv;
     private byte[] key;
-
-    /* JADX INFO: renamed from: p */
-    private int[] f4368p = new int[512];
-
-    /* JADX INFO: renamed from: q */
-    private int[] f4369q = new int[512];
+    private int[] p = new int[512];
+    private int[] q = new int[512];
     private int cnt = 0;
     private byte[] buf = new byte[4];
     private int idx = 0;
@@ -31,23 +22,19 @@ public class HC128Engine implements StreamCipher {
         return mod512(i - i2);
     }
 
-    /* JADX INFO: renamed from: f1 */
-    private static int m2064f1(int i) {
+    private static int f1(int i) {
         return (i >>> 3) ^ (rotateRight(i, 7) ^ rotateRight(i, 18));
     }
 
-    /* JADX INFO: renamed from: f2 */
-    private static int m2065f2(int i) {
+    private static int f2(int i) {
         return (i >>> 10) ^ (rotateRight(i, 17) ^ rotateRight(i, 19));
     }
 
-    /* JADX INFO: renamed from: g1 */
-    private int m2066g1(int i, int i2, int i3) {
+    private int g1(int i, int i2, int i3) {
         return (rotateRight(i, 10) ^ rotateRight(i3, 23)) + rotateRight(i2, 8);
     }
 
-    /* JADX INFO: renamed from: g2 */
-    private int m2067g2(int i, int i2, int i3) {
+    private int g2(int i, int i2, int i3) {
         return (rotateLeft(i, 10) ^ rotateLeft(i3, 23)) + rotateLeft(i2, 8);
     }
 
@@ -67,15 +54,13 @@ public class HC128Engine implements StreamCipher {
         return b;
     }
 
-    /* JADX INFO: renamed from: h1 */
-    private int m2068h1(int i) {
-        int[] iArr = this.f4369q;
+    private int h1(int i) {
+        int[] iArr = this.q;
         return iArr[i & 255] + iArr[((i >> 16) & 255) + 256];
     }
 
-    /* JADX INFO: renamed from: h2 */
-    private int m2069h2(int i) {
-        int[] iArr = this.f4368p;
+    private int h2(int i) {
+        int[] iArr = this.p;
         return iArr[i & 255] + iArr[((i >> 16) & 255) + 256];
     }
 
@@ -93,7 +78,7 @@ public class HC128Engine implements StreamCipher {
         System.arraycopy(iArr, 0, iArr, 4, 4);
         int i3 = 0;
         while (true) {
-            byte[] bArr = this.f4367iv;
+            byte[] bArr = this.iv;
             if (i3 >= bArr.length || i3 >= 16) {
                 break;
             }
@@ -103,25 +88,25 @@ public class HC128Engine implements StreamCipher {
         }
         System.arraycopy(iArr, 8, iArr, 12, 4);
         for (int i5 = 16; i5 < 1280; i5++) {
-            iArr[i5] = m2065f2(iArr[i5 - 2]) + iArr[i5 - 7] + m2064f1(iArr[i5 - 15]) + iArr[i5 - 16] + i5;
+            iArr[i5] = f2(iArr[i5 - 2]) + iArr[i5 - 7] + f1(iArr[i5 - 15]) + iArr[i5 - 16] + i5;
         }
-        System.arraycopy(iArr, 256, this.f4368p, 0, 512);
-        System.arraycopy(iArr, ViewUtils.EDGE_TO_EDGE_FLAGS, this.f4369q, 0, 512);
+        System.arraycopy(iArr, 256, this.p, 0, 512);
+        System.arraycopy(iArr, 768, this.q, 0, 512);
         for (int i6 = 0; i6 < 512; i6++) {
-            this.f4368p[i6] = step();
+            this.p[i6] = step();
         }
         for (int i7 = 0; i7 < 512; i7++) {
-            this.f4369q[i7] = step();
+            this.q[i7] = step();
         }
         this.cnt = 0;
     }
 
     private static int mod1024(int i) {
-        return i & AnalyticsListener.EVENT_DRM_KEYS_LOADED;
+        return i & 1023;
     }
 
     private static int mod512(int i) {
-        return i & FrameMetricsAggregator.EVERY_DURATION;
+        return i & 511;
     }
 
     private static int rotateLeft(int i, int i2) {
@@ -133,21 +118,21 @@ public class HC128Engine implements StreamCipher {
     }
 
     private int step() {
-        int iM2069h2;
+        int iH2;
         int i;
         int iMod512 = mod512(this.cnt);
         if (this.cnt < 512) {
-            int[] iArr = this.f4368p;
-            iArr[iMod512] = iArr[iMod512] + m2066g1(iArr[dim(iMod512, 3)], this.f4368p[dim(iMod512, 10)], this.f4368p[dim(iMod512, FrameMetricsAggregator.EVERY_DURATION)]);
-            iM2069h2 = m2068h1(this.f4368p[dim(iMod512, 12)]);
-            i = this.f4368p[iMod512];
+            int[] iArr = this.p;
+            iArr[iMod512] = iArr[iMod512] + g1(iArr[dim(iMod512, 3)], this.p[dim(iMod512, 10)], this.p[dim(iMod512, 511)]);
+            iH2 = h1(this.p[dim(iMod512, 12)]);
+            i = this.p[iMod512];
         } else {
-            int[] iArr2 = this.f4369q;
-            iArr2[iMod512] = iArr2[iMod512] + m2067g2(iArr2[dim(iMod512, 3)], this.f4369q[dim(iMod512, 10)], this.f4369q[dim(iMod512, FrameMetricsAggregator.EVERY_DURATION)]);
-            iM2069h2 = m2069h2(this.f4369q[dim(iMod512, 12)]);
-            i = this.f4369q[iMod512];
+            int[] iArr2 = this.q;
+            iArr2[iMod512] = iArr2[iMod512] + g2(iArr2[dim(iMod512, 3)], this.q[dim(iMod512, 10)], this.q[dim(iMod512, 511)]);
+            iH2 = h2(this.q[dim(iMod512, 12)]);
+            i = this.q[iMod512];
         }
-        int i2 = i ^ iM2069h2;
+        int i2 = i ^ iH2;
         this.cnt = mod1024(this.cnt + 1);
         return i2;
     }
@@ -162,10 +147,10 @@ public class HC128Engine implements StreamCipher {
         CipherParameters parameters;
         if (cipherParameters instanceof ParametersWithIV) {
             ParametersWithIV parametersWithIV = (ParametersWithIV) cipherParameters;
-            this.f4367iv = parametersWithIV.getIV();
+            this.iv = parametersWithIV.getIV();
             parameters = parametersWithIV.getParameters();
         } else {
-            this.f4367iv = new byte[0];
+            this.iv = new byte[0];
             parameters = cipherParameters;
         }
         if (parameters instanceof KeyParameter) {

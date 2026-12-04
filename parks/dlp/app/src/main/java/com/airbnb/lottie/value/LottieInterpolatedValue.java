@@ -3,7 +3,7 @@ package com.airbnb.lottie.value;
 import android.view.animation.Interpolator;
 import android.view.animation.LinearInterpolator;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 abstract class LottieInterpolatedValue extends LottieValueCallback {
     private final Object endValue;
     private final Interpolator interpolator;

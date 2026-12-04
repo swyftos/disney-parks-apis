@@ -4,13 +4,13 @@ import com.amazonaws.AmazonClientException;
 import com.amazonaws.DefaultRequest;
 import com.amazonaws.Request;
 import com.amazonaws.auth.policy.internal.JsonDocumentFields;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
+import com.amazonaws.services.s3.model.InstructionFileId;
 import com.amazonaws.services.securitytoken.model.AssumeRoleWithWebIdentityRequest;
 import com.amazonaws.services.securitytoken.model.PolicyDescriptorType;
 import com.amazonaws.transform.Marshaller;
 import com.amazonaws.util.StringUtils;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class AssumeRoleWithWebIdentityRequestMarshaller implements Marshaller<Request<AssumeRoleWithWebIdentityRequest>, AssumeRoleWithWebIdentityRequest> {
     @Override // com.amazonaws.transform.Marshaller
     public Request<AssumeRoleWithWebIdentityRequest> marshall(AssumeRoleWithWebIdentityRequest assumeRoleWithWebIdentityRequest) {
@@ -19,7 +19,7 @@ public class AssumeRoleWithWebIdentityRequestMarshaller implements Marshaller<Re
         }
         DefaultRequest defaultRequest = new DefaultRequest(assumeRoleWithWebIdentityRequest, "AWSSecurityTokenService");
         defaultRequest.addParameter(JsonDocumentFields.ACTION, "AssumeRoleWithWebIdentity");
-        defaultRequest.addParameter("Version", "2011-06-15");
+        defaultRequest.addParameter(JsonDocumentFields.VERSION, "2011-06-15");
         if (assumeRoleWithWebIdentityRequest.getRoleArn() != null) {
             defaultRequest.addParameter("RoleArn", StringUtils.fromString(assumeRoleWithWebIdentityRequest.getRoleArn()));
         }

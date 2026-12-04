@@ -7,7 +7,7 @@ import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class AWSCredentialsProviderChain implements AWSCredentialsProvider {
     private static final Log log = LogFactory.getLog(AWSCredentialsProviderChain.class);
     private AWSCredentialsProvider lastUsedProvider;

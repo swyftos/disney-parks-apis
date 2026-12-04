@@ -9,7 +9,7 @@ import com.facebook.react.bridge.ReactContextBaseJavaModule;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class Version extends ReactContextBaseJavaModule {
     private static final String APP_VERSION = "appVersion";
     private static final String BRAND = "brand";
@@ -50,8 +50,8 @@ public class Version extends ReactContextBaseJavaModule {
         try {
             map.put(APP_VERSION, this.reactContext.getPackageManager().getPackageInfo(this.reactContext.getPackageName(), 0).versionName);
             map.put(DEVICE_TYPE, this.deviceType);
-            map.put("model", Build.MODEL);
-            map.put("brand", Build.BRAND);
+            map.put(MODEL, Build.MODEL);
+            map.put(BRAND, Build.BRAND);
         } catch (PackageManager.NameNotFoundException e) {
             e.printStackTrace();
         }

@@ -4,7 +4,7 @@ import ch.qos.logback.core.net.server.ServerSocketListener;
 import java.net.ServerSocket;
 import java.net.Socket;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class RemoteAppenderServerListener extends ServerSocketListener {
     public RemoteAppenderServerListener(ServerSocket serverSocket) {
         super(serverSocket);

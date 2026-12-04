@@ -9,7 +9,7 @@ import androidx.camera.core.impl.TagBundle;
 import androidx.camera.core.impl.utils.ExifData;
 import java.nio.BufferUnderflowException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class Camera2CameraCaptureResult implements CameraCaptureResult {
     private final CaptureResult mCaptureResult;
     private final TagBundle mTagBundle;
@@ -39,7 +39,7 @@ public class Camera2CameraCaptureResult implements CameraCaptureResult {
                 return CameraCaptureMetaData.AfMode.ON_CONTINUOUS_AUTO;
             }
             if (iIntValue != 5) {
-                Logger.m30e("C2CameraCaptureResult", "Undefined af mode: " + num);
+                Logger.e("C2CameraCaptureResult", "Undefined af mode: " + num);
                 return CameraCaptureMetaData.AfMode.UNKNOWN;
             }
         }
@@ -68,7 +68,7 @@ public class Camera2CameraCaptureResult implements CameraCaptureResult {
             case 6:
                 return CameraCaptureMetaData.AfState.PASSIVE_NOT_FOCUSED;
             default:
-                Logger.m30e("C2CameraCaptureResult", "Undefined af state: " + num);
+                Logger.e("C2CameraCaptureResult", "Undefined af state: " + num);
                 return CameraCaptureMetaData.AfState.UNKNOWN;
         }
     }
@@ -95,7 +95,7 @@ public class Camera2CameraCaptureResult implements CameraCaptureResult {
                 return CameraCaptureMetaData.AeState.FLASH_REQUIRED;
             }
             if (iIntValue != 5) {
-                Logger.m30e("C2CameraCaptureResult", "Undefined ae state: " + num);
+                Logger.e("C2CameraCaptureResult", "Undefined ae state: " + num);
                 return CameraCaptureMetaData.AeState.UNKNOWN;
             }
         }
@@ -122,7 +122,7 @@ public class Camera2CameraCaptureResult implements CameraCaptureResult {
         if (iIntValue == 3) {
             return CameraCaptureMetaData.AwbState.LOCKED;
         }
-        Logger.m30e("C2CameraCaptureResult", "Undefined awb state: " + num);
+        Logger.e("C2CameraCaptureResult", "Undefined awb state: " + num);
         return CameraCaptureMetaData.AwbState.UNKNOWN;
     }
 
@@ -143,7 +143,7 @@ public class Camera2CameraCaptureResult implements CameraCaptureResult {
         if (iIntValue == 3 || iIntValue == 4) {
             return CameraCaptureMetaData.FlashState.FIRED;
         }
-        Logger.m30e("C2CameraCaptureResult", "Undefined flash state: " + num);
+        Logger.e("C2CameraCaptureResult", "Undefined flash state: " + num);
         return CameraCaptureMetaData.FlashState.UNKNOWN;
     }
 
@@ -231,7 +231,7 @@ public class Camera2CameraCaptureResult implements CameraCaptureResult {
                 builder.setOrientationDegrees(num.intValue());
             }
         } catch (BufferUnderflowException unused) {
-            Logger.m34w("C2CameraCaptureResult", "Failed to get JPEG orientation.");
+            Logger.w("C2CameraCaptureResult", "Failed to get JPEG orientation.");
         }
         Long l = (Long) this.mCaptureResult.get(CaptureResult.SENSOR_EXPOSURE_TIME);
         if (l != null) {

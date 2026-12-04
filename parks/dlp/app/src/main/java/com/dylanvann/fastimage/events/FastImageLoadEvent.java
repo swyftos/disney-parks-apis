@@ -5,7 +5,7 @@ import com.facebook.react.bridge.Arguments;
 import com.facebook.react.bridge.WritableMap;
 import com.facebook.react.uimanager.events.Event;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class FastImageLoadEvent extends Event<FastImageLoadEvent> {
     private final int height;
     private final int width;
@@ -23,8 +23,7 @@ public class FastImageLoadEvent extends Event<FastImageLoadEvent> {
     }
 
     @Override // com.facebook.react.uimanager.events.Event
-    /* JADX INFO: renamed from: getEventData */
-    protected WritableMap getData() {
+    protected WritableMap getEventData() {
         WritableMap writableMapCreateMap = Arguments.createMap();
         writableMapCreateMap.putInt("width", this.width);
         writableMapCreateMap.putInt("height", this.height);

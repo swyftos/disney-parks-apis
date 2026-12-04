@@ -13,8 +13,8 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.SourceDebugExtension;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\b\u0000\u0018\u0000 \u000e2\u00020\u0001:\u0001\u000eB\u000f\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\b\u0010\u000b\u001a\u00020\fH\u0002J\b\u0010\r\u001a\u00020\nH\u0002R\u000e\u0010\u0005\u001a\u00020\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u000f"}, m1836d2 = {"Lcom/urbanairship/android/layout/util/FullScreenAdjustResizeWorkaround;", "", "activity", "Landroid/app/Activity;", "(Landroid/app/Activity;)V", "child", "Landroid/view/View;", "layoutParams", "Landroid/widget/FrameLayout$LayoutParams;", "previousUsableHeight", "", "adjustResizeIfNeeded", "", "getUsableHeight", "Companion", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
+@Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\b\u0000\u0018\u0000 \u000e2\u00020\u0001:\u0001\u000eB\u000f\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\b\u0010\u000b\u001a\u00020\fH\u0002J\b\u0010\r\u001a\u00020\nH\u0002R\u000e\u0010\u0005\u001a\u00020\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u000f"}, d2 = {"Lcom/urbanairship/android/layout/util/FullScreenAdjustResizeWorkaround;", "", "activity", "Landroid/app/Activity;", "(Landroid/app/Activity;)V", "child", "Landroid/view/View;", "layoutParams", "Landroid/widget/FrameLayout$LayoutParams;", "previousUsableHeight", "", "adjustResizeIfNeeded", "", "getUsableHeight", "Companion", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nFullScreenAdjustResizeWorkaround.kt\nKotlin\n*S Kotlin\n*F\n+ 1 FullScreenAdjustResizeWorkaround.kt\ncom/urbanairship/android/layout/util/FullScreenAdjustResizeWorkaround\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,56:1\n1#2:57\n*E\n"})
 public final class FullScreenAdjustResizeWorkaround {
 
@@ -45,9 +45,9 @@ public final class FullScreenAdjustResizeWorkaround {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void _init_$lambda$0(FullScreenAdjustResizeWorkaround this$0) {
-        Intrinsics.checkNotNullParameter(this$0, "this$0");
-        this$0.adjustResizeIfNeeded();
+    public static final void _init_$lambda$0(FullScreenAdjustResizeWorkaround fullScreenAdjustResizeWorkaround) {
+        Intrinsics.checkNotNullParameter(fullScreenAdjustResizeWorkaround, "this$0");
+        fullScreenAdjustResizeWorkaround.adjustResizeIfNeeded();
     }
 
     private final void adjustResizeIfNeeded() {
@@ -71,7 +71,7 @@ public final class FullScreenAdjustResizeWorkaround {
         return rect.bottom - rect.top;
     }
 
-    @Metadata(m1835d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\b\u0080\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\n\u0010\u0003\u001a\u00020\u0004*\u00020\u0005¨\u0006\u0006"}, m1836d2 = {"Lcom/urbanairship/android/layout/util/FullScreenAdjustResizeWorkaround$Companion;", "", "()V", "applyAdjustResizeWorkaround", "", "Landroid/app/Activity;", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\b\u0080\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\n\u0010\u0003\u001a\u00020\u0004*\u00020\u0005¨\u0006\u0006"}, d2 = {"Lcom/urbanairship/android/layout/util/FullScreenAdjustResizeWorkaround$Companion;", "", "()V", "applyAdjustResizeWorkaround", "", "Landroid/app/Activity;", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();

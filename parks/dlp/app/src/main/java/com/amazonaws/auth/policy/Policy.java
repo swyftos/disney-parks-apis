@@ -8,11 +8,9 @@ import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class Policy {
-
-    /* JADX INFO: renamed from: id */
-    private String f336id;
+    private String id;
     private List statements;
     private String version;
 
@@ -24,7 +22,7 @@ public class Policy {
     public Policy(String str) {
         this.version = "2012-10-17";
         this.statements = new ArrayList();
-        this.f336id = str;
+        this.id = str;
     }
 
     public Policy(String str, Collection<Statement> collection) {
@@ -33,11 +31,11 @@ public class Policy {
     }
 
     public String getId() {
-        return this.f336id;
+        return this.id;
     }
 
     public void setId(String str) {
-        this.f336id = str;
+        this.id = str;
     }
 
     public Policy withId(String str) {

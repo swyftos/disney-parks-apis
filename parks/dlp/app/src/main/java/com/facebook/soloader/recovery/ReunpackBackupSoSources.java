@@ -9,7 +9,7 @@ import com.facebook.soloader.SoLoaderULError;
 import com.facebook.soloader.SoSource;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class ReunpackBackupSoSources implements RecoveryStrategy {
     private int mRecoveryFlags;
 
@@ -30,7 +30,7 @@ public class ReunpackBackupSoSources implements RecoveryStrategy {
         String soName = soLoaderULError.getSoName();
         String message = soLoaderULError.getMessage();
         if (soName == null) {
-            LogUtil.m1405e(SoLoader.TAG, "No so name provided in ULE, cannot recover");
+            LogUtil.e(SoLoader.TAG, "No so name provided in ULE, cannot recover");
             return false;
         }
         if (soLoaderULError instanceof SoLoaderDSONotFoundError) {
@@ -56,7 +56,7 @@ public class ReunpackBackupSoSources implements RecoveryStrategy {
             }
             return false;
         } catch (IOException e) {
-            LogUtil.m1405e(SoLoader.TAG, "Failed to run recovery for backup so source due to: " + e);
+            LogUtil.e(SoLoader.TAG, "Failed to run recovery for backup so source due to: " + e);
             return false;
         }
     }
@@ -66,7 +66,7 @@ public class ReunpackBackupSoSources implements RecoveryStrategy {
             if (soSource instanceof BackupSoSource) {
                 BackupSoSource backupSoSource = (BackupSoSource) soSource;
                 try {
-                    LogUtil.m1405e(SoLoader.TAG, "Preparing BackupSoSource for the first time " + backupSoSource.getName());
+                    LogUtil.e(SoLoader.TAG, "Preparing BackupSoSource for the first time " + backupSoSource.getName());
                     backupSoSource.prepare(0);
                     for (SoSource soSource2 : soSourceArr) {
                         if ((soSource2 instanceof DirectorySoSource) && !(soSource2 instanceof BackupSoSource)) {
@@ -75,7 +75,7 @@ public class ReunpackBackupSoSources implements RecoveryStrategy {
                     }
                     return true;
                 } catch (Exception e) {
-                    LogUtil.m1406e(SoLoader.TAG, "Encountered an exception while reunpacking BackupSoSource " + backupSoSource.getName() + " for library " + str + ": ", e);
+                    LogUtil.e(SoLoader.TAG, "Encountered an exception while reunpacking BackupSoSource " + backupSoSource.getName() + " for library " + str + ": ", e);
                     break;
                 }
             }
@@ -84,6 +84,6 @@ public class ReunpackBackupSoSources implements RecoveryStrategy {
     }
 
     private void logRecovery(Error error, String str) {
-        LogUtil.m1405e(SoLoader.TAG, "Reunpacking BackupSoSources due to " + error + ", retrying for specific library " + str);
+        LogUtil.e(SoLoader.TAG, "Reunpacking BackupSoSources due to " + error + ", retrying for specific library " + str);
     }
 }

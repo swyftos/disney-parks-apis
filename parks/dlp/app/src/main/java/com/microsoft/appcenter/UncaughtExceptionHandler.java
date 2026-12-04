@@ -7,7 +7,7 @@ import com.microsoft.appcenter.utils.ShutdownHelper;
 import java.util.concurrent.Semaphore;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class UncaughtExceptionHandler implements Thread.UncaughtExceptionHandler {
     private final Channel mChannel;
     private Thread.UncaughtExceptionHandler mDefaultUncaughtExceptionHandler;

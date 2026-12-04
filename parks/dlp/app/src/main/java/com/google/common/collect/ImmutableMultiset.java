@@ -16,7 +16,7 @@ import java.util.Objects;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible(emulated = true, serializable = true)
 public abstract class ImmutableMultiset<E> extends ImmutableMultisetGwtSerializationDependencies implements Multiset<E> {
     private static final long serialVersionUID = 912559;
@@ -33,38 +33,31 @@ public abstract class ImmutableMultiset<E> extends ImmutableMultisetGwtSerializa
     @GwtIncompatible
     abstract Object writeReplace();
 
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableMultiset<E> m1552of() {
+    public static <E> ImmutableMultiset<E> of() {
         return RegularImmutableMultiset.EMPTY;
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableMultiset<E> m1553of(E e) {
+    public static <E> ImmutableMultiset<E> of(E e) {
         return copyFromElements(e);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableMultiset<E> m1554of(E e, E e2) {
+    public static <E> ImmutableMultiset<E> of(E e, E e2) {
         return copyFromElements(e, e2);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableMultiset<E> m1555of(E e, E e2, E e3) {
+    public static <E> ImmutableMultiset<E> of(E e, E e2, E e3) {
         return copyFromElements(e, e2, e3);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableMultiset<E> m1556of(E e, E e2, E e3, E e4) {
+    public static <E> ImmutableMultiset<E> of(E e, E e2, E e3, E e4) {
         return copyFromElements(e, e2, e3, e4);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableMultiset<E> m1557of(E e, E e2, E e3, E e4, E e5) {
+    public static <E> ImmutableMultiset<E> of(E e, E e2, E e3, E e4, E e5) {
         return copyFromElements(e, e2, e3, e4, e5);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableMultiset<E> m1558of(E e, E e2, E e3, E e4, E e5, E e6, E... eArr) {
+    public static <E> ImmutableMultiset<E> of(E e, E e2, E e3, E e4, E e5, E e6, E... eArr) {
         return new Builder().add((Object) e).add((Object) e2).add((Object) e3).add((Object) e4).add((Object) e5).add((Object) e6).add((Object[]) eArr).build();
     }
 
@@ -219,7 +212,7 @@ public abstract class ImmutableMultiset<E> extends ImmutableMultisetGwtSerializa
     }
 
     private ImmutableSet createEntrySet() {
-        return isEmpty() ? ImmutableSet.m1563of() : new EntrySet();
+        return isEmpty() ? ImmutableSet.of() : new EntrySet();
     }
 
     private final class EntrySet extends IndexedImmutableSet {
@@ -416,7 +409,7 @@ public abstract class ImmutableMultiset<E> extends ImmutableMultisetGwtSerializa
         public ImmutableMultiset<E> build() {
             Objects.requireNonNull(this.contents);
             if (this.contents.size() == 0) {
-                return ImmutableMultiset.m1552of();
+                return ImmutableMultiset.of();
             }
             if (this.isLinkedHash) {
                 this.contents = new ObjectCountHashMap(this.contents);

@@ -3,7 +3,7 @@ package com.google.android.material.shape;
 import android.graphics.RectF;
 import androidx.annotation.NonNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class CornerTreatment {
     @Deprecated
     public void getCornerPath(float f, float f2, @NonNull ShapePath shapePath) {

@@ -3,15 +3,13 @@ package com.reactnativecommunity.webview;
 import android.net.Uri;
 import android.webkit.MimeTypeMap;
 import androidx.annotation.Nullable;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
-import com.amazonaws.services.p017s3.util.Mimetypes;
 import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
 import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class URLUtil {
     private static final Pattern CONTENT_DISPOSITION_PATTERN = Pattern.compile("attachment(?:;\\s*filename\\s*=\\s*(\"?)([^\"]*)\\1)?(?:;\\s*filename\\s*\\*\\s*=\\s*([^']*)'[^']*'([^']*))?\\s*$", 2);
 
@@ -44,11 +42,11 @@ public final class URLUtil {
         int iIndexOf2 = strSubstring.indexOf(46);
         if (iIndexOf2 < 0) {
             if (str3 != null && (strSubstring2 = MimeTypeMap.getSingleton().getExtensionFromMimeType(str3)) != null) {
-                strSubstring2 = InstructionFileId.DOT + strSubstring2;
+                strSubstring2 = "." + strSubstring2;
             }
             if (strSubstring2 == null) {
                 if (str3 != null && str3.toLowerCase(Locale.ROOT).startsWith("text/")) {
-                    if (str3.equalsIgnoreCase(Mimetypes.MIMETYPE_HTML)) {
+                    if (str3.equalsIgnoreCase("text/html")) {
                         strSubstring2 = ".html";
                     } else {
                         strSubstring2 = ".txt";
@@ -61,7 +59,7 @@ public final class URLUtil {
             if (str3 != null) {
                 String mimeTypeFromExtension = MimeTypeMap.getSingleton().getMimeTypeFromExtension(strSubstring.substring(strSubstring.lastIndexOf(46) + 1));
                 if (mimeTypeFromExtension != null && !mimeTypeFromExtension.equalsIgnoreCase(str3) && (strSubstring2 = MimeTypeMap.getSingleton().getExtensionFromMimeType(str3)) != null) {
-                    strSubstring2 = InstructionFileId.DOT + strSubstring2;
+                    strSubstring2 = "." + strSubstring2;
                 }
             }
             if (strSubstring2 == null) {

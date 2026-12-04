@@ -4,7 +4,7 @@ import android.text.TextUtils;
 import androidx.media3.common.util.Assertions;
 import com.google.common.base.Ascii;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class SsaDialogueFormat {
     public final int endTimeIndex;
     public final int length;

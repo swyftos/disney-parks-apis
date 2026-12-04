@@ -7,10 +7,9 @@ import com.google.android.gms.common.internal.Objects;
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
-import com.google.android.gms.internal.identity.ClientIdentity;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
+import com.google.android.gms.libs.identity.ClientIdentity;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "LocationAvailabilityRequestCreator")
 public final class zzad extends AbstractSafeParcelable {
     public static final Parcelable.Creator<zzad> CREATOR = new zzae();
@@ -46,7 +45,7 @@ public final class zzad extends AbstractSafeParcelable {
             sb.append(", ");
         }
         sb.setLength(sb.length() - 2);
-        sb.append(AbstractJsonLexerKt.END_LIST);
+        sb.append(']');
         return sb.toString();
     }
 

@@ -3,7 +3,7 @@ package androidx.media3.exoplayer.dash.manifest;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.extractor.metadata.emsg.EventMessage;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class EventStream {
     public final EventMessage[] events;
@@ -20,8 +20,7 @@ public final class EventStream {
         this.events = eventMessageArr;
     }
 
-    /* JADX INFO: renamed from: id */
-    public String m329id() {
+    public String id() {
         return this.schemeIdUri + "/" + this.value;
     }
 }

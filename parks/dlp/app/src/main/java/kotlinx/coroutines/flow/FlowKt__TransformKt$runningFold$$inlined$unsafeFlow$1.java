@@ -10,34 +10,34 @@ import kotlin.coroutines.jvm.internal.DebugMetadata;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Ref;
 import kotlin.jvm.internal.SourceDebugExtension;
+import org.bouncycastle.asn1.cmp.PKIFailureInfo;
 import org.bouncycastle.bcpg.PublicKeyAlgorithmTags;
 
-/* JADX INFO: loaded from: classes6.dex */
-@Metadata(m1835d1 = {"\u0000\u0019\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002*\u0001\u0000\b\n\u0018\u00002\b\u0012\u0004\u0012\u00028\u00000\u0001J\u001c\u0010\u0002\u001a\u00020\u00032\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00028\u00000\u0005H\u0096@¢\u0006\u0002\u0010\u0006¨\u0006\u0007¸\u0006\u0000"}, m1836d2 = {"kotlinx/coroutines/flow/internal/SafeCollector_commonKt$unsafeFlow$1", "Lkotlinx/coroutines/flow/Flow;", "collect", "", "collector", "Lkotlinx/coroutines/flow/FlowCollector;", "(Lkotlinx/coroutines/flow/FlowCollector;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx-coroutines-core"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
+@Metadata(d1 = {"\u0000\u0019\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002*\u0001\u0000\b\n\u0018\u00002\b\u0012\u0004\u0012\u00028\u00000\u0001J\u001c\u0010\u0002\u001a\u00020\u00032\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00028\u00000\u0005H\u0096@¢\u0006\u0002\u0010\u0006¨\u0006\u0007¸\u0006\u0000"}, d2 = {"kotlinx/coroutines/flow/internal/SafeCollector_commonKt$unsafeFlow$1", "Lkotlinx/coroutines/flow/Flow;", "collect", "", "collector", "Lkotlinx/coroutines/flow/FlowCollector;", "(Lkotlinx/coroutines/flow/FlowCollector;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx-coroutines-core"}, k = 1, mv = {2, 0, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nSafeCollector.common.kt\nKotlin\n*S Kotlin\n*F\n+ 1 SafeCollector.common.kt\nkotlinx/coroutines/flow/internal/SafeCollector_commonKt$unsafeFlow$1\n+ 2 Transform.kt\nkotlinx/coroutines/flow/FlowKt__TransformKt\n*L\n1#1,108:1\n102#2,7:109\n*E\n"})
 public final class FlowKt__TransformKt$runningFold$$inlined$unsafeFlow$1 implements Flow<Object> {
     final /* synthetic */ Object $initial$inlined;
     final /* synthetic */ Function3 $operation$inlined;
     final /* synthetic */ Flow $this_runningFold$inlined;
 
-    /* JADX INFO: renamed from: kotlinx.coroutines.flow.FlowKt__TransformKt$runningFold$$inlined$unsafeFlow$1$1 */
-    @Metadata(m1837k = 3, m1838mv = {2, 0, 0}, m1840xi = 48)
-    @DebugMetadata(m1844c = "kotlinx.coroutines.flow.FlowKt__TransformKt$runningFold$$inlined$unsafeFlow$1", m1845f = "Transform.kt", m1846i = {0, 0, 0}, m1847l = {PublicKeyAlgorithmTags.EXPERIMENTAL_11, 111}, m1848m = "collect", m1849n = {"this", "$this$runningFold_u24lambda_u249", "accumulator"}, m1850s = {"L$0", "L$1", "L$2"})
-    public static final class C74091 extends ContinuationImpl {
+    /* JADX INFO: renamed from: kotlinx.coroutines.flow.FlowKt__TransformKt$runningFold$$inlined$unsafeFlow$1$1, reason: invalid class name */
+    @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
+    @DebugMetadata(c = "kotlinx.coroutines.flow.FlowKt__TransformKt$runningFold$$inlined$unsafeFlow$1", f = "Transform.kt", i = {0, 0, 0}, l = {PublicKeyAlgorithmTags.EXPERIMENTAL_11, 111}, m = "collect", n = {"this", "$this$runningFold_u24lambda_u249", "accumulator"}, s = {"L$0", "L$1", "L$2"})
+    public static final class AnonymousClass1 extends ContinuationImpl {
         Object L$0;
         Object L$1;
         Object L$2;
         int label;
         /* synthetic */ Object result;
 
-        public C74091(Continuation continuation) {
+        public AnonymousClass1(Continuation continuation) {
             super(continuation);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             this.result = obj;
-            this.label |= Integer.MIN_VALUE;
+            this.label |= PKIFailureInfo.systemUnavail;
             return FlowKt__TransformKt$runningFold$$inlined$unsafeFlow$1.this.collect(null, this);
         }
     }
@@ -49,30 +49,29 @@ public final class FlowKt__TransformKt$runningFold$$inlined$unsafeFlow$1 impleme
     }
 
     /* JADX WARN: Code duplicated, block: B:7:0x0013  */
-    /* JADX WARN: Type inference failed for: r2v1, types: [T, java.lang.Object] */
     @Override // kotlinx.coroutines.flow.Flow
     public Object collect(FlowCollector<? super Object> flowCollector, Continuation<? super Unit> continuation) {
-        C74091 c74091;
+        AnonymousClass1 anonymousClass1;
         Ref.ObjectRef objectRef;
-        if (continuation instanceof C74091) {
-            c74091 = (C74091) continuation;
-            int i = c74091.label;
-            if ((i & Integer.MIN_VALUE) != 0) {
-                c74091.label = i - Integer.MIN_VALUE;
+        if (continuation instanceof AnonymousClass1) {
+            anonymousClass1 = (AnonymousClass1) continuation;
+            int i = anonymousClass1.label;
+            if ((i & PKIFailureInfo.systemUnavail) != 0) {
+                anonymousClass1.label = i - PKIFailureInfo.systemUnavail;
             } else {
-                c74091 = new C74091(continuation);
+                anonymousClass1 = new AnonymousClass1(continuation);
             }
         } else {
-            c74091 = new C74091(continuation);
+            anonymousClass1 = new AnonymousClass1(continuation);
         }
-        Object obj = c74091.result;
+        Object obj = anonymousClass1.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i2 = c74091.label;
+        int i2 = anonymousClass1.label;
         if (i2 != 0) {
             if (i2 == 1) {
-                Ref.ObjectRef objectRef2 = (Ref.ObjectRef) c74091.L$2;
-                flowCollector = (FlowCollector) c74091.L$1;
-                FlowKt__TransformKt$runningFold$$inlined$unsafeFlow$1 flowKt__TransformKt$runningFold$$inlined$unsafeFlow$1 = (FlowKt__TransformKt$runningFold$$inlined$unsafeFlow$1) c74091.L$0;
+                Ref.ObjectRef objectRef2 = (Ref.ObjectRef) anonymousClass1.L$2;
+                flowCollector = (FlowCollector) anonymousClass1.L$1;
+                FlowKt__TransformKt$runningFold$$inlined$unsafeFlow$1 flowKt__TransformKt$runningFold$$inlined$unsafeFlow$1 = (FlowKt__TransformKt$runningFold$$inlined$unsafeFlow$1) anonymousClass1.L$0;
                 ResultKt.throwOnFailure(obj);
                 objectRef = objectRef2;
                 this = flowKt__TransformKt$runningFold$$inlined$unsafeFlow$1;
@@ -86,22 +85,22 @@ public final class FlowKt__TransformKt$runningFold$$inlined$unsafeFlow$1 impleme
         }
         ResultKt.throwOnFailure(obj);
         objectRef = new Ref.ObjectRef();
-        ?? r2 = this.$initial$inlined;
-        objectRef.element = r2;
-        c74091.L$0 = this;
-        c74091.L$1 = flowCollector;
-        c74091.L$2 = objectRef;
-        c74091.label = 1;
-        if (flowCollector.emit(r2, c74091) == coroutine_suspended) {
+        Object obj2 = this.$initial$inlined;
+        objectRef.element = obj2;
+        anonymousClass1.L$0 = this;
+        anonymousClass1.L$1 = flowCollector;
+        anonymousClass1.L$2 = objectRef;
+        anonymousClass1.label = 1;
+        if (flowCollector.emit(obj2, anonymousClass1) == coroutine_suspended) {
             return coroutine_suspended;
         }
         Flow flow = this.$this_runningFold$inlined;
         FlowKt__TransformKt$runningFold$1$1 flowKt__TransformKt$runningFold$1$1 = new FlowKt__TransformKt$runningFold$1$1(objectRef, this.$operation$inlined, flowCollector);
-        c74091.L$0 = null;
-        c74091.L$1 = null;
-        c74091.L$2 = null;
-        c74091.label = 2;
-        if (flow.collect(flowKt__TransformKt$runningFold$1$1, c74091) == coroutine_suspended) {
+        anonymousClass1.L$0 = null;
+        anonymousClass1.L$1 = null;
+        anonymousClass1.L$2 = null;
+        anonymousClass1.label = 2;
+        if (flow.collect(flowKt__TransformKt$runningFold$1$1, anonymousClass1) == coroutine_suspended) {
             return coroutine_suspended;
         }
         return Unit.INSTANCE;

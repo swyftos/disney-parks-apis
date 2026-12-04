@@ -9,7 +9,7 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class HashChecker$evaluate$operation$1 extends SuspendLambda implements Function2 {
     final /* synthetic */ DeviceInfoProvider $deviceInfoProvider;
     final /* synthetic */ AudienceHashSelector $hashSelector;
@@ -26,21 +26,18 @@ final class HashChecker$evaluate$operation$1 extends SuspendLambda implements Fu
         this.$hashSelector = audienceHashSelector;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Continuation create(Object obj, Continuation continuation) {
         return new HashChecker$evaluate$operation$1(this.$deviceInfoProvider, this.this$0, this.$hashSelector, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
     public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-        return ((HashChecker$evaluate$operation$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+        return create(coroutineScope, continuation).invokeSuspend(Unit.INSTANCE);
     }
 
     /* JADX WARN: Code duplicated, block: B:23:0x0075 A[RETURN] */
     /* JADX WARN: Code duplicated, block: B:24:0x0076  */
     /* JADX WARN: Code duplicated, block: B:27:0x008e A[RETURN] */
     /* JADX WARN: Code duplicated, block: B:28:0x008f  */
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         String str;
         String str2;

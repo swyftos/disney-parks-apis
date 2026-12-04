@@ -13,7 +13,7 @@ import java.nio.MappedByteBuffer;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @KeepForSdk
 @WorkerThread
 public class ModelLoader {
@@ -89,7 +89,7 @@ public class ModelLoader {
         }
         try {
             modelContentHandler.constructModel(mappedByteBufferLoad);
-            zza.m1441d("ModelLoader", "Local model source is loaded successfully");
+            zza.d("ModelLoader", "Local model source is loaded successfully");
             return true;
         } catch (RuntimeException e) {
             list.add(18);
@@ -105,17 +105,17 @@ public class ModelLoader {
                 if (mappedByteBufferLoad != null) {
                     try {
                         modelContentHandler.constructModel(mappedByteBufferLoad);
-                        zza.m1441d("ModelLoader", "Remote model source is loaded successfully");
+                        zza.d("ModelLoader", "Remote model source is loaded successfully");
                         return true;
                     } catch (RuntimeException e) {
                         list.add(19);
                         throw e;
                     }
                 }
-                zza.m1441d("ModelLoader", "Remote model source can NOT be loaded, try local model.");
+                zza.d("ModelLoader", "Remote model source can NOT be loaded, try local model.");
                 list.add(21);
             } catch (MlKitException e2) {
-                zza.m1441d("ModelLoader", "Remote model source can NOT be loaded, try local model.");
+                zza.d("ModelLoader", "Remote model source can NOT be loaded, try local model.");
                 list.add(20);
                 throw e2;
             }

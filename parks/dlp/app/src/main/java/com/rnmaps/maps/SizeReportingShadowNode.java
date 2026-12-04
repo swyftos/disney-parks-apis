@@ -4,11 +4,10 @@ import com.facebook.react.uimanager.LayoutShadowNode;
 import com.facebook.react.uimanager.UIViewOperationQueue;
 import java.util.HashMap;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class SizeReportingShadowNode extends LayoutShadowNode {
-    @Override // com.facebook.react.uimanager.ReactShadowNodeImpl, com.facebook.react.uimanager.ReactShadowNode
     public void onCollectExtraUpdates(UIViewOperationQueue uIViewOperationQueue) {
-        super.onCollectExtraUpdates(uIViewOperationQueue);
+        super/*com.facebook.react.uimanager.ReactShadowNodeImpl*/.onCollectExtraUpdates(uIViewOperationQueue);
         HashMap map = new HashMap();
         map.put("width", Float.valueOf(getLayoutWidth()));
         map.put("height", Float.valueOf(getLayoutHeight()));

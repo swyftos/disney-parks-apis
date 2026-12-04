@@ -17,7 +17,7 @@ import java.lang.annotation.Target;
 import java.util.Arrays;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class MediaMetadata {
 
     @Deprecated
@@ -543,13 +543,13 @@ public final class MediaMetadata {
         }
 
         @CanIgnoreReturnValue
-        public Builder setRecordingMonth(@IntRange(from = 1, m4to = 12) @Nullable Integer num) {
+        public Builder setRecordingMonth(@IntRange(from = 1, to = 12) @Nullable Integer num) {
             this.recordingMonth = num;
             return this;
         }
 
         @CanIgnoreReturnValue
-        public Builder setRecordingDay(@IntRange(from = 1, m4to = 31) @Nullable Integer num) {
+        public Builder setRecordingDay(@IntRange(from = 1, to = 31) @Nullable Integer num) {
             this.recordingDay = num;
             return this;
         }
@@ -561,13 +561,13 @@ public final class MediaMetadata {
         }
 
         @CanIgnoreReturnValue
-        public Builder setReleaseMonth(@IntRange(from = 1, m4to = 12) @Nullable Integer num) {
+        public Builder setReleaseMonth(@IntRange(from = 1, to = 12) @Nullable Integer num) {
             this.releaseMonth = num;
             return this;
         }
 
         @CanIgnoreReturnValue
-        public Builder setReleaseDay(@IntRange(from = 1, m4to = 31) @Nullable Integer num) {
+        public Builder setReleaseDay(@IntRange(from = 1, to = 31) @Nullable Integer num) {
             this.releaseDay = num;
             return this;
         }
@@ -875,7 +875,7 @@ public final class MediaMetadata {
     }
 
     public int hashCode() {
-        return Objects.hashCode(this.title, this.artist, this.albumTitle, this.albumArtist, this.displayTitle, this.subtitle, this.description, this.durationMs, this.userRating, this.overallRating, Integer.valueOf(Arrays.hashCode(this.artworkData)), this.artworkDataType, this.artworkUri, this.trackNumber, this.totalTrackCount, this.folderType, this.isBrowsable, this.isPlayable, this.recordingYear, this.recordingMonth, this.recordingDay, this.releaseYear, this.releaseMonth, this.releaseDay, this.writer, this.composer, this.conductor, this.discNumber, this.totalDiscCount, this.genre, this.compilation, this.station, this.mediaType, Boolean.valueOf(this.extras == null));
+        return Objects.hashCode(new Object[]{this.title, this.artist, this.albumTitle, this.albumArtist, this.displayTitle, this.subtitle, this.description, this.durationMs, this.userRating, this.overallRating, Integer.valueOf(Arrays.hashCode(this.artworkData)), this.artworkDataType, this.artworkUri, this.trackNumber, this.totalTrackCount, this.folderType, this.isBrowsable, this.isPlayable, this.recordingYear, this.recordingMonth, this.recordingDay, this.releaseYear, this.releaseMonth, this.releaseDay, this.writer, this.composer, this.conductor, this.discNumber, this.totalDiscCount, this.genre, this.compilation, this.station, this.mediaType, Boolean.valueOf(this.extras == null)});
     }
 
     @UnstableApi

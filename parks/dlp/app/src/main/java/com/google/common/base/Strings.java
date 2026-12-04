@@ -1,12 +1,12 @@
 package com.google.common.base;
 
 import com.google.common.annotations.GwtCompatible;
+import com.google.maps.android.BuildConfig;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.annotation.CheckForNull;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible
 public final class Strings {
     public static String nullToEmpty(@CheckForNull String str) {
@@ -134,14 +134,14 @@ public final class Strings {
                 sb.append(", ");
                 sb.append(objArr[i4]);
             }
-            sb.append(AbstractJsonLexerKt.END_LIST);
+            sb.append(']');
         }
         return sb.toString();
     }
 
     private static String lenientToString(Object obj) {
         if (obj == null) {
-            return "null";
+            return BuildConfig.TRAVIS;
         }
         try {
             return obj.toString();

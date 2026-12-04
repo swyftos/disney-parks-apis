@@ -1,11 +1,12 @@
 package org.bouncycastle.pqc.crypto.gmss;
 
 import java.lang.reflect.Array;
+import org.apache.commons.lang3.StringUtils;
 import org.bouncycastle.crypto.Digest;
 import org.bouncycastle.pqc.crypto.gmss.util.GMSSRandom;
 import org.bouncycastle.util.encoders.Hex;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class GMSSRootSig {
     private long big8;
     private int checksum;
@@ -13,37 +14,29 @@ public class GMSSRootSig {
     private GMSSRandom gmssRandom;
     private byte[] hash;
     private int height;
-
-    /* JADX INFO: renamed from: ii */
-    private int f4829ii;
-
-    /* JADX INFO: renamed from: k */
-    private int f4830k;
+    private int ii;
+    private int k;
     private int keysize;
     private int mdsize;
     private Digest messDigestOTS;
     private int messagesize;
     private byte[] privateKeyOTS;
-
-    /* JADX INFO: renamed from: r */
-    private int f4831r;
+    private int r;
     private byte[] seed;
     private byte[] sign;
     private int steps;
     private int test;
     private long test8;
-
-    /* JADX INFO: renamed from: w */
-    private int f4832w;
+    private int w;
 
     public GMSSRootSig(Digest digest, int i, int i2) {
         this.messDigestOTS = digest;
         this.gmssRandom = new GMSSRandom(digest);
         int digestSize = this.messDigestOTS.getDigestSize();
         this.mdsize = digestSize;
-        this.f4832w = i;
+        this.w = i;
         this.height = i2;
-        this.f4830k = (1 << i) - 1;
+        this.k = (1 << i) - 1;
         this.messagesize = (int) Math.ceil(((double) (digestSize << 3)) / ((double) i));
     }
 
@@ -52,17 +45,17 @@ public class GMSSRootSig {
         this.gmssRandom = new GMSSRandom(digest);
         this.counter = iArr[0];
         this.test = iArr[1];
-        this.f4829ii = iArr[2];
-        this.f4831r = iArr[3];
+        this.ii = iArr[2];
+        this.r = iArr[3];
         this.steps = iArr[4];
         this.keysize = iArr[5];
         this.height = iArr[6];
-        this.f4832w = iArr[7];
+        this.w = iArr[7];
         this.checksum = iArr[8];
         int digestSize = this.messDigestOTS.getDigestSize();
         this.mdsize = digestSize;
-        int i = this.f4832w;
-        this.f4830k = (1 << i) - 1;
+        int i = this.w;
+        this.k = (1 << i) - 1;
         this.messagesize = (int) Math.ceil(((double) (digestSize << 3)) / ((double) i));
         this.privateKeyOTS = bArr[0];
         this.seed = bArr[1];
@@ -75,21 +68,21 @@ public class GMSSRootSig {
 
     private void oneStep() {
         long j;
-        int i = this.f4832w;
+        int i = this.w;
         if (8 % i == 0) {
             int i2 = this.test;
             if (i2 == 0) {
                 this.privateKeyOTS = this.gmssRandom.nextSeed(this.seed);
-                int i3 = this.f4829ii;
+                int i3 = this.ii;
                 if (i3 < this.mdsize) {
                     byte[] bArr = this.hash;
                     byte b = bArr[i3];
-                    this.test = this.f4830k & b;
-                    bArr[i3] = (byte) (b >>> this.f4832w);
+                    this.test = this.k & b;
+                    bArr[i3] = (byte) (b >>> this.w);
                 } else {
                     int i4 = this.checksum;
-                    this.test = this.f4830k & i4;
-                    this.checksum = i4 >>> this.f4832w;
+                    this.test = this.k & i4;
+                    this.checksum = i4 >>> this.w;
                 }
             } else if (i2 > 0) {
                 Digest digest = this.messDigestOTS;
@@ -108,8 +101,8 @@ public class GMSSRootSig {
                 System.arraycopy(bArr4, 0, bArr5, i5 * i6, i6);
                 int i7 = this.counter + 1;
                 this.counter = i7;
-                if (i7 % (8 / this.f4832w) == 0) {
-                    this.f4829ii++;
+                if (i7 % (8 / this.w) == 0) {
+                    this.ii++;
                     return;
                 }
                 return;
@@ -121,25 +114,25 @@ public class GMSSRootSig {
             if (i8 == 0) {
                 int i9 = this.counter;
                 if (i9 % 8 == 0) {
-                    int i10 = this.f4829ii;
+                    int i10 = this.ii;
                     int i11 = this.mdsize;
                     if (i10 < i11) {
                         this.big8 = 0L;
                         if (i9 < ((i11 / i) << 3)) {
-                            for (int i12 = 0; i12 < this.f4832w; i12++) {
+                            for (int i12 = 0; i12 < this.w; i12++) {
                                 long j2 = this.big8;
                                 byte[] bArr6 = this.hash;
-                                int i13 = this.f4829ii;
+                                int i13 = this.ii;
                                 this.big8 = j2 ^ ((long) ((bArr6[i13] & 255) << (i12 << 3)));
-                                this.f4829ii = i13 + 1;
+                                this.ii = i13 + 1;
                             }
                         } else {
-                            for (int i14 = 0; i14 < this.mdsize % this.f4832w; i14++) {
+                            for (int i14 = 0; i14 < this.mdsize % this.w; i14++) {
                                 long j3 = this.big8;
                                 byte[] bArr7 = this.hash;
-                                int i15 = this.f4829ii;
+                                int i15 = this.ii;
                                 this.big8 = j3 ^ ((long) ((bArr7[i15] & 255) << (i14 << 3)));
-                                this.f4829ii = i15 + 1;
+                                this.ii = i15 + 1;
                             }
                         }
                     }
@@ -147,7 +140,7 @@ public class GMSSRootSig {
                 if (this.counter == this.messagesize) {
                     this.big8 = this.checksum;
                 }
-                this.test = (int) (this.big8 & ((long) this.f4830k));
+                this.test = (int) (this.big8 & ((long) this.k));
                 this.privateKeyOTS = this.gmssRandom.nextSeed(this.seed);
             } else if (i8 > 0) {
                 Digest digest2 = this.messDigestOTS;
@@ -166,7 +159,7 @@ public class GMSSRootSig {
             int i16 = this.counter;
             int i17 = this.mdsize;
             System.arraycopy(bArr10, 0, bArr11, i16 * i17, i17);
-            this.big8 >>>= this.f4832w;
+            this.big8 >>>= this.w;
         } else {
             if (i >= 57) {
                 return;
@@ -174,18 +167,18 @@ public class GMSSRootSig {
             long j4 = this.test8;
             if (j4 == 0) {
                 this.big8 = 0L;
-                this.f4829ii = 0;
-                int i18 = this.f4831r;
+                this.ii = 0;
+                int i18 = this.r;
                 int i19 = i18 % 8;
                 int i20 = i18 >>> 3;
                 int i21 = this.mdsize;
                 if (i20 < i21) {
                     if (i18 <= (i21 << 3) - i) {
                         int i22 = i18 + i;
-                        this.f4831r = i22;
+                        this.r = i22;
                         i21 = (i22 + 7) >>> 3;
                     } else {
-                        this.f4831r = i18 + i;
+                        this.r = i18 + i;
                     }
                     while (true) {
                         j = this.big8;
@@ -193,17 +186,17 @@ public class GMSSRootSig {
                             break;
                         }
                         int i23 = this.hash[i20] & 255;
-                        int i24 = this.f4829ii;
+                        int i24 = this.ii;
                         this.big8 = j ^ ((long) (i23 << (i24 << 3)));
-                        this.f4829ii = i24 + 1;
+                        this.ii = i24 + 1;
                         i20++;
                     }
                     long j5 = j >>> i19;
                     this.big8 = j5;
-                    this.test8 = j5 & ((long) this.f4830k);
+                    this.test8 = j5 & ((long) this.k);
                 } else {
                     int i25 = this.checksum;
-                    this.test8 = this.f4830k & i25;
+                    this.test8 = this.k & i25;
                     this.checksum = i25 >>> i;
                 }
                 this.privateKeyOTS = this.gmssRandom.nextSeed(this.seed);
@@ -253,7 +246,7 @@ public class GMSSRootSig {
     }
 
     public int[] getStatInt() {
-        return new int[]{this.counter, this.test, this.f4829ii, this.f4831r, this.steps, this.keysize, this.height, this.f4832w, this.checksum};
+        return new int[]{this.counter, this.test, this.ii, this.r, this.steps, this.keysize, this.height, this.w, this.checksum};
     }
 
     public byte[] getStatLong() {
@@ -273,8 +266,8 @@ public class GMSSRootSig {
         int i3 = this.mdsize;
         byte[] bArr4 = new byte[i3];
         System.arraycopy(this.hash, 0, bArr4, 0, i3);
-        int log = getLog((this.messagesize << this.f4832w) + 1);
-        int i4 = this.f4832w;
+        int log = getLog((this.messagesize << this.w) + 1);
+        int i4 = this.w;
         int i5 = 8;
         if (8 % i4 == 0) {
             int i6 = 8 / i4;
@@ -282,16 +275,16 @@ public class GMSSRootSig {
             for (int i7 = 0; i7 < this.mdsize; i7++) {
                 for (int i8 = 0; i8 < i6; i8++) {
                     byte b = bArr4[i7];
-                    i += this.f4830k & b;
-                    bArr4[i7] = (byte) (b >>> this.f4832w);
+                    i += this.k & b;
+                    bArr4[i7] = (byte) (b >>> this.w);
                 }
             }
-            int i9 = (this.messagesize << this.f4832w) - i;
+            int i9 = (this.messagesize << this.w) - i;
             this.checksum = i9;
             int i10 = 0;
             while (i10 < log) {
-                i += this.f4830k & i9;
-                int i11 = this.f4832w;
+                i += this.k & i9;
+                int i11 = this.w;
                 i9 >>>= i11;
                 i10 += i11;
             }
@@ -302,14 +295,14 @@ public class GMSSRootSig {
             int i15 = 0;
             while (i13 < i12) {
                 long j = 0;
-                for (int i16 = 0; i16 < this.f4832w; i16++) {
+                for (int i16 = 0; i16 < this.w; i16++) {
                     j ^= (long) ((bArr4[i14] & 255) << (i16 << 3));
                     i14++;
                 }
                 int i17 = 0;
                 while (i17 < i5) {
-                    i15 += (int) (((long) this.f4830k) & j);
-                    j >>>= this.f4832w;
+                    i15 += (int) (((long) this.k) & j);
+                    j >>>= this.w;
                     i17++;
                     i12 = i12;
                     i5 = 8;
@@ -317,7 +310,7 @@ public class GMSSRootSig {
                 i13++;
                 i5 = 8;
             }
-            int i18 = this.mdsize % this.f4832w;
+            int i18 = this.mdsize % this.w;
             long j2 = 0;
             for (int i19 = 0; i19 < i18; i19++) {
                 j2 ^= (long) ((bArr4[i14] & 255) << (i19 << 3));
@@ -326,18 +319,18 @@ public class GMSSRootSig {
             int i20 = i18 << 3;
             int i21 = 0;
             while (i21 < i20) {
-                i15 += (int) (((long) this.f4830k) & j2);
-                int i22 = this.f4832w;
+                i15 += (int) (((long) this.k) & j2);
+                int i22 = this.w;
                 j2 >>>= i22;
                 i21 += i22;
             }
-            int i23 = (this.messagesize << this.f4832w) - i15;
+            int i23 = (this.messagesize << this.w) - i15;
             this.checksum = i23;
             int i24 = 0;
             i = i15;
             while (i24 < log) {
-                i += this.f4830k & i23;
-                int i25 = this.f4832w;
+                i += this.k & i23;
+                int i25 = this.w;
                 i23 >>>= i25;
                 i24 += i25;
             }
@@ -346,7 +339,7 @@ public class GMSSRootSig {
             int i27 = 0;
             while (true) {
                 i2 = this.mdsize;
-                int i28 = this.f4832w;
+                int i28 = this.w;
                 if (i26 > (i2 << 3) - i28) {
                     break;
                 }
@@ -359,7 +352,7 @@ public class GMSSRootSig {
                     j3 ^= (long) ((bArr4[i32] & 255) << (i31 << 3));
                     i31++;
                 }
-                i27 = (int) (((long) i27) + ((j3 >>> i29) & ((long) this.f4830k)));
+                i27 = (int) (((long) i27) + ((j3 >>> i29) & ((long) this.k)));
             }
             int i33 = i26 >>> 3;
             if (i33 < i2) {
@@ -371,22 +364,22 @@ public class GMSSRootSig {
                     i35++;
                     i33++;
                 }
-                i27 = (int) (((long) i27) + ((j4 >>> i34) & ((long) this.f4830k)));
+                i27 = (int) (((long) i27) + ((j4 >>> i34) & ((long) this.k)));
             }
-            int i36 = (this.messagesize << this.f4832w) - i27;
+            int i36 = (this.messagesize << this.w) - i27;
             this.checksum = i36;
             int i37 = 0;
             i = i27;
             while (i37 < log) {
-                i += this.f4830k & i36;
-                int i38 = this.f4832w;
+                i += this.k & i36;
+                int i38 = this.w;
                 i36 >>>= i38;
                 i37 += i38;
             }
         } else {
             i = 0;
         }
-        int iCeil = this.messagesize + ((int) Math.ceil(((double) log) / ((double) this.f4832w)));
+        int iCeil = this.messagesize + ((int) Math.ceil(((double) log) / ((double) this.w)));
         this.keysize = iCeil;
         this.steps = (int) Math.ceil(((double) (iCeil + i)) / ((double) (1 << this.height)));
         int i39 = this.keysize;
@@ -394,9 +387,9 @@ public class GMSSRootSig {
         this.sign = new byte[i39 * i40];
         this.counter = 0;
         this.test = 0;
-        this.f4829ii = 0;
+        this.ii = 0;
         this.test8 = 0L;
-        this.f4831r = 0;
+        this.r = 0;
         this.privateKeyOTS = new byte[i40];
         byte[] bArr5 = new byte[i40];
         this.seed = bArr5;
@@ -408,10 +401,10 @@ public class GMSSRootSig {
         int[] statInt = getStatInt();
         byte[][] statByte = getStatByte();
         for (int i = 0; i < 9; i++) {
-            str = str + statInt[i] + " ";
+            str = str + statInt[i] + StringUtils.SPACE;
         }
         for (int i2 = 0; i2 < 5; i2++) {
-            str = str + new String(Hex.encode(statByte[i2])) + " ";
+            str = str + new String(Hex.encode(statByte[i2])) + StringUtils.SPACE;
         }
         return str;
     }

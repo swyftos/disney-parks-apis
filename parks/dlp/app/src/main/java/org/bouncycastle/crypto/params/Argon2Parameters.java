@@ -4,7 +4,7 @@ import org.bouncycastle.crypto.CharToByteConverter;
 import org.bouncycastle.crypto.PasswordConverter;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class Argon2Parameters {
     public static final int ARGON2_VERSION_10 = 16;
     public static final int ARGON2_VERSION_13 = 19;

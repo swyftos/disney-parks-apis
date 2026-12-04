@@ -19,7 +19,7 @@ import org.junit.runner.manipulation.Sorter;
 import org.junit.runner.notification.Failure;
 import org.junit.runner.notification.RunNotifier;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class JUnit38ClassRunner extends Runner implements Filterable, Sortable {
     private volatile Test fTest;
 
@@ -34,17 +34,14 @@ public class JUnit38ClassRunner extends Runner implements Filterable, Sortable {
             this.fNotifier = runNotifier;
         }
 
-        @Override // junit.framework.TestListener
         public void endTest(Test test) {
             this.fNotifier.fireTestFinished(asDescription(test));
         }
 
-        @Override // junit.framework.TestListener
         public void startTest(Test test) {
             this.fNotifier.fireTestStarted(asDescription(test));
         }
 
-        @Override // junit.framework.TestListener
         public void addError(Test test, Throwable th) {
             this.fNotifier.fireTestFailure(new Failure(asDescription(test), th));
         }
@@ -70,21 +67,19 @@ public class JUnit38ClassRunner extends Runner implements Filterable, Sortable {
             return test.getClass();
         }
 
-        @Override // junit.framework.TestListener
         public void addFailure(Test test, AssertionFailedError assertionFailedError) {
             addError(test, assertionFailedError);
         }
     }
 
     public JUnit38ClassRunner(Class<?> cls) {
-        this(new TestSuite(cls.asSubclass(TestCase.class)));
+        this((Test) new TestSuite(cls.asSubclass(TestCase.class)));
     }
 
     public JUnit38ClassRunner(Test test) {
         setTest(test);
     }
 
-    @Override // org.junit.runner.Runner
     public void run(RunNotifier runNotifier) {
         TestResult testResult = new TestResult();
         testResult.addListener(createAdaptingListener(runNotifier));
@@ -95,7 +90,6 @@ public class JUnit38ClassRunner extends Runner implements Filterable, Sortable {
         return new OldTestClassAdaptingListener(runNotifier);
     }
 
-    @Override // org.junit.runner.Runner, org.junit.runner.Describable
     public Description getDescription() {
         return makeDescription(getTest());
     }
@@ -136,33 +130,32 @@ public class JUnit38ClassRunner extends Runner implements Filterable, Sortable {
         return String.format("TestSuite with %s tests%s", Integer.valueOf(iCountTestCases), iCountTestCases == 0 ? "" : String.format(" [example: %s]", testSuite.testAt(0)));
     }
 
-    @Override // org.junit.runner.manipulation.Filterable
+    /* JADX INFO: Thrown type has an unknown type hierarchy: org.junit.runner.manipulation.NoTestsRemainException */
     public void filter(Filter filter) throws NoTestsRemainException {
         if (getTest() instanceof Filterable) {
-            ((Filterable) getTest()).filter(filter);
+            getTest().filter(filter);
             return;
         }
         if (getTest() instanceof TestSuite) {
-            TestSuite testSuite = (TestSuite) getTest();
-            TestSuite testSuite2 = new TestSuite(testSuite.getName());
-            int iTestCount = testSuite.testCount();
+            TestSuite test = getTest();
+            TestSuite testSuite = new TestSuite(test.getName());
+            int iTestCount = test.testCount();
             for (int i = 0; i < iTestCount; i++) {
-                Test testTestAt = testSuite.testAt(i);
+                Test testTestAt = test.testAt(i);
                 if (filter.shouldRun(makeDescription(testTestAt))) {
-                    testSuite2.addTest(testTestAt);
+                    testSuite.addTest(testTestAt);
                 }
             }
-            setTest(testSuite2);
-            if (testSuite2.testCount() == 0) {
+            setTest(testSuite);
+            if (testSuite.testCount() == 0) {
                 throw new NoTestsRemainException();
             }
         }
     }
 
-    @Override // org.junit.runner.manipulation.Sortable
     public void sort(Sorter sorter) {
         if (getTest() instanceof Sortable) {
-            ((Sortable) getTest()).sort(sorter);
+            getTest().sort(sorter);
         }
     }
 

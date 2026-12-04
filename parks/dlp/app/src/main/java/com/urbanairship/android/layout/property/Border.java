@@ -3,9 +3,6 @@ package com.urbanairship.android.layout.property;
 import android.os.Build;
 import androidx.annotation.Dimension;
 import androidx.annotation.RestrictTo;
-import androidx.camera.video.AudioStats;
-import ch.qos.logback.core.CoreConstants;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.shape.ShapeAppearanceModel;
 import com.urbanairship.android.layout.widget.Clippable;
 import com.urbanairship.json.JsonException;
@@ -31,8 +28,8 @@ import kotlin.reflect.KClass;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000J\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0007\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0014\n\u0002\b\u0004\u0018\u0000 \u001c2\u00020\u0001:\u0002\u001c\u001dB/\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0003\u0012\b\u0010\u0005\u001a\u0004\u0018\u00010\u0006\u0012\n\b\u0002\u0010\u0007\u001a\u0004\u0018\u00010\b¢\u0006\u0002\u0010\tJ$\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u00112\u0012\u0010\u0012\u001a\u000e\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u00140\u0013H\u0007J$\u0010\u0015\u001a\u00020\u00162\u0006\u0010\u0017\u001a\u00020\u00182\u0012\u0010\u0012\u001a\u000e\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u00030\u0013H\u0007J\u001e\u0010\u0019\u001a\u0004\u0018\u00010\u001a2\u0012\u0010\u0012\u001a\u000e\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u00140\u0013H\u0007J\u001e\u0010\u001b\u001a\u0004\u0018\u00010\u001a2\u0012\u0010\u0012\u001a\u000e\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u00140\u0013H\u0007R\u0012\u0010\u0007\u001a\u0004\u0018\u00010\b8\u0006X\u0087\u0004¢\u0006\u0002\n\u0000R\u0013\u0010\n\u001a\u0004\u0018\u00010\u00038G¢\u0006\u0006\u001a\u0004\b\u000b\u0010\fR\u0014\u0010\u0002\u001a\u0004\u0018\u00010\u00038\u0006X\u0087\u0004¢\u0006\u0004\n\u0002\u0010\rR\u0012\u0010\u0005\u001a\u0004\u0018\u00010\u00068\u0006X\u0087\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0004\u001a\u0004\u0018\u00010\u00038\u0006X\u0087\u0004¢\u0006\u0004\n\u0002\u0010\r¨\u0006\u001e"}, m1836d2 = {"Lcom/urbanairship/android/layout/property/Border;", "", "radius", "", "strokeWidth", "strokeColor", "Lcom/urbanairship/android/layout/property/Color;", "cornerRadius", "Lcom/urbanairship/android/layout/property/Border$CornerRadius;", "(Ljava/lang/Integer;Ljava/lang/Integer;Lcom/urbanairship/android/layout/property/Color;Lcom/urbanairship/android/layout/property/Border$CornerRadius;)V", "innerRadius", "getInnerRadius", "()Ljava/lang/Integer;", "Ljava/lang/Integer;", "applyToClippable", "", "view", "Lcom/urbanairship/android/layout/widget/Clippable;", "toPxConverter", "Lkotlin/Function1;", "", "applyToShape", "", "shape", "Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;", "innerRadii", "", "radii", "Companion", "CornerRadius", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
+@Metadata(d1 = {"\u0000J\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0007\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0014\n\u0002\b\u0004\u0018\u0000 \u001c2\u00020\u0001:\u0002\u001c\u001dB/\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0003\u0012\b\u0010\u0005\u001a\u0004\u0018\u00010\u0006\u0012\n\b\u0002\u0010\u0007\u001a\u0004\u0018\u00010\b¢\u0006\u0002\u0010\tJ$\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u00112\u0012\u0010\u0012\u001a\u000e\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u00140\u0013H\u0007J$\u0010\u0015\u001a\u00020\u00162\u0006\u0010\u0017\u001a\u00020\u00182\u0012\u0010\u0012\u001a\u000e\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u00030\u0013H\u0007J\u001e\u0010\u0019\u001a\u0004\u0018\u00010\u001a2\u0012\u0010\u0012\u001a\u000e\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u00140\u0013H\u0007J\u001e\u0010\u001b\u001a\u0004\u0018\u00010\u001a2\u0012\u0010\u0012\u001a\u000e\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u00140\u0013H\u0007R\u0012\u0010\u0007\u001a\u0004\u0018\u00010\b8\u0006X\u0087\u0004¢\u0006\u0002\n\u0000R\u0013\u0010\n\u001a\u0004\u0018\u00010\u00038G¢\u0006\u0006\u001a\u0004\b\u000b\u0010\fR\u0014\u0010\u0002\u001a\u0004\u0018\u00010\u00038\u0006X\u0087\u0004¢\u0006\u0004\n\u0002\u0010\rR\u0012\u0010\u0005\u001a\u0004\u0018\u00010\u00068\u0006X\u0087\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0004\u001a\u0004\u0018\u00010\u00038\u0006X\u0087\u0004¢\u0006\u0004\n\u0002\u0010\r¨\u0006\u001e"}, d2 = {"Lcom/urbanairship/android/layout/property/Border;", "", "radius", "", "strokeWidth", "strokeColor", "Lcom/urbanairship/android/layout/property/Color;", "cornerRadius", "Lcom/urbanairship/android/layout/property/Border$CornerRadius;", "(Ljava/lang/Integer;Ljava/lang/Integer;Lcom/urbanairship/android/layout/property/Color;Lcom/urbanairship/android/layout/property/Border$CornerRadius;)V", "innerRadius", "getInnerRadius", "()Ljava/lang/Integer;", "Ljava/lang/Integer;", "applyToClippable", "", "view", "Lcom/urbanairship/android/layout/widget/Clippable;", "toPxConverter", "Lkotlin/Function1;", "", "applyToShape", "", "shape", "Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;", "innerRadii", "", "radii", "Companion", "CornerRadius", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 public final class Border {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -92,10 +89,10 @@ public final class Border {
         if (fArrRadii == null || (num = this.strokeWidth) == null || num.intValue() <= 0) {
             return null;
         }
-        float fFloatValue = toPxConverter.invoke(this.strokeWidth).floatValue();
+        float fFloatValue = ((Number) toPxConverter.invoke(this.strokeWidth)).floatValue();
         int length = fArrRadii.length;
         for (int i = 0; i < length; i++) {
-            fArrRadii[i] = Math.max(BitmapDescriptorFactory.HUE_RED, fArrRadii[i] - fFloatValue);
+            fArrRadii[i] = Math.max(0.0f, fArrRadii[i] - fFloatValue);
         }
         return fArrRadii;
     }
@@ -116,7 +113,7 @@ public final class Border {
         int iIntValue = num.intValue();
         float[] fArr = new float[8];
         for (int i = 0; i < 8; i++) {
-            fArr[i] = toPxConverter.invoke(Integer.valueOf(iIntValue)).floatValue();
+            fArr[i] = ((Number) toPxConverter.invoke(Integer.valueOf(iIntValue))).floatValue();
         }
         return fArr;
     }
@@ -131,7 +128,7 @@ public final class Border {
         } else {
             Integer num = this.radius;
             if (num != null) {
-                shape.setAllCorners(0, toPxConverter.invoke(num).intValue());
+                shape.setAllCorners(0, ((Number) toPxConverter.invoke(num)).intValue());
             }
         }
         return (this.radius == null && this.cornerRadius == null) ? false : true;
@@ -154,11 +151,11 @@ public final class Border {
         }
         Integer num = this.radius;
         if (num != null) {
-            view.setClipPathBorderRadius(toPxConverter.invoke(num).floatValue());
+            view.setClipPathBorderRadius(((Number) toPxConverter.invoke(num)).floatValue());
         }
     }
 
-    @Metadata(m1835d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\r\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0014\n\u0002\u0010\u0007\n\u0002\b\u0003\u0018\u0000 \u001b2\u00020\u0001:\u0001\u001bB-\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0003\u0012\b\u0010\u0005\u001a\u0004\u0018\u00010\u0003\u0012\b\u0010\u0006\u001a\u0004\u0018\u00010\u0003¢\u0006\u0002\u0010\u0007J)\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u00132\u0012\u0010\u0014\u001a\u000e\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u00030\u0015H\u0000¢\u0006\u0002\b\u0016J!\u0010\u0017\u001a\u00020\u00182\u0012\u0010\u0014\u001a\u000e\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u00190\u0015H\u0000¢\u0006\u0002\b\u001aR\u0015\u0010\u0005\u001a\u0004\u0018\u00010\u0003¢\u0006\n\n\u0002\u0010\n\u001a\u0004\b\b\u0010\tR\u0015\u0010\u0006\u001a\u0004\u0018\u00010\u0003¢\u0006\n\n\u0002\u0010\n\u001a\u0004\b\u000b\u0010\tR\u0016\u0010\f\u001a\u0004\u0018\u00010\u00038@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b\r\u0010\tR\u0015\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\n\n\u0002\u0010\n\u001a\u0004\b\u000e\u0010\tR\u0015\u0010\u0004\u001a\u0004\u0018\u00010\u0003¢\u0006\n\n\u0002\u0010\n\u001a\u0004\b\u000f\u0010\t¨\u0006\u001c"}, m1836d2 = {"Lcom/urbanairship/android/layout/property/Border$CornerRadius;", "", "topLeft", "", "topRight", "bottomLeft", "bottomRight", "(Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;)V", "getBottomLeft", "()Ljava/lang/Integer;", "Ljava/lang/Integer;", "getBottomRight", "maxCornerRadius", "getMaxCornerRadius$urbanairship_layout_release", "getTopLeft", "getTopRight", "applyToShape", "", "shape", "Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;", "toPxConverter", "Lkotlin/Function1;", "applyToShape$urbanairship_layout_release", "getRadii", "", "", "getRadii$urbanairship_layout_release", "Companion", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\r\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0014\n\u0002\u0010\u0007\n\u0002\b\u0003\u0018\u0000 \u001b2\u00020\u0001:\u0001\u001bB-\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0003\u0012\b\u0010\u0005\u001a\u0004\u0018\u00010\u0003\u0012\b\u0010\u0006\u001a\u0004\u0018\u00010\u0003¢\u0006\u0002\u0010\u0007J)\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u00132\u0012\u0010\u0014\u001a\u000e\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u00030\u0015H\u0000¢\u0006\u0002\b\u0016J!\u0010\u0017\u001a\u00020\u00182\u0012\u0010\u0014\u001a\u000e\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u00190\u0015H\u0000¢\u0006\u0002\b\u001aR\u0015\u0010\u0005\u001a\u0004\u0018\u00010\u0003¢\u0006\n\n\u0002\u0010\n\u001a\u0004\b\b\u0010\tR\u0015\u0010\u0006\u001a\u0004\u0018\u00010\u0003¢\u0006\n\n\u0002\u0010\n\u001a\u0004\b\u000b\u0010\tR\u0016\u0010\f\u001a\u0004\u0018\u00010\u00038@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b\r\u0010\tR\u0015\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\n\n\u0002\u0010\n\u001a\u0004\b\u000e\u0010\tR\u0015\u0010\u0004\u001a\u0004\u0018\u00010\u0003¢\u0006\n\n\u0002\u0010\n\u001a\u0004\b\u000f\u0010\t¨\u0006\u001c"}, d2 = {"Lcom/urbanairship/android/layout/property/Border$CornerRadius;", "", "topLeft", "", "topRight", "bottomLeft", "bottomRight", "(Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/Integer;)V", "getBottomLeft", "()Ljava/lang/Integer;", "Ljava/lang/Integer;", "getBottomRight", "maxCornerRadius", "getMaxCornerRadius$urbanairship_layout_release", "getTopLeft", "getTopRight", "applyToShape", "", "shape", "Lcom/google/android/material/shape/ShapeAppearanceModel$Builder;", "toPxConverter", "Lkotlin/Function1;", "applyToShape$urbanairship_layout_release", "getRadii", "", "", "getRadii$urbanairship_layout_release", "Companion", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     @SourceDebugExtension({"SMAP\nBorder.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Border.kt\ncom/urbanairship/android/layout/property/Border$CornerRadius\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 3 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,159:1\n1#2:160\n1#2:171\n1603#3,9:161\n1855#3:170\n1856#3:172\n1612#3:173\n*S KotlinDebug\n*F\n+ 1 Border.kt\ncom/urbanairship/android/layout/property/Border$CornerRadius\n*L\n142#1:171\n142#1:161,9\n142#1:170\n142#1:172\n142#1:173\n*E\n"})
     public static final class CornerRadius {
 
@@ -197,7 +194,7 @@ public final class Border {
             return this.bottomRight;
         }
 
-        @Metadata(m1835d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0080\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000bR\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\f"}, m1836d2 = {"Lcom/urbanairship/android/layout/property/Border$CornerRadius$Companion;", "", "()V", "BOTTOM_LEFT", "", "BOTTOM_RIGHT", "TOP_LEFT", "TOP_RIGHT", "fromJson", "Lcom/urbanairship/android/layout/property/Border$CornerRadius;", "value", "Lcom/urbanairship/json/JsonValue;", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0080\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000bR\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\f"}, d2 = {"Lcom/urbanairship/android/layout/property/Border$CornerRadius$Companion;", "", "()V", "BOTTOM_LEFT", "", "BOTTOM_RIGHT", "TOP_LEFT", "TOP_RIGHT", "fromJson", "Lcom/urbanairship/android/layout/property/Border$CornerRadius;", "value", "Lcom/urbanairship/json/JsonValue;", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         @SourceDebugExtension({"SMAP\nBorder.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Border.kt\ncom/urbanairship/android/layout/property/Border$CornerRadius$Companion\n+ 2 JsonExtensions.kt\ncom/urbanairship/json/JsonExtensionsKt\n*L\n1#1,159:1\n79#2,16:160\n79#2,16:176\n79#2,16:192\n79#2,16:208\n*S KotlinDebug\n*F\n+ 1 Border.kt\ncom/urbanairship/android/layout/property/Border$CornerRadius$Companion\n*L\n105#1:160,16\n106#1:176,16\n107#1:192,16\n108#1:208,16\n*E\n"})
         public static final class Companion {
             public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
@@ -207,144 +204,145 @@ public final class Border {
             private Companion() {
             }
 
+            /* JADX INFO: Thrown type has an unknown type hierarchy: com.urbanairship.json.JsonException */
             @NotNull
             public final CornerRadius fromJson(@NotNull JsonValue value) throws JsonException {
-                Integer numValueOf;
-                Integer numValueOf2;
-                Integer numValueOf3;
-                Integer numValueOf4;
+                Integer jsonValue;
+                Integer jsonValue2;
+                Integer jsonValue3;
+                Integer jsonValue4;
                 Intrinsics.checkNotNullParameter(value, "value");
                 JsonMap jsonMapRequireMap = value.requireMap();
                 Intrinsics.checkNotNullExpressionValue(jsonMapRequireMap, "requireMap(...)");
-                JsonValue jsonValue = jsonMapRequireMap.get("top_left");
+                JsonValue jsonValue5 = jsonMapRequireMap.get("top_left");
                 Integer num = null;
-                if (jsonValue == null) {
-                    numValueOf = null;
+                if (jsonValue5 == null) {
+                    jsonValue = null;
                 } else {
                     KClass orCreateKotlinClass = Reflection.getOrCreateKotlinClass(Integer.class);
                     if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(String.class)) || Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
-                        numValueOf = (Integer) jsonValue.optString();
+                        jsonValue = (Integer) jsonValue5.optString();
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
-                        numValueOf = (Integer) Boolean.valueOf(jsonValue.getBoolean(false));
+                        jsonValue = (Integer) Boolean.valueOf(jsonValue5.getBoolean(false));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
-                        numValueOf = (Integer) Long.valueOf(jsonValue.getLong(0L));
+                        jsonValue = (Integer) Long.valueOf(jsonValue5.getLong(0L));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                        numValueOf = (Integer) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue.getLong(0L)));
+                        jsonValue = (Integer) ULong.box-impl(ULong.constructor-impl(jsonValue5.getLong(0L)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        numValueOf = (Integer) Double.valueOf(jsonValue.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        jsonValue = (Integer) Double.valueOf(jsonValue5.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                        numValueOf = (Integer) Float.valueOf(jsonValue.getFloat(BitmapDescriptorFactory.HUE_RED));
+                        jsonValue = (Integer) Float.valueOf(jsonValue5.getFloat(0.0f));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class)) || Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.TYPE))) {
-                        numValueOf = Integer.valueOf(jsonValue.getInt(0));
+                        jsonValue = Integer.valueOf(jsonValue5.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                        numValueOf = (Integer) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue.getInt(0)));
+                        jsonValue = (Integer) UInt.box-impl(UInt.constructor-impl(jsonValue5.getInt(0)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                        numValueOf = (Integer) jsonValue.optList();
+                        jsonValue = (Integer) jsonValue5.optList();
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                        numValueOf = (Integer) jsonValue.optMap();
+                        jsonValue = (Integer) jsonValue5.optMap();
                     } else {
                         if (!Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                            throw new JsonException("Invalid type '" + Integer.class.getSimpleName() + "' for field 'top_left" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Invalid type '" + Integer.class.getSimpleName() + "' for field 'top_left'");
                         }
-                        numValueOf = (Integer) jsonValue.toJsonValue();
+                        jsonValue = jsonValue5.toJsonValue();
                     }
                 }
-                JsonValue jsonValue2 = jsonMapRequireMap.get("top_right");
-                if (jsonValue2 == null) {
-                    numValueOf2 = null;
+                JsonValue jsonValue6 = jsonMapRequireMap.get("top_right");
+                if (jsonValue6 == null) {
+                    jsonValue2 = null;
                 } else {
                     KClass orCreateKotlinClass2 = Reflection.getOrCreateKotlinClass(Integer.class);
                     if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(String.class)) || Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
-                        numValueOf2 = (Integer) jsonValue2.optString();
+                        jsonValue2 = (Integer) jsonValue6.optString();
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
-                        numValueOf2 = (Integer) Boolean.valueOf(jsonValue2.getBoolean(false));
+                        jsonValue2 = (Integer) Boolean.valueOf(jsonValue6.getBoolean(false));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
-                        numValueOf2 = (Integer) Long.valueOf(jsonValue2.getLong(0L));
+                        jsonValue2 = (Integer) Long.valueOf(jsonValue6.getLong(0L));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                        numValueOf2 = (Integer) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue2.getLong(0L)));
+                        jsonValue2 = (Integer) ULong.box-impl(ULong.constructor-impl(jsonValue6.getLong(0L)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        numValueOf2 = (Integer) Double.valueOf(jsonValue2.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        jsonValue2 = (Integer) Double.valueOf(jsonValue6.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                        numValueOf2 = (Integer) Float.valueOf(jsonValue2.getFloat(BitmapDescriptorFactory.HUE_RED));
+                        jsonValue2 = (Integer) Float.valueOf(jsonValue6.getFloat(0.0f));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class)) || Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.TYPE))) {
-                        numValueOf2 = Integer.valueOf(jsonValue2.getInt(0));
+                        jsonValue2 = Integer.valueOf(jsonValue6.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                        numValueOf2 = (Integer) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue2.getInt(0)));
+                        jsonValue2 = (Integer) UInt.box-impl(UInt.constructor-impl(jsonValue6.getInt(0)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                        numValueOf2 = (Integer) jsonValue2.optList();
+                        jsonValue2 = (Integer) jsonValue6.optList();
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                        numValueOf2 = (Integer) jsonValue2.optMap();
+                        jsonValue2 = (Integer) jsonValue6.optMap();
                     } else {
                         if (!Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                            throw new JsonException("Invalid type '" + Integer.class.getSimpleName() + "' for field 'top_right" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Invalid type '" + Integer.class.getSimpleName() + "' for field 'top_right'");
                         }
-                        numValueOf2 = (Integer) jsonValue2.toJsonValue();
+                        jsonValue2 = jsonValue6.toJsonValue();
                     }
                 }
-                JsonValue jsonValue3 = jsonMapRequireMap.get("bottom_left");
-                if (jsonValue3 == null) {
-                    numValueOf3 = null;
+                JsonValue jsonValue7 = jsonMapRequireMap.get("bottom_left");
+                if (jsonValue7 == null) {
+                    jsonValue3 = null;
                 } else {
                     KClass orCreateKotlinClass3 = Reflection.getOrCreateKotlinClass(Integer.class);
                     if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(String.class)) || Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
-                        numValueOf3 = (Integer) jsonValue3.optString();
+                        jsonValue3 = (Integer) jsonValue7.optString();
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
-                        numValueOf3 = (Integer) Boolean.valueOf(jsonValue3.getBoolean(false));
+                        jsonValue3 = (Integer) Boolean.valueOf(jsonValue7.getBoolean(false));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
-                        numValueOf3 = (Integer) Long.valueOf(jsonValue3.getLong(0L));
+                        jsonValue3 = (Integer) Long.valueOf(jsonValue7.getLong(0L));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                        numValueOf3 = (Integer) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue3.getLong(0L)));
+                        jsonValue3 = (Integer) ULong.box-impl(ULong.constructor-impl(jsonValue7.getLong(0L)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        numValueOf3 = (Integer) Double.valueOf(jsonValue3.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        jsonValue3 = (Integer) Double.valueOf(jsonValue7.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                        numValueOf3 = (Integer) Float.valueOf(jsonValue3.getFloat(BitmapDescriptorFactory.HUE_RED));
+                        jsonValue3 = (Integer) Float.valueOf(jsonValue7.getFloat(0.0f));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.class)) || Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.TYPE))) {
-                        numValueOf3 = Integer.valueOf(jsonValue3.getInt(0));
+                        jsonValue3 = Integer.valueOf(jsonValue7.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                        numValueOf3 = (Integer) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue3.getInt(0)));
+                        jsonValue3 = (Integer) UInt.box-impl(UInt.constructor-impl(jsonValue7.getInt(0)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                        numValueOf3 = (Integer) jsonValue3.optList();
+                        jsonValue3 = (Integer) jsonValue7.optList();
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                        numValueOf3 = (Integer) jsonValue3.optMap();
+                        jsonValue3 = (Integer) jsonValue7.optMap();
                     } else {
                         if (!Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                            throw new JsonException("Invalid type '" + Integer.class.getSimpleName() + "' for field 'bottom_left" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Invalid type '" + Integer.class.getSimpleName() + "' for field 'bottom_left'");
                         }
-                        numValueOf3 = (Integer) jsonValue3.toJsonValue();
+                        jsonValue3 = jsonValue7.toJsonValue();
                     }
                 }
-                JsonValue jsonValue4 = jsonMapRequireMap.get("bottom_right");
-                if (jsonValue4 != null) {
+                JsonValue jsonValue8 = jsonMapRequireMap.get("bottom_right");
+                if (jsonValue8 != null) {
                     KClass orCreateKotlinClass4 = Reflection.getOrCreateKotlinClass(Integer.class);
                     if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(String.class)) || Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
-                        numValueOf4 = (Integer) jsonValue4.optString();
+                        jsonValue4 = (Integer) jsonValue8.optString();
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
-                        numValueOf4 = (Integer) Boolean.valueOf(jsonValue4.getBoolean(false));
+                        jsonValue4 = (Integer) Boolean.valueOf(jsonValue8.getBoolean(false));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
-                        numValueOf4 = (Integer) Long.valueOf(jsonValue4.getLong(0L));
+                        jsonValue4 = (Integer) Long.valueOf(jsonValue8.getLong(0L));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                        numValueOf4 = (Integer) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue4.getLong(0L)));
+                        jsonValue4 = (Integer) ULong.box-impl(ULong.constructor-impl(jsonValue8.getLong(0L)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        numValueOf4 = (Integer) Double.valueOf(jsonValue4.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        jsonValue4 = (Integer) Double.valueOf(jsonValue8.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                        numValueOf4 = (Integer) Float.valueOf(jsonValue4.getFloat(BitmapDescriptorFactory.HUE_RED));
+                        jsonValue4 = (Integer) Float.valueOf(jsonValue8.getFloat(0.0f));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.class)) || Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.TYPE))) {
-                        numValueOf4 = Integer.valueOf(jsonValue4.getInt(0));
+                        jsonValue4 = Integer.valueOf(jsonValue8.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                        numValueOf4 = (Integer) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue4.getInt(0)));
+                        jsonValue4 = (Integer) UInt.box-impl(UInt.constructor-impl(jsonValue8.getInt(0)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                        numValueOf4 = (Integer) jsonValue4.optList();
+                        jsonValue4 = (Integer) jsonValue8.optList();
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                        numValueOf4 = (Integer) jsonValue4.optMap();
+                        jsonValue4 = (Integer) jsonValue8.optMap();
                     } else {
                         if (!Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                            throw new JsonException("Invalid type '" + Integer.class.getSimpleName() + "' for field 'bottom_right" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Invalid type '" + Integer.class.getSimpleName() + "' for field 'bottom_right'");
                         }
-                        numValueOf4 = (Integer) jsonValue4.toJsonValue();
+                        jsonValue4 = jsonValue8.toJsonValue();
                     }
-                    num = numValueOf4;
+                    num = jsonValue4;
                 }
-                return new CornerRadius(numValueOf, numValueOf2, numValueOf3, num);
+                return new CornerRadius(jsonValue, jsonValue2, jsonValue3, num);
             }
         }
 
@@ -353,19 +351,19 @@ public final class Border {
             Intrinsics.checkNotNullParameter(toPxConverter, "toPxConverter");
             Integer num = this.topLeft;
             if (num != null) {
-                shape.setTopLeftCornerSize(toPxConverter.invoke(Integer.valueOf(num.intValue())).intValue());
+                shape.setTopLeftCornerSize(((Number) toPxConverter.invoke(Integer.valueOf(num.intValue()))).intValue());
             }
             Integer num2 = this.topRight;
             if (num2 != null) {
-                shape.setTopRightCornerSize(toPxConverter.invoke(Integer.valueOf(num2.intValue())).intValue());
+                shape.setTopRightCornerSize(((Number) toPxConverter.invoke(Integer.valueOf(num2.intValue()))).intValue());
             }
             Integer num3 = this.bottomLeft;
             if (num3 != null) {
-                shape.setBottomLeftCornerSize(toPxConverter.invoke(Integer.valueOf(num3.intValue())).intValue());
+                shape.setBottomLeftCornerSize(((Number) toPxConverter.invoke(Integer.valueOf(num3.intValue()))).intValue());
             }
             Integer num4 = this.bottomRight;
             if (num4 != null) {
-                shape.setBottomRightCornerSize(toPxConverter.invoke(Integer.valueOf(num4.intValue())).intValue());
+                shape.setBottomRightCornerSize(((Number) toPxConverter.invoke(Integer.valueOf(num4.intValue()))).intValue());
             }
         }
 
@@ -379,7 +377,6 @@ public final class Border {
                     super(2);
                 }
 
-                @Override // kotlin.jvm.functions.Function2
                 public /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
                     invoke((Integer) obj, ((Number) obj2).intValue());
                     return Unit.INSTANCE;
@@ -404,18 +401,18 @@ public final class Border {
 
         @Nullable
         public final Integer getMaxCornerRadius$urbanairship_layout_release() {
-            List<Integer> listListOf = CollectionsKt.listOf((Object[]) new Integer[]{this.topLeft, this.topRight, this.bottomLeft, this.bottomRight});
+            List<Integer> listListOf = CollectionsKt.listOf(new Integer[]{this.topLeft, this.topRight, this.bottomLeft, this.bottomRight});
             ArrayList arrayList = new ArrayList();
             for (Integer num : listListOf) {
                 if (num != null) {
                     arrayList.add(num);
                 }
             }
-            return (Integer) CollectionsKt.maxOrNull((Iterable) arrayList);
+            return (Integer) CollectionsKt.maxOrNull(arrayList);
         }
     }
 
-    @Metadata(m1835d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0010\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006H\u0007¨\u0006\u0007"}, m1836d2 = {"Lcom/urbanairship/android/layout/property/Border$Companion;", "", "()V", "fromJson", "Lcom/urbanairship/android/layout/property/Border;", "json", "Lcom/urbanairship/json/JsonMap;", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0010\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006H\u0007¨\u0006\u0007"}, d2 = {"Lcom/urbanairship/android/layout/property/Border$Companion;", "", "()V", "fromJson", "Lcom/urbanairship/android/layout/property/Border;", "json", "Lcom/urbanairship/json/JsonMap;", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     @SourceDebugExtension({"SMAP\nBorder.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Border.kt\ncom/urbanairship/android/layout/property/Border$Companion\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,159:1\n1#2:160\n*E\n"})
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {

@@ -9,10 +9,9 @@ import com.airbnb.lottie.model.layer.BaseLayer;
 import com.airbnb.lottie.value.Keyframe;
 import com.airbnb.lottie.value.LottieValueCallback;
 import com.airbnb.lottie.value.ScaleXY;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.Collections;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class TransformKeyframeAnimation {
     private BaseKeyframeAnimation anchorPoint;
     private final boolean autoOrient;
@@ -178,7 +177,7 @@ public class TransformKeyframeAnimation {
         BaseKeyframeAnimation baseKeyframeAnimation = this.position;
         if (baseKeyframeAnimation != null && (pointF2 = (PointF) baseKeyframeAnimation.getValue()) != null) {
             float f = pointF2.x;
-            if (f != BitmapDescriptorFactory.HUE_RED || pointF2.y != BitmapDescriptorFactory.HUE_RED) {
+            if (f != 0.0f || pointF2.y != 0.0f) {
                 this.matrix.preTranslate(f, pointF2.y);
             }
         }
@@ -190,7 +189,7 @@ public class TransformKeyframeAnimation {
                 } else {
                     floatValue = ((FloatKeyframeAnimation) baseKeyframeAnimation2).getFloatValue();
                 }
-                if (floatValue != BitmapDescriptorFactory.HUE_RED) {
+                if (floatValue != 0.0f) {
                     this.matrix.preRotate(floatValue);
                 }
             }
@@ -246,7 +245,7 @@ public class TransformKeyframeAnimation {
         BaseKeyframeAnimation baseKeyframeAnimation4 = this.anchorPoint;
         if (baseKeyframeAnimation4 != null && (pointF = (PointF) baseKeyframeAnimation4.getValue()) != null) {
             float f5 = pointF.x;
-            if (f5 != BitmapDescriptorFactory.HUE_RED || pointF.y != BitmapDescriptorFactory.HUE_RED) {
+            if (f5 != 0.0f || pointF.y != 0.0f) {
                 this.matrix.preTranslate(-f5, -pointF.y);
             }
         }
@@ -277,14 +276,7 @@ public class TransformKeyframeAnimation {
             float fFloatValue = ((Float) baseKeyframeAnimation3.getValue()).floatValue();
             BaseKeyframeAnimation baseKeyframeAnimation4 = this.anchorPoint;
             PointF pointF2 = baseKeyframeAnimation4 != null ? (PointF) baseKeyframeAnimation4.getValue() : null;
-            Matrix matrix = this.matrix;
-            float f2 = fFloatValue * f;
-            float f3 = BitmapDescriptorFactory.HUE_RED;
-            float f4 = pointF2 == null ? 0.0f : pointF2.x;
-            if (pointF2 != null) {
-                f3 = pointF2.y;
-            }
-            matrix.preRotate(f2, f4, f3);
+            this.matrix.preRotate(fFloatValue * f, pointF2 == null ? 0.0f : pointF2.x, pointF2 != null ? pointF2.y : 0.0f);
         }
         return this.matrix;
     }
@@ -334,7 +326,7 @@ public class TransformKeyframeAnimation {
         if (t == LottieProperty.TRANSFORM_ROTATION) {
             BaseKeyframeAnimation baseKeyframeAnimation6 = this.rotation;
             if (baseKeyframeAnimation6 == null) {
-                this.rotation = new ValueCallbackKeyframeAnimation(lottieValueCallback, Float.valueOf(BitmapDescriptorFactory.HUE_RED));
+                this.rotation = new ValueCallbackKeyframeAnimation(lottieValueCallback, Float.valueOf(0.0f));
                 return true;
             }
             baseKeyframeAnimation6.setValueCallback(lottieValueCallback);
@@ -369,7 +361,7 @@ public class TransformKeyframeAnimation {
         }
         if (t == LottieProperty.TRANSFORM_SKEW) {
             if (this.skew == null) {
-                this.skew = new FloatKeyframeAnimation(Collections.singletonList(new Keyframe(Float.valueOf(BitmapDescriptorFactory.HUE_RED))));
+                this.skew = new FloatKeyframeAnimation(Collections.singletonList(new Keyframe(Float.valueOf(0.0f))));
             }
             this.skew.setValueCallback(lottieValueCallback);
             return true;
@@ -378,7 +370,7 @@ public class TransformKeyframeAnimation {
             return false;
         }
         if (this.skewAngle == null) {
-            this.skewAngle = new FloatKeyframeAnimation(Collections.singletonList(new Keyframe(Float.valueOf(BitmapDescriptorFactory.HUE_RED))));
+            this.skewAngle = new FloatKeyframeAnimation(Collections.singletonList(new Keyframe(Float.valueOf(0.0f))));
         }
         this.skewAngle.setValueCallback(lottieValueCallback);
         return true;

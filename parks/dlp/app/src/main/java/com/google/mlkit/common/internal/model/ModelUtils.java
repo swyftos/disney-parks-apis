@@ -12,6 +12,7 @@ import com.google.android.gms.common.internal.Preconditions;
 import com.google.android.gms.internal.mlkit_common.zzh;
 import com.google.android.gms.internal.mlkit_common.zzi;
 import com.google.android.gms.internal.mlkit_common.zzu;
+import com.google.common.primitives.UnsignedBytes;
 import com.google.mlkit.common.model.LocalModel;
 import com.google.mlkit.common.sdkinternal.MlKitContext;
 import com.google.mlkit.common.sdkinternal.SharedPrefManager;
@@ -24,7 +25,7 @@ import java.security.NoSuchAlgorithmException;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @KeepForSdk
 @WorkerThread
 public class ModelUtils {
@@ -96,7 +97,7 @@ public class ModelUtils {
                     throw th2;
                 }
             } catch (IOException e2) {
-                zza.m1444e("ModelUtils", "Failed to open model file", e2);
+                zza.e("ModelUtils", "Failed to open model file", e2);
                 return null;
             }
         } else if (absoluteFilePath != null) {
@@ -106,7 +107,7 @@ public class ModelUtils {
             length = new File(absoluteFilePath).length();
         } else {
             if (uri == null) {
-                zza.m1443e("ModelUtils", "Local model doesn't have any valid path.");
+                zza.e("ModelUtils", "Local model doesn't have any valid path.");
                 return null;
             }
             try {
@@ -125,7 +126,7 @@ public class ModelUtils {
                     throw th4;
                 }
             } catch (IOException e3) {
-                zza.m1444e("ModelUtils", "Failed to open model file", e3);
+                zza.e("ModelUtils", "Failed to open model file", e3);
                 return null;
             }
         }
@@ -153,29 +154,29 @@ public class ModelUtils {
                 try {
                     try {
                         strZzc = zzc(inputStreamZzb);
-                    } catch (Throwable th6) {
-                        th = th6;
-                        inputStream = inputStreamZzb;
-                        if (inputStream != null) {
+                    } catch (IOException e4) {
+                        e = e4;
+                        zza.e("ModelUtils", "Failed to open model file", e);
+                        if (inputStreamZzb != null) {
                             try {
-                                inputStream.close();
-                            } catch (IOException e4) {
-                                zza.m1444e("ModelUtils", "Failed to close model file", e4);
+                                inputStreamZzb.close();
+                            } catch (IOException e5) {
+                                zza.e("ModelUtils", "Failed to close model file", e5);
                             }
                         }
-                        throw th;
+                        return null;
                     }
-                } catch (IOException e5) {
-                    e = e5;
-                    zza.m1444e("ModelUtils", "Failed to open model file", e);
-                    if (inputStreamZzb != null) {
+                } catch (Throwable th6) {
+                    th = th6;
+                    inputStream = inputStreamZzb;
+                    if (inputStream != null) {
                         try {
-                            inputStreamZzb.close();
+                            inputStream.close();
                         } catch (IOException e6) {
-                            zza.m1444e("ModelUtils", "Failed to close model file", e6);
+                            zza.e("ModelUtils", "Failed to close model file", e6);
                         }
                     }
-                    return null;
+                    throw th;
                 }
             } else {
                 strZzc = null;
@@ -188,7 +189,7 @@ public class ModelUtils {
                 try {
                     inputStreamZzb.close();
                 } catch (IOException e7) {
-                    zza.m1444e("ModelUtils", "Failed to close model file", e7);
+                    zza.e("ModelUtils", "Failed to close model file", e7);
                 }
             }
             return modelLoggingInfoZza;
@@ -222,7 +223,7 @@ public class ModelUtils {
                 throw th;
             }
         } catch (IOException e) {
-            zza.m1443e("ModelUtils", "Failed to create FileInputStream for model: ".concat(e.toString()));
+            zza.e("ModelUtils", "Failed to create FileInputStream for model: ".concat(e.toString()));
             return null;
         }
     }
@@ -240,7 +241,7 @@ public class ModelUtils {
         byte[] bArr;
         String strValueOf = String.valueOf(str);
         GmsLogger gmsLogger = zza;
-        gmsLogger.m1441d("ModelUtils", "Manifest file path: ".concat(strValueOf));
+        gmsLogger.d("ModelUtils", "Manifest file path: ".concat(strValueOf));
         if (z) {
             try {
                 InputStream inputStreamOpen = context.getAssets().open(str);
@@ -248,7 +249,7 @@ public class ModelUtils {
                     inputStreamOpen.close();
                 }
             } catch (IOException unused) {
-                zza.m1443e("ModelUtils", "Manifest file does not exist.");
+                zza.e("ModelUtils", "Manifest file does not exist.");
                 return null;
             }
         }
@@ -275,18 +276,18 @@ public class ModelUtils {
                 }
             }
             String str2 = new String(bArr, "UTF-8");
-            gmsLogger.m1441d("ModelUtils", "Json string from the manifest file: " + str2);
+            gmsLogger.d("ModelUtils", "Json string from the manifest file: " + str2);
             JSONObject jSONObject = new JSONObject(str2);
             return new AutoValue_ModelUtils_AutoMLManifest(jSONObject.getString("modelType"), jSONObject.getString("modelFile"), jSONObject.getString("labelsFile"));
         } catch (IOException | JSONException e) {
-            zza.m1444e("ModelUtils", "Error parsing the manifest file.", e);
+            zza.e("ModelUtils", "Error parsing the manifest file.", e);
             return null;
         }
     }
 
     public static boolean zza(@NonNull File file, @NonNull String str) {
         String sha256 = getSHA256(file);
-        zza.m1441d("ModelUtils", "Calculated hash value is: ".concat(String.valueOf(sha256)));
+        zza.d("ModelUtils", "Calculated hash value is: ".concat(String.valueOf(sha256)));
         return str.equals(sha256);
     }
 
@@ -295,7 +296,7 @@ public class ModelUtils {
         if (manifestFile != null) {
             return new File(new File(str).getParent(), manifestFile.getModelFile()).toString();
         }
-        zza.m1443e("ModelUtils", "Failed to parse manifest file.");
+        zza.e("ModelUtils", "Failed to parse manifest file.");
         return null;
     }
 
@@ -314,7 +315,7 @@ public class ModelUtils {
             byte[] bArrDigest = messageDigest.digest();
             StringBuilder sb = new StringBuilder();
             for (byte b : bArrDigest) {
-                String hexString = Integer.toHexString(b & 255);
+                String hexString = Integer.toHexString(b & UnsignedBytes.MAX_VALUE);
                 if (hexString.length() == 1) {
                     sb.append('0');
                 }
@@ -322,10 +323,10 @@ public class ModelUtils {
             }
             return sb.toString();
         } catch (IOException unused) {
-            zza.m1443e("ModelUtils", "Failed to read model file");
+            zza.e("ModelUtils", "Failed to read model file");
             return null;
         } catch (NoSuchAlgorithmException unused2) {
-            zza.m1443e("ModelUtils", "Do not have SHA-256 algorithm");
+            zza.e("ModelUtils", "Do not have SHA-256 algorithm");
             return null;
         }
     }

@@ -8,14 +8,12 @@ import org.bouncycastle.crypto.engines.DSTU7624Engine;
 import org.bouncycastle.crypto.params.KeyParameter;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class DSTU7624Mac implements Mac {
     private int blockSize;
     private byte[] buf;
     private int bufOff;
-
-    /* JADX INFO: renamed from: c */
-    private byte[] f4442c;
+    private byte[] c;
     private byte[] cTemp;
     private DSTU7624Engine engine;
     private boolean initCalled = false;
@@ -27,15 +25,15 @@ public class DSTU7624Mac implements Mac {
         int i3 = i / 8;
         this.blockSize = i3;
         this.macSize = i2 / 8;
-        this.f4442c = new byte[i3];
+        this.c = new byte[i3];
         this.kDelta = new byte[i3];
         this.cTemp = new byte[i3];
         this.buf = new byte[i3];
     }
 
     private void processBlock(byte[] bArr, int i) {
-        xor(this.f4442c, 0, bArr, i, this.cTemp);
-        this.engine.processBlock(this.cTemp, 0, this.f4442c, 0);
+        xor(this.c, 0, bArr, i, this.cTemp);
+        this.engine.processBlock(this.cTemp, 0, this.c, 0);
     }
 
     private void xor(byte[] bArr, int i, byte[] bArr2, int i2, byte[] bArr3) {
@@ -56,16 +54,16 @@ public class DSTU7624Mac implements Mac {
         if (i2 % bArr2.length != 0) {
             throw new DataLengthException("input must be a multiple of blocksize");
         }
-        xor(this.f4442c, 0, bArr2, 0, this.cTemp);
-        xor(this.cTemp, 0, this.kDelta, 0, this.f4442c);
+        xor(this.c, 0, bArr2, 0, this.cTemp);
+        xor(this.cTemp, 0, this.kDelta, 0, this.c);
         DSTU7624Engine dSTU7624Engine = this.engine;
-        byte[] bArr3 = this.f4442c;
+        byte[] bArr3 = this.c;
         dSTU7624Engine.processBlock(bArr3, 0, bArr3, 0);
         int i3 = this.macSize;
         if (i3 + i > bArr.length) {
             throw new OutputLengthException("output buffer too short");
         }
-        System.arraycopy(this.f4442c, 0, bArr, i, i3);
+        System.arraycopy(this.c, 0, bArr, i, i3);
         reset();
         return this.macSize;
     }
@@ -92,7 +90,7 @@ public class DSTU7624Mac implements Mac {
 
     @Override // org.bouncycastle.crypto.Mac
     public void reset() {
-        Arrays.fill(this.f4442c, (byte) 0);
+        Arrays.fill(this.c, (byte) 0);
         Arrays.fill(this.cTemp, (byte) 0);
         Arrays.fill(this.kDelta, (byte) 0);
         Arrays.fill(this.buf, (byte) 0);

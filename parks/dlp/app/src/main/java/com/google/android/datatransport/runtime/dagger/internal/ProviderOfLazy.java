@@ -3,7 +3,7 @@ package com.google.android.datatransport.runtime.dagger.internal;
 import com.google.android.datatransport.runtime.dagger.Lazy;
 import javax.inject.Provider;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class ProviderOfLazy<T> implements Provider<Lazy<T>> {
     private final Provider provider;
 
@@ -11,8 +11,8 @@ public final class ProviderOfLazy<T> implements Provider<Lazy<T>> {
         this.provider = provider;
     }
 
-    @Override // javax.inject.Provider
-    public Lazy<T> get() {
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public Lazy<T> m1771get() {
         return DoubleCheck.lazy(this.provider);
     }
 

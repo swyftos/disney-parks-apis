@@ -15,10 +15,6 @@ import android.os.OperationCanceledException;
 import android.os.Parcel;
 import android.os.ParcelFileDescriptor;
 import android.text.TextUtils;
-import ch.qos.logback.classic.spi.CallerData;
-import ch.qos.logback.core.CoreConstants;
-import ch.qos.logback.core.joran.action.ActionConst;
-import com.google.common.base.Ascii;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.PrintStream;
@@ -30,7 +26,7 @@ import net.zetetic.database.sqlcipher.SQLiteDatabase;
 import net.zetetic.database.sqlcipher.SQLiteProgram;
 import net.zetetic.database.sqlcipher.SQLiteStatement;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class DatabaseUtils {
     public static final int STATEMENT_ABORT = 6;
     public static final int STATEMENT_ATTACH = 3;
@@ -71,7 +67,7 @@ public class DatabaseUtils {
             } else {
                 if (!(exc instanceof OperationCanceledException)) {
                     parcel.writeException(exc);
-                    Logger.m1917e("DatabaseUtils", "Writing exception to parcel", exc);
+                    Logger.e("DatabaseUtils", "Writing exception to parcel", exc);
                     return;
                 }
                 i2 = 11;
@@ -82,7 +78,7 @@ public class DatabaseUtils {
         parcel.writeInt(i2);
         parcel.writeString(exc.getMessage());
         if (z) {
-            Logger.m1917e("DatabaseUtils", "Writing exception to parcel", exc);
+            Logger.e("DatabaseUtils", "Writing exception to parcel", exc);
         }
     }
 
@@ -178,20 +174,20 @@ public class DatabaseUtils {
     }
 
     public static void appendEscapedSQLString(StringBuilder sb, String str) {
-        sb.append(CoreConstants.SINGLE_QUOTE_CHAR);
+        sb.append('\'');
         if (str.indexOf(39) != -1) {
             int length = str.length();
             for (int i = 0; i < length; i++) {
                 char cCharAt = str.charAt(i);
                 if (cCharAt == '\'') {
-                    sb.append(CoreConstants.SINGLE_QUOTE_CHAR);
+                    sb.append('\'');
                 }
                 sb.append(cCharAt);
             }
         } else {
             sb.append(str);
         }
-        sb.append(CoreConstants.SINGLE_QUOTE_CHAR);
+        sb.append('\'');
     }
 
     public static String sqlEscapeString(String str) {
@@ -202,7 +198,7 @@ public class DatabaseUtils {
 
     public static final void appendValueToSql(StringBuilder sb, Object obj) {
         if (obj == null) {
-            sb.append(ActionConst.NULL);
+            sb.append("NULL");
             return;
         }
         if (obj instanceof Boolean) {
@@ -249,7 +245,7 @@ public class DatabaseUtils {
             char[] cArr2 = DIGITS;
             cArr[i] = cArr2[(b & 240) >>> 4];
             i += 2;
-            cArr[i2] = cArr2[b & Ascii.f3531SI];
+            cArr[i2] = cArr2[b & 15];
         }
         return cArr;
     }
@@ -568,7 +564,7 @@ public class DatabaseUtils {
                     sb.append(string);
                     sb.append("'");
                     if (string2 == null) {
-                        sb2.append(CallerData.f188NA);
+                        sb2.append("?");
                     } else {
                         sb2.append("COALESCE(?, ");
                         sb2.append(string2);
@@ -620,7 +616,7 @@ public class DatabaseUtils {
                 this.mDb.setTransactionSuccessful();
                 return jExecuteInsert;
             } catch (SQLException e) {
-                Logger.m1917e("DatabaseUtils", "Error inserting " + contentValues + " into table  " + this.mTableName, e);
+                Logger.e("DatabaseUtils", "Error inserting " + contentValues + " into table  " + this.mTableName, e);
                 return -1L;
             } finally {
                 this.mDb.endTransaction();
@@ -688,7 +684,7 @@ public class DatabaseUtils {
             try {
                 return sQLiteStatement.executeInsert();
             } catch (SQLException e) {
-                Logger.m1917e("DatabaseUtils", "Error executing InsertHelper with table " + this.mTableName, e);
+                Logger.e("DatabaseUtils", "Error executing InsertHelper with table " + this.mTableName, e);
                 return -1L;
             } finally {
                 this.mPreparedStatement = null;

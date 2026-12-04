@@ -1,6 +1,5 @@
 package com.google.common.primitives;
 
-import androidx.constraintlayout.core.motion.utils.TypedValues;
 import com.google.common.annotations.GwtCompatible;
 import com.google.common.annotations.GwtIncompatible;
 import com.google.common.base.Ascii;
@@ -15,9 +14,8 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.RandomAccess;
 import javax.annotation.CheckForNull;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible(emulated = true)
 public final class Ints extends IntsMethodsForWeb {
     public static final int BYTES = 4;
@@ -31,7 +29,7 @@ public final class Ints extends IntsMethodsForWeb {
     }
 
     public static int fromBytes(byte b, byte b2, byte b3, byte b4) {
-        return (b << Ascii.CAN) | ((b2 & 255) << 16) | ((b3 & 255) << 8) | (b4 & 255);
+        return (b << Ascii.CAN) | ((b2 & UnsignedBytes.MAX_VALUE) << 16) | ((b3 & UnsignedBytes.MAX_VALUE) << 8) | (b4 & UnsignedBytes.MAX_VALUE);
     }
 
     public static int hashCode(int i) {
@@ -80,7 +78,7 @@ public final class Ints extends IntsMethodsForWeb {
 
     public static int indexOf(int[] iArr, int[] iArr2) {
         Preconditions.checkNotNull(iArr, "array");
-        Preconditions.checkNotNull(iArr2, TypedValues.AttributesType.S_TARGET);
+        Preconditions.checkNotNull(iArr2, "target");
         if (iArr2.length == 0) {
             return 0;
         }
@@ -420,7 +418,7 @@ public final class Ints extends IntsMethodsForWeb {
         @Override // java.util.AbstractCollection
         public String toString() {
             StringBuilder sb = new StringBuilder(size() * 5);
-            sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+            sb.append('[');
             sb.append(this.array[this.start]);
             int i = this.start;
             while (true) {
@@ -429,7 +427,7 @@ public final class Ints extends IntsMethodsForWeb {
                     sb.append(", ");
                     sb.append(this.array[i]);
                 } else {
-                    sb.append(AbstractJsonLexerKt.END_LIST);
+                    sb.append(']');
                     return sb.toString();
                 }
             }

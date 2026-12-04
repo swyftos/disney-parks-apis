@@ -6,15 +6,14 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @JacksonAnnotation
 @Target({ElementType.TYPE})
 @Retention(RetentionPolicy.RUNTIME)
 public @interface JsonSerializableSchema {
     public static final String NO_VALUE = "##irrelevant";
 
-    /* JADX INFO: renamed from: id */
-    String m1817id() default "";
+    String id() default "";
 
     @Deprecated
     String schemaItemDefinition() default "##irrelevant";

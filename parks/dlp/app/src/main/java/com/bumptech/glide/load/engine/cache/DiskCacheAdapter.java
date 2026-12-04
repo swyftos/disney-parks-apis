@@ -3,7 +3,7 @@ package com.bumptech.glide.load.engine.cache;
 import com.bumptech.glide.load.Key;
 import java.io.File;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class DiskCacheAdapter implements DiskCache {
     @Override // com.bumptech.glide.load.engine.cache.DiskCache
     public void clear() {

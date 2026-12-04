@@ -10,7 +10,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class StreamEncoder implements Encoder<InputStream> {
     private final ArrayPool byteArrayPool;
 
@@ -66,11 +66,11 @@ public class StreamEncoder implements Encoder<InputStream> {
                 }
                 this.byteArrayPool.put(bArr);
                 return true;
-            } catch (IOException e2) {
-                e = e2;
+            } catch (Throwable th2) {
+                th = th2;
             }
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (IOException e2) {
+            e = e2;
         }
     }
 }

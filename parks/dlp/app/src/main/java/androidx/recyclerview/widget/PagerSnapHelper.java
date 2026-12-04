@@ -6,9 +6,8 @@ import android.util.DisplayMetrics;
 import android.view.View;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class PagerSnapHelper extends SnapHelper {
     private OrientationHelper mHorizontalHelper;
     private OrientationHelper mVerticalHelper;
@@ -104,7 +103,7 @@ public class PagerSnapHelper extends SnapHelper {
         if (!(layoutManager instanceof RecyclerView.SmoothScroller.ScrollVectorProvider) || (pointFComputeScrollVectorForPosition = ((RecyclerView.SmoothScroller.ScrollVectorProvider) layoutManager).computeScrollVectorForPosition(itemCount - 1)) == null) {
             return false;
         }
-        return pointFComputeScrollVectorForPosition.x < BitmapDescriptorFactory.HUE_RED || pointFComputeScrollVectorForPosition.y < BitmapDescriptorFactory.HUE_RED;
+        return pointFComputeScrollVectorForPosition.x < 0.0f || pointFComputeScrollVectorForPosition.y < 0.0f;
     }
 
     @Override // androidx.recyclerview.widget.SnapHelper

@@ -18,7 +18,7 @@ import java.util.regex.Pattern;
 import javax.net.ssl.HttpsURLConnection;
 import javax.net.ssl.SSLException;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class HttpUtils {
     public static final int CONNECT_TIMEOUT = 10000;
     public static final int READ_BUFFER_SIZE = 1024;

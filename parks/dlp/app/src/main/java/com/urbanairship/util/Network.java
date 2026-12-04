@@ -7,11 +7,10 @@ import android.telephony.TelephonyManager;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
-import androidx.autofill.HintConstants;
 import com.urbanairship.UALog;
 import com.urbanairship.UAirship;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class Network {
     private static Network SHARED = new Network();
@@ -26,20 +25,20 @@ public class Network {
             NetworkInfo activeNetworkInfo = connectivityManager.getActiveNetworkInfo();
             return activeNetworkInfo != null && activeNetworkInfo.isConnected();
         }
-        UALog.m1744e("Error fetching network info.", new Object[0]);
+        UALog.e("Error fetching network info.", new Object[0]);
         return false;
     }
 
     @Nullable
     public static String getCarrier() {
         try {
-            TelephonyManager telephonyManager = (TelephonyManager) UAirship.getApplicationContext().getSystemService(HintConstants.AUTOFILL_HINT_PHONE);
+            TelephonyManager telephonyManager = (TelephonyManager) UAirship.getApplicationContext().getSystemService("phone");
             if (telephonyManager == null) {
                 return null;
             }
             return telephonyManager.getNetworkOperatorName();
         } catch (Exception e) {
-            UALog.m1754w("Unable to get network operator name", e);
+            UALog.w("Unable to get network operator name", new Object[]{e});
             return null;
         }
     }

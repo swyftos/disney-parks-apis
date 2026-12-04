@@ -12,12 +12,11 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.primitives.Booleans;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collection;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class Tracks {
-    public static final Tracks EMPTY = new Tracks(ImmutableList.m1516of());
+    public static final Tracks EMPTY = new Tracks(ImmutableList.of());
     private static final String FIELD_TRACK_GROUPS = Util.intToStringMaxRadix(0);
     private final ImmutableList groups;
 
@@ -136,7 +135,7 @@ public final class Tracks {
 
     @UnstableApi
     public Tracks(List<Group> list) {
-        this.groups = ImmutableList.copyOf((Collection) list);
+        this.groups = ImmutableList.copyOf(list);
     }
 
     public ImmutableList<Group> getGroups() {
@@ -147,7 +146,6 @@ public final class Tracks {
         return this.groups.isEmpty();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public boolean containsType(int i) {
         for (int i2 = 0; i2 < this.groups.size(); i2++) {
             if (((Group) this.groups.get(i2)).getType() == i) {
@@ -161,7 +159,6 @@ public final class Tracks {
         return isTypeSupported(i, false);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public boolean isTypeSupported(int i, boolean z) {
         for (int i2 = 0; i2 < this.groups.size(); i2++) {
             if (((Group) this.groups.get(i2)).getType() == i && ((Group) this.groups.get(i2)).isSupported(z)) {
@@ -183,7 +180,6 @@ public final class Tracks {
         return !containsType(i) || isTypeSupported(i, z);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public boolean isTypeSelected(int i) {
         for (int i2 = 0; i2 < this.groups.size(); i2++) {
             Group group = (Group) this.groups.get(i2);
@@ -212,7 +208,6 @@ public final class Tracks {
     public Bundle toBundle() {
         Bundle bundle = new Bundle();
         bundle.putParcelableArrayList(FIELD_TRACK_GROUPS, BundleCollectionUtil.toBundleArrayList(this.groups, new Function() { // from class: androidx.media3.common.Tracks$$ExternalSyntheticLambda0
-            @Override // com.google.common.base.Function
             public final Object apply(Object obj) {
                 return ((Tracks.Group) obj).toBundle();
             }
@@ -225,10 +220,9 @@ public final class Tracks {
         ImmutableList immutableListFromBundleList;
         ArrayList parcelableArrayList = bundle.getParcelableArrayList(FIELD_TRACK_GROUPS);
         if (parcelableArrayList == null) {
-            immutableListFromBundleList = ImmutableList.m1516of();
+            immutableListFromBundleList = ImmutableList.of();
         } else {
             immutableListFromBundleList = BundleCollectionUtil.fromBundleList(new Function() { // from class: androidx.media3.common.Tracks$$ExternalSyntheticLambda1
-                @Override // com.google.common.base.Function
                 public final Object apply(Object obj) {
                     return Tracks.Group.fromBundle((Bundle) obj);
                 }

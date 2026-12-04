@@ -1,15 +1,16 @@
 package androidx.media3.exoplayer.upstream;
 
 import androidx.annotation.Nullable;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.ParserException;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.datasource.DataSourceException;
 import androidx.media3.datasource.HttpDataSource;
+import androidx.media3.exoplayer.DefaultLoadControl;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public class DefaultLoadErrorHandlingPolicy implements LoadErrorHandlingPolicy {
     public static final long DEFAULT_LOCATION_EXCLUSION_MS = 300000;
@@ -47,7 +48,7 @@ public class DefaultLoadErrorHandlingPolicy implements LoadErrorHandlingPolicy {
     @Override // androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy
     public long getRetryDelayMsFor(LoadErrorHandlingPolicy.LoadErrorInfo loadErrorInfo) {
         IOException iOException = loadErrorInfo.exception;
-        return ((iOException instanceof ParserException) || (iOException instanceof FileNotFoundException) || (iOException instanceof HttpDataSource.CleartextNotPermittedException) || (iOException instanceof Loader.UnexpectedLoaderException) || DataSourceException.isCausedByPositionOutOfRange(iOException)) ? C0740C.TIME_UNSET : Math.min((loadErrorInfo.errorCount - 1) * 1000, 5000);
+        return ((iOException instanceof ParserException) || (iOException instanceof FileNotFoundException) || (iOException instanceof HttpDataSource.CleartextNotPermittedException) || (iOException instanceof Loader.UnexpectedLoaderException) || DataSourceException.isCausedByPositionOutOfRange(iOException)) ? C.TIME_UNSET : Math.min((loadErrorInfo.errorCount - 1) * 1000, DefaultLoadControl.DEFAULT_BUFFER_FOR_PLAYBACK_AFTER_REBUFFER_MS);
     }
 
     @Override // androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy

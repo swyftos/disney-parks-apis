@@ -9,6 +9,7 @@ import androidx.media3.common.PlaybackException;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
+import androidx.media3.exoplayer.analytics.AnalyticsListener;
 import androidx.media3.exoplayer.source.MediaSource;
 import java.io.IOException;
 import java.lang.annotation.Documented;
@@ -17,7 +18,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class ExoPlaybackException extends PlaybackException {
 
     @UnstableApi
@@ -57,7 +58,7 @@ public final class ExoPlaybackException extends PlaybackException {
     private static final String FIELD_RENDERER_NAME = Util.intToStringMaxRadix(1002);
     private static final String FIELD_RENDERER_INDEX = Util.intToStringMaxRadix(1003);
     private static final String FIELD_RENDERER_FORMAT = Util.intToStringMaxRadix(1004);
-    private static final String FIELD_RENDERER_FORMAT_SUPPORT = Util.intToStringMaxRadix(1005);
+    private static final String FIELD_RENDERER_FORMAT_SUPPORT = Util.intToStringMaxRadix(AnalyticsListener.EVENT_UPSTREAM_DISCARDED);
     private static final String FIELD_IS_RECOVERABLE = Util.intToStringMaxRadix(1006);
 
     @Target({ElementType.FIELD, ElementType.METHOD, ElementType.PARAMETER, ElementType.LOCAL_VARIABLE, ElementType.TYPE_USE})

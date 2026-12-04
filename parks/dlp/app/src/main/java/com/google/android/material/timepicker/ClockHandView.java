@@ -17,19 +17,18 @@ import android.view.View;
 import android.view.ViewConfiguration;
 import androidx.annotation.FloatRange;
 import androidx.annotation.Nullable;
-import androidx.camera.video.AudioStats;
 import androidx.core.view.ViewCompat;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.R;
 import com.google.android.material.animation.AnimationUtils;
 import com.google.android.material.internal.ViewUtils;
 import com.google.android.material.math.MathUtils;
 import com.google.android.material.motion.MotionUtils;
+import com.google.mlkit.common.MlKitException;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class ClockHandView extends View {
     private boolean animatingOnTouchUp;
     private final int animationDuration;
@@ -54,11 +53,11 @@ class ClockHandView extends View {
     private final int selectorStrokeWidth;
 
     public interface OnActionUpListener {
-        void onActionUp(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 360.0d) float f, boolean z);
+        void onActionUp(@FloatRange(from = 0.0d, to = 360.0d) float f, boolean z);
     }
 
     public interface OnRotateListener {
-        void onRotate(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 360.0d) float f, boolean z);
+        void onRotate(@FloatRange(from = 0.0d, to = 360.0d) float f, boolean z);
     }
 
     public ClockHandView(Context context, @Nullable AttributeSet attributeSet) {
@@ -74,7 +73,7 @@ class ClockHandView extends View {
         this.selectorBox = new RectF();
         this.currentLevel = 1;
         TypedArray typedArrayObtainStyledAttributes = context.obtainStyledAttributes(attributeSet, R.styleable.ClockHandView, i, R.style.Widget_MaterialComponents_TimePicker_Clock);
-        this.animationDuration = MotionUtils.resolveThemeDuration(context, R.attr.motionDurationLong2, 200);
+        this.animationDuration = MotionUtils.resolveThemeDuration(context, R.attr.motionDurationLong2, MlKitException.CODE_SCANNER_UNAVAILABLE);
         this.animationInterpolator = MotionUtils.resolveThemeInterpolator(context, R.attr.motionEasingEmphasizedInterpolator, AnimationUtils.FAST_OUT_SLOW_IN_INTERPOLATOR);
         this.circleRadius = typedArrayObtainStyledAttributes.getDimensionPixelSize(R.styleable.ClockHandView_materialCircleRadius, 0);
         this.selectorRadius = typedArrayObtainStyledAttributes.getDimensionPixelSize(R.styleable.ClockHandView_selectorSize, 0);
@@ -84,7 +83,7 @@ class ClockHandView extends View {
         int color = typedArrayObtainStyledAttributes.getColor(R.styleable.ClockHandView_clockHandColor, 0);
         paint.setAntiAlias(true);
         paint.setColor(color);
-        setHandRotation(BitmapDescriptorFactory.HUE_RED);
+        setHandRotation(0.0f);
         this.scaledTouchSlop = ViewConfiguration.get(context).getScaledTouchSlop();
         ViewCompat.setImportantForAccessibility(this, 2);
         typedArrayObtainStyledAttributes.recycle();
@@ -199,7 +198,7 @@ class ClockHandView extends View {
         float fCos = (((float) Math.cos(this.degRad)) * f2) + f;
         float f3 = height;
         float fSin = (f2 * ((float) Math.sin(this.degRad))) + f3;
-        this.paint.setStrokeWidth(BitmapDescriptorFactory.HUE_RED);
+        this.paint.setStrokeWidth(0.0f);
         canvas.drawCircle(fCos, fSin, this.selectorRadius, this.paint);
         double dSin = Math.sin(this.degRad);
         double dCos = Math.cos(this.degRad);

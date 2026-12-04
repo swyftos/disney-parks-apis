@@ -13,7 +13,7 @@ import com.urbanairship.ResultCallback;
 import com.urbanairship.UALog;
 import com.urbanairship.UAirship;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class NotificationProxyActivity extends Activity {
     @Override // android.app.Activity, android.view.Window.Callback
@@ -70,7 +70,7 @@ public class NotificationProxyActivity extends Activity {
         super.onCreate(bundle);
         Autopilot.automaticTakeOff(this);
         if (!UAirship.isTakingOff() && !UAirship.isFlying()) {
-            UALog.m1744e("NotificationProxyActivity - unable to receive intent, takeOff not called.", new Object[0]);
+            UALog.e("NotificationProxyActivity - unable to receive intent, takeOff not called.", new Object[0]);
             finish();
             return;
         }
@@ -79,11 +79,10 @@ public class NotificationProxyActivity extends Activity {
             finish();
             return;
         }
-        UALog.m1751v("Received intent: %s", intent.getAction());
+        UALog.v("Received intent: %s", new Object[]{intent.getAction()});
         new NotificationIntentProcessor(this, intent).process().addResultCallback(new ResultCallback() { // from class: com.urbanairship.push.NotificationProxyActivity.1
-            @Override // com.urbanairship.ResultCallback
             public void onResult(Boolean bool) {
-                UALog.m1751v("Finished processing notification intent with result %s.", bool);
+                UALog.v("Finished processing notification intent with result %s.", new Object[]{bool});
             }
         });
         finish();

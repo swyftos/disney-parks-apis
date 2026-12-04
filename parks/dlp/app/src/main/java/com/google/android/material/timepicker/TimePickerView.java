@@ -7,6 +7,7 @@ import android.view.GestureDetector;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.Checkable;
 import androidx.annotation.Nullable;
 import androidx.constraintlayout.widget.ConstraintLayout;
@@ -18,7 +19,7 @@ import com.google.android.material.button.MaterialButtonToggleGroup;
 import com.google.android.material.chip.Chip;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class TimePickerView extends ConstraintLayout {
     private final ClockFaceView clockFace;
     private final ClockHandView clockHandView;
@@ -46,6 +47,7 @@ class TimePickerView extends ConstraintLayout {
         this(context, attributeSet, 0);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public TimePickerView(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
         this.selectionListener = new View.OnClickListener() { // from class: com.google.android.material.timepicker.TimePickerView.1
@@ -56,7 +58,7 @@ class TimePickerView extends ConstraintLayout {
                 }
             }
         };
-        LayoutInflater.from(context).inflate(R.layout.material_timepicker, this);
+        LayoutInflater.from(context).inflate(R.layout.material_timepicker, (ViewGroup) this);
         this.clockFace = (ClockFaceView) findViewById(R.id.material_clock_face);
         MaterialButtonToggleGroup materialButtonToggleGroup = (MaterialButtonToggleGroup) findViewById(R.id.material_clock_period_toggle);
         this.toggle = materialButtonToggleGroup;
@@ -81,6 +83,7 @@ class TimePickerView extends ConstraintLayout {
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void setupDoubleTap() {
         final GestureDetector gestureDetector = new GestureDetector(getContext(), new GestureDetector.SimpleOnGestureListener() { // from class: com.google.android.material.timepicker.TimePickerView.2
             @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
@@ -115,6 +118,16 @@ class TimePickerView extends ConstraintLayout {
         ViewCompat.setAccessibilityDelegate(this.minuteView, accessibilityDelegateCompat);
     }
 
+    /* JADX WARN: Type inference fix 'apply assigned field type' failed
+    java.lang.UnsupportedOperationException: ArgType.getObject(), call class: class jadx.core.dex.instructions.args.ArgType$PrimitiveArg
+    	at jadx.core.dex.instructions.args.ArgType.getObject(ArgType.java:596)
+    	at jadx.core.dex.attributes.nodes.ClassTypeVarsAttr.getTypeVarsMapFor(ClassTypeVarsAttr.java:35)
+    	at jadx.core.dex.nodes.utils.TypeUtils.replaceClassGenerics(TypeUtils.java:177)
+    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.insertExplicitUseCast(FixTypesVisitor.java:397)
+    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.tryFieldTypeWithNewCasts(FixTypesVisitor.java:359)
+    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.applyFieldType(FixTypesVisitor.java:309)
+    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.visit(FixTypesVisitor.java:94)
+     */
     private void setUpDisplay() {
         this.minuteView.setTag(R.id.selection_type, 12);
         this.hourView.setTag(R.id.selection_type, 10);
@@ -136,6 +149,7 @@ class TimePickerView extends ConstraintLayout {
         this.clockHandView.setAnimateOnTouchUp(z);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void updateTime(int i, int i2, int i3) {
         int i4;
         if (i == 1) {
@@ -145,15 +159,15 @@ class TimePickerView extends ConstraintLayout {
         }
         this.toggle.check(i4);
         Locale locale = getResources().getConfiguration().locale;
-        String str = String.format(locale, "%02d", Integer.valueOf(i3));
-        String str2 = String.format(locale, "%02d", Integer.valueOf(i2));
-        if (!TextUtils.equals(this.minuteView.getText(), str)) {
-            this.minuteView.setText(str);
+        CharSequence charSequence = String.format(locale, "%02d", Integer.valueOf(i3));
+        CharSequence charSequence2 = String.format(locale, "%02d", Integer.valueOf(i2));
+        if (!TextUtils.equals(this.minuteView.getText(), charSequence)) {
+            this.minuteView.setText(charSequence);
         }
-        if (TextUtils.equals(this.hourView.getText(), str2)) {
+        if (TextUtils.equals(this.hourView.getText(), charSequence2)) {
             return;
         }
-        this.hourView.setText(str2);
+        this.hourView.setText(charSequence2);
     }
 
     public void setActiveSelection(int i) {
@@ -161,6 +175,7 @@ class TimePickerView extends ConstraintLayout {
         updateSelection(this.hourView, i == 10);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void updateSelection(Chip chip, boolean z) {
         chip.setChecked(z);
         ViewCompat.setAccessibilityLiveRegion(chip, z ? 2 : 0);
@@ -190,9 +205,9 @@ class TimePickerView extends ConstraintLayout {
         this.toggle.setVisibility(0);
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onVisibilityChanged(View view, int i) {
-        super.onVisibilityChanged(view, i);
+        super/*android.view.View*/.onVisibilityChanged(view, i);
         if (view == this && i == 0) {
             this.hourView.sendAccessibilityEvent(8);
         }

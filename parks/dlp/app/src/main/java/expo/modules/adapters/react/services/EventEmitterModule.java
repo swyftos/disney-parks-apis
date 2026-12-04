@@ -13,7 +13,7 @@ import expo.modules.core.interfaces.services.EventEmitter;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class EventEmitterModule implements EventEmitter, InternalModule {
     private ReactContext mReactContext;
 
@@ -23,7 +23,7 @@ public class EventEmitterModule implements EventEmitter, InternalModule {
 
     @Override // expo.modules.core.interfaces.services.EventEmitter
     public void emit(String str, Bundle bundle) {
-        ((DeviceEventManagerModule.RCTDeviceEventEmitter) this.mReactContext.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class)).emit(str, Arguments.fromBundle(bundle));
+        this.mReactContext.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class).emit(str, Arguments.fromBundle(bundle));
     }
 
     @Override // expo.modules.core.interfaces.services.EventEmitter
@@ -34,22 +34,18 @@ public class EventEmitterModule implements EventEmitter, InternalModule {
     @Override // expo.modules.core.interfaces.services.EventEmitter
     public void emit(final int i, final String str, final Bundle bundle) {
         UIManagerHelper.getEventDispatcherForReactTag(this.mReactContext, i).dispatchEvent(new Event(i) { // from class: expo.modules.adapters.react.services.EventEmitterModule.1
-            @Override // com.facebook.react.uimanager.events.Event
             public boolean canCoalesce() {
                 return false;
             }
 
-            @Override // com.facebook.react.uimanager.events.Event
             public short getCoalescingKey() {
                 return (short) 0;
             }
 
-            @Override // com.facebook.react.uimanager.events.Event
             public String getEventName() {
                 return ViewManagerAdapterUtils.normalizeEventName(str);
             }
 
-            @Override // com.facebook.react.uimanager.events.Event
             public void dispatch(RCTEventEmitter rCTEventEmitter) {
                 int i2 = i;
                 String eventName = getEventName();
@@ -66,22 +62,18 @@ public class EventEmitterModule implements EventEmitter, InternalModule {
 
     private static Event getReactEventFromEvent(final int i, final EventEmitter.Event event) {
         return new Event(i) { // from class: expo.modules.adapters.react.services.EventEmitterModule.2
-            @Override // com.facebook.react.uimanager.events.Event
             public String getEventName() {
                 return ViewManagerAdapterUtils.normalizeEventName(event.getEventName());
             }
 
-            @Override // com.facebook.react.uimanager.events.Event
             public void dispatch(RCTEventEmitter rCTEventEmitter) {
                 rCTEventEmitter.receiveEvent(i, getEventName(), Arguments.fromBundle(event.getEventBody()));
             }
 
-            @Override // com.facebook.react.uimanager.events.Event
             public boolean canCoalesce() {
                 return event.canCoalesce();
             }
 
-            @Override // com.facebook.react.uimanager.events.Event
             public short getCoalescingKey() {
                 return event.getCoalescingKey();
             }

@@ -3,7 +3,7 @@ package com.google.common.math;
 import com.google.common.base.Preconditions;
 import java.math.RoundingMode;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class ToDoubleRounder {
     abstract Number minus(Number number, Number number2);
 
@@ -24,7 +24,7 @@ abstract class ToDoubleRounder {
         Preconditions.checkNotNull(roundingMode, "mode");
         double dRoundToDoubleArbitrarily = roundToDoubleArbitrarily(number);
         if (Double.isInfinite(dRoundToDoubleArbitrarily)) {
-            switch (C40831.$SwitchMap$java$math$RoundingMode[roundingMode.ordinal()]) {
+            switch (AnonymousClass1.$SwitchMap$java$math$RoundingMode[roundingMode.ordinal()]) {
                 case 1:
                 case 2:
                 case 3:
@@ -42,7 +42,7 @@ abstract class ToDoubleRounder {
         }
         Number x2 = toX(dRoundToDoubleArbitrarily, RoundingMode.UNNECESSARY);
         int iCompareTo = ((Comparable) number).compareTo(x2);
-        int[] iArr = C40831.$SwitchMap$java$math$RoundingMode;
+        int[] iArr = AnonymousClass1.$SwitchMap$java$math$RoundingMode;
         switch (iArr[roundingMode.ordinal()]) {
             case 1:
                 if (sign(number) >= 0) {
@@ -104,8 +104,8 @@ abstract class ToDoubleRounder {
         }
     }
 
-    /* JADX INFO: renamed from: com.google.common.math.ToDoubleRounder$1 */
-    static /* synthetic */ class C40831 {
+    /* JADX INFO: renamed from: com.google.common.math.ToDoubleRounder$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$java$math$RoundingMode;
 
         static {

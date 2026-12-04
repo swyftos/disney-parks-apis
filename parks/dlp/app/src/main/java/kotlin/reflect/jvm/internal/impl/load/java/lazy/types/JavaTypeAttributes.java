@@ -1,6 +1,5 @@
 package kotlin.reflect.jvm.internal.impl.load.java.lazy.types;
 
-import ch.qos.logback.core.CoreConstants;
 import java.util.Set;
 import kotlin.collections.SetsKt;
 import kotlin.jvm.internal.DefaultConstructorMarker;
@@ -12,7 +11,7 @@ import kotlin.reflect.jvm.internal.impl.types.TypeUsage;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class JavaTypeAttributes extends ErasureTypeAttributes {
     private final SimpleType defaultType;
     private final JavaTypeFlexibility flexibility;
@@ -49,15 +48,15 @@ public final class JavaTypeAttributes extends ErasureTypeAttributes {
     }
 
     @NotNull
-    public final JavaTypeAttributes copy(@NotNull TypeUsage howThisTypeIsUsed, @NotNull JavaTypeFlexibility flexibility, boolean z, boolean z2, @Nullable Set<? extends TypeParameterDescriptor> set, @Nullable SimpleType simpleType) {
-        Intrinsics.checkNotNullParameter(howThisTypeIsUsed, "howThisTypeIsUsed");
-        Intrinsics.checkNotNullParameter(flexibility, "flexibility");
-        return new JavaTypeAttributes(howThisTypeIsUsed, flexibility, z, z2, set, simpleType);
+    public final JavaTypeAttributes copy(@NotNull TypeUsage typeUsage, @NotNull JavaTypeFlexibility javaTypeFlexibility, boolean z, boolean z2, @Nullable Set<? extends TypeParameterDescriptor> set, @Nullable SimpleType simpleType) {
+        Intrinsics.checkNotNullParameter(typeUsage, "howThisTypeIsUsed");
+        Intrinsics.checkNotNullParameter(javaTypeFlexibility, "flexibility");
+        return new JavaTypeAttributes(typeUsage, javaTypeFlexibility, z, z2, set, simpleType);
     }
 
     @NotNull
     public String toString() {
-        return "JavaTypeAttributes(howThisTypeIsUsed=" + this.howThisTypeIsUsed + ", flexibility=" + this.flexibility + ", isRaw=" + this.isRaw + ", isForAnnotationParameter=" + this.isForAnnotationParameter + ", visitedTypeParameters=" + this.visitedTypeParameters + ", defaultType=" + this.defaultType + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+        return "JavaTypeAttributes(howThisTypeIsUsed=" + this.howThisTypeIsUsed + ", flexibility=" + this.flexibility + ", isRaw=" + this.isRaw + ", isForAnnotationParameter=" + this.isForAnnotationParameter + ", visitedTypeParameters=" + this.visitedTypeParameters + ", defaultType=" + this.defaultType + ')';
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.types.ErasureTypeAttributes
@@ -96,12 +95,12 @@ public final class JavaTypeAttributes extends ErasureTypeAttributes {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public JavaTypeAttributes(@NotNull TypeUsage howThisTypeIsUsed, @NotNull JavaTypeFlexibility flexibility, boolean z, boolean z2, @Nullable Set<? extends TypeParameterDescriptor> set, @Nullable SimpleType simpleType) {
-        super(howThisTypeIsUsed, set, simpleType);
-        Intrinsics.checkNotNullParameter(howThisTypeIsUsed, "howThisTypeIsUsed");
-        Intrinsics.checkNotNullParameter(flexibility, "flexibility");
-        this.howThisTypeIsUsed = howThisTypeIsUsed;
-        this.flexibility = flexibility;
+    public JavaTypeAttributes(@NotNull TypeUsage typeUsage, @NotNull JavaTypeFlexibility javaTypeFlexibility, boolean z, boolean z2, @Nullable Set<? extends TypeParameterDescriptor> set, @Nullable SimpleType simpleType) {
+        super(typeUsage, set, simpleType);
+        Intrinsics.checkNotNullParameter(typeUsage, "howThisTypeIsUsed");
+        Intrinsics.checkNotNullParameter(javaTypeFlexibility, "flexibility");
+        this.howThisTypeIsUsed = typeUsage;
+        this.flexibility = javaTypeFlexibility;
         this.isRaw = z;
         this.isForAnnotationParameter = z2;
         this.visitedTypeParameters = set;
@@ -109,9 +108,9 @@ public final class JavaTypeAttributes extends ErasureTypeAttributes {
     }
 
     @NotNull
-    public final JavaTypeAttributes withFlexibility(@NotNull JavaTypeFlexibility flexibility) {
-        Intrinsics.checkNotNullParameter(flexibility, "flexibility");
-        return copy$default(this, null, flexibility, false, false, null, null, 61, null);
+    public final JavaTypeAttributes withFlexibility(@NotNull JavaTypeFlexibility javaTypeFlexibility) {
+        Intrinsics.checkNotNullParameter(javaTypeFlexibility, "flexibility");
+        return copy$default(this, null, javaTypeFlexibility, false, false, null, null, 61, null);
     }
 
     @NotNull
@@ -126,9 +125,9 @@ public final class JavaTypeAttributes extends ErasureTypeAttributes {
 
     @Override // kotlin.reflect.jvm.internal.impl.types.ErasureTypeAttributes
     @NotNull
-    public JavaTypeAttributes withNewVisitedTypeParameter(@NotNull TypeParameterDescriptor typeParameter) {
-        Intrinsics.checkNotNullParameter(typeParameter, "typeParameter");
-        return copy$default(this, null, null, false, false, getVisitedTypeParameters() != null ? SetsKt.plus(getVisitedTypeParameters(), typeParameter) : SetsKt.setOf(typeParameter), null, 47, null);
+    public JavaTypeAttributes withNewVisitedTypeParameter(@NotNull TypeParameterDescriptor typeParameterDescriptor) {
+        Intrinsics.checkNotNullParameter(typeParameterDescriptor, "typeParameter");
+        return copy$default(this, null, null, false, false, getVisitedTypeParameters() != null ? SetsKt.plus(getVisitedTypeParameters(), typeParameterDescriptor) : SetsKt.setOf(typeParameterDescriptor), null, 47, null);
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.types.ErasureTypeAttributes

@@ -1,16 +1,16 @@
 package org.bouncycastle.crypto.engines;
 
-import com.google.common.base.Ascii;
 import okio.Utf8;
+import org.bouncycastle.bcpg.sig.RevocationKeyTags;
 import org.bouncycastle.util.Memoable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class Zuc256CoreEngine extends Zuc128CoreEngine {
     private byte[] theD;
-    private static final byte[] EK_d = {34, 47, 36, 42, 109, 64, 64, 64, 64, 64, 64, 64, 64, 82, Ascii.DLE, 48};
-    private static final byte[] EK_d32 = {34, 47, 37, 42, 109, 64, 64, 64, 64, 64, 64, 64, 64, 82, Ascii.DLE, 48};
-    private static final byte[] EK_d64 = {35, 47, 36, 42, 109, 64, 64, 64, 64, 64, 64, 64, 64, 82, Ascii.DLE, 48};
-    private static final byte[] EK_d128 = {35, 47, 37, 42, 109, 64, 64, 64, 64, 64, 64, 64, 64, 82, Ascii.DLE, 48};
+    private static final byte[] EK_d = {34, 47, 36, 42, 109, RevocationKeyTags.CLASS_SENSITIVE, RevocationKeyTags.CLASS_SENSITIVE, RevocationKeyTags.CLASS_SENSITIVE, RevocationKeyTags.CLASS_SENSITIVE, RevocationKeyTags.CLASS_SENSITIVE, RevocationKeyTags.CLASS_SENSITIVE, RevocationKeyTags.CLASS_SENSITIVE, RevocationKeyTags.CLASS_SENSITIVE, 82, 16, 48};
+    private static final byte[] EK_d32 = {34, 47, 37, 42, 109, RevocationKeyTags.CLASS_SENSITIVE, RevocationKeyTags.CLASS_SENSITIVE, RevocationKeyTags.CLASS_SENSITIVE, RevocationKeyTags.CLASS_SENSITIVE, RevocationKeyTags.CLASS_SENSITIVE, RevocationKeyTags.CLASS_SENSITIVE, RevocationKeyTags.CLASS_SENSITIVE, RevocationKeyTags.CLASS_SENSITIVE, 82, 16, 48};
+    private static final byte[] EK_d64 = {35, 47, 36, 42, 109, RevocationKeyTags.CLASS_SENSITIVE, RevocationKeyTags.CLASS_SENSITIVE, RevocationKeyTags.CLASS_SENSITIVE, RevocationKeyTags.CLASS_SENSITIVE, RevocationKeyTags.CLASS_SENSITIVE, RevocationKeyTags.CLASS_SENSITIVE, RevocationKeyTags.CLASS_SENSITIVE, RevocationKeyTags.CLASS_SENSITIVE, 82, 16, 48};
+    private static final byte[] EK_d128 = {35, 47, 37, 42, 109, RevocationKeyTags.CLASS_SENSITIVE, RevocationKeyTags.CLASS_SENSITIVE, RevocationKeyTags.CLASS_SENSITIVE, RevocationKeyTags.CLASS_SENSITIVE, RevocationKeyTags.CLASS_SENSITIVE, RevocationKeyTags.CLASS_SENSITIVE, RevocationKeyTags.CLASS_SENSITIVE, RevocationKeyTags.CLASS_SENSITIVE, 82, 16, 48};
 
     protected Zuc256CoreEngine() {
         this.theD = EK_d;
@@ -84,6 +84,6 @@ public class Zuc256CoreEngine extends Zuc128CoreEngine {
         iArr[12] = MAKEU31(bArr[12], (byte) (this.theD[12] | (bArr2[24] & Utf8.REPLACEMENT_BYTE)), bArr2[7], bArr2[14]);
         iArr[13] = MAKEU31(bArr[13], this.theD[13], bArr2[15], bArr2[8]);
         iArr[14] = MAKEU31(bArr[14], (byte) (this.theD[14] | ((bArr[31] >>> 4) & 15)), bArr2[16], bArr2[9]);
-        iArr[15] = MAKEU31(bArr[15], (byte) (this.theD[15] | (bArr[31] & Ascii.f3531SI)), bArr[30], bArr[29]);
+        iArr[15] = MAKEU31(bArr[15], (byte) (this.theD[15] | (bArr[31] & 15)), bArr[30], bArr[29]);
     }
 }

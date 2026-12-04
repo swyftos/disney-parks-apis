@@ -1,6 +1,5 @@
 package org.apache.commons.lang3.event;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
@@ -9,7 +8,7 @@ import java.util.HashSet;
 import java.util.Set;
 import org.apache.commons.lang3.reflect.MethodUtils;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class EventUtils {
 
     private static final class EventBindingInvocationHandler implements InvocationHandler {
@@ -43,7 +42,7 @@ public class EventUtils {
         try {
             MethodUtils.invokeMethod(obj, "add" + cls.getSimpleName(), l);
         } catch (ReflectiveOperationException unused) {
-            throw new IllegalArgumentException("Unable to add listener for class " + obj.getClass().getName() + " and public add" + cls.getSimpleName() + " method which takes a parameter of type " + cls.getName() + InstructionFileId.DOT);
+            throw new IllegalArgumentException("Unable to add listener for class " + obj.getClass().getName() + " and public add" + cls.getSimpleName() + " method which takes a parameter of type " + cls.getName() + ".");
         }
     }
 

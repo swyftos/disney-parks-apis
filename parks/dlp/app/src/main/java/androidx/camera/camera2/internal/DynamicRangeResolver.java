@@ -22,7 +22,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class DynamicRangeResolver {
     private final CameraCharacteristicsCompat mCharacteristics;
     private final DynamicRangesCompat mDynamicRangesInfo;
@@ -120,17 +120,17 @@ final class DynamicRangeResolver {
         }
         DynamicRange dynamicRangeFindSupportedHdrMatch = findSupportedHdrMatch(dynamicRange, set2, set);
         if (dynamicRangeFindSupportedHdrMatch != null) {
-            Logger.m28d("DynamicRangeResolver", String.format("Resolved dynamic range for use case %s from existing attached surface.\n%s\n->\n%s", str, dynamicRange, dynamicRangeFindSupportedHdrMatch));
+            Logger.d("DynamicRangeResolver", String.format("Resolved dynamic range for use case %s from existing attached surface.\n%s\n->\n%s", str, dynamicRange, dynamicRangeFindSupportedHdrMatch));
             return dynamicRangeFindSupportedHdrMatch;
         }
         DynamicRange dynamicRangeFindSupportedHdrMatch2 = findSupportedHdrMatch(dynamicRange, set3, set);
         if (dynamicRangeFindSupportedHdrMatch2 != null) {
-            Logger.m28d("DynamicRangeResolver", String.format("Resolved dynamic range for use case %s from concurrently bound use case.\n%s\n->\n%s", str, dynamicRange, dynamicRangeFindSupportedHdrMatch2));
+            Logger.d("DynamicRangeResolver", String.format("Resolved dynamic range for use case %s from concurrently bound use case.\n%s\n->\n%s", str, dynamicRange, dynamicRangeFindSupportedHdrMatch2));
             return dynamicRangeFindSupportedHdrMatch2;
         }
         DynamicRange dynamicRange3 = DynamicRange.SDR;
         if (canResolveWithinConstraints(dynamicRange, dynamicRange3, set)) {
-            Logger.m28d("DynamicRangeResolver", String.format("Resolved dynamic range for use case %s to no compatible HDR dynamic ranges.\n%s\n->\n%s", str, dynamicRange, dynamicRange3));
+            Logger.d("DynamicRangeResolver", String.format("Resolved dynamic range for use case %s to no compatible HDR dynamic ranges.\n%s\n->\n%s", str, dynamicRange, dynamicRange3));
             return dynamicRange3;
         }
         if (encoding == 2 && (bitDepth == 10 || bitDepth == 0)) {
@@ -146,7 +146,7 @@ final class DynamicRangeResolver {
             linkedHashSet.add(DynamicRange.HLG_10_BIT);
             DynamicRange dynamicRangeFindSupportedHdrMatch3 = findSupportedHdrMatch(dynamicRange, linkedHashSet, set);
             if (dynamicRangeFindSupportedHdrMatch3 != null) {
-                Logger.m28d("DynamicRangeResolver", String.format("Resolved dynamic range for use case %s from %s 10-bit supported dynamic range.\n%s\n->\n%s", str, dynamicRangeFindSupportedHdrMatch3.equals(recommended10BitDynamicRange) ? "recommended" : "required", dynamicRange, dynamicRangeFindSupportedHdrMatch3));
+                Logger.d("DynamicRangeResolver", String.format("Resolved dynamic range for use case %s from %s 10-bit supported dynamic range.\n%s\n->\n%s", str, dynamicRangeFindSupportedHdrMatch3.equals(recommended10BitDynamicRange) ? "recommended" : "required", dynamicRange, dynamicRangeFindSupportedHdrMatch3));
                 return dynamicRangeFindSupportedHdrMatch3;
             }
         }
@@ -155,7 +155,7 @@ final class DynamicRangeResolver {
             DynamicRange dynamicRange4 = (DynamicRange) it.next();
             Preconditions.checkState(dynamicRange4.isFullySpecified(), "Candidate dynamic range must be fully specified.");
             if (!dynamicRange4.equals(DynamicRange.SDR) && canResolve(dynamicRange, dynamicRange4)) {
-                Logger.m28d("DynamicRangeResolver", String.format("Resolved dynamic range for use case %s from validated dynamic range constraints or supported HDR dynamic ranges.\n%s\n->\n%s", str, dynamicRange, dynamicRange4));
+                Logger.d("DynamicRangeResolver", String.format("Resolved dynamic range for use case %s from validated dynamic range constraints or supported HDR dynamic ranges.\n%s\n->\n%s", str, dynamicRange, dynamicRange4));
                 return dynamicRange4;
             }
         }
@@ -212,7 +212,7 @@ final class DynamicRangeResolver {
 
     private static boolean canResolveWithinConstraints(DynamicRange dynamicRange, DynamicRange dynamicRange2, Set set) {
         if (!set.contains(dynamicRange2)) {
-            Logger.m28d("DynamicRangeResolver", String.format("Candidate Dynamic range is not within constraints.\nDynamic range to resolve:\n  %s\nCandidate dynamic range:\n  %s", dynamicRange, dynamicRange2));
+            Logger.d("DynamicRangeResolver", String.format("Candidate Dynamic range is not within constraints.\nDynamic range to resolve:\n  %s\nCandidate dynamic range:\n  %s", dynamicRange, dynamicRange2));
             return false;
         }
         return canResolve(dynamicRange, dynamicRange2);

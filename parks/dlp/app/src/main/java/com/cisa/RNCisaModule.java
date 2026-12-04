@@ -4,7 +4,6 @@ import android.app.Activity;
 import android.app.Application;
 import android.content.SharedPreferences;
 import android.util.Log;
-import androidx.camera.video.AudioStats;
 import com.allegion.accesssdk.actions.AlDeviceSearchUtility;
 import com.allegion.accesssdk.actions.AlEnrollmentManager;
 import com.allegion.accesssdk.actions.AlPlatinumDevice;
@@ -42,7 +41,7 @@ import java.util.Base64;
 import java.util.UUID;
 import javax.annotation.Nonnull;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class RNCisaModule extends ReactContextBaseJavaModule {
     private static final String E_ALLEGION_ENROLL = "E_ALLEGION_ENROLL";
     private static final String E_ALLEGION_FETCH_PAYLOADS = "E_ALLEGION_FETCH_PAYLOADS";
@@ -83,7 +82,6 @@ public class RNCisaModule extends ReactContextBaseJavaModule {
         return currentActivity.getApplication();
     }
 
-    @Override // com.facebook.react.bridge.NativeModule
     @Nonnull
     public String getName() {
         return "RNCisa";
@@ -253,7 +251,7 @@ public class RNCisaModule extends ReactContextBaseJavaModule {
             if (lockIdsArray.length == 0) {
                 throw new IOException("Lock ids array is empty !");
             }
-            if (d == AudioStats.AUDIO_AMPLITUDE_NONE) {
+            if (d == 0.0d) {
                 throw new IOException("Search timeout is equal to 0 !");
             }
             log("searchForDevices", "with devices list : " + String.join(", ", lockIdsArray));

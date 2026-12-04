@@ -3,7 +3,7 @@ package androidx.test.uiautomator;
 import android.graphics.Rect;
 import android.view.accessibility.AccessibilityNodeInfo;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 abstract class AccessibilityNodeInfoHelper {
     static Rect getVisibleBoundsInScreen(AccessibilityNodeInfo accessibilityNodeInfo, int i, int i2) {
         if (accessibilityNodeInfo == null) {

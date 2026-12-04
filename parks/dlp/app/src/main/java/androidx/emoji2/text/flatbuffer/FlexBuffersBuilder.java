@@ -8,7 +8,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class FlexBuffersBuilder {
     public static final int BUILDER_FLAG_NONE = 0;
     public static final int BUILDER_FLAG_SHARE_ALL = 7;
@@ -16,9 +16,7 @@ public class FlexBuffersBuilder {
     public static final int BUILDER_FLAG_SHARE_KEYS_AND_STRINGS = 3;
     public static final int BUILDER_FLAG_SHARE_KEY_VECTORS = 4;
     public static final int BUILDER_FLAG_SHARE_STRINGS = 2;
-
-    /* JADX INFO: renamed from: bb */
-    private final ReadWriteBuf f95bb;
+    private final ReadWriteBuf bb;
     private boolean finished;
     private final int flags;
     private Comparator keyComparator;
@@ -52,8 +50,8 @@ public class FlexBuffersBuilder {
                 int i2 = value.key;
                 int i3 = value2.key;
                 do {
-                    b = FlexBuffersBuilder.this.f95bb.get(i2);
-                    b2 = FlexBuffersBuilder.this.f95bb.get(i3);
+                    b = FlexBuffersBuilder.this.bb.get(i2);
+                    b2 = FlexBuffersBuilder.this.bb.get(i3);
                     if (b == 0) {
                         return b - b2;
                     }
@@ -63,7 +61,7 @@ public class FlexBuffersBuilder {
                 return b - b2;
             }
         };
-        this.f95bb = readWriteBuf;
+        this.bb = readWriteBuf;
         this.flags = i;
     }
 
@@ -72,7 +70,7 @@ public class FlexBuffersBuilder {
     }
 
     public ReadWriteBuf getBuffer() {
-        return this.f95bb;
+        return this.bb;
     }
 
     public void putBoolean(boolean z) {
@@ -87,21 +85,21 @@ public class FlexBuffersBuilder {
         if (str == null) {
             return -1;
         }
-        int iWritePosition = this.f95bb.writePosition();
+        int iWritePosition = this.bb.writePosition();
         if ((this.flags & 1) != 0) {
             Integer num = (Integer) this.keyPool.get(str);
             if (num == null) {
                 byte[] bytes = str.getBytes(StandardCharsets.UTF_8);
-                this.f95bb.put(bytes, 0, bytes.length);
-                this.f95bb.put((byte) 0);
+                this.bb.put(bytes, 0, bytes.length);
+                this.bb.put((byte) 0);
                 this.keyPool.put(str, Integer.valueOf(iWritePosition));
                 return iWritePosition;
             }
             return num.intValue();
         }
         byte[] bytes2 = str.getBytes(StandardCharsets.UTF_8);
-        this.f95bb.put(bytes2, 0, bytes2.length);
-        this.f95bb.put((byte) 0);
+        this.bb.put(bytes2, 0, bytes2.length);
+        this.bb.put((byte) 0);
         this.keyPool.put(str, Integer.valueOf(iWritePosition));
         return iWritePosition;
     }
@@ -220,41 +218,41 @@ public class FlexBuffersBuilder {
     private Value writeBlob(int i, byte[] bArr, int i2, boolean z) {
         int iWidthUInBits = widthUInBits(bArr.length);
         writeInt(bArr.length, align(iWidthUInBits));
-        int iWritePosition = this.f95bb.writePosition();
-        this.f95bb.put(bArr, 0, bArr.length);
+        int iWritePosition = this.bb.writePosition();
+        this.bb.put(bArr, 0, bArr.length);
         if (z) {
-            this.f95bb.put((byte) 0);
+            this.bb.put((byte) 0);
         }
         return Value.blob(i, iWritePosition, i2, iWidthUInBits);
     }
 
     private int align(int i) {
         int i2 = 1 << i;
-        int iPaddingBytes = Value.paddingBytes(this.f95bb.writePosition(), i2);
+        int iPaddingBytes = Value.paddingBytes(this.bb.writePosition(), i2);
         while (true) {
             int i3 = iPaddingBytes - 1;
             if (iPaddingBytes == 0) {
                 return i2;
             }
-            this.f95bb.put((byte) 0);
+            this.bb.put((byte) 0);
             iPaddingBytes = i3;
         }
     }
 
     private void writeInt(long j, int i) {
         if (i == 1) {
-            this.f95bb.put((byte) j);
+            this.bb.put((byte) j);
             return;
         }
         if (i == 2) {
-            this.f95bb.putShort((short) j);
+            this.bb.putShort((short) j);
         } else if (i == 4) {
-            this.f95bb.putInt((int) j);
+            this.bb.putInt((int) j);
         } else {
             if (i != 8) {
                 return;
             }
-            this.f95bb.putLong(j);
+            this.bb.putLong(j);
         }
     }
 
@@ -283,12 +281,12 @@ public class FlexBuffersBuilder {
     }
 
     public ByteBuffer finish() {
-        int iAlign = align(((Value) this.stack.get(0)).elemWidth(this.f95bb.writePosition(), 0));
+        int iAlign = align(((Value) this.stack.get(0)).elemWidth(this.bb.writePosition(), 0));
         writeAny((Value) this.stack.get(0), iAlign);
-        this.f95bb.put(((Value) this.stack.get(0)).storedPackedType());
-        this.f95bb.put((byte) iAlign);
+        this.bb.put(((Value) this.stack.get(0)).storedPackedType());
+        this.bb.put((byte) iAlign);
         this.finished = true;
-        return ByteBuffer.wrap(this.f95bb.data(), 0, this.f95bb.writePosition());
+        return ByteBuffer.wrap(this.bb.data(), 0, this.bb.writePosition());
     }
 
     private Value createVector(int i, int i2, int i3, boolean z, boolean z2, Value value) {
@@ -298,7 +296,7 @@ public class FlexBuffersBuilder {
         long j = i5;
         int iMax = Math.max(0, widthUInBits(j));
         if (value != null) {
-            iMax = Math.max(iMax, value.elemWidth(this.f95bb.writePosition(), 0));
+            iMax = Math.max(iMax, value.elemWidth(this.bb.writePosition(), 0));
             i4 = 3;
         } else {
             i4 = 1;
@@ -306,7 +304,7 @@ public class FlexBuffersBuilder {
         int i6 = 4;
         int iMax2 = iMax;
         for (int i7 = i2; i7 < this.stack.size(); i7++) {
-            iMax2 = Math.max(iMax2, ((Value) this.stack.get(i7)).elemWidth(this.f95bb.writePosition(), i7 + i4));
+            iMax2 = Math.max(iMax2, ((Value) this.stack.get(i7)).elemWidth(this.bb.writePosition(), i7 + i4));
             if (z && i7 == i2) {
                 i6 = ((Value) this.stack.get(i7)).type;
                 if (!FlexBuffers.isTypedVectorElementType(i6)) {
@@ -323,13 +321,13 @@ public class FlexBuffersBuilder {
         if (!z2) {
             writeInt(j, iAlign);
         }
-        int iWritePosition = this.f95bb.writePosition();
+        int iWritePosition = this.bb.writePosition();
         for (int i9 = i8; i9 < this.stack.size(); i9++) {
             writeAny((Value) this.stack.get(i9), iAlign);
         }
         if (!z) {
             while (i8 < this.stack.size()) {
-                this.f95bb.put(((Value) this.stack.get(i8)).storedPackedType(iMax2));
+                this.bb.put(((Value) this.stack.get(i8)).storedPackedType(iMax2));
                 i8++;
             }
         }
@@ -347,7 +345,7 @@ public class FlexBuffersBuilder {
     }
 
     private void writeOffset(long j, int i) {
-        writeInt((int) (((long) this.f95bb.writePosition()) - j), i);
+        writeInt((int) (((long) this.bb.writePosition()) - j), i);
     }
 
     private void writeAny(Value value, int i) {
@@ -366,9 +364,9 @@ public class FlexBuffersBuilder {
 
     private void writeDouble(double d, int i) {
         if (i == 4) {
-            this.f95bb.putFloat((float) d);
+            this.bb.putFloat((float) d);
         } else if (i == 8) {
-            this.f95bb.putDouble(d);
+            this.bb.putDouble(d);
         }
     }
 
@@ -395,11 +393,11 @@ public class FlexBuffersBuilder {
         int i3 = i;
         while (i3 < this.stack.size()) {
             i3++;
-            iMax = Math.max(iMax, Value.elemWidth(4, 0, ((Value) this.stack.get(i3)).key, this.f95bb.writePosition(), i3));
+            iMax = Math.max(iMax, Value.elemWidth(4, 0, ((Value) this.stack.get(i3)).key, this.bb.writePosition(), i3));
         }
         int iAlign = align(iMax);
         writeInt(j, iAlign);
-        int iWritePosition = this.f95bb.writePosition();
+        int iWritePosition = this.bb.writePosition();
         while (i < this.stack.size()) {
             int i4 = ((Value) this.stack.get(i)).key;
             writeOffset(((Value) this.stack.get(i)).key, iAlign);

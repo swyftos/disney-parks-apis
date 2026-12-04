@@ -1,13 +1,12 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.jsontype.impl;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.annotation.JsonTypeInfo;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.DatabindContext;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.JavaType;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.type.TypeFactory;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class MinimalClassNameIdResolver extends ClassNameIdResolver {
     protected final String _basePackageName;
     protected final String _basePackagePrefix;
@@ -18,7 +17,7 @@ public class MinimalClassNameIdResolver extends ClassNameIdResolver {
         int iLastIndexOf = name.lastIndexOf(46);
         if (iLastIndexOf < 0) {
             this._basePackageName = "";
-            this._basePackagePrefix = InstructionFileId.DOT;
+            this._basePackagePrefix = ".";
         } else {
             this._basePackagePrefix = name.substring(0, iLastIndexOf + 1);
             this._basePackageName = name.substring(0, iLastIndexOf);
@@ -26,8 +25,8 @@ public class MinimalClassNameIdResolver extends ClassNameIdResolver {
     }
 
     @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.jsontype.impl.ClassNameIdResolver, io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.jsontype.TypeIdResolver
-    public JsonTypeInfo.EnumC6684Id getMechanism() {
-        return JsonTypeInfo.EnumC6684Id.MINIMAL_CLASS;
+    public JsonTypeInfo.Id getMechanism() {
+        return JsonTypeInfo.Id.MINIMAL_CLASS;
     }
 
     @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.jsontype.impl.ClassNameIdResolver, io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.jsontype.TypeIdResolver
@@ -38,7 +37,7 @@ public class MinimalClassNameIdResolver extends ClassNameIdResolver {
 
     @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.jsontype.impl.ClassNameIdResolver
     protected JavaType _typeFromId(String str, DatabindContext databindContext) throws IOException {
-        if (str.startsWith(InstructionFileId.DOT)) {
+        if (str.startsWith(".")) {
             StringBuilder sb = new StringBuilder(str.length() + this._basePackageName.length());
             if (this._basePackageName.length() == 0) {
                 sb.append(str.substring(1));

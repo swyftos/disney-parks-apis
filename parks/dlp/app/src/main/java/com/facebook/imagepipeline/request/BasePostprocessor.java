@@ -14,7 +14,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public abstract class BasePostprocessor implements Postprocessor {
     public static final Bitmap.Config FALLBACK_BITMAP_CONFIGURATION = Bitmap.Config.ARGB_8888;
@@ -45,7 +45,7 @@ public abstract class BasePostprocessor implements Postprocessor {
         CloseableReference<Bitmap> closeableReferenceCreateBitmapInternal = platformBitmapFactory.createBitmapInternal(width, height, config);
         try {
             process(closeableReferenceCreateBitmapInternal.get(), bitmap);
-            return closeableReferenceCreateBitmapInternal.mo4126clone();
+            return closeableReferenceCreateBitmapInternal.mo1355clone();
         } finally {
             CloseableReference.closeSafely(closeableReferenceCreateBitmapInternal);
         }

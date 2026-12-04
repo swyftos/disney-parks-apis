@@ -1,6 +1,5 @@
 package kotlinx.coroutines.flow;
 
-import ch.qos.logback.core.net.SyslogConstants;
 import kotlin.Metadata;
 import kotlin.ResultKt;
 import kotlin.Unit;
@@ -8,9 +7,10 @@ import kotlin.coroutines.Continuation;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.InlineMarker;
+import org.bouncycastle.asn1.cmp.PKIFailureInfo;
 
-/* JADX INFO: loaded from: classes6.dex */
-@Metadata(m1837k = 3, m1838mv = {2, 0, 0}, m1840xi = SyslogConstants.LOG_LOCAL6)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
+@Metadata(k = 3, mv = {2, 0, 0}, xi = 176)
 public final class FlowKt__EmittersKt$unsafeTransform$1$1<T> implements FlowCollector {
     final /* synthetic */ FlowCollector $this_unsafeFlow;
     final /* synthetic */ Function3 $transform;
@@ -27,8 +27,8 @@ public final class FlowKt__EmittersKt$unsafeTransform$1$1<T> implements FlowColl
         if (continuation instanceof FlowKt__EmittersKt$unsafeTransform$1$1$emit$1) {
             flowKt__EmittersKt$unsafeTransform$1$1$emit$1 = (FlowKt__EmittersKt$unsafeTransform$1$1$emit$1) continuation;
             int i = flowKt__EmittersKt$unsafeTransform$1$1$emit$1.label;
-            if ((i & Integer.MIN_VALUE) != 0) {
-                flowKt__EmittersKt$unsafeTransform$1$1$emit$1.label = i - Integer.MIN_VALUE;
+            if ((i & PKIFailureInfo.systemUnavail) != 0) {
+                flowKt__EmittersKt$unsafeTransform$1$1$emit$1.label = i - PKIFailureInfo.systemUnavail;
             } else {
                 flowKt__EmittersKt$unsafeTransform$1$1$emit$1 = new FlowKt__EmittersKt$unsafeTransform$1$1$emit$1(this, continuation);
             }

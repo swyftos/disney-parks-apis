@@ -1,10 +1,10 @@
 package com.fasterxml.jackson.core;
 
-import com.fasterxml.jackson.core.p028io.SerializedString;
+import com.fasterxml.jackson.core.io.SerializedString;
 import com.fasterxml.jackson.core.util.Separators;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public interface PrettyPrinter {
     public static final Separators DEFAULT_SEPARATORS = Separators.createDefaultInstance();
     public static final SerializedString DEFAULT_ROOT_VALUE_SEPARATOR = new SerializedString(" ");

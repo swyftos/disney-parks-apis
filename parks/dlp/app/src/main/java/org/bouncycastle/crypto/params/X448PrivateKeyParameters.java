@@ -4,11 +4,11 @@ import java.io.EOFException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.security.SecureRandom;
-import org.bouncycastle.math.p183ec.rfc7748.X448;
+import org.bouncycastle.math.ec.rfc7748.X448;
 import org.bouncycastle.util.Arrays;
-import org.bouncycastle.util.p190io.Streams;
+import org.bouncycastle.util.io.Streams;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class X448PrivateKeyParameters extends AsymmetricKeyParameter {
     public static final int KEY_SIZE = 56;
     public static final int SECRET_SIZE = 56;

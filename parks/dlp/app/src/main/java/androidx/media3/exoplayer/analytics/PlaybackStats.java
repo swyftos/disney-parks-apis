@@ -1,15 +1,13 @@
 package androidx.media3.exoplayer.analytics;
 
 import androidx.annotation.Nullable;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.Format;
 import androidx.media3.common.util.UnstableApi;
-import com.contentsquare.android.error.analysis.apierror.ApiErrorConstants;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class PlaybackStats {
     public static final PlaybackStats EMPTY = merge(new PlaybackStats[0]);
@@ -179,13 +177,13 @@ public final class PlaybackStats {
         int i3 = 0;
         int i4 = 0;
         int i5 = -1;
-        long jMax = C0740C.TIME_UNSET;
-        long jMin = C0740C.TIME_UNSET;
+        long jMax = C.TIME_UNSET;
+        long jMin = C.TIME_UNSET;
         int i6 = 0;
         int i7 = 0;
         int i8 = 0;
         int i9 = 0;
-        long j11 = C0740C.TIME_UNSET;
+        long j11 = C.TIME_UNSET;
         int i10 = 0;
         int i11 = 0;
         int i12 = 0;
@@ -206,13 +204,13 @@ public final class PlaybackStats {
             for (int i22 = 0; i22 < i2; i22++) {
                 jArr[i22] = jArr[i22] + playbackStats.playbackStateDurationsMs[i22];
             }
-            if (jMin == C0740C.TIME_UNSET) {
+            if (jMin == C.TIME_UNSET) {
                 jMin = playbackStats.firstReportedTimeMs;
                 i = length;
             } else {
                 i = length;
                 long j14 = playbackStats.firstReportedTimeMs;
-                if (j14 != C0740C.TIME_UNSET) {
+                if (j14 != C.TIME_UNSET) {
                     jMin = Math.min(jMin, j14);
                 }
             }
@@ -220,11 +218,11 @@ public final class PlaybackStats {
             i7 += playbackStats.abandonedBeforeReadyCount;
             i8 += playbackStats.endedCount;
             i9 += playbackStats.backgroundJoiningCount;
-            if (j11 == C0740C.TIME_UNSET) {
+            if (j11 == C.TIME_UNSET) {
                 j11 = playbackStats.totalValidJoinTimeMs;
             } else {
                 long j15 = playbackStats.totalValidJoinTimeMs;
-                if (j15 != C0740C.TIME_UNSET) {
+                if (j15 != C.TIME_UNSET) {
                     j11 += j15;
                 }
             }
@@ -233,11 +231,11 @@ public final class PlaybackStats {
             i12 += playbackStats.totalPauseBufferCount;
             i13 += playbackStats.totalSeekCount;
             i14 += playbackStats.totalRebufferCount;
-            if (jMax == C0740C.TIME_UNSET) {
+            if (jMax == C.TIME_UNSET) {
                 jMax = playbackStats.maxRebufferTimeMs;
             } else {
                 long j16 = playbackStats.maxRebufferTimeMs;
-                if (j16 != C0740C.TIME_UNSET) {
+                if (j16 != C.TIME_UNSET) {
                     jMax = Math.max(jMax, j16);
                 }
             }
@@ -349,7 +347,7 @@ public final class PlaybackStats {
 
     public long getMediaTimeMsAtRealtimeMs(long j) {
         if (this.mediaTimeHistory.isEmpty()) {
-            return C0740C.TIME_UNSET;
+            return C.TIME_UNSET;
         }
         int i = 0;
         while (i < this.mediaTimeHistory.size() && this.mediaTimeHistory.get(i)[0] <= j) {
@@ -376,7 +374,7 @@ public final class PlaybackStats {
 
     public long getMeanJoinTimeMs() {
         int i = this.validJoinTimeCount;
-        return i == 0 ? C0740C.TIME_UNSET : this.totalValidJoinTimeMs / ((long) i);
+        return i == 0 ? C.TIME_UNSET : this.totalValidJoinTimeMs / ((long) i);
     }
 
     public long getTotalJoinTimeMs() {
@@ -388,7 +386,7 @@ public final class PlaybackStats {
     }
 
     public long getMeanPlayTimeMs() {
-        return this.foregroundPlaybackCount == 0 ? C0740C.TIME_UNSET : getTotalPlayTimeMs() / ((long) this.foregroundPlaybackCount);
+        return this.foregroundPlaybackCount == 0 ? C.TIME_UNSET : getTotalPlayTimeMs() / ((long) this.foregroundPlaybackCount);
     }
 
     public long getTotalPausedTimeMs() {
@@ -396,7 +394,7 @@ public final class PlaybackStats {
     }
 
     public long getMeanPausedTimeMs() {
-        return this.foregroundPlaybackCount == 0 ? C0740C.TIME_UNSET : getTotalPausedTimeMs() / ((long) this.foregroundPlaybackCount);
+        return this.foregroundPlaybackCount == 0 ? C.TIME_UNSET : getTotalPausedTimeMs() / ((long) this.foregroundPlaybackCount);
     }
 
     public long getTotalRebufferTimeMs() {
@@ -404,11 +402,11 @@ public final class PlaybackStats {
     }
 
     public long getMeanRebufferTimeMs() {
-        return this.foregroundPlaybackCount == 0 ? C0740C.TIME_UNSET : getTotalRebufferTimeMs() / ((long) this.foregroundPlaybackCount);
+        return this.foregroundPlaybackCount == 0 ? C.TIME_UNSET : getTotalRebufferTimeMs() / ((long) this.foregroundPlaybackCount);
     }
 
     public long getMeanSingleRebufferTimeMs() {
-        return this.totalRebufferCount == 0 ? C0740C.TIME_UNSET : (getPlaybackStateDurationMs(6) + getPlaybackStateDurationMs(7)) / ((long) this.totalRebufferCount);
+        return this.totalRebufferCount == 0 ? C.TIME_UNSET : (getPlaybackStateDurationMs(6) + getPlaybackStateDurationMs(7)) / ((long) this.totalRebufferCount);
     }
 
     public long getTotalSeekTimeMs() {
@@ -416,11 +414,11 @@ public final class PlaybackStats {
     }
 
     public long getMeanSeekTimeMs() {
-        return this.foregroundPlaybackCount == 0 ? C0740C.TIME_UNSET : getTotalSeekTimeMs() / ((long) this.foregroundPlaybackCount);
+        return this.foregroundPlaybackCount == 0 ? C.TIME_UNSET : getTotalSeekTimeMs() / ((long) this.foregroundPlaybackCount);
     }
 
     public long getMeanSingleSeekTimeMs() {
-        return this.totalSeekCount == 0 ? C0740C.TIME_UNSET : getTotalSeekTimeMs() / ((long) this.totalSeekCount);
+        return this.totalSeekCount == 0 ? C.TIME_UNSET : getTotalSeekTimeMs() / ((long) this.totalSeekCount);
     }
 
     public long getTotalWaitTimeMs() {
@@ -428,7 +426,7 @@ public final class PlaybackStats {
     }
 
     public long getMeanWaitTimeMs() {
-        return this.foregroundPlaybackCount == 0 ? C0740C.TIME_UNSET : getTotalWaitTimeMs() / ((long) this.foregroundPlaybackCount);
+        return this.foregroundPlaybackCount == 0 ? C.TIME_UNSET : getTotalWaitTimeMs() / ((long) this.foregroundPlaybackCount);
     }
 
     public long getTotalPlayAndWaitTimeMs() {
@@ -436,7 +434,7 @@ public final class PlaybackStats {
     }
 
     public long getMeanPlayAndWaitTimeMs() {
-        return this.foregroundPlaybackCount == 0 ? C0740C.TIME_UNSET : getTotalPlayAndWaitTimeMs() / ((long) this.foregroundPlaybackCount);
+        return this.foregroundPlaybackCount == 0 ? C.TIME_UNSET : getTotalPlayAndWaitTimeMs() / ((long) this.foregroundPlaybackCount);
     }
 
     public long getTotalElapsedTimeMs() {
@@ -448,64 +446,98 @@ public final class PlaybackStats {
     }
 
     public long getMeanElapsedTimeMs() {
-        return this.playbackCount == 0 ? C0740C.TIME_UNSET : getTotalElapsedTimeMs() / ((long) this.playbackCount);
+        return this.playbackCount == 0 ? C.TIME_UNSET : getTotalElapsedTimeMs() / ((long) this.playbackCount);
     }
 
     public float getAbandonedBeforeReadyRatio() {
         int i = this.abandonedBeforeReadyCount;
         int i2 = this.playbackCount;
         int i3 = this.foregroundPlaybackCount;
-        return i3 == 0 ? BitmapDescriptorFactory.HUE_RED : (i - (i2 - i3)) / i3;
+        int i4 = i - (i2 - i3);
+        if (i3 == 0) {
+            return 0.0f;
+        }
+        return i4 / i3;
     }
 
     public float getEndedRatio() {
         int i = this.foregroundPlaybackCount;
-        return i == 0 ? BitmapDescriptorFactory.HUE_RED : this.endedCount / i;
+        if (i == 0) {
+            return 0.0f;
+        }
+        return this.endedCount / i;
     }
 
     public float getMeanPauseCount() {
         int i = this.foregroundPlaybackCount;
-        return i == 0 ? BitmapDescriptorFactory.HUE_RED : this.totalPauseCount / i;
+        if (i == 0) {
+            return 0.0f;
+        }
+        return this.totalPauseCount / i;
     }
 
     public float getMeanPauseBufferCount() {
         int i = this.foregroundPlaybackCount;
-        return i == 0 ? BitmapDescriptorFactory.HUE_RED : this.totalPauseBufferCount / i;
+        if (i == 0) {
+            return 0.0f;
+        }
+        return this.totalPauseBufferCount / i;
     }
 
     public float getMeanSeekCount() {
         int i = this.foregroundPlaybackCount;
-        return i == 0 ? BitmapDescriptorFactory.HUE_RED : this.totalSeekCount / i;
+        if (i == 0) {
+            return 0.0f;
+        }
+        return this.totalSeekCount / i;
     }
 
     public float getMeanRebufferCount() {
         int i = this.foregroundPlaybackCount;
-        return i == 0 ? BitmapDescriptorFactory.HUE_RED : this.totalRebufferCount / i;
+        if (i == 0) {
+            return 0.0f;
+        }
+        return this.totalRebufferCount / i;
     }
 
     public float getWaitTimeRatio() {
         long totalPlayAndWaitTimeMs = getTotalPlayAndWaitTimeMs();
-        return totalPlayAndWaitTimeMs == 0 ? BitmapDescriptorFactory.HUE_RED : getTotalWaitTimeMs() / totalPlayAndWaitTimeMs;
+        if (totalPlayAndWaitTimeMs == 0) {
+            return 0.0f;
+        }
+        return getTotalWaitTimeMs() / totalPlayAndWaitTimeMs;
     }
 
     public float getJoinTimeRatio() {
         long totalPlayAndWaitTimeMs = getTotalPlayAndWaitTimeMs();
-        return totalPlayAndWaitTimeMs == 0 ? BitmapDescriptorFactory.HUE_RED : getTotalJoinTimeMs() / totalPlayAndWaitTimeMs;
+        if (totalPlayAndWaitTimeMs == 0) {
+            return 0.0f;
+        }
+        return getTotalJoinTimeMs() / totalPlayAndWaitTimeMs;
     }
 
     public float getRebufferTimeRatio() {
         long totalPlayAndWaitTimeMs = getTotalPlayAndWaitTimeMs();
-        return totalPlayAndWaitTimeMs == 0 ? BitmapDescriptorFactory.HUE_RED : getTotalRebufferTimeMs() / totalPlayAndWaitTimeMs;
+        if (totalPlayAndWaitTimeMs == 0) {
+            return 0.0f;
+        }
+        return getTotalRebufferTimeMs() / totalPlayAndWaitTimeMs;
     }
 
     public float getSeekTimeRatio() {
         long totalPlayAndWaitTimeMs = getTotalPlayAndWaitTimeMs();
-        return totalPlayAndWaitTimeMs == 0 ? BitmapDescriptorFactory.HUE_RED : getTotalSeekTimeMs() / totalPlayAndWaitTimeMs;
+        if (totalPlayAndWaitTimeMs == 0) {
+            return 0.0f;
+        }
+        return getTotalSeekTimeMs() / totalPlayAndWaitTimeMs;
     }
 
     public float getRebufferRate() {
         long totalPlayTimeMs = getTotalPlayTimeMs();
-        return totalPlayTimeMs == 0 ? BitmapDescriptorFactory.HUE_RED : (this.totalRebufferCount * 1000.0f) / totalPlayTimeMs;
+        if (totalPlayTimeMs == 0) {
+            return 0.0f;
+        }
+        return (this.totalRebufferCount * 1000.0f) / totalPlayTimeMs;
     }
 
     public float getMeanTimeBetweenRebuffers() {
@@ -565,27 +597,39 @@ public final class PlaybackStats {
         if (j == 0) {
             return -1;
         }
-        return (int) ((this.totalBandwidthBytes * ApiErrorConstants.HEADERS_MAX_SIZE) / j);
+        return (int) ((this.totalBandwidthBytes * 8000) / j);
     }
 
     public float getDroppedFramesRate() {
         long totalPlayTimeMs = getTotalPlayTimeMs();
-        return totalPlayTimeMs == 0 ? BitmapDescriptorFactory.HUE_RED : (this.totalDroppedFrames * 1000.0f) / totalPlayTimeMs;
+        if (totalPlayTimeMs == 0) {
+            return 0.0f;
+        }
+        return (this.totalDroppedFrames * 1000.0f) / totalPlayTimeMs;
     }
 
     public float getAudioUnderrunRate() {
         long totalPlayTimeMs = getTotalPlayTimeMs();
-        return totalPlayTimeMs == 0 ? BitmapDescriptorFactory.HUE_RED : (this.totalAudioUnderruns * 1000.0f) / totalPlayTimeMs;
+        if (totalPlayTimeMs == 0) {
+            return 0.0f;
+        }
+        return (this.totalAudioUnderruns * 1000.0f) / totalPlayTimeMs;
     }
 
     public float getFatalErrorRatio() {
         int i = this.foregroundPlaybackCount;
-        return i == 0 ? BitmapDescriptorFactory.HUE_RED : this.fatalErrorPlaybackCount / i;
+        if (i == 0) {
+            return 0.0f;
+        }
+        return this.fatalErrorPlaybackCount / i;
     }
 
     public float getFatalErrorRate() {
         long totalPlayTimeMs = getTotalPlayTimeMs();
-        return totalPlayTimeMs == 0 ? BitmapDescriptorFactory.HUE_RED : (this.fatalErrorCount * 1000.0f) / totalPlayTimeMs;
+        if (totalPlayTimeMs == 0) {
+            return 0.0f;
+        }
+        return (this.fatalErrorCount * 1000.0f) / totalPlayTimeMs;
     }
 
     public float getMeanTimeBetweenFatalErrors() {
@@ -594,12 +638,18 @@ public final class PlaybackStats {
 
     public float getMeanNonFatalErrorCount() {
         int i = this.foregroundPlaybackCount;
-        return i == 0 ? BitmapDescriptorFactory.HUE_RED : this.nonFatalErrorCount / i;
+        if (i == 0) {
+            return 0.0f;
+        }
+        return this.nonFatalErrorCount / i;
     }
 
     public float getNonFatalErrorRate() {
         long totalPlayTimeMs = getTotalPlayTimeMs();
-        return totalPlayTimeMs == 0 ? BitmapDescriptorFactory.HUE_RED : (this.nonFatalErrorCount * 1000.0f) / totalPlayTimeMs;
+        if (totalPlayTimeMs == 0) {
+            return 0.0f;
+        }
+        return (this.nonFatalErrorCount * 1000.0f) / totalPlayTimeMs;
     }
 
     public float getMeanTimeBetweenNonFatalErrors() {

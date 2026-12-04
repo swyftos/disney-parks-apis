@@ -5,19 +5,19 @@ import kotlin.reflect.KProperty;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class StorageKt {
     @NotNull
-    public static final <T> T getValue(@NotNull NotNullLazyValue<? extends T> notNullLazyValue, @Nullable Object obj, @NotNull KProperty<?> p) {
+    public static final <T> T getValue(@NotNull NotNullLazyValue<? extends T> notNullLazyValue, @Nullable Object obj, @NotNull KProperty<?> kProperty) {
         Intrinsics.checkNotNullParameter(notNullLazyValue, "<this>");
-        Intrinsics.checkNotNullParameter(p, "p");
-        return notNullLazyValue.invoke();
+        Intrinsics.checkNotNullParameter(kProperty, "p");
+        return (T) notNullLazyValue.invoke();
     }
 
     @Nullable
-    public static final <T> T getValue(@NotNull NullableLazyValue<? extends T> nullableLazyValue, @Nullable Object obj, @NotNull KProperty<?> p) {
+    public static final <T> T getValue(@NotNull NullableLazyValue<? extends T> nullableLazyValue, @Nullable Object obj, @NotNull KProperty<?> kProperty) {
         Intrinsics.checkNotNullParameter(nullableLazyValue, "<this>");
-        Intrinsics.checkNotNullParameter(p, "p");
-        return nullableLazyValue.invoke();
+        Intrinsics.checkNotNullParameter(kProperty, "p");
+        return (T) nullableLazyValue.invoke();
     }
 }

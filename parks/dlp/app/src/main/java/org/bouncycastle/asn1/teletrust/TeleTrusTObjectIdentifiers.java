@@ -1,9 +1,8 @@
 package org.bouncycastle.asn1.teletrust;
 
-import androidx.exifinterface.media.ExifInterface;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface TeleTrusTObjectIdentifiers {
     public static final ASN1ObjectIdentifier brainpoolP160r1;
     public static final ASN1ObjectIdentifier brainpoolP160t1;
@@ -42,13 +41,13 @@ public interface TeleTrusTObjectIdentifiers {
         ripemd256 = aSN1ObjectIdentifier.branch("2.3");
         ASN1ObjectIdentifier aSN1ObjectIdentifierBranch = aSN1ObjectIdentifier.branch("3.1");
         teleTrusTRSAsignatureAlgorithm = aSN1ObjectIdentifierBranch;
-        rsaSignatureWithripemd160 = aSN1ObjectIdentifierBranch.branch(ExifInterface.GPS_MEASUREMENT_2D);
-        rsaSignatureWithripemd128 = aSN1ObjectIdentifierBranch.branch(ExifInterface.GPS_MEASUREMENT_3D);
+        rsaSignatureWithripemd160 = aSN1ObjectIdentifierBranch.branch("2");
+        rsaSignatureWithripemd128 = aSN1ObjectIdentifierBranch.branch("3");
         rsaSignatureWithripemd256 = aSN1ObjectIdentifierBranch.branch("4");
         ASN1ObjectIdentifier aSN1ObjectIdentifierBranch2 = aSN1ObjectIdentifier.branch("3.2");
         ecSign = aSN1ObjectIdentifierBranch2;
         ecSignWithSha1 = aSN1ObjectIdentifierBranch2.branch("1");
-        ecSignWithRipemd160 = aSN1ObjectIdentifierBranch2.branch(ExifInterface.GPS_MEASUREMENT_2D);
+        ecSignWithRipemd160 = aSN1ObjectIdentifierBranch2.branch("2");
         ASN1ObjectIdentifier aSN1ObjectIdentifierBranch3 = aSN1ObjectIdentifier.branch("3.2.8");
         ecc_brainpool = aSN1ObjectIdentifierBranch3;
         ASN1ObjectIdentifier aSN1ObjectIdentifierBranch4 = aSN1ObjectIdentifierBranch3.branch("1");
@@ -56,8 +55,8 @@ public interface TeleTrusTObjectIdentifiers {
         ASN1ObjectIdentifier aSN1ObjectIdentifierBranch5 = aSN1ObjectIdentifierBranch4.branch("1");
         versionOne = aSN1ObjectIdentifierBranch5;
         brainpoolP160r1 = aSN1ObjectIdentifierBranch5.branch("1");
-        brainpoolP160t1 = aSN1ObjectIdentifierBranch5.branch(ExifInterface.GPS_MEASUREMENT_2D);
-        brainpoolP192r1 = aSN1ObjectIdentifierBranch5.branch(ExifInterface.GPS_MEASUREMENT_3D);
+        brainpoolP160t1 = aSN1ObjectIdentifierBranch5.branch("2");
+        brainpoolP192r1 = aSN1ObjectIdentifierBranch5.branch("3");
         brainpoolP192t1 = aSN1ObjectIdentifierBranch5.branch("4");
         brainpoolP224r1 = aSN1ObjectIdentifierBranch5.branch("5");
         brainpoolP224t1 = aSN1ObjectIdentifierBranch5.branch("6");

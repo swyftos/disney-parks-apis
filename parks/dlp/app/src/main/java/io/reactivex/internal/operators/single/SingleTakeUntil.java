@@ -10,10 +10,11 @@ import io.reactivex.internal.subscriptions.SubscriptionHelper;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.atomic.AtomicReference;
+import kotlin.jvm.internal.LongCompanionObject;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscription;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class SingleTakeUntil<T, U> extends Single<T> {
     final Publisher other;
     final SingleSource source;
@@ -102,7 +103,7 @@ public final class SingleTakeUntil<T, U> extends Single<T> {
 
         @Override // io.reactivex.FlowableSubscriber, org.reactivestreams.Subscriber
         public void onSubscribe(Subscription subscription) {
-            SubscriptionHelper.setOnce(this, subscription, Long.MAX_VALUE);
+            SubscriptionHelper.setOnce(this, subscription, LongCompanionObject.MAX_VALUE);
         }
 
         @Override // org.reactivestreams.Subscriber

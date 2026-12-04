@@ -1,17 +1,16 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.core.base;
 
-import com.microsoft.appcenter.ingestion.models.properties.LongTypedProperty;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.Base64Variant;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonLocation;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonParseException;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonParser;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonToken;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.Version;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.io.IOContext;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.io.NumberInput;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.json.DupDetector;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.json.JsonReadContext;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.json.PackageVersion;
-import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.p103io.IOContext;
-import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.p103io.NumberInput;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.util.ByteArrayBuilder;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.util.TextBuffer;
 import java.io.IOException;
@@ -19,7 +18,7 @@ import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class ParserBase extends ParserMinimalBase {
     protected byte[] _binaryValue;
     protected ByteArrayBuilder _byteArrayBuilder;
@@ -528,7 +527,7 @@ public abstract class ParserBase extends ParserMinimalBase {
     }
 
     protected void _reportTooLongInt(int i, String str) throws IOException {
-        _reportError("Numeric value (%s) out of range of %s", _longIntegerDesc(str), i == 2 ? LongTypedProperty.TYPE : "int");
+        _reportError("Numeric value (%s) out of range of %s", _longIntegerDesc(str), i == 2 ? "long" : "int");
     }
 
     protected void convertNumberToInt() throws IOException {

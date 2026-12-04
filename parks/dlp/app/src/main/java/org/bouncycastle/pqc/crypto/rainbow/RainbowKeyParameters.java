@@ -2,7 +2,7 @@ package org.bouncycastle.pqc.crypto.rainbow;
 
 import org.bouncycastle.crypto.params.AsymmetricKeyParameter;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class RainbowKeyParameters extends AsymmetricKeyParameter {
     private int docLength;
 

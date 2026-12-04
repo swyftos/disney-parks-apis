@@ -11,7 +11,7 @@ import org.junit.rules.TestRule;
 import org.junit.runner.Description;
 import org.junit.runners.model.Statement;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @Beta
 public class GrantPermissionRule implements TestRule {
     private PermissionGranter permissionGranter;
@@ -43,7 +43,6 @@ public class GrantPermissionRule implements TestRule {
         return linkedHashSet;
     }
 
-    @Override // org.junit.rules.TestRule
     public final Statement apply(Statement statement, Description description) {
         return new RequestPermissionStatement(statement);
     }
@@ -59,8 +58,7 @@ public class GrantPermissionRule implements TestRule {
             this.base = statement;
         }
 
-        @Override // org.junit.runners.model.Statement
-        public void evaluate() throws Throwable {
+        public void evaluate() {
             GrantPermissionRule.this.permissionGranter.requestPermissions();
             this.base.evaluate();
         }

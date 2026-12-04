@@ -2,7 +2,7 @@ package org.bouncycastle.pqc.crypto.rainbow.util;
 
 import java.lang.reflect.Array;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class RainbowUtil {
     public static byte[] convertArray(short[] sArr) {
         byte[] bArr = new byte[sArr.length];

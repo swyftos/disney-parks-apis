@@ -14,7 +14,7 @@ import kotlin.reflect.jvm.internal.impl.storage.StorageManager;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class DeserializationContext {
     private final DeserializationComponents components;
     private final DeserializedContainerSource containerSource;
@@ -26,23 +26,23 @@ public final class DeserializationContext {
     private final TypeTable typeTable;
     private final VersionRequirementTable versionRequirementTable;
 
-    public DeserializationContext(@NotNull DeserializationComponents components, @NotNull NameResolver nameResolver, @NotNull DeclarationDescriptor containingDeclaration, @NotNull TypeTable typeTable, @NotNull VersionRequirementTable versionRequirementTable, @NotNull BinaryVersion metadataVersion, @Nullable DeserializedContainerSource deserializedContainerSource, @Nullable TypeDeserializer typeDeserializer, @NotNull List<ProtoBuf.TypeParameter> typeParameters) {
+    public DeserializationContext(@NotNull DeserializationComponents deserializationComponents, @NotNull NameResolver nameResolver, @NotNull DeclarationDescriptor declarationDescriptor, @NotNull TypeTable typeTable, @NotNull VersionRequirementTable versionRequirementTable, @NotNull BinaryVersion binaryVersion, @Nullable DeserializedContainerSource deserializedContainerSource, @Nullable TypeDeserializer typeDeserializer, @NotNull List<ProtoBuf.TypeParameter> list) {
         String presentableString;
-        Intrinsics.checkNotNullParameter(components, "components");
+        Intrinsics.checkNotNullParameter(deserializationComponents, "components");
         Intrinsics.checkNotNullParameter(nameResolver, "nameResolver");
-        Intrinsics.checkNotNullParameter(containingDeclaration, "containingDeclaration");
+        Intrinsics.checkNotNullParameter(declarationDescriptor, "containingDeclaration");
         Intrinsics.checkNotNullParameter(typeTable, "typeTable");
         Intrinsics.checkNotNullParameter(versionRequirementTable, "versionRequirementTable");
-        Intrinsics.checkNotNullParameter(metadataVersion, "metadataVersion");
-        Intrinsics.checkNotNullParameter(typeParameters, "typeParameters");
-        this.components = components;
+        Intrinsics.checkNotNullParameter(binaryVersion, "metadataVersion");
+        Intrinsics.checkNotNullParameter(list, "typeParameters");
+        this.components = deserializationComponents;
         this.nameResolver = nameResolver;
-        this.containingDeclaration = containingDeclaration;
+        this.containingDeclaration = declarationDescriptor;
         this.typeTable = typeTable;
         this.versionRequirementTable = versionRequirementTable;
-        this.metadataVersion = metadataVersion;
+        this.metadataVersion = binaryVersion;
         this.containerSource = deserializedContainerSource;
-        this.typeDeserializer = new TypeDeserializer(this, typeDeserializer, typeParameters, "Deserializer for \"" + containingDeclaration.getName() + '\"', (deserializedContainerSource == null || (presentableString = deserializedContainerSource.getPresentableString()) == null) ? "[container not found]" : presentableString);
+        this.typeDeserializer = new TypeDeserializer(this, typeDeserializer, list, "Deserializer for \"" + declarationDescriptor.getName() + '\"', (deserializedContainerSource == null || (presentableString = deserializedContainerSource.getPresentableString()) == null) ? "[container not found]" : presentableString);
         this.memberDeserializer = new MemberDeserializer(this);
     }
 
@@ -111,18 +111,18 @@ public final class DeserializationContext {
     }
 
     @NotNull
-    public final DeserializationContext childContext(@NotNull DeclarationDescriptor descriptor, @NotNull List<ProtoBuf.TypeParameter> typeParameterProtos, @NotNull NameResolver nameResolver, @NotNull TypeTable typeTable, @NotNull VersionRequirementTable versionRequirementTable, @NotNull BinaryVersion metadataVersion) {
-        Intrinsics.checkNotNullParameter(descriptor, "descriptor");
-        Intrinsics.checkNotNullParameter(typeParameterProtos, "typeParameterProtos");
+    public final DeserializationContext childContext(@NotNull DeclarationDescriptor declarationDescriptor, @NotNull List<ProtoBuf.TypeParameter> list, @NotNull NameResolver nameResolver, @NotNull TypeTable typeTable, @NotNull VersionRequirementTable versionRequirementTable, @NotNull BinaryVersion binaryVersion) {
+        Intrinsics.checkNotNullParameter(declarationDescriptor, "descriptor");
+        Intrinsics.checkNotNullParameter(list, "typeParameterProtos");
         Intrinsics.checkNotNullParameter(nameResolver, "nameResolver");
         Intrinsics.checkNotNullParameter(typeTable, "typeTable");
         VersionRequirementTable versionRequirementTable2 = versionRequirementTable;
         Intrinsics.checkNotNullParameter(versionRequirementTable2, "versionRequirementTable");
-        Intrinsics.checkNotNullParameter(metadataVersion, "metadataVersion");
+        Intrinsics.checkNotNullParameter(binaryVersion, "metadataVersion");
         DeserializationComponents deserializationComponents = this.components;
-        if (!VersionSpecificBehaviorKt.isVersionRequirementTableWrittenCorrectly(metadataVersion)) {
+        if (!VersionSpecificBehaviorKt.isVersionRequirementTableWrittenCorrectly(binaryVersion)) {
             versionRequirementTable2 = this.versionRequirementTable;
         }
-        return new DeserializationContext(deserializationComponents, nameResolver, descriptor, typeTable, versionRequirementTable2, metadataVersion, this.containerSource, this.typeDeserializer, typeParameterProtos);
+        return new DeserializationContext(deserializationComponents, nameResolver, declarationDescriptor, typeTable, versionRequirementTable2, binaryVersion, this.containerSource, this.typeDeserializer, list);
     }
 }

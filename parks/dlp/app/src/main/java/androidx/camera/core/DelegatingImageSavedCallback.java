@@ -4,13 +4,13 @@ import android.graphics.Bitmap;
 import java.util.concurrent.atomic.AtomicReference;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class DelegatingImageSavedCallback implements ImageCapture.OnImageSavedCallback {
     private final AtomicReference _delegate;
 
-    public DelegatingImageSavedCallback(ImageCapture.OnImageSavedCallback delegate) {
-        Intrinsics.checkNotNullParameter(delegate, "delegate");
-        this._delegate = new AtomicReference(delegate);
+    public DelegatingImageSavedCallback(ImageCapture.OnImageSavedCallback onImageSavedCallback) {
+        Intrinsics.checkNotNullParameter(onImageSavedCallback, "delegate");
+        this._delegate = new AtomicReference(onImageSavedCallback);
     }
 
     private final ImageCapture.OnImageSavedCallback getDelegate() {
@@ -56,11 +56,11 @@ final class DelegatingImageSavedCallback implements ImageCapture.OnImageSavedCal
     }
 
     @Override // androidx.camera.core.ImageCapture.OnImageSavedCallback
-    public void onError(ImageCaptureException exception) {
-        Intrinsics.checkNotNullParameter(exception, "exception");
+    public void onError(ImageCaptureException imageCaptureException) {
+        Intrinsics.checkNotNullParameter(imageCaptureException, "exception");
         ImageCapture.OnImageSavedCallback delegate = getDelegate();
         if (delegate != null) {
-            delegate.onError(exception);
+            delegate.onError(imageCaptureException);
         }
     }
 }

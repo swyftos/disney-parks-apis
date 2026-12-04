@@ -11,7 +11,7 @@ import java.net.URISyntaxException;
 import java.net.URL;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class RuntimeHttpUtils {
     public static URI toUri(String str, ClientConfiguration clientConfiguration) {
         if (clientConfiguration == null) {
@@ -49,7 +49,7 @@ public class RuntimeHttpUtils {
         sb.append(strReplaceAll);
         StringBuilder sb2 = new StringBuilder();
         for (Map.Entry<String, String> entry : request.getParameters().entrySet()) {
-            sb2.append(sb2.length() > 0 ? "&" : CallerData.f188NA);
+            sb2.append(sb2.length() > 0 ? "&" : CallerData.NA);
             sb2.append(HttpUtils.urlEncode(entry.getKey(), false));
             sb2.append("=");
             sb2.append(HttpUtils.urlEncode(entry.getValue(), false));

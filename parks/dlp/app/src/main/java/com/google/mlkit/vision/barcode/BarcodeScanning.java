@@ -5,7 +5,7 @@ import com.google.android.gms.common.internal.Preconditions;
 import com.google.mlkit.common.sdkinternal.MlKitContext;
 import com.google.mlkit.vision.barcode.internal.zzg;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class BarcodeScanning {
     @NonNull
     public static BarcodeScanner getClient() {

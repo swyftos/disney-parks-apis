@@ -1,12 +1,11 @@
 package org.apache.commons.lang3;
 
-import com.facebook.soloader.MinElf;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Consumer;
 import org.apache.commons.lang3.arch.Processor;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ArchUtils {
     private static final Map ARCH_TO_PROCESSOR = new HashMap();
 
@@ -24,7 +23,7 @@ public class ArchUtils {
     }
 
     private static void addProcessors(final Processor processor, String... strArr) {
-        org.apache.commons.lang3.stream.Streams.m1973of(strArr).forEach(new Consumer() { // from class: org.apache.commons.lang3.ArchUtils$$ExternalSyntheticLambda0
+        org.apache.commons.lang3.stream.Streams.of(strArr).forEach(new Consumer() { // from class: org.apache.commons.lang3.ArchUtils$$ExternalSyntheticLambda0
             @Override // java.util.function.Consumer
             public final void accept(Object obj) {
                 ArchUtils.addProcessor((String) obj, processor);
@@ -81,11 +80,11 @@ public class ArchUtils {
     }
 
     private static void init_X86_32Bit() {
-        addProcessors(new Processor(Processor.Arch.BIT_32, Processor.Type.X86), MinElf.ISA.X86, "i386", "i486", "i586", "i686", "pentium");
+        addProcessors(new Processor(Processor.Arch.BIT_32, Processor.Type.X86), "x86", "i386", "i486", "i586", "i686", "pentium");
     }
 
     private static void init_X86_64Bit() {
-        addProcessors(new Processor(Processor.Arch.BIT_64, Processor.Type.X86), MinElf.ISA.X86_64, "amd64", "em64t", "universal");
+        addProcessors(new Processor(Processor.Arch.BIT_64, Processor.Type.X86), "x86_64", "amd64", "em64t", "universal");
     }
 
     @Deprecated

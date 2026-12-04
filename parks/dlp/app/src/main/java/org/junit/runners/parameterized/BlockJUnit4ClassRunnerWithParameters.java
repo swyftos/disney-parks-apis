@@ -1,6 +1,5 @@
 package org.junit.runners.parameterized;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Field;
 import java.util.Iterator;
@@ -16,7 +15,7 @@ import org.junit.runners.model.FrameworkMethod;
 import org.junit.runners.model.InitializationError;
 import org.junit.runners.model.Statement;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class BlockJUnit4ClassRunnerWithParameters extends BlockJUnit4ClassRunner {
     private final String name;
     private final Object[] parameters;
@@ -32,21 +31,19 @@ public class BlockJUnit4ClassRunnerWithParameters extends BlockJUnit4ClassRunner
         this.name = testWithParameters.getName();
     }
 
-    /* JADX INFO: renamed from: org.junit.runners.parameterized.BlockJUnit4ClassRunnerWithParameters$1 */
-    static /* synthetic */ class C80661 {
-
-        /* JADX INFO: renamed from: $SwitchMap$org$junit$runners$parameterized$BlockJUnit4ClassRunnerWithParameters$InjectionType */
-        static final /* synthetic */ int[] f4944x98c99894;
+    /* JADX INFO: renamed from: org.junit.runners.parameterized.BlockJUnit4ClassRunnerWithParameters$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
+        static final /* synthetic */ int[] $SwitchMap$org$junit$runners$parameterized$BlockJUnit4ClassRunnerWithParameters$InjectionType;
 
         static {
             int[] iArr = new int[InjectionType.values().length];
-            f4944x98c99894 = iArr;
+            $SwitchMap$org$junit$runners$parameterized$BlockJUnit4ClassRunnerWithParameters$InjectionType = iArr;
             try {
                 iArr[InjectionType.CONSTRUCTOR.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f4944x98c99894[InjectionType.FIELD.ordinal()] = 2;
+                $SwitchMap$org$junit$runners$parameterized$BlockJUnit4ClassRunnerWithParameters$InjectionType[InjectionType.FIELD.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
         }
@@ -55,7 +52,7 @@ public class BlockJUnit4ClassRunnerWithParameters extends BlockJUnit4ClassRunner
     @Override // org.junit.runners.BlockJUnit4ClassRunner
     public Object createTest() throws Exception {
         InjectionType injectionType = getInjectionType();
-        int i = C80661.f4944x98c99894[injectionType.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$org$junit$runners$parameterized$BlockJUnit4ClassRunnerWithParameters$InjectionType[injectionType.ordinal()];
         if (i == 1) {
             return createTestUsingConstructorInjection();
         }
@@ -72,7 +69,7 @@ public class BlockJUnit4ClassRunnerWithParameters extends BlockJUnit4ClassRunner
     private Object createTestUsingFieldInjection() throws Exception {
         List annotatedFieldsByParameter = getAnnotatedFieldsByParameter();
         if (annotatedFieldsByParameter.size() != this.parameters.length) {
-            throw new Exception("Wrong number of parameters and @Parameter fields. @Parameter fields counted: " + annotatedFieldsByParameter.size() + ", available parameters: " + this.parameters.length + InstructionFileId.DOT);
+            throw new Exception("Wrong number of parameters and @Parameter fields. @Parameter fields counted: " + annotatedFieldsByParameter.size() + ", available parameters: " + this.parameters.length + ".");
         }
         Object objNewInstance = getTestClass().getJavaClass().newInstance();
         Iterator it = annotatedFieldsByParameter.iterator();
@@ -121,7 +118,7 @@ public class BlockJUnit4ClassRunnerWithParameters extends BlockJUnit4ClassRunner
             while (it.hasNext()) {
                 int iValue = ((Parameterized.Parameter) ((FrameworkField) it.next()).getField().getAnnotation(Parameterized.Parameter.class)).value();
                 if (iValue < 0 || iValue > annotatedFieldsByParameter.size() - 1) {
-                    list.add(new Exception("Invalid @Parameter value: " + iValue + ". @Parameter fields counted: " + annotatedFieldsByParameter.size() + ". Please use an index between 0 and " + (annotatedFieldsByParameter.size() - 1) + InstructionFileId.DOT));
+                    list.add(new Exception("Invalid @Parameter value: " + iValue + ". @Parameter fields counted: " + annotatedFieldsByParameter.size() + ". Please use an index between 0 and " + (annotatedFieldsByParameter.size() - 1) + "."));
                 } else {
                     iArr[iValue] = iArr[iValue] + 1;
                 }

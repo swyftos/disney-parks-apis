@@ -4,14 +4,12 @@ import android.database.Cursor;
 import android.database.DatabaseUtils;
 import android.os.CancellationSignal;
 import android.text.TextUtils;
-import ch.qos.logback.core.CoreConstants;
-import ch.qos.logback.core.net.SyslogConstants;
 import java.util.Map;
 import java.util.Set;
 import java.util.regex.Pattern;
 import net.zetetic.database.Logger;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class SQLiteQueryBuilder {
     private static final Pattern sLimitPattern = Pattern.compile("\\s*\\d+\\s*(,\\s*\\d+\\s*)?");
     private boolean mStrict;
@@ -38,7 +36,7 @@ public class SQLiteQueryBuilder {
             this.mWhereClause = new StringBuilder(charSequence.length() + 16);
         }
         if (this.mWhereClause.length() == 0) {
-            this.mWhereClause.append(CoreConstants.LEFT_PARENTHESIS_CHAR);
+            this.mWhereClause.append('(');
         }
         this.mWhereClause.append(charSequence);
     }
@@ -48,7 +46,7 @@ public class SQLiteQueryBuilder {
             this.mWhereClause = new StringBuilder(str.length() + 16);
         }
         if (this.mWhereClause.length() == 0) {
-            this.mWhereClause.append(CoreConstants.LEFT_PARENTHESIS_CHAR);
+            this.mWhereClause.append('(');
         }
         DatabaseUtils.appendEscapedSQLString(this.mWhereClause, str);
     }
@@ -72,7 +70,7 @@ public class SQLiteQueryBuilder {
         if (!TextUtils.isEmpty(str6) && !sLimitPattern.matcher(str6).matches()) {
             throw new IllegalArgumentException("invalid LIMIT clauses:" + str6);
         }
-        StringBuilder sb = new StringBuilder(SyslogConstants.LOG_CLOCK);
+        StringBuilder sb = new StringBuilder(120);
         sb.append("SELECT ");
         if (z) {
             sb.append("DISTINCT ");
@@ -131,7 +129,7 @@ public class SQLiteQueryBuilder {
         }
         String strBuildQuery = buildQuery(strArr, str, str2, str3, str4, str5);
         if (Logger.isLoggable("SQLiteQueryBuilder", 3)) {
-            Logger.m1914d("SQLiteQueryBuilder", "Performing query: " + strBuildQuery);
+            Logger.d("SQLiteQueryBuilder", "Performing query: " + strBuildQuery);
         }
         return sQLiteDatabase.rawQueryWithFactory(this.mFactory, strBuildQuery, strArr2, SQLiteDatabase.findEditTable(this.mTables), cancellationSignal);
     }
@@ -143,15 +141,15 @@ public class SQLiteQueryBuilder {
         boolean z = sb2 != null && sb2.length() > 0;
         if (z) {
             sb.append(this.mWhereClause.toString());
-            sb.append(CoreConstants.RIGHT_PARENTHESIS_CHAR);
+            sb.append(')');
         }
         if (str != null && str.length() > 0) {
             if (z) {
                 sb.append(" AND ");
             }
-            sb.append(CoreConstants.LEFT_PARENTHESIS_CHAR);
+            sb.append('(');
             sb.append(str);
-            sb.append(CoreConstants.RIGHT_PARENTHESIS_CHAR);
+            sb.append(')');
         }
         return buildQueryString(this.mDistinct, this.mTables, strArrComputeProjection, sb.toString(), str2, str3, str4, str5);
     }

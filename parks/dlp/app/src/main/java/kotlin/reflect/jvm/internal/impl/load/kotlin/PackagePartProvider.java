@@ -5,7 +5,7 @@ import kotlin.collections.CollectionsKt;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface PackagePartProvider {
     @NotNull
     List<String> findPackageParts(@NotNull String str);
@@ -20,8 +20,8 @@ public interface PackagePartProvider {
 
         @Override // kotlin.reflect.jvm.internal.impl.load.kotlin.PackagePartProvider
         @NotNull
-        public List<String> findPackageParts(@NotNull String packageFqName) {
-            Intrinsics.checkNotNullParameter(packageFqName, "packageFqName");
+        public List<String> findPackageParts(@NotNull String str) {
+            Intrinsics.checkNotNullParameter(str, "packageFqName");
             return CollectionsKt.emptyList();
         }
     }

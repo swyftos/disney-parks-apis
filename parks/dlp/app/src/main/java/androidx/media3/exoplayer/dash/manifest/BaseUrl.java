@@ -4,7 +4,7 @@ import androidx.annotation.Nullable;
 import androidx.media3.common.util.UnstableApi;
 import com.google.common.base.Objects;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class BaseUrl {
     public static final int DEFAULT_DVB_PRIORITY = 1;
@@ -38,6 +38,6 @@ public final class BaseUrl {
     }
 
     public int hashCode() {
-        return Objects.hashCode(this.url, this.serviceLocation, Integer.valueOf(this.priority), Integer.valueOf(this.weight));
+        return Objects.hashCode(new Object[]{this.url, this.serviceLocation, Integer.valueOf(this.priority), Integer.valueOf(this.weight)});
     }
 }

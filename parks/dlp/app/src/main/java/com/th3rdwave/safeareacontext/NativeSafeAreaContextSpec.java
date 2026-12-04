@@ -11,7 +11,7 @@ import java.util.Map;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public abstract class NativeSafeAreaContextSpec extends ReactContextBaseJavaModule implements TurboModule {
     public static final String NAME = "RNCSafeAreaContext";
 
@@ -21,13 +21,11 @@ public abstract class NativeSafeAreaContextSpec extends ReactContextBaseJavaModu
         super(reactApplicationContext);
     }
 
-    @Override // com.facebook.react.bridge.NativeModule
     @Nonnull
     public String getName() {
         return "RNCSafeAreaContext";
     }
 
-    @Override // com.facebook.react.bridge.BaseJavaModule
     @DoNotStrip
     @Nullable
     public final Map<String, Object> getConstants() {

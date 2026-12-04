@@ -5,7 +5,7 @@ import java.net.URL;
 import java.util.Map;
 import org.json.JSONException;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public interface HttpClient extends Closeable {
 
     public interface CallTemplate {

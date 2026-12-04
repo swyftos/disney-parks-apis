@@ -12,9 +12,9 @@ import org.bouncycastle.openpgp.operator.PGPDataEncryptor;
 import org.bouncycastle.openpgp.operator.PGPDataEncryptorBuilder;
 import org.bouncycastle.openpgp.operator.PGPDigestCalculator;
 import org.bouncycastle.openpgp.operator.PGPKeyEncryptionMethodGenerator;
-import org.bouncycastle.util.p190io.TeeOutputStream;
+import org.bouncycastle.util.io.TeeOutputStream;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class PGPEncryptedDataGenerator implements SymmetricKeyAlgorithmTags, StreamGenerator {
     public static final int S2K_SHA1 = 2;
     public static final int S2K_SHA224 = 11;

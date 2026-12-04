@@ -1,8 +1,6 @@
 package com.airbnb.lottie.utils;
 
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class GammaEvaluator {
     private static float OECF_sRGB(float f) {
         return f <= 0.0031308f ? f * 12.92f : (float) ((Math.pow(f, 0.4166666567325592d) * 1.0549999475479126d) - 0.054999999701976776d);
@@ -13,7 +11,7 @@ public class GammaEvaluator {
     }
 
     public static int evaluate(float f, int i, int i2) {
-        if (i == i2 || f <= BitmapDescriptorFactory.HUE_RED) {
+        if (i == i2 || f <= 0.0f) {
             return i;
         }
         if (f >= 1.0f) {

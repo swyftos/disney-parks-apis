@@ -6,7 +6,7 @@ import java.util.RandomAccess;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.RangesKt;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class RingBuffer extends AbstractList implements RandomAccess {
     private final Object[] buffer;
     private final int capacity;

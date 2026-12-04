@@ -2,7 +2,7 @@ package androidx.biometric;
 
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class BiometricErrorData {
     private final int mErrorCode;
     private final CharSequence mErrorMessage;

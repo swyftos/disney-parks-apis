@@ -9,18 +9,14 @@ import com.google.errorprone.annotations.CheckReturnValue;
 import java.nio.ByteBuffer;
 import java.nio.charset.Charset;
 import java.util.Arrays;
-import okio.Utf8;
-import org.apache.commons.lang3.CharUtils;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @CheckReturnValue
 @UnstableApi
 public final class ParsableByteArray {
-    private static final char[] CR_AND_LF = {CharUtils.f3982CR, '\n'};
-
-    /* JADX INFO: renamed from: LF */
-    private static final char[] f108LF = {'\n'};
-    private static final ImmutableSet SUPPORTED_CHARSETS_FOR_READLINE = ImmutableSet.m1568of(Charsets.US_ASCII, Charsets.UTF_8, Charsets.UTF_16, Charsets.UTF_16BE, Charsets.UTF_16LE);
+    private static final char[] CR_AND_LF = {'\r', '\n'};
+    private static final char[] LF = {'\n'};
+    private static final ImmutableSet SUPPORTED_CHARSETS_FOR_READLINE = ImmutableSet.of(Charsets.US_ASCII, Charsets.UTF_8, Charsets.UTF_16, Charsets.UTF_16BE, Charsets.UTF_16LE);
     private byte[] data;
     private int limit;
     private int position;
@@ -495,7 +491,7 @@ public final class ParsableByteArray {
             if ((b & 192) != 128) {
                 throw new NumberFormatException("Invalid UTF-8 sequence continuation byte: " + j);
             }
-            j = (j << 6) | ((long) (b & Utf8.REPLACEMENT_BYTE));
+            j = (j << 6) | ((long) (b & 63));
         }
         this.position += i2;
         return j;
@@ -565,7 +561,7 @@ public final class ParsableByteArray {
 
     private void skipLineTerminator(Charset charset) {
         if (readCharacterIfInList(charset, CR_AND_LF) == '\r') {
-            readCharacterIfInList(charset, f108LF);
+            readCharacterIfInList(charset, LF);
         }
     }
 

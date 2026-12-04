@@ -10,7 +10,7 @@ import org.junit.TestCouldNotBeSkippedException;
 import org.junit.internal.AssumptionViolatedException;
 import org.junit.internal.Throwables;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class MultipleFailureException extends Exception {
     private static final long serialVersionUID = 1;
     private final List fErrors;
@@ -20,7 +20,9 @@ public class MultipleFailureException extends Exception {
             throw new IllegalArgumentException("List of Throwables must not be empty");
         }
         this.fErrors = new ArrayList(list.size());
-        for (Throwable testCouldNotBeSkippedException : list) {
+        Iterator<Throwable> it = list.iterator();
+        while (it.hasNext()) {
+            TestCouldNotBeSkippedException testCouldNotBeSkippedException = (Throwable) it.next();
             if (testCouldNotBeSkippedException instanceof AssumptionViolatedException) {
                 testCouldNotBeSkippedException = new TestCouldNotBeSkippedException((AssumptionViolatedException) testCouldNotBeSkippedException);
             }

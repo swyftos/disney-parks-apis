@@ -19,7 +19,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public abstract class DataManager {
     private final SQLiteOpenHelper openHelper;
@@ -45,13 +45,13 @@ public abstract class DataManager {
 
             @Override // android.database.sqlite.SQLiteOpenHelper
             public void onUpgrade(SQLiteDatabase sQLiteDatabase, int i2, int i3) {
-                UALog.m1741d("Upgrading database %s from version %s to %s", sQLiteDatabase, Integer.valueOf(i2), Integer.valueOf(i3));
+                UALog.d("Upgrading database %s from version %s to %s", new Object[]{sQLiteDatabase, Integer.valueOf(i2), Integer.valueOf(i3)});
                 DataManager.this.onUpgrade(sQLiteDatabase, i2, i3);
             }
 
             @Override // android.database.sqlite.SQLiteOpenHelper
             public void onDowngrade(SQLiteDatabase sQLiteDatabase, int i2, int i3) {
-                UALog.m1741d("Downgrading database %s from version %s to %s", sQLiteDatabase, Integer.valueOf(i2), Integer.valueOf(i3));
+                UALog.d("Downgrading database %s from version %s to %s", new Object[]{sQLiteDatabase, Integer.valueOf(i2), Integer.valueOf(i3)});
                 DataManager.this.onDowngrade(sQLiteDatabase, i2, i3);
             }
 
@@ -76,7 +76,7 @@ public abstract class DataManager {
                 return this.openHelper.getWritableDatabase();
             } catch (SQLiteException e) {
                 SystemClock.sleep(100L);
-                UALog.m1746e(e, "DataManager - Error opening writable database. Retrying...", new Object[0]);
+                UALog.e(e, "DataManager - Error opening writable database. Retrying...", new Object[0]);
             }
         }
         return null;
@@ -89,14 +89,14 @@ public abstract class DataManager {
                 return this.openHelper.getReadableDatabase();
             } catch (SQLiteException e) {
                 SystemClock.sleep(100L);
-                UALog.m1746e(e, "DataManager - Error opening readable database. Retrying...", new Object[0]);
+                UALog.e(e, "DataManager - Error opening readable database. Retrying...", new Object[0]);
             }
         }
         return null;
     }
 
     protected void onUpgrade(@NonNull SQLiteDatabase sQLiteDatabase, int i, int i2) {
-        UALog.m1741d("onUpgrade not implemented yet.", new Object[0]);
+        UALog.d("onUpgrade not implemented yet.", new Object[0]);
     }
 
     protected void onDowngrade(@NonNull SQLiteDatabase sQLiteDatabase, int i, int i2) {
@@ -115,7 +115,7 @@ public abstract class DataManager {
             try {
                 return writableDatabase.delete(str, str2, strArr);
             } catch (Exception e) {
-                UALog.m1746e(e, "Unable to delete item from a database", new Object[0]);
+                UALog.e(e, "Unable to delete item from a database", new Object[0]);
             }
         }
         return -1;
@@ -133,7 +133,7 @@ public abstract class DataManager {
             try {
                 writableDatabase.replaceOrThrow(str, null, contentValues);
             } catch (Exception e) {
-                UALog.m1746e(e, "Unable to insert into database", new Object[0]);
+                UALog.e(e, "Unable to insert into database", new Object[0]);
                 writableDatabase.endTransaction();
                 return Collections.emptyList();
             }
@@ -151,7 +151,7 @@ public abstract class DataManager {
             try {
                 return this.getWritableDatabase().replaceOrThrow(str, null, contentValues);
             } catch (Exception e) {
-                UALog.m1746e(e, "Unable to insert into database", new Object[0]);
+                UALog.e(e, "Unable to insert into database", new Object[0]);
             }
         }
         return -1L;
@@ -166,7 +166,7 @@ public abstract class DataManager {
             try {
                 return writableDatabase.update(str, contentValues, str2, strArr);
             } catch (SQLException e) {
-                UALog.m1746e(e, "Update Failed", new Object[0]);
+                UALog.e(e, "Update Failed", new Object[0]);
             }
         }
         return -1;
@@ -187,7 +187,7 @@ public abstract class DataManager {
             try {
                 return readableDatabase.query(str, strArr, str2, strArr2, null, null, str3, str4);
             } catch (SQLException e) {
-                UALog.m1746e(e, "Query Failed", new Object[0]);
+                UALog.e(e, "Query Failed", new Object[0]);
             }
         }
         return null;
@@ -203,7 +203,7 @@ public abstract class DataManager {
             try {
                 return readableDatabase.rawQuery(str, strArr);
             } catch (SQLException e) {
-                UALog.m1746e(e, "Query failed", new Object[0]);
+                UALog.e(e, "Query failed", new Object[0]);
             }
         }
         return null;
@@ -213,7 +213,7 @@ public abstract class DataManager {
         try {
             this.openHelper.close();
         } catch (Exception e) {
-            UALog.m1746e(e, "Failed to close the database.", new Object[0]);
+            UALog.e(e, "Failed to close the database.", new Object[0]);
         }
     }
 
@@ -225,7 +225,7 @@ public abstract class DataManager {
         try {
             return context.getDatabasePath(this.path).delete();
         } catch (Exception e) {
-            UALog.m1746e(e, "Failed to delete database: " + this.path, new Object[0]);
+            UALog.e(e, "Failed to delete database: " + this.path, new Object[0]);
             return false;
         }
     }
@@ -234,7 +234,7 @@ public abstract class DataManager {
         String str3 = str + "_" + str2;
         File file = new File(ContextCompat.getNoBackupFilesDir(context), "com.urbanairship.databases");
         if (!file.exists() && !file.mkdirs()) {
-            UALog.m1744e("Failed to create UA no backup directory.", new Object[0]);
+            UALog.e("Failed to create UA no backup directory.", new Object[0]);
         }
         File file2 = new File(file, str3);
         File[] fileArr = {context.getDatabasePath(str3), new File(file, str2), context.getDatabasePath(str2)};
@@ -250,7 +250,7 @@ public abstract class DataManager {
                 File file4 = new File(file3.getAbsolutePath() + "-journal");
                 if (file4.exists()) {
                     if (!file4.renameTo(new File(file2.getAbsolutePath() + "-journal"))) {
-                        UALog.m1744e("Failed to move the journal file: " + file4, new Object[0]);
+                        UALog.e("Failed to move the journal file: " + file4, new Object[0]);
                     }
                 }
             }

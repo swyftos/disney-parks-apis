@@ -3,23 +3,21 @@ package com.urbanairship.iam.assets;
 import android.content.Context;
 import android.net.Uri;
 import android.os.storage.StorageManager;
-import androidx.constraintlayout.core.motion.utils.TypedValues;
 import androidx.core.net.UriKt;
-import ch.qos.logback.core.CoreConstants;
 import com.urbanairship.UALog;
 import com.urbanairship.util.FileUtils;
 import java.io.File;
 import java.io.IOException;
 import kotlin.Metadata;
+import kotlin.io.FilesKt;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.SourceDebugExtension;
-import kotlin.p163io.FilesKt;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\t\b\u0000\u0018\u0000 \u00172\u00020\u0001:\u0001\u0017B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\u0010\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\rH\u0016J\u0010\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u0005H\u0016J\u0010\u0010\u0011\u001a\u00020\u00072\u0006\u0010\u0010\u001a\u00020\u0005H\u0016J\b\u0010\u0012\u001a\u00020\rH\u0002J\b\u0010\u0013\u001a\u00020\rH\u0016J\u0018\u0010\u0014\u001a\u00020\u000f2\u0006\u0010\u0015\u001a\u00020\r2\u0006\u0010\u0016\u001a\u00020\rH\u0016R\u000e\u0010\u0004\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0018"}, m1836d2 = {"Lcom/urbanairship/iam/assets/DefaultAssetFileManager;", "Lcom/urbanairship/iam/assets/AssetFileManager;", "context", "Landroid/content/Context;", "rootFolder", "", "(Landroid/content/Context;Ljava/lang/String;)V", "Ljava/io/File;", "storageManager", "Landroid/os/storage/StorageManager;", "assetItemExists", "", "cacheUri", "Landroid/net/Uri;", "clearAssets", "", "identifier", "ensureCacheDirectory", "ensureRootCacheDirectory", "getRootDirectory", "moveAsset", "from", TypedValues.TransitionType.S_TO, "Companion", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\t\b\u0000\u0018\u0000 \u00172\u00020\u0001:\u0001\u0017B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\u0010\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\rH\u0016J\u0010\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u0005H\u0016J\u0010\u0010\u0011\u001a\u00020\u00072\u0006\u0010\u0010\u001a\u00020\u0005H\u0016J\b\u0010\u0012\u001a\u00020\rH\u0002J\b\u0010\u0013\u001a\u00020\rH\u0016J\u0018\u0010\u0014\u001a\u00020\u000f2\u0006\u0010\u0015\u001a\u00020\r2\u0006\u0010\u0016\u001a\u00020\rH\u0016R\u000e\u0010\u0004\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0018"}, d2 = {"Lcom/urbanairship/iam/assets/DefaultAssetFileManager;", "Lcom/urbanairship/iam/assets/AssetFileManager;", "context", "Landroid/content/Context;", "rootFolder", "", "(Landroid/content/Context;Ljava/lang/String;)V", "Ljava/io/File;", "storageManager", "Landroid/os/storage/StorageManager;", "assetItemExists", "", "cacheUri", "Landroid/net/Uri;", "clearAssets", "", "identifier", "ensureCacheDirectory", "ensureRootCacheDirectory", "getRootDirectory", "moveAsset", "from", "to", "Companion", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nAssetFileManager.kt\nKotlin\n*S Kotlin\n*F\n+ 1 AssetFileManager.kt\ncom/urbanairship/iam/assets/DefaultAssetFileManager\n+ 2 Uri.kt\nandroidx/core/net/UriKt\n*L\n1#1,135:1\n36#2:136\n*S KotlinDebug\n*F\n+ 1 AssetFileManager.kt\ncom/urbanairship/iam/assets/DefaultAssetFileManager\n*L\n128#1:136\n*E\n"})
 public final class DefaultAssetFileManager implements AssetFileManager {
     private final File rootFolder;
@@ -56,7 +54,7 @@ public final class DefaultAssetFileManager implements AssetFileManager {
         try {
             this.storageManager.setCacheBehaviorGroup(file, true);
         } catch (IOException e) {
-            UALog.m1747e(e, (Function0<String>) new Function0() { // from class: com.urbanairship.iam.assets.DefaultAssetFileManager.ensureCacheDirectory.1
+            UALog.e(e, new Function0() { // from class: com.urbanairship.iam.assets.DefaultAssetFileManager.ensureCacheDirectory.1
                 /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                 {
                     super(0);
@@ -94,7 +92,7 @@ public final class DefaultAssetFileManager implements AssetFileManager {
                 FilesKt.copyTo$default(file, file2, true, 0, 4, null);
                 file.delete();
             } catch (Exception e) {
-                UALog.m1747e(e, (Function0<String>) new Function0() { // from class: com.urbanairship.iam.assets.DefaultAssetFileManager.moveAsset.1
+                UALog.e(e, new Function0() { // from class: com.urbanairship.iam.assets.DefaultAssetFileManager.moveAsset.1
                     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                     {
                         super(0);
@@ -102,13 +100,13 @@ public final class DefaultAssetFileManager implements AssetFileManager {
 
                     @Override // kotlin.jvm.functions.Function0
                     public final String invoke() {
-                        return "Failed to copy asset file from '" + from + "' to '" + to + CoreConstants.SINGLE_QUOTE_CHAR;
+                        return "Failed to copy asset file from '" + from + "' to '" + to + '\'';
                     }
                 });
                 return;
             }
         }
-        UALog.v$default(null, new Function0() { // from class: com.urbanairship.iam.assets.DefaultAssetFileManager.moveAsset.2
+        UALog.v$default((Throwable) null, new Function0() { // from class: com.urbanairship.iam.assets.DefaultAssetFileManager.moveAsset.2
             /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
                 super(0);
@@ -116,9 +114,9 @@ public final class DefaultAssetFileManager implements AssetFileManager {
 
             @Override // kotlin.jvm.functions.Function0
             public final String invoke() {
-                return "Moved asset file from '" + from + "' to '" + to + CoreConstants.SINGLE_QUOTE_CHAR;
+                return "Moved asset file from '" + from + "' to '" + to + '\'';
             }
-        }, 1, null);
+        }, 1, (Object) null);
     }
 
     @Override // com.urbanairship.iam.assets.AssetFileManager

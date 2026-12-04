@@ -9,7 +9,7 @@ import com.facebook.react.bridge.ReadableArray;
 import com.facebook.react.turbomodule.core.interfaces.TurboModule;
 import javax.annotation.Nonnull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public abstract class NativeClipboardModuleSpec extends ReactContextBaseJavaModule implements TurboModule {
     public static final String NAME = "RNCClipboard";
 
@@ -85,7 +85,6 @@ public abstract class NativeClipboardModuleSpec extends ReactContextBaseJavaModu
         super(reactApplicationContext);
     }
 
-    @Override // com.facebook.react.bridge.NativeModule
     @Nonnull
     public String getName() {
         return "RNCClipboard";

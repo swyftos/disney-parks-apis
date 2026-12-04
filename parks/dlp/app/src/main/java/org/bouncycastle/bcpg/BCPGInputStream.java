@@ -3,40 +3,37 @@ package org.bouncycastle.bcpg;
 import java.io.EOFException;
 import java.io.IOException;
 import java.io.InputStream;
-import org.bouncycastle.util.p190io.Streams;
+import org.bouncycastle.asn1.eac.CertificateHolderAuthorization;
+import org.bouncycastle.util.io.Streams;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class BCPGInputStream extends InputStream implements PacketTags {
-
-    /* JADX INFO: renamed from: in */
-    InputStream f4091in;
+    InputStream in;
     boolean next = false;
     int nextB;
 
     private static class PartialInputStream extends InputStream {
         private int dataLength;
-
-        /* JADX INFO: renamed from: in */
-        private BCPGInputStream f4092in;
+        private BCPGInputStream in;
         private boolean partial;
 
         PartialInputStream(BCPGInputStream bCPGInputStream, boolean z, int i) {
-            this.f4092in = bCPGInputStream;
+            this.in = bCPGInputStream;
             this.partial = z;
             this.dataLength = i;
         }
 
         private int loadDataLength() throws IOException {
-            int i = this.f4092in.read();
+            int i = this.in.read();
             if (i < 0) {
                 return -1;
             }
             this.partial = false;
             if (i >= 192) {
                 if (i <= 223) {
-                    i = ((i - 192) << 8) + this.f4092in.read() + 192;
+                    i = ((i - CertificateHolderAuthorization.CVCA) << 8) + this.in.read() + CertificateHolderAuthorization.CVCA;
                 } else if (i == 255) {
-                    i = (this.f4092in.read() << 24) | (this.f4092in.read() << 16) | (this.f4092in.read() << 8) | this.f4092in.read();
+                    i = (this.in.read() << 24) | (this.in.read() << 16) | (this.in.read() << 8) | this.in.read();
                 } else {
                     this.partial = true;
                     i = 1 << (i & 31);
@@ -48,7 +45,7 @@ public class BCPGInputStream extends InputStream implements PacketTags {
 
         @Override // java.io.InputStream
         public int available() throws IOException {
-            int iAvailable = this.f4092in.available();
+            int iAvailable = this.in.available();
             int i = this.dataLength;
             if (iAvailable <= i || i < 0) {
                 return iAvailable;
@@ -66,7 +63,7 @@ public class BCPGInputStream extends InputStream implements PacketTags {
                     return -1;
                 }
             }
-            int i = this.f4092in.read();
+            int i = this.in.read();
             if (i < 0) {
                 throw new EOFException("premature end of stream in PartialInputStream");
             }
@@ -82,7 +79,7 @@ public class BCPGInputStream extends InputStream implements PacketTags {
                     if (i3 <= i2 && i3 >= 0) {
                         i2 = i3;
                     }
-                    int i4 = this.f4092in.read(bArr, i, i2);
+                    int i4 = this.in.read(bArr, i, i2);
                     if (i4 < 0) {
                         throw new EOFException("premature end of stream in PartialInputStream");
                     }
@@ -98,23 +95,23 @@ public class BCPGInputStream extends InputStream implements PacketTags {
     }
 
     public BCPGInputStream(InputStream inputStream) {
-        this.f4091in = inputStream;
+        this.in = inputStream;
     }
 
     @Override // java.io.InputStream
     public int available() throws IOException {
-        return this.f4091in.available();
+        return this.in.available();
     }
 
     @Override // java.io.InputStream, java.io.Closeable, java.lang.AutoCloseable
     public void close() throws IOException {
-        this.f4091in.close();
+        this.in.close();
     }
 
     public int nextPacketTag() throws IOException {
         if (!this.next) {
             try {
-                this.nextB = this.f4091in.read();
+                this.nextB = this.in.read();
             } catch (EOFException unused) {
                 this.nextB = -1;
             }
@@ -131,7 +128,7 @@ public class BCPGInputStream extends InputStream implements PacketTags {
     @Override // java.io.InputStream
     public int read() throws IOException {
         if (!this.next) {
-            return this.f4091in.read();
+            return this.in.read();
         }
         this.next = false;
         return this.nextB;
@@ -143,7 +140,7 @@ public class BCPGInputStream extends InputStream implements PacketTags {
             return 0;
         }
         if (!this.next) {
-            return this.f4091in.read(bArr, i, i2);
+            return this.in.read(bArr, i, i2);
         }
         int i3 = this.nextB;
         if (i3 < 0) {
@@ -188,11 +185,11 @@ public class BCPGInputStream extends InputStream implements PacketTags {
             if (i2 < 192) {
                 z = false;
             } else if (i2 <= 223) {
-                i2 = ((i2 - 192) << 8) + this.f4091in.read() + 192;
+                i2 = ((i2 - 192) << 8) + this.in.read() + CertificateHolderAuthorization.CVCA;
                 z = false;
             } else if (i2 == 255) {
-                i3 = (this.f4091in.read() << 24) | (this.f4091in.read() << 16) | (this.f4091in.read() << 8);
-                i4 = this.f4091in.read();
+                i3 = (this.in.read() << 24) | (this.in.read() << 16) | (this.in.read() << 8);
+                i4 = this.in.read();
                 i2 = i3 | i4;
                 z = false;
             } else {

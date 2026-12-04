@@ -16,47 +16,44 @@ import kotlin.jvm.functions.Function4;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Ref;
 import kotlinx.coroutines.Job;
+import org.bouncycastle.asn1.cmp.PKIFailureInfo;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 abstract /* synthetic */ class FlowKt__ErrorsKt {
 
-    /* JADX INFO: renamed from: kotlinx.coroutines.flow.FlowKt__ErrorsKt$catchImpl$1 */
-    static final class C73571 extends ContinuationImpl {
+    /* JADX INFO: renamed from: kotlinx.coroutines.flow.FlowKt__ErrorsKt$catchImpl$1, reason: invalid class name */
+    static final class AnonymousClass1 extends ContinuationImpl {
         Object L$0;
         int label;
         /* synthetic */ Object result;
 
-        C73571(Continuation continuation) {
+        AnonymousClass1(Continuation continuation) {
             super(continuation);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             this.result = obj;
-            this.label |= Integer.MIN_VALUE;
+            this.label |= PKIFailureInfo.systemUnavail;
             return FlowKt.catchImpl(null, null, this);
         }
     }
 
-    /* JADX INFO: renamed from: kotlinx.coroutines.flow.FlowKt__ErrorsKt$retry$1 */
-    static final class C73591 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: kotlinx.coroutines.flow.FlowKt__ErrorsKt$retry$1, reason: invalid class name and case insensitive filesystem */
+    static final class C00851 extends SuspendLambda implements Function2 {
         int label;
 
-        C73591(Continuation continuation) {
+        C00851(Continuation continuation) {
             super(2, continuation);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            return new C73591(continuation);
+            return new C00851(continuation);
         }
 
-        @Override // kotlin.jvm.functions.Function2
         public final Object invoke(Throwable th, Continuation continuation) {
-            return ((C73591) create(th, continuation)).invokeSuspend(Unit.INSTANCE);
+            return create(th, continuation).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             IntrinsicsKt.getCOROUTINE_SUSPENDED();
             if (this.label != 0) {
@@ -72,13 +69,13 @@ abstract /* synthetic */ class FlowKt__ErrorsKt {
             j = Long.MAX_VALUE;
         }
         if ((i & 2) != 0) {
-            function2 = new C73591(null);
+            function2 = new C00851(null);
         }
         return FlowKt.retry(flow, j, function2);
     }
 
-    /* JADX INFO: renamed from: kotlinx.coroutines.flow.FlowKt__ErrorsKt$retry$3 */
-    static final class C73603 extends SuspendLambda implements Function4 {
+    /* JADX INFO: renamed from: kotlinx.coroutines.flow.FlowKt__ErrorsKt$retry$3, reason: invalid class name */
+    static final class AnonymousClass3 extends SuspendLambda implements Function4 {
         final /* synthetic */ Function2 $predicate;
         final /* synthetic */ long $retries;
         /* synthetic */ long J$0;
@@ -86,26 +83,24 @@ abstract /* synthetic */ class FlowKt__ErrorsKt {
         int label;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C73603(long j, Function2 function2, Continuation continuation) {
+        AnonymousClass3(long j, Function2 function2, Continuation continuation) {
             super(4, continuation);
             this.$retries = j;
             this.$predicate = function2;
         }
 
-        @Override // kotlin.jvm.functions.Function4
         public /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2, Object obj3, Object obj4) {
             return invoke((FlowCollector) obj, (Throwable) obj2, ((Number) obj3).longValue(), (Continuation) obj4);
         }
 
         public final Object invoke(FlowCollector flowCollector, Throwable th, long j, Continuation continuation) {
-            C73603 c73603 = new C73603(this.$retries, this.$predicate, continuation);
-            c73603.L$0 = th;
-            c73603.J$0 = j;
-            return c73603.invokeSuspend(Unit.INSTANCE);
+            AnonymousClass3 anonymousClass3 = new AnonymousClass3(this.$retries, this.$predicate, continuation);
+            anonymousClass3.L$0 = th;
+            anonymousClass3.J$0 = j;
+            return anonymousClass3.invokeSuspend(Unit.INSTANCE);
         }
 
         /* JADX WARN: Code duplicated, block: B:16:0x003a  */
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             int i = this.label;
@@ -135,11 +130,11 @@ abstract /* synthetic */ class FlowKt__ErrorsKt {
         if (j <= 0) {
             throw new IllegalArgumentException(("Expected positive amount of retries, but had " + j).toString());
         }
-        return FlowKt.retryWhen(flow, new C73603(j, function2, null));
+        return FlowKt.retryWhen(flow, new AnonymousClass3(j, function2, null));
     }
 
     /* JADX INFO: renamed from: catch, reason: not valid java name */
-    public static final Flow m5974catch(Flow flow, Function3 function3) {
+    public static final Flow m283catch(Flow flow, Function3 function3) {
         return new FlowKt__ErrorsKt$catch$$inlined$unsafeFlow$1(flow, function3);
     }
 
@@ -148,32 +143,31 @@ abstract /* synthetic */ class FlowKt__ErrorsKt {
     }
 
     /* JADX WARN: Code duplicated, block: B:7:0x0013  */
-    /* JADX WARN: Multi-variable type inference failed */
     public static final Object catchImpl(Flow flow, FlowCollector flowCollector, Continuation continuation) throws Throwable {
-        C73571 c73571;
+        AnonymousClass1 anonymousClass1;
         Ref.ObjectRef objectRef;
-        if (continuation instanceof C73571) {
-            c73571 = (C73571) continuation;
-            int i = c73571.label;
-            if ((i & Integer.MIN_VALUE) != 0) {
-                c73571.label = i - Integer.MIN_VALUE;
+        if (continuation instanceof AnonymousClass1) {
+            anonymousClass1 = (AnonymousClass1) continuation;
+            int i = anonymousClass1.label;
+            if ((i & PKIFailureInfo.systemUnavail) != 0) {
+                anonymousClass1.label = i - PKIFailureInfo.systemUnavail;
             } else {
-                c73571 = new C73571(continuation);
+                anonymousClass1 = new AnonymousClass1(continuation);
             }
         } else {
-            c73571 = new C73571(continuation);
+            anonymousClass1 = new AnonymousClass1(continuation);
         }
-        Object obj = c73571.result;
+        Object obj = anonymousClass1.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i2 = c73571.label;
+        int i2 = anonymousClass1.label;
         if (i2 == 0) {
             ResultKt.throwOnFailure(obj);
             Ref.ObjectRef objectRef2 = new Ref.ObjectRef();
             try {
-                C73582 c73582 = new C73582(flowCollector, objectRef2);
-                c73571.L$0 = objectRef2;
-                c73571.label = 1;
-                if (flow.collect(c73582, c73571) == coroutine_suspended) {
+                AnonymousClass2 anonymousClass2 = new AnonymousClass2(flowCollector, objectRef2);
+                anonymousClass1.L$0 = objectRef2;
+                anonymousClass1.label = 1;
+                if (flow.collect(anonymousClass2, anonymousClass1) == coroutine_suspended) {
                     return coroutine_suspended;
                 }
                 return null;
@@ -185,7 +179,7 @@ abstract /* synthetic */ class FlowKt__ErrorsKt {
             if (i2 != 1) {
                 throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
-            objectRef = (Ref.ObjectRef) c73571.L$0;
+            objectRef = (Ref.ObjectRef) anonymousClass1.L$0;
             try {
                 ResultKt.throwOnFailure(obj);
                 return null;
@@ -194,7 +188,7 @@ abstract /* synthetic */ class FlowKt__ErrorsKt {
             }
         }
         Throwable th3 = (Throwable) objectRef.element;
-        if (isSameExceptionAs$FlowKt__ErrorsKt(th, th3) || isCancellationCause$FlowKt__ErrorsKt(th, c73571.getContext())) {
+        if (isSameExceptionAs$FlowKt__ErrorsKt(th, th3) || isCancellationCause$FlowKt__ErrorsKt(th, anonymousClass1.getContext())) {
             throw th;
         }
         if (th3 == null) {
@@ -208,28 +202,25 @@ abstract /* synthetic */ class FlowKt__ErrorsKt {
         throw th;
     }
 
-    /* JADX INFO: renamed from: kotlinx.coroutines.flow.FlowKt__ErrorsKt$catchImpl$2 */
-    static final class C73582 implements FlowCollector {
+    /* JADX INFO: renamed from: kotlinx.coroutines.flow.FlowKt__ErrorsKt$catchImpl$2, reason: invalid class name */
+    static final class AnonymousClass2 implements FlowCollector {
         final /* synthetic */ FlowCollector $collector;
         final /* synthetic */ Ref.ObjectRef $fromDownstream;
 
-        C73582(FlowCollector flowCollector, Ref.ObjectRef objectRef) {
+        AnonymousClass2(FlowCollector flowCollector, Ref.ObjectRef objectRef) {
             this.$collector = flowCollector;
             this.$fromDownstream = objectRef;
         }
 
         /* JADX WARN: Code duplicated, block: B:7:0x0013  */
-        /* JADX WARN: Multi-variable type inference failed */
-        /* JADX WARN: Type inference failed for: r4v4, types: [java.lang.Object, kotlin.Unit] */
-        /* JADX WARN: Type inference failed for: r5v1, types: [T, java.lang.Throwable] */
         @Override // kotlinx.coroutines.flow.FlowCollector
         public final Object emit(Object obj, Continuation continuation) {
             FlowKt__ErrorsKt$catchImpl$2$emit$1 flowKt__ErrorsKt$catchImpl$2$emit$1;
             if (continuation instanceof FlowKt__ErrorsKt$catchImpl$2$emit$1) {
                 flowKt__ErrorsKt$catchImpl$2$emit$1 = (FlowKt__ErrorsKt$catchImpl$2$emit$1) continuation;
                 int i = flowKt__ErrorsKt$catchImpl$2$emit$1.label;
-                if ((i & Integer.MIN_VALUE) != 0) {
-                    flowKt__ErrorsKt$catchImpl$2$emit$1.label = i - Integer.MIN_VALUE;
+                if ((i & PKIFailureInfo.systemUnavail) != 0) {
+                    flowKt__ErrorsKt$catchImpl$2$emit$1.label = i - PKIFailureInfo.systemUnavail;
                 } else {
                     flowKt__ErrorsKt$catchImpl$2$emit$1 = new FlowKt__ErrorsKt$catchImpl$2$emit$1(this, continuation);
                 }

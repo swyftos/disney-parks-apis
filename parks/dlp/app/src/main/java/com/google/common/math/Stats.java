@@ -1,6 +1,5 @@
 package com.google.common.math;
 
-import androidx.camera.video.AudioStats;
 import com.google.common.annotations.GwtIncompatible;
 import com.google.common.annotations.J2ktIncompatible;
 import com.google.common.base.MoreObjects;
@@ -13,7 +12,7 @@ import java.nio.ByteOrder;
 import java.util.Iterator;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @J2ktIncompatible
 @GwtIncompatible
 public final class Stats implements Serializable {
@@ -32,36 +31,31 @@ public final class Stats implements Serializable {
         this.max = d4;
     }
 
-    /* JADX INFO: renamed from: of */
-    public static Stats m1637of(Iterable<? extends Number> iterable) {
+    public static Stats of(Iterable<? extends Number> iterable) {
         StatsAccumulator statsAccumulator = new StatsAccumulator();
         statsAccumulator.addAll(iterable);
         return statsAccumulator.snapshot();
     }
 
-    /* JADX INFO: renamed from: of */
-    public static Stats m1638of(Iterator<? extends Number> it) {
+    public static Stats of(Iterator<? extends Number> it) {
         StatsAccumulator statsAccumulator = new StatsAccumulator();
         statsAccumulator.addAll(it);
         return statsAccumulator.snapshot();
     }
 
-    /* JADX INFO: renamed from: of */
-    public static Stats m1639of(double... dArr) {
+    public static Stats of(double... dArr) {
         StatsAccumulator statsAccumulator = new StatsAccumulator();
         statsAccumulator.addAll(dArr);
         return statsAccumulator.snapshot();
     }
 
-    /* JADX INFO: renamed from: of */
-    public static Stats m1640of(int... iArr) {
+    public static Stats of(int... iArr) {
         StatsAccumulator statsAccumulator = new StatsAccumulator();
         statsAccumulator.addAll(iArr);
         return statsAccumulator.snapshot();
     }
 
-    /* JADX INFO: renamed from: of */
-    public static Stats m1641of(long... jArr) {
+    public static Stats of(long... jArr) {
         StatsAccumulator statsAccumulator = new StatsAccumulator();
         statsAccumulator.addAll(jArr);
         return statsAccumulator.snapshot();
@@ -85,7 +79,10 @@ public final class Stats implements Serializable {
         if (Double.isNaN(this.sumOfSquaresOfDeltas)) {
             return Double.NaN;
         }
-        return this.count == 1 ? AudioStats.AUDIO_AMPLITUDE_NONE : DoubleUtils.ensureNonNegative(this.sumOfSquaresOfDeltas) / count();
+        if (this.count == 1) {
+            return 0.0d;
+        }
+        return DoubleUtils.ensureNonNegative(this.sumOfSquaresOfDeltas) / count();
     }
 
     public double populationStandardDeviation() {

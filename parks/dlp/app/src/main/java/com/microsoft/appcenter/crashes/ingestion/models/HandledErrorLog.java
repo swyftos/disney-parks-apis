@@ -6,13 +6,11 @@ import org.json.JSONException;
 import org.json.JSONObject;
 import org.json.JSONStringer;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class HandledErrorLog extends LogWithProperties {
     public static final String TYPE = "handledError";
     private Exception exception;
-
-    /* JADX INFO: renamed from: id */
-    private UUID f3661id;
+    private UUID id;
 
     @Override // com.microsoft.appcenter.ingestion.models.Log
     public String getType() {
@@ -20,11 +18,11 @@ public class HandledErrorLog extends LogWithProperties {
     }
 
     public UUID getId() {
-        return this.f3661id;
+        return this.id;
     }
 
     public void setId(UUID uuid) {
-        this.f3661id = uuid;
+        this.id = uuid;
     }
 
     public Exception getException() {
@@ -67,8 +65,8 @@ public class HandledErrorLog extends LogWithProperties {
             return false;
         }
         HandledErrorLog handledErrorLog = (HandledErrorLog) obj;
-        UUID uuid = this.f3661id;
-        if (uuid == null ? handledErrorLog.f3661id != null : !uuid.equals(handledErrorLog.f3661id)) {
+        UUID uuid = this.id;
+        if (uuid == null ? handledErrorLog.id != null : !uuid.equals(handledErrorLog.id)) {
             return false;
         }
         Exception exception = this.exception;
@@ -81,7 +79,7 @@ public class HandledErrorLog extends LogWithProperties {
     @Override // com.microsoft.appcenter.ingestion.models.LogWithProperties, com.microsoft.appcenter.ingestion.models.AbstractLog
     public int hashCode() {
         int iHashCode = super.hashCode() * 31;
-        UUID uuid = this.f3661id;
+        UUID uuid = this.id;
         int iHashCode2 = (iHashCode + (uuid != null ? uuid.hashCode() : 0)) * 31;
         Exception exception = this.exception;
         return iHashCode2 + (exception != null ? exception.hashCode() : 0);

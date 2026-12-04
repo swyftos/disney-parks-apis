@@ -5,9 +5,11 @@ import android.app.DownloadManager;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.net.Uri;
+import android.os.Bundle;
 import android.util.SparseArray;
 import androidx.core.content.FileProvider;
 import com.ReactNativeBlobUtil.Utils.FileDescription;
+import com.contentsquare.android.error.analysis.apierror.ApiErrorConstants;
 import com.facebook.react.bridge.ActivityEventListener;
 import com.facebook.react.bridge.Callback;
 import com.facebook.react.bridge.LifecycleEventListener;
@@ -15,10 +17,8 @@ import com.facebook.react.bridge.Promise;
 import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.bridge.ReadableArray;
 import com.facebook.react.bridge.ReadableMap;
-import com.facebook.react.modules.network.CookieJarContainer;
 import com.facebook.react.modules.network.ForwardingCookieHandler;
 import com.facebook.react.modules.network.OkHttpClientProvider;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
 import java.io.File;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.ThreadPoolExecutor;
@@ -26,7 +26,7 @@ import java.util.concurrent.TimeUnit;
 import okhttp3.JavaNetCookieJar;
 import okhttp3.OkHttpClient;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class ReactNativeBlobUtilImpl {
     private static boolean ActionViewVisible;
     static ReactApplicationContext RCTContext;
@@ -41,9 +41,9 @@ class ReactNativeBlobUtilImpl {
         LinkedBlockingQueue linkedBlockingQueue = new LinkedBlockingQueue();
         taskQueue = linkedBlockingQueue;
         TimeUnit timeUnit = TimeUnit.MILLISECONDS;
-        threadPool = new ThreadPoolExecutor(5, 10, 5000L, timeUnit, linkedBlockingQueue);
+        threadPool = new ThreadPoolExecutor(5, 10, ApiErrorConstants.RESPONSE_BODY_MAX_SIZE, timeUnit, linkedBlockingQueue);
         fsTaskQueue = new LinkedBlockingQueue();
-        fsThreadPool = new ThreadPoolExecutor(2, 10, 5000L, timeUnit, linkedBlockingQueue);
+        fsThreadPool = new ThreadPoolExecutor(2, 10, ApiErrorConstants.RESPONSE_BODY_MAX_SIZE, timeUnit, linkedBlockingQueue);
         ActionViewVisible = false;
         promiseTable = new SparseArray();
     }
@@ -51,14 +51,12 @@ class ReactNativeBlobUtilImpl {
     public ReactNativeBlobUtilImpl(ReactApplicationContext reactApplicationContext) {
         OkHttpClient okHttpClient = OkHttpClientProvider.getOkHttpClient();
         this.mClient = okHttpClient;
-        ((CookieJarContainer) okHttpClient.cookieJar()).setCookieJar(new JavaNetCookieJar(new ForwardingCookieHandler(reactApplicationContext)));
+        okHttpClient.cookieJar().setCookieJar(new JavaNetCookieJar(new ForwardingCookieHandler(reactApplicationContext)));
         RCTContext = reactApplicationContext;
         reactApplicationContext.addActivityEventListener(new ActivityEventListener() { // from class: com.ReactNativeBlobUtil.ReactNativeBlobUtilImpl.1
-            @Override // com.facebook.react.bridge.ActivityEventListener
             public void onNewIntent(Intent intent) {
             }
 
-            @Override // com.facebook.react.bridge.ActivityEventListener
             public void onActivityResult(Activity activity, int i, int i2, Intent intent) {
                 Integer num = ReactNativeBlobUtilConst.GET_CONTENT_INTENT;
                 if (i == num.intValue() && i2 == -1) {
@@ -110,18 +108,15 @@ class ReactNativeBlobUtilImpl {
             }
             ActionViewVisible = true;
             RCTContext.addLifecycleEventListener(new LifecycleEventListener() { // from class: com.ReactNativeBlobUtil.ReactNativeBlobUtilImpl.4
-                @Override // com.facebook.react.bridge.LifecycleEventListener
                 public void onHostDestroy() {
                 }
 
-                @Override // com.facebook.react.bridge.LifecycleEventListener
                 public void onHostPause() {
                 }
 
-                @Override // com.facebook.react.bridge.LifecycleEventListener
                 public void onHostResume() {
                     if (ReactNativeBlobUtilImpl.ActionViewVisible) {
-                        promise.resolve(null);
+                        promise.resolve((Object) null);
                     }
                     ReactNativeBlobUtilImpl.RCTContext.removeLifecycleEventListener(this);
                 }
@@ -147,24 +142,21 @@ class ReactNativeBlobUtilImpl {
         ReactNativeBlobUtilFS.exists(str, callback);
     }
 
-    /* JADX INFO: renamed from: cp */
-    public void m428cp(final String str, final String str2, final Callback callback) {
+    public void cp(final String str, final String str2, final Callback callback) {
         threadPool.execute(new Runnable() { // from class: com.ReactNativeBlobUtil.ReactNativeBlobUtilImpl.5
             @Override // java.lang.Runnable
-            public void run() {
-                ReactNativeBlobUtilFS.m424cp(str, str2, callback);
+            public void run() throws Throwable {
+                ReactNativeBlobUtilFS.cp(str, str2, callback);
             }
         });
     }
 
-    /* JADX INFO: renamed from: mv */
-    public void m431mv(String str, String str2, Callback callback) {
-        ReactNativeBlobUtilFS.m427mv(str, str2, callback);
+    public void mv(String str, String str2, Callback callback) {
+        ReactNativeBlobUtilFS.mv(str, str2, callback);
     }
 
-    /* JADX INFO: renamed from: ls */
-    public void m430ls(String str, Promise promise) {
-        ReactNativeBlobUtilFS.m426ls(str, promise);
+    public void ls(String str, Promise promise) {
+        ReactNativeBlobUtilFS.ls(str, promise);
     }
 
     public void writeStream(String str, String str2, boolean z, Callback callback) {
@@ -204,7 +196,7 @@ class ReactNativeBlobUtilImpl {
     public void writeFile(final String str, final String str2, final String str3, final boolean z, final boolean z2, final Promise promise) {
         threadPool.execute(new Runnable() { // from class: com.ReactNativeBlobUtil.ReactNativeBlobUtilImpl.8
             @Override // java.lang.Runnable
-            public void run() {
+            public void run() throws Throwable {
                 ReactNativeBlobUtilFS.writeFile(str, str2, str3, z, z2, promise);
             }
         });
@@ -228,8 +220,8 @@ class ReactNativeBlobUtilImpl {
                 String[] strArr2 = new String[size];
                 for (int i = 0; i < size; i++) {
                     ReadableMap map = readableArray.getMap(i);
-                    if (map.hasKey("path")) {
-                        strArr[i] = map.getString("path");
+                    if (map.hasKey(ReactNativeBlobUtilConst.RNFB_RESPONSE_PATH)) {
+                        strArr[i] = map.getString(ReactNativeBlobUtilConst.RNFB_RESPONSE_PATH);
                         if (map.hasKey("mime")) {
                             strArr2[i] = map.getString("mime");
                         } else {
@@ -264,9 +256,9 @@ class ReactNativeBlobUtilImpl {
     public void cancelRequest(String str, Callback callback) {
         try {
             ReactNativeBlobUtilReq.cancelTask(str);
-            callback.invoke(null, str);
+            callback.invoke(new Object[]{null, str});
         } catch (Exception e) {
-            callback.invoke(e.getLocalizedMessage(), null);
+            callback.invoke(new Object[]{e.getLocalizedMessage(), null});
         }
     }
 
@@ -278,12 +270,11 @@ class ReactNativeBlobUtilImpl {
         ReactNativeBlobUtilReq.progressReport.put(str, new ReactNativeBlobUtilProgressConfig(true, i, i2, ReactNativeBlobUtilProgressConfig.ReportType.Download));
     }
 
-    /* JADX INFO: renamed from: df */
-    public void m429df(final Callback callback) {
+    public void df(final Callback callback) {
         fsThreadPool.execute(new Runnable() { // from class: com.ReactNativeBlobUtil.ReactNativeBlobUtilImpl.12
             @Override // java.lang.Runnable
             public void run() {
-                ReactNativeBlobUtilFS.m425df(callback, ReactNativeBlobUtilImpl.RCTContext);
+                ReactNativeBlobUtilFS.df(callback, ReactNativeBlobUtilImpl.RCTContext);
             }
         });
     }
@@ -310,23 +301,23 @@ class ReactNativeBlobUtilImpl {
         SparseArray sparseArray = promiseTable;
         Integer num = ReactNativeBlobUtilConst.GET_CONTENT_INTENT;
         sparseArray.put(num.intValue(), promise);
-        RCTContext.startActivityForResult(intent, num.intValue(), null);
+        RCTContext.startActivityForResult(intent, num.intValue(), (Bundle) null);
     }
 
     public void addCompleteDownload(ReadableMap readableMap, Promise promise) {
         DownloadManager downloadManager = (DownloadManager) RCTContext.getSystemService("download");
-        if (readableMap == null || !readableMap.hasKey("path")) {
+        if (readableMap == null || !readableMap.hasKey(ReactNativeBlobUtilConst.RNFB_RESPONSE_PATH)) {
             promise.reject("EINVAL", "ReactNativeBlobUtil.addCompleteDownload config or path missing.");
             return;
         }
-        String strNormalizePath = ReactNativeBlobUtilUtils.normalizePath(readableMap.getString("path"));
+        String strNormalizePath = ReactNativeBlobUtilUtils.normalizePath(readableMap.getString(ReactNativeBlobUtilConst.RNFB_RESPONSE_PATH));
         if (strNormalizePath == null) {
-            promise.reject("EINVAL", "ReactNativeBlobUtil.addCompleteDownload can not resolve URI:" + readableMap.getString("path"));
+            promise.reject("EINVAL", "ReactNativeBlobUtil.addCompleteDownload can not resolve URI:" + readableMap.getString(ReactNativeBlobUtilConst.RNFB_RESPONSE_PATH));
             return;
         }
         try {
-            downloadManager.addCompletedDownload(readableMap.hasKey("title") ? readableMap.getString("title") : "", readableMap.hasKey("description") ? readableMap.getString("description") : "", true, readableMap.hasKey("mime") ? readableMap.getString("mime") : null, strNormalizePath, Long.valueOf(ReactNativeBlobUtilFS.statFile(strNormalizePath).getString(TCEventPropertiesNames.TCP_SIZE)).longValue(), readableMap.hasKey("showNotification") && readableMap.getBoolean("showNotification"));
-            promise.resolve(null);
+            downloadManager.addCompletedDownload(readableMap.hasKey("title") ? readableMap.getString("title") : "", readableMap.hasKey("description") ? readableMap.getString("description") : "", true, readableMap.hasKey("mime") ? readableMap.getString("mime") : null, strNormalizePath, Long.valueOf(ReactNativeBlobUtilFS.statFile(strNormalizePath).getString("size")).longValue(), readableMap.hasKey("showNotification") && readableMap.getBoolean("showNotification"));
+            promise.resolve((Object) null);
         } catch (Exception e) {
             promise.reject("EUNSPECIFIED", e.getLocalizedMessage());
         }

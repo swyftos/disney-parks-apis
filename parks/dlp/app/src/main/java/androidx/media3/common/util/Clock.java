@@ -4,7 +4,7 @@ import android.os.Handler;
 import android.os.Looper;
 import androidx.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public interface Clock {
     public static final Clock DEFAULT = new SystemClock();

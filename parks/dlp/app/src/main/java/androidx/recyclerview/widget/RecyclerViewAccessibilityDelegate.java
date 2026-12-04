@@ -14,7 +14,7 @@ import androidx.core.view.accessibility.AccessibilityNodeProviderCompat;
 import java.util.Map;
 import java.util.WeakHashMap;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class RecyclerViewAccessibilityDelegate extends AccessibilityDelegateCompat {
     private final ItemDelegate mItemDelegate;
     final RecyclerView mRecyclerView;
@@ -33,7 +33,6 @@ public class RecyclerViewAccessibilityDelegate extends AccessibilityDelegateComp
         return this.mRecyclerView.hasPendingAdapterUpdates();
     }
 
-    @Override // androidx.core.view.AccessibilityDelegateCompat
     public boolean performAccessibilityAction(@NonNull @SuppressLint({"InvalidNullabilityOverride"}) View view, int i, @Nullable @SuppressLint({"InvalidNullabilityOverride"}) Bundle bundle) {
         if (super.performAccessibilityAction(view, i, bundle)) {
             return true;
@@ -44,7 +43,6 @@ public class RecyclerViewAccessibilityDelegate extends AccessibilityDelegateComp
         return this.mRecyclerView.getLayoutManager().performAccessibilityAction(i, bundle);
     }
 
-    @Override // androidx.core.view.AccessibilityDelegateCompat
     public void onInitializeAccessibilityNodeInfo(@NonNull @SuppressLint({"InvalidNullabilityOverride"}) View view, @NonNull @SuppressLint({"InvalidNullabilityOverride"}) AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
         super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfoCompat);
         if (shouldIgnore() || this.mRecyclerView.getLayoutManager() == null) {
@@ -53,7 +51,6 @@ public class RecyclerViewAccessibilityDelegate extends AccessibilityDelegateComp
         this.mRecyclerView.getLayoutManager().onInitializeAccessibilityNodeInfo(accessibilityNodeInfoCompat);
     }
 
-    @Override // androidx.core.view.AccessibilityDelegateCompat
     public void onInitializeAccessibilityEvent(@NonNull @SuppressLint({"InvalidNullabilityOverride"}) View view, @NonNull @SuppressLint({"InvalidNullabilityOverride"}) AccessibilityEvent accessibilityEvent) {
         super.onInitializeAccessibilityEvent(view, accessibilityEvent);
         if (!(view instanceof RecyclerView) || shouldIgnore()) {
@@ -90,7 +87,6 @@ public class RecyclerViewAccessibilityDelegate extends AccessibilityDelegateComp
             return (AccessibilityDelegateCompat) this.mOriginalItemDelegates.remove(view);
         }
 
-        @Override // androidx.core.view.AccessibilityDelegateCompat
         public void onInitializeAccessibilityNodeInfo(@NonNull @SuppressLint({"InvalidNullabilityOverride"}) View view, @NonNull @SuppressLint({"InvalidNullabilityOverride"}) AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
             if (!this.mRecyclerViewDelegate.shouldIgnore() && this.mRecyclerViewDelegate.mRecyclerView.getLayoutManager() != null) {
                 this.mRecyclerViewDelegate.mRecyclerView.getLayoutManager().onInitializeAccessibilityNodeInfoForItem(view, accessibilityNodeInfoCompat);
@@ -106,7 +102,6 @@ public class RecyclerViewAccessibilityDelegate extends AccessibilityDelegateComp
             super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfoCompat);
         }
 
-        @Override // androidx.core.view.AccessibilityDelegateCompat
         public boolean performAccessibilityAction(@NonNull @SuppressLint({"InvalidNullabilityOverride"}) View view, int i, @Nullable @SuppressLint({"InvalidNullabilityOverride"}) Bundle bundle) {
             if (!this.mRecyclerViewDelegate.shouldIgnore() && this.mRecyclerViewDelegate.mRecyclerView.getLayoutManager() != null) {
                 AccessibilityDelegateCompat accessibilityDelegateCompat = (AccessibilityDelegateCompat) this.mOriginalItemDelegates.get(view);
@@ -122,7 +117,6 @@ public class RecyclerViewAccessibilityDelegate extends AccessibilityDelegateComp
             return super.performAccessibilityAction(view, i, bundle);
         }
 
-        @Override // androidx.core.view.AccessibilityDelegateCompat
         public void sendAccessibilityEvent(@NonNull View view, int i) {
             AccessibilityDelegateCompat accessibilityDelegateCompat = (AccessibilityDelegateCompat) this.mOriginalItemDelegates.get(view);
             if (accessibilityDelegateCompat != null) {
@@ -132,7 +126,6 @@ public class RecyclerViewAccessibilityDelegate extends AccessibilityDelegateComp
             }
         }
 
-        @Override // androidx.core.view.AccessibilityDelegateCompat
         public void sendAccessibilityEventUnchecked(@NonNull View view, @NonNull AccessibilityEvent accessibilityEvent) {
             AccessibilityDelegateCompat accessibilityDelegateCompat = (AccessibilityDelegateCompat) this.mOriginalItemDelegates.get(view);
             if (accessibilityDelegateCompat != null) {
@@ -142,7 +135,6 @@ public class RecyclerViewAccessibilityDelegate extends AccessibilityDelegateComp
             }
         }
 
-        @Override // androidx.core.view.AccessibilityDelegateCompat
         public boolean dispatchPopulateAccessibilityEvent(@NonNull View view, @NonNull AccessibilityEvent accessibilityEvent) {
             AccessibilityDelegateCompat accessibilityDelegateCompat = (AccessibilityDelegateCompat) this.mOriginalItemDelegates.get(view);
             if (accessibilityDelegateCompat != null) {
@@ -151,7 +143,6 @@ public class RecyclerViewAccessibilityDelegate extends AccessibilityDelegateComp
             return super.dispatchPopulateAccessibilityEvent(view, accessibilityEvent);
         }
 
-        @Override // androidx.core.view.AccessibilityDelegateCompat
         public void onPopulateAccessibilityEvent(@NonNull View view, @NonNull AccessibilityEvent accessibilityEvent) {
             AccessibilityDelegateCompat accessibilityDelegateCompat = (AccessibilityDelegateCompat) this.mOriginalItemDelegates.get(view);
             if (accessibilityDelegateCompat != null) {
@@ -161,7 +152,6 @@ public class RecyclerViewAccessibilityDelegate extends AccessibilityDelegateComp
             }
         }
 
-        @Override // androidx.core.view.AccessibilityDelegateCompat
         public void onInitializeAccessibilityEvent(@NonNull View view, @NonNull AccessibilityEvent accessibilityEvent) {
             AccessibilityDelegateCompat accessibilityDelegateCompat = (AccessibilityDelegateCompat) this.mOriginalItemDelegates.get(view);
             if (accessibilityDelegateCompat != null) {
@@ -171,7 +161,6 @@ public class RecyclerViewAccessibilityDelegate extends AccessibilityDelegateComp
             }
         }
 
-        @Override // androidx.core.view.AccessibilityDelegateCompat
         public boolean onRequestSendAccessibilityEvent(@NonNull ViewGroup viewGroup, @NonNull View view, @NonNull AccessibilityEvent accessibilityEvent) {
             AccessibilityDelegateCompat accessibilityDelegateCompat = (AccessibilityDelegateCompat) this.mOriginalItemDelegates.get(viewGroup);
             if (accessibilityDelegateCompat != null) {
@@ -180,7 +169,6 @@ public class RecyclerViewAccessibilityDelegate extends AccessibilityDelegateComp
             return super.onRequestSendAccessibilityEvent(viewGroup, view, accessibilityEvent);
         }
 
-        @Override // androidx.core.view.AccessibilityDelegateCompat
         @Nullable
         public AccessibilityNodeProviderCompat getAccessibilityNodeProvider(@NonNull View view) {
             AccessibilityDelegateCompat accessibilityDelegateCompat = (AccessibilityDelegateCompat) this.mOriginalItemDelegates.get(view);

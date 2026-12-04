@@ -6,23 +6,20 @@ import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.bridge.ReactContextBaseJavaModule;
 import com.facebook.react.bridge.ReactMethod;
 import com.facebook.react.bridge.ReadableMap;
-import com.tagcommander.lib.core.TCCoreConstants;
-import com.tagcommander.lib.p193serverside.TCPredefinedVariables;
-import com.tagcommander.lib.p193serverside.TCServerSide;
-import com.tagcommander.lib.p193serverside.events.TCCustomEvent;
+import com.tagcommander.lib.serverside.TCPredefinedVariables;
+import com.tagcommander.lib.serverside.TCServerSide;
+import com.tagcommander.lib.serverside.events.TCCustomEvent;
 import java.util.Iterator;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class TCWrapper extends ReactContextBaseJavaModule {
     static final String TAG = "TCWrapper";
-
-    /* JADX INFO: renamed from: TC */
-    TCServerSide f3346TC;
+    TCServerSide TC;
 
     public TCWrapper(ReactApplicationContext reactApplicationContext) {
         super(reactApplicationContext);
-        this.f3346TC = null;
+        this.TC = null;
     }
 
     @Override // com.facebook.react.bridge.NativeModule
@@ -31,7 +28,7 @@ public class TCWrapper extends ReactContextBaseJavaModule {
     }
 
     private boolean sanityCheck() {
-        if (this.f3346TC != null) {
+        if (this.TC != null) {
             return true;
         }
         Log.e(TAG, "Error, the TagCommander instance was not instantiated.\nPlease call initTagCommander(int siteID, int containerID)");
@@ -41,7 +38,7 @@ public class TCWrapper extends ReactContextBaseJavaModule {
     @ReactMethod
     public void initTagCommander(int i, String str) {
         TCServerSide tCServerSide = new TCServerSide(i, str, getReactApplicationContext());
-        this.f3346TC = tCServerSide;
+        this.TC = tCServerSide;
         tCServerSide.addPermanentData("#TC_IP#", "0");
     }
 
@@ -58,13 +55,13 @@ public class TCWrapper extends ReactContextBaseJavaModule {
                 Log.d(TAG, "Raw exception received:", e);
             }
         }
-        this.f3346TC.execute(tCCustomEvent);
+        this.TC.execute(tCCustomEvent);
     }
 
     @ReactMethod
     public void addPermanentData(String str, String str2) {
         if (sanityCheck()) {
-            this.f3346TC.addPermanentData(str, str2);
+            this.TC.addPermanentData(str, str2);
         }
     }
 
@@ -74,7 +71,7 @@ public class TCWrapper extends ReactContextBaseJavaModule {
             promise.reject("Setup error", "TagCommander instance was not instantiated.\nPlease call initTagCommander(int siteID, int containerID)");
             return;
         }
-        String data = TCPredefinedVariables.getInstance().getData(TCCoreConstants.kTCPredefinedVariable_SDKID);
+        String data = TCPredefinedVariables.getInstance().getData("#TC_SDK_ID#");
         Log.i(TAG, data);
         promise.resolve(data);
     }
@@ -82,14 +79,14 @@ public class TCWrapper extends ReactContextBaseJavaModule {
     @ReactMethod
     public void disableSDK() {
         if (sanityCheck()) {
-            this.f3346TC.disableServerSide();
+            this.TC.disableServerSide();
         }
     }
 
     @ReactMethod
     public void enableSDK() {
         if (sanityCheck()) {
-            this.f3346TC.enableServerSide();
+            this.TC.enableServerSide();
         }
     }
 }

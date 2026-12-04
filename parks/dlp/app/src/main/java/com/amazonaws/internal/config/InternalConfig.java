@@ -9,7 +9,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class InternalConfig {
     private static final Log log = LogFactory.getLog(InternalConfig.class);
     private final SignerConfig defaultSignerConfig = getDefaultSigner();
@@ -70,7 +70,7 @@ public class InternalConfig {
         map.put("AmazonPinpointAnalyticsClient", new HttpClientConfig("mobileanalytics"));
         map.put("AmazonSageMakerRuntimeClient", new HttpClientConfig("sagemaker"));
         map.put("AmazonSimpleDBClient", new HttpClientConfig(ServiceAbbreviations.SimpleDB));
-        map.put("AmazonSimpleEmailServiceClient", new HttpClientConfig("email"));
+        map.put("AmazonSimpleEmailServiceClient", new HttpClientConfig(ServiceAbbreviations.Email));
         map.put("AWSSecurityTokenServiceClient", new HttpClientConfig(ServiceAbbreviations.STS));
         map.put("AmazonTextractClient", new HttpClientConfig("textract"));
         map.put("AmazonTranscribeClient", new HttpClientConfig("transcribe"));
@@ -100,7 +100,7 @@ public class InternalConfig {
     private static Map getDefaultServiceSigners() {
         HashMap map = new HashMap();
         map.put(ServiceAbbreviations.EC2, new SignerConfig("QueryStringSignerType"));
-        map.put("email", new SignerConfig("AWS3SignerType"));
+        map.put(ServiceAbbreviations.Email, new SignerConfig("AWS3SignerType"));
         map.put("s3", new SignerConfig("S3SignerType"));
         map.put(ServiceAbbreviations.SimpleDB, new SignerConfig("QueryStringSignerType"));
         map.put("runtime.lex", new SignerConfig("AmazonLexV4Signer"));

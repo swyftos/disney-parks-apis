@@ -5,7 +5,7 @@ import androidx.test.espresso.core.internal.deps.dagger.internal.Preconditions;
 import java.util.concurrent.Executor;
 import javax.inject.Provider;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class BaseLayerModule_ProvideMainThreadExecutorFactory implements Provider<Executor> {
     private final Provider mainLooperProvider;
     private final BaseLayerModule module;
@@ -23,9 +23,7 @@ public final class BaseLayerModule_ProvideMainThreadExecutorFactory implements P
         return (Executor) Preconditions.checkNotNullFromProvides(baseLayerModule.provideMainThreadExecutor(looper));
     }
 
-    @Override // javax.inject.Provider
-    /* JADX INFO: renamed from: get, reason: avoid collision after fix types in other method */
-    public Executor get2() {
-        return provideMainThreadExecutor(this.module, (Looper) this.mainLooperProvider.get2());
+    public Executor get() {
+        return provideMainThreadExecutor(this.module, (Looper) this.mainLooperProvider.get());
     }
 }

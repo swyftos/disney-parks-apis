@@ -11,7 +11,7 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class CCTDestination implements EncodedDestination {
     private static final String DEFAULT_API_KEY;
     static final String DEFAULT_END_POINT;
@@ -29,7 +29,7 @@ public final class CCTDestination implements EncodedDestination {
         LEGACY_END_POINT = strMergeStrings2;
         String strMergeStrings3 = StringMerger.mergeStrings("AzSCki82AwsLzKd5O8zo", "IayckHiZRO1EFl1aGoK");
         DEFAULT_API_KEY = strMergeStrings3;
-        SUPPORTED_ENCODINGS = Collections.unmodifiableSet(new HashSet(Arrays.asList(Encoding.m1428of("proto"), Encoding.m1428of("json"))));
+        SUPPORTED_ENCODINGS = Collections.unmodifiableSet(new HashSet(Arrays.asList(Encoding.of("proto"), Encoding.of("json"))));
         INSTANCE = new CCTDestination(strMergeStrings, null);
         LEGACY_INSTANCE = new CCTDestination(strMergeStrings2, strMergeStrings3);
     }

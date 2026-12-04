@@ -1,10 +1,11 @@
 package com.google.common.collect;
 
-import androidx.slidingpanelayout.widget.SlidingPaneLayout$$ExternalSyntheticThrowCCEIfNotNull0;
+import androidx.slidingpanelayout.widget.SlidingPaneLayout$;
 import com.google.common.annotations.J2ktIncompatible;
 import com.google.common.base.Equivalence;
 import com.google.common.base.Preconditions;
 import com.google.common.primitives.Ints;
+import com.urbanairship.analytics.CustomEvent;
 import java.io.IOException;
 import java.io.InvalidObjectException;
 import java.io.ObjectInputStream;
@@ -26,7 +27,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReferenceArray;
 import java.util.concurrent.locks.ReentrantLock;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class MapMakerInternalMap extends AbstractMap implements ConcurrentMap, Serializable {
     static final WeakValueReference UNSET_WEAK_VALUE_REFERENCE = new WeakValueReference() { // from class: com.google.common.collect.MapMakerInternalMap.1
         @Override // com.google.common.collect.MapMakerInternalMap.WeakValueReference
@@ -49,7 +50,7 @@ class MapMakerInternalMap extends AbstractMap implements ConcurrentMap, Serializ
 
         @Override // com.google.common.collect.MapMakerInternalMap.WeakValueReference
         public /* bridge */ /* synthetic */ WeakValueReference copyFor(ReferenceQueue referenceQueue, InternalEntry internalEntry) {
-            SlidingPaneLayout$$ExternalSyntheticThrowCCEIfNotNull0.m377m(internalEntry);
+            SlidingPaneLayout$.ExternalSyntheticThrowCCEIfNotNull0.m(internalEntry);
             return copyFor(referenceQueue, (DummyInternalEntry) null);
         }
 
@@ -138,10 +139,10 @@ class MapMakerInternalMap extends AbstractMap implements ConcurrentMap, Serializ
     }
 
     private MapMakerInternalMap(MapMaker mapMaker, InternalEntryHelper internalEntryHelper) {
-        this.concurrencyLevel = Math.min(mapMaker.getConcurrencyLevel(), 65536);
+        this.concurrencyLevel = Math.min(mapMaker.getConcurrencyLevel(), CustomEvent.MAX_TOTAL_PROPERTIES_SIZE);
         this.keyEquivalence = mapMaker.getKeyEquivalence();
         this.entryHelper = internalEntryHelper;
-        int iMin = Math.min(mapMaker.getInitialCapacity(), 1073741824);
+        int iMin = Math.min(mapMaker.getInitialCapacity(), Ints.MAX_POWER_OF_TWO);
         int i = 0;
         int i2 = 1;
         int i3 = 0;

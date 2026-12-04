@@ -1,8 +1,6 @@
 package com.google.android.gms.internal.common;
 
-import com.urbanairship.json.matchers.ArrayContainsMatcher;
-
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzt extends zzw {
     final /* synthetic */ zzu zza;
 
@@ -21,7 +19,7 @@ final class zzt extends zzw {
     final int zzd(int i) {
         CharSequence charSequence = ((zzw) this).zzb;
         int length = charSequence.length();
-        zzs.zzb(i, length, ArrayContainsMatcher.INDEX_KEY);
+        zzs.zzb(i, length, "index");
         while (i < length) {
             zzu zzuVar = this.zza;
             if (zzuVar.zza.zza(charSequence.charAt(i))) {

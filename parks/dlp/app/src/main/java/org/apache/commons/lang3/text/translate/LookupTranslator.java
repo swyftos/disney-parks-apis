@@ -5,7 +5,7 @@ import java.io.Writer;
 import java.util.HashMap;
 import java.util.HashSet;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @Deprecated
 public class LookupTranslator extends CharSequenceTranslator {
     private final int longest;

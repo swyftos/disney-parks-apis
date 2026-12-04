@@ -26,10 +26,7 @@ import android.view.inputmethod.InputMethodManager;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.AppCompatEditText;
 import androidx.core.util.Predicate;
-import androidx.core.view.GravityCompat;
 import androidx.core.view.ViewCompat;
-import androidx.media3.extractor.p007ts.TsExtractor;
-import ch.qos.logback.core.net.SyslogConstants;
 import com.facebook.common.logging.FLog;
 import com.facebook.infer.annotation.Assertions;
 import com.facebook.react.bridge.ReactContext;
@@ -43,6 +40,7 @@ import com.facebook.react.uimanager.ReactAccessibilityDelegate;
 import com.facebook.react.uimanager.StateWrapper;
 import com.facebook.react.uimanager.UIManagerHelper;
 import com.facebook.react.uimanager.UIManagerModule;
+import com.facebook.react.uimanager.ViewProps;
 import com.facebook.react.uimanager.common.ViewUtil;
 import com.facebook.react.uimanager.events.EventDispatcher;
 import com.facebook.react.uimanager.style.BorderRadiusProp;
@@ -64,12 +62,12 @@ import com.facebook.react.views.text.internal.span.ReactStrikethroughSpan;
 import com.facebook.react.views.text.internal.span.ReactTextPaintHolderSpan;
 import com.facebook.react.views.text.internal.span.ReactUnderlineSpan;
 import com.facebook.react.views.text.internal.span.TextInlineImageSpan;
-import com.urbanairship.util.PendingIntentCompat;
 import java.util.Iterator;
 import java.util.Objects;
 import java.util.concurrent.CopyOnWriteArrayList;
+import kotlin.NoWhenBranchMatchedException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class ReactEditText extends AppCompatEditText {
     public static final boolean DEBUG_MODE;
     private static final KeyListener sKeyListener;
@@ -128,7 +126,6 @@ public class ReactEditText extends AppCompatEditText {
     private TextWatcherDelegator mTextWatcherDelegator;
     private boolean mTypefaceDirty;
 
-    @Override // android.view.View
     public boolean isLayoutRequested() {
         return false;
     }
@@ -139,6 +136,7 @@ public class ReactEditText extends AppCompatEditText {
         sKeyListener = QwertyKeyListener.getInstanceForFullKeyboard();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public ReactEditText(Context context) {
         super(context);
         this.TAG = ReactEditText.class.getSimpleName();
@@ -159,8 +157,8 @@ public class ReactEditText extends AppCompatEditText {
         this.mDisableTextDiffing = false;
         this.mIsSettingTextFromState = false;
         this.mInputMethodManager = (InputMethodManager) Assertions.assertNotNull(context.getSystemService("input_method"));
-        this.mDefaultGravityHorizontal = getGravity() & GravityCompat.RELATIVE_HORIZONTAL_GRAVITY_MASK;
-        this.mDefaultGravityVertical = getGravity() & SyslogConstants.LOG_ALERT;
+        this.mDefaultGravityHorizontal = getGravity() & 8388615;
+        this.mDefaultGravityVertical = getGravity() & 112;
         this.mNativeEventCount = 0;
         this.mIsSettingTextFromJS = false;
         this.mDisableFullscreen = false;
@@ -174,7 +172,17 @@ public class ReactEditText extends AppCompatEditText {
         this.mTextAttributes = new TextAttributes();
         applyTextAttributes();
         ViewCompat.setAccessibilityDelegate(this, new ReactAccessibilityDelegate(this, isFocusable(), getImportantForAccessibility()) { // from class: com.facebook.react.views.textinput.ReactEditText.1
-            @Override // com.facebook.react.uimanager.ReactAccessibilityDelegate, androidx.core.view.AccessibilityDelegateCompat
+            /* JADX WARN: Type inference fix 'apply assigned field type' failed
+            java.lang.UnsupportedOperationException: ArgType.getObject(), call class: class jadx.core.dex.instructions.args.ArgType$PrimitiveArg
+            	at jadx.core.dex.instructions.args.ArgType.getObject(ArgType.java:596)
+            	at jadx.core.dex.attributes.nodes.ClassTypeVarsAttr.getTypeVarsMapFor(ClassTypeVarsAttr.java:35)
+            	at jadx.core.dex.nodes.utils.TypeUtils.replaceClassGenerics(TypeUtils.java:177)
+            	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.insertExplicitUseCast(FixTypesVisitor.java:397)
+            	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.tryFieldTypeWithNewCasts(FixTypesVisitor.java:359)
+            	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.applyFieldType(FixTypesVisitor.java:309)
+            	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.visit(FixTypesVisitor.java:94)
+             */
+            @Override // com.facebook.react.uimanager.ReactAccessibilityDelegate
             public boolean performAccessibilityAction(View view, int i, Bundle bundle) {
                 if (i == 16) {
                     int length = ReactEditText.this.getText().length();
@@ -214,14 +222,15 @@ public class ReactEditText extends AppCompatEditText {
         setCustomInsertionActionModeCallback(callback);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     protected void finalize() {
         if (DEBUG_MODE) {
-            FLog.m1291e(this.TAG, "finalize[" + getId() + "] delete cached spannable");
+            FLog.e(this.TAG, "finalize[" + getId() + "] delete cached spannable");
         }
         TextLayoutManager.deleteCachedSpannableForTag(getId());
     }
 
-    @Override // android.widget.TextView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         onContentSizeChange();
         if (this.mSelectTextOnFocus && isFocused()) {
@@ -230,7 +239,7 @@ public class ReactEditText extends AppCompatEditText {
         }
     }
 
-    @Override // android.widget.TextView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public boolean onTouchEvent(MotionEvent motionEvent) {
         int action = motionEvent.getAction();
         if (action == 0) {
@@ -242,33 +251,32 @@ public class ReactEditText extends AppCompatEditText {
             }
             this.mDetectScrollMovement = false;
         }
-        return super.onTouchEvent(motionEvent);
+        return super/*android.view.View*/.onTouchEvent(motionEvent);
     }
 
-    @Override // android.widget.TextView, android.view.View, android.view.KeyEvent.Callback
+    /* JADX WARN: Multi-variable type inference failed */
     public boolean onKeyUp(int i, KeyEvent keyEvent) {
         if (i == 66 && !isMultiline()) {
             hideSoftKeyboard();
             return true;
         }
-        return super.onKeyUp(i, keyEvent);
+        return super/*android.view.View*/.onKeyUp(i, keyEvent);
     }
 
-    @Override // android.widget.TextView
     public void setLineHeight(int i) {
         this.mTextAttributes.setLineHeight(i);
     }
 
-    @Override // android.widget.TextView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onScrollChanged(int i, int i2, int i3, int i4) {
-        super.onScrollChanged(i, i2, i3, i4);
+        super/*android.view.View*/.onScrollChanged(i, i2, i3, i4);
         ScrollWatcher scrollWatcher = this.mScrollWatcher;
         if (scrollWatcher != null) {
             scrollWatcher.onScrollChanged(i, i2, i3, i4);
         }
     }
 
-    @Override // androidx.appcompat.widget.AppCompatEditText, android.widget.TextView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public InputConnection onCreateInputConnection(EditorInfo editorInfo) {
         ReactContext reactContext = UIManagerHelper.getReactContext(this);
         InputConnection inputConnectionOnCreateInputConnection = super.onCreateInputConnection(editorInfo);
@@ -281,7 +289,6 @@ public class ReactEditText extends AppCompatEditText {
         return inputConnectionOnCreateInputConnection;
     }
 
-    @Override // androidx.appcompat.widget.AppCompatEditText, android.widget.EditText, android.widget.TextView
     public boolean onTextContextMenuItem(int i) {
         if (i == 16908322) {
             i = R.id.pasteAsPlainText;
@@ -289,8 +296,9 @@ public class ReactEditText extends AppCompatEditText {
         return super.onTextContextMenuItem(i);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void clearFocusAndMaybeRefocus() {
-        super.clearFocus();
+        super/*android.view.View*/.clearFocus();
         hideSoftKeyboard();
     }
 
@@ -298,8 +306,9 @@ public class ReactEditText extends AppCompatEditText {
         clearFocusAndMaybeRefocus();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private boolean requestFocusInternal() {
-        boolean zRequestFocus = super.requestFocus(TsExtractor.TS_STREAM_TYPE_HDMV_DTS, null);
+        boolean zRequestFocus = super/*android.view.View*/.requestFocus(130, null);
         if (getShowSoftInputOnFocus()) {
             showSoftKeyboard();
         }
@@ -307,31 +316,32 @@ public class ReactEditText extends AppCompatEditText {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Multi-variable type inference failed */
     public boolean requestFocusProgramatically() {
-        boolean zRequestFocus = super.requestFocus(TsExtractor.TS_STREAM_TYPE_HDMV_DTS, null);
+        boolean zRequestFocus = super/*android.view.View*/.requestFocus(130, null);
         if (isInTouchMode() && getShowSoftInputOnFocus()) {
             showSoftKeyboard();
         }
         return zRequestFocus;
     }
 
-    @Override // android.widget.TextView
+    /* JADX WARN: Multi-variable type inference failed */
     public void addTextChangedListener(TextWatcher textWatcher) {
         if (this.mListeners == null) {
             this.mListeners = new CopyOnWriteArrayList<>();
-            super.addTextChangedListener(getTextWatcherDelegator());
+            super/*android.widget.TextView*/.addTextChangedListener(getTextWatcherDelegator());
         }
         this.mListeners.add(textWatcher);
     }
 
-    @Override // android.widget.TextView
+    /* JADX WARN: Multi-variable type inference failed */
     public void removeTextChangedListener(TextWatcher textWatcher) {
         CopyOnWriteArrayList<TextWatcher> copyOnWriteArrayList = this.mListeners;
         if (copyOnWriteArrayList != null) {
             copyOnWriteArrayList.remove(textWatcher);
             if (this.mListeners.isEmpty()) {
                 this.mListeners = null;
-                super.removeTextChangedListener(getTextWatcherDelegator());
+                super/*android.widget.TextView*/.removeTextChangedListener(getTextWatcherDelegator());
             }
         }
     }
@@ -361,30 +371,30 @@ public class ReactEditText extends AppCompatEditText {
         return Math.max(0, Math.min(i, getText() == null ? 0 : getText().length()));
     }
 
-    @Override // android.widget.EditText
+    /* JADX WARN: Multi-variable type inference failed */
     public void setSelection(int i, int i2) {
         if (DEBUG_MODE) {
-            FLog.m1291e(this.TAG, "setSelection[" + getId() + "]: " + i + " " + i2);
+            FLog.e(this.TAG, "setSelection[" + getId() + "]: " + i + " " + i2);
         }
-        super.setSelection(i, i2);
+        super/*android.widget.EditText*/.setSelection(i, i2);
     }
 
-    @Override // android.widget.TextView
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onSelectionChanged(int i, int i2) {
         if (DEBUG_MODE) {
-            FLog.m1291e(this.TAG, "onSelectionChanged[" + getId() + "]: " + i + " " + i2);
+            FLog.e(this.TAG, "onSelectionChanged[" + getId() + "]: " + i + " " + i2);
         }
-        super.onSelectionChanged(i, i2);
+        super/*android.widget.TextView*/.onSelectionChanged(i, i2);
         if (this.mSelectionWatcher == null || !hasFocus()) {
             return;
         }
         this.mSelectionWatcher.onSelectionChanged(i, i2);
     }
 
-    @Override // android.widget.TextView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onFocusChanged(boolean z, int i, Rect rect) {
         SelectionWatcher selectionWatcher;
-        super.onFocusChanged(z, i, rect);
+        super/*android.view.View*/.onFocusChanged(z, i, rect);
         if (!z || (selectionWatcher = this.mSelectionWatcher) == null) {
             return;
         }
@@ -453,6 +463,7 @@ public class ReactEditText extends AppCompatEditText {
         this.mStagedInputType = i;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     void commitStagedInputType() {
         if (getInputType() != this.mStagedInputType) {
             int selectionStart = getSelectionStart();
@@ -462,12 +473,12 @@ public class ReactEditText extends AppCompatEditText {
         }
     }
 
-    @Override // android.widget.TextView
+    /* JADX WARN: Multi-variable type inference failed */
     public void setInputType(int i) {
-        Typeface typeface = super.getTypeface();
-        super.setInputType(i);
+        Typeface typeface = super/*android.widget.TextView*/.getTypeface();
+        super/*android.widget.TextView*/.setInputType(i);
         this.mStagedInputType = i;
-        super.setTypeface(typeface);
+        super/*android.widget.TextView*/.setTypeface(typeface);
         if (isMultiline()) {
             setSingleLine(false);
         }
@@ -478,6 +489,7 @@ public class ReactEditText extends AppCompatEditText {
         setKeyListener(this.mKeyListener);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setPlaceholder(@Nullable String str) {
         if (Objects.equals(str, this.mPlaceholder)) {
             return;
@@ -507,15 +519,16 @@ public class ReactEditText extends AppCompatEditText {
         }
     }
 
-    @Override // android.widget.TextView
+    /* JADX WARN: Multi-variable type inference failed */
     public void setFontFeatureSettings(String str) {
         if (Objects.equals(str, getFontFeatureSettings())) {
             return;
         }
-        super.setFontFeatureSettings(str);
+        super/*android.widget.TextView*/.setFontFeatureSettings(str);
         this.mTypefaceDirty = true;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void maybeUpdateTypeface() {
         if (this.mTypefaceDirty) {
             this.mTypefaceDirty = false;
@@ -554,10 +567,11 @@ public class ReactEditText extends AppCompatEditText {
         return i >= this.mNativeEventCount;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void maybeSetText(ReactTextUpdate reactTextUpdate) {
         if (!(isSecureText() && TextUtils.equals(getText(), reactTextUpdate.getText())) && canUpdateWithEventCount(reactTextUpdate.getJsEventCounter())) {
             if (DEBUG_MODE) {
-                FLog.m1291e(this.TAG, "maybeSetText[" + getId() + "]: current text: " + ((Object) getText()) + " update: " + ((Object) reactTextUpdate.getText()));
+                FLog.e(this.TAG, "maybeSetText[" + getId() + "]: current text: " + ((Object) getText()) + " update: " + ((Object) reactTextUpdate.getText()));
             }
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(reactTextUpdate.getText());
             manageSpans(spannableStringBuilder);
@@ -565,7 +579,7 @@ public class ReactEditText extends AppCompatEditText {
             this.mContainsImages = reactTextUpdate.getContainsImages();
             this.mDisableTextDiffing = true;
             if (reactTextUpdate.getText().length() == 0) {
-                setText((CharSequence) null);
+                setText(null);
             } else {
                 getText().replace(0, length(), spannableStringBuilder);
             }
@@ -577,6 +591,7 @@ public class ReactEditText extends AppCompatEditText {
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void manageSpans(SpannableStringBuilder spannableStringBuilder) {
         for (Object obj : getText().getSpans(0, length(), Object.class)) {
             int spanFlags = getText().getSpanFlags(obj);
@@ -597,43 +612,36 @@ public class ReactEditText extends AppCompatEditText {
 
     private void stripStyleEquivalentSpans(SpannableStringBuilder spannableStringBuilder) {
         stripSpansOfKind(spannableStringBuilder, ReactAbsoluteSizeSpan.class, new Predicate() { // from class: com.facebook.react.views.textinput.ReactEditText$$ExternalSyntheticLambda0
-            @Override // androidx.core.util.Predicate
             public final boolean test(Object obj) {
                 return this.f$0.lambda$stripStyleEquivalentSpans$0((ReactAbsoluteSizeSpan) obj);
             }
         });
         stripSpansOfKind(spannableStringBuilder, ReactBackgroundColorSpan.class, new Predicate() { // from class: com.facebook.react.views.textinput.ReactEditText$$ExternalSyntheticLambda1
-            @Override // androidx.core.util.Predicate
             public final boolean test(Object obj) {
                 return this.f$0.lambda$stripStyleEquivalentSpans$1((ReactBackgroundColorSpan) obj);
             }
         });
         stripSpansOfKind(spannableStringBuilder, ReactForegroundColorSpan.class, new Predicate() { // from class: com.facebook.react.views.textinput.ReactEditText$$ExternalSyntheticLambda2
-            @Override // androidx.core.util.Predicate
             public final boolean test(Object obj) {
                 return this.f$0.lambda$stripStyleEquivalentSpans$2((ReactForegroundColorSpan) obj);
             }
         });
         stripSpansOfKind(spannableStringBuilder, ReactStrikethroughSpan.class, new Predicate() { // from class: com.facebook.react.views.textinput.ReactEditText$$ExternalSyntheticLambda3
-            @Override // androidx.core.util.Predicate
             public final boolean test(Object obj) {
                 return this.f$0.lambda$stripStyleEquivalentSpans$3((ReactStrikethroughSpan) obj);
             }
         });
         stripSpansOfKind(spannableStringBuilder, ReactUnderlineSpan.class, new Predicate() { // from class: com.facebook.react.views.textinput.ReactEditText$$ExternalSyntheticLambda4
-            @Override // androidx.core.util.Predicate
             public final boolean test(Object obj) {
                 return this.f$0.lambda$stripStyleEquivalentSpans$4((ReactUnderlineSpan) obj);
             }
         });
         stripSpansOfKind(spannableStringBuilder, CustomLetterSpacingSpan.class, new Predicate() { // from class: com.facebook.react.views.textinput.ReactEditText$$ExternalSyntheticLambda5
-            @Override // androidx.core.util.Predicate
             public final boolean test(Object obj) {
                 return this.f$0.lambda$stripStyleEquivalentSpans$5((CustomLetterSpacingSpan) obj);
             }
         });
         stripSpansOfKind(spannableStringBuilder, CustomStyleSpan.class, new Predicate() { // from class: com.facebook.react.views.textinput.ReactEditText$$ExternalSyntheticLambda6
-            @Override // androidx.core.util.Predicate
             public final boolean test(Object obj) {
                 return this.f$0.lambda$stripStyleEquivalentSpans$6((CustomStyleSpan) obj);
             }
@@ -646,21 +654,25 @@ public class ReactEditText extends AppCompatEditText {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Multi-variable type inference failed */
     public /* synthetic */ boolean lambda$stripStyleEquivalentSpans$1(ReactBackgroundColorSpan reactBackgroundColorSpan) {
         return Integer.valueOf(reactBackgroundColorSpan.getBackgroundColor()).equals(BackgroundStyleApplicator.getBackgroundColor(this));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Multi-variable type inference failed */
     public /* synthetic */ boolean lambda$stripStyleEquivalentSpans$2(ReactForegroundColorSpan reactForegroundColorSpan) {
         return reactForegroundColorSpan.getForegroundColor() == getCurrentTextColor();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Multi-variable type inference failed */
     public /* synthetic */ boolean lambda$stripStyleEquivalentSpans$3(ReactStrikethroughSpan reactStrikethroughSpan) {
         return (getPaintFlags() & 16) != 0;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Multi-variable type inference failed */
     public /* synthetic */ boolean lambda$stripStyleEquivalentSpans$4(ReactUnderlineSpan reactUnderlineSpan) {
         return (getPaintFlags() & 8) != 0;
     }
@@ -671,11 +683,11 @@ public class ReactEditText extends AppCompatEditText {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Multi-variable type inference failed */
     public /* synthetic */ boolean lambda$stripStyleEquivalentSpans$6(CustomStyleSpan customStyleSpan) {
         return customStyleSpan.getStyle() == this.mFontStyle && Objects.equals(customStyleSpan.getFontFamily(), this.mFontFamily) && customStyleSpan.getWeight() == this.mFontWeight && Objects.equals(customStyleSpan.getFontFeatureSettings(), getFontFeatureSettings());
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private <T> void stripSpansOfKind(SpannableStringBuilder spannableStringBuilder, Class<T> cls, Predicate<T> predicate) {
         for (Object obj : spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), cls)) {
             if (predicate.test(obj)) {
@@ -684,6 +696,7 @@ public class ReactEditText extends AppCompatEditText {
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void addSpansFromStyleAttributes(SpannableStringBuilder spannableStringBuilder) {
         spannableStringBuilder.setSpan(new ReactAbsoluteSizeSpan(this.mTextAttributes.getEffectiveFontSize()), 0, spannableStringBuilder.length(), 16711698);
         spannableStringBuilder.setSpan(new ReactForegroundColorSpan(getCurrentTextColor()), 0, spannableStringBuilder.length(), 16711698);
@@ -724,10 +737,12 @@ public class ReactEditText extends AppCompatEditText {
         return true;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     protected boolean showSoftKeyboard() {
         return this.mInputMethodManager.showSoftInput(this, 0);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     protected void hideSoftKeyboard() {
         this.mInputMethodManager.hideSoftInputFromWindow(getWindowToken(), 0);
     }
@@ -739,10 +754,12 @@ public class ReactEditText extends AppCompatEditText {
         return this.mTextWatcherDelegator;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     boolean isMultiline() {
         return (getInputType() & 131072) != 0;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private boolean isSecureText() {
         return (getInputType() & 144) != 0;
     }
@@ -756,6 +773,7 @@ public class ReactEditText extends AppCompatEditText {
         setIntrinsicContentSize();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void setIntrinsicContentSize() {
         ReactContext reactContext = UIManagerHelper.getReactContext(this);
         if (this.mStateWrapper != null || reactContext.isBridgeless()) {
@@ -768,10 +786,12 @@ public class ReactEditText extends AppCompatEditText {
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     int getGravityHorizontal() {
-        return getGravity() & GravityCompat.RELATIVE_HORIZONTAL_GRAVITY_MASK;
+        return getGravity() & 8388615;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     void setGravityHorizontal(int i) {
         if (i == 0) {
             i = this.mDefaultGravityHorizontal;
@@ -779,6 +799,7 @@ public class ReactEditText extends AppCompatEditText {
         setGravity(i | (getGravity() & (-8388616)));
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     void setGravityVertical(int i) {
         if (i == 0) {
             i = this.mDefaultGravityVertical;
@@ -788,6 +809,7 @@ public class ReactEditText extends AppCompatEditText {
 
     /* JADX WARN: Code duplicated, block: B:39:0x006a  */
     /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
+    /* JADX WARN: Multi-variable type inference failed */
     private void updateImeOptions() {
         int i = 5;
         String str = this.mReturnKeyType;
@@ -821,7 +843,7 @@ public class ReactEditText extends AppCompatEditText {
                     }
                     break;
                 case 3387192:
-                    if (str.equals("none")) {
+                    if (str.equals(ViewProps.NONE)) {
                         b = 5;
                     }
                     break;
@@ -858,13 +880,13 @@ public class ReactEditText extends AppCompatEditText {
             i = 6;
         }
         if (this.mDisableFullscreen) {
-            setImeOptions(i | PendingIntentCompat.FLAG_MUTABLE);
+            setImeOptions(i | 33554432);
         } else {
             setImeOptions(i);
         }
     }
 
-    @Override // android.widget.TextView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected boolean verifyDrawable(Drawable drawable) {
         if (this.mContainsImages) {
             Editable text = getText();
@@ -874,10 +896,10 @@ public class ReactEditText extends AppCompatEditText {
                 }
             }
         }
-        return super.verifyDrawable(drawable);
+        return super/*android.view.View*/.verifyDrawable(drawable);
     }
 
-    @Override // android.widget.TextView, android.view.View, android.graphics.drawable.Drawable.Callback
+    /* JADX WARN: Multi-variable type inference failed */
     public void invalidateDrawable(Drawable drawable) {
         if (this.mContainsImages) {
             Editable text = getText();
@@ -887,10 +909,9 @@ public class ReactEditText extends AppCompatEditText {
                 }
             }
         }
-        super.invalidateDrawable(drawable);
+        super/*android.view.View*/.invalidateDrawable(drawable);
     }
 
-    @Override // androidx.appcompat.widget.AppCompatEditText, android.view.View
     public void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         if (this.mContainsImages) {
@@ -901,9 +922,9 @@ public class ReactEditText extends AppCompatEditText {
         }
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void onStartTemporaryDetach() {
-        super.onStartTemporaryDetach();
+        super/*android.view.View*/.onStartTemporaryDetach();
         if (this.mContainsImages) {
             Editable text = getText();
             for (TextInlineImageSpan textInlineImageSpan : (TextInlineImageSpan[]) text.getSpans(0, text.length(), TextInlineImageSpan.class)) {
@@ -912,12 +933,12 @@ public class ReactEditText extends AppCompatEditText {
         }
     }
 
-    @Override // android.widget.TextView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void onAttachedToWindow() {
-        super.onAttachedToWindow();
+        super/*android.view.View*/.onAttachedToWindow();
         int selectionStart = getSelectionStart();
         int selectionEnd = getSelectionEnd();
-        super.setTextIsSelectable(true);
+        super/*android.widget.TextView*/.setTextIsSelectable(true);
         maybeSetSelection(selectionStart, selectionEnd);
         if (this.mContainsImages) {
             Editable text = getText();
@@ -931,9 +952,9 @@ public class ReactEditText extends AppCompatEditText {
         this.mDidAttachToWindow = true;
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void onFinishTemporaryDetach() {
-        super.onFinishTemporaryDetach();
+        super/*android.view.View*/.onFinishTemporaryDetach();
         if (this.mContainsImages) {
             Editable text = getText();
             for (TextInlineImageSpan textInlineImageSpan : (TextInlineImageSpan[]) text.getSpans(0, text.length(), TextInlineImageSpan.class)) {
@@ -942,19 +963,22 @@ public class ReactEditText extends AppCompatEditText {
         }
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void setBackgroundColor(int i) {
         BackgroundStyleApplicator.setBackgroundColor(this, Integer.valueOf(i));
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setBorderWidth(int i, float f) {
         BackgroundStyleApplicator.setBorderWidth(this, LogicalEdge.values()[i], Float.valueOf(PixelUtil.toDIPFromPixel(f)));
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setBorderColor(int i, @Nullable Integer num) {
         BackgroundStyleApplicator.setBorderColor(this, LogicalEdge.values()[i], num);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public int getBorderColor(int i) {
         Integer borderColor = BackgroundStyleApplicator.getBorderColor(this, LogicalEdge.values()[i]);
         if (borderColor == null) {
@@ -963,14 +987,18 @@ public class ReactEditText extends AppCompatEditText {
         return borderColor.intValue();
     }
 
-    public void setBorderRadius(float f) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
+    public void setBorderRadius(float f) throws NoWhenBranchMatchedException {
         setBorderRadius(f, BorderRadiusProp.BORDER_RADIUS.ordinal());
     }
 
-    public void setBorderRadius(float f, int i) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
+    /* JADX WARN: Multi-variable type inference failed */
+    public void setBorderRadius(float f, int i) throws NoWhenBranchMatchedException {
         BackgroundStyleApplicator.setBorderRadius(this, BorderRadiusProp.values()[i], Float.isNaN(f) ? null : new LengthPercentage(PixelUtil.toDIPFromPixel(f), LengthPercentageType.POINT));
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setBorderStyle(@Nullable String str) {
         BackgroundStyleApplicator.setBorderStyle(this, str == null ? null : BorderStyle.fromString(str));
     }
@@ -1003,8 +1031,9 @@ public class ReactEditText extends AppCompatEditText {
         this.mAutoFocus = z;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setSelectTextOnFocus(boolean z) {
-        super.setSelectAllOnFocus(z);
+        super/*android.widget.TextView*/.setSelectAllOnFocus(z);
         this.mSelectTextOnFocus = z;
     }
 
@@ -1012,6 +1041,7 @@ public class ReactEditText extends AppCompatEditText {
         this.mContextMenuHidden = z;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     protected void applyTextAttributes() {
         setTextSize(0, this.mTextAttributes.getEffectiveFontSize());
         float effectiveLetterSpacing = this.mTextAttributes.getEffectiveLetterSpacing();
@@ -1031,6 +1061,7 @@ public class ReactEditText extends AppCompatEditText {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Multi-variable type inference failed */
     public void updateCachedSpannable() {
         if (this.mStateWrapper == null || getId() == -1) {
             return;
@@ -1048,8 +1079,8 @@ public class ReactEditText extends AppCompatEditText {
         if (!z) {
             if (getHint() != null && getHint().length() > 0) {
                 spannableStringBuilder.append(getHint());
-            } else if (ViewUtil.getUIManagerType(this) != 2) {
-                spannableStringBuilder.append("I");
+            } else if (ViewUtil.getUIManagerType((View) this) != 2) {
+                spannableStringBuilder.append((CharSequence) "I");
             }
         }
         addSpansFromStyleAttributes(spannableStringBuilder);
@@ -1061,6 +1092,7 @@ public class ReactEditText extends AppCompatEditText {
         this.mEventDispatcher = eventDispatcher;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setOverflow(@Nullable String str) {
         if (str == null) {
             this.mOverflow = Overflow.VISIBLE;
@@ -1074,12 +1106,12 @@ public class ReactEditText extends AppCompatEditText {
         invalidate();
     }
 
-    @Override // android.widget.TextView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void onDraw(Canvas canvas) {
         if (this.mOverflow != Overflow.VISIBLE) {
             BackgroundStyleApplicator.clipToPaddingBox(this, canvas);
         }
-        super.onDraw(canvas);
+        super/*android.view.View*/.onDraw(canvas);
     }
 
     private class TextWatcherDelegator implements TextWatcher {
@@ -1101,7 +1133,7 @@ public class ReactEditText extends AppCompatEditText {
         @Override // android.text.TextWatcher
         public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
             if (ReactEditText.DEBUG_MODE) {
-                FLog.m1291e(ReactEditText.this.TAG, "onTextChanged[" + ReactEditText.this.getId() + "]: " + ((Object) charSequence) + " " + i + " " + i2 + " " + i3);
+                FLog.e(ReactEditText.this.TAG, "onTextChanged[" + ReactEditText.this.getId() + "]: " + ((Object) charSequence) + " " + i + " " + i2 + " " + i3);
             }
             ReactEditText reactEditText = ReactEditText.this;
             if (!reactEditText.mIsSettingTextFromJS && reactEditText.mListeners != null) {

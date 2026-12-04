@@ -4,7 +4,7 @@ import com.amazonaws.services.cognitoidentity.model.CognitoIdentityProvider;
 import com.amazonaws.util.json.AwsJsonWriter;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class CognitoIdentityProviderJsonMarshaller {
     private static CognitoIdentityProviderJsonMarshaller instance;
 

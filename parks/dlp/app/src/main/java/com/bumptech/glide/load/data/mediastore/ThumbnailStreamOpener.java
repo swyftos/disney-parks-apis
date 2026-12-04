@@ -14,7 +14,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class ThumbnailStreamOpener {
     private static final FileService DEFAULT_SERVICE = new FileService();
     private final ArrayPool byteArrayPool;
@@ -112,19 +112,19 @@ class ThumbnailStreamOpener {
                     cursorQuery.close();
                 }
                 return null;
-            } catch (SecurityException e2) {
-                e = e2;
-                cursorQuery = null;
             } catch (Throwable th) {
                 th = th;
+                r1 = this;
                 if (r1 != 0) {
                     r1.close();
                 }
                 throw th;
             }
+        } catch (SecurityException e2) {
+            e = e2;
+            cursorQuery = null;
         } catch (Throwable th2) {
             th = th2;
-            r1 = this;
             if (r1 != 0) {
                 r1.close();
             }

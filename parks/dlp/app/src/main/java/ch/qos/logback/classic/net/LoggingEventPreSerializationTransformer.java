@@ -6,7 +6,7 @@ import ch.qos.logback.classic.spi.LoggingEventVO;
 import ch.qos.logback.core.spi.PreSerializationTransformer;
 import java.io.Serializable;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class LoggingEventPreSerializationTransformer implements PreSerializationTransformer<ILoggingEvent> {
     @Override // ch.qos.logback.core.spi.PreSerializationTransformer
     public Serializable transform(ILoggingEvent iLoggingEvent) {

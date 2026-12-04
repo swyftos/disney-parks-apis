@@ -4,7 +4,7 @@ import androidx.annotation.NonNull;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class ExtendedCameraConfigProviderStore {
     private static final Object LOCK = new Object();
     private static final Map CAMERA_CONFIG_PROVIDERS = new HashMap();

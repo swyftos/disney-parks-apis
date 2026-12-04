@@ -1,6 +1,6 @@
 package com.brentvatne.react;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class R {
 
     public static final class color {
@@ -27,21 +27,21 @@ public final class R {
     }
 
     public static final class id {
-        public static int exo_duration = 0x7f0a0138;
-        public static int exo_ffwd = 0x7f0a013c;
-        public static int exo_fullscreen = 0x7f0a013e;
-        public static int exo_live_container = 0x7f0a0141;
-        public static int exo_live_icon = 0x7f0a0142;
-        public static int exo_live_label = 0x7f0a0143;
-        public static int exo_next = 0x7f0a0147;
-        public static int exo_pause = 0x7f0a014b;
-        public static int exo_play = 0x7f0a014c;
-        public static int exo_play_pause_container = 0x7f0a014e;
-        public static int exo_position = 0x7f0a0150;
-        public static int exo_prev = 0x7f0a0151;
-        public static int exo_progress = 0x7f0a0152;
-        public static int exo_rew = 0x7f0a0155;
-        public static int exo_settings = 0x7f0a0157;
+        public static int exo_duration = 0x7f0a0137;
+        public static int exo_ffwd = 0x7f0a013b;
+        public static int exo_fullscreen = 0x7f0a013d;
+        public static int exo_live_container = 0x7f0a0140;
+        public static int exo_live_icon = 0x7f0a0141;
+        public static int exo_live_label = 0x7f0a0142;
+        public static int exo_next = 0x7f0a0146;
+        public static int exo_pause = 0x7f0a014a;
+        public static int exo_play = 0x7f0a014b;
+        public static int exo_play_pause_container = 0x7f0a014d;
+        public static int exo_position = 0x7f0a014f;
+        public static int exo_prev = 0x7f0a0150;
+        public static int exo_progress = 0x7f0a0151;
+        public static int exo_rew = 0x7f0a0154;
+        public static int exo_settings = 0x7f0a0156;
     }
 
     public static final class layout {

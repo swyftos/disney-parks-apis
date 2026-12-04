@@ -15,7 +15,7 @@ import kotlin.reflect.jvm.internal.impl.types.TypeProjection;
 import kotlin.reflect.jvm.internal.impl.types.checker.KotlinTypeRefiner;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class ErrorType extends SimpleType {
     private final List arguments;
     private final TypeConstructor constructor;
@@ -34,8 +34,8 @@ public final class ErrorType extends SimpleType {
 
     @Override // kotlin.reflect.jvm.internal.impl.types.UnwrappedType
     @NotNull
-    public SimpleType replaceAttributes(@NotNull TypeAttributes newAttributes) {
-        Intrinsics.checkNotNullParameter(newAttributes, "newAttributes");
+    public SimpleType replaceAttributes(@NotNull TypeAttributes typeAttributes) {
+        Intrinsics.checkNotNullParameter(typeAttributes, "newAttributes");
         return this;
     }
 
@@ -72,21 +72,21 @@ public final class ErrorType extends SimpleType {
     }
 
     @JvmOverloads
-    public ErrorType(@NotNull TypeConstructor constructor, @NotNull MemberScope memberScope, @NotNull ErrorTypeKind kind, @NotNull List<? extends TypeProjection> arguments, boolean z, @NotNull String... formatParams) {
-        Intrinsics.checkNotNullParameter(constructor, "constructor");
+    public ErrorType(@NotNull TypeConstructor typeConstructor, @NotNull MemberScope memberScope, @NotNull ErrorTypeKind errorTypeKind, @NotNull List<? extends TypeProjection> list, boolean z, @NotNull String... strArr) {
+        Intrinsics.checkNotNullParameter(typeConstructor, "constructor");
         Intrinsics.checkNotNullParameter(memberScope, "memberScope");
-        Intrinsics.checkNotNullParameter(kind, "kind");
-        Intrinsics.checkNotNullParameter(arguments, "arguments");
-        Intrinsics.checkNotNullParameter(formatParams, "formatParams");
-        this.constructor = constructor;
+        Intrinsics.checkNotNullParameter(errorTypeKind, "kind");
+        Intrinsics.checkNotNullParameter(list, "arguments");
+        Intrinsics.checkNotNullParameter(strArr, "formatParams");
+        this.constructor = typeConstructor;
         this.memberScope = memberScope;
-        this.kind = kind;
-        this.arguments = arguments;
+        this.kind = errorTypeKind;
+        this.arguments = list;
         this.isMarkedNullable = z;
-        this.formatParams = formatParams;
+        this.formatParams = strArr;
         StringCompanionObject stringCompanionObject = StringCompanionObject.INSTANCE;
-        String debugMessage = kind.getDebugMessage();
-        Object[] objArrCopyOf = Arrays.copyOf(formatParams, formatParams.length);
+        String debugMessage = errorTypeKind.getDebugMessage();
+        Object[] objArrCopyOf = Arrays.copyOf(strArr, strArr.length);
         String str = String.format(debugMessage, Arrays.copyOf(objArrCopyOf, objArrCopyOf.length));
         Intrinsics.checkNotNullExpressionValue(str, "format(...)");
         this.debugMessage = str;
@@ -104,14 +104,14 @@ public final class ErrorType extends SimpleType {
     }
 
     @NotNull
-    public final ErrorType replaceArguments(@NotNull List<? extends TypeProjection> newArguments) {
-        Intrinsics.checkNotNullParameter(newArguments, "newArguments");
+    public final ErrorType replaceArguments(@NotNull List<? extends TypeProjection> list) {
+        Intrinsics.checkNotNullParameter(list, "newArguments");
         TypeConstructor constructor = getConstructor();
         MemberScope memberScope = getMemberScope();
         ErrorTypeKind errorTypeKind = this.kind;
         boolean zIsMarkedNullable = isMarkedNullable();
         String[] strArr = this.formatParams;
-        return new ErrorType(constructor, memberScope, errorTypeKind, newArguments, zIsMarkedNullable, (String[]) Arrays.copyOf(strArr, strArr.length));
+        return new ErrorType(constructor, memberScope, errorTypeKind, list, zIsMarkedNullable, (String[]) Arrays.copyOf(strArr, strArr.length));
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.types.UnwrappedType

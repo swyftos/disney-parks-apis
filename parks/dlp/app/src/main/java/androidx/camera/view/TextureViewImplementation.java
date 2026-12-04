@@ -21,7 +21,7 @@ import java.util.Objects;
 import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class TextureViewImplementation extends PreviewViewImplementation {
     SurfaceTexture mDetachedSurfaceTexture;
     Executor mFrameUpdateExecutor;
@@ -98,24 +98,24 @@ final class TextureViewImplementation extends PreviewViewImplementation {
         TextureView textureView = new TextureView(this.mParent.getContext());
         this.mTextureView = textureView;
         textureView.setLayoutParams(new FrameLayout.LayoutParams(this.mResolution.getWidth(), this.mResolution.getHeight()));
-        this.mTextureView.setSurfaceTextureListener(new TextureViewSurfaceTextureListenerC03491());
+        this.mTextureView.setSurfaceTextureListener(new AnonymousClass1());
         this.mParent.removeAllViews();
         this.mParent.addView(this.mTextureView);
     }
 
-    /* JADX INFO: renamed from: androidx.camera.view.TextureViewImplementation$1 */
-    class TextureViewSurfaceTextureListenerC03491 implements TextureView.SurfaceTextureListener {
-        TextureViewSurfaceTextureListenerC03491() {
+    /* JADX INFO: renamed from: androidx.camera.view.TextureViewImplementation$1, reason: invalid class name */
+    class AnonymousClass1 implements TextureView.SurfaceTextureListener {
+        AnonymousClass1() {
         }
 
         @Override // android.view.TextureView.SurfaceTextureListener
         public void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-            Logger.m28d("TextureViewImpl", "SurfaceTexture available. Size: " + i + "x" + i2);
+            Logger.d("TextureViewImpl", "SurfaceTexture available. Size: " + i + "x" + i2);
             TextureViewImplementation textureViewImplementation = TextureViewImplementation.this;
             textureViewImplementation.mSurfaceTexture = surfaceTexture;
             if (textureViewImplementation.mSurfaceReleaseFuture != null) {
                 Preconditions.checkNotNull(textureViewImplementation.mSurfaceRequest);
-                Logger.m28d("TextureViewImpl", "Surface invalidated " + TextureViewImplementation.this.mSurfaceRequest);
+                Logger.d("TextureViewImpl", "Surface invalidated " + TextureViewImplementation.this.mSurfaceRequest);
                 TextureViewImplementation.this.mSurfaceRequest.getDeferrableSurface().close();
                 return;
             }
@@ -124,7 +124,7 @@ final class TextureViewImplementation extends PreviewViewImplementation {
 
         @Override // android.view.TextureView.SurfaceTextureListener
         public void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-            Logger.m28d("TextureViewImpl", "SurfaceTexture size changed: " + i + "x" + i2);
+            Logger.d("TextureViewImpl", "SurfaceTexture size changed: " + i + "x" + i2);
         }
 
         @Override // android.view.TextureView.SurfaceTextureListener
@@ -137,7 +137,7 @@ final class TextureViewImplementation extends PreviewViewImplementation {
                     @Override // androidx.camera.core.impl.utils.futures.FutureCallback
                     public void onSuccess(SurfaceRequest.Result result) {
                         Preconditions.checkState(result.getResultCode() != 3, "Unexpected result from SurfaceRequest. Surface was provided twice.");
-                        Logger.m28d("TextureViewImpl", "SurfaceTexture about to manually be destroyed");
+                        Logger.d("TextureViewImpl", "SurfaceTexture about to manually be destroyed");
                         surfaceTexture.release();
                         TextureViewImplementation textureViewImplementation2 = TextureViewImplementation.this;
                         if (textureViewImplementation2.mDetachedSurfaceTexture != null) {
@@ -153,7 +153,7 @@ final class TextureViewImplementation extends PreviewViewImplementation {
                 TextureViewImplementation.this.mDetachedSurfaceTexture = surfaceTexture;
                 return false;
             }
-            Logger.m28d("TextureViewImpl", "SurfaceTexture about to be destroyed");
+            Logger.d("TextureViewImpl", "SurfaceTexture about to be destroyed");
             return true;
         }
 
@@ -172,7 +172,7 @@ final class TextureViewImplementation extends PreviewViewImplementation {
             executor.execute(new Runnable() { // from class: androidx.camera.view.TextureViewImplementation$1$$ExternalSyntheticLambda0
                 @Override // java.lang.Runnable
                 public final void run() {
-                    TextureViewImplementation.TextureViewSurfaceTextureListenerC03491.lambda$onSurfaceTextureUpdated$0(onFrameUpdateListener, surfaceTexture);
+                    TextureViewImplementation.AnonymousClass1.lambda$onSurfaceTextureUpdated$0(onFrameUpdateListener, surfaceTexture);
                 }
             });
         }
@@ -210,7 +210,7 @@ final class TextureViewImplementation extends PreviewViewImplementation {
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ Object lambda$tryToProvidePreviewSurface$1(Surface surface, final CallbackToFutureAdapter.Completer completer) {
-        Logger.m28d("TextureViewImpl", "Surface set on Preview.");
+        Logger.d("TextureViewImpl", "Surface set on Preview.");
         SurfaceRequest surfaceRequest = this.mSurfaceRequest;
         Executor executorDirectExecutor = CameraXExecutors.directExecutor();
         Objects.requireNonNull(completer);
@@ -225,7 +225,7 @@ final class TextureViewImplementation extends PreviewViewImplementation {
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$tryToProvidePreviewSurface$2(Surface surface, ListenableFuture listenableFuture, SurfaceRequest surfaceRequest) {
-        Logger.m28d("TextureViewImpl", "Safe to release surface.");
+        Logger.d("TextureViewImpl", "Safe to release surface.");
         notifySurfaceNotInUse();
         surface.release();
         if (this.mSurfaceReleaseFuture == listenableFuture) {

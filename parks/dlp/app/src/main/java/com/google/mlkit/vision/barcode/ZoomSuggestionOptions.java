@@ -4,7 +4,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import com.google.android.gms.common.internal.Objects;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ZoomSuggestionOptions {
     private final ZoomCallback zza;
     private final float zzb;
@@ -50,7 +50,7 @@ public class ZoomSuggestionOptions {
     }
 
     public int hashCode() {
-        return Objects.hashCode(this.zza, Float.valueOf(this.zzb));
+        return Objects.hashCode(new Object[]{this.zza, Float.valueOf(this.zzb)});
     }
 
     public final float zza() {

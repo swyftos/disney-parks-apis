@@ -16,7 +16,7 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
 import java.util.concurrent.FutureTask;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class LottieTask<T> {
     public static Executor EXECUTOR = Executors.newCachedThreadPool(new LottieThreadFactory());
     private final Set failureListeners;
@@ -161,19 +161,16 @@ public class LottieTask<T> {
         @Override // java.util.concurrent.FutureTask
         protected void done() {
             try {
-                if (!isCancelled()) {
-                    try {
-                        this.lottieTask.setResult((LottieResult) get());
-                    } catch (InterruptedException | ExecutionException e) {
-                        this.lottieTask.setResult(new LottieResult(e));
-                    }
-                    this.lottieTask = null;
+                if (isCancelled()) {
                     return;
                 }
+                try {
+                    this.lottieTask.setResult((LottieResult) get());
+                } catch (InterruptedException | ExecutionException e) {
+                    this.lottieTask.setResult(new LottieResult(e));
+                }
+            } finally {
                 this.lottieTask = null;
-            } catch (Throwable th) {
-                this.lottieTask = null;
-                throw th;
             }
         }
     }

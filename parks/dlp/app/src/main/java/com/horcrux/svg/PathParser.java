@@ -2,22 +2,13 @@ package com.horcrux.svg;
 
 import android.graphics.Path;
 import android.graphics.RectF;
-import com.contentsquare.android.api.Currencies;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.ArrayList;
-import net.zetetic.database.DatabaseUtils;
-import org.bouncycastle.asn1.eac.EACTags;
-import org.bouncycastle.pqc.math.linearalgebra.Matrix;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class PathParser {
     static ArrayList<PathElement> elements;
-
-    /* JADX INFO: renamed from: i */
-    private static int f3632i;
-
-    /* JADX INFO: renamed from: l */
-    private static int f3633l;
+    private static int i;
+    private static int l;
     private static Path mPath;
     private static boolean mPenDown;
     private static float mPenDownX;
@@ -27,24 +18,22 @@ class PathParser {
     private static float mPivotX;
     private static float mPivotY;
     static float mScale;
-
-    /* JADX INFO: renamed from: s */
-    private static String f3634s;
+    private static String s;
 
     private static boolean is_cmd(char c) {
         switch (c) {
-            case EACTags.ELEMENT_LIST /* 65 */:
+            case 'A':
             case 'C':
             case 'H':
             case 'L':
-            case EACTags.INTEGRATED_CIRCUIT_MANUFACTURER_ID /* 77 */:
-            case EACTags.ANSWER_TO_RESET /* 81 */:
+            case 'M':
+            case 'Q':
             case 'S':
-            case Currencies.BZD /* 84 */:
+            case 'T':
             case 'V':
             case 'Z':
             case 'a':
-            case DatabaseUtils.STATEMENT_OTHER /* 99 */:
+            case 'c':
             case 'h':
             case 'l':
             case 'm':
@@ -73,47 +62,47 @@ class PathParser {
         if (str == null) {
             return path;
         }
-        f3633l = str.length();
-        f3634s = str;
-        f3632i = 0;
-        mPenX = BitmapDescriptorFactory.HUE_RED;
-        mPenY = BitmapDescriptorFactory.HUE_RED;
-        mPivotX = BitmapDescriptorFactory.HUE_RED;
-        mPivotY = BitmapDescriptorFactory.HUE_RED;
-        mPenDownX = BitmapDescriptorFactory.HUE_RED;
-        mPenDownY = BitmapDescriptorFactory.HUE_RED;
+        l = str.length();
+        s = str;
+        i = 0;
+        mPenX = 0.0f;
+        mPenY = 0.0f;
+        mPivotX = 0.0f;
+        mPivotY = 0.0f;
+        mPenDownX = 0.0f;
+        mPenDownY = 0.0f;
         mPenDown = false;
         char c = ' ';
-        while (f3632i < f3633l) {
+        while (i < l) {
             skip_spaces();
-            int i = f3632i;
-            if (i < f3633l) {
+            int i2 = i;
+            if (i2 < l) {
                 boolean z = true;
                 boolean z2 = c != ' ';
-                char cCharAt = f3634s.charAt(i);
+                char cCharAt = s.charAt(i2);
                 if (!z2 && cCharAt != 'M' && cCharAt != 'm') {
-                    throw new IllegalArgumentException(String.format("Unexpected character '%c' (i=%d, s=%s)", Character.valueOf(cCharAt), Integer.valueOf(f3632i), f3634s));
+                    throw new IllegalArgumentException(String.format("Unexpected character '%c' (i=%d, s=%s)", Character.valueOf(cCharAt), Integer.valueOf(i), s));
                 }
                 if (is_cmd(cCharAt)) {
-                    f3632i++;
+                    i++;
                     z = false;
                     c = cCharAt;
                 } else {
                     if (!is_number_start(cCharAt) || !z2) {
-                        throw new IllegalArgumentException(String.format("Unexpected character '%c' (i=%d, s=%s)", Character.valueOf(cCharAt), Integer.valueOf(f3632i), f3634s));
+                        throw new IllegalArgumentException(String.format("Unexpected character '%c' (i=%d, s=%s)", Character.valueOf(cCharAt), Integer.valueOf(i), s));
                     }
                     if (c == 'Z' || c == 'z') {
-                        throw new IllegalArgumentException(String.format("Unexpected number after 'z' (s=%s)", f3634s));
+                        throw new IllegalArgumentException(String.format("Unexpected number after 'z' (s=%s)", s));
                     }
                     if (c == 'M' || c == 'm') {
-                        c = is_absolute(c) ? Matrix.MATRIX_TYPE_RANDOM_LT : 'l';
+                        c = is_absolute(c) ? 'L' : 'l';
                     } else {
                         z = false;
                     }
                 }
                 boolean zIs_absolute = is_absolute(c);
                 switch (c) {
-                    case EACTags.ELEMENT_LIST /* 65 */:
+                    case 'A':
                         arcTo(parse_list_number(), parse_list_number(), parse_list_number(), parse_flag(), parse_flag(), parse_list_number(), parse_list_number());
                         break;
                     case 'C':
@@ -125,16 +114,16 @@ class PathParser {
                     case 'L':
                         lineTo(parse_list_number(), parse_list_number());
                         break;
-                    case EACTags.INTEGRATED_CIRCUIT_MANUFACTURER_ID /* 77 */:
+                    case 'M':
                         moveTo(parse_list_number(), parse_list_number());
                         break;
-                    case EACTags.ANSWER_TO_RESET /* 81 */:
+                    case 'Q':
                         quadraticBezierCurveTo(parse_list_number(), parse_list_number(), parse_list_number(), parse_list_number());
                         break;
                     case 'S':
                         smoothCurveTo(parse_list_number(), parse_list_number(), parse_list_number(), parse_list_number());
                         break;
-                    case Currencies.BZD /* 84 */:
+                    case 'T':
                         smoothQuadraticBezierCurveTo(parse_list_number(), parse_list_number());
                         break;
                     case 'V':
@@ -147,11 +136,11 @@ class PathParser {
                     case 'a':
                         arc(parse_list_number(), parse_list_number(), parse_list_number(), parse_flag(), parse_flag(), parse_list_number(), parse_list_number());
                         break;
-                    case DatabaseUtils.STATEMENT_OTHER /* 99 */:
+                    case 'c':
                         curve(parse_list_number(), parse_list_number(), parse_list_number(), parse_list_number(), parse_list_number(), parse_list_number());
                         break;
                     case 'h':
-                        line(parse_list_number(), BitmapDescriptorFactory.HUE_RED);
+                        line(parse_list_number(), 0.0f);
                         break;
                     case 'l':
                         line(parse_list_number(), parse_list_number());
@@ -169,10 +158,10 @@ class PathParser {
                         smoothQuadraticBezierCurve(parse_list_number(), parse_list_number());
                         break;
                     case 'v':
-                        line(BitmapDescriptorFactory.HUE_RED, parse_list_number());
+                        line(0.0f, parse_list_number());
                         break;
                     default:
-                        throw new IllegalArgumentException(String.format("Unexpected comand '%c' (s=%s)", Character.valueOf(c), f3634s));
+                        throw new IllegalArgumentException(String.format("Unexpected comand '%c' (s=%s)", Character.valueOf(c), s));
                 }
                 if (z) {
                     c = zIs_absolute ? 'M' : 'm';
@@ -285,14 +274,14 @@ class PathParser {
         float f8;
         float f9 = mPenX;
         float f10 = mPenY;
-        if (f2 == BitmapDescriptorFactory.HUE_RED) {
-            f6 = f == BitmapDescriptorFactory.HUE_RED ? f5 - f10 : f;
+        if (f2 == 0.0f) {
+            f6 = f == 0.0f ? f5 - f10 : f;
         } else {
             f6 = f2;
         }
         float fAbs = Math.abs(f6);
-        float fAbs2 = Math.abs(f == BitmapDescriptorFactory.HUE_RED ? f4 - f9 : f);
-        if (fAbs2 == BitmapDescriptorFactory.HUE_RED || fAbs == BitmapDescriptorFactory.HUE_RED || (f4 == f9 && f5 == f10)) {
+        float fAbs2 = Math.abs(f == 0.0f ? f4 - f9 : f);
+        if (fAbs2 == 0.0f || fAbs == 0.0f || (f4 == f9 && f5 == f10)) {
             lineTo(f4, f5);
             return;
         }
@@ -310,7 +299,7 @@ class PathParser {
         float f18 = fAbs * fAbs * f13 * f13;
         float f19 = f16 * f15 * f15;
         float f20 = (f17 - f19) - f18;
-        if (f20 < BitmapDescriptorFactory.HUE_RED) {
+        if (f20 < 0.0f) {
             float fSqrt = (float) Math.sqrt(1.0f - (f20 / f17));
             fAbs2 *= fSqrt;
             fAbs *= fSqrt;
@@ -349,7 +338,7 @@ class PathParser {
         mPenX = f37;
         mPivotY = f38;
         mPenY = f38;
-        if (f32 != f31 || radians != BitmapDescriptorFactory.HUE_RED) {
+        if (f32 != f31 || radians != 0.0f) {
             arcToBezier(f35, f36, f32, f31, fAtan2, fAtan3, z2, radians);
             return;
         }
@@ -384,7 +373,7 @@ class PathParser {
         float fTan;
         float fCos;
         float fSin;
-        int i;
+        int i2;
         float f9 = f5;
         double d2 = f7;
         float fCos2 = (float) Math.cos(d2);
@@ -394,8 +383,8 @@ class PathParser {
         float f12 = fSin2 * f3;
         float f13 = fCos2 * f4;
         float f14 = f6 - f9;
-        if (f14 >= BitmapDescriptorFactory.HUE_RED || !z) {
-            if (f14 > BitmapDescriptorFactory.HUE_RED && !z) {
+        if (f14 >= 0.0f || !z) {
+            if (f14 > 0.0f && !z) {
                 d = ((double) f14) - 6.283185307179586d;
             }
             iCeil = (int) Math.ceil(Math.abs(round(((double) f14) / 1.5707963267948966d)));
@@ -404,8 +393,8 @@ class PathParser {
             double d3 = f9;
             fCos = (float) Math.cos(d3);
             fSin = (float) Math.sin(d3);
-            i = 0;
-            while (i < iCeil) {
+            i2 = 0;
+            while (i2 < iCeil) {
                 float f15 = fCos - (fTan * fSin);
                 float f16 = fSin + (fCos * fTan);
                 float f17 = f9 + f8;
@@ -424,7 +413,7 @@ class PathParser {
                 float f26 = mScale;
                 path.cubicTo(f20 * f26, f21 * f26, f22 * f26, f23 * f26, f24 * f26, f25 * f26);
                 elements.add(new PathElement(ElementType.kCGPathElementAddCurveToPoint, new Point[]{new Point(f20, f21), new Point(f22, f23), new Point(f24, f25)}));
-                i++;
+                i2++;
                 f9 = f17;
                 f13 = f13;
                 f8 = f8;
@@ -445,8 +434,8 @@ class PathParser {
         double d5 = f9;
         fCos = (float) Math.cos(d5);
         fSin = (float) Math.sin(d5);
-        i = 0;
-        while (i < iCeil) {
+        i2 = 0;
+        while (i2 < iCeil) {
             float f110 = fCos - (fTan * fSin);
             float f111 = fSin + (fCos * fTan);
             float f112 = f9 + f8;
@@ -465,7 +454,7 @@ class PathParser {
             float f213 = mScale;
             path2.cubicTo(f27 * f213, f28 * f213, f29 * f213, f210 * f213, f211 * f213, f212 * f213);
             elements.add(new PathElement(ElementType.kCGPathElementAddCurveToPoint, new Point[]{new Point(f27, f28), new Point(f29, f210), new Point(f211, f212)}));
-            i++;
+            i2++;
             f9 = f112;
             f13 = f13;
             f8 = f8;
@@ -495,11 +484,11 @@ class PathParser {
 
     private static void skip_spaces() {
         while (true) {
-            int i = f3632i;
-            if (i >= f3633l || !Character.isWhitespace(f3634s.charAt(i))) {
+            int i2 = i;
+            if (i2 >= l || !Character.isWhitespace(s.charAt(i2))) {
                 return;
             } else {
-                f3632i++;
+                i++;
             }
         }
     }
@@ -510,22 +499,22 @@ class PathParser {
 
     private static boolean parse_flag() {
         skip_spaces();
-        char cCharAt = f3634s.charAt(f3632i);
+        char cCharAt = s.charAt(i);
         if (cCharAt == '0' || cCharAt == '1') {
-            int i = f3632i + 1;
-            f3632i = i;
-            if (i < f3633l && f3634s.charAt(i) == ',') {
-                f3632i++;
+            int i2 = i + 1;
+            i = i2;
+            if (i2 < l && s.charAt(i2) == ',') {
+                i++;
             }
             skip_spaces();
             return cCharAt == '1';
         }
-        throw new Error(String.format("Unexpected flag '%c' (i=%d, s=%s)", Character.valueOf(cCharAt), Integer.valueOf(f3632i), f3634s));
+        throw new Error(String.format("Unexpected flag '%c' (i=%d, s=%s)", Character.valueOf(cCharAt), Integer.valueOf(i), s));
     }
 
     private static float parse_list_number() {
-        if (f3632i == f3633l) {
-            throw new Error(String.format("Unexpected end (s=%s)", f3634s));
+        if (i == l) {
+            throw new Error(String.format("Unexpected end (s=%s)", s));
         }
         float f = parse_number();
         skip_spaces();
@@ -536,72 +525,72 @@ class PathParser {
     private static float parse_number() {
         char cCharAt;
         skip_spaces();
-        int i = f3632i;
-        if (i == f3633l) {
-            throw new Error(String.format("Unexpected end (s=%s)", f3634s));
+        int i2 = i;
+        if (i2 == l) {
+            throw new Error(String.format("Unexpected end (s=%s)", s));
         }
-        char cCharAt2 = f3634s.charAt(i);
+        char cCharAt2 = s.charAt(i2);
         if (cCharAt2 == '-' || cCharAt2 == '+') {
-            int i2 = f3632i + 1;
-            f3632i = i2;
-            cCharAt2 = f3634s.charAt(i2);
+            int i3 = i + 1;
+            i = i3;
+            cCharAt2 = s.charAt(i3);
         }
         if (cCharAt2 >= '0' && cCharAt2 <= '9') {
             skip_digits();
-            int i3 = f3632i;
-            if (i3 < f3633l) {
-                cCharAt2 = f3634s.charAt(i3);
+            int i4 = i;
+            if (i4 < l) {
+                cCharAt2 = s.charAt(i4);
             }
         } else if (cCharAt2 != '.') {
-            throw new IllegalArgumentException(String.format("Invalid number formating character '%c' (i=%d, s=%s)", Character.valueOf(cCharAt2), Integer.valueOf(f3632i), f3634s));
+            throw new IllegalArgumentException(String.format("Invalid number formating character '%c' (i=%d, s=%s)", Character.valueOf(cCharAt2), Integer.valueOf(i), s));
         }
         if (cCharAt2 == '.') {
-            f3632i++;
+            i++;
             skip_digits();
-            int i4 = f3632i;
-            if (i4 < f3633l) {
-                cCharAt2 = f3634s.charAt(i4);
+            int i5 = i;
+            if (i5 < l) {
+                cCharAt2 = s.charAt(i5);
             }
         }
         if (cCharAt2 == 'e' || cCharAt2 == 'E') {
-            int i5 = f3632i;
-            if (i5 + 1 < f3633l && (cCharAt = f3634s.charAt(i5 + 1)) != 'm' && cCharAt != 'x') {
-                int i6 = f3632i + 1;
-                f3632i = i6;
-                char cCharAt3 = f3634s.charAt(i6);
+            int i6 = i;
+            if (i6 + 1 < l && (cCharAt = s.charAt(i6 + 1)) != 'm' && cCharAt != 'x') {
+                int i7 = i + 1;
+                i = i7;
+                char cCharAt3 = s.charAt(i7);
                 if (cCharAt3 == '+' || cCharAt3 == '-') {
-                    f3632i++;
+                    i++;
                     skip_digits();
                 } else if (cCharAt3 >= '0' && cCharAt3 <= '9') {
                     skip_digits();
                 } else {
-                    throw new IllegalArgumentException(String.format("Invalid number formating character '%c' (i=%d, s=%s)", Character.valueOf(cCharAt3), Integer.valueOf(f3632i), f3634s));
+                    throw new IllegalArgumentException(String.format("Invalid number formating character '%c' (i=%d, s=%s)", Character.valueOf(cCharAt3), Integer.valueOf(i), s));
                 }
             }
         }
-        String strSubstring = f3634s.substring(i, f3632i);
+        String strSubstring = s.substring(i2, i);
         float f = Float.parseFloat(strSubstring);
         if (Float.isInfinite(f) || Float.isNaN(f)) {
-            throw new IllegalArgumentException(String.format("Invalid number '%s' (start=%d, i=%d, s=%s)", strSubstring, Integer.valueOf(i), Integer.valueOf(f3632i), f3634s));
+            throw new IllegalArgumentException(String.format("Invalid number '%s' (start=%d, i=%d, s=%s)", strSubstring, Integer.valueOf(i2), Integer.valueOf(i), s));
         }
         return f;
     }
 
     private static void parse_list_separator() {
-        int i = f3632i;
-        if (i >= f3633l || f3634s.charAt(i) != ',') {
+        int i2 = i;
+        if (i2 >= l || s.charAt(i2) != ',') {
             return;
         }
-        f3632i++;
+        i++;
     }
 
     private static void skip_digits() {
         while (true) {
-            int i = f3632i;
-            if (i >= f3633l || !Character.isDigit(f3634s.charAt(i))) {
+            int i2 = i;
+            if (i2 >= l || !Character.isDigit(s.charAt(i2))) {
                 return;
             } else {
-                f3632i++;
+                i++;
             }
         }
     }

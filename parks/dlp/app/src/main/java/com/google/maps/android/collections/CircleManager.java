@@ -6,7 +6,7 @@ import com.google.android.gms.maps.model.Circle;
 import com.google.android.gms.maps.model.CircleOptions;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class CircleManager extends MapObjectManager implements GoogleMap.OnCircleClickListener {
     @Override // com.google.maps.android.collections.MapObjectManager
     public /* bridge */ /* synthetic */ MapObjectManager.Collection getCollection(String str) {
@@ -46,7 +46,6 @@ public class CircleManager extends MapObjectManager implements GoogleMap.OnCircl
         circle.remove();
     }
 
-    @Override // com.google.android.gms.maps.GoogleMap.OnCircleClickListener
     public void onCircleClick(@NonNull Circle circle) {
         Collection collection = (Collection) this.mAllObjects.get(circle);
         if (collection == null || collection.mCircleClickListener == null) {

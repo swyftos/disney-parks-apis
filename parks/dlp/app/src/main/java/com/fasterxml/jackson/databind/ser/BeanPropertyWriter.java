@@ -1,10 +1,9 @@
 package com.fasterxml.jackson.databind.ser;
 
-import ch.qos.logback.core.CoreConstants;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.core.SerializableString;
-import com.fasterxml.jackson.core.p028io.SerializedString;
+import com.fasterxml.jackson.core.io.SerializedString;
 import com.fasterxml.jackson.databind.JavaType;
 import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.JsonNode;
@@ -32,7 +31,6 @@ import com.fasterxml.jackson.databind.ser.std.BeanSerializerBase;
 import com.fasterxml.jackson.databind.util.Annotations;
 import com.fasterxml.jackson.databind.util.ClassUtil;
 import com.fasterxml.jackson.databind.util.NameTransformer;
-import gherkin.GherkinLanguageConstants;
 import java.io.Serializable;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Field;
@@ -40,7 +38,7 @@ import java.lang.reflect.Method;
 import java.lang.reflect.Type;
 import java.util.HashMap;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @JacksonStdImpl
 public class BeanPropertyWriter extends PropertyWriter implements Serializable {
     public static final Object MARKER_FOR_EMPTY = JsonInclude.Include.NON_EMPTY;
@@ -542,12 +540,12 @@ public class BeanPropertyWriter extends PropertyWriter implements Serializable {
         if (this._accessorMethod != null) {
             sb.append("via method ");
             sb.append(this._accessorMethod.getDeclaringClass().getName());
-            sb.append(GherkinLanguageConstants.COMMENT_PREFIX);
+            sb.append("#");
             sb.append(this._accessorMethod.getName());
         } else if (this._field != null) {
             sb.append("field \"");
             sb.append(this._field.getDeclaringClass().getName());
-            sb.append(GherkinLanguageConstants.COMMENT_PREFIX);
+            sb.append("#");
             sb.append(this._field.getName());
         } else {
             sb.append("virtual");
@@ -557,7 +555,7 @@ public class BeanPropertyWriter extends PropertyWriter implements Serializable {
         } else {
             sb.append(", static serializer of type " + this._serializer.getClass().getName());
         }
-        sb.append(CoreConstants.RIGHT_PARENTHESIS_CHAR);
+        sb.append(')');
         return sb.toString();
     }
 }

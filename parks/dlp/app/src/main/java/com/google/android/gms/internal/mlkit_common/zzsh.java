@@ -11,16 +11,15 @@ import com.google.mlkit.common.model.RemoteModel;
 import com.google.mlkit.common.sdkinternal.CommonUtils;
 import com.google.mlkit.common.sdkinternal.MLTaskExecutor;
 import com.google.mlkit.common.sdkinternal.ModelType;
-import com.google.mlkit.common.sdkinternal.OptionalModuleUtils;
 import com.google.mlkit.common.sdkinternal.SharedPrefManager;
 import java.util.HashMap;
 import java.util.Objects;
 import java.util.concurrent.Callable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class zzsh {
     private static zzaf zza;
-    private static final zzai zzb = zzai.zzc("optional-module-barcode", OptionalModuleUtils.BARCODE_MODULE_ID);
+    private static final zzai zzb = zzai.zzc("optional-module-barcode", "com.google.android.gms.vision.barcode");
     private final String zzc;
     private final String zzd;
     private final zzrz zze;

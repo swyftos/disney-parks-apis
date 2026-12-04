@@ -5,6 +5,7 @@ import android.app.UiAutomation;
 import android.os.ParcelFileDescriptor;
 import android.util.Log;
 import androidx.test.annotation.Beta;
+import com.allegion.analytics.tracker.AlAppCenterEventTracker;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -14,7 +15,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @Beta
 public class AtraceLogger {
     private static volatile AtraceLogger loggerInstance;
@@ -63,7 +64,7 @@ public class AtraceLogger {
         Iterator<String> it = set.iterator();
         while (it.hasNext()) {
             stringBuffer.append(it.next());
-            stringBuffer.append(" ");
+            stringBuffer.append(AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER);
         }
         if (str != null && !str.isEmpty()) {
             this.traceFileName = str;

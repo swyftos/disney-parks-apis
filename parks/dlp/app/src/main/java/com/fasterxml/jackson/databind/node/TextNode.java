@@ -2,16 +2,17 @@ package com.fasterxml.jackson.databind.node;
 
 import com.fasterxml.jackson.core.Base64Variant;
 import com.fasterxml.jackson.core.Base64Variants;
+import com.fasterxml.jackson.core.JsonFactory;
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.core.JsonToken;
-import com.fasterxml.jackson.core.p028io.CharTypes;
-import com.fasterxml.jackson.core.p028io.NumberInput;
+import com.fasterxml.jackson.core.io.CharTypes;
+import com.fasterxml.jackson.core.io.NumberInput;
 import com.fasterxml.jackson.core.util.ByteArrayBuilder;
 import com.fasterxml.jackson.databind.SerializerProvider;
 import com.fasterxml.jackson.databind.exc.InvalidFormatException;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class TextNode extends ValueNode {
     static final TextNode EMPTY_STRING_NODE = new TextNode("");
     private static final long serialVersionUID = 2;
@@ -131,8 +132,8 @@ public class TextNode extends ValueNode {
 
     @Deprecated
     protected static void appendQuoted(StringBuilder sb, String str) {
-        sb.append('\"');
+        sb.append(JsonFactory.DEFAULT_QUOTE_CHAR);
         CharTypes.appendQuoted(sb, str);
-        sb.append('\"');
+        sb.append(JsonFactory.DEFAULT_QUOTE_CHAR);
     }
 }

@@ -1,12 +1,11 @@
 package org.hamcrest.number;
 
-import androidx.camera.video.AudioStats;
 import org.hamcrest.Description;
 import org.hamcrest.Factory;
 import org.hamcrest.Matcher;
 import org.hamcrest.TypeSafeMatcher;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class IsCloseTo extends TypeSafeMatcher<Double> {
     private final double delta;
     private final double value;
@@ -18,7 +17,7 @@ public class IsCloseTo extends TypeSafeMatcher<Double> {
 
     @Override // org.hamcrest.TypeSafeMatcher
     public boolean matchesSafely(Double d) {
-        return actualDelta(d) <= AudioStats.AUDIO_AMPLITUDE_NONE;
+        return actualDelta(d) <= 0.0d;
     }
 
     @Override // org.hamcrest.TypeSafeMatcher

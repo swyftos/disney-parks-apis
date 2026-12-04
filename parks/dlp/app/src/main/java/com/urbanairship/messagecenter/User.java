@@ -1,13 +1,11 @@
 package com.urbanairship.messagecenter;
 
 import androidx.annotation.RestrictTo;
-import androidx.autofill.HintConstants;
-import androidx.media3.exoplayer.upstream.CmcdData;
-import com.disney.p026id.android.tracker.OneIDTrackerEvent;
-import com.google.android.gms.common.internal.ServiceSpecificExtraArgs;
 import com.urbanairship.PreferenceDataStore;
 import com.urbanairship.UALog;
 import com.urbanairship.preferencecenter.PreferenceCenter;
+import com.urbanairship.preferencecenter.data.PreferenceCenterConfig;
+import cucumber.util.Encoding;
 import java.io.UnsupportedEncodingException;
 import java.nio.charset.Charset;
 import java.util.Arrays;
@@ -24,8 +22,8 @@ import kotlin.text.Charsets;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000>\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u000e\u0018\u0000 '2\u00020\u0001:\u0002'(B\u000f\b\u0000\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\u000e\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u000eJ\u001d\u0010\u001d\u001a\u00020\u001b2\u0006\u0010\u0016\u001a\u00020\u00172\u0006\u0010\u0011\u001a\u00020\u0006H\u0000¢\u0006\u0002\b\u001eJ\u0015\u0010\u001f\u001a\u00020\u001b2\u0006\u0010\u0011\u001a\u00020\u0006H\u0000¢\u0006\u0002\b J\u0015\u0010!\u001a\u00020\u001b2\u0006\u0010\"\u001a\u00020\nH\u0000¢\u0006\u0002\b#J\u000e\u0010$\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u000eJ\u0017\u0010%\u001a\u00020\u001b2\b\u0010\u0016\u001a\u0004\u0018\u00010\u0017H\u0000¢\u0006\u0002\b&R\u0013\u0010\u0005\u001a\u0004\u0018\u00010\u00068F¢\u0006\u0006\u001a\u0004\b\u0007\u0010\bR\u0011\u0010\t\u001a\u00020\n8F¢\u0006\u0006\u001a\u0004\b\t\u0010\u000bR\u0014\u0010\f\u001a\b\u0012\u0004\u0012\u00020\u000e0\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u0013\u0010\u000f\u001a\u0004\u0018\u00010\u00068F¢\u0006\u0006\u001a\u0004\b\u0010\u0010\bR\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R$\u0010\u0012\u001a\u00020\u00062\u0006\u0010\u0011\u001a\u00020\u00068@@@X\u0080\u000e¢\u0006\f\u001a\u0004\b\u0013\u0010\b\"\u0004\b\u0014\u0010\u0015R\u0016\u0010\u0016\u001a\u0004\u0018\u00010\u00178@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b\u0018\u0010\u0019¨\u0006)"}, m1836d2 = {"Lcom/urbanairship/messagecenter/User;", "", PreferenceCenter.DEEP_LINK_HOST, "Lcom/urbanairship/PreferenceDataStore;", "(Lcom/urbanairship/PreferenceDataStore;)V", "id", "", "getId", "()Ljava/lang/String;", "isUserCreated", "", "()Z", "listeners", "", "Lcom/urbanairship/messagecenter/User$Listener;", HintConstants.AUTOFILL_HINT_PASSWORD, "getPassword", "channelId", "registeredChannelId", "getRegisteredChannelId$urbanairship_message_center_release", "setRegisteredChannelId$urbanairship_message_center_release", "(Ljava/lang/String;)V", "userCredentials", "Lcom/urbanairship/messagecenter/UserCredentials;", "getUserCredentials$urbanairship_message_center_release", "()Lcom/urbanairship/messagecenter/UserCredentials;", "addListener", "", ServiceSpecificExtraArgs.CastExtraArgs.LISTENER, "onCreated", "onCreated$urbanairship_message_center_release", "onUpdated", "onUpdated$urbanairship_message_center_release", "onUserUpdated", OneIDTrackerEvent.EVENT_PARAM_SUCCESS, "onUserUpdated$urbanairship_message_center_release", "removeListener", "setUser", "setUser$urbanairship_message_center_release", "Companion", "Listener", "urbanairship-message-center_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u0000>\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u000e\u0018\u0000 '2\u00020\u0001:\u0002'(B\u000f\b\u0000\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\u000e\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u000eJ\u001d\u0010\u001d\u001a\u00020\u001b2\u0006\u0010\u0016\u001a\u00020\u00172\u0006\u0010\u0011\u001a\u00020\u0006H\u0000¢\u0006\u0002\b\u001eJ\u0015\u0010\u001f\u001a\u00020\u001b2\u0006\u0010\u0011\u001a\u00020\u0006H\u0000¢\u0006\u0002\b J\u0015\u0010!\u001a\u00020\u001b2\u0006\u0010\"\u001a\u00020\nH\u0000¢\u0006\u0002\b#J\u000e\u0010$\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u000eJ\u0017\u0010%\u001a\u00020\u001b2\b\u0010\u0016\u001a\u0004\u0018\u00010\u0017H\u0000¢\u0006\u0002\b&R\u0013\u0010\u0005\u001a\u0004\u0018\u00010\u00068F¢\u0006\u0006\u001a\u0004\b\u0007\u0010\bR\u0011\u0010\t\u001a\u00020\n8F¢\u0006\u0006\u001a\u0004\b\t\u0010\u000bR\u0014\u0010\f\u001a\b\u0012\u0004\u0012\u00020\u000e0\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u0013\u0010\u000f\u001a\u0004\u0018\u00010\u00068F¢\u0006\u0006\u001a\u0004\b\u0010\u0010\bR\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R$\u0010\u0012\u001a\u00020\u00062\u0006\u0010\u0011\u001a\u00020\u00068@@@X\u0080\u000e¢\u0006\f\u001a\u0004\b\u0013\u0010\b\"\u0004\b\u0014\u0010\u0015R\u0016\u0010\u0016\u001a\u0004\u0018\u00010\u00178@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b\u0018\u0010\u0019¨\u0006)"}, d2 = {"Lcom/urbanairship/messagecenter/User;", "", PreferenceCenter.DEEP_LINK_HOST, "Lcom/urbanairship/PreferenceDataStore;", "(Lcom/urbanairship/PreferenceDataStore;)V", PreferenceCenterConfig.KEY_ID, "", "getId", "()Ljava/lang/String;", "isUserCreated", "", "()Z", "listeners", "", "Lcom/urbanairship/messagecenter/User$Listener;", "password", "getPassword", "channelId", "registeredChannelId", "getRegisteredChannelId$urbanairship_message_center_release", "setRegisteredChannelId$urbanairship_message_center_release", "(Ljava/lang/String;)V", "userCredentials", "Lcom/urbanairship/messagecenter/UserCredentials;", "getUserCredentials$urbanairship_message_center_release", "()Lcom/urbanairship/messagecenter/UserCredentials;", "addListener", "", "listener", "onCreated", "onCreated$urbanairship_message_center_release", "onUpdated", "onUpdated$urbanairship_message_center_release", "onUserUpdated", "success", "onUserUpdated$urbanairship_message_center_release", "removeListener", "setUser", "setUser$urbanairship_message_center_release", "Companion", "Listener", "urbanairship-message-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 public final class User {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -34,7 +32,7 @@ public final class User {
     private final List listeners;
     private final PreferenceDataStore preferences;
 
-    @Metadata(m1835d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\bæ\u0080\u0001\u0018\u00002\u00020\u0001J\u0010\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H&¨\u0006\u0006À\u0006\u0003"}, m1836d2 = {"Lcom/urbanairship/messagecenter/User$Listener;", "", "onUserUpdated", "", OneIDTrackerEvent.EVENT_PARAM_SUCCESS, "", "urbanairship-message-center_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\bæ\u0080\u0001\u0018\u00002\u00020\u0001J\u0010\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H&¨\u0006\u0006À\u0006\u0003"}, d2 = {"Lcom/urbanairship/messagecenter/User$Listener;", "", "onUserUpdated", "", "success", "", "urbanairship-message-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public interface Listener {
         void onUserUpdated(boolean success);
     }
@@ -47,8 +45,8 @@ public final class User {
     public User(@NotNull PreferenceDataStore preferences) {
         Intrinsics.checkNotNullParameter(preferences, "preferences");
         this.preferences = preferences;
-        String string = preferences.getString("com.urbanairship.user.PASSWORD", null);
-        if (string != null && string.length() != 0 && preferences.putSync("com.urbanairship.user.USER_TOKEN", INSTANCE.encode(string, preferences.getString("com.urbanairship.user.ID", null)))) {
+        String string = preferences.getString("com.urbanairship.user.PASSWORD", (String) null);
+        if (string != null && string.length() != 0 && preferences.putSync("com.urbanairship.user.USER_TOKEN", INSTANCE.encode(string, preferences.getString("com.urbanairship.user.ID", (String) null)))) {
             preferences.remove("com.urbanairship.user.PASSWORD");
         }
         this.listeners = new CopyOnWriteArrayList();
@@ -93,7 +91,7 @@ public final class User {
     }
 
     public final void setUser$urbanairship_message_center_release(@Nullable UserCredentials userCredentials) {
-        UALog.m1741d("Setting Rich Push user: %s", userCredentials);
+        UALog.d("Setting Rich Push user: %s", new Object[]{userCredentials});
         this.preferences.put("com.urbanairship.user.ID", userCredentials != null ? userCredentials.getUsername() : null);
         this.preferences.put("com.urbanairship.user.USER_TOKEN", INSTANCE.encode(userCredentials != null ? userCredentials.getPassword() : null, userCredentials != null ? userCredentials.getUsername() : null));
     }
@@ -110,16 +108,16 @@ public final class User {
 
     @Nullable
     public final String getId() {
-        if (this.preferences.getString("com.urbanairship.user.USER_TOKEN", null) != null) {
-            return this.preferences.getString("com.urbanairship.user.ID", null);
+        if (this.preferences.getString("com.urbanairship.user.USER_TOKEN", (String) null) != null) {
+            return this.preferences.getString("com.urbanairship.user.ID", (String) null);
         }
         return null;
     }
 
     @Nullable
     public final String getPassword() {
-        if (this.preferences.getString("com.urbanairship.user.ID", null) != null) {
-            return INSTANCE.decode(this.preferences.getString("com.urbanairship.user.USER_TOKEN", null), getId());
+        if (this.preferences.getString("com.urbanairship.user.ID", (String) null) != null) {
+            return INSTANCE.decode(this.preferences.getString("com.urbanairship.user.USER_TOKEN", (String) null), getId());
         }
         return null;
     }
@@ -135,7 +133,7 @@ public final class User {
         this.preferences.put("com.urbanairship.user.REGISTERED_CHANNEL_ID", channelId);
     }
 
-    @Metadata(m1835d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\b\n\u0002\u0010\u0012\n\u0002\b\u0003\b\u0087\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u001e\u0010\r\u001a\u0004\u0018\u00010\u00042\b\u0010\u000e\u001a\u0004\u0018\u00010\u00042\b\u0010\u000f\u001a\u0004\u0018\u00010\u0004H\u0002J\u001e\u0010\u0010\u001a\u0004\u0018\u00010\u00042\b\u0010\u0011\u001a\u0004\u0018\u00010\u00042\b\u0010\u000f\u001a\u0004\u0018\u00010\u0004H\u0002J\u0018\u0010\u0012\u001a\u00020\u00132\u0006\u0010\u0014\u001a\u00020\u00132\u0006\u0010\u0015\u001a\u00020\u0013H\u0002R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u001a\u0010\t\u001a\u00020\n8GX\u0087\u0004¢\u0006\f\u0012\u0004\b\u000b\u0010\u0002\u001a\u0004\b\t\u0010\f¨\u0006\u0016"}, m1836d2 = {"Lcom/urbanairship/messagecenter/User$Companion;", "", "()V", "KEY_PREFIX", "", "USER_ID_KEY", "USER_PASSWORD_KEY", "USER_REGISTERED_CHANNEL_ID_KEY", "USER_TOKEN_KEY", "isCreated", "", "isCreated$annotations", "()Z", "decode", "encodedString", "key", "encode", "input", "xor", "", CmcdData.Factory.OBJECT_TYPE_AUDIO_ONLY, "b", "urbanairship-message-center_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\b\n\u0002\u0010\u0012\n\u0002\b\u0003\b\u0087\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u001e\u0010\r\u001a\u0004\u0018\u00010\u00042\b\u0010\u000e\u001a\u0004\u0018\u00010\u00042\b\u0010\u000f\u001a\u0004\u0018\u00010\u0004H\u0002J\u001e\u0010\u0010\u001a\u0004\u0018\u00010\u00042\b\u0010\u0011\u001a\u0004\u0018\u00010\u00042\b\u0010\u000f\u001a\u0004\u0018\u00010\u0004H\u0002J\u0018\u0010\u0012\u001a\u00020\u00132\u0006\u0010\u0014\u001a\u00020\u00132\u0006\u0010\u0015\u001a\u00020\u0013H\u0002R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u001a\u0010\t\u001a\u00020\n8GX\u0087\u0004¢\u0006\f\u0012\u0004\b\u000b\u0010\u0002\u001a\u0004\b\t\u0010\f¨\u0006\u0016"}, d2 = {"Lcom/urbanairship/messagecenter/User$Companion;", "", "()V", "KEY_PREFIX", "", "USER_ID_KEY", "USER_PASSWORD_KEY", "USER_REGISTERED_CHANNEL_ID_KEY", "USER_TOKEN_KEY", "isCreated", "", "isCreated$annotations", "()Z", "decode", "encodedString", "key", "encode", "input", "xor", "", "a", "b", "urbanairship-message-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
@@ -196,23 +194,23 @@ public final class User {
                     byte[] bytes = key.getBytes(Charsets.UTF_8);
                     Intrinsics.checkNotNullExpressionValue(bytes, "getBytes(...)");
                     byte[] bArrXor = xor(bArr, bytes);
-                    Charset charsetForName = Charset.forName("UTF-8");
+                    Charset charsetForName = Charset.forName(Encoding.DEFAULT_ENCODING);
                     Intrinsics.checkNotNullExpressionValue(charsetForName, "forName(...)");
                     return new String(bArrXor, charsetForName);
                 } catch (UnsupportedEncodingException e) {
-                    UALog.m1746e(e, "RichPushUser - Unable to decode string.", new Object[0]);
+                    UALog.e(e, "RichPushUser - Unable to decode string.", new Object[0]);
                 } catch (NumberFormatException e2) {
-                    UALog.m1746e(e2, "RichPushUser - String contains invalid hex numbers.", new Object[0]);
+                    UALog.e(e2, "RichPushUser - String contains invalid hex numbers.", new Object[0]);
                 }
             }
             return null;
         }
 
-        private final byte[] xor(byte[] a2, byte[] b) {
-            byte[] bArr = new byte[a2.length];
-            int length = a2.length;
+        private final byte[] xor(byte[] a, byte[] b) {
+            byte[] bArr = new byte[a.length];
+            int length = a.length;
             for (int i = 0; i < length; i++) {
-                bArr[i] = (byte) (a2[i] ^ b[i % b.length]);
+                bArr[i] = (byte) (a[i] ^ b[i % b.length]);
             }
             return bArr;
         }

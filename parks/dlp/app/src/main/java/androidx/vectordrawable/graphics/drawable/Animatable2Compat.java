@@ -5,7 +5,7 @@ import android.graphics.drawable.Animatable2;
 import android.graphics.drawable.Drawable;
 import androidx.annotation.NonNull;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public interface Animatable2Compat extends Animatable {
     void clearAnimationCallbacks();
 

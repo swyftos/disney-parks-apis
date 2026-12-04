@@ -8,7 +8,7 @@ import com.urbanairship.json.JsonMap;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class TextAppearance {
     private final TextAlignment alignment;
     private final Color color;
@@ -32,6 +32,7 @@ public class TextAppearance {
         this.fontFamilies = list2;
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.urbanairship.json.JsonException */
     @NonNull
     public static TextAppearance fromJson(@NonNull JsonMap jsonMap) throws JsonException {
         TextAlignment textAlignmentFrom;

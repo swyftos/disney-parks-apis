@@ -1,5 +1,6 @@
 package com.google.protobuf;
 
+import com.google.mlkit.vision.barcode.common.Barcode;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.BufferOverflowException;
@@ -8,7 +9,7 @@ import java.nio.ByteOrder;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public abstract class CodedOutputStream extends ByteOutput {
     public static final int DEFAULT_BUFFER_SIZE = 4096;
 
@@ -735,7 +736,7 @@ public abstract class CodedOutputStream extends ByteOutput {
                     byte[] bArr = this.buffer;
                     int i2 = this.position;
                     this.position = i2 + 1;
-                    bArr[i2] = (byte) ((i | 128) & 255);
+                    bArr[i2] = (byte) ((i | Barcode.FORMAT_ITF) & 255);
                     i >>>= 7;
                 } catch (IndexOutOfBoundsException e) {
                     throw new OutOfSpaceException(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.position), Integer.valueOf(this.limit), 1), e);
@@ -775,7 +776,7 @@ public abstract class CodedOutputStream extends ByteOutput {
                     byte[] bArr = this.buffer;
                     int i = this.position;
                     this.position = i + 1;
-                    UnsafeUtil.putByte(bArr, i, (byte) ((((int) j) | 128) & 255));
+                    UnsafeUtil.putByte(bArr, i, (byte) ((((int) j) | Barcode.FORMAT_ITF) & 255));
                     j >>>= 7;
                 }
                 byte[] bArr2 = this.buffer;
@@ -789,7 +790,7 @@ public abstract class CodedOutputStream extends ByteOutput {
                     byte[] bArr3 = this.buffer;
                     int i3 = this.position;
                     this.position = i3 + 1;
-                    bArr3[i3] = (byte) ((((int) j) | 128) & 255);
+                    bArr3[i3] = (byte) ((((int) j) | Barcode.FORMAT_ITF) & 255);
                     j >>>= 7;
                 } catch (IndexOutOfBoundsException e) {
                     throw new OutOfSpaceException(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.position), Integer.valueOf(this.limit), 1), e);
@@ -1084,7 +1085,7 @@ public abstract class CodedOutputStream extends ByteOutput {
         public void writeUInt32NoTag(int i) throws OutOfSpaceException {
             while ((i & (-128)) != 0) {
                 try {
-                    this.buffer.put((byte) ((i | 128) & 255));
+                    this.buffer.put((byte) ((i | Barcode.FORMAT_ITF) & 255));
                     i >>>= 7;
                 } catch (BufferOverflowException e) {
                     throw new OutOfSpaceException(e);
@@ -1106,7 +1107,7 @@ public abstract class CodedOutputStream extends ByteOutput {
         public void writeUInt64NoTag(long j) throws OutOfSpaceException {
             while (((-128) & j) != 0) {
                 try {
-                    this.buffer.put((byte) ((((int) j) | 128) & 255));
+                    this.buffer.put((byte) ((((int) j) | Barcode.FORMAT_ITF) & 255));
                     j >>>= 7;
                 } catch (BufferOverflowException e) {
                     throw new OutOfSpaceException(e);
@@ -1389,7 +1390,7 @@ public abstract class CodedOutputStream extends ByteOutput {
                 while ((i & (-128)) != 0) {
                     long j = this.position;
                     this.position = j + 1;
-                    UnsafeUtil.putByte(j, (byte) ((i | 128) & 255));
+                    UnsafeUtil.putByte(j, (byte) ((i | Barcode.FORMAT_ITF) & 255));
                     i >>>= 7;
                 }
                 long j2 = this.position;
@@ -1408,7 +1409,7 @@ public abstract class CodedOutputStream extends ByteOutput {
                     return;
                 } else {
                     this.position = j3 + 1;
-                    UnsafeUtil.putByte(j3, (byte) ((i | 128) & 255));
+                    UnsafeUtil.putByte(j3, (byte) ((i | Barcode.FORMAT_ITF) & 255));
                     i >>>= 7;
                 }
             }
@@ -1426,7 +1427,7 @@ public abstract class CodedOutputStream extends ByteOutput {
                 while ((j & (-128)) != 0) {
                     long j2 = this.position;
                     this.position = j2 + 1;
-                    UnsafeUtil.putByte(j2, (byte) ((((int) j) | 128) & 255));
+                    UnsafeUtil.putByte(j2, (byte) ((((int) j) | Barcode.FORMAT_ITF) & 255));
                     j >>>= 7;
                 }
                 long j3 = this.position;
@@ -1445,7 +1446,7 @@ public abstract class CodedOutputStream extends ByteOutput {
                     return;
                 } else {
                     this.position = j4 + 1;
-                    UnsafeUtil.putByte(j4, (byte) ((((int) j) | 128) & 255));
+                    UnsafeUtil.putByte(j4, (byte) ((((int) j) | Barcode.FORMAT_ITF) & 255));
                     j >>>= 7;
                 }
             }
@@ -1605,7 +1606,7 @@ public abstract class CodedOutputStream extends ByteOutput {
                     byte[] bArr = this.buffer;
                     int i2 = this.position;
                     this.position = i2 + 1;
-                    UnsafeUtil.putByte(bArr, i2, (byte) ((i | 128) & 255));
+                    UnsafeUtil.putByte(bArr, i2, (byte) ((i | Barcode.FORMAT_ITF) & 255));
                     i >>>= 7;
                 }
                 byte[] bArr2 = this.buffer;
@@ -1619,7 +1620,7 @@ public abstract class CodedOutputStream extends ByteOutput {
                 byte[] bArr3 = this.buffer;
                 int i4 = this.position;
                 this.position = i4 + 1;
-                bArr3[i4] = (byte) ((i | 128) & 255);
+                bArr3[i4] = (byte) ((i | Barcode.FORMAT_ITF) & 255);
                 this.totalBytesWritten++;
                 i >>>= 7;
             }
@@ -1637,7 +1638,7 @@ public abstract class CodedOutputStream extends ByteOutput {
                     byte[] bArr = this.buffer;
                     int i = this.position;
                     this.position = i + 1;
-                    UnsafeUtil.putByte(bArr, i, (byte) ((((int) j) | 128) & 255));
+                    UnsafeUtil.putByte(bArr, i, (byte) ((((int) j) | Barcode.FORMAT_ITF) & 255));
                     j >>>= 7;
                 }
                 byte[] bArr2 = this.buffer;
@@ -1651,7 +1652,7 @@ public abstract class CodedOutputStream extends ByteOutput {
                 byte[] bArr3 = this.buffer;
                 int i3 = this.position;
                 this.position = i3 + 1;
-                bArr3[i3] = (byte) ((((int) j) | 128) & 255);
+                bArr3[i3] = (byte) ((((int) j) | Barcode.FORMAT_ITF) & 255);
                 this.totalBytesWritten++;
                 j >>>= 7;
             }

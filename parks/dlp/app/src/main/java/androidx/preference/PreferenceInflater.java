@@ -6,15 +6,14 @@ import android.content.res.XmlResourceParser;
 import android.util.AttributeSet;
 import android.util.Xml;
 import android.view.InflateException;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
-import com.urbanairship.messagecenter.Message;
+import com.amazonaws.services.s3.model.InstructionFileId;
 import java.io.IOException;
 import java.lang.reflect.Constructor;
 import java.util.HashMap;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class PreferenceInflater {
     private final Object[] mConstructorArgs = new Object[2];
     private final Context mContext;
@@ -121,13 +120,13 @@ class PreferenceInflater {
                     constructor = cls.getConstructor(CONSTRUCTOR_SIGNATURE);
                     constructor.setAccessible(true);
                     CONSTRUCTOR_MAP.put(str, constructor);
-                } catch (ClassNotFoundException e3) {
-                    throw e3;
+                } catch (Exception e3) {
+                    InflateException inflateException = new InflateException(attributeSet.getPositionDescription() + ": Error inflating class " + str);
+                    inflateException.initCause(e3);
+                    throw inflateException;
                 }
-            } catch (Exception e4) {
-                InflateException inflateException = new InflateException(attributeSet.getPositionDescription() + ": Error inflating class " + str);
-                inflateException.initCause(e4);
-                throw inflateException;
+            } catch (ClassNotFoundException e4) {
+                throw e4;
             }
         }
         Object[] objArr = this.mConstructorArgs;
@@ -175,8 +174,8 @@ class PreferenceInflater {
                         xmlPullParserException.initCause(e);
                         throw xmlPullParserException;
                     }
-                } else if (Message.KEY_EXTRAS.equals(name)) {
-                    getContext().getResources().parseBundleExtra(Message.KEY_EXTRAS, attributeSet, preference.getExtras());
+                } else if ("extra".equals(name)) {
+                    getContext().getResources().parseBundleExtra("extra", attributeSet, preference.getExtras());
                     try {
                         skipCurrentTag(xmlPullParser);
                     } catch (IOException e2) {

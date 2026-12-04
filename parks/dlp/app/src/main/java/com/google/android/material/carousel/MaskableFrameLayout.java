@@ -13,7 +13,6 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.math.MathUtils;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.animation.AnimationUtils;
 import com.google.android.material.canvas.CanvasCompat;
 import com.google.android.material.shape.AbsoluteCornerSize;
@@ -23,7 +22,7 @@ import com.google.android.material.shape.ShapeAppearanceModel;
 import com.google.android.material.shape.Shapeable;
 import com.google.android.material.shape.ShapeableDelegate;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class MaskableFrameLayout extends FrameLayout implements Maskable, Shapeable {
     private final RectF maskRect;
     private float maskXPercentage;
@@ -104,7 +103,7 @@ public class MaskableFrameLayout extends FrameLayout implements Maskable, Shapea
 
     @Deprecated
     public void setMaskXPercentage(float f) {
-        float fClamp = MathUtils.clamp(f, BitmapDescriptorFactory.HUE_RED, 1.0f);
+        float fClamp = MathUtils.clamp(f, 0.0f, 1.0f);
         if (this.maskXPercentage != fClamp) {
             this.maskXPercentage = fClamp;
             updateMaskRectForMaskXPercentage();
@@ -113,8 +112,8 @@ public class MaskableFrameLayout extends FrameLayout implements Maskable, Shapea
 
     private void updateMaskRectForMaskXPercentage() {
         if (this.maskXPercentage != -1.0f) {
-            float fLerp = AnimationUtils.lerp(BitmapDescriptorFactory.HUE_RED, getWidth() / 2.0f, BitmapDescriptorFactory.HUE_RED, 1.0f, this.maskXPercentage);
-            setMaskRectF(new RectF(fLerp, BitmapDescriptorFactory.HUE_RED, getWidth() - fLerp, getHeight()));
+            float fLerp = AnimationUtils.lerp(0.0f, getWidth() / 2.0f, 0.0f, 1.0f, this.maskXPercentage);
+            setMaskRectF(new RectF(fLerp, 0.0f, getWidth() - fLerp, getHeight()));
         }
     }
 

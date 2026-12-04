@@ -1,6 +1,5 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.type;
 
-import androidx.media3.exoplayer.upstream.CmcdData;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.JavaType;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.util.ClassUtil;
 import java.io.Serializable;
@@ -14,9 +13,8 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import kotlin.text.Typography;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class TypeBindings implements Serializable {
     private static final TypeBindings EMPTY;
     private static final String[] NO_STRINGS;
@@ -101,7 +99,7 @@ public class TypeBindings implements Serializable {
             sb.append(" with ");
             sb.append(javaTypeArr.length);
             sb.append(" type parameter");
-            sb.append(javaTypeArr.length == 1 ? "" : CmcdData.Factory.STREAMING_FORMAT_SS);
+            sb.append(javaTypeArr.length == 1 ? "" : "s");
             sb.append(": class expects ");
             sb.append(strArr.length);
             throw new IllegalArgumentException(sb.toString());
@@ -159,7 +157,7 @@ public class TypeBindings implements Serializable {
             sb.append(" with ");
             sb.append(javaTypeArr.length);
             sb.append(" type parameter");
-            sb.append(javaTypeArr.length == 1 ? "" : CmcdData.Factory.STREAMING_FORMAT_SS);
+            sb.append(javaTypeArr.length == 1 ? "" : "s");
             sb.append(": class expects ");
             sb.append(length);
             throw new IllegalArgumentException(sb.toString());
@@ -254,7 +252,7 @@ public class TypeBindings implements Serializable {
             return "<>";
         }
         StringBuilder sb = new StringBuilder();
-        sb.append(Typography.less);
+        sb.append('<');
         int length = this._types.length;
         for (int i = 0; i < length; i++) {
             if (i > 0) {
@@ -262,7 +260,7 @@ public class TypeBindings implements Serializable {
             }
             sb.append(this._types[i].getGenericSignature());
         }
-        sb.append(Typography.greater);
+        sb.append('>');
         return sb.toString();
     }
 

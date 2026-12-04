@@ -4,14 +4,13 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.camera.video.AudioStats;
 import com.google.android.gms.common.internal.Preconditions;
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "CircleOptionsCreator")
 @SafeParcelable.Reserved({1})
 public final class CircleOptions extends AbstractSafeParcelable {
@@ -30,7 +29,7 @@ public final class CircleOptions extends AbstractSafeParcelable {
 
     public CircleOptions() {
         this.zza = null;
-        this.zzb = AudioStats.AUDIO_AMPLITUDE_NONE;
+        this.zzb = 0.0d;
         this.zzc = 10.0f;
         this.zzd = -16777216;
         this.zze = 0;

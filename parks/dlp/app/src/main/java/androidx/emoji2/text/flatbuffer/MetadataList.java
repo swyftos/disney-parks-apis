@@ -3,7 +3,7 @@ package androidx.emoji2.text.flatbuffer;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class MetadataList extends Table {
     public static void ValidateVersion() {
         Constants.FLATBUFFERS_1_12_0();
@@ -30,7 +30,7 @@ public final class MetadataList extends Table {
     public int version() {
         int i__offset = __offset(4);
         if (i__offset != 0) {
-            return this.f97bb.getInt(i__offset + this.bb_pos);
+            return this.bb.getInt(i__offset + this.bb_pos);
         }
         return 0;
     }
@@ -42,7 +42,7 @@ public final class MetadataList extends Table {
     public MetadataItem list(MetadataItem metadataItem, int i) {
         int i__offset = __offset(6);
         if (i__offset != 0) {
-            return metadataItem.__assign(__indirect(__vector(i__offset) + (i * 4)), this.f97bb);
+            return metadataItem.__assign(__indirect(__vector(i__offset) + (i * 4)), this.bb);
         }
         return null;
     }
@@ -62,7 +62,7 @@ public final class MetadataList extends Table {
     public MetadataItem.Vector listVector(MetadataItem.Vector vector) {
         int i__offset = __offset(6);
         if (i__offset != 0) {
-            return vector.__assign(__vector(i__offset), 4, this.f97bb);
+            return vector.__assign(__vector(i__offset), 4, this.bb);
         }
         return null;
     }
@@ -142,7 +142,7 @@ public final class MetadataList extends Table {
         }
 
         public MetadataList get(MetadataList metadataList, int i) {
-            return metadataList.__assign(Table.__indirect(__element(i), this.f91bb), this.f91bb);
+            return metadataList.__assign(Table.__indirect(__element(i), this.bb), this.bb);
         }
     }
 }

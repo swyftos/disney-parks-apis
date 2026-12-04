@@ -4,7 +4,7 @@ import com.google.common.annotations.GwtCompatible;
 import java.io.Serializable;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible
 public final class Functions {
     public static Function<Object, String> toStringFunction() {
@@ -127,21 +127,17 @@ public final class Functions {
 
     private static class FunctionComposition implements Function, Serializable {
         private static final long serialVersionUID = 0;
-
-        /* JADX INFO: renamed from: f */
-        private final Function f3536f;
-
-        /* JADX INFO: renamed from: g */
-        private final Function f3537g;
+        private final Function f;
+        private final Function g;
 
         public FunctionComposition(Function function, Function function2) {
-            this.f3537g = (Function) Preconditions.checkNotNull(function);
-            this.f3536f = (Function) Preconditions.checkNotNull(function2);
+            this.g = (Function) Preconditions.checkNotNull(function);
+            this.f = (Function) Preconditions.checkNotNull(function2);
         }
 
         @Override // com.google.common.base.Function
         public Object apply(Object obj) {
-            return this.f3537g.apply(this.f3536f.apply(obj));
+            return this.g.apply(this.f.apply(obj));
         }
 
         @Override // com.google.common.base.Function
@@ -150,15 +146,15 @@ public final class Functions {
                 return false;
             }
             FunctionComposition functionComposition = (FunctionComposition) obj;
-            return this.f3536f.equals(functionComposition.f3536f) && this.f3537g.equals(functionComposition.f3537g);
+            return this.f.equals(functionComposition.f) && this.g.equals(functionComposition.g);
         }
 
         public int hashCode() {
-            return this.f3537g.hashCode() ^ this.f3536f.hashCode();
+            return this.g.hashCode() ^ this.f.hashCode();
         }
 
         public String toString() {
-            return this.f3537g + "(" + this.f3536f + ")";
+            return this.g + "(" + this.f + ")";
         }
     }
 

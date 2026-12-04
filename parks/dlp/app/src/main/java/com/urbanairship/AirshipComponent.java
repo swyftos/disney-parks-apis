@@ -10,7 +10,7 @@ import com.urbanairship.job.JobInfo;
 import com.urbanairship.job.JobResult;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public abstract class AirshipComponent {
     private final Context context;
     private final PreferenceDataStore dataStore;
@@ -59,9 +59,10 @@ public abstract class AirshipComponent {
         return JobResult.SUCCESS;
     }
 
+    /* JADX INFO: Access modifiers changed from: protected */
     @NonNull
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
-    protected PreferenceDataStore getDataStore() {
+    public PreferenceDataStore getDataStore() {
         return this.dataStore;
     }
 

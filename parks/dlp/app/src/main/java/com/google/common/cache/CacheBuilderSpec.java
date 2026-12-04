@@ -12,11 +12,11 @@ import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtIncompatible
 public final class CacheBuilderSpec {
-    private static final Splitter KEYS_SPLITTER = Splitter.m1495on(',').trimResults();
-    private static final Splitter KEY_VALUE_SPLITTER = Splitter.m1495on('=').trimResults();
+    private static final Splitter KEYS_SPLITTER = Splitter.on(',').trimResults();
+    private static final Splitter KEY_VALUE_SPLITTER = Splitter.on('=').trimResults();
     private static final ImmutableMap VALUE_PARSERS;
     long accessExpirationDuration;
     TimeUnit accessExpirationTimeUnit;
@@ -88,7 +88,7 @@ public final class CacheBuilderSpec {
         }
         LocalCache.Strength strength = this.keyStrength;
         if (strength != null) {
-            if (C37791.$SwitchMap$com$google$common$cache$LocalCache$Strength[strength.ordinal()] == 1) {
+            if (AnonymousClass1.$SwitchMap$com$google$common$cache$LocalCache$Strength[strength.ordinal()] == 1) {
                 cacheBuilderNewBuilder.weakKeys();
             } else {
                 throw new AssertionError();
@@ -96,7 +96,7 @@ public final class CacheBuilderSpec {
         }
         LocalCache.Strength strength2 = this.valueStrength;
         if (strength2 != null) {
-            int i = C37791.$SwitchMap$com$google$common$cache$LocalCache$Strength[strength2.ordinal()];
+            int i = AnonymousClass1.$SwitchMap$com$google$common$cache$LocalCache$Strength[strength2.ordinal()];
             if (i == 1) {
                 cacheBuilderNewBuilder.weakValues();
             } else if (i == 2) {
@@ -124,8 +124,8 @@ public final class CacheBuilderSpec {
         return cacheBuilderNewBuilder;
     }
 
-    /* JADX INFO: renamed from: com.google.common.cache.CacheBuilderSpec$1 */
-    static /* synthetic */ class C37791 {
+    /* JADX INFO: renamed from: com.google.common.cache.CacheBuilderSpec$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$google$common$cache$LocalCache$Strength;
 
         static {

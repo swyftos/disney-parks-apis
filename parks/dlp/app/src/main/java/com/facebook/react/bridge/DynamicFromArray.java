@@ -3,7 +3,7 @@ package com.facebook.react.bridge;
 import androidx.annotation.Nullable;
 import androidx.core.util.Pools;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 class DynamicFromArray implements Dynamic {
     private static final Pools.SimplePool<DynamicFromArray> sPool = new Pools.SimplePool<>(10);
 
@@ -15,13 +15,13 @@ class DynamicFromArray implements Dynamic {
     }
 
     public static DynamicFromArray create(ReadableArray readableArray, int i) {
-        DynamicFromArray dynamicFromArrayAcquire = sPool.acquire();
-        if (dynamicFromArrayAcquire == null) {
-            dynamicFromArrayAcquire = new DynamicFromArray();
+        DynamicFromArray dynamicFromArray = (DynamicFromArray) sPool.acquire();
+        if (dynamicFromArray == null) {
+            dynamicFromArray = new DynamicFromArray();
         }
-        dynamicFromArrayAcquire.mArray = readableArray;
-        dynamicFromArrayAcquire.mIndex = i;
-        return dynamicFromArrayAcquire;
+        dynamicFromArray.mArray = readableArray;
+        dynamicFromArray.mIndex = i;
+        return dynamicFromArray;
     }
 
     @Override // com.facebook.react.bridge.Dynamic

@@ -6,7 +6,7 @@ import ch.qos.logback.core.util.CachingDateFormatter;
 import ch.qos.logback.core.util.OptionHelper;
 import org.xml.sax.Attributes;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class TimestampAction extends Action {
     static String CONTEXT_BIRTH = "contextBirth";
     static String DATE_PATTERN_ATTRIBUTE = "datePattern";
@@ -16,7 +16,7 @@ public class TimestampAction extends Action {
     @Override // ch.qos.logback.core.joran.action.Action
     public void begin(InterpretationContext interpretationContext, String str, Attributes attributes) throws ActionException {
         long jCurrentTimeMillis;
-        String value = attributes.getValue("key");
+        String value = attributes.getValue(Action.KEY_ATTRIBUTE);
         if (OptionHelper.isEmpty(value)) {
             addError("Attribute named [key] cannot be empty");
             this.inError = true;
@@ -36,7 +36,7 @@ public class TimestampAction extends Action {
         if (this.inError) {
             return;
         }
-        ActionUtil.Scope scopeStringToScope = ActionUtil.stringToScope(attributes.getValue("scope"));
+        ActionUtil.Scope scopeStringToScope = ActionUtil.stringToScope(attributes.getValue(Action.SCOPE_ATTRIBUTE));
         String str2 = new CachingDateFormatter(value2).format(jCurrentTimeMillis);
         addInfo("Adding property to the context with key=\"" + value + "\" and value=\"" + str2 + "\" to the " + scopeStringToScope + " scope");
         ActionUtil.setProperty(interpretationContext, value, str2, scopeStringToScope);

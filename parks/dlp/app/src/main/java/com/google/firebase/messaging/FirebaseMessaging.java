@@ -27,11 +27,12 @@ import com.google.firebase.iid.FirebaseInstanceIdReceiver;
 import com.google.firebase.iid.Metadata;
 import com.google.firebase.inject.Provider;
 import com.google.firebase.installations.FirebaseInstallationsApi;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
+import com.google.mlkit.vision.barcode.common.Barcode;
+import com.tagcommander.lib.p000serverside.schemas.TCEventPropertiesNames;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ScheduledExecutorService;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class FirebaseMessaging {
 
     @Deprecated
@@ -148,7 +149,7 @@ public class FirebaseMessaging {
             }
             try {
                 PackageManager packageManager = applicationContext.getPackageManager();
-                if (packageManager == null || (applicationInfo = packageManager.getApplicationInfo(applicationContext.getPackageName(), 128)) == null || (bundle = applicationInfo.metaData) == null || !bundle.containsKey("firebase_messaging_auto_init_enabled")) {
+                if (packageManager == null || (applicationInfo = packageManager.getApplicationInfo(applicationContext.getPackageName(), Barcode.FORMAT_ITF)) == null || (bundle = applicationInfo.metaData) == null || !bundle.containsKey("firebase_messaging_auto_init_enabled")) {
                     return null;
                 }
                 return Boolean.valueOf(applicationInfo.metaData.getBoolean("firebase_messaging_auto_init_enabled"));
@@ -217,7 +218,6 @@ public class FirebaseMessaging {
                     this.arg$1 = this;
                 }
 
-                @Override // com.google.android.gms.tasks.OnSuccessListener
                 public final void onSuccess(Object obj) {
                     this.arg$1.lambda$new$1$FirebaseMessaging((TopicsSubscriber) obj);
                 }
@@ -278,7 +278,6 @@ public class FirebaseMessaging {
                 this.arg$1 = str;
             }
 
-            @Override // com.google.android.gms.tasks.SuccessContinuation
             public final Task then(Object obj) {
                 return ((TopicsSubscriber) obj).subscribeToTopic(this.arg$1);
             }
@@ -294,7 +293,6 @@ public class FirebaseMessaging {
                 this.arg$1 = str;
             }
 
-            @Override // com.google.android.gms.tasks.SuccessContinuation
             public final Task then(Object obj) {
                 return ((TopicsSubscriber) obj).unsubscribeFromTopic(this.arg$1);
             }
@@ -322,7 +320,7 @@ public class FirebaseMessaging {
     final /* synthetic */ void lambda$deleteToken$3$FirebaseMessaging(TaskCompletionSource taskCompletionSource) {
         try {
             this.iid.deleteToken(Metadata.getDefaultSenderId(this.firebaseApp), "FCM");
-            taskCompletionSource.setResult(null);
+            taskCompletionSource.setResult((Object) null);
         } catch (Exception e) {
             taskCompletionSource.setException(e);
         }

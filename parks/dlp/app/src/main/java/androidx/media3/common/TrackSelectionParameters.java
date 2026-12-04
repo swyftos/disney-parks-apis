@@ -33,7 +33,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class TrackSelectionParameters {
 
     @UnstableApi
@@ -149,15 +149,15 @@ public class TrackSelectionParameters {
             this.viewportWidth = Integer.MAX_VALUE;
             this.viewportHeight = Integer.MAX_VALUE;
             this.viewportOrientationMayChange = true;
-            this.preferredVideoMimeTypes = ImmutableList.m1516of();
+            this.preferredVideoMimeTypes = ImmutableList.of();
             this.preferredVideoRoleFlags = 0;
-            this.preferredAudioLanguages = ImmutableList.m1516of();
+            this.preferredAudioLanguages = ImmutableList.of();
             this.preferredAudioRoleFlags = 0;
             this.maxAudioChannelCount = Integer.MAX_VALUE;
             this.maxAudioBitrate = Integer.MAX_VALUE;
-            this.preferredAudioMimeTypes = ImmutableList.m1516of();
+            this.preferredAudioMimeTypes = ImmutableList.of();
             this.audioOffloadPreferences = AudioOffloadPreferences.DEFAULT;
-            this.preferredTextLanguages = ImmutableList.m1516of();
+            this.preferredTextLanguages = ImmutableList.of();
             this.preferredTextRoleFlags = 0;
             this.ignoredTextSelectionFlags = 0;
             this.selectUndeterminedTextLanguage = false;
@@ -179,7 +179,6 @@ public class TrackSelectionParameters {
             init(trackSelectionParameters);
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         @UnstableApi
         protected Builder(Bundle bundle) {
             ImmutableList immutableListFromBundleList;
@@ -213,10 +212,9 @@ public class TrackSelectionParameters {
             this.forceHighestSupportedBitrate = bundle.getBoolean(TrackSelectionParameters.FIELD_FORCE_HIGHEST_SUPPORTED_BITRATE, trackSelectionParameters.forceHighestSupportedBitrate);
             ArrayList parcelableArrayList = bundle.getParcelableArrayList(TrackSelectionParameters.FIELD_SELECTION_OVERRIDES);
             if (parcelableArrayList == null) {
-                immutableListFromBundleList = ImmutableList.m1516of();
+                immutableListFromBundleList = ImmutableList.of();
             } else {
                 immutableListFromBundleList = BundleCollectionUtil.fromBundleList(new Function() { // from class: androidx.media3.common.TrackSelectionParameters$Builder$$ExternalSyntheticLambda0
-                    @Override // com.google.common.base.Function
                     public final Object apply(Object obj) {
                         return TrackSelectionOverride.fromBundle((Bundle) obj);
                     }
@@ -272,8 +270,8 @@ public class TrackSelectionParameters {
             this.isPrioritizeImageOverVideoEnabled = trackSelectionParameters.isPrioritizeImageOverVideoEnabled;
             this.forceLowestBitrate = trackSelectionParameters.forceLowestBitrate;
             this.forceHighestSupportedBitrate = trackSelectionParameters.forceHighestSupportedBitrate;
-            this.disabledTrackTypes = new HashSet(trackSelectionParameters.disabledTrackTypes);
-            this.overrides = new HashMap(trackSelectionParameters.overrides);
+            this.disabledTrackTypes = new HashSet((Collection) trackSelectionParameters.disabledTrackTypes);
+            this.overrides = new HashMap((Map) trackSelectionParameters.overrides);
         }
 
         @CanIgnoreReturnValue
@@ -421,7 +419,7 @@ public class TrackSelectionParameters {
                 this.preferredTextRoleFlags = 1088;
                 Locale locale = captioningManager.getLocale();
                 if (locale != null) {
-                    this.preferredTextLanguages = ImmutableList.m1517of(Util.getLocaleLanguageTag(locale));
+                    this.preferredTextLanguages = ImmutableList.of(Util.getLocaleLanguageTag(locale));
                 }
             }
             return this;
@@ -702,8 +700,8 @@ public class TrackSelectionParameters {
         this.isPrioritizeImageOverVideoEnabled = builder.isPrioritizeImageOverVideoEnabled;
         this.forceLowestBitrate = builder.forceLowestBitrate;
         this.forceHighestSupportedBitrate = builder.forceHighestSupportedBitrate;
-        this.overrides = ImmutableMap.copyOf((Map) builder.overrides);
-        this.disabledTrackTypes = ImmutableSet.copyOf((Collection) builder.disabledTrackTypes);
+        this.overrides = ImmutableMap.copyOf(builder.overrides);
+        this.disabledTrackTypes = ImmutableSet.copyOf(builder.disabledTrackTypes);
     }
 
     public Builder buildUpon() {
@@ -758,7 +756,6 @@ public class TrackSelectionParameters {
         bundle.putBoolean(FIELD_FORCE_LOWEST_BITRATE, this.forceLowestBitrate);
         bundle.putBoolean(FIELD_FORCE_HIGHEST_SUPPORTED_BITRATE, this.forceHighestSupportedBitrate);
         bundle.putParcelableArrayList(FIELD_SELECTION_OVERRIDES, BundleCollectionUtil.toBundleArrayList(this.overrides.values(), new Function() { // from class: androidx.media3.common.TrackSelectionParameters$$ExternalSyntheticLambda0
-            @Override // com.google.common.base.Function
             public final Object apply(Object obj) {
                 return ((TrackSelectionOverride) obj).toBundle();
             }

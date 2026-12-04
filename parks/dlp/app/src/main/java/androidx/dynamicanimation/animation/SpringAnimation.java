@@ -3,9 +3,8 @@ package androidx.dynamicanimation.animation;
 import android.os.Looper;
 import android.util.AndroidRuntimeException;
 import androidx.camera.video.AudioStats;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class SpringAnimation extends DynamicAnimation<SpringAnimation> {
     private boolean mEndRequested;
     private float mPendingPosition;
@@ -104,7 +103,7 @@ public final class SpringAnimation extends DynamicAnimation<SpringAnimation> {
                 this.mPendingPosition = Float.MAX_VALUE;
             }
             this.mValue = this.mSpring.getFinalPosition();
-            this.mVelocity = BitmapDescriptorFactory.HUE_RED;
+            this.mVelocity = 0.0f;
             this.mEndRequested = false;
             return true;
         }
@@ -130,7 +129,7 @@ public final class SpringAnimation extends DynamicAnimation<SpringAnimation> {
             return false;
         }
         this.mValue = this.mSpring.getFinalPosition();
-        this.mVelocity = BitmapDescriptorFactory.HUE_RED;
+        this.mVelocity = 0.0f;
         return true;
     }
 

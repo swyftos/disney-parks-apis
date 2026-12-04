@@ -3,7 +3,7 @@ package io.reactivex.internal.subscriptions;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.reactivestreams.Subscription;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class BooleanSubscription extends AtomicBoolean implements Subscription {
     private static final long serialVersionUID = -8127758972444290902L;
 

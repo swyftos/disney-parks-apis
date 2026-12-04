@@ -2,10 +2,10 @@ package com.appdynamics.eumagent.runtime;
 
 import android.content.Context;
 import ch.qos.logback.core.CoreConstants;
-import com.appdynamics.eumagent.runtime.p192private.C2134m;
+import com.appdynamics.eumagent.runtime.p000private.m;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @DontObfuscate
 public class AgentConfiguration {
     public final String appKey;
@@ -178,7 +178,7 @@ public class AgentConfiguration {
                 this.collectorChannelFactory = new CollectorChannelFactory() { // from class: com.appdynamics.eumagent.runtime.AgentConfiguration.Builder.1
                     @Override // com.appdynamics.eumagent.runtime.CollectorChannelFactory
                     public final CollectorChannel newCollectorChannel() {
-                        return new C2134m();
+                        return new m();
                     }
                 };
             }
@@ -251,7 +251,7 @@ public class AgentConfiguration {
         sb.append(this.crashReportingEnabled);
         sb.append(", traceparentHeaderEnabled=");
         sb.append(this.traceparentHeaderEnabled);
-        sb.append('}');
+        sb.append(CoreConstants.CURLY_RIGHT);
         return sb.toString();
     }
 

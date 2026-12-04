@@ -8,7 +8,7 @@ import androidx.annotation.FloatRange;
 import androidx.annotation.IntRange;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.camera.video.AudioStats;
+import com.brentvatne.exoplayer.ReactExoplayerView;
 import com.bumptech.glide.Priority;
 import com.bumptech.glide.load.DecodeFormat;
 import com.bumptech.glide.load.Key;
@@ -16,9 +16,8 @@ import com.bumptech.glide.load.Option;
 import com.bumptech.glide.load.Transformation;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.bumptech.glide.load.resource.bitmap.DownsampleStrategy;
-import com.disney.p026id.android.lightbox.WebToNativeBridgeBase;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class RequestOptions extends BaseRequestOptions<RequestOptions> {
 
     @Nullable
@@ -47,7 +46,7 @@ public class RequestOptions extends BaseRequestOptions<RequestOptions> {
 
     @NonNull
     @CheckResult
-    public static RequestOptions sizeMultiplierOf(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d) float f) {
+    public static RequestOptions sizeMultiplierOf(@FloatRange(from = 0.0d, to = ReactExoplayerView.DEFAULT_MAX_HEAP_ALLOCATION_PERCENT) float f) {
         return new RequestOptions().sizeMultiplier(f);
     }
 
@@ -209,7 +208,7 @@ public class RequestOptions extends BaseRequestOptions<RequestOptions> {
 
     @NonNull
     @CheckResult
-    public static RequestOptions encodeQualityOf(@IntRange(from = 0, m4to = WebToNativeBridgeBase.CLOSE_WAIT_DURATION_MILLISECONDS) int i) {
+    public static RequestOptions encodeQualityOf(@IntRange(from = 0, to = 100) int i) {
         return new RequestOptions().encodeQuality(i);
     }
 

@@ -1,13 +1,13 @@
 package com.facebook.soloader.observer;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import com.facebook.soloader.SoFileLoader;
 import com.facebook.soloader.SoSource;
 import com.facebook.soloader.recovery.RecoveryStrategy;
 import java.util.concurrent.atomic.AtomicReference;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class ObserverHolder {
     private static final AtomicReference sObservers = new AtomicReference();
 
@@ -29,7 +29,7 @@ public class ObserverHolder {
                 System.arraycopy(observerArr, 0, observerArr2, 0, observerArr.length);
                 observerArr2[observerArr.length] = observer;
             }
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(atomicReference, observerArr, observerArr2));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(atomicReference, observerArr, observerArr2));
     }
 
     public static void onLoadLibraryStart(String str, @Nullable String str2, int i) {

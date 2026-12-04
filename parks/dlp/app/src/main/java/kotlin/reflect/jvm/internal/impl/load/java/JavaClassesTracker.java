@@ -4,7 +4,7 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.reflect.jvm.internal.impl.load.java.descriptors.JavaClassDescriptor;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface JavaClassesTracker {
     void reportClass(@NotNull JavaClassDescriptor javaClassDescriptor);
 
@@ -14,8 +14,8 @@ public interface JavaClassesTracker {
         public static final Default INSTANCE = new Default();
 
         @Override // kotlin.reflect.jvm.internal.impl.load.java.JavaClassesTracker
-        public void reportClass(@NotNull JavaClassDescriptor classDescriptor) {
-            Intrinsics.checkNotNullParameter(classDescriptor, "classDescriptor");
+        public void reportClass(@NotNull JavaClassDescriptor javaClassDescriptor) {
+            Intrinsics.checkNotNullParameter(javaClassDescriptor, "classDescriptor");
         }
 
         private Default() {

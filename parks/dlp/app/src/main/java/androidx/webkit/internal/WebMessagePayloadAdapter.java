@@ -5,7 +5,7 @@ import androidx.annotation.Nullable;
 import java.util.Objects;
 import org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class WebMessagePayloadAdapter implements WebMessagePayloadBoundaryInterface {
     private final byte[] mArrayBuffer;
     private final String mString;
@@ -23,25 +23,21 @@ public class WebMessagePayloadAdapter implements WebMessagePayloadBoundaryInterf
         this.mArrayBuffer = bArr;
     }
 
-    @Override // org.chromium.support_lib_boundary.FeatureFlagHolderBoundaryInterface
     @NonNull
     public String[] getSupportedFeatures() {
         return new String[0];
     }
 
-    @Override // org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface
     public int getType() {
         return this.mType;
     }
 
-    @Override // org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface
     @Nullable
     public String getAsString() {
         checkType(0);
         return this.mString;
     }
 
-    @Override // org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface
     @NonNull
     public byte[] getAsArrayBuffer() {
         checkType(1);

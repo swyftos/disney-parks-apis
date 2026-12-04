@@ -5,7 +5,7 @@ import java.text.Format;
 import java.text.ParseException;
 import java.text.ParsePosition;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @Deprecated
 public class CompositeFormat extends Format {
     private static final long serialVersionUID = -4329119827877627683L;

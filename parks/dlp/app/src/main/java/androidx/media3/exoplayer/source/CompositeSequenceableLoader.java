@@ -1,15 +1,14 @@
 package androidx.media3.exoplayer.source;
 
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.exoplayer.LoadingInfo;
 import com.google.common.collect.ImmutableList;
-import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class CompositeSequenceableLoader implements SequenceableLoader {
     private long lastAudioVideoBufferedPositionUs;
@@ -17,7 +16,7 @@ public final class CompositeSequenceableLoader implements SequenceableLoader {
 
     @Deprecated
     public CompositeSequenceableLoader(SequenceableLoader[] sequenceableLoaderArr) {
-        this(ImmutableList.copyOf(sequenceableLoaderArr), Collections.nCopies(sequenceableLoaderArr.length, ImmutableList.m1517of(-1)));
+        this(ImmutableList.copyOf(sequenceableLoaderArr), Collections.nCopies(sequenceableLoaderArr.length, ImmutableList.of(-1)));
     }
 
     public CompositeSequenceableLoader(List<? extends SequenceableLoader> list, List<List<Integer>> list2) {
@@ -27,10 +26,9 @@ public final class CompositeSequenceableLoader implements SequenceableLoader {
             builder.add(new SequenceableLoaderWithTrackTypes(list.get(i), list2.get(i)));
         }
         this.loadersWithTrackTypes = builder.build();
-        this.lastAudioVideoBufferedPositionUs = C0740C.TIME_UNSET;
+        this.lastAudioVideoBufferedPositionUs = C.TIME_UNSET;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @Override // androidx.media3.exoplayer.source.SequenceableLoader
     public long getBufferedPositionUs() {
         long jMin = Long.MAX_VALUE;
@@ -53,10 +51,9 @@ public final class CompositeSequenceableLoader implements SequenceableLoader {
             return Long.MIN_VALUE;
         }
         long j = this.lastAudioVideoBufferedPositionUs;
-        return j != C0740C.TIME_UNSET ? j : jMin2;
+        return j != C.TIME_UNSET ? j : jMin2;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @Override // androidx.media3.exoplayer.source.SequenceableLoader
     public long getNextLoadPositionUs() {
         long jMin = Long.MAX_VALUE;
@@ -72,7 +69,6 @@ public final class CompositeSequenceableLoader implements SequenceableLoader {
         return jMin;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @Override // androidx.media3.exoplayer.source.SequenceableLoader
     public void reevaluateBuffer(long j) {
         for (int i = 0; i < this.loadersWithTrackTypes.size(); i++) {
@@ -80,7 +76,6 @@ public final class CompositeSequenceableLoader implements SequenceableLoader {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @Override // androidx.media3.exoplayer.source.SequenceableLoader
     public boolean continueLoading(LoadingInfo loadingInfo) {
         boolean zContinueLoading;
@@ -103,7 +98,6 @@ public final class CompositeSequenceableLoader implements SequenceableLoader {
         return z;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @Override // androidx.media3.exoplayer.source.SequenceableLoader
     public boolean isLoading() {
         for (int i = 0; i < this.loadersWithTrackTypes.size(); i++) {
@@ -120,7 +114,7 @@ public final class CompositeSequenceableLoader implements SequenceableLoader {
 
         public SequenceableLoaderWithTrackTypes(SequenceableLoader sequenceableLoader, List list) {
             this.loader = sequenceableLoader;
-            this.trackTypes = ImmutableList.copyOf((Collection) list);
+            this.trackTypes = ImmutableList.copyOf(list);
         }
 
         public ImmutableList getTrackTypes() {

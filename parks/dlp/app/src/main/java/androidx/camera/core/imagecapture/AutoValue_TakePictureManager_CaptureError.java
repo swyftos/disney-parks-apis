@@ -2,7 +2,7 @@ package androidx.camera.core.imagecapture;
 
 import androidx.camera.core.ImageCaptureException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class AutoValue_TakePictureManager_CaptureError extends TakePictureManager.CaptureError {
     private final ImageCaptureException imageCaptureException;
     private final int requestId;

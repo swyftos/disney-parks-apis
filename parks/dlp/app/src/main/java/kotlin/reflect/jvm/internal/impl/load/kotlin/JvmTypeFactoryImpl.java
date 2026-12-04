@@ -1,16 +1,15 @@
 package kotlin.reflect.jvm.internal.impl.load.kotlin;
 
-import androidx.exifinterface.media.ExifInterface;
 import kotlin.NoWhenBranchMatchedException;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.reflect.jvm.internal.impl.builtins.PrimitiveType;
 import kotlin.reflect.jvm.internal.impl.resolve.jvm.JvmClassName;
 import kotlin.reflect.jvm.internal.impl.resolve.jvm.JvmPrimitiveType;
 import kotlin.text.StringsKt;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
 import org.bouncycastle.pqc.math.linearalgebra.Matrix;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class JvmTypeFactoryImpl implements JvmTypeFactory {
     public static final JvmTypeFactoryImpl INSTANCE = new JvmTypeFactoryImpl();
 
@@ -59,14 +58,14 @@ final class JvmTypeFactoryImpl implements JvmTypeFactory {
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.load.kotlin.JvmTypeFactory
-    public JvmType boxType(JvmType possiblyPrimitiveType) {
-        Intrinsics.checkNotNullParameter(possiblyPrimitiveType, "possiblyPrimitiveType");
-        if (!(possiblyPrimitiveType instanceof JvmType.Primitive)) {
-            return possiblyPrimitiveType;
+    public JvmType boxType(JvmType jvmType) {
+        Intrinsics.checkNotNullParameter(jvmType, "possiblyPrimitiveType");
+        if (!(jvmType instanceof JvmType.Primitive)) {
+            return jvmType;
         }
-        JvmType.Primitive primitive = (JvmType.Primitive) possiblyPrimitiveType;
+        JvmType.Primitive primitive = (JvmType.Primitive) jvmType;
         if (primitive.getJvmPrimitiveType() == null) {
-            return possiblyPrimitiveType;
+            return jvmType;
         }
         String internalName = JvmClassName.byFqNameWithoutInnerClasses(primitive.getJvmPrimitiveType().getWrapperFqName()).getInternalName();
         Intrinsics.checkNotNullExpressionValue(internalName, "getInternalName(...)");
@@ -74,11 +73,11 @@ final class JvmTypeFactoryImpl implements JvmTypeFactory {
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.load.kotlin.JvmTypeFactory
-    public JvmType createFromString(String representation) {
+    public JvmType createFromString(String str) {
         JvmPrimitiveType jvmPrimitiveType;
-        Intrinsics.checkNotNullParameter(representation, "representation");
-        representation.length();
-        char cCharAt = representation.charAt(0);
+        Intrinsics.checkNotNullParameter(str, "representation");
+        str.length();
+        char cCharAt = str.charAt(0);
         JvmPrimitiveType[] jvmPrimitiveTypeArrValues = JvmPrimitiveType.values();
         int length = jvmPrimitiveTypeArrValues.length;
         int i = 0;
@@ -101,19 +100,20 @@ final class JvmTypeFactoryImpl implements JvmTypeFactory {
         }
         if (cCharAt != '[') {
             if (cCharAt == 'L') {
-                StringsKt.endsWith$default((CharSequence) representation, ';', false, 2, (Object) null);
+                StringsKt.endsWith$default((CharSequence) str, ';', false, 2, (Object) null);
             }
-            String strSubstring = representation.substring(1, representation.length() - 1);
+            String strSubstring = str.substring(1, str.length() - 1);
             Intrinsics.checkNotNullExpressionValue(strSubstring, "substring(...)");
             return new JvmType.Object(strSubstring);
         }
-        String strSubstring2 = representation.substring(1);
+        String strSubstring2 = str.substring(1);
         Intrinsics.checkNotNullExpressionValue(strSubstring2, "substring(...)");
         return new JvmType.Array(createFromString(strSubstring2));
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
     @Override // kotlin.reflect.jvm.internal.impl.load.kotlin.JvmTypeFactory
-    public JvmType createPrimitiveType(PrimitiveType primitiveType) {
+    public JvmType createPrimitiveType(PrimitiveType primitiveType) throws NoWhenBranchMatchedException {
         Intrinsics.checkNotNullParameter(primitiveType, "primitiveType");
         switch (WhenMappings.$EnumSwitchMapping$0[primitiveType.ordinal()]) {
             case 1:
@@ -138,26 +138,27 @@ final class JvmTypeFactoryImpl implements JvmTypeFactory {
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.load.kotlin.JvmTypeFactory
-    public JvmType.Object createObjectType(String internalName) {
-        Intrinsics.checkNotNullParameter(internalName, "internalName");
-        return new JvmType.Object(internalName);
+    public JvmType.Object createObjectType(String str) {
+        Intrinsics.checkNotNullParameter(str, "internalName");
+        return new JvmType.Object(str);
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
     @Override // kotlin.reflect.jvm.internal.impl.load.kotlin.JvmTypeFactory
-    public String toString(JvmType type) {
+    public String toString(JvmType jvmType) throws NoWhenBranchMatchedException {
         String desc;
-        Intrinsics.checkNotNullParameter(type, "type");
-        if (type instanceof JvmType.Array) {
-            return AbstractJsonLexerKt.BEGIN_LIST + toString(((JvmType.Array) type).getElementType());
+        Intrinsics.checkNotNullParameter(jvmType, "type");
+        if (jvmType instanceof JvmType.Array) {
+            return AbstractJsonLexerKt.BEGIN_LIST + toString(((JvmType.Array) jvmType).getElementType());
         }
-        if (type instanceof JvmType.Primitive) {
-            JvmPrimitiveType jvmPrimitiveType = ((JvmType.Primitive) type).getJvmPrimitiveType();
-            return (jvmPrimitiveType == null || (desc = jvmPrimitiveType.getDesc()) == null) ? ExifInterface.GPS_MEASUREMENT_INTERRUPTED : desc;
+        if (jvmType instanceof JvmType.Primitive) {
+            JvmPrimitiveType jvmPrimitiveType = ((JvmType.Primitive) jvmType).getJvmPrimitiveType();
+            return (jvmPrimitiveType == null || (desc = jvmPrimitiveType.getDesc()) == null) ? "V" : desc;
         }
-        if (!(type instanceof JvmType.Object)) {
+        if (!(jvmType instanceof JvmType.Object)) {
             throw new NoWhenBranchMatchedException();
         }
-        return Matrix.MATRIX_TYPE_RANDOM_LT + ((JvmType.Object) type).getInternalName() + ';';
+        return Matrix.MATRIX_TYPE_RANDOM_LT + ((JvmType.Object) jvmType).getInternalName() + ';';
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.load.kotlin.JvmTypeFactory

@@ -1,8 +1,9 @@
 package com.google.android.gms.internal.maps;
 
+import com.fasterxml.jackson.dataformat.cbor.CBORConstants;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzbv extends zzbn {
     static final zzbn zza = new zzbv(null, new Object[0], 0);
     final transient Object[] zzb;
@@ -28,7 +29,7 @@ final class zzbv extends zzbn {
     static com.google.android.gms.internal.maps.zzbv zzg(int r17, java.lang.Object[] r18, com.google.android.gms.internal.maps.zzbm r19) {
         /*
             Method dump skipped, instruction units count: 432
-            To view this dump change 'Code comments level' option to 'DEBUG'
+            To view this dump add '--comments-level debug' option
         */
         throw new UnsupportedOperationException("Method not decompiled: com.google.android.gms.internal.maps.zzbv.zzg(int, java.lang.Object[], com.google.android.gms.internal.maps.zzbm):com.google.android.gms.internal.maps.zzbv");
     }
@@ -61,7 +62,7 @@ final class zzbv extends zzbn {
                     int iZza = zzbg.zza(obj.hashCode());
                     while (true) {
                         int i2 = iZza & length;
-                        int i3 = bArr[i2] & 255;
+                        int i3 = bArr[i2] & CBORConstants.BYTE_BREAK;
                         if (i3 == 255) {
                             break;
                         }

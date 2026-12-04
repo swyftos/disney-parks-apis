@@ -4,17 +4,18 @@ import android.content.Context;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
+import ch.qos.logback.core.CoreConstants;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final class ExtenderProvider {
     private static final Companion Companion = new Companion(null);
     private boolean created;
     private AirshipPluginExtender extender;
 
     public final AirshipPluginExtender get(Context context) {
-        Intrinsics.checkNotNullParameter(context, "context");
+        Intrinsics.checkNotNullParameter(context, CoreConstants.CONTEXT_SCOPE_VALUE);
         if (!this.created) {
             this.extender = createExtender(context);
         }

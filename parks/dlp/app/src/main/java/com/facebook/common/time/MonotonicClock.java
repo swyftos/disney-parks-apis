@@ -5,7 +5,7 @@ import com.facebook.infer.annotation.Nullsafe;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.concurrent.ThreadSafe;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @ThreadSafe
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public interface MonotonicClock {
@@ -17,8 +17,7 @@ public interface MonotonicClock {
         return TimeUnit.NANOSECONDS.toMillis(nowNanos());
     }
 
-    /* JADX INFO: renamed from: of */
-    static MonotonicClock m1350of(Clock clock) {
+    static MonotonicClock of(Clock clock) {
         return new MonotonicClockWrapper(clock);
     }
 

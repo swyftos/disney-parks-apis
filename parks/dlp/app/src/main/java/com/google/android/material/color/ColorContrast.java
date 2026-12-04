@@ -3,7 +3,6 @@ package com.google.android.material.color;
 import android.app.Activity;
 import android.app.Application;
 import android.app.UiModeManager;
-import android.app.UiModeManager$ContrastChangeListener;
 import android.content.Context;
 import android.os.Build;
 import android.os.Bundle;
@@ -15,7 +14,7 @@ import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ColorContrast {
     public static void applyToActivitiesIfAvailable(@NonNull Application application, @NonNull ColorContrastOptions colorContrastOptions) {
         if (isContrastAvailable()) {
@@ -60,7 +59,7 @@ public class ColorContrast {
     private static class ColorContrastActivityLifecycleCallbacks implements Application.ActivityLifecycleCallbacks {
         private final Set activitiesInStack = new LinkedHashSet();
         private final ColorContrastOptions colorContrastOptions;
-        private UiModeManager$ContrastChangeListener contrastChangeListener;
+        private UiModeManager.ContrastChangeListener contrastChangeListener;
 
         @Override // android.app.Application.ActivityLifecycleCallbacks
         public void onActivityCreated(Activity activity, Bundle bundle) {
@@ -94,7 +93,8 @@ public class ColorContrast {
         public void onActivityPreCreated(Activity activity, Bundle bundle) {
             UiModeManager uiModeManager = (UiModeManager) activity.getSystemService("uimode");
             if (uiModeManager != null && this.activitiesInStack.isEmpty() && this.contrastChangeListener == null) {
-                this.contrastChangeListener = new UiModeManager$ContrastChangeListener() { // from class: com.google.android.material.color.ColorContrast.ColorContrastActivityLifecycleCallbacks.1
+                this.contrastChangeListener = new UiModeManager.ContrastChangeListener() { // from class: com.google.android.material.color.ColorContrast.ColorContrastActivityLifecycleCallbacks.1
+                    @Override // android.app.UiModeManager.ContrastChangeListener
                     public void onContrastChanged(float f) {
                         Iterator it = ColorContrastActivityLifecycleCallbacks.this.activitiesInStack.iterator();
                         while (it.hasNext()) {

@@ -17,7 +17,7 @@ import com.facebook.react.common.annotations.VisibleForTesting;
 import com.facebook.react.module.annotations.ReactModule;
 import java.util.Calendar;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @ReactModule(name = "RNCDatePicker")
 public class DatePickerModule extends NativeModuleDatePickerSpec {
 
@@ -28,7 +28,7 @@ public class DatePickerModule extends NativeModuleDatePickerSpec {
         super(reactApplicationContext);
     }
 
-    @Override // com.reactcommunity.rndatetimepicker.NativeModuleDatePickerSpec, com.facebook.react.bridge.NativeModule
+    @Override // com.reactcommunity.rndatetimepicker.NativeModuleDatePickerSpec
     @NonNull
     public String getName() {
         return "RNCDatePicker";
@@ -87,17 +87,17 @@ public class DatePickerModule extends NativeModuleDatePickerSpec {
     @Override // com.reactcommunity.rndatetimepicker.NativeModuleDatePickerSpec
     @ReactMethod
     public void dismiss(Promise promise) {
-        Common.dismissDialog((FragmentActivity) getCurrentActivity(), "RNCDatePicker", promise);
+        Common.dismissDialog(getCurrentActivity(), "RNCDatePicker", promise);
     }
 
     @Override // com.reactcommunity.rndatetimepicker.NativeModuleDatePickerSpec
     @ReactMethod
     public void open(final ReadableMap readableMap, final Promise promise) {
-        FragmentActivity fragmentActivity = (FragmentActivity) getCurrentActivity();
-        if (fragmentActivity == null) {
+        FragmentActivity currentActivity = getCurrentActivity();
+        if (currentActivity == null) {
             promise.reject(RNConstants.ERROR_NO_ACTIVITY, "Tried to open a DatePicker dialog while not attached to an Activity");
         } else {
-            final FragmentManager supportFragmentManager = fragmentActivity.getSupportFragmentManager();
+            final FragmentManager supportFragmentManager = currentActivity.getSupportFragmentManager();
             UiThreadUtil.runOnUiThread(new Runnable() { // from class: com.reactcommunity.rndatetimepicker.DatePickerModule$$ExternalSyntheticLambda0
                 @Override // java.lang.Runnable
                 public final void run() {
@@ -109,18 +109,18 @@ public class DatePickerModule extends NativeModuleDatePickerSpec {
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$open$0(FragmentManager fragmentManager, ReadableMap readableMap, Promise promise) {
-        RNDatePickerDialogFragment rNDatePickerDialogFragment = (RNDatePickerDialogFragment) fragmentManager.findFragmentByTag("RNCDatePicker");
+        RNDatePickerDialogFragment rNDatePickerDialogFragmentFindFragmentByTag = fragmentManager.findFragmentByTag("RNCDatePicker");
         Bundle bundleCreateDatePickerArguments = Common.createDatePickerArguments(readableMap);
-        if (rNDatePickerDialogFragment != null) {
-            rNDatePickerDialogFragment.update(bundleCreateDatePickerArguments);
+        if (rNDatePickerDialogFragmentFindFragmentByTag != null) {
+            rNDatePickerDialogFragmentFindFragmentByTag.update(bundleCreateDatePickerArguments);
             return;
         }
-        RNDatePickerDialogFragment rNDatePickerDialogFragment2 = new RNDatePickerDialogFragment();
-        rNDatePickerDialogFragment2.setArguments(bundleCreateDatePickerArguments);
+        RNDatePickerDialogFragment rNDatePickerDialogFragment = new RNDatePickerDialogFragment();
+        rNDatePickerDialogFragment.setArguments(bundleCreateDatePickerArguments);
         DatePickerDialogListener datePickerDialogListener = new DatePickerDialogListener(promise, bundleCreateDatePickerArguments);
-        rNDatePickerDialogFragment2.setOnDismissListener(datePickerDialogListener);
-        rNDatePickerDialogFragment2.setOnDateSetListener(datePickerDialogListener);
-        rNDatePickerDialogFragment2.setOnNeutralButtonActionListener(datePickerDialogListener);
-        rNDatePickerDialogFragment2.show(fragmentManager, "RNCDatePicker");
+        rNDatePickerDialogFragment.setOnDismissListener(datePickerDialogListener);
+        rNDatePickerDialogFragment.setOnDateSetListener(datePickerDialogListener);
+        rNDatePickerDialogFragment.setOnNeutralButtonActionListener(datePickerDialogListener);
+        rNDatePickerDialogFragment.show(fragmentManager, "RNCDatePicker");
     }
 }

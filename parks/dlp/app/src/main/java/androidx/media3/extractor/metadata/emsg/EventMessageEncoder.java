@@ -5,7 +5,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class EventMessageEncoder {
     private final ByteArrayOutputStream byteArrayOutputStream;
@@ -27,7 +27,7 @@ public final class EventMessageEncoder {
             }
             writeNullTerminatedString(this.dataOutputStream, str);
             this.dataOutputStream.writeLong(eventMessage.durationMs);
-            this.dataOutputStream.writeLong(eventMessage.f125id);
+            this.dataOutputStream.writeLong(eventMessage.id);
             this.dataOutputStream.write(eventMessage.messageData);
             this.dataOutputStream.flush();
             return this.byteArrayOutputStream.toByteArray();

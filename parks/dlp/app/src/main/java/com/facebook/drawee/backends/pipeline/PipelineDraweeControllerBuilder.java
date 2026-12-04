@@ -11,8 +11,8 @@ import com.facebook.drawee.backends.pipeline.info.ImageOriginListener;
 import com.facebook.drawee.controller.AbstractDraweeControllerBuilder;
 import com.facebook.drawee.controller.ControllerListener;
 import com.facebook.drawee.interfaces.DraweeController;
-import com.facebook.fresco.p027ui.common.ControllerListener2;
-import com.facebook.fresco.p027ui.common.ImagePerfDataListener;
+import com.facebook.fresco.ui.common.ControllerListener2;
+import com.facebook.fresco.ui.common.ImagePerfDataListener;
 import com.facebook.imagepipeline.cache.CacheKeyFactory;
 import com.facebook.imagepipeline.common.RotationOptions;
 import com.facebook.imagepipeline.core.ImagePipeline;
@@ -27,7 +27,7 @@ import com.facebook.infer.annotation.Nullsafe;
 import java.util.Set;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class PipelineDraweeControllerBuilder extends AbstractDraweeControllerBuilder<PipelineDraweeControllerBuilder, ImageRequest, CloseableReference<CloseableImage>, ImageInfo> {
     private ImmutableList mCustomDrawableFactories;
@@ -65,12 +65,12 @@ public class PipelineDraweeControllerBuilder extends AbstractDraweeControllerBui
 
     public PipelineDraweeControllerBuilder setCustomDrawableFactories(DrawableFactory... drawableFactoryArr) {
         Preconditions.checkNotNull(drawableFactoryArr);
-        return setCustomDrawableFactories(ImmutableList.m1261of((Object[]) drawableFactoryArr));
+        return setCustomDrawableFactories(ImmutableList.of((Object[]) drawableFactoryArr));
     }
 
     public PipelineDraweeControllerBuilder setCustomDrawableFactory(DrawableFactory drawableFactory) {
         Preconditions.checkNotNull(drawableFactory);
-        return setCustomDrawableFactories(ImmutableList.m1261of((Object[]) new DrawableFactory[]{drawableFactory}));
+        return setCustomDrawableFactories(ImmutableList.of((Object[]) new DrawableFactory[]{drawableFactory}));
     }
 
     public PipelineDraweeControllerBuilder setImageOriginListener(@Nullable ImageOriginListener imageOriginListener) {
@@ -134,32 +134,30 @@ public class PipelineDraweeControllerBuilder extends AbstractDraweeControllerBui
         return null;
     }
 
-    /* JADX INFO: renamed from: com.facebook.drawee.backends.pipeline.PipelineDraweeControllerBuilder$1 */
-    static /* synthetic */ class C30501 {
-
-        /* JADX INFO: renamed from: $SwitchMap$com$facebook$drawee$controller$AbstractDraweeControllerBuilder$CacheLevel */
-        static final /* synthetic */ int[] f3352x8d44a530;
+    /* JADX INFO: renamed from: com.facebook.drawee.backends.pipeline.PipelineDraweeControllerBuilder$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
+        static final /* synthetic */ int[] $SwitchMap$com$facebook$drawee$controller$AbstractDraweeControllerBuilder$CacheLevel;
 
         static {
             int[] iArr = new int[AbstractDraweeControllerBuilder.CacheLevel.values().length];
-            f3352x8d44a530 = iArr;
+            $SwitchMap$com$facebook$drawee$controller$AbstractDraweeControllerBuilder$CacheLevel = iArr;
             try {
                 iArr[AbstractDraweeControllerBuilder.CacheLevel.FULL_FETCH.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f3352x8d44a530[AbstractDraweeControllerBuilder.CacheLevel.DISK_CACHE.ordinal()] = 2;
+                $SwitchMap$com$facebook$drawee$controller$AbstractDraweeControllerBuilder$CacheLevel[AbstractDraweeControllerBuilder.CacheLevel.DISK_CACHE.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                f3352x8d44a530[AbstractDraweeControllerBuilder.CacheLevel.BITMAP_MEMORY_CACHE.ordinal()] = 3;
+                $SwitchMap$com$facebook$drawee$controller$AbstractDraweeControllerBuilder$CacheLevel[AbstractDraweeControllerBuilder.CacheLevel.BITMAP_MEMORY_CACHE.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
         }
     }
 
     public static ImageRequest.RequestLevel convertCacheLevelToRequestLevel(AbstractDraweeControllerBuilder.CacheLevel cacheLevel) {
-        int i = C30501.f3352x8d44a530[cacheLevel.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$facebook$drawee$controller$AbstractDraweeControllerBuilder$CacheLevel[cacheLevel.ordinal()];
         if (i == 1) {
             return ImageRequest.RequestLevel.FULL_FETCH;
         }

@@ -7,7 +7,7 @@ import kotlin.jvm.internal.markers.KMappedMarker;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class OneElementArrayMap<T> extends ArrayMap<T> {
     private final int index;
     private final Object value;
@@ -18,10 +18,10 @@ public final class OneElementArrayMap<T> extends ArrayMap<T> {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public OneElementArrayMap(@NotNull T value, int i) {
+    public OneElementArrayMap(@NotNull T t, int i) {
         super(null);
-        Intrinsics.checkNotNullParameter(value, "value");
-        this.value = value;
+        Intrinsics.checkNotNullParameter(t, "value");
+        this.value = t;
         this.index = i;
     }
 
@@ -35,8 +35,8 @@ public final class OneElementArrayMap<T> extends ArrayMap<T> {
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.util.ArrayMap
-    public void set(int i, @NotNull T value) {
-        Intrinsics.checkNotNullParameter(value, "value");
+    public void set(int i, @NotNull T t) {
+        Intrinsics.checkNotNullParameter(t, "value");
         throw new IllegalStateException();
     }
 
@@ -49,8 +49,8 @@ public final class OneElementArrayMap<T> extends ArrayMap<T> {
         return null;
     }
 
-    /* JADX INFO: renamed from: kotlin.reflect.jvm.internal.impl.util.OneElementArrayMap$iterator$1 */
-    public static final class C71941 implements Iterator<T>, KMappedMarker {
+    /* JADX INFO: renamed from: kotlin.reflect.jvm.internal.impl.util.OneElementArrayMap$iterator$1, reason: invalid class name */
+    public static final class AnonymousClass1 implements Iterator<T>, KMappedMarker {
         private boolean notVisited = true;
 
         @Override // java.util.Iterator
@@ -58,7 +58,7 @@ public final class OneElementArrayMap<T> extends ArrayMap<T> {
             throw new UnsupportedOperationException("Operation is not supported for read-only collection");
         }
 
-        C71941() {
+        AnonymousClass1() {
         }
 
         @Override // java.util.Iterator
@@ -79,6 +79,6 @@ public final class OneElementArrayMap<T> extends ArrayMap<T> {
     @Override // kotlin.reflect.jvm.internal.impl.util.ArrayMap, java.lang.Iterable
     @NotNull
     public Iterator<T> iterator() {
-        return new C71941();
+        return new AnonymousClass1();
     }
 }

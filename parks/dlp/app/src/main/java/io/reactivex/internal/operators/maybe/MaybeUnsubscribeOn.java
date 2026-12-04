@@ -7,7 +7,7 @@ import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.disposables.DisposableHelper;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class MaybeUnsubscribeOn<T> extends AbstractMaybeWithUpstream {
     final Scheduler scheduler;
 
@@ -24,9 +24,7 @@ public final class MaybeUnsubscribeOn<T> extends AbstractMaybeWithUpstream {
     static final class UnsubscribeOnMaybeObserver extends AtomicReference implements MaybeObserver, Disposable, Runnable {
         private static final long serialVersionUID = 3256698449646456986L;
         final MaybeObserver downstream;
-
-        /* JADX INFO: renamed from: ds */
-        Disposable f3878ds;
+        Disposable ds;
         final Scheduler scheduler;
 
         UnsubscribeOnMaybeObserver(MaybeObserver maybeObserver, Scheduler scheduler) {
@@ -39,14 +37,14 @@ public final class MaybeUnsubscribeOn<T> extends AbstractMaybeWithUpstream {
             DisposableHelper disposableHelper = DisposableHelper.DISPOSED;
             Disposable disposable = (Disposable) getAndSet(disposableHelper);
             if (disposable != disposableHelper) {
-                this.f3878ds = disposable;
+                this.ds = disposable;
                 this.scheduler.scheduleDirect(this);
             }
         }
 
         @Override // java.lang.Runnable
         public void run() {
-            this.f3878ds.dispose();
+            this.ds.dispose();
         }
 
         @Override // io.reactivex.disposables.Disposable

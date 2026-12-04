@@ -23,7 +23,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class StillCaptureProcessor {
     private static final String TAG = "StillCaptureProcessor";
     private static final long UNSPECIFIED_TIMESTAMP = -1;
@@ -95,7 +95,7 @@ class StillCaptureProcessor {
     }
 
     void startCapture(final boolean z, @NonNull final List<Integer> list, @NonNull final OnCaptureResultCallback onCaptureResultCallback) {
-        Logger.m28d(TAG, "Start the capture: enablePostview=" + z);
+        Logger.d(TAG, "Start the capture: enablePostview=" + z);
         this.mTimeStampForOutputImage = -1L;
         synchronized (this.mLock) {
             Preconditions.checkState(!this.mIsClosed, "StillCaptureProcessor is closed. Can't invoke startCapture()");
@@ -117,12 +117,12 @@ class StillCaptureProcessor {
             try {
                 if (this.mIsClosed) {
                     imageReference.decrement();
-                    Logger.m28d(TAG, "Ignore image in closed state");
+                    Logger.d(TAG, "Ignore image in closed state");
                     return;
                 }
-                Logger.m28d(TAG, "onImageReferenceIncoming  captureStageId=" + i);
+                Logger.d(TAG, "onImageReferenceIncoming  captureStageId=" + i);
                 this.mCaptureResults.put(Integer.valueOf(i), new Pair<>(imageReference, totalCaptureResult));
-                Logger.m28d(TAG, "mCaptureResult has capture stage Id: " + this.mCaptureResults.keySet());
+                Logger.d(TAG, "mCaptureResult has capture stage Id: " + this.mCaptureResults.keySet());
                 if (this.mCaptureResults.keySet().containsAll(list)) {
                     process(this.mCaptureResults, onCaptureResultCallback, z);
                 }
@@ -159,8 +159,8 @@ class StillCaptureProcessor {
                 try {
                     try {
                         if (this.mIsClosed) {
-                            Logger.m28d(TAG, "Ignore process() in closed state.");
-                            Logger.m28d(TAG, "CaptureProcessorImpl.process() finish");
+                            Logger.d(TAG, "Ignore process() in closed state.");
+                            Logger.d(TAG, "CaptureProcessorImpl.process() finish");
                             OnCaptureResultCallback onCaptureResultCallback2 = this.mOnCaptureResultCallback;
                             if (onCaptureResultCallback2 != null) {
                                 onCaptureResultCallback2.onProcessCompleted();
@@ -169,7 +169,7 @@ class StillCaptureProcessor {
                             clearCaptureResults();
                             return;
                         }
-                        Logger.m28d(TAG, "CaptureProcessorImpl.process() begin");
+                        Logger.d(TAG, "CaptureProcessorImpl.process() begin");
                         Version version = Version.VERSION_1_4;
                         if (ExtensionVersion.isMinimumCompatibleVersion(version) && ClientVersion.isMinimumCompatibleVersion(version) && z && this.mIsPostviewConfigured) {
                             this.mCaptureProcessorImpl.processWithPostview(map, new ProcessResultImpl() { // from class: androidx.camera.extensions.internal.sessionprocessor.StillCaptureProcessor.1
@@ -197,7 +197,7 @@ class StillCaptureProcessor {
                                 this.mCaptureProcessorImpl.process(map);
                             }
                         }
-                        Logger.m28d(TAG, "CaptureProcessorImpl.process() finish");
+                        Logger.d(TAG, "CaptureProcessorImpl.process() finish");
                         OnCaptureResultCallback onCaptureResultCallback3 = this.mOnCaptureResultCallback;
                         if (onCaptureResultCallback3 != null) {
                             onCaptureResultCallback3.onProcessCompleted();
@@ -205,12 +205,12 @@ class StillCaptureProcessor {
                         }
                         clearCaptureResults();
                     } catch (Exception e) {
-                        Logger.m31e(TAG, "mCaptureProcessorImpl.process exception ", e);
+                        Logger.e(TAG, "mCaptureProcessorImpl.process exception ", e);
                         this.mOnCaptureResultCallback = null;
                         if (onCaptureResultCallback != null) {
                             onCaptureResultCallback.onError(e);
                         }
-                        Logger.m28d(TAG, "CaptureProcessorImpl.process() finish");
+                        Logger.d(TAG, "CaptureProcessorImpl.process() finish");
                         OnCaptureResultCallback onCaptureResultCallback4 = this.mOnCaptureResultCallback;
                         if (onCaptureResultCallback4 != null) {
                             onCaptureResultCallback4.onProcessCompleted();
@@ -221,7 +221,7 @@ class StillCaptureProcessor {
                     throw th;
                 }
             } catch (Throwable th2) {
-                Logger.m28d(TAG, "CaptureProcessorImpl.process() finish");
+                Logger.d(TAG, "CaptureProcessorImpl.process() finish");
                 OnCaptureResultCallback onCaptureResultCallback5 = this.mOnCaptureResultCallback;
                 if (onCaptureResultCallback5 != null) {
                     onCaptureResultCallback5.onProcessCompleted();
@@ -258,7 +258,7 @@ class StillCaptureProcessor {
 
     void close() {
         synchronized (this.mLock) {
-            Logger.m28d(TAG, "Close the StillCaptureProcessor");
+            Logger.d(TAG, "Close the StillCaptureProcessor");
             this.mIsClosed = true;
             clearCaptureResults();
             this.mCaptureResultImageMatcher.clearImageReferenceListener();

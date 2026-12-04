@@ -34,10 +34,11 @@ import kotlin.reflect.jvm.internal.impl.types.TypeSubstitution;
 import kotlin.reflect.jvm.internal.impl.types.TypeSubstitutor;
 import kotlin.reflect.jvm.internal.impl.types.Variance;
 import kotlin.reflect.jvm.internal.impl.utils.SmartList;
+import org.bouncycastle.asn1.eac.EACTags;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class FunctionDescriptorImpl extends DeclarationDescriptorNonRootImpl implements FunctionDescriptor {
     private List contextReceiverParameters;
     private ReceiverParameterDescriptor dispatchReceiverParameter;
@@ -751,11 +752,11 @@ public abstract class FunctionDescriptorImpl extends DeclarationDescriptorNonRoo
                 case 32:
                 case 33:
                 case 34:
-                case 36:
-                case 38:
+                case EACTags.APPLICATION_EXPIRATION_DATE /* 36 */:
+                case EACTags.CARD_EFFECTIVE_DATE /* 38 */:
                 case 40:
-                case 41:
-                case 42:
+                case EACTags.INTERCHANGE_PROFILE /* 41 */:
+                case EACTags.CURRENCY_CODE /* 42 */:
                     str = "@NotNull method %s.%s must not return null";
                     break;
                 case 10:
@@ -768,7 +769,7 @@ public abstract class FunctionDescriptorImpl extends DeclarationDescriptorNonRoo
                 case 25:
                 case 35:
                 case 37:
-                case 39:
+                case EACTags.INTERCHANGE_CONTROL /* 39 */:
                 default:
                     str = "Argument for @NotNull parameter '%s' of %s.%s must not be null";
                     break;
@@ -792,11 +793,11 @@ public abstract class FunctionDescriptorImpl extends DeclarationDescriptorNonRoo
                 case 32:
                 case 33:
                 case 34:
-                case 36:
-                case 38:
+                case EACTags.APPLICATION_EXPIRATION_DATE /* 36 */:
+                case EACTags.CARD_EFFECTIVE_DATE /* 38 */:
                 case 40:
-                case 41:
-                case 42:
+                case EACTags.INTERCHANGE_PROFILE /* 41 */:
+                case EACTags.CURRENCY_CODE /* 42 */:
                     i2 = 2;
                     break;
                 case 10:
@@ -809,7 +810,7 @@ public abstract class FunctionDescriptorImpl extends DeclarationDescriptorNonRoo
                 case 25:
                 case 35:
                 case 37:
-                case 39:
+                case EACTags.INTERCHANGE_CONTROL /* 39 */:
                 default:
                     i2 = 3;
                     break;
@@ -859,11 +860,11 @@ public abstract class FunctionDescriptorImpl extends DeclarationDescriptorNonRoo
                 case 32:
                 case 33:
                 case 34:
-                case 36:
-                case 38:
+                case EACTags.APPLICATION_EXPIRATION_DATE /* 36 */:
+                case EACTags.CARD_EFFECTIVE_DATE /* 38 */:
                 case 40:
-                case 41:
-                case 42:
+                case EACTags.INTERCHANGE_PROFILE /* 41 */:
+                case EACTags.CURRENCY_CODE /* 42 */:
                     objArr[0] = "kotlin/reflect/jvm/internal/impl/descriptors/impl/FunctionDescriptorImpl$CopyConfiguration";
                     break;
                 case 10:
@@ -892,7 +893,7 @@ public abstract class FunctionDescriptorImpl extends DeclarationDescriptorNonRoo
                 default:
                     objArr[0] = "substitution";
                     break;
-                case 39:
+                case EACTags.INTERCHANGE_CONTROL /* 39 */:
                     objArr[0] = "userDataKey";
                     break;
             }
@@ -910,7 +911,7 @@ public abstract class FunctionDescriptorImpl extends DeclarationDescriptorNonRoo
                 case 25:
                 case 35:
                 case 37:
-                case 39:
+                case EACTags.INTERCHANGE_CONTROL /* 39 */:
                 default:
                     objArr[1] = "kotlin/reflect/jvm/internal/impl/descriptors/impl/FunctionDescriptorImpl$CopyConfiguration";
                     break;
@@ -965,19 +966,19 @@ public abstract class FunctionDescriptorImpl extends DeclarationDescriptorNonRoo
                 case 34:
                     objArr[1] = "setHiddenForResolutionEverywhereBesideSupercalls";
                     break;
-                case 36:
+                case EACTags.APPLICATION_EXPIRATION_DATE /* 36 */:
                     objArr[1] = "setAdditionalAnnotations";
                     break;
-                case 38:
+                case EACTags.CARD_EFFECTIVE_DATE /* 38 */:
                     objArr[1] = "setSubstitution";
                     break;
                 case 40:
                     objArr[1] = "putUserData";
                     break;
-                case 41:
+                case EACTags.INTERCHANGE_PROFILE /* 41 */:
                     objArr[1] = "getSubstitution";
                     break;
-                case 42:
+                case EACTags.CURRENCY_CODE /* 42 */:
                     objArr[1] = "setJustForTypeSubstitution";
                     break;
             }
@@ -1003,11 +1004,11 @@ public abstract class FunctionDescriptorImpl extends DeclarationDescriptorNonRoo
                 case 32:
                 case 33:
                 case 34:
-                case 36:
-                case 38:
+                case EACTags.APPLICATION_EXPIRATION_DATE /* 36 */:
+                case EACTags.CARD_EFFECTIVE_DATE /* 38 */:
                 case 40:
-                case 41:
-                case 42:
+                case EACTags.INTERCHANGE_PROFILE /* 41 */:
+                case EACTags.CURRENCY_CODE /* 42 */:
                     break;
                 case 10:
                     objArr[2] = "setModality";
@@ -1039,7 +1040,7 @@ public abstract class FunctionDescriptorImpl extends DeclarationDescriptorNonRoo
                 case 37:
                     objArr[2] = "setSubstitution";
                     break;
-                case 39:
+                case EACTags.INTERCHANGE_CONTROL /* 39 */:
                     objArr[2] = "putUserData";
                     break;
                 default:
@@ -1066,11 +1067,11 @@ public abstract class FunctionDescriptorImpl extends DeclarationDescriptorNonRoo
                 case 32:
                 case 33:
                 case 34:
-                case 36:
-                case 38:
+                case EACTags.APPLICATION_EXPIRATION_DATE /* 36 */:
+                case EACTags.CARD_EFFECTIVE_DATE /* 38 */:
                 case 40:
-                case 41:
-                case 42:
+                case EACTags.INTERCHANGE_PROFILE /* 41 */:
+                case EACTags.CURRENCY_CODE /* 42 */:
                     throw new IllegalStateException(str2);
                 case 10:
                 case 12:
@@ -1082,7 +1083,7 @@ public abstract class FunctionDescriptorImpl extends DeclarationDescriptorNonRoo
                 case 25:
                 case 35:
                 case 37:
-                case 39:
+                case EACTags.INTERCHANGE_CONTROL /* 39 */:
                 default:
                     throw new IllegalArgumentException(str2);
             }
@@ -1474,7 +1475,6 @@ public abstract class FunctionDescriptorImpl extends DeclarationDescriptorNonRoo
                 }
             } else {
                 functionDescriptorImplCreateSubstitutedCopy.lazyOverriddenFunctionsTask = new Function0() { // from class: kotlin.reflect.jvm.internal.impl.descriptors.impl.FunctionDescriptorImpl.1
-                    @Override // kotlin.jvm.functions.Function0
                     public Collection invoke() {
                         SmartList smartList = new SmartList();
                         Iterator<? extends FunctionDescriptor> it = FunctionDescriptorImpl.this.getOverriddenDescriptors().iterator();
@@ -1555,7 +1555,6 @@ public abstract class FunctionDescriptorImpl extends DeclarationDescriptorNonRoo
             if (valueParameterDescriptor instanceof ValueParameterDescriptorImpl.WithDestructuringDeclaration) {
                 final List<VariableDescriptor> destructuringVariables = ((ValueParameterDescriptorImpl.WithDestructuringDeclaration) valueParameterDescriptor).getDestructuringVariables();
                 function0 = new Function0() { // from class: kotlin.reflect.jvm.internal.impl.descriptors.impl.FunctionDescriptorImpl.2
-                    @Override // kotlin.jvm.functions.Function0
                     public List invoke() {
                         return destructuringVariables;
                     }

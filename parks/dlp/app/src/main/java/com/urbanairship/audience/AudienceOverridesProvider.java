@@ -1,8 +1,7 @@
 package com.urbanairship.audience;
 
 import androidx.annotation.RestrictTo;
-import ch.qos.logback.core.CoreConstants;
-import com.tagcommander.lib.p193serverside.schemas.TCVideoEventPropertiesNames;
+import com.tagcommander.lib.p000serverside.schemas.TCVideoEventPropertiesNames;
 import com.urbanairship.actions.FetchDeviceInfoAction;
 import com.urbanairship.channel.AttributeMutation;
 import com.urbanairship.channel.SubscriptionListMutation;
@@ -32,8 +31,8 @@ import kotlinx.coroutines.flow.StateFlowKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000|\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0004\b\u0007\u0018\u0000 ;2\u00020\u0001:\u0002;<B\u000f\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J$\u0010 \u001a\u00020\u000b2\u0006\u0010!\u001a\u00020\n2\n\b\u0002\u0010\"\u001a\u0004\u0018\u00010\nH\u0080@¢\u0006\u0004\b#\u0010$J\u001a\u0010%\u001a\u00020\u00112\b\u0010\"\u001a\u0004\u0018\u00010\nH\u0080@¢\u0006\u0004\b&\u0010'J\u001c\u0010(\u001a\b\u0012\u0004\u0012\u00020*0)2\f\u0010+\u001a\b\u0012\u0004\u0012\u00020,0)H\u0002J\r\u0010-\u001a\u00020.H\u0000¢\u0006\u0002\b/JK\u00100\u001a\u00020.2\u0006\u0010!\u001a\u00020\n2\u0010\b\u0002\u00101\u001a\n\u0012\u0004\u0012\u000202\u0018\u00010)2\u0010\b\u0002\u00103\u001a\n\u0012\u0004\u0012\u000204\u0018\u00010)2\u0010\b\u0002\u00105\u001a\n\u0012\u0004\u0012\u00020*\u0018\u00010)H\u0000¢\u0006\u0002\b6JW\u00107\u001a\u00020.2\u0006\u0010\"\u001a\u00020\n2\u0010\b\u0002\u00101\u001a\n\u0012\u0004\u0012\u000202\u0018\u00010)2\u0010\b\u0002\u00103\u001a\n\u0012\u0004\u0012\u000204\u0018\u00010)2\u0010\b\u0002\u00105\u001a\n\u0012\u0004\u0012\u00020,\u0018\u00010)2\n\b\u0002\u00108\u001a\u0004\u0018\u000109H\u0000¢\u0006\u0002\b:R\u0014\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00070\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R(\u0010\b\u001a\u0010\u0012\u0004\u0012\u00020\n\u0012\u0004\u0012\u00020\u000b\u0018\u00010\tX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\f\u0010\r\"\u0004\b\u000e\u0010\u000fR(\u0010\u0010\u001a\u0010\u0012\u0004\u0012\u00020\n\u0012\u0004\u0012\u00020\u0011\u0018\u00010\tX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0012\u0010\r\"\u0004\b\u0013\u0010\u000fR\u0018\u0010\u0014\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00160\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R4\u0010\u0017\u001a\u001a\b\u0001\u0012\n\u0012\b\u0012\u0004\u0012\u00020\n0\u0018\u0012\u0006\u0012\u0004\u0018\u00010\u0001\u0018\u00010\tX\u0080\u000e¢\u0006\u0010\n\u0002\u0010\u001b\u001a\u0004\b\u0019\u0010\r\"\u0004\b\u001a\u0010\u000fR\u001a\u0010\u001c\u001a\b\u0012\u0004\u0012\u00020\u00070\u001dX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u001e\u0010\u001f¨\u0006="}, m1836d2 = {"Lcom/urbanairship/audience/AudienceOverridesProvider;", "", "clock", "Lcom/urbanairship/util/Clock;", "(Lcom/urbanairship/util/Clock;)V", "_updates", "Lkotlinx/coroutines/flow/MutableStateFlow;", "Lkotlin/UInt;", "pendingChannelOverridesDelegate", "Lkotlin/Function1;", "", "Lcom/urbanairship/audience/AudienceOverrides$Channel;", "getPendingChannelOverridesDelegate$urbanairship_core_release", "()Lkotlin/jvm/functions/Function1;", "setPendingChannelOverridesDelegate$urbanairship_core_release", "(Lkotlin/jvm/functions/Function1;)V", "pendingContactOverridesDelegate", "Lcom/urbanairship/audience/AudienceOverrides$Contact;", "getPendingContactOverridesDelegate$urbanairship_core_release", "setPendingContactOverridesDelegate$urbanairship_core_release", "records", "Lcom/urbanairship/util/CachedList;", "Lcom/urbanairship/audience/AudienceOverridesProvider$Record;", "stableContactIdDelegate", "Lkotlin/coroutines/Continuation;", "getStableContactIdDelegate$urbanairship_core_release", "setStableContactIdDelegate$urbanairship_core_release", "Lkotlin/jvm/functions/Function1;", "updates", "Lkotlinx/coroutines/flow/SharedFlow;", "getUpdates$urbanairship_core_release", "()Lkotlinx/coroutines/flow/SharedFlow;", "channelOverrides", "channelId", "contactId", "channelOverrides$urbanairship_core_release", "(Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "contactOverrides", "contactOverrides$urbanairship_core_release", "(Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "convertAppScopes", "", "Lcom/urbanairship/channel/SubscriptionListMutation;", "scoped", "Lcom/urbanairship/contacts/ScopedSubscriptionListMutation;", "notifyPendingChanged", "", "notifyPendingChanged$urbanairship_core_release", "recordChannelUpdate", FetchDeviceInfoAction.TAGS_KEY, "Lcom/urbanairship/channel/TagGroupsMutation;", "attributes", "Lcom/urbanairship/channel/AttributeMutation;", "subscriptions", "recordChannelUpdate$urbanairship_core_release", "recordContactUpdate", TCVideoEventPropertiesNames.TCV_CHANNEL, "Lcom/urbanairship/contacts/ContactChannelMutation;", "recordContactUpdate$urbanairship_core_release", "Companion", "Record", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
+@Metadata(d1 = {"\u0000|\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0004\b\u0007\u0018\u0000 ;2\u00020\u0001:\u0002;<B\u000f\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J$\u0010 \u001a\u00020\u000b2\u0006\u0010!\u001a\u00020\n2\n\b\u0002\u0010\"\u001a\u0004\u0018\u00010\nH\u0080@¢\u0006\u0004\b#\u0010$J\u001a\u0010%\u001a\u00020\u00112\b\u0010\"\u001a\u0004\u0018\u00010\nH\u0080@¢\u0006\u0004\b&\u0010'J\u001c\u0010(\u001a\b\u0012\u0004\u0012\u00020*0)2\f\u0010+\u001a\b\u0012\u0004\u0012\u00020,0)H\u0002J\r\u0010-\u001a\u00020.H\u0000¢\u0006\u0002\b/JK\u00100\u001a\u00020.2\u0006\u0010!\u001a\u00020\n2\u0010\b\u0002\u00101\u001a\n\u0012\u0004\u0012\u000202\u0018\u00010)2\u0010\b\u0002\u00103\u001a\n\u0012\u0004\u0012\u000204\u0018\u00010)2\u0010\b\u0002\u00105\u001a\n\u0012\u0004\u0012\u00020*\u0018\u00010)H\u0000¢\u0006\u0002\b6JW\u00107\u001a\u00020.2\u0006\u0010\"\u001a\u00020\n2\u0010\b\u0002\u00101\u001a\n\u0012\u0004\u0012\u000202\u0018\u00010)2\u0010\b\u0002\u00103\u001a\n\u0012\u0004\u0012\u000204\u0018\u00010)2\u0010\b\u0002\u00105\u001a\n\u0012\u0004\u0012\u00020,\u0018\u00010)2\n\b\u0002\u00108\u001a\u0004\u0018\u000109H\u0000¢\u0006\u0002\b:R\u0014\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00070\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R(\u0010\b\u001a\u0010\u0012\u0004\u0012\u00020\n\u0012\u0004\u0012\u00020\u000b\u0018\u00010\tX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\f\u0010\r\"\u0004\b\u000e\u0010\u000fR(\u0010\u0010\u001a\u0010\u0012\u0004\u0012\u00020\n\u0012\u0004\u0012\u00020\u0011\u0018\u00010\tX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0012\u0010\r\"\u0004\b\u0013\u0010\u000fR\u0018\u0010\u0014\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00160\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R4\u0010\u0017\u001a\u001a\b\u0001\u0012\n\u0012\b\u0012\u0004\u0012\u00020\n0\u0018\u0012\u0006\u0012\u0004\u0018\u00010\u0001\u0018\u00010\tX\u0080\u000e¢\u0006\u0010\n\u0002\u0010\u001b\u001a\u0004\b\u0019\u0010\r\"\u0004\b\u001a\u0010\u000fR\u001a\u0010\u001c\u001a\b\u0012\u0004\u0012\u00020\u00070\u001dX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u001e\u0010\u001f¨\u0006="}, d2 = {"Lcom/urbanairship/audience/AudienceOverridesProvider;", "", "clock", "Lcom/urbanairship/util/Clock;", "(Lcom/urbanairship/util/Clock;)V", "_updates", "Lkotlinx/coroutines/flow/MutableStateFlow;", "Lkotlin/UInt;", "pendingChannelOverridesDelegate", "Lkotlin/Function1;", "", "Lcom/urbanairship/audience/AudienceOverrides$Channel;", "getPendingChannelOverridesDelegate$urbanairship_core_release", "()Lkotlin/jvm/functions/Function1;", "setPendingChannelOverridesDelegate$urbanairship_core_release", "(Lkotlin/jvm/functions/Function1;)V", "pendingContactOverridesDelegate", "Lcom/urbanairship/audience/AudienceOverrides$Contact;", "getPendingContactOverridesDelegate$urbanairship_core_release", "setPendingContactOverridesDelegate$urbanairship_core_release", "records", "Lcom/urbanairship/util/CachedList;", "Lcom/urbanairship/audience/AudienceOverridesProvider$Record;", "stableContactIdDelegate", "Lkotlin/coroutines/Continuation;", "getStableContactIdDelegate$urbanairship_core_release", "setStableContactIdDelegate$urbanairship_core_release", "Lkotlin/jvm/functions/Function1;", "updates", "Lkotlinx/coroutines/flow/SharedFlow;", "getUpdates$urbanairship_core_release", "()Lkotlinx/coroutines/flow/SharedFlow;", "channelOverrides", "channelId", "contactId", "channelOverrides$urbanairship_core_release", "(Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "contactOverrides", "contactOverrides$urbanairship_core_release", "(Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "convertAppScopes", "", "Lcom/urbanairship/channel/SubscriptionListMutation;", "scoped", "Lcom/urbanairship/contacts/ScopedSubscriptionListMutation;", "notifyPendingChanged", "", "notifyPendingChanged$urbanairship_core_release", "recordChannelUpdate", FetchDeviceInfoAction.TAGS_KEY, "Lcom/urbanairship/channel/TagGroupsMutation;", "attributes", "Lcom/urbanairship/channel/AttributeMutation;", "subscriptions", "recordChannelUpdate$urbanairship_core_release", "recordContactUpdate", TCVideoEventPropertiesNames.TCV_CHANNEL, "Lcom/urbanairship/contacts/ContactChannelMutation;", "recordContactUpdate$urbanairship_core_release", "Companion", "Record", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 @SourceDebugExtension({"SMAP\nAudienceOverridesProvider.kt\nKotlin\n*S Kotlin\n*F\n+ 1 AudienceOverridesProvider.kt\ncom/urbanairship/audience/AudienceOverridesProvider\n+ 2 StateFlow.kt\nkotlinx/coroutines/flow/StateFlowKt\n+ 3 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 4 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,161:1\n230#2,5:162\n1#3:167\n1#3:178\n1603#4,9:168\n1855#4:177\n1856#4:179\n1612#4:180\n1855#4,2:181\n1855#4,2:183\n*S KotlinDebug\n*F\n+ 1 AudienceOverridesProvider.kt\ncom/urbanairship/audience/AudienceOverridesProvider\n*L\n41#1:162,5\n68#1:178\n68#1:168,9\n68#1:177\n68#1:179\n68#1:180\n87#1:181,2\n120#1:183,2\n*E\n"})
 public final class AudienceOverridesProvider {
@@ -45,25 +44,27 @@ public final class AudienceOverridesProvider {
     private Function1 stableContactIdDelegate;
     private final SharedFlow updates;
 
+    /* JADX WARN: Illegal instructions before constructor call */
     public AudienceOverridesProvider() {
-        this(null, 1, 0 == true ? 1 : 0);
+        Clock clock = null;
+        this(clock, 1, clock);
     }
 
     public AudienceOverridesProvider(@NotNull Clock clock) {
         Intrinsics.checkNotNullParameter(clock, "clock");
         this.records = new CachedList(clock);
-        MutableStateFlow MutableStateFlow = StateFlowKt.MutableStateFlow(UInt.m5311boximpl(0));
+        MutableStateFlow MutableStateFlow = StateFlowKt.MutableStateFlow(UInt.box-impl(0));
         this._updates = MutableStateFlow;
         this.updates = FlowKt.asSharedFlow(MutableStateFlow);
     }
 
     /* JADX WARN: Illegal instructions before constructor call */
-    public /* synthetic */ AudienceOverridesProvider(Clock DEFAULT_CLOCK, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public /* synthetic */ AudienceOverridesProvider(Clock clock, int i, DefaultConstructorMarker defaultConstructorMarker) {
         if ((i & 1) != 0) {
-            DEFAULT_CLOCK = Clock.DEFAULT_CLOCK;
-            Intrinsics.checkNotNullExpressionValue(DEFAULT_CLOCK, "DEFAULT_CLOCK");
+            clock = Clock.DEFAULT_CLOCK;
+            Intrinsics.checkNotNullExpressionValue(clock, "DEFAULT_CLOCK");
         }
-        this(DEFAULT_CLOCK);
+        this(clock);
     }
 
     @Nullable
@@ -103,7 +104,7 @@ public final class AudienceOverridesProvider {
         MutableStateFlow mutableStateFlow = this._updates;
         do {
             value = mutableStateFlow.getValue();
-        } while (!mutableStateFlow.compareAndSet(value, UInt.m5311boximpl(UInt.m5312constructorimpl(((UInt) value).getData() + 1))));
+        } while (!mutableStateFlow.compareAndSet(value, UInt.box-impl(UInt.constructor-impl(((UInt) value).unbox-impl() + 1))));
     }
 
     public final void recordContactUpdate$urbanairship_core_release(@NotNull String contactId, @Nullable List<? extends TagGroupsMutation> tags, @Nullable List<? extends AttributeMutation> attributes, @Nullable List<? extends ScopedSubscriptionListMutation> subscriptions, @Nullable ContactChannelMutation channel) {
@@ -519,14 +520,14 @@ public final class AudienceOverridesProvider {
         }
 
         public String toString() {
-            return "Record(identifier=" + this.identifier + ", overrides=" + this.overrides + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "Record(identifier=" + this.identifier + ", overrides=" + this.overrides + ')';
         }
 
-        public Record(String identifier, AudienceOverrides overrides) {
-            Intrinsics.checkNotNullParameter(identifier, "identifier");
-            Intrinsics.checkNotNullParameter(overrides, "overrides");
-            this.identifier = identifier;
-            this.overrides = overrides;
+        public Record(String str, AudienceOverrides audienceOverrides) {
+            Intrinsics.checkNotNullParameter(str, "identifier");
+            Intrinsics.checkNotNullParameter(audienceOverrides, "overrides");
+            this.identifier = str;
+            this.overrides = audienceOverrides;
         }
 
         public final String getIdentifier() {

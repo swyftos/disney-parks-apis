@@ -10,9 +10,10 @@ import androidx.activity.BackEventCompat;
 import androidx.annotation.DoNotInline;
 import androidx.annotation.NonNull;
 import androidx.annotation.RestrictTo;
+import androidx.appcompat.app.AppCompatDelegateImpl$Api33Impl$;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public final class MaterialBackOrchestrator {
     private final BackCallbackDelegate backCallbackDelegate;
@@ -80,22 +81,26 @@ public final class MaterialBackOrchestrator {
         @Override // com.google.android.material.motion.MaterialBackOrchestrator.Api33BackCallbackDelegate
         OnBackInvokedCallback createOnBackInvokedCallback(final MaterialBackHandler materialBackHandler) {
             return new OnBackAnimationCallback() { // from class: com.google.android.material.motion.MaterialBackOrchestrator.Api34BackCallbackDelegate.1
+                @Override // android.window.OnBackAnimationCallback
                 public void onBackStarted(BackEvent backEvent) {
                     if (Api34BackCallbackDelegate.this.isListeningForBackCallbacks()) {
                         materialBackHandler.startBackProgress(new BackEventCompat(backEvent));
                     }
                 }
 
+                @Override // android.window.OnBackAnimationCallback
                 public void onBackProgressed(BackEvent backEvent) {
                     if (Api34BackCallbackDelegate.this.isListeningForBackCallbacks()) {
                         materialBackHandler.updateBackProgress(new BackEventCompat(backEvent));
                     }
                 }
 
+                @Override // android.window.OnBackInvokedCallback
                 public void onBackInvoked() {
                     materialBackHandler.handleBackInvoked();
                 }
 
+                @Override // android.window.OnBackAnimationCallback
                 public void onBackCancelled() {
                     if (Api34BackCallbackDelegate.this.isListeningForBackCallbacks()) {
                         materialBackHandler.cancelBackProgress();
@@ -122,7 +127,7 @@ public final class MaterialBackOrchestrator {
             if (this.onBackInvokedCallback == null && (onBackInvokedDispatcherFindOnBackInvokedDispatcher = view.findOnBackInvokedDispatcher()) != null) {
                 OnBackInvokedCallback onBackInvokedCallbackCreateOnBackInvokedCallback = createOnBackInvokedCallback(materialBackHandler);
                 this.onBackInvokedCallback = onBackInvokedCallbackCreateOnBackInvokedCallback;
-                onBackInvokedDispatcherFindOnBackInvokedDispatcher.registerOnBackInvokedCallback(z ? 1000000 : 0, onBackInvokedCallbackCreateOnBackInvokedCallback);
+                AppCompatDelegateImpl$Api33Impl$.ExternalSyntheticApiModelOutline4.m(onBackInvokedDispatcherFindOnBackInvokedDispatcher, z ? 1000000 : 0, onBackInvokedCallbackCreateOnBackInvokedCallback);
             }
         }
 
@@ -133,13 +138,14 @@ public final class MaterialBackOrchestrator {
             if (onBackInvokedDispatcherFindOnBackInvokedDispatcher == null) {
                 return;
             }
-            onBackInvokedDispatcherFindOnBackInvokedDispatcher.unregisterOnBackInvokedCallback(this.onBackInvokedCallback);
+            AppCompatDelegateImpl$Api33Impl$.ExternalSyntheticApiModelOutline2.m(onBackInvokedDispatcherFindOnBackInvokedDispatcher, this.onBackInvokedCallback);
             this.onBackInvokedCallback = null;
         }
 
         OnBackInvokedCallback createOnBackInvokedCallback(final MaterialBackHandler materialBackHandler) {
             Objects.requireNonNull(materialBackHandler);
             return new OnBackInvokedCallback() { // from class: com.google.android.material.motion.MaterialBackOrchestrator$Api33BackCallbackDelegate$$ExternalSyntheticLambda1
+                @Override // android.window.OnBackInvokedCallback
                 public final void onBackInvoked() {
                     materialBackHandler.handleBackInvoked();
                 }

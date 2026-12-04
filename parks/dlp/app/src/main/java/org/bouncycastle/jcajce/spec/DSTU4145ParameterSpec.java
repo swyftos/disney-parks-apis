@@ -1,12 +1,12 @@
 package org.bouncycastle.jcajce.spec;
 
 import java.security.spec.ECParameterSpec;
-import org.bouncycastle.asn1.p171ua.DSTU4145Params;
+import org.bouncycastle.asn1.ua.DSTU4145Params;
 import org.bouncycastle.crypto.params.ECDomainParameters;
 import org.bouncycastle.jcajce.provider.asymmetric.util.EC5Util;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class DSTU4145ParameterSpec extends ECParameterSpec {
     private final byte[] dke;
     private final ECDomainParameters parameters;

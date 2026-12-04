@@ -14,7 +14,7 @@ import androidx.work.NetworkType;
 import androidx.work.impl.model.WorkSpec;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class SystemJobInfoConverter {
     private static final String TAG = Logger.tagWithPrefix("SystemJobInfoConverter");
     private final Clock mClock;
@@ -74,8 +74,8 @@ class SystemJobInfoConverter {
         }
     }
 
-    /* JADX INFO: renamed from: androidx.work.impl.background.systemjob.SystemJobInfoConverter$1 */
-    static /* synthetic */ class C16321 {
+    /* JADX INFO: renamed from: androidx.work.impl.background.systemjob.SystemJobInfoConverter$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$androidx$work$NetworkType;
 
         static {
@@ -105,7 +105,7 @@ class SystemJobInfoConverter {
     }
 
     static int convertNetworkType(NetworkType networkType) {
-        int i = C16321.$SwitchMap$androidx$work$NetworkType[networkType.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$androidx$work$NetworkType[networkType.ordinal()];
         if (i == 1) {
             return 0;
         }

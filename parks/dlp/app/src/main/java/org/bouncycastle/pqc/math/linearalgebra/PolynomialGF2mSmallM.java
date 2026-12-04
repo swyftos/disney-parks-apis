@@ -1,9 +1,8 @@
 package org.bouncycastle.pqc.math.linearalgebra;
 
 import java.security.SecureRandom;
-import org.slf4j.Marker;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class PolynomialGF2mSmallM {
     public static final char RANDOM_IRREDUCIBLE_POLYNOMIAL = 'I';
     private int[] coefficients;
@@ -554,7 +553,7 @@ public class PolynomialGF2mSmallM {
     public String toString() {
         String str = " Polynomial over " + this.field.toString() + ": \n";
         for (int i = 0; i < this.coefficients.length; i++) {
-            str = str + this.field.elementToStr(this.coefficients[i]) + "Y^" + i + Marker.ANY_NON_NULL_MARKER;
+            str = str + this.field.elementToStr(this.coefficients[i]) + "Y^" + i + "+";
         }
         return str + ";";
     }

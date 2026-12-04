@@ -1,10 +1,10 @@
 package com.github.penfeizhou.animation.gif.decode;
 
-import com.github.penfeizhou.animation.gif.p031io.GifReader;
-import com.google.common.base.Ascii;
+import com.fasterxml.jackson.dataformat.cbor.CBORConstants;
+import com.github.penfeizhou.animation.gif.io.GifReader;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class ImageDescriptor implements Block {
     private byte flag;
     public int frameHeight;
@@ -32,14 +32,14 @@ public class ImageDescriptor implements Block {
             this.localColorTable = colorTable;
             colorTable.receive(gifReader);
         }
-        this.lzwMinimumCodeSize = gifReader.peek() & 255;
+        this.lzwMinimumCodeSize = gifReader.peek() & CBORConstants.BYTE_BREAK;
         this.imageDataOffset = gifReader.position();
         while (true) {
             byte bPeek = gifReader.peek();
             if (bPeek == 0) {
                 return;
             } else {
-                gifReader.skip(bPeek & 255);
+                gifReader.skip(bPeek & CBORConstants.BYTE_BREAK);
             }
         }
     }
@@ -57,6 +57,6 @@ public class ImageDescriptor implements Block {
     }
 
     public int localColorTableSize() {
-        return 2 << (this.flag & Ascii.f3531SI);
+        return 2 << (this.flag & 15);
     }
 }

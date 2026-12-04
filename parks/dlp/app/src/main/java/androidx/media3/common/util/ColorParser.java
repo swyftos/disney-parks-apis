@@ -4,13 +4,15 @@ import android.graphics.Color;
 import android.text.TextUtils;
 import androidx.annotation.ColorInt;
 import androidx.core.internal.view.SupportMenu;
+import androidx.core.view.InputDeviceCompat;
+import androidx.core.view.ViewCompat;
 import com.google.common.base.Ascii;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class ColorParser {
     private static final Map COLOR_MAP;
@@ -28,7 +30,7 @@ public final class ColorParser {
         map.put("azure", -983041);
         map.put("beige", -657956);
         map.put("bisque", -6972);
-        map.put("black", -16777216);
+        map.put("black", Integer.valueOf(ViewCompat.MEASURED_STATE_MASK));
         map.put("blanchedalmond", -5171);
         map.put("blue", -16776961);
         map.put("blueviolet", -7722014);
@@ -168,7 +170,7 @@ public final class ColorParser {
         map.put("wheat", -663885);
         map.put("white", -1);
         map.put("whitesmoke", -657931);
-        map.put("yellow", -256);
+        map.put("yellow", Integer.valueOf(InputDeviceCompat.SOURCE_ANY));
         map.put("yellowgreen", -6632142);
     }
 

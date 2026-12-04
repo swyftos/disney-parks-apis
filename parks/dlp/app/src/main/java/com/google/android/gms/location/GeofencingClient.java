@@ -8,7 +8,7 @@ import com.google.android.gms.common.api.HasApiKey;
 import com.google.android.gms.tasks.Task;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public interface GeofencingClient extends HasApiKey<Api.ApiOptions.NoOptions> {
     @NonNull
     @RequiresPermission("android.permission.ACCESS_FINE_LOCATION")

@@ -21,7 +21,7 @@ import java.util.Iterator;
 import java.util.Objects;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @ReactModule(name = NativeReanimatedModuleSpec.NAME)
 public class ReanimatedModule extends NativeReanimatedModuleSpec implements LifecycleEventListener, UIManagerModuleListener, UIManagerListener {
 
@@ -43,19 +43,15 @@ public class ReanimatedModule extends NativeReanimatedModuleSpec implements Life
     public void addListener(String str) {
     }
 
-    @Override // com.facebook.react.bridge.UIManagerListener
     public void didDispatchMountItems(@NonNull UIManager uIManager) {
     }
 
-    @Override // com.facebook.react.bridge.UIManagerListener
     public void didMountItems(@NonNull UIManager uIManager) {
     }
 
-    @Override // com.facebook.react.bridge.UIManagerListener
     public void didScheduleMountItems(@NonNull UIManager uIManager) {
     }
 
-    @Override // com.facebook.react.bridge.LifecycleEventListener
     public void onHostDestroy() {
     }
 
@@ -63,11 +59,9 @@ public class ReanimatedModule extends NativeReanimatedModuleSpec implements Life
     public void removeListeners(Integer num) {
     }
 
-    @Override // com.facebook.react.bridge.UIManagerListener
     public void willMountItems(@NonNull UIManager uIManager) {
     }
 
-    @Override // com.facebook.react.bridge.UIManagerListener
     public void willDispatchViewUpdates(@NonNull UIManager uIManager) {
         if (this.mOperations.isEmpty()) {
             return;
@@ -76,7 +70,6 @@ public class ReanimatedModule extends NativeReanimatedModuleSpec implements Life
         this.mOperations = new ArrayList<>();
         if (uIManager instanceof FabricUIManager) {
             ((FabricUIManager) uIManager).addUIBlock(new UIBlock() { // from class: com.swmansion.reanimated.ReanimatedModule$$ExternalSyntheticLambda0
-                @Override // com.facebook.react.fabric.interop.UIBlock
                 public final void execute(UIBlockViewResolver uIBlockViewResolver) {
                     this.f$0.lambda$willDispatchViewUpdates$0(arrayList, uIBlockViewResolver);
                 }
@@ -104,19 +97,18 @@ public class ReanimatedModule extends NativeReanimatedModuleSpec implements Life
                 ReanimatedModule.lambda$new$1();
             }
         };
-        this.mWorkletsModule = (WorkletsModule) reactApplicationContext.getNativeModule(WorkletsModule.class);
+        this.mWorkletsModule = reactApplicationContext.getNativeModule(WorkletsModule.class);
     }
 
     public WorkletsModule getWorkletsModule() {
         return this.mWorkletsModule;
     }
 
-    @Override // com.facebook.react.bridge.BaseJavaModule, com.facebook.react.bridge.NativeModule, com.facebook.react.turbomodule.core.interfaces.TurboModule
     public void initialize() {
         final ReactApplicationContext reactApplicationContext = getReactApplicationContext();
-        final UIManager fabricUIManager = reactApplicationContext.getFabricUIManager();
+        final FabricUIManager fabricUIManager = reactApplicationContext.getFabricUIManager();
         if (fabricUIManager instanceof FabricUIManager) {
-            ((FabricUIManager) fabricUIManager).addUIManagerEventListener(this);
+            fabricUIManager.addUIManagerEventListener(this);
             this.mUnsubscribe = Utils.combineRunnables(this.mUnsubscribe, new Runnable() { // from class: com.swmansion.reanimated.ReanimatedModule$$ExternalSyntheticLambda3
                 @Override // java.lang.Runnable
                 public final void run() {
@@ -149,7 +141,6 @@ public class ReanimatedModule extends NativeReanimatedModuleSpec implements Life
         reactApplicationContext.removeLifecycleEventListener(this);
     }
 
-    @Override // com.facebook.react.bridge.LifecycleEventListener
     public void onHostPause() {
         NodesManager nodesManager = this.mNodesManager;
         if (nodesManager != null) {
@@ -157,7 +148,6 @@ public class ReanimatedModule extends NativeReanimatedModuleSpec implements Life
         }
     }
 
-    @Override // com.facebook.react.bridge.LifecycleEventListener
     public void onHostResume() {
         NodesManager nodesManager = this.mNodesManager;
         if (nodesManager != null) {
@@ -165,7 +155,6 @@ public class ReanimatedModule extends NativeReanimatedModuleSpec implements Life
         }
     }
 
-    @Override // com.facebook.react.uimanager.UIManagerModuleListener
     public void willDispatchViewUpdates(UIManagerModule uIManagerModule) {
         if (this.mOperations.isEmpty()) {
             return;
@@ -173,7 +162,6 @@ public class ReanimatedModule extends NativeReanimatedModuleSpec implements Life
         final ArrayList<UIThreadOperation> arrayList = this.mOperations;
         this.mOperations = new ArrayList<>();
         uIManagerModule.addUIBlock(new com.facebook.react.uimanager.UIBlock() { // from class: com.swmansion.reanimated.ReanimatedModule$$ExternalSyntheticLambda1
-            @Override // com.facebook.react.uimanager.UIBlock
             public final void execute(NativeViewHierarchyManager nativeViewHierarchyManager) {
                 this.f$0.lambda$willDispatchViewUpdates$5(arrayList, nativeViewHierarchyManager);
             }
@@ -211,9 +199,8 @@ public class ReanimatedModule extends NativeReanimatedModuleSpec implements Life
         return false;
     }
 
-    @Override // com.facebook.react.bridge.BaseJavaModule, com.facebook.react.bridge.NativeModule, com.facebook.react.turbomodule.core.interfaces.TurboModule
     public void invalidate() {
-        super.invalidate();
+        super/*com.facebook.react.bridge.BaseJavaModule*/.invalidate();
         NodesManager nodesManager = this.mNodesManager;
         if (nodesManager != null) {
             nodesManager.invalidate();

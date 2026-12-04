@@ -6,10 +6,10 @@ import com.airbnb.lottie.model.animatable.AnimatableFloatValue;
 import com.airbnb.lottie.parser.moshi.JsonReader;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class DropShadowEffectParser {
-    private static final JsonReader.Options DROP_SHADOW_EFFECT_NAMES = JsonReader.Options.m434of("ef");
-    private static final JsonReader.Options INNER_EFFECT_NAMES = JsonReader.Options.m434of("nm", "v");
+    private static final JsonReader.Options DROP_SHADOW_EFFECT_NAMES = JsonReader.Options.of("ef");
+    private static final JsonReader.Options INNER_EFFECT_NAMES = JsonReader.Options.of("nm", "v");
     private AnimatableColorValue color;
     private AnimatableFloatValue direction;
     private AnimatableFloatValue distance;

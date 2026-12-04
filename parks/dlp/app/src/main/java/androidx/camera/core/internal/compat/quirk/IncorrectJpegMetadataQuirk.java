@@ -10,7 +10,7 @@ import java.util.HashSet;
 import java.util.Locale;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class IncorrectJpegMetadataQuirk implements Quirk {
     private static final Set SAMSUNG_DEVICES = new HashSet(Arrays.asList("A24", "BEYOND0", "BEYOND2"));
 

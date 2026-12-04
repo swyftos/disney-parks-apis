@@ -14,7 +14,7 @@ import kotlinx.coroutines.channels.ProduceKt;
 import kotlinx.coroutines.channels.ProducerScope;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class PipHintTrackerKt$trackPipAnimationHintView$flow$1 extends SuspendLambda implements Function2 {
     final /* synthetic */ View $view;
     private /* synthetic */ Object L$0;
@@ -26,21 +26,18 @@ final class PipHintTrackerKt$trackPipAnimationHintView$flow$1 extends SuspendLam
         this.$view = view;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Continuation create(Object obj, Continuation continuation) {
         PipHintTrackerKt$trackPipAnimationHintView$flow$1 pipHintTrackerKt$trackPipAnimationHintView$flow$1 = new PipHintTrackerKt$trackPipAnimationHintView$flow$1(this.$view, continuation);
         pipHintTrackerKt$trackPipAnimationHintView$flow$1.L$0 = obj;
         return pipHintTrackerKt$trackPipAnimationHintView$flow$1;
     }
 
-    @Override // kotlin.jvm.functions.Function2
     public final Object invoke(ProducerScope producerScope, Continuation continuation) {
-        return ((PipHintTrackerKt$trackPipAnimationHintView$flow$1) create(producerScope, continuation)).invokeSuspend(Unit.INSTANCE);
+        return create(producerScope, continuation).invokeSuspend(Unit.INSTANCE);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r3v1, types: [android.view.View$OnAttachStateChangeListener, androidx.activity.PipHintTrackerKt$trackPipAnimationHintView$flow$1$attachStateChangeListener$1] */
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
@@ -65,7 +62,7 @@ final class PipHintTrackerKt$trackPipAnimationHintView$flow$1 extends SuspendLam
                 @Override // android.view.View.OnAttachStateChangeListener
                 public void onViewAttachedToWindow(@NotNull View v) {
                     Intrinsics.checkNotNullParameter(v, "v");
-                    producerScope.mo5925trySendJP2dKIU(PipHintTrackerKt.trackPipAnimationHintView$positionInWindow(view2));
+                    producerScope.trySend-JP2dKIU(PipHintTrackerKt.trackPipAnimationHintView$positionInWindow(view2));
                     view2.getViewTreeObserver().addOnScrollChangedListener(onScrollChangedListener);
                     view2.addOnLayoutChangeListener(onLayoutChangeListener);
                 }
@@ -78,7 +75,7 @@ final class PipHintTrackerKt$trackPipAnimationHintView$flow$1 extends SuspendLam
                 }
             };
             if (this.$view.isAttachedToWindow()) {
-                producerScope.mo5925trySendJP2dKIU(PipHintTrackerKt.trackPipAnimationHintView$positionInWindow(this.$view));
+                producerScope.trySend-JP2dKIU(PipHintTrackerKt.trackPipAnimationHintView$positionInWindow(this.$view));
                 this.$view.getViewTreeObserver().addOnScrollChangedListener(onScrollChangedListener);
                 this.$view.addOnLayoutChangeListener(onLayoutChangeListener);
             }
@@ -90,14 +87,13 @@ final class PipHintTrackerKt$trackPipAnimationHintView$flow$1 extends SuspendLam
                     super(0);
                 }
 
-                @Override // kotlin.jvm.functions.Function0
                 public /* bridge */ /* synthetic */ Object invoke() {
-                    m2176invoke();
+                    m22invoke();
                     return Unit.INSTANCE;
                 }
 
                 /* JADX INFO: renamed from: invoke, reason: collision with other method in class */
-                public final void m2176invoke() {
+                public final void m22invoke() {
                     view3.getViewTreeObserver().removeOnScrollChangedListener(onScrollChangedListener);
                     view3.removeOnLayoutChangeListener(onLayoutChangeListener);
                     view3.removeOnAttachStateChangeListener(r3);
@@ -117,16 +113,16 @@ final class PipHintTrackerKt$trackPipAnimationHintView$flow$1 extends SuspendLam
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void invokeSuspend$lambda$0(ProducerScope producerScope, View v, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+    public static final void invokeSuspend$lambda$0(ProducerScope producerScope, View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
         if (i == i5 && i3 == i7 && i2 == i6 && i4 == i8) {
             return;
         }
-        Intrinsics.checkNotNullExpressionValue(v, "v");
-        producerScope.mo5925trySendJP2dKIU(PipHintTrackerKt.trackPipAnimationHintView$positionInWindow(v));
+        Intrinsics.checkNotNullExpressionValue(view, "v");
+        producerScope.trySend-JP2dKIU(PipHintTrackerKt.trackPipAnimationHintView$positionInWindow(view));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public static final void invokeSuspend$lambda$1(ProducerScope producerScope, View view) {
-        producerScope.mo5925trySendJP2dKIU(PipHintTrackerKt.trackPipAnimationHintView$positionInWindow(view));
+        producerScope.trySend-JP2dKIU(PipHintTrackerKt.trackPipAnimationHintView$positionInWindow(view));
     }
 }

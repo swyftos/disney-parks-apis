@@ -8,7 +8,7 @@ import androidx.test.internal.util.Checks;
 import java.util.Objects;
 import java.util.concurrent.Callable;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @VisibleForTesting
 public abstract class RequestPermissionCallable implements Callable<Result> {
     private final String permission;

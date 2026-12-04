@@ -9,7 +9,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.junit.runners.model.FrameworkMethod;
 import org.junit.runners.model.Statement;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class UiThreadStatement extends Statement {
     private final Statement base;
     private final boolean runOnUiThread;
@@ -23,7 +23,6 @@ public class UiThreadStatement extends Statement {
         return this.runOnUiThread;
     }
 
-    @Override // org.junit.runners.model.Statement
     public void evaluate() throws Throwable {
         if (this.runOnUiThread) {
             final AtomicReference atomicReference = new AtomicReference();
@@ -59,7 +58,7 @@ public class UiThreadStatement extends Statement {
     }
 
     private static boolean classHasAnnotation(FrameworkMethod frameworkMethod, Class cls) {
-        Class<?> declaringClass = frameworkMethod.getDeclaringClass();
+        Class declaringClass = frameworkMethod.getDeclaringClass();
         for (Class<?> cls2 : declaringClass.getInterfaces()) {
             if (cls2.isAnnotationPresent(cls)) {
                 return true;

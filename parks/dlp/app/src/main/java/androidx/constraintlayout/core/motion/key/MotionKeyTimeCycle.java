@@ -5,13 +5,11 @@ import androidx.constraintlayout.core.motion.utils.SplineSet;
 import androidx.constraintlayout.core.motion.utils.TimeCycleSplineSet;
 import androidx.constraintlayout.core.motion.utils.TypedValues;
 import androidx.constraintlayout.core.motion.utils.Utils;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.google.common.base.Ascii;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class MotionKeyTimeCycle extends MotionKey {
     public static final int KEY_TYPE = 3;
     private String mTransitionEasing;
@@ -31,7 +29,7 @@ public class MotionKeyTimeCycle extends MotionKey {
     private int mWaveShape = 0;
     private String mCustomWaveShape = null;
     private float mWavePeriod = Float.NaN;
-    private float mWaveOffset = BitmapDescriptorFactory.HUE_RED;
+    private float mWaveOffset = 0.0f;
 
     @Override // androidx.constraintlayout.core.motion.key.MotionKey
     public void addValues(HashMap<String, SplineSet> map) {
@@ -42,7 +40,6 @@ public class MotionKeyTimeCycle extends MotionKey {
         this.mCustom = new HashMap<>();
     }
 
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
     public void addTimeValues(HashMap<String, TimeCycleSplineSet> map) {
         for (String str : map.keySet()) {
             TimeCycleSplineSet timeCycleSplineSet = map.get(str);
@@ -53,128 +50,101 @@ public class MotionKeyTimeCycle extends MotionKey {
                         ((TimeCycleSplineSet.CustomVarSet) timeCycleSplineSet).setPoint(this.mFramePosition, customVariable, this.mWavePeriod, this.mWaveShape, this.mWaveOffset);
                     }
                 } else {
-                    byte b = -1;
-                    switch (str.hashCode()) {
-                        case -1249320806:
-                            if (str.equals("rotationX")) {
-                                b = 0;
-                            }
-                            break;
-                        case -1249320805:
-                            if (str.equals("rotationY")) {
-                                b = 1;
-                            }
-                            break;
-                        case -1249320804:
-                            if (str.equals("rotationZ")) {
-                                b = 2;
-                            }
-                            break;
-                        case -1225497657:
-                            if (str.equals("translationX")) {
-                                b = 3;
-                            }
-                            break;
-                        case -1225497656:
-                            if (str.equals("translationY")) {
-                                b = 4;
-                            }
-                            break;
-                        case -1225497655:
-                            if (str.equals("translationZ")) {
-                                b = 5;
-                            }
-                            break;
-                        case -1001078227:
-                            if (str.equals("progress")) {
-                                b = 6;
-                            }
-                            break;
-                        case -908189618:
-                            if (str.equals("scaleX")) {
-                                b = 7;
-                            }
-                            break;
-                        case -908189617:
-                            if (str.equals("scaleY")) {
-                                b = 8;
-                            }
-                            break;
-                        case -4379043:
-                            if (str.equals("elevation")) {
-                                b = 9;
-                            }
-                            break;
-                        case 92909918:
-                            if (str.equals("alpha")) {
-                                b = 10;
-                            }
-                            break;
-                        case 803192288:
-                            if (str.equals("pathRotate")) {
-                                b = Ascii.f3535VT;
-                            }
-                            break;
-                    }
-                    switch (b) {
-                        case 0:
-                            if (!Float.isNaN(this.mRotationX)) {
+                    switch (str) {
+                        case "rotationX":
+                            if (Float.isNaN(this.mRotationX)) {
+                                break;
+                            } else {
                                 timeCycleSplineSet.setPoint(this.mFramePosition, this.mRotationX, this.mWavePeriod, this.mWaveShape, this.mWaveOffset);
+                                break;
                             }
                             break;
-                        case 1:
-                            if (!Float.isNaN(this.mRotationY)) {
+                        case "rotationY":
+                            if (Float.isNaN(this.mRotationY)) {
+                                break;
+                            } else {
                                 timeCycleSplineSet.setPoint(this.mFramePosition, this.mRotationY, this.mWavePeriod, this.mWaveShape, this.mWaveOffset);
+                                break;
                             }
                             break;
-                        case 2:
-                            if (!Float.isNaN(this.mRotation)) {
+                        case "rotationZ":
+                            if (Float.isNaN(this.mRotation)) {
+                                break;
+                            } else {
                                 timeCycleSplineSet.setPoint(this.mFramePosition, this.mRotation, this.mWavePeriod, this.mWaveShape, this.mWaveOffset);
+                                break;
                             }
                             break;
-                        case 3:
-                            if (!Float.isNaN(this.mTranslationX)) {
+                        case "translationX":
+                            if (Float.isNaN(this.mTranslationX)) {
+                                break;
+                            } else {
                                 timeCycleSplineSet.setPoint(this.mFramePosition, this.mTranslationX, this.mWavePeriod, this.mWaveShape, this.mWaveOffset);
+                                break;
                             }
                             break;
-                        case 4:
-                            if (!Float.isNaN(this.mTranslationY)) {
+                        case "translationY":
+                            if (Float.isNaN(this.mTranslationY)) {
+                                break;
+                            } else {
                                 timeCycleSplineSet.setPoint(this.mFramePosition, this.mTranslationY, this.mWavePeriod, this.mWaveShape, this.mWaveOffset);
+                                break;
                             }
                             break;
-                        case 5:
-                            if (!Float.isNaN(this.mTranslationZ)) {
+                        case "translationZ":
+                            if (Float.isNaN(this.mTranslationZ)) {
+                                break;
+                            } else {
                                 timeCycleSplineSet.setPoint(this.mFramePosition, this.mTranslationZ, this.mWavePeriod, this.mWaveShape, this.mWaveOffset);
+                                break;
                             }
                             break;
-                        case 6:
-                            if (!Float.isNaN(this.mProgress)) {
+                        case "progress":
+                            if (Float.isNaN(this.mProgress)) {
+                                break;
+                            } else {
                                 timeCycleSplineSet.setPoint(this.mFramePosition, this.mProgress, this.mWavePeriod, this.mWaveShape, this.mWaveOffset);
+                                break;
                             }
                             break;
-                        case 7:
-                            if (!Float.isNaN(this.mScaleX)) {
+                        case "scaleX":
+                            if (Float.isNaN(this.mScaleX)) {
+                                break;
+                            } else {
                                 timeCycleSplineSet.setPoint(this.mFramePosition, this.mScaleX, this.mWavePeriod, this.mWaveShape, this.mWaveOffset);
+                                break;
                             }
                             break;
-                        case 8:
-                            if (!Float.isNaN(this.mScaleY)) {
+                        case "scaleY":
+                            if (Float.isNaN(this.mScaleY)) {
+                                break;
+                            } else {
                                 timeCycleSplineSet.setPoint(this.mFramePosition, this.mScaleY, this.mWavePeriod, this.mWaveShape, this.mWaveOffset);
+                                break;
                             }
                             break;
-                        case 9:
-                            if (!Float.isNaN(this.mTranslationZ)) {
+                        case "elevation":
+                            if (Float.isNaN(this.mTranslationZ)) {
+                                break;
+                            } else {
                                 timeCycleSplineSet.setPoint(this.mFramePosition, this.mTranslationZ, this.mWavePeriod, this.mWaveShape, this.mWaveOffset);
+                                break;
                             }
                             break;
-                        case 10:
-                            if (!Float.isNaN(this.mAlpha)) {
+                        case "alpha":
+                            if (Float.isNaN(this.mAlpha)) {
+                                break;
+                            } else {
                                 timeCycleSplineSet.setPoint(this.mFramePosition, this.mAlpha, this.mWavePeriod, this.mWaveShape, this.mWaveOffset);
+                                break;
                             }
                             break;
-                        case 11:
-                            if (!Float.isNaN(this.mTransitionPathRotate)) {
+                        case "pathRotate":
+                            if (Float.isNaN(this.mTransitionPathRotate)) {
+                                break;
+                            } else {
                                 timeCycleSplineSet.setPoint(this.mFramePosition, this.mTransitionPathRotate, this.mWavePeriod, this.mWaveShape, this.mWaveOffset);
+                                break;
                             }
                             break;
                         default:
@@ -346,7 +316,7 @@ public class MotionKeyTimeCycle extends MotionKey {
 
     @Override // androidx.constraintlayout.core.motion.key.MotionKey
     /* JADX INFO: renamed from: clone */
-    public MotionKey mo2362clone() {
+    public MotionKey mo215clone() {
         return new MotionKeyTimeCycle().copy((MotionKey) this);
     }
 

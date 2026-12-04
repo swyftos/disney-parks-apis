@@ -5,9 +5,8 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
-import org.apache.commons.lang3.SystemProperties;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final class BoltsExecutors {
     private static final BoltsExecutors INSTANCE = new BoltsExecutors();
     private final ExecutorService background;
@@ -15,7 +14,7 @@ final class BoltsExecutors {
     private final ScheduledExecutorService scheduled;
 
     private static boolean isAndroidRuntime() {
-        String property = System.getProperty(SystemProperties.JAVA_RUNTIME_NAME);
+        String property = System.getProperty("java.runtime.name");
         if (property == null) {
             return false;
         }

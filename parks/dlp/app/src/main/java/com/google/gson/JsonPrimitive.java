@@ -6,7 +6,7 @@ import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class JsonPrimitive extends JsonElement {
     private final Object value;
 
@@ -30,9 +30,9 @@ public final class JsonPrimitive extends JsonElement {
         this.value = str;
     }
 
-    public JsonPrimitive(Character ch2) {
-        Objects.requireNonNull(ch2);
-        this.value = ch2.toString();
+    public JsonPrimitive(Character ch) {
+        Objects.requireNonNull(ch);
+        this.value = ch.toString();
     }
 
     public boolean isBoolean() {

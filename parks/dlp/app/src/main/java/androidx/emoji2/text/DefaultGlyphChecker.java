@@ -3,7 +3,7 @@ package androidx.emoji2.text;
 import android.text.TextPaint;
 import androidx.core.graphics.PaintCompat;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class DefaultGlyphChecker implements EmojiCompat.GlyphChecker {
     private static final ThreadLocal sStringBuilder = new ThreadLocal();
     private final TextPaint mTextPaint;

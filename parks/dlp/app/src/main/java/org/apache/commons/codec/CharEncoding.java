@@ -1,6 +1,6 @@
 package org.apache.commons.codec;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class CharEncoding {
     public static final String ISO_8859_1 = "ISO-8859-1";
     public static final String US_ASCII = "US-ASCII";

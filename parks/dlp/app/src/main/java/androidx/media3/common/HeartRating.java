@@ -7,7 +7,7 @@ import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
 import com.google.common.base.Objects;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class HeartRating extends Rating {
     private final boolean isHeart;
     private final boolean rated;
@@ -34,7 +34,7 @@ public final class HeartRating extends Rating {
     }
 
     public int hashCode() {
-        return Objects.hashCode(Boolean.valueOf(this.rated), Boolean.valueOf(this.isHeart));
+        return Objects.hashCode(new Object[]{Boolean.valueOf(this.rated), Boolean.valueOf(this.isHeart)});
     }
 
     public boolean equals(@Nullable Object obj) {

@@ -14,10 +14,9 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.Px;
 import androidx.core.view.ViewCompat;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class ViewDragHelper {
     public static final int DIRECTION_ALL = 3;
     public static final int DIRECTION_HORIZONTAL = 1;
@@ -313,10 +312,10 @@ public class ViewDragHelper {
     private float clampMag(float f, float f2, float f3) {
         float fAbs = Math.abs(f);
         if (fAbs < f2) {
-            return BitmapDescriptorFactory.HUE_RED;
+            return 0.0f;
         }
         if (fAbs > f3) {
-            return f > BitmapDescriptorFactory.HUE_RED ? f3 : -f3;
+            return f > 0.0f ? f3 : -f3;
         }
         return f;
     }
@@ -378,10 +377,10 @@ public class ViewDragHelper {
         if (fArr == null) {
             return;
         }
-        Arrays.fill(fArr, BitmapDescriptorFactory.HUE_RED);
-        Arrays.fill(this.mInitialMotionY, BitmapDescriptorFactory.HUE_RED);
-        Arrays.fill(this.mLastMotionX, BitmapDescriptorFactory.HUE_RED);
-        Arrays.fill(this.mLastMotionY, BitmapDescriptorFactory.HUE_RED);
+        Arrays.fill(fArr, 0.0f);
+        Arrays.fill(this.mInitialMotionY, 0.0f);
+        Arrays.fill(this.mLastMotionX, 0.0f);
+        Arrays.fill(this.mLastMotionY, 0.0f);
         Arrays.fill(this.mInitialEdgesTouched, 0);
         Arrays.fill(this.mEdgeDragsInProgress, 0);
         Arrays.fill(this.mEdgeDragsLocked, 0);
@@ -680,7 +679,7 @@ public class ViewDragHelper {
         }
         if (actionMasked == 3) {
             if (this.mDragState == 1) {
-                dispatchViewReleased(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED);
+                dispatchViewReleased(0.0f, 0.0f);
             }
             cancel();
             return;

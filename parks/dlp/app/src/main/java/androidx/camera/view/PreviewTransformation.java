@@ -15,9 +15,8 @@ import androidx.camera.core.SurfaceRequest;
 import androidx.camera.core.impl.utils.CameraOrientationUtil;
 import androidx.camera.core.impl.utils.TransformUtils;
 import androidx.core.util.Preconditions;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class PreviewTransformation {
     private static final PreviewView.ScaleType DEFAULT_SCALE_TYPE = PreviewView.ScaleType.FILL_CENTER;
     private boolean mHasCameraTransform;
@@ -33,7 +32,7 @@ final class PreviewTransformation {
     }
 
     void setTransformationInfo(SurfaceRequest.TransformationInfo transformationInfo, Size size, boolean z) {
-        Logger.m28d("PreviewTransform", "Transformation info set: " + transformationInfo + " " + size + " " + z);
+        Logger.d("PreviewTransform", "Transformation info set: " + transformationInfo + " " + size + " " + z);
         this.mSurfaceCropRect = transformationInfo.getCropRect();
         this.mPreviewRotationDegrees = transformationInfo.getRotationDegrees();
         this.mTargetRotation = transformationInfo.getTargetRotation();
@@ -52,7 +51,7 @@ final class PreviewTransformation {
 
     Matrix getTextureViewCorrectionMatrix() {
         Preconditions.checkState(isTransformationInfoReady());
-        RectF rectF = new RectF(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, this.mResolution.getWidth(), this.mResolution.getHeight());
+        RectF rectF = new RectF(0.0f, 0.0f, this.mResolution.getWidth(), this.mResolution.getHeight());
         return TransformUtils.getRectToRect(rectF, rectF, getRemainingRotationDegrees());
     }
 
@@ -65,7 +64,7 @@ final class PreviewTransformation {
 
     void transformView(Size size, int i, View view) {
         if (size.getHeight() == 0 || size.getWidth() == 0) {
-            Logger.m34w("PreviewTransform", "Transform not applied due to PreviewView size: " + size);
+            Logger.w("PreviewTransform", "Transform not applied due to PreviewView size: " + size);
             return;
         }
         if (isTransformationInfoReady()) {
@@ -79,12 +78,12 @@ final class PreviewTransformation {
                     z = true;
                 }
                 if (z2 || z) {
-                    Logger.m30e("PreviewTransform", "Custom rotation not supported with SurfaceView/PERFORMANCE mode.");
+                    Logger.e("PreviewTransform", "Custom rotation not supported with SurfaceView/PERFORMANCE mode.");
                 }
             }
             RectF transformedSurfaceRect = getTransformedSurfaceRect(size, i);
-            view.setPivotX(BitmapDescriptorFactory.HUE_RED);
-            view.setPivotY(BitmapDescriptorFactory.HUE_RED);
+            view.setPivotX(0.0f);
+            view.setPivotY(0.0f);
             view.setScaleX(transformedSurfaceRect.width() / this.mResolution.getWidth());
             view.setScaleY(transformedSurfaceRect.height() / this.mResolution.getHeight());
             view.setTranslationX(transformedSurfaceRect.left - view.getLeft());
@@ -103,7 +102,7 @@ final class PreviewTransformation {
     private RectF getTransformedSurfaceRect(Size size, int i) {
         Preconditions.checkState(isTransformationInfoReady());
         Matrix surfaceToPreviewViewMatrix = getSurfaceToPreviewViewMatrix(size, i);
-        RectF rectF = new RectF(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, this.mResolution.getWidth(), this.mResolution.getHeight());
+        RectF rectF = new RectF(0.0f, 0.0f, this.mResolution.getWidth(), this.mResolution.getHeight());
         surfaceToPreviewViewMatrix.mapRect(rectF);
         return rectF;
     }
@@ -121,7 +120,7 @@ final class PreviewTransformation {
         RectF previewViewViewportRectForMismatchedAspectRatios;
         Preconditions.checkState(isTransformationInfoReady());
         if (isViewportAspectRatioMatchPreviewView(size)) {
-            previewViewViewportRectForMismatchedAspectRatios = new RectF(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, size.getWidth(), size.getHeight());
+            previewViewViewportRectForMismatchedAspectRatios = new RectF(0.0f, 0.0f, size.getWidth(), size.getHeight());
         } else {
             previewViewViewportRectForMismatchedAspectRatios = getPreviewViewViewportRectForMismatchedAspectRatios(size, i);
         }
@@ -137,17 +136,17 @@ final class PreviewTransformation {
     }
 
     RectF getPreviewViewViewportRectForMismatchedAspectRatios(Size size, int i) {
-        RectF rectF = new RectF(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, size.getWidth(), size.getHeight());
+        RectF rectF = new RectF(0.0f, 0.0f, size.getWidth(), size.getHeight());
         Size rotatedViewportSize = getRotatedViewportSize();
-        RectF rectF2 = new RectF(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, rotatedViewportSize.getWidth(), rotatedViewportSize.getHeight());
+        RectF rectF2 = new RectF(0.0f, 0.0f, rotatedViewportSize.getWidth(), rotatedViewportSize.getHeight());
         Matrix matrix = new Matrix();
         setMatrixRectToRect(matrix, rectF2, rectF, this.mScaleType);
         matrix.mapRect(rectF2);
         return i == 1 ? flipHorizontally(rectF2, size.getWidth() / 2.0f) : rectF2;
     }
 
-    /* JADX INFO: renamed from: androidx.camera.view.PreviewTransformation$1 */
-    static /* synthetic */ class C03431 {
+    /* JADX INFO: renamed from: androidx.camera.view.PreviewTransformation$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$androidx$camera$view$PreviewView$ScaleType;
 
         static {
@@ -182,7 +181,7 @@ final class PreviewTransformation {
 
     private static void setMatrixRectToRect(Matrix matrix, RectF rectF, RectF rectF2, PreviewView.ScaleType scaleType) {
         Matrix.ScaleToFit scaleToFit;
-        switch (C03431.$SwitchMap$androidx$camera$view$PreviewView$ScaleType[scaleType.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$androidx$camera$view$PreviewView$ScaleType[scaleType.ordinal()]) {
             case 1:
             case 2:
                 scaleToFit = Matrix.ScaleToFit.CENTER;
@@ -196,7 +195,7 @@ final class PreviewTransformation {
                 scaleToFit = Matrix.ScaleToFit.START;
                 break;
             default:
-                Logger.m30e("PreviewTransform", "Unexpected crop rect: " + scaleType);
+                Logger.e("PreviewTransform", "Unexpected crop rect: " + scaleType);
                 scaleToFit = Matrix.ScaleToFit.FILL;
                 break;
         }
@@ -251,7 +250,7 @@ final class PreviewTransformation {
         Matrix matrix = new Matrix();
         getSensorToViewTransform(size, i).invert(matrix);
         Matrix matrix2 = new Matrix();
-        matrix2.setRectToRect(new RectF(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, rect.width(), rect.height()), new RectF(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, 1.0f, 1.0f), Matrix.ScaleToFit.FILL);
+        matrix2.setRectToRect(new RectF(0.0f, 0.0f, rect.width(), rect.height()), new RectF(0.0f, 0.0f, 1.0f, 1.0f), Matrix.ScaleToFit.FILL);
         matrix.postConcat(matrix2);
         return matrix;
     }

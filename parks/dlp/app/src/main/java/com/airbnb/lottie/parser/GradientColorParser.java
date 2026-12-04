@@ -5,13 +5,12 @@ import com.airbnb.lottie.model.content.GradientColor;
 import com.airbnb.lottie.parser.moshi.JsonReader;
 import com.airbnb.lottie.utils.GammaEvaluator;
 import com.airbnb.lottie.utils.MiscUtils;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class GradientColorParser implements ValueParser {
     private int colorPoints;
 
@@ -31,7 +30,7 @@ public class GradientColorParser implements ValueParser {
             arrayList.add(Float.valueOf((float) jsonReader.nextDouble()));
         }
         if (arrayList.size() == 4 && ((Float) arrayList.get(0)).floatValue() == 1.0f) {
-            arrayList.set(0, Float.valueOf(BitmapDescriptorFactory.HUE_RED));
+            arrayList.set(0, Float.valueOf(0.0f));
             arrayList.add(Float.valueOf(1.0f));
             arrayList.add((Float) arrayList.get(1));
             arrayList.add((Float) arrayList.get(2));

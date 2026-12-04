@@ -6,9 +6,8 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.IntRange;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: Access modifiers changed from: package-private */
-/* JADX INFO: loaded from: classes4.dex */
-public abstract class CollectionsKt__ReversedViewsKt extends CollectionsKt__MutableCollectionsKt {
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+abstract class CollectionsKt__ReversedViewsKt extends CollectionsKt__MutableCollectionsKt {
     /* JADX INFO: Access modifiers changed from: private */
     public static final int reverseElementIndex$CollectionsKt__ReversedViewsKt(List list, int i) {
         if (i >= 0 && i <= CollectionsKt.getLastIndex(list)) {

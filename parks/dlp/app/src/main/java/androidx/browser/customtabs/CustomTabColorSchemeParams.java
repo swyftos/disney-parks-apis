@@ -4,8 +4,9 @@ import android.os.Bundle;
 import androidx.annotation.ColorInt;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.view.ViewCompat;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class CustomTabColorSchemeParams {
 
     @Nullable
@@ -87,7 +88,7 @@ public final class CustomTabColorSchemeParams {
 
         @NonNull
         public Builder setToolbarColor(@ColorInt int i) {
-            this.mToolbarColor = Integer.valueOf(i | (-16777216));
+            this.mToolbarColor = Integer.valueOf(i | ViewCompat.MEASURED_STATE_MASK);
             return this;
         }
 
@@ -99,7 +100,7 @@ public final class CustomTabColorSchemeParams {
 
         @NonNull
         public Builder setNavigationBarColor(@ColorInt int i) {
-            this.mNavigationBarColor = Integer.valueOf(i | (-16777216));
+            this.mNavigationBarColor = Integer.valueOf(i | ViewCompat.MEASURED_STATE_MASK);
             return this;
         }
 

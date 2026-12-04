@@ -5,7 +5,7 @@ import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
 import java.util.concurrent.CompletableFuture;
 
-/* JADX INFO: loaded from: classes7.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class CompletableFutureCallAdapterFactory extends CallAdapter.Factory {
     static final CallAdapter.Factory INSTANCE = new CompletableFutureCallAdapterFactory();
 

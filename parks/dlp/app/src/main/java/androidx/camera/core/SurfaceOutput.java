@@ -15,7 +15,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public interface SurfaceOutput extends Closeable {
     @Override // java.io.Closeable, java.lang.AutoCloseable
     void close();
@@ -63,8 +63,7 @@ public interface SurfaceOutput extends Closeable {
 
         @NonNull
         @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
-        /* JADX INFO: renamed from: of */
-        public static Event m39of(int i, @NonNull SurfaceOutput surfaceOutput) {
+        public static Event of(int i, @NonNull SurfaceOutput surfaceOutput) {
             return new AutoValue_SurfaceOutput_Event(i, surfaceOutput);
         }
     }
@@ -86,8 +85,7 @@ public interface SurfaceOutput extends Closeable {
         public abstract int getRotationDegrees();
 
         @NonNull
-        /* JADX INFO: renamed from: of */
-        public static CameraInputInfo m38of(@NonNull Size size, @NonNull Rect rect, @Nullable CameraInternal cameraInternal, int i, boolean z) {
+        public static CameraInputInfo of(@NonNull Size size, @NonNull Rect rect, @Nullable CameraInternal cameraInternal, int i, boolean z) {
             return new AutoValue_SurfaceOutput_CameraInputInfo(size, rect, cameraInternal, i, z);
         }
     }

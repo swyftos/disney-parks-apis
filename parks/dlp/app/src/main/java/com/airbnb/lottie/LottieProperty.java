@@ -6,9 +6,8 @@ import android.graphics.Path;
 import android.graphics.PointF;
 import android.graphics.Typeface;
 import com.airbnb.lottie.value.ScaleXY;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public interface LottieProperty {
     public static final Float BLUR_RADIUS;
     public static final ColorFilter COLOR_FILTER;
@@ -62,7 +61,7 @@ public interface LottieProperty {
         BLUR_RADIUS = fValueOf3;
         ELLIPSE_SIZE = new PointF();
         RECTANGLE_SIZE = new PointF();
-        Float fValueOf4 = Float.valueOf(BitmapDescriptorFactory.HUE_RED);
+        Float fValueOf4 = Float.valueOf(0.0f);
         CORNER_RADIUS = fValueOf4;
         POSITION = new PointF();
         TRANSFORM_SCALE = new ScaleXY();

@@ -10,7 +10,7 @@ import androidx.test.espresso.remote.RemoteInteractionRegistry;
 import java.util.concurrent.atomic.AtomicReference;
 import org.hamcrest.Matcher;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class ViewInteractionModule {
     private final Matcher viewMatcher;
     private final AtomicReference rootMatcher = new AtomicReference(RootMatchers.DEFAULT);
@@ -33,7 +33,7 @@ class ViewInteractionModule {
     }
 
     public View provideRootView(RootViewPicker rootViewPicker) {
-        return rootViewPicker.get2();
+        return rootViewPicker.m55get();
     }
 
     ViewFinder provideViewFinder(ViewFinderImpl viewFinderImpl) {

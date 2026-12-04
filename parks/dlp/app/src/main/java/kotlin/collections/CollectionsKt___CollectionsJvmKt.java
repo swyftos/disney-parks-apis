@@ -17,7 +17,7 @@ import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 
 /* JADX INFO: Access modifiers changed from: package-private */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class CollectionsKt___CollectionsJvmKt extends CollectionsKt__ReversedViewsKt {
     @NotNull
     public static <R> List<R> filterIsInstance(@NotNull Iterable<?> iterable, @NotNull Class<R> klass) {
@@ -61,16 +61,16 @@ public abstract class CollectionsKt___CollectionsJvmKt extends CollectionsKt__Re
     @SinceKotlin(version = "1.1")
     @DeprecatedSinceKotlin(errorSince = "1.5", hiddenSince = "1.6", warningSince = "1.4")
     /* JADX INFO: renamed from: max, reason: collision with other method in class */
-    public static final /* synthetic */ Double m5390max(Iterable iterable) {
+    public static final /* synthetic */ Double m329max(Iterable iterable) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
-        return CollectionsKt___CollectionsKt.m5394maxOrNull((Iterable<Double>) iterable);
+        return CollectionsKt___CollectionsKt.m333maxOrNull((Iterable<Double>) iterable);
     }
 
     @Deprecated(message = "Use maxOrNull instead.", replaceWith = @ReplaceWith(expression = "this.maxOrNull()", imports = {}))
     @SinceKotlin(version = "1.1")
     @DeprecatedSinceKotlin(errorSince = "1.5", hiddenSince = "1.6", warningSince = "1.4")
     /* JADX INFO: renamed from: max, reason: collision with other method in class */
-    public static final /* synthetic */ Float m5391max(Iterable iterable) {
+    public static final /* synthetic */ Float m330max(Iterable iterable) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         return CollectionsKt.maxOrNull(iterable);
     }
@@ -94,16 +94,16 @@ public abstract class CollectionsKt___CollectionsJvmKt extends CollectionsKt__Re
     @SinceKotlin(version = "1.1")
     @DeprecatedSinceKotlin(errorSince = "1.5", hiddenSince = "1.6", warningSince = "1.4")
     /* JADX INFO: renamed from: min, reason: collision with other method in class */
-    public static final /* synthetic */ Double m5392min(Iterable iterable) {
+    public static final /* synthetic */ Double m331min(Iterable iterable) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
-        return CollectionsKt___CollectionsKt.m5398minOrNull((Iterable<Double>) iterable);
+        return CollectionsKt___CollectionsKt.m337minOrNull((Iterable<Double>) iterable);
     }
 
     @Deprecated(message = "Use minOrNull instead.", replaceWith = @ReplaceWith(expression = "this.minOrNull()", imports = {}))
     @SinceKotlin(version = "1.1")
     @DeprecatedSinceKotlin(errorSince = "1.5", hiddenSince = "1.6", warningSince = "1.4")
     /* JADX INFO: renamed from: min, reason: collision with other method in class */
-    public static final /* synthetic */ Float m5393min(Iterable iterable) {
+    public static final /* synthetic */ Float m332min(Iterable iterable) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         return CollectionsKt.minOrNull(iterable);
     }

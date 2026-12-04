@@ -9,8 +9,9 @@ import androidx.annotation.StyleRes;
 import com.google.android.material.color.utilities.QuantizerCelebi;
 import com.google.android.material.color.utilities.Score;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
+import com.google.mlkit.vision.barcode.common.Barcode;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class DynamicColorsOptions {
     private static final DynamicColors.Precondition ALWAYS_ALLOW = new DynamicColors.Precondition() { // from class: com.google.android.material.color.DynamicColorsOptions.1
         @Override // com.google.android.material.color.DynamicColors.Precondition
@@ -114,6 +115,6 @@ public class DynamicColorsOptions {
         int height = bitmap.getHeight();
         int[] iArr = new int[width * height];
         bitmap.getPixels(iArr, 0, width, 0, 0, width, height);
-        return Score.score(QuantizerCelebi.quantize(iArr, 128)).get(0).intValue();
+        return Score.score(QuantizerCelebi.quantize(iArr, Barcode.FORMAT_ITF)).get(0).intValue();
     }
 }

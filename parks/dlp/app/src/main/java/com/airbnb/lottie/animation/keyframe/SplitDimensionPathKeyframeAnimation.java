@@ -4,10 +4,9 @@ import android.graphics.PointF;
 import androidx.annotation.Nullable;
 import com.airbnb.lottie.value.Keyframe;
 import com.airbnb.lottie.value.LottieValueCallback;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.Collections;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class SplitDimensionPathKeyframeAnimation extends BaseKeyframeAnimation<PointF, PointF> {
     private final PointF point;
     private final PointF pointWithCallbackValues;
@@ -64,7 +63,7 @@ public class SplitDimensionPathKeyframeAnimation extends BaseKeyframeAnimation<P
     /* JADX WARN: Can't rename method to resolve collision */
     @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation
     public PointF getValue() {
-        return getValue((Keyframe) null, BitmapDescriptorFactory.HUE_RED);
+        return getValue((Keyframe) null, 0.0f);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
@@ -90,9 +89,9 @@ public class SplitDimensionPathKeyframeAnimation extends BaseKeyframeAnimation<P
             valueInternal2 = lottieValueCallback2.getValueInternal(f5, f4 == null ? f5 : f4.floatValue(), (Float) currentKeyframe.startValue, (Float) currentKeyframe.endValue, this.yAnimation.getInterpolatedCurrentKeyframeProgress(), this.yAnimation.getLinearCurrentKeyframeProgress(), this.yAnimation.getProgress());
         }
         if (valueInternal == null) {
-            this.pointWithCallbackValues.set(this.point.x, BitmapDescriptorFactory.HUE_RED);
+            this.pointWithCallbackValues.set(this.point.x, 0.0f);
         } else {
-            this.pointWithCallbackValues.set(valueInternal.floatValue(), BitmapDescriptorFactory.HUE_RED);
+            this.pointWithCallbackValues.set(valueInternal.floatValue(), 0.0f);
         }
         if (valueInternal2 == null) {
             PointF pointF = this.pointWithCallbackValues;

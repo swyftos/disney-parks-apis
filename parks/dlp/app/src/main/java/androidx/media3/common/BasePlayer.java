@@ -7,7 +7,7 @@ import androidx.media3.common.util.Util;
 import com.google.common.collect.ImmutableList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public abstract class BasePlayer implements Player {
     protected final Timeline.Window window = new Timeline.Window();
@@ -25,17 +25,17 @@ public abstract class BasePlayer implements Player {
 
     @Override // androidx.media3.common.Player
     public final void setMediaItem(MediaItem mediaItem) {
-        setMediaItems(ImmutableList.m1517of(mediaItem));
+        setMediaItems(ImmutableList.of(mediaItem));
     }
 
     @Override // androidx.media3.common.Player
     public final void setMediaItem(MediaItem mediaItem, long j) {
-        setMediaItems(ImmutableList.m1517of(mediaItem), 0, j);
+        setMediaItems(ImmutableList.of(mediaItem), 0, j);
     }
 
     @Override // androidx.media3.common.Player
     public final void setMediaItem(MediaItem mediaItem, boolean z) {
-        setMediaItems(ImmutableList.m1517of(mediaItem), z);
+        setMediaItems(ImmutableList.of(mediaItem), z);
     }
 
     @Override // androidx.media3.common.Player
@@ -45,12 +45,12 @@ public abstract class BasePlayer implements Player {
 
     @Override // androidx.media3.common.Player
     public final void addMediaItem(int i, MediaItem mediaItem) {
-        addMediaItems(i, ImmutableList.m1517of(mediaItem));
+        addMediaItems(i, ImmutableList.of(mediaItem));
     }
 
     @Override // androidx.media3.common.Player
     public final void addMediaItem(MediaItem mediaItem) {
-        addMediaItems(ImmutableList.m1517of(mediaItem));
+        addMediaItems(ImmutableList.of(mediaItem));
     }
 
     @Override // androidx.media3.common.Player
@@ -67,7 +67,7 @@ public abstract class BasePlayer implements Player {
 
     @Override // androidx.media3.common.Player
     public final void replaceMediaItem(int i, MediaItem mediaItem) {
-        replaceMediaItems(i, i + 1, ImmutableList.m1517of(mediaItem));
+        replaceMediaItems(i, i + 1, ImmutableList.of(mediaItem));
     }
 
     @Override // androidx.media3.common.Player
@@ -311,7 +311,7 @@ public abstract class BasePlayer implements Player {
     public final int getBufferedPercentage() {
         long bufferedPosition = getBufferedPosition();
         long duration = getDuration();
-        if (bufferedPosition == C0740C.TIME_UNSET || duration == C0740C.TIME_UNSET) {
+        if (bufferedPosition == C.TIME_UNSET || duration == C.TIME_UNSET) {
             return 0;
         }
         if (duration == 0) {
@@ -347,7 +347,7 @@ public abstract class BasePlayer implements Player {
     @Override // androidx.media3.common.Player
     public final long getCurrentLiveOffset() {
         Timeline currentTimeline = getCurrentTimeline();
-        return (currentTimeline.isEmpty() || currentTimeline.getWindow(getCurrentMediaItemIndex(), this.window).windowStartTimeMs == C0740C.TIME_UNSET) ? C0740C.TIME_UNSET : (this.window.getCurrentUnixTimeMs() - this.window.windowStartTimeMs) - getContentPosition();
+        return (currentTimeline.isEmpty() || currentTimeline.getWindow(getCurrentMediaItemIndex(), this.window).windowStartTimeMs == C.TIME_UNSET) ? C.TIME_UNSET : (this.window.getCurrentUnixTimeMs() - this.window.windowStartTimeMs) - getContentPosition();
     }
 
     @Override // androidx.media3.common.Player
@@ -365,7 +365,7 @@ public abstract class BasePlayer implements Player {
     @Override // androidx.media3.common.Player
     public final long getContentDuration() {
         Timeline currentTimeline = getCurrentTimeline();
-        return currentTimeline.isEmpty() ? C0740C.TIME_UNSET : currentTimeline.getWindow(getCurrentMediaItemIndex(), this.window).getDurationMs();
+        return currentTimeline.isEmpty() ? C.TIME_UNSET : currentTimeline.getWindow(getCurrentMediaItemIndex(), this.window).getDurationMs();
     }
 
     private int getRepeatModeForNavigation() {
@@ -377,7 +377,7 @@ public abstract class BasePlayer implements Player {
     }
 
     private void ignoreSeek(int i) {
-        seekTo(-1, C0740C.TIME_UNSET, i, false);
+        seekTo(-1, C.TIME_UNSET, i, false);
     }
 
     private void seekToCurrentItem(long j, int i) {
@@ -387,14 +387,14 @@ public abstract class BasePlayer implements Player {
     private void seekToOffset(long j, int i) {
         long currentPosition = getCurrentPosition() + j;
         long duration = getDuration();
-        if (duration != C0740C.TIME_UNSET) {
+        if (duration != C.TIME_UNSET) {
             currentPosition = Math.min(currentPosition, duration);
         }
         seekToCurrentItem(Math.max(currentPosition, 0L), i);
     }
 
     private void seekToDefaultPositionInternal(int i, int i2) {
-        seekTo(i, C0740C.TIME_UNSET, i2, false);
+        seekTo(i, C.TIME_UNSET, i2, false);
     }
 
     private void seekToNextMediaItemInternal(int i) {
@@ -420,6 +420,6 @@ public abstract class BasePlayer implements Player {
     }
 
     private void repeatCurrentMediaItem(int i) {
-        seekTo(getCurrentMediaItemIndex(), C0740C.TIME_UNSET, i, true);
+        seekTo(getCurrentMediaItemIndex(), C.TIME_UNSET, i, true);
     }
 }

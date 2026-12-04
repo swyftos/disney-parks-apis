@@ -1,6 +1,6 @@
 package androidx.media3.exoplayer.source;
 
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.Format;
 import androidx.media3.common.TrackGroup;
 import androidx.media3.common.util.Assertions;
@@ -18,7 +18,7 @@ import java.util.HashMap;
 import java.util.IdentityHashMap;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class MergingMediaPeriod implements MediaPeriod, MediaPeriod.Callback {
     private MediaPeriod.Callback callback;
     private SequenceableLoader compositeSequenceableLoader;
@@ -86,7 +86,7 @@ final class MergingMediaPeriod implements MediaPeriod, MediaPeriod.Callback {
             iArr[i2] = num == null ? -1 : num.intValue();
             ExoTrackSelection exoTrackSelection = exoTrackSelectionArr[i2];
             if (exoTrackSelection != null) {
-                String str = exoTrackSelection.getTrackGroup().f107id;
+                String str = exoTrackSelection.getTrackGroup().id;
                 iArr2[i2] = Integer.parseInt(str.substring(0, str.indexOf(":")));
             } else {
                 iArr2[i2] = -1;
@@ -145,7 +145,6 @@ final class MergingMediaPeriod implements MediaPeriod, MediaPeriod.Callback {
         System.arraycopy(sampleStreamArr2, i7, sampleStreamArr, i7, length);
         this.enabledPeriods = (MediaPeriod[]) arrayList3.toArray(new MediaPeriod[i7]);
         this.compositeSequenceableLoader = this.compositeSequenceableLoaderFactory.create(arrayList3, Lists.transform(arrayList3, new Function() { // from class: androidx.media3.exoplayer.source.MergingMediaPeriod$$ExternalSyntheticLambda0
-            @Override // com.google.common.base.Function
             public final Object apply(Object obj) {
                 return MergingMediaPeriod.lambda$selectTracks$0((MediaPeriod) obj);
             }
@@ -197,11 +196,11 @@ final class MergingMediaPeriod implements MediaPeriod, MediaPeriod.Callback {
         long j = -9223372036854775807L;
         for (MediaPeriod mediaPeriod : this.enabledPeriods) {
             long discontinuity = mediaPeriod.readDiscontinuity();
-            if (discontinuity == C0740C.TIME_UNSET) {
-                if (j != C0740C.TIME_UNSET && mediaPeriod.seekToUs(j) != j) {
+            if (discontinuity == C.TIME_UNSET) {
+                if (j != C.TIME_UNSET && mediaPeriod.seekToUs(j) != j) {
                     throw new IllegalStateException("Unexpected child seekToUs result.");
                 }
-            } else if (j == C0740C.TIME_UNSET) {
+            } else if (j == C.TIME_UNSET) {
                 for (MediaPeriod mediaPeriod2 : this.enabledPeriods) {
                     if (mediaPeriod2 == mediaPeriod) {
                         break;
@@ -273,14 +272,14 @@ final class MergingMediaPeriod implements MediaPeriod, MediaPeriod.Callback {
                         StringBuilder sb = new StringBuilder();
                         sb.append(i2);
                         sb.append(":");
-                        String str = format.f102id;
+                        String str = format.id;
                         if (str == null) {
                             str = "";
                         }
                         sb.append(str);
                         formatArr[i6] = builderBuildUpon.setId(sb.toString()).build();
                     }
-                    TrackGroup trackGroup2 = new TrackGroup(i2 + ":" + trackGroup.f107id, formatArr);
+                    TrackGroup trackGroup2 = new TrackGroup(i2 + ":" + trackGroup.id, formatArr);
                     this.childTrackGroupByMergedTrackGroup.put(trackGroup2, trackGroup);
                     trackGroupArr[i3] = trackGroup2;
                     i5++;

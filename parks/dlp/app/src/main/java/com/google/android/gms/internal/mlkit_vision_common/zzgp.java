@@ -2,9 +2,8 @@ package com.google.android.gms.internal.mlkit_vision_common;
 
 import com.google.firebase.encoders.FieldDescriptor;
 import com.google.firebase.encoders.ObjectEncoder;
-import com.microsoft.appcenter.crashes.utils.ErrorLogHelper;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzgp implements ObjectEncoder {
     static final zzgp zza = new zzgp();
     private static final FieldDescriptor zzb;
@@ -21,7 +20,7 @@ final class zzgp implements ObjectEncoder {
     private static final FieldDescriptor zzm;
 
     static {
-        FieldDescriptor.Builder builder = FieldDescriptor.builder(ErrorLogHelper.DEVICE_INFO_FILE);
+        FieldDescriptor.Builder builder = FieldDescriptor.builder("deviceInfo");
         zzae zzaeVar = new zzae();
         zzaeVar.zza(1);
         zzb = builder.withProperty(zzaeVar.zzb()).build();
@@ -74,7 +73,6 @@ final class zzgp implements ObjectEncoder {
     private zzgp() {
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoder
     public final /* bridge */ /* synthetic */ void encode(Object obj, Object obj2) {
         throw null;
     }

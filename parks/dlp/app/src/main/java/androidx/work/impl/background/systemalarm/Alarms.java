@@ -4,7 +4,6 @@ import android.app.AlarmManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import androidx.annotation.DoNotInline;
-import androidx.core.app.NotificationCompat;
 import androidx.work.Logger;
 import androidx.work.impl.WorkDatabase;
 import androidx.work.impl.model.SystemIdInfo;
@@ -13,7 +12,7 @@ import androidx.work.impl.model.SystemIdInfoKt;
 import androidx.work.impl.model.WorkGenerationalId;
 import androidx.work.impl.utils.IdGenerator;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 abstract class Alarms {
     private static final String TAG = Logger.tagWithPrefix("Alarms");
 
@@ -41,7 +40,7 @@ abstract class Alarms {
     }
 
     private static void cancelExactAlarm(Context context, WorkGenerationalId workGenerationalId, int i) {
-        AlarmManager alarmManager = (AlarmManager) context.getSystemService(NotificationCompat.CATEGORY_ALARM);
+        AlarmManager alarmManager = (AlarmManager) context.getSystemService("alarm");
         PendingIntent service = PendingIntent.getService(context, i, CommandHandler.createDelayMetIntent(context, workGenerationalId), 603979776);
         if (service == null || alarmManager == null) {
             return;
@@ -51,7 +50,7 @@ abstract class Alarms {
     }
 
     private static void setExactAlarm(Context context, WorkGenerationalId workGenerationalId, int i, long j) {
-        AlarmManager alarmManager = (AlarmManager) context.getSystemService(NotificationCompat.CATEGORY_ALARM);
+        AlarmManager alarmManager = (AlarmManager) context.getSystemService("alarm");
         PendingIntent service = PendingIntent.getService(context, i, CommandHandler.createDelayMetIntent(context, workGenerationalId), 201326592);
         if (alarmManager != null) {
             Api19Impl.setExact(alarmManager, 0, j, service);

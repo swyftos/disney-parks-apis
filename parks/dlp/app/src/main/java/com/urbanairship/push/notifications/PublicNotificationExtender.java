@@ -11,9 +11,8 @@ import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonMap;
 import com.urbanairship.json.JsonValue;
 import com.urbanairship.util.UAStringUtil;
-import org.bouncycastle.i18n.ErrorBundle;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class PublicNotificationExtender implements NotificationCompat.Extender {
     private int accentColor;
     private final NotificationArguments arguments;
@@ -45,7 +44,6 @@ public class PublicNotificationExtender implements NotificationCompat.Extender {
         return this;
     }
 
-    @Override // androidx.core.app.NotificationCompat.Extender
     @NonNull
     public NotificationCompat.Builder extend(@NonNull NotificationCompat.Builder builder) {
         if (UAStringUtil.isEmpty(this.arguments.getMessage().getPublicNotificationPayload())) {
@@ -57,12 +55,12 @@ public class PublicNotificationExtender implements NotificationCompat.Extender {
             if (this.largeIconId != 0) {
                 smallIcon.setLargeIcon(BitmapFactory.decodeResource(this.context.getResources(), this.largeIconId));
             }
-            if (jsonMapOptMap.containsKey(ErrorBundle.SUMMARY_ENTRY)) {
-                smallIcon.setSubText(jsonMapOptMap.opt(ErrorBundle.SUMMARY_ENTRY).optString());
+            if (jsonMapOptMap.containsKey("summary")) {
+                smallIcon.setSubText(jsonMapOptMap.opt("summary").optString());
             }
             builder.setPublicVersion(smallIcon.build());
         } catch (JsonException e) {
-            UALog.m1746e(e, "Failed to parse public notification.", new Object[0]);
+            UALog.e(e, "Failed to parse public notification.", new Object[0]);
         }
         return builder;
     }

@@ -3,7 +3,7 @@ package ch.qos.logback.core.net;
 import javax.mail.Authenticator;
 import javax.mail.PasswordAuthentication;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class LoginAuthenticator extends Authenticator {
     String password;
     String username;

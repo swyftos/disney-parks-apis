@@ -13,11 +13,10 @@ import android.telephony.TelephonyDisplayInfo;
 import android.telephony.TelephonyManager;
 import androidx.annotation.VisibleForTesting;
 import androidx.autofill.HintConstants;
-import com.reactnativecommunity.netinfo.BroadcastReceiverConnectivityReceiver;
 import java.lang.ref.WeakReference;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class NetworkTypeObserver {
     private static NetworkTypeObserver staticInstance;
@@ -48,7 +47,7 @@ public final class NetworkTypeObserver {
 
     private NetworkTypeObserver(Context context) {
         IntentFilter intentFilter = new IntentFilter();
-        intentFilter.addAction(BroadcastReceiverConnectivityReceiver.CONNECTIVITY_ACTION);
+        intentFilter.addAction("android.net.conn.CONNECTIVITY_CHANGE");
         context.registerReceiver(new Receiver(), intentFilter);
     }
 

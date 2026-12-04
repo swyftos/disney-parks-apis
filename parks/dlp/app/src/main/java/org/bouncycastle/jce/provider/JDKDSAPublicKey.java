@@ -9,27 +9,25 @@ import java.security.interfaces.DSAPublicKey;
 import java.security.spec.DSAParameterSpec;
 import org.bouncycastle.asn1.ASN1Encoding;
 import org.bouncycastle.asn1.ASN1Integer;
-import org.bouncycastle.asn1.p172x9.X9ObjectIdentifiers;
 import org.bouncycastle.asn1.x509.AlgorithmIdentifier;
 import org.bouncycastle.asn1.x509.DSAParameter;
 import org.bouncycastle.asn1.x509.SubjectPublicKeyInfo;
+import org.bouncycastle.asn1.x9.X9ObjectIdentifiers;
 import org.bouncycastle.util.Strings;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class JDKDSAPublicKey implements DSAPublicKey {
     private static final long serialVersionUID = 1752452449903495175L;
     private DSAParams dsaSpec;
-
-    /* JADX INFO: renamed from: y */
-    private BigInteger f4662y;
+    private BigInteger y;
 
     private void readObject(ObjectInputStream objectInputStream) throws IOException, ClassNotFoundException {
-        this.f4662y = (BigInteger) objectInputStream.readObject();
+        this.y = (BigInteger) objectInputStream.readObject();
         this.dsaSpec = new DSAParameterSpec((BigInteger) objectInputStream.readObject(), (BigInteger) objectInputStream.readObject(), (BigInteger) objectInputStream.readObject());
     }
 
     private void writeObject(ObjectOutputStream objectOutputStream) throws IOException {
-        objectOutputStream.writeObject(this.f4662y);
+        objectOutputStream.writeObject(this.y);
         objectOutputStream.writeObject(this.dsaSpec.getP());
         objectOutputStream.writeObject(this.dsaSpec.getQ());
         objectOutputStream.writeObject(this.dsaSpec.getG());
@@ -52,7 +50,7 @@ public class JDKDSAPublicKey implements DSAPublicKey {
     public byte[] getEncoded() {
         try {
             DSAParams dSAParams = this.dsaSpec;
-            return dSAParams == null ? new SubjectPublicKeyInfo(new AlgorithmIdentifier(X9ObjectIdentifiers.id_dsa), new ASN1Integer(this.f4662y)).getEncoded(ASN1Encoding.DER) : new SubjectPublicKeyInfo(new AlgorithmIdentifier(X9ObjectIdentifiers.id_dsa, new DSAParameter(dSAParams.getP(), this.dsaSpec.getQ(), this.dsaSpec.getG())), new ASN1Integer(this.f4662y)).getEncoded(ASN1Encoding.DER);
+            return dSAParams == null ? new SubjectPublicKeyInfo(new AlgorithmIdentifier(X9ObjectIdentifiers.id_dsa), new ASN1Integer(this.y)).getEncoded(ASN1Encoding.DER) : new SubjectPublicKeyInfo(new AlgorithmIdentifier(X9ObjectIdentifiers.id_dsa, new DSAParameter(dSAParams.getP(), this.dsaSpec.getQ(), this.dsaSpec.getG())), new ASN1Integer(this.y)).getEncoded(ASN1Encoding.DER);
         } catch (IOException unused) {
             return null;
         }
@@ -70,7 +68,7 @@ public class JDKDSAPublicKey implements DSAPublicKey {
 
     @Override // java.security.interfaces.DSAPublicKey
     public BigInteger getY() {
-        return this.f4662y;
+        return this.y;
     }
 
     public int hashCode() {

@@ -36,7 +36,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class RequestManager implements ComponentCallbacks2, LifecycleListener {
     private static final RequestOptions DECODE_TYPE_BITMAP = RequestOptions.decodeTypeOf(Bitmap.class).lock();
     private static final RequestOptions DECODE_TYPE_GIF = RequestOptions.decodeTypeOf(GifDrawable.class).lock();
@@ -103,7 +103,7 @@ public class RequestManager implements ComponentCallbacks2, LifecycleListener {
     }
 
     protected synchronized void setRequestOptions(@NonNull RequestOptions requestOptions) {
-        this.requestOptions = requestOptions.mo2946clone().autoClone();
+        this.requestOptions = requestOptions.mo247clone().autoClone();
     }
 
     private synchronized void updateRequestOptions(RequestOptions requestOptions) {
@@ -212,115 +212,105 @@ public class RequestManager implements ComponentCallbacks2, LifecycleListener {
     @NonNull
     @CheckResult
     public RequestBuilder<Bitmap> asBitmap() {
-        return mo738as(Bitmap.class).apply((BaseRequestOptions<?>) DECODE_TYPE_BITMAP);
+        return as(Bitmap.class).apply((BaseRequestOptions<?>) DECODE_TYPE_BITMAP);
     }
 
     @NonNull
     @CheckResult
     public RequestBuilder<GifDrawable> asGif() {
-        return mo738as(GifDrawable.class).apply((BaseRequestOptions<?>) DECODE_TYPE_GIF);
+        return as(GifDrawable.class).apply((BaseRequestOptions<?>) DECODE_TYPE_GIF);
     }
 
     @NonNull
     @CheckResult
     public RequestBuilder<Drawable> asDrawable() {
-        return mo738as(Drawable.class);
+        return as(Drawable.class);
     }
 
-    @Override // 
     @NonNull
     @CheckResult
     /* JADX INFO: renamed from: load, reason: merged with bridge method [inline-methods] */
-    public RequestBuilder<Drawable> mo2956load(@Nullable Bitmap bitmap) {
-        return asDrawable().mo2947load(bitmap);
+    public RequestBuilder<Drawable> m257load(@Nullable Bitmap bitmap) {
+        return asDrawable().m248load(bitmap);
     }
 
-    @Override // 
     @NonNull
     @CheckResult
     /* JADX INFO: renamed from: load, reason: merged with bridge method [inline-methods] */
-    public RequestBuilder<Drawable> mo2957load(@Nullable Drawable drawable) {
-        return asDrawable().mo2948load(drawable);
+    public RequestBuilder<Drawable> m258load(@Nullable Drawable drawable) {
+        return asDrawable().m249load(drawable);
     }
 
-    @Override // 
     @NonNull
     @CheckResult
     /* JADX INFO: renamed from: load, reason: merged with bridge method [inline-methods] */
-    public RequestBuilder<Drawable> mo2962load(@Nullable String str) {
-        return asDrawable().mo2953load(str);
+    public RequestBuilder<Drawable> m263load(@Nullable String str) {
+        return asDrawable().m254load(str);
     }
 
-    @Override // 
     @NonNull
     @CheckResult
     /* JADX INFO: renamed from: load, reason: merged with bridge method [inline-methods] */
-    public RequestBuilder<Drawable> mo2958load(@Nullable Uri uri) {
-        return asDrawable().mo2949load(uri);
+    public RequestBuilder<Drawable> m259load(@Nullable Uri uri) {
+        return asDrawable().m250load(uri);
     }
 
-    @Override // 
     @NonNull
     @CheckResult
     /* JADX INFO: renamed from: load, reason: merged with bridge method [inline-methods] */
-    public RequestBuilder<Drawable> mo2959load(@Nullable File file) {
-        return asDrawable().mo2950load(file);
+    public RequestBuilder<Drawable> m260load(@Nullable File file) {
+        return asDrawable().m251load(file);
     }
 
-    @Override // 
     @NonNull
     @CheckResult
     /* JADX INFO: renamed from: load, reason: merged with bridge method [inline-methods] */
-    public RequestBuilder<Drawable> mo2960load(@Nullable @DrawableRes @RawRes Integer num) {
-        return asDrawable().mo2951load(num);
+    public RequestBuilder<Drawable> m261load(@Nullable @DrawableRes @RawRes Integer num) {
+        return asDrawable().m252load(num);
     }
 
-    @Override // 
     @CheckResult
     @Deprecated
     /* JADX INFO: renamed from: load, reason: merged with bridge method [inline-methods] */
-    public RequestBuilder<Drawable> mo2963load(@Nullable URL url) {
-        return asDrawable().mo2954load(url);
+    public RequestBuilder<Drawable> m264load(@Nullable URL url) {
+        return asDrawable().m255load(url);
     }
 
-    @Override // 
     @NonNull
     @CheckResult
     /* JADX INFO: renamed from: load, reason: merged with bridge method [inline-methods] */
-    public RequestBuilder<Drawable> mo2964load(@Nullable byte[] bArr) {
-        return asDrawable().mo2955load(bArr);
+    public RequestBuilder<Drawable> m265load(@Nullable byte[] bArr) {
+        return asDrawable().m256load(bArr);
     }
 
-    @Override // 
     @NonNull
     @CheckResult
     /* JADX INFO: renamed from: load, reason: merged with bridge method [inline-methods] */
-    public RequestBuilder<Drawable> mo2961load(@Nullable Object obj) {
-        return asDrawable().mo2952load(obj);
+    public RequestBuilder<Drawable> m262load(@Nullable Object obj) {
+        return asDrawable().m253load(obj);
     }
 
     @NonNull
     @CheckResult
     public RequestBuilder<File> downloadOnly() {
-        return mo738as(File.class).apply((BaseRequestOptions<?>) DOWNLOAD_ONLY_OPTIONS);
+        return as(File.class).apply((BaseRequestOptions<?>) DOWNLOAD_ONLY_OPTIONS);
     }
 
     @NonNull
     @CheckResult
     public RequestBuilder<File> download(@Nullable Object obj) {
-        return downloadOnly().mo2952load(obj);
+        return downloadOnly().m253load(obj);
     }
 
     @NonNull
     @CheckResult
     public RequestBuilder<File> asFile() {
-        return mo738as(File.class).apply((BaseRequestOptions<?>) RequestOptions.skipMemoryCacheOf(true));
+        return as(File.class).apply((BaseRequestOptions<?>) RequestOptions.skipMemoryCacheOf(true));
     }
 
     @NonNull
     @CheckResult
-    /* JADX INFO: renamed from: as */
-    public <ResourceType> RequestBuilder<ResourceType> mo738as(@NonNull Class<ResourceType> cls) {
+    public <ResourceType> RequestBuilder<ResourceType> as(@NonNull Class<ResourceType> cls) {
         return new RequestBuilder<>(this.glide, this, cls, this.context);
     }
 

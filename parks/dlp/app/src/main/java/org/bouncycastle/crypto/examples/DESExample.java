@@ -10,6 +10,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintStream;
 import java.security.SecureRandom;
+import org.bouncycastle.asn1.eac.CertificateHolderAuthorization;
 import org.bouncycastle.crypto.CryptoException;
 import org.bouncycastle.crypto.KeyGenerationParameters;
 import org.bouncycastle.crypto.engines.DESedeEngine;
@@ -19,20 +20,18 @@ import org.bouncycastle.crypto.paddings.PaddedBufferedBlockCipher;
 import org.bouncycastle.crypto.params.KeyParameter;
 import org.bouncycastle.util.encoders.Hex;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class DESExample {
     private PaddedBufferedBlockCipher cipher;
     private boolean encrypt;
-
-    /* JADX INFO: renamed from: in */
-    private BufferedInputStream f4421in;
+    private BufferedInputStream in;
     private byte[] key;
     private BufferedOutputStream out;
 
     public DESExample() {
         this.encrypt = true;
         this.cipher = null;
-        this.f4421in = null;
+        this.in = null;
         this.out = null;
         this.key = null;
     }
@@ -44,12 +43,12 @@ public class DESExample {
         String str4;
         SecureRandom secureRandom2 = null;
         this.cipher = null;
-        this.f4421in = null;
+        this.in = null;
         this.out = null;
         this.key = null;
         this.encrypt = z;
         try {
-            this.f4421in = new BufferedInputStream(new FileInputStream(str));
+            this.in = new BufferedInputStream(new FileInputStream(str));
         } catch (FileNotFoundException unused) {
             System.err.println("Input file not found [" + str + "]");
             System.exit(1);
@@ -79,7 +78,7 @@ public class DESExample {
                 }
             } catch (Exception unused5) {
             }
-            KeyGenerationParameters keyGenerationParameters = new KeyGenerationParameters(secureRandom, 192);
+            KeyGenerationParameters keyGenerationParameters = new KeyGenerationParameters(secureRandom, CertificateHolderAuthorization.CVCA);
             DESedeKeyGenerator dESedeKeyGenerator = new DESedeKeyGenerator();
             dESedeKeyGenerator.init(keyGenerationParameters);
             this.key = dESedeKeyGenerator.generateKey();
@@ -130,7 +129,7 @@ public class DESExample {
 
     private void performDecrypt(byte[] bArr) {
         this.cipher.init(false, new KeyParameter(bArr));
-        BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(this.f4421in));
+        BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(this.in));
         byte[] bArr2 = null;
         while (true) {
             try {
@@ -165,7 +164,7 @@ public class DESExample {
         byte[] bArr3 = new byte[this.cipher.getOutputSize(47)];
         while (true) {
             try {
-                int i = this.f4421in.read(bArr2, 0, 47);
+                int i = this.in.read(bArr2, 0, 47);
                 if (i <= 0) {
                     try {
                         break;
@@ -200,7 +199,7 @@ public class DESExample {
             performDecrypt(this.key);
         }
         try {
-            this.f4421in.close();
+            this.in.close();
             this.out.flush();
             this.out.close();
         } catch (IOException e) {

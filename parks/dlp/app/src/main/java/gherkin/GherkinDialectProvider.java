@@ -1,5 +1,6 @@
 package gherkin;
 
+import cucumber.util.Encoding;
 import gherkin.ast.Location;
 import gherkin.deps.com.google.gson.Gson;
 import java.io.InputStreamReader;
@@ -10,14 +11,14 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class GherkinDialectProvider implements IGherkinDialectProvider {
     private static Map DIALECTS;
     private final String default_dialect_name;
 
     static {
         try {
-            DIALECTS = (Map) new Gson().fromJson((Reader) new InputStreamReader(GherkinDialectProvider.class.getResourceAsStream("/gherkin/gherkin-languages.json"), "UTF-8"), Map.class);
+            DIALECTS = (Map) new Gson().fromJson((Reader) new InputStreamReader(GherkinDialectProvider.class.getResourceAsStream("/gherkin/gherkin-languages.json"), Encoding.DEFAULT_ENCODING), Map.class);
         } catch (UnsupportedEncodingException e) {
             throw new RuntimeException(e);
         }

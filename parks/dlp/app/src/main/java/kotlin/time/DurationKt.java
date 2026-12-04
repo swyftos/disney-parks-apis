@@ -1,7 +1,6 @@
 package kotlin.time;
 
 import java.util.Collection;
-import java.util.Iterator;
 import kotlin.Deprecated;
 import kotlin.DeprecatedSinceKotlin;
 import kotlin.Metadata;
@@ -15,11 +14,12 @@ import kotlin.math.MathKt;
 import kotlin.ranges.IntRange;
 import kotlin.ranges.RangesKt;
 import kotlin.text.StringsKt;
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
+import org.apache.commons.codec.language.Soundex;
 import org.jetbrains.annotations.NotNull;
-import org.slf4j.Marker;
 
-/* JADX INFO: loaded from: classes6.dex */
-@Metadata(m1835d1 = {"\u0000,\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\t\n\u0000\n\u0002\u0010\u0006\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u000b\n\u0002\b4\u001a\u001b\u0010\u0004\u001a\u00020\u0003*\u00020\u00002\u0006\u0010\u0002\u001a\u00020\u0001H\u0007¢\u0006\u0004\b\u0004\u0010\u0005\u001a\u001b\u0010\u0004\u001a\u00020\u0003*\u00020\u00062\u0006\u0010\u0002\u001a\u00020\u0001H\u0007¢\u0006\u0004\b\u0004\u0010\u0007\u001a\u001b\u0010\u0004\u001a\u00020\u0003*\u00020\b2\u0006\u0010\u0002\u001a\u00020\u0001H\u0007¢\u0006\u0004\b\u0004\u0010\t\u001a\u001f\u0010\u000e\u001a\u00020\u00032\u0006\u0010\u000b\u001a\u00020\n2\u0006\u0010\r\u001a\u00020\fH\u0002¢\u0006\u0004\b\u000e\u0010\u000f\u001a\u0017\u0010\u0010\u001a\u00020\u00062\u0006\u0010\u000b\u001a\u00020\nH\u0002¢\u0006\u0004\b\u0010\u0010\u0011\u001a\u0017\u0010\u0013\u001a\u00020\u00062\u0006\u0010\u0012\u001a\u00020\u0006H\u0002¢\u0006\u0004\b\u0013\u0010\u0014\u001a\u0017\u0010\u0016\u001a\u00020\u00062\u0006\u0010\u0015\u001a\u00020\u0006H\u0002¢\u0006\u0004\b\u0016\u0010\u0014\u001a\u0017\u0010\u0018\u001a\u00020\u00032\u0006\u0010\u0017\u001a\u00020\u0006H\u0002¢\u0006\u0004\b\u0018\u0010\u0014\u001a\u0017\u0010\u001a\u001a\u00020\u00032\u0006\u0010\u0019\u001a\u00020\u0006H\u0002¢\u0006\u0004\b\u001a\u0010\u0014\u001a\u001f\u0010\u001d\u001a\u00020\u00032\u0006\u0010\u001b\u001a\u00020\u00062\u0006\u0010\u001c\u001a\u00020\u0000H\u0002¢\u0006\u0004\b\u001d\u0010\u001e\u001a\u0017\u0010\u001f\u001a\u00020\u00032\u0006\u0010\u0012\u001a\u00020\u0006H\u0002¢\u0006\u0004\b\u001f\u0010\u0014\u001a\u0017\u0010 \u001a\u00020\u00032\u0006\u0010\u0015\u001a\u00020\u0006H\u0002¢\u0006\u0004\b \u0010\u0014\"\u0014\u0010!\u001a\u00020\u00008\u0000X\u0080T¢\u0006\u0006\n\u0004\b!\u0010\"\"\u0014\u0010#\u001a\u00020\u00068\u0000X\u0080T¢\u0006\u0006\n\u0004\b#\u0010$\"\u0014\u0010%\u001a\u00020\u00068\u0000X\u0080T¢\u0006\u0006\n\u0004\b%\u0010$\"\u001e\u0010*\u001a\u00020\u0003*\u00020\u00008FX\u0087\u0004¢\u0006\f\u0012\u0004\b(\u0010)\u001a\u0004\b&\u0010'\"\u001e\u0010*\u001a\u00020\u0003*\u00020\u00068FX\u0087\u0004¢\u0006\f\u0012\u0004\b(\u0010+\u001a\u0004\b&\u0010\u0014\"\u001e\u0010*\u001a\u00020\u0003*\u00020\b8FX\u0087\u0004¢\u0006\f\u0012\u0004\b(\u0010-\u001a\u0004\b&\u0010,\"\u001e\u00100\u001a\u00020\u0003*\u00020\u00008FX\u0087\u0004¢\u0006\f\u0012\u0004\b/\u0010)\u001a\u0004\b.\u0010'\"\u001e\u00100\u001a\u00020\u0003*\u00020\u00068FX\u0087\u0004¢\u0006\f\u0012\u0004\b/\u0010+\u001a\u0004\b.\u0010\u0014\"\u001e\u00100\u001a\u00020\u0003*\u00020\b8FX\u0087\u0004¢\u0006\f\u0012\u0004\b/\u0010-\u001a\u0004\b.\u0010,\"\u001e\u00103\u001a\u00020\u0003*\u00020\u00008FX\u0087\u0004¢\u0006\f\u0012\u0004\b2\u0010)\u001a\u0004\b1\u0010'\"\u001e\u00103\u001a\u00020\u0003*\u00020\u00068FX\u0087\u0004¢\u0006\f\u0012\u0004\b2\u0010+\u001a\u0004\b1\u0010\u0014\"\u001e\u00103\u001a\u00020\u0003*\u00020\b8FX\u0087\u0004¢\u0006\f\u0012\u0004\b2\u0010-\u001a\u0004\b1\u0010,\"\u001e\u00106\u001a\u00020\u0003*\u00020\u00008FX\u0087\u0004¢\u0006\f\u0012\u0004\b5\u0010)\u001a\u0004\b4\u0010'\"\u001e\u00106\u001a\u00020\u0003*\u00020\u00068FX\u0087\u0004¢\u0006\f\u0012\u0004\b5\u0010+\u001a\u0004\b4\u0010\u0014\"\u001e\u00106\u001a\u00020\u0003*\u00020\b8FX\u0087\u0004¢\u0006\f\u0012\u0004\b5\u0010-\u001a\u0004\b4\u0010,\"\u001e\u00109\u001a\u00020\u0003*\u00020\u00008FX\u0087\u0004¢\u0006\f\u0012\u0004\b8\u0010)\u001a\u0004\b7\u0010'\"\u001e\u00109\u001a\u00020\u0003*\u00020\u00068FX\u0087\u0004¢\u0006\f\u0012\u0004\b8\u0010+\u001a\u0004\b7\u0010\u0014\"\u001e\u00109\u001a\u00020\u0003*\u00020\b8FX\u0087\u0004¢\u0006\f\u0012\u0004\b8\u0010-\u001a\u0004\b7\u0010,\"\u001e\u0010<\u001a\u00020\u0003*\u00020\u00008FX\u0087\u0004¢\u0006\f\u0012\u0004\b;\u0010)\u001a\u0004\b:\u0010'\"\u001e\u0010<\u001a\u00020\u0003*\u00020\u00068FX\u0087\u0004¢\u0006\f\u0012\u0004\b;\u0010+\u001a\u0004\b:\u0010\u0014\"\u001e\u0010<\u001a\u00020\u0003*\u00020\b8FX\u0087\u0004¢\u0006\f\u0012\u0004\b;\u0010-\u001a\u0004\b:\u0010,\"\u001e\u0010?\u001a\u00020\u0003*\u00020\u00008FX\u0087\u0004¢\u0006\f\u0012\u0004\b>\u0010)\u001a\u0004\b=\u0010'\"\u001e\u0010?\u001a\u00020\u0003*\u00020\u00068FX\u0087\u0004¢\u0006\f\u0012\u0004\b>\u0010+\u001a\u0004\b=\u0010\u0014\"\u001e\u0010?\u001a\u00020\u0003*\u00020\b8FX\u0087\u0004¢\u0006\f\u0012\u0004\b>\u0010-\u001a\u0004\b=\u0010,¨\u0006@"}, m1836d2 = {"", "Lkotlin/time/DurationUnit;", "unit", "Lkotlin/time/Duration;", "toDuration", "(ILkotlin/time/DurationUnit;)J", "", "(JLkotlin/time/DurationUnit;)J", "", "(DLkotlin/time/DurationUnit;)J", "", "value", "", "strictIso", "parseDuration", "(Ljava/lang/String;Z)J", "parseOverLongIsoComponent", "(Ljava/lang/String;)J", "nanos", "nanosToMillis", "(J)J", "millis", "millisToNanos", "normalNanos", "durationOfNanos", "normalMillis", "durationOfMillis", "normalValue", "unitDiscriminator", "durationOf", "(JI)J", "durationOfNanosNormalized", "durationOfMillisNormalized", "NANOS_IN_MILLIS", "I", "MAX_NANOS", "J", "MAX_MILLIS", "getNanoseconds", "(I)J", "getNanoseconds$annotations", "(I)V", "nanoseconds", "(J)V", "(D)J", "(D)V", "getMicroseconds", "getMicroseconds$annotations", "microseconds", "getMilliseconds", "getMilliseconds$annotations", "milliseconds", "getSeconds", "getSeconds$annotations", "seconds", "getMinutes", "getMinutes$annotations", "minutes", "getHours", "getHours$annotations", "hours", "getDays", "getDays$annotations", "days", "kotlin-stdlib"}, m1837k = 2, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
+@Metadata(d1 = {"\u0000,\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\t\n\u0000\n\u0002\u0010\u0006\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u000b\n\u0002\b4\u001a\u001b\u0010\u0004\u001a\u00020\u0003*\u00020\u00002\u0006\u0010\u0002\u001a\u00020\u0001H\u0007¢\u0006\u0004\b\u0004\u0010\u0005\u001a\u001b\u0010\u0004\u001a\u00020\u0003*\u00020\u00062\u0006\u0010\u0002\u001a\u00020\u0001H\u0007¢\u0006\u0004\b\u0004\u0010\u0007\u001a\u001b\u0010\u0004\u001a\u00020\u0003*\u00020\b2\u0006\u0010\u0002\u001a\u00020\u0001H\u0007¢\u0006\u0004\b\u0004\u0010\t\u001a\u001f\u0010\u000e\u001a\u00020\u00032\u0006\u0010\u000b\u001a\u00020\n2\u0006\u0010\r\u001a\u00020\fH\u0002¢\u0006\u0004\b\u000e\u0010\u000f\u001a\u0017\u0010\u0010\u001a\u00020\u00062\u0006\u0010\u000b\u001a\u00020\nH\u0002¢\u0006\u0004\b\u0010\u0010\u0011\u001a\u0017\u0010\u0013\u001a\u00020\u00062\u0006\u0010\u0012\u001a\u00020\u0006H\u0002¢\u0006\u0004\b\u0013\u0010\u0014\u001a\u0017\u0010\u0016\u001a\u00020\u00062\u0006\u0010\u0015\u001a\u00020\u0006H\u0002¢\u0006\u0004\b\u0016\u0010\u0014\u001a\u0017\u0010\u0018\u001a\u00020\u00032\u0006\u0010\u0017\u001a\u00020\u0006H\u0002¢\u0006\u0004\b\u0018\u0010\u0014\u001a\u0017\u0010\u001a\u001a\u00020\u00032\u0006\u0010\u0019\u001a\u00020\u0006H\u0002¢\u0006\u0004\b\u001a\u0010\u0014\u001a\u001f\u0010\u001d\u001a\u00020\u00032\u0006\u0010\u001b\u001a\u00020\u00062\u0006\u0010\u001c\u001a\u00020\u0000H\u0002¢\u0006\u0004\b\u001d\u0010\u001e\u001a\u0017\u0010\u001f\u001a\u00020\u00032\u0006\u0010\u0012\u001a\u00020\u0006H\u0002¢\u0006\u0004\b\u001f\u0010\u0014\u001a\u0017\u0010 \u001a\u00020\u00032\u0006\u0010\u0015\u001a\u00020\u0006H\u0002¢\u0006\u0004\b \u0010\u0014\"\u0014\u0010!\u001a\u00020\u00008\u0000X\u0080T¢\u0006\u0006\n\u0004\b!\u0010\"\"\u0014\u0010#\u001a\u00020\u00068\u0000X\u0080T¢\u0006\u0006\n\u0004\b#\u0010$\"\u0014\u0010%\u001a\u00020\u00068\u0000X\u0080T¢\u0006\u0006\n\u0004\b%\u0010$\"\u001e\u0010*\u001a\u00020\u0003*\u00020\u00008FX\u0087\u0004¢\u0006\f\u0012\u0004\b(\u0010)\u001a\u0004\b&\u0010'\"\u001e\u0010*\u001a\u00020\u0003*\u00020\u00068FX\u0087\u0004¢\u0006\f\u0012\u0004\b(\u0010+\u001a\u0004\b&\u0010\u0014\"\u001e\u0010*\u001a\u00020\u0003*\u00020\b8FX\u0087\u0004¢\u0006\f\u0012\u0004\b(\u0010-\u001a\u0004\b&\u0010,\"\u001e\u00100\u001a\u00020\u0003*\u00020\u00008FX\u0087\u0004¢\u0006\f\u0012\u0004\b/\u0010)\u001a\u0004\b.\u0010'\"\u001e\u00100\u001a\u00020\u0003*\u00020\u00068FX\u0087\u0004¢\u0006\f\u0012\u0004\b/\u0010+\u001a\u0004\b.\u0010\u0014\"\u001e\u00100\u001a\u00020\u0003*\u00020\b8FX\u0087\u0004¢\u0006\f\u0012\u0004\b/\u0010-\u001a\u0004\b.\u0010,\"\u001e\u00103\u001a\u00020\u0003*\u00020\u00008FX\u0087\u0004¢\u0006\f\u0012\u0004\b2\u0010)\u001a\u0004\b1\u0010'\"\u001e\u00103\u001a\u00020\u0003*\u00020\u00068FX\u0087\u0004¢\u0006\f\u0012\u0004\b2\u0010+\u001a\u0004\b1\u0010\u0014\"\u001e\u00103\u001a\u00020\u0003*\u00020\b8FX\u0087\u0004¢\u0006\f\u0012\u0004\b2\u0010-\u001a\u0004\b1\u0010,\"\u001e\u00106\u001a\u00020\u0003*\u00020\u00008FX\u0087\u0004¢\u0006\f\u0012\u0004\b5\u0010)\u001a\u0004\b4\u0010'\"\u001e\u00106\u001a\u00020\u0003*\u00020\u00068FX\u0087\u0004¢\u0006\f\u0012\u0004\b5\u0010+\u001a\u0004\b4\u0010\u0014\"\u001e\u00106\u001a\u00020\u0003*\u00020\b8FX\u0087\u0004¢\u0006\f\u0012\u0004\b5\u0010-\u001a\u0004\b4\u0010,\"\u001e\u00109\u001a\u00020\u0003*\u00020\u00008FX\u0087\u0004¢\u0006\f\u0012\u0004\b8\u0010)\u001a\u0004\b7\u0010'\"\u001e\u00109\u001a\u00020\u0003*\u00020\u00068FX\u0087\u0004¢\u0006\f\u0012\u0004\b8\u0010+\u001a\u0004\b7\u0010\u0014\"\u001e\u00109\u001a\u00020\u0003*\u00020\b8FX\u0087\u0004¢\u0006\f\u0012\u0004\b8\u0010-\u001a\u0004\b7\u0010,\"\u001e\u0010<\u001a\u00020\u0003*\u00020\u00008FX\u0087\u0004¢\u0006\f\u0012\u0004\b;\u0010)\u001a\u0004\b:\u0010'\"\u001e\u0010<\u001a\u00020\u0003*\u00020\u00068FX\u0087\u0004¢\u0006\f\u0012\u0004\b;\u0010+\u001a\u0004\b:\u0010\u0014\"\u001e\u0010<\u001a\u00020\u0003*\u00020\b8FX\u0087\u0004¢\u0006\f\u0012\u0004\b;\u0010-\u001a\u0004\b:\u0010,\"\u001e\u0010?\u001a\u00020\u0003*\u00020\u00008FX\u0087\u0004¢\u0006\f\u0012\u0004\b>\u0010)\u001a\u0004\b=\u0010'\"\u001e\u0010?\u001a\u00020\u0003*\u00020\u00068FX\u0087\u0004¢\u0006\f\u0012\u0004\b>\u0010+\u001a\u0004\b=\u0010\u0014\"\u001e\u0010?\u001a\u00020\u0003*\u00020\b8FX\u0087\u0004¢\u0006\f\u0012\u0004\b>\u0010-\u001a\u0004\b=\u0010,¨\u0006@"}, d2 = {"", "Lkotlin/time/DurationUnit;", "unit", "Lkotlin/time/Duration;", "toDuration", "(ILkotlin/time/DurationUnit;)J", "", "(JLkotlin/time/DurationUnit;)J", "", "(DLkotlin/time/DurationUnit;)J", "", "value", "", "strictIso", "parseDuration", "(Ljava/lang/String;Z)J", "parseOverLongIsoComponent", "(Ljava/lang/String;)J", "nanos", "nanosToMillis", "(J)J", "millis", "millisToNanos", "normalNanos", "durationOfNanos", "normalMillis", "durationOfMillis", "normalValue", "unitDiscriminator", "durationOf", "(JI)J", "durationOfNanosNormalized", "durationOfMillisNormalized", "NANOS_IN_MILLIS", "I", "MAX_NANOS", "J", "MAX_MILLIS", "getNanoseconds", "(I)J", "getNanoseconds$annotations", "(I)V", "nanoseconds", "(J)V", "(D)J", "(D)V", "getMicroseconds", "getMicroseconds$annotations", "microseconds", "getMilliseconds", "getMilliseconds$annotations", "milliseconds", "getSeconds", "getSeconds$annotations", "seconds", "getMinutes", "getMinutes$annotations", "minutes", "getHours", "getHours$annotations", "hours", "getDays", "getDays$annotations", "days", "kotlin-stdlib"}, k = 2, mv = {1, 9, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nDuration.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Duration.kt\nkotlin/time/DurationKt\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 3 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,1494:1\n1447#1,6:1496\n1450#1,3:1502\n1447#1,6:1505\n1447#1,6:1511\n1450#1,3:1520\n1#2:1495\n1734#3,3:1517\n*S KotlinDebug\n*F\n+ 1 Duration.kt\nkotlin/time/DurationKt\n*L\n1371#1:1496,6\n1405#1:1502,3\n1408#1:1505,6\n1411#1:1511,6\n1447#1:1520,3\n1436#1:1517,3\n*E\n"})
 public final class DurationKt {
     public static final long MAX_MILLIS = 4611686018427387903L;
@@ -175,36 +175,36 @@ public final class DurationKt {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static final long millisToNanos(long j) {
-        return j * ((long) 1000000);
+        return j * ((long) NANOS_IN_MILLIS);
     }
 
     @SinceKotlin(version = "1.6")
     @WasExperimental(markerClass = {ExperimentalTime.class})
-    public static final long toDuration(int i, @NotNull DurationUnit unit) {
-        Intrinsics.checkNotNullParameter(unit, "unit");
-        if (unit.compareTo(DurationUnit.SECONDS) <= 0) {
-            return durationOfNanos(DurationUnitKt__DurationUnitJvmKt.convertDurationUnitOverflow(i, unit, DurationUnit.NANOSECONDS));
+    public static final long toDuration(int i, @NotNull DurationUnit durationUnit) {
+        Intrinsics.checkNotNullParameter(durationUnit, "unit");
+        if (durationUnit.compareTo(DurationUnit.SECONDS) <= 0) {
+            return durationOfNanos(DurationUnitKt__DurationUnitJvmKt.convertDurationUnitOverflow(i, durationUnit, DurationUnit.NANOSECONDS));
         }
-        return toDuration(i, unit);
+        return toDuration(i, durationUnit);
     }
 
     @SinceKotlin(version = "1.6")
     @WasExperimental(markerClass = {ExperimentalTime.class})
-    public static final long toDuration(long j, @NotNull DurationUnit unit) {
-        Intrinsics.checkNotNullParameter(unit, "unit");
-        DurationUnit durationUnit = DurationUnit.NANOSECONDS;
-        long jConvertDurationUnitOverflow = DurationUnitKt__DurationUnitJvmKt.convertDurationUnitOverflow(MAX_NANOS, durationUnit, unit);
+    public static final long toDuration(long j, @NotNull DurationUnit durationUnit) {
+        Intrinsics.checkNotNullParameter(durationUnit, "unit");
+        DurationUnit durationUnit2 = DurationUnit.NANOSECONDS;
+        long jConvertDurationUnitOverflow = DurationUnitKt__DurationUnitJvmKt.convertDurationUnitOverflow(MAX_NANOS, durationUnit2, durationUnit);
         if ((-jConvertDurationUnitOverflow) <= j && j <= jConvertDurationUnitOverflow) {
-            return durationOfNanos(DurationUnitKt__DurationUnitJvmKt.convertDurationUnitOverflow(j, unit, durationUnit));
+            return durationOfNanos(DurationUnitKt__DurationUnitJvmKt.convertDurationUnitOverflow(j, durationUnit, durationUnit2));
         }
-        return durationOfMillis(RangesKt.coerceIn(DurationUnitKt__DurationUnitJvmKt.convertDurationUnit(j, unit, DurationUnit.MILLISECONDS), -4611686018427387903L, MAX_MILLIS));
+        return durationOfMillis(RangesKt.coerceIn(DurationUnitKt__DurationUnitJvmKt.convertDurationUnit(j, durationUnit, DurationUnit.MILLISECONDS), -4611686018427387903L, MAX_MILLIS));
     }
 
     @SinceKotlin(version = "1.6")
     @WasExperimental(markerClass = {ExperimentalTime.class})
-    public static final long toDuration(double d, @NotNull DurationUnit unit) {
-        Intrinsics.checkNotNullParameter(unit, "unit");
-        double dConvertDurationUnit = DurationUnitKt__DurationUnitJvmKt.convertDurationUnit(d, unit, DurationUnit.NANOSECONDS);
+    public static final long toDuration(double d, @NotNull DurationUnit durationUnit) {
+        Intrinsics.checkNotNullParameter(durationUnit, "unit");
+        double dConvertDurationUnit = DurationUnitKt__DurationUnitJvmKt.convertDurationUnit(d, durationUnit, DurationUnit.NANOSECONDS);
         if (Double.isNaN(dConvertDurationUnit)) {
             throw new IllegalArgumentException("Duration value cannot be NaN.");
         }
@@ -212,7 +212,7 @@ public final class DurationKt {
         if (-4611686018426999999L <= jRoundToLong && jRoundToLong < 4611686018427000000L) {
             return durationOfNanos(jRoundToLong);
         }
-        return durationOfMillisNormalized(MathKt.roundToLong(DurationUnitKt__DurationUnitJvmKt.convertDurationUnit(d, unit, DurationUnit.MILLISECONDS)));
+        return durationOfMillisNormalized(MathKt.roundToLong(DurationUnitKt__DurationUnitJvmKt.convertDurationUnit(d, durationUnit, DurationUnit.MILLISECONDS)));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -225,18 +225,19 @@ public final class DurationKt {
             throw new IllegalArgumentException("The string is empty");
         }
         Duration.Companion companion = Duration.INSTANCE;
-        long jM5853getZEROUwyO8pc = companion.m5853getZEROUwyO8pc();
+        long jM162getZEROUwyO8pc = companion.m162getZEROUwyO8pc();
         char cCharAt4 = str.charAt(0);
         boolean z2 = true;
         int length2 = (cCharAt4 == '+' || cCharAt4 == '-') ? 1 : 0;
         boolean z3 = length2 > 0;
-        boolean z4 = z3 && StringsKt.startsWith$default((CharSequence) str, '-', false, 2, (Object) null);
+        boolean z4 = z3 && StringsKt.startsWith$default((CharSequence) str, Soundex.SILENT_MARKER, false, 2, (Object) null);
         if (length <= length2) {
             throw new IllegalArgumentException("No components");
         }
-        char c = ':';
+        char cCharAt5 = str.charAt(length2);
+        char c = AbstractJsonLexerKt.COLON;
         char c2 = '0';
-        if (str.charAt(length2) == 'P') {
+        if (cCharAt5 == 'P') {
             int i = length2 + 1;
             if (i == length) {
                 throw new IllegalArgumentException();
@@ -248,7 +249,7 @@ public final class DurationKt {
                     int i2 = i;
                     while (i2 < str.length() && ((c2 <= (cCharAt3 = str.charAt(i2)) && cCharAt3 < c) || StringsKt.contains$default((CharSequence) "+-.", cCharAt3, false, 2, (Object) null))) {
                         i2++;
-                        c = ':';
+                        c = AbstractJsonLexerKt.COLON;
                         c2 = '0';
                     }
                     Intrinsics.checkNotNull(str, "null cannot be cast to non-null type java.lang.String");
@@ -261,28 +262,28 @@ public final class DurationKt {
                     if (length3 < 0 || length3 >= str.length()) {
                         throw new IllegalArgumentException("Missing unit for value " + strSubstring);
                     }
-                    char cCharAt5 = str.charAt(length3);
+                    char cCharAt6 = str.charAt(length3);
                     int i3 = length3 + 1;
-                    DurationUnit durationUnitDurationUnitByIsoChar = DurationUnitKt__DurationUnitKt.durationUnitByIsoChar(cCharAt5, z5);
+                    DurationUnit durationUnitDurationUnitByIsoChar = DurationUnitKt__DurationUnitKt.durationUnitByIsoChar(cCharAt6, z5);
                     if (durationUnit != null && durationUnit.compareTo(durationUnitDurationUnitByIsoChar) <= 0) {
                         throw new IllegalArgumentException("Unexpected order of duration components");
                     }
                     int iIndexOf$default = StringsKt.indexOf$default((CharSequence) strSubstring, '.', 0, false, 6, (Object) null);
                     if (durationUnitDurationUnitByIsoChar != DurationUnit.SECONDS || iIndexOf$default <= 0) {
-                        jM5853getZEROUwyO8pc = Duration.m5807plusLRDsOJo(jM5853getZEROUwyO8pc, toDuration(parseOverLongIsoComponent(strSubstring), durationUnitDurationUnitByIsoChar));
+                        jM162getZEROUwyO8pc = Duration.m116plusLRDsOJo(jM162getZEROUwyO8pc, toDuration(parseOverLongIsoComponent(strSubstring), durationUnitDurationUnitByIsoChar));
                     } else {
                         Intrinsics.checkNotNull(strSubstring, "null cannot be cast to non-null type java.lang.String");
                         String strSubstring2 = strSubstring.substring(0, iIndexOf$default);
                         Intrinsics.checkNotNullExpressionValue(strSubstring2, "substring(...)");
-                        long jM5807plusLRDsOJo = Duration.m5807plusLRDsOJo(jM5853getZEROUwyO8pc, toDuration(parseOverLongIsoComponent(strSubstring2), durationUnitDurationUnitByIsoChar));
+                        long jM116plusLRDsOJo = Duration.m116plusLRDsOJo(jM162getZEROUwyO8pc, toDuration(parseOverLongIsoComponent(strSubstring2), durationUnitDurationUnitByIsoChar));
                         Intrinsics.checkNotNull(strSubstring, "null cannot be cast to non-null type java.lang.String");
                         String strSubstring3 = strSubstring.substring(iIndexOf$default);
                         Intrinsics.checkNotNullExpressionValue(strSubstring3, "substring(...)");
-                        jM5853getZEROUwyO8pc = Duration.m5807plusLRDsOJo(jM5807plusLRDsOJo, toDuration(Double.parseDouble(strSubstring3), durationUnitDurationUnitByIsoChar));
+                        jM162getZEROUwyO8pc = Duration.m116plusLRDsOJo(jM116plusLRDsOJo, toDuration(Double.parseDouble(strSubstring3), durationUnitDurationUnitByIsoChar));
                     }
                     i = i3;
                     durationUnit = durationUnitDurationUnitByIsoChar;
-                    c = ':';
+                    c = AbstractJsonLexerKt.COLON;
                     c2 = '0';
                     z2 = true;
                 } else {
@@ -297,9 +298,9 @@ public final class DurationKt {
                 throw new IllegalArgumentException();
             }
             String str2 = "Unexpected order of duration components";
-            long jM5807plusLRDsOJo2 = jM5853getZEROUwyO8pc;
+            long jM116plusLRDsOJo2 = jM162getZEROUwyO8pc;
             if (StringsKt.regionMatches(str, length2, "Infinity", 0, Math.max(length - length2, 8), true)) {
-                jM5853getZEROUwyO8pc = companion.m5851getINFINITEUwyO8pc();
+                jM162getZEROUwyO8pc = companion.m160getINFINITEUwyO8pc();
             } else {
                 boolean z6 = !z3;
                 if (z3 && str.charAt(length2) == '(' && StringsKt.last(str) == ')') {
@@ -347,39 +348,39 @@ public final class DurationKt {
                         Intrinsics.checkNotNull(strSubstring4, "null cannot be cast to non-null type java.lang.String");
                         String strSubstring6 = strSubstring4.substring(0, iIndexOf$default2);
                         Intrinsics.checkNotNullExpressionValue(strSubstring6, "substring(...)");
-                        long jM5807plusLRDsOJo3 = Duration.m5807plusLRDsOJo(jM5807plusLRDsOJo2, toDuration(Long.parseLong(strSubstring6), durationUnitDurationUnitByShortName));
+                        long jM116plusLRDsOJo3 = Duration.m116plusLRDsOJo(jM116plusLRDsOJo2, toDuration(Long.parseLong(strSubstring6), durationUnitDurationUnitByShortName));
                         Intrinsics.checkNotNull(strSubstring4, "null cannot be cast to non-null type java.lang.String");
                         String strSubstring7 = strSubstring4.substring(iIndexOf$default2);
                         Intrinsics.checkNotNullExpressionValue(strSubstring7, "substring(...)");
-                        jM5807plusLRDsOJo2 = Duration.m5807plusLRDsOJo(jM5807plusLRDsOJo3, toDuration(Double.parseDouble(strSubstring7), durationUnitDurationUnitByShortName));
+                        jM116plusLRDsOJo2 = Duration.m116plusLRDsOJo(jM116plusLRDsOJo3, toDuration(Double.parseDouble(strSubstring7), durationUnitDurationUnitByShortName));
                         if (length2 < length) {
                             length2 = length2;
                             throw new IllegalArgumentException("Fractional component must be last");
                         }
                         length2 = length2;
                     } else {
-                        jM5807plusLRDsOJo2 = Duration.m5807plusLRDsOJo(jM5807plusLRDsOJo2, toDuration(Long.parseLong(strSubstring4), durationUnitDurationUnitByShortName));
+                        jM116plusLRDsOJo2 = Duration.m116plusLRDsOJo(jM116plusLRDsOJo2, toDuration(Long.parseLong(strSubstring4), durationUnitDurationUnitByShortName));
                     }
                     str2 = str3;
                     durationUnit2 = durationUnitDurationUnitByShortName;
                     z7 = true;
                 }
-                jM5853getZEROUwyO8pc = jM5807plusLRDsOJo2;
+                jM162getZEROUwyO8pc = jM116plusLRDsOJo2;
             }
         }
-        return z4 ? Duration.m5824unaryMinusUwyO8pc(jM5853getZEROUwyO8pc) : jM5853getZEROUwyO8pc;
+        return z4 ? Duration.m133unaryMinusUwyO8pc(jM162getZEROUwyO8pc) : jM162getZEROUwyO8pc;
     }
 
     private static final long parseOverLongIsoComponent(String str) {
         int length = str.length();
         int i = (length <= 0 || !StringsKt.contains$default((CharSequence) "+-", str.charAt(0), false, 2, (Object) null)) ? 0 : 1;
         if (length - i > 16) {
-            Iterable intRange = new IntRange(i, StringsKt.getLastIndex(str));
-            if (!(intRange instanceof Collection) || !((Collection) intRange).isEmpty()) {
-                Iterator it = intRange.iterator();
+            Collection intRange = new IntRange(i, StringsKt.getLastIndex(str));
+            if (!(intRange instanceof Collection) || !intRange.isEmpty()) {
+                IntIterator it = intRange.iterator();
                 while (true) {
                     if (it.hasNext()) {
-                        char cCharAt = str.charAt(((IntIterator) it).nextInt());
+                        char cCharAt = str.charAt(it.nextInt());
                         if ('0' > cCharAt || cCharAt >= ':') {
                         }
                     }
@@ -387,7 +388,7 @@ public final class DurationKt {
             }
             return str.charAt(0) == '-' ? Long.MIN_VALUE : Long.MAX_VALUE;
         }
-        if (StringsKt.startsWith$default(str, Marker.ANY_NON_NULL_MARKER, false, 2, (Object) null)) {
+        if (StringsKt.startsWith$default(str, "+", false, 2, (Object) null)) {
             str = StringsKt.drop(str, 1);
         }
         return Long.parseLong(str);
@@ -395,22 +396,22 @@ public final class DurationKt {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static final long nanosToMillis(long j) {
-        return j / ((long) 1000000);
+        return j / ((long) NANOS_IN_MILLIS);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public static final long durationOfNanos(long j) {
-        return Duration.m5772constructorimpl(j << 1);
+        return Duration.m81constructorimpl(j << 1);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public static final long durationOfMillis(long j) {
-        return Duration.m5772constructorimpl((j << 1) + 1);
+        return Duration.m81constructorimpl((j << 1) + 1);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public static final long durationOf(long j, int i) {
-        return Duration.m5772constructorimpl((j << 1) + ((long) i));
+        return Duration.m81constructorimpl((j << 1) + ((long) i));
     }
 
     /* JADX INFO: Access modifiers changed from: private */

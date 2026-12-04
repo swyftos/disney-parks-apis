@@ -15,9 +15,8 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 import javax.annotation.Nullable;
 import javax.annotation.concurrent.ThreadSafe;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @ThreadSafe
 public class DirectApkSoSource extends SoSource implements RecoverableSoSource {
     private final Set mDirectApkLdPaths;
@@ -40,16 +39,16 @@ public class DirectApkSoSource extends SoSource implements RecoverableSoSource {
         for (String str2 : this.mDirectApkLdPaths) {
             Set set = (Set) this.mLibsInApkCache.get(str2);
             if (TextUtils.isEmpty(str2) || set == null || !set.contains(str)) {
-                LogUtil.m1409v(SoLoader.TAG, str + " not found on " + str2);
+                LogUtil.v(SoLoader.TAG, str + " not found on " + str2);
             } else {
                 loadDependencies(str2, str, i, threadPolicy);
                 try {
                     i |= 4;
                     SoLoader.sSoFileLoader.load(str2 + File.separator + str, i);
-                    LogUtil.m1403d(SoLoader.TAG, str + " found on " + str2);
+                    LogUtil.d(SoLoader.TAG, str + " found on " + str2);
                     return 1;
                 } catch (UnsatisfiedLinkError e) {
-                    LogUtil.m1412w(SoLoader.TAG, str + " not found on " + str2 + " flag: " + i, e);
+                    LogUtil.w(SoLoader.TAG, str + " not found on " + str2 + " flag: " + i, e);
                 }
             }
         }
@@ -100,14 +99,14 @@ public class DirectApkSoSource extends SoSource implements RecoverableSoSource {
             StringBuilder sb = new StringBuilder();
             sb.append("Cannot compute fallback path, apk path is ");
             sb.append(str == null ? "null" : "empty");
-            LogUtil.m1411w(SoLoader.TAG, sb.toString());
+            LogUtil.w(SoLoader.TAG, sb.toString());
             return null;
         }
         if (supportedAbis == null || supportedAbis.length == 0) {
             StringBuilder sb2 = new StringBuilder();
             sb2.append("Cannot compute fallback path, supportedAbis is ");
             sb2.append(supportedAbis == null ? "null" : "empty");
-            LogUtil.m1411w(SoLoader.TAG, sb2.toString());
+            LogUtil.w(SoLoader.TAG, sb2.toString());
             return null;
         }
         return str + "!/lib/" + supportedAbis[0];
@@ -167,7 +166,7 @@ public class DirectApkSoSource extends SoSource implements RecoverableSoSource {
             String libraryPathInApk = getLibraryPathInApk(str, str2);
             ZipEntry entry = zipFile.getEntry(libraryPathInApk);
             if (entry == null) {
-                LogUtil.m1405e(SoLoader.TAG, libraryPathInApk + " not found in " + apkPathFromLdPath);
+                LogUtil.e(SoLoader.TAG, libraryPathInApk + " not found in " + apkPathFromLdPath);
                 zipFile.close();
                 return;
             }
@@ -209,7 +208,7 @@ public class DirectApkSoSource extends SoSource implements RecoverableSoSource {
 
     @Override // com.facebook.soloader.SoSource
     public String toString() {
-        return getName() + "[root = " + this.mDirectApkLdPaths.toString() + AbstractJsonLexerKt.END_LIST;
+        return getName() + "[root = " + this.mDirectApkLdPaths.toString() + ']';
     }
 
     private void appendLibsInApkCache(String str, String str2) {

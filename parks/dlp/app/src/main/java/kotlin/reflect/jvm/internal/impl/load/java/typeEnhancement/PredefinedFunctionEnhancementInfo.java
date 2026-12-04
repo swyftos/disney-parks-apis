@@ -9,7 +9,7 @@ import kotlin.jvm.internal.SourceDebugExtension;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\npredefinedEnhancementInfo.kt\nKotlin\n*S Kotlin\n*F\n+ 1 predefinedEnhancementInfo.kt\norg/jetbrains/kotlin/load/java/typeEnhancement/PredefinedFunctionEnhancementInfo\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,315:1\n1557#2:316\n1628#2,3:317\n*S KotlinDebug\n*F\n+ 1 predefinedEnhancementInfo.kt\norg/jetbrains/kotlin/load/java/typeEnhancement/PredefinedFunctionEnhancementInfo\n*L\n41#1:316\n41#1:317,3\n*E\n"})
 public final class PredefinedFunctionEnhancementInfo {
     private final String errorsSinceLanguageVersion;
@@ -21,16 +21,16 @@ public final class PredefinedFunctionEnhancementInfo {
         this(null, null, null, 7, null);
     }
 
-    public PredefinedFunctionEnhancementInfo(@Nullable TypeEnhancementInfo typeEnhancementInfo, @NotNull List<TypeEnhancementInfo> parametersInfo, @Nullable String str) {
-        Intrinsics.checkNotNullParameter(parametersInfo, "parametersInfo");
+    public PredefinedFunctionEnhancementInfo(@Nullable TypeEnhancementInfo typeEnhancementInfo, @NotNull List<TypeEnhancementInfo> list, @Nullable String str) {
+        Intrinsics.checkNotNullParameter(list, "parametersInfo");
         this.returnTypeInfo = typeEnhancementInfo;
-        this.parametersInfo = parametersInfo;
+        this.parametersInfo = list;
         this.errorsSinceLanguageVersion = str;
         PredefinedFunctionEnhancementInfo predefinedFunctionEnhancementInfo = null;
         if (str != null) {
             TypeEnhancementInfo typeEnhancementInfoCopyForWarnings = typeEnhancementInfo != null ? typeEnhancementInfo.copyForWarnings() : null;
-            ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(parametersInfo, 10));
-            for (TypeEnhancementInfo typeEnhancementInfo2 : parametersInfo) {
+            ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(list, 10));
+            for (TypeEnhancementInfo typeEnhancementInfo2 : list) {
                 arrayList.add(typeEnhancementInfo2 != null ? typeEnhancementInfo2.copyForWarnings() : null);
             }
             predefinedFunctionEnhancementInfo = new PredefinedFunctionEnhancementInfo(typeEnhancementInfoCopyForWarnings, arrayList, null);

@@ -1,6 +1,5 @@
 package io.reactivex.observers;
 
-import ch.qos.logback.core.CoreConstants;
 import io.reactivex.Notification;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.exceptions.CompositeException;
@@ -18,7 +17,7 @@ import java.util.List;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class BaseTestConsumer<T, U extends BaseTestConsumer<T, U>> implements Disposable {
     protected boolean checkSubscriptionOnce;
     protected long completions;
@@ -89,7 +88,7 @@ public abstract class BaseTestConsumer<T, U extends BaseTestConsumer<T, U>> impl
             sb.append(", tag = ");
             sb.append(charSequence);
         }
-        sb.append(CoreConstants.RIGHT_PARENTHESIS_CHAR);
+        sb.append(')');
         AssertionError assertionError = new AssertionError(sb.toString());
         if (!this.errors.isEmpty()) {
             if (this.errors.size() == 1) {

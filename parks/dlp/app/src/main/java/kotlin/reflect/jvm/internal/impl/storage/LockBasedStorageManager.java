@@ -1,7 +1,5 @@
 package kotlin.reflect.jvm.internal.impl.storage;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
-import gherkin.GherkinLanguageConstants;
 import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
@@ -12,15 +10,16 @@ import kotlin.jvm.functions.Function1;
 import kotlin.reflect.jvm.internal.impl.utils.ExceptionUtilsKt;
 import kotlin.reflect.jvm.internal.impl.utils.WrappedValues;
 import kotlin.text.StringsKt;
+import org.bouncycastle.asn1.eac.EACTags;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class LockBasedStorageManager implements StorageManager {
     private final String debugText;
     private final ExceptionHandlingStrategy exceptionHandlingStrategy;
     protected final SimpleLock lock;
-    private static final String PACKAGE_NAME = StringsKt.substringBeforeLast(LockBasedStorageManager.class.getCanonicalName(), InstructionFileId.DOT, "");
+    private static final String PACKAGE_NAME = StringsKt.substringBeforeLast(LockBasedStorageManager.class.getCanonicalName(), ".", "");
     public static final StorageManager NO_LOCKS = new LockBasedStorageManager("NO_LOCKS", ExceptionHandlingStrategy.THROW, EmptySimpleLock.INSTANCE) { // from class: kotlin.reflect.jvm.internal.impl.storage.LockBasedStorageManager.1
         private static /* synthetic */ void $$$reportNull$$$0(int i) {
             String str = i != 1 ? "Argument for @NotNull parameter '%s' of %s.%s must not be null" : "@NotNull method %s.%s must not return null";
@@ -135,7 +134,7 @@ public class LockBasedStorageManager implements StorageManager {
                 case 35:
                     objArr[0] = "source";
                     break;
-                case 36:
+                case EACTags.APPLICATION_EXPIRATION_DATE /* 36 */:
                     objArr[0] = "throwable";
                     break;
                 default:
@@ -213,7 +212,7 @@ public class LockBasedStorageManager implements StorageManager {
             case 35:
                 objArr[2] = "recursionDetectedDefault";
                 break;
-            case 36:
+            case EACTags.APPLICATION_EXPIRATION_DATE /* 36 */:
                 objArr[2] = "sanitizeStackTrace";
                 break;
             default:
@@ -251,7 +250,7 @@ public class LockBasedStorageManager implements StorageManager {
     }
 
     public String toString() {
-        return getClass().getSimpleName() + GherkinLanguageConstants.TAG_PREFIX + Integer.toHexString(hashCode()) + " (" + this.debugText + ")";
+        return getClass().getSimpleName() + "@" + Integer.toHexString(hashCode()) + " (" + this.debugText + ")";
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.storage.StorageManager
@@ -411,9 +410,9 @@ public class LockBasedStorageManager implements StorageManager {
         }
         this.lock.lock();
         try {
-            T tInvoke = function0.invoke();
+            T t = (T) function0.invoke();
             this.lock.unlock();
-            return tInvoke;
+            return t;
         } catch (Throwable th) {
             try {
                 throw this.exceptionHandlingStrategy.handleException(th);
@@ -533,7 +532,6 @@ public class LockBasedStorageManager implements StorageManager {
         /* JADX WARN: Code duplicated, block: B:21:0x0042 A[Catch: all -> 0x0024, TryCatch #1 {all -> 0x0024, blocks: (B:7:0x0012, B:9:0x0018, B:14:0x0026, B:16:0x002a, B:18:0x0039, B:19:0x003e, B:21:0x0042, B:23:0x004d, B:24:0x0052, B:28:0x0061, B:30:0x0067, B:32:0x006d, B:33:0x0073, B:34:0x007d, B:35:0x007e, B:36:0x0084, B:25:0x0054), top: B:41:0x0012, inners: #0 }] */
         /* JADX WARN: Code duplicated, block: B:23:0x004d A[Catch: all -> 0x0024, TryCatch #1 {all -> 0x0024, blocks: (B:7:0x0012, B:9:0x0018, B:14:0x0026, B:16:0x002a, B:18:0x0039, B:19:0x003e, B:21:0x0042, B:23:0x004d, B:24:0x0052, B:28:0x0061, B:30:0x0067, B:32:0x006d, B:33:0x0073, B:34:0x007d, B:35:0x007e, B:36:0x0084, B:25:0x0054), top: B:41:0x0012, inners: #0 }] */
         /* JADX WARN: Code duplicated, block: B:24:0x0052 A[Catch: all -> 0x0024, TRY_LEAVE, TryCatch #1 {all -> 0x0024, blocks: (B:7:0x0012, B:9:0x0018, B:14:0x0026, B:16:0x002a, B:18:0x0039, B:19:0x003e, B:21:0x0042, B:23:0x004d, B:24:0x0052, B:28:0x0061, B:30:0x0067, B:32:0x006d, B:33:0x0073, B:34:0x007d, B:35:0x007e, B:36:0x0084, B:25:0x0054), top: B:41:0x0012, inners: #0 }] */
-        @Override // kotlin.jvm.functions.Function0
         public Object invoke() {
             Object objInvoke;
             RecursionDetectedResult recursionDetectedResultRecursionDetected;
@@ -643,7 +641,7 @@ public class LockBasedStorageManager implements StorageManager {
             this.valuePostCompute = null;
         }
 
-        @Override // kotlin.reflect.jvm.internal.impl.storage.LockBasedStorageManager.LockBasedLazyValue, kotlin.jvm.functions.Function0
+        @Override // kotlin.reflect.jvm.internal.impl.storage.LockBasedStorageManager.LockBasedLazyValue
         public Object invoke() {
             SingleThreadValue singleThreadValue = this.valuePostCompute;
             if (singleThreadValue != null && singleThreadValue.hasValue()) {
@@ -699,7 +697,7 @@ public class LockBasedStorageManager implements StorageManager {
             }
         }
 
-        @Override // kotlin.reflect.jvm.internal.impl.storage.LockBasedStorageManager.LockBasedLazyValueWithPostCompute, kotlin.reflect.jvm.internal.impl.storage.LockBasedStorageManager.LockBasedLazyValue, kotlin.jvm.functions.Function0
+        @Override // kotlin.reflect.jvm.internal.impl.storage.LockBasedStorageManager.LockBasedLazyValueWithPostCompute, kotlin.reflect.jvm.internal.impl.storage.LockBasedStorageManager.LockBasedLazyValue
         public Object invoke() {
             Object objInvoke = super.invoke();
             if (objInvoke == null) {
@@ -745,7 +743,7 @@ public class LockBasedStorageManager implements StorageManager {
             }
         }
 
-        @Override // kotlin.reflect.jvm.internal.impl.storage.LockBasedStorageManager.LockBasedLazyValue, kotlin.jvm.functions.Function0
+        @Override // kotlin.reflect.jvm.internal.impl.storage.LockBasedStorageManager.LockBasedLazyValue
         public Object invoke() {
             Object objInvoke = super.invoke();
             if (objInvoke == null) {
@@ -813,7 +811,6 @@ public class LockBasedStorageManager implements StorageManager {
         /* JADX WARN: Code duplicated, block: B:26:0x0059  */
         /* JADX WARN: Code duplicated, block: B:29:0x0071  */
         /* JADX WARN: Code duplicated, block: B:31:0x0079 A[Catch: all -> 0x007e, TRY_ENTER, TryCatch #3 {all -> 0x007e, blocks: (B:27:0x005a, B:31:0x0079, B:32:0x007d), top: B:66:0x005a, outer: #1 }] */
-        @Override // kotlin.jvm.functions.Function1
         public Object invoke(Object obj) {
             AssertionError assertionErrorRaceCondition;
             Object objInvoke;
@@ -1012,7 +1009,7 @@ public class LockBasedStorageManager implements StorageManager {
             }
         }
 
-        @Override // kotlin.reflect.jvm.internal.impl.storage.LockBasedStorageManager.MapBasedMemoizedFunction, kotlin.jvm.functions.Function1
+        @Override // kotlin.reflect.jvm.internal.impl.storage.LockBasedStorageManager.MapBasedMemoizedFunction
         public Object invoke(Object obj) {
             Object objInvoke = super.invoke(obj);
             if (objInvoke == null) {
@@ -1072,7 +1069,6 @@ public class LockBasedStorageManager implements StorageManager {
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         private CacheWithNullableValuesBasedOnMemoizedFunction(LockBasedStorageManager lockBasedStorageManager, ConcurrentMap concurrentMap) {
             super(lockBasedStorageManager, concurrentMap, new Function1() { // from class: kotlin.reflect.jvm.internal.impl.storage.LockBasedStorageManager.CacheWithNullableValuesBasedOnMemoizedFunction.1
-                @Override // kotlin.jvm.functions.Function1
                 public Object invoke(KeyWithComputation keyWithComputation) {
                     return keyWithComputation.computation.invoke();
                 }

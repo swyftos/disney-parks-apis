@@ -5,7 +5,7 @@ import java.security.cert.X509Certificate;
 import org.bouncycastle.asn1.x509.Certificate;
 import org.bouncycastle.cert.X509CertificateHolder;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class JcaX509CertificateHolder extends X509CertificateHolder {
     public JcaX509CertificateHolder(X509Certificate x509Certificate) throws CertificateEncodingException {
         super(Certificate.getInstance(x509Certificate.getEncoded()));

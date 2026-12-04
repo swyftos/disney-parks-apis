@@ -19,10 +19,10 @@ import androidx.camera.core.FocusMeteringAction;
 import androidx.camera.core.ZoomState;
 import androidx.camera.core.impl.utils.CameraOrientationUtil;
 import androidx.core.util.Preconditions;
-import androidx.lifecycle.LiveData;
+import androidx.savedstate.LiveData;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @ExperimentalCamera2Interop
 public class Camera2PhysicalCameraInfoImpl implements CameraInfo {
     private final Camera2CameraInfo mCamera2CameraInfo = new Camera2CameraInfo(this);

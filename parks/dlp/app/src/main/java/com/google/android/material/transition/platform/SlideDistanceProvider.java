@@ -18,7 +18,7 @@ import com.google.android.material.R;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RequiresApi(21)
 public final class SlideDistanceProvider implements VisibilityAnimatorProvider {
     private int slideDistance = -1;

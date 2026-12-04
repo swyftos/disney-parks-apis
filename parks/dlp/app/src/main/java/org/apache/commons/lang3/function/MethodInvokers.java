@@ -1,6 +1,5 @@
 package org.apache.commons.lang3.function;
 
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandleProxies;
 import java.lang.invoke.MethodHandles;
@@ -12,7 +11,7 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 import org.apache.commons.lang3.exception.UncheckedIllegalAccessException;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class MethodInvokers {
     public static <T, U> BiConsumer<T, U> asBiConsumer(Method method) {
         return (BiConsumer) asInterfaceInstance(BiConsumer.class, method);
@@ -52,7 +51,7 @@ public final class MethodInvokers {
     }
 
     private static Method requireMethod(Method method) {
-        Objects.requireNonNull(method, TCEventPropertiesNames.TCE_METHOD);
+        Objects.requireNonNull(method, "method");
         return method;
     }
 

@@ -1,22 +1,23 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.core.base;
 
-import androidx.camera.video.AudioStats;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.Base64Variant;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonParseException;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonParser;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonProcessingException;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonStreamContext;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonToken;
-import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.p103io.JsonEOFException;
-import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.p103io.NumberInput;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.io.JsonEOFException;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.io.NumberInput;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.util.ByteArrayBuilder;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.util.VersionUtil;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.math.BigInteger;
-import org.apache.commons.codec.CharEncoding;
+import kotlin.jvm.internal.IntCompanionObject;
+import kotlin.jvm.internal.LongCompanionObject;
+import org.picocontainer.Characteristics;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class ParserMinimalBase extends JsonParser {
     protected static final BigDecimal BD_MAX_INT;
     protected static final BigDecimal BD_MAX_LONG;
@@ -114,7 +115,7 @@ public abstract class ParserMinimalBase extends JsonParser {
         BI_MAX_INT = bigIntegerValueOf2;
         BigInteger bigIntegerValueOf3 = BigInteger.valueOf(Long.MIN_VALUE);
         BI_MIN_LONG = bigIntegerValueOf3;
-        BigInteger bigIntegerValueOf4 = BigInteger.valueOf(Long.MAX_VALUE);
+        BigInteger bigIntegerValueOf4 = BigInteger.valueOf(LongCompanionObject.MAX_VALUE);
         BI_MAX_LONG = bigIntegerValueOf4;
         BD_MIN_LONG = new BigDecimal(bigIntegerValueOf3);
         BD_MAX_LONG = new BigDecimal(bigIntegerValueOf4);
@@ -140,7 +141,7 @@ public abstract class ParserMinimalBase extends JsonParser {
         if (jsonToken == null) {
             return 0;
         }
-        return jsonToken.m1809id();
+        return jsonToken.id();
     }
 
     @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonParser
@@ -154,7 +155,7 @@ public abstract class ParserMinimalBase extends JsonParser {
         if (jsonToken == null) {
             return 0;
         }
-        return jsonToken.m1809id();
+        return jsonToken.id();
     }
 
     @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonParser
@@ -168,7 +169,7 @@ public abstract class ParserMinimalBase extends JsonParser {
         if (jsonToken == null) {
             return i == 0;
         }
-        return jsonToken.m1809id() == i;
+        return jsonToken.id() == i;
     }
 
     @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonParser
@@ -237,13 +238,13 @@ public abstract class ParserMinimalBase extends JsonParser {
     public boolean getValueAsBoolean(boolean z) throws IOException {
         JsonToken jsonToken = this._currToken;
         if (jsonToken != null) {
-            switch (jsonToken.m1809id()) {
+            switch (jsonToken.id()) {
                 case 6:
                     String strTrim = getText().trim();
-                    if ("true".equals(strTrim)) {
+                    if (Characteristics.TRUE.equals(strTrim)) {
                         return true;
                     }
-                    if ("false".equals(strTrim) || _hasTextualNull(strTrim)) {
+                    if (Characteristics.FALSE.equals(strTrim) || _hasTextualNull(strTrim)) {
                         return false;
                     }
                     break;
@@ -281,15 +282,15 @@ public abstract class ParserMinimalBase extends JsonParser {
             return getIntValue();
         }
         if (jsonToken != null) {
-            int iM1809id = jsonToken.m1809id();
-            if (iM1809id == 6) {
+            int iId = jsonToken.id();
+            if (iId == 6) {
                 String text = getText();
                 if (_hasTextualNull(text)) {
                     return 0;
                 }
                 return NumberInput.parseAsInt(text, i);
             }
-            switch (iM1809id) {
+            switch (iId) {
                 case 9:
                     return 1;
                 case 10:
@@ -323,15 +324,15 @@ public abstract class ParserMinimalBase extends JsonParser {
             return getLongValue();
         }
         if (jsonToken != null) {
-            int iM1809id = jsonToken.m1809id();
-            if (iM1809id == 6) {
+            int iId = jsonToken.id();
+            if (iId == 6) {
                 String text = getText();
                 if (_hasTextualNull(text)) {
                     return 0L;
                 }
                 return NumberInput.parseAsLong(text, j);
             }
-            switch (iM1809id) {
+            switch (iId) {
                 case 9:
                     return 1L;
                 case 10:
@@ -353,10 +354,13 @@ public abstract class ParserMinimalBase extends JsonParser {
     public double getValueAsDouble(double d) throws IOException {
         JsonToken jsonToken = this._currToken;
         if (jsonToken != null) {
-            switch (jsonToken.m1809id()) {
+            switch (jsonToken.id()) {
                 case 6:
                     String text = getText();
-                    return _hasTextualNull(text) ? AudioStats.AUDIO_AMPLITUDE_NONE : NumberInput.parseAsDouble(text, d);
+                    if (_hasTextualNull(text)) {
+                        return 0.0d;
+                    }
+                    return NumberInput.parseAsDouble(text, d);
                 case 7:
                 case 8:
                     return getDoubleValue();
@@ -364,7 +368,7 @@ public abstract class ParserMinimalBase extends JsonParser {
                     return 1.0d;
                 case 10:
                 case 11:
-                    return AudioStats.AUDIO_AMPLITUDE_NONE;
+                    return 0.0d;
                 case 12:
                     Object embeddedObject = getEmbeddedObject();
                     if (embeddedObject instanceof Number) {
@@ -426,11 +430,11 @@ public abstract class ParserMinimalBase extends JsonParser {
     }
 
     protected void reportOverflowInt() throws IOException {
-        _reportError(String.format("Numeric value (%s) out of range of int (%d - %s)", _longIntegerDesc(getText()), Integer.MIN_VALUE, Integer.MAX_VALUE));
+        _reportError(String.format("Numeric value (%s) out of range of int (%d - %s)", _longIntegerDesc(getText()), Integer.valueOf(IntCompanionObject.MIN_VALUE), Integer.valueOf(IntCompanionObject.MAX_VALUE)));
     }
 
     protected void reportOverflowLong() throws IOException {
-        _reportError(String.format("Numeric value (%s) out of range of long (%d - %s)", _longIntegerDesc(getText()), Long.MIN_VALUE, Long.MAX_VALUE));
+        _reportError(String.format("Numeric value (%s) out of range of long (%d - %s)", _longIntegerDesc(getText()), Long.MIN_VALUE, Long.valueOf(LongCompanionObject.MAX_VALUE)));
     }
 
     protected String _longIntegerDesc(String str) {
@@ -514,7 +518,7 @@ public abstract class ParserMinimalBase extends JsonParser {
         if (isEnabled(JsonParser.Feature.ALLOW_BACKSLASH_ESCAPING_ANY_CHARACTER)) {
             return c;
         }
-        if (c == '\'' && isEnabled(JsonParser.Feature.ALLOW_SINGLE_QUOTES)) {
+        if (c == INT_APOS && isEnabled(JsonParser.Feature.ALLOW_SINGLE_QUOTES)) {
             return c;
         }
         _reportError("Unrecognized character escape " + _getCharDesc(c));
@@ -567,7 +571,7 @@ public abstract class ParserMinimalBase extends JsonParser {
 
     protected static String _ascii(byte[] bArr) {
         try {
-            return new String(bArr, CharEncoding.US_ASCII);
+            return new String(bArr, "US-ASCII");
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

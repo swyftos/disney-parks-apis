@@ -5,7 +5,7 @@ import androidx.camera.camera2.internal.compat.quirk.TorchFlashRequiredFor3aUpda
 import androidx.camera.core.Logger;
 import androidx.camera.core.impl.Quirks;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class UseFlashModeTorchFor3aUpdate {
     private final TorchFlashRequiredFor3aUpdateQuirk mTorchFlashRequiredFor3AUpdateQuirk;
 
@@ -16,7 +16,7 @@ public class UseFlashModeTorchFor3aUpdate {
     public boolean shouldUseFlashModeTorch() {
         TorchFlashRequiredFor3aUpdateQuirk torchFlashRequiredFor3aUpdateQuirk = this.mTorchFlashRequiredFor3AUpdateQuirk;
         boolean z = torchFlashRequiredFor3aUpdateQuirk != null && torchFlashRequiredFor3aUpdateQuirk.isFlashModeTorchRequired();
-        Logger.m28d("UseFlashModeTorchFor3aUpdate", "shouldUseFlashModeTorch: " + z);
+        Logger.d("UseFlashModeTorchFor3aUpdate", "shouldUseFlashModeTorch: " + z);
         return z;
     }
 }

@@ -5,9 +5,8 @@ import com.google.common.base.Preconditions;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.util.Arrays;
 import java.util.Comparator;
-import org.bouncycastle.asn1.cmc.BodyPartID;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible
 public final class UnsignedInts {
     static int flip(int i) {
@@ -25,7 +24,7 @@ public final class UnsignedInts {
     }
 
     public static long toLong(int i) {
-        return ((long) i) & BodyPartID.bodyIdMax;
+        return ((long) i) & 4294967295L;
     }
 
     public static int compare(int i, int i2) {
@@ -166,7 +165,7 @@ public final class UnsignedInts {
     public static int parseUnsignedInt(String str, int i) {
         Preconditions.checkNotNull(str);
         long j = Long.parseLong(str, i);
-        if ((BodyPartID.bodyIdMax & j) == j) {
+        if ((4294967295L & j) == j) {
             return (int) j;
         }
         throw new NumberFormatException("Input " + str + " in base " + i + " is not in the range of an unsigned integer");
@@ -177,6 +176,6 @@ public final class UnsignedInts {
     }
 
     public static String toString(int i, int i2) {
-        return Long.toString(((long) i) & BodyPartID.bodyIdMax, i2);
+        return Long.toString(((long) i) & 4294967295L, i2);
     }
 }

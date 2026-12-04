@@ -9,7 +9,7 @@ import androidx.annotation.ReplaceWith;
 import androidx.core.util.Supplier;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class ViewConfigurationCompat {
     @ReplaceWith(expression = "config.getScaledPagingTouchSlop()")
     @Deprecated

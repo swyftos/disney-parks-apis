@@ -3,7 +3,7 @@ package com.rnmaps.maps;
 import android.content.Context;
 import com.facebook.react.views.view.ReactViewGroup;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public abstract class MapFeature extends ReactViewGroup {
     public abstract void addToMap(Object obj);
 

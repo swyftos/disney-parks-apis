@@ -1,9 +1,8 @@
 package com.google.android.material.shape;
 
 import androidx.annotation.NonNull;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class RoundedCornerTreatment extends CornerTreatment {
     float radius;
 
@@ -18,8 +17,8 @@ public class RoundedCornerTreatment extends CornerTreatment {
 
     @Override // com.google.android.material.shape.CornerTreatment
     public void getCornerPath(@NonNull ShapePath shapePath, float f, float f2, float f3) {
-        shapePath.reset(BitmapDescriptorFactory.HUE_RED, f3 * f2, 180.0f, 180.0f - f);
+        shapePath.reset(0.0f, f3 * f2, 180.0f, 180.0f - f);
         float f4 = f3 * 2.0f * f2;
-        shapePath.addArc(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, f4, f4, 180.0f, f);
+        shapePath.addArc(0.0f, 0.0f, f4, f4, 180.0f, f);
     }
 }

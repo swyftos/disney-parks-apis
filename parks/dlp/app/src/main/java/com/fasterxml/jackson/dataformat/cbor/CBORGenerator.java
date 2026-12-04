@@ -1,7 +1,5 @@
 package com.fasterxml.jackson.dataformat.cbor;
 
-import androidx.media3.extractor.AacUtil;
-import androidx.media3.extractor.p007ts.PsExtractor;
 import com.fasterxml.jackson.core.Base64Variant;
 import com.fasterxml.jackson.core.FormatFeature;
 import com.fasterxml.jackson.core.JsonGenerationException;
@@ -13,10 +11,8 @@ import com.fasterxml.jackson.core.PrettyPrinter;
 import com.fasterxml.jackson.core.SerializableString;
 import com.fasterxml.jackson.core.Version;
 import com.fasterxml.jackson.core.base.GeneratorBase;
+import com.fasterxml.jackson.core.io.IOContext;
 import com.fasterxml.jackson.core.json.DupDetector;
-import com.fasterxml.jackson.core.p028io.IOContext;
-import com.google.android.material.internal.ViewUtils;
-import com.google.common.base.Ascii;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -24,7 +20,7 @@ import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class CBORGenerator extends GeneratorBase {
     private static final int[] NO_INTS = new int[0];
     protected boolean _bufferRecyclable;
@@ -106,7 +102,7 @@ public class CBORGenerator extends GeneratorBase {
         this._ioContext = iOContext;
         this._out = outputStream;
         this._bufferRecyclable = true;
-        byte[] bArrAllocWriteEncodingBuffer = iOContext.allocWriteEncodingBuffer(AacUtil.AAC_HE_V1_MAX_RATE_BYTES_PER_SECOND);
+        byte[] bArrAllocWriteEncodingBuffer = iOContext.allocWriteEncodingBuffer(16000);
         this._outputBuffer = bArrAllocWriteEncodingBuffer;
         int length = bArrAllocWriteEncodingBuffer.length;
         this._outputEnd = length;
@@ -348,7 +344,7 @@ public class CBORGenerator extends GeneratorBase {
         this._cborContext = this._cborContext.createChildObjectContext(null);
         _pushRemainingElements();
         this._currentRemainingElements = i;
-        _writeLengthMarker(160, i);
+        _writeLengthMarker(CBORConstants.PREFIX_TYPE_OBJECT, i);
     }
 
     @Override // com.fasterxml.jackson.core.JsonGenerator
@@ -489,7 +485,7 @@ public class CBORGenerator extends GeneratorBase {
             byte[] bArr2 = this._outputBuffer;
             int i2 = this._outputTail;
             this._outputTail = i2 + 1;
-            bArr2[i2] = Ascii.ESC;
+            bArr2[i2] = 27;
         }
         int i3 = (int) (j >> 32);
         byte[] bArr3 = this._outputBuffer;
@@ -771,7 +767,7 @@ public class CBORGenerator extends GeneratorBase {
             byte[] bArr2 = this._outputBuffer;
             int i2 = this._outputTail;
             this._outputTail = i2 + 1;
-            bArr2[i2] = Ascii.ESC;
+            bArr2[i2] = 27;
         }
         int i3 = (int) (j >> 32);
         byte[] bArr3 = this._outputBuffer;
@@ -1049,7 +1045,7 @@ public class CBORGenerator extends GeneratorBase {
             _writeChunkedString(cArr, i, i2);
             return;
         }
-        _ensureSpace(ViewUtils.EDGE_TO_EDGE_FLAGS);
+        _ensureSpace(768);
         int i_encode3 = _encode(this._outputTail + 2, cArr, i, i2 + i);
         byte[] bArr3 = this._outputBuffer;
         int i6 = this._outputTail;
@@ -1067,7 +1063,7 @@ public class CBORGenerator extends GeneratorBase {
     }
 
     protected final void _writeChunkedString(char[] cArr, int i, int i2) throws IOException {
-        _writeByte((byte) 127);
+        _writeByte(CBORConstants.BYTE_STRING_INDEFINITE);
         while (true) {
             int i3 = 3996;
             if (i2 <= 3996) {
@@ -1146,7 +1142,7 @@ public class CBORGenerator extends GeneratorBase {
                 if (i_convertSurrogate > 1114111) {
                     _throwIllegalSurrogate(i_convertSurrogate);
                 }
-                bArr[i3] = (byte) ((i_convertSurrogate >> 18) | PsExtractor.VIDEO_STREAM_MASK);
+                bArr[i3] = (byte) ((i_convertSurrogate >> 18) | 240);
                 bArr[i3 + 1] = (byte) (((i_convertSurrogate >> 12) & 63) | 128);
                 int i8 = i3 + 3;
                 bArr[i3 + 2] = (byte) (((i_convertSurrogate >> 6) & 63) | 128);
@@ -1205,7 +1201,7 @@ public class CBORGenerator extends GeneratorBase {
                 if (i_convertSurrogate > 1114111) {
                     _throwIllegalSurrogate(i_convertSurrogate);
                 }
-                bArr[i2] = (byte) ((i_convertSurrogate >> 18) | PsExtractor.VIDEO_STREAM_MASK);
+                bArr[i2] = (byte) ((i_convertSurrogate >> 18) | 240);
                 bArr[i2 + 1] = (byte) (((i_convertSurrogate >> 12) & 63) | 128);
                 int i8 = i2 + 3;
                 bArr[i2 + 2] = (byte) (((i_convertSurrogate >> 6) & 63) | 128);
@@ -1219,7 +1215,7 @@ public class CBORGenerator extends GeneratorBase {
 
     private int _convertSurrogate(int i, int i2) {
         if (i2 >= 56320 && i2 <= 57343) {
-            return ((i - 55296) << 10) + 65536 + (i2 - 56320);
+            return ((i - GeneratorBase.SURR1_FIRST) << 10) + 65536 + (i2 - GeneratorBase.SURR2_FIRST);
         }
         throw new IllegalArgumentException("Broken surrogate pair: first char 0x" + Integer.toHexString(i) + ", second 0x" + Integer.toHexString(i2) + "; illegal combination");
     }
@@ -1266,7 +1262,7 @@ public class CBORGenerator extends GeneratorBase {
             byte[] bArr2 = this._outputBuffer;
             int i2 = this._outputTail;
             this._outputTail = i2 + 1;
-            bArr2[i2] = Ascii.ESC;
+            bArr2[i2] = 27;
         }
         int i3 = (int) (j >> 32);
         byte[] bArr3 = this._outputBuffer;

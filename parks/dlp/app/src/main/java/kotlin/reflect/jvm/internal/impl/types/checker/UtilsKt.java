@@ -18,17 +18,17 @@ import kotlin.reflect.jvm.internal.impl.types.typesApproximation.CapturedTypeApp
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nutils.kt\nKotlin\n*S Kotlin\n*F\n+ 1 utils.kt\norg/jetbrains/kotlin/types/checker/UtilsKt\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,108:1\n1755#2,3:109\n*S KotlinDebug\n*F\n+ 1 utils.kt\norg/jetbrains/kotlin/types/checker/UtilsKt\n*L\n51#1:109,3\n*E\n"})
 public final class UtilsKt {
     @Nullable
-    public static final KotlinType findCorrespondingSupertype(@NotNull KotlinType subtype, @NotNull KotlinType supertype, @NotNull TypeCheckingProcedureCallbacks typeCheckingProcedureCallbacks) {
-        Intrinsics.checkNotNullParameter(subtype, "subtype");
-        Intrinsics.checkNotNullParameter(supertype, "supertype");
+    public static final KotlinType findCorrespondingSupertype(@NotNull KotlinType kotlinType, @NotNull KotlinType kotlinType2, @NotNull TypeCheckingProcedureCallbacks typeCheckingProcedureCallbacks) {
+        Intrinsics.checkNotNullParameter(kotlinType, "subtype");
+        Intrinsics.checkNotNullParameter(kotlinType2, "supertype");
         Intrinsics.checkNotNullParameter(typeCheckingProcedureCallbacks, "typeCheckingProcedureCallbacks");
         ArrayDeque arrayDeque = new ArrayDeque();
-        arrayDeque.add(new SubtypePathNode(subtype, null));
-        TypeConstructor constructor = supertype.getConstructor();
+        arrayDeque.add(new SubtypePathNode(kotlinType, null));
+        TypeConstructor constructor = kotlinType2.getConstructor();
         while (!arrayDeque.isEmpty()) {
             SubtypePathNode subtypePathNode = (SubtypePathNode) arrayDeque.poll();
             KotlinType type = subtypePathNode.getType();
@@ -67,9 +67,9 @@ public final class UtilsKt {
                 }
                 throw new AssertionError("Type constructors should be equals!\nsubstitutedSuperType: " + debugInfo(constructor3) + ", \n\nsupertype: " + debugInfo(constructor) + " \n" + typeCheckingProcedureCallbacks.assertEqualTypeConstructors(constructor3, constructor));
             }
-            for (KotlinType kotlinType : constructor2.mo5740getSupertypes()) {
-                Intrinsics.checkNotNull(kotlinType);
-                arrayDeque.add(new SubtypePathNode(kotlinType, subtypePathNode));
+            for (KotlinType kotlinType3 : constructor2.mo33getSupertypes()) {
+                Intrinsics.checkNotNull(kotlinType3);
+                arrayDeque.add(new SubtypePathNode(kotlinType3, subtypePathNode));
             }
         }
         return null;
@@ -84,9 +84,9 @@ public final class UtilsKt {
         debugInfo$lambda$1$unaryPlus("type: " + typeConstructor, sb);
         debugInfo$lambda$1$unaryPlus("hashCode: " + typeConstructor.hashCode(), sb);
         debugInfo$lambda$1$unaryPlus("javaClass: " + typeConstructor.getClass().getCanonicalName(), sb);
-        for (DeclarationDescriptor declarationDescriptorMo5739getDeclarationDescriptor = typeConstructor.mo5739getDeclarationDescriptor(); declarationDescriptorMo5739getDeclarationDescriptor != null; declarationDescriptorMo5739getDeclarationDescriptor = declarationDescriptorMo5739getDeclarationDescriptor.getContainingDeclaration()) {
-            debugInfo$lambda$1$unaryPlus("fqName: " + DescriptorRenderer.FQ_NAMES_IN_TYPES.render(declarationDescriptorMo5739getDeclarationDescriptor), sb);
-            debugInfo$lambda$1$unaryPlus("javaClass: " + declarationDescriptorMo5739getDeclarationDescriptor.getClass().getCanonicalName(), sb);
+        for (DeclarationDescriptor declarationDescriptorMo32getDeclarationDescriptor = typeConstructor.mo32getDeclarationDescriptor(); declarationDescriptorMo32getDeclarationDescriptor != null; declarationDescriptorMo32getDeclarationDescriptor = declarationDescriptorMo32getDeclarationDescriptor.getContainingDeclaration()) {
+            debugInfo$lambda$1$unaryPlus("fqName: " + DescriptorRenderer.FQ_NAMES_IN_TYPES.render(declarationDescriptorMo32getDeclarationDescriptor), sb);
+            debugInfo$lambda$1$unaryPlus("javaClass: " + declarationDescriptorMo32getDeclarationDescriptor.getClass().getCanonicalName(), sb);
         }
         String string = sb.toString();
         Intrinsics.checkNotNullExpressionValue(string, "toString(...)");

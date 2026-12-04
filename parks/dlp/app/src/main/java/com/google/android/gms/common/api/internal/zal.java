@@ -10,7 +10,7 @@ import com.google.android.gms.tasks.TaskCompletionSource;
 import java.util.Iterator;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class zal {
     private int zad;
     private final ArrayMap zab = new ArrayMap();
@@ -21,7 +21,7 @@ public final class zal {
     public zal(Iterable iterable) {
         Iterator it = iterable.iterator();
         while (it.hasNext()) {
-            this.zaa.put(((HasApiKey) it.next()).getApiKey(), null);
+            this.zaa.put(((HasApiKey) it.next()).getApiKey(), (Object) null);
         }
         this.zad = this.zaa.keySet().size();
     }

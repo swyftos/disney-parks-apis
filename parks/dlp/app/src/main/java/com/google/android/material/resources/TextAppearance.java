@@ -5,6 +5,7 @@ import android.content.res.ColorStateList;
 import android.content.res.Resources;
 import android.content.res.TypedArray;
 import android.graphics.Typeface;
+import android.os.Handler;
 import android.text.TextPaint;
 import android.util.Log;
 import androidx.annotation.NonNull;
@@ -13,10 +14,10 @@ import androidx.annotation.RestrictTo;
 import androidx.annotation.StyleRes;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.content.res.ResourcesCompat;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.R;
+import com.urbanairship.android.layout.property.Color;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class TextAppearance {
     private Typeface font;
@@ -47,7 +48,7 @@ public class TextAppearance {
 
     public TextAppearance(@NonNull Context context, @StyleRes int i) {
         TypedArray typedArrayObtainStyledAttributes = context.obtainStyledAttributes(i, R.styleable.TextAppearance);
-        setTextSize(typedArrayObtainStyledAttributes.getDimension(R.styleable.TextAppearance_android_textSize, BitmapDescriptorFactory.HUE_RED));
+        setTextSize(typedArrayObtainStyledAttributes.getDimension(R.styleable.TextAppearance_android_textSize, 0.0f));
         setTextColor(MaterialResources.getColorStateList(context, typedArrayObtainStyledAttributes, R.styleable.TextAppearance_android_textColor));
         this.textColorHint = MaterialResources.getColorStateList(context, typedArrayObtainStyledAttributes, R.styleable.TextAppearance_android_textColorHint);
         this.textColorLink = MaterialResources.getColorStateList(context, typedArrayObtainStyledAttributes, R.styleable.TextAppearance_android_textColorLink);
@@ -58,13 +59,13 @@ public class TextAppearance {
         this.fontFamily = typedArrayObtainStyledAttributes.getString(indexWithValue);
         this.textAllCaps = typedArrayObtainStyledAttributes.getBoolean(R.styleable.TextAppearance_textAllCaps, false);
         this.shadowColor = MaterialResources.getColorStateList(context, typedArrayObtainStyledAttributes, R.styleable.TextAppearance_android_shadowColor);
-        this.shadowDx = typedArrayObtainStyledAttributes.getFloat(R.styleable.TextAppearance_android_shadowDx, BitmapDescriptorFactory.HUE_RED);
-        this.shadowDy = typedArrayObtainStyledAttributes.getFloat(R.styleable.TextAppearance_android_shadowDy, BitmapDescriptorFactory.HUE_RED);
-        this.shadowRadius = typedArrayObtainStyledAttributes.getFloat(R.styleable.TextAppearance_android_shadowRadius, BitmapDescriptorFactory.HUE_RED);
+        this.shadowDx = typedArrayObtainStyledAttributes.getFloat(R.styleable.TextAppearance_android_shadowDx, 0.0f);
+        this.shadowDy = typedArrayObtainStyledAttributes.getFloat(R.styleable.TextAppearance_android_shadowDy, 0.0f);
+        this.shadowRadius = typedArrayObtainStyledAttributes.getFloat(R.styleable.TextAppearance_android_shadowRadius, 0.0f);
         typedArrayObtainStyledAttributes.recycle();
         TypedArray typedArrayObtainStyledAttributes2 = context.obtainStyledAttributes(i, R.styleable.MaterialTextAppearance);
         this.hasLetterSpacing = typedArrayObtainStyledAttributes2.hasValue(R.styleable.MaterialTextAppearance_android_letterSpacing);
-        this.letterSpacing = typedArrayObtainStyledAttributes2.getFloat(R.styleable.MaterialTextAppearance_android_letterSpacing, BitmapDescriptorFactory.HUE_RED);
+        this.letterSpacing = typedArrayObtainStyledAttributes2.getFloat(R.styleable.MaterialTextAppearance_android_letterSpacing, 0.0f);
         typedArrayObtainStyledAttributes2.recycle();
     }
 
@@ -107,22 +108,18 @@ public class TextAppearance {
         }
         try {
             ResourcesCompat.getFont(context, i, new ResourcesCompat.FontCallback() { // from class: com.google.android.material.resources.TextAppearance.1
-                @Override // androidx.core.content.res.ResourcesCompat.FontCallback
-                /* JADX INFO: renamed from: onFontRetrieved */
-                public void lambda$callbackSuccessAsync$0(Typeface typeface) {
+                public void onFontRetrieved(Typeface typeface) {
                     TextAppearance textAppearance = TextAppearance.this;
                     textAppearance.font = Typeface.create(typeface, textAppearance.textStyle);
                     TextAppearance.this.fontResolved = true;
                     textAppearanceFontCallback.onFontRetrieved(TextAppearance.this.font, false);
                 }
 
-                @Override // androidx.core.content.res.ResourcesCompat.FontCallback
-                /* JADX INFO: renamed from: onFontRetrievalFailed */
-                public void lambda$callbackFailAsync$1(int i2) {
+                public void onFontRetrievalFailed(int i2) {
                     TextAppearance.this.fontResolved = true;
                     textAppearanceFontCallback.onFontRetrievalFailed(i2);
                 }
-            }, null);
+            }, (Handler) null);
         } catch (Resources.NotFoundException unused) {
             this.fontResolved = true;
             textAppearanceFontCallback.onFontRetrievalFailed(1);
@@ -177,7 +174,7 @@ public class TextAppearance {
     public void updateDrawState(@NonNull Context context, @NonNull TextPaint textPaint, @NonNull TextAppearanceFontCallback textAppearanceFontCallback) {
         updateMeasureState(context, textPaint, textAppearanceFontCallback);
         ColorStateList colorStateList = this.textColor;
-        textPaint.setColor(colorStateList != null ? colorStateList.getColorForState(textPaint.drawableState, colorStateList.getDefaultColor()) : -16777216);
+        textPaint.setColor(colorStateList != null ? colorStateList.getColorForState(textPaint.drawableState, colorStateList.getDefaultColor()) : Color.BLACK);
         float f = this.shadowRadius;
         float f2 = this.shadowDx;
         float f3 = this.shadowDy;
@@ -201,7 +198,7 @@ public class TextAppearance {
         textPaint.setTypeface(typeface);
         int i = this.textStyle & (~typeface.getStyle());
         textPaint.setFakeBoldText((i & 1) != 0);
-        textPaint.setTextSkewX((i & 2) != 0 ? -0.25f : BitmapDescriptorFactory.HUE_RED);
+        textPaint.setTextSkewX((i & 2) != 0 ? -0.25f : 0.0f);
         textPaint.setTextSize(this.textSize);
         if (this.hasLetterSpacing) {
             textPaint.setLetterSpacing(this.letterSpacing);

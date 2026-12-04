@@ -1,6 +1,6 @@
 package androidx.media;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class R {
 
     public static final class color {
@@ -14,21 +14,21 @@ public final class R {
         public static int action_divider = 0x7f0a0047;
         public static int cancel_action = 0x7f0a008a;
         public static int chronometer = 0x7f0a009a;
-        public static int end_padder = 0x7f0a0122;
-        public static int icon = 0x7f0a019c;
-        public static int info = 0x7f0a01a8;
-        public static int line1 = 0x7f0a01b9;
-        public static int line3 = 0x7f0a01ba;
-        public static int media_actions = 0x7f0a01e5;
-        public static int media_controller_compat_view_tag = 0x7f0a01e6;
-        public static int notification_main_column = 0x7f0a0222;
-        public static int notification_main_column_container = 0x7f0a0223;
-        public static int right_side = 0x7f0a0264;
-        public static int status_bar_latest_event_content = 0x7f0a02b8;
-        public static int text = 0x7f0a02d4;
-        public static int text2 = 0x7f0a02d5;
-        public static int time = 0x7f0a02e8;
-        public static int title = 0x7f0a02e9;
+        public static int end_padder = 0x7f0a0121;
+        public static int icon = 0x7f0a019b;
+        public static int info = 0x7f0a01a7;
+        public static int line1 = 0x7f0a01b8;
+        public static int line3 = 0x7f0a01b9;
+        public static int media_actions = 0x7f0a01e4;
+        public static int media_controller_compat_view_tag = 0x7f0a01e5;
+        public static int notification_main_column = 0x7f0a0221;
+        public static int notification_main_column_container = 0x7f0a0222;
+        public static int right_side = 0x7f0a0263;
+        public static int status_bar_latest_event_content = 0x7f0a02b7;
+        public static int text = 0x7f0a02d3;
+        public static int text2 = 0x7f0a02d4;
+        public static int time = 0x7f0a02e7;
+        public static int title = 0x7f0a02e8;
     }
 
     public static final class integer {

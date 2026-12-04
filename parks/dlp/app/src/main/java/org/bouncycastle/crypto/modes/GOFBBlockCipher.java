@@ -1,25 +1,17 @@
 package org.bouncycastle.crypto.modes;
 
 import android.R;
-import androidx.core.view.MotionEventCompat;
-import com.google.common.base.Ascii;
 import org.bouncycastle.crypto.BlockCipher;
 import org.bouncycastle.crypto.CipherParameters;
 import org.bouncycastle.crypto.DataLengthException;
 import org.bouncycastle.crypto.StreamBlockCipher;
 import org.bouncycastle.crypto.params.ParametersWithIV;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class GOFBBlockCipher extends StreamBlockCipher {
-
-    /* JADX INFO: renamed from: IV */
-    private byte[] f4497IV;
-
-    /* JADX INFO: renamed from: N3 */
-    int f4498N3;
-
-    /* JADX INFO: renamed from: N4 */
-    int f4499N4;
+    private byte[] IV;
+    int N3;
+    int N4;
     private final int blockSize;
     private int byteCount;
     private final BlockCipher cipher;
@@ -36,13 +28,13 @@ public class GOFBBlockCipher extends StreamBlockCipher {
         if (blockSize != 8) {
             throw new IllegalArgumentException("GCTR only for 64 bit block ciphers");
         }
-        this.f4497IV = new byte[blockCipher.getBlockSize()];
+        this.IV = new byte[blockCipher.getBlockSize()];
         this.ofbV = new byte[blockCipher.getBlockSize()];
         this.ofbOutV = new byte[blockCipher.getBlockSize()];
     }
 
     private int bytesToint(byte[] bArr, int i) {
-        return ((bArr[i + 3] << Ascii.CAN) & (-16777216)) + ((bArr[i + 2] << Ascii.DLE) & 16711680) + ((bArr[i + 1] << 8) & MotionEventCompat.ACTION_POINTER_INDEX_MASK) + (bArr[i] & 255);
+        return ((bArr[i + 3] << 24) & (-16777216)) + ((bArr[i + 2] << 16) & 16711680) + ((bArr[i + 1] << 8) & 65280) + (bArr[i] & 255);
     }
 
     private void intTobytes(int i, byte[] bArr, int i2) {
@@ -58,19 +50,19 @@ public class GOFBBlockCipher extends StreamBlockCipher {
             if (this.firstStep) {
                 this.firstStep = false;
                 this.cipher.processBlock(this.ofbV, 0, this.ofbOutV, 0);
-                this.f4498N3 = bytesToint(this.ofbOutV, 0);
-                this.f4499N4 = bytesToint(this.ofbOutV, 4);
+                this.N3 = bytesToint(this.ofbOutV, 0);
+                this.N4 = bytesToint(this.ofbOutV, 4);
             }
-            int i = this.f4498N3 + R.attr.cacheColorHint;
-            this.f4498N3 = i;
-            int i2 = this.f4499N4;
+            int i = this.N3 + R.attr.cacheColorHint;
+            this.N3 = i;
+            int i2 = this.N4;
             int i3 = i2 + R.attr.hand_minute;
-            this.f4499N4 = i3;
+            this.N4 = i3;
             if (i3 < 16843012 && i3 > 0) {
-                this.f4499N4 = i2 + R.attr.format;
+                this.N4 = i2 + R.attr.format;
             }
             intTobytes(i, this.ofbV, 0);
-            intTobytes(this.f4499N4, this.ofbV, 4);
+            intTobytes(this.N4, this.ofbV, 4);
             this.cipher.processBlock(this.ofbV, 0, this.ofbOutV, 0);
         }
         byte[] bArr = this.ofbOutV;
@@ -106,18 +98,18 @@ public class GOFBBlockCipher extends StreamBlockCipher {
     public void init(boolean z, CipherParameters cipherParameters) throws IllegalArgumentException {
         BlockCipher blockCipher;
         this.firstStep = true;
-        this.f4498N3 = 0;
-        this.f4499N4 = 0;
+        this.N3 = 0;
+        this.N4 = 0;
         if (cipherParameters instanceof ParametersWithIV) {
             ParametersWithIV parametersWithIV = (ParametersWithIV) cipherParameters;
             byte[] iv = parametersWithIV.getIV();
             int length = iv.length;
-            byte[] bArr = this.f4497IV;
+            byte[] bArr = this.IV;
             if (length < bArr.length) {
                 System.arraycopy(iv, 0, bArr, bArr.length - iv.length, iv.length);
                 int i = 0;
                 while (true) {
-                    byte[] bArr2 = this.f4497IV;
+                    byte[] bArr2 = this.IV;
                     if (i >= bArr2.length - iv.length) {
                         break;
                     }
@@ -153,9 +145,9 @@ public class GOFBBlockCipher extends StreamBlockCipher {
     @Override // org.bouncycastle.crypto.BlockCipher
     public void reset() {
         this.firstStep = true;
-        this.f4498N3 = 0;
-        this.f4499N4 = 0;
-        byte[] bArr = this.f4497IV;
+        this.N3 = 0;
+        this.N4 = 0;
+        byte[] bArr = this.IV;
         System.arraycopy(bArr, 0, this.ofbV, 0, bArr.length);
         this.byteCount = 0;
         this.cipher.reset();

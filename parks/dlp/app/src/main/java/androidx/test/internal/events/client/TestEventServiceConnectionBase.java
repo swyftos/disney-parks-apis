@@ -10,9 +10,9 @@ import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.test.internal.util.Checks;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
+import com.amazonaws.services.s3.model.InstructionFileId;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class TestEventServiceConnectionBase<T extends IInterface> implements TestEventServiceConnection {
     private final TestEventClientConnectListener listener;
     private final ServiceFromBinder serviceFromBinder;

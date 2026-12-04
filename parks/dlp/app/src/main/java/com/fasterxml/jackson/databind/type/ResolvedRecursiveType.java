@@ -1,9 +1,8 @@
 package com.fasterxml.jackson.databind.type;
 
-import ch.qos.logback.classic.spi.CallerData;
 import com.fasterxml.jackson.databind.JavaType;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class ResolvedRecursiveType extends TypeBase {
     private static final long serialVersionUID = 1;
     protected JavaType _referencedType;
@@ -98,7 +97,7 @@ public class ResolvedRecursiveType extends TypeBase {
         if (javaType != null) {
             return javaType.getGenericSignature(sb);
         }
-        sb.append(CallerData.f188NA);
+        sb.append("?");
         return sb;
     }
 

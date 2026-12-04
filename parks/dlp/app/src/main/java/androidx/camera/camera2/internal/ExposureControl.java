@@ -12,11 +12,10 @@ import androidx.camera.core.impl.Config;
 import androidx.camera.core.impl.utils.futures.Futures;
 import androidx.concurrent.futures.CallbackToFutureAdapter;
 import androidx.core.util.Preconditions;
-import ch.qos.logback.classic.pattern.CallerDataConverter;
 import com.google.common.util.concurrent.ListenableFuture;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class ExposureControl {
     private final Camera2CameraControlImpl mCameraControl;
     private final Executor mExecutor;
@@ -61,7 +60,7 @@ public class ExposureControl {
         }
         Range exposureCompensationRange = this.mExposureStateImpl.getExposureCompensationRange();
         if (!exposureCompensationRange.contains(Integer.valueOf(i))) {
-            return Futures.immediateFailedFuture(new IllegalArgumentException("Requested ExposureCompensation " + i + " is not within valid range [" + exposureCompensationRange.getUpper() + CallerDataConverter.DEFAULT_RANGE_DELIMITER + exposureCompensationRange.getLower() + "]"));
+            return Futures.immediateFailedFuture(new IllegalArgumentException("Requested ExposureCompensation " + i + " is not within valid range [" + exposureCompensationRange.getUpper() + ".." + exposureCompensationRange.getLower() + "]"));
         }
         this.mExposureStateImpl.setExposureCompensationIndex(i);
         return Futures.nonCancellationPropagating(CallbackToFutureAdapter.getFuture(new CallbackToFutureAdapter.Resolver() { // from class: androidx.camera.camera2.internal.ExposureControl$$ExternalSyntheticLambda0

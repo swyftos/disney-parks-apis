@@ -3,7 +3,6 @@ package androidx.test.uiautomator;
 import android.graphics.Point;
 import android.os.SystemClock;
 import android.view.MotionEvent;
-import androidx.core.view.InputDeviceCompat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
@@ -11,7 +10,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.PriorityQueue;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class GestureController {
     private static GestureController sInstance;
     private UiDevice mDevice;
@@ -105,7 +104,7 @@ class GestureController {
 
     private static MotionEvent getMotionEvent(long j, long j2, int i, List list, List list2) {
         MotionEvent.PointerProperties[] pointerPropertiesArr = (MotionEvent.PointerProperties[]) list.toArray(new MotionEvent.PointerProperties[list.size()]);
-        return MotionEvent.obtain(j, j2, i, pointerPropertiesArr.length, pointerPropertiesArr, (MotionEvent.PointerCoords[]) list2.toArray(new MotionEvent.PointerCoords[list2.size()]), 0, 0, 1.0f, 1.0f, 0, 0, InputDeviceCompat.SOURCE_TOUCHSCREEN, 0);
+        return MotionEvent.obtain(j, j2, i, pointerPropertiesArr.length, pointerPropertiesArr, (MotionEvent.PointerCoords[]) list2.toArray(new MotionEvent.PointerCoords[list2.size()]), 0, 0, 1.0f, 1.0f, 0, 0, 4098, 0);
     }
 
     private static class Pointer {

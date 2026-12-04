@@ -17,7 +17,7 @@ import java.util.ArrayList;
 import java.util.List;
 import org.slf4j.helpers.BasicMarker;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class HardenedLoggingEventInputStream extends HardenedObjectInputStream {
     public HardenedLoggingEventInputStream(InputStream inputStream) throws IOException {
         super(inputStream, getWhilelist());

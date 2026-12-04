@@ -12,7 +12,7 @@ import com.fasterxml.jackson.databind.ser.ContainerSerializer;
 import java.io.IOException;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @JacksonStdImpl
 public class IterableSerializer extends AsArraySerializerBase<Iterable<?>> {
     @Override // com.fasterxml.jackson.databind.ser.std.AsArraySerializerBase

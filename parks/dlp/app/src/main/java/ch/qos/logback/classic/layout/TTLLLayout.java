@@ -5,8 +5,9 @@ import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.CoreConstants;
 import ch.qos.logback.core.LayoutBase;
 import ch.qos.logback.core.util.CachingDateFormatter;
+import com.allegion.analytics.tracker.AlAppCenterEventTracker;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class TTLLLayout extends LayoutBase<ILoggingEvent> {
     CachingDateFormatter cachingDateFormatter = new CachingDateFormatter("HH:mm:ss.SSS");
     ThrowableProxyConverter tpc = new ThrowableProxyConverter();
@@ -22,7 +23,7 @@ public class TTLLLayout extends LayoutBase<ILoggingEvent> {
         sb.append(iLoggingEvent.getThreadName());
         sb.append("] ");
         sb.append(iLoggingEvent.getLevel().toString());
-        sb.append(" ");
+        sb.append(AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER);
         sb.append(iLoggingEvent.getLoggerName());
         sb.append(" - ");
         sb.append(iLoggingEvent.getFormattedMessage());

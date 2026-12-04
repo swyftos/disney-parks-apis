@@ -1,22 +1,22 @@
 package androidx.media3.exoplayer.video;
 
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class FixedFrameRateEstimator {
     private boolean candidateMatcherActive;
     private int framesWithoutSyncCount;
     private boolean switchToCandidateMatcherWhenSynced;
     private Matcher currentMatcher = new Matcher();
     private Matcher candidateMatcher = new Matcher();
-    private long lastFramePresentationTimeNs = C0740C.TIME_UNSET;
+    private long lastFramePresentationTimeNs = C.TIME_UNSET;
 
     public void reset() {
         this.currentMatcher.reset();
         this.candidateMatcher.reset();
         this.candidateMatcherActive = false;
-        this.lastFramePresentationTimeNs = C0740C.TIME_UNSET;
+        this.lastFramePresentationTimeNs = C.TIME_UNSET;
         this.framesWithoutSyncCount = 0;
     }
 
@@ -24,7 +24,7 @@ final class FixedFrameRateEstimator {
         this.currentMatcher.onNextFrame(j);
         if (this.currentMatcher.isSynced() && !this.switchToCandidateMatcherWhenSynced) {
             this.candidateMatcherActive = false;
-        } else if (this.lastFramePresentationTimeNs != C0740C.TIME_UNSET) {
+        } else if (this.lastFramePresentationTimeNs != C.TIME_UNSET) {
             if (!this.candidateMatcherActive || this.candidateMatcher.isLastFrameOutlier()) {
                 this.candidateMatcher.reset();
                 this.candidateMatcher.onNextFrame(this.lastFramePresentationTimeNs);
@@ -52,11 +52,11 @@ final class FixedFrameRateEstimator {
     }
 
     public long getMatchingFrameDurationSumNs() {
-        return isSynced() ? this.currentMatcher.getMatchingFrameDurationSumNs() : C0740C.TIME_UNSET;
+        return isSynced() ? this.currentMatcher.getMatchingFrameDurationSumNs() : C.TIME_UNSET;
     }
 
     public long getFrameDurationNs() {
-        return isSynced() ? this.currentMatcher.getFrameDurationNs() : C0740C.TIME_UNSET;
+        return isSynced() ? this.currentMatcher.getFrameDurationNs() : C.TIME_UNSET;
     }
 
     public float getFrameRate() {

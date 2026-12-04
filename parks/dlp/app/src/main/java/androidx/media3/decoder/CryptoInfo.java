@@ -6,16 +6,15 @@ import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class CryptoInfo {
     public int clearBlocks;
     public int encryptedBlocks;
     private final MediaCodec.CryptoInfo frameworkCryptoInfo;
 
-    /* JADX INFO: renamed from: iv */
     @Nullable
-    public byte[] f110iv;
+    public byte[] iv;
 
     @Nullable
     public byte[] key;
@@ -29,6 +28,7 @@ public final class CryptoInfo {
     public int numSubSamples;
     private final PatternHolderV24 patternHolder;
 
+    /* JADX WARN: Multi-variable type inference failed */
     public CryptoInfo() {
         MediaCodec.CryptoInfo cryptoInfo = new MediaCodec.CryptoInfo();
         this.frameworkCryptoInfo = cryptoInfo;
@@ -40,7 +40,7 @@ public final class CryptoInfo {
         this.numBytesOfClearData = iArr;
         this.numBytesOfEncryptedData = iArr2;
         this.key = bArr;
-        this.f110iv = bArr2;
+        this.iv = bArr2;
         this.mode = i2;
         this.encryptedBlocks = i3;
         this.clearBlocks = i4;

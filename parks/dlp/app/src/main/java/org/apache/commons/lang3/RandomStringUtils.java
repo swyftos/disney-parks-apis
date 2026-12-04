@@ -2,10 +2,10 @@ package org.apache.commons.lang3;
 
 import java.util.Random;
 import java.util.function.Supplier;
-import okhttp3.internal.p166ws.WebSocketProtocol;
+import okhttp3.internal.ws.WebSocketProtocol;
 import org.bouncycastle.pqc.math.linearalgebra.Matrix;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class RandomStringUtils {
     private static final char[] ALPHANUMERICAL_CHARS;
     private static RandomStringUtils INSECURE;

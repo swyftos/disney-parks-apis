@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Set;
 import javax.inject.Provider;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class SetFactory<T> implements Factory<Set<T>> {
     private static final Factory EMPTY_FACTORY = InstanceFactory.create(Collections.emptySet());
     private final List collectionProviders;
@@ -52,7 +52,6 @@ public final class SetFactory<T> implements Factory<Set<T>> {
         this.collectionProviders = list2;
     }
 
-    @Override // javax.inject.Provider
     public Set<T> get() {
         int size = this.individualProviders.size();
         ArrayList arrayList = new ArrayList(this.collectionProviders.size());

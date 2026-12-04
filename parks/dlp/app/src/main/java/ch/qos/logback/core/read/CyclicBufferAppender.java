@@ -2,31 +2,30 @@ package ch.qos.logback.core.read;
 
 import ch.qos.logback.core.AppenderBase;
 import ch.qos.logback.core.helpers.CyclicBuffer;
+import com.contentsquare.android.api.Currencies;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class CyclicBufferAppender<E> extends AppenderBase<E> {
-
-    /* JADX INFO: renamed from: cb */
-    CyclicBuffer f194cb;
-    int maxSize = 512;
+    CyclicBuffer cb;
+    int maxSize = Currencies.OMR;
 
     @Override // ch.qos.logback.core.AppenderBase
     protected void append(E e) {
         if (isStarted()) {
-            this.f194cb.add(e);
+            this.cb.add(e);
         }
     }
 
     public E get(int i) {
         if (isStarted()) {
-            return (E) this.f194cb.get(i);
+            return (E) this.cb.get(i);
         }
         return null;
     }
 
     public int getLength() {
         if (isStarted()) {
-            return this.f194cb.length();
+            return this.cb.length();
         }
         return 0;
     }
@@ -36,7 +35,7 @@ public class CyclicBufferAppender<E> extends AppenderBase<E> {
     }
 
     public void reset() {
-        this.f194cb.clear();
+        this.cb.clear();
     }
 
     public void setMaxSize(int i) {
@@ -45,13 +44,13 @@ public class CyclicBufferAppender<E> extends AppenderBase<E> {
 
     @Override // ch.qos.logback.core.AppenderBase, ch.qos.logback.core.spi.LifeCycle
     public void start() {
-        this.f194cb = new CyclicBuffer(this.maxSize);
+        this.cb = new CyclicBuffer(this.maxSize);
         super.start();
     }
 
     @Override // ch.qos.logback.core.AppenderBase, ch.qos.logback.core.spi.LifeCycle
     public void stop() {
-        this.f194cb = null;
+        this.cb = null;
         super.stop();
     }
 }

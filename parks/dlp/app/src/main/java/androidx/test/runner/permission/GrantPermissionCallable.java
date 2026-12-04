@@ -3,7 +3,7 @@ package androidx.test.runner.permission;
 import android.content.Context;
 import android.util.Log;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class GrantPermissionCallable extends RequestPermissionCallable {
     GrantPermissionCallable(ShellCommand shellCommand, Context context, String str) {
         super(shellCommand, context, str);

@@ -16,9 +16,9 @@ import androidx.annotation.RequiresPermission;
 import androidx.annotation.RestrictTo;
 import androidx.lifecycle.LifecycleService;
 import androidx.work.Logger;
-import com.amazonaws.mobileconnectors.p016s3.transferutility.TransferService;
+import com.amazonaws.mobileconnectors.s3.transferutility.TransferService;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class SystemForegroundService extends LifecycleService implements SystemForegroundDispatcher.Callback {
     private static final String TAG = Logger.tagWithPrefix("SystemFgService");
@@ -28,14 +28,12 @@ public class SystemForegroundService extends LifecycleService implements SystemF
     private boolean mIsShutdown;
     NotificationManager mNotificationManager;
 
-    @Override // androidx.lifecycle.LifecycleService, android.app.Service
     public void onCreate() {
         super.onCreate();
         sForegroundService = this;
         initializeDispatcher();
     }
 
-    @Override // androidx.lifecycle.LifecycleService, android.app.Service
     public int onStartCommand(@Nullable Intent intent, int i, int i2) {
         super.onStartCommand(intent, i, i2);
         if (this.mIsShutdown) {
@@ -51,12 +49,12 @@ public class SystemForegroundService extends LifecycleService implements SystemF
         return 3;
     }
 
-    @Override // androidx.lifecycle.LifecycleService, android.app.Service
     public void onDestroy() {
         super.onDestroy();
         this.mDispatcher.onDestroy();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void initializeDispatcher() {
         this.mHandler = new Handler(Looper.getMainLooper());
         this.mNotificationManager = (NotificationManager) getApplicationContext().getSystemService(TransferService.INTENT_KEY_NOTIFICATION);
@@ -65,6 +63,7 @@ public class SystemForegroundService extends LifecycleService implements SystemF
         systemForegroundDispatcher.setCallback(this);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // androidx.work.impl.foreground.SystemForegroundDispatcher.Callback
     @MainThread
     public void stop() {

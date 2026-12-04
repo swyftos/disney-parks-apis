@@ -11,8 +11,8 @@ import kotlin.text.StringsKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
-@Metadata(m1835d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\b\b\u0086\u0081\u0002\u0018\u0000 \b2\b\u0012\u0004\u0012\u00020\u00000\u0001:\u0001\bB\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003j\u0002\b\u0004j\u0002\b\u0005j\u0002\b\u0006j\u0002\b\u0007¨\u0006\t"}, m1836d2 = {"Lcom/facebook/react/uimanager/PointerEvents;", "", "<init>", "(Ljava/lang/String;I)V", "NONE", "BOX_NONE", "BOX_ONLY", "AUTO", "Companion", "ReactAndroid_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
+@Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\b\b\u0086\u0081\u0002\u0018\u0000 \b2\b\u0012\u0004\u0012\u00020\u00000\u0001:\u0001\bB\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003j\u0002\b\u0004j\u0002\b\u0005j\u0002\b\u0006j\u0002\b\u0007¨\u0006\t"}, d2 = {"Lcom/facebook/react/uimanager/PointerEvents;", "", "<init>", "(Ljava/lang/String;I)V", "NONE", "BOX_NONE", "BOX_ONLY", "AUTO", "Companion", "ReactAndroid_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
 public enum PointerEvents {
     NONE,
     BOX_NONE,
@@ -46,7 +46,7 @@ public enum PointerEvents {
         return INSTANCE.parsePointerEvents(str);
     }
 
-    @Metadata(m1835d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0012\u0010\u0004\u001a\u00020\u00052\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007H\u0007J\u0010\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u0005H\u0007J\u0010\u0010\u000b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u0005H\u0007¨\u0006\f"}, m1836d2 = {"Lcom/facebook/react/uimanager/PointerEvents$Companion;", "", "<init>", "()V", "parsePointerEvents", "Lcom/facebook/react/uimanager/PointerEvents;", "pointerEventsStr", "", "canBeTouchTarget", "", ViewProps.POINTER_EVENTS, "canChildrenBeTouchTarget", "ReactAndroid_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0012\u0010\u0004\u001a\u00020\u00052\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007H\u0007J\u0010\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u0005H\u0007J\u0010\u0010\u000b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u0005H\u0007¨\u0006\f"}, d2 = {"Lcom/facebook/react/uimanager/PointerEvents$Companion;", "", "<init>", "()V", "parsePointerEvents", "Lcom/facebook/react/uimanager/PointerEvents;", "pointerEventsStr", "", "canBeTouchTarget", "", ViewProps.POINTER_EVENTS, "canChildrenBeTouchTarget", "ReactAndroid_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
@@ -61,22 +61,22 @@ public enum PointerEvents {
             if (pointerEventsStr == null) {
                 return PointerEvents.AUTO;
             }
-            Locale US = Locale.US;
-            Intrinsics.checkNotNullExpressionValue(US, "US");
-            String upperCase = pointerEventsStr.toUpperCase(US);
+            Locale locale = Locale.US;
+            Intrinsics.checkNotNullExpressionValue(locale, "US");
+            String upperCase = pointerEventsStr.toUpperCase(locale);
             Intrinsics.checkNotNullExpressionValue(upperCase, "toUpperCase(...)");
             return PointerEvents.valueOf(StringsKt.replace$default(upperCase, "-", "_", false, 4, (Object) null));
         }
 
         @JvmStatic
         public final boolean canBeTouchTarget(@NotNull PointerEvents pointerEvents) {
-            Intrinsics.checkNotNullParameter(pointerEvents, "pointerEvents");
+            Intrinsics.checkNotNullParameter(pointerEvents, ViewProps.POINTER_EVENTS);
             return pointerEvents == PointerEvents.AUTO || pointerEvents == PointerEvents.BOX_ONLY;
         }
 
         @JvmStatic
         public final boolean canChildrenBeTouchTarget(@NotNull PointerEvents pointerEvents) {
-            Intrinsics.checkNotNullParameter(pointerEvents, "pointerEvents");
+            Intrinsics.checkNotNullParameter(pointerEvents, ViewProps.POINTER_EVENTS);
             return pointerEvents == PointerEvents.AUTO || pointerEvents == PointerEvents.BOX_NONE;
         }
     }

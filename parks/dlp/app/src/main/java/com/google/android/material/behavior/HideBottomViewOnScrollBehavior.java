@@ -12,14 +12,13 @@ import androidx.annotation.Dimension;
 import androidx.annotation.NonNull;
 import androidx.annotation.RestrictTo;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
-import com.facebook.imageutils.JfifUtil;
 import com.google.android.material.R;
 import com.google.android.material.animation.AnimationUtils;
 import com.google.android.material.motion.MotionUtils;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class HideBottomViewOnScrollBehavior<V extends View> extends CoordinatorLayout.Behavior<V> {
     public static final int STATE_SCROLLED_DOWN = 1;
     public static final int STATE_SCROLLED_UP = 2;
@@ -44,7 +43,6 @@ public class HideBottomViewOnScrollBehavior<V extends View> extends CoordinatorL
     public @interface ScrollState {
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
     public boolean onStartNestedScroll(@NonNull CoordinatorLayout coordinatorLayout, @NonNull V v, @NonNull View view, @NonNull View view2, int i, int i2) {
         return i == 2;
     }
@@ -64,10 +62,9 @@ public class HideBottomViewOnScrollBehavior<V extends View> extends CoordinatorL
         this.additionalHiddenOffsetY = 0;
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
     public boolean onLayoutChild(@NonNull CoordinatorLayout coordinatorLayout, @NonNull V v, int i) {
         this.height = v.getMeasuredHeight() + ((ViewGroup.MarginLayoutParams) v.getLayoutParams()).bottomMargin;
-        this.enterAnimDuration = MotionUtils.resolveThemeDuration(v.getContext(), ENTER_ANIM_DURATION_ATTR, JfifUtil.MARKER_APP1);
+        this.enterAnimDuration = MotionUtils.resolveThemeDuration(v.getContext(), ENTER_ANIM_DURATION_ATTR, 225);
         this.exitAnimDuration = MotionUtils.resolveThemeDuration(v.getContext(), EXIT_ANIM_DURATION_ATTR, 175);
         Context context = v.getContext();
         int i2 = ENTER_EXIT_ANIM_EASING_ATTR;
@@ -83,7 +80,6 @@ public class HideBottomViewOnScrollBehavior<V extends View> extends CoordinatorL
         }
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
     public void onNestedScroll(CoordinatorLayout coordinatorLayout, @NonNull V v, @NonNull View view, int i, int i2, int i3, int i4, int i5, @NonNull int[] iArr) {
         if (i2 > 0) {
             slideDown(v);

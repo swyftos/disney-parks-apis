@@ -1,6 +1,6 @@
 package cucumber.runtime.model;
 
-import cucumber.runtime.p101io.Resource;
+import cucumber.runtime.io.Resource;
 import io.cucumber.core.logging.Logger;
 import io.cucumber.core.logging.LoggerFactory;
 import java.util.ArrayList;
@@ -9,7 +9,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class FeatureBuilder {
     private final Logger log = LoggerFactory.getLogger(FeatureBuilder.class);
     private final Map sourceToFeature = new HashMap();

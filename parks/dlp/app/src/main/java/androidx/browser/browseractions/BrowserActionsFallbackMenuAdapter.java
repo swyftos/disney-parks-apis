@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class BrowserActionsFallbackMenuAdapter extends BaseAdapter {
     private final Context mContext;
     private final List mMenuItems;
@@ -64,7 +64,6 @@ class BrowserActionsFallbackMenuAdapter extends BaseAdapter {
         } else if (browserActionItem.getIconUri() != null) {
             final ListenableFuture<Bitmap> listenableFutureLoadBitmap = BrowserServiceFileProvider.loadBitmap(this.mContext.getContentResolver(), browserActionItem.getIconUri());
             listenableFutureLoadBitmap.addListener(new Runnable() { // from class: androidx.browser.browseractions.BrowserActionsFallbackMenuAdapter.1
-                /* JADX WARN: Multi-variable type inference failed */
                 @Override // java.lang.Runnable
                 public void run() {
                     Bitmap bitmap;

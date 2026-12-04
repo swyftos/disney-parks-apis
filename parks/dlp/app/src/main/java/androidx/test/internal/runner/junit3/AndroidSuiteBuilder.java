@@ -8,7 +8,7 @@ import org.junit.internal.builders.SuiteMethodBuilder;
 import org.junit.internal.runners.SuiteMethod;
 import org.junit.runner.Runner;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class AndroidSuiteBuilder extends SuiteMethodBuilder {
     private final AndroidRunnerParams androidRunnerParams;
 
@@ -16,7 +16,6 @@ public class AndroidSuiteBuilder extends SuiteMethodBuilder {
         this.androidRunnerParams = androidRunnerParams;
     }
 
-    @Override // org.junit.internal.builders.SuiteMethodBuilder, org.junit.runners.model.RunnerBuilder
     public Runner runnerForClass(Class<?> cls) throws Throwable {
         if (this.androidRunnerParams.isIgnoreSuiteMethods()) {
             return null;
@@ -25,11 +24,11 @@ public class AndroidSuiteBuilder extends SuiteMethodBuilder {
             if (!hasSuiteMethod(cls)) {
                 return null;
             }
-            Test testTestFromSuiteMethod = SuiteMethod.testFromSuiteMethod(cls);
-            if (!(testTestFromSuiteMethod instanceof TestSuite)) {
+            TestSuite testSuiteTestFromSuiteMethod = SuiteMethod.testFromSuiteMethod(cls);
+            if (!(testSuiteTestFromSuiteMethod instanceof TestSuite)) {
                 throw new IllegalArgumentException(cls.getName().concat("#suite() did not return a TestSuite"));
             }
-            return new JUnit38ClassRunner(new AndroidTestSuite((TestSuite) testTestFromSuiteMethod, this.androidRunnerParams));
+            return new JUnit38ClassRunner((Test) new AndroidTestSuite(testSuiteTestFromSuiteMethod, this.androidRunnerParams));
         } catch (Throwable th) {
             Log.e("AndroidSuiteBuilder", "Error constructing runner", th);
             throw th;

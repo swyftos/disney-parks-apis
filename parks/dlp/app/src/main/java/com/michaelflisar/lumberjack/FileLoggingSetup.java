@@ -2,7 +2,7 @@ package com.michaelflisar.lumberjack;
 
 import android.content.Context;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class FileLoggingSetup {
     private final boolean logOnBackgroundThread;
     private final String mFileExtension;

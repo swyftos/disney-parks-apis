@@ -9,13 +9,11 @@ import androidx.constraintlayout.core.motion.utils.KeyCache;
 import androidx.constraintlayout.core.motion.utils.TimeCycleSplineSet;
 import androidx.constraintlayout.motion.widget.MotionLayout;
 import androidx.constraintlayout.widget.ConstraintAttribute;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.google.common.base.Ascii;
 import java.lang.reflect.Array;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public abstract class ViewTimeCycle extends TimeCycleSplineSet {
     public abstract boolean setProperty(View view, float f, long j, KeyCache keyCache);
 
@@ -23,7 +21,7 @@ public abstract class ViewTimeCycle extends TimeCycleSplineSet {
         this.mCurveFit.getPos(f, this.mCache);
         float[] fArr = this.mCache;
         float f2 = fArr[1];
-        if (f2 == BitmapDescriptorFactory.HUE_RED) {
+        if (f2 == 0.0f) {
             this.mContinue = false;
             return fArr[2];
         }
@@ -31,7 +29,7 @@ public abstract class ViewTimeCycle extends TimeCycleSplineSet {
             float floatValue = keyCache.getFloatValue(view, this.mType, 0);
             this.last_cycle = floatValue;
             if (Float.isNaN(floatValue)) {
-                this.last_cycle = BitmapDescriptorFactory.HUE_RED;
+                this.last_cycle = 0.0f;
             }
         }
         float f3 = (float) ((((double) this.last_cycle) + (((j - this.last_time) * 1.0E-9d) * ((double) f2))) % 1.0d);
@@ -40,7 +38,7 @@ public abstract class ViewTimeCycle extends TimeCycleSplineSet {
         this.last_time = j;
         float f4 = this.mCache[0];
         float fCalcWave = (calcWave(this.last_cycle) * f4) + this.mCache[2];
-        this.mContinue = (f4 == BitmapDescriptorFactory.HUE_RED && f2 == BitmapDescriptorFactory.HUE_RED) ? false : true;
+        this.mContinue = (f4 == 0.0f && f2 == 0.0f) ? false : true;
         return fCalcWave;
     }
 
@@ -48,108 +46,44 @@ public abstract class ViewTimeCycle extends TimeCycleSplineSet {
         return new CustomSet(str, sparseArray);
     }
 
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
     public static ViewTimeCycle makeSpline(String str, long j) {
         ViewTimeCycle rotationXset;
         str.hashCode();
-        byte b = -1;
-        switch (str.hashCode()) {
-            case -1249320806:
-                if (str.equals("rotationX")) {
-                    b = 0;
-                }
-                break;
-            case -1249320805:
-                if (str.equals("rotationY")) {
-                    b = 1;
-                }
-                break;
-            case -1225497657:
-                if (str.equals("translationX")) {
-                    b = 2;
-                }
-                break;
-            case -1225497656:
-                if (str.equals("translationY")) {
-                    b = 3;
-                }
-                break;
-            case -1225497655:
-                if (str.equals("translationZ")) {
-                    b = 4;
-                }
-                break;
-            case -1001078227:
-                if (str.equals("progress")) {
-                    b = 5;
-                }
-                break;
-            case -908189618:
-                if (str.equals("scaleX")) {
-                    b = 6;
-                }
-                break;
-            case -908189617:
-                if (str.equals("scaleY")) {
-                    b = 7;
-                }
-                break;
-            case -40300674:
-                if (str.equals("rotation")) {
-                    b = 8;
-                }
-                break;
-            case -4379043:
-                if (str.equals("elevation")) {
-                    b = 9;
-                }
-                break;
-            case 37232917:
-                if (str.equals("transitionPathRotate")) {
-                    b = 10;
-                }
-                break;
-            case 92909918:
-                if (str.equals("alpha")) {
-                    b = Ascii.f3535VT;
-                }
-                break;
-        }
-        switch (b) {
-            case 0:
+        switch (str) {
+            case "rotationX":
                 rotationXset = new RotationXset();
                 break;
-            case 1:
+            case "rotationY":
                 rotationXset = new RotationYset();
                 break;
-            case 2:
+            case "translationX":
                 rotationXset = new TranslationXset();
                 break;
-            case 3:
+            case "translationY":
                 rotationXset = new TranslationYset();
                 break;
-            case 4:
+            case "translationZ":
                 rotationXset = new TranslationZset();
                 break;
-            case 5:
+            case "progress":
                 rotationXset = new ProgressSet();
                 break;
-            case 6:
+            case "scaleX":
                 rotationXset = new ScaleXset();
                 break;
-            case 7:
+            case "scaleY":
                 rotationXset = new ScaleYset();
                 break;
-            case 8:
+            case "rotation":
                 rotationXset = new RotationSet();
                 break;
-            case 9:
+            case "elevation":
                 rotationXset = new ElevationSet();
                 break;
-            case 10:
+            case "transitionPathRotate":
                 rotationXset = new PathRotate();
                 break;
-            case 11:
+            case "alpha":
                 rotationXset = new AlphaSet();
                 break;
             default:
@@ -345,7 +279,7 @@ public abstract class ViewTimeCycle extends TimeCycleSplineSet {
                 float floatValue = keyCache.getFloatValue(view, this.mAttributeName, 0);
                 this.last_cycle = floatValue;
                 if (Float.isNaN(floatValue)) {
-                    this.last_cycle = BitmapDescriptorFactory.HUE_RED;
+                    this.last_cycle = 0.0f;
                 }
             }
             float f4 = (float) ((((double) this.last_cycle) + ((j2 * 1.0E-9d) * ((double) f2))) % 1.0d);
@@ -366,7 +300,7 @@ public abstract class ViewTimeCycle extends TimeCycleSplineSet {
                 i++;
             }
             CustomSupport.setInterpolatedValue((ConstraintAttribute) this.mConstraintAttributeList.valueAt(0), view, this.mCache);
-            if (f2 != BitmapDescriptorFactory.HUE_RED) {
+            if (f2 != 0.0f) {
                 this.mContinue = true;
             }
             return this.mContinue;

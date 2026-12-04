@@ -5,12 +5,12 @@ import androidx.room.EntityInsertionAdapter;
 import androidx.room.RoomDatabase;
 import androidx.room.RoomSQLiteQuery;
 import androidx.room.util.DBUtil;
-import androidx.sqlite.p009db.SupportSQLiteStatement;
+import androidx.sqlite.db.SupportSQLiteStatement;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class DependencyDao_Impl implements DependencyDao {
     private final RoomDatabase __db;
     private final EntityInsertionAdapter __insertionAdapterOfDependency;

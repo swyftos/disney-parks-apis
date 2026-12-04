@@ -8,7 +8,7 @@ import java.net.SocketException;
 import java.net.UnknownHostException;
 import java.nio.charset.Charset;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class SyslogAppenderBase<E> extends AppenderBase<E> {
     Charset charset;
     String facilityStr;
@@ -104,7 +104,7 @@ public abstract class SyslogAppenderBase<E> extends AppenderBase<E> {
             return 152;
         }
         if ("LOCAL4".equalsIgnoreCase(str)) {
-            return 160;
+            return SyslogConstants.LOG_LOCAL4;
         }
         if ("LOCAL5".equalsIgnoreCase(str)) {
             return SyslogConstants.LOG_LOCAL5;

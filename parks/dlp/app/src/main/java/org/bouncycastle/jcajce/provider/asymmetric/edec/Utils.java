@@ -1,5 +1,6 @@
 package org.bouncycastle.jcajce.provider.asymmetric.edec;
 
+import org.apache.commons.lang3.StringUtils;
 import org.bouncycastle.crypto.params.AsymmetricKeyParameter;
 import org.bouncycastle.crypto.params.Ed25519PublicKeyParameters;
 import org.bouncycastle.crypto.params.Ed448PublicKeyParameters;
@@ -9,7 +10,7 @@ import org.bouncycastle.util.Fingerprint;
 import org.bouncycastle.util.Strings;
 import org.bouncycastle.util.encoders.Hex;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 abstract class Utils {
     private static String generateKeyFingerprint(byte[] bArr) {
         return new Fingerprint(bArr).toString();
@@ -38,7 +39,7 @@ abstract class Utils {
             encoded = asymmetricKeyParameter instanceof X25519PublicKeyParameters ? ((X25519PublicKeyParameters) asymmetricKeyParameter).getEncoded() : ((Ed25519PublicKeyParameters) asymmetricKeyParameter).getEncoded();
         }
         stringBuffer.append(str2);
-        stringBuffer.append(" ");
+        stringBuffer.append(StringUtils.SPACE);
         stringBuffer.append(str);
         stringBuffer.append(" [");
         stringBuffer.append(generateKeyFingerprint(encoded));

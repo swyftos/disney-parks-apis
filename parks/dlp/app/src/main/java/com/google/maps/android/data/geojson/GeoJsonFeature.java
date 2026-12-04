@@ -12,7 +12,7 @@ import java.util.HashMap;
 import java.util.Observable;
 import java.util.Observer;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class GeoJsonFeature extends Feature implements Observer {
     private final LatLngBounds mBoundingBox;
     private GeoJsonLineStringStyle mLineStringStyle;

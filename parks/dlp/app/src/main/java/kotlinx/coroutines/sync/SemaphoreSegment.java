@@ -3,9 +3,9 @@ package kotlinx.coroutines.sync;
 import java.util.concurrent.atomic.AtomicReferenceArray;
 import kotlin.coroutines.CoroutineContext;
 import kotlinx.coroutines.internal.Segment;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class SemaphoreSegment extends Segment {
     private final /* synthetic */ AtomicReferenceArray acquirers;
 

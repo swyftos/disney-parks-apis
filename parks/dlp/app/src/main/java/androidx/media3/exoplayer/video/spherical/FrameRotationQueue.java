@@ -3,9 +3,8 @@ package androidx.media3.exoplayer.video.spherical;
 import android.opengl.Matrix;
 import androidx.media3.common.util.GlUtil;
 import androidx.media3.common.util.TimedValueQueue;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class FrameRotationQueue {
     private boolean recenterMatrixComputed;
     private final float[] recenterMatrix = new float[16];
@@ -53,7 +52,7 @@ final class FrameRotationQueue {
         float f2 = -fArr2[1];
         float f3 = -fArr2[2];
         float length = Matrix.length(f, f2, f3);
-        if (length != BitmapDescriptorFactory.HUE_RED) {
+        if (length != 0.0f) {
             Matrix.setRotateM(fArr, 0, (float) Math.toDegrees(length), f / length, f2 / length, f3 / length);
         } else {
             GlUtil.setToIdentity(fArr);

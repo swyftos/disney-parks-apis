@@ -2,7 +2,7 @@ package org.apache.commons.lang3.builder;
 
 import java.io.Serializable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final /* synthetic */ class DiffBuilder$$ExternalSyntheticLambda11 implements DiffBuilder.SerializableSupplier, Serializable {
     public final /* synthetic */ char f$0;
 

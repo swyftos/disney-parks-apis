@@ -8,12 +8,12 @@ import com.google.firebase.encoders.config.EncoderConfig;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class zzfi implements EncoderConfig {
     public static final /* synthetic */ int zza = 0;
     private static final ObjectEncoder zzb = new ObjectEncoder() { // from class: com.google.android.gms.internal.mlkit_vision_barcode.zzfh
-        @Override // com.google.firebase.encoders.ObjectEncoder
-        public final void encode(Object obj, Object obj2) {
+        /* JADX INFO: Thrown type has an unknown type hierarchy: com.google.firebase.encoders.EncodingException */
+        public final void encode(Object obj, Object obj2) throws EncodingException {
             int i = zzfi.zza;
             throw new EncodingException("Couldn't find encoder for type ".concat(String.valueOf(obj.getClass().getCanonicalName())));
         }
@@ -22,7 +22,6 @@ public final class zzfi implements EncoderConfig {
     private final Map zzd = new HashMap();
     private final ObjectEncoder zze = zzb;
 
-    @Override // com.google.firebase.encoders.config.EncoderConfig
     @NonNull
     public final /* bridge */ /* synthetic */ EncoderConfig registerEncoder(@NonNull Class cls, @NonNull ObjectEncoder objectEncoder) {
         this.zzc.put(cls, objectEncoder);
@@ -34,7 +33,6 @@ public final class zzfi implements EncoderConfig {
         return new zzfj(new HashMap(this.zzc), new HashMap(this.zzd), this.zze);
     }
 
-    @Override // com.google.firebase.encoders.config.EncoderConfig
     @NonNull
     public final /* bridge */ /* synthetic */ EncoderConfig registerEncoder(@NonNull Class cls, @NonNull ValueEncoder valueEncoder) {
         this.zzd.put(cls, valueEncoder);

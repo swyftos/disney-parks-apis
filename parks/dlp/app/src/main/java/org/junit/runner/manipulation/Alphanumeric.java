@@ -3,7 +3,7 @@ package org.junit.runner.manipulation;
 import java.util.Comparator;
 import org.junit.runner.Description;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class Alphanumeric extends Sorter implements Ordering.Factory {
     private static final Comparator COMPARATOR = new Comparator() { // from class: org.junit.runner.manipulation.Alphanumeric.1
         @Override // java.util.Comparator

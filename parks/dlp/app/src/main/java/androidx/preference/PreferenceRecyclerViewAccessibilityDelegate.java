@@ -9,7 +9,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.RecyclerViewAccessibilityDelegate;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP_PREFIX})
 @Deprecated
 public class PreferenceRecyclerViewAccessibilityDelegate extends RecyclerViewAccessibilityDelegate {
@@ -21,7 +21,6 @@ public class PreferenceRecyclerViewAccessibilityDelegate extends RecyclerViewAcc
         super(recyclerView);
         this.mDefaultItemDelegate = super.getItemDelegate();
         this.mItemDelegate = new AccessibilityDelegateCompat() { // from class: androidx.preference.PreferenceRecyclerViewAccessibilityDelegate.1
-            @Override // androidx.core.view.AccessibilityDelegateCompat
             public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
                 Preference item;
                 PreferenceRecyclerViewAccessibilityDelegate.this.mDefaultItemDelegate.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfoCompat);
@@ -32,7 +31,6 @@ public class PreferenceRecyclerViewAccessibilityDelegate extends RecyclerViewAcc
                 }
             }
 
-            @Override // androidx.core.view.AccessibilityDelegateCompat
             public boolean performAccessibilityAction(View view, int i, Bundle bundle) {
                 return PreferenceRecyclerViewAccessibilityDelegate.this.mDefaultItemDelegate.performAccessibilityAction(view, i, bundle);
             }

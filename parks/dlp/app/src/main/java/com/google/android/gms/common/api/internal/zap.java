@@ -7,12 +7,12 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import androidx.annotation.Nullable;
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class zap extends LifecycleCallback implements DialogInterface.OnCancelListener {
     protected volatile boolean zaa;
     protected final AtomicReference zab;
@@ -125,7 +125,7 @@ public abstract class zap extends LifecycleCallback implements DialogInterface.O
         zam zamVar = new zam(connectionResult, i);
         do {
             atomicReference = this.zab;
-            if (PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(atomicReference, null, zamVar)) {
+            if (PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(atomicReference, (Object) null, zamVar)) {
                 this.zad.post(new zao(this, zamVar));
                 return;
             }

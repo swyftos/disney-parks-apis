@@ -6,15 +6,11 @@ import org.bouncycastle.crypto.DataLengthException;
 import org.bouncycastle.crypto.OutputLengthException;
 import org.bouncycastle.crypto.params.ParametersWithIV;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class PGPCFBBlockCipher implements BlockCipher {
-
-    /* JADX INFO: renamed from: FR */
-    private byte[] f4509FR;
+    private byte[] FR;
     private byte[] FRE;
-
-    /* JADX INFO: renamed from: IV */
-    private byte[] f4510IV;
+    private byte[] IV;
     private int blockSize;
     private BlockCipher cipher;
     private int count;
@@ -27,8 +23,8 @@ public class PGPCFBBlockCipher implements BlockCipher {
         this.inlineIv = z;
         int blockSize = blockCipher.getBlockSize();
         this.blockSize = blockSize;
-        this.f4510IV = new byte[blockSize];
-        this.f4509FR = new byte[blockSize];
+        this.IV = new byte[blockSize];
+        this.FR = new byte[blockSize];
         this.FRE = new byte[blockSize];
         this.tmp = new byte[blockSize];
     }
@@ -42,7 +38,7 @@ public class PGPCFBBlockCipher implements BlockCipher {
             throw new OutputLengthException("output buffer too short");
         }
         int i4 = 0;
-        this.cipher.processBlock(this.f4509FR, 0, this.FRE, 0);
+        this.cipher.processBlock(this.FR, 0, this.FRE, 0);
         for (int i5 = 0; i5 < this.blockSize; i5++) {
             bArr2[i2 + i5] = encryptByte(bArr[i + i5], i5);
         }
@@ -51,7 +47,7 @@ public class PGPCFBBlockCipher implements BlockCipher {
             if (i4 >= i6) {
                 return i6;
             }
-            this.f4509FR[i4] = bArr[i + i4];
+            this.FR[i4] = bArr[i + i4];
             i4++;
         }
     }
@@ -68,9 +64,9 @@ public class PGPCFBBlockCipher implements BlockCipher {
         int i5 = this.count;
         if (i5 == 0) {
             for (int i6 = 0; i6 < this.blockSize; i6++) {
-                this.f4509FR[i6] = bArr[i + i6];
+                this.FR[i6] = bArr[i + i6];
             }
-            this.cipher.processBlock(this.f4509FR, 0, this.FRE, 0);
+            this.cipher.processBlock(this.FR, 0, this.FRE, 0);
             this.count += this.blockSize;
             return 0;
         }
@@ -79,8 +75,8 @@ public class PGPCFBBlockCipher implements BlockCipher {
                 System.arraycopy(bArr, i, this.tmp, 0, i4);
                 bArr2[i2] = encryptByte(this.tmp[0], this.blockSize - 2);
                 bArr2[i2 + 1] = encryptByte(this.tmp[1], this.blockSize - 1);
-                System.arraycopy(this.tmp, 0, this.f4509FR, this.blockSize - 2, 2);
-                this.cipher.processBlock(this.f4509FR, 0, this.FRE, 0);
+                System.arraycopy(this.tmp, 0, this.FR, this.blockSize - 2, 2);
+                this.cipher.processBlock(this.FR, 0, this.FRE, 0);
                 int i7 = 0;
                 while (true) {
                     i3 = this.blockSize;
@@ -90,14 +86,14 @@ public class PGPCFBBlockCipher implements BlockCipher {
                     bArr2[i2 + i7 + 2] = encryptByte(this.tmp[i7 + 2], i7);
                     i7++;
                 }
-                System.arraycopy(this.tmp, 2, this.f4509FR, 0, i3 - 2);
+                System.arraycopy(this.tmp, 2, this.FR, 0, i3 - 2);
             }
             return this.blockSize;
         }
         System.arraycopy(bArr, i, this.tmp, 0, i4);
-        byte[] bArr3 = this.f4509FR;
+        byte[] bArr3 = this.FR;
         System.arraycopy(bArr3, 2, bArr3, 0, this.blockSize - 2);
-        byte[] bArr4 = this.f4509FR;
+        byte[] bArr4 = this.FR;
         int i8 = this.blockSize;
         byte[] bArr5 = this.tmp;
         bArr4[i8 - 2] = bArr5[0];
@@ -107,7 +103,7 @@ public class PGPCFBBlockCipher implements BlockCipher {
         while (true) {
             int i10 = this.blockSize;
             if (i9 >= i10 - 2) {
-                System.arraycopy(this.tmp, 2, this.f4509FR, 0, i10 - 2);
+                System.arraycopy(this.tmp, 2, this.FR, 0, i10 - 2);
                 this.count += 2;
                 return this.blockSize - 2;
             }
@@ -125,7 +121,7 @@ public class PGPCFBBlockCipher implements BlockCipher {
             throw new OutputLengthException("output buffer too short");
         }
         int i4 = 0;
-        this.cipher.processBlock(this.f4509FR, 0, this.FRE, 0);
+        this.cipher.processBlock(this.FR, 0, this.FRE, 0);
         for (int i5 = 0; i5 < this.blockSize; i5++) {
             bArr2[i2 + i5] = encryptByte(bArr[i + i5], i5);
         }
@@ -134,7 +130,7 @@ public class PGPCFBBlockCipher implements BlockCipher {
             if (i4 >= i6) {
                 return i6;
             }
-            this.f4509FR[i4] = bArr2[i2 + i4];
+            this.FR[i4] = bArr2[i2 + i4];
             i4++;
         }
     }
@@ -152,7 +148,7 @@ public class PGPCFBBlockCipher implements BlockCipher {
                 if (i5 + i2 > bArr2.length) {
                     throw new OutputLengthException("output buffer too short");
                 }
-                this.cipher.processBlock(this.f4509FR, 0, this.FRE, 0);
+                this.cipher.processBlock(this.FR, 0, this.FRE, 0);
                 int i7 = 0;
                 while (true) {
                     i3 = this.blockSize;
@@ -162,36 +158,36 @@ public class PGPCFBBlockCipher implements BlockCipher {
                     bArr2[i2 + i7] = encryptByte(bArr[i + i7], i7);
                     i7++;
                 }
-                System.arraycopy(bArr2, i2, this.f4509FR, 0, i3);
+                System.arraycopy(bArr2, i2, this.FR, 0, i3);
             }
             return this.blockSize;
         }
         if ((i5 * 2) + i2 + 2 > bArr2.length) {
             throw new OutputLengthException("output buffer too short");
         }
-        this.cipher.processBlock(this.f4509FR, 0, this.FRE, 0);
+        this.cipher.processBlock(this.FR, 0, this.FRE, 0);
         int i8 = 0;
         while (true) {
             i4 = this.blockSize;
             if (i8 >= i4) {
                 break;
             }
-            bArr2[i2 + i8] = encryptByte(this.f4510IV[i8], i8);
+            bArr2[i2 + i8] = encryptByte(this.IV[i8], i8);
             i8++;
         }
-        System.arraycopy(bArr2, i2, this.f4509FR, 0, i4);
-        this.cipher.processBlock(this.f4509FR, 0, this.FRE, 0);
+        System.arraycopy(bArr2, i2, this.FR, 0, i4);
+        this.cipher.processBlock(this.FR, 0, this.FRE, 0);
         int i9 = this.blockSize;
-        bArr2[i2 + i9] = encryptByte(this.f4510IV[i9 - 2], 0);
+        bArr2[i2 + i9] = encryptByte(this.IV[i9 - 2], 0);
         int i10 = this.blockSize;
-        bArr2[i2 + i10 + 1] = encryptByte(this.f4510IV[i10 - 1], 1);
-        System.arraycopy(bArr2, i2 + 2, this.f4509FR, 0, this.blockSize);
-        this.cipher.processBlock(this.f4509FR, 0, this.FRE, 0);
+        bArr2[i2 + i10 + 1] = encryptByte(this.IV[i10 - 1], 1);
+        System.arraycopy(bArr2, i2 + 2, this.FR, 0, this.blockSize);
+        this.cipher.processBlock(this.FR, 0, this.FRE, 0);
         int i11 = 0;
         while (true) {
             int i12 = this.blockSize;
             if (i11 >= i12) {
-                System.arraycopy(bArr2, i2 + i12 + 2, this.f4509FR, 0, i12);
+                System.arraycopy(bArr2, i2 + i12 + 2, this.FR, 0, i12);
                 int i13 = this.count;
                 int i14 = this.blockSize;
                 this.count = i13 + (i14 * 2) + 2;
@@ -243,12 +239,12 @@ public class PGPCFBBlockCipher implements BlockCipher {
         ParametersWithIV parametersWithIV = (ParametersWithIV) cipherParameters;
         byte[] iv = parametersWithIV.getIV();
         int length = iv.length;
-        byte[] bArr = this.f4510IV;
+        byte[] bArr = this.IV;
         if (length < bArr.length) {
             System.arraycopy(iv, 0, bArr, bArr.length - iv.length, iv.length);
             int i = 0;
             while (true) {
-                byte[] bArr2 = this.f4510IV;
+                byte[] bArr2 = this.IV;
                 if (i >= bArr2.length - iv.length) {
                     break;
                 }
@@ -275,7 +271,7 @@ public class PGPCFBBlockCipher implements BlockCipher {
         this.count = 0;
         int i = 0;
         while (true) {
-            byte[] bArr = this.f4509FR;
+            byte[] bArr = this.FR;
             if (i == bArr.length) {
                 this.cipher.reset();
                 return;
@@ -283,7 +279,7 @@ public class PGPCFBBlockCipher implements BlockCipher {
             if (this.inlineIv) {
                 bArr[i] = 0;
             } else {
-                bArr[i] = this.f4510IV[i];
+                bArr[i] = this.IV[i];
             }
             i++;
         }

@@ -3,16 +3,16 @@ package androidx.test.espresso.matcher;
 import android.database.Cursor;
 import android.database.CursorIndexOutOfBoundsException;
 import androidx.test.espresso.core.internal.deps.guava.base.Preconditions;
+import com.allegion.analytics.tracker.AlAppCenterEventTracker;
 import org.hamcrest.Description;
 import org.hamcrest.Matcher;
 import org.hamcrest.Matchers;
 import org.hamcrest.SelfDescribing;
 import org.hamcrest.StringDescription;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class CursorMatchers {
     private static final CursorDataRetriever BLOB_MATCHER_APPLIER = new CursorDataRetriever<byte[]>() { // from class: androidx.test.espresso.matcher.CursorMatchers.1
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("with Blob");
         }
@@ -23,7 +23,6 @@ public final class CursorMatchers {
         }
     };
     private static final CursorDataRetriever LONG_MATCHER_APPLIER = new CursorDataRetriever<Long>() { // from class: androidx.test.espresso.matcher.CursorMatchers.2
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("with Long");
         }
@@ -34,7 +33,6 @@ public final class CursorMatchers {
         }
     };
     private static final CursorDataRetriever SHORT_MATCHER_APPLIER = new CursorDataRetriever<Short>() { // from class: androidx.test.espresso.matcher.CursorMatchers.3
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("with Short");
         }
@@ -45,7 +43,6 @@ public final class CursorMatchers {
         }
     };
     private static final CursorDataRetriever INT_MATCHER_APPLIER = new CursorDataRetriever<Integer>() { // from class: androidx.test.espresso.matcher.CursorMatchers.4
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("with Int");
         }
@@ -56,7 +53,6 @@ public final class CursorMatchers {
         }
     };
     private static final CursorDataRetriever FLOAT_MATCHER_APPLIER = new CursorDataRetriever<Float>() { // from class: androidx.test.espresso.matcher.CursorMatchers.5
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("with Float");
         }
@@ -67,7 +63,6 @@ public final class CursorMatchers {
         }
     };
     private static final CursorDataRetriever DOUBLE_MATCHER_APPLIER = new CursorDataRetriever<Double>() { // from class: androidx.test.espresso.matcher.CursorMatchers.6
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("with Double");
         }
@@ -78,7 +73,6 @@ public final class CursorMatchers {
         }
     };
     private static final CursorDataRetriever STRING_MATCHER_APPLIER = new CursorDataRetriever<String>() { // from class: androidx.test.espresso.matcher.CursorMatchers.7
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("with String");
         }
@@ -98,19 +92,19 @@ public final class CursorMatchers {
     }
 
     public static CursorMatcher withRowDouble(int i, double d) {
-        return withRowDouble(i, (Matcher<Double>) Matchers.m2121is(Double.valueOf(d)));
+        return withRowDouble(i, (Matcher<Double>) Matchers.is(Double.valueOf(d)));
     }
 
     public static CursorMatcher withRowFloat(int i, float f) {
-        return withRowFloat(i, (Matcher<Float>) Matchers.m2121is(Float.valueOf(f)));
+        return withRowFloat(i, (Matcher<Float>) Matchers.is(Float.valueOf(f)));
     }
 
     public static CursorMatcher withRowInt(int i, int i2) {
-        return withRowInt(i, (Matcher<Integer>) Matchers.m2121is(Integer.valueOf(i2)));
+        return withRowInt(i, (Matcher<Integer>) Matchers.is(Integer.valueOf(i2)));
     }
 
     public static CursorMatcher withRowLong(int i, long j) {
-        return withRowLong(i, (Matcher<Long>) Matchers.m2121is(Long.valueOf(j)));
+        return withRowLong(i, (Matcher<Long>) Matchers.is(Long.valueOf(j)));
     }
 
     public static CursorMatcher withRowShort(int i, Matcher<Short> matcher) {
@@ -118,7 +112,7 @@ public final class CursorMatchers {
     }
 
     public static CursorMatcher withRowString(int i, String str) {
-        return withRowString(i, (Matcher<String>) Matchers.m2121is(str));
+        return withRowString(i, (Matcher<String>) Matchers.is(str));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -137,7 +131,7 @@ public final class CursorMatchers {
     }
 
     public static CursorMatcher withRowBlob(int i, byte[] bArr) {
-        return withRowBlob(i, (Matcher<byte[]>) Matchers.m2121is(bArr));
+        return withRowBlob(i, (Matcher<byte[]>) Matchers.is(bArr));
     }
 
     public static CursorMatcher withRowDouble(int i, Matcher<Double> matcher) {
@@ -157,7 +151,7 @@ public final class CursorMatchers {
     }
 
     public static CursorMatcher withRowShort(int i, short s) {
-        return withRowShort(i, (Matcher<Short>) Matchers.m2121is(Short.valueOf(s)));
+        return withRowShort(i, (Matcher<Short>) Matchers.is(Short.valueOf(s)));
     }
 
     public static CursorMatcher withRowString(int i, Matcher<String> matcher) {
@@ -165,59 +159,59 @@ public final class CursorMatchers {
     }
 
     public static CursorMatcher withRowBlob(String str, Matcher<byte[]> matcher) {
-        return withRowBlob((Matcher<String>) Matchers.m2121is(str), matcher);
+        return withRowBlob((Matcher<String>) Matchers.is(str), matcher);
     }
 
     public static CursorMatcher withRowDouble(String str, double d) {
-        return withRowDouble(str, (Matcher<Double>) Matchers.m2121is(Double.valueOf(d)));
+        return withRowDouble(str, (Matcher<Double>) Matchers.is(Double.valueOf(d)));
     }
 
     public static CursorMatcher withRowFloat(String str, float f) {
-        return withRowFloat(str, (Matcher<Float>) Matchers.m2121is(Float.valueOf(f)));
+        return withRowFloat(str, (Matcher<Float>) Matchers.is(Float.valueOf(f)));
     }
 
     public static CursorMatcher withRowInt(String str, int i) {
-        return withRowInt(str, (Matcher<Integer>) Matchers.m2121is(Integer.valueOf(i)));
+        return withRowInt(str, (Matcher<Integer>) Matchers.is(Integer.valueOf(i)));
     }
 
     public static CursorMatcher withRowLong(String str, long j) {
-        return withRowLong(str, (Matcher<Long>) Matchers.m2121is(Long.valueOf(j)));
+        return withRowLong(str, (Matcher<Long>) Matchers.is(Long.valueOf(j)));
     }
 
     public static CursorMatcher withRowShort(String str, Matcher<Short> matcher) {
-        return withRowShort((Matcher<String>) Matchers.m2121is(str), matcher);
+        return withRowShort((Matcher<String>) Matchers.is(str), matcher);
     }
 
     public static CursorMatcher withRowString(String str, String str2) {
-        return withRowString((Matcher<String>) Matchers.m2121is(str), (Matcher<String>) Matchers.m2121is(str2));
+        return withRowString((Matcher<String>) Matchers.is(str), (Matcher<String>) Matchers.is(str2));
     }
 
     public static CursorMatcher withRowBlob(String str, byte[] bArr) {
-        return withRowBlob((Matcher<String>) Matchers.m2121is(str), (Matcher<byte[]>) Matchers.m2121is(bArr));
+        return withRowBlob((Matcher<String>) Matchers.is(str), (Matcher<byte[]>) Matchers.is(bArr));
     }
 
     public static CursorMatcher withRowDouble(String str, Matcher<Double> matcher) {
-        return withRowDouble((Matcher<String>) Matchers.m2121is(str), matcher);
+        return withRowDouble((Matcher<String>) Matchers.is(str), matcher);
     }
 
     public static CursorMatcher withRowFloat(String str, Matcher<Float> matcher) {
-        return withRowFloat((Matcher<String>) Matchers.m2121is(str), matcher);
+        return withRowFloat((Matcher<String>) Matchers.is(str), matcher);
     }
 
     public static CursorMatcher withRowInt(String str, Matcher<Integer> matcher) {
-        return withRowInt((Matcher<String>) Matchers.m2121is(str), matcher);
+        return withRowInt((Matcher<String>) Matchers.is(str), matcher);
     }
 
     public static CursorMatcher withRowLong(String str, Matcher<Long> matcher) {
-        return withRowLong((Matcher<String>) Matchers.m2121is(str), matcher);
+        return withRowLong((Matcher<String>) Matchers.is(str), matcher);
     }
 
     public static CursorMatcher withRowShort(String str, short s) {
-        return withRowShort(str, (Matcher<Short>) Matchers.m2121is(Short.valueOf(s)));
+        return withRowShort(str, (Matcher<Short>) Matchers.is(Short.valueOf(s)));
     }
 
     public static CursorMatcher withRowString(String str, Matcher<String> matcher) {
-        return withRowString((Matcher<String>) Matchers.m2121is(str), matcher);
+        return withRowString((Matcher<String>) Matchers.is(str), matcher);
     }
 
     public static CursorMatcher withRowBlob(Matcher<String> matcher, Matcher<byte[]> matcher2) {
@@ -265,7 +259,6 @@ public final class CursorMatchers {
             this.columnNameMatcher = null;
         }
 
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("an instance of android.database.Cursor and Rows with column: ");
             int i = this.columnIndex;
@@ -277,7 +270,7 @@ public final class CursorMatchers {
                 sb.append(i);
                 description.appendText(sb.toString());
             }
-            description.appendText(" ").appendDescriptionOf(this.cursorDataRetriever).appendText(" matching ").appendDescriptionOf(this.valueMatcher);
+            description.appendText(AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER).appendDescriptionOf(this.cursorDataRetriever).appendText(" matching ").appendDescriptionOf(this.valueMatcher);
         }
 
         @Override // androidx.test.espresso.matcher.BoundedMatcher
@@ -299,7 +292,7 @@ public final class CursorMatchers {
                 Object data = this.cursorDataRetriever.getData(cursor, iFindColumnIndex);
                 boolean zMatches = this.valueMatcher.matches(data);
                 if (!zMatches) {
-                    stringDescription.appendText("value at column ").appendValue(Integer.valueOf(iFindColumnIndex)).appendText(" ");
+                    stringDescription.appendText("value at column ").appendValue(Integer.valueOf(iFindColumnIndex)).appendText(AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER);
                     this.valueMatcher.describeMismatch(data, stringDescription);
                 }
                 return zMatches;

@@ -4,7 +4,7 @@ import android.graphics.Rect;
 import androidx.annotation.RequiresApi;
 import androidx.annotation.RestrictTo;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class Insets {
     public static final Insets NONE = new Insets(0, 0, 0, 0);
     public final int bottom;
@@ -19,33 +19,31 @@ public final class Insets {
         this.bottom = i4;
     }
 
-    /* JADX INFO: renamed from: of */
-    public static Insets m101of(int i, int i2, int i3, int i4) {
+    public static Insets of(int i, int i2, int i3, int i4) {
         if (i == 0 && i2 == 0 && i3 == 0 && i4 == 0) {
             return NONE;
         }
         return new Insets(i, i2, i3, i4);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static Insets m102of(Rect rect) {
-        return m101of(rect.left, rect.top, rect.right, rect.bottom);
+    public static Insets of(Rect rect) {
+        return of(rect.left, rect.top, rect.right, rect.bottom);
     }
 
     public static Insets add(Insets insets, Insets insets2) {
-        return m101of(insets.left + insets2.left, insets.top + insets2.top, insets.right + insets2.right, insets.bottom + insets2.bottom);
+        return of(insets.left + insets2.left, insets.top + insets2.top, insets.right + insets2.right, insets.bottom + insets2.bottom);
     }
 
     public static Insets subtract(Insets insets, Insets insets2) {
-        return m101of(insets.left - insets2.left, insets.top - insets2.top, insets.right - insets2.right, insets.bottom - insets2.bottom);
+        return of(insets.left - insets2.left, insets.top - insets2.top, insets.right - insets2.right, insets.bottom - insets2.bottom);
     }
 
     public static Insets max(Insets insets, Insets insets2) {
-        return m101of(Math.max(insets.left, insets2.left), Math.max(insets.top, insets2.top), Math.max(insets.right, insets2.right), Math.max(insets.bottom, insets2.bottom));
+        return of(Math.max(insets.left, insets2.left), Math.max(insets.top, insets2.top), Math.max(insets.right, insets2.right), Math.max(insets.bottom, insets2.bottom));
     }
 
     public static Insets min(Insets insets, Insets insets2) {
-        return m101of(Math.min(insets.left, insets2.left), Math.min(insets.top, insets2.top), Math.min(insets.right, insets2.right), Math.min(insets.bottom, insets2.bottom));
+        return of(Math.min(insets.left, insets2.left), Math.min(insets.top, insets2.top), Math.min(insets.right, insets2.right), Math.min(insets.bottom, insets2.bottom));
     }
 
     public boolean equals(Object obj) {
@@ -76,17 +74,16 @@ public final class Insets {
 
     @RequiresApi(api = 29)
     public static Insets toCompatInsets(android.graphics.Insets insets) {
-        return m101of(insets.left, insets.top, insets.right, insets.bottom);
+        return of(insets.left, insets.top, insets.right, insets.bottom);
     }
 
     @RequiresApi(29)
     public android.graphics.Insets toPlatformInsets() {
-        return Api29Impl.m103of(this.left, this.top, this.right, this.bottom);
+        return Api29Impl.of(this.left, this.top, this.right, this.bottom);
     }
 
     static class Api29Impl {
-        /* JADX INFO: renamed from: of */
-        static android.graphics.Insets m103of(int i, int i2, int i3, int i4) {
+        static android.graphics.Insets of(int i, int i2, int i3, int i4) {
             return android.graphics.Insets.of(i, i2, i3, i4);
         }
     }

@@ -10,7 +10,7 @@ import kotlin.reflect.jvm.internal.impl.descriptors.annotations.Annotations;
 import kotlin.reflect.jvm.internal.impl.name.FqName;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class PackageFragmentDescriptorImpl extends DeclarationDescriptorNonRootImpl implements PackageFragmentDescriptor {
     private final String debugString;
     private final FqName fqName;
@@ -22,18 +22,18 @@ public abstract class PackageFragmentDescriptorImpl extends DeclarationDescripto
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public PackageFragmentDescriptorImpl(@NotNull ModuleDescriptor module, @NotNull FqName fqName) {
-        super(module, Annotations.Companion.getEMPTY(), fqName.shortNameOrSpecial(), SourceElement.NO_SOURCE);
-        Intrinsics.checkNotNullParameter(module, "module");
+    public PackageFragmentDescriptorImpl(@NotNull ModuleDescriptor moduleDescriptor, @NotNull FqName fqName) {
+        super(moduleDescriptor, Annotations.Companion.getEMPTY(), fqName.shortNameOrSpecial(), SourceElement.NO_SOURCE);
+        Intrinsics.checkNotNullParameter(moduleDescriptor, "module");
         Intrinsics.checkNotNullParameter(fqName, "fqName");
         this.fqName = fqName;
-        this.debugString = "package " + fqName + " of " + module;
+        this.debugString = "package " + fqName + " of " + moduleDescriptor;
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.descriptors.DeclarationDescriptor
-    public <R, D> R accept(@NotNull DeclarationDescriptorVisitor<R, D> visitor, D d) {
-        Intrinsics.checkNotNullParameter(visitor, "visitor");
-        return visitor.visitPackageFragmentDescriptor(this, d);
+    public <R, D> R accept(@NotNull DeclarationDescriptorVisitor<R, D> declarationDescriptorVisitor, D d) {
+        Intrinsics.checkNotNullParameter(declarationDescriptorVisitor, "visitor");
+        return declarationDescriptorVisitor.visitPackageFragmentDescriptor(this, d);
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.descriptors.impl.DeclarationDescriptorNonRootImpl, kotlin.reflect.jvm.internal.impl.descriptors.DeclarationDescriptor
@@ -47,9 +47,9 @@ public abstract class PackageFragmentDescriptorImpl extends DeclarationDescripto
     @Override // kotlin.reflect.jvm.internal.impl.descriptors.impl.DeclarationDescriptorNonRootImpl, kotlin.reflect.jvm.internal.impl.descriptors.DeclarationDescriptorWithSource
     @NotNull
     public SourceElement getSource() {
-        SourceElement NO_SOURCE = SourceElement.NO_SOURCE;
-        Intrinsics.checkNotNullExpressionValue(NO_SOURCE, "NO_SOURCE");
-        return NO_SOURCE;
+        SourceElement sourceElement = SourceElement.NO_SOURCE;
+        Intrinsics.checkNotNullExpressionValue(sourceElement, "NO_SOURCE");
+        return sourceElement;
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.descriptors.impl.DeclarationDescriptorImpl

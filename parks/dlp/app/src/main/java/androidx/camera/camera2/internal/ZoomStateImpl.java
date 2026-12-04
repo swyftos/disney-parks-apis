@@ -2,9 +2,8 @@ package androidx.camera.camera2.internal;
 
 import androidx.camera.core.ZoomState;
 import androidx.core.math.MathUtils;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class ZoomStateImpl implements ZoomState {
     private float mLinearZoom;
     private final float mMaxZoomRatio;
@@ -25,7 +24,7 @@ class ZoomStateImpl implements ZoomState {
     }
 
     void setLinearZoom(float f) {
-        if (f > 1.0f || f < BitmapDescriptorFactory.HUE_RED) {
+        if (f > 1.0f || f < 0.0f) {
             throw new IllegalArgumentException("Requested linearZoom " + f + " is not within valid range [0..1]");
         }
         this.mLinearZoom = f;
@@ -56,7 +55,7 @@ class ZoomStateImpl implements ZoomState {
         if (f == 1.0f) {
             return this.mMaxZoomRatio;
         }
-        if (f == BitmapDescriptorFactory.HUE_RED) {
+        if (f == 0.0f) {
             return this.mMinZoomRatio;
         }
         float f2 = this.mMaxZoomRatio;
@@ -69,13 +68,13 @@ class ZoomStateImpl implements ZoomState {
         float f2 = this.mMaxZoomRatio;
         float f3 = this.mMinZoomRatio;
         if (f2 == f3) {
-            return BitmapDescriptorFactory.HUE_RED;
+            return 0.0f;
         }
         if (f == f2) {
             return 1.0f;
         }
         if (f == f3) {
-            return BitmapDescriptorFactory.HUE_RED;
+            return 0.0f;
         }
         float f4 = 1.0f / f3;
         return ((1.0f / f) - f4) / ((1.0f / f2) - f4);

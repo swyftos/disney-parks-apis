@@ -9,7 +9,7 @@ import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonMap;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class Color {
 
     @ColorInt
@@ -28,6 +28,7 @@ public class Color {
         this.selectors = list;
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.urbanairship.json.JsonException */
     @NonNull
     public static Color fromJson(@NonNull JsonMap jsonMap) throws JsonException {
         Integer numFromJson = HexColor.fromJson(jsonMap.opt("default").optMap());

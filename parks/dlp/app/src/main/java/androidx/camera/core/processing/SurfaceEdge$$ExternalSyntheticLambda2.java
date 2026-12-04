@@ -1,6 +1,6 @@
 package androidx.camera.core.processing;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final /* synthetic */ class SurfaceEdge$$ExternalSyntheticLambda2 implements Runnable {
     public final /* synthetic */ SurfaceEdge.SettableSurface f$0;
 

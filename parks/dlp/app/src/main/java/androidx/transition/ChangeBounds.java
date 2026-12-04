@@ -16,10 +16,9 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.res.TypedArrayUtils;
-import com.facebook.react.uimanager.ViewProps;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ChangeBounds extends Transition {
     private static final Property BOTTOM_RIGHT_ONLY_PROPERTY;
     private static final Property BOTTOM_RIGHT_PROPERTY;
@@ -83,7 +82,7 @@ public class ChangeBounds extends Transition {
                 ViewUtils.setLeftTopRightBottom(view, Math.round(pointF.x), Math.round(pointF.y), view.getRight(), view.getBottom());
             }
         };
-        POSITION_PROPERTY = new Property(cls, ViewProps.POSITION) { // from class: androidx.transition.ChangeBounds.5
+        POSITION_PROPERTY = new Property(cls, "position") { // from class: androidx.transition.ChangeBounds.5
             @Override // android.util.Property
             public PointF get(View view) {
                 return null;

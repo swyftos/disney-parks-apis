@@ -3,7 +3,7 @@ package expo.modules.apploader;
 import android.content.Context;
 import expo.modules.core.interfaces.Consumer;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public interface HeadlessAppLoader {
     boolean invalidateApp(String str);
 

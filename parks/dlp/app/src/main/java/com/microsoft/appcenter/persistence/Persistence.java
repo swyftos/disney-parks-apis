@@ -3,13 +3,14 @@ package com.microsoft.appcenter.persistence;
 import androidx.annotation.IntRange;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import com.google.android.material.transformation.FabTransformationScrimBehavior;
 import com.microsoft.appcenter.ingestion.models.Log;
 import com.microsoft.appcenter.ingestion.models.json.LogSerializer;
 import java.io.Closeable;
 import java.util.Collection;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public abstract class Persistence implements Closeable {
     private LogSerializer mLogSerializer;
 
@@ -22,9 +23,9 @@ public abstract class Persistence implements Closeable {
     public abstract void deleteLogs(@NonNull String str, @NonNull String str2);
 
     @Nullable
-    public abstract String getLogs(@NonNull String str, @NonNull Collection<String> collection, @IntRange(from = 0) int i, @NonNull List<Log> list);
+    public abstract String getLogs(@NonNull String str, @NonNull Collection<String> collection, @IntRange(from = FabTransformationScrimBehavior.COLLAPSE_DELAY) int i, @NonNull List<Log> list);
 
-    public abstract long putLog(@NonNull Log log, @NonNull String str, @IntRange(from = 1, m4to = 2) int i) throws PersistenceException;
+    public abstract long putLog(@NonNull Log log, @NonNull String str, @IntRange(from = 1, to = 2) int i) throws PersistenceException;
 
     public abstract boolean setMaxStorageSize(long j);
 

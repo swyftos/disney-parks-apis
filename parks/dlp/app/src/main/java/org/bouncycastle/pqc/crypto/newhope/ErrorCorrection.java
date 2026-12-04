@@ -1,12 +1,11 @@
 package org.bouncycastle.pqc.crypto.newhope;
 
-import com.google.android.material.internal.ViewUtils;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 abstract class ErrorCorrection {
     static short LDDecode(int i, int i2, int i3, int i4) {
-        return (short) (((((m2106g(i) + m2106g(i2)) + m2106g(i3)) + m2106g(i4)) - 98312) >>> 31);
+        return (short) (((((g(i) + g(i2)) + g(i3)) + g(i4)) - 98312) >>> 31);
     }
 
     static int abs(int i) {
@@ -14,8 +13,7 @@ abstract class ErrorCorrection {
         return (i ^ i2) - i2;
     }
 
-    /* JADX INFO: renamed from: f */
-    static int m2105f(int[] iArr, int i, int i2, int i3) {
+    static int f(int[] iArr, int i, int i2, int i3) {
         int i4 = (i3 * 2730) >> 25;
         int i5 = i4 - ((12288 - (i3 - (i4 * 12289))) >> 31);
         iArr[i] = (i5 >> 1) + (i5 & 1);
@@ -24,8 +22,7 @@ abstract class ErrorCorrection {
         return abs(i3 - (iArr[i] * 24578));
     }
 
-    /* JADX INFO: renamed from: g */
-    static int m2106g(int i) {
+    static int g(int i) {
         int i2 = (i * 2730) >> 27;
         int i3 = i2 - ((49155 - (i - (49156 * i2))) >> 31);
         return abs((((i3 >> 1) + (i3 & 1)) * 98312) - i);
@@ -43,17 +40,16 @@ abstract class ErrorCorrection {
             int i2 = ((bArr3[i >>> 3] >>> (i & 7)) & 1) * 4;
             int i3 = i + 256;
             int i4 = i + 512;
-            int iM2105f = m2105f(iArr, 0, 4, (sArr2[i] * s) + i2) + m2105f(iArr, 1, 5, (sArr2[i3] * s) + i2) + m2105f(iArr, 2, 6, (sArr2[i4] * s) + i2);
-            int i5 = i + ViewUtils.EDGE_TO_EDGE_FLAGS;
-            int iM2105f2 = (24577 - (iM2105f + m2105f(iArr, 3, 7, (sArr2[i5] * s) + i2))) >> 31;
-            int i6 = ~iM2105f2;
-            int[] iArr2 = {(i6 & iArr[0]) ^ (iArr[4] & iM2105f2), (i6 & iArr[1]) ^ (iArr[5] & iM2105f2), (i6 & iArr[2]) ^ (iArr[6] & iM2105f2), (iArr[7] & iM2105f2) ^ (i6 & iArr[3])};
+            int i5 = i + 768;
+            int iF = (24577 - (((f(iArr, 0, 4, (sArr2[i] * s) + i2) + f(iArr, 1, 5, (sArr2[i3] * s) + i2)) + f(iArr, 2, 6, (sArr2[i4] * s) + i2)) + f(iArr, 3, 7, (sArr2[i5] * s) + i2))) >> 31;
+            int i6 = ~iF;
+            int[] iArr2 = {(i6 & iArr[0]) ^ (iArr[4] & iF), (i6 & iArr[1]) ^ (iArr[5] & iF), (i6 & iArr[2]) ^ (iArr[6] & iF), (iArr[7] & iF) ^ (i6 & iArr[3])};
             int i7 = iArr2[0];
             int i8 = iArr2[3];
             sArr[i] = (short) ((i7 - i8) & 3);
             sArr[i3] = (short) ((iArr2[1] - i8) & 3);
             sArr[i4] = (short) ((iArr2[2] - i8) & 3);
-            sArr[i5] = (short) (((-iM2105f2) + (i8 * 2)) & 3);
+            sArr[i5] = (short) (((-iF) + (i8 * 2)) & 3);
             i++;
             s = 8;
         }
@@ -64,7 +60,7 @@ abstract class ErrorCorrection {
         for (int i = 0; i < 256; i++) {
             int i2 = (sArr[i] * 8) + 196624;
             int i3 = sArr2[i] * 2;
-            int i4 = i + ViewUtils.EDGE_TO_EDGE_FLAGS;
+            int i4 = i + 768;
             short s = sArr2[i4];
             int i5 = i2 - ((i3 + s) * 12289);
             int i6 = i + 256;

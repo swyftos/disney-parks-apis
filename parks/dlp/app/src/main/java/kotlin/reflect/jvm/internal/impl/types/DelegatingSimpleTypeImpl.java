@@ -3,13 +3,13 @@ package kotlin.reflect.jvm.internal.impl.types;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class DelegatingSimpleTypeImpl extends DelegatingSimpleType {
     private final SimpleType delegate;
 
-    public DelegatingSimpleTypeImpl(@NotNull SimpleType delegate) {
-        Intrinsics.checkNotNullParameter(delegate, "delegate");
-        this.delegate = delegate;
+    public DelegatingSimpleTypeImpl(@NotNull SimpleType simpleType) {
+        Intrinsics.checkNotNullParameter(simpleType, "delegate");
+        this.delegate = simpleType;
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.types.DelegatingSimpleType
@@ -20,9 +20,9 @@ public abstract class DelegatingSimpleTypeImpl extends DelegatingSimpleType {
 
     @Override // kotlin.reflect.jvm.internal.impl.types.UnwrappedType
     @NotNull
-    public SimpleType replaceAttributes(@NotNull TypeAttributes newAttributes) {
-        Intrinsics.checkNotNullParameter(newAttributes, "newAttributes");
-        return newAttributes != getAttributes() ? new SimpleTypeWithAttributes(this, newAttributes) : this;
+    public SimpleType replaceAttributes(@NotNull TypeAttributes typeAttributes) {
+        Intrinsics.checkNotNullParameter(typeAttributes, "newAttributes");
+        return typeAttributes != getAttributes() ? new SimpleTypeWithAttributes(this, typeAttributes) : this;
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.types.UnwrappedType

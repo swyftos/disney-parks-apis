@@ -20,7 +20,7 @@ import ch.qos.logback.core.joran.spi.RuleStore;
 import java.util.HashMap;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class JoranConfiguratorBase<E> extends GenericConfigurator {
     @Override // ch.qos.logback.core.joran.GenericConfigurator
     protected void addImplicitRules(Interpreter interpreter) {

@@ -7,7 +7,7 @@ import org.bouncycastle.asn1.x500.X500Name;
 import org.bouncycastle.asn1.x509.GeneralName;
 import org.bouncycastle.cert.crmf.PKIArchiveControlBuilder;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class JcaPKIArchiveControlBuilder extends PKIArchiveControlBuilder {
     public JcaPKIArchiveControlBuilder(PrivateKey privateKey, X500Principal x500Principal) {
         this(privateKey, X500Name.getInstance(x500Principal.getEncoded()));

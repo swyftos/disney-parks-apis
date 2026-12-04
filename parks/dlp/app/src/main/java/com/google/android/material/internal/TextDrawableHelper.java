@@ -6,12 +6,11 @@ import android.text.TextPaint;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.resources.TextAppearance;
 import com.google.android.material.resources.TextAppearanceFontCallback;
 import java.lang.ref.WeakReference;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class TextDrawableHelper {
     private TextAppearance textAppearance;
@@ -92,7 +91,10 @@ public class TextDrawableHelper {
     }
 
     private float calculateTextWidth(CharSequence charSequence) {
-        return charSequence == null ? BitmapDescriptorFactory.HUE_RED : this.textPaint.measureText(charSequence, 0, charSequence.length());
+        if (charSequence == null) {
+            return 0.0f;
+        }
+        return this.textPaint.measureText(charSequence, 0, charSequence.length());
     }
 
     public float getTextHeight(@Nullable String str) {
@@ -104,7 +106,10 @@ public class TextDrawableHelper {
     }
 
     private float calculateTextHeight(String str) {
-        return str == null ? BitmapDescriptorFactory.HUE_RED : Math.abs(this.textPaint.getFontMetrics().ascent);
+        if (str == null) {
+            return 0.0f;
+        }
+        return Math.abs(this.textPaint.getFontMetrics().ascent);
     }
 
     @Nullable

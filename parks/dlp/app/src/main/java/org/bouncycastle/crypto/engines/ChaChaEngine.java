@@ -4,7 +4,7 @@ import org.bouncycastle.asn1.cmc.BodyPartID;
 import org.bouncycastle.util.Integers;
 import org.bouncycastle.util.Pack;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ChaChaEngine extends Salsa20Engine {
     public ChaChaEngine() {
     }
@@ -180,8 +180,8 @@ public class ChaChaEngine extends Salsa20Engine {
 
     @Override // org.bouncycastle.crypto.engines.Salsa20Engine
     protected void generateKeyStream(byte[] bArr) {
-        chachaCore(this.rounds, this.engineState, this.f4399x);
-        Pack.intToLittleEndian(this.f4399x, bArr, 0);
+        chachaCore(this.rounds, this.engineState, this.x);
+        Pack.intToLittleEndian(this.x, bArr, 0);
     }
 
     @Override // org.bouncycastle.crypto.engines.Salsa20Engine, org.bouncycastle.crypto.StreamCipher

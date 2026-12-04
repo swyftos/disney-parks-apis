@@ -8,7 +8,7 @@ import com.amazonaws.services.securitytoken.model.AssumeRoleWithWebIdentityResul
 import com.amazonaws.services.securitytoken.model.Credentials;
 import java.util.Date;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class WebIdentityFederationSessionCredentialsProvider implements AWSCredentialsProvider {
     public static final int DEFAULT_DURATION_SECONDS = 3600;
     public static final int DEFAULT_THRESHOLD_SECONDS = 500;

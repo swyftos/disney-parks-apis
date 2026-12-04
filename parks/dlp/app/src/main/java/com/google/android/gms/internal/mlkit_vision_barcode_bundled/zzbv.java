@@ -6,14 +6,14 @@ import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "MultiScaleDetectionOptionsParcelCreator")
 public final class zzbv extends AbstractSafeParcelable {
     public static final Parcelable.Creator<zzbv> CREATOR = new zzbw();
     private final float[] zza;
 
     @SafeParcelable.Constructor
-    public zzbv(@SafeParcelable.Param(m1452id = 1) float[] fArr) {
+    public zzbv(@SafeParcelable.Param(id = 1) float[] fArr) {
         this.zza = fArr;
     }
 

@@ -14,7 +14,7 @@ import androidx.test.espresso.matcher.ViewMatchers;
 import androidx.test.espresso.util.EspressoOptional;
 import java.util.ArrayList;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class AdapterViewProtocols {
     private static final AdapterViewProtocol STANDARD_PROTOCOL = new StandardAdapterViewProtocol();
 
@@ -60,7 +60,7 @@ public final class AdapterViewProtocols {
         @Override // androidx.test.espresso.action.AdapterViewProtocol
         public EspressoOptional getDataRenderedByView(AdapterView adapterView, View view) {
             int positionForView;
-            return (adapterView != view.getParent() || (positionForView = adapterView.getPositionForView(view)) == -1) ? EspressoOptional.absent() : EspressoOptional.m396of(new AdapterViewProtocol.AdaptedData.Builder().withDataFunction(new StandardDataFunction(adapterView.getItemAtPosition(positionForView), positionForView)).withOpaqueToken(Integer.valueOf(positionForView)).build());
+            return (adapterView != view.getParent() || (positionForView = adapterView.getPositionForView(view)) == -1) ? EspressoOptional.absent() : EspressoOptional.of(new AdapterViewProtocol.AdaptedData.Builder().withDataFunction(new StandardDataFunction(adapterView.getItemAtPosition(positionForView), positionForView)).withOpaqueToken(Integer.valueOf(positionForView)).build());
         }
 
         @Override // androidx.test.espresso.action.AdapterViewProtocol

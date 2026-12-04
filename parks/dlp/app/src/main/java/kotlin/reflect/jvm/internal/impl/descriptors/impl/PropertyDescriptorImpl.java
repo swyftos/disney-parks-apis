@@ -5,6 +5,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
+import kotlin.collections.AbstractMutableSet;
 import kotlin.jvm.functions.Function0;
 import kotlin.reflect.jvm.internal.impl.descriptors.CallableDescriptor;
 import kotlin.reflect.jvm.internal.impl.descriptors.CallableMemberDescriptor;
@@ -37,10 +38,11 @@ import kotlin.reflect.jvm.internal.impl.types.TypeSubstitution;
 import kotlin.reflect.jvm.internal.impl.types.TypeSubstitutor;
 import kotlin.reflect.jvm.internal.impl.types.Variance;
 import kotlin.reflect.jvm.internal.impl.utils.SmartSet;
+import org.bouncycastle.asn1.eac.EACTags;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class PropertyDescriptorImpl extends VariableDescriptorWithInitializerImpl implements PropertyDescriptor {
     private FieldDescriptor backingField;
     private List contextReceiverParameters;
@@ -155,10 +157,10 @@ public class PropertyDescriptorImpl extends VariableDescriptorWithInitializerImp
             case 25:
             case 26:
             case 28:
-            case 38:
-            case 39:
-            case 41:
-            case 42:
+            case EACTags.CARD_EFFECTIVE_DATE /* 38 */:
+            case EACTags.INTERCHANGE_CONTROL /* 39 */:
+            case EACTags.INTERCHANGE_PROFILE /* 41 */:
+            case EACTags.CURRENCY_CODE /* 42 */:
                 objArr[0] = "kotlin/reflect/jvm/internal/impl/descriptors/impl/PropertyDescriptorImpl";
                 break;
             case 27:
@@ -182,7 +184,7 @@ public class PropertyDescriptorImpl extends VariableDescriptorWithInitializerImp
             case 34:
                 objArr[0] = "newVisibility";
                 break;
-            case 36:
+            case EACTags.APPLICATION_EXPIRATION_DATE /* 36 */:
                 objArr[0] = "newName";
                 break;
             case 40:
@@ -254,10 +256,10 @@ public class PropertyDescriptorImpl extends VariableDescriptorWithInitializerImp
             case 25:
             case 26:
             case 28:
-            case 38:
-            case 39:
-            case 41:
-            case 42:
+            case EACTags.CARD_EFFECTIVE_DATE /* 38 */:
+            case EACTags.INTERCHANGE_CONTROL /* 39 */:
+            case EACTags.INTERCHANGE_PROFILE /* 41 */:
+            case EACTags.CURRENCY_CODE /* 42 */:
                 break;
             case 27:
                 objArr[2] = "substitute";
@@ -273,7 +275,7 @@ public class PropertyDescriptorImpl extends VariableDescriptorWithInitializerImp
             case 33:
             case 34:
             case 35:
-            case 36:
+            case EACTags.APPLICATION_EXPIRATION_DATE /* 36 */:
             case 37:
                 objArr[2] = "createSubstitutedCopy";
                 break;
@@ -786,7 +788,7 @@ public class PropertyDescriptorImpl extends VariableDescriptorWithInitializerImp
         }
         PropertyDescriptorImpl propertyDescriptorImplCreateSubstitutedCopy = createSubstitutedCopy(copyConfiguration.owner, copyConfiguration.modality, copyConfiguration.visibility, copyConfiguration.original, copyConfiguration.kind, copyConfiguration.name, getSourceToUseForCopy(copyConfiguration.preserveSourceElement, copyConfiguration.original));
         List<TypeParameterDescriptor> typeParameters = copyConfiguration.newTypeParameters == null ? getTypeParameters() : copyConfiguration.newTypeParameters;
-        ArrayList arrayList = new ArrayList(typeParameters.size());
+        List<? extends TypeParameterDescriptor> arrayList = new ArrayList<>(typeParameters.size());
         TypeSubstitutor typeSubstitutorSubstituteTypeParameters = DescriptorSubstitutor.substituteTypeParameters(typeParameters, copyConfiguration.substitution, propertyDescriptorImplCreateSubstitutedCopy, arrayList);
         KotlinType kotlinType = copyConfiguration.returnType;
         KotlinType kotlinTypeSubstitute = typeSubstitutorSubstituteTypeParameters.substitute(kotlinType, Variance.OUT_VARIANCE);
@@ -809,7 +811,7 @@ public class PropertyDescriptorImpl extends VariableDescriptorWithInitializerImp
         }
         ReceiverParameterDescriptor receiverParameterDescriptor3 = this.extensionReceiverParameter;
         ReceiverParameterDescriptor receiverParameterDescriptorSubstituteParameterDescriptor = receiverParameterDescriptor3 != null ? substituteParameterDescriptor(typeSubstitutorSubstituteTypeParameters, propertyDescriptorImplCreateSubstitutedCopy, receiverParameterDescriptor3) : null;
-        ArrayList arrayList2 = new ArrayList();
+        List<ReceiverParameterDescriptor> arrayList2 = new ArrayList<>();
         Iterator it = this.contextReceiverParameters.iterator();
         while (it.hasNext()) {
             ReceiverParameterDescriptor receiverParameterDescriptorSubstituteContextParameterDescriptor = substituteContextParameterDescriptor(typeSubstitutorSubstituteTypeParameters, propertyDescriptorImplCreateSubstitutedCopy, (ReceiverParameterDescriptor) it.next());
@@ -838,16 +840,16 @@ public class PropertyDescriptorImpl extends VariableDescriptorWithInitializerImp
             propertySetterDescriptorImpl.initialize(substitutedValueParameters.get(0));
         }
         FieldDescriptor fieldDescriptor = this.backingField;
-        FieldDescriptorImpl fieldDescriptorImpl = fieldDescriptor == null ? null : new FieldDescriptorImpl(fieldDescriptor.getAnnotations(), propertyDescriptorImplCreateSubstitutedCopy);
+        FieldDescriptor fieldDescriptorImpl = fieldDescriptor == null ? null : new FieldDescriptorImpl(fieldDescriptor.getAnnotations(), propertyDescriptorImplCreateSubstitutedCopy);
         FieldDescriptor fieldDescriptor2 = this.delegateField;
         propertyDescriptorImplCreateSubstitutedCopy.initialize(propertyGetterDescriptorImpl, propertySetterDescriptorImpl, fieldDescriptorImpl, fieldDescriptor2 != null ? new FieldDescriptorImpl(fieldDescriptor2.getAnnotations(), propertyDescriptorImplCreateSubstitutedCopy) : null);
         if (copyConfiguration.copyOverrides) {
-            SmartSet smartSetCreate = SmartSet.create();
+            AbstractMutableSet abstractMutableSetCreate = SmartSet.create();
             Iterator<? extends PropertyDescriptor> it2 = getOverriddenDescriptors().iterator();
             while (it2.hasNext()) {
-                smartSetCreate.add(it2.next().substitute(typeSubstitutorSubstituteTypeParameters));
+                abstractMutableSetCreate.add(it2.next().substitute(typeSubstitutorSubstituteTypeParameters));
             }
-            propertyDescriptorImplCreateSubstitutedCopy.setOverriddenDescriptors(smartSetCreate);
+            propertyDescriptorImplCreateSubstitutedCopy.setOverriddenDescriptors(abstractMutableSetCreate);
         }
         if (isConst() && (function0 = this.compileTimeInitializerFactory) != null) {
             propertyDescriptorImplCreateSubstitutedCopy.setCompileTimeInitializer(this.compileTimeInitializer, function0);

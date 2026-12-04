@@ -3,9 +3,8 @@ package androidx.media3.extractor;
 import androidx.annotation.Nullable;
 import androidx.media3.common.util.ParsableByteArray;
 import androidx.media3.common.util.UnstableApi;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class DolbyVisionConfig {
     public final String codecs;
@@ -33,7 +32,7 @@ public final class DolbyVisionConfig {
         sb.append(str);
         sb.append(".0");
         sb.append(i);
-        sb.append(unsignedByte2 >= 10 ? InstructionFileId.DOT : ".0");
+        sb.append(unsignedByte2 >= 10 ? "." : ".0");
         sb.append(unsignedByte2);
         return new DolbyVisionConfig(i, unsignedByte2, sb.toString());
     }

@@ -1,9 +1,8 @@
 package androidx.test.espresso.core.internal.deps.guava.collect;
 
 import androidx.test.espresso.core.internal.deps.guava.base.Preconditions;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final class SingletonImmutableSet<E> extends ImmutableSet<E> {
     private transient int cachedHashCode;
     final transient Object element;
@@ -25,7 +24,7 @@ final class SingletonImmutableSet<E> extends ImmutableSet<E> {
 
     @Override // androidx.test.espresso.core.internal.deps.guava.collect.ImmutableSet
     ImmutableList createAsList() {
-        return ImmutableList.m388of(this.element);
+        return ImmutableList.of(this.element);
     }
 
     @Override // androidx.test.espresso.core.internal.deps.guava.collect.ImmutableSet, java.util.Collection, java.util.Set
@@ -58,9 +57,9 @@ final class SingletonImmutableSet<E> extends ImmutableSet<E> {
     public String toString() {
         String string = this.element.toString();
         StringBuilder sb = new StringBuilder(String.valueOf(string).length() + 2);
-        sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+        sb.append('[');
         sb.append(string);
-        sb.append(AbstractJsonLexerKt.END_LIST);
+        sb.append(']');
         return sb.toString();
     }
 

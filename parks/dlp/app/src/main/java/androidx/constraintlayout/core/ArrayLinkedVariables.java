@@ -1,9 +1,8 @@
 package androidx.constraintlayout.core;
 
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class ArrayLinkedVariables implements ArrayRow.ArrayRowVariables {
     private static float epsilon = 0.001f;
     protected final Cache mCache;
@@ -25,7 +24,7 @@ public class ArrayLinkedVariables implements ArrayRow.ArrayRowVariables {
 
     @Override // androidx.constraintlayout.core.ArrayRow.ArrayRowVariables
     public final void put(SolverVariable solverVariable, float f) {
-        if (f == BitmapDescriptorFactory.HUE_RED) {
+        if (f == 0.0f) {
             remove(solverVariable, true);
             return;
         }
@@ -33,7 +32,7 @@ public class ArrayLinkedVariables implements ArrayRow.ArrayRowVariables {
         if (i == -1) {
             this.mHead = 0;
             this.mArrayValues[0] = f;
-            this.mArrayIndices[0] = solverVariable.f30id;
+            this.mArrayIndices[0] = solverVariable.id;
             this.mArrayNextIndices[0] = -1;
             solverVariable.usageInRowCount++;
             solverVariable.addToRow(this.mRow);
@@ -54,7 +53,7 @@ public class ArrayLinkedVariables implements ArrayRow.ArrayRowVariables {
         int i3 = -1;
         for (int i4 = 0; i != -1 && i4 < this.currentSize; i4++) {
             int i5 = this.mArrayIndices[i];
-            int i6 = solverVariable.f30id;
+            int i6 = solverVariable.id;
             if (i5 == i6) {
                 this.mArrayValues[i] = f;
                 return;
@@ -100,7 +99,7 @@ public class ArrayLinkedVariables implements ArrayRow.ArrayRowVariables {
             this.mArrayIndices = Arrays.copyOf(this.mArrayIndices, this.ROW_SIZE);
             this.mArrayNextIndices = Arrays.copyOf(this.mArrayNextIndices, this.ROW_SIZE);
         }
-        this.mArrayIndices[length] = solverVariable.f30id;
+        this.mArrayIndices[length] = solverVariable.id;
         this.mArrayValues[length] = f;
         if (i3 != -1) {
             int[] iArr6 = this.mArrayNextIndices;
@@ -135,7 +134,7 @@ public class ArrayLinkedVariables implements ArrayRow.ArrayRowVariables {
             if (i == -1) {
                 this.mHead = 0;
                 this.mArrayValues[0] = f;
-                this.mArrayIndices[0] = solverVariable.f30id;
+                this.mArrayIndices[0] = solverVariable.id;
                 this.mArrayNextIndices[0] = -1;
                 solverVariable.usageInRowCount++;
                 solverVariable.addToRow(this.mRow);
@@ -156,7 +155,7 @@ public class ArrayLinkedVariables implements ArrayRow.ArrayRowVariables {
             int i3 = -1;
             for (int i4 = 0; i != -1 && i4 < this.currentSize; i4++) {
                 int i5 = this.mArrayIndices[i];
-                int i6 = solverVariable.f30id;
+                int i6 = solverVariable.id;
                 if (i5 == i6) {
                     float[] fArr = this.mArrayValues;
                     float f3 = fArr[i] + f;
@@ -165,7 +164,7 @@ public class ArrayLinkedVariables implements ArrayRow.ArrayRowVariables {
                         f3 = 0.0f;
                     }
                     fArr[i] = f3;
-                    if (f3 == BitmapDescriptorFactory.HUE_RED) {
+                    if (f3 == 0.0f) {
                         if (i == this.mHead) {
                             this.mHead = this.mArrayNextIndices[i];
                         } else {
@@ -225,7 +224,7 @@ public class ArrayLinkedVariables implements ArrayRow.ArrayRowVariables {
                 this.mArrayIndices = Arrays.copyOf(this.mArrayIndices, this.ROW_SIZE);
                 this.mArrayNextIndices = Arrays.copyOf(this.mArrayNextIndices, this.ROW_SIZE);
             }
-            this.mArrayIndices[length] = solverVariable.f30id;
+            this.mArrayIndices[length] = solverVariable.id;
             this.mArrayValues[length] = f;
             if (i3 != -1) {
                 int[] iArr7 = this.mArrayNextIndices;
@@ -270,12 +269,12 @@ public class ArrayLinkedVariables implements ArrayRow.ArrayRowVariables {
         }
         int i = this.mHead;
         if (i == -1) {
-            return BitmapDescriptorFactory.HUE_RED;
+            return 0.0f;
         }
         int i2 = 0;
         int i3 = -1;
         while (i != -1 && i2 < this.currentSize) {
-            if (this.mArrayIndices[i] == solverVariable.f30id) {
+            if (this.mArrayIndices[i] == solverVariable.id) {
                 if (i == this.mHead) {
                     this.mHead = this.mArrayNextIndices[i];
                 } else {
@@ -297,7 +296,7 @@ public class ArrayLinkedVariables implements ArrayRow.ArrayRowVariables {
             i3 = i;
             i = this.mArrayNextIndices[i];
         }
-        return BitmapDescriptorFactory.HUE_RED;
+        return 0.0f;
     }
 
     @Override // androidx.constraintlayout.core.ArrayRow.ArrayRowVariables
@@ -323,7 +322,7 @@ public class ArrayLinkedVariables implements ArrayRow.ArrayRowVariables {
             return false;
         }
         for (int i2 = 0; i != -1 && i2 < this.currentSize; i2++) {
-            if (this.mArrayIndices[i] == solverVariable.f30id) {
+            if (this.mArrayIndices[i] == solverVariable.id) {
                 return true;
             }
             i = this.mArrayNextIndices[i];
@@ -338,7 +337,7 @@ public class ArrayLinkedVariables implements ArrayRow.ArrayRowVariables {
             return -1;
         }
         for (int i2 = 0; i != -1 && i2 < this.currentSize; i2++) {
-            if (this.mArrayIndices[i] == solverVariable.f30id) {
+            if (this.mArrayIndices[i] == solverVariable.id) {
                 return i;
             }
             i = this.mArrayNextIndices[i];
@@ -408,19 +407,19 @@ public class ArrayLinkedVariables implements ArrayRow.ArrayRowVariables {
             }
             i2 = this.mArrayNextIndices[i2];
         }
-        return BitmapDescriptorFactory.HUE_RED;
+        return 0.0f;
     }
 
     @Override // androidx.constraintlayout.core.ArrayRow.ArrayRowVariables
     public final float get(SolverVariable solverVariable) {
         int i = this.mHead;
         for (int i2 = 0; i != -1 && i2 < this.currentSize; i2++) {
-            if (this.mArrayIndices[i] == solverVariable.f30id) {
+            if (this.mArrayIndices[i] == solverVariable.id) {
                 return this.mArrayValues[i];
             }
             i = this.mArrayNextIndices[i];
         }
-        return BitmapDescriptorFactory.HUE_RED;
+        return 0.0f;
     }
 
     @Override // androidx.constraintlayout.core.ArrayRow.ArrayRowVariables

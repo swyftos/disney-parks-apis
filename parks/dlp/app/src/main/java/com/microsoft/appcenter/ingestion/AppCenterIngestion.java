@@ -3,6 +3,7 @@ package com.microsoft.appcenter.ingestion;
 import androidx.annotation.NonNull;
 import com.microsoft.appcenter.Constants;
 import com.microsoft.appcenter.http.AbstractAppCallTemplate;
+import com.microsoft.appcenter.http.DefaultHttpClient;
 import com.microsoft.appcenter.http.HttpClient;
 import com.microsoft.appcenter.http.ServiceCall;
 import com.microsoft.appcenter.http.ServiceCallback;
@@ -12,7 +13,7 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.UUID;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class AppCenterIngestion implements Ingestion {
     public static final String DEFAULT_LOG_URL = "https://in.appcenter.ms";
     private final HttpClient mHttpClient;
@@ -35,7 +36,7 @@ public class AppCenterIngestion implements Ingestion {
         map.put("Install-ID", uuid.toString());
         map.put(Constants.APP_SECRET, str);
         IngestionCallTemplate ingestionCallTemplate = new IngestionCallTemplate(this.mLogSerializer, logContainer);
-        return this.mHttpClient.callAsync(this.mLogUrl + "/logs?api-version=1.0.0", "POST", map, ingestionCallTemplate, serviceCallback);
+        return this.mHttpClient.callAsync(this.mLogUrl + "/logs?api-version=1.0.0", DefaultHttpClient.METHOD_POST, map, ingestionCallTemplate, serviceCallback);
     }
 
     @Override // java.io.Closeable, java.lang.AutoCloseable

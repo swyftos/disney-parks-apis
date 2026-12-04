@@ -26,12 +26,11 @@ import androidx.core.graphics.drawable.TintAwareDrawable;
 import androidx.core.util.ObjectsCompat;
 import androidx.vectordrawable.graphics.drawable.AnimatedVectorDrawableCompat;
 import androidx.vectordrawable.graphics.drawable.VectorDrawableCompat;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.io.IOException;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class AnimatedStateListDrawableCompat extends StateListDrawableCompat implements TintAwareDrawable {
     private static final String LOGTAG = "AnimatedStateListDrawableCompat";
     private boolean mMutated;
@@ -183,11 +182,11 @@ public class AnimatedStateListDrawableCompat extends StateListDrawableCompat imp
         }
         boolean zTransitionHasReversibleFlag = animatedStateListState.transitionHasReversibleFlag(keyframeIdAt, keyframeIdAt2);
         selectDrawable(iIndexOfTransition);
-        Object current = getCurrent();
+        AnimatedVectorDrawableCompat current = getCurrent();
         if (current instanceof AnimationDrawable) {
             animatableTransition = new AnimationDrawableTransition((AnimationDrawable) current, animatedStateListState.isTransitionReversed(keyframeIdAt, keyframeIdAt2), zTransitionHasReversibleFlag);
         } else if (current instanceof AnimatedVectorDrawableCompat) {
-            animatableTransition = new AnimatedVectorDrawableTransition((AnimatedVectorDrawableCompat) current);
+            animatableTransition = new AnimatedVectorDrawableTransition(current);
         } else {
             if (current instanceof Animatable) {
                 animatableTransition = new AnimatableTransition((Animatable) current);
@@ -218,23 +217,21 @@ public class AnimatedStateListDrawableCompat extends StateListDrawableCompat imp
     }
 
     private static class AnimatableTransition extends Transition {
-
-        /* JADX INFO: renamed from: mA */
-        private final Animatable f13mA;
+        private final Animatable mA;
 
         AnimatableTransition(Animatable animatable) {
             super();
-            this.f13mA = animatable;
+            this.mA = animatable;
         }
 
         @Override // androidx.appcompat.graphics.drawable.AnimatedStateListDrawableCompat.Transition
         public void start() {
-            this.f13mA.start();
+            this.mA.start();
         }
 
         @Override // androidx.appcompat.graphics.drawable.AnimatedStateListDrawableCompat.Transition
         public void stop() {
-            this.f13mA.stop();
+            this.mA.stop();
         }
     }
 
@@ -426,8 +423,8 @@ public class AnimatedStateListDrawableCompat extends StateListDrawableCompat imp
 
         @Override // androidx.appcompat.graphics.drawable.StateListDrawableCompat.StateListState, androidx.appcompat.graphics.drawable.DrawableContainerCompat.DrawableContainerState
         void mutate() {
-            this.mTransitions = this.mTransitions.m2359clone();
-            this.mStateIds = this.mStateIds.m2360clone();
+            this.mTransitions = this.mTransitions.m209clone();
+            this.mStateIds = this.mStateIds.m213clone();
         }
 
         int addTransition(int i, int i2, Drawable drawable, boolean z) {
@@ -536,7 +533,7 @@ public class AnimatedStateListDrawableCompat extends StateListDrawableCompat imp
                 i -= i4;
                 i3++;
             }
-            return (i3 / i2) + (i3 < i2 ? i / this.mTotalDuration : BitmapDescriptorFactory.HUE_RED);
+            return (i3 / i2) + (i3 < i2 ? i / this.mTotalDuration : 0.0f);
         }
     }
 }

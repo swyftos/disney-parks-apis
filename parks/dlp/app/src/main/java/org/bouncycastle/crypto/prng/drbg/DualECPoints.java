@@ -1,16 +1,12 @@
 package org.bouncycastle.crypto.prng.drbg;
 
-import org.bouncycastle.math.p183ec.ECPoint;
+import org.bouncycastle.math.ec.ECPoint;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class DualECPoints {
     private final int cofactor;
-
-    /* JADX INFO: renamed from: p */
-    private final ECPoint f4599p;
-
-    /* JADX INFO: renamed from: q */
-    private final ECPoint f4600q;
+    private final ECPoint p;
+    private final ECPoint q;
     private final int securityStrength;
 
     public DualECPoints(int i, ECPoint eCPoint, ECPoint eCPoint2, int i2) {
@@ -18,8 +14,8 @@ public class DualECPoints {
             throw new IllegalArgumentException("points need to be on the same curve");
         }
         this.securityStrength = i;
-        this.f4599p = eCPoint;
-        this.f4600q = eCPoint2;
+        this.p = eCPoint;
+        this.q = eCPoint2;
         this.cofactor = i2;
     }
 
@@ -39,15 +35,15 @@ public class DualECPoints {
     }
 
     public int getMaxOutlen() {
-        return ((this.f4599p.getCurve().getFieldSize() - (log2(this.cofactor) + 13)) / 8) * 8;
+        return ((this.p.getCurve().getFieldSize() - (log2(this.cofactor) + 13)) / 8) * 8;
     }
 
     public ECPoint getP() {
-        return this.f4599p;
+        return this.p;
     }
 
     public ECPoint getQ() {
-        return this.f4600q;
+        return this.q;
     }
 
     public int getSecurityStrength() {
@@ -55,6 +51,6 @@ public class DualECPoints {
     }
 
     public int getSeedLen() {
-        return this.f4599p.getCurve().getFieldSize();
+        return this.p.getCurve().getFieldSize();
     }
 }

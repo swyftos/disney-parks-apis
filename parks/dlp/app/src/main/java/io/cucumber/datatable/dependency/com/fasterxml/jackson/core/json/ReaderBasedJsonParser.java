@@ -8,8 +8,8 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonToken;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.ObjectCodec;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.SerializableString;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.base.ParserBase;
-import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.p103io.CharTypes;
-import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.p103io.IOContext;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.io.CharTypes;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.io.IOContext;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.sym.CharsToNameCanonicalizer;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.util.ByteArrayBuilder;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.util.TextBuffer;
@@ -17,11 +17,9 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.io.Reader;
 import java.io.Writer;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-import org.apache.commons.lang3.CharUtils;
-import org.bouncycastle.asn1.eac.EACTags;
+import org.picocontainer.Characteristics;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class ReaderBasedJsonParser extends ParserBase {
     protected static final int FEAT_MASK_TRAILING_COMMA = JsonParser.Feature.ALLOW_TRAILING_COMMA.getMask();
     protected static final int[] _icLatin1 = CharTypes.getInputCodeLatin1();
@@ -229,11 +227,11 @@ public class ReaderBasedJsonParser extends ParserBase {
         if (jsonToken == null) {
             return null;
         }
-        int iM1809id = jsonToken.m1809id();
-        if (iM1809id == 5) {
+        int iId = jsonToken.id();
+        if (iId == 5) {
             return this._parsingContext.getCurrentName();
         }
-        if (iM1809id == 6 || iM1809id == 7 || iM1809id == 8) {
+        if (iId == 6 || iId == 7 || iId == 8) {
             return this._textBuffer.contentsAsString();
         }
         return jsonToken.asString();
@@ -245,8 +243,8 @@ public class ReaderBasedJsonParser extends ParserBase {
         if (jsonToken == null) {
             return null;
         }
-        int iM1809id = jsonToken.m1809id();
-        if (iM1809id == 5) {
+        int iId = jsonToken.id();
+        if (iId == 5) {
             if (!this._nameCopied) {
                 String currentName = this._parsingContext.getCurrentName();
                 int length = currentName.length();
@@ -261,8 +259,8 @@ public class ReaderBasedJsonParser extends ParserBase {
             }
             return this._nameCopyBuffer;
         }
-        if (iM1809id != 6) {
-            if (iM1809id != 7 && iM1809id != 8) {
+        if (iId != 6) {
+            if (iId != 7 && iId != 8) {
                 return this._currToken.asCharArray();
             }
         } else if (this._tokenIncomplete) {
@@ -278,12 +276,12 @@ public class ReaderBasedJsonParser extends ParserBase {
         if (jsonToken == null) {
             return 0;
         }
-        int iM1809id = jsonToken.m1809id();
-        if (iM1809id == 5) {
+        int iId = jsonToken.id();
+        if (iId == 5) {
             return this._parsingContext.getCurrentName().length();
         }
-        if (iM1809id != 6) {
-            if (iM1809id != 7 && iM1809id != 8) {
+        if (iId != 6) {
+            if (iId != 7 && iId != 8) {
                 return this._currToken.asCharArray().length;
             }
         } else if (this._tokenIncomplete) {
@@ -304,9 +302,9 @@ public class ReaderBasedJsonParser extends ParserBase {
     public final int getTextOffset() throws IOException {
         JsonToken jsonToken = this._currToken;
         if (jsonToken != null) {
-            int iM1809id = jsonToken.m1809id();
-            if (iM1809id != 6) {
-                if (iM1809id != 7) {
+            int iId = jsonToken.id();
+            if (iId != 6) {
+                if (iId != 7) {
                 }
             } else if (this._tokenIncomplete) {
                 this._tokenIncomplete = false;
@@ -698,8 +696,8 @@ public class ReaderBasedJsonParser extends ParserBase {
                 case 50:
                 case 51:
                 case 52:
-                case EACTags.SEX /* 53 */:
-                case EACTags.CURRENCY_EXPONENT /* 54 */:
+                case 53:
+                case 54:
                 case 55:
                 case 56:
                 case 57:
@@ -863,8 +861,8 @@ public class ReaderBasedJsonParser extends ParserBase {
                 case 50:
                 case 51:
                 case 52:
-                case EACTags.SEX /* 53 */:
-                case EACTags.CURRENCY_EXPONENT /* 54 */:
+                case 53:
+                case 54:
                 case 55:
                 case 56:
                 case 57:
@@ -898,7 +896,7 @@ public class ReaderBasedJsonParser extends ParserBase {
             return;
         }
         if (i == 102) {
-            _matchToken("false", 1);
+            _matchToken(Characteristics.FALSE, 1);
             this._nextToken = JsonToken.VALUE_FALSE;
             return;
         }
@@ -908,7 +906,7 @@ public class ReaderBasedJsonParser extends ParserBase {
             return;
         }
         if (i == 116) {
-            _matchToken("true", 1);
+            _matchToken(Characteristics.TRUE, 1);
             this._nextToken = JsonToken.VALUE_TRUE;
         } else {
             if (i == 123) {
@@ -921,8 +919,8 @@ public class ReaderBasedJsonParser extends ParserBase {
                 case 50:
                 case 51:
                 case 52:
-                case EACTags.SEX /* 53 */:
-                case EACTags.CURRENCY_EXPONENT /* 54 */:
+                case 53:
+                case 54:
                 case 55:
                 case 56:
                 case 57:
@@ -967,8 +965,8 @@ public class ReaderBasedJsonParser extends ParserBase {
                 case 50:
                 case 51:
                 case 52:
-                case EACTags.SEX /* 53 */:
-                case EACTags.CURRENCY_EXPONENT /* 54 */:
+                case 53:
+                case 54:
                 case 55:
                 case 56:
                 case 57:
@@ -1015,7 +1013,7 @@ public class ReaderBasedJsonParser extends ParserBase {
             }
             if (i != 93) {
                 if (i == 102) {
-                    _matchToken("false", 1);
+                    _matchToken(Characteristics.FALSE, 1);
                     JsonToken jsonToken4 = JsonToken.VALUE_FALSE;
                     this._currToken = jsonToken4;
                     return jsonToken4;
@@ -1027,7 +1025,7 @@ public class ReaderBasedJsonParser extends ParserBase {
                     return jsonToken5;
                 }
                 if (i == 116) {
-                    _matchToken("true", 1);
+                    _matchToken(Characteristics.TRUE, 1);
                     JsonToken jsonToken6 = JsonToken.VALUE_TRUE;
                     this._currToken = jsonToken6;
                     return jsonToken6;
@@ -1044,8 +1042,8 @@ public class ReaderBasedJsonParser extends ParserBase {
                     case 50:
                     case 51:
                     case 52:
-                    case EACTags.SEX /* 53 */:
-                    case EACTags.CURRENCY_EXPONENT /* 54 */:
+                    case 53:
+                    case 54:
                     case 55:
                     case 56:
                     case 57:
@@ -1155,11 +1153,11 @@ public class ReaderBasedJsonParser extends ParserBase {
         }
         JsonToken jsonTokenNextToken = nextToken();
         if (jsonTokenNextToken != null) {
-            int iM1809id = jsonTokenNextToken.m1809id();
-            if (iM1809id == 9) {
+            int iId = jsonTokenNextToken.id();
+            if (iId == 9) {
                 return Boolean.TRUE;
             }
-            if (iM1809id == 10) {
+            if (iId == 10) {
                 return Boolean.FALSE;
             }
         }
@@ -1222,30 +1220,10 @@ public class ReaderBasedJsonParser extends ParserBase {
         	at jadx.core.codegen.ClassGen.addMethodCode(ClassGen.java:415)
         	at jadx.core.codegen.ClassGen.addMethod(ClassGen.java:345)
         	at jadx.core.codegen.ClassGen.lambda$addInnerClsAndMethods$2(ClassGen.java:299)
-        	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(Unknown Source)
-        	at java.base/java.util.ArrayList.forEach(Unknown Source)
-        	at java.base/java.util.stream.SortedOps$RefSortingSink.end(Unknown Source)
-        	at java.base/java.util.stream.Sink$ChainedReference.end(Unknown Source)
-        	at java.base/java.util.stream.ReferencePipeline$7$1FlatMap.end(Unknown Source)
-        	at java.base/java.util.stream.AbstractPipeline.copyInto(Unknown Source)
-        	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(Unknown Source)
-        	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(Unknown Source)
-        	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(Unknown Source)
-        	at java.base/java.util.stream.AbstractPipeline.evaluate(Unknown Source)
-        	at java.base/java.util.stream.ReferencePipeline.forEach(Unknown Source)
-        	at jadx.core.codegen.ClassGen.addInnerClsAndMethods(ClassGen.java:295)
-        	at jadx.core.codegen.ClassGen.addClassBody(ClassGen.java:284)
-        	at jadx.core.codegen.ClassGen.addClassBody(ClassGen.java:268)
-        	at jadx.core.codegen.ClassGen.addClassCode(ClassGen.java:160)
-        	at jadx.core.codegen.ClassGen.makeClass(ClassGen.java:104)
-        	at jadx.core.codegen.CodeGen.wrapCodeGen(CodeGen.java:45)
-        	at jadx.core.codegen.CodeGen.generateJavaCode(CodeGen.java:34)
-        	at jadx.core.codegen.CodeGen.generate(CodeGen.java:22)
-        	at jadx.core.ProcessClass.process(ProcessClass.java:89)
-        	at jadx.core.ProcessClass.generateCode(ProcessClass.java:127)
-        	at jadx.core.dex.nodes.ClassNode.generateClassCode(ClassNode.java:405)
-        	at jadx.core.dex.nodes.ClassNode.decompile(ClassNode.java:393)
-        	at jadx.core.dex.nodes.ClassNode.getCode(ClassNode.java:343)
+        	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+        	at java.base/java.util.stream.SortedOps$RefSortingSink.end(SortedOps.java:395)
+        	at java.base/java.util.stream.Sink$ChainedReference.end(Sink.java:261)
         */
 
     protected final JsonToken _parseNegNumber() throws IOException {
@@ -1512,30 +1490,10 @@ public class ReaderBasedJsonParser extends ParserBase {
         	at jadx.core.codegen.ClassGen.addMethodCode(ClassGen.java:415)
         	at jadx.core.codegen.ClassGen.addMethod(ClassGen.java:345)
         	at jadx.core.codegen.ClassGen.lambda$addInnerClsAndMethods$2(ClassGen.java:299)
-        	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(Unknown Source)
-        	at java.base/java.util.ArrayList.forEach(Unknown Source)
-        	at java.base/java.util.stream.SortedOps$RefSortingSink.end(Unknown Source)
-        	at java.base/java.util.stream.Sink$ChainedReference.end(Unknown Source)
-        	at java.base/java.util.stream.ReferencePipeline$7$1FlatMap.end(Unknown Source)
-        	at java.base/java.util.stream.AbstractPipeline.copyInto(Unknown Source)
-        	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(Unknown Source)
-        	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(Unknown Source)
-        	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(Unknown Source)
-        	at java.base/java.util.stream.AbstractPipeline.evaluate(Unknown Source)
-        	at java.base/java.util.stream.ReferencePipeline.forEach(Unknown Source)
-        	at jadx.core.codegen.ClassGen.addInnerClsAndMethods(ClassGen.java:295)
-        	at jadx.core.codegen.ClassGen.addClassBody(ClassGen.java:284)
-        	at jadx.core.codegen.ClassGen.addClassBody(ClassGen.java:268)
-        	at jadx.core.codegen.ClassGen.addClassCode(ClassGen.java:160)
-        	at jadx.core.codegen.ClassGen.makeClass(ClassGen.java:104)
-        	at jadx.core.codegen.CodeGen.wrapCodeGen(CodeGen.java:45)
-        	at jadx.core.codegen.CodeGen.generateJavaCode(CodeGen.java:34)
-        	at jadx.core.codegen.CodeGen.generate(CodeGen.java:22)
-        	at jadx.core.ProcessClass.process(ProcessClass.java:89)
-        	at jadx.core.ProcessClass.generateCode(ProcessClass.java:127)
-        	at jadx.core.dex.nodes.ClassNode.generateClassCode(ClassNode.java:405)
-        	at jadx.core.dex.nodes.ClassNode.decompile(ClassNode.java:393)
-        	at jadx.core.dex.nodes.ClassNode.getCode(ClassNode.java:343)
+        	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+        	at java.base/java.util.stream.SortedOps$RefSortingSink.end(SortedOps.java:395)
+        	at java.base/java.util.stream.Sink$ChainedReference.end(Sink.java:261)
         */
 
     private final void _verifyRootSpace(int i) throws IOException {
@@ -2340,7 +2298,7 @@ public class ReaderBasedJsonParser extends ParserBase {
             return '\n';
         }
         if (c == 'r') {
-            return CharUtils.f3982CR;
+            return '\r';
         }
         if (c == 't') {
             return '\t';
@@ -2377,7 +2335,7 @@ public class ReaderBasedJsonParser extends ParserBase {
                 return;
             }
         }
-        _matchToken("true", 1);
+        _matchToken(Characteristics.TRUE, 1);
     }
 
     private final void _matchFalse() throws IOException {
@@ -2391,7 +2349,7 @@ public class ReaderBasedJsonParser extends ParserBase {
                 return;
             }
         }
-        _matchToken("false", 1);
+        _matchToken(Characteristics.FALSE, 1);
     }
 
     private final void _matchNull() throws IOException {
@@ -2610,7 +2568,7 @@ public class ReaderBasedJsonParser extends ParserBase {
         if (i == 125) {
             _updateLocation();
             if (!this._parsingContext.inObject()) {
-                _reportMismatchedEndMarker(i, AbstractJsonLexerKt.END_LIST);
+                _reportMismatchedEndMarker(i, ']');
             }
             this._parsingContext = this._parsingContext.clearAndGetParent();
             this._currToken = JsonToken.END_OBJECT;

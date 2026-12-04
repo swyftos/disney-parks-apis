@@ -24,12 +24,12 @@ import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible(emulated = true)
 public final class MoreExecutors {
 
-    /* JADX INFO: renamed from: com.google.common.util.concurrent.MoreExecutors$1 */
-    abstract class AbstractRunnableC41631 implements Runnable {
+    /* JADX INFO: renamed from: com.google.common.util.concurrent.MoreExecutors$1, reason: invalid class name */
+    abstract class AnonymousClass1 implements Runnable {
     }
 
     @J2ktIncompatible
@@ -124,7 +124,7 @@ public final class MoreExecutors {
             this.shutdown = false;
         }
 
-        /* synthetic */ DirectExecutorService(AbstractRunnableC41631 abstractRunnableC41631) {
+        /* synthetic */ DirectExecutorService(AnonymousClass1 anonymousClass1) {
             this();
         }
 

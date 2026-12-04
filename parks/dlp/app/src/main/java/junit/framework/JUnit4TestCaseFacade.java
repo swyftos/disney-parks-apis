@@ -3,7 +3,7 @@ package junit.framework;
 import org.junit.runner.Describable;
 import org.junit.runner.Description;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class JUnit4TestCaseFacade implements Test, Describable {
     private final Description fDescription;
 

@@ -1,11 +1,10 @@
 package com.facebook.common.webp;
 
 import com.facebook.infer.annotation.Nullsafe;
-import com.google.common.base.Ascii;
 import java.io.UnsupportedEncodingException;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class WebpSupportStatus {
     public static final boolean sIsSimpleWebpSupported = true;
@@ -77,7 +76,7 @@ public class WebpSupportStatus {
     }
 
     public static boolean isExtendedWebpHeaderWithAlpha(byte[] bArr, int i) {
-        return matchBytePattern(bArr, i + 12, WEBP_VP8X_BYTES) && ((bArr[i + 20] & Ascii.DLE) == 16);
+        return matchBytePattern(bArr, i + 12, WEBP_VP8X_BYTES) && ((bArr[i + 20] & 16) == 16);
     }
 
     public static boolean isWebpHeader(byte[] bArr, int i, int i2) {

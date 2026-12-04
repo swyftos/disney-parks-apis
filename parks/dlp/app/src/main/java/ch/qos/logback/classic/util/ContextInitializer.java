@@ -13,7 +13,7 @@ import java.io.File;
 import java.net.MalformedURLException;
 import java.net.URL;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ContextInitializer {
     public static final String AUTOCONFIG_FILE = "assets/logback.xml";
     public static final String CONFIG_FILE_PROPERTY = "logback.configurationFile";

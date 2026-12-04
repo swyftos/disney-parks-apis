@@ -3,15 +3,13 @@ package org.bouncycastle.bcpg;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class SecretKeyPacket extends ContainedPacket implements PublicKeyAlgorithmTags {
     public static final int USAGE_CHECKSUM = 255;
     public static final int USAGE_NONE = 0;
     public static final int USAGE_SHA1 = 254;
     private int encAlgorithm;
-
-    /* JADX INFO: renamed from: iv */
-    private byte[] f4113iv;
+    private byte[] iv;
     private PublicKeyPacket pubKeyPacket;
     private S2K s2k;
     private int s2kUsage;
@@ -30,11 +28,11 @@ public class SecretKeyPacket extends ContainedPacket implements PublicKeyAlgorit
         S2K s2k = this.s2k;
         if ((s2k == null || s2k.getType() != 101 || this.s2k.getProtectionMode() != 1) && this.s2kUsage != 0) {
             if (this.encAlgorithm < 7) {
-                this.f4113iv = new byte[8];
+                this.iv = new byte[8];
             } else {
-                this.f4113iv = new byte[16];
+                this.iv = new byte[16];
             }
-            byte[] bArr = this.f4113iv;
+            byte[] bArr = this.iv;
             bCPGInputStream.readFully(bArr, 0, bArr.length);
         }
         this.secKeyData = bCPGInputStream.readAll();
@@ -45,7 +43,7 @@ public class SecretKeyPacket extends ContainedPacket implements PublicKeyAlgorit
         this.encAlgorithm = i;
         this.s2kUsage = i2;
         this.s2k = s2k;
-        this.f4113iv = bArr;
+        this.iv = bArr;
         this.secKeyData = bArr2;
     }
 
@@ -54,7 +52,7 @@ public class SecretKeyPacket extends ContainedPacket implements PublicKeyAlgorit
         this.encAlgorithm = i;
         this.s2kUsage = i != 0 ? 255 : 0;
         this.s2k = s2k;
-        this.f4113iv = bArr;
+        this.iv = bArr;
         this.secKeyData = bArr2;
     }
 
@@ -77,7 +75,7 @@ public class SecretKeyPacket extends ContainedPacket implements PublicKeyAlgorit
             bCPGOutputStream.write(this.encAlgorithm);
             bCPGOutputStream.writeObject(this.s2k);
         }
-        byte[] bArr = this.f4113iv;
+        byte[] bArr = this.iv;
         if (bArr != null) {
             bCPGOutputStream.write(bArr);
         }
@@ -90,7 +88,7 @@ public class SecretKeyPacket extends ContainedPacket implements PublicKeyAlgorit
     }
 
     public byte[] getIV() {
-        return this.f4113iv;
+        return this.iv;
     }
 
     public PublicKeyPacket getPublicKeyPacket() {

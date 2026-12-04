@@ -10,7 +10,7 @@ import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @KeepForSdk
 @SafeParcelable.Class(creator = "VisionImageMetadataParcelCreator")
 public class VisionImageMetadataParcel extends AbstractSafeParcelable {
@@ -19,26 +19,26 @@ public class VisionImageMetadataParcel extends AbstractSafeParcelable {
     public static final Parcelable.Creator<VisionImageMetadataParcel> CREATOR = new zzg();
 
     @KeepForSdk
-    @SafeParcelable.Field(m1451id = 2)
+    @SafeParcelable.Field(id = 2)
     public final int height;
 
     @KeepForSdk
-    @SafeParcelable.Field(m1451id = 5)
+    @SafeParcelable.Field(id = 5)
     public final int rotation;
 
     @KeepForSdk
-    @SafeParcelable.Field(m1451id = 4)
+    @SafeParcelable.Field(id = 4)
     public final long timestampMillis;
 
     @KeepForSdk
-    @SafeParcelable.Field(m1451id = 1)
+    @SafeParcelable.Field(id = 1)
     public final int width;
 
-    @SafeParcelable.Field(m1451id = 3)
+    @SafeParcelable.Field(id = 3)
     public final int zza;
 
     @SafeParcelable.Constructor
-    public VisionImageMetadataParcel(@SafeParcelable.Param(m1452id = 1) int i, @SafeParcelable.Param(m1452id = 2) int i2, @SafeParcelable.Param(m1452id = 3) int i3, @SafeParcelable.Param(m1452id = 4) long j, @SafeParcelable.Param(m1452id = 5) int i4) {
+    public VisionImageMetadataParcel(@SafeParcelable.Param(id = 1) int i, @SafeParcelable.Param(id = 2) int i2, @SafeParcelable.Param(id = 3) int i3, @SafeParcelable.Param(id = 4) long j, @SafeParcelable.Param(id = 5) int i4) {
         this.width = i;
         this.height = i2;
         this.zza = i3;
@@ -52,7 +52,6 @@ public class VisionImageMetadataParcel extends AbstractSafeParcelable {
         return ImageUtils.getInstance().getUprightRotationMatrix(this.width, this.height, this.rotation);
     }
 
-    @Override // android.os.Parcelable
     public final void writeToParcel(@NonNull Parcel parcel, int i) {
         int iBeginObjectHeader = SafeParcelWriter.beginObjectHeader(parcel);
         SafeParcelWriter.writeInt(parcel, 1, this.width);

@@ -3,7 +3,7 @@ package com.urbanairship.featureflag;
 import kotlin.enums.EnumEntries;
 import kotlin.enums.EnumEntriesKt;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 enum FeatureFlagPayloadType {
     DEFERRED("deferred"),
     STATIC("static");

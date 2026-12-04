@@ -1,7 +1,5 @@
 package com.urbanairship.iam.analytics;
 
-import ch.qos.logback.core.CoreConstants;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
 import com.urbanairship.json.JsonExtensionsKt;
 import com.urbanairship.json.JsonSerializable;
 import com.urbanairship.json.JsonValue;
@@ -13,8 +11,8 @@ import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b0\u0018\u0000 \t2\u00020\u0001:\u0004\u0007\b\t\nB\u0007\b\u0004¢\u0006\u0002\u0010\u0002R\u0012\u0010\u0003\u001a\u00020\u0004X¦\u0004¢\u0006\u0006\u001a\u0004\b\u0005\u0010\u0006\u0082\u0001\u0003\u000b\f\r¨\u0006\u000e"}, m1836d2 = {"Lcom/urbanairship/iam/analytics/InAppEventMessageId;", "Lcom/urbanairship/json/JsonSerializable;", "()V", "identifier", "", "getIdentifier", "()Ljava/lang/String;", "AirshipId", "AppDefined", "Companion", "Legacy", "Lcom/urbanairship/iam/analytics/InAppEventMessageId$AirshipId;", "Lcom/urbanairship/iam/analytics/InAppEventMessageId$AppDefined;", "Lcom/urbanairship/iam/analytics/InAppEventMessageId$Legacy;", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b0\u0018\u0000 \t2\u00020\u0001:\u0004\u0007\b\t\nB\u0007\b\u0004¢\u0006\u0002\u0010\u0002R\u0012\u0010\u0003\u001a\u00020\u0004X¦\u0004¢\u0006\u0006\u001a\u0004\b\u0005\u0010\u0006\u0082\u0001\u0003\u000b\f\r¨\u0006\u000e"}, d2 = {"Lcom/urbanairship/iam/analytics/InAppEventMessageId;", "Lcom/urbanairship/json/JsonSerializable;", "()V", "identifier", "", "getIdentifier", "()Ljava/lang/String;", "AirshipId", "AppDefined", "Companion", "Legacy", "Lcom/urbanairship/iam/analytics/InAppEventMessageId$AirshipId;", "Lcom/urbanairship/iam/analytics/InAppEventMessageId$AppDefined;", "Lcom/urbanairship/iam/analytics/InAppEventMessageId$Legacy;", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 public abstract class InAppEventMessageId implements JsonSerializable {
     public /* synthetic */ InAppEventMessageId(DefaultConstructorMarker defaultConstructorMarker) {
         this();
@@ -26,7 +24,7 @@ public abstract class InAppEventMessageId implements JsonSerializable {
     private InAppEventMessageId() {
     }
 
-    @Metadata(m1835d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001J\b\u0010\u000f\u001a\u00020\u0010H\u0016J\t\u0010\u0011\u001a\u00020\u0003HÖ\u0001R\u0014\u0010\u0002\u001a\u00020\u0003X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0012"}, m1836d2 = {"Lcom/urbanairship/iam/analytics/InAppEventMessageId$Legacy;", "Lcom/urbanairship/iam/analytics/InAppEventMessageId;", "identifier", "", "(Ljava/lang/String;)V", "getIdentifier", "()Ljava/lang/String;", "component1", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "toString", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001J\b\u0010\u000f\u001a\u00020\u0010H\u0016J\t\u0010\u0011\u001a\u00020\u0003HÖ\u0001R\u0014\u0010\u0002\u001a\u00020\u0003X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0012"}, d2 = {"Lcom/urbanairship/iam/analytics/InAppEventMessageId$Legacy;", "Lcom/urbanairship/iam/analytics/InAppEventMessageId;", "identifier", "", "(Ljava/lang/String;)V", "getIdentifier", "()Ljava/lang/String;", "component1", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "toString", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class Legacy extends InAppEventMessageId {
         private final String identifier;
 
@@ -62,7 +60,7 @@ public abstract class InAppEventMessageId implements JsonSerializable {
 
         @NotNull
         public String toString() {
-            return "Legacy(identifier=" + this.identifier + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "Legacy(identifier=" + this.identifier + ')';
         }
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -88,7 +86,7 @@ public abstract class InAppEventMessageId implements JsonSerializable {
         }
     }
 
-    @Metadata(m1835d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001J\b\u0010\u000f\u001a\u00020\u0010H\u0016J\t\u0010\u0011\u001a\u00020\u0003HÖ\u0001R\u0014\u0010\u0002\u001a\u00020\u0003X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0012"}, m1836d2 = {"Lcom/urbanairship/iam/analytics/InAppEventMessageId$AppDefined;", "Lcom/urbanairship/iam/analytics/InAppEventMessageId;", "identifier", "", "(Ljava/lang/String;)V", "getIdentifier", "()Ljava/lang/String;", "component1", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "toString", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001J\b\u0010\u000f\u001a\u00020\u0010H\u0016J\t\u0010\u0011\u001a\u00020\u0003HÖ\u0001R\u0014\u0010\u0002\u001a\u00020\u0003X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0012"}, d2 = {"Lcom/urbanairship/iam/analytics/InAppEventMessageId$AppDefined;", "Lcom/urbanairship/iam/analytics/InAppEventMessageId;", "identifier", "", "(Ljava/lang/String;)V", "getIdentifier", "()Ljava/lang/String;", "component1", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "toString", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class AppDefined extends InAppEventMessageId {
         private final String identifier;
 
@@ -124,7 +122,7 @@ public abstract class InAppEventMessageId implements JsonSerializable {
 
         @NotNull
         public String toString() {
-            return "AppDefined(identifier=" + this.identifier + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "AppDefined(identifier=" + this.identifier + ')';
         }
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -144,13 +142,13 @@ public abstract class InAppEventMessageId implements JsonSerializable {
         @NotNull
         /* JADX INFO: renamed from: toJsonValue */
         public JsonValue getJsonValue() {
-            JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.m1842to("message_id", getIdentifier())).getJsonValue();
+            JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.to("message_id", getIdentifier())).getJsonValue();
             Intrinsics.checkNotNullExpressionValue(jsonValue, "toJsonValue(...)");
             return jsonValue;
         }
     }
 
-    @Metadata(m1835d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\b\u0086\b\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\u0002\u0010\u0006J\t\u0010\u000b\u001a\u00020\u0003HÆ\u0003J\u000b\u0010\f\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\u001f\u0010\r\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005HÆ\u0001J\u0013\u0010\u000e\u001a\u00020\u000f2\b\u0010\u0010\u001a\u0004\u0018\u00010\u0011HÖ\u0003J\t\u0010\u0012\u001a\u00020\u0013HÖ\u0001J\b\u0010\u0014\u001a\u00020\u0005H\u0016J\t\u0010\u0015\u001a\u00020\u0003HÖ\u0001R\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0014\u0010\u0002\u001a\u00020\u0003X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\n¨\u0006\u0016"}, m1836d2 = {"Lcom/urbanairship/iam/analytics/InAppEventMessageId$AirshipId;", "Lcom/urbanairship/iam/analytics/InAppEventMessageId;", "identifier", "", "campaigns", "Lcom/urbanairship/json/JsonValue;", "(Ljava/lang/String;Lcom/urbanairship/json/JsonValue;)V", "getCampaigns", "()Lcom/urbanairship/json/JsonValue;", "getIdentifier", "()Ljava/lang/String;", "component1", "component2", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toJsonValue", "toString", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\b\u0086\b\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\u0002\u0010\u0006J\t\u0010\u000b\u001a\u00020\u0003HÆ\u0003J\u000b\u0010\f\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\u001f\u0010\r\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005HÆ\u0001J\u0013\u0010\u000e\u001a\u00020\u000f2\b\u0010\u0010\u001a\u0004\u0018\u00010\u0011HÖ\u0003J\t\u0010\u0012\u001a\u00020\u0013HÖ\u0001J\b\u0010\u0014\u001a\u00020\u0005H\u0016J\t\u0010\u0015\u001a\u00020\u0003HÖ\u0001R\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0014\u0010\u0002\u001a\u00020\u0003X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\n¨\u0006\u0016"}, d2 = {"Lcom/urbanairship/iam/analytics/InAppEventMessageId$AirshipId;", "Lcom/urbanairship/iam/analytics/InAppEventMessageId;", "identifier", "", "campaigns", "Lcom/urbanairship/json/JsonValue;", "(Ljava/lang/String;Lcom/urbanairship/json/JsonValue;)V", "getCampaigns", "()Lcom/urbanairship/json/JsonValue;", "getIdentifier", "()Ljava/lang/String;", "component1", "component2", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toJsonValue", "toString", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class AirshipId extends InAppEventMessageId {
         private final JsonValue campaigns;
         private final String identifier;
@@ -202,7 +200,7 @@ public abstract class InAppEventMessageId implements JsonSerializable {
 
         @NotNull
         public String toString() {
-            return "AirshipId(identifier=" + this.identifier + ", campaigns=" + this.campaigns + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "AirshipId(identifier=" + this.identifier + ", campaigns=" + this.campaigns + ')';
         }
 
         @Override // com.urbanairship.iam.analytics.InAppEventMessageId
@@ -228,7 +226,7 @@ public abstract class InAppEventMessageId implements JsonSerializable {
         @NotNull
         /* JADX INFO: renamed from: toJsonValue */
         public JsonValue getJsonValue() {
-            JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.m1842to("message_id", getIdentifier()), TuplesKt.m1842to("campaigns", this.campaigns)).getJsonValue();
+            JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.to("message_id", getIdentifier()), TuplesKt.to("campaigns", this.campaigns)).getJsonValue();
             Intrinsics.checkNotNullExpressionValue(jsonValue, "toJsonValue(...)");
             return jsonValue;
         }

@@ -9,7 +9,7 @@ import com.urbanairship.UAirship;
 import com.urbanairship.UrlAllowList;
 import com.urbanairship.util.UriUtils;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class OpenExternalUrlAction extends Action {
 
     @NonNull
@@ -26,7 +26,6 @@ public class OpenExternalUrlAction extends Action {
 
     public OpenExternalUrlAction() {
         this(new Supplier() { // from class: com.urbanairship.actions.OpenExternalUrlAction$$ExternalSyntheticLambda0
-            @Override // androidx.core.util.Supplier
             public final Object get() {
                 return OpenExternalUrlAction.lambda$new$0();
             }
@@ -46,7 +45,7 @@ public class OpenExternalUrlAction extends Action {
     @NonNull
     public ActionResult perform(@NonNull ActionArguments actionArguments) {
         Uri uri = UriUtils.parse(actionArguments.getValue().getString());
-        UALog.m1748i("Opening URI: %s", uri);
+        UALog.i("Opening URI: %s", uri);
         Intent intent = new Intent("android.intent.action.VIEW", uri);
         intent.addFlags(268435456);
         UAirship.getApplicationContext().startActivity(intent);

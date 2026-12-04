@@ -7,9 +7,8 @@ import android.util.Base64;
 import com.google.android.datatransport.runtime.TransportContext;
 import com.google.android.datatransport.runtime.TransportRuntime;
 import com.google.android.datatransport.runtime.util.PriorityMapping;
-import com.google.firebase.messaging.Constants;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class AlarmManagerSchedulerBroadcastReceiver extends BroadcastReceiver {
     static /* synthetic */ void lambda$onReceive$0() {
     }
@@ -18,7 +17,7 @@ public class AlarmManagerSchedulerBroadcastReceiver extends BroadcastReceiver {
     public void onReceive(Context context, Intent intent) {
         String queryParameter = intent.getData().getQueryParameter("backendName");
         String queryParameter2 = intent.getData().getQueryParameter("extras");
-        int iIntValue = Integer.valueOf(intent.getData().getQueryParameter(Constants.FirelogAnalytics.PARAM_PRIORITY)).intValue();
+        int iIntValue = Integer.valueOf(intent.getData().getQueryParameter("priority")).intValue();
         int i = intent.getExtras().getInt("attemptNumber");
         TransportRuntime.initialize(context);
         TransportContext.Builder priority = TransportContext.builder().setBackendName(queryParameter).setPriority(PriorityMapping.valueOf(iIntValue));

@@ -6,7 +6,7 @@ import androidx.annotation.WorkerThread;
 import androidx.work.impl.utils.futures.SettableFuture;
 import com.google.common.util.concurrent.ListenableFuture;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class Worker extends ListenableWorker {
     SettableFuture mFuture;
 

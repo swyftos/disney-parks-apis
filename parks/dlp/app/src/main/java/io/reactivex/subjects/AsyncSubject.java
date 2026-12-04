@@ -1,6 +1,6 @@
 package io.reactivex.subjects;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import io.reactivex.Observer;
 import io.reactivex.annotations.CheckReturnValue;
 import io.reactivex.annotations.NonNull;
@@ -12,7 +12,7 @@ import io.reactivex.plugins.RxJavaPlugins;
 import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class AsyncSubject<T> extends Subject<T> {
     static final AsyncDisposable[] EMPTY = new AsyncDisposable[0];
     static final AsyncDisposable[] TERMINATED = new AsyncDisposable[0];
@@ -148,7 +148,7 @@ public final class AsyncSubject<T> extends Subject<T> {
             asyncDisposableArr2 = new AsyncDisposable[length + 1];
             System.arraycopy(asyncDisposableArr, 0, asyncDisposableArr2, 0, length);
             asyncDisposableArr2[length] = asyncDisposable;
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.subscribers, asyncDisposableArr, asyncDisposableArr2));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.subscribers, asyncDisposableArr, asyncDisposableArr2));
         return true;
     }
 
@@ -183,7 +183,7 @@ public final class AsyncSubject<T> extends Subject<T> {
                 System.arraycopy(asyncDisposableArr, i + 1, asyncDisposableArr3, i, (length - i) - 1);
                 asyncDisposableArr2 = asyncDisposableArr3;
             }
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.subscribers, asyncDisposableArr, asyncDisposableArr2));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.subscribers, asyncDisposableArr, asyncDisposableArr2));
     }
 
     public boolean hasValue() {

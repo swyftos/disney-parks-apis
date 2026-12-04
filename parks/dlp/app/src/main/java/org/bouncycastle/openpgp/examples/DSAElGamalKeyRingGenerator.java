@@ -19,7 +19,7 @@ import org.bouncycastle.openpgp.operator.jcajce.JcaPGPDigestCalculatorProviderBu
 import org.bouncycastle.openpgp.operator.jcajce.JcaPGPKeyPair;
 import org.bouncycastle.openpgp.operator.jcajce.JcePBESecretKeyEncryptorBuilder;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class DSAElGamalKeyRingGenerator {
     private static void exportKeyPair(OutputStream outputStream, OutputStream outputStream2, KeyPair keyPair, KeyPair keyPair2, String str, char[] cArr, boolean z) throws IOException, PGPException {
         if (z) {
@@ -28,7 +28,7 @@ public class DSAElGamalKeyRingGenerator {
         JcaPGPKeyPair jcaPGPKeyPair = new JcaPGPKeyPair(17, keyPair, new Date());
         JcaPGPKeyPair jcaPGPKeyPair2 = new JcaPGPKeyPair(16, keyPair2, new Date());
         PGPDigestCalculator pGPDigestCalculator = new JcaPGPDigestCalculatorProviderBuilder().build().get(2);
-        PGPKeyRingGenerator pGPKeyRingGenerator = new PGPKeyRingGenerator(19, jcaPGPKeyPair, str, pGPDigestCalculator, null, null, new JcaPGPContentSignerBuilder(jcaPGPKeyPair.getPublicKey().getAlgorithm(), 2), new JcePBESecretKeyEncryptorBuilder(9, pGPDigestCalculator).setProvider("BC").build(cArr));
+        PGPKeyRingGenerator pGPKeyRingGenerator = new PGPKeyRingGenerator(19, jcaPGPKeyPair, str, pGPDigestCalculator, null, null, new JcaPGPContentSignerBuilder(jcaPGPKeyPair.getPublicKey().getAlgorithm(), 2), new JcePBESecretKeyEncryptorBuilder(9, pGPDigestCalculator).setProvider(BouncyCastleProvider.PROVIDER_NAME).build(cArr));
         pGPKeyRingGenerator.addSubKey(jcaPGPKeyPair2);
         pGPKeyRingGenerator.generateSecretKeyRing().encode(outputStream);
         outputStream.close();
@@ -45,10 +45,10 @@ public class DSAElGamalKeyRingGenerator {
             System.out.println("DSAElGamalKeyRingGenerator [-a] identity passPhrase");
             System.exit(0);
         }
-        KeyPairGenerator keyPairGenerator = KeyPairGenerator.getInstance("DSA", "BC");
+        KeyPairGenerator keyPairGenerator = KeyPairGenerator.getInstance("DSA", BouncyCastleProvider.PROVIDER_NAME);
         keyPairGenerator.initialize(1024);
         KeyPair keyPairGenerateKeyPair = keyPairGenerator.generateKeyPair();
-        KeyPairGenerator keyPairGenerator2 = KeyPairGenerator.getInstance("ELGAMAL", "BC");
+        KeyPairGenerator keyPairGenerator2 = KeyPairGenerator.getInstance("ELGAMAL", BouncyCastleProvider.PROVIDER_NAME);
         keyPairGenerator2.initialize(new DHParameterSpec(new BigInteger("9494fec095f3b85ee286542b3836fc81a5dd0a0349b4c239dd38744d488cf8e31db8bcb7d33b41abb9e5a33cca9144b1cef332c94bf0573bf047a3aca98cdf3b", 16), new BigInteger("153d5d6172adb43045b68ae8e1de1070b6137005686d29d3d73a7749199681ee5b212c9b96bfdcfa5b20cd5e3fd2044895d609cf9b410b7a0f12ca1cb9a428cc", 16)));
         KeyPair keyPairGenerateKeyPair2 = keyPairGenerator2.generateKeyPair();
         if (!strArr[0].equals("-a")) {

@@ -1,6 +1,5 @@
 package org.bouncycastle.pqc.jcajce.provider;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import java.io.IOException;
 import java.security.AccessController;
 import java.security.PrivateKey;
@@ -9,6 +8,7 @@ import java.security.Provider;
 import java.security.PublicKey;
 import java.util.HashMap;
 import java.util.Map;
+import org.apache.commons.lang3.StringUtils;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.asn1.pkcs.PrivateKeyInfo;
 import org.bouncycastle.asn1.x509.SubjectPublicKeyInfo;
@@ -17,7 +17,7 @@ import org.bouncycastle.jcajce.provider.config.ProviderConfiguration;
 import org.bouncycastle.jcajce.provider.util.AlgorithmProvider;
 import org.bouncycastle.jcajce.provider.util.AsymmetricKeyInfoConverter;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class BouncyCastlePQCProvider extends Provider implements ConfigurableProvider {
     public static final ProviderConfiguration CONFIGURATION = null;
     public static String PROVIDER_NAME = "BCPQC";
@@ -108,17 +108,17 @@ public class BouncyCastlePQCProvider extends Provider implements ConfigurablePro
 
     @Override // org.bouncycastle.jcajce.provider.config.ConfigurableProvider
     public void addAlgorithm(String str, ASN1ObjectIdentifier aSN1ObjectIdentifier, String str2) {
-        if (!containsKey(str + InstructionFileId.DOT + str2)) {
-            throw new IllegalStateException("primary key (" + str + InstructionFileId.DOT + str2 + ") not found");
+        if (!containsKey(str + "." + str2)) {
+            throw new IllegalStateException("primary key (" + str + "." + str2 + ") not found");
         }
-        addAlgorithm(str + InstructionFileId.DOT + aSN1ObjectIdentifier, str2);
+        addAlgorithm(str + "." + aSN1ObjectIdentifier, str2);
         addAlgorithm(str + ".OID." + aSN1ObjectIdentifier, str2);
     }
 
     @Override // org.bouncycastle.jcajce.provider.config.ConfigurableProvider
     public void addAttributes(String str, Map<String, String> map) {
         for (String str2 : map.keySet()) {
-            String str3 = str + " " + str2;
+            String str3 = str + StringUtils.SPACE + str2;
             if (containsKey(str3)) {
                 throw new IllegalStateException("duplicate provider attribute key (" + str3 + ") found");
             }
@@ -141,8 +141,8 @@ public class BouncyCastlePQCProvider extends Provider implements ConfigurablePro
 
     @Override // org.bouncycastle.jcajce.provider.config.ConfigurableProvider
     public boolean hasAlgorithm(String str, String str2) {
-        if (!containsKey(str + InstructionFileId.DOT + str2)) {
-            if (!containsKey("Alg.Alias." + str + InstructionFileId.DOT + str2)) {
+        if (!containsKey(str + "." + str2)) {
+            if (!containsKey("Alg.Alias." + str + "." + str2)) {
                 return false;
             }
         }

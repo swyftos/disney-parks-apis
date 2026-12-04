@@ -1,19 +1,19 @@
 package androidx.recyclerview;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class R {
 
     public static final class attr {
-        public static int fastScrollEnabled = 0x7f040215;
-        public static int fastScrollHorizontalThumbDrawable = 0x7f040216;
-        public static int fastScrollHorizontalTrackDrawable = 0x7f040217;
-        public static int fastScrollVerticalThumbDrawable = 0x7f040218;
-        public static int fastScrollVerticalTrackDrawable = 0x7f040219;
-        public static int layoutManager = 0x7f0402c7;
-        public static int recyclerViewStyle = 0x7f040433;
-        public static int reverseLayout = 0x7f040440;
-        public static int spanCount = 0x7f0404a7;
-        public static int stackFromEnd = 0x7f0404b6;
+        public static int fastScrollEnabled = 0x7f040214;
+        public static int fastScrollHorizontalThumbDrawable = 0x7f040215;
+        public static int fastScrollHorizontalTrackDrawable = 0x7f040216;
+        public static int fastScrollVerticalThumbDrawable = 0x7f040217;
+        public static int fastScrollVerticalTrackDrawable = 0x7f040218;
+        public static int layoutManager = 0x7f0402c6;
+        public static int recyclerViewStyle = 0x7f040432;
+        public static int reverseLayout = 0x7f04043f;
+        public static int spanCount = 0x7f0404a6;
+        public static int stackFromEnd = 0x7f0404b5;
     }
 
     public static final class dimen {
@@ -26,11 +26,11 @@ public final class R {
     }
 
     public static final class id {
-        public static int item_touch_helper_previous_elevation = 0x7f0a01ae;
+        public static int item_touch_helper_previous_elevation = 0x7f0a01ad;
     }
 
     public static final class styleable {
-        public static int[] RecyclerView = {android.R.attr.orientation, android.R.attr.clipToPadding, android.R.attr.descendantFocusability, 2130969109, 2130969110, 2130969111, 2130969112, 2130969113, 2130969287, 2130969664, 2130969767, 2130969782};
+        public static int[] RecyclerView = {android.R.attr.orientation, android.R.attr.clipToPadding, android.R.attr.descendantFocusability, 2130969108, 2130969109, 2130969110, 2130969111, 2130969112, 2130969286, 2130969663, 2130969766, 2130969781};
         public static int RecyclerView_android_clipToPadding = 0x00000001;
         public static int RecyclerView_android_descendantFocusability = 0x00000002;
         public static int RecyclerView_android_orientation = 0x00000000;

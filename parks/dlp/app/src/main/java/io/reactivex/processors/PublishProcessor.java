@@ -1,6 +1,6 @@
 package io.reactivex.processors;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import io.reactivex.annotations.CheckReturnValue;
 import io.reactivex.annotations.NonNull;
 import io.reactivex.annotations.Nullable;
@@ -11,10 +11,11 @@ import io.reactivex.internal.util.BackpressureHelper;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
+import kotlin.jvm.internal.LongCompanionObject;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class PublishProcessor<T> extends FlowableProcessor<T> {
     Throwable error;
     final AtomicReference subscribers = new AtomicReference(EMPTY);
@@ -60,7 +61,7 @@ public final class PublishProcessor<T> extends FlowableProcessor<T> {
             publishSubscriptionArr2 = new PublishSubscription[length + 1];
             System.arraycopy(publishSubscriptionArr, 0, publishSubscriptionArr2, 0, length);
             publishSubscriptionArr2[length] = publishSubscription;
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.subscribers, publishSubscriptionArr, publishSubscriptionArr2));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.subscribers, publishSubscriptionArr, publishSubscriptionArr2));
         return true;
     }
 
@@ -95,7 +96,7 @@ public final class PublishProcessor<T> extends FlowableProcessor<T> {
                 System.arraycopy(publishSubscriptionArr, i + 1, publishSubscriptionArr3, i, (length - i) - 1);
                 publishSubscriptionArr2 = publishSubscriptionArr3;
             }
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.subscribers, publishSubscriptionArr, publishSubscriptionArr2));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.subscribers, publishSubscriptionArr, publishSubscriptionArr2));
     }
 
     @Override // org.reactivestreams.Subscriber
@@ -103,7 +104,7 @@ public final class PublishProcessor<T> extends FlowableProcessor<T> {
         if (this.subscribers.get() == TERMINATED) {
             subscription.cancel();
         } else {
-            subscription.request(Long.MAX_VALUE);
+            subscription.request(LongCompanionObject.MAX_VALUE);
         }
     }
 

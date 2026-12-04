@@ -1,13 +1,11 @@
 package com.bumptech.glide.load.data;
 
 import androidx.annotation.NonNull;
-import com.fasterxml.jackson.dataformat.cbor.CBORConstants;
-import com.google.common.base.Ascii;
 import java.io.FilterInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class ExifOrientationStream extends FilterInputStream {
     private static final byte[] EXIF_SEGMENT;
     private static final int ORIENTATION_POSITION;
@@ -21,7 +19,7 @@ public final class ExifOrientationStream extends FilterInputStream {
     }
 
     static {
-        byte[] bArr = {-1, -31, 0, Ascii.f3525FS, 69, CBORConstants.BYTE_STRING_1BYTE_LEN, 105, 102, 0, 0, 77, 77, 0, 0, 0, 0, 0, 8, 0, 1, 1, Ascii.DC2, 0, 2, 0, 0, 0, 1, 0};
+        byte[] bArr = {-1, -31, 0, 28, 69, 120, 105, 102, 0, 0, 77, 77, 0, 0, 0, 0, 0, 8, 0, 1, 1, 18, 0, 2, 0, 0, 0, 1, 0};
         EXIF_SEGMENT = bArr;
         int length = bArr.length;
         SEGMENT_LENGTH = length;

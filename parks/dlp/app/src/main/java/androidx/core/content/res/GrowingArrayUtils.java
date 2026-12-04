@@ -2,7 +2,7 @@ package androidx.core.content.res;
 
 import java.lang.reflect.Array;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 abstract class GrowingArrayUtils {
     public static int growSize(int i) {
         if (i <= 4) {

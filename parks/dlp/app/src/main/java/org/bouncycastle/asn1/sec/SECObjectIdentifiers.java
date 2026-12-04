@@ -1,10 +1,9 @@
 package org.bouncycastle.asn1.sec;
 
-import androidx.exifinterface.media.ExifInterface;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
-import org.bouncycastle.asn1.p172x9.X9ObjectIdentifiers;
+import org.bouncycastle.asn1.x9.X9ObjectIdentifiers;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface SECObjectIdentifiers {
     public static final ASN1ObjectIdentifier dhSinglePass_cofactorDH_sha224kdf_scheme;
     public static final ASN1ObjectIdentifier dhSinglePass_cofactorDH_sha256kdf_scheme;
@@ -62,8 +61,8 @@ public interface SECObjectIdentifiers {
         ASN1ObjectIdentifier aSN1ObjectIdentifier = new ASN1ObjectIdentifier("1.3.132.0");
         ellipticCurve = aSN1ObjectIdentifier;
         sect163k1 = aSN1ObjectIdentifier.branch("1");
-        sect163r1 = aSN1ObjectIdentifier.branch(ExifInterface.GPS_MEASUREMENT_2D);
-        sect239k1 = aSN1ObjectIdentifier.branch(ExifInterface.GPS_MEASUREMENT_3D);
+        sect163r1 = aSN1ObjectIdentifier.branch("2");
+        sect239k1 = aSN1ObjectIdentifier.branch("3");
         sect113r1 = aSN1ObjectIdentifier.branch("4");
         sect113r2 = aSN1ObjectIdentifier.branch("5");
         secp112r1 = aSN1ObjectIdentifier.branch("6");

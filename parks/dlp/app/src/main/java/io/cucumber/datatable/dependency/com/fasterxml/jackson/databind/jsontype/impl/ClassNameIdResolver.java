@@ -10,7 +10,7 @@ import java.io.IOException;
 import java.util.EnumMap;
 import java.util.EnumSet;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class ClassNameIdResolver extends TypeIdResolverBase {
     public void registerSubtype(Class<?> cls, String str) {
     }
@@ -20,8 +20,8 @@ public class ClassNameIdResolver extends TypeIdResolverBase {
     }
 
     @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.jsontype.TypeIdResolver
-    public JsonTypeInfo.EnumC6684Id getMechanism() {
-        return JsonTypeInfo.EnumC6684Id.CLASS;
+    public JsonTypeInfo.Id getMechanism() {
+        return JsonTypeInfo.Id.CLASS;
     }
 
     @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.jsontype.TypeIdResolver

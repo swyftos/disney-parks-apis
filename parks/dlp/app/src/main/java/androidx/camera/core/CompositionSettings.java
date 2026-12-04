@@ -4,12 +4,10 @@ import androidx.annotation.FloatRange;
 import androidx.annotation.NonNull;
 import androidx.camera.video.AudioStats;
 import androidx.core.util.Pair;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.swmansion.rnscreens.Screen;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class CompositionSettings {
-    public static final CompositionSettings DEFAULT = new Builder().setAlpha(1.0f).setOffset(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED).setScale(1.0f, 1.0f).build();
+    public static final CompositionSettings DEFAULT = new Builder().setAlpha(1.0f).setOffset(0.0f, 0.0f).setScale(1.0f, 1.0f).build();
     private final float mAlpha;
     private final Pair mOffset;
     private final Pair mScale;
@@ -42,19 +40,19 @@ public class CompositionSettings {
         public Builder() {
             Float fValueOf = Float.valueOf(1.0f);
             this.mAlpha = 1.0f;
-            Float fValueOf2 = Float.valueOf(BitmapDescriptorFactory.HUE_RED);
+            Float fValueOf2 = Float.valueOf(0.0f);
             this.mOffset = Pair.create(fValueOf2, fValueOf2);
             this.mScale = Pair.create(fValueOf, fValueOf);
         }
 
         @NonNull
-        public Builder setAlpha(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d) float f) {
+        public Builder setAlpha(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 1.0d) float f) {
             this.mAlpha = f;
             return this;
         }
 
         @NonNull
-        public Builder setOffset(@FloatRange(from = Screen.SHEET_FIT_TO_CONTENTS, m3to = 1.0d) float f, @FloatRange(from = Screen.SHEET_FIT_TO_CONTENTS, m3to = 1.0d) float f2) {
+        public Builder setOffset(@FloatRange(from = -1.0d, to = 1.0d) float f, @FloatRange(from = -1.0d, to = 1.0d) float f2) {
             this.mOffset = Pair.create(Float.valueOf(f), Float.valueOf(f2));
             return this;
         }

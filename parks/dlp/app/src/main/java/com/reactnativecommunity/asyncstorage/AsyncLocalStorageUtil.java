@@ -6,7 +6,6 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.text.TextUtils;
 import android.util.Log;
-import ch.qos.logback.classic.spi.CallerData;
 import com.facebook.react.bridge.ReadableArray;
 import java.io.File;
 import java.util.Arrays;
@@ -15,11 +14,11 @@ import javax.annotation.Nullable;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class AsyncLocalStorageUtil {
     static String buildKeySelection(int i) {
         String[] strArr = new String[i];
-        Arrays.fill(strArr, CallerData.f188NA);
+        Arrays.fill(strArr, "?");
         return "key IN (" + TextUtils.join(", ", strArr) + ")";
     }
 

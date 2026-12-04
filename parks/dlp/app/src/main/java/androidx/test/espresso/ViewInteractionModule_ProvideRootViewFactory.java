@@ -5,7 +5,7 @@ import androidx.test.espresso.base.RootViewPicker;
 import androidx.test.espresso.core.internal.deps.dagger.internal.Preconditions;
 import javax.inject.Provider;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class ViewInteractionModule_ProvideRootViewFactory implements Provider<View> {
     private final ViewInteractionModule module;
     private final Provider rootViewPickerProvider;
@@ -23,10 +23,8 @@ public final class ViewInteractionModule_ProvideRootViewFactory implements Provi
         return (View) Preconditions.checkNotNullFromProvides(viewInteractionModule.provideRootView(rootViewPicker));
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // javax.inject.Provider
-    /* JADX INFO: renamed from: get */
-    public View get2() {
-        return provideRootView(this.module, (RootViewPicker) this.rootViewPickerProvider.get2());
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public View m33get() {
+        return provideRootView(this.module, (RootViewPicker) this.rootViewPickerProvider.get());
     }
 }

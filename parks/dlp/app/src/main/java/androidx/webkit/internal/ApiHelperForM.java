@@ -14,9 +14,10 @@ import androidx.annotation.RequiresApi;
 import androidx.webkit.WebMessageCompat;
 import androidx.webkit.WebMessagePortCompat;
 import androidx.webkit.WebViewCompat;
+import androidx.work.impl.WorkManagerImpl;
 
-/* JADX INFO: loaded from: classes2.dex */
-@RequiresApi(23)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@RequiresApi(WorkManagerImpl.MIN_JOB_SCHEDULER_API_LEVEL)
 public class ApiHelperForM {
     @DoNotInline
     public static void postMessage(@NonNull WebMessagePort webMessagePort, @NonNull WebMessage webMessage) {

@@ -1,6 +1,5 @@
 package kotlin.reflect.jvm.internal.impl.load.java;
 
-import ch.qos.logback.core.CoreConstants;
 import java.util.Collection;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
@@ -9,7 +8,7 @@ import kotlin.reflect.jvm.internal.impl.load.java.typeEnhancement.NullabilityQua
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class JavaDefaultQualifiers {
     private final boolean definitelyNotNull;
     private final NullabilityQualifierWithMigrationStatus nullabilityQualifier;
@@ -30,10 +29,10 @@ public final class JavaDefaultQualifiers {
     }
 
     @NotNull
-    public final JavaDefaultQualifiers copy(@NotNull NullabilityQualifierWithMigrationStatus nullabilityQualifier, @NotNull Collection<? extends AnnotationQualifierApplicabilityType> qualifierApplicabilityTypes, boolean z) {
-        Intrinsics.checkNotNullParameter(nullabilityQualifier, "nullabilityQualifier");
-        Intrinsics.checkNotNullParameter(qualifierApplicabilityTypes, "qualifierApplicabilityTypes");
-        return new JavaDefaultQualifiers(nullabilityQualifier, qualifierApplicabilityTypes, z);
+    public final JavaDefaultQualifiers copy(@NotNull NullabilityQualifierWithMigrationStatus nullabilityQualifierWithMigrationStatus, @NotNull Collection<? extends AnnotationQualifierApplicabilityType> collection, boolean z) {
+        Intrinsics.checkNotNullParameter(nullabilityQualifierWithMigrationStatus, "nullabilityQualifier");
+        Intrinsics.checkNotNullParameter(collection, "qualifierApplicabilityTypes");
+        return new JavaDefaultQualifiers(nullabilityQualifierWithMigrationStatus, collection, z);
     }
 
     public boolean equals(@Nullable Object obj) {
@@ -53,14 +52,14 @@ public final class JavaDefaultQualifiers {
 
     @NotNull
     public String toString() {
-        return "JavaDefaultQualifiers(nullabilityQualifier=" + this.nullabilityQualifier + ", qualifierApplicabilityTypes=" + this.qualifierApplicabilityTypes + ", definitelyNotNull=" + this.definitelyNotNull + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+        return "JavaDefaultQualifiers(nullabilityQualifier=" + this.nullabilityQualifier + ", qualifierApplicabilityTypes=" + this.qualifierApplicabilityTypes + ", definitelyNotNull=" + this.definitelyNotNull + ')';
     }
 
-    public JavaDefaultQualifiers(@NotNull NullabilityQualifierWithMigrationStatus nullabilityQualifier, @NotNull Collection<? extends AnnotationQualifierApplicabilityType> qualifierApplicabilityTypes, boolean z) {
-        Intrinsics.checkNotNullParameter(nullabilityQualifier, "nullabilityQualifier");
-        Intrinsics.checkNotNullParameter(qualifierApplicabilityTypes, "qualifierApplicabilityTypes");
-        this.nullabilityQualifier = nullabilityQualifier;
-        this.qualifierApplicabilityTypes = qualifierApplicabilityTypes;
+    public JavaDefaultQualifiers(@NotNull NullabilityQualifierWithMigrationStatus nullabilityQualifierWithMigrationStatus, @NotNull Collection<? extends AnnotationQualifierApplicabilityType> collection, boolean z) {
+        Intrinsics.checkNotNullParameter(nullabilityQualifierWithMigrationStatus, "nullabilityQualifier");
+        Intrinsics.checkNotNullParameter(collection, "qualifierApplicabilityTypes");
+        this.nullabilityQualifier = nullabilityQualifierWithMigrationStatus;
+        this.qualifierApplicabilityTypes = collection;
         this.definitelyNotNull = z;
     }
 

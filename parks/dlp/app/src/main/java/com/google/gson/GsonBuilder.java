@@ -1,6 +1,5 @@
 package com.google.gson;
 
-import androidx.camera.video.AudioStats;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import com.google.errorprone.annotations.InlineMe;
 import com.google.gson.internal.Excluder;
@@ -19,7 +18,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class GsonBuilder {
     private boolean complexMapKeySerialization;
     private String datePattern;
@@ -114,7 +113,7 @@ public final class GsonBuilder {
 
     @CanIgnoreReturnValue
     public GsonBuilder setVersion(double d) {
-        if (Double.isNaN(d) || d < AudioStats.AUDIO_AMPLITUDE_NONE) {
+        if (Double.isNaN(d) || d < 0.0d) {
             throw new IllegalArgumentException("Invalid version: " + d);
         }
         this.excluder = this.excluder.withVersion(d);

@@ -10,7 +10,7 @@ import com.bumptech.glide.util.pool.StateVerifier;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class SafeKeyGenerator {
     private final LruCache loadIdToSafeHash = new LruCache(1000);
     private final Pools.Pool digestPool = FactoryPools.threadSafe(10, new FactoryPools.Factory() { // from class: com.bumptech.glide.load.engine.cache.SafeKeyGenerator.1

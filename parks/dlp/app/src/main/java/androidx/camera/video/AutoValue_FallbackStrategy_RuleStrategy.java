@@ -1,6 +1,6 @@
 package androidx.camera.video;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class AutoValue_FallbackStrategy_RuleStrategy extends FallbackStrategy.RuleStrategy {
     private final Quality fallbackQuality;
     private final int fallbackRule;

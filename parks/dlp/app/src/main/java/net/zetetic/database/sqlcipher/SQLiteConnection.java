@@ -8,17 +8,17 @@ import android.os.ParcelFileDescriptor;
 import android.os.SystemClock;
 import android.util.LruCache;
 import android.util.Printer;
-import androidx.exifinterface.media.ExifInterface;
-import com.urbanairship.reactnative.ReactMessageView;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.Map;
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
 import net.zetetic.database.CursorWindow;
 import net.zetetic.database.DatabaseUtils;
 import net.zetetic.database.Logger;
+import org.apache.commons.lang3.StringUtils;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class SQLiteConnection implements CancellationSignal.OnCancelListener {
     private int mCancellationSignalAttachCount;
     private final CloseGuard mCloseGuard;
@@ -117,7 +117,7 @@ public final class SQLiteConnection implements CancellationSignal.OnCancelListen
         this.mIsPrimaryConnection = z;
         this.mIsReadOnlyConnection = (sQLiteDatabaseConfiguration.openFlags & 1) != 0;
         this.mPreparedStatementCache = new PreparedStatementCache(sQLiteDatabaseConfiguration2.maxSqlCacheSize);
-        closeGuard.open(ReactMessageView.EVENT_CLOSE);
+        closeGuard.open("close");
     }
 
     protected void finalize() throws Throwable {
@@ -149,7 +149,7 @@ public final class SQLiteConnection implements CancellationSignal.OnCancelListen
 
     void changePassword(byte[] bArr) {
         int iNativeReKey = nativeReKey(this.mConnectionPtr, bArr);
-        Logger.m1918i("SQLiteConnection", String.format("Database rekey operation returned:%s", Integer.valueOf(iNativeReKey)));
+        Logger.i("SQLiteConnection", String.format("Database rekey operation returned:%s", Integer.valueOf(iNativeReKey)));
         if (iNativeReKey != 0) {
             throw new SQLiteException(String.format("Failed to rekey database, result code:%s", Integer.valueOf(iNativeReKey)));
         }
@@ -164,7 +164,7 @@ public final class SQLiteConnection implements CancellationSignal.OnCancelListen
         }
         byte[] bArr = this.mConfiguration.password;
         if (bArr != null && bArr.length > 0) {
-            Logger.m1918i("SQLiteConnection", String.format("Database keying operation returned:%s", Integer.valueOf(nativeKey(this.mConnectionPtr, bArr))));
+            Logger.i("SQLiteConnection", String.format("Database keying operation returned:%s", Integer.valueOf(nativeKey(this.mConnectionPtr, bArr))));
         }
         SQLiteDatabaseHook sQLiteDatabaseHook2 = this.mConfiguration.databaseHook;
         if (sQLiteDatabaseHook2 != null) {
@@ -197,7 +197,7 @@ public final class SQLiteConnection implements CancellationSignal.OnCancelListen
             this.mCloseGuard.close();
         }
         if (this.mConnectionPtr != 0) {
-            int iBeginOperation = this.mRecentOperations.beginOperation(ReactMessageView.EVENT_CLOSE, null, null);
+            int iBeginOperation = this.mRecentOperations.beginOperation("close", null, null);
             try {
                 this.mPreparedStatementCache.evictAll();
                 nativeClose(this.mConnectionPtr);
@@ -275,7 +275,7 @@ public final class SQLiteConnection implements CancellationSignal.OnCancelListen
         if (str.equals("1")) {
             return "NORMAL";
         }
-        return str.equals(ExifInterface.GPS_MEASUREMENT_2D) ? "FULL" : str;
+        return str.equals("2") ? "FULL" : str;
     }
 
     private void setJournalMode(String str) {
@@ -289,7 +289,7 @@ public final class SQLiteConnection implements CancellationSignal.OnCancelListen
             }
         } catch (SQLiteDatabaseLockedException unused) {
         }
-        Logger.m1922w("SQLiteConnection", "Could not change the database journal mode of '" + this.mConfiguration.label + "' from '" + strExecuteForString + "' to '" + str + "' because the database is locked.  This usually means that there are other open connections to the database which prevents the database from enabling or disabling write-ahead logging mode.  Proceeding without changing the journal mode.");
+        Logger.w("SQLiteConnection", "Could not change the database journal mode of '" + this.mConfiguration.label + "' from '" + strExecuteForString + "' to '" + str + "' because the database is locked.  This usually means that there are other open connections to the database which prevents the database from enabling or disabling write-ahead logging mode.  Proceeding without changing the journal mode.");
     }
 
     private void setLocaleFromConfiguration() {
@@ -547,13 +547,13 @@ public final class SQLiteConnection implements CancellationSignal.OnCancelListen
                     releasePreparedStatement(preparedStatementAcquirePreparedStatement);
                     throw th2;
                 }
-            } catch (RuntimeException e) {
-                this.mRecentOperations.failOperation(iBeginOperation, e);
-                throw e;
+            } catch (Throwable th3) {
+                this.mRecentOperations.endOperation(iBeginOperation);
+                throw th3;
             }
-        } catch (Throwable th3) {
-            this.mRecentOperations.endOperation(iBeginOperation);
-            throw th3;
+        } catch (RuntimeException e) {
+            this.mRecentOperations.failOperation(iBeginOperation, e);
+            throw e;
         }
     }
 
@@ -585,15 +585,15 @@ public final class SQLiteConnection implements CancellationSignal.OnCancelListen
                     releasePreparedStatement(preparedStatementAcquirePreparedStatement);
                     throw th2;
                 }
-            } catch (RuntimeException e) {
-                this.mRecentOperations.failOperation(iBeginOperation, e);
-                throw e;
+            } catch (Throwable th3) {
+                if (this.mRecentOperations.endOperationDeferLog(iBeginOperation)) {
+                    this.mRecentOperations.logOperation(iBeginOperation, "");
+                }
+                throw th3;
             }
-        } catch (Throwable th3) {
-            if (this.mRecentOperations.endOperationDeferLog(iBeginOperation)) {
-                this.mRecentOperations.logOperation(iBeginOperation, "");
-            }
-            throw th3;
+        } catch (RuntimeException e) {
+            this.mRecentOperations.failOperation(iBeginOperation, e);
+            throw e;
         }
     }
 
@@ -626,15 +626,15 @@ public final class SQLiteConnection implements CancellationSignal.OnCancelListen
                     releasePreparedStatement(preparedStatementAcquirePreparedStatement);
                     throw th2;
                 }
-            } catch (RuntimeException e) {
-                this.mRecentOperations.failOperation(iBeginOperation, e);
-                throw e;
+            } catch (Throwable th3) {
+                if (this.mRecentOperations.endOperationDeferLog(iBeginOperation)) {
+                    this.mRecentOperations.logOperation(iBeginOperation, "changedRows=0");
+                }
+                throw th3;
             }
-        } catch (Throwable th3) {
-            if (this.mRecentOperations.endOperationDeferLog(iBeginOperation)) {
-                this.mRecentOperations.logOperation(iBeginOperation, "changedRows=0");
-            }
-            throw th3;
+        } catch (RuntimeException e) {
+            this.mRecentOperations.failOperation(iBeginOperation, e);
+            throw e;
         }
     }
 
@@ -823,26 +823,26 @@ public final class SQLiteConnection implements CancellationSignal.OnCancelListen
                         th = th10;
                         preparedStatement = preparedStatementAcquirePreparedStatement;
                     }
-                } catch (RuntimeException e3) {
-                    e = e3;
                 } catch (Throwable th11) {
                     th = th11;
-                    str2 = "', startPos=";
-                    str6 = ", actualPos=";
-                    str5 = ", filledRows=";
-                    str4 = ", countedRows=";
-                    str3 = "window='";
-                    r8 = i;
-                    r4 = -1;
-                    r5 = -1;
                     i3 = -1;
+                    r4 = operationLog;
+                    r5 = str8;
+                    r8 = str7;
                 }
+            } catch (RuntimeException e3) {
+                e = e3;
             } catch (Throwable th12) {
                 th = th12;
+                str2 = "', startPos=";
+                str6 = ", actualPos=";
+                str5 = ", filledRows=";
+                str4 = ", countedRows=";
+                str3 = "window='";
+                r8 = i;
+                r4 = -1;
+                r5 = -1;
                 i3 = -1;
-                r4 = operationLog;
-                r5 = str8;
-                r8 = str7;
             }
         } catch (Throwable th13) {
             cursorWindow.releaseReference();
@@ -1026,10 +1026,10 @@ public final class SQLiteConnection implements CancellationSignal.OnCancelListen
                     }
                     arrayList.add(new SQLiteDebug.DbStats(str, j, jExecuteForLong4, 0, 0, 0, 0));
                 }
-            } catch (SQLiteException unused5) {
+            } finally {
+                cursorWindow.close();
             }
-        } finally {
-            cursorWindow.close();
+        } catch (SQLiteException unused5) {
         }
     }
 
@@ -1074,7 +1074,7 @@ public final class SQLiteConnection implements CancellationSignal.OnCancelListen
 
     /* JADX INFO: Access modifiers changed from: private */
     public static String trimSqlForDisplay(String str) {
-        return str.replaceAll("[\\s]*\\n+[\\s]*", " ");
+        return str.replaceAll("[\\s]*\\n+[\\s]*", StringUtils.SPACE);
     }
 
     private static final class PreparedStatement {
@@ -1235,7 +1235,7 @@ public final class SQLiteConnection implements CancellationSignal.OnCancelListen
                 sb.append(", ");
                 sb.append(str);
             }
-            Logger.m1914d("SQLiteConnection", sb.toString());
+            Logger.d("SQLiteConnection", sb.toString());
         }
 
         private int newOperationCookieLocked(int i) {
@@ -1344,7 +1344,7 @@ public final class SQLiteConnection implements CancellationSignal.OnCancelListen
                         sb.append(", ");
                     }
                     if (obj == null) {
-                        sb.append("null");
+                        sb.append(AbstractJsonLexerKt.NULL);
                     } else if (obj instanceof byte[]) {
                         sb.append("<byte[]>");
                     } else if (obj instanceof String) {

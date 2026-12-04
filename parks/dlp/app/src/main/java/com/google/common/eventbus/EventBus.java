@@ -1,7 +1,5 @@
 package com.google.common.eventbus;
 
-import ch.qos.logback.core.CoreConstants;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import com.google.common.base.MoreObjects;
 import com.google.common.base.Preconditions;
 import com.google.common.util.concurrent.MoreExecutors;
@@ -12,7 +10,7 @@ import java.util.concurrent.Executor;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class EventBus {
     private static final Logger logger = Logger.getLogger(EventBus.class.getName());
     private final Dispatcher dispatcher;
@@ -99,12 +97,12 @@ public class EventBus {
         }
 
         private static Logger logger(SubscriberExceptionContext subscriberExceptionContext) {
-            return Logger.getLogger(EventBus.class.getName() + InstructionFileId.DOT + subscriberExceptionContext.getEventBus().identifier());
+            return Logger.getLogger(EventBus.class.getName() + "." + subscriberExceptionContext.getEventBus().identifier());
         }
 
         private static String message(SubscriberExceptionContext subscriberExceptionContext) {
             Method subscriberMethod = subscriberExceptionContext.getSubscriberMethod();
-            return "Exception thrown by subscriber method " + subscriberMethod.getName() + CoreConstants.LEFT_PARENTHESIS_CHAR + subscriberMethod.getParameterTypes()[0].getName() + CoreConstants.RIGHT_PARENTHESIS_CHAR + " on subscriber " + subscriberExceptionContext.getSubscriber() + " when dispatching event: " + subscriberExceptionContext.getEvent();
+            return "Exception thrown by subscriber method " + subscriberMethod.getName() + '(' + subscriberMethod.getParameterTypes()[0].getName() + ") on subscriber " + subscriberExceptionContext.getSubscriber() + " when dispatching event: " + subscriberExceptionContext.getEvent();
         }
     }
 }

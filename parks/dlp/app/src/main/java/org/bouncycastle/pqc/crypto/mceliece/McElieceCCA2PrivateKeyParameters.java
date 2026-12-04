@@ -7,32 +7,24 @@ import org.bouncycastle.pqc.math.linearalgebra.Permutation;
 import org.bouncycastle.pqc.math.linearalgebra.PolynomialGF2mSmallM;
 import org.bouncycastle.pqc.math.linearalgebra.PolynomialRingGF2m;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class McElieceCCA2PrivateKeyParameters extends McElieceCCA2KeyParameters {
     private GF2mField field;
     private PolynomialGF2mSmallM goppaPoly;
-
-    /* JADX INFO: renamed from: h */
-    private GF2Matrix f4864h;
-
-    /* JADX INFO: renamed from: k */
-    private int f4865k;
-
-    /* JADX INFO: renamed from: n */
-    private int f4866n;
-
-    /* JADX INFO: renamed from: p */
-    private Permutation f4867p;
+    private GF2Matrix h;
+    private int k;
+    private int n;
+    private Permutation p;
     private PolynomialGF2mSmallM[] qInv;
 
     public McElieceCCA2PrivateKeyParameters(int i, int i2, GF2mField gF2mField, PolynomialGF2mSmallM polynomialGF2mSmallM, GF2Matrix gF2Matrix, Permutation permutation, String str) {
         super(true, str);
-        this.f4866n = i;
-        this.f4865k = i2;
+        this.n = i;
+        this.k = i2;
         this.field = gF2mField;
         this.goppaPoly = polynomialGF2mSmallM;
-        this.f4864h = gF2Matrix;
-        this.f4867p = permutation;
+        this.h = gF2Matrix;
+        this.p = permutation;
         this.qInv = new PolynomialRingGF2m(gF2mField, polynomialGF2mSmallM).getSquareRootMatrix();
     }
 
@@ -49,19 +41,19 @@ public class McElieceCCA2PrivateKeyParameters extends McElieceCCA2KeyParameters 
     }
 
     public GF2Matrix getH() {
-        return this.f4864h;
+        return this.h;
     }
 
     public int getK() {
-        return this.f4865k;
+        return this.k;
     }
 
     public int getN() {
-        return this.f4866n;
+        return this.n;
     }
 
     public Permutation getP() {
-        return this.f4867p;
+        return this.p;
     }
 
     public PolynomialGF2mSmallM[] getQInv() {

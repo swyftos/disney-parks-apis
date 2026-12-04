@@ -3,7 +3,7 @@ package kotlin.jvm.internal;
 import java.util.NoSuchElementException;
 import kotlin.collections.DoubleIterator;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class ArrayDoubleIterator extends DoubleIterator {
     private final double[] array;
     private int index;

@@ -3,18 +3,16 @@ package org.bouncycastle.pqc.math.linearalgebra;
 import java.security.SecureRandom;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class GF2Vector extends Vector {
-
-    /* JADX INFO: renamed from: v */
-    private int[] f4931v;
+    private int[] v;
 
     public GF2Vector(int i) {
         if (i < 0) {
             throw new ArithmeticException("Negative length.");
         }
         this.length = i;
-        this.f4931v = new int[(i + 31) >> 5];
+        this.v = new int[(i + 31) >> 5];
     }
 
     public GF2Vector(int i, int i2, SecureRandom secureRandom) {
@@ -22,7 +20,7 @@ public class GF2Vector extends Vector {
             throw new ArithmeticException("The hamming weight is greater than the length of vector.");
         }
         this.length = i;
-        this.f4931v = new int[(i + 31) >> 5];
+        this.v = new int[(i + 31) >> 5];
         int[] iArr = new int[i];
         for (int i3 = 0; i3 < i; i3++) {
             iArr[i3] = i3;
@@ -38,14 +36,14 @@ public class GF2Vector extends Vector {
     public GF2Vector(int i, SecureRandom secureRandom) {
         this.length = i;
         int i2 = (i + 31) >> 5;
-        this.f4931v = new int[i2];
+        this.v = new int[i2];
         int i3 = i2 - 1;
         for (int i4 = i3; i4 >= 0; i4--) {
-            this.f4931v[i4] = secureRandom.nextInt();
+            this.v[i4] = secureRandom.nextInt();
         }
         int i5 = i & 31;
         if (i5 != 0) {
-            int[] iArr = this.f4931v;
+            int[] iArr = this.v;
             iArr[i3] = ((1 << i5) - 1) & iArr[i3];
         }
     }
@@ -60,7 +58,7 @@ public class GF2Vector extends Vector {
             throw new ArithmeticException("length mismatch");
         }
         int[] iArrClone = IntUtils.clone(iArr);
-        this.f4931v = iArrClone;
+        this.v = iArrClone;
         int i3 = i & 31;
         if (i3 != 0) {
             int i4 = i2 - 1;
@@ -70,11 +68,11 @@ public class GF2Vector extends Vector {
 
     public GF2Vector(GF2Vector gF2Vector) {
         this.length = gF2Vector.length;
-        this.f4931v = IntUtils.clone(gF2Vector.f4931v);
+        this.v = IntUtils.clone(gF2Vector.v);
     }
 
     protected GF2Vector(int[] iArr, int i) {
-        this.f4931v = iArr;
+        this.v = iArr;
         this.length = i;
     }
 
@@ -97,9 +95,9 @@ public class GF2Vector extends Vector {
         if (this.length != gF2Vector.length) {
             throw new ArithmeticException("length mismatch");
         }
-        int[] iArrClone = IntUtils.clone(gF2Vector.f4931v);
+        int[] iArrClone = IntUtils.clone(gF2Vector.v);
         for (int length = iArrClone.length - 1; length >= 0; length--) {
-            iArrClone[length] = iArrClone[length] ^ this.f4931v[length];
+            iArrClone[length] = iArrClone[length] ^ this.v[length];
         }
         return new GF2Vector(this.length, iArrClone);
     }
@@ -110,7 +108,7 @@ public class GF2Vector extends Vector {
             return false;
         }
         GF2Vector gF2Vector = (GF2Vector) obj;
-        return this.length == gF2Vector.length && IntUtils.equals(this.f4931v, gF2Vector.f4931v);
+        return this.length == gF2Vector.length && IntUtils.equals(this.v, gF2Vector.v);
     }
 
     public GF2Vector extractLeftVector(int i) {
@@ -124,9 +122,9 @@ public class GF2Vector extends Vector {
         GF2Vector gF2Vector = new GF2Vector(i);
         int i3 = i >> 5;
         int i4 = i & 31;
-        System.arraycopy(this.f4931v, 0, gF2Vector.f4931v, 0, i3);
+        System.arraycopy(this.v, 0, gF2Vector.v, 0, i3);
         if (i4 != 0) {
-            gF2Vector.f4931v[i3] = this.f4931v[i3] & ((1 << i4) - 1);
+            gF2Vector.v[i3] = this.v[i3] & ((1 << i4) - 1);
         }
         return gF2Vector;
     }
@@ -152,15 +150,15 @@ public class GF2Vector extends Vector {
                 if (i8 >= i2) {
                     break;
                 }
-                int[] iArr = gF2Vector.f4931v;
-                int[] iArr2 = this.f4931v;
+                int[] iArr = gF2Vector.v;
+                int[] iArr2 = this.v;
                 int i9 = i5 + 1;
                 iArr[i8] = (iArr2[i5] >>> i6) | (iArr2[i9] << (32 - i6));
                 i8++;
                 i5 = i9;
             }
-            int[] iArr3 = gF2Vector.f4931v;
-            int[] iArr4 = this.f4931v;
+            int[] iArr3 = gF2Vector.v;
+            int[] iArr4 = this.v;
             int i10 = i5 + 1;
             int i11 = iArr4[i5] >>> i6;
             iArr3[i2] = i11;
@@ -168,7 +166,7 @@ public class GF2Vector extends Vector {
                 iArr3[i2] = (iArr4[i10] << (32 - i6)) | i11;
             }
         } else {
-            System.arraycopy(this.f4931v, i5, gF2Vector.f4931v, 0, i7);
+            System.arraycopy(this.v, i5, gF2Vector.v, 0, i7);
         }
         return gF2Vector;
     }
@@ -180,10 +178,10 @@ public class GF2Vector extends Vector {
         }
         GF2Vector gF2Vector = new GF2Vector(length);
         for (int i = 0; i < length; i++) {
-            int[] iArr2 = this.f4931v;
+            int[] iArr2 = this.v;
             int i2 = iArr[i];
             if ((iArr2[i2 >> 5] & (1 << (i2 & 31))) != 0) {
-                int[] iArr3 = gF2Vector.f4931v;
+                int[] iArr3 = gF2Vector.v;
                 int i3 = i >> 5;
                 iArr3[i3] = (1 << (i & 31)) | iArr3[i3];
             }
@@ -197,19 +195,19 @@ public class GF2Vector extends Vector {
         }
         int i2 = i >> 5;
         int i3 = i & 31;
-        return (this.f4931v[i2] & (1 << i3)) >>> i3;
+        return (this.v[i2] & (1 << i3)) >>> i3;
     }
 
     @Override // org.bouncycastle.pqc.math.linearalgebra.Vector
     public byte[] getEncoded() {
-        return LittleEndianConversions.toByteArray(this.f4931v, (this.length + 7) >> 3);
+        return LittleEndianConversions.toByteArray(this.v, (this.length + 7) >> 3);
     }
 
     public int getHammingWeight() {
         int i = 0;
         int i2 = 0;
         while (true) {
-            int[] iArr = this.f4931v;
+            int[] iArr = this.v;
             if (i >= iArr.length) {
                 return i2;
             }
@@ -225,18 +223,18 @@ public class GF2Vector extends Vector {
     }
 
     public int[] getVecArray() {
-        return this.f4931v;
+        return this.v;
     }
 
     @Override // org.bouncycastle.pqc.math.linearalgebra.Vector
     public int hashCode() {
-        return (this.length * 31) + Arrays.hashCode(this.f4931v);
+        return (this.length * 31) + Arrays.hashCode(this.v);
     }
 
     @Override // org.bouncycastle.pqc.math.linearalgebra.Vector
     public boolean isZero() {
-        for (int length = this.f4931v.length - 1; length >= 0; length--) {
-            if (this.f4931v[length] != 0) {
+        for (int length = this.v.length - 1; length >= 0; length--) {
+            if (this.v[length] != 0) {
                 return false;
             }
         }
@@ -252,10 +250,10 @@ public class GF2Vector extends Vector {
         }
         GF2Vector gF2Vector = new GF2Vector(i);
         for (int i2 = 0; i2 < vector.length; i2++) {
-            int[] iArr = this.f4931v;
+            int[] iArr = this.v;
             int i3 = vector[i2];
             if ((iArr[i3 >> 5] & (1 << (i3 & 31))) != 0) {
-                int[] iArr2 = gF2Vector.f4931v;
+                int[] iArr2 = gF2Vector.v;
                 int i4 = i2 >> 5;
                 iArr2[i4] = (1 << (i2 & 31)) | iArr2[i4];
             }
@@ -267,7 +265,7 @@ public class GF2Vector extends Vector {
         if (i >= this.length) {
             throw new IndexOutOfBoundsException();
         }
-        int[] iArr = this.f4931v;
+        int[] iArr = this.v;
         int i2 = i >> 5;
         iArr[i2] = (1 << (i & 31)) | iArr[i2];
     }
@@ -283,7 +281,7 @@ public class GF2Vector extends Vector {
         int i3 = 0;
         for (int i4 = i2 - 1; i4 >= 0; i4--) {
             for (int degree2 = gF2mField.getDegree() - 1; degree2 >= 0; degree2--) {
-                if (((this.f4931v[i3 >>> 5] >>> (i3 & 31)) & 1) == 1) {
+                if (((this.v[i3 >>> 5] >>> (i3 & 31)) & 1) == 1) {
                     iArr[i4] = iArr[i4] ^ (1 << degree2);
                 }
                 i3++;
@@ -299,7 +297,7 @@ public class GF2Vector extends Vector {
             if (i != 0 && (i & 31) == 0) {
                 stringBuffer.append(' ');
             }
-            stringBuffer.append((this.f4931v[i >> 5] & (1 << (i & 31))) == 0 ? '0' : '1');
+            stringBuffer.append((this.v[i >> 5] & (1 << (i & 31))) == 0 ? '0' : '1');
         }
         return stringBuffer.toString();
     }

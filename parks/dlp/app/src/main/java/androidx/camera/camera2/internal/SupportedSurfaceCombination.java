@@ -30,7 +30,6 @@ import androidx.camera.core.impl.utils.AspectRatioUtil;
 import androidx.camera.core.impl.utils.CompareSizesByArea;
 import androidx.camera.core.internal.utils.SizeUtil;
 import androidx.core.util.Preconditions;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -41,7 +40,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class SupportedSurfaceCombination {
     private final CamcorderProfileHelper mCamcorderProfileHelper;
     private final String mCameraId;
@@ -592,7 +591,7 @@ final class SupportedSurfaceCombination {
         if (i != 0 && requiredMaxBitDepth == 10) {
             throw new IllegalArgumentException(String.format("Camera device id is %s. 10 bit dynamic range is not currently supported in %s camera mode.", this.mCameraId, CameraMode.toLabelString(i)));
         }
-        return FeatureSettings.m14of(i, requiredMaxBitDepth, z, z2);
+        return FeatureSettings.of(i, requiredMaxBitDepth, z, z2);
     }
 
     private boolean isUseCasesCombinationSupported(FeatureSettings featureSettings, List list, Map map) {
@@ -604,7 +603,7 @@ final class SupportedSurfaceCombination {
         CompareSizesByArea compareSizesByArea = new CompareSizesByArea();
         for (UseCaseConfig useCaseConfig : map.keySet()) {
             List list2 = (List) map.get(useCaseConfig);
-            Preconditions.checkArgument((list2 == null || list2.isEmpty()) ? false : true, "No available output size is found for " + useCaseConfig + InstructionFileId.DOT);
+            Preconditions.checkArgument((list2 == null || list2.isEmpty()) ? false : true, "No available output size is found for " + useCaseConfig + ".");
             Size size = (Size) Collections.min(list2, compareSizesByArea);
             int inputFormat = useCaseConfig.getInputFormat();
             arrayList.add(SurfaceConfig.transformSurfaceConfig(featureSettings.getCameraMode(), inputFormat, size, getUpdatedSurfaceSizeDefinitionByFormat(inputFormat)));
@@ -947,8 +946,7 @@ final class SupportedSurfaceCombination {
         FeatureSettings() {
         }
 
-        /* JADX INFO: renamed from: of */
-        static FeatureSettings m14of(int i, int i2, boolean z, boolean z2) {
+        static FeatureSettings of(int i, int i2, boolean z, boolean z2) {
             return new AutoValue_SupportedSurfaceCombination_FeatureSettings(i, i2, z, z2);
         }
     }

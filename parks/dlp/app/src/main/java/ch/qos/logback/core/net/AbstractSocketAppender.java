@@ -1,5 +1,6 @@
 package ch.qos.logback.core.net;
 
+import androidx.work.WorkRequest;
 import ch.qos.logback.core.AppenderBase;
 import ch.qos.logback.core.spi.PreSerializationTransformer;
 import ch.qos.logback.core.util.CloseUtil;
@@ -14,7 +15,7 @@ import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import javax.net.SocketFactory;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class AbstractSocketAppender<E> extends AppenderBase<E> implements SocketConnector.ExceptionHandler {
     public static final int DEFAULT_PORT = 4560;
     public static final int DEFAULT_QUEUE_SIZE = 128;
@@ -40,7 +41,7 @@ public abstract class AbstractSocketAppender<E> extends AppenderBase<E> implemen
 
     AbstractSocketAppender(QueueFactory queueFactory, ObjectWriterFactory objectWriterFactory) {
         this.port = DEFAULT_PORT;
-        this.reconnectionDelay = new Duration(30000L);
+        this.reconnectionDelay = new Duration(WorkRequest.DEFAULT_BACKOFF_DELAY_MILLIS);
         this.queueSize = 128;
         this.acceptConnectionTimeout = 5000;
         this.eventDelayLimit = new Duration(100L);

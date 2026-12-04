@@ -2,8 +2,9 @@ package com.horcrux.svg;
 
 import android.graphics.Matrix;
 import android.graphics.RectF;
+import com.urbanairship.AirshipConfigOptions;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class ViewBox {
     private static final int MOS_MEET = 0;
     private static final int MOS_NONE = 2;
@@ -43,10 +44,10 @@ class ViewBox {
             d8 -= d / 2.0d;
             d6 = dMin;
         } else {
-            if (!str.equals("none") && i == 0) {
+            if (!str.equals(AirshipConfigOptions.FEATURE_NONE) && i == 0) {
                 dMax = Math.min(dMax, d6);
             } else {
-                if (!str.equals("none") && i == 1) {
+                if (!str.equals(AirshipConfigOptions.FEATURE_NONE) && i == 1) {
                     dMax = Math.max(dMax, d6);
                 }
                 if (str.contains("xMid")) {

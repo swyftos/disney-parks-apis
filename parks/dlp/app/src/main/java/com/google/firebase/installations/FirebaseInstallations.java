@@ -26,7 +26,7 @@ import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class FirebaseInstallations implements FirebaseInstallationsApi {
     private final ExecutorService backgroundExecutor;
     private String cachedFid;
@@ -277,7 +277,7 @@ public class FirebaseInstallations implements FirebaseInstallationsApi {
 
     private PersistedInstallationEntry registerFidWithServer(PersistedInstallationEntry persistedInstallationEntry) throws FirebaseInstallationsException {
         InstallationResponse installationResponseCreateFirebaseInstallation = this.serviceClient.createFirebaseInstallation(getApiKey(), persistedInstallationEntry.getFirebaseInstallationId(), getProjectIdentifier(), getApplicationId(), (persistedInstallationEntry.getFirebaseInstallationId() == null || persistedInstallationEntry.getFirebaseInstallationId().length() != 11) ? null : this.iidStore.readToken());
-        int i = C41912.f3569xc38d2559[installationResponseCreateFirebaseInstallation.getResponseCode().ordinal()];
+        int i = AnonymousClass2.$SwitchMap$com$google$firebase$installations$remote$InstallationResponse$ResponseCode[installationResponseCreateFirebaseInstallation.getResponseCode().ordinal()];
         if (i == 1) {
             return persistedInstallationEntry.withRegisteredFid(installationResponseCreateFirebaseInstallation.getFid(), installationResponseCreateFirebaseInstallation.getRefreshToken(), this.utils.currentTimeInSecs(), installationResponseCreateFirebaseInstallation.getAuthToken().getToken(), installationResponseCreateFirebaseInstallation.getAuthToken().getTokenExpirationTimestamp());
         }
@@ -289,7 +289,7 @@ public class FirebaseInstallations implements FirebaseInstallationsApi {
 
     private PersistedInstallationEntry fetchAuthTokenFromServer(PersistedInstallationEntry persistedInstallationEntry) throws FirebaseInstallationsException {
         TokenResult tokenResultGenerateAuthToken = this.serviceClient.generateAuthToken(getApiKey(), persistedInstallationEntry.getFirebaseInstallationId(), getProjectIdentifier(), persistedInstallationEntry.getRefreshToken());
-        int i = C41912.f3570xe5baa01a[tokenResultGenerateAuthToken.getResponseCode().ordinal()];
+        int i = AnonymousClass2.$SwitchMap$com$google$firebase$installations$remote$TokenResult$ResponseCode[tokenResultGenerateAuthToken.getResponseCode().ordinal()];
         if (i == 1) {
             return persistedInstallationEntry.withAuthToken(tokenResultGenerateAuthToken.getToken(), tokenResultGenerateAuthToken.getTokenExpirationTimestamp(), this.utils.currentTimeInSecs());
         }
@@ -303,38 +303,34 @@ public class FirebaseInstallations implements FirebaseInstallationsApi {
         throw new FirebaseInstallationsException("Firebase Installations Service is unavailable. Please try again later.", FirebaseInstallationsException.Status.UNAVAILABLE);
     }
 
-    /* JADX INFO: renamed from: com.google.firebase.installations.FirebaseInstallations$2 */
-    static /* synthetic */ class C41912 {
-
-        /* JADX INFO: renamed from: $SwitchMap$com$google$firebase$installations$remote$InstallationResponse$ResponseCode */
-        static final /* synthetic */ int[] f3569xc38d2559;
-
-        /* JADX INFO: renamed from: $SwitchMap$com$google$firebase$installations$remote$TokenResult$ResponseCode */
-        static final /* synthetic */ int[] f3570xe5baa01a;
+    /* JADX INFO: renamed from: com.google.firebase.installations.FirebaseInstallations$2, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass2 {
+        static final /* synthetic */ int[] $SwitchMap$com$google$firebase$installations$remote$InstallationResponse$ResponseCode;
+        static final /* synthetic */ int[] $SwitchMap$com$google$firebase$installations$remote$TokenResult$ResponseCode;
 
         static {
             int[] iArr = new int[TokenResult.ResponseCode.values().length];
-            f3570xe5baa01a = iArr;
+            $SwitchMap$com$google$firebase$installations$remote$TokenResult$ResponseCode = iArr;
             try {
                 iArr[TokenResult.ResponseCode.OK.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f3570xe5baa01a[TokenResult.ResponseCode.BAD_CONFIG.ordinal()] = 2;
+                $SwitchMap$com$google$firebase$installations$remote$TokenResult$ResponseCode[TokenResult.ResponseCode.BAD_CONFIG.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                f3570xe5baa01a[TokenResult.ResponseCode.AUTH_ERROR.ordinal()] = 3;
+                $SwitchMap$com$google$firebase$installations$remote$TokenResult$ResponseCode[TokenResult.ResponseCode.AUTH_ERROR.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
             int[] iArr2 = new int[InstallationResponse.ResponseCode.values().length];
-            f3569xc38d2559 = iArr2;
+            $SwitchMap$com$google$firebase$installations$remote$InstallationResponse$ResponseCode = iArr2;
             try {
                 iArr2[InstallationResponse.ResponseCode.OK.ordinal()] = 1;
             } catch (NoSuchFieldError unused4) {
             }
             try {
-                f3569xc38d2559[InstallationResponse.ResponseCode.BAD_CONFIG.ordinal()] = 2;
+                $SwitchMap$com$google$firebase$installations$remote$InstallationResponse$ResponseCode[InstallationResponse.ResponseCode.BAD_CONFIG.ordinal()] = 2;
             } catch (NoSuchFieldError unused5) {
             }
         }

@@ -1,6 +1,6 @@
 package kotlinx.coroutines.flow;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import java.util.concurrent.atomic.AtomicReference;
 import kotlin.Result;
 import kotlin.Unit;
@@ -13,7 +13,7 @@ import kotlinx.coroutines.flow.internal.AbstractSharedFlowKt;
 import kotlinx.coroutines.flow.internal.AbstractSharedFlowSlot;
 import kotlinx.coroutines.internal.Concurrent_commonKt;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class StateFlowSlot extends AbstractSharedFlowSlot {
     private final AtomicReference _state = new AtomicReference(null);
 
@@ -40,12 +40,12 @@ final class StateFlowSlot extends AbstractSharedFlowSlot {
                 return;
             }
             if (value == StateFlowKt.NONE) {
-                if (PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this._state, value, StateFlowKt.PENDING)) {
+                if (PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this._state, value, StateFlowKt.PENDING)) {
                     return;
                 }
-            } else if (PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this._state, value, StateFlowKt.NONE)) {
-                Result.Companion companion = Result.INSTANCE;
-                ((CancellableContinuationImpl) value).resumeWith(Result.m5277constructorimpl(Unit.INSTANCE));
+            } else if (PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this._state, value, StateFlowKt.NONE)) {
+                Result.Companion companion = Result.Companion;
+                ((CancellableContinuationImpl) value).resumeWith(Result.constructor-impl(Unit.INSTANCE));
                 return;
             }
         }
@@ -60,9 +60,9 @@ final class StateFlowSlot extends AbstractSharedFlowSlot {
     public final Object awaitPending(Continuation continuation) {
         CancellableContinuationImpl cancellableContinuationImpl = new CancellableContinuationImpl(IntrinsicsKt.intercepted(continuation), 1);
         cancellableContinuationImpl.initCancellability();
-        if (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this._state, StateFlowKt.NONE, cancellableContinuationImpl)) {
-            Result.Companion companion = Result.INSTANCE;
-            cancellableContinuationImpl.resumeWith(Result.m5277constructorimpl(Unit.INSTANCE));
+        if (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this._state, StateFlowKt.NONE, cancellableContinuationImpl)) {
+            Result.Companion companion = Result.Companion;
+            cancellableContinuationImpl.resumeWith(Result.constructor-impl(Unit.INSTANCE));
         }
         Object result = cancellableContinuationImpl.getResult();
         if (result == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {

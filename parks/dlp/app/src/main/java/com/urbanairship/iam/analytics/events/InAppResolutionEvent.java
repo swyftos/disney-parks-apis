@@ -1,8 +1,5 @@
 package com.urbanairship.iam.analytics.events;
 
-import ch.qos.logback.core.CoreConstants;
-import com.facebook.fbreact.specs.NativeDeviceInfoSpec;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
 import com.urbanairship.analytics.EventType;
 import com.urbanairship.deferred.DeferredApiClient;
 import com.urbanairship.experiment.ExperimentResult;
@@ -24,8 +21,8 @@ import kotlin.time.DurationUnit;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0006\b\u0000\u0018\u0000 \f2\u00020\u0001:\u0003\f\r\u000eB\u000f\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\u0002\u0010\u0004R\u0016\u0010\u0005\u001a\u0004\u0018\u00010\u0003X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u0014\u0010\b\u001a\u00020\tX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000b¨\u0006\u000f"}, m1836d2 = {"Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent;", "Lcom/urbanairship/iam/analytics/events/InAppEvent;", "reportData", "Lcom/urbanairship/json/JsonSerializable;", "(Lcom/urbanairship/json/JsonSerializable;)V", "data", "getData", "()Lcom/urbanairship/json/JsonSerializable;", "eventType", "Lcom/urbanairship/analytics/EventType;", "getEventType", "()Lcom/urbanairship/analytics/EventType;", "Companion", NativeDeviceInfoSpec.NAME, "ResolutionData", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0006\b\u0000\u0018\u0000 \f2\u00020\u0001:\u0003\f\r\u000eB\u000f\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\u0002\u0010\u0004R\u0016\u0010\u0005\u001a\u0004\u0018\u00010\u0003X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u0014\u0010\b\u001a\u00020\tX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000b¨\u0006\u000f"}, d2 = {"Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent;", "Lcom/urbanairship/iam/analytics/events/InAppEvent;", "reportData", "Lcom/urbanairship/json/JsonSerializable;", "(Lcom/urbanairship/json/JsonSerializable;)V", "data", "getData", "()Lcom/urbanairship/json/JsonSerializable;", "eventType", "Lcom/urbanairship/analytics/EventType;", "getEventType", "()Lcom/urbanairship/analytics/EventType;", "Companion", "DeviceInfo", "ResolutionData", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 public final class InAppResolutionEvent implements InAppEvent {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -50,7 +47,7 @@ public final class InAppResolutionEvent implements InAppEvent {
         return this.data;
     }
 
-    @Metadata(m1835d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\t\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0006\u0010\u0003\u001a\u00020\u0004J(\u0010\u0005\u001a\u00020\u00042\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\u00072\u0006\u0010\t\u001a\u00020\nø\u0001\u0000¢\u0006\u0004\b\u000b\u0010\fJ\u000e\u0010\r\u001a\u00020\u00042\u0006\u0010\u000e\u001a\u00020\u000fJ\u0006\u0010\u0010\u001a\u00020\u0004J\u0018\u0010\u0011\u001a\u00020\u00042\u0006\u0010\t\u001a\u00020\nø\u0001\u0000¢\u0006\u0004\b\u0012\u0010\u0013J\u0018\u0010\u0014\u001a\u00020\u00042\u0006\u0010\t\u001a\u00020\nø\u0001\u0000¢\u0006\u0004\b\u0015\u0010\u0013J\u0018\u0010\u0016\u001a\u00020\u00042\u0006\u0010\t\u001a\u00020\nø\u0001\u0000¢\u0006\u0004\b\u0017\u0010\u0013\u0082\u0002\u0007\n\u0005\b¡\u001e0\u0001¨\u0006\u0018"}, m1836d2 = {"Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$Companion;", "", "()V", "audienceExcluded", "Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent;", "buttonTap", "identifier", "", "description", "displayTime", "Lkotlin/time/Duration;", "buttonTap-SxA4cEA", "(Ljava/lang/String;Ljava/lang/String;J)Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent;", "control", "experimentResult", "Lcom/urbanairship/experiment/ExperimentResult;", "interrupted", "messageTap", "messageTap-LRDsOJo", "(J)Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent;", "timedOut", "timedOut-LRDsOJo", "userDismissed", "userDismissed-LRDsOJo", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\t\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0006\u0010\u0003\u001a\u00020\u0004J(\u0010\u0005\u001a\u00020\u00042\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\u00072\u0006\u0010\t\u001a\u00020\nø\u0001\u0000¢\u0006\u0004\b\u000b\u0010\fJ\u000e\u0010\r\u001a\u00020\u00042\u0006\u0010\u000e\u001a\u00020\u000fJ\u0006\u0010\u0010\u001a\u00020\u0004J\u0018\u0010\u0011\u001a\u00020\u00042\u0006\u0010\t\u001a\u00020\nø\u0001\u0000¢\u0006\u0004\b\u0012\u0010\u0013J\u0018\u0010\u0014\u001a\u00020\u00042\u0006\u0010\t\u001a\u00020\nø\u0001\u0000¢\u0006\u0004\b\u0015\u0010\u0013J\u0018\u0010\u0016\u001a\u00020\u00042\u0006\u0010\t\u001a\u00020\nø\u0001\u0000¢\u0006\u0004\b\u0017\u0010\u0013\u0082\u0002\u0007\n\u0005\b¡\u001e0\u0001¨\u0006\u0018"}, d2 = {"Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$Companion;", "", "()V", "audienceExcluded", "Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent;", "buttonTap", "identifier", "", "description", "displayTime", "Lkotlin/time/Duration;", "buttonTap-SxA4cEA", "(Ljava/lang/String;Ljava/lang/String;J)Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent;", "control", "experimentResult", "Lcom/urbanairship/experiment/ExperimentResult;", "interrupted", "messageTap", "messageTap-LRDsOJo", "(J)Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent;", "timedOut", "timedOut-LRDsOJo", "userDismissed", "userDismissed-LRDsOJo", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
@@ -61,7 +58,7 @@ public final class InAppResolutionEvent implements InAppEvent {
 
         @NotNull
         /* JADX INFO: renamed from: buttonTap-SxA4cEA, reason: not valid java name */
-        public final InAppResolutionEvent m5129buttonTapSxA4cEA(@NotNull String identifier, @NotNull String description, long displayTime) {
+        public final InAppResolutionEvent m62buttonTapSxA4cEA(@NotNull String identifier, @NotNull String description, long displayTime) {
             Intrinsics.checkNotNullParameter(identifier, "identifier");
             Intrinsics.checkNotNullParameter(description, "description");
             return new InAppResolutionEvent(new ResolutionData(new ResolutionData.ResolutionType.ButtonTap(identifier, description), displayTime, null, 4, null));
@@ -69,26 +66,26 @@ public final class InAppResolutionEvent implements InAppEvent {
 
         @NotNull
         /* JADX INFO: renamed from: messageTap-LRDsOJo, reason: not valid java name */
-        public final InAppResolutionEvent m5130messageTapLRDsOJo(long displayTime) {
+        public final InAppResolutionEvent m63messageTapLRDsOJo(long displayTime) {
             return new InAppResolutionEvent(new ResolutionData(ResolutionData.ResolutionType.MessageTap.INSTANCE, displayTime, null, 4, null));
         }
 
         @NotNull
         /* JADX INFO: renamed from: userDismissed-LRDsOJo, reason: not valid java name */
-        public final InAppResolutionEvent m5132userDismissedLRDsOJo(long displayTime) {
+        public final InAppResolutionEvent m65userDismissedLRDsOJo(long displayTime) {
             return new InAppResolutionEvent(new ResolutionData(ResolutionData.ResolutionType.UserDismissed.INSTANCE, displayTime, null, 4, null));
         }
 
         @NotNull
         /* JADX INFO: renamed from: timedOut-LRDsOJo, reason: not valid java name */
-        public final InAppResolutionEvent m5131timedOutLRDsOJo(long displayTime) {
+        public final InAppResolutionEvent m64timedOutLRDsOJo(long displayTime) {
             return new InAppResolutionEvent(new ResolutionData(ResolutionData.ResolutionType.TimedOut.INSTANCE, displayTime, null, 4, null));
         }
 
         @NotNull
         public final InAppResolutionEvent interrupted() {
             ResolutionData.ResolutionType.Interrupted interrupted = ResolutionData.ResolutionType.Interrupted.INSTANCE;
-            Duration.Companion companion = Duration.INSTANCE;
+            Duration.Companion companion = Duration.Companion;
             return new InAppResolutionEvent(new ResolutionData(interrupted, DurationKt.toDuration(0, DurationUnit.SECONDS), null, 4, null));
         }
 
@@ -96,14 +93,14 @@ public final class InAppResolutionEvent implements InAppEvent {
         public final InAppResolutionEvent control(@NotNull ExperimentResult experimentResult) {
             Intrinsics.checkNotNullParameter(experimentResult, "experimentResult");
             ResolutionData.ResolutionType.Control control = ResolutionData.ResolutionType.Control.INSTANCE;
-            Duration.Companion companion = Duration.INSTANCE;
+            Duration.Companion companion = Duration.Companion;
             return new InAppResolutionEvent(new ResolutionData(control, DurationKt.toDuration(0, DurationUnit.SECONDS), new DeviceInfo(experimentResult.getChannelId(), experimentResult.getContactId()), null));
         }
 
         @NotNull
         public final InAppResolutionEvent audienceExcluded() {
             ResolutionData.ResolutionType.AudienceExcluded audienceExcluded = ResolutionData.ResolutionType.AudienceExcluded.INSTANCE;
-            Duration.Companion companion = Duration.INSTANCE;
+            Duration.Companion companion = Duration.Companion;
             return new InAppResolutionEvent(new ResolutionData(audienceExcluded, DurationKt.toDuration(0, DurationUnit.SECONDS), null, 4, null));
         }
     }
@@ -132,7 +129,7 @@ public final class InAppResolutionEvent implements InAppEvent {
         }
 
         public String toString() {
-            return "DeviceInfo(channel=" + this.channel + ", contact=" + this.contact + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "DeviceInfo(channel=" + this.channel + ", contact=" + this.contact + ')';
         }
 
         public DeviceInfo(String str, String str2) {
@@ -140,7 +137,7 @@ public final class InAppResolutionEvent implements InAppEvent {
             this.contact = str2;
         }
 
-        @Metadata(m1835d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0006"}, m1836d2 = {"Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$DeviceInfo$Companion;", "", "()V", "CHANNEL", "", "CONTACT", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0006"}, d2 = {"Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$DeviceInfo$Companion;", "", "()V", "CHANNEL", "", "CONTACT", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         public static final class Companion {
             public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
                 this();
@@ -153,7 +150,7 @@ public final class InAppResolutionEvent implements InAppEvent {
         @Override // com.urbanairship.json.JsonSerializable
         /* JADX INFO: renamed from: toJsonValue */
         public JsonValue getJsonValue() {
-            JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.m1842to("channel_id", this.channel), TuplesKt.m1842to(DeferredApiClient.KEY_CONTACT_ID, this.contact)).getJsonValue();
+            JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.to(DeferredApiClient.KEY_CHANNEL_ID, this.channel), TuplesKt.to(DeferredApiClient.KEY_CONTACT_ID, this.contact)).getJsonValue();
             Intrinsics.checkNotNullExpressionValue(jsonValue, "toJsonValue(...)");
             return jsonValue;
         }
@@ -177,17 +174,17 @@ public final class InAppResolutionEvent implements InAppEvent {
                 return false;
             }
             ResolutionData resolutionData = (ResolutionData) obj;
-            return Intrinsics.areEqual(this.resolutionType, resolutionData.resolutionType) && Duration.m5777equalsimpl0(this.displayTime, resolutionData.displayTime) && Intrinsics.areEqual(this.deviceInfo, resolutionData.deviceInfo);
+            return Intrinsics.areEqual(this.resolutionType, resolutionData.resolutionType) && Duration.equals-impl0(this.displayTime, resolutionData.displayTime) && Intrinsics.areEqual(this.deviceInfo, resolutionData.deviceInfo);
         }
 
         public int hashCode() {
-            int iHashCode = ((this.resolutionType.hashCode() * 31) + Duration.m5799hashCodeimpl(this.displayTime)) * 31;
+            int iHashCode = ((this.resolutionType.hashCode() * 31) + Duration.hashCode-impl(this.displayTime)) * 31;
             DeviceInfo deviceInfo = this.deviceInfo;
             return iHashCode + (deviceInfo == null ? 0 : deviceInfo.hashCode());
         }
 
         public String toString() {
-            return "ResolutionData(resolutionType=" + this.resolutionType + ", displayTime=" + ((Object) Duration.m5820toStringimpl(this.displayTime)) + ", deviceInfo=" + this.deviceInfo + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "ResolutionData(resolutionType=" + this.resolutionType + ", displayTime=" + ((Object) Duration.toString-impl(this.displayTime)) + ", deviceInfo=" + this.deviceInfo + ')';
         }
 
         private ResolutionData(ResolutionType resolutionType, long j, DeviceInfo deviceInfo) {
@@ -201,7 +198,7 @@ public final class InAppResolutionEvent implements InAppEvent {
             this(resolutionType, j, (i & 4) != 0 ? null : deviceInfo, null);
         }
 
-        @Metadata(m1835d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0007"}, m1836d2 = {"Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$Companion;", "", "()V", "DEVICE", "", "DISPLAY_TIME", "RESOLUTION", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0007"}, d2 = {"Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$Companion;", "", "()V", "DEVICE", "", "DISPLAY_TIME", "RESOLUTION", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         public static final class Companion {
             public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
                 this();
@@ -216,14 +213,14 @@ public final class InAppResolutionEvent implements InAppEvent {
         public JsonValue getJsonValue() {
             JsonMap.Builder builderPutAll = JsonMap.newBuilder().putAll(this.resolutionType.getJsonValue().optMap());
             StringCompanionObject stringCompanionObject = StringCompanionObject.INSTANCE;
-            String str = String.format(Locale.US, "%.2f", Arrays.copyOf(new Object[]{Double.valueOf(Duration.m5814toDoubleimpl(this.displayTime, DurationUnit.SECONDS))}, 1));
+            String str = String.format(Locale.US, "%.2f", Arrays.copyOf(new Object[]{Double.valueOf(Duration.toDouble-impl(this.displayTime, DurationUnit.SECONDS))}, 1));
             Intrinsics.checkNotNullExpressionValue(str, "format(...)");
-            JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.m1842to("resolution", builderPutAll.put("display_time", str).build()), TuplesKt.m1842to("device", this.deviceInfo)).getJsonValue();
+            JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.to("resolution", builderPutAll.put("display_time", str).build()), TuplesKt.to("device", this.deviceInfo)).getJsonValue();
             Intrinsics.checkNotNullExpressionValue(jsonValue, "toJsonValue(...)");
             return jsonValue;
         }
 
-        @Metadata(m1835d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b6\u0018\u0000 \u00052\u00020\u0001:\b\u0003\u0004\u0005\u0006\u0007\b\t\nB\u0007\b\u0004¢\u0006\u0002\u0010\u0002\u0082\u0001\u0007\u000b\f\r\u000e\u000f\u0010\u0011¨\u0006\u0012"}, m1836d2 = {"Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType;", "Lcom/urbanairship/json/JsonSerializable;", "()V", "AudienceExcluded", "ButtonTap", "Companion", "Control", "Interrupted", "MessageTap", "TimedOut", "UserDismissed", "Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType$AudienceExcluded;", "Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType$ButtonTap;", "Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType$Control;", "Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType$Interrupted;", "Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType$MessageTap;", "Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType$TimedOut;", "Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType$UserDismissed;", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b6\u0018\u0000 \u00052\u00020\u0001:\b\u0003\u0004\u0005\u0006\u0007\b\t\nB\u0007\b\u0004¢\u0006\u0002\u0010\u0002\u0082\u0001\u0007\u000b\f\r\u000e\u000f\u0010\u0011¨\u0006\u0012"}, d2 = {"Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType;", "Lcom/urbanairship/json/JsonSerializable;", "()V", "AudienceExcluded", "ButtonTap", "Companion", "Control", "Interrupted", "MessageTap", "TimedOut", "UserDismissed", "Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType$AudienceExcluded;", "Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType$ButtonTap;", "Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType$Control;", "Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType$Interrupted;", "Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType$MessageTap;", "Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType$TimedOut;", "Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType$UserDismissed;", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         public static abstract class ResolutionType implements JsonSerializable {
             public /* synthetic */ ResolutionType(DefaultConstructorMarker defaultConstructorMarker) {
                 this();
@@ -232,7 +229,7 @@ public final class InAppResolutionEvent implements InAppEvent {
             private ResolutionType() {
             }
 
-            @Metadata(m1835d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\t\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B\u0015\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003¢\u0006\u0002\u0010\u0005J\t\u0010\t\u001a\u00020\u0003HÆ\u0003J\t\u0010\n\u001a\u00020\u0003HÆ\u0003J\u001d\u0010\u000b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\f\u001a\u00020\r2\b\u0010\u000e\u001a\u0004\u0018\u00010\u000fHÖ\u0003J\t\u0010\u0010\u001a\u00020\u0011HÖ\u0001J\b\u0010\u0012\u001a\u00020\u0013H\u0016J\t\u0010\u0014\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\u0007¨\u0006\u0015"}, m1836d2 = {"Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType$ButtonTap;", "Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType;", "identifier", "", "description", "(Ljava/lang/String;Ljava/lang/String;)V", "getDescription", "()Ljava/lang/String;", "getIdentifier", "component1", "component2", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "toString", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+            @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\t\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B\u0015\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003¢\u0006\u0002\u0010\u0005J\t\u0010\t\u001a\u00020\u0003HÆ\u0003J\t\u0010\n\u001a\u00020\u0003HÆ\u0003J\u001d\u0010\u000b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\f\u001a\u00020\r2\b\u0010\u000e\u001a\u0004\u0018\u00010\u000fHÖ\u0003J\t\u0010\u0010\u001a\u00020\u0011HÖ\u0001J\b\u0010\u0012\u001a\u00020\u0013H\u0016J\t\u0010\u0014\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\u0007¨\u0006\u0015"}, d2 = {"Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType$ButtonTap;", "Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType;", "identifier", "", "description", "(Ljava/lang/String;Ljava/lang/String;)V", "getDescription", "()Ljava/lang/String;", "getIdentifier", "component1", "component2", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "toString", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
             public static final /* data */ class ButtonTap extends ResolutionType {
                 private final String description;
                 private final String identifier;
@@ -283,7 +280,7 @@ public final class InAppResolutionEvent implements InAppEvent {
 
                 @NotNull
                 public String toString() {
-                    return "ButtonTap(identifier=" + this.identifier + ", description=" + this.description + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+                    return "ButtonTap(identifier=" + this.identifier + ", description=" + this.description + ')';
                 }
 
                 /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -309,13 +306,13 @@ public final class InAppResolutionEvent implements InAppEvent {
                 @NotNull
                 /* JADX INFO: renamed from: toJsonValue */
                 public JsonValue getJsonValue() {
-                    JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.m1842to("type", "button_click"), TuplesKt.m1842to("button_id", this.identifier), TuplesKt.m1842to("button_description", this.description)).getJsonValue();
+                    JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.to("type", "button_click"), TuplesKt.to("button_id", this.identifier), TuplesKt.to("button_description", this.description)).getJsonValue();
                     Intrinsics.checkNotNullExpressionValue(jsonValue, "toJsonValue(...)");
                     return jsonValue;
                 }
             }
 
-            @Metadata(m1835d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\bÆ\n\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0013\u0010\u0003\u001a\u00020\u00042\b\u0010\u0005\u001a\u0004\u0018\u00010\u0006HÖ\u0003J\t\u0010\u0007\u001a\u00020\bHÖ\u0001J\b\u0010\t\u001a\u00020\nH\u0016J\t\u0010\u000b\u001a\u00020\fHÖ\u0001¨\u0006\r"}, m1836d2 = {"Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType$MessageTap;", "Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType;", "()V", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "toString", "", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+            @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\bÆ\n\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0013\u0010\u0003\u001a\u00020\u00042\b\u0010\u0005\u001a\u0004\u0018\u00010\u0006HÖ\u0003J\t\u0010\u0007\u001a\u00020\bHÖ\u0001J\b\u0010\t\u001a\u00020\nH\u0016J\t\u0010\u000b\u001a\u00020\fHÖ\u0001¨\u0006\r"}, d2 = {"Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType$MessageTap;", "Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType;", "()V", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "toString", "", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
             public static final /* data */ class MessageTap extends ResolutionType {
 
                 @NotNull
@@ -342,13 +339,13 @@ public final class InAppResolutionEvent implements InAppEvent {
                 @NotNull
                 /* JADX INFO: renamed from: toJsonValue */
                 public JsonValue getJsonValue() {
-                    JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.m1842to("type", "message_click")).getJsonValue();
+                    JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.to("type", "message_click")).getJsonValue();
                     Intrinsics.checkNotNullExpressionValue(jsonValue, "toJsonValue(...)");
                     return jsonValue;
                 }
             }
 
-            @Metadata(m1835d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\bÆ\n\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0013\u0010\u0003\u001a\u00020\u00042\b\u0010\u0005\u001a\u0004\u0018\u00010\u0006HÖ\u0003J\t\u0010\u0007\u001a\u00020\bHÖ\u0001J\b\u0010\t\u001a\u00020\nH\u0016J\t\u0010\u000b\u001a\u00020\fHÖ\u0001¨\u0006\r"}, m1836d2 = {"Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType$UserDismissed;", "Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType;", "()V", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "toString", "", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+            @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\bÆ\n\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0013\u0010\u0003\u001a\u00020\u00042\b\u0010\u0005\u001a\u0004\u0018\u00010\u0006HÖ\u0003J\t\u0010\u0007\u001a\u00020\bHÖ\u0001J\b\u0010\t\u001a\u00020\nH\u0016J\t\u0010\u000b\u001a\u00020\fHÖ\u0001¨\u0006\r"}, d2 = {"Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType$UserDismissed;", "Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType;", "()V", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "toString", "", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
             public static final /* data */ class UserDismissed extends ResolutionType {
 
                 @NotNull
@@ -375,13 +372,13 @@ public final class InAppResolutionEvent implements InAppEvent {
                 @NotNull
                 /* JADX INFO: renamed from: toJsonValue */
                 public JsonValue getJsonValue() {
-                    JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.m1842to("type", "user_dismissed")).getJsonValue();
+                    JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.to("type", "user_dismissed")).getJsonValue();
                     Intrinsics.checkNotNullExpressionValue(jsonValue, "toJsonValue(...)");
                     return jsonValue;
                 }
             }
 
-            @Metadata(m1835d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\bÆ\n\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0013\u0010\u0003\u001a\u00020\u00042\b\u0010\u0005\u001a\u0004\u0018\u00010\u0006HÖ\u0003J\t\u0010\u0007\u001a\u00020\bHÖ\u0001J\b\u0010\t\u001a\u00020\nH\u0016J\t\u0010\u000b\u001a\u00020\fHÖ\u0001¨\u0006\r"}, m1836d2 = {"Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType$TimedOut;", "Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType;", "()V", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "toString", "", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+            @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\bÆ\n\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0013\u0010\u0003\u001a\u00020\u00042\b\u0010\u0005\u001a\u0004\u0018\u00010\u0006HÖ\u0003J\t\u0010\u0007\u001a\u00020\bHÖ\u0001J\b\u0010\t\u001a\u00020\nH\u0016J\t\u0010\u000b\u001a\u00020\fHÖ\u0001¨\u0006\r"}, d2 = {"Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType$TimedOut;", "Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType;", "()V", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "toString", "", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
             public static final /* data */ class TimedOut extends ResolutionType {
 
                 @NotNull
@@ -408,13 +405,13 @@ public final class InAppResolutionEvent implements InAppEvent {
                 @NotNull
                 /* JADX INFO: renamed from: toJsonValue */
                 public JsonValue getJsonValue() {
-                    JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.m1842to("type", "timed_out")).getJsonValue();
+                    JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.to("type", "timed_out")).getJsonValue();
                     Intrinsics.checkNotNullExpressionValue(jsonValue, "toJsonValue(...)");
                     return jsonValue;
                 }
             }
 
-            @Metadata(m1835d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\bÆ\n\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0013\u0010\u0003\u001a\u00020\u00042\b\u0010\u0005\u001a\u0004\u0018\u00010\u0006HÖ\u0003J\t\u0010\u0007\u001a\u00020\bHÖ\u0001J\b\u0010\t\u001a\u00020\nH\u0016J\t\u0010\u000b\u001a\u00020\fHÖ\u0001¨\u0006\r"}, m1836d2 = {"Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType$Interrupted;", "Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType;", "()V", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "toString", "", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+            @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\bÆ\n\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0013\u0010\u0003\u001a\u00020\u00042\b\u0010\u0005\u001a\u0004\u0018\u00010\u0006HÖ\u0003J\t\u0010\u0007\u001a\u00020\bHÖ\u0001J\b\u0010\t\u001a\u00020\nH\u0016J\t\u0010\u000b\u001a\u00020\fHÖ\u0001¨\u0006\r"}, d2 = {"Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType$Interrupted;", "Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType;", "()V", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "toString", "", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
             public static final /* data */ class Interrupted extends ResolutionType {
 
                 @NotNull
@@ -441,13 +438,13 @@ public final class InAppResolutionEvent implements InAppEvent {
                 @NotNull
                 /* JADX INFO: renamed from: toJsonValue */
                 public JsonValue getJsonValue() {
-                    JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.m1842to("type", "interrupted")).getJsonValue();
+                    JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.to("type", "interrupted")).getJsonValue();
                     Intrinsics.checkNotNullExpressionValue(jsonValue, "toJsonValue(...)");
                     return jsonValue;
                 }
             }
 
-            @Metadata(m1835d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\bÆ\n\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0013\u0010\u0003\u001a\u00020\u00042\b\u0010\u0005\u001a\u0004\u0018\u00010\u0006HÖ\u0003J\t\u0010\u0007\u001a\u00020\bHÖ\u0001J\b\u0010\t\u001a\u00020\nH\u0016J\t\u0010\u000b\u001a\u00020\fHÖ\u0001¨\u0006\r"}, m1836d2 = {"Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType$Control;", "Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType;", "()V", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "toString", "", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+            @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\bÆ\n\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0013\u0010\u0003\u001a\u00020\u00042\b\u0010\u0005\u001a\u0004\u0018\u00010\u0006HÖ\u0003J\t\u0010\u0007\u001a\u00020\bHÖ\u0001J\b\u0010\t\u001a\u00020\nH\u0016J\t\u0010\u000b\u001a\u00020\fHÖ\u0001¨\u0006\r"}, d2 = {"Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType$Control;", "Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType;", "()V", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "toString", "", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
             public static final /* data */ class Control extends ResolutionType {
 
                 @NotNull
@@ -474,13 +471,13 @@ public final class InAppResolutionEvent implements InAppEvent {
                 @NotNull
                 /* JADX INFO: renamed from: toJsonValue */
                 public JsonValue getJsonValue() {
-                    JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.m1842to("type", "control")).getJsonValue();
+                    JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.to("type", "control")).getJsonValue();
                     Intrinsics.checkNotNullExpressionValue(jsonValue, "toJsonValue(...)");
                     return jsonValue;
                 }
             }
 
-            @Metadata(m1835d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\bÆ\n\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0013\u0010\u0003\u001a\u00020\u00042\b\u0010\u0005\u001a\u0004\u0018\u00010\u0006HÖ\u0003J\t\u0010\u0007\u001a\u00020\bHÖ\u0001J\b\u0010\t\u001a\u00020\nH\u0016J\t\u0010\u000b\u001a\u00020\fHÖ\u0001¨\u0006\r"}, m1836d2 = {"Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType$AudienceExcluded;", "Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType;", "()V", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "toString", "", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+            @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\bÆ\n\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0013\u0010\u0003\u001a\u00020\u00042\b\u0010\u0005\u001a\u0004\u0018\u00010\u0006HÖ\u0003J\t\u0010\u0007\u001a\u00020\bHÖ\u0001J\b\u0010\t\u001a\u00020\nH\u0016J\t\u0010\u000b\u001a\u00020\fHÖ\u0001¨\u0006\r"}, d2 = {"Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType$AudienceExcluded;", "Lcom/urbanairship/iam/analytics/events/InAppResolutionEvent$ResolutionData$ResolutionType;", "()V", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "toString", "", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
             public static final /* data */ class AudienceExcluded extends ResolutionType {
 
                 @NotNull
@@ -507,7 +504,7 @@ public final class InAppResolutionEvent implements InAppEvent {
                 @NotNull
                 /* JADX INFO: renamed from: toJsonValue */
                 public JsonValue getJsonValue() {
-                    JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.m1842to("type", "audience_check_excluded")).getJsonValue();
+                    JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.to("type", "audience_check_excluded")).getJsonValue();
                     Intrinsics.checkNotNullExpressionValue(jsonValue, "toJsonValue(...)");
                     return jsonValue;
                 }

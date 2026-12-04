@@ -6,7 +6,6 @@ import android.media.MediaMetadataRetriever;
 import android.media.ThumbnailUtils;
 import android.net.Uri;
 import android.os.ParcelFileDescriptor;
-import androidx.media3.common.MimeTypes;
 import com.facebook.common.internal.ImmutableMap;
 import com.facebook.common.internal.Preconditions;
 import com.facebook.common.references.CloseableReference;
@@ -23,7 +22,7 @@ import java.io.IOException;
 import java.util.Map;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class LocalVideoThumbnailProducer implements Producer<CloseableReference<CloseableImage>> {
     public static final String PRODUCER_NAME = "VideoThumbnailProducer";
@@ -39,21 +38,21 @@ public class LocalVideoThumbnailProducer implements Producer<CloseableReference<
     public void produceResults(Consumer<CloseableReference<CloseableImage>> consumer, final ProducerContext producerContext) {
         final ProducerListener2 producerListener = producerContext.getProducerListener();
         final ImageRequest imageRequest = producerContext.getImageRequest();
-        producerContext.putOriginExtra(ImagesContract.LOCAL, MimeTypes.BASE_TYPE_VIDEO);
+        producerContext.putOriginExtra(ImagesContract.LOCAL, "video");
         final StatefulProducerRunnable statefulProducerRunnable = new StatefulProducerRunnable(consumer, producerListener, producerContext, PRODUCER_NAME) { // from class: com.facebook.imagepipeline.producers.LocalVideoThumbnailProducer.1
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.facebook.imagepipeline.producers.StatefulProducerRunnable, com.facebook.common.executors.StatefulRunnable
             public void onSuccess(CloseableReference closeableReference) {
                 super.onSuccess(closeableReference);
                 producerListener.onUltimateProducerReached(producerContext, LocalVideoThumbnailProducer.PRODUCER_NAME, closeableReference != null);
-                producerContext.putOriginExtra(ImagesContract.LOCAL, MimeTypes.BASE_TYPE_VIDEO);
+                producerContext.putOriginExtra(ImagesContract.LOCAL, "video");
             }
 
             @Override // com.facebook.imagepipeline.producers.StatefulProducerRunnable, com.facebook.common.executors.StatefulRunnable
             protected void onFailure(Exception exc) {
                 super.onFailure(exc);
                 producerListener.onUltimateProducerReached(producerContext, LocalVideoThumbnailProducer.PRODUCER_NAME, false);
-                producerContext.putOriginExtra(ImagesContract.LOCAL, MimeTypes.BASE_TYPE_VIDEO);
+                producerContext.putOriginExtra(ImagesContract.LOCAL, "video");
             }
 
             /* JADX INFO: Access modifiers changed from: protected */
@@ -72,16 +71,16 @@ public class LocalVideoThumbnailProducer implements Producer<CloseableReference<
                 if (bitmapCreateVideoThumbnail == null) {
                     return null;
                 }
-                CloseableStaticBitmap closeableStaticBitmapM1361of = CloseableStaticBitmap.m1361of(bitmapCreateVideoThumbnail, SimpleBitmapReleaser.getInstance(), ImmutableQualityInfo.FULL_QUALITY, 0);
+                CloseableStaticBitmap closeableStaticBitmapOf = CloseableStaticBitmap.of(bitmapCreateVideoThumbnail, SimpleBitmapReleaser.getInstance(), ImmutableQualityInfo.FULL_QUALITY, 0);
                 producerContext.putExtra("image_format", "thumbnail");
-                closeableStaticBitmapM1361of.putExtras(producerContext.getExtras());
-                return CloseableReference.m1345of(closeableStaticBitmapM1361of);
+                closeableStaticBitmapOf.putExtras(producerContext.getExtras());
+                return CloseableReference.of(closeableStaticBitmapOf);
             }
 
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.facebook.imagepipeline.producers.StatefulProducerRunnable
             public Map getExtraMapOnSuccess(CloseableReference closeableReference) {
-                return ImmutableMap.m1263of("createdThumbnail", String.valueOf(closeableReference != null));
+                return ImmutableMap.of("createdThumbnail", String.valueOf(closeableReference != null));
             }
 
             /* JADX INFO: Access modifiers changed from: protected */

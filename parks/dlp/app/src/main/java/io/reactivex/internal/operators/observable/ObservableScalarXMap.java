@@ -1,5 +1,6 @@
 package io.reactivex.internal.operators.observable;
 
+import android.R;
 import io.reactivex.Observable;
 import io.reactivex.ObservableSource;
 import io.reactivex.Observer;
@@ -12,22 +13,21 @@ import io.reactivex.internal.fuseable.QueueDisposable;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.Callable;
 import java.util.concurrent.atomic.AtomicInteger;
-import p000.WrappingViewGroup;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class ObservableScalarXMap {
     public static <T, R> boolean tryScalarXMapSubscribe(ObservableSource<T> observableSource, Observer<? super R> observer, Function<? super T, ? extends ObservableSource<? extends R>> function) {
         if (!(observableSource instanceof Callable)) {
             return false;
         }
         try {
-            WrappingViewGroup wrappingViewGroup = (Object) ((Callable) observableSource).call();
-            if (wrappingViewGroup == null) {
+            R.bool boolVar = (Object) ((Callable) observableSource).call();
+            if (boolVar == null) {
                 EmptyDisposable.complete(observer);
                 return true;
             }
             try {
-                ObservableSource observableSource2 = (ObservableSource) ObjectHelper.requireNonNull(function.apply(wrappingViewGroup), "The mapper returned a null ObservableSource");
+                ObservableSource observableSource2 = (ObservableSource) ObjectHelper.requireNonNull(function.apply(boolVar), "The mapper returned a null ObservableSource");
                 if (observableSource2 instanceof Callable) {
                     try {
                         Object objCall = ((Callable) observableSource2).call();

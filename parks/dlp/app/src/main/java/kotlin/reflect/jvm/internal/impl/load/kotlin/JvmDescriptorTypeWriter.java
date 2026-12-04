@@ -5,7 +5,7 @@ import kotlin.reflect.jvm.internal.impl.name.Name;
 import kotlin.text.StringsKt;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class JvmDescriptorTypeWriter<T> {
     private Object jvmCurrentType;
     private int jvmCurrentTypeArrayLevel;
@@ -20,24 +20,24 @@ public class JvmDescriptorTypeWriter<T> {
         }
     }
 
-    public void writeClass(@NotNull T objectType) {
-        Intrinsics.checkNotNullParameter(objectType, "objectType");
-        writeJvmTypeAsIs(objectType);
+    public void writeClass(@NotNull T t) {
+        Intrinsics.checkNotNullParameter(t, "objectType");
+        writeJvmTypeAsIs(t);
     }
 
-    protected final void writeJvmTypeAsIs(@NotNull T type) {
-        Intrinsics.checkNotNullParameter(type, "type");
+    protected final void writeJvmTypeAsIs(@NotNull T t) {
+        Intrinsics.checkNotNullParameter(t, "type");
         if (this.jvmCurrentType == null) {
             if (this.jvmCurrentTypeArrayLevel > 0) {
-                type = (T) this.jvmTypeFactory.createFromString(StringsKt.repeat("[", this.jvmCurrentTypeArrayLevel) + this.jvmTypeFactory.toString(type));
+                t = (T) this.jvmTypeFactory.createFromString(StringsKt.repeat("[", this.jvmCurrentTypeArrayLevel) + this.jvmTypeFactory.toString(t));
             }
-            this.jvmCurrentType = type;
+            this.jvmCurrentType = t;
         }
     }
 
-    public void writeTypeVariable(@NotNull Name name, @NotNull T type) {
+    public void writeTypeVariable(@NotNull Name name, @NotNull T t) {
         Intrinsics.checkNotNullParameter(name, "name");
-        Intrinsics.checkNotNullParameter(type, "type");
-        writeJvmTypeAsIs(type);
+        Intrinsics.checkNotNullParameter(t, "type");
+        writeJvmTypeAsIs(t);
     }
 }

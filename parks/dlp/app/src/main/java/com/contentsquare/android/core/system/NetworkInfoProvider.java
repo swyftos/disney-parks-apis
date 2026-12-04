@@ -5,10 +5,9 @@ import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
 import android.net.NetworkRequest;
+import ch.qos.logback.core.CoreConstants;
 import com.contentsquare.android.core.features.logging.Logger;
 import com.contentsquare.android.core.utils.BuildInstantiable;
-import com.google.android.gms.common.internal.ServiceSpecificExtraArgs;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -18,8 +17,8 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.SourceDebugExtension;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes2.dex */
-@Metadata(m1835d1 = {"\u0000[\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004*\u0001\u0019\u0018\u00002\u00020\u0001B!\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0007¢\u0006\u0002\u0010\bJ\b\u0010\u001b\u001a\u00020\u001cH\u0002J\u0018\u0010\f\u001a\u00020\n2\u0006\u0010\u001d\u001a\u00020\u001e2\u0006\u0010\u001f\u001a\u00020 H\u0002J\b\u0010!\u001a\u00020\u001cH\u0002J\u000e\u0010\"\u001a\u00020\u001c2\u0006\u0010#\u001a\u00020\u0014R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R$\u0010\u000b\u001a\u00020\n2\u0006\u0010\t\u001a\u00020\n@BX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\f\u0010\r\"\u0004\b\u000e\u0010\u000fR\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u0012\u001a\u000e\u0012\u0004\u0012\u00020\u0014\u0012\u0004\u0012\u00020\u00150\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0017X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0018\u001a\u00020\u0019X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u001a¨\u0006$"}, m1836d2 = {"Lcom/contentsquare/android/core/system/NetworkInfoProvider;", "", "context", "Landroid/content/Context;", "buildInstantiable", "Lcom/contentsquare/android/core/utils/BuildInstantiable;", "cellularNetworkProvider", "Lcom/contentsquare/android/core/system/CellularNetworkProvider;", "(Landroid/content/Context;Lcom/contentsquare/android/core/utils/BuildInstantiable;Lcom/contentsquare/android/core/system/CellularNetworkProvider;)V", "value", "Lcom/contentsquare/android/core/system/ConnectionType;", "connectionType", "getConnectionType", "()Lcom/contentsquare/android/core/system/ConnectionType;", "setConnectionType", "(Lcom/contentsquare/android/core/system/ConnectionType;)V", "connectivityManager", "Landroid/net/ConnectivityManager;", "listeners", "Ljava/util/WeakHashMap;", "Lcom/contentsquare/android/core/system/OnNetworkStateChangeListener;", "", "logger", "Lcom/contentsquare/android/core/features/logging/Logger;", "networkCallback", "com/contentsquare/android/core/system/NetworkInfoProvider$networkCallback$1", "Lcom/contentsquare/android/core/system/NetworkInfoProvider$networkCallback$1;", "dispatchStateChanged", "", TCEventPropertiesNames.TCN_NETWORK, "Landroid/net/Network;", "capabilities", "Landroid/net/NetworkCapabilities;", "registerNetworkCallback", "registerOnNetworkStateChangedListener", ServiceSpecificExtraArgs.CastExtraArgs.LISTENER, "core_release"}, m1837k = 1, m1838mv = {1, 8, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@Metadata(d1 = {"\u0000[\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004*\u0001\u0019\u0018\u00002\u00020\u0001B!\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0007¢\u0006\u0002\u0010\bJ\b\u0010\u001b\u001a\u00020\u001cH\u0002J\u0018\u0010\f\u001a\u00020\n2\u0006\u0010\u001d\u001a\u00020\u001e2\u0006\u0010\u001f\u001a\u00020 H\u0002J\b\u0010!\u001a\u00020\u001cH\u0002J\u000e\u0010\"\u001a\u00020\u001c2\u0006\u0010#\u001a\u00020\u0014R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R$\u0010\u000b\u001a\u00020\n2\u0006\u0010\t\u001a\u00020\n@BX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\f\u0010\r\"\u0004\b\u000e\u0010\u000fR\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u0012\u001a\u000e\u0012\u0004\u0012\u00020\u0014\u0012\u0004\u0012\u00020\u00150\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0017X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0018\u001a\u00020\u0019X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u001a¨\u0006$"}, d2 = {"Lcom/contentsquare/android/core/system/NetworkInfoProvider;", "", CoreConstants.CONTEXT_SCOPE_VALUE, "Landroid/content/Context;", "buildInstantiable", "Lcom/contentsquare/android/core/utils/BuildInstantiable;", "cellularNetworkProvider", "Lcom/contentsquare/android/core/system/CellularNetworkProvider;", "(Landroid/content/Context;Lcom/contentsquare/android/core/utils/BuildInstantiable;Lcom/contentsquare/android/core/system/CellularNetworkProvider;)V", "value", "Lcom/contentsquare/android/core/system/ConnectionType;", "connectionType", "getConnectionType", "()Lcom/contentsquare/android/core/system/ConnectionType;", "setConnectionType", "(Lcom/contentsquare/android/core/system/ConnectionType;)V", "connectivityManager", "Landroid/net/ConnectivityManager;", "listeners", "Ljava/util/WeakHashMap;", "Lcom/contentsquare/android/core/system/OnNetworkStateChangeListener;", "", "logger", "Lcom/contentsquare/android/core/features/logging/Logger;", "networkCallback", "com/contentsquare/android/core/system/NetworkInfoProvider$networkCallback$1", "Lcom/contentsquare/android/core/system/NetworkInfoProvider$networkCallback$1;", "dispatchStateChanged", "", "network", "Landroid/net/Network;", "capabilities", "Landroid/net/NetworkCapabilities;", "registerNetworkCallback", "registerOnNetworkStateChangedListener", "listener", "core_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nNetworkInfoProvider.kt\nKotlin\n*S Kotlin\n*F\n+ 1 NetworkInfoProvider.kt\ncom/contentsquare/android/core/system/NetworkInfoProvider\n+ 2 _Maps.kt\nkotlin/collections/MapsKt___MapsKt\n*L\n1#1,163:1\n215#2,2:164\n*S KotlinDebug\n*F\n+ 1 NetworkInfoProvider.kt\ncom/contentsquare/android/core/system/NetworkInfoProvider\n*L\n96#1:164,2\n*E\n"})
 public final class NetworkInfoProvider {
 
@@ -49,7 +48,7 @@ public final class NetworkInfoProvider {
 
     /* JADX WARN: Type inference failed for: r2v5, types: [com.contentsquare.android.core.system.NetworkInfoProvider$networkCallback$1] */
     public NetworkInfoProvider(Context context, BuildInstantiable buildInstantiable, CellularNetworkProvider cellularNetworkProvider) {
-        Intrinsics.checkNotNullParameter(context, "context");
+        Intrinsics.checkNotNullParameter(context, CoreConstants.CONTEXT_SCOPE_VALUE);
         Intrinsics.checkNotNullParameter(buildInstantiable, "buildInstantiable");
         Intrinsics.checkNotNullParameter(cellularNetworkProvider, "cellularNetworkProvider");
         this.context = context;
@@ -101,10 +100,10 @@ public final class NetworkInfoProvider {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void _init_$lambda$0(NetworkInfoProvider this$0, ConnectionType newConnectionType) {
-        Intrinsics.checkNotNullParameter(this$0, "this$0");
-        Intrinsics.checkNotNullParameter(newConnectionType, "newConnectionType");
-        this$0.setConnectionType(newConnectionType);
+    public static final void _init_$lambda$0(NetworkInfoProvider networkInfoProvider, ConnectionType connectionType) {
+        Intrinsics.checkNotNullParameter(networkInfoProvider, "this$0");
+        Intrinsics.checkNotNullParameter(connectionType, "newConnectionType");
+        networkInfoProvider.setConnectionType(connectionType);
     }
 
     private final synchronized void dispatchStateChanged() {
@@ -123,7 +122,7 @@ public final class NetworkInfoProvider {
                 this.connectivityManager.registerNetworkCallback(networkRequestBuild, this.networkCallback);
             }
         } catch (SecurityException e) {
-            this.logger.m830e(e, "We couldn't register a Network Callback, the network information will be less accurate.");
+            this.logger.e(e, "We couldn't register a Network Callback, the network information will be less accurate.");
             setConnectionType(ConnectionType.CONNECTIVITY_ERROR);
         }
     }
@@ -131,7 +130,7 @@ public final class NetworkInfoProvider {
     /* JADX INFO: Access modifiers changed from: private */
     public final void setConnectionType(ConnectionType connectionType) {
         if (this.connectionType != connectionType) {
-            this.logger.m827d("Network type change from: " + this.connectionType + " to: " + connectionType);
+            this.logger.d("Network type change from: " + this.connectionType + " to: " + connectionType);
             this.connectionType = connectionType;
             dispatchStateChanged();
         }

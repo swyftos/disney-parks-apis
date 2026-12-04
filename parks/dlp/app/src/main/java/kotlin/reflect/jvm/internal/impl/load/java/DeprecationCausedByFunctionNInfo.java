@@ -6,13 +6,13 @@ import kotlin.reflect.jvm.internal.impl.resolve.deprecation.DeprecationLevelValu
 import kotlin.reflect.jvm.internal.impl.resolve.deprecation.DescriptorBasedDeprecationInfo;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class DeprecationCausedByFunctionNInfo extends DescriptorBasedDeprecationInfo {
     private final DeclarationDescriptor target;
 
-    public DeprecationCausedByFunctionNInfo(@NotNull DeclarationDescriptor target) {
-        Intrinsics.checkNotNullParameter(target, "target");
-        this.target = target;
+    public DeprecationCausedByFunctionNInfo(@NotNull DeclarationDescriptor declarationDescriptor) {
+        Intrinsics.checkNotNullParameter(declarationDescriptor, "target");
+        this.target = declarationDescriptor;
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.resolve.deprecation.DeprecationInfo

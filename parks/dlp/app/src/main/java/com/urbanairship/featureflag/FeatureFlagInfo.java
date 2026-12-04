@@ -1,10 +1,6 @@
 package com.urbanairship.featureflag;
 
 import android.net.Uri;
-import androidx.camera.video.AudioStats;
-import ch.qos.logback.core.CoreConstants;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
 import com.urbanairship.UALog;
 import com.urbanairship.annotation.OpenForTesting;
 import com.urbanairship.audience.AudienceSelector;
@@ -15,6 +11,7 @@ import com.urbanairship.json.JsonMap;
 import com.urbanairship.json.JsonSerializable;
 import com.urbanairship.json.JsonValue;
 import com.urbanairship.json.matchers.ExactValueMatcher;
+import com.urbanairship.preferencecenter.data.PreferenceCenterConfig;
 import com.urbanairship.util.DateUtils;
 import java.text.ParseException;
 import java.util.Iterator;
@@ -22,6 +19,7 @@ import kotlin.Metadata;
 import kotlin.NoWhenBranchMatchedException;
 import kotlin.UInt;
 import kotlin.ULong;
+import kotlin.io.ConstantsKt;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
@@ -31,9 +29,9 @@ import kotlin.reflect.KClass;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @OpenForTesting
-@Metadata(m1835d1 = {"\u0000T\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\t\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\"\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0003\b\u0081\b\u0018\u0000 =2\u00020\u0001:\u0001=Bq\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0005\u0012\u0006\u0010\u0007\u001a\u00020\u0003\u0012\u0006\u0010\b\u001a\u00020\t\u0012\n\b\u0002\u0010\n\u001a\u0004\u0018\u00010\u000b\u0012\n\b\u0002\u0010\f\u001a\u0004\u0018\u00010\r\u0012\n\b\u0002\u0010\u000e\u001a\u0004\u0018\u00010\u000f\u0012\u0006\u0010\u0010\u001a\u00020\u0011\u0012\n\b\u0002\u0010\u0012\u001a\u0004\u0018\u00010\u0013\u0012\n\b\u0002\u0010\u0014\u001a\u0004\u0018\u00010\u0015¢\u0006\u0002\u0010\u0016J\t\u0010+\u001a\u00020\u0003HÆ\u0003J\u000b\u0010,\u001a\u0004\u0018\u00010\u0013HÆ\u0003J\u000b\u0010-\u001a\u0004\u0018\u00010\u0015HÆ\u0003J\t\u0010.\u001a\u00020\u0005HÆ\u0003J\t\u0010/\u001a\u00020\u0005HÆ\u0003J\t\u00100\u001a\u00020\u0003HÆ\u0003J\t\u00101\u001a\u00020\tHÆ\u0003J\u000b\u00102\u001a\u0004\u0018\u00010\u000bHÆ\u0003J\u000b\u00103\u001a\u0004\u0018\u00010\rHÆ\u0003J\u000b\u00104\u001a\u0004\u0018\u00010\u000fHÆ\u0003J\t\u00105\u001a\u00020\u0011HÆ\u0003J\u0081\u0001\u00106\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00052\b\b\u0002\u0010\u0007\u001a\u00020\u00032\b\b\u0002\u0010\b\u001a\u00020\t2\n\b\u0002\u0010\n\u001a\u0004\u0018\u00010\u000b2\n\b\u0002\u0010\f\u001a\u0004\u0018\u00010\r2\n\b\u0002\u0010\u000e\u001a\u0004\u0018\u00010\u000f2\b\b\u0002\u0010\u0010\u001a\u00020\u00112\n\b\u0002\u0010\u0012\u001a\u0004\u0018\u00010\u00132\n\b\u0002\u0010\u0014\u001a\u0004\u0018\u00010\u0015HÆ\u0001J\u0013\u00107\u001a\u0002082\b\u00109\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010:\u001a\u00020;HÖ\u0001J\t\u0010<\u001a\u00020\u0003HÖ\u0001R\u0013\u0010\n\u001a\u0004\u0018\u00010\u000b¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\u0018R\u0013\u0010\f\u001a\u0004\u0018\u00010\r¢\u0006\b\n\u0000\u001a\u0004\b\u0019\u0010\u001aR\u0013\u0010\u0014\u001a\u0004\u0018\u00010\u0015¢\u0006\b\n\u0000\u001a\u0004\b\u001b\u0010\u001cR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u001d\u0010\u001eR\u0013\u0010\u0012\u001a\u0004\u0018\u00010\u0013¢\u0006\b\n\u0000\u001a\u0004\b\u001f\u0010 R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b!\u0010\"R\u0011\u0010\u0006\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b#\u0010\u001eR\u0011\u0010\u0007\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b$\u0010\"R\u0011\u0010\u0010\u001a\u00020\u0011¢\u0006\b\n\u0000\u001a\u0004\b%\u0010&R\u0011\u0010\b\u001a\u00020\t¢\u0006\b\n\u0000\u001a\u0004\b'\u0010(R\u0013\u0010\u000e\u001a\u0004\u0018\u00010\u000f¢\u0006\b\n\u0000\u001a\u0004\b)\u0010*¨\u0006>"}, m1836d2 = {"Lcom/urbanairship/featureflag/FeatureFlagInfo;", "", "id", "", "created", "", "lastUpdated", "name", "reportingContext", "Lcom/urbanairship/json/JsonMap;", "audience", "Lcom/urbanairship/audience/AudienceSelector;", "compoundAudienceSelector", "Lcom/urbanairship/featureflag/FeatureFlagCompoundAudience;", "timeCriteria", "Lcom/urbanairship/experiment/TimeCriteria;", "payload", "Lcom/urbanairship/featureflag/FeatureFlagPayload;", "evaluationOptions", "Lcom/urbanairship/featureflag/EvaluationOptions;", "controlOptions", "Lcom/urbanairship/featureflag/ControlOptions;", "(Ljava/lang/String;JJLjava/lang/String;Lcom/urbanairship/json/JsonMap;Lcom/urbanairship/audience/AudienceSelector;Lcom/urbanairship/featureflag/FeatureFlagCompoundAudience;Lcom/urbanairship/experiment/TimeCriteria;Lcom/urbanairship/featureflag/FeatureFlagPayload;Lcom/urbanairship/featureflag/EvaluationOptions;Lcom/urbanairship/featureflag/ControlOptions;)V", "getAudience", "()Lcom/urbanairship/audience/AudienceSelector;", "getCompoundAudienceSelector", "()Lcom/urbanairship/featureflag/FeatureFlagCompoundAudience;", "getControlOptions", "()Lcom/urbanairship/featureflag/ControlOptions;", "getCreated", "()J", "getEvaluationOptions", "()Lcom/urbanairship/featureflag/EvaluationOptions;", "getId", "()Ljava/lang/String;", "getLastUpdated", "getName", "getPayload", "()Lcom/urbanairship/featureflag/FeatureFlagPayload;", "getReportingContext", "()Lcom/urbanairship/json/JsonMap;", "getTimeCriteria", "()Lcom/urbanairship/experiment/TimeCriteria;", "component1", "component10", "component11", "component2", "component3", "component4", "component5", "component6", "component7", "component8", "component9", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "hashCode", "", "toString", "Companion", "urbanairship-feature-flag_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+@Metadata(d1 = {"\u0000T\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\t\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\"\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0003\b\u0081\b\u0018\u0000 =2\u00020\u0001:\u0001=Bq\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0005\u0012\u0006\u0010\u0007\u001a\u00020\u0003\u0012\u0006\u0010\b\u001a\u00020\t\u0012\n\b\u0002\u0010\n\u001a\u0004\u0018\u00010\u000b\u0012\n\b\u0002\u0010\f\u001a\u0004\u0018\u00010\r\u0012\n\b\u0002\u0010\u000e\u001a\u0004\u0018\u00010\u000f\u0012\u0006\u0010\u0010\u001a\u00020\u0011\u0012\n\b\u0002\u0010\u0012\u001a\u0004\u0018\u00010\u0013\u0012\n\b\u0002\u0010\u0014\u001a\u0004\u0018\u00010\u0015¢\u0006\u0002\u0010\u0016J\t\u0010+\u001a\u00020\u0003HÆ\u0003J\u000b\u0010,\u001a\u0004\u0018\u00010\u0013HÆ\u0003J\u000b\u0010-\u001a\u0004\u0018\u00010\u0015HÆ\u0003J\t\u0010.\u001a\u00020\u0005HÆ\u0003J\t\u0010/\u001a\u00020\u0005HÆ\u0003J\t\u00100\u001a\u00020\u0003HÆ\u0003J\t\u00101\u001a\u00020\tHÆ\u0003J\u000b\u00102\u001a\u0004\u0018\u00010\u000bHÆ\u0003J\u000b\u00103\u001a\u0004\u0018\u00010\rHÆ\u0003J\u000b\u00104\u001a\u0004\u0018\u00010\u000fHÆ\u0003J\t\u00105\u001a\u00020\u0011HÆ\u0003J\u0081\u0001\u00106\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00052\b\b\u0002\u0010\u0007\u001a\u00020\u00032\b\b\u0002\u0010\b\u001a\u00020\t2\n\b\u0002\u0010\n\u001a\u0004\u0018\u00010\u000b2\n\b\u0002\u0010\f\u001a\u0004\u0018\u00010\r2\n\b\u0002\u0010\u000e\u001a\u0004\u0018\u00010\u000f2\b\b\u0002\u0010\u0010\u001a\u00020\u00112\n\b\u0002\u0010\u0012\u001a\u0004\u0018\u00010\u00132\n\b\u0002\u0010\u0014\u001a\u0004\u0018\u00010\u0015HÆ\u0001J\u0013\u00107\u001a\u0002082\b\u00109\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010:\u001a\u00020;HÖ\u0001J\t\u0010<\u001a\u00020\u0003HÖ\u0001R\u0013\u0010\n\u001a\u0004\u0018\u00010\u000b¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\u0018R\u0013\u0010\f\u001a\u0004\u0018\u00010\r¢\u0006\b\n\u0000\u001a\u0004\b\u0019\u0010\u001aR\u0013\u0010\u0014\u001a\u0004\u0018\u00010\u0015¢\u0006\b\n\u0000\u001a\u0004\b\u001b\u0010\u001cR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u001d\u0010\u001eR\u0013\u0010\u0012\u001a\u0004\u0018\u00010\u0013¢\u0006\b\n\u0000\u001a\u0004\b\u001f\u0010 R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b!\u0010\"R\u0011\u0010\u0006\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b#\u0010\u001eR\u0011\u0010\u0007\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b$\u0010\"R\u0011\u0010\u0010\u001a\u00020\u0011¢\u0006\b\n\u0000\u001a\u0004\b%\u0010&R\u0011\u0010\b\u001a\u00020\t¢\u0006\b\n\u0000\u001a\u0004\b'\u0010(R\u0013\u0010\u000e\u001a\u0004\u0018\u00010\u000f¢\u0006\b\n\u0000\u001a\u0004\b)\u0010*¨\u0006>"}, d2 = {"Lcom/urbanairship/featureflag/FeatureFlagInfo;", "", PreferenceCenterConfig.KEY_ID, "", "created", "", "lastUpdated", "name", "reportingContext", "Lcom/urbanairship/json/JsonMap;", "audience", "Lcom/urbanairship/audience/AudienceSelector;", "compoundAudienceSelector", "Lcom/urbanairship/featureflag/FeatureFlagCompoundAudience;", "timeCriteria", "Lcom/urbanairship/experiment/TimeCriteria;", "payload", "Lcom/urbanairship/featureflag/FeatureFlagPayload;", "evaluationOptions", "Lcom/urbanairship/featureflag/EvaluationOptions;", "controlOptions", "Lcom/urbanairship/featureflag/ControlOptions;", "(Ljava/lang/String;JJLjava/lang/String;Lcom/urbanairship/json/JsonMap;Lcom/urbanairship/audience/AudienceSelector;Lcom/urbanairship/featureflag/FeatureFlagCompoundAudience;Lcom/urbanairship/experiment/TimeCriteria;Lcom/urbanairship/featureflag/FeatureFlagPayload;Lcom/urbanairship/featureflag/EvaluationOptions;Lcom/urbanairship/featureflag/ControlOptions;)V", "getAudience", "()Lcom/urbanairship/audience/AudienceSelector;", "getCompoundAudienceSelector", "()Lcom/urbanairship/featureflag/FeatureFlagCompoundAudience;", "getControlOptions", "()Lcom/urbanairship/featureflag/ControlOptions;", "getCreated", "()J", "getEvaluationOptions", "()Lcom/urbanairship/featureflag/EvaluationOptions;", "getId", "()Ljava/lang/String;", "getLastUpdated", "getName", "getPayload", "()Lcom/urbanairship/featureflag/FeatureFlagPayload;", "getReportingContext", "()Lcom/urbanairship/json/JsonMap;", "getTimeCriteria", "()Lcom/urbanairship/experiment/TimeCriteria;", "component1", "component10", "component11", "component2", "component3", "component4", "component5", "component6", "component7", "component8", "component9", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "hashCode", "", "toString", "Companion", "urbanairship-feature-flag_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 public final /* data */ class FeatureFlagInfo {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -151,7 +149,7 @@ public final /* data */ class FeatureFlagInfo {
 
     @NotNull
     public String toString() {
-        return "FeatureFlagInfo(id=" + this.id + ", created=" + this.created + ", lastUpdated=" + this.lastUpdated + ", name=" + this.name + ", reportingContext=" + this.reportingContext + ", audience=" + this.audience + ", compoundAudienceSelector=" + this.compoundAudienceSelector + ", timeCriteria=" + this.timeCriteria + ", payload=" + this.payload + ", evaluationOptions=" + this.evaluationOptions + ", controlOptions=" + this.controlOptions + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+        return "FeatureFlagInfo(id=" + this.id + ", created=" + this.created + ", lastUpdated=" + this.lastUpdated + ", name=" + this.name + ", reportingContext=" + this.reportingContext + ", audience=" + this.audience + ", compoundAudienceSelector=" + this.compoundAudienceSelector + ", timeCriteria=" + this.timeCriteria + ", payload=" + this.payload + ", evaluationOptions=" + this.evaluationOptions + ", controlOptions=" + this.controlOptions + ')';
     }
 
     public FeatureFlagInfo(@NotNull String id, long j, long j2, @NotNull String name, @NotNull JsonMap reportingContext, @Nullable AudienceSelector audienceSelector, @Nullable FeatureFlagCompoundAudience featureFlagCompoundAudience, @Nullable TimeCriteria timeCriteria, @NotNull FeatureFlagPayload payload, @Nullable EvaluationOptions evaluationOptions, @Nullable ControlOptions controlOptions) {
@@ -173,7 +171,7 @@ public final /* data */ class FeatureFlagInfo {
     }
 
     public /* synthetic */ FeatureFlagInfo(String str, long j, long j2, String str2, JsonMap jsonMap, AudienceSelector audienceSelector, FeatureFlagCompoundAudience featureFlagCompoundAudience, TimeCriteria timeCriteria, FeatureFlagPayload featureFlagPayload, EvaluationOptions evaluationOptions, ControlOptions controlOptions, int i, DefaultConstructorMarker defaultConstructorMarker) {
-        this(str, j, j2, str2, jsonMap, (i & 32) != 0 ? null : audienceSelector, (i & 64) != 0 ? null : featureFlagCompoundAudience, (i & 128) != 0 ? null : timeCriteria, featureFlagPayload, (i & 512) != 0 ? null : evaluationOptions, (i & 1024) != 0 ? null : controlOptions);
+        this(str, j, j2, str2, jsonMap, (i & 32) != 0 ? null : audienceSelector, (i & 64) != 0 ? null : featureFlagCompoundAudience, (i & 128) != 0 ? null : timeCriteria, featureFlagPayload, (i & ConstantsKt.MINIMUM_BLOCK_SIZE) != 0 ? null : evaluationOptions, (i & 1024) != 0 ? null : controlOptions);
     }
 
     @NotNull
@@ -229,11 +227,11 @@ public final /* data */ class FeatureFlagInfo {
         return this.controlOptions;
     }
 
-    @Metadata(m1835d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u000f\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0080\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0017\u0010\u0013\u001a\u0004\u0018\u00010\u00142\u0006\u0010\u0015\u001a\u00020\u0016H\u0000¢\u0006\u0002\b\u0017R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0018"}, m1836d2 = {"Lcom/urbanairship/featureflag/FeatureFlagInfo$Companion;", "", "()V", "KEY_AUDIENCE_SELECTOR", "", "KEY_COMPOUND_AUDIENCE_SELECTOR", "KEY_CONTROL_OPTIONS", "KEY_CREATED", "KEY_DEFERRED", "KEY_EVALUATION_OPTIONS", "KEY_ID", "KEY_LAST_UPDATED", "KEY_NAME", "KEY_PAYLOAD", "KEY_REPORTING_METADATA", "KEY_TIME_CRITERIA", "KEY_TYPE", "KEY_URL", "KEY_VARIABLES", "fromJson", "Lcom/urbanairship/featureflag/FeatureFlagInfo;", "json", "Lcom/urbanairship/json/JsonMap;", "fromJson$urbanairship_feature_flag_release", "urbanairship-feature-flag_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u000f\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0080\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0017\u0010\u0013\u001a\u0004\u0018\u00010\u00142\u0006\u0010\u0015\u001a\u00020\u0016H\u0000¢\u0006\u0002\b\u0017R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0018"}, d2 = {"Lcom/urbanairship/featureflag/FeatureFlagInfo$Companion;", "", "()V", "KEY_AUDIENCE_SELECTOR", "", "KEY_COMPOUND_AUDIENCE_SELECTOR", "KEY_CONTROL_OPTIONS", "KEY_CREATED", "KEY_DEFERRED", "KEY_EVALUATION_OPTIONS", "KEY_ID", "KEY_LAST_UPDATED", "KEY_NAME", "KEY_PAYLOAD", "KEY_REPORTING_METADATA", "KEY_TIME_CRITERIA", "KEY_TYPE", "KEY_URL", "KEY_VARIABLES", "fromJson", "Lcom/urbanairship/featureflag/FeatureFlagInfo;", "json", "Lcom/urbanairship/json/JsonMap;", "fromJson$urbanairship_feature_flag_release", "urbanairship-feature-flag_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     @SourceDebugExtension({"SMAP\nFeatureFlagInfo.kt\nKotlin\n*S Kotlin\n*F\n+ 1 FeatureFlagInfo.kt\ncom/urbanairship/featureflag/FeatureFlagInfo$Companion\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 3 JsonExtensions.kt\ncom/urbanairship/json/JsonExtensionsKt\n+ 4 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,401:1\n1#2:402\n44#3,15:403\n44#3,15:420\n79#3,16:435\n44#3,15:451\n44#3,15:466\n44#3,15:481\n44#3,15:496\n288#4,2:418\n*S KotlinDebug\n*F\n+ 1 FeatureFlagInfo.kt\ncom/urbanairship/featureflag/FeatureFlagInfo$Companion\n*L\n240#1:403,15\n249#1:420,15\n255#1:435,16\n263#1:451,15\n264#1:466,15\n265#1:481,15\n266#1:496,15\n241#1:418,2\n*E\n"})
     public static final class Companion {
 
-        @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
         public /* synthetic */ class WhenMappings {
             public static final /* synthetic */ int[] $EnumSwitchMapping$0;
 
@@ -359,12 +357,12 @@ public final /* data */ class FeatureFlagInfo {
                 JsonMap jsonMapOptMap3 = json.require("flag").optMap();
                 Intrinsics.checkNotNullExpressionValue(jsonMapOptMap3, "optMap(...)");
                 JsonValue jsonValue5 = jsonMapOptMap3.get("audience_selector");
-                AudienceSelector audienceSelectorFromJson = jsonValue5 != null ? AudienceSelector.INSTANCE.fromJson(jsonValue5) : null;
+                AudienceSelector audienceSelectorFromJson = jsonValue5 != null ? AudienceSelector.Companion.fromJson(jsonValue5) : null;
                 JsonValue jsonValue6 = jsonMapOptMap3.get("compound_audience");
                 FeatureFlagCompoundAudience featureFlagCompoundAudienceFromJson = jsonValue6 != null ? FeatureFlagCompoundAudience.INSTANCE.fromJson(jsonValue6) : null;
                 JsonValue jsonValue7 = jsonMapOptMap3.get("type");
                 if (jsonValue7 == null) {
-                    throw new JsonException("Missing required field: 'type" + CoreConstants.SINGLE_QUOTE_CHAR);
+                    throw new JsonException("Missing required field: 'type'");
                 }
                 KClass orCreateKotlinClass3 = Reflection.getOrCreateKotlinClass(String.class);
                 if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(String.class))) {
@@ -382,15 +380,15 @@ public final /* data */ class FeatureFlagInfo {
                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                     strOptString = (String) Long.valueOf(jsonValue7.getLong(0L));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                    strOptString = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue7.getLong(0L)));
+                    strOptString = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue7.getLong(0L)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                    strOptString = (String) Double.valueOf(jsonValue7.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                    strOptString = (String) Double.valueOf(jsonValue7.getDouble(0.0d));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                    strOptString = (String) Float.valueOf(jsonValue7.getFloat(BitmapDescriptorFactory.HUE_RED));
+                    strOptString = (String) Float.valueOf(jsonValue7.getFloat(0.0f));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.class))) {
                     strOptString = (String) Integer.valueOf(jsonValue7.getInt(0));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                    strOptString = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue7.getInt(0)));
+                    strOptString = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue7.getInt(0)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                     Object objOptList2 = jsonValue7.optList();
                     if (objOptList2 == null) {
@@ -405,7 +403,7 @@ public final /* data */ class FeatureFlagInfo {
                     strOptString = (String) objOptMap2;
                 } else {
                     if (!Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'type" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'type'");
                     }
                     Object jsonValue8 = jsonValue7.getJsonValue();
                     if (jsonValue8 == null) {
@@ -430,7 +428,7 @@ public final /* data */ class FeatureFlagInfo {
                     str = "' for field '";
                     JsonValue jsonValue9 = jsonMapOptMap3.get("deferred");
                     if (jsonValue9 == null) {
-                        throw new JsonException("Missing required field: 'deferred" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Missing required field: 'deferred'");
                     }
                     KClass orCreateKotlinClass4 = Reflection.getOrCreateKotlinClass(JsonMap.class);
                     if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(String.class))) {
@@ -450,15 +448,15 @@ public final /* data */ class FeatureFlagInfo {
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                         jsonMapOptMap = (JsonMap) Long.valueOf(jsonValue9.getLong(0L));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                        jsonMapOptMap = (JsonMap) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue9.getLong(0L)));
+                        jsonMapOptMap = (JsonMap) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue9.getLong(0L)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        jsonMapOptMap = (JsonMap) Double.valueOf(jsonValue9.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        jsonMapOptMap = (JsonMap) Double.valueOf(jsonValue9.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                        jsonMapOptMap = (JsonMap) Float.valueOf(jsonValue9.getFloat(BitmapDescriptorFactory.HUE_RED));
+                        jsonMapOptMap = (JsonMap) Float.valueOf(jsonValue9.getFloat(0.0f));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.class))) {
                         jsonMapOptMap = (JsonMap) Integer.valueOf(jsonValue9.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                        jsonMapOptMap = (JsonMap) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue9.getInt(0)));
+                        jsonMapOptMap = (JsonMap) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue9.getInt(0)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                         JsonSerializable jsonSerializableOptList = jsonValue9.optList();
                         if (jsonSerializableOptList == null) {
@@ -472,7 +470,7 @@ public final /* data */ class FeatureFlagInfo {
                         }
                     } else {
                         if (!Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                            throw new JsonException("Invalid type '" + JsonMap.class.getSimpleName() + str + "deferred" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Invalid type '" + JsonMap.class.getSimpleName() + str + "deferred'");
                         }
                         JsonSerializable jsonValue10 = jsonValue9.getJsonValue();
                         if (jsonValue10 == null) {
@@ -482,7 +480,7 @@ public final /* data */ class FeatureFlagInfo {
                     }
                     JsonValue jsonValue11 = jsonMapOptMap.get("url");
                     if (jsonValue11 == null) {
-                        throw new JsonException("Missing required field: 'url" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Missing required field: 'url'");
                     }
                     KClass orCreateKotlinClass5 = Reflection.getOrCreateKotlinClass(String.class);
                     if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(String.class)) || Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
@@ -492,22 +490,22 @@ public final /* data */ class FeatureFlagInfo {
                     } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                         strOptString2 = (String) Long.valueOf(jsonValue11.getLong(0L));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                        strOptString2 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue11.getLong(0L)));
+                        strOptString2 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue11.getLong(0L)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        strOptString2 = (String) Double.valueOf(jsonValue11.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        strOptString2 = (String) Double.valueOf(jsonValue11.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                        strOptString2 = (String) Float.valueOf(jsonValue11.getFloat(BitmapDescriptorFactory.HUE_RED));
+                        strOptString2 = (String) Float.valueOf(jsonValue11.getFloat(0.0f));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Integer.class))) {
                         strOptString2 = (String) Integer.valueOf(jsonValue11.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                        strOptString2 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue11.getInt(0)));
+                        strOptString2 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue11.getInt(0)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                         strOptString2 = (String) jsonValue11.optList();
                     } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
                         strOptString2 = (String) jsonValue11.optMap();
                     } else {
                         if (!Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                            throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "url" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "url'");
                         }
                         strOptString2 = (String) jsonValue11.getJsonValue();
                     }
@@ -544,15 +542,15 @@ public final /* data */ class FeatureFlagInfo {
                         } else {
                             str = "' for field '";
                             if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                jsonMapOptMap2 = (JsonMap) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue12.getLong(0L)));
+                                jsonMapOptMap2 = (JsonMap) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue12.getLong(0L)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                jsonMapOptMap2 = (JsonMap) Double.valueOf(jsonValue12.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                jsonMapOptMap2 = (JsonMap) Double.valueOf(jsonValue12.getDouble(0.0d));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                jsonMapOptMap2 = (JsonMap) Float.valueOf(jsonValue12.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                jsonMapOptMap2 = (JsonMap) Float.valueOf(jsonValue12.getFloat(0.0f));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(Integer.class)) || Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(Integer.TYPE))) {
                                 jsonMapOptMap2 = (JsonMap) Integer.valueOf(jsonValue12.getInt(0));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                jsonMapOptMap2 = (JsonMap) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue12.getInt(0)));
+                                jsonMapOptMap2 = (JsonMap) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue12.getInt(0)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                 JsonSerializable jsonSerializableOptList2 = jsonValue12.optList();
                                 if (jsonSerializableOptList2 == null) {
@@ -566,7 +564,7 @@ public final /* data */ class FeatureFlagInfo {
                                 }
                             } else {
                                 if (!Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                    throw new JsonException("Invalid type '" + JsonMap.class.getSimpleName() + str + "variables" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                    throw new JsonException("Invalid type '" + JsonMap.class.getSimpleName() + str + "variables'");
                                 }
                                 JsonSerializable jsonValue13 = jsonValue12.getJsonValue();
                                 if (jsonValue13 == null) {
@@ -581,7 +579,7 @@ public final /* data */ class FeatureFlagInfo {
                 }
                 JsonValue jsonValue14 = json.get("flag_id");
                 if (jsonValue14 == null) {
-                    throw new JsonException("Missing required field: 'flag_id" + CoreConstants.SINGLE_QUOTE_CHAR);
+                    throw new JsonException("Missing required field: 'flag_id'");
                 }
                 KClass orCreateKotlinClass7 = Reflection.getOrCreateKotlinClass(String.class);
                 if (Intrinsics.areEqual(orCreateKotlinClass7, Reflection.getOrCreateKotlinClass(String.class))) {
@@ -599,15 +597,15 @@ public final /* data */ class FeatureFlagInfo {
                 } else if (Intrinsics.areEqual(orCreateKotlinClass7, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                     strOptString3 = (String) Long.valueOf(jsonValue14.getLong(0L));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass7, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                    strOptString3 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue14.getLong(0L)));
+                    strOptString3 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue14.getLong(0L)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass7, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                    strOptString3 = (String) Double.valueOf(jsonValue14.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                    strOptString3 = (String) Double.valueOf(jsonValue14.getDouble(0.0d));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass7, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                    strOptString3 = (String) Float.valueOf(jsonValue14.getFloat(BitmapDescriptorFactory.HUE_RED));
+                    strOptString3 = (String) Float.valueOf(jsonValue14.getFloat(0.0f));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass7, Reflection.getOrCreateKotlinClass(Integer.class))) {
                     strOptString3 = (String) Integer.valueOf(jsonValue14.getInt(0));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass7, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                    strOptString3 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue14.getInt(0)));
+                    strOptString3 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue14.getInt(0)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass7, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                     Object objOptList3 = jsonValue14.optList();
                     if (objOptList3 == null) {
@@ -622,7 +620,7 @@ public final /* data */ class FeatureFlagInfo {
                     strOptString3 = (String) objOptMap3;
                 } else {
                     if (!Intrinsics.areEqual(orCreateKotlinClass7, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "flag_id" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "flag_id'");
                     }
                     Object jsonValue15 = jsonValue14.getJsonValue();
                     if (jsonValue15 == null) {
@@ -632,7 +630,7 @@ public final /* data */ class FeatureFlagInfo {
                 }
                 JsonValue jsonValue16 = json.get("created");
                 if (jsonValue16 == null) {
-                    throw new JsonException("Missing required field: 'created" + CoreConstants.SINGLE_QUOTE_CHAR);
+                    throw new JsonException("Missing required field: 'created'");
                 }
                 KClass orCreateKotlinClass8 = Reflection.getOrCreateKotlinClass(String.class);
                 if (!Intrinsics.areEqual(orCreateKotlinClass8, Reflection.getOrCreateKotlinClass(String.class)) && !Intrinsics.areEqual(orCreateKotlinClass8, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
@@ -644,22 +642,22 @@ public final /* data */ class FeatureFlagInfo {
                     } else {
                         str2 = str;
                         if (Intrinsics.areEqual(orCreateKotlinClass8, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                            strOptString4 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue16.getLong(0L)));
+                            strOptString4 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue16.getLong(0L)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass8, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                            strOptString4 = (String) Double.valueOf(jsonValue16.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                            strOptString4 = (String) Double.valueOf(jsonValue16.getDouble(0.0d));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass8, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                            strOptString4 = (String) Float.valueOf(jsonValue16.getFloat(BitmapDescriptorFactory.HUE_RED));
+                            strOptString4 = (String) Float.valueOf(jsonValue16.getFloat(0.0f));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass8, Reflection.getOrCreateKotlinClass(Integer.class))) {
                             strOptString4 = (String) Integer.valueOf(jsonValue16.getInt(0));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass8, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                            strOptString4 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue16.getInt(0)));
+                            strOptString4 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue16.getInt(0)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass8, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                             strOptString4 = (String) jsonValue16.optList();
                         } else if (Intrinsics.areEqual(orCreateKotlinClass8, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
                             strOptString4 = (String) jsonValue16.optMap();
                         } else {
                             if (!Intrinsics.areEqual(orCreateKotlinClass8, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                throw new JsonException("Invalid type '" + String.class.getSimpleName() + str2 + "created" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException("Invalid type '" + String.class.getSimpleName() + str2 + "created'");
                             }
                             strOptString4 = (String) jsonValue16.getJsonValue();
                         }
@@ -667,7 +665,7 @@ public final /* data */ class FeatureFlagInfo {
                     iso8601 = DateUtils.parseIso8601(strOptString4);
                     jsonValue = json.get("last_updated");
                     if (jsonValue != null) {
-                        throw new JsonException("Missing required field: 'last_updated" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Missing required field: 'last_updated'");
                     }
                     orCreateKotlinClass = Reflection.getOrCreateKotlinClass(String.class);
                     if (!Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(String.class)) || Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
@@ -677,29 +675,29 @@ public final /* data */ class FeatureFlagInfo {
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                         strOptString5 = (String) Long.valueOf(jsonValue.getLong(0L));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                        strOptString5 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue.getLong(0L)));
+                        strOptString5 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue.getLong(0L)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        strOptString5 = (String) Double.valueOf(jsonValue.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        strOptString5 = (String) Double.valueOf(jsonValue.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                        strOptString5 = (String) Float.valueOf(jsonValue.getFloat(BitmapDescriptorFactory.HUE_RED));
+                        strOptString5 = (String) Float.valueOf(jsonValue.getFloat(0.0f));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
                         strOptString5 = (String) Integer.valueOf(jsonValue.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                        strOptString5 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue.getInt(0)));
+                        strOptString5 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue.getInt(0)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                         strOptString5 = (String) jsonValue.optList();
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
                         strOptString5 = (String) jsonValue.optMap();
                     } else {
                         if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                            throw new JsonException("Invalid type '" + String.class.getSimpleName() + str2 + "last_updated" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Invalid type '" + String.class.getSimpleName() + str2 + "last_updated'");
                         }
                         strOptString5 = (String) jsonValue.getJsonValue();
                     }
                     iso8602 = DateUtils.parseIso8601(strOptString5);
                     jsonValue2 = jsonMapOptMap3.get("name");
                     if (jsonValue2 != null) {
-                        throw new JsonException("Missing required field: 'name" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Missing required field: 'name'");
                     }
                     orCreateKotlinClass2 = Reflection.getOrCreateKotlinClass(String.class);
                     if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(String.class))) {
@@ -717,15 +715,15 @@ public final /* data */ class FeatureFlagInfo {
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                         strOptString6 = (String) Long.valueOf(jsonValue2.getLong(0L));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                        strOptString6 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue2.getLong(0L)));
+                        strOptString6 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue2.getLong(0L)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        strOptString6 = (String) Double.valueOf(jsonValue2.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        strOptString6 = (String) Double.valueOf(jsonValue2.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                        strOptString6 = (String) Float.valueOf(jsonValue2.getFloat(BitmapDescriptorFactory.HUE_RED));
+                        strOptString6 = (String) Float.valueOf(jsonValue2.getFloat(0.0f));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class))) {
                         strOptString6 = (String) Integer.valueOf(jsonValue2.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                        strOptString6 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue2.getInt(0)));
+                        strOptString6 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue2.getInt(0)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                         objOptList = jsonValue2.optList();
                         if (objOptList != null) {
@@ -740,7 +738,7 @@ public final /* data */ class FeatureFlagInfo {
                         strOptString6 = (String) objOptMap;
                     } else {
                         if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                            throw new JsonException("Invalid type '" + String.class.getSimpleName() + str2 + "name" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Invalid type '" + String.class.getSimpleName() + str2 + "name'");
                         }
                         jsonValue3 = jsonValue2.getJsonValue();
                         if (jsonValue3 != null) {
@@ -776,7 +774,7 @@ public final /* data */ class FeatureFlagInfo {
                 iso8601 = DateUtils.parseIso8601(strOptString4);
                 jsonValue = json.get("last_updated");
                 if (jsonValue != null) {
-                    throw new JsonException("Missing required field: 'last_updated" + CoreConstants.SINGLE_QUOTE_CHAR);
+                    throw new JsonException("Missing required field: 'last_updated'");
                 }
                 orCreateKotlinClass = Reflection.getOrCreateKotlinClass(String.class);
                 if (!Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(String.class))) {
@@ -786,29 +784,29 @@ public final /* data */ class FeatureFlagInfo {
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                     strOptString5 = (String) Long.valueOf(jsonValue.getLong(0L));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                    strOptString5 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue.getLong(0L)));
+                    strOptString5 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue.getLong(0L)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                    strOptString5 = (String) Double.valueOf(jsonValue.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                    strOptString5 = (String) Double.valueOf(jsonValue.getDouble(0.0d));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                    strOptString5 = (String) Float.valueOf(jsonValue.getFloat(BitmapDescriptorFactory.HUE_RED));
+                    strOptString5 = (String) Float.valueOf(jsonValue.getFloat(0.0f));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
                     strOptString5 = (String) Integer.valueOf(jsonValue.getInt(0));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                    strOptString5 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue.getInt(0)));
+                    strOptString5 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue.getInt(0)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                     strOptString5 = (String) jsonValue.optList();
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
                     strOptString5 = (String) jsonValue.optMap();
                 } else {
                     if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + str2 + "last_updated" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + str2 + "last_updated'");
                     }
                     strOptString5 = (String) jsonValue.getJsonValue();
                 }
                 iso8602 = DateUtils.parseIso8601(strOptString5);
                 jsonValue2 = jsonMapOptMap3.get("name");
                 if (jsonValue2 != null) {
-                    throw new JsonException("Missing required field: 'name" + CoreConstants.SINGLE_QUOTE_CHAR);
+                    throw new JsonException("Missing required field: 'name'");
                 }
                 orCreateKotlinClass2 = Reflection.getOrCreateKotlinClass(String.class);
                 if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(String.class))) {
@@ -826,15 +824,15 @@ public final /* data */ class FeatureFlagInfo {
                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                     strOptString6 = (String) Long.valueOf(jsonValue2.getLong(0L));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                    strOptString6 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue2.getLong(0L)));
+                    strOptString6 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue2.getLong(0L)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                    strOptString6 = (String) Double.valueOf(jsonValue2.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                    strOptString6 = (String) Double.valueOf(jsonValue2.getDouble(0.0d));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                    strOptString6 = (String) Float.valueOf(jsonValue2.getFloat(BitmapDescriptorFactory.HUE_RED));
+                    strOptString6 = (String) Float.valueOf(jsonValue2.getFloat(0.0f));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class))) {
                     strOptString6 = (String) Integer.valueOf(jsonValue2.getInt(0));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                    strOptString6 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue2.getInt(0)));
+                    strOptString6 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue2.getInt(0)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                     objOptList = jsonValue2.optList();
                     if (objOptList != null) {
@@ -849,7 +847,7 @@ public final /* data */ class FeatureFlagInfo {
                     strOptString6 = (String) objOptMap;
                 } else {
                     if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + str2 + "name" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + str2 + "name'");
                     }
                     jsonValue3 = jsonValue2.getJsonValue();
                     if (jsonValue3 != null) {
@@ -880,7 +878,7 @@ public final /* data */ class FeatureFlagInfo {
                 }
                 return new FeatureFlagInfo(strOptString3, iso8601, iso8602, str4, jsonMapOptMap5, audienceSelectorFromJson, featureFlagCompoundAudienceFromJson, timeCriteriaFromJson, deferredPayload, evaluationOptionsFromJson, controlOptionsFromJson);
             } catch (JsonException unused) {
-                UALog.e$default(null, new Function0() { // from class: com.urbanairship.featureflag.FeatureFlagInfo$Companion$fromJson$4
+                UALog.e$default((Throwable) null, new Function0() { // from class: com.urbanairship.featureflag.FeatureFlagInfo$Companion$fromJson$4
                     {
                         super(0);
                     }
@@ -889,10 +887,10 @@ public final /* data */ class FeatureFlagInfo {
                     public final String invoke() {
                         return "failed to parse FeatureFlagInfo from json " + json;
                     }
-                }, 1, null);
+                }, 1, (Object) null);
                 return null;
             } catch (ParseException unused2) {
-                UALog.e$default(null, new Function0() { // from class: com.urbanairship.featureflag.FeatureFlagInfo$Companion$fromJson$5
+                UALog.e$default((Throwable) null, new Function0() { // from class: com.urbanairship.featureflag.FeatureFlagInfo$Companion$fromJson$5
                     {
                         super(0);
                     }
@@ -901,7 +899,7 @@ public final /* data */ class FeatureFlagInfo {
                     public final String invoke() {
                         return "failed to parse FeatureFlagInfo from json " + json;
                     }
-                }, 1, null);
+                }, 1, (Object) null);
                 return null;
             }
         }

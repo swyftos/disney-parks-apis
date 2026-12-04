@@ -12,7 +12,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class CamcorderProfileResolutionQuirk implements Quirk {
     private final StreamConfigurationMapCompat mStreamConfigurationMapCompat;
     private List mSupportedResolutions = null;
@@ -37,7 +37,7 @@ public class CamcorderProfileResolutionQuirk implements Quirk {
                 listEmptyList = Collections.emptyList();
             }
             this.mSupportedResolutions = listEmptyList;
-            Logger.m28d("CamcorderProfileResolutionQuirk", "mSupportedResolutions = " + this.mSupportedResolutions);
+            Logger.d("CamcorderProfileResolutionQuirk", "mSupportedResolutions = " + this.mSupportedResolutions);
         }
         return new ArrayList(this.mSupportedResolutions);
     }

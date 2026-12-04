@@ -6,7 +6,7 @@ import com.amazonaws.logging.Log;
 import com.amazonaws.logging.LogFactory;
 import java.util.UUID;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class CognitoPinpointSharedContext {
     private static final Log LOGGER = LogFactory.getLog(CognitoPinpointSharedContext.class);
 

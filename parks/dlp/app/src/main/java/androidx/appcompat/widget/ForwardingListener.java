@@ -7,9 +7,8 @@ import android.view.ViewConfiguration;
 import android.view.ViewParent;
 import androidx.annotation.RestrictTo;
 import androidx.appcompat.view.menu.ShowableListMenu;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP_PREFIX})
 public abstract class ForwardingListener implements View.OnTouchListener, View.OnAttachStateChangeListener {
     private int mActivePointerId;
@@ -48,7 +47,7 @@ public abstract class ForwardingListener implements View.OnTouchListener, View.O
             z = onTouchObserved(motionEvent) && onForwardingStarted();
             if (z) {
                 long jUptimeMillis = SystemClock.uptimeMillis();
-                MotionEvent motionEventObtain = MotionEvent.obtain(jUptimeMillis, jUptimeMillis, 3, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, 0);
+                MotionEvent motionEventObtain = MotionEvent.obtain(jUptimeMillis, jUptimeMillis, 3, 0.0f, 0.0f, 0);
                 this.mSrc.onTouchEvent(motionEventObtain);
                 motionEventObtain.recycle();
             }
@@ -134,7 +133,7 @@ public abstract class ForwardingListener implements View.OnTouchListener, View.O
         if (view.isEnabled() && !view.isLongClickable() && onForwardingStarted()) {
             view.getParent().requestDisallowInterceptTouchEvent(true);
             long jUptimeMillis = SystemClock.uptimeMillis();
-            MotionEvent motionEventObtain = MotionEvent.obtain(jUptimeMillis, jUptimeMillis, 3, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, 0);
+            MotionEvent motionEventObtain = MotionEvent.obtain(jUptimeMillis, jUptimeMillis, 3, 0.0f, 0.0f, 0);
             view.onTouchEvent(motionEventObtain);
             motionEventObtain.recycle();
             this.mForwarding = true;

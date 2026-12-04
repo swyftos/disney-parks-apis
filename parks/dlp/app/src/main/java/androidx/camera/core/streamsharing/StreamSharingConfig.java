@@ -9,7 +9,7 @@ import androidx.camera.core.impl.UseCaseConfigFactory;
 import androidx.camera.core.internal.ThreadConfig;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class StreamSharingConfig implements UseCaseConfig<StreamSharing>, ImageOutputConfig, ThreadConfig {
     static final Config.Option OPTION_CAPTURE_TYPES = Config.Option.create("camerax.core.streamSharing.captureTypes", List.class);
     private final OptionsBundle mConfig;

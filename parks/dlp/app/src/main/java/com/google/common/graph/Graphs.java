@@ -16,7 +16,7 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @Beta
 public final class Graphs extends GraphsBridgeMethods {
 
@@ -167,9 +167,9 @@ public final class Graphs extends GraphsBridgeMethods {
             return delegate().predecessors(obj);
         }
 
-        /* JADX INFO: renamed from: com.google.common.graph.Graphs$TransposedGraph$1 */
-        class C40211 extends IncidentEdgeSet {
-            C40211(BaseGraph baseGraph, Object obj) {
+        /* JADX INFO: renamed from: com.google.common.graph.Graphs$TransposedGraph$1, reason: invalid class name */
+        class AnonymousClass1 extends IncidentEdgeSet {
+            AnonymousClass1(BaseGraph baseGraph, Object obj) {
                 super(baseGraph, obj);
             }
 
@@ -185,13 +185,13 @@ public final class Graphs extends GraphsBridgeMethods {
 
             /* JADX INFO: Access modifiers changed from: private */
             public /* synthetic */ EndpointPair lambda$iterator$0(EndpointPair endpointPair) {
-                return EndpointPair.m1629of(TransposedGraph.this.delegate(), endpointPair.nodeV(), endpointPair.nodeU());
+                return EndpointPair.of(TransposedGraph.this.delegate(), endpointPair.nodeV(), endpointPair.nodeU());
             }
         }
 
         @Override // com.google.common.graph.ForwardingGraph, com.google.common.graph.AbstractGraph, com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
         public Set incidentEdges(Object obj) {
-            return new C40211(this, obj);
+            return new AnonymousClass1(this, obj);
         }
 
         @Override // com.google.common.graph.ForwardingGraph, com.google.common.graph.AbstractGraph, com.google.common.graph.AbstractBaseGraph, com.google.common.graph.BaseGraph
@@ -313,7 +313,7 @@ public final class Graphs extends GraphsBridgeMethods {
         @Override // com.google.common.graph.Network
         public EndpointPair incidentNodes(Object obj) {
             EndpointPair endpointPairIncidentNodes = delegate().incidentNodes(obj);
-            return EndpointPair.m1630of(this.network, endpointPairIncidentNodes.nodeV(), endpointPairIncidentNodes.nodeU());
+            return EndpointPair.of(this.network, endpointPairIncidentNodes.nodeV(), endpointPairIncidentNodes.nodeU());
         }
 
         @Override // com.google.common.graph.AbstractNetwork, com.google.common.graph.Network

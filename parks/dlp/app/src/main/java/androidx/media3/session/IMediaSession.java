@@ -10,7 +10,7 @@ import android.os.RemoteException;
 import android.view.Surface;
 import androidx.media3.common.PlaybackException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public interface IMediaSession extends IInterface {
     public static final String DESCRIPTOR = "androidx.media3.session.IMediaSession";
 

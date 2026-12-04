@@ -1,7 +1,5 @@
 package org.bouncycastle.jcajce.provider.asymmetric.util;
 
-import com.amazonaws.services.p017s3.internal.Constants;
-import com.amazonaws.services.p017s3.internal.crypto.JceEncryptionConstants;
 import java.security.NoSuchAlgorithmException;
 import java.util.HashMap;
 import java.util.Hashtable;
@@ -12,6 +10,7 @@ import javax.crypto.ShortBufferException;
 import javax.crypto.spec.SecretKeySpec;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.asn1.cryptopro.CryptoProObjectIdentifiers;
+import org.bouncycastle.asn1.eac.CertificateHolderAuthorization;
 import org.bouncycastle.asn1.gnu.GNUObjectIdentifiers;
 import org.bouncycastle.asn1.kisa.KISAObjectIdentifiers;
 import org.bouncycastle.asn1.misc.MiscObjectIdentifiers;
@@ -29,7 +28,7 @@ import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.Integers;
 import org.bouncycastle.util.Strings;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class BaseAgreementSpi extends KeyAgreementSpi {
     private static final Map defaultOids;
     private static final Hashtable des;
@@ -53,12 +52,12 @@ public abstract class BaseAgreementSpi extends KeyAgreementSpi {
         des = hashtable2;
         Integer numValueOf = Integers.valueOf(64);
         Integer numValueOf2 = Integers.valueOf(128);
-        Integer numValueOf3 = Integers.valueOf(192);
+        Integer numValueOf3 = Integers.valueOf(CertificateHolderAuthorization.CVCA);
         Integer numValueOf4 = Integers.valueOf(256);
         map2.put("DES", numValueOf);
         map2.put("DESEDE", numValueOf3);
         map2.put("BLOWFISH", numValueOf2);
-        map2.put(JceEncryptionConstants.SYMMETRIC_KEY_ALGORITHM, numValueOf4);
+        map2.put("AES", numValueOf4);
         map2.put(NISTObjectIdentifiers.id_aes128_ECB.getId(), numValueOf2);
         map2.put(NISTObjectIdentifiers.id_aes192_ECB.getId(), numValueOf3);
         map2.put(NISTObjectIdentifiers.id_aes256_ECB.getId(), numValueOf4);
@@ -110,7 +109,7 @@ public abstract class BaseAgreementSpi extends KeyAgreementSpi {
         ASN1ObjectIdentifier aSN1ObjectIdentifier15 = PKCSObjectIdentifiers.id_hmacWithSHA512;
         map2.put(aSN1ObjectIdentifier15.getId(), Integers.valueOf(512));
         map.put("DESEDE", aSN1ObjectIdentifier9);
-        map.put(JceEncryptionConstants.SYMMETRIC_KEY_ALGORITHM, aSN1ObjectIdentifier);
+        map.put("AES", aSN1ObjectIdentifier);
         ASN1ObjectIdentifier aSN1ObjectIdentifier16 = NTTObjectIdentifiers.id_camellia256_cbc;
         map.put("CAMELLIA", aSN1ObjectIdentifier16);
         ASN1ObjectIdentifier aSN1ObjectIdentifier17 = KISAObjectIdentifiers.id_seedCBC;
@@ -130,7 +129,7 @@ public abstract class BaseAgreementSpi extends KeyAgreementSpi {
         map3.put(aSN1ObjectIdentifier9.getId(), "DESede");
         map3.put(aSN1ObjectIdentifier8.getId(), "DESede");
         map3.put(PKCSObjectIdentifiers.id_alg_CMSRC2wrap.getId(), "RC2");
-        map3.put(aSN1ObjectIdentifier12.getId(), Constants.HMAC_SHA1_ALGORITHM);
+        map3.put(aSN1ObjectIdentifier12.getId(), "HmacSHA1");
         map3.put(PKCSObjectIdentifiers.id_hmacWithSHA224.getId(), "HmacSHA224");
         map3.put(aSN1ObjectIdentifier13.getId(), "HmacSHA256");
         map3.put(aSN1ObjectIdentifier14.getId(), "HmacSHA384");
@@ -145,11 +144,11 @@ public abstract class BaseAgreementSpi extends KeyAgreementSpi {
         map3.put(aSN1ObjectIdentifier17.getId(), "SEED");
         map3.put(KISAObjectIdentifiers.id_seedMAC.getId(), "SEED");
         map3.put(aSN1ObjectIdentifier11.getId(), "GOST28147");
-        map3.put(aSN1ObjectIdentifier2.getId(), JceEncryptionConstants.SYMMETRIC_KEY_ALGORITHM);
-        map3.put(aSN1ObjectIdentifier3.getId(), JceEncryptionConstants.SYMMETRIC_KEY_ALGORITHM);
-        map3.put(aSN1ObjectIdentifier3.getId(), JceEncryptionConstants.SYMMETRIC_KEY_ALGORITHM);
+        map3.put(aSN1ObjectIdentifier2.getId(), "AES");
+        map3.put(aSN1ObjectIdentifier3.getId(), "AES");
+        map3.put(aSN1ObjectIdentifier3.getId(), "AES");
         hashtable.put("DESEDE", aSN1ObjectIdentifier9);
-        hashtable.put(JceEncryptionConstants.SYMMETRIC_KEY_ALGORITHM, aSN1ObjectIdentifier);
+        hashtable.put("AES", aSN1ObjectIdentifier);
         hashtable.put("DES", aSN1ObjectIdentifier10);
         hashtable2.put("DES", "DES");
         hashtable2.put("DESEDE", "DES");
@@ -168,7 +167,7 @@ public abstract class BaseAgreementSpi extends KeyAgreementSpi {
             return str.substring(0, str.indexOf(91));
         }
         if (str.startsWith(NISTObjectIdentifiers.aes.getId())) {
-            return JceEncryptionConstants.SYMMETRIC_KEY_ALGORITHM;
+            return "AES";
         }
         if (str.startsWith(GNUObjectIdentifiers.Serpent.getId())) {
             return "Serpent";

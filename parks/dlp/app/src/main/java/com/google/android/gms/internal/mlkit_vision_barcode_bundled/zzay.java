@@ -8,7 +8,7 @@ import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "BarcodeParcelCreator")
 public final class zzay extends AbstractSafeParcelable {
     public static final Parcelable.Creator<zzay> CREATOR = new zzaz();
@@ -29,7 +29,7 @@ public final class zzay extends AbstractSafeParcelable {
     private final zzaq zzo;
 
     @SafeParcelable.Constructor
-    public zzay(@SafeParcelable.Param(m1452id = 1) int i, @Nullable @SafeParcelable.Param(m1452id = 2) String str, @Nullable @SafeParcelable.Param(m1452id = 3) String str2, @Nullable @SafeParcelable.Param(m1452id = 4) byte[] bArr, @Nullable @SafeParcelable.Param(m1452id = 5) Point[] pointArr, @SafeParcelable.Param(m1452id = 6) int i2, @Nullable @SafeParcelable.Param(m1452id = 7) zzar zzarVar, @Nullable @SafeParcelable.Param(m1452id = 8) zzau zzauVar, @Nullable @SafeParcelable.Param(m1452id = 9) zzav zzavVar, @Nullable @SafeParcelable.Param(m1452id = 10) zzax zzaxVar, @Nullable @SafeParcelable.Param(m1452id = 11) zzaw zzawVar, @Nullable @SafeParcelable.Param(m1452id = 12) zzas zzasVar, @Nullable @SafeParcelable.Param(m1452id = 13) zzao zzaoVar, @Nullable @SafeParcelable.Param(m1452id = 14) zzap zzapVar, @Nullable @SafeParcelable.Param(m1452id = 15) zzaq zzaqVar) {
+    public zzay(@SafeParcelable.Param(id = 1) int i, @Nullable @SafeParcelable.Param(id = 2) String str, @Nullable @SafeParcelable.Param(id = 3) String str2, @Nullable @SafeParcelable.Param(id = 4) byte[] bArr, @Nullable @SafeParcelable.Param(id = 5) Point[] pointArr, @SafeParcelable.Param(id = 6) int i2, @Nullable @SafeParcelable.Param(id = 7) zzar zzarVar, @Nullable @SafeParcelable.Param(id = 8) zzau zzauVar, @Nullable @SafeParcelable.Param(id = 9) zzav zzavVar, @Nullable @SafeParcelable.Param(id = 10) zzax zzaxVar, @Nullable @SafeParcelable.Param(id = 11) zzaw zzawVar, @Nullable @SafeParcelable.Param(id = 12) zzas zzasVar, @Nullable @SafeParcelable.Param(id = 13) zzao zzaoVar, @Nullable @SafeParcelable.Param(id = 14) zzap zzapVar, @Nullable @SafeParcelable.Param(id = 15) zzaq zzaqVar) {
         this.zza = i;
         this.zzb = str;
         this.zzc = str2;

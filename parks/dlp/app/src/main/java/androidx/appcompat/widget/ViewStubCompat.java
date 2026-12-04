@@ -15,7 +15,7 @@ import androidx.annotation.RestrictTo;
 import androidx.appcompat.R;
 import java.lang.ref.WeakReference;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP_PREFIX})
 public final class ViewStubCompat extends View {
     private OnInflateListener mInflateListener;

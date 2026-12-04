@@ -1,6 +1,6 @@
 package com.amazonaws.mobileconnectors.cognitoidentityprovider.util;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class CognitoServiceConstants {
     public static final String AUTH_PARAM_CHALLENGE_NAME = "CHALLENGE_NAME";
     public static final String AUTH_PARAM_DEVICE_KEY = "DEVICE_KEY";

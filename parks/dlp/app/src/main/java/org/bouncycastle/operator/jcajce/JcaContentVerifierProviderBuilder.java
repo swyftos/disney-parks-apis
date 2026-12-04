@@ -19,7 +19,7 @@ import org.bouncycastle.asn1.x509.SubjectPublicKeyInfo;
 import org.bouncycastle.cert.X509CertificateHolder;
 import org.bouncycastle.cert.jcajce.JcaX509CertificateHolder;
 import org.bouncycastle.jcajce.CompositePublicKey;
-import org.bouncycastle.jcajce.p179io.OutputStreamFactory;
+import org.bouncycastle.jcajce.io.OutputStreamFactory;
 import org.bouncycastle.jcajce.util.DefaultJcaJceHelper;
 import org.bouncycastle.jcajce.util.NamedJcaJceHelper;
 import org.bouncycastle.jcajce.util.ProviderJcaJceHelper;
@@ -28,9 +28,9 @@ import org.bouncycastle.operator.ContentVerifierProvider;
 import org.bouncycastle.operator.OperatorCreationException;
 import org.bouncycastle.operator.RawContentVerifier;
 import org.bouncycastle.operator.RuntimeOperatorException;
-import org.bouncycastle.util.p190io.TeeOutputStream;
+import org.bouncycastle.util.io.TeeOutputStream;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class JcaContentVerifierProviderBuilder {
     private OperatorHelper helper = new OperatorHelper(new DefaultJcaJceHelper());
 
@@ -119,15 +119,15 @@ public class JcaContentVerifierProviderBuilder {
                     } catch (Exception unused) {
                     }
                     return zVerify;
-                } catch (SignatureException e) {
-                    throw new RuntimeOperatorException("exception obtaining raw signature: " + e.getMessage(), e);
+                } catch (Throwable th) {
+                    try {
+                        this.rawSignature.verify(bArr2);
+                    } catch (Exception unused2) {
+                    }
+                    throw th;
                 }
-            } catch (Throwable th) {
-                try {
-                    this.rawSignature.verify(bArr2);
-                } catch (Exception unused2) {
-                }
-                throw th;
+            } catch (SignatureException e) {
+                throw new RuntimeOperatorException("exception obtaining raw signature: " + e.getMessage(), e);
             }
         }
     }

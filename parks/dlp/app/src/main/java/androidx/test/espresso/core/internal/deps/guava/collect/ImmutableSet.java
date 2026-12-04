@@ -5,7 +5,7 @@ import java.io.Serializable;
 import java.util.Arrays;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class ImmutableSet<E> extends ImmutableCollection<E> implements Set<E> {
     private transient ImmutableList asList;
 
@@ -45,13 +45,12 @@ public abstract class ImmutableSet<E> extends ImmutableCollection<E> implements 
     public static <E> ImmutableSet<E> copyOf(E[] eArr) {
         int length = eArr.length;
         if (length != 0) {
-            return length != 1 ? construct(eArr.length, (Object[]) eArr.clone()) : m394of((Object) eArr[0]);
+            return length != 1 ? construct(eArr.length, (Object[]) eArr.clone()) : of((Object) eArr[0]);
         }
-        return m393of();
+        return of();
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableSet<E> m393of() {
+    public static <E> ImmutableSet<E> of() {
         return RegularImmutableSet.EMPTY;
     }
 
@@ -91,8 +90,7 @@ public abstract class ImmutableSet<E> extends ImmutableCollection<E> implements 
         return new SerializedForm(toArray());
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableSet<E> m394of(E e) {
+    public static <E> ImmutableSet<E> of(E e) {
         return new SingletonImmutableSet(e);
     }
 
@@ -110,10 +108,10 @@ public abstract class ImmutableSet<E> extends ImmutableCollection<E> implements 
     /* JADX INFO: Access modifiers changed from: private */
     public static ImmutableSet construct(int i, Object... objArr) {
         if (i == 0) {
-            return m393of();
+            return of();
         }
         if (i == 1) {
-            return m394of(objArr[0]);
+            return of(objArr[0]);
         }
         int iChooseTableSize = chooseTableSize(i);
         Object[] objArr2 = new Object[iChooseTableSize];
@@ -198,10 +196,10 @@ public abstract class ImmutableSet<E> extends ImmutableCollection<E> implements 
             ImmutableSet<E> immutableSetConstruct;
             int i = this.size;
             if (i == 0) {
-                return ImmutableSet.m393of();
+                return ImmutableSet.of();
             }
             if (i == 1) {
-                return ImmutableSet.m394of(this.contents[0]);
+                return ImmutableSet.of(this.contents[0]);
             }
             if (this.hashTable == null || ImmutableSet.chooseTableSize(i) != this.hashTable.length) {
                 immutableSetConstruct = ImmutableSet.construct(this.size, this.contents);

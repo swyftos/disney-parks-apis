@@ -2,7 +2,7 @@ package com.fasterxml.jackson.core;
 
 import java.io.Serializable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class Version implements Comparable<Version>, Serializable {
     private static final Version UNKNOWN_VERSION = new Version(0, 0, 0, null, null, null);
     private static final long serialVersionUID = 1;
@@ -66,7 +66,7 @@ public class Version implements Comparable<Version>, Serializable {
     }
 
     public String toFullString() {
-        return this._groupId + '/' + this._artifactId + '/' + toString();
+        return this._groupId + JsonPointer.SEPARATOR + this._artifactId + JsonPointer.SEPARATOR + toString();
     }
 
     public String toString() {

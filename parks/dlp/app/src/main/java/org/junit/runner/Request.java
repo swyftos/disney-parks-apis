@@ -11,7 +11,7 @@ import org.junit.runner.manipulation.Filter;
 import org.junit.runner.manipulation.Ordering;
 import org.junit.runners.model.InitializationError;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class Request {
     public abstract Runner getRunner();
 

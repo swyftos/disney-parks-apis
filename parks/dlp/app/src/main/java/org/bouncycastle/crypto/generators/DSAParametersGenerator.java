@@ -2,6 +2,7 @@ package org.bouncycastle.crypto.generators;
 
 import java.math.BigInteger;
 import java.security.SecureRandom;
+import org.bouncycastle.bcpg.sig.RevocationKeyTags;
 import org.bouncycastle.crypto.Digest;
 import org.bouncycastle.crypto.digests.SHA1Digest;
 import org.bouncycastle.crypto.params.DSAParameterGenerationParameters;
@@ -12,14 +13,10 @@ import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.BigIntegers;
 import org.bouncycastle.util.encoders.Hex;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class DSAParametersGenerator {
-
-    /* JADX INFO: renamed from: L */
-    private int f4429L;
-
-    /* JADX INFO: renamed from: N */
-    private int f4430N;
+    private int L;
+    private int N;
     private int certainty;
     private Digest digest;
     private int iterations;
@@ -78,7 +75,7 @@ public class DSAParametersGenerator {
         byte[] bArr2 = new byte[20];
         byte[] bArr3 = new byte[20];
         byte[] bArr4 = new byte[20];
-        int i2 = this.f4429L;
+        int i2 = this.L;
         int i3 = (i2 - 1) / 160;
         int i4 = i2 / 8;
         byte[] bArr5 = new byte[i4];
@@ -94,7 +91,7 @@ public class DSAParametersGenerator {
             for (int i5 = 0; i5 != i; i5++) {
                 bArr4[i5] = (byte) (bArr2[i5] ^ bArr3[i5]);
             }
-            bArr4[0] = (byte) (bArr4[0] | (-128));
+            bArr4[0] = (byte) (bArr4[0] | RevocationKeyTags.CLASS_DEFAULT);
             bArr4[19] = (byte) (bArr4[19] | 1);
             BigInteger bigInteger = new BigInteger(1, bArr4);
             if (isProbablePrime(bigInteger)) {
@@ -110,10 +107,10 @@ public class DSAParametersGenerator {
                     inc(bArrClone);
                     hash(this.digest, bArrClone, bArr2, 0);
                     System.arraycopy(bArr2, 20 - i8, bArr5, 0, i8);
-                    bArr5[0] = (byte) (bArr5[0] | (-128));
+                    bArr5[0] = (byte) (bArr5[0] | RevocationKeyTags.CLASS_DEFAULT);
                     BigInteger bigInteger2 = new BigInteger(1, bArr5);
                     BigInteger bigIntegerSubtract = bigInteger2.subtract(bigInteger2.mod(bigInteger.shiftLeft(1)).subtract(ONE));
-                    if (bigIntegerSubtract.bitLength() == this.f4429L && isProbablePrime(bigIntegerSubtract)) {
+                    if (bigIntegerSubtract.bitLength() == this.L && isProbablePrime(bigIntegerSubtract)) {
                         return new DSAParameters(bigIntegerSubtract, bigInteger, calculateGenerator_FIPS186_2(bigIntegerSubtract, bigInteger, this.random), new DSAValidationParameters(bArr, i6));
                     }
                     i6++;
@@ -130,8 +127,8 @@ public class DSAParametersGenerator {
         BigInteger bigIntegerCalculateGenerator_FIPS186_3_Verifiable;
         Digest digest = this.digest;
         int digestSize = digest.getDigestSize() * 8;
-        byte[] bArr = new byte[this.f4430N / 8];
-        int i2 = this.f4429L;
+        byte[] bArr = new byte[this.N / 8];
+        int i2 = this.L;
         int i3 = (i2 - 1) / digestSize;
         int i4 = (i2 - 1) % digestSize;
         int i5 = i2 / 8;
@@ -142,10 +139,10 @@ public class DSAParametersGenerator {
             this.random.nextBytes(bArr);
             int i6 = 0;
             hash(digest, bArr, bArr3, 0);
-            bit = new BigInteger(1, bArr3).mod(ONE.shiftLeft(this.f4430N - 1)).setBit(0).setBit(this.f4430N - 1);
+            bit = new BigInteger(1, bArr3).mod(ONE.shiftLeft(this.N - 1)).setBit(0).setBit(this.N - 1);
             if (isProbablePrime(bit)) {
                 byte[] bArrClone = Arrays.clone(bArr);
-                int i7 = this.f4429L * 4;
+                int i7 = this.L * 4;
                 i = 0;
                 while (i < i7) {
                     for (int i8 = 1; i8 <= i3; i8++) {
@@ -156,10 +153,10 @@ public class DSAParametersGenerator {
                     inc(bArrClone);
                     hash(digest, bArrClone, bArr3, i6);
                     System.arraycopy(bArr3, digestSize2 - i9, bArr2, i6, i9);
-                    bArr2[i6] = (byte) (bArr2[i6] | (-128));
+                    bArr2[i6] = (byte) (bArr2[i6] | RevocationKeyTags.CLASS_DEFAULT);
                     BigInteger bigInteger = new BigInteger(1, bArr2);
                     bigIntegerSubtract = bigInteger.subtract(bigInteger.mod(bit.shiftLeft(1)).subtract(ONE));
-                    if (bigIntegerSubtract.bitLength() == this.f4429L && isProbablePrime(bigIntegerSubtract)) {
+                    if (bigIntegerSubtract.bitLength() == this.L && isProbablePrime(bigIntegerSubtract)) {
                         break loop0;
                     }
                     i++;
@@ -206,10 +203,10 @@ public class DSAParametersGenerator {
     }
 
     public void init(int i, int i2, SecureRandom secureRandom) {
-        this.f4429L = i;
-        this.f4430N = getDefaultN(i);
+        this.L = i;
+        this.N = getDefaultN(i);
         this.certainty = i2;
-        this.iterations = Math.max(getMinimumIterations(this.f4429L), (i2 + 1) / 2);
+        this.iterations = Math.max(getMinimumIterations(this.L), (i2 + 1) / 2);
         this.random = secureRandom;
         this.use186_3 = false;
         this.usageIndex = -1;
@@ -233,8 +230,8 @@ public class DSAParametersGenerator {
         if (this.digest.getDigestSize() * 8 < n) {
             throw new IllegalStateException("Digest output size too small for value of N");
         }
-        this.f4429L = l;
-        this.f4430N = n;
+        this.L = l;
+        this.N = n;
         this.certainty = dSAParameterGenerationParameters.getCertainty();
         this.iterations = Math.max(getMinimumIterations(l), (this.certainty + 1) / 2);
         this.random = dSAParameterGenerationParameters.getRandom();

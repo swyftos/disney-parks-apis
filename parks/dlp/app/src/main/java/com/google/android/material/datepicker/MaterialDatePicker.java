@@ -26,6 +26,7 @@ import androidx.annotation.StringRes;
 import androidx.annotation.StyleRes;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.core.util.Pair;
+import androidx.core.view.AccessibilityDelegateCompat;
 import androidx.core.view.OnApplyWindowInsetsListener;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -46,7 +47,7 @@ import java.text.SimpleDateFormat;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class MaterialDatePicker<S> extends DialogFragment {
     public static final int INPUT_MODE_CALENDAR = 0;
     public static final int INPUT_MODE_TEXT = 1;
@@ -89,18 +90,14 @@ public final class MaterialDatePicker<S> extends DialogFragment {
     public @interface InputMode {
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.fragment.app.Fragment
-    public void onPause() {
+    protected void onPause() {
         InstrumentationCallbacks.onPauseCalled(this);
-        super.onPause();
+        super/*androidx.fragment.app.Fragment*/.onPause();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.fragment.app.Fragment
-    public void onResume() {
+    protected void onResume() {
         InstrumentationCallbacks.onResumeCalled(this);
-        super.onResume();
+        super/*androidx.fragment.app.Fragment*/.onResume();
     }
 
     public static long todayInUtcMilliseconds() {
@@ -137,7 +134,6 @@ public final class MaterialDatePicker<S> extends DialogFragment {
         return materialDatePicker;
     }
 
-    @Override // androidx.fragment.app.DialogFragment, androidx.fragment.app.Fragment
     public final void onSaveInstanceState(@NonNull Bundle bundle) {
         super.onSaveInstanceState(bundle);
         bundle.putInt("OVERRIDE_THEME_RES_ID", this.overrideThemeResId);
@@ -163,7 +159,6 @@ public final class MaterialDatePicker<S> extends DialogFragment {
         bundle.putCharSequence("NEGATIVE_BUTTON_CONTENT_DESCRIPTION_KEY", this.negativeButtonContentDescription);
     }
 
-    @Override // androidx.fragment.app.DialogFragment, androidx.fragment.app.Fragment
     public final void onCreate(@Nullable Bundle bundle) {
         super.onCreate(bundle);
         if (bundle == null) {
@@ -197,7 +192,6 @@ public final class MaterialDatePicker<S> extends DialogFragment {
         return i != 0 ? i : getDateSelector().getDefaultThemeResId(context);
     }
 
-    @Override // androidx.fragment.app.DialogFragment
     @NonNull
     public final Dialog onCreateDialog(@Nullable Bundle bundle) {
         Dialog dialog = new Dialog(requireContext(), getThemeResId(requireContext()));
@@ -213,7 +207,6 @@ public final class MaterialDatePicker<S> extends DialogFragment {
         return dialog;
     }
 
-    @Override // androidx.fragment.app.Fragment
     @NonNull
     public final View onCreateView(@NonNull LayoutInflater layoutInflater, @Nullable ViewGroup viewGroup, @Nullable Bundle bundle) {
         View viewInflate = layoutInflater.inflate(this.fullscreen ? R.layout.mtrl_picker_fullscreen : R.layout.mtrl_picker_dialog, viewGroup);
@@ -296,7 +289,6 @@ public final class MaterialDatePicker<S> extends DialogFragment {
         return viewInflate;
     }
 
-    @Override // androidx.fragment.app.DialogFragment, androidx.fragment.app.Fragment
     public void onStart() {
         InstrumentationCallbacks.onStartCalled(this);
         super.onStart();
@@ -315,14 +307,12 @@ public final class MaterialDatePicker<S> extends DialogFragment {
         startPickerFragment();
     }
 
-    @Override // androidx.fragment.app.DialogFragment, androidx.fragment.app.Fragment
     public void onStop() {
         InstrumentationCallbacks.onStopCalled(this);
         this.pickerFragment.clearOnSelectionChangedListeners();
         super.onStop();
     }
 
-    @Override // androidx.fragment.app.DialogFragment, android.content.DialogInterface.OnCancelListener
     public final void onCancel(@NonNull DialogInterface dialogInterface) {
         Iterator it = this.onCancelListeners.iterator();
         while (it.hasNext()) {
@@ -331,7 +321,6 @@ public final class MaterialDatePicker<S> extends DialogFragment {
         super.onCancel(dialogInterface);
     }
 
-    @Override // androidx.fragment.app.DialogFragment, android.content.DialogInterface.OnDismissListener
     public final void onDismiss(@NonNull DialogInterface dialogInterface) {
         Iterator it = this.onDismissListeners.iterator();
         while (it.hasNext()) {
@@ -362,7 +351,6 @@ public final class MaterialDatePicker<S> extends DialogFragment {
         final int paddingTop = viewFindViewById.getPaddingTop();
         final int i = viewFindViewById.getLayoutParams().height;
         ViewCompat.setOnApplyWindowInsetsListener(viewFindViewById, new OnApplyWindowInsetsListener() { // from class: com.google.android.material.datepicker.MaterialDatePicker.3
-            @Override // androidx.core.view.OnApplyWindowInsetsListener
             public WindowInsetsCompat onApplyWindowInsets(View view, WindowInsetsCompat windowInsetsCompat) {
                 int i2 = windowInsetsCompat.getInsets(WindowInsetsCompat.Type.systemBars()).top;
                 if (i >= 0) {
@@ -424,7 +412,7 @@ public final class MaterialDatePicker<S> extends DialogFragment {
         this.headerToggleButton.setTag(TOGGLE_BUTTON_TAG);
         this.headerToggleButton.setImageDrawable(createHeaderToggleDrawable(context));
         this.headerToggleButton.setChecked(this.inputMode != 0);
-        ViewCompat.setAccessibilityDelegate(this.headerToggleButton, null);
+        ViewCompat.setAccessibilityDelegate(this.headerToggleButton, (AccessibilityDelegateCompat) null);
         updateToggleContentDescription(this.headerToggleButton);
         InstrumentationCallbacks.setOnClickListenerCalled(this.headerToggleButton, new View.OnClickListener() { // from class: com.google.android.material.datepicker.MaterialDatePicker$$ExternalSyntheticLambda0
             @Override // android.view.View.OnClickListener
@@ -443,8 +431,9 @@ public final class MaterialDatePicker<S> extends DialogFragment {
         startPickerFragment();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void updateToggleContentDescription(CheckableImageButton checkableImageButton) {
-        String string;
+        CharSequence string;
         if (this.inputMode == 1) {
             string = checkableImageButton.getContext().getString(R.string.mtrl_picker_toggle_to_calendar_input_mode);
         } else {

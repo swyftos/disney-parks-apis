@@ -1,8 +1,5 @@
 package org.bouncycastle.math;
 
-import androidx.media3.extractor.p007ts.TsExtractor;
-import com.contentsquare.android.api.Currencies;
-import com.facebook.hermes.intl.Constants;
 import java.math.BigInteger;
 import java.security.SecureRandom;
 import org.bouncycastle.asn1.cmc.BodyPartID;
@@ -11,7 +8,7 @@ import org.bouncycastle.crypto.Digest;
 import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.BigIntegers;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class Primes {
     public static final int SMALL_FACTOR_LIMIT = 211;
     private static final BigInteger ONE = BigInteger.valueOf(1);
@@ -208,13 +205,13 @@ public abstract class Primes {
                         int iIntValue5 = bigInteger.mod(BigInteger.valueOf(89809099)).intValue();
                         if (iIntValue5 % 89 != 0 && iIntValue5 % 97 != 0 && iIntValue5 % 101 != 0 && iIntValue5 % PublicKeyAlgorithmTags.EXPERIMENTAL_4 != 0) {
                             int iIntValue6 = bigInteger.mod(BigInteger.valueOf(167375713)).intValue();
-                            if (iIntValue6 % PublicKeyAlgorithmTags.EXPERIMENTAL_8 != 0 && iIntValue6 % 109 != 0 && iIntValue6 % 113 != 0 && iIntValue6 % 127 != 0) {
+                            if (iIntValue6 % PublicKeyAlgorithmTags.EXPERIMENTAL_8 != 0 && iIntValue6 % PublicKeyAlgorithmTags.EXPERIMENTAL_10 != 0 && iIntValue6 % 113 != 0 && iIntValue6 % 127 != 0) {
                                 int iIntValue7 = bigInteger.mod(BigInteger.valueOf(371700317)).intValue();
-                                if (iIntValue7 % 131 != 0 && iIntValue7 % 137 != 0 && iIntValue7 % TsExtractor.TS_STREAM_TYPE_DTS_UHD != 0 && iIntValue7 % 149 != 0) {
+                                if (iIntValue7 % 131 != 0 && iIntValue7 % 137 != 0 && iIntValue7 % 139 != 0 && iIntValue7 % 149 != 0) {
                                     int iIntValue8 = bigInteger.mod(BigInteger.valueOf(645328247)).intValue();
                                     if (iIntValue8 % 151 != 0 && iIntValue8 % 157 != 0 && iIntValue8 % 163 != 0 && iIntValue8 % 167 != 0) {
                                         int iIntValue9 = bigInteger.mod(BigInteger.valueOf(1070560157)).intValue();
-                                        if (iIntValue9 % 173 != 0 && iIntValue9 % 179 != 0 && iIntValue9 % 181 != 0 && iIntValue9 % Currencies.HRK != 0) {
+                                        if (iIntValue9 % 173 != 0 && iIntValue9 % 179 != 0 && iIntValue9 % 181 != 0 && iIntValue9 % 191 != 0) {
                                             int iIntValue10 = bigInteger.mod(BigInteger.valueOf(1596463769)).intValue();
                                             if (iIntValue10 % 193 != 0 && iIntValue10 % 197 != 0 && iIntValue10 % 199 != 0 && iIntValue10 % SMALL_FACTOR_LIMIT != 0) {
                                                 return false;
@@ -249,9 +246,9 @@ public abstract class Primes {
     }
 
     private static STOutput implSTRandomPrime(Digest digest, int i, byte[] bArr) {
-        C78321 c78321;
+        AnonymousClass1 anonymousClass1;
         int digestSize = digest.getDigestSize();
-        C78321 c78322 = null;
+        AnonymousClass1 anonymousClass2 = null;
         int i2 = 1;
         if (i < 33) {
             byte[] bArr2 = new byte[digestSize];
@@ -292,7 +289,7 @@ public abstract class Primes {
             }
             i6 += i2;
             if (implHasAnySmallFactors(bigIntegerAdd)) {
-                c78321 = c78322;
+                anonymousClass1 = anonymousClass2;
                 inc(primeSeed, i5);
             } else {
                 BigInteger bigIntegerAdd2 = hashGen(digest, primeSeed, i5).mod(bigIntegerAdd.subtract(THREE)).add(TWO);
@@ -302,7 +299,7 @@ public abstract class Primes {
                 if (bigIntegerAdd.gcd(bigIntegerModPow.subtract(bigInteger3)).equals(bigInteger3) && bigIntegerModPow.modPow(prime, bigIntegerAdd).equals(bigInteger3)) {
                     return new STOutput(bigIntegerAdd, primeSeed, i6);
                 }
-                c78321 = null;
+                anonymousClass1 = null;
                 bigIntegerShiftLeft2 = bigIntegerAdd3;
                 i7 = 0;
             }
@@ -311,7 +308,7 @@ public abstract class Primes {
             }
             i7 += 2;
             bigIntegerAdd = bigIntegerAdd.add(bigIntegerShiftLeft);
-            c78322 = c78321;
+            anonymousClass2 = anonymousClass1;
             i2 = 1;
         }
     }
@@ -357,7 +354,7 @@ public abstract class Primes {
 
     public static boolean isMRProbablePrimeToBase(BigInteger bigInteger, BigInteger bigInteger2) {
         checkCandidate(bigInteger, "candidate");
-        checkCandidate(bigInteger2, Constants.SENSITIVITY_BASE);
+        checkCandidate(bigInteger2, "base");
         BigInteger bigInteger3 = ONE;
         if (bigInteger2.compareTo(bigInteger.subtract(bigInteger3)) >= 0) {
             throw new IllegalArgumentException("'base' must be < ('candidate' - 1)");

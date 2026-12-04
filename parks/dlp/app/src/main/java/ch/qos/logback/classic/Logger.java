@@ -17,7 +17,7 @@ import org.slf4j.LoggerFactory;
 import org.slf4j.Marker;
 import org.slf4j.spi.LocationAwareLogger;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class Logger implements org.slf4j.Logger, LocationAwareLogger, AppenderAttachable<ILoggingEvent>, Serializable {
     public static final String FQCN = "ch.qos.logback.classic.Logger";
     private static final long serialVersionUID = 5454405123156820674L;
@@ -150,52 +150,42 @@ public final class Logger implements org.slf4j.Logger, LocationAwareLogger, Appe
         throw new IllegalArgumentException("For logger [" + this.name + "] child name [" + str + " passed as parameter, may not include '.' after index" + (this.name.length() + 1));
     }
 
-    @Override // org.slf4j.Logger
     public void debug(String str) {
         filterAndLog_0_Or3Plus(FQCN, null, Level.DEBUG, str, null, null);
     }
 
-    @Override // org.slf4j.Logger
     public void debug(String str, Object obj) {
         filterAndLog_1(FQCN, null, Level.DEBUG, str, obj, null);
     }
 
-    @Override // org.slf4j.Logger
     public void debug(String str, Object obj, Object obj2) {
         filterAndLog_2(FQCN, null, Level.DEBUG, str, obj, obj2, null);
     }
 
-    @Override // org.slf4j.Logger
     public void debug(String str, Throwable th) {
         filterAndLog_0_Or3Plus(FQCN, null, Level.DEBUG, str, null, th);
     }
 
-    @Override // org.slf4j.Logger
     public void debug(String str, Object... objArr) {
         filterAndLog_0_Or3Plus(FQCN, null, Level.DEBUG, str, objArr, null);
     }
 
-    @Override // org.slf4j.Logger
     public void debug(Marker marker, String str) {
         filterAndLog_0_Or3Plus(FQCN, marker, Level.DEBUG, str, null, null);
     }
 
-    @Override // org.slf4j.Logger
     public void debug(Marker marker, String str, Object obj) {
         filterAndLog_1(FQCN, marker, Level.DEBUG, str, obj, null);
     }
 
-    @Override // org.slf4j.Logger
     public void debug(Marker marker, String str, Object obj, Object obj2) {
         filterAndLog_2(FQCN, marker, Level.DEBUG, str, obj, obj2, null);
     }
 
-    @Override // org.slf4j.Logger
     public void debug(Marker marker, String str, Throwable th) {
         filterAndLog_0_Or3Plus(FQCN, marker, Level.DEBUG, str, null, th);
     }
 
-    @Override // org.slf4j.Logger
     public void debug(Marker marker, String str, Object... objArr) {
         filterAndLog_0_Or3Plus(FQCN, marker, Level.DEBUG, str, objArr, null);
     }
@@ -226,52 +216,42 @@ public final class Logger implements org.slf4j.Logger, LocationAwareLogger, Appe
         return appenderAttachableImpl.detachAppender(str);
     }
 
-    @Override // org.slf4j.Logger
     public void error(String str) {
         filterAndLog_0_Or3Plus(FQCN, null, Level.ERROR, str, null, null);
     }
 
-    @Override // org.slf4j.Logger
     public void error(String str, Object obj) {
         filterAndLog_1(FQCN, null, Level.ERROR, str, obj, null);
     }
 
-    @Override // org.slf4j.Logger
     public void error(String str, Object obj, Object obj2) {
         filterAndLog_2(FQCN, null, Level.ERROR, str, obj, obj2, null);
     }
 
-    @Override // org.slf4j.Logger
     public void error(String str, Throwable th) {
         filterAndLog_0_Or3Plus(FQCN, null, Level.ERROR, str, null, th);
     }
 
-    @Override // org.slf4j.Logger
     public void error(String str, Object... objArr) {
         filterAndLog_0_Or3Plus(FQCN, null, Level.ERROR, str, objArr, null);
     }
 
-    @Override // org.slf4j.Logger
     public void error(Marker marker, String str) {
         filterAndLog_0_Or3Plus(FQCN, marker, Level.ERROR, str, null, null);
     }
 
-    @Override // org.slf4j.Logger
     public void error(Marker marker, String str, Object obj) {
         filterAndLog_1(FQCN, marker, Level.ERROR, str, obj, null);
     }
 
-    @Override // org.slf4j.Logger
     public void error(Marker marker, String str, Object obj, Object obj2) {
         filterAndLog_2(FQCN, marker, Level.ERROR, str, obj, obj2, null);
     }
 
-    @Override // org.slf4j.Logger
     public void error(Marker marker, String str, Throwable th) {
         filterAndLog_0_Or3Plus(FQCN, marker, Level.ERROR, str, null, th);
     }
 
-    @Override // org.slf4j.Logger
     public void error(Marker marker, String str, Object... objArr) {
         filterAndLog_0_Or3Plus(FQCN, marker, Level.ERROR, str, objArr, null);
     }
@@ -312,57 +292,46 @@ public final class Logger implements org.slf4j.Logger, LocationAwareLogger, Appe
         return this.loggerContext;
     }
 
-    @Override // org.slf4j.Logger
     public String getName() {
         return this.name;
     }
 
-    @Override // org.slf4j.Logger
     public void info(String str) {
         filterAndLog_0_Or3Plus(FQCN, null, Level.INFO, str, null, null);
     }
 
-    @Override // org.slf4j.Logger
     public void info(String str, Object obj) {
         filterAndLog_1(FQCN, null, Level.INFO, str, obj, null);
     }
 
-    @Override // org.slf4j.Logger
     public void info(String str, Object obj, Object obj2) {
         filterAndLog_2(FQCN, null, Level.INFO, str, obj, obj2, null);
     }
 
-    @Override // org.slf4j.Logger
     public void info(String str, Throwable th) {
         filterAndLog_0_Or3Plus(FQCN, null, Level.INFO, str, null, th);
     }
 
-    @Override // org.slf4j.Logger
     public void info(String str, Object... objArr) {
         filterAndLog_0_Or3Plus(FQCN, null, Level.INFO, str, objArr, null);
     }
 
-    @Override // org.slf4j.Logger
     public void info(Marker marker, String str) {
         filterAndLog_0_Or3Plus(FQCN, marker, Level.INFO, str, null, null);
     }
 
-    @Override // org.slf4j.Logger
     public void info(Marker marker, String str, Object obj) {
         filterAndLog_1(FQCN, marker, Level.INFO, str, obj, null);
     }
 
-    @Override // org.slf4j.Logger
     public void info(Marker marker, String str, Object obj, Object obj2) {
         filterAndLog_2(FQCN, marker, Level.INFO, str, obj, obj2, null);
     }
 
-    @Override // org.slf4j.Logger
     public void info(Marker marker, String str, Throwable th) {
         filterAndLog_0_Or3Plus(FQCN, marker, Level.INFO, str, null, th);
     }
 
-    @Override // org.slf4j.Logger
     public void info(Marker marker, String str, Object... objArr) {
         filterAndLog_0_Or3Plus(FQCN, marker, Level.INFO, str, objArr, null);
     }
@@ -380,12 +349,10 @@ public final class Logger implements org.slf4j.Logger, LocationAwareLogger, Appe
         return appenderAttachableImpl.isAttached(appender);
     }
 
-    @Override // org.slf4j.Logger
     public boolean isDebugEnabled() {
         return isDebugEnabled(null);
     }
 
-    @Override // org.slf4j.Logger
     public boolean isDebugEnabled(Marker marker) {
         FilterReply filterReplyCallTurboFilters = callTurboFilters(marker, Level.DEBUG);
         if (filterReplyCallTurboFilters == FilterReply.NEUTRAL) {
@@ -418,12 +385,10 @@ public final class Logger implements org.slf4j.Logger, LocationAwareLogger, Appe
         throw new IllegalStateException("Unknown FilterReply value: " + filterReplyCallTurboFilters);
     }
 
-    @Override // org.slf4j.Logger
     public boolean isErrorEnabled() {
         return isErrorEnabled(null);
     }
 
-    @Override // org.slf4j.Logger
     public boolean isErrorEnabled(Marker marker) {
         FilterReply filterReplyCallTurboFilters = callTurboFilters(marker, Level.ERROR);
         if (filterReplyCallTurboFilters == FilterReply.NEUTRAL) {
@@ -438,12 +403,10 @@ public final class Logger implements org.slf4j.Logger, LocationAwareLogger, Appe
         throw new IllegalStateException("Unknown FilterReply value: " + filterReplyCallTurboFilters);
     }
 
-    @Override // org.slf4j.Logger
     public boolean isInfoEnabled() {
         return isInfoEnabled(null);
     }
 
-    @Override // org.slf4j.Logger
     public boolean isInfoEnabled(Marker marker) {
         FilterReply filterReplyCallTurboFilters = callTurboFilters(marker, Level.INFO);
         if (filterReplyCallTurboFilters == FilterReply.NEUTRAL) {
@@ -458,12 +421,10 @@ public final class Logger implements org.slf4j.Logger, LocationAwareLogger, Appe
         throw new IllegalStateException("Unknown FilterReply value: " + filterReplyCallTurboFilters);
     }
 
-    @Override // org.slf4j.Logger
     public boolean isTraceEnabled() {
         return isTraceEnabled(null);
     }
 
-    @Override // org.slf4j.Logger
     public boolean isTraceEnabled(Marker marker) {
         FilterReply filterReplyCallTurboFilters = callTurboFilters(marker, Level.TRACE);
         if (filterReplyCallTurboFilters == FilterReply.NEUTRAL) {
@@ -478,12 +439,10 @@ public final class Logger implements org.slf4j.Logger, LocationAwareLogger, Appe
         throw new IllegalStateException("Unknown FilterReply value: " + filterReplyCallTurboFilters);
     }
 
-    @Override // org.slf4j.Logger
     public boolean isWarnEnabled() {
         return isWarnEnabled(null);
     }
 
-    @Override // org.slf4j.Logger
     public boolean isWarnEnabled(Marker marker) {
         FilterReply filterReplyCallTurboFilters = callTurboFilters(marker, Level.WARN);
         if (filterReplyCallTurboFilters == FilterReply.NEUTRAL) {
@@ -504,7 +463,6 @@ public final class Logger implements org.slf4j.Logger, LocationAwareLogger, Appe
         return appenderAttachableImpl == null ? Collections.EMPTY_LIST.iterator() : appenderAttachableImpl.iteratorForAppenders();
     }
 
-    @Override // org.slf4j.spi.LocationAwareLogger
     public void log(Marker marker, String str, int i, String str2, Object[] objArr, Throwable th) {
         filterAndLog_0_Or3Plus(str, marker, Level.fromLocationAwareLoggerInteger(i), str2, objArr, th);
     }
@@ -567,102 +525,82 @@ public final class Logger implements org.slf4j.Logger, LocationAwareLogger, Appe
         return "Logger[" + this.name + "]";
     }
 
-    @Override // org.slf4j.Logger
     public void trace(String str) {
         filterAndLog_0_Or3Plus(FQCN, null, Level.TRACE, str, null, null);
     }
 
-    @Override // org.slf4j.Logger
     public void trace(String str, Object obj) {
         filterAndLog_1(FQCN, null, Level.TRACE, str, obj, null);
     }
 
-    @Override // org.slf4j.Logger
     public void trace(String str, Object obj, Object obj2) {
         filterAndLog_2(FQCN, null, Level.TRACE, str, obj, obj2, null);
     }
 
-    @Override // org.slf4j.Logger
     public void trace(String str, Throwable th) {
         filterAndLog_0_Or3Plus(FQCN, null, Level.TRACE, str, null, th);
     }
 
-    @Override // org.slf4j.Logger
     public void trace(String str, Object... objArr) {
         filterAndLog_0_Or3Plus(FQCN, null, Level.TRACE, str, objArr, null);
     }
 
-    @Override // org.slf4j.Logger
     public void trace(Marker marker, String str) {
         filterAndLog_0_Or3Plus(FQCN, marker, Level.TRACE, str, null, null);
     }
 
-    @Override // org.slf4j.Logger
     public void trace(Marker marker, String str, Object obj) {
         filterAndLog_1(FQCN, marker, Level.TRACE, str, obj, null);
     }
 
-    @Override // org.slf4j.Logger
     public void trace(Marker marker, String str, Object obj, Object obj2) {
         filterAndLog_2(FQCN, marker, Level.TRACE, str, obj, obj2, null);
     }
 
-    @Override // org.slf4j.Logger
     public void trace(Marker marker, String str, Throwable th) {
         filterAndLog_0_Or3Plus(FQCN, marker, Level.TRACE, str, null, th);
     }
 
-    @Override // org.slf4j.Logger
     public void trace(Marker marker, String str, Object... objArr) {
         filterAndLog_0_Or3Plus(FQCN, marker, Level.TRACE, str, objArr, null);
     }
 
-    @Override // org.slf4j.Logger
     public void warn(String str) {
         filterAndLog_0_Or3Plus(FQCN, null, Level.WARN, str, null, null);
     }
 
-    @Override // org.slf4j.Logger
     public void warn(String str, Object obj) {
         filterAndLog_1(FQCN, null, Level.WARN, str, obj, null);
     }
 
-    @Override // org.slf4j.Logger
     public void warn(String str, Object obj, Object obj2) {
         filterAndLog_2(FQCN, null, Level.WARN, str, obj, obj2, null);
     }
 
-    @Override // org.slf4j.Logger
     public void warn(String str, Throwable th) {
         filterAndLog_0_Or3Plus(FQCN, null, Level.WARN, str, null, th);
     }
 
-    @Override // org.slf4j.Logger
     public void warn(String str, Object... objArr) {
         filterAndLog_0_Or3Plus(FQCN, null, Level.WARN, str, objArr, null);
     }
 
-    @Override // org.slf4j.Logger
     public void warn(Marker marker, String str) {
         filterAndLog_0_Or3Plus(FQCN, marker, Level.WARN, str, null, null);
     }
 
-    @Override // org.slf4j.Logger
     public void warn(Marker marker, String str, Object obj) {
         filterAndLog_1(FQCN, marker, Level.WARN, str, obj, null);
     }
 
-    @Override // org.slf4j.Logger
     public void warn(Marker marker, String str, Object obj, Object obj2) {
         filterAndLog_2(FQCN, marker, Level.WARN, str, obj, obj2, null);
     }
 
-    @Override // org.slf4j.Logger
     public void warn(Marker marker, String str, Throwable th) {
         filterAndLog_0_Or3Plus(FQCN, marker, Level.WARN, str, null, th);
     }
 
-    @Override // org.slf4j.Logger
     public void warn(Marker marker, String str, Object... objArr) {
         filterAndLog_0_Or3Plus(FQCN, marker, Level.WARN, str, objArr, null);
     }

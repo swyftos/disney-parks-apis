@@ -2,7 +2,7 @@ package com.swmansion.reanimated.layoutReanimation;
 
 import java.util.HashMap;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public interface NativeMethodsHolder {
     void cancelAnimation(int i);
 

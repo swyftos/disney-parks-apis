@@ -1,11 +1,8 @@
 package org.apache.commons.lang3;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.google.common.base.Ascii;
 import org.apache.commons.lang3.math.NumberUtils;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public enum JavaVersion {
     JAVA_0_9(1.5f, "0.9"),
     JAVA_1_1(1.1f, "1.1"),
@@ -40,196 +37,62 @@ public enum JavaVersion {
     private final String name;
     private final float value;
 
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
     static JavaVersion get(String str) {
         if (str == null) {
             return null;
         }
-        byte b = -1;
-        switch (str.hashCode()) {
-            case 57:
-                if (str.equals("9")) {
-                    b = 0;
-                }
-                break;
-            case 1567:
-                if (str.equals("10")) {
-                    b = 1;
-                }
-                break;
-            case 1568:
-                if (str.equals("11")) {
-                    b = 2;
-                }
-                break;
-            case 1569:
-                if (str.equals("12")) {
-                    b = 3;
-                }
-                break;
-            case 1570:
-                if (str.equals("13")) {
-                    b = 4;
-                }
-                break;
-            case 1571:
-                if (str.equals("14")) {
-                    b = 5;
-                }
-                break;
-            case 1572:
-                if (str.equals("15")) {
-                    b = 6;
-                }
-                break;
-            case 1573:
-                if (str.equals("16")) {
-                    b = 7;
-                }
-                break;
-            case 1574:
-                if (str.equals("17")) {
-                    b = 8;
-                }
-                break;
-            case 1575:
-                if (str.equals("18")) {
-                    b = 9;
-                }
-                break;
-            case 1576:
-                if (str.equals("19")) {
-                    b = 10;
-                }
-                break;
-            case 1598:
-                if (str.equals("20")) {
-                    b = Ascii.f3535VT;
-                }
-                break;
-            case 1599:
-                if (str.equals("21")) {
-                    b = Ascii.f3524FF;
-                }
-                break;
-            case 1600:
-                if (str.equals("22")) {
-                    b = Ascii.f3522CR;
-                }
-                break;
-            case 1601:
-                if (str.equals("23")) {
-                    b = Ascii.f3532SO;
-                }
-                break;
-            case 1602:
-                if (str.equals("24")) {
-                    b = Ascii.f3531SI;
-                }
-                break;
-            case 1603:
-                if (str.equals("25")) {
-                    b = Ascii.DLE;
-                }
-                break;
-            case 47611:
-                if (str.equals("0.9")) {
-                    b = 17;
-                }
-                break;
-            case 48564:
-                if (str.equals("1.1")) {
-                    b = Ascii.DC2;
-                }
-                break;
-            case 48565:
-                if (str.equals("1.2")) {
-                    b = 19;
-                }
-                break;
-            case 48566:
-                if (str.equals("1.3")) {
-                    b = Ascii.DC4;
-                }
-                break;
-            case 48567:
-                if (str.equals("1.4")) {
-                    b = Ascii.NAK;
-                }
-                break;
-            case 48568:
-                if (str.equals("1.5")) {
-                    b = Ascii.SYN;
-                }
-                break;
-            case 48569:
-                if (str.equals("1.6")) {
-                    b = Ascii.ETB;
-                }
-                break;
-            case 48570:
-                if (str.equals("1.7")) {
-                    b = Ascii.CAN;
-                }
-                break;
-            case 48571:
-                if (str.equals("1.8")) {
-                    b = Ascii.f3523EM;
-                }
-                break;
-        }
-        switch (b) {
-            case 0:
+        switch (str) {
+            case "9":
                 return JAVA_9;
-            case 1:
+            case "10":
                 return JAVA_10;
-            case 2:
+            case "11":
                 return JAVA_11;
-            case 3:
+            case "12":
                 return JAVA_12;
-            case 4:
+            case "13":
                 return JAVA_13;
-            case 5:
+            case "14":
                 return JAVA_14;
-            case 6:
+            case "15":
                 return JAVA_15;
-            case 7:
+            case "16":
                 return JAVA_16;
-            case 8:
+            case "17":
                 return JAVA_17;
-            case 9:
+            case "18":
                 return JAVA_18;
-            case 10:
+            case "19":
                 return JAVA_19;
-            case 11:
+            case "20":
                 return JAVA_20;
-            case 12:
+            case "21":
                 return JAVA_21;
-            case 13:
+            case "22":
                 return JAVA_22;
-            case 14:
+            case "23":
                 return JAVA_23;
-            case 15:
+            case "24":
                 return JAVA_24;
-            case 16:
+            case "25":
                 return JAVA_25;
-            case 17:
+            case "0.9":
                 return JAVA_0_9;
-            case 18:
+            case "1.1":
                 return JAVA_1_1;
-            case 19:
+            case "1.2":
                 return JAVA_1_2;
-            case 20:
+            case "1.3":
                 return JAVA_1_3;
-            case 21:
+            case "1.4":
                 return JAVA_1_4;
-            case 22:
+            case "1.5":
                 return JAVA_1_5;
-            case 23:
+            case "1.6":
                 return JAVA_1_6;
-            case 24:
+            case "1.7":
                 return JAVA_1_7;
-            case 25:
+            case "1.8":
                 return JAVA_1_8;
             default:
                 float floatVersion = toFloatVersion(str);
@@ -247,7 +110,7 @@ public enum JavaVersion {
 
     private static float maxVersion() {
         float floatVersion = toFloatVersion(SystemProperties.getJavaSpecificationVersion("99.0"));
-        if (floatVersion > BitmapDescriptorFactory.HUE_RED) {
+        if (floatVersion > 0.0f) {
             return floatVersion;
         }
         return 99.0f;
@@ -258,7 +121,7 @@ public enum JavaVersion {
     }
 
     private static float toFloatVersion(String str) {
-        if (!str.contains(InstructionFileId.DOT)) {
+        if (!str.contains(".")) {
             return NumberUtils.toFloat(str, -1.0f);
         }
         String[] strArrSplit = split(str);

@@ -17,21 +17,21 @@ import kotlin.jvm.JvmName;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 abstract class UCollectionsKt___UCollectionsKt {
     @SinceKotlin(version = "1.3")
     @ExperimentalUnsignedTypes
     @NotNull
     public static final byte[] toUByteArray(@NotNull Collection<UByte> collection) {
         Intrinsics.checkNotNullParameter(collection, "<this>");
-        byte[] bArrM5294constructorimpl = UByteArray.m5294constructorimpl(collection.size());
+        byte[] bArrM233constructorimpl = UByteArray.m233constructorimpl(collection.size());
         Iterator<UByte> it = collection.iterator();
         int i = 0;
         while (it.hasNext()) {
-            UByteArray.m5305setVurrAj0(bArrM5294constructorimpl, i, it.next().getData());
+            UByteArray.m244setVurrAj0(bArrM233constructorimpl, i, it.next().getData());
             i++;
         }
-        return bArrM5294constructorimpl;
+        return bArrM233constructorimpl;
     }
 
     @SinceKotlin(version = "1.3")
@@ -39,14 +39,14 @@ abstract class UCollectionsKt___UCollectionsKt {
     @NotNull
     public static final int[] toUIntArray(@NotNull Collection<UInt> collection) {
         Intrinsics.checkNotNullParameter(collection, "<this>");
-        int[] iArrM5319constructorimpl = UIntArray.m5319constructorimpl(collection.size());
+        int[] iArrM258constructorimpl = UIntArray.m258constructorimpl(collection.size());
         Iterator<UInt> it = collection.iterator();
         int i = 0;
         while (it.hasNext()) {
-            UIntArray.m5330setVXSXFK8(iArrM5319constructorimpl, i, it.next().getData());
+            UIntArray.m269setVXSXFK8(iArrM258constructorimpl, i, it.next().getData());
             i++;
         }
-        return iArrM5319constructorimpl;
+        return iArrM258constructorimpl;
     }
 
     @SinceKotlin(version = "1.3")
@@ -54,14 +54,14 @@ abstract class UCollectionsKt___UCollectionsKt {
     @NotNull
     public static final long[] toULongArray(@NotNull Collection<ULong> collection) {
         Intrinsics.checkNotNullParameter(collection, "<this>");
-        long[] jArrM5344constructorimpl = ULongArray.m5344constructorimpl(collection.size());
+        long[] jArrM283constructorimpl = ULongArray.m283constructorimpl(collection.size());
         Iterator<ULong> it = collection.iterator();
         int i = 0;
         while (it.hasNext()) {
-            ULongArray.m5355setk8EXiF4(jArrM5344constructorimpl, i, it.next().getData());
+            ULongArray.m294setk8EXiF4(jArrM283constructorimpl, i, it.next().getData());
             i++;
         }
-        return jArrM5344constructorimpl;
+        return jArrM283constructorimpl;
     }
 
     @SinceKotlin(version = "1.3")
@@ -69,14 +69,14 @@ abstract class UCollectionsKt___UCollectionsKt {
     @NotNull
     public static final short[] toUShortArray(@NotNull Collection<UShort> collection) {
         Intrinsics.checkNotNullParameter(collection, "<this>");
-        short[] sArrM5369constructorimpl = UShortArray.m5369constructorimpl(collection.size());
+        short[] sArrM308constructorimpl = UShortArray.m308constructorimpl(collection.size());
         Iterator<UShort> it = collection.iterator();
         int i = 0;
         while (it.hasNext()) {
-            UShortArray.m5380set01HTLdE(sArrM5369constructorimpl, i, it.next().getData());
+            UShortArray.m319set01HTLdE(sArrM308constructorimpl, i, it.next().getData());
             i++;
         }
-        return sArrM5369constructorimpl;
+        return sArrM308constructorimpl;
     }
 
     @SinceKotlin(version = "1.5")
@@ -85,11 +85,11 @@ abstract class UCollectionsKt___UCollectionsKt {
     public static final int sumOfUInt(@NotNull Iterable<UInt> iterable) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         Iterator<UInt> it = iterable.iterator();
-        int iM5312constructorimpl = 0;
+        int iM251constructorimpl = 0;
         while (it.hasNext()) {
-            iM5312constructorimpl = UInt.m5312constructorimpl(iM5312constructorimpl + it.next().getData());
+            iM251constructorimpl = UInt.m251constructorimpl(iM251constructorimpl + it.next().getData());
         }
-        return iM5312constructorimpl;
+        return iM251constructorimpl;
     }
 
     @SinceKotlin(version = "1.5")
@@ -98,11 +98,11 @@ abstract class UCollectionsKt___UCollectionsKt {
     public static final long sumOfULong(@NotNull Iterable<ULong> iterable) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         Iterator<ULong> it = iterable.iterator();
-        long jM5337constructorimpl = 0;
+        long jM276constructorimpl = 0;
         while (it.hasNext()) {
-            jM5337constructorimpl = ULong.m5337constructorimpl(jM5337constructorimpl + it.next().getData());
+            jM276constructorimpl = ULong.m276constructorimpl(jM276constructorimpl + it.next().getData());
         }
-        return jM5337constructorimpl;
+        return jM276constructorimpl;
     }
 
     @SinceKotlin(version = "1.5")
@@ -111,11 +111,11 @@ abstract class UCollectionsKt___UCollectionsKt {
     public static final int sumOfUByte(@NotNull Iterable<UByte> iterable) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         Iterator<UByte> it = iterable.iterator();
-        int iM5312constructorimpl = 0;
+        int iM251constructorimpl = 0;
         while (it.hasNext()) {
-            iM5312constructorimpl = UInt.m5312constructorimpl(iM5312constructorimpl + UInt.m5312constructorimpl(it.next().getData() & 255));
+            iM251constructorimpl = UInt.m251constructorimpl(iM251constructorimpl + UInt.m251constructorimpl(it.next().getData() & UByte.MAX_VALUE));
         }
-        return iM5312constructorimpl;
+        return iM251constructorimpl;
     }
 
     @SinceKotlin(version = "1.5")
@@ -124,10 +124,10 @@ abstract class UCollectionsKt___UCollectionsKt {
     public static final int sumOfUShort(@NotNull Iterable<UShort> iterable) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         Iterator<UShort> it = iterable.iterator();
-        int iM5312constructorimpl = 0;
+        int iM251constructorimpl = 0;
         while (it.hasNext()) {
-            iM5312constructorimpl = UInt.m5312constructorimpl(iM5312constructorimpl + UInt.m5312constructorimpl(it.next().getData() & UShort.MAX_VALUE));
+            iM251constructorimpl = UInt.m251constructorimpl(iM251constructorimpl + UInt.m251constructorimpl(it.next().getData() & UShort.MAX_VALUE));
         }
-        return iM5312constructorimpl;
+        return iM251constructorimpl;
     }
 }

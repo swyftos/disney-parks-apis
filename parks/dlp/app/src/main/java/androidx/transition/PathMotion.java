@@ -5,7 +5,7 @@ import android.graphics.Path;
 import android.util.AttributeSet;
 import androidx.annotation.NonNull;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class PathMotion {
     @NonNull
     public abstract Path getPath(float f, float f2, float f3, float f4);

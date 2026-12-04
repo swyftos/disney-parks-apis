@@ -2,11 +2,11 @@ package com.urbanairship.util;
 
 import android.content.SharedPreferences;
 import androidx.annotation.IntRange;
-import com.contentsquare.android.error.analysis.apierror.p020v2.EventProcessorPerformanceManager;
 import com.urbanairship.UALog;
 import com.urbanairship.UAirship;
+import kotlin.ULong;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class NotificationIdGenerator {
     private static int range = 40;
     private static int start = 1000;
@@ -30,9 +30,9 @@ public class NotificationIdGenerator {
         start = i;
     }
 
-    public static void setRange(@IntRange(from = 0, m4to = EventProcessorPerformanceManager.PROCESSING_TIME_THRESHOLD_MS) int i) {
+    public static void setRange(@IntRange(from = ULong.MIN_VALUE, to = 50) int i) {
         if (i > 50) {
-            UALog.m1744e("The maximum number of notifications allowed is %s. Limiting alert id range to conform.", 50);
+            UALog.e("The maximum number of notifications allowed is %s. Limiting alert id range to conform.", new Object[]{50});
             i = 50;
         }
         putInt("count", start);
@@ -50,13 +50,13 @@ public class NotificationIdGenerator {
     public static int nextID() {
         int i = getInt("count", start) + 1;
         if (i < start + range) {
-            UALog.m1751v("Incrementing notification ID count", new Object[0]);
+            UALog.v("Incrementing notification ID count", new Object[0]);
             putInt("count", i);
         } else {
-            UALog.m1751v("Resetting notification ID count", new Object[0]);
+            UALog.v("Resetting notification ID count", new Object[0]);
             putInt("count", start);
         }
-        UALog.m1751v("Notification ID: %s", Integer.valueOf(i));
+        UALog.v("Notification ID: %s", new Object[]{Integer.valueOf(i)});
         return i;
     }
 }

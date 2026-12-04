@@ -6,7 +6,7 @@ import io.reactivex.functions.Function;
 import io.reactivex.internal.functions.ObjectHelper;
 import io.reactivex.internal.observers.BasicFuseableObserver;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class ObservableMap<T, U> extends AbstractObservableWithUpstream {
     final Function function;
 
@@ -52,7 +52,7 @@ public final class ObservableMap<T, U> extends AbstractObservableWithUpstream {
 
         @Override // io.reactivex.internal.fuseable.SimpleQueue
         public Object poll() throws Exception {
-            T tPoll = this.f3842qd.poll();
+            T tPoll = this.qd.poll();
             if (tPoll != null) {
                 return ObjectHelper.requireNonNull(this.mapper.apply(tPoll), "The mapper function returned a null value.");
             }

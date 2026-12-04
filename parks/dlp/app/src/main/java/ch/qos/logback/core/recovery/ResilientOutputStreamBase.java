@@ -8,12 +8,10 @@ import ch.qos.logback.core.status.StatusManager;
 import java.io.IOException;
 import java.io.OutputStream;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class ResilientOutputStreamBase extends OutputStream {
     private Context context;
-
-    /* JADX INFO: renamed from: os */
-    protected OutputStream f195os;
+    protected OutputStream os;
     private RecoveryCoordinator recoveryCoordinator;
     private int noContextWarning = 0;
     private int statusCount = 0;
@@ -67,7 +65,7 @@ public abstract class ResilientOutputStreamBase extends OutputStream {
         }
         addStatusIfCountNotOverLimit(new InfoStatus("Attempting to recover from IO failure on " + getDescription(), this));
         try {
-            this.f195os = openNewOutputStream();
+            this.os = openNewOutputStream();
             this.presumedClean = true;
         } catch (IOException e) {
             addStatusIfCountNotOverLimit(new ErrorStatus("Failed to open " + getDescription(), this, e));
@@ -76,7 +74,7 @@ public abstract class ResilientOutputStreamBase extends OutputStream {
 
     @Override // java.io.OutputStream, java.io.Closeable, java.lang.AutoCloseable
     public void close() throws IOException {
-        OutputStream outputStream = this.f195os;
+        OutputStream outputStream = this.os;
         if (outputStream != null) {
             outputStream.close();
         }
@@ -84,7 +82,7 @@ public abstract class ResilientOutputStreamBase extends OutputStream {
 
     @Override // java.io.OutputStream, java.io.Flushable
     public void flush() {
-        OutputStream outputStream = this.f195os;
+        OutputStream outputStream = this.os;
         if (outputStream != null) {
             try {
                 outputStream.flush();
@@ -124,7 +122,7 @@ public abstract class ResilientOutputStreamBase extends OutputStream {
             attemptRecovery();
         } else {
             try {
-                this.f195os.write(i);
+                this.os.write(i);
                 postSuccessfulWrite();
             } catch (IOException e) {
                 postIOFailure(e);
@@ -141,7 +139,7 @@ public abstract class ResilientOutputStreamBase extends OutputStream {
             attemptRecovery();
         } else {
             try {
-                this.f195os.write(bArr, i, i2);
+                this.os.write(bArr, i, i2);
                 postSuccessfulWrite();
             } catch (IOException e) {
                 postIOFailure(e);

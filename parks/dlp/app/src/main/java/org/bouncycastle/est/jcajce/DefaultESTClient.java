@@ -1,14 +1,13 @@
 package org.bouncycastle.est.jcajce;
 
-import com.google.common.base.Ascii;
-import com.urbanairship.AirshipConfigOptions;
-import com.urbanairship.reactnative.ReactMessageView;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.net.URL;
 import java.nio.charset.Charset;
 import java.util.Map;
 import java.util.Set;
+import okhttp3.internal.http.StatusLine;
+import org.apache.commons.lang3.StringUtils;
 import org.bouncycastle.est.ESTClient;
 import org.bouncycastle.est.ESTClientSourceProvider;
 import org.bouncycastle.est.ESTException;
@@ -18,11 +17,11 @@ import org.bouncycastle.est.ESTResponse;
 import org.bouncycastle.est.Source;
 import org.bouncycastle.util.Properties;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 class DefaultESTClient implements ESTClient {
     private final ESTClientSourceProvider sslSocketProvider;
     private static final Charset utf8 = Charset.forName("UTF-8");
-    private static byte[] CRLF = {Ascii.f3522CR, 10};
+    private static byte[] CRLF = {13, 10};
 
     private class PrintingOutputStream extends OutputStream {
         private final OutputStream tgt;
@@ -73,19 +72,19 @@ class DefaultESTClient implements ESTClient {
                 eSTRequest = eSTRequest.getListener().onConnection(sourceMakeSource, eSTRequest);
             }
             Set<String> setAsKeySet = Properties.asKeySet("org.bouncycastle.debug.est");
-            OutputStream printingOutputStream = (setAsKeySet.contains("output") || setAsKeySet.contains(AirshipConfigOptions.FEATURE_ALL)) ? new PrintingOutputStream(sourceMakeSource.getOutputStream()) : sourceMakeSource.getOutputStream();
+            OutputStream printingOutputStream = (setAsKeySet.contains("output") || setAsKeySet.contains("all")) ? new PrintingOutputStream(sourceMakeSource.getOutputStream()) : sourceMakeSource.getOutputStream();
             StringBuilder sb = new StringBuilder();
             sb.append(eSTRequest.getURL().getPath());
             sb.append(eSTRequest.getURL().getQuery() != null ? eSTRequest.getURL().getQuery() : "");
             String string = sb.toString();
             ESTRequestBuilder eSTRequestBuilder = new ESTRequestBuilder(eSTRequest);
             if (!eSTRequest.getHeaders().containsKey("Connection")) {
-                eSTRequestBuilder.addHeader("Connection", ReactMessageView.EVENT_CLOSE);
+                eSTRequestBuilder.addHeader("Connection", "close");
             }
             URL url = eSTRequest.getURL();
             eSTRequestBuilder.setHeader("Host", url.getPort() > -1 ? String.format("%s:%d", url.getHost(), Integer.valueOf(url.getPort())) : url.getHost());
             ESTRequest eSTRequestBuild = eSTRequestBuilder.build();
-            writeLine(printingOutputStream, eSTRequestBuild.getMethod() + " " + string + " HTTP/1.1");
+            writeLine(printingOutputStream, eSTRequestBuild.getMethod() + StringUtils.SPACE + string + " HTTP/1.1");
             for (Map.Entry<String, String[]> entry : eSTRequestBuild.getHeaders().entrySet()) {
                 String[] value = entry.getValue();
                 for (int i = 0; i != value.length; i++) {
@@ -123,7 +122,7 @@ class DefaultESTClient implements ESTClient {
                 case 302:
                 case 303:
                 case 306:
-                case 307:
+                case StatusLine.HTTP_TEMP_REDIRECT /* 307 */:
                     String header = eSTResponse.getHeader("Location");
                     if ("".equals(header)) {
                         throw new ESTException("Redirect status type: " + eSTResponse.getStatusCode() + " but no location header");

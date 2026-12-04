@@ -6,7 +6,7 @@ import androidx.annotation.NonNull;
 import androidx.camera.video.internal.utils.CodecUtil;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class AudioEncoderInfoImpl extends EncoderInfoImpl implements AudioEncoderInfo {
     private final MediaCodecInfo.AudioCapabilities mAudioCapabilities;
 

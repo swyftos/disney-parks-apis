@@ -25,7 +25,7 @@ import java.util.Stack;
 import java.util.TreeSet;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class SysUtil {
     @DoNotOptimize
     @Nullable
@@ -46,7 +46,7 @@ public final class SysUtil {
     public static void deleteOrThrow(File file) throws IOException {
         File parentFile = file.getParentFile();
         if (parentFile != null && !parentFile.canWrite() && !parentFile.setWritable(true)) {
-            LogUtil.m1405e("SysUtil", "Enable write permission failed: " + parentFile);
+            LogUtil.e("SysUtil", "Enable write permission failed: " + parentFile);
         }
         if (file.delete() || !file.exists()) {
             return;
@@ -111,7 +111,7 @@ public final class SysUtil {
                 }
                 return (String[]) arrayList.toArray(new String[arrayList.size()]);
             } catch (ErrnoException e) {
-                LogUtil.m1405e("SysUtil", String.format("Could not read /proc/self/exe. Falling back to default ABI list: %s. errno: %d Err msg: %s", Arrays.toString(strArr), Integer.valueOf(e.errno), e.getMessage()));
+                LogUtil.e("SysUtil", String.format("Could not read /proc/self/exe. Falling back to default ABI list: %s. errno: %d Err msg: %s", Arrays.toString(strArr), Integer.valueOf(e.errno), e.getMessage()));
                 return Build.SUPPORTED_ABIS;
             }
         }
@@ -227,7 +227,7 @@ public final class SysUtil {
                         throw th;
                     }
                 } catch (IOException e) {
-                    LogUtil.m1405e("SysUtil", "Syncing failed for " + file2 + ": " + e.getMessage());
+                    LogUtil.e("SysUtil", "Syncing failed for " + file2 + ": " + e.getMessage());
                 }
             }
         }
@@ -292,13 +292,13 @@ public final class SysUtil {
                 }
                 FileLocker fileLocker = getFileLocker(file2);
                 if (!file.setWritable(false)) {
-                    LogUtil.m1411w("SysUtil", "error removing " + file.getCanonicalPath() + " write permission");
+                    LogUtil.w("SysUtil", "error removing " + file.getCanonicalPath() + " write permission");
                 }
                 return fileLocker;
             } catch (Throwable th) {
                 th = th;
                 if (z && !file.setWritable(false)) {
-                    LogUtil.m1411w("SysUtil", "error removing " + file.getCanonicalPath() + " write permission");
+                    LogUtil.w("SysUtil", "error removing " + file.getCanonicalPath() + " write permission");
                 }
                 throw th;
             }
@@ -306,7 +306,7 @@ public final class SysUtil {
             th = th2;
             z = false;
             if (z) {
-                LogUtil.m1411w("SysUtil", "error removing " + file.getCanonicalPath() + " write permission");
+                LogUtil.w("SysUtil", "error removing " + file.getCanonicalPath() + " write permission");
             }
             throw th;
         }
@@ -346,7 +346,7 @@ public final class SysUtil {
         try {
             return (String) BaseDexClassLoader.class.getMethod("getLdLibraryPath", new Class[0]).invoke((BaseDexClassLoader) classLoader, new Object[0]);
         } catch (Exception e) {
-            LogUtil.m1406e("SysUtil", "Cannot call getLdLibraryPath", e);
+            LogUtil.e("SysUtil", "Cannot call getLdLibraryPath", e);
             return null;
         }
     }

@@ -5,8 +5,6 @@ import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.view.ViewGroup;
 import android.widget.ImageView;
-import com.facebook.react.uimanager.ViewProps;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.urbanairship.android.layout.property.HorizontalPosition;
 import com.urbanairship.android.layout.property.Position;
 import com.urbanairship.android.layout.property.VerticalPosition;
@@ -18,8 +16,8 @@ import kotlin.jvm.internal.SourceDebugExtension;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000B\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0007\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0000\u0018\u0000 \u00182\u00020\u0001:\u0001\u0018B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\b\u0010\u000e\u001a\u00020\u000fH\u0002J\u0006\u0010\u0010\u001a\u00020\u000fJ\u0006\u0010\u0011\u001a\u00020\u000fJ\u0010\u0010\u0012\u001a\u00020\u000f2\b\u0010\u0013\u001a\u0004\u0018\u00010\u0014J\u0010\u0010\u0015\u001a\u00020\u000f2\b\u0010\u0016\u001a\u0004\u0018\u00010\u0017R\u000e\u0010\u0005\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u001c\u0010\u000b\u001a\u0010\u0012\f\u0012\n \r*\u0004\u0018\u00010\u00030\u00030\fX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0019"}, m1836d2 = {"Lcom/urbanairship/android/layout/widget/CropImageDelegate;", "", "view", "Landroid/widget/ImageView;", "(Landroid/widget/ImageView;)V", "offsetHorizontal", "", "offsetVertical", "parentHeightSpec", "", "parentWidthSpec", "weakView", "Ljava/lang/ref/WeakReference;", "kotlin.jvm.PlatformType", "applyCropOffset", "", "onSizeChanged", "setImageDrawable", "setImagePosition", ViewProps.POSITION, "Lcom/urbanairship/android/layout/property/Position;", "setParentLayoutParams", "layoutParams", "Landroid/view/ViewGroup$LayoutParams;", "Companion", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
+@Metadata(d1 = {"\u0000B\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0007\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0000\u0018\u0000 \u00182\u00020\u0001:\u0001\u0018B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\b\u0010\u000e\u001a\u00020\u000fH\u0002J\u0006\u0010\u0010\u001a\u00020\u000fJ\u0006\u0010\u0011\u001a\u00020\u000fJ\u0010\u0010\u0012\u001a\u00020\u000f2\b\u0010\u0013\u001a\u0004\u0018\u00010\u0014J\u0010\u0010\u0015\u001a\u00020\u000f2\b\u0010\u0016\u001a\u0004\u0018\u00010\u0017R\u000e\u0010\u0005\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u001c\u0010\u000b\u001a\u0010\u0012\f\u0012\n \r*\u0004\u0018\u00010\u00030\u00030\fX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0019"}, d2 = {"Lcom/urbanairship/android/layout/widget/CropImageDelegate;", "", "view", "Landroid/widget/ImageView;", "(Landroid/widget/ImageView;)V", "offsetHorizontal", "", "offsetVertical", "parentHeightSpec", "", "parentWidthSpec", "weakView", "Ljava/lang/ref/WeakReference;", "kotlin.jvm.PlatformType", "applyCropOffset", "", "onSizeChanged", "setImageDrawable", "setImagePosition", "position", "Lcom/urbanairship/android/layout/property/Position;", "setParentLayoutParams", "layoutParams", "Landroid/view/ViewGroup$LayoutParams;", "Companion", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nCropImageDelegate.kt\nKotlin\n*S Kotlin\n*F\n+ 1 CropImageDelegate.kt\ncom/urbanairship/android/layout/widget/CropImageDelegate\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,118:1\n1#2:119\n*E\n"})
 public final class CropImageDelegate {
     private float offsetHorizontal;
@@ -28,7 +26,7 @@ public final class CropImageDelegate {
     private int parentWidthSpec;
     private final WeakReference weakView;
 
-    @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
     public /* synthetic */ class WhenMappings {
         public static final /* synthetic */ int[] $EnumSwitchMapping$0;
         public static final /* synthetic */ int[] $EnumSwitchMapping$1;
@@ -65,12 +63,12 @@ public final class CropImageDelegate {
         }
     }
 
-    public CropImageDelegate(@NotNull ImageView view) {
-        Intrinsics.checkNotNullParameter(view, "view");
-        this.weakView = new WeakReference(view);
+    public CropImageDelegate(@NotNull ImageView imageView) {
+        Intrinsics.checkNotNullParameter(imageView, "view");
+        this.weakView = new WeakReference(imageView);
         this.offsetHorizontal = 0.5f;
         this.offsetVertical = 0.5f;
-        view.setScaleType(ImageView.ScaleType.MATRIX);
+        imageView.setScaleType(ImageView.ScaleType.MATRIX);
     }
 
     public final void onSizeChanged() {
@@ -87,9 +85,10 @@ public final class CropImageDelegate {
         applyCropOffset();
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
     /* JADX WARN: Code duplicated, block: B:21:0x003e  */
     /* JADX WARN: Code duplicated, block: B:36:0x0065  */
-    public final void setImagePosition(@Nullable Position position) {
+    public final void setImagePosition(@Nullable Position position) throws NoWhenBranchMatchedException {
         float f;
         ImageView imageView = (ImageView) this.weakView.get();
         if (imageView == null) {
@@ -98,7 +97,7 @@ public final class CropImageDelegate {
         imageView.setScaleType(ImageView.ScaleType.MATRIX);
         HorizontalPosition horizontal = position != null ? position.getHorizontal() : null;
         int i = horizontal == null ? -1 : WhenMappings.$EnumSwitchMapping$0[horizontal.ordinal()];
-        float f2 = BitmapDescriptorFactory.HUE_RED;
+        float f2 = 0.0f;
         if (i == -1) {
             f = 0.5f;
         } else if (i == 1) {
@@ -158,7 +157,7 @@ public final class CropImageDelegate {
         float f8 = this.offsetHorizontal * (intrinsicWidth - f5);
         float f9 = this.offsetVertical * (intrinsicHeight - f7);
         RectF rectF = new RectF(f8, f9, f5 + f8, f7 + f9);
-        RectF rectF2 = new RectF(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, f4, f6);
+        RectF rectF2 = new RectF(0.0f, 0.0f, f4, f6);
         Matrix imageMatrix = imageView.getImageMatrix();
         imageMatrix.setRectToRect(rectF, rectF2, Matrix.ScaleToFit.FILL);
         Intrinsics.checkNotNullExpressionValue(imageMatrix, "apply(...)");

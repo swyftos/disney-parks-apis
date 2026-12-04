@@ -10,7 +10,6 @@ import androidx.media3.common.StreamKey;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
-import com.contentsquare.android.api.Currencies;
 import com.google.common.collect.ImmutableList;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.io.IOException;
@@ -19,7 +18,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class DownloadRequest implements Parcelable {
     public static final Parcelable.Creator<DownloadRequest> CREATOR = new Parcelable.Creator() { // from class: androidx.media3.exoplayer.offline.DownloadRequest.1
@@ -37,9 +36,7 @@ public final class DownloadRequest implements Parcelable {
     @Nullable
     public final String customCacheKey;
     public final byte[] data;
-
-    /* JADX INFO: renamed from: id */
-    public final String f117id;
+    public final String id;
 
     @Nullable
     public final byte[] keySetId;
@@ -60,16 +57,14 @@ public final class DownloadRequest implements Parcelable {
     public static class Builder {
         private String customCacheKey;
         private byte[] data;
-
-        /* JADX INFO: renamed from: id */
-        private final String f118id;
+        private final String id;
         private byte[] keySetId;
         private String mimeType;
         private List streamKeys;
         private final Uri uri;
 
         public Builder(String str, Uri uri) {
-            this.f118id = str;
+            this.id = str;
             this.uri = uri;
         }
 
@@ -104,14 +99,14 @@ public final class DownloadRequest implements Parcelable {
         }
 
         public DownloadRequest build() {
-            String str = this.f118id;
+            String str = this.id;
             Uri uri = this.uri;
             String str2 = this.mimeType;
-            List listM1516of = this.streamKeys;
-            if (listM1516of == null) {
-                listM1516of = ImmutableList.m1516of();
+            List listOf = this.streamKeys;
+            if (listOf == null) {
+                listOf = ImmutableList.of();
             }
-            return new DownloadRequest(str, uri, str2, listM1516of, this.keySetId, this.customCacheKey, this.data);
+            return new DownloadRequest(str, uri, str2, listOf, this.keySetId, this.customCacheKey, this.data);
         }
     }
 
@@ -120,7 +115,7 @@ public final class DownloadRequest implements Parcelable {
         if (iInferContentTypeForUriAndMimeType == 0 || iInferContentTypeForUriAndMimeType == 2 || iInferContentTypeForUriAndMimeType == 1) {
             Assertions.checkArgument(str3 == null, "customCacheKey must be null for type: " + iInferContentTypeForUriAndMimeType);
         }
-        this.f117id = str;
+        this.id = str;
         this.uri = uri;
         this.mimeType = str2;
         ArrayList arrayList = new ArrayList(list);
@@ -132,7 +127,7 @@ public final class DownloadRequest implements Parcelable {
     }
 
     DownloadRequest(Parcel parcel) {
-        this.f117id = (String) Util.castNonNull(parcel.readString());
+        this.id = (String) Util.castNonNull(parcel.readString());
         this.uri = Uri.parse((String) Util.castNonNull(parcel.readString()));
         this.mimeType = parcel.readString();
         int i = parcel.readInt();
@@ -151,12 +146,12 @@ public final class DownloadRequest implements Parcelable {
     }
 
     public DownloadRequest copyWithKeySetId(@Nullable byte[] bArr) {
-        return new DownloadRequest(this.f117id, this.uri, this.mimeType, this.streamKeys, bArr, this.customCacheKey, this.data);
+        return new DownloadRequest(this.id, this.uri, this.mimeType, this.streamKeys, bArr, this.customCacheKey, this.data);
     }
 
     public DownloadRequest copyWithMergedRequest(DownloadRequest downloadRequest) {
         List listEmptyList;
-        Assertions.checkArgument(this.f117id.equals(downloadRequest.f117id));
+        Assertions.checkArgument(this.id.equals(downloadRequest.id));
         if (this.streamKeys.isEmpty() || downloadRequest.streamKeys.isEmpty()) {
             listEmptyList = Collections.emptyList();
         } else {
@@ -168,15 +163,15 @@ public final class DownloadRequest implements Parcelable {
                 }
             }
         }
-        return new DownloadRequest(this.f117id, downloadRequest.uri, downloadRequest.mimeType, listEmptyList, downloadRequest.keySetId, downloadRequest.customCacheKey, downloadRequest.data);
+        return new DownloadRequest(this.id, downloadRequest.uri, downloadRequest.mimeType, listEmptyList, downloadRequest.keySetId, downloadRequest.customCacheKey, downloadRequest.data);
     }
 
     public MediaItem toMediaItem() {
-        return new MediaItem.Builder().setMediaId(this.f117id).setUri(this.uri).setCustomCacheKey(this.customCacheKey).setMimeType(this.mimeType).setStreamKeys(this.streamKeys).build();
+        return new MediaItem.Builder().setMediaId(this.id).setUri(this.uri).setCustomCacheKey(this.customCacheKey).setMimeType(this.mimeType).setStreamKeys(this.streamKeys).build();
     }
 
     public String toString() {
-        return this.mimeType + ":" + this.f117id;
+        return this.mimeType + ":" + this.id;
     }
 
     public boolean equals(@Nullable Object obj) {
@@ -184,11 +179,11 @@ public final class DownloadRequest implements Parcelable {
             return false;
         }
         DownloadRequest downloadRequest = (DownloadRequest) obj;
-        return this.f117id.equals(downloadRequest.f117id) && this.uri.equals(downloadRequest.uri) && Util.areEqual(this.mimeType, downloadRequest.mimeType) && this.streamKeys.equals(downloadRequest.streamKeys) && Arrays.equals(this.keySetId, downloadRequest.keySetId) && Util.areEqual(this.customCacheKey, downloadRequest.customCacheKey) && Arrays.equals(this.data, downloadRequest.data);
+        return this.id.equals(downloadRequest.id) && this.uri.equals(downloadRequest.uri) && Util.areEqual(this.mimeType, downloadRequest.mimeType) && this.streamKeys.equals(downloadRequest.streamKeys) && Arrays.equals(this.keySetId, downloadRequest.keySetId) && Util.areEqual(this.customCacheKey, downloadRequest.customCacheKey) && Arrays.equals(this.data, downloadRequest.data);
     }
 
     public final int hashCode() {
-        int iHashCode = ((this.f117id.hashCode() * Currencies.XAG) + this.uri.hashCode()) * 31;
+        int iHashCode = ((this.id.hashCode() * 961) + this.uri.hashCode()) * 31;
         String str = this.mimeType;
         int iHashCode2 = (((((iHashCode + (str != null ? str.hashCode() : 0)) * 31) + this.streamKeys.hashCode()) * 31) + Arrays.hashCode(this.keySetId)) * 31;
         String str2 = this.customCacheKey;
@@ -197,7 +192,7 @@ public final class DownloadRequest implements Parcelable {
 
     @Override // android.os.Parcelable
     public void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.f117id);
+        parcel.writeString(this.id);
         parcel.writeString(this.uri.toString());
         parcel.writeString(this.mimeType);
         parcel.writeInt(this.streamKeys.size());

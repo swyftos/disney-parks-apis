@@ -8,7 +8,7 @@ import androidx.test.internal.util.Checks;
 import org.junit.runner.Description;
 import org.junit.runner.notification.RunListener;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class TestEventClient {
     public static final TestEventClient NO_OP_CLIENT = new TestEventClient();
     private final OrchestratedInstrumentationListener notificationRunListener;

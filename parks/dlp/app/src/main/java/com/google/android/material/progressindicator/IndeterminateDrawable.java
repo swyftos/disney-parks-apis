@@ -1,6 +1,7 @@
 package com.google.android.material.progressindicator;
 
 import android.content.Context;
+import android.content.res.Resources;
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
 import android.graphics.Rect;
@@ -10,22 +11,21 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
 import androidx.annotation.VisibleForTesting;
-import androidx.collection.ScatterMapKt;
 import androidx.core.graphics.drawable.DrawableCompat;
 import androidx.vectordrawable.graphics.drawable.Animatable2Compat;
 import androidx.vectordrawable.graphics.drawable.VectorDrawableCompat;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.R;
 import com.google.android.material.progressindicator.BaseProgressIndicatorSpec;
+import com.google.android.material.transformation.FabTransformationScrimBehavior;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class IndeterminateDrawable<S extends BaseProgressIndicatorSpec> extends DrawableWithAnimatedVisibilityChange {
     private IndeterminateAnimatorDelegate animatorDelegate;
     private DrawingDelegate drawingDelegate;
     private Drawable staticDummyDrawable;
 
-    @Override // com.google.android.material.progressindicator.DrawableWithAnimatedVisibilityChange, androidx.vectordrawable.graphics.drawable.Animatable2Compat
+    @Override // com.google.android.material.progressindicator.DrawableWithAnimatedVisibilityChange
     public /* bridge */ /* synthetic */ void clearAnimationCallbacks() {
         super.clearAnimationCallbacks();
     }
@@ -50,7 +50,7 @@ public final class IndeterminateDrawable<S extends BaseProgressIndicatorSpec> ex
         return super.isHiding();
     }
 
-    @Override // com.google.android.material.progressindicator.DrawableWithAnimatedVisibilityChange, android.graphics.drawable.Animatable
+    @Override // com.google.android.material.progressindicator.DrawableWithAnimatedVisibilityChange
     public /* bridge */ /* synthetic */ boolean isRunning() {
         return super.isRunning();
     }
@@ -60,13 +60,13 @@ public final class IndeterminateDrawable<S extends BaseProgressIndicatorSpec> ex
         return super.isShowing();
     }
 
-    @Override // com.google.android.material.progressindicator.DrawableWithAnimatedVisibilityChange, androidx.vectordrawable.graphics.drawable.Animatable2Compat
+    @Override // com.google.android.material.progressindicator.DrawableWithAnimatedVisibilityChange
     public /* bridge */ /* synthetic */ void registerAnimationCallback(@NonNull Animatable2Compat.AnimationCallback animationCallback) {
         super.registerAnimationCallback(animationCallback);
     }
 
     @Override // com.google.android.material.progressindicator.DrawableWithAnimatedVisibilityChange, android.graphics.drawable.Drawable
-    public /* bridge */ /* synthetic */ void setAlpha(@IntRange(from = 0, m4to = ScatterMapKt.Sentinel) int i) {
+    public /* bridge */ /* synthetic */ void setAlpha(@IntRange(from = FabTransformationScrimBehavior.COLLAPSE_DELAY, to = 255) int i) {
         super.setAlpha(i);
     }
 
@@ -85,17 +85,17 @@ public final class IndeterminateDrawable<S extends BaseProgressIndicatorSpec> ex
         return super.setVisible(z, z2, z3);
     }
 
-    @Override // com.google.android.material.progressindicator.DrawableWithAnimatedVisibilityChange, android.graphics.drawable.Animatable
+    @Override // com.google.android.material.progressindicator.DrawableWithAnimatedVisibilityChange
     public /* bridge */ /* synthetic */ void start() {
         super.start();
     }
 
-    @Override // com.google.android.material.progressindicator.DrawableWithAnimatedVisibilityChange, android.graphics.drawable.Animatable
+    @Override // com.google.android.material.progressindicator.DrawableWithAnimatedVisibilityChange
     public /* bridge */ /* synthetic */ void stop() {
         super.stop();
     }
 
-    @Override // com.google.android.material.progressindicator.DrawableWithAnimatedVisibilityChange, androidx.vectordrawable.graphics.drawable.Animatable2Compat
+    @Override // com.google.android.material.progressindicator.DrawableWithAnimatedVisibilityChange
     public /* bridge */ /* synthetic */ boolean unregisterAnimationCallback(@NonNull Animatable2Compat.AnimationCallback animationCallback) {
         return super.unregisterAnimationCallback(animationCallback);
     }
@@ -128,7 +128,7 @@ public final class IndeterminateDrawable<S extends BaseProgressIndicatorSpec> ex
 
     static IndeterminateDrawable createCircularDrawable(Context context, CircularProgressIndicatorSpec circularProgressIndicatorSpec, CircularDrawingDelegate circularDrawingDelegate) {
         IndeterminateDrawable indeterminateDrawable = new IndeterminateDrawable(context, circularProgressIndicatorSpec, circularDrawingDelegate, new CircularIndeterminateAnimatorDelegate(circularProgressIndicatorSpec));
-        indeterminateDrawable.setStaticDummyDrawable(VectorDrawableCompat.create(context.getResources(), R.drawable.indeterminate_static, null));
+        indeterminateDrawable.setStaticDummyDrawable(VectorDrawableCompat.create(context.getResources(), R.drawable.indeterminate_static, (Resources.Theme) null));
         return indeterminateDrawable;
     }
 
@@ -174,14 +174,14 @@ public final class IndeterminateDrawable<S extends BaseProgressIndicatorSpec> ex
             int i = this.baseSpec.indicatorTrackGapSize;
             int alpha = getAlpha();
             if (i == 0) {
-                this.drawingDelegate.fillTrack(canvas, this.paint, BitmapDescriptorFactory.HUE_RED, 1.0f, this.baseSpec.trackColor, alpha, 0);
+                this.drawingDelegate.fillTrack(canvas, this.paint, 0.0f, 1.0f, this.baseSpec.trackColor, alpha, 0);
             } else {
                 DrawingDelegate.ActiveIndicator activeIndicator = (DrawingDelegate.ActiveIndicator) this.animatorDelegate.activeIndicators.get(0);
                 List list = this.animatorDelegate.activeIndicators;
                 DrawingDelegate.ActiveIndicator activeIndicator2 = (DrawingDelegate.ActiveIndicator) list.get(list.size() - 1);
                 DrawingDelegate drawingDelegate = this.drawingDelegate;
                 if (drawingDelegate instanceof LinearDrawingDelegate) {
-                    drawingDelegate.fillTrack(canvas, this.paint, BitmapDescriptorFactory.HUE_RED, activeIndicator.startFraction, this.baseSpec.trackColor, alpha, i);
+                    drawingDelegate.fillTrack(canvas, this.paint, 0.0f, activeIndicator.startFraction, this.baseSpec.trackColor, alpha, i);
                     this.drawingDelegate.fillTrack(canvas, this.paint, activeIndicator2.endFraction, 1.0f, this.baseSpec.trackColor, alpha, i);
                 } else {
                     alpha = 0;
@@ -201,7 +201,7 @@ public final class IndeterminateDrawable<S extends BaseProgressIndicatorSpec> ex
 
     private boolean isSystemAnimatorDisabled() {
         AnimatorDurationScaleProvider animatorDurationScaleProvider = this.animatorDurationScaleProvider;
-        return animatorDurationScaleProvider != null && animatorDurationScaleProvider.getSystemAnimatorDurationScale(this.context.getContentResolver()) == BitmapDescriptorFactory.HUE_RED;
+        return animatorDurationScaleProvider != null && animatorDurationScaleProvider.getSystemAnimatorDurationScale(this.context.getContentResolver()) == 0.0f;
     }
 
     @Nullable

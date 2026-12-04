@@ -6,7 +6,7 @@ import androidx.constraintlayout.core.motion.utils.TypedValues;
 import java.util.HashMap;
 import java.util.HashSet;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public abstract class MotionKey implements TypedValues {
     public static final String ALPHA = "alpha";
     public static final String CUSTOM = "CUSTOM";
@@ -30,7 +30,7 @@ public abstract class MotionKey implements TypedValues {
 
     @Override // 
     /* JADX INFO: renamed from: clone, reason: merged with bridge method [inline-methods] */
-    public abstract MotionKey mo2362clone();
+    public abstract MotionKey mo215clone();
 
     public abstract void getAttributeNames(HashSet<String> hashSet);
 

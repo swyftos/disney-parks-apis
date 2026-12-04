@@ -10,7 +10,7 @@ import androidx.annotation.ReplaceWith;
 import java.io.Serializable;
 import java.util.ArrayList;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class BundleCompat {
     public static <T> T getParcelable(Bundle bundle, String str, Class<T> cls) {
         if (Build.VERSION.SDK_INT >= 34) {

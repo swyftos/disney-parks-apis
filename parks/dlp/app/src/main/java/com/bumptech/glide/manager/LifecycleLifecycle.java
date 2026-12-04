@@ -9,7 +9,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final class LifecycleLifecycle implements Lifecycle, LifecycleObserver {
     private final androidx.lifecycle.Lifecycle lifecycle;
     private final Set lifecycleListeners = new HashSet();

@@ -5,8 +5,9 @@ import androidx.annotation.NonNull;
 import androidx.camera.core.impl.CaptureConfig;
 import androidx.camera.core.impl.Config;
 import androidx.camera.core.impl.Quirk;
+import androidx.core.os.EnvironmentCompat;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class ImageCaptureRotationOptionQuirk implements Quirk {
     static boolean load() {
         return isHuaweiMate20Lite() || isHonor9X() || isEmulatorAndApi21();
@@ -27,7 +28,7 @@ public final class ImageCaptureRotationOptionQuirk implements Quirk {
 
     private static boolean isEmulator() {
         String str = Build.FINGERPRINT;
-        if (!str.startsWith("generic") && !str.startsWith("unknown")) {
+        if (!str.startsWith("generic") && !str.startsWith(EnvironmentCompat.MEDIA_UNKNOWN)) {
             String str2 = Build.MODEL;
             if (!str2.contains("google_sdk") && !str2.contains("Emulator") && !str2.contains("Cuttlefish") && !str2.contains("Android SDK built for x86") && !Build.MANUFACTURER.contains("Genymotion") && ((!Build.BRAND.startsWith("generic") || !Build.DEVICE.startsWith("generic")) && !Build.PRODUCT.equals("google_sdk") && !Build.HARDWARE.contains("ranchu"))) {
                 return false;

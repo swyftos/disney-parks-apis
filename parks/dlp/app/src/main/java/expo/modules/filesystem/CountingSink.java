@@ -1,13 +1,12 @@
 package expo.modules.filesystem;
 
-import java.io.IOException;
 import kotlin.jvm.internal.Intrinsics;
 import okhttp3.RequestBody;
 import okio.Buffer;
 import okio.ForwardingSink;
 import okio.Sink;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class CountingSink extends ForwardingSink {
     private long bytesWritten;
     private final CountingRequestListener progressListener;
@@ -23,8 +22,7 @@ final class CountingSink extends ForwardingSink {
         this.progressListener = progressListener;
     }
 
-    @Override // okio.ForwardingSink, okio.Sink
-    public void write(Buffer source, long j) throws IOException {
+    public void write(Buffer source, long j) {
         Intrinsics.checkNotNullParameter(source, "source");
         super.write(source, j);
         long j2 = this.bytesWritten + j;

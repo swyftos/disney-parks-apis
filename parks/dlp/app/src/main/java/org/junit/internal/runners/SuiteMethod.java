@@ -6,7 +6,7 @@ import java.lang.reflect.Modifier;
 import junit.framework.Test;
 import junit.runner.BaseTestRunner;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class SuiteMethod extends JUnit38ClassRunner {
     public SuiteMethod(Class<?> cls) throws Throwable {
         super(testFromSuiteMethod(cls));

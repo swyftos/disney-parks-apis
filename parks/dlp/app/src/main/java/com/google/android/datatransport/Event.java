@@ -3,7 +3,7 @@ package com.google.android.datatransport;
 import androidx.annotation.Nullable;
 import com.google.auto.value.AutoValue;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @AutoValue
 public abstract class Event<T> {
     @Nullable

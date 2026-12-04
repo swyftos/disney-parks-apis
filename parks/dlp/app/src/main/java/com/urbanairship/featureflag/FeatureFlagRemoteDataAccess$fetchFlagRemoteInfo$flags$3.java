@@ -5,7 +5,7 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.FunctionReferenceImpl;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 /* synthetic */ class FeatureFlagRemoteDataAccess$fetchFlagRemoteInfo$flags$3 extends FunctionReferenceImpl implements Function1 {
     FeatureFlagRemoteDataAccess$fetchFlagRemoteInfo$flags$3(Object obj) {
         super(1, obj, FeatureFlagInfo.Companion.class, "fromJson", "fromJson$urbanairship_feature_flag_release(Lcom/urbanairship/json/JsonMap;)Lcom/urbanairship/featureflag/FeatureFlagInfo;", 0);

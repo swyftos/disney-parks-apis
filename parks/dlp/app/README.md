@@ -1,10 +1,13 @@
-# Export de l'application Disneyland Paris 7.16
+# Export de l'application Disneyland Paris 7.17.2
 
-Cet arbre contient la décompilation Java de l'application Android `fr.disneylandparis.android` en version **7.16** (`com.dlp.BuildConfig.VERSION_NAME`). Il reprend l'export `app/` du dépôt de référence DLP (commit `986d7bb12`, « migrate to updated app export v7.16 »). L'archive décompilée de la 7.17.2 est publiée séparément dans les GitHub Releases du projet ; la spécification [`DISNEYLAND_PARIS_API_SPEC.md`](../DISNEYLAND_PARIS_API_SPEC.md) documente les différences entre la 7.16 et la 7.17.2.
+Cet arbre reprend l'organisation `app/src/main/` des autres parcs. L'APK de base `fr.disneylandparis.android` 7.17.2 (`versionCode 1017172292`, SHA-256 `083d96f1a9e6ece2b816f6573c33a49e5aa479b699fc9317d715510d6481cd78`) provient du XAPK local `Disneyland®+Paris_7.17.2.xapk`.
 
-- `src/main/java/` : 28 232 fichiers Java. L'application est construite avec React Native et Expo (moteur Hermes). Le Java contient donc surtout le shell Android, les modules natifs (`com.dlp`, `com.disney`, OneID, Allegion, Urban Airship, Contentsquare, AppDynamics…) et les bibliothèques React Native. La logique métier JavaScript est compilée dans le bundle Hermes, qui ne fait pas partie de cet arbre.
-- Les ressources Android et les DEX ne sont pas versionnés.
+- `src/main/java/` : décompilation des **6 DEX** (29 783 fichiers `.java`) avec JADX 1.5.6 sur JDK 21, DEX par DEX (`-Xmx1500m`, `--no-res --threads-count 1 --show-bad-code`). L'application est en React Native/Expo : le Java contient le shell Android, les modules natifs (`com.dlp`, OneID, Allegion, Airship, AppDynamics, Contentsquare…) et les bibliothèques React Native.
+- `src/main/resources/raw_apk/` : 14 841 fichiers non-DEX des 20 APK du XAPK (sans `app-metadata.properties`), séparés par split, plus `manifest.json`. Extraction : [`tools/export_xapk_resources.py`](../../../tools/export_xapk_resources.py).
+- `jadx-logs/` : un journal par DEX et `status.tsv`. Les 6 DEX sortent avec le code `3` (erreurs partielles, code conservé) : 22 31 12 7 40 72 erreurs selon le DEX.
 
-**Secrets** : les 17 JWT présents dans `com/allegion/accesssdk/BuildConfig.java` et `com/allegion/accesshub/BuildConfig.java` sont remplacés par `REDACTED_ALLEGION_JWT`. Une recherche des autres motifs (clés Google ou AWS, clés privées, Stripe, Slack, GitHub, NewRelic, Mapbox, constantes `*_SECRET`, `*_API_KEY` ou `*_TOKEN`) n'a trouvé aucune autre valeur.
+**Non publiés** : les DEX (régénérables depuis le XAPK des Releases), les `resources.arsc` (clés tierces) et **`assets/index.android.bundle`**, le bundle Hermes (≈37,5 Mo) qui contient toute la logique JavaScript mais aussi les clés d'API embarquées. Il reste dans l'export local ; [`DLP_APP_INTERNALS.md`](../DLP_APP_INTERNALS.md) documente ce qui en a été extrait.
+
+**Secrets** : les 17 JWT et 4 constantes de test du SDK Allegion (`com/allegion/accesssdk/BuildConfig.java`, `com/allegion/accesshub/BuildConfig.java`) sont remplacés par `REDACTED_ALLEGION_JWT` et `REDACTED_ALLEGION_VALUE`. Une recherche des autres motifs connus n'a rien trouvé dans les fichiers versionnés.
 
 Les fichiers Java sont des reconstructions, pas le code source original ni un projet Android compilable.

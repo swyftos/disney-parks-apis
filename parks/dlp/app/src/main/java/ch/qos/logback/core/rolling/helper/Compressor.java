@@ -15,12 +15,12 @@ import java.util.zip.GZIPOutputStream;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class Compressor extends ContextAwareBase {
     final CompressionMode compressionMode;
 
-    /* JADX INFO: renamed from: ch.qos.logback.core.rolling.helper.Compressor$1 */
-    static /* synthetic */ class C17321 {
+    /* JADX INFO: renamed from: ch.qos.logback.core.rolling.helper.Compressor$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$ch$qos$logback$core$rolling$helper$CompressionMode;
 
         static {
@@ -65,7 +65,7 @@ public class Compressor extends ContextAwareBase {
     public static String computeFileNameStrWithoutCompSuffix(String str, CompressionMode compressionMode) {
         int i;
         int length = str.length();
-        int i2 = C17321.$SwitchMap$ch$qos$logback$core$rolling$helper$CompressionMode[compressionMode.ordinal()];
+        int i2 = AnonymousClass1.$SwitchMap$ch$qos$logback$core$rolling$helper$CompressionMode[compressionMode.ordinal()];
         if (i2 != 1) {
             if (i2 != 2) {
                 if (i2 == 3) {
@@ -320,7 +320,7 @@ public class Compressor extends ContextAwareBase {
     }
 
     public void compress(String str, String str2, String str3) throws Throwable {
-        int i = C17321.$SwitchMap$ch$qos$logback$core$rolling$helper$CompressionMode[this.compressionMode.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$ch$qos$logback$core$rolling$helper$CompressionMode[this.compressionMode.ordinal()];
         if (i == 1) {
             gzCompress(str, str2);
         } else if (i == 2) {

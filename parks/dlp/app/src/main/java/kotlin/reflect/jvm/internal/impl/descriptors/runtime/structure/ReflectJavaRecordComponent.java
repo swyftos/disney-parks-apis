@@ -9,7 +9,7 @@ import kotlin.reflect.jvm.internal.impl.load.java.structure.JavaRecordComponent;
 import kotlin.reflect.jvm.internal.impl.load.java.structure.JavaType;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nReflectJavaRecordComponent.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ReflectJavaRecordComponent.kt\norg/jetbrains/kotlin/descriptors/runtime/structure/ReflectJavaRecordComponent\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,68:1\n1#2:69\n*E\n"})
 public final class ReflectJavaRecordComponent extends ReflectJavaMember implements JavaRecordComponent {
     private final Object recordComponent;
@@ -19,9 +19,9 @@ public final class ReflectJavaRecordComponent extends ReflectJavaMember implemen
         return false;
     }
 
-    public ReflectJavaRecordComponent(@NotNull Object recordComponent) {
-        Intrinsics.checkNotNullParameter(recordComponent, "recordComponent");
-        this.recordComponent = recordComponent;
+    public ReflectJavaRecordComponent(@NotNull Object obj) {
+        Intrinsics.checkNotNullParameter(obj, "recordComponent");
+        this.recordComponent = obj;
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.load.java.structure.JavaRecordComponent

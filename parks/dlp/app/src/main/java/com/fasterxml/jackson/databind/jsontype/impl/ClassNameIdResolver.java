@@ -12,7 +12,7 @@ import java.io.IOException;
 import java.util.EnumMap;
 import java.util.EnumSet;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class ClassNameIdResolver extends TypeIdResolverBase {
     protected final PolymorphicTypeValidator _subTypeValidator;
 
@@ -34,8 +34,8 @@ public class ClassNameIdResolver extends TypeIdResolverBase {
     }
 
     @Override // com.fasterxml.jackson.databind.jsontype.TypeIdResolver
-    public JsonTypeInfo.EnumC3333Id getMechanism() {
-        return JsonTypeInfo.EnumC3333Id.CLASS;
+    public JsonTypeInfo.Id getMechanism() {
+        return JsonTypeInfo.Id.CLASS;
     }
 
     @Override // com.fasterxml.jackson.databind.jsontype.TypeIdResolver

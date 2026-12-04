@@ -1,14 +1,12 @@
 package com.fasterxml.jackson.databind.deser.std;
 
-import androidx.camera.video.AudioStats;
-import com.allegion.analytics.tracker.AlAppCenterEventTracker;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.core.JsonParseException;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.core.JsonToken;
 import com.fasterxml.jackson.core.exc.InputCoercionException;
-import com.fasterxml.jackson.core.p028io.NumberInput;
+import com.fasterxml.jackson.core.io.NumberInput;
 import com.fasterxml.jackson.databind.AnnotationIntrospector;
 import com.fasterxml.jackson.databind.BeanProperty;
 import com.fasterxml.jackson.databind.DeserializationContext;
@@ -31,14 +29,13 @@ import com.fasterxml.jackson.databind.util.AccessPattern;
 import com.fasterxml.jackson.databind.util.ClassUtil;
 import com.fasterxml.jackson.databind.util.Converter;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.microsoft.appcenter.ingestion.models.properties.LongTypedProperty;
 import java.io.IOException;
 import java.io.Serializable;
 import java.util.Collection;
 import java.util.Date;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class StdDeserializer<T> extends JsonDeserializer<T> implements Serializable {
     private static final long serialVersionUID = 1;
     protected final Class<?> _valueClass;
@@ -126,10 +123,10 @@ public abstract class StdDeserializer<T> extends JsonDeserializer<T> implements 
         }
         if (currentToken == JsonToken.VALUE_STRING) {
             String strTrim = jsonParser.getText().trim();
-            if ("true".equals(strTrim) || AlAppCenterEventTracker.APPCENTER_PROPERTY_SUCCESSFUL_TRUE.equals(strTrim)) {
+            if ("true".equals(strTrim) || "True".equals(strTrim)) {
                 return true;
             }
-            if ("false".equals(strTrim) || AlAppCenterEventTracker.APPCENTER_PROPERTY_SUCCESSFUL_FALSE.equals(strTrim)) {
+            if ("false".equals(strTrim) || "False".equals(strTrim)) {
                 return false;
             }
             if (_isEmptyOrTextualNull(strTrim)) {
@@ -223,7 +220,7 @@ public abstract class StdDeserializer<T> extends JsonDeserializer<T> implements 
             }
             if (currentTokenId == 8) {
                 if (!deserializationContext.isEnabled(DeserializationFeature.ACCEPT_FLOAT_AS_INT)) {
-                    _failDoubleToIntCoercion(jsonParser, deserializationContext, LongTypedProperty.TYPE);
+                    _failDoubleToIntCoercion(jsonParser, deserializationContext, "long");
                 }
                 return jsonParser.getValueAsLong();
             }
@@ -306,13 +303,13 @@ public abstract class StdDeserializer<T> extends JsonDeserializer<T> implements 
         if (currentTokenId != 3) {
             if (currentTokenId == 11) {
                 _verifyNullForPrimitive(deserializationContext);
-                return AudioStats.AUDIO_AMPLITUDE_NONE;
+                return 0.0d;
             }
             if (currentTokenId == 6) {
                 String strTrim = jsonParser.getText().trim();
                 if (_isEmptyOrTextualNull(strTrim)) {
                     _verifyNullForPrimitiveCoercion(deserializationContext, strTrim);
-                    return AudioStats.AUDIO_AMPLITUDE_NONE;
+                    return 0.0d;
                 }
                 return _parseDoublePrimitive(deserializationContext, strTrim);
             }
@@ -401,7 +398,7 @@ public abstract class StdDeserializer<T> extends JsonDeserializer<T> implements 
     }
 
     protected static final double parseDouble(String str) throws NumberFormatException {
-        if ("2.2250738585072012e-308".equals(str)) {
+        if (NumberInput.NASTY_SMALL_DOUBLE.equals(str)) {
             return Double.MIN_NORMAL;
         }
         return Double.parseDouble(str);

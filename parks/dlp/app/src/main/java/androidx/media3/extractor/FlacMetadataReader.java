@@ -13,7 +13,7 @@ import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class FlacMetadataReader {
 
@@ -81,7 +81,7 @@ public final class FlacMetadataReader {
                 ParsableByteArray parsableByteArray = new ParsableByteArray(bits2);
                 extractorInput.readFully(parsableByteArray.getData(), 0, bits2);
                 parsableByteArray.skipBytes(4);
-                flacStreamMetadataHolder.flacStreamMetadata = flacStreamMetadata.copyWithPictureFrames(ImmutableList.m1517of(PictureFrame.fromPictureBlock(parsableByteArray)));
+                flacStreamMetadataHolder.flacStreamMetadata = flacStreamMetadata.copyWithPictureFrames(ImmutableList.of(PictureFrame.fromPictureBlock(parsableByteArray)));
             } else {
                 extractorInput.skipFully(bits2);
             }

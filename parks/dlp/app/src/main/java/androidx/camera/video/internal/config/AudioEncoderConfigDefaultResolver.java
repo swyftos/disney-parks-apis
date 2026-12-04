@@ -10,7 +10,7 @@ import androidx.camera.video.internal.encoder.AudioEncoderConfig;
 import androidx.core.util.Supplier;
 import androidx.media3.extractor.OpusUtil;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class AudioEncoderConfigDefaultResolver implements Supplier<AudioEncoderConfig> {
     private final int mAudioProfile;
     private final AudioSettings mAudioSettings;
@@ -31,7 +31,7 @@ public final class AudioEncoderConfigDefaultResolver implements Supplier<AudioEn
     @NonNull
     public AudioEncoderConfig get() {
         Range<Integer> bitrate = this.mAudioSpec.getBitrate();
-        Logger.m28d("AudioEncCfgDefaultRslvr", "Using fallback AUDIO bitrate");
+        Logger.d("AudioEncCfgDefaultRslvr", "Using fallback AUDIO bitrate");
         return AudioEncoderConfig.builder().setMimeType(this.mMimeType).setProfile(this.mAudioProfile).setInputTimebase(this.mInputTimeBase).setChannelCount(this.mAudioSettings.getChannelCount()).setSampleRate(this.mAudioSettings.getSampleRate()).setBitrate(AudioConfigUtil.scaleAndClampBitrate(156000, this.mAudioSettings.getChannelCount(), 2, this.mAudioSettings.getSampleRate(), OpusUtil.SAMPLE_RATE, bitrate)).build();
     }
 }

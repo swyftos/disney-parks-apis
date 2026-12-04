@@ -9,9 +9,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible(emulated = true)
 public final class Splitter {
     private final int limit;
@@ -34,13 +33,11 @@ public final class Splitter {
         this.limit = i;
     }
 
-    /* JADX INFO: renamed from: on */
-    public static Splitter m1495on(char c) {
-        return m1496on(CharMatcher.m1486is(c));
+    public static Splitter on(char c) {
+        return on(CharMatcher.is(c));
     }
 
-    /* JADX INFO: renamed from: on */
-    public static Splitter m1496on(final CharMatcher charMatcher) {
+    public static Splitter on(final CharMatcher charMatcher) {
         Preconditions.checkNotNull(charMatcher);
         return new Splitter(new Strategy() { // from class: com.google.common.base.Splitter.1
             @Override // com.google.common.base.Splitter.Strategy
@@ -60,11 +57,10 @@ public final class Splitter {
         });
     }
 
-    /* JADX INFO: renamed from: on */
-    public static Splitter m1497on(final String str) {
+    public static Splitter on(final String str) {
         Preconditions.checkArgument(str.length() != 0, "The separator may not be the empty string.");
         if (str.length() == 1) {
-            return m1495on(str.charAt(0));
+            return on(str.charAt(0));
         }
         return new Splitter(new Strategy() { // from class: com.google.common.base.Splitter.2
             @Override // com.google.common.base.Splitter.Strategy
@@ -95,8 +91,7 @@ public final class Splitter {
     }
 
     @GwtIncompatible
-    /* JADX INFO: renamed from: on */
-    public static Splitter m1498on(Pattern pattern) {
+    public static Splitter on(Pattern pattern) {
         return onPatternInternal(new JdkPattern(pattern));
     }
 
@@ -180,11 +175,11 @@ public final class Splitter {
             }
 
             public String toString() {
-                Joiner joinerM1489on = Joiner.m1489on(", ");
+                Joiner joinerOn = Joiner.on(", ");
                 StringBuilder sb = new StringBuilder();
-                sb.append(AbstractJsonLexerKt.BEGIN_LIST);
-                StringBuilder sbAppendTo = joinerM1489on.appendTo(sb, (Iterable<? extends Object>) this);
-                sbAppendTo.append(AbstractJsonLexerKt.END_LIST);
+                sb.append('[');
+                StringBuilder sbAppendTo = joinerOn.appendTo(sb, (Iterable<? extends Object>) this);
+                sbAppendTo.append(']');
                 return sbAppendTo.toString();
             }
         };
@@ -206,11 +201,11 @@ public final class Splitter {
     }
 
     public MapSplitter withKeyValueSeparator(String str) {
-        return withKeyValueSeparator(m1497on(str));
+        return withKeyValueSeparator(on(str));
     }
 
     public MapSplitter withKeyValueSeparator(char c) {
-        return withKeyValueSeparator(m1495on(c));
+        return withKeyValueSeparator(on(c));
     }
 
     public MapSplitter withKeyValueSeparator(Splitter splitter) {

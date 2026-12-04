@@ -20,7 +20,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class GlideExecutor implements ExecutorService {
     private static final long KEEP_ALIVE_TIME_MS = TimeUnit.SECONDS.toMillis(10);
     private static volatile int bestThreadCount;

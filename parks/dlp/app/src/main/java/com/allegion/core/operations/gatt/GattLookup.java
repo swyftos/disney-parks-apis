@@ -14,7 +14,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class GattLookup {
     private static GattLookup gattLookup;
     private UUID[] serviceUUIDs;
@@ -47,13 +47,13 @@ public class GattLookup {
                     sb.append(line);
                 }
             } catch (IOException e) {
-                AlLog.m448e(e);
+                AlLog.e(e);
             }
         }
         try {
             deviceGATT = (DeviceGATT) gson.fromJson(sb.toString(), type);
         } catch (JsonSyntaxException e2) {
-            AlLog.m448e(e2);
+            AlLog.e(e2);
             deviceGATT = null;
         }
         if (deviceGATT == null || deviceGATT.getServices() == null) {
@@ -70,7 +70,7 @@ public class GattLookup {
                 try {
                     this.uuids.put(deviceCharacteristic.getName(), UUID.fromString(deviceCharacteristic.getUuid()));
                 } catch (IllegalArgumentException e3) {
-                    AlLog.m447e("Invalid argument in either characteristic name or uuid", e3);
+                    AlLog.e("Invalid argument in either characteristic name or uuid", e3);
                     String strReplace = deviceCharacteristic.getUuid().replace("-", "");
                     this.uuids.put(deviceCharacteristic.getName(), new UUID(new BigInteger(strReplace.substring(0, 16), 16).longValue(), new BigInteger(strReplace.substring(16), 16).longValue()));
                 }

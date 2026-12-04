@@ -1,5 +1,6 @@
 package com.appdynamics.repacked.gson.reflect;
 
+import ch.qos.logback.core.CoreConstants;
 import com.appdynamics.repacked.gson.internal.C$Gson$Types;
 import java.lang.reflect.GenericArrayType;
 import java.lang.reflect.ParameterizedType;
@@ -9,7 +10,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class TypeToken<T> {
     private final int hashCode;
     private final Class rawType;
@@ -161,7 +162,7 @@ public class TypeToken<T> {
         sb.append(type.getClass().getName());
         sb.append(", for type token: ");
         sb.append(type.toString());
-        sb.append('.');
+        sb.append(CoreConstants.DOT);
         return new AssertionError(sb.toString());
     }
 

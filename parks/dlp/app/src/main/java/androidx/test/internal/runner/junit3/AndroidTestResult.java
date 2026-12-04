@@ -11,7 +11,7 @@ import junit.framework.Test;
 import junit.framework.TestCase;
 import junit.framework.TestResult;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class AndroidTestResult extends DelegatingTestResult {
     private final Bundle bundle;
     private final Instrumentation instr;
@@ -23,7 +23,6 @@ class AndroidTestResult extends DelegatingTestResult {
         this.instr = instrumentation;
     }
 
-    @Override // junit.framework.TestResult
     protected void run(TestCase testCase) {
         if (testCase instanceof AndroidTestCase) {
             ((AndroidTestCase) testCase).setContext(this.instr.getTargetContext());
@@ -38,16 +37,15 @@ class AndroidTestResult extends DelegatingTestResult {
         this.timeout = j;
     }
 
-    @Override // junit.framework.TestResult
     public void runProtected(Test test, Protectable protectable) {
         try {
             protectable.protect();
-        } catch (InterruptedException unused) {
-            super.addError(test, new TimeoutException(String.format("Test timed out after %d milliseconds", Long.valueOf(this.timeout))));
         } catch (ThreadDeath e) {
             throw e;
         } catch (AssertionFailedError e2) {
             super.addFailure(test, e2);
+        } catch (InterruptedException unused) {
+            super.addError(test, new TimeoutException(String.format("Test timed out after %d milliseconds", Long.valueOf(this.timeout))));
         } catch (Throwable th) {
             super.addError(test, th);
         }

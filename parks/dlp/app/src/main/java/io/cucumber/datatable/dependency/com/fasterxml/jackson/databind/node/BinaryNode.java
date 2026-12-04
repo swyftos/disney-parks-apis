@@ -8,7 +8,7 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.Serialize
 import java.io.IOException;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class BinaryNode extends ValueNode {
     static final BinaryNode EMPTY_BINARY_NODE = new BinaryNode(new byte[0]);
     protected final byte[] _data;

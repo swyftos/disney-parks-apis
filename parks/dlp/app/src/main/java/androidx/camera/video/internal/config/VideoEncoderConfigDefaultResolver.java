@@ -13,7 +13,7 @@ import androidx.camera.video.internal.utils.DynamicRangeUtil;
 import androidx.core.util.Supplier;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class VideoEncoderConfigDefaultResolver implements Supplier<VideoEncoderConfig> {
     private final DynamicRange mDynamicRange;
     private final Range mExpectedFrameRateRange;
@@ -38,9 +38,9 @@ public class VideoEncoderConfigDefaultResolver implements Supplier<VideoEncoderC
     @NonNull
     public VideoEncoderConfig get() {
         int iResolveFrameRate = resolveFrameRate();
-        Logger.m28d("VidEncCfgDefaultRslvr", "Resolved VIDEO frame rate: " + iResolveFrameRate + "fps");
+        Logger.d("VidEncCfgDefaultRslvr", "Resolved VIDEO frame rate: " + iResolveFrameRate + "fps");
         Range<Integer> bitrate = this.mVideoSpec.getBitrate();
-        Logger.m28d("VidEncCfgDefaultRslvr", "Using fallback VIDEO bitrate");
+        Logger.d("VidEncCfgDefaultRslvr", "Using fallback VIDEO bitrate");
         int bitDepth = this.mDynamicRange.getBitDepth();
         int width = this.mSurfaceSize.getWidth();
         Size size = VIDEO_SIZE_BASE;
@@ -53,7 +53,7 @@ public class VideoEncoderConfigDefaultResolver implements Supplier<VideoEncoderC
         Range range = this.mExpectedFrameRateRange;
         Range<Integer> range2 = SurfaceRequest.FRAME_RATE_RANGE_UNSPECIFIED;
         int iIntValue = !Objects.equals(range, range2) ? ((Integer) VALID_FRAME_RATE_RANGE.clamp((Integer) this.mExpectedFrameRateRange.getUpper())).intValue() : 30;
-        Logger.m28d("VidEncCfgDefaultRslvr", String.format("Default resolved frame rate: %dfps. [Expected operating range: %s]", Integer.valueOf(iIntValue), Objects.equals(this.mExpectedFrameRateRange, range2) ? this.mExpectedFrameRateRange : "<UNSPECIFIED>"));
+        Logger.d("VidEncCfgDefaultRslvr", String.format("Default resolved frame rate: %dfps. [Expected operating range: %s]", Integer.valueOf(iIntValue), Objects.equals(this.mExpectedFrameRateRange, range2) ? this.mExpectedFrameRateRange : "<UNSPECIFIED>"));
         return iIntValue;
     }
 }

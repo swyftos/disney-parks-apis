@@ -1,10 +1,11 @@
 package org.bouncycastle.crypto.digests;
 
+import org.bouncycastle.bcpg.sig.RevocationKeyTags;
 import org.bouncycastle.crypto.ExtendedDigest;
 import org.bouncycastle.util.Memoable;
 import org.bouncycastle.util.Pack;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class GeneralDigest implements ExtendedDigest, Memoable {
     private long byteCount;
     private final byte[] xBuf;
@@ -37,7 +38,7 @@ public abstract class GeneralDigest implements ExtendedDigest, Memoable {
 
     public void finish() {
         long j = this.byteCount << 3;
-        byte b = -128;
+        byte b = RevocationKeyTags.CLASS_DEFAULT;
         while (true) {
             update(b);
             if (this.xBufOff == 0) {

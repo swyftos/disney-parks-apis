@@ -1,6 +1,8 @@
 package org.bouncycastle.pqc.math.linearalgebra;
 
-/* JADX INFO: loaded from: classes6.dex */
+import org.apache.commons.lang3.StringUtils;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class IntUtils {
     public static int[] clone(int[] iArr) {
         int[] iArr2 = new int[iArr.length];
@@ -72,7 +74,7 @@ public final class IntUtils {
     public static String toString(int[] iArr) {
         String str = "";
         for (int i : iArr) {
-            str = str + i + " ";
+            str = str + i + StringUtils.SPACE;
         }
         return str;
     }

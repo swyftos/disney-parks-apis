@@ -1,10 +1,9 @@
 package com.google.common.math;
 
-import androidx.camera.video.AudioStats;
 import java.math.BigInteger;
 import java.math.RoundingMode;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class MathPreconditions {
     static int checkPositive(String str, int i) {
         if (i > 0) {
@@ -49,7 +48,7 @@ abstract class MathPreconditions {
     }
 
     static double checkNonNegative(String str, double d) {
-        if (d >= AudioStats.AUDIO_AMPLITUDE_NONE) {
+        if (d >= 0.0d) {
             return d;
         }
         throw new IllegalArgumentException(str + " (" + d + ") must be >= 0");

@@ -4,7 +4,7 @@ import kotlin.Unit;
 import kotlin.coroutines.CoroutineContext;
 import kotlinx.coroutines.CoroutineExceptionHandlerKt;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class ProducerCoroutine extends ChannelCoroutine implements ProducerScope {
     @Override // kotlinx.coroutines.channels.ProducerScope
     public /* bridge */ /* synthetic */ SendChannel getChannel() {

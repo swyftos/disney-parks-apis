@@ -4,7 +4,7 @@ import java.security.SecureRandom;
 import org.bouncycastle.bcpg.S2K;
 import org.bouncycastle.openpgp.PGPException;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class PBESecretKeyEncryptor {
     protected int encAlgorithm;
     protected char[] passPhrase;

@@ -6,10 +6,9 @@ import android.graphics.PorterDuffXfermode;
 import android.os.Build;
 import android.os.LocaleList;
 import androidx.annotation.NonNull;
-import androidx.core.view.ViewCompat;
 import com.airbnb.lottie.utils.MiscUtils;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class LPaint extends Paint {
     @Override // android.graphics.Paint
     public void setTextLocales(@NonNull LocaleList localeList) {
@@ -34,7 +33,7 @@ public class LPaint extends Paint {
     @Override // android.graphics.Paint
     public void setAlpha(int i) {
         if (Build.VERSION.SDK_INT < 30) {
-            setColor((MiscUtils.clamp(i, 0, 255) << 24) | (getColor() & ViewCompat.MEASURED_SIZE_MASK));
+            setColor((MiscUtils.clamp(i, 0, 255) << 24) | (getColor() & 16777215));
         } else {
             super.setAlpha(MiscUtils.clamp(i, 0, 255));
         }

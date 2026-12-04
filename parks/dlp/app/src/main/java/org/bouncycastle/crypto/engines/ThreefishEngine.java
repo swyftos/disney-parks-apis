@@ -7,7 +7,7 @@ import org.bouncycastle.crypto.OutputLengthException;
 import org.bouncycastle.crypto.params.KeyParameter;
 import org.bouncycastle.crypto.params.TweakableBlockCipherParameters;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ThreefishEngine implements BlockCipher {
     public static final int BLOCKSIZE_1024 = 1024;
     public static final int BLOCKSIZE_256 = 256;
@@ -21,12 +21,8 @@ public class ThreefishEngine implements BlockCipher {
     private ThreefishCipher cipher;
     private long[] currentBlock;
     private boolean forEncryption;
-
-    /* JADX INFO: renamed from: kw */
-    private long[] f4409kw;
-
-    /* JADX INFO: renamed from: t */
-    private long[] f4410t;
+    private long[] kw;
+    private long[] t;
 
     private static final class Threefish1024Cipher extends ThreefishCipher {
         public Threefish1024Cipher(long[] jArr, long[] jArr2) {
@@ -35,8 +31,8 @@ public class ThreefishEngine implements BlockCipher {
 
         @Override // org.bouncycastle.crypto.engines.ThreefishEngine.ThreefishCipher
         void decryptBlock(long[] jArr, long[] jArr2) {
-            long[] jArr3 = this.f4411kw;
-            long[] jArr4 = this.f4412t;
+            long[] jArr3 = this.kw;
+            long[] jArr4 = this.t;
             int[] iArr = ThreefishEngine.MOD17;
             int[] iArr2 = ThreefishEngine.MOD3;
             if (jArr3.length != 33) {
@@ -299,8 +295,8 @@ public class ThreefishEngine implements BlockCipher {
 
         @Override // org.bouncycastle.crypto.engines.ThreefishEngine.ThreefishCipher
         void encryptBlock(long[] jArr, long[] jArr2) {
-            long[] jArr3 = this.f4411kw;
-            long[] jArr4 = this.f4412t;
+            long[] jArr3 = this.kw;
+            long[] jArr4 = this.t;
             int[] iArr = ThreefishEngine.MOD17;
             int[] iArr2 = ThreefishEngine.MOD3;
             if (jArr3.length != 33) {
@@ -581,8 +577,8 @@ public class ThreefishEngine implements BlockCipher {
 
         @Override // org.bouncycastle.crypto.engines.ThreefishEngine.ThreefishCipher
         void decryptBlock(long[] jArr, long[] jArr2) {
-            long[] jArr3 = this.f4411kw;
-            long[] jArr4 = this.f4412t;
+            long[] jArr3 = this.kw;
+            long[] jArr4 = this.t;
             int[] iArr = ThreefishEngine.MOD5;
             int[] iArr2 = ThreefishEngine.MOD3;
             if (jArr3.length != 9) {
@@ -661,8 +657,8 @@ public class ThreefishEngine implements BlockCipher {
 
         @Override // org.bouncycastle.crypto.engines.ThreefishEngine.ThreefishCipher
         void encryptBlock(long[] jArr, long[] jArr2) {
-            long[] jArr3 = this.f4411kw;
-            long[] jArr4 = this.f4412t;
+            long[] jArr3 = this.kw;
+            long[] jArr4 = this.t;
             int[] iArr = ThreefishEngine.MOD5;
             int[] iArr2 = ThreefishEngine.MOD3;
             if (jArr3.length != 9) {
@@ -750,8 +746,8 @@ public class ThreefishEngine implements BlockCipher {
 
         @Override // org.bouncycastle.crypto.engines.ThreefishEngine.ThreefishCipher
         public void decryptBlock(long[] jArr, long[] jArr2) {
-            long[] jArr3 = this.f4411kw;
-            long[] jArr4 = this.f4412t;
+            long[] jArr3 = this.kw;
+            long[] jArr4 = this.t;
             int[] iArr = ThreefishEngine.MOD9;
             int[] iArr2 = ThreefishEngine.MOD3;
             if (jArr3.length != 17) {
@@ -897,8 +893,8 @@ public class ThreefishEngine implements BlockCipher {
 
         @Override // org.bouncycastle.crypto.engines.ThreefishEngine.ThreefishCipher
         public void encryptBlock(long[] jArr, long[] jArr2) {
-            long[] jArr3 = this.f4411kw;
-            long[] jArr4 = this.f4412t;
+            long[] jArr3 = this.kw;
+            long[] jArr4 = this.t;
             int[] iArr = ThreefishEngine.MOD9;
             int[] iArr2 = ThreefishEngine.MOD3;
             if (jArr3.length != 17) {
@@ -1045,16 +1041,12 @@ public class ThreefishEngine implements BlockCipher {
     }
 
     private static abstract class ThreefishCipher {
-
-        /* JADX INFO: renamed from: kw */
-        protected final long[] f4411kw;
-
-        /* JADX INFO: renamed from: t */
-        protected final long[] f4412t;
+        protected final long[] kw;
+        protected final long[] t;
 
         protected ThreefishCipher(long[] jArr, long[] jArr2) {
-            this.f4411kw = jArr;
-            this.f4412t = jArr2;
+            this.kw = jArr;
+            this.t = jArr2;
         }
 
         abstract void decryptBlock(long[] jArr, long[] jArr2);
@@ -1085,14 +1077,14 @@ public class ThreefishEngine implements BlockCipher {
     public ThreefishEngine(int i) {
         ThreefishCipher threefish256Cipher;
         long[] jArr = new long[5];
-        this.f4410t = jArr;
+        this.t = jArr;
         int i2 = i / 8;
         this.blocksizeBytes = i2;
         int i3 = i2 / 8;
         this.blocksizeWords = i3;
         this.currentBlock = new long[i3];
         long[] jArr2 = new long[(i3 * 2) + 1];
-        this.f4409kw = jArr2;
+        this.kw = jArr2;
         if (i == 256) {
             threefish256Cipher = new Threefish256Cipher(jArr2, jArr);
         } else if (i == 512) {
@@ -1127,12 +1119,12 @@ public class ThreefishEngine implements BlockCipher {
         while (true) {
             int i2 = this.blocksizeWords;
             if (i >= i2) {
-                long[] jArr2 = this.f4409kw;
+                long[] jArr2 = this.kw;
                 jArr2[i2] = j;
                 System.arraycopy(jArr2, 0, jArr2, i2 + 1, i2);
                 return;
             } else {
-                long[] jArr3 = this.f4409kw;
+                long[] jArr3 = this.kw;
                 long j2 = jArr[i];
                 jArr3[i] = j2;
                 j ^= j2;
@@ -1145,7 +1137,7 @@ public class ThreefishEngine implements BlockCipher {
         if (jArr.length != 2) {
             throw new IllegalArgumentException("Tweak must be 2 words.");
         }
-        long[] jArr2 = this.f4410t;
+        long[] jArr2 = this.t;
         long j = jArr[0];
         jArr2[0] = j;
         long j2 = jArr[1];
@@ -1258,7 +1250,7 @@ public class ThreefishEngine implements BlockCipher {
     }
 
     public int processBlock(long[] jArr, long[] jArr2) throws IllegalStateException, DataLengthException {
-        long[] jArr3 = this.f4409kw;
+        long[] jArr3 = this.kw;
         int i = this.blocksizeWords;
         if (jArr3[i] == 0) {
             throw new IllegalStateException("Threefish engine not initialised");

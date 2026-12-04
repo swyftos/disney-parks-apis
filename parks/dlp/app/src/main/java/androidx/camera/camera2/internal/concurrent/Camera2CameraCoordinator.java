@@ -25,7 +25,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class Camera2CameraCoordinator implements CameraCoordinator {
     private final CameraManagerCompat mCameraManager;
     private int mCameraOperatingMode = 0;
@@ -126,7 +126,7 @@ public class Camera2CameraCoordinator implements CameraCoordinator {
         try {
             hashSet = this.mCameraManager.getConcurrentCameraIds();
         } catch (CameraAccessExceptionCompat unused) {
-            Logger.m30e("Camera2CameraCoordinator", "Failed to get concurrent camera ids");
+            Logger.e("Camera2CameraCoordinator", "Failed to get concurrent camera ids");
         }
         Iterator<Set<String>> it = hashSet.iterator();
         while (it.hasNext()) {
@@ -147,7 +147,7 @@ public class Camera2CameraCoordinator implements CameraCoordinator {
                         ((List) this.mConcurrentCameraIdMap.get(str2)).add((String) arrayList.get(0));
                     }
                 } catch (InitializationException unused2) {
-                    Logger.m28d("Camera2CameraCoordinator", "Concurrent camera id pair: (" + str + ", " + str2 + ") is not backward compatible");
+                    Logger.d("Camera2CameraCoordinator", "Concurrent camera id pair: (" + str + ", " + str2 + ") is not backward compatible");
                 }
             }
         }

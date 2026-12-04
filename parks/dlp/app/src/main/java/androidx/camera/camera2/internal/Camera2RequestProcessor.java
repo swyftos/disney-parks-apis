@@ -25,7 +25,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class Camera2RequestProcessor implements RequestProcessor {
     private CaptureSession mCaptureSession;
     private List mProcessorSurfaces;
@@ -66,12 +66,12 @@ public class Camera2RequestProcessor implements RequestProcessor {
 
     private boolean isRequestValid(RequestProcessor.Request request) {
         if (request.getTargetOutputConfigIds().isEmpty()) {
-            Logger.m30e("Camera2RequestProcessor", "Unable to submit the RequestProcessor.Request: empty targetOutputConfigIds");
+            Logger.e("Camera2RequestProcessor", "Unable to submit the RequestProcessor.Request: empty targetOutputConfigIds");
             return false;
         }
         for (Integer num : request.getTargetOutputConfigIds()) {
             if (findSurface(num.intValue()) == null) {
-                Logger.m30e("Camera2RequestProcessor", "Unable to submit the RequestProcessor.Request: targetOutputConfigId(" + num + ") is not a valid id");
+                Logger.e("Camera2RequestProcessor", "Unable to submit the RequestProcessor.Request: targetOutputConfigId(" + num + ") is not a valid id");
                 return false;
             }
         }

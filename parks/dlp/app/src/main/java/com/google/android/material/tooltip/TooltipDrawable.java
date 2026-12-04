@@ -17,9 +17,7 @@ import androidx.annotation.Px;
 import androidx.annotation.RestrictTo;
 import androidx.annotation.StringRes;
 import androidx.annotation.StyleRes;
-import androidx.camera.video.AudioStats;
 import androidx.core.graphics.ColorUtils;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.R;
 import com.google.android.material.animation.AnimationUtils;
 import com.google.android.material.color.MaterialColors;
@@ -32,7 +30,7 @@ import com.google.android.material.shape.MarkerEdgeTreatment;
 import com.google.android.material.shape.MaterialShapeDrawable;
 import com.google.android.material.shape.OffsetEdgeTreatment;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class TooltipDrawable extends MaterialShapeDrawable implements TextDrawableHelper.TextDrawableDelegate {
     private static final int DEFAULT_STYLE = R.style.Widget_MaterialComponents_Tooltip;
@@ -187,11 +185,11 @@ public class TooltipDrawable extends MaterialShapeDrawable implements TextDrawab
         invalidateSelf();
     }
 
-    public void setRevealFraction(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d) float f) {
+    public void setRevealFraction(@FloatRange(from = 0.0d, to = 1.0d) float f) {
         this.tooltipPivotY = 1.2f;
         this.tooltipScaleX = f;
         this.tooltipScaleY = f;
-        this.labelOpacity = AnimationUtils.lerp(BitmapDescriptorFactory.HUE_RED, 1.0f, 0.19f, 1.0f, f);
+        this.labelOpacity = AnimationUtils.lerp(0.0f, 1.0f, 0.19f, 1.0f, f);
         invalidateSelf();
     }
 
@@ -264,7 +262,7 @@ public class TooltipDrawable extends MaterialShapeDrawable implements TextDrawab
             i = ((this.displayFrame.right - getBounds().right) - this.locationOnScreenX) - this.layoutMargin;
         } else {
             if (((this.displayFrame.left - getBounds().left) - this.locationOnScreenX) + this.layoutMargin <= 0) {
-                return BitmapDescriptorFactory.HUE_RED;
+                return 0.0f;
             }
             i = ((this.displayFrame.left - getBounds().left) - this.locationOnScreenX) + this.layoutMargin;
         }
@@ -294,7 +292,10 @@ public class TooltipDrawable extends MaterialShapeDrawable implements TextDrawab
 
     private float getTextWidth() {
         CharSequence charSequence = this.text;
-        return charSequence == null ? BitmapDescriptorFactory.HUE_RED : this.textDrawableHelper.getTextWidth(charSequence.toString());
+        if (charSequence == null) {
+            return 0.0f;
+        }
+        return this.textDrawableHelper.getTextWidth(charSequence.toString());
     }
 
     private float calculateTextOriginAndAlignment(Rect rect) {

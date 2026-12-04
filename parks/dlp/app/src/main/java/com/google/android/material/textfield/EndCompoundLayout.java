@@ -21,7 +21,6 @@ import androidx.appcompat.content.res.AppCompatResources;
 import androidx.appcompat.widget.AppCompatTextView;
 import androidx.appcompat.widget.TintTypedArray;
 import androidx.core.graphics.drawable.DrawableCompat;
-import androidx.core.view.GravityCompat;
 import androidx.core.view.MarginLayoutParamsCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.accessibility.AccessibilityManagerCompat;
@@ -35,7 +34,7 @@ import com.google.android.material.resources.MaterialResources;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @SuppressLint({"ViewConstructor"})
 class EndCompoundLayout extends LinearLayout {
     private final AccessibilityManager accessibilityManager;
@@ -62,6 +61,9 @@ class EndCompoundLayout extends LinearLayout {
     final TextInputLayout textInputLayout;
     private AccessibilityManagerCompat.TouchExplorationStateChangeListener touchExplorationStateChangeListener;
 
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r2v7, types: [android.view.View, com.google.android.material.internal.CheckableImageButton] */
+    /* JADX WARN: Type inference failed for: r3v4, types: [android.view.View, com.google.android.material.internal.CheckableImageButton] */
     EndCompoundLayout(TextInputLayout textInputLayout, TintTypedArray tintTypedArray) {
         super(textInputLayout.getContext());
         this.endIconMode = 0;
@@ -86,7 +88,7 @@ class EndCompoundLayout extends LinearLayout {
                 if (EndCompoundLayout.this.editText != null) {
                     EndCompoundLayout.this.editText.removeTextChangedListener(EndCompoundLayout.this.editTextWatcher);
                     if (EndCompoundLayout.this.editText.getOnFocusChangeListener() == EndCompoundLayout.this.getEndIconDelegate().getOnEditTextFocusChangeListener()) {
-                        InstrumentationCallbacks.setOnFocusChangeListenerCalled(EndCompoundLayout.this.editText, null);
+                        InstrumentationCallbacks.setOnFocusChangeListenerCalled(EndCompoundLayout.this.editText, (View.OnFocusChangeListener) null);
                     }
                 }
                 EndCompoundLayout.this.editText = textInputLayout2.getEditText();
@@ -103,26 +105,26 @@ class EndCompoundLayout extends LinearLayout {
         this.textInputLayout = textInputLayout;
         setVisibility(8);
         setOrientation(0);
-        setLayoutParams(new FrameLayout.LayoutParams(-2, -1, GravityCompat.END));
+        setLayoutParams(new FrameLayout.LayoutParams(-2, -1, 8388613));
         FrameLayout frameLayout = new FrameLayout(getContext());
         this.endIconFrame = frameLayout;
         frameLayout.setVisibility(8);
         frameLayout.setLayoutParams(new LinearLayout.LayoutParams(-2, -1));
         LayoutInflater layoutInflaterFrom = LayoutInflater.from(getContext());
-        CheckableImageButton checkableImageButtonCreateIconView = createIconView(this, layoutInflaterFrom, R.id.text_input_error_icon);
-        this.errorIconView = checkableImageButtonCreateIconView;
-        CheckableImageButton checkableImageButtonCreateIconView2 = createIconView(frameLayout, layoutInflaterFrom, R.id.text_input_end_icon);
-        this.endIconView = checkableImageButtonCreateIconView2;
+        ?? CreateIconView = createIconView(this, layoutInflaterFrom, R.id.text_input_error_icon);
+        this.errorIconView = CreateIconView;
+        ?? CreateIconView2 = createIconView(frameLayout, layoutInflaterFrom, R.id.text_input_end_icon);
+        this.endIconView = CreateIconView2;
         this.endIconDelegates = new EndIconDelegates(this, tintTypedArray);
         AppCompatTextView appCompatTextView = new AppCompatTextView(getContext());
         this.suffixTextView = appCompatTextView;
         initErrorIconView(tintTypedArray);
         initEndIconView(tintTypedArray);
         initSuffixTextView(tintTypedArray);
-        frameLayout.addView(checkableImageButtonCreateIconView2);
+        frameLayout.addView(CreateIconView2);
         addView(appCompatTextView);
         addView(frameLayout);
-        addView(checkableImageButtonCreateIconView);
+        addView(CreateIconView);
         textInputLayout.addOnEditTextAttachedListener(onEditTextAttachedListener);
         addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() { // from class: com.google.android.material.textfield.EndCompoundLayout.3
             @Override // android.view.View.OnAttachStateChangeListener
@@ -137,14 +139,15 @@ class EndCompoundLayout extends LinearLayout {
         });
     }
 
+    /* JADX WARN: Type inference failed for: r3v2, types: [android.view.View, com.google.android.material.internal.CheckableImageButton] */
     private CheckableImageButton createIconView(ViewGroup viewGroup, LayoutInflater layoutInflater, int i) {
-        CheckableImageButton checkableImageButton = (CheckableImageButton) layoutInflater.inflate(R.layout.design_text_input_end_icon, viewGroup, false);
-        checkableImageButton.setId(i);
-        IconHelper.setCompatRippleBackgroundIfNeeded(checkableImageButton);
+        ?? r3 = (CheckableImageButton) layoutInflater.inflate(R.layout.design_text_input_end_icon, viewGroup, false);
+        r3.setId(i);
+        IconHelper.setCompatRippleBackgroundIfNeeded(r3);
         if (MaterialResources.isFontScaleAtLeast1_3(getContext())) {
-            MarginLayoutParamsCompat.setMarginStart((ViewGroup.MarginLayoutParams) checkableImageButton.getLayoutParams(), 0);
+            MarginLayoutParamsCompat.setMarginStart((ViewGroup.MarginLayoutParams) r3.getLayoutParams(), 0);
         }
-        return checkableImageButton;
+        return r3;
     }
 
     private void initErrorIconView(TintTypedArray tintTypedArray) {
@@ -368,6 +371,16 @@ class EndCompoundLayout extends LinearLayout {
         IconHelper.refreshIconDrawableState(this.textInputLayout, this.errorIconView, this.errorIconTintList);
     }
 
+    /* JADX WARN: Type inference fix 'apply assigned field type' failed
+    java.lang.UnsupportedOperationException: ArgType.getObject(), call class: class jadx.core.dex.instructions.args.ArgType$PrimitiveArg
+    	at jadx.core.dex.instructions.args.ArgType.getObject(ArgType.java:596)
+    	at jadx.core.dex.attributes.nodes.ClassTypeVarsAttr.getTypeVarsMapFor(ClassTypeVarsAttr.java:35)
+    	at jadx.core.dex.nodes.utils.TypeUtils.replaceClassGenerics(TypeUtils.java:177)
+    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.insertExplicitUseCast(FixTypesVisitor.java:397)
+    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.tryFieldTypeWithNewCasts(FixTypesVisitor.java:359)
+    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.applyFieldType(FixTypesVisitor.java:309)
+    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.visit(FixTypesVisitor.java:94)
+     */
     void setEndIconVisible(boolean z) {
         if (isEndIconVisible() != z) {
             this.endIconView.setVisibility(z ? 0 : 8);
@@ -381,6 +394,16 @@ class EndCompoundLayout extends LinearLayout {
         return this.endIconFrame.getVisibility() == 0 && this.endIconView.getVisibility() == 0;
     }
 
+    /* JADX WARN: Type inference fix 'apply assigned field type' failed
+    java.lang.UnsupportedOperationException: ArgType.getObject(), call class: class jadx.core.dex.instructions.args.ArgType$PrimitiveArg
+    	at jadx.core.dex.instructions.args.ArgType.getObject(ArgType.java:596)
+    	at jadx.core.dex.attributes.nodes.ClassTypeVarsAttr.getTypeVarsMapFor(ClassTypeVarsAttr.java:35)
+    	at jadx.core.dex.nodes.utils.TypeUtils.replaceClassGenerics(TypeUtils.java:177)
+    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.insertExplicitUseCast(FixTypesVisitor.java:397)
+    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.tryFieldTypeWithNewCasts(FixTypesVisitor.java:359)
+    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.applyFieldType(FixTypesVisitor.java:309)
+    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.visit(FixTypesVisitor.java:94)
+     */
     void setEndIconActivated(boolean z) {
         this.endIconView.setActivated(z);
     }
@@ -625,6 +648,16 @@ class EndCompoundLayout extends LinearLayout {
         return this.errorIconView.getVisibility() == 0;
     }
 
+    /* JADX WARN: Type inference fix 'apply assigned field type' failed
+    java.lang.UnsupportedOperationException: ArgType.getObject(), call class: class jadx.core.dex.instructions.args.ArgType$PrimitiveArg
+    	at jadx.core.dex.instructions.args.ArgType.getObject(ArgType.java:596)
+    	at jadx.core.dex.attributes.nodes.ClassTypeVarsAttr.getTypeVarsMapFor(ClassTypeVarsAttr.java:35)
+    	at jadx.core.dex.nodes.utils.TypeUtils.replaceClassGenerics(TypeUtils.java:177)
+    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.insertExplicitUseCast(FixTypesVisitor.java:397)
+    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.tryFieldTypeWithNewCasts(FixTypesVisitor.java:359)
+    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.applyFieldType(FixTypesVisitor.java:309)
+    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.visit(FixTypesVisitor.java:94)
+     */
     private void updateErrorIconVisibility() {
         this.errorIconView.setVisibility(getErrorIconDrawable() != null && this.textInputLayout.isErrorEnabled() && this.textInputLayout.shouldShowError() ? 0 : 8);
         updateEndLayoutVisibility();

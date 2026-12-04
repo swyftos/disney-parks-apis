@@ -1,6 +1,5 @@
 package org.bouncycastle.asn1;
 
-import com.disney.p026id.android.tracker.OneIDTracker;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -10,9 +9,8 @@ import java.util.TimeZone;
 import org.apache.commons.lang3.time.TimeZones;
 import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.Strings;
-import org.slf4j.Marker;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ASN1GeneralizedTime extends ASN1Primitive {
     protected byte[] time;
 
@@ -68,17 +66,17 @@ public class ASN1GeneralizedTime extends ASN1Primitive {
             rawOffset = -rawOffset;
             str2 = "-";
         } else {
-            str2 = Marker.ANY_NON_NULL_MARKER;
+            str2 = "+";
         }
         int i = rawOffset / 3600000;
-        int i2 = (rawOffset - (3600000 * i)) / OneIDTracker.CONTEXT_TIMEOUT_MILLI_SEC;
+        int i2 = (rawOffset - (3600000 * i)) / 60000;
         try {
             if (timeZone.useDaylightTime()) {
                 if (hasFractionalSeconds()) {
                     str = pruneFractionalSeconds(str);
                 }
                 if (timeZone.inDaylightTime(calculateGMTDateFormat().parse(str + TimeZones.GMT_ID + str2 + convert(i) + ":" + convert(i2)))) {
-                    i += str2.equals(Marker.ANY_NON_NULL_MARKER) ? 1 : -1;
+                    i += str2.equals("+") ? 1 : -1;
                 }
             }
         } catch (ParseException unused) {

@@ -14,11 +14,10 @@ import androidx.constraintlayout.core.widgets.ConstraintWidget;
 import androidx.constraintlayout.core.widgets.ConstraintWidgetContainer;
 import androidx.constraintlayout.core.widgets.Helper;
 import androidx.constraintlayout.core.widgets.HelperWidget;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.Arrays;
 import java.util.HashMap;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public abstract class ConstraintHelper extends View {
     protected int mCount;
     protected Helper mHelperWidget;
@@ -338,7 +337,7 @@ public abstract class ConstraintHelper extends View {
             View viewById = constraintLayout.getViewById(this.mIds[i]);
             if (viewById != null) {
                 viewById.setVisibility(visibility);
-                if (elevation > BitmapDescriptorFactory.HUE_RED) {
+                if (elevation > 0.0f) {
                     viewById.setTranslationZ(viewById.getTranslationZ() + elevation);
                 }
             }

@@ -7,24 +7,20 @@ import org.bouncycastle.crypto.PBEParametersGenerator;
 import org.bouncycastle.crypto.params.KeyParameter;
 import org.bouncycastle.crypto.params.ParametersWithIV;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class PKCS12ParametersGenerator extends PBEParametersGenerator {
     public static final int IV_MATERIAL = 2;
     public static final int KEY_MATERIAL = 1;
     public static final int MAC_MATERIAL = 3;
     private Digest digest;
-
-    /* JADX INFO: renamed from: u */
-    private int f4439u;
-
-    /* JADX INFO: renamed from: v */
-    private int f4440v;
+    private int u;
+    private int v;
 
     public PKCS12ParametersGenerator(Digest digest) {
         this.digest = digest;
         if (digest instanceof ExtendedDigest) {
-            this.f4439u = digest.getDigestSize();
-            this.f4440v = ((ExtendedDigest) digest).getByteLength();
+            this.u = digest.getDigestSize();
+            this.v = ((ExtendedDigest) digest).getByteLength();
         } else {
             throw new IllegalArgumentException("Digest " + digest.getAlgorithmName() + " unsupported");
         }
@@ -46,7 +42,7 @@ public class PKCS12ParametersGenerator extends PBEParametersGenerator {
         byte[] bArr;
         byte[] bArr2;
         int i3;
-        int i4 = this.f4440v;
+        int i4 = this.v;
         byte[] bArr3 = new byte[i4];
         byte[] bArr4 = new byte[i2];
         int i5 = 0;
@@ -58,7 +54,7 @@ public class PKCS12ParametersGenerator extends PBEParametersGenerator {
         if (bArr5 == null || bArr5.length == 0) {
             bArr = new byte[0];
         } else {
-            int i8 = this.f4440v;
+            int i8 = this.v;
             int length = i8 * (((bArr5.length + i8) - 1) / i8);
             bArr = new byte[length];
             for (int i9 = 0; i9 != length; i9++) {
@@ -70,7 +66,7 @@ public class PKCS12ParametersGenerator extends PBEParametersGenerator {
         if (bArr7 == null || bArr7.length == 0) {
             bArr2 = new byte[0];
         } else {
-            int i10 = this.f4440v;
+            int i10 = this.v;
             int length2 = i10 * (((bArr7.length + i10) - 1) / i10);
             bArr2 = new byte[length2];
             for (int i11 = 0; i11 != length2; i11++) {
@@ -82,9 +78,9 @@ public class PKCS12ParametersGenerator extends PBEParametersGenerator {
         byte[] bArr9 = new byte[length3];
         System.arraycopy(bArr, 0, bArr9, 0, bArr.length);
         System.arraycopy(bArr2, 0, bArr9, bArr.length, bArr2.length);
-        int i12 = this.f4440v;
+        int i12 = this.v;
         byte[] bArr10 = new byte[i12];
-        int i13 = this.f4439u;
+        int i13 = this.u;
         int i14 = ((i2 + i13) - 1) / i13;
         byte[] bArr11 = new byte[i13];
         int i15 = 1;
@@ -101,7 +97,7 @@ public class PKCS12ParametersGenerator extends PBEParametersGenerator {
             }
             int i18 = i5;
             while (true) {
-                int i19 = this.f4440v;
+                int i19 = this.v;
                 if (i18 == length3 / i19) {
                     break;
                 }
@@ -110,14 +106,14 @@ public class PKCS12ParametersGenerator extends PBEParametersGenerator {
             }
             if (i15 == i14) {
                 int i20 = i15 - 1;
-                int i21 = this.f4439u;
+                int i21 = this.u;
                 int i22 = i20 * i21;
                 int i23 = i2 - (i20 * i21);
                 i3 = 0;
                 System.arraycopy(bArr11, 0, bArr4, i22, i23);
             } else {
                 i3 = 0;
-                System.arraycopy(bArr11, 0, bArr4, (i15 - 1) * this.f4439u, i13);
+                System.arraycopy(bArr11, 0, bArr4, (i15 - 1) * this.u, i13);
             }
             i15++;
             i5 = i3;

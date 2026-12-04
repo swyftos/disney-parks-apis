@@ -50,7 +50,7 @@ POPULAR_RESTAURANTS = {
 
 GRAPHQL_URL = "https://api.disneylandparis.com/query"
 DRS_BASE_URL = "https://dlp-is-sales-drs-book-dine.wdprapps.disney.com/prod"
-DRS_API_KEY = "AaQHDoRgDa66dl2PQuTEe9DjyBlH8ylV4LxnldFY"
+DRS_API_KEY = os.getenv("DLP_DRS_API_KEY", "")  # clé embarquée dans l'app : à fournir via .env, non publiée
 
 SCHEDULE_QUERY = """
 query restaurantAvailabilities($market: String!, $types: [ActivityScheduleStatusInput]!, $date: String!) {
@@ -140,6 +140,10 @@ class DisneylandDiningScanner:
 
         if not bearer_token:
             print("[INFO] No active High-Trust Bearer Token available. Run 'python auth_manager.py login' first.")
+            return None
+
+        if not DRS_API_KEY:
+            print("[INFO] DLP_DRS_API_KEY absente : renseignez-la dans parks/dlp/.env (voir .env.example).")
             return None
 
         return {

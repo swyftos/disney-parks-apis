@@ -12,7 +12,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 abstract class ExifInterfaceUtils {
     static int copy(InputStream inputStream, OutputStream outputStream) throws IOException {
         byte[] bArr = new byte[8192];
@@ -65,6 +65,14 @@ abstract class ExifInterfaceUtils {
             }
         }
         return true;
+    }
+
+    static String byteArrayToHexString(byte[] bArr) {
+        StringBuilder sb = new StringBuilder(bArr.length * 2);
+        for (byte b : bArr) {
+            sb.append(String.format("%02x", Byte.valueOf(b)));
+        }
+        return sb.toString();
     }
 
     static long parseSubSeconds(String str) {

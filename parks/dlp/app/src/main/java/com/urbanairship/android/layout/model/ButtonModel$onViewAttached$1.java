@@ -22,7 +22,7 @@ import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.flow.Flow;
 import kotlinx.coroutines.flow.FlowCollector;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class ButtonModel$onViewAttached$1 extends SuspendLambda implements Function2 {
     final /* synthetic */ View $view;
     int label;
@@ -35,28 +35,25 @@ final class ButtonModel$onViewAttached$1 extends SuspendLambda implements Functi
         this.this$0 = buttonModel;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Continuation create(Object obj, Continuation continuation) {
         return new ButtonModel$onViewAttached$1(this.$view, this.this$0, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
     public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-        return ((ButtonModel$onViewAttached$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+        return create(coroutineScope, continuation).invokeSuspend(Unit.INSTANCE);
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.android.layout.model.ButtonModel$onViewAttached$1$1 */
-    static final class C47581 implements FlowCollector {
+    /* JADX INFO: renamed from: com.urbanairship.android.layout.model.ButtonModel$onViewAttached$1$1, reason: invalid class name */
+    static final class AnonymousClass1 implements FlowCollector {
         final /* synthetic */ View $view;
         final /* synthetic */ ButtonModel this$0;
 
-        C47581(ButtonModel buttonModel, View view) {
+        AnonymousClass1(ButtonModel buttonModel, View view) {
             this.this$0 = buttonModel;
             this.$view = view;
         }
 
         /* JADX WARN: Code duplicated, block: B:7:0x0013  */
-        @Override // kotlinx.coroutines.flow.FlowCollector
         public final Object emit(Unit unit, Continuation continuation) {
             ButtonModel$onViewAttached$1$1$emit$1 buttonModel$onViewAttached$1$1$emit$1;
             if (continuation instanceof ButtonModel$onViewAttached$1$1$emit$1) {
@@ -101,7 +98,7 @@ final class ButtonModel$onViewAttached$1 extends SuspendLambda implements Functi
                 if (i2 != 1) {
                     throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
                 }
-                this = (C47581) buttonModel$onViewAttached$1$1$emit$1.L$0;
+                this = (AnonymousClass1) buttonModel$onViewAttached$1$1$emit$1.L$0;
                 ResultKt.throwOnFailure(obj);
             }
             ButtonModel.Listener listener2 = this.this$0.getListener();
@@ -112,16 +109,15 @@ final class ButtonModel$onViewAttached$1 extends SuspendLambda implements Functi
         }
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
         if (i == 0) {
             ResultKt.throwOnFailure(obj);
             Flow<Unit> flowTaps = ((TappableView) this.$view).taps();
-            C47581 c47581 = new C47581(this.this$0, this.$view);
+            AnonymousClass1 anonymousClass1 = new AnonymousClass1(this.this$0, this.$view);
             this.label = 1;
-            if (flowTaps.collect(c47581, this) == coroutine_suspended) {
+            if (flowTaps.collect(anonymousClass1, this) == coroutine_suspended) {
                 return coroutine_suspended;
             }
         } else {

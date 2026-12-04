@@ -9,20 +9,18 @@ import org.json.JSONException;
 import org.json.JSONObject;
 import org.json.JSONStringer;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class Thread implements Model {
     private List frames;
-
-    /* JADX INFO: renamed from: id */
-    private long f3662id;
+    private long id;
     private String name;
 
     public long getId() {
-        return this.f3662id;
+        return this.id;
     }
 
     public void setId(long j) {
-        this.f3662id = j;
+        this.id = j;
     }
 
     public String getName() {
@@ -63,7 +61,7 @@ public class Thread implements Model {
             return false;
         }
         Thread thread = (Thread) obj;
-        if (this.f3662id != thread.f3662id) {
+        if (this.id != thread.id) {
             return false;
         }
         String str = this.name;
@@ -78,7 +76,7 @@ public class Thread implements Model {
     }
 
     public int hashCode() {
-        long j = this.f3662id;
+        long j = this.id;
         int i = ((int) (j ^ (j >>> 32))) * 31;
         String str = this.name;
         int iHashCode = (i + (str != null ? str.hashCode() : 0)) * 31;

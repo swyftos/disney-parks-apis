@@ -2,7 +2,7 @@ package com.google.common.eventbus;
 
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class AsyncEventBus extends EventBus {
     public AsyncEventBus(String str, Executor executor) {
         super(str, executor, Dispatcher.legacyAsync(), EventBus.LoggingHandler.INSTANCE);

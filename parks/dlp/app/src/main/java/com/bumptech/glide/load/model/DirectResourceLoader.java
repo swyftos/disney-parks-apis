@@ -15,7 +15,7 @@ import com.bumptech.glide.signature.ObjectKey;
 import java.io.IOException;
 import java.io.InputStream;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class DirectResourceLoader<DataT> implements ModelLoader<Integer, DataT> {
     private final Context context;
     private final ResourceOpener resourceOpener;

@@ -1,6 +1,6 @@
 package io.reactivex.internal.operators.observable;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import io.reactivex.ObservableSource;
 import io.reactivex.Observer;
 import io.reactivex.Scheduler;
@@ -22,7 +22,7 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class ObservableBufferTimed<T, U extends Collection<? super T>> extends AbstractObservableWithUpstream {
     final Callable bufferSupplier;
     final int maxSize;
@@ -88,7 +88,7 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
                     Scheduler scheduler = this.scheduler;
                     long j = this.timespan;
                     Disposable disposableSchedulePeriodicallyDirect = scheduler.schedulePeriodicallyDirect(this, j, j, this.unit);
-                    if (PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.timer, null, disposableSchedulePeriodicallyDirect)) {
+                    if (PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.timer, (Object) null, disposableSchedulePeriodicallyDirect)) {
                         return;
                     }
                     disposableSchedulePeriodicallyDirect.dispose();
@@ -194,9 +194,7 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
         final long timespan;
         final TimeUnit unit;
         Disposable upstream;
-
-        /* JADX INFO: renamed from: w */
-        final Scheduler.Worker f3880w;
+        final Scheduler.Worker w;
 
         BufferSkipBoundedObserver(Observer observer, Callable callable, long j, long j2, TimeUnit timeUnit, Scheduler.Worker worker) {
             super(observer, new MpscLinkedQueue());
@@ -204,7 +202,7 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
             this.timespan = j;
             this.timeskip = j2;
             this.unit = timeUnit;
-            this.f3880w = worker;
+            this.w = worker;
             this.buffers = new LinkedList();
         }
 
@@ -216,15 +214,15 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
                     Collection collection = (Collection) ObjectHelper.requireNonNull(this.bufferSupplier.call(), "The buffer supplied is null");
                     this.buffers.add(collection);
                     this.downstream.onSubscribe(this);
-                    Scheduler.Worker worker = this.f3880w;
+                    Scheduler.Worker worker = this.w;
                     long j = this.timeskip;
                     worker.schedulePeriodically(this, j, j, this.unit);
-                    this.f3880w.schedule(new RemoveFromBufferEmit(collection), this.timespan, this.unit);
+                    this.w.schedule(new RemoveFromBufferEmit(collection), this.timespan, this.unit);
                 } catch (Throwable th) {
                     Exceptions.throwIfFatal(th);
                     disposable.dispose();
                     EmptyDisposable.error(th, this.downstream);
-                    this.f3880w.dispose();
+                    this.w.dispose();
                 }
             }
         }
@@ -248,7 +246,7 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
             this.done = true;
             clear();
             this.downstream.onError(th);
-            this.f3880w.dispose();
+            this.w.dispose();
         }
 
         /* JADX WARN: Type inference incomplete: some casts might be missing */
@@ -265,7 +263,7 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
             }
             this.done = true;
             if (enter()) {
-                QueueDrainHelper.drainLoop(this.queue, this.downstream, false, this.f3880w, this);
+                QueueDrainHelper.drainLoop(this.queue, this.downstream, false, this.w, this);
             }
         }
 
@@ -277,7 +275,7 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
             this.cancelled = true;
             clear();
             this.upstream.dispose();
-            this.f3880w.dispose();
+            this.w.dispose();
         }
 
         @Override // io.reactivex.disposables.Disposable
@@ -304,7 +302,7 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
                             return;
                         }
                         this.buffers.add(collection);
-                        this.f3880w.schedule(new RemoveFromBuffer(collection), this.timespan, this.unit);
+                        this.w.schedule(new RemoveFromBuffer(collection), this.timespan, this.unit);
                     } catch (Throwable th) {
                         throw th;
                     }
@@ -322,21 +320,19 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
         }
 
         final class RemoveFromBuffer implements Runnable {
-
-            /* JADX INFO: renamed from: b */
-            private final Collection f3881b;
+            private final Collection b;
 
             RemoveFromBuffer(Collection collection) {
-                this.f3881b = collection;
+                this.b = collection;
             }
 
             @Override // java.lang.Runnable
             public void run() {
                 synchronized (BufferSkipBoundedObserver.this) {
-                    BufferSkipBoundedObserver.this.buffers.remove(this.f3881b);
+                    BufferSkipBoundedObserver.this.buffers.remove(this.b);
                 }
                 BufferSkipBoundedObserver bufferSkipBoundedObserver = BufferSkipBoundedObserver.this;
-                bufferSkipBoundedObserver.fastPathOrderedEmit(this.f3881b, false, bufferSkipBoundedObserver.f3880w);
+                bufferSkipBoundedObserver.fastPathOrderedEmit(this.b, false, bufferSkipBoundedObserver.w);
             }
         }
 
@@ -353,7 +349,7 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
                     BufferSkipBoundedObserver.this.buffers.remove(this.buffer);
                 }
                 BufferSkipBoundedObserver bufferSkipBoundedObserver = BufferSkipBoundedObserver.this;
-                bufferSkipBoundedObserver.fastPathOrderedEmit(this.buffer, false, bufferSkipBoundedObserver.f3880w);
+                bufferSkipBoundedObserver.fastPathOrderedEmit(this.buffer, false, bufferSkipBoundedObserver.w);
             }
         }
     }
@@ -369,9 +365,7 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
         final long timespan;
         final TimeUnit unit;
         Disposable upstream;
-
-        /* JADX INFO: renamed from: w */
-        final Scheduler.Worker f3879w;
+        final Scheduler.Worker w;
 
         BufferExactBoundedObserver(Observer observer, Callable callable, long j, TimeUnit timeUnit, int i, boolean z, Scheduler.Worker worker) {
             super(observer, new MpscLinkedQueue());
@@ -380,7 +374,7 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
             this.unit = timeUnit;
             this.maxSize = i;
             this.restartTimerOnMaxSize = z;
-            this.f3879w = worker;
+            this.w = worker;
         }
 
         @Override // io.reactivex.Observer
@@ -390,14 +384,14 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
                 try {
                     this.buffer = (Collection) ObjectHelper.requireNonNull(this.bufferSupplier.call(), "The buffer supplied is null");
                     this.downstream.onSubscribe(this);
-                    Scheduler.Worker worker = this.f3879w;
+                    Scheduler.Worker worker = this.w;
                     long j = this.timespan;
                     this.timer = worker.schedulePeriodically(this, j, j, this.unit);
                 } catch (Throwable th) {
                     Exceptions.throwIfFatal(th);
                     disposable.dispose();
                     EmptyDisposable.error(th, this.downstream);
-                    this.f3879w.dispose();
+                    this.w.dispose();
                 }
             }
         }
@@ -427,7 +421,7 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
                             this.consumerIndex++;
                         }
                         if (this.restartTimerOnMaxSize) {
-                            Scheduler.Worker worker = this.f3879w;
+                            Scheduler.Worker worker = this.w;
                             long j = this.timespan;
                             this.timer = worker.schedulePeriodically(this, j, j, this.unit);
                         }
@@ -448,14 +442,14 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
                 this.buffer = null;
             }
             this.downstream.onError(th);
-            this.f3879w.dispose();
+            this.w.dispose();
         }
 
         /* JADX WARN: Type inference incomplete: some casts might be missing */
         @Override // io.reactivex.Observer
         public void onComplete() {
             Collection collection;
-            this.f3879w.dispose();
+            this.w.dispose();
             synchronized (this) {
                 collection = this.buffer;
                 this.buffer = null;
@@ -481,7 +475,7 @@ public final class ObservableBufferTimed<T, U extends Collection<? super T>> ext
             }
             this.cancelled = true;
             this.upstream.dispose();
-            this.f3879w.dispose();
+            this.w.dispose();
             synchronized (this) {
                 this.buffer = null;
             }

@@ -28,7 +28,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class AudioStreamImpl implements AudioStream {
     private static final long DIFF_LIMIT_FROM_SYSTEM_TIME_NS = TimeUnit.MILLISECONDS.toNanos(500);
     private AudioRecord mAudioRecord;
@@ -88,7 +88,7 @@ public class AudioStreamImpl implements AudioStream {
         if (this.mIsStarted.getAndSet(false)) {
             this.mAudioRecord.stop();
             if (this.mAudioRecord.getRecordingState() != 1) {
-                Logger.m34w("AudioStreamImpl", "Failed to stop AudioRecord with state: " + this.mAudioRecord.getRecordingState());
+                Logger.w("AudioStreamImpl", "Failed to stop AudioRecord with state: " + this.mAudioRecord.getRecordingState());
             }
             if (hasAudioTimestampQuirk()) {
                 this.mAudioRecord.release();
@@ -123,7 +123,7 @@ public class AudioStreamImpl implements AudioStream {
         } else {
             jGeneratePresentationTimeNs = 0;
         }
-        return AudioStream.PacketInfo.m85of(i, jGeneratePresentationTimeNs);
+        return AudioStream.PacketInfo.of(i, jGeneratePresentationTimeNs);
     }
 
     @Override // androidx.camera.video.internal.audio.AudioStream
@@ -176,7 +176,7 @@ public class AudioStreamImpl implements AudioStream {
                     this.mShouldFallbackToSystemTime = true;
                 }
             } else {
-                Logger.m34w("AudioStreamImpl", "Unable to get audio timestamp");
+                Logger.w("AudioStreamImpl", "Unable to get audio timestamp");
             }
             jComputeInterpolatedTimeNs = -1;
         }

@@ -8,7 +8,7 @@ import androidx.camera.core.impl.QuirkSettingsHolder;
 import androidx.camera.core.impl.Quirks;
 import java.util.ArrayList;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class CameraQuirks {
     @NonNull
     public static Quirks get(@NonNull String str, @NonNull CameraCharacteristicsCompat cameraCharacteristicsCompat) {
@@ -96,7 +96,7 @@ public class CameraQuirks {
             arrayList.add(new CaptureSessionStuckWhenCreatingBeforeClosingCameraQuirk());
         }
         Quirks quirks = new Quirks(arrayList);
-        Logger.m28d("CameraQuirks", "camera2 CameraQuirks = " + Quirks.toString(quirks));
+        Logger.d("CameraQuirks", "camera2 CameraQuirks = " + Quirks.toString(quirks));
         return quirks;
     }
 }

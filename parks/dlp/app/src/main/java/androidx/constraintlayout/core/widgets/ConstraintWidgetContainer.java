@@ -7,14 +7,13 @@ import androidx.constraintlayout.core.widgets.analyzer.BasicMeasure;
 import androidx.constraintlayout.core.widgets.analyzer.DependencyGraph;
 import androidx.constraintlayout.core.widgets.analyzer.Direct;
 import androidx.constraintlayout.core.widgets.analyzer.Grouping;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class ConstraintWidgetContainer extends WidgetContainer {
     private WeakReference horizontalWrapMax;
     private WeakReference horizontalWrapMin;
@@ -452,8 +451,8 @@ public class ConstraintWidgetContainer extends WidgetContainer {
         ConstraintWidget.DimensionBehaviour dimensionBehaviour2 = ConstraintWidget.DimensionBehaviour.MATCH_CONSTRAINT;
         boolean z = dimensionBehaviour == dimensionBehaviour2;
         boolean z2 = measure.verticalBehavior == dimensionBehaviour2;
-        boolean z3 = z && constraintWidget.mDimensionRatio > BitmapDescriptorFactory.HUE_RED;
-        boolean z4 = z2 && constraintWidget.mDimensionRatio > BitmapDescriptorFactory.HUE_RED;
+        boolean z3 = z && constraintWidget.mDimensionRatio > 0.0f;
+        boolean z4 = z2 && constraintWidget.mDimensionRatio > 0.0f;
         if (z && constraintWidget.hasDanglingDimension(0) && constraintWidget.mMatchConstraintDefaultWidth == 0 && !z3) {
             measure.horizontalBehavior = ConstraintWidget.DimensionBehaviour.WRAP_CONTENT;
             if (z2 && constraintWidget.mMatchConstraintDefaultHeight == 0) {
@@ -569,8 +568,8 @@ public class ConstraintWidgetContainer extends WidgetContainer {
         int i3;
         ConstraintWidget.DimensionBehaviour dimensionBehaviour;
         int i4 = 0;
-        this.f55mX = 0;
-        this.f56mY = 0;
+        this.mX = 0;
+        this.mY = 0;
         this.mWidthMeasuredTooSmall = false;
         this.mHeightMeasuredTooSmall = false;
         int size = this.mChildren.size();
@@ -696,8 +695,8 @@ public class ConstraintWidgetContainer extends WidgetContainer {
                 int iMax4 = 0;
                 while (i11 < size) {
                     ConstraintWidget constraintWidget3 = this.mChildren.get(i11);
-                    iMax4 = Math.max(iMax4, constraintWidget3.f55mX + constraintWidget3.getWidth());
-                    iMax3 = Math.max(iMax3, constraintWidget3.f56mY + constraintWidget3.getHeight());
+                    iMax4 = Math.max(iMax4, constraintWidget3.mX + constraintWidget3.getWidth());
+                    iMax3 = Math.max(iMax3, constraintWidget3.mY + constraintWidget3.getHeight());
                     i11++;
                     zUpdateChildrenFromSolver = zUpdateChildrenFromSolver;
                 }

@@ -11,7 +11,7 @@ import androidx.constraintlayout.widget.R;
 import androidx.constraintlayout.widget.VirtualLayout;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class CircularFlow extends VirtualLayout {
     private static float DEFAULT_ANGLE;
     private static int DEFAULT_RADIUS;

@@ -1,9 +1,6 @@
 package com.amazonaws.util;
 
-import com.google.common.base.Ascii;
-import org.bouncycastle.bcpg.PublicKeyAlgorithmTags;
-
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class Base16Codec {
     private final byte[] alpahbets = CodecUtils.toBytesDirect("0123456789ABCDEF");
 
@@ -14,7 +11,7 @@ class Base16Codec {
         private static final byte[] DECODED = decodeTable();
 
         private static byte[] decodeTable() {
-            byte[] bArr = new byte[PublicKeyAlgorithmTags.EXPERIMENTAL_4];
+            byte[] bArr = new byte[103];
             for (int i = 0; i <= 102; i++) {
                 if (i >= 48 && i <= 57) {
                     bArr[i] = (byte) (i - 48);
@@ -38,7 +35,7 @@ class Base16Codec {
             byte[] bArr3 = this.alpahbets;
             bArr2[i] = bArr3[(b >>> 4) & 15];
             i += 2;
-            bArr2[i2] = bArr3[b & Ascii.f3531SI];
+            bArr2[i2] = bArr3[b & 15];
         }
         return bArr2;
     }

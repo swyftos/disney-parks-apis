@@ -1,6 +1,5 @@
 package kotlin.reflect.jvm.internal.impl.types;
 
-import androidx.media3.exoplayer.upstream.CmcdData;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Iterator;
@@ -22,7 +21,7 @@ import org.bouncycastle.bcpg.PacketTags;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class TypeUtils {
     public static final SimpleType DONT_CARE = ErrorUtils.createErrorType(ErrorTypeKind.DONT_CARE, new String[0]);
     public static final SimpleType CANNOT_INFER_FUNCTION_PARAM_TYPE = ErrorUtils.createErrorType(ErrorTypeKind.UNINFERRED_LAMBDA_PARAMETER_TYPE, new String[0]);
@@ -41,7 +40,7 @@ public class TypeUtils {
             switch (i) {
                 case 56:
                 case 57:
-                case 58:
+                case EACTags.DYNAMIC_INTERNAL_AUTHENTIFICATION /* 58 */:
                 case EACTags.DYNAMIC_EXTERNAL_AUTHENTIFICATION /* 59 */:
                     str = "@NotNull method %s.%s must not return null";
                     break;
@@ -56,7 +55,7 @@ public class TypeUtils {
             switch (i) {
                 case 56:
                 case 57:
-                case 58:
+                case EACTags.DYNAMIC_INTERNAL_AUTHENTIFICATION /* 58 */:
                 case EACTags.DYNAMIC_EXTERNAL_AUTHENTIFICATION /* 59 */:
                     i2 = 2;
                     break;
@@ -83,7 +82,7 @@ public class TypeUtils {
             case EACTags.SEX /* 53 */:
             case 56:
             case 57:
-            case 58:
+            case EACTags.DYNAMIC_INTERNAL_AUTHENTIFICATION /* 58 */:
             case EACTags.DYNAMIC_EXTERNAL_AUTHENTIFICATION /* 59 */:
                 objArr[0] = "kotlin/reflect/jvm/internal/impl/types/TypeUtils";
                 break;
@@ -97,7 +96,7 @@ public class TypeUtils {
             case 28:
             case 29:
             case 30:
-            case 38:
+            case EACTags.CARD_EFFECTIVE_DATE /* 38 */:
             case 40:
             default:
                 objArr[0] = "type";
@@ -136,38 +135,38 @@ public class TypeUtils {
             case 34:
                 objArr[0] = "projections";
                 break;
-            case 36:
-                objArr[0] = CmcdData.Factory.OBJECT_TYPE_AUDIO_ONLY;
+            case EACTags.APPLICATION_EXPIRATION_DATE /* 36 */:
+                objArr[0] = "a";
                 break;
             case 37:
                 objArr[0] = "b";
                 break;
-            case 39:
+            case EACTags.INTERCHANGE_CONTROL /* 39 */:
                 objArr[0] = "typeParameters";
                 break;
-            case 41:
+            case EACTags.INTERCHANGE_PROFILE /* 41 */:
                 objArr[0] = "typeParameterConstructors";
                 break;
-            case 42:
+            case EACTags.CURRENCY_CODE /* 42 */:
                 objArr[0] = "specialType";
                 break;
-            case 43:
-            case 44:
+            case EACTags.DATE_OF_BIRTH /* 43 */:
+            case EACTags.CARDHOLDER_NATIONALITY /* 44 */:
                 objArr[0] = "isSpecialType";
                 break;
-            case 45:
+            case EACTags.LANGUAGE_PREFERENCES /* 45 */:
             case 46:
                 objArr[0] = "parameterDescriptor";
                 break;
-            case 47:
-            case 51:
+            case EACTags.PIN_USAGE_POLICY /* 47 */:
+            case EACTags.TRANSACTION_DATE /* 51 */:
                 objArr[0] = "numberValueTypeConstructor";
                 break;
             case 49:
             case 50:
                 objArr[0] = "supertypes";
                 break;
-            case 52:
+            case EACTags.CARD_SEQUENCE_NUMBER /* 52 */:
             case 55:
                 objArr[0] = "expectedType";
                 break;
@@ -196,7 +195,7 @@ public class TypeUtils {
                 switch (i) {
                     case 56:
                     case 57:
-                    case 58:
+                    case EACTags.DYNAMIC_INTERNAL_AUTHENTIFICATION /* 58 */:
                     case EACTags.DYNAMIC_EXTERNAL_AUTHENTIFICATION /* 59 */:
                         objArr[1] = "getPrimitiveNumberType";
                         break;
@@ -234,7 +233,7 @@ public class TypeUtils {
             case EACTags.SEX /* 53 */:
             case 56:
             case 57:
-            case 58:
+            case EACTags.DYNAMIC_INTERNAL_AUTHENTIFICATION /* 58 */:
             case EACTags.DYNAMIC_EXTERNAL_AUTHENTIFICATION /* 59 */:
                 break;
             case 5:
@@ -287,36 +286,36 @@ public class TypeUtils {
             case 34:
                 objArr[2] = "substituteProjectionsForParameters";
                 break;
-            case 36:
+            case EACTags.APPLICATION_EXPIRATION_DATE /* 36 */:
             case 37:
                 objArr[2] = "equalTypes";
                 break;
-            case 38:
-            case 39:
+            case EACTags.CARD_EFFECTIVE_DATE /* 38 */:
+            case EACTags.INTERCHANGE_CONTROL /* 39 */:
                 objArr[2] = "dependsOnTypeParameters";
                 break;
             case 40:
-            case 41:
+            case EACTags.INTERCHANGE_PROFILE /* 41 */:
                 objArr[2] = "dependsOnTypeConstructors";
                 break;
-            case 42:
-            case 43:
-            case 44:
+            case EACTags.CURRENCY_CODE /* 42 */:
+            case EACTags.DATE_OF_BIRTH /* 43 */:
+            case EACTags.CARDHOLDER_NATIONALITY /* 44 */:
                 objArr[2] = "contains";
                 break;
-            case 45:
+            case EACTags.LANGUAGE_PREFERENCES /* 45 */:
             case 46:
                 objArr[2] = "makeStarProjection";
                 break;
-            case 47:
+            case EACTags.PIN_USAGE_POLICY /* 47 */:
             case 49:
                 objArr[2] = "getDefaultPrimitiveNumberType";
                 break;
             case 50:
                 objArr[2] = "findByFqName";
                 break;
-            case 51:
-            case 52:
+            case EACTags.TRANSACTION_DATE /* 51 */:
+            case EACTags.CARD_SEQUENCE_NUMBER /* 52 */:
             case EACTags.CURRENCY_EXPONENT /* 54 */:
             case 55:
                 objArr[2] = "getPrimitiveNumberType";
@@ -342,7 +341,7 @@ public class TypeUtils {
             switch (i) {
                 case 56:
                 case 57:
-                case 58:
+                case EACTags.DYNAMIC_INTERNAL_AUTHENTIFICATION /* 58 */:
                 case EACTags.DYNAMIC_EXTERNAL_AUTHENTIFICATION /* 59 */:
                     break;
                 default:
@@ -571,9 +570,9 @@ public class TypeUtils {
             $$$reportNull$$$0(18);
         }
         TypeSubstitutor typeSubstitutorCreate = TypeSubstitutor.create(kotlinType);
-        Collection<KotlinType> collectionMo5740getSupertypes = kotlinType.getConstructor().mo5740getSupertypes();
-        ArrayList arrayList = new ArrayList(collectionMo5740getSupertypes.size());
-        Iterator<KotlinType> it = collectionMo5740getSupertypes.iterator();
+        Collection<KotlinType> collectionMo33getSupertypes = kotlinType.getConstructor().mo33getSupertypes();
+        ArrayList arrayList = new ArrayList(collectionMo33getSupertypes.size());
+        Iterator<KotlinType> it = collectionMo33getSupertypes.iterator();
         while (it.hasNext()) {
             KotlinType kotlinTypeCreateSubstitutedSupertype = createSubstitutedSupertype(kotlinType, it.next(), typeSubstitutorCreate);
             if (kotlinTypeCreateSubstitutedSupertype != null) {
@@ -623,7 +622,7 @@ public class TypeUtils {
         }
         TypeConstructor constructor = kotlinType.getConstructor();
         if (constructor instanceof IntersectionTypeConstructor) {
-            Iterator<KotlinType> it = constructor.mo5740getSupertypes().iterator();
+            Iterator<KotlinType> it = constructor.mo33getSupertypes().iterator();
             while (it.hasNext()) {
                 if (isNullableType(it.next())) {
                     return true;
@@ -647,7 +646,7 @@ public class TypeUtils {
         if (kotlinType == null) {
             $$$reportNull$$$0(29);
         }
-        if (kotlinType.getConstructor().mo5739getDeclarationDescriptor() instanceof ClassDescriptor) {
+        if (kotlinType.getConstructor().mo32getDeclarationDescriptor() instanceof ClassDescriptor) {
             return false;
         }
         Iterator<KotlinType> it = getImmediateSupertypes(kotlinType).iterator();
@@ -664,9 +663,9 @@ public class TypeUtils {
         if (kotlinType == null) {
             $$$reportNull$$$0(30);
         }
-        ClassifierDescriptor classifierDescriptorMo5739getDeclarationDescriptor = kotlinType.getConstructor().mo5739getDeclarationDescriptor();
-        if (classifierDescriptorMo5739getDeclarationDescriptor instanceof ClassDescriptor) {
-            return (ClassDescriptor) classifierDescriptorMo5739getDeclarationDescriptor;
+        ClassifierDescriptor classifierDescriptorMo32getDeclarationDescriptor = kotlinType.getConstructor().mo32getDeclarationDescriptor();
+        if (classifierDescriptorMo32getDeclarationDescriptor instanceof ClassDescriptor) {
+            return (ClassDescriptor) classifierDescriptorMo32getDeclarationDescriptor;
         }
         return null;
     }
@@ -708,7 +707,7 @@ public class TypeUtils {
         }
         TypeConstructor constructor = kotlinType.getConstructor();
         if (constructor instanceof IntersectionTypeConstructor) {
-            Iterator<KotlinType> it = ((IntersectionTypeConstructor) constructor).mo5740getSupertypes().iterator();
+            Iterator<KotlinType> it = ((IntersectionTypeConstructor) constructor).mo33getSupertypes().iterator();
             while (it.hasNext()) {
                 if (contains(it.next(), function1, smartSet)) {
                     return true;
@@ -755,8 +754,8 @@ public class TypeUtils {
         if (kotlinType == null) {
             $$$reportNull$$$0(63);
         }
-        if (kotlinType.getConstructor().mo5739getDeclarationDescriptor() instanceof TypeParameterDescriptor) {
-            return (TypeParameterDescriptor) kotlinType.getConstructor().mo5739getDeclarationDescriptor();
+        if (kotlinType.getConstructor().mo32getDeclarationDescriptor() instanceof TypeParameterDescriptor) {
+            return (TypeParameterDescriptor) kotlinType.getConstructor().mo32getDeclarationDescriptor();
         }
         return null;
     }

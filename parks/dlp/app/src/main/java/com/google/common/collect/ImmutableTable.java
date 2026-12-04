@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Map;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible
 public abstract class ImmutableTable<R, C, V> extends AbstractTable implements Serializable {
     private static final long serialVersionUID = 912559;
@@ -76,13 +76,11 @@ public abstract class ImmutableTable<R, C, V> extends AbstractTable implements S
         return super.toString();
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <R, C, V> ImmutableTable<R, C, V> m1624of() {
+    public static <R, C, V> ImmutableTable<R, C, V> of() {
         return SparseImmutableTable.EMPTY;
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <R, C, V> ImmutableTable<R, C, V> m1625of(R r, C c, V v) {
+    public static <R, C, V> ImmutableTable<R, C, V> of(R r, C c, V v) {
         return new SingletonImmutableTable(r, c, v);
     }
 
@@ -163,7 +161,7 @@ public abstract class ImmutableTable<R, C, V> extends AbstractTable implements S
         public ImmutableTable<R, C, V> buildOrThrow() {
             int size = this.cells.size();
             if (size == 0) {
-                return ImmutableTable.m1624of();
+                return ImmutableTable.of();
             }
             if (size == 1) {
                 return new SingletonImmutableTable((Table.Cell) Iterables.getOnlyElement(this.cells));
@@ -199,7 +197,7 @@ public abstract class ImmutableTable<R, C, V> extends AbstractTable implements S
     @Override // com.google.common.collect.Table
     public ImmutableMap<R, V> column(C c) {
         Preconditions.checkNotNull(c, "columnKey");
-        return (ImmutableMap) MoreObjects.firstNonNull((ImmutableMap) columnMap().get(c), ImmutableMap.m1535of());
+        return (ImmutableMap) MoreObjects.firstNonNull((ImmutableMap) columnMap().get(c), ImmutableMap.of());
     }
 
     @Override // com.google.common.collect.Table
@@ -210,7 +208,7 @@ public abstract class ImmutableTable<R, C, V> extends AbstractTable implements S
     @Override // com.google.common.collect.Table
     public ImmutableMap<C, V> row(R r) {
         Preconditions.checkNotNull(r, "rowKey");
-        return (ImmutableMap) MoreObjects.firstNonNull((ImmutableMap) rowMap().get(r), ImmutableMap.m1535of());
+        return (ImmutableMap) MoreObjects.firstNonNull((ImmutableMap) rowMap().get(r), ImmutableMap.of());
     }
 
     @Override // com.google.common.collect.Table
@@ -283,11 +281,11 @@ public abstract class ImmutableTable<R, C, V> extends AbstractTable implements S
         Object readResolve() {
             Object[] objArr = this.cellValues;
             if (objArr.length == 0) {
-                return ImmutableTable.m1624of();
+                return ImmutableTable.of();
             }
             int i = 0;
             if (objArr.length == 1) {
-                return ImmutableTable.m1625of(this.rowKeys[0], this.columnKeys[0], objArr[0]);
+                return ImmutableTable.of(this.rowKeys[0], this.columnKeys[0], objArr[0]);
             }
             ImmutableList.Builder builder = new ImmutableList.Builder(objArr.length);
             while (true) {

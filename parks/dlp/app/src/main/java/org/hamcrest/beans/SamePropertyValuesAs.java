@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import org.apache.commons.lang3.StringUtils;
 import org.hamcrest.Description;
 import org.hamcrest.DiagnosingMatcher;
 import org.hamcrest.Factory;
@@ -13,7 +14,7 @@ import org.hamcrest.Matcher;
 import org.hamcrest.TypeSafeDiagnosingMatcher;
 import org.hamcrest.core.IsEqual;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class SamePropertyValuesAs<T> extends TypeSafeDiagnosingMatcher<T> {
     private final Object expectedBean;
     private final List propertyMatchers;
@@ -98,7 +99,7 @@ public class SamePropertyValuesAs<T> extends TypeSafeDiagnosingMatcher<T> {
             if (this.matcher.matches(property)) {
                 return true;
             }
-            description.appendText(this.propertyName + " ");
+            description.appendText(this.propertyName + StringUtils.SPACE);
             this.matcher.describeMismatch(property, description);
             return false;
         }

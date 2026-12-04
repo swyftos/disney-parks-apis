@@ -8,14 +8,12 @@ import com.google.android.gms.common.internal.Objects;
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
-import com.google.android.gms.internal.identity.zzer;
+import com.google.android.gms.libs.identity.zzer;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.google.common.base.Ascii;
 import java.util.Arrays;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 import org.checkerframework.dataflow.qual.Pure;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "DeviceOrientationCreator")
 @SafeParcelable.Reserved({2, 3})
 public class DeviceOrientation extends AbstractSafeParcelable {
@@ -42,7 +40,7 @@ public class DeviceOrientation extends AbstractSafeParcelable {
         this.zzf = f3;
         this.zzg = f4;
         this.zzd = j;
-        this.zze = (byte) (((byte) (((byte) (b | Ascii.DLE)) | 4)) | 8);
+        this.zze = (byte) (((byte) (((byte) (b | 16)) | 4)) | 8);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -115,7 +113,7 @@ public class DeviceOrientation extends AbstractSafeParcelable {
         }
         sb.append(", elapsedRealtimeNs=");
         sb.append(this.zzd);
-        sb.append(AbstractJsonLexerKt.END_LIST);
+        sb.append(']');
         return sb.toString();
     }
 

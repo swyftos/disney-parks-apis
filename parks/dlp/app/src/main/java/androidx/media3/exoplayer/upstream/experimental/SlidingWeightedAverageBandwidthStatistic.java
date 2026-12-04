@@ -7,7 +7,7 @@ import androidx.media3.common.util.Util;
 import java.util.ArrayDeque;
 import java.util.Deque;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public class SlidingWeightedAverageBandwidthStatistic implements BandwidthStatistic {
     public static final int DEFAULT_MAX_SAMPLES_COUNT = 10;

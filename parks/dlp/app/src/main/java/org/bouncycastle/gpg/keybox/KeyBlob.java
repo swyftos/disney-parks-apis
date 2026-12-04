@@ -3,7 +3,7 @@ package org.bouncycastle.gpg.keybox;
 import java.io.IOException;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class KeyBlob extends Blob {
     private final int allValidity;
     private final int assignedOwnerTrust;

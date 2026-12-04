@@ -6,7 +6,7 @@ import com.google.android.gms.maps.model.Polygon;
 import com.google.android.gms.maps.model.PolygonOptions;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class PolygonManager extends MapObjectManager implements GoogleMap.OnPolygonClickListener {
     @Override // com.google.maps.android.collections.MapObjectManager
     public /* bridge */ /* synthetic */ MapObjectManager.Collection getCollection(String str) {
@@ -46,7 +46,6 @@ public class PolygonManager extends MapObjectManager implements GoogleMap.OnPoly
         polygon.remove();
     }
 
-    @Override // com.google.android.gms.maps.GoogleMap.OnPolygonClickListener
     public void onPolygonClick(@NonNull Polygon polygon) {
         Collection collection = (Collection) this.mAllObjects.get(polygon);
         if (collection == null || collection.mPolygonClickListener == null) {

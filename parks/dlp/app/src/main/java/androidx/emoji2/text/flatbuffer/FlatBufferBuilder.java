@@ -6,11 +6,9 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class FlatBufferBuilder {
-
-    /* JADX INFO: renamed from: bb */
-    ByteBuffer f92bb;
+    ByteBuffer bb;
     ByteBufferFactory bb_factory;
     boolean finished;
     boolean force_defaults;
@@ -49,14 +47,14 @@ public class FlatBufferBuilder {
         i = i <= 0 ? 1 : i;
         this.bb_factory = byteBufferFactory;
         if (byteBuffer != null) {
-            this.f92bb = byteBuffer;
+            this.bb = byteBuffer;
             byteBuffer.clear();
-            this.f92bb.order(ByteOrder.LITTLE_ENDIAN);
+            this.bb.order(ByteOrder.LITTLE_ENDIAN);
         } else {
-            this.f92bb = byteBufferFactory.newByteBuffer(i);
+            this.bb = byteBufferFactory.newByteBuffer(i);
         }
         this.utf8 = utf8;
-        this.space = this.f92bb.capacity();
+        this.space = this.bb.capacity();
     }
 
     public FlatBufferBuilder(int i) {
@@ -77,11 +75,11 @@ public class FlatBufferBuilder {
 
     public FlatBufferBuilder init(ByteBuffer byteBuffer, ByteBufferFactory byteBufferFactory) {
         this.bb_factory = byteBufferFactory;
-        this.f92bb = byteBuffer;
+        this.bb = byteBuffer;
         byteBuffer.clear();
-        this.f92bb.order(ByteOrder.LITTLE_ENDIAN);
+        this.bb.order(ByteOrder.LITTLE_ENDIAN);
         this.minalign = 1;
-        this.space = this.f92bb.capacity();
+        this.space = this.bb.capacity();
         this.vtable_in_use = 0;
         this.nested = false;
         this.finished = false;
@@ -105,8 +103,8 @@ public class FlatBufferBuilder {
     }
 
     public void clear() {
-        this.space = this.f92bb.capacity();
-        this.f92bb.clear();
+        this.space = this.bb.capacity();
+        this.bb.clear();
         this.minalign = 1;
         while (true) {
             int i = this.vtable_in_use;
@@ -140,12 +138,12 @@ public class FlatBufferBuilder {
     }
 
     public int offset() {
-        return this.f92bb.capacity() - this.space;
+        return this.bb.capacity() - this.space;
     }
 
     public void pad(int i) {
         for (int i2 = 0; i2 < i; i2++) {
-            ByteBuffer byteBuffer = this.f92bb;
+            ByteBuffer byteBuffer = this.bb;
             int i3 = this.space - 1;
             this.space = i3;
             byteBuffer.put(i3, (byte) 0);
@@ -156,64 +154,64 @@ public class FlatBufferBuilder {
         if (i > this.minalign) {
             this.minalign = i;
         }
-        int i3 = ((~((this.f92bb.capacity() - this.space) + i2)) + 1) & (i - 1);
+        int i3 = ((~((this.bb.capacity() - this.space) + i2)) + 1) & (i - 1);
         while (this.space < i3 + i + i2) {
-            int iCapacity = this.f92bb.capacity();
-            ByteBuffer byteBuffer = this.f92bb;
+            int iCapacity = this.bb.capacity();
+            ByteBuffer byteBuffer = this.bb;
             ByteBuffer byteBufferGrowByteBuffer = growByteBuffer(byteBuffer, this.bb_factory);
-            this.f92bb = byteBufferGrowByteBuffer;
+            this.bb = byteBufferGrowByteBuffer;
             if (byteBuffer != byteBufferGrowByteBuffer) {
                 this.bb_factory.releaseByteBuffer(byteBuffer);
             }
-            this.space += this.f92bb.capacity() - iCapacity;
+            this.space += this.bb.capacity() - iCapacity;
         }
         pad(i3);
     }
 
     public void putBoolean(boolean z) {
-        ByteBuffer byteBuffer = this.f92bb;
+        ByteBuffer byteBuffer = this.bb;
         int i = this.space - 1;
         this.space = i;
         byteBuffer.put(i, z ? (byte) 1 : (byte) 0);
     }
 
     public void putByte(byte b) {
-        ByteBuffer byteBuffer = this.f92bb;
+        ByteBuffer byteBuffer = this.bb;
         int i = this.space - 1;
         this.space = i;
         byteBuffer.put(i, b);
     }
 
     public void putShort(short s) {
-        ByteBuffer byteBuffer = this.f92bb;
+        ByteBuffer byteBuffer = this.bb;
         int i = this.space - 2;
         this.space = i;
         byteBuffer.putShort(i, s);
     }
 
     public void putInt(int i) {
-        ByteBuffer byteBuffer = this.f92bb;
+        ByteBuffer byteBuffer = this.bb;
         int i2 = this.space - 4;
         this.space = i2;
         byteBuffer.putInt(i2, i);
     }
 
     public void putLong(long j) {
-        ByteBuffer byteBuffer = this.f92bb;
+        ByteBuffer byteBuffer = this.bb;
         int i = this.space - 8;
         this.space = i;
         byteBuffer.putLong(i, j);
     }
 
     public void putFloat(float f) {
-        ByteBuffer byteBuffer = this.f92bb;
+        ByteBuffer byteBuffer = this.bb;
         int i = this.space - 4;
         this.space = i;
         byteBuffer.putFloat(i, f);
     }
 
     public void putDouble(double d) {
-        ByteBuffer byteBuffer = this.f92bb;
+        ByteBuffer byteBuffer = this.bb;
         int i = this.space - 8;
         this.space = i;
         byteBuffer.putDouble(i, d);
@@ -280,11 +278,11 @@ public class FlatBufferBuilder {
     public ByteBuffer createUnintializedVector(int i, int i2, int i3) {
         int i4 = i * i2;
         startVector(i, i2, i3);
-        ByteBuffer byteBuffer = this.f92bb;
+        ByteBuffer byteBuffer = this.bb;
         int i5 = this.space - i4;
         this.space = i5;
         byteBuffer.position(i5);
-        ByteBuffer byteBufferOrder = this.f92bb.slice().order(ByteOrder.LITTLE_ENDIAN);
+        ByteBuffer byteBufferOrder = this.bb.slice().order(ByteOrder.LITTLE_ENDIAN);
         byteBufferOrder.limit(i4);
         return byteBufferOrder;
     }
@@ -299,7 +297,7 @@ public class FlatBufferBuilder {
     }
 
     public <T extends Table> int createSortedVectorOfTables(T t, int[] iArr) {
-        t.sortTables(iArr, this.f92bb);
+        t.sortTables(iArr, this.bb);
         return createVectorOfTables(iArr);
     }
 
@@ -307,11 +305,11 @@ public class FlatBufferBuilder {
         int iEncodedLength = this.utf8.encodedLength(charSequence);
         addByte((byte) 0);
         startVector(1, iEncodedLength, 1);
-        ByteBuffer byteBuffer = this.f92bb;
+        ByteBuffer byteBuffer = this.bb;
         int i = this.space - iEncodedLength;
         this.space = i;
         byteBuffer.position(i);
-        this.utf8.encodeUtf8(charSequence, this.f92bb);
+        this.utf8.encodeUtf8(charSequence, this.bb);
         return endVector();
     }
 
@@ -319,43 +317,43 @@ public class FlatBufferBuilder {
         int iRemaining = byteBuffer.remaining();
         addByte((byte) 0);
         startVector(1, iRemaining, 1);
-        ByteBuffer byteBuffer2 = this.f92bb;
+        ByteBuffer byteBuffer2 = this.bb;
         int i = this.space - iRemaining;
         this.space = i;
         byteBuffer2.position(i);
-        this.f92bb.put(byteBuffer);
+        this.bb.put(byteBuffer);
         return endVector();
     }
 
     public int createByteVector(byte[] bArr) {
         int length = bArr.length;
         startVector(1, length, 1);
-        ByteBuffer byteBuffer = this.f92bb;
+        ByteBuffer byteBuffer = this.bb;
         int i = this.space - length;
         this.space = i;
         byteBuffer.position(i);
-        this.f92bb.put(bArr);
+        this.bb.put(bArr);
         return endVector();
     }
 
     public int createByteVector(byte[] bArr, int i, int i2) {
         startVector(1, i2, 1);
-        ByteBuffer byteBuffer = this.f92bb;
+        ByteBuffer byteBuffer = this.bb;
         int i3 = this.space - i2;
         this.space = i3;
         byteBuffer.position(i3);
-        this.f92bb.put(bArr, i, i2);
+        this.bb.put(bArr, i, i2);
         return endVector();
     }
 
     public int createByteVector(ByteBuffer byteBuffer) {
         int iRemaining = byteBuffer.remaining();
         startVector(1, iRemaining, 1);
-        ByteBuffer byteBuffer2 = this.f92bb;
+        ByteBuffer byteBuffer2 = this.bb;
         int i = this.space - iRemaining;
         this.space = i;
         byteBuffer2.position(i);
-        this.f92bb.put(byteBuffer);
+        this.bb.put(byteBuffer);
         return endVector();
     }
 
@@ -479,14 +477,14 @@ public class FlatBufferBuilder {
                 i = 0;
                 break;
             }
-            int iCapacity = this.f92bb.capacity() - this.vtables[i5];
+            int iCapacity = this.bb.capacity() - this.vtables[i5];
             int i6 = this.space;
-            short s = this.f92bb.getShort(iCapacity);
-            if (s == this.f92bb.getShort(i6)) {
+            short s = this.bb.getShort(iCapacity);
+            if (s == this.bb.getShort(i6)) {
                 int i7 = 2;
                 while (true) {
                     if (i7 < s) {
-                        if (this.f92bb.getShort(iCapacity + i7) != this.f92bb.getShort(i6 + i7)) {
+                        if (this.bb.getShort(iCapacity + i7) != this.bb.getShort(i6 + i7)) {
                             break;
                         }
                         i7 += 2;
@@ -499,9 +497,9 @@ public class FlatBufferBuilder {
             i5++;
         }
         if (i != 0) {
-            int iCapacity2 = this.f92bb.capacity() - iOffset;
+            int iCapacity2 = this.bb.capacity() - iOffset;
             this.space = iCapacity2;
-            this.f92bb.putInt(iCapacity2, i - iOffset);
+            this.bb.putInt(iCapacity2, i - iOffset);
         } else {
             int i8 = this.num_vtables;
             int[] iArr = this.vtables;
@@ -512,7 +510,7 @@ public class FlatBufferBuilder {
             int i9 = this.num_vtables;
             this.num_vtables = i9 + 1;
             iArr2[i9] = offset();
-            ByteBuffer byteBuffer = this.f92bb;
+            ByteBuffer byteBuffer = this.bb;
             byteBuffer.putInt(byteBuffer.capacity() - iOffset, offset() - iOffset);
         }
         this.nested = false;
@@ -520,8 +518,8 @@ public class FlatBufferBuilder {
     }
 
     public void required(int i, int i2) {
-        int iCapacity = this.f92bb.capacity() - i;
-        if (this.f92bb.getShort((iCapacity - this.f92bb.getInt(iCapacity)) + i2) != 0) {
+        int iCapacity = this.bb.capacity() - i;
+        if (this.bb.getShort((iCapacity - this.bb.getInt(iCapacity)) + i2) != 0) {
             return;
         }
         throw new AssertionError("FlatBuffers: field " + i2 + " must be set");
@@ -531,9 +529,9 @@ public class FlatBufferBuilder {
         prep(this.minalign, (z ? 4 : 0) + 4);
         addOffset(i);
         if (z) {
-            addInt(this.f92bb.capacity() - this.space);
+            addInt(this.bb.capacity() - this.space);
         }
-        this.f92bb.position(this.space);
+        this.bb.position(this.space);
         this.finished = true;
     }
 
@@ -571,26 +569,26 @@ public class FlatBufferBuilder {
 
     public ByteBuffer dataBuffer() {
         finished();
-        return this.f92bb;
+        return this.bb;
     }
 
     public byte[] sizedByteArray(int i, int i2) {
         finished();
         byte[] bArr = new byte[i2];
-        this.f92bb.position(i);
-        this.f92bb.get(bArr);
+        this.bb.position(i);
+        this.bb.get(bArr);
         return bArr;
     }
 
     public byte[] sizedByteArray() {
-        return sizedByteArray(this.space, this.f92bb.capacity() - this.space);
+        return sizedByteArray(this.space, this.bb.capacity() - this.space);
     }
 
     public InputStream sizedInputStream() {
         finished();
-        ByteBuffer byteBufferDuplicate = this.f92bb.duplicate();
+        ByteBuffer byteBufferDuplicate = this.bb.duplicate();
         byteBufferDuplicate.position(this.space);
-        byteBufferDuplicate.limit(this.f92bb.capacity());
+        byteBufferDuplicate.limit(this.bb.capacity());
         return new ByteBufferBackedInputStream(byteBufferDuplicate);
     }
 

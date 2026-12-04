@@ -1,9 +1,8 @@
 package org.bouncycastle.asn1.isismtt;
 
-import androidx.exifinterface.media.ExifInterface;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface ISISMTTObjectIdentifiers {
     public static final ASN1ObjectIdentifier id_isismtt;
     public static final ASN1ObjectIdentifier id_isismtt_at;
@@ -32,11 +31,11 @@ public interface ISISMTTObjectIdentifiers {
         ASN1ObjectIdentifier aSN1ObjectIdentifierBranch = aSN1ObjectIdentifier.branch("1");
         id_isismtt_cp = aSN1ObjectIdentifierBranch;
         id_isismtt_cp_accredited = aSN1ObjectIdentifierBranch.branch("1");
-        ASN1ObjectIdentifier aSN1ObjectIdentifierBranch2 = aSN1ObjectIdentifier.branch(ExifInterface.GPS_MEASUREMENT_3D);
+        ASN1ObjectIdentifier aSN1ObjectIdentifierBranch2 = aSN1ObjectIdentifier.branch("3");
         id_isismtt_at = aSN1ObjectIdentifierBranch2;
         id_isismtt_at_dateOfCertGen = aSN1ObjectIdentifierBranch2.branch("1");
-        id_isismtt_at_procuration = aSN1ObjectIdentifierBranch2.branch(ExifInterface.GPS_MEASUREMENT_2D);
-        id_isismtt_at_admission = aSN1ObjectIdentifierBranch2.branch(ExifInterface.GPS_MEASUREMENT_3D);
+        id_isismtt_at_procuration = aSN1ObjectIdentifierBranch2.branch("2");
+        id_isismtt_at_admission = aSN1ObjectIdentifierBranch2.branch("3");
         id_isismtt_at_monetaryLimit = aSN1ObjectIdentifierBranch2.branch("4");
         id_isismtt_at_declarationOfMajority = aSN1ObjectIdentifierBranch2.branch("5");
         id_isismtt_at_iCCSN = aSN1ObjectIdentifierBranch2.branch("6");

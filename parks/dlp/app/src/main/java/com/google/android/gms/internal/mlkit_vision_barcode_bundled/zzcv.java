@@ -1,8 +1,8 @@
 package com.google.android.gms.internal.mlkit_vision_barcode_bundled;
 
-import com.google.common.base.Ascii;
+import com.fasterxml.jackson.dataformat.cbor.CBORConstants;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 abstract class zzcv {
     public static final /* synthetic */ int $r8$clinit = 0;
     private static volatile int zzb = 100;
@@ -124,10 +124,10 @@ abstract class zzcv {
     }
 
     static int zzc(byte[] bArr, int i) {
-        int i2 = bArr[i] & 255;
-        int i3 = bArr[i + 1] & 255;
-        int i4 = bArr[i + 2] & 255;
-        return ((bArr[i + 3] & 255) << 24) | (i3 << 8) | i2 | (i4 << 16);
+        int i2 = bArr[i] & CBORConstants.BYTE_BREAK;
+        int i3 = bArr[i + 1] & CBORConstants.BYTE_BREAK;
+        int i4 = bArr[i + 2] & CBORConstants.BYTE_BREAK;
+        return ((bArr[i + 3] & CBORConstants.BYTE_BREAK) << 24) | (i3 << 8) | i2 | (i4 << 16);
     }
 
     static int zzd(zzge zzgeVar, byte[] bArr, int i, int i2, int i3, zzcu zzcuVar) throws zzer {
@@ -266,28 +266,28 @@ abstract class zzcv {
             zzcuVar.zza = i4 | (b << 7);
             return i3;
         }
-        int i5 = i4 | ((b & 127) << 7);
+        int i5 = i4 | ((b & CBORConstants.BYTE_STRING_INDEFINITE) << 7);
         int i6 = i2 + 2;
         byte b2 = bArr[i3];
         if (b2 >= 0) {
-            zzcuVar.zza = i5 | (b2 << Ascii.f3532SO);
+            zzcuVar.zza = i5 | (b2 << 14);
             return i6;
         }
-        int i7 = i5 | ((b2 & 127) << 14);
+        int i7 = i5 | ((b2 & CBORConstants.BYTE_STRING_INDEFINITE) << 14);
         int i8 = i2 + 3;
         byte b3 = bArr[i6];
         if (b3 >= 0) {
-            zzcuVar.zza = i7 | (b3 << Ascii.NAK);
+            zzcuVar.zza = i7 | (b3 << 21);
             return i8;
         }
-        int i9 = i7 | ((b3 & 127) << 21);
+        int i9 = i7 | ((b3 & CBORConstants.BYTE_STRING_INDEFINITE) << 21);
         int i10 = i2 + 4;
         byte b4 = bArr[i8];
         if (b4 >= 0) {
-            zzcuVar.zza = i9 | (b4 << Ascii.f3525FS);
+            zzcuVar.zza = i9 | (b4 << 28);
             return i10;
         }
-        int i11 = i9 | ((b4 & 127) << 28);
+        int i11 = i9 | ((b4 & CBORConstants.BYTE_STRING_INDEFINITE) << 28);
         while (true) {
             int i12 = i10 + 1;
             if (bArr[i10] >= 0) {
@@ -322,13 +322,13 @@ abstract class zzcv {
         }
         int i3 = i + 2;
         byte b = bArr[i2];
-        long j2 = (j & 127) | (((long) (b & 127)) << 7);
+        long j2 = (j & 127) | (((long) (b & CBORConstants.BYTE_STRING_INDEFINITE)) << 7);
         int i4 = 7;
         while (b < 0) {
             int i5 = i3 + 1;
             byte b2 = bArr[i3];
             i4 += 7;
-            j2 |= ((long) (b2 & 127)) << i4;
+            j2 |= ((long) (b2 & CBORConstants.BYTE_STRING_INDEFINITE)) << i4;
             b = b2;
             i3 = i5;
         }

@@ -30,7 +30,7 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.ArrayList;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public class DefaultRenderersFactory implements RenderersFactory {
     public static final long DEFAULT_ALLOWED_VIDEO_JOINING_TIME_MS = 5000;
@@ -147,59 +147,59 @@ public class DefaultRenderersFactory implements RenderersFactory {
         }
         try {
             try {
+                handler2 = handler;
+                cls = Handler.class;
                 try {
-                    handler2 = handler;
-                    cls = Handler.class;
+                    i2 = size + 1;
                     try {
+                        arrayList.add(size, (Renderer) Class.forName("androidx.media3.decoder.vp9.LibvpxVideoRenderer").getConstructor(Long.TYPE, Handler.class, VideoRendererEventListener.class, Integer.TYPE).newInstance(Long.valueOf(j), handler2, videoRendererEventListener, 50));
+                        str = "DefaultRenderersFactory";
                         try {
-                            try {
-                                try {
-                                    i2 = size + 1;
-                                    try {
-                                        arrayList.add(size, (Renderer) Class.forName("androidx.media3.decoder.vp9.LibvpxVideoRenderer").getConstructor(Long.TYPE, Handler.class, VideoRendererEventListener.class, Integer.TYPE).newInstance(Long.valueOf(j), handler2, videoRendererEventListener, 50));
-                                        str = "DefaultRenderersFactory";
-                                        try {
-                                            Log.m228i(str, "Loaded LibvpxVideoRenderer.");
-                                        } catch (ClassNotFoundException unused) {
-                                            size = i2;
-                                            i2 = size;
-                                        }
-                                    } catch (ClassNotFoundException unused2) {
-                                        str = "DefaultRenderersFactory";
-                                    }
-                                } catch (ClassNotFoundException unused3) {
-                                    str = "DefaultRenderersFactory";
-                                    i2 = size;
-                                    i3 = i2 + 1;
-                                    arrayList.add(i2, (Renderer) Class.forName("androidx.media3.decoder.av1.Libgav1VideoRenderer").getConstructor(Long.TYPE, cls, VideoRendererEventListener.class, Integer.TYPE).newInstance(Long.valueOf(j), handler2, videoRendererEventListener, 50));
-                                    Log.m228i(str, "Loaded Libgav1VideoRenderer.");
-                                    arrayList.add(i3, (Renderer) Class.forName("androidx.media3.decoder.ffmpeg.ExperimentalFfmpegVideoRenderer").getConstructor(Long.TYPE, cls, VideoRendererEventListener.class, Integer.TYPE).newInstance(Long.valueOf(j), handler2, videoRendererEventListener, 50));
-                                    Log.m228i(str, "Loaded FfmpegVideoRenderer.");
-                                }
-                                arrayList.add(i2, (Renderer) Class.forName("androidx.media3.decoder.av1.Libgav1VideoRenderer").getConstructor(Long.TYPE, cls, VideoRendererEventListener.class, Integer.TYPE).newInstance(Long.valueOf(j), handler2, videoRendererEventListener, 50));
-                                Log.m228i(str, "Loaded Libgav1VideoRenderer.");
-                            } catch (ClassNotFoundException unused4) {
-                                i2 = i3;
-                                i3 = i2;
-                            }
-                            i3 = i2 + 1;
-                        } catch (Exception e) {
-                            throw new RuntimeException("Error instantiating AV1 extension", e);
+                            Log.i(str, "Loaded LibvpxVideoRenderer.");
+                        } catch (ClassNotFoundException unused) {
+                            size = i2;
+                            i2 = size;
+                        }
+                    } catch (ClassNotFoundException unused2) {
+                        str = "DefaultRenderersFactory";
+                    }
+                } catch (ClassNotFoundException unused3) {
+                    str = "DefaultRenderersFactory";
+                    i2 = size;
+                    try {
+                        i3 = i2 + 1;
+                        try {
+                            arrayList.add(i2, (Renderer) Class.forName("androidx.media3.decoder.av1.Libgav1VideoRenderer").getConstructor(Long.TYPE, cls, VideoRendererEventListener.class, Integer.TYPE).newInstance(Long.valueOf(j), handler2, videoRendererEventListener, 50));
+                            Log.i(str, "Loaded Libgav1VideoRenderer.");
+                        } catch (ClassNotFoundException unused4) {
+                            i2 = i3;
+                            i3 = i2;
                         }
                     } catch (ClassNotFoundException unused5) {
                     }
-                } catch (Exception e2) {
-                    throw new RuntimeException("Error instantiating VP9 extension", e2);
+                    arrayList.add(i3, (Renderer) Class.forName("androidx.media3.decoder.ffmpeg.ExperimentalFfmpegVideoRenderer").getConstructor(Long.TYPE, cls, VideoRendererEventListener.class, Integer.TYPE).newInstance(Long.valueOf(j), handler2, videoRendererEventListener, 50));
+                    Log.i(str, "Loaded FfmpegVideoRenderer.");
                 }
             } catch (ClassNotFoundException unused6) {
                 handler2 = handler;
                 cls = Handler.class;
             }
-            arrayList.add(i3, (Renderer) Class.forName("androidx.media3.decoder.ffmpeg.ExperimentalFfmpegVideoRenderer").getConstructor(Long.TYPE, cls, VideoRendererEventListener.class, Integer.TYPE).newInstance(Long.valueOf(j), handler2, videoRendererEventListener, 50));
-            Log.m228i(str, "Loaded FfmpegVideoRenderer.");
-        } catch (ClassNotFoundException unused7) {
+            try {
+                i3 = i2 + 1;
+                arrayList.add(i2, (Renderer) Class.forName("androidx.media3.decoder.av1.Libgav1VideoRenderer").getConstructor(Long.TYPE, cls, VideoRendererEventListener.class, Integer.TYPE).newInstance(Long.valueOf(j), handler2, videoRendererEventListener, 50));
+                Log.i(str, "Loaded Libgav1VideoRenderer.");
+                try {
+                    arrayList.add(i3, (Renderer) Class.forName("androidx.media3.decoder.ffmpeg.ExperimentalFfmpegVideoRenderer").getConstructor(Long.TYPE, cls, VideoRendererEventListener.class, Integer.TYPE).newInstance(Long.valueOf(j), handler2, videoRendererEventListener, 50));
+                    Log.i(str, "Loaded FfmpegVideoRenderer.");
+                } catch (ClassNotFoundException unused7) {
+                } catch (Exception e) {
+                    throw new RuntimeException("Error instantiating FFmpeg extension", e);
+                }
+            } catch (Exception e2) {
+                throw new RuntimeException("Error instantiating AV1 extension", e2);
+            }
         } catch (Exception e3) {
-            throw new RuntimeException("Error instantiating FFmpeg extension", e3);
+            throw new RuntimeException("Error instantiating VP9 extension", e3);
         }
     }
 
@@ -223,31 +223,31 @@ public class DefaultRenderersFactory implements RenderersFactory {
                 i2 = size + 1;
                 try {
                     arrayList.add(size, (Renderer) Class.forName("androidx.media3.decoder.midi.MidiRenderer").getConstructor(Context.class).newInstance(context));
-                    Log.m228i("DefaultRenderersFactory", "Loaded MidiRenderer.");
+                    Log.i("DefaultRenderersFactory", "Loaded MidiRenderer.");
                 } catch (ClassNotFoundException unused) {
                     size = i2;
                     i2 = size;
                 }
-            } catch (ClassNotFoundException unused2) {
+            } catch (Exception e) {
+                throw new RuntimeException("Error instantiating MIDI extension", e);
             }
+        } catch (ClassNotFoundException unused2) {
+        }
+        try {
             try {
+                audioSink2 = audioSink;
+                handler2 = handler;
+                str = "DefaultRenderersFactory";
                 try {
-                    audioSink2 = audioSink;
-                    handler2 = handler;
-                    str = "DefaultRenderersFactory";
+                    i3 = i2 + 1;
                     try {
-                        i3 = i2 + 1;
-                        try {
-                            arrayList.add(i2, (Renderer) Class.forName("androidx.media3.decoder.opus.LibopusAudioRenderer").getConstructor(Handler.class, AudioRendererEventListener.class, AudioSink.class).newInstance(handler2, audioRendererEventListener, audioSink2));
-                            Log.m228i(str, "Loaded LibopusAudioRenderer.");
-                        } catch (ClassNotFoundException unused3) {
-                            i2 = i3;
-                            i3 = i2;
-                        }
-                    } catch (ClassNotFoundException unused4) {
+                        arrayList.add(i2, (Renderer) Class.forName("androidx.media3.decoder.opus.LibopusAudioRenderer").getConstructor(Handler.class, AudioRendererEventListener.class, AudioSink.class).newInstance(handler2, audioRendererEventListener, audioSink2));
+                        Log.i(str, "Loaded LibopusAudioRenderer.");
+                    } catch (ClassNotFoundException unused3) {
+                        i2 = i3;
+                        i3 = i2;
                     }
-                } catch (Exception e) {
-                    throw new RuntimeException("Error instantiating Opus extension", e);
+                } catch (ClassNotFoundException unused4) {
                 }
             } catch (ClassNotFoundException unused5) {
                 audioSink2 = audioSink;
@@ -259,25 +259,25 @@ public class DefaultRenderersFactory implements RenderersFactory {
                     i4 = i3 + 1;
                     try {
                         arrayList.add(i3, (Renderer) Class.forName("androidx.media3.decoder.flac.LibflacAudioRenderer").getConstructor(Handler.class, AudioRendererEventListener.class, AudioSink.class).newInstance(handler2, audioRendererEventListener, audioSink2));
-                        Log.m228i(str, "Loaded LibflacAudioRenderer.");
+                        Log.i(str, "Loaded LibflacAudioRenderer.");
                     } catch (ClassNotFoundException unused6) {
                         i3 = i4;
                         i4 = i3;
                     }
-                } catch (Exception e2) {
-                    throw new RuntimeException("Error instantiating FLAC extension", e2);
+                } catch (ClassNotFoundException unused7) {
                 }
-            } catch (ClassNotFoundException unused7) {
-            }
-            try {
-                arrayList.add(i4, (Renderer) Class.forName("androidx.media3.decoder.ffmpeg.FfmpegAudioRenderer").getConstructor(Handler.class, AudioRendererEventListener.class, AudioSink.class).newInstance(handler2, audioRendererEventListener, audioSink2));
-                Log.m228i(str, "Loaded FfmpegAudioRenderer.");
-            } catch (ClassNotFoundException unused8) {
+                try {
+                    arrayList.add(i4, (Renderer) Class.forName("androidx.media3.decoder.ffmpeg.FfmpegAudioRenderer").getConstructor(Handler.class, AudioRendererEventListener.class, AudioSink.class).newInstance(handler2, audioRendererEventListener, audioSink2));
+                    Log.i(str, "Loaded FfmpegAudioRenderer.");
+                } catch (ClassNotFoundException unused8) {
+                } catch (Exception e2) {
+                    throw new RuntimeException("Error instantiating FFmpeg extension", e2);
+                }
             } catch (Exception e3) {
-                throw new RuntimeException("Error instantiating FFmpeg extension", e3);
+                throw new RuntimeException("Error instantiating FLAC extension", e3);
             }
         } catch (Exception e4) {
-            throw new RuntimeException("Error instantiating MIDI extension", e4);
+            throw new RuntimeException("Error instantiating Opus extension", e4);
         }
     }
 

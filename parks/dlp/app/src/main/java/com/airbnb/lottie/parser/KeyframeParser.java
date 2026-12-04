@@ -4,25 +4,24 @@ import android.graphics.PointF;
 import android.view.animation.Interpolator;
 import android.view.animation.LinearInterpolator;
 import androidx.collection.SparseArrayCompat;
-import androidx.constraintlayout.core.motion.utils.TypedValues;
 import androidx.core.view.animation.PathInterpolatorCompat;
-import androidx.media3.exoplayer.upstream.CmcdData;
-import com.airbnb.lottie.C1806L;
+import ch.qos.logback.core.rolling.helper.IntegerTokenConverter;
+import com.airbnb.lottie.L;
 import com.airbnb.lottie.LottieComposition;
 import com.airbnb.lottie.parser.moshi.JsonReader;
 import com.airbnb.lottie.utils.MiscUtils;
 import com.airbnb.lottie.utils.Utils;
 import com.airbnb.lottie.value.Keyframe;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import com.contentsquare.android.core.system.DeviceInfo;
 import java.io.IOException;
 import java.lang.ref.WeakReference;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 abstract class KeyframeParser {
     private static SparseArrayCompat pathInterpolatorCache;
     private static final Interpolator LINEAR_INTERPOLATOR = new LinearInterpolator();
-    static JsonReader.Options NAMES = JsonReader.Options.m434of("t", CmcdData.Factory.STREAMING_FORMAT_SS, "e", "o", "i", "h", TypedValues.TransitionType.S_TO, "ti");
-    static JsonReader.Options INTERPOLATOR_NAMES = JsonReader.Options.m434of("x", "y");
+    static JsonReader.Options NAMES = JsonReader.Options.of("t", "s", "e", "o", IntegerTokenConverter.CONVERTER_KEY, DeviceInfo.HEIGHT, "to", "ti");
+    static JsonReader.Options INTERPOLATOR_NAMES = JsonReader.Options.of("x", "y");
 
     private static SparseArrayCompat pathInterpolatorCache() {
         if (pathInterpolatorCache == null) {
@@ -138,7 +137,7 @@ abstract class KeyframeParser {
         PointF pointF4 = null;
         PointF pointF5 = null;
         PointF pointF6 = null;
-        float fNextDouble = BitmapDescriptorFactory.HUE_RED;
+        float fNextDouble = 0.0f;
         PointF pointFJsonToPoint4 = null;
         Object obj3 = null;
         while (jsonReader.hasNext()) {
@@ -164,10 +163,10 @@ abstract class KeyframeParser {
                     PointF pointF7 = pointFJsonToPoint4;
                     if (jsonReader.peek() == JsonReader.Token.BEGIN_OBJECT) {
                         jsonReader.beginObject();
-                        float fNextDouble2 = BitmapDescriptorFactory.HUE_RED;
-                        float fNextDouble3 = BitmapDescriptorFactory.HUE_RED;
-                        float fNextDouble4 = BitmapDescriptorFactory.HUE_RED;
-                        float fNextDouble5 = BitmapDescriptorFactory.HUE_RED;
+                        float fNextDouble2 = 0.0f;
+                        float fNextDouble3 = 0.0f;
+                        float fNextDouble4 = 0.0f;
+                        float fNextDouble5 = 0.0f;
                         while (jsonReader.hasNext()) {
                             int iSelectName = jsonReader.selectName(INTERPOLATOR_NAMES);
                             if (iSelectName == 0) {
@@ -215,10 +214,10 @@ abstract class KeyframeParser {
                 case 4:
                     if (jsonReader.peek() == JsonReader.Token.BEGIN_OBJECT) {
                         jsonReader.beginObject();
-                        float fNextDouble6 = BitmapDescriptorFactory.HUE_RED;
-                        float f3 = BitmapDescriptorFactory.HUE_RED;
-                        float fNextDouble7 = BitmapDescriptorFactory.HUE_RED;
-                        float fNextDouble8 = BitmapDescriptorFactory.HUE_RED;
+                        float fNextDouble6 = 0.0f;
+                        float f3 = 0.0f;
+                        float fNextDouble7 = 0.0f;
+                        float fNextDouble8 = 0.0f;
                         while (jsonReader.hasNext()) {
                             pointFJsonToPoint4 = pointFJsonToPoint4;
                             int iSelectName2 = jsonReader.selectName(INTERPOLATOR_NAMES);
@@ -342,20 +341,20 @@ abstract class KeyframeParser {
         float fClamp = MiscUtils.clamp(pointF2.y, -100.0f, 100.0f);
         pointF2.y = fClamp;
         int iHashFor = Utils.hashFor(pointF.x, pointF.y, pointF2.x, fClamp);
-        WeakReference interpolator = C1806L.getDisablePathInterpolatorCache() ? null : getInterpolator(iHashFor);
+        WeakReference interpolator = L.getDisablePathInterpolatorCache() ? null : getInterpolator(iHashFor);
         Interpolator interpolator2 = interpolator != null ? (Interpolator) interpolator.get() : null;
         if (interpolator == null || interpolator2 == null) {
             try {
                 linearInterpolator = PathInterpolatorCompat.create(pointF.x, pointF.y, pointF2.x, pointF2.y);
             } catch (IllegalArgumentException e) {
                 if ("The Path cannot loop back on itself.".equals(e.getMessage())) {
-                    linearInterpolator = PathInterpolatorCompat.create(Math.min(pointF.x, 1.0f), pointF.y, Math.max(pointF2.x, BitmapDescriptorFactory.HUE_RED), pointF2.y);
+                    linearInterpolator = PathInterpolatorCompat.create(Math.min(pointF.x, 1.0f), pointF.y, Math.max(pointF2.x, 0.0f), pointF2.y);
                 } else {
                     linearInterpolator = new LinearInterpolator();
                 }
             }
             interpolator2 = linearInterpolator;
-            if (!C1806L.getDisablePathInterpolatorCache()) {
+            if (!L.getDisablePathInterpolatorCache()) {
                 try {
                     putInterpolator(iHashFor, new WeakReference(interpolator2));
                 } catch (ArrayIndexOutOfBoundsException unused) {

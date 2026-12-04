@@ -16,19 +16,19 @@ import kotlin.reflect.jvm.internal.impl.types.error.ErrorTypeKind;
 import kotlin.reflect.jvm.internal.impl.types.error.ErrorUtils;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nconstantValues.kt\nKotlin\n*S Kotlin\n*F\n+ 1 constantValues.kt\norg/jetbrains/kotlin/resolve/constants/EnumValue\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,320:1\n1#2:321\n*E\n"})
 public final class EnumValue extends ConstantValue<Pair<? extends ClassId, ? extends Name>> {
     private final ClassId enumClassId;
     private final Name enumEntryName;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public EnumValue(@NotNull ClassId enumClassId, @NotNull Name enumEntryName) {
-        super(TuplesKt.m1842to(enumClassId, enumEntryName));
-        Intrinsics.checkNotNullParameter(enumClassId, "enumClassId");
-        Intrinsics.checkNotNullParameter(enumEntryName, "enumEntryName");
-        this.enumClassId = enumClassId;
-        this.enumEntryName = enumEntryName;
+    public EnumValue(@NotNull ClassId classId, @NotNull Name name) {
+        super(TuplesKt.to(classId, name));
+        Intrinsics.checkNotNullParameter(classId, "enumClassId");
+        Intrinsics.checkNotNullParameter(name, "enumEntryName");
+        this.enumClassId = classId;
+        this.enumEntryName = name;
     }
 
     @NotNull
@@ -38,10 +38,10 @@ public final class EnumValue extends ConstantValue<Pair<? extends ClassId, ? ext
 
     @Override // kotlin.reflect.jvm.internal.impl.resolve.constants.ConstantValue
     @NotNull
-    public KotlinType getType(@NotNull ModuleDescriptor module) {
+    public KotlinType getType(@NotNull ModuleDescriptor moduleDescriptor) {
         SimpleType defaultType;
-        Intrinsics.checkNotNullParameter(module, "module");
-        ClassDescriptor classDescriptorFindClassAcrossModuleDependencies = FindClassInModuleKt.findClassAcrossModuleDependencies(module, this.enumClassId);
+        Intrinsics.checkNotNullParameter(moduleDescriptor, "module");
+        ClassDescriptor classDescriptorFindClassAcrossModuleDependencies = FindClassInModuleKt.findClassAcrossModuleDependencies(moduleDescriptor, this.enumClassId);
         if (classDescriptorFindClassAcrossModuleDependencies != null) {
             if (!DescriptorUtils.isEnumClass(classDescriptorFindClassAcrossModuleDependencies)) {
                 classDescriptorFindClassAcrossModuleDependencies = null;

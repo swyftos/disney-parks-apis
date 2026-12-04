@@ -1,9 +1,8 @@
 package com.google.android.gms.location;
 
 import com.google.android.gms.common.Feature;
-import com.urbanairship.actions.FetchDeviceInfoAction;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class zzo {
     public static final Feature zza;
     public static final Feature zzb;
@@ -51,7 +50,7 @@ public final class zzo {
         zzm = feature13;
         Feature feature14 = new Feature("geofences_with_callback", 1L);
         zzn = feature14;
-        Feature feature15 = new Feature(FetchDeviceInfoAction.LOCATION_ENABLED_KEY, 1L);
+        Feature feature15 = new Feature("location_enabled", 1L);
         zzo = feature15;
         zzp = new Feature[]{feature, feature2, feature3, feature4, feature5, feature6, feature7, feature8, feature9, feature10, feature11, feature12, feature13, feature14, feature15};
     }

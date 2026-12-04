@@ -7,7 +7,7 @@ import cucumber.api.event.TestStepStarted;
 import cucumber.runtime.StepDefinitionMatch;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 abstract class TestStep implements cucumber.api.TestStep {
     private static final String[] ASSUMPTION_VIOLATED_EXCEPTIONS;
     private final StepDefinitionMatch stepDefinitionMatch;
@@ -45,7 +45,7 @@ abstract class TestStep implements cucumber.api.TestStep {
         Result resultMapStatusToResult = mapStatusToResult(typeMapThrowableToStatus, th, time2.longValue() - time.longValue());
         scenario.add(resultMapStatusToResult);
         eventBus.send(new TestStepFinished(time2, timeMillis2.longValue(), testCase, this, resultMapStatusToResult));
-        return !resultMapStatusToResult.m1796is(Result.Type.PASSED);
+        return !resultMapStatusToResult.is(Result.Type.PASSED);
     }
 
     private Result.Type executeStep(Scenario scenario, boolean z) throws Throwable {

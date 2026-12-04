@@ -6,7 +6,7 @@ import androidx.core.util.Preconditions;
 import androidx.core.util.Supplier;
 import java.io.Serializable;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public abstract class Optional<T> implements Serializable {
     private static final long serialVersionUID = 0;
 
@@ -20,16 +20,13 @@ public abstract class Optional<T> implements Serializable {
     public abstract boolean isPresent();
 
     @NonNull
-    /* JADX INFO: renamed from: or */
-    public abstract Optional<T> mo51or(@NonNull Optional<? extends T> optional);
+    public abstract Optional<T> or(@NonNull Optional<? extends T> optional);
 
     @NonNull
-    /* JADX INFO: renamed from: or */
-    public abstract T mo52or(@NonNull Supplier<? extends T> supplier);
+    public abstract T or(@NonNull Supplier<? extends T> supplier);
 
     @NonNull
-    /* JADX INFO: renamed from: or */
-    public abstract T mo53or(@NonNull T t);
+    public abstract T or(@NonNull T t);
 
     @Nullable
     public abstract T orNull();
@@ -43,8 +40,7 @@ public abstract class Optional<T> implements Serializable {
     }
 
     @NonNull
-    /* JADX INFO: renamed from: of */
-    public static <T> Optional<T> m54of(@NonNull T t) {
+    public static <T> Optional<T> of(@NonNull T t) {
         return new Present(Preconditions.checkNotNull(t));
     }
 

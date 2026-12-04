@@ -6,7 +6,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class FieldSet {
     private static final FieldSet DEFAULT_INSTANCE = new FieldSet(true);
     private final SmallSortedMap fields;
@@ -88,7 +88,7 @@ final class FieldSet {
     }
 
     /* JADX INFO: renamed from: clone, reason: merged with bridge method [inline-methods] */
-    public FieldSet m4759clone() {
+    public FieldSet m272clone() {
         FieldSet fieldSetNewFieldSet = newFieldSet();
         for (int i = 0; i < this.fields.getNumArrayEntries(); i++) {
             Map.Entry arrayEntryAt = this.fields.getArrayEntryAt(i);
@@ -213,7 +213,7 @@ final class FieldSet {
 
     private static boolean isValidType(WireFormat.FieldType fieldType, Object obj) {
         Internal.checkNotNull(obj);
-        switch (C43191.$SwitchMap$com$google$protobuf$WireFormat$JavaType[fieldType.getJavaType().ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$com$google$protobuf$WireFormat$JavaType[fieldType.getJavaType().ordinal()]) {
             case 1:
                 return obj instanceof Integer;
             case 2:
@@ -363,8 +363,8 @@ final class FieldSet {
         }
     }
 
-    /* JADX INFO: renamed from: com.google.protobuf.FieldSet$1 */
-    static /* synthetic */ class C43191 {
+    /* JADX INFO: renamed from: com.google.protobuf.FieldSet$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$WireFormat$FieldType;
         static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$WireFormat$JavaType;
 
@@ -485,7 +485,7 @@ final class FieldSet {
     }
 
     static void writeElementNoTag(CodedOutputStream codedOutputStream, WireFormat.FieldType fieldType, Object obj) throws IOException {
-        switch (C43191.$SwitchMap$com$google$protobuf$WireFormat$FieldType[fieldType.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$com$google$protobuf$WireFormat$FieldType[fieldType.ordinal()]) {
             case 1:
                 codedOutputStream.writeDoubleNoTag(((Double) obj).doubleValue());
                 break;
@@ -635,7 +635,7 @@ final class FieldSet {
     }
 
     static int computeElementSizeNoTag(WireFormat.FieldType fieldType, Object obj) {
-        switch (C43191.$SwitchMap$com$google$protobuf$WireFormat$FieldType[fieldType.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$com$google$protobuf$WireFormat$FieldType[fieldType.ordinal()]) {
             case 1:
                 return CodedOutputStream.computeDoubleSizeNoTag(((Double) obj).doubleValue());
             case 2:

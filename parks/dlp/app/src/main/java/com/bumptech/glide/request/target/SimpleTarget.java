@@ -3,7 +3,7 @@ package com.bumptech.glide.request.target;
 import androidx.annotation.NonNull;
 import com.bumptech.glide.util.Util;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @Deprecated
 public abstract class SimpleTarget<Z> extends BaseTarget<Z> {
     private final int height;

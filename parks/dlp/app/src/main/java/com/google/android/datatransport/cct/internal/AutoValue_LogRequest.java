@@ -2,7 +2,7 @@ package com.google.android.datatransport.cct.internal;
 
 import java.util.List;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class AutoValue_LogRequest extends LogRequest {
     private final ClientInfo clientInfo;
     private final List logEvents;

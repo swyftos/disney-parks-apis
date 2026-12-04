@@ -6,7 +6,7 @@ import com.google.android.gms.common.internal.Objects;
 import com.google.mlkit.vision.barcode.common.Barcode;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class BarcodeScannerOptions {
     private final int zza;
     private final boolean zzb;
@@ -73,7 +73,7 @@ public class BarcodeScannerOptions {
     }
 
     public int hashCode() {
-        return Objects.hashCode(Integer.valueOf(this.zza), Boolean.valueOf(this.zzb), this.zzc, this.zzd);
+        return Objects.hashCode(new Object[]{Integer.valueOf(this.zza), Boolean.valueOf(this.zzb), this.zzc, this.zzd});
     }
 
     public final int zza() {

@@ -4,7 +4,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.Message;
 import androidx.annotation.Nullable;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.Format;
 import androidx.media3.common.Metadata;
 import androidx.media3.common.util.Assertions;
@@ -20,7 +20,7 @@ import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class MetadataRenderer extends BaseRenderer implements Handler.Callback {
     private final MetadataInputBuffer buffer;
@@ -55,7 +55,7 @@ public final class MetadataRenderer extends BaseRenderer implements Handler.Call
         this.decoderFactory = (MetadataDecoderFactory) Assertions.checkNotNull(metadataDecoderFactory);
         this.outputMetadataEarly = z;
         this.buffer = new MetadataInputBuffer();
-        this.outputStreamOffsetUs = C0740C.TIME_UNSET;
+        this.outputStreamOffsetUs = C.TIME_UNSET;
     }
 
     @Override // androidx.media3.exoplayer.Renderer, androidx.media3.exoplayer.RendererCapabilities
@@ -121,7 +121,7 @@ public final class MetadataRenderer extends BaseRenderer implements Handler.Call
     protected void onDisabled() {
         this.pendingMetadata = null;
         this.decoder = null;
-        this.outputStreamOffsetUs = C0740C.TIME_UNSET;
+        this.outputStreamOffsetUs = C.TIME_UNSET;
     }
 
     @Override // androidx.media3.exoplayer.Renderer
@@ -202,8 +202,8 @@ public final class MetadataRenderer extends BaseRenderer implements Handler.Call
     }
 
     private long getPresentationTimeUs(long j) {
-        Assertions.checkState(j != C0740C.TIME_UNSET);
-        Assertions.checkState(this.outputStreamOffsetUs != C0740C.TIME_UNSET);
+        Assertions.checkState(j != C.TIME_UNSET);
+        Assertions.checkState(this.outputStreamOffsetUs != C.TIME_UNSET);
         return j - this.outputStreamOffsetUs;
     }
 }

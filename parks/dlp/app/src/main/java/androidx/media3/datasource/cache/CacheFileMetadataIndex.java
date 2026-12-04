@@ -4,19 +4,19 @@ import android.content.ContentValues;
 import android.database.Cursor;
 import android.database.SQLException;
 import android.database.sqlite.SQLiteDatabase;
+import androidx.autofill.HintConstants;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.database.DatabaseIOException;
 import androidx.media3.database.DatabaseProvider;
 import androidx.media3.database.VersionTable;
-import com.urbanairship.actions.ToastAction;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class CacheFileMetadataIndex {
-    private static final String[] COLUMNS = {"name", ToastAction.LENGTH_KEY, "last_touch_timestamp"};
+    private static final String[] COLUMNS = {HintConstants.AUTOFILL_HINT_NAME, "length", "last_touch_timestamp"};
     private final DatabaseProvider databaseProvider;
     private String tableName;
 
@@ -93,8 +93,8 @@ final class CacheFileMetadataIndex {
         try {
             SQLiteDatabase writableDatabase = this.databaseProvider.getWritableDatabase();
             ContentValues contentValues = new ContentValues();
-            contentValues.put("name", str);
-            contentValues.put(ToastAction.LENGTH_KEY, Long.valueOf(j));
+            contentValues.put(HintConstants.AUTOFILL_HINT_NAME, str);
+            contentValues.put("length", Long.valueOf(j));
             contentValues.put("last_touch_timestamp", Long.valueOf(j2));
             writableDatabase.replaceOrThrow(this.tableName, null, contentValues);
         } catch (SQLException e) {

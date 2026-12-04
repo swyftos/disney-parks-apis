@@ -6,20 +6,20 @@ import androidx.annotation.NonNull;
 import androidx.annotation.RestrictTo;
 import androidx.appcompat.view.menu.MenuBuilder;
 import androidx.appcompat.view.menu.MenuItemImpl;
+import androidx.appcompat.view.menu.SubMenuBuilder;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class NavigationMenu extends MenuBuilder {
     public NavigationMenu(Context context) {
         super(context);
     }
 
-    @Override // androidx.appcompat.view.menu.MenuBuilder, android.view.Menu
     @NonNull
     public SubMenu addSubMenu(int i, int i2, int i3, CharSequence charSequence) {
-        MenuItemImpl menuItemImpl = (MenuItemImpl) addInternal(i, i2, i3, charSequence);
-        NavigationSubMenu navigationSubMenu = new NavigationSubMenu(getContext(), this, menuItemImpl);
-        menuItemImpl.setSubMenu(navigationSubMenu);
+        MenuItemImpl menuItemImplAddInternal = addInternal(i, i2, i3, charSequence);
+        SubMenuBuilder navigationSubMenu = new NavigationSubMenu(getContext(), this, menuItemImplAddInternal);
+        menuItemImplAddInternal.setSubMenu(navigationSubMenu);
         return navigationSubMenu;
     }
 }

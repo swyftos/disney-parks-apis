@@ -3,14 +3,14 @@ package androidx.test.internal.runner.listener;
 import android.os.Bundle;
 import android.util.Log;
 import androidx.test.services.events.internal.StackTrimmer;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
+import com.amazonaws.services.s3.model.InstructionFileId;
 import java.io.PrintStream;
 import org.junit.internal.TextListener;
 import org.junit.runner.Description;
 import org.junit.runner.Result;
 import org.junit.runner.notification.Failure;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class InstrumentationResultPrinter extends InstrumentationRunListener {
     public static final String REPORT_KEY_NAME_CLASS = "class";
     public static final String REPORT_KEY_NAME_TEST = "test";
@@ -39,13 +39,11 @@ public class InstrumentationResultPrinter extends InstrumentationRunListener {
         this.testResult = new Bundle(bundle);
     }
 
-    @Override // org.junit.runner.notification.RunListener
     public void testRunStarted(Description description) throws Exception {
         this.resultTemplate.putString("id", REPORT_VALUE_ID);
         this.resultTemplate.putInt(REPORT_KEY_NUM_TOTAL, description.testCount());
     }
 
-    @Override // org.junit.runner.notification.RunListener
     public void testStarted(Description description) throws Exception {
         this.description = description;
         String className = description.getClassName();
@@ -57,7 +55,7 @@ public class InstrumentationResultPrinter extends InstrumentationRunListener {
         Bundle bundle2 = this.testResult;
         int i = this.testNum + 1;
         this.testNum = i;
-        bundle2.putInt("current", i);
+        bundle2.putInt(REPORT_KEY_NUM_CURRENT, i);
         if (className == null || className.equals(this.testClass)) {
             this.testResult.putString("stream", "");
         } else {
@@ -68,7 +66,6 @@ public class InstrumentationResultPrinter extends InstrumentationRunListener {
         this.testResultCode = 0;
     }
 
-    @Override // org.junit.runner.notification.RunListener
     public void testFinished(Description description) throws Exception {
         if (this.testResultCode == 0) {
             this.testResult.putString("stream", InstructionFileId.DOT);
@@ -76,7 +73,6 @@ public class InstrumentationResultPrinter extends InstrumentationRunListener {
         sendStatus(this.testResultCode, this.testResult);
     }
 
-    @Override // org.junit.runner.notification.RunListener
     public void testFailure(Failure failure) throws Exception {
         boolean z;
         if (this.description.equals(Description.EMPTY) && this.testNum == 0 && this.testClass == null) {
@@ -92,19 +88,17 @@ public class InstrumentationResultPrinter extends InstrumentationRunListener {
         }
     }
 
-    @Override // org.junit.runner.notification.RunListener
     public void testAssumptionFailure(Failure failure) {
         this.testResultCode = -4;
-        this.testResult.putString("stack", failure.getTrace());
+        this.testResult.putString(REPORT_KEY_STACK, failure.getTrace());
     }
 
     private void reportFailure(Failure failure) {
         String trimmedStackTrace = StackTrimmer.getTrimmedStackTrace(failure);
-        this.testResult.putString("stack", trimmedStackTrace);
+        this.testResult.putString(REPORT_KEY_STACK, trimmedStackTrace);
         this.testResult.putString("stream", String.format("\nError in %s:\n%s", failure.getDescription().getDisplayName(), trimmedStackTrace));
     }
 
-    @Override // org.junit.runner.notification.RunListener
     public void testIgnored(Description description) throws Exception {
         testStarted(description);
         this.testResultCode = -3;
@@ -115,7 +109,7 @@ public class InstrumentationResultPrinter extends InstrumentationRunListener {
         try {
             this.testResultCode = -2;
             Failure failure = new Failure(this.description, th);
-            this.testResult.putString("stack", failure.getTrace());
+            this.testResult.putString(REPORT_KEY_STACK, failure.getTrace());
             this.testResult.putString("stream", String.format("\nProcess crashed while executing %s:\n%s", this.description.getDisplayName(), failure.getTrace()));
             testFinished(this.description);
         } catch (Exception unused) {

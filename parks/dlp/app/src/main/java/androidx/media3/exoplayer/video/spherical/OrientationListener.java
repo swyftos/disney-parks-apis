@@ -6,10 +6,9 @@ import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
 import android.opengl.Matrix;
 import android.view.Display;
-import androidx.media3.extractor.p007ts.TsExtractor;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import androidx.media3.extractor.ts.TsExtractor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class OrientationListener implements SensorEventListener {
     private final Display display;
     private final Listener[] listeners;
@@ -86,6 +85,6 @@ final class OrientationListener implements SensorEventListener {
     }
 
     private static void rotateYtoSky(float[] fArr) {
-        Matrix.rotateM(fArr, 0, 90.0f, 1.0f, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED);
+        Matrix.rotateM(fArr, 0, 90.0f, 1.0f, 0.0f, 0.0f);
     }
 }

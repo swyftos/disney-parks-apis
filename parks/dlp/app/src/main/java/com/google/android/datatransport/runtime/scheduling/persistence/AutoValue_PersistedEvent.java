@@ -3,16 +3,14 @@ package com.google.android.datatransport.runtime.scheduling.persistence;
 import com.google.android.datatransport.runtime.EventInternal;
 import com.google.android.datatransport.runtime.TransportContext;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class AutoValue_PersistedEvent extends PersistedEvent {
     private final EventInternal event;
-
-    /* JADX INFO: renamed from: id */
-    private final long f3451id;
+    private final long id;
     private final TransportContext transportContext;
 
     AutoValue_PersistedEvent(long j, TransportContext transportContext, EventInternal eventInternal) {
-        this.f3451id = j;
+        this.id = j;
         if (transportContext == null) {
             throw new NullPointerException("Null transportContext");
         }
@@ -25,7 +23,7 @@ final class AutoValue_PersistedEvent extends PersistedEvent {
 
     @Override // com.google.android.datatransport.runtime.scheduling.persistence.PersistedEvent
     public long getId() {
-        return this.f3451id;
+        return this.id;
     }
 
     @Override // com.google.android.datatransport.runtime.scheduling.persistence.PersistedEvent
@@ -39,7 +37,7 @@ final class AutoValue_PersistedEvent extends PersistedEvent {
     }
 
     public String toString() {
-        return "PersistedEvent{id=" + this.f3451id + ", transportContext=" + this.transportContext + ", event=" + this.event + "}";
+        return "PersistedEvent{id=" + this.id + ", transportContext=" + this.transportContext + ", event=" + this.event + "}";
     }
 
     public boolean equals(Object obj) {
@@ -50,11 +48,11 @@ final class AutoValue_PersistedEvent extends PersistedEvent {
             return false;
         }
         PersistedEvent persistedEvent = (PersistedEvent) obj;
-        return this.f3451id == persistedEvent.getId() && this.transportContext.equals(persistedEvent.getTransportContext()) && this.event.equals(persistedEvent.getEvent());
+        return this.id == persistedEvent.getId() && this.transportContext.equals(persistedEvent.getTransportContext()) && this.event.equals(persistedEvent.getEvent());
     }
 
     public int hashCode() {
-        long j = this.f3451id;
+        long j = this.id;
         return this.event.hashCode() ^ ((((((int) (j ^ (j >>> 32))) ^ 1000003) * 1000003) ^ this.transportContext.hashCode()) * 1000003);
     }
 }

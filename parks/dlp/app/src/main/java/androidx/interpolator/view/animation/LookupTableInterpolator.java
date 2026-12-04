@@ -1,9 +1,8 @@
 package androidx.interpolator.view.animation;
 
 import android.view.animation.Interpolator;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 abstract class LookupTableInterpolator implements Interpolator {
     private final float mStepSize;
     private final float[] mValues;
@@ -18,8 +17,8 @@ abstract class LookupTableInterpolator implements Interpolator {
         if (f >= 1.0f) {
             return 1.0f;
         }
-        if (f <= BitmapDescriptorFactory.HUE_RED) {
-            return BitmapDescriptorFactory.HUE_RED;
+        if (f <= 0.0f) {
+            return 0.0f;
         }
         float[] fArr = this.mValues;
         int iMin = Math.min((int) ((fArr.length - 1) * f), fArr.length - 2);

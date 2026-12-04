@@ -16,8 +16,8 @@ import kotlinx.coroutines.CancellableContinuationImpl;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000\u0016\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u001a.\u0010\u0000\u001a\u0002H\u0001\"\u0004\b\u0000\u0010\u0001*\u00020\u00022\u0014\b\u0004\u0010\u0003\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u0002H\u00010\u0004H\u0086H¢\u0006\u0002\u0010\u0006¨\u0006\u0007"}, m1836d2 = {"withActivityAvailable", "R", "Lexpo/modules/kotlin/activityaware/AppCompatActivityAware;", "onActivityAvailable", "Lkotlin/Function1;", "Landroidx/appcompat/app/AppCompatActivity;", "(Lexpo/modules/kotlin/activityaware/AppCompatActivityAware;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "expo-modules-core_release"}, m1837k = 2, m1838mv = {2, 0, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u0000\u0016\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u001a.\u0010\u0000\u001a\u0002H\u0001\"\u0004\b\u0000\u0010\u0001*\u00020\u00022\u0014\b\u0004\u0010\u0003\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u0002H\u00010\u0004H\u0086H¢\u0006\u0002\u0010\u0006¨\u0006\u0007"}, d2 = {"withActivityAvailable", "R", "Lexpo/modules/kotlin/activityaware/AppCompatActivityAware;", "onActivityAvailable", "Lkotlin/Function1;", "Landroidx/appcompat/app/AppCompatActivity;", "(Lexpo/modules/kotlin/activityaware/AppCompatActivityAware;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "expo-modules-core_release"}, k = 2, mv = {2, 0, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nAppCompatActivityAware.kt\nKotlin\n*S Kotlin\n*F\n+ 1 AppCompatActivityAware.kt\nexpo/modules/kotlin/activityaware/AppCompatActivityAwareKt\n+ 2 CancellableContinuation.kt\nkotlinx/coroutines/CancellableContinuationKt\n*L\n1#1,52:1\n314#2,11:53\n*S KotlinDebug\n*F\n+ 1 AppCompatActivityAware.kt\nexpo/modules/kotlin/activityaware/AppCompatActivityAwareKt\n*L\n38#1:53,11\n*E\n"})
 public final class AppCompatActivityAwareKt {
     /* JADX WARN: Multi-variable type inference failed */
@@ -29,7 +29,7 @@ public final class AppCompatActivityAwareKt {
         final ?? r1 = new OnActivityAvailableListener() { // from class: expo.modules.kotlin.activityaware.AppCompatActivityAwareKt$withActivityAvailable$2$listener$1
             @Override // expo.modules.kotlin.activityaware.OnActivityAvailableListener
             public void onActivityAvailable(AppCompatActivity activity) {
-                Object objM5277constructorimpl;
+                Object objM216constructorimpl;
                 Intrinsics.checkNotNullParameter(activity, "activity");
                 if (cancellableContinuationImpl.isActive()) {
                     appCompatActivityAware.removeOnActivityAvailableListener(this);
@@ -37,12 +37,12 @@ public final class AppCompatActivityAwareKt {
                     Function1 function2 = function1;
                     try {
                         Result.Companion companion = Result.INSTANCE;
-                        objM5277constructorimpl = Result.m5277constructorimpl(function2.invoke(activity));
+                        objM216constructorimpl = Result.m216constructorimpl(function2.invoke(activity));
                     } catch (Throwable th) {
                         Result.Companion companion2 = Result.INSTANCE;
-                        objM5277constructorimpl = Result.m5277constructorimpl(ResultKt.createFailure(th));
+                        objM216constructorimpl = Result.m216constructorimpl(ResultKt.createFailure(th));
                     }
-                    cancellableContinuation.resumeWith(objM5277constructorimpl);
+                    cancellableContinuation.resumeWith(objM216constructorimpl);
                 }
             }
         };

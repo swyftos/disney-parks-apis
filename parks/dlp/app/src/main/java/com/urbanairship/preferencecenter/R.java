@@ -1,10 +1,10 @@
 package com.urbanairship.preferencecenter;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class R {
 
     public static final class attr {
-        public static int urbanAirshipPreferenceCenterSubscriptionTypeChipStyle = 0x7f0405b0;
+        public static int urbanAirshipPreferenceCenterSubscriptionTypeChipStyle = 0x7f0405ae;
     }
 
     public static final class color {
@@ -51,36 +51,36 @@ public final class R {
     }
 
     public static final class id {
-        public static int country_picker_input = 0x7f0a00db;
-        public static int country_picker_text = 0x7f0a00dc;
-        public static int error = 0x7f0a0126;
-        public static int error_button = 0x7f0a0127;
-        public static int error_image = 0x7f0a0128;
-        public static int error_text = 0x7f0a0129;
-        public static int footer = 0x7f0a0180;
-        public static int fragment_container = 0x7f0a0185;
-        public static int list = 0x7f0a01bd;
-        public static int loading = 0x7f0a01c4;
-        public static int progress = 0x7f0a0254;
-        public static int text_input = 0x7f0a02dc;
-        public static int toolbar = 0x7f0a02ed;
-        public static int ua_optin_chips = 0x7f0a0300;
-        public static int ua_optin_empty_label = 0x7f0a0301;
-        public static int ua_optin_list = 0x7f0a0302;
-        public static int ua_optin_list_item_delete = 0x7f0a0303;
-        public static int ua_optin_list_item_icon = 0x7f0a0304;
-        public static int ua_optin_list_item_info = 0x7f0a0305;
-        public static int ua_optin_list_item_pending = 0x7f0a0306;
-        public static int ua_optin_list_item_resend = 0x7f0a0307;
-        public static int ua_optin_list_item_text = 0x7f0a0308;
-        public static int ua_pref_button = 0x7f0a0309;
-        public static int ua_pref_chip = 0x7f0a030a;
-        public static int ua_pref_chip_group = 0x7f0a030b;
-        public static int ua_pref_description = 0x7f0a030c;
-        public static int ua_pref_icon = 0x7f0a030d;
-        public static int ua_pref_title = 0x7f0a030e;
-        public static int ua_pref_widget = 0x7f0a030f;
-        public static int ua_pref_widget_switch = 0x7f0a0310;
+        public static int country_picker_input = 0x7f0a00da;
+        public static int country_picker_text = 0x7f0a00db;
+        public static int error = 0x7f0a0125;
+        public static int error_button = 0x7f0a0126;
+        public static int error_image = 0x7f0a0127;
+        public static int error_text = 0x7f0a0128;
+        public static int footer = 0x7f0a017f;
+        public static int fragment_container = 0x7f0a0184;
+        public static int list = 0x7f0a01bc;
+        public static int loading = 0x7f0a01c3;
+        public static int progress = 0x7f0a0253;
+        public static int text_input = 0x7f0a02db;
+        public static int toolbar = 0x7f0a02ec;
+        public static int ua_optin_chips = 0x7f0a02ff;
+        public static int ua_optin_empty_label = 0x7f0a0300;
+        public static int ua_optin_list = 0x7f0a0301;
+        public static int ua_optin_list_item_delete = 0x7f0a0302;
+        public static int ua_optin_list_item_icon = 0x7f0a0303;
+        public static int ua_optin_list_item_info = 0x7f0a0304;
+        public static int ua_optin_list_item_pending = 0x7f0a0305;
+        public static int ua_optin_list_item_resend = 0x7f0a0306;
+        public static int ua_optin_list_item_text = 0x7f0a0307;
+        public static int ua_pref_button = 0x7f0a0308;
+        public static int ua_pref_chip = 0x7f0a0309;
+        public static int ua_pref_chip_group = 0x7f0a030a;
+        public static int ua_pref_description = 0x7f0a030b;
+        public static int ua_pref_icon = 0x7f0a030c;
+        public static int ua_pref_title = 0x7f0a030d;
+        public static int ua_pref_widget = 0x7f0a030e;
+        public static int ua_pref_widget_switch = 0x7f0a030f;
     }
 
     public static final class layout {
@@ -151,12 +151,8 @@ public final class R {
         public static int UrbanAirship_PreferenceCenter_Item_OptInInfo_List = 0x7f1403e8;
         public static int UrbanAirship_PreferenceCenter_Item_OptInInfo_ListItem = 0x7f1403e9;
         public static int UrbanAirship_PreferenceCenter_Item_OptInInfo_ListItem_Delete = 0x7f1403ea;
-
-        /* JADX INFO: renamed from: UrbanAirship_PreferenceCenter_Item_OptInInfo_ListItem_PendingLabel */
-        public static int f3760x118d1d4a = 0x7f1403eb;
-
-        /* JADX INFO: renamed from: UrbanAirship_PreferenceCenter_Item_OptInInfo_ListItem_ResendLabel */
-        public static int f3761x5d09542c = 0x7f1403ec;
+        public static int UrbanAirship_PreferenceCenter_Item_OptInInfo_ListItem_PendingLabel = 0x7f1403eb;
+        public static int UrbanAirship_PreferenceCenter_Item_OptInInfo_ListItem_ResendLabel = 0x7f1403ec;
         public static int UrbanAirship_PreferenceCenter_Item_OptInInfo_ListItem_Status = 0x7f1403ed;
         public static int UrbanAirship_PreferenceCenter_Item_OptInInfo_ListText = 0x7f1403ee;
         public static int UrbanAirship_PreferenceCenter_Item_OptInTitle = 0x7f1403ef;
@@ -169,9 +165,7 @@ public final class R {
         public static int UrbanAirship_PreferenceCenter_Item_SectionTitle = 0x7f1403f6;
         public static int UrbanAirship_PreferenceCenter_Item_Widget = 0x7f1403f7;
         public static int UrbanAirship_PreferenceCenter_Item_Widget_SubscriptionTypeChip = 0x7f1403f8;
-
-        /* JADX INFO: renamed from: UrbanAirship_PreferenceCenter_Item_Widget_SubscriptionTypeChipGroup */
-        public static int f3762x23ceb989 = 0x7f1403f9;
+        public static int UrbanAirship_PreferenceCenter_Item_Widget_SubscriptionTypeChipGroup = 0x7f1403f9;
         public static int UrbanAirship_PreferenceCenter_Item_Widget_Switch = 0x7f1403fa;
         public static int UrbanAirship_PreferenceCenter_List = 0x7f1403fb;
         public static int UrbanAirship_PreferenceCenter_ListLoading = 0x7f1403fc;
@@ -181,31 +175,19 @@ public final class R {
         public static int UrbanAirship_PreferenceCenter_OptInDialog_InputView = 0x7f140400;
         public static int UrbanAirship_PreferenceCenter_OptInDialog_TextInputLayout = 0x7f140401;
         public static int UrbanAirship_PreferenceCenter_Toolbar = 0x7f140402;
-
-        /* JADX INFO: renamed from: UrbanAirship_TextAppearance_PreferenceCenter_Item_Widget_SubscriptionTypeChip */
-        public static int f3763x9101f9de = 0x7f140404;
+        public static int UrbanAirship_TextAppearance_PreferenceCenter_Item_Widget_SubscriptionTypeChip = 0x7f140404;
         public static int UrbanAirship_TextAppearance_PreferenceCenter_SectionBreak = 0x7f140405;
-
-        /* JADX INFO: renamed from: UrbanAirship_ThemeOverlay_PreferenceCenter_Item_Widget_SubscriptionTypeChip */
-        public static int f3764xef4b97f4 = 0x7f140406;
+        public static int UrbanAirship_ThemeOverlay_PreferenceCenter_Item_Widget_SubscriptionTypeChip = 0x7f140406;
         public static int UrbanAirship_ThemeOverlay_PreferenceCenter_OptInDialog = 0x7f140407;
         public static int UrbanAirship_ThemeOverlay_PreferenceCenter_OptInDialogStyle = 0x7f14040b;
-
-        /* JADX INFO: renamed from: UrbanAirship_ThemeOverlay_PreferenceCenter_OptInDialog_NegativeButton */
-        public static int f3765x14ea9608 = 0x7f140408;
-
-        /* JADX INFO: renamed from: UrbanAirship_ThemeOverlay_PreferenceCenter_OptInDialog_NeutralButton */
-        public static int f3766xdf788178 = 0x7f140409;
-
-        /* JADX INFO: renamed from: UrbanAirship_ThemeOverlay_PreferenceCenter_OptInDialog_PositiveButton */
-        public static int f3767x2d3dc0cc = 0x7f14040a;
+        public static int UrbanAirship_ThemeOverlay_PreferenceCenter_OptInDialog_NegativeButton = 0x7f140408;
+        public static int UrbanAirship_ThemeOverlay_PreferenceCenter_OptInDialog_NeutralButton = 0x7f140409;
+        public static int UrbanAirship_ThemeOverlay_PreferenceCenter_OptInDialog_PositiveButton = 0x7f14040a;
     }
 
     public static final class styleable {
-        public static int[] UrbanAirship_PreferenceCenter = {2130970032};
-
-        /* JADX INFO: renamed from: UrbanAirship_PreferenceCenter_urbanAirshipPreferenceCenterSubscriptionTypeChipStyle */
-        public static int f3768xa8df18c6;
+        public static int[] UrbanAirship_PreferenceCenter = {2130970030};
+        public static int UrbanAirship_PreferenceCenter_urbanAirshipPreferenceCenterSubscriptionTypeChipStyle;
     }
 
     public static final class xml {

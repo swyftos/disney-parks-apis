@@ -12,7 +12,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.slf4j.Marker;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class IvyVersionMatcher implements Predicate<String>, JsonSerializable {
     private static final String END_PATTERN;
@@ -71,7 +71,6 @@ public class IvyVersionMatcher implements Predicate<String>, JsonSerializable {
         throw new IllegalArgumentException("Invalid constraint: " + strReplaceAll);
     }
 
-    @Override // com.urbanairship.Predicate
     public boolean apply(@Nullable String str) {
         if (str == null) {
             return false;
@@ -86,7 +85,6 @@ public class IvyVersionMatcher implements Predicate<String>, JsonSerializable {
         }
         if (Marker.ANY_NON_NULL_MARKER.equals(str)) {
             return new Predicate() { // from class: com.urbanairship.util.IvyVersionMatcher$$ExternalSyntheticLambda2
-                @Override // com.urbanairship.Predicate
                 public final boolean apply(Object obj) {
                     return IvyVersionMatcher.lambda$parseSubVersionConstraint$0((String) obj);
                 }
@@ -94,7 +92,6 @@ public class IvyVersionMatcher implements Predicate<String>, JsonSerializable {
         }
         final String strNormalizeVersion = normalizeVersion(matcher.groupCount() >= 1 ? matcher.group(1) : null);
         return new Predicate() { // from class: com.urbanairship.util.IvyVersionMatcher$$ExternalSyntheticLambda3
-            @Override // com.urbanairship.Predicate
             public final boolean apply(Object obj) {
                 return IvyVersionMatcher.lambda$parseSubVersionConstraint$1(strNormalizeVersion, (String) obj);
             }
@@ -150,7 +147,6 @@ public class IvyVersionMatcher implements Predicate<String>, JsonSerializable {
         }
         if (!"(".equals(strGroup) || version == null) {
             return new Predicate() { // from class: com.urbanairship.util.IvyVersionMatcher$$ExternalSyntheticLambda0
-                @Override // com.urbanairship.Predicate
                 public final boolean apply(Object obj) {
                     return IvyVersionMatcher.lambda$parseVersionRangeConstraint$2(strGroup2, version2, strGroup, version, (String) obj);
                 }
@@ -188,7 +184,6 @@ public class IvyVersionMatcher implements Predicate<String>, JsonSerializable {
         final String strNormalizeVersion = normalizeVersion(str);
         if (EXACT_VERSION.matcher(strNormalizeVersion).matches()) {
             return new Predicate() { // from class: com.urbanairship.util.IvyVersionMatcher$$ExternalSyntheticLambda1
-                @Override // com.urbanairship.Predicate
                 public final boolean apply(Object obj) {
                     return IvyVersionMatcher.lambda$parseExactVersionConstraint$3(strNormalizeVersion, (String) obj);
                 }

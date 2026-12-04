@@ -7,7 +7,6 @@ import android.content.pm.PackageManager;
 import android.content.pm.Signature;
 import android.util.Log;
 import androidx.annotation.NonNull;
-import androidx.media3.extractor.p007ts.TsExtractor;
 import com.google.android.gms.common.annotation.KeepForSdk;
 import com.google.android.gms.common.internal.Preconditions;
 import com.google.android.gms.common.internal.ShowFirstParty;
@@ -15,7 +14,7 @@ import com.google.errorprone.annotations.CheckReturnValue;
 import com.google.errorprone.annotations.RestrictedInheritance;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @CheckReturnValue
 @ShowFirstParty
 @KeepForSdk
@@ -70,7 +69,7 @@ public class GoogleSignatureVerifier {
         } else if (packageInfo != null) {
             if ("com.android.vending".equals(packageInfo.packageName) || "com.google.android.gms".equals(packageInfo.packageName)) {
                 ApplicationInfo applicationInfo = packageInfo.applicationInfo;
-                z = (applicationInfo == null || (applicationInfo.flags & TsExtractor.TS_STREAM_TYPE_AC3) == 0) ? false : true;
+                z = (applicationInfo == null || (applicationInfo.flags & 129) == 0) ? false : true;
             }
             packageInfo2 = packageInfo;
         } else {

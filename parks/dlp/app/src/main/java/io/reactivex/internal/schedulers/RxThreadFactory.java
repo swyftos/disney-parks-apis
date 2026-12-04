@@ -3,7 +3,7 @@ package io.reactivex.internal.schedulers;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.atomic.AtomicLong;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class RxThreadFactory extends AtomicLong implements ThreadFactory {
     private static final long serialVersionUID = -7789753024099756196L;
     final boolean nonBlocking;

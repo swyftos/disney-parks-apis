@@ -1,14 +1,13 @@
 package androidx.media3.exoplayer;
 
 import androidx.annotation.Nullable;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.UnstableApi;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.common.base.Objects;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class LoadingInfo {
     public final long lastRebufferRealtimeMs;
@@ -21,9 +20,9 @@ public final class LoadingInfo {
         private float playbackSpeed;
 
         public Builder() {
-            this.playbackPositionUs = C0740C.TIME_UNSET;
+            this.playbackPositionUs = C.TIME_UNSET;
             this.playbackSpeed = -3.4028235E38f;
-            this.lastRebufferRealtimeMs = C0740C.TIME_UNSET;
+            this.lastRebufferRealtimeMs = C.TIME_UNSET;
         }
 
         private Builder(LoadingInfo loadingInfo) {
@@ -40,14 +39,14 @@ public final class LoadingInfo {
 
         @CanIgnoreReturnValue
         public Builder setPlaybackSpeed(float f) {
-            Assertions.checkArgument(f > BitmapDescriptorFactory.HUE_RED || f == -3.4028235E38f);
+            Assertions.checkArgument(f > 0.0f || f == -3.4028235E38f);
             this.playbackSpeed = f;
             return this;
         }
 
         @CanIgnoreReturnValue
         public Builder setLastRebufferRealtimeMs(long j) {
-            Assertions.checkArgument(j >= 0 || j == C0740C.TIME_UNSET);
+            Assertions.checkArgument(j >= 0 || j == C.TIME_UNSET);
             this.lastRebufferRealtimeMs = j;
             return this;
         }
@@ -69,7 +68,7 @@ public final class LoadingInfo {
 
     public boolean rebufferedSince(long j) {
         long j2 = this.lastRebufferRealtimeMs;
-        return (j2 == C0740C.TIME_UNSET || j == C0740C.TIME_UNSET || j2 < j) ? false : true;
+        return (j2 == C.TIME_UNSET || j == C.TIME_UNSET || j2 < j) ? false : true;
     }
 
     public boolean equals(@Nullable Object obj) {
@@ -84,6 +83,6 @@ public final class LoadingInfo {
     }
 
     public int hashCode() {
-        return Objects.hashCode(Long.valueOf(this.playbackPositionUs), Float.valueOf(this.playbackSpeed), Long.valueOf(this.lastRebufferRealtimeMs));
+        return Objects.hashCode(new Object[]{Long.valueOf(this.playbackPositionUs), Float.valueOf(this.playbackSpeed), Long.valueOf(this.lastRebufferRealtimeMs)});
     }
 }

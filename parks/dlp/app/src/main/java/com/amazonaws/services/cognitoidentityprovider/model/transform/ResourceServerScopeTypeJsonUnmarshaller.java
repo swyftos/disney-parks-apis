@@ -7,7 +7,7 @@ import com.amazonaws.transform.Unmarshaller;
 import com.amazonaws.util.json.AwsJsonReader;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class ResourceServerScopeTypeJsonUnmarshaller implements Unmarshaller<ResourceServerScopeType, JsonUnmarshallerContext> {
     private static ResourceServerScopeTypeJsonUnmarshaller instance;
 

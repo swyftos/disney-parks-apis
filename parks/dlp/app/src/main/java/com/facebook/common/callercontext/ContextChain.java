@@ -2,13 +2,14 @@ package com.facebook.common.callercontext;
 
 import android.os.Parcel;
 import android.os.Parcelable;
+import com.fasterxml.jackson.core.JsonPointer;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class ContextChain implements Parcelable {
     public static final Parcelable.Creator<ContextChain> CREATOR = new Parcelable.Creator() { // from class: com.facebook.common.callercontext.ContextChain.1
         @Override // android.os.Parcelable.Creator
@@ -148,7 +149,7 @@ public class ContextChain implements Parcelable {
         if (this.mSerializedChainString == null) {
             this.mSerializedChainString = getNodeString();
             if (this.mParent != null) {
-                this.mSerializedChainString = this.mParent.toString() + '/' + this.mSerializedChainString;
+                this.mSerializedChainString = this.mParent.toString() + JsonPointer.SEPARATOR + this.mSerializedChainString;
             }
         }
         return this.mSerializedChainString;
@@ -159,7 +160,7 @@ public class ContextChain implements Parcelable {
     }
 
     public String[] toStringArray() {
-        return toString().split(String.valueOf('/'));
+        return toString().split(String.valueOf(JsonPointer.SEPARATOR));
     }
 
     public boolean equals(@Nullable Object obj) {

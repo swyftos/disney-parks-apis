@@ -6,8 +6,10 @@ import org.apache.commons.codec.BinaryDecoder;
 import org.apache.commons.codec.BinaryEncoder;
 import org.apache.commons.codec.DecoderException;
 import org.apache.commons.codec.EncoderException;
+import org.bouncycastle.asn1.cmp.PKIFailureInfo;
+import org.bouncycastle.bcpg.sig.RevocationReasonTags;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class PercentCodec implements BinaryEncoder, BinaryDecoder {
     private final byte ESCAPE_CHAR;
     private final BitSet alwaysEncodeChars;
@@ -23,7 +25,7 @@ public class PercentCodec implements BinaryEncoder, BinaryDecoder {
         this.ESCAPE_CHAR = (byte) 37;
         this.alwaysEncodeChars = new BitSet();
         this.alwaysEncodeCharsMin = Integer.MAX_VALUE;
-        this.alwaysEncodeCharsMax = Integer.MIN_VALUE;
+        this.alwaysEncodeCharsMax = PKIFailureInfo.systemUnavail;
         this.plusForSpace = false;
         insertAlwaysEncodeChar((byte) 37);
     }
@@ -32,7 +34,7 @@ public class PercentCodec implements BinaryEncoder, BinaryDecoder {
         this.ESCAPE_CHAR = (byte) 37;
         this.alwaysEncodeChars = new BitSet();
         this.alwaysEncodeCharsMin = Integer.MAX_VALUE;
-        this.alwaysEncodeCharsMax = Integer.MIN_VALUE;
+        this.alwaysEncodeCharsMax = PKIFailureInfo.systemUnavail;
         this.plusForSpace = z;
         insertAlwaysEncodeChars(bArr);
     }
@@ -130,7 +132,7 @@ public class PercentCodec implements BinaryEncoder, BinaryDecoder {
                     throw new DecoderException("Invalid percent decoding: ", e);
                 }
             } else if (this.plusForSpace && b == 43) {
-                byteBufferAllocate.put((byte) 32);
+                byteBufferAllocate.put(RevocationReasonTags.USER_NO_LONGER_VALID);
             } else {
                 byteBufferAllocate.put(b);
             }

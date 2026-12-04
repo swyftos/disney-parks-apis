@@ -1,11 +1,12 @@
 package com.horcrux.svg;
 
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
+import com.tagcommander.lib.p000serverside.schemas.TCEventPropertiesNames;
+import com.urbanairship.AirshipConfigOptions;
 import java.util.HashMap;
 import java.util.Map;
 import javax.annotation.Nonnull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class FilterProperties {
     FilterProperties() {
     }
@@ -46,7 +47,7 @@ class FilterProperties {
         UNKNOWN("unknown"),
         DUPLICATE("duplicate"),
         WRAP("wrap"),
-        NONE("none");
+        NONE(AirshipConfigOptions.FEATURE_NONE);
 
         private static final Map<String, EdgeMode> edgeModeToEnum = new HashMap();
         private final String edgeMode;

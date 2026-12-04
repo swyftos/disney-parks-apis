@@ -2,12 +2,12 @@ package gherkin;
 
 import java.util.List;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class TokenFormatter {
     private static final StringUtils.ToString SPAN_TO_STRING = new StringUtils.ToString() { // from class: gherkin.TokenFormatter.1
         @Override // gherkin.StringUtils.ToString
         public String toString(GherkinLineSpan gherkinLineSpan) {
-            return gherkinLineSpan.column + ":" + gherkinLineSpan.text;
+            return gherkinLineSpan.column + GherkinLanguageConstants.TITLE_KEYWORD_SEPARATOR + gherkinLineSpan.text;
         }
     };
 

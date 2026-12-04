@@ -13,7 +13,7 @@ import com.facebook.infer.annotation.Nullsafe;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public abstract class PlatformBitmapFactory {
     public abstract CloseableReference<Bitmap> createBitmapInternal(int i, int i2, Bitmap.Config config);
@@ -168,15 +168,15 @@ public abstract class PlatformBitmapFactory {
         if (config2 == null) {
             return config;
         }
-        int i = C30791.$SwitchMap$android$graphics$Bitmap$Config[config2.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$android$graphics$Bitmap$Config[config2.ordinal()];
         if (i != 1) {
             return i != 2 ? config : Bitmap.Config.ALPHA_8;
         }
         return Bitmap.Config.RGB_565;
     }
 
-    /* JADX INFO: renamed from: com.facebook.imagepipeline.bitmaps.PlatformBitmapFactory$1 */
-    static /* synthetic */ class C30791 {
+    /* JADX INFO: renamed from: com.facebook.imagepipeline.bitmaps.PlatformBitmapFactory$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$android$graphics$Bitmap$Config;
 
         static {

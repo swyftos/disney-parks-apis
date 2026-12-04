@@ -3,7 +3,7 @@ package net.zetetic.database;
 import android.database.CharArrayBuffer;
 import net.zetetic.database.sqlcipher.SQLiteClosable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class CursorWindow extends SQLiteClosable {
     public static final int DEFAULT_CURSOR_WINDOW_SIZE = 16384;
     public static int PREFERRED_CURSOR_WINDOW_SIZE = 16384;

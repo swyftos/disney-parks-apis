@@ -8,9 +8,9 @@ import android.os.Looper;
 import android.util.Log;
 import androidx.annotation.Nullable;
 import com.github.penfeizhou.animation.executor.FrameDecoderExecutor;
+import com.github.penfeizhou.animation.io.Reader;
+import com.github.penfeizhou.animation.io.Writer;
 import com.github.penfeizhou.animation.loader.Loader;
-import com.github.penfeizhou.animation.p032io.Reader;
-import com.github.penfeizhou.animation.p032io.Writer;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
@@ -23,12 +23,10 @@ import java.util.WeakHashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.locks.LockSupport;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class FrameSeqDecoder<R extends Reader, W extends Writer> {
     public static final boolean DEBUG = false;
-
-    /* JADX INFO: renamed from: MB */
-    protected static final double f3438MB = 1048576.0d;
+    protected static final double MB = 1048576.0d;
     private static final Rect RECT_EMPTY = new Rect();
     private static final String TAG = "FrameSeqDecoder";
     private final Set cacheBitmaps;
@@ -105,10 +103,10 @@ public abstract class FrameSeqDecoder<R extends Reader, W extends Writer> {
                 try {
                     try {
                         bitmapCreateBitmap = Bitmap.createBitmap(i, i2, Bitmap.Config.ARGB_8888);
-                    } catch (OutOfMemoryError e) {
+                    } catch (Exception e) {
                         e.printStackTrace();
                     }
-                } catch (Exception e2) {
+                } catch (OutOfMemoryError e2) {
                     e2.printStackTrace();
                 }
                 return bitmapCreateBitmap;
@@ -251,7 +249,7 @@ public abstract class FrameSeqDecoder<R extends Reader, W extends Writer> {
                 this.mWriter = getWriter();
             }
         } catch (OutOfMemoryError e) {
-            Log.e(TAG, String.format("OutOfMemoryError in FrameSeqDecoder: Buffer needed: %.2fMB (%,d bytes)", Double.valueOf(j / f3438MB), Long.valueOf(j)));
+            Log.e(TAG, String.format("OutOfMemoryError in FrameSeqDecoder: Buffer needed: %.2fMB (%,d bytes)", Double.valueOf(j / MB), Long.valueOf(j)));
             this.frameBuffer = null;
             this.fullRect = RECT_EMPTY;
             throw e;

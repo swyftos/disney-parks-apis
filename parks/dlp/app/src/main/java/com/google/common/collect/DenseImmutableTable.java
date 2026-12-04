@@ -6,7 +6,7 @@ import java.lang.reflect.Array;
 import java.util.Map;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class DenseImmutableTable extends RegularImmutableTable {
     private final int[] cellColumnIndices;
     private final int[] cellRowIndices;

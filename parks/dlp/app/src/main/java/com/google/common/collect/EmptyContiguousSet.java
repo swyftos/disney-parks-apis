@@ -7,9 +7,8 @@ import java.io.ObjectInputStream;
 import java.io.Serializable;
 import java.util.NoSuchElementException;
 import java.util.Set;
-import okhttp3.HttpUrl;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class EmptyContiguousSet extends ContiguousSet {
     @Override // com.google.common.collect.ImmutableCollection, java.util.AbstractCollection, java.util.Collection, java.util.Set
     public boolean contains(Object obj) {
@@ -100,12 +99,12 @@ final class EmptyContiguousSet extends ContiguousSet {
 
     @Override // com.google.common.collect.ImmutableSet, com.google.common.collect.ImmutableCollection
     public ImmutableList asList() {
-        return ImmutableList.m1516of();
+        return ImmutableList.of();
     }
 
     @Override // com.google.common.collect.ContiguousSet, java.util.AbstractCollection
     public String toString() {
-        return HttpUrl.PATH_SEGMENT_ENCODE_SET_URI;
+        return "[]";
     }
 
     @Override // com.google.common.collect.ImmutableSet, java.util.Collection, java.util.Set

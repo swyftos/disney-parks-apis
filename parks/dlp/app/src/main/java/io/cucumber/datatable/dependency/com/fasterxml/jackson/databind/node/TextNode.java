@@ -4,14 +4,15 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.Base64Variant
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.Base64Variants;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonGenerator;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonToken;
-import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.p103io.CharTypes;
-import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.p103io.NumberInput;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.io.CharTypes;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.io.NumberInput;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.util.ByteArrayBuilder;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.SerializerProvider;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.exc.InvalidFormatException;
 import java.io.IOException;
+import org.picocontainer.Characteristics;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class TextNode extends ValueNode {
     static final TextNode EMPTY_STRING_NODE = new TextNode("");
     protected final String _value;
@@ -77,10 +78,10 @@ public class TextNode extends ValueNode {
         String str = this._value;
         if (str != null) {
             String strTrim = str.trim();
-            if ("true".equals(strTrim)) {
+            if (Characteristics.TRUE.equals(strTrim)) {
                 return true;
             }
-            if ("false".equals(strTrim)) {
+            if (Characteristics.FALSE.equals(strTrim)) {
                 return false;
             }
         }

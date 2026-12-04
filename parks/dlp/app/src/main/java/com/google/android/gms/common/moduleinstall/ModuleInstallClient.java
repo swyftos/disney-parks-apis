@@ -7,7 +7,7 @@ import com.google.android.gms.common.api.OptionalModuleApi;
 import com.google.android.gms.tasks.Task;
 import com.google.errorprone.annotations.ResultIgnorabilityUnspecified;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public interface ModuleInstallClient extends HasApiKey<Api.ApiOptions.NoOptions> {
     @NonNull
     Task<ModuleAvailabilityResponse> areModulesAvailable(@NonNull OptionalModuleApi... optionalModuleApiArr);

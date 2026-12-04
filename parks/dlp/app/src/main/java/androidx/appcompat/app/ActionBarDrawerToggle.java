@@ -16,9 +16,8 @@ import androidx.appcompat.graphics.drawable.DrawerArrowDrawable;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class ActionBarDrawerToggle implements DrawerLayout.DrawerListener {
     private final Delegate mActivityImpl;
     private final int mCloseDrawerContentDescRes;
@@ -102,7 +101,7 @@ public class ActionBarDrawerToggle implements DrawerLayout.DrawerListener {
         if (this.mDrawerLayout.isDrawerOpen(GravityCompat.START)) {
             setPosition(1.0f);
         } else {
-            setPosition(BitmapDescriptorFactory.HUE_RED);
+            setPosition(0.0f);
         }
         if (this.mDrawerIndicatorEnabled) {
             setActionBarUpIndicator(this.mSlider, this.mDrawerLayout.isDrawerOpen(GravityCompat.START) ? this.mCloseDrawerContentDescRes : this.mOpenDrawerContentDescRes);
@@ -181,7 +180,7 @@ public class ActionBarDrawerToggle implements DrawerLayout.DrawerListener {
         if (z) {
             return;
         }
-        setPosition(BitmapDescriptorFactory.HUE_RED);
+        setPosition(0.0f);
     }
 
     public boolean isDrawerSlideAnimationEnabled() {
@@ -191,9 +190,9 @@ public class ActionBarDrawerToggle implements DrawerLayout.DrawerListener {
     @Override // androidx.drawerlayout.widget.DrawerLayout.DrawerListener
     public void onDrawerSlide(View view, float f) {
         if (this.mDrawerSlideAnimationEnabled) {
-            setPosition(Math.min(1.0f, Math.max(BitmapDescriptorFactory.HUE_RED, f)));
+            setPosition(Math.min(1.0f, Math.max(0.0f, f)));
         } else {
-            setPosition(BitmapDescriptorFactory.HUE_RED);
+            setPosition(0.0f);
         }
     }
 
@@ -207,7 +206,7 @@ public class ActionBarDrawerToggle implements DrawerLayout.DrawerListener {
 
     @Override // androidx.drawerlayout.widget.DrawerLayout.DrawerListener
     public void onDrawerClosed(View view) {
-        setPosition(BitmapDescriptorFactory.HUE_RED);
+        setPosition(0.0f);
         if (this.mDrawerIndicatorEnabled) {
             setActionBarDescription(this.mOpenDrawerContentDescRes);
         }
@@ -240,7 +239,7 @@ public class ActionBarDrawerToggle implements DrawerLayout.DrawerListener {
     private void setPosition(float f) {
         if (f == 1.0f) {
             this.mSlider.setVerticalMirror(true);
-        } else if (f == BitmapDescriptorFactory.HUE_RED) {
+        } else if (f == 0.0f) {
             this.mSlider.setVerticalMirror(false);
         }
         this.mSlider.setProgress(f);

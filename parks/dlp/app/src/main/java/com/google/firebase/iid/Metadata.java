@@ -9,9 +9,10 @@ import android.util.Log;
 import com.google.android.gms.common.annotation.KeepForSdk;
 import com.google.android.gms.common.util.PlatformVersion;
 import com.google.firebase.FirebaseApp;
+import com.microsoft.appcenter.Constants;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @KeepForSdk
 public class Metadata {
     private String appVersionCode;
@@ -73,7 +74,7 @@ public class Metadata {
         if (!applicationId.startsWith("1:")) {
             return applicationId;
         }
-        String[] strArrSplit = applicationId.split(":");
+        String[] strArrSplit = applicationId.split(Constants.COMMON_SCHEMA_PREFIX_SEPARATOR);
         if (strArrSplit.length < 2) {
             return null;
         }

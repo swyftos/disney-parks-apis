@@ -8,7 +8,7 @@ import java.util.Collection;
 import org.bouncycastle.cert.X509CRLHolder;
 import org.bouncycastle.util.CollectionStore;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class JcaCRLStore extends CollectionStore {
     public JcaCRLStore(Collection collection) throws CRLException {
         super(convertCRLs(collection));

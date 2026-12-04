@@ -3,7 +3,7 @@ package com.bumptech.glide.request.target;
 import android.graphics.drawable.Drawable;
 import android.widget.ImageView;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class DrawableThumbnailImageViewTarget extends ThumbnailImageViewTarget<Drawable> {
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.bumptech.glide.request.target.ThumbnailImageViewTarget

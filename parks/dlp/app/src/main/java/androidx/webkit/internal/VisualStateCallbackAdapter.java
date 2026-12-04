@@ -4,7 +4,7 @@ import androidx.annotation.NonNull;
 import androidx.webkit.WebViewCompat;
 import org.chromium.support_lib_boundary.VisualStateCallbackBoundaryInterface;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class VisualStateCallbackAdapter implements VisualStateCallbackBoundaryInterface {
     private final WebViewCompat.VisualStateCallback mVisualStateCallback;
 
@@ -12,7 +12,6 @@ public class VisualStateCallbackAdapter implements VisualStateCallbackBoundaryIn
         this.mVisualStateCallback = visualStateCallback;
     }
 
-    @Override // org.chromium.support_lib_boundary.VisualStateCallbackBoundaryInterface
     public void onComplete(long j) {
         this.mVisualStateCallback.onComplete(j);
     }

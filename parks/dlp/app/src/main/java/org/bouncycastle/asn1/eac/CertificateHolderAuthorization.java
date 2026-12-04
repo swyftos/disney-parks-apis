@@ -11,14 +11,12 @@ import org.bouncycastle.asn1.ASN1Primitive;
 import org.bouncycastle.asn1.DERApplicationSpecific;
 import org.bouncycastle.util.Integers;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class CertificateHolderAuthorization extends ASN1Object {
     public static final int CVCA = 192;
     public static final int DV_DOMESTIC = 128;
     public static final int DV_FOREIGN = 64;
-
-    /* JADX INFO: renamed from: IS */
-    public static final int f4017IS = 0;
+    public static final int IS = 0;
     public static final int RADG3 = 1;
     public static final int RADG4 = 2;
     ASN1ApplicationSpecific accessRights;
@@ -31,7 +29,7 @@ public class CertificateHolderAuthorization extends ASN1Object {
     static {
         RightsDecodeMap.put(Integers.valueOf(2), "RADG4");
         RightsDecodeMap.put(Integers.valueOf(1), "RADG3");
-        AuthorizationRole.put(Integers.valueOf(192), "CVCA");
+        AuthorizationRole.put(Integers.valueOf(CVCA), "CVCA");
         AuthorizationRole.put(Integers.valueOf(128), "DV_DOMESTIC");
         AuthorizationRole.put(Integers.valueOf(64), "DV_FOREIGN");
         AuthorizationRole.put(Integers.valueOf(0), "IS");

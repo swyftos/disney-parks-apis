@@ -6,11 +6,11 @@ import kotlin.Metadata;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000\"\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\u001a\u001c\u0010\u0000\u001a\u00020\u0001*\u00020\u00022\u000e\u0010\u0003\u001a\n\u0012\u0004\u0012\u00020\u0005\u0018\u00010\u0004H\u0002\u001a,\u0010\u0006\u001a\u00020\u0007*\u00020\b2\u000e\u0010\t\u001a\n\u0012\u0004\u0012\u00020\u0005\u0018\u00010\u00042\u000e\u0010\n\u001a\n\u0012\u0004\u0012\u00020\u0005\u0018\u00010\u0004H\u0002¨\u0006\u000b"}, m1836d2 = {"toEmbeddedDimension", "Lcom/urbanairship/embedded/EmbeddedDimension;", "Lcom/urbanairship/android/layout/property/Size$Dimension;", "parentDimensionProvider", "Lkotlin/Function0;", "", "toEmbeddedSize", "Lcom/urbanairship/embedded/EmbeddedSize;", "Lcom/urbanairship/android/layout/property/ConstrainedSize;", "parentWidthProvider", "parentHeightProvider", "urbanairship-automation_release"}, m1837k = 2, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u0000\"\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\u001a\u001c\u0010\u0000\u001a\u00020\u0001*\u00020\u00022\u000e\u0010\u0003\u001a\n\u0012\u0004\u0012\u00020\u0005\u0018\u00010\u0004H\u0002\u001a,\u0010\u0006\u001a\u00020\u0007*\u00020\b2\u000e\u0010\t\u001a\n\u0012\u0004\u0012\u00020\u0005\u0018\u00010\u00042\u000e\u0010\n\u001a\n\u0012\u0004\u0012\u00020\u0005\u0018\u00010\u0004H\u0002¨\u0006\u000b"}, d2 = {"toEmbeddedDimension", "Lcom/urbanairship/embedded/EmbeddedDimension;", "Lcom/urbanairship/android/layout/property/Size$Dimension;", "parentDimensionProvider", "Lkotlin/Function0;", "", "toEmbeddedSize", "Lcom/urbanairship/embedded/EmbeddedSize;", "Lcom/urbanairship/android/layout/property/ConstrainedSize;", "parentWidthProvider", "parentHeightProvider", "urbanairship-automation_release"}, k = 2, mv = {1, 9, 0}, xi = 48)
 public final class AirshipEmbeddedViewKt {
 
-    @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
     public /* synthetic */ class WhenMappings {
         public static final /* synthetic */ int[] $EnumSwitchMapping$0;
 

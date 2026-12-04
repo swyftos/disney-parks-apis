@@ -10,9 +10,11 @@ import androidx.annotation.Nullable;
 import com.google.android.gms.common.internal.Preconditions;
 import com.google.android.gms.common.util.AndroidUtilsLight;
 import com.google.android.gms.common.util.Hex;
+import com.google.common.net.HttpHeaders;
 import com.google.firebase.heartbeatinfo.HeartBeatInfo;
 import com.google.firebase.installations.FirebaseInstallationsException;
 import com.google.firebase.platforminfo.UserAgentPublisher;
+import com.microsoft.appcenter.http.DefaultHttpClient;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
@@ -28,7 +30,7 @@ import java.util.zip.GZIPOutputStream;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class FirebaseInstallationServiceClient {
     private static final Pattern EXPIRATION_TIMESTAMP_PATTERN = Pattern.compile("[0-9]+s");
     private static final Charset UTF_8 = Charset.forName("UTF-8");
@@ -49,7 +51,7 @@ public class FirebaseInstallationServiceClient {
         while (i <= 1) {
             HttpURLConnection httpURLConnectionOpenHttpURLConnection = openHttpURLConnection(fullyQualifiedRequestUri, str);
             try {
-                httpURLConnectionOpenHttpURLConnection.setRequestMethod("POST");
+                httpURLConnectionOpenHttpURLConnection.setRequestMethod(DefaultHttpClient.METHOD_POST);
                 httpURLConnectionOpenHttpURLConnection.setDoOutput(true);
                 if (str5 != null) {
                     httpURLConnectionOpenHttpURLConnection.addRequestProperty("x-goog-fis-android-iid-migration-auth", str5);
@@ -136,7 +138,7 @@ public class FirebaseInstallationServiceClient {
         while (i <= 1) {
             HttpURLConnection httpURLConnectionOpenHttpURLConnection = openHttpURLConnection(fullyQualifiedRequestUri, str);
             try {
-                httpURLConnectionOpenHttpURLConnection.setRequestMethod("DELETE");
+                httpURLConnectionOpenHttpURLConnection.setRequestMethod(DefaultHttpClient.METHOD_DELETE);
                 httpURLConnectionOpenHttpURLConnection.addRequestProperty("Authorization", "FIS_v2 " + str4);
                 int responseCode = httpURLConnectionOpenHttpURLConnection.getResponseCode();
                 if (responseCode != 200 && responseCode != 401 && responseCode != 404) {
@@ -174,7 +176,7 @@ public class FirebaseInstallationServiceClient {
         while (i <= 1) {
             HttpURLConnection httpURLConnectionOpenHttpURLConnection = openHttpURLConnection(fullyQualifiedRequestUri, str);
             try {
-                httpURLConnectionOpenHttpURLConnection.setRequestMethod("POST");
+                httpURLConnectionOpenHttpURLConnection.setRequestMethod(DefaultHttpClient.METHOD_POST);
                 httpURLConnectionOpenHttpURLConnection.addRequestProperty("Authorization", "FIS_v2 " + str4);
                 writeGenerateAuthTokenRequestBodyToOutputStream(httpURLConnectionOpenHttpURLConnection);
                 int responseCode = httpURLConnectionOpenHttpURLConnection.getResponseCode();
@@ -210,9 +212,9 @@ public class FirebaseInstallationServiceClient {
             httpURLConnection.setUseCaches(false);
             httpURLConnection.setReadTimeout(10000);
             httpURLConnection.addRequestProperty("Content-Type", "application/json");
-            httpURLConnection.addRequestProperty("Accept", "application/json");
-            httpURLConnection.addRequestProperty("Content-Encoding", "gzip");
-            httpURLConnection.addRequestProperty("Cache-Control", "no-cache");
+            httpURLConnection.addRequestProperty(HttpHeaders.ACCEPT, "application/json");
+            httpURLConnection.addRequestProperty(HttpHeaders.CONTENT_ENCODING, "gzip");
+            httpURLConnection.addRequestProperty(HttpHeaders.CACHE_CONTROL, "no-cache");
             httpURLConnection.addRequestProperty("X-Android-Package", this.context.getPackageName());
             HeartBeatInfo heartBeatInfo = this.heartbeatInfo;
             if (heartBeatInfo != null && this.userAgentPublisher != null && (heartBeatCode = heartBeatInfo.getHeartBeatCode("fire-installations-id")) != HeartBeatInfo.HeartBeat.NONE) {
@@ -353,16 +355,16 @@ public class FirebaseInstallationServiceClient {
                 }
                 return str;
             } catch (IOException unused2) {
-                bufferedReader.close();
-                return null;
-            } catch (Throwable th) {
-                try {
-                    bufferedReader.close();
-                } catch (IOException unused3) {
-                }
-                throw th;
             }
-        } catch (IOException unused4) {
+        } catch (IOException unused3) {
+            bufferedReader.close();
+            return null;
+        } catch (Throwable th) {
+            try {
+                bufferedReader.close();
+            } catch (IOException unused4) {
+            }
+            throw th;
         }
     }
 }

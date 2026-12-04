@@ -1,11 +1,12 @@
 package com.facebook.common.streams;
 
 import com.facebook.infer.annotation.Nullsafe;
+import com.fasterxml.jackson.dataformat.cbor.CBORConstants;
 import java.io.FilterInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class TailAppendingInputStream extends FilterInputStream {
     private int mMarkedTailOffset;
@@ -79,6 +80,6 @@ public class TailAppendingInputStream extends FilterInputStream {
             return -1;
         }
         this.mTailOffset = i + 1;
-        return bArr[i] & 255;
+        return bArr[i] & CBORConstants.BYTE_BREAK;
     }
 }

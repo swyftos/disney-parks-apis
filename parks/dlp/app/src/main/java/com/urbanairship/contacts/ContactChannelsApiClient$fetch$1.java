@@ -2,8 +2,9 @@ package com.urbanairship.contacts;
 
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
+import kotlin.jvm.internal.IntCompanionObject;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class ContactChannelsApiClient$fetch$1 extends ContinuationImpl {
     Object L$0;
     int label;
@@ -19,7 +20,7 @@ final class ContactChannelsApiClient$fetch$1 extends ContinuationImpl {
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         this.result = obj;
-        this.label |= Integer.MIN_VALUE;
+        this.label |= IntCompanionObject.MIN_VALUE;
         return this.this$0.fetch$urbanairship_core_release(null, this);
     }
 }

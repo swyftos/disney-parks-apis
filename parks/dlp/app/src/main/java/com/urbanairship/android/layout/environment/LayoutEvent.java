@@ -1,11 +1,8 @@
 package com.urbanairship.android.layout.environment;
 
-import ch.qos.logback.core.CoreConstants;
-import com.dlp.BluetoothManager;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
+import com.tagcommander.lib.p000serverside.ETCPaymentMethod;
 import com.urbanairship.android.layout.event.ReportingEvent;
 import com.urbanairship.android.layout.model.PagerNextFallback;
-import com.urbanairship.json.matchers.ExactValueMatcher;
 import kotlin.Metadata;
 import kotlin.ResultKt;
 import kotlin.Unit;
@@ -18,8 +15,8 @@ import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b0\u0018\u00002\u00020\u0001:\u0007\u0003\u0004\u0005\u0006\u0007\b\tB\u0007\b\u0004¢\u0006\u0002\u0010\u0002\u0082\u0001\u0007\n\u000b\f\r\u000e\u000f\u0010¨\u0006\u0011"}, m1836d2 = {"Lcom/urbanairship/android/layout/environment/LayoutEvent;", "", "()V", "Finish", "PagerNext", "PagerPrevious", "Report", "StateUpdate", "SubmitForm", "ValidateForm", "Lcom/urbanairship/android/layout/environment/LayoutEvent$Finish;", "Lcom/urbanairship/android/layout/environment/LayoutEvent$PagerNext;", "Lcom/urbanairship/android/layout/environment/LayoutEvent$PagerPrevious;", "Lcom/urbanairship/android/layout/environment/LayoutEvent$Report;", "Lcom/urbanairship/android/layout/environment/LayoutEvent$StateUpdate;", "Lcom/urbanairship/android/layout/environment/LayoutEvent$SubmitForm;", "Lcom/urbanairship/android/layout/environment/LayoutEvent$ValidateForm;", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
+@Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b0\u0018\u00002\u00020\u0001:\u0007\u0003\u0004\u0005\u0006\u0007\b\tB\u0007\b\u0004¢\u0006\u0002\u0010\u0002\u0082\u0001\u0007\n\u000b\f\r\u000e\u000f\u0010¨\u0006\u0011"}, d2 = {"Lcom/urbanairship/android/layout/environment/LayoutEvent;", "", "()V", "Finish", "PagerNext", "PagerPrevious", "Report", "StateUpdate", "SubmitForm", "ValidateForm", "Lcom/urbanairship/android/layout/environment/LayoutEvent$Finish;", "Lcom/urbanairship/android/layout/environment/LayoutEvent$PagerNext;", "Lcom/urbanairship/android/layout/environment/LayoutEvent$PagerPrevious;", "Lcom/urbanairship/android/layout/environment/LayoutEvent$Report;", "Lcom/urbanairship/android/layout/environment/LayoutEvent$StateUpdate;", "Lcom/urbanairship/android/layout/environment/LayoutEvent$SubmitForm;", "Lcom/urbanairship/android/layout/environment/LayoutEvent$ValidateForm;", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 public abstract class LayoutEvent {
     public /* synthetic */ LayoutEvent(DefaultConstructorMarker defaultConstructorMarker) {
         this();
@@ -28,7 +25,7 @@ public abstract class LayoutEvent {
     private LayoutEvent() {
     }
 
-    @Metadata(m1835d1 = {"\u00004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0010\u0000\n\u0002\b\u000b\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B-\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u001e\b\u0002\u0010\u0004\u001a\u0018\b\u0001\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00070\u0006\u0012\u0006\u0012\u0004\u0018\u00010\b0\u0005¢\u0006\u0002\u0010\tJ\t\u0010\u000f\u001a\u00020\u0003HÆ\u0003J$\u0010\u0010\u001a\u0018\b\u0001\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00070\u0006\u0012\u0006\u0012\u0004\u0018\u00010\b0\u0005HÆ\u0003¢\u0006\u0002\u0010\rJ8\u0010\u0011\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\u001e\b\u0002\u0010\u0004\u001a\u0018\b\u0001\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00070\u0006\u0012\u0006\u0012\u0004\u0018\u00010\b0\u0005HÆ\u0001¢\u0006\u0002\u0010\u0012J\u0013\u0010\u0013\u001a\u00020\u00142\b\u0010\u0015\u001a\u0004\u0018\u00010\bHÖ\u0003J\t\u0010\u0016\u001a\u00020\u0017HÖ\u0001J\t\u0010\u0018\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR)\u0010\u0004\u001a\u0018\b\u0001\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00070\u0006\u0012\u0006\u0012\u0004\u0018\u00010\b0\u0005¢\u0006\n\n\u0002\u0010\u000e\u001a\u0004\b\f\u0010\r¨\u0006\u0019"}, m1836d2 = {"Lcom/urbanairship/android/layout/environment/LayoutEvent$SubmitForm;", "Lcom/urbanairship/android/layout/environment/LayoutEvent;", "buttonIdentifier", "", "onSubmitted", "Lkotlin/Function1;", "Lkotlin/coroutines/Continuation;", "", "", "(Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V", "getButtonIdentifier", "()Ljava/lang/String;", "getOnSubmitted", "()Lkotlin/jvm/functions/Function1;", "Lkotlin/jvm/functions/Function1;", "component1", "component2", "copy", "(Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Lcom/urbanairship/android/layout/environment/LayoutEvent$SubmitForm;", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "hashCode", "", "toString", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u00004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0010\u0000\n\u0002\b\u000b\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B-\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u001e\b\u0002\u0010\u0004\u001a\u0018\b\u0001\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00070\u0006\u0012\u0006\u0012\u0004\u0018\u00010\b0\u0005¢\u0006\u0002\u0010\tJ\t\u0010\u000f\u001a\u00020\u0003HÆ\u0003J$\u0010\u0010\u001a\u0018\b\u0001\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00070\u0006\u0012\u0006\u0012\u0004\u0018\u00010\b0\u0005HÆ\u0003¢\u0006\u0002\u0010\rJ8\u0010\u0011\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\u001e\b\u0002\u0010\u0004\u001a\u0018\b\u0001\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00070\u0006\u0012\u0006\u0012\u0004\u0018\u00010\b0\u0005HÆ\u0001¢\u0006\u0002\u0010\u0012J\u0013\u0010\u0013\u001a\u00020\u00142\b\u0010\u0015\u001a\u0004\u0018\u00010\bHÖ\u0003J\t\u0010\u0016\u001a\u00020\u0017HÖ\u0001J\t\u0010\u0018\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR)\u0010\u0004\u001a\u0018\b\u0001\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00070\u0006\u0012\u0006\u0012\u0004\u0018\u00010\b0\u0005¢\u0006\n\n\u0002\u0010\u000e\u001a\u0004\b\f\u0010\r¨\u0006\u0019"}, d2 = {"Lcom/urbanairship/android/layout/environment/LayoutEvent$SubmitForm;", "Lcom/urbanairship/android/layout/environment/LayoutEvent;", "buttonIdentifier", "", "onSubmitted", "Lkotlin/Function1;", "Lkotlin/coroutines/Continuation;", "", "", "(Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V", "getButtonIdentifier", "()Ljava/lang/String;", "getOnSubmitted", "()Lkotlin/jvm/functions/Function1;", "Lkotlin/jvm/functions/Function1;", "component1", "component2", "copy", "(Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Lcom/urbanairship/android/layout/environment/LayoutEvent$SubmitForm;", "equals", "", ETCPaymentMethod.OTHER, "hashCode", "", "toString", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class SubmitForm extends LayoutEvent {
         private final String buttonIdentifier;
         private final Function1 onSubmitted;
@@ -79,28 +76,25 @@ public abstract class LayoutEvent {
 
         @NotNull
         public String toString() {
-            return "SubmitForm(buttonIdentifier=" + this.buttonIdentifier + ", onSubmitted=" + this.onSubmitted + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "SubmitForm(buttonIdentifier=" + this.buttonIdentifier + ", onSubmitted=" + this.onSubmitted + ')';
         }
 
-        /* JADX INFO: renamed from: com.urbanairship.android.layout.environment.LayoutEvent$SubmitForm$1 */
-        static final class C47091 extends SuspendLambda implements Function1 {
+        /* JADX INFO: renamed from: com.urbanairship.android.layout.environment.LayoutEvent$SubmitForm$1, reason: invalid class name */
+        static final class AnonymousClass1 extends SuspendLambda implements Function1 {
             int label;
 
-            C47091(Continuation continuation) {
+            AnonymousClass1(Continuation continuation) {
                 super(1, continuation);
             }
 
-            @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
             public final Continuation create(Continuation continuation) {
-                return new C47091(continuation);
+                return new AnonymousClass1(continuation);
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Continuation continuation) {
-                return ((C47091) create(continuation)).invokeSuspend(Unit.INSTANCE);
+                return create(continuation).invokeSuspend(Unit.INSTANCE);
             }
 
-            @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
             public final Object invokeSuspend(Object obj) {
                 IntrinsicsKt.getCOROUTINE_SUSPENDED();
                 if (this.label != 0) {
@@ -117,7 +111,7 @@ public abstract class LayoutEvent {
         }
 
         public /* synthetic */ SubmitForm(String str, Function1 function1, int i, DefaultConstructorMarker defaultConstructorMarker) {
-            this(str, (i & 2) != 0 ? new C47091(null) : function1);
+            this(str, (i & 2) != 0 ? new AnonymousClass1(null) : function1);
         }
 
         @NotNull
@@ -126,16 +120,16 @@ public abstract class LayoutEvent {
         }
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        public SubmitForm(@NotNull String buttonIdentifier, @NotNull Function1<? super Continuation<? super Unit>, ? extends Object> onSubmitted) {
+        public SubmitForm(@NotNull String str, @NotNull Function1<? super Continuation<? super Unit>, ? extends Object> function1) {
             super(null);
-            Intrinsics.checkNotNullParameter(buttonIdentifier, "buttonIdentifier");
-            Intrinsics.checkNotNullParameter(onSubmitted, "onSubmitted");
-            this.buttonIdentifier = buttonIdentifier;
-            this.onSubmitted = onSubmitted;
+            Intrinsics.checkNotNullParameter(str, "buttonIdentifier");
+            Intrinsics.checkNotNullParameter(function1, "onSubmitted");
+            this.buttonIdentifier = str;
+            this.onSubmitted = function1;
         }
     }
 
-    @Metadata(m1835d1 = {"\u00004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0010\u0000\n\u0002\b\u000b\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B-\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u001e\b\u0002\u0010\u0004\u001a\u0018\b\u0001\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00070\u0006\u0012\u0006\u0012\u0004\u0018\u00010\b0\u0005¢\u0006\u0002\u0010\tJ\t\u0010\u000f\u001a\u00020\u0003HÆ\u0003J$\u0010\u0010\u001a\u0018\b\u0001\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00070\u0006\u0012\u0006\u0012\u0004\u0018\u00010\b0\u0005HÆ\u0003¢\u0006\u0002\u0010\rJ8\u0010\u0011\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\u001e\b\u0002\u0010\u0004\u001a\u0018\b\u0001\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00070\u0006\u0012\u0006\u0012\u0004\u0018\u00010\b0\u0005HÆ\u0001¢\u0006\u0002\u0010\u0012J\u0013\u0010\u0013\u001a\u00020\u00142\b\u0010\u0015\u001a\u0004\u0018\u00010\bHÖ\u0003J\t\u0010\u0016\u001a\u00020\u0017HÖ\u0001J\t\u0010\u0018\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR)\u0010\u0004\u001a\u0018\b\u0001\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00070\u0006\u0012\u0006\u0012\u0004\u0018\u00010\b0\u0005¢\u0006\n\n\u0002\u0010\u000e\u001a\u0004\b\f\u0010\r¨\u0006\u0019"}, m1836d2 = {"Lcom/urbanairship/android/layout/environment/LayoutEvent$ValidateForm;", "Lcom/urbanairship/android/layout/environment/LayoutEvent;", "buttonIdentifier", "", "onValidated", "Lkotlin/Function1;", "Lkotlin/coroutines/Continuation;", "", "", "(Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V", "getButtonIdentifier", "()Ljava/lang/String;", "getOnValidated", "()Lkotlin/jvm/functions/Function1;", "Lkotlin/jvm/functions/Function1;", "component1", "component2", "copy", "(Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Lcom/urbanairship/android/layout/environment/LayoutEvent$ValidateForm;", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "hashCode", "", "toString", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u00004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0010\u0000\n\u0002\b\u000b\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B-\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u001e\b\u0002\u0010\u0004\u001a\u0018\b\u0001\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00070\u0006\u0012\u0006\u0012\u0004\u0018\u00010\b0\u0005¢\u0006\u0002\u0010\tJ\t\u0010\u000f\u001a\u00020\u0003HÆ\u0003J$\u0010\u0010\u001a\u0018\b\u0001\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00070\u0006\u0012\u0006\u0012\u0004\u0018\u00010\b0\u0005HÆ\u0003¢\u0006\u0002\u0010\rJ8\u0010\u0011\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\u001e\b\u0002\u0010\u0004\u001a\u0018\b\u0001\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00070\u0006\u0012\u0006\u0012\u0004\u0018\u00010\b0\u0005HÆ\u0001¢\u0006\u0002\u0010\u0012J\u0013\u0010\u0013\u001a\u00020\u00142\b\u0010\u0015\u001a\u0004\u0018\u00010\bHÖ\u0003J\t\u0010\u0016\u001a\u00020\u0017HÖ\u0001J\t\u0010\u0018\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR)\u0010\u0004\u001a\u0018\b\u0001\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00070\u0006\u0012\u0006\u0012\u0004\u0018\u00010\b0\u0005¢\u0006\n\n\u0002\u0010\u000e\u001a\u0004\b\f\u0010\r¨\u0006\u0019"}, d2 = {"Lcom/urbanairship/android/layout/environment/LayoutEvent$ValidateForm;", "Lcom/urbanairship/android/layout/environment/LayoutEvent;", "buttonIdentifier", "", "onValidated", "Lkotlin/Function1;", "Lkotlin/coroutines/Continuation;", "", "", "(Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V", "getButtonIdentifier", "()Ljava/lang/String;", "getOnValidated", "()Lkotlin/jvm/functions/Function1;", "Lkotlin/jvm/functions/Function1;", "component1", "component2", "copy", "(Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Lcom/urbanairship/android/layout/environment/LayoutEvent$ValidateForm;", "equals", "", ETCPaymentMethod.OTHER, "hashCode", "", "toString", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class ValidateForm extends LayoutEvent {
         private final String buttonIdentifier;
         private final Function1 onValidated;
@@ -186,28 +180,25 @@ public abstract class LayoutEvent {
 
         @NotNull
         public String toString() {
-            return "ValidateForm(buttonIdentifier=" + this.buttonIdentifier + ", onValidated=" + this.onValidated + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "ValidateForm(buttonIdentifier=" + this.buttonIdentifier + ", onValidated=" + this.onValidated + ')';
         }
 
-        /* JADX INFO: renamed from: com.urbanairship.android.layout.environment.LayoutEvent$ValidateForm$1 */
-        static final class C47101 extends SuspendLambda implements Function1 {
+        /* JADX INFO: renamed from: com.urbanairship.android.layout.environment.LayoutEvent$ValidateForm$1, reason: invalid class name */
+        static final class AnonymousClass1 extends SuspendLambda implements Function1 {
             int label;
 
-            C47101(Continuation continuation) {
+            AnonymousClass1(Continuation continuation) {
                 super(1, continuation);
             }
 
-            @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
             public final Continuation create(Continuation continuation) {
-                return new C47101(continuation);
+                return new AnonymousClass1(continuation);
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Continuation continuation) {
-                return ((C47101) create(continuation)).invokeSuspend(Unit.INSTANCE);
+                return create(continuation).invokeSuspend(Unit.INSTANCE);
             }
 
-            @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
             public final Object invokeSuspend(Object obj) {
                 IntrinsicsKt.getCOROUTINE_SUSPENDED();
                 if (this.label != 0) {
@@ -224,7 +215,7 @@ public abstract class LayoutEvent {
         }
 
         public /* synthetic */ ValidateForm(String str, Function1 function1, int i, DefaultConstructorMarker defaultConstructorMarker) {
-            this(str, (i & 2) != 0 ? new C47101(null) : function1);
+            this(str, (i & 2) != 0 ? new AnonymousClass1(null) : function1);
         }
 
         @NotNull
@@ -233,16 +224,16 @@ public abstract class LayoutEvent {
         }
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        public ValidateForm(@NotNull String buttonIdentifier, @NotNull Function1<? super Continuation<? super Unit>, ? extends Object> onValidated) {
+        public ValidateForm(@NotNull String str, @NotNull Function1<? super Continuation<? super Unit>, ? extends Object> function1) {
             super(null);
-            Intrinsics.checkNotNullParameter(buttonIdentifier, "buttonIdentifier");
-            Intrinsics.checkNotNullParameter(onValidated, "onValidated");
-            this.buttonIdentifier = buttonIdentifier;
-            this.onValidated = onValidated;
+            Intrinsics.checkNotNullParameter(str, "buttonIdentifier");
+            Intrinsics.checkNotNullParameter(function1, "onValidated");
+            this.buttonIdentifier = str;
+            this.onValidated = function1;
         }
     }
 
-    @Metadata(m1835d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001J\t\u0010\u000f\u001a\u00020\u0010HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0011"}, m1836d2 = {"Lcom/urbanairship/android/layout/environment/LayoutEvent$Report;", "Lcom/urbanairship/android/layout/environment/LayoutEvent;", "event", "Lcom/urbanairship/android/layout/event/ReportingEvent;", "(Lcom/urbanairship/android/layout/event/ReportingEvent;)V", "getEvent", "()Lcom/urbanairship/android/layout/event/ReportingEvent;", "component1", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001J\t\u0010\u000f\u001a\u00020\u0010HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0011"}, d2 = {"Lcom/urbanairship/android/layout/environment/LayoutEvent$Report;", "Lcom/urbanairship/android/layout/environment/LayoutEvent;", "event", "Lcom/urbanairship/android/layout/event/ReportingEvent;", "(Lcom/urbanairship/android/layout/event/ReportingEvent;)V", "getEvent", "()Lcom/urbanairship/android/layout/event/ReportingEvent;", "component1", "copy", "equals", "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class Report extends LayoutEvent {
         private final ReportingEvent event;
 
@@ -278,7 +269,7 @@ public abstract class LayoutEvent {
 
         @NotNull
         public String toString() {
-            return "Report(event=" + this.event + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "Report(event=" + this.event + ')';
         }
 
         @NotNull
@@ -287,14 +278,14 @@ public abstract class LayoutEvent {
         }
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        public Report(@NotNull ReportingEvent event) {
+        public Report(@NotNull ReportingEvent reportingEvent) {
             super(null);
-            Intrinsics.checkNotNullParameter(event, "event");
-            this.event = event;
+            Intrinsics.checkNotNullParameter(reportingEvent, "event");
+            this.event = reportingEvent;
         }
     }
 
-    @Metadata(m1835d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001J\t\u0010\u000f\u001a\u00020\u0010HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0011"}, m1836d2 = {"Lcom/urbanairship/android/layout/environment/LayoutEvent$StateUpdate;", "Lcom/urbanairship/android/layout/environment/LayoutEvent;", BluetoothManager.BLE_STATUS_PARAM, "Lcom/urbanairship/android/layout/environment/ThomasState;", "(Lcom/urbanairship/android/layout/environment/ThomasState;)V", "getState", "()Lcom/urbanairship/android/layout/environment/ThomasState;", "component1", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001J\t\u0010\u000f\u001a\u00020\u0010HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0011"}, d2 = {"Lcom/urbanairship/android/layout/environment/LayoutEvent$StateUpdate;", "Lcom/urbanairship/android/layout/environment/LayoutEvent;", "state", "Lcom/urbanairship/android/layout/environment/ThomasState;", "(Lcom/urbanairship/android/layout/environment/ThomasState;)V", "getState", "()Lcom/urbanairship/android/layout/environment/ThomasState;", "component1", "copy", "equals", "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class StateUpdate extends LayoutEvent {
         private final ThomasState state;
 
@@ -330,7 +321,7 @@ public abstract class LayoutEvent {
 
         @NotNull
         public String toString() {
-            return "StateUpdate(state=" + this.state + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "StateUpdate(state=" + this.state + ')';
         }
 
         @NotNull
@@ -339,14 +330,14 @@ public abstract class LayoutEvent {
         }
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        public StateUpdate(@NotNull ThomasState state) {
+        public StateUpdate(@NotNull ThomasState thomasState) {
             super(null);
-            Intrinsics.checkNotNullParameter(state, "state");
-            this.state = state;
+            Intrinsics.checkNotNullParameter(thomasState, "state");
+            this.state = thomasState;
         }
     }
 
-    @Metadata(m1835d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001J\t\u0010\u000f\u001a\u00020\u0010HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0011"}, m1836d2 = {"Lcom/urbanairship/android/layout/environment/LayoutEvent$PagerNext;", "Lcom/urbanairship/android/layout/environment/LayoutEvent;", "fallback", "Lcom/urbanairship/android/layout/model/PagerNextFallback;", "(Lcom/urbanairship/android/layout/model/PagerNextFallback;)V", "getFallback", "()Lcom/urbanairship/android/layout/model/PagerNextFallback;", "component1", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001J\t\u0010\u000f\u001a\u00020\u0010HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0011"}, d2 = {"Lcom/urbanairship/android/layout/environment/LayoutEvent$PagerNext;", "Lcom/urbanairship/android/layout/environment/LayoutEvent;", "fallback", "Lcom/urbanairship/android/layout/model/PagerNextFallback;", "(Lcom/urbanairship/android/layout/model/PagerNextFallback;)V", "getFallback", "()Lcom/urbanairship/android/layout/model/PagerNextFallback;", "component1", "copy", "equals", "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class PagerNext extends LayoutEvent {
         private final PagerNextFallback fallback;
 
@@ -382,7 +373,7 @@ public abstract class LayoutEvent {
 
         @NotNull
         public String toString() {
-            return "PagerNext(fallback=" + this.fallback + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "PagerNext(fallback=" + this.fallback + ')';
         }
 
         @NotNull
@@ -391,14 +382,14 @@ public abstract class LayoutEvent {
         }
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        public PagerNext(@NotNull PagerNextFallback fallback) {
+        public PagerNext(@NotNull PagerNextFallback pagerNextFallback) {
             super(null);
-            Intrinsics.checkNotNullParameter(fallback, "fallback");
-            this.fallback = fallback;
+            Intrinsics.checkNotNullParameter(pagerNextFallback, "fallback");
+            this.fallback = pagerNextFallback;
         }
     }
 
-    @Metadata(m1835d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\bÆ\n\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0013\u0010\u0003\u001a\u00020\u00042\b\u0010\u0005\u001a\u0004\u0018\u00010\u0006HÖ\u0003J\t\u0010\u0007\u001a\u00020\bHÖ\u0001J\t\u0010\t\u001a\u00020\nHÖ\u0001¨\u0006\u000b"}, m1836d2 = {"Lcom/urbanairship/android/layout/environment/LayoutEvent$PagerPrevious;", "Lcom/urbanairship/android/layout/environment/LayoutEvent;", "()V", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\bÆ\n\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0013\u0010\u0003\u001a\u00020\u00042\b\u0010\u0005\u001a\u0004\u0018\u00010\u0006HÖ\u0003J\t\u0010\u0007\u001a\u00020\bHÖ\u0001J\t\u0010\t\u001a\u00020\nHÖ\u0001¨\u0006\u000b"}, d2 = {"Lcom/urbanairship/android/layout/environment/LayoutEvent$PagerPrevious;", "Lcom/urbanairship/android/layout/environment/LayoutEvent;", "()V", "equals", "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class PagerPrevious extends LayoutEvent {
 
         @NotNull
@@ -422,7 +413,7 @@ public abstract class LayoutEvent {
         }
     }
 
-    @Metadata(m1835d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\bÆ\n\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0013\u0010\u0003\u001a\u00020\u00042\b\u0010\u0005\u001a\u0004\u0018\u00010\u0006HÖ\u0003J\t\u0010\u0007\u001a\u00020\bHÖ\u0001J\t\u0010\t\u001a\u00020\nHÖ\u0001¨\u0006\u000b"}, m1836d2 = {"Lcom/urbanairship/android/layout/environment/LayoutEvent$Finish;", "Lcom/urbanairship/android/layout/environment/LayoutEvent;", "()V", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\bÆ\n\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0013\u0010\u0003\u001a\u00020\u00042\b\u0010\u0005\u001a\u0004\u0018\u00010\u0006HÖ\u0003J\t\u0010\u0007\u001a\u00020\bHÖ\u0001J\t\u0010\t\u001a\u00020\nHÖ\u0001¨\u0006\u000b"}, d2 = {"Lcom/urbanairship/android/layout/environment/LayoutEvent$Finish;", "Lcom/urbanairship/android/layout/environment/LayoutEvent;", "()V", "equals", "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class Finish extends LayoutEvent {
 
         @NotNull

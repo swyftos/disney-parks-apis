@@ -22,23 +22,19 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.annotation.RestrictTo;
-import androidx.camera.video.AudioStats;
 import androidx.core.math.MathUtils;
 import androidx.core.text.TextDirectionHeuristicCompat;
 import androidx.core.text.TextDirectionHeuristicsCompat;
 import androidx.core.util.Preconditions;
 import androidx.core.view.GravityCompat;
 import androidx.core.view.ViewCompat;
-import androidx.media3.extractor.p007ts.TsExtractor;
-import ch.qos.logback.core.net.SyslogConstants;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.animation.AnimationUtils;
 import com.google.android.material.color.MaterialColors;
 import com.google.android.material.resources.CancelableFontCallback;
 import com.google.android.material.resources.TextAppearance;
 import com.google.android.material.resources.TypefaceUtils;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public final class CollapsingTextHelper {
     private boolean boundsChanged;
@@ -112,13 +108,13 @@ public final class CollapsingTextHelper {
     private TextUtils.TruncateAt titleTextEllipsize = TextUtils.TruncateAt.END;
     private boolean isRtlTextDirectionHeuristicsEnabled = true;
     private int maxLines = 1;
-    private float lineSpacingAdd = BitmapDescriptorFactory.HUE_RED;
+    private float lineSpacingAdd = 0.0f;
     private float lineSpacingMultiplier = 1.0f;
     private int hyphenationFrequency = StaticLayoutBuilderCompat.DEFAULT_HYPHENATION_FREQUENCY;
 
     public CollapsingTextHelper(View view) {
         this.view = view;
-        TextPaint textPaint = new TextPaint(TsExtractor.TS_STREAM_TYPE_AC3);
+        TextPaint textPaint = new TextPaint(129);
         this.textPaint = textPaint;
         this.tmpPaint = new TextPaint(textPaint);
         this.collapsedBounds = new Rect();
@@ -223,7 +219,7 @@ public final class CollapsingTextHelper {
         if (i2 == 17 || (i2 & 7) == 1) {
             return (i / 2.0f) - (this.collapsedTextWidth / 2.0f);
         }
-        if ((i2 & GravityCompat.END) == 8388613 || (i2 & 5) == 5) {
+        if ((i2 & 8388613) == 8388613 || (i2 & 5) == 5) {
             return this.isRtl ? this.collapsedBounds.left : this.collapsedBounds.right - this.collapsedTextWidth;
         }
         return this.isRtl ? this.collapsedBounds.right - this.collapsedTextWidth : this.collapsedBounds.left;
@@ -233,7 +229,7 @@ public final class CollapsingTextHelper {
         if (i2 == 17 || (i2 & 7) == 1) {
             return (i / 2.0f) + (this.collapsedTextWidth / 2.0f);
         }
-        if ((i2 & GravityCompat.END) == 8388613 || (i2 & 5) == 5) {
+        if ((i2 & 8388613) == 8388613 || (i2 & 5) == 5) {
             return this.isRtl ? rectF.left + this.collapsedTextWidth : this.collapsedBounds.right;
         }
         if (this.isRtl) {
@@ -314,7 +310,7 @@ public final class CollapsingTextHelper {
         if (textAppearance.getTextColor() != null) {
             this.collapsedTextColor = textAppearance.getTextColor();
         }
-        if (textAppearance.getTextSize() != BitmapDescriptorFactory.HUE_RED) {
+        if (textAppearance.getTextSize() != 0.0f) {
             this.collapsedTextSize = textAppearance.getTextSize();
         }
         ColorStateList colorStateList = textAppearance.shadowColor;
@@ -344,7 +340,7 @@ public final class CollapsingTextHelper {
         if (textAppearance.getTextColor() != null) {
             this.expandedTextColor = textAppearance.getTextColor();
         }
-        if (textAppearance.getTextSize() != BitmapDescriptorFactory.HUE_RED) {
+        if (textAppearance.getTextSize() != 0.0f) {
             this.expandedTextSize = textAppearance.getTextSize();
         }
         ColorStateList colorStateList = textAppearance.shadowColor;
@@ -470,7 +466,7 @@ public final class CollapsingTextHelper {
     }
 
     public void setExpansionFraction(float f) {
-        float fClamp = MathUtils.clamp(f, BitmapDescriptorFactory.HUE_RED, 1.0f);
+        float fClamp = MathUtils.clamp(f, 0.0f, 1.0f);
         if (fClamp != this.expandedFraction) {
             this.expandedFraction = fClamp;
             calculateCurrentOffsets();
@@ -531,7 +527,7 @@ public final class CollapsingTextHelper {
         } else if (f < this.fadeModeThresholdFraction) {
             this.currentDrawX = this.expandedDrawX;
             this.currentDrawY = this.expandedDrawY;
-            setInterpolatedTextSize(BitmapDescriptorFactory.HUE_RED);
+            setInterpolatedTextSize(0.0f);
             f2 = 0.0f;
         } else {
             this.currentDrawX = this.collapsedDrawX;
@@ -540,8 +536,8 @@ public final class CollapsingTextHelper {
             f2 = 1.0f;
         }
         TimeInterpolator timeInterpolator = AnimationUtils.FAST_OUT_SLOW_IN_INTERPOLATOR;
-        setCollapsedTextBlend(1.0f - lerp(BitmapDescriptorFactory.HUE_RED, 1.0f, 1.0f - f, timeInterpolator));
-        setExpandedTextBlend(lerp(1.0f, BitmapDescriptorFactory.HUE_RED, f, timeInterpolator));
+        setCollapsedTextBlend(1.0f - lerp(0.0f, 1.0f, 1.0f - f, timeInterpolator));
+        setExpandedTextBlend(lerp(1.0f, 0.0f, f, timeInterpolator));
         if (this.collapsedTextColor != this.expandedTextColor) {
             this.textPaint.setColor(blendARGB(getCurrentExpandedTextColor(), getCurrentCollapsedTextColor(), f2));
         } else {
@@ -574,9 +570,9 @@ public final class CollapsingTextHelper {
     private float calculateFadeModeTextAlpha(float f) {
         float f2 = this.fadeModeThresholdFraction;
         if (f <= f2) {
-            return AnimationUtils.lerp(1.0f, BitmapDescriptorFactory.HUE_RED, this.fadeModeStartFraction, f2, f);
+            return AnimationUtils.lerp(1.0f, 0.0f, this.fadeModeStartFraction, f2, f);
         }
-        return AnimationUtils.lerp(BitmapDescriptorFactory.HUE_RED, 1.0f, f2, 1.0f, f);
+        return AnimationUtils.lerp(0.0f, 1.0f, f2, 1.0f, f);
     }
 
     private int getCurrentExpandedTextColor() {
@@ -607,14 +603,14 @@ public final class CollapsingTextHelper {
             this.textToDrawCollapsed = TextUtils.ellipsize(charSequence, this.textPaint, staticLayout.getWidth(), this.titleTextEllipsize);
         }
         CharSequence charSequence2 = this.textToDrawCollapsed;
-        float fMeasureTextWidth = BitmapDescriptorFactory.HUE_RED;
+        float fMeasureTextWidth = 0.0f;
         if (charSequence2 != null) {
             this.collapsedTextWidth = measureTextWidth(this.textPaint, charSequence2);
         } else {
-            this.collapsedTextWidth = BitmapDescriptorFactory.HUE_RED;
+            this.collapsedTextWidth = 0.0f;
         }
         int absoluteGravity = GravityCompat.getAbsoluteGravity(this.collapsedTextGravity, this.isRtl ? 1 : 0);
-        int i = absoluteGravity & SyslogConstants.LOG_ALERT;
+        int i = absoluteGravity & 112;
         if (i == 48) {
             this.collapsedDrawY = this.collapsedBounds.top;
         } else if (i == 80) {
@@ -622,7 +618,7 @@ public final class CollapsingTextHelper {
         } else {
             this.collapsedDrawY = this.collapsedBounds.centerY() - ((this.textPaint.descent() - this.textPaint.ascent()) / 2.0f);
         }
-        int i2 = absoluteGravity & GravityCompat.RELATIVE_HORIZONTAL_GRAVITY_MASK;
+        int i2 = absoluteGravity & 8388615;
         if (i2 == 1) {
             this.collapsedDrawX = this.collapsedBounds.centerX() - (this.collapsedTextWidth / 2.0f);
         } else if (i2 == 5) {
@@ -630,7 +626,7 @@ public final class CollapsingTextHelper {
         } else {
             this.collapsedDrawX = this.collapsedBounds.left;
         }
-        calculateUsingTextSize(BitmapDescriptorFactory.HUE_RED, z);
+        calculateUsingTextSize(0.0f, z);
         StaticLayout staticLayout2 = this.textLayout;
         float height = staticLayout2 != null ? staticLayout2.getHeight() : 0.0f;
         StaticLayout staticLayout3 = this.textLayout;
@@ -645,7 +641,7 @@ public final class CollapsingTextHelper {
         StaticLayout staticLayout4 = this.textLayout;
         this.expandedLineCount = staticLayout4 != null ? staticLayout4.getLineCount() : 0;
         int absoluteGravity2 = GravityCompat.getAbsoluteGravity(this.expandedTextGravity, this.isRtl ? 1 : 0);
-        int i3 = absoluteGravity2 & SyslogConstants.LOG_ALERT;
+        int i3 = absoluteGravity2 & 112;
         if (i3 == 48) {
             this.expandedDrawY = this.expandedBounds.top;
         } else if (i3 != 80) {
@@ -653,7 +649,7 @@ public final class CollapsingTextHelper {
         } else {
             this.expandedDrawY = (this.expandedBounds.bottom - height) + this.textPaint.descent();
         }
-        int i4 = absoluteGravity2 & GravityCompat.RELATIVE_HORIZONTAL_GRAVITY_MASK;
+        int i4 = absoluteGravity2 & 8388615;
         if (i4 == 1) {
             this.expandedDrawX = this.expandedBounds.centerX() - (fMeasureTextWidth / 2.0f);
         } else if (i4 == 5) {
@@ -692,7 +688,7 @@ public final class CollapsingTextHelper {
 
     public void draw(@NonNull Canvas canvas) {
         int iSave = canvas.save();
-        if (this.textToDraw == null || this.currentBounds.width() <= BitmapDescriptorFactory.HUE_RED || this.currentBounds.height() <= BitmapDescriptorFactory.HUE_RED) {
+        if (this.textToDraw == null || this.currentBounds.width() <= 0.0f || this.currentBounds.height() <= 0.0f) {
             return;
         }
         this.textPaint.setTextSize(this.currentTextSize);
@@ -743,7 +739,7 @@ public final class CollapsingTextHelper {
         int lineBaseline = this.textLayout.getLineBaseline(0);
         CharSequence charSequence = this.textToDrawCollapsed;
         float f3 = lineBaseline;
-        canvas.drawText(charSequence, 0, charSequence.length(), BitmapDescriptorFactory.HUE_RED, f3, this.textPaint);
+        canvas.drawText(charSequence, 0, charSequence.length(), 0.0f, f3, this.textPaint);
         if (i >= 31) {
             this.textPaint.setShadowLayer(this.currentShadowRadius, this.currentShadowDx, this.currentShadowDy, this.currentShadowColor);
         }
@@ -756,7 +752,7 @@ public final class CollapsingTextHelper {
         }
         String str = strTrim;
         this.textPaint.setAlpha(alpha);
-        canvas.drawText(str, 0, Math.min(this.textLayout.getLineEnd(0), str.length()), BitmapDescriptorFactory.HUE_RED, f3, (Paint) this.textPaint);
+        canvas.drawText(str, 0, Math.min(this.textLayout.getLineEnd(0), str.length()), 0.0f, f3, (Paint) this.textPaint);
     }
 
     private boolean calculateIsRtl(CharSequence charSequence) {
@@ -810,7 +806,7 @@ public final class CollapsingTextHelper {
             float f4 = this.expandedTextSize;
             float f5 = this.expandedLetterSpacing;
             Typeface typeface2 = this.expandedTypeface;
-            if (isClose(f, BitmapDescriptorFactory.HUE_RED)) {
+            if (isClose(f, 0.0f)) {
                 this.scale = 1.0f;
             } else {
                 this.scale = lerp(this.expandedTextSize, this.collapsedTextSize, f, this.textSizeInterpolator) / this.expandedTextSize;
@@ -822,7 +818,7 @@ public final class CollapsingTextHelper {
             typeface = typeface2;
         }
         boolean z2 = false;
-        if (fWidth > BitmapDescriptorFactory.HUE_RED) {
+        if (fWidth > 0.0f) {
             boolean z3 = this.currentTextSize != f2;
             boolean z4 = this.currentLetterSpacing != f3;
             boolean z5 = this.currentTypeface != typeface;
@@ -865,7 +861,7 @@ public final class CollapsingTextHelper {
         if (this.expandedTitleTexture != null || this.expandedBounds.isEmpty() || TextUtils.isEmpty(this.textToDraw)) {
             return;
         }
-        calculateOffsets(BitmapDescriptorFactory.HUE_RED);
+        calculateOffsets(0.0f);
         int width = this.textLayout.getWidth();
         int height = this.textLayout.getHeight();
         if (width <= 0 || height <= 0) {
@@ -947,7 +943,7 @@ public final class CollapsingTextHelper {
     }
 
     @RequiresApi(23)
-    public void setLineSpacingMultiplier(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE) float f) {
+    public void setLineSpacingMultiplier(@FloatRange(from = 0.0d) float f) {
         this.lineSpacingMultiplier = f;
     }
 

@@ -1,9 +1,10 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.core.util;
 
-import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.p103io.JsonStringEncoder;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.io.JsonStringEncoder;
 import java.lang.ref.SoftReference;
+import org.picocontainer.Characteristics;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class BufferRecyclers {
     public static final String SYSTEM_PROPERTY_TRACK_REUSABLE_BUFFERS = "io.cucumber.datatable.dependency.com.fasterxml.jackson.core.util.BufferRecyclers.trackReusableBuffers";
     private static final ThreadLocalBufferManager _bufferRecyclerTracker;
@@ -11,7 +12,7 @@ public class BufferRecyclers {
     protected static final ThreadLocal<SoftReference<BufferRecycler>> _recyclerRef;
 
     static {
-        _bufferRecyclerTracker = "true".equals(System.getProperty(SYSTEM_PROPERTY_TRACK_REUSABLE_BUFFERS)) ? ThreadLocalBufferManager.instance() : null;
+        _bufferRecyclerTracker = Characteristics.TRUE.equals(System.getProperty(SYSTEM_PROPERTY_TRACK_REUSABLE_BUFFERS)) ? ThreadLocalBufferManager.instance() : null;
         _recyclerRef = new ThreadLocal<>();
         _encoderRef = new ThreadLocal<>();
     }

@@ -1,10 +1,9 @@
 package androidx.constraintlayout.core.motion;
 
 import androidx.constraintlayout.core.motion.utils.TypedValues;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import gherkin.GherkinLanguageConstants;
+import androidx.core.view.ViewCompat;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class CustomVariable {
     boolean mBooleanValue;
     private float mFloatValue;
@@ -28,24 +27,24 @@ public class CustomVariable {
         int i4 = (int) (((1.0f - ((1.0f - f5) * f2)) * f6) + 0.5f);
         int i5 = (int) (f6 + 0.5f);
         if (i == 0) {
-            return ((i5 << 16) + (i4 << 8) + i2) | (-16777216);
+            return ((i5 << 16) + (i4 << 8) + i2) | ViewCompat.MEASURED_STATE_MASK;
         }
         if (i == 1) {
-            return ((i3 << 16) + (i5 << 8) + i2) | (-16777216);
+            return ((i3 << 16) + (i5 << 8) + i2) | ViewCompat.MEASURED_STATE_MASK;
         }
         if (i == 2) {
-            return ((i2 << 16) + (i5 << 8) + i4) | (-16777216);
+            return ((i2 << 16) + (i5 << 8) + i4) | ViewCompat.MEASURED_STATE_MASK;
         }
         if (i == 3) {
-            return ((i2 << 16) + (i3 << 8) + i5) | (-16777216);
+            return ((i2 << 16) + (i3 << 8) + i5) | ViewCompat.MEASURED_STATE_MASK;
         }
         if (i == 4) {
-            return ((i4 << 16) + (i2 << 8) + i5) | (-16777216);
+            return ((i4 << 16) + (i2 << 8) + i5) | ViewCompat.MEASURED_STATE_MASK;
         }
         if (i != 5) {
             return 0;
         }
-        return ((i5 << 16) + (i2 << 8) + i3) | (-16777216);
+        return ((i5 << 16) + (i2 << 8) + i3) | ViewCompat.MEASURED_STATE_MASK;
     }
 
     public CustomVariable copy() {
@@ -104,15 +103,15 @@ public class CustomVariable {
 
     public static String colorString(int i) {
         String str = "00000000" + Integer.toHexString(i);
-        return GherkinLanguageConstants.COMMENT_PREFIX + str.substring(str.length() - 8);
+        return "#" + str.substring(str.length() - 8);
     }
 
     public String toString() {
         String str = this.mName + ':';
         switch (this.mType) {
-            case 900:
+            case TypedValues.Custom.TYPE_INT /* 900 */:
                 return str + this.mIntegerValue;
-            case 901:
+            case TypedValues.Custom.TYPE_FLOAT /* 901 */:
                 return str + this.mFloatValue;
             case TypedValues.Custom.TYPE_COLOR /* 902 */:
                 return str + colorString(this.mIntegerValue);
@@ -178,19 +177,16 @@ public class CustomVariable {
 
     public float getValueToInterpolate() {
         switch (this.mType) {
-            case 900:
+            case TypedValues.Custom.TYPE_INT /* 900 */:
                 return this.mIntegerValue;
-            case 901:
+            case TypedValues.Custom.TYPE_FLOAT /* 901 */:
                 return this.mFloatValue;
             case TypedValues.Custom.TYPE_COLOR /* 902 */:
                 throw new RuntimeException("Color does not have a single color to interpolate");
             case TypedValues.Custom.TYPE_STRING /* 903 */:
                 throw new RuntimeException("Cannot interpolate String");
             case TypedValues.Custom.TYPE_BOOLEAN /* 904 */:
-                if (this.mBooleanValue) {
-                    return 1.0f;
-                }
-                return BitmapDescriptorFactory.HUE_RED;
+                return this.mBooleanValue ? 1.0f : 0.0f;
             case TypedValues.Custom.TYPE_DIMENSION /* 905 */:
                 return this.mFloatValue;
             default:
@@ -200,10 +196,10 @@ public class CustomVariable {
 
     public void getValuesToInterpolate(float[] fArr) {
         switch (this.mType) {
-            case 900:
+            case TypedValues.Custom.TYPE_INT /* 900 */:
                 fArr[0] = this.mIntegerValue;
                 return;
-            case 901:
+            case TypedValues.Custom.TYPE_FLOAT /* 901 */:
                 fArr[0] = this.mFloatValue;
                 return;
             case TypedValues.Custom.TYPE_COLOR /* 902 */:
@@ -220,7 +216,7 @@ public class CustomVariable {
             case TypedValues.Custom.TYPE_STRING /* 903 */:
                 throw new RuntimeException("Cannot interpolate String");
             case TypedValues.Custom.TYPE_BOOLEAN /* 904 */:
-                fArr[0] = this.mBooleanValue ? 1.0f : BitmapDescriptorFactory.HUE_RED;
+                fArr[0] = this.mBooleanValue ? 1.0f : 0.0f;
                 return;
             case TypedValues.Custom.TYPE_DIMENSION /* 905 */:
                 fArr[0] = this.mFloatValue;
@@ -232,11 +228,11 @@ public class CustomVariable {
 
     public void setValue(float[] fArr) {
         switch (this.mType) {
-            case 900:
+            case TypedValues.Custom.TYPE_INT /* 900 */:
             case TypedValues.Custom.TYPE_REFERENCE /* 906 */:
                 this.mIntegerValue = (int) fArr[0];
                 return;
-            case 901:
+            case TypedValues.Custom.TYPE_FLOAT /* 901 */:
             case TypedValues.Custom.TYPE_DIMENSION /* 905 */:
                 this.mFloatValue = fArr[0];
                 return;
@@ -259,10 +255,10 @@ public class CustomVariable {
             return false;
         }
         switch (i) {
-            case 900:
+            case TypedValues.Custom.TYPE_INT /* 900 */:
             case TypedValues.Custom.TYPE_REFERENCE /* 906 */:
                 return this.mIntegerValue == customVariable.mIntegerValue;
-            case 901:
+            case TypedValues.Custom.TYPE_FLOAT /* 901 */:
                 return this.mFloatValue == customVariable.mFloatValue;
             case TypedValues.Custom.TYPE_COLOR /* 902 */:
                 return this.mIntegerValue == customVariable.mIntegerValue;
@@ -305,11 +301,11 @@ public class CustomVariable {
 
     public void setValue(Object obj) {
         switch (this.mType) {
-            case 900:
+            case TypedValues.Custom.TYPE_INT /* 900 */:
             case TypedValues.Custom.TYPE_REFERENCE /* 906 */:
                 this.mIntegerValue = ((Integer) obj).intValue();
                 break;
-            case 901:
+            case TypedValues.Custom.TYPE_FLOAT /* 901 */:
                 this.mFloatValue = ((Float) obj).floatValue();
                 break;
             case TypedValues.Custom.TYPE_COLOR /* 902 */:
@@ -334,10 +330,10 @@ public class CustomVariable {
     public void setInterpolatedValue(MotionWidget motionWidget, float[] fArr) {
         int i = this.mType;
         switch (i) {
-            case 900:
+            case TypedValues.Custom.TYPE_INT /* 900 */:
                 motionWidget.setCustomAttribute(this.mName, i, (int) fArr[0]);
                 return;
-            case 901:
+            case TypedValues.Custom.TYPE_FLOAT /* 901 */:
             case TypedValues.Custom.TYPE_DIMENSION /* 905 */:
                 motionWidget.setCustomAttribute(this.mName, i, fArr[0]);
                 return;
@@ -364,12 +360,12 @@ public class CustomVariable {
     public void applyToWidget(MotionWidget motionWidget) {
         int i = this.mType;
         switch (i) {
-            case 900:
+            case TypedValues.Custom.TYPE_INT /* 900 */:
             case TypedValues.Custom.TYPE_COLOR /* 902 */:
             case TypedValues.Custom.TYPE_REFERENCE /* 906 */:
                 motionWidget.setCustomAttribute(this.mName, i, this.mIntegerValue);
                 break;
-            case 901:
+            case TypedValues.Custom.TYPE_FLOAT /* 901 */:
             case TypedValues.Custom.TYPE_DIMENSION /* 905 */:
                 motionWidget.setCustomAttribute(this.mName, i, this.mFloatValue);
                 break;

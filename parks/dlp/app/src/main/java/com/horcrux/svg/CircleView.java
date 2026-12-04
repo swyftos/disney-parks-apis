@@ -8,14 +8,12 @@ import com.facebook.react.bridge.Dynamic;
 import com.facebook.react.bridge.ReactContext;
 import java.util.ArrayList;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @SuppressLint({"ViewConstructor"})
 class CircleView extends RenderableView {
     private SVGLength mCx;
     private SVGLength mCy;
-
-    /* JADX INFO: renamed from: mR */
-    private SVGLength f3612mR;
+    private SVGLength mR;
 
     public CircleView(ReactContext reactContext) {
         super(reactContext);
@@ -32,7 +30,7 @@ class CircleView extends RenderableView {
     }
 
     public void setR(Dynamic dynamic) {
-        this.f3612mR = SVGLength.from(dynamic);
+        this.mR = SVGLength.from(dynamic);
         invalidate();
     }
 
@@ -41,7 +39,7 @@ class CircleView extends RenderableView {
         Path path = new Path();
         double dRelativeOnWidth = relativeOnWidth(this.mCx);
         double dRelativeOnHeight = relativeOnHeight(this.mCy);
-        double dRelativeOnOther = relativeOnOther(this.f3612mR);
+        double dRelativeOnOther = relativeOnOther(this.mR);
         path.addCircle((float) dRelativeOnWidth, (float) dRelativeOnHeight, (float) dRelativeOnOther, Path.Direction.CW);
         ArrayList<PathElement> arrayList = new ArrayList<>();
         this.elements = arrayList;

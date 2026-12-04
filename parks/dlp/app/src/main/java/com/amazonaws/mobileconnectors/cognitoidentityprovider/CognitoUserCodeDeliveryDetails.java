@@ -3,7 +3,7 @@ package com.amazonaws.mobileconnectors.cognitoidentityprovider;
 import com.amazonaws.services.cognitoidentityprovider.model.CodeDeliveryDetailsType;
 import com.amazonaws.services.cognitoidentityprovider.model.MFAOptionType;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class CognitoUserCodeDeliveryDetails {
     private final String attributeName;
     private final String deliveryMedium;

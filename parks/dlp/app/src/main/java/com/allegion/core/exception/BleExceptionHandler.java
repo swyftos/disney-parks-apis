@@ -5,10 +5,8 @@ import android.content.Context;
 import android.location.LocationManager;
 import com.allegion.core.utility.SystemUtility;
 import com.allegion.logging.AlLog;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
-import com.urbanairship.actions.EnableFeatureAction;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class BleExceptionHandler {
     private static final String BLE_ERROR_BLE_NOT_SUPPORTED = "This device does not support Bluetooth low energy (LE).";
     private static final String BLE_ERROR_BLUETOOTH_DISABLED = "Bluetooth is currently disabled.";
@@ -34,12 +32,12 @@ public class BleExceptionHandler {
         if (!z) {
             return null;
         }
-        LocationManager locationManager = (LocationManager) context.getSystemService(EnableFeatureAction.FEATURE_LOCATION);
-        if (locationManager.isProviderEnabled("gps") || locationManager.isProviderEnabled(TCEventPropertiesNames.TCN_NETWORK)) {
+        LocationManager locationManager = (LocationManager) context.getSystemService("location");
+        if (locationManager.isProviderEnabled("gps") || locationManager.isProviderEnabled("network")) {
             return null;
         }
         if (SystemUtility.INSTANCE.getSDKVersion() >= 31) {
-            AlLog.m456w(BLE_LOCATION_SERVICES_DISABLED, new Object[0]);
+            AlLog.w(BLE_LOCATION_SERVICES_DISABLED, new Object[0]);
             return null;
         }
         return new BleException(BleException.LOCATION_SERVICES_DISABLED_KEY, BLE_ERROR_LOCATION_SERVICES_DISABLED);

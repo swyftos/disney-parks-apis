@@ -1,6 +1,6 @@
 package com.google.firebase.components;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final /* synthetic */ class Component$$Lambda$3 implements ComponentFactory {
     private final Object arg$1;
 

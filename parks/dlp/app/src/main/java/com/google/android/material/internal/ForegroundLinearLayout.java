@@ -13,11 +13,9 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.annotation.RestrictTo;
 import androidx.appcompat.widget.LinearLayoutCompat;
-import androidx.core.view.GravityCompat;
-import ch.qos.logback.core.net.SyslogConstants;
 import com.google.android.material.R;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class ForegroundLinearLayout extends LinearLayoutCompat {
     private Drawable foreground;
@@ -52,18 +50,17 @@ public class ForegroundLinearLayout extends LinearLayoutCompat {
         typedArrayObtainStyledAttributes.recycle();
     }
 
-    @Override // android.view.View
     public int getForegroundGravity() {
         return this.foregroundGravity;
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void setForegroundGravity(int i) {
         if (this.foregroundGravity != i) {
             if ((8388615 & i) == 0) {
-                i |= GravityCompat.START;
+                i |= 8388611;
             }
-            if ((i & SyslogConstants.LOG_ALERT) == 0) {
+            if ((i & 112) == 0) {
                 i |= 48;
             }
             this.foregroundGravity = i;
@@ -74,23 +71,23 @@ public class ForegroundLinearLayout extends LinearLayoutCompat {
         }
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected boolean verifyDrawable(Drawable drawable) {
-        return super.verifyDrawable(drawable) || drawable == this.foreground;
+        return super/*android.view.View*/.verifyDrawable(drawable) || drawable == this.foreground;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void jumpDrawablesToCurrentState() {
-        super.jumpDrawablesToCurrentState();
+        super/*android.view.View*/.jumpDrawablesToCurrentState();
         Drawable drawable = this.foreground;
         if (drawable != null) {
             drawable.jumpToCurrentState();
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected void drawableStateChanged() {
-        super.drawableStateChanged();
+        super/*android.view.View*/.drawableStateChanged();
         Drawable drawable = this.foreground;
         if (drawable == null || !drawable.isStateful()) {
             return;
@@ -98,7 +95,7 @@ public class ForegroundLinearLayout extends LinearLayoutCompat {
         this.foreground.setState(getDrawableState());
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void setForeground(@Nullable Drawable drawable) {
         Drawable drawable2 = this.foreground;
         if (drawable2 != drawable) {
@@ -125,27 +122,25 @@ public class ForegroundLinearLayout extends LinearLayoutCompat {
         }
     }
 
-    @Override // android.view.View
     @Nullable
     public Drawable getForeground() {
         return this.foreground;
     }
 
-    @Override // androidx.appcompat.widget.LinearLayoutCompat, android.view.ViewGroup, android.view.View
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         this.foregroundBoundsChanged = z | this.foregroundBoundsChanged;
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
+        super/*android.view.View*/.onSizeChanged(i, i2, i3, i4);
         this.foregroundBoundsChanged = true;
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void draw(@NonNull Canvas canvas) {
-        super.draw(canvas);
+        super/*android.view.View*/.draw(canvas);
         Drawable drawable = this.foreground;
         if (drawable != null) {
             if (this.foregroundBoundsChanged) {
@@ -166,11 +161,11 @@ public class ForegroundLinearLayout extends LinearLayoutCompat {
         }
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     @RequiresApi(21)
     @TargetApi(21)
     public void drawableHotspotChanged(float f, float f2) {
-        super.drawableHotspotChanged(f, f2);
+        super/*android.view.View*/.drawableHotspotChanged(f, f2);
         Drawable drawable = this.foreground;
         if (drawable != null) {
             drawable.setHotspot(f, f2);

@@ -7,8 +7,9 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageButton;
 import android.widget.ImageView;
+import androidx.appcompat.widget.AppCompatImageButton;
 import androidx.core.content.ContextCompat;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
+import com.tagcommander.lib.p000serverside.schemas.TCEventPropertiesNames;
 import com.urbanairship.UAirship;
 import com.urbanairship.android.layout.R;
 import com.urbanairship.android.layout.environment.ViewEnvironment;
@@ -45,8 +46,8 @@ import kotlinx.coroutines.flow.Flow;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000h\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0014\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0000\u0018\u00002\u00020\u00012\u00020\u00022\u00020\u0003B'\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t\u0012\b\u0010\n\u001a\u0004\u0018\u00010\u000b¢\u0006\u0002\u0010\fJ\u0018\u0010\u0015\u001a\u00020\u00162\u0006\u0010\u0017\u001a\u00020\u00182\u0006\u0010\u0019\u001a\u00020\u001aH\u0002J\"\u0010\u001b\u001a\u00020\u00162\u0006\u0010\u0017\u001a\u00020\u00182\u0006\u0010\u0019\u001a\u00020\u001a2\b\u0010\u001c\u001a\u0004\u0018\u00010\u001dH\u0002J\u0010\u0010\u001e\u001a\u00020\u000e2\u0006\u0010\u0006\u001a\u00020\u0007H\u0002J\u0018\u0010\u001f\u001a\u00020\u00162\u0006\u0010 \u001a\u00020!2\u0006\u0010\"\u001a\u00020#H\u0014J\u000e\u0010$\u001a\b\u0012\u0004\u0012\u00020\u00160%H\u0016R\u001b\u0010\r\u001a\u00020\u000e8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b\u0011\u0010\u0012\u001a\u0004\b\u000f\u0010\u0010R\u0010\u0010\n\u001a\u0004\u0018\u00010\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0013\u001a\u0004\u0018\u00010\u0014X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006&"}, m1836d2 = {"Lcom/urbanairship/android/layout/view/ImageButtonView;", "Landroid/widget/FrameLayout;", "Lcom/urbanairship/android/layout/view/BaseView;", "Lcom/urbanairship/android/layout/widget/TappableView;", "context", "Landroid/content/Context;", TCEventPropertiesNames.TCD_MODEL, "Lcom/urbanairship/android/layout/model/ImageButtonModel;", "viewEnvironment", "Lcom/urbanairship/android/layout/environment/ViewEnvironment;", "itemProperties", "Lcom/urbanairship/android/layout/model/ItemProperties;", "(Landroid/content/Context;Lcom/urbanairship/android/layout/model/ImageButtonModel;Lcom/urbanairship/android/layout/environment/ViewEnvironment;Lcom/urbanairship/android/layout/model/ItemProperties;)V", "button", "Lcom/urbanairship/android/layout/widget/CropImageButton;", "getButton", "()Lcom/urbanairship/android/layout/widget/CropImageButton;", "button$delegate", "Lkotlin/Lazy;", "visibilityChangeListener", "Lcom/urbanairship/android/layout/view/BaseView$VisibilityChangeListener;", "applyIconRippleEffect", "", "view", "Landroid/widget/ImageButton;", "tapEffect", "Lcom/urbanairship/android/layout/property/TapEffect;", "applyImageRippleEffect", "radii", "", "makeImageButton", "onVisibilityChanged", "changedView", "Landroid/view/View;", "visibility", "", "taps", "Lkotlinx/coroutines/flow/Flow;", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
+@Metadata(d1 = {"\u0000h\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0014\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0000\u0018\u00002\u00020\u00012\u00020\u00022\u00020\u0003B'\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t\u0012\b\u0010\n\u001a\u0004\u0018\u00010\u000b¢\u0006\u0002\u0010\fJ\u0018\u0010\u0015\u001a\u00020\u00162\u0006\u0010\u0017\u001a\u00020\u00182\u0006\u0010\u0019\u001a\u00020\u001aH\u0002J\"\u0010\u001b\u001a\u00020\u00162\u0006\u0010\u0017\u001a\u00020\u00182\u0006\u0010\u0019\u001a\u00020\u001a2\b\u0010\u001c\u001a\u0004\u0018\u00010\u001dH\u0002J\u0010\u0010\u001e\u001a\u00020\u000e2\u0006\u0010\u0006\u001a\u00020\u0007H\u0002J\u0018\u0010\u001f\u001a\u00020\u00162\u0006\u0010 \u001a\u00020!2\u0006\u0010\"\u001a\u00020#H\u0014J\u000e\u0010$\u001a\b\u0012\u0004\u0012\u00020\u00160%H\u0016R\u001b\u0010\r\u001a\u00020\u000e8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b\u0011\u0010\u0012\u001a\u0004\b\u000f\u0010\u0010R\u0010\u0010\n\u001a\u0004\u0018\u00010\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0013\u001a\u0004\u0018\u00010\u0014X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006&"}, d2 = {"Lcom/urbanairship/android/layout/view/ImageButtonView;", "Landroid/widget/FrameLayout;", "Lcom/urbanairship/android/layout/view/BaseView;", "Lcom/urbanairship/android/layout/widget/TappableView;", TCEventPropertiesNames.TCE_CONTEXT, "Landroid/content/Context;", TCEventPropertiesNames.TCD_MODEL, "Lcom/urbanairship/android/layout/model/ImageButtonModel;", "viewEnvironment", "Lcom/urbanairship/android/layout/environment/ViewEnvironment;", "itemProperties", "Lcom/urbanairship/android/layout/model/ItemProperties;", "(Landroid/content/Context;Lcom/urbanairship/android/layout/model/ImageButtonModel;Lcom/urbanairship/android/layout/environment/ViewEnvironment;Lcom/urbanairship/android/layout/model/ItemProperties;)V", "button", "Lcom/urbanairship/android/layout/widget/CropImageButton;", "getButton", "()Lcom/urbanairship/android/layout/widget/CropImageButton;", "button$delegate", "Lkotlin/Lazy;", "visibilityChangeListener", "Lcom/urbanairship/android/layout/view/BaseView$VisibilityChangeListener;", "applyIconRippleEffect", "", "view", "Landroid/widget/ImageButton;", "tapEffect", "Lcom/urbanairship/android/layout/property/TapEffect;", "applyImageRippleEffect", "radii", "", "makeImageButton", "onVisibilityChanged", "changedView", "Landroid/view/View;", "visibility", "", "taps", "Lkotlinx/coroutines/flow/Flow;", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nImageButtonView.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ImageButtonView.kt\ncom/urbanairship/android/layout/view/ImageButtonView\n+ 2 View.kt\nandroidx/core/view/ViewKt\n*L\n1#1,170:1\n93#2,13:171\n*S KotlinDebug\n*F\n+ 1 ImageButtonView.kt\ncom/urbanairship/android/layout/view/ImageButtonView\n*L\n51#1:171,13\n*E\n"})
 public final class ImageButtonView extends FrameLayout implements BaseView, TappableView {
 
@@ -55,15 +56,17 @@ public final class ImageButtonView extends FrameLayout implements BaseView, Tapp
     private final ItemProperties itemProperties;
     private BaseView.VisibilityChangeListener visibilityChangeListener;
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     /* JADX WARN: Multi-variable type inference failed */
-    public ImageButtonView(@NotNull final Context context, @NotNull final ImageButtonModel model, @NotNull ViewEnvironment viewEnvironment, @Nullable ItemProperties itemProperties) {
+    /* JADX WARN: Type inference failed for: r13v2, types: [android.view.View, android.widget.ImageView, com.urbanairship.android.layout.widget.CropImageButton] */
+    public ImageButtonView(@NotNull final Context context, @NotNull final ImageButtonModel imageButtonModel, @NotNull ViewEnvironment viewEnvironment, @Nullable ItemProperties itemProperties) throws NoWhenBranchMatchedException {
         CachedImage cachedImage;
         String url;
         ImageView.ScaleType scaleType;
         super(context);
-        Intrinsics.checkNotNullParameter(context, "context");
-        Intrinsics.checkNotNullParameter(model, "model");
+        Intrinsics.checkNotNullParameter(context, TCEventPropertiesNames.TCE_CONTEXT);
+        Intrinsics.checkNotNullParameter(imageButtonModel, TCEventPropertiesNames.TCD_MODEL);
         Intrinsics.checkNotNullParameter(viewEnvironment, "viewEnvironment");
         this.itemProperties = itemProperties;
         this.button = LazyKt.lazy(new Function0() { // from class: com.urbanairship.android.layout.view.ImageButtonView$button$2
@@ -72,14 +75,14 @@ public final class ImageButtonView extends FrameLayout implements BaseView, Tapp
                 super(0);
             }
 
-            @Override // kotlin.jvm.functions.Function0
-            public final CropImageButton invoke() {
-                return this.this$0.makeImageButton(model);
+            /* JADX INFO: renamed from: invoke, reason: merged with bridge method [inline-methods] */
+            public final CropImageButton m636invoke() {
+                return this.this$0.makeImageButton(imageButtonModel);
             }
         });
-        final Image image = ((ImageButtonInfo) model.getViewInfo()).getImage();
+        final Image image = ((ImageButtonInfo) imageButtonModel.getViewInfo()).getImage();
         if (image instanceof Image.Url) {
-            ImageCache imageCache = viewEnvironment.imageCache();
+            ImageCache imageCache = viewEnvironment.getImageCache();
             if (imageCache != null) {
                 String url2 = ((Image.Url) image).getUrl();
                 Intrinsics.checkNotNullExpressionValue(url2, "getUrl(...)");
@@ -99,13 +102,13 @@ public final class ImageButtonView extends FrameLayout implements BaseView, Tapp
                     getButton().setParentLayoutParams(layoutParams);
                     getButton().setImagePosition(url3.getPosition());
                 } else {
-                    CropImageButton button = getButton();
+                    AppCompatImageButton button = getButton();
                     MediaFit mediaFit = url3.getMediaFit();
                     button.setScaleType((mediaFit == null || (scaleType = mediaFit.getScaleType()) == null) ? ImageView.ScaleType.FIT_CENTER : scaleType);
                 }
-                CropImageButton button2 = getButton();
-                TapEffect tapEffect = ((ImageButtonInfo) model.getViewInfo()).getTapEffect();
-                Border border = ((ImageButtonInfo) model.getViewInfo()).getBorder();
+                AppCompatImageButton button2 = getButton();
+                TapEffect tapEffect = ((ImageButtonInfo) imageButtonModel.getViewInfo()).getTapEffect();
+                Border border = ((ImageButtonInfo) imageButtonModel.getViewInfo()).getBorder();
                 applyImageRippleEffect(button2, tapEffect, border != null ? border.radii(new ImageButtonView$1$1(context)) : null);
                 addView(getButton());
                 Ref.BooleanRef booleanRef = new Ref.BooleanRef();
@@ -118,9 +121,20 @@ public final class ImageButtonView extends FrameLayout implements BaseView, Tapp
                     public void onViewDetachedFromWindow(@NotNull View view) {
                     }
 
+                    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
                     /* JADX WARN: Multi-variable type inference failed */
+                    /* JADX WARN: Type inference fix 'apply assigned field type' failed
+                    java.lang.UnsupportedOperationException: ArgType.getObject(), call class: class jadx.core.dex.instructions.args.ArgType$UnknownArg
+                    	at jadx.core.dex.instructions.args.ArgType.getObject(ArgType.java:596)
+                    	at jadx.core.dex.attributes.nodes.ClassTypeVarsAttr.getTypeVarsMapFor(ClassTypeVarsAttr.java:35)
+                    	at jadx.core.dex.nodes.utils.TypeUtils.replaceClassGenerics(TypeUtils.java:177)
+                    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.insertExplicitUseCast(FixTypesVisitor.java:397)
+                    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.tryFieldTypeWithNewCasts(FixTypesVisitor.java:359)
+                    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.applyFieldType(FixTypesVisitor.java:309)
+                    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.visit(FixTypesVisitor.java:94)
+                     */
                     @Override // android.view.View.OnAttachStateChangeListener
-                    public void onViewAttachedToWindow(@NotNull View view) {
+                    public void onViewAttachedToWindow(@NotNull View view) throws NoWhenBranchMatchedException {
                         ImageView.ScaleType scaleType2;
                         this.removeOnAttachStateChangeListener(this);
                         ViewGroup.LayoutParams layoutParams2 = this.getLayoutParams();
@@ -128,7 +142,7 @@ public final class ImageButtonView extends FrameLayout implements BaseView, Tapp
                             this.getButton().setParentLayoutParams(layoutParams2);
                             this.getButton().setImagePosition(((Image.Url) image).getPosition());
                         } else {
-                            CropImageButton button3 = this.getButton();
+                            AppCompatImageButton button3 = this.getButton();
                             MediaFit mediaFit2 = ((Image.Url) image).getMediaFit();
                             if (mediaFit2 == null || (scaleType2 = mediaFit2.getScaleType()) == null) {
                                 scaleType2 = ImageView.ScaleType.FIT_CENTER;
@@ -136,9 +150,9 @@ public final class ImageButtonView extends FrameLayout implements BaseView, Tapp
                             button3.setScaleType(scaleType2);
                         }
                         ImageButtonView imageButtonView = this;
-                        CropImageButton button4 = imageButtonView.getButton();
-                        TapEffect tapEffect2 = ((ImageButtonInfo) model.getViewInfo()).getTapEffect();
-                        Border border2 = ((ImageButtonInfo) model.getViewInfo()).getBorder();
+                        AppCompatImageButton button4 = imageButtonView.getButton();
+                        TapEffect tapEffect2 = ((ImageButtonInfo) imageButtonModel.getViewInfo()).getTapEffect();
+                        Border border2 = ((ImageButtonInfo) imageButtonModel.getViewInfo()).getBorder();
                         imageButtonView.applyImageRippleEffect(button4, tapEffect2, border2 != null ? border2.radii(new ImageButtonView$1$1(context)) : null);
                         ImageButtonView imageButtonView2 = this;
                         imageButtonView2.addView(imageButtonView2.getButton());
@@ -150,16 +164,16 @@ public final class ImageButtonView extends FrameLayout implements BaseView, Tapp
                 });
             }
         } else if (image instanceof Image.Icon) {
-            CropImageButton button3 = getButton();
+            ?? button3 = getButton();
             button3.setScaleType(ImageView.ScaleType.FIT_CENTER);
             Image.Icon icon = (Image.Icon) image;
             button3.setImageDrawable(icon.getDrawable(context, button3.isEnabled()));
             button3.setImageTintList(LayoutUtils.pressedColorStateList(icon.getTint().resolve(context)));
-            applyIconRippleEffect(getButton(), ((ImageButtonInfo) model.getViewInfo()).getTapEffect());
+            applyIconRippleEffect(getButton(), ((ImageButtonInfo) imageButtonModel.getViewInfo()).getTapEffect());
             addView(getButton());
         }
         final Drawable background = getBackground();
-        model.setListener$urbanairship_layout_release(new ButtonModel.Listener() { // from class: com.urbanairship.android.layout.view.ImageButtonView.3
+        imageButtonModel.setListener$urbanairship_layout_release(new ButtonModel.Listener() { // from class: com.urbanairship.android.layout.view.ImageButtonView.3
             @Override // com.urbanairship.android.layout.model.BaseModel.Listener
             public void setEnabled(boolean enabled) {
                 ImageButtonView.this.getButton().setEnabled(enabled);
@@ -191,11 +205,10 @@ public final class ImageButtonView extends FrameLayout implements BaseView, Tapp
     /* JADX INFO: Access modifiers changed from: private */
     public static final void lambda$0$loadImage(Context context, ImageButtonView imageButtonView, CachedImage cachedImage, final Ref.BooleanRef booleanRef, String str) {
         ImageLoader imageLoader = UAirship.shared().getImageLoader();
-        CropImageButton button = imageButtonView.getButton();
+        AppCompatImageButton button = imageButtonView.getButton();
         ImageRequestOptions.Builder builderNewBuilder = ImageRequestOptions.newBuilder(str);
         ItemProperties itemProperties = imageButtonView.itemProperties;
         imageLoader.load(context, button, builderNewBuilder.setImageSizeResolver(new ThomasImageSizeResolver(itemProperties != null ? itemProperties.getSize() : null, cachedImage != null ? cachedImage.getSize() : null)).setImageLoadedCallback(new ImageLoader.ImageLoadedCallback() { // from class: com.urbanairship.android.layout.view.ImageButtonView$1$loadImage$1
-            @Override // com.urbanairship.images.ImageLoader.ImageLoadedCallback
             public final void onImageLoaded(boolean z) {
                 if (z) {
                     booleanRef.element = true;
@@ -221,10 +234,11 @@ public final class ImageButtonView extends FrameLayout implements BaseView, Tapp
     }
 
     /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Type inference failed for: r6v0, types: [android.view.View, android.widget.ImageView, com.urbanairship.android.layout.widget.CropImageButton] */
     public final CropImageButton makeImageButton(ImageButtonModel model) {
         Context context = getContext();
         Intrinsics.checkNotNullExpressionValue(context, "getContext(...)");
-        final CropImageButton cropImageButton = new CropImageButton(context, null, 0, 6, null);
+        final ?? cropImageButton = new CropImageButton(context, null, 0, 6, null);
         cropImageButton.setId(model.getButtonViewId());
         cropImageButton.setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
         cropImageButton.setAdjustViewBounds(true);
@@ -238,15 +252,14 @@ public final class ImageButtonView extends FrameLayout implements BaseView, Tapp
                     super(1);
                 }
 
-                @Override // kotlin.jvm.functions.Function1
                 public /* bridge */ /* synthetic */ Object invoke(Object obj) {
                     invoke((String) obj);
                     return Unit.INSTANCE;
                 }
 
-                public final void invoke(String it) {
-                    Intrinsics.checkNotNullParameter(it, "it");
-                    cropImageButton.setContentDescription(it);
+                public final void invoke(String str) {
+                    Intrinsics.checkNotNullParameter(str, "it");
+                    cropImageButton.setContentDescription(str);
                 }
             });
         }
@@ -262,7 +275,8 @@ public final class ImageButtonView extends FrameLayout implements BaseView, Tapp
         }
     }
 
-    private final void applyIconRippleEffect(ImageButton view, TapEffect tapEffect) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
+    private final void applyIconRippleEffect(ImageButton view, TapEffect tapEffect) throws NoWhenBranchMatchedException {
         Drawable drawable;
         if (tapEffect instanceof TapEffect.Default) {
             drawable = ContextCompat.getDrawable(getContext(), R.drawable.ua_layout_imagebutton_ripple);

@@ -6,13 +6,13 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.FunctionAdapter;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class CameraSession_ConfigurationKt$sam$androidx_lifecycle_Observer$0 implements Observer, FunctionAdapter {
     private final /* synthetic */ Function1 function;
 
-    CameraSession_ConfigurationKt$sam$androidx_lifecycle_Observer$0(Function1 function) {
-        Intrinsics.checkNotNullParameter(function, "function");
-        this.function = function;
+    CameraSession_ConfigurationKt$sam$androidx_lifecycle_Observer$0(Function1 function1) {
+        Intrinsics.checkNotNullParameter(function1, "function");
+        this.function = function1;
     }
 
     public final boolean equals(Object obj) {
@@ -22,7 +22,6 @@ final class CameraSession_ConfigurationKt$sam$androidx_lifecycle_Observer$0 impl
         return false;
     }
 
-    @Override // kotlin.jvm.internal.FunctionAdapter
     public final Function getFunctionDelegate() {
         return this.function;
     }
@@ -31,7 +30,6 @@ final class CameraSession_ConfigurationKt$sam$androidx_lifecycle_Observer$0 impl
         return getFunctionDelegate().hashCode();
     }
 
-    @Override // androidx.lifecycle.Observer
     public final /* synthetic */ void onChanged(Object obj) {
         this.function.invoke(obj);
     }

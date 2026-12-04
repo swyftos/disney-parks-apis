@@ -19,7 +19,7 @@ import androidx.core.os.ExecutorCompat;
 import androidx.core.util.Consumer;
 import androidx.core.util.ObjectsCompat;
 import androidx.core.util.Preconditions;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import androidx.media3.exoplayer.Renderer;
 import java.lang.ref.WeakReference;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -31,7 +31,7 @@ import java.util.WeakHashMap;
 import java.util.concurrent.Executor;
 import java.util.concurrent.RejectedExecutionException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class LocationManagerCompat {
     private static Method sGnssRequestBuilderBuildMethod;
     private static Class sGnssRequestBuilderClass;
@@ -77,7 +77,7 @@ public final class LocationManagerCompat {
             cancellationSignal.throwIfCanceled();
         }
         final Location lastKnownLocation = locationManager.getLastKnownLocation(str);
-        if (lastKnownLocation != null && SystemClock.elapsedRealtime() - LocationCompat.getElapsedRealtimeMillis(lastKnownLocation) < 10000) {
+        if (lastKnownLocation != null && SystemClock.elapsedRealtime() - LocationCompat.getElapsedRealtimeMillis(lastKnownLocation) < Renderer.DEFAULT_DURATION_TO_PROGRESS_US) {
             executor.execute(new Runnable() { // from class: androidx.core.location.LocationManagerCompat$$ExternalSyntheticLambda0
                 @Override // java.lang.Runnable
                 public final void run() {
@@ -87,7 +87,7 @@ public final class LocationManagerCompat {
             return;
         }
         final CancellableLocationListener cancellableLocationListener = new CancellableLocationListener(locationManager, executor, consumer);
-        locationManager.requestLocationUpdates(str, 0L, BitmapDescriptorFactory.HUE_RED, cancellableLocationListener, Looper.getMainLooper());
+        locationManager.requestLocationUpdates(str, 0L, 0.0f, cancellableLocationListener, Looper.getMainLooper());
         if (cancellationSignal != null) {
             cancellationSignal.setOnCancelListener(new android.os.CancellationSignal.OnCancelListener() { // from class: androidx.core.location.LocationManagerCompat$$ExternalSyntheticLambda1
                 @Override // android.os.CancellationSignal.OnCancelListener

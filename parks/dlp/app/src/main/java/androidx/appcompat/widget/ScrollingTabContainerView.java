@@ -29,9 +29,8 @@ import androidx.appcompat.R;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.view.ActionBarPolicy;
 import com.appdynamics.eumagent.runtime.InstrumentationCallbacks;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP_PREFIX})
 public class ScrollingTabContainerView extends HorizontalScrollView implements AdapterView.OnItemSelectedListener {
     private static final Interpolator sAlphaInterpolator = new DecelerateInterpolator();
@@ -193,7 +192,7 @@ public class ScrollingTabContainerView extends HorizontalScrollView implements A
         }
         if (i == 0) {
             if (getVisibility() != 0) {
-                setAlpha(BitmapDescriptorFactory.HUE_RED);
+                setAlpha(0.0f);
             }
             ViewPropertyAnimator viewPropertyAnimatorAlpha = animate().alpha(1.0f);
             viewPropertyAnimatorAlpha.setDuration(200L);
@@ -202,7 +201,7 @@ public class ScrollingTabContainerView extends HorizontalScrollView implements A
             viewPropertyAnimatorAlpha.start();
             return;
         }
-        ViewPropertyAnimator viewPropertyAnimatorAlpha2 = animate().alpha(BitmapDescriptorFactory.HUE_RED);
+        ViewPropertyAnimator viewPropertyAnimatorAlpha2 = animate().alpha(0.0f);
         viewPropertyAnimatorAlpha2.setDuration(200L);
         viewPropertyAnimatorAlpha2.setInterpolator(sAlphaInterpolator);
         viewPropertyAnimatorAlpha2.setListener(this.mVisAnimListener.withFinalVisibility(viewPropertyAnimatorAlpha2, i));

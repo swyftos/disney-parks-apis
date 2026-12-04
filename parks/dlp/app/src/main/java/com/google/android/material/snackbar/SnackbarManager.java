@@ -3,10 +3,9 @@ package com.google.android.material.snackbar;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.Message;
-import com.google.android.gms.common.ConnectionResult;
 import java.lang.ref.WeakReference;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class SnackbarManager {
     private static SnackbarManager snackbarManager;
     private SnackbarRecord currentSnackbar;
@@ -213,7 +212,7 @@ class SnackbarManager {
             return;
         }
         if (i <= 0) {
-            i = i == -1 ? ConnectionResult.DRIVE_EXTERNAL_STORAGE_REQUIRED : 2750;
+            i = i == -1 ? 1500 : 2750;
         }
         this.handler.removeCallbacksAndMessages(snackbarRecord);
         Handler handler = this.handler;

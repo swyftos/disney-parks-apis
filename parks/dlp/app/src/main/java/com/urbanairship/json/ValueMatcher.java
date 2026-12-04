@@ -2,7 +2,6 @@ package com.urbanairship.json;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.camera.video.AudioStats;
 import com.urbanairship.Predicate;
 import com.urbanairship.json.matchers.ArrayContainsMatcher;
 import com.urbanairship.json.matchers.ArrayLengthMatcher;
@@ -15,7 +14,7 @@ import com.urbanairship.json.matchers.StringEndsMatcher;
 import com.urbanairship.json.matchers.VersionMatcher;
 import com.urbanairship.util.IvyVersionMatcher;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class ValueMatcher implements JsonSerializable, Predicate<JsonSerializable> {
     protected abstract boolean apply(@NonNull JsonValue jsonValue, boolean z);
 
@@ -73,7 +72,7 @@ public abstract class ValueMatcher implements JsonSerializable, Predicate<JsonSe
         }
         if (jsonMapOptMap.containsKey(NumberRangeMatcher.MIN_VALUE_KEY) || jsonMapOptMap.containsKey(NumberRangeMatcher.MAX_VALUE_KEY)) {
             try {
-                return newNumberRangeMatcher(jsonMapOptMap.containsKey(NumberRangeMatcher.MIN_VALUE_KEY) ? Double.valueOf(jsonMapOptMap.opt(NumberRangeMatcher.MIN_VALUE_KEY).getDouble(AudioStats.AUDIO_AMPLITUDE_NONE)) : null, jsonMapOptMap.containsKey(NumberRangeMatcher.MAX_VALUE_KEY) ? Double.valueOf(jsonMapOptMap.opt(NumberRangeMatcher.MAX_VALUE_KEY).getDouble(AudioStats.AUDIO_AMPLITUDE_NONE)) : null);
+                return newNumberRangeMatcher(jsonMapOptMap.containsKey(NumberRangeMatcher.MIN_VALUE_KEY) ? Double.valueOf(jsonMapOptMap.opt(NumberRangeMatcher.MIN_VALUE_KEY).getDouble(0.0d)) : null, jsonMapOptMap.containsKey(NumberRangeMatcher.MAX_VALUE_KEY) ? Double.valueOf(jsonMapOptMap.opt(NumberRangeMatcher.MAX_VALUE_KEY).getDouble(0.0d)) : null);
             } catch (Exception e) {
                 throw new JsonException("Invalid range matcher: " + jsonValue, e);
             }
@@ -88,11 +87,11 @@ public abstract class ValueMatcher implements JsonSerializable, Predicate<JsonSe
                 throw new JsonException("Invalid version constraint: " + jsonMapOptMap.opt(VersionMatcher.VERSION_KEY), e2);
             }
         }
-        if (jsonMapOptMap.containsKey("version")) {
+        if (jsonMapOptMap.containsKey(VersionMatcher.ALTERNATE_VERSION_KEY)) {
             try {
-                return newVersionMatcher(jsonMapOptMap.opt("version").optString());
+                return newVersionMatcher(jsonMapOptMap.opt(VersionMatcher.ALTERNATE_VERSION_KEY).optString());
             } catch (Exception e3) {
-                throw new JsonException("Invalid version constraint: " + jsonMapOptMap.opt("version"), e3);
+                throw new JsonException("Invalid version constraint: " + jsonMapOptMap.opt(VersionMatcher.ALTERNATE_VERSION_KEY), e3);
             }
         }
         if (jsonMapOptMap.containsKey(ArrayLengthMatcher.ARRAY_LENGTH_KEY)) {
@@ -121,17 +120,16 @@ public abstract class ValueMatcher implements JsonSerializable, Predicate<JsonSe
         throw new JsonException("Unknown value matcher: " + jsonValue);
     }
 
-    @Override // com.urbanairship.Predicate
     public boolean apply(@Nullable JsonSerializable jsonSerializable) {
         return apply(jsonSerializable, false);
     }
 
     boolean apply(JsonSerializable jsonSerializable, boolean z) {
-        return apply(jsonSerializable == null ? JsonValue.NULL : jsonSerializable.toJsonValue(), z);
+        return apply(jsonSerializable == null ? JsonValue.NULL : jsonSerializable.getJsonValue(), z);
     }
 
     @NonNull
     public String toString() {
-        return toJsonValue().toString();
+        return getJsonValue().toString();
     }
 }

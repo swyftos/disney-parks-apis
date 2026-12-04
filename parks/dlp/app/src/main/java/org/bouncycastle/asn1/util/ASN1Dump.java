@@ -1,10 +1,9 @@
 package org.bouncycastle.asn1.util;
 
-import ch.qos.logback.core.joran.action.ActionConst;
 import java.io.IOException;
 import java.math.BigInteger;
 import java.util.Enumeration;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
 import org.bouncycastle.asn1.ASN1ApplicationSpecific;
 import org.bouncycastle.asn1.ASN1Boolean;
 import org.bouncycastle.asn1.ASN1Encodable;
@@ -42,7 +41,7 @@ import org.bouncycastle.asn1.DLApplicationSpecific;
 import org.bouncycastle.util.Strings;
 import org.bouncycastle.util.encoders.Hex;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ASN1Dump {
     static void _dumpAsString(String str, boolean z, ASN1Primitive aSN1Primitive, StringBuffer stringBuffer) {
         StringBuilder sb;
@@ -71,7 +70,7 @@ public class ASN1Dump {
                     Object objNextElement = objects.nextElement();
                     if (objNextElement == null || objNextElement.equals(DERNull.INSTANCE)) {
                         stringBuffer.append(str5);
-                        stringBuffer.append(ActionConst.NULL);
+                        stringBuffer.append("NULL");
                     } else {
                         _dumpAsString(str5, z, objNextElement instanceof ASN1Primitive ? (ASN1Primitive) objNextElement : ((ASN1Encodable) objNextElement).toASN1Primitive(), stringBuffer);
                     }
@@ -109,7 +108,7 @@ public class ASN1Dump {
                     Object objNextElement2 = objects2.nextElement();
                     if (objNextElement2 == null) {
                         stringBuffer.append(str7);
-                        stringBuffer.append(ActionConst.NULL);
+                        stringBuffer.append("NULL");
                     } else {
                         _dumpAsString(str7, z, objNextElement2 instanceof ASN1Primitive ? (ASN1Primitive) objNextElement2 : ((ASN1Encodable) objNextElement2).toASN1Primitive(), stringBuffer);
                     }

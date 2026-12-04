@@ -5,6 +5,7 @@ import android.graphics.BitmapFactory;
 import android.os.ParcelFileDescriptor;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
+import com.bumptech.glide.integration.webp.WebpHeaderParser;
 import com.bumptech.glide.load.ImageHeaderParser;
 import com.bumptech.glide.load.ImageHeaderParserUtils;
 import com.bumptech.glide.load.data.InputStreamRewinder;
@@ -19,7 +20,7 @@ import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 interface ImageReader {
     Bitmap decodeBitmap(BitmapFactory.Options options);
 
@@ -220,7 +221,7 @@ interface ImageReader {
         }
     }
 
-    @RequiresApi(21)
+    @RequiresApi(WebpHeaderParser.MAX_WEBP_HEADER_SIZE)
     public static final class ParcelFileDescriptorImageReader implements ImageReader {
         private final ArrayPool byteArrayPool;
         private final ParcelFileDescriptorRewinder dataRewinder;

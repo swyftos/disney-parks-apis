@@ -36,7 +36,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible(emulated = true)
 public final class Maps {
 
@@ -94,7 +94,7 @@ public final class Maps {
         }
         Iterator<Map.Entry<K, ? extends V>> it = map.entrySet().iterator();
         if (!it.hasNext()) {
-            return ImmutableMap.m1535of();
+            return ImmutableMap.of();
         }
         Map.Entry<K, ? extends V> next = it.next();
         K key = next.getKey();

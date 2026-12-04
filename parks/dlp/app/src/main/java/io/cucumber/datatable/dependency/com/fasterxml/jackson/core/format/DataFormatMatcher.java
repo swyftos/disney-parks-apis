@@ -2,12 +2,12 @@ package io.cucumber.datatable.dependency.com.fasterxml.jackson.core.format;
 
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonFactory;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonParser;
-import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.p103io.MergedStream;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.io.MergedStream;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class DataFormatMatcher {
     protected final byte[] _bufferedData;
     protected final int _bufferedLength;

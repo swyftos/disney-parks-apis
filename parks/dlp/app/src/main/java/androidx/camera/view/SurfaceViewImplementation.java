@@ -22,7 +22,7 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.Semaphore;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class SurfaceViewImplementation extends PreviewViewImplementation {
     final SurfaceRequestCallback mSurfaceRequestCallback;
     SurfaceView mSurfaceView;
@@ -102,10 +102,10 @@ final class SurfaceViewImplementation extends PreviewViewImplementation {
         try {
             try {
                 if (!semaphore.tryAcquire(1, 100L, TimeUnit.MILLISECONDS)) {
-                    Logger.m30e("SurfaceViewImpl", "Timed out while trying to acquire screenshot.");
+                    Logger.e("SurfaceViewImpl", "Timed out while trying to acquire screenshot.");
                 }
             } catch (InterruptedException e) {
-                Logger.m31e("SurfaceViewImpl", "Interrupted while trying to acquire screenshot.", e);
+                Logger.e("SurfaceViewImpl", "Interrupted while trying to acquire screenshot.", e);
             }
             return bitmapCreateBitmap;
         } finally {
@@ -116,9 +116,9 @@ final class SurfaceViewImplementation extends PreviewViewImplementation {
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ void lambda$getPreviewBitmap$1(Semaphore semaphore, int i) {
         if (i == 0) {
-            Logger.m28d("SurfaceViewImpl", "PreviewView.SurfaceViewImplementation.getBitmap() succeeded");
+            Logger.d("SurfaceViewImpl", "PreviewView.SurfaceViewImplementation.getBitmap() succeeded");
         } else {
-            Logger.m30e("SurfaceViewImpl", "PreviewView.SurfaceViewImplementation.getBitmap() failed with error " + i);
+            Logger.e("SurfaceViewImpl", "PreviewView.SurfaceViewImplementation.getBitmap() failed with error " + i);
         }
         semaphore.release();
     }
@@ -150,7 +150,7 @@ final class SurfaceViewImplementation extends PreviewViewImplementation {
             if (tryToComplete()) {
                 return;
             }
-            Logger.m28d("SurfaceViewImpl", "Wait for new Surface creation.");
+            Logger.d("SurfaceViewImpl", "Wait for new Surface creation.");
             SurfaceViewImplementation.this.mSurfaceView.getHolder().setFixedSize(resolution.getWidth(), resolution.getHeight());
         }
 
@@ -159,7 +159,7 @@ final class SurfaceViewImplementation extends PreviewViewImplementation {
             if (!canProvideSurface()) {
                 return false;
             }
-            Logger.m28d("SurfaceViewImpl", "Surface set on Preview.");
+            Logger.d("SurfaceViewImpl", "Surface set on Preview.");
             final PreviewViewImplementation.OnSurfaceNotInUseListener onSurfaceNotInUseListener = this.mOnSurfaceNotInUseListener;
             SurfaceRequest surfaceRequest = this.mSurfaceRequest;
             Objects.requireNonNull(surfaceRequest);
@@ -176,7 +176,7 @@ final class SurfaceViewImplementation extends PreviewViewImplementation {
 
         /* JADX INFO: Access modifiers changed from: private */
         public static /* synthetic */ void lambda$tryToComplete$0(PreviewViewImplementation.OnSurfaceNotInUseListener onSurfaceNotInUseListener, SurfaceRequest.Result result) {
-            Logger.m28d("SurfaceViewImpl", "Safe to release surface.");
+            Logger.d("SurfaceViewImpl", "Safe to release surface.");
             if (onSurfaceNotInUseListener != null) {
                 onSurfaceNotInUseListener.onSurfaceNotInUse();
             }
@@ -188,14 +188,14 @@ final class SurfaceViewImplementation extends PreviewViewImplementation {
 
         private void cancelPreviousRequest() {
             if (this.mSurfaceRequest != null) {
-                Logger.m28d("SurfaceViewImpl", "Request canceled: " + this.mSurfaceRequest);
+                Logger.d("SurfaceViewImpl", "Request canceled: " + this.mSurfaceRequest);
                 this.mSurfaceRequest.willNotProvideSurface();
             }
         }
 
         private void closeSurface() {
             if (this.mSurfaceRequest != null) {
-                Logger.m28d("SurfaceViewImpl", "Surface closed " + this.mSurfaceRequest);
+                Logger.d("SurfaceViewImpl", "Surface closed " + this.mSurfaceRequest);
                 this.mSurfaceRequest.getDeferrableSurface().close();
             }
         }
@@ -203,7 +203,7 @@ final class SurfaceViewImplementation extends PreviewViewImplementation {
         @Override // android.view.SurfaceHolder.Callback
         public void surfaceCreated(SurfaceHolder surfaceHolder) {
             SurfaceRequest surfaceRequest;
-            Logger.m28d("SurfaceViewImpl", "Surface created.");
+            Logger.d("SurfaceViewImpl", "Surface created.");
             if (!this.mNeedToInvalidate || (surfaceRequest = this.mSurfaceRequestToBeInvalidated) == null) {
                 return;
             }
@@ -214,14 +214,14 @@ final class SurfaceViewImplementation extends PreviewViewImplementation {
 
         @Override // android.view.SurfaceHolder.Callback
         public void surfaceChanged(SurfaceHolder surfaceHolder, int i, int i2, int i3) {
-            Logger.m28d("SurfaceViewImpl", "Surface changed. Size: " + i2 + "x" + i3);
+            Logger.d("SurfaceViewImpl", "Surface changed. Size: " + i2 + "x" + i3);
             this.mCurrentSurfaceSize = new Size(i2, i3);
             tryToComplete();
         }
 
         @Override // android.view.SurfaceHolder.Callback
         public void surfaceDestroyed(SurfaceHolder surfaceHolder) {
-            Logger.m28d("SurfaceViewImpl", "Surface destroyed.");
+            Logger.d("SurfaceViewImpl", "Surface destroyed.");
             if (this.mWasSurfaceProvided) {
                 closeSurface();
             } else {

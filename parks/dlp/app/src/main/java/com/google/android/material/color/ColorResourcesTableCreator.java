@@ -2,8 +2,10 @@ package com.google.android.material.color;
 
 import android.content.Context;
 import android.util.Pair;
-import androidx.slidingpanelayout.widget.SlidingPaneLayout$$ExternalSyntheticThrowCCEIfNotNull0;
+import androidx.slidingpanelayout.widget.SlidingPaneLayout$;
 import com.google.common.base.Ascii;
+import com.google.common.primitives.SignedBytes;
+import com.google.common.primitives.UnsignedBytes;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.charset.Charset;
@@ -17,7 +19,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class ColorResourcesTableCreator {
     private static final PackageInfo ANDROID_PACKAGE_INFO = new PackageInfo(1, "android");
     private static final Comparator COLOR_RESOURCE_COMPARATOR = new Comparator() { // from class: com.google.android.material.color.ColorResourcesTableCreator.1
@@ -39,7 +41,7 @@ abstract class ColorResourcesTableCreator {
         for (Map.Entry entry : map.entrySet()) {
             ColorResource colorResource2 = new ColorResource(((Integer) entry.getKey()).intValue(), context.getResources().getResourceName(((Integer) entry.getKey()).intValue()), ((Integer) entry.getValue()).intValue());
             if (!context.getResources().getResourceTypeName(((Integer) entry.getKey()).intValue()).equals("color")) {
-                throw new IllegalArgumentException("Non color resource found: name=" + colorResource2.name + ", typeId=" + Integer.toHexString(colorResource2.typeId & 255));
+                throw new IllegalArgumentException("Non color resource found: name=" + colorResource2.name + ", typeId=" + Integer.toHexString(colorResource2.typeId & UnsignedBytes.MAX_VALUE));
             }
             if (colorResource2.packageId == 1) {
                 packageInfo = ANDROID_PACKAGE_INFO;
@@ -156,7 +158,7 @@ abstract class ColorResourcesTableCreator {
             for (List list : this.styledSpans) {
                 Iterator it = list.iterator();
                 while (it.hasNext()) {
-                    SlidingPaneLayout$$ExternalSyntheticThrowCCEIfNotNull0.m377m(it.next());
+                    SlidingPaneLayout$.ExternalSyntheticThrowCCEIfNotNull0.m(it.next());
                     this.stringIndex.add(Integer.valueOf(length));
                     length += StringStyledSpan.access$700(null).length;
                     this.strings.add(StringStyledSpan.access$700(null));
@@ -213,7 +215,7 @@ abstract class ColorResourcesTableCreator {
                 if (!it5.hasNext()) {
                     byteArrayOutputStream.write(ColorResourcesTableCreator.intToByteArray(-1));
                 } else {
-                    SlidingPaneLayout$$ExternalSyntheticThrowCCEIfNotNull0.m377m(it5.next());
+                    SlidingPaneLayout$.ExternalSyntheticThrowCCEIfNotNull0.m(it5.next());
                     throw null;
                 }
             }
@@ -254,7 +256,7 @@ abstract class ColorResourcesTableCreator {
 
         void writeTo(ByteArrayOutputStream byteArrayOutputStream) throws IOException {
             this.header.writeTo(byteArrayOutputStream);
-            byteArrayOutputStream.write(ColorResourcesTableCreator.intToByteArray(this.packageInfo.f3484id));
+            byteArrayOutputStream.write(ColorResourcesTableCreator.intToByteArray(this.packageInfo.id));
             char[] charArray = this.packageInfo.name.toCharArray();
             for (int i = 0; i < 128; i++) {
                 if (i < charArray.length) {
@@ -331,7 +333,7 @@ abstract class ColorResourcesTableCreator {
             byte[] bArr = new byte[64];
             this.config = bArr;
             this.entryCount = i;
-            bArr[0] = 64;
+            bArr[0] = SignedBytes.MAX_POWER_OF_TWO;
             this.resEntries = new ResEntry[list.size()];
             for (int i2 = 0; i2 < list.size(); i2++) {
                 this.resEntries[i2] = new ResEntry(i2, ((ColorResource) list.get(i2)).value);
@@ -390,19 +392,17 @@ abstract class ColorResourcesTableCreator {
             byteArrayOutputStream.write(ColorResourcesTableCreator.shortToByteArray((short) 2));
             byteArrayOutputStream.write(ColorResourcesTableCreator.intToByteArray(this.keyStringIndex));
             byteArrayOutputStream.write(ColorResourcesTableCreator.shortToByteArray((short) 8));
-            byteArrayOutputStream.write(new byte[]{0, Ascii.f3525FS});
+            byteArrayOutputStream.write(new byte[]{0, Ascii.FS});
             byteArrayOutputStream.write(ColorResourcesTableCreator.intToByteArray(this.data));
         }
     }
 
     static class PackageInfo {
-
-        /* JADX INFO: renamed from: id */
-        private final int f3484id;
+        private final int id;
         private final String name;
 
         PackageInfo(int i, String str) {
-            this.f3484id = i;
+            this.id = i;
             this.name = str;
         }
     }

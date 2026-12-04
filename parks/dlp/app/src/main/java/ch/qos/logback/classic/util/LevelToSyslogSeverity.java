@@ -3,7 +3,7 @@ package ch.qos.logback.classic.util;
 import ch.qos.logback.classic.Level;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class LevelToSyslogSeverity {
     public static int convert(ILoggingEvent iLoggingEvent) {
         Level level = iLoggingEvent.getLevel();

@@ -1,13 +1,12 @@
 package com.tagcommander.lib.core;
 
-import androidx.camera.video.AudioStats;
 import java.io.Serializable;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class TCHTTPOperationInformation implements Serializable {
     public String url;
     public String postData = "";
-    public double timestamp = AudioStats.AUDIO_AMPLITUDE_NONE;
+    public double timestamp = 0.0d;
     public EType hitType = EType.HTTP_REQUEST;
     public String partner = "";
 

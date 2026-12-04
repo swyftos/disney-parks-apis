@@ -7,9 +7,8 @@ import androidx.annotation.FloatRange;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
-import androidx.camera.video.AudioStats;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class FadeThroughDrawable extends Drawable {
     private final float[] alphas;
@@ -92,7 +91,7 @@ public class FadeThroughDrawable extends Drawable {
         return this.fadeOutDrawable.setState(iArr) || this.fadeInDrawable.setState(iArr);
     }
 
-    public void setProgress(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d) float f) {
+    public void setProgress(@FloatRange(from = 0.0d, to = 1.0d) float f) {
         if (this.progress != f) {
             this.progress = f;
             FadeThroughUtils.calculateFadeOutAndInAlphas(f, this.alphas);

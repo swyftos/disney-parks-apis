@@ -3,7 +3,7 @@ package javax.xml.bind;
 import java.io.Serializable;
 import javax.xml.namespace.QName;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class JAXBElement<T> implements Serializable {
     private static final long serialVersionUID = 1;
     protected final Class<T> declaredType;

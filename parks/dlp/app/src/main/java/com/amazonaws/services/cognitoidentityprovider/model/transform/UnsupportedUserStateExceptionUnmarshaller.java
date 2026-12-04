@@ -5,7 +5,7 @@ import com.amazonaws.http.JsonErrorResponseHandler;
 import com.amazonaws.services.cognitoidentityprovider.model.UnsupportedUserStateException;
 import com.amazonaws.transform.JsonErrorUnmarshaller;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class UnsupportedUserStateExceptionUnmarshaller extends JsonErrorUnmarshaller {
     public UnsupportedUserStateExceptionUnmarshaller() {
         super(UnsupportedUserStateException.class);

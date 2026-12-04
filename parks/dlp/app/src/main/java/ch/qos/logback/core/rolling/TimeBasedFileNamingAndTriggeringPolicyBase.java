@@ -8,14 +8,12 @@ import java.io.File;
 import java.util.Date;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class TimeBasedFileNamingAndTriggeringPolicyBase<E> extends ContextAwareBase implements TimeBasedFileNamingAndTriggeringPolicy<E> {
     private static String COLLIDING_DATE_FORMAT_URL = "http://logback.qos.ch/codes.html#rfa_collision_in_dateFormat";
     protected String elapsedPeriodsFileName;
     protected long nextCheck;
-
-    /* JADX INFO: renamed from: rc */
-    protected RollingCalendar f196rc;
+    protected RollingCalendar rc;
     protected TimeBasedRollingPolicy<E> tbrp;
     protected ArchiveRemover archiveRemover = null;
     protected long artificialCurrentTime = -1;
@@ -24,7 +22,7 @@ public abstract class TimeBasedFileNamingAndTriggeringPolicyBase<E> extends Cont
     protected boolean errorFree = true;
 
     protected void computeNextCheck() {
-        this.nextCheck = this.f196rc.getNextTriggeringDate(this.dateInCurrentPeriod).getTime();
+        this.nextCheck = this.rc.getNextTriggeringDate(this.dateInCurrentPeriod).getTime();
     }
 
     @Override // ch.qos.logback.core.rolling.TimeBasedFileNamingAndTriggeringPolicy
@@ -79,10 +77,10 @@ public abstract class TimeBasedFileNamingAndTriggeringPolicyBase<E> extends Cont
         if (primaryDateTokenConverter == null) {
             throw new IllegalStateException("FileNamePattern [" + this.tbrp.fileNamePattern.getPattern() + "] does not contain a valid DateToken");
         }
-        this.f196rc = primaryDateTokenConverter.getTimeZone() != null ? new RollingCalendar(primaryDateTokenConverter.getDatePattern(), primaryDateTokenConverter.getTimeZone(), Locale.US) : new RollingCalendar(primaryDateTokenConverter.getDatePattern());
+        this.rc = primaryDateTokenConverter.getTimeZone() != null ? new RollingCalendar(primaryDateTokenConverter.getDatePattern(), primaryDateTokenConverter.getTimeZone(), Locale.US) : new RollingCalendar(primaryDateTokenConverter.getDatePattern());
         addInfo("The date pattern is '" + primaryDateTokenConverter.getDatePattern() + "' from file name pattern '" + this.tbrp.fileNamePattern.getPattern() + "'.");
-        this.f196rc.printPeriodicity(this);
-        if (!this.f196rc.isCollisionFree()) {
+        this.rc.printPeriodicity(this);
+        if (!this.rc.isCollisionFree()) {
             addError("The date format in FileNamePattern will result in collisions in the names of archived log files.");
             addError(COLLIDING_DATE_FORMAT_URL);
             withErrors();

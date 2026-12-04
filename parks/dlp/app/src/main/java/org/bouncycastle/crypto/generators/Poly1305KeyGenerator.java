@@ -1,19 +1,18 @@
 package org.bouncycastle.crypto.generators;
 
-import com.google.common.base.Ascii;
 import org.bouncycastle.crypto.CipherKeyGenerator;
 import org.bouncycastle.crypto.KeyGenerationParameters;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class Poly1305KeyGenerator extends CipherKeyGenerator {
     public static void checkKey(byte[] bArr) {
         if (bArr.length != 32) {
             throw new IllegalArgumentException("Poly1305 key must be 256 bits.");
         }
-        checkMask(bArr[3], Ascii.f3531SI);
-        checkMask(bArr[7], Ascii.f3531SI);
-        checkMask(bArr[11], Ascii.f3531SI);
-        checkMask(bArr[15], Ascii.f3531SI);
+        checkMask(bArr[3], (byte) 15);
+        checkMask(bArr[7], (byte) 15);
+        checkMask(bArr[11], (byte) 15);
+        checkMask(bArr[15], (byte) 15);
         checkMask(bArr[4], (byte) -4);
         checkMask(bArr[8], (byte) -4);
         checkMask(bArr[12], (byte) -4);
@@ -29,10 +28,10 @@ public class Poly1305KeyGenerator extends CipherKeyGenerator {
         if (bArr.length != 32) {
             throw new IllegalArgumentException("Poly1305 key must be 256 bits.");
         }
-        bArr[3] = (byte) (bArr[3] & Ascii.f3531SI);
-        bArr[7] = (byte) (bArr[7] & Ascii.f3531SI);
-        bArr[11] = (byte) (bArr[11] & Ascii.f3531SI);
-        bArr[15] = (byte) (bArr[15] & Ascii.f3531SI);
+        bArr[3] = (byte) (bArr[3] & 15);
+        bArr[7] = (byte) (bArr[7] & 15);
+        bArr[11] = (byte) (bArr[11] & 15);
+        bArr[15] = (byte) (bArr[15] & 15);
         bArr[4] = (byte) (bArr[4] & (-4));
         bArr[8] = (byte) (bArr[8] & (-4));
         bArr[12] = (byte) (bArr[12] & (-4));

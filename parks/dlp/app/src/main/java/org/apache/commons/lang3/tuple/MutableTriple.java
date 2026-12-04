@@ -1,9 +1,8 @@
 package org.apache.commons.lang3.tuple;
 
-import com.facebook.react.uimanager.ViewProps;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class MutableTriple<L, M, R> extends Triple<L, M, R> {
     public static final MutableTriple<?, ?, ?>[] EMPTY_ARRAY = new MutableTriple[0];
     private static final long serialVersionUID = 1;
@@ -16,16 +15,15 @@ public class MutableTriple<L, M, R> extends Triple<L, M, R> {
         return (MutableTriple<L, M, R>[]) EMPTY_ARRAY;
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <L, M, R> MutableTriple<L, M, R> m1981of(L l, M m, R r) {
+    public static <L, M, R> MutableTriple<L, M, R> of(L l, M m, R r) {
         return new MutableTriple<>(l, m, r);
     }
 
     public static <L, M, R> MutableTriple<L, M, R> ofNonNull(L l, M m, R r) {
-        Objects.requireNonNull(l, ViewProps.LEFT);
+        Objects.requireNonNull(l, "left");
         Objects.requireNonNull(m, "middle");
-        Objects.requireNonNull(r, ViewProps.RIGHT);
-        return m1981of((Object) l, (Object) m, (Object) r);
+        Objects.requireNonNull(r, "right");
+        return of((Object) l, (Object) m, (Object) r);
     }
 
     public MutableTriple() {

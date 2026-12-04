@@ -12,12 +12,12 @@ import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 import timber.log.Timber;
 
-/* JADX INFO: loaded from: classes2.dex */
-@Metadata(m1834bv = {1, 0, 3}, m1835d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÀ\u0002\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0010\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006H\u0002J\u0010\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0007H\u0002J\u0010\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\bH\u0002J\u0010\u0010\t\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\nH\u0007¨\u0006\u000b"}, m1836d2 = {"Lcom/allegion/logging/logger/AlTimberEntryLogger;", "", "()V", "write", "", "entry", "Lcom/allegion/logging/entry/IAlExceptionEntry;", "Lcom/allegion/logging/entry/IAlExceptionLogEntry;", "Lcom/allegion/logging/entry/IAlLogEntry;", "writeEntry", "Lcom/allegion/logging/entry/IAlEntry;", "AlLogging_release"}, m1837k = 1, m1838mv = {1, 1, 15})
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@Metadata(bv = {1, 0, 3}, d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÀ\u0002\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0010\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006H\u0002J\u0010\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0007H\u0002J\u0010\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\bH\u0002J\u0010\u0010\t\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\nH\u0007¨\u0006\u000b"}, d2 = {"Lcom/allegion/logging/logger/AlTimberEntryLogger;", "", "()V", "write", "", "entry", "Lcom/allegion/logging/entry/IAlExceptionEntry;", "Lcom/allegion/logging/entry/IAlExceptionLogEntry;", "Lcom/allegion/logging/entry/IAlLogEntry;", "writeEntry", "Lcom/allegion/logging/entry/IAlEntry;", "AlLogging_release"}, k = 1, mv = {1, 1, 15})
 public final class AlTimberEntryLogger {
     public static final AlTimberEntryLogger INSTANCE = new AlTimberEntryLogger();
 
-    @Metadata(m1834bv = {1, 0, 3}, m1837k = 3, m1838mv = {1, 1, 15})
+    @Metadata(bv = {1, 0, 3}, k = 3, mv = {1, 1, 15})
     public final /* synthetic */ class WhenMappings {
         public static final /* synthetic */ int[] $EnumSwitchMapping$0;
         public static final /* synthetic */ int[] $EnumSwitchMapping$1;
@@ -78,27 +78,27 @@ public final class AlTimberEntryLogger {
             case 1:
                 String message = entry.getMessage();
                 Object[] args = entry.getArgs();
-                Timber.m2149d(message, Arrays.copyOf(args, args.length));
+                Timber.d(message, Arrays.copyOf(args, args.length));
                 break;
             case 2:
                 String message2 = entry.getMessage();
                 Object[] args2 = entry.getArgs();
-                Timber.m2161w(message2, Arrays.copyOf(args2, args2.length));
+                Timber.w(message2, Arrays.copyOf(args2, args2.length));
                 break;
             case 3:
                 String message3 = entry.getMessage();
                 Object[] args3 = entry.getArgs();
-                Timber.m2155i(message3, Arrays.copyOf(args3, args3.length));
+                Timber.i(message3, Arrays.copyOf(args3, args3.length));
                 break;
             case 4:
                 String message4 = entry.getMessage();
                 Object[] args4 = entry.getArgs();
-                Timber.m2152e(message4, Arrays.copyOf(args4, args4.length));
+                Timber.e(message4, Arrays.copyOf(args4, args4.length));
                 break;
             case 5:
                 String message5 = entry.getMessage();
                 Object[] args5 = entry.getArgs();
-                Timber.m2158v(message5, Arrays.copyOf(args5, args5.length));
+                Timber.v(message5, Arrays.copyOf(args5, args5.length));
                 break;
             case 6:
                 String message6 = entry.getMessage();
@@ -112,19 +112,19 @@ public final class AlTimberEntryLogger {
         Timber.tag(entry.getCategory() + ' ' + entry.getAction());
         switch (WhenMappings.$EnumSwitchMapping$1[entry.getLevel().ordinal()]) {
             case 1:
-                Timber.m2150d(entry.getException());
+                Timber.d(entry.getException());
                 break;
             case 2:
-                Timber.m2162w(entry.getException());
+                Timber.w(entry.getException());
                 break;
             case 3:
-                Timber.m2156i(entry.getException());
+                Timber.i(entry.getException());
                 break;
             case 4:
-                Timber.m2153e(entry.getException());
+                Timber.e(entry.getException());
                 break;
             case 5:
-                Timber.m2159v(entry.getException());
+                Timber.v(entry.getException());
                 break;
             case 6:
                 Timber.wtf(entry.getException());
@@ -139,31 +139,31 @@ public final class AlTimberEntryLogger {
                 Throwable exception = entry.getException();
                 String message = entry.getMessage();
                 Object[] args = entry.getArgs();
-                Timber.m2151d(exception, message, Arrays.copyOf(args, args.length));
+                Timber.d(exception, message, Arrays.copyOf(args, args.length));
                 break;
             case 2:
                 Throwable exception2 = entry.getException();
                 String message2 = entry.getMessage();
                 Object[] args2 = entry.getArgs();
-                Timber.m2163w(exception2, message2, Arrays.copyOf(args2, args2.length));
+                Timber.w(exception2, message2, Arrays.copyOf(args2, args2.length));
                 break;
             case 3:
                 Throwable exception3 = entry.getException();
                 String message3 = entry.getMessage();
                 Object[] args3 = entry.getArgs();
-                Timber.m2157i(exception3, message3, Arrays.copyOf(args3, args3.length));
+                Timber.i(exception3, message3, Arrays.copyOf(args3, args3.length));
                 break;
             case 4:
                 Throwable exception4 = entry.getException();
                 String message4 = entry.getMessage();
                 Object[] args4 = entry.getArgs();
-                Timber.m2154e(exception4, message4, Arrays.copyOf(args4, args4.length));
+                Timber.e(exception4, message4, Arrays.copyOf(args4, args4.length));
                 break;
             case 5:
                 Throwable exception5 = entry.getException();
                 String message5 = entry.getMessage();
                 Object[] args5 = entry.getArgs();
-                Timber.m2160v(exception5, message5, Arrays.copyOf(args5, args5.length));
+                Timber.v(exception5, message5, Arrays.copyOf(args5, args5.length));
                 break;
             case 6:
                 Throwable exception6 = entry.getException();

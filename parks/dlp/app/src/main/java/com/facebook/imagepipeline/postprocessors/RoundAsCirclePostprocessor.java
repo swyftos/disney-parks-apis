@@ -8,7 +8,7 @@ import com.facebook.imagepipeline.request.BasePostprocessor;
 import com.facebook.infer.annotation.Nullsafe;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class RoundAsCirclePostprocessor extends BasePostprocessor {
     private CacheKey mCacheKey;
@@ -29,7 +29,8 @@ public class RoundAsCirclePostprocessor extends BasePostprocessor {
 
     @Override // com.facebook.imagepipeline.request.BasePostprocessor, com.facebook.imagepipeline.request.Postprocessor
     @Nullable
-    public CacheKey getPostprocessorCacheKey() {
+    /* JADX INFO: renamed from: getPostprocessorCacheKey */
+    public CacheKey getCacheKey() {
         if (this.mCacheKey == null) {
             if (this.mEnableAntiAliasing) {
                 this.mCacheKey = new SimpleCacheKey("RoundAsCirclePostprocessor#AntiAliased");

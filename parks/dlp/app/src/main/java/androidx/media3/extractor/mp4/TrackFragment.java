@@ -2,10 +2,9 @@ package androidx.media3.extractor.mp4;
 
 import androidx.media3.common.util.ParsableByteArray;
 import androidx.media3.extractor.ExtractorInput;
-import com.microsoft.appcenter.crashes.utils.ErrorLogHelper;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class TrackFragment {
     public long atomPosition;
     public long auxiliaryDataPosition;
@@ -43,7 +42,7 @@ final class TrackFragment {
             this.trunLength = new int[i];
         }
         if (this.sampleSizeTable.length < i2) {
-            int i3 = (i2 * ErrorLogHelper.MAX_PROPERTY_ITEM_LENGTH) / 100;
+            int i3 = (i2 * 125) / 100;
             this.sampleSizeTable = new int[i3];
             this.samplePresentationTimesUs = new long[i3];
             this.sampleIsSyncFrameTable = new boolean[i3];

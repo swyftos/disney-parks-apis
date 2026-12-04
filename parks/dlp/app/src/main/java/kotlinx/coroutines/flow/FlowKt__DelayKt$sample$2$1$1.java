@@ -13,7 +13,7 @@ import kotlinx.coroutines.channels.ReceiveChannel;
 import kotlinx.coroutines.flow.internal.ChildCancelledException;
 import kotlinx.coroutines.flow.internal.NullSurrogateKt;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class FlowKt__DelayKt$sample$2$1$1 extends SuspendLambda implements Function2 {
     final /* synthetic */ Ref.ObjectRef $lastValue;
     final /* synthetic */ ReceiveChannel $ticker;
@@ -27,33 +27,28 @@ final class FlowKt__DelayKt$sample$2$1$1 extends SuspendLambda implements Functi
         this.$ticker = receiveChannel;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Continuation create(Object obj, Continuation continuation) {
         FlowKt__DelayKt$sample$2$1$1 flowKt__DelayKt$sample$2$1$1 = new FlowKt__DelayKt$sample$2$1$1(this.$lastValue, this.$ticker, continuation);
         flowKt__DelayKt$sample$2$1$1.L$0 = obj;
         return flowKt__DelayKt$sample$2$1$1;
     }
 
-    @Override // kotlin.jvm.functions.Function2
     public /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return m5971invokeWpGqRn0(((ChannelResult) obj).getHolder(), (Continuation) obj2);
+        return m280invokeWpGqRn0(((ChannelResult) obj).getHolder(), (Continuation) obj2);
     }
 
     /* JADX INFO: renamed from: invoke-WpGqRn0, reason: not valid java name */
-    public final Object m5971invokeWpGqRn0(Object obj, Continuation continuation) {
-        return ((FlowKt__DelayKt$sample$2$1$1) create(ChannelResult.m5940boximpl(obj), continuation)).invokeSuspend(Unit.INSTANCE);
+    public final Object m280invokeWpGqRn0(Object obj, Continuation continuation) {
+        return create(ChannelResult.m249boximpl(obj), continuation).invokeSuspend(Unit.INSTANCE);
     }
 
-    /* JADX WARN: Type inference failed for: r2v4, types: [T, kotlinx.coroutines.internal.Symbol] */
-    /* JADX WARN: Type inference failed for: r3v4, types: [T, java.lang.Object] */
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) throws Throwable {
         IntrinsicsKt.getCOROUTINE_SUSPENDED();
         if (this.label != 0) {
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
         }
         ResultKt.throwOnFailure(obj);
-        ?? holder = ((ChannelResult) this.L$0).getHolder();
+        Object holder = ((ChannelResult) this.L$0).getHolder();
         Ref.ObjectRef objectRef = this.$lastValue;
         boolean z = holder instanceof ChannelResult.Failed;
         if (!z) {
@@ -61,9 +56,9 @@ final class FlowKt__DelayKt$sample$2$1$1 extends SuspendLambda implements Functi
         }
         ReceiveChannel receiveChannel = this.$ticker;
         if (z) {
-            Throwable thM5944exceptionOrNullimpl = ChannelResult.m5944exceptionOrNullimpl(holder);
-            if (thM5944exceptionOrNullimpl != null) {
-                throw thM5944exceptionOrNullimpl;
+            Throwable thM253exceptionOrNullimpl = ChannelResult.m253exceptionOrNullimpl(holder);
+            if (thM253exceptionOrNullimpl != null) {
+                throw thM253exceptionOrNullimpl;
             }
             receiveChannel.cancel((CancellationException) new ChildCancelledException());
             objectRef.element = NullSurrogateKt.DONE;

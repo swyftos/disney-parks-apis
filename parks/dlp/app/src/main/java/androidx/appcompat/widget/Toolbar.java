@@ -54,16 +54,16 @@ import androidx.core.view.MenuHostHelper;
 import androidx.core.view.MenuProvider;
 import androidx.core.view.ViewCompat;
 import androidx.customview.view.AbsSavedState;
-import androidx.lifecycle.Lifecycle;
-import androidx.lifecycle.LifecycleOwner;
-import ch.qos.logback.core.net.SyslogConstants;
+import androidx.media3.common.PlaybackException;
+import androidx.savedstate.Lifecycle;
+import androidx.savedstate.LifecycleOwner;
 import com.appdynamics.eumagent.runtime.InstrumentationCallbacks;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class Toolbar extends ViewGroup implements MenuHost {
     private static final String TAG = "Toolbar";
     private MenuPresenter.Callback mActionMenuPresenterCallback;
@@ -835,7 +835,7 @@ public class Toolbar extends ViewGroup implements MenuHost {
                 }
             });
             LayoutParams layoutParamsGenerateDefaultLayoutParams = generateDefaultLayoutParams();
-            layoutParamsGenerateDefaultLayoutParams.gravity = (this.mButtonGravity & SyslogConstants.LOG_ALERT) | GravityCompat.END;
+            layoutParamsGenerateDefaultLayoutParams.gravity = (this.mButtonGravity & 112) | GravityCompat.END;
             this.mMenuView.setLayoutParams(layoutParamsGenerateDefaultLayoutParams);
             addSystemView(this.mMenuView, false);
         }
@@ -963,7 +963,7 @@ public class Toolbar extends ViewGroup implements MenuHost {
         if (this.mNavButtonView == null) {
             this.mNavButtonView = new AppCompatImageButton(getContext(), null, R.attr.toolbarNavigationButtonStyle);
             LayoutParams layoutParamsGenerateDefaultLayoutParams = generateDefaultLayoutParams();
-            layoutParamsGenerateDefaultLayoutParams.gravity = (this.mButtonGravity & SyslogConstants.LOG_ALERT) | GravityCompat.START;
+            layoutParamsGenerateDefaultLayoutParams.gravity = (this.mButtonGravity & 112) | GravityCompat.START;
             this.mNavButtonView.setLayoutParams(layoutParamsGenerateDefaultLayoutParams);
         }
     }
@@ -981,7 +981,7 @@ public class Toolbar extends ViewGroup implements MenuHost {
             appCompatImageButton.setImageDrawable(this.mCollapseIcon);
             this.mCollapseButtonView.setContentDescription(this.mCollapseDescription);
             LayoutParams layoutParamsGenerateDefaultLayoutParams = generateDefaultLayoutParams();
-            layoutParamsGenerateDefaultLayoutParams.gravity = (this.mButtonGravity & SyslogConstants.LOG_ALERT) | GravityCompat.START;
+            layoutParamsGenerateDefaultLayoutParams.gravity = (this.mButtonGravity & 112) | GravityCompat.START;
             layoutParamsGenerateDefaultLayoutParams.mViewType = 2;
             this.mCollapseButtonView.setLayoutParams(layoutParamsGenerateDefaultLayoutParams);
             InstrumentationCallbacks.setOnClickListenerCalled(this.mCollapseButtonView, new View.OnClickListener() { // from class: androidx.appcompat.widget.Toolbar.4
@@ -1390,7 +1390,7 @@ public class Toolbar extends ViewGroup implements MenuHost {
                 layoutParams = (LayoutParams) textView.getLayoutParams();
                 layoutParams2 = (LayoutParams) textView2.getLayoutParams();
                 z2 = (!zShouldLayout && this.mTitleTextView.getMeasuredWidth() > 0) || (zShouldLayout2 && this.mSubtitleTextView.getMeasuredWidth() > 0);
-                i5 = this.mGravity & SyslogConstants.LOG_ALERT;
+                i5 = this.mGravity & 112;
                 i6 = paddingLeft;
                 if (i5 == 48) {
                     paddingTop = getPaddingTop() + ((ViewGroup.MarginLayoutParams) layoutParams).topMargin + this.mTitleMarginTop;
@@ -1600,7 +1600,7 @@ public class Toolbar extends ViewGroup implements MenuHost {
             layoutParams2 = (LayoutParams) textView2.getLayoutParams();
             if (zShouldLayout) {
             }
-            i5 = this.mGravity & SyslogConstants.LOG_ALERT;
+            i5 = this.mGravity & 112;
             i6 = paddingLeft;
             if (i5 == 48) {
                 paddingTop = getPaddingTop() + ((ViewGroup.MarginLayoutParams) layoutParams).topMargin + this.mTitleMarginTop;
@@ -1700,7 +1700,7 @@ public class Toolbar extends ViewGroup implements MenuHost {
             layoutParams2 = (LayoutParams) textView2.getLayoutParams();
             if (zShouldLayout) {
             }
-            i5 = this.mGravity & SyslogConstants.LOG_ALERT;
+            i5 = this.mGravity & 112;
             i6 = paddingLeft;
             if (i5 == 48) {
                 paddingTop = getPaddingTop() + ((ViewGroup.MarginLayoutParams) layoutParams).topMargin + this.mTitleMarginTop;
@@ -1891,8 +1891,8 @@ public class Toolbar extends ViewGroup implements MenuHost {
     }
 
     private int getChildVerticalGravity(int i) {
-        int i2 = i & SyslogConstants.LOG_ALERT;
-        return (i2 == 16 || i2 == 48 || i2 == 80) ? i2 : this.mGravity & SyslogConstants.LOG_ALERT;
+        int i2 = i & 112;
+        return (i2 == 16 || i2 == 48 || i2 == 80) ? i2 : this.mGravity & 112;
     }
 
     private void addCustomViewsWithGravity(List list, int i) {
@@ -2311,7 +2311,7 @@ public class Toolbar extends ViewGroup implements MenuHost {
                 }
                 LayoutParams layoutParamsGenerateDefaultLayoutParams = Toolbar.this.generateDefaultLayoutParams();
                 Toolbar toolbar4 = Toolbar.this;
-                layoutParamsGenerateDefaultLayoutParams.gravity = (toolbar4.mButtonGravity & SyslogConstants.LOG_ALERT) | GravityCompat.START;
+                layoutParamsGenerateDefaultLayoutParams.gravity = (toolbar4.mButtonGravity & 112) | GravityCompat.START;
                 layoutParamsGenerateDefaultLayoutParams.mViewType = 2;
                 toolbar4.mExpandedActionView.setLayoutParams(layoutParamsGenerateDefaultLayoutParams);
                 Toolbar toolbar5 = Toolbar.this;
@@ -2352,7 +2352,7 @@ public class Toolbar extends ViewGroup implements MenuHost {
     static class Api33Impl {
         @DoNotInline
         static void tryRegisterOnBackInvokedCallback(@NonNull Object obj, @NonNull Object obj2) {
-            ((OnBackInvokedDispatcher) obj).registerOnBackInvokedCallback(1000000, (OnBackInvokedCallback) obj2);
+            ((OnBackInvokedDispatcher) obj).registerOnBackInvokedCallback(PlaybackException.CUSTOM_ERROR_CODE_BASE, (OnBackInvokedCallback) obj2);
         }
 
         @DoNotInline

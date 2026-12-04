@@ -1,6 +1,5 @@
 package com.facebook.hermes.intl;
 
-import com.reactcommunity.rndatetimepicker.RNConstants;
 import java.text.AttributedCharacterIterator;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
@@ -10,7 +9,7 @@ import java.util.Date;
 import java.util.Locale;
 import java.util.TimeZone;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class PlatformDateTimeFormatterAndroid implements IPlatformDateTimeFormatter {
     private DateFormat mDateFormat;
 
@@ -51,7 +50,7 @@ public class PlatformDateTimeFormatterAndroid implements IPlatformDateTimeFormat
             return "second";
         }
         if (attribute == DateFormat.Field.TIME_ZONE) {
-            return RNConstants.ARG_TZ_NAME;
+            return "timeZoneName";
         }
         if (attribute == DateFormat.Field.AM_PM) {
             return "dayPeriod";

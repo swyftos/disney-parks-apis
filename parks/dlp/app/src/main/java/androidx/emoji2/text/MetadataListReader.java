@@ -6,10 +6,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
-import kotlin.UShort;
-import org.bouncycastle.asn1.cmc.BodyPartID;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 abstract class MetadataListReader {
 
     private interface OpenTypeReader {
@@ -25,11 +23,11 @@ abstract class MetadataListReader {
     }
 
     static long toUnsignedInt(int i) {
-        return ((long) i) & BodyPartID.bodyIdMax;
+        return ((long) i) & 4294967295L;
     }
 
     static int toUnsignedShort(short s) {
-        return s & UShort.MAX_VALUE;
+        return s & 65535;
     }
 
     static MetadataList read(InputStream inputStream) throws IOException {

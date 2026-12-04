@@ -6,7 +6,7 @@ import java.io.IOException;
 import java.util.Collection;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class SoSource {
     public static final int LOAD_FLAG_ALLOW_IMPLICIT_PROVISION = 1;
 

@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Set;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class ForwardingImageOriginListener implements ImageOriginListener {
     private final List mImageOriginListeners;
@@ -40,7 +40,7 @@ public class ForwardingImageOriginListener implements ImageOriginListener {
                 try {
                     imageOriginListener.onImageLoaded(str, i, z, str2);
                 } catch (Exception e) {
-                    FLog.m1292e("ForwardingImageOriginListener", "InternalListener exception in onImageLoaded", e);
+                    FLog.e("ForwardingImageOriginListener", "InternalListener exception in onImageLoaded", e);
                 }
             }
         }

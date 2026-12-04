@@ -2,12 +2,11 @@ package com.swmansion.reanimated;
 
 import android.view.View;
 import com.facebook.react.views.image.ReactImageView;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ReactNativeUtils {
     private static Method getCornerRadiiMethod;
     private static Field mBorderRadiusField;
@@ -20,7 +19,7 @@ public class ReactNativeUtils {
         public float topRight;
 
         public BorderRadii(float f, float f2, float f3, float f4, float f5) {
-            this.full = Float.isNaN(f) ? BitmapDescriptorFactory.HUE_RED : f;
+            this.full = Float.isNaN(f) ? 0.0f : f;
             this.topLeft = Float.isNaN(f2) ? this.full : f2;
             this.topRight = Float.isNaN(f3) ? this.full : f3;
             this.bottomLeft = Float.isNaN(f4) ? this.full : f4;
@@ -46,7 +45,7 @@ public class ReactNativeUtils {
                     declaredMethod.setAccessible(true);
                 }
                 if (Float.isNaN(f)) {
-                    f = BitmapDescriptorFactory.HUE_RED;
+                    f = 0.0f;
                 }
                 float f2 = f;
                 float[] fArr = new float[4];
@@ -55,6 +54,6 @@ public class ReactNativeUtils {
             } catch (IllegalAccessException | NoSuchFieldException | NoSuchMethodException | NullPointerException | InvocationTargetException unused) {
             }
         }
-        return new BorderRadii(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED);
+        return new BorderRadii(0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
     }
 }

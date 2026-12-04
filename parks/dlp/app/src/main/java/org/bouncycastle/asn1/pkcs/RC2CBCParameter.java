@@ -11,16 +11,14 @@ import org.bouncycastle.asn1.ASN1Sequence;
 import org.bouncycastle.asn1.DEROctetString;
 import org.bouncycastle.asn1.DERSequence;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class RC2CBCParameter extends ASN1Object {
-
-    /* JADX INFO: renamed from: iv */
-    ASN1OctetString f4028iv;
+    ASN1OctetString iv;
     ASN1Integer version;
 
     public RC2CBCParameter(int i, byte[] bArr) {
         this.version = new ASN1Integer(i);
-        this.f4028iv = new DEROctetString(bArr);
+        this.iv = new DEROctetString(bArr);
     }
 
     private RC2CBCParameter(ASN1Sequence aSN1Sequence) {
@@ -32,12 +30,12 @@ public class RC2CBCParameter extends ASN1Object {
             this.version = (ASN1Integer) aSN1Sequence.getObjectAt(0);
             objectAt = aSN1Sequence.getObjectAt(1);
         }
-        this.f4028iv = (ASN1OctetString) objectAt;
+        this.iv = (ASN1OctetString) objectAt;
     }
 
     public RC2CBCParameter(byte[] bArr) {
         this.version = null;
-        this.f4028iv = new DEROctetString(bArr);
+        this.iv = new DEROctetString(bArr);
     }
 
     public static RC2CBCParameter getInstance(Object obj) {
@@ -51,7 +49,7 @@ public class RC2CBCParameter extends ASN1Object {
     }
 
     public byte[] getIV() {
-        return this.f4028iv.getOctets();
+        return this.iv.getOctets();
     }
 
     public BigInteger getRC2ParameterVersion() {
@@ -69,7 +67,7 @@ public class RC2CBCParameter extends ASN1Object {
         if (aSN1Integer != null) {
             aSN1EncodableVector.add(aSN1Integer);
         }
-        aSN1EncodableVector.add(this.f4028iv);
+        aSN1EncodableVector.add(this.iv);
         return new DERSequence(aSN1EncodableVector);
     }
 }

@@ -9,16 +9,16 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class AudioExecutor implements Executor {
     private static volatile Executor sExecutor;
-    private final ExecutorService mAudioService = Executors.newFixedThreadPool(2, new ThreadFactoryC02611());
+    private final ExecutorService mAudioService = Executors.newFixedThreadPool(2, new AnonymousClass1());
 
-    /* JADX INFO: renamed from: androidx.camera.core.impl.utils.executor.AudioExecutor$1 */
-    class ThreadFactoryC02611 implements ThreadFactory {
+    /* JADX INFO: renamed from: androidx.camera.core.impl.utils.executor.AudioExecutor$1, reason: invalid class name */
+    class AnonymousClass1 implements ThreadFactory {
         private final AtomicInteger mThreadId = new AtomicInteger(0);
 
-        ThreadFactoryC02611() {
+        AnonymousClass1() {
         }
 
         @Override // java.util.concurrent.ThreadFactory
@@ -26,7 +26,7 @@ public class AudioExecutor implements Executor {
             Thread thread = new Thread(new Runnable() { // from class: androidx.camera.core.impl.utils.executor.AudioExecutor$1$$ExternalSyntheticLambda0
                 @Override // java.lang.Runnable
                 public final void run() {
-                    AudioExecutor.ThreadFactoryC02611.lambda$newThread$0(runnable);
+                    AudioExecutor.AnonymousClass1.lambda$newThread$0(runnable);
                 }
             });
             thread.setName(String.format(Locale.US, "CameraX-camerax_audio_%d", Integer.valueOf(this.mThreadId.getAndIncrement())));

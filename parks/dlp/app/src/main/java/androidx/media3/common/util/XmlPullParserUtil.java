@@ -4,7 +4,7 @@ import androidx.annotation.Nullable;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class XmlPullParserUtil {
     public static boolean isEndTag(XmlPullParser xmlPullParser, String str) throws XmlPullParserException {

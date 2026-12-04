@@ -1,7 +1,6 @@
 package com.urbanairship.util;
 
 import androidx.annotation.RestrictTo;
-import com.facebook.react.uimanager.ViewProps;
 import kotlin.Metadata;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.jvm.internal.SuspendFunction;
@@ -14,8 +13,8 @@ import kotlinx.coroutines.flow.FlowKt;
 import kotlinx.coroutines.flow.StateFlow;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000\u0016\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\u001at\u0010\u0000\u001a\b\u0012\u0004\u0012\u0002H\u00020\u0001\"\u0004\b\u0000\u0010\u0003\"\u0004\b\u0001\u0010\u0004\"\u0004\b\u0002\u0010\u00022\f\u0010\u0005\u001a\b\u0012\u0004\u0012\u0002H\u00030\u00012\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u0002H\u00040\u000126\u0010\u0007\u001a2\u0012\u0013\u0012\u0011H\u0003¢\u0006\f\b\t\u0012\b\b\n\u0012\u0004\b\b(\u000b\u0012\u0013\u0012\u0011H\u0004¢\u0006\f\b\t\u0012\b\b\n\u0012\u0004\b\b(\f\u0012\u0004\u0012\u0002H\u00020\bH\u0007¨\u0006\r"}, m1836d2 = {"combineStates", "Lkotlinx/coroutines/flow/StateFlow;", "TR", "T1", "T2", "flow1", "flow2", ViewProps.TRANSFORM, "Lkotlin/Function2;", "Lkotlin/ParameterName;", "name", "t1", "t2", "urbanairship-core_release"}, m1837k = 2, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u0000\u0016\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\u001at\u0010\u0000\u001a\b\u0012\u0004\u0012\u0002H\u00020\u0001\"\u0004\b\u0000\u0010\u0003\"\u0004\b\u0001\u0010\u0004\"\u0004\b\u0002\u0010\u00022\f\u0010\u0005\u001a\b\u0012\u0004\u0012\u0002H\u00030\u00012\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u0002H\u00040\u000126\u0010\u0007\u001a2\u0012\u0013\u0012\u0011H\u0003¢\u0006\f\b\t\u0012\b\b\n\u0012\u0004\b\b(\u000b\u0012\u0013\u0012\u0011H\u0004¢\u0006\f\b\t\u0012\b\b\n\u0012\u0004\b\b(\f\u0012\u0004\u0012\u0002H\u00020\bH\u0007¨\u0006\r"}, d2 = {"combineStates", "Lkotlinx/coroutines/flow/StateFlow;", "TR", "T1", "T2", "flow1", "flow2", "transform", "Lkotlin/Function2;", "Lkotlin/ParameterName;", "name", "t1", "t2", "urbanairship-core_release"}, k = 2, mv = {1, 9, 0}, xi = 48)
 public final class DerivedStateFlowKt {
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
     @NotNull
@@ -33,12 +32,12 @@ public final class DerivedStateFlowKt {
             public final Object invoke() {
                 return transform.invoke(flow1.getValue(), flow2.getValue());
             }
-        }, FlowKt.combine(flow1, flow2, new C58792(transform)));
+        }, FlowKt.combine(flow1, flow2, new AnonymousClass2(transform)));
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.util.DerivedStateFlowKt$combineStates$2 */
-    /* synthetic */ class C58792 extends FunctionReferenceImpl implements Function3, SuspendFunction {
-        C58792(Object obj) {
+    /* JADX INFO: renamed from: com.urbanairship.util.DerivedStateFlowKt$combineStates$2, reason: invalid class name */
+    /* synthetic */ class AnonymousClass2 extends FunctionReferenceImpl implements Function3, SuspendFunction {
+        AnonymousClass2(Object obj) {
             super(3, obj, Intrinsics.Kotlin.class, "suspendConversion0", "combineStates$suspendConversion0(Lkotlin/jvm/functions/Function2;Ljava/lang/Object;Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", 0);
         }
 

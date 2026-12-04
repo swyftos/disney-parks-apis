@@ -7,7 +7,7 @@ import com.facebook.react.uimanager.BaseViewManagerDelegate;
 import com.facebook.react.uimanager.LayoutShadowNode;
 import com.facebook.react.viewmanagers.RNSScreenStackHeaderSubviewManagerInterface;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class RNSScreenStackHeaderSubviewManagerDelegate<T extends View, U extends BaseViewManager<T, ? extends LayoutShadowNode> & RNSScreenStackHeaderSubviewManagerInterface<T>> extends BaseViewManagerDelegate<T, U> {
     /* JADX WARN: Incorrect types in method signature: (TU;)V */
     public RNSScreenStackHeaderSubviewManagerDelegate(BaseViewManager baseViewManager) {
@@ -20,6 +20,8 @@ public class RNSScreenStackHeaderSubviewManagerDelegate<T extends View, U extend
         str.hashCode();
         if (str.equals("type")) {
             ((RNSScreenStackHeaderSubviewManagerInterface) this.mViewManager).setType(t, (String) obj);
+        } else if (str.equals("hidesSharedBackground")) {
+            ((RNSScreenStackHeaderSubviewManagerInterface) this.mViewManager).setHidesSharedBackground(t, obj == null ? false : ((Boolean) obj).booleanValue());
         } else {
             super.kotlinCompat$setProperty(t, str, obj);
         }

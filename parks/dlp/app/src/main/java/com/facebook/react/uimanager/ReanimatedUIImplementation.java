@@ -7,7 +7,7 @@ import com.facebook.react.uimanager.events.EventDispatcher;
 import com.swmansion.reanimated.layoutReanimation.ReanimatedNativeHierarchyManager;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class ReanimatedUIImplementation extends UIImplementation {
     public ReanimatedUIImplementation(ReactApplicationContext reactApplicationContext, ViewManagerResolver viewManagerResolver, EventDispatcher eventDispatcher, int i) {
         this(reactApplicationContext, new ViewManagerRegistry(viewManagerResolver), eventDispatcher, i);

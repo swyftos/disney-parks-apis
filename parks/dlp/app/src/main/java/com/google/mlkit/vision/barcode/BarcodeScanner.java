@@ -11,7 +11,7 @@ import com.google.mlkit.vision.common.InputImage;
 import com.google.mlkit.vision.interfaces.Detector;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public interface BarcodeScanner extends Detector<List<Barcode>>, OptionalModuleApi {
     @Override // java.io.Closeable, java.lang.AutoCloseable
     @OnLifecycleEvent(Lifecycle.Event.ON_DESTROY)

@@ -2,6 +2,7 @@ package com.google.android.gms.common.internal;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.VisibleForTesting;
+import com.disney.id.android.localdata.EncryptedSharedPreferences;
 import com.google.android.gms.common.annotation.KeepForSdk;
 import com.google.android.gms.common.util.IOUtils;
 import java.io.Closeable;
@@ -10,7 +11,7 @@ import java.io.InputStream;
 import java.util.Properties;
 import java.util.concurrent.ConcurrentHashMap;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @KeepForSdk
 @Deprecated
 public class LibraryVersion {
@@ -67,17 +68,17 @@ public class LibraryVersion {
                 try {
                     if (resourceAsStream != null) {
                         properties.load(resourceAsStream);
-                        String property = properties.getProperty("version", null);
-                        zza.m1447v("LibraryVersion", str + " version is " + property);
+                        String property = properties.getProperty(EncryptedSharedPreferences.STORAGE_VERSION_KEY, null);
+                        zza.v("LibraryVersion", str + " version is " + property);
                         r3 = property;
                     } else {
-                        zza.m1449w("LibraryVersion", "Failed to get app version for libraryName: " + str);
+                        zza.w("LibraryVersion", "Failed to get app version for libraryName: " + str);
                     }
                 } catch (IOException e) {
                     e = e;
                     r4 = r3;
                     inputStream = resourceAsStream;
-                    zza.m1444e("LibraryVersion", "Failed to get app version for libraryName: " + str, e);
+                    zza.e("LibraryVersion", "Failed to get app version for libraryName: " + str, e);
                     ?? r7 = r4;
                     resourceAsStream = inputStream;
                     r3 = r7;
@@ -89,21 +90,21 @@ public class LibraryVersion {
                     }
                     throw th;
                 }
-            } catch (IOException e2) {
-                e = e2;
-                r4 = 0;
+            } catch (Throwable th2) {
+                th = th2;
             }
-            if (resourceAsStream != null) {
-                IOUtils.closeQuietly(resourceAsStream);
-            }
-            if (r3 == 0) {
-                zza.m1441d("LibraryVersion", ".properties file is dropped during release process. Failure to read app version is expected during Google internal testing where locally-built libraries are used");
-                r3 = "UNKNOWN";
-            }
-            this.zzc.put(str, r3);
-            return r3;
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (IOException e2) {
+            e = e2;
+            r4 = 0;
         }
+        if (resourceAsStream != null) {
+            IOUtils.closeQuietly(resourceAsStream);
+        }
+        if (r3 == 0) {
+            zza.d("LibraryVersion", ".properties file is dropped during release process. Failure to read app version is expected during Google internal testing where locally-built libraries are used");
+            r3 = "UNKNOWN";
+        }
+        this.zzc.put(str, r3);
+        return r3;
     }
 }

@@ -5,7 +5,7 @@ import com.microsoft.appcenter.ingestion.models.one.CommonSchemaLog;
 import java.util.Collection;
 import java.util.Collections;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public abstract class AbstractLogFactory implements LogFactory {
     @Override // com.microsoft.appcenter.ingestion.models.json.LogFactory
     public Collection<CommonSchemaLog> toCommonSchemaLogs(Log log) {

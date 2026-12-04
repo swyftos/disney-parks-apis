@@ -1,6 +1,6 @@
 package com.google.firebase.installations.local;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class AutoValue_PersistedInstallationEntry extends PersistedInstallationEntry {
     private final String authToken;
     private final long expiresInSecs;

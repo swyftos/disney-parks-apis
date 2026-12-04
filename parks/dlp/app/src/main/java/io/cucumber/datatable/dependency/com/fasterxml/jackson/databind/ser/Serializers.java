@@ -12,7 +12,7 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.type.MapL
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.type.MapType;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.type.ReferenceType;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public interface Serializers {
     JsonSerializer<?> findArraySerializer(SerializationConfig serializationConfig, ArrayType arrayType, BeanDescription beanDescription, TypeSerializer typeSerializer, JsonSerializer<Object> jsonSerializer);
 

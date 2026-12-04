@@ -2,7 +2,7 @@ package com.allegion.accesssdk.exceptions;
 
 import com.allegion.accesssdk.enums.AlErrorCode;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class AlAlreadyEnrolledException extends AlException {
     public AlAlreadyEnrolledException() {
         super(AlErrorCode.SDK_ALREADY_ENROLLED, "An error occurred while validating the requested operation", "The operation requires the SDK to not be enrolled");

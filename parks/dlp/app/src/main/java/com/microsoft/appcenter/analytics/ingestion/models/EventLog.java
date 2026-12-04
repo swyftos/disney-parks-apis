@@ -10,12 +10,10 @@ import org.json.JSONException;
 import org.json.JSONObject;
 import org.json.JSONStringer;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class EventLog extends LogWithNameAndProperties {
     public static final String TYPE = "event";
-
-    /* JADX INFO: renamed from: id */
-    private UUID f3658id;
+    private UUID id;
     private List typedProperties;
 
     @Override // com.microsoft.appcenter.ingestion.models.Log
@@ -24,11 +22,11 @@ public class EventLog extends LogWithNameAndProperties {
     }
 
     public UUID getId() {
-        return this.f3658id;
+        return this.id;
     }
 
     public void setId(UUID uuid) {
-        this.f3658id = uuid;
+        this.id = uuid;
     }
 
     public List<TypedProperty> getTypedProperties() {
@@ -62,8 +60,8 @@ public class EventLog extends LogWithNameAndProperties {
             return false;
         }
         EventLog eventLog = (EventLog) obj;
-        UUID uuid = this.f3658id;
-        if (uuid == null ? eventLog.f3658id != null : !uuid.equals(eventLog.f3658id)) {
+        UUID uuid = this.id;
+        if (uuid == null ? eventLog.id != null : !uuid.equals(eventLog.id)) {
             return false;
         }
         List list = this.typedProperties;
@@ -76,7 +74,7 @@ public class EventLog extends LogWithNameAndProperties {
     @Override // com.microsoft.appcenter.analytics.ingestion.models.LogWithNameAndProperties, com.microsoft.appcenter.ingestion.models.LogWithProperties, com.microsoft.appcenter.ingestion.models.AbstractLog
     public int hashCode() {
         int iHashCode = super.hashCode() * 31;
-        UUID uuid = this.f3658id;
+        UUID uuid = this.id;
         int iHashCode2 = (iHashCode + (uuid != null ? uuid.hashCode() : 0)) * 31;
         List list = this.typedProperties;
         return iHashCode2 + (list != null ? list.hashCode() : 0);

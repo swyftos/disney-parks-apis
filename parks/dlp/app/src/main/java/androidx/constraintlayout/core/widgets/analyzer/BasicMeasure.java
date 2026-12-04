@@ -10,10 +10,9 @@ import androidx.constraintlayout.core.widgets.Guideline;
 import androidx.constraintlayout.core.widgets.Helper;
 import androidx.constraintlayout.core.widgets.Optimizer;
 import androidx.constraintlayout.core.widgets.VirtualLayout;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.ArrayList;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class BasicMeasure {
     public static final int AT_MOST = Integer.MIN_VALUE;
     public static final int EXACTLY = 1073741824;
@@ -88,7 +87,7 @@ public class BasicMeasure {
                     if (dimensionBehaviour2 == dimensionBehaviour3 && constraintWidget.mMatchConstraintDefaultHeight == 0 && dimensionBehaviour != dimensionBehaviour3 && !constraintWidget.isInHorizontalChain()) {
                         z2 = true;
                     }
-                    z = (!(dimensionBehaviour == dimensionBehaviour3 || dimensionBehaviour2 == dimensionBehaviour3) || constraintWidget.mDimensionRatio <= BitmapDescriptorFactory.HUE_RED) ? z2 : true;
+                    z = (!(dimensionBehaviour == dimensionBehaviour3 || dimensionBehaviour2 == dimensionBehaviour3) || constraintWidget.mDimensionRatio <= 0.0f) ? z2 : true;
                 }
                 if (!z) {
                     measure(measurer, constraintWidget, Measure.SELF_DIMENSIONS);
@@ -135,7 +134,7 @@ public class BasicMeasure {
                 ConstraintWidget constraintWidget = constraintWidgetContainer.mChildren.get(i13);
                 ConstraintWidget.DimensionBehaviour horizontalDimensionBehaviour = constraintWidget.getHorizontalDimensionBehaviour();
                 ConstraintWidget.DimensionBehaviour dimensionBehaviour = ConstraintWidget.DimensionBehaviour.MATCH_CONSTRAINT;
-                boolean z4 = (horizontalDimensionBehaviour == dimensionBehaviour) && (constraintWidget.getVerticalDimensionBehaviour() == dimensionBehaviour) && constraintWidget.getDimensionRatio() > BitmapDescriptorFactory.HUE_RED;
+                boolean z4 = (horizontalDimensionBehaviour == dimensionBehaviour) && (constraintWidget.getVerticalDimensionBehaviour() == dimensionBehaviour) && constraintWidget.getDimensionRatio() > 0.0f;
                 if ((constraintWidget.isInHorizontalChain() && z4) || ((constraintWidget.isInVerticalChain() && z4) || (constraintWidget instanceof VirtualLayout) || constraintWidget.isInHorizontalChain() || constraintWidget.isInVerticalChain())) {
                     z3 = false;
                     break;
@@ -326,8 +325,8 @@ public class BasicMeasure {
         ConstraintWidget.DimensionBehaviour dimensionBehaviour2 = ConstraintWidget.DimensionBehaviour.MATCH_CONSTRAINT;
         boolean z = dimensionBehaviour == dimensionBehaviour2;
         boolean z2 = measure.verticalBehavior == dimensionBehaviour2;
-        boolean z3 = z && constraintWidget.mDimensionRatio > BitmapDescriptorFactory.HUE_RED;
-        boolean z4 = z2 && constraintWidget.mDimensionRatio > BitmapDescriptorFactory.HUE_RED;
+        boolean z3 = z && constraintWidget.mDimensionRatio > 0.0f;
+        boolean z4 = z2 && constraintWidget.mDimensionRatio > 0.0f;
         if (z3 && constraintWidget.mResolvedMatchConstraintDefault[0] == 4) {
             measure.horizontalBehavior = ConstraintWidget.DimensionBehaviour.FIXED;
         }

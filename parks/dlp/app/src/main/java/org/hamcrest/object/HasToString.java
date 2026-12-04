@@ -5,14 +5,13 @@ import org.hamcrest.FeatureMatcher;
 import org.hamcrest.Matcher;
 import org.hamcrest.core.IsEqual;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class HasToString<T> extends FeatureMatcher<T, String> {
     public HasToString(Matcher<? super String> matcher) {
         super(matcher, "with toString()", "toString()");
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
-    @Override // org.hamcrest.FeatureMatcher
     public String featureValueOf(T t) {
         return String.valueOf(t);
     }

@@ -1,6 +1,5 @@
 package org.apache.commons.lang3;
 
-import androidx.camera.video.AudioStats;
 import java.io.UnsupportedEncodingException;
 import java.nio.CharBuffer;
 import java.nio.charset.Charset;
@@ -18,18 +17,15 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import org.apache.commons.lang3.function.Suppliers;
 import org.apache.commons.lang3.stream.LangCollectors;
+import org.bouncycastle.asn1.cmp.PKIFailureInfo;
 import org.bouncycastle.pqc.math.linearalgebra.Matrix;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class StringUtils {
-
-    /* JADX INFO: renamed from: CR */
-    public static final String f3984CR = "\r";
+    public static final String CR = "\r";
     public static final String EMPTY = "";
     public static final int INDEX_NOT_FOUND = -1;
-
-    /* JADX INFO: renamed from: LF */
-    public static final String f3985LF = "\n";
+    public static final String LF = "\n";
     public static final String SPACE = " ";
     private static final Pattern STRIP_ACCENTS_PATTERN = Pattern.compile("\\p{InCombiningDiacriticalMarks}+");
 
@@ -92,12 +88,12 @@ public class StringUtils {
 
     @Deprecated
     public static String appendIfMissing(String str, CharSequence charSequence, CharSequence... charSequenceArr) {
-        return Strings.f3987CS.appendIfMissing(str, charSequence, charSequenceArr);
+        return Strings.CS.appendIfMissing(str, charSequence, charSequenceArr);
     }
 
     @Deprecated
     public static String appendIfMissingIgnoreCase(String str, CharSequence charSequence, CharSequence... charSequenceArr) {
-        return Strings.f3986CI.appendIfMissing(str, charSequence, charSequenceArr);
+        return Strings.CI.appendIfMissing(str, charSequence, charSequenceArr);
     }
 
     public static String capitalize(String str) {
@@ -126,7 +122,7 @@ public class StringUtils {
             return str;
         }
         if (isEmpty(str2)) {
-            str2 = " ";
+            str2 = SPACE;
         }
         int length = str.length();
         int i2 = i - length;
@@ -159,7 +155,7 @@ public class StringUtils {
 
     @Deprecated
     public static String chomp(String str, String str2) {
-        return Strings.f3987CS.removeEnd(str, str2);
+        return Strings.CS.removeEnd(str, str2);
     }
 
     public static String chop(String str) {
@@ -183,7 +179,7 @@ public class StringUtils {
 
     @Deprecated
     public static int compare(String str, String str2) {
-        return Strings.f3987CS.compare(str, str2);
+        return Strings.CS.compare(str, str2);
     }
 
     public static int compare(String str, String str2, boolean z) {
@@ -201,7 +197,7 @@ public class StringUtils {
 
     @Deprecated
     public static int compareIgnoreCase(String str, String str2) {
-        return Strings.f3986CI.compare(str, str2);
+        return Strings.CI.compare(str, str2);
     }
 
     public static int compareIgnoreCase(String str, String str2, boolean z) {
@@ -219,7 +215,7 @@ public class StringUtils {
 
     @Deprecated
     public static boolean contains(CharSequence charSequence, CharSequence charSequence2) {
-        return Strings.f3987CS.contains(charSequence, charSequence2);
+        return Strings.CS.contains(charSequence, charSequence2);
     }
 
     public static boolean contains(CharSequence charSequence, int i) {
@@ -258,17 +254,17 @@ public class StringUtils {
 
     @Deprecated
     public static boolean containsAny(CharSequence charSequence, CharSequence... charSequenceArr) {
-        return Strings.f3987CS.containsAny(charSequence, charSequenceArr);
+        return Strings.CS.containsAny(charSequence, charSequenceArr);
     }
 
     @Deprecated
     public static boolean containsAnyIgnoreCase(CharSequence charSequence, CharSequence... charSequenceArr) {
-        return Strings.f3986CI.containsAny(charSequence, charSequenceArr);
+        return Strings.CI.containsAny(charSequence, charSequenceArr);
     }
 
     @Deprecated
     public static boolean containsIgnoreCase(CharSequence charSequence, CharSequence charSequence2) {
-        return Strings.f3986CI.contains(charSequence, charSequence2);
+        return Strings.CI.contains(charSequence, charSequence2);
     }
 
     public static boolean containsNone(CharSequence charSequence, char... cArr) {
@@ -447,37 +443,37 @@ public class StringUtils {
 
     @Deprecated
     public static boolean endsWith(CharSequence charSequence, CharSequence charSequence2) {
-        return Strings.f3987CS.endsWith(charSequence, charSequence2);
+        return Strings.CS.endsWith(charSequence, charSequence2);
     }
 
     @Deprecated
     public static boolean endsWithAny(CharSequence charSequence, CharSequence... charSequenceArr) {
-        return Strings.f3987CS.endsWithAny(charSequence, charSequenceArr);
+        return Strings.CS.endsWithAny(charSequence, charSequenceArr);
     }
 
     @Deprecated
     public static boolean endsWithIgnoreCase(CharSequence charSequence, CharSequence charSequence2) {
-        return Strings.f3986CI.endsWith(charSequence, charSequence2);
+        return Strings.CI.endsWith(charSequence, charSequence2);
     }
 
     @Deprecated
     public static boolean equals(CharSequence charSequence, CharSequence charSequence2) {
-        return Strings.f3987CS.equals(charSequence, charSequence2);
+        return Strings.CS.equals(charSequence, charSequence2);
     }
 
     @Deprecated
     public static boolean equalsAny(CharSequence charSequence, CharSequence... charSequenceArr) {
-        return Strings.f3987CS.equalsAny(charSequence, charSequenceArr);
+        return Strings.CS.equalsAny(charSequence, charSequenceArr);
     }
 
     @Deprecated
     public static boolean equalsAnyIgnoreCase(CharSequence charSequence, CharSequence... charSequenceArr) {
-        return Strings.f3986CI.equalsAny(charSequence, charSequenceArr);
+        return Strings.CI.equalsAny(charSequence, charSequenceArr);
     }
 
     @Deprecated
     public static boolean equalsIgnoreCase(CharSequence charSequence, CharSequence charSequence2) {
-        return Strings.f3986CI.equals(charSequence, charSequence2);
+        return Strings.CI.equals(charSequence, charSequence2);
     }
 
     @SafeVarargs
@@ -551,7 +547,7 @@ public class StringUtils {
         }
         String lowerCase = charSequence.toString().toLowerCase(locale);
         String lowerCase2 = charSequence2.toString().toLowerCase(locale);
-        int i = Integer.MIN_VALUE;
+        int i = PKIFailureInfo.systemUnavail;
         int i2 = 0;
         int i3 = 0;
         for (int i4 = 0; i4 < lowerCase2.length(); i4++) {
@@ -588,8 +584,8 @@ public class StringUtils {
         }
         int[] iArrMatches = matches(charSequence, charSequence2);
         double d = iArrMatches[0];
-        if (d == AudioStats.AUDIO_AMPLITUDE_NONE) {
-            return AudioStats.AUDIO_AMPLITUDE_NONE;
+        if (d == 0.0d) {
+            return 0.0d;
         }
         double length = (((d / ((double) charSequence.length())) + (d / ((double) charSequence2.length()))) + ((d - ((double) iArrMatches[1])) / d)) / 3.0d;
         if (length >= 0.7d) {
@@ -726,12 +722,12 @@ public class StringUtils {
 
     @Deprecated
     public static int indexOf(CharSequence charSequence, CharSequence charSequence2) {
-        return Strings.f3987CS.indexOf(charSequence, charSequence2);
+        return Strings.CS.indexOf(charSequence, charSequence2);
     }
 
     @Deprecated
     public static int indexOf(CharSequence charSequence, CharSequence charSequence2, int i) {
-        return Strings.f3987CS.indexOf(charSequence, charSequence2, i);
+        return Strings.CS.indexOf(charSequence, charSequence2, i);
     }
 
     public static int indexOf(CharSequence charSequence, int i) {
@@ -876,12 +872,12 @@ public class StringUtils {
 
     @Deprecated
     public static int indexOfIgnoreCase(CharSequence charSequence, CharSequence charSequence2) {
-        return Strings.f3986CI.indexOf(charSequence, charSequence2);
+        return Strings.CI.indexOf(charSequence, charSequence2);
     }
 
     @Deprecated
     public static int indexOfIgnoreCase(CharSequence charSequence, CharSequence charSequence2, int i) {
-        return Strings.f3986CI.indexOf(charSequence, charSequence2, i);
+        return Strings.CI.indexOf(charSequence, charSequence2, i);
     }
 
     public static boolean isAllBlank(CharSequence... charSequenceArr) {
@@ -1274,14 +1270,14 @@ public class StringUtils {
         if (it == null) {
             return null;
         }
-        return !it.hasNext() ? "" : (String) org.apache.commons.lang3.stream.Streams.m1971of(it).collect(LangCollectors.joining(ObjectUtils.toString(String.valueOf(c)), "", "", new StringUtils$$ExternalSyntheticLambda1()));
+        return !it.hasNext() ? "" : (String) org.apache.commons.lang3.stream.Streams.of(it).collect(LangCollectors.joining(ObjectUtils.toString(String.valueOf(c)), "", "", new StringUtils$$ExternalSyntheticLambda1()));
     }
 
     public static String join(Iterator<?> it, String str) {
         if (it == null) {
             return null;
         }
-        return !it.hasNext() ? "" : (String) org.apache.commons.lang3.stream.Streams.m1971of(it).collect(LangCollectors.joining(ObjectUtils.toString(str), "", "", new StringUtils$$ExternalSyntheticLambda1()));
+        return !it.hasNext() ? "" : (String) org.apache.commons.lang3.stream.Streams.of(it).collect(LangCollectors.joining(ObjectUtils.toString(str), "", "", new StringUtils$$ExternalSyntheticLambda1()));
     }
 
     public static String join(List<?> list, char c, int i, int i2) {
@@ -1347,7 +1343,7 @@ public class StringUtils {
 
     public static String join(Object[] objArr, String str, int i, int i2) {
         if (objArr != null) {
-            return (String) org.apache.commons.lang3.stream.Streams.m1973of(objArr).skip(i).limit(Math.max(0, i2 - i)).collect(LangCollectors.joining(str, "", "", new StringUtils$$ExternalSyntheticLambda1()));
+            return (String) org.apache.commons.lang3.stream.Streams.of(objArr).skip(i).limit(Math.max(0, i2 - i)).collect(LangCollectors.joining(str, "", "", new StringUtils$$ExternalSyntheticLambda1()));
         }
         return null;
     }
@@ -1389,12 +1385,12 @@ public class StringUtils {
 
     @Deprecated
     public static int lastIndexOf(CharSequence charSequence, CharSequence charSequence2) {
-        return Strings.f3987CS.lastIndexOf(charSequence, charSequence2);
+        return Strings.CS.lastIndexOf(charSequence, charSequence2);
     }
 
     @Deprecated
     public static int lastIndexOf(CharSequence charSequence, CharSequence charSequence2, int i) {
-        return Strings.f3987CS.lastIndexOf(charSequence, charSequence2, i);
+        return Strings.CS.lastIndexOf(charSequence, charSequence2, i);
     }
 
     public static int lastIndexOf(CharSequence charSequence, int i) {
@@ -1426,12 +1422,12 @@ public class StringUtils {
 
     @Deprecated
     public static int lastIndexOfIgnoreCase(CharSequence charSequence, CharSequence charSequence2) {
-        return Strings.f3986CI.lastIndexOf(charSequence, charSequence2);
+        return Strings.CI.lastIndexOf(charSequence, charSequence2);
     }
 
     @Deprecated
     public static int lastIndexOfIgnoreCase(CharSequence charSequence, CharSequence charSequence2, int i) {
-        return Strings.f3986CI.lastIndexOf(charSequence, charSequence2, i);
+        return Strings.CI.lastIndexOf(charSequence, charSequence2, i);
     }
 
     public static int lastOrdinalIndexOf(CharSequence charSequence, CharSequence charSequence2, int i) {
@@ -1471,7 +1467,7 @@ public class StringUtils {
             return null;
         }
         if (isEmpty(str2)) {
-            str2 = " ";
+            str2 = SPACE;
         }
         int length = str2.length();
         int length2 = i - str.length();
@@ -1601,7 +1597,7 @@ public class StringUtils {
             char cCharAt = str.charAt(i3);
             if (Character.isWhitespace(cCharAt)) {
                 if (i2 == 0 && !z) {
-                    cArr[i] = " ".charAt(0);
+                    cArr[i] = SPACE.charAt(0);
                     i++;
                 }
                 i2++;
@@ -1682,12 +1678,12 @@ public class StringUtils {
 
     @Deprecated
     public static String prependIfMissing(String str, CharSequence charSequence, CharSequence... charSequenceArr) {
-        return Strings.f3987CS.prependIfMissing(str, charSequence, charSequenceArr);
+        return Strings.CS.prependIfMissing(str, charSequence, charSequenceArr);
     }
 
     @Deprecated
     public static String prependIfMissingIgnoreCase(String str, CharSequence charSequence, CharSequence... charSequenceArr) {
-        return Strings.f3986CI.prependIfMissing(str, charSequence, charSequenceArr);
+        return Strings.CI.prependIfMissing(str, charSequence, charSequenceArr);
     }
 
     public static String remove(String str, char c) {
@@ -1707,7 +1703,7 @@ public class StringUtils {
 
     @Deprecated
     public static String remove(String str, String str2) {
-        return Strings.f3987CS.remove(str, str2);
+        return Strings.CS.remove(str, str2);
     }
 
     @Deprecated
@@ -1717,12 +1713,12 @@ public class StringUtils {
 
     @Deprecated
     public static String removeEnd(String str, String str2) {
-        return Strings.f3987CS.removeEnd(str, str2);
+        return Strings.CS.removeEnd(str, str2);
     }
 
     @Deprecated
     public static String removeEndIgnoreCase(String str, String str2) {
-        return Strings.f3986CI.removeEnd(str, str2);
+        return Strings.CI.removeEnd(str, str2);
     }
 
     @Deprecated
@@ -1732,7 +1728,7 @@ public class StringUtils {
 
     @Deprecated
     public static String removeIgnoreCase(String str, String str2) {
-        return Strings.f3986CI.remove(str, str2);
+        return Strings.CI.remove(str, str2);
     }
 
     @Deprecated
@@ -1746,12 +1742,12 @@ public class StringUtils {
 
     @Deprecated
     public static String removeStart(String str, String str2) {
-        return Strings.f3987CS.removeStart(str, str2);
+        return Strings.CS.removeStart(str, str2);
     }
 
     @Deprecated
     public static String removeStartIgnoreCase(String str, String str2) {
-        return Strings.f3986CI.removeStart(str, str2);
+        return Strings.CI.removeStart(str, str2);
     }
 
     public static String repeat(char c, int i) {
@@ -1800,17 +1796,17 @@ public class StringUtils {
         if (str == null || str2 == null) {
             return repeat(str, i);
         }
-        return Strings.f3987CS.removeEnd(repeat(str + str2, i), str2);
+        return Strings.CS.removeEnd(repeat(str + str2, i), str2);
     }
 
     @Deprecated
     public static String replace(String str, String str2, String str3) {
-        return Strings.f3987CS.replace(str, str2, str3);
+        return Strings.CS.replace(str, str2, str3);
     }
 
     @Deprecated
     public static String replace(String str, String str2, String str3, int i) {
-        return Strings.f3987CS.replace(str, str2, str3, i);
+        return Strings.CS.replace(str, str2, str3, i);
     }
 
     @Deprecated
@@ -1933,22 +1929,22 @@ public class StringUtils {
 
     @Deprecated
     public static String replaceIgnoreCase(String str, String str2, String str3) {
-        return Strings.f3986CI.replace(str, str2, str3);
+        return Strings.CI.replace(str, str2, str3);
     }
 
     @Deprecated
     public static String replaceIgnoreCase(String str, String str2, String str3, int i) {
-        return Strings.f3986CI.replace(str, str2, str3, i);
+        return Strings.CI.replace(str, str2, str3, i);
     }
 
     @Deprecated
     public static String replaceOnce(String str, String str2, String str3) {
-        return Strings.f3987CS.replaceOnce(str, str2, str3);
+        return Strings.CS.replaceOnce(str, str2, str3);
     }
 
     @Deprecated
     public static String replaceOnceIgnoreCase(String str, String str2, String str3) {
-        return Strings.f3986CI.replaceOnce(str, str2, str3);
+        return Strings.CI.replaceOnce(str, str2, str3);
     }
 
     @Deprecated
@@ -2002,7 +1998,7 @@ public class StringUtils {
             return null;
         }
         if (isEmpty(str2)) {
-            str2 = " ";
+            str2 = SPACE;
         }
         int length = str2.length();
         int length2 = i - str.length();
@@ -2324,17 +2320,17 @@ public class StringUtils {
 
     @Deprecated
     public static boolean startsWith(CharSequence charSequence, CharSequence charSequence2) {
-        return Strings.f3987CS.startsWith(charSequence, charSequence2);
+        return Strings.CS.startsWith(charSequence, charSequence2);
     }
 
     @Deprecated
     public static boolean startsWithAny(CharSequence charSequence, CharSequence... charSequenceArr) {
-        return Strings.f3987CS.startsWithAny(charSequence, charSequenceArr);
+        return Strings.CS.startsWithAny(charSequence, charSequenceArr);
     }
 
     @Deprecated
     public static boolean startsWithIgnoreCase(CharSequence charSequence, CharSequence charSequence2) {
-        return Strings.f3986CI.startsWith(charSequence, charSequence2);
+        return Strings.CI.startsWith(charSequence, charSequence2);
     }
 
     public static String strip(String str) {
@@ -2686,7 +2682,7 @@ public class StringUtils {
         if (isEmpty(str) || isEmpty(str2) || str.length() < str2.length() * 2) {
             return str;
         }
-        Strings strings = Strings.f3987CS;
+        Strings strings = Strings.CS;
         return (strings.startsWith(str, str2) && strings.endsWith(str, str2)) ? str.substring(str2.length(), str.lastIndexOf(str2)) : str;
     }
 

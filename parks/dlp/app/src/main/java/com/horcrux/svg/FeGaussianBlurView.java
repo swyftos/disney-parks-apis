@@ -8,10 +8,9 @@ import android.renderscript.Element;
 import android.renderscript.RenderScript;
 import android.renderscript.ScriptIntrinsicBlur;
 import com.facebook.react.bridge.ReactContext;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.HashMap;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @SuppressLint({"ViewConstructor"})
 class FeGaussianBlurView extends FilterPrimitiveView {
     FilterProperties.EdgeMode mEdgeMode;
@@ -43,6 +42,7 @@ class FeGaussianBlurView extends FilterPrimitiveView {
         invalidate();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // com.horcrux.svg.FilterPrimitiveView
     public Bitmap applyFilter(HashMap<String, Bitmap> map, Bitmap bitmap) {
         return blur(getContext(), FilterPrimitiveView.getSource(map, bitmap, this.mIn1));
@@ -50,7 +50,7 @@ class FeGaussianBlurView extends FilterPrimitiveView {
 
     private Bitmap blur(Context context, Bitmap bitmap) {
         float fMax = Math.max(this.mStdDeviationX, this.mStdDeviationY) * 2.0f;
-        if (fMax <= BitmapDescriptorFactory.HUE_RED) {
+        if (fMax <= 0.0f) {
             return bitmap;
         }
         float fMin = Math.min(fMax, 25.0f);

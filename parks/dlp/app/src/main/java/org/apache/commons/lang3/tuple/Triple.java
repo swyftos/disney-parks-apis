@@ -4,7 +4,7 @@ import java.io.Serializable;
 import java.util.Objects;
 import org.apache.commons.lang3.builder.CompareToBuilder;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class Triple<L, M, R> implements Comparable<Triple<L, M, R>>, Serializable {
     public static final Triple<?, ?, ?>[] EMPTY_ARRAY = new Triple[0];
     private static final long serialVersionUID = 1;
@@ -20,9 +20,8 @@ public abstract class Triple<L, M, R> implements Comparable<Triple<L, M, R>>, Se
         return (Triple<L, M, R>[]) EMPTY_ARRAY;
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <L, M, R> Triple<L, M, R> m1984of(L l, M m, R r) {
-        return ImmutableTriple.m1978of((Object) l, (Object) m, (Object) r);
+    public static <L, M, R> Triple<L, M, R> of(L l, M m, R r) {
+        return ImmutableTriple.of((Object) l, (Object) m, (Object) r);
     }
 
     public static <L, M, R> Triple<L, M, R> ofNonNull(L l, M m, R r) {

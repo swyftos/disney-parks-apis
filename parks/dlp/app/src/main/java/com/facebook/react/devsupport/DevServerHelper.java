@@ -23,6 +23,7 @@ import com.facebook.react.packagerconnection.ReconnectingWebSocket;
 import com.facebook.react.packagerconnection.RequestHandler;
 import com.facebook.react.packagerconnection.Responder;
 import com.facebook.react.util.RNLog;
+import com.google.android.gms.location.DeviceOrientationRequest;
 import java.io.File;
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
@@ -42,7 +43,7 @@ import okhttp3.Response;
 import okio.Okio;
 import okio.Sink;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class DevServerHelper {
     private static final String DEBUGGER_MSG_DISABLE = "{ \"id\":1,\"method\":\"Debugger.disable\" }";
     private static final int HTTP_CONNECT_TIMEOUT_MS = 5000;
@@ -97,7 +98,7 @@ public class DevServerHelper {
         this.mPackagerConnectionSettings = packagerConnectionSettings;
         OkHttpClient.Builder builder = new OkHttpClient.Builder();
         TimeUnit timeUnit = TimeUnit.MILLISECONDS;
-        OkHttpClient okHttpClientBuild = builder.connectTimeout(5000L, timeUnit).readTimeout(0L, timeUnit).writeTimeout(0L, timeUnit).build();
+        OkHttpClient okHttpClientBuild = builder.connectTimeout(DeviceOrientationRequest.OUTPUT_PERIOD_FAST, timeUnit).readTimeout(0L, timeUnit).writeTimeout(0L, timeUnit).build();
         this.mClient = okHttpClientBuild;
         this.mBundleDownloader = new BundleDownloader(okHttpClientBuild);
         this.mPackagerStatusCheck = new PackagerStatusCheck(okHttpClientBuild);
@@ -107,7 +108,7 @@ public class DevServerHelper {
 
     public void openPackagerConnection(final String str, final PackagerCommandListener packagerCommandListener) {
         if (this.mPackagerClient != null) {
-            FLog.m1331w(ReactConstants.TAG, "Packager connection already open, nooping.");
+            FLog.w(ReactConstants.TAG, "Packager connection already open, nooping.");
         } else {
             new AsyncTask<Void, Void, Void>() { // from class: com.facebook.react.devsupport.DevServerHelper.1
                 /* JADX INFO: Access modifiers changed from: protected */
@@ -166,7 +167,7 @@ public class DevServerHelper {
 
     public void openInspectorConnection() {
         if (this.mInspectorPackagerConnection != null) {
-            FLog.m1331w(ReactConstants.TAG, "Inspector connection already open, nooping.");
+            FLog.w(ReactConstants.TAG, "Inspector connection already open, nooping.");
         } else {
             new AsyncTask<Void, Void, Void>() { // from class: com.facebook.react.devsupport.DevServerHelper.3
                 /* JADX INFO: Access modifiers changed from: protected */
@@ -297,7 +298,7 @@ public class DevServerHelper {
     public void isPackagerRunning(PackagerStatusCallback packagerStatusCallback) {
         String debugServerHost = this.mPackagerConnectionSettings.getDebugServerHost();
         if (debugServerHost == null) {
-            FLog.m1331w(ReactConstants.TAG, "No packager host configured.");
+            FLog.w(ReactConstants.TAG, "No packager host configured.");
             packagerStatusCallback.onPackagerStatusFetched(false);
         } else {
             this.mPackagerStatusCheck.run(debugServerHost, packagerStatusCallback);
@@ -322,7 +323,7 @@ public class DevServerHelper {
                 if (responseExecute.isSuccessful()) {
                     Sink sink = Okio.sink(file);
                     try {
-                        Okio.buffer(responseExecute.body().getSource()).readAll(sink);
+                        Okio.buffer(responseExecute.body().source()).readAll(sink);
                         if (sink != null) {
                             sink.close();
                         }
@@ -352,10 +353,10 @@ public class DevServerHelper {
                 throw th3;
             }
         } catch (Exception e) {
-            FLog.m1293e(ReactConstants.TAG, "Failed to fetch resource synchronously - resourcePath: \"%s\", outputFile: \"%s\"", str, file.getAbsolutePath(), e);
+            FLog.e(ReactConstants.TAG, "Failed to fetch resource synchronously - resourcePath: \"%s\", outputFile: \"%s\"", str, file.getAbsolutePath(), e);
             return null;
         }
-        FLog.m1293e(ReactConstants.TAG, "Failed to fetch resource synchronously - resourcePath: \"%s\", outputFile: \"%s\"", str, file.getAbsolutePath(), e);
+        FLog.e(ReactConstants.TAG, "Failed to fetch resource synchronously - resourcePath: \"%s\", outputFile: \"%s\"", str, file.getAbsolutePath(), e);
         return null;
     }
 
@@ -363,13 +364,11 @@ public class DevServerHelper {
         Request.Builder builderMethod = new Request.Builder().url(String.format(Locale.US, "http://%s/open-debugger?device=%s", this.mPackagerConnectionSettings.getDebugServerHost(), Uri.encode(getInspectorDeviceId()))).method("POST", RequestBody.create((MediaType) null, ""));
         OkHttp3.Request.Builder.build.Enter(builderMethod);
         this.mClient.newCall(builderMethod.build()).enqueue(new Callback() { // from class: com.facebook.react.devsupport.DevServerHelper.5
-            @Override // okhttp3.Callback
             public void onResponse(@NonNull Call call, @NonNull Response response) {
             }
 
-            @Override // okhttp3.Callback
             public void onFailure(@NonNull Call call, @NonNull IOException iOException) {
-                RNLog.m1400w(reactContext, str);
+                RNLog.w(reactContext, str);
             }
         });
     }

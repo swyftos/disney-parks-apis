@@ -4,11 +4,12 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.util.Log;
 import androidx.annotation.ChecksSdkIntAtLeast;
+import ch.qos.logback.classic.Level;
 import com.bumptech.glide.util.Util;
 import java.io.File;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class HardwareConfigState {
 
     @Deprecated
@@ -17,7 +18,7 @@ public final class HardwareConfigState {
     private int decodesSinceLastFdCheck;
     private boolean isFdSizeBelowHardwareLimit = true;
     private final AtomicBoolean isHardwareConfigAllowedByAppState = new AtomicBoolean(false);
-    private final int sdkBasedMaxFdCount = 20000;
+    private final int sdkBasedMaxFdCount = Level.INFO_INT;
     public static final boolean BLOCK_HARDWARE_BITMAPS_WHEN_GL_CONTEXT_MIGHT_NOT_BE_INITIALIZED = false;
 
     @ChecksSdkIntAtLeast(api = 28)

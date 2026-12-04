@@ -13,7 +13,7 @@ import com.google.mlkit.common.MlKitException;
 import java.util.concurrent.Callable;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @KeepForSdk
 public class MLTaskExecutor {
     private static final Object zza = new Object();
@@ -89,8 +89,7 @@ public class MLTaskExecutor {
     @NonNull
     @KeepForSdk
     public <ResultT> Task<ResultT> scheduleTaskCallable(@NonNull Callable<Task<ResultT>> callable) {
-        return (Task<ResultT>) scheduleCallable(callable).continueWithTask(zzaw.zza(), new Continuation() { // from class: com.google.mlkit.common.sdkinternal.zzg
-            @Override // com.google.android.gms.tasks.Continuation
+        return scheduleCallable(callable).continueWithTask(zzaw.zza(), new Continuation() { // from class: com.google.mlkit.common.sdkinternal.zzg
             public final Object then(Task task) {
                 return (Task) task.getResult();
             }

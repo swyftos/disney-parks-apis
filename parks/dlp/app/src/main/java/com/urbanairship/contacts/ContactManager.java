@@ -1,13 +1,7 @@
 package com.urbanairship.contacts;
 
 import androidx.annotation.OpenForTesting;
-import androidx.camera.video.AudioStats;
 import androidx.core.util.Predicate;
-import androidx.exifinterface.media.ExifInterface;
-import ch.qos.logback.core.CoreConstants;
-import com.facebook.imageutils.JfifUtil;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.tagcommander.lib.p193serverside.schemas.TCVideoEventPropertiesNames;
 import com.urbanairship.AirshipDispatchers;
 import com.urbanairship.PreferenceDataStore;
 import com.urbanairship.UALog;
@@ -32,6 +26,7 @@ import com.urbanairship.locale.LocaleManager;
 import com.urbanairship.util.CachedValue;
 import com.urbanairship.util.Clock;
 import com.urbanairship.util.SerialQueue;
+import expo.modules.interfaces.permissions.PermissionsResponse;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Iterator;
@@ -54,6 +49,7 @@ import kotlin.ULong;
 import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
 import kotlin.coroutines.Continuation;
+import kotlin.coroutines.CoroutineContext;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.Boxing;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
@@ -62,18 +58,20 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.IntCompanionObject;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Reflection;
 import kotlin.jvm.internal.SourceDebugExtension;
 import kotlin.reflect.KClass;
 import kotlinx.coroutines.BuildersKt;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.CoroutineDispatcher;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
+import kotlinx.coroutines.CoroutineStart;
 import kotlinx.coroutines.DelayKt;
 import kotlinx.coroutines.Job;
 import kotlinx.coroutines.SupervisorKt;
+import kotlinx.coroutines.channels.BufferOverflow;
 import kotlinx.coroutines.channels.Channel;
 import kotlinx.coroutines.channels.ChannelKt;
 import kotlinx.coroutines.flow.Flow;
@@ -85,8 +83,8 @@ import kotlinx.coroutines.flow.StateFlowKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000°\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0010\t\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0006\b\u0001\u0018\u0000 ¤\u00012\u00020\u0001:\u0006¤\u0001¥\u0001¦\u0001BI\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t\u0012\u0006\u0010\n\u001a\u00020\u000b\u0012\u0006\u0010\f\u001a\u00020\r\u0012\b\b\u0002\u0010\u000e\u001a\u00020\u000f\u0012\b\b\u0002\u0010\u0010\u001a\u00020\u0011¢\u0006\u0002\u0010\u0012J\u0015\u0010X\u001a\u00020Y2\u0006\u0010Z\u001a\u00020[H\u0000¢\u0006\u0002\b\\J\b\u0010]\u001a\u00020YH\u0002J(\u0010^\u001a\u00020Y2\u0006\u0010_\u001a\u00020\u00172\n\b\u0002\u0010`\u001a\u0004\u0018\u00010a2\n\b\u0002\u0010b\u001a\u0004\u0018\u00010cH\u0002J\u0012\u0010d\u001a\u00020Y2\b\b\u0002\u0010e\u001a\u00020fH\u0002J,\u0010g\u001a\u0002062\u001c\u0010Z\u001a\u0018\b\u0001\u0012\n\u0012\b\u0012\u0004\u0012\u0002060i\u0012\u0006\u0012\u0004\u0018\u00010j0hH\u0082@¢\u0006\u0002\u0010kJ\u0016\u0010l\u001a\u00020Y2\u0006\u0010m\u001a\u00020\u0017H\u0096@¢\u0006\u0002\u0010nJ$\u0010o\u001a\b\u0012\u0004\u0012\u00020\u00170p2\u0006\u0010q\u001a\u00020\u0017H\u0096@ø\u0001\u0000ø\u0001\u0001¢\u0006\u0004\br\u0010nJ\r\u0010s\u001a\u00020YH\u0000¢\u0006\u0002\btJ\u0010\u0010u\u001a\u00020v2\u0006\u0010_\u001a\u00020\u0017H\u0002J\u0010\u0010w\u001a\u0002062\u0006\u0010Z\u001a\u00020[H\u0002J\u0016\u0010x\u001a\u0002062\u0006\u0010Z\u001a\u00020yH\u0082@¢\u0006\u0002\u0010zJ\u0016\u0010{\u001a\u0002062\u0006\u0010Z\u001a\u00020|H\u0082@¢\u0006\u0002\u0010}J \u0010~\u001a\u0002062\u0006\u0010\u007f\u001a\u00020\u00172\u0007\u0010Z\u001a\u00030\u0080\u0001H\u0082@¢\u0006\u0003\u0010\u0081\u0001J\u0010\u0010\u0082\u0001\u001a\u000206H\u0086@¢\u0006\u0003\u0010\u0083\u0001J\u0018\u0010\u0084\u0001\u001a\u0002062\u0006\u0010Z\u001a\u00020[H\u0082@¢\u0006\u0003\u0010\u0085\u0001J\u0019\u0010\u0086\u0001\u001a\u0002062\u0007\u0010Z\u001a\u00030\u0087\u0001H\u0082@¢\u0006\u0003\u0010\u0088\u0001J\u0019\u0010\u0089\u0001\u001a\u0002062\u0007\u0010Z\u001a\u00030\u008a\u0001H\u0082@¢\u0006\u0003\u0010\u008b\u0001J\u0019\u0010\u008c\u0001\u001a\u0002062\u0007\u0010Z\u001a\u00030\u008d\u0001H\u0082@¢\u0006\u0003\u0010\u008e\u0001J\u0019\u0010\u008f\u0001\u001a\u0002062\u0007\u0010Z\u001a\u00030\u0090\u0001H\u0082@¢\u0006\u0003\u0010\u0091\u0001J\u0017\u0010\u0092\u0001\u001a\u0002062\u0006\u0010\u007f\u001a\u00020\u0017H\u0082@¢\u0006\u0002\u0010nJ\u0017\u0010\u0093\u0001\u001a\u0002062\u0006\u0010\u007f\u001a\u00020\u0017H\u0082@¢\u0006\u0002\u0010nJ\u0018\u0010\u0094\u0001\u001a\u0002062\u0006\u0010Z\u001a\u00020aH\u0082@¢\u0006\u0003\u0010\u0095\u0001J\f\u0010\u0096\u0001\u001a\u0005\u0018\u00010\u0097\u0001H\u0002J\u000f\u0010\u0098\u0001\u001a\u00020YH\u0000¢\u0006\u0003\b\u0099\u0001J\u001e\u0010\u009a\u0001\u001a\u00020\u00152\t\b\u0002\u0010\u009b\u0001\u001a\u00020KH\u0080@¢\u0006\u0006\b\u009c\u0001\u0010\u009d\u0001J\u000b\u0010\u009e\u0001\u001a\u0004\u0018\u00010\u0017H\u0002J&\u0010\u009f\u0001\u001a\u00020Y2\b\u0010 \u0001\u001a\u00030¡\u00012\b\u0010L\u001a\u0004\u0018\u00010\u00172\u0007\u0010¢\u0001\u001a\u000206H\u0002J\t\u0010£\u0001\u001a\u00020YH\u0002R\u0016\u0010\u0013\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00150\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\u0016\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00170\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0018\u001a\u0004\u0018\u00010\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010\u001a\u001a\n\u0012\u0004\u0012\u00020\u001c\u0018\u00010\u001bX\u0082\u000e¢\u0006\u0002\n\u0000R(\u0010\u001f\u001a\u0004\u0018\u00010\u001e2\b\u0010\u001d\u001a\u0004\u0018\u00010\u001e8B@BX\u0082\u000e¢\u0006\f\u001a\u0004\b \u0010!\"\u0004\b\"\u0010#R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010$\u001a\b\u0012\u0004\u0012\u00020&0%X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0017\u0010'\u001a\b\u0012\u0004\u0012\u00020)0(¢\u0006\b\n\u0000\u001a\u0004\b*\u0010+R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u0019\u0010,\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00150-¢\u0006\b\n\u0000\u001a\u0004\b.\u0010/R\u0016\u00100\u001a\u0004\u0018\u00010\u00158@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b1\u00102R\u0019\u00103\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00170-¢\u0006\b\n\u0000\u001a\u0004\b4\u0010/R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u00105\u001a\u0002068BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b7\u00108R\u000e\u00109\u001a\u00020:X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010;\u001a\u00020<X\u0082\u0004¢\u0006\u0002\n\u0000R$\u0010>\u001a\u0002062\u0006\u0010=\u001a\u000206@@X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b?\u00108\"\u0004\b@\u0010AR\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u0013\u0010B\u001a\u0004\u0018\u00010\u00178F¢\u0006\u0006\u001a\u0004\bC\u0010DR(\u0010E\u001a\u0004\u0018\u00010\u00192\b\u0010\u001d\u001a\u0004\u0018\u00010\u00198B@BX\u0082\u000e¢\u0006\f\u001a\u0004\bF\u0010G\"\u0004\bH\u0010IR\u000e\u0010J\u001a\u00020KX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010L\u001a\u0004\u0018\u00010\u00178@X\u0080\u0004¢\u0006\u0006\u001a\u0004\bM\u0010DR\u000e\u0010N\u001a\u00020<X\u0082\u0004¢\u0006\u0002\n\u0000R0\u0010O\u001a\b\u0012\u0004\u0012\u00020\u001c0\u001b2\f\u0010\u001d\u001a\b\u0012\u0004\u0012\u00020\u001c0\u001b8B@BX\u0082\u000e¢\u0006\f\u001a\u0004\bP\u0010Q\"\u0004\bR\u0010SR\u0016\u0010T\u001a\u0004\u0018\u00010\u00178BX\u0082\u0004¢\u0006\u0006\u001a\u0004\bU\u0010DR\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010V\u001a\u00020WX\u0082\u0004¢\u0006\u0002\n\u0000\u0082\u0002\u000b\n\u0002\b!\n\u0005\b¡\u001e0\u0001¨\u0006§\u0001"}, m1836d2 = {"Lcom/urbanairship/contacts/ContactManager;", "Lcom/urbanairship/http/AuthTokenProvider;", "preferenceDataStore", "Lcom/urbanairship/PreferenceDataStore;", TCVideoEventPropertiesNames.TCV_CHANNEL, "Lcom/urbanairship/channel/AirshipChannel;", "jobDispatcher", "Lcom/urbanairship/job/JobDispatcher;", "contactApiClient", "Lcom/urbanairship/contacts/ContactApiClient;", "localeManager", "Lcom/urbanairship/locale/LocaleManager;", "audienceOverridesProvider", "Lcom/urbanairship/audience/AudienceOverridesProvider;", "clock", "Lcom/urbanairship/util/Clock;", "dispatcher", "Lkotlinx/coroutines/CoroutineDispatcher;", "(Lcom/urbanairship/PreferenceDataStore;Lcom/urbanairship/channel/AirshipChannel;Lcom/urbanairship/job/JobDispatcher;Lcom/urbanairship/contacts/ContactApiClient;Lcom/urbanairship/locale/LocaleManager;Lcom/urbanairship/audience/AudienceOverridesProvider;Lcom/urbanairship/util/Clock;Lkotlinx/coroutines/CoroutineDispatcher;)V", "_contactIdUpdates", "Lkotlinx/coroutines/flow/MutableStateFlow;", "Lcom/urbanairship/contacts/ContactIdUpdate;", "_currentNamedUserIdUpdates", "", "_identity", "Lcom/urbanairship/contacts/ContactIdentity;", "_operations", "", "Lcom/urbanairship/contacts/ContactManager$OperationEntry;", "newValue", "Lcom/urbanairship/contacts/AnonContactData;", "anonData", "getAnonData", "()Lcom/urbanairship/contacts/AnonContactData;", "setAnonData", "(Lcom/urbanairship/contacts/AnonContactData;)V", "cachedAuthToken", "Lcom/urbanairship/util/CachedValue;", "Lcom/urbanairship/http/AuthToken;", "conflictEvents", "Lkotlinx/coroutines/channels/Channel;", "Lcom/urbanairship/contacts/ConflictEvent;", "getConflictEvents", "()Lkotlinx/coroutines/channels/Channel;", "contactIdUpdates", "Lkotlinx/coroutines/flow/StateFlow;", "getContactIdUpdates", "()Lkotlinx/coroutines/flow/StateFlow;", "currentContactIdUpdate", "getCurrentContactIdUpdate$urbanairship_core_release", "()Lcom/urbanairship/contacts/ContactIdUpdate;", "currentNamedUserIdUpdates", "getCurrentNamedUserIdUpdates", "hasAnonDate", "", "getHasAnonDate", "()Z", "identifyOperationQueue", "Lcom/urbanairship/util/SerialQueue;", "identityLock", "Ljava/util/concurrent/locks/ReentrantLock;", "value", "isEnabled", "isEnabled$urbanairship_core_release", "setEnabled$urbanairship_core_release", "(Z)V", "lastContactId", "getLastContactId", "()Ljava/lang/String;", "lastContactIdentity", "getLastContactIdentity", "()Lcom/urbanairship/contacts/ContactIdentity;", "setLastContactIdentity", "(Lcom/urbanairship/contacts/ContactIdentity;)V", "lastIdentifyTimeMs", "", "namedUserId", "getNamedUserId$urbanairship_core_release", "operationLock", "operations", "getOperations", "()Ljava/util/List;", "setOperations", "(Ljava/util/List;)V", "possiblyOrphanedContactId", "getPossiblyOrphanedContactId", "scope", "Lkotlinx/coroutines/CoroutineScope;", "addOperation", "", "operation", "Lcom/urbanairship/contacts/ContactOperation;", "addOperation$urbanairship_core_release", "clearSkippableOperations", "contactUpdated", "contactId", "updateOperation", "Lcom/urbanairship/contacts/ContactOperation$Update;", "channelUpdate", "Lcom/urbanairship/contacts/ContactChannelMutation;", "dispatchContactUpdateJob", "conflictStrategy", "", "doIdentify", "Lkotlin/Function1;", "Lkotlin/coroutines/Continuation;", "", "(Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "expireToken", "token", "(Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "fetchToken", "Lkotlin/Result;", "identifier", "fetchToken-gIAlu-s", "generateDefaultContactIdIfNotSet", "generateDefaultContactIdIfNotSet$urbanairship_core_release", "getPendingAudienceOverrides", "Lcom/urbanairship/audience/AudienceOverrides$Contact;", "isSkippable", "performAssociateChannel", "Lcom/urbanairship/contacts/ContactOperation$AssociateChannel;", "(Lcom/urbanairship/contacts/ContactOperation$AssociateChannel;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "performDisassociateChannel", "Lcom/urbanairship/contacts/ContactOperation$DisassociateChannel;", "(Lcom/urbanairship/contacts/ContactOperation$DisassociateChannel;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "performIdentify", "channelId", "Lcom/urbanairship/contacts/ContactOperation$Identify;", "(Ljava/lang/String;Lcom/urbanairship/contacts/ContactOperation$Identify;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "performNextOperation", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "performOperation", "(Lcom/urbanairship/contacts/ContactOperation;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "performRegisterEmail", "Lcom/urbanairship/contacts/ContactOperation$RegisterEmail;", "(Lcom/urbanairship/contacts/ContactOperation$RegisterEmail;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "performRegisterOpen", "Lcom/urbanairship/contacts/ContactOperation$RegisterOpen;", "(Lcom/urbanairship/contacts/ContactOperation$RegisterOpen;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "performRegisterSms", "Lcom/urbanairship/contacts/ContactOperation$RegisterSms;", "(Lcom/urbanairship/contacts/ContactOperation$RegisterSms;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "performResend", "Lcom/urbanairship/contacts/ContactOperation$Resend;", "(Lcom/urbanairship/contacts/ContactOperation$Resend;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "performReset", "performResolve", "performUpdate", "(Lcom/urbanairship/contacts/ContactOperation$Update;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "prepareNextOperationGroup", "Lcom/urbanairship/contacts/ContactManager$OperationGroup;", "resetIfNeeded", "resetIfNeeded$urbanairship_core_release", "stableContactIdUpdate", "minResolveDate", "stableContactIdUpdate$urbanairship_core_release", "(JLkotlin/coroutines/Continuation;)Ljava/lang/Object;", "tokenIfValid", "updateContactIdentity", "result", "Lcom/urbanairship/contacts/ContactApiClient$IdentityResult;", "isResolve", "yieldContactUpdates", "Companion", "OperationEntry", "OperationGroup", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u0000°\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0010\t\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0006\b\u0001\u0018\u0000 ¤\u00012\u00020\u0001:\u0006¤\u0001¥\u0001¦\u0001BI\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t\u0012\u0006\u0010\n\u001a\u00020\u000b\u0012\u0006\u0010\f\u001a\u00020\r\u0012\b\b\u0002\u0010\u000e\u001a\u00020\u000f\u0012\b\b\u0002\u0010\u0010\u001a\u00020\u0011¢\u0006\u0002\u0010\u0012J\u0015\u0010X\u001a\u00020Y2\u0006\u0010Z\u001a\u00020[H\u0000¢\u0006\u0002\b\\J\b\u0010]\u001a\u00020YH\u0002J(\u0010^\u001a\u00020Y2\u0006\u0010_\u001a\u00020\u00172\n\b\u0002\u0010`\u001a\u0004\u0018\u00010a2\n\b\u0002\u0010b\u001a\u0004\u0018\u00010cH\u0002J\u0012\u0010d\u001a\u00020Y2\b\b\u0002\u0010e\u001a\u00020fH\u0002J,\u0010g\u001a\u0002062\u001c\u0010Z\u001a\u0018\b\u0001\u0012\n\u0012\b\u0012\u0004\u0012\u0002060i\u0012\u0006\u0012\u0004\u0018\u00010j0hH\u0082@¢\u0006\u0002\u0010kJ\u0016\u0010l\u001a\u00020Y2\u0006\u0010m\u001a\u00020\u0017H\u0096@¢\u0006\u0002\u0010nJ$\u0010o\u001a\b\u0012\u0004\u0012\u00020\u00170p2\u0006\u0010q\u001a\u00020\u0017H\u0096@ø\u0001\u0000ø\u0001\u0001¢\u0006\u0004\br\u0010nJ\r\u0010s\u001a\u00020YH\u0000¢\u0006\u0002\btJ\u0010\u0010u\u001a\u00020v2\u0006\u0010_\u001a\u00020\u0017H\u0002J\u0010\u0010w\u001a\u0002062\u0006\u0010Z\u001a\u00020[H\u0002J\u0016\u0010x\u001a\u0002062\u0006\u0010Z\u001a\u00020yH\u0082@¢\u0006\u0002\u0010zJ\u0016\u0010{\u001a\u0002062\u0006\u0010Z\u001a\u00020|H\u0082@¢\u0006\u0002\u0010}J \u0010~\u001a\u0002062\u0006\u0010\u007f\u001a\u00020\u00172\u0007\u0010Z\u001a\u00030\u0080\u0001H\u0082@¢\u0006\u0003\u0010\u0081\u0001J\u0010\u0010\u0082\u0001\u001a\u000206H\u0086@¢\u0006\u0003\u0010\u0083\u0001J\u0018\u0010\u0084\u0001\u001a\u0002062\u0006\u0010Z\u001a\u00020[H\u0082@¢\u0006\u0003\u0010\u0085\u0001J\u0019\u0010\u0086\u0001\u001a\u0002062\u0007\u0010Z\u001a\u00030\u0087\u0001H\u0082@¢\u0006\u0003\u0010\u0088\u0001J\u0019\u0010\u0089\u0001\u001a\u0002062\u0007\u0010Z\u001a\u00030\u008a\u0001H\u0082@¢\u0006\u0003\u0010\u008b\u0001J\u0019\u0010\u008c\u0001\u001a\u0002062\u0007\u0010Z\u001a\u00030\u008d\u0001H\u0082@¢\u0006\u0003\u0010\u008e\u0001J\u0019\u0010\u008f\u0001\u001a\u0002062\u0007\u0010Z\u001a\u00030\u0090\u0001H\u0082@¢\u0006\u0003\u0010\u0091\u0001J\u0017\u0010\u0092\u0001\u001a\u0002062\u0006\u0010\u007f\u001a\u00020\u0017H\u0082@¢\u0006\u0002\u0010nJ\u0017\u0010\u0093\u0001\u001a\u0002062\u0006\u0010\u007f\u001a\u00020\u0017H\u0082@¢\u0006\u0002\u0010nJ\u0018\u0010\u0094\u0001\u001a\u0002062\u0006\u0010Z\u001a\u00020aH\u0082@¢\u0006\u0003\u0010\u0095\u0001J\f\u0010\u0096\u0001\u001a\u0005\u0018\u00010\u0097\u0001H\u0002J\u000f\u0010\u0098\u0001\u001a\u00020YH\u0000¢\u0006\u0003\b\u0099\u0001J\u001e\u0010\u009a\u0001\u001a\u00020\u00152\t\b\u0002\u0010\u009b\u0001\u001a\u00020KH\u0080@¢\u0006\u0006\b\u009c\u0001\u0010\u009d\u0001J\u000b\u0010\u009e\u0001\u001a\u0004\u0018\u00010\u0017H\u0002J&\u0010\u009f\u0001\u001a\u00020Y2\b\u0010 \u0001\u001a\u00030¡\u00012\b\u0010L\u001a\u0004\u0018\u00010\u00172\u0007\u0010¢\u0001\u001a\u000206H\u0002J\t\u0010£\u0001\u001a\u00020YH\u0002R\u0016\u0010\u0013\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00150\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\u0016\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00170\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0018\u001a\u0004\u0018\u00010\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010\u001a\u001a\n\u0012\u0004\u0012\u00020\u001c\u0018\u00010\u001bX\u0082\u000e¢\u0006\u0002\n\u0000R(\u0010\u001f\u001a\u0004\u0018\u00010\u001e2\b\u0010\u001d\u001a\u0004\u0018\u00010\u001e8B@BX\u0082\u000e¢\u0006\f\u001a\u0004\b \u0010!\"\u0004\b\"\u0010#R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010$\u001a\b\u0012\u0004\u0012\u00020&0%X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0017\u0010'\u001a\b\u0012\u0004\u0012\u00020)0(¢\u0006\b\n\u0000\u001a\u0004\b*\u0010+R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u0019\u0010,\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00150-¢\u0006\b\n\u0000\u001a\u0004\b.\u0010/R\u0016\u00100\u001a\u0004\u0018\u00010\u00158@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b1\u00102R\u0019\u00103\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00170-¢\u0006\b\n\u0000\u001a\u0004\b4\u0010/R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u00105\u001a\u0002068BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b7\u00108R\u000e\u00109\u001a\u00020:X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010;\u001a\u00020<X\u0082\u0004¢\u0006\u0002\n\u0000R$\u0010>\u001a\u0002062\u0006\u0010=\u001a\u000206@@X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b?\u00108\"\u0004\b@\u0010AR\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u0013\u0010B\u001a\u0004\u0018\u00010\u00178F¢\u0006\u0006\u001a\u0004\bC\u0010DR(\u0010E\u001a\u0004\u0018\u00010\u00192\b\u0010\u001d\u001a\u0004\u0018\u00010\u00198B@BX\u0082\u000e¢\u0006\f\u001a\u0004\bF\u0010G\"\u0004\bH\u0010IR\u000e\u0010J\u001a\u00020KX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010L\u001a\u0004\u0018\u00010\u00178@X\u0080\u0004¢\u0006\u0006\u001a\u0004\bM\u0010DR\u000e\u0010N\u001a\u00020<X\u0082\u0004¢\u0006\u0002\n\u0000R0\u0010O\u001a\b\u0012\u0004\u0012\u00020\u001c0\u001b2\f\u0010\u001d\u001a\b\u0012\u0004\u0012\u00020\u001c0\u001b8B@BX\u0082\u000e¢\u0006\f\u001a\u0004\bP\u0010Q\"\u0004\bR\u0010SR\u0016\u0010T\u001a\u0004\u0018\u00010\u00178BX\u0082\u0004¢\u0006\u0006\u001a\u0004\bU\u0010DR\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010V\u001a\u00020WX\u0082\u0004¢\u0006\u0002\n\u0000\u0082\u0002\u000b\n\u0002\b!\n\u0005\b¡\u001e0\u0001¨\u0006§\u0001"}, d2 = {"Lcom/urbanairship/contacts/ContactManager;", "Lcom/urbanairship/http/AuthTokenProvider;", "preferenceDataStore", "Lcom/urbanairship/PreferenceDataStore;", "channel", "Lcom/urbanairship/channel/AirshipChannel;", "jobDispatcher", "Lcom/urbanairship/job/JobDispatcher;", "contactApiClient", "Lcom/urbanairship/contacts/ContactApiClient;", "localeManager", "Lcom/urbanairship/locale/LocaleManager;", "audienceOverridesProvider", "Lcom/urbanairship/audience/AudienceOverridesProvider;", "clock", "Lcom/urbanairship/util/Clock;", "dispatcher", "Lkotlinx/coroutines/CoroutineDispatcher;", "(Lcom/urbanairship/PreferenceDataStore;Lcom/urbanairship/channel/AirshipChannel;Lcom/urbanairship/job/JobDispatcher;Lcom/urbanairship/contacts/ContactApiClient;Lcom/urbanairship/locale/LocaleManager;Lcom/urbanairship/audience/AudienceOverridesProvider;Lcom/urbanairship/util/Clock;Lkotlinx/coroutines/CoroutineDispatcher;)V", "_contactIdUpdates", "Lkotlinx/coroutines/flow/MutableStateFlow;", "Lcom/urbanairship/contacts/ContactIdUpdate;", "_currentNamedUserIdUpdates", "", "_identity", "Lcom/urbanairship/contacts/ContactIdentity;", "_operations", "", "Lcom/urbanairship/contacts/ContactManager$OperationEntry;", "newValue", "Lcom/urbanairship/contacts/AnonContactData;", "anonData", "getAnonData", "()Lcom/urbanairship/contacts/AnonContactData;", "setAnonData", "(Lcom/urbanairship/contacts/AnonContactData;)V", "cachedAuthToken", "Lcom/urbanairship/util/CachedValue;", "Lcom/urbanairship/http/AuthToken;", "conflictEvents", "Lkotlinx/coroutines/channels/Channel;", "Lcom/urbanairship/contacts/ConflictEvent;", "getConflictEvents", "()Lkotlinx/coroutines/channels/Channel;", "contactIdUpdates", "Lkotlinx/coroutines/flow/StateFlow;", "getContactIdUpdates", "()Lkotlinx/coroutines/flow/StateFlow;", "currentContactIdUpdate", "getCurrentContactIdUpdate$urbanairship_core_release", "()Lcom/urbanairship/contacts/ContactIdUpdate;", "currentNamedUserIdUpdates", "getCurrentNamedUserIdUpdates", "hasAnonDate", "", "getHasAnonDate", "()Z", "identifyOperationQueue", "Lcom/urbanairship/util/SerialQueue;", "identityLock", "Ljava/util/concurrent/locks/ReentrantLock;", "value", "isEnabled", "isEnabled$urbanairship_core_release", "setEnabled$urbanairship_core_release", "(Z)V", "lastContactId", "getLastContactId", "()Ljava/lang/String;", "lastContactIdentity", "getLastContactIdentity", "()Lcom/urbanairship/contacts/ContactIdentity;", "setLastContactIdentity", "(Lcom/urbanairship/contacts/ContactIdentity;)V", "lastIdentifyTimeMs", "", "namedUserId", "getNamedUserId$urbanairship_core_release", "operationLock", "operations", "getOperations", "()Ljava/util/List;", "setOperations", "(Ljava/util/List;)V", "possiblyOrphanedContactId", "getPossiblyOrphanedContactId", PermissionsResponse.SCOPE_KEY, "Lkotlinx/coroutines/CoroutineScope;", "addOperation", "", "operation", "Lcom/urbanairship/contacts/ContactOperation;", "addOperation$urbanairship_core_release", "clearSkippableOperations", "contactUpdated", "contactId", "updateOperation", "Lcom/urbanairship/contacts/ContactOperation$Update;", "channelUpdate", "Lcom/urbanairship/contacts/ContactChannelMutation;", "dispatchContactUpdateJob", "conflictStrategy", "", "doIdentify", "Lkotlin/Function1;", "Lkotlin/coroutines/Continuation;", "", "(Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "expireToken", "token", "(Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "fetchToken", "Lkotlin/Result;", "identifier", "fetchToken-gIAlu-s", "generateDefaultContactIdIfNotSet", "generateDefaultContactIdIfNotSet$urbanairship_core_release", "getPendingAudienceOverrides", "Lcom/urbanairship/audience/AudienceOverrides$Contact;", "isSkippable", "performAssociateChannel", "Lcom/urbanairship/contacts/ContactOperation$AssociateChannel;", "(Lcom/urbanairship/contacts/ContactOperation$AssociateChannel;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "performDisassociateChannel", "Lcom/urbanairship/contacts/ContactOperation$DisassociateChannel;", "(Lcom/urbanairship/contacts/ContactOperation$DisassociateChannel;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "performIdentify", "channelId", "Lcom/urbanairship/contacts/ContactOperation$Identify;", "(Ljava/lang/String;Lcom/urbanairship/contacts/ContactOperation$Identify;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "performNextOperation", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "performOperation", "(Lcom/urbanairship/contacts/ContactOperation;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "performRegisterEmail", "Lcom/urbanairship/contacts/ContactOperation$RegisterEmail;", "(Lcom/urbanairship/contacts/ContactOperation$RegisterEmail;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "performRegisterOpen", "Lcom/urbanairship/contacts/ContactOperation$RegisterOpen;", "(Lcom/urbanairship/contacts/ContactOperation$RegisterOpen;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "performRegisterSms", "Lcom/urbanairship/contacts/ContactOperation$RegisterSms;", "(Lcom/urbanairship/contacts/ContactOperation$RegisterSms;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "performResend", "Lcom/urbanairship/contacts/ContactOperation$Resend;", "(Lcom/urbanairship/contacts/ContactOperation$Resend;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "performReset", "performResolve", "performUpdate", "(Lcom/urbanairship/contacts/ContactOperation$Update;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "prepareNextOperationGroup", "Lcom/urbanairship/contacts/ContactManager$OperationGroup;", "resetIfNeeded", "resetIfNeeded$urbanairship_core_release", "stableContactIdUpdate", "minResolveDate", "stableContactIdUpdate$urbanairship_core_release", "(JLkotlin/coroutines/Continuation;)Ljava/lang/Object;", "tokenIfValid", "updateContactIdentity", "result", "Lcom/urbanairship/contacts/ContactApiClient$IdentityResult;", "isResolve", "yieldContactUpdates", "Companion", "OperationEntry", "OperationGroup", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 @OpenForTesting
 @SourceDebugExtension({"SMAP\nContactManager.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ContactManager.kt\ncom/urbanairship/contacts/ContactManager\n+ 2 JsonExtensions.kt\ncom/urbanairship/json/JsonExtensionsKt\n+ 3 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n+ 4 Transform.kt\nkotlinx/coroutines/flow/FlowKt__TransformKt\n+ 5 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt\n+ 6 SafeCollector.common.kt\nkotlinx/coroutines/flow/internal/SafeCollector_commonKt\n+ 7 StateFlow.kt\nkotlinx/coroutines/flow/StateFlowKt\n+ 8 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 9 _Maps.kt\nkotlin/collections/MapsKt___MapsKt\n+ 10 Maps.kt\nkotlin/collections/MapsKt__MapsKt\n*L\n1#1,1014:1\n19#2,2:1015\n21#2,5:1021\n18#2,3:1030\n21#2,5:1037\n18#2,8:1042\n18#2,8:1050\n1549#3:1017\n1620#3,3:1018\n1549#3:1026\n1620#3,3:1027\n1549#3:1033\n1620#3,3:1034\n288#3,2:1058\n288#3,2:1060\n288#3,2:1077\n1549#3:1079\n1620#3,3:1080\n766#3:1084\n857#3,2:1085\n1549#3:1087\n1620#3,3:1088\n766#3:1091\n857#3,2:1092\n1855#3,2:1112\n1855#3,2:1114\n1855#3,2:1116\n60#4:1062\n63#4:1066\n50#5:1063\n55#5:1065\n106#6:1064\n230#7,5:1067\n230#7,5:1072\n1#8:1083\n215#9:1094\n216#9:1102\n215#9:1103\n216#9:1111\n372#10,7:1095\n372#10,7:1104\n*S KotlinDebug\n*F\n+ 1 ContactManager.kt\ncom/urbanairship/contacts/ContactManager\n*L\n192#1:1015,2\n192#1:1021,5\n91#1:1030,3\n91#1:1037,5\n112#1:1042,8\n123#1:1050,8\n192#1:1017\n192#1:1018,3\n193#1:1026\n193#1:1027,3\n92#1:1033\n92#1:1034,3\n146#1:1058,2\n171#1:1060,2\n354#1:1077,2\n364#1:1079\n364#1:1080,3\n531#1:1084\n531#1:1085,2\n882#1:1087\n882#1:1088,3\n900#1:1091\n900#1:1092,2\n947#1:1112,2\n955#1:1114,2\n959#1:1116,2\n223#1:1062\n223#1:1066\n223#1:1063\n223#1:1065\n223#1:1064\n293#1:1067,5\n294#1:1072,5\n935#1:1094\n935#1:1102\n941#1:1103\n941#1:1111\n936#1:1095,7\n942#1:1104,7\n*E\n"})
 public final class ContactManager implements AuthTokenProvider {
@@ -119,138 +117,138 @@ public final class ContactManager implements AuthTokenProvider {
     private final PreferenceDataStore preferenceDataStore;
     private final CoroutineScope scope;
 
-    /* JADX INFO: renamed from: com.urbanairship.contacts.ContactManager$performAssociateChannel$1 */
-    static final class C52421 extends ContinuationImpl {
+    /* JADX INFO: renamed from: com.urbanairship.contacts.ContactManager$performAssociateChannel$1, reason: invalid class name */
+    static final class AnonymousClass1 extends ContinuationImpl {
         Object L$0;
         Object L$1;
         Object L$2;
         int label;
         /* synthetic */ Object result;
 
-        C52421(Continuation continuation) {
+        AnonymousClass1(Continuation continuation) {
             super(continuation);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             this.result = obj;
-            this.label |= Integer.MIN_VALUE;
+            this.label |= IntCompanionObject.MIN_VALUE;
             return ContactManager.this.performAssociateChannel(null, this);
         }
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.contacts.ContactManager$performDisassociateChannel$1 */
-    static final class C52431 extends ContinuationImpl {
+    /* JADX INFO: renamed from: com.urbanairship.contacts.ContactManager$performDisassociateChannel$1, reason: invalid class name and case insensitive filesystem */
+    static final class C04401 extends ContinuationImpl {
         Object L$0;
         Object L$1;
         Object L$2;
         int label;
         /* synthetic */ Object result;
 
-        C52431(Continuation continuation) {
+        C04401(Continuation continuation) {
             super(continuation);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             this.result = obj;
-            this.label |= Integer.MIN_VALUE;
+            this.label |= IntCompanionObject.MIN_VALUE;
             return ContactManager.this.performDisassociateChannel(null, this);
         }
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.contacts.ContactManager$performRegisterEmail$1 */
-    static final class C52461 extends ContinuationImpl {
+    /* JADX INFO: renamed from: com.urbanairship.contacts.ContactManager$performRegisterEmail$1, reason: invalid class name and case insensitive filesystem */
+    static final class C04431 extends ContinuationImpl {
         Object L$0;
         Object L$1;
         Object L$2;
         int label;
         /* synthetic */ Object result;
 
-        C52461(Continuation continuation) {
+        C04431(Continuation continuation) {
             super(continuation);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             this.result = obj;
-            this.label |= Integer.MIN_VALUE;
+            this.label |= IntCompanionObject.MIN_VALUE;
             return ContactManager.this.performRegisterEmail(null, this);
         }
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.contacts.ContactManager$performRegisterOpen$1 */
-    static final class C52471 extends ContinuationImpl {
+    /* JADX INFO: renamed from: com.urbanairship.contacts.ContactManager$performRegisterOpen$1, reason: invalid class name and case insensitive filesystem */
+    static final class C04441 extends ContinuationImpl {
         Object L$0;
         Object L$1;
         int label;
         /* synthetic */ Object result;
 
-        C52471(Continuation continuation) {
+        C04441(Continuation continuation) {
             super(continuation);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             this.result = obj;
-            this.label |= Integer.MIN_VALUE;
+            this.label |= IntCompanionObject.MIN_VALUE;
             return ContactManager.this.performRegisterOpen(null, this);
         }
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.contacts.ContactManager$performRegisterSms$1 */
-    static final class C52481 extends ContinuationImpl {
+    /* JADX INFO: renamed from: com.urbanairship.contacts.ContactManager$performRegisterSms$1, reason: invalid class name and case insensitive filesystem */
+    static final class C04451 extends ContinuationImpl {
         Object L$0;
         Object L$1;
         Object L$2;
         int label;
         /* synthetic */ Object result;
 
-        C52481(Continuation continuation) {
+        C04451(Continuation continuation) {
             super(continuation);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             this.result = obj;
-            this.label |= Integer.MIN_VALUE;
+            this.label |= IntCompanionObject.MIN_VALUE;
             return ContactManager.this.performRegisterSms(null, this);
         }
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.contacts.ContactManager$performResend$1 */
-    static final class C52491 extends ContinuationImpl {
+    /* JADX INFO: renamed from: com.urbanairship.contacts.ContactManager$performResend$1, reason: invalid class name and case insensitive filesystem */
+    static final class C04461 extends ContinuationImpl {
         int label;
         /* synthetic */ Object result;
 
-        C52491(Continuation continuation) {
+        C04461(Continuation continuation) {
             super(continuation);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             this.result = obj;
-            this.label |= Integer.MIN_VALUE;
+            this.label |= IntCompanionObject.MIN_VALUE;
             return ContactManager.this.performResend(null, this);
         }
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.contacts.ContactManager$performUpdate$1 */
-    static final class C52521 extends ContinuationImpl {
+    /* JADX INFO: renamed from: com.urbanairship.contacts.ContactManager$performUpdate$1, reason: invalid class name and case insensitive filesystem */
+    static final class C04491 extends ContinuationImpl {
         Object L$0;
         Object L$1;
         Object L$2;
         int label;
         /* synthetic */ Object result;
 
-        C52521(Continuation continuation) {
+        C04491(Continuation continuation) {
             super(continuation);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             this.result = obj;
-            this.label |= Integer.MIN_VALUE;
+            this.label |= IntCompanionObject.MIN_VALUE;
             return ContactManager.this.performUpdate(null, this);
         }
     }
@@ -277,13 +275,13 @@ public final class ContactManager implements AuthTokenProvider {
         this.identifyOperationQueue = new SerialQueue();
         this.operationLock = new ReentrantLock();
         this.identityLock = new ReentrantLock();
-        MutableStateFlow MutableStateFlow = StateFlowKt.MutableStateFlow(null);
+        MutableStateFlow MutableStateFlow = StateFlowKt.MutableStateFlow((Object) null);
         this._contactIdUpdates = MutableStateFlow;
         this.contactIdUpdates = FlowKt.asStateFlow(MutableStateFlow);
-        MutableStateFlow MutableStateFlow2 = StateFlowKt.MutableStateFlow(null);
+        MutableStateFlow MutableStateFlow2 = StateFlowKt.MutableStateFlow((Object) null);
         this._currentNamedUserIdUpdates = MutableStateFlow2;
         this.currentNamedUserIdUpdates = FlowKt.asStateFlow(MutableStateFlow2);
-        this.conflictEvents = ChannelKt.Channel$default(Integer.MAX_VALUE, null, null, 6, null);
+        this.conflictEvents = ChannelKt.Channel$default(IntCompanionObject.MAX_VALUE, (BufferOverflow) null, (Function1) null, 6, (Object) null);
         this.cachedAuthToken = new CachedValue();
         JsonValue jsonValueOptJsonValue = preferenceDataStore.optJsonValue("com.urbanairship.contacts.OPERATIONS");
         if (jsonValueOptJsonValue != null) {
@@ -298,7 +296,7 @@ public final class ContactManager implements AuthTokenProvider {
                         arrayList.add(companion.fromJson(jsonValue));
                     }
                 } catch (JsonException e) {
-                    UALog.m1744e("Failed to parse json", e);
+                    UALog.e("Failed to parse json", new Object[]{e});
                     arrayList = null;
                 }
                 if (arrayList != null) {
@@ -323,11 +321,11 @@ public final class ContactManager implements AuthTokenProvider {
                 return ContactManager.this.getPendingAudienceOverrides(it2);
             }
         });
-        this.audienceOverridesProvider.setStableContactIdDelegate$urbanairship_core_release(new C52373(null));
+        this.audienceOverridesProvider.setStableContactIdDelegate$urbanairship_core_release(new AnonymousClass3(null));
         this.jobDispatcher.setRateLimit(IDENTITY_RATE_LIMIT, 1, 5L, TimeUnit.SECONDS);
         this.jobDispatcher.setRateLimit(UPDATE_RATE_LIMIT, 1, 500L, TimeUnit.MILLISECONDS);
         yieldContactUpdates();
-        BuildersKt__Builders_commonKt.launch$default(this.scope, null, null, new C52384(null), 3, null);
+        BuildersKt.launch$default(this.scope, (CoroutineContext) null, (CoroutineStart) null, new AnonymousClass4(null), 3, (Object) null);
     }
 
     /* JADX WARN: Illegal instructions before constructor call */
@@ -561,22 +559,22 @@ public final class ContactManager implements AuthTokenProvider {
         return null;
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.contacts.ContactManager$3 */
-    static final class C52373 extends SuspendLambda implements Function1 {
+    /* JADX INFO: renamed from: com.urbanairship.contacts.ContactManager$3, reason: invalid class name */
+    static final class AnonymousClass3 extends SuspendLambda implements Function1 {
         int label;
 
-        C52373(Continuation continuation) {
+        AnonymousClass3(Continuation continuation) {
             super(1, continuation);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Continuation continuation) {
-            return ContactManager.this.new C52373(continuation);
+            return ContactManager.this.new AnonymousClass3(continuation);
         }
 
         @Override // kotlin.jvm.functions.Function1
         public final Object invoke(Continuation continuation) {
-            return ((C52373) create(continuation)).invokeSuspend(Unit.INSTANCE);
+            return ((AnonymousClass3) create(continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
@@ -601,22 +599,22 @@ public final class ContactManager implements AuthTokenProvider {
         }
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.contacts.ContactManager$4 */
-    static final class C52384 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: com.urbanairship.contacts.ContactManager$4, reason: invalid class name */
+    static final class AnonymousClass4 extends SuspendLambda implements Function2 {
         int label;
 
-        C52384(Continuation continuation) {
+        AnonymousClass4(Continuation continuation) {
             super(2, continuation);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            return ContactManager.this.new C52384(continuation);
+            return ContactManager.this.new AnonymousClass4(continuation);
         }
 
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-            return ((C52384) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return ((AnonymousClass4) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
@@ -628,23 +626,22 @@ public final class ContactManager implements AuthTokenProvider {
                 final String id = ContactManager.this.channel.getId();
                 final StateFlow<String> channelIdFlow = ContactManager.this.channel.getChannelIdFlow();
                 Flow<String> flow = new Flow<String>() { // from class: com.urbanairship.contacts.ContactManager$4$invokeSuspend$$inlined$filter$1
-                    @Override // kotlinx.coroutines.flow.Flow
                     @Nullable
-                    public Object collect(@NotNull FlowCollector<? super String> flowCollector, @NotNull Continuation continuation) {
-                        Object objCollect = channelIdFlow.collect(new C52392(flowCollector, id), continuation);
+                    public Object collect(@NotNull FlowCollector flowCollector, @NotNull Continuation continuation) {
+                        Object objCollect = channelIdFlow.collect(new AnonymousClass2(flowCollector, id), continuation);
                         return objCollect == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objCollect : Unit.INSTANCE;
                     }
 
-                    /* JADX INFO: renamed from: com.urbanairship.contacts.ContactManager$4$invokeSuspend$$inlined$filter$1$2 */
-                    @Metadata(m1835d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\b"}, m1836d2 = {"<anonymous>", "", ExifInterface.GPS_DIRECTION_TRUE, "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$filter$$inlined$unsafeTransform$1$2"}, m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+                    /* JADX INFO: renamed from: com.urbanairship.contacts.ContactManager$4$invokeSuspend$$inlined$filter$1$2, reason: invalid class name */
+                    @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\b"}, d2 = {"<anonymous>", "", "T", "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$filter$$inlined$unsafeTransform$1$2"}, k = 3, mv = {1, 9, 0}, xi = 48)
                     @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1\n+ 2 Transform.kt\nkotlinx/coroutines/flow/FlowKt__TransformKt\n+ 3 ContactManager.kt\ncom/urbanairship/contacts/ContactManager$4\n*L\n1#1,222:1\n22#2:223\n23#2:225\n216#3:224\n*E\n"})
-                    public static final class C52392<T> implements FlowCollector {
+                    public static final class AnonymousClass2<T> implements FlowCollector {
                         final /* synthetic */ String $startingChannelId$inlined;
                         final /* synthetic */ FlowCollector $this_unsafeFlow;
 
                         /* JADX INFO: renamed from: com.urbanairship.contacts.ContactManager$4$invokeSuspend$$inlined$filter$1$2$1, reason: invalid class name */
-                        @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
-                        @DebugMetadata(m1844c = "com.urbanairship.contacts.ContactManager$4$invokeSuspend$$inlined$filter$1$2", m1845f = "ContactManager.kt", m1846i = {}, m1847l = {223}, m1848m = "emit", m1849n = {}, m1850s = {})
+                        @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
+                        @DebugMetadata(c = "com.urbanairship.contacts.ContactManager$4$invokeSuspend$$inlined$filter$1$2", f = "ContactManager.kt", i = {}, l = {223}, m = "emit", n = {}, s = {})
                         @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1$emit$1\n*L\n1#1,222:1\n*E\n"})
                         public static final class AnonymousClass1 extends ContinuationImpl {
                             int label;
@@ -658,26 +655,25 @@ public final class ContactManager implements AuthTokenProvider {
                             @Nullable
                             public final Object invokeSuspend(@NotNull Object obj) {
                                 this.result = obj;
-                                this.label |= Integer.MIN_VALUE;
-                                return C52392.this.emit(null, this);
+                                this.label |= IntCompanionObject.MIN_VALUE;
+                                return AnonymousClass2.this.emit(null, this);
                             }
                         }
 
-                        public C52392(FlowCollector flowCollector, String str) {
+                        public AnonymousClass2(FlowCollector flowCollector, String str) {
                             this.$this_unsafeFlow = flowCollector;
                             this.$startingChannelId$inlined = str;
                         }
 
                         /* JADX WARN: Code duplicated, block: B:7:0x0013  */
-                        @Override // kotlinx.coroutines.flow.FlowCollector
                         @Nullable
                         public final Object emit(Object obj, @NotNull Continuation continuation) {
                             AnonymousClass1 anonymousClass1;
                             if (continuation instanceof AnonymousClass1) {
                                 anonymousClass1 = (AnonymousClass1) continuation;
                                 int i = anonymousClass1.label;
-                                if ((i & Integer.MIN_VALUE) != 0) {
-                                    anonymousClass1.label = i - Integer.MIN_VALUE;
+                                if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                                    anonymousClass1.label = i - IntCompanionObject.MIN_VALUE;
                                 } else {
                                     anonymousClass1 = new AnonymousClass1(continuation);
                                 }
@@ -707,8 +703,7 @@ public final class ContactManager implements AuthTokenProvider {
                     }
                 };
                 final ContactManager contactManager = ContactManager.this;
-                FlowCollector<? super String> flowCollector = new FlowCollector() { // from class: com.urbanairship.contacts.ContactManager.4.2
-                    @Override // kotlinx.coroutines.flow.FlowCollector
+                FlowCollector flowCollector = new FlowCollector() { // from class: com.urbanairship.contacts.ContactManager.4.2
                     public final Object emit(String str, Continuation continuation) {
                         ContactManager.dispatchContactUpdateJob$default(contactManager, 0, 1, null);
                         return Unit.INSTANCE;
@@ -739,22 +734,21 @@ public final class ContactManager implements AuthTokenProvider {
     public final Object stableContactIdUpdate$urbanairship_core_release(long j, @NotNull Continuation<? super ContactIdUpdate> continuation) {
         final StateFlow stateFlow = this.contactIdUpdates;
         return FlowKt.first(new Flow<ContactIdUpdate>() { // from class: com.urbanairship.contacts.ContactManager$stableContactIdUpdate$$inlined$mapNotNull$1
-            @Override // kotlinx.coroutines.flow.Flow
             @Nullable
-            public Object collect(@NotNull FlowCollector<? super ContactIdUpdate> flowCollector, @NotNull Continuation continuation2) {
-                Object objCollect = stateFlow.collect(new C52532(flowCollector), continuation2);
+            public Object collect(@NotNull FlowCollector flowCollector, @NotNull Continuation continuation2) {
+                Object objCollect = stateFlow.collect(new AnonymousClass2(flowCollector), continuation2);
                 return objCollect == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objCollect : Unit.INSTANCE;
             }
 
-            /* JADX INFO: renamed from: com.urbanairship.contacts.ContactManager$stableContactIdUpdate$$inlined$mapNotNull$1$2 */
-            @Metadata(m1835d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\b"}, m1836d2 = {"<anonymous>", "", ExifInterface.GPS_DIRECTION_TRUE, "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$mapNotNull$$inlined$unsafeTransform$1$2"}, m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+            /* JADX INFO: renamed from: com.urbanairship.contacts.ContactManager$stableContactIdUpdate$$inlined$mapNotNull$1$2, reason: invalid class name */
+            @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\b"}, d2 = {"<anonymous>", "", "T", "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$mapNotNull$$inlined$unsafeTransform$1$2"}, k = 3, mv = {1, 9, 0}, xi = 48)
             @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1\n+ 2 Transform.kt\nkotlinx/coroutines/flow/FlowKt__TransformKt\n+ 3 ContactManager.kt\ncom/urbanairship/contacts/ContactManager\n*L\n1#1,222:1\n61#2:223\n62#2:225\n223#3:224\n*E\n"})
-            public static final class C52532<T> implements FlowCollector {
+            public static final class AnonymousClass2<T> implements FlowCollector {
                 final /* synthetic */ FlowCollector $this_unsafeFlow;
 
                 /* JADX INFO: renamed from: com.urbanairship.contacts.ContactManager$stableContactIdUpdate$$inlined$mapNotNull$1$2$1, reason: invalid class name */
-                @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
-                @DebugMetadata(m1844c = "com.urbanairship.contacts.ContactManager$stableContactIdUpdate$$inlined$mapNotNull$1$2", m1845f = "ContactManager.kt", m1846i = {}, m1847l = {JfifUtil.MARKER_APP1}, m1848m = "emit", m1849n = {}, m1850s = {})
+                @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
+                @DebugMetadata(c = "com.urbanairship.contacts.ContactManager$stableContactIdUpdate$$inlined$mapNotNull$1$2", f = "ContactManager.kt", i = {}, l = {225}, m = "emit", n = {}, s = {})
                 @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1$emit$1\n*L\n1#1,222:1\n*E\n"})
                 public static final class AnonymousClass1 extends ContinuationImpl {
                     int label;
@@ -768,25 +762,24 @@ public final class ContactManager implements AuthTokenProvider {
                     @Nullable
                     public final Object invokeSuspend(@NotNull Object obj) {
                         this.result = obj;
-                        this.label |= Integer.MIN_VALUE;
-                        return C52532.this.emit(null, this);
+                        this.label |= IntCompanionObject.MIN_VALUE;
+                        return AnonymousClass2.this.emit(null, this);
                     }
                 }
 
-                public C52532(FlowCollector flowCollector) {
+                public AnonymousClass2(FlowCollector flowCollector) {
                     this.$this_unsafeFlow = flowCollector;
                 }
 
                 /* JADX WARN: Code duplicated, block: B:7:0x0013  */
-                @Override // kotlinx.coroutines.flow.FlowCollector
                 @Nullable
                 public final Object emit(Object obj, @NotNull Continuation continuation) {
                     AnonymousClass1 anonymousClass1;
                     if (continuation instanceof AnonymousClass1) {
                         anonymousClass1 = (AnonymousClass1) continuation;
                         int i = anonymousClass1.label;
-                        if ((i & Integer.MIN_VALUE) != 0) {
-                            anonymousClass1.label = i - Integer.MIN_VALUE;
+                        if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                            anonymousClass1.label = i - IntCompanionObject.MIN_VALUE;
                         } else {
                             anonymousClass1 = new AnonymousClass1(continuation);
                         }
@@ -848,13 +841,13 @@ public final class ContactManager implements AuthTokenProvider {
     @Override // com.urbanairship.http.AuthTokenProvider
     @Nullable
     /* JADX INFO: renamed from: fetchToken-gIAlu-s */
-    public Object mo5075fetchTokengIAlus(@NotNull String str, @NotNull Continuation<? super Result<String>> continuation) {
+    public Object mo6fetchTokengIAlus(@NotNull String str, @NotNull Continuation<? super Result<String>> continuation) {
         ContactManager$fetchToken$1 contactManager$fetchToken$1;
         if (continuation instanceof ContactManager$fetchToken$1) {
             contactManager$fetchToken$1 = (ContactManager$fetchToken$1) continuation;
             int i = contactManager$fetchToken$1.label;
-            if ((i & Integer.MIN_VALUE) != 0) {
-                contactManager$fetchToken$1.label = i - Integer.MIN_VALUE;
+            if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                contactManager$fetchToken$1.label = i - IntCompanionObject.MIN_VALUE;
             } else {
                 contactManager$fetchToken$1 = new ContactManager$fetchToken$1(this, continuation);
             }
@@ -901,25 +894,25 @@ public final class ContactManager implements AuthTokenProvider {
         }
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.contacts.ContactManager$expireToken$2 */
-    static final class C52412 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: com.urbanairship.contacts.ContactManager$expireToken$2, reason: invalid class name and case insensitive filesystem */
+    static final class C04392 extends SuspendLambda implements Function2 {
         final /* synthetic */ String $token;
         int label;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C52412(String str, Continuation continuation) {
+        C04392(String str, Continuation continuation) {
             super(2, continuation);
             this.$token = str;
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            return ContactManager.this.new C52412(this.$token, continuation);
+            return ContactManager.this.new C04392(this.$token, continuation);
         }
 
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-            return ((C52412) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return ((C04392) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
@@ -930,9 +923,8 @@ public final class ContactManager implements AuthTokenProvider {
                 CachedValue cachedValue = ContactManager.this.cachedAuthToken;
                 final String str = this.$token;
                 cachedValue.expireIf(new Predicate() { // from class: com.urbanairship.contacts.ContactManager$expireToken$2$$ExternalSyntheticLambda0
-                    @Override // androidx.core.util.Predicate
                     public final boolean test(Object obj2) {
-                        return ContactManager.C52412.invokeSuspend$lambda$0(str, (AuthToken) obj2);
+                        return ContactManager.C04392.invokeSuspend$lambda$0(str, (AuthToken) obj2);
                     }
                 });
                 return Unit.INSTANCE;
@@ -949,7 +941,7 @@ public final class ContactManager implements AuthTokenProvider {
     @Override // com.urbanairship.http.AuthTokenProvider
     @Nullable
     public Object expireToken(@NotNull String str, @NotNull Continuation<? super Unit> continuation) {
-        Object objWithContext = BuildersKt.withContext(this.dispatcher, new C52412(str, null), continuation);
+        Object objWithContext = BuildersKt.withContext(this.dispatcher, new C04392(str, null), continuation);
         return objWithContext == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objWithContext : Unit.INSTANCE;
     }
 
@@ -967,23 +959,23 @@ public final class ContactManager implements AuthTokenProvider {
         } while (!mutableStateFlow2.compareAndSet(value2, getCurrentContactIdUpdate$urbanairship_core_release()));
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.contacts.ContactManager$performNextOperation$2 */
-    static final class C52452 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: com.urbanairship.contacts.ContactManager$performNextOperation$2, reason: invalid class name and case insensitive filesystem */
+    static final class C04422 extends SuspendLambda implements Function2 {
         Object L$0;
         int label;
 
-        C52452(Continuation continuation) {
+        C04422(Continuation continuation) {
             super(2, continuation);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            return ContactManager.this.new C52452(continuation);
+            return ContactManager.this.new C04422(continuation);
         }
 
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-            return ((C52452) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return ((C04422) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
         /* JADX WARN: Code duplicated, block: B:29:0x007e  */
@@ -1173,7 +1165,7 @@ public final class ContactManager implements AuthTokenProvider {
 
     @Nullable
     public final Object performNextOperation(@NotNull Continuation<? super Boolean> continuation) {
-        return BuildersKt.withContext(this.dispatcher, new C52452(null), continuation);
+        return BuildersKt.withContext(this.dispatcher, new C04422(null), continuation);
     }
 
     static /* synthetic */ void dispatchContactUpdateJob$default(ContactManager contactManager, int i, int i2, Object obj) {
@@ -1214,10 +1206,11 @@ public final class ContactManager implements AuthTokenProvider {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Multi-variable type inference failed */
     public final AudienceOverrides.Contact getPendingAudienceOverrides(String contactId) {
         ContactIdentity lastContactIdentity = getLastContactIdentity();
         if (lastContactIdentity == null) {
-            return new AudienceOverrides.Contact(null, null, null, null, 15, null);
+            return new AudienceOverrides.Contact((List) null, (List) null, (List) null, (List) null, 15, (DefaultConstructorMarker) null);
         }
         List operations = getOperations();
         ArrayList<ContactOperation> arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(operations, 10));
@@ -1226,18 +1219,18 @@ public final class ContactManager implements AuthTokenProvider {
             arrayList.add(((OperationEntry) it.next()).getOperation());
         }
         if (!Intrinsics.areEqual(contactId, lastContactIdentity.getContactId())) {
-            return new AudienceOverrides.Contact(null, null, null, null, 15, null);
+            return new AudienceOverrides.Contact((List) null, (List) null, (List) null, (List) null, 15, (DefaultConstructorMarker) null);
         }
         ArrayList arrayList2 = new ArrayList();
         ArrayList arrayList3 = new ArrayList();
         ArrayList arrayList4 = new ArrayList();
         ArrayList arrayList5 = new ArrayList();
         String str = null;
-        byte b = 0;
-        byte b2 = 0;
-        byte b3 = 0;
-        byte b4 = 0;
-        byte b5 = 0;
+        Object[] objArr = 0;
+        Object[] objArr2 = 0;
+        Object[] objArr3 = 0;
+        Object[] objArr4 = 0;
+        Object[] objArr5 = 0;
         String identifier = null;
         for (ContactOperation contactOperation : arrayList) {
             if (contactOperation instanceof ContactOperation.Reset) {
@@ -1266,12 +1259,12 @@ public final class ContactManager implements AuthTokenProvider {
                 int i = 2;
                 if (contactOperation instanceof ContactOperation.RegisterSms) {
                     ContactOperation.RegisterSms registerSms = (ContactOperation.RegisterSms) contactOperation;
-                    arrayList5.add(new ContactChannelMutation.Associate(new ContactChannel.Sms(new ContactChannel.Sms.RegistrationInfo.Pending(registerSms.getMsisdn(), registerSms.getOptions())), b2 == true ? 1 : 0, i, b == true ? 1 : 0));
+                    arrayList5.add(new ContactChannelMutation.Associate(new ContactChannel.Sms(new ContactChannel.Sms.RegistrationInfo.Pending(registerSms.getMsisdn(), registerSms.getOptions())), objArr2 == true ? 1 : 0, i, objArr == true ? 1 : 0));
                 } else if (contactOperation instanceof ContactOperation.RegisterEmail) {
                     ContactOperation.RegisterEmail registerEmail = (ContactOperation.RegisterEmail) contactOperation;
-                    arrayList5.add(new ContactChannelMutation.Associate(new ContactChannel.Email(new ContactChannel.Email.RegistrationInfo.Pending(registerEmail.getEmailAddress(), registerEmail.getOptions())), b4 == true ? 1 : 0, i, b3 == true ? 1 : 0));
+                    arrayList5.add(new ContactChannelMutation.Associate(new ContactChannel.Email(new ContactChannel.Email.RegistrationInfo.Pending(registerEmail.getEmailAddress(), registerEmail.getOptions())), objArr4 == true ? 1 : 0, i, objArr3 == true ? 1 : 0));
                 } else if (contactOperation instanceof ContactOperation.DisassociateChannel) {
-                    arrayList5.add(new ContactChannelMutation.Disassociated(((ContactOperation.DisassociateChannel) contactOperation).getChannel(), str, i, b5 == true ? 1 : 0));
+                    arrayList5.add(new ContactChannelMutation.Disassociated(((ContactOperation.DisassociateChannel) contactOperation).getChannel(), str, i, objArr5 == true ? 1 : 0));
                 } else if (contactOperation instanceof ContactOperation.AssociateChannel) {
                     ContactOperation.AssociateChannel associateChannel = (ContactOperation.AssociateChannel) contactOperation;
                     arrayList5.add(new ContactChannelMutation.AssociateAnon(associateChannel.getChannelId(), associateChannel.getChannelType()));
@@ -1446,25 +1439,25 @@ public final class ContactManager implements AuthTokenProvider {
         return performResolve(id, continuation);
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.contacts.ContactManager$performReset$2 */
-    static final class C52502 extends SuspendLambda implements Function1 {
+    /* JADX INFO: renamed from: com.urbanairship.contacts.ContactManager$performReset$2, reason: invalid class name and case insensitive filesystem */
+    static final class C04472 extends SuspendLambda implements Function1 {
         final /* synthetic */ String $channelId;
         int label;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C52502(String str, Continuation continuation) {
+        C04472(String str, Continuation continuation) {
             super(1, continuation);
             this.$channelId = str;
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Continuation continuation) {
-            return ContactManager.this.new C52502(this.$channelId, continuation);
+            return ContactManager.this.new C04472(this.$channelId, continuation);
         }
 
         @Override // kotlin.jvm.functions.Function1
         public final Object invoke(Continuation continuation) {
-            return ((C52502) create(continuation)).invokeSuspend(Unit.INSTANCE);
+            return ((C04472) create(continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
@@ -1501,17 +1494,17 @@ public final class ContactManager implements AuthTokenProvider {
 
     /* JADX INFO: Access modifiers changed from: private */
     public final Object performReset(String str, Continuation continuation) {
-        return doIdentify(new C52502(str, null), continuation);
+        return doIdentify(new C04472(str, null), continuation);
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.contacts.ContactManager$performIdentify$2 */
-    static final class C52442 extends SuspendLambda implements Function1 {
+    /* JADX INFO: renamed from: com.urbanairship.contacts.ContactManager$performIdentify$2, reason: invalid class name and case insensitive filesystem */
+    static final class C04412 extends SuspendLambda implements Function1 {
         final /* synthetic */ String $channelId;
         final /* synthetic */ ContactOperation.Identify $operation;
         int label;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C52442(String str, ContactOperation.Identify identify, Continuation continuation) {
+        C04412(String str, ContactOperation.Identify identify, Continuation continuation) {
             super(1, continuation);
             this.$channelId = str;
             this.$operation = identify;
@@ -1519,12 +1512,12 @@ public final class ContactManager implements AuthTokenProvider {
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Continuation continuation) {
-            return ContactManager.this.new C52442(this.$channelId, this.$operation, continuation);
+            return ContactManager.this.new C04412(this.$channelId, this.$operation, continuation);
         }
 
         @Override // kotlin.jvm.functions.Function1
         public final Object invoke(Continuation continuation) {
-            return ((C52442) create(continuation)).invokeSuspend(Unit.INSTANCE);
+            return ((C04412) create(continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
@@ -1564,28 +1557,28 @@ public final class ContactManager implements AuthTokenProvider {
 
     /* JADX INFO: Access modifiers changed from: private */
     public final Object performIdentify(String str, ContactOperation.Identify identify, Continuation continuation) {
-        return doIdentify(new C52442(str, identify, null), continuation);
+        return doIdentify(new C04412(str, identify, null), continuation);
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.contacts.ContactManager$performResolve$2 */
-    static final class C52512 extends SuspendLambda implements Function1 {
+    /* JADX INFO: renamed from: com.urbanairship.contacts.ContactManager$performResolve$2, reason: invalid class name and case insensitive filesystem */
+    static final class C04482 extends SuspendLambda implements Function1 {
         final /* synthetic */ String $channelId;
         int label;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C52512(String str, Continuation continuation) {
+        C04482(String str, Continuation continuation) {
             super(1, continuation);
             this.$channelId = str;
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Continuation continuation) {
-            return ContactManager.this.new C52512(this.$channelId, continuation);
+            return ContactManager.this.new C04482(this.$channelId, continuation);
         }
 
         @Override // kotlin.jvm.functions.Function1
         public final Object invoke(Continuation continuation) {
-            return ((C52512) create(continuation)).invokeSuspend(Unit.INSTANCE);
+            return ((C04482) create(continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
@@ -1624,31 +1617,31 @@ public final class ContactManager implements AuthTokenProvider {
 
     /* JADX INFO: Access modifiers changed from: private */
     public final Object performResolve(String str, Continuation continuation) {
-        return doIdentify(new C52512(str, null), continuation);
+        return doIdentify(new C04482(str, null), continuation);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX WARN: Code duplicated, block: B:8:0x0018  */
     public final Object performUpdate(ContactOperation.Update update, Continuation continuation) throws RequestException {
-        C52521 c52521;
+        C04491 c04491;
         String str;
         ContactOperation.Update update2;
         ContactManager contactManager;
-        if (continuation instanceof C52521) {
-            c52521 = (C52521) continuation;
-            int i = c52521.label;
-            if ((i & Integer.MIN_VALUE) != 0) {
-                c52521.label = i - Integer.MIN_VALUE;
+        if (continuation instanceof C04491) {
+            c04491 = (C04491) continuation;
+            int i = c04491.label;
+            if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                c04491.label = i - IntCompanionObject.MIN_VALUE;
             } else {
-                c52521 = new C52521(continuation);
+                c04491 = new C04491(continuation);
             }
         } else {
-            c52521 = new C52521(continuation);
+            c04491 = new C04491(continuation);
         }
-        C52521 c52522 = c52521;
-        Object obj = c52522.result;
+        C04491 c04492 = c04491;
+        Object obj = c04492.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i2 = c52522.label;
+        int i2 = c04492.label;
         if (i2 == 0) {
             ResultKt.throwOnFailure(obj);
             String lastContactId = getLastContactId();
@@ -1659,11 +1652,11 @@ public final class ContactManager implements AuthTokenProvider {
             List<TagGroupsMutation> tags = update.getTags();
             List<AttributeMutation> attributes = update.getAttributes();
             List<ScopedSubscriptionListMutation> subscriptions = update.getSubscriptions();
-            c52522.L$0 = this;
-            c52522.L$1 = update;
-            c52522.L$2 = lastContactId;
-            c52522.label = 1;
-            Object objUpdate = contactApiClient.update(lastContactId, tags, attributes, subscriptions, c52522);
+            c04492.L$0 = this;
+            c04492.L$1 = update;
+            c04492.L$2 = lastContactId;
+            c04492.label = 1;
+            Object objUpdate = contactApiClient.update(lastContactId, tags, attributes, subscriptions, c04492);
             if (objUpdate == coroutine_suspended) {
                 return coroutine_suspended;
             }
@@ -1675,9 +1668,9 @@ public final class ContactManager implements AuthTokenProvider {
             if (i2 != 1) {
                 throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
-            String str2 = (String) c52522.L$2;
-            ContactOperation.Update update3 = (ContactOperation.Update) c52522.L$1;
-            ContactManager contactManager2 = (ContactManager) c52522.L$0;
+            String str2 = (String) c04492.L$2;
+            ContactOperation.Update update3 = (ContactOperation.Update) c04492.L$1;
+            ContactManager contactManager2 = (ContactManager) c04492.L$0;
             ResultKt.throwOnFailure(obj);
             str = str2;
             update2 = update3;
@@ -1690,25 +1683,25 @@ public final class ContactManager implements AuthTokenProvider {
         return Boxing.boxBoolean(requestResult.isSuccessful() || requestResult.isClientError());
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.contacts.ContactManager$doIdentify$2 */
-    static final class C52402 extends SuspendLambda implements Function1 {
+    /* JADX INFO: renamed from: com.urbanairship.contacts.ContactManager$doIdentify$2, reason: invalid class name and case insensitive filesystem */
+    static final class C04382 extends SuspendLambda implements Function1 {
         final /* synthetic */ Function1 $operation;
         int label;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C52402(Function1 function1, Continuation continuation) {
+        C04382(Function1 function1, Continuation continuation) {
             super(1, continuation);
             this.$operation = function1;
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Continuation continuation) {
-            return ContactManager.this.new C52402(this.$operation, continuation);
+            return ContactManager.this.new C04382(this.$operation, continuation);
         }
 
         @Override // kotlin.jvm.functions.Function1
         public final Object invoke(Continuation continuation) {
-            return ((C52402) create(continuation)).invokeSuspend(Unit.INSTANCE);
+            return ((C04382) create(continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
         /* JADX WARN: Code duplicated, block: B:22:0x0062 A[RETURN] */
@@ -1764,29 +1757,29 @@ public final class ContactManager implements AuthTokenProvider {
 
     /* JADX INFO: Access modifiers changed from: private */
     public final Object doIdentify(Function1 function1, Continuation continuation) {
-        return this.identifyOperationQueue.run(new C52402(function1, null), continuation);
+        return this.identifyOperationQueue.run(new C04382(function1, null), continuation);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX WARN: Code duplicated, block: B:7:0x0013  */
     public final Object performAssociateChannel(ContactOperation.AssociateChannel associateChannel, Continuation continuation) throws RequestException {
-        C52421 c52421;
+        AnonymousClass1 anonymousClass1;
         ContactManager contactManager;
         String str;
-        if (continuation instanceof C52421) {
-            c52421 = (C52421) continuation;
-            int i = c52421.label;
-            if ((i & Integer.MIN_VALUE) != 0) {
-                c52421.label = i - Integer.MIN_VALUE;
+        if (continuation instanceof AnonymousClass1) {
+            anonymousClass1 = (AnonymousClass1) continuation;
+            int i = anonymousClass1.label;
+            if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                anonymousClass1.label = i - IntCompanionObject.MIN_VALUE;
             } else {
-                c52421 = new C52421(continuation);
+                anonymousClass1 = new AnonymousClass1(continuation);
             }
         } else {
-            c52421 = new C52421(continuation);
+            anonymousClass1 = new AnonymousClass1(continuation);
         }
-        Object obj = c52421.result;
+        Object obj = anonymousClass1.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i2 = c52421.label;
+        int i2 = anonymousClass1.label;
         if (i2 == 0) {
             ResultKt.throwOnFailure(obj);
             String lastContactId = getLastContactId();
@@ -1796,11 +1789,11 @@ public final class ContactManager implements AuthTokenProvider {
             ContactApiClient contactApiClient = this.contactApiClient;
             String channelId = associateChannel.getChannelId();
             ChannelType channelType = associateChannel.getChannelType();
-            c52421.L$0 = this;
-            c52421.L$1 = associateChannel;
-            c52421.L$2 = lastContactId;
-            c52421.label = 1;
-            Object objAssociatedChannel = contactApiClient.associatedChannel(lastContactId, channelId, channelType, c52421);
+            anonymousClass1.L$0 = this;
+            anonymousClass1.L$1 = associateChannel;
+            anonymousClass1.L$2 = lastContactId;
+            anonymousClass1.label = 1;
+            Object objAssociatedChannel = contactApiClient.associatedChannel(lastContactId, channelId, channelType, anonymousClass1);
             if (objAssociatedChannel == coroutine_suspended) {
                 return coroutine_suspended;
             }
@@ -1811,9 +1804,9 @@ public final class ContactManager implements AuthTokenProvider {
             if (i2 != 1) {
                 throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
-            String str2 = (String) c52421.L$2;
-            associateChannel = (ContactOperation.AssociateChannel) c52421.L$1;
-            ContactManager contactManager2 = (ContactManager) c52421.L$0;
+            String str2 = (String) anonymousClass1.L$2;
+            associateChannel = (ContactOperation.AssociateChannel) anonymousClass1.L$1;
+            ContactManager contactManager2 = (ContactManager) anonymousClass1.L$0;
             ResultKt.throwOnFailure(obj);
             str = str2;
             contactManager = contactManager2;
@@ -1828,25 +1821,25 @@ public final class ContactManager implements AuthTokenProvider {
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX WARN: Code duplicated, block: B:8:0x0018  */
     public final Object performRegisterSms(ContactOperation.RegisterSms registerSms, Continuation continuation) throws RequestException {
-        C52481 c52481;
+        C04451 c04451;
         String str;
         ContactOperation.RegisterSms registerSms2;
         ContactManager contactManager;
-        if (continuation instanceof C52481) {
-            c52481 = (C52481) continuation;
-            int i = c52481.label;
-            if ((i & Integer.MIN_VALUE) != 0) {
-                c52481.label = i - Integer.MIN_VALUE;
+        if (continuation instanceof C04451) {
+            c04451 = (C04451) continuation;
+            int i = c04451.label;
+            if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                c04451.label = i - IntCompanionObject.MIN_VALUE;
             } else {
-                c52481 = new C52481(continuation);
+                c04451 = new C04451(continuation);
             }
         } else {
-            c52481 = new C52481(continuation);
+            c04451 = new C04451(continuation);
         }
-        C52481 c52482 = c52481;
-        Object obj = c52482.result;
+        C04451 c04452 = c04451;
+        Object obj = c04452.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i2 = c52482.label;
+        int i2 = c04452.label;
         if (i2 == 0) {
             ResultKt.throwOnFailure(obj);
             String lastContactId = getLastContactId();
@@ -1858,11 +1851,11 @@ public final class ContactManager implements AuthTokenProvider {
             SmsRegistrationOptions options = registerSms.getOptions();
             Locale locale = this.localeManager.getLocale();
             Intrinsics.checkNotNullExpressionValue(locale, "getLocale(...)");
-            c52482.L$0 = this;
-            c52482.L$1 = registerSms;
-            c52482.L$2 = lastContactId;
-            c52482.label = 1;
-            Object objRegisterSms = contactApiClient.registerSms(lastContactId, msisdn, options, locale, c52482);
+            c04452.L$0 = this;
+            c04452.L$1 = registerSms;
+            c04452.L$2 = lastContactId;
+            c04452.label = 1;
+            Object objRegisterSms = contactApiClient.registerSms(lastContactId, msisdn, options, locale, c04452);
             if (objRegisterSms == coroutine_suspended) {
                 return coroutine_suspended;
             }
@@ -1874,9 +1867,9 @@ public final class ContactManager implements AuthTokenProvider {
             if (i2 != 1) {
                 throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
-            String str2 = (String) c52482.L$2;
-            registerSms2 = (ContactOperation.RegisterSms) c52482.L$1;
-            ContactManager contactManager2 = (ContactManager) c52482.L$0;
+            String str2 = (String) c04452.L$2;
+            registerSms2 = (ContactOperation.RegisterSms) c04452.L$1;
+            ContactManager contactManager2 = (ContactManager) c04452.L$0;
             ResultKt.throwOnFailure(obj);
             str = str2;
             contactManager = contactManager2;
@@ -1891,25 +1884,25 @@ public final class ContactManager implements AuthTokenProvider {
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX WARN: Code duplicated, block: B:8:0x0018  */
     public final Object performRegisterEmail(ContactOperation.RegisterEmail registerEmail, Continuation continuation) {
-        C52461 c52461;
+        C04431 c04431;
         String str;
         ContactOperation.RegisterEmail registerEmail2;
         ContactManager contactManager;
-        if (continuation instanceof C52461) {
-            c52461 = (C52461) continuation;
-            int i = c52461.label;
-            if ((i & Integer.MIN_VALUE) != 0) {
-                c52461.label = i - Integer.MIN_VALUE;
+        if (continuation instanceof C04431) {
+            c04431 = (C04431) continuation;
+            int i = c04431.label;
+            if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                c04431.label = i - IntCompanionObject.MIN_VALUE;
             } else {
-                c52461 = new C52461(continuation);
+                c04431 = new C04431(continuation);
             }
         } else {
-            c52461 = new C52461(continuation);
+            c04431 = new C04431(continuation);
         }
-        C52461 c52462 = c52461;
-        Object obj = c52462.result;
+        C04431 c04432 = c04431;
+        Object obj = c04432.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i2 = c52462.label;
+        int i2 = c04432.label;
         if (i2 == 0) {
             ResultKt.throwOnFailure(obj);
             String lastContactId = getLastContactId();
@@ -1921,11 +1914,11 @@ public final class ContactManager implements AuthTokenProvider {
             EmailRegistrationOptions options = registerEmail.getOptions();
             Locale locale = this.localeManager.getLocale();
             Intrinsics.checkNotNullExpressionValue(locale, "getLocale(...)");
-            c52462.L$0 = this;
-            c52462.L$1 = registerEmail;
-            c52462.L$2 = lastContactId;
-            c52462.label = 1;
-            Object objRegisterEmail = contactApiClient.registerEmail(lastContactId, emailAddress, options, locale, c52462);
+            c04432.L$0 = this;
+            c04432.L$1 = registerEmail;
+            c04432.L$2 = lastContactId;
+            c04432.label = 1;
+            Object objRegisterEmail = contactApiClient.registerEmail(lastContactId, emailAddress, options, locale, c04432);
             if (objRegisterEmail == coroutine_suspended) {
                 return coroutine_suspended;
             }
@@ -1937,9 +1930,9 @@ public final class ContactManager implements AuthTokenProvider {
             if (i2 != 1) {
                 throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
-            String str2 = (String) c52462.L$2;
-            registerEmail2 = (ContactOperation.RegisterEmail) c52462.L$1;
-            ContactManager contactManager2 = (ContactManager) c52462.L$0;
+            String str2 = (String) c04432.L$2;
+            registerEmail2 = (ContactOperation.RegisterEmail) c04432.L$1;
+            ContactManager contactManager2 = (ContactManager) c04432.L$0;
             ResultKt.throwOnFailure(obj);
             str = str2;
             contactManager = contactManager2;
@@ -1954,24 +1947,24 @@ public final class ContactManager implements AuthTokenProvider {
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX WARN: Code duplicated, block: B:8:0x0014  */
     public final Object performRegisterOpen(ContactOperation.RegisterOpen registerOpen, Continuation continuation) throws RequestException {
-        C52471 c52471;
+        C04441 c04441;
         ContactManager contactManager;
         String str;
-        if (continuation instanceof C52471) {
-            c52471 = (C52471) continuation;
-            int i = c52471.label;
-            if ((i & Integer.MIN_VALUE) != 0) {
-                c52471.label = i - Integer.MIN_VALUE;
+        if (continuation instanceof C04441) {
+            c04441 = (C04441) continuation;
+            int i = c04441.label;
+            if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                c04441.label = i - IntCompanionObject.MIN_VALUE;
             } else {
-                c52471 = new C52471(continuation);
+                c04441 = new C04441(continuation);
             }
         } else {
-            c52471 = new C52471(continuation);
+            c04441 = new C04441(continuation);
         }
-        C52471 c52472 = c52471;
-        Object obj = c52472.result;
+        C04441 c04442 = c04441;
+        Object obj = c04442.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i2 = c52472.label;
+        int i2 = c04442.label;
         if (i2 == 0) {
             ResultKt.throwOnFailure(obj);
             String lastContactId = getLastContactId();
@@ -1983,10 +1976,10 @@ public final class ContactManager implements AuthTokenProvider {
             OpenChannelRegistrationOptions options = registerOpen.getOptions();
             Locale locale = this.localeManager.getLocale();
             Intrinsics.checkNotNullExpressionValue(locale, "getLocale(...)");
-            c52472.L$0 = this;
-            c52472.L$1 = lastContactId;
-            c52472.label = 1;
-            Object objRegisterOpen = contactApiClient.registerOpen(lastContactId, address, options, locale, c52472);
+            c04442.L$0 = this;
+            c04442.L$1 = lastContactId;
+            c04442.label = 1;
+            Object objRegisterOpen = contactApiClient.registerOpen(lastContactId, address, options, locale, c04442);
             if (objRegisterOpen == coroutine_suspended) {
                 return coroutine_suspended;
             }
@@ -1997,8 +1990,8 @@ public final class ContactManager implements AuthTokenProvider {
             if (i2 != 1) {
                 throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
-            String str2 = (String) c52472.L$1;
-            ContactManager contactManager2 = (ContactManager) c52472.L$0;
+            String str2 = (String) c04442.L$1;
+            ContactManager contactManager2 = (ContactManager) c04442.L$0;
             ResultKt.throwOnFailure(obj);
             str = str2;
             contactManager = contactManager2;
@@ -2013,22 +2006,22 @@ public final class ContactManager implements AuthTokenProvider {
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX WARN: Code duplicated, block: B:7:0x0013  */
     public final Object performResend(ContactOperation.Resend resend, Continuation continuation) {
-        C52491 c52491;
+        C04461 c04461;
         RequestResult requestResult;
-        if (continuation instanceof C52491) {
-            c52491 = (C52491) continuation;
-            int i = c52491.label;
-            if ((i & Integer.MIN_VALUE) != 0) {
-                c52491.label = i - Integer.MIN_VALUE;
+        if (continuation instanceof C04461) {
+            c04461 = (C04461) continuation;
+            int i = c04461.label;
+            if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                c04461.label = i - IntCompanionObject.MIN_VALUE;
             } else {
-                c52491 = new C52491(continuation);
+                c04461 = new C04461(continuation);
             }
         } else {
-            c52491 = new C52491(continuation);
+            c04461 = new C04461(continuation);
         }
-        Object objResendEmailOptIn$urbanairship_core_release = c52491.result;
+        Object objResendEmailOptIn$urbanairship_core_release = c04461.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i2 = c52491.label;
+        int i2 = c04461.label;
         boolean z = true;
         if (i2 == 0) {
             ResultKt.throwOnFailure(objResendEmailOptIn$urbanairship_core_release);
@@ -2039,8 +2032,8 @@ public final class ContactManager implements AuthTokenProvider {
                     ContactApiClient contactApiClient = this.contactApiClient;
                     String channelId = ((ContactChannel.Sms.RegistrationInfo.Registered) ((ContactChannel.Sms) resend.getChannel()).getRegistrationInfo()).getChannelId();
                     ChannelType channelType = ChannelType.SMS;
-                    c52491.label = 1;
-                    objResendEmailOptIn$urbanairship_core_release = contactApiClient.resendChannelOptIn$urbanairship_core_release(channelId, channelType, c52491);
+                    c04461.label = 1;
+                    objResendEmailOptIn$urbanairship_core_release = contactApiClient.resendChannelOptIn$urbanairship_core_release(channelId, channelType, c04461);
                     if (objResendEmailOptIn$urbanairship_core_release == coroutine_suspended) {
                         return coroutine_suspended;
                     }
@@ -2052,8 +2045,8 @@ public final class ContactManager implements AuthTokenProvider {
                     ContactApiClient contactApiClient2 = this.contactApiClient;
                     String address = ((ContactChannel.Sms.RegistrationInfo.Pending) ((ContactChannel.Sms) resend.getChannel()).getRegistrationInfo()).getAddress();
                     String senderId = ((ContactChannel.Sms.RegistrationInfo.Pending) ((ContactChannel.Sms) resend.getChannel()).getRegistrationInfo()).getRegistrationOptions().getSenderId();
-                    c52491.label = 2;
-                    objResendEmailOptIn$urbanairship_core_release = contactApiClient2.resendSmsOptIn$urbanairship_core_release(address, senderId, c52491);
+                    c04461.label = 2;
+                    objResendEmailOptIn$urbanairship_core_release = contactApiClient2.resendSmsOptIn$urbanairship_core_release(address, senderId, c04461);
                     if (objResendEmailOptIn$urbanairship_core_release == coroutine_suspended) {
                         return coroutine_suspended;
                     }
@@ -2068,8 +2061,8 @@ public final class ContactManager implements AuthTokenProvider {
                     ContactApiClient contactApiClient3 = this.contactApiClient;
                     String channelId2 = ((ContactChannel.Email.RegistrationInfo.Registered) ((ContactChannel.Email) resend.getChannel()).getRegistrationInfo()).getChannelId();
                     ChannelType channelType2 = ChannelType.EMAIL;
-                    c52491.label = 3;
-                    objResendEmailOptIn$urbanairship_core_release = contactApiClient3.resendChannelOptIn$urbanairship_core_release(channelId2, channelType2, c52491);
+                    c04461.label = 3;
+                    objResendEmailOptIn$urbanairship_core_release = contactApiClient3.resendChannelOptIn$urbanairship_core_release(channelId2, channelType2, c04461);
                     if (objResendEmailOptIn$urbanairship_core_release == coroutine_suspended) {
                         return coroutine_suspended;
                     }
@@ -2077,8 +2070,8 @@ public final class ContactManager implements AuthTokenProvider {
                 } else if (registrationInfo2 instanceof ContactChannel.Email.RegistrationInfo.Pending) {
                     ContactApiClient contactApiClient4 = this.contactApiClient;
                     String address2 = ((ContactChannel.Email.RegistrationInfo.Pending) ((ContactChannel.Email) resend.getChannel()).getRegistrationInfo()).getAddress();
-                    c52491.label = 4;
-                    objResendEmailOptIn$urbanairship_core_release = contactApiClient4.resendEmailOptIn$urbanairship_core_release(address2, c52491);
+                    c04461.label = 4;
+                    objResendEmailOptIn$urbanairship_core_release = contactApiClient4.resendEmailOptIn$urbanairship_core_release(address2, c04461);
                     if (objResendEmailOptIn$urbanairship_core_release == coroutine_suspended) {
                         return coroutine_suspended;
                     }
@@ -2112,7 +2105,7 @@ public final class ContactManager implements AuthTokenProvider {
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX WARN: Code duplicated, block: B:8:0x001a  */
     public final Object performDisassociateChannel(ContactOperation.DisassociateChannel disassociateChannel, Continuation continuation) {
-        C52431 c52431;
+        C04401 c04401;
         String lastContactId;
         Object objDisassociateEmail$urbanairship_core_release;
         Object objDisassociateChannel$urbanairship_core_release;
@@ -2121,21 +2114,21 @@ public final class ContactManager implements AuthTokenProvider {
         RequestResult requestResult;
         ContactManager contactManager = this;
         ContactOperation.DisassociateChannel disassociateChannel2 = disassociateChannel;
-        if (continuation instanceof C52431) {
-            c52431 = (C52431) continuation;
-            int i = c52431.label;
-            if ((i & Integer.MIN_VALUE) != 0) {
-                c52431.label = i - Integer.MIN_VALUE;
+        if (continuation instanceof C04401) {
+            c04401 = (C04401) continuation;
+            int i = c04401.label;
+            if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                c04401.label = i - IntCompanionObject.MIN_VALUE;
             } else {
-                c52431 = contactManager.new C52431(continuation);
+                c04401 = contactManager.new C04401(continuation);
             }
         } else {
-            c52431 = contactManager.new C52431(continuation);
+            c04401 = contactManager.new C04401(continuation);
         }
-        C52431 c52432 = c52431;
-        Object obj = c52432.result;
+        C04401 c04402 = c04401;
+        Object obj = c04402.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i2 = c52432.label;
+        int i2 = c04402.label;
         if (i2 == 0) {
             ResultKt.throwOnFailure(obj);
             lastContactId = getLastContactId();
@@ -2150,11 +2143,11 @@ public final class ContactManager implements AuthTokenProvider {
                     String channelId = ((ContactChannel.Sms.RegistrationInfo.Registered) ((ContactChannel.Sms) disassociateChannel.getChannel()).getRegistrationInfo()).getChannelId();
                     ChannelType channelType = ChannelType.SMS;
                     boolean optOut = disassociateChannel.getOptOut();
-                    c52432.L$0 = contactManager;
-                    c52432.L$1 = disassociateChannel2;
-                    c52432.L$2 = lastContactId;
-                    c52432.label = 1;
-                    objDisassociateChannel$urbanairship_core_release2 = contactApiClient.disassociateChannel$urbanairship_core_release(lastContactId, channelId, channelType, optOut, c52432);
+                    c04402.L$0 = contactManager;
+                    c04402.L$1 = disassociateChannel2;
+                    c04402.L$2 = lastContactId;
+                    c04402.label = 1;
+                    objDisassociateChannel$urbanairship_core_release2 = contactApiClient.disassociateChannel$urbanairship_core_release(lastContactId, channelId, channelType, optOut, c04402);
                     if (objDisassociateChannel$urbanairship_core_release2 == coroutine_suspended) {
                         return coroutine_suspended;
                     }
@@ -2167,11 +2160,11 @@ public final class ContactManager implements AuthTokenProvider {
                     String address = ((ContactChannel.Sms.RegistrationInfo.Pending) ((ContactChannel.Sms) disassociateChannel.getChannel()).getRegistrationInfo()).getAddress();
                     String senderId = ((ContactChannel.Sms.RegistrationInfo.Pending) ((ContactChannel.Sms) disassociateChannel.getChannel()).getRegistrationInfo()).getRegistrationOptions().getSenderId();
                     boolean optOut2 = disassociateChannel.getOptOut();
-                    c52432.L$0 = contactManager;
-                    c52432.L$1 = disassociateChannel2;
-                    c52432.L$2 = lastContactId;
-                    c52432.label = 2;
-                    objDisassociateSms$urbanairship_core_release = contactApiClient2.disassociateSms$urbanairship_core_release(lastContactId, address, senderId, optOut2, c52432);
+                    c04402.L$0 = contactManager;
+                    c04402.L$1 = disassociateChannel2;
+                    c04402.L$2 = lastContactId;
+                    c04402.label = 2;
+                    objDisassociateSms$urbanairship_core_release = contactApiClient2.disassociateSms$urbanairship_core_release(lastContactId, address, senderId, optOut2, c04402);
                     if (objDisassociateSms$urbanairship_core_release == coroutine_suspended) {
                         return coroutine_suspended;
                     }
@@ -2187,11 +2180,11 @@ public final class ContactManager implements AuthTokenProvider {
                     String channelId2 = ((ContactChannel.Email.RegistrationInfo.Registered) ((ContactChannel.Email) disassociateChannel.getChannel()).getRegistrationInfo()).getChannelId();
                     ChannelType channelType2 = ChannelType.EMAIL;
                     boolean optOut3 = disassociateChannel.getOptOut();
-                    c52432.L$0 = contactManager;
-                    c52432.L$1 = disassociateChannel2;
-                    c52432.L$2 = lastContactId;
-                    c52432.label = 3;
-                    objDisassociateChannel$urbanairship_core_release = contactApiClient3.disassociateChannel$urbanairship_core_release(lastContactId, channelId2, channelType2, optOut3, c52432);
+                    c04402.L$0 = contactManager;
+                    c04402.L$1 = disassociateChannel2;
+                    c04402.L$2 = lastContactId;
+                    c04402.label = 3;
+                    objDisassociateChannel$urbanairship_core_release = contactApiClient3.disassociateChannel$urbanairship_core_release(lastContactId, channelId2, channelType2, optOut3, c04402);
                     if (objDisassociateChannel$urbanairship_core_release == coroutine_suspended) {
                         return coroutine_suspended;
                     }
@@ -2200,11 +2193,11 @@ public final class ContactManager implements AuthTokenProvider {
                     ContactApiClient contactApiClient4 = contactManager.contactApiClient;
                     String address2 = ((ContactChannel.Email.RegistrationInfo.Pending) ((ContactChannel.Email) disassociateChannel.getChannel()).getRegistrationInfo()).getAddress();
                     boolean optOut4 = disassociateChannel.getOptOut();
-                    c52432.L$0 = contactManager;
-                    c52432.L$1 = disassociateChannel2;
-                    c52432.L$2 = lastContactId;
-                    c52432.label = 4;
-                    objDisassociateEmail$urbanairship_core_release = contactApiClient4.disassociateEmail$urbanairship_core_release(lastContactId, address2, optOut4, c52432);
+                    c04402.L$0 = contactManager;
+                    c04402.L$1 = disassociateChannel2;
+                    c04402.L$2 = lastContactId;
+                    c04402.label = 4;
+                    objDisassociateEmail$urbanairship_core_release = contactApiClient4.disassociateEmail$urbanairship_core_release(lastContactId, address2, optOut4, c04402);
                     if (objDisassociateEmail$urbanairship_core_release == coroutine_suspended) {
                         return coroutine_suspended;
                     }
@@ -2214,27 +2207,27 @@ public final class ContactManager implements AuthTokenProvider {
                 }
             }
         } else if (i2 == 1) {
-            String str = (String) c52432.L$2;
-            disassociateChannel2 = (ContactOperation.DisassociateChannel) c52432.L$1;
-            ContactManager contactManager2 = (ContactManager) c52432.L$0;
+            String str = (String) c04402.L$2;
+            disassociateChannel2 = (ContactOperation.DisassociateChannel) c04402.L$1;
+            ContactManager contactManager2 = (ContactManager) c04402.L$0;
             ResultKt.throwOnFailure(obj);
             objDisassociateChannel$urbanairship_core_release2 = obj;
             lastContactId = str;
             contactManager = contactManager2;
             requestResult = (RequestResult) objDisassociateChannel$urbanairship_core_release2;
         } else if (i2 == 2) {
-            String str2 = (String) c52432.L$2;
-            disassociateChannel2 = (ContactOperation.DisassociateChannel) c52432.L$1;
-            ContactManager contactManager3 = (ContactManager) c52432.L$0;
+            String str2 = (String) c04402.L$2;
+            disassociateChannel2 = (ContactOperation.DisassociateChannel) c04402.L$1;
+            ContactManager contactManager3 = (ContactManager) c04402.L$0;
             ResultKt.throwOnFailure(obj);
             objDisassociateSms$urbanairship_core_release = obj;
             lastContactId = str2;
             contactManager = contactManager3;
             requestResult = (RequestResult) objDisassociateSms$urbanairship_core_release;
         } else if (i2 == 3) {
-            String str3 = (String) c52432.L$2;
-            disassociateChannel2 = (ContactOperation.DisassociateChannel) c52432.L$1;
-            ContactManager contactManager4 = (ContactManager) c52432.L$0;
+            String str3 = (String) c04402.L$2;
+            disassociateChannel2 = (ContactOperation.DisassociateChannel) c04402.L$1;
+            ContactManager contactManager4 = (ContactManager) c04402.L$0;
             ResultKt.throwOnFailure(obj);
             objDisassociateChannel$urbanairship_core_release = obj;
             lastContactId = str3;
@@ -2244,9 +2237,9 @@ public final class ContactManager implements AuthTokenProvider {
             if (i2 != 4) {
                 throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
-            String str4 = (String) c52432.L$2;
-            disassociateChannel2 = (ContactOperation.DisassociateChannel) c52432.L$1;
-            ContactManager contactManager5 = (ContactManager) c52432.L$0;
+            String str4 = (String) c04402.L$2;
+            disassociateChannel2 = (ContactOperation.DisassociateChannel) c04402.L$1;
+            ContactManager contactManager5 = (ContactManager) c04402.L$0;
             ResultKt.throwOnFailure(obj);
             objDisassociateEmail$urbanairship_core_release = obj;
             lastContactId = str4;
@@ -2294,7 +2287,7 @@ public final class ContactManager implements AuthTokenProvider {
                     for (AnonChannel anonChannel : associatedChannels) {
                         arrayList.add(new ConflictEvent.ChannelInfo(anonChannel.getChannelId(), anonChannel.getChannelType()));
                     }
-                    channel.mo5925trySendJP2dKIU(new ConflictEvent(tagGroups, attributes, subscriptionLists, arrayList, namedUserId));
+                    channel.trySend-JP2dKIU(new ConflictEvent(tagGroups, attributes, subscriptionLists, arrayList, namedUserId));
                     setAnonData(null);
                 }
             }
@@ -2447,7 +2440,7 @@ public final class ContactManager implements AuthTokenProvider {
         }
 
         public String toString() {
-            return "OperationGroup(operations=" + this.operations + ", merged=" + this.merged + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "OperationGroup(operations=" + this.operations + ", merged=" + this.merged + ')';
         }
 
         public OperationGroup(List operations, ContactOperation merged) {
@@ -2487,7 +2480,7 @@ public final class ContactManager implements AuthTokenProvider {
         }
 
         public String toString() {
-            return "OperationEntry(dateMillis=" + this.dateMillis + ", operation=" + this.operation + ", identifier=" + this.identifier + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "OperationEntry(dateMillis=" + this.dateMillis + ", operation=" + this.operation + ", identifier=" + this.identifier + ')';
         }
 
         public OperationEntry(long j, ContactOperation operation, String identifier) {
@@ -2572,7 +2565,7 @@ public final class ContactManager implements AuthTokenProvider {
             Intrinsics.checkNotNullExpressionValue(jsonMapRequireMap, "requireMap(...)");
             JsonValue jsonValue4 = jsonMapRequireMap.get("timestamp");
             if (jsonValue4 == null) {
-                throw new JsonException("Missing required field: 'timestamp" + CoreConstants.SINGLE_QUOTE_CHAR);
+                throw new JsonException("Missing required field: 'timestamp'");
             }
             Intrinsics.checkNotNull(jsonValue4);
             KClass orCreateKotlinClass2 = Reflection.getOrCreateKotlinClass(Long.class);
@@ -2594,17 +2587,17 @@ public final class ContactManager implements AuthTokenProvider {
                         lValueOf = Long.valueOf(jsonValue4.getLong(0L));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(ULong.class))) {
                         str = "Missing required field: '";
-                        lValueOf = (Long) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue4.getLong(0L)));
+                        lValueOf = (Long) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue4.getLong(0L)));
                     } else {
                         str = "Missing required field: '";
                         if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                            lValueOf = (Long) Double.valueOf(jsonValue4.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                            lValueOf = (Long) Double.valueOf(jsonValue4.getDouble(0.0d));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                            lValueOf = (Long) Float.valueOf(jsonValue4.getFloat(BitmapDescriptorFactory.HUE_RED));
+                            lValueOf = (Long) Float.valueOf(jsonValue4.getFloat(0.0f));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class))) {
                             lValueOf = (Long) Integer.valueOf(jsonValue4.getInt(0));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                            lValueOf = (Long) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue4.getInt(0)));
+                            lValueOf = (Long) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue4.getInt(0)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                             Object objOptList2 = jsonValue4.optList();
                             if (objOptList2 == null) {
@@ -2619,7 +2612,7 @@ public final class ContactManager implements AuthTokenProvider {
                             lValueOf = (Long) objOptMap2;
                         } else {
                             if (!Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                throw new JsonException("Invalid type '" + Long.class.getSimpleName() + "' for field 'timestamp" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException("Invalid type '" + Long.class.getSimpleName() + "' for field 'timestamp'");
                             }
                             Object jsonValue5 = jsonValue4.getJsonValue();
                             if (jsonValue5 == null) {
@@ -2637,7 +2630,7 @@ public final class ContactManager implements AuthTokenProvider {
                     Intrinsics.checkNotNullExpressionValue(jsonMapRequireMap2, "requireMap(...)");
                     jsonValue2 = jsonMapRequireMap2.get("identifier");
                     if (jsonValue2 != null) {
-                        throw new JsonException(str + "identifier" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException(str + "identifier'");
                     }
                     Intrinsics.checkNotNull(jsonValue2);
                     orCreateKotlinClass = Reflection.getOrCreateKotlinClass(String.class);
@@ -2656,15 +2649,15 @@ public final class ContactManager implements AuthTokenProvider {
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                         strOptString = (String) Long.valueOf(jsonValue2.getLong(0L));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                        strOptString = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue2.getLong(0L)));
+                        strOptString = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue2.getLong(0L)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        strOptString = (String) Double.valueOf(jsonValue2.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        strOptString = (String) Double.valueOf(jsonValue2.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                        strOptString = (String) Float.valueOf(jsonValue2.getFloat(BitmapDescriptorFactory.HUE_RED));
+                        strOptString = (String) Float.valueOf(jsonValue2.getFloat(0.0f));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
                         strOptString = (String) Integer.valueOf(jsonValue2.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                        strOptString = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue2.getInt(0)));
+                        strOptString = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue2.getInt(0)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                         objOptList = jsonValue2.optList();
                         if (objOptList != null) {
@@ -2679,7 +2672,7 @@ public final class ContactManager implements AuthTokenProvider {
                         strOptString = (String) objOptMap;
                     } else {
                         if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                            throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'identifier" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'identifier'");
                         }
                         jsonValue3 = jsonValue2.getJsonValue();
                         if (jsonValue3 != null) {
@@ -2701,7 +2694,7 @@ public final class ContactManager implements AuthTokenProvider {
             Intrinsics.checkNotNullExpressionValue(jsonMapRequireMap3, "requireMap(...)");
             jsonValue2 = jsonMapRequireMap3.get("identifier");
             if (jsonValue2 != null) {
-                throw new JsonException(str + "identifier" + CoreConstants.SINGLE_QUOTE_CHAR);
+                throw new JsonException(str + "identifier'");
             }
             Intrinsics.checkNotNull(jsonValue2);
             orCreateKotlinClass = Reflection.getOrCreateKotlinClass(String.class);
@@ -2720,15 +2713,15 @@ public final class ContactManager implements AuthTokenProvider {
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                 strOptString = (String) Long.valueOf(jsonValue2.getLong(0L));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                strOptString = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue2.getLong(0L)));
+                strOptString = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue2.getLong(0L)));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                strOptString = (String) Double.valueOf(jsonValue2.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                strOptString = (String) Double.valueOf(jsonValue2.getDouble(0.0d));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                strOptString = (String) Float.valueOf(jsonValue2.getFloat(BitmapDescriptorFactory.HUE_RED));
+                strOptString = (String) Float.valueOf(jsonValue2.getFloat(0.0f));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
                 strOptString = (String) Integer.valueOf(jsonValue2.getInt(0));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                strOptString = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue2.getInt(0)));
+                strOptString = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue2.getInt(0)));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                 objOptList = jsonValue2.optList();
                 if (objOptList != null) {
@@ -2743,7 +2736,7 @@ public final class ContactManager implements AuthTokenProvider {
                 strOptString = (String) objOptMap;
             } else {
                 if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                    throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'identifier" + CoreConstants.SINGLE_QUOTE_CHAR);
+                    throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'identifier'");
                 }
                 jsonValue3 = jsonValue2.getJsonValue();
                 if (jsonValue3 != null) {
@@ -2757,7 +2750,7 @@ public final class ContactManager implements AuthTokenProvider {
         @Override // com.urbanairship.json.JsonSerializable
         /* JADX INFO: renamed from: toJsonValue */
         public JsonValue getJsonValue() {
-            JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.m1842to("timestamp", Long.valueOf(this.dateMillis)), TuplesKt.m1842to("operation", this.operation), TuplesKt.m1842to("identifier", this.identifier)).getJsonValue();
+            JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.to("timestamp", Long.valueOf(this.dateMillis)), TuplesKt.to("operation", this.operation), TuplesKt.to("identifier", this.identifier)).getJsonValue();
             Intrinsics.checkNotNullExpressionValue(jsonValue, "toJsonValue(...)");
             return jsonValue;
         }

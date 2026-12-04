@@ -8,7 +8,7 @@ import com.google.android.gms.maps.model.CameraPosition;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.LatLngBounds;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public interface ICameraUpdateFactoryDelegate extends IInterface {
     @NonNull
     IObjectWrapper newCameraPosition(@NonNull CameraPosition cameraPosition) throws RemoteException;

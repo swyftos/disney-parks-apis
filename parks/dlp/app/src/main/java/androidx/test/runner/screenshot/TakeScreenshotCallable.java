@@ -7,7 +7,7 @@ import androidx.annotation.VisibleForTesting;
 import java.lang.ref.WeakReference;
 import java.util.concurrent.Callable;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final class TakeScreenshotCallable implements Callable<Bitmap> {
     private WeakReference viewRef;
 

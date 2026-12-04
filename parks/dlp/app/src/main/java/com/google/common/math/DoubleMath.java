@@ -1,6 +1,5 @@
 package com.google.common.math;
 
-import androidx.camera.video.AudioStats;
 import com.google.common.annotations.GwtCompatible;
 import com.google.common.annotations.GwtIncompatible;
 import com.google.common.base.Preconditions;
@@ -9,7 +8,7 @@ import java.math.BigInteger;
 import java.math.RoundingMode;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible(emulated = true)
 public final class DoubleMath {
     private static final double LN_2 = Math.log(2.0d);
@@ -19,21 +18,21 @@ public final class DoubleMath {
         if (!DoubleUtils.isFinite(d)) {
             throw new ArithmeticException("input is infinite or NaN");
         }
-        switch (C40761.$SwitchMap$java$math$RoundingMode[roundingMode.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$java$math$RoundingMode[roundingMode.ordinal()]) {
             case 1:
                 MathPreconditions.checkRoundingUnnecessary(isMathematicalInteger(d));
                 return d;
             case 2:
-                return (d >= AudioStats.AUDIO_AMPLITUDE_NONE || isMathematicalInteger(d)) ? d : ((long) d) - 1;
+                return (d >= 0.0d || isMathematicalInteger(d)) ? d : ((long) d) - 1;
             case 3:
-                return (d <= AudioStats.AUDIO_AMPLITUDE_NONE || isMathematicalInteger(d)) ? d : ((long) d) + 1;
+                return (d <= 0.0d || isMathematicalInteger(d)) ? d : ((long) d) + 1;
             case 4:
                 return d;
             case 5:
                 if (isMathematicalInteger(d)) {
                     return d;
                 }
-                return ((long) d) + ((long) (d > AudioStats.AUDIO_AMPLITUDE_NONE ? 1 : -1));
+                return ((long) d) + ((long) (d > 0.0d ? 1 : -1));
             case 6:
                 return Math.rint(d);
             case 7:
@@ -47,8 +46,8 @@ public final class DoubleMath {
         }
     }
 
-    /* JADX INFO: renamed from: com.google.common.math.DoubleMath$1 */
-    static /* synthetic */ class C40761 {
+    /* JADX INFO: renamed from: com.google.common.math.DoubleMath$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$java$math$RoundingMode;
 
         static {
@@ -110,12 +109,12 @@ public final class DoubleMath {
             return BigInteger.valueOf((long) dRoundIntermediate);
         }
         BigInteger bigIntegerShiftLeft = BigInteger.valueOf(DoubleUtils.getSignificand(dRoundIntermediate)).shiftLeft(Math.getExponent(dRoundIntermediate) - 52);
-        return dRoundIntermediate < AudioStats.AUDIO_AMPLITUDE_NONE ? bigIntegerShiftLeft.negate() : bigIntegerShiftLeft;
+        return dRoundIntermediate < 0.0d ? bigIntegerShiftLeft.negate() : bigIntegerShiftLeft;
     }
 
     @GwtIncompatible
     public static boolean isPowerOfTwo(double d) {
-        if (d <= AudioStats.AUDIO_AMPLITUDE_NONE || !DoubleUtils.isFinite(d)) {
+        if (d <= 0.0d || !DoubleUtils.isFinite(d)) {
             return false;
         }
         long significand = DoubleUtils.getSignificand(d);
@@ -133,12 +132,12 @@ public final class DoubleMath {
     public static int log2(double d, RoundingMode roundingMode) {
         boolean zIsPowerOfTwo;
         boolean z = false;
-        Preconditions.checkArgument(d > AudioStats.AUDIO_AMPLITUDE_NONE && DoubleUtils.isFinite(d), "x must be positive and finite");
+        Preconditions.checkArgument(d > 0.0d && DoubleUtils.isFinite(d), "x must be positive and finite");
         int exponent = Math.getExponent(d);
         if (!DoubleUtils.isNormal(d)) {
             return log2(d * 4.503599627370496E15d, roundingMode) - 52;
         }
-        switch (C40761.$SwitchMap$java$math$RoundingMode[roundingMode.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$java$math$RoundingMode[roundingMode.ordinal()]) {
             case 1:
                 MathPreconditions.checkRoundingUnnecessary(isPowerOfTwo(d));
                 if (z) {
@@ -190,7 +189,7 @@ public final class DoubleMath {
 
     @GwtIncompatible
     public static boolean isMathematicalInteger(double d) {
-        return DoubleUtils.isFinite(d) && (d == AudioStats.AUDIO_AMPLITUDE_NONE || 52 - Long.numberOfTrailingZeros(DoubleUtils.getSignificand(d)) <= Math.getExponent(d));
+        return DoubleUtils.isFinite(d) && (d == 0.0d || 52 - Long.numberOfTrailingZeros(DoubleUtils.getSignificand(d)) <= Math.getExponent(d));
     }
 
     public static double factorial(int i) {

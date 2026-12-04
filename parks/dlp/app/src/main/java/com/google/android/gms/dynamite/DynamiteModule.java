@@ -12,8 +12,7 @@ import android.os.SystemClock;
 import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.media3.extractor.p007ts.TsExtractor;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
+import com.facebook.common.util.UriUtil;
 import com.google.android.gms.common.GoogleApiAvailabilityLight;
 import com.google.android.gms.common.annotation.KeepForSdk;
 import com.google.android.gms.common.internal.Objects;
@@ -28,7 +27,7 @@ import dalvik.system.DelegateLastClassLoader;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @KeepForSdk
 public final class DynamiteModule {
 
@@ -290,59 +289,59 @@ public final class DynamiteModule {
                                                         throw th;
                                                     }
                                                 }
-                                            } catch (RemoteException e) {
-                                                e = e;
-                                                throw new LoadingException("Failed to load remote module.", e, null);
-                                            } catch (LoadingException e2) {
-                                                throw e2;
                                             } catch (Throwable th4) {
                                                 th = th4;
-                                                CrashUtils.addDynamiteErrorToDropBox(context, th);
-                                                throw new LoadingException("Failed to load remote module.", th, null);
                                             }
-                                        } catch (RemoteException e3) {
-                                            e = e3;
+                                        } catch (RemoteException e) {
+                                            e = e;
                                             throw new LoadingException("Failed to load remote module.", e, null);
-                                        } catch (LoadingException e4) {
-                                            throw e4;
+                                        } catch (LoadingException e2) {
+                                            throw e2;
                                         } catch (Throwable th5) {
                                             th = th5;
                                             CrashUtils.addDynamiteErrorToDropBox(context, th);
                                             throw new LoadingException("Failed to load remote module.", th, null);
                                         }
+                                    } catch (RemoteException e3) {
+                                        e = e3;
+                                        throw new LoadingException("Failed to load remote module.", e, null);
+                                    } catch (LoadingException e4) {
+                                        throw e4;
                                     } catch (Throwable th6) {
                                         th = th6;
+                                        CrashUtils.addDynamiteErrorToDropBox(context, th);
+                                        throw new LoadingException("Failed to load remote module.", th, null);
                                     }
                                 } catch (LoadingException e5) {
                                     e = e5;
-                                    zznVar2 = zznVar2;
                                     Log.w("DynamiteModule", "Failed to load remote module: " + e.getMessage());
                                     i = selectionResultSelectModule.localVersion;
-                                    if (i != 0) {
+                                    if (i != 0 || versionPolicy.selectModule(context, str, new zzo(i, 0)).selection != -1) {
+                                        throw new LoadingException("Remote load failed. No local fallback found.", e, null);
                                     }
-                                    throw new LoadingException("Remote load failed. No local fallback found.", e, null);
-                                } catch (Throwable th7) {
-                                    th = th7;
-                                    if (jLongValue == 0) {
-                                        zzh.remove();
-                                    } else {
-                                        zzh.set(l);
-                                    }
-                                    Cursor cursor2 = zznVar3.zza;
-                                    if (cursor2 != null) {
-                                        cursor2.close();
-                                    }
-                                    zzg.set(zznVar2);
-                                    throw th;
+                                    dynamiteModuleZzc = zzc(applicationContext, str);
                                 }
                             } catch (LoadingException e6) {
                                 e = e6;
+                                zznVar2 = zznVar2;
                                 Log.w("DynamiteModule", "Failed to load remote module: " + e.getMessage());
                                 i = selectionResultSelectModule.localVersion;
-                                if (i != 0 || versionPolicy.selectModule(context, str, new zzo(i, 0)).selection != -1) {
-                                    throw new LoadingException("Remote load failed. No local fallback found.", e, null);
+                                if (i != 0) {
                                 }
-                                dynamiteModuleZzc = zzc(applicationContext, str);
+                                throw new LoadingException("Remote load failed. No local fallback found.", e, null);
+                            } catch (Throwable th7) {
+                                th = th7;
+                                if (jLongValue == 0) {
+                                    zzh.remove();
+                                } else {
+                                    zzh.set(l);
+                                }
+                                Cursor cursor2 = zznVar3.zza;
+                                if (cursor2 != null) {
+                                    cursor2.close();
+                                }
+                                zzg.set(zznVar2);
+                                throw th;
                             }
                         } catch (Throwable th8) {
                             th = th8;
@@ -362,7 +361,7 @@ public final class DynamiteModule {
                     return dynamiteModuleZzc;
                 }
             }
-            throw new LoadingException("No acceptable module " + str + " found. Local version is " + selectionResultSelectModule.localVersion + " and remote version is " + selectionResultSelectModule.remoteVersion + InstructionFileId.DOT, null);
+            throw new LoadingException("No acceptable module " + str + " found. Local version is " + selectionResultSelectModule.localVersion + " and remote version is " + selectionResultSelectModule.remoteVersion + ".", null);
         } catch (Throwable th9) {
             th = th9;
         }
@@ -498,11 +497,11 @@ public final class DynamiteModule {
                                 Log.w("DynamiteModule", "IDynamite loader version < 2, falling back to getModuleVersion2");
                                 iZzf = zzqVarZzg.zzf(ObjectWrapper.wrap(context), str, z);
                             }
-                        } catch (Throwable th3) {
-                            th = th3;
+                        } catch (RemoteException e5) {
+                            e = e5;
                         }
-                    } catch (RemoteException e5) {
-                        e = e5;
+                    } catch (Throwable th3) {
+                        th = th3;
                     }
                 }
                 return iZzf;
@@ -534,7 +533,7 @@ public final class DynamiteModule {
         try {
             try {
                 boolean z3 = true;
-                Cursor cursorQuery = context.getContentResolver().query(new Uri.Builder().scheme("content").authority("com.google.android.gms.chimera").path(true != z ? "api" : "api_force_staging").appendPath(str).appendQueryParameter("requestStartTime", String.valueOf(((Long) zzh.get()).longValue())).build(), null, null, null, null);
+                Cursor cursorQuery = context.getContentResolver().query(new Uri.Builder().scheme(UriUtil.LOCAL_CONTENT_SCHEME).authority("com.google.android.gms.chimera").path(true != z ? "api" : "api_force_staging").appendPath(str).appendQueryParameter("requestStartTime", String.valueOf(((Long) zzh.get()).longValue())).build(), null, null, null, null);
                 if (cursorQuery != null) {
                     try {
                         if (cursorQuery.moveToFirst()) {
@@ -582,18 +581,18 @@ public final class DynamiteModule {
                 }
                 Log.w("DynamiteModule", "Failed to retrieve remote module version.");
                 throw new LoadingException("Failed to connect to dynamite module ContentResolver.", r3 == true ? 1 : 0);
-            } catch (Exception e3) {
-                e = e3;
             } catch (Throwable th3) {
                 th = th3;
+                r0 = context;
                 if (r0 != 0) {
                     r0.close();
                 }
                 throw th;
             }
+        } catch (Exception e3) {
+            e = e3;
         } catch (Throwable th4) {
             th = th4;
-            r0 = context;
             if (r0 != 0) {
                 r0.close();
             }
@@ -645,7 +644,7 @@ public final class DynamiteModule {
                 z = true;
             }
             zzf = Boolean.valueOf(z);
-            if (z && (applicationInfo = providerInfoResolveContentProvider.applicationInfo) != null && (applicationInfo.flags & TsExtractor.TS_STREAM_TYPE_AC3) == 0) {
+            if (z && (applicationInfo = providerInfoResolveContentProvider.applicationInfo) != null && (applicationInfo.flags & 129) == 0) {
                 Log.i("DynamiteModule", "Non-system-image GmsCore APK, forcing V1");
                 zzd = true;
             }

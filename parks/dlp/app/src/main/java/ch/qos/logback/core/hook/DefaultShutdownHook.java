@@ -1,11 +1,10 @@
 package ch.qos.logback.core.hook;
 
-import androidx.camera.video.AudioStats;
 import ch.qos.logback.core.util.Duration;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class DefaultShutdownHook extends ShutdownHookBase {
-    public static final Duration DEFAULT_DELAY = Duration.buildByMilliseconds(AudioStats.AUDIO_AMPLITUDE_NONE);
+    public static final Duration DEFAULT_DELAY = Duration.buildByMilliseconds(0.0d);
     private Duration delay = DEFAULT_DELAY;
 
     public Duration getDelay() {

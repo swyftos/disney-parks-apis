@@ -6,9 +6,8 @@ import android.animation.ObjectAnimator;
 import android.util.Property;
 import androidx.interpolator.view.animation.FastOutSlowInInterpolator;
 import androidx.vectordrawable.graphics.drawable.Animatable2Compat;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class LinearIndeterminateContiguousAnimatorDelegate extends IndeterminateAnimatorDelegate {
     private static final Property ANIMATION_FRACTION = new Property(Float.class, "animationFraction") { // from class: com.google.android.material.progressindicator.LinearIndeterminateContiguousAnimatorDelegate.2
         @Override // android.util.Property
@@ -56,7 +55,7 @@ final class LinearIndeterminateContiguousAnimatorDelegate extends IndeterminateA
 
     private void maybeInitializeAnimators() {
         if (this.animator == null) {
-            ObjectAnimator objectAnimatorOfFloat = ObjectAnimator.ofFloat(this, (Property<LinearIndeterminateContiguousAnimatorDelegate, Float>) ANIMATION_FRACTION, BitmapDescriptorFactory.HUE_RED, 1.0f);
+            ObjectAnimator objectAnimatorOfFloat = ObjectAnimator.ofFloat(this, (Property<LinearIndeterminateContiguousAnimatorDelegate, Float>) ANIMATION_FRACTION, 0.0f, 1.0f);
             this.animator = objectAnimatorOfFloat;
             objectAnimatorOfFloat.setDuration(333L);
             this.animator.setInterpolator(null);
@@ -87,7 +86,7 @@ final class LinearIndeterminateContiguousAnimatorDelegate extends IndeterminateA
     }
 
     private void updateSegmentPositions(int i) {
-        ((DrawingDelegate.ActiveIndicator) this.activeIndicators.get(0)).startFraction = BitmapDescriptorFactory.HUE_RED;
+        ((DrawingDelegate.ActiveIndicator) this.activeIndicators.get(0)).startFraction = 0.0f;
         float fractionInRange = getFractionInRange(i, 0, 667);
         DrawingDelegate.ActiveIndicator activeIndicator = (DrawingDelegate.ActiveIndicator) this.activeIndicators.get(0);
         DrawingDelegate.ActiveIndicator activeIndicator2 = (DrawingDelegate.ActiveIndicator) this.activeIndicators.get(1);

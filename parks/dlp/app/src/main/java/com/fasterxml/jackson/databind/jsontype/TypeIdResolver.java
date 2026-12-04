@@ -5,11 +5,11 @@ import com.fasterxml.jackson.databind.DatabindContext;
 import com.fasterxml.jackson.databind.JavaType;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public interface TypeIdResolver {
     String getDescForKnownTypeIds();
 
-    JsonTypeInfo.EnumC3333Id getMechanism();
+    JsonTypeInfo.Id getMechanism();
 
     String idFromBaseType();
 

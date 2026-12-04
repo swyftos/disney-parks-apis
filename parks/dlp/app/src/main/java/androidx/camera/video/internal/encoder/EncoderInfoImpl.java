@@ -4,7 +4,7 @@ import android.media.MediaCodecInfo;
 import androidx.annotation.NonNull;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public abstract class EncoderInfoImpl implements EncoderInfo {
     protected final MediaCodecInfo.CodecCapabilities mCodecCapabilities;
     private final MediaCodecInfo mMediaCodecInfo;

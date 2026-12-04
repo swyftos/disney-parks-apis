@@ -9,7 +9,7 @@ import com.google.android.gms.common.internal.GmsLogger;
 import com.google.android.gms.common.util.PlatformVersion;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @KeepForSdk
 public class CommonUtils {
     private static final GmsLogger zza = new GmsLogger("CommonUtils", "");
@@ -20,7 +20,7 @@ public class CommonUtils {
         try {
             return String.valueOf(context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionCode);
         } catch (PackageManager.NameNotFoundException e) {
-            zza.m1443e("CommonUtils", "Exception thrown when trying to get app version ".concat(e.toString()));
+            zza.e("CommonUtils", "Exception thrown when trying to get app version ".concat(e.toString()));
             return "";
         }
     }

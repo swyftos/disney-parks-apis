@@ -10,7 +10,7 @@ import java.io.IOException;
 import java.net.URL;
 import java.net.URLConnection;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class ConnectionUtils {
     private static boolean isInstalled = false;
@@ -33,13 +33,13 @@ public class ConnectionUtils {
         }
         int iInstallSecurityProvider = NetworkProviderInstaller.installSecurityProvider(context);
         if (iInstallSecurityProvider == 0) {
-            UALog.m1748i("Network Security Provider installed.", new Object[0]);
+            UALog.i("Network Security Provider installed.", new Object[0]);
             skipInstall = true;
             isInstalled = true;
         } else if (iInstallSecurityProvider == 1) {
-            UALog.m1748i("Network Security Provider failed to install with a recoverable error.", new Object[0]);
+            UALog.i("Network Security Provider failed to install with a recoverable error.", new Object[0]);
         } else if (iInstallSecurityProvider == 2) {
-            UALog.m1748i("Network Security Provider failed to install.", new Object[0]);
+            UALog.i("Network Security Provider failed to install.", new Object[0]);
             skipInstall = true;
         }
         return isInstalled;

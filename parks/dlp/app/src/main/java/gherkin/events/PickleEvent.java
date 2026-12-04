@@ -2,7 +2,7 @@ package gherkin.events;
 
 import gherkin.pickles.Pickle;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class PickleEvent implements CucumberEvent {
     public final Pickle pickle;
     private final String type = "pickle";

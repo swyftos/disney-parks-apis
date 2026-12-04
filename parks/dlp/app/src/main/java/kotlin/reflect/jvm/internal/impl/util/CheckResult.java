@@ -4,7 +4,7 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class CheckResult {
     private final boolean isSuccess;
 
@@ -16,10 +16,10 @@ public abstract class CheckResult {
         private final String error;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        public IllegalSignature(@NotNull String error) {
+        public IllegalSignature(@NotNull String str) {
             super(false, null);
-            Intrinsics.checkNotNullParameter(error, "error");
-            this.error = error;
+            Intrinsics.checkNotNullParameter(str, "error");
+            this.error = str;
         }
     }
 

@@ -2,12 +2,12 @@ package io.cucumber.core.cli;
 
 import cucumber.runtime.Env;
 import cucumber.runtime.Runtime;
-import cucumber.runtime.p101io.MultiLoader;
+import cucumber.runtime.io.MultiLoader;
 import io.cucumber.core.options.CommandlineOptionsParser;
 import io.cucumber.core.options.EnvironmentOptionsParser;
 import io.cucumber.core.options.RuntimeOptions;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class Main {
     public static void main(String[] strArr) {
         System.exit(run(strArr, Thread.currentThread().getContextClassLoader()));

@@ -22,7 +22,7 @@ import org.junit.runner.manipulation.Sorter;
 import org.junit.runner.notification.Failure;
 import org.junit.runner.notification.RunNotifier;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class JUnit38ClassRunner extends Runner implements Filterable, Orderable {
     private volatile Test test;
 
@@ -80,7 +80,7 @@ public class JUnit38ClassRunner extends Runner implements Filterable, Orderable 
         setTest(test);
     }
 
-    @Override // org.junit.runner.Runner
+    @Override // org.junit.runner.Runner, io.cucumber.junit.PickleRunners.PickleRunner
     public void run(RunNotifier runNotifier) {
         TestResult testResult = new TestResult();
         testResult.addListener(createAdaptingListener(runNotifier));

@@ -1,11 +1,11 @@
 package org.apache.commons.lang3.concurrent;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import java.util.concurrent.atomic.AtomicReference;
 import org.apache.commons.lang3.function.FailableConsumer;
 import org.apache.commons.lang3.function.FailableSupplier;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class AtomicInitializer<T> extends AbstractConcurrentInitializer<T, ConcurrentException> {
     private static final Object NO_INIT = new Object();
     private final AtomicReference reference;
@@ -37,7 +37,7 @@ public class AtomicInitializer<T> extends AbstractConcurrentInitializer<T, Concu
             return t;
         }
         T tInitialize = initialize();
-        return !PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.reference, getNoInit(), tInitialize) ? (T) this.reference.get() : tInitialize;
+        return !PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.reference, getNoInit(), tInitialize) ? (T) this.reference.get() : tInitialize;
     }
 
     private Object getNoInit() {

@@ -7,9 +7,8 @@ import android.os.LocaleList;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.accessibility.AccessibilityWindowInfo;
 import androidx.core.os.LocaleListCompat;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class AccessibilityWindowInfoCompat {
     public static final int TYPE_ACCESSIBILITY_OVERLAY = 4;
     public static final int TYPE_APPLICATION = 1;
@@ -199,7 +198,7 @@ public class AccessibilityWindowInfoCompat {
         sb.append(getTransitionTimeMillis());
         sb.append(", locales=");
         sb.append(getLocales());
-        sb.append(AbstractJsonLexerKt.END_LIST);
+        sb.append(']');
         return sb.toString();
     }
 

@@ -29,7 +29,7 @@ import java.util.concurrent.TimeUnit;
 import javax.annotation.Nullable;
 import javax.annotation.concurrent.ThreadSafe;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @ThreadSafe
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class DiskStorageCache implements FileCache, DiskTrimmable {
@@ -158,7 +158,7 @@ public class DiskStorageCache implements FileCache, DiskTrimmable {
         try {
             this.mCountDownLatch.await();
         } catch (InterruptedException unused) {
-            FLog.m1287e((Class<?>) TAG, "Memory Index is not ready yet. ");
+            FLog.e((Class<?>) TAG, "Memory Index is not ready yet. ");
         }
     }
 
@@ -308,13 +308,13 @@ public class DiskStorageCache implements FileCache, DiskTrimmable {
                         cacheEventListener2.onWriteSuccess(cacheKey2);
                     }
                     if (!inserterStartInsert.cleanUp()) {
-                        FLog.m1287e((Class<?>) TAG, "Failed to delete temp file");
+                        FLog.e((Class<?>) TAG, "Failed to delete temp file");
                     }
                     cacheKey2.recycle();
                     return binaryResourceEndInsert;
                 } catch (Throwable th) {
                     if (!inserterStartInsert.cleanUp()) {
-                        FLog.m1287e((Class<?>) TAG, "Failed to delete temp file");
+                        FLog.e((Class<?>) TAG, "Failed to delete temp file");
                     }
                     throw th;
                 }
@@ -324,7 +324,7 @@ public class DiskStorageCache implements FileCache, DiskTrimmable {
                 if (cacheEventListener3 != null) {
                     cacheEventListener3.onWriteException(cacheKey2);
                 }
-                FLog.m1288e((Class<?>) TAG, "Failed inserting a file into the cache", e);
+                FLog.e((Class<?>) TAG, "Failed inserting a file into the cache", e);
                 throw e;
             }
         } catch (Throwable th2) {
@@ -395,12 +395,12 @@ public class DiskStorageCache implements FileCache, DiskTrimmable {
                         maybeUpdateFileCacheSize();
                         this.mCacheStats.increment(-j3, -i);
                     }
-                } catch (Throwable th) {
-                    throw th;
+                } catch (IOException e2) {
+                    e = e2;
+                    j2 = 0;
                 }
-            } catch (IOException e2) {
-                e = e2;
-                j2 = 0;
+            } catch (Throwable th) {
+                throw th;
             }
         }
         return jMax;

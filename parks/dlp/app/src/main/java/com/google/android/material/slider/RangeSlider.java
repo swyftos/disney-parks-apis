@@ -18,13 +18,13 @@ import androidx.annotation.IntRange;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.Px;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.R;
 import com.google.android.material.internal.ThemeEnforcement;
+import com.google.android.material.transformation.FabTransformationScrimBehavior;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class RangeSlider extends BaseSlider<RangeSlider, OnChangeListener, OnSliderTouchListener> {
     private float minSeparation;
     private int separationUnit;
@@ -286,7 +286,7 @@ public class RangeSlider extends BaseSlider<RangeSlider, OnChangeListener, OnSli
     }
 
     @Override // com.google.android.material.slider.BaseSlider
-    public /* bridge */ /* synthetic */ void setHaloRadius(@IntRange(from = 0) @Px int i) {
+    public /* bridge */ /* synthetic */ void setHaloRadius(@IntRange(from = FabTransformationScrimBehavior.COLLAPSE_DELAY) @Px int i) {
         super.setHaloRadius(i);
     }
 
@@ -326,7 +326,7 @@ public class RangeSlider extends BaseSlider<RangeSlider, OnChangeListener, OnSli
     }
 
     @Override // com.google.android.material.slider.BaseSlider
-    public /* bridge */ /* synthetic */ void setThumbHeight(@IntRange(from = 0) @Px int i) {
+    public /* bridge */ /* synthetic */ void setThumbHeight(@IntRange(from = FabTransformationScrimBehavior.COLLAPSE_DELAY) @Px int i) {
         super.setThumbHeight(i);
     }
 
@@ -336,7 +336,7 @@ public class RangeSlider extends BaseSlider<RangeSlider, OnChangeListener, OnSli
     }
 
     @Override // com.google.android.material.slider.BaseSlider
-    public /* bridge */ /* synthetic */ void setThumbRadius(@IntRange(from = 0) @Px int i) {
+    public /* bridge */ /* synthetic */ void setThumbRadius(@IntRange(from = FabTransformationScrimBehavior.COLLAPSE_DELAY) @Px int i) {
         super.setThumbRadius(i);
     }
 
@@ -376,7 +376,7 @@ public class RangeSlider extends BaseSlider<RangeSlider, OnChangeListener, OnSli
     }
 
     @Override // com.google.android.material.slider.BaseSlider
-    public /* bridge */ /* synthetic */ void setThumbWidth(@IntRange(from = 0) @Px int i) {
+    public /* bridge */ /* synthetic */ void setThumbWidth(@IntRange(from = FabTransformationScrimBehavior.COLLAPSE_DELAY) @Px int i) {
         super.setThumbWidth(i);
     }
 
@@ -386,7 +386,7 @@ public class RangeSlider extends BaseSlider<RangeSlider, OnChangeListener, OnSli
     }
 
     @Override // com.google.android.material.slider.BaseSlider
-    public /* bridge */ /* synthetic */ void setTickActiveRadius(@IntRange(from = 0) @Px int i) {
+    public /* bridge */ /* synthetic */ void setTickActiveRadius(@IntRange(from = FabTransformationScrimBehavior.COLLAPSE_DELAY) @Px int i) {
         super.setTickActiveRadius(i);
     }
 
@@ -396,7 +396,7 @@ public class RangeSlider extends BaseSlider<RangeSlider, OnChangeListener, OnSli
     }
 
     @Override // com.google.android.material.slider.BaseSlider
-    public /* bridge */ /* synthetic */ void setTickInactiveRadius(@IntRange(from = 0) @Px int i) {
+    public /* bridge */ /* synthetic */ void setTickInactiveRadius(@IntRange(from = FabTransformationScrimBehavior.COLLAPSE_DELAY) @Px int i) {
         super.setTickInactiveRadius(i);
     }
 
@@ -421,7 +421,7 @@ public class RangeSlider extends BaseSlider<RangeSlider, OnChangeListener, OnSli
     }
 
     @Override // com.google.android.material.slider.BaseSlider
-    public /* bridge */ /* synthetic */ void setTrackHeight(@IntRange(from = 0) @Px int i) {
+    public /* bridge */ /* synthetic */ void setTrackHeight(@IntRange(from = FabTransformationScrimBehavior.COLLAPSE_DELAY) @Px int i) {
         super.setTrackHeight(i);
     }
 
@@ -469,7 +469,7 @@ public class RangeSlider extends BaseSlider<RangeSlider, OnChangeListener, OnSli
         if (typedArrayObtainStyledAttributes.hasValue(R.styleable.RangeSlider_values)) {
             setValues(convertToFloat(typedArrayObtainStyledAttributes.getResources().obtainTypedArray(typedArrayObtainStyledAttributes.getResourceId(R.styleable.RangeSlider_values, 0))));
         }
-        this.minSeparation = typedArrayObtainStyledAttributes.getDimension(R.styleable.RangeSlider_minSeparation, BitmapDescriptorFactory.HUE_RED);
+        this.minSeparation = typedArrayObtainStyledAttributes.getDimension(R.styleable.RangeSlider_minSeparation, 0.0f);
         typedArrayObtainStyledAttributes.recycle();
     }
 

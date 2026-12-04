@@ -13,38 +13,30 @@ import org.bouncycastle.pqc.math.linearalgebra.ByteUtils;
 import org.bouncycastle.pqc.math.linearalgebra.GF2Vector;
 import org.bouncycastle.pqc.math.linearalgebra.IntegerFunctions;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class McElieceKobaraImaiCipher implements MessageEncryptor {
     public static final String OID = "1.3.6.1.4.1.8301.3.1.3.4.2.3";
     public static final byte[] PUBLIC_CONSTANT = "a predetermined public constant".getBytes();
     private boolean forEncryption;
-
-    /* JADX INFO: renamed from: k */
-    private int f4881k;
+    private int k;
     McElieceCCA2KeyParameters key;
     private Digest messDigest;
-
-    /* JADX INFO: renamed from: n */
-    private int f4882n;
-
-    /* JADX INFO: renamed from: sr */
-    private SecureRandom f4883sr;
-
-    /* JADX INFO: renamed from: t */
-    private int f4884t;
+    private int n;
+    private SecureRandom sr;
+    private int t;
 
     private void initCipherDecrypt(McElieceCCA2PrivateKeyParameters mcElieceCCA2PrivateKeyParameters) {
         this.messDigest = Utils.getDigest(mcElieceCCA2PrivateKeyParameters.getDigest());
-        this.f4882n = mcElieceCCA2PrivateKeyParameters.getN();
-        this.f4881k = mcElieceCCA2PrivateKeyParameters.getK();
-        this.f4884t = mcElieceCCA2PrivateKeyParameters.getT();
+        this.n = mcElieceCCA2PrivateKeyParameters.getN();
+        this.k = mcElieceCCA2PrivateKeyParameters.getK();
+        this.t = mcElieceCCA2PrivateKeyParameters.getT();
     }
 
     private void initCipherEncrypt(McElieceCCA2PublicKeyParameters mcElieceCCA2PublicKeyParameters) {
         this.messDigest = Utils.getDigest(mcElieceCCA2PublicKeyParameters.getDigest());
-        this.f4882n = mcElieceCCA2PublicKeyParameters.getN();
-        this.f4881k = mcElieceCCA2PublicKeyParameters.getK();
-        this.f4884t = mcElieceCCA2PublicKeyParameters.getT();
+        this.n = mcElieceCCA2PublicKeyParameters.getN();
+        this.k = mcElieceCCA2PublicKeyParameters.getK();
+        this.t = mcElieceCCA2PublicKeyParameters.getT();
     }
 
     public int getKeySize(McElieceCCA2KeyParameters mcElieceCCA2KeyParameters) {
@@ -66,14 +58,14 @@ public class McElieceKobaraImaiCipher implements MessageEncryptor {
             initCipherDecrypt(mcElieceCCA2PrivateKeyParameters);
         } else {
             if (!(cipherParameters instanceof ParametersWithRandom)) {
-                this.f4883sr = CryptoServicesRegistrar.getSecureRandom();
+                this.sr = CryptoServicesRegistrar.getSecureRandom();
                 McElieceCCA2PublicKeyParameters mcElieceCCA2PublicKeyParameters = (McElieceCCA2PublicKeyParameters) cipherParameters;
                 this.key = mcElieceCCA2PublicKeyParameters;
                 initCipherEncrypt(mcElieceCCA2PublicKeyParameters);
                 return;
             }
             ParametersWithRandom parametersWithRandom = (ParametersWithRandom) cipherParameters;
-            this.f4883sr = parametersWithRandom.getRandom();
+            this.sr = parametersWithRandom.getRandom();
             McElieceCCA2PublicKeyParameters mcElieceCCA2PublicKeyParameters2 = (McElieceCCA2PublicKeyParameters) parametersWithRandom.getParameters();
             this.key = mcElieceCCA2PublicKeyParameters2;
             initCipherEncrypt(mcElieceCCA2PublicKeyParameters2);
@@ -86,12 +78,12 @@ public class McElieceKobaraImaiCipher implements MessageEncryptor {
         if (this.forEncryption) {
             throw new IllegalStateException("cipher initialised for decryption");
         }
-        int i = this.f4882n >> 3;
+        int i = this.n >> 3;
         if (bArr.length < i) {
             throw new InvalidCipherTextException("Bad Padding: Ciphertext too short.");
         }
         int digestSize = this.messDigest.getDigestSize();
-        int i2 = this.f4881k >> 3;
+        int i2 = this.k >> 3;
         int length = bArr.length - i;
         if (length > 0) {
             byte[][] bArrSplit = ByteUtils.split(bArr, length);
@@ -100,13 +92,13 @@ public class McElieceKobaraImaiCipher implements MessageEncryptor {
         } else {
             bArr2 = new byte[0];
         }
-        GF2Vector[] gF2VectorArrDecryptionPrimitive = McElieceCCA2Primitives.decryptionPrimitive((McElieceCCA2PrivateKeyParameters) this.key, GF2Vector.OS2VP(this.f4882n, bArr));
+        GF2Vector[] gF2VectorArrDecryptionPrimitive = McElieceCCA2Primitives.decryptionPrimitive((McElieceCCA2PrivateKeyParameters) this.key, GF2Vector.OS2VP(this.n, bArr));
         byte[] encoded = gF2VectorArrDecryptionPrimitive[0].getEncoded();
         GF2Vector gF2Vector = gF2VectorArrDecryptionPrimitive[1];
         if (encoded.length > i2) {
             encoded = ByteUtils.subArray(encoded, 0, i2);
         }
-        byte[] bArrConcatenate = ByteUtils.concatenate(ByteUtils.concatenate(bArr2, Conversions.decode(this.f4882n, this.f4884t, gF2Vector)), encoded);
+        byte[] bArrConcatenate = ByteUtils.concatenate(ByteUtils.concatenate(bArr2, Conversions.decode(this.n, this.t, gF2Vector)), encoded);
         int length2 = bArrConcatenate.length - digestSize;
         byte[][] bArrSplit2 = ByteUtils.split(bArrConcatenate, digestSize);
         byte[] bArr3 = bArrSplit2[0];
@@ -139,8 +131,8 @@ public class McElieceKobaraImaiCipher implements MessageEncryptor {
             throw new IllegalStateException("cipher initialised for decryption");
         }
         int digestSize = this.messDigest.getDigestSize();
-        int i = this.f4881k >> 3;
-        int iBitLength = (IntegerFunctions.binomial(this.f4882n, this.f4884t).bitLength() - 1) >> 3;
+        int i = this.k >> 3;
+        int iBitLength = (IntegerFunctions.binomial(this.n, this.t).bitLength() - 1) >> 3;
         byte[] bArr2 = PUBLIC_CONSTANT;
         int length = ((i + iBitLength) - digestSize) - bArr2.length;
         if (bArr.length > length) {
@@ -152,7 +144,7 @@ public class McElieceKobaraImaiCipher implements MessageEncryptor {
         System.arraycopy(bArr, 0, bArr3, 0, bArr.length);
         System.arraycopy(bArr2, 0, bArr3, length, bArr2.length);
         byte[] bArr4 = new byte[digestSize];
-        this.f4883sr.nextBytes(bArr4);
+        this.sr.nextBytes(bArr4);
         DigestRandomGenerator digestRandomGenerator = new DigestRandomGenerator(new SHA1Digest());
         digestRandomGenerator.addSeedMaterial(bArr4);
         byte[] bArr5 = new byte[length2];
@@ -176,7 +168,7 @@ public class McElieceKobaraImaiCipher implements MessageEncryptor {
         System.arraycopy(bArrConcatenate, i2, bArr8, 0, iBitLength);
         byte[] bArr9 = new byte[i];
         System.arraycopy(bArrConcatenate, iBitLength + i2, bArr9, 0, i);
-        byte[] encoded = McElieceCCA2Primitives.encryptionPrimitive((McElieceCCA2PublicKeyParameters) this.key, GF2Vector.OS2VP(this.f4881k, bArr9), Conversions.encode(this.f4882n, this.f4884t, bArr8)).getEncoded();
+        byte[] encoded = McElieceCCA2Primitives.encryptionPrimitive((McElieceCCA2PublicKeyParameters) this.key, GF2Vector.OS2VP(this.k, bArr9), Conversions.encode(this.n, this.t, bArr8)).getEncoded();
         return i2 > 0 ? ByteUtils.concatenate(bArr7, encoded) : encoded;
     }
 }

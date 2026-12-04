@@ -10,11 +10,11 @@ import androidx.media3.extractor.ExtractorInput;
 import androidx.media3.extractor.WavUtil;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 abstract class WavHeaderReader {
     public static boolean checkFileType(ExtractorInput extractorInput) throws IOException {
         ParsableByteArray parsableByteArray = new ParsableByteArray(8);
-        int i = ChunkHeader.peek(extractorInput, parsableByteArray).f142id;
+        int i = ChunkHeader.peek(extractorInput, parsableByteArray).id;
         if (i != 1380533830 && i != 1380333108) {
             return false;
         }
@@ -24,14 +24,14 @@ abstract class WavHeaderReader {
         if (i2 == 1463899717) {
             return true;
         }
-        Log.m226e("WavHeaderReader", "Unsupported form type: " + i2);
+        Log.e("WavHeaderReader", "Unsupported form type: " + i2);
         return false;
     }
 
     public static long readRf64SampleDataSize(ExtractorInput extractorInput) throws IOException {
         ParsableByteArray parsableByteArray = new ParsableByteArray(8);
         ChunkHeader chunkHeaderPeek = ChunkHeader.peek(extractorInput, parsableByteArray);
-        if (chunkHeaderPeek.f142id != 1685272116) {
+        if (chunkHeaderPeek.id != 1685272116) {
             extractorInput.resetPeekPosition();
             return -1L;
         }
@@ -77,15 +77,15 @@ abstract class WavHeaderReader {
 
     private static ChunkHeader skipToChunk(int i, ExtractorInput extractorInput, ParsableByteArray parsableByteArray) throws IOException {
         ChunkHeader chunkHeaderPeek = ChunkHeader.peek(extractorInput, parsableByteArray);
-        while (chunkHeaderPeek.f142id != i) {
-            Log.m230w("WavHeaderReader", "Ignoring unknown WAV chunk: " + chunkHeaderPeek.f142id);
+        while (chunkHeaderPeek.id != i) {
+            Log.w("WavHeaderReader", "Ignoring unknown WAV chunk: " + chunkHeaderPeek.id);
             long j = chunkHeaderPeek.size;
             long j2 = 8 + j;
             if (j % 2 != 0) {
                 j2 = 9 + j;
             }
             if (j2 > 2147483647L) {
-                throw ParserException.createForUnsupportedContainerFeature("Chunk is too large (~2GB+) to skip; id: " + chunkHeaderPeek.f142id);
+                throw ParserException.createForUnsupportedContainerFeature("Chunk is too large (~2GB+) to skip; id: " + chunkHeaderPeek.id);
             }
             extractorInput.skipFully((int) j2);
             chunkHeaderPeek = ChunkHeader.peek(extractorInput, parsableByteArray);
@@ -94,13 +94,11 @@ abstract class WavHeaderReader {
     }
 
     private static final class ChunkHeader {
-
-        /* JADX INFO: renamed from: id */
-        public final int f142id;
+        public final int id;
         public final long size;
 
         private ChunkHeader(int i, long j) {
-            this.f142id = i;
+            this.id = i;
             this.size = j;
         }
 

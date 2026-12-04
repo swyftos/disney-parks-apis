@@ -2,7 +2,7 @@ package androidx.media3.extractor.metadata.scte35;
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.util.ParsableByteArray;
 import androidx.media3.common.util.TimestampAdjuster;
 import androidx.media3.common.util.UnstableApi;
@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class SpliceInsertCommand extends SpliceCommand {
     public static final Parcelable.Creator<SpliceInsertCommand> CREATOR = new Parcelable.Creator() { // from class: androidx.media3.extractor.metadata.scte35.SpliceInsertCommand.1
@@ -95,9 +95,9 @@ public final class SpliceInsertCommand extends SpliceCommand {
             list = listEmptyList;
             z = false;
             z2 = false;
-            j2 = C0740C.TIME_UNSET;
+            j2 = C.TIME_UNSET;
             z3 = false;
-            j3 = C0740C.TIME_UNSET;
+            j3 = C.TIME_UNSET;
             unsignedShort = 0;
             unsignedByte = 0;
             unsignedByte2 = 0;
@@ -108,13 +108,13 @@ public final class SpliceInsertCommand extends SpliceCommand {
             boolean z8 = (unsignedByte3 & 64) != 0;
             boolean z9 = (unsignedByte3 & 32) != 0;
             boolean z10 = (unsignedByte3 & 16) != 0;
-            long spliceTime = (!z8 || z10) ? C0740C.TIME_UNSET : TimeSignalCommand.parseSpliceTime(parsableByteArray, j);
+            long spliceTime = (!z8 || z10) ? C.TIME_UNSET : TimeSignalCommand.parseSpliceTime(parsableByteArray, j);
             if (!z8) {
                 int unsignedByte4 = parsableByteArray.readUnsignedByte();
                 ArrayList arrayList = new ArrayList(unsignedByte4);
                 for (int i = 0; i < unsignedByte4; i++) {
                     int unsignedByte5 = parsableByteArray.readUnsignedByte();
-                    long spliceTime2 = !z10 ? TimeSignalCommand.parseSpliceTime(parsableByteArray, j) : C0740C.TIME_UNSET;
+                    long spliceTime2 = !z10 ? TimeSignalCommand.parseSpliceTime(parsableByteArray, j) : C.TIME_UNSET;
                     arrayList.add(new ComponentSplice(unsignedByte5, spliceTime2, timestampAdjuster.adjustTsTimestamp(spliceTime2)));
                 }
                 listEmptyList = arrayList;
@@ -126,7 +126,7 @@ public final class SpliceInsertCommand extends SpliceCommand {
                 z5 = z11;
             } else {
                 z5 = false;
-                unsignedInt = C0740C.TIME_UNSET;
+                unsignedInt = C.TIME_UNSET;
             }
             unsignedShort = parsableByteArray.readUnsignedShort();
             z4 = z8;

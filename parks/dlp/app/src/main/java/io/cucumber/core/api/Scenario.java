@@ -4,7 +4,7 @@ import io.cucumber.core.event.Status;
 import java.util.Collection;
 import org.apiguardian.api.API;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @API(status = API.Status.STABLE)
 public interface Scenario {
     void embed(byte[] bArr, String str);

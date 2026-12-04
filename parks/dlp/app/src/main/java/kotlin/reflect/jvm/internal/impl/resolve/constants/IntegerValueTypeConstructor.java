@@ -1,6 +1,5 @@
 package kotlin.reflect.jvm.internal.impl.resolve.constants;
 
-import ch.qos.logback.core.CoreConstants;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -16,7 +15,7 @@ import kotlin.reflect.jvm.internal.impl.types.checker.KotlinTypeRefiner;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class IntegerValueTypeConstructor implements TypeConstructor {
     private final ModuleDescriptor module;
     private final ArrayList supertypes;
@@ -41,14 +40,14 @@ public final class IntegerValueTypeConstructor implements TypeConstructor {
 
     @Override // kotlin.reflect.jvm.internal.impl.types.TypeConstructor
     /* JADX INFO: renamed from: getDeclarationDescriptor */
-    public /* bridge */ /* synthetic */ ClassifierDescriptor mo5739getDeclarationDescriptor() {
+    public /* bridge */ /* synthetic */ ClassifierDescriptor mo32getDeclarationDescriptor() {
         return (ClassifierDescriptor) getDeclarationDescriptor();
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.types.TypeConstructor
     @NotNull
     /* JADX INFO: renamed from: getSupertypes */
-    public Collection<KotlinType> mo5740getSupertypes() {
+    public Collection<KotlinType> mo33getSupertypes() {
         return this.supertypes;
     }
 
@@ -66,6 +65,6 @@ public final class IntegerValueTypeConstructor implements TypeConstructor {
 
     @NotNull
     public String toString() {
-        return "IntegerValueType(" + this.value + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+        return "IntegerValueType(" + this.value + ')';
     }
 }

@@ -1,6 +1,5 @@
 package com.google.common.reflect;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import com.google.common.base.Joiner;
 import com.google.common.base.Preconditions;
 import com.google.common.base.Predicate;
@@ -33,7 +32,7 @@ import java.util.Objects;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public abstract class TypeToken<T> extends TypeCapture implements Serializable {
     private static final long serialVersionUID = 3637540370352322684L;
     private transient TypeResolver covariantTypeResolver;
@@ -74,13 +73,11 @@ public abstract class TypeToken<T> extends TypeCapture implements Serializable {
         this.runtimeType = (Type) Preconditions.checkNotNull(type);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <T> TypeToken<T> m1670of(Class<T> cls) {
+    public static <T> TypeToken<T> of(Class<T> cls) {
         return new SimpleTypeToken(cls);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static TypeToken<?> m1671of(Type type) {
+    public static TypeToken<?> of(Type type) {
         return new SimpleTypeToken(type);
     }
 
@@ -94,23 +91,23 @@ public abstract class TypeToken<T> extends TypeCapture implements Serializable {
     }
 
     public final <X> TypeToken<T> where(TypeParameter<X> typeParameter, TypeToken<X> typeToken) {
-        return new SimpleTypeToken(new TypeResolver().where(ImmutableMap.m1536of(new TypeResolver.TypeVariableKey(typeParameter.typeVariable), typeToken.runtimeType)).resolveType(this.runtimeType));
+        return new SimpleTypeToken(new TypeResolver().where(ImmutableMap.of(new TypeResolver.TypeVariableKey(typeParameter.typeVariable), typeToken.runtimeType)).resolveType(this.runtimeType));
     }
 
     public final <X> TypeToken<T> where(TypeParameter<X> typeParameter, Class<X> cls) {
-        return where(typeParameter, m1670of((Class) cls));
+        return where(typeParameter, of((Class) cls));
     }
 
     public final TypeToken<?> resolveType(Type type) {
         Preconditions.checkNotNull(type);
-        return m1671of(getInvariantTypeResolver().resolveType(type));
+        return of(getInvariantTypeResolver().resolveType(type));
     }
 
     private TypeToken resolveSupertype(Type type) {
-        TypeToken<?> typeTokenM1671of = m1671of(getCovariantTypeResolver().resolveType(type));
-        typeTokenM1671of.covariantTypeResolver = this.covariantTypeResolver;
-        typeTokenM1671of.invariantTypeResolver = this.invariantTypeResolver;
-        return typeTokenM1671of;
+        TypeToken<?> typeTokenOf = of(getCovariantTypeResolver().resolveType(type));
+        typeTokenOf.covariantTypeResolver = this.covariantTypeResolver;
+        typeTokenOf.invariantTypeResolver = this.invariantTypeResolver;
+        return typeTokenOf;
     }
 
     final TypeToken getGenericSuperclass() {
@@ -129,11 +126,11 @@ public abstract class TypeToken<T> extends TypeCapture implements Serializable {
     }
 
     private TypeToken boundAsSuperclass(Type type) {
-        TypeToken<?> typeTokenM1671of = m1671of(type);
-        if (typeTokenM1671of.getRawType().isInterface()) {
+        TypeToken<?> typeTokenOf = of(type);
+        if (typeTokenOf.getRawType().isInterface()) {
             return null;
         }
-        return typeTokenM1671of;
+        return typeTokenOf;
     }
 
     final ImmutableList getGenericInterfaces() {
@@ -154,9 +151,9 @@ public abstract class TypeToken<T> extends TypeCapture implements Serializable {
     private ImmutableList boundsAsInterfaces(Type[] typeArr) {
         ImmutableList.Builder builder = ImmutableList.builder();
         for (Type type : typeArr) {
-            TypeToken<?> typeTokenM1671of = m1671of(type);
-            if (typeTokenM1671of.getRawType().isInterface()) {
-                builder.add(typeTokenM1671of);
+            TypeToken<?> typeTokenOf = of(type);
+            if (typeTokenOf.getRawType().isInterface()) {
+                builder.add(typeTokenOf);
             }
         }
         return builder.build();
@@ -191,7 +188,7 @@ public abstract class TypeToken<T> extends TypeCapture implements Serializable {
             return getArraySubtype(cls);
         }
         Preconditions.checkArgument(getRawType().isAssignableFrom(cls), "%s isn't a subclass of %s", cls, this);
-        TypeToken<? extends T> typeToken = (TypeToken<? extends T>) m1671of(resolveTypeArgsForSubclass(cls));
+        TypeToken<? extends T> typeToken = (TypeToken<? extends T>) of(resolveTypeArgsForSubclass(cls));
         Preconditions.checkArgument(typeToken.isSubtypeOf((TypeToken<?>) this), "%s does not appear to be a subtype of %s", typeToken, this);
         return typeToken;
     }
@@ -201,7 +198,7 @@ public abstract class TypeToken<T> extends TypeCapture implements Serializable {
     }
 
     public final boolean isSupertypeOf(Type type) {
-        return m1671of(type).isSubtypeOf(getType());
+        return of(type).isSubtypeOf(getType());
     }
 
     public final boolean isSubtypeOf(TypeToken<?> typeToken) {
@@ -221,7 +218,7 @@ public abstract class TypeToken<T> extends TypeCapture implements Serializable {
             return type2.equals(type) || any(((TypeVariable) this.runtimeType).getBounds()).isSubtypeOf(type);
         }
         if (type2 instanceof GenericArrayType) {
-            return m1671of(type).isSupertypeOfArray((GenericArrayType) this.runtimeType);
+            return of(type).isSupertypeOfArray((GenericArrayType) this.runtimeType);
         }
         if (type instanceof Class) {
             return someRawTypeIsSubclassOf((Class) type);
@@ -245,7 +242,7 @@ public abstract class TypeToken<T> extends TypeCapture implements Serializable {
     }
 
     public final TypeToken<T> wrap() {
-        return isPrimitive() ? m1670of(Primitives.wrap((Class) this.runtimeType)) : this;
+        return isPrimitive() ? of(Primitives.wrap((Class) this.runtimeType)) : this;
     }
 
     private boolean isWrapper() {
@@ -253,7 +250,7 @@ public abstract class TypeToken<T> extends TypeCapture implements Serializable {
     }
 
     public final TypeToken<T> unwrap() {
-        return isWrapper() ? m1670of(Primitives.unwrap((Class) this.runtimeType)) : this;
+        return isWrapper() ? of(Primitives.unwrap((Class) this.runtimeType)) : this;
     }
 
     @CheckForNull
@@ -262,7 +259,7 @@ public abstract class TypeToken<T> extends TypeCapture implements Serializable {
         if (componentType == null) {
             return null;
         }
-        return m1671of(componentType);
+        return of(componentType);
     }
 
     public final Invokable<T, Object> method(Method method) {
@@ -290,7 +287,7 @@ public abstract class TypeToken<T> extends TypeCapture implements Serializable {
 
             @Override // com.google.common.reflect.Invokable
             public String toString() {
-                return getOwnerType() + InstructionFileId.DOT + super.toString();
+                return getOwnerType() + "." + super.toString();
             }
         };
     }
@@ -320,7 +317,7 @@ public abstract class TypeToken<T> extends TypeCapture implements Serializable {
 
             @Override // com.google.common.reflect.Invokable
             public String toString() {
-                return getOwnerType() + "(" + Joiner.m1489on(", ").join(getGenericParameterTypes()) + ")";
+                return getOwnerType() + "(" + Joiner.on(", ").join(getGenericParameterTypes()) + ")";
             }
         };
     }
@@ -460,7 +457,7 @@ public abstract class TypeToken<T> extends TypeCapture implements Serializable {
     }
 
     protected Object writeReplace() {
-        return m1671of(new TypeResolver().resolveType(this.runtimeType));
+        return of(new TypeResolver().resolveType(this.runtimeType));
     }
 
     final TypeToken rejectTypeVariables() {
@@ -502,14 +499,14 @@ public abstract class TypeToken<T> extends TypeCapture implements Serializable {
     }
 
     private boolean isSubtypeOfParameterizedType(ParameterizedType parameterizedType) {
-        Class<? super Object> rawType = m1671of(parameterizedType).getRawType();
+        Class<? super Object> rawType = of(parameterizedType).getRawType();
         if (!someRawTypeIsSubclassOf(rawType)) {
             return false;
         }
         TypeVariable<Class<? super Object>>[] typeParameters = rawType.getTypeParameters();
         Type[] actualTypeArguments = parameterizedType.getActualTypeArguments();
         for (int i = 0; i < typeParameters.length; i++) {
-            if (!m1671of(getCovariantTypeResolver().resolveType(typeParameters[i])).m1669is(actualTypeArguments[i], typeParameters[i])) {
+            if (!of(getCovariantTypeResolver().resolveType(typeParameters[i])).is(actualTypeArguments[i], typeParameters[i])) {
                 return false;
             }
         }
@@ -521,12 +518,12 @@ public abstract class TypeToken<T> extends TypeCapture implements Serializable {
         if (type instanceof Class) {
             Class cls = (Class) type;
             if (cls.isArray()) {
-                return m1670of((Class) cls.getComponentType()).isSubtypeOf(genericArrayType.getGenericComponentType());
+                return of((Class) cls.getComponentType()).isSubtypeOf(genericArrayType.getGenericComponentType());
             }
             return false;
         }
         if (type instanceof GenericArrayType) {
-            return m1671of(((GenericArrayType) type).getGenericComponentType()).isSubtypeOf(genericArrayType.getGenericComponentType());
+            return of(((GenericArrayType) type).getGenericComponentType()).isSubtypeOf(genericArrayType.getGenericComponentType());
         }
         return false;
     }
@@ -538,16 +535,15 @@ public abstract class TypeToken<T> extends TypeCapture implements Serializable {
             if (!cls.isArray()) {
                 return cls.isAssignableFrom(Object[].class);
             }
-            return m1671of(genericArrayType.getGenericComponentType()).isSubtypeOf(cls.getComponentType());
+            return of(genericArrayType.getGenericComponentType()).isSubtypeOf(cls.getComponentType());
         }
         if (type instanceof GenericArrayType) {
-            return m1671of(genericArrayType.getGenericComponentType()).isSubtypeOf(((GenericArrayType) this.runtimeType).getGenericComponentType());
+            return of(genericArrayType.getGenericComponentType()).isSubtypeOf(((GenericArrayType) this.runtimeType).getGenericComponentType());
         }
         return false;
     }
 
-    /* JADX INFO: renamed from: is */
-    private boolean m1669is(Type type, TypeVariable typeVariable) {
+    private boolean is(Type type, TypeVariable typeVariable) {
         if (this.runtimeType.equals(type)) {
             return true;
         }
@@ -612,7 +608,7 @@ public abstract class TypeToken<T> extends TypeCapture implements Serializable {
 
         boolean isSubtypeOf(Type type) {
             for (Type type2 : this.bounds) {
-                boolean zIsSubtypeOf = TypeToken.m1671of(type2).isSubtypeOf(type);
+                boolean zIsSubtypeOf = TypeToken.of(type2).isSubtypeOf(type);
                 boolean z = this.target;
                 if (zIsSubtypeOf == z) {
                     return z;
@@ -622,9 +618,9 @@ public abstract class TypeToken<T> extends TypeCapture implements Serializable {
         }
 
         boolean isSupertypeOf(Type type) {
-            TypeToken<?> typeTokenM1671of = TypeToken.m1671of(type);
+            TypeToken<?> typeTokenOf = TypeToken.of(type);
             for (Type type2 : this.bounds) {
-                boolean zIsSubtypeOf = typeTokenM1671of.isSubtypeOf(type2);
+                boolean zIsSubtypeOf = typeTokenOf.isSubtypeOf(type2);
                 boolean z = this.target;
                 if (zIsSubtypeOf == z) {
                     return z;
@@ -660,7 +656,7 @@ public abstract class TypeToken<T> extends TypeCapture implements Serializable {
 
             @Override // com.google.common.reflect.TypeVisitor
             void visitGenericArrayType(GenericArrayType genericArrayType) {
-                builder.add(Types.getArrayClass(TypeToken.m1671of(genericArrayType.getGenericComponentType()).getRawType()));
+                builder.add(Types.getArrayClass(TypeToken.of(genericArrayType.getGenericComponentType()).getRawType()));
             }
         }.visit(this.runtimeType);
         return builder.build();
@@ -670,7 +666,7 @@ public abstract class TypeToken<T> extends TypeCapture implements Serializable {
         Iterator<TypeToken<? super T>> it = getTypes().iterator();
         while (it.hasNext()) {
             Type ownerTypeIfPresent = it.next().getOwnerTypeIfPresent();
-            if (ownerTypeIfPresent != null && m1671of(ownerTypeIfPresent).isSubtypeOf(type)) {
+            if (ownerTypeIfPresent != null && of(ownerTypeIfPresent).isSubtypeOf(type)) {
                 return true;
             }
         }
@@ -690,14 +686,14 @@ public abstract class TypeToken<T> extends TypeCapture implements Serializable {
 
     static TypeToken toGenericType(Class cls) {
         if (cls.isArray()) {
-            return m1671of(Types.newArrayType(toGenericType(cls.getComponentType()).runtimeType));
+            return of(Types.newArrayType(toGenericType(cls.getComponentType()).runtimeType));
         }
         TypeVariable<Class<T>>[] typeParameters = cls.getTypeParameters();
         Type type = (!cls.isMemberClass() || Modifier.isStatic(cls.getModifiers())) ? null : toGenericType(cls.getEnclosingClass()).runtimeType;
         if (typeParameters.length > 0 || (type != null && type != cls.getEnclosingClass())) {
-            return m1671of(Types.newParameterizedTypeWithOwner(type, cls, typeParameters));
+            return of(Types.newParameterizedTypeWithOwner(type, cls, typeParameters));
         }
-        return m1670of(cls);
+        return of(cls);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -724,9 +720,9 @@ public abstract class TypeToken<T> extends TypeCapture implements Serializable {
 
     private TypeToken getSupertypeFromUpperBounds(Class cls, Type[] typeArr) {
         for (Type type : typeArr) {
-            TypeToken<?> typeTokenM1671of = m1671of(type);
-            if (typeTokenM1671of.isSubtypeOf(cls)) {
-                return typeTokenM1671of.getSupertype(cls);
+            TypeToken<?> typeTokenOf = of(type);
+            if (typeTokenOf.isSubtypeOf(cls)) {
+                return typeTokenOf.getSupertype(cls);
             }
         }
         throw new IllegalArgumentException(cls + " isn't a super type of " + this);
@@ -734,7 +730,7 @@ public abstract class TypeToken<T> extends TypeCapture implements Serializable {
 
     private TypeToken getSubtypeFromLowerBounds(Class cls, Type[] typeArr) {
         if (typeArr.length > 0) {
-            return m1671of(typeArr[0]).getSubtype(cls);
+            return of(typeArr[0]).getSubtype(cls);
         }
         throw new IllegalArgumentException(cls + " isn't a subclass of " + this);
     }
@@ -747,7 +743,7 @@ public abstract class TypeToken<T> extends TypeCapture implements Serializable {
         }
         Class<?> componentType2 = cls.getComponentType();
         Objects.requireNonNull(componentType2);
-        return m1671of(newArrayClassOrGenericArrayType(componentType.getSupertype(componentType2).runtimeType));
+        return of(newArrayClassOrGenericArrayType(componentType.getSupertype(componentType2).runtimeType));
     }
 
     private TypeToken getArraySubtype(Class cls) {
@@ -757,7 +753,7 @@ public abstract class TypeToken<T> extends TypeCapture implements Serializable {
         }
         TypeToken<?> componentType2 = getComponentType();
         Objects.requireNonNull(componentType2);
-        return m1671of(newArrayClassOrGenericArrayType(componentType2.getSubtype(componentType).runtimeType));
+        return of(newArrayClassOrGenericArrayType(componentType2.getSubtype(componentType).runtimeType));
     }
 
     private Type resolveTypeArgsForSubclass(Class cls) {
@@ -833,7 +829,7 @@ public abstract class TypeToken<T> extends TypeCapture implements Serializable {
             return new ForwardingTypeCollector(this, this) { // from class: com.google.common.reflect.TypeToken.TypeCollector.3
                 @Override // com.google.common.reflect.TypeToken.TypeCollector
                 Iterable getInterfaces(Object obj) {
-                    return ImmutableSet.m1563of();
+                    return ImmutableSet.of();
                 }
 
                 @Override // com.google.common.reflect.TypeToken.TypeCollector
@@ -850,7 +846,7 @@ public abstract class TypeToken<T> extends TypeCapture implements Serializable {
         }
 
         final ImmutableList collectTypes(Object obj) {
-            return collectTypes((Iterable) ImmutableList.m1517of(obj));
+            return collectTypes((Iterable) ImmutableList.of(obj));
         }
 
         ImmutableList collectTypes(Iterable iterable) {

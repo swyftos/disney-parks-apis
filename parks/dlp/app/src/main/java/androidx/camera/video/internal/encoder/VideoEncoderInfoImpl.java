@@ -9,7 +9,7 @@ import androidx.camera.video.internal.utils.CodecUtil;
 import androidx.camera.video.internal.workaround.VideoEncoderInfoWrapper;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class VideoEncoderInfoImpl extends EncoderInfoImpl implements VideoEncoderInfo {
 
     @NonNull
@@ -31,7 +31,7 @@ public class VideoEncoderInfoImpl extends EncoderInfoImpl implements VideoEncode
         try {
             return VideoEncoderInfoWrapper.from(from(videoEncoderConfig), null);
         } catch (InvalidConfigException e) {
-            Logger.m35w("VideoEncoderInfoImpl", "Unable to find a VideoEncoderInfoImpl", e);
+            Logger.w("VideoEncoderInfoImpl", "Unable to find a VideoEncoderInfoImpl", e);
             return null;
         }
     }

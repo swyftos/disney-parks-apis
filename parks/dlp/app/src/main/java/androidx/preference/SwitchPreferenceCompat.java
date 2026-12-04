@@ -13,7 +13,7 @@ import androidx.annotation.RestrictTo;
 import androidx.appcompat.widget.SwitchCompat;
 import androidx.core.content.res.TypedArrayUtils;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class SwitchPreferenceCompat extends TwoStatePreference {
     private final Listener mListener;
     private CharSequence mSwitchOff;

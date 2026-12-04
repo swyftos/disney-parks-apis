@@ -21,7 +21,7 @@ import androidx.test.runner.lifecycle.Stage;
 import java.util.Locale;
 import org.hamcrest.Matcher;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 abstract class KeyEventActionBase implements ViewAction {
     public static final int BACK_ACTIVITY_TRANSITION_MILLIS_DELAY = 150;
     public static final int CLEAR_TRANSITIONING_ACTIVITIES_ATTEMPTS = 4;

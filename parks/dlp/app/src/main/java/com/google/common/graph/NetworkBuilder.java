@@ -5,7 +5,7 @@ import com.google.common.base.Optional;
 import com.google.common.base.Preconditions;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @Beta
 public final class NetworkBuilder<N, E> extends AbstractGraphBuilder {
     boolean allowsParallelEdges;
@@ -53,13 +53,13 @@ public final class NetworkBuilder<N, E> extends AbstractGraphBuilder {
 
     @CanIgnoreReturnValue
     public NetworkBuilder<N, E> expectedNodeCount(int i) {
-        this.expectedNodeCount = Optional.m1490of(Integer.valueOf(Graphs.checkNonNegative(i)));
+        this.expectedNodeCount = Optional.of(Integer.valueOf(Graphs.checkNonNegative(i)));
         return this;
     }
 
     @CanIgnoreReturnValue
     public NetworkBuilder<N, E> expectedEdgeCount(int i) {
-        this.expectedEdgeCount = Optional.m1490of(Integer.valueOf(Graphs.checkNonNegative(i)));
+        this.expectedEdgeCount = Optional.of(Integer.valueOf(Graphs.checkNonNegative(i)));
         return this;
     }
 

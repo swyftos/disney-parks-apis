@@ -1,6 +1,7 @@
 package org.bouncycastle.pqc.crypto.newhope;
 
 import java.security.SecureRandom;
+import org.bouncycastle.asn1.cmp.PKIFailureInfo;
 import org.bouncycastle.crypto.AsymmetricCipherKeyPair;
 import org.bouncycastle.crypto.KeyGenerationParameters;
 import org.bouncycastle.crypto.Xof;
@@ -8,7 +9,7 @@ import org.bouncycastle.crypto.digests.SHAKEDigest;
 import org.bouncycastle.pqc.crypto.ExchangePair;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class NHSecretKeyProcessor {
     private final Xof xof;
 
@@ -24,7 +25,7 @@ public class NHSecretKeyProcessor {
             this.sharedInfo = null;
             this.used = false;
             NHKeyPairGenerator nHKeyPairGenerator = new NHKeyPairGenerator();
-            nHKeyPairGenerator.init(new KeyGenerationParameters(secureRandom, 2048));
+            nHKeyPairGenerator.init(new KeyGenerationParameters(secureRandom, PKIFailureInfo.wrongIntegrity));
             AsymmetricCipherKeyPair asymmetricCipherKeyPairGenerateKeyPair = nHKeyPairGenerator.generateKeyPair();
             this.aKp = asymmetricCipherKeyPairGenerateKeyPair;
             nHAgreement.init(asymmetricCipherKeyPairGenerateKeyPair.getPrivate());

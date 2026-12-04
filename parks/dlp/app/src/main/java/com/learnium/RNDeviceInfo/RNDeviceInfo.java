@@ -10,9 +10,8 @@ import java.util.Collections;
 import java.util.List;
 import javax.annotation.Nonnull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class RNDeviceInfo implements ReactPackage {
-    @Override // com.facebook.react.ReactPackage
     @Nonnull
     public List<NativeModule> createNativeModules(@Nonnull ReactApplicationContext reactApplicationContext) {
         ArrayList arrayList = new ArrayList();
@@ -24,7 +23,6 @@ public class RNDeviceInfo implements ReactPackage {
         return Collections.emptyList();
     }
 
-    @Override // com.facebook.react.ReactPackage
     @Nonnull
     public List<ViewManager> createViewManagers(@Nonnull ReactApplicationContext reactApplicationContext) {
         return Collections.emptyList();

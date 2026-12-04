@@ -5,7 +5,7 @@ import android.util.Log;
 import androidx.annotation.NonNull;
 import java.lang.reflect.InvocationTargetException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class Trace {
     private static boolean sHasAppTracingEnabled;
 

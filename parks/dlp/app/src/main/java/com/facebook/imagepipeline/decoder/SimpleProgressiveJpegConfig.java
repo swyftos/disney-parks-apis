@@ -7,7 +7,7 @@ import com.facebook.infer.annotation.Nullsafe;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class SimpleProgressiveJpegConfig implements ProgressiveJpegConfig {
     private final DynamicValueConfig mDynamicValueConfig;
@@ -62,6 +62,6 @@ public class SimpleProgressiveJpegConfig implements ProgressiveJpegConfig {
 
     @Override // com.facebook.imagepipeline.decoder.ProgressiveJpegConfig
     public QualityInfo getQualityInfo(int i) {
-        return ImmutableQualityInfo.m1365of(i, i >= this.mDynamicValueConfig.getGoodEnoughScanNumber(), false);
+        return ImmutableQualityInfo.of(i, i >= this.mDynamicValueConfig.getGoodEnoughScanNumber(), false);
     }
 }

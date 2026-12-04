@@ -3,7 +3,7 @@ package kotlin.time;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class AdjustedTimeMark implements TimeMark {
     private final long adjustment;
     private final TimeMark mark;
@@ -12,9 +12,9 @@ final class AdjustedTimeMark implements TimeMark {
         this(timeMark, j);
     }
 
-    private AdjustedTimeMark(TimeMark mark, long j) {
-        Intrinsics.checkNotNullParameter(mark, "mark");
-        this.mark = mark;
+    private AdjustedTimeMark(TimeMark timeMark, long j) {
+        Intrinsics.checkNotNullParameter(timeMark, "mark");
+        this.mark = timeMark;
         this.adjustment = j;
     }
 
@@ -30,19 +30,19 @@ final class AdjustedTimeMark implements TimeMark {
 
     @Override // kotlin.time.TimeMark
     /* JADX INFO: renamed from: minus-LRDsOJo */
-    public TimeMark mo5764minusLRDsOJo(long j) {
-        return TimeMark.DefaultImpls.m5885minusLRDsOJo(this, j);
+    public TimeMark mo72minusLRDsOJo(long j) {
+        return TimeMark.DefaultImpls.m194minusLRDsOJo(this, j);
     }
 
     @Override // kotlin.time.TimeMark
     /* JADX INFO: renamed from: elapsedNow-UwyO8pc */
-    public long mo5763elapsedNowUwyO8pc() {
-        return Duration.m5806minusLRDsOJo(this.mark.mo5763elapsedNowUwyO8pc(), this.adjustment);
+    public long mo71elapsedNowUwyO8pc() {
+        return Duration.m115minusLRDsOJo(this.mark.mo71elapsedNowUwyO8pc(), this.adjustment);
     }
 
     @Override // kotlin.time.TimeMark
     /* JADX INFO: renamed from: plus-LRDsOJo */
-    public TimeMark mo5766plusLRDsOJo(long j) {
-        return new AdjustedTimeMark(this.mark, Duration.m5807plusLRDsOJo(this.adjustment, j), null);
+    public TimeMark mo74plusLRDsOJo(long j) {
+        return new AdjustedTimeMark(this.mark, Duration.m116plusLRDsOJo(this.adjustment, j), null);
     }
 }

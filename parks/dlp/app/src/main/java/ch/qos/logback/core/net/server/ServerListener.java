@@ -4,7 +4,7 @@ import ch.qos.logback.core.net.server.Client;
 import java.io.Closeable;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public interface ServerListener<T extends Client> extends Closeable {
     T acceptClient() throws InterruptedException, IOException;
 

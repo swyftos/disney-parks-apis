@@ -9,7 +9,7 @@ import org.junit.internal.runners.JUnit38ClassRunner;
 import org.junit.runner.notification.RunListener;
 import org.junit.runner.notification.RunNotifier;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class JUnitCore {
     private final RunNotifier notifier = new RunNotifier();
 
@@ -26,14 +26,14 @@ public class JUnitCore {
     }
 
     Result runMain(JUnitSystem jUnitSystem, String... strArr) {
-        jUnitSystem.out().println("JUnit version " + Version.m1833id());
+        jUnitSystem.out().println("JUnit version " + Version.id());
         JUnitCommandLineParseResult jUnitCommandLineParseResult = JUnitCommandLineParseResult.parse(strArr);
         addListener(new TextListener(jUnitSystem));
         return run(jUnitCommandLineParseResult.createRequest(defaultComputer()));
     }
 
     public String getVersion() {
-        return Version.m1833id();
+        return Version.id();
     }
 
     public Result run(Class<?>... clsArr) {

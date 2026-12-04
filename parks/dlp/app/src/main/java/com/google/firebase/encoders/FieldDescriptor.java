@@ -7,7 +7,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class FieldDescriptor {
     private final String name;
     private final Map properties;
@@ -28,8 +28,7 @@ public final class FieldDescriptor {
     }
 
     @NonNull
-    /* JADX INFO: renamed from: of */
-    public static FieldDescriptor m1676of(@NonNull String str) {
+    public static FieldDescriptor of(@NonNull String str) {
         return new FieldDescriptor(str, Collections.emptyMap());
     }
 

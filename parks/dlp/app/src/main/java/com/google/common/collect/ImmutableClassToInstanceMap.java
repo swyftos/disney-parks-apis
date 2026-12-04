@@ -10,21 +10,19 @@ import java.io.Serializable;
 import java.util.Map;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @Immutable(containerOf = {"B"})
 @GwtIncompatible
 public final class ImmutableClassToInstanceMap<B> extends ForwardingMap<Class<? extends B>, B> implements ClassToInstanceMap<B>, Serializable {
-    private static final ImmutableClassToInstanceMap EMPTY = new ImmutableClassToInstanceMap(ImmutableMap.m1535of());
+    private static final ImmutableClassToInstanceMap EMPTY = new ImmutableClassToInstanceMap(ImmutableMap.of());
     private final ImmutableMap delegate;
 
-    /* JADX INFO: renamed from: of */
-    public static <B> ImmutableClassToInstanceMap<B> m1514of() {
+    public static <B> ImmutableClassToInstanceMap<B> of() {
         return EMPTY;
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <B, T extends B> ImmutableClassToInstanceMap<B> m1515of(Class<T> cls, T t) {
-        return new ImmutableClassToInstanceMap<>(ImmutableMap.m1536of(cls, t));
+    public static <B, T extends B> ImmutableClassToInstanceMap<B> of(Class<T> cls, T t) {
+        return new ImmutableClassToInstanceMap<>(ImmutableMap.of(cls, t));
     }
 
     public static <B> Builder<B> builder() {
@@ -56,7 +54,7 @@ public final class ImmutableClassToInstanceMap<B> extends ForwardingMap<Class<? 
         public ImmutableClassToInstanceMap<B> build() {
             ImmutableMap immutableMapBuildOrThrow = this.mapBuilder.buildOrThrow();
             if (immutableMapBuildOrThrow.isEmpty()) {
-                return ImmutableClassToInstanceMap.m1514of();
+                return ImmutableClassToInstanceMap.of();
             }
             return new ImmutableClassToInstanceMap<>(immutableMapBuildOrThrow);
         }
@@ -95,6 +93,6 @@ public final class ImmutableClassToInstanceMap<B> extends ForwardingMap<Class<? 
     }
 
     Object readResolve() {
-        return isEmpty() ? m1514of() : this;
+        return isEmpty() ? of() : this;
     }
 }

@@ -8,14 +8,13 @@ import ch.qos.logback.core.CoreConstants;
 import ch.qos.logback.core.boolex.EvaluationException;
 import ch.qos.logback.core.boolex.EventEvaluator;
 import ch.qos.logback.core.status.ErrorStatus;
-import com.disney.p026id.android.Guest;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ThrowableProxyConverter extends ThrowableHandlingConverter {
     protected static final int BUILDER_CAPACITY = 2048;
     int lengthOption;
@@ -134,7 +133,7 @@ public class ThrowableProxyConverter extends ThrowableHandlingConverter {
             this.lengthOption = Integer.MAX_VALUE;
         } else {
             String lowerCase = firstOption.toLowerCase(Locale.US);
-            if (Guest.PAYLOAD_FULL.equals(lowerCase)) {
+            if ("full".equals(lowerCase)) {
                 this.lengthOption = Integer.MAX_VALUE;
             } else if ("short".equals(lowerCase)) {
                 this.lengthOption = 1;

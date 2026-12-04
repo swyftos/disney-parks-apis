@@ -1,6 +1,6 @@
 package cucumber.runtime.snippets;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class FunctionNameGenerator {
     private static final Character SUBST = ' ';
     private final Concatenator concatenator;
@@ -24,9 +24,9 @@ public class FunctionNameGenerator {
                 sb.append(str.charAt(i));
             } else {
                 char cCharAt = sb.charAt(sb.length() - 1);
-                Character ch2 = SUBST;
-                if (cCharAt != ch2.charValue() && i != str.length() - 1) {
-                    sb.append(ch2);
+                Character ch = SUBST;
+                if (cCharAt != ch.charValue() && i != str.length() - 1) {
+                    sb.append(ch);
                 }
             }
         }

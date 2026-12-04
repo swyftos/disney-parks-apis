@@ -5,7 +5,7 @@ import com.amazonaws.services.cognitoidentityprovider.model.SmsMfaConfigType;
 import com.amazonaws.util.json.AwsJsonWriter;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class SmsMfaConfigTypeJsonMarshaller {
     private static SmsMfaConfigTypeJsonMarshaller instance;
 

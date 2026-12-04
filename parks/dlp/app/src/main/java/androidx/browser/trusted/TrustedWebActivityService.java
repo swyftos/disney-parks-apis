@@ -20,10 +20,9 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
 import androidx.core.app.NotificationManagerCompat;
-import com.amazonaws.mobileconnectors.p016s3.transferutility.TransferService;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public abstract class TrustedWebActivityService extends Service {
 
     @SuppressLint({"ActionValue", "ServiceName"})
@@ -118,7 +117,7 @@ public abstract class TrustedWebActivityService extends Service {
     @MainThread
     public void onCreate() {
         super.onCreate();
-        this.mNotificationManager = (NotificationManager) getSystemService(TransferService.INTENT_KEY_NOTIFICATION);
+        this.mNotificationManager = (NotificationManager) getSystemService("notification");
     }
 
     @BinderThread

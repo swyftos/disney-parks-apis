@@ -2,10 +2,11 @@ package com.facebook.common.memory;
 
 import com.facebook.common.internal.Preconditions;
 import com.facebook.infer.annotation.Nullsafe;
+import com.fasterxml.jackson.dataformat.cbor.CBORConstants;
 import java.io.InputStream;
 import javax.annotation.concurrent.NotThreadSafe;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @NotThreadSafe
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class PooledByteBufferInputStream extends InputStream {
@@ -43,7 +44,7 @@ public class PooledByteBufferInputStream extends InputStream {
         PooledByteBuffer pooledByteBuffer = this.mPooledByteBuffer;
         int i = this.mOffset;
         this.mOffset = i + 1;
-        return pooledByteBuffer.read(i) & 255;
+        return pooledByteBuffer.read(i) & CBORConstants.BYTE_BREAK;
     }
 
     @Override // java.io.InputStream

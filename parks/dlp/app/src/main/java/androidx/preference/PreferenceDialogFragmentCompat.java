@@ -15,7 +15,6 @@ import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowInsets;
 import android.widget.TextView;
-import androidx.activity.result.ActivityResultCaller;
 import androidx.annotation.DoNotInline;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -23,7 +22,7 @@ import androidx.annotation.RestrictTo;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.DialogFragment;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class PreferenceDialogFragmentCompat extends DialogFragment implements DialogInterface.OnClickListener {
     protected static final String ARG_KEY = "key";
     private BitmapDrawable mDialogIcon;
@@ -49,14 +48,13 @@ public abstract class PreferenceDialogFragmentCompat extends DialogFragment impl
     protected void scheduleShowSoftInput() {
     }
 
-    @Override // androidx.fragment.app.DialogFragment, androidx.fragment.app.Fragment
     public void onCreate(@Nullable Bundle bundle) {
         super.onCreate(bundle);
-        ActivityResultCaller targetFragment = getTargetFragment();
+        DialogPreference.TargetFragment targetFragment = getTargetFragment();
         if (!(targetFragment instanceof DialogPreference.TargetFragment)) {
             throw new IllegalStateException("Target fragment must implement TargetFragment interface");
         }
-        DialogPreference.TargetFragment targetFragment2 = (DialogPreference.TargetFragment) targetFragment;
+        DialogPreference.TargetFragment targetFragment2 = targetFragment;
         String string = requireArguments().getString("key");
         if (bundle == null) {
             DialogPreference dialogPreference = (DialogPreference) targetFragment2.findPreference(string);
@@ -89,7 +87,6 @@ public abstract class PreferenceDialogFragmentCompat extends DialogFragment impl
         }
     }
 
-    @Override // androidx.fragment.app.DialogFragment, androidx.fragment.app.Fragment
     public void onSaveInstanceState(@NonNull Bundle bundle) {
         super.onSaveInstanceState(bundle);
         bundle.putCharSequence("PreferenceDialogFragment.title", this.mDialogTitle);
@@ -103,7 +100,6 @@ public abstract class PreferenceDialogFragmentCompat extends DialogFragment impl
         }
     }
 
-    @Override // androidx.fragment.app.DialogFragment
     @NonNull
     public Dialog onCreateDialog(@Nullable Bundle bundle) {
         this.mWhichButtonClicked = -2;
@@ -125,7 +121,7 @@ public abstract class PreferenceDialogFragmentCompat extends DialogFragment impl
 
     public DialogPreference getPreference() {
         if (this.mPreference == null) {
-            this.mPreference = (DialogPreference) ((DialogPreference.TargetFragment) getTargetFragment()).findPreference(requireArguments().getString("key"));
+            this.mPreference = (DialogPreference) getTargetFragment().findPreference(requireArguments().getString("key"));
         }
         return this.mPreference;
     }
@@ -172,7 +168,6 @@ public abstract class PreferenceDialogFragmentCompat extends DialogFragment impl
         this.mWhichButtonClicked = i;
     }
 
-    @Override // androidx.fragment.app.DialogFragment, android.content.DialogInterface.OnDismissListener
     public void onDismiss(@NonNull DialogInterface dialogInterface) {
         super.onDismiss(dialogInterface);
         onDialogClosed(this.mWhichButtonClicked == -1);

@@ -3,15 +3,14 @@ package com.airbnb.lottie.animation.keyframe;
 import android.view.animation.Interpolator;
 import androidx.annotation.FloatRange;
 import androidx.annotation.Nullable;
-import androidx.camera.video.AudioStats;
-import com.airbnb.lottie.C1806L;
+import com.airbnb.lottie.L;
 import com.airbnb.lottie.value.Keyframe;
 import com.airbnb.lottie.value.LottieValueCallback;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import com.brentvatne.exoplayer.ReactExoplayerView;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class BaseKeyframeAnimation<K, A> {
     private final KeyframesWrapper keyframesWrapper;
 
@@ -19,7 +18,7 @@ public abstract class BaseKeyframeAnimation<K, A> {
     protected LottieValueCallback<A> valueCallback;
     final List listeners = new ArrayList(1);
     private boolean isDiscrete = false;
-    protected float progress = BitmapDescriptorFactory.HUE_RED;
+    protected float progress = 0.0f;
     private Object cachedGetValue = null;
     private float cachedStartDelayProgress = -1.0f;
     private float cachedEndProgress = -1.0f;
@@ -56,13 +55,13 @@ public abstract class BaseKeyframeAnimation<K, A> {
         this.listeners.add(animationListener);
     }
 
-    public void setProgress(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d) float f) {
-        if (C1806L.isTraceEnabled()) {
-            C1806L.beginSection("BaseKeyframeAnimation#setProgress");
+    public void setProgress(@FloatRange(from = 0.0d, to = ReactExoplayerView.DEFAULT_MAX_HEAP_ALLOCATION_PERCENT) float f) {
+        if (L.isTraceEnabled()) {
+            L.beginSection("BaseKeyframeAnimation#setProgress");
         }
         if (this.keyframesWrapper.isEmpty()) {
-            if (C1806L.isTraceEnabled()) {
-                C1806L.endSection("BaseKeyframeAnimation#setProgress");
+            if (L.isTraceEnabled()) {
+                L.endSection("BaseKeyframeAnimation#setProgress");
                 return;
             }
             return;
@@ -73,55 +72,61 @@ public abstract class BaseKeyframeAnimation<K, A> {
             f = getEndProgress();
         }
         if (f == this.progress) {
-            if (C1806L.isTraceEnabled()) {
-                C1806L.endSection("BaseKeyframeAnimation#setProgress");
+            if (L.isTraceEnabled()) {
+                L.endSection("BaseKeyframeAnimation#setProgress");
             }
         } else {
             this.progress = f;
             if (this.keyframesWrapper.isValueChanged(f)) {
                 notifyListeners();
             }
-            if (C1806L.isTraceEnabled()) {
-                C1806L.endSection("BaseKeyframeAnimation#setProgress");
+            if (L.isTraceEnabled()) {
+                L.endSection("BaseKeyframeAnimation#setProgress");
             }
         }
     }
 
     public void notifyListeners() {
-        if (C1806L.isTraceEnabled()) {
-            C1806L.beginSection("BaseKeyframeAnimation#notifyListeners");
+        if (L.isTraceEnabled()) {
+            L.beginSection("BaseKeyframeAnimation#notifyListeners");
         }
         for (int i = 0; i < this.listeners.size(); i++) {
             ((AnimationListener) this.listeners.get(i)).onValueChanged();
         }
-        if (C1806L.isTraceEnabled()) {
-            C1806L.endSection("BaseKeyframeAnimation#notifyListeners");
+        if (L.isTraceEnabled()) {
+            L.endSection("BaseKeyframeAnimation#notifyListeners");
         }
     }
 
     protected Keyframe<K> getCurrentKeyframe() {
-        if (C1806L.isTraceEnabled()) {
-            C1806L.beginSection("BaseKeyframeAnimation#getCurrentKeyframe");
+        if (L.isTraceEnabled()) {
+            L.beginSection("BaseKeyframeAnimation#getCurrentKeyframe");
         }
         Keyframe<K> currentKeyframe = this.keyframesWrapper.getCurrentKeyframe();
-        if (C1806L.isTraceEnabled()) {
-            C1806L.endSection("BaseKeyframeAnimation#getCurrentKeyframe");
+        if (L.isTraceEnabled()) {
+            L.endSection("BaseKeyframeAnimation#getCurrentKeyframe");
         }
         return currentKeyframe;
     }
 
     float getLinearCurrentKeyframeProgress() {
         if (this.isDiscrete) {
-            return BitmapDescriptorFactory.HUE_RED;
+            return 0.0f;
         }
         Keyframe<K> currentKeyframe = getCurrentKeyframe();
-        return currentKeyframe.isStatic() ? BitmapDescriptorFactory.HUE_RED : (this.progress - currentKeyframe.getStartProgress()) / (currentKeyframe.getEndProgress() - currentKeyframe.getStartProgress());
+        if (currentKeyframe.isStatic()) {
+            return 0.0f;
+        }
+        return (this.progress - currentKeyframe.getStartProgress()) / (currentKeyframe.getEndProgress() - currentKeyframe.getStartProgress());
     }
 
     protected float getInterpolatedCurrentKeyframeProgress() {
         Interpolator interpolator;
         Keyframe<K> currentKeyframe = getCurrentKeyframe();
-        return (currentKeyframe == null || currentKeyframe.isStatic() || (interpolator = currentKeyframe.interpolator) == null) ? BitmapDescriptorFactory.HUE_RED : interpolator.getInterpolation(getLinearCurrentKeyframeProgress());
+        if (currentKeyframe == null || currentKeyframe.isStatic() || (interpolator = currentKeyframe.interpolator) == null) {
+            return 0.0f;
+        }
+        return interpolator.getInterpolation(getLinearCurrentKeyframeProgress());
     }
 
     private float getStartDelayProgress() {
@@ -196,7 +201,7 @@ public abstract class BaseKeyframeAnimation<K, A> {
 
         @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation.KeyframesWrapper
         public float getStartDelayProgress() {
-            return BitmapDescriptorFactory.HUE_RED;
+            return 0.0f;
         }
 
         @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation.KeyframesWrapper
@@ -269,7 +274,7 @@ public abstract class BaseKeyframeAnimation<K, A> {
     private static final class KeyframesWrapperImpl implements KeyframesWrapper {
         private Keyframe cachedCurrentKeyframe = null;
         private float cachedInterpolatedProgress = -1.0f;
-        private Keyframe currentKeyframe = findKeyframe(BitmapDescriptorFactory.HUE_RED);
+        private Keyframe currentKeyframe = findKeyframe(0.0f);
         private final List keyframes;
 
         @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation.KeyframesWrapper

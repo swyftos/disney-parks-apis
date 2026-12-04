@@ -13,7 +13,6 @@ import android.os.Parcelable;
 import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.view.LayoutInflater;
-import android.view.Menu;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.accessibility.AccessibilityManager;
@@ -42,7 +41,6 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.accessibility.AccessibilityManagerCompat;
 import androidx.core.widget.TextViewCompat;
 import androidx.customview.view.AbsSavedState;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.R;
 import com.google.android.material.appbar.AppBarLayout;
 import com.google.android.material.color.MaterialColors;
@@ -54,7 +52,7 @@ import com.google.android.material.shape.ShapeAppearanceModel;
 import com.google.android.material.theme.overlay.MaterialThemeOverlay;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class SearchBar extends Toolbar {
     private static final int DEF_STYLE_RES = R.style.Widget_Material3_SearchBar;
     private final AccessibilityManager accessibilityManager;
@@ -85,15 +83,14 @@ public class SearchBar extends Toolbar {
         return i == 0 ? i2 : i;
     }
 
-    @Override // androidx.appcompat.widget.Toolbar
     public void setSubtitle(CharSequence charSequence) {
     }
 
-    @Override // androidx.appcompat.widget.Toolbar
     public void setTitle(CharSequence charSequence) {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Multi-variable type inference failed */
     public /* synthetic */ void lambda$new$0(boolean z) {
         setFocusableInTouchMode(z);
     }
@@ -107,12 +104,12 @@ public class SearchBar extends Toolbar {
     }
 
     /* JADX WARN: Illegal instructions before constructor call */
+    /* JADX WARN: Multi-variable type inference failed */
     public SearchBar(@NonNull Context context, @Nullable AttributeSet attributeSet, int i) {
         int i2 = DEF_STYLE_RES;
         super(MaterialThemeOverlay.wrap(context, attributeSet, i, i2), attributeSet, i);
         this.menuResId = -1;
         this.touchExplorationStateChangeListener = new AccessibilityManagerCompat.TouchExplorationStateChangeListener() { // from class: com.google.android.material.search.SearchBar$$ExternalSyntheticLambda2
-            @Override // androidx.core.view.accessibility.AccessibilityManagerCompat.TouchExplorationStateChangeListener
             public final void onTouchExplorationStateChanged(boolean z) {
                 this.f$0.lambda$new$0(z);
             }
@@ -124,7 +121,7 @@ public class SearchBar extends Toolbar {
         TypedArray typedArrayObtainStyledAttributes = ThemeEnforcement.obtainStyledAttributes(context2, attributeSet, R.styleable.SearchBar, i, i2, new int[0]);
         ShapeAppearanceModel shapeAppearanceModelBuild = ShapeAppearanceModel.builder(context2, attributeSet, i, i2).build();
         int color = typedArrayObtainStyledAttributes.getColor(R.styleable.SearchBar_backgroundTint, 0);
-        float dimension = typedArrayObtainStyledAttributes.getDimension(R.styleable.SearchBar_elevation, BitmapDescriptorFactory.HUE_RED);
+        float dimension = typedArrayObtainStyledAttributes.getDimension(R.styleable.SearchBar_elevation, 0.0f);
         this.defaultMarginsEnabled = typedArrayObtainStyledAttributes.getBoolean(R.styleable.SearchBar_defaultMarginsEnabled, true);
         this.defaultScrollFlagsEnabled = typedArrayObtainStyledAttributes.getBoolean(R.styleable.SearchBar_defaultScrollFlagsEnabled, true);
         boolean z = typedArrayObtainStyledAttributes.getBoolean(R.styleable.SearchBar_hideNavigationIcon, false);
@@ -144,7 +141,7 @@ public class SearchBar extends Toolbar {
         }
         setClickable(true);
         setFocusable(true);
-        LayoutInflater.from(context2).inflate(R.layout.mtrl_search_bar, this);
+        LayoutInflater.from(context2).inflate(R.layout.mtrl_search_bar, (ViewGroup) this);
         this.layoutInflated = true;
         this.textView = (TextView) findViewById(R.id.open_search_bar_text_view);
         ViewCompat.setElevation(this, dimension);
@@ -154,6 +151,7 @@ public class SearchBar extends Toolbar {
         setupTouchExplorationStateChangeListener();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void setupTouchExplorationStateChangeListener() {
         AccessibilityManager accessibilityManager = this.accessibilityManager;
         if (accessibilityManager != null) {
@@ -191,6 +189,7 @@ public class SearchBar extends Toolbar {
         setNavigationIconDecorative(true);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void initTextView(int i, String str, String str2) {
         if (i != -1) {
             TextViewCompat.setTextAppearance(this.textView, i);
@@ -202,12 +201,13 @@ public class SearchBar extends Toolbar {
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void initBackground(ShapeAppearanceModel shapeAppearanceModel, int i, float f, float f2, int i2) {
         MaterialShapeDrawable materialShapeDrawable = new MaterialShapeDrawable(shapeAppearanceModel);
         this.backgroundShape = materialShapeDrawable;
         materialShapeDrawable.initializeElevationOverlay(getContext());
         this.backgroundShape.setElevation(f);
-        if (f2 >= BitmapDescriptorFactory.HUE_RED) {
+        if (f2 >= 0.0f) {
             this.backgroundShape.setStroke(f2, i2);
         }
         int color = MaterialColors.getColor(this, R.attr.colorControlHighlight);
@@ -217,28 +217,28 @@ public class SearchBar extends Toolbar {
         ViewCompat.setBackground(this, new RippleDrawable(colorStateListValueOf, materialShapeDrawable2, materialShapeDrawable2));
     }
 
-    @Override // android.view.ViewGroup
+    /* JADX WARN: Multi-variable type inference failed */
     public void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
         if (this.layoutInflated && this.centerView == null && !(view instanceof ActionMenuView)) {
             this.centerView = view;
-            view.setAlpha(BitmapDescriptorFactory.HUE_RED);
+            view.setAlpha(0.0f);
         }
-        super.addView(view, i, layoutParams);
+        super/*android.view.ViewGroup*/.addView(view, i, layoutParams);
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     @RequiresApi(21)
     public void setElevation(float f) {
-        super.setElevation(f);
+        super/*android.view.View*/.setElevation(f);
         MaterialShapeDrawable materialShapeDrawable = this.backgroundShape;
         if (materialShapeDrawable != null) {
             materialShapeDrawable.setElevation(f);
         }
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        super/*android.view.View*/.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setClassName(EditText.class.getCanonicalName());
         accessibilityNodeInfo.setEditable(isEnabled());
         CharSequence text = getText();
@@ -251,7 +251,6 @@ public class SearchBar extends Toolbar {
         accessibilityNodeInfo.setText(text);
     }
 
-    @Override // androidx.appcompat.widget.Toolbar
     public void setNavigationOnClickListener(View.OnClickListener onClickListener) {
         if (this.forceDefaultNavigationOnClickListener) {
             return;
@@ -260,11 +259,11 @@ public class SearchBar extends Toolbar {
         setNavigationIconDecorative(onClickListener == null);
     }
 
-    @Override // androidx.appcompat.widget.Toolbar
     public void setNavigationIcon(@Nullable Drawable drawable) {
         super.setNavigationIcon(maybeTintNavigationIcon(drawable));
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private Drawable maybeTintNavigationIcon(Drawable drawable) {
         int i;
         int color;
@@ -302,34 +301,31 @@ public class SearchBar extends Toolbar {
         setHandwritingBoundsInsets();
     }
 
-    @Override // androidx.appcompat.widget.Toolbar
     public void inflateMenu(@MenuRes int i) {
-        Menu menu = getMenu();
+        MenuBuilder menu = getMenu();
         boolean z = menu instanceof MenuBuilder;
         if (z) {
-            ((MenuBuilder) menu).stopDispatchingItemsChanged();
+            menu.stopDispatchingItemsChanged();
         }
         super.inflateMenu(i);
         this.menuResId = i;
         if (z) {
-            ((MenuBuilder) menu).startDispatchingItemsChanged();
+            menu.startDispatchingItemsChanged();
         }
     }
 
-    @Override // androidx.appcompat.widget.Toolbar, android.view.View
     protected void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
         measureCenterView(i, i2);
     }
 
-    @Override // androidx.appcompat.widget.Toolbar, android.view.ViewGroup, android.view.View
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         layoutCenterView();
         setHandwritingBoundsInsets();
     }
 
-    @Override // androidx.appcompat.widget.Toolbar, android.view.ViewGroup, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         MaterialShapeUtils.setParentAbsoluteElevation(this, this.backgroundShape);
@@ -337,6 +333,7 @@ public class SearchBar extends Toolbar {
         setOrClearDefaultScrollFlags();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void setDefaultMargins() {
         if (this.defaultMarginsEnabled && (getLayoutParams() instanceof ViewGroup.MarginLayoutParams)) {
             Resources resources = getResources();
@@ -362,6 +359,7 @@ public class SearchBar extends Toolbar {
         return R.drawable.ic_search_black_24;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void setOrClearDefaultScrollFlags() {
         if (getLayoutParams() instanceof AppBarLayout.LayoutParams) {
             AppBarLayout.LayoutParams layoutParams = (AppBarLayout.LayoutParams) getLayoutParams();
@@ -382,6 +380,7 @@ public class SearchBar extends Toolbar {
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void layoutCenterView() {
         View view = this.centerView;
         if (view == null) {
@@ -395,6 +394,7 @@ public class SearchBar extends Toolbar {
         layoutChild(this.centerView, measuredWidth2, measuredHeight2, i, measuredHeight2 + measuredHeight);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void layoutChild(View view, int i, int i2, int i3, int i4) {
         if (ViewCompat.getLayoutDirection(this) == 1) {
             view.layout(getMeasuredWidth() - i3, i2, getMeasuredWidth() - i, i4);
@@ -403,6 +403,7 @@ public class SearchBar extends Toolbar {
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void setHandwritingBoundsInsets() {
         int width;
         if (Build.VERSION.SDK_INT < 34) {
@@ -424,7 +425,7 @@ public class SearchBar extends Toolbar {
         if (!z) {
             width = right;
         }
-        setHandwritingBoundsOffsets(f, BitmapDescriptorFactory.HUE_RED, -width, BitmapDescriptorFactory.HUE_RED);
+        setHandwritingBoundsOffsets(f, 0.0f, -width, 0.0f);
     }
 
     @Nullable
@@ -432,6 +433,7 @@ public class SearchBar extends Toolbar {
         return this.centerView;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setCenterView(@Nullable View view) {
         View view2 = this.centerView;
         if (view2 != null) {
@@ -518,6 +520,7 @@ public class SearchBar extends Toolbar {
         this.searchBarAnimationHelper.startOnLoadAnimation(this);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void startOnLoadAnimation() {
         post(new Runnable() { // from class: com.google.android.material.search.SearchBar$$ExternalSyntheticLambda1
             @Override // java.lang.Runnable
@@ -613,6 +616,7 @@ public class SearchBar extends Toolbar {
         return this.menuResId;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     float getCompatElevation() {
         MaterialShapeDrawable materialShapeDrawable = this.backgroundShape;
         return materialShapeDrawable != null ? materialShapeDrawable.getElevation() : ViewCompat.getElevation(this);
@@ -635,7 +639,7 @@ public class SearchBar extends Toolbar {
             this.initialized = false;
         }
 
-        @Override // com.google.android.material.appbar.AppBarLayout.ScrollingViewBehavior, androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+        @Override // com.google.android.material.appbar.AppBarLayout.ScrollingViewBehavior
         public boolean onDependentViewChanged(@NonNull CoordinatorLayout coordinatorLayout, @NonNull View view, @NonNull View view2) {
             boolean zOnDependentViewChanged = super.onDependentViewChanged(coordinatorLayout, view, view2);
             if (!this.initialized && (view2 instanceof AppBarLayout)) {
@@ -647,20 +651,20 @@ public class SearchBar extends Toolbar {
 
         private void setAppBarLayoutTransparent(AppBarLayout appBarLayout) {
             appBarLayout.setBackgroundColor(0);
-            appBarLayout.setTargetElevation(BitmapDescriptorFactory.HUE_RED);
+            appBarLayout.setTargetElevation(0.0f);
         }
     }
 
-    @Override // androidx.appcompat.widget.Toolbar, android.view.View
+    /* JADX WARN: Type inference failed for: r0v0, types: [android.os.Parcelable, com.google.android.material.search.SearchBar$SavedState] */
     @NonNull
     protected Parcelable onSaveInstanceState() {
-        SavedState savedState = new SavedState(super.onSaveInstanceState());
+        ?? savedState = new SavedState(super.onSaveInstanceState());
         CharSequence text = getText();
         savedState.text = text == null ? null : text.toString();
         return savedState;
     }
 
-    @Override // androidx.appcompat.widget.Toolbar, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onRestoreInstanceState(Parcelable parcelable) {
         if (!(parcelable instanceof SavedState)) {
             super.onRestoreInstanceState(parcelable);
@@ -703,7 +707,6 @@ public class SearchBar extends Toolbar {
             super(parcelable);
         }
 
-        @Override // androidx.customview.view.AbsSavedState, android.os.Parcelable
         public void writeToParcel(Parcel parcel, int i) {
             super.writeToParcel(parcel, i);
             parcel.writeString(this.text);

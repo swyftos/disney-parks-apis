@@ -17,7 +17,7 @@ import org.junit.runner.notification.Failure;
 import org.junit.runner.notification.RunNotifier;
 import org.junit.runners.model.MultipleFailureException;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class JUnitReporter {
     private final EventBus bus;
     private final JUnitOptions junitOptions;
@@ -114,8 +114,8 @@ final class JUnitReporter {
         this.stepNotifier.fireTestStarted();
     }
 
-    /* JADX INFO: renamed from: io.cucumber.junit.JUnitReporter$5 */
-    static /* synthetic */ class C68625 {
+    /* JADX INFO: renamed from: io.cucumber.junit.JUnitReporter$5, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass5 {
         static final /* synthetic */ int[] $SwitchMap$cucumber$api$Result$Type;
 
         static {
@@ -150,7 +150,7 @@ final class JUnitReporter {
 
     void handleStepResult(PickleStepTestStep pickleStepTestStep, Result result) {
         Throwable error = result.getError();
-        switch (C68625.$SwitchMap$cucumber$api$Result$Type[result.getStatus().ordinal()]) {
+        switch (AnonymousClass5.$SwitchMap$cucumber$api$Result$Type[result.getStatus().ordinal()]) {
             case 1:
                 break;
             case 2:
@@ -190,7 +190,7 @@ final class JUnitReporter {
     }
 
     void handleTestCaseResult(Result result) {
-        int i = C68625.$SwitchMap$cucumber$api$Result$Type[result.getStatus().ordinal()];
+        int i = AnonymousClass5.$SwitchMap$cucumber$api$Result$Type[result.getStatus().ordinal()];
         if (i == 2) {
             if (this.stepErrors.isEmpty()) {
                 this.stepErrors.add(new SkippedThrowable(SkippedThrowable.NotificationLevel.SCENARIO));

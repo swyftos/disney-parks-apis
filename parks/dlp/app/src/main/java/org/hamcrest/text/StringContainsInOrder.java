@@ -6,7 +6,7 @@ import org.hamcrest.Factory;
 import org.hamcrest.Matcher;
 import org.hamcrest.TypeSafeMatcher;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class StringContainsInOrder extends TypeSafeMatcher<String> {
     private final Iterable substrings;
 
@@ -14,7 +14,6 @@ public class StringContainsInOrder extends TypeSafeMatcher<String> {
         this.substrings = iterable;
     }
 
-    @Override // org.hamcrest.TypeSafeMatcher
     public boolean matchesSafely(String str) {
         Iterator it = this.substrings.iterator();
         int iIndexOf = 0;
@@ -27,12 +26,10 @@ public class StringContainsInOrder extends TypeSafeMatcher<String> {
         return true;
     }
 
-    @Override // org.hamcrest.TypeSafeMatcher
     public void describeMismatchSafely(String str, Description description) {
         description.appendText("was \"").appendText(str).appendText("\"");
     }
 
-    @Override // org.hamcrest.SelfDescribing
     public void describeTo(Description description) {
         description.appendText("a string containing ").appendValueList("", ", ", "", this.substrings).appendText(" in order");
     }

@@ -9,7 +9,7 @@ import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.Util;
 import com.google.common.base.Objects;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class SessionTokenImplBase implements SessionToken.SessionTokenImpl {
     private final ComponentName componentName;
     private final Bundle extras;
@@ -56,7 +56,7 @@ final class SessionTokenImplBase implements SessionToken.SessionTokenImpl {
     }
 
     public int hashCode() {
-        return Objects.hashCode(Integer.valueOf(this.uid), Integer.valueOf(this.type), Integer.valueOf(this.libraryVersion), Integer.valueOf(this.interfaceVersion), this.packageName, this.serviceName, this.componentName, this.iSession);
+        return Objects.hashCode(new Object[]{Integer.valueOf(this.uid), Integer.valueOf(this.type), Integer.valueOf(this.libraryVersion), Integer.valueOf(this.interfaceVersion), this.packageName, this.serviceName, this.componentName, this.iSession});
     }
 
     public boolean equals(Object obj) {

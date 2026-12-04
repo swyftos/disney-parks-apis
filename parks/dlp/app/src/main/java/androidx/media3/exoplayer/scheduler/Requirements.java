@@ -11,6 +11,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import android.os.PowerManager;
 import androidx.annotation.Nullable;
+import androidx.core.app.NotificationCompat;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
@@ -20,7 +21,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class Requirements implements Parcelable {
     public static final Parcelable.Creator<Requirements> CREATOR = new Parcelable.Creator() { // from class: androidx.media3.exoplayer.scheduler.Requirements.1
@@ -118,7 +119,7 @@ public final class Requirements implements Parcelable {
         if (intentRegisterReceiver == null) {
             return false;
         }
-        int intExtra = intentRegisterReceiver.getIntExtra("status", -1);
+        int intExtra = intentRegisterReceiver.getIntExtra(NotificationCompat.CATEGORY_STATUS, -1);
         return intExtra == 2 || intExtra == 5;
     }
 

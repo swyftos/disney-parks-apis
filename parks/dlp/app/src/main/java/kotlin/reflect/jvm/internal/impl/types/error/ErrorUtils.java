@@ -18,7 +18,7 @@ import kotlin.reflect.jvm.internal.impl.types.typeUtil.TypeUtilsKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class ErrorUtils {
     private static final ErrorClassDescriptor errorClass;
     private static final PropertyDescriptor errorProperty;
@@ -73,58 +73,58 @@ public final class ErrorUtils {
 
     @JvmStatic
     @NotNull
-    public static final ErrorScope createErrorScope(@NotNull ErrorScopeKind kind, @NotNull String... formatParams) {
-        Intrinsics.checkNotNullParameter(kind, "kind");
-        Intrinsics.checkNotNullParameter(formatParams, "formatParams");
-        return createErrorScope(kind, false, (String[]) Arrays.copyOf(formatParams, formatParams.length));
+    public static final ErrorScope createErrorScope(@NotNull ErrorScopeKind errorScopeKind, @NotNull String... strArr) {
+        Intrinsics.checkNotNullParameter(errorScopeKind, "kind");
+        Intrinsics.checkNotNullParameter(strArr, "formatParams");
+        return createErrorScope(errorScopeKind, false, (String[]) Arrays.copyOf(strArr, strArr.length));
     }
 
     @JvmStatic
     @NotNull
-    public static final ErrorScope createErrorScope(@NotNull ErrorScopeKind kind, boolean z, @NotNull String... formatParams) {
-        Intrinsics.checkNotNullParameter(kind, "kind");
-        Intrinsics.checkNotNullParameter(formatParams, "formatParams");
-        return z ? new ThrowingScope(kind, (String[]) Arrays.copyOf(formatParams, formatParams.length)) : new ErrorScope(kind, (String[]) Arrays.copyOf(formatParams, formatParams.length));
+    public static final ErrorScope createErrorScope(@NotNull ErrorScopeKind errorScopeKind, boolean z, @NotNull String... strArr) {
+        Intrinsics.checkNotNullParameter(errorScopeKind, "kind");
+        Intrinsics.checkNotNullParameter(strArr, "formatParams");
+        return z ? new ThrowingScope(errorScopeKind, (String[]) Arrays.copyOf(strArr, strArr.length)) : new ErrorScope(errorScopeKind, (String[]) Arrays.copyOf(strArr, strArr.length));
     }
 
     @JvmStatic
     @NotNull
-    public static final ErrorType createErrorType(@NotNull ErrorTypeKind kind, @NotNull String... formatParams) {
-        Intrinsics.checkNotNullParameter(kind, "kind");
-        Intrinsics.checkNotNullParameter(formatParams, "formatParams");
-        return INSTANCE.createErrorTypeWithArguments(kind, CollectionsKt.emptyList(), (String[]) Arrays.copyOf(formatParams, formatParams.length));
+    public static final ErrorType createErrorType(@NotNull ErrorTypeKind errorTypeKind, @NotNull String... strArr) {
+        Intrinsics.checkNotNullParameter(errorTypeKind, "kind");
+        Intrinsics.checkNotNullParameter(strArr, "formatParams");
+        return INSTANCE.createErrorTypeWithArguments(errorTypeKind, CollectionsKt.emptyList(), (String[]) Arrays.copyOf(strArr, strArr.length));
     }
 
     @NotNull
-    public final ErrorType createErrorType(@NotNull ErrorTypeKind kind, @NotNull TypeConstructor typeConstructor, @NotNull String... formatParams) {
-        Intrinsics.checkNotNullParameter(kind, "kind");
+    public final ErrorType createErrorType(@NotNull ErrorTypeKind errorTypeKind, @NotNull TypeConstructor typeConstructor, @NotNull String... strArr) {
+        Intrinsics.checkNotNullParameter(errorTypeKind, "kind");
         Intrinsics.checkNotNullParameter(typeConstructor, "typeConstructor");
-        Intrinsics.checkNotNullParameter(formatParams, "formatParams");
-        return createErrorTypeWithArguments(kind, CollectionsKt.emptyList(), typeConstructor, (String[]) Arrays.copyOf(formatParams, formatParams.length));
+        Intrinsics.checkNotNullParameter(strArr, "formatParams");
+        return createErrorTypeWithArguments(errorTypeKind, CollectionsKt.emptyList(), typeConstructor, (String[]) Arrays.copyOf(strArr, strArr.length));
     }
 
     @NotNull
-    public final ErrorType createErrorTypeWithArguments(@NotNull ErrorTypeKind kind, @NotNull List<? extends TypeProjection> arguments, @NotNull String... formatParams) {
-        Intrinsics.checkNotNullParameter(kind, "kind");
-        Intrinsics.checkNotNullParameter(arguments, "arguments");
-        Intrinsics.checkNotNullParameter(formatParams, "formatParams");
-        return createErrorTypeWithArguments(kind, arguments, createErrorTypeConstructor(kind, (String[]) Arrays.copyOf(formatParams, formatParams.length)), (String[]) Arrays.copyOf(formatParams, formatParams.length));
+    public final ErrorType createErrorTypeWithArguments(@NotNull ErrorTypeKind errorTypeKind, @NotNull List<? extends TypeProjection> list, @NotNull String... strArr) {
+        Intrinsics.checkNotNullParameter(errorTypeKind, "kind");
+        Intrinsics.checkNotNullParameter(list, "arguments");
+        Intrinsics.checkNotNullParameter(strArr, "formatParams");
+        return createErrorTypeWithArguments(errorTypeKind, list, createErrorTypeConstructor(errorTypeKind, (String[]) Arrays.copyOf(strArr, strArr.length)), (String[]) Arrays.copyOf(strArr, strArr.length));
     }
 
     @NotNull
-    public final ErrorType createErrorTypeWithArguments(@NotNull ErrorTypeKind kind, @NotNull List<? extends TypeProjection> arguments, @NotNull TypeConstructor typeConstructor, @NotNull String... formatParams) {
-        Intrinsics.checkNotNullParameter(kind, "kind");
-        Intrinsics.checkNotNullParameter(arguments, "arguments");
+    public final ErrorType createErrorTypeWithArguments(@NotNull ErrorTypeKind errorTypeKind, @NotNull List<? extends TypeProjection> list, @NotNull TypeConstructor typeConstructor, @NotNull String... strArr) {
+        Intrinsics.checkNotNullParameter(errorTypeKind, "kind");
+        Intrinsics.checkNotNullParameter(list, "arguments");
         Intrinsics.checkNotNullParameter(typeConstructor, "typeConstructor");
-        Intrinsics.checkNotNullParameter(formatParams, "formatParams");
-        return new ErrorType(typeConstructor, createErrorScope(ErrorScopeKind.ERROR_TYPE_SCOPE, typeConstructor.toString()), kind, arguments, false, (String[]) Arrays.copyOf(formatParams, formatParams.length));
+        Intrinsics.checkNotNullParameter(strArr, "formatParams");
+        return new ErrorType(typeConstructor, createErrorScope(ErrorScopeKind.ERROR_TYPE_SCOPE, typeConstructor.toString()), errorTypeKind, list, false, (String[]) Arrays.copyOf(strArr, strArr.length));
     }
 
     @NotNull
-    public final ErrorTypeConstructor createErrorTypeConstructor(@NotNull ErrorTypeKind kind, @NotNull String... formatParams) {
-        Intrinsics.checkNotNullParameter(kind, "kind");
-        Intrinsics.checkNotNullParameter(formatParams, "formatParams");
-        return new ErrorTypeConstructor(kind, (String[]) Arrays.copyOf(formatParams, formatParams.length));
+    public final ErrorTypeConstructor createErrorTypeConstructor(@NotNull ErrorTypeKind errorTypeKind, @NotNull String... strArr) {
+        Intrinsics.checkNotNullParameter(errorTypeKind, "kind");
+        Intrinsics.checkNotNullParameter(strArr, "formatParams");
+        return new ErrorTypeConstructor(errorTypeKind, (String[]) Arrays.copyOf(strArr, strArr.length));
     }
 
     @JvmStatic
@@ -152,10 +152,10 @@ public final class ErrorUtils {
     }
 
     @NotNull
-    public final String unresolvedTypeAsItIs(@NotNull KotlinType type) {
-        Intrinsics.checkNotNullParameter(type, "type");
-        TypeUtilsKt.isUnresolvedType(type);
-        TypeConstructor constructor = type.getConstructor();
+    public final String unresolvedTypeAsItIs(@NotNull KotlinType kotlinType) {
+        Intrinsics.checkNotNullParameter(kotlinType, "type");
+        TypeUtilsKt.isUnresolvedType(kotlinType);
+        TypeConstructor constructor = kotlinType.getConstructor();
         Intrinsics.checkNotNull(constructor, "null cannot be cast to non-null type org.jetbrains.kotlin.types.error.ErrorTypeConstructor");
         return ((ErrorTypeConstructor) constructor).getParam(0);
     }

@@ -17,7 +17,7 @@ import java.util.Comparator;
 import java.util.Iterator;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtIncompatible
 public abstract class ImmutableSortedMultiset<E> extends ImmutableMultiset<E> implements SortedMultiset<E> {
     private static final long serialVersionUID = 912559;
@@ -30,44 +30,37 @@ public abstract class ImmutableSortedMultiset<E> extends ImmutableMultiset<E> im
 
     public abstract ImmutableSortedMultiset<E> tailMultiset(E e, BoundType boundType);
 
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableSortedMultiset<E> m1598of() {
+    public static <E> ImmutableSortedMultiset<E> of() {
         return RegularImmutableSortedMultiset.NATURAL_EMPTY_MULTISET;
     }
 
     /* JADX WARN: Incorrect types in method signature: <E::Ljava/lang/Comparable<-TE;>;>(TE;)Lcom/google/common/collect/ImmutableSortedMultiset<TE;>; */
-    /* JADX INFO: renamed from: of */
-    public static ImmutableSortedMultiset m1599of(Comparable comparable) {
-        return new RegularImmutableSortedMultiset((RegularImmutableSortedSet) ImmutableSortedSet.m1612of(comparable), new long[]{0, 1}, 0, 1);
+    public static ImmutableSortedMultiset of(Comparable comparable) {
+        return new RegularImmutableSortedMultiset((RegularImmutableSortedSet) ImmutableSortedSet.of(comparable), new long[]{0, 1}, 0, 1);
     }
 
     /* JADX WARN: Incorrect types in method signature: <E::Ljava/lang/Comparable<-TE;>;>(TE;TE;)Lcom/google/common/collect/ImmutableSortedMultiset<TE;>; */
-    /* JADX INFO: renamed from: of */
-    public static ImmutableSortedMultiset m1600of(Comparable comparable, Comparable comparable2) {
+    public static ImmutableSortedMultiset of(Comparable comparable, Comparable comparable2) {
         return copyOf(Ordering.natural(), Arrays.asList(comparable, comparable2));
     }
 
     /* JADX WARN: Incorrect types in method signature: <E::Ljava/lang/Comparable<-TE;>;>(TE;TE;TE;)Lcom/google/common/collect/ImmutableSortedMultiset<TE;>; */
-    /* JADX INFO: renamed from: of */
-    public static ImmutableSortedMultiset m1601of(Comparable comparable, Comparable comparable2, Comparable comparable3) {
+    public static ImmutableSortedMultiset of(Comparable comparable, Comparable comparable2, Comparable comparable3) {
         return copyOf(Ordering.natural(), Arrays.asList(comparable, comparable2, comparable3));
     }
 
     /* JADX WARN: Incorrect types in method signature: <E::Ljava/lang/Comparable<-TE;>;>(TE;TE;TE;TE;)Lcom/google/common/collect/ImmutableSortedMultiset<TE;>; */
-    /* JADX INFO: renamed from: of */
-    public static ImmutableSortedMultiset m1602of(Comparable comparable, Comparable comparable2, Comparable comparable3, Comparable comparable4) {
+    public static ImmutableSortedMultiset of(Comparable comparable, Comparable comparable2, Comparable comparable3, Comparable comparable4) {
         return copyOf(Ordering.natural(), Arrays.asList(comparable, comparable2, comparable3, comparable4));
     }
 
     /* JADX WARN: Incorrect types in method signature: <E::Ljava/lang/Comparable<-TE;>;>(TE;TE;TE;TE;TE;)Lcom/google/common/collect/ImmutableSortedMultiset<TE;>; */
-    /* JADX INFO: renamed from: of */
-    public static ImmutableSortedMultiset m1603of(Comparable comparable, Comparable comparable2, Comparable comparable3, Comparable comparable4, Comparable comparable5) {
+    public static ImmutableSortedMultiset of(Comparable comparable, Comparable comparable2, Comparable comparable3, Comparable comparable4, Comparable comparable5) {
         return copyOf(Ordering.natural(), Arrays.asList(comparable, comparable2, comparable3, comparable4, comparable5));
     }
 
     /* JADX WARN: Incorrect types in method signature: <E::Ljava/lang/Comparable<-TE;>;>(TE;TE;TE;TE;TE;TE;[TE;)Lcom/google/common/collect/ImmutableSortedMultiset<TE;>; */
-    /* JADX INFO: renamed from: of */
-    public static ImmutableSortedMultiset m1604of(Comparable comparable, Comparable comparable2, Comparable comparable3, Comparable comparable4, Comparable comparable5, Comparable comparable6, Comparable... comparableArr) {
+    public static ImmutableSortedMultiset of(Comparable comparable, Comparable comparable2, Comparable comparable3, Comparable comparable4, Comparable comparable5, Comparable comparable6, Comparable... comparableArr) {
         ArrayList arrayListNewArrayListWithCapacity = Lists.newArrayListWithCapacity(comparableArr.length + 6);
         Collections.addAll(arrayListNewArrayListWithCapacity, comparable, comparable2, comparable3, comparable4, comparable5, comparable6);
         Collections.addAll(arrayListNewArrayListWithCapacity, comparableArr);
@@ -417,43 +410,37 @@ public abstract class ImmutableSortedMultiset<E> extends ImmutableMultiset<E> im
 
     @DoNotCall("Elements must be Comparable. (Or, pass a Comparator to orderedBy or copyOf.)")
     @Deprecated
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableSortedMultiset<E> m1605of(E e) {
+    public static <E> ImmutableSortedMultiset<E> of(E e) {
         throw new UnsupportedOperationException();
     }
 
     @DoNotCall("Elements must be Comparable. (Or, pass a Comparator to orderedBy or copyOf.)")
     @Deprecated
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableSortedMultiset<E> m1606of(E e, E e2) {
+    public static <E> ImmutableSortedMultiset<E> of(E e, E e2) {
         throw new UnsupportedOperationException();
     }
 
     @DoNotCall("Elements must be Comparable. (Or, pass a Comparator to orderedBy or copyOf.)")
     @Deprecated
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableSortedMultiset<E> m1607of(E e, E e2, E e3) {
+    public static <E> ImmutableSortedMultiset<E> of(E e, E e2, E e3) {
         throw new UnsupportedOperationException();
     }
 
     @DoNotCall("Elements must be Comparable. (Or, pass a Comparator to orderedBy or copyOf.)")
     @Deprecated
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableSortedMultiset<E> m1608of(E e, E e2, E e3, E e4) {
+    public static <E> ImmutableSortedMultiset<E> of(E e, E e2, E e3, E e4) {
         throw new UnsupportedOperationException();
     }
 
     @DoNotCall("Elements must be Comparable. (Or, pass a Comparator to orderedBy or copyOf.)")
     @Deprecated
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableSortedMultiset<E> m1609of(E e, E e2, E e3, E e4, E e5) {
+    public static <E> ImmutableSortedMultiset<E> of(E e, E e2, E e3, E e4, E e5) {
         throw new UnsupportedOperationException();
     }
 
     @DoNotCall("Elements must be Comparable. (Or, pass a Comparator to orderedBy or copyOf.)")
     @Deprecated
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableSortedMultiset<E> m1610of(E e, E e2, E e3, E e4, E e5, E e6, E... eArr) {
+    public static <E> ImmutableSortedMultiset<E> of(E e, E e2, E e3, E e4, E e5, E e6, E... eArr) {
         throw new UnsupportedOperationException();
     }
 

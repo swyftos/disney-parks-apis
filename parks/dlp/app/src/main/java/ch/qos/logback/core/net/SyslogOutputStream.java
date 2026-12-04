@@ -9,13 +9,11 @@ import java.net.InetAddress;
 import java.net.SocketException;
 import java.net.UnknownHostException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class SyslogOutputStream extends OutputStream {
     private InetAddress address;
     private ByteArrayOutputStream baos = new ByteArrayOutputStream();
-
-    /* JADX INFO: renamed from: ds */
-    private DatagramSocket f192ds = new DatagramSocket();
+    private DatagramSocket ds = new DatagramSocket();
     private final int port;
 
     public SyslogOutputStream(String str, int i) throws SocketException, UnknownHostException {
@@ -25,12 +23,12 @@ public class SyslogOutputStream extends OutputStream {
 
     @Override // java.io.OutputStream, java.io.Closeable, java.lang.AutoCloseable
     public void close() {
-        DatagramSocket datagramSocket = this.f192ds;
+        DatagramSocket datagramSocket = this.ds;
         if (datagramSocket != null) {
             datagramSocket.close();
         }
         this.address = null;
-        this.f192ds = null;
+        this.ds = null;
     }
 
     @Override // java.io.OutputStream, java.io.Flushable
@@ -43,7 +41,7 @@ public class SyslogOutputStream extends OutputStream {
         } else {
             this.baos.reset();
         }
-        if (byteArray.length == 0 || (datagramSocket = this.f192ds) == null) {
+        if (byteArray.length == 0 || (datagramSocket = this.ds) == null) {
             return;
         }
         datagramSocket.send(datagramPacket);
@@ -54,7 +52,7 @@ public class SyslogOutputStream extends OutputStream {
     }
 
     int getSendBufferSize() {
-        return this.f192ds.getSendBufferSize();
+        return this.ds.getSendBufferSize();
     }
 
     @Override // java.io.OutputStream

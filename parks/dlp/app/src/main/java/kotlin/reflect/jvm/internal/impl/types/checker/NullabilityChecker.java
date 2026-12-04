@@ -7,7 +7,7 @@ import kotlin.reflect.jvm.internal.impl.types.TypeCheckerState;
 import kotlin.reflect.jvm.internal.impl.types.UnwrappedType;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class NullabilityChecker {
 
     @NotNull
@@ -16,8 +16,8 @@ public final class NullabilityChecker {
     private NullabilityChecker() {
     }
 
-    public final boolean isSubtypeOfAny(@NotNull UnwrappedType type) {
-        Intrinsics.checkNotNullParameter(type, "type");
-        return AbstractNullabilityChecker.INSTANCE.hasNotNullSupertype(SimpleClassicTypeSystemContext.INSTANCE.newTypeCheckerState(false, true), FlexibleTypesKt.lowerIfFlexible(type), TypeCheckerState.SupertypesPolicy.LowerIfFlexible.INSTANCE);
+    public final boolean isSubtypeOfAny(@NotNull UnwrappedType unwrappedType) {
+        Intrinsics.checkNotNullParameter(unwrappedType, "type");
+        return AbstractNullabilityChecker.INSTANCE.hasNotNullSupertype(SimpleClassicTypeSystemContext.INSTANCE.newTypeCheckerState(false, true), FlexibleTypesKt.lowerIfFlexible(unwrappedType), TypeCheckerState.SupertypesPolicy.LowerIfFlexible.INSTANCE);
     }
 }

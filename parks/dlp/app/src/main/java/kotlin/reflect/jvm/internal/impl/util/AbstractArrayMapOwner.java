@@ -7,7 +7,7 @@ import kotlin.reflect.KClass;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class AbstractArrayMapOwner<K, V> implements Iterable<V>, KMappedMarker {
     @NotNull
     protected abstract ArrayMap<V> getArrayMap();
@@ -18,27 +18,25 @@ public abstract class AbstractArrayMapOwner<K, V> implements Iterable<V>, KMappe
     protected abstract void registerComponent(@NotNull String str, @NotNull V v);
 
     public static abstract class AbstractArrayMapAccessor<K, V, T extends V> {
-
-        /* JADX INFO: renamed from: id */
-        private final int f3951id;
+        private final int id;
 
         public AbstractArrayMapAccessor(int i) {
-            this.f3951id = i;
+            this.id = i;
         }
 
         @Nullable
-        protected final T extractValue(@NotNull AbstractArrayMapOwner<K, V> thisRef) {
-            Intrinsics.checkNotNullParameter(thisRef, "thisRef");
-            return thisRef.getArrayMap().get(this.f3951id);
+        protected final T extractValue(@NotNull AbstractArrayMapOwner<K, V> abstractArrayMapOwner) {
+            Intrinsics.checkNotNullParameter(abstractArrayMapOwner, "thisRef");
+            return abstractArrayMapOwner.getArrayMap().get(this.id);
         }
     }
 
-    protected final void registerComponent(@NotNull KClass<? extends K> tClass, @NotNull V value) {
-        Intrinsics.checkNotNullParameter(tClass, "tClass");
-        Intrinsics.checkNotNullParameter(value, "value");
-        String qualifiedName = tClass.getQualifiedName();
+    protected final void registerComponent(@NotNull KClass<? extends K> kClass, @NotNull V v) {
+        Intrinsics.checkNotNullParameter(kClass, "tClass");
+        Intrinsics.checkNotNullParameter(v, "value");
+        String qualifiedName = kClass.getQualifiedName();
         Intrinsics.checkNotNull(qualifiedName);
-        registerComponent(qualifiedName, value);
+        registerComponent(qualifiedName, v);
     }
 
     @Override // java.lang.Iterable

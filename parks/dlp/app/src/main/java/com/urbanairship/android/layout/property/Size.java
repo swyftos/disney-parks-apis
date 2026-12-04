@@ -5,7 +5,7 @@ import com.urbanairship.android.layout.util.PercentUtils;
 import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonMap;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class Size {
     private final Dimension height;
     private final Dimension width;
@@ -17,10 +17,11 @@ public class Size {
     }
 
     public Size(@NonNull String str, @NonNull String str2) {
-        this.width = Dimension.m1759of(str);
-        this.height = Dimension.m1759of(str2);
+        this.width = Dimension.of(str);
+        this.height = Dimension.of(str2);
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.urbanairship.json.JsonException */
     @NonNull
     public static Size fromJson(@NonNull JsonMap jsonMap) throws JsonException {
         String strCoerceString = jsonMap.opt("width").coerceString();
@@ -62,8 +63,7 @@ public class Size {
         }
 
         @NonNull
-        /* JADX INFO: renamed from: of */
-        public static Dimension m1759of(@NonNull String str) {
+        public static Dimension of(@NonNull String str) {
             if (str.equals("auto")) {
                 return new AutoDimension();
             }

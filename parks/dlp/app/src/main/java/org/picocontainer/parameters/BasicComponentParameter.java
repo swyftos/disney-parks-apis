@@ -1,8 +1,5 @@
 package org.picocontainer.parameters;
 
-import androidx.constraintlayout.core.motion.utils.TypedValues;
-import com.microsoft.appcenter.ingestion.models.properties.DoubleTypedProperty;
-import com.microsoft.appcenter.ingestion.models.properties.LongTypedProperty;
 import java.io.Serializable;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.ParameterizedType;
@@ -26,7 +23,7 @@ import org.picocontainer.injectors.AbstractInjector;
 import org.picocontainer.injectors.InjectInto;
 import org.picocontainer.injectors.Provider;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class BasicComponentParameter extends AbstractParameter implements Parameter, Serializable {
     public static final BasicComponentParameter BASIC_DEFAULT = new BasicComponentParameter();
     private Object componentKey;
@@ -125,11 +122,11 @@ public class BasicComponentParameter extends AbstractParameter implements Parame
             String name = cls.getName();
             if (name == "int") {
                 cls2 = Integer.class;
-            } else if (name == LongTypedProperty.TYPE) {
+            } else if (name == "long") {
                 cls2 = Long.class;
-            } else if (name == TypedValues.Custom.S_FLOAT) {
+            } else if (name == "float") {
                 cls2 = Float.class;
-            } else if (name == DoubleTypedProperty.TYPE) {
+            } else if (name == "double") {
                 cls2 = Double.class;
             } else if (name == "boolean") {
                 cls2 = Boolean.class;

@@ -2,9 +2,8 @@ package com.google.android.material.carousel;
 
 import android.content.Context;
 import android.view.View;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public abstract class CarouselStrategy {
     private float smallSizeMax;
     private float smallSizeMin;
@@ -25,12 +24,12 @@ public abstract class CarouselStrategy {
 
     void initialize(Context context) {
         float smallSizeMin = this.smallSizeMin;
-        if (smallSizeMin <= BitmapDescriptorFactory.HUE_RED) {
+        if (smallSizeMin <= 0.0f) {
             smallSizeMin = CarouselStrategyHelper.getSmallSizeMin(context);
         }
         this.smallSizeMin = smallSizeMin;
         float smallSizeMax = this.smallSizeMax;
-        if (smallSizeMax <= BitmapDescriptorFactory.HUE_RED) {
+        if (smallSizeMax <= 0.0f) {
             smallSizeMax = CarouselStrategyHelper.getSmallSizeMax(context);
         }
         this.smallSizeMax = smallSizeMax;

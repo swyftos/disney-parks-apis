@@ -1,13 +1,12 @@
 package com.microsoft.appcenter.ingestion.models.one;
 
-import com.facebook.hermes.intl.Constants;
 import com.microsoft.appcenter.ingestion.models.Model;
 import com.microsoft.appcenter.ingestion.models.json.JSONUtils;
 import org.json.JSONException;
 import org.json.JSONObject;
 import org.json.JSONStringer;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class UserExtension implements Model {
     private String localId;
     private String locale;
@@ -31,13 +30,13 @@ public class UserExtension implements Model {
     @Override // com.microsoft.appcenter.ingestion.models.Model
     public void read(JSONObject jSONObject) {
         setLocalId(jSONObject.optString("localId", null));
-        setLocale(jSONObject.optString(Constants.LOCALE, null));
+        setLocale(jSONObject.optString("locale", null));
     }
 
     @Override // com.microsoft.appcenter.ingestion.models.Model
     public void write(JSONStringer jSONStringer) throws JSONException {
         JSONUtils.write(jSONStringer, "localId", getLocalId());
-        JSONUtils.write(jSONStringer, Constants.LOCALE, getLocale());
+        JSONUtils.write(jSONStringer, "locale", getLocale());
     }
 
     public boolean equals(Object obj) {

@@ -21,7 +21,7 @@ import kotlin.reflect.jvm.internal.impl.protobuf.Parser;
 import kotlin.reflect.jvm.internal.impl.protobuf.WireFormat;
 import org.bouncycastle.bcpg.PublicKeyAlgorithmTags;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class JvmProtoBuf {
     public static final GeneratedMessageLite.GeneratedExtension<ProtoBuf.Class, Integer> anonymousObjectOriginName;
     public static final GeneratedMessageLite.GeneratedExtension<ProtoBuf.Class, List<ProtoBuf.Property>> classLocalVariable;
@@ -319,26 +319,26 @@ public final class JvmProtoBuf {
                                 }
                             }
                             z = true;
-                        } catch (InvalidProtocolBufferException e) {
-                            throw e.setUnfinishedMessage(this);
-                        } catch (IOException e2) {
-                            throw new InvalidProtocolBufferException(e2.getMessage()).setUnfinishedMessage(this);
+                        } catch (Throwable th) {
+                            if ((i & 16) == 16) {
+                                this.substringIndex_ = Collections.unmodifiableList(this.substringIndex_);
+                            }
+                            if ((i & 32) == 32) {
+                                this.replaceChar_ = Collections.unmodifiableList(this.replaceChar_);
+                            }
+                            try {
+                                codedOutputStreamNewInstance.flush();
+                            } catch (IOException unused) {
+                            } finally {
+                                this.unknownFields = outputNewOutput.toByteString();
+                            }
+                            makeExtensionsImmutable();
+                            throw th;
                         }
-                    } catch (Throwable th) {
-                        if ((i & 16) == 16) {
-                            this.substringIndex_ = Collections.unmodifiableList(this.substringIndex_);
-                        }
-                        if ((i & 32) == 32) {
-                            this.replaceChar_ = Collections.unmodifiableList(this.replaceChar_);
-                        }
-                        try {
-                            codedOutputStreamNewInstance.flush();
-                        } catch (IOException unused) {
-                        } finally {
-                            this.unknownFields = outputNewOutput.toByteString();
-                        }
-                        makeExtensionsImmutable();
-                        throw th;
+                    } catch (InvalidProtocolBufferException e) {
+                        throw e.setUnfinishedMessage(this);
+                    } catch (IOException e2) {
+                        throw new InvalidProtocolBufferException(e2.getMessage()).setUnfinishedMessage(this);
                     }
                 }
                 if ((i & 16) == 16) {
@@ -609,7 +609,7 @@ public final class JvmProtoBuf {
 
                 @Override // kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite.Builder, kotlin.reflect.jvm.internal.impl.protobuf.AbstractMessageLite.Builder
                 /* JADX INFO: renamed from: clone */
-                public Builder mo5737clone() {
+                public Builder mo30clone() {
                     return create().mergeFrom(buildPartial());
                 }
 
@@ -709,25 +709,25 @@ public final class JvmProtoBuf {
                                 mergeFrom(partialFrom);
                             }
                             return this;
-                        } catch (Throwable th) {
-                            th = th;
-                            if (record != null) {
-                                mergeFrom(record);
+                        } catch (InvalidProtocolBufferException e) {
+                            Record record2 = (Record) e.getUnfinishedMessage();
+                            try {
+                                throw e;
+                            } catch (Throwable th) {
+                                th = th;
+                                record = record2;
+                                if (record != null) {
+                                    mergeFrom(record);
+                                }
+                                throw th;
                             }
-                            throw th;
                         }
-                    } catch (InvalidProtocolBufferException e) {
-                        Record record2 = (Record) e.getUnfinishedMessage();
-                        try {
-                            throw e;
-                        } catch (Throwable th2) {
-                            th = th2;
-                            record = record2;
-                            if (record != null) {
-                                mergeFrom(record);
-                            }
-                            throw th;
+                    } catch (Throwable th2) {
+                        th = th2;
+                        if (record != null) {
+                            mergeFrom(record);
                         }
+                        throw th;
                     }
                 }
 
@@ -878,7 +878,7 @@ public final class JvmProtoBuf {
 
             @Override // kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite.Builder, kotlin.reflect.jvm.internal.impl.protobuf.AbstractMessageLite.Builder
             /* JADX INFO: renamed from: clone */
-            public Builder mo5737clone() {
+            public Builder mo30clone() {
                 return create().mergeFrom(buildPartial());
             }
 
@@ -949,25 +949,25 @@ public final class JvmProtoBuf {
                             mergeFrom(partialFrom);
                         }
                         return this;
-                    } catch (Throwable th) {
-                        th = th;
-                        if (stringTableTypes != null) {
-                            mergeFrom(stringTableTypes);
+                    } catch (InvalidProtocolBufferException e) {
+                        StringTableTypes stringTableTypes2 = (StringTableTypes) e.getUnfinishedMessage();
+                        try {
+                            throw e;
+                        } catch (Throwable th) {
+                            th = th;
+                            stringTableTypes = stringTableTypes2;
+                            if (stringTableTypes != null) {
+                                mergeFrom(stringTableTypes);
+                            }
+                            throw th;
                         }
-                        throw th;
                     }
-                } catch (InvalidProtocolBufferException e) {
-                    StringTableTypes stringTableTypes2 = (StringTableTypes) e.getUnfinishedMessage();
-                    try {
-                        throw e;
-                    } catch (Throwable th2) {
-                        th = th2;
-                        stringTableTypes = stringTableTypes2;
-                        if (stringTableTypes != null) {
-                            mergeFrom(stringTableTypes);
-                        }
-                        throw th;
+                } catch (Throwable th2) {
+                    th = th2;
+                    if (stringTableTypes != null) {
+                        mergeFrom(stringTableTypes);
                     }
+                    throw th;
                 }
             }
 
@@ -1048,20 +1048,20 @@ public final class JvmProtoBuf {
                             }
                         }
                         z = true;
-                    } catch (InvalidProtocolBufferException e) {
-                        throw e.setUnfinishedMessage(this);
-                    } catch (IOException e2) {
-                        throw new InvalidProtocolBufferException(e2.getMessage()).setUnfinishedMessage(this);
+                    } catch (Throwable th) {
+                        try {
+                            codedOutputStreamNewInstance.flush();
+                        } catch (IOException unused) {
+                        } finally {
+                            this.unknownFields = outputNewOutput.toByteString();
+                        }
+                        makeExtensionsImmutable();
+                        throw th;
                     }
-                } catch (Throwable th) {
-                    try {
-                        codedOutputStreamNewInstance.flush();
-                    } catch (IOException unused) {
-                    } finally {
-                        this.unknownFields = outputNewOutput.toByteString();
-                    }
-                    makeExtensionsImmutable();
-                    throw th;
+                } catch (InvalidProtocolBufferException e) {
+                    throw e.setUnfinishedMessage(this);
+                } catch (IOException e2) {
+                    throw new InvalidProtocolBufferException(e2.getMessage()).setUnfinishedMessage(this);
                 }
             }
             try {
@@ -1187,7 +1187,7 @@ public final class JvmProtoBuf {
 
             @Override // kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite.Builder, kotlin.reflect.jvm.internal.impl.protobuf.AbstractMessageLite.Builder
             /* JADX INFO: renamed from: clone */
-            public Builder mo5737clone() {
+            public Builder mo30clone() {
                 return create().mergeFrom(buildPartial());
             }
 
@@ -1244,25 +1244,25 @@ public final class JvmProtoBuf {
                             mergeFrom(partialFrom);
                         }
                         return this;
-                    } catch (Throwable th) {
-                        th = th;
-                        if (jvmMethodSignature != null) {
-                            mergeFrom(jvmMethodSignature);
+                    } catch (InvalidProtocolBufferException e) {
+                        JvmMethodSignature jvmMethodSignature2 = (JvmMethodSignature) e.getUnfinishedMessage();
+                        try {
+                            throw e;
+                        } catch (Throwable th) {
+                            th = th;
+                            jvmMethodSignature = jvmMethodSignature2;
+                            if (jvmMethodSignature != null) {
+                                mergeFrom(jvmMethodSignature);
+                            }
+                            throw th;
                         }
-                        throw th;
                     }
-                } catch (InvalidProtocolBufferException e) {
-                    JvmMethodSignature jvmMethodSignature2 = (JvmMethodSignature) e.getUnfinishedMessage();
-                    try {
-                        throw e;
-                    } catch (Throwable th2) {
-                        th = th2;
-                        jvmMethodSignature = jvmMethodSignature2;
-                        if (jvmMethodSignature != null) {
-                            mergeFrom(jvmMethodSignature);
-                        }
-                        throw th;
+                } catch (Throwable th2) {
+                    th = th2;
+                    if (jvmMethodSignature != null) {
+                        mergeFrom(jvmMethodSignature);
                     }
+                    throw th;
                 }
             }
 
@@ -1341,20 +1341,20 @@ public final class JvmProtoBuf {
                             }
                         }
                         z = true;
-                    } catch (InvalidProtocolBufferException e) {
-                        throw e.setUnfinishedMessage(this);
-                    } catch (IOException e2) {
-                        throw new InvalidProtocolBufferException(e2.getMessage()).setUnfinishedMessage(this);
+                    } catch (Throwable th) {
+                        try {
+                            codedOutputStreamNewInstance.flush();
+                        } catch (IOException unused) {
+                        } finally {
+                            this.unknownFields = outputNewOutput.toByteString();
+                        }
+                        makeExtensionsImmutable();
+                        throw th;
                     }
-                } catch (Throwable th) {
-                    try {
-                        codedOutputStreamNewInstance.flush();
-                    } catch (IOException unused) {
-                    } finally {
-                        this.unknownFields = outputNewOutput.toByteString();
-                    }
-                    makeExtensionsImmutable();
-                    throw th;
+                } catch (InvalidProtocolBufferException e) {
+                    throw e.setUnfinishedMessage(this);
+                } catch (IOException e2) {
+                    throw new InvalidProtocolBufferException(e2.getMessage()).setUnfinishedMessage(this);
                 }
             }
             try {
@@ -1480,7 +1480,7 @@ public final class JvmProtoBuf {
 
             @Override // kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite.Builder, kotlin.reflect.jvm.internal.impl.protobuf.AbstractMessageLite.Builder
             /* JADX INFO: renamed from: clone */
-            public Builder mo5737clone() {
+            public Builder mo30clone() {
                 return create().mergeFrom(buildPartial());
             }
 
@@ -1537,25 +1537,25 @@ public final class JvmProtoBuf {
                             mergeFrom(partialFrom);
                         }
                         return this;
-                    } catch (Throwable th) {
-                        th = th;
-                        if (jvmFieldSignature != null) {
-                            mergeFrom(jvmFieldSignature);
+                    } catch (InvalidProtocolBufferException e) {
+                        JvmFieldSignature jvmFieldSignature2 = (JvmFieldSignature) e.getUnfinishedMessage();
+                        try {
+                            throw e;
+                        } catch (Throwable th) {
+                            th = th;
+                            jvmFieldSignature = jvmFieldSignature2;
+                            if (jvmFieldSignature != null) {
+                                mergeFrom(jvmFieldSignature);
+                            }
+                            throw th;
                         }
-                        throw th;
                     }
-                } catch (InvalidProtocolBufferException e) {
-                    JvmFieldSignature jvmFieldSignature2 = (JvmFieldSignature) e.getUnfinishedMessage();
-                    try {
-                        throw e;
-                    } catch (Throwable th2) {
-                        th = th2;
-                        jvmFieldSignature = jvmFieldSignature2;
-                        if (jvmFieldSignature != null) {
-                            mergeFrom(jvmFieldSignature);
-                        }
-                        throw th;
+                } catch (Throwable th2) {
+                    th = th2;
+                    if (jvmFieldSignature != null) {
+                        mergeFrom(jvmFieldSignature);
                     }
+                    throw th;
                 }
             }
 
@@ -1676,20 +1676,20 @@ public final class JvmProtoBuf {
                             }
                         }
                         z = true;
-                    } catch (InvalidProtocolBufferException e) {
-                        throw e.setUnfinishedMessage(this);
-                    } catch (IOException e2) {
-                        throw new InvalidProtocolBufferException(e2.getMessage()).setUnfinishedMessage(this);
+                    } catch (Throwable th) {
+                        try {
+                            codedOutputStreamNewInstance.flush();
+                        } catch (IOException unused) {
+                        } finally {
+                            this.unknownFields = outputNewOutput.toByteString();
+                        }
+                        makeExtensionsImmutable();
+                        throw th;
                     }
-                } catch (Throwable th) {
-                    try {
-                        codedOutputStreamNewInstance.flush();
-                    } catch (IOException unused) {
-                    } finally {
-                        this.unknownFields = outputNewOutput.toByteString();
-                    }
-                    makeExtensionsImmutable();
-                    throw th;
+                } catch (InvalidProtocolBufferException e) {
+                    throw e.setUnfinishedMessage(this);
+                } catch (IOException e2) {
+                    throw new InvalidProtocolBufferException(e2.getMessage()).setUnfinishedMessage(this);
                 }
             }
             try {
@@ -1863,7 +1863,7 @@ public final class JvmProtoBuf {
 
             @Override // kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite.Builder, kotlin.reflect.jvm.internal.impl.protobuf.AbstractMessageLite.Builder
             /* JADX INFO: renamed from: clone */
-            public Builder mo5737clone() {
+            public Builder mo30clone() {
                 return create().mergeFrom(buildPartial());
             }
 
@@ -1941,25 +1941,25 @@ public final class JvmProtoBuf {
                             mergeFrom(partialFrom);
                         }
                         return this;
-                    } catch (Throwable th) {
-                        th = th;
-                        if (jvmPropertySignature != null) {
-                            mergeFrom(jvmPropertySignature);
+                    } catch (InvalidProtocolBufferException e) {
+                        JvmPropertySignature jvmPropertySignature2 = (JvmPropertySignature) e.getUnfinishedMessage();
+                        try {
+                            throw e;
+                        } catch (Throwable th) {
+                            th = th;
+                            jvmPropertySignature = jvmPropertySignature2;
+                            if (jvmPropertySignature != null) {
+                                mergeFrom(jvmPropertySignature);
+                            }
+                            throw th;
                         }
-                        throw th;
                     }
-                } catch (InvalidProtocolBufferException e) {
-                    JvmPropertySignature jvmPropertySignature2 = (JvmPropertySignature) e.getUnfinishedMessage();
-                    try {
-                        throw e;
-                    } catch (Throwable th2) {
-                        th = th2;
-                        jvmPropertySignature = jvmPropertySignature2;
-                        if (jvmPropertySignature != null) {
-                            mergeFrom(jvmPropertySignature);
-                        }
-                        throw th;
+                } catch (Throwable th2) {
+                    th = th2;
+                    if (jvmPropertySignature != null) {
+                        mergeFrom(jvmPropertySignature);
                     }
+                    throw th;
                 }
             }
 
@@ -2031,10 +2031,10 @@ public final class JvmProtoBuf {
         isRaw = GeneratedMessageLite.newSingularGeneratedExtension(ProtoBuf.Type.getDefaultInstance(), Boolean.FALSE, null, null, 101, WireFormat.FieldType.BOOL, Boolean.class);
         typeParameterAnnotation = GeneratedMessageLite.newRepeatedGeneratedExtension(ProtoBuf.TypeParameter.getDefaultInstance(), ProtoBuf.Annotation.getDefaultInstance(), null, 100, fieldType, false, ProtoBuf.Annotation.class);
         classModuleName = GeneratedMessageLite.newSingularGeneratedExtension(ProtoBuf.Class.getDefaultInstance(), 0, null, null, 101, fieldType2, Integer.class);
-        classLocalVariable = GeneratedMessageLite.newRepeatedGeneratedExtension(ProtoBuf.Class.getDefaultInstance(), ProtoBuf.Property.getDefaultInstance(), null, 102, fieldType, false, ProtoBuf.Property.class);
+        classLocalVariable = GeneratedMessageLite.newRepeatedGeneratedExtension(ProtoBuf.Class.getDefaultInstance(), ProtoBuf.Property.getDefaultInstance(), null, PublicKeyAlgorithmTags.EXPERIMENTAL_3, fieldType, false, ProtoBuf.Property.class);
         anonymousObjectOriginName = GeneratedMessageLite.newSingularGeneratedExtension(ProtoBuf.Class.getDefaultInstance(), 0, null, null, PublicKeyAlgorithmTags.EXPERIMENTAL_4, fieldType2, Integer.class);
-        jvmClassFlags = GeneratedMessageLite.newSingularGeneratedExtension(ProtoBuf.Class.getDefaultInstance(), 0, null, null, 104, fieldType2, Integer.class);
+        jvmClassFlags = GeneratedMessageLite.newSingularGeneratedExtension(ProtoBuf.Class.getDefaultInstance(), 0, null, null, PublicKeyAlgorithmTags.EXPERIMENTAL_5, fieldType2, Integer.class);
         packageModuleName = GeneratedMessageLite.newSingularGeneratedExtension(ProtoBuf.Package.getDefaultInstance(), 0, null, null, 101, fieldType2, Integer.class);
-        packageLocalVariable = GeneratedMessageLite.newRepeatedGeneratedExtension(ProtoBuf.Package.getDefaultInstance(), ProtoBuf.Property.getDefaultInstance(), null, 102, fieldType, false, ProtoBuf.Property.class);
+        packageLocalVariable = GeneratedMessageLite.newRepeatedGeneratedExtension(ProtoBuf.Package.getDefaultInstance(), ProtoBuf.Property.getDefaultInstance(), null, PublicKeyAlgorithmTags.EXPERIMENTAL_3, fieldType, false, ProtoBuf.Property.class);
     }
 }

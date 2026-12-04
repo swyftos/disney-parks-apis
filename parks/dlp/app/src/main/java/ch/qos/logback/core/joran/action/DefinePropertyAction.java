@@ -7,7 +7,7 @@ import ch.qos.logback.core.spi.PropertyDefiner;
 import ch.qos.logback.core.util.OptionHelper;
 import org.xml.sax.Attributes;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class DefinePropertyAction extends Action {
     PropertyDefiner definer;
     boolean inError;
@@ -25,7 +25,7 @@ public class DefinePropertyAction extends Action {
         this.definer = null;
         this.inError = false;
         this.propertyName = attributes.getValue("name");
-        String value = attributes.getValue("scope");
+        String value = attributes.getValue(Action.SCOPE_ATTRIBUTE);
         this.scopeStr = value;
         this.scope = ActionUtil.stringToScope(value);
         if (OptionHelper.isEmpty(this.propertyName)) {

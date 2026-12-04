@@ -1,12 +1,11 @@
 package org.apache.commons.lang3;
 
-import ch.qos.logback.core.CoreConstants;
 import java.io.File;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.function.Supplier;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class SystemUtils {
 
     @Deprecated
@@ -229,7 +228,7 @@ public class SystemUtils {
         IS_JAVA_26 = getJavaVersionMatches("26");
         boolean osNameMatches = getOsNameMatches("AIX");
         IS_OS_AIX = osNameMatches;
-        IS_OS_ANDROID = Strings.f3987CS.contains(SystemProperties.getJavaVendor(), "Android");
+        IS_OS_ANDROID = Strings.CS.contains(SystemProperties.getJavaVendor(), "Android");
         boolean osNameMatches2 = getOsNameMatches("HP-UX");
         IS_OS_HP_UX = osNameMatches2;
         IS_OS_400 = getOsNameMatches("OS/400");
@@ -308,7 +307,7 @@ public class SystemUtils {
     }
 
     public static String getHostName() {
-        return System.getenv(IS_OS_WINDOWS ? "COMPUTERNAME" : CoreConstants.HOSTNAME_KEY);
+        return System.getenv(IS_OS_WINDOWS ? "COMPUTERNAME" : "HOSTNAME");
     }
 
     public static File getJavaHome() {
@@ -395,7 +394,7 @@ public class SystemUtils {
         if (str == null) {
             return false;
         }
-        return Strings.f3986CI.startsWith(str, str2);
+        return Strings.CI.startsWith(str, str2);
     }
 
     static boolean isOsVersionMatch(String str, String str2) {

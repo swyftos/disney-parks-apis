@@ -1,12 +1,10 @@
 package com.google.common.primitives;
 
-import androidx.constraintlayout.core.motion.utils.TypedValues;
 import com.google.common.annotations.GwtCompatible;
 import com.google.common.annotations.GwtIncompatible;
 import com.google.common.base.Converter;
 import com.google.common.base.Preconditions;
 import com.google.common.base.Strings;
-import gherkin.GherkinLanguageConstants;
 import java.io.Serializable;
 import java.util.AbstractList;
 import java.util.Arrays;
@@ -17,10 +15,8 @@ import java.util.List;
 import java.util.RandomAccess;
 import java.util.regex.Pattern;
 import javax.annotation.CheckForNull;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-import org.slf4j.Marker;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible(emulated = true)
 public final class Doubles extends DoublesMethodsForWeb {
     public static final int BYTES = 8;
@@ -64,7 +60,7 @@ public final class Doubles extends DoublesMethodsForWeb {
 
     public static int indexOf(double[] dArr, double[] dArr2) {
         Preconditions.checkNotNull(dArr, "array");
-        Preconditions.checkNotNull(dArr2, TypedValues.AttributesType.S_TARGET);
+        Preconditions.checkNotNull(dArr2, "target");
         if (dArr2.length == 0) {
             return 0;
         }
@@ -391,7 +387,7 @@ public final class Doubles extends DoublesMethodsForWeb {
         @Override // java.util.AbstractCollection
         public String toString() {
             StringBuilder sb = new StringBuilder(size() * 12);
-            sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+            sb.append('[');
             sb.append(this.array[this.start]);
             int i = this.start;
             while (true) {
@@ -400,7 +396,7 @@ public final class Doubles extends DoublesMethodsForWeb {
                     sb.append(", ");
                     sb.append(this.array[i]);
                 } else {
-                    sb.append(AbstractJsonLexerKt.END_LIST);
+                    sb.append(']');
                     return sb.toString();
                 }
             }
@@ -412,7 +408,7 @@ public final class Doubles extends DoublesMethodsForWeb {
     }
 
     private static Pattern fpPattern() {
-        return Pattern.compile(("[+-]?(?:NaN|Infinity|" + ("(?:\\d+#(?:\\.\\d*#)?|\\.\\d+#)(?:[eE][+-]?\\d+#)?[fFdD]?") + GherkinLanguageConstants.TABLE_CELL_SEPARATOR + ("0[xX](?:[0-9a-fA-F]+#(?:\\.[0-9a-fA-F]*#)?|\\.[0-9a-fA-F]+#)[pP][+-]?\\d+#[fFdD]?") + ")").replace(GherkinLanguageConstants.COMMENT_PREFIX, Marker.ANY_NON_NULL_MARKER));
+        return Pattern.compile(("[+-]?(?:NaN|Infinity|" + ("(?:\\d+#(?:\\.\\d*#)?|\\.\\d+#)(?:[eE][+-]?\\d+#)?[fFdD]?") + "|" + ("0[xX](?:[0-9a-fA-F]+#(?:\\.[0-9a-fA-F]*#)?|\\.[0-9a-fA-F]+#)[pP][+-]?\\d+#[fFdD]?") + ")").replace("#", "+"));
     }
 
     @CheckForNull

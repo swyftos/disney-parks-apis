@@ -3,7 +3,7 @@ package com.facebook.soloader;
 import android.annotation.TargetApi;
 import android.os.Trace;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @DoNotOptimize
 @TargetApi(18)
 class Api18TraceUtils {

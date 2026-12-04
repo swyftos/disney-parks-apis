@@ -1,8 +1,8 @@
 package org.bouncycastle.pqc.math.linearalgebra;
 
-import com.google.common.base.Ascii;
+import org.apache.commons.lang3.StringUtils;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class ByteUtils {
     private static final char[] HEX_CHARS = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
 
@@ -157,7 +157,7 @@ public final class ByteUtils {
                 str = str + ((b >>> i2) & 1);
             }
             if (i != bArr.length - 1) {
-                str = str + " ";
+                str = str + StringUtils.SPACE;
             }
         }
         return str;
@@ -178,7 +178,7 @@ public final class ByteUtils {
             sb.append(str);
             char[] cArr = HEX_CHARS;
             sb.append(cArr[(bArr[i] >>> 4) & 15]);
-            str = sb.toString() + cArr[bArr[i] & Ascii.f3531SI];
+            str = sb.toString() + cArr[bArr[i] & 15];
         }
         return str;
     }
@@ -190,7 +190,7 @@ public final class ByteUtils {
             sb.append(str3);
             char[] cArr = HEX_CHARS;
             sb.append(cArr[(bArr[i] >>> 4) & 15]);
-            str3 = sb.toString() + cArr[bArr[i] & Ascii.f3531SI];
+            str3 = sb.toString() + cArr[bArr[i] & 15];
             if (i < bArr.length - 1) {
                 str3 = str3 + str2;
             }

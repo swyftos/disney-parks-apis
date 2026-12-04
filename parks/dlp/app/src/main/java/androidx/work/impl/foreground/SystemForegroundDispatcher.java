@@ -28,7 +28,7 @@ import java.util.UUID;
 import java.util.concurrent.CancellationException;
 import kotlinx.coroutines.Job;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class SystemForegroundDispatcher implements OnConstraintsStateChangedListener, ExecutionListener {
     static final String TAG = Logger.tagWithPrefix("SystemFgDispatcher");

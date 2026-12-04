@@ -12,7 +12,7 @@ import com.fasterxml.jackson.databind.introspect.AnnotatedMember;
 import java.io.IOException;
 import java.lang.annotation.Annotation;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class ObjectIdValueProperty extends SettableBeanProperty {
     private static final long serialVersionUID = 1;
     protected final ObjectIdReader _objectIdReader;

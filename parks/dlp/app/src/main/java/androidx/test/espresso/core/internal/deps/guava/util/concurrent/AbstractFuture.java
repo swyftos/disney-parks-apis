@@ -1,12 +1,13 @@
 package androidx.test.espresso.core.internal.deps.guava.util.concurrent;
 
-import androidx.concurrent.futures.AbstractC0365xc40028dd;
+import androidx.concurrent.futures.AbstractResolvableFuture$SafeAtomicHelper$;
 import androidx.test.espresso.core.internal.deps.guava.base.Preconditions;
 import androidx.test.espresso.core.internal.deps.guava.base.Strings;
 import androidx.test.espresso.core.internal.deps.guava.base.Throwables;
 import androidx.test.espresso.core.internal.deps.guava.util.concurrent.internal.InternalFutureFailureAccess;
 import androidx.test.espresso.core.internal.deps.guava.util.concurrent.internal.InternalFutures;
-import gherkin.GherkinLanguageConstants;
+import com.allegion.analytics.tracker.AlAppCenterEventTracker;
+import com.amazonaws.services.s3.internal.Constants;
 import java.lang.reflect.Field;
 import java.security.AccessController;
 import java.security.PrivilegedActionException;
@@ -25,7 +26,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import sun.misc.Unsafe;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class AbstractFuture<V> extends InternalFutureFailureAccess implements ListenableFuture<V> {
     private static final AtomicHelper ATOMIC_HELPER;
     private static final boolean GENERATE_CANCELLATION_CAUSES;
@@ -116,17 +117,17 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
 
         @Override // androidx.test.espresso.core.internal.deps.guava.util.concurrent.AbstractFuture.AtomicHelper
         boolean casListeners(AbstractFuture abstractFuture, Listener listener, Listener listener2) {
-            return AbstractC0365xc40028dd.m91m(this.listenersUpdater, abstractFuture, listener, listener2);
+            return AbstractResolvableFuture$SafeAtomicHelper$.ExternalSyntheticBackportWithForwarding0.m(this.listenersUpdater, abstractFuture, listener, listener2);
         }
 
         @Override // androidx.test.espresso.core.internal.deps.guava.util.concurrent.AbstractFuture.AtomicHelper
         boolean casValue(AbstractFuture abstractFuture, Object obj, Object obj2) {
-            return AbstractC0365xc40028dd.m91m(this.valueUpdater, abstractFuture, obj, obj2);
+            return AbstractResolvableFuture$SafeAtomicHelper$.ExternalSyntheticBackportWithForwarding0.m(this.valueUpdater, abstractFuture, obj, obj2);
         }
 
         @Override // androidx.test.espresso.core.internal.deps.guava.util.concurrent.AbstractFuture.AtomicHelper
         boolean casWaiters(AbstractFuture abstractFuture, Waiter waiter, Waiter waiter2) {
-            return AbstractC0365xc40028dd.m91m(this.waitersUpdater, abstractFuture, waiter, waiter2);
+            return AbstractResolvableFuture$SafeAtomicHelper$.ExternalSyntheticBackportWithForwarding0.m(this.waitersUpdater, abstractFuture, waiter, waiter2);
         }
 
         @Override // androidx.test.espresso.core.internal.deps.guava.util.concurrent.AbstractFuture.AtomicHelper
@@ -272,34 +273,34 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
             try {
                 try {
                     unsafe = Unsafe.getUnsafe();
-                } catch (SecurityException unused) {
-                    unsafe = (Unsafe) AccessController.doPrivileged(new PrivilegedExceptionAction<Unsafe>() { // from class: androidx.test.espresso.core.internal.deps.guava.util.concurrent.AbstractFuture.UnsafeAtomicHelper.1
-                        @Override // java.security.PrivilegedExceptionAction
-                        public Unsafe run() throws IllegalAccessException {
-                            for (Field field : Unsafe.class.getDeclaredFields()) {
-                                field.setAccessible(true);
-                                Object obj = field.get(null);
-                                if (Unsafe.class.isInstance(obj)) {
-                                    return (Unsafe) Unsafe.class.cast(obj);
-                                }
+                } catch (PrivilegedActionException e) {
+                    throw new RuntimeException("Could not initialize intrinsics", e.getCause());
+                }
+            } catch (SecurityException unused) {
+                unsafe = (Unsafe) AccessController.doPrivileged(new PrivilegedExceptionAction<Unsafe>() { // from class: androidx.test.espresso.core.internal.deps.guava.util.concurrent.AbstractFuture.UnsafeAtomicHelper.1
+                    @Override // java.security.PrivilegedExceptionAction
+                    public Unsafe run() throws IllegalAccessException {
+                        for (Field field : Unsafe.class.getDeclaredFields()) {
+                            field.setAccessible(true);
+                            Object obj = field.get(null);
+                            if (Unsafe.class.isInstance(obj)) {
+                                return (Unsafe) Unsafe.class.cast(obj);
                             }
-                            throw new NoSuchFieldError("the Unsafe");
                         }
-                    });
-                }
-                try {
-                    WAITERS_OFFSET = unsafe.objectFieldOffset(AbstractFuture.class.getDeclaredField("waiters"));
-                    LISTENERS_OFFSET = unsafe.objectFieldOffset(AbstractFuture.class.getDeclaredField("listeners"));
-                    VALUE_OFFSET = unsafe.objectFieldOffset(AbstractFuture.class.getDeclaredField("value"));
-                    WAITER_THREAD_OFFSET = unsafe.objectFieldOffset(Waiter.class.getDeclaredField("thread"));
-                    WAITER_NEXT_OFFSET = unsafe.objectFieldOffset(Waiter.class.getDeclaredField("next"));
-                    UNSAFE = unsafe;
-                } catch (Exception e) {
-                    Throwables.throwIfUnchecked(e);
-                    throw new RuntimeException(e);
-                }
-            } catch (PrivilegedActionException e2) {
-                throw new RuntimeException("Could not initialize intrinsics", e2.getCause());
+                        throw new NoSuchFieldError("the Unsafe");
+                    }
+                });
+            }
+            try {
+                WAITERS_OFFSET = unsafe.objectFieldOffset(AbstractFuture.class.getDeclaredField("waiters"));
+                LISTENERS_OFFSET = unsafe.objectFieldOffset(AbstractFuture.class.getDeclaredField("listeners"));
+                VALUE_OFFSET = unsafe.objectFieldOffset(AbstractFuture.class.getDeclaredField("value"));
+                WAITER_THREAD_OFFSET = unsafe.objectFieldOffset(Waiter.class.getDeclaredField("thread"));
+                WAITER_NEXT_OFFSET = unsafe.objectFieldOffset(Waiter.class.getDeclaredField("next"));
+                UNSAFE = unsafe;
+            } catch (Exception e2) {
+                Throwables.throwIfUnchecked(e2);
+                throw new RuntimeException(e2);
             }
         }
 
@@ -309,17 +310,17 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
 
         @Override // androidx.test.espresso.core.internal.deps.guava.util.concurrent.AbstractFuture.AtomicHelper
         boolean casListeners(AbstractFuture abstractFuture, Listener listener, Listener listener2) {
-            return AbstractC1405x75145c29.m395m(UNSAFE, abstractFuture, LISTENERS_OFFSET, listener, listener2);
+            return AbstractFuture$UnsafeAtomicHelper$$ExternalSyntheticBackportWithForwarding0.m(UNSAFE, abstractFuture, LISTENERS_OFFSET, listener, listener2);
         }
 
         @Override // androidx.test.espresso.core.internal.deps.guava.util.concurrent.AbstractFuture.AtomicHelper
         boolean casValue(AbstractFuture abstractFuture, Object obj, Object obj2) {
-            return AbstractC1405x75145c29.m395m(UNSAFE, abstractFuture, VALUE_OFFSET, obj, obj2);
+            return AbstractFuture$UnsafeAtomicHelper$$ExternalSyntheticBackportWithForwarding0.m(UNSAFE, abstractFuture, VALUE_OFFSET, obj, obj2);
         }
 
         @Override // androidx.test.espresso.core.internal.deps.guava.util.concurrent.AbstractFuture.AtomicHelper
         boolean casWaiters(AbstractFuture abstractFuture, Waiter waiter, Waiter waiter2) {
-            return AbstractC1405x75145c29.m395m(UNSAFE, abstractFuture, WAITERS_OFFSET, waiter, waiter2);
+            return AbstractFuture$UnsafeAtomicHelper$$ExternalSyntheticBackportWithForwarding0.m(UNSAFE, abstractFuture, WAITERS_OFFSET, waiter, waiter2);
         }
 
         @Override // androidx.test.espresso.core.internal.deps.guava.util.concurrent.AbstractFuture.AtomicHelper
@@ -425,14 +426,14 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
 
     private void appendResultObject(StringBuilder sb, Object obj) {
         if (obj == null) {
-            sb.append("null");
+            sb.append(Constants.NULL_VERSION_ID);
         } else {
             if (obj == this) {
                 sb.append("this future");
                 return;
             }
             sb.append(obj.getClass().getName());
-            sb.append(GherkinLanguageConstants.TAG_PREFIX);
+            sb.append("@");
             sb.append(Integer.toHexString(System.identityHashCode(obj)));
         }
     }
@@ -958,7 +959,7 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
         StringBuilder sb = new StringBuilder(String.valueOf(lowerCase2).length() + 28);
         sb.append("Waited ");
         sb.append(j);
-        sb.append(" ");
+        sb.append(AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER);
         sb.append(lowerCase2);
         String string3 = sb.toString();
         if (nanos + 1000 < 0) {
@@ -972,13 +973,13 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
                 StringBuilder sb2 = new StringBuilder(strValueOf.length() + 21 + String.valueOf(lowerCase).length());
                 sb2.append(strValueOf);
                 sb2.append(jConvert);
-                sb2.append(" ");
+                sb2.append(AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER);
                 sb2.append(lowerCase);
                 String string4 = sb2.toString();
                 if (z) {
                     string4 = String.valueOf(string4).concat(",");
                 }
-                strConcat = String.valueOf(string4).concat(" ");
+                strConcat = String.valueOf(string4).concat(AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER);
             }
             if (z) {
                 String strValueOf2 = String.valueOf(strConcat);

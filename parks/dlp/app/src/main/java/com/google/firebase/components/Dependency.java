@@ -1,8 +1,6 @@
 package com.google.firebase.components;
 
-import com.urbanairship.channel.AttributeMutation;
-
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class Dependency {
     private final Class anInterface;
     private final int injection;
@@ -83,7 +81,7 @@ public final class Dependency {
         if (i == 1) {
             str = "required";
         } else {
-            str = i == 0 ? "optional" : AttributeMutation.ATTRIBUTE_ACTION_SET;
+            str = i == 0 ? "optional" : "set";
         }
         sb.append(str);
         sb.append(", injection=");

@@ -3,13 +3,12 @@ package com.amazonaws.util;
 import com.amazonaws.internal.config.HostRegexToRegionMapping;
 import com.amazonaws.internal.config.InternalConfig;
 import com.amazonaws.logging.LogFactory;
-import com.facebook.react.modules.systeminfo.AndroidInfoHelpers;
 import java.net.InetAddress;
 import java.net.URI;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class AwsHostNameUtils {
     private static final Pattern S3_ENDPOINT_PATTERN = Pattern.compile("^(?:.+\\.)?s3[.-]([a-z0-9-]+)$");
 
@@ -82,7 +81,7 @@ public class AwsHostNameUtils {
             return InetAddress.getLocalHost().getHostName();
         } catch (Exception e) {
             LogFactory.getLog(AwsHostNameUtils.class).debug("Failed to determine the local hostname; fall back to use \"localhost\".", e);
-            return AndroidInfoHelpers.DEVICE_LOCALHOST;
+            return "localhost";
         }
     }
 }

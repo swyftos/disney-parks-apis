@@ -19,19 +19,15 @@ import org.bouncycastle.crypto.params.ParametersWithIV;
 import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.Pack;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class KGCMBlockCipher implements AEADBlockCipher {
-
-    /* JADX INFO: renamed from: b */
-    private long[] f4503b;
+    private long[] b;
     private final int blockSize;
     private BufferedBlockCipher ctrEngine;
     private BlockCipher engine;
     private boolean forEncryption;
     private byte[] initialAssociatedText;
-
-    /* JADX INFO: renamed from: iv */
-    private byte[] f4504iv;
+    private byte[] iv;
     private byte[] macBlock;
     private KGCMMultiplier multiplier;
     private ExposedByteArrayOutputStream associatedText = new ExposedByteArrayOutputStream();
@@ -53,22 +49,22 @@ public class KGCMBlockCipher implements AEADBlockCipher {
         int blockSize = this.engine.getBlockSize();
         this.blockSize = blockSize;
         this.initialAssociatedText = new byte[blockSize];
-        this.f4504iv = new byte[blockSize];
+        this.iv = new byte[blockSize];
         this.multiplier = createDefaultMultiplier(blockSize);
-        this.f4503b = new long[blockSize >>> 3];
+        this.b = new long[blockSize >>> 3];
         this.macBlock = null;
     }
 
     private void calculateMac(byte[] bArr, int i, int i2, int i3) {
         int i4 = i + i2;
         while (i < i4) {
-            xorWithInput(this.f4503b, bArr, i);
-            this.multiplier.multiplyH(this.f4503b);
+            xorWithInput(this.b, bArr, i);
+            this.multiplier.multiplyH(this.b);
             i += this.blockSize;
         }
         long j = (((long) i3) & BodyPartID.bodyIdMax) << 3;
         long j2 = (BodyPartID.bodyIdMax & ((long) i2)) << 3;
-        long[] jArr = this.f4503b;
+        long[] jArr = this.b;
         jArr[0] = j ^ jArr[0];
         int i5 = this.blockSize >>> 4;
         jArr[i5] = jArr[i5] ^ j2;
@@ -93,8 +89,8 @@ public class KGCMBlockCipher implements AEADBlockCipher {
     private void processAAD(byte[] bArr, int i, int i2) {
         int i3 = i2 + i;
         while (i < i3) {
-            xorWithInput(this.f4503b, bArr, i);
-            this.multiplier.multiplyH(this.f4503b);
+            xorWithInput(this.b, bArr, i);
+            this.multiplier.multiplyH(this.b);
             i += this.blockSize;
         }
     }
@@ -207,10 +203,10 @@ public class KGCMBlockCipher implements AEADBlockCipher {
         if (cipherParameters instanceof AEADParameters) {
             AEADParameters aEADParameters = (AEADParameters) cipherParameters;
             byte[] nonce = aEADParameters.getNonce();
-            byte[] bArr = this.f4504iv;
+            byte[] bArr = this.iv;
             int length = bArr.length - nonce.length;
             Arrays.fill(bArr, (byte) 0);
-            System.arraycopy(nonce, 0, this.f4504iv, length, nonce.length);
+            System.arraycopy(nonce, 0, this.iv, length, nonce.length);
             this.initialAssociatedText = aEADParameters.getAssociatedText();
             int macSize = aEADParameters.getMacSize();
             if (macSize < 64 || macSize > (this.blockSize << 3) || (macSize & 7) != 0) {
@@ -228,16 +224,16 @@ public class KGCMBlockCipher implements AEADBlockCipher {
             }
             ParametersWithIV parametersWithIV = (ParametersWithIV) cipherParameters;
             byte[] iv = parametersWithIV.getIV();
-            byte[] bArr3 = this.f4504iv;
+            byte[] bArr3 = this.iv;
             int length2 = bArr3.length - iv.length;
             Arrays.fill(bArr3, (byte) 0);
-            System.arraycopy(iv, 0, this.f4504iv, length2, iv.length);
+            System.arraycopy(iv, 0, this.iv, length2, iv.length);
             this.initialAssociatedText = null;
             this.macSize = this.blockSize;
             key = (KeyParameter) parametersWithIV.getParameters();
         }
         this.macBlock = new byte[this.blockSize];
-        this.ctrEngine.init(true, new ParametersWithIV(key, this.f4504iv));
+        this.ctrEngine.init(true, new ParametersWithIV(key, this.iv));
         this.engine.init(true, key);
     }
 
@@ -268,7 +264,7 @@ public class KGCMBlockCipher implements AEADBlockCipher {
 
     @Override // org.bouncycastle.crypto.modes.AEADCipher
     public void reset() throws IOException {
-        Arrays.fill(this.f4503b, 0L);
+        Arrays.fill(this.b, 0L);
         this.engine.reset();
         this.data.reset();
         this.associatedText.reset();

@@ -3,7 +3,7 @@ package com.google.android.gms.location;
 import androidx.annotation.NonNull;
 import com.google.android.gms.common.api.CommonStatusCodes;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class GeofenceStatusCodes extends CommonStatusCodes {
     public static final int GEOFENCE_INSUFFICIENT_LOCATION_PERMISSION = 1004;
     public static final int GEOFENCE_NOT_AVAILABLE = 1000;
@@ -23,7 +23,7 @@ public final class GeofenceStatusCodes extends CommonStatusCodes {
             case 1003:
             default:
                 return CommonStatusCodes.getStatusCodeString(i);
-            case 1004:
+            case GEOFENCE_INSUFFICIENT_LOCATION_PERMISSION /* 1004 */:
                 return "GEOFENCE_INSUFFICIENT_LOCATION_PERMISSION";
         }
     }

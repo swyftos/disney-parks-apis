@@ -2,13 +2,14 @@ package kotlin.reflect.jvm.internal.impl.load.kotlin;
 
 import java.util.Collection;
 import kotlin.collections.CollectionsKt;
+import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.reflect.jvm.internal.impl.descriptors.ClassDescriptor;
 import kotlin.reflect.jvm.internal.impl.types.KotlinType;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class TypeMappingConfigurationImpl implements TypeMappingConfiguration<JvmType> {
 
     @NotNull
@@ -43,9 +44,9 @@ public final class TypeMappingConfigurationImpl implements TypeMappingConfigurat
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.load.kotlin.TypeMappingConfiguration
-    public void processErrorType(@NotNull KotlinType kotlinType, @NotNull ClassDescriptor descriptor) {
+    public void processErrorType(@NotNull KotlinType kotlinType, @NotNull ClassDescriptor classDescriptor) {
         Intrinsics.checkNotNullParameter(kotlinType, "kotlinType");
-        Intrinsics.checkNotNullParameter(descriptor, "descriptor");
+        Intrinsics.checkNotNullParameter(classDescriptor, "descriptor");
     }
 
     private TypeMappingConfigurationImpl() {
@@ -53,8 +54,8 @@ public final class TypeMappingConfigurationImpl implements TypeMappingConfigurat
 
     @Override // kotlin.reflect.jvm.internal.impl.load.kotlin.TypeMappingConfiguration
     @NotNull
-    public KotlinType commonSupertype(@NotNull Collection<? extends KotlinType> types) {
-        Intrinsics.checkNotNullParameter(types, "types");
-        throw new AssertionError("There should be no intersection type in existing descriptors, but found: " + CollectionsKt.joinToString$default(types, null, null, null, 0, null, null, 63, null));
+    public KotlinType commonSupertype(@NotNull Collection<? extends KotlinType> collection) {
+        Intrinsics.checkNotNullParameter(collection, "types");
+        throw new AssertionError("There should be no intersection type in existing descriptors, but found: " + CollectionsKt.joinToString$default(collection, (CharSequence) null, (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, (Function1) null, 63, (Object) null));
     }
 }

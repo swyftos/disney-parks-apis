@@ -5,11 +5,11 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.DatabindC
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.JavaType;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public interface TypeIdResolver {
     String getDescForKnownTypeIds();
 
-    JsonTypeInfo.EnumC6684Id getMechanism();
+    JsonTypeInfo.Id getMechanism();
 
     String idFromBaseType();
 

@@ -4,7 +4,7 @@ import android.os.Looper;
 import androidx.test.internal.util.Checks;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class IntentStubberRegistry {
     private static IntentStubber instance;
     private static AtomicBoolean isLoaded = new AtomicBoolean();

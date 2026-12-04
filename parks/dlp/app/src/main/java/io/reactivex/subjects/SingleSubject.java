@@ -1,6 +1,6 @@
 package io.reactivex.subjects;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import io.reactivex.Single;
 import io.reactivex.SingleObserver;
 import io.reactivex.annotations.CheckReturnValue;
@@ -12,7 +12,7 @@ import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class SingleSubject<T> extends Single<T> implements SingleObserver<T> {
     static final SingleDisposable[] EMPTY = new SingleDisposable[0];
     static final SingleDisposable[] TERMINATED = new SingleDisposable[0];
@@ -91,7 +91,7 @@ public final class SingleSubject<T> extends Single<T> implements SingleObserver<
             singleDisposableArr2 = new SingleDisposable[length + 1];
             System.arraycopy(singleDisposableArr, 0, singleDisposableArr2, 0, length);
             singleDisposableArr2[length] = singleDisposable;
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.observers, singleDisposableArr, singleDisposableArr2));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.observers, singleDisposableArr, singleDisposableArr2));
         return true;
     }
 
@@ -126,7 +126,7 @@ public final class SingleSubject<T> extends Single<T> implements SingleObserver<
                 System.arraycopy(singleDisposableArr, i + 1, singleDisposableArr3, i, (length - i) - 1);
                 singleDisposableArr2 = singleDisposableArr3;
             }
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.observers, singleDisposableArr, singleDisposableArr2));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.observers, singleDisposableArr, singleDisposableArr2));
     }
 
     @Nullable

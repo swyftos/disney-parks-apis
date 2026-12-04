@@ -17,7 +17,7 @@ import com.google.errorprone.annotations.InlineMe;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class SignInButton extends FrameLayout implements View.OnClickListener {
     public static final int COLOR_AUTO = 2;
     public static final int COLOR_DARK = 0;

@@ -6,25 +6,31 @@ import com.facebook.react.bridge.Dynamic;
 import com.facebook.react.bridge.ReadableMap;
 import com.facebook.react.uimanager.ViewManagerWithGeneratedInterface;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public interface RNSBottomTabsScreenManagerInterface<T extends View> extends ViewManagerWithGeneratedInterface {
     void setBadgeValue(T t, @Nullable String str);
 
+    void setBottomScrollEdgeEffect(T t, @Nullable String str);
+
+    void setDrawableIconResourceName(T t, @Nullable String str);
+
     void setIconImageSource(T t, @Nullable ReadableMap readableMap);
-
-    void setIconResource(T t, @Nullable ReadableMap readableMap);
-
-    void setIconResourceName(T t, @Nullable String str);
 
     void setIconSfSymbolName(T t, @Nullable String str);
 
     void setIconType(T t, @Nullable String str);
 
+    void setImageIconResource(T t, @Nullable ReadableMap readableMap);
+
     void setIsFocused(T t, boolean z);
+
+    void setLeftScrollEdgeEffect(T t, @Nullable String str);
 
     void setOrientation(T t, @Nullable String str);
 
     void setOverrideScrollViewContentInsetAdjustmentBehavior(T t, boolean z);
+
+    void setRightScrollEdgeEffect(T t, @Nullable String str);
 
     void setScrollEdgeAppearance(T t, Dynamic dynamic);
 
@@ -45,4 +51,6 @@ public interface RNSBottomTabsScreenManagerInterface<T extends View> extends Vie
     void setTabKey(T t, @Nullable String str);
 
     void setTitle(T t, @Nullable String str);
+
+    void setTopScrollEdgeEffect(T t, @Nullable String str);
 }

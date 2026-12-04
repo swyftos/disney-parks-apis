@@ -13,10 +13,9 @@ import android.graphics.drawable.Drawable;
 import androidx.annotation.NonNull;
 import androidx.appcompat.graphics.drawable.DrawableWrapperCompat;
 import androidx.core.content.ContextCompat;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.R;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @Deprecated
 public class ShadowDrawableWrapper extends DrawableWrapperCompat {
     static final double COS_45 = Math.cos(Math.toRadians(45.0d));
@@ -37,7 +36,6 @@ public class ShadowDrawableWrapper extends DrawableWrapperCompat {
     float shadowSize;
     private final int shadowStartColor;
 
-    @Override // androidx.appcompat.graphics.drawable.DrawableWrapperCompat, android.graphics.drawable.Drawable
     public int getOpacity() {
         return -3;
     }
@@ -66,25 +64,25 @@ public class ShadowDrawableWrapper extends DrawableWrapperCompat {
         return iRound % 2 == 1 ? iRound - 1 : iRound;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setAddPaddingForCorners(boolean z) {
         this.addPaddingForCorners = z;
         invalidateSelf();
     }
 
-    @Override // androidx.appcompat.graphics.drawable.DrawableWrapperCompat, android.graphics.drawable.Drawable
     public void setAlpha(int i) {
         super.setAlpha(i);
         this.cornerShadowPaint.setAlpha(i);
         this.edgeShadowPaint.setAlpha(i);
     }
 
-    @Override // androidx.appcompat.graphics.drawable.DrawableWrapperCompat, android.graphics.drawable.Drawable
     protected void onBoundsChange(Rect rect) {
         this.dirty = true;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setShadowSize(float f, float f2) {
-        if (f < BitmapDescriptorFactory.HUE_RED || f2 < BitmapDescriptorFactory.HUE_RED) {
+        if (f < 0.0f || f2 < 0.0f) {
             throw new IllegalArgumentException("invalid shadow size");
         }
         float even = toEven(f);
@@ -114,7 +112,6 @@ public class ShadowDrawableWrapper extends DrawableWrapperCompat {
         return this.rawShadowSize;
     }
 
-    @Override // androidx.appcompat.graphics.drawable.DrawableWrapperCompat, android.graphics.drawable.Drawable
     public boolean getPadding(@NonNull Rect rect) {
         int iCeil = (int) Math.ceil(calculateVerticalPadding(this.rawMaxShadowSize, this.cornerRadius, this.addPaddingForCorners));
         int iCeil2 = (int) Math.ceil(calculateHorizontalPadding(this.rawMaxShadowSize, this.cornerRadius, this.addPaddingForCorners));
@@ -130,6 +127,7 @@ public class ShadowDrawableWrapper extends DrawableWrapperCompat {
         return z ? (float) (((double) f) + ((1.0d - COS_45) * ((double) f2))) : f;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setCornerRadius(float f) {
         float fRound = Math.round(f);
         if (this.cornerRadius == fRound) {
@@ -140,7 +138,7 @@ public class ShadowDrawableWrapper extends DrawableWrapperCompat {
         invalidateSelf();
     }
 
-    @Override // androidx.appcompat.graphics.drawable.DrawableWrapperCompat, android.graphics.drawable.Drawable
+    /* JADX WARN: Multi-variable type inference failed */
     public void draw(@NonNull Canvas canvas) {
         if (this.dirty) {
             buildComponents(getBounds());
@@ -150,6 +148,7 @@ public class ShadowDrawableWrapper extends DrawableWrapperCompat {
         super.draw(canvas);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public final void setRotation(float f) {
         if (this.rotation != f) {
             this.rotation = f;
@@ -163,8 +162,8 @@ public class ShadowDrawableWrapper extends DrawableWrapperCompat {
         float f = this.cornerRadius;
         float f2 = (-f) - this.shadowSize;
         float f3 = f * 2.0f;
-        boolean z = this.contentBounds.width() - f3 > BitmapDescriptorFactory.HUE_RED;
-        boolean z2 = this.contentBounds.height() - f3 > BitmapDescriptorFactory.HUE_RED;
+        boolean z = this.contentBounds.width() - f3 > 0.0f;
+        boolean z2 = this.contentBounds.height() - f3 > 0.0f;
         float f4 = this.rawShadowSize;
         float f5 = f / ((f4 - (0.5f * f4)) + f);
         float f6 = f / ((f4 - (0.25f * f4)) + f);
@@ -176,7 +175,7 @@ public class ShadowDrawableWrapper extends DrawableWrapperCompat {
         canvas.drawPath(this.cornerShadowPath, this.cornerShadowPaint);
         if (z) {
             canvas.scale(1.0f / f5, 1.0f);
-            canvas.drawRect(BitmapDescriptorFactory.HUE_RED, f2, this.contentBounds.width() - f3, -this.cornerRadius, this.edgeShadowPaint);
+            canvas.drawRect(0.0f, f2, this.contentBounds.width() - f3, -this.cornerRadius, this.edgeShadowPaint);
         }
         canvas.restoreToCount(iSave2);
         int iSave3 = canvas.save();
@@ -187,59 +186,32 @@ public class ShadowDrawableWrapper extends DrawableWrapperCompat {
         canvas.drawPath(this.cornerShadowPath, this.cornerShadowPaint);
         if (z) {
             canvas.scale(1.0f / f5, 1.0f);
-            canvas.drawRect(BitmapDescriptorFactory.HUE_RED, f2, this.contentBounds.width() - f3, (-this.cornerRadius) + this.shadowSize, this.edgeShadowPaint);
+            canvas.drawRect(0.0f, f2, this.contentBounds.width() - f3, (-this.cornerRadius) + this.shadowSize, this.edgeShadowPaint);
         }
         canvas.restoreToCount(iSave3);
         int iSave4 = canvas.save();
         RectF rectF3 = this.contentBounds;
         canvas.translate(rectF3.left + f, rectF3.bottom - f);
-        canvas.scale(f5, 
-        /*  JADX ERROR: Method code generation error
-            jadx.core.utils.exceptions.CodegenException: Error generate insn: 0x0109: INVOKE (r21v0 'canvas' android.graphics.Canvas), (r15v0 'f5' float), (r6v1 float) VIRTUAL call: android.graphics.Canvas.scale(float, float):void A[MD:(float, float):void (c)] (LINE:274) in method: com.google.android.material.shadow.ShadowDrawableWrapper.drawShadow(android.graphics.Canvas):void, file: classes4.dex
-            	at jadx.core.codegen.InsnGen.makeInsn(InsnGen.java:310)
-            	at jadx.core.codegen.InsnGen.makeInsn(InsnGen.java:273)
-            	at jadx.core.codegen.RegionGen.makeSimpleBlock(RegionGen.java:94)
-            	at jadx.core.dex.nodes.IBlock.generate(IBlock.java:15)
-            	at jadx.core.codegen.RegionGen.makeRegion(RegionGen.java:66)
-            	at jadx.core.dex.regions.Region.generate(Region.java:35)
-            	at jadx.core.codegen.RegionGen.makeRegion(RegionGen.java:66)
-            	at jadx.core.codegen.MethodGen.addRegionInsns(MethodGen.java:291)
-            	at jadx.core.codegen.MethodGen.addInstructions(MethodGen.java:270)
-            	at jadx.core.codegen.ClassGen.addMethodCode(ClassGen.java:420)
-            	at jadx.core.codegen.ClassGen.addMethod(ClassGen.java:345)
-            	at jadx.core.codegen.ClassGen.lambda$addInnerClsAndMethods$2(ClassGen.java:299)
-            	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(Unknown Source)
-            	at java.base/java.util.ArrayList.forEach(Unknown Source)
-            	at java.base/java.util.stream.SortedOps$RefSortingSink.end(Unknown Source)
-            	at java.base/java.util.stream.Sink$ChainedReference.end(Unknown Source)
-            	at java.base/java.util.stream.ReferencePipeline$7$1FlatMap.end(Unknown Source)
-            	at java.base/java.util.stream.AbstractPipeline.copyInto(Unknown Source)
-            	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(Unknown Source)
-            	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(Unknown Source)
-            	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(Unknown Source)
-            	at java.base/java.util.stream.AbstractPipeline.evaluate(Unknown Source)
-            	at java.base/java.util.stream.ReferencePipeline.forEach(Unknown Source)
-            	at jadx.core.codegen.ClassGen.addInnerClsAndMethods(ClassGen.java:295)
-            	at jadx.core.codegen.ClassGen.addClassBody(ClassGen.java:284)
-            	at jadx.core.codegen.ClassGen.addClassBody(ClassGen.java:268)
-            	at jadx.core.codegen.ClassGen.addClassCode(ClassGen.java:160)
-            	at jadx.core.codegen.ClassGen.makeClass(ClassGen.java:104)
-            	at jadx.core.codegen.CodeGen.wrapCodeGen(CodeGen.java:45)
-            	at jadx.core.codegen.CodeGen.generateJavaCode(CodeGen.java:34)
-            	at jadx.core.codegen.CodeGen.generate(CodeGen.java:22)
-            	at jadx.core.ProcessClass.process(ProcessClass.java:89)
-            	at jadx.core.ProcessClass.generateCode(ProcessClass.java:127)
-            	at jadx.core.dex.nodes.ClassNode.generateClassCode(ClassNode.java:405)
-            	at jadx.core.dex.nodes.ClassNode.decompile(ClassNode.java:393)
-            	at jadx.core.dex.nodes.ClassNode.getCode(ClassNode.java:343)
-            Caused by: jadx.core.utils.exceptions.JadxRuntimeException: Code variable not set in r6v1 float
-            	at jadx.core.dex.instructions.args.SSAVar.getCodeVar(SSAVar.java:236)
-            */
-        /*
-            Method dump skipped, instruction units count: 382
-            To view this dump change 'Code comments level' option to 'DEBUG'
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.google.android.material.shadow.ShadowDrawableWrapper.drawShadow(android.graphics.Canvas):void");
+        canvas.scale(f5, r6);
+        canvas.rotate(270.0f);
+        canvas.drawPath(this.cornerShadowPath, this.cornerShadowPaint);
+        if (z2) {
+            canvas.scale(1.0f / f7, 1.0f);
+            canvas.drawRect(0.0f, f2, this.contentBounds.height() - f3, -this.cornerRadius, this.edgeShadowPaint);
+        }
+        canvas.restoreToCount(iSave4);
+        int iSave5 = canvas.save();
+        RectF rectF4 = this.contentBounds;
+        canvas.translate(rectF4.right - f, rectF4.top + f);
+        canvas.scale(f5, f6);
+        canvas.rotate(90.0f);
+        canvas.drawPath(this.cornerShadowPath, this.cornerShadowPaint);
+        if (z2) {
+            canvas.scale(1.0f / f6, 1.0f);
+            canvas.drawRect(0.0f, f2, this.contentBounds.height() - f3, -this.cornerRadius, this.edgeShadowPaint);
+        }
+        canvas.restoreToCount(iSave5);
+        canvas.restoreToCount(iSave);
     }
 
     private void buildShadowCorners() {
@@ -255,17 +227,17 @@ public class ShadowDrawableWrapper extends DrawableWrapperCompat {
             path.reset();
         }
         this.cornerShadowPath.setFillType(Path.FillType.EVEN_ODD);
-        this.cornerShadowPath.moveTo(-this.cornerRadius, BitmapDescriptorFactory.HUE_RED);
-        this.cornerShadowPath.rLineTo(-this.shadowSize, BitmapDescriptorFactory.HUE_RED);
+        this.cornerShadowPath.moveTo(-this.cornerRadius, 0.0f);
+        this.cornerShadowPath.rLineTo(-this.shadowSize, 0.0f);
         this.cornerShadowPath.arcTo(rectF2, 180.0f, 90.0f, false);
         this.cornerShadowPath.arcTo(rectF, 270.0f, -90.0f, false);
         this.cornerShadowPath.close();
         float f3 = -rectF2.top;
-        if (f3 > BitmapDescriptorFactory.HUE_RED) {
+        if (f3 > 0.0f) {
             float f4 = this.cornerRadius / f3;
-            this.cornerShadowPaint.setShader(new RadialGradient(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, f3, new int[]{0, this.shadowStartColor, this.shadowMiddleColor, this.shadowEndColor}, new float[]{BitmapDescriptorFactory.HUE_RED, f4, ((1.0f - f4) / 2.0f) + f4, 1.0f}, Shader.TileMode.CLAMP));
+            this.cornerShadowPaint.setShader(new RadialGradient(0.0f, 0.0f, f3, new int[]{0, this.shadowStartColor, this.shadowMiddleColor, this.shadowEndColor}, new float[]{0.0f, f4, ((1.0f - f4) / 2.0f) + f4, 1.0f}, Shader.TileMode.CLAMP));
         }
-        this.edgeShadowPaint.setShader(new LinearGradient(BitmapDescriptorFactory.HUE_RED, rectF.top, BitmapDescriptorFactory.HUE_RED, rectF2.top, new int[]{this.shadowStartColor, this.shadowMiddleColor, this.shadowEndColor}, new float[]{BitmapDescriptorFactory.HUE_RED, 0.5f, 1.0f}, Shader.TileMode.CLAMP));
+        this.edgeShadowPaint.setShader(new LinearGradient(0.0f, rectF.top, 0.0f, rectF2.top, new int[]{this.shadowStartColor, this.shadowMiddleColor, this.shadowEndColor}, new float[]{0.0f, 0.5f, 1.0f}, Shader.TileMode.CLAMP));
         this.edgeShadowPaint.setAntiAlias(false);
     }
 

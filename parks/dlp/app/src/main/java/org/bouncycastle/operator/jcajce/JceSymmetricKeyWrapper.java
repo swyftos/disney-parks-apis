@@ -1,6 +1,5 @@
 package org.bouncycastle.operator.jcajce;
 
-import com.amazonaws.services.p017s3.internal.crypto.JceEncryptionConstants;
 import java.security.GeneralSecurityException;
 import java.security.Key;
 import java.security.Provider;
@@ -22,7 +21,7 @@ import org.bouncycastle.operator.GenericKey;
 import org.bouncycastle.operator.OperatorException;
 import org.bouncycastle.operator.SymmetricKeyWrapper;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class JceSymmetricKeyWrapper extends SymmetricKeyWrapper {
     private OperatorHelper helper;
     private SecureRandom random;
@@ -43,7 +42,7 @@ public class JceSymmetricKeyWrapper extends SymmetricKeyWrapper {
         if (str.startsWith("RC2")) {
             return new AlgorithmIdentifier(new ASN1ObjectIdentifier("1.2.840.113549.1.9.16.3.7"), new ASN1Integer(58L));
         }
-        if (str.startsWith(JceEncryptionConstants.SYMMETRIC_KEY_ALGORITHM)) {
+        if (str.startsWith("AES")) {
             if (i == 128) {
                 aSN1ObjectIdentifier2 = NISTObjectIdentifiers.id_aes128_wrap;
             } else if (i == 192) {

@@ -4,7 +4,7 @@ import androidx.collection.LongSparseArray;
 import androidx.collection.SimpleArrayMap;
 import androidx.core.util.Pools;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class ViewInfoStore {
     final SimpleArrayMap mLayoutHolderMap = new SimpleArrayMap();
     final LongSparseArray mOldChangedHolders = new LongSparseArray();
@@ -127,7 +127,7 @@ class ViewInfoStore {
     }
 
     void process(ProcessCallback processCallback) {
-        for (int size = this.mLayoutHolderMap.getSize() - 1; size >= 0; size--) {
+        for (int size = this.mLayoutHolderMap.size() - 1; size >= 0; size--) {
             RecyclerView.ViewHolder viewHolder = (RecyclerView.ViewHolder) this.mLayoutHolderMap.keyAt(size);
             InfoRecord infoRecord = (InfoRecord) this.mLayoutHolderMap.removeAt(size);
             int i = infoRecord.flags;

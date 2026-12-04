@@ -1,6 +1,6 @@
 package com.google.firebase.encoders.json;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class BuildConfig {
     public static final String APPLICATION_ID = "com.google.firebase.encoders.json";
     public static final String BUILD_TYPE = "release";

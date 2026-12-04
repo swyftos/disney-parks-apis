@@ -3,13 +3,14 @@ package com.microsoft.appcenter.utils.context;
 import android.text.TextUtils;
 import androidx.annotation.NonNull;
 import androidx.annotation.VisibleForTesting;
+import com.microsoft.appcenter.Constants;
 import com.microsoft.appcenter.utils.AppCenterLog;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class UserIdContext {
 
     @VisibleForTesting
@@ -46,11 +47,11 @@ public class UserIdContext {
             AppCenterLog.error("AppCenter", "userId must not be empty.");
             return false;
         }
-        int iIndexOf = str.indexOf(":");
+        int iIndexOf = str.indexOf(Constants.COMMON_SCHEMA_PREFIX_SEPARATOR);
         if (iIndexOf >= 0) {
             String strSubstring = str.substring(0, iIndexOf);
             if (!strSubstring.equals("c")) {
-                AppCenterLog.error("AppCenter", String.format("userId prefix must be '%s%s', '%s%s' is not supported.", "c", ":", strSubstring, ":"));
+                AppCenterLog.error("AppCenter", String.format("userId prefix must be '%s%s', '%s%s' is not supported.", "c", Constants.COMMON_SCHEMA_PREFIX_SEPARATOR, strSubstring, Constants.COMMON_SCHEMA_PREFIX_SEPARATOR));
                 return false;
             }
             if (iIndexOf == str.length() - 1) {
@@ -70,7 +71,7 @@ public class UserIdContext {
     }
 
     public static String getPrefixedUserId(String str) {
-        if (str == null || str.contains(":")) {
+        if (str == null || str.contains(Constants.COMMON_SCHEMA_PREFIX_SEPARATOR)) {
             return str;
         }
         return "c:" + str;

@@ -3,17 +3,16 @@ package com.rnmaps.maps;
 import android.util.DisplayMetrics;
 import android.view.WindowManager;
 import androidx.annotation.Nullable;
-import androidx.core.internal.view.SupportMenu;
 import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.bridge.ReadableArray;
 import com.facebook.react.common.MapBuilder;
 import com.facebook.react.uimanager.ThemedReactContext;
 import com.facebook.react.uimanager.ViewGroupManager;
-import com.facebook.react.uimanager.ViewProps;
 import com.facebook.react.uimanager.annotations.ReactProp;
+import com.google.android.material.color.MaterialColors;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class MapPolylineManager extends ViewGroupManager<MapPolyline> {
     private final DisplayMetrics metrics;
 
@@ -23,12 +22,10 @@ public class MapPolylineManager extends ViewGroupManager<MapPolyline> {
         ((WindowManager) reactApplicationContext.getSystemService("window")).getDefaultDisplay().getRealMetrics(displayMetrics);
     }
 
-    @Override // com.facebook.react.uimanager.ViewManager, com.facebook.react.bridge.NativeModule
     public String getName() {
         return "AIRMapPolyline";
     }
 
-    @Override // com.facebook.react.uimanager.ViewManager
     public MapPolyline createViewInstance(ThemedReactContext themedReactContext) {
         return new MapPolyline(themedReactContext);
     }
@@ -38,12 +35,12 @@ public class MapPolylineManager extends ViewGroupManager<MapPolyline> {
         mapPolyline.setCoordinates(readableArray);
     }
 
-    @ReactProp(defaultFloat = 1.0f, name = "strokeWidth")
+    @ReactProp(defaultFloat = MaterialColors.ALPHA_FULL, name = "strokeWidth")
     public void setStrokeWidth(MapPolyline mapPolyline, float f) {
         mapPolyline.setWidth(this.metrics.density * f);
     }
 
-    @ReactProp(customType = "Color", defaultInt = SupportMenu.CATEGORY_MASK, name = "strokeColor")
+    @ReactProp(customType = "Color", defaultInt = -65536, name = "strokeColor")
     public void setStrokeColor(MapPolyline mapPolyline, int i) {
         mapPolyline.setColor(i);
     }
@@ -58,8 +55,7 @@ public class MapPolylineManager extends ViewGroupManager<MapPolyline> {
         mapPolyline.setGeodesic(z);
     }
 
-    @Override // com.facebook.react.uimanager.BaseViewManager
-    @ReactProp(defaultFloat = 1.0f, name = ViewProps.Z_INDEX)
+    @ReactProp(defaultFloat = MaterialColors.ALPHA_FULL, name = "zIndex")
     public void setZIndex(MapPolyline mapPolyline, float f) {
         mapPolyline.setZIndex(f);
     }
@@ -74,9 +70,8 @@ public class MapPolylineManager extends ViewGroupManager<MapPolyline> {
         mapPolyline.setLineDashPattern(readableArray);
     }
 
-    @Override // com.facebook.react.uimanager.BaseViewManager, com.facebook.react.uimanager.ViewManager
     @Nullable
     public Map getExportedCustomDirectEventTypeConstants() {
-        return MapBuilder.m1373of("onPress", MapBuilder.m1373of("registrationName", "onPress"));
+        return MapBuilder.of("onPress", MapBuilder.of("registrationName", "onPress"));
     }
 }

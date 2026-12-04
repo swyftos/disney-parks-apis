@@ -1,6 +1,6 @@
 package androidx.camera.camera2.internal;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class AutoValue_SupportedSurfaceCombination_FeatureSettings extends SupportedSurfaceCombination.FeatureSettings {
     private final int cameraMode;
     private final boolean previewStabilizationOn;

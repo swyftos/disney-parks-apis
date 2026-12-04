@@ -4,7 +4,7 @@ import ch.qos.logback.core.joran.spi.InterpretationContext;
 import ch.qos.logback.core.joran.util.PropertySetter;
 import org.xml.sax.Attributes;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ParamAction extends Action {
     static String NO_NAME = "No name attribute in <param> element";
     static String NO_VALUE = "No value attribute in <param> element";

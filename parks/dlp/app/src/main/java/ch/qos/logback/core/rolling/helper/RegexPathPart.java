@@ -1,11 +1,11 @@
 package ch.qos.logback.core.rolling.helper;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
+import com.amazonaws.services.s3.model.InstructionFileId;
 import java.io.File;
 import java.util.List;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class RegexPathPart extends PathPart {
     private Pattern pattern;
 

@@ -12,13 +12,14 @@ import android.text.TextUtils;
 import androidx.annotation.NonNull;
 import androidx.core.content.FileProvider;
 import androidx.loader.content.CursorLoader;
-import androidx.media3.common.MimeTypes;
+import ch.qos.logback.core.joran.action.Action;
 import com.ReactNativeBlobUtil.ReactNativeBlobUtilConst;
 import com.facebook.react.bridge.ReactContext;
+import com.urbanairship.android.framework.proxy.proxies.LiveUpdateRequest;
 import java.io.File;
 import java.util.ArrayList;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class RNSharePathUtil {
     private static final ArrayList authorities = new ArrayList();
 
@@ -88,11 +89,11 @@ public class RNSharePathUtil {
                 if (isMediaDocument(uri)) {
                     String[] strArrSplit2 = DocumentsContract.getDocumentId(uri).split(":");
                     String str2 = strArrSplit2[0];
-                    if (MimeTypes.BASE_TYPE_IMAGE.equals(str2)) {
+                    if ("image".equals(str2)) {
                         uri2 = MediaStore.Images.Media.EXTERNAL_CONTENT_URI;
-                    } else if (MimeTypes.BASE_TYPE_VIDEO.equals(str2)) {
+                    } else if ("video".equals(str2)) {
                         uri2 = MediaStore.Video.Media.EXTERNAL_CONTENT_URI;
-                    } else if (MimeTypes.BASE_TYPE_AUDIO.equals(str2)) {
+                    } else if ("audio".equals(str2)) {
                         uri2 = MediaStore.Audio.Media.EXTERNAL_CONTENT_URI;
                     } else if ("raw".equalsIgnoreCase(str2)) {
                         return "" + strArrSplit2[1];
@@ -101,13 +102,13 @@ public class RNSharePathUtil {
                 }
             }
         } else {
-            if ("content".equalsIgnoreCase(uri.getScheme())) {
+            if (LiveUpdateRequest.CONTENT.equalsIgnoreCase(uri.getScheme())) {
                 if (isGooglePhotosUri(uri)) {
                     return uri.getLastPathSegment();
                 }
                 return "" + getDataColumn(context, uri, null, null);
             }
-            if ("file".equalsIgnoreCase(uri.getScheme())) {
+            if (Action.FILE_ATTRIBUTE.equalsIgnoreCase(uri.getScheme())) {
                 return uri.getPath();
             }
         }
@@ -119,7 +120,7 @@ public class RNSharePathUtil {
         Cursor cursorLoadInBackground;
         Cursor cursor = null;
         try {
-            cursorLoadInBackground = new CursorLoader(context, uri, new String[]{"_data"}, str, strArr, null).loadInBackground();
+            cursorLoadInBackground = new CursorLoader(context, uri, new String[]{"_data"}, str, strArr, (String) null).loadInBackground();
             if (cursorLoadInBackground != null) {
                 try {
                     try {
@@ -128,21 +129,21 @@ public class RNSharePathUtil {
                             cursorLoadInBackground.close();
                             return string;
                         }
-                    } catch (Throwable th) {
-                        th = th;
-                        cursor = cursorLoadInBackground;
-                        if (cursor != null) {
-                            cursor.close();
+                    } catch (Exception e) {
+                        e = e;
+                        e.printStackTrace();
+                        if (cursorLoadInBackground != null) {
+                            cursorLoadInBackground.close();
                         }
-                        throw th;
+                        return null;
                     }
-                } catch (Exception e) {
-                    e = e;
-                    e.printStackTrace();
-                    if (cursorLoadInBackground != null) {
-                        cursorLoadInBackground.close();
+                } catch (Throwable th) {
+                    th = th;
+                    cursor = cursorLoadInBackground;
+                    if (cursor != null) {
+                        cursor.close();
                     }
-                    return null;
+                    throw th;
                 }
             }
             if (cursorLoadInBackground != null) {

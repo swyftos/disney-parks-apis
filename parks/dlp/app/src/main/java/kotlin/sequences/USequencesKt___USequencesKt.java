@@ -12,7 +12,7 @@ import kotlin.jvm.JvmName;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 abstract class USequencesKt___USequencesKt {
     @SinceKotlin(version = "1.5")
     @WasExperimental(markerClass = {ExperimentalUnsignedTypes.class})
@@ -20,11 +20,11 @@ abstract class USequencesKt___USequencesKt {
     public static final int sumOfUInt(@NotNull Sequence<UInt> sequence) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
         Iterator<UInt> it = sequence.iterator();
-        int iM5312constructorimpl = 0;
+        int i = 0;
         while (it.hasNext()) {
-            iM5312constructorimpl = UInt.m5312constructorimpl(iM5312constructorimpl + it.next().getData());
+            i = UInt.constructor-impl(i + it.next().unbox-impl());
         }
-        return iM5312constructorimpl;
+        return i;
     }
 
     @SinceKotlin(version = "1.5")
@@ -33,11 +33,11 @@ abstract class USequencesKt___USequencesKt {
     public static final long sumOfULong(@NotNull Sequence<ULong> sequence) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
         Iterator<ULong> it = sequence.iterator();
-        long jM5337constructorimpl = 0;
+        long j = 0;
         while (it.hasNext()) {
-            jM5337constructorimpl = ULong.m5337constructorimpl(jM5337constructorimpl + it.next().getData());
+            j = ULong.constructor-impl(j + it.next().unbox-impl());
         }
-        return jM5337constructorimpl;
+        return j;
     }
 
     @SinceKotlin(version = "1.5")
@@ -46,11 +46,11 @@ abstract class USequencesKt___USequencesKt {
     public static final int sumOfUByte(@NotNull Sequence<UByte> sequence) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
         Iterator<UByte> it = sequence.iterator();
-        int iM5312constructorimpl = 0;
+        int i = 0;
         while (it.hasNext()) {
-            iM5312constructorimpl = UInt.m5312constructorimpl(iM5312constructorimpl + UInt.m5312constructorimpl(it.next().getData() & 255));
+            i = UInt.constructor-impl(i + UInt.constructor-impl(it.next().unbox-impl() & 255));
         }
-        return iM5312constructorimpl;
+        return i;
     }
 
     @SinceKotlin(version = "1.5")
@@ -59,10 +59,10 @@ abstract class USequencesKt___USequencesKt {
     public static final int sumOfUShort(@NotNull Sequence<UShort> sequence) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
         Iterator<UShort> it = sequence.iterator();
-        int iM5312constructorimpl = 0;
+        int i = 0;
         while (it.hasNext()) {
-            iM5312constructorimpl = UInt.m5312constructorimpl(iM5312constructorimpl + UInt.m5312constructorimpl(it.next().getData() & UShort.MAX_VALUE));
+            i = UInt.constructor-impl(i + UInt.constructor-impl(it.next().unbox-impl() & 65535));
         }
-        return iM5312constructorimpl;
+        return i;
     }
 }

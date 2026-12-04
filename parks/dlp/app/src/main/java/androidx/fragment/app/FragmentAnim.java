@@ -15,7 +15,7 @@ import android.view.animation.Transformation;
 import androidx.core.view.OneShotPreDrawListener;
 import androidx.fragment.R;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 abstract class FragmentAnim {
     /* JADX WARN: Code duplicated, block: B:34:0x0071 A[Catch: RuntimeException -> 0x0077, TRY_LEAVE, TryCatch #0 {RuntimeException -> 0x0077, blocks: (B:32:0x006b, B:34:0x0071), top: B:45:0x006b }] */
     static AnimationOrAnimator loadAnimation(Context context, Fragment fragment, boolean z, boolean z2) {

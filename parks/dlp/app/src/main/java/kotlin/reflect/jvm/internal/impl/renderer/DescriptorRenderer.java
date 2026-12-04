@@ -23,7 +23,7 @@ import kotlin.reflect.jvm.internal.impl.types.TypeProjection;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class DescriptorRenderer {
 
     @JvmField
@@ -95,11 +95,11 @@ public abstract class DescriptorRenderer {
     public abstract String renderTypeProjection(@NotNull TypeProjection typeProjection);
 
     @NotNull
-    public final DescriptorRenderer withOptions(@NotNull Function1<? super DescriptorRendererOptions, Unit> changeOptions) {
-        Intrinsics.checkNotNullParameter(changeOptions, "changeOptions");
+    public final DescriptorRenderer withOptions(@NotNull Function1<? super DescriptorRendererOptions, Unit> function1) {
+        Intrinsics.checkNotNullParameter(function1, "changeOptions");
         Intrinsics.checkNotNull(this, "null cannot be cast to non-null type org.jetbrains.kotlin.renderer.DescriptorRendererImpl");
         DescriptorRendererOptionsImpl descriptorRendererOptionsImplCopy = ((DescriptorRendererImpl) this).getOptions().copy();
-        changeOptions.invoke(descriptorRendererOptionsImplCopy);
+        function1.invoke(descriptorRendererOptionsImplCopy);
         descriptorRendererOptionsImplCopy.lock();
         return new DescriptorRendererImpl(descriptorRendererOptionsImplCopy);
     }
@@ -129,32 +129,32 @@ public abstract class DescriptorRenderer {
             public static final DEFAULT INSTANCE = new DEFAULT();
 
             @Override // kotlin.reflect.jvm.internal.impl.renderer.DescriptorRenderer.ValueParametersHandler
-            public void appendBeforeValueParameter(@NotNull ValueParameterDescriptor parameter, int i, int i2, @NotNull StringBuilder builder) {
-                Intrinsics.checkNotNullParameter(parameter, "parameter");
-                Intrinsics.checkNotNullParameter(builder, "builder");
+            public void appendBeforeValueParameter(@NotNull ValueParameterDescriptor valueParameterDescriptor, int i, int i2, @NotNull StringBuilder sb) {
+                Intrinsics.checkNotNullParameter(valueParameterDescriptor, "parameter");
+                Intrinsics.checkNotNullParameter(sb, "builder");
             }
 
             private DEFAULT() {
             }
 
             @Override // kotlin.reflect.jvm.internal.impl.renderer.DescriptorRenderer.ValueParametersHandler
-            public void appendBeforeValueParameters(int i, @NotNull StringBuilder builder) {
-                Intrinsics.checkNotNullParameter(builder, "builder");
-                builder.append("(");
+            public void appendBeforeValueParameters(int i, @NotNull StringBuilder sb) {
+                Intrinsics.checkNotNullParameter(sb, "builder");
+                sb.append("(");
             }
 
             @Override // kotlin.reflect.jvm.internal.impl.renderer.DescriptorRenderer.ValueParametersHandler
-            public void appendAfterValueParameters(int i, @NotNull StringBuilder builder) {
-                Intrinsics.checkNotNullParameter(builder, "builder");
-                builder.append(")");
+            public void appendAfterValueParameters(int i, @NotNull StringBuilder sb) {
+                Intrinsics.checkNotNullParameter(sb, "builder");
+                sb.append(")");
             }
 
             @Override // kotlin.reflect.jvm.internal.impl.renderer.DescriptorRenderer.ValueParametersHandler
-            public void appendAfterValueParameter(@NotNull ValueParameterDescriptor parameter, int i, int i2, @NotNull StringBuilder builder) {
-                Intrinsics.checkNotNullParameter(parameter, "parameter");
-                Intrinsics.checkNotNullParameter(builder, "builder");
+            public void appendAfterValueParameter(@NotNull ValueParameterDescriptor valueParameterDescriptor, int i, int i2, @NotNull StringBuilder sb) {
+                Intrinsics.checkNotNullParameter(valueParameterDescriptor, "parameter");
+                Intrinsics.checkNotNullParameter(sb, "builder");
                 if (i != i2 - 1) {
-                    builder.append(", ");
+                    sb.append(", ");
                 }
             }
         }
@@ -203,22 +203,23 @@ public abstract class DescriptorRenderer {
         }
 
         @NotNull
-        public final DescriptorRenderer withOptions(@NotNull Function1<? super DescriptorRendererOptions, Unit> changeOptions) {
-            Intrinsics.checkNotNullParameter(changeOptions, "changeOptions");
+        public final DescriptorRenderer withOptions(@NotNull Function1<? super DescriptorRendererOptions, Unit> function1) {
+            Intrinsics.checkNotNullParameter(function1, "changeOptions");
             DescriptorRendererOptionsImpl descriptorRendererOptionsImpl = new DescriptorRendererOptionsImpl();
-            changeOptions.invoke(descriptorRendererOptionsImpl);
+            function1.invoke(descriptorRendererOptionsImpl);
             descriptorRendererOptionsImpl.lock();
             return new DescriptorRendererImpl(descriptorRendererOptionsImpl);
         }
 
+        /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
         @NotNull
-        public final String getClassifierKindPrefix(@NotNull ClassifierDescriptorWithTypeParameters classifier) {
-            Intrinsics.checkNotNullParameter(classifier, "classifier");
-            if (classifier instanceof TypeAliasDescriptor) {
+        public final String getClassifierKindPrefix(@NotNull ClassifierDescriptorWithTypeParameters classifierDescriptorWithTypeParameters) throws NoWhenBranchMatchedException {
+            Intrinsics.checkNotNullParameter(classifierDescriptorWithTypeParameters, "classifier");
+            if (classifierDescriptorWithTypeParameters instanceof TypeAliasDescriptor) {
                 return "typealias";
             }
-            if (classifier instanceof ClassDescriptor) {
-                ClassDescriptor classDescriptor = (ClassDescriptor) classifier;
+            if (classifierDescriptorWithTypeParameters instanceof ClassDescriptor) {
+                ClassDescriptor classDescriptor = (ClassDescriptor) classifierDescriptorWithTypeParameters;
                 if (classDescriptor.isCompanionObject()) {
                     return "companion object";
                 }
@@ -239,7 +240,7 @@ public abstract class DescriptorRenderer {
                         throw new NoWhenBranchMatchedException();
                 }
             }
-            throw new AssertionError("Unexpected classifier: " + classifier);
+            throw new AssertionError("Unexpected classifier: " + classifierDescriptorWithTypeParameters);
         }
     }
 
@@ -247,67 +248,56 @@ public abstract class DescriptorRenderer {
         Companion companion = new Companion(null);
         Companion = companion;
         WITHOUT_MODIFIERS = companion.withOptions(new Function1() { // from class: kotlin.reflect.jvm.internal.impl.renderer.DescriptorRenderer$$Lambda$0
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
                 return DescriptorRenderer.WITHOUT_MODIFIERS$lambda$0((DescriptorRendererOptions) obj);
             }
         });
         COMPACT_WITH_MODIFIERS = companion.withOptions(new Function1() { // from class: kotlin.reflect.jvm.internal.impl.renderer.DescriptorRenderer$$Lambda$1
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
                 return DescriptorRenderer.COMPACT_WITH_MODIFIERS$lambda$1((DescriptorRendererOptions) obj);
             }
         });
         COMPACT = companion.withOptions(new Function1() { // from class: kotlin.reflect.jvm.internal.impl.renderer.DescriptorRenderer$$Lambda$2
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
                 return DescriptorRenderer.COMPACT$lambda$2((DescriptorRendererOptions) obj);
             }
         });
         COMPACT_WITHOUT_SUPERTYPES = companion.withOptions(new Function1() { // from class: kotlin.reflect.jvm.internal.impl.renderer.DescriptorRenderer$$Lambda$3
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
                 return DescriptorRenderer.COMPACT_WITHOUT_SUPERTYPES$lambda$3((DescriptorRendererOptions) obj);
             }
         });
         COMPACT_WITH_SHORT_TYPES = companion.withOptions(new Function1() { // from class: kotlin.reflect.jvm.internal.impl.renderer.DescriptorRenderer$$Lambda$4
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
                 return DescriptorRenderer.COMPACT_WITH_SHORT_TYPES$lambda$4((DescriptorRendererOptions) obj);
             }
         });
         ONLY_NAMES_WITH_SHORT_TYPES = companion.withOptions(new Function1() { // from class: kotlin.reflect.jvm.internal.impl.renderer.DescriptorRenderer$$Lambda$5
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
                 return DescriptorRenderer.ONLY_NAMES_WITH_SHORT_TYPES$lambda$5((DescriptorRendererOptions) obj);
             }
         });
         FQ_NAMES_IN_TYPES = companion.withOptions(new Function1() { // from class: kotlin.reflect.jvm.internal.impl.renderer.DescriptorRenderer$$Lambda$6
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
                 return DescriptorRenderer.FQ_NAMES_IN_TYPES$lambda$6((DescriptorRendererOptions) obj);
             }
         });
         FQ_NAMES_IN_TYPES_WITH_ANNOTATIONS = companion.withOptions(new Function1() { // from class: kotlin.reflect.jvm.internal.impl.renderer.DescriptorRenderer$$Lambda$7
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
                 return DescriptorRenderer.FQ_NAMES_IN_TYPES_WITH_ANNOTATIONS$lambda$7((DescriptorRendererOptions) obj);
             }
         });
         SHORT_NAMES_IN_TYPES = companion.withOptions(new Function1() { // from class: kotlin.reflect.jvm.internal.impl.renderer.DescriptorRenderer$$Lambda$8
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
                 return DescriptorRenderer.SHORT_NAMES_IN_TYPES$lambda$8((DescriptorRendererOptions) obj);
             }
         });
         DEBUG_TEXT = companion.withOptions(new Function1() { // from class: kotlin.reflect.jvm.internal.impl.renderer.DescriptorRenderer$$Lambda$9
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
                 return DescriptorRenderer.DEBUG_TEXT$lambda$9((DescriptorRendererOptions) obj);
             }
         });
         HTML = companion.withOptions(new Function1() { // from class: kotlin.reflect.jvm.internal.impl.renderer.DescriptorRenderer$$Lambda$10
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
                 return DescriptorRenderer.HTML$lambda$10((DescriptorRendererOptions) obj);
             }
@@ -315,96 +305,96 @@ public abstract class DescriptorRenderer {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final Unit WITHOUT_MODIFIERS$lambda$0(DescriptorRendererOptions withOptions) {
-        Intrinsics.checkNotNullParameter(withOptions, "$this$withOptions");
-        withOptions.setModifiers(SetsKt.emptySet());
+    public static final Unit WITHOUT_MODIFIERS$lambda$0(DescriptorRendererOptions descriptorRendererOptions) {
+        Intrinsics.checkNotNullParameter(descriptorRendererOptions, "$this$withOptions");
+        descriptorRendererOptions.setModifiers(SetsKt.emptySet());
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final Unit COMPACT_WITH_MODIFIERS$lambda$1(DescriptorRendererOptions withOptions) {
-        Intrinsics.checkNotNullParameter(withOptions, "$this$withOptions");
-        withOptions.setWithDefinedIn(false);
+    public static final Unit COMPACT_WITH_MODIFIERS$lambda$1(DescriptorRendererOptions descriptorRendererOptions) {
+        Intrinsics.checkNotNullParameter(descriptorRendererOptions, "$this$withOptions");
+        descriptorRendererOptions.setWithDefinedIn(false);
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final Unit COMPACT$lambda$2(DescriptorRendererOptions withOptions) {
-        Intrinsics.checkNotNullParameter(withOptions, "$this$withOptions");
-        withOptions.setWithDefinedIn(false);
-        withOptions.setModifiers(SetsKt.emptySet());
+    public static final Unit COMPACT$lambda$2(DescriptorRendererOptions descriptorRendererOptions) {
+        Intrinsics.checkNotNullParameter(descriptorRendererOptions, "$this$withOptions");
+        descriptorRendererOptions.setWithDefinedIn(false);
+        descriptorRendererOptions.setModifiers(SetsKt.emptySet());
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final Unit COMPACT_WITHOUT_SUPERTYPES$lambda$3(DescriptorRendererOptions withOptions) {
-        Intrinsics.checkNotNullParameter(withOptions, "$this$withOptions");
-        withOptions.setWithDefinedIn(false);
-        withOptions.setModifiers(SetsKt.emptySet());
-        withOptions.setWithoutSuperTypes(true);
+    public static final Unit COMPACT_WITHOUT_SUPERTYPES$lambda$3(DescriptorRendererOptions descriptorRendererOptions) {
+        Intrinsics.checkNotNullParameter(descriptorRendererOptions, "$this$withOptions");
+        descriptorRendererOptions.setWithDefinedIn(false);
+        descriptorRendererOptions.setModifiers(SetsKt.emptySet());
+        descriptorRendererOptions.setWithoutSuperTypes(true);
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final Unit COMPACT_WITH_SHORT_TYPES$lambda$4(DescriptorRendererOptions withOptions) {
-        Intrinsics.checkNotNullParameter(withOptions, "$this$withOptions");
-        withOptions.setModifiers(SetsKt.emptySet());
-        withOptions.setClassifierNamePolicy(ClassifierNamePolicy.SHORT.INSTANCE);
-        withOptions.setParameterNameRenderingPolicy(ParameterNameRenderingPolicy.ONLY_NON_SYNTHESIZED);
+    public static final Unit COMPACT_WITH_SHORT_TYPES$lambda$4(DescriptorRendererOptions descriptorRendererOptions) {
+        Intrinsics.checkNotNullParameter(descriptorRendererOptions, "$this$withOptions");
+        descriptorRendererOptions.setModifiers(SetsKt.emptySet());
+        descriptorRendererOptions.setClassifierNamePolicy(ClassifierNamePolicy.SHORT.INSTANCE);
+        descriptorRendererOptions.setParameterNameRenderingPolicy(ParameterNameRenderingPolicy.ONLY_NON_SYNTHESIZED);
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final Unit ONLY_NAMES_WITH_SHORT_TYPES$lambda$5(DescriptorRendererOptions withOptions) {
-        Intrinsics.checkNotNullParameter(withOptions, "$this$withOptions");
-        withOptions.setWithDefinedIn(false);
-        withOptions.setModifiers(SetsKt.emptySet());
-        withOptions.setClassifierNamePolicy(ClassifierNamePolicy.SHORT.INSTANCE);
-        withOptions.setWithoutTypeParameters(true);
-        withOptions.setParameterNameRenderingPolicy(ParameterNameRenderingPolicy.NONE);
-        withOptions.setReceiverAfterName(true);
-        withOptions.setRenderCompanionObjectName(true);
-        withOptions.setWithoutSuperTypes(true);
-        withOptions.setStartFromName(true);
+    public static final Unit ONLY_NAMES_WITH_SHORT_TYPES$lambda$5(DescriptorRendererOptions descriptorRendererOptions) {
+        Intrinsics.checkNotNullParameter(descriptorRendererOptions, "$this$withOptions");
+        descriptorRendererOptions.setWithDefinedIn(false);
+        descriptorRendererOptions.setModifiers(SetsKt.emptySet());
+        descriptorRendererOptions.setClassifierNamePolicy(ClassifierNamePolicy.SHORT.INSTANCE);
+        descriptorRendererOptions.setWithoutTypeParameters(true);
+        descriptorRendererOptions.setParameterNameRenderingPolicy(ParameterNameRenderingPolicy.NONE);
+        descriptorRendererOptions.setReceiverAfterName(true);
+        descriptorRendererOptions.setRenderCompanionObjectName(true);
+        descriptorRendererOptions.setWithoutSuperTypes(true);
+        descriptorRendererOptions.setStartFromName(true);
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final Unit FQ_NAMES_IN_TYPES$lambda$6(DescriptorRendererOptions withOptions) {
-        Intrinsics.checkNotNullParameter(withOptions, "$this$withOptions");
-        withOptions.setModifiers(DescriptorRendererModifier.ALL_EXCEPT_ANNOTATIONS);
+    public static final Unit FQ_NAMES_IN_TYPES$lambda$6(DescriptorRendererOptions descriptorRendererOptions) {
+        Intrinsics.checkNotNullParameter(descriptorRendererOptions, "$this$withOptions");
+        descriptorRendererOptions.setModifiers(DescriptorRendererModifier.ALL_EXCEPT_ANNOTATIONS);
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final Unit FQ_NAMES_IN_TYPES_WITH_ANNOTATIONS$lambda$7(DescriptorRendererOptions withOptions) {
-        Intrinsics.checkNotNullParameter(withOptions, "$this$withOptions");
-        withOptions.setModifiers(DescriptorRendererModifier.ALL);
+    public static final Unit FQ_NAMES_IN_TYPES_WITH_ANNOTATIONS$lambda$7(DescriptorRendererOptions descriptorRendererOptions) {
+        Intrinsics.checkNotNullParameter(descriptorRendererOptions, "$this$withOptions");
+        descriptorRendererOptions.setModifiers(DescriptorRendererModifier.ALL);
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final Unit SHORT_NAMES_IN_TYPES$lambda$8(DescriptorRendererOptions withOptions) {
-        Intrinsics.checkNotNullParameter(withOptions, "$this$withOptions");
-        withOptions.setClassifierNamePolicy(ClassifierNamePolicy.SHORT.INSTANCE);
-        withOptions.setParameterNameRenderingPolicy(ParameterNameRenderingPolicy.ONLY_NON_SYNTHESIZED);
+    public static final Unit SHORT_NAMES_IN_TYPES$lambda$8(DescriptorRendererOptions descriptorRendererOptions) {
+        Intrinsics.checkNotNullParameter(descriptorRendererOptions, "$this$withOptions");
+        descriptorRendererOptions.setClassifierNamePolicy(ClassifierNamePolicy.SHORT.INSTANCE);
+        descriptorRendererOptions.setParameterNameRenderingPolicy(ParameterNameRenderingPolicy.ONLY_NON_SYNTHESIZED);
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final Unit DEBUG_TEXT$lambda$9(DescriptorRendererOptions withOptions) {
-        Intrinsics.checkNotNullParameter(withOptions, "$this$withOptions");
-        withOptions.setDebugMode(true);
-        withOptions.setClassifierNamePolicy(ClassifierNamePolicy.FULLY_QUALIFIED.INSTANCE);
-        withOptions.setModifiers(DescriptorRendererModifier.ALL);
+    public static final Unit DEBUG_TEXT$lambda$9(DescriptorRendererOptions descriptorRendererOptions) {
+        Intrinsics.checkNotNullParameter(descriptorRendererOptions, "$this$withOptions");
+        descriptorRendererOptions.setDebugMode(true);
+        descriptorRendererOptions.setClassifierNamePolicy(ClassifierNamePolicy.FULLY_QUALIFIED.INSTANCE);
+        descriptorRendererOptions.setModifiers(DescriptorRendererModifier.ALL);
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final Unit HTML$lambda$10(DescriptorRendererOptions withOptions) {
-        Intrinsics.checkNotNullParameter(withOptions, "$this$withOptions");
-        withOptions.setTextFormat(RenderingFormat.HTML);
-        withOptions.setModifiers(DescriptorRendererModifier.ALL);
+    public static final Unit HTML$lambda$10(DescriptorRendererOptions descriptorRendererOptions) {
+        Intrinsics.checkNotNullParameter(descriptorRendererOptions, "$this$withOptions");
+        descriptorRendererOptions.setTextFormat(RenderingFormat.HTML);
+        descriptorRendererOptions.setModifiers(DescriptorRendererModifier.ALL);
         return Unit.INSTANCE;
     }
 }

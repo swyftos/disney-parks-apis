@@ -1,6 +1,6 @@
 package io.reactivex.internal.operators.single;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import io.reactivex.Single;
 import io.reactivex.SingleObserver;
 import io.reactivex.SingleSource;
@@ -9,7 +9,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class SingleCache<T> extends Single<T> implements SingleObserver<T> {
     static final CacheDisposable[] EMPTY = new CacheDisposable[0];
     static final CacheDisposable[] TERMINATED = new CacheDisposable[0];
@@ -61,7 +61,7 @@ public final class SingleCache<T> extends Single<T> implements SingleObserver<T>
             cacheDisposableArr2 = new CacheDisposable[length + 1];
             System.arraycopy(cacheDisposableArr, 0, cacheDisposableArr2, 0, length);
             cacheDisposableArr2[length] = cacheDisposable;
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.observers, cacheDisposableArr, cacheDisposableArr2));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.observers, cacheDisposableArr, cacheDisposableArr2));
         return true;
     }
 
@@ -96,7 +96,7 @@ public final class SingleCache<T> extends Single<T> implements SingleObserver<T>
                 System.arraycopy(cacheDisposableArr, i + 1, cacheDisposableArr3, i, (length - i) - 1);
                 cacheDisposableArr2 = cacheDisposableArr3;
             }
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.observers, cacheDisposableArr, cacheDisposableArr2));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.observers, cacheDisposableArr, cacheDisposableArr2));
     }
 
     @Override // io.reactivex.SingleObserver

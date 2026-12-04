@@ -1,11 +1,9 @@
 package androidx.core.text;
 
 import android.text.SpannableStringBuilder;
-import com.google.common.base.Ascii;
 import java.util.Locale;
-import kotlin.text.Typography;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class BidiFormatter {
     static final BidiFormatter DEFAULT_LTR_INSTANCE;
     static final BidiFormatter DEFAULT_RTL_INSTANCE;
@@ -393,7 +391,7 @@ public final class BidiFormatter {
                     char cCharAt2 = charSequence.charAt(i2);
                     this.lastChar = cCharAt2;
                     if (cCharAt2 == '>') {
-                        return Ascii.f3524FF;
+                        return (byte) 12;
                     }
                     if (cCharAt2 == '\"' || cCharAt2 == '\'') {
                         do {
@@ -409,8 +407,8 @@ public final class BidiFormatter {
                     }
                 } else {
                     this.charIndex = i;
-                    this.lastChar = Typography.less;
-                    return Ascii.f3522CR;
+                    this.lastChar = '<';
+                    return (byte) 13;
                 }
             }
         }
@@ -429,7 +427,7 @@ public final class BidiFormatter {
                 char cCharAt2 = charSequence.charAt(i3);
                 this.lastChar = cCharAt2;
                 if (cCharAt2 == '<') {
-                    return Ascii.f3524FF;
+                    return (byte) 12;
                 }
                 if (cCharAt2 == '>') {
                     break;
@@ -449,8 +447,8 @@ public final class BidiFormatter {
                 }
             }
             this.charIndex = i;
-            this.lastChar = Typography.greater;
-            return Ascii.f3522CR;
+            this.lastChar = '>';
+            return (byte) 13;
         }
 
         private byte skipEntityForward() {
@@ -458,14 +456,14 @@ public final class BidiFormatter {
             do {
                 int i = this.charIndex;
                 if (i >= this.length) {
-                    return Ascii.f3524FF;
+                    return (byte) 12;
                 }
                 CharSequence charSequence = this.text;
                 this.charIndex = i + 1;
                 cCharAt = charSequence.charAt(i);
                 this.lastChar = cCharAt;
             } while (cCharAt != ';');
-            return Ascii.f3524FF;
+            return (byte) 12;
         }
 
         private byte skipEntityBackward() {
@@ -482,12 +480,12 @@ public final class BidiFormatter {
                 cCharAt = charSequence.charAt(i3);
                 this.lastChar = cCharAt;
                 if (cCharAt == '&') {
-                    return Ascii.f3524FF;
+                    return (byte) 12;
                 }
             } while (cCharAt != ';');
             this.charIndex = i;
             this.lastChar = ';';
-            return Ascii.f3522CR;
+            return (byte) 13;
         }
     }
 }

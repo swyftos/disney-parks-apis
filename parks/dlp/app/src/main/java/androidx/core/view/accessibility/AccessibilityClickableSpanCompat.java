@@ -5,7 +5,7 @@ import android.text.style.ClickableSpan;
 import android.view.View;
 import androidx.annotation.RestrictTo;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class AccessibilityClickableSpanCompat extends ClickableSpan {
 
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP_PREFIX})

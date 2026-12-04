@@ -25,7 +25,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public class MediaButtonReceiver extends BroadcastReceiver {
     private static final String[] ACTIONS = {"android.intent.action.MEDIA_BUTTON", MediaLibraryService.SERVICE_INTERFACE, MediaSessionService.SERVICE_INTERFACE};
@@ -62,7 +62,7 @@ public class MediaButtonReceiver extends BroadcastReceiver {
 
     @RequiresApi(31)
     protected void onForegroundServiceStartNotAllowedException(Intent intent, ForegroundServiceStartNotAllowedException foregroundServiceStartNotAllowedException) {
-        androidx.media3.common.util.Log.m226e("MediaButtonReceiver", "caught exception when trying to start a foreground service from the background: " + foregroundServiceStartNotAllowedException.getMessage());
+        androidx.media3.common.util.Log.e("MediaButtonReceiver", "caught exception when trying to start a foreground service from the background: " + foregroundServiceStartNotAllowedException.getMessage());
     }
 
     private static ComponentName getServiceComponentByAction(Context context, String str) {
@@ -83,12 +83,12 @@ public class MediaButtonReceiver extends BroadcastReceiver {
     private static final class Api31 {
         @DoNotInline
         public static boolean instanceOfForegroundServiceStartNotAllowedException(IllegalStateException illegalStateException) {
-            return MediaButtonReceiver$Api31$$ExternalSyntheticApiModelOutline1.m221m(illegalStateException);
+            return MediaButtonReceiver$Api31$$ExternalSyntheticApiModelOutline1.m(illegalStateException);
         }
 
         @DoNotInline
         public static ForegroundServiceStartNotAllowedException castToForegroundServiceStartNotAllowedException(IllegalStateException illegalStateException) {
-            return MediaButtonReceiver$Api31$$ExternalSyntheticApiModelOutline0.m220m(illegalStateException);
+            return MediaButtonReceiver$Api31$$ExternalSyntheticApiModelOutline0.m(illegalStateException);
         }
     }
 }

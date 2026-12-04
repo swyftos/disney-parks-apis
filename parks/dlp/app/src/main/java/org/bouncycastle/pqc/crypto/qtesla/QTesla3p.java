@@ -1,17 +1,17 @@
 package org.bouncycastle.pqc.crypto.qtesla;
 
-import androidx.work.Data;
-import ch.qos.logback.core.net.SyslogConstants;
-import com.facebook.imagepipeline.common.RotationOptions;
-import com.google.common.base.Ascii;
 import java.security.SecureRandom;
 import kotlinx.coroutines.internal.LockFreeTaskQueueCore;
-import okhttp3.internal.p166ws.WebSocketProtocol;
+import okhttp3.internal.http2.Http2Connection;
+import okhttp3.internal.ws.WebSocketProtocol;
 import org.bouncycastle.asn1.cmc.BodyPartID;
+import org.bouncycastle.asn1.cmp.PKIFailureInfo;
+import org.bouncycastle.asn1.eac.CertificateHolderAuthorization;
+import org.bouncycastle.bcpg.PublicKeyAlgorithmTags;
 import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.Pack;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 abstract class QTesla3p {
     private static int BPLUS1BYTES = 3;
     private static int NBLOCKS_SHAKE = 56;
@@ -37,9 +37,9 @@ abstract class QTesla3p {
                         int i11 = 3;
                         int i12 = i5;
                         while (i11 >= 0) {
-                            int iM2109at = (int) (((long) (QTesla3p.m2109at(bArr2, i5, (i8 * 4) + i11) & Integer.MAX_VALUE)) - (cdt_v[(i10 * 4) + i11] + ((long) i12)));
-                            iArr[i11] = iM2109at;
-                            i12 = iM2109at >> 31;
+                            int iAt = (int) (((long) (QTesla3p.at(bArr2, i5, (i8 * 4) + i11) & Integer.MAX_VALUE)) - (cdt_v[(i10 * 4) + i11] + ((long) i12)));
+                            iArr[i11] = iAt;
+                            i12 = iAt >> 31;
                             i11--;
                             i6 = i6;
                             i5 = 0;
@@ -48,9 +48,9 @@ abstract class QTesla3p {
                         i10++;
                         i5 = 0;
                     }
-                    int iM2109at2 = QTesla3p.m2109at(bArr2, 0, i8 * 4) >> 31;
+                    int iAt2 = QTesla3p.at(bArr2, 0, i8 * 4) >> 31;
                     long j = jArr[i9];
-                    jArr[i9] = (((long) iM2109at2) & (-j)) | (j & ((long) (~iM2109at2)));
+                    jArr[i9] = (((long) iAt2) & (-j)) | (j & ((long) (~iAt2)));
                     i8++;
                     i5 = 0;
                     i6 = i6;
@@ -161,12 +161,12 @@ abstract class QTesla3p {
         static void poly_uniform(long[] jArr, byte[] bArr, int i) {
             byte[] bArr2 = new byte[30240];
             HashUtils.customizableSecureHashAlgorithmKECCAK128Simple(bArr2, 0, 30240, (short) 0, bArr, i, 32);
-            int i2 = RotationOptions.ROTATE_180;
+            int i2 = 180;
             short s = (short) 1;
             int i3 = 0;
             int i4 = 0;
             while (i4 < 10240) {
-                if (i3 > (i2 * SyslogConstants.LOG_LOCAL5) - 16) {
+                if (i3 > (i2 * 168) - 16) {
                     HashUtils.customizableSecureHashAlgorithmKECCAK128Simple(bArr2, 0, 30240, s, bArr, i, 32);
                     i2 = 1;
                     s = (short) (s + 1);
@@ -208,7 +208,7 @@ abstract class QTesla3p {
                 int i5 = iArr2[i4];
                 for (int i6 = 0; i6 < i5; i6++) {
                     int i7 = i + i6;
-                    jArr[i7] = jArr[i7] - ((long) (sArr[i4] * iArr[((i2 + i6) + 2048) - i5]));
+                    jArr[i7] = jArr[i7] - ((long) (sArr[i4] * iArr[((i2 + i6) + PKIFailureInfo.wrongIntegrity) - i5]));
                 }
                 for (int i8 = i5; i8 < 2048; i8++) {
                     int i9 = i + i8;
@@ -225,7 +225,7 @@ abstract class QTesla3p {
                 int i5 = iArr[i4];
                 for (int i6 = 0; i6 < i5; i6++) {
                     int i7 = i + i6;
-                    jArr[i7] = jArr[i7] - ((long) (sArr[i4] * bArr[((i2 + i6) + 2048) - i5]));
+                    jArr[i7] = jArr[i7] - ((long) (sArr[i4] * bArr[((i2 + i6) + PKIFailureInfo.wrongIntegrity) - i5]));
                 }
                 for (int i8 = i5; i8 < 2048; i8++) {
                     int i9 = i + i8;
@@ -241,7 +241,7 @@ abstract class QTesla3p {
             for (int i2 = 0; i2 < 40; i2++) {
                 int i3 = iArr[i2];
                 for (int i4 = 0; i4 < i3; i4++) {
-                    jArr[i4] = jArr[i4] - ((long) (sArr[i2] * bArr[(i4 + 2048) - i3]));
+                    jArr[i4] = jArr[i4] - ((long) (sArr[i2] * bArr[(i4 + PKIFailureInfo.wrongIntegrity) - i3]));
                 }
                 for (int i5 = i3; i5 < 2048; i5++) {
                     jArr[i5] = jArr[i5] + ((long) (sArr[i2] * bArr[i5 - i3]));
@@ -261,21 +261,19 @@ abstract class QTesla3p {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX INFO: renamed from: at */
-    public static int m2109at(byte[] bArr, int i, int i2) {
+    public static int at(byte[] bArr, int i, int i2) {
         int i3 = (i * 4) + (i2 * 4);
-        return (bArr[i3 + 3] << Ascii.CAN) | (bArr[i3] & 255) | ((bArr[i3 + 1] & 255) << 8) | ((bArr[i3 + 2] & 255) << 16);
+        return (bArr[i3 + 3] << 24) | (bArr[i3] & 255) | ((bArr[i3 + 1] & 255) << 8) | ((bArr[i3 + 2] & 255) << 16);
     }
 
-    /* JADX INFO: renamed from: at */
-    private static void m2110at(byte[] bArr, int i, int i2, int i3) {
+    private static void at(byte[] bArr, int i, int i2, int i3) {
         Pack.intToLittleEndian(i3, bArr, (i * 4) + (i2 * 4));
     }
 
     private static boolean checkPolynomial(long[] jArr, int i, int i2) {
         int i3;
-        int i4 = 2048;
-        long[] jArr2 = new long[2048];
+        int i4 = PKIFailureInfo.wrongIntegrity;
+        long[] jArr2 = new long[PKIFailureInfo.wrongIntegrity];
         for (int i5 = 0; i5 < 2048; i5++) {
             jArr2[i5] = absolute((int) jArr[i + i5]);
         }
@@ -307,22 +305,22 @@ abstract class QTesla3p {
     static void decodePublicKey(int[] iArr, byte[] bArr, int i, byte[] bArr2) {
         int i2 = 0;
         for (int i3 = 0; i3 < 10240; i3 += 16) {
-            iArr[i3] = m2109at(bArr2, i2, 0) & LockFreeTaskQueueCore.MAX_CAPACITY_MASK;
-            iArr[i3 + 1] = ((m2109at(bArr2, i2, 0) >>> 30) | (m2109at(bArr2, i2, 1) << 2)) & LockFreeTaskQueueCore.MAX_CAPACITY_MASK;
-            iArr[i3 + 2] = ((m2109at(bArr2, i2, 1) >>> 28) | (m2109at(bArr2, i2, 2) << 4)) & LockFreeTaskQueueCore.MAX_CAPACITY_MASK;
-            iArr[i3 + 3] = ((m2109at(bArr2, i2, 2) >>> 26) | (m2109at(bArr2, i2, 3) << 6)) & LockFreeTaskQueueCore.MAX_CAPACITY_MASK;
-            iArr[i3 + 4] = ((m2109at(bArr2, i2, 3) >>> 24) | (m2109at(bArr2, i2, 4) << 8)) & LockFreeTaskQueueCore.MAX_CAPACITY_MASK;
-            iArr[i3 + 5] = ((m2109at(bArr2, i2, 4) >>> 22) | (m2109at(bArr2, i2, 5) << 10)) & LockFreeTaskQueueCore.MAX_CAPACITY_MASK;
-            iArr[i3 + 6] = ((m2109at(bArr2, i2, 5) >>> 20) | (m2109at(bArr2, i2, 6) << 12)) & LockFreeTaskQueueCore.MAX_CAPACITY_MASK;
-            iArr[i3 + 7] = ((m2109at(bArr2, i2, 6) >>> 18) | (m2109at(bArr2, i2, 7) << 14)) & LockFreeTaskQueueCore.MAX_CAPACITY_MASK;
-            iArr[i3 + 8] = ((m2109at(bArr2, i2, 7) >>> 16) | (m2109at(bArr2, i2, 8) << 16)) & LockFreeTaskQueueCore.MAX_CAPACITY_MASK;
-            iArr[i3 + 9] = ((m2109at(bArr2, i2, 8) >>> 14) | (m2109at(bArr2, i2, 9) << 18)) & LockFreeTaskQueueCore.MAX_CAPACITY_MASK;
-            iArr[i3 + 10] = ((m2109at(bArr2, i2, 9) >>> 12) | (m2109at(bArr2, i2, 10) << 20)) & LockFreeTaskQueueCore.MAX_CAPACITY_MASK;
-            iArr[i3 + 11] = ((m2109at(bArr2, i2, 10) >>> 10) | (m2109at(bArr2, i2, 11) << 22)) & LockFreeTaskQueueCore.MAX_CAPACITY_MASK;
-            iArr[i3 + 12] = ((m2109at(bArr2, i2, 11) >>> 8) | (m2109at(bArr2, i2, 12) << 24)) & LockFreeTaskQueueCore.MAX_CAPACITY_MASK;
-            iArr[i3 + 13] = ((m2109at(bArr2, i2, 12) >>> 6) | (m2109at(bArr2, i2, 13) << 26)) & LockFreeTaskQueueCore.MAX_CAPACITY_MASK;
-            iArr[i3 + 14] = ((m2109at(bArr2, i2, 13) >>> 4) | (m2109at(bArr2, i2, 14) << 28)) & LockFreeTaskQueueCore.MAX_CAPACITY_MASK;
-            iArr[i3 + 15] = 1073741823 & (m2109at(bArr2, i2, 14) >>> 2);
+            iArr[i3] = at(bArr2, i2, 0) & LockFreeTaskQueueCore.MAX_CAPACITY_MASK;
+            iArr[i3 + 1] = ((at(bArr2, i2, 0) >>> 30) | (at(bArr2, i2, 1) << 2)) & LockFreeTaskQueueCore.MAX_CAPACITY_MASK;
+            iArr[i3 + 2] = ((at(bArr2, i2, 1) >>> 28) | (at(bArr2, i2, 2) << 4)) & LockFreeTaskQueueCore.MAX_CAPACITY_MASK;
+            iArr[i3 + 3] = ((at(bArr2, i2, 2) >>> 26) | (at(bArr2, i2, 3) << 6)) & LockFreeTaskQueueCore.MAX_CAPACITY_MASK;
+            iArr[i3 + 4] = ((at(bArr2, i2, 3) >>> 24) | (at(bArr2, i2, 4) << 8)) & LockFreeTaskQueueCore.MAX_CAPACITY_MASK;
+            iArr[i3 + 5] = ((at(bArr2, i2, 4) >>> 22) | (at(bArr2, i2, 5) << 10)) & LockFreeTaskQueueCore.MAX_CAPACITY_MASK;
+            iArr[i3 + 6] = ((at(bArr2, i2, 5) >>> 20) | (at(bArr2, i2, 6) << 12)) & LockFreeTaskQueueCore.MAX_CAPACITY_MASK;
+            iArr[i3 + 7] = ((at(bArr2, i2, 6) >>> 18) | (at(bArr2, i2, 7) << 14)) & LockFreeTaskQueueCore.MAX_CAPACITY_MASK;
+            iArr[i3 + 8] = ((at(bArr2, i2, 7) >>> 16) | (at(bArr2, i2, 8) << 16)) & LockFreeTaskQueueCore.MAX_CAPACITY_MASK;
+            iArr[i3 + 9] = ((at(bArr2, i2, 8) >>> 14) | (at(bArr2, i2, 9) << 18)) & LockFreeTaskQueueCore.MAX_CAPACITY_MASK;
+            iArr[i3 + 10] = ((at(bArr2, i2, 9) >>> 12) | (at(bArr2, i2, 10) << 20)) & LockFreeTaskQueueCore.MAX_CAPACITY_MASK;
+            iArr[i3 + 11] = ((at(bArr2, i2, 10) >>> 10) | (at(bArr2, i2, 11) << 22)) & LockFreeTaskQueueCore.MAX_CAPACITY_MASK;
+            iArr[i3 + 12] = ((at(bArr2, i2, 11) >>> 8) | (at(bArr2, i2, 12) << 24)) & LockFreeTaskQueueCore.MAX_CAPACITY_MASK;
+            iArr[i3 + 13] = ((at(bArr2, i2, 12) >>> 6) | (at(bArr2, i2, 13) << 26)) & LockFreeTaskQueueCore.MAX_CAPACITY_MASK;
+            iArr[i3 + 14] = ((at(bArr2, i2, 13) >>> 4) | (at(bArr2, i2, 14) << 28)) & LockFreeTaskQueueCore.MAX_CAPACITY_MASK;
+            iArr[i3 + 15] = 1073741823 & (at(bArr2, i2, 14) >>> 2);
             i2 += 15;
         }
         System.arraycopy(bArr2, 38400, bArr, i, 32);
@@ -333,33 +331,33 @@ abstract class QTesla3p {
         int i3 = 0;
         int i4 = 0;
         while (i3 < 2048) {
-            int iM2109at = m2109at(bArr2, i4, i2);
-            int iM2109at2 = m2109at(bArr2, i4, 1);
-            int iM2109at3 = m2109at(bArr2, i4, 2);
-            int iM2109at4 = m2109at(bArr2, i4, 3);
-            int iM2109at5 = m2109at(bArr2, i4, 4);
-            int iM2109at6 = m2109at(bArr2, i4, 5);
-            int iM2109at7 = m2109at(bArr2, i4, 6);
-            int iM2109at8 = m2109at(bArr2, i4, 7);
-            int iM2109at9 = m2109at(bArr2, i4, 8);
-            int iM2109at10 = m2109at(bArr2, i4, 9);
-            int iM2109at11 = m2109at(bArr2, i4, 10);
-            jArr[i3] = (iM2109at << 10) >> 10;
-            jArr[i3 + 1] = (iM2109at >>> 22) | ((iM2109at2 << 20) >> 10);
-            jArr[i3 + 2] = (iM2109at2 >>> 12) | ((iM2109at3 << 30) >> 10);
-            jArr[i3 + 3] = (iM2109at3 << 8) >> 10;
-            jArr[i3 + 4] = (iM2109at3 >>> 24) | ((iM2109at4 << 18) >> 10);
-            jArr[i3 + 5] = (iM2109at4 >>> 14) | ((iM2109at5 << 28) >> 10);
-            jArr[i3 + 6] = (iM2109at5 << 6) >> 10;
-            jArr[i3 + 7] = (iM2109at5 >>> 26) | ((iM2109at6 << 16) >> 10);
-            jArr[i3 + 8] = (iM2109at6 >>> 16) | ((iM2109at7 << 26) >> 10);
-            jArr[i3 + 9] = (iM2109at7 << 4) >> 10;
-            jArr[i3 + 10] = (iM2109at7 >>> 28) | ((iM2109at8 << 14) >> 10);
-            jArr[i3 + 11] = (iM2109at8 >>> 18) | ((iM2109at9 << 24) >> 10);
-            jArr[i3 + 12] = (iM2109at9 << 2) >> 10;
-            jArr[i3 + 13] = (iM2109at9 >>> 30) | ((iM2109at10 << 12) >> 10);
-            jArr[i3 + 14] = (iM2109at10 >>> 20) | ((iM2109at11 << 22) >> 10);
-            jArr[i3 + 15] = iM2109at11 >> 10;
+            int iAt = at(bArr2, i4, i2);
+            int iAt2 = at(bArr2, i4, 1);
+            int iAt3 = at(bArr2, i4, 2);
+            int iAt4 = at(bArr2, i4, 3);
+            int iAt5 = at(bArr2, i4, 4);
+            int iAt6 = at(bArr2, i4, 5);
+            int iAt7 = at(bArr2, i4, 6);
+            int iAt8 = at(bArr2, i4, 7);
+            int iAt9 = at(bArr2, i4, 8);
+            int iAt10 = at(bArr2, i4, 9);
+            int iAt11 = at(bArr2, i4, 10);
+            jArr[i3] = (iAt << 10) >> 10;
+            jArr[i3 + 1] = (iAt >>> 22) | ((iAt2 << 20) >> 10);
+            jArr[i3 + 2] = (iAt2 >>> 12) | ((iAt3 << 30) >> 10);
+            jArr[i3 + 3] = (iAt3 << 8) >> 10;
+            jArr[i3 + 4] = (iAt3 >>> 24) | ((iAt4 << 18) >> 10);
+            jArr[i3 + 5] = (iAt4 >>> 14) | ((iAt5 << 28) >> 10);
+            jArr[i3 + 6] = (iAt5 << 6) >> 10;
+            jArr[i3 + 7] = (iAt5 >>> 26) | ((iAt6 << 16) >> 10);
+            jArr[i3 + 8] = (iAt6 >>> 16) | ((iAt7 << 26) >> 10);
+            jArr[i3 + 9] = (iAt7 << 4) >> 10;
+            jArr[i3 + 10] = (iAt7 >>> 28) | ((iAt8 << 14) >> 10);
+            jArr[i3 + 11] = (iAt8 >>> 18) | ((iAt9 << 24) >> 10);
+            jArr[i3 + 12] = (iAt9 << 2) >> 10;
+            jArr[i3 + 13] = (iAt9 >>> 30) | ((iAt10 << 12) >> 10);
+            jArr[i3 + 14] = (iAt10 >>> 20) | ((iAt11 << 22) >> 10);
+            jArr[i3 + 15] = iAt11 >> 10;
             i4 += 11;
             i3 += 16;
             i2 = 0;
@@ -368,16 +366,16 @@ abstract class QTesla3p {
     }
 
     static void encodeC(int[] iArr, short[] sArr, byte[] bArr, int i) {
-        short[] sArr2 = new short[2048];
-        byte[] bArr2 = new byte[SyslogConstants.LOG_LOCAL5];
-        HashUtils.customizableSecureHashAlgorithmKECCAK128Simple(bArr2, 0, SyslogConstants.LOG_LOCAL5, (short) 0, bArr, i, 32);
+        short[] sArr2 = new short[PKIFailureInfo.wrongIntegrity];
+        byte[] bArr2 = new byte[168];
+        HashUtils.customizableSecureHashAlgorithmKECCAK128Simple(bArr2, 0, 168, (short) 0, bArr, i, 32);
         Arrays.fill(sArr2, (short) 0);
         short s = (short) 1;
         int i2 = 0;
         int i3 = 0;
         while (i3 < 40) {
             if (i2 > 165) {
-                HashUtils.customizableSecureHashAlgorithmKECCAK128Simple(bArr2, 0, SyslogConstants.LOG_LOCAL5, s, bArr, i, 32);
+                HashUtils.customizableSecureHashAlgorithmKECCAK128Simple(bArr2, 0, 168, s, bArr, i, 32);
                 i2 = 0;
                 s = (short) (s + 1);
             }
@@ -402,8 +400,8 @@ abstract class QTesla3p {
         }
         for (int i3 = 0; i3 < 5; i3++) {
             for (int i4 = 0; i4 < 2048; i4++) {
-                int i5 = (i3 * 2048) + i4;
-                bArr[2048 + i5] = (byte) jArr2[i5];
+                int i5 = (i3 * PKIFailureInfo.wrongIntegrity) + i4;
+                bArr[PKIFailureInfo.wrongIntegrity + i5] = (byte) jArr2[i5];
             }
         }
         System.arraycopy(bArr2, i, bArr, 12288, 64);
@@ -416,36 +414,36 @@ abstract class QTesla3p {
         int i4 = 0;
         while (i3 < 9600) {
             int i5 = i4 + 1;
-            m2110at(bArr, i3, i2, (int) (jArr[i4] | (jArr[i5] << 30)));
+            at(bArr, i3, i2, (int) (jArr[i4] | (jArr[i5] << 30)));
             int i6 = i4 + 2;
-            m2110at(bArr, i3, 1, (int) ((jArr[i5] >> 2) | (jArr[i6] << 28)));
+            at(bArr, i3, 1, (int) ((jArr[i5] >> 2) | (jArr[i6] << 28)));
             int i7 = i4 + 3;
-            m2110at(bArr, i3, 2, (int) ((jArr[i6] >> 4) | (jArr[i7] << 26)));
+            at(bArr, i3, 2, (int) ((jArr[i6] >> 4) | (jArr[i7] << 26)));
             int i8 = i4 + 4;
-            m2110at(bArr, i3, 3, (int) ((jArr[i7] >> 6) | (jArr[i8] << 24)));
+            at(bArr, i3, 3, (int) ((jArr[i7] >> 6) | (jArr[i8] << 24)));
             int i9 = i4 + 5;
-            m2110at(bArr, i3, 4, (int) ((jArr[i8] >> 8) | (jArr[i9] << 22)));
+            at(bArr, i3, 4, (int) ((jArr[i8] >> 8) | (jArr[i9] << 22)));
             int i10 = i4 + 6;
-            m2110at(bArr, i3, 5, (int) ((jArr[i9] >> 10) | (jArr[i10] << 20)));
+            at(bArr, i3, 5, (int) ((jArr[i9] >> 10) | (jArr[i10] << 20)));
             int i11 = i4 + 7;
-            m2110at(bArr, i3, 6, (int) ((jArr[i10] >> 12) | (jArr[i11] << 18)));
+            at(bArr, i3, 6, (int) ((jArr[i10] >> 12) | (jArr[i11] << 18)));
             int i12 = i4 + 8;
-            m2110at(bArr, i3, 7, (int) ((jArr[i11] >> 14) | (jArr[i12] << 16)));
+            at(bArr, i3, 7, (int) ((jArr[i11] >> 14) | (jArr[i12] << 16)));
             long j = jArr[i12] >> 16;
             int i13 = i4 + 9;
-            m2110at(bArr, i3, 8, (int) (j | (jArr[i13] << 14)));
+            at(bArr, i3, 8, (int) (j | (jArr[i13] << 14)));
             int i14 = i4 + 10;
-            m2110at(bArr, i3, 9, (int) ((jArr[i13] >> 18) | (jArr[i14] << 12)));
+            at(bArr, i3, 9, (int) ((jArr[i13] >> 18) | (jArr[i14] << 12)));
             long j2 = jArr[i14] >> 20;
             int i15 = i4 + 11;
-            m2110at(bArr, i3, 10, (int) (j2 | (jArr[i15] << 10)));
+            at(bArr, i3, 10, (int) (j2 | (jArr[i15] << 10)));
             int i16 = i4 + 12;
-            m2110at(bArr, i3, 11, (int) ((jArr[i15] >> 22) | (jArr[i16] << 8)));
+            at(bArr, i3, 11, (int) ((jArr[i15] >> 22) | (jArr[i16] << 8)));
             int i17 = i4 + 13;
-            m2110at(bArr, i3, 12, (int) ((jArr[i16] >> 24) | (jArr[i17] << 6)));
+            at(bArr, i3, 12, (int) ((jArr[i16] >> 24) | (jArr[i17] << 6)));
             int i18 = i4 + 14;
-            m2110at(bArr, i3, 13, (int) ((jArr[i17] >> 26) | (jArr[i18] << 4)));
-            m2110at(bArr, i3, 14, (int) ((jArr[i18] >> 28) | (jArr[i4 + 15] << 2)));
+            at(bArr, i3, 13, (int) ((jArr[i17] >> 26) | (jArr[i18] << 4)));
+            at(bArr, i3, 14, (int) ((jArr[i18] >> 28) | (jArr[i4 + 15] << 2)));
             i4 += 16;
             i3 += 15;
             i2 = 0;
@@ -459,29 +457,29 @@ abstract class QTesla3p {
         int i5 = 0;
         while (i4 < 1408) {
             int i6 = i5 + 1;
-            m2110at(bArr, i4, i3, (int) ((jArr[i5] & 4194303) | (jArr[i6] << 22)));
+            at(bArr, i4, i3, (int) ((jArr[i5] & 4194303) | (jArr[i6] << 22)));
             int i7 = i5 + 2;
-            m2110at(bArr, i4, 1, (int) (((jArr[i6] >>> 10) & 4095) | (jArr[i7] << 12)));
+            at(bArr, i4, 1, (int) (((jArr[i6] >>> 10) & 4095) | (jArr[i7] << 12)));
             int i8 = i5 + 4;
-            m2110at(bArr, i4, 2, (int) (((jArr[i7] >>> 20) & 3) | ((jArr[i5 + 3] & 4194303) << 2) | (jArr[i8] << 24)));
+            at(bArr, i4, 2, (int) (((jArr[i7] >>> 20) & 3) | ((jArr[i5 + 3] & 4194303) << 2) | (jArr[i8] << 24)));
             int i9 = i5 + 5;
-            m2110at(bArr, i4, 3, (int) (((jArr[i8] >>> 8) & 16383) | (jArr[i9] << 14)));
+            at(bArr, i4, 3, (int) (((jArr[i8] >>> 8) & 16383) | (jArr[i9] << 14)));
             int i10 = i5 + 7;
-            m2110at(bArr, i4, 4, (int) (((jArr[i9] >>> 18) & 15) | ((jArr[i5 + 6] & 4194303) << 4) | (jArr[i10] << 26)));
+            at(bArr, i4, 4, (int) (((jArr[i9] >>> 18) & 15) | ((jArr[i5 + 6] & 4194303) << 4) | (jArr[i10] << 26)));
             int i11 = i5 + 8;
-            m2110at(bArr, i4, 5, (int) (((jArr[i10] >>> 6) & WebSocketProtocol.PAYLOAD_SHORT_MAX) | (jArr[i11] << 16)));
+            at(bArr, i4, 5, (int) (((jArr[i10] >>> 6) & WebSocketProtocol.PAYLOAD_SHORT_MAX) | (jArr[i11] << 16)));
             long j = ((jArr[i11] >>> 16) & 63) | ((jArr[i5 + 9] & 4194303) << 6);
             int i12 = i5 + 10;
-            m2110at(bArr, i4, 6, (int) (j | (jArr[i12] << 28)));
+            at(bArr, i4, 6, (int) (j | (jArr[i12] << 28)));
             int i13 = i5 + 11;
-            m2110at(bArr, i4, 7, (int) (((jArr[i12] >>> 4) & 262143) | (jArr[i13] << 18)));
+            at(bArr, i4, 7, (int) (((jArr[i12] >>> 4) & 262143) | (jArr[i13] << 18)));
             long j2 = ((jArr[i13] >>> 14) & 255) | ((4194303 & jArr[i5 + 12]) << 8);
             int i14 = i5 + 13;
-            m2110at(bArr, i4, 8, (int) (j2 | (jArr[i14] << 30)));
+            at(bArr, i4, 8, (int) (j2 | (jArr[i14] << 30)));
             long j3 = (jArr[i14] >>> 2) & 1048575;
             int i15 = i5 + 14;
-            m2110at(bArr, i4, 9, (int) (j3 | (jArr[i15] << 20)));
-            m2110at(bArr, i4, 10, (int) (((jArr[i15] >>> 12) & 1023) | (jArr[i5 + 15] << 10)));
+            at(bArr, i4, 9, (int) (j3 | (jArr[i15] << 20)));
+            at(bArr, i4, 10, (int) (((jArr[i15] >>> 12) & 1023) | (jArr[i5 + 15] << 10)));
             i5 += 16;
             i4 += 11;
             i3 = 0;
@@ -493,18 +491,18 @@ abstract class QTesla3p {
         int i;
         byte[] bArr3 = new byte[32];
         byte[] bArr4 = new byte[256];
-        long[] jArr = new long[2048];
-        long[] jArr2 = new long[Data.MAX_DATA_BYTES];
-        long[] jArr3 = new long[Data.MAX_DATA_BYTES];
-        long[] jArr4 = new long[Data.MAX_DATA_BYTES];
-        long[] jArr5 = new long[2048];
+        long[] jArr = new long[PKIFailureInfo.wrongIntegrity];
+        long[] jArr2 = new long[10240];
+        long[] jArr3 = new long[10240];
+        long[] jArr4 = new long[10240];
+        long[] jArr5 = new long[PKIFailureInfo.wrongIntegrity];
         secureRandom.nextBytes(bArr3);
         HashUtils.secureHashAlgorithmKECCAK256(bArr4, 0, 256, bArr3, 0, 32);
         int i2 = 0;
         for (int i3 = 0; i3 < 5; i3++) {
             do {
                 i2++;
-                i = i3 * 2048;
+                i = i3 * PKIFailureInfo.wrongIntegrity;
                 Gaussian.sample_gauss_poly(i2, bArr4, i3 * 32, jArr2, i);
             } while (checkPolynomial(jArr2, i, 901));
         }
@@ -512,19 +510,19 @@ abstract class QTesla3p {
             i2++;
             Gaussian.sample_gauss_poly(i2, bArr4, 160, jArr, 0);
         } while (checkPolynomial(jArr, 0, 901));
-        QTesla3PPolynomial.poly_uniform(jArr3, bArr4, 192);
+        QTesla3PPolynomial.poly_uniform(jArr3, bArr4, CertificateHolderAuthorization.CVCA);
         QTesla3PPolynomial.poly_ntt(jArr5, jArr);
         int i4 = 0;
         while (i4 < 5) {
-            int i5 = i4 * 2048;
+            int i5 = i4 * PKIFailureInfo.wrongIntegrity;
             QTesla3PPolynomial.poly_mul(jArr4, i5, jArr3, i5, jArr5);
             QTesla3PPolynomial.poly_add_correct(jArr4, i5, jArr4, i5, jArr2, i5);
             i4++;
             jArr4 = jArr4;
             jArr3 = jArr3;
         }
-        encodePublicKey(bArr, jArr4, bArr4, 192);
-        encodePrivateKey(bArr2, jArr, jArr2, bArr4, 192, bArr);
+        encodePublicKey(bArr, jArr4, bArr4, CertificateHolderAuthorization.CVCA);
+        encodePrivateKey(bArr2, jArr, jArr2, bArr4, CertificateHolderAuthorization.CVCA, bArr);
         return 0;
     }
 
@@ -544,86 +542,87 @@ abstract class QTesla3p {
         byte[] bArr7 = new byte[144];
         int[] iArr2 = new int[40];
         short[] sArr2 = new short[40];
-        long[] jArr5 = new long[2048];
-        long[] jArr6 = new long[Data.MAX_DATA_BYTES];
-        long[] jArr7 = new long[Data.MAX_DATA_BYTES];
-        long[] jArr8 = new long[Data.MAX_DATA_BYTES];
+        long[] jArr5 = new long[PKIFailureInfo.wrongIntegrity];
+        long[] jArr6 = new long[PKIFailureInfo.wrongIntegrity];
+        long[] jArr7 = new long[PKIFailureInfo.wrongIntegrity];
+        long[] jArr8 = new long[PKIFailureInfo.wrongIntegrity];
+        long[] jArr9 = new long[10240];
         System.arraycopy(bArr4, 12320, bArr7, 0, 32);
         byte[] bArr8 = new byte[32];
         secureRandom.nextBytes(bArr8);
         System.arraycopy(bArr8, 0, bArr7, 32, 32);
-        long[] jArr9 = jArr8;
-        long[] jArr10 = jArr6;
-        long[] jArr11 = new long[2048];
-        long[] jArr12 = new long[2048];
-        long[] jArr13 = new long[2048];
+        long[] jArr10 = new long[10240];
+        long[] jArr11 = new long[10240];
+        long[] jArr12 = jArr7;
+        long[] jArr13 = jArr8;
+        long[] jArr14 = jArr6;
         HashUtils.secureHashAlgorithmKECCAK256(bArr7, 64, 40, bArr2, 0, i2);
-        HashUtils.secureHashAlgorithmKECCAK256(bArr6, 0, 32, bArr7, 0, 104);
-        System.arraycopy(bArr4, 12352, bArr7, 104, 40);
-        QTesla3PPolynomial.poly_uniform(jArr9, bArr4, 12288);
+        HashUtils.secureHashAlgorithmKECCAK256(bArr6, 0, 32, bArr7, 0, PublicKeyAlgorithmTags.EXPERIMENTAL_5);
+        System.arraycopy(bArr4, 12352, bArr7, PublicKeyAlgorithmTags.EXPERIMENTAL_5, 40);
+        QTesla3PPolynomial.poly_uniform(jArr10, bArr4, 12288);
         int i6 = 0;
         boolean zTest_correctness = false;
         while (true) {
             i6++;
             sample_y(jArr5, bArr6, 0, i6);
-            QTesla3PPolynomial.poly_ntt(jArr13, jArr5);
+            QTesla3PPolynomial.poly_ntt(jArr14, jArr5);
             int i7 = 0;
             while (true) {
                 i3 = 5;
                 if (i7 >= 5) {
                     break;
                 }
-                int i8 = i7 * 2048;
-                QTesla3PPolynomial.poly_mul(jArr10, i8, jArr9, i8, jArr13);
+                int i8 = i7 * PKIFailureInfo.wrongIntegrity;
+                QTesla3PPolynomial.poly_mul(jArr11, i8, jArr10, i8, jArr14);
                 i7++;
             }
             int i9 = 0;
-            hashFunction(bArr5, 0, jArr10, bArr7, 64);
+            hashFunction(bArr5, 0, jArr11, bArr7, 64);
             encodeC(iArr2, sArr2, bArr5, 0);
-            jArr11 = jArr11;
-            QTesla3PPolynomial.sparse_mul8(jArr11, bArr4, iArr2, sArr2);
-            long[] jArr14 = jArr12;
-            QTesla3PPolynomial.poly_add(jArr14, jArr5, jArr11);
-            if (testRejection(jArr14)) {
-                jArr12 = jArr14;
+            jArr12 = jArr12;
+            QTesla3PPolynomial.sparse_mul8(jArr12, bArr4, iArr2, sArr2);
+            long[] jArr15 = jArr13;
+            QTesla3PPolynomial.poly_add(jArr15, jArr5, jArr12);
+            if (testRejection(jArr15)) {
+                jArr13 = jArr15;
             } else {
                 while (true) {
                     if (i9 >= i3) {
-                        jArr = jArr9;
+                        jArr = jArr10;
                         jArr2 = jArr5;
                         sArr = sArr2;
                         iArr = iArr2;
                         i4 = i6;
-                        jArr3 = jArr14;
+                        jArr3 = jArr15;
                         i5 = 0;
-                        jArr4 = jArr13;
+                        jArr4 = jArr14;
                         break;
                     }
-                    int i10 = i9 * 2048;
+                    int i10 = i9 * PKIFailureInfo.wrongIntegrity;
                     i9++;
-                    long[] jArr15 = jArr10;
-                    jArr = jArr9;
+                    long[] jArr16 = jArr11;
+                    jArr = jArr10;
                     i5 = 0;
                     i4 = i6;
-                    jArr3 = jArr14;
-                    jArr4 = jArr13;
+                    jArr3 = jArr15;
+                    jArr4 = jArr14;
                     jArr2 = jArr5;
                     sArr = sArr2;
                     iArr = iArr2;
-                    QTesla3PPolynomial.sparse_mul8(jArr7, i10, bArr3, i9 * 2048, iArr2, sArr);
-                    QTesla3PPolynomial.poly_sub(jArr15, i10, jArr15, i10, jArr7, i10);
-                    jArr10 = jArr15;
-                    zTest_correctness = test_correctness(jArr10, i10);
+                    QTesla3PPolynomial.sparse_mul8(jArr9, i10, bArr3, i9 * PKIFailureInfo.wrongIntegrity, iArr2, sArr);
+                    QTesla3PPolynomial.poly_sub(jArr16, i10, jArr16, i10, jArr9, i10);
+                    jArr11 = jArr16;
+                    zTest_correctness = test_correctness(jArr11, i10);
                     if (zTest_correctness) {
                         break;
                     }
                     sArr2 = sArr;
-                    jArr13 = jArr4;
-                    jArr9 = jArr;
+                    jArr14 = jArr4;
+                    jArr10 = jArr;
                     jArr5 = jArr2;
                     iArr2 = iArr;
                     i3 = 5;
-                    jArr14 = jArr3;
+                    jArr15 = jArr3;
                     i6 = i4;
                 }
                 if (!zTest_correctness) {
@@ -631,10 +630,10 @@ abstract class QTesla3p {
                     return i5;
                 }
                 bArr4 = bArr3;
-                jArr12 = jArr3;
+                jArr13 = jArr3;
                 sArr2 = sArr;
-                jArr13 = jArr4;
-                jArr9 = jArr;
+                jArr14 = jArr4;
+                jArr10 = jArr;
                 jArr5 = jArr2;
                 iArr2 = iArr;
                 i6 = i4;
@@ -645,7 +644,7 @@ abstract class QTesla3p {
     private static void hashFunction(byte[] bArr, int i, long[] jArr, byte[] bArr2, int i2) {
         byte[] bArr3 = new byte[10320];
         for (int i3 = 0; i3 < 5; i3++) {
-            int i4 = i3 * 2048;
+            int i4 = i3 * PKIFailureInfo.wrongIntegrity;
             int i5 = 0;
             while (i5 < 2048) {
                 int i6 = (int) jArr[i4];
@@ -653,12 +652,12 @@ abstract class QTesla3p {
                 int i8 = (i6 & (~i7)) | ((i6 - 856145921) & i7);
                 int i9 = 16777215 & i8;
                 int i10 = (8388608 - i9) >> 31;
-                bArr3[i4] = (byte) ((i8 - ((i9 & (~i10)) | ((i9 - 16777216) & i10))) >> 24);
+                bArr3[i4] = (byte) ((i8 - ((i9 & (~i10)) | ((i9 - Http2Connection.OKHTTP_CLIENT_WINDOW_SIZE) & i10))) >> 24);
                 i5++;
                 i4++;
             }
         }
-        System.arraycopy(bArr2, i2, bArr3, Data.MAX_DATA_BYTES, 80);
+        System.arraycopy(bArr2, i2, bArr3, 10240, 80);
         HashUtils.secureHashAlgorithmKECCAK256(bArr, i, 32, bArr3, 0, 10320);
     }
 
@@ -680,9 +679,9 @@ abstract class QTesla3p {
 
     static void sample_y(long[] jArr, byte[] bArr, int i, int i2) {
         int i3 = BPLUS1BYTES;
-        byte[] bArr2 = new byte[(i3 * 2048) + 1];
+        byte[] bArr2 = new byte[(i3 * PKIFailureInfo.wrongIntegrity) + 1];
         short s = (short) (i2 << 8);
-        int i4 = i3 * 2048;
+        int i4 = i3 * PKIFailureInfo.wrongIntegrity;
         HashUtils.customizableSecureHashAlgorithmKECCAK256Simple(bArr2, 0, i4, s, bArr, i, 32);
         short s2 = (short) (s + 1);
         int i5 = 0;
@@ -744,12 +743,12 @@ abstract class QTesla3p {
         byte[] bArr7 = new byte[80];
         int[] iArr = new int[40];
         short[] sArr = new short[40];
-        int[] iArr2 = new int[Data.MAX_DATA_BYTES];
-        long[] jArr = new long[Data.MAX_DATA_BYTES];
-        long[] jArr2 = new long[Data.MAX_DATA_BYTES];
-        long[] jArr3 = new long[Data.MAX_DATA_BYTES];
-        long[] jArr4 = new long[2048];
-        long[] jArr5 = new long[2048];
+        int[] iArr2 = new int[10240];
+        long[] jArr = new long[10240];
+        long[] jArr2 = new long[10240];
+        long[] jArr3 = new long[10240];
+        long[] jArr4 = new long[PKIFailureInfo.wrongIntegrity];
+        long[] jArr5 = new long[PKIFailureInfo.wrongIntegrity];
         if (i2 != 5664) {
             return -1;
         }
@@ -766,7 +765,7 @@ abstract class QTesla3p {
         QTesla3PPolynomial.poly_ntt(jArr5, jArr4);
         int i4 = 0;
         while (i4 < 5) {
-            int i5 = i4 * 2048;
+            int i5 = i4 * PKIFailureInfo.wrongIntegrity;
             int[] iArr3 = iArr;
             int[] iArr4 = iArr;
             long[] jArr6 = jArr2;

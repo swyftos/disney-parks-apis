@@ -8,7 +8,7 @@ import android.os.Message;
 import android.os.SystemClock;
 import android.util.Pair;
 import androidx.annotation.Nullable;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.Consumer;
 import androidx.media3.common.util.CopyOnWriteMultiset;
@@ -28,7 +28,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class DefaultDrmSession implements DrmSession {
     private final MediaDrmCallback callback;
     private CryptoConfig cryptoConfig;
@@ -189,7 +189,7 @@ class DefaultDrmSession implements DrmSession {
     public void acquire(DrmSessionEventListener.EventDispatcher eventDispatcher) {
         verifyPlaybackThread();
         if (this.referenceCount < 0) {
-            Log.m226e("DefaultDrmSession", "Session reference count less than zero: " + this.referenceCount);
+            Log.e("DefaultDrmSession", "Session reference count less than zero: " + this.referenceCount);
             this.referenceCount = 0;
         }
         if (eventDispatcher != null) {
@@ -217,7 +217,7 @@ class DefaultDrmSession implements DrmSession {
         verifyPlaybackThread();
         int i = this.referenceCount;
         if (i <= 0) {
-            Log.m226e("DefaultDrmSession", "release() called on a session that's already fully released.");
+            Log.e("DefaultDrmSession", "release() called on a session that's already fully released.");
             return;
         }
         int i2 = i - 1;
@@ -342,7 +342,7 @@ class DefaultDrmSession implements DrmSession {
                     return;
                 }
             }
-            Log.m224d("DefaultDrmSession", "Offline license has expired or will expire soon. Remaining seconds: " + licenseDurationRemainingSec);
+            Log.d("DefaultDrmSession", "Offline license has expired or will expire soon. Remaining seconds: " + licenseDurationRemainingSec);
             postKeyRequest(bArr, 2, z);
         }
     }
@@ -358,7 +358,7 @@ class DefaultDrmSession implements DrmSession {
     }
 
     private long getLicenseDurationRemainingSec() {
-        if (!C0740C.WIDEVINE_UUID.equals(this.uuid)) {
+        if (!C.WIDEVINE_UUID.equals(this.uuid)) {
             return Long.MAX_VALUE;
         }
         Pair pair = (Pair) Assertions.checkNotNull(WidevineUtil.getLicenseDurationRemainingSec(this));
@@ -429,7 +429,7 @@ class DefaultDrmSession implements DrmSession {
 
     private void onError(final Throwable th, int i) {
         this.lastException = new DrmSession.DrmSessionException(th, DrmUtil.getErrorCodeForMediaDrmException(th, i));
-        Log.m227e("DefaultDrmSession", "DRM session error", th);
+        Log.e("DefaultDrmSession", "DRM session error", th);
         if (th instanceof Exception) {
             dispatchEvent(new Consumer() { // from class: androidx.media3.exoplayer.drm.DefaultDrmSession$$ExternalSyntheticLambda3
                 @Override // androidx.media3.common.util.Consumer
@@ -468,7 +468,7 @@ class DefaultDrmSession implements DrmSession {
 
     private void verifyPlaybackThread() {
         if (Thread.currentThread() != this.playbackLooper.getThread()) {
-            Log.m231w("DefaultDrmSession", "DefaultDrmSession accessed on the wrong thread.\nCurrent thread: " + Thread.currentThread().getName() + "\nExpected thread: " + this.playbackLooper.getThread().getName(), new IllegalStateException());
+            Log.w("DefaultDrmSession", "DefaultDrmSession accessed on the wrong thread.\nCurrent thread: " + Thread.currentThread().getName() + "\nExpected thread: " + this.playbackLooper.getThread().getName(), new IllegalStateException());
         }
     }
 
@@ -525,7 +525,7 @@ class DefaultDrmSession implements DrmSession {
                     return;
                 }
             } catch (Exception e2) {
-                Log.m231w("DefaultDrmSession", "Key/provisioning request produced an unexpected exception. Not retrying.", e2);
+                Log.w("DefaultDrmSession", "Key/provisioning request produced an unexpected exception. Not retrying.", e2);
                 objExecuteProvisionRequest = e2;
             }
             DefaultDrmSession.this.loadErrorHandlingPolicy.onLoadTaskConcluded(requestTask.taskId);
@@ -559,7 +559,7 @@ class DefaultDrmSession implements DrmSession {
                 unexpectedDrmSessionException = new UnexpectedDrmSessionException(mediaDrmCallbackException.getCause());
             }
             long retryDelayMsFor = DefaultDrmSession.this.loadErrorHandlingPolicy.getRetryDelayMsFor(new LoadErrorHandlingPolicy.LoadErrorInfo(loadEventInfo, mediaLoadData, unexpectedDrmSessionException, requestTask.errorCount));
-            if (retryDelayMsFor == C0740C.TIME_UNSET) {
+            if (retryDelayMsFor == C.TIME_UNSET) {
                 return false;
             }
             synchronized (this) {

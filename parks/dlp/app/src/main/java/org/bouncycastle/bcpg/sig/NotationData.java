@@ -4,7 +4,7 @@ import java.io.ByteArrayOutputStream;
 import org.bouncycastle.bcpg.SignatureSubpacket;
 import org.bouncycastle.util.Strings;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class NotationData extends SignatureSubpacket {
     public static final int HEADER_FLAG_LENGTH = 4;
     public static final int HEADER_NAME_LENGTH = 2;

@@ -10,7 +10,7 @@ import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "RecordConsentByConsentResultResponseCreator")
 public final class zag extends AbstractSafeParcelable implements Result {
     public static final Parcelable.Creator<zag> CREATOR = new zah();
@@ -18,7 +18,7 @@ public final class zag extends AbstractSafeParcelable implements Result {
     private final String zab;
 
     @SafeParcelable.Constructor
-    public zag(@SafeParcelable.Param(m1452id = 1) List list, @Nullable @SafeParcelable.Param(m1452id = 2) String str) {
+    public zag(@SafeParcelable.Param(id = 1) List list, @Nullable @SafeParcelable.Param(id = 2) String str) {
         this.zaa = list;
         this.zab = str;
     }

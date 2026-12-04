@@ -3,9 +3,6 @@ package expo.modules.kotlin.modules;
 import android.app.Activity;
 import android.content.Intent;
 import android.view.View;
-import androidx.exifinterface.media.ExifInterface;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
-import com.urbanairship.actions.RateAppAction;
 import expo.modules.kotlin.AppContext;
 import expo.modules.kotlin.activityresult.AppContextActivityResultCaller;
 import expo.modules.kotlin.classcomponent.ClassComponentBuilder;
@@ -48,8 +45,8 @@ import kotlin.reflect.KType;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000¤\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0010%\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0017\u0018\u00002\u00020\u0001B\u001f\u0012\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0006\u00105\u001a\u000206J\u000e\u00107\u001a\u00020$2\u0006\u0010\f\u001a\u00020\rJ\u0010\u00108\u001a\u00020$2\u0006\u00109\u001a\u00020\u0015H\u0001JE\u0010:\u001a\u00020$\"\n\b\u0000\u0010;\u0018\u0001*\u00020<2\f\u0010=\u001a\b\u0012\u0004\u0012\u0002H;0>2\u001d\u0010?\u001a\u0019\u0012\n\u0012\b\u0012\u0004\u0012\u0002H;0A\u0012\u0004\u0012\u00020$0@¢\u0006\u0002\b&H\u0086\bø\u0001\u0000J\u001c\u0010B\u001a\u00020$2\u000e\b\u0004\u0010?\u001a\b\u0012\u0004\u0012\u00020$0CH\u0086\bø\u0001\u0000J4\u0010D\u001a\u00020$2'\u0010?\u001a#\b\u0001\u0012\u0004\u0012\u00020\"\u0012\n\u0012\b\u0012\u0004\u0012\u00020$0#\u0012\u0006\u0012\u0004\u0018\u00010%0!¢\u0006\u0002\b&¢\u0006\u0002\u0010+J\u001c\u0010E\u001a\u00020$2\u000e\b\u0004\u0010?\u001a\b\u0012\u0004\u0012\u00020$0CH\u0086\bø\u0001\u0000J\u001c\u0010F\u001a\u00020$2\u000e\b\u0004\u0010?\u001a\b\u0012\u0004\u0012\u00020$0CH\u0086\bø\u0001\u0000J\u001c\u0010G\u001a\u00020$2\u000e\b\u0004\u0010?\u001a\b\u0012\u0004\u0012\u00020$0CH\u0086\bø\u0001\u0000J\u001c\u0010H\u001a\u00020$2\u000e\b\u0004\u0010?\u001a\b\u0012\u0004\u0012\u00020$0CH\u0086\bø\u0001\u0000J\u001c\u0010I\u001a\u00020$2\u000e\b\u0004\u0010?\u001a\b\u0012\u0004\u0012\u00020$0CH\u0086\bø\u0001\u0000J\"\u0010J\u001a\u00020$2\u0014\b\u0004\u0010?\u001a\u000e\u0012\u0004\u0012\u00020K\u0012\u0004\u0012\u00020$0@H\u0086\bø\u0001\u0000J(\u0010L\u001a\u00020$2\u001a\b\u0004\u0010?\u001a\u0014\u0012\u0004\u0012\u00020M\u0012\u0004\u0012\u00020N\u0012\u0004\u0012\u00020$0!H\u0086\bø\u0001\u0000J5\u0010O\u001a\u00020$2\u0006\u0010\f\u001a\u00020\r2\u001f\b\u0002\u0010?\u001a\u0019\u0012\n\u0012\b\u0012\u0004\u0012\u00020$0P\u0012\u0004\u0012\u00020$0@¢\u0006\u0002\b&H\u0086\bø\u0001\u0000JQ\u0010O\u001a\u00020$\"\n\b\u0000\u0010Q\u0018\u0001*\u00020R2\u0006\u0010\f\u001a\u00020\r2\u000e\b\u0002\u0010S\u001a\b\u0012\u0004\u0012\u0002HQ0>2\u001f\b\u0002\u0010?\u001a\u0019\u0012\n\u0012\b\u0012\u0004\u0012\u0002HQ0P\u0012\u0004\u0012\u00020$0@¢\u0006\u0002\b&H\u0086\bø\u0001\u0000JI\u0010O\u001a\u00020$\"\n\b\u0000\u0010Q\u0018\u0001*\u00020R2\u000e\b\u0002\u0010S\u001a\b\u0012\u0004\u0012\u0002HQ0>2\u001f\b\u0002\u0010?\u001a\u0019\u0012\n\u0012\b\u0012\u0004\u0012\u0002HQ0P\u0012\u0004\u0012\u00020$0@¢\u0006\u0002\b&H\u0086\bø\u0001\u0000R\u001e\u0010\u0002\u001a\u0004\u0018\u00010\u00038\u0000X\u0081\u0004¢\u0006\u000e\n\u0000\u0012\u0004\b\b\u0010\t\u001a\u0004\b\n\u0010\u000bR&\u0010\f\u001a\u0004\u0018\u00010\r8\u0000@\u0000X\u0081\u000e¢\u0006\u0014\n\u0000\u0012\u0004\b\u000e\u0010\t\u001a\u0004\b\u000f\u0010\u0010\"\u0004\b\u0011\u0010\u0012R0\u0010\u0013\u001a\u000e\u0012\u0004\u0012\u00020\r\u0012\u0004\u0012\u00020\u00150\u00148\u0000@\u0000X\u0081\u000e¢\u0006\u0014\n\u0000\u0012\u0004\b\u0016\u0010\t\u001a\u0004\b\u0017\u0010\u0018\"\u0004\b\u0019\u0010\u001aR(\u0010\u001b\u001a\u000e\u0012\u0004\u0012\u00020\u001c\u0012\u0004\u0012\u00020\u001d0\u00148\u0000X\u0081\u0004¢\u0006\u000e\n\u0000\u0012\u0004\b\u001e\u0010\t\u001a\u0004\b\u001f\u0010\u0018RI\u0010 \u001a%\b\u0001\u0012\u0004\u0012\u00020\"\u0012\n\u0012\b\u0012\u0004\u0012\u00020$0#\u0012\u0006\u0012\u0004\u0018\u00010%\u0018\u00010!¢\u0006\u0002\b&8\u0000@\u0000X\u0081\u000e¢\u0006\u0016\n\u0002\u0010,\u0012\u0004\b'\u0010\t\u001a\u0004\b(\u0010)\"\u0004\b*\u0010+R*\u0010-\u001a\b\u0012\u0004\u0012\u00020/0.8\u0000@\u0000X\u0081\u000e¢\u0006\u0014\n\u0000\u0012\u0004\b0\u0010\t\u001a\u0004\b1\u00102\"\u0004\b3\u00104\u0082\u0002\u0007\n\u0005\b\u009920\u0001¨\u0006T"}, m1836d2 = {"Lexpo/modules/kotlin/modules/InternalModuleDefinitionBuilder;", "Lexpo/modules/kotlin/objects/ObjectDefinitionBuilder;", "module", "Lexpo/modules/kotlin/modules/Module;", "converters", "Lexpo/modules/kotlin/types/TypeConverterProvider;", "<init>", "(Lexpo/modules/kotlin/modules/Module;Lexpo/modules/kotlin/types/TypeConverterProvider;)V", "getModule$annotations", "()V", "getModule", "()Lexpo/modules/kotlin/modules/Module;", "name", "", "getName$annotations", "getName", "()Ljava/lang/String;", "setName", "(Ljava/lang/String;)V", "viewManagerDefinitions", "", "Lexpo/modules/kotlin/views/ViewManagerDefinition;", "getViewManagerDefinitions$annotations", "getViewManagerDefinitions", "()Ljava/util/Map;", "setViewManagerDefinitions", "(Ljava/util/Map;)V", "eventListeners", "Lexpo/modules/kotlin/events/EventName;", "Lexpo/modules/kotlin/events/EventListener;", "getEventListeners$annotations", "getEventListeners", "registerContracts", "Lkotlin/Function2;", "Lexpo/modules/kotlin/activityresult/AppContextActivityResultCaller;", "Lkotlin/coroutines/Continuation;", "", "", "Lkotlin/ExtensionFunctionType;", "getRegisterContracts$annotations", "getRegisterContracts", "()Lkotlin/jvm/functions/Function2;", "setRegisterContracts", "(Lkotlin/jvm/functions/Function2;)V", "Lkotlin/jvm/functions/Function2;", "classData", "", "Lexpo/modules/kotlin/classcomponent/ClassDefinitionData;", "getClassData$annotations", "getClassData", "()Ljava/util/List;", "setClassData", "(Ljava/util/List;)V", "buildModule", "Lexpo/modules/kotlin/modules/ModuleDefinitionData;", "Name", "registerViewDefinition", "definition", "View", ExifInterface.GPS_DIRECTION_TRUE, "Landroid/view/View;", "viewClass", "Lkotlin/reflect/KClass;", RateAppAction.BODY_KEY, "Lkotlin/Function1;", "Lexpo/modules/kotlin/views/ViewDefinitionBuilder;", "OnCreate", "Lkotlin/Function0;", "RegisterActivityContracts", "OnDestroy", "OnActivityEntersForeground", "OnActivityEntersBackground", "OnUserLeavesActivity", "OnActivityDestroys", "OnNewIntent", "Landroid/content/Intent;", "OnActivityResult", "Landroid/app/Activity;", "Lexpo/modules/kotlin/events/OnActivityResultPayload;", "Class", "Lexpo/modules/kotlin/classcomponent/ClassComponentBuilder;", "SharedObjectType", "Lexpo/modules/kotlin/sharedobjects/SharedObject;", "sharedObjectClass", "expo-modules-core_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u0000¤\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0010%\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0017\u0018\u00002\u00020\u0001B\u001f\u0012\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0006\u00105\u001a\u000206J\u000e\u00107\u001a\u00020$2\u0006\u0010\f\u001a\u00020\rJ\u0010\u00108\u001a\u00020$2\u0006\u00109\u001a\u00020\u0015H\u0001JE\u0010:\u001a\u00020$\"\n\b\u0000\u0010;\u0018\u0001*\u00020<2\f\u0010=\u001a\b\u0012\u0004\u0012\u0002H;0>2\u001d\u0010?\u001a\u0019\u0012\n\u0012\b\u0012\u0004\u0012\u0002H;0A\u0012\u0004\u0012\u00020$0@¢\u0006\u0002\b&H\u0086\bø\u0001\u0000J\u001c\u0010B\u001a\u00020$2\u000e\b\u0004\u0010?\u001a\b\u0012\u0004\u0012\u00020$0CH\u0086\bø\u0001\u0000J4\u0010D\u001a\u00020$2'\u0010?\u001a#\b\u0001\u0012\u0004\u0012\u00020\"\u0012\n\u0012\b\u0012\u0004\u0012\u00020$0#\u0012\u0006\u0012\u0004\u0018\u00010%0!¢\u0006\u0002\b&¢\u0006\u0002\u0010+J\u001c\u0010E\u001a\u00020$2\u000e\b\u0004\u0010?\u001a\b\u0012\u0004\u0012\u00020$0CH\u0086\bø\u0001\u0000J\u001c\u0010F\u001a\u00020$2\u000e\b\u0004\u0010?\u001a\b\u0012\u0004\u0012\u00020$0CH\u0086\bø\u0001\u0000J\u001c\u0010G\u001a\u00020$2\u000e\b\u0004\u0010?\u001a\b\u0012\u0004\u0012\u00020$0CH\u0086\bø\u0001\u0000J\u001c\u0010H\u001a\u00020$2\u000e\b\u0004\u0010?\u001a\b\u0012\u0004\u0012\u00020$0CH\u0086\bø\u0001\u0000J\u001c\u0010I\u001a\u00020$2\u000e\b\u0004\u0010?\u001a\b\u0012\u0004\u0012\u00020$0CH\u0086\bø\u0001\u0000J\"\u0010J\u001a\u00020$2\u0014\b\u0004\u0010?\u001a\u000e\u0012\u0004\u0012\u00020K\u0012\u0004\u0012\u00020$0@H\u0086\bø\u0001\u0000J(\u0010L\u001a\u00020$2\u001a\b\u0004\u0010?\u001a\u0014\u0012\u0004\u0012\u00020M\u0012\u0004\u0012\u00020N\u0012\u0004\u0012\u00020$0!H\u0086\bø\u0001\u0000J5\u0010O\u001a\u00020$2\u0006\u0010\f\u001a\u00020\r2\u001f\b\u0002\u0010?\u001a\u0019\u0012\n\u0012\b\u0012\u0004\u0012\u00020$0P\u0012\u0004\u0012\u00020$0@¢\u0006\u0002\b&H\u0086\bø\u0001\u0000JQ\u0010O\u001a\u00020$\"\n\b\u0000\u0010Q\u0018\u0001*\u00020R2\u0006\u0010\f\u001a\u00020\r2\u000e\b\u0002\u0010S\u001a\b\u0012\u0004\u0012\u0002HQ0>2\u001f\b\u0002\u0010?\u001a\u0019\u0012\n\u0012\b\u0012\u0004\u0012\u0002HQ0P\u0012\u0004\u0012\u00020$0@¢\u0006\u0002\b&H\u0086\bø\u0001\u0000JI\u0010O\u001a\u00020$\"\n\b\u0000\u0010Q\u0018\u0001*\u00020R2\u000e\b\u0002\u0010S\u001a\b\u0012\u0004\u0012\u0002HQ0>2\u001f\b\u0002\u0010?\u001a\u0019\u0012\n\u0012\b\u0012\u0004\u0012\u0002HQ0P\u0012\u0004\u0012\u00020$0@¢\u0006\u0002\b&H\u0086\bø\u0001\u0000R\u001e\u0010\u0002\u001a\u0004\u0018\u00010\u00038\u0000X\u0081\u0004¢\u0006\u000e\n\u0000\u0012\u0004\b\b\u0010\t\u001a\u0004\b\n\u0010\u000bR&\u0010\f\u001a\u0004\u0018\u00010\r8\u0000@\u0000X\u0081\u000e¢\u0006\u0014\n\u0000\u0012\u0004\b\u000e\u0010\t\u001a\u0004\b\u000f\u0010\u0010\"\u0004\b\u0011\u0010\u0012R0\u0010\u0013\u001a\u000e\u0012\u0004\u0012\u00020\r\u0012\u0004\u0012\u00020\u00150\u00148\u0000@\u0000X\u0081\u000e¢\u0006\u0014\n\u0000\u0012\u0004\b\u0016\u0010\t\u001a\u0004\b\u0017\u0010\u0018\"\u0004\b\u0019\u0010\u001aR(\u0010\u001b\u001a\u000e\u0012\u0004\u0012\u00020\u001c\u0012\u0004\u0012\u00020\u001d0\u00148\u0000X\u0081\u0004¢\u0006\u000e\n\u0000\u0012\u0004\b\u001e\u0010\t\u001a\u0004\b\u001f\u0010\u0018RI\u0010 \u001a%\b\u0001\u0012\u0004\u0012\u00020\"\u0012\n\u0012\b\u0012\u0004\u0012\u00020$0#\u0012\u0006\u0012\u0004\u0018\u00010%\u0018\u00010!¢\u0006\u0002\b&8\u0000@\u0000X\u0081\u000e¢\u0006\u0016\n\u0002\u0010,\u0012\u0004\b'\u0010\t\u001a\u0004\b(\u0010)\"\u0004\b*\u0010+R*\u0010-\u001a\b\u0012\u0004\u0012\u00020/0.8\u0000@\u0000X\u0081\u000e¢\u0006\u0014\n\u0000\u0012\u0004\b0\u0010\t\u001a\u0004\b1\u00102\"\u0004\b3\u00104\u0082\u0002\u0007\n\u0005\b\u009920\u0001¨\u0006T"}, d2 = {"Lexpo/modules/kotlin/modules/InternalModuleDefinitionBuilder;", "Lexpo/modules/kotlin/objects/ObjectDefinitionBuilder;", "module", "Lexpo/modules/kotlin/modules/Module;", "converters", "Lexpo/modules/kotlin/types/TypeConverterProvider;", "<init>", "(Lexpo/modules/kotlin/modules/Module;Lexpo/modules/kotlin/types/TypeConverterProvider;)V", "getModule$annotations", "()V", "getModule", "()Lexpo/modules/kotlin/modules/Module;", "name", "", "getName$annotations", "getName", "()Ljava/lang/String;", "setName", "(Ljava/lang/String;)V", "viewManagerDefinitions", "", "Lexpo/modules/kotlin/views/ViewManagerDefinition;", "getViewManagerDefinitions$annotations", "getViewManagerDefinitions", "()Ljava/util/Map;", "setViewManagerDefinitions", "(Ljava/util/Map;)V", "eventListeners", "Lexpo/modules/kotlin/events/EventName;", "Lexpo/modules/kotlin/events/EventListener;", "getEventListeners$annotations", "getEventListeners", "registerContracts", "Lkotlin/Function2;", "Lexpo/modules/kotlin/activityresult/AppContextActivityResultCaller;", "Lkotlin/coroutines/Continuation;", "", "", "Lkotlin/ExtensionFunctionType;", "getRegisterContracts$annotations", "getRegisterContracts", "()Lkotlin/jvm/functions/Function2;", "setRegisterContracts", "(Lkotlin/jvm/functions/Function2;)V", "Lkotlin/jvm/functions/Function2;", "classData", "", "Lexpo/modules/kotlin/classcomponent/ClassDefinitionData;", "getClassData$annotations", "getClassData", "()Ljava/util/List;", "setClassData", "(Ljava/util/List;)V", "buildModule", "Lexpo/modules/kotlin/modules/ModuleDefinitionData;", "Name", "registerViewDefinition", "definition", "View", "T", "Landroid/view/View;", "viewClass", "Lkotlin/reflect/KClass;", "body", "Lkotlin/Function1;", "Lexpo/modules/kotlin/views/ViewDefinitionBuilder;", "OnCreate", "Lkotlin/Function0;", "RegisterActivityContracts", "OnDestroy", "OnActivityEntersForeground", "OnActivityEntersBackground", "OnUserLeavesActivity", "OnActivityDestroys", "OnNewIntent", "Landroid/content/Intent;", "OnActivityResult", "Landroid/app/Activity;", "Lexpo/modules/kotlin/events/OnActivityResultPayload;", "Class", "Lexpo/modules/kotlin/classcomponent/ClassComponentBuilder;", "SharedObjectType", "Lexpo/modules/kotlin/sharedobjects/SharedObject;", "sharedObjectClass", "expo-modules-core_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
 @DefinitionMarker
 @SourceDebugExtension({"SMAP\nModuleDefinitionBuilder.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ModuleDefinitionBuilder.kt\nexpo/modules/kotlin/modules/InternalModuleDefinitionBuilder\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 3 AnyType.kt\nexpo/modules/kotlin/types/AnyTypeKt\n+ 4 AnyType.kt\nexpo/modules/kotlin/types/AnyTypeProvider\n*L\n1#1,213:1\n1#2:214\n167#3,2:215\n158#3,11:219\n167#3,2:230\n158#3,11:234\n167#3,2:245\n158#3,11:249\n143#4,2:217\n143#4,2:232\n143#4,2:247\n*S KotlinDebug\n*F\n+ 1 ModuleDefinitionBuilder.kt\nexpo/modules/kotlin/modules/InternalModuleDefinitionBuilder\n*L\n175#1:215,2\n175#1:219,11\n191#1:230,2\n191#1:234,11\n206#1:245,2\n206#1:249,11\n175#1:217,2\n191#1:232,2\n206#1:247,2\n*E\n"})
 public class InternalModuleDefinitionBuilder extends ObjectDefinitionBuilder {
@@ -60,6 +57,7 @@ public class InternalModuleDefinitionBuilder extends ObjectDefinitionBuilder {
     private Function2 registerContracts;
     private Map viewManagerDefinitions;
 
+    /* JADX WARN: Multi-variable type inference failed */
     public InternalModuleDefinitionBuilder() {
         this(null, 0 == true ? 1 : 0, 3, 0 == true ? 1 : 0);
     }
@@ -175,7 +173,7 @@ public class InternalModuleDefinitionBuilder extends ObjectDefinitionBuilder {
         Intrinsics.checkNotNullParameter(definition, "definition");
         if (definition.getName() != null) {
             if (this.viewManagerDefinitions.containsKey(definition.getName())) {
-                throw new IllegalArgumentException(("The module definition defines more than one view with name " + definition.getName() + InstructionFileId.DOT).toString());
+                throw new IllegalArgumentException(("The module definition defines more than one view with name " + definition.getName() + ".").toString());
             }
             this.viewManagerDefinitions.put(definition.getName(), definition);
         }
@@ -188,13 +186,13 @@ public class InternalModuleDefinitionBuilder extends ObjectDefinitionBuilder {
     public final /* synthetic */ <T extends View> void View(KClass<T> viewClass, Function1<? super ViewDefinitionBuilder<T>, Unit> body) {
         Intrinsics.checkNotNullParameter(viewClass, "viewClass");
         Intrinsics.checkNotNullParameter(body, "body");
-        Intrinsics.reifiedOperationMarker(4, ExifInterface.GPS_DIRECTION_TRUE);
+        Intrinsics.reifiedOperationMarker(4, "T");
         KClass orCreateKotlinClass = Reflection.getOrCreateKotlinClass(View.class);
         Intrinsics.needClassReification();
         ViewDefinitionBuilder viewDefinitionBuilder = new ViewDefinitionBuilder(viewClass, new LazyKType(orCreateKotlinClass, false, new Function0<KType>() { // from class: expo.modules.kotlin.modules.InternalModuleDefinitionBuilder$View$viewDefinitionBuilder$1
             @Override // kotlin.jvm.functions.Function0
             public final KType invoke() {
-                Intrinsics.reifiedOperationMarker(6, ExifInterface.GPS_DIRECTION_TRUE);
+                Intrinsics.reifiedOperationMarker(6, "T");
                 return null;
             }
         }, 2, null), getConverters());
@@ -385,7 +383,7 @@ public class InternalModuleDefinitionBuilder extends ObjectDefinitionBuilder {
         AnyTypeProvider anyTypeProvider = AnyTypeProvider.INSTANCE;
         AnyType anyType2 = anyTypeProvider.getTypesMap().get(new Pair(Reflection.getOrCreateKotlinClass(Unit.class), Boolean.FALSE));
         if (anyType2 == null) {
-            anyType = new AnyType(new LazyKType(Reflection.getOrCreateKotlinClass(Unit.class), false, C6307x9e61a209.INSTANCE), null);
+            anyType = new AnyType(new LazyKType(Reflection.getOrCreateKotlinClass(Unit.class), false, InternalModuleDefinitionBuilder$Class$$inlined$toAnyType$default$1.INSTANCE), null);
         } else {
             anyType = anyType2;
         }
@@ -407,7 +405,7 @@ public class InternalModuleDefinitionBuilder extends ObjectDefinitionBuilder {
         AnyTypeProvider anyTypeProvider = AnyTypeProvider.INSTANCE;
         AnyType anyType2 = anyTypeProvider.getTypesMap().get(new Pair(Reflection.getOrCreateKotlinClass(Unit.class), Boolean.FALSE));
         if (anyType2 == null) {
-            anyType = new AnyType(new LazyKType(Reflection.getOrCreateKotlinClass(Unit.class), false, C6307x9e61a209.INSTANCE), null);
+            anyType = new AnyType(new LazyKType(Reflection.getOrCreateKotlinClass(Unit.class), false, InternalModuleDefinitionBuilder$Class$$inlined$toAnyType$default$1.INSTANCE), null);
         } else {
             anyType = anyType2;
         }
@@ -426,7 +424,7 @@ public class InternalModuleDefinitionBuilder extends ObjectDefinitionBuilder {
             KClass sharedObjectClass = kClass;
             if ((i & 4) != 0) {
                 Intrinsics.needClassReification();
-                body = C63112.INSTANCE;
+                body = AnonymousClass2.INSTANCE;
             }
             Intrinsics.checkNotNullParameter(name, "name");
             Intrinsics.checkNotNullParameter(sharedObjectClass, "sharedObjectClass");
@@ -441,11 +439,11 @@ public class InternalModuleDefinitionBuilder extends ObjectDefinitionBuilder {
                 AnyType anyType2 = anyTypeProvider.getTypesMap().get(new Pair(orCreateKotlinClass, false));
                 if (anyType2 == null) {
                     Intrinsics.needClassReification();
-                    C6308x9e61a20a c6308x9e61a20a = C6308x9e61a20a.INSTANCE;
+                    InternalModuleDefinitionBuilder$Class$$inlined$toAnyType$default$2 internalModuleDefinitionBuilder$Class$$inlined$toAnyType$default$2 = InternalModuleDefinitionBuilder$Class$$inlined$toAnyType$default$2.INSTANCE;
                     Intrinsics.reifiedOperationMarker(4, "SharedObjectType");
                     KClass orCreateKotlinClass2 = Reflection.getOrCreateKotlinClass(Object.class);
                     Intrinsics.reifiedOperationMarker(3, "SharedObjectType");
-                    anyType = new AnyType(new LazyKType(orCreateKotlinClass2, false, c6308x9e61a20a), null);
+                    anyType = new AnyType(new LazyKType(orCreateKotlinClass2, false, internalModuleDefinitionBuilder$Class$$inlined$toAnyType$default$2), null);
                 } else {
                     anyType = anyType2;
                 }
@@ -474,11 +472,11 @@ public class InternalModuleDefinitionBuilder extends ObjectDefinitionBuilder {
             AnyType anyType2 = anyTypeProvider.getTypesMap().get(new Pair(orCreateKotlinClass, false));
             if (anyType2 == null) {
                 Intrinsics.needClassReification();
-                C6308x9e61a20a c6308x9e61a20a = C6308x9e61a20a.INSTANCE;
+                InternalModuleDefinitionBuilder$Class$$inlined$toAnyType$default$2 internalModuleDefinitionBuilder$Class$$inlined$toAnyType$default$2 = InternalModuleDefinitionBuilder$Class$$inlined$toAnyType$default$2.INSTANCE;
                 Intrinsics.reifiedOperationMarker(4, "SharedObjectType");
                 KClass orCreateKotlinClass2 = Reflection.getOrCreateKotlinClass(Object.class);
                 Intrinsics.reifiedOperationMarker(3, "SharedObjectType");
-                anyType = new AnyType(new LazyKType(orCreateKotlinClass2, false, c6308x9e61a20a), null);
+                anyType = new AnyType(new LazyKType(orCreateKotlinClass2, false, internalModuleDefinitionBuilder$Class$$inlined$toAnyType$default$2), null);
             } else {
                 anyType = anyType2;
             }
@@ -500,7 +498,7 @@ public class InternalModuleDefinitionBuilder extends ObjectDefinitionBuilder {
             KClass sharedObjectClass = kClass;
             if ((i & 2) != 0) {
                 Intrinsics.needClassReification();
-                body = C63123.INSTANCE;
+                body = AnonymousClass3.INSTANCE;
             }
             Intrinsics.checkNotNullParameter(sharedObjectClass, "sharedObjectClass");
             Intrinsics.checkNotNullParameter(body, "body");
@@ -518,11 +516,11 @@ public class InternalModuleDefinitionBuilder extends ObjectDefinitionBuilder {
             AnyType anyType2 = anyTypeProvider.getTypesMap().get(new Pair(orCreateKotlinClass, false));
             if (anyType2 == null) {
                 Intrinsics.needClassReification();
-                C6309x9e61a20b c6309x9e61a20b = C6309x9e61a20b.INSTANCE;
+                InternalModuleDefinitionBuilder$Class$$inlined$toAnyType$default$3 internalModuleDefinitionBuilder$Class$$inlined$toAnyType$default$3 = InternalModuleDefinitionBuilder$Class$$inlined$toAnyType$default$3.INSTANCE;
                 Intrinsics.reifiedOperationMarker(4, "SharedObjectType");
                 KClass orCreateKotlinClass2 = Reflection.getOrCreateKotlinClass(Object.class);
                 Intrinsics.reifiedOperationMarker(3, "SharedObjectType");
-                anyType = new AnyType(new LazyKType(orCreateKotlinClass2, false, c6309x9e61a20b), null);
+                anyType = new AnyType(new LazyKType(orCreateKotlinClass2, false, internalModuleDefinitionBuilder$Class$$inlined$toAnyType$default$3), null);
             } else {
                 anyType = anyType2;
             }
@@ -552,11 +550,11 @@ public class InternalModuleDefinitionBuilder extends ObjectDefinitionBuilder {
         AnyType anyType2 = anyTypeProvider.getTypesMap().get(new Pair(orCreateKotlinClass, false));
         if (anyType2 == null) {
             Intrinsics.needClassReification();
-            C6309x9e61a20b c6309x9e61a20b = C6309x9e61a20b.INSTANCE;
+            InternalModuleDefinitionBuilder$Class$$inlined$toAnyType$default$3 internalModuleDefinitionBuilder$Class$$inlined$toAnyType$default$3 = InternalModuleDefinitionBuilder$Class$$inlined$toAnyType$default$3.INSTANCE;
             Intrinsics.reifiedOperationMarker(4, "SharedObjectType");
             KClass orCreateKotlinClass2 = Reflection.getOrCreateKotlinClass(Object.class);
             Intrinsics.reifiedOperationMarker(3, "SharedObjectType");
-            anyType = new AnyType(new LazyKType(orCreateKotlinClass2, false, c6309x9e61a20b), null);
+            anyType = new AnyType(new LazyKType(orCreateKotlinClass2, false, internalModuleDefinitionBuilder$Class$$inlined$toAnyType$default$3), null);
         } else {
             anyType = anyType2;
         }

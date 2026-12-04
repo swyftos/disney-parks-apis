@@ -3,7 +3,7 @@ package org.junit.runner.manipulation;
 import java.util.Iterator;
 import org.junit.runner.Description;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class Filter {
     public static final Filter ALL = new Filter() { // from class: org.junit.runner.manipulation.Filter.1
         @Override // org.junit.runner.manipulation.Filter

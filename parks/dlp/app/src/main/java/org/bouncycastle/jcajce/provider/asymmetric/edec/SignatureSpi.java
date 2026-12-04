@@ -15,7 +15,7 @@ import org.bouncycastle.crypto.signers.Ed25519Signer;
 import org.bouncycastle.crypto.signers.Ed448Signer;
 import org.bouncycastle.jcajce.spec.EdDSAParameterSpec;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class SignatureSpi extends java.security.SignatureSpi {
     private static final byte[] EMPTY_CONTEXT = new byte[0];
     private final String algorithm;

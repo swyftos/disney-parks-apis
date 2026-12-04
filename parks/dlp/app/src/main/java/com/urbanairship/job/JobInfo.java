@@ -4,7 +4,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
 import androidx.core.util.ObjectsCompat;
-import ch.qos.logback.core.CoreConstants;
 import com.urbanairship.AirshipComponent;
 import com.urbanairship.json.JsonMap;
 import com.urbanairship.util.Checks;
@@ -14,7 +13,7 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class JobInfo {
     public static final int APPEND = 1;
@@ -81,7 +80,7 @@ public class JobInfo {
     }
 
     public String toString() {
-        return "JobInfo{action='" + this.action + CoreConstants.SINGLE_QUOTE_CHAR + ", airshipComponentName='" + this.airshipComponentName + CoreConstants.SINGLE_QUOTE_CHAR + ", isNetworkAccessRequired=" + this.isNetworkAccessRequired + ", minDelayMs=" + this.minDelayMs + ", conflictStrategy=" + this.conflictStrategy + ", initialBackOffMs=" + this.initialBackOffMs + ", extras=" + this.extras + ", rateLimitIds=" + this.rateLimitIds + '}';
+        return "JobInfo{action='" + this.action + "', airshipComponentName='" + this.airshipComponentName + "', isNetworkAccessRequired=" + this.isNetworkAccessRequired + ", minDelayMs=" + this.minDelayMs + ", conflictStrategy=" + this.conflictStrategy + ", initialBackOffMs=" + this.initialBackOffMs + ", extras=" + this.extras + ", rateLimitIds=" + this.rateLimitIds + '}';
     }
 
     public boolean equals(Object obj) {
@@ -96,7 +95,7 @@ public class JobInfo {
     }
 
     public int hashCode() {
-        return ObjectsCompat.hash(this.extras, this.action, this.airshipComponentName, Boolean.valueOf(this.isNetworkAccessRequired), Long.valueOf(this.minDelayMs), Integer.valueOf(this.conflictStrategy), Long.valueOf(this.initialBackOffMs), this.rateLimitIds);
+        return ObjectsCompat.hash(new Object[]{this.extras, this.action, this.airshipComponentName, Boolean.valueOf(this.isNetworkAccessRequired), Long.valueOf(this.minDelayMs), Integer.valueOf(this.conflictStrategy), Long.valueOf(this.initialBackOffMs), this.rateLimitIds});
     }
 
     @NonNull

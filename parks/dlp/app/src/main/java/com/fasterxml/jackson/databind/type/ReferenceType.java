@@ -1,10 +1,8 @@
 package com.fasterxml.jackson.databind.type;
 
 import com.fasterxml.jackson.databind.JavaType;
-import kotlin.text.Typography;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class ReferenceType extends SimpleType {
     private static final long serialVersionUID = 1;
     protected final JavaType _anchorType;
@@ -91,7 +89,7 @@ public class ReferenceType extends SimpleType {
 
     @Override // com.fasterxml.jackson.databind.type.SimpleType, com.fasterxml.jackson.databind.type.TypeBase
     protected String buildCanonicalName() {
-        return this._class.getName() + Typography.less + this._referencedType.toCanonical() + Typography.greater;
+        return this._class.getName() + '<' + this._referencedType.toCanonical() + '>';
     }
 
     @Override // com.fasterxml.jackson.databind.type.SimpleType, com.fasterxml.jackson.databind.JavaType
@@ -118,7 +116,7 @@ public class ReferenceType extends SimpleType {
     @Override // com.fasterxml.jackson.databind.type.SimpleType, com.fasterxml.jackson.databind.type.TypeBase, com.fasterxml.jackson.databind.JavaType
     public StringBuilder getGenericSignature(StringBuilder sb) {
         TypeBase._classSignature(this._class, sb, false);
-        sb.append(Typography.less);
+        sb.append('<');
         StringBuilder genericSignature = this._referencedType.getGenericSignature(sb);
         genericSignature.append(">;");
         return genericSignature;
@@ -137,10 +135,10 @@ public class ReferenceType extends SimpleType {
         StringBuilder sb = new StringBuilder(40);
         sb.append("[reference type, class ");
         sb.append(buildCanonicalName());
-        sb.append(Typography.less);
+        sb.append('<');
         sb.append(this._referencedType);
-        sb.append(Typography.greater);
-        sb.append(AbstractJsonLexerKt.END_LIST);
+        sb.append('>');
+        sb.append(']');
         return sb.toString();
     }
 

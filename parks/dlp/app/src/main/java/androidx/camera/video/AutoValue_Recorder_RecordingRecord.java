@@ -3,7 +3,7 @@ package androidx.camera.video;
 import androidx.core.util.Consumer;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class AutoValue_Recorder_RecordingRecord extends Recorder.RecordingRecord {
     private final Executor getCallbackExecutor;
     private final Consumer getEventListener;

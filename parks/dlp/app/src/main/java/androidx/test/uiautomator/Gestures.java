@@ -4,7 +4,7 @@ import android.graphics.Point;
 import android.graphics.Rect;
 import android.view.ViewConfiguration;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class Gestures {
     private static Gestures sInstance;
     private ViewConfiguration mViewConfig;
@@ -36,8 +36,8 @@ class Gestures {
         return click(point).move(point2, i);
     }
 
-    /* JADX INFO: renamed from: androidx.test.uiautomator.Gestures$1 */
-    static /* synthetic */ class C14951 {
+    /* JADX INFO: renamed from: androidx.test.uiautomator.Gestures$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$android$support$test$uiautomator$Direction;
 
         static {
@@ -65,7 +65,7 @@ class Gestures {
     public PointerGesture swipeRect(Rect rect, Direction direction, float f, int i) {
         Point point;
         Point point2;
-        int i2 = C14951.$SwitchMap$android$support$test$uiautomator$Direction[direction.ordinal()];
+        int i2 = AnonymousClass1.$SwitchMap$android$support$test$uiautomator$Direction[direction.ordinal()];
         if (i2 == 1) {
             point = new Point(rect.right, rect.centerY());
             point2 = new Point(rect.right - ((int) (rect.width() * f)), rect.centerY());

@@ -7,6 +7,7 @@ import android.os.ParcelFileDescriptor;
 import android.util.DisplayMetrics;
 import android.util.Log;
 import androidx.annotation.RequiresApi;
+import com.bumptech.glide.integration.webp.WebpHeaderParser;
 import com.bumptech.glide.load.DecodeFormat;
 import com.bumptech.glide.load.ImageHeaderParser;
 import com.bumptech.glide.load.Option;
@@ -19,7 +20,6 @@ import com.bumptech.glide.load.engine.bitmap_recycle.BitmapPool;
 import com.bumptech.glide.util.LogTime;
 import com.bumptech.glide.util.Preconditions;
 import com.bumptech.glide.util.Util;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
@@ -31,7 +31,7 @@ import java.util.List;
 import java.util.Queue;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class Downsampler {
     public static final Option<Boolean> ALLOW_HARDWARE_CONFIG;
     private static final DecodeCallbacks EMPTY_CALLBACKS;
@@ -117,7 +117,7 @@ public final class Downsampler {
         return decode(new ImageReader.InputStreamImageReader(inputStream, this.parsers, this.byteArrayPool), i, i2, options, decodeCallbacks);
     }
 
-    @RequiresApi(21)
+    @RequiresApi(WebpHeaderParser.MAX_WEBP_HEADER_SIZE)
     public Resource<Bitmap> decode(ParcelFileDescriptor parcelFileDescriptor, int i, int i2, Options options) throws IOException {
         return decode(new ImageReader.ParcelFileDescriptorImageReader(parcelFileDescriptor, this.parsers, this.byteArrayPool), i, i2, options, EMPTY_CALLBACKS);
     }
@@ -231,7 +231,7 @@ public final class Downsampler {
             i7 = i3;
         }
         float scaleFactor = downsampleStrategy.getScaleFactor(i6, i7, i4, i5);
-        if (scaleFactor <= BitmapDescriptorFactory.HUE_RED) {
+        if (scaleFactor <= 0.0f) {
             throw new IllegalArgumentException("Cannot scale with factor: " + scaleFactor + " from: " + downsampleStrategy + ", source: [" + i2 + "x" + i3 + "], target: [" + i4 + "x" + i5 + "]");
         }
         DownsampleStrategy.SampleSizeRounding sampleSizeRounding = downsampleStrategy.getSampleSizeRounding(i6, i7, i4, i5);

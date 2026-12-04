@@ -9,9 +9,9 @@ import kotlinx.coroutines.CoroutineDispatcher;
 import kotlinx.coroutines.Delay;
 import kotlinx.coroutines.DisposableHandle;
 import kotlinx.coroutines.MainCoroutineDispatcher;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class MissingMainCoroutineDispatcher extends MainCoroutineDispatcher implements Delay {
     private final Throwable cause;
     private final String errorHint;
@@ -35,40 +35,46 @@ final class MissingMainCoroutineDispatcher extends MainCoroutineDispatcher imple
         this.errorHint = str;
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.KotlinNothingValueException */
     @Override // kotlinx.coroutines.CoroutineDispatcher
-    public boolean isDispatchNeeded(CoroutineContext coroutineContext) {
+    public boolean isDispatchNeeded(CoroutineContext coroutineContext) throws KotlinNothingValueException {
         missing();
         throw new KotlinNothingValueException();
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.KotlinNothingValueException */
     @Override // kotlinx.coroutines.MainCoroutineDispatcher, kotlinx.coroutines.CoroutineDispatcher
-    public CoroutineDispatcher limitedParallelism(int i, String str) {
+    public CoroutineDispatcher limitedParallelism(int i, String str) throws KotlinNothingValueException {
         missing();
         throw new KotlinNothingValueException();
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.KotlinNothingValueException */
     @Override // kotlinx.coroutines.Delay
-    public DisposableHandle invokeOnTimeout(long j, Runnable runnable, CoroutineContext coroutineContext) {
+    public DisposableHandle invokeOnTimeout(long j, Runnable runnable, CoroutineContext coroutineContext) throws KotlinNothingValueException {
         missing();
         throw new KotlinNothingValueException();
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.KotlinNothingValueException */
     @Override // kotlinx.coroutines.CoroutineDispatcher
     /* JADX INFO: renamed from: dispatch, reason: merged with bridge method [inline-methods] */
-    public Void mo5990dispatch(CoroutineContext coroutineContext, Runnable runnable) {
+    public Void mo304dispatch(CoroutineContext coroutineContext, Runnable runnable) throws KotlinNothingValueException {
         missing();
         throw new KotlinNothingValueException();
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.KotlinNothingValueException */
     @Override // kotlinx.coroutines.Delay
     /* JADX INFO: renamed from: scheduleResumeAfterDelay, reason: merged with bridge method [inline-methods] */
-    public Void mo5991scheduleResumeAfterDelay(long j, CancellableContinuation cancellableContinuation) {
+    public Void mo305scheduleResumeAfterDelay(long j, CancellableContinuation cancellableContinuation) throws KotlinNothingValueException {
         missing();
         throw new KotlinNothingValueException();
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.KotlinNothingValueException */
     /* JADX WARN: Code duplicated, block: B:8:0x0025  */
-    private final Void missing() {
+    private final Void missing() throws KotlinNothingValueException {
         String str;
         if (this.cause == null) {
             MainDispatchersKt.throwMissingMainDispatcherException();
@@ -90,7 +96,8 @@ final class MissingMainCoroutineDispatcher extends MainCoroutineDispatcher imple
     }
 
     @Override // kotlinx.coroutines.MainCoroutineDispatcher, kotlinx.coroutines.CoroutineDispatcher
-    public String toString() {
+    /* JADX INFO: renamed from: toString */
+    public String getName() {
         String str;
         StringBuilder sb = new StringBuilder();
         sb.append("Dispatchers.Main[missing");

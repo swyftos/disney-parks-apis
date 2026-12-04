@@ -1,17 +1,14 @@
 package com.facebook.react.bridge;
 
 import androidx.annotation.Nullable;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import com.facebook.debug.holder.PrinterHolder;
 import com.facebook.debug.tags.ReactDebugOverlayTags;
 import com.facebook.infer.annotation.Assertions;
 import com.facebook.systrace.SystraceMessage;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-import org.bouncycastle.pqc.math.linearalgebra.Matrix;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 class JavaMethodWrapper implements JavaModuleWrapper.NativeMethod {
 
     @Nullable
@@ -168,7 +165,7 @@ class JavaMethodWrapper implements JavaModuleWrapper.NativeMethod {
             return 'z';
         }
         if (cls == Boolean.class) {
-            return Matrix.MATRIX_TYPE_ZERO;
+            return 'Z';
         }
         if (cls == Integer.TYPE) {
             return 'i';
@@ -214,7 +211,7 @@ class JavaMethodWrapper implements JavaModuleWrapper.NativeMethod {
         if (this.mArgumentsProcessed) {
             return;
         }
-        SystraceMessage.beginSection(0L, "processArguments").arg(TCEventPropertiesNames.TCE_METHOD, this.mModuleWrapper.getName() + InstructionFileId.DOT + this.mMethod.getName()).flush();
+        SystraceMessage.beginSection(0L, "processArguments").arg("method", this.mModuleWrapper.getName() + "." + this.mMethod.getName()).flush();
         try {
             this.mArgumentsProcessed = true;
             this.mArgumentExtractors = buildArgumentExtractors(this.mParameterTypes);
@@ -308,8 +305,8 @@ class JavaMethodWrapper implements JavaModuleWrapper.NativeMethod {
 
     @Override // com.facebook.react.bridge.JavaModuleWrapper.NativeMethod
     public void invoke(JSInstance jSInstance, ReadableArray readableArray) {
-        String str = this.mModuleWrapper.getName() + InstructionFileId.DOT + this.mMethod.getName();
-        SystraceMessage.beginSection(0L, "callJavaModuleMethod").arg(TCEventPropertiesNames.TCE_METHOD, str).flush();
+        String str = this.mModuleWrapper.getName() + "." + this.mMethod.getName();
+        SystraceMessage.beginSection(0L, "callJavaModuleMethod").arg("method", str).flush();
         if (DEBUG) {
             PrinterHolder.getPrinter().logMessage(ReactDebugOverlayTags.BRIDGE_CALLS, "JS->Java: %s.%s()", this.mModuleWrapper.getName(), this.mMethod.getName());
         }

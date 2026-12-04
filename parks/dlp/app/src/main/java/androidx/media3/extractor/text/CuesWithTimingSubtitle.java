@@ -1,6 +1,6 @@
 package androidx.media3.extractor.text;
 
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.text.Cue;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.Log;
@@ -12,14 +12,12 @@ import com.google.common.collect.Iterables;
 import com.google.common.collect.Ordering;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collection;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class CuesWithTimingSubtitle implements Subtitle {
     private static final Ordering CUES_BY_START_TIME_ASCENDING = Ordering.natural().onResultOf(new Function() { // from class: androidx.media3.extractor.text.CuesWithTimingSubtitle$$ExternalSyntheticLambda0
-        @Override // com.google.common.base.Function
         public final Object apply(Object obj) {
             return CuesWithTimingSubtitle.lambda$static$0((CuesWithTiming) obj);
         }
@@ -28,7 +26,7 @@ public final class CuesWithTimingSubtitle implements Subtitle {
     private final long[] eventTimesUs;
 
     private static long normalizeUnsetStartTimeToZero(long j) {
-        if (j == C0740C.TIME_UNSET) {
+        if (j == C.TIME_UNSET) {
             return 0L;
         }
         return j;
@@ -40,17 +38,16 @@ public final class CuesWithTimingSubtitle implements Subtitle {
     }
 
     /* JADX WARN: Code duplicated, block: B:23:0x00b4  */
-    /* JADX WARN: Multi-variable type inference failed */
     public CuesWithTimingSubtitle(List<CuesWithTiming> list) {
         if (list.size() == 1) {
             CuesWithTiming cuesWithTiming = (CuesWithTiming) Iterables.getOnlyElement(list);
             long jNormalizeUnsetStartTimeToZero = normalizeUnsetStartTimeToZero(cuesWithTiming.startTimeUs);
-            if (cuesWithTiming.durationUs == C0740C.TIME_UNSET) {
-                this.eventCues = ImmutableList.m1517of(cuesWithTiming.cues);
+            if (cuesWithTiming.durationUs == C.TIME_UNSET) {
+                this.eventCues = ImmutableList.of(cuesWithTiming.cues);
                 this.eventTimesUs = new long[]{jNormalizeUnsetStartTimeToZero};
                 return;
             } else {
-                this.eventCues = ImmutableList.m1518of((ImmutableList) cuesWithTiming.cues, ImmutableList.m1516of());
+                this.eventCues = ImmutableList.of(cuesWithTiming.cues, ImmutableList.of());
                 this.eventTimesUs = new long[]{jNormalizeUnsetStartTimeToZero, cuesWithTiming.durationUs + jNormalizeUnsetStartTimeToZero};
                 return;
             }
@@ -75,7 +72,7 @@ public final class CuesWithTimingSubtitle implements Subtitle {
                 } else if (j2 == jNormalizeUnsetStartTimeToZero2 && ((ImmutableList) arrayList.get(i3)).isEmpty()) {
                     arrayList.set(i3, cuesWithTiming2.cues);
                 } else {
-                    Log.m230w("CuesWithTimingSubtitle", "Truncating unsupported overlapping cues.");
+                    Log.w("CuesWithTimingSubtitle", "Truncating unsupported overlapping cues.");
                     this.eventTimesUs[i3] = jNormalizeUnsetStartTimeToZero2;
                     arrayList.set(i3, cuesWithTiming2.cues);
                 }
@@ -84,13 +81,13 @@ public final class CuesWithTimingSubtitle implements Subtitle {
                 arrayList.add(cuesWithTiming2.cues);
                 i++;
             }
-            if (cuesWithTiming2.durationUs != C0740C.TIME_UNSET) {
+            if (cuesWithTiming2.durationUs != C.TIME_UNSET) {
                 this.eventTimesUs[i] = j;
-                arrayList.add(ImmutableList.m1516of());
+                arrayList.add(ImmutableList.of());
                 i++;
             }
         }
-        this.eventCues = ImmutableList.copyOf((Collection) arrayList);
+        this.eventCues = ImmutableList.copyOf(arrayList);
     }
 
     @Override // androidx.media3.extractor.text.Subtitle
@@ -113,10 +110,10 @@ public final class CuesWithTimingSubtitle implements Subtitle {
         return this.eventTimesUs[i];
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @Override // androidx.media3.extractor.text.Subtitle
-    public ImmutableList<Cue> getCues(long j) {
+    /* JADX INFO: renamed from: getCues, reason: merged with bridge method [inline-methods] */
+    public ImmutableList<Cue> mo440getCues(long j) {
         int iBinarySearchFloor = Util.binarySearchFloor(this.eventTimesUs, j, true, false);
-        return iBinarySearchFloor == -1 ? ImmutableList.m1516of() : (ImmutableList) this.eventCues.get(iBinarySearchFloor);
+        return iBinarySearchFloor == -1 ? ImmutableList.of() : (ImmutableList) this.eventCues.get(iBinarySearchFloor);
     }
 }

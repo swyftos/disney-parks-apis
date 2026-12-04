@@ -14,7 +14,7 @@ import org.bouncycastle.asn1.DERSequence;
 import org.bouncycastle.asn1.DERTaggedObject;
 import org.bouncycastle.asn1.x500.X500Name;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class TBSCertList extends ASN1Object {
     Extensions crlExtensions;
     X500Name issuer;
@@ -87,22 +87,20 @@ public class TBSCertList extends ASN1Object {
     }
 
     private class RevokedCertificatesEnumeration implements Enumeration {
-
-        /* JADX INFO: renamed from: en */
-        private final Enumeration f4062en;
+        private final Enumeration en;
 
         RevokedCertificatesEnumeration(Enumeration enumeration) {
-            this.f4062en = enumeration;
+            this.en = enumeration;
         }
 
         @Override // java.util.Enumeration
         public boolean hasMoreElements() {
-            return this.f4062en.hasMoreElements();
+            return this.en.hasMoreElements();
         }
 
         @Override // java.util.Enumeration
         public Object nextElement() {
-            return CRLEntry.getInstance(this.f4062en.nextElement());
+            return CRLEntry.getInstance(this.en.nextElement());
         }
     }
 

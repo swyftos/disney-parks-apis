@@ -7,9 +7,9 @@ import com.airbnb.lottie.model.content.Repeater;
 import com.airbnb.lottie.parser.moshi.JsonReader;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 abstract class RepeaterParser {
-    private static final JsonReader.Options NAMES = JsonReader.Options.m434of("nm", "c", "o", "tr", "hd");
+    private static final JsonReader.Options NAMES = JsonReader.Options.of("nm", "c", "o", "tr", "hd");
 
     static Repeater parse(JsonReader jsonReader, LottieComposition lottieComposition) throws IOException {
         String strNextString = null;

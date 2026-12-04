@@ -12,11 +12,11 @@ import org.bouncycastle.asn1.pkcs.PKCSObjectIdentifiers;
 import org.bouncycastle.asn1.pkcs.PrivateKeyInfo;
 import org.bouncycastle.asn1.x509.AlgorithmIdentifier;
 import org.bouncycastle.operator.OutputEncryptor;
-import org.bouncycastle.util.p190io.pem.PemGenerationException;
-import org.bouncycastle.util.p190io.pem.PemObject;
-import org.bouncycastle.util.p190io.pem.PemObjectGenerator;
+import org.bouncycastle.util.io.pem.PemGenerationException;
+import org.bouncycastle.util.io.pem.PemObject;
+import org.bouncycastle.util.io.pem.PemObjectGenerator;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class PKCS8Generator implements PemObjectGenerator {
     public static final AlgorithmIdentifier PRF_HMACGOST3411;
     public static final AlgorithmIdentifier PRF_HMACSHA1;
@@ -77,7 +77,7 @@ public class PKCS8Generator implements PemObjectGenerator {
         }
     }
 
-    @Override // org.bouncycastle.util.p190io.pem.PemObjectGenerator
+    @Override // org.bouncycastle.util.io.pem.PemObjectGenerator
     public PemObject generate() throws PemGenerationException {
         OutputEncryptor outputEncryptor = this.outputEncryptor;
         return outputEncryptor != null ? generate(this.key, outputEncryptor) : generate(this.key, null);

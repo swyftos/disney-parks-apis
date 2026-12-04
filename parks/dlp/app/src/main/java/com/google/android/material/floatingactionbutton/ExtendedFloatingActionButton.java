@@ -19,7 +19,6 @@ import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.core.view.ViewCompat;
-import com.facebook.react.uimanager.ViewProps;
 import com.google.android.material.R;
 import com.google.android.material.animation.MotionSpec;
 import com.google.android.material.appbar.AppBarLayout;
@@ -32,7 +31,7 @@ import com.google.android.material.theme.overlay.MaterialThemeOverlay;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ExtendedFloatingActionButton extends MaterialButton implements CoordinatorLayout.AttachedBehavior {
     private static final int DEF_STYLE_RES = R.style.Widget_MaterialComponents_ExtendedFloatingActionButton_Icon;
     static final Property HEIGHT;
@@ -111,7 +110,7 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
                 return Float.valueOf(view.getLayoutParams().height);
             }
         };
-        PADDING_START = new Property(cls, ViewProps.PADDING_START) { // from class: com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton.8
+        PADDING_START = new Property(cls, "paddingStart") { // from class: com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton.8
             @Override // android.util.Property
             public void set(View view, Float f) {
                 ViewCompat.setPaddingRelative(view, f.intValue(), view.getPaddingTop(), ViewCompat.getPaddingEnd(view), view.getPaddingBottom());
@@ -122,7 +121,7 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
                 return Float.valueOf(ViewCompat.getPaddingStart(view));
             }
         };
-        PADDING_END = new Property(cls, ViewProps.PADDING_END) { // from class: com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton.9
+        PADDING_END = new Property(cls, "paddingEnd") { // from class: com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton.9
             @Override // android.util.Property
             public void set(View view, Float f) {
                 ViewCompat.setPaddingRelative(view, ViewCompat.getPaddingStart(view), view.getPaddingTop(), f.intValue(), view.getPaddingBottom());
@@ -144,6 +143,7 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
     }
 
     /* JADX WARN: Illegal instructions before constructor call */
+    /* JADX WARN: Multi-variable type inference failed */
     public ExtendedFloatingActionButton(@NonNull Context context, @Nullable AttributeSet attributeSet, int i) {
         int i2 = DEF_STYLE_RES;
         super(MaterialThemeOverlay.wrap(context, attributeSet, i, i2), attributeSet, i);
@@ -329,27 +329,30 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
         return size;
     }
 
-    @Override // android.widget.TextView
+    /* JADX WARN: Multi-variable type inference failed */
     public void setTextColor(int i) {
-        super.setTextColor(i);
+        super/*android.widget.TextView*/.setTextColor(i);
         saveOriginalTextCsl();
     }
 
-    @Override // android.widget.TextView
+    /* JADX WARN: Multi-variable type inference failed */
     public void setTextColor(@NonNull ColorStateList colorStateList) {
-        super.setTextColor(colorStateList);
+        super/*android.widget.TextView*/.setTextColor(colorStateList);
         saveOriginalTextCsl();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void saveOriginalTextCsl() {
         this.originalTextCsl = getTextColors();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     protected void silentlyUpdateTextColor(@NonNull ColorStateList colorStateList) {
-        super.setTextColor(colorStateList);
+        super/*android.widget.TextView*/.setTextColor(colorStateList);
     }
 
-    @Override // com.google.android.material.button.MaterialButton, android.widget.TextView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // com.google.android.material.button.MaterialButton
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         if (this.isExtended && TextUtils.isEmpty(getText()) && getIcon() != null) {
@@ -358,7 +361,6 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
         }
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.AttachedBehavior
     @NonNull
     public CoordinatorLayout.Behavior<ExtendedFloatingActionButton> getBehavior() {
         return this.behavior;
@@ -383,9 +385,9 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
         this.animateShowBeforeLayout = z;
     }
 
-    @Override // android.widget.TextView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void setPaddingRelative(int i, int i2, int i3, int i4) {
-        super.setPaddingRelative(i, i2, i3, i4);
+        super/*android.view.View*/.setPaddingRelative(i, i2, i3, i4);
         if (!this.isExtended || this.isTransforming) {
             return;
         }
@@ -393,9 +395,9 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
         this.extendedPaddingEnd = i3;
     }
 
-    @Override // android.widget.TextView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void setPadding(int i, int i2, int i3, int i4) {
-        super.setPadding(i, i2, i3, i4);
+        super/*android.view.View*/.setPadding(i, i2, i3, i4);
         if (!this.isExtended || this.isTransforming) {
             return;
         }
@@ -476,6 +478,7 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
         this.showStrategy.setMotionSpec(motionSpec);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setShowMotionSpecResource(@AnimatorRes int i) {
         setShowMotionSpec(MotionSpec.createFromResource(getContext(), i));
     }
@@ -489,6 +492,7 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
         this.hideStrategy.setMotionSpec(motionSpec);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setHideMotionSpecResource(@AnimatorRes int i) {
         setHideMotionSpec(MotionSpec.createFromResource(getContext(), i));
     }
@@ -502,6 +506,7 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
         this.extendStrategy.setMotionSpec(motionSpec);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setExtendMotionSpecResource(@AnimatorRes int i) {
         setExtendMotionSpec(MotionSpec.createFromResource(getContext(), i));
     }
@@ -515,11 +520,13 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
         this.shrinkStrategy.setMotionSpec(motionSpec);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setShrinkMotionSpecResource(@AnimatorRes int i) {
         setShrinkMotionSpec(MotionSpec.createFromResource(getContext(), i));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Multi-variable type inference failed */
     public void performMotion(int i, final OnChangedCallback onChangedCallback) {
         final MotionStrategy motionStrategy;
         if (i == 0) {
@@ -585,6 +592,7 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
     }
 
     /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Multi-variable type inference failed */
     public boolean isOrWillBeShown() {
         if (getVisibility() != 0) {
             return this.animState == 2;
@@ -593,6 +601,7 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
     }
 
     /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Multi-variable type inference failed */
     public boolean isOrWillBeHidden() {
         if (getVisibility() == 0) {
             return this.animState == 1;
@@ -600,10 +609,12 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
         return this.animState != 2;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private boolean shouldAnimateVisibilityChange() {
         return (ViewCompat.isLaidOut(this) || (!isOrWillBeShown() && this.animateShowBeforeLayout)) && !isInEditMode();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @VisibleForTesting
     int getCollapsedSize() {
         int i = this.collapsedSize;
@@ -650,19 +661,17 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
             return this.autoShrinkEnabled;
         }
 
-        @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+        /* JADX WARN: Multi-variable type inference failed */
         public boolean getInsetDodgeRect(@NonNull CoordinatorLayout coordinatorLayout, @NonNull ExtendedFloatingActionButton extendedFloatingActionButton, @NonNull Rect rect) {
             return super.getInsetDodgeRect(coordinatorLayout, extendedFloatingActionButton, rect);
         }
 
-        @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
         public void onAttachedToLayoutParams(@NonNull CoordinatorLayout.LayoutParams layoutParams) {
             if (layoutParams.dodgeInsetEdges == 0) {
                 layoutParams.dodgeInsetEdges = 80;
             }
         }
 
-        @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
         public boolean onDependentViewChanged(CoordinatorLayout coordinatorLayout, @NonNull ExtendedFloatingActionButton extendedFloatingActionButton, View view) {
             if (view instanceof AppBarLayout) {
                 updateFabVisibilityForAppBarLayout(coordinatorLayout, (AppBarLayout) view, extendedFloatingActionButton);
@@ -676,15 +685,16 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
         }
 
         private static boolean isBottomSheet(View view) {
-            ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
+            CoordinatorLayout.LayoutParams layoutParams = view.getLayoutParams();
             if (layoutParams instanceof CoordinatorLayout.LayoutParams) {
-                return ((CoordinatorLayout.LayoutParams) layoutParams).getBehavior() instanceof BottomSheetBehavior;
+                return layoutParams.getBehavior() instanceof BottomSheetBehavior;
             }
             return false;
         }
 
+        /* JADX WARN: Multi-variable type inference failed */
         private boolean shouldUpdateVisibility(View view, ExtendedFloatingActionButton extendedFloatingActionButton) {
-            return (this.autoHideEnabled || this.autoShrinkEnabled) && ((CoordinatorLayout.LayoutParams) extendedFloatingActionButton.getLayoutParams()).getAnchorId() == view.getId();
+            return (this.autoHideEnabled || this.autoShrinkEnabled) && extendedFloatingActionButton.getLayoutParams().getAnchorId() == view.getId();
         }
 
         private boolean updateFabVisibilityForAppBarLayout(CoordinatorLayout coordinatorLayout, AppBarLayout appBarLayout, ExtendedFloatingActionButton extendedFloatingActionButton) {
@@ -704,11 +714,12 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
             return true;
         }
 
+        /* JADX WARN: Multi-variable type inference failed */
         private boolean updateFabVisibilityForBottomSheet(View view, ExtendedFloatingActionButton extendedFloatingActionButton) {
             if (!shouldUpdateVisibility(view, extendedFloatingActionButton)) {
                 return false;
             }
-            if (view.getTop() < (extendedFloatingActionButton.getHeight() / 2) + ((ViewGroup.MarginLayoutParams) ((CoordinatorLayout.LayoutParams) extendedFloatingActionButton.getLayoutParams())).topMargin) {
+            if (view.getTop() < (extendedFloatingActionButton.getHeight() / 2) + ((ViewGroup.MarginLayoutParams) extendedFloatingActionButton.getLayoutParams()).topMargin) {
                 shrinkOrHide(extendedFloatingActionButton);
                 return true;
             }
@@ -738,12 +749,12 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
             extendedFloatingActionButton.performMotion(z ? 3 : 0, onChangedCallback);
         }
 
-        @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+        /* JADX WARN: Multi-variable type inference failed */
         public boolean onLayoutChild(@NonNull CoordinatorLayout coordinatorLayout, @NonNull ExtendedFloatingActionButton extendedFloatingActionButton, int i) {
-            List<View> dependencies = coordinatorLayout.getDependencies(extendedFloatingActionButton);
+            List dependencies = coordinatorLayout.getDependencies(extendedFloatingActionButton);
             int size = dependencies.size();
             for (int i2 = 0; i2 < size; i2++) {
-                View view = dependencies.get(i2);
+                View view = (View) dependencies.get(i2);
                 if (view instanceof AppBarLayout) {
                     if (updateFabVisibilityForAppBarLayout(coordinatorLayout, (AppBarLayout) view, extendedFloatingActionButton)) {
                         break;
@@ -819,15 +830,15 @@ public class ExtendedFloatingActionButton extends MaterialButton implements Coor
                 propertyValues2[0].setFloatValues(ExtendedFloatingActionButton.this.getHeight(), this.size.getHeight());
                 currentMotionSpec.setPropertyValues("height", propertyValues2);
             }
-            if (currentMotionSpec.hasPropertyValues(ViewProps.PADDING_START)) {
-                PropertyValuesHolder[] propertyValues3 = currentMotionSpec.getPropertyValues(ViewProps.PADDING_START);
+            if (currentMotionSpec.hasPropertyValues("paddingStart")) {
+                PropertyValuesHolder[] propertyValues3 = currentMotionSpec.getPropertyValues("paddingStart");
                 propertyValues3[0].setFloatValues(ViewCompat.getPaddingStart(ExtendedFloatingActionButton.this), this.size.getPaddingStart());
-                currentMotionSpec.setPropertyValues(ViewProps.PADDING_START, propertyValues3);
+                currentMotionSpec.setPropertyValues("paddingStart", propertyValues3);
             }
-            if (currentMotionSpec.hasPropertyValues(ViewProps.PADDING_END)) {
-                PropertyValuesHolder[] propertyValues4 = currentMotionSpec.getPropertyValues(ViewProps.PADDING_END);
+            if (currentMotionSpec.hasPropertyValues("paddingEnd")) {
+                PropertyValuesHolder[] propertyValues4 = currentMotionSpec.getPropertyValues("paddingEnd");
                 propertyValues4[0].setFloatValues(ViewCompat.getPaddingEnd(ExtendedFloatingActionButton.this), this.size.getPaddingEnd());
-                currentMotionSpec.setPropertyValues(ViewProps.PADDING_END, propertyValues4);
+                currentMotionSpec.setPropertyValues("paddingEnd", propertyValues4);
             }
             if (currentMotionSpec.hasPropertyValues("labelOpacity")) {
                 PropertyValuesHolder[] propertyValues5 = currentMotionSpec.getPropertyValues("labelOpacity");

@@ -1,12 +1,13 @@
 package io.cucumber.junit;
 
 import cucumber.runtime.CucumberException;
+import cucumber.util.Encoding;
 import cucumber.util.FixJava;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class JUnitOptionsParser {
     private static String optionsText;
 
@@ -58,7 +59,7 @@ final class JUnitOptionsParser {
     private static void loadUsageTextIfNeeded() {
         if (optionsText == null) {
             try {
-                optionsText = FixJava.readReader(new InputStreamReader(FixJava.class.getResourceAsStream("/io/cucumber/junit/api/OPTIONS.txt"), "UTF-8"));
+                optionsText = FixJava.readReader(new InputStreamReader(FixJava.class.getResourceAsStream("/io/cucumber/junit/api/OPTIONS.txt"), Encoding.DEFAULT_ENCODING));
             } catch (Exception e) {
                 optionsText = "Could not load usage text: " + e.toString();
             }

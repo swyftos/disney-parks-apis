@@ -10,7 +10,7 @@ import com.fasterxml.jackson.databind.util.TokenBuffer;
 import java.io.IOException;
 import java.util.UUID;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class UUIDSerializer extends StdScalarSerializer<UUID> {
     static final char[] HEX_CHARS = "0123456789abcdef".toCharArray();
 

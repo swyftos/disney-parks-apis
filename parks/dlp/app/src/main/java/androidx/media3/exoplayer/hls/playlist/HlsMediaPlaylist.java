@@ -2,7 +2,7 @@ package androidx.media3.exoplayer.hls.playlist;
 
 import android.net.Uri;
 import androidx.annotation.Nullable;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.DrmInitData;
 import androidx.media3.common.StreamKey;
 import androidx.media3.common.util.UnstableApi;
@@ -15,11 +15,10 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class HlsMediaPlaylist extends HlsPlaylist {
     public static final int PLAYLIST_TYPE_EVENT = 2;
@@ -85,13 +84,13 @@ public final class HlsMediaPlaylist extends HlsPlaylist {
         public final String title;
 
         public Segment(String str, long j, long j2, @Nullable String str2, @Nullable String str3) {
-            this(str, null, "", 0L, -1, C0740C.TIME_UNSET, null, str2, str3, j, j2, false, ImmutableList.m1516of());
+            this(str, null, "", 0L, -1, C.TIME_UNSET, null, str2, str3, j, j2, false, ImmutableList.of());
         }
 
         public Segment(String str, @Nullable Segment segment, String str2, long j, int i, long j2, @Nullable DrmInitData drmInitData, @Nullable String str3, @Nullable String str4, long j3, long j4, boolean z, List<Part> list) {
             super(str, segment, j, i, j2, drmInitData, str3, str4, j3, j4, z);
             this.title = str2;
-            this.parts = ImmutableList.copyOf((Collection) list);
+            this.parts = ImmutableList.copyOf(list);
         }
 
         public Segment copyWith(long j, int i) {
@@ -191,9 +190,9 @@ public final class HlsMediaPlaylist extends HlsPlaylist {
         this.hasEndTag = z4;
         this.hasProgramDateTime = z5;
         this.protectionSchemes = drmInitData;
-        this.segments = ImmutableList.copyOf((Collection) list2);
-        this.trailingParts = ImmutableList.copyOf((Collection) list3);
-        this.renditionReports = ImmutableMap.copyOf((Map) map);
+        this.segments = ImmutableList.copyOf(list2);
+        this.trailingParts = ImmutableList.copyOf(list3);
+        this.renditionReports = ImmutableMap.copyOf(map);
         if (!list3.isEmpty()) {
             Part part = (Part) Iterables.getLast(list3);
             this.durationUs = part.relativeStartTimeUs + part.durationUs;
@@ -203,8 +202,8 @@ public final class HlsMediaPlaylist extends HlsPlaylist {
         } else {
             this.durationUs = 0L;
         }
-        long jMax = C0740C.TIME_UNSET;
-        if (j != C0740C.TIME_UNSET) {
+        long jMax = C.TIME_UNSET;
+        if (j != C.TIME_UNSET) {
             if (j >= 0) {
                 jMax = Math.min(this.durationUs, j);
             } else {

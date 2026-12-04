@@ -1,6 +1,5 @@
 package com.google.common.util.concurrent;
 
-import androidx.camera.video.AudioStats;
 import com.google.common.annotations.Beta;
 import com.google.common.annotations.GwtIncompatible;
 import com.google.common.annotations.J2ktIncompatible;
@@ -10,7 +9,7 @@ import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @Beta
 @J2ktIncompatible
 @GwtIncompatible
@@ -70,7 +69,7 @@ public abstract class RateLimiter {
     }
 
     public final void setRate(double d) {
-        Preconditions.checkArgument(d > AudioStats.AUDIO_AMPLITUDE_NONE && !Double.isNaN(d), "rate must be positive");
+        Preconditions.checkArgument(d > 0.0d && !Double.isNaN(d), "rate must be positive");
         synchronized (mutex()) {
             doSetRate(d, this.stopwatch.readMicros());
         }

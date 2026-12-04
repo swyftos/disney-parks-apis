@@ -2,7 +2,7 @@ package androidx.media3.exoplayer.upstream.experimental;
 
 import androidx.media3.common.util.UnstableApi;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public class ExponentialWeightedAverageStatistic implements BandwidthStatistic {
     public static final double DEFAULT_SMOOTHING_FACTOR = 0.9999d;

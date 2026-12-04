@@ -3,13 +3,13 @@ package androidx.test.espresso.core.internal.deps.guava.base;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 abstract class AbstractIterator<T> implements Iterator<T> {
     private Object next;
     private State state = State.NOT_READY;
 
-    /* JADX INFO: renamed from: androidx.test.espresso.core.internal.deps.guava.base.AbstractIterator$1 */
-    static /* synthetic */ class C13571 {
+    /* JADX INFO: renamed from: androidx.test.espresso.core.internal.deps.guava.base.AbstractIterator$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$google$common$base$AbstractIterator$State;
 
         static {
@@ -56,7 +56,7 @@ abstract class AbstractIterator<T> implements Iterator<T> {
     @Override // java.util.Iterator
     public final boolean hasNext() {
         Preconditions.checkState(this.state != State.FAILED);
-        int i = C13571.$SwitchMap$com$google$common$base$AbstractIterator$State[this.state.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$google$common$base$AbstractIterator$State[this.state.ordinal()];
         if (i == 1) {
             return false;
         }

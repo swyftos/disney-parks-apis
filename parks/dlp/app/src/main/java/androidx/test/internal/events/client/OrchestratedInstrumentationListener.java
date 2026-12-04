@@ -15,7 +15,6 @@ import androidx.test.services.events.run.TestIgnoredEvent;
 import androidx.test.services.events.run.TestRunFinishedEvent;
 import androidx.test.services.events.run.TestRunStartedEvent;
 import androidx.test.services.events.run.TestStartedEvent;
-import gherkin.GherkinLanguageConstants;
 import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -24,7 +23,7 @@ import org.junit.runner.Result;
 import org.junit.runner.notification.Failure;
 import org.junit.runner.notification.RunListener;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class OrchestratedInstrumentationListener extends RunListener {
     private final TestRunEventService notificationService;
     private final ConditionVariable testFinishedCondition = new ConditionVariable();
@@ -36,7 +35,6 @@ public final class OrchestratedInstrumentationListener extends RunListener {
         this.notificationService = testRunEventService;
     }
 
-    @Override // org.junit.runner.notification.RunListener
     public void testRunStarted(Description description) {
         try {
             this.notificationService.send(new TestRunStartedEvent(ParcelableConverter.getTestCaseFromDescription(description)));
@@ -45,7 +43,6 @@ public final class OrchestratedInstrumentationListener extends RunListener {
         }
     }
 
-    @Override // org.junit.runner.notification.RunListener
     public void testRunFinished(Result result) {
         List<FailureInfo> listEmptyList = Collections.emptyList();
         try {
@@ -60,7 +57,6 @@ public final class OrchestratedInstrumentationListener extends RunListener {
         }
     }
 
-    @Override // org.junit.runner.notification.RunListener
     public void testStarted(Description description) {
         this.description = description;
         if (!JUnitValidator.validateDescription(description)) {
@@ -69,7 +65,7 @@ public final class OrchestratedInstrumentationListener extends RunListener {
             StringBuilder sb = new StringBuilder(String.valueOf(className).length() + 51 + String.valueOf(methodName).length());
             sb.append("testStarted: JUnit reported ");
             sb.append(className);
-            sb.append(GherkinLanguageConstants.COMMENT_PREFIX);
+            sb.append("#");
             sb.append(methodName);
             sb.append("; discarding as bogus.");
             Log.w("OrchestrationListener", sb.toString());
@@ -82,7 +78,6 @@ public final class OrchestratedInstrumentationListener extends RunListener {
         }
     }
 
-    @Override // org.junit.runner.notification.RunListener
     public void testFinished(Description description) {
         if (!JUnitValidator.validateDescription(description)) {
             String className = description.getClassName();
@@ -90,7 +85,7 @@ public final class OrchestratedInstrumentationListener extends RunListener {
             StringBuilder sb = new StringBuilder(String.valueOf(className).length() + 52 + String.valueOf(methodName).length());
             sb.append("testFinished: JUnit reported ");
             sb.append(className);
-            sb.append(GherkinLanguageConstants.COMMENT_PREFIX);
+            sb.append("#");
             sb.append(methodName);
             sb.append("; discarding as bogus.");
             Log.w("OrchestrationListener", sb.toString());
@@ -103,7 +98,6 @@ public final class OrchestratedInstrumentationListener extends RunListener {
         }
     }
 
-    @Override // org.junit.runner.notification.RunListener
     public void testFailure(Failure failure) {
         TestFailureEvent testFailureEventFromCachedDescription;
         if (this.isTestFailed.compareAndSet(false, true)) {
@@ -114,7 +108,7 @@ public final class OrchestratedInstrumentationListener extends RunListener {
                 StringBuilder sb = new StringBuilder(String.valueOf(className).length() + 51 + String.valueOf(methodName).length());
                 sb.append("testFailure: JUnit reported ");
                 sb.append(className);
-                sb.append(GherkinLanguageConstants.COMMENT_PREFIX);
+                sb.append("#");
                 sb.append(methodName);
                 sb.append("; discarding as bogus.");
                 Log.w("OrchestrationListener", sb.toString());
@@ -158,7 +152,6 @@ public final class OrchestratedInstrumentationListener extends RunListener {
         }
     }
 
-    @Override // org.junit.runner.notification.RunListener
     public void testAssumptionFailure(Failure failure) {
         try {
             this.notificationService.send(new TestAssumptionFailureEvent(ParcelableConverter.getTestCaseFromDescription(failure.getDescription()), ParcelableConverter.getFailure(failure)));
@@ -167,7 +160,6 @@ public final class OrchestratedInstrumentationListener extends RunListener {
         }
     }
 
-    @Override // org.junit.runner.notification.RunListener
     public void testIgnored(Description description) {
         try {
             TestCaseInfo testCaseFromDescription = ParcelableConverter.getTestCaseFromDescription(description);
@@ -180,7 +172,7 @@ public final class OrchestratedInstrumentationListener extends RunListener {
             sb.append(displayName);
             sb.append("): ");
             sb.append(className);
-            sb.append(GherkinLanguageConstants.COMMENT_PREFIX);
+            sb.append("#");
             sb.append(methodName);
             sb.append(" = ");
             sb.append(classAndMethodName);

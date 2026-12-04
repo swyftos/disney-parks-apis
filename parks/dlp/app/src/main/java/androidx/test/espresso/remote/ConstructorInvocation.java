@@ -10,7 +10,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.Arrays;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class ConstructorInvocation {
     private static final Cache constructorCache = CacheBuilder.newBuilder().maximumSize(256).build();
     private final Class annotationClass;
@@ -94,21 +94,21 @@ public final class ConstructorInvocation {
                         constructor = constructor2;
                         throw new RemoteProtocolException(String.format(Locale.ROOT, "Cannot invoke constructor %s with constructorParams [%s] on clazz %s", constructor, Arrays.toString(objArr), this.clazz.getName()), e);
                     }
-                } catch (IllegalAccessException e3) {
-                    throw new RemoteProtocolException(String.format(Locale.ROOT, "Cannot create instance of %s", this.clazz.getName()), e3);
-                } catch (InstantiationException e4) {
-                    throw new RemoteProtocolException(String.format(Locale.ROOT, "Cannot create instance of %s", this.clazz.getName()), e4);
-                } catch (NoSuchMethodException e5) {
-                    throw new RemoteProtocolException(String.format(Locale.ROOT, "No constructor found for clazz: %s. Available constructors: %s", this.clazz.getName(), Arrays.asList(this.clazz.getConstructors())), e5);
+                } catch (Throwable th) {
+                    LogUtil.logDebug("ConstructorInvocation", "%s(%s)", this.clazz.getSimpleName(), Arrays.toString(objArr));
+                    throw th;
                 }
-            } catch (SecurityException e6) {
-                e = e6;
-            } catch (InvocationTargetException e7) {
-                e = e7;
+            } catch (SecurityException e3) {
+                e = e3;
+            } catch (InvocationTargetException e4) {
+                e = e4;
             }
-        } catch (Throwable th) {
-            LogUtil.logDebug("ConstructorInvocation", "%s(%s)", this.clazz.getSimpleName(), Arrays.toString(objArr));
-            throw th;
+        } catch (IllegalAccessException e5) {
+            throw new RemoteProtocolException(String.format(Locale.ROOT, "Cannot create instance of %s", this.clazz.getName()), e5);
+        } catch (InstantiationException e6) {
+            throw new RemoteProtocolException(String.format(Locale.ROOT, "Cannot create instance of %s", this.clazz.getName()), e6);
+        } catch (NoSuchMethodException e7) {
+            throw new RemoteProtocolException(String.format(Locale.ROOT, "No constructor found for clazz: %s. Available constructors: %s", this.clazz.getName(), Arrays.asList(this.clazz.getConstructors())), e7);
         }
     }
 }

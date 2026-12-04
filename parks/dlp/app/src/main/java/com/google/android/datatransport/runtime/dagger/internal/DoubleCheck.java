@@ -3,7 +3,7 @@ package com.google.android.datatransport.runtime.dagger.internal;
 import com.google.android.datatransport.runtime.dagger.Lazy;
 import javax.inject.Provider;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class DoubleCheck<T> implements Provider<T>, Lazy<T> {
     private static final Object UNINITIALIZED = new Object();
     private volatile Object instance = UNINITIALIZED;
@@ -13,7 +13,7 @@ public final class DoubleCheck<T> implements Provider<T>, Lazy<T> {
         this.provider = provider;
     }
 
-    @Override // javax.inject.Provider
+    @Override // com.google.android.datatransport.runtime.dagger.Lazy
     public T get() {
         Object obj = (T) this.instance;
         Object obj2 = UNINITIALIZED;

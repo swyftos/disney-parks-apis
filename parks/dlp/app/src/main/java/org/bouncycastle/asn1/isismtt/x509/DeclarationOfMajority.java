@@ -13,7 +13,7 @@ import org.bouncycastle.asn1.DERPrintableString;
 import org.bouncycastle.asn1.DERSequence;
 import org.bouncycastle.asn1.DERTaggedObject;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class DeclarationOfMajority extends ASN1Object implements ASN1Choice {
     public static final int dateOfBirth = 2;
     public static final int fullAgeAtCountry = 1;

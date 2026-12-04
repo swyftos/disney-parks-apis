@@ -8,7 +8,7 @@ import java.lang.reflect.Proxy;
 import org.chromium.support_lib_boundary.WebResourceErrorBoundaryInterface;
 import org.chromium.support_lib_boundary.util.BoundaryInterfaceReflectionUtil;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class WebResourceErrorImpl extends WebResourceErrorCompat {
     private WebResourceErrorBoundaryInterface mBoundaryInterface;
     private WebResourceError mFrameworksImpl;
@@ -37,11 +37,11 @@ public class WebResourceErrorImpl extends WebResourceErrorCompat {
 
     @Override // androidx.webkit.WebResourceErrorCompat
     public int getErrorCode() {
-        ApiFeature.C1589M c1589m = WebViewFeatureInternal.WEB_RESOURCE_ERROR_GET_CODE;
-        if (c1589m.isSupportedByFramework()) {
+        ApiFeature.M m = WebViewFeatureInternal.WEB_RESOURCE_ERROR_GET_CODE;
+        if (m.isSupportedByFramework()) {
             return ApiHelperForM.getErrorCode(getFrameworksImpl());
         }
-        if (c1589m.isSupportedByWebView()) {
+        if (m.isSupportedByWebView()) {
             return getBoundaryInterface().getErrorCode();
         }
         throw WebViewFeatureInternal.getUnsupportedOperationException();
@@ -50,11 +50,11 @@ public class WebResourceErrorImpl extends WebResourceErrorCompat {
     @Override // androidx.webkit.WebResourceErrorCompat
     @NonNull
     public CharSequence getDescription() {
-        ApiFeature.C1589M c1589m = WebViewFeatureInternal.WEB_RESOURCE_ERROR_GET_DESCRIPTION;
-        if (c1589m.isSupportedByFramework()) {
+        ApiFeature.M m = WebViewFeatureInternal.WEB_RESOURCE_ERROR_GET_DESCRIPTION;
+        if (m.isSupportedByFramework()) {
             return ApiHelperForM.getDescription(getFrameworksImpl());
         }
-        if (c1589m.isSupportedByWebView()) {
+        if (m.isSupportedByWebView()) {
             return getBoundaryInterface().getDescription();
         }
         throw WebViewFeatureInternal.getUnsupportedOperationException();

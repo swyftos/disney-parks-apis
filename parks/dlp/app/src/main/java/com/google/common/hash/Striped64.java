@@ -1,6 +1,5 @@
 package com.google.common.hash;
 
-import com.facebook.hermes.intl.Constants;
 import java.lang.reflect.Field;
 import java.security.AccessController;
 import java.security.PrivilegedActionException;
@@ -8,7 +7,7 @@ import java.security.PrivilegedExceptionAction;
 import java.util.Random;
 import sun.misc.Unsafe;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class Striped64 extends Number {
     private static final Unsafe UNSAFE;
     private static final long baseOffset;
@@ -20,8 +19,7 @@ abstract class Striped64 extends Number {
     static final Random rng = new Random();
     static final int NCPU = Runtime.getRuntime().availableProcessors();
 
-    /* JADX INFO: renamed from: fn */
-    abstract long mo1636fn(long j, long j2);
+    abstract long fn(long j, long j2);
 
     static final class Cell {
         private static final Unsafe UNSAFE;
@@ -51,7 +49,7 @@ abstract class Striped64 extends Number {
         try {
             Unsafe unsafe = getUnsafe();
             UNSAFE = unsafe;
-            baseOffset = unsafe.objectFieldOffset(Striped64.class.getDeclaredField(Constants.SENSITIVITY_BASE));
+            baseOffset = unsafe.objectFieldOffset(Striped64.class.getDeclaredField("base"));
             busyOffset = unsafe.objectFieldOffset(Striped64.class.getDeclaredField("busy"));
         } catch (Exception e) {
             throw new Error(e);
@@ -131,7 +129,7 @@ abstract class Striped64 extends Number {
                 } else {
                     if (z5) {
                         long j2 = cell.value;
-                        if (cell.cas(j2, mo1636fn(j2, j))) {
+                        if (cell.cas(j2, fn(j2, j))) {
                             return;
                         }
                         if (length >= NCPU || this.cells != cellArr) {
@@ -182,7 +180,7 @@ abstract class Striped64 extends Number {
                 }
             } else {
                 long j3 = this.base;
-                if (casBase(j3, mo1636fn(j3, j))) {
+                if (casBase(j3, fn(j3, j))) {
                     return;
                 }
             }
@@ -194,23 +192,23 @@ abstract class Striped64 extends Number {
         try {
             try {
                 return Unsafe.getUnsafe();
-            } catch (SecurityException unused) {
-                return (Unsafe) AccessController.doPrivileged(new PrivilegedExceptionAction() { // from class: com.google.common.hash.Striped64.1
-                    @Override // java.security.PrivilegedExceptionAction
-                    public Unsafe run() throws IllegalAccessException {
-                        for (Field field : Unsafe.class.getDeclaredFields()) {
-                            field.setAccessible(true);
-                            Object obj = field.get(null);
-                            if (Unsafe.class.isInstance(obj)) {
-                                return (Unsafe) Unsafe.class.cast(obj);
-                            }
-                        }
-                        throw new NoSuchFieldError("the Unsafe");
-                    }
-                });
+            } catch (PrivilegedActionException e) {
+                throw new RuntimeException("Could not initialize intrinsics", e.getCause());
             }
-        } catch (PrivilegedActionException e) {
-            throw new RuntimeException("Could not initialize intrinsics", e.getCause());
+        } catch (SecurityException unused) {
+            return (Unsafe) AccessController.doPrivileged(new PrivilegedExceptionAction() { // from class: com.google.common.hash.Striped64.1
+                @Override // java.security.PrivilegedExceptionAction
+                public Unsafe run() throws IllegalAccessException {
+                    for (Field field : Unsafe.class.getDeclaredFields()) {
+                        field.setAccessible(true);
+                        Object obj = field.get(null);
+                        if (Unsafe.class.isInstance(obj)) {
+                            return (Unsafe) Unsafe.class.cast(obj);
+                        }
+                    }
+                    throw new NoSuchFieldError("the Unsafe");
+                }
+            });
         }
     }
 }

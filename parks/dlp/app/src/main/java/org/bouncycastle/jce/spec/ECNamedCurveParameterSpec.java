@@ -1,10 +1,10 @@
 package org.bouncycastle.jce.spec;
 
 import java.math.BigInteger;
-import org.bouncycastle.math.p183ec.ECCurve;
-import org.bouncycastle.math.p183ec.ECPoint;
+import org.bouncycastle.math.ec.ECCurve;
+import org.bouncycastle.math.ec.ECPoint;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ECNamedCurveParameterSpec extends ECParameterSpec {
     private String name;
 

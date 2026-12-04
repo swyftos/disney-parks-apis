@@ -5,10 +5,9 @@ import android.hardware.SensorEvent;
 import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
 import android.view.Display;
-import com.facebook.imagepipeline.common.RotationOptions;
 import com.swmansion.reanimated.nativeProxy.SensorSetter;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ReanimatedSensorListener implements SensorEventListener {
     private final Display display;
     private final double interval;
@@ -43,7 +42,7 @@ public class ReanimatedSensorListener implements SensorEventListener {
         } else if (rotation != 2) {
             i = rotation != 3 ? 0 : 270;
         } else {
-            i = RotationOptions.ROTATE_180;
+            i = 180;
         }
         if (type == 2 || type == 4) {
             float[] fArr = sensorEvent.values;

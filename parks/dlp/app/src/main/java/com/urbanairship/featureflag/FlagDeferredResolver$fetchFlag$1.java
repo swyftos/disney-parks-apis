@@ -4,8 +4,9 @@ import kotlin.Result;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
+import kotlin.jvm.internal.IntCompanionObject;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class FlagDeferredResolver$fetchFlag$1 extends ContinuationImpl {
     Object L$0;
     Object L$1;
@@ -25,8 +26,8 @@ final class FlagDeferredResolver$fetchFlag$1 extends ContinuationImpl {
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         this.result = obj;
-        this.label |= Integer.MIN_VALUE;
-        Object objM5109fetchFlagyxL6bBk = this.this$0.m5109fetchFlagyxL6bBk(null, null, null, false, this);
-        return objM5109fetchFlagyxL6bBk == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objM5109fetchFlagyxL6bBk : Result.m5276boximpl(objM5109fetchFlagyxL6bBk);
+        this.label |= IntCompanionObject.MIN_VALUE;
+        Object objM40fetchFlagyxL6bBk = this.this$0.m40fetchFlagyxL6bBk(null, null, null, false, this);
+        return objM40fetchFlagyxL6bBk == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objM40fetchFlagyxL6bBk : Result.m215boximpl(objM40fetchFlagyxL6bBk);
     }
 }

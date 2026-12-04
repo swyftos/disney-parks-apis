@@ -1,9 +1,8 @@
 package org.bouncycastle.asn1.x509;
 
-import androidx.exifinterface.media.ExifInterface;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface X509ObjectIdentifiers {
     public static final ASN1ObjectIdentifier crlAccessMethod;
     public static final ASN1ObjectIdentifier id_ad;
@@ -42,7 +41,7 @@ public interface X509ObjectIdentifiers {
         id_ce = new ASN1ObjectIdentifier("2.5.29");
         ASN1ObjectIdentifier aSN1ObjectIdentifierBranch = aSN1ObjectIdentifier.branch("48");
         id_ad = aSN1ObjectIdentifierBranch;
-        ASN1ObjectIdentifier aSN1ObjectIdentifierIntern = aSN1ObjectIdentifierBranch.branch(ExifInterface.GPS_MEASUREMENT_2D).intern();
+        ASN1ObjectIdentifier aSN1ObjectIdentifierIntern = aSN1ObjectIdentifierBranch.branch("2").intern();
         id_ad_caIssuers = aSN1ObjectIdentifierIntern;
         ASN1ObjectIdentifier aSN1ObjectIdentifierIntern2 = aSN1ObjectIdentifierBranch.branch("1").intern();
         id_ad_ocsp = aSN1ObjectIdentifierIntern2;

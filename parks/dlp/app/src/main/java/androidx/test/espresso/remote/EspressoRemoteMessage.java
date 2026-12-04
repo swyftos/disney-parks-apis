@@ -1,14 +1,13 @@
 package androidx.test.espresso.remote;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public interface EspressoRemoteMessage {
 
     public interface From<T, M> {
         T fromProto(M m);
     }
 
-    /* JADX INFO: renamed from: androidx.test.espresso.remote.EspressoRemoteMessage$To */
-    public interface InterfaceC1427To<M> {
+    public interface To<M> {
         M toProto();
     }
 }

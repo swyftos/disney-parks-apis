@@ -5,7 +5,7 @@ import androidx.annotation.FloatRange;
 import androidx.camera.video.AudioStats;
 import androidx.core.graphics.Insets;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class WindowInsetsAnimationControllerCompat {
     private final Impl mImpl;
 
@@ -25,7 +25,7 @@ public final class WindowInsetsAnimationControllerCompat {
         return this.mImpl.getCurrentInsets();
     }
 
-    @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d)
+    @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 1.0d)
     public float getCurrentFraction() {
         return this.mImpl.getCurrentFraction();
     }
@@ -38,7 +38,7 @@ public final class WindowInsetsAnimationControllerCompat {
         return this.mImpl.getTypes();
     }
 
-    public void setInsetsAndAlpha(Insets insets, @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d) float f, @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d) float f2) {
+    public void setInsetsAndAlpha(Insets insets, @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 1.0d) float f, @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 1.0d) float f2) {
         this.mImpl.setInsetsAndAlpha(insets, f, f2);
     }
 

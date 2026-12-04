@@ -2,11 +2,12 @@ package com.swmansion.reanimated.layoutReanimation;
 
 import android.util.Log;
 import android.view.View;
+import com.swmansion.rnscreens.Screen;
 import com.swmansion.rnscreens.ScreenFragment;
 import com.swmansion.rnscreens.ScreenStack;
 import java.lang.reflect.InvocationTargetException;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ScreensHelper {
     public static View getTabNavigator(View view) {
         while (view != null) {
@@ -54,7 +55,7 @@ public class ScreensHelper {
     }
 
     public static boolean isScreen(Object obj) {
-        return isInstanceOf(obj, "Screen");
+        return isInstanceOf(obj, Screen.TAG);
     }
 
     public static boolean isScreenStack(Object obj) {

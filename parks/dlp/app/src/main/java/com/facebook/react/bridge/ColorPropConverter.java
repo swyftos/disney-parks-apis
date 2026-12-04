@@ -7,11 +7,10 @@ import android.graphics.ColorSpace;
 import android.util.TypedValue;
 import androidx.annotation.Nullable;
 import androidx.core.content.res.ResourcesCompat;
-import androidx.media3.exoplayer.upstream.CmcdData;
 import com.facebook.common.logging.FLog;
 import com.facebook.react.common.ReactConstants;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class ColorPropConverter {
     private static final String ATTR = "attr";
     private static final String ATTR_SEGMENT = "attr/";
@@ -39,7 +38,7 @@ public class ColorPropConverter {
         if (obj instanceof ReadableMap) {
             ReadableMap readableMap = (ReadableMap) obj;
             if (readableMap.hasKey("space")) {
-                return Integer.valueOf(Color.argb((int) (((float) readableMap.getDouble(CmcdData.Factory.OBJECT_TYPE_AUDIO_ONLY)) * 255.0f), (int) (((float) readableMap.getDouble("r")) * 255.0f), (int) (((float) readableMap.getDouble("g")) * 255.0f), (int) (((float) readableMap.getDouble("b")) * 255.0f)));
+                return Integer.valueOf(Color.argb((int) (((float) readableMap.getDouble("a")) * 255.0f), (int) (((float) readableMap.getDouble("r")) * 255.0f), (int) (((float) readableMap.getDouble("g")) * 255.0f), (int) (((float) readableMap.getDouble("b")) * 255.0f)));
             }
             ReadableArray array = readableMap.getArray(JSON_KEY);
             if (array == null) {
@@ -71,7 +70,7 @@ public class ColorPropConverter {
             ReadableMap readableMap = (ReadableMap) obj;
             if (supportWideGamut() && readableMap.hasKey("space")) {
                 String string = readableMap.getString("space");
-                return Color.valueOf(Color.pack((float) readableMap.getDouble("r"), (float) readableMap.getDouble("g"), (float) readableMap.getDouble("b"), (float) readableMap.getDouble(CmcdData.Factory.OBJECT_TYPE_AUDIO_ONLY), ColorSpace.get((string == null || !string.equals("display-p3")) ? ColorSpace.Named.SRGB : ColorSpace.Named.DISPLAY_P3)));
+                return Color.valueOf(Color.pack((float) readableMap.getDouble("r"), (float) readableMap.getDouble("g"), (float) readableMap.getDouble("b"), (float) readableMap.getDouble("a"), ColorSpace.get((string == null || !string.equals("display-p3")) ? ColorSpace.Named.SRGB : ColorSpace.Named.DISPLAY_P3)));
             }
             ReadableArray array = readableMap.getArray(JSON_KEY);
             if (array == null) {
@@ -95,7 +94,7 @@ public class ColorPropConverter {
                 return Integer.valueOf(colorInstance.toArgb());
             }
         } catch (JSApplicationCausedNativeException e) {
-            FLog.m1334w(ReactConstants.TAG, e, "Error extracting color from WideGamut", new Object[0]);
+            FLog.w(ReactConstants.TAG, e, "Error extracting color from WideGamut", new Object[0]);
         }
         return getColorInteger(obj, context);
     }
@@ -104,15 +103,15 @@ public class ColorPropConverter {
         try {
             return getColor(obj, context);
         } catch (JSApplicationCausedNativeException e) {
-            FLog.m1334w(ReactConstants.TAG, e, "Error converting ColorValue", new Object[0]);
+            FLog.w(ReactConstants.TAG, e, "Error converting ColorValue", new Object[0]);
             return Integer.valueOf(i);
         }
     }
 
     public static Integer resolveResourcePath(Context context, @Nullable String str) {
         if (str != null && !str.isEmpty()) {
-            boolean zStartsWith = str.startsWith("@");
-            boolean zStartsWith2 = str.startsWith("?");
+            boolean zStartsWith = str.startsWith(PREFIX_RESOURCE);
+            boolean zStartsWith2 = str.startsWith(PREFIX_ATTR);
             String strSubstring = str.substring(1);
             try {
                 if (zStartsWith) {
@@ -128,7 +127,7 @@ public class ColorPropConverter {
     }
 
     private static int resolveResource(Context context, String str) {
-        String[] strArrSplit = str.split(":");
+        String[] strArrSplit = str.split(PACKAGE_DELIMITER);
         String packageName = context.getPackageName();
         if (strArrSplit.length > 1) {
             packageName = strArrSplit[0];
@@ -141,7 +140,7 @@ public class ColorPropConverter {
 
     private static int resolveThemeAttribute(Context context, String str) {
         String strReplaceAll = str.replaceAll(ATTR_SEGMENT, "");
-        String[] strArrSplit = strReplaceAll.split(":");
+        String[] strArrSplit = strReplaceAll.split(PACKAGE_DELIMITER);
         String packageName = context.getPackageName();
         if (strArrSplit.length > 1) {
             packageName = strArrSplit[0];

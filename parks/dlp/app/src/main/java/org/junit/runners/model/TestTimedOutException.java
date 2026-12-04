@@ -2,7 +2,7 @@ package org.junit.runners.model;
 
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class TestTimedOutException extends Exception {
     private static final long serialVersionUID = 31935685163547539L;
     private final TimeUnit timeUnit;

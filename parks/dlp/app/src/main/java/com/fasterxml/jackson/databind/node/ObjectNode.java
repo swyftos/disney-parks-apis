@@ -22,7 +22,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class ObjectNode extends ContainerNode<ObjectNode> implements Serializable {
     private static final long serialVersionUID = 1;
     protected final Map<String, JsonNode> _children;

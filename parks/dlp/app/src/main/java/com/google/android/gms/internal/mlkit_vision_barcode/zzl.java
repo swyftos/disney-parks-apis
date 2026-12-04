@@ -6,31 +6,31 @@ import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "ContactInfoCreator")
 @SafeParcelable.Reserved({1})
 public final class zzl extends AbstractSafeParcelable {
     public static final Parcelable.Creator<zzl> CREATOR = new zzy();
 
-    @SafeParcelable.Field(m1451id = 2)
+    @SafeParcelable.Field(id = 2)
     public zzp zza;
 
-    @SafeParcelable.Field(m1451id = 3)
+    @SafeParcelable.Field(id = 3)
     public String zzb;
 
-    @SafeParcelable.Field(m1451id = 4)
+    @SafeParcelable.Field(id = 4)
     public String zzc;
 
-    @SafeParcelable.Field(m1451id = 5)
+    @SafeParcelable.Field(id = 5)
     public zzq[] zzd;
 
-    @SafeParcelable.Field(m1451id = 6)
+    @SafeParcelable.Field(id = 6)
     public zzn[] zze;
 
-    @SafeParcelable.Field(m1451id = 7)
+    @SafeParcelable.Field(id = 7)
     public String[] zzf;
 
-    @SafeParcelable.Field(m1451id = 8)
+    @SafeParcelable.Field(id = 8)
     public zzi[] zzg;
 
     public zzl() {
@@ -50,7 +50,7 @@ public final class zzl extends AbstractSafeParcelable {
     }
 
     @SafeParcelable.Constructor
-    public zzl(@SafeParcelable.Param(m1452id = 2) zzp zzpVar, @SafeParcelable.Param(m1452id = 3) String str, @SafeParcelable.Param(m1452id = 4) String str2, @SafeParcelable.Param(m1452id = 5) zzq[] zzqVarArr, @SafeParcelable.Param(m1452id = 6) zzn[] zznVarArr, @SafeParcelable.Param(m1452id = 7) String[] strArr, @SafeParcelable.Param(m1452id = 8) zzi[] zziVarArr) {
+    public zzl(@SafeParcelable.Param(id = 2) zzp zzpVar, @SafeParcelable.Param(id = 3) String str, @SafeParcelable.Param(id = 4) String str2, @SafeParcelable.Param(id = 5) zzq[] zzqVarArr, @SafeParcelable.Param(id = 6) zzn[] zznVarArr, @SafeParcelable.Param(id = 7) String[] strArr, @SafeParcelable.Param(id = 8) zzi[] zziVarArr) {
         this.zza = zzpVar;
         this.zzb = str;
         this.zzc = str2;

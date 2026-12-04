@@ -6,7 +6,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public interface ImageHeaderParser {
     public static final int UNKNOWN_ORIENTATION = -1;
 
@@ -44,13 +44,13 @@ public interface ImageHeaderParser {
         }
 
         public boolean isWebp() {
-            int i = C22851.$SwitchMap$com$bumptech$glide$load$ImageHeaderParser$ImageType[ordinal()];
+            int i = AnonymousClass1.$SwitchMap$com$bumptech$glide$load$ImageHeaderParser$ImageType[ordinal()];
             return i == 1 || i == 2 || i == 3;
         }
     }
 
-    /* JADX INFO: renamed from: com.bumptech.glide.load.ImageHeaderParser$1 */
-    static /* synthetic */ class C22851 {
+    /* JADX INFO: renamed from: com.bumptech.glide.load.ImageHeaderParser$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$bumptech$glide$load$ImageHeaderParser$ImageType;
 
         static {

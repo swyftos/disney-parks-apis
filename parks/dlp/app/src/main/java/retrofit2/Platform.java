@@ -9,9 +9,8 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.Executor;
-import org.apache.commons.lang3.SystemProperties;
 
-/* JADX INFO: loaded from: classes7.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 class Platform {
     private static final Platform PLATFORM = findPlatform();
     private final boolean hasJava8Types;
@@ -26,7 +25,7 @@ class Platform {
     }
 
     private static Platform findPlatform() {
-        if ("Dalvik".equals(System.getProperty(SystemProperties.JAVA_VM_NAME))) {
+        if ("Dalvik".equals(System.getProperty("java.vm.name"))) {
             return new Android();
         }
         return new Platform(true);

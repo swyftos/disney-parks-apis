@@ -1,6 +1,5 @@
 package com.google.common.primitives;
 
-import androidx.constraintlayout.core.motion.utils.TypedValues;
 import com.google.common.annotations.GwtCompatible;
 import com.google.common.annotations.GwtIncompatible;
 import com.google.common.base.Converter;
@@ -13,10 +12,8 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.RandomAccess;
-import kotlin.jvm.internal.ShortCompanionObject;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible(emulated = true)
 public final class Shorts extends ShortsMethodsForWeb {
     public static final int BYTES = 2;
@@ -28,7 +25,7 @@ public final class Shorts extends ShortsMethodsForWeb {
 
     @GwtIncompatible
     public static short fromBytes(byte b, byte b2) {
-        return (short) ((b << 8) | (b2 & 255));
+        return (short) ((b << 8) | (b2 & UnsignedBytes.MAX_VALUE));
     }
 
     public static int hashCode(short s) {
@@ -37,9 +34,12 @@ public final class Shorts extends ShortsMethodsForWeb {
 
     public static short saturatedCast(long j) {
         if (j > 32767) {
-            return ShortCompanionObject.MAX_VALUE;
+            return Short.MAX_VALUE;
         }
-        return j < -32768 ? ShortCompanionObject.MIN_VALUE : (short) j;
+        if (j < -32768) {
+            return Short.MIN_VALUE;
+        }
+        return (short) j;
     }
 
     public static short checkedCast(long j) {
@@ -74,7 +74,7 @@ public final class Shorts extends ShortsMethodsForWeb {
 
     public static int indexOf(short[] sArr, short[] sArr2) {
         Preconditions.checkNotNull(sArr, "array");
-        Preconditions.checkNotNull(sArr2, TypedValues.AttributesType.S_TARGET);
+        Preconditions.checkNotNull(sArr2, "target");
         if (sArr2.length == 0) {
             return 0;
         }
@@ -419,7 +419,7 @@ public final class Shorts extends ShortsMethodsForWeb {
         @Override // java.util.AbstractCollection
         public String toString() {
             StringBuilder sb = new StringBuilder(size() * 6);
-            sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+            sb.append('[');
             sb.append((int) this.array[this.start]);
             int i = this.start;
             while (true) {
@@ -428,7 +428,7 @@ public final class Shorts extends ShortsMethodsForWeb {
                     sb.append(", ");
                     sb.append((int) this.array[i]);
                 } else {
-                    sb.append(AbstractJsonLexerKt.END_LIST);
+                    sb.append(']');
                     return sb.toString();
                 }
             }

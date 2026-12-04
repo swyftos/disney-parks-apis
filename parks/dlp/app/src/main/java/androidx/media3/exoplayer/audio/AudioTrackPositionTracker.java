@@ -1,15 +1,14 @@
 package androidx.media3.exoplayer.audio;
 
 import android.media.AudioTrack;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.Clock;
 import androidx.media3.common.util.Util;
 import androidx.media3.exoplayer.dash.DashMediaSource;
 import java.lang.reflect.Method;
-import org.bouncycastle.asn1.cmc.BodyPartID;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class AudioTrackPositionTracker {
     private AudioTimestampPoller audioTimestampPoller;
     private AudioTrack audioTrack;
@@ -86,8 +85,8 @@ final class AudioTrackPositionTracker {
         this.sumRawPlaybackHeadPosition = 0L;
         this.passthroughWorkaroundPauseOffset = 0L;
         this.hasData = false;
-        this.stopTimestampUs = C0740C.TIME_UNSET;
-        this.forceResetWorkaroundTimeMs = C0740C.TIME_UNSET;
+        this.stopTimestampUs = C.TIME_UNSET;
+        this.forceResetWorkaroundTimeMs = C.TIME_UNSET;
         this.lastLatencySampleTimeUs = 0L;
         this.latencyUs = 0L;
         this.audioTrackPlaybackSpeed = 1.0f;
@@ -146,7 +145,7 @@ final class AudioTrackPositionTracker {
     }
 
     public void start() {
-        if (this.stopTimestampUs != C0740C.TIME_UNSET) {
+        if (this.stopTimestampUs != C.TIME_UNSET) {
             this.stopTimestampUs = Util.msToUs(this.clock.elapsedRealtime());
         }
         ((AudioTimestampPoller) Assertions.checkNotNull(this.audioTimestampPoller)).reset();
@@ -181,7 +180,7 @@ final class AudioTrackPositionTracker {
     }
 
     public boolean isStalled(long j) {
-        return this.forceResetWorkaroundTimeMs != C0740C.TIME_UNSET && j > 0 && this.clock.elapsedRealtime() - this.forceResetWorkaroundTimeMs >= 200;
+        return this.forceResetWorkaroundTimeMs != C.TIME_UNSET && j > 0 && this.clock.elapsedRealtime() - this.forceResetWorkaroundTimeMs >= 200;
     }
 
     public void handleEndOfStream(long j) {
@@ -196,7 +195,7 @@ final class AudioTrackPositionTracker {
 
     public boolean pause() {
         resetSyncParams();
-        if (this.stopTimestampUs == C0740C.TIME_UNSET) {
+        if (this.stopTimestampUs == C.TIME_UNSET) {
             ((AudioTimestampPoller) Assertions.checkNotNull(this.audioTimestampPoller)).reset();
             return true;
         }
@@ -317,7 +316,7 @@ final class AudioTrackPositionTracker {
 
     private long getPlaybackHeadPosition() {
         long jElapsedRealtime = this.clock.elapsedRealtime();
-        if (this.stopTimestampUs != C0740C.TIME_UNSET) {
+        if (this.stopTimestampUs != C.TIME_UNSET) {
             if (((AudioTrack) Assertions.checkNotNull(this.audioTrack)).getPlayState() == 2) {
                 return this.stopPlaybackHeadPosition;
             }
@@ -336,7 +335,7 @@ final class AudioTrackPositionTracker {
         if (playState == 1) {
             return;
         }
-        long playbackHeadPosition = ((long) audioTrack.getPlaybackHeadPosition()) & BodyPartID.bodyIdMax;
+        long playbackHeadPosition = ((long) audioTrack.getPlaybackHeadPosition()) & 4294967295L;
         if (this.needsPassthroughWorkarounds) {
             if (playState == 2 && playbackHeadPosition == 0) {
                 this.passthroughWorkaroundPauseOffset = this.rawPlaybackHeadPosition;
@@ -345,13 +344,13 @@ final class AudioTrackPositionTracker {
         }
         if (Util.SDK_INT <= 29) {
             if (playbackHeadPosition == 0 && this.rawPlaybackHeadPosition > 0 && playState == 3) {
-                if (this.forceResetWorkaroundTimeMs == C0740C.TIME_UNSET) {
+                if (this.forceResetWorkaroundTimeMs == C.TIME_UNSET) {
                     this.forceResetWorkaroundTimeMs = j;
                     return;
                 }
                 return;
             }
-            this.forceResetWorkaroundTimeMs = C0740C.TIME_UNSET;
+            this.forceResetWorkaroundTimeMs = C.TIME_UNSET;
         }
         long j2 = this.rawPlaybackHeadPosition;
         if (j2 > playbackHeadPosition) {

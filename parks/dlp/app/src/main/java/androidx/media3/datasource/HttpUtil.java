@@ -8,7 +8,7 @@ import androidx.media3.common.util.UnstableApi;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class HttpUtil {
     private static final Pattern CONTENT_RANGE_WITH_START_AND_END = Pattern.compile("bytes (\\d+)-(\\d+)/(?:\\d+|\\*)");
@@ -48,7 +48,7 @@ public final class HttpUtil {
             try {
                 j = Long.parseLong(str);
             } catch (NumberFormatException unused) {
-                Log.m226e("HttpUtil", "Unexpected Content-Length [" + str + "]");
+                Log.e("HttpUtil", "Unexpected Content-Length [" + str + "]");
                 j = -1;
             }
         }
@@ -67,10 +67,10 @@ public final class HttpUtil {
             if (j == j2) {
                 return j;
             }
-            Log.m230w("HttpUtil", "Inconsistent headers [" + str + "] [" + str2 + "]");
+            Log.w("HttpUtil", "Inconsistent headers [" + str + "] [" + str2 + "]");
             return Math.max(j, j2);
         } catch (NumberFormatException unused2) {
-            Log.m226e("HttpUtil", "Unexpected Content-Range [" + str2 + "]");
+            Log.e("HttpUtil", "Unexpected Content-Range [" + str2 + "]");
             return j;
         }
     }

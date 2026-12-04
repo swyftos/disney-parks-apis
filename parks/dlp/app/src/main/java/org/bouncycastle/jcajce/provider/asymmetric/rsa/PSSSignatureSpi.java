@@ -1,6 +1,5 @@
 package org.bouncycastle.jcajce.provider.asymmetric.rsa;
 
-import ch.qos.logback.core.joran.action.ActionConst;
 import java.io.ByteArrayOutputStream;
 import java.security.AlgorithmParameters;
 import java.security.InvalidAlgorithmParameterException;
@@ -29,7 +28,7 @@ import org.bouncycastle.jcajce.provider.util.DigestFactory;
 import org.bouncycastle.jcajce.util.BCJcaJceHelper;
 import org.bouncycastle.jcajce.util.JcaJceHelper;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class PSSSignatureSpi extends SignatureSpi {
     private Digest contentDigest;
     private AlgorithmParameters engineParams;
@@ -71,7 +70,7 @@ public class PSSSignatureSpi extends SignatureSpi {
 
         @Override // org.bouncycastle.crypto.Digest
         public String getAlgorithmName() {
-            return ActionConst.NULL;
+            return "NULL";
         }
 
         @Override // org.bouncycastle.crypto.Digest

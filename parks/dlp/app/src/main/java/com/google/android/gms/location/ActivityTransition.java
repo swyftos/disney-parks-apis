@@ -12,7 +12,7 @@ import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "ActivityTransitionCreator")
 @SafeParcelable.Reserved({1000})
 public class ActivityTransition extends AbstractSafeParcelable {

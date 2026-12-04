@@ -1,6 +1,7 @@
 package ch.qos.logback.core.sift;
 
 import ch.qos.logback.core.Appender;
+import ch.qos.logback.core.CoreConstants;
 import ch.qos.logback.core.joran.GenericConfigurator;
 import ch.qos.logback.core.joran.action.DefinePropertyAction;
 import ch.qos.logback.core.joran.action.NestedBasicPropertyIA;
@@ -15,7 +16,7 @@ import ch.qos.logback.core.joran.spi.RuleStore;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class SiftingJoranConfiguratorBase<E> extends GenericConfigurator {
     int errorEmmissionCount = 0;
     protected final String key;
@@ -70,6 +71,6 @@ public abstract class SiftingJoranConfiguratorBase<E> extends GenericConfigurato
     }
 
     public String toString() {
-        return getClass().getName() + "{" + this.key + "=" + this.value + '}';
+        return getClass().getName() + "{" + this.key + "=" + this.value + CoreConstants.CURLY_RIGHT;
     }
 }

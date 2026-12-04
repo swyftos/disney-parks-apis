@@ -7,9 +7,8 @@ import androidx.annotation.Nullable;
 import androidx.camera.video.AudioStats;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
-import com.facebook.imageutils.JfifUtil;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class VideoSize {
 
     @IntRange(from = 0)
@@ -18,7 +17,7 @@ public final class VideoSize {
     @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, fromInclusive = false)
     public final float pixelWidthHeightRatio;
 
-    @IntRange(from = 0, m4to = 359)
+    @IntRange(from = 0, to = 359)
     public final int unappliedRotationDegrees;
 
     @IntRange(from = 0)
@@ -35,7 +34,7 @@ public final class VideoSize {
     }
 
     @UnstableApi
-    public VideoSize(@IntRange(from = 0) int i, @IntRange(from = 0) int i2, @IntRange(from = 0, m4to = 359) int i3, @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, fromInclusive = false) float f) {
+    public VideoSize(@IntRange(from = 0) int i, @IntRange(from = 0) int i2, @IntRange(from = 0, to = 359) int i3, @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, fromInclusive = false) float f) {
         this.width = i;
         this.height = i2;
         this.unappliedRotationDegrees = i3;
@@ -54,7 +53,7 @@ public final class VideoSize {
     }
 
     public int hashCode() {
-        return ((((((JfifUtil.MARKER_EOI + this.width) * 31) + this.height) * 31) + this.unappliedRotationDegrees) * 31) + Float.floatToRawIntBits(this.pixelWidthHeightRatio);
+        return ((((((217 + this.width) * 31) + this.height) * 31) + this.unappliedRotationDegrees) * 31) + Float.floatToRawIntBits(this.pixelWidthHeightRatio);
     }
 
     @UnstableApi

@@ -6,17 +6,13 @@ import java.util.List;
 import java.util.function.Consumer;
 import org.apache.commons.lang3.math.NumberUtils;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class BooleanUtils {
     private static final List BOOLEAN_LIST = Collections.unmodifiableList(Arrays.asList(Boolean.FALSE, Boolean.TRUE));
     public static final String FALSE = "false";
-
-    /* JADX INFO: renamed from: NO */
-    public static final String f3980NO = "no";
+    public static final String NO = "no";
     public static final String OFF = "off";
-
-    /* JADX INFO: renamed from: ON */
-    public static final String f3981ON = "on";
+    public static final String ON = "on";
     public static final String TRUE = "true";
     public static final String YES = "yes";
 
@@ -111,8 +107,7 @@ public class BooleanUtils {
         return Boolean.valueOf(oneHot(ArrayUtils.toPrimitive(boolArr)));
     }
 
-    /* JADX INFO: renamed from: or */
-    public static boolean m1940or(boolean... zArr) {
+    public static boolean or(boolean... zArr) {
         ObjectUtils.requireNonEmpty(zArr, "array");
         for (boolean z : zArr) {
             if (z) {
@@ -122,10 +117,9 @@ public class BooleanUtils {
         return false;
     }
 
-    /* JADX INFO: renamed from: or */
-    public static Boolean m1939or(Boolean... boolArr) {
+    public static Boolean or(Boolean... boolArr) {
         ObjectUtils.requireNonEmpty(boolArr, "array");
-        return m1940or(ArrayUtils.toPrimitive(boolArr)) ? Boolean.TRUE : Boolean.FALSE;
+        return or(ArrayUtils.toPrimitive(boolArr)) ? Boolean.TRUE : Boolean.FALSE;
     }
 
     public static boolean[] primitiveValues() {
@@ -241,7 +235,7 @@ public class BooleanUtils {
     }
 
     public static Boolean toBooleanObject(String str) {
-        if (str == "true") {
+        if (str == TRUE) {
             return Boolean.TRUE;
         }
         if (str == null) {
@@ -401,19 +395,19 @@ public class BooleanUtils {
     }
 
     public static String toStringTrueFalse(boolean z) {
-        return toString(z, "true", "false");
+        return toString(z, TRUE, FALSE);
     }
 
     public static String toStringTrueFalse(Boolean bool) {
-        return toString(bool, "true", "false", null);
+        return toString(bool, TRUE, FALSE, null);
     }
 
     public static String toStringYesNo(boolean z) {
-        return toString(z, YES, f3980NO);
+        return toString(z, YES, NO);
     }
 
     public static String toStringYesNo(Boolean bool) {
-        return toString(bool, YES, f3980NO, null);
+        return toString(bool, YES, NO, null);
     }
 
     public static List<Boolean> values() {

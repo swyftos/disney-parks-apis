@@ -1,8 +1,6 @@
 package kotlin.ranges;
 
-import ch.qos.logback.classic.pattern.CallerDataConverter;
-
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class ClosedFloatRange implements ClosedFloatingPointRange {
     private final float _endInclusive;
     private final float _start;
@@ -17,7 +15,7 @@ final class ClosedFloatRange implements ClosedFloatingPointRange {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // kotlin.ranges.ClosedFloatingPointRange, kotlin.ranges.ClosedRange
+    @Override // kotlin.ranges.ClosedFloatingPointRange, kotlin.ranges.ClosedRange, kotlin.ranges.OpenEndRange
     public /* bridge */ /* synthetic */ boolean contains(Comparable comparable) {
         return contains(((Number) comparable).floatValue());
     }
@@ -28,7 +26,7 @@ final class ClosedFloatRange implements ClosedFloatingPointRange {
         return lessThanOrEquals(((Number) comparable).floatValue(), ((Number) comparable2).floatValue());
     }
 
-    @Override // kotlin.ranges.ClosedRange
+    @Override // kotlin.ranges.ClosedRange, kotlin.ranges.OpenEndRange
     public Float getStart() {
         return Float.valueOf(this._start);
     }
@@ -42,7 +40,7 @@ final class ClosedFloatRange implements ClosedFloatingPointRange {
         return f >= this._start && f <= this._endInclusive;
     }
 
-    @Override // kotlin.ranges.ClosedFloatingPointRange, kotlin.ranges.ClosedRange
+    @Override // kotlin.ranges.ClosedFloatingPointRange, kotlin.ranges.ClosedRange, kotlin.ranges.OpenEndRange
     public boolean isEmpty() {
         return this._start > this._endInclusive;
     }
@@ -67,6 +65,6 @@ final class ClosedFloatRange implements ClosedFloatingPointRange {
     }
 
     public String toString() {
-        return this._start + CallerDataConverter.DEFAULT_RANGE_DELIMITER + this._endInclusive;
+        return this._start + ".." + this._endInclusive;
     }
 }

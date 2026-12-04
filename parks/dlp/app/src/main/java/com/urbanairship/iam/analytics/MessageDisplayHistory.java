@@ -1,9 +1,5 @@
 package com.urbanairship.iam.analytics;
 
-import androidx.camera.video.AudioStats;
-import ch.qos.logback.core.CoreConstants;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
 import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonExtensionsKt;
 import com.urbanairship.json.JsonList;
@@ -23,8 +19,8 @@ import kotlin.reflect.KClass;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u00008\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0004\b\u0080\b\u0018\u0000 \u00182\u00020\u0001:\u0003\u0018\u0019\u001aB\u001d\u0012\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\u0002\u0010\u0006J\u000b\u0010\u000b\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u000b\u0010\f\u001a\u0004\u0018\u00010\u0005HÆ\u0003J!\u0010\r\u001a\u00020\u00002\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005HÆ\u0001J\u0013\u0010\u000e\u001a\u00020\u000f2\b\u0010\u0010\u001a\u0004\u0018\u00010\u0011HÖ\u0003J\t\u0010\u0012\u001a\u00020\u0013HÖ\u0001J\b\u0010\u0014\u001a\u00020\u0015H\u0016J\t\u0010\u0016\u001a\u00020\u0017HÖ\u0001R\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0013\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\n¨\u0006\u001b"}, m1836d2 = {"Lcom/urbanairship/iam/analytics/MessageDisplayHistory;", "Lcom/urbanairship/json/JsonSerializable;", "lastImpression", "Lcom/urbanairship/iam/analytics/MessageDisplayHistory$LastImpression;", "lastDisplay", "Lcom/urbanairship/iam/analytics/MessageDisplayHistory$LastDisplay;", "(Lcom/urbanairship/iam/analytics/MessageDisplayHistory$LastImpression;Lcom/urbanairship/iam/analytics/MessageDisplayHistory$LastDisplay;)V", "getLastDisplay", "()Lcom/urbanairship/iam/analytics/MessageDisplayHistory$LastDisplay;", "getLastImpression", "()Lcom/urbanairship/iam/analytics/MessageDisplayHistory$LastImpression;", "component1", "component2", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "toString", "", "Companion", "LastDisplay", "LastImpression", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u00008\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0004\b\u0080\b\u0018\u0000 \u00182\u00020\u0001:\u0003\u0018\u0019\u001aB\u001d\u0012\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\u0002\u0010\u0006J\u000b\u0010\u000b\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u000b\u0010\f\u001a\u0004\u0018\u00010\u0005HÆ\u0003J!\u0010\r\u001a\u00020\u00002\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005HÆ\u0001J\u0013\u0010\u000e\u001a\u00020\u000f2\b\u0010\u0010\u001a\u0004\u0018\u00010\u0011HÖ\u0003J\t\u0010\u0012\u001a\u00020\u0013HÖ\u0001J\b\u0010\u0014\u001a\u00020\u0015H\u0016J\t\u0010\u0016\u001a\u00020\u0017HÖ\u0001R\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0013\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\n¨\u0006\u001b"}, d2 = {"Lcom/urbanairship/iam/analytics/MessageDisplayHistory;", "Lcom/urbanairship/json/JsonSerializable;", "lastImpression", "Lcom/urbanairship/iam/analytics/MessageDisplayHistory$LastImpression;", "lastDisplay", "Lcom/urbanairship/iam/analytics/MessageDisplayHistory$LastDisplay;", "(Lcom/urbanairship/iam/analytics/MessageDisplayHistory$LastImpression;Lcom/urbanairship/iam/analytics/MessageDisplayHistory$LastDisplay;)V", "getLastDisplay", "()Lcom/urbanairship/iam/analytics/MessageDisplayHistory$LastDisplay;", "getLastImpression", "()Lcom/urbanairship/iam/analytics/MessageDisplayHistory$LastImpression;", "component1", "component2", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "toString", "", "Companion", "LastDisplay", "LastImpression", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 public final /* data */ class MessageDisplayHistory implements JsonSerializable {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -33,6 +29,7 @@ public final /* data */ class MessageDisplayHistory implements JsonSerializable 
     private final LastDisplay lastDisplay;
     private final LastImpression lastImpression;
 
+    /* JADX WARN: Multi-variable type inference failed */
     public MessageDisplayHistory() {
         this(null, 0 == true ? 1 : 0, 3, 0 == true ? 1 : 0);
     }
@@ -84,7 +81,7 @@ public final /* data */ class MessageDisplayHistory implements JsonSerializable 
 
     @NotNull
     public String toString() {
-        return "MessageDisplayHistory(lastImpression=" + this.lastImpression + ", lastDisplay=" + this.lastDisplay + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+        return "MessageDisplayHistory(lastImpression=" + this.lastImpression + ", lastDisplay=" + this.lastDisplay + ')';
     }
 
     public MessageDisplayHistory(@Nullable LastImpression lastImpression, @Nullable LastDisplay lastDisplay) {
@@ -106,7 +103,7 @@ public final /* data */ class MessageDisplayHistory implements JsonSerializable 
         return this.lastDisplay;
     }
 
-    @Metadata(m1835d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0010\u000e\n\u0002\b\t\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0080\b\u0018\u0000 \u00172\u00020\u0001:\u0001\u0017B\u0015\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\t\u0010\u000b\u001a\u00020\u0003HÆ\u0003J\t\u0010\f\u001a\u00020\u0005HÆ\u0003J\u001d\u0010\r\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0005HÆ\u0001J\u0013\u0010\u000e\u001a\u00020\u000f2\b\u0010\u0010\u001a\u0004\u0018\u00010\u0011HÖ\u0003J\t\u0010\u0012\u001a\u00020\u0013HÖ\u0001J\b\u0010\u0014\u001a\u00020\u0015H\u0016J\t\u0010\u0016\u001a\u00020\u0005HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\n¨\u0006\u0018"}, m1836d2 = {"Lcom/urbanairship/iam/analytics/MessageDisplayHistory$LastImpression;", "Lcom/urbanairship/json/JsonSerializable;", "date", "", "triggerSessionId", "", "(JLjava/lang/String;)V", "getDate", "()J", "getTriggerSessionId", "()Ljava/lang/String;", "component1", "component2", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "toString", "Companion", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0010\u000e\n\u0002\b\t\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0080\b\u0018\u0000 \u00172\u00020\u0001:\u0001\u0017B\u0015\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\t\u0010\u000b\u001a\u00020\u0003HÆ\u0003J\t\u0010\f\u001a\u00020\u0005HÆ\u0003J\u001d\u0010\r\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0005HÆ\u0001J\u0013\u0010\u000e\u001a\u00020\u000f2\b\u0010\u0010\u001a\u0004\u0018\u00010\u0011HÖ\u0003J\t\u0010\u0012\u001a\u00020\u0013HÖ\u0001J\b\u0010\u0014\u001a\u00020\u0015H\u0016J\t\u0010\u0016\u001a\u00020\u0005HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\n¨\u0006\u0018"}, d2 = {"Lcom/urbanairship/iam/analytics/MessageDisplayHistory$LastImpression;", "Lcom/urbanairship/json/JsonSerializable;", "date", "", "triggerSessionId", "", "(JLjava/lang/String;)V", "getDate", "()J", "getTriggerSessionId", "()Ljava/lang/String;", "component1", "component2", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "toString", "Companion", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class LastImpression implements JsonSerializable {
 
         /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -159,7 +156,7 @@ public final /* data */ class MessageDisplayHistory implements JsonSerializable 
 
         @NotNull
         public String toString() {
-            return "LastImpression(date=" + this.date + ", triggerSessionId=" + this.triggerSessionId + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "LastImpression(date=" + this.date + ", triggerSessionId=" + this.triggerSessionId + ')';
         }
 
         public LastImpression(long j, @NotNull String triggerSessionId) {
@@ -177,7 +174,7 @@ public final /* data */ class MessageDisplayHistory implements JsonSerializable 
             return this.triggerSessionId;
         }
 
-        @Metadata(m1835d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tR\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\n"}, m1836d2 = {"Lcom/urbanairship/iam/analytics/MessageDisplayHistory$LastImpression$Companion;", "", "()V", "KEY_DATE", "", "KEY_TRIGGER_SESSION_ID", "fromJson", "Lcom/urbanairship/iam/analytics/MessageDisplayHistory$LastImpression;", "value", "Lcom/urbanairship/json/JsonValue;", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tR\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\n"}, d2 = {"Lcom/urbanairship/iam/analytics/MessageDisplayHistory$LastImpression$Companion;", "", "()V", "KEY_DATE", "", "KEY_TRIGGER_SESSION_ID", "fromJson", "Lcom/urbanairship/iam/analytics/MessageDisplayHistory$LastImpression;", "value", "Lcom/urbanairship/json/JsonValue;", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         @SourceDebugExtension({"SMAP\nMessageDisplayHistory.kt\nKotlin\n*S Kotlin\n*F\n+ 1 MessageDisplayHistory.kt\ncom/urbanairship/iam/analytics/MessageDisplayHistory$LastImpression$Companion\n+ 2 JsonExtensions.kt\ncom/urbanairship/json/JsonExtensionsKt\n*L\n1#1,114:1\n44#2,15:115\n44#2,15:130\n*S KotlinDebug\n*F\n+ 1 MessageDisplayHistory.kt\ncom/urbanairship/iam/analytics/MessageDisplayHistory$LastImpression$Companion\n*L\n30#1:115,15\n31#1:130,15\n*E\n"})
         public static final class Companion {
             public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
@@ -239,7 +236,7 @@ public final /* data */ class MessageDisplayHistory implements JsonSerializable 
                 Intrinsics.checkNotNullExpressionValue(jsonMapRequireMap, "requireMap(...)");
                 JsonValue jsonValue3 = jsonMapRequireMap.get("date");
                 if (jsonValue3 == null) {
-                    throw new JsonException("Missing required field: 'date" + CoreConstants.SINGLE_QUOTE_CHAR);
+                    throw new JsonException("Missing required field: 'date'");
                 }
                 KClass orCreateKotlinClass2 = Reflection.getOrCreateKotlinClass(Long.class);
                 if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(String.class))) {
@@ -260,17 +257,17 @@ public final /* data */ class MessageDisplayHistory implements JsonSerializable 
                             lValueOf = Long.valueOf(jsonValue3.getLong(0L));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(ULong.class))) {
                             str = "' for field '";
-                            lValueOf = (Long) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue3.getLong(0L)));
+                            lValueOf = (Long) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue3.getLong(0L)));
                         } else {
                             str = "' for field '";
                             if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                lValueOf = (Long) Double.valueOf(jsonValue3.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                lValueOf = (Long) Double.valueOf(jsonValue3.getDouble(0.0d));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                lValueOf = (Long) Float.valueOf(jsonValue3.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                lValueOf = (Long) Float.valueOf(jsonValue3.getFloat(0.0f));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                 lValueOf = (Long) Integer.valueOf(jsonValue3.getInt(0));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                lValueOf = (Long) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue3.getInt(0)));
+                                lValueOf = (Long) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue3.getInt(0)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                 Object objOptList2 = jsonValue3.optList();
                                 if (objOptList2 == null) {
@@ -285,9 +282,9 @@ public final /* data */ class MessageDisplayHistory implements JsonSerializable 
                                 lValueOf = (Long) objOptMap2;
                             } else {
                                 if (!Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                    throw new JsonException("Invalid type '" + Long.class.getSimpleName() + str + "date" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                    throw new JsonException("Invalid type '" + Long.class.getSimpleName() + str + "date'");
                                 }
-                                Object jsonValue4 = jsonValue3.toJsonValue();
+                                Object jsonValue4 = jsonValue3.getJsonValue();
                                 if (jsonValue4 == null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.Long");
                                 }
@@ -297,7 +294,7 @@ public final /* data */ class MessageDisplayHistory implements JsonSerializable 
                         jLongValue = lValueOf.longValue();
                         jsonValue = jsonMapRequireMap.get("trigger_session_id");
                         if (jsonValue != null) {
-                            throw new JsonException("Missing required field: 'trigger_session_id" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Missing required field: 'trigger_session_id'");
                         }
                         orCreateKotlinClass = Reflection.getOrCreateKotlinClass(String.class);
                         if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(String.class))) {
@@ -315,15 +312,15 @@ public final /* data */ class MessageDisplayHistory implements JsonSerializable 
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                             strOptString = (String) Long.valueOf(jsonValue.getLong(0L));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                            strOptString = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue.getLong(0L)));
+                            strOptString = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue.getLong(0L)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                            strOptString = (String) Double.valueOf(jsonValue.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                            strOptString = (String) Double.valueOf(jsonValue.getDouble(0.0d));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                            strOptString = (String) Float.valueOf(jsonValue.getFloat(BitmapDescriptorFactory.HUE_RED));
+                            strOptString = (String) Float.valueOf(jsonValue.getFloat(0.0f));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
                             strOptString = (String) Integer.valueOf(jsonValue.getInt(0));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                            strOptString = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue.getInt(0)));
+                            strOptString = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue.getInt(0)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                             objOptList = jsonValue.optList();
                             if (objOptList != null) {
@@ -338,9 +335,9 @@ public final /* data */ class MessageDisplayHistory implements JsonSerializable 
                             strOptString = (String) objOptMap;
                         } else {
                             if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "trigger_session_id" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "trigger_session_id'");
                             }
-                            jsonValue2 = jsonValue.toJsonValue();
+                            jsonValue2 = jsonValue.getJsonValue();
                             if (jsonValue2 != null) {
                                 throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                             }
@@ -354,7 +351,7 @@ public final /* data */ class MessageDisplayHistory implements JsonSerializable 
                 jLongValue = lValueOf.longValue();
                 jsonValue = jsonMapRequireMap.get("trigger_session_id");
                 if (jsonValue != null) {
-                    throw new JsonException("Missing required field: 'trigger_session_id" + CoreConstants.SINGLE_QUOTE_CHAR);
+                    throw new JsonException("Missing required field: 'trigger_session_id'");
                 }
                 orCreateKotlinClass = Reflection.getOrCreateKotlinClass(String.class);
                 if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(String.class))) {
@@ -372,15 +369,15 @@ public final /* data */ class MessageDisplayHistory implements JsonSerializable 
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                     strOptString = (String) Long.valueOf(jsonValue.getLong(0L));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                    strOptString = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue.getLong(0L)));
+                    strOptString = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue.getLong(0L)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                    strOptString = (String) Double.valueOf(jsonValue.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                    strOptString = (String) Double.valueOf(jsonValue.getDouble(0.0d));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                    strOptString = (String) Float.valueOf(jsonValue.getFloat(BitmapDescriptorFactory.HUE_RED));
+                    strOptString = (String) Float.valueOf(jsonValue.getFloat(0.0f));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
                     strOptString = (String) Integer.valueOf(jsonValue.getInt(0));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                    strOptString = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue.getInt(0)));
+                    strOptString = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue.getInt(0)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                     objOptList = jsonValue.optList();
                     if (objOptList != null) {
@@ -395,9 +392,9 @@ public final /* data */ class MessageDisplayHistory implements JsonSerializable 
                     strOptString = (String) objOptMap;
                 } else {
                     if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "trigger_session_id" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "trigger_session_id'");
                     }
-                    jsonValue2 = jsonValue.toJsonValue();
+                    jsonValue2 = jsonValue.getJsonValue();
                     if (jsonValue2 != null) {
                         throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                     }
@@ -409,14 +406,15 @@ public final /* data */ class MessageDisplayHistory implements JsonSerializable 
 
         @Override // com.urbanairship.json.JsonSerializable
         @NotNull
-        public JsonValue toJsonValue() {
-            JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.m1842to("date", Long.valueOf(this.date)), TuplesKt.m1842to("trigger_session_id", this.triggerSessionId)).toJsonValue();
+        /* JADX INFO: renamed from: toJsonValue */
+        public JsonValue getJsonValue() {
+            JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.to("date", Long.valueOf(this.date)), TuplesKt.to("trigger_session_id", this.triggerSessionId)).getJsonValue();
             Intrinsics.checkNotNullExpressionValue(jsonValue, "toJsonValue(...)");
             return jsonValue;
         }
     }
 
-    @Metadata(m1835d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0080\b\u0018\u0000 \u00122\u00020\u0001:\u0001\u0012B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001J\b\u0010\u000f\u001a\u00020\u0010H\u0016J\t\u0010\u0011\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0013"}, m1836d2 = {"Lcom/urbanairship/iam/analytics/MessageDisplayHistory$LastDisplay;", "Lcom/urbanairship/json/JsonSerializable;", "triggerSessionId", "", "(Ljava/lang/String;)V", "getTriggerSessionId", "()Ljava/lang/String;", "component1", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "toString", "Companion", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0080\b\u0018\u0000 \u00122\u00020\u0001:\u0001\u0012B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001J\b\u0010\u000f\u001a\u00020\u0010H\u0016J\t\u0010\u0011\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0013"}, d2 = {"Lcom/urbanairship/iam/analytics/MessageDisplayHistory$LastDisplay;", "Lcom/urbanairship/json/JsonSerializable;", "triggerSessionId", "", "(Ljava/lang/String;)V", "getTriggerSessionId", "()Ljava/lang/String;", "component1", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "toString", "Companion", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class LastDisplay implements JsonSerializable {
 
         /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -456,7 +454,7 @@ public final /* data */ class MessageDisplayHistory implements JsonSerializable 
 
         @NotNull
         public String toString() {
-            return "LastDisplay(triggerSessionId=" + this.triggerSessionId + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "LastDisplay(triggerSessionId=" + this.triggerSessionId + ')';
         }
 
         public LastDisplay(@NotNull String triggerSessionId) {
@@ -469,7 +467,7 @@ public final /* data */ class MessageDisplayHistory implements JsonSerializable 
             return this.triggerSessionId;
         }
 
-        @Metadata(m1835d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\bR\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\t"}, m1836d2 = {"Lcom/urbanairship/iam/analytics/MessageDisplayHistory$LastDisplay$Companion;", "", "()V", "KEY_TRIGGER_SESSION_ID", "", "fromJson", "Lcom/urbanairship/iam/analytics/MessageDisplayHistory$LastDisplay;", "value", "Lcom/urbanairship/json/JsonValue;", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\bR\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\t"}, d2 = {"Lcom/urbanairship/iam/analytics/MessageDisplayHistory$LastDisplay$Companion;", "", "()V", "KEY_TRIGGER_SESSION_ID", "", "fromJson", "Lcom/urbanairship/iam/analytics/MessageDisplayHistory$LastDisplay;", "value", "Lcom/urbanairship/json/JsonValue;", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         @SourceDebugExtension({"SMAP\nMessageDisplayHistory.kt\nKotlin\n*S Kotlin\n*F\n+ 1 MessageDisplayHistory.kt\ncom/urbanairship/iam/analytics/MessageDisplayHistory$LastDisplay$Companion\n+ 2 JsonExtensions.kt\ncom/urbanairship/json/JsonExtensionsKt\n*L\n1#1,114:1\n44#2,15:115\n*S KotlinDebug\n*F\n+ 1 MessageDisplayHistory.kt\ncom/urbanairship/iam/analytics/MessageDisplayHistory$LastDisplay$Companion\n*L\n52#1:115,15\n*E\n"})
         public static final class Companion {
             public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
@@ -487,7 +485,7 @@ public final /* data */ class MessageDisplayHistory implements JsonSerializable 
                 Intrinsics.checkNotNullExpressionValue(jsonMapRequireMap, "requireMap(...)");
                 JsonValue jsonValue = jsonMapRequireMap.get("trigger_session_id");
                 if (jsonValue == null) {
-                    throw new JsonException("Missing required field: 'trigger_session_id" + CoreConstants.SINGLE_QUOTE_CHAR);
+                    throw new JsonException("Missing required field: 'trigger_session_id'");
                 }
                 KClass orCreateKotlinClass = Reflection.getOrCreateKotlinClass(String.class);
                 if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(String.class))) {
@@ -505,15 +503,15 @@ public final /* data */ class MessageDisplayHistory implements JsonSerializable 
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                     strOptString = (String) Long.valueOf(jsonValue.getLong(0L));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                    strOptString = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue.getLong(0L)));
+                    strOptString = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue.getLong(0L)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                    strOptString = (String) Double.valueOf(jsonValue.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                    strOptString = (String) Double.valueOf(jsonValue.getDouble(0.0d));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                    strOptString = (String) Float.valueOf(jsonValue.getFloat(BitmapDescriptorFactory.HUE_RED));
+                    strOptString = (String) Float.valueOf(jsonValue.getFloat(0.0f));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
                     strOptString = (String) Integer.valueOf(jsonValue.getInt(0));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                    strOptString = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue.getInt(0)));
+                    strOptString = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue.getInt(0)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                     Object objOptList = jsonValue.optList();
                     if (objOptList == null) {
@@ -528,9 +526,9 @@ public final /* data */ class MessageDisplayHistory implements JsonSerializable 
                     strOptString = (String) objOptMap;
                 } else {
                     if (!Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'trigger_session_id" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'trigger_session_id'");
                     }
-                    Object jsonValue2 = jsonValue.toJsonValue();
+                    Object jsonValue2 = jsonValue.getJsonValue();
                     if (jsonValue2 == null) {
                         throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                     }
@@ -542,14 +540,15 @@ public final /* data */ class MessageDisplayHistory implements JsonSerializable 
 
         @Override // com.urbanairship.json.JsonSerializable
         @NotNull
-        public JsonValue toJsonValue() {
-            JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.m1842to("trigger_session_id", this.triggerSessionId)).toJsonValue();
+        /* JADX INFO: renamed from: toJsonValue */
+        public JsonValue getJsonValue() {
+            JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.to("trigger_session_id", this.triggerSessionId)).getJsonValue();
             Intrinsics.checkNotNullExpressionValue(jsonValue, "toJsonValue(...)");
             return jsonValue;
         }
     }
 
-    @Metadata(m1835d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tR\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\n"}, m1836d2 = {"Lcom/urbanairship/iam/analytics/MessageDisplayHistory$Companion;", "", "()V", "KEY_LAST_DISPLAY", "", "KEY_LAST_IMPRESSION", "fromJson", "Lcom/urbanairship/iam/analytics/MessageDisplayHistory;", "value", "Lcom/urbanairship/json/JsonValue;", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tR\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\n"}, d2 = {"Lcom/urbanairship/iam/analytics/MessageDisplayHistory$Companion;", "", "()V", "KEY_LAST_DISPLAY", "", "KEY_LAST_IMPRESSION", "fromJson", "Lcom/urbanairship/iam/analytics/MessageDisplayHistory;", "value", "Lcom/urbanairship/json/JsonValue;", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
@@ -576,8 +575,9 @@ public final /* data */ class MessageDisplayHistory implements JsonSerializable 
 
     @Override // com.urbanairship.json.JsonSerializable
     @NotNull
-    public JsonValue toJsonValue() {
-        JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.m1842to("last_impression", this.lastImpression), TuplesKt.m1842to("last_display", this.lastDisplay)).toJsonValue();
+    /* JADX INFO: renamed from: toJsonValue */
+    public JsonValue getJsonValue() {
+        JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.to("last_impression", this.lastImpression), TuplesKt.to("last_display", this.lastDisplay)).getJsonValue();
         Intrinsics.checkNotNullExpressionValue(jsonValue, "toJsonValue(...)");
         return jsonValue;
     }

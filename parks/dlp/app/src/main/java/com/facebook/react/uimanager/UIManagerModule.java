@@ -43,7 +43,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @ReactModule(name = UIManagerModule.NAME)
 public class UIManagerModule extends ReactContextBaseJavaModule implements OnBatchCompleteListener, LifecycleEventListener, UIManager {
     static final /* synthetic */ boolean $assertionsDisabled = false;
@@ -301,7 +301,7 @@ public class UIManagerModule extends ReactContextBaseJavaModule implements OnBat
     public void createView(int i, String str, int i2, ReadableMap readableMap) {
         if (DEBUG) {
             String str2 = "(UIManager.createView) tag: " + i + ", class: " + str + ", props: " + readableMap;
-            FLog.m1279d(ReactConstants.TAG, str2);
+            FLog.d(ReactConstants.TAG, str2);
             PrinterHolder.getPrinter().logMessage(ReactDebugOverlayTags.UI_MANAGER, str2);
         }
         this.mUIImplementation.createView(i, str, i2, readableMap);
@@ -311,7 +311,7 @@ public class UIManagerModule extends ReactContextBaseJavaModule implements OnBat
     public void updateView(int i, String str, ReadableMap readableMap) {
         if (DEBUG) {
             String str2 = "(UIManager.updateView) tag: " + i + ", class: " + str + ", props: " + readableMap;
-            FLog.m1279d(ReactConstants.TAG, str2);
+            FLog.d(ReactConstants.TAG, str2);
             PrinterHolder.getPrinter().logMessage(ReactDebugOverlayTags.UI_MANAGER, str2);
         }
         this.mUIImplementation.updateView(i, str, readableMap);
@@ -321,7 +321,7 @@ public class UIManagerModule extends ReactContextBaseJavaModule implements OnBat
     public void manageChildren(int i, @Nullable ReadableArray readableArray, @Nullable ReadableArray readableArray2, @Nullable ReadableArray readableArray3, @Nullable ReadableArray readableArray4, @Nullable ReadableArray readableArray5) {
         if (DEBUG) {
             String str = "(UIManager.manageChildren) tag: " + i + ", moveFrom: " + readableArray + ", moveTo: " + readableArray2 + ", addTags: " + readableArray3 + ", atIndices: " + readableArray4 + ", removeFrom: " + readableArray5;
-            FLog.m1279d(ReactConstants.TAG, str);
+            FLog.d(ReactConstants.TAG, str);
             PrinterHolder.getPrinter().logMessage(ReactDebugOverlayTags.UI_MANAGER, str);
         }
         this.mUIImplementation.manageChildren(i, readableArray, readableArray2, readableArray3, readableArray4, readableArray5);
@@ -331,7 +331,7 @@ public class UIManagerModule extends ReactContextBaseJavaModule implements OnBat
     public void setChildren(int i, ReadableArray readableArray) {
         if (DEBUG) {
             String str = "(UIManager.setChildren) tag: " + i + ", children: " + readableArray;
-            FLog.m1279d(ReactConstants.TAG, str);
+            FLog.d(ReactConstants.TAG, str);
             PrinterHolder.getPrinter().logMessage(ReactDebugOverlayTags.UI_MANAGER, str);
         }
         this.mUIImplementation.setChildren(i, readableArray);
@@ -487,7 +487,7 @@ public class UIManagerModule extends ReactContextBaseJavaModule implements OnBat
     public void invalidateNodeLayout(int i) {
         ReactShadowNode reactShadowNodeResolveShadowNode = this.mUIImplementation.resolveShadowNode(i);
         if (reactShadowNodeResolveShadowNode == null) {
-            FLog.m1331w(ReactConstants.TAG, "Warning : attempted to dirty a non-existent react shadow node. reactTag=" + i);
+            FLog.w(ReactConstants.TAG, "Warning : attempted to dirty a non-existent react shadow node. reactTag=" + i);
             return;
         }
         reactShadowNodeResolveShadowNode.dirty();

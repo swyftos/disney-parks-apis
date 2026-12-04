@@ -13,7 +13,6 @@ import com.google.android.gms.internal.mlkit_vision_barcode.zzwp;
 import com.google.android.gms.internal.mlkit_vision_barcode.zzws;
 import com.google.android.gms.internal.mlkit_vision_barcode.zzxk;
 import com.google.android.gms.internal.mlkit_vision_barcode.zzxn;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.gms.tasks.SuccessContinuation;
 import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.Tasks;
@@ -32,7 +31,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class zzh extends MobileVisionBase implements BarcodeScanner {
     public static final /* synthetic */ int zzc = 0;
     private static final BarcodeScannerOptions zzd = new BarcodeScannerOptions.Builder().build();
@@ -43,15 +42,17 @@ public final class zzh extends MobileVisionBase implements BarcodeScanner {
     private boolean zzh;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Type inference failed for: r1v1, types: [com.google.mlkit.vision.barcode.internal.zze] */
     zzh(BarcodeScannerOptions barcodeScannerOptions, zzl zzlVar, Executor executor, zzwp zzwpVar, MlKitContext mlKitContext) {
         zzxk zzxkVarZzd;
         super(zzlVar, executor);
-        ZoomSuggestionOptions zoomSuggestionOptionsZzb = barcodeScannerOptions.zzb();
+        final ZoomSuggestionOptions zoomSuggestionOptionsZzb = barcodeScannerOptions.zzb();
         if (zoomSuggestionOptionsZzb == null) {
             zzxkVarZzd = null;
         } else {
             zzxkVarZzd = zzxk.zzd(mlKitContext.getApplicationContext(), mlKitContext.getApplicationContext().getPackageName());
-            zzxkVarZzd.zzo(new zze(zoomSuggestionOptionsZzb), zzeu.zza());
+            zzxkVarZzd.zzo((zze) new Object() { // from class: com.google.mlkit.vision.barcode.internal.zze
+            }, zzeu.zza());
             if (zoomSuggestionOptionsZzb.zza() >= 1.0f) {
                 zzxkVarZzd.zzk(zoomSuggestionOptionsZzb.zza());
             }
@@ -64,15 +65,14 @@ public final class zzh extends MobileVisionBase implements BarcodeScanner {
         zzrpVar.zzi(zzb.zzc(barcodeScannerOptions));
         zzrr zzrrVarZzj = zzrpVar.zzj();
         zzrd zzrdVar = new zzrd();
-        zzrdVar.zze(zZzf ? zzra.TYPE_THICK : zzra.TYPE_THIN);
+        zzrdVar.zze(zZzf ? zzra.zzc : zzra.zzb);
         zzrdVar.zzg(zzrrVarZzj);
-        zzwpVar.zzd(zzws.zzg(zzrdVar, 1), zzrc.ON_DEVICE_BARCODE_CREATE);
+        zzwpVar.zzd(zzws.zzg(zzrdVar, 1), zzrc.zzk);
         this.zzb = zzxkVarZzd;
     }
 
     private final Task zzf(Task task, final int i, final int i2) {
         return task.onSuccessTask(new SuccessContinuation() { // from class: com.google.mlkit.vision.barcode.internal.zzf
-            @Override // com.google.android.gms.tasks.SuccessContinuation
             public final Task then(Object obj) {
                 return this.zza.zzd(i, i2, (List) obj);
             }
@@ -98,7 +98,6 @@ public final class zzh extends MobileVisionBase implements BarcodeScanner {
         return 1;
     }
 
-    @Override // com.google.android.gms.common.api.OptionalModuleApi
     public final Feature[] getOptionalFeatures() {
         return this.zze ? OptionalModuleUtils.EMPTY_FEATURES : new Feature[]{OptionalModuleUtils.FEATURE_BARCODE};
     }
@@ -130,7 +129,7 @@ public final class zzh extends MobileVisionBase implements BarcodeScanner {
             for (int i3 = 0; i3 < size; i3++) {
                 Point[] cornerPoints = ((Barcode) arrayList2.get(i3)).getCornerPoints();
                 if (cornerPoints != null) {
-                    this.zzb.zzi(this.zzg, zzxn.zzg(Arrays.asList(cornerPoints), i, i2, BitmapDescriptorFactory.HUE_RED));
+                    this.zzb.zzi(this.zzg, zzxn.zzg(Arrays.asList(cornerPoints), i, i2, 0.0f));
                 }
             }
         } else {

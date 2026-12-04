@@ -9,7 +9,7 @@ import org.bouncycastle.asn1.est.AttrOrOID;
 import org.bouncycastle.asn1.est.CsrAttrs;
 import org.bouncycastle.util.Encodable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class CSRAttributesResponse implements Encodable {
     private final CsrAttrs csrAttrs;
     private final HashMap index;

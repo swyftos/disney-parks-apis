@@ -9,13 +9,12 @@ import android.telephony.TelephonyManager;
 import android.text.TextUtils;
 import android.util.DisplayMetrics;
 import android.view.Display;
-import androidx.autofill.HintConstants;
 import com.microsoft.appcenter.ingestion.models.Device;
 import com.microsoft.appcenter.ingestion.models.WrapperSdk;
 import java.util.Locale;
 import java.util.TimeZone;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class DeviceInfoHelper {
     private static WrapperSdk sWrapperSdk;
 
@@ -29,7 +28,7 @@ public class DeviceInfoHelper {
                 device.setAppBuild(String.valueOf(getVersionCode(packageInfo)));
                 device.setAppNamespace(context.getPackageName());
                 try {
-                    TelephonyManager telephonyManager = (TelephonyManager) context.getSystemService(HintConstants.AUTOFILL_HINT_PHONE);
+                    TelephonyManager telephonyManager = (TelephonyManager) context.getSystemService("phone");
                     String networkCountryIso = telephonyManager.getNetworkCountryIso();
                     if (!TextUtils.isEmpty(networkCountryIso)) {
                         device.setCarrierCountry(networkCountryIso);

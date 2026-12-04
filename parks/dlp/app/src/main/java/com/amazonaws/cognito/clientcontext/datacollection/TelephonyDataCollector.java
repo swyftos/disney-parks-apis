@@ -2,16 +2,15 @@ package com.amazonaws.cognito.clientcontext.datacollection;
 
 import android.content.Context;
 import android.telephony.TelephonyManager;
-import androidx.autofill.HintConstants;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class TelephonyDataCollector extends DataCollector {
     @Override // com.amazonaws.cognito.clientcontext.datacollection.DataCollector
     public Map<String, String> collect(Context context) {
         HashMap map = new HashMap();
-        TelephonyManager telephonyManager = (TelephonyManager) context.getSystemService(HintConstants.AUTOFILL_HINT_PHONE);
+        TelephonyManager telephonyManager = (TelephonyManager) context.getSystemService("phone");
         if (telephonyManager != null) {
             map.put(DataRecordKey.HAS_ICC_CARD, String.valueOf(telephonyManager.hasIccCard()));
             map.put(DataRecordKey.IS_NETWORK_ROAMING, String.valueOf(telephonyManager.isNetworkRoaming()));

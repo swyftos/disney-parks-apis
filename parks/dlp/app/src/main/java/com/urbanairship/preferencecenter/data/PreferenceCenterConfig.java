@@ -1,9 +1,5 @@
 package com.urbanairship.preferencecenter.data;
 
-import androidx.camera.video.AudioStats;
-import ch.qos.logback.core.CoreConstants;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
 import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonExtensionsKt;
 import com.urbanairship.json.JsonList;
@@ -27,8 +23,8 @@ import kotlin.reflect.KClass;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000@\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0002\b\u0014\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\b\u0086\b\u0018\u0000 *2\u00020\u0001:\u0001*B%\b\u0016\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005\u0012\u0006\u0010\u0007\u001a\u00020\b¢\u0006\u0002\u0010\tB/\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005\u0012\u0006\u0010\u0007\u001a\u00020\b\u0012\n\b\u0002\u0010\n\u001a\u0004\u0018\u00010\u000b¢\u0006\u0002\u0010\fJ\t\u0010\u001d\u001a\u00020\u0003HÆ\u0003J\u000f\u0010\u001e\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005HÆ\u0003J\t\u0010\u001f\u001a\u00020\bHÆ\u0003J\u000b\u0010 \u001a\u0004\u0018\u00010\u000bHÆ\u0003J9\u0010!\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\u000e\b\u0002\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u00052\b\b\u0002\u0010\u0007\u001a\u00020\b2\n\b\u0002\u0010\n\u001a\u0004\u0018\u00010\u000bHÆ\u0001J\u0013\u0010\"\u001a\u00020\u00102\b\u0010#\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010$\u001a\u00020%HÖ\u0001J\r\u0010&\u001a\u00020'H\u0000¢\u0006\u0002\b(J\t\u0010)\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0007\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u000f\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R\u0011\u0010\u0013\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0012R\u0011\u0010\u0015\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0012R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\u0018R\u0013\u0010\n\u001a\u0004\u0018\u00010\u000b¢\u0006\b\n\u0000\u001a\u0004\b\u0019\u0010\u001aR\u0017\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u001b\u0010\u001c¨\u0006+"}, m1836d2 = {"Lcom/urbanairship/preferencecenter/data/PreferenceCenterConfig;", "", "id", "", "sections", "", "Lcom/urbanairship/preferencecenter/data/Section;", "display", "Lcom/urbanairship/preferencecenter/data/CommonDisplay;", "(Ljava/lang/String;Ljava/util/List;Lcom/urbanairship/preferencecenter/data/CommonDisplay;)V", "options", "Lcom/urbanairship/preferencecenter/data/Options;", "(Ljava/lang/String;Ljava/util/List;Lcom/urbanairship/preferencecenter/data/CommonDisplay;Lcom/urbanairship/preferencecenter/data/Options;)V", "getDisplay", "()Lcom/urbanairship/preferencecenter/data/CommonDisplay;", "hasChannelSubscriptions", "", "getHasChannelSubscriptions", "()Z", "hasContactManagement", "getHasContactManagement", "hasContactSubscriptions", "getHasContactSubscriptions", "getId", "()Ljava/lang/String;", "getOptions", "()Lcom/urbanairship/preferencecenter/data/Options;", "getSections", "()Ljava/util/List;", "component1", "component2", "component3", "component4", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, ETCPaymentMethod.OTHER, "hashCode", "", "toJson", "Lcom/urbanairship/json/JsonMap;", "toJson$urbanairship_preference_center_release", "toString", "Companion", "urbanairship-preference-center_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u0000@\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0002\b\u0014\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\b\u0086\b\u0018\u0000 *2\u00020\u0001:\u0001*B%\b\u0016\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005\u0012\u0006\u0010\u0007\u001a\u00020\b¢\u0006\u0002\u0010\tB/\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005\u0012\u0006\u0010\u0007\u001a\u00020\b\u0012\n\b\u0002\u0010\n\u001a\u0004\u0018\u00010\u000b¢\u0006\u0002\u0010\fJ\t\u0010\u001d\u001a\u00020\u0003HÆ\u0003J\u000f\u0010\u001e\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005HÆ\u0003J\t\u0010\u001f\u001a\u00020\bHÆ\u0003J\u000b\u0010 \u001a\u0004\u0018\u00010\u000bHÆ\u0003J9\u0010!\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\u000e\b\u0002\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u00052\b\b\u0002\u0010\u0007\u001a\u00020\b2\n\b\u0002\u0010\n\u001a\u0004\u0018\u00010\u000bHÆ\u0001J\u0013\u0010\"\u001a\u00020\u00102\b\u0010#\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010$\u001a\u00020%HÖ\u0001J\r\u0010&\u001a\u00020'H\u0000¢\u0006\u0002\b(J\t\u0010)\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0007\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u000f\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R\u0011\u0010\u0013\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0012R\u0011\u0010\u0015\u001a\u00020\u0010¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0012R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\u0018R\u0013\u0010\n\u001a\u0004\u0018\u00010\u000b¢\u0006\b\n\u0000\u001a\u0004\b\u0019\u0010\u001aR\u0017\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u001b\u0010\u001c¨\u0006+"}, d2 = {"Lcom/urbanairship/preferencecenter/data/PreferenceCenterConfig;", "", PreferenceCenterConfig.KEY_ID, "", "sections", "", "Lcom/urbanairship/preferencecenter/data/Section;", "display", "Lcom/urbanairship/preferencecenter/data/CommonDisplay;", "(Ljava/lang/String;Ljava/util/List;Lcom/urbanairship/preferencecenter/data/CommonDisplay;)V", "options", "Lcom/urbanairship/preferencecenter/data/Options;", "(Ljava/lang/String;Ljava/util/List;Lcom/urbanairship/preferencecenter/data/CommonDisplay;Lcom/urbanairship/preferencecenter/data/Options;)V", "getDisplay", "()Lcom/urbanairship/preferencecenter/data/CommonDisplay;", "hasChannelSubscriptions", "", "getHasChannelSubscriptions", "()Z", "hasContactManagement", "getHasContactManagement", "hasContactSubscriptions", "getHasContactSubscriptions", "getId", "()Ljava/lang/String;", "getOptions", "()Lcom/urbanairship/preferencecenter/data/Options;", "getSections", "()Ljava/util/List;", "component1", "component2", "component3", "component4", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "other", "hashCode", "", "toJson", "Lcom/urbanairship/json/JsonMap;", "toJson$urbanairship_preference_center_release", "toString", "Companion", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nPreferenceCenterConfig.kt\nKotlin\n*S Kotlin\n*F\n+ 1 PreferenceCenterConfig.kt\ncom/urbanairship/preferencecenter/data/PreferenceCenterConfig\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,91:1\n1549#2:92\n1620#2,3:93\n*S KotlinDebug\n*F\n+ 1 PreferenceCenterConfig.kt\ncom/urbanairship/preferencecenter/data/PreferenceCenterConfig\n*L\n73#1:92\n73#1:93,3\n*E\n"})
 public final /* data */ class PreferenceCenterConfig {
 
@@ -113,7 +109,7 @@ public final /* data */ class PreferenceCenterConfig {
 
     @NotNull
     public String toString() {
-        return "PreferenceCenterConfig(id=" + this.id + ", sections=" + this.sections + ", display=" + this.display + ", options=" + this.options + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+        return "PreferenceCenterConfig(id=" + this.id + ", sections=" + this.sections + ", display=" + this.display + ", options=" + this.options + ')';
     }
 
     public PreferenceCenterConfig(@NotNull String id, @NotNull List<? extends Section> sections, @NotNull CommonDisplay display, @Nullable Options options) {
@@ -128,8 +124,8 @@ public final /* data */ class PreferenceCenterConfig {
         boolean z2 = false;
         boolean z3 = false;
         for (Section section : sections) {
-            z2 = section.m1786x6eee2483() || z2;
-            z3 = section.m1787x558a6720() || z3;
+            z2 = section.getHasChannelSubscriptions$urbanairship_preference_center_release() || z2;
+            z3 = section.getHasContactSubscriptions$urbanairship_preference_center_release() || z3;
             z = section.getHasContactManagement$urbanairship_preference_center_release() || z;
         }
         this.hasContactManagement = z;
@@ -169,7 +165,7 @@ public final /* data */ class PreferenceCenterConfig {
         Intrinsics.checkNotNullParameter(display, "display");
     }
 
-    @Metadata(m1835d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0080\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0015\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000bH\u0000¢\u0006\u0002\b\fR\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\r"}, m1836d2 = {"Lcom/urbanairship/preferencecenter/data/PreferenceCenterConfig$Companion;", "", "()V", "KEY_DISPLAY", "", "KEY_ID", "KEY_OPTIONS", "KEY_SECTIONS", "parse", "Lcom/urbanairship/preferencecenter/data/PreferenceCenterConfig;", "json", "Lcom/urbanairship/json/JsonMap;", "parse$urbanairship_preference_center_release", "urbanairship-preference-center_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0080\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0015\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000bH\u0000¢\u0006\u0002\b\fR\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\r"}, d2 = {"Lcom/urbanairship/preferencecenter/data/PreferenceCenterConfig$Companion;", "", "()V", "KEY_DISPLAY", "", "KEY_ID", "KEY_OPTIONS", "KEY_SECTIONS", "parse", "Lcom/urbanairship/preferencecenter/data/PreferenceCenterConfig;", "json", "Lcom/urbanairship/json/JsonMap;", "parse$urbanairship_preference_center_release", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     @SourceDebugExtension({"SMAP\nPreferenceCenterConfig.kt\nKotlin\n*S Kotlin\n*F\n+ 1 PreferenceCenterConfig.kt\ncom/urbanairship/preferencecenter/data/PreferenceCenterConfig$Companion\n+ 2 JsonExtensions.kt\ncom/urbanairship/json/JsonExtensionsKt\n+ 3 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n+ 4 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,91:1\n44#2,15:92\n1549#3:107\n1620#3,3:108\n1#4:111\n*S KotlinDebug\n*F\n+ 1 PreferenceCenterConfig.kt\ncom/urbanairship/preferencecenter/data/PreferenceCenterConfig$Companion\n*L\n38#1:92,15\n39#1:107\n39#1:108,3\n*E\n"})
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
@@ -186,9 +182,9 @@ public final /* data */ class PreferenceCenterConfig {
             JsonMap map;
             JsonMap map2;
             Intrinsics.checkNotNullParameter(json, "json");
-            JsonValue jsonValue = json.get("id");
+            JsonValue jsonValue = json.get(PreferenceCenterConfig.KEY_ID);
             if (jsonValue == null) {
-                throw new JsonException("Missing required field: 'id" + CoreConstants.SINGLE_QUOTE_CHAR);
+                throw new JsonException("Missing required field: '" + PreferenceCenterConfig.KEY_ID + '\'');
             }
             KClass orCreateKotlinClass = Reflection.getOrCreateKotlinClass(String.class);
             if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(String.class))) {
@@ -206,15 +202,15 @@ public final /* data */ class PreferenceCenterConfig {
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                 strOptString = (String) Long.valueOf(jsonValue.getLong(0L));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                strOptString = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue.getLong(0L)));
+                strOptString = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue.getLong(0L)));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                strOptString = (String) Double.valueOf(jsonValue.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                strOptString = (String) Double.valueOf(jsonValue.getDouble(0.0d));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                strOptString = (String) Float.valueOf(jsonValue.getFloat(BitmapDescriptorFactory.HUE_RED));
+                strOptString = (String) Float.valueOf(jsonValue.getFloat(0.0f));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
                 strOptString = (String) Integer.valueOf(jsonValue.getInt(0));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                strOptString = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue.getInt(0)));
+                strOptString = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue.getInt(0)));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                 Object objOptList = jsonValue.optList();
                 if (objOptList == null) {
@@ -229,9 +225,9 @@ public final /* data */ class PreferenceCenterConfig {
                 strOptString = (String) objOptMap;
             } else {
                 if (!Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                    throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'id" + CoreConstants.SINGLE_QUOTE_CHAR);
+                    throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field '" + PreferenceCenterConfig.KEY_ID + '\'');
                 }
-                Object jsonValue2 = jsonValue.toJsonValue();
+                Object jsonValue2 = jsonValue.getJsonValue();
                 if (jsonValue2 == null) {
                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                 }
@@ -269,16 +265,16 @@ public final /* data */ class PreferenceCenterConfig {
 
     @NotNull
     public final JsonMap toJson$urbanairship_preference_center_release() throws JsonException {
-        Pair pairM1842to = TuplesKt.m1842to("id", this.id);
+        Pair pair = TuplesKt.to(KEY_ID, this.id);
         List list = this.sections;
         ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(list, 10));
         Iterator it = list.iterator();
         while (it.hasNext()) {
             arrayList.add(((Section) it.next()).toJson$urbanairship_preference_center_release());
         }
-        Pair pairM1842to2 = TuplesKt.m1842to("sections", JsonExtensionsKt.toJsonList(arrayList));
-        Pair pairM1842to3 = TuplesKt.m1842to("display", this.display.toJson$urbanairship_preference_center_release());
+        Pair pair2 = TuplesKt.to("sections", JsonExtensionsKt.toJsonList(arrayList));
+        Pair pair3 = TuplesKt.to("display", this.display.toJson$urbanairship_preference_center_release());
         Options options = this.options;
-        return JsonExtensionsKt.jsonMapOf(pairM1842to, pairM1842to2, pairM1842to3, TuplesKt.m1842to("options", options != null ? options.toJson$urbanairship_preference_center_release() : null));
+        return JsonExtensionsKt.jsonMapOf(pair, pair2, pair3, TuplesKt.to("options", options != null ? options.toJson$urbanairship_preference_center_release() : null));
     }
 }

@@ -9,7 +9,7 @@ import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.flow.Flow;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class ChannelLimitedFlowMerge$collectTo$2$1 extends SuspendLambda implements Function2 {
     final /* synthetic */ SendingCollector $collector;
     final /* synthetic */ Flow $flow;
@@ -22,17 +22,14 @@ final class ChannelLimitedFlowMerge$collectTo$2$1 extends SuspendLambda implemen
         this.$collector = sendingCollector;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Continuation create(Object obj, Continuation continuation) {
         return new ChannelLimitedFlowMerge$collectTo$2$1(this.$flow, this.$collector, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
     public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-        return ((ChannelLimitedFlowMerge$collectTo$2$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+        return create(coroutineScope, continuation).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;

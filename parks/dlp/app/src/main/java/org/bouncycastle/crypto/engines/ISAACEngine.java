@@ -1,6 +1,5 @@
 package org.bouncycastle.crypto.engines;
 
-import androidx.media3.exoplayer.analytics.AnalyticsListener;
 import org.bouncycastle.crypto.CipherParameters;
 import org.bouncycastle.crypto.DataLengthException;
 import org.bouncycastle.crypto.OutputLengthException;
@@ -8,21 +7,15 @@ import org.bouncycastle.crypto.StreamCipher;
 import org.bouncycastle.crypto.params.KeyParameter;
 import org.bouncycastle.util.Pack;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ISAACEngine implements StreamCipher {
     private final int sizeL = 8;
     private final int stateArraySize = 256;
     private int[] engineState = null;
     private int[] results = null;
-
-    /* JADX INFO: renamed from: a */
-    private int f4375a = 0;
-
-    /* JADX INFO: renamed from: b */
-    private int f4376b = 0;
-
-    /* JADX INFO: renamed from: c */
-    private int f4377c = 0;
+    private int a = 0;
+    private int b = 0;
+    private int c = 0;
     private int index = 0;
     private byte[] keyStream = new byte[1024];
     private byte[] workingKey = null;
@@ -31,45 +24,45 @@ public class ISAACEngine implements StreamCipher {
     private void isaac() {
         int i;
         int i2;
-        int i3 = this.f4376b;
-        int i4 = this.f4377c + 1;
-        this.f4377c = i4;
-        this.f4376b = i3 + i4;
+        int i3 = this.b;
+        int i4 = this.c + 1;
+        this.c = i4;
+        this.b = i3 + i4;
         for (int i5 = 0; i5 < 256; i5++) {
             int[] iArr = this.engineState;
             int i6 = iArr[i5];
             int i7 = i5 & 3;
             if (i7 == 0) {
-                i = this.f4375a;
+                i = this.a;
                 i2 = i << 13;
             } else if (i7 == 1) {
-                i = this.f4375a;
+                i = this.a;
                 i2 = i >>> 6;
             } else if (i7 != 2) {
                 if (i7 == 3) {
-                    i = this.f4375a;
+                    i = this.a;
                     i2 = i >>> 16;
                 }
-                int i8 = this.f4375a + iArr[(i5 + 128) & 255];
-                this.f4375a = i8;
-                int i9 = iArr[(i6 >>> 2) & 255] + i8 + this.f4376b;
+                int i8 = this.a + iArr[(i5 + 128) & 255];
+                this.a = i8;
+                int i9 = iArr[(i6 >>> 2) & 255] + i8 + this.b;
                 iArr[i5] = i9;
                 int[] iArr2 = this.results;
                 int i10 = iArr[(i9 >>> 10) & 255] + i6;
-                this.f4376b = i10;
+                this.b = i10;
                 iArr2[i5] = i10;
             } else {
-                i = this.f4375a;
+                i = this.a;
                 i2 = i << 2;
             }
-            this.f4375a = i ^ i2;
-            int i11 = this.f4375a + iArr[(i5 + 128) & 255];
-            this.f4375a = i11;
-            int i12 = iArr[(i6 >>> 2) & 255] + i11 + this.f4376b;
+            this.a = i ^ i2;
+            int i11 = this.a + iArr[(i5 + 128) & 255];
+            this.a = i11;
+            int i12 = iArr[(i6 >>> 2) & 255] + i11 + this.b;
             iArr[i5] = i12;
             int[] iArr3 = this.results;
             int i13 = iArr[(i12 >>> 10) & 255] + i6;
-            this.f4376b = i13;
+            this.b = i13;
             iArr3[i5] = i13;
         }
     }
@@ -139,9 +132,9 @@ public class ISAACEngine implements StreamCipher {
             this.results[i] = 0;
             iArr[i] = 0;
         }
-        this.f4377c = 0;
-        this.f4376b = 0;
-        this.f4375a = 0;
+        this.c = 0;
+        this.b = 0;
+        this.a = 0;
         this.index = 0;
         int length = bArr.length + (bArr.length & 3);
         byte[] bArr2 = new byte[length];
@@ -206,7 +199,7 @@ public class ISAACEngine implements StreamCipher {
             byte[] bArr3 = this.keyStream;
             int i5 = this.index;
             bArr2[i4 + i3] = (byte) (bArr3[i5] ^ bArr[i4 + i]);
-            this.index = (i5 + 1) & AnalyticsListener.EVENT_DRM_KEYS_LOADED;
+            this.index = (i5 + 1) & 1023;
         }
         return i2;
     }
@@ -225,7 +218,7 @@ public class ISAACEngine implements StreamCipher {
         byte[] bArr = this.keyStream;
         int i = this.index;
         byte b2 = (byte) (b ^ bArr[i]);
-        this.index = (i + 1) & AnalyticsListener.EVENT_DRM_KEYS_LOADED;
+        this.index = (i + 1) & 1023;
         return b2;
     }
 }

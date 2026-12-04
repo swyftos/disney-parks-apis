@@ -8,9 +8,8 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RequiresApi(21)
 public final class FadeProvider implements VisibilityAnimatorProvider {
     private float incomingEndThreshold = 1.0f;
@@ -26,19 +25,19 @@ public final class FadeProvider implements VisibilityAnimatorProvider {
     @Override // com.google.android.material.transition.platform.VisibilityAnimatorProvider
     @Nullable
     public Animator createAppear(@NonNull ViewGroup viewGroup, @NonNull View view) {
-        float alpha = view.getAlpha() == BitmapDescriptorFactory.HUE_RED ? 1.0f : view.getAlpha();
-        return createFadeAnimator(view, BitmapDescriptorFactory.HUE_RED, alpha, BitmapDescriptorFactory.HUE_RED, this.incomingEndThreshold, alpha);
+        float alpha = view.getAlpha() == 0.0f ? 1.0f : view.getAlpha();
+        return createFadeAnimator(view, 0.0f, alpha, 0.0f, this.incomingEndThreshold, alpha);
     }
 
     @Override // com.google.android.material.transition.platform.VisibilityAnimatorProvider
     @Nullable
     public Animator createDisappear(@NonNull ViewGroup viewGroup, @NonNull View view) {
-        float alpha = view.getAlpha() == BitmapDescriptorFactory.HUE_RED ? 1.0f : view.getAlpha();
-        return createFadeAnimator(view, alpha, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, 1.0f, alpha);
+        float alpha = view.getAlpha() == 0.0f ? 1.0f : view.getAlpha();
+        return createFadeAnimator(view, alpha, 0.0f, 0.0f, 1.0f, alpha);
     }
 
     private static Animator createFadeAnimator(final View view, final float f, final float f2, final float f3, final float f4, final float f5) {
-        ValueAnimator valueAnimatorOfFloat = ValueAnimator.ofFloat(BitmapDescriptorFactory.HUE_RED, 1.0f);
+        ValueAnimator valueAnimatorOfFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
         valueAnimatorOfFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.transition.platform.FadeProvider.1
             @Override // android.animation.ValueAnimator.AnimatorUpdateListener
             public void onAnimationUpdate(ValueAnimator valueAnimator) {

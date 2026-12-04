@@ -16,7 +16,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "SleepSegmentEventCreator")
 @SafeParcelable.Reserved({1000})
 public class SleepSegmentEvent extends AbstractSafeParcelable {
@@ -34,7 +34,7 @@ public class SleepSegmentEvent extends AbstractSafeParcelable {
 
     @ShowFirstParty
     @SafeParcelable.Constructor
-    public SleepSegmentEvent(@SafeParcelable.Param(m1452id = 1) long j, @SafeParcelable.Param(m1452id = 2) long j2, @SafeParcelable.Param(m1452id = 3) int i, @SafeParcelable.Param(m1452id = 4) int i2, @SafeParcelable.Param(m1452id = 5) int i3) {
+    public SleepSegmentEvent(@SafeParcelable.Param(id = 1) long j, @SafeParcelable.Param(id = 2) long j2, @SafeParcelable.Param(id = 3) int i, @SafeParcelable.Param(id = 4) int i2, @SafeParcelable.Param(id = 5) int i3) {
         Preconditions.checkArgument(j <= j2, "endTimeMillis must be greater than or equal to startTimeMillis");
         this.zza = j;
         this.zzb = j2;

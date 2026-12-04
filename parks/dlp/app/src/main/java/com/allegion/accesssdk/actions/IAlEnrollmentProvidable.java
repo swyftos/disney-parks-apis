@@ -6,7 +6,7 @@ import com.allegion.accesshub.models.RegisterDeviceMAHResponse;
 import io.reactivex.Single;
 import java.util.UUID;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 interface IAlEnrollmentProvidable {
     Single<CreateConnectedAccountMAHResponse> connectedAccount(UUID uuid, AlImmutableEnrollmentRequest alImmutableEnrollmentRequest);
 

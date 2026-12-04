@@ -5,7 +5,7 @@ import android.graphics.Rect;
 import android.util.Property;
 import android.view.View;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 abstract class ViewUtils {
     private static final ViewUtilsApi19 IMPL = new ViewUtilsApi29();
     static final Property TRANSITION_ALPHA = new Property(Float.class, "translationAlpha") { // from class: androidx.transition.ViewUtils.1

@@ -7,13 +7,11 @@ import com.bumptech.glide.load.model.ModelLoader;
 import java.io.File;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class DataCacheGenerator implements DataFetcherGenerator, DataFetcher.DataCallback {
     private File cacheFile;
     private final List cacheKeys;
-
-    /* JADX INFO: renamed from: cb */
-    private final DataFetcherGenerator.FetcherReadyCallback f1021cb;
+    private final DataFetcherGenerator.FetcherReadyCallback cb;
     private final DecodeHelper helper;
     private volatile ModelLoader.LoadData loadData;
     private int modelLoaderIndex;
@@ -29,7 +27,7 @@ class DataCacheGenerator implements DataFetcherGenerator, DataFetcher.DataCallba
         this.sourceIdIndex = -1;
         this.cacheKeys = list;
         this.helper = decodeHelper;
-        this.f1021cb = fetcherReadyCallback;
+        this.cb = fetcherReadyCallback;
     }
 
     /* JADX WARN: Type inference incomplete: some casts might be missing */
@@ -158,7 +156,7 @@ class DataCacheGenerator implements DataFetcherGenerator, DataFetcher.DataCallba
      */
     @Override // com.bumptech.glide.load.data.DataFetcher.DataCallback
     public void onDataReady(Object obj) {
-        this.f1021cb.onDataFetcherReady(this.sourceKey, obj, this.loadData.fetcher, DataSource.DATA_DISK_CACHE, this.sourceKey);
+        this.cb.onDataFetcherReady(this.sourceKey, obj, this.loadData.fetcher, DataSource.DATA_DISK_CACHE, this.sourceKey);
     }
 
     /* JADX WARN: Type inference fix 'apply assigned field type' failed
@@ -173,6 +171,6 @@ class DataCacheGenerator implements DataFetcherGenerator, DataFetcher.DataCallba
      */
     @Override // com.bumptech.glide.load.data.DataFetcher.DataCallback
     public void onLoadFailed(Exception exc) {
-        this.f1021cb.onDataFetcherFailed(this.sourceKey, exc, this.loadData.fetcher, DataSource.DATA_DISK_CACHE);
+        this.cb.onDataFetcherFailed(this.sourceKey, exc, this.loadData.fetcher, DataSource.DATA_DISK_CACHE);
     }
 }

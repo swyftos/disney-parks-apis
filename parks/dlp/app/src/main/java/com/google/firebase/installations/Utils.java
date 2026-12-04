@@ -2,10 +2,11 @@ package com.google.firebase.installations;
 
 import android.text.TextUtils;
 import com.google.firebase.installations.local.PersistedInstallationEntry;
+import com.microsoft.appcenter.Constants;
 import java.util.concurrent.TimeUnit;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class Utils {
     public static final long AUTH_TOKEN_EXPIRATION_BUFFER_IN_SECS = TimeUnit.HOURS.toSeconds(1);
     private static final Pattern API_KEY_FORMAT = Pattern.compile("\\AA[\\w-]{38}\\z");
@@ -22,7 +23,7 @@ class Utils {
     }
 
     static boolean isValidAppIdFormat(String str) {
-        return str.contains(":");
+        return str.contains(Constants.COMMON_SCHEMA_PREFIX_SEPARATOR);
     }
 
     static boolean isValidApiKeyFormat(String str) {

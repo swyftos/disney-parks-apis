@@ -16,7 +16,7 @@ import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
 import androidx.media3.exoplayer.offline.DownloadService;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @RequiresApi(21)
 @UnstableApi
 public final class PlatformScheduler implements Scheduler {
@@ -56,7 +56,7 @@ public final class PlatformScheduler implements Scheduler {
     private static JobInfo buildJobInfo(int i, ComponentName componentName, Requirements requirements, String str, String str2) {
         Requirements requirementsFilterRequirements = requirements.filterRequirements(SUPPORTED_REQUIREMENTS);
         if (!requirementsFilterRequirements.equals(requirements)) {
-            Log.m230w("PlatformScheduler", "Ignoring unsupported requirements: " + (requirementsFilterRequirements.getRequirements() ^ requirements.getRequirements()));
+            Log.w("PlatformScheduler", "Ignoring unsupported requirements: " + (requirementsFilterRequirements.getRequirements() ^ requirements.getRequirements()));
         }
         JobInfo.Builder builder = new JobInfo.Builder(i, componentName);
         if (requirements.isUnmeteredNetworkRequired()) {
@@ -92,7 +92,7 @@ public final class PlatformScheduler implements Scheduler {
                 Util.startForegroundService(this, new Intent((String) Assertions.checkNotNull(extras.getString("service_action"))).setPackage((String) Assertions.checkNotNull(extras.getString("service_package"))));
                 return false;
             }
-            Log.m230w("PlatformScheduler", "Requirements not met: " + notMetRequirements);
+            Log.w("PlatformScheduler", "Requirements not met: " + notMetRequirements);
             jobFinished(jobParameters, true);
             return false;
         }

@@ -1,8 +1,7 @@
 package com.urbanairship.android.layout.environment;
 
-import ch.qos.logback.core.CoreConstants;
 import com.google.firebase.messaging.Constants;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
+import com.tagcommander.lib.p000serverside.ETCPaymentMethod;
 import com.urbanairship.AirshipDispatchers;
 import com.urbanairship.UALog;
 import com.urbanairship.android.layout.event.ReportingEvent;
@@ -11,7 +10,6 @@ import com.urbanairship.android.layout.reporting.FormInfo;
 import com.urbanairship.android.layout.reporting.LayoutData;
 import com.urbanairship.android.layout.reporting.PagerData;
 import com.urbanairship.json.JsonValue;
-import com.urbanairship.json.matchers.ExactValueMatcher;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -20,22 +18,24 @@ import java.util.concurrent.CancellationException;
 import kotlin.Metadata;
 import kotlin.collections.CollectionsKt;
 import kotlin.collections.MapsKt;
+import kotlin.coroutines.CoroutineContext;
 import kotlin.jvm.JvmField;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.SourceDebugExtension;
 import kotlin.time.Duration;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
+import kotlinx.coroutines.CoroutineStart;
 import kotlinx.coroutines.Job;
 import kotlinx.coroutines.SupervisorKt;
 import kotlinx.coroutines.flow.StateFlow;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000\u0098\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0010%\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\b\u0000\u0018\u0000 C2\u00020\u0001:\u0002CDB\u007f\u0012\u000e\u0010\u0002\u001a\n\u0012\u0004\u0012\u00020\u0004\u0018\u00010\u0003\u0012\u000e\u0010\u0005\u001a\n\u0012\u0004\u0012\u00020\u0006\u0018\u00010\u0003\u0012\u000e\u0010\u0007\u001a\n\u0012\u0004\u0012\u00020\b\u0018\u00010\u0003\u0012\u000e\u0010\t\u001a\n\u0012\u0004\u0012\u00020\n\u0018\u00010\u0003\u0012\f\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\f0\u0003\u0012\f\u0010\r\u001a\b\u0012\u0004\u0012\u00020\u000f0\u000e\u0012\b\u0010\u0010\u001a\u0004\u0018\u00010\u0011\u0012\b\u0010\u0012\u001a\u0004\u0018\u00010\u0011\u0012\b\u0010\u0013\u001a\u0004\u0018\u00010\u0014¢\u0006\u0002\u0010\u0015J\b\u0010+\u001a\u00020,H\u0002J\"\u0010-\u001a\u00020,2\u000e\u0010.\u001a\n\u0012\u0004\u0012\u000200\u0018\u00010/2\n\b\u0002\u00101\u001a\u0004\u0018\u00010\u0001J\u0010\u00102\u001a\u00020,2\u0006\u00103\u001a\u000204H\u0002J*\u00105\u001a\u0002062\n\b\u0002\u00107\u001a\u0004\u0018\u0001082\n\b\u0002\u00109\u001a\u0004\u0018\u00010:2\n\b\u0002\u0010;\u001a\u0004\u0018\u00010!J.\u0010<\u001a\u00020,2\u0006\u0010=\u001a\u00020!2\b\u0010>\u001a\u0004\u0018\u00010?2\n\b\u0002\u0010@\u001a\u0004\u0018\u00010AH\u0002ø\u0001\u0000¢\u0006\u0002\bBR\u0019\u0010\u0005\u001a\n\u0012\u0004\u0012\u00020\u0006\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0017R\u0017\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\f0\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0018\u0010\u0017R\u0019\u0010\u0002\u001a\n\u0012\u0004\u0012\u00020\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0019\u0010\u0017R\u0013\u0010\u0013\u001a\u0004\u0018\u00010\u0014¢\u0006\b\n\u0000\u001a\u0004\b\u001a\u0010\u001bR\u0013\u0010\u0012\u001a\u0004\u0018\u00010\u0011¢\u0006\b\n\u0000\u001a\u0004\b\u001c\u0010\u001dR\u0019\u0010\u0007\u001a\n\u0012\u0004\u0012\u00020\b\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u001e\u0010\u0017R\u001a\u0010\u001f\u001a\u000e\u0012\u0004\u0012\u00020!\u0012\u0004\u0012\u00020\"0 X\u0082\u000e¢\u0006\u0002\n\u0000R\u0011\u0010#\u001a\u00020$¢\u0006\b\n\u0000\u001a\u0004\b%\u0010&R\u0019\u0010\t\u001a\n\u0012\u0004\u0012\u00020\n\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b'\u0010\u0017R\u0013\u0010\u0010\u001a\u0004\u0018\u00010\u0011¢\u0006\b\n\u0000\u001a\u0004\b(\u0010\u001dR\u0017\u0010\r\u001a\b\u0012\u0004\u0012\u00020\u000f0\u000e¢\u0006\b\n\u0000\u001a\u0004\b)\u0010*\u0082\u0002\u0007\n\u0005\b¡\u001e0\u0001¨\u0006E"}, m1836d2 = {"Lcom/urbanairship/android/layout/environment/LayoutState;", "", "pager", "Lcom/urbanairship/android/layout/environment/SharedState;", "Lcom/urbanairship/android/layout/environment/State$Pager;", "checkbox", "Lcom/urbanairship/android/layout/environment/State$Checkbox;", "radio", "Lcom/urbanairship/android/layout/environment/State$Radio;", "score", "Lcom/urbanairship/android/layout/environment/State$Score;", "layout", "Lcom/urbanairship/android/layout/environment/State$Layout;", "thomasState", "Lkotlinx/coroutines/flow/StateFlow;", "Lcom/urbanairship/android/layout/environment/ThomasState;", "thomasForm", "Lcom/urbanairship/android/layout/environment/ThomasForm;", "parentForm", "pagerTracker", "Lcom/urbanairship/android/layout/environment/PagersViewTracker;", "(Lcom/urbanairship/android/layout/environment/SharedState;Lcom/urbanairship/android/layout/environment/SharedState;Lcom/urbanairship/android/layout/environment/SharedState;Lcom/urbanairship/android/layout/environment/SharedState;Lcom/urbanairship/android/layout/environment/SharedState;Lkotlinx/coroutines/flow/StateFlow;Lcom/urbanairship/android/layout/environment/ThomasForm;Lcom/urbanairship/android/layout/environment/ThomasForm;Lcom/urbanairship/android/layout/environment/PagersViewTracker;)V", "getCheckbox", "()Lcom/urbanairship/android/layout/environment/SharedState;", "getLayout", "getPager", "getPagerTracker", "()Lcom/urbanairship/android/layout/environment/PagersViewTracker;", "getParentForm", "()Lcom/urbanairship/android/layout/environment/ThomasForm;", "getRadio", "runningJobs", "", "", "Lkotlinx/coroutines/Job;", "scope", "Lkotlinx/coroutines/CoroutineScope;", "getScope", "()Lkotlinx/coroutines/CoroutineScope;", "getScore", "getThomasForm", "getThomasState", "()Lkotlinx/coroutines/flow/StateFlow;", "clearState", "", "processStateActions", "actions", "", "Lcom/urbanairship/android/layout/property/StateAction;", "formValue", "removeTempMutation", "mutation", "Lcom/urbanairship/android/layout/environment/LayoutState$StateMutation;", "reportingContext", "Lcom/urbanairship/android/layout/reporting/LayoutData;", "formContext", "Lcom/urbanairship/android/layout/reporting/FormInfo;", "pagerContext", "Lcom/urbanairship/android/layout/reporting/PagerData;", "buttonId", "setState", "key", "value", "Lcom/urbanairship/json/JsonValue;", Constants.FirelogAnalytics.PARAM_TTL, "Lkotlin/time/Duration;", "setState-moChb0s", "Companion", "StateMutation", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
+@Metadata(d1 = {"\u0000\u0098\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0010%\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\b\u0000\u0018\u0000 C2\u00020\u0001:\u0002CDB\u007f\u0012\u000e\u0010\u0002\u001a\n\u0012\u0004\u0012\u00020\u0004\u0018\u00010\u0003\u0012\u000e\u0010\u0005\u001a\n\u0012\u0004\u0012\u00020\u0006\u0018\u00010\u0003\u0012\u000e\u0010\u0007\u001a\n\u0012\u0004\u0012\u00020\b\u0018\u00010\u0003\u0012\u000e\u0010\t\u001a\n\u0012\u0004\u0012\u00020\n\u0018\u00010\u0003\u0012\f\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\f0\u0003\u0012\f\u0010\r\u001a\b\u0012\u0004\u0012\u00020\u000f0\u000e\u0012\b\u0010\u0010\u001a\u0004\u0018\u00010\u0011\u0012\b\u0010\u0012\u001a\u0004\u0018\u00010\u0011\u0012\b\u0010\u0013\u001a\u0004\u0018\u00010\u0014¢\u0006\u0002\u0010\u0015J\b\u0010+\u001a\u00020,H\u0002J\"\u0010-\u001a\u00020,2\u000e\u0010.\u001a\n\u0012\u0004\u0012\u000200\u0018\u00010/2\n\b\u0002\u00101\u001a\u0004\u0018\u00010\u0001J\u0010\u00102\u001a\u00020,2\u0006\u00103\u001a\u000204H\u0002J*\u00105\u001a\u0002062\n\b\u0002\u00107\u001a\u0004\u0018\u0001082\n\b\u0002\u00109\u001a\u0004\u0018\u00010:2\n\b\u0002\u0010;\u001a\u0004\u0018\u00010!J.\u0010<\u001a\u00020,2\u0006\u0010=\u001a\u00020!2\b\u0010>\u001a\u0004\u0018\u00010?2\n\b\u0002\u0010@\u001a\u0004\u0018\u00010AH\u0002ø\u0001\u0000¢\u0006\u0002\bBR\u0019\u0010\u0005\u001a\n\u0012\u0004\u0012\u00020\u0006\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0017R\u0017\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\f0\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0018\u0010\u0017R\u0019\u0010\u0002\u001a\n\u0012\u0004\u0012\u00020\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0019\u0010\u0017R\u0013\u0010\u0013\u001a\u0004\u0018\u00010\u0014¢\u0006\b\n\u0000\u001a\u0004\b\u001a\u0010\u001bR\u0013\u0010\u0012\u001a\u0004\u0018\u00010\u0011¢\u0006\b\n\u0000\u001a\u0004\b\u001c\u0010\u001dR\u0019\u0010\u0007\u001a\n\u0012\u0004\u0012\u00020\b\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u001e\u0010\u0017R\u001a\u0010\u001f\u001a\u000e\u0012\u0004\u0012\u00020!\u0012\u0004\u0012\u00020\"0 X\u0082\u000e¢\u0006\u0002\n\u0000R\u0011\u0010#\u001a\u00020$¢\u0006\b\n\u0000\u001a\u0004\b%\u0010&R\u0019\u0010\t\u001a\n\u0012\u0004\u0012\u00020\n\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b'\u0010\u0017R\u0013\u0010\u0010\u001a\u0004\u0018\u00010\u0011¢\u0006\b\n\u0000\u001a\u0004\b(\u0010\u001dR\u0017\u0010\r\u001a\b\u0012\u0004\u0012\u00020\u000f0\u000e¢\u0006\b\n\u0000\u001a\u0004\b)\u0010*\u0082\u0002\u0007\n\u0005\b¡\u001e0\u0001¨\u0006E"}, d2 = {"Lcom/urbanairship/android/layout/environment/LayoutState;", "", "pager", "Lcom/urbanairship/android/layout/environment/SharedState;", "Lcom/urbanairship/android/layout/environment/State$Pager;", "checkbox", "Lcom/urbanairship/android/layout/environment/State$Checkbox;", "radio", "Lcom/urbanairship/android/layout/environment/State$Radio;", "score", "Lcom/urbanairship/android/layout/environment/State$Score;", "layout", "Lcom/urbanairship/android/layout/environment/State$Layout;", "thomasState", "Lkotlinx/coroutines/flow/StateFlow;", "Lcom/urbanairship/android/layout/environment/ThomasState;", "thomasForm", "Lcom/urbanairship/android/layout/environment/ThomasForm;", "parentForm", "pagerTracker", "Lcom/urbanairship/android/layout/environment/PagersViewTracker;", "(Lcom/urbanairship/android/layout/environment/SharedState;Lcom/urbanairship/android/layout/environment/SharedState;Lcom/urbanairship/android/layout/environment/SharedState;Lcom/urbanairship/android/layout/environment/SharedState;Lcom/urbanairship/android/layout/environment/SharedState;Lkotlinx/coroutines/flow/StateFlow;Lcom/urbanairship/android/layout/environment/ThomasForm;Lcom/urbanairship/android/layout/environment/ThomasForm;Lcom/urbanairship/android/layout/environment/PagersViewTracker;)V", "getCheckbox", "()Lcom/urbanairship/android/layout/environment/SharedState;", "getLayout", "getPager", "getPagerTracker", "()Lcom/urbanairship/android/layout/environment/PagersViewTracker;", "getParentForm", "()Lcom/urbanairship/android/layout/environment/ThomasForm;", "getRadio", "runningJobs", "", "", "Lkotlinx/coroutines/Job;", "scope", "Lkotlinx/coroutines/CoroutineScope;", "getScope", "()Lkotlinx/coroutines/CoroutineScope;", "getScore", "getThomasForm", "getThomasState", "()Lkotlinx/coroutines/flow/StateFlow;", "clearState", "", "processStateActions", "actions", "", "Lcom/urbanairship/android/layout/property/StateAction;", "formValue", "removeTempMutation", "mutation", "Lcom/urbanairship/android/layout/environment/LayoutState$StateMutation;", "reportingContext", "Lcom/urbanairship/android/layout/reporting/LayoutData;", "formContext", "Lcom/urbanairship/android/layout/reporting/FormInfo;", "pagerContext", "Lcom/urbanairship/android/layout/reporting/PagerData;", "buttonId", "setState", "key", "value", "Lcom/urbanairship/json/JsonValue;", Constants.FirelogAnalytics.PARAM_TTL, "Lkotlin/time/Duration;", "setState-moChb0s", "Companion", "StateMutation", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nLayoutState.kt\nKotlin\n*S Kotlin\n*F\n+ 1 LayoutState.kt\ncom/urbanairship/android/layout/environment/LayoutState\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,521:1\n1855#2,2:522\n*S KotlinDebug\n*F\n+ 1 LayoutState.kt\ncom/urbanairship/android/layout/environment/LayoutState\n*L\n80#1:522,2\n*E\n"})
 public final class LayoutState {
 
@@ -54,15 +54,15 @@ public final class LayoutState {
     private final ThomasForm thomasForm;
     private final StateFlow thomasState;
 
-    public LayoutState(@Nullable SharedState<State.Pager> sharedState, @Nullable SharedState<State.Checkbox> sharedState2, @Nullable SharedState<State.Radio> sharedState3, @Nullable SharedState<State.Score> sharedState4, @NotNull SharedState<State.Layout> layout, @NotNull StateFlow<ThomasState> thomasState, @Nullable ThomasForm thomasForm, @Nullable ThomasForm thomasForm2, @Nullable PagersViewTracker pagersViewTracker) {
-        Intrinsics.checkNotNullParameter(layout, "layout");
-        Intrinsics.checkNotNullParameter(thomasState, "thomasState");
+    public LayoutState(@Nullable SharedState<State.Pager> sharedState, @Nullable SharedState<State.Checkbox> sharedState2, @Nullable SharedState<State.Radio> sharedState3, @Nullable SharedState<State.Score> sharedState4, @NotNull SharedState<State.Layout> sharedState5, @NotNull StateFlow<ThomasState> stateFlow, @Nullable ThomasForm thomasForm, @Nullable ThomasForm thomasForm2, @Nullable PagersViewTracker pagersViewTracker) {
+        Intrinsics.checkNotNullParameter(sharedState5, "layout");
+        Intrinsics.checkNotNullParameter(stateFlow, "thomasState");
         this.pager = sharedState;
         this.checkbox = sharedState2;
         this.radio = sharedState3;
         this.score = sharedState4;
-        this.layout = layout;
-        this.thomasState = thomasState;
+        this.layout = sharedState5;
+        this.thomasState = stateFlow;
         this.thomasForm = thomasForm;
         this.parentForm = thomasForm2;
         this.pagerTracker = pagersViewTracker;
@@ -137,7 +137,7 @@ public final class LayoutState {
     public final LayoutData reportingContext(@Nullable FormInfo formContext, @Nullable PagerData pagerContext, @Nullable String buttonId) {
         PagerData pagerDataCopy$default;
         StateFlow<State.Form> formUpdates;
-        State.Form value;
+        State.Form form;
         List<ReportingEvent.PageSummaryData.PageView> listViewedPages;
         StateFlow changes;
         State.Pager pager;
@@ -162,7 +162,7 @@ public final class LayoutState {
         }
         if (formContext == null) {
             ThomasForm thomasForm = this.thomasForm;
-            formContext = (thomasForm == null || (formUpdates = thomasForm.getFormUpdates()) == null || (value = formUpdates.getValue()) == null) ? null : value.reportingContext();
+            formContext = (thomasForm == null || (formUpdates = thomasForm.getFormUpdates()) == null || (form = (State.Form) formUpdates.getValue()) == null) ? null : form.reportingContext();
         }
         return new LayoutData(formContext, pagerDataCopy$default, buttonId);
     }
@@ -175,15 +175,15 @@ public final class LayoutState {
     }
 
     /* JADX INFO: renamed from: setState-moChb0s$default, reason: not valid java name */
-    static /* synthetic */ void m4958setStatemoChb0s$default(LayoutState layoutState, String str, JsonValue jsonValue, Duration duration, int i, Object obj) {
+    static /* synthetic */ void m576setStatemoChb0s$default(LayoutState layoutState, String str, JsonValue jsonValue, Duration duration, int i, Object obj) {
         if ((i & 4) != 0) {
             duration = null;
         }
-        layoutState.m4957setStatemoChb0s(str, jsonValue, duration);
+        layoutState.m575setStatemoChb0s(str, jsonValue, duration);
     }
 
     /* JADX INFO: renamed from: setState-moChb0s, reason: not valid java name */
-    private final void m4957setStatemoChb0s(final String key, JsonValue value, Duration ttl) {
+    private final void m575setStatemoChb0s(final String key, JsonValue value, Duration ttl) {
         if (value != null && !value.isNull()) {
             String string = UUID.randomUUID().toString();
             Intrinsics.checkNotNullExpressionValue(string, "toString(...)");
@@ -194,16 +194,15 @@ public final class LayoutState {
                     super(1);
                 }
 
-                @Override // kotlin.jvm.functions.Function1
-                public final State.Layout invoke(State.Layout current) {
-                    Intrinsics.checkNotNullParameter(current, "current");
-                    Map<String, LayoutState.StateMutation> mutableMap = MapsKt.toMutableMap(current.getMutations());
+                public final State.Layout invoke(State.Layout layout) {
+                    Intrinsics.checkNotNullParameter(layout, ThomasState.CURRENT);
+                    Map<String, LayoutState.StateMutation> mutableMap = MapsKt.toMutableMap(layout.getMutations());
                     mutableMap.put(key, stateMutation);
-                    return current.copy(mutableMap);
+                    return layout.copy(mutableMap);
                 }
             });
             if (ttl != null) {
-                Job jobLaunch$default = BuildersKt__Builders_commonKt.launch$default(this.scope, null, null, new LayoutState$setState$job$1(ttl, this, stateMutation, null), 3, null);
+                Job jobLaunch$default = BuildersKt.launch$default(this.scope, (CoroutineContext) null, (CoroutineStart) null, new LayoutState$setState$job$1(ttl, this, stateMutation, null), 3, (Object) null);
                 Job job = (Job) this.runningJobs.get(key);
                 if (job != null) {
                     Job.DefaultImpls.cancel$default(job, (CancellationException) null, 1, (Object) null);
@@ -219,17 +218,16 @@ public final class LayoutState {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public final State.Layout invoke(State.Layout current) {
-                Intrinsics.checkNotNullParameter(current, "current");
-                Map<String, LayoutState.StateMutation> mutableMap = MapsKt.toMutableMap(current.getMutations());
+            public final State.Layout invoke(State.Layout layout) {
+                Intrinsics.checkNotNullParameter(layout, ThomasState.CURRENT);
+                Map<String, LayoutState.StateMutation> mutableMap = MapsKt.toMutableMap(layout.getMutations());
                 mutableMap.remove(key);
-                return current.copy(mutableMap);
+                return layout.copy(mutableMap);
             }
         });
     }
 
-    @Metadata(m1835d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\b\u0080\b\u0018\u00002\u00020\u0001B\u001d\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0002\u0010\u0007J\t\u0010\r\u001a\u00020\u0003HÆ\u0003J\t\u0010\u000e\u001a\u00020\u0003HÆ\u0003J\t\u0010\u000f\u001a\u00020\u0006HÆ\u0003J'\u0010\u0010\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u0006HÆ\u0001J\u0013\u0010\u0011\u001a\u00020\u00122\b\u0010\u0013\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u0014\u001a\u00020\u0015HÖ\u0001J\t\u0010\u0016\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\tR\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\f¨\u0006\u0017"}, m1836d2 = {"Lcom/urbanairship/android/layout/environment/LayoutState$StateMutation;", "", "id", "", "key", "value", "Lcom/urbanairship/json/JsonValue;", "(Ljava/lang/String;Ljava/lang/String;Lcom/urbanairship/json/JsonValue;)V", "getId", "()Ljava/lang/String;", "getKey", "getValue", "()Lcom/urbanairship/json/JsonValue;", "component1", "component2", "component3", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "hashCode", "", "toString", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\b\u0080\b\u0018\u00002\u00020\u0001B\u001d\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0002\u0010\u0007J\t\u0010\r\u001a\u00020\u0003HÆ\u0003J\t\u0010\u000e\u001a\u00020\u0003HÆ\u0003J\t\u0010\u000f\u001a\u00020\u0006HÆ\u0003J'\u0010\u0010\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u0006HÆ\u0001J\u0013\u0010\u0011\u001a\u00020\u00122\b\u0010\u0013\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u0014\u001a\u00020\u0015HÖ\u0001J\t\u0010\u0016\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\tR\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\f¨\u0006\u0017"}, d2 = {"Lcom/urbanairship/android/layout/environment/LayoutState$StateMutation;", "", "id", "", "key", "value", "Lcom/urbanairship/json/JsonValue;", "(Ljava/lang/String;Ljava/lang/String;Lcom/urbanairship/json/JsonValue;)V", "getId", "()Ljava/lang/String;", "getKey", "getValue", "()Lcom/urbanairship/json/JsonValue;", "component1", "component2", "component3", "copy", "equals", "", ETCPaymentMethod.OTHER, "hashCode", "", "toString", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class StateMutation {
         private final String id;
         private final String key;
@@ -291,16 +289,16 @@ public final class LayoutState {
 
         @NotNull
         public String toString() {
-            return "StateMutation(id=" + this.id + ", key=" + this.key + ", value=" + this.value + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "StateMutation(id=" + this.id + ", key=" + this.key + ", value=" + this.value + ')';
         }
 
-        public StateMutation(@NotNull String id, @NotNull String key, @NotNull JsonValue value) {
-            Intrinsics.checkNotNullParameter(id, "id");
-            Intrinsics.checkNotNullParameter(key, "key");
-            Intrinsics.checkNotNullParameter(value, "value");
-            this.id = id;
-            this.key = key;
-            this.value = value;
+        public StateMutation(@NotNull String str, @NotNull String str2, @NotNull JsonValue jsonValue) {
+            Intrinsics.checkNotNullParameter(str, "id");
+            Intrinsics.checkNotNullParameter(str2, "key");
+            Intrinsics.checkNotNullParameter(jsonValue, "value");
+            this.id = str;
+            this.key = str2;
+            this.value = jsonValue;
         }
 
         @NotNull
@@ -326,25 +324,23 @@ public final class LayoutState {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public final State.Layout invoke(State.Layout current) {
-                Intrinsics.checkNotNullParameter(current, "current");
-                Map<String, StateMutation> mutableMap = MapsKt.toMutableMap(current.getMutations());
+            public final State.Layout invoke(State.Layout layout) {
+                Intrinsics.checkNotNullParameter(layout, ThomasState.CURRENT);
+                Map<String, StateMutation> mutableMap = MapsKt.toMutableMap(layout.getMutations());
                 StateMutation stateMutation = mutableMap.get(mutation.getKey());
                 if (stateMutation != null && stateMutation.equals(mutation)) {
                     mutableMap.remove(mutation.getKey());
                 }
-                return current.copy(mutableMap);
+                return layout.copy(mutableMap);
             }
         });
     }
 
     private final void clearState() {
         this.layout.update(new Function1() { // from class: com.urbanairship.android.layout.environment.LayoutState.clearState.1
-            @Override // kotlin.jvm.functions.Function1
-            public final State.Layout invoke(State.Layout it) {
-                Intrinsics.checkNotNullParameter(it, "it");
-                return it.copy(MapsKt.emptyMap());
+            public final State.Layout invoke(State.Layout layout) {
+                Intrinsics.checkNotNullParameter(layout, "it");
+                return layout.copy(MapsKt.emptyMap());
             }
         });
     }
@@ -361,8 +357,8 @@ public final class LayoutState {
                     sb.append(setFormValue.getKey());
                     sb.append(" = ");
                     sb.append(jsonValueWrapOpt);
-                    UALog.m1751v(sb.toString(), new Object[0]);
-                    m4958setStatemoChb0s$default(this, setFormValue.getKey(), jsonValueWrapOpt, null, 4, null);
+                    UALog.v(sb.toString(), new Object[0]);
+                    m576setStatemoChb0s$default(this, setFormValue.getKey(), jsonValueWrapOpt, null, 4, null);
                 } else if (stateAction instanceof StateAction.SetState) {
                     StringBuilder sb2 = new StringBuilder();
                     sb2.append("StateAction: SetState ");
@@ -371,11 +367,11 @@ public final class LayoutState {
                     sb2.append(" = ");
                     sb2.append(setState.getValue());
                     sb2.append(", ttl = ");
-                    sb2.append(setState.m4978getTtlFghU774());
-                    UALog.m1751v(sb2.toString(), new Object[0]);
-                    m4957setStatemoChb0s(setState.getKey(), setState.getValue(), setState.m4978getTtlFghU774());
+                    sb2.append(setState.m611getTtlFghU774());
+                    UALog.v(sb2.toString(), new Object[0]);
+                    m575setStatemoChb0s(setState.getKey(), setState.getValue(), setState.m611getTtlFghU774());
                 } else if (Intrinsics.areEqual(stateAction, StateAction.ClearState.INSTANCE)) {
-                    UALog.m1751v("StateAction: ClearState", new Object[0]);
+                    UALog.v("StateAction: ClearState", new Object[0]);
                     clearState();
                 }
             }

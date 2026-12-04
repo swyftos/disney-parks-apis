@@ -3,7 +3,7 @@ package io.cucumber.stepexpression;
 import io.cucumber.datatable.DataTable;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class DataTableArgument implements Argument {
     private final List argument;
     private final RawTableTransformer tableType;

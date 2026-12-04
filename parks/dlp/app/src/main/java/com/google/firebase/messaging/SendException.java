@@ -2,7 +2,7 @@ package com.google.firebase.messaging;
 
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class SendException extends Exception {
     public static final int ERROR_INVALID_PARAMETERS = 1;
     public static final int ERROR_SIZE = 2;

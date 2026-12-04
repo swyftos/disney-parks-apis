@@ -4,7 +4,7 @@ import java.io.IOException;
 import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.encoders.Hex;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class FirstBlob extends Blob {
     private final long fileCreatedAt;
     private final int headerFlags;
@@ -19,9 +19,9 @@ public class FirstBlob extends Blob {
 
     static FirstBlob parseContent(int i, long j, BlobType blobType, int i2, KeyBoxByteBuffer keyBoxByteBuffer) throws IOException {
         int iU16 = keyBoxByteBuffer.u16();
-        byte[] bArrM2094bN = keyBoxByteBuffer.m2094bN(4);
+        byte[] bArrBN = keyBoxByteBuffer.bN(4);
         byte[] bArr = Blob.magicBytes;
-        if (Arrays.areEqual(bArrM2094bN, bArr)) {
+        if (Arrays.areEqual(bArrBN, bArr)) {
             keyBoxByteBuffer.u32();
             long jU32 = keyBoxByteBuffer.u32();
             long jU33 = keyBoxByteBuffer.u32();
@@ -29,7 +29,7 @@ public class FirstBlob extends Blob {
             keyBoxByteBuffer.u32();
             return new FirstBlob(i, j, blobType, i2, iU16, jU32, jU33);
         }
-        throw new IOException("Incorrect magic expecting " + Hex.toHexString(bArr) + " but got " + Hex.toHexString(bArrM2094bN));
+        throw new IOException("Incorrect magic expecting " + Hex.toHexString(bArr) + " but got " + Hex.toHexString(bArrBN));
     }
 
     public long getFileCreatedAt() {

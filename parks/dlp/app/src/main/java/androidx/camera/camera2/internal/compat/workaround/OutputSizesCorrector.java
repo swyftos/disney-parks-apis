@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class OutputSizesCorrector {
     private final String mCameraId;
     private final ExcludedSupportedSizesContainer mExcludedSupportedSizesContainer;
@@ -26,7 +26,7 @@ public class OutputSizesCorrector {
         addExtraSupportedOutputSizesByFormat(arrayList, i);
         excludeProblematicOutputSizesByFormat(arrayList, i);
         if (arrayList.isEmpty()) {
-            Logger.m34w("OutputSizesCorrector", "Sizes array becomes empty after excluding problematic output sizes.");
+            Logger.w("OutputSizesCorrector", "Sizes array becomes empty after excluding problematic output sizes.");
         }
         return (Size[]) arrayList.toArray(new Size[0]);
     }
@@ -37,7 +37,7 @@ public class OutputSizesCorrector {
         addExtraSupportedOutputSizesByClass(arrayList, cls);
         excludeProblematicOutputSizesByClass(arrayList, cls);
         if (arrayList.isEmpty()) {
-            Logger.m34w("OutputSizesCorrector", "Sizes array becomes empty after excluding problematic output sizes.");
+            Logger.w("OutputSizesCorrector", "Sizes array becomes empty after excluding problematic output sizes.");
         }
         return (Size[]) arrayList.toArray(new Size[0]);
     }

@@ -1,8 +1,8 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.core;
 
-import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.p103io.NumberInput;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.io.NumberInput;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class JsonPointer {
     protected static final JsonPointer EMPTY = new JsonPointer();
     public static final char SEPARATOR = '/';
@@ -75,13 +75,13 @@ public class JsonPointer {
     private static String _fullPath(JsonPointer jsonPointer, String str) {
         if (jsonPointer == null) {
             StringBuilder sb = new StringBuilder(str.length() + 1);
-            sb.append('/');
+            sb.append(SEPARATOR);
             _appendEscaped(sb, str);
             return sb.toString();
         }
         String str2 = jsonPointer._asString;
         StringBuilder sb2 = new StringBuilder(str.length() + 1 + str2.length());
-        sb2.append('/');
+        sb2.append(SEPARATOR);
         _appendEscaped(sb2, str);
         sb2.append(str2);
         return sb2.toString();
@@ -293,7 +293,7 @@ public class JsonPointer {
         if (c == '0') {
             c = '~';
         } else if (c == '1') {
-            c = '/';
+            c = SEPARATOR;
         } else {
             sb.append('~');
         }

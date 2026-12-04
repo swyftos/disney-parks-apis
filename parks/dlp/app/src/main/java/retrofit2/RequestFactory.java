@@ -42,7 +42,7 @@ import retrofit2.http.QueryName;
 import retrofit2.http.Tag;
 import retrofit2.http.Url;
 
-/* JADX INFO: loaded from: classes7.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class RequestFactory {
     private final HttpUrl baseUrl;
     private final MediaType contentType;
@@ -507,7 +507,7 @@ final class RequestFactory {
                     }
                     throw Utils.parameterError(this.method, i, "@Part annotation must supply a name or use MultipartBody.Part parameter type.", new Object[0]);
                 }
-                Headers headersM1925of = Headers.m1925of("Content-Disposition", "form-data; name=\"" + strValue5 + "\"", "Content-Transfer-Encoding", part.encoding());
+                Headers headersOf = Headers.of(new String[]{"Content-Disposition", "form-data; name=\"" + strValue5 + "\"", "Content-Transfer-Encoding", part.encoding()});
                 if (Iterable.class.isAssignableFrom(rawType8)) {
                     if (!(type instanceof ParameterizedType)) {
                         throw Utils.parameterError(this.method, i, rawType8.getSimpleName() + " must include generic type (e.g., " + rawType8.getSimpleName() + "<String>)", new Object[0]);
@@ -516,19 +516,19 @@ final class RequestFactory {
                     if (MultipartBody.Part.class.isAssignableFrom(Utils.getRawType(parameterUpperBound4))) {
                         throw Utils.parameterError(this.method, i, "@Part parameters using the MultipartBody.Part must not include a part name in the annotation.", new Object[0]);
                     }
-                    return new ParameterHandler.Part(this.method, i, headersM1925of, this.retrofit.requestBodyConverter(parameterUpperBound4, annotationArr, this.methodAnnotations)).iterable();
+                    return new ParameterHandler.Part(this.method, i, headersOf, this.retrofit.requestBodyConverter(parameterUpperBound4, annotationArr, this.methodAnnotations)).iterable();
                 }
                 if (rawType8.isArray()) {
                     Class clsBoxIfPrimitive = boxIfPrimitive(rawType8.getComponentType());
                     if (MultipartBody.Part.class.isAssignableFrom(clsBoxIfPrimitive)) {
                         throw Utils.parameterError(this.method, i, "@Part parameters using the MultipartBody.Part must not include a part name in the annotation.", new Object[0]);
                     }
-                    return new ParameterHandler.Part(this.method, i, headersM1925of, this.retrofit.requestBodyConverter(clsBoxIfPrimitive, annotationArr, this.methodAnnotations)).array();
+                    return new ParameterHandler.Part(this.method, i, headersOf, this.retrofit.requestBodyConverter(clsBoxIfPrimitive, annotationArr, this.methodAnnotations)).array();
                 }
                 if (MultipartBody.Part.class.isAssignableFrom(rawType8)) {
                     throw Utils.parameterError(this.method, i, "@Part parameters using the MultipartBody.Part must not include a part name in the annotation.", new Object[0]);
                 }
-                return new ParameterHandler.Part(this.method, i, headersM1925of, this.retrofit.requestBodyConverter(type, annotationArr, this.methodAnnotations));
+                return new ParameterHandler.Part(this.method, i, headersOf, this.retrofit.requestBodyConverter(type, annotationArr, this.methodAnnotations));
             }
             if (annotation instanceof PartMap) {
                 validateResolvableType(i, type);

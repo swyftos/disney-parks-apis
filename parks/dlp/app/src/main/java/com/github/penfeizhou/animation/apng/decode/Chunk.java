@@ -1,10 +1,10 @@
 package com.github.penfeizhou.animation.apng.decode;
 
 import android.text.TextUtils;
-import com.github.penfeizhou.animation.apng.p029io.APNGReader;
+import com.github.penfeizhou.animation.apng.io.APNGReader;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 class Chunk {
     int crc;
     int fourcc;

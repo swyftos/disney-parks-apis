@@ -8,7 +8,7 @@ import java.nio.ByteOrder;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class ExifAttribute {
     public final byte[] bytes;
     public final long bytesOffset;
@@ -131,7 +131,7 @@ final class ExifAttribute {
                                     byteOrderedDataInputStream.close();
                                     break;
                                 } catch (IOException e) {
-                                    Logger.m31e("ExifAttribute", "IOException occurred while closing InputStream", e);
+                                    Logger.e("ExifAttribute", "IOException occurred while closing InputStream", e);
                                 }
                                 return str;
                             }
@@ -140,7 +140,7 @@ final class ExifAttribute {
                                 byteOrderedDataInputStream.close();
                                 break;
                             } catch (IOException e2) {
-                                Logger.m31e("ExifAttribute", "IOException occurred while closing InputStream", e2);
+                                Logger.e("ExifAttribute", "IOException occurred while closing InputStream", e2);
                             }
                             return str2;
                         case 2:
@@ -170,7 +170,7 @@ final class ExifAttribute {
                                 byteOrderedDataInputStream.close();
                                 break;
                             } catch (IOException e3) {
-                                Logger.m31e("ExifAttribute", "IOException occurred while closing InputStream", e3);
+                                Logger.e("ExifAttribute", "IOException occurred while closing InputStream", e3);
                             }
                             return string;
                         case 3:
@@ -183,7 +183,7 @@ final class ExifAttribute {
                                 byteOrderedDataInputStream.close();
                                 break;
                             } catch (IOException e4) {
-                                Logger.m31e("ExifAttribute", "IOException occurred while closing InputStream", e4);
+                                Logger.e("ExifAttribute", "IOException occurred while closing InputStream", e4);
                             }
                             return iArr;
                         case 4:
@@ -196,7 +196,7 @@ final class ExifAttribute {
                                 byteOrderedDataInputStream.close();
                                 break;
                             } catch (IOException e5) {
-                                Logger.m31e("ExifAttribute", "IOException occurred while closing InputStream", e5);
+                                Logger.e("ExifAttribute", "IOException occurred while closing InputStream", e5);
                             }
                             return jArr;
                         case 5:
@@ -209,7 +209,7 @@ final class ExifAttribute {
                                 byteOrderedDataInputStream.close();
                                 break;
                             } catch (IOException e6) {
-                                Logger.m31e("ExifAttribute", "IOException occurred while closing InputStream", e6);
+                                Logger.e("ExifAttribute", "IOException occurred while closing InputStream", e6);
                             }
                             return longRationalArr;
                         case 8:
@@ -222,7 +222,7 @@ final class ExifAttribute {
                                 byteOrderedDataInputStream.close();
                                 break;
                             } catch (IOException e7) {
-                                Logger.m31e("ExifAttribute", "IOException occurred while closing InputStream", e7);
+                                Logger.e("ExifAttribute", "IOException occurred while closing InputStream", e7);
                             }
                             return iArr2;
                         case 9:
@@ -235,7 +235,7 @@ final class ExifAttribute {
                                 byteOrderedDataInputStream.close();
                                 break;
                             } catch (IOException e8) {
-                                Logger.m31e("ExifAttribute", "IOException occurred while closing InputStream", e8);
+                                Logger.e("ExifAttribute", "IOException occurred while closing InputStream", e8);
                             }
                             return iArr3;
                         case 10:
@@ -248,7 +248,7 @@ final class ExifAttribute {
                                 byteOrderedDataInputStream.close();
                                 break;
                             } catch (IOException e9) {
-                                Logger.m31e("ExifAttribute", "IOException occurred while closing InputStream", e9);
+                                Logger.e("ExifAttribute", "IOException occurred while closing InputStream", e9);
                             }
                             return longRationalArr2;
                         case 11:
@@ -261,7 +261,7 @@ final class ExifAttribute {
                                 byteOrderedDataInputStream.close();
                                 break;
                             } catch (IOException e10) {
-                                Logger.m31e("ExifAttribute", "IOException occurred while closing InputStream", e10);
+                                Logger.e("ExifAttribute", "IOException occurred while closing InputStream", e10);
                             }
                             return dArr;
                         case 12:
@@ -274,7 +274,7 @@ final class ExifAttribute {
                                 byteOrderedDataInputStream.close();
                                 break;
                             } catch (IOException e11) {
-                                Logger.m31e("ExifAttribute", "IOException occurred while closing InputStream", e11);
+                                Logger.e("ExifAttribute", "IOException occurred while closing InputStream", e11);
                             }
                             return dArr2;
                         default:
@@ -282,39 +282,39 @@ final class ExifAttribute {
                                 byteOrderedDataInputStream.close();
                                 break;
                             } catch (IOException e12) {
-                                Logger.m31e("ExifAttribute", "IOException occurred while closing InputStream", e12);
+                                Logger.e("ExifAttribute", "IOException occurred while closing InputStream", e12);
                             }
                             return null;
                     }
                 } catch (IOException e13) {
                     e = e13;
-                    Logger.m35w("ExifAttribute", "IOException occurred during reading a value", e);
+                    Logger.w("ExifAttribute", "IOException occurred during reading a value", e);
                     if (byteOrderedDataInputStream != null) {
                         try {
                             byteOrderedDataInputStream.close();
                         } catch (IOException e14) {
-                            Logger.m31e("ExifAttribute", "IOException occurred while closing InputStream", e14);
+                            Logger.e("ExifAttribute", "IOException occurred while closing InputStream", e14);
                         }
                     }
                     return null;
                 }
-            } catch (IOException e15) {
-                e = e15;
-                byteOrderedDataInputStream = null;
             } catch (Throwable th) {
                 th = th;
+                inputStream2 = inputStream;
                 if (inputStream2 != null) {
                     try {
                         inputStream2.close();
-                    } catch (IOException e16) {
-                        Logger.m31e("ExifAttribute", "IOException occurred while closing InputStream", e16);
+                    } catch (IOException e15) {
+                        Logger.e("ExifAttribute", "IOException occurred while closing InputStream", e15);
                     }
                 }
                 throw th;
             }
+        } catch (IOException e16) {
+            e = e16;
+            byteOrderedDataInputStream = null;
         } catch (Throwable th2) {
             th = th2;
-            inputStream2 = inputStream;
             if (inputStream2 != null) {
                 inputStream2.close();
             }

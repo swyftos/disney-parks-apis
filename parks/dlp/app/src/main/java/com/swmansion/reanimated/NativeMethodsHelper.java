@@ -9,19 +9,18 @@ import com.facebook.react.uimanager.RootViewUtil;
 import com.facebook.react.views.scroll.ReactHorizontalScrollView;
 import com.facebook.react.views.scroll.ReactScrollView;
 import com.facebook.react.views.swiperefresh.ReactSwipeRefreshLayout;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class NativeMethodsHelper {
     public static float[] measure(View view) {
-        View view2 = (View) RootViewUtil.getRootView(view);
-        if (view2 == null || view == null) {
+        View rootView = RootViewUtil.getRootView(view);
+        if (rootView == null || view == null) {
             float[] fArr = new float[6];
             fArr[0] = -1234567.0f;
             return fArr;
         }
         int[] iArr = new int[4];
-        computeBoundingBox(view2, iArr);
+        computeBoundingBox(rootView, iArr);
         int i = iArr[0];
         int i2 = iArr[1];
         computeBoundingBox(view, iArr);
@@ -81,7 +80,7 @@ public class NativeMethodsHelper {
     private static ReactScrollView findScrollView(ReactSwipeRefreshLayout reactSwipeRefreshLayout) {
         for (int i = 0; i < reactSwipeRefreshLayout.getChildCount(); i++) {
             if (reactSwipeRefreshLayout.getChildAt(i) instanceof ReactScrollView) {
-                return (ReactScrollView) reactSwipeRefreshLayout.getChildAt(i);
+                return reactSwipeRefreshLayout.getChildAt(i);
             }
         }
         return null;
@@ -89,7 +88,7 @@ public class NativeMethodsHelper {
 
     private static void computeBoundingBox(View view, int[] iArr) {
         RectF rectF = new RectF();
-        rectF.set(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, view.getWidth(), view.getHeight());
+        rectF.set(0.0f, 0.0f, view.getWidth(), view.getHeight());
         mapRectFromViewToWindowCoords(view, rectF);
         iArr[0] = Math.round(rectF.left);
         iArr[1] = Math.round(rectF.top);

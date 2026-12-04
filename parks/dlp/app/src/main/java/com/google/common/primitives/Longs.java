@@ -1,9 +1,9 @@
 package com.google.common.primitives;
 
-import androidx.constraintlayout.core.motion.utils.TypedValues;
 import com.google.common.annotations.GwtCompatible;
 import com.google.common.base.Converter;
 import com.google.common.base.Preconditions;
+import com.google.mlkit.vision.barcode.common.Barcode;
 import java.io.Serializable;
 import java.util.AbstractList;
 import java.util.Arrays;
@@ -13,9 +13,8 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.RandomAccess;
 import javax.annotation.CheckForNull;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible
 public final class Longs {
     public static final int BYTES = 8;
@@ -62,7 +61,7 @@ public final class Longs {
 
     public static int indexOf(long[] jArr, long[] jArr2) {
         Preconditions.checkNotNull(jArr, "array");
-        Preconditions.checkNotNull(jArr2, TypedValues.AttributesType.S_TARGET);
+        Preconditions.checkNotNull(jArr2, "target");
         if (jArr2.length == 0) {
             return 0;
         }
@@ -157,7 +156,7 @@ public final class Longs {
         private static final byte[] asciiDigits;
 
         static {
-            byte[] bArr = new byte[128];
+            byte[] bArr = new byte[Barcode.FORMAT_ITF];
             Arrays.fill(bArr, (byte) -1);
             for (int i = 0; i < 10; i++) {
                 bArr[i + 48] = (byte) i;
@@ -484,7 +483,7 @@ public final class Longs {
         @Override // java.util.AbstractCollection
         public String toString() {
             StringBuilder sb = new StringBuilder(size() * 10);
-            sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+            sb.append('[');
             sb.append(this.array[this.start]);
             int i = this.start;
             while (true) {
@@ -493,7 +492,7 @@ public final class Longs {
                     sb.append(", ");
                     sb.append(this.array[i]);
                 } else {
-                    sb.append(AbstractJsonLexerKt.END_LIST);
+                    sb.append(']');
                     return sb.toString();
                 }
             }

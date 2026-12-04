@@ -16,7 +16,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class InstallReferrerClientImpl extends InstallReferrerClient {
     private int clientState = 0;
     private final Context mApplicationContext;
@@ -44,7 +44,7 @@ class InstallReferrerClientImpl extends InstallReferrerClient {
         @Override // android.content.ServiceConnection
         public void onServiceConnected(ComponentName componentName, IBinder iBinder) {
             InstallReferrerCommons.logVerbose("InstallReferrerClient", "Install Referrer service connected.");
-            InstallReferrerClientImpl.this.service = IGetInstallReferrerService.Stub.m1438b(iBinder);
+            InstallReferrerClientImpl.this.service = IGetInstallReferrerService.Stub.b(iBinder);
             InstallReferrerClientImpl.this.clientState = 2;
             this.mListener.onInstallReferrerSetupFinished(0);
         }
@@ -88,7 +88,7 @@ class InstallReferrerClientImpl extends InstallReferrerClient {
         Bundle bundle = new Bundle();
         bundle.putString("package_name", this.mApplicationContext.getPackageName());
         try {
-            return new ReferrerDetails(this.service.mo1437c(bundle));
+            return new ReferrerDetails(this.service.c(bundle));
         } catch (RemoteException e) {
             InstallReferrerCommons.logWarn("InstallReferrerClient", "RemoteException getting install referrer information");
             this.clientState = 0;

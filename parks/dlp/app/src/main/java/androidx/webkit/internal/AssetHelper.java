@@ -11,7 +11,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.zip.GZIPInputStream;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class AssetHelper {
     public static final String DEFAULT_MIME_TYPE = "text/plain";
     private Context mContext;
@@ -97,6 +97,6 @@ public class AssetHelper {
     @NonNull
     public static String guessMimeType(@NonNull String str) {
         String mimeFromFileName = MimeUtil.getMimeFromFileName(str);
-        return mimeFromFileName == null ? "text/plain" : mimeFromFileName;
+        return mimeFromFileName == null ? DEFAULT_MIME_TYPE : mimeFromFileName;
     }
 }

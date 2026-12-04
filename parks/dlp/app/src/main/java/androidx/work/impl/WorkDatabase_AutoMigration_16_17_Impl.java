@@ -1,9 +1,9 @@
 package androidx.work.impl;
 
 import androidx.room.migration.Migration;
-import androidx.sqlite.p009db.SupportSQLiteDatabase;
+import androidx.sqlite.db.SupportSQLiteDatabase;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class WorkDatabase_AutoMigration_16_17_Impl extends Migration {
     public WorkDatabase_AutoMigration_16_17_Impl() {
         super(16, 17);

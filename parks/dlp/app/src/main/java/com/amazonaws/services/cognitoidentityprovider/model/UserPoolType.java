@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class UserPoolType implements Serializable {
     private AccountRecoverySettingType accountRecoverySetting;
     private AdminCreateUserConfigType adminCreateUserConfig;
@@ -24,9 +24,7 @@ public class UserPoolType implements Serializable {
     private String emailVerificationMessage;
     private String emailVerificationSubject;
     private Integer estimatedNumberOfUsers;
-
-    /* JADX INFO: renamed from: id */
-    private String f366id;
+    private String id;
     private LambdaConfigType lambdaConfig;
     private Date lastModifiedDate;
     private String mfaConfiguration;
@@ -45,15 +43,15 @@ public class UserPoolType implements Serializable {
     private VerificationMessageTemplateType verificationMessageTemplate;
 
     public String getId() {
-        return this.f366id;
+        return this.id;
     }
 
     public void setId(String str) {
-        this.f366id = str;
+        this.id = str;
     }
 
     public UserPoolType withId(String str) {
-        this.f366id = str;
+        this.id = str;
         return this;
     }
 

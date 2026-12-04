@@ -8,32 +8,28 @@ import org.bouncycastle.crypto.MacDerivationFunction;
 import org.bouncycastle.crypto.params.KDFCounterParameters;
 import org.bouncycastle.crypto.params.KeyParameter;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class KDFCounterBytesGenerator implements MacDerivationFunction {
     private static final BigInteger INTEGER_MAX = BigInteger.valueOf(2147483647L);
     private static final BigInteger TWO = BigInteger.valueOf(2);
     private byte[] fixedInputDataCtrPrefix;
     private byte[] fixedInputData_afterCtr;
     private int generatedBytes;
-
-    /* JADX INFO: renamed from: h */
-    private final int f4431h;
+    private final int h;
     private byte[] ios;
-
-    /* JADX INFO: renamed from: k */
-    private byte[] f4432k;
+    private byte[] k;
     private int maxSizeExcl;
     private final Mac prf;
 
     public KDFCounterBytesGenerator(Mac mac) {
         this.prf = mac;
         int macSize = mac.getMacSize();
-        this.f4431h = macSize;
-        this.f4432k = new byte[macSize];
+        this.h = macSize;
+        this.k = new byte[macSize];
     }
 
     private void generateNext() {
-        int i = (this.generatedBytes / this.f4431h) + 1;
+        int i = (this.generatedBytes / this.h) + 1;
         byte[] bArr = this.ios;
         int length = bArr.length;
         if (length != 1) {
@@ -58,7 +54,7 @@ public class KDFCounterBytesGenerator implements MacDerivationFunction {
         Mac mac3 = this.prf;
         byte[] bArr4 = this.fixedInputData_afterCtr;
         mac3.update(bArr4, 0, bArr4.length);
-        this.prf.doFinal(this.f4432k, 0);
+        this.prf.doFinal(this.k, 0);
     }
 
     @Override // org.bouncycastle.crypto.DerivationFunction
@@ -68,14 +64,14 @@ public class KDFCounterBytesGenerator implements MacDerivationFunction {
         if (i4 < 0 || i4 >= this.maxSizeExcl) {
             throw new DataLengthException("Current KDFCTR may only be used for " + this.maxSizeExcl + " bytes");
         }
-        if (i3 % this.f4431h == 0) {
+        if (i3 % this.h == 0) {
             generateNext();
         }
         int i5 = this.generatedBytes;
-        int i6 = this.f4431h;
+        int i6 = this.h;
         int i7 = i5 % i6;
         int iMin = Math.min(i6 - (i5 % i6), i2);
-        System.arraycopy(this.f4432k, i7, bArr, i, iMin);
+        System.arraycopy(this.k, i7, bArr, i, iMin);
         this.generatedBytes += iMin;
         int i8 = i2 - iMin;
         while (true) {
@@ -84,8 +80,8 @@ public class KDFCounterBytesGenerator implements MacDerivationFunction {
                 return i2;
             }
             generateNext();
-            iMin = Math.min(this.f4431h, i8);
-            System.arraycopy(this.f4432k, 0, bArr, i, iMin);
+            iMin = Math.min(this.h, i8);
+            System.arraycopy(this.k, 0, bArr, i, iMin);
             this.generatedBytes += iMin;
             i8 -= iMin;
         }
@@ -107,7 +103,7 @@ public class KDFCounterBytesGenerator implements MacDerivationFunction {
         this.fixedInputData_afterCtr = kDFCounterParameters.getFixedInputDataCounterSuffix();
         int r = kDFCounterParameters.getR();
         this.ios = new byte[r / 8];
-        BigInteger bigIntegerMultiply = TWO.pow(r).multiply(BigInteger.valueOf(this.f4431h));
+        BigInteger bigIntegerMultiply = TWO.pow(r).multiply(BigInteger.valueOf(this.h));
         this.maxSizeExcl = bigIntegerMultiply.compareTo(INTEGER_MAX) == 1 ? Integer.MAX_VALUE : bigIntegerMultiply.intValue();
         this.generatedBytes = 0;
     }

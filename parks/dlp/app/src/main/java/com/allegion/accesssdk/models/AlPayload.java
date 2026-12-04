@@ -6,11 +6,12 @@ import com.allegion.accesssdk.exceptions.AlObjects;
 import com.allegion.logging.AlLog;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.urbanairship.android.framework.proxy.proxies.LiveUpdateRequest;
 import java.io.Serializable;
 import java.util.UUID;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class AlPayload implements Serializable {
     private final byte[] credential;
     private final String deviceId;
@@ -18,8 +19,8 @@ public class AlPayload implements Serializable {
     private final AlPayloadType type;
 
     @JsonCreator
-    public AlPayload(@JsonProperty("rightId") UUID uuid, @JsonProperty("type") AlPayloadType alPayloadType, @JsonProperty("credential") byte[] bArr, @JsonProperty("deviceId") @Nullable String str) {
-        AlLog.m444d("Alpayload: rightId " + uuid.toString() + " deviceId " + str, new Object[0]);
+    public AlPayload(@JsonProperty("rightId") UUID uuid, @JsonProperty(LiveUpdateRequest.TYPE) AlPayloadType alPayloadType, @JsonProperty("credential") byte[] bArr, @JsonProperty("deviceId") @Nullable String str) {
+        AlLog.d("Alpayload: rightId " + uuid.toString() + " deviceId " + str, new Object[0]);
         this.rightId = uuid;
         this.deviceId = str;
         if (bArr.length <= 0) {

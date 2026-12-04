@@ -2,11 +2,10 @@ package org.apache.commons.lang3.stream;
 
 import java.util.stream.IntStream;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class IntStreams {
     @SafeVarargs
-    /* JADX INFO: renamed from: of */
-    public static IntStream m1967of(int... iArr) {
+    public static IntStream of(int... iArr) {
         return iArr == null ? IntStream.empty() : IntStream.of(iArr);
     }
 

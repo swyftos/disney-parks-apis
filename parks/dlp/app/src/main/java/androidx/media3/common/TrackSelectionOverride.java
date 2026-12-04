@@ -7,11 +7,10 @@ import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
 import com.google.common.collect.ImmutableList;
 import com.google.common.primitives.Ints;
-import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class TrackSelectionOverride {
     public final TrackGroup mediaTrackGroup;
     public final ImmutableList<Integer> trackIndices;
@@ -19,7 +18,7 @@ public final class TrackSelectionOverride {
     private static final String FIELD_TRACKS = Util.intToStringMaxRadix(1);
 
     public TrackSelectionOverride(TrackGroup trackGroup, int i) {
-        this(trackGroup, ImmutableList.m1517of(Integer.valueOf(i)));
+        this(trackGroup, (List<Integer>) ImmutableList.of(Integer.valueOf(i)));
     }
 
     public TrackSelectionOverride(TrackGroup trackGroup, List<Integer> list) {
@@ -27,7 +26,7 @@ public final class TrackSelectionOverride {
             throw new IndexOutOfBoundsException();
         }
         this.mediaTrackGroup = trackGroup;
-        this.trackIndices = ImmutableList.copyOf((Collection) list);
+        this.trackIndices = ImmutableList.copyOf(list);
     }
 
     public int getType() {
@@ -59,6 +58,6 @@ public final class TrackSelectionOverride {
 
     @UnstableApi
     public static TrackSelectionOverride fromBundle(Bundle bundle) {
-        return new TrackSelectionOverride(TrackGroup.fromBundle((Bundle) Assertions.checkNotNull(bundle.getBundle(FIELD_TRACK_GROUP))), Ints.asList((int[]) Assertions.checkNotNull(bundle.getIntArray(FIELD_TRACKS))));
+        return new TrackSelectionOverride(TrackGroup.fromBundle((Bundle) Assertions.checkNotNull(bundle.getBundle(FIELD_TRACK_GROUP))), (List<Integer>) Ints.asList((int[]) Assertions.checkNotNull(bundle.getIntArray(FIELD_TRACKS))));
     }
 }

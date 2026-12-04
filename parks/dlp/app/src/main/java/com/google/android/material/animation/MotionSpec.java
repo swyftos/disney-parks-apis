@@ -17,7 +17,7 @@ import androidx.collection.SimpleArrayMap;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class MotionSpec {
     private final SimpleArrayMap timings = new SimpleArrayMap();
     private final SimpleArrayMap propertyValues = new SimpleArrayMap();
@@ -70,7 +70,7 @@ public class MotionSpec {
     }
 
     public long getTotalDuration() {
-        int size = this.timings.getSize();
+        int size = this.timings.size();
         long jMax = 0;
         for (int i = 0; i < size; i++) {
             MotionTiming motionTiming = (MotionTiming) this.timings.valueAt(i);

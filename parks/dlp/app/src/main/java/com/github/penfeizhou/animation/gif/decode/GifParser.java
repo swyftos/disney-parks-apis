@@ -1,16 +1,16 @@
 package com.github.penfeizhou.animation.gif.decode;
 
 import android.content.Context;
-import com.github.penfeizhou.animation.gif.p031io.GifReader;
-import com.github.penfeizhou.animation.p032io.Reader;
-import com.github.penfeizhou.animation.p032io.StreamReader;
+import com.github.penfeizhou.animation.gif.io.GifReader;
+import com.github.penfeizhou.animation.io.Reader;
+import com.github.penfeizhou.animation.io.StreamReader;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class GifParser {
 
     static class FormatException extends IOException {

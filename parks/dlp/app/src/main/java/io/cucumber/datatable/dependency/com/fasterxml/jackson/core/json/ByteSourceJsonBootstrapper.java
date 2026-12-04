@@ -1,15 +1,14 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.core.json;
 
-import com.google.common.base.Ascii;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonEncoding;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonFactory;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonParser;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.ObjectCodec;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.format.InputAccessor;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.format.MatchStrength;
-import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.p103io.IOContext;
-import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.p103io.MergedStream;
-import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.p103io.UTF32Reader;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.io.IOContext;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.io.MergedStream;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.io.UTF32Reader;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.sym.ByteQuadsCanonicalizer;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.sym.CharsToNameCanonicalizer;
 import java.io.ByteArrayInputStream;
@@ -19,8 +18,10 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.Reader;
+import kotlin.KotlinVersion;
+import kotlin.UByte;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class ByteSourceJsonBootstrapper {
     public static final byte UTF8_BOM_1 = -17;
     public static final byte UTF8_BOM_2 = -69;
@@ -71,7 +72,7 @@ public final class ByteSourceJsonBootstrapper {
         if (ensureLoaded(4)) {
             byte[] bArr = this._inputBuffer;
             int i2 = this._inputPtr;
-            int i3 = (bArr[i2 + 3] & 255) | (bArr[i2] << Ascii.CAN) | ((bArr[i2 + 1] & 255) << 16) | ((bArr[i2 + 2] & 255) << 8);
+            int i3 = (bArr[i2 + 3] & UByte.MAX_VALUE) | (bArr[i2] << 24) | ((bArr[i2 + 1] & UByte.MAX_VALUE) << 16) | ((bArr[i2 + 2] & UByte.MAX_VALUE) << 8);
             if (!handleBOM(i3) && !checkUTF32(i3) && !checkUTF16(i3 >>> 16)) {
                 jsonEncoding = JsonEncoding.UTF8;
             } else {
@@ -98,7 +99,7 @@ public final class ByteSourceJsonBootstrapper {
             if (ensureLoaded(2)) {
                 byte[] bArr2 = this._inputBuffer;
                 int i4 = this._inputPtr;
-                if (checkUTF16((bArr2[i4 + 1] & 255) | ((bArr2[i4] & 255) << 8))) {
+                if (checkUTF16((bArr2[i4 + 1] & UByte.MAX_VALUE) | ((bArr2[i4] & UByte.MAX_VALUE) << 8))) {
                     i = this._bytesPerChar;
                     if (i != 1) {
                         jsonEncoding = JsonEncoding.UTF8;
@@ -262,7 +263,7 @@ public final class ByteSourceJsonBootstrapper {
 
     private static int skipSpace(InputAccessor inputAccessor, byte b) throws IOException {
         while (true) {
-            int i = b & 255;
+            int i = b & UByte.MAX_VALUE;
             if (i != 32 && i != 13 && i != 10 && i != 9) {
                 return i;
             }
@@ -336,7 +337,7 @@ public final class ByteSourceJsonBootstrapper {
         if ((65280 & i) == 0) {
             this._bigEndian = true;
         } else {
-            if ((i & 255) != 0) {
+            if ((i & KotlinVersion.MAX_COMPONENT_VALUE) != 0) {
                 return false;
             }
             this._bigEndian = false;

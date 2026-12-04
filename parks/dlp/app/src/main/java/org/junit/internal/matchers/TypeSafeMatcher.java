@@ -4,7 +4,7 @@ import java.lang.reflect.Method;
 import org.hamcrest.BaseMatcher;
 import org.junit.internal.MethodSorter;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @Deprecated
 public abstract class TypeSafeMatcher<T> extends BaseMatcher<T> {
     private Class expectedType;
@@ -36,7 +36,6 @@ public abstract class TypeSafeMatcher<T> extends BaseMatcher<T> {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // org.hamcrest.Matcher
     public final boolean matches(Object obj) {
         return obj != 0 && this.expectedType.isInstance(obj) && matchesSafely(obj);
     }

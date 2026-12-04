@@ -3,7 +3,7 @@ package kotlinx.coroutines.sync;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.FunctionReferenceImpl;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 /* synthetic */ class MutexImpl$onLock$2 extends FunctionReferenceImpl implements Function3 {
     public static final MutexImpl$onLock$2 INSTANCE = new MutexImpl$onLock$2();
 
@@ -11,7 +11,6 @@ import kotlin.jvm.internal.FunctionReferenceImpl;
         super(3, MutexImpl.class, "onLockProcessResult", "onLockProcessResult(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", 0);
     }
 
-    @Override // kotlin.jvm.functions.Function3
     public final Object invoke(MutexImpl mutexImpl, Object obj, Object obj2) {
         return mutexImpl.onLockProcessResult(obj, obj2);
     }

@@ -1,16 +1,12 @@
 package com.fasterxml.jackson.core;
 
-import ch.qos.logback.core.CoreConstants;
 import java.io.Serializable;
 import java.nio.charset.Charset;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class JsonLocation implements Serializable {
     public static final int MAX_CONTENT_SNIPPET = 500;
-
-    /* JADX INFO: renamed from: NA */
-    public static final JsonLocation f3407NA = new JsonLocation(null, -1, -1, -1, -1);
+    public static final JsonLocation NA = new JsonLocation(null, -1, -1, -1, -1);
     private static final long serialVersionUID = 1;
     protected final int _columnNr;
     protected final int _lineNr;
@@ -86,7 +82,7 @@ public class JsonLocation implements Serializable {
         sb.append(this._lineNr);
         sb.append(", column: ");
         sb.append(this._columnNr);
-        sb.append(AbstractJsonLexerKt.END_LIST);
+        sb.append(']');
         return sb.toString();
     }
 
@@ -108,23 +104,23 @@ public class JsonLocation implements Serializable {
         } else if (obj instanceof char[]) {
             name = "char[]";
         }
-        sb.append(CoreConstants.LEFT_PARENTHESIS_CHAR);
+        sb.append('(');
         sb.append(name);
-        sb.append(CoreConstants.RIGHT_PARENTHESIS_CHAR);
+        sb.append(')');
         int length2 = 0;
         String str = " chars";
         if (obj instanceof CharSequence) {
             CharSequence charSequence = (CharSequence) obj;
             length = charSequence.length();
-            i_append = _append(sb, charSequence.subSequence(0, Math.min(length, 500)).toString());
+            i_append = _append(sb, charSequence.subSequence(0, Math.min(length, MAX_CONTENT_SNIPPET)).toString());
         } else {
             if (obj instanceof char[]) {
                 char[] cArr = (char[]) obj;
                 length = cArr.length;
-                i_append = _append(sb, new String(cArr, 0, Math.min(length, 500)));
+                i_append = _append(sb, new String(cArr, 0, Math.min(length, MAX_CONTENT_SNIPPET)));
             } else if (obj instanceof byte[]) {
                 byte[] bArr = (byte[]) obj;
-                int iMin = Math.min(bArr.length, 500);
+                int iMin = Math.min(bArr.length, MAX_CONTENT_SNIPPET);
                 _append(sb, new String(bArr, 0, iMin, Charset.forName("UTF-8")));
                 length2 = bArr.length - iMin;
                 str = " bytes";
@@ -133,7 +129,7 @@ public class JsonLocation implements Serializable {
                 sb.append("[truncated ");
                 sb.append(length2);
                 sb.append(str);
-                sb.append(AbstractJsonLexerKt.END_LIST);
+                sb.append(']');
             }
             return sb;
         }
@@ -142,15 +138,15 @@ public class JsonLocation implements Serializable {
             sb.append("[truncated ");
             sb.append(length2);
             sb.append(str);
-            sb.append(AbstractJsonLexerKt.END_LIST);
+            sb.append(']');
         }
         return sb;
     }
 
     private int _append(StringBuilder sb, String str) {
-        sb.append('\"');
+        sb.append(JsonFactory.DEFAULT_QUOTE_CHAR);
         sb.append(str);
-        sb.append('\"');
+        sb.append(JsonFactory.DEFAULT_QUOTE_CHAR);
         return str.length();
     }
 }

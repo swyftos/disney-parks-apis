@@ -1,12 +1,10 @@
 package com.fasterxml.jackson.databind.type;
 
-import ch.qos.logback.core.CoreConstants;
 import com.fasterxml.jackson.databind.JavaType;
 import java.util.ArrayList;
 import java.util.Iterator;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class ClassStack {
     protected final Class<?> _current;
     protected final ClassStack _parent;
@@ -60,13 +58,13 @@ public final class ClassStack {
         sb.append("[ClassStack (self-refs: ");
         ArrayList arrayList = this._selfRefs;
         sb.append(arrayList == null ? "0" : String.valueOf(arrayList.size()));
-        sb.append(CoreConstants.RIGHT_PARENTHESIS_CHAR);
+        sb.append(')');
         while (this != null) {
             sb.append(' ');
             sb.append(this._current.getName());
             this = this._parent;
         }
-        sb.append(AbstractJsonLexerKt.END_LIST);
+        sb.append(']');
         return sb.toString();
     }
 }

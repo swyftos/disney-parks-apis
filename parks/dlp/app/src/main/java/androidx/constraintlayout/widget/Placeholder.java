@@ -9,9 +9,8 @@ import android.graphics.Typeface;
 import android.util.AttributeSet;
 import android.view.View;
 import androidx.constraintlayout.core.widgets.ConstraintWidget;
-import ch.qos.logback.classic.spi.CallerData;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class Placeholder extends View {
     private View mContent;
     private int mContentId;
@@ -93,8 +92,8 @@ public class Placeholder extends View {
             int iHeight = rect.height();
             int iWidth = rect.width();
             paint.setTextAlign(Paint.Align.LEFT);
-            paint.getTextBounds(CallerData.f188NA, 0, 1, rect);
-            canvas.drawText(CallerData.f188NA, ((iWidth / 2.0f) - (rect.width() / 2.0f)) - rect.left, ((iHeight / 2.0f) + (rect.height() / 2.0f)) - rect.bottom, paint);
+            paint.getTextBounds("?", 0, 1, rect);
+            canvas.drawText("?", ((iWidth / 2.0f) - (rect.width() / 2.0f)) - rect.left, ((iHeight / 2.0f) + (rect.height() / 2.0f)) - rect.bottom, paint);
         }
     }
 

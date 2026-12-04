@@ -1,7 +1,5 @@
 package kotlin.reflect.jvm.internal.impl.descriptors.runtime.structure;
 
-import ch.qos.logback.core.CoreConstants;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.AnnotatedElement;
 import java.lang.reflect.Constructor;
@@ -38,7 +36,7 @@ import kotlin.text.StringsKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nReflectJavaClass.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ReflectJavaClass.kt\norg/jetbrains/kotlin/descriptors/runtime/structure/ReflectJavaClass\n+ 2 _Sequences.kt\nkotlin/sequences/SequencesKt___SequencesKt\n+ 3 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 4 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n+ 5 _Arrays.kt\nkotlin/collections/ArraysKt___ArraysKt\n*L\n1#1,209:1\n183#2,2:210\n1#3:212\n1557#4:213\n1628#4,3:214\n11165#5:217\n11500#5,3:218\n11165#5:221\n11500#5,3:222\n11165#5:225\n11500#5,3:226\n*S KotlinDebug\n*F\n+ 1 ReflectJavaClass.kt\norg/jetbrains/kotlin/descriptors/runtime/structure/ReflectJavaClass\n*L\n51#1:210,2\n64#1:213\n64#1:214,3\n118#1:217\n118#1:218,3\n131#1:221\n131#1:222,3\n138#1:225\n138#1:226,3\n*E\n"})
 public final class ReflectJavaClass extends ReflectJavaElement implements ReflectJavaAnnotationOwner, ReflectJavaModifierListOwner, JavaClass {
     private final Class klass;
@@ -95,9 +93,9 @@ public final class ReflectJavaClass extends ReflectJavaElement implements Reflec
         return ReflectJavaAnnotationOwnerKt.findAnnotation(declaredAnnotations, fqName);
     }
 
-    public ReflectJavaClass(@NotNull Class<?> klass) {
-        Intrinsics.checkNotNullParameter(klass, "klass");
-        this.klass = klass;
+    public ReflectJavaClass(@NotNull Class<?> cls) {
+        Intrinsics.checkNotNullParameter(cls, "klass");
+        this.klass = cls;
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.descriptors.runtime.structure.ReflectJavaAnnotationOwner
@@ -143,12 +141,10 @@ public final class ReflectJavaClass extends ReflectJavaElement implements Reflec
         Class<?>[] declaredClasses = this.klass.getDeclaredClasses();
         Intrinsics.checkNotNullExpressionValue(declaredClasses, "getDeclaredClasses(...)");
         return SequencesKt.toList(SequencesKt.mapNotNull(SequencesKt.filterNot(ArraysKt.asSequence(declaredClasses), new Function1() { // from class: kotlin.reflect.jvm.internal.impl.descriptors.runtime.structure.ReflectJavaClass$$Lambda$0
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
                 return Boolean.valueOf(ReflectJavaClass._get_innerClassNames_$lambda$0((Class) obj));
             }
         }), new Function1() { // from class: kotlin.reflect.jvm.internal.impl.descriptors.runtime.structure.ReflectJavaClass$$Lambda$1
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
                 return ReflectJavaClass._get_innerClassNames_$lambda$2((Class) obj);
             }
@@ -221,7 +217,6 @@ public final class ReflectJavaClass extends ReflectJavaElement implements Reflec
                 this.arg$0 = this;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
                 return Boolean.valueOf(ReflectJavaClass._get_methods_$lambda$7(this.arg$0, (Method) obj));
             }
@@ -249,7 +244,7 @@ public final class ReflectJavaClass extends ReflectJavaElement implements Reflec
             Intrinsics.checkNotNullExpressionValue(parameterTypes, "getParameterTypes(...)");
             return parameterTypes.length == 0;
         }
-        if (Intrinsics.areEqual(name, CoreConstants.VALUE_OF)) {
+        if (Intrinsics.areEqual(name, "valueOf")) {
             return Arrays.equals(method.getParameterTypes(), new Class[]{String.class});
         }
         return false;
@@ -277,7 +272,7 @@ public final class ReflectJavaClass extends ReflectJavaElement implements Reflec
         if (this.klass.isAnonymousClass()) {
             String name = this.klass.getName();
             Intrinsics.checkNotNullExpressionValue(name, "getName(...)");
-            Name nameIdentifier = Name.identifier(StringsKt.substringAfterLast$default(name, InstructionFileId.DOT, (String) null, 2, (Object) null));
+            Name nameIdentifier = Name.identifier(StringsKt.substringAfterLast$default(name, ".", (String) null, 2, (Object) null));
             Intrinsics.checkNotNull(nameIdentifier);
             return nameIdentifier;
         }

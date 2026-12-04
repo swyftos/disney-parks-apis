@@ -10,7 +10,7 @@ import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @ShowFirstParty
 @SafeParcelable.Class(creator = "UserPreferredSleepWindowCreator")
 @SafeParcelable.Reserved({1000})
@@ -22,7 +22,7 @@ public final class zzas extends AbstractSafeParcelable {
     private final int zzd;
 
     @SafeParcelable.Constructor
-    public zzas(@SafeParcelable.Param(m1452id = 1) int i, @SafeParcelable.Param(m1452id = 2) int i2, @SafeParcelable.Param(m1452id = 3) int i3, @SafeParcelable.Param(m1452id = 4) int i4) {
+    public zzas(@SafeParcelable.Param(id = 1) int i, @SafeParcelable.Param(id = 2) int i2, @SafeParcelable.Param(id = 3) int i3, @SafeParcelable.Param(id = 4) int i4) {
         Preconditions.checkState(i >= 0 && i <= 23, "Start hour must be in range [0, 23].");
         Preconditions.checkState(i2 >= 0 && i2 <= 59, "Start minute must be in range [0, 59].");
         Preconditions.checkState(i3 >= 0 && i3 <= 23, "End hour must be in range [0, 23].");

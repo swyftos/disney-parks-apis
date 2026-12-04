@@ -1,6 +1,5 @@
 package org.bouncycastle.est.jcajce;
 
-import ch.qos.logback.classic.pattern.CallerDataConverter;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.net.InetAddress;
@@ -21,7 +20,7 @@ import org.bouncycastle.est.ESTException;
 import org.bouncycastle.util.Strings;
 import org.bouncycastle.util.encoders.Hex;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class JsseDefaultHostnameAuthorizer implements JsseHostnameAuthorizer {
     private static Logger LOG = Logger.getLogger(JsseDefaultHostnameAuthorizer.class.getName());
     private final Set knownSuffixes;
@@ -35,7 +34,7 @@ public class JsseDefaultHostnameAuthorizer implements JsseHostnameAuthorizer {
             return str.equalsIgnoreCase(str2);
         }
         int iIndexOf = str2.indexOf(42);
-        if (iIndexOf != str2.lastIndexOf("*") || str2.contains(CallerDataConverter.DEFAULT_RANGE_DELIMITER) || str2.charAt(str2.length() - 1) == '*') {
+        if (iIndexOf != str2.lastIndexOf("*") || str2.contains("..") || str2.charAt(str2.length() - 1) == '*') {
             return false;
         }
         int iIndexOf2 = str2.indexOf(46, iIndexOf);
@@ -80,7 +79,7 @@ public class JsseDefaultHostnameAuthorizer implements JsseHostnameAuthorizer {
                     AttributeTypeAndValue[] typesAndValues = rDNs[length].getTypesAndValues();
                     for (int i = 0; i != typesAndValues.length; i++) {
                         AttributeTypeAndValue attributeTypeAndValue = typesAndValues[i];
-                        if (attributeTypeAndValue.getType().equals((ASN1Primitive) BCStyle.f4039CN)) {
+                        if (attributeTypeAndValue.getType().equals((ASN1Primitive) BCStyle.CN)) {
                             return isValidNameMatch(str, attributeTypeAndValue.getValue().toString(), this.knownSuffixes);
                         }
                     }

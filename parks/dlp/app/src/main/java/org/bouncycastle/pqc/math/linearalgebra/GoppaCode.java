@@ -3,52 +3,44 @@ package org.bouncycastle.pqc.math.linearalgebra;
 import java.lang.reflect.Array;
 import java.security.SecureRandom;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class GoppaCode {
 
     public static class MaMaPe {
-
-        /* JADX INFO: renamed from: h */
-        private GF2Matrix f4934h;
-
-        /* JADX INFO: renamed from: p */
-        private Permutation f4935p;
-
-        /* JADX INFO: renamed from: s */
-        private GF2Matrix f4936s;
+        private GF2Matrix h;
+        private Permutation p;
+        private GF2Matrix s;
 
         public MaMaPe(GF2Matrix gF2Matrix, GF2Matrix gF2Matrix2, Permutation permutation) {
-            this.f4936s = gF2Matrix;
-            this.f4934h = gF2Matrix2;
-            this.f4935p = permutation;
+            this.s = gF2Matrix;
+            this.h = gF2Matrix2;
+            this.p = permutation;
         }
 
         public GF2Matrix getFirstMatrix() {
-            return this.f4936s;
+            return this.s;
         }
 
         public Permutation getPermutation() {
-            return this.f4935p;
+            return this.p;
         }
 
         public GF2Matrix getSecondMatrix() {
-            return this.f4934h;
+            return this.h;
         }
     }
 
     public static class MatrixSet {
-
-        /* JADX INFO: renamed from: g */
-        private GF2Matrix f4937g;
+        private GF2Matrix g;
         private int[] setJ;
 
         public MatrixSet(GF2Matrix gF2Matrix, int[] iArr) {
-            this.f4937g = gF2Matrix;
+            this.g = gF2Matrix;
             this.setJ = iArr;
         }
 
         public GF2Matrix getG() {
-            return this.f4937g;
+            return this.g;
         }
 
         public int[] getSetJ() {

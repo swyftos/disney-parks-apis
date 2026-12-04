@@ -1,6 +1,7 @@
 package com.airbnb.lottie.model.content;
 
 import androidx.annotation.Nullable;
+import ch.qos.logback.core.CoreConstants;
 import com.airbnb.lottie.LottieComposition;
 import com.airbnb.lottie.LottieDrawable;
 import com.airbnb.lottie.LottieFeatureFlag;
@@ -9,7 +10,7 @@ import com.airbnb.lottie.animation.content.MergePathsContent;
 import com.airbnb.lottie.model.layer.BaseLayer;
 import com.airbnb.lottie.utils.Logger;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class MergePaths implements ContentModel {
     private final boolean hidden;
     private final MergePathsMode mode;
@@ -71,6 +72,6 @@ public class MergePaths implements ContentModel {
     }
 
     public String toString() {
-        return "MergePaths{mode=" + this.mode + '}';
+        return "MergePaths{mode=" + this.mode + CoreConstants.CURLY_RIGHT;
     }
 }

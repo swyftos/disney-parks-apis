@@ -2,7 +2,7 @@ package com.amazonaws.services.kms.model;
 
 import java.io.Serializable;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class GetKeyPolicyResult implements Serializable {
     private String policy;
 

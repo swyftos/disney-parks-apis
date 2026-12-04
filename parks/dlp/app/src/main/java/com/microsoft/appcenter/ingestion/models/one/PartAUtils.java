@@ -5,9 +5,8 @@ import com.microsoft.appcenter.ingestion.models.Log;
 import com.microsoft.appcenter.utils.context.UserIdContext;
 import java.util.Locale;
 import java.util.regex.Pattern;
-import org.slf4j.Marker;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class PartAUtils {
     private static final Pattern NAME_REGEX = Pattern.compile("^[a-zA-Z0-9]((\\.(?!(\\.|$)))|[_a-zA-Z0-9]){3,99}$");
 
@@ -52,7 +51,7 @@ public class PartAUtils {
         commonSchemaLog.getExt().setSdk(new SdkExtension());
         commonSchemaLog.getExt().getSdk().setLibVer(device.getSdkName() + "-" + device.getSdkVersion());
         commonSchemaLog.getExt().setLoc(new LocExtension());
-        commonSchemaLog.getExt().getLoc().setTz(String.format(Locale.US, "%s%02d:%02d", device.getTimeZoneOffset().intValue() >= 0 ? Marker.ANY_NON_NULL_MARKER : "-", Integer.valueOf(Math.abs(device.getTimeZoneOffset().intValue() / 60)), Integer.valueOf(Math.abs(device.getTimeZoneOffset().intValue() % 60))));
+        commonSchemaLog.getExt().getLoc().setTz(String.format(Locale.US, "%s%02d:%02d", device.getTimeZoneOffset().intValue() >= 0 ? "+" : "-", Integer.valueOf(Math.abs(device.getTimeZoneOffset().intValue() / 60)), Integer.valueOf(Math.abs(device.getTimeZoneOffset().intValue() % 60))));
         commonSchemaLog.getExt().setDevice(new DeviceExtension());
     }
 }

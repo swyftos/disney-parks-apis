@@ -7,7 +7,7 @@ import java.io.IOException;
 import java.text.DateFormat;
 import java.util.Calendar;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @JacksonStdImpl
 public class CalendarSerializer extends DateTimeSerializerBase<Calendar> {
     public static final CalendarSerializer instance = new CalendarSerializer();
@@ -21,7 +21,7 @@ public class CalendarSerializer extends DateTimeSerializerBase<Calendar> {
     }
 
     @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.ser.std.DateTimeSerializerBase
-    /* JADX INFO: renamed from: withFormat */
+    /* JADX INFO: renamed from: withFormat, reason: merged with bridge method [inline-methods] */
     public DateTimeSerializerBase<Calendar> withFormat2(Boolean bool, DateFormat dateFormat) {
         return new CalendarSerializer(bool, dateFormat);
     }

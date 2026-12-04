@@ -16,10 +16,9 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.res.TypedArrayUtils;
 import androidx.core.view.ViewCompat;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import org.xmlpull.v1.XmlPullParser;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ChangeTransform extends Transition {
     private boolean mReparent;
     private Matrix mTempMatrix;
@@ -222,7 +221,7 @@ public class ChangeTransform extends Transition {
         if (SUPPORTS_VIEW_REMOVAL_SUPPRESSION) {
             View view2 = transitionValues.view;
             if (view2 != transitionValues2.view) {
-                ViewUtils.setTransitionAlpha(view2, BitmapDescriptorFactory.HUE_RED);
+                ViewUtils.setTransitionAlpha(view2, 0.0f);
             }
             ViewUtils.setTransitionAlpha(view, 1.0f);
         }
@@ -244,7 +243,7 @@ public class ChangeTransform extends Transition {
     }
 
     static void setIdentityTransforms(View view) {
-        setTransforms(view, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, 1.0f, 1.0f, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED);
+        setTransforms(view, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 0.0f, 0.0f);
     }
 
     static void setTransforms(View view, float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8) {
@@ -293,21 +292,21 @@ public class ChangeTransform extends Transition {
 
         public int hashCode() {
             float f = this.mTranslationX;
-            int iFloatToIntBits = (f != BitmapDescriptorFactory.HUE_RED ? Float.floatToIntBits(f) : 0) * 31;
+            int iFloatToIntBits = (f != 0.0f ? Float.floatToIntBits(f) : 0) * 31;
             float f2 = this.mTranslationY;
-            int iFloatToIntBits2 = (iFloatToIntBits + (f2 != BitmapDescriptorFactory.HUE_RED ? Float.floatToIntBits(f2) : 0)) * 31;
+            int iFloatToIntBits2 = (iFloatToIntBits + (f2 != 0.0f ? Float.floatToIntBits(f2) : 0)) * 31;
             float f3 = this.mTranslationZ;
-            int iFloatToIntBits3 = (iFloatToIntBits2 + (f3 != BitmapDescriptorFactory.HUE_RED ? Float.floatToIntBits(f3) : 0)) * 31;
+            int iFloatToIntBits3 = (iFloatToIntBits2 + (f3 != 0.0f ? Float.floatToIntBits(f3) : 0)) * 31;
             float f4 = this.mScaleX;
-            int iFloatToIntBits4 = (iFloatToIntBits3 + (f4 != BitmapDescriptorFactory.HUE_RED ? Float.floatToIntBits(f4) : 0)) * 31;
+            int iFloatToIntBits4 = (iFloatToIntBits3 + (f4 != 0.0f ? Float.floatToIntBits(f4) : 0)) * 31;
             float f5 = this.mScaleY;
-            int iFloatToIntBits5 = (iFloatToIntBits4 + (f5 != BitmapDescriptorFactory.HUE_RED ? Float.floatToIntBits(f5) : 0)) * 31;
+            int iFloatToIntBits5 = (iFloatToIntBits4 + (f5 != 0.0f ? Float.floatToIntBits(f5) : 0)) * 31;
             float f6 = this.mRotationX;
-            int iFloatToIntBits6 = (iFloatToIntBits5 + (f6 != BitmapDescriptorFactory.HUE_RED ? Float.floatToIntBits(f6) : 0)) * 31;
+            int iFloatToIntBits6 = (iFloatToIntBits5 + (f6 != 0.0f ? Float.floatToIntBits(f6) : 0)) * 31;
             float f7 = this.mRotationY;
-            int iFloatToIntBits7 = (iFloatToIntBits6 + (f7 != BitmapDescriptorFactory.HUE_RED ? Float.floatToIntBits(f7) : 0)) * 31;
+            int iFloatToIntBits7 = (iFloatToIntBits6 + (f7 != 0.0f ? Float.floatToIntBits(f7) : 0)) * 31;
             float f8 = this.mRotationZ;
-            return iFloatToIntBits7 + (f8 != BitmapDescriptorFactory.HUE_RED ? Float.floatToIntBits(f8) : 0);
+            return iFloatToIntBits7 + (f8 != 0.0f ? Float.floatToIntBits(f8) : 0);
         }
     }
 

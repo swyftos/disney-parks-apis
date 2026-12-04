@@ -10,7 +10,7 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.jsonForma
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.jsontype.TypeSerializer;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @JacksonStdImpl
 public class SerializableSerializer extends StdSerializer<JsonSerializable> {
     public static final SerializableSerializer instance = new SerializableSerializer();

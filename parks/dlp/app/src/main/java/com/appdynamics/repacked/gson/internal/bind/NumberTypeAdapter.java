@@ -12,7 +12,7 @@ import com.appdynamics.repacked.gson.stream.JsonToken;
 import com.appdynamics.repacked.gson.stream.JsonWriter;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class NumberTypeAdapter extends TypeAdapter<Number> {
     private static final TypeAdapterFactory LAZILY_PARSED_NUMBER_FACTORY = newFactory(ToNumberPolicy.LAZILY_PARSED_NUMBER);
     private final ToNumberStrategy toNumberStrategy;
@@ -40,8 +40,8 @@ public final class NumberTypeAdapter extends TypeAdapter<Number> {
         return newFactory(toNumberStrategy);
     }
 
-    /* JADX INFO: renamed from: com.appdynamics.repacked.gson.internal.bind.NumberTypeAdapter$2 */
-    static /* synthetic */ class C22112 {
+    /* JADX INFO: renamed from: com.appdynamics.repacked.gson.internal.bind.NumberTypeAdapter$2, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass2 {
         static final /* synthetic */ int[] $SwitchMap$com$google$gson$stream$JsonToken;
 
         static {
@@ -66,7 +66,7 @@ public final class NumberTypeAdapter extends TypeAdapter<Number> {
     @Override // com.appdynamics.repacked.gson.TypeAdapter
     public Number read(JsonReader jsonReader) throws IOException {
         JsonToken jsonTokenPeek = jsonReader.peek();
-        int i = C22112.$SwitchMap$com$google$gson$stream$JsonToken[jsonTokenPeek.ordinal()];
+        int i = AnonymousClass2.$SwitchMap$com$google$gson$stream$JsonToken[jsonTokenPeek.ordinal()];
         if (i == 1) {
             jsonReader.nextNull();
             return null;

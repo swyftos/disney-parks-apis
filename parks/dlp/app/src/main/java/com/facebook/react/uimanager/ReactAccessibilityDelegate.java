@@ -16,8 +16,8 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityNodeProviderCompat;
 import androidx.customview.widget.ExploreByTouchHelper;
-import com.disney.p026id.android.lightbox.LightboxActivity;
-import com.facebook.react.C3142R;
+import com.disney.id.android.lightbox.LightboxActivity;
+import com.facebook.react.R;
 import com.facebook.react.bridge.Arguments;
 import com.facebook.react.bridge.Dynamic;
 import com.facebook.react.bridge.ReactContext;
@@ -29,14 +29,20 @@ import com.facebook.react.bridge.ReadableMapKeySetIterator;
 import com.facebook.react.bridge.ReadableType;
 import com.facebook.react.bridge.UIManager;
 import com.facebook.react.bridge.WritableMap;
+import com.facebook.react.devsupport.StackTraceHelper;
 import com.facebook.react.uimanager.common.ViewUtil;
+import com.facebook.react.uimanager.drawable.InsetBoxShadowDrawableKt;
+import com.facebook.react.uimanager.drawable.OutsetBoxShadowDrawableKt;
 import com.facebook.react.uimanager.events.Event;
 import com.facebook.react.uimanager.util.ReactFindViewUtil;
+import com.fasterxml.jackson.core.sym.CharsToNameCanonicalizer;
+import com.fasterxml.jackson.dataformat.cbor.CBORConstants;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import com.google.android.gms.maps.model.PinConfig;
 import java.util.HashMap;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class ReactAccessibilityDelegate extends ExploreByTouchHelper {
     private static final int SEND_EVENT = 1;
     private static final String STATE_CHECKED = "checked";
@@ -56,22 +62,18 @@ public class ReactAccessibilityDelegate extends ExploreByTouchHelper {
     private Handler mHandler;
     private final View mView;
 
-    @Override // androidx.customview.widget.ExploreByTouchHelper, androidx.core.view.AccessibilityDelegateCompat
     @Nullable
     public AccessibilityNodeProviderCompat getAccessibilityNodeProvider(View view) {
         return null;
     }
 
-    @Override // androidx.customview.widget.ExploreByTouchHelper
     protected int getVirtualViewAt(float f, float f2) {
         return Integer.MIN_VALUE;
     }
 
-    @Override // androidx.customview.widget.ExploreByTouchHelper
     protected void getVisibleVirtualViews(List<Integer> list) {
     }
 
-    @Override // androidx.customview.widget.ExploreByTouchHelper
     protected boolean onPerformActionForVirtualView(int i, int i2, @Nullable Bundle bundle) {
         return false;
     }
@@ -107,7 +109,7 @@ public class ReactAccessibilityDelegate extends ExploreByTouchHelper {
         if (ViewCompat.hasAccessibilityDelegate(view)) {
             return;
         }
-        if (view.getTag(C3142R.id.accessibility_role) == null && view.getTag(C3142R.id.accessibility_state) == null && view.getTag(C3142R.id.accessibility_actions) == null && view.getTag(C3142R.id.react_test_id) == null && view.getTag(C3142R.id.accessibility_collection_item) == null && view.getTag(C3142R.id.accessibility_links) == null && view.getTag(C3142R.id.role) == null) {
+        if (view.getTag(R.id.accessibility_role) == null && view.getTag(R.id.accessibility_state) == null && view.getTag(R.id.accessibility_actions) == null && view.getTag(R.id.react_test_id) == null && view.getTag(R.id.accessibility_collection_item) == null && view.getTag(R.id.accessibility_links) == null && view.getTag(R.id.role) == null) {
             return;
         }
         ViewCompat.setAccessibilityDelegate(view, new ReactAccessibilityDelegate(view, z, i));
@@ -121,21 +123,20 @@ public class ReactAccessibilityDelegate extends ExploreByTouchHelper {
         return this.mView;
     }
 
-    @Override // androidx.customview.widget.ExploreByTouchHelper, androidx.core.view.AccessibilityDelegateCompat
     public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
         super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfoCompat);
-        if (view.getTag(C3142R.id.accessibility_state_expanded) != null) {
-            accessibilityNodeInfoCompat.addAction(((Boolean) view.getTag(C3142R.id.accessibility_state_expanded)).booleanValue() ? 524288 : 262144);
+        if (view.getTag(R.id.accessibility_state_expanded) != null) {
+            accessibilityNodeInfoCompat.addAction(((Boolean) view.getTag(R.id.accessibility_state_expanded)).booleanValue() ? 524288 : 262144);
         }
         AccessibilityRole accessibilityRoleFromViewTag = AccessibilityRole.fromViewTag(view);
-        String str = (String) view.getTag(C3142R.id.accessibility_hint);
+        String str = (String) view.getTag(R.id.accessibility_hint);
         if (accessibilityRoleFromViewTag != null) {
             setRole(accessibilityNodeInfoCompat, accessibilityRoleFromViewTag, view.getContext());
         }
         if (str != null) {
             accessibilityNodeInfoCompat.setTooltipText(str);
         }
-        Object tag = view.getTag(C3142R.id.labelled_by);
+        Object tag = view.getTag(R.id.labelled_by);
         if (tag != null) {
             View viewFindView = ReactFindViewUtil.findView(view.getRootView(), (String) tag);
             this.mAccessibilityLabelledBy = viewFindView;
@@ -143,12 +144,12 @@ public class ReactAccessibilityDelegate extends ExploreByTouchHelper {
                 accessibilityNodeInfoCompat.setLabeledBy(viewFindView);
             }
         }
-        ReadableMap readableMap = (ReadableMap) view.getTag(C3142R.id.accessibility_state);
+        ReadableMap readableMap = (ReadableMap) view.getTag(R.id.accessibility_state);
         if (readableMap != null) {
             setState(accessibilityNodeInfoCompat, readableMap, view.getContext());
         }
-        ReadableArray readableArray = (ReadableArray) view.getTag(C3142R.id.accessibility_actions);
-        ReadableMap readableMap2 = (ReadableMap) view.getTag(C3142R.id.accessibility_collection_item);
+        ReadableArray readableArray = (ReadableArray) view.getTag(R.id.accessibility_actions);
+        ReadableMap readableMap2 = (ReadableMap) view.getTag(R.id.accessibility_collection_item);
         if (readableMap2 != null) {
             accessibilityNodeInfoCompat.setCollectionItemInfo(AccessibilityNodeInfoCompat.CollectionItemInfoCompat.obtain(readableMap2.getInt("rowIndex"), readableMap2.getInt("rowSpan"), readableMap2.getInt("columnIndex"), readableMap2.getInt("columnSpan"), readableMap2.getBoolean("heading")));
         }
@@ -156,22 +157,22 @@ public class ReactAccessibilityDelegate extends ExploreByTouchHelper {
         if (readableArray != null) {
             for (int i = 0; i < readableArray.size(); i++) {
                 ReadableMap map = readableArray.getMap(i);
-                if (!map.hasKey("name")) {
+                if (!map.hasKey(StackTraceHelper.NAME_KEY)) {
                     throw new IllegalArgumentException("Unknown accessibility action.");
                 }
                 int iIntValue = sCounter;
                 String string = map.hasKey("label") ? map.getString("label") : null;
                 HashMap<String, Integer> map2 = sActionIdMap;
-                if (map2.containsKey(map.getString("name"))) {
-                    iIntValue = map2.get(map.getString("name")).intValue();
+                if (map2.containsKey(map.getString(StackTraceHelper.NAME_KEY))) {
+                    iIntValue = map2.get(map.getString(StackTraceHelper.NAME_KEY)).intValue();
                 } else {
                     sCounter++;
                 }
-                this.mAccessibilityActionsMap.put(Integer.valueOf(iIntValue), map.getString("name"));
+                this.mAccessibilityActionsMap.put(Integer.valueOf(iIntValue), map.getString(StackTraceHelper.NAME_KEY));
                 accessibilityNodeInfoCompat.addAction(new AccessibilityNodeInfoCompat.AccessibilityActionCompat(iIntValue, string));
             }
         }
-        ReadableMap readableMap3 = (ReadableMap) view.getTag(C3142R.id.accessibility_value);
+        ReadableMap readableMap3 = (ReadableMap) view.getTag(R.id.accessibility_value);
         if (readableMap3 != null && readableMap3.hasKey("min") && readableMap3.hasKey("now") && readableMap3.hasKey("max")) {
             Dynamic dynamic = readableMap3.getDynamic("min");
             Dynamic dynamic2 = readableMap3.getDynamic("now");
@@ -189,7 +190,7 @@ public class ReactAccessibilityDelegate extends ExploreByTouchHelper {
                 }
             }
         }
-        String str2 = (String) view.getTag(C3142R.id.react_test_id);
+        String str2 = (String) view.getTag(R.id.react_test_id);
         if (str2 != null) {
             accessibilityNodeInfoCompat.setViewIdResourceName(str2);
         }
@@ -202,10 +203,9 @@ public class ReactAccessibilityDelegate extends ExploreByTouchHelper {
         }
     }
 
-    @Override // androidx.customview.widget.ExploreByTouchHelper, androidx.core.view.AccessibilityDelegateCompat
     public void onInitializeAccessibilityEvent(View view, AccessibilityEvent accessibilityEvent) {
         super.onInitializeAccessibilityEvent(view, accessibilityEvent);
-        ReadableMap readableMap = (ReadableMap) view.getTag(C3142R.id.accessibility_value);
+        ReadableMap readableMap = (ReadableMap) view.getTag(R.id.accessibility_value);
         if (readableMap != null && readableMap.hasKey("min") && readableMap.hasKey("now") && readableMap.hasKey("max")) {
             Dynamic dynamic = readableMap.getDynamic("min");
             Dynamic dynamic2 = readableMap.getDynamic("now");
@@ -227,13 +227,12 @@ public class ReactAccessibilityDelegate extends ExploreByTouchHelper {
         }
     }
 
-    @Override // androidx.core.view.AccessibilityDelegateCompat
     public boolean performAccessibilityAction(View view, int i, Bundle bundle) {
         if (i == 524288) {
-            view.setTag(C3142R.id.accessibility_state_expanded, Boolean.FALSE);
+            view.setTag(R.id.accessibility_state_expanded, Boolean.FALSE);
         }
         if (i == 262144) {
-            view.setTag(C3142R.id.accessibility_state_expanded, Boolean.TRUE);
+            view.setTag(R.id.accessibility_state_expanded, Boolean.TRUE);
         }
         if (this.mAccessibilityActionsMap.containsKey(Integer.valueOf(i))) {
             final WritableMap writableMapCreateMap = Arguments.createMap();
@@ -251,8 +250,7 @@ public class ReactAccessibilityDelegate extends ExploreByTouchHelper {
                         }
 
                         @Override // com.facebook.react.uimanager.events.Event
-                        /* JADX INFO: renamed from: getEventData */
-                        protected WritableMap getData() {
+                        protected WritableMap getEventData() {
                             return writableMapCreateMap;
                         }
                     });
@@ -260,8 +258,8 @@ public class ReactAccessibilityDelegate extends ExploreByTouchHelper {
             } else {
                 ReactSoftExceptionLogger.logSoftException(TAG, new ReactNoCrashSoftException("Cannot get RCTEventEmitter, no CatalystInstance"));
             }
-            AccessibilityRole accessibilityRole = (AccessibilityRole) view.getTag(C3142R.id.accessibility_role);
-            ReadableMap readableMap = (ReadableMap) view.getTag(C3142R.id.accessibility_value);
+            AccessibilityRole accessibilityRole = (AccessibilityRole) view.getTag(R.id.accessibility_role);
+            ReadableMap readableMap = (ReadableMap) view.getTag(R.id.accessibility_value);
             if (accessibilityRole != AccessibilityRole.ADJUSTABLE) {
                 return true;
             }
@@ -271,9 +269,9 @@ public class ReactAccessibilityDelegate extends ExploreByTouchHelper {
             if (readableMap != null && !readableMap.hasKey("text")) {
                 scheduleAccessibilityEventSender(view);
             }
-            return super.performAccessibilityAction(view, i, bundle);
+            return super/*androidx.core.view.AccessibilityDelegateCompat*/.performAccessibilityAction(view, i, bundle);
         }
-        return super.performAccessibilityAction(view, i, bundle);
+        return super/*androidx.core.view.AccessibilityDelegateCompat*/.performAccessibilityAction(view, i, bundle);
     }
 
     private void scheduleAccessibilityEventSender(View view) {
@@ -306,15 +304,15 @@ public class ReactAccessibilityDelegate extends ExploreByTouchHelper {
         }
         accessibilityNodeInfoCompat.setClassName(AccessibilityRole.getValue(accessibilityRole));
         if (accessibilityRole.equals(AccessibilityRole.LINK)) {
-            accessibilityNodeInfoCompat.setRoleDescription(context.getString(C3142R.string.link_description));
+            accessibilityNodeInfoCompat.setRoleDescription(context.getString(R.string.link_description));
             return;
         }
         if (accessibilityRole.equals(AccessibilityRole.IMAGE)) {
-            accessibilityNodeInfoCompat.setRoleDescription(context.getString(C3142R.string.image_description));
+            accessibilityNodeInfoCompat.setRoleDescription(context.getString(R.string.image_description));
             return;
         }
         if (accessibilityRole.equals(AccessibilityRole.IMAGEBUTTON)) {
-            accessibilityNodeInfoCompat.setRoleDescription(context.getString(C3142R.string.imagebutton_description));
+            accessibilityNodeInfoCompat.setRoleDescription(context.getString(R.string.imagebutton_description));
             accessibilityNodeInfoCompat.setClickable(true);
             return;
         }
@@ -328,7 +326,7 @@ public class ReactAccessibilityDelegate extends ExploreByTouchHelper {
             return;
         }
         if (accessibilityRole.equals(AccessibilityRole.SUMMARY)) {
-            accessibilityNodeInfoCompat.setRoleDescription(context.getString(C3142R.string.summary_description));
+            accessibilityNodeInfoCompat.setRoleDescription(context.getString(R.string.summary_description));
             return;
         }
         if (accessibilityRole.equals(AccessibilityRole.HEADER)) {
@@ -336,55 +334,54 @@ public class ReactAccessibilityDelegate extends ExploreByTouchHelper {
             return;
         }
         if (accessibilityRole.equals(AccessibilityRole.ALERT)) {
-            accessibilityNodeInfoCompat.setRoleDescription(context.getString(C3142R.string.alert_description));
+            accessibilityNodeInfoCompat.setRoleDescription(context.getString(R.string.alert_description));
             return;
         }
         if (accessibilityRole.equals(AccessibilityRole.COMBOBOX)) {
-            accessibilityNodeInfoCompat.setRoleDescription(context.getString(C3142R.string.combobox_description));
+            accessibilityNodeInfoCompat.setRoleDescription(context.getString(R.string.combobox_description));
             return;
         }
         if (accessibilityRole.equals(AccessibilityRole.MENU)) {
-            accessibilityNodeInfoCompat.setRoleDescription(context.getString(C3142R.string.menu_description));
+            accessibilityNodeInfoCompat.setRoleDescription(context.getString(R.string.menu_description));
             return;
         }
         if (accessibilityRole.equals(AccessibilityRole.MENUBAR)) {
-            accessibilityNodeInfoCompat.setRoleDescription(context.getString(C3142R.string.menubar_description));
+            accessibilityNodeInfoCompat.setRoleDescription(context.getString(R.string.menubar_description));
             return;
         }
         if (accessibilityRole.equals(AccessibilityRole.MENUITEM)) {
-            accessibilityNodeInfoCompat.setRoleDescription(context.getString(C3142R.string.menuitem_description));
+            accessibilityNodeInfoCompat.setRoleDescription(context.getString(R.string.menuitem_description));
             return;
         }
         if (accessibilityRole.equals(AccessibilityRole.PROGRESSBAR)) {
-            accessibilityNodeInfoCompat.setRoleDescription(context.getString(C3142R.string.progressbar_description));
+            accessibilityNodeInfoCompat.setRoleDescription(context.getString(R.string.progressbar_description));
             return;
         }
         if (accessibilityRole.equals(AccessibilityRole.RADIOGROUP)) {
-            accessibilityNodeInfoCompat.setRoleDescription(context.getString(C3142R.string.radiogroup_description));
+            accessibilityNodeInfoCompat.setRoleDescription(context.getString(R.string.radiogroup_description));
             return;
         }
         if (accessibilityRole.equals(AccessibilityRole.SCROLLBAR)) {
-            accessibilityNodeInfoCompat.setRoleDescription(context.getString(C3142R.string.scrollbar_description));
+            accessibilityNodeInfoCompat.setRoleDescription(context.getString(R.string.scrollbar_description));
             return;
         }
         if (accessibilityRole.equals(AccessibilityRole.SPINBUTTON)) {
-            accessibilityNodeInfoCompat.setRoleDescription(context.getString(C3142R.string.spinbutton_description));
+            accessibilityNodeInfoCompat.setRoleDescription(context.getString(R.string.spinbutton_description));
             return;
         }
         if (accessibilityRole.equals(AccessibilityRole.TAB)) {
-            accessibilityNodeInfoCompat.setRoleDescription(context.getString(C3142R.string.rn_tab_description));
+            accessibilityNodeInfoCompat.setRoleDescription(context.getString(R.string.rn_tab_description));
             return;
         }
         if (accessibilityRole.equals(AccessibilityRole.TABLIST)) {
-            accessibilityNodeInfoCompat.setRoleDescription(context.getString(C3142R.string.tablist_description));
+            accessibilityNodeInfoCompat.setRoleDescription(context.getString(R.string.tablist_description));
         } else if (accessibilityRole.equals(AccessibilityRole.TIMER)) {
-            accessibilityNodeInfoCompat.setRoleDescription(context.getString(C3142R.string.timer_description));
+            accessibilityNodeInfoCompat.setRoleDescription(context.getString(R.string.timer_description));
         } else if (accessibilityRole.equals(AccessibilityRole.TOOLBAR)) {
-            accessibilityNodeInfoCompat.setRoleDescription(context.getString(C3142R.string.toolbar_description));
+            accessibilityNodeInfoCompat.setRoleDescription(context.getString(R.string.toolbar_description));
         }
     }
 
-    @Override // androidx.customview.widget.ExploreByTouchHelper
     protected void onPopulateNodeForVirtualView(int i, @NonNull AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
         accessibilityNodeInfoCompat.setContentDescription("");
         accessibilityNodeInfoCompat.setBoundsInParent(new Rect(0, 0, 1, 1));
@@ -464,7 +461,7 @@ public class ReactAccessibilityDelegate extends ExploreByTouchHelper {
         if (accessibilityNodeInfoCompat.isClickable() || accessibilityNodeInfoCompat.isLongClickable() || accessibilityNodeInfoCompat.isFocusable()) {
             return true;
         }
-        List<AccessibilityNodeInfoCompat.AccessibilityActionCompat> actionList = accessibilityNodeInfoCompat.getActionList();
+        List actionList = accessibilityNodeInfoCompat.getActionList();
         return actionList.contains(16) || actionList.contains(32) || actionList.contains(1);
     }
 
@@ -657,7 +654,7 @@ public class ReactAccessibilityDelegate extends ExploreByTouchHelper {
         TOOLBAR;
 
         public static String getValue(AccessibilityRole accessibilityRole) {
-            switch (C32803.f3394x27e8253f[accessibilityRole.ordinal()]) {
+            switch (AnonymousClass3.$SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$AccessibilityRole[accessibilityRole.ordinal()]) {
                 case 1:
                     return "android.widget.Button";
                 case 2:
@@ -707,17 +704,17 @@ public class ReactAccessibilityDelegate extends ExploreByTouchHelper {
                 case 24:
                 case 25:
                 case 26:
-                case 27:
-                case 28:
-                case 29:
+                case CBORConstants.SUFFIX_UINT64_ELEMENTS /* 27 */:
+                case OutsetBoxShadowDrawableKt.MIN_OUTSET_BOX_SHADOW_SDK_VERSION /* 28 */:
+                case InsetBoxShadowDrawableKt.MIN_INSET_BOX_SHADOW_SDK_VERSION /* 29 */:
                 case 30:
-                case 31:
+                case CBORConstants.SUFFIX_INDEFINITE /* 31 */:
                 case 32:
-                case 33:
+                case CharsToNameCanonicalizer.HASH_MULT /* 33 */:
                 case 34:
                 case 35:
                 case 36:
-                case 37:
+                case PinConfig.BITMAP_LENGTH_DP /* 37 */:
                 case 38:
                 case 39:
                     return "android.view.View";
@@ -740,7 +737,7 @@ public class ReactAccessibilityDelegate extends ExploreByTouchHelper {
 
         @Nullable
         public static AccessibilityRole fromRole(Role role) {
-            switch (C32803.f3395x7898823b[role.ordinal()]) {
+            switch (AnonymousClass3.$SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$Role[role.ordinal()]) {
                 case 1:
                     return ALERT;
                 case 2:
@@ -800,286 +797,282 @@ public class ReactAccessibilityDelegate extends ExploreByTouchHelper {
 
         @Nullable
         public static AccessibilityRole fromViewTag(View view) {
-            Role role = (Role) view.getTag(C3142R.id.role);
+            Role role = (Role) view.getTag(R.id.role);
             if (role != null) {
                 return fromRole(role);
             }
-            return (AccessibilityRole) view.getTag(C3142R.id.accessibility_role);
+            return (AccessibilityRole) view.getTag(R.id.accessibility_role);
         }
     }
 
-    /* JADX INFO: renamed from: com.facebook.react.uimanager.ReactAccessibilityDelegate$3 */
-    static /* synthetic */ class C32803 {
-
-        /* JADX INFO: renamed from: $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$AccessibilityRole */
-        static final /* synthetic */ int[] f3394x27e8253f;
-
-        /* JADX INFO: renamed from: $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$Role */
-        static final /* synthetic */ int[] f3395x7898823b;
+    /* JADX INFO: renamed from: com.facebook.react.uimanager.ReactAccessibilityDelegate$3, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass3 {
+        static final /* synthetic */ int[] $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$AccessibilityRole;
+        static final /* synthetic */ int[] $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$Role;
 
         static {
             int[] iArr = new int[Role.values().length];
-            f3395x7898823b = iArr;
+            $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$Role = iArr;
             try {
                 iArr[Role.ALERT.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f3395x7898823b[Role.BUTTON.ordinal()] = 2;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$Role[Role.BUTTON.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                f3395x7898823b[Role.CHECKBOX.ordinal()] = 3;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$Role[Role.CHECKBOX.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
             try {
-                f3395x7898823b[Role.COMBOBOX.ordinal()] = 4;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$Role[Role.COMBOBOX.ordinal()] = 4;
             } catch (NoSuchFieldError unused4) {
             }
             try {
-                f3395x7898823b[Role.GRID.ordinal()] = 5;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$Role[Role.GRID.ordinal()] = 5;
             } catch (NoSuchFieldError unused5) {
             }
             try {
-                f3395x7898823b[Role.HEADING.ordinal()] = 6;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$Role[Role.HEADING.ordinal()] = 6;
             } catch (NoSuchFieldError unused6) {
             }
             try {
-                f3395x7898823b[Role.IMG.ordinal()] = 7;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$Role[Role.IMG.ordinal()] = 7;
             } catch (NoSuchFieldError unused7) {
             }
             try {
-                f3395x7898823b[Role.LINK.ordinal()] = 8;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$Role[Role.LINK.ordinal()] = 8;
             } catch (NoSuchFieldError unused8) {
             }
             try {
-                f3395x7898823b[Role.LIST.ordinal()] = 9;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$Role[Role.LIST.ordinal()] = 9;
             } catch (NoSuchFieldError unused9) {
             }
             try {
-                f3395x7898823b[Role.MENU.ordinal()] = 10;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$Role[Role.MENU.ordinal()] = 10;
             } catch (NoSuchFieldError unused10) {
             }
             try {
-                f3395x7898823b[Role.MENUBAR.ordinal()] = 11;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$Role[Role.MENUBAR.ordinal()] = 11;
             } catch (NoSuchFieldError unused11) {
             }
             try {
-                f3395x7898823b[Role.MENUITEM.ordinal()] = 12;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$Role[Role.MENUITEM.ordinal()] = 12;
             } catch (NoSuchFieldError unused12) {
             }
             try {
-                f3395x7898823b[Role.NONE.ordinal()] = 13;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$Role[Role.NONE.ordinal()] = 13;
             } catch (NoSuchFieldError unused13) {
             }
             try {
-                f3395x7898823b[Role.PROGRESSBAR.ordinal()] = 14;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$Role[Role.PROGRESSBAR.ordinal()] = 14;
             } catch (NoSuchFieldError unused14) {
             }
             try {
-                f3395x7898823b[Role.RADIO.ordinal()] = 15;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$Role[Role.RADIO.ordinal()] = 15;
             } catch (NoSuchFieldError unused15) {
             }
             try {
-                f3395x7898823b[Role.RADIOGROUP.ordinal()] = 16;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$Role[Role.RADIOGROUP.ordinal()] = 16;
             } catch (NoSuchFieldError unused16) {
             }
             try {
-                f3395x7898823b[Role.SCROLLBAR.ordinal()] = 17;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$Role[Role.SCROLLBAR.ordinal()] = 17;
             } catch (NoSuchFieldError unused17) {
             }
             try {
-                f3395x7898823b[Role.SEARCHBOX.ordinal()] = 18;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$Role[Role.SEARCHBOX.ordinal()] = 18;
             } catch (NoSuchFieldError unused18) {
             }
             try {
-                f3395x7898823b[Role.SLIDER.ordinal()] = 19;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$Role[Role.SLIDER.ordinal()] = 19;
             } catch (NoSuchFieldError unused19) {
             }
             try {
-                f3395x7898823b[Role.SPINBUTTON.ordinal()] = 20;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$Role[Role.SPINBUTTON.ordinal()] = 20;
             } catch (NoSuchFieldError unused20) {
             }
             try {
-                f3395x7898823b[Role.SUMMARY.ordinal()] = 21;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$Role[Role.SUMMARY.ordinal()] = 21;
             } catch (NoSuchFieldError unused21) {
             }
             try {
-                f3395x7898823b[Role.SWITCH.ordinal()] = 22;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$Role[Role.SWITCH.ordinal()] = 22;
             } catch (NoSuchFieldError unused22) {
             }
             try {
-                f3395x7898823b[Role.TAB.ordinal()] = 23;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$Role[Role.TAB.ordinal()] = 23;
             } catch (NoSuchFieldError unused23) {
             }
             try {
-                f3395x7898823b[Role.TABLIST.ordinal()] = 24;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$Role[Role.TABLIST.ordinal()] = 24;
             } catch (NoSuchFieldError unused24) {
             }
             try {
-                f3395x7898823b[Role.TIMER.ordinal()] = 25;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$Role[Role.TIMER.ordinal()] = 25;
             } catch (NoSuchFieldError unused25) {
             }
             try {
-                f3395x7898823b[Role.TOOLBAR.ordinal()] = 26;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$Role[Role.TOOLBAR.ordinal()] = 26;
             } catch (NoSuchFieldError unused26) {
             }
             int[] iArr2 = new int[AccessibilityRole.values().length];
-            f3394x27e8253f = iArr2;
+            $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$AccessibilityRole = iArr2;
             try {
                 iArr2[AccessibilityRole.BUTTON.ordinal()] = 1;
             } catch (NoSuchFieldError unused27) {
             }
             try {
-                f3394x27e8253f[AccessibilityRole.DROPDOWNLIST.ordinal()] = 2;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$AccessibilityRole[AccessibilityRole.DROPDOWNLIST.ordinal()] = 2;
             } catch (NoSuchFieldError unused28) {
             }
             try {
-                f3394x27e8253f[AccessibilityRole.TOGGLEBUTTON.ordinal()] = 3;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$AccessibilityRole[AccessibilityRole.TOGGLEBUTTON.ordinal()] = 3;
             } catch (NoSuchFieldError unused29) {
             }
             try {
-                f3394x27e8253f[AccessibilityRole.SEARCH.ordinal()] = 4;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$AccessibilityRole[AccessibilityRole.SEARCH.ordinal()] = 4;
             } catch (NoSuchFieldError unused30) {
             }
             try {
-                f3394x27e8253f[AccessibilityRole.IMAGE.ordinal()] = 5;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$AccessibilityRole[AccessibilityRole.IMAGE.ordinal()] = 5;
             } catch (NoSuchFieldError unused31) {
             }
             try {
-                f3394x27e8253f[AccessibilityRole.IMAGEBUTTON.ordinal()] = 6;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$AccessibilityRole[AccessibilityRole.IMAGEBUTTON.ordinal()] = 6;
             } catch (NoSuchFieldError unused32) {
             }
             try {
-                f3394x27e8253f[AccessibilityRole.KEYBOARDKEY.ordinal()] = 7;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$AccessibilityRole[AccessibilityRole.KEYBOARDKEY.ordinal()] = 7;
             } catch (NoSuchFieldError unused33) {
             }
             try {
-                f3394x27e8253f[AccessibilityRole.TEXT.ordinal()] = 8;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$AccessibilityRole[AccessibilityRole.TEXT.ordinal()] = 8;
             } catch (NoSuchFieldError unused34) {
             }
             try {
-                f3394x27e8253f[AccessibilityRole.ADJUSTABLE.ordinal()] = 9;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$AccessibilityRole[AccessibilityRole.ADJUSTABLE.ordinal()] = 9;
             } catch (NoSuchFieldError unused35) {
             }
             try {
-                f3394x27e8253f[AccessibilityRole.CHECKBOX.ordinal()] = 10;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$AccessibilityRole[AccessibilityRole.CHECKBOX.ordinal()] = 10;
             } catch (NoSuchFieldError unused36) {
             }
             try {
-                f3394x27e8253f[AccessibilityRole.RADIO.ordinal()] = 11;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$AccessibilityRole[AccessibilityRole.RADIO.ordinal()] = 11;
             } catch (NoSuchFieldError unused37) {
             }
             try {
-                f3394x27e8253f[AccessibilityRole.SPINBUTTON.ordinal()] = 12;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$AccessibilityRole[AccessibilityRole.SPINBUTTON.ordinal()] = 12;
             } catch (NoSuchFieldError unused38) {
             }
             try {
-                f3394x27e8253f[AccessibilityRole.SWITCH.ordinal()] = 13;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$AccessibilityRole[AccessibilityRole.SWITCH.ordinal()] = 13;
             } catch (NoSuchFieldError unused39) {
             }
             try {
-                f3394x27e8253f[AccessibilityRole.LIST.ordinal()] = 14;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$AccessibilityRole[AccessibilityRole.LIST.ordinal()] = 14;
             } catch (NoSuchFieldError unused40) {
             }
             try {
-                f3394x27e8253f[AccessibilityRole.GRID.ordinal()] = 15;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$AccessibilityRole[AccessibilityRole.GRID.ordinal()] = 15;
             } catch (NoSuchFieldError unused41) {
             }
             try {
-                f3394x27e8253f[AccessibilityRole.SCROLLVIEW.ordinal()] = 16;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$AccessibilityRole[AccessibilityRole.SCROLLVIEW.ordinal()] = 16;
             } catch (NoSuchFieldError unused42) {
             }
             try {
-                f3394x27e8253f[AccessibilityRole.HORIZONTALSCROLLVIEW.ordinal()] = 17;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$AccessibilityRole[AccessibilityRole.HORIZONTALSCROLLVIEW.ordinal()] = 17;
             } catch (NoSuchFieldError unused43) {
             }
             try {
-                f3394x27e8253f[AccessibilityRole.PAGER.ordinal()] = 18;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$AccessibilityRole[AccessibilityRole.PAGER.ordinal()] = 18;
             } catch (NoSuchFieldError unused44) {
             }
             try {
-                f3394x27e8253f[AccessibilityRole.DRAWERLAYOUT.ordinal()] = 19;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$AccessibilityRole[AccessibilityRole.DRAWERLAYOUT.ordinal()] = 19;
             } catch (NoSuchFieldError unused45) {
             }
             try {
-                f3394x27e8253f[AccessibilityRole.SLIDINGDRAWER.ordinal()] = 20;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$AccessibilityRole[AccessibilityRole.SLIDINGDRAWER.ordinal()] = 20;
             } catch (NoSuchFieldError unused46) {
             }
             try {
-                f3394x27e8253f[AccessibilityRole.ICONMENU.ordinal()] = 21;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$AccessibilityRole[AccessibilityRole.ICONMENU.ordinal()] = 21;
             } catch (NoSuchFieldError unused47) {
             }
             try {
-                f3394x27e8253f[AccessibilityRole.VIEWGROUP.ordinal()] = 22;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$AccessibilityRole[AccessibilityRole.VIEWGROUP.ordinal()] = 22;
             } catch (NoSuchFieldError unused48) {
             }
             try {
-                f3394x27e8253f[AccessibilityRole.WEBVIEW.ordinal()] = 23;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$AccessibilityRole[AccessibilityRole.WEBVIEW.ordinal()] = 23;
             } catch (NoSuchFieldError unused49) {
             }
             try {
-                f3394x27e8253f[AccessibilityRole.NONE.ordinal()] = 24;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$AccessibilityRole[AccessibilityRole.NONE.ordinal()] = 24;
             } catch (NoSuchFieldError unused50) {
             }
             try {
-                f3394x27e8253f[AccessibilityRole.LINK.ordinal()] = 25;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$AccessibilityRole[AccessibilityRole.LINK.ordinal()] = 25;
             } catch (NoSuchFieldError unused51) {
             }
             try {
-                f3394x27e8253f[AccessibilityRole.SUMMARY.ordinal()] = 26;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$AccessibilityRole[AccessibilityRole.SUMMARY.ordinal()] = 26;
             } catch (NoSuchFieldError unused52) {
             }
             try {
-                f3394x27e8253f[AccessibilityRole.HEADER.ordinal()] = 27;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$AccessibilityRole[AccessibilityRole.HEADER.ordinal()] = 27;
             } catch (NoSuchFieldError unused53) {
             }
             try {
-                f3394x27e8253f[AccessibilityRole.ALERT.ordinal()] = 28;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$AccessibilityRole[AccessibilityRole.ALERT.ordinal()] = 28;
             } catch (NoSuchFieldError unused54) {
             }
             try {
-                f3394x27e8253f[AccessibilityRole.COMBOBOX.ordinal()] = 29;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$AccessibilityRole[AccessibilityRole.COMBOBOX.ordinal()] = 29;
             } catch (NoSuchFieldError unused55) {
             }
             try {
-                f3394x27e8253f[AccessibilityRole.MENU.ordinal()] = 30;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$AccessibilityRole[AccessibilityRole.MENU.ordinal()] = 30;
             } catch (NoSuchFieldError unused56) {
             }
             try {
-                f3394x27e8253f[AccessibilityRole.MENUBAR.ordinal()] = 31;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$AccessibilityRole[AccessibilityRole.MENUBAR.ordinal()] = 31;
             } catch (NoSuchFieldError unused57) {
             }
             try {
-                f3394x27e8253f[AccessibilityRole.MENUITEM.ordinal()] = 32;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$AccessibilityRole[AccessibilityRole.MENUITEM.ordinal()] = 32;
             } catch (NoSuchFieldError unused58) {
             }
             try {
-                f3394x27e8253f[AccessibilityRole.PROGRESSBAR.ordinal()] = 33;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$AccessibilityRole[AccessibilityRole.PROGRESSBAR.ordinal()] = 33;
             } catch (NoSuchFieldError unused59) {
             }
             try {
-                f3394x27e8253f[AccessibilityRole.RADIOGROUP.ordinal()] = 34;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$AccessibilityRole[AccessibilityRole.RADIOGROUP.ordinal()] = 34;
             } catch (NoSuchFieldError unused60) {
             }
             try {
-                f3394x27e8253f[AccessibilityRole.SCROLLBAR.ordinal()] = 35;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$AccessibilityRole[AccessibilityRole.SCROLLBAR.ordinal()] = 35;
             } catch (NoSuchFieldError unused61) {
             }
             try {
-                f3394x27e8253f[AccessibilityRole.TAB.ordinal()] = 36;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$AccessibilityRole[AccessibilityRole.TAB.ordinal()] = 36;
             } catch (NoSuchFieldError unused62) {
             }
             try {
-                f3394x27e8253f[AccessibilityRole.TABLIST.ordinal()] = 37;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$AccessibilityRole[AccessibilityRole.TABLIST.ordinal()] = 37;
             } catch (NoSuchFieldError unused63) {
             }
             try {
-                f3394x27e8253f[AccessibilityRole.TIMER.ordinal()] = 38;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$AccessibilityRole[AccessibilityRole.TIMER.ordinal()] = 38;
             } catch (NoSuchFieldError unused64) {
             }
             try {
-                f3394x27e8253f[AccessibilityRole.TOOLBAR.ordinal()] = 39;
+                $SwitchMap$com$facebook$react$uimanager$ReactAccessibilityDelegate$AccessibilityRole[AccessibilityRole.TOOLBAR.ordinal()] = 39;
             } catch (NoSuchFieldError unused65) {
             }
         }

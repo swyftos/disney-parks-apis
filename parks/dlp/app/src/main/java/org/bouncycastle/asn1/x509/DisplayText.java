@@ -10,7 +10,7 @@ import org.bouncycastle.asn1.DERIA5String;
 import org.bouncycastle.asn1.DERUTF8String;
 import org.bouncycastle.asn1.DERVisibleString;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class DisplayText extends ASN1Object implements ASN1Choice {
     public static final int CONTENT_TYPE_BMPSTRING = 1;
     public static final int CONTENT_TYPE_IA5STRING = 0;
@@ -21,14 +21,14 @@ public class DisplayText extends ASN1Object implements ASN1Choice {
     ASN1String contents;
 
     public DisplayText(int i, String str) {
-        str = str.length() > 200 ? str.substring(0, 200) : str;
+        str = str.length() > 200 ? str.substring(0, DISPLAY_TEXT_MAXIMUM_SIZE) : str;
         this.contentType = i;
         ASN1String dERUTF8String = i != 0 ? i != 1 ? (i == 2 || i != 3) ? new DERUTF8String(str) : new DERVisibleString(str) : new DERBMPString(str) : new DERIA5String(str);
         this.contents = dERUTF8String;
     }
 
     public DisplayText(String str) {
-        str = str.length() > 200 ? str.substring(0, 200) : str;
+        str = str.length() > 200 ? str.substring(0, DISPLAY_TEXT_MAXIMUM_SIZE) : str;
         this.contentType = 2;
         this.contents = new DERUTF8String(str);
     }

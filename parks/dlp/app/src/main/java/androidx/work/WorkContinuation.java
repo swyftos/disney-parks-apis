@@ -7,7 +7,7 @@ import com.google.common.util.concurrent.ListenableFuture;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class WorkContinuation {
     @NonNull
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})

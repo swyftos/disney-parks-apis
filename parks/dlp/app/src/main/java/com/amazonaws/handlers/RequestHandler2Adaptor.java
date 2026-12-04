@@ -4,7 +4,7 @@ import com.amazonaws.Request;
 import com.amazonaws.Response;
 import com.amazonaws.util.AWSRequestMetrics;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final class RequestHandler2Adaptor extends RequestHandler2 {
     private final RequestHandler old;
 

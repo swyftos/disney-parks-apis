@@ -12,7 +12,7 @@ import com.google.android.material.resources.MaterialAttributes;
 import com.google.android.material.resources.MaterialResources;
 import com.google.android.material.theme.overlay.MaterialThemeOverlay;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class MaterialTextView extends AppCompatTextView {
     public MaterialTextView(@NonNull Context context) {
         this(context, null);
@@ -33,7 +33,6 @@ public class MaterialTextView extends AppCompatTextView {
         initialize(attributeSet, i, i2);
     }
 
-    @Override // androidx.appcompat.widget.AppCompatTextView, android.widget.TextView
     public void setTextAppearance(@NonNull Context context, int i) {
         super.setTextAppearance(context, i);
         if (canApplyTextAppearanceLineHeight(context)) {
@@ -41,6 +40,7 @@ public class MaterialTextView extends AppCompatTextView {
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void initialize(AttributeSet attributeSet, int i, int i2) {
         int iFindViewAppearanceResourceId;
         Context context = getContext();
@@ -53,6 +53,7 @@ public class MaterialTextView extends AppCompatTextView {
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void applyLineHeightFromViewAppearance(Resources.Theme theme, int i) {
         TypedArray typedArrayObtainStyledAttributes = theme.obtainStyledAttributes(i, com.google.android.material.R.styleable.MaterialTextAppearance);
         int firstAvailableDimension = readFirstAvailableDimension(getContext(), typedArrayObtainStyledAttributes, com.google.android.material.R.styleable.MaterialTextAppearance_android_lineHeight, com.google.android.material.R.styleable.MaterialTextAppearance_lineHeight);

@@ -6,7 +6,6 @@ import android.util.Base64;
 import androidx.annotation.Nullable;
 import com.facebook.common.logging.FLog;
 import com.facebook.infer.annotation.Nullsafe;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -15,7 +14,7 @@ import java.util.Iterator;
 import java.util.Map;
 import org.json.JSONObject;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class FileIoHandler implements Runnable {
     private static final long FILE_TTL = 30000;
@@ -27,14 +26,14 @@ public class FileIoHandler implements Runnable {
 
     private static class TtlFileInputStream {
         private final FileInputStream mStream;
-        private long mTtl = System.currentTimeMillis() + 30000;
+        private long mTtl = System.currentTimeMillis() + FileIoHandler.FILE_TTL;
 
         public TtlFileInputStream(String str) throws FileNotFoundException {
             this.mStream = new FileInputStream(str);
         }
 
         private void extendTtl() {
-            this.mTtl = System.currentTimeMillis() + 30000;
+            this.mTtl = System.currentTimeMillis() + FileIoHandler.FILE_TTL;
         }
 
         public boolean expiredTtl() {
@@ -125,7 +124,7 @@ public class FileIoHandler implements Runnable {
                             if (iOptInt == 0) {
                                 throw new Exception("invalid or missing file handle");
                             }
-                            int iOptInt2 = jSONObject.optInt(TCEventPropertiesNames.TCP_SIZE);
+                            int iOptInt2 = jSONObject.optInt("size");
                             if (iOptInt2 == 0) {
                                 throw new Exception("invalid or missing read size");
                             }
@@ -155,7 +154,7 @@ public class FileIoHandler implements Runnable {
         this.mNextHandle = i + 1;
         this.mOpenFiles.put(Integer.valueOf(i), new TtlFileInputStream(str));
         if (this.mOpenFiles.size() == 1) {
-            this.mHandler.postDelayed(this, 30000L);
+            this.mHandler.postDelayed(this, FILE_TTL);
         }
         return i;
     }
@@ -171,12 +170,12 @@ public class FileIoHandler implements Runnable {
                     try {
                         next.close();
                     } catch (IOException e) {
-                        FLog.m1291e(TAG, "closing expired file failed: " + e.toString());
+                        FLog.e(TAG, "closing expired file failed: " + e.toString());
                     }
                 }
             }
             if (!this.mOpenFiles.isEmpty()) {
-                this.mHandler.postDelayed(this, 30000L);
+                this.mHandler.postDelayed(this, FILE_TTL);
             }
         }
     }

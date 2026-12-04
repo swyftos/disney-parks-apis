@@ -4,7 +4,7 @@ import android.hardware.camera2.params.StreamConfigurationMap;
 import android.util.Size;
 import androidx.camera.core.Logger;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 abstract class StreamConfigurationMapCompatBaseImpl implements StreamConfigurationMapCompat.StreamConfigurationMapCompatImpl {
     final StreamConfigurationMap mStreamConfigurationMap;
 
@@ -17,7 +17,7 @@ abstract class StreamConfigurationMapCompatBaseImpl implements StreamConfigurati
         try {
             return this.mStreamConfigurationMap.getOutputFormats();
         } catch (IllegalArgumentException | NullPointerException e) {
-            Logger.m35w("StreamConfigurationMapCompatBaseImpl", "Failed to get output formats from StreamConfigurationMap", e);
+            Logger.w("StreamConfigurationMapCompatBaseImpl", "Failed to get output formats from StreamConfigurationMap", e);
             return null;
         }
     }

@@ -1,9 +1,8 @@
 package kotlin.ranges;
 
-import ch.qos.logback.classic.pattern.CallerDataConverter;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 class ComparableRange implements ClosedRange {
     private final Comparable endInclusive;
     private final Comparable start;
@@ -15,17 +14,17 @@ class ComparableRange implements ClosedRange {
         this.endInclusive = endInclusive;
     }
 
-    @Override // kotlin.ranges.ClosedRange
+    @Override // kotlin.ranges.ClosedRange, kotlin.ranges.OpenEndRange
     public boolean contains(Comparable comparable) {
         return ClosedRange.DefaultImpls.contains(this, comparable);
     }
 
-    @Override // kotlin.ranges.ClosedRange
+    @Override // kotlin.ranges.ClosedRange, kotlin.ranges.OpenEndRange
     public boolean isEmpty() {
         return ClosedRange.DefaultImpls.isEmpty(this);
     }
 
-    @Override // kotlin.ranges.ClosedRange
+    @Override // kotlin.ranges.ClosedRange, kotlin.ranges.OpenEndRange
     public Comparable getStart() {
         return this.start;
     }
@@ -55,6 +54,6 @@ class ComparableRange implements ClosedRange {
     }
 
     public String toString() {
-        return getStart() + CallerDataConverter.DEFAULT_RANGE_DELIMITER + getEndInclusive();
+        return getStart() + ".." + getEndInclusive();
     }
 }

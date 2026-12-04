@@ -12,42 +12,33 @@ import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.FragmentActivity;
 import com.appdynamics.eumagent.runtime.InstrumentationCallbacks;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class RNTimePickerDialogFragment extends DialogFragment {
     private TimePickerDialog instance;
     private DialogInterface.OnDismissListener mOnDismissListener;
     private DialogInterface.OnClickListener mOnNeutralButtonActionListener;
     private TimePickerDialog.OnTimeSetListener mOnTimeSetListener;
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.fragment.app.Fragment
-    public void onPause() {
+    protected void onPause() {
         InstrumentationCallbacks.onPauseCalled(this);
-        super.onPause();
+        super/*androidx.fragment.app.Fragment*/.onPause();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.fragment.app.Fragment
-    public void onResume() {
+    protected void onResume() {
         InstrumentationCallbacks.onResumeCalled(this);
-        super.onResume();
+        super/*androidx.fragment.app.Fragment*/.onResume();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.fragment.app.DialogFragment, androidx.fragment.app.Fragment
-    public void onStart() {
+    protected void onStart() {
         InstrumentationCallbacks.onStartCalled(this);
         super.onStart();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.fragment.app.DialogFragment, androidx.fragment.app.Fragment
-    public void onStop() {
+    protected void onStop() {
         InstrumentationCallbacks.onStopCalled(this);
         super.onStop();
     }
 
-    @Override // androidx.fragment.app.DialogFragment
     @NonNull
     public Dialog onCreateDialog(Bundle bundle) {
         TimePickerDialog timePickerDialogCreateDialog = createDialog(getArguments());
@@ -89,7 +80,6 @@ public class RNTimePickerDialogFragment extends DialogFragment {
         return dialog;
     }
 
-    @Override // androidx.fragment.app.DialogFragment, android.content.DialogInterface.OnDismissListener
     public void onDismiss(@NonNull DialogInterface dialogInterface) {
         super.onDismiss(dialogInterface);
         DialogInterface.OnDismissListener onDismissListener = this.mOnDismissListener;

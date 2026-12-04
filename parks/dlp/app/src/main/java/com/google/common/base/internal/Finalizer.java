@@ -10,7 +10,7 @@ import java.lang.reflect.Method;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class Finalizer implements Runnable {
     public static final /* synthetic */ int $r8$clinit = 0;
     private static final Constructor bigThreadConstructor;

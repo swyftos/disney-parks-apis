@@ -2,7 +2,7 @@ package kotlin.reflect.jvm.internal.impl.descriptors;
 
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface SourceElement {
     public static final SourceElement NO_SOURCE = new SourceElement() { // from class: kotlin.reflect.jvm.internal.impl.descriptors.SourceElement.1
         private static /* synthetic */ void $$$reportNull$$$0(int i) {

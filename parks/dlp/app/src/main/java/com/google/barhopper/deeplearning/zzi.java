@@ -1,12 +1,11 @@
 package com.google.barhopper.deeplearning;
 
-import com.contentsquare.android.api.Currencies;
 import com.google.android.gms.internal.mlkit_vision_barcode_bundled.zzdf;
 import com.google.android.gms.internal.mlkit_vision_barcode_bundled.zzeh;
 import com.google.android.gms.internal.mlkit_vision_barcode_bundled.zzfn;
 import com.google.android.gms.internal.mlkit_vision_barcode_bundled.zzhk;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class zzi extends zzeh implements zzfn {
     private static final zzi zzb;
     private int zzd;
@@ -18,7 +17,7 @@ public final class zzi extends zzeh implements zzfn {
     private float zzh = 0.5f;
     private float zzi = 0.05f;
     private int zzk = 1;
-    private int zzm = Currencies.GTQ;
+    private int zzm = 320;
     private int zzn = 4;
     private int zzo = 2;
 
@@ -47,7 +46,6 @@ public final class zzi extends zzeh implements zzfn {
         zziVar.zzf = zzdfVar;
     }
 
-    @Override // com.google.android.gms.internal.mlkit_vision_barcode_bundled.zzeh
     protected final Object zzg(int i, Object obj, Object obj2) {
         int i2 = i - 1;
         if (i2 == 0) {

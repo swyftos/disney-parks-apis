@@ -6,12 +6,10 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class TCUser extends TCAdditionalProperties {
     private static volatile TCUser INSTANCE;
-
-    /* JADX INFO: renamed from: ID */
-    public String f3702ID;
+    public String ID;
     public String birthdate;
     public String city;
     public String country;
@@ -50,7 +48,7 @@ public class TCUser extends TCAdditionalProperties {
     }
 
     public boolean verifyUser() {
-        if (TCUtils.testString(this.f3702ID)) {
+        if (TCUtils.testString(this.ID)) {
             return true;
         }
         return TCUtils.testString(this.email);
@@ -108,7 +106,7 @@ public class TCUser extends TCAdditionalProperties {
     public JSONObject getJsonObject() {
         JSONObject jSONObject = new JSONObject(getAdditionalProperties());
         try {
-            TCUtils.setString(TCCoreConstants.TCU_ID, this.f3702ID, jSONObject);
+            TCUtils.setString(TCCoreConstants.TCU_ID, this.ID, jSONObject);
             TCUtils.setString(TCCoreConstants.TCU_EMAIL, this.email, jSONObject);
             TCUtils.setString(TCCoreConstants.TCU_EMAIL_MD5, this.email_md5, jSONObject);
             TCUtils.setString(TCCoreConstants.TCU_EMAIL_SHA256, this.email_sha256, jSONObject);

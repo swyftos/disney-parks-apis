@@ -8,7 +8,7 @@ import org.bouncycastle.apache.bzip2.CBZip2OutputStream;
 import org.bouncycastle.bcpg.BCPGOutputStream;
 import org.bouncycastle.bcpg.CompressionAlgorithmTags;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class PGPCompressedDataGenerator implements CompressionAlgorithmTags, StreamGenerator {
     private int algorithm;
     private int compression;

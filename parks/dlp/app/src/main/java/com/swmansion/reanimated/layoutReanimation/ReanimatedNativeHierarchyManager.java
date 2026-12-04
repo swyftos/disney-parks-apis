@@ -18,7 +18,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ReanimatedNativeHierarchyManager extends ReanimatedNativeHierarchyManagerBase {
     private final HashMap<Integer, Runnable> cleanerCallback;
     private boolean initOk;
@@ -123,7 +123,6 @@ public class ReanimatedNativeHierarchyManager extends ReanimatedNativeHierarchyM
         }
     }
 
-    @Override // com.facebook.react.uimanager.NativeViewHierarchyManager
     public synchronized void manageChildren(int i, @Nullable int[] iArr, @Nullable ViewAtIndex[] viewAtIndexArr, @Nullable int[] iArr2) {
         Set<Integer> set;
         if (isLayoutAnimationDisabled()) {
@@ -132,10 +131,10 @@ public class ReanimatedNativeHierarchyManager extends ReanimatedNativeHierarchyM
         }
         try {
             final ViewGroup viewGroup = (ViewGroup) resolveView(i);
-            final ViewGroupManager viewGroupManager = (ViewGroupManager) resolveViewManager(i);
+            final ViewGroupManager viewGroupManagerResolveViewManager = resolveViewManager(i);
             AnimationsManager animationsManager = this.mReaLayoutAnimator.getAnimationsManager();
             int i2 = 0;
-            if (viewGroupManager.getName().equals(ScreenStackViewManager.REACT_CLASS)) {
+            if (viewGroupManagerResolveViewManager.getName().equals(ScreenStackViewManager.REACT_CLASS)) {
                 if (iArr2 == null) {
                     animationsManager.makeSnapshotOfTopScreenViews(viewGroup);
                 } else {
@@ -144,7 +143,7 @@ public class ReanimatedNativeHierarchyManager extends ReanimatedNativeHierarchyM
                 if (iArr != null && this.mReaLayoutAnimator != null) {
                     int length = iArr.length;
                     while (i2 < length) {
-                        this.mReaLayoutAnimator.getAnimationsManager().cancelAnimationsInSubviews(viewGroupManager.getChildAt(viewGroup, iArr[i2]));
+                        this.mReaLayoutAnimator.getAnimationsManager().cancelAnimationsInSubviews(viewGroupManagerResolveViewManager.getChildAt(viewGroup, iArr[i2]));
                         i2++;
                     }
                 }
@@ -158,8 +157,8 @@ public class ReanimatedNativeHierarchyManager extends ReanimatedNativeHierarchyM
                 while (it.hasNext()) {
                     hashSet.add(Integer.valueOf(it.next().getId()));
                 }
-                while (viewGroupManager.getChildCount(viewGroup) != 0 && hashSet.contains(Integer.valueOf(viewGroupManager.getChildAt(viewGroup, viewGroupManager.getChildCount(viewGroup) - 1).getId()))) {
-                    viewGroupManager.removeViewAt(viewGroup, viewGroupManager.getChildCount(viewGroup) - 1);
+                while (viewGroupManagerResolveViewManager.getChildCount(viewGroup) != 0 && hashSet.contains(Integer.valueOf(viewGroupManagerResolveViewManager.getChildAt(viewGroup, viewGroupManagerResolveViewManager.getChildCount(viewGroup) - 1).getId()))) {
+                    viewGroupManagerResolveViewManager.removeViewAt(viewGroup, viewGroupManagerResolveViewManager.getChildCount(viewGroup) - 1);
                 }
             }
             if (iArr2 != null) {
@@ -175,7 +174,7 @@ public class ReanimatedNativeHierarchyManager extends ReanimatedNativeHierarchyM
                         this.cleanerCallback.put(Integer.valueOf(viewResolveView.getId()), new Runnable() { // from class: com.swmansion.reanimated.layoutReanimation.ReanimatedNativeHierarchyManager$$ExternalSyntheticLambda0
                             @Override // java.lang.Runnable
                             public final void run() {
-                                ReanimatedNativeHierarchyManager.lambda$manageChildren$0(arrayList2, viewResolveView, viewGroupManager, viewGroup);
+                                ReanimatedNativeHierarchyManager.lambda$manageChildren$0(arrayList2, viewResolveView, viewGroupManagerResolveViewManager, viewGroup);
                             }
                         });
                     } catch (IllegalViewOperationException e) {
@@ -189,14 +188,14 @@ public class ReanimatedNativeHierarchyManager extends ReanimatedNativeHierarchyM
                 set.clear();
             }
             animationsManager.notifyAboutViewsRemoval(iArr2);
-            super.manageChildren(i, iArr, viewAtIndexArr, null);
+            super.manageChildren(i, iArr, viewAtIndexArr, (int[]) null);
             if (this.toBeRemoved.containsKey(Integer.valueOf(i))) {
                 Iterator<View> it2 = this.toBeRemoved.get(Integer.valueOf(i)).iterator();
                 while (it2.hasNext()) {
-                    viewGroupManager.addView(viewGroup, it2.next(), viewGroupManager.getChildCount(viewGroup));
+                    viewGroupManagerResolveViewManager.addView(viewGroup, it2.next(), viewGroupManagerResolveViewManager.getChildCount(viewGroup));
                 }
             }
-            super.manageChildren(i, null, null, iArr2);
+            super.manageChildren(i, (int[]) null, (ViewAtIndex[]) null, iArr2);
         } catch (IllegalViewOperationException e2) {
             e2.printStackTrace();
             super.manageChildren(i, iArr, viewAtIndexArr, iArr2);
@@ -213,7 +212,6 @@ public class ReanimatedNativeHierarchyManager extends ReanimatedNativeHierarchyM
         dropView(view);
     }
 
-    @Override // com.facebook.react.uimanager.NativeViewHierarchyManager
     protected synchronized void dropView(View view) {
         if (isLayoutAnimationDisabled()) {
             super.dropView(view);

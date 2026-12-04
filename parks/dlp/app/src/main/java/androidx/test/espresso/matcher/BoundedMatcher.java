@@ -4,7 +4,7 @@ import androidx.test.espresso.core.internal.deps.guava.base.Preconditions;
 import org.hamcrest.BaseMatcher;
 import org.hamcrest.Description;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class BoundedMatcher<T, S extends T> extends BaseMatcher<T> {
     private final Class expectedType;
     private final Class[] interfaceTypes;
@@ -14,7 +14,6 @@ public abstract class BoundedMatcher<T, S extends T> extends BaseMatcher<T> {
         this.interfaceTypes = new Class[0];
     }
 
-    @Override // org.hamcrest.BaseMatcher, org.hamcrest.Matcher
     public void describeMismatch(Object obj, Description description) {
         if (obj == null) {
             description.appendText("item was null");
@@ -34,7 +33,6 @@ public abstract class BoundedMatcher<T, S extends T> extends BaseMatcher<T> {
 
     protected abstract boolean matchesSafely(S s);
 
-    @Override // org.hamcrest.Matcher
     public final boolean matches(Object obj) {
         if (obj == null || !this.expectedType.isInstance(obj)) {
             return false;

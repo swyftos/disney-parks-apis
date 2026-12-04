@@ -5,7 +5,7 @@ import java.util.List;
 import javax.xml.bind.ValidationEvent;
 import javax.xml.bind.ValidationEventHandler;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class ValidationEventCollector implements ValidationEventHandler {
     private final List events = new ArrayList();
 

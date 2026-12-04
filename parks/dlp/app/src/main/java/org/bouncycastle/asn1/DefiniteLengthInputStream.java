@@ -3,9 +3,9 @@ package org.bouncycastle.asn1;
 import java.io.EOFException;
 import java.io.IOException;
 import java.io.InputStream;
-import org.bouncycastle.util.p190io.Streams;
+import org.bouncycastle.util.io.Streams;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 class DefiniteLengthInputStream extends LimitedInputStream {
     private static final byte[] EMPTY_BYTES = new byte[0];
     private final int _originalLength;

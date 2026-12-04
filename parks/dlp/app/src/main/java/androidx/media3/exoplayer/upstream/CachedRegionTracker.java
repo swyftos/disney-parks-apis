@@ -10,7 +10,7 @@ import java.util.Arrays;
 import java.util.Iterator;
 import java.util.TreeSet;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class CachedRegionTracker implements Cache.Listener {
     public static final int CACHED_TO_END = -2;
@@ -76,7 +76,7 @@ public final class CachedRegionTracker implements Cache.Listener {
         Region region = new Region(j, cacheSpan.length + j);
         Region region2 = (Region) this.regions.floor(region);
         if (region2 == null) {
-            Log.m226e("CachedRegionTracker", "Removed a span we were not aware of");
+            Log.e("CachedRegionTracker", "Removed a span we were not aware of");
             return;
         }
         this.regions.remove(region2);

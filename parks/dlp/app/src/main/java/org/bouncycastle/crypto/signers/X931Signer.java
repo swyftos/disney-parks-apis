@@ -1,6 +1,7 @@
 package org.bouncycastle.crypto.signers;
 
 import java.math.BigInteger;
+import org.bouncycastle.bcpg.sig.RevocationKeyTags;
 import org.bouncycastle.crypto.AsymmetricBlockCipher;
 import org.bouncycastle.crypto.CipherParameters;
 import org.bouncycastle.crypto.CryptoException;
@@ -10,7 +11,7 @@ import org.bouncycastle.crypto.params.RSAKeyParameters;
 import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.BigIntegers;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class X931Signer implements Signer {
     public static final int TRAILER_IMPLICIT = 188;
     public static final int TRAILER_RIPEMD128 = 13004;
@@ -130,7 +131,7 @@ public class X931Signer implements Signer {
                 zConstantTimeAreEqual = Arrays.constantTimeAreEqual(this.block, bArrAsUnsignedByteArray);
                 if (this.trailer == 15052 && !zConstantTimeAreEqual) {
                     byte[] bArr2 = this.block;
-                    bArr2[bArr2.length - 2] = 64;
+                    bArr2[bArr2.length - 2] = RevocationKeyTags.CLASS_SENSITIVE;
                     zConstantTimeAreEqual = Arrays.constantTimeAreEqual(bArr2, bArrAsUnsignedByteArray);
                 }
                 clearBlock(this.block);
@@ -143,7 +144,7 @@ public class X931Signer implements Signer {
                     zConstantTimeAreEqual = Arrays.constantTimeAreEqual(this.block, bArrAsUnsignedByteArray);
                     if (this.trailer == 15052) {
                         byte[] bArr3 = this.block;
-                        bArr3[bArr3.length - 2] = 64;
+                        bArr3[bArr3.length - 2] = RevocationKeyTags.CLASS_SENSITIVE;
                         zConstantTimeAreEqual = Arrays.constantTimeAreEqual(bArr3, bArrAsUnsignedByteArray);
                     }
                     clearBlock(this.block);

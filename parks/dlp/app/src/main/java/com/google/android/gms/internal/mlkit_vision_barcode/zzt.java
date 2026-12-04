@@ -6,19 +6,19 @@ import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "WiFiCreator")
 @SafeParcelable.Reserved({1})
 public final class zzt extends AbstractSafeParcelable {
     public static final Parcelable.Creator<zzt> CREATOR = new zzag();
 
-    @SafeParcelable.Field(m1451id = 2)
+    @SafeParcelable.Field(id = 2)
     public String zza;
 
-    @SafeParcelable.Field(m1451id = 3)
+    @SafeParcelable.Field(id = 3)
     public String zzb;
 
-    @SafeParcelable.Field(m1451id = 4)
+    @SafeParcelable.Field(id = 4)
     public int zzc;
 
     public zzt() {
@@ -34,7 +34,7 @@ public final class zzt extends AbstractSafeParcelable {
     }
 
     @SafeParcelable.Constructor
-    public zzt(@SafeParcelable.Param(m1452id = 2) String str, @SafeParcelable.Param(m1452id = 3) String str2, @SafeParcelable.Param(m1452id = 4) int i) {
+    public zzt(@SafeParcelable.Param(id = 2) String str, @SafeParcelable.Param(id = 3) String str2, @SafeParcelable.Param(id = 4) int i) {
         this.zza = str;
         this.zzb = str2;
         this.zzc = i;

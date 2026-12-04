@@ -5,10 +5,9 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract /* synthetic */ class ReactExoplayerView$$ExternalSyntheticBackport1 {
-    /* JADX INFO: renamed from: m */
-    public static /* synthetic */ Map m736m(Map.Entry[] entryArr) {
+    public static /* synthetic */ Map m(Map.Entry[] entryArr) {
         HashMap map = new HashMap(entryArr.length);
         for (Map.Entry entry : entryArr) {
             Object key = entry.getKey();

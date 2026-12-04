@@ -2,7 +2,7 @@ package androidx.test.espresso.core.internal.deps.dagger.internal;
 
 import javax.inject.Provider;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class DoubleCheck<T> implements Provider<T> {
     static final /* synthetic */ boolean $assertionsDisabled = true;
     private static final Object UNINITIALIZED = new Object();
@@ -36,7 +36,6 @@ public final class DoubleCheck<T> implements Provider<T> {
         throw new IllegalStateException(sb.toString());
     }
 
-    @Override // javax.inject.Provider
     public T get() {
         Object obj = (T) this.instance;
         Object obj2 = UNINITIALIZED;

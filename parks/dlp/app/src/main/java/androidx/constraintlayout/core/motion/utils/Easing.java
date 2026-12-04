@@ -1,15 +1,13 @@
 package androidx.constraintlayout.core.motion.utils;
 
 import androidx.camera.video.AudioStats;
-import com.facebook.hermes.intl.Constants;
-import com.facebook.react.animated.InterpolationAnimatedNode;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class Easing {
-    String str = InterpolationAnimatedNode.EXTRAPOLATE_TYPE_IDENTITY;
+    String str = "identity";
     static Easing sDefault = new Easing();
-    public static String[] NAMED_EASING = {Constants.COLLATION_STANDARD, "accelerate", "decelerate", "linear"};
+    public static String[] NAMED_EASING = {"standard", "accelerate", "decelerate", "linear"};
 
     public double get(double d) {
         return d;
@@ -58,44 +56,36 @@ public class Easing {
     static class CubicEasing extends Easing {
         private static double d_error = 1.0E-4d;
         private static double error = 0.01d;
-
-        /* JADX INFO: renamed from: x1 */
-        double f37x1;
-
-        /* JADX INFO: renamed from: x2 */
-        double f38x2;
-
-        /* JADX INFO: renamed from: y1 */
-        double f39y1;
-
-        /* JADX INFO: renamed from: y2 */
-        double f40y2;
+        double x1;
+        double x2;
+        double y1;
+        double y2;
 
         CubicEasing(String str) {
             this.str = str;
             int iIndexOf = str.indexOf(40);
             int iIndexOf2 = str.indexOf(44, iIndexOf);
-            this.f37x1 = Double.parseDouble(str.substring(iIndexOf + 1, iIndexOf2).trim());
+            this.x1 = Double.parseDouble(str.substring(iIndexOf + 1, iIndexOf2).trim());
             int i = iIndexOf2 + 1;
             int iIndexOf3 = str.indexOf(44, i);
-            this.f39y1 = Double.parseDouble(str.substring(i, iIndexOf3).trim());
+            this.y1 = Double.parseDouble(str.substring(i, iIndexOf3).trim());
             int i2 = iIndexOf3 + 1;
             int iIndexOf4 = str.indexOf(44, i2);
-            this.f38x2 = Double.parseDouble(str.substring(i2, iIndexOf4).trim());
+            this.x2 = Double.parseDouble(str.substring(i2, iIndexOf4).trim());
             int i3 = iIndexOf4 + 1;
-            this.f40y2 = Double.parseDouble(str.substring(i3, str.indexOf(41, i3)).trim());
+            this.y2 = Double.parseDouble(str.substring(i3, str.indexOf(41, i3)).trim());
         }
 
         private double getX(double d) {
             double d2 = 1.0d - d;
             double d3 = 3.0d * d2;
-            return (this.f37x1 * d2 * d3 * d) + (this.f38x2 * d3 * d * d) + (d * d * d);
+            return (this.x1 * d2 * d3 * d) + (this.x2 * d3 * d * d) + (d * d * d);
         }
 
         private double getY(double d) {
             double d2 = 1.0d - d;
             double d3 = 3.0d * d2;
-            return (this.f39y1 * d2 * d3 * d) + (this.f40y2 * d3 * d * d) + (d * d * d);
+            return (this.y1 * d2 * d3 * d) + (this.y2 * d3 * d * d) + (d * d * d);
         }
 
         @Override // androidx.constraintlayout.core.motion.utils.Easing

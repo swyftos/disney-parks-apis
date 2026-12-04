@@ -1,9 +1,6 @@
 package com.google.android.gms.internal.mlkit_vision_barcode_bundled;
 
-import androidx.media3.extractor.p007ts.PsExtractor;
-import com.contentsquare.android.api.Currencies;
-
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 abstract class zzhe {
     public static final /* synthetic */ int $r8$clinit = 0;
     private static final zzhb zzb;
@@ -58,7 +55,7 @@ abstract class zzhe {
                 bArr[i7] = (byte) cCharAt2;
                 i7++;
             } else if (cCharAt2 < 2048 && i7 <= i3 - 2) {
-                bArr[i7] = (byte) ((cCharAt2 >>> 6) | Currencies.XDR);
+                bArr[i7] = (byte) ((cCharAt2 >>> 6) | 960);
                 bArr[i7 + 1] = (byte) ((cCharAt2 & '?') | 128);
                 i7 += 2;
             } else {
@@ -75,7 +72,7 @@ abstract class zzhe {
                         if (Character.isSurrogatePair(cCharAt2, cCharAt3)) {
                             int i9 = i7 + 3;
                             int codePoint = Character.toCodePoint(cCharAt2, cCharAt3);
-                            bArr[i7] = (byte) ((codePoint >>> 18) | PsExtractor.VIDEO_STREAM_MASK);
+                            bArr[i7] = (byte) ((codePoint >>> 18) | 240);
                             bArr[i7 + 1] = (byte) (((codePoint >>> 12) & 63) | 128);
                             bArr[i7 + 2] = (byte) (((codePoint >>> 6) & 63) | 128);
                             i7 += 4;
@@ -87,7 +84,7 @@ abstract class zzhe {
                     }
                     throw new zzhd(i6 - 1, length);
                 }
-                bArr[i7] = (byte) ((cCharAt2 >>> '\f') | Currencies.MUR);
+                bArr[i7] = (byte) ((cCharAt2 >>> '\f') | 480);
                 bArr[i7 + 1] = (byte) (((cCharAt2 >>> 6) & 63) | 128);
                 bArr[i7 + 2] = (byte) ((cCharAt2 & '?') | 128);
                 i7 += 3;

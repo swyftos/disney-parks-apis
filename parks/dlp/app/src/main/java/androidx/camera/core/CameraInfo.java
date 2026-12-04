@@ -7,13 +7,13 @@ import androidx.annotation.RestrictTo;
 import androidx.camera.core.impl.DynamicRanges;
 import androidx.camera.core.internal.compat.MediaActionSoundCompat;
 import androidx.camera.video.AudioStats;
-import androidx.lifecycle.LiveData;
+import androidx.savedstate.LiveData;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.Collections;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public interface CameraInfo {
 
     @NonNull

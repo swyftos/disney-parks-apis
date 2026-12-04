@@ -5,7 +5,7 @@ import android.os.RemoteException;
 import androidx.annotation.NonNull;
 import com.google.android.gms.common.internal.Preconditions;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class BitmapDescriptorFactory {
     public static final float HUE_AZURE = 210.0f;
     public static final float HUE_BLUE = 240.0f;

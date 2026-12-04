@@ -3,6 +3,7 @@ package com.google.common.collect;
 import com.google.common.annotations.GwtCompatible;
 import com.google.common.annotations.J2ktIncompatible;
 import com.google.common.base.Preconditions;
+import com.google.common.primitives.Ints;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.io.InvalidObjectException;
 import java.io.ObjectInputStream;
@@ -15,7 +16,7 @@ import java.util.Set;
 import java.util.SortedSet;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible(emulated = true, serializable = true)
 public abstract class ImmutableSet<E> extends ImmutableCollection<E> implements Set<E> {
     private static final long serialVersionUID = 912559;
@@ -33,39 +34,32 @@ public abstract class ImmutableSet<E> extends ImmutableCollection<E> implements 
     @Override // com.google.common.collect.ImmutableCollection, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set, java.util.NavigableSet
     public abstract UnmodifiableIterator<E> iterator();
 
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableSet<E> m1563of() {
+    public static <E> ImmutableSet<E> of() {
         return RegularImmutableSet.EMPTY;
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableSet<E> m1564of(E e) {
+    public static <E> ImmutableSet<E> of(E e) {
         return new SingletonImmutableSet(e);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableSet<E> m1565of(E e, E e2) {
+    public static <E> ImmutableSet<E> of(E e, E e2) {
         return construct(2, e, e2);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableSet<E> m1566of(E e, E e2, E e3) {
+    public static <E> ImmutableSet<E> of(E e, E e2, E e3) {
         return construct(3, e, e2, e3);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableSet<E> m1567of(E e, E e2, E e3, E e4) {
+    public static <E> ImmutableSet<E> of(E e, E e2, E e3, E e4) {
         return construct(4, e, e2, e3, e4);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableSet<E> m1568of(E e, E e2, E e3, E e4, E e5) {
+    public static <E> ImmutableSet<E> of(E e, E e2, E e3, E e4, E e5) {
         return construct(5, e, e2, e3, e4, e5);
     }
 
     @SafeVarargs
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableSet<E> m1569of(E e, E e2, E e3, E e4, E e5, E e6, E... eArr) {
+    public static <E> ImmutableSet<E> of(E e, E e2, E e3, E e4, E e5, E e6, E... eArr) {
         Preconditions.checkArgument(eArr.length <= 2147483641, "the total number of elements must fit in an int");
         int length = eArr.length + 6;
         Object[] objArr = new Object[length];
@@ -82,12 +76,12 @@ public abstract class ImmutableSet<E> extends ImmutableCollection<E> implements 
     /* JADX INFO: Access modifiers changed from: private */
     public static ImmutableSet construct(int i, Object... objArr) {
         if (i == 0) {
-            return m1563of();
+            return of();
         }
         if (i == 1) {
             Object obj = objArr[0];
             Objects.requireNonNull(obj);
-            return m1564of(obj);
+            return of(obj);
         }
         int iChooseTableSize = chooseTableSize(i);
         Object[] objArr2 = new Object[iChooseTableSize];
@@ -139,7 +133,7 @@ public abstract class ImmutableSet<E> extends ImmutableCollection<E> implements 
             return iHighestOneBit;
         }
         Preconditions.checkArgument(iMax < 1073741824, "collection too large");
-        return 1073741824;
+        return Ints.MAX_POWER_OF_TWO;
     }
 
     public static <E> ImmutableSet<E> copyOf(Collection<? extends E> collection) {
@@ -162,11 +156,11 @@ public abstract class ImmutableSet<E> extends ImmutableCollection<E> implements 
 
     public static <E> ImmutableSet<E> copyOf(Iterator<? extends E> it) {
         if (!it.hasNext()) {
-            return m1563of();
+            return of();
         }
         E next = it.next();
         if (!it.hasNext()) {
-            return m1564of((Object) next);
+            return of((Object) next);
         }
         return new Builder().add((Object) next).addAll((Iterator) it).build();
     }
@@ -174,10 +168,10 @@ public abstract class ImmutableSet<E> extends ImmutableCollection<E> implements 
     public static <E> ImmutableSet<E> copyOf(E[] eArr) {
         int length = eArr.length;
         if (length == 0) {
-            return m1563of();
+            return of();
         }
         if (length == 1) {
-            return m1564of((Object) eArr[0]);
+            return of((Object) eArr[0]);
         }
         return construct(eArr.length, (Object[]) eArr.clone());
     }
@@ -340,12 +334,12 @@ public abstract class ImmutableSet<E> extends ImmutableCollection<E> implements 
             ImmutableSet<E> immutableSetConstruct;
             int i = this.size;
             if (i == 0) {
-                return ImmutableSet.m1563of();
+                return ImmutableSet.of();
             }
             if (i == 1) {
                 Object obj = this.contents[0];
                 Objects.requireNonNull(obj);
-                return ImmutableSet.m1564of(obj);
+                return ImmutableSet.of(obj);
             }
             if (this.hashTable == null || ImmutableSet.chooseTableSize(i) != this.hashTable.length) {
                 immutableSetConstruct = ImmutableSet.construct(this.size, this.contents);

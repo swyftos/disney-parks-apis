@@ -10,7 +10,7 @@ import androidx.test.annotation.Beta;
 import org.hamcrest.Description;
 import org.hamcrest.TypeSafeMatcher;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @Beta
 public final class HasBackgroundMatcher extends TypeSafeMatcher<View> {
     private final int drawableId;
@@ -37,7 +37,6 @@ public final class HasBackgroundMatcher extends TypeSafeMatcher<View> {
         }
     }
 
-    @Override // org.hamcrest.SelfDescribing
     public void describeTo(Description description) {
         int i = this.drawableId;
         StringBuilder sb = new StringBuilder(44);
@@ -47,7 +46,6 @@ public final class HasBackgroundMatcher extends TypeSafeMatcher<View> {
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
-    @Override // org.hamcrest.TypeSafeMatcher
     public boolean matchesSafely(View view) {
         return assertDrawable(view.getBackground(), this.drawableId, view);
     }

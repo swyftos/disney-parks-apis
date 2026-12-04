@@ -1,12 +1,13 @@
 package kotlin.reflect.jvm.internal.impl.protobuf;
 
-import androidx.core.view.accessibility.AccessibilityEventCompat;
-import com.google.common.base.Ascii;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
+import org.bouncycastle.bcpg.PublicKeyAlgorithmTags;
+import org.bouncycastle.bcpg.sig.RevocationKeyTags;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class CodedInputStream {
     private final byte[] buffer;
     private final boolean bufferIsImmutable;
@@ -277,20 +278,20 @@ public final class CodedInputStream {
                     i = (int) ((-128) ^ j);
                 } else {
                     int i7 = i2 + 3;
-                    int i8 = (bArr[i5] << Ascii.f3532SO) ^ i6;
+                    int i8 = (bArr[i5] << 14) ^ i6;
                     long j2 = i8;
                     if (j2 >= 0) {
                         i = (int) (16256 ^ j2);
                     } else {
                         int i9 = i2 + 4;
-                        int i10 = i8 ^ (bArr[i7] << Ascii.NAK);
+                        int i10 = i8 ^ (bArr[i7] << 21);
                         long j3 = i10;
                         if (j3 < 0) {
                             i = (int) ((-2080896) ^ j3);
                         } else {
                             i7 = i2 + 5;
                             byte b2 = bArr[i9];
-                            int i11 = (int) (((long) (i10 ^ (b2 << Ascii.f3525FS))) ^ 266354560);
+                            int i11 = (int) (((long) (i10 ^ (b2 << 28))) ^ 266354560);
                             if (b2 < 0) {
                                 i9 = i2 + 6;
                                 if (bArr[i7] < 0) {
@@ -373,12 +374,12 @@ public final class CodedInputStream {
                 long j4 = (bArr[i3] << 7) ^ b;
                 if (j4 >= 0) {
                     int i5 = i + 3;
-                    long j5 = j4 ^ ((long) (bArr[i4] << Ascii.f3532SO));
+                    long j5 = j4 ^ ((long) (bArr[i4] << 14));
                     if (j5 >= 0) {
                         j3 = 16256;
                     } else {
                         i4 = i + 4;
-                        j4 = j5 ^ ((long) (bArr[i5] << Ascii.NAK));
+                        j4 = j5 ^ ((long) (bArr[i5] << 21));
                         if (j4 < 0) {
                             j2 = -2080896;
                         } else {
@@ -438,8 +439,8 @@ public final class CodedInputStream {
         long j = 0;
         for (int i = 0; i < 64; i += 7) {
             byte rawByte = readRawByte();
-            j |= ((long) (rawByte & 127)) << i;
-            if ((rawByte & 128) == 0) {
+            j |= ((long) (rawByte & AbstractJsonLexerKt.TC_INVALID)) << i;
+            if ((rawByte & RevocationKeyTags.CLASS_DEFAULT) == 0) {
                 return j;
             }
         }
@@ -472,7 +473,7 @@ public final class CodedInputStream {
         this.enableAliasing = false;
         this.currentLimit = Integer.MAX_VALUE;
         this.recursionLimit = 64;
-        this.sizeLimit = AccessibilityEventCompat.TYPE_VIEW_TARGETED_BY_SCROLL;
+        this.sizeLimit = 67108864;
         this.buffer = new byte[4096];
         this.bufferSize = 0;
         this.bufferPos = 0;
@@ -485,7 +486,7 @@ public final class CodedInputStream {
         this.enableAliasing = false;
         this.currentLimit = Integer.MAX_VALUE;
         this.recursionLimit = 64;
-        this.sizeLimit = AccessibilityEventCompat.TYPE_VIEW_TARGETED_BY_SCROLL;
+        this.sizeLimit = 67108864;
         this.buffer = literalByteString.bytes;
         int offsetIntoBytes = literalByteString.getOffsetIntoBytes();
         this.bufferPos = offsetIntoBytes;
@@ -578,7 +579,7 @@ public final class CodedInputStream {
             int i5 = this.bufferSize;
             int i6 = inputStream.read(bArr2, i5, bArr2.length - i5);
             if (i6 == 0 || i6 < -1 || i6 > this.buffer.length) {
-                StringBuilder sb2 = new StringBuilder(102);
+                StringBuilder sb2 = new StringBuilder(PublicKeyAlgorithmTags.EXPERIMENTAL_3);
                 sb2.append("InputStream#read(byte[]) returned invalid result: ");
                 sb2.append(i6);
                 sb2.append("\nThe InputStream implementation is buggy.");

@@ -12,7 +12,7 @@ import androidx.emoji2.text.flatbuffer.MetadataItem;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @AnyThread
 @RequiresApi(19)
 public class TypefaceEmojiRasterizer {
@@ -57,7 +57,7 @@ public class TypefaceEmojiRasterizer {
 
     @RestrictTo({RestrictTo.Scope.LIBRARY})
     public int getId() {
-        return getMetadataItem().m212id();
+        return getMetadataItem().id();
     }
 
     public int getWidth() {

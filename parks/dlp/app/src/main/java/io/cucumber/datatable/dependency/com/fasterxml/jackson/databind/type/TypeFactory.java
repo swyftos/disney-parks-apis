@@ -1,8 +1,5 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.type;
 
-import androidx.constraintlayout.core.motion.utils.TypedValues;
-import com.microsoft.appcenter.ingestion.models.properties.DoubleTypedProperty;
-import com.microsoft.appcenter.ingestion.models.properties.LongTypedProperty;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.type.TypeReference;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.JavaType;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.util.ArrayBuilders;
@@ -29,7 +26,7 @@ import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class TypeFactory implements Serializable {
     private static final Class CLS_BOOL;
     private static final Class CLS_INT;
@@ -181,13 +178,13 @@ public final class TypeFactory implements Serializable {
         if ("int".equals(str)) {
             return Integer.TYPE;
         }
-        if (LongTypedProperty.TYPE.equals(str)) {
+        if ("long".equals(str)) {
             return Long.TYPE;
         }
-        if (TypedValues.Custom.S_FLOAT.equals(str)) {
+        if ("float".equals(str)) {
             return Float.TYPE;
         }
-        if (DoubleTypedProperty.TYPE.equals(str)) {
+        if ("double".equals(str)) {
             return Double.TYPE;
         }
         if ("boolean".equals(str)) {

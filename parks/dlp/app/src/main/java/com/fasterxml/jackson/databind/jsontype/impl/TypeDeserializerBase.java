@@ -15,9 +15,8 @@ import java.io.IOException;
 import java.io.Serializable;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class TypeDeserializerBase extends TypeDeserializer implements Serializable {
     private static final long serialVersionUID = 1;
     protected final JavaType _baseType;
@@ -33,7 +32,7 @@ public abstract class TypeDeserializerBase extends TypeDeserializer implements S
     public abstract TypeDeserializer forProperty(BeanProperty beanProperty);
 
     @Override // com.fasterxml.jackson.databind.jsontype.TypeDeserializer
-    public abstract JsonTypeInfo.EnumC3332As getTypeInclusion();
+    public abstract JsonTypeInfo.As getTypeInclusion();
 
     protected TypeDeserializerBase(JavaType javaType, TypeIdResolver typeIdResolver, String str, boolean z, JavaType javaType2) {
         this._baseType = javaType;
@@ -80,7 +79,7 @@ public abstract class TypeDeserializerBase extends TypeDeserializer implements S
     }
 
     public String toString() {
-        return AbstractJsonLexerKt.BEGIN_LIST + getClass().getName() + "; base-type:" + this._baseType + "; id-resolver: " + this._idResolver + AbstractJsonLexerKt.END_LIST;
+        return '[' + getClass().getName() + "; base-type:" + this._baseType + "; id-resolver: " + this._idResolver + ']';
     }
 
     protected final JsonDeserializer<Object> _findDeserializer(DeserializationContext deserializationContext, String str) throws IOException {

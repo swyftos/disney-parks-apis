@@ -3,9 +3,10 @@ package io.reactivex.subscribers;
 import io.reactivex.FlowableSubscriber;
 import io.reactivex.internal.subscriptions.SubscriptionHelper;
 import io.reactivex.internal.util.EndConsumerHelper;
+import kotlin.jvm.internal.LongCompanionObject;
 import org.reactivestreams.Subscription;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class DefaultSubscriber<T> implements FlowableSubscriber<T> {
     Subscription upstream;
 
@@ -31,6 +32,6 @@ public abstract class DefaultSubscriber<T> implements FlowableSubscriber<T> {
     }
 
     protected void onStart() {
-        request(Long.MAX_VALUE);
+        request(LongCompanionObject.MAX_VALUE);
     }
 }

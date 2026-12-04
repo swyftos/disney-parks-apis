@@ -5,9 +5,8 @@ import androidx.test.espresso.core.internal.deps.guava.primitives.Booleans;
 import ch.qos.logback.core.CoreConstants;
 import java.io.Serializable;
 import java.lang.Comparable;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 abstract class Cut<C extends Comparable> implements Comparable<Cut<C>>, Serializable {
     private static final long serialVersionUID = 0;
     final Comparable endpoint;
@@ -70,7 +69,7 @@ abstract class Cut<C extends Comparable> implements Comparable<Cut<C>>, Serializ
         @Override // androidx.test.espresso.core.internal.deps.guava.collect.Cut
         void describeAsUpperBound(StringBuilder sb) {
             sb.append(this.endpoint);
-            sb.append(AbstractJsonLexerKt.END_LIST);
+            sb.append(']');
         }
 
         @Override // androidx.test.espresso.core.internal.deps.guava.collect.Cut
@@ -144,7 +143,7 @@ abstract class Cut<C extends Comparable> implements Comparable<Cut<C>>, Serializ
 
         @Override // androidx.test.espresso.core.internal.deps.guava.collect.Cut
         void describeAsLowerBound(StringBuilder sb) {
-            sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+            sb.append('[');
             sb.append(this.endpoint);
         }
 

@@ -5,12 +5,11 @@ import androidx.annotation.NonNull;
 import androidx.test.annotation.Beta;
 import androidx.test.internal.util.Checks;
 import java.util.Properties;
-import org.apache.commons.lang3.SystemProperties;
 import org.junit.rules.TestRule;
 import org.junit.runner.Description;
 import org.junit.runners.model.Statement;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @Beta
 public class PortForwardingRule implements TestRule {
     public static final int MAX_PORT = 65535;
@@ -47,7 +46,7 @@ public class PortForwardingRule implements TestRule {
         }
 
         public Builder withProxyPort(int i) {
-            Checks.checkArgument(i >= 1024 && i <= 65535, "%d is used as a proxy port, must in range [%d, %d]", Integer.valueOf(i), 1024, 65535);
+            Checks.checkArgument(i >= 1024 && i <= 65535, "%d is used as a proxy port, must in range [%d, %d]", Integer.valueOf(i), 1024, Integer.valueOf(PortForwardingRule.MAX_PORT));
             this.proxyPort = i;
             return this;
         }
@@ -81,10 +80,10 @@ public class PortForwardingRule implements TestRule {
     /* JADX INFO: Access modifiers changed from: private */
     public void setPortForwarding() {
         beforePortForwarding();
-        this.prop.setProperty(SystemProperties.HTTP_PROXY_HOST, this.proxyHost);
-        this.prop.setProperty(SystemProperties.HTTPS_PROXY_HOST, this.proxyHost);
-        this.prop.setProperty(SystemProperties.HTTP_PROXY_PORT, String.valueOf(this.proxyPort));
-        this.prop.setProperty(SystemProperties.HTTPS_PROXY_PORT, String.valueOf(this.proxyPort));
+        this.prop.setProperty("http.proxyHost", this.proxyHost);
+        this.prop.setProperty("https.proxyHost", this.proxyHost);
+        this.prop.setProperty("http.proxyPort", String.valueOf(this.proxyPort));
+        this.prop.setProperty("https.proxyPort", String.valueOf(this.proxyPort));
         afterPortForwarding();
     }
 
@@ -93,26 +92,26 @@ public class PortForwardingRule implements TestRule {
         try {
             beforeRestoreForwarding();
         } finally {
-            restoreOneProperty(this.prop, this.backUpProp, SystemProperties.HTTP_PROXY_HOST);
-            restoreOneProperty(this.prop, this.backUpProp, SystemProperties.HTTPS_PROXY_HOST);
-            restoreOneProperty(this.prop, this.backUpProp, SystemProperties.HTTP_PROXY_PORT);
-            restoreOneProperty(this.prop, this.backUpProp, SystemProperties.HTTPS_PROXY_PORT);
+            restoreOneProperty(this.prop, this.backUpProp, "http.proxyHost");
+            restoreOneProperty(this.prop, this.backUpProp, "https.proxyHost");
+            restoreOneProperty(this.prop, this.backUpProp, "http.proxyPort");
+            restoreOneProperty(this.prop, this.backUpProp, "https.proxyPort");
             afterRestoreForwarding();
         }
     }
 
     private void backUpProperties() {
-        if (this.prop.getProperty(SystemProperties.HTTP_PROXY_HOST) != null) {
-            this.backUpProp.setProperty(SystemProperties.HTTP_PROXY_HOST, this.prop.getProperty(SystemProperties.HTTP_PROXY_HOST));
+        if (this.prop.getProperty("http.proxyHost") != null) {
+            this.backUpProp.setProperty("http.proxyHost", this.prop.getProperty("http.proxyHost"));
         }
-        if (this.prop.getProperty(SystemProperties.HTTPS_PROXY_HOST) != null) {
-            this.backUpProp.setProperty(SystemProperties.HTTPS_PROXY_HOST, this.prop.getProperty(SystemProperties.HTTPS_PROXY_HOST));
+        if (this.prop.getProperty("https.proxyHost") != null) {
+            this.backUpProp.setProperty("https.proxyHost", this.prop.getProperty("https.proxyHost"));
         }
-        if (this.prop.getProperty(SystemProperties.HTTP_PROXY_PORT) != null) {
-            this.backUpProp.setProperty(SystemProperties.HTTP_PROXY_PORT, this.prop.getProperty(SystemProperties.HTTP_PROXY_PORT));
+        if (this.prop.getProperty("http.proxyPort") != null) {
+            this.backUpProp.setProperty("http.proxyPort", this.prop.getProperty("http.proxyPort"));
         }
-        if (this.prop.getProperty(SystemProperties.HTTPS_PROXY_PORT) != null) {
-            this.backUpProp.setProperty(SystemProperties.HTTPS_PROXY_PORT, this.prop.getProperty(SystemProperties.HTTPS_PROXY_PORT));
+        if (this.prop.getProperty("https.proxyPort") != null) {
+            this.backUpProp.setProperty("https.proxyPort", this.prop.getProperty("https.proxyPort"));
         }
     }
 
@@ -124,7 +123,6 @@ public class PortForwardingRule implements TestRule {
         }
     }
 
-    @Override // org.junit.rules.TestRule
     public Statement apply(Statement statement, Description description) {
         return new PortForwardingStatement(statement);
     }
@@ -136,7 +134,6 @@ public class PortForwardingRule implements TestRule {
             this.base = statement;
         }
 
-        @Override // org.junit.runners.model.Statement
         public void evaluate() {
             try {
                 PortForwardingRule.this.setPortForwarding();

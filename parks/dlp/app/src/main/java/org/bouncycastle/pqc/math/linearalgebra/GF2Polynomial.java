@@ -1,31 +1,26 @@
 package org.bouncycastle.pqc.math.linearalgebra;
 
-import androidx.core.app.FrameMetricsAggregator;
-import androidx.core.view.MotionEventCompat;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.accessibility.AccessibilityEventCompat;
-import androidx.media3.common.C0740C;
-import androidx.media3.exoplayer.analytics.AnalyticsListener;
-import androidx.media3.exoplayer.audio.SilenceSkippingAudioProcessor;
-import com.google.common.base.Ascii;
-import com.google.common.primitives.Shorts;
-import com.urbanairship.util.PendingIntentCompat;
 import java.math.BigInteger;
 import java.util.Random;
 import kotlinx.coroutines.internal.LockFreeTaskQueueCore;
+import net.zetetic.database.sqlcipher.SQLiteDatabase;
+import okhttp3.internal.http2.Http2Connection;
+import org.apache.commons.codec.language.bm.Rule;
+import org.apache.commons.lang3.StringUtils;
 import org.bouncycastle.asn1.cmc.BodyPartID;
+import org.bouncycastle.asn1.cmp.PKIFailureInfo;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class GF2Polynomial {
     private int blocks;
     private int len;
     private int[] value;
     private static Random rand = new Random();
     private static final boolean[] parity = {false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false};
-    private static final short[] squaringTable = {0, 1, 4, 5, 16, 17, 20, 21, 64, 65, 68, 69, 80, 81, 84, 85, 256, 257, 260, 261, 272, 273, 276, 277, 320, 321, 324, 325, 336, 337, 340, 341, SilenceSkippingAudioProcessor.DEFAULT_SILENCE_THRESHOLD_LEVEL, 1025, 1028, 1029, 1040, 1041, 1044, 1045, 1088, 1089, 1092, 1093, 1104, 1105, 1108, 1109, 1280, 1281, 1284, 1285, 1296, 1297, 1300, 1301, 1344, 1345, 1348, 1349, 1360, 1361, 1364, 1365, 4096, 4097, 4100, 4101, 4112, 4113, 4116, 4117, 4160, 4161, 4164, 4165, 4176, 4177, 4180, 4181, 4352, 4353, 4356, 4357, 4368, 4369, 4372, 4373, 4416, 4417, 4420, 4421, 4432, 4433, 4436, 4437, 5120, 5121, 5124, 5125, 5136, 5137, 5140, 5141, 5184, 5185, 5188, 5189, 5200, 5201, 5204, 5205, 5376, 5377, 5380, 5381, 5392, 5393, 5396, 5397, 5440, 5441, 5444, 5445, 5456, 5457, 5460, 5461, Shorts.MAX_POWER_OF_TWO, 16385, 16388, 16389, 16400, 16401, 16404, 16405, 16448, 16449, 16452, 16453, 16464, 16465, 16468, 16469, 16640, 16641, 16644, 16645, 16656, 16657, 16660, 16661, 16704, 16705, 16708, 16709, 16720, 16721, 16724, 16725, 17408, 17409, 17412, 17413, 17424, 17425, 17428, 17429, 17472, 17473, 17476, 17477, 17488, 17489, 17492, 17493, 17664, 17665, 17668, 17669, 17680, 17681, 17684, 17685, 17728, 17729, 17732, 17733, 17744, 17745, 17748, 17749, 20480, 20481, 20484, 20485, 20496, 20497, 20500, 20501, 20544, 20545, 20548, 20549, 20560, 20561, 20564, 20565, 20736, 20737, 20740, 20741, 20752, 20753, 20756, 20757, 20800, 20801, 20804, 20805, 20816, 20817, 20820, 20821, 21504, 21505, 21508, 21509, 21520, 21521, 21524, 21525, 21568, 21569, 21572, 21573, 21584, 21585, 21588, 21589, 21760, 21761, 21764, 21765, 21776, 21777, 21780, 21781, 21824, 21825, 21828, 21829, 21840, 21841, 21844, 21845};
-    private static final int[] bitMask = {1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536, 131072, 262144, 524288, 1048576, 2097152, 4194304, 8388608, 16777216, PendingIntentCompat.FLAG_MUTABLE, AccessibilityEventCompat.TYPE_VIEW_TARGETED_BY_SCROLL, C0740C.BUFFER_FLAG_FIRST_SAMPLE, 268435456, 536870912, 1073741824, Integer.MIN_VALUE, 0};
-    private static final int[] reverseRightMask = {0, 1, 3, 7, 15, 31, 63, 127, 255, FrameMetricsAggregator.EVERY_DURATION, AnalyticsListener.EVENT_DRM_KEYS_LOADED, 2047, 4095, 8191, 16383, 32767, 65535, 131071, 262143, 524287, 1048575, 2097151, 4194303, 8388607, ViewCompat.MEASURED_SIZE_MASK, 33554431, 67108863, 134217727, 268435455, 536870911, LockFreeTaskQueueCore.MAX_CAPACITY_MASK, Integer.MAX_VALUE, -1};
+    private static final short[] squaringTable = {0, 1, 4, 5, 16, 17, 20, 21, 64, 65, 68, 69, 80, 81, 84, 85, 256, 257, 260, 261, 272, 273, 276, 277, 320, 321, 324, 325, 336, 337, 340, 341, 1024, 1025, 1028, 1029, 1040, 1041, 1044, 1045, 1088, 1089, 1092, 1093, 1104, 1105, 1108, 1109, 1280, 1281, 1284, 1285, 1296, 1297, 1300, 1301, 1344, 1345, 1348, 1349, 1360, 1361, 1364, 1365, 4096, 4097, 4100, 4101, 4112, 4113, 4116, 4117, 4160, 4161, 4164, 4165, 4176, 4177, 4180, 4181, 4352, 4353, 4356, 4357, 4368, 4369, 4372, 4373, 4416, 4417, 4420, 4421, 4432, 4433, 4436, 4437, 5120, 5121, 5124, 5125, 5136, 5137, 5140, 5141, 5184, 5185, 5188, 5189, 5200, 5201, 5204, 5205, 5376, 5377, 5380, 5381, 5392, 5393, 5396, 5397, 5440, 5441, 5444, 5445, 5456, 5457, 5460, 5461, 16384, 16385, 16388, 16389, 16400, 16401, 16404, 16405, 16448, 16449, 16452, 16453, 16464, 16465, 16468, 16469, 16640, 16641, 16644, 16645, 16656, 16657, 16660, 16661, 16704, 16705, 16708, 16709, 16720, 16721, 16724, 16725, 17408, 17409, 17412, 17413, 17424, 17425, 17428, 17429, 17472, 17473, 17476, 17477, 17488, 17489, 17492, 17493, 17664, 17665, 17668, 17669, 17680, 17681, 17684, 17685, 17728, 17729, 17732, 17733, 17744, 17745, 17748, 17749, 20480, 20481, 20484, 20485, 20496, 20497, 20500, 20501, 20544, 20545, 20548, 20549, 20560, 20561, 20564, 20565, 20736, 20737, 20740, 20741, 20752, 20753, 20756, 20757, 20800, 20801, 20804, 20805, 20816, 20817, 20820, 20821, 21504, 21505, 21508, 21509, 21520, 21521, 21524, 21525, 21568, 21569, 21572, 21573, 21584, 21585, 21588, 21589, 21760, 21761, 21764, 21765, 21776, 21777, 21780, 21781, 21824, 21825, 21828, 21829, 21840, 21841, 21844, 21845};
+    private static final int[] bitMask = {1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, PKIFailureInfo.wrongIntegrity, 4096, 8192, 16384, 32768, PKIFailureInfo.notAuthorized, PKIFailureInfo.unsupportedVersion, PKIFailureInfo.transactionIdInUse, PKIFailureInfo.signerNotTrusted, PKIFailureInfo.badCertTemplate, PKIFailureInfo.badSenderNonce, 4194304, 8388608, Http2Connection.OKHTTP_CLIENT_WINDOW_SIZE, 33554432, 67108864, 134217728, SQLiteDatabase.CREATE_IF_NECESSARY, 536870912, 1073741824, PKIFailureInfo.systemUnavail, 0};
+    private static final int[] reverseRightMask = {0, 1, 3, 7, 15, 31, 63, 127, 255, 511, 1023, 2047, 4095, 8191, 16383, 32767, 65535, 131071, 262143, 524287, 1048575, 2097151, 4194303, 8388607, 16777215, 33554431, 67108863, 134217727, 268435455, 536870911, LockFreeTaskQueueCore.MAX_CAPACITY_MASK, Integer.MAX_VALUE, -1};
 
     public GF2Polynomial(int i) {
         i = i < 1 ? 1 : i;
@@ -57,7 +52,7 @@ public class GF2Polynomial {
             assignX();
             return;
         }
-        if (str.equalsIgnoreCase("ALL")) {
+        if (str.equalsIgnoreCase(Rule.ALL)) {
             assignAll();
             return;
         }
@@ -88,11 +83,11 @@ public class GF2Polynomial {
             int[] iArr2 = this.value;
             int i5 = byteArray[length4] & 255;
             iArr2[i4] = i5;
-            int i6 = i5 | ((byteArray[length4 - 1] << 8) & MotionEventCompat.ACTION_POINTER_INDEX_MASK);
+            int i6 = i5 | ((byteArray[length4 - 1] << 8) & 65280);
             iArr2[i4] = i6;
-            int i7 = i6 | ((byteArray[length4 - 2] << Ascii.DLE) & 16711680);
+            int i7 = i6 | ((byteArray[length4 - 2] << 16) & 16711680);
             iArr2[i4] = i7;
-            iArr2[i4] = ((byteArray[length4 - 3] << Ascii.CAN) & (-16777216)) | i7;
+            iArr2[i4] = ((byteArray[length4 - 3] << 24) & (-16777216)) | i7;
         }
         int i8 = this.len;
         if ((i8 & 31) != 0) {
@@ -132,9 +127,9 @@ public class GF2Polynomial {
             iArr[i4] = i5;
             int i6 = (65280 & (bArr[length - 2] << 8)) | i5;
             iArr[i4] = i6;
-            int i7 = (16711680 & (bArr[length - 3] << Ascii.DLE)) | i6;
+            int i7 = (16711680 & (bArr[length - 3] << 16)) | i6;
             iArr[i4] = i7;
-            iArr[i4] = ((bArr[length - 4] << Ascii.CAN) & (-16777216)) | i7;
+            iArr[i4] = ((bArr[length - 4] << 24) & (-16777216)) | i7;
             i4++;
         }
         int length2 = bArr.length - (i2 << 2);
@@ -146,10 +141,10 @@ public class GF2Polynomial {
             iArr2[i2] = (65280 & (bArr[length2 - 2] << 8)) | i9;
         }
         if (i8 > 1) {
-            iArr2[i2] = iArr2[i2] | (16711680 & (bArr[length2 - 3] << Ascii.DLE));
+            iArr2[i2] = iArr2[i2] | (16711680 & (bArr[length2 - 3] << 16));
         }
         if (i8 > 2) {
-            iArr2[i2] = ((bArr[length2 - 4] << Ascii.CAN) & (-16777216)) | iArr2[i2];
+            iArr2[i2] = ((bArr[length2 - 4] << 24) & (-16777216)) | iArr2[i2];
         }
         zeroUnusedBits();
         reduceN();
@@ -1323,7 +1318,7 @@ public class GF2Polynomial {
                 int i6 = iArr[i4];
                 iArr[i5 + 1] = (sArr[(i6 & (-16777216)) >>> 24] << 16) | sArr[(i6 & 16711680) >>> 16];
                 int i7 = iArr[i4];
-                iArr[i5] = (sArr[(i7 & MotionEventCompat.ACTION_POINTER_INDEX_MASK) >>> 8] << 16) | sArr[i7 & 255];
+                iArr[i5] = (sArr[(i7 & 65280) >>> 8] << 16) | sArr[i7 & 255];
             }
             i2 = this.blocks << 1;
         } else {
@@ -1338,7 +1333,7 @@ public class GF2Polynomial {
                 short[] sArr2 = squaringTable;
                 int[] iArr3 = this.value;
                 int i10 = iArr3[i8];
-                iArr2[i9] = (sArr2[(i10 & MotionEventCompat.ACTION_POINTER_INDEX_MASK) >>> 8] << 16) | sArr2[i10 & 255];
+                iArr2[i9] = (sArr2[(i10 & 65280) >>> 8] << 16) | sArr2[i10 & 255];
                 int i11 = iArr3[i8];
                 iArr2[i9 + 1] = (sArr2[(i11 & (-16777216)) >>> 24] << 16) | sArr2[(i11 & 16711680) >>> 16];
                 i8++;
@@ -1402,11 +1397,11 @@ public class GF2Polynomial {
         String str = new String();
         if (i == 16) {
             for (int i2 = this.blocks - 1; i2 >= 0; i2--) {
-                str = ((((((((str + cArr[(this.value[i2] >>> 28) & 15]) + cArr[(this.value[i2] >>> 24) & 15]) + cArr[(this.value[i2] >>> 20) & 15]) + cArr[(this.value[i2] >>> 16) & 15]) + cArr[(this.value[i2] >>> 12) & 15]) + cArr[(this.value[i2] >>> 8) & 15]) + cArr[(this.value[i2] >>> 4) & 15]) + cArr[this.value[i2] & 15]) + " ";
+                str = ((((((((str + cArr[(this.value[i2] >>> 28) & 15]) + cArr[(this.value[i2] >>> 24) & 15]) + cArr[(this.value[i2] >>> 20) & 15]) + cArr[(this.value[i2] >>> 16) & 15]) + cArr[(this.value[i2] >>> 12) & 15]) + cArr[(this.value[i2] >>> 8) & 15]) + cArr[(this.value[i2] >>> 4) & 15]) + cArr[this.value[i2] & 15]) + StringUtils.SPACE;
             }
         } else {
             for (int i3 = this.blocks - 1; i3 >= 0; i3--) {
-                str = ((((((((str + strArr[(this.value[i3] >>> 28) & 15]) + strArr[(this.value[i3] >>> 24) & 15]) + strArr[(this.value[i3] >>> 20) & 15]) + strArr[(this.value[i3] >>> 16) & 15]) + strArr[(this.value[i3] >>> 12) & 15]) + strArr[(this.value[i3] >>> 8) & 15]) + strArr[(this.value[i3] >>> 4) & 15]) + strArr[this.value[i3] & 15]) + " ";
+                str = ((((((((str + strArr[(this.value[i3] >>> 28) & 15]) + strArr[(this.value[i3] >>> 24) & 15]) + strArr[(this.value[i3] >>> 20) & 15]) + strArr[(this.value[i3] >>> 16) & 15]) + strArr[(this.value[i3] >>> 12) & 15]) + strArr[(this.value[i3] >>> 8) & 15]) + strArr[(this.value[i3] >>> 4) & 15]) + strArr[this.value[i3] & 15]) + StringUtils.SPACE;
             }
         }
         return str;

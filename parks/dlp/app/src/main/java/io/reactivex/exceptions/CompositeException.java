@@ -1,6 +1,5 @@
 package io.reactivex.exceptions;
 
-import ch.qos.logback.classic.net.SyslogAppender;
 import io.reactivex.annotations.NonNull;
 import java.io.PrintStream;
 import java.io.PrintWriter;
@@ -11,7 +10,7 @@ import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class CompositeException extends RuntimeException {
     private static final long serialVersionUID = 3026362227162912146L;
     private Throwable cause;
@@ -120,7 +119,7 @@ public final class CompositeException extends RuntimeException {
             sb.append("  ComposedException ");
             sb.append(i);
             sb.append(" :\n");
-            appendStackTrace(sb, th, SyslogAppender.DEFAULT_STACKTRACE_PATTERN);
+            appendStackTrace(sb, th, "\t");
             i++;
         }
         printStreamOrWriter.println(sb.toString());

@@ -8,7 +8,7 @@ import android.provider.DocumentsContract;
 import android.text.TextUtils;
 import android.util.Log;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 abstract class DocumentsContractApi19 {
     public static boolean isVirtual(Context context, Uri uri) {
         return DocumentsContract.isDocumentUri(context, uri) && (getFlags(context, uri) & 512) != 0;

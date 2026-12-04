@@ -23,7 +23,7 @@ import java.io.InputStream;
 import java.util.Map;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class DefaultImageDecoder implements ImageDecoder {
     private final ImageDecoder mAnimatedGifDecoder;
@@ -121,9 +121,9 @@ public class DefaultImageDecoder implements ImageDecoder {
         try {
             boolean zMaybeApplyTransformation = TransformationUtils.maybeApplyTransformation(imageDecodeOptions.bitmapTransformation, closeableReferenceDecodeFromEncodedImageWithColorSpace);
             Preconditions.checkNotNull(closeableReferenceDecodeFromEncodedImageWithColorSpace);
-            CloseableStaticBitmap closeableStaticBitmapM1364of = CloseableStaticBitmap.m1364of(closeableReferenceDecodeFromEncodedImageWithColorSpace, ImmutableQualityInfo.FULL_QUALITY, encodedImage.getRotationAngle(), encodedImage.getExifOrientation());
-            closeableStaticBitmapM1364of.putExtra("is_rounded", Boolean.valueOf(zMaybeApplyTransformation && (imageDecodeOptions.bitmapTransformation instanceof CircularTransformation)));
-            return closeableStaticBitmapM1364of;
+            CloseableStaticBitmap closeableStaticBitmapOf = CloseableStaticBitmap.of(closeableReferenceDecodeFromEncodedImageWithColorSpace, ImmutableQualityInfo.FULL_QUALITY, encodedImage.getRotationAngle(), encodedImage.getExifOrientation());
+            closeableStaticBitmapOf.putExtra("is_rounded", Boolean.valueOf(zMaybeApplyTransformation && (imageDecodeOptions.bitmapTransformation instanceof CircularTransformation)));
+            return closeableStaticBitmapOf;
         } finally {
             CloseableReference.closeSafely(closeableReferenceDecodeFromEncodedImageWithColorSpace);
         }
@@ -134,9 +134,9 @@ public class DefaultImageDecoder implements ImageDecoder {
         try {
             boolean zMaybeApplyTransformation = TransformationUtils.maybeApplyTransformation(imageDecodeOptions.bitmapTransformation, closeableReferenceDecodeJPEGFromEncodedImageWithColorSpace);
             Preconditions.checkNotNull(closeableReferenceDecodeJPEGFromEncodedImageWithColorSpace);
-            CloseableStaticBitmap closeableStaticBitmapM1364of = CloseableStaticBitmap.m1364of(closeableReferenceDecodeJPEGFromEncodedImageWithColorSpace, qualityInfo, encodedImage.getRotationAngle(), encodedImage.getExifOrientation());
-            closeableStaticBitmapM1364of.putExtra("is_rounded", Boolean.valueOf(zMaybeApplyTransformation && (imageDecodeOptions.bitmapTransformation instanceof CircularTransformation)));
-            return closeableStaticBitmapM1364of;
+            CloseableStaticBitmap closeableStaticBitmapOf = CloseableStaticBitmap.of(closeableReferenceDecodeJPEGFromEncodedImageWithColorSpace, qualityInfo, encodedImage.getRotationAngle(), encodedImage.getExifOrientation());
+            closeableStaticBitmapOf.putExtra("is_rounded", Boolean.valueOf(zMaybeApplyTransformation && (imageDecodeOptions.bitmapTransformation instanceof CircularTransformation)));
+            return closeableStaticBitmapOf;
         } finally {
             CloseableReference.closeSafely(closeableReferenceDecodeJPEGFromEncodedImageWithColorSpace);
         }

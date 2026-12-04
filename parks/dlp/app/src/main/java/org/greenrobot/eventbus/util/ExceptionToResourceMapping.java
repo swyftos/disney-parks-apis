@@ -4,7 +4,7 @@ import android.util.Log;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ExceptionToResourceMapping {
     public final Map<Class<? extends Throwable>, Integer> throwableToMsgIdMap = new HashMap();
 

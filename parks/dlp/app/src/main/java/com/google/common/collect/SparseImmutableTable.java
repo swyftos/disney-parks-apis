@@ -6,9 +6,9 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class SparseImmutableTable extends RegularImmutableTable {
-    static final ImmutableTable EMPTY = new SparseImmutableTable(ImmutableList.m1516of(), ImmutableSet.m1563of(), ImmutableSet.m1563of());
+    static final ImmutableTable EMPTY = new SparseImmutableTable(ImmutableList.of(), ImmutableSet.of(), ImmutableSet.of());
     private final int[] cellColumnInRowIndices;
     private final int[] cellRowIndices;
     private final ImmutableMap columnMap;

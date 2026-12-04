@@ -5,9 +5,11 @@ import android.content.Context;
 import android.content.ContextWrapper;
 import android.graphics.PorterDuff;
 import androidx.annotation.NonNull;
+import androidx.appcompat.widget.AppCompatImageView;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.RequestManager;
 import com.bumptech.glide.load.model.GlideUrl;
+import com.disney.id.android.tracker.OneIDTrackerEvent;
 import com.dylanvann.fastimage.events.FastImageProgressEvent;
 import com.facebook.react.bridge.ReadableMap;
 import com.facebook.react.common.MapBuilder;
@@ -26,7 +28,7 @@ import java.util.Map;
 import java.util.WeakHashMap;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 class FastImageViewManager extends SimpleViewManager<FastImageViewWithUrl> implements FastImageProgressListener, FastImageViewManagerInterface<FastImageViewWithUrl> {
     static final String REACT_CLASS = "FastImageView";
     static final String REACT_ON_LOAD_START_EVENT = "onFastImageLoadStart";
@@ -65,17 +67,19 @@ class FastImageViewManager extends SimpleViewManager<FastImageViewWithUrl> imple
     }
 
     @Override // com.facebook.react.viewmanagers.FastImageViewManagerInterface
-    @ReactProp(name = "source")
+    @ReactProp(name = OneIDTrackerEvent.EVENT_PARAM_REPORTING_SOURCE)
     public void setSource(FastImageViewWithUrl fastImageViewWithUrl, @Nullable ReadableMap readableMap) {
         fastImageViewWithUrl.setSource(readableMap);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // com.facebook.react.viewmanagers.FastImageViewManagerInterface
     @ReactProp(name = "defaultSource")
     public void setDefaultSource(FastImageViewWithUrl fastImageViewWithUrl, @Nullable String str) {
         fastImageViewWithUrl.setDefaultSource(ResourceDrawableIdHelper.getInstance().getResourceDrawable(fastImageViewWithUrl.getContext(), str));
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // com.facebook.react.viewmanagers.FastImageViewManagerInterface
     @ReactProp(customType = "Color", name = "tintColor")
     public void setTintColor(FastImageViewWithUrl fastImageViewWithUrl, @Nullable Integer num) {
@@ -86,6 +90,7 @@ class FastImageViewManager extends SimpleViewManager<FastImageViewWithUrl> imple
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // com.facebook.react.viewmanagers.FastImageViewManagerInterface
     @ReactProp(name = ViewProps.RESIZE_MODE)
     public void setResizeMode(FastImageViewWithUrl fastImageViewWithUrl, String str) {
@@ -113,17 +118,17 @@ class FastImageViewManager extends SimpleViewManager<FastImageViewWithUrl> imple
 
     @Override // com.facebook.react.uimanager.BaseViewManager, com.facebook.react.uimanager.ViewManager
     public Map<String, Object> getExportedCustomDirectEventTypeConstants() {
-        return MapBuilder.builder().put(REACT_ON_LOAD_START_EVENT, MapBuilder.m1373of("registrationName", REACT_ON_LOAD_START_EVENT)).put(REACT_ON_PROGRESS_EVENT, MapBuilder.m1373of("registrationName", REACT_ON_PROGRESS_EVENT)).put("onFastImageLoad", MapBuilder.m1373of("registrationName", "onFastImageLoad")).put("onFastImageError", MapBuilder.m1373of("registrationName", "onFastImageError")).put("onFastImageLoadEnd", MapBuilder.m1373of("registrationName", "onFastImageLoadEnd")).build();
+        return MapBuilder.builder().put(REACT_ON_LOAD_START_EVENT, MapBuilder.of("registrationName", REACT_ON_LOAD_START_EVENT)).put(REACT_ON_PROGRESS_EVENT, MapBuilder.of("registrationName", REACT_ON_PROGRESS_EVENT)).put("onFastImageLoad", MapBuilder.of("registrationName", "onFastImageLoad")).put("onFastImageError", MapBuilder.of("registrationName", "onFastImageError")).put("onFastImageLoadEnd", MapBuilder.of("registrationName", "onFastImageLoadEnd")).build();
     }
 
     @Override // com.dylanvann.fastimage.FastImageProgressListener
     public void onProgress(String str, long j, long j2) {
         List<FastImageViewWithUrl> list = VIEWS_FOR_URLS.get(str);
         if (list != null) {
-            for (FastImageViewWithUrl fastImageViewWithUrl : list) {
-                ThemedReactContext themedReactContext = (ThemedReactContext) fastImageViewWithUrl.getContext();
-                EventDispatcher eventDispatcherForReactTag = UIManagerHelper.getEventDispatcherForReactTag(themedReactContext, fastImageViewWithUrl.getId());
-                FastImageProgressEvent fastImageProgressEvent = new FastImageProgressEvent(UIManagerHelper.getSurfaceId(themedReactContext), fastImageViewWithUrl.getId(), (int) j, (int) j2);
+            for (AppCompatImageView appCompatImageView : list) {
+                ThemedReactContext themedReactContext = (ThemedReactContext) appCompatImageView.getContext();
+                EventDispatcher eventDispatcherForReactTag = UIManagerHelper.getEventDispatcherForReactTag(themedReactContext, appCompatImageView.getId());
+                FastImageProgressEvent fastImageProgressEvent = new FastImageProgressEvent(UIManagerHelper.getSurfaceId(themedReactContext), appCompatImageView.getId(), (int) j, (int) j2);
                 if (eventDispatcherForReactTag != null) {
                     eventDispatcherForReactTag.dispatchEvent(fastImageProgressEvent);
                 }

@@ -7,18 +7,18 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.collection.SparseArrayCompat;
 import androidx.core.util.DebugUtils;
-import androidx.lifecycle.LifecycleOwner;
-import androidx.lifecycle.MutableLiveData;
-import androidx.lifecycle.Observer;
-import androidx.lifecycle.ViewModel;
-import androidx.lifecycle.ViewModelProvider;
-import androidx.lifecycle.ViewModelStore;
 import androidx.loader.content.Loader;
+import androidx.savedstate.LifecycleOwner;
+import androidx.savedstate.MutableLiveData;
+import androidx.savedstate.Observer;
+import androidx.savedstate.ViewModel;
+import androidx.savedstate.ViewModelProvider;
+import androidx.savedstate.ViewModelStore;
 import java.io.FileDescriptor;
 import java.io.PrintWriter;
 import java.lang.reflect.Modifier;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class LoaderManagerImpl extends LoaderManager {
     static boolean DEBUG = false;
     private final LifecycleOwner mLifecycleOwner;
@@ -44,7 +44,7 @@ class LoaderManagerImpl extends LoaderManager {
             return this.mLoader;
         }
 
-        @Override // androidx.lifecycle.LiveData
+        @Override // androidx.savedstate.LiveData
         protected void onActive() {
             if (LoaderManagerImpl.DEBUG) {
                 Log.v("LoaderManager", "  Starting: " + this);
@@ -52,7 +52,7 @@ class LoaderManagerImpl extends LoaderManager {
             this.mLoader.startLoading();
         }
 
-        @Override // androidx.lifecycle.LiveData
+        @Override // androidx.savedstate.LiveData
         protected void onInactive() {
             if (LoaderManagerImpl.DEBUG) {
                 Log.v("LoaderManager", "  Stopping: " + this);
@@ -88,7 +88,7 @@ class LoaderManagerImpl extends LoaderManager {
         }
 
         /* JADX WARN: Multi-variable type inference failed */
-        @Override // androidx.lifecycle.LiveData
+        @Override // androidx.savedstate.LiveData
         public void removeObserver(@NonNull Observer<? super D> observer) {
             super.removeObserver(observer);
             this.mLifecycleOwner = null;
@@ -131,7 +131,7 @@ class LoaderManagerImpl extends LoaderManager {
             postValue(d);
         }
 
-        @Override // androidx.lifecycle.MutableLiveData, androidx.lifecycle.LiveData
+        @Override // androidx.savedstate.MutableLiveData, androidx.savedstate.LiveData
         public void setValue(D d) {
             super.setValue(d);
             Loader loader = this.mPriorLoader;
@@ -188,7 +188,7 @@ class LoaderManagerImpl extends LoaderManager {
             this.mCallback = loaderCallbacks;
         }
 
-        @Override // androidx.lifecycle.Observer
+        @Override // androidx.savedstate.Observer
         public void onChanged(Object obj) {
             if (LoaderManagerImpl.DEBUG) {
                 Log.v("LoaderManager", "  onLoadFinished in " + this.mLoader + ": " + this.mLoader.dataToString(obj));
@@ -279,7 +279,7 @@ class LoaderManagerImpl extends LoaderManager {
             }
         }
 
-        @Override // androidx.lifecycle.ViewModel
+        @Override // androidx.savedstate.ViewModel
         protected void onCleared() {
             super.onCleared();
             int size = this.mLoaders.size();

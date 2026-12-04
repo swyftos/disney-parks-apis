@@ -1,9 +1,8 @@
 package com.google.android.material.shape;
 
 import androidx.annotation.NonNull;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class EdgeTreatment {
     boolean forceIntersection() {
         return false;
@@ -15,6 +14,6 @@ public class EdgeTreatment {
     }
 
     public void getEdgePath(float f, float f2, float f3, @NonNull ShapePath shapePath) {
-        shapePath.lineTo(f, BitmapDescriptorFactory.HUE_RED);
+        shapePath.lineTo(f, 0.0f);
     }
 }

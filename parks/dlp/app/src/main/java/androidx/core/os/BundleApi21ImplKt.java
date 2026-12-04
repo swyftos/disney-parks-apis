@@ -4,7 +4,7 @@ import android.os.Bundle;
 import android.util.Size;
 import android.util.SizeF;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class BundleApi21ImplKt {
     public static final BundleApi21ImplKt INSTANCE = new BundleApi21ImplKt();
 

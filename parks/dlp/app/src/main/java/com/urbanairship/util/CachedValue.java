@@ -5,7 +5,7 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
 import androidx.core.util.Predicate;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class CachedValue<T> {
     private final Clock clock;
@@ -36,7 +36,6 @@ public class CachedValue<T> {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public void expireIf(Predicate<T> predicate) {
         synchronized (this.lock) {
             try {

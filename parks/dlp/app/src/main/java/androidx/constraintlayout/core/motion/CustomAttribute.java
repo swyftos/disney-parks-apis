@@ -1,9 +1,8 @@
 package androidx.constraintlayout.core.motion;
 
 import androidx.core.view.ViewCompat;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class CustomAttribute {
     boolean mBooleanValue;
     private int mColorValue;
@@ -40,76 +39,74 @@ public class CustomAttribute {
         int i4 = (int) (((1.0f - ((1.0f - f5) * f2)) * f6) + 0.5f);
         int i5 = (int) (f6 + 0.5f);
         if (i == 0) {
-            return ((i5 << 16) + (i4 << 8) + i2) | (-16777216);
+            return ((i5 << 16) + (i4 << 8) + i2) | ViewCompat.MEASURED_STATE_MASK;
         }
         if (i == 1) {
-            return ((i3 << 16) + (i5 << 8) + i2) | (-16777216);
+            return ((i3 << 16) + (i5 << 8) + i2) | ViewCompat.MEASURED_STATE_MASK;
         }
         if (i == 2) {
-            return ((i2 << 16) + (i5 << 8) + i4) | (-16777216);
+            return ((i2 << 16) + (i5 << 8) + i4) | ViewCompat.MEASURED_STATE_MASK;
         }
         if (i == 3) {
-            return ((i2 << 16) + (i3 << 8) + i5) | (-16777216);
+            return ((i2 << 16) + (i3 << 8) + i5) | ViewCompat.MEASURED_STATE_MASK;
         }
         if (i == 4) {
-            return ((i4 << 16) + (i2 << 8) + i5) | (-16777216);
+            return ((i4 << 16) + (i2 << 8) + i5) | ViewCompat.MEASURED_STATE_MASK;
         }
         if (i != 5) {
             return 0;
         }
-        return ((i5 << 16) + (i2 << 8) + i3) | (-16777216);
+        return ((i5 << 16) + (i2 << 8) + i3) | ViewCompat.MEASURED_STATE_MASK;
     }
 
     public AttributeType getType() {
         return this.mType;
     }
 
-    /* JADX INFO: renamed from: androidx.constraintlayout.core.motion.CustomAttribute$1 */
-    static /* synthetic */ class C03681 {
-
-        /* JADX INFO: renamed from: $SwitchMap$androidx$constraintlayout$core$motion$CustomAttribute$AttributeType */
-        static final /* synthetic */ int[] f31xbc2a0812;
+    /* JADX INFO: renamed from: androidx.constraintlayout.core.motion.CustomAttribute$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
+        static final /* synthetic */ int[] $SwitchMap$androidx$constraintlayout$core$motion$CustomAttribute$AttributeType;
 
         static {
             int[] iArr = new int[AttributeType.values().length];
-            f31xbc2a0812 = iArr;
+            $SwitchMap$androidx$constraintlayout$core$motion$CustomAttribute$AttributeType = iArr;
             try {
                 iArr[AttributeType.REFERENCE_TYPE.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f31xbc2a0812[AttributeType.BOOLEAN_TYPE.ordinal()] = 2;
+                $SwitchMap$androidx$constraintlayout$core$motion$CustomAttribute$AttributeType[AttributeType.BOOLEAN_TYPE.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                f31xbc2a0812[AttributeType.STRING_TYPE.ordinal()] = 3;
+                $SwitchMap$androidx$constraintlayout$core$motion$CustomAttribute$AttributeType[AttributeType.STRING_TYPE.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
             try {
-                f31xbc2a0812[AttributeType.COLOR_TYPE.ordinal()] = 4;
+                $SwitchMap$androidx$constraintlayout$core$motion$CustomAttribute$AttributeType[AttributeType.COLOR_TYPE.ordinal()] = 4;
             } catch (NoSuchFieldError unused4) {
             }
             try {
-                f31xbc2a0812[AttributeType.COLOR_DRAWABLE_TYPE.ordinal()] = 5;
+                $SwitchMap$androidx$constraintlayout$core$motion$CustomAttribute$AttributeType[AttributeType.COLOR_DRAWABLE_TYPE.ordinal()] = 5;
             } catch (NoSuchFieldError unused5) {
             }
             try {
-                f31xbc2a0812[AttributeType.INT_TYPE.ordinal()] = 6;
+                $SwitchMap$androidx$constraintlayout$core$motion$CustomAttribute$AttributeType[AttributeType.INT_TYPE.ordinal()] = 6;
             } catch (NoSuchFieldError unused6) {
             }
             try {
-                f31xbc2a0812[AttributeType.FLOAT_TYPE.ordinal()] = 7;
+                $SwitchMap$androidx$constraintlayout$core$motion$CustomAttribute$AttributeType[AttributeType.FLOAT_TYPE.ordinal()] = 7;
             } catch (NoSuchFieldError unused7) {
             }
             try {
-                f31xbc2a0812[AttributeType.DIMENSION_TYPE.ordinal()] = 8;
+                $SwitchMap$androidx$constraintlayout$core$motion$CustomAttribute$AttributeType[AttributeType.DIMENSION_TYPE.ordinal()] = 8;
             } catch (NoSuchFieldError unused8) {
             }
         }
     }
 
     public boolean isContinuous() {
-        int i = C03681.f31xbc2a0812[this.mType.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$androidx$constraintlayout$core$motion$CustomAttribute$AttributeType[this.mType.ordinal()];
         return (i == 1 || i == 2 || i == 3) ? false : true;
     }
 
@@ -130,17 +127,14 @@ public class CustomAttribute {
     }
 
     public int numberOfInterpolatedValues() {
-        int i = C03681.f31xbc2a0812[this.mType.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$androidx$constraintlayout$core$motion$CustomAttribute$AttributeType[this.mType.ordinal()];
         return (i == 4 || i == 5) ? 4 : 1;
     }
 
     public float getValueToInterpolate() {
-        switch (C03681.f31xbc2a0812[this.mType.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$androidx$constraintlayout$core$motion$CustomAttribute$AttributeType[this.mType.ordinal()]) {
             case 2:
-                if (this.mBooleanValue) {
-                    return 1.0f;
-                }
-                return BitmapDescriptorFactory.HUE_RED;
+                return this.mBooleanValue ? 1.0f : 0.0f;
             case 3:
                 throw new RuntimeException("Cannot interpolate String");
             case 4:
@@ -158,9 +152,9 @@ public class CustomAttribute {
     }
 
     public void getValuesToInterpolate(float[] fArr) {
-        switch (C03681.f31xbc2a0812[this.mType.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$androidx$constraintlayout$core$motion$CustomAttribute$AttributeType[this.mType.ordinal()]) {
             case 2:
-                fArr[0] = this.mBooleanValue ? 1.0f : BitmapDescriptorFactory.HUE_RED;
+                fArr[0] = this.mBooleanValue ? 1.0f : 0.0f;
                 return;
             case 3:
                 throw new RuntimeException("Color does not have a single color to interpolate");
@@ -191,7 +185,7 @@ public class CustomAttribute {
     }
 
     public void setValue(float[] fArr) {
-        switch (C03681.f31xbc2a0812[this.mType.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$androidx$constraintlayout$core$motion$CustomAttribute$AttributeType[this.mType.ordinal()]) {
             case 1:
             case 6:
                 this.mIntegerValue = (int) fArr[0];
@@ -223,7 +217,7 @@ public class CustomAttribute {
         if (customAttribute == null || (attributeType = this.mType) != customAttribute.mType) {
             return false;
         }
-        switch (C03681.f31xbc2a0812[attributeType.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$androidx$constraintlayout$core$motion$CustomAttribute$AttributeType[attributeType.ordinal()]) {
             case 1:
             case 6:
                 return this.mIntegerValue == customAttribute.mIntegerValue;
@@ -264,7 +258,7 @@ public class CustomAttribute {
     }
 
     public void setValue(Object obj) {
-        switch (C03681.f31xbc2a0812[this.mType.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$androidx$constraintlayout$core$motion$CustomAttribute$AttributeType[this.mType.ordinal()]) {
             case 1:
             case 6:
                 this.mIntegerValue = ((Integer) obj).intValue();

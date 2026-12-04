@@ -1,6 +1,5 @@
 package com.fasterxml.jackson.databind.jsontype.impl;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.databind.DatabindContext;
 import com.fasterxml.jackson.databind.JavaType;
@@ -9,7 +8,7 @@ import com.fasterxml.jackson.databind.jsontype.PolymorphicTypeValidator;
 import com.fasterxml.jackson.databind.type.TypeFactory;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class MinimalClassNameIdResolver extends ClassNameIdResolver {
     protected final String _basePackageName;
     protected final String _basePackagePrefix;
@@ -20,7 +19,7 @@ public class MinimalClassNameIdResolver extends ClassNameIdResolver {
         int iLastIndexOf = name.lastIndexOf(46);
         if (iLastIndexOf < 0) {
             this._basePackageName = "";
-            this._basePackagePrefix = InstructionFileId.DOT;
+            this._basePackagePrefix = ".";
         } else {
             this._basePackagePrefix = name.substring(0, iLastIndexOf + 1);
             this._basePackageName = name.substring(0, iLastIndexOf);
@@ -32,8 +31,8 @@ public class MinimalClassNameIdResolver extends ClassNameIdResolver {
     }
 
     @Override // com.fasterxml.jackson.databind.jsontype.impl.ClassNameIdResolver, com.fasterxml.jackson.databind.jsontype.TypeIdResolver
-    public JsonTypeInfo.EnumC3333Id getMechanism() {
-        return JsonTypeInfo.EnumC3333Id.MINIMAL_CLASS;
+    public JsonTypeInfo.Id getMechanism() {
+        return JsonTypeInfo.Id.MINIMAL_CLASS;
     }
 
     @Override // com.fasterxml.jackson.databind.jsontype.impl.ClassNameIdResolver, com.fasterxml.jackson.databind.jsontype.TypeIdResolver
@@ -44,7 +43,7 @@ public class MinimalClassNameIdResolver extends ClassNameIdResolver {
 
     @Override // com.fasterxml.jackson.databind.jsontype.impl.ClassNameIdResolver
     protected JavaType _typeFromId(String str, DatabindContext databindContext) throws IOException {
-        if (str.startsWith(InstructionFileId.DOT)) {
+        if (str.startsWith(".")) {
             StringBuilder sb = new StringBuilder(str.length() + this._basePackageName.length());
             if (this._basePackageName.length() == 0) {
                 sb.append(str.substring(1));

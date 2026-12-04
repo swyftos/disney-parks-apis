@@ -1,10 +1,11 @@
 package com.allegion.alsecurity;
 
+import ch.qos.logback.core.joran.action.Action;
 import com.allegion.accessblecredential.communication.AlCBORMessage;
 import com.allegion.alsecurity.enums.AlPaddingType;
 import com.allegion.alsecurity.exceptions.AlSecurityException;
 import com.allegion.alsecurity.interfaces.IAlEcc;
-import com.amazonaws.services.p017s3.internal.crypto.JceEncryptionConstants;
+import com.amazonaws.services.s3.internal.crypto.JceEncryptionConstants;
 import java.security.InvalidKeyException;
 import java.security.KeyFactory;
 import java.security.KeyPair;
@@ -31,8 +32,8 @@ import org.bouncycastle.jce.ECPointUtil;
 import org.bouncycastle.util.encoders.Hex;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes2.dex */
-@Metadata(m1834bv = {1, 0, 3}, m1835d1 = {"\u0000>\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0012\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0005\u0018\u0000 \u001e2\u00020\u0001:\u0001\u001eB\u0005¢\u0006\u0002\u0010\u0002J \u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\u0004H\u0016J\u0010\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\u0004H\u0016J \u0010\r\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\u0004H\u0016J\u0016\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u00062\u0006\u0010\u0011\u001a\u00020\bJ\u001e\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u00062\u0006\u0010\u0011\u001a\u00020\b2\u0006\u0010\u0012\u001a\u00020\u0004J\u0018\u0010\u0013\u001a\u00020\u00042\u0006\u0010\u0014\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\u0004H\u0016J \u0010\u0015\u001a\u00020\u00042\u0006\u0010\u0016\u001a\u00020\u00042\u0006\u0010\u0014\u001a\u00020\b2\u0006\u0010\u0017\u001a\u00020\u0018H\u0002J \u0010\u0019\u001a\u00020\u001a2\u0006\u0010\u0014\u001a\u00020\u00062\u0006\u0010\t\u001a\u00020\u00042\u0006\u0010\u001b\u001a\u00020\u0004H\u0016J(\u0010\u001c\u001a\u00020\u001a2\u0006\u0010\t\u001a\u00020\u00042\u0006\u0010\u001d\u001a\u00020\u00042\u0006\u0010\u0014\u001a\u00020\u00062\u0006\u0010\u0017\u001a\u00020\u0018H\u0002¨\u0006\u001f"}, m1836d2 = {"Lcom/allegion/alsecurity/AlEcc;", "Lcom/allegion/alsecurity/interfaces/IAlEcc;", "()V", "decrypt", "", "publicKey", "Ljava/security/PublicKey;", "privateKey", "Ljava/security/PrivateKey;", "data", "encodeEccPublicKey", "Ljava/security/interfaces/ECPublicKey;", "eccPublicKey", "encrypt", "generateAesKeyFromEcdh", "Ljavax/crypto/SecretKey;", "publicKeyReceived", "privateKeyLocal", "otherInfo", "sign", "key", "signPayload", "payload", "signatureType", "", "verify", "", AlCBORMessage.SIGNATURE, "verifyPayload", "signedData", "Companion", "AlSecurity_release"}, m1837k = 1, m1838mv = {1, 1, 15})
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@Metadata(bv = {1, 0, 3}, d1 = {"\u0000>\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0012\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0005\u0018\u0000 \u001e2\u00020\u0001:\u0001\u001eB\u0005¢\u0006\u0002\u0010\u0002J \u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\u0004H\u0016J\u0010\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\u0004H\u0016J \u0010\r\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\u0004H\u0016J\u0016\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u00062\u0006\u0010\u0011\u001a\u00020\bJ\u001e\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u00062\u0006\u0010\u0011\u001a\u00020\b2\u0006\u0010\u0012\u001a\u00020\u0004J\u0018\u0010\u0013\u001a\u00020\u00042\u0006\u0010\u0014\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\u0004H\u0016J \u0010\u0015\u001a\u00020\u00042\u0006\u0010\u0016\u001a\u00020\u00042\u0006\u0010\u0014\u001a\u00020\b2\u0006\u0010\u0017\u001a\u00020\u0018H\u0002J \u0010\u0019\u001a\u00020\u001a2\u0006\u0010\u0014\u001a\u00020\u00062\u0006\u0010\t\u001a\u00020\u00042\u0006\u0010\u001b\u001a\u00020\u0004H\u0016J(\u0010\u001c\u001a\u00020\u001a2\u0006\u0010\t\u001a\u00020\u00042\u0006\u0010\u001d\u001a\u00020\u00042\u0006\u0010\u0014\u001a\u00020\u00062\u0006\u0010\u0017\u001a\u00020\u0018H\u0002¨\u0006\u001f"}, d2 = {"Lcom/allegion/alsecurity/AlEcc;", "Lcom/allegion/alsecurity/interfaces/IAlEcc;", "()V", "decrypt", "", "publicKey", "Ljava/security/PublicKey;", "privateKey", "Ljava/security/PrivateKey;", "data", "encodeEccPublicKey", "Ljava/security/interfaces/ECPublicKey;", "eccPublicKey", "encrypt", "generateAesKeyFromEcdh", "Ljavax/crypto/SecretKey;", "publicKeyReceived", "privateKeyLocal", "otherInfo", "sign", Action.KEY_ATTRIBUTE, "signPayload", "payload", "signatureType", "", "verify", "", AlCBORMessage.SIGNATURE, "verifyPayload", "signedData", "Companion", "AlSecurity_release"}, k = 1, mv = {1, 1, 15})
 public final class AlEcc implements IAlEcc {
     private static final String ECDSA_256_SIG = "SHA256withECDSA";
     private static final String INVALID_PARAMS = "Invalid input parameters";
@@ -72,7 +73,7 @@ public final class AlEcc implements IAlEcc {
     @Override // com.allegion.alsecurity.interfaces.IAlEcc
     @NotNull
     public byte[] sign(@NotNull PrivateKey key, @NotNull byte[] data) throws AlSecurityException {
-        Intrinsics.checkParameterIsNotNull(key, "key");
+        Intrinsics.checkParameterIsNotNull(key, Action.KEY_ATTRIBUTE);
         Intrinsics.checkParameterIsNotNull(data, "data");
         if (key.getAlgorithm() == null) {
             throw new AlSecurityException(INVALID_PARAMS);
@@ -89,9 +90,9 @@ public final class AlEcc implements IAlEcc {
 
     @Override // com.allegion.alsecurity.interfaces.IAlEcc
     public boolean verify(@NotNull PublicKey key, @NotNull byte[] data, @NotNull byte[] signature) throws AlSecurityException {
-        Intrinsics.checkParameterIsNotNull(key, "key");
+        Intrinsics.checkParameterIsNotNull(key, Action.KEY_ATTRIBUTE);
         Intrinsics.checkParameterIsNotNull(data, "data");
-        Intrinsics.checkParameterIsNotNull(signature, "signature");
+        Intrinsics.checkParameterIsNotNull(signature, AlCBORMessage.SIGNATURE);
         if (key.getAlgorithm() == null) {
             throw new AlSecurityException(INVALID_PARAMS);
         }
@@ -105,9 +106,10 @@ public final class AlEcc implements IAlEcc {
         throw new AlSecurityException(INVALID_KEY_TYPE);
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.TypeCastException */
     @Override // com.allegion.alsecurity.interfaces.IAlEcc
     @NotNull
-    public ECPublicKey encodeEccPublicKey(@NotNull byte[] eccPublicKey) throws AlSecurityException {
+    public ECPublicKey encodeEccPublicKey(@NotNull byte[] eccPublicKey) throws AlSecurityException, TypeCastException {
         Intrinsics.checkParameterIsNotNull(eccPublicKey, "eccPublicKey");
         try {
             byte[] bArrCopyOf = Arrays.copyOf(eccPublicKey, 65);
@@ -121,9 +123,9 @@ public final class AlEcc implements IAlEcc {
             if (publicKey == null) {
                 throw new TypeCastException("null cannot be cast to non-null type java.security.interfaces.ECPublicKey");
             }
-            ECParameterSpec ecParameterSpec = ((ECPublicKey) publicKey).getParams();
-            Intrinsics.checkExpressionValueIsNotNull(ecParameterSpec, "ecParameterSpec");
-            PublicKey publicKeyGeneratePublic = keyFactory.generatePublic(new ECPublicKeySpec(ECPointUtil.decodePoint(ecParameterSpec.getCurve(), bArrCopyOf), ecParameterSpec));
+            ECParameterSpec params = ((ECPublicKey) publicKey).getParams();
+            Intrinsics.checkExpressionValueIsNotNull(params, "ecParameterSpec");
+            PublicKey publicKeyGeneratePublic = keyFactory.generatePublic(new ECPublicKeySpec(ECPointUtil.decodePoint(params.getCurve(), bArrCopyOf), params));
             if (publicKeyGeneratePublic != null) {
                 return (ECPublicKey) publicKeyGeneratePublic;
             }
@@ -175,7 +177,7 @@ public final class AlEcc implements IAlEcc {
         Intrinsics.checkParameterIsNotNull(publicKeyReceived, "publicKeyReceived");
         Intrinsics.checkParameterIsNotNull(privateKeyLocal, "privateKeyLocal");
         Intrinsics.checkParameterIsNotNull(otherInfo, "otherInfo");
-        byte[] counter = Hex.decode("00000001");
+        byte[] bArrDecode = Hex.decode("00000001");
         try {
             KeyAgreement keyAgreement = KeyAgreement.getInstance("ECDH");
             Intrinsics.checkExpressionValueIsNotNull(keyAgreement, "KeyAgreement.getInstance(\"ECDH\")");
@@ -183,8 +185,8 @@ public final class AlEcc implements IAlEcc {
             keyAgreement.doPhase(publicKeyReceived, true);
             byte[] bArrGenerateSecret = keyAgreement.generateSecret();
             Intrinsics.checkExpressionValueIsNotNull(bArrGenerateSecret, "keyAgreement.generateSecret()");
-            Intrinsics.checkExpressionValueIsNotNull(counter, "counter");
-            byte[] bArrPlus = ArraysKt.plus(ArraysKt.plus(counter, bArrGenerateSecret), otherInfo);
+            Intrinsics.checkExpressionValueIsNotNull(bArrDecode, "counter");
+            byte[] bArrPlus = ArraysKt.plus(ArraysKt.plus(bArrDecode, bArrGenerateSecret), otherInfo);
             MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
             messageDigest.update(bArrPlus);
             byte[] bArrDigest = messageDigest.digest();

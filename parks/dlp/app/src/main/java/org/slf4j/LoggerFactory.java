@@ -9,7 +9,6 @@ import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.concurrent.LinkedBlockingQueue;
-import org.apache.commons.lang3.SystemProperties;
 import org.slf4j.event.SubstituteLoggingEvent;
 import org.slf4j.helpers.NOPLoggerFactory;
 import org.slf4j.helpers.SubstituteLogger;
@@ -17,7 +16,7 @@ import org.slf4j.helpers.SubstituteLoggerFactory;
 import org.slf4j.helpers.Util;
 import org.slf4j.impl.StaticLoggerBinder;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class LoggerFactory {
     static volatile int INITIALIZATION_STATE;
     static final SubstituteLoggerFactory SUBST_FACTORY = new SubstituteLoggerFactory();
@@ -216,7 +215,7 @@ public final class LoggerFactory {
     }
 
     private static boolean isAndroid() {
-        String strSafeGetSystemProperty = Util.safeGetSystemProperty(SystemProperties.JAVA_VENDOR_URL);
+        String strSafeGetSystemProperty = Util.safeGetSystemProperty("java.vendor.url");
         if (strSafeGetSystemProperty == null) {
             return false;
         }

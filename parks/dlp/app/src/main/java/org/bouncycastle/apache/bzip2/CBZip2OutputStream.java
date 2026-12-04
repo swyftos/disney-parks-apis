@@ -1,11 +1,11 @@
 package org.bouncycastle.apache.bzip2;
 
-import com.contentsquare.android.api.Currencies;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.lang.reflect.Array;
+import org.bouncycastle.bcpg.PublicKeyAlgorithmTags;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class CBZip2OutputStream extends OutputStream implements BZip2Constants {
     protected static final int CLEARMASK = -2097153;
     protected static final int DEPTH_THRESH = 10;
@@ -51,15 +51,9 @@ public class CBZip2OutputStream extends OutputStream implements BZip2Constants {
     private int[] zptr;
 
     private static class StackElem {
-
-        /* JADX INFO: renamed from: dd */
-        int f3997dd;
-
-        /* JADX INFO: renamed from: hh */
-        int f3998hh;
-
-        /* JADX INFO: renamed from: ll */
-        int f3999ll;
+        int dd;
+        int hh;
+        int ll;
 
         private StackElem() {
         }
@@ -80,7 +74,7 @@ public class CBZip2OutputStream extends OutputStream implements BZip2Constants {
         this.currentChar = -1;
         this.runLength = 0;
         this.closed = false;
-        this.incs = new int[]{1, 4, 13, 40, 121, Currencies.IRR, 1093, 3280, 9841, 29524, 88573, 265720, 797161, 2391484};
+        this.incs = new int[]{1, 4, 13, 40, 121, 364, 1093, 3280, 9841, 29524, 88573, 265720, 797161, 2391484};
         this.block = null;
         this.quadrant = null;
         this.zptr = null;
@@ -98,7 +92,7 @@ public class CBZip2OutputStream extends OutputStream implements BZip2Constants {
 
     private void allocateCompressStructures() {
         int i = this.blockSize100k;
-        int i2 = 100000 * i;
+        int i2 = BZip2Constants.baseBlockSize * i;
         this.block = new char[i2 + 21];
         this.quadrant = new int[i2 + 20];
         this.zptr = new int[i2];
@@ -412,9 +406,9 @@ public class CBZip2OutputStream extends OutputStream implements BZip2Constants {
     protected static void hbMakeCodeLengths(char[] cArr, int[] iArr, int i, int i2) {
         int i3 = 260;
         int[] iArr2 = new int[260];
-        int i4 = Currencies.NAD;
-        int[] iArr3 = new int[Currencies.NAD];
-        int[] iArr4 = new int[Currencies.NAD];
+        int i4 = 516;
+        int[] iArr3 = new int[516];
+        int[] iArr4 = new int[516];
         int i5 = 0;
         int i6 = 0;
         while (true) {
@@ -526,7 +520,7 @@ public class CBZip2OutputStream extends OutputStream implements BZip2Constants {
                     }
                 }
                 iArr2[i35] = i16;
-                i4 = Currencies.NAD;
+                i4 = 516;
             }
             int i39 = i4;
             if (i16 >= i39) {
@@ -567,13 +561,13 @@ public class CBZip2OutputStream extends OutputStream implements BZip2Constants {
         for (int i = 0; i < 256; i++) {
             this.inUse[i] = false;
         }
-        this.allowableBlockSize = (this.blockSize100k * 100000) - 20;
+        this.allowableBlockSize = (this.blockSize100k * BZip2Constants.baseBlockSize) - 20;
     }
 
     private void initialize() throws IOException {
         this.bytesOut = 0;
         this.nBlocksRandomised = 0;
-        bsPutUChar(104);
+        bsPutUChar(PublicKeyAlgorithmTags.EXPERIMENTAL_5);
         bsPutUChar(this.blockSize100k + 48);
         this.combinedCRC = 0;
     }
@@ -791,24 +785,24 @@ public class CBZip2OutputStream extends OutputStream implements BZip2Constants {
     }
 
     private void qSort3(int i, int i2, int i3) {
-        StackElem[] stackElemArr = new StackElem[1000];
-        for (int i4 = 0; i4 < 1000; i4++) {
+        StackElem[] stackElemArr = new StackElem[QSORT_STACK_SIZE];
+        for (int i4 = 0; i4 < QSORT_STACK_SIZE; i4++) {
             stackElemArr[i4] = new StackElem();
         }
         StackElem stackElem = stackElemArr[0];
-        stackElem.f3999ll = i;
-        stackElem.f3998hh = i2;
-        stackElem.f3997dd = i3;
+        stackElem.ll = i;
+        stackElem.hh = i2;
+        stackElem.dd = i3;
         int i5 = 1;
         while (i5 > 0) {
-            if (i5 >= 1000) {
+            if (i5 >= QSORT_STACK_SIZE) {
                 panic();
             }
             int i6 = i5 - 1;
             StackElem stackElem2 = stackElemArr[i6];
-            int i7 = stackElem2.f3999ll;
-            int i8 = stackElem2.f3998hh;
-            int i9 = stackElem2.f3997dd;
+            int i7 = stackElem2.ll;
+            int i8 = stackElem2.hh;
+            int i9 = stackElem2.dd;
             if (i8 - i7 < 20 || i9 > 10) {
                 simpleSort(i7, i8, i9);
                 if (this.workDone > this.workLimit && this.firstAttempt) {
@@ -866,9 +860,9 @@ public class CBZip2OutputStream extends OutputStream implements BZip2Constants {
                 }
                 if (i13 < i11) {
                     StackElem stackElem3 = stackElemArr[i6];
-                    stackElem3.f3999ll = i7;
-                    stackElem3.f3998hh = i8;
-                    stackElem3.f3997dd = i9 + 1;
+                    stackElem3.ll = i7;
+                    stackElem3.hh = i8;
+                    stackElem3.dd = i9 + 1;
                 } else {
                     int i19 = i11 - i7;
                     int i20 = i10 - i11;
@@ -885,17 +879,17 @@ public class CBZip2OutputStream extends OutputStream implements BZip2Constants {
                     int i23 = (i10 + i7) - i11;
                     int i24 = i8 - i22;
                     StackElem stackElem4 = stackElemArr[i6];
-                    stackElem4.f3999ll = i7;
-                    stackElem4.f3998hh = i23 - 1;
-                    stackElem4.f3997dd = i9;
+                    stackElem4.ll = i7;
+                    stackElem4.hh = i23 - 1;
+                    stackElem4.dd = i9;
                     StackElem stackElem5 = stackElemArr[i5];
-                    stackElem5.f3999ll = i23;
-                    stackElem5.f3998hh = i24;
-                    stackElem5.f3997dd = i9 + 1;
+                    stackElem5.ll = i23;
+                    stackElem5.hh = i24;
+                    stackElem5.dd = i9 + 1;
                     StackElem stackElem6 = stackElemArr[i5 + 1];
-                    stackElem6.f3999ll = i24 + 1;
-                    stackElem6.f3998hh = i8;
-                    stackElem6.f3997dd = i9;
+                    stackElem6.ll = i24 + 1;
+                    stackElem6.hh = i8;
+                    stackElem6.dd = i9;
                     i5 += 2;
                 }
             }

@@ -19,11 +19,10 @@ import com.airbnb.lottie.model.content.ShapeGroup;
 import com.airbnb.lottie.model.layer.BaseLayer;
 import com.airbnb.lottie.utils.Utils;
 import com.airbnb.lottie.value.LottieValueCallback;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ContentGroup implements DrawingContent, PathContent, BaseKeyframeAnimation.AnimationListener, KeyPathElement {
     private final List contents;
     private final boolean hidden;
@@ -170,7 +169,7 @@ public class ContentGroup implements DrawingContent, PathContent, BaseKeyframeAn
         }
         boolean z = this.lottieDrawable.isApplyingOpacityToLayersEnabled() && hasTwoOrMoreDrawableContent() && i != 255;
         if (z) {
-            this.offScreenRectF.set(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED);
+            this.offScreenRectF.set(0.0f, 0.0f, 0.0f, 0.0f);
             getBounds(this.offScreenRectF, this.matrix, true);
             this.offScreenPaint.setAlpha(i);
             Utils.saveLayerCompat(canvas, this.offScreenRectF, this.offScreenPaint);
@@ -206,7 +205,7 @@ public class ContentGroup implements DrawingContent, PathContent, BaseKeyframeAn
         if (transformKeyframeAnimation != null) {
             this.matrix.preConcat(transformKeyframeAnimation.getMatrix());
         }
-        this.rect.set(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED);
+        this.rect.set(0.0f, 0.0f, 0.0f, 0.0f);
         for (int size = this.contents.size() - 1; size >= 0; size--) {
             Content content = (Content) this.contents.get(size);
             if (content instanceof DrawingContent) {

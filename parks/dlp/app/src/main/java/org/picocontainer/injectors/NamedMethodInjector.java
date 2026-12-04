@@ -7,7 +7,7 @@ import org.picocontainer.ComponentMonitor;
 import org.picocontainer.NameBinding;
 import org.picocontainer.Parameter;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class NamedMethodInjector<T> extends SetterInjector<T> {
     public NamedMethodInjector(Object obj, Class<?> cls, Parameter[] parameterArr, ComponentMonitor componentMonitor, boolean z) {
         this(obj, cls, parameterArr, componentMonitor, AttributeMutation.ATTRIBUTE_ACTION_SET, z);

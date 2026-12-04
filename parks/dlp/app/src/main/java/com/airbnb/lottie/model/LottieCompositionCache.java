@@ -5,7 +5,7 @@ import androidx.annotation.RestrictTo;
 import androidx.collection.LruCache;
 import com.airbnb.lottie.LottieComposition;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY})
 public class LottieCompositionCache {
     private static final LottieCompositionCache INSTANCE = new LottieCompositionCache();

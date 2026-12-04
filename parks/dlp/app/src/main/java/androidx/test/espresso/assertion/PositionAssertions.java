@@ -16,68 +16,67 @@ import androidx.test.espresso.util.HumanReadables;
 import androidx.test.espresso.util.TreeIterables;
 import java.util.Iterator;
 import java.util.Locale;
+import junit.framework.AssertionFailedError;
 import org.hamcrest.Matcher;
 import org.hamcrest.Matchers;
 import org.hamcrest.StringDescription;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class PositionAssertions {
 
-    /* JADX INFO: renamed from: androidx.test.espresso.assertion.PositionAssertions$3 */
-    static /* synthetic */ class C13253 {
-
-        /* JADX INFO: renamed from: $SwitchMap$androidx$test$espresso$assertion$PositionAssertions$Position */
-        static final /* synthetic */ int[] f162xe61fedbe;
+    /* JADX INFO: renamed from: androidx.test.espresso.assertion.PositionAssertions$3, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass3 {
+        static final /* synthetic */ int[] $SwitchMap$androidx$test$espresso$assertion$PositionAssertions$Position;
 
         static {
             int[] iArr = new int[Position.values().length];
-            f162xe61fedbe = iArr;
+            $SwitchMap$androidx$test$espresso$assertion$PositionAssertions$Position = iArr;
             try {
                 iArr[Position.COMPLETELY_LEFT_OF.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f162xe61fedbe[Position.COMPLETELY_RIGHT_OF.ordinal()] = 2;
+                $SwitchMap$androidx$test$espresso$assertion$PositionAssertions$Position[Position.COMPLETELY_RIGHT_OF.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                f162xe61fedbe[Position.COMPLETELY_ABOVE.ordinal()] = 3;
+                $SwitchMap$androidx$test$espresso$assertion$PositionAssertions$Position[Position.COMPLETELY_ABOVE.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
             try {
-                f162xe61fedbe[Position.COMPLETELY_BELOW.ordinal()] = 4;
+                $SwitchMap$androidx$test$espresso$assertion$PositionAssertions$Position[Position.COMPLETELY_BELOW.ordinal()] = 4;
             } catch (NoSuchFieldError unused4) {
             }
             try {
-                f162xe61fedbe[Position.PARTIALLY_LEFT_OF.ordinal()] = 5;
+                $SwitchMap$androidx$test$espresso$assertion$PositionAssertions$Position[Position.PARTIALLY_LEFT_OF.ordinal()] = 5;
             } catch (NoSuchFieldError unused5) {
             }
             try {
-                f162xe61fedbe[Position.PARTIALLY_RIGHT_OF.ordinal()] = 6;
+                $SwitchMap$androidx$test$espresso$assertion$PositionAssertions$Position[Position.PARTIALLY_RIGHT_OF.ordinal()] = 6;
             } catch (NoSuchFieldError unused6) {
             }
             try {
-                f162xe61fedbe[Position.PARTIALLY_ABOVE.ordinal()] = 7;
+                $SwitchMap$androidx$test$espresso$assertion$PositionAssertions$Position[Position.PARTIALLY_ABOVE.ordinal()] = 7;
             } catch (NoSuchFieldError unused7) {
             }
             try {
-                f162xe61fedbe[Position.PARTIALLY_BELOW.ordinal()] = 8;
+                $SwitchMap$androidx$test$espresso$assertion$PositionAssertions$Position[Position.PARTIALLY_BELOW.ordinal()] = 8;
             } catch (NoSuchFieldError unused8) {
             }
             try {
-                f162xe61fedbe[Position.LEFT_ALIGNED.ordinal()] = 9;
+                $SwitchMap$androidx$test$espresso$assertion$PositionAssertions$Position[Position.LEFT_ALIGNED.ordinal()] = 9;
             } catch (NoSuchFieldError unused9) {
             }
             try {
-                f162xe61fedbe[Position.RIGHT_ALIGNED.ordinal()] = 10;
+                $SwitchMap$androidx$test$espresso$assertion$PositionAssertions$Position[Position.RIGHT_ALIGNED.ordinal()] = 10;
             } catch (NoSuchFieldError unused10) {
             }
             try {
-                f162xe61fedbe[Position.TOP_ALIGNED.ordinal()] = 11;
+                $SwitchMap$androidx$test$espresso$assertion$PositionAssertions$Position[Position.TOP_ALIGNED.ordinal()] = 11;
             } catch (NoSuchFieldError unused11) {
             }
             try {
-                f162xe61fedbe[Position.BOTTOM_ALIGNED.ordinal()] = 12;
+                $SwitchMap$androidx$test$espresso$assertion$PositionAssertions$Position[Position.BOTTOM_ALIGNED.ordinal()] = 12;
             } catch (NoSuchFieldError unused12) {
             }
         }
@@ -202,7 +201,7 @@ public final class PositionAssertions {
         int[] iArr2 = new int[2];
         view.getLocationOnScreen(iArr);
         view2.getLocationOnScreen(iArr2);
-        switch (C13253.f162xe61fedbe[position.ordinal()]) {
+        switch (AnonymousClass3.$SwitchMap$androidx$test$espresso$assertion$PositionAssertions$Position[position.ordinal()]) {
             case 1:
                 return iArr[0] + view.getWidth() <= iArr2[0];
             case 2:
@@ -256,12 +255,13 @@ public final class PositionAssertions {
     static ViewAssertion relativePositionOf(final Matcher matcher, final Position position) {
         Preconditions.checkNotNull(matcher);
         return new ViewAssertion() { // from class: androidx.test.espresso.assertion.PositionAssertions.1
+            /* JADX INFO: Thrown type has an unknown type hierarchy: junit.framework.AssertionFailedError */
             @Override // androidx.test.espresso.ViewAssertion
-            public void check(View view, NoMatchingViewException noMatchingViewException) {
+            public void check(View view, NoMatchingViewException noMatchingViewException) throws AssertionFailedError {
                 StringDescription stringDescription = new StringDescription();
                 if (noMatchingViewException == null) {
                     stringDescription.appendText("View:").appendText(HumanReadables.describe(view)).appendText(" is not ").appendText(position.toString()).appendText(" view ").appendText(matcher.toString());
-                    ViewMatchers.assertThat(stringDescription.toString(), Boolean.valueOf(PositionAssertions.isRelativePosition(view, PositionAssertions.findView(matcher, PositionAssertions.getTopViewGroup(view)), position)), Matchers.m2121is(Boolean.TRUE));
+                    ViewMatchers.assertThat(stringDescription.toString(), Boolean.valueOf(PositionAssertions.isRelativePosition(view, PositionAssertions.findView(matcher, PositionAssertions.getTopViewGroup(view)), position)), Matchers.is(Boolean.TRUE));
                 } else {
                     stringDescription.appendText(String.format(Locale.ROOT, "' check could not be performed because view '%s' was not found.\n", noMatchingViewException.getViewMatcherDescription()));
                     Log.e("PositionAssertions", stringDescription.toString());

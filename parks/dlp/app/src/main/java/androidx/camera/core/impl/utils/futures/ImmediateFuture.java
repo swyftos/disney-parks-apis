@@ -9,22 +9,18 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 abstract class ImmediateFuture implements ListenableFuture {
-    @Override // java.util.concurrent.Future
     public boolean cancel(boolean z) {
         return false;
     }
 
-    @Override // java.util.concurrent.Future
     public abstract Object get();
 
-    @Override // java.util.concurrent.Future
     public boolean isCancelled() {
         return false;
     }
 
-    @Override // java.util.concurrent.Future
     public boolean isDone() {
         return true;
     }
@@ -36,18 +32,16 @@ abstract class ImmediateFuture implements ListenableFuture {
         return ImmediateSuccessfulFuture.NULL_FUTURE;
     }
 
-    @Override // com.google.common.util.concurrent.ListenableFuture
     public void addListener(Runnable runnable, Executor executor) {
         Preconditions.checkNotNull(runnable);
         Preconditions.checkNotNull(executor);
         try {
             executor.execute(runnable);
         } catch (RuntimeException e) {
-            Logger.m31e("ImmediateFuture", "Experienced RuntimeException while attempting to notify " + runnable + " on Executor " + executor, e);
+            Logger.e("ImmediateFuture", "Experienced RuntimeException while attempting to notify " + runnable + " on Executor " + executor, e);
         }
     }
 
-    @Override // java.util.concurrent.Future
     public Object get(long j, TimeUnit timeUnit) {
         Preconditions.checkNotNull(timeUnit);
         return get();
@@ -61,7 +55,7 @@ abstract class ImmediateFuture implements ListenableFuture {
             this.mValue = obj;
         }
 
-        @Override // androidx.camera.core.impl.utils.futures.ImmediateFuture, java.util.concurrent.Future
+        @Override // androidx.camera.core.impl.utils.futures.ImmediateFuture
         public Object get() {
             return this.mValue;
         }
@@ -78,7 +72,7 @@ abstract class ImmediateFuture implements ListenableFuture {
             this.mCause = th;
         }
 
-        @Override // androidx.camera.core.impl.utils.futures.ImmediateFuture, java.util.concurrent.Future
+        @Override // androidx.camera.core.impl.utils.futures.ImmediateFuture
         public Object get() throws ExecutionException {
             throw new ExecutionException(this.mCause);
         }

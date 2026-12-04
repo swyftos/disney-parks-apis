@@ -15,7 +15,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @KeepForSdk
 public class MlKitContext {
     private static final Object zza = new Object();
@@ -50,7 +50,7 @@ public class MlKitContext {
                 for (ComponentRegistrar componentRegistrar : list) {
                     map.put(componentRegistrar.getClass(), componentRegistrar);
                 }
-                ComponentRuntime componentRuntime = new ComponentRuntime(TaskExecutors.MAIN_THREAD, new ArrayList(map.values()), (Component<?>[]) new Component[]{Component.m1674of(contextZzc, Context.class, new Class[0]), Component.m1674of(mlKitContext2, MlKitContext.class, new Class[0])});
+                ComponentRuntime componentRuntime = new ComponentRuntime(TaskExecutors.MAIN_THREAD, new ArrayList(map.values()), (Component<?>[]) new Component[]{Component.of(contextZzc, Context.class, new Class[0]), Component.of(mlKitContext2, MlKitContext.class, new Class[0])});
                 mlKitContext2.zzc = componentRuntime;
                 componentRuntime.initializeEagerComponents(true);
                 mlKitContext = zzb;
@@ -91,7 +91,7 @@ public class MlKitContext {
             MlKitContext mlKitContext2 = new MlKitContext();
             zzb = mlKitContext2;
             Context contextZzc = zzc(context);
-            ComponentRuntime componentRuntimeBuild = ComponentRuntime.builder(executor).addLazyComponentRegistrars(ComponentDiscovery.forContext(contextZzc, MlKitComponentDiscoveryService.class).discoverLazy()).addComponent(Component.m1674of(contextZzc, Context.class, new Class[0])).addComponent(Component.m1674of(mlKitContext2, MlKitContext.class, new Class[0])).build();
+            ComponentRuntime componentRuntimeBuild = ComponentRuntime.builder(executor).addLazyComponentRegistrars(ComponentDiscovery.forContext(contextZzc, MlKitComponentDiscoveryService.class).discoverLazy()).addComponent(Component.of(contextZzc, Context.class, new Class[0])).addComponent(Component.of(mlKitContext2, MlKitContext.class, new Class[0])).build();
             mlKitContext2.zzc = componentRuntimeBuild;
             componentRuntimeBuild.initializeEagerComponents(true);
             mlKitContext = zzb;

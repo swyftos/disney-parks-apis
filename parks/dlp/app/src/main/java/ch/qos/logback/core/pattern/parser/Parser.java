@@ -12,7 +12,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class Parser<E> extends ContextAwareBase {
     public static final Map<String, String> DEFAULT_COMPOSITE_CONVERTER_MAP;
     public static final String MISSING_RIGHT_PARENTHESIS = "http://logback.qos.ch/codes.html#missingRightParenthesis";
@@ -40,8 +40,7 @@ public class Parser<E> extends ContextAwareBase {
         }
     }
 
-    /* JADX INFO: renamed from: C */
-    FormattingNode m413C() {
+    FormattingNode C() {
         Token curentToken = getCurentToken();
         expectNotNull(curentToken, "a LEFT_PARENTHESIS or KEYWORD");
         int type = curentToken.getType();
@@ -57,7 +56,7 @@ public class Parser<E> extends ContextAwareBase {
 
     FormattingNode COMPOSITE(String str) throws ScanException {
         CompositeNode compositeNode = new CompositeNode(str);
-        compositeNode.setChildNode(m414E());
+        compositeNode.setChildNode(E());
         Token nextToken = getNextToken();
         if (nextToken != null && nextToken.getType() == 41) {
             Token curentToken = getCurentToken();
@@ -73,24 +72,23 @@ public class Parser<E> extends ContextAwareBase {
         throw new ScanException(str2);
     }
 
-    /* JADX INFO: renamed from: E */
-    Node m414E() {
-        Node nodeM415T = m415T();
-        if (nodeM415T == null) {
+    Node E() {
+        Node nodeT = T();
+        if (nodeT == null) {
             return null;
         }
         Node nodeEopt = Eopt();
         if (nodeEopt != null) {
-            nodeM415T.setNext(nodeEopt);
+            nodeT.setNext(nodeEopt);
         }
-        return nodeM415T;
+        return nodeT;
     }
 
     Node Eopt() {
         if (getCurentToken() == null) {
             return null;
         }
-        return m414E();
+        return E();
     }
 
     FormattingNode SINGLE() {
@@ -103,8 +101,7 @@ public class Parser<E> extends ContextAwareBase {
         return simpleKeywordNode;
     }
 
-    /* JADX INFO: renamed from: T */
-    Node m415T() {
+    Node T() {
         Token curentToken = getCurentToken();
         expectNotNull(curentToken, "a LITERAL or '%'");
         int type = curentToken.getType();
@@ -119,13 +116,13 @@ public class Parser<E> extends ContextAwareBase {
         Token curentToken2 = getCurentToken();
         expectNotNull(curentToken2, "a FORMAT_MODIFIER, SIMPLE_KEYWORD or COMPOUND_KEYWORD");
         if (curentToken2.getType() != 1002) {
-            return m413C();
+            return C();
         }
         FormatInfo formatInfoValueOf = FormatInfo.valueOf(curentToken2.getValue());
         advanceTokenPointer();
-        FormattingNode formattingNodeM413C = m413C();
-        formattingNodeM413C.setFormatInfo(formatInfoValueOf);
-        return formattingNodeM413C;
+        FormattingNode formattingNodeC = C();
+        formattingNodeC.setFormatInfo(formatInfoValueOf);
+        return formattingNodeC;
     }
 
     void advanceTokenPointer() {
@@ -163,6 +160,6 @@ public class Parser<E> extends ContextAwareBase {
     }
 
     public Node parse() throws ScanException {
-        return m414E();
+        return E();
     }
 }

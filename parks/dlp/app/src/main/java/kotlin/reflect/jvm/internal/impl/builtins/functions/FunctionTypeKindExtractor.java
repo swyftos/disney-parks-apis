@@ -1,6 +1,5 @@
 package kotlin.reflect.jvm.internal.impl.builtins.functions;
 
-import ch.qos.logback.core.CoreConstants;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -14,13 +13,13 @@ import kotlin.text.StringsKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nFunctionTypeKindExtractor.kt\nKotlin\n*S Kotlin\n*F\n+ 1 FunctionTypeKindExtractor.kt\norg/jetbrains/kotlin/builtins/functions/FunctionTypeKindExtractor\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n+ 3 Maps.kt\nkotlin/collections/MapsKt__MapsKt\n*L\n1#1,70:1\n1485#2:71\n1510#2,3:72\n1513#2,3:82\n1755#2,3:85\n381#3,7:75\n*S KotlinDebug\n*F\n+ 1 FunctionTypeKindExtractor.kt\norg/jetbrains/kotlin/builtins/functions/FunctionTypeKindExtractor\n*L\n32#1:71\n32#1:72,3\n32#1:82,3\n54#1:85,3\n32#1:75,7\n*E\n"})
 public final class FunctionTypeKindExtractor {
 
     @NotNull
     public static final Companion Companion = new Companion(null);
-    private static final FunctionTypeKindExtractor Default = new FunctionTypeKindExtractor(CollectionsKt.listOf((Object[]) new FunctionTypeKind[]{FunctionTypeKind.Function.INSTANCE, FunctionTypeKind.SuspendFunction.INSTANCE, FunctionTypeKind.KFunction.INSTANCE, FunctionTypeKind.KSuspendFunction.INSTANCE}));
+    private static final FunctionTypeKindExtractor Default = new FunctionTypeKindExtractor(CollectionsKt.listOf(new FunctionTypeKind[]{FunctionTypeKind.Function.INSTANCE, FunctionTypeKind.SuspendFunction.INSTANCE, FunctionTypeKind.KFunction.INSTANCE, FunctionTypeKind.KSuspendFunction.INSTANCE}));
     private final List kinds;
     private final Map knownKindsByPackageFqName;
 
@@ -38,11 +37,11 @@ public final class FunctionTypeKindExtractor {
         }
     }
 
-    public FunctionTypeKindExtractor(@NotNull List<? extends FunctionTypeKind> kinds) {
-        Intrinsics.checkNotNullParameter(kinds, "kinds");
-        this.kinds = kinds;
+    public FunctionTypeKindExtractor(@NotNull List<? extends FunctionTypeKind> list) {
+        Intrinsics.checkNotNullParameter(list, "kinds");
+        this.kinds = list;
         LinkedHashMap linkedHashMap = new LinkedHashMap();
-        for (Object obj : kinds) {
+        for (Object obj : list) {
             FqName packageFqName = ((FunctionTypeKind) obj).getPackageFqName();
             Object arrayList = linkedHashMap.get(packageFqName);
             if (arrayList == null) {
@@ -55,10 +54,10 @@ public final class FunctionTypeKindExtractor {
     }
 
     @Nullable
-    public final FunctionTypeKind getFunctionalClassKind(@NotNull FqName packageFqName, @NotNull String className) {
-        Intrinsics.checkNotNullParameter(packageFqName, "packageFqName");
-        Intrinsics.checkNotNullParameter(className, "className");
-        KindWithArity functionalClassKindWithArity = getFunctionalClassKindWithArity(packageFqName, className);
+    public final FunctionTypeKind getFunctionalClassKind(@NotNull FqName fqName, @NotNull String str) {
+        Intrinsics.checkNotNullParameter(fqName, "packageFqName");
+        Intrinsics.checkNotNullParameter(str, "className");
+        KindWithArity functionalClassKindWithArity = getFunctionalClassKindWithArity(fqName, str);
         if (functionalClassKindWithArity != null) {
             return functionalClassKindWithArity.getKind();
         }
@@ -66,16 +65,16 @@ public final class FunctionTypeKindExtractor {
     }
 
     @Nullable
-    public final KindWithArity getFunctionalClassKindWithArity(@NotNull FqName packageFqName, @NotNull String className) {
-        Intrinsics.checkNotNullParameter(packageFqName, "packageFqName");
-        Intrinsics.checkNotNullParameter(className, "className");
-        List<FunctionTypeKind> list = (List) this.knownKindsByPackageFqName.get(packageFqName);
+    public final KindWithArity getFunctionalClassKindWithArity(@NotNull FqName fqName, @NotNull String str) {
+        Intrinsics.checkNotNullParameter(fqName, "packageFqName");
+        Intrinsics.checkNotNullParameter(str, "className");
+        List<FunctionTypeKind> list = (List) this.knownKindsByPackageFqName.get(fqName);
         if (list == null) {
             return null;
         }
         for (FunctionTypeKind functionTypeKind : list) {
-            if (StringsKt.startsWith$default(className, functionTypeKind.getClassNamePrefix(), false, 2, (Object) null)) {
-                String strSubstring = className.substring(functionTypeKind.getClassNamePrefix().length());
+            if (StringsKt.startsWith$default(str, functionTypeKind.getClassNamePrefix(), false, 2, (Object) null)) {
+                String strSubstring = str.substring(functionTypeKind.getClassNamePrefix().length());
                 Intrinsics.checkNotNullExpressionValue(strSubstring, "substring(...)");
                 Integer num = toInt(strSubstring);
                 if (num != null) {
@@ -116,12 +115,12 @@ public final class FunctionTypeKindExtractor {
 
         @NotNull
         public String toString() {
-            return "KindWithArity(kind=" + this.kind + ", arity=" + this.arity + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "KindWithArity(kind=" + this.kind + ", arity=" + this.arity + ')';
         }
 
-        public KindWithArity(@NotNull FunctionTypeKind kind, int i) {
-            Intrinsics.checkNotNullParameter(kind, "kind");
-            this.kind = kind;
+        public KindWithArity(@NotNull FunctionTypeKind functionTypeKind, int i) {
+            Intrinsics.checkNotNullParameter(functionTypeKind, "kind");
+            this.kind = functionTypeKind;
             this.arity = i;
         }
 

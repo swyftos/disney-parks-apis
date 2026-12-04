@@ -6,7 +6,7 @@ import org.junit.runner.Runner;
 import org.junit.runners.model.InitializationError;
 import org.junit.runners.model.RunnerBuilder;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class AnnotatedBuilder extends RunnerBuilder {
     private final RunnerBuilder suiteBuilder;
 
@@ -40,11 +40,11 @@ public class AnnotatedBuilder extends RunnerBuilder {
             try {
                 return cls.getConstructor(Class.class).newInstance(cls2);
             } catch (NoSuchMethodException unused) {
-                return cls.getConstructor(Class.class, RunnerBuilder.class).newInstance(cls2, this.suiteBuilder);
+                String simpleName = cls.getSimpleName();
+                throw new InitializationError(String.format("Custom runner class %s should have a public constructor with signature %s(Class testClass)", simpleName, simpleName));
             }
         } catch (NoSuchMethodException unused2) {
-            String simpleName = cls.getSimpleName();
-            throw new InitializationError(String.format("Custom runner class %s should have a public constructor with signature %s(Class testClass)", simpleName, simpleName));
+            return cls.getConstructor(Class.class, RunnerBuilder.class).newInstance(cls2, this.suiteBuilder);
         }
     }
 }

@@ -18,9 +18,8 @@ import com.airbnb.lottie.animation.keyframe.DropShadowKeyframeAnimation;
 import com.airbnb.lottie.animation.keyframe.ValueCallbackKeyframeAnimation;
 import com.airbnb.lottie.utils.Utils;
 import com.airbnb.lottie.value.LottieValueCallback;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ImageLayer extends BaseLayer {
     private BaseKeyframeAnimation colorFilterAnimation;
     private DropShadowKeyframeAnimation dropShadowAnimation;
@@ -74,7 +73,7 @@ public class ImageLayer extends BaseLayer {
         super.getBounds(rectF, matrix, z);
         if (this.lottieImageAsset != null) {
             float fDpScale = Utils.dpScale();
-            rectF.set(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, this.lottieImageAsset.getWidth() * fDpScale, this.lottieImageAsset.getHeight() * fDpScale);
+            rectF.set(0.0f, 0.0f, this.lottieImageAsset.getWidth() * fDpScale, this.lottieImageAsset.getHeight() * fDpScale);
             this.boundsMatrix.mapRect(rectF);
         }
     }

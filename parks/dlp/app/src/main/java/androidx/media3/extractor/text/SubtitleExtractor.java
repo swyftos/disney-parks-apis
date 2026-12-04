@@ -1,6 +1,6 @@
 package androidx.media3.extractor.text;
 
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.Format;
 import androidx.media3.common.MimeTypes;
 import androidx.media3.common.ParserException;
@@ -22,7 +22,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public class SubtitleExtractor implements Extractor {
     private int bytesRead;
@@ -35,7 +35,7 @@ public class SubtitleExtractor implements Extractor {
     private final List samples = new ArrayList();
     private int state = 0;
     private long[] timestamps = Util.EMPTY_LONG_ARRAY;
-    private long seekTimeUs = C0740C.TIME_UNSET;
+    private long seekTimeUs = C.TIME_UNSET;
 
     @Override // androidx.media3.extractor.Extractor
     public boolean sniff(ExtractorInput extractorInput) throws IOException {
@@ -54,7 +54,7 @@ public class SubtitleExtractor implements Extractor {
         this.trackOutput = trackOutputTrack;
         trackOutputTrack.format(this.format);
         extractorOutput.endTracks();
-        extractorOutput.seekMap(new IndexSeekMap(new long[]{0}, new long[]{0}, C0740C.TIME_UNSET));
+        extractorOutput.seekMap(new IndexSeekMap(new long[]{0}, new long[]{0}, C.TIME_UNSET));
         this.state = 1;
     }
 
@@ -126,7 +126,7 @@ public class SubtitleExtractor implements Extractor {
         SubtitleParser.OutputOptions outputOptionsAllCues;
         try {
             long j = this.seekTimeUs;
-            if (j != C0740C.TIME_UNSET) {
+            if (j != C.TIME_UNSET) {
                 outputOptionsAllCues = SubtitleParser.OutputOptions.cuesAfterThenRemainingCuesBefore(j);
             } else {
                 outputOptionsAllCues = SubtitleParser.OutputOptions.allCues();
@@ -153,14 +153,14 @@ public class SubtitleExtractor implements Extractor {
         Sample sample = new Sample(cuesWithTiming.startTimeUs, this.cueEncoder.encode(cuesWithTiming.cues, cuesWithTiming.durationUs));
         this.samples.add(sample);
         long j = this.seekTimeUs;
-        if (j == C0740C.TIME_UNSET || cuesWithTiming.startTimeUs >= j) {
+        if (j == C.TIME_UNSET || cuesWithTiming.startTimeUs >= j) {
             writeToOutput(sample);
         }
     }
 
     private void writeToOutput() {
         long j = this.seekTimeUs;
-        for (int iBinarySearchFloor = j == C0740C.TIME_UNSET ? 0 : Util.binarySearchFloor(this.timestamps, j, true, true); iBinarySearchFloor < this.samples.size(); iBinarySearchFloor++) {
+        for (int iBinarySearchFloor = j == C.TIME_UNSET ? 0 : Util.binarySearchFloor(this.timestamps, j, true, true); iBinarySearchFloor < this.samples.size(); iBinarySearchFloor++) {
             writeToOutput((Sample) this.samples.get(iBinarySearchFloor));
         }
     }

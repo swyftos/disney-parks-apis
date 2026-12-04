@@ -1,14 +1,12 @@
 package org.apache.commons.codec.digest;
 
-import androidx.core.view.ViewCompat;
-import com.google.common.base.Ascii;
 import java.security.SecureRandom;
 import java.util.Random;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 abstract class B64 {
     static void b64from24bit(byte b, byte b2, byte b3, int i, StringBuilder sb) {
-        int i2 = ((b << Ascii.DLE) & ViewCompat.MEASURED_SIZE_MASK) | ((b2 << 8) & 65535) | (b3 & 255);
+        int i2 = ((b << 16) & 16777215) | ((b2 << 8) & 65535) | (b3 & 255);
         while (true) {
             int i3 = i - 1;
             if (i <= 0) {

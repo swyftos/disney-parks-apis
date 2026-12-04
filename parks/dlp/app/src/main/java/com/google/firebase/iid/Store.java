@@ -6,7 +6,6 @@ import android.text.TextUtils;
 import android.util.Log;
 import androidx.collection.ArrayMap;
 import androidx.core.content.ContextCompat;
-import gherkin.GherkinLanguageConstants;
 import java.io.File;
 import java.io.IOException;
 import java.util.Map;
@@ -14,7 +13,7 @@ import java.util.concurrent.TimeUnit;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class Store {
     final Context context;
     final SharedPreferences store;
@@ -116,7 +115,7 @@ class Store {
         sb.append(str);
         sb.append("|T|");
         sb.append(str2);
-        sb.append(GherkinLanguageConstants.TABLE_CELL_SEPARATOR);
+        sb.append("|");
         sb.append(str3);
         return sb.toString();
     }

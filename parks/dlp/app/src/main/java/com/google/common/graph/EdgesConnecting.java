@@ -7,7 +7,7 @@ import com.google.common.collect.UnmodifiableIterator;
 import java.util.AbstractSet;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class EdgesConnecting extends AbstractSet {
     private final Map nodeToOutEdge;
     private final Object targetNode;
@@ -21,7 +21,7 @@ final class EdgesConnecting extends AbstractSet {
     public UnmodifiableIterator iterator() {
         Object connectingEdge = getConnectingEdge();
         if (connectingEdge == null) {
-            return ImmutableSet.m1563of().iterator();
+            return ImmutableSet.of().iterator();
         }
         return Iterators.singletonIterator(connectingEdge);
     }

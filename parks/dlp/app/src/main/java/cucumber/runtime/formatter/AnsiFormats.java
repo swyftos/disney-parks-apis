@@ -1,11 +1,10 @@
 package cucumber.runtime.formatter;
 
-import com.tagcommander.lib.p193serverside.ETCPurchaseStatus;
 import cucumber.api.formatter.AnsiEscapes;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class AnsiFormats implements Formats {
     private static final Map formats = new HashMap() { // from class: cucumber.runtime.formatter.AnsiFormats.1
         {
@@ -13,7 +12,7 @@ final class AnsiFormats implements Formats {
             put("undefined_arg", new ColorFormat(AnsiEscapes.YELLOW, AnsiEscapes.INTENSITY_BOLD));
             put("unused", new ColorFormat(AnsiEscapes.YELLOW));
             put("unused_arg", new ColorFormat(AnsiEscapes.YELLOW, AnsiEscapes.INTENSITY_BOLD));
-            put(ETCPurchaseStatus.PENDING, new ColorFormat(AnsiEscapes.YELLOW));
+            put("pending", new ColorFormat(AnsiEscapes.YELLOW));
             put("pending_arg", new ColorFormat(AnsiEscapes.YELLOW, AnsiEscapes.INTENSITY_BOLD));
             put("executing", new ColorFormat(AnsiEscapes.GREY));
             put("executing_arg", new ColorFormat(AnsiEscapes.GREY, AnsiEscapes.INTENSITY_BOLD));
@@ -65,8 +64,7 @@ final class AnsiFormats implements Formats {
     }
 
     @Override // cucumber.runtime.formatter.Formats
-    /* JADX INFO: renamed from: up */
-    public String mo1798up(int i) {
-        return AnsiEscapes.m1797up(i).toString();
+    public String up(int i) {
+        return AnsiEscapes.up(i).toString();
     }
 }

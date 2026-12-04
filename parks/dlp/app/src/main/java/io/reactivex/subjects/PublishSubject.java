@@ -1,6 +1,6 @@
 package io.reactivex.subjects;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import io.reactivex.Observer;
 import io.reactivex.annotations.CheckReturnValue;
 import io.reactivex.annotations.NonNull;
@@ -11,7 +11,7 @@ import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class PublishSubject<T> extends Subject<T> {
     Throwable error;
     final AtomicReference subscribers = new AtomicReference(EMPTY);
@@ -57,7 +57,7 @@ public final class PublishSubject<T> extends Subject<T> {
             publishDisposableArr2 = new PublishDisposable[length + 1];
             System.arraycopy(publishDisposableArr, 0, publishDisposableArr2, 0, length);
             publishDisposableArr2[length] = publishDisposable;
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.subscribers, publishDisposableArr, publishDisposableArr2));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.subscribers, publishDisposableArr, publishDisposableArr2));
         return true;
     }
 
@@ -92,7 +92,7 @@ public final class PublishSubject<T> extends Subject<T> {
                 System.arraycopy(publishDisposableArr, i + 1, publishDisposableArr3, i, (length - i) - 1);
                 publishDisposableArr2 = publishDisposableArr3;
             }
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.subscribers, publishDisposableArr, publishDisposableArr2));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.subscribers, publishDisposableArr, publishDisposableArr2));
     }
 
     @Override // io.reactivex.Observer

@@ -11,9 +11,8 @@ import android.view.animation.AccelerateInterpolator;
 import android.view.animation.DecelerateInterpolator;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class Explode extends Visibility {
     private int[] mTempLoc;
     private static final TimeInterpolator sDecelerate = new DecelerateInterpolator();
@@ -117,7 +116,7 @@ public class Explode extends Visibility {
         }
         float fCenterX = rect.centerX() - width;
         float fCenterY = rect.centerY() - iCenterY;
-        if (fCenterX == BitmapDescriptorFactory.HUE_RED && fCenterY == BitmapDescriptorFactory.HUE_RED) {
+        if (fCenterX == 0.0f && fCenterY == 0.0f) {
             fCenterX = ((float) (Math.random() * 2.0d)) - 1.0f;
             fCenterY = ((float) (Math.random() * 2.0d)) - 1.0f;
         }

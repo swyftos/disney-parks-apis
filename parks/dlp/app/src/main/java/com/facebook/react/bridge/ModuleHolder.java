@@ -8,12 +8,13 @@ import com.facebook.debug.tags.ReactDebugOverlayTags;
 import com.facebook.infer.annotation.Assertions;
 import com.facebook.proguard.annotations.DoNotStrip;
 import com.facebook.react.common.ReactConstants;
+import com.facebook.react.devsupport.StackTraceHelper;
 import com.facebook.react.module.model.ReactModuleInfo;
 import com.facebook.systrace.SystraceMessage;
 import java.util.concurrent.atomic.AtomicInteger;
 import javax.inject.Provider;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @DoNotStrip
 public class ModuleHolder {
     private static final AtomicInteger sInstanceKeyCounter = new AtomicInteger(1);
@@ -158,10 +159,10 @@ public class ModuleHolder {
         boolean z = false;
         SoftAssertions.assertCondition(this.mModule == null, "Creating an already created module.");
         ReactMarker.logMarker(ReactMarkerConstants.CREATE_MODULE_START, this.mName, this.mInstanceKey);
-        SystraceMessage.beginSection(0L, "ModuleHolder.createModule").arg("name", this.mName).flush();
+        SystraceMessage.beginSection(0L, "ModuleHolder.createModule").arg(StackTraceHelper.NAME_KEY, this.mName).flush();
         PrinterHolder.getPrinter().logMessage(ReactDebugOverlayTags.NATIVE_MODULE, "NativeModule init: %s", this.mName);
         try {
-            NativeModule nativeModule = (NativeModule) ((Provider) Assertions.assertNotNull(this.mProvider)).get2();
+            NativeModule nativeModule = (NativeModule) ((Provider) Assertions.assertNotNull(this.mProvider)).get();
             this.mProvider = null;
             synchronized (this) {
                 try {
@@ -181,7 +182,7 @@ public class ModuleHolder {
             return nativeModule;
         } catch (Throwable th2) {
             try {
-                FLog.m1294e(ReactConstants.TAG, th2, "Failed to create NativeModule '%s'", this.mName);
+                FLog.e(ReactConstants.TAG, th2, "Failed to create NativeModule '%s'", this.mName);
                 throw th2;
             } catch (Throwable th3) {
                 ReactMarker.logMarker(ReactMarkerConstants.CREATE_MODULE_END, this.mName, this.mInstanceKey);
@@ -193,7 +194,7 @@ public class ModuleHolder {
 
     private void doInitialize(NativeModule nativeModule) {
         boolean z;
-        SystraceMessage.beginSection(0L, "ModuleHolder.initialize").arg("name", this.mName).flush();
+        SystraceMessage.beginSection(0L, "ModuleHolder.initialize").arg(StackTraceHelper.NAME_KEY, this.mName).flush();
         ReactMarker.logMarker(ReactMarkerConstants.INITIALIZE_MODULE_START, this.mName, this.mInstanceKey);
         try {
             synchronized (this) {

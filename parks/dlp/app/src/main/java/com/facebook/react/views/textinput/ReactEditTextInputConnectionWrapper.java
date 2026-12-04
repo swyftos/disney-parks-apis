@@ -7,7 +7,7 @@ import androidx.annotation.Nullable;
 import com.facebook.react.bridge.ReactContext;
 import com.facebook.react.uimanager.events.EventDispatcher;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 class ReactEditTextInputConnectionWrapper extends InputConnectionWrapper {
     public static final String BACKSPACE_KEY_VALUE = "Backspace";
     public static final String ENTER_KEY_VALUE = "Enter";
@@ -103,7 +103,7 @@ class ReactEditTextInputConnectionWrapper extends InputConnectionWrapper {
     }
 
     private void dispatchKeyEvent(String str) {
-        if (str.equals("\n")) {
+        if (str.equals(NEWLINE_RAW_VALUE)) {
             str = ENTER_KEY_VALUE;
         }
         this.mEventDispatcher.dispatchEvent(new ReactTextInputKeyPressEvent(this.mEditText.getId(), str));

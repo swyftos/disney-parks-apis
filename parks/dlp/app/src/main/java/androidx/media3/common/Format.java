@@ -18,16 +18,14 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collection;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class Format {
 
     @UnstableApi
@@ -83,9 +81,8 @@ public final class Format {
     private int hashCode;
     public final int height;
 
-    /* JADX INFO: renamed from: id */
     @Nullable
-    public final String f102id;
+    public final String id;
 
     @UnstableApi
     public final List<byte[]> initializationData;
@@ -203,9 +200,7 @@ public final class Format {
         private int encoderPadding;
         private float frameRate;
         private int height;
-
-        /* JADX INFO: renamed from: id */
-        private String f103id;
+        private String id;
         private List initializationData;
         private String label;
         private List labels;
@@ -229,7 +224,7 @@ public final class Format {
         private int width;
 
         public Builder() {
-            this.labels = ImmutableList.m1516of();
+            this.labels = ImmutableList.of();
             this.averageBitrate = -1;
             this.peakBitrate = -1;
             this.maxInputSize = -1;
@@ -251,7 +246,7 @@ public final class Format {
         }
 
         private Builder(Format format) {
-            this.f103id = format.f102id;
+            this.id = format.id;
             this.label = format.label;
             this.labels = format.labels;
             this.language = format.language;
@@ -291,13 +286,13 @@ public final class Format {
 
         @CanIgnoreReturnValue
         public Builder setId(@Nullable String str) {
-            this.f103id = str;
+            this.id = str;
             return this;
         }
 
         @CanIgnoreReturnValue
         public Builder setId(int i) {
-            this.f103id = Integer.toString(i);
+            this.id = Integer.toString(i);
             return this;
         }
 
@@ -309,7 +304,7 @@ public final class Format {
 
         @CanIgnoreReturnValue
         public Builder setLabels(List<Label> list) {
-            this.labels = ImmutableList.copyOf((Collection) list);
+            this.labels = ImmutableList.copyOf(list);
             return this;
         }
 
@@ -530,7 +525,7 @@ public final class Format {
     }
 
     private Format(Builder builder) {
-        this.f102id = builder.f103id;
+        this.id = builder.id;
         String strNormalizeLanguageCode = Util.normalizeLanguageCode(builder.language);
         this.language = strNormalizeLanguageCode;
         if (!builder.labels.isEmpty() || builder.label == null) {
@@ -543,7 +538,7 @@ public final class Format {
                 this.label = builder.label;
             }
         } else {
-            this.labels = ImmutableList.m1517of(new Label(strNormalizeLanguageCode, builder.label));
+            this.labels = ImmutableList.of(new Label(strNormalizeLanguageCode, builder.label));
             this.label = builder.label;
         }
         this.selectionFlags = builder.selectionFlags;
@@ -601,7 +596,7 @@ public final class Format {
             return this;
         }
         int trackType = MimeTypes.getTrackType(this.sampleMimeType);
-        String str2 = format.f102id;
+        String str2 = format.id;
         int i = format.tileCountHorizontal;
         int i2 = format.tileCountVertical;
         String str3 = format.label;
@@ -657,12 +652,12 @@ public final class Format {
     }
 
     public String toString() {
-        return "Format(" + this.f102id + ", " + this.label + ", " + this.containerMimeType + ", " + this.sampleMimeType + ", " + this.codecs + ", " + this.bitrate + ", " + this.language + ", [" + this.width + ", " + this.height + ", " + this.frameRate + ", " + this.colorInfo + "], [" + this.channelCount + ", " + this.sampleRate + "])";
+        return "Format(" + this.id + ", " + this.label + ", " + this.containerMimeType + ", " + this.sampleMimeType + ", " + this.codecs + ", " + this.bitrate + ", " + this.language + ", [" + this.width + ", " + this.height + ", " + this.frameRate + ", " + this.colorInfo + "], [" + this.channelCount + ", " + this.sampleRate + "])";
     }
 
     public int hashCode() {
         if (this.hashCode == 0) {
-            String str = this.f102id;
+            String str = this.id;
             int iHashCode = (527 + (str == null ? 0 : str.hashCode())) * 31;
             String str2 = this.label;
             int iHashCode2 = (((iHashCode + (str2 == null ? 0 : str2.hashCode())) * 31) + this.labels.hashCode()) * 31;
@@ -693,7 +688,7 @@ public final class Format {
         Format format = (Format) obj;
         int i2 = this.hashCode;
         if (i2 == 0 || (i = format.hashCode) == 0 || i2 == i) {
-            return this.selectionFlags == format.selectionFlags && this.roleFlags == format.roleFlags && this.averageBitrate == format.averageBitrate && this.peakBitrate == format.peakBitrate && this.maxInputSize == format.maxInputSize && this.subsampleOffsetUs == format.subsampleOffsetUs && this.width == format.width && this.height == format.height && this.rotationDegrees == format.rotationDegrees && this.stereoMode == format.stereoMode && this.channelCount == format.channelCount && this.sampleRate == format.sampleRate && this.pcmEncoding == format.pcmEncoding && this.encoderDelay == format.encoderDelay && this.encoderPadding == format.encoderPadding && this.accessibilityChannel == format.accessibilityChannel && this.tileCountHorizontal == format.tileCountHorizontal && this.tileCountVertical == format.tileCountVertical && this.cryptoType == format.cryptoType && Float.compare(this.frameRate, format.frameRate) == 0 && Float.compare(this.pixelWidthHeightRatio, format.pixelWidthHeightRatio) == 0 && Objects.equals(this.f102id, format.f102id) && Objects.equals(this.label, format.label) && this.labels.equals(format.labels) && Objects.equals(this.codecs, format.codecs) && Objects.equals(this.containerMimeType, format.containerMimeType) && Objects.equals(this.sampleMimeType, format.sampleMimeType) && Objects.equals(this.language, format.language) && Arrays.equals(this.projectionData, format.projectionData) && Objects.equals(this.metadata, format.metadata) && Objects.equals(this.colorInfo, format.colorInfo) && Objects.equals(this.drmInitData, format.drmInitData) && initializationDataEquals(format) && Objects.equals(this.customData, format.customData);
+            return this.selectionFlags == format.selectionFlags && this.roleFlags == format.roleFlags && this.averageBitrate == format.averageBitrate && this.peakBitrate == format.peakBitrate && this.maxInputSize == format.maxInputSize && this.subsampleOffsetUs == format.subsampleOffsetUs && this.width == format.width && this.height == format.height && this.rotationDegrees == format.rotationDegrees && this.stereoMode == format.stereoMode && this.channelCount == format.channelCount && this.sampleRate == format.sampleRate && this.pcmEncoding == format.pcmEncoding && this.encoderDelay == format.encoderDelay && this.encoderPadding == format.encoderPadding && this.accessibilityChannel == format.accessibilityChannel && this.tileCountHorizontal == format.tileCountHorizontal && this.tileCountVertical == format.tileCountVertical && this.cryptoType == format.cryptoType && Float.compare(this.frameRate, format.frameRate) == 0 && Float.compare(this.pixelWidthHeightRatio, format.pixelWidthHeightRatio) == 0 && Objects.equals(this.id, format.id) && Objects.equals(this.label, format.label) && this.labels.equals(format.labels) && Objects.equals(this.codecs, format.codecs) && Objects.equals(this.containerMimeType, format.containerMimeType) && Objects.equals(this.sampleMimeType, format.sampleMimeType) && Objects.equals(this.language, format.language) && Arrays.equals(this.projectionData, format.projectionData) && Objects.equals(this.metadata, format.metadata) && Objects.equals(this.colorInfo, format.colorInfo) && Objects.equals(this.drmInitData, format.drmInitData) && initializationDataEquals(format) && Objects.equals(this.customData, format.customData);
         }
         return false;
     }
@@ -718,7 +713,7 @@ public final class Format {
         }
         StringBuilder sb = new StringBuilder();
         sb.append("id=");
-        sb.append(format.f102id);
+        sb.append(format.id);
         sb.append(", mimeType=");
         sb.append(format.sampleMimeType);
         if (format.containerMimeType != null) {
@@ -742,15 +737,15 @@ public final class Format {
                     break;
                 }
                 UUID uuid = drmInitData.get(i).uuid;
-                if (uuid.equals(C0740C.COMMON_PSSH_UUID)) {
-                    linkedHashSet.add(C0740C.CENC_TYPE_cenc);
-                } else if (uuid.equals(C0740C.CLEARKEY_UUID)) {
+                if (uuid.equals(C.COMMON_PSSH_UUID)) {
+                    linkedHashSet.add(C.CENC_TYPE_cenc);
+                } else if (uuid.equals(C.CLEARKEY_UUID)) {
                     linkedHashSet.add("clearkey");
-                } else if (uuid.equals(C0740C.PLAYREADY_UUID)) {
+                } else if (uuid.equals(C.PLAYREADY_UUID)) {
                     linkedHashSet.add("playready");
-                } else if (uuid.equals(C0740C.WIDEVINE_UUID)) {
+                } else if (uuid.equals(C.WIDEVINE_UUID)) {
                     linkedHashSet.add("widevine");
-                } else if (uuid.equals(C0740C.UUID_NIL)) {
+                } else if (uuid.equals(C.UUID_NIL)) {
                     linkedHashSet.add("universal");
                 } else {
                     linkedHashSet.add("unknown (" + uuid + ")");
@@ -758,8 +753,8 @@ public final class Format {
                 i++;
             }
             sb.append(", drm=[");
-            Joiner.m1488on(',').appendTo(sb, (Iterable<? extends Object>) linkedHashSet);
-            sb.append(AbstractJsonLexerKt.END_LIST);
+            Joiner.on(',').appendTo(sb, linkedHashSet);
+            sb.append(']');
         }
         if (format.width != -1 && format.height != -1) {
             sb.append(", res=");
@@ -790,17 +785,17 @@ public final class Format {
         }
         if (!format.labels.isEmpty()) {
             sb.append(", labels=[");
-            Joiner.m1488on(',').appendTo(sb, (Iterable<? extends Object>) format.labels);
+            Joiner.on(',').appendTo(sb, format.labels);
             sb.append("]");
         }
         if (format.selectionFlags != 0) {
             sb.append(", selectionFlags=[");
-            Joiner.m1488on(',').appendTo(sb, (Iterable<? extends Object>) Util.getSelectionFlagStrings(format.selectionFlags));
+            Joiner.on(',').appendTo(sb, Util.getSelectionFlagStrings(format.selectionFlags));
             sb.append("]");
         }
         if (format.roleFlags != 0) {
             sb.append(", roleFlags=[");
-            Joiner.m1488on(',').appendTo(sb, (Iterable<? extends Object>) Util.getRoleFlagStrings(format.roleFlags));
+            Joiner.on(',').appendTo(sb, Util.getRoleFlagStrings(format.roleFlags));
             sb.append("]");
         }
         if (format.customData != null) {
@@ -819,10 +814,9 @@ public final class Format {
     @UnstableApi
     public Bundle toBundle(boolean z) {
         Bundle bundle = new Bundle();
-        bundle.putString(FIELD_ID, this.f102id);
+        bundle.putString(FIELD_ID, this.id);
         bundle.putString(FIELD_LABEL, this.label);
         bundle.putParcelableArrayList(FIELD_LABELS, BundleCollectionUtil.toBundleArrayList(this.labels, new Function() { // from class: androidx.media3.common.Format$$ExternalSyntheticLambda1
-            @Override // com.google.common.base.Function
             public final Object apply(Object obj) {
                 return ((Label) obj).toBundle();
             }
@@ -874,13 +868,12 @@ public final class Format {
         BundleCollectionUtil.ensureClassLoader(bundle);
         String string = bundle.getString(FIELD_ID);
         Format format = DEFAULT;
-        builder.setId((String) defaultIfNull(string, format.f102id)).setLabel((String) defaultIfNull(bundle.getString(FIELD_LABEL), format.label));
+        builder.setId((String) defaultIfNull(string, format.id)).setLabel((String) defaultIfNull(bundle.getString(FIELD_LABEL), format.label));
         ArrayList parcelableArrayList = bundle.getParcelableArrayList(FIELD_LABELS);
         if (parcelableArrayList == null) {
-            immutableListFromBundleList = ImmutableList.m1516of();
+            immutableListFromBundleList = ImmutableList.of();
         } else {
             immutableListFromBundleList = BundleCollectionUtil.fromBundleList(new Function() { // from class: androidx.media3.common.Format$$ExternalSyntheticLambda0
-                @Override // com.google.common.base.Function
                 public final Object apply(Object obj) {
                     return Label.fromBundle((Bundle) obj);
                 }

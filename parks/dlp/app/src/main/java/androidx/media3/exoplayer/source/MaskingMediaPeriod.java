@@ -1,6 +1,6 @@
 package androidx.media3.exoplayer.source;
 
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
@@ -10,19 +10,17 @@ import androidx.media3.exoplayer.trackselection.ExoTrackSelection;
 import androidx.media3.exoplayer.upstream.Allocator;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class MaskingMediaPeriod implements MediaPeriod, MediaPeriod.Callback {
     private final Allocator allocator;
     private MediaPeriod.Callback callback;
-
-    /* JADX INFO: renamed from: id */
-    public final MediaSource.MediaPeriodId f120id;
+    public final MediaSource.MediaPeriodId id;
     private PrepareListener listener;
     private MediaPeriod mediaPeriod;
     private MediaSource mediaSource;
     private boolean notifiedPrepareError;
-    private long preparePositionOverrideUs = C0740C.TIME_UNSET;
+    private long preparePositionOverrideUs = C.TIME_UNSET;
     private final long preparePositionUs;
 
     public interface PrepareListener {
@@ -32,7 +30,7 @@ public final class MaskingMediaPeriod implements MediaPeriod, MediaPeriod.Callba
     }
 
     public MaskingMediaPeriod(MediaSource.MediaPeriodId mediaPeriodId, Allocator allocator, long j) {
-        this.f120id = mediaPeriodId;
+        this.id = mediaPeriodId;
         this.allocator = allocator;
         this.preparePositionUs = j;
     }
@@ -103,7 +101,7 @@ public final class MaskingMediaPeriod implements MediaPeriod, MediaPeriod.Callba
                 return;
             }
             this.notifiedPrepareError = true;
-            prepareListener.onPrepareError(this.f120id, e);
+            prepareListener.onPrepareError(this.id, e);
         }
     }
 
@@ -115,8 +113,8 @@ public final class MaskingMediaPeriod implements MediaPeriod, MediaPeriod.Callba
     @Override // androidx.media3.exoplayer.source.MediaPeriod
     public long selectTracks(ExoTrackSelection[] exoTrackSelectionArr, boolean[] zArr, SampleStream[] sampleStreamArr, boolean[] zArr2, long j) {
         long j2 = this.preparePositionOverrideUs;
-        long j3 = (j2 == C0740C.TIME_UNSET || j != this.preparePositionUs) ? j : j2;
-        this.preparePositionOverrideUs = C0740C.TIME_UNSET;
+        long j3 = (j2 == C.TIME_UNSET || j != this.preparePositionUs) ? j : j2;
+        this.preparePositionOverrideUs = C.TIME_UNSET;
         return ((MediaPeriod) Util.castNonNull(this.mediaPeriod)).selectTracks(exoTrackSelectionArr, zArr, sampleStreamArr, zArr2, j3);
     }
 
@@ -177,12 +175,12 @@ public final class MaskingMediaPeriod implements MediaPeriod, MediaPeriod.Callba
         ((MediaPeriod.Callback) Util.castNonNull(this.callback)).onPrepared(this);
         PrepareListener prepareListener = this.listener;
         if (prepareListener != null) {
-            prepareListener.onPrepareComplete(this.f120id);
+            prepareListener.onPrepareComplete(this.id);
         }
     }
 
     private long getPreparePositionWithOverride(long j) {
         long j2 = this.preparePositionOverrideUs;
-        return j2 != C0740C.TIME_UNSET ? j2 : j;
+        return j2 != C.TIME_UNSET ? j2 : j;
     }
 }

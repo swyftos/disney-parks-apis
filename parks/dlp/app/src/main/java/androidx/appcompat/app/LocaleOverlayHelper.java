@@ -4,7 +4,7 @@ import androidx.core.os.LocaleListCompat;
 import java.util.LinkedHashSet;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 abstract class LocaleOverlayHelper {
     static LocaleListCompat combineLocalesIfOverlayExists(LocaleListCompat localeListCompat, LocaleListCompat localeListCompat2) {
         if (localeListCompat == null || localeListCompat.isEmpty()) {

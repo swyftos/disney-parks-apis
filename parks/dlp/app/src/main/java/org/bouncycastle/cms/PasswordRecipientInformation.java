@@ -6,10 +6,11 @@ import java.util.Map;
 import org.bouncycastle.asn1.ASN1Encodable;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.asn1.cms.PasswordRecipientInfo;
+import org.bouncycastle.asn1.eac.CertificateHolderAuthorization;
 import org.bouncycastle.asn1.x509.AlgorithmIdentifier;
 import org.bouncycastle.util.Integers;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class PasswordRecipientInformation extends RecipientInformation {
     static Map BLOCKSIZES;
     static Map KEYSIZES = new HashMap();
@@ -29,9 +30,9 @@ public class PasswordRecipientInformation extends RecipientInformation {
         Map map4 = BLOCKSIZES;
         ASN1ObjectIdentifier aSN1ObjectIdentifier4 = CMSAlgorithm.AES256_CBC;
         map4.put(aSN1ObjectIdentifier4, Integers.valueOf(16));
-        KEYSIZES.put(aSN1ObjectIdentifier, Integers.valueOf(192));
+        KEYSIZES.put(aSN1ObjectIdentifier, Integers.valueOf(CertificateHolderAuthorization.CVCA));
         KEYSIZES.put(aSN1ObjectIdentifier2, Integers.valueOf(128));
-        KEYSIZES.put(aSN1ObjectIdentifier3, Integers.valueOf(192));
+        KEYSIZES.put(aSN1ObjectIdentifier3, Integers.valueOf(CertificateHolderAuthorization.CVCA));
         KEYSIZES.put(aSN1ObjectIdentifier4, Integers.valueOf(256));
     }
 

@@ -12,10 +12,8 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.RandomAccess;
 import javax.annotation.CheckForNull;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-import okhttp3.HttpUrl;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @Immutable
 @GwtCompatible
 public final class ImmutableIntArray implements Serializable {
@@ -24,43 +22,35 @@ public final class ImmutableIntArray implements Serializable {
     private final int end;
     private final transient int start;
 
-    /* JADX INFO: renamed from: of */
-    public static ImmutableIntArray m1651of() {
+    public static ImmutableIntArray of() {
         return EMPTY;
     }
 
-    /* JADX INFO: renamed from: of */
-    public static ImmutableIntArray m1652of(int i) {
+    public static ImmutableIntArray of(int i) {
         return new ImmutableIntArray(new int[]{i});
     }
 
-    /* JADX INFO: renamed from: of */
-    public static ImmutableIntArray m1653of(int i, int i2) {
+    public static ImmutableIntArray of(int i, int i2) {
         return new ImmutableIntArray(new int[]{i, i2});
     }
 
-    /* JADX INFO: renamed from: of */
-    public static ImmutableIntArray m1654of(int i, int i2, int i3) {
+    public static ImmutableIntArray of(int i, int i2, int i3) {
         return new ImmutableIntArray(new int[]{i, i2, i3});
     }
 
-    /* JADX INFO: renamed from: of */
-    public static ImmutableIntArray m1655of(int i, int i2, int i3, int i4) {
+    public static ImmutableIntArray of(int i, int i2, int i3, int i4) {
         return new ImmutableIntArray(new int[]{i, i2, i3, i4});
     }
 
-    /* JADX INFO: renamed from: of */
-    public static ImmutableIntArray m1656of(int i, int i2, int i3, int i4, int i5) {
+    public static ImmutableIntArray of(int i, int i2, int i3, int i4, int i5) {
         return new ImmutableIntArray(new int[]{i, i2, i3, i4, i5});
     }
 
-    /* JADX INFO: renamed from: of */
-    public static ImmutableIntArray m1657of(int i, int i2, int i3, int i4, int i5, int i6) {
+    public static ImmutableIntArray of(int i, int i2, int i3, int i4, int i5, int i6) {
         return new ImmutableIntArray(new int[]{i, i2, i3, i4, i5, i6});
     }
 
-    /* JADX INFO: renamed from: of */
-    public static ImmutableIntArray m1658of(int i, int... iArr) {
+    public static ImmutableIntArray of(int i, int... iArr) {
         Preconditions.checkArgument(iArr.length <= 2147483646, "the total number of elements must fit in an int");
         int[] iArr2 = new int[iArr.length + 1];
         iArr2[0] = i;
@@ -355,10 +345,10 @@ public final class ImmutableIntArray implements Serializable {
 
     public String toString() {
         if (isEmpty()) {
-            return HttpUrl.PATH_SEGMENT_ENCODE_SET_URI;
+            return "[]";
         }
         StringBuilder sb = new StringBuilder(length() * 5);
-        sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+        sb.append('[');
         sb.append(this.array[this.start]);
         int i = this.start;
         while (true) {
@@ -367,7 +357,7 @@ public final class ImmutableIntArray implements Serializable {
                 sb.append(", ");
                 sb.append(this.array[i]);
             } else {
-                sb.append(AbstractJsonLexerKt.END_LIST);
+                sb.append(']');
                 return sb.toString();
             }
         }

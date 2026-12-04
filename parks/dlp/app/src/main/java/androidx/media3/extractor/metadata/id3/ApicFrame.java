@@ -8,7 +8,7 @@ import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class ApicFrame extends Id3Frame {
     public static final Parcelable.Creator<ApicFrame> CREATOR = new Parcelable.Creator() { // from class: androidx.media3.extractor.metadata.id3.ApicFrame.1
@@ -22,9 +22,7 @@ public final class ApicFrame extends Id3Frame {
             return new ApicFrame[i];
         }
     };
-
-    /* JADX INFO: renamed from: ID */
-    public static final String f126ID = "APIC";
+    public static final String ID = "APIC";
 
     @Nullable
     public final String description;
@@ -33,7 +31,7 @@ public final class ApicFrame extends Id3Frame {
     public final int pictureType;
 
     public ApicFrame(String str, @Nullable String str2, int i, byte[] bArr) {
-        super(f126ID);
+        super(ID);
         this.mimeType = str;
         this.description = str2;
         this.pictureType = i;
@@ -41,7 +39,7 @@ public final class ApicFrame extends Id3Frame {
     }
 
     ApicFrame(Parcel parcel) {
-        super(f126ID);
+        super(ID);
         this.mimeType = (String) Util.castNonNull(parcel.readString());
         this.description = parcel.readString();
         this.pictureType = parcel.readInt();
@@ -74,7 +72,7 @@ public final class ApicFrame extends Id3Frame {
 
     @Override // androidx.media3.extractor.metadata.id3.Id3Frame
     public String toString() {
-        return this.f131id + ": mimeType=" + this.mimeType + ", description=" + this.description;
+        return this.id + ": mimeType=" + this.mimeType + ", description=" + this.description;
     }
 
     @Override // android.os.Parcelable

@@ -14,7 +14,7 @@ import com.facebook.react.uimanager.events.TouchEvent;
 import com.facebook.react.uimanager.events.TouchEventCoalescingKeyHelper;
 import com.facebook.react.uimanager.events.TouchEventType;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class JSTouchDispatcher {
     private final ViewGroup mViewGroup;
@@ -49,7 +49,7 @@ public class JSTouchDispatcher {
         int action = motionEvent.getAction() & 255;
         if (action == 0) {
             if (this.mTargetTag != -1) {
-                FLog.m1291e(ReactConstants.TAG, "Got DOWN touch before receiving UP or CANCEL from last gesture");
+                FLog.e(ReactConstants.TAG, "Got DOWN touch before receiving UP or CANCEL from last gesture");
             }
             this.mChildIsHandlingNativeGesture = false;
             this.mGestureStartTime = motionEvent.getEventTime();
@@ -67,7 +67,7 @@ public class JSTouchDispatcher {
             return;
         }
         if (this.mTargetTag == -1) {
-            FLog.m1291e(ReactConstants.TAG, "Unexpected state: received touch event but didn't get starting ACTION_DOWN for this gesture before");
+            FLog.e(ReactConstants.TAG, "Unexpected state: received touch event but didn't get starting ACTION_DOWN for this gesture before");
             return;
         }
         if (action == 1) {
@@ -113,7 +113,7 @@ public class JSTouchDispatcher {
         }
         if (action == 3) {
             if (!this.mTouchEventCoalescingKeyHelper.hasCoalescingKey(motionEvent.getDownTime())) {
-                FLog.m1291e(ReactConstants.TAG, "Received an ACTION_CANCEL touch event for which we have no corresponding ACTION_DOWN");
+                FLog.e(ReactConstants.TAG, "Received an ACTION_CANCEL touch event for which we have no corresponding ACTION_DOWN");
             } else {
                 dispatchCancelEvent(motionEvent, eventDispatcher);
             }
@@ -122,7 +122,7 @@ public class JSTouchDispatcher {
             this.mGestureStartTime = Long.MIN_VALUE;
             return;
         }
-        FLog.m1331w(ReactConstants.TAG, "Warning : touch event was ignored. Action=" + action + " Target=" + this.mTargetTag);
+        FLog.w(ReactConstants.TAG, "Warning : touch event was ignored. Action=" + action + " Target=" + this.mTargetTag);
     }
 
     private void markActiveTouchForTag(int i, int i2, @Nullable ReactContext reactContext) {
@@ -147,7 +147,7 @@ public class JSTouchDispatcher {
 
     private void dispatchCancelEvent(MotionEvent motionEvent, EventDispatcher eventDispatcher) {
         if (this.mTargetTag == -1) {
-            FLog.m1331w(ReactConstants.TAG, "Can't cancel already finished gesture. Is a child View trying to start a gesture from an UP/CANCEL event?");
+            FLog.w(ReactConstants.TAG, "Can't cancel already finished gesture. Is a child View trying to start a gesture from an UP/CANCEL event?");
             return;
         }
         Assertions.assertCondition(!this.mChildIsHandlingNativeGesture, "Expected to not have already sent a cancel for this gesture");

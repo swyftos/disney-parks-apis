@@ -5,7 +5,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class ImmutableSet<E> extends HashSet<E> {
     private ImmutableSet(Set set) {
@@ -16,8 +16,7 @@ public class ImmutableSet<E> extends HashSet<E> {
         return new ImmutableSet<>(set);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableSet<E> m1269of(E... eArr) {
+    public static <E> ImmutableSet<E> of(E... eArr) {
         HashSet hashSet = new HashSet(eArr.length);
         Collections.addAll(hashSet, eArr);
         return new ImmutableSet<>(hashSet);

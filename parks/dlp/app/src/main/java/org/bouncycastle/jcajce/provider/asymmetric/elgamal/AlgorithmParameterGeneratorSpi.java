@@ -11,13 +11,11 @@ import org.bouncycastle.crypto.generators.ElGamalParametersGenerator;
 import org.bouncycastle.crypto.params.ElGamalParameters;
 import org.bouncycastle.jcajce.provider.asymmetric.util.BaseAlgorithmParameterGeneratorSpi;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class AlgorithmParameterGeneratorSpi extends BaseAlgorithmParameterGeneratorSpi {
     protected SecureRandom random;
     protected int strength = 1024;
-
-    /* JADX INFO: renamed from: l */
-    private int f4631l = 0;
+    private int l = 0;
 
     @Override // java.security.AlgorithmParameterGeneratorSpi
     protected AlgorithmParameters engineGenerateParameters() {
@@ -31,7 +29,7 @@ public class AlgorithmParameterGeneratorSpi extends BaseAlgorithmParameterGenera
         ElGamalParameters elGamalParametersGenerateParameters = elGamalParametersGenerator.generateParameters();
         try {
             AlgorithmParameters algorithmParametersCreateParametersInstance = createParametersInstance("ElGamal");
-            algorithmParametersCreateParametersInstance.init(new DHParameterSpec(elGamalParametersGenerateParameters.getP(), elGamalParametersGenerateParameters.getG(), this.f4631l));
+            algorithmParametersCreateParametersInstance.init(new DHParameterSpec(elGamalParametersGenerateParameters.getP(), elGamalParametersGenerateParameters.getG(), this.l));
             return algorithmParametersCreateParametersInstance;
         } catch (Exception e) {
             throw new RuntimeException(e.getMessage());
@@ -51,7 +49,7 @@ public class AlgorithmParameterGeneratorSpi extends BaseAlgorithmParameterGenera
         }
         DHGenParameterSpec dHGenParameterSpec = (DHGenParameterSpec) algorithmParameterSpec;
         this.strength = dHGenParameterSpec.getPrimeSize();
-        this.f4631l = dHGenParameterSpec.getExponentSize();
+        this.l = dHGenParameterSpec.getExponentSize();
         this.random = secureRandom;
     }
 }

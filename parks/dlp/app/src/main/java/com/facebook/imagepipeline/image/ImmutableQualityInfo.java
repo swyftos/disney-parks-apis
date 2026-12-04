@@ -3,10 +3,10 @@ package com.facebook.imagepipeline.image;
 import com.facebook.infer.annotation.Nullsafe;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class ImmutableQualityInfo implements QualityInfo {
-    public static final QualityInfo FULL_QUALITY = m1365of(Integer.MAX_VALUE, true, true);
+    public static final QualityInfo FULL_QUALITY = of(Integer.MAX_VALUE, true, true);
     boolean mIsOfFullQuality;
     boolean mIsOfGoodEnoughQuality;
     int mQuality;
@@ -47,8 +47,7 @@ public class ImmutableQualityInfo implements QualityInfo {
         return this.mQuality == immutableQualityInfo.mQuality && this.mIsOfGoodEnoughQuality == immutableQualityInfo.mIsOfGoodEnoughQuality && this.mIsOfFullQuality == immutableQualityInfo.mIsOfFullQuality;
     }
 
-    /* JADX INFO: renamed from: of */
-    public static QualityInfo m1365of(int i, boolean z, boolean z2) {
+    public static QualityInfo of(int i, boolean z, boolean z2) {
         return new ImmutableQualityInfo(i, z, z2);
     }
 }

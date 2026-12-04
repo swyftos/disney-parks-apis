@@ -1,6 +1,6 @@
 package com.amazonaws.util;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final class TimingInfoUnmodifiable extends TimingInfo {
     TimingInfoUnmodifiable(Long l, long j, Long l2) {
         super(l, j, l2);

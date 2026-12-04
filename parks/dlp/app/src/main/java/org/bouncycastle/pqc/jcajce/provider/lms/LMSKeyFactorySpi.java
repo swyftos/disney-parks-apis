@@ -1,6 +1,5 @@
 package org.bouncycastle.pqc.jcajce.provider.lms;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import java.io.IOException;
 import java.security.InvalidKeyException;
 import java.security.Key;
@@ -16,7 +15,7 @@ import org.bouncycastle.asn1.pkcs.PrivateKeyInfo;
 import org.bouncycastle.asn1.x509.SubjectPublicKeyInfo;
 import org.bouncycastle.jcajce.provider.util.AsymmetricKeyInfoConverter;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class LMSKeyFactorySpi extends KeyFactorySpi implements AsymmetricKeyInfoConverter {
     @Override // java.security.KeyFactorySpi
     public PrivateKey engineGeneratePrivate(KeySpec keySpec) throws InvalidKeySpecException {
@@ -27,7 +26,7 @@ public class LMSKeyFactorySpi extends KeyFactorySpi implements AsymmetricKeyInfo
                 throw new InvalidKeySpecException(e.toString(), e);
             }
         }
-        throw new InvalidKeySpecException("unsupported key specification: " + keySpec.getClass() + InstructionFileId.DOT);
+        throw new InvalidKeySpecException("unsupported key specification: " + keySpec.getClass() + ".");
     }
 
     @Override // java.security.KeyFactorySpi
@@ -39,7 +38,7 @@ public class LMSKeyFactorySpi extends KeyFactorySpi implements AsymmetricKeyInfo
                 throw new InvalidKeySpecException(e.toString(), e);
             }
         }
-        throw new InvalidKeySpecException("unknown key specification: " + keySpec + InstructionFileId.DOT);
+        throw new InvalidKeySpecException("unknown key specification: " + keySpec + ".");
     }
 
     @Override // java.security.KeyFactorySpi
@@ -50,13 +49,13 @@ public class LMSKeyFactorySpi extends KeyFactorySpi implements AsymmetricKeyInfo
             }
         } else {
             if (!(key instanceof BCLMSPublicKey)) {
-                throw new InvalidKeySpecException("unsupported key type: " + key.getClass() + InstructionFileId.DOT);
+                throw new InvalidKeySpecException("unsupported key type: " + key.getClass() + ".");
             }
             if (X509EncodedKeySpec.class.isAssignableFrom(cls)) {
                 return new X509EncodedKeySpec(key.getEncoded());
             }
         }
-        throw new InvalidKeySpecException("unknown key specification: " + cls + InstructionFileId.DOT);
+        throw new InvalidKeySpecException("unknown key specification: " + cls + ".");
     }
 
     @Override // java.security.KeyFactorySpi

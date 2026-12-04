@@ -2,12 +2,11 @@ package com.microsoft.appcenter.utils.crypto;
 
 import android.content.Context;
 import android.security.keystore.KeyGenParameterSpec;
-import com.amazonaws.services.p017s3.internal.crypto.JceEncryptionConstants;
 import java.security.KeyStore;
 import java.util.Calendar;
 import javax.crypto.spec.IvParameterSpec;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class CryptoAesHandler implements CryptoHandler {
     CryptoAesHandler() {
     }
@@ -21,7 +20,7 @@ class CryptoAesHandler implements CryptoHandler {
     public void generateKey(CryptoUtils.ICryptoFactory iCryptoFactory, String str, Context context) {
         Calendar calendar = Calendar.getInstance();
         calendar.add(1, 1);
-        CryptoUtils.IKeyGenerator keyGenerator = iCryptoFactory.getKeyGenerator(JceEncryptionConstants.SYMMETRIC_KEY_ALGORITHM, "AndroidKeyStore");
+        CryptoUtils.IKeyGenerator keyGenerator = iCryptoFactory.getKeyGenerator("AES", "AndroidKeyStore");
         keyGenerator.init(new KeyGenParameterSpec.Builder(str, 3).setBlockModes("CBC").setEncryptionPaddings("PKCS7Padding").setKeySize(256).setKeyValidityForOriginationEnd(calendar.getTime()).build());
         keyGenerator.generateKey();
     }

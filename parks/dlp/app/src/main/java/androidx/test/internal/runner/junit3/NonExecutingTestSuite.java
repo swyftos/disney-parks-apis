@@ -8,20 +8,21 @@ import org.junit.Ignore;
 import org.junit.runner.manipulation.Filter;
 import org.junit.runner.manipulation.NoTestsRemainException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @Ignore
 public class NonExecutingTestSuite extends DelegatingFilterableTestSuite {
-    @Override // androidx.test.internal.runner.junit3.DelegatingTestSuite, junit.framework.TestSuite
+    @Override // androidx.test.internal.runner.junit3.DelegatingTestSuite
     public /* bridge */ /* synthetic */ void addTest(Test test) {
         super.addTest(test);
     }
 
-    @Override // androidx.test.internal.runner.junit3.DelegatingTestSuite, junit.framework.TestSuite, junit.framework.Test
+    @Override // androidx.test.internal.runner.junit3.DelegatingTestSuite
     public /* bridge */ /* synthetic */ int countTestCases() {
         return super.countTestCases();
     }
 
-    @Override // androidx.test.internal.runner.junit3.DelegatingFilterableTestSuite, org.junit.runner.manipulation.Filterable
+    /* JADX INFO: Thrown type has an unknown type hierarchy: org.junit.runner.manipulation.NoTestsRemainException */
+    @Override // androidx.test.internal.runner.junit3.DelegatingFilterableTestSuite
     public /* bridge */ /* synthetic */ void filter(Filter filter) throws NoTestsRemainException {
         super.filter(filter);
     }
@@ -31,12 +32,12 @@ public class NonExecutingTestSuite extends DelegatingFilterableTestSuite {
         return super.getDelegateSuite();
     }
 
-    @Override // androidx.test.internal.runner.junit3.DelegatingTestSuite, junit.framework.TestSuite
+    @Override // androidx.test.internal.runner.junit3.DelegatingTestSuite
     public /* bridge */ /* synthetic */ String getName() {
         return super.getName();
     }
 
-    @Override // androidx.test.internal.runner.junit3.DelegatingTestSuite, junit.framework.TestSuite
+    @Override // androidx.test.internal.runner.junit3.DelegatingTestSuite
     public /* bridge */ /* synthetic */ void runTest(Test test, TestResult testResult) {
         super.runTest(test, testResult);
     }
@@ -46,27 +47,27 @@ public class NonExecutingTestSuite extends DelegatingFilterableTestSuite {
         super.setDelegateSuite(testSuite);
     }
 
-    @Override // androidx.test.internal.runner.junit3.DelegatingTestSuite, junit.framework.TestSuite
+    @Override // androidx.test.internal.runner.junit3.DelegatingTestSuite
     public /* bridge */ /* synthetic */ void setName(String str) {
         super.setName(str);
     }
 
-    @Override // androidx.test.internal.runner.junit3.DelegatingTestSuite, junit.framework.TestSuite
+    @Override // androidx.test.internal.runner.junit3.DelegatingTestSuite
     public /* bridge */ /* synthetic */ Test testAt(int i) {
         return super.testAt(i);
     }
 
-    @Override // androidx.test.internal.runner.junit3.DelegatingTestSuite, junit.framework.TestSuite
+    @Override // androidx.test.internal.runner.junit3.DelegatingTestSuite
     public /* bridge */ /* synthetic */ int testCount() {
         return super.testCount();
     }
 
-    @Override // androidx.test.internal.runner.junit3.DelegatingTestSuite, junit.framework.TestSuite
+    @Override // androidx.test.internal.runner.junit3.DelegatingTestSuite
     public /* bridge */ /* synthetic */ Enumeration tests() {
         return super.tests();
     }
 
-    @Override // androidx.test.internal.runner.junit3.DelegatingTestSuite, junit.framework.TestSuite
+    @Override // androidx.test.internal.runner.junit3.DelegatingTestSuite
     public /* bridge */ /* synthetic */ String toString() {
         return super.toString();
     }
@@ -79,7 +80,7 @@ public class NonExecutingTestSuite extends DelegatingFilterableTestSuite {
         super(testSuite);
     }
 
-    @Override // androidx.test.internal.runner.junit3.DelegatingTestSuite, junit.framework.TestSuite, junit.framework.Test
+    @Override // androidx.test.internal.runner.junit3.DelegatingTestSuite
     public void run(TestResult testResult) {
         super.run(new NonExecutingTestResult(testResult));
     }

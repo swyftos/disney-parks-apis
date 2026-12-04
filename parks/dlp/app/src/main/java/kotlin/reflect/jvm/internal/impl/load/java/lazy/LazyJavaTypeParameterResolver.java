@@ -13,32 +13,29 @@ import kotlin.reflect.jvm.internal.impl.utils.CollectionsKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class LazyJavaTypeParameterResolver implements TypeParameterResolver {
-
-    /* JADX INFO: renamed from: c */
-    private final LazyJavaResolverContext f3931c;
+    private final LazyJavaResolverContext c;
     private final DeclarationDescriptor containingDeclaration;
     private final MemoizedFunctionToNullable resolve;
     private final Map typeParameters;
     private final int typeParametersIndexOffset;
 
-    public LazyJavaTypeParameterResolver(@NotNull LazyJavaResolverContext c, @NotNull DeclarationDescriptor containingDeclaration, @NotNull JavaTypeParameterListOwner typeParameterOwner, int i) {
-        Intrinsics.checkNotNullParameter(c, "c");
-        Intrinsics.checkNotNullParameter(containingDeclaration, "containingDeclaration");
-        Intrinsics.checkNotNullParameter(typeParameterOwner, "typeParameterOwner");
-        this.f3931c = c;
-        this.containingDeclaration = containingDeclaration;
+    public LazyJavaTypeParameterResolver(@NotNull LazyJavaResolverContext lazyJavaResolverContext, @NotNull DeclarationDescriptor declarationDescriptor, @NotNull JavaTypeParameterListOwner javaTypeParameterListOwner, int i) {
+        Intrinsics.checkNotNullParameter(lazyJavaResolverContext, "c");
+        Intrinsics.checkNotNullParameter(declarationDescriptor, "containingDeclaration");
+        Intrinsics.checkNotNullParameter(javaTypeParameterListOwner, "typeParameterOwner");
+        this.c = lazyJavaResolverContext;
+        this.containingDeclaration = declarationDescriptor;
         this.typeParametersIndexOffset = i;
-        this.typeParameters = CollectionsKt.mapToIndex(typeParameterOwner.getTypeParameters());
-        this.resolve = c.getStorageManager().createMemoizedFunctionWithNullableValues(new Function1(this) { // from class: kotlin.reflect.jvm.internal.impl.load.java.lazy.LazyJavaTypeParameterResolver$$Lambda$0
+        this.typeParameters = CollectionsKt.mapToIndex(javaTypeParameterListOwner.getTypeParameters());
+        this.resolve = lazyJavaResolverContext.getStorageManager().createMemoizedFunctionWithNullableValues(new Function1(this) { // from class: kotlin.reflect.jvm.internal.impl.load.java.lazy.LazyJavaTypeParameterResolver$$Lambda$0
             private final LazyJavaTypeParameterResolver arg$0;
 
             {
                 this.arg$0 = this;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
                 return LazyJavaTypeParameterResolver.resolve$lambda$1(this.arg$0, (JavaTypeParameter) obj);
             }
@@ -46,21 +43,20 @@ public final class LazyJavaTypeParameterResolver implements TypeParameterResolve
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final LazyJavaTypeParameterDescriptor resolve$lambda$1(LazyJavaTypeParameterResolver lazyJavaTypeParameterResolver, JavaTypeParameter typeParameter) {
-        Intrinsics.checkNotNullParameter(typeParameter, "typeParameter");
-        Integer num = (Integer) lazyJavaTypeParameterResolver.typeParameters.get(typeParameter);
+    public static final LazyJavaTypeParameterDescriptor resolve$lambda$1(LazyJavaTypeParameterResolver lazyJavaTypeParameterResolver, JavaTypeParameter javaTypeParameter) {
+        Intrinsics.checkNotNullParameter(javaTypeParameter, "typeParameter");
+        Integer num = (Integer) lazyJavaTypeParameterResolver.typeParameters.get(javaTypeParameter);
         if (num == null) {
             return null;
         }
-        return new LazyJavaTypeParameterDescriptor(ContextKt.copyWithNewDefaultTypeQualifiers(ContextKt.child(lazyJavaTypeParameterResolver.f3931c, lazyJavaTypeParameterResolver), lazyJavaTypeParameterResolver.containingDeclaration.getAnnotations()), typeParameter, lazyJavaTypeParameterResolver.typeParametersIndexOffset + num.intValue(), lazyJavaTypeParameterResolver.containingDeclaration);
+        return new LazyJavaTypeParameterDescriptor(ContextKt.copyWithNewDefaultTypeQualifiers(ContextKt.child(lazyJavaTypeParameterResolver.c, lazyJavaTypeParameterResolver), lazyJavaTypeParameterResolver.containingDeclaration.getAnnotations()), javaTypeParameter, lazyJavaTypeParameterResolver.typeParametersIndexOffset + num.intValue(), lazyJavaTypeParameterResolver.containingDeclaration);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @Override // kotlin.reflect.jvm.internal.impl.load.java.lazy.TypeParameterResolver
     @Nullable
     public TypeParameterDescriptor resolveTypeParameter(@NotNull JavaTypeParameter javaTypeParameter) {
         Intrinsics.checkNotNullParameter(javaTypeParameter, "javaTypeParameter");
         LazyJavaTypeParameterDescriptor lazyJavaTypeParameterDescriptor = (LazyJavaTypeParameterDescriptor) this.resolve.invoke(javaTypeParameter);
-        return lazyJavaTypeParameterDescriptor != null ? lazyJavaTypeParameterDescriptor : this.f3931c.getTypeParameterResolver().resolveTypeParameter(javaTypeParameter);
+        return lazyJavaTypeParameterDescriptor != null ? lazyJavaTypeParameterDescriptor : this.c.getTypeParameterResolver().resolveTypeParameter(javaTypeParameter);
     }
 }

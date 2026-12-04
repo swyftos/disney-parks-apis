@@ -8,7 +8,7 @@ import androidx.annotation.MainThread;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ClippableFrameLayout extends FrameLayout implements Clippable {
     private final ClippableViewDelegate clippableViewDelegate;
 

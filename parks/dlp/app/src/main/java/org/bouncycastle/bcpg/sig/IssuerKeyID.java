@@ -2,7 +2,7 @@ package org.bouncycastle.bcpg.sig;
 
 import org.bouncycastle.bcpg.SignatureSubpacket;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class IssuerKeyID extends SignatureSubpacket {
     public IssuerKeyID(boolean z, long j) {
         super(16, z, false, keyIDToBytes(j));

@@ -10,7 +10,7 @@ import org.slf4j.ILoggerFactory;
 import org.slf4j.helpers.Util;
 import org.slf4j.spi.LoggerFactoryBinder;
 
-/* JADX INFO: loaded from: classes7.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class StaticLoggerBinder implements LoggerFactoryBinder {
     private static Object KEY = null;
     public static String REQUESTED_API_VERSION = "1.6";

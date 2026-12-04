@@ -10,7 +10,7 @@ import androidx.appcompat.view.ContextThemeWrapper;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.res.ResourcesCompat;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class DrawableDecoderCompat {
     private static volatile boolean shouldCallAppCompatResources = true;
 
@@ -44,7 +44,7 @@ public final class DrawableDecoderCompat {
 
     private static Drawable loadDrawableV7(Context context, int i, Resources.Theme theme) {
         if (theme != null) {
-            ContextThemeWrapper contextThemeWrapper = new ContextThemeWrapper(context, theme);
+            Context contextThemeWrapper = new ContextThemeWrapper(context, theme);
             contextThemeWrapper.applyOverrideConfiguration(theme.getResources().getConfiguration());
             context = contextThemeWrapper;
         }

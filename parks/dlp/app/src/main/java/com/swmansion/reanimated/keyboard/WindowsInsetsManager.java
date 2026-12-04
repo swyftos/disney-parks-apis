@@ -10,11 +10,12 @@ import androidx.appcompat.R;
 import androidx.core.view.OnApplyWindowInsetsListener;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsAnimationCompat;
 import androidx.core.view.WindowInsetsCompat;
 import com.facebook.react.bridge.ReactApplicationContext;
 import java.lang.ref.WeakReference;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class WindowsInsetsManager {
     private final Keyboard mKeyboard;
     private final NotifyAboutKeyboardChangeFunction mNotifyAboutKeyboardChange;
@@ -44,7 +45,6 @@ public class WindowsInsetsManager {
         }
         View decorView = currentActivity.getWindow().getDecorView();
         ViewCompat.setOnApplyWindowInsetsListener(decorView, new OnApplyWindowInsetsListener() { // from class: com.swmansion.reanimated.keyboard.WindowsInsetsManager$$ExternalSyntheticLambda0
-            @Override // androidx.core.view.OnApplyWindowInsetsListener
             public final WindowInsetsCompat onApplyWindowInsets(View view, WindowInsetsCompat windowInsetsCompat) {
                 return this.f$0.onApplyWindowInsetsListener(view, windowInsetsCompat);
             }
@@ -61,8 +61,8 @@ public class WindowsInsetsManager {
             return;
         }
         View decorView = currentActivity.getWindow().getDecorView();
-        ViewCompat.setWindowInsetsAnimationCallback(decorView, null);
-        ViewCompat.setOnApplyWindowInsetsListener(decorView, null);
+        ViewCompat.setWindowInsetsAnimationCallback(decorView, (WindowInsetsAnimationCompat.Callback) null);
+        ViewCompat.setOnApplyWindowInsetsListener(decorView, (OnApplyWindowInsetsListener) null);
     }
 
     private void updateWindowDecor(final boolean z) {

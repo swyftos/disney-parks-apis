@@ -15,7 +15,7 @@ import kotlin.reflect.jvm.internal.impl.descriptors.TypeParameterDescriptor;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class TypeConstructorSubstitution extends TypeSubstitution {
 
     @NotNull
@@ -40,9 +40,9 @@ public abstract class TypeConstructorSubstitution extends TypeSubstitution {
     @Override // kotlin.reflect.jvm.internal.impl.types.TypeSubstitution
     @Nullable
     /* JADX INFO: renamed from: get */
-    public TypeProjection mo5744get(@NotNull KotlinType key) {
-        Intrinsics.checkNotNullParameter(key, "key");
-        return get(key.getConstructor());
+    public TypeProjection mo38get(@NotNull KotlinType kotlinType) {
+        Intrinsics.checkNotNullParameter(kotlinType, "key");
+        return get(kotlinType.getConstructor());
     }
 
     @SourceDebugExtension({"SMAP\nTypeSubstitution.kt\nKotlin\n*S Kotlin\n*F\n+ 1 TypeSubstitution.kt\norg/jetbrains/kotlin/types/TypeConstructorSubstitution$Companion\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,207:1\n1557#2:208\n1628#2,3:209\n*S KotlinDebug\n*F\n+ 1 TypeSubstitution.kt\norg/jetbrains/kotlin/types/TypeConstructorSubstitution$Companion\n*L\n96#1:208\n96#1:209,3\n*E\n"})
@@ -76,9 +76,9 @@ public abstract class TypeConstructorSubstitution extends TypeSubstitution {
             Intrinsics.checkNotNullParameter(map, "map");
             return new TypeConstructorSubstitution() { // from class: kotlin.reflect.jvm.internal.impl.types.TypeConstructorSubstitution$Companion$createByConstructorsMap$1
                 @Override // kotlin.reflect.jvm.internal.impl.types.TypeConstructorSubstitution
-                public TypeProjection get(TypeConstructor key) {
-                    Intrinsics.checkNotNullParameter(key, "key");
-                    return (TypeProjection) map.get(key);
+                public TypeProjection get(TypeConstructor typeConstructor) {
+                    Intrinsics.checkNotNullParameter(typeConstructor, "key");
+                    return (TypeProjection) map.get(typeConstructor);
                 }
 
                 @Override // kotlin.reflect.jvm.internal.impl.types.TypeSubstitution
@@ -102,12 +102,12 @@ public abstract class TypeConstructorSubstitution extends TypeSubstitution {
 
         @JvmStatic
         @NotNull
-        public final TypeSubstitution create(@NotNull TypeConstructor typeConstructor, @NotNull List<? extends TypeProjection> arguments) {
+        public final TypeSubstitution create(@NotNull TypeConstructor typeConstructor, @NotNull List<? extends TypeProjection> list) {
             Intrinsics.checkNotNullParameter(typeConstructor, "typeConstructor");
-            Intrinsics.checkNotNullParameter(arguments, "arguments");
+            Intrinsics.checkNotNullParameter(list, "arguments");
             List<TypeParameterDescriptor> parameters = typeConstructor.getParameters();
             Intrinsics.checkNotNullExpressionValue(parameters, "getParameters(...)");
-            TypeParameterDescriptor typeParameterDescriptor = (TypeParameterDescriptor) CollectionsKt.lastOrNull((List) parameters);
+            TypeParameterDescriptor typeParameterDescriptor = (TypeParameterDescriptor) CollectionsKt.lastOrNull(parameters);
             if (typeParameterDescriptor != null && typeParameterDescriptor.isCapturedFromOuterDeclaration()) {
                 List<TypeParameterDescriptor> parameters2 = typeConstructor.getParameters();
                 Intrinsics.checkNotNullExpressionValue(parameters2, "getParameters(...)");
@@ -116,9 +116,9 @@ public abstract class TypeConstructorSubstitution extends TypeSubstitution {
                 while (it.hasNext()) {
                     arrayList.add(((TypeParameterDescriptor) it.next()).getTypeConstructor());
                 }
-                return createByConstructorsMap$default(this, MapsKt.toMap(CollectionsKt.zip(arrayList, arguments)), false, 2, null);
+                return createByConstructorsMap$default(this, MapsKt.toMap(CollectionsKt.zip(arrayList, list)), false, 2, null);
             }
-            return new IndexedParametersSubstitution(parameters, arguments);
+            return new IndexedParametersSubstitution(parameters, list);
         }
     }
 }

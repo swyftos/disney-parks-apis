@@ -16,13 +16,9 @@ import androidx.annotation.RestrictTo;
 import androidx.camera.video.AudioStats;
 import androidx.constraintlayout.core.motion.utils.TypedValues;
 import androidx.core.view.InputDeviceCompat;
-import ch.qos.logback.core.net.SyslogConstants;
-import com.contentsquare.android.api.Currencies;
-import com.disney.p026id.android.tracker.OneIDTracker;
-import com.facebook.imagepipeline.common.RotationOptions;
-import com.facebook.imageutils.TiffUtil;
-import com.fasterxml.jackson.dataformat.cbor.CBORConstants;
-import com.google.common.base.Ascii;
+import androidx.media3.exoplayer.DefaultLoadControl;
+import androidx.media3.exoplayer.Renderer;
+import androidx.media3.extractor.metadata.icy.IcyHeaders;
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
 import java.io.ByteArrayInputStream;
@@ -59,15 +55,8 @@ import java.util.concurrent.TimeUnit;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.zip.CRC32;
-import okhttp3.internal.p166ws.WebSocketProtocol;
-import org.apache.commons.codec.CharEncoding;
-import org.apache.commons.lang3.BooleanUtils;
-import org.bouncycastle.apache.bzip2.BZip2Constants;
-import org.bouncycastle.asn1.cmc.BodyPartID;
-import org.bouncycastle.bcpg.SecretKeyPacket;
-import org.slf4j.Marker;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class ExifInterface {
     public static final short ALTITUDE_ABOVE_SEA_LEVEL = 0;
     public static final short ALTITUDE_BELOW_SEA_LEVEL = 1;
@@ -437,12 +426,12 @@ public class ExifInterface {
     public static final int[] BITS_PER_SAMPLE_GREYSCALE_1 = {4};
     public static final int[] BITS_PER_SAMPLE_GREYSCALE_2 = {8};
     static final byte[] JPEG_SIGNATURE = {-1, -40, -1};
-    private static final byte[] HEIF_TYPE_FTYP = {102, 116, CBORConstants.BYTE_STRING_2BYTE_LEN, 112};
+    private static final byte[] HEIF_TYPE_FTYP = {102, 116, 121, 112};
     private static final byte[] HEIF_BRAND_MIF1 = {109, 105, 102, 49};
     private static final byte[] HEIF_BRAND_HEIC = {104, 101, 105, 99};
     private static final byte[] ORF_MAKER_NOTE_HEADER_1 = {79, 76, 89, 77, 80, 0};
     private static final byte[] ORF_MAKER_NOTE_HEADER_2 = {79, 76, 89, 77, 80, 85, 83, 0, 73, 73};
-    private static final byte[] PNG_SIGNATURE = {-119, 80, 78, 71, Ascii.f3522CR, 10, Ascii.SUB, 10};
+    private static final byte[] PNG_SIGNATURE = {-119, 80, 78, 71, 13, 10, 26, 10};
     private static final byte[] PNG_CHUNK_TYPE_EXIF = {101, 88, 73, 102};
     private static final byte[] PNG_CHUNK_TYPE_IHDR = {73, 72, 68, 82};
     private static final byte[] PNG_CHUNK_TYPE_IEND = {73, 69, 78, 68};
@@ -478,7 +467,7 @@ public class ExifInterface {
     }
 
     static {
-        ExifTag[] exifTagArr = {new ExifTag(TAG_NEW_SUBFILE_TYPE, SecretKeyPacket.USAGE_SHA1, 4), new ExifTag(TAG_SUBFILE_TYPE, 255, 4), new ExifTag(TAG_IMAGE_WIDTH, 256, 3, 4), new ExifTag(TAG_IMAGE_LENGTH, 257, 3, 4), new ExifTag(TAG_BITS_PER_SAMPLE, BZip2Constants.MAX_ALPHA_SIZE, 3), new ExifTag(TAG_COMPRESSION, 259, 3), new ExifTag(TAG_PHOTOMETRIC_INTERPRETATION, Currencies.DJF, 3), new ExifTag(TAG_IMAGE_DESCRIPTION, 270, 2), new ExifTag(TAG_MAKE, 271, 2), new ExifTag(TAG_MODEL, 272, 2), new ExifTag(TAG_STRIP_OFFSETS, 273, 3, 4), new ExifTag(TAG_ORIENTATION, TiffUtil.TIFF_TAG_ORIENTATION, 3), new ExifTag(TAG_SAMPLES_PER_PIXEL, 277, 3), new ExifTag(TAG_ROWS_PER_STRIP, 278, 3, 4), new ExifTag(TAG_STRIP_BYTE_COUNTS, 279, 3, 4), new ExifTag(TAG_X_RESOLUTION, 282, 5), new ExifTag(TAG_Y_RESOLUTION, 283, 5), new ExifTag(TAG_PLANAR_CONFIGURATION, 284, 3), new ExifTag(TAG_RESOLUTION_UNIT, 296, 3), new ExifTag(TAG_TRANSFER_FUNCTION, 301, 3), new ExifTag(TAG_SOFTWARE, 305, 2), new ExifTag(TAG_DATETIME, 306, 2), new ExifTag(TAG_ARTIST, 315, 2), new ExifTag(TAG_WHITE_POINT, TypedValues.AttributesType.TYPE_PIVOT_TARGET, 5), new ExifTag(TAG_PRIMARY_CHROMATICITIES, 319, 5), new ExifTag("SubIFDPointer", 330, 4), new ExifTag(TAG_JPEG_INTERCHANGE_FORMAT, InputDeviceCompat.SOURCE_DPAD, 4), new ExifTag(TAG_JPEG_INTERCHANGE_FORMAT_LENGTH, SyslogConstants.SYSLOG_PORT, 4), new ExifTag(TAG_Y_CB_CR_COEFFICIENTS, 529, 5), new ExifTag(TAG_Y_CB_CR_SUB_SAMPLING, 530, 3), new ExifTag(TAG_Y_CB_CR_POSITIONING, 531, 3), new ExifTag(TAG_REFERENCE_BLACK_WHITE, Currencies.ANG, 5), new ExifTag(TAG_COPYRIGHT, 33432, 2), new ExifTag("ExifIFDPointer", 34665, 4), new ExifTag("GPSInfoIFDPointer", 34853, 4), new ExifTag(TAG_RW2_SENSOR_TOP_BORDER, 4, 4), new ExifTag(TAG_RW2_SENSOR_LEFT_BORDER, 5, 4), new ExifTag(TAG_RW2_SENSOR_BOTTOM_BORDER, 6, 4), new ExifTag(TAG_RW2_SENSOR_RIGHT_BORDER, 7, 4), new ExifTag(TAG_RW2_ISO, 23, 3), new ExifTag(TAG_RW2_JPG_FROM_RAW, 46, 7), new ExifTag(TAG_XMP, 700, 1)};
+        ExifTag[] exifTagArr = {new ExifTag(TAG_NEW_SUBFILE_TYPE, 254, 4), new ExifTag(TAG_SUBFILE_TYPE, 255, 4), new ExifTag(TAG_IMAGE_WIDTH, 256, 3, 4), new ExifTag(TAG_IMAGE_LENGTH, 257, 3, 4), new ExifTag(TAG_BITS_PER_SAMPLE, 258, 3), new ExifTag(TAG_COMPRESSION, 259, 3), new ExifTag(TAG_PHOTOMETRIC_INTERPRETATION, 262, 3), new ExifTag(TAG_IMAGE_DESCRIPTION, 270, 2), new ExifTag(TAG_MAKE, 271, 2), new ExifTag(TAG_MODEL, 272, 2), new ExifTag(TAG_STRIP_OFFSETS, 273, 3, 4), new ExifTag(TAG_ORIENTATION, 274, 3), new ExifTag(TAG_SAMPLES_PER_PIXEL, 277, 3), new ExifTag(TAG_ROWS_PER_STRIP, 278, 3, 4), new ExifTag(TAG_STRIP_BYTE_COUNTS, 279, 3, 4), new ExifTag(TAG_X_RESOLUTION, 282, 5), new ExifTag(TAG_Y_RESOLUTION, 283, 5), new ExifTag(TAG_PLANAR_CONFIGURATION, 284, 3), new ExifTag(TAG_RESOLUTION_UNIT, 296, 3), new ExifTag(TAG_TRANSFER_FUNCTION, 301, 3), new ExifTag(TAG_SOFTWARE, 305, 2), new ExifTag(TAG_DATETIME, 306, 2), new ExifTag(TAG_ARTIST, 315, 2), new ExifTag(TAG_WHITE_POINT, TypedValues.AttributesType.TYPE_PIVOT_TARGET, 5), new ExifTag(TAG_PRIMARY_CHROMATICITIES, 319, 5), new ExifTag("SubIFDPointer", 330, 4), new ExifTag(TAG_JPEG_INTERCHANGE_FORMAT, InputDeviceCompat.SOURCE_DPAD, 4), new ExifTag(TAG_JPEG_INTERCHANGE_FORMAT_LENGTH, 514, 4), new ExifTag(TAG_Y_CB_CR_COEFFICIENTS, 529, 5), new ExifTag(TAG_Y_CB_CR_SUB_SAMPLING, 530, 3), new ExifTag(TAG_Y_CB_CR_POSITIONING, 531, 3), new ExifTag(TAG_REFERENCE_BLACK_WHITE, 532, 5), new ExifTag(TAG_COPYRIGHT, 33432, 2), new ExifTag("ExifIFDPointer", 34665, 4), new ExifTag("GPSInfoIFDPointer", 34853, 4), new ExifTag(TAG_RW2_SENSOR_TOP_BORDER, 4, 4), new ExifTag(TAG_RW2_SENSOR_LEFT_BORDER, 5, 4), new ExifTag(TAG_RW2_SENSOR_BOTTOM_BORDER, 6, 4), new ExifTag(TAG_RW2_SENSOR_RIGHT_BORDER, 7, 4), new ExifTag(TAG_RW2_ISO, 23, 3), new ExifTag(TAG_RW2_JPG_FROM_RAW, 46, 7), new ExifTag(TAG_XMP, TypedValues.TransitionType.TYPE_DURATION, 1)};
         IFD_TIFF_TAGS = exifTagArr;
         ExifTag[] exifTagArr2 = {new ExifTag(TAG_EXPOSURE_TIME, 33434, 5), new ExifTag(TAG_F_NUMBER, 33437, 5), new ExifTag(TAG_EXPOSURE_PROGRAM, 34850, 3), new ExifTag(TAG_SPECTRAL_SENSITIVITY, 34852, 2), new ExifTag(TAG_PHOTOGRAPHIC_SENSITIVITY, 34855, 3), new ExifTag(TAG_OECF, 34856, 7), new ExifTag(TAG_SENSITIVITY_TYPE, 34864, 3), new ExifTag(TAG_STANDARD_OUTPUT_SENSITIVITY, 34865, 4), new ExifTag(TAG_RECOMMENDED_EXPOSURE_INDEX, 34866, 4), new ExifTag(TAG_ISO_SPEED, 34867, 4), new ExifTag(TAG_ISO_SPEED_LATITUDE_YYY, 34868, 4), new ExifTag(TAG_ISO_SPEED_LATITUDE_ZZZ, 34869, 4), new ExifTag(TAG_EXIF_VERSION, 36864, 2), new ExifTag(TAG_DATETIME_ORIGINAL, 36867, 2), new ExifTag(TAG_DATETIME_DIGITIZED, 36868, 2), new ExifTag(TAG_OFFSET_TIME, 36880, 2), new ExifTag(TAG_OFFSET_TIME_ORIGINAL, 36881, 2), new ExifTag(TAG_OFFSET_TIME_DIGITIZED, 36882, 2), new ExifTag(TAG_COMPONENTS_CONFIGURATION, 37121, 7), new ExifTag(TAG_COMPRESSED_BITS_PER_PIXEL, 37122, 5), new ExifTag(TAG_SHUTTER_SPEED_VALUE, 37377, 10), new ExifTag(TAG_APERTURE_VALUE, 37378, 5), new ExifTag(TAG_BRIGHTNESS_VALUE, 37379, 10), new ExifTag(TAG_EXPOSURE_BIAS_VALUE, 37380, 10), new ExifTag(TAG_MAX_APERTURE_VALUE, 37381, 5), new ExifTag(TAG_SUBJECT_DISTANCE, 37382, 5), new ExifTag(TAG_METERING_MODE, 37383, 3), new ExifTag(TAG_LIGHT_SOURCE, 37384, 3), new ExifTag(TAG_FLASH, 37385, 3), new ExifTag(TAG_FOCAL_LENGTH, 37386, 5), new ExifTag(TAG_SUBJECT_AREA, 37396, 3), new ExifTag(TAG_MAKER_NOTE, 37500, 7), new ExifTag(TAG_USER_COMMENT, 37510, 7), new ExifTag(TAG_SUBSEC_TIME, 37520, 2), new ExifTag(TAG_SUBSEC_TIME_ORIGINAL, 37521, 2), new ExifTag(TAG_SUBSEC_TIME_DIGITIZED, 37522, 2), new ExifTag(TAG_FLASHPIX_VERSION, 40960, 7), new ExifTag(TAG_COLOR_SPACE, 40961, 3), new ExifTag(TAG_PIXEL_X_DIMENSION, 40962, 3, 4), new ExifTag(TAG_PIXEL_Y_DIMENSION, 40963, 3, 4), new ExifTag(TAG_RELATED_SOUND_FILE, 40964, 2), new ExifTag("InteroperabilityIFDPointer", 40965, 4), new ExifTag(TAG_FLASH_ENERGY, 41483, 5), new ExifTag(TAG_SPATIAL_FREQUENCY_RESPONSE, 41484, 7), new ExifTag(TAG_FOCAL_PLANE_X_RESOLUTION, 41486, 5), new ExifTag(TAG_FOCAL_PLANE_Y_RESOLUTION, 41487, 5), new ExifTag(TAG_FOCAL_PLANE_RESOLUTION_UNIT, 41488, 3), new ExifTag(TAG_SUBJECT_LOCATION, 41492, 3), new ExifTag(TAG_EXPOSURE_INDEX, 41493, 5), new ExifTag(TAG_SENSING_METHOD, 41495, 3), new ExifTag(TAG_FILE_SOURCE, 41728, 7), new ExifTag(TAG_SCENE_TYPE, 41729, 7), new ExifTag(TAG_CFA_PATTERN, 41730, 7), new ExifTag(TAG_CUSTOM_RENDERED, 41985, 3), new ExifTag(TAG_EXPOSURE_MODE, 41986, 3), new ExifTag(TAG_WHITE_BALANCE, 41987, 3), new ExifTag(TAG_DIGITAL_ZOOM_RATIO, 41988, 5), new ExifTag(TAG_FOCAL_LENGTH_IN_35MM_FILM, 41989, 3), new ExifTag(TAG_SCENE_CAPTURE_TYPE, 41990, 3), new ExifTag(TAG_GAIN_CONTROL, 41991, 3), new ExifTag(TAG_CONTRAST, 41992, 3), new ExifTag(TAG_SATURATION, 41993, 3), new ExifTag(TAG_SHARPNESS, 41994, 3), new ExifTag(TAG_DEVICE_SETTING_DESCRIPTION, 41995, 7), new ExifTag(TAG_SUBJECT_DISTANCE_RANGE, 41996, 3), new ExifTag(TAG_IMAGE_UNIQUE_ID, 42016, 2), new ExifTag("CameraOwnerName", 42032, 2), new ExifTag(TAG_BODY_SERIAL_NUMBER, 42033, 2), new ExifTag(TAG_LENS_SPECIFICATION, 42034, 5), new ExifTag(TAG_LENS_MAKE, 42035, 2), new ExifTag(TAG_LENS_MODEL, 42036, 2), new ExifTag(TAG_GAMMA, 42240, 5), new ExifTag(TAG_DNG_VERSION, 50706, 1), new ExifTag(TAG_DEFAULT_CROP_SIZE, 50720, 3, 4)};
         IFD_EXIF_TAGS = exifTagArr2;
@@ -486,12 +475,12 @@ public class ExifInterface {
         IFD_GPS_TAGS = exifTagArr3;
         ExifTag[] exifTagArr4 = {new ExifTag(TAG_INTEROPERABILITY_INDEX, 1, 2)};
         IFD_INTEROPERABILITY_TAGS = exifTagArr4;
-        ExifTag[] exifTagArr5 = {new ExifTag(TAG_NEW_SUBFILE_TYPE, SecretKeyPacket.USAGE_SHA1, 4), new ExifTag(TAG_SUBFILE_TYPE, 255, 4), new ExifTag(TAG_THUMBNAIL_IMAGE_WIDTH, 256, 3, 4), new ExifTag(TAG_THUMBNAIL_IMAGE_LENGTH, 257, 3, 4), new ExifTag(TAG_BITS_PER_SAMPLE, BZip2Constants.MAX_ALPHA_SIZE, 3), new ExifTag(TAG_COMPRESSION, 259, 3), new ExifTag(TAG_PHOTOMETRIC_INTERPRETATION, Currencies.DJF, 3), new ExifTag(TAG_IMAGE_DESCRIPTION, 270, 2), new ExifTag(TAG_MAKE, 271, 2), new ExifTag(TAG_MODEL, 272, 2), new ExifTag(TAG_STRIP_OFFSETS, 273, 3, 4), new ExifTag("ThumbnailOrientation", TiffUtil.TIFF_TAG_ORIENTATION, 3), new ExifTag(TAG_SAMPLES_PER_PIXEL, 277, 3), new ExifTag(TAG_ROWS_PER_STRIP, 278, 3, 4), new ExifTag(TAG_STRIP_BYTE_COUNTS, 279, 3, 4), new ExifTag(TAG_X_RESOLUTION, 282, 5), new ExifTag(TAG_Y_RESOLUTION, 283, 5), new ExifTag(TAG_PLANAR_CONFIGURATION, 284, 3), new ExifTag(TAG_RESOLUTION_UNIT, 296, 3), new ExifTag(TAG_TRANSFER_FUNCTION, 301, 3), new ExifTag(TAG_SOFTWARE, 305, 2), new ExifTag(TAG_DATETIME, 306, 2), new ExifTag(TAG_ARTIST, 315, 2), new ExifTag(TAG_WHITE_POINT, TypedValues.AttributesType.TYPE_PIVOT_TARGET, 5), new ExifTag(TAG_PRIMARY_CHROMATICITIES, 319, 5), new ExifTag("SubIFDPointer", 330, 4), new ExifTag(TAG_JPEG_INTERCHANGE_FORMAT, InputDeviceCompat.SOURCE_DPAD, 4), new ExifTag(TAG_JPEG_INTERCHANGE_FORMAT_LENGTH, SyslogConstants.SYSLOG_PORT, 4), new ExifTag(TAG_Y_CB_CR_COEFFICIENTS, 529, 5), new ExifTag(TAG_Y_CB_CR_SUB_SAMPLING, 530, 3), new ExifTag(TAG_Y_CB_CR_POSITIONING, 531, 3), new ExifTag(TAG_REFERENCE_BLACK_WHITE, Currencies.ANG, 5), new ExifTag(TAG_COPYRIGHT, 33432, 2), new ExifTag("ExifIFDPointer", 34665, 4), new ExifTag("GPSInfoIFDPointer", 34853, 4), new ExifTag(TAG_DNG_VERSION, 50706, 1), new ExifTag(TAG_DEFAULT_CROP_SIZE, 50720, 3, 4)};
+        ExifTag[] exifTagArr5 = {new ExifTag(TAG_NEW_SUBFILE_TYPE, 254, 4), new ExifTag(TAG_SUBFILE_TYPE, 255, 4), new ExifTag(TAG_THUMBNAIL_IMAGE_WIDTH, 256, 3, 4), new ExifTag(TAG_THUMBNAIL_IMAGE_LENGTH, 257, 3, 4), new ExifTag(TAG_BITS_PER_SAMPLE, 258, 3), new ExifTag(TAG_COMPRESSION, 259, 3), new ExifTag(TAG_PHOTOMETRIC_INTERPRETATION, 262, 3), new ExifTag(TAG_IMAGE_DESCRIPTION, 270, 2), new ExifTag(TAG_MAKE, 271, 2), new ExifTag(TAG_MODEL, 272, 2), new ExifTag(TAG_STRIP_OFFSETS, 273, 3, 4), new ExifTag("ThumbnailOrientation", 274, 3), new ExifTag(TAG_SAMPLES_PER_PIXEL, 277, 3), new ExifTag(TAG_ROWS_PER_STRIP, 278, 3, 4), new ExifTag(TAG_STRIP_BYTE_COUNTS, 279, 3, 4), new ExifTag(TAG_X_RESOLUTION, 282, 5), new ExifTag(TAG_Y_RESOLUTION, 283, 5), new ExifTag(TAG_PLANAR_CONFIGURATION, 284, 3), new ExifTag(TAG_RESOLUTION_UNIT, 296, 3), new ExifTag(TAG_TRANSFER_FUNCTION, 301, 3), new ExifTag(TAG_SOFTWARE, 305, 2), new ExifTag(TAG_DATETIME, 306, 2), new ExifTag(TAG_ARTIST, 315, 2), new ExifTag(TAG_WHITE_POINT, TypedValues.AttributesType.TYPE_PIVOT_TARGET, 5), new ExifTag(TAG_PRIMARY_CHROMATICITIES, 319, 5), new ExifTag("SubIFDPointer", 330, 4), new ExifTag(TAG_JPEG_INTERCHANGE_FORMAT, InputDeviceCompat.SOURCE_DPAD, 4), new ExifTag(TAG_JPEG_INTERCHANGE_FORMAT_LENGTH, 514, 4), new ExifTag(TAG_Y_CB_CR_COEFFICIENTS, 529, 5), new ExifTag(TAG_Y_CB_CR_SUB_SAMPLING, 530, 3), new ExifTag(TAG_Y_CB_CR_POSITIONING, 531, 3), new ExifTag(TAG_REFERENCE_BLACK_WHITE, 532, 5), new ExifTag(TAG_COPYRIGHT, 33432, 2), new ExifTag("ExifIFDPointer", 34665, 4), new ExifTag("GPSInfoIFDPointer", 34853, 4), new ExifTag(TAG_DNG_VERSION, 50706, 1), new ExifTag(TAG_DEFAULT_CROP_SIZE, 50720, 3, 4)};
         IFD_THUMBNAIL_TAGS = exifTagArr5;
         TAG_RAF_IMAGE_SIZE = new ExifTag(TAG_STRIP_OFFSETS, 273, 3);
         ExifTag[] exifTagArr6 = {new ExifTag(TAG_ORF_THUMBNAIL_IMAGE, 256, 7), new ExifTag("CameraSettingsIFDPointer", 8224, 4), new ExifTag("ImageProcessingIFDPointer", 8256, 4)};
         ORF_MAKER_NOTE_TAGS = exifTagArr6;
-        ExifTag[] exifTagArr7 = {new ExifTag(TAG_ORF_PREVIEW_IMAGE_START, 257, 4), new ExifTag(TAG_ORF_PREVIEW_IMAGE_LENGTH, BZip2Constants.MAX_ALPHA_SIZE, 4)};
+        ExifTag[] exifTagArr7 = {new ExifTag(TAG_ORF_PREVIEW_IMAGE_START, 257, 4), new ExifTag(TAG_ORF_PREVIEW_IMAGE_LENGTH, 258, 4)};
         ORF_CAMERA_SETTINGS_TAGS = exifTagArr7;
         ExifTag[] exifTagArr8 = {new ExifTag(TAG_ORF_ASPECT_FRAME, 4371, 3)};
         ORF_IMAGE_PROCESSING_TAGS = exifTagArr8;
@@ -504,7 +493,7 @@ public class ExifInterface {
         sExifTagMapsForWriting = new HashMap[exifTagArr10.length];
         sTagSetForCompatibility = new HashSet(Arrays.asList(TAG_F_NUMBER, TAG_DIGITAL_ZOOM_RATIO, TAG_EXPOSURE_TIME, TAG_SUBJECT_DISTANCE, TAG_GPS_TIMESTAMP));
         sExifPointerTagMap = new HashMap();
-        Charset charsetForName = Charset.forName(CharEncoding.US_ASCII);
+        Charset charsetForName = Charset.forName("US-ASCII");
         ASCII = charsetForName;
         IDENTIFIER_EXIF_APP1 = "Exif\u0000\u0000".getBytes(charsetForName);
         IDENTIFIER_XMP_APP1 = "http://ns.adobe.com/xap/1.0/\u0000".getBytes(charsetForName);
@@ -549,7 +538,7 @@ public class ExifInterface {
         public final long numerator;
 
         Rational(double d) {
-            this((long) (d * 10000.0d), 10000L);
+            this((long) (d * 10000.0d), Renderer.DEFAULT_DURATION_TO_PROGRESS_US);
         }
 
         Rational(long j, long j2) {
@@ -864,23 +853,23 @@ public class ExifInterface {
                         }
                         return null;
                     }
-                } catch (IOException e15) {
-                    e = e15;
-                    byteOrderedDataInputStream = null;
                 } catch (Throwable th) {
                     th = th;
+                    inputStream2 = inputStream;
                     if (inputStream2 != null) {
                         try {
                             inputStream2.close();
-                        } catch (IOException e16) {
-                            Log.e("ExifInterface", "IOException occurred while closing InputStream", e16);
+                        } catch (IOException e15) {
+                            Log.e("ExifInterface", "IOException occurred while closing InputStream", e15);
                         }
                     }
                     throw th;
                 }
+            } catch (IOException e16) {
+                e = e16;
+                byteOrderedDataInputStream = null;
             } catch (Throwable th2) {
                 th = th2;
-                inputStream2 = inputStream;
                 if (inputStream2 != null) {
                     inputStream2.close();
                 }
@@ -1163,107 +1152,28 @@ public class ExifInterface {
         loadAttributes(inputStream);
     }
 
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
     public static boolean isSupportedMimeType(@NonNull String str) {
         if (str == null) {
             throw new NullPointerException("mimeType shouldn't be null");
         }
         String lowerCase = str.toLowerCase(Locale.ROOT);
         lowerCase.hashCode();
-        byte b = -1;
-        switch (lowerCase.hashCode()) {
-            case -1875291391:
-                if (lowerCase.equals("image/x-fuji-raf")) {
-                    b = 0;
-                }
-                break;
-            case -1635437028:
-                if (lowerCase.equals("image/x-samsung-srw")) {
-                    b = 1;
-                }
-                break;
-            case -1594371159:
-                if (lowerCase.equals("image/x-sony-arw")) {
-                    b = 2;
-                }
-                break;
-            case -1487464693:
-                if (lowerCase.equals("image/heic")) {
-                    b = 3;
-                }
-                break;
-            case -1487464690:
-                if (lowerCase.equals("image/heif")) {
-                    b = 4;
-                }
-                break;
-            case -1487394660:
-                if (lowerCase.equals("image/jpeg")) {
-                    b = 5;
-                }
-                break;
-            case -1487018032:
-                if (lowerCase.equals("image/webp")) {
-                    b = 6;
-                }
-                break;
-            case -1423313290:
-                if (lowerCase.equals("image/x-adobe-dng")) {
-                    b = 7;
-                }
-                break;
-            case -985160897:
-                if (lowerCase.equals("image/x-panasonic-rw2")) {
-                    b = 8;
-                }
-                break;
-            case -879258763:
-                if (lowerCase.equals("image/png")) {
-                    b = 9;
-                }
-                break;
-            case -332763809:
-                if (lowerCase.equals("image/x-pentax-pef")) {
-                    b = 10;
-                }
-                break;
-            case 1378106698:
-                if (lowerCase.equals("image/x-olympus-orf")) {
-                    b = Ascii.f3535VT;
-                }
-                break;
-            case 2099152104:
-                if (lowerCase.equals("image/x-nikon-nef")) {
-                    b = Ascii.f3524FF;
-                }
-                break;
-            case 2099152524:
-                if (lowerCase.equals("image/x-nikon-nrw")) {
-                    b = Ascii.f3522CR;
-                }
-                break;
-            case 2111234748:
-                if (lowerCase.equals("image/x-canon-cr2")) {
-                    b = Ascii.f3532SO;
-                }
-                break;
-        }
-        switch (b) {
-            case 0:
-            case 1:
-            case 2:
-            case 3:
-            case 4:
-            case 5:
-            case 6:
-            case 7:
-            case 8:
-            case 9:
-            case 10:
-            case 11:
-            case 12:
-            case 13:
-            case 14:
+        switch (lowerCase) {
+            case "image/x-fuji-raf":
+            case "image/x-samsung-srw":
+            case "image/x-sony-arw":
+            case "image/heic":
+            case "image/heif":
+            case "image/jpeg":
+            case "image/webp":
+            case "image/x-adobe-dng":
+            case "image/x-panasonic-rw2":
+            case "image/png":
+            case "image/x-pentax-pef":
+            case "image/x-olympus-orf":
+            case "image/x-nikon-nef":
+            case "image/x-nikon-nrw":
+            case "image/x-canon-cr2":
                 return true;
             default:
                 return false;
@@ -1628,7 +1538,7 @@ public class ExifInterface {
         switch (getAttributeInt(TAG_ORIENTATION, 1)) {
             case 3:
             case 4:
-                return RotationOptions.ROTATE_180;
+                return 180;
             case 5:
             case 8:
                 return 270;
@@ -1673,7 +1583,7 @@ public class ExifInterface {
             }
         }
         if (!this.mIsExifDataOnly) {
-            BufferedInputStream bufferedInputStream = new BufferedInputStream(inputStream, 5000);
+            BufferedInputStream bufferedInputStream = new BufferedInputStream(inputStream, DefaultLoadControl.DEFAULT_BUFFER_FOR_PLAYBACK_AFTER_REBUFFER_MS);
             this.mMimeType = getMimeType(bufferedInputStream);
             inputStream = bufferedInputStream;
         }
@@ -1902,20 +1812,20 @@ public class ExifInterface {
                                     ExifInterfaceUtils.closeQuietly(fileOutputStream2);
                                     throw new IOException("Failed to save new file", exc);
                                 }
-                            } catch (Exception e7) {
-                                e = e7;
-                                bufferedInputStream = null;
+                            } catch (Throwable th6) {
+                                th = th6;
                                 bufferedOutputStream = null;
+                                ExifInterfaceUtils.closeQuietly(inputStream);
+                                ExifInterfaceUtils.closeQuietly(bufferedOutputStream);
+                                if (!z2) {
+                                    fileCreateTempFile.delete();
+                                }
+                                throw th;
                             }
-                        } catch (Throwable th6) {
-                            th = th6;
+                        } catch (Exception e7) {
+                            e = e7;
+                            bufferedInputStream = null;
                             bufferedOutputStream = null;
-                            ExifInterfaceUtils.closeQuietly(inputStream);
-                            ExifInterfaceUtils.closeQuietly(bufferedOutputStream);
-                            if (!z2) {
-                                fileCreateTempFile.delete();
-                            }
-                            throw th;
                         }
                     } catch (Throwable th7) {
                         th = th7;
@@ -1971,21 +1881,21 @@ public class ExifInterface {
         return null;
     }
 
-    /* JADX WARN: Code duplicated, block: B:48:0x0088  */
+    /* JADX WARN: Code duplicated, block: B:57:0x00a4  */
+    /* JADX WARN: Code duplicated, block: B:61:0x00ad  */
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r1v1, types: [byte[]] */
+    /* JADX WARN: Type inference failed for: r1v11 */
     /* JADX WARN: Type inference failed for: r1v12 */
-    /* JADX WARN: Type inference failed for: r1v13 */
+    /* JADX WARN: Type inference failed for: r1v14 */
     /* JADX WARN: Type inference failed for: r1v15 */
     /* JADX WARN: Type inference failed for: r1v16 */
-    /* JADX WARN: Type inference failed for: r1v17 */
     /* JADX WARN: Type inference failed for: r1v2 */
     /* JADX WARN: Type inference failed for: r1v3 */
-    /* JADX WARN: Type inference failed for: r1v4 */
-    /* JADX WARN: Type inference failed for: r1v5, types: [java.io.Closeable] */
-    /* JADX WARN: Type inference failed for: r1v6, types: [android.content.res.AssetManager$AssetInputStream, java.io.Closeable, java.io.InputStream] */
-    /* JADX WARN: Type inference failed for: r1v7, types: [java.io.Closeable, java.io.InputStream] */
-    /* JADX WARN: Type inference failed for: r1v8 */
+    /* JADX WARN: Type inference failed for: r1v4, types: [java.io.Closeable] */
+    /* JADX WARN: Type inference failed for: r1v5, types: [android.content.res.AssetManager$AssetInputStream, java.io.Closeable, java.io.InputStream] */
+    /* JADX WARN: Type inference failed for: r1v6, types: [java.io.Closeable, java.io.InputStream] */
+    /* JADX WARN: Type inference failed for: r1v7 */
     /* JADX WARN: Type inference failed for: r2v0 */
     /* JADX WARN: Type inference failed for: r2v1 */
     /* JADX WARN: Type inference failed for: r2v2, types: [java.io.Closeable] */
@@ -1993,6 +1903,7 @@ public class ExifInterface {
     @Nullable
     public byte[] getThumbnailBytes() throws Throwable {
         FileDescriptor fileDescriptor;
+        FileDescriptor fileDescriptor2;
         ?? fileInputStream;
         ?? r2 = 0;
         r2 = 0;
@@ -2015,70 +1926,84 @@ public class ExifInterface {
                         }
                         fileInputStream2.reset();
                         fileInputStream = fileInputStream2;
-                        fileDescriptor = null;
+                        fileDescriptor2 = null;
                         fileInputStream2 = fileInputStream;
                     } catch (Exception e) {
                         e = e;
-                        fileDescriptor = null;
+                        fileDescriptor2 = null;
                         Log.d("ExifInterface", "Encountered exception while getting thumbnail", e);
                         ExifInterfaceUtils.closeQuietly(fileInputStream2);
-                        if (fileDescriptor != null) {
-                            ExifInterfaceUtils.closeFileDescriptor(fileDescriptor);
+                        if (fileDescriptor2 != null) {
+                            ExifInterfaceUtils.closeFileDescriptor(fileDescriptor2);
                         }
                         return null;
                     } catch (Throwable th) {
                         th = th;
                         fileDescriptor = null;
+                        r2 = fileInputStream2;
+                        ExifInterfaceUtils.closeQuietly(r2);
+                        if (fileDescriptor != null) {
+                            ExifInterfaceUtils.closeFileDescriptor(fileDescriptor);
+                        }
+                        throw th;
                     }
                 } else if (this.mFilename != null) {
                     fileInputStream = new FileInputStream(this.mFilename);
-                    fileDescriptor = null;
+                    fileDescriptor2 = null;
                     fileInputStream2 = fileInputStream;
                 } else {
                     FileDescriptor fileDescriptorDup = ExifInterfaceUtils.Api21Impl.dup(this.mSeekableFileDescriptor);
                     try {
                         ExifInterfaceUtils.Api21Impl.lseek(fileDescriptorDup, 0L, OsConstants.SEEK_SET);
-                        fileDescriptor = fileDescriptorDup;
+                        fileDescriptor2 = fileDescriptorDup;
                         fileInputStream2 = new FileInputStream(fileDescriptorDup);
                     } catch (Exception e2) {
                         e = e2;
-                        fileDescriptor = fileDescriptorDup;
+                        fileDescriptor2 = fileDescriptorDup;
                         fileInputStream2 = 0;
                         Log.d("ExifInterface", "Encountered exception while getting thumbnail", e);
                         ExifInterfaceUtils.closeQuietly(fileInputStream2);
-                        if (fileDescriptor != null) {
-                            ExifInterfaceUtils.closeFileDescriptor(fileDescriptor);
+                        if (fileDescriptor2 != null) {
+                            ExifInterfaceUtils.closeFileDescriptor(fileDescriptor2);
                         }
                         return null;
                     } catch (Throwable th2) {
                         th = th2;
                         fileDescriptor = fileDescriptorDup;
+                        ExifInterfaceUtils.closeQuietly(r2);
+                        if (fileDescriptor != null) {
+                            ExifInterfaceUtils.closeFileDescriptor(fileDescriptor);
+                        }
+                        throw th;
                     }
                 }
                 try {
-                    ByteOrderedDataInputStream byteOrderedDataInputStream = new ByteOrderedDataInputStream((InputStream) fileInputStream2);
-                    byteOrderedDataInputStream.skipFully(this.mThumbnailOffset + this.mOffsetToExifData);
+                    if (fileInputStream2.skip(this.mThumbnailOffset + this.mOffsetToExifData) != this.mThumbnailOffset + this.mOffsetToExifData) {
+                        throw new IOException("Corrupted image");
+                    }
                     byte[] bArr = new byte[this.mThumbnailLength];
-                    byteOrderedDataInputStream.readFully(bArr);
+                    if (fileInputStream2.read(bArr) != this.mThumbnailLength) {
+                        throw new IOException("Corrupted image");
+                    }
                     this.mThumbnailBytes = bArr;
                     ExifInterfaceUtils.closeQuietly(fileInputStream2);
-                    if (fileDescriptor != null) {
-                        ExifInterfaceUtils.closeFileDescriptor(fileDescriptor);
+                    if (fileDescriptor2 != null) {
+                        ExifInterfaceUtils.closeFileDescriptor(fileDescriptor2);
                     }
                     return bArr;
                 } catch (Exception e3) {
                     e = e3;
                     Log.d("ExifInterface", "Encountered exception while getting thumbnail", e);
                     ExifInterfaceUtils.closeQuietly(fileInputStream2);
-                    if (fileDescriptor != null) {
-                        ExifInterfaceUtils.closeFileDescriptor(fileDescriptor);
+                    if (fileDescriptor2 != null) {
+                        ExifInterfaceUtils.closeFileDescriptor(fileDescriptor2);
                     }
                     return null;
                 }
             } catch (Exception e4) {
                 e = e4;
                 fileInputStream2 = 0;
-                fileDescriptor = null;
+                fileDescriptor2 = null;
             } catch (Throwable th3) {
                 th = th3;
                 fileDescriptor = null;
@@ -2086,12 +2011,6 @@ public class ExifInterface {
         } catch (Throwable th4) {
             th = th4;
         }
-        r2 = fileInputStream2;
-        ExifInterfaceUtils.closeQuietly(r2);
-        if (fileDescriptor != null) {
-            ExifInterfaceUtils.closeFileDescriptor(fileDescriptor);
-        }
-        throw th;
     }
 
     @Nullable
@@ -2112,7 +2031,7 @@ public class ExifInterface {
             for (int i2 = 0; i2 < length; i2++) {
                 byte[] bArr = this.mThumbnailBytes;
                 int i3 = i2 * 3;
-                iArr[i2] = (bArr[i3] << Ascii.DLE) + (bArr[i3 + 1] << 8) + bArr[i3 + 2];
+                iArr[i2] = (bArr[i3] << 16) + (bArr[i3 + 1] << 8) + bArr[i3 + 2];
             }
             ExifAttribute exifAttribute = (ExifAttribute) this.mAttributes[4].get(TAG_THUMBNAIL_IMAGE_LENGTH);
             ExifAttribute exifAttribute2 = (ExifAttribute) this.mAttributes[4].get(TAG_THUMBNAIL_IMAGE_WIDTH);
@@ -2237,7 +2156,7 @@ public class ExifInterface {
     }
 
     public void setAltitude(double d) {
-        String str = d >= AudioStats.AUDIO_AMPLITUDE_NONE ? "0" : "1";
+        String str = d >= AudioStats.AUDIO_AMPLITUDE_NONE ? "0" : IcyHeaders.REQUEST_HEADER_ENABLE_METADATA_VALUE;
         setAttribute(TAG_GPS_ALTITUDE, new Rational(Math.abs(d)).toString());
         setAttribute(TAG_GPS_ALTITUDE_REF, str);
     }
@@ -2290,8 +2209,8 @@ public class ExifInterface {
                     String strSubstring = str3.substring(0, 1);
                     int i2 = Integer.parseInt(str3.substring(1, 3));
                     int i3 = Integer.parseInt(str3.substring(4, 6));
-                    if ((Marker.ANY_NON_NULL_MARKER.equals(strSubstring) || "-".equals(strSubstring)) && ":".equals(str3.substring(3, 4)) && i2 <= 14) {
-                        int i4 = ((i2 * 60) + i3) * OneIDTracker.CONTEXT_TIMEOUT_MILLI_SEC;
+                    if (("+".equals(strSubstring) || "-".equals(strSubstring)) && ":".equals(str3.substring(3, 4)) && i2 <= 14) {
+                        int i4 = ((i2 * 60) + i3) * 60000;
                         if (!"-".equals(strSubstring)) {
                             i = -1;
                         }
@@ -2388,8 +2307,8 @@ public class ExifInterface {
     }
 
     private int getMimeType(BufferedInputStream bufferedInputStream) throws IOException {
-        bufferedInputStream.mark(5000);
-        byte[] bArr = new byte[5000];
+        bufferedInputStream.mark(DefaultLoadControl.DEFAULT_BUFFER_FOR_PLAYBACK_AFTER_REBUFFER_MS);
+        byte[] bArr = new byte[DefaultLoadControl.DEFAULT_BUFFER_FOR_PLAYBACK_AFTER_REBUFFER_MS];
         bufferedInputStream.read(bArr);
         bufferedInputStream.reset();
         if (isJpegFormat(bArr)) {
@@ -2446,7 +2365,7 @@ public class ExifInterface {
                 try {
                     long length = byteOrderedDataInputStream2.readInt();
                     byte[] bArr2 = new byte[4];
-                    byteOrderedDataInputStream2.readFully(bArr2);
+                    byteOrderedDataInputStream2.read(bArr2);
                     if (!Arrays.equals(bArr2, HEIF_TYPE_FTYP)) {
                         byteOrderedDataInputStream2.close();
                         return false;
@@ -2473,22 +2392,20 @@ public class ExifInterface {
                     boolean z = false;
                     boolean z2 = false;
                     for (long j3 = 0; j3 < j2 / 4; j3++) {
-                        try {
-                            byteOrderedDataInputStream2.readFully(bArr3);
-                            if (j3 != 1) {
-                                if (Arrays.equals(bArr3, HEIF_BRAND_MIF1)) {
-                                    z = true;
-                                } else if (Arrays.equals(bArr3, HEIF_BRAND_HEIC)) {
-                                    z2 = true;
-                                }
-                                if (z && z2) {
-                                    byteOrderedDataInputStream2.close();
-                                    return true;
-                                }
-                            }
-                        } catch (EOFException unused) {
+                        if (byteOrderedDataInputStream2.read(bArr3) != 4) {
                             byteOrderedDataInputStream2.close();
                             return false;
+                        }
+                        if (j3 != 1) {
+                            if (Arrays.equals(bArr3, HEIF_BRAND_MIF1)) {
+                                z = true;
+                            } else if (Arrays.equals(bArr3, HEIF_BRAND_HEIC)) {
+                                z2 = true;
+                            }
+                            if (z && z2) {
+                                byteOrderedDataInputStream2.close();
+                                return true;
+                            }
                         }
                     }
                     byteOrderedDataInputStream2.close();
@@ -2509,13 +2426,13 @@ public class ExifInterface {
                     }
                     throw th;
                 }
-            } catch (Throwable th2) {
-                th = th2;
+            } catch (Exception e2) {
+                e = e2;
             }
-        } catch (Exception e2) {
-            e = e2;
+            return false;
+        } catch (Throwable th2) {
+            th = th2;
         }
-        return false;
     }
 
     private boolean isOrfFormat(byte[] bArr) throws Throwable {
@@ -2639,134 +2556,33 @@ public class ExifInterface {
         }
     }
 
-    /* JADX WARN: Code duplicated, block: B:59:0x0170 A[LOOP:0: B:10:0x0037->B:59:0x0170, LOOP_END] */
-    /* JADX WARN: Code duplicated, block: B:76:0x0177 A[SYNTHETIC] */
-    private void getJpegAttributes(ByteOrderedDataInputStream byteOrderedDataInputStream, int i, int i2) throws Throwable {
-        if (DEBUG) {
-            Log.d("ExifInterface", "getJpegAttributes starting with: " + byteOrderedDataInputStream);
-        }
-        byteOrderedDataInputStream.setByteOrder(ByteOrder.BIG_ENDIAN);
-        byte b = byteOrderedDataInputStream.readByte();
-        byte b2 = -1;
-        if (b != -1) {
-            throw new IOException("Invalid marker: " + Integer.toHexString(b & 255));
-        }
-        if (byteOrderedDataInputStream.readByte() != -40) {
-            throw new IOException("Invalid marker: " + Integer.toHexString(b & 255));
-        }
-        int i3 = 2;
-        while (true) {
-            byte b3 = byteOrderedDataInputStream.readByte();
-            if (b3 != b2) {
-                throw new IOException("Invalid marker:" + Integer.toHexString(b3 & 255));
-            }
-            byte b4 = byteOrderedDataInputStream.readByte();
-            boolean z = DEBUG;
-            if (z) {
-                Log.d("ExifInterface", "Found JPEG segment indicator: " + Integer.toHexString(b4 & 255));
-            }
-            if (b4 != -39 && b4 != -38) {
-                int unsignedShort = byteOrderedDataInputStream.readUnsignedShort();
-                int i4 = unsignedShort - 2;
-                int i5 = i3 + 4;
-                if (z) {
-                    Log.d("ExifInterface", "JPEG segment: " + Integer.toHexString(b4 & 255) + " (length: " + unsignedShort + ")");
-                }
-                String str = "Invalid length";
-                if (i4 < 0) {
-                    throw new IOException("Invalid length");
-                }
-                if (b4 != -31) {
-                    if (b4 != -2) {
-                        switch (b4) {
-                            case -64:
-                            case -63:
-                            case -62:
-                            case -61:
-                                break;
-                            default:
-                                switch (b4) {
-                                    case -59:
-                                    case -58:
-                                    case -57:
-                                        break;
-                                    default:
-                                        switch (b4) {
-                                            case -55:
-                                            case -54:
-                                            case -53:
-                                                break;
-                                            default:
-                                                switch (b4) {
-                                                    case -51:
-                                                    case -50:
-                                                    case -49:
-                                                        break;
-                                                    default:
-                                                        str = "Invalid length";
-                                                        break;
-                                                }
-                                                break;
-                                        }
-                                        break;
-                                }
-                                break;
-                        }
-                        byteOrderedDataInputStream.skipFully(1);
-                        this.mAttributes[i2].put(i2 != 4 ? TAG_IMAGE_LENGTH : TAG_THUMBNAIL_IMAGE_LENGTH, ExifAttribute.createULong(byteOrderedDataInputStream.readUnsignedShort(), this.mExifByteOrder));
-                        this.mAttributes[i2].put(i2 != 4 ? TAG_IMAGE_WIDTH : TAG_THUMBNAIL_IMAGE_WIDTH, ExifAttribute.createULong(byteOrderedDataInputStream.readUnsignedShort(), this.mExifByteOrder));
-                        i4 = unsignedShort - 7;
-                        str = "Invalid length";
-                    } else {
-                        byte[] bArr = new byte[i4];
-                        byteOrderedDataInputStream.readFully(bArr);
-                        if (getAttribute(TAG_USER_COMMENT) == null) {
-                            this.mAttributes[1].put(TAG_USER_COMMENT, ExifAttribute.createString(new String(bArr, ASCII)));
-                        }
-                        str = "Invalid length";
-                    }
-                    if (i4 >= 0) {
-                        throw new IOException(str);
-                    }
-                    byteOrderedDataInputStream.skipFully(i4);
-                    i3 = i5 + i4;
-                    b2 = -1;
-                } else {
-                    byte[] bArr2 = new byte[i4];
-                    byteOrderedDataInputStream.readFully(bArr2);
-                    int i6 = i5 + i4;
-                    byte[] bArr3 = IDENTIFIER_EXIF_APP1;
-                    if (ExifInterfaceUtils.startsWith(bArr2, bArr3)) {
-                        byte[] bArrCopyOfRange = Arrays.copyOfRange(bArr2, bArr3.length, i4);
-                        this.mOffsetToExifData = i + i5 + bArr3.length;
-                        readExifSegment(bArrCopyOfRange, i2);
-                        setThumbnailData(new ByteOrderedDataInputStream(bArrCopyOfRange));
-                    } else {
-                        byte[] bArr4 = IDENTIFIER_XMP_APP1;
-                        if (ExifInterfaceUtils.startsWith(bArr2, bArr4)) {
-                            int length = i5 + bArr4.length;
-                            byte[] bArrCopyOfRange2 = Arrays.copyOfRange(bArr2, bArr4.length, i4);
-                            if (getAttribute(TAG_XMP) == null) {
-                                this.mAttributes[0].put(TAG_XMP, new ExifAttribute(1, bArrCopyOfRange2.length, length, bArrCopyOfRange2));
-                                this.mXmpIsFromSeparateMarker = true;
-                            }
-                        }
-                        i5 = i6;
-                    }
-                    i5 = i6;
-                }
-                i4 = 0;
-                if (i4 >= 0) {
-                    throw new IOException(str);
-                }
-                byteOrderedDataInputStream.skipFully(i4);
-                i3 = i5 + i4;
-                b2 = -1;
-            } else {
-                byteOrderedDataInputStream.setByteOrder(this.mExifByteOrder);
-                return;
-            }
-        }
+    /* JADX WARN: Code duplicated, block: B:34:0x00b7 A[FALL_THROUGH] */
+    /* JADX WARN: Code duplicated, block: B:36:0x00c0  */
+    /* JADX WARN: Code duplicated, block: B:37:0x00c3  */
+    /* JADX WARN: Code duplicated, block: B:40:0x00d9  */
+    /* JADX WARN: Code duplicated, block: B:41:0x00dc  */
+    /* JADX WARN: Code duplicated, block: B:63:0x017b A[LOOP:0: B:10:0x0037->B:63:0x017b, LOOP_END] */
+    /* JADX WARN: Code duplicated, block: B:81:0x0182 A[SYNTHETIC] */
+    /*  JADX ERROR: UnsupportedOperationException in pass: RegionMakerVisitor
+        java.lang.UnsupportedOperationException
+        	at java.base/java.util.Collections$UnmodifiableCollection.add(Collections.java:1092)
+        	at jadx.core.dex.visitors.regions.maker.SwitchRegionMaker$1.leaveRegion(SwitchRegionMaker.java:419)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:91)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverse(DepthRegionTraversal.java:31)
+        	at jadx.core.dex.visitors.regions.maker.SwitchRegionMaker.insertBreaksForCase(SwitchRegionMaker.java:399)
+        	at jadx.core.dex.visitors.regions.maker.SwitchRegionMaker.insertBreaks(SwitchRegionMaker.java:89)
+        	at jadx.core.dex.visitors.regions.PostProcessRegions.leaveRegion(PostProcessRegions.java:31)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverseInternal(DepthRegionTraversal.java:91)
+        	at jadx.core.dex.visitors.regions.DepthRegionTraversal.traverse(DepthRegionTraversal.java:27)
+        	at jadx.core.dex.visitors.regions.PostProcessRegions.process(PostProcessRegions.java:21)
+        	at jadx.core.dex.visitors.regions.RegionMakerVisitor.visit(RegionMakerVisitor.java:31)
+        */
+    private void getJpegAttributes(androidx.exifinterface.media.ExifInterface.ByteOrderedDataInputStream r22, int r23, int r24) throws java.lang.Throwable {
+        /*
+            Method dump skipped, instruction units count: 532
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.exifinterface.media.ExifInterface.getJpegAttributes(androidx.exifinterface.media.ExifInterface$ByteOrderedDataInputStream, int, int):void");
     }
 
     private void getRawAttributes(SeekableByteOrderedDataInputStream seekableByteOrderedDataInputStream) throws Throwable {
@@ -2799,15 +2615,15 @@ public class ExifInterface {
         byte[] bArr = new byte[4];
         byte[] bArr2 = new byte[4];
         byte[] bArr3 = new byte[4];
-        byteOrderedDataInputStream.readFully(bArr);
-        byteOrderedDataInputStream.readFully(bArr2);
-        byteOrderedDataInputStream.readFully(bArr3);
+        byteOrderedDataInputStream.read(bArr);
+        byteOrderedDataInputStream.read(bArr2);
+        byteOrderedDataInputStream.read(bArr3);
         int i = ByteBuffer.wrap(bArr).getInt();
         int i2 = ByteBuffer.wrap(bArr2).getInt();
         int i3 = ByteBuffer.wrap(bArr3).getInt();
         byte[] bArr4 = new byte[i2];
         byteOrderedDataInputStream.skipFully(i - byteOrderedDataInputStream.position());
-        byteOrderedDataInputStream.readFully(bArr4);
+        byteOrderedDataInputStream.read(bArr4);
         getJpegAttributes(new ByteOrderedDataInputStream(bArr4), i, 5);
         byteOrderedDataInputStream.skipFully(i3 - byteOrderedDataInputStream.position());
         byteOrderedDataInputStream.setByteOrder(ByteOrder.BIG_ENDIAN);
@@ -2890,11 +2706,11 @@ public class ExifInterface {
                 String strExtractMetadata5 = mediaMetadataRetriever.extractMetadata(34);
                 String strExtractMetadata6 = mediaMetadataRetriever.extractMetadata(26);
                 String strExtractMetadata7 = mediaMetadataRetriever.extractMetadata(17);
-                if (BooleanUtils.YES.equals(strExtractMetadata6)) {
+                if ("yes".equals(strExtractMetadata6)) {
                     strExtractMetadata = mediaMetadataRetriever.extractMetadata(29);
                     strExtractMetadata2 = mediaMetadataRetriever.extractMetadata(30);
                     strExtractMetadata3 = mediaMetadataRetriever.extractMetadata(31);
-                } else if (BooleanUtils.YES.equals(strExtractMetadata7)) {
+                } else if ("yes".equals(strExtractMetadata7)) {
                     strExtractMetadata = mediaMetadataRetriever.extractMetadata(18);
                     strExtractMetadata2 = mediaMetadataRetriever.extractMetadata(19);
                     strExtractMetadata3 = mediaMetadataRetriever.extractMetadata(24);
@@ -2928,14 +2744,18 @@ public class ExifInterface {
                     }
                     seekableByteOrderedDataInputStream.seek(i3);
                     byte[] bArr = new byte[6];
-                    seekableByteOrderedDataInputStream.readFully(bArr);
+                    if (seekableByteOrderedDataInputStream.read(bArr) != 6) {
+                        throw new IOException("Can't read identifier");
+                    }
                     int i5 = i3 + 6;
                     int i6 = i4 - 6;
                     if (!Arrays.equals(bArr, IDENTIFIER_EXIF_APP1)) {
                         throw new IOException("Invalid identifier");
                     }
                     byte[] bArr2 = new byte[i6];
-                    seekableByteOrderedDataInputStream.readFully(bArr2);
+                    if (seekableByteOrderedDataInputStream.read(bArr2) != i6) {
+                        throw new IOException("Can't read exif");
+                    }
                     this.mOffsetToExifData = i5;
                     readExifSegment(bArr2, 0);
                 }
@@ -3044,7 +2864,9 @@ public class ExifInterface {
             try {
                 int i = byteOrderedDataInputStream.readInt();
                 byte[] bArr2 = new byte[4];
-                byteOrderedDataInputStream.readFully(bArr2);
+                if (byteOrderedDataInputStream.read(bArr2) != 4) {
+                    throw new IOException("Encountered invalid length while parsing PNG chunktype");
+                }
                 int i2 = length + 8;
                 if (i2 == 16 && !Arrays.equals(bArr2, PNG_CHUNK_TYPE_IHDR)) {
                     throw new IOException("Encountered invalid PNG file--IHDR chunk should appearas the first chunk");
@@ -3054,7 +2876,9 @@ public class ExifInterface {
                 }
                 if (Arrays.equals(bArr2, PNG_CHUNK_TYPE_EXIF)) {
                     byte[] bArr3 = new byte[i];
-                    byteOrderedDataInputStream.readFully(bArr3);
+                    if (byteOrderedDataInputStream.read(bArr3) != i) {
+                        throw new IOException("Failed to read given length for given PNG chunk type: " + ExifInterfaceUtils.byteArrayToHexString(bArr2));
+                    }
                     int i3 = byteOrderedDataInputStream.readInt();
                     CRC32 crc32 = new CRC32();
                     crc32.update(bArr2);
@@ -3090,12 +2914,16 @@ public class ExifInterface {
         while (true) {
             try {
                 byte[] bArr2 = new byte[4];
-                byteOrderedDataInputStream.readFully(bArr2);
+                if (byteOrderedDataInputStream.read(bArr2) != 4) {
+                    throw new IOException("Encountered invalid length while parsing WebP chunktype");
+                }
                 int i2 = byteOrderedDataInputStream.readInt();
                 int i3 = length + 8;
                 if (Arrays.equals(WEBP_CHUNK_TYPE_EXIF, bArr2)) {
                     byte[] bArr3 = new byte[i2];
-                    byteOrderedDataInputStream.readFully(bArr3);
+                    if (byteOrderedDataInputStream.read(bArr3) != i2) {
+                        throw new IOException("Failed to read given length for given PNG chunk type: " + ExifInterfaceUtils.byteArrayToHexString(bArr2));
+                    }
                     this.mOffsetToExifData = i3;
                     readExifSegment(bArr3, 0);
                     setThumbnailData(new ByteOrderedDataInputStream(bArr3));
@@ -3156,7 +2984,9 @@ public class ExifInterface {
                 }
                 byte[] bArr2 = new byte[6];
                 if (i >= 6) {
-                    byteOrderedDataInputStream.readFully(bArr2);
+                    if (byteOrderedDataInputStream.read(bArr2) != 6) {
+                        throw new IOException("Invalid exif");
+                    }
                     if (Arrays.equals(bArr2, IDENTIFIER_EXIF_APP1)) {
                         byteOrderedDataInputStream.skipFully(unsignedShort - 8);
                     }
@@ -3244,7 +3074,6 @@ public class ExifInterface {
         int i;
         int i2;
         int i3;
-        boolean z;
         if (DEBUG) {
             Log.d("ExifInterface", "saveWebpAttributes starting with (inputStream: " + inputStream + ", outputStream: " + outputStream + ")");
         }
@@ -3273,30 +3102,27 @@ public class ExifInterface {
                         writeExifSegment(byteOrderedDataOutputStream2);
                     } else {
                         byte[] bArr3 = new byte[4];
-                        byteOrderedDataInputStream.readFully(bArr3);
+                        if (byteOrderedDataInputStream.read(bArr3) != 4) {
+                            throw new IOException("Encountered invalid length while parsing WebP chunk type");
+                        }
                         byte[] bArr4 = WEBP_CHUNK_TYPE_VP8X;
-                        boolean z2 = true;
+                        boolean z = true;
                         if (Arrays.equals(bArr3, bArr4)) {
                             int i6 = byteOrderedDataInputStream.readInt();
                             byte[] bArr5 = new byte[i6 % 2 == 1 ? i6 + 1 : i6];
-                            byteOrderedDataInputStream.readFully(bArr5);
+                            byteOrderedDataInputStream.read(bArr5);
                             byte b = (byte) (8 | bArr5[0]);
                             bArr5[0] = b;
-                            boolean z3 = ((b >> 1) & 1) == 1;
+                            boolean z2 = ((b >> 1) & 1) == 1;
                             byteOrderedDataOutputStream2.write(bArr4);
                             byteOrderedDataOutputStream2.writeInt(i6);
                             byteOrderedDataOutputStream2.write(bArr5);
-                            if (z3) {
+                            if (z2) {
                                 copyChunksUpToGivenChunkType(byteOrderedDataInputStream, byteOrderedDataOutputStream2, WEBP_CHUNK_TYPE_ANIM, null);
                                 while (true) {
                                     byte[] bArr6 = new byte[4];
-                                    try {
-                                        byteOrderedDataInputStream.readFully(bArr6);
-                                        z = !Arrays.equals(bArr6, WEBP_CHUNK_TYPE_ANMF);
-                                    } catch (EOFException unused) {
-                                        z = true;
-                                    }
-                                    if (z) {
+                                    inputStream.read(bArr6);
+                                    if (!Arrays.equals(bArr6, WEBP_CHUNK_TYPE_ANMF)) {
                                         break;
                                     } else {
                                         copyWebPChunk(byteOrderedDataInputStream, byteOrderedDataOutputStream2, bArr6);
@@ -3314,60 +3140,58 @@ public class ExifInterface {
                                 int i8 = i7 % 2 == 1 ? i7 + 1 : i7;
                                 byte[] bArr8 = new byte[3];
                                 if (Arrays.equals(bArr3, bArr7)) {
-                                    byteOrderedDataInputStream.readFully(bArr8);
+                                    byteOrderedDataInputStream.read(bArr8);
                                     byte[] bArr9 = new byte[3];
-                                    byteOrderedDataInputStream.readFully(bArr9);
-                                    if (!Arrays.equals(WEBP_VP8_SIGNATURE, bArr9)) {
-                                        throw new IOException("Error checking VP8 signature");
+                                    if (byteOrderedDataInputStream.read(bArr9) != 3 || !Arrays.equals(WEBP_VP8_SIGNATURE, bArr9)) {
+                                        throw new IOException("Encountered error while checking VP8 signature");
                                     }
-                                    int i9 = byteOrderedDataInputStream.readInt();
-                                    i3 = (i9 << 2) >> 18;
+                                    i = byteOrderedDataInputStream.readInt();
                                     i8 -= 10;
-                                    i = (i9 << 18) >> 18;
-                                    i2 = i9;
-                                    z2 = false;
+                                    i3 = (i << 2) >> 18;
+                                    i2 = (i << 18) >> 18;
+                                    z = false;
                                 } else if (!Arrays.equals(bArr3, WEBP_CHUNK_TYPE_VP8L)) {
                                     i = 0;
-                                    z2 = false;
+                                    z = false;
                                     i2 = 0;
                                     i3 = 0;
                                 } else {
                                     if (byteOrderedDataInputStream.readByte() != 47) {
-                                        throw new IOException("Error checking VP8L signature");
+                                        throw new IOException("Encountered error while checking VP8L signature");
                                     }
-                                    i2 = byteOrderedDataInputStream.readInt();
-                                    i = (i2 & 16383) + 1;
-                                    i3 = ((i2 & 268419072) >>> 14) + 1;
-                                    if ((i2 & 268435456) == 0) {
-                                        z2 = false;
+                                    i = byteOrderedDataInputStream.readInt();
+                                    i2 = (i & 16383) + 1;
+                                    i3 = ((i & 268419072) >>> 14) + 1;
+                                    if ((i & 268435456) == 0) {
+                                        z = false;
                                     }
                                     i8 -= 5;
                                 }
                                 byteOrderedDataOutputStream2.write(bArr4);
                                 byteOrderedDataOutputStream2.writeInt(10);
                                 byte[] bArr10 = new byte[10];
-                                if (z2) {
-                                    bArr10[0] = (byte) (bArr10[0] | Ascii.DLE);
+                                if (z) {
+                                    bArr10[0] = (byte) (bArr10[0] | 16);
                                 }
                                 bArr10[0] = (byte) (bArr10[0] | 8);
-                                int i10 = i - 1;
-                                int i11 = i3 - 1;
-                                bArr10[4] = (byte) i10;
-                                bArr10[5] = (byte) (i10 >> 8);
-                                bArr10[6] = (byte) (i10 >> 16);
-                                bArr10[7] = (byte) i11;
-                                bArr10[8] = (byte) (i11 >> 8);
-                                bArr10[9] = (byte) (i11 >> 16);
+                                int i9 = i2 - 1;
+                                int i10 = i3 - 1;
+                                bArr10[4] = (byte) i9;
+                                bArr10[5] = (byte) (i9 >> 8);
+                                bArr10[6] = (byte) (i9 >> 16);
+                                bArr10[7] = (byte) i10;
+                                bArr10[8] = (byte) (i10 >> 8);
+                                bArr10[9] = (byte) (i10 >> 16);
                                 byteOrderedDataOutputStream2.write(bArr10);
                                 byteOrderedDataOutputStream2.write(bArr3);
                                 byteOrderedDataOutputStream2.writeInt(i7);
                                 if (Arrays.equals(bArr3, bArr7)) {
                                     byteOrderedDataOutputStream2.write(bArr8);
                                     byteOrderedDataOutputStream2.write(WEBP_VP8_SIGNATURE);
-                                    byteOrderedDataOutputStream2.writeInt(i2);
+                                    byteOrderedDataOutputStream2.writeInt(i);
                                 } else if (Arrays.equals(bArr3, WEBP_CHUNK_TYPE_VP8L)) {
                                     byteOrderedDataOutputStream2.write(47);
-                                    byteOrderedDataOutputStream2.writeInt(i2);
+                                    byteOrderedDataOutputStream2.writeInt(i);
                                 }
                                 ExifInterfaceUtils.copy(byteOrderedDataInputStream, byteOrderedDataOutputStream2, i8);
                                 writeExifSegment(byteOrderedDataOutputStream2);
@@ -3391,18 +3215,31 @@ public class ExifInterface {
                     ExifInterfaceUtils.closeQuietly(byteArrayOutputStream);
                     throw th;
                 }
-            } catch (Throwable th2) {
-                th = th2;
+            } catch (Exception e2) {
+                e = e2;
             }
-        } catch (Exception e2) {
-            e = e2;
+        } catch (Throwable th2) {
+            th = th2;
         }
     }
 
     private void copyChunksUpToGivenChunkType(ByteOrderedDataInputStream byteOrderedDataInputStream, ByteOrderedDataOutputStream byteOrderedDataOutputStream, byte[] bArr, byte[] bArr2) throws IOException {
+        String str;
         while (true) {
             byte[] bArr3 = new byte[4];
-            byteOrderedDataInputStream.readFully(bArr3);
+            if (byteOrderedDataInputStream.read(bArr3) != 4) {
+                StringBuilder sb = new StringBuilder();
+                sb.append("Encountered invalid length while copying WebP chunks up tochunk type ");
+                Charset charset = ASCII;
+                sb.append(new String(bArr, charset));
+                if (bArr2 == null) {
+                    str = "";
+                } else {
+                    str = " or " + new String(bArr2, charset);
+                }
+                sb.append(str);
+                throw new IOException(sb.toString());
+            }
             copyWebPChunk(byteOrderedDataInputStream, byteOrderedDataOutputStream, bArr3);
             if (Arrays.equals(bArr3, bArr)) {
                 return;
@@ -3484,40 +3321,42 @@ public class ExifInterface {
         }
     }
 
-    /* JADX WARN: Code duplicated, block: B:100:0x0282  */
-    /* JADX WARN: Code duplicated, block: B:102:0x0299  */
-    /* JADX WARN: Code duplicated, block: B:105:0x02bd  */
-    /* JADX WARN: Code duplicated, block: B:107:0x02f1  */
-    /* JADX WARN: Code duplicated, block: B:110:0x02fd  */
-    /* JADX WARN: Code duplicated, block: B:112:0x0307  */
-    /* JADX WARN: Code duplicated, block: B:121:0x0335  */
-    /* JADX WARN: Code duplicated, block: B:145:0x0338 A[SYNTHETIC] */
-    /* JADX WARN: Code duplicated, block: B:46:0x012a  */
-    /* JADX WARN: Code duplicated, block: B:47:0x012f  */
-    /* JADX WARN: Code duplicated, block: B:49:0x0137  */
-    /* JADX WARN: Code duplicated, block: B:51:0x013d  */
-    /* JADX WARN: Code duplicated, block: B:54:0x0156  */
-    /* JADX WARN: Code duplicated, block: B:56:0x0164  */
-    /* JADX WARN: Code duplicated, block: B:58:0x0169  */
-    /* JADX WARN: Code duplicated, block: B:60:0x016c  */
-    /* JADX WARN: Code duplicated, block: B:63:0x01b0  */
-    /* JADX WARN: Code duplicated, block: B:65:0x01bb  */
-    /* JADX WARN: Code duplicated, block: B:68:0x01cf  */
-    /* JADX WARN: Code duplicated, block: B:71:0x01f0 A[DONT_INVERT] */
-    /* JADX WARN: Code duplicated, block: B:72:0x01f2  */
-    /* JADX WARN: Code duplicated, block: B:74:0x01f5 A[DONT_INVERT] */
-    /* JADX WARN: Code duplicated, block: B:75:0x01f7  */
-    /* JADX WARN: Code duplicated, block: B:77:0x01fb  */
-    /* JADX WARN: Code duplicated, block: B:82:0x0208  */
-    /* JADX WARN: Code duplicated, block: B:83:0x020d  */
-    /* JADX WARN: Code duplicated, block: B:84:0x0212  */
-    /* JADX WARN: Code duplicated, block: B:86:0x0219  */
-    /* JADX WARN: Code duplicated, block: B:89:0x0235  */
-    /* JADX WARN: Code duplicated, block: B:99:0x0280 A[DONT_INVERT] */
-    /* JADX WARN: Instruction removed from duplicated block: B:100:0x0282, please report this as an issue */
-    /* JADX WARN: Instruction removed from duplicated block: B:102:0x0299, please report this as an issue */
-    /* JADX WARN: Instruction removed from duplicated block: B:51:0x013d, please report this as an issue */
-    /* JADX WARN: Instruction removed from duplicated block: B:68:0x01cf, please report this as an issue */
+    /* JADX WARN: Code duplicated, block: B:100:0x02be  */
+    /* JADX WARN: Code duplicated, block: B:103:0x02ca  */
+    /* JADX WARN: Code duplicated, block: B:105:0x02d4  */
+    /* JADX WARN: Code duplicated, block: B:114:0x0302  */
+    /* JADX WARN: Code duplicated, block: B:138:0x0305 A[SYNTHETIC] */
+    /* JADX WARN: Code duplicated, block: B:46:0x0128  */
+    /* JADX WARN: Code duplicated, block: B:47:0x012d  */
+    /* JADX WARN: Code duplicated, block: B:49:0x0135  */
+    /* JADX WARN: Code duplicated, block: B:51:0x013b  */
+    /* JADX WARN: Code duplicated, block: B:54:0x0154  */
+    /* JADX WARN: Code duplicated, block: B:56:0x0162  */
+    /* JADX WARN: Code duplicated, block: B:58:0x0167  */
+    /* JADX WARN: Code duplicated, block: B:60:0x016a  */
+    /* JADX WARN: Code duplicated, block: B:63:0x01ae  */
+    /* JADX WARN: Code duplicated, block: B:65:0x01b9  */
+    /* JADX WARN: Code duplicated, block: B:68:0x01cd  */
+    /* JADX WARN: Code duplicated, block: B:71:0x01ee A[DONT_INVERT] */
+    /* JADX WARN: Code duplicated, block: B:72:0x01f0  */
+    /* JADX WARN: Code duplicated, block: B:74:0x01f3 A[DONT_INVERT] */
+    /* JADX WARN: Code duplicated, block: B:75:0x01f5  */
+    /* JADX WARN: Code duplicated, block: B:77:0x01f9  */
+    /* JADX WARN: Code duplicated, block: B:82:0x0206  */
+    /* JADX WARN: Code duplicated, block: B:83:0x020b  */
+    /* JADX WARN: Code duplicated, block: B:84:0x0210  */
+    /* JADX WARN: Code duplicated, block: B:86:0x0217  */
+    /* JADX WARN: Code duplicated, block: B:89:0x0230  */
+    /* JADX WARN: Code duplicated, block: B:91:0x023d  */
+    /* JADX WARN: Code duplicated, block: B:93:0x024a A[DONT_INVERT] */
+    /* JADX WARN: Code duplicated, block: B:94:0x024c  */
+    /* JADX WARN: Code duplicated, block: B:95:0x026e A[DONT_INVERT] */
+    /* JADX WARN: Code duplicated, block: B:96:0x0270  */
+    /* JADX WARN: Code duplicated, block: B:98:0x028a  */
+    /* JADX WARN: Instruction removed from duplicated block: B:51:0x013b, please report this as an issue */
+    /* JADX WARN: Instruction removed from duplicated block: B:68:0x01cd, please report this as an issue */
+    /* JADX WARN: Instruction removed from duplicated block: B:94:0x024c, please report this as an issue */
+    /* JADX WARN: Instruction removed from duplicated block: B:96:0x0270, please report this as an issue */
     private void readImageFileDirectory(SeekableByteOrderedDataInputStream seekableByteOrderedDataInputStream, int i) throws IOException {
         ExifTag exifTag;
         long j;
@@ -3529,9 +3368,8 @@ public class ExifInterface {
         long j3;
         int unsignedShort;
         long unsignedInt;
-        String str;
         int i3;
-        this.mAttributesOffsets.add(Integer.valueOf(seekableByteOrderedDataInputStream.position()));
+        this.mAttributesOffsets.add(Integer.valueOf(seekableByteOrderedDataInputStream.mPosition));
         short s = seekableByteOrderedDataInputStream.readShort();
         if (DEBUG) {
             Log.d("ExifInterface", "numberOfDirectoryEntry: " + ((int) s));
@@ -3628,19 +3466,15 @@ public class ExifInterface {
                                 if (z2) {
                                     Log.d("ExifInterface", String.format("Offset: %d, tagName: %s", Long.valueOf(unsignedInt), exifTag2.name));
                                 }
-                                if (unsignedInt > 0 || (seekableByteOrderedDataInputStream.length() != -1 && unsignedInt >= seekableByteOrderedDataInputStream.length())) {
-                                    if (z2) {
-                                        str = "Skip jump into the IFD since its offset is invalid: " + unsignedInt;
-                                        if (seekableByteOrderedDataInputStream.length() != -1) {
-                                            str = str + " (total length: " + seekableByteOrderedDataInputStream.length() + ")";
-                                        }
-                                        Log.d("ExifInterface", str);
+                                if (unsignedInt > 0) {
+                                    if (!this.mAttributesOffsets.contains(Integer.valueOf((int) unsignedInt))) {
+                                        seekableByteOrderedDataInputStream.seek(unsignedInt);
+                                        readImageFileDirectory(seekableByteOrderedDataInputStream, num.intValue());
+                                    } else if (z2) {
+                                        Log.d("ExifInterface", "Skip jump into the IFD since it has already been read: IfdType " + num + " (at " + unsignedInt + ")");
                                     }
-                                } else if (!this.mAttributesOffsets.contains(Integer.valueOf((int) unsignedInt))) {
-                                    seekableByteOrderedDataInputStream.seek(unsignedInt);
-                                    readImageFileDirectory(seekableByteOrderedDataInputStream, num.intValue());
                                 } else if (z2) {
-                                    Log.d("ExifInterface", "Skip jump into the IFD since it has already been read: IfdType " + num + " (at " + unsignedInt + ")");
+                                    Log.d("ExifInterface", "Skip jump into the IFD since its offset is invalid: " + unsignedInt);
                                 }
                                 seekableByteOrderedDataInputStream.seek(j2);
                             }
@@ -3649,19 +3483,14 @@ public class ExifInterface {
                                 Log.d("ExifInterface", String.format("Offset: %d, tagName: %s", Long.valueOf(unsignedInt), exifTag2.name));
                             }
                             if (unsignedInt > 0) {
-                                if (z2) {
-                                    str = "Skip jump into the IFD since its offset is invalid: " + unsignedInt;
-                                    if (seekableByteOrderedDataInputStream.length() != -1) {
-                                        str = str + " (total length: " + seekableByteOrderedDataInputStream.length() + ")";
-                                    }
-                                    Log.d("ExifInterface", str);
+                                if (!this.mAttributesOffsets.contains(Integer.valueOf((int) unsignedInt))) {
+                                    seekableByteOrderedDataInputStream.seek(unsignedInt);
+                                    readImageFileDirectory(seekableByteOrderedDataInputStream, num.intValue());
+                                } else if (z2) {
+                                    Log.d("ExifInterface", "Skip jump into the IFD since it has already been read: IfdType " + num + " (at " + unsignedInt + ")");
                                 }
                             } else if (z2) {
-                                str = "Skip jump into the IFD since its offset is invalid: " + unsignedInt;
-                                if (seekableByteOrderedDataInputStream.length() != -1) {
-                                    str = str + " (total length: " + seekableByteOrderedDataInputStream.length() + ")";
-                                }
-                                Log.d("ExifInterface", str);
+                                Log.d("ExifInterface", "Skip jump into the IFD since its offset is invalid: " + unsignedInt);
                             }
                             seekableByteOrderedDataInputStream.seek(j2);
                         } else {
@@ -3739,19 +3568,14 @@ public class ExifInterface {
                                 Log.d("ExifInterface", String.format("Offset: %d, tagName: %s", Long.valueOf(unsignedInt), exifTag2.name));
                             }
                             if (unsignedInt > 0) {
-                                if (z2) {
-                                    str = "Skip jump into the IFD since its offset is invalid: " + unsignedInt;
-                                    if (seekableByteOrderedDataInputStream.length() != -1) {
-                                        str = str + " (total length: " + seekableByteOrderedDataInputStream.length() + ")";
-                                    }
-                                    Log.d("ExifInterface", str);
+                                if (!this.mAttributesOffsets.contains(Integer.valueOf((int) unsignedInt))) {
+                                    seekableByteOrderedDataInputStream.seek(unsignedInt);
+                                    readImageFileDirectory(seekableByteOrderedDataInputStream, num.intValue());
+                                } else if (z2) {
+                                    Log.d("ExifInterface", "Skip jump into the IFD since it has already been read: IfdType " + num + " (at " + unsignedInt + ")");
                                 }
                             } else if (z2) {
-                                str = "Skip jump into the IFD since its offset is invalid: " + unsignedInt;
-                                if (seekableByteOrderedDataInputStream.length() != -1) {
-                                    str = str + " (total length: " + seekableByteOrderedDataInputStream.length() + ")";
-                                }
-                                Log.d("ExifInterface", str);
+                                Log.d("ExifInterface", "Skip jump into the IFD since its offset is invalid: " + unsignedInt);
                             }
                             seekableByteOrderedDataInputStream.seek(j2);
                         }
@@ -3760,19 +3584,14 @@ public class ExifInterface {
                             Log.d("ExifInterface", String.format("Offset: %d, tagName: %s", Long.valueOf(unsignedInt), exifTag2.name));
                         }
                         if (unsignedInt > 0) {
-                            if (z2) {
-                                str = "Skip jump into the IFD since its offset is invalid: " + unsignedInt;
-                                if (seekableByteOrderedDataInputStream.length() != -1) {
-                                    str = str + " (total length: " + seekableByteOrderedDataInputStream.length() + ")";
-                                }
-                                Log.d("ExifInterface", str);
+                            if (!this.mAttributesOffsets.contains(Integer.valueOf((int) unsignedInt))) {
+                                seekableByteOrderedDataInputStream.seek(unsignedInt);
+                                readImageFileDirectory(seekableByteOrderedDataInputStream, num.intValue());
+                            } else if (z2) {
+                                Log.d("ExifInterface", "Skip jump into the IFD since it has already been read: IfdType " + num + " (at " + unsignedInt + ")");
                             }
                         } else if (z2) {
-                            str = "Skip jump into the IFD since its offset is invalid: " + unsignedInt;
-                            if (seekableByteOrderedDataInputStream.length() != -1) {
-                                str = str + " (total length: " + seekableByteOrderedDataInputStream.length() + ")";
-                            }
-                            Log.d("ExifInterface", str);
+                            Log.d("ExifInterface", "Skip jump into the IFD since its offset is invalid: " + unsignedInt);
                         }
                         seekableByteOrderedDataInputStream.seek(j2);
                     } else {
@@ -3849,19 +3668,14 @@ public class ExifInterface {
                             Log.d("ExifInterface", String.format("Offset: %d, tagName: %s", Long.valueOf(unsignedInt), exifTag2.name));
                         }
                         if (unsignedInt > 0) {
-                            if (z2) {
-                                str = "Skip jump into the IFD since its offset is invalid: " + unsignedInt;
-                                if (seekableByteOrderedDataInputStream.length() != -1) {
-                                    str = str + " (total length: " + seekableByteOrderedDataInputStream.length() + ")";
-                                }
-                                Log.d("ExifInterface", str);
+                            if (!this.mAttributesOffsets.contains(Integer.valueOf((int) unsignedInt))) {
+                                seekableByteOrderedDataInputStream.seek(unsignedInt);
+                                readImageFileDirectory(seekableByteOrderedDataInputStream, num.intValue());
+                            } else if (z2) {
+                                Log.d("ExifInterface", "Skip jump into the IFD since it has already been read: IfdType " + num + " (at " + unsignedInt + ")");
                             }
                         } else if (z2) {
-                            str = "Skip jump into the IFD since its offset is invalid: " + unsignedInt;
-                            if (seekableByteOrderedDataInputStream.length() != -1) {
-                                str = str + " (total length: " + seekableByteOrderedDataInputStream.length() + ")";
-                            }
-                            Log.d("ExifInterface", str);
+                            Log.d("ExifInterface", "Skip jump into the IFD since its offset is invalid: " + unsignedInt);
                         }
                         seekableByteOrderedDataInputStream.seek(j2);
                     }
@@ -3870,19 +3684,14 @@ public class ExifInterface {
                         Log.d("ExifInterface", String.format("Offset: %d, tagName: %s", Long.valueOf(unsignedInt), exifTag2.name));
                     }
                     if (unsignedInt > 0) {
-                        if (z2) {
-                            str = "Skip jump into the IFD since its offset is invalid: " + unsignedInt;
-                            if (seekableByteOrderedDataInputStream.length() != -1) {
-                                str = str + " (total length: " + seekableByteOrderedDataInputStream.length() + ")";
-                            }
-                            Log.d("ExifInterface", str);
+                        if (!this.mAttributesOffsets.contains(Integer.valueOf((int) unsignedInt))) {
+                            seekableByteOrderedDataInputStream.seek(unsignedInt);
+                            readImageFileDirectory(seekableByteOrderedDataInputStream, num.intValue());
+                        } else if (z2) {
+                            Log.d("ExifInterface", "Skip jump into the IFD since it has already been read: IfdType " + num + " (at " + unsignedInt + ")");
                         }
                     } else if (z2) {
-                        str = "Skip jump into the IFD since its offset is invalid: " + unsignedInt;
-                        if (seekableByteOrderedDataInputStream.length() != -1) {
-                            str = str + " (total length: " + seekableByteOrderedDataInputStream.length() + ")";
-                        }
-                        Log.d("ExifInterface", str);
+                        Log.d("ExifInterface", "Skip jump into the IFD since its offset is invalid: " + unsignedInt);
                     }
                     seekableByteOrderedDataInputStream.seek(j2);
                 } else {
@@ -3947,7 +3756,7 @@ public class ExifInterface {
             int intValue2 = exifAttribute3.getIntValue(this.mExifByteOrder);
             seekableByteOrderedDataInputStream.seek(intValue);
             byte[] bArr = new byte[intValue2];
-            seekableByteOrderedDataInputStream.readFully(bArr);
+            seekableByteOrderedDataInputStream.read(bArr);
             getJpegAttributes(new ByteOrderedDataInputStream(bArr), intValue, i);
         }
     }
@@ -3991,8 +3800,8 @@ public class ExifInterface {
             this.mHasThumbnail = true;
             if (this.mFilename == null && this.mAssetInputStream == null && this.mSeekableFileDescriptor == null) {
                 byte[] bArr = new byte[intValue2];
-                byteOrderedDataInputStream.skipFully(intValue);
-                byteOrderedDataInputStream.readFully(bArr);
+                byteOrderedDataInputStream.skip(intValue);
+                byteOrderedDataInputStream.read(bArr);
                 this.mThumbnailBytes = bArr;
             }
             this.mThumbnailOffset = intValue;
@@ -4003,8 +3812,7 @@ public class ExifInterface {
         }
     }
 
-    private void handleThumbnailFromStrips(ByteOrderedDataInputStream byteOrderedDataInputStream, HashMap map) throws IOException {
-        byte[] bArr;
+    private void handleThumbnailFromStrips(ByteOrderedDataInputStream byteOrderedDataInputStream, HashMap map) {
         ExifAttribute exifAttribute = (ExifAttribute) map.get(TAG_STRIP_OFFSETS);
         ExifAttribute exifAttribute2 = (ExifAttribute) map.get(TAG_STRIP_BYTE_COUNTS);
         if (exifAttribute == null || exifAttribute2 == null) {
@@ -4029,51 +3837,39 @@ public class ExifInterface {
             j += j2;
         }
         int i = (int) j;
-        byte[] bArr2 = new byte[i];
+        byte[] bArr = new byte[i];
         this.mAreThumbnailStripsConsecutive = true;
         this.mHasThumbnailStrips = true;
         this.mHasThumbnail = true;
         int i2 = 0;
         int i3 = 0;
-        int i4 = 0;
-        while (i2 < jArrConvertToLongArray.length) {
-            int i5 = (int) jArrConvertToLongArray[i2];
-            int i6 = (int) jArrConvertToLongArray2[i2];
-            if (i2 < jArrConvertToLongArray.length - 1) {
-                bArr = bArr2;
-                if (i5 + i6 != jArrConvertToLongArray[i2 + 1]) {
-                    this.mAreThumbnailStripsConsecutive = false;
-                }
-            } else {
-                bArr = bArr2;
+        for (int i4 = 0; i4 < jArrConvertToLongArray.length; i4++) {
+            int i5 = (int) jArrConvertToLongArray[i4];
+            int i6 = (int) jArrConvertToLongArray2[i4];
+            if (i4 < jArrConvertToLongArray.length - 1 && i5 + i6 != jArrConvertToLongArray[i4 + 1]) {
+                this.mAreThumbnailStripsConsecutive = false;
             }
-            int i7 = i5 - i3;
+            int i7 = i5 - i2;
             if (i7 < 0) {
                 Log.d("ExifInterface", "Invalid strip offset value");
                 return;
             }
-            try {
-                byteOrderedDataInputStream.skipFully(i7);
-                int i8 = i3 + i7;
-                byte[] bArr3 = new byte[i6];
-                try {
-                    byteOrderedDataInputStream.readFully(bArr3);
-                    i3 = i8 + i6;
-                    byte[] bArr4 = bArr;
-                    System.arraycopy(bArr3, 0, bArr4, i4, i6);
-                    i4 += i6;
-                    i2++;
-                    bArr2 = bArr4;
-                } catch (EOFException unused) {
-                    Log.d("ExifInterface", "Failed to read " + i6 + " bytes.");
-                    return;
-                }
-            } catch (EOFException unused2) {
+            long j3 = i7;
+            if (byteOrderedDataInputStream.skip(j3) != j3) {
                 Log.d("ExifInterface", "Failed to skip " + i7 + " bytes.");
                 return;
             }
+            int i8 = i2 + i7;
+            byte[] bArr2 = new byte[i6];
+            if (byteOrderedDataInputStream.read(bArr2) != i6) {
+                Log.d("ExifInterface", "Failed to read " + i6 + " bytes.");
+                return;
+            }
+            i2 = i8 + i6;
+            System.arraycopy(bArr2, 0, bArr, i3, i6);
+            i3 += i6;
         }
-        this.mThumbnailBytes = bArr2;
+        this.mThumbnailBytes = bArr;
         if (this.mAreThumbnailStripsConsecutive) {
             this.mThumbnailOffset = (int) jArrConvertToLongArray[0];
             this.mThumbnailLength = i;
@@ -4274,9 +4070,6 @@ public class ExifInterface {
         }
         int i6 = this.mMimeType;
         if (i6 == 4) {
-            if (size2 > 65535) {
-                throw new IllegalStateException("Size of exif data (" + size2 + " bytes) exceeds the max size of a JPEG APP1 segment (65536 bytes)");
-            }
             byteOrderedDataOutputStream.writeUnsignedShort(size2);
             byteOrderedDataOutputStream.write(IDENTIFIER_EXIF_APP1);
         } else if (i6 == 13) {
@@ -4381,7 +4174,7 @@ public class ExifInterface {
         try {
             try {
                 long j3 = Long.parseLong(str);
-                if (j3 >= 0 && j3 <= WebSocketProtocol.PAYLOAD_SHORT_MAX) {
+                if (j3 >= 0 && j3 <= 65535) {
                     return new Pair(3, 4);
                 }
                 if (j3 < 0) {
@@ -4389,11 +4182,11 @@ public class ExifInterface {
                 }
                 return new Pair(4, -1);
             } catch (NumberFormatException unused2) {
-                Double.parseDouble(str);
-                return new Pair(12, -1);
+                return new Pair(2, -1);
             }
         } catch (NumberFormatException unused3) {
-            return new Pair(2, -1);
+            Double.parseDouble(str);
+            return new Pair(12, -1);
         }
     }
 
@@ -4425,14 +4218,14 @@ public class ExifInterface {
 
     private static class ByteOrderedDataInputStream extends InputStream implements DataInput {
         private ByteOrder mByteOrder;
-        protected final DataInputStream mDataInputStream;
-        private int mLength;
-        protected int mPosition;
+        final DataInputStream mDataInputStream;
+        int mPosition;
         private byte[] mSkipBuffer;
+        private static final ByteOrder LITTLE_ENDIAN = ByteOrder.LITTLE_ENDIAN;
+        private static final ByteOrder BIG_ENDIAN = ByteOrder.BIG_ENDIAN;
 
         ByteOrderedDataInputStream(byte[] bArr) {
             this(new ByteArrayInputStream(bArr), ByteOrder.BIG_ENDIAN);
-            this.mLength = bArr.length;
         }
 
         ByteOrderedDataInputStream(InputStream inputStream) {
@@ -4440,12 +4233,12 @@ public class ExifInterface {
         }
 
         ByteOrderedDataInputStream(InputStream inputStream, ByteOrder byteOrder) {
+            this.mByteOrder = ByteOrder.BIG_ENDIAN;
             DataInputStream dataInputStream = new DataInputStream(inputStream);
             this.mDataInputStream = dataInputStream;
             dataInputStream.mark(0);
             this.mPosition = 0;
             this.mByteOrder = byteOrder;
-            this.mLength = inputStream instanceof ByteOrderedDataInputStream ? ((ByteOrderedDataInputStream) inputStream).length() : -1;
         }
 
         public void setByteOrder(ByteOrder byteOrder) {
@@ -4536,10 +4329,10 @@ public class ExifInterface {
                 throw new EOFException();
             }
             ByteOrder byteOrder = this.mByteOrder;
-            if (byteOrder == ByteOrder.LITTLE_ENDIAN) {
+            if (byteOrder == LITTLE_ENDIAN) {
                 i = (i3 << 8) + i2;
             } else {
-                if (byteOrder != ByteOrder.BIG_ENDIAN) {
+                if (byteOrder != BIG_ENDIAN) {
                     throw new IOException("Invalid byte order: " + this.mByteOrder);
                 }
                 i = (i2 << 8) + i3;
@@ -4558,10 +4351,10 @@ public class ExifInterface {
                 throw new EOFException();
             }
             ByteOrder byteOrder = this.mByteOrder;
-            if (byteOrder == ByteOrder.LITTLE_ENDIAN) {
+            if (byteOrder == LITTLE_ENDIAN) {
                 return (i4 << 24) + (i3 << 16) + (i2 << 8) + i;
             }
-            if (byteOrder == ByteOrder.BIG_ENDIAN) {
+            if (byteOrder == BIG_ENDIAN) {
                 return (i << 24) + (i2 << 16) + (i3 << 8) + i4;
             }
             throw new IOException("Invalid byte order: " + this.mByteOrder);
@@ -4600,17 +4393,17 @@ public class ExifInterface {
                 throw new EOFException();
             }
             ByteOrder byteOrder = this.mByteOrder;
-            if (byteOrder == ByteOrder.LITTLE_ENDIAN) {
+            if (byteOrder == LITTLE_ENDIAN) {
                 return (i2 << 8) + i;
             }
-            if (byteOrder == ByteOrder.BIG_ENDIAN) {
+            if (byteOrder == BIG_ENDIAN) {
                 return (i << 8) + i2;
             }
             throw new IOException("Invalid byte order: " + this.mByteOrder);
         }
 
         public long readUnsignedInt() {
-            return ((long) readInt()) & BodyPartID.bodyIdMax;
+            return ((long) readInt()) & 4294967295L;
         }
 
         @Override // java.io.DataInput
@@ -4628,10 +4421,10 @@ public class ExifInterface {
                 throw new EOFException();
             }
             ByteOrder byteOrder = this.mByteOrder;
-            if (byteOrder == ByteOrder.LITTLE_ENDIAN) {
+            if (byteOrder == LITTLE_ENDIAN) {
                 return (((long) i8) << 56) + (((long) i7) << 48) + (((long) i6) << 40) + (((long) i5) << 32) + (((long) i4) << 24) + (((long) i3) << 16) + (((long) i2) << 8) + ((long) i);
             }
-            if (byteOrder == ByteOrder.BIG_ENDIAN) {
+            if (byteOrder == BIG_ENDIAN) {
                 return (((long) i) << 56) + (((long) i2) << 48) + (((long) i3) << 40) + (((long) i4) << 32) + (((long) i5) << 24) + (((long) i6) << 16) + (((long) i7) << 8) + ((long) i8);
             }
             throw new IOException("Invalid byte order: " + this.mByteOrder);
@@ -4655,10 +4448,6 @@ public class ExifInterface {
         @Override // java.io.InputStream
         public void reset() {
             throw new UnsupportedOperationException("Reset is currently unsupported");
-        }
-
-        public int length() {
-            return this.mLength;
         }
     }
 
@@ -4719,16 +4508,10 @@ public class ExifInterface {
         }
 
         public void writeUnsignedShort(int i) throws IOException {
-            if (i > 65535) {
-                throw new IllegalArgumentException("val is larger than the maximum value of a 16-bit unsigned integer");
-            }
             writeShort((short) i);
         }
 
         public void writeUnsignedInt(long j) throws IOException {
-            if (j > BodyPartID.bodyIdMax) {
-                throw new IllegalArgumentException("val is larger than the maximum value of a 32-bit unsigned integer");
-            }
             writeInt((int) j);
         }
     }

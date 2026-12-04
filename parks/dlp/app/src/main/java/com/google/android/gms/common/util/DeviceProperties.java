@@ -11,9 +11,8 @@ import androidx.annotation.NonNull;
 import com.google.android.apps.common.proguard.SideEffectFree;
 import com.google.android.gms.common.GooglePlayServicesUtilLight;
 import com.google.android.gms.common.annotation.KeepForSdk;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @KeepForSdk
 public final class DeviceProperties {
     private static Boolean zza;
@@ -143,7 +142,7 @@ public final class DeviceProperties {
     @KeepForSdk
     public static boolean isUserBuild() {
         int i = GooglePlayServicesUtilLight.GOOGLE_PLAY_SERVICES_VERSION_CODE;
-        return TCEventPropertiesNames.TCE_USER.equals(Build.TYPE);
+        return "user".equals(Build.TYPE);
     }
 
     @SideEffectFree

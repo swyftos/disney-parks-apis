@@ -1,6 +1,6 @@
 package com.google.protobuf;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class NewInstanceSchemas {
     private static final NewInstanceSchema FULL_SCHEMA = loadSchemaForFullRuntime();
     private static final NewInstanceSchema LITE_SCHEMA = new NewInstanceSchemaLite();

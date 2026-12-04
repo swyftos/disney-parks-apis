@@ -4,7 +4,7 @@ import androidx.constraintlayout.core.LinearSystem;
 import androidx.constraintlayout.core.SolverVariable;
 import java.util.HashMap;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class Guideline extends ConstraintWidget {
     public static final int HORIZONTAL = 0;
     public static final int RELATIVE_BEGIN = 1;
@@ -91,49 +91,47 @@ public class Guideline extends ConstraintWidget {
         this.mMinimumPosition = i;
     }
 
-    /* JADX INFO: renamed from: androidx.constraintlayout.core.widgets.Guideline$1 */
-    static /* synthetic */ class C03801 {
-
-        /* JADX INFO: renamed from: $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintAnchor$Type */
-        static final /* synthetic */ int[] f59x6930e354;
+    /* JADX INFO: renamed from: androidx.constraintlayout.core.widgets.Guideline$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
+        static final /* synthetic */ int[] $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintAnchor$Type;
 
         static {
             int[] iArr = new int[ConstraintAnchor.Type.values().length];
-            f59x6930e354 = iArr;
+            $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintAnchor$Type = iArr;
             try {
                 iArr[ConstraintAnchor.Type.LEFT.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f59x6930e354[ConstraintAnchor.Type.RIGHT.ordinal()] = 2;
+                $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintAnchor$Type[ConstraintAnchor.Type.RIGHT.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                f59x6930e354[ConstraintAnchor.Type.TOP.ordinal()] = 3;
+                $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintAnchor$Type[ConstraintAnchor.Type.TOP.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
             try {
-                f59x6930e354[ConstraintAnchor.Type.BOTTOM.ordinal()] = 4;
+                $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintAnchor$Type[ConstraintAnchor.Type.BOTTOM.ordinal()] = 4;
             } catch (NoSuchFieldError unused4) {
             }
             try {
-                f59x6930e354[ConstraintAnchor.Type.BASELINE.ordinal()] = 5;
+                $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintAnchor$Type[ConstraintAnchor.Type.BASELINE.ordinal()] = 5;
             } catch (NoSuchFieldError unused5) {
             }
             try {
-                f59x6930e354[ConstraintAnchor.Type.CENTER.ordinal()] = 6;
+                $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintAnchor$Type[ConstraintAnchor.Type.CENTER.ordinal()] = 6;
             } catch (NoSuchFieldError unused6) {
             }
             try {
-                f59x6930e354[ConstraintAnchor.Type.CENTER_X.ordinal()] = 7;
+                $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintAnchor$Type[ConstraintAnchor.Type.CENTER_X.ordinal()] = 7;
             } catch (NoSuchFieldError unused7) {
             }
             try {
-                f59x6930e354[ConstraintAnchor.Type.CENTER_Y.ordinal()] = 8;
+                $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintAnchor$Type[ConstraintAnchor.Type.CENTER_Y.ordinal()] = 8;
             } catch (NoSuchFieldError unused8) {
             }
             try {
-                f59x6930e354[ConstraintAnchor.Type.NONE.ordinal()] = 9;
+                $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintAnchor$Type[ConstraintAnchor.Type.NONE.ordinal()] = 9;
             } catch (NoSuchFieldError unused9) {
             }
         }
@@ -141,7 +139,7 @@ public class Guideline extends ConstraintWidget {
 
     @Override // androidx.constraintlayout.core.widgets.ConstraintWidget
     public ConstraintAnchor getAnchor(ConstraintAnchor.Type type) {
-        int i = C03801.f59x6930e354[type.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$androidx$constraintlayout$core$widgets$ConstraintAnchor$Type[type.ordinal()];
         if (i == 1 || i == 2) {
             if (this.mOrientation == 1) {
                 return this.mAnchor;

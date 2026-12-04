@@ -3,7 +3,7 @@ package com.google.protobuf;
 import java.util.Iterator;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class LazyField extends LazyFieldLite {
     private final MessageLite defaultInstance;
 

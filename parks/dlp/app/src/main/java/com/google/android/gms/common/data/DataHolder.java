@@ -25,7 +25,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @KeepForSdk
 @KeepName
 @SafeParcelable.Class(creator = "DataHolderCreator", validate = true)
@@ -56,6 +56,7 @@ public final class DataHolder extends AbstractSafeParcelable implements Closeabl
             this.zaa = (String[]) Preconditions.checkNotNull(strArr);
         }
 
+        /* JADX WARN: Multi-variable type inference failed */
         @NonNull
         @KeepForSdk
         public DataHolder build(int i) {
@@ -111,6 +112,7 @@ public final class DataHolder extends AbstractSafeParcelable implements Closeabl
         zad();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @NonNull
     @KeepForSdk
     public static Builder builder(@NonNull String[] strArr) {

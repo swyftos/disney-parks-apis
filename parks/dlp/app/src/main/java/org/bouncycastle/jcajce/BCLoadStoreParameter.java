@@ -4,16 +4,14 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.security.KeyStore;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class BCLoadStoreParameter implements KeyStore.LoadStoreParameter {
-
-    /* JADX INFO: renamed from: in */
-    private final InputStream f4618in;
+    private final InputStream in;
     private final OutputStream out;
     private final KeyStore.ProtectionParameter protectionParameter;
 
     BCLoadStoreParameter(InputStream inputStream, OutputStream outputStream, KeyStore.ProtectionParameter protectionParameter) {
-        this.f4618in = inputStream;
+        this.in = inputStream;
         this.out = outputStream;
         this.protectionParameter = protectionParameter;
     }
@@ -36,7 +34,7 @@ public class BCLoadStoreParameter implements KeyStore.LoadStoreParameter {
 
     public InputStream getInputStream() {
         if (this.out == null) {
-            return this.f4618in;
+            return this.in;
         }
         throw new UnsupportedOperationException("parameter configured for storage OutputStream present");
     }

@@ -6,11 +6,10 @@ import java.io.IOException;
 import java.io.Reader;
 import java.io.StringWriter;
 import java.nio.charset.Charset;
-import org.apache.commons.codec.CharEncoding;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 abstract class Util {
-    static final Charset US_ASCII = Charset.forName(CharEncoding.US_ASCII);
+    static final Charset US_ASCII = Charset.forName("US-ASCII");
     static final Charset UTF_8 = Charset.forName("UTF-8");
 
     static String readFully(Reader reader) throws IOException {

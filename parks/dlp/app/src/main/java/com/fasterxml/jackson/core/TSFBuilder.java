@@ -2,13 +2,12 @@ package com.fasterxml.jackson.core;
 
 import com.fasterxml.jackson.core.JsonFactory;
 import com.fasterxml.jackson.core.TSFBuilder;
+import com.fasterxml.jackson.core.io.InputDecorator;
+import com.fasterxml.jackson.core.io.OutputDecorator;
 import com.fasterxml.jackson.core.json.JsonReadFeature;
 import com.fasterxml.jackson.core.json.JsonWriteFeature;
-import com.fasterxml.jackson.core.p028io.InputDecorator;
-import com.fasterxml.jackson.core.p028io.OutputDecorator;
-import gherkin.GherkinLanguageConstants;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class TSFBuilder<F extends JsonFactory, B extends TSFBuilder<F, B>> {
     protected int _factoryFeatures;
     protected InputDecorator _inputDecorator;
@@ -158,7 +157,7 @@ public abstract class TSFBuilder<F extends JsonFactory, B extends TSFBuilder<F, 
     }
 
     private TSFBuilder _failNonJSON(Object obj) {
-        throw new IllegalArgumentException("Feature " + obj.getClass().getName() + GherkinLanguageConstants.COMMENT_PREFIX + obj.toString() + " not supported for non-JSON backend");
+        throw new IllegalArgumentException("Feature " + obj.getClass().getName() + "#" + obj.toString() + " not supported for non-JSON backend");
     }
 
     public B enable(JsonWriteFeature jsonWriteFeature) {

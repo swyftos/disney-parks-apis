@@ -1,12 +1,9 @@
 package kotlin.text;
 
-import com.contentsquare.android.api.Currencies;
-import gherkin.GherkinLanguageConstants;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import kotlin.collections.CollectionsKt;
-import kotlin.collections.CollectionsKt___CollectionsKt;
 import kotlin.internal.IntrinsicConstEvaluation;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
@@ -14,21 +11,21 @@ import kotlin.sequences.SequencesKt;
 import org.jetbrains.annotations.NotNull;
 
 /* JADX INFO: Access modifiers changed from: package-private */
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class StringsKt__IndentKt extends StringsKt__AppendableKt {
     public static /* synthetic */ String trimMargin$default(String str, String str2, int i, Object obj) {
         if ((i & 1) != 0) {
-            str2 = GherkinLanguageConstants.TABLE_CELL_SEPARATOR;
+            str2 = "|";
         }
         return trimMargin(str, str2);
     }
 
     @IntrinsicConstEvaluation
     @NotNull
-    public static final String trimMargin(@NotNull String str, @NotNull String marginPrefix) {
+    public static final String trimMargin(@NotNull String str, @NotNull String str2) {
         Intrinsics.checkNotNullParameter(str, "<this>");
-        Intrinsics.checkNotNullParameter(marginPrefix, "marginPrefix");
-        return replaceIndentByMargin(str, "", marginPrefix);
+        Intrinsics.checkNotNullParameter(str2, "marginPrefix");
+        return replaceIndentByMargin(str, "", str2);
     }
 
     public static /* synthetic */ String replaceIndentByMargin$default(String str, String str2, String str3, int i, Object obj) {
@@ -36,24 +33,24 @@ public abstract class StringsKt__IndentKt extends StringsKt__AppendableKt {
             str2 = "";
         }
         if ((i & 2) != 0) {
-            str3 = GherkinLanguageConstants.TABLE_CELL_SEPARATOR;
+            str3 = "|";
         }
         return replaceIndentByMargin(str, str2, str3);
     }
 
     @NotNull
-    public static final String replaceIndentByMargin(@NotNull String str, @NotNull String newIndent, @NotNull String marginPrefix) {
+    public static final String replaceIndentByMargin(@NotNull String str, @NotNull String str2, @NotNull String str3) {
         int i;
-        String str2;
+        String str4;
         Intrinsics.checkNotNullParameter(str, "<this>");
-        Intrinsics.checkNotNullParameter(newIndent, "newIndent");
-        Intrinsics.checkNotNullParameter(marginPrefix, "marginPrefix");
-        if (StringsKt.isBlank(marginPrefix)) {
+        Intrinsics.checkNotNullParameter(str2, "newIndent");
+        Intrinsics.checkNotNullParameter(str3, "marginPrefix");
+        if (StringsKt.isBlank(str3)) {
             throw new IllegalArgumentException("marginPrefix must be non-blank string.");
         }
         List<String> listLines = StringsKt.lines(str);
-        int length = str.length() + (newIndent.length() * listLines.size());
-        Function1 indentFunction$StringsKt__IndentKt = getIndentFunction$StringsKt__IndentKt(newIndent);
+        int length = str.length() + (str2.length() * listLines.size());
+        Function1 indentFunction$StringsKt__IndentKt = getIndentFunction$StringsKt__IndentKt(str2);
         int lastIndex = CollectionsKt.getLastIndex(listLines);
         ArrayList arrayList = new ArrayList();
         int i2 = 0;
@@ -62,19 +59,19 @@ public abstract class StringsKt__IndentKt extends StringsKt__AppendableKt {
             if (i2 < 0) {
                 CollectionsKt.throwIndexOverflow();
             }
-            String str3 = (String) obj;
+            String str5 = (String) obj;
             String strSubstring = null;
-            if ((i2 == 0 || i2 == lastIndex) && StringsKt.isBlank(str3)) {
-                str3 = null;
+            if ((i2 == 0 || i2 == lastIndex) && StringsKt.isBlank(str5)) {
+                str5 = null;
             } else {
-                int length2 = str3.length();
+                int length2 = str5.length();
                 int i4 = 0;
                 while (true) {
                     if (i4 >= length2) {
                         i = -1;
                         break;
                     }
-                    if (!CharsKt.isWhitespace(str3.charAt(i4))) {
+                    if (!CharsKt.isWhitespace(str5.charAt(i4))) {
                         i = i4;
                         break;
                     }
@@ -82,23 +79,23 @@ public abstract class StringsKt__IndentKt extends StringsKt__AppendableKt {
                 }
                 if (i != -1) {
                     int i5 = i;
-                    if (StringsKt.startsWith$default(str3, marginPrefix, i, false, 4, (Object) null)) {
-                        int length3 = i5 + marginPrefix.length();
-                        Intrinsics.checkNotNull(str3, "null cannot be cast to non-null type java.lang.String");
-                        strSubstring = str3.substring(length3);
+                    if (StringsKt.startsWith$default(str5, str3, i, false, 4, (Object) null)) {
+                        int length3 = i5 + str3.length();
+                        Intrinsics.checkNotNull(str5, "null cannot be cast to non-null type java.lang.String");
+                        strSubstring = str5.substring(length3);
                         Intrinsics.checkNotNullExpressionValue(strSubstring, "substring(...)");
                     }
                 }
-                if (strSubstring != null && (str2 = (String) indentFunction$StringsKt__IndentKt.invoke(strSubstring)) != null) {
-                    str3 = str2;
+                if (strSubstring != null && (str4 = (String) indentFunction$StringsKt__IndentKt.invoke(strSubstring)) != null) {
+                    str5 = str4;
                 }
             }
-            if (str3 != null) {
-                arrayList.add(str3);
+            if (str5 != null) {
+                arrayList.add(str5);
             }
             i2 = i3;
         }
-        String string = ((StringBuilder) CollectionsKt___CollectionsKt.joinTo(arrayList, new StringBuilder(length), (Currencies.CAD & 2) != 0 ? ", " : "\n", (Currencies.CAD & 4) != 0 ? "" : null, (Currencies.CAD & 8) == 0 ? null : "", (Currencies.CAD & 16) != 0 ? -1 : 0, (Currencies.CAD & 32) != 0 ? "..." : null, (Currencies.CAD & 64) != 0 ? null : null)).toString();
+        String string = ((StringBuilder) CollectionsKt.joinTo$default(arrayList, new StringBuilder(length), "\n", (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, (Function1) null, 124, (Object) null)).toString();
         Intrinsics.checkNotNullExpressionValue(string, "toString(...)");
         return string;
     }
@@ -118,10 +115,10 @@ public abstract class StringsKt__IndentKt extends StringsKt__AppendableKt {
     }
 
     @NotNull
-    public static final String replaceIndent(@NotNull String str, @NotNull String newIndent) {
-        String str2;
+    public static final String replaceIndent(@NotNull String str, @NotNull String str2) {
+        String str3;
         Intrinsics.checkNotNullParameter(str, "<this>");
-        Intrinsics.checkNotNullParameter(newIndent, "newIndent");
+        Intrinsics.checkNotNullParameter(str2, "newIndent");
         List<String> listLines = StringsKt.lines(str);
         ArrayList arrayList = new ArrayList();
         for (Object obj : listLines) {
@@ -134,11 +131,11 @@ public abstract class StringsKt__IndentKt extends StringsKt__AppendableKt {
         while (it.hasNext()) {
             arrayList2.add(Integer.valueOf(indentWidth$StringsKt__IndentKt((String) it.next())));
         }
-        Integer num = (Integer) CollectionsKt.minOrNull((Iterable) arrayList2);
+        Integer num = (Integer) CollectionsKt.minOrNull(arrayList2);
         int i = 0;
         int iIntValue = num != null ? num.intValue() : 0;
-        int length = str.length() + (newIndent.length() * listLines.size());
-        Function1 indentFunction$StringsKt__IndentKt = getIndentFunction$StringsKt__IndentKt(newIndent);
+        int length = str.length() + (str2.length() * listLines.size());
+        Function1 indentFunction$StringsKt__IndentKt = getIndentFunction$StringsKt__IndentKt(str2);
         int lastIndex = CollectionsKt.getLastIndex(listLines);
         ArrayList arrayList3 = new ArrayList();
         for (Object obj2 : listLines) {
@@ -146,21 +143,21 @@ public abstract class StringsKt__IndentKt extends StringsKt__AppendableKt {
             if (i < 0) {
                 CollectionsKt.throwIndexOverflow();
             }
-            String str3 = (String) obj2;
-            if ((i == 0 || i == lastIndex) && StringsKt.isBlank(str3)) {
-                str3 = null;
+            String str4 = (String) obj2;
+            if ((i == 0 || i == lastIndex) && StringsKt.isBlank(str4)) {
+                str4 = null;
             } else {
-                String strDrop = StringsKt.drop(str3, iIntValue);
-                if (strDrop != null && (str2 = (String) indentFunction$StringsKt__IndentKt.invoke(strDrop)) != null) {
-                    str3 = str2;
+                String strDrop = StringsKt.drop(str4, iIntValue);
+                if (strDrop != null && (str3 = (String) indentFunction$StringsKt__IndentKt.invoke(strDrop)) != null) {
+                    str4 = str3;
                 }
             }
-            if (str3 != null) {
-                arrayList3.add(str3);
+            if (str4 != null) {
+                arrayList3.add(str4);
             }
             i = i2;
         }
-        String string = ((StringBuilder) CollectionsKt___CollectionsKt.joinTo(arrayList3, new StringBuilder(length), (Currencies.CAD & 2) != 0 ? ", " : "\n", (Currencies.CAD & 4) != 0 ? "" : null, (Currencies.CAD & 8) == 0 ? null : "", (Currencies.CAD & 16) != 0 ? -1 : 0, (Currencies.CAD & 32) != 0 ? "..." : null, (Currencies.CAD & 64) != 0 ? null : null)).toString();
+        String string = ((StringBuilder) CollectionsKt.joinTo$default(arrayList3, new StringBuilder(length), "\n", (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, (Function1) null, 124, (Object) null)).toString();
         Intrinsics.checkNotNullExpressionValue(string, "toString(...)");
         return string;
     }
@@ -173,32 +170,30 @@ public abstract class StringsKt__IndentKt extends StringsKt__AppendableKt {
     }
 
     @NotNull
-    public static final String prependIndent(@NotNull String str, @NotNull final String indent) {
+    public static final String prependIndent(@NotNull String str, @NotNull final String str2) {
         Intrinsics.checkNotNullParameter(str, "<this>");
-        Intrinsics.checkNotNullParameter(indent, "indent");
+        Intrinsics.checkNotNullParameter(str2, "indent");
         return SequencesKt.joinToString$default(SequencesKt.map(StringsKt__StringsKt.lineSequence(str), new Function1() { // from class: kotlin.text.StringsKt__IndentKt.prependIndent.1
             /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public final String invoke(String it) {
-                Intrinsics.checkNotNullParameter(it, "it");
-                if (StringsKt.isBlank(it)) {
-                    return it.length() < indent.length() ? indent : it;
+            public final String invoke(String str3) {
+                Intrinsics.checkNotNullParameter(str3, "it");
+                if (StringsKt.isBlank(str3)) {
+                    return str3.length() < str2.length() ? str2 : str3;
                 }
-                return indent + it;
+                return str2 + str3;
             }
         }), "\n", null, null, 0, null, null, 62, null);
     }
 
     private static final Function1 getIndentFunction$StringsKt__IndentKt(final String str) {
         return str.length() == 0 ? new Function1() { // from class: kotlin.text.StringsKt__IndentKt$getIndentFunction$1
-            @Override // kotlin.jvm.functions.Function1
-            public final String invoke(String line) {
-                Intrinsics.checkNotNullParameter(line, "line");
-                return line;
+            public final String invoke(String str2) {
+                Intrinsics.checkNotNullParameter(str2, "line");
+                return str2;
             }
         } : new Function1() { // from class: kotlin.text.StringsKt__IndentKt$getIndentFunction$2
             /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -206,10 +201,9 @@ public abstract class StringsKt__IndentKt extends StringsKt__AppendableKt {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public final String invoke(String line) {
-                Intrinsics.checkNotNullParameter(line, "line");
-                return str + line;
+            public final String invoke(String str2) {
+                Intrinsics.checkNotNullParameter(str2, "line");
+                return str + str2;
             }
         };
     }

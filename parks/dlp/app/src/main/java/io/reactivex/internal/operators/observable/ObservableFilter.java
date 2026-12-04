@@ -5,7 +5,7 @@ import io.reactivex.Observer;
 import io.reactivex.functions.Predicate;
 import io.reactivex.internal.observers.BasicFuseableObserver;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class ObservableFilter<T> extends AbstractObservableWithUpstream {
     final Predicate predicate;
 
@@ -54,7 +54,7 @@ public final class ObservableFilter<T> extends AbstractObservableWithUpstream {
         public Object poll() throws Exception {
             T tPoll;
             do {
-                tPoll = this.f3842qd.poll();
+                tPoll = this.qd.poll();
                 if (tPoll == null) {
                     break;
                 }

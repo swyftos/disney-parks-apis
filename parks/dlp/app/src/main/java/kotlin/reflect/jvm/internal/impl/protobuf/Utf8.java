@@ -1,8 +1,6 @@
 package kotlin.reflect.jvm.internal.impl.protobuf;
 
-import com.google.common.base.Ascii;
-
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 abstract class Utf8 {
     private static int incompleteStateFor(int i) {
         if (i > -12) {
@@ -100,7 +98,7 @@ abstract class Utf8 {
                 b = b6;
                 i4 = i7;
             }
-            if (b5 <= -65 && (((b2 << Ascii.f3525FS) + (b5 + 112)) >> 30) == 0 && b <= -65) {
+            if (b5 <= -65 && (((b2 << 28) + (b5 + 112)) >> 30) == 0 && b <= -65) {
                 i2 = i4 + 1;
             }
             return -1;
@@ -141,7 +139,7 @@ abstract class Utf8 {
                     }
                     int i4 = i + 2;
                     byte b2 = bArr[i3];
-                    if (b2 <= -65 && (((b << Ascii.f3525FS) + (b2 + 112)) >> 30) == 0) {
+                    if (b2 <= -65 && (((b << 28) + (b2 + 112)) >> 30) == 0) {
                         int i5 = i + 3;
                         if (bArr[i4] <= -65) {
                             i += 4;

@@ -11,7 +11,7 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class FilteredEntryMultimap extends AbstractMultimap implements FilteredMultimap {
     final Predicate predicate;
     final Multimap unfiltered;
@@ -188,12 +188,12 @@ class FilteredEntryMultimap extends AbstractMultimap implements FilteredMultimap
             return new Maps.KeySet() { // from class: com.google.common.collect.FilteredEntryMultimap.AsMap.1KeySetImpl
                 @Override // com.google.common.collect.Sets.ImprovedAbstractSet, java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
                 public boolean removeAll(Collection collection) {
-                    return FilteredEntryMultimap.this.removeEntriesIf(Maps.keyPredicateOnEntries(Predicates.m1491in(collection)));
+                    return FilteredEntryMultimap.this.removeEntriesIf(Maps.keyPredicateOnEntries(Predicates.in(collection)));
                 }
 
                 @Override // com.google.common.collect.Sets.ImprovedAbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
                 public boolean retainAll(Collection collection) {
-                    return FilteredEntryMultimap.this.removeEntriesIf(Maps.keyPredicateOnEntries(Predicates.not(Predicates.m1491in(collection))));
+                    return FilteredEntryMultimap.this.removeEntriesIf(Maps.keyPredicateOnEntries(Predicates.not(Predicates.in(collection))));
                 }
 
                 @Override // com.google.common.collect.Maps.KeySet, java.util.AbstractCollection, java.util.Collection, java.util.Set
@@ -238,12 +238,12 @@ class FilteredEntryMultimap extends AbstractMultimap implements FilteredMultimap
 
                 @Override // com.google.common.collect.Maps.EntrySet, com.google.common.collect.Sets.ImprovedAbstractSet, java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
                 public boolean removeAll(Collection collection) {
-                    return FilteredEntryMultimap.this.removeEntriesIf(Predicates.m1491in(collection));
+                    return FilteredEntryMultimap.this.removeEntriesIf(Predicates.in(collection));
                 }
 
                 @Override // com.google.common.collect.Maps.EntrySet, com.google.common.collect.Sets.ImprovedAbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
                 public boolean retainAll(Collection collection) {
-                    return FilteredEntryMultimap.this.removeEntriesIf(Predicates.not(Predicates.m1491in(collection)));
+                    return FilteredEntryMultimap.this.removeEntriesIf(Predicates.not(Predicates.in(collection)));
                 }
 
                 @Override // com.google.common.collect.Maps.EntrySet, java.util.AbstractCollection, java.util.Collection, java.util.Set
@@ -280,12 +280,12 @@ class FilteredEntryMultimap extends AbstractMultimap implements FilteredMultimap
 
                 @Override // com.google.common.collect.Maps.Values, java.util.AbstractCollection, java.util.Collection
                 public boolean removeAll(Collection collection) {
-                    return FilteredEntryMultimap.this.removeEntriesIf(Maps.valuePredicateOnEntries(Predicates.m1491in(collection)));
+                    return FilteredEntryMultimap.this.removeEntriesIf(Maps.valuePredicateOnEntries(Predicates.in(collection)));
                 }
 
                 @Override // com.google.common.collect.Maps.Values, java.util.AbstractCollection, java.util.Collection
                 public boolean retainAll(Collection collection) {
-                    return FilteredEntryMultimap.this.removeEntriesIf(Maps.valuePredicateOnEntries(Predicates.not(Predicates.m1491in(collection))));
+                    return FilteredEntryMultimap.this.removeEntriesIf(Maps.valuePredicateOnEntries(Predicates.not(Predicates.in(collection))));
                 }
             };
         }
@@ -321,9 +321,9 @@ class FilteredEntryMultimap extends AbstractMultimap implements FilteredMultimap
             return i2;
         }
 
-        /* JADX INFO: renamed from: com.google.common.collect.FilteredEntryMultimap$Keys$1 */
-        class C38381 extends Multisets.EntrySet {
-            C38381() {
+        /* JADX INFO: renamed from: com.google.common.collect.FilteredEntryMultimap$Keys$1, reason: invalid class name */
+        class AnonymousClass1 extends Multisets.EntrySet {
+            AnonymousClass1() {
             }
 
             @Override // com.google.common.collect.Multisets.EntrySet
@@ -345,7 +345,7 @@ class FilteredEntryMultimap extends AbstractMultimap implements FilteredMultimap
                 return FilteredEntryMultimap.this.removeEntriesIf(new Predicate() { // from class: com.google.common.collect.FilteredEntryMultimap$Keys$1$$ExternalSyntheticLambda0
                     @Override // com.google.common.base.Predicate
                     public final boolean apply(Object obj) {
-                        return FilteredEntryMultimap.Keys.C38381.lambda$removeEntriesIf$0(predicate, (Map.Entry) obj);
+                        return FilteredEntryMultimap.Keys.AnonymousClass1.lambda$removeEntriesIf$0(predicate, (Map.Entry) obj);
                     }
                 });
             }
@@ -357,18 +357,18 @@ class FilteredEntryMultimap extends AbstractMultimap implements FilteredMultimap
 
             @Override // com.google.common.collect.Sets.ImprovedAbstractSet, java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
             public boolean removeAll(Collection collection) {
-                return removeEntriesIf(Predicates.m1491in(collection));
+                return removeEntriesIf(Predicates.in(collection));
             }
 
             @Override // com.google.common.collect.Sets.ImprovedAbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
             public boolean retainAll(Collection collection) {
-                return removeEntriesIf(Predicates.not(Predicates.m1491in(collection)));
+                return removeEntriesIf(Predicates.not(Predicates.in(collection)));
             }
         }
 
         @Override // com.google.common.collect.AbstractMultiset, com.google.common.collect.Multiset
         public Set entrySet() {
-            return new C38381();
+            return new AnonymousClass1();
         }
     }
 }

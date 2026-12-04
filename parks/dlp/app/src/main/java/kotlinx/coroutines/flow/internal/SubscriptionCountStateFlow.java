@@ -4,7 +4,7 @@ import kotlinx.coroutines.channels.BufferOverflow;
 import kotlinx.coroutines.flow.SharedFlowImpl;
 import kotlinx.coroutines.flow.StateFlow;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class SubscriptionCountStateFlow extends SharedFlowImpl implements StateFlow {
     @Override // kotlinx.coroutines.flow.StateFlow
     public Integer getValue() {

@@ -1,12 +1,11 @@
 package com.google.android.gms.internal.mlkit_vision_common;
 
-import com.google.mlkit.common.sdkinternal.OptionalModuleUtils;
 import java.io.Serializable;
 import java.util.Map;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class zzr implements Map, Serializable {
     private transient zzs zza;
     private transient zzs zzb;
@@ -16,8 +15,8 @@ public abstract class zzr implements Map, Serializable {
     }
 
     public static zzr zzc(Object obj, Object obj2) {
-        zzi.zza("optional-module-barcode", OptionalModuleUtils.BARCODE_MODULE_ID);
-        return zzz.zzg(1, new Object[]{"optional-module-barcode", OptionalModuleUtils.BARCODE_MODULE_ID}, null);
+        zzi.zza("optional-module-barcode", "com.google.android.gms.vision.barcode");
+        return zzz.zzg(1, new Object[]{"optional-module-barcode", "com.google.android.gms.vision.barcode"}, null);
     }
 
     @Override // java.util.Map

@@ -8,10 +8,10 @@ import android.database.sqlite.SQLiteQueryBuilder;
 import androidx.annotation.IntRange;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import ch.qos.logback.classic.net.SyslogAppender;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
+import com.google.android.material.transformation.FabTransformationScrimBehavior;
 import com.microsoft.appcenter.Constants;
 import com.microsoft.appcenter.Flags;
+import com.microsoft.appcenter.crashes.utils.ErrorLogHelper;
 import com.microsoft.appcenter.ingestion.models.Log;
 import com.microsoft.appcenter.ingestion.models.one.CommonSchemaLog;
 import com.microsoft.appcenter.ingestion.models.one.PartAUtils;
@@ -34,7 +34,7 @@ import java.util.Set;
 import java.util.UUID;
 import org.json.JSONException;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class DatabasePersistence extends Persistence {
     static final ContentValues SCHEMA = getContentValues("", "", "", "", "", 0);
     private final Context mContext;
@@ -86,7 +86,7 @@ public class DatabasePersistence extends Persistence {
     }
 
     @Override // com.microsoft.appcenter.persistence.Persistence
-    public long putLog(@NonNull Log log, @NonNull String str, @IntRange(from = 1, m4to = 2) int i) throws Persistence.PersistenceException {
+    public long putLog(@NonNull Log log, @NonNull String str, @IntRange(from = 1, to = 2) int i) throws Persistence.PersistenceException {
         String strEncrypt;
         String targetKey;
         try {
@@ -115,7 +115,7 @@ public class DatabasePersistence extends Persistence {
                 }
                 long jPut = this.mDatabaseManager.put(getContentValues(str, z ? null : strSerializeLog, strEncrypt, log.getType(), targetKey, Flags.getPersistenceFlag(i, false)), com.google.firebase.messaging.Constants.FirelogAnalytics.PARAM_PRIORITY);
                 if (jPut == -1) {
-                    throw new Persistence.PersistenceException("Failed to store a log to the Persistence database for log type " + log.getType() + InstructionFileId.DOT);
+                    throw new Persistence.PersistenceException("Failed to store a log to the Persistence database for log type " + log.getType() + ".");
                 }
                 AppCenterLog.debug("AppCenter", "Stored a log to the Persistence database for log type " + log.getType() + " with databaseId=" + jPut);
                 if (z) {
@@ -132,11 +132,11 @@ public class DatabasePersistence extends Persistence {
                     }
                 }
                 return jPut;
-            } catch (JSONException e2) {
-                throw new Persistence.PersistenceException("Cannot convert to JSON string.", e2);
+            } catch (IOException e2) {
+                throw new Persistence.PersistenceException("Cannot save large payload in a file.", e2);
             }
-        } catch (IOException e3) {
-            throw new Persistence.PersistenceException("Cannot save large payload in a file.", e3);
+        } catch (JSONException e3) {
+            throw new Persistence.PersistenceException("Cannot convert to JSON string.", e3);
         }
     }
 
@@ -145,7 +145,7 @@ public class DatabasePersistence extends Persistence {
     }
 
     File getLargePayloadFile(File file, long j) {
-        return new File(file, j + ".json");
+        return new File(file, j + ErrorLogHelper.ERROR_LOG_FILE_EXTENSION);
     }
 
     private void deleteLog(File file, long j) {
@@ -161,7 +161,7 @@ public class DatabasePersistence extends Persistence {
         File largePayloadGroupDirectory = getLargePayloadGroupDirectory(str);
         if (list != null) {
             for (Long l : list) {
-                AppCenterLog.debug("AppCenter", SyslogAppender.DEFAULT_STACKTRACE_PATTERN + l);
+                AppCenterLog.debug("AppCenter", "\t" + l);
                 deleteLog(largePayloadGroupDirectory, l.longValue());
                 this.mPendingDbIdentifiers.remove(l);
             }
@@ -210,7 +210,7 @@ public class DatabasePersistence extends Persistence {
     /* JADX WARN: Multi-variable type inference failed */
     @Override // com.microsoft.appcenter.persistence.Persistence
     @Nullable
-    public String getLogs(@NonNull String str, @NonNull Collection<String> collection, @IntRange(from = 0) int i, @NonNull List<Log> list) {
+    public String getLogs(@NonNull String str, @NonNull Collection<String> collection, @IntRange(from = FabTransformationScrimBehavior.COLLAPSE_DELAY) int i, @NonNull List<Log> list) {
         Cursor cursor;
         AppCenterLog.debug("AppCenter", "Trying to get " + i + " logs from the Persistence database for " + str);
         SQLiteQueryBuilder sQLiteQueryBuilderNewSQLiteQueryBuilder = SQLiteUtils.newSQLiteQueryBuilder();
@@ -303,7 +303,7 @@ public class DatabasePersistence extends Persistence {
             this.mPendingDbIdentifiers.add(l2);
             arrayList3.add(l2);
             list.add(entry.getValue());
-            AppCenterLog.debug("AppCenter", SyslogAppender.DEFAULT_STACKTRACE_PATTERN + ((Log) entry.getValue()).getSid() + " / " + l2);
+            AppCenterLog.debug("AppCenter", "\t" + ((Log) entry.getValue()).getSid() + " / " + l2);
         }
         this.mPendingDbIdentifiersGroups.put(str + string, arrayList3);
         return string;

@@ -2,7 +2,7 @@ package com.google.common.collect;
 
 import java.util.ListIterator;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class TransformedListIterator extends TransformedIterator implements ListIterator {
     TransformedListIterator(ListIterator listIterator) {
         super(listIterator);

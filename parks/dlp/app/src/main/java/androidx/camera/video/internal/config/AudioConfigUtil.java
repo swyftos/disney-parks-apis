@@ -19,7 +19,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class AudioConfigUtil {
     @NonNull
     public static AudioMimeInfo resolveAudioMimeInfo(@NonNull MediaSpec mediaSpec, @Nullable VideoValidatedEncoderProfilesProxy videoValidatedEncoderProfilesProxy) {
@@ -33,16 +33,16 @@ public final class AudioConfigUtil {
             String mediaType = defaultAudioProfile.getMediaType();
             int profile = defaultAudioProfile.getProfile();
             if (Objects.equals(mediaType, EncoderProfilesProxy.AudioProfileProxy.MEDIA_TYPE_NONE)) {
-                Logger.m28d("AudioConfigUtil", "EncoderProfiles contains undefined AUDIO mime type so cannot be used. May rely on fallback defaults to derive settings [chosen mime type: " + strOutputFormatToAudioMime + "(profile: " + iOutputFormatToAudioProfile + ")]");
+                Logger.d("AudioConfigUtil", "EncoderProfiles contains undefined AUDIO mime type so cannot be used. May rely on fallback defaults to derive settings [chosen mime type: " + strOutputFormatToAudioMime + "(profile: " + iOutputFormatToAudioProfile + ")]");
             } else if (mediaSpec.getOutputFormat() == -1) {
-                Logger.m28d("AudioConfigUtil", "MediaSpec contains OUTPUT_FORMAT_AUTO. Using EncoderProfiles to derive AUDIO settings [mime type: " + mediaType + "(profile: " + profile + ")]");
+                Logger.d("AudioConfigUtil", "MediaSpec contains OUTPUT_FORMAT_AUTO. Using EncoderProfiles to derive AUDIO settings [mime type: " + mediaType + "(profile: " + profile + ")]");
                 strOutputFormatToAudioMime = mediaType;
                 iOutputFormatToAudioProfile = profile;
             } else if (Objects.equals(strOutputFormatToAudioMime, mediaType) && iOutputFormatToAudioProfile == profile) {
-                Logger.m28d("AudioConfigUtil", "MediaSpec audio mime/profile matches EncoderProfiles. Using EncoderProfiles to derive AUDIO settings [mime type: " + mediaType + "(profile: " + iOutputFormatToAudioProfile + ")]");
+                Logger.d("AudioConfigUtil", "MediaSpec audio mime/profile matches EncoderProfiles. Using EncoderProfiles to derive AUDIO settings [mime type: " + mediaType + "(profile: " + iOutputFormatToAudioProfile + ")]");
                 strOutputFormatToAudioMime = mediaType;
             } else {
-                Logger.m28d("AudioConfigUtil", "MediaSpec audio mime or profile does not match EncoderProfiles, so EncoderProfiles settings cannot be used. May rely on fallback defaults to derive AUDIO settings [EncoderProfiles mime type: " + mediaType + "(profile: " + profile + "), chosen mime type: " + strOutputFormatToAudioMime + "(profile: " + iOutputFormatToAudioProfile + ")]");
+                Logger.d("AudioConfigUtil", "MediaSpec audio mime or profile does not match EncoderProfiles, so EncoderProfiles settings cannot be used. May rely on fallback defaults to derive AUDIO settings [EncoderProfiles mime type: " + mediaType + "(profile: " + profile + "), chosen mime type: " + strOutputFormatToAudioMime + "(profile: " + iOutputFormatToAudioProfile + ")]");
             }
             defaultAudioProfile = null;
         }
@@ -80,20 +80,20 @@ public final class AudioConfigUtil {
     static int resolveAudioSource(AudioSpec audioSpec) {
         int source = audioSpec.getSource();
         if (source == -1) {
-            Logger.m28d("AudioConfigUtil", "Using default AUDIO source: 5");
+            Logger.d("AudioConfigUtil", "Using default AUDIO source: 5");
             return 5;
         }
-        Logger.m28d("AudioConfigUtil", "Using provided AUDIO source: " + source);
+        Logger.d("AudioConfigUtil", "Using provided AUDIO source: " + source);
         return source;
     }
 
     static int resolveAudioSourceFormat(AudioSpec audioSpec) {
         int sourceFormat = audioSpec.getSourceFormat();
         if (sourceFormat == -1) {
-            Logger.m28d("AudioConfigUtil", "Using default AUDIO source format: 2");
+            Logger.d("AudioConfigUtil", "Using default AUDIO source format: 2");
             return 2;
         }
-        Logger.m28d("AudioConfigUtil", "Using provided AUDIO source format: " + sourceFormat);
+        Logger.d("AudioConfigUtil", "Using provided AUDIO source format: " + sourceFormat);
         return sourceFormat;
     }
 
@@ -106,12 +106,12 @@ public final class AudioConfigUtil {
                 if (AudioSource.isSettingsSupported(iIntValue, i, i2)) {
                     return iIntValue;
                 }
-                Logger.m28d("AudioConfigUtil", "Sample rate " + iIntValue + "Hz is not supported by audio source with channel count " + i + " and source format " + i2);
+                Logger.d("AudioConfigUtil", "Sample rate " + iIntValue + "Hz is not supported by audio source with channel count " + i + " and source format " + i2);
             } else {
-                Logger.m28d("AudioConfigUtil", "Sample rate " + iIntValue + "Hz is not in target range " + range);
+                Logger.d("AudioConfigUtil", "Sample rate " + iIntValue + "Hz is not in target range " + range);
             }
             if (arrayList == null) {
-                Logger.m28d("AudioConfigUtil", "Trying common sample rates in proximity order to target " + i3 + "Hz");
+                Logger.d("AudioConfigUtil", "Trying common sample rates in proximity order to target " + i3 + "Hz");
                 arrayList = new ArrayList(AudioSettings.COMMON_SAMPLE_RATES);
                 Collections.sort(arrayList, new Comparator() { // from class: androidx.camera.video.internal.config.AudioConfigUtil$$ExternalSyntheticLambda0
                     @Override // java.util.Comparator
@@ -124,7 +124,7 @@ public final class AudioConfigUtil {
                 iIntValue = ((Integer) arrayList.get(i4)).intValue();
                 i4++;
             } else {
-                Logger.m28d("AudioConfigUtil", "No sample rate found in target range or supported by audio source. Falling back to default sample rate of 44100Hz");
+                Logger.d("AudioConfigUtil", "No sample rate found in target range or supported by audio source. Falling back to default sample rate of 44100Hz");
                 return 44100;
             }
         }
@@ -157,7 +157,7 @@ public final class AudioConfigUtil {
                 str = str + String.format("\nClamped to range %s -> %dbps", range, num);
             }
         }
-        Logger.m28d("AudioConfigUtil", str);
+        Logger.d("AudioConfigUtil", str);
         return iDoubleValue;
     }
 }

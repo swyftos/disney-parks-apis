@@ -6,7 +6,7 @@ import androidx.camera.core.impl.ForwardingCameraInfo;
 import androidx.camera.core.impl.utils.TransformUtils;
 import java.util.UUID;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class VirtualCameraInfo extends ForwardingCameraInfo {
     private final String mVirtualCameraId;
     private int mVirtualCameraRotationDegrees;

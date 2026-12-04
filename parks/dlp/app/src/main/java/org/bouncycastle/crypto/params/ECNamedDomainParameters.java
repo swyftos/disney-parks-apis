@@ -2,12 +2,12 @@ package org.bouncycastle.crypto.params;
 
 import java.math.BigInteger;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
-import org.bouncycastle.asn1.p172x9.X9ECParameters;
-import org.bouncycastle.math.p183ec.ECConstants;
-import org.bouncycastle.math.p183ec.ECCurve;
-import org.bouncycastle.math.p183ec.ECPoint;
+import org.bouncycastle.asn1.x9.X9ECParameters;
+import org.bouncycastle.math.ec.ECConstants;
+import org.bouncycastle.math.ec.ECCurve;
+import org.bouncycastle.math.ec.ECPoint;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ECNamedDomainParameters extends ECDomainParameters {
     private ASN1ObjectIdentifier name;
 

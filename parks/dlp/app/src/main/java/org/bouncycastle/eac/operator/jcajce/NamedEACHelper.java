@@ -2,7 +2,7 @@ package org.bouncycastle.eac.operator.jcajce;
 
 import java.security.Signature;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 class NamedEACHelper extends EACHelper {
     private final String providerName;
 

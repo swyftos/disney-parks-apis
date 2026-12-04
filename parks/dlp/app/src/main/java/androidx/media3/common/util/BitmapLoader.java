@@ -6,7 +6,7 @@ import androidx.annotation.Nullable;
 import androidx.media3.common.MediaMetadata;
 import com.google.common.util.concurrent.ListenableFuture;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public interface BitmapLoader {
     ListenableFuture<Bitmap> decodeBitmap(byte[] bArr);

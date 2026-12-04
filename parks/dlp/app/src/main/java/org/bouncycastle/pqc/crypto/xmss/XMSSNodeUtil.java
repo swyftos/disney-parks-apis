@@ -1,6 +1,6 @@
 package org.bouncycastle.pqc.crypto.xmss;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 abstract class XMSSNodeUtil {
     static XMSSNode lTree(WOTSPlus wOTSPlus, WOTSPlusPublicKeyParameters wOTSPlusPublicKeyParameters, LTreeAddress lTreeAddress) {
         double d;
@@ -87,6 +87,6 @@ abstract class XMSSNodeUtil {
         for (int i2 = 0; i2 < treeDigestSize; i2++) {
             bArr[i2 + treeDigestSize] = (byte) (xMSSNode2.getValue()[i2] ^ bArrPRF3[i2]);
         }
-        return new XMSSNode(xMSSNode.getHeight(), wOTSPlus.getKhf().m2112H(bArrPRF, bArr));
+        return new XMSSNode(xMSSNode.getHeight(), wOTSPlus.getKhf().H(bArrPRF, bArr));
     }
 }

@@ -11,14 +11,13 @@ import android.view.MotionEvent;
 import android.view.View;
 import androidx.annotation.NonNull;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.animation.AnimatorSetCompat;
 import com.google.android.material.animation.MotionTiming;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @Deprecated
 public class FabTransformationScrimBehavior extends ExpandableTransformationBehavior {
     public static final long COLLAPSE_DELAY = 0;
@@ -39,12 +38,11 @@ public class FabTransformationScrimBehavior extends ExpandableTransformationBeha
         this.collapseTiming = new MotionTiming(0L, 150L);
     }
 
-    @Override // com.google.android.material.transformation.ExpandableBehavior, androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+    @Override // com.google.android.material.transformation.ExpandableBehavior
     public boolean layoutDependsOn(CoordinatorLayout coordinatorLayout, View view, View view2) {
         return view2 instanceof FloatingActionButton;
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
     public boolean onTouchEvent(@NonNull CoordinatorLayout coordinatorLayout, @NonNull View view, @NonNull MotionEvent motionEvent) {
         return super.onTouchEvent(coordinatorLayout, view, motionEvent);
     }
@@ -80,11 +78,11 @@ public class FabTransformationScrimBehavior extends ExpandableTransformationBeha
         MotionTiming motionTiming = z ? this.expandTiming : this.collapseTiming;
         if (z) {
             if (!z2) {
-                view.setAlpha(BitmapDescriptorFactory.HUE_RED);
+                view.setAlpha(0.0f);
             }
             objectAnimatorOfFloat = ObjectAnimator.ofFloat(view, (Property<View, Float>) View.ALPHA, 1.0f);
         } else {
-            objectAnimatorOfFloat = ObjectAnimator.ofFloat(view, (Property<View, Float>) View.ALPHA, BitmapDescriptorFactory.HUE_RED);
+            objectAnimatorOfFloat = ObjectAnimator.ofFloat(view, (Property<View, Float>) View.ALPHA, 0.0f);
         }
         motionTiming.apply(objectAnimatorOfFloat);
         list.add(objectAnimatorOfFloat);

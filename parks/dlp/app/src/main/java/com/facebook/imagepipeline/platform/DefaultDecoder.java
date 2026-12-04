@@ -24,7 +24,7 @@ import java.nio.ByteBuffer;
 import javax.annotation.Nullable;
 import javax.annotation.concurrent.ThreadSafe;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @ThreadSafe
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public abstract class DefaultDecoder implements PlatformDecoder {
@@ -183,30 +183,30 @@ public abstract class DefaultDecoder implements PlatformDecoder {
                                     try {
                                         try {
                                             bitmapDecodeStream = bitmapRegionDecoderNewInstance.decodeRegion(rect, options);
-                                        } catch (Throwable th) {
-                                            th = th;
-                                            bitmapRegionDecoder = bitmapRegionDecoderNewInstance;
-                                            if (bitmapRegionDecoder != null) {
-                                                bitmapRegionDecoder.recycle();
+                                        } catch (IOException unused) {
+                                            FLog.e((Class<?>) TAG, "Could not decode region %s, decoding full bitmap instead.", rect);
+                                            if (bitmapRegionDecoderNewInstance != null) {
+                                                bitmapRegionDecoderNewInstance.recycle();
                                             }
-                                            throw th;
+                                            bitmapDecodeStream = null;
+                                            if (bitmapDecodeStream == null) {
+                                                bitmapDecodeStream = BitmapFactory.decodeStream(inputStream, null, options);
+                                            }
+                                            this.mDecodeBuffers.release(byteBufferAllocate);
+                                            if (bitmap == null) {
+                                            }
+                                            if (this.mAvoidPoolRelease) {
+                                                return CloseableReference.of(bitmapDecodeStream, NoOpResourceReleaser.INSTANCE);
+                                            }
+                                            return CloseableReference.of(bitmapDecodeStream, this.mBitmapPool);
                                         }
-                                    } catch (IOException unused) {
-                                        FLog.m1289e((Class<?>) TAG, "Could not decode region %s, decoding full bitmap instead.", rect);
-                                        if (bitmapRegionDecoderNewInstance != null) {
-                                            bitmapRegionDecoderNewInstance.recycle();
+                                    } catch (Throwable th) {
+                                        th = th;
+                                        bitmapRegionDecoder = bitmapRegionDecoderNewInstance;
+                                        if (bitmapRegionDecoder != null) {
+                                            bitmapRegionDecoder.recycle();
                                         }
-                                        bitmapDecodeStream = null;
-                                        if (bitmapDecodeStream == null) {
-                                            bitmapDecodeStream = BitmapFactory.decodeStream(inputStream, null, options);
-                                        }
-                                        this.mDecodeBuffers.release(byteBufferAllocate);
-                                        if (bitmap == null) {
-                                        }
-                                        if (this.mAvoidPoolRelease) {
-                                            return CloseableReference.m1347of(bitmapDecodeStream, NoOpResourceReleaser.INSTANCE);
-                                        }
-                                        return CloseableReference.m1347of(bitmapDecodeStream, this.mBitmapPool);
+                                        throw th;
                                     }
                                 } else {
                                     bitmapDecodeStream = null;
@@ -236,9 +236,9 @@ public abstract class DefaultDecoder implements PlatformDecoder {
                             throw new IllegalStateException();
                         }
                         if (this.mAvoidPoolRelease) {
-                            return CloseableReference.m1347of(bitmapDecodeStream, NoOpResourceReleaser.INSTANCE);
+                            return CloseableReference.of(bitmapDecodeStream, NoOpResourceReleaser.INSTANCE);
                         }
-                        return CloseableReference.m1347of(bitmapDecodeStream, this.mBitmapPool);
+                        return CloseableReference.of(bitmapDecodeStream, this.mBitmapPool);
                     }
                     options.inTempStorage = byteBufferAllocate.array();
                     if (rect != null) {
@@ -253,16 +253,14 @@ public abstract class DefaultDecoder implements PlatformDecoder {
                     if (bitmap == null) {
                     }
                     if (this.mAvoidPoolRelease) {
-                        return CloseableReference.m1347of(bitmapDecodeStream, NoOpResourceReleaser.INSTANCE);
+                        return CloseableReference.of(bitmapDecodeStream, NoOpResourceReleaser.INSTANCE);
                     }
-                    return CloseableReference.m1347of(bitmapDecodeStream, this.mBitmapPool);
-                } catch (RuntimeException e) {
-                    if (bitmap != null) {
-                        this.mBitmapPool.release(bitmap);
-                    }
-                    throw e;
+                    return CloseableReference.of(bitmapDecodeStream, this.mBitmapPool);
+                } catch (Throwable th3) {
+                    this.mDecodeBuffers.release(byteBufferAllocate);
+                    throw th3;
                 }
-            } catch (IllegalArgumentException e2) {
+            } catch (IllegalArgumentException e) {
                 if (bitmap != null) {
                     this.mBitmapPool.release(bitmap);
                 }
@@ -270,18 +268,20 @@ public abstract class DefaultDecoder implements PlatformDecoder {
                     inputStream.reset();
                     Bitmap bitmapDecodeStream2 = BitmapFactory.decodeStream(inputStream);
                     if (bitmapDecodeStream2 == null) {
-                        throw e2;
+                        throw e;
                     }
-                    CloseableReference closeableReferenceM1347of = CloseableReference.m1347of(bitmapDecodeStream2, SimpleBitmapReleaser.getInstance());
+                    CloseableReference closeableReferenceOf = CloseableReference.of(bitmapDecodeStream2, SimpleBitmapReleaser.getInstance());
                     this.mDecodeBuffers.release(byteBufferAllocate);
-                    return closeableReferenceM1347of;
+                    return closeableReferenceOf;
                 } catch (IOException unused3) {
-                    throw e2;
+                    throw e;
                 }
             }
-        } catch (Throwable th3) {
-            this.mDecodeBuffers.release(byteBufferAllocate);
-            throw th3;
+        } catch (RuntimeException e2) {
+            if (bitmap != null) {
+                this.mBitmapPool.release(bitmap);
+            }
+            throw e2;
         }
         bitmap = null;
         options.inBitmap = bitmap;

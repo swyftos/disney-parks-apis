@@ -24,15 +24,19 @@ import androidx.annotation.RestrictTo;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityViewCommand;
+import androidx.profileinstaller.ProfileVerifier;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.PagerSnapHelper;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager2.R;
 import androidx.viewpager2.adapter.StatefulAdapter;
+import androidx.work.impl.WorkDatabaseVersions;
+import androidx.work.impl.WorkManagerImpl;
+import com.bumptech.glide.integration.webp.WebpHeaderParser;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class ViewPager2 extends ViewGroup {
     public static final int OFFSCREEN_PAGE_LIMIT_DEFAULT = -1;
     public static final int ORIENTATION_HORIZONTAL = 0;
@@ -159,7 +163,7 @@ public final class ViewPager2 extends ViewGroup {
         initialize(context, attributeSet);
     }
 
-    @RequiresApi(21)
+    @RequiresApi(WebpHeaderParser.MAX_WEBP_HEADER_SIZE)
     @SuppressLint({"ClassVerificationFailure"})
     public ViewPager2(@NonNull Context context, @Nullable AttributeSet attributeSet, int i, int i2) {
         super(context, attributeSet, i, i2);
@@ -194,7 +198,7 @@ public final class ViewPager2 extends ViewGroup {
         RecyclerViewImpl recyclerViewImpl = new RecyclerViewImpl(context);
         this.mRecyclerView = recyclerViewImpl;
         recyclerViewImpl.setId(ViewCompat.generateViewId());
-        this.mRecyclerView.setDescendantFocusability(131072);
+        this.mRecyclerView.setDescendantFocusability(ProfileVerifier.CompilationStatus.RESULT_CODE_ERROR_CACHE_FILE_EXISTS_BUT_CANNOT_BE_READ);
         LinearLayoutManagerImpl linearLayoutManagerImpl = new LinearLayoutManagerImpl(context);
         this.mLayoutManager = linearLayoutManagerImpl;
         this.mRecyclerView.setLayoutManager(linearLayoutManagerImpl);
@@ -266,7 +270,7 @@ public final class ViewPager2 extends ViewGroup {
     }
 
     @Override // android.view.ViewGroup, android.view.View
-    @RequiresApi(23)
+    @RequiresApi(WorkManagerImpl.MIN_JOB_SCHEDULER_API_LEVEL)
     public CharSequence getAccessibilityClassName() {
         if (this.mAccessibilityProvider.handlesGetAccessibilityClassName()) {
             return this.mAccessibilityProvider.onGetAccessibilityClassName();
@@ -657,7 +661,7 @@ public final class ViewPager2 extends ViewGroup {
     }
 
     @Override // android.view.View
-    @RequiresApi(17)
+    @RequiresApi(WorkDatabaseVersions.VERSION_17)
     public void setLayoutDirection(int i) {
         super.setLayoutDirection(i);
         this.mAccessibilityProvider.onSetLayoutDirection();
@@ -942,14 +946,12 @@ public final class ViewPager2 extends ViewGroup {
         PageAwareAccessibilityProvider() {
             super();
             this.mActionPageForward = new AccessibilityViewCommand() { // from class: androidx.viewpager2.widget.ViewPager2.PageAwareAccessibilityProvider.1
-                @Override // androidx.core.view.accessibility.AccessibilityViewCommand
                 public boolean perform(View view, AccessibilityViewCommand.CommandArguments commandArguments) {
                     PageAwareAccessibilityProvider.this.setCurrentItemFromAccessibilityCommand(((ViewPager2) view).getCurrentItem() + 1);
                     return true;
                 }
             };
             this.mActionPageBackward = new AccessibilityViewCommand() { // from class: androidx.viewpager2.widget.ViewPager2.PageAwareAccessibilityProvider.2
-                @Override // androidx.core.view.accessibility.AccessibilityViewCommand
                 public boolean perform(View view, AccessibilityViewCommand.CommandArguments commandArguments) {
                     PageAwareAccessibilityProvider.this.setCurrentItemFromAccessibilityCommand(((ViewPager2) view).getCurrentItem() - 1);
                     return true;
@@ -1076,19 +1078,19 @@ public final class ViewPager2 extends ViewGroup {
                     i = 16908361;
                 }
                 if (ViewPager2.this.mCurrentItem < itemCount - 1) {
-                    ViewCompat.replaceAccessibilityAction(viewPager2, new AccessibilityNodeInfoCompat.AccessibilityActionCompat(i2, null), null, this.mActionPageForward);
+                    ViewCompat.replaceAccessibilityAction(viewPager2, new AccessibilityNodeInfoCompat.AccessibilityActionCompat(i2, (CharSequence) null), (CharSequence) null, this.mActionPageForward);
                 }
                 if (ViewPager2.this.mCurrentItem > 0) {
-                    ViewCompat.replaceAccessibilityAction(viewPager2, new AccessibilityNodeInfoCompat.AccessibilityActionCompat(i, null), null, this.mActionPageBackward);
+                    ViewCompat.replaceAccessibilityAction(viewPager2, new AccessibilityNodeInfoCompat.AccessibilityActionCompat(i, (CharSequence) null), (CharSequence) null, this.mActionPageBackward);
                     return;
                 }
                 return;
             }
             if (ViewPager2.this.mCurrentItem < itemCount - 1) {
-                ViewCompat.replaceAccessibilityAction(viewPager2, new AccessibilityNodeInfoCompat.AccessibilityActionCompat(android.R.id.accessibilityActionPageDown, null), null, this.mActionPageForward);
+                ViewCompat.replaceAccessibilityAction(viewPager2, new AccessibilityNodeInfoCompat.AccessibilityActionCompat(android.R.id.accessibilityActionPageDown, (CharSequence) null), (CharSequence) null, this.mActionPageForward);
             }
             if (ViewPager2.this.mCurrentItem > 0) {
-                ViewCompat.replaceAccessibilityAction(viewPager2, new AccessibilityNodeInfoCompat.AccessibilityActionCompat(android.R.id.accessibilityActionPageUp, null), null, this.mActionPageBackward);
+                ViewCompat.replaceAccessibilityAction(viewPager2, new AccessibilityNodeInfoCompat.AccessibilityActionCompat(android.R.id.accessibilityActionPageUp, (CharSequence) null), (CharSequence) null, this.mActionPageBackward);
             }
         }
 

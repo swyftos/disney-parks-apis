@@ -4,7 +4,6 @@ import android.content.Context;
 import android.content.res.Resources;
 import android.os.SystemClock;
 import androidx.annotation.WorkerThread;
-import androidx.camera.video.AudioStats;
 import androidx.core.os.ConfigurationCompat;
 import androidx.core.os.LocaleListCompat;
 import com.google.android.gms.common.internal.LibraryVersion;
@@ -12,7 +11,6 @@ import com.google.android.gms.dynamite.DynamiteModule;
 import com.google.android.gms.tasks.Task;
 import com.google.mlkit.common.sdkinternal.CommonUtils;
 import com.google.mlkit.common.sdkinternal.MLTaskExecutor;
-import com.google.mlkit.common.sdkinternal.OptionalModuleUtils;
 import com.google.mlkit.common.sdkinternal.SharedPrefManager;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -24,10 +22,10 @@ import java.util.Objects;
 import java.util.concurrent.Callable;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class zzwp {
     private static zzcs zza;
-    private static final zzcu zzb = zzcu.zzc("optional-module-barcode", OptionalModuleUtils.BARCODE_MODULE_ID);
+    private static final zzcu zzb = zzcu.zzc("optional-module-barcode", "com.google.android.gms.vision.barcode");
     private final String zzc;
     private final String zzd;
     private final zzwf zze;
@@ -158,7 +156,7 @@ public final class zzwp {
                 zzqbVar.zzf(Long.valueOf(zza(arrayList, 75.0d)));
                 zzqbVar.zzd(Long.valueOf(zza(arrayList, 50.0d)));
                 zzqbVar.zzb(Long.valueOf(zza(arrayList, 25.0d)));
-                zzqbVar.zze(Long.valueOf(zza(arrayList, AudioStats.AUDIO_AMPLITUDE_NONE)));
+                zzqbVar.zze(Long.valueOf(zza(arrayList, 0.0d)));
                 zze(zzkVar.zza(obj, arrayList.size(), zzqbVar.zzg()), zzrcVar, zzj());
             }
             this.zzl.remove(zzrcVar);

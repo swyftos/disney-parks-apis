@@ -1,7 +1,6 @@
 package com.urbanairship.actions;
 
 import androidx.annotation.NonNull;
-import androidx.camera.video.AudioStats;
 import com.urbanairship.UALog;
 import com.urbanairship.analytics.CustomEvent;
 import com.urbanairship.json.JsonMap;
@@ -9,7 +8,7 @@ import com.urbanairship.json.JsonValue;
 import com.urbanairship.push.PushMessage;
 import com.urbanairship.util.Checks;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class AddCustomEventAction extends Action {
 
     @NonNull
@@ -20,12 +19,12 @@ public class AddCustomEventAction extends Action {
     @NonNull
     public ActionResult perform(@NonNull ActionArguments actionArguments) {
         String string;
-        JsonMap jsonMapOptMap = actionArguments.getValue().getJsonValue().optMap();
+        JsonMap jsonMapOptMap = actionArguments.getValue().toJsonValue().optMap();
         String string2 = jsonMapOptMap.opt("event_name").getString();
         Checks.checkNotNull(string2, "Missing event name");
         String string3 = jsonMapOptMap.opt(CustomEvent.EVENT_VALUE).getString();
-        double d = jsonMapOptMap.opt(CustomEvent.EVENT_VALUE).getDouble(AudioStats.AUDIO_AMPLITUDE_NONE);
-        String string4 = jsonMapOptMap.opt("transaction_id").getString();
+        double d = jsonMapOptMap.opt(CustomEvent.EVENT_VALUE).getDouble(0.0d);
+        String string4 = jsonMapOptMap.opt(CustomEvent.TRANSACTION_ID).getString();
         String string5 = jsonMapOptMap.opt(CustomEvent.INTERACTION_TYPE).getString();
         String string6 = jsonMapOptMap.opt(CustomEvent.INTERACTION_ID).getString();
         JsonMap map = jsonMapOptMap.opt(CustomEvent.PROPERTIES).getMap();
@@ -40,7 +39,7 @@ public class AddCustomEventAction extends Action {
             try {
                 interaction.setInAppContext(JsonValue.parseString(string7));
             } catch (Exception e) {
-                UALog.m1754w("Failed to parse in-app context for custom event", e);
+                UALog.w("Failed to parse in-app context for custom event", e);
             }
         }
         if (string6 == null && string5 == null && (string = actionArguments.getMetadata().getString(ActionArguments.RICH_PUSH_ID_METADATA)) != null) {
@@ -63,10 +62,10 @@ public class AddCustomEventAction extends Action {
             if (actionArguments.getValue().getMap().get("event_name") != null) {
                 return true;
             }
-            UALog.m1744e("CustomEventAction requires an event name in the event data.", new Object[0]);
+            UALog.e("CustomEventAction requires an event name in the event data.", new Object[0]);
             return false;
         }
-        UALog.m1744e("CustomEventAction requires a map of event data.", new Object[0]);
+        UALog.e("CustomEventAction requires a map of event data.", new Object[0]);
         return false;
     }
 

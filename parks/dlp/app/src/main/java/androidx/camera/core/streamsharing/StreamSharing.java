@@ -45,7 +45,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class StreamSharing extends UseCase {
     private SurfaceEdge mCameraEdge;
     private SessionConfig.CloseableErrorListener mCloseableErrorListener;
@@ -145,7 +145,7 @@ public class StreamSharing extends UseCase {
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
     protected StreamSpec onSuggestedStreamSpecImplementationOptionsUpdated(@NonNull Config config) {
         this.mSessionConfigBuilder.addImplementationOptions(config);
-        updateSessionConfig(ImageAnalysis$$ExternalSyntheticBackport2.m23m(new Object[]{this.mSessionConfigBuilder.build()}));
+        updateSessionConfig(ImageAnalysis$$ExternalSyntheticBackport2.m(new Object[]{this.mSessionConfigBuilder.build()}));
         return getAttachedStreamSpec().toBuilder().setImplementationOptions(config).build();
     }
 
@@ -195,25 +195,25 @@ public class StreamSharing extends UseCase {
             Objects.requireNonNull(camera);
             this.mSharingNode = getSharingNode(camera, streamSpec);
             Map childrenOutConfigs = this.mVirtualCameraAdapter.getChildrenOutConfigs(this.mSharingInputEdge, getTargetRotationInternal(), getViewPortCropRect() != null);
-            SurfaceProcessorNode.Out outTransform2 = this.mSharingNode.transform(SurfaceProcessorNode.AbstractC0278In.m60of(this.mSharingInputEdge, new ArrayList(childrenOutConfigs.values())));
+            SurfaceProcessorNode.Out outTransform2 = this.mSharingNode.transform(SurfaceProcessorNode.In.of(this.mSharingInputEdge, new ArrayList(childrenOutConfigs.values())));
             HashMap map = new HashMap();
             for (Map.Entry entry : childrenOutConfigs.entrySet()) {
                 map.put((UseCase) entry.getKey(), outTransform2.get(entry.getValue()));
             }
             this.mVirtualCameraAdapter.setChildrenEdges(map);
-            return ImageAnalysis$$ExternalSyntheticBackport2.m23m(new Object[]{this.mSessionConfigBuilder.build()});
+            return ImageAnalysis$$ExternalSyntheticBackport2.m(new Object[]{this.mSessionConfigBuilder.build()});
         }
         createPrimaryCamera(str, str2, useCaseConfig, streamSpec, streamSpec2);
         createSecondaryCamera(str, str2, useCaseConfig, streamSpec, streamSpec2);
         this.mDualSharingNode = getDualSharingNode(getCamera(), getSecondaryCamera(), streamSpec, this.mCompositionSettings, this.mSecondaryCompositionSettings);
         Map childrenOutConfigs2 = this.mVirtualCameraAdapter.getChildrenOutConfigs(this.mSharingInputEdge, this.mSecondarySharingInputEdge, getTargetRotationInternal(), getViewPortCropRect() != null);
-        DualSurfaceProcessorNode.Out outTransform3 = this.mDualSharingNode.transform(DualSurfaceProcessorNode.AbstractC0280In.m62of(this.mSharingInputEdge, this.mSecondarySharingInputEdge, new ArrayList(childrenOutConfigs2.values())));
+        DualSurfaceProcessorNode.Out outTransform3 = this.mDualSharingNode.transform(DualSurfaceProcessorNode.In.of(this.mSharingInputEdge, this.mSecondarySharingInputEdge, new ArrayList(childrenOutConfigs2.values())));
         HashMap map2 = new HashMap();
         for (Map.Entry entry2 : childrenOutConfigs2.entrySet()) {
             map2.put((UseCase) entry2.getKey(), outTransform3.get(entry2.getValue()));
         }
         this.mVirtualCameraAdapter.setChildrenEdges(map2);
-        return ImageAnalysis$$ExternalSyntheticBackport2.m23m(new Object[]{this.mSessionConfigBuilder.build(), this.mSecondarySessionConfigBuilder.build()});
+        return ImageAnalysis$$ExternalSyntheticBackport2.m(new Object[]{this.mSessionConfigBuilder.build(), this.mSecondarySessionConfigBuilder.build()});
     }
 
     private void createPrimaryCamera(String str, String str2, UseCaseConfig useCaseConfig, StreamSpec streamSpec, StreamSpec streamSpec2) {
@@ -307,8 +307,8 @@ public class StreamSharing extends UseCase {
         this.mEffectNode = new SurfaceProcessorNode(cameraInternal, getEffect().createSurfaceProcessorInternal());
         int rotationAppliedByEffect = getRotationAppliedByEffect();
         Rect cropRectAppliedByEffect = getCropRectAppliedByEffect(surfaceEdge);
-        OutConfig outConfigM64of = OutConfig.m64of(surfaceEdge.getTargets(), surfaceEdge.getFormat(), cropRectAppliedByEffect, TransformUtils.getRotatedSize(cropRectAppliedByEffect, rotationAppliedByEffect), rotationAppliedByEffect, getMirroringAppliedByEffect(), true);
-        SurfaceEdge surfaceEdge2 = this.mEffectNode.transform(SurfaceProcessorNode.AbstractC0278In.m60of(surfaceEdge, Collections.singletonList(outConfigM64of))).get(outConfigM64of);
+        OutConfig outConfigOf = OutConfig.of(surfaceEdge.getTargets(), surfaceEdge.getFormat(), cropRectAppliedByEffect, TransformUtils.getRotatedSize(cropRectAppliedByEffect, rotationAppliedByEffect), rotationAppliedByEffect, getMirroringAppliedByEffect(), true);
+        SurfaceEdge surfaceEdge2 = this.mEffectNode.transform(SurfaceProcessorNode.In.of(surfaceEdge, Collections.singletonList(outConfigOf))).get(outConfigOf);
         Objects.requireNonNull(surfaceEdge2);
         return surfaceEdge2;
     }

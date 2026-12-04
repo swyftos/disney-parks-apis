@@ -1,5 +1,6 @@
 package androidx.media3.extractor.jpeg;
 
+import androidx.media3.common.MimeTypes;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.extractor.Extractor;
 import androidx.media3.extractor.ExtractorInput;
@@ -13,7 +14,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class JpegExtractor implements Extractor {
     public static final int FLAG_READ_IMAGE = 1;
@@ -31,7 +32,7 @@ public final class JpegExtractor implements Extractor {
 
     public JpegExtractor(int i) {
         if ((i & 1) != 0) {
-            this.extractor = new SingleSampleExtractor(65496, 2, "image/jpeg");
+            this.extractor = new SingleSampleExtractor(65496, 2, MimeTypes.IMAGE_JPEG);
         } else {
             this.extractor = new JpegMotionPhotoExtractor();
         }

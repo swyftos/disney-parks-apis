@@ -8,7 +8,7 @@ import java.io.Serializable;
 import java.util.EnumMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class ImmutableEnumMap extends ImmutableMap.IteratorBasedImmutableMap {
     private final transient EnumMap delegate;
 
@@ -20,11 +20,11 @@ final class ImmutableEnumMap extends ImmutableMap.IteratorBasedImmutableMap {
     static ImmutableMap asImmutable(EnumMap enumMap) {
         int size = enumMap.size();
         if (size == 0) {
-            return ImmutableMap.m1535of();
+            return ImmutableMap.of();
         }
         if (size == 1) {
             Map.Entry entry = (Map.Entry) Iterables.getOnlyElement(enumMap.entrySet());
-            return ImmutableMap.m1536of((Enum) entry.getKey(), entry.getValue());
+            return ImmutableMap.of((Enum) entry.getKey(), entry.getValue());
         }
         return new ImmutableEnumMap(enumMap);
     }

@@ -11,7 +11,7 @@ import androidx.camera.core.impl.utils.executor.CameraXExecutors;
 import androidx.core.util.Consumer;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class DeviceQuirks {
     private static volatile Quirks sQuirks;
 
@@ -27,7 +27,7 @@ public class DeviceQuirks {
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ void lambda$static$0(QuirkSettings quirkSettings) {
         sQuirks = new Quirks(DeviceQuirksLoader.loadQuirks(quirkSettings));
-        Logger.m28d("DeviceQuirks", "video DeviceQuirks = " + Quirks.toString(sQuirks));
+        Logger.d("DeviceQuirks", "video DeviceQuirks = " + Quirks.toString(sQuirks));
     }
 
     @NonNull

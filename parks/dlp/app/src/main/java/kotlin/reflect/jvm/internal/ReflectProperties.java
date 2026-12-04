@@ -5,7 +5,7 @@ import kotlin.jvm.functions.Function0;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ReflectProperties {
     private static /* synthetic */ void $$$reportNull$$$0(int i) {
         throw new IllegalArgumentException(String.format("Argument for @NotNull parameter '%s' of %s.%s must not be null", "initializer", "kotlin/reflect/jvm/internal/ReflectProperties", "lazySoft"));
@@ -53,7 +53,7 @@ public class ReflectProperties {
             }
         }
 
-        @Override // kotlin.reflect.jvm.internal.ReflectProperties.Val, kotlin.jvm.functions.Function0
+        @Override // kotlin.reflect.jvm.internal.ReflectProperties.Val
         public T invoke() {
             Object obj;
             SoftReference softReference = this.value;

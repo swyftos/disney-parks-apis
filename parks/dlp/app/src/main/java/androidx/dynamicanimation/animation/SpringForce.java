@@ -3,9 +3,8 @@ package androidx.dynamicanimation.animation;
 import androidx.annotation.FloatRange;
 import androidx.annotation.RestrictTo;
 import androidx.camera.video.AudioStats;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class SpringForce {
     public static final float DAMPING_RATIO_HIGH_BOUNCY = 0.2f;
     public static final float DAMPING_RATIO_LOW_BOUNCY = 0.75f;
@@ -44,7 +43,7 @@ public final class SpringForce {
     }
 
     public SpringForce setStiffness(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, fromInclusive = false) float f) {
-        if (f <= BitmapDescriptorFactory.HUE_RED) {
+        if (f <= 0.0f) {
             throw new IllegalArgumentException("Spring stiffness constant must be positive.");
         }
         this.mNaturalFreq = Math.sqrt(f);
@@ -58,7 +57,7 @@ public final class SpringForce {
     }
 
     public SpringForce setDampingRatio(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE) float f) {
-        if (f < BitmapDescriptorFactory.HUE_RED) {
+        if (f < 0.0f) {
             throw new IllegalArgumentException("Damping ratio must be non-negative");
         }
         this.mDampingRatio = f;

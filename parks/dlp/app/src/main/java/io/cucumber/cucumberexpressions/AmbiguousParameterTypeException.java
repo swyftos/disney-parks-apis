@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.SortedSet;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class AmbiguousParameterTypeException extends CucumberExpressionException {
     private final List generatedExpressions;
     private final String parameterTypeRegexp;

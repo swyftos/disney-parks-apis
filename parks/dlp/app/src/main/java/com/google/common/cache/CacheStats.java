@@ -1,6 +1,5 @@
 package com.google.common.cache;
 
-import androidx.camera.video.AudioStats;
 import com.google.common.annotations.GwtCompatible;
 import com.google.common.base.MoreObjects;
 import com.google.common.base.Objects;
@@ -8,7 +7,7 @@ import com.google.common.base.Preconditions;
 import com.google.common.math.LongMath;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible
 public final class CacheStats {
     private final long evictionCount;
@@ -55,7 +54,10 @@ public final class CacheStats {
 
     public double missRate() {
         long jRequestCount = requestCount();
-        return jRequestCount == 0 ? AudioStats.AUDIO_AMPLITUDE_NONE : this.missCount / jRequestCount;
+        if (jRequestCount == 0) {
+            return 0.0d;
+        }
+        return this.missCount / jRequestCount;
     }
 
     public long loadCount() {
@@ -72,7 +74,10 @@ public final class CacheStats {
 
     public double loadExceptionRate() {
         long jSaturatedAdd = LongMath.saturatedAdd(this.loadSuccessCount, this.loadExceptionCount);
-        return jSaturatedAdd == 0 ? AudioStats.AUDIO_AMPLITUDE_NONE : this.loadExceptionCount / jSaturatedAdd;
+        if (jSaturatedAdd == 0) {
+            return 0.0d;
+        }
+        return this.loadExceptionCount / jSaturatedAdd;
     }
 
     public long totalLoadTime() {
@@ -81,7 +86,10 @@ public final class CacheStats {
 
     public double averageLoadPenalty() {
         long jSaturatedAdd = LongMath.saturatedAdd(this.loadSuccessCount, this.loadExceptionCount);
-        return jSaturatedAdd == 0 ? AudioStats.AUDIO_AMPLITUDE_NONE : this.totalLoadTime / jSaturatedAdd;
+        if (jSaturatedAdd == 0) {
+            return 0.0d;
+        }
+        return this.totalLoadTime / jSaturatedAdd;
     }
 
     public long evictionCount() {

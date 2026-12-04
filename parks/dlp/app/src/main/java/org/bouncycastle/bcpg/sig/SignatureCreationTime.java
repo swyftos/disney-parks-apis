@@ -3,7 +3,7 @@ package org.bouncycastle.bcpg.sig;
 import java.util.Date;
 import org.bouncycastle.bcpg.SignatureSubpacket;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class SignatureCreationTime extends SignatureSubpacket {
     public SignatureCreationTime(boolean z, Date date) {
         super(2, z, false, timeToBytes(date));

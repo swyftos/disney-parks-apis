@@ -6,12 +6,15 @@ import android.graphics.Insets;
 import android.os.Build;
 import android.util.DisplayMetrics;
 import android.util.TypedValue;
-import android.view.WindowInsets;
 import android.view.WindowManager;
 import android.view.WindowMetrics;
 import androidx.annotation.Dimension;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.view.WindowInsetsCompat$Impl30$;
+import androidx.window.layout.ActivityCompatHelperApi30$;
+import com.facebook.react.ReactRootView$CustomGlobalLayoutListener$;
+import com.microsoft.appcenter.crashes.utils.ErrorLogHelper;
 import com.urbanairship.android.layout.property.Orientation;
 import com.urbanairship.android.layout.property.WindowSize;
 import com.urbanairship.json.JsonException;
@@ -24,7 +27,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Scanner;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class ResourceUtils {
     @Nullable
     public static JsonMap readJsonAsset(@NonNull Context context, @NonNull String str) throws IOException, JsonException {
@@ -41,7 +44,7 @@ public final class ResourceUtils {
             String[] list = assets.list(str);
             ArrayList arrayList = new ArrayList();
             for (String str2 : list) {
-                if (str2.endsWith(".json")) {
+                if (str2.endsWith(ErrorLogHelper.ERROR_LOG_FILE_EXTENSION)) {
                     arrayList.add(str2);
                 }
             }
@@ -108,12 +111,12 @@ public final class ResourceUtils {
     public static int getWindowWidthPixels(@NonNull Context context, boolean z) {
         WindowManager windowManager = (WindowManager) context.getSystemService("window");
         if (Build.VERSION.SDK_INT >= 30) {
-            WindowMetrics currentWindowMetrics = windowManager.getCurrentWindowMetrics();
+            WindowMetrics windowMetricsM = ActivityCompatHelperApi30$.ExternalSyntheticApiModelOutline2.m(windowManager);
             if (z) {
-                return currentWindowMetrics.getBounds().width();
+                return ActivityCompatHelperApi30$.ExternalSyntheticApiModelOutline1.m(windowMetricsM).width();
             }
-            Insets insetsIgnoringVisibility = currentWindowMetrics.getWindowInsets().getInsetsIgnoringVisibility(WindowInsets.Type.systemBars());
-            return (currentWindowMetrics.getBounds().width() - insetsIgnoringVisibility.left) - insetsIgnoringVisibility.right;
+            Insets insetsM = WindowInsetsCompat$Impl30$.ExternalSyntheticApiModelOutline0.m(windowMetricsM.getWindowInsets(), ReactRootView$CustomGlobalLayoutListener$.ExternalSyntheticApiModelOutline0.m());
+            return (ActivityCompatHelperApi30$.ExternalSyntheticApiModelOutline1.m(windowMetricsM).width() - insetsM.left) - insetsM.right;
         }
         DisplayMetrics displayMetrics = new DisplayMetrics();
         windowManager.getDefaultDisplay().getMetrics(displayMetrics);
@@ -123,12 +126,12 @@ public final class ResourceUtils {
     public static int getWindowHeightPixels(@NonNull Context context, boolean z) {
         WindowManager windowManager = (WindowManager) context.getSystemService("window");
         if (Build.VERSION.SDK_INT >= 30) {
-            WindowMetrics currentWindowMetrics = windowManager.getCurrentWindowMetrics();
+            WindowMetrics windowMetricsM = ActivityCompatHelperApi30$.ExternalSyntheticApiModelOutline2.m(windowManager);
             if (z) {
-                return currentWindowMetrics.getBounds().height();
+                return ActivityCompatHelperApi30$.ExternalSyntheticApiModelOutline1.m(windowMetricsM).height();
             }
-            Insets insetsIgnoringVisibility = currentWindowMetrics.getWindowInsets().getInsetsIgnoringVisibility(WindowInsets.Type.systemBars());
-            return (currentWindowMetrics.getBounds().height() - insetsIgnoringVisibility.top) - insetsIgnoringVisibility.bottom;
+            Insets insetsM = WindowInsetsCompat$Impl30$.ExternalSyntheticApiModelOutline0.m(windowMetricsM.getWindowInsets(), ReactRootView$CustomGlobalLayoutListener$.ExternalSyntheticApiModelOutline0.m());
+            return (ActivityCompatHelperApi30$.ExternalSyntheticApiModelOutline1.m(windowMetricsM).height() - insetsM.top) - insetsM.bottom;
         }
         DisplayMetrics displayMetrics = new DisplayMetrics();
         windowManager.getDefaultDisplay().getMetrics(displayMetrics);

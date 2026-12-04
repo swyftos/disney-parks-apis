@@ -12,7 +12,7 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ByteBufferFileLoader implements ModelLoader<File, ByteBuffer> {
     @Override // com.bumptech.glide.load.model.ModelLoader
     public boolean handles(@NonNull File file) {

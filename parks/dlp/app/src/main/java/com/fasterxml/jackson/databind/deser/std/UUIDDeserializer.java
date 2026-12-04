@@ -4,12 +4,12 @@ import com.fasterxml.jackson.core.Base64Variants;
 import com.fasterxml.jackson.databind.DeserializationContext;
 import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.exc.InvalidFormatException;
-import com.google.common.base.Ascii;
+import com.fasterxml.jackson.dataformat.cbor.CBORConstants;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.UUID;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class UUIDDeserializer extends FromStringDeserializer<UUID> {
     static final int[] HEX_DIGITS;
     private static final long serialVersionUID = 1;
@@ -103,6 +103,6 @@ public class UUIDDeserializer extends FromStringDeserializer<UUID> {
     }
 
     private static int _int(byte[] bArr, int i) {
-        return (bArr[i + 3] & 255) | (bArr[i] << Ascii.CAN) | ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8);
+        return (bArr[i + 3] & CBORConstants.BYTE_BREAK) | (bArr[i] << 24) | ((bArr[i + 1] & CBORConstants.BYTE_BREAK) << 16) | ((bArr[i + 2] & CBORConstants.BYTE_BREAK) << 8);
     }
 }

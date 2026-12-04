@@ -7,7 +7,7 @@ import ch.qos.logback.core.joran.spi.JoranException;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class AbstractAppenderFactoryUsingJoran<E> implements AppenderFactory<E> {
     final List eventList;
     protected String key;

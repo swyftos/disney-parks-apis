@@ -6,7 +6,7 @@ import androidx.annotation.WorkerThread;
 import com.google.android.gms.common.api.Result;
 import com.google.android.gms.common.api.internal.zacp;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class ResultTransform<R extends Result, S extends Result> {
     @NonNull
     public final PendingResult<S> createFailedResult(@NonNull Status status) {

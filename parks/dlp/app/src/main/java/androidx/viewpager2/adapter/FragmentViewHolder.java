@@ -5,7 +5,7 @@ import android.widget.FrameLayout;
 import androidx.core.view.ViewCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class FragmentViewHolder extends RecyclerView.ViewHolder {
     private FragmentViewHolder(FrameLayout frameLayout) {
         super(frameLayout);

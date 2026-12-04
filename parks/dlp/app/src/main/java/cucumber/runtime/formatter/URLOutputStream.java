@@ -1,7 +1,7 @@
 package cucumber.runtime.formatter;
 
 import com.appdynamics.eumagent.runtime.InstrumentationCallbacks;
-import com.google.firebase.messaging.Constants;
+import cucumber.util.Encoding;
 import cucumber.util.FixJava;
 import gherkin.deps.com.google.gson.Gson;
 import java.io.File;
@@ -15,7 +15,7 @@ import java.net.URL;
 import java.util.Collections;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 class URLOutputStream extends OutputStream {
     private final int expectedResponseCode;
     private final String method;
@@ -104,7 +104,7 @@ class URLOutputStream extends OutputStream {
                         } catch (IOException e) {
                             InputStream errorStream = InstrumentationCallbacks.getErrorStream(this.urlConnection);
                             if (errorStream != null) {
-                                String reader = FixJava.readReader(new InputStreamReader(errorStream, "UTF-8"));
+                                String reader = FixJava.readReader(new InputStreamReader(errorStream, Encoding.DEFAULT_ENCODING));
                                 HttpURLConnection httpURLConnection2 = this.urlConnection;
                                 InstrumentationCallbacks.requestAboutToBeSent(httpURLConnection2);
                                 try {
@@ -147,8 +147,8 @@ class URLOutputStream extends OutputStream {
         public String getMessage() {
             if (this.contentType.equals("application/json")) {
                 Map map = (Map) this.gson.fromJson(super.getMessage(), Map.class);
-                if (map.containsKey(Constants.IPC_BUNDLE_KEY_SEND_ERROR)) {
-                    return getMessage0(map.get(Constants.IPC_BUNDLE_KEY_SEND_ERROR).toString());
+                if (map.containsKey("error")) {
+                    return getMessage0(map.get("error").toString());
                 }
                 return getMessage0(super.getMessage());
             }

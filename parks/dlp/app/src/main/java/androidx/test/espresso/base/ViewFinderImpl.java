@@ -21,7 +21,7 @@ import java.util.Locale;
 import javax.inject.Provider;
 import org.hamcrest.Matcher;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class ViewFinderImpl implements ViewFinder {
     private final Provider rootViewProvider;
     private final Matcher viewMatcher;
@@ -52,7 +52,7 @@ public final class ViewFinderImpl implements ViewFinder {
     public View getView() throws NoMatchingViewException, AmbiguousViewMatcherException {
         checkMainThread();
         MatcherPredicateAdapter matcherPredicateAdapter = new MatcherPredicateAdapter((Matcher) Preconditions.checkNotNull(this.viewMatcher));
-        View view = (View) this.rootViewProvider.get2();
+        View view = (View) this.rootViewProvider.get();
         Iterator it = Iterables.filter(TreeIterables.breadthFirstViewTraversal(view), matcherPredicateAdapter).iterator();
         View view2 = null;
         while (it.hasNext()) {
@@ -68,6 +68,6 @@ public final class ViewFinderImpl implements ViewFinder {
         if (arrayListNewArrayList.isEmpty()) {
             throw new NoMatchingViewException.Builder().withViewMatcher(this.viewMatcher).withRootView(view).build();
         }
-        throw new NoMatchingViewException.Builder().withViewMatcher(this.viewMatcher).withRootView(view).withAdapterViews(arrayListNewArrayList).withAdapterViewWarning(EspressoOptional.m396of(String.format(Locale.ROOT, "\nIf the target view is not part of the view hierarchy, you may need to use Espresso.onData to load it from one of the following AdapterViews:%s", Joiner.m384on("\n- ").join(arrayListNewArrayList)))).build();
+        throw new NoMatchingViewException.Builder().withViewMatcher(this.viewMatcher).withRootView(view).withAdapterViews(arrayListNewArrayList).withAdapterViewWarning(EspressoOptional.of(String.format(Locale.ROOT, "\nIf the target view is not part of the view hierarchy, you may need to use Espresso.onData to load it from one of the following AdapterViews:%s", Joiner.on("\n- ").join(arrayListNewArrayList)))).build();
     }
 }

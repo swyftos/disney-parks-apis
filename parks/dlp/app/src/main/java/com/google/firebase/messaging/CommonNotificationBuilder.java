@@ -18,12 +18,13 @@ import android.text.TextUtils;
 import android.util.Log;
 import androidx.core.app.NotificationCompat;
 import androidx.core.content.ContextCompat;
-import androidx.core.view.accessibility.AccessibilityEventCompat;
-import com.google.android.gms.cloudmessaging.CloudMessagingReceiver;
+import com.google.common.primitives.Ints;
 import com.google.firebase.iid.ServiceStarter;
+import com.google.mlkit.vision.barcode.common.Barcode;
+import com.microsoft.appcenter.ingestion.models.properties.StringTypedProperty;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class CommonNotificationBuilder {
     public static final String FCM_FALLBACK_NOTIFICATION_CHANNEL = "fcm_fallback_notification_channel";
     public static final String FCM_FALLBACK_NOTIFICATION_CHANNEL_LABEL = "fcm_fallback_notification_channel_label";
@@ -33,16 +34,14 @@ public final class CommonNotificationBuilder {
     private static final AtomicInteger requestCodeProvider = new AtomicInteger((int) SystemClock.elapsedRealtime());
 
     public static class DisplayNotificationInfo {
-
-        /* JADX INFO: renamed from: id */
-        public final int f3573id;
+        public final int id;
         public final NotificationCompat.Builder notificationBuilder;
         public final String tag;
 
         DisplayNotificationInfo(NotificationCompat.Builder builder, String str, int i) {
             this.notificationBuilder = builder;
             this.tag = str;
-            this.f3573id = i;
+            this.id = i;
         }
     }
 
@@ -204,9 +203,9 @@ public final class CommonNotificationBuilder {
         if (intentCreateTargetIntent == null) {
             return null;
         }
-        intentCreateTargetIntent.addFlags(AccessibilityEventCompat.TYPE_VIEW_TARGETED_BY_SCROLL);
+        intentCreateTargetIntent.addFlags(67108864);
         intentCreateTargetIntent.putExtras(notificationParams.paramsWithReservedKeysRemoved());
-        PendingIntent activity = PendingIntent.getActivity(context, generatePendingIntentRequestCode(), intentCreateTargetIntent, 1073741824);
+        PendingIntent activity = PendingIntent.getActivity(context, generatePendingIntentRequestCode(), intentCreateTargetIntent, Ints.MAX_POWER_OF_TWO);
         return shouldUploadMetrics(notificationParams) ? wrapContentIntent(context, notificationParams, activity) : activity;
     }
 
@@ -235,7 +234,7 @@ public final class CommonNotificationBuilder {
     private static Bundle getManifestMetadata(PackageManager packageManager, String str) {
         Bundle bundle;
         try {
-            ApplicationInfo applicationInfo = packageManager.getApplicationInfo(str, 128);
+            ApplicationInfo applicationInfo = packageManager.getApplicationInfo(str, Barcode.FORMAT_ITF);
             if (applicationInfo != null && (bundle = applicationInfo.metaData) != null) {
                 return bundle;
             }
@@ -275,7 +274,7 @@ public final class CommonNotificationBuilder {
                 Log.w(Constants.TAG, "Missing Default Notification Channel metadata in AndroidManifest. Default value will be used.");
             }
             if (notificationManager.getNotificationChannel(FCM_FALLBACK_NOTIFICATION_CHANNEL) == null) {
-                notificationManager.createNotificationChannel(new NotificationChannel(FCM_FALLBACK_NOTIFICATION_CHANNEL, context.getString(context.getResources().getIdentifier(FCM_FALLBACK_NOTIFICATION_CHANNEL_LABEL, "string", context.getPackageName())), 3));
+                notificationManager.createNotificationChannel(new NotificationChannel(FCM_FALLBACK_NOTIFICATION_CHANNEL, context.getString(context.getResources().getIdentifier(FCM_FALLBACK_NOTIFICATION_CHANNEL_LABEL, StringTypedProperty.TYPE, context.getPackageName())), 3));
             }
             return FCM_FALLBACK_NOTIFICATION_CHANNEL;
         } catch (PackageManager.NameNotFoundException unused) {
@@ -288,18 +287,18 @@ public final class CommonNotificationBuilder {
     }
 
     private static PendingIntent wrapContentIntent(Context context, NotificationParams notificationParams, PendingIntent pendingIntent) {
-        return createMessagingPendingIntent(context, new Intent(CloudMessagingReceiver.IntentActionKeys.NOTIFICATION_OPEN).putExtras(notificationParams.paramsForAnalyticsIntent()).putExtra(CloudMessagingReceiver.IntentKeys.PENDING_INTENT, pendingIntent));
+        return createMessagingPendingIntent(context, new Intent("com.google.firebase.messaging.NOTIFICATION_OPEN").putExtras(notificationParams.paramsForAnalyticsIntent()).putExtra("pending_intent", pendingIntent));
     }
 
     private static PendingIntent createDeleteIntent(Context context, NotificationParams notificationParams) {
         if (shouldUploadMetrics(notificationParams)) {
-            return createMessagingPendingIntent(context, new Intent(CloudMessagingReceiver.IntentActionKeys.NOTIFICATION_DISMISS).putExtras(notificationParams.paramsForAnalyticsIntent()));
+            return createMessagingPendingIntent(context, new Intent("com.google.firebase.messaging.NOTIFICATION_DISMISS").putExtras(notificationParams.paramsForAnalyticsIntent()));
         }
         return null;
     }
 
     private static PendingIntent createMessagingPendingIntent(Context context, Intent intent) {
-        return PendingIntent.getBroadcast(context, generatePendingIntentRequestCode(), new Intent(ServiceStarter.ACTION_MESSAGING_EVENT).setComponent(new ComponentName(context, "com.google.firebase.iid.FirebaseInstanceIdReceiver")).putExtra(CloudMessagingReceiver.IntentKeys.WRAPPED_INTENT, intent), 1073741824);
+        return PendingIntent.getBroadcast(context, generatePendingIntentRequestCode(), new Intent(ServiceStarter.ACTION_MESSAGING_EVENT).setComponent(new ComponentName(context, "com.google.firebase.iid.FirebaseInstanceIdReceiver")).putExtra("wrapped_intent", intent), Ints.MAX_POWER_OF_TWO);
     }
 
     static boolean shouldUploadMetrics(NotificationParams notificationParams) {

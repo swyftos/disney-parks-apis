@@ -1,11 +1,10 @@
 package expo.modules.core.utilities;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import java.io.File;
 import java.io.IOException;
 import java.util.UUID;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class FileUtilities {
     public static File ensureDirExists(File file) throws IOException {
         if (file.isDirectory() || file.mkdirs()) {
@@ -27,8 +26,8 @@ public class FileUtilities {
         sb2.append(file2);
         sb2.append(str3);
         sb2.append(string);
-        if (!str2.startsWith(InstructionFileId.DOT)) {
-            str2 = InstructionFileId.DOT + str2;
+        if (!str2.startsWith(".")) {
+            str2 = "." + str2;
         }
         sb2.append(str2);
         return sb2.toString();

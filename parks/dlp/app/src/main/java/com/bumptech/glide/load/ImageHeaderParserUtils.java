@@ -3,6 +3,7 @@ package com.bumptech.glide.load;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
+import com.bumptech.glide.integration.webp.WebpHeaderParser;
 import com.bumptech.glide.load.data.ParcelFileDescriptorRewinder;
 import com.bumptech.glide.load.engine.bitmap_recycle.ArrayPool;
 import com.bumptech.glide.load.resource.bitmap.RecyclableBufferedInputStream;
@@ -13,7 +14,7 @@ import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class ImageHeaderParserUtils {
 
     private interface OrientationReader {
@@ -63,7 +64,7 @@ public final class ImageHeaderParserUtils {
     }
 
     @NonNull
-    @RequiresApi(21)
+    @RequiresApi(WebpHeaderParser.MAX_WEBP_HEADER_SIZE)
     public static ImageHeaderParser.ImageType getType(@NonNull List<ImageHeaderParser> list, @NonNull final ParcelFileDescriptorRewinder parcelFileDescriptorRewinder, @NonNull final ArrayPool arrayPool) throws IOException {
         return getTypeInternal(list, new TypeReader() { // from class: com.bumptech.glide.load.ImageHeaderParserUtils.3
             @Override // com.bumptech.glide.load.ImageHeaderParserUtils.TypeReader
@@ -139,7 +140,7 @@ public final class ImageHeaderParserUtils {
         });
     }
 
-    @RequiresApi(21)
+    @RequiresApi(WebpHeaderParser.MAX_WEBP_HEADER_SIZE)
     public static int getOrientation(@NonNull List<ImageHeaderParser> list, @NonNull final ParcelFileDescriptorRewinder parcelFileDescriptorRewinder, @NonNull final ArrayPool arrayPool) throws IOException {
         return getOrientationInternal(list, new OrientationReader() { // from class: com.bumptech.glide.load.ImageHeaderParserUtils.6
             @Override // com.bumptech.glide.load.ImageHeaderParserUtils.OrientationReader

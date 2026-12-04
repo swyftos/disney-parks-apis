@@ -7,7 +7,7 @@ import androidx.media3.extractor.FlacStreamMetadata;
 import java.io.IOException;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class FlacBinarySearchSeeker extends BinarySearchSeeker {
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public FlacBinarySearchSeeker(final FlacStreamMetadata flacStreamMetadata, int i, long j, long j2) {

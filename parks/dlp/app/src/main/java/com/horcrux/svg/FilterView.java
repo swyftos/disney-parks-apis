@@ -7,12 +7,11 @@ import android.graphics.Paint;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.util.Log;
-import android.view.View;
 import com.facebook.react.bridge.Dynamic;
 import com.facebook.react.bridge.ReactContext;
 import java.util.HashMap;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @SuppressLint({"ViewConstructor"})
 class FilterView extends DefinitionView {
     private final FilterRegion mFilterRegion;
@@ -69,6 +68,7 @@ class FilterView extends DefinitionView {
         svgView.defineFilter(this, this.mName);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public Bitmap applyFilter(Bitmap bitmap, Bitmap bitmap2, RectF rectF) {
         this.mResultsMap.clear();
         this.mResultsMap.put("SourceGraphic", bitmap);
@@ -79,7 +79,7 @@ class FilterView extends DefinitionView {
         Canvas canvas = new Canvas(bitmapCreateBitmap);
         Rect cropRect = this.mFilterRegion.getCropRect(this, this.mFilterUnits, rectF);
         for (int i = 0; i < getChildCount(); i++) {
-            View childAt = getChildAt(i);
+            Object childAt = getChildAt(i);
             if (childAt instanceof FilterPrimitiveView) {
                 FilterPrimitiveView filterPrimitiveView = (FilterPrimitiveView) childAt;
                 bitmapCreateBitmap.eraseColor(0);

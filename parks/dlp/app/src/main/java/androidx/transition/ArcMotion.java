@@ -6,10 +6,9 @@ import android.graphics.Path;
 import android.util.AttributeSet;
 import androidx.annotation.NonNull;
 import androidx.core.content.res.TypedArrayUtils;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import org.xmlpull.v1.XmlPullParser;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ArcMotion extends PathMotion {
     private static final float DEFAULT_MAX_TANGENT = (float) Math.tan(Math.toRadians(35.0d));
     private float mMaximumAngle;
@@ -20,26 +19,26 @@ public class ArcMotion extends PathMotion {
     private float mMinimumVerticalTangent;
 
     public ArcMotion() {
-        this.mMinimumHorizontalAngle = BitmapDescriptorFactory.HUE_RED;
-        this.mMinimumVerticalAngle = BitmapDescriptorFactory.HUE_RED;
+        this.mMinimumHorizontalAngle = 0.0f;
+        this.mMinimumVerticalAngle = 0.0f;
         this.mMaximumAngle = 70.0f;
-        this.mMinimumHorizontalTangent = BitmapDescriptorFactory.HUE_RED;
-        this.mMinimumVerticalTangent = BitmapDescriptorFactory.HUE_RED;
+        this.mMinimumHorizontalTangent = 0.0f;
+        this.mMinimumVerticalTangent = 0.0f;
         this.mMaximumTangent = DEFAULT_MAX_TANGENT;
     }
 
     public ArcMotion(@NonNull Context context, @NonNull AttributeSet attributeSet) {
         super(context, attributeSet);
-        this.mMinimumHorizontalAngle = BitmapDescriptorFactory.HUE_RED;
-        this.mMinimumVerticalAngle = BitmapDescriptorFactory.HUE_RED;
+        this.mMinimumHorizontalAngle = 0.0f;
+        this.mMinimumVerticalAngle = 0.0f;
         this.mMaximumAngle = 70.0f;
-        this.mMinimumHorizontalTangent = BitmapDescriptorFactory.HUE_RED;
-        this.mMinimumVerticalTangent = BitmapDescriptorFactory.HUE_RED;
+        this.mMinimumHorizontalTangent = 0.0f;
+        this.mMinimumVerticalTangent = 0.0f;
         this.mMaximumTangent = DEFAULT_MAX_TANGENT;
         TypedArray typedArrayObtainStyledAttributes = context.obtainStyledAttributes(attributeSet, Styleable.ARC_MOTION);
         XmlPullParser xmlPullParser = (XmlPullParser) attributeSet;
-        setMinimumVerticalAngle(TypedArrayUtils.getNamedFloat(typedArrayObtainStyledAttributes, xmlPullParser, "minimumVerticalAngle", 1, BitmapDescriptorFactory.HUE_RED));
-        setMinimumHorizontalAngle(TypedArrayUtils.getNamedFloat(typedArrayObtainStyledAttributes, xmlPullParser, "minimumHorizontalAngle", 0, BitmapDescriptorFactory.HUE_RED));
+        setMinimumVerticalAngle(TypedArrayUtils.getNamedFloat(typedArrayObtainStyledAttributes, xmlPullParser, "minimumVerticalAngle", 1, 0.0f));
+        setMinimumHorizontalAngle(TypedArrayUtils.getNamedFloat(typedArrayObtainStyledAttributes, xmlPullParser, "minimumHorizontalAngle", 0, 0.0f));
         setMaximumAngle(TypedArrayUtils.getNamedFloat(typedArrayObtainStyledAttributes, xmlPullParser, "maximumAngle", 2, 70.0f));
         typedArrayObtainStyledAttributes.recycle();
     }
@@ -72,7 +71,7 @@ public class ArcMotion extends PathMotion {
     }
 
     private static float toTangent(float f) {
-        if (f < BitmapDescriptorFactory.HUE_RED || f > 90.0f) {
+        if (f < 0.0f || f > 90.0f) {
             throw new IllegalArgumentException("Arc must be between 0 and 90 degrees");
         }
         return (float) Math.tan(Math.toRadians(f / 2.0f));
@@ -123,7 +122,7 @@ public class ArcMotion extends PathMotion {
         if (f18 >= f15) {
             f15 = f18 > f20 ? f20 : 0.0f;
         }
-        if (f15 != BitmapDescriptorFactory.HUE_RED) {
+        if (f15 != 0.0f) {
             float fSqrt = (float) Math.sqrt(f15 / f18);
             f5 = ((f5 - f11) * fSqrt) + f11;
             f6 = f12 + (fSqrt * (f6 - f12));

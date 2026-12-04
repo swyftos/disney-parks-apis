@@ -17,7 +17,7 @@ import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class HandlerScheduledExecutorService extends AbstractExecutorService implements ScheduledExecutorService {
     private static ThreadLocal sThreadLocalInstance = new ThreadLocal() { // from class: androidx.camera.core.impl.utils.executor.HandlerScheduledExecutorService.1
         @Override // java.lang.ThreadLocal
@@ -136,7 +136,7 @@ final class HandlerScheduledExecutorService extends AbstractExecutorService impl
                         @Override // java.lang.Runnable
                         public void run() {
                             if (HandlerScheduledFuture.this.mCompleter.getAndSet(null) != null) {
-                                C02641 c02641 = C02641.this;
+                                AnonymousClass1 anonymousClass1 = AnonymousClass1.this;
                                 handler.removeCallbacks(HandlerScheduledFuture.this);
                             }
                         }

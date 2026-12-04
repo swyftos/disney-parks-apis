@@ -6,7 +6,7 @@ import java.util.NoSuchElementException;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 class TreeRegexp {
     private final GroupBuilder groupBuilder;
     private final Pattern pattern;
@@ -81,18 +81,16 @@ class TreeRegexp {
 
     private static class IntRange implements Iterator {
         private final int endExclusive;
-
-        /* JADX INFO: renamed from: n */
-        private int f3798n;
+        private int n;
 
         public IntRange(int i, int i2) {
             this.endExclusive = i2;
-            this.f3798n = i;
+            this.n = i;
         }
 
         @Override // java.util.Iterator
         public boolean hasNext() {
-            return this.f3798n < this.endExclusive;
+            return this.n < this.endExclusive;
         }
 
         @Override // java.util.Iterator
@@ -100,8 +98,8 @@ class TreeRegexp {
             if (!hasNext()) {
                 throw new NoSuchElementException();
             }
-            int i = this.f3798n;
-            this.f3798n = i + 1;
+            int i = this.n;
+            this.n = i + 1;
             return Integer.valueOf(i);
         }
 

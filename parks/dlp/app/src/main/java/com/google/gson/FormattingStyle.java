@@ -2,7 +2,7 @@ package com.google.gson;
 
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class FormattingStyle {
     public static final FormattingStyle COMPACT = new FormattingStyle("", "", false);
     public static final FormattingStyle PRETTY = new FormattingStyle("\n", "  ", true);

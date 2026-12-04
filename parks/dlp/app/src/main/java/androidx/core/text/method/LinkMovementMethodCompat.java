@@ -9,7 +9,7 @@ import android.text.method.Touch;
 import android.view.MotionEvent;
 import android.widget.TextView;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class LinkMovementMethodCompat extends LinkMovementMethod {
     private static LinkMovementMethodCompat sInstance;
 

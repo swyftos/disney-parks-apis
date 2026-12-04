@@ -1,10 +1,6 @@
 package com.urbanairship.remoteconfig;
 
 import androidx.annotation.RestrictTo;
-import androidx.camera.video.AudioStats;
-import ch.qos.logback.core.CoreConstants;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
 import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonExtensionsKt;
 import com.urbanairship.json.JsonList;
@@ -24,8 +20,8 @@ import kotlin.reflect.KClass;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\f\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0004\b\u0087\b\u0018\u0000 \u00192\u00020\u0001:\u0001\u0019B!\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007¢\u0006\u0002\u0010\bJ\t\u0010\u000e\u001a\u00020\u0003HÆ\u0003J\u000b\u0010\u000f\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\u000b\u0010\u0010\u001a\u0004\u0018\u00010\u0007HÆ\u0003J+\u0010\u0011\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u00052\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0007HÆ\u0001J\u0013\u0010\u0012\u001a\u00020\u00032\b\u0010\u0013\u001a\u0004\u0018\u00010\u0014HÖ\u0003J\t\u0010\u0015\u001a\u00020\u0016HÖ\u0001J\b\u0010\u0017\u001a\u00020\u0005H\u0016J\t\u0010\u0018\u001a\u00020\u0007HÖ\u0001R\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0002\u0010\u000bR\u0013\u0010\u0006\u001a\u0004\u0018\u00010\u0007¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\r¨\u0006\u001a"}, m1836d2 = {"Lcom/urbanairship/remoteconfig/AdditionalAudienceCheckConfig;", "Lcom/urbanairship/json/JsonSerializable;", "isEnabled", "", "context", "Lcom/urbanairship/json/JsonValue;", "url", "", "(ZLcom/urbanairship/json/JsonValue;Ljava/lang/String;)V", "getContext", "()Lcom/urbanairship/json/JsonValue;", "()Z", "getUrl", "()Ljava/lang/String;", "component1", "component2", "component3", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, ETCPaymentMethod.OTHER, "", "hashCode", "", "toJsonValue", "toString", "Companion", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\f\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0004\b\u0087\b\u0018\u0000 \u00192\u00020\u0001:\u0001\u0019B!\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007¢\u0006\u0002\u0010\bJ\t\u0010\u000e\u001a\u00020\u0003HÆ\u0003J\u000b\u0010\u000f\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\u000b\u0010\u0010\u001a\u0004\u0018\u00010\u0007HÆ\u0003J+\u0010\u0011\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u00052\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0007HÆ\u0001J\u0013\u0010\u0012\u001a\u00020\u00032\b\u0010\u0013\u001a\u0004\u0018\u00010\u0014HÖ\u0003J\t\u0010\u0015\u001a\u00020\u0016HÖ\u0001J\b\u0010\u0017\u001a\u00020\u0005H\u0016J\t\u0010\u0018\u001a\u00020\u0007HÖ\u0001R\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0002\u0010\u000bR\u0013\u0010\u0006\u001a\u0004\u0018\u00010\u0007¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\r¨\u0006\u001a"}, d2 = {"Lcom/urbanairship/remoteconfig/AdditionalAudienceCheckConfig;", "Lcom/urbanairship/json/JsonSerializable;", "isEnabled", "", "context", "Lcom/urbanairship/json/JsonValue;", "url", "", "(ZLcom/urbanairship/json/JsonValue;Ljava/lang/String;)V", "getContext", "()Lcom/urbanairship/json/JsonValue;", "()Z", "getUrl", "()Ljava/lang/String;", "component1", "component2", "component3", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "other", "", "hashCode", "", "toJsonValue", "toString", "Companion", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public final /* data */ class AdditionalAudienceCheckConfig implements JsonSerializable {
 
@@ -92,7 +88,7 @@ public final /* data */ class AdditionalAudienceCheckConfig implements JsonSeria
 
     @NotNull
     public String toString() {
-        return "AdditionalAudienceCheckConfig(isEnabled=" + this.isEnabled + ", context=" + this.context + ", url=" + this.url + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+        return "AdditionalAudienceCheckConfig(isEnabled=" + this.isEnabled + ", context=" + this.context + ", url=" + this.url + ')';
     }
 
     public AdditionalAudienceCheckConfig(boolean z, @Nullable JsonValue jsonValue, @Nullable String str) {
@@ -115,7 +111,7 @@ public final /* data */ class AdditionalAudienceCheckConfig implements JsonSeria
         return this.url;
     }
 
-    @Metadata(m1835d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0080\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\nR\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u000b"}, m1836d2 = {"Lcom/urbanairship/remoteconfig/AdditionalAudienceCheckConfig$Companion;", "", "()V", "CONTEXT", "", "IS_ENABLED", "URL", "fromJson", "Lcom/urbanairship/remoteconfig/AdditionalAudienceCheckConfig;", "value", "Lcom/urbanairship/json/JsonValue;", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0080\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\nR\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u000b"}, d2 = {"Lcom/urbanairship/remoteconfig/AdditionalAudienceCheckConfig$Companion;", "", "()V", "CONTEXT", "", "IS_ENABLED", "URL", "fromJson", "Lcom/urbanairship/remoteconfig/AdditionalAudienceCheckConfig;", "value", "Lcom/urbanairship/json/JsonValue;", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     @SourceDebugExtension({"SMAP\nRemoteConfig.kt\nKotlin\n*S Kotlin\n*F\n+ 1 RemoteConfig.kt\ncom/urbanairship/remoteconfig/AdditionalAudienceCheckConfig$Companion\n+ 2 JsonExtensions.kt\ncom/urbanairship/json/JsonExtensionsKt\n*L\n1#1,283:1\n44#2,15:284\n79#2,16:299\n*S KotlinDebug\n*F\n+ 1 RemoteConfig.kt\ncom/urbanairship/remoteconfig/AdditionalAudienceCheckConfig$Companion\n*L\n270#1:284,15\n272#1:299,16\n*E\n"})
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
@@ -158,7 +154,7 @@ public final /* data */ class AdditionalAudienceCheckConfig implements JsonSeria
             Intrinsics.checkNotNullExpressionValue(jsonMapRequireMap, "requireMap(...)");
             JsonValue jsonValue2 = jsonMapRequireMap.get("enabled");
             if (jsonValue2 == null) {
-                throw new JsonException("Missing required field: 'enabled" + CoreConstants.SINGLE_QUOTE_CHAR);
+                throw new JsonException("Missing required field: 'enabled'");
             }
             Intrinsics.checkNotNull(jsonValue2);
             KClass orCreateKotlinClass2 = Reflection.getOrCreateKotlinClass(Boolean.class);
@@ -180,17 +176,17 @@ public final /* data */ class AdditionalAudienceCheckConfig implements JsonSeria
                         boolValueOf = (Boolean) Long.valueOf(jsonValue2.getLong(0L));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(ULong.class))) {
                         str = "' for field '";
-                        boolValueOf = (Boolean) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue2.getLong(0L)));
+                        boolValueOf = (Boolean) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue2.getLong(0L)));
                     } else {
                         str = "' for field '";
                         if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                            boolValueOf = (Boolean) Double.valueOf(jsonValue2.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                            boolValueOf = (Boolean) Double.valueOf(jsonValue2.getDouble(0.0d));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                            boolValueOf = (Boolean) Float.valueOf(jsonValue2.getFloat(BitmapDescriptorFactory.HUE_RED));
+                            boolValueOf = (Boolean) Float.valueOf(jsonValue2.getFloat(0.0f));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class))) {
                             boolValueOf = (Boolean) Integer.valueOf(jsonValue2.getInt(0));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                            boolValueOf = (Boolean) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue2.getInt(0)));
+                            boolValueOf = (Boolean) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue2.getInt(0)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                             Object objOptList = jsonValue2.optList();
                             if (objOptList == null) {
@@ -205,7 +201,7 @@ public final /* data */ class AdditionalAudienceCheckConfig implements JsonSeria
                             boolValueOf = (Boolean) objOptMap;
                         } else {
                             if (!Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                throw new JsonException("Invalid type '" + Boolean.class.getSimpleName() + str + "enabled" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException("Invalid type '" + Boolean.class.getSimpleName() + str + "enabled'");
                             }
                             Object jsonValue3 = jsonValue2.getJsonValue();
                             if (jsonValue3 == null) {
@@ -229,22 +225,22 @@ public final /* data */ class AdditionalAudienceCheckConfig implements JsonSeria
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                             strOptString = (String) Long.valueOf(jsonValue.getLong(0L));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                            strOptString = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue.getLong(0L)));
+                            strOptString = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue.getLong(0L)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                            strOptString = (String) Double.valueOf(jsonValue.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                            strOptString = (String) Double.valueOf(jsonValue.getDouble(0.0d));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                            strOptString = (String) Float.valueOf(jsonValue.getFloat(BitmapDescriptorFactory.HUE_RED));
+                            strOptString = (String) Float.valueOf(jsonValue.getFloat(0.0f));
                         } else if (!Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class)) || Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.TYPE))) {
                             strOptString = (String) Integer.valueOf(jsonValue.getInt(0));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                            strOptString = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue.getInt(0)));
+                            strOptString = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue.getInt(0)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                             strOptString = (String) jsonValue.optList();
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
                             strOptString = (String) jsonValue.optMap();
                         } else {
                             if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "url" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "url'");
                             }
                             strOptString = (String) jsonValue.getJsonValue();
                         }
@@ -269,22 +265,22 @@ public final /* data */ class AdditionalAudienceCheckConfig implements JsonSeria
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                     strOptString = (String) Long.valueOf(jsonValue.getLong(0L));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                    strOptString = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue.getLong(0L)));
+                    strOptString = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue.getLong(0L)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                    strOptString = (String) Double.valueOf(jsonValue.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                    strOptString = (String) Double.valueOf(jsonValue.getDouble(0.0d));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                    strOptString = (String) Float.valueOf(jsonValue.getFloat(BitmapDescriptorFactory.HUE_RED));
+                    strOptString = (String) Float.valueOf(jsonValue.getFloat(0.0f));
                 } else if (!Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
                     strOptString = (String) Integer.valueOf(jsonValue.getInt(0));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                    strOptString = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue.getInt(0)));
+                    strOptString = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue.getInt(0)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                     strOptString = (String) jsonValue.optList();
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
                     strOptString = (String) jsonValue.optMap();
                 } else {
                     if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "url" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "url'");
                     }
                     strOptString = (String) jsonValue.getJsonValue();
                 }
@@ -297,7 +293,7 @@ public final /* data */ class AdditionalAudienceCheckConfig implements JsonSeria
     @NotNull
     /* JADX INFO: renamed from: toJsonValue */
     public JsonValue getJsonValue() {
-        JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.m1842to("enabled", Boolean.valueOf(this.isEnabled)), TuplesKt.m1842to("context", this.context), TuplesKt.m1842to("url", this.url)).getJsonValue();
+        JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.to("enabled", Boolean.valueOf(this.isEnabled)), TuplesKt.to("context", this.context), TuplesKt.to("url", this.url)).getJsonValue();
         Intrinsics.checkNotNullExpressionValue(jsonValue, "toJsonValue(...)");
         return jsonValue;
     }

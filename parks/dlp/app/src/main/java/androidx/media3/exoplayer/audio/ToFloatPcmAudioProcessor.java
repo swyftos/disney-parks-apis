@@ -2,10 +2,9 @@ package androidx.media3.exoplayer.audio;
 
 import androidx.media3.common.audio.AudioProcessor;
 import androidx.media3.common.util.Util;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.nio.ByteBuffer;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class ToFloatPcmAudioProcessor extends androidx.media3.common.audio.BaseAudioProcessor {
     private static final int FLOAT_NAN_AS_INT = Float.floatToIntBits(Float.NaN);
 
@@ -65,7 +64,7 @@ final class ToFloatPcmAudioProcessor extends androidx.media3.common.audio.BaseAu
     private static void writePcm32BitFloat(int i, ByteBuffer byteBuffer) {
         int iFloatToIntBits = Float.floatToIntBits((float) (((double) i) * 4.656612875245797E-10d));
         if (iFloatToIntBits == FLOAT_NAN_AS_INT) {
-            iFloatToIntBits = Float.floatToIntBits(BitmapDescriptorFactory.HUE_RED);
+            iFloatToIntBits = Float.floatToIntBits(0.0f);
         }
         byteBuffer.putInt(iFloatToIntBits);
     }

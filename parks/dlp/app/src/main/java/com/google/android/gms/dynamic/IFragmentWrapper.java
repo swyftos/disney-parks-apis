@@ -8,9 +8,10 @@ import android.os.Parcel;
 import android.os.RemoteException;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import com.fasterxml.jackson.dataformat.cbor.CBORConstants;
 import com.google.android.gms.internal.common.zzc;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public interface IFragmentWrapper extends IInterface {
 
     public static abstract class Stub extends com.google.android.gms.internal.common.zzb implements IFragmentWrapper {
@@ -172,7 +173,7 @@ public interface IFragmentWrapper extends IInterface {
                     zzq(intent2, i12);
                     parcel2.writeNoException();
                     return true;
-                case 27:
+                case CBORConstants.SUFFIX_UINT64_ELEMENTS /* 27 */:
                     IObjectWrapper iObjectWrapperAsInterface2 = IObjectWrapper.Stub.asInterface(parcel.readStrongBinder());
                     zzc.zzb(parcel);
                     zzr(iObjectWrapperAsInterface2);

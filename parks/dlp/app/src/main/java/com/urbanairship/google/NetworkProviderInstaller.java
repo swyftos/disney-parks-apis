@@ -8,7 +8,7 @@ import com.google.android.gms.security.ProviderInstaller;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class NetworkProviderInstaller {
     public static final int PROVIDER_ERROR = 2;

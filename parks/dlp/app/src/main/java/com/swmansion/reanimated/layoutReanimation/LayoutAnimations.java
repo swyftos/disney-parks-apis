@@ -3,12 +3,13 @@ package com.swmansion.reanimated.layoutReanimation;
 import com.facebook.jni.HybridData;
 import com.facebook.proguard.annotations.DoNotStrip;
 import com.facebook.react.bridge.ReactApplicationContext;
+import com.facebook.react.uimanager.IllegalViewOperationException;
 import com.facebook.soloader.SoLoader;
 import com.swmansion.reanimated.ReanimatedModule;
 import java.lang.ref.WeakReference;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class LayoutAnimations {
     private final WeakReference<ReactApplicationContext> mContext;
     private WeakReference<AnimationsManager> mWeakAnimationsManager = new WeakReference<>(null);
@@ -60,7 +61,8 @@ public class LayoutAnimations {
         animationsManager.endLayoutAnimation(i, z);
     }
 
-    private void progressLayoutAnimation(int i, Map<String, Object> map, boolean z) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.facebook.react.uimanager.IllegalViewOperationException */
+    private void progressLayoutAnimation(int i, Map<String, Object> map, boolean z) throws IllegalViewOperationException {
         AnimationsManager animationsManager = getAnimationsManager();
         if (animationsManager == null) {
             return;
@@ -76,7 +78,7 @@ public class LayoutAnimations {
         if (reactApplicationContext == null) {
             return null;
         }
-        AnimationsManager animationsManager = ((ReanimatedModule) reactApplicationContext.getNativeModule(ReanimatedModule.class)).getNodesManager().getAnimationsManager();
+        AnimationsManager animationsManager = reactApplicationContext.getNativeModule(ReanimatedModule.class).getNodesManager().getAnimationsManager();
         this.mWeakAnimationsManager = new WeakReference<>(animationsManager);
         return animationsManager;
     }

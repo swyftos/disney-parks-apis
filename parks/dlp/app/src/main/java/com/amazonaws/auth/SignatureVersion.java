@@ -1,11 +1,11 @@
 package com.amazonaws.auth;
 
-import androidx.exifinterface.media.ExifInterface;
+import com.contentsquare.android.error.analysis.crash.CrashDataUploader;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public enum SignatureVersion {
-    V1("1"),
-    V2(ExifInterface.GPS_MEASUREMENT_2D);
+    V1(CrashDataUploader.CRASH_EVENT_PROTOBUF_VERSION),
+    V2("2");
 
     private String value;
 

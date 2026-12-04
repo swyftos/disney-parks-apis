@@ -10,24 +10,22 @@ import org.bouncycastle.asn1.x509.Extensions;
 import org.bouncycastle.asn1.x509.GeneralNames;
 import org.bouncycastle.asn1.x509.TBSCertList;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class X509CRLEntryHolder {
-
-    /* JADX INFO: renamed from: ca */
-    private GeneralNames f4116ca;
+    private GeneralNames ca;
     private TBSCertList.CRLEntry entry;
 
     X509CRLEntryHolder(TBSCertList.CRLEntry cRLEntry, boolean z, GeneralNames generalNames) {
         Extension extension;
         this.entry = cRLEntry;
-        this.f4116ca = generalNames;
+        this.ca = generalNames;
         if (z && cRLEntry.hasExtensions() && (extension = cRLEntry.getExtensions().getExtension(Extension.certificateIssuer)) != null) {
-            this.f4116ca = GeneralNames.getInstance(extension.getParsedValue());
+            this.ca = GeneralNames.getInstance(extension.getParsedValue());
         }
     }
 
     public GeneralNames getCertificateIssuer() {
-        return this.f4116ca;
+        return this.ca;
     }
 
     public Set getCriticalExtensionOIDs() {

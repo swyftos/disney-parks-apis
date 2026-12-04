@@ -14,7 +14,7 @@ import org.junit.runner.Result;
 import org.junit.runner.notification.Failure;
 import org.junit.runner.notification.RunListener;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class MaxHistory implements Serializable {
     private static final long serialVersionUID = 1;
     private final Map fDurations = new HashMap();
@@ -110,22 +110,18 @@ public class MaxHistory implements Serializable {
             this.starts = new HashMap();
         }
 
-        @Override // org.junit.runner.notification.RunListener
         public void testStarted(Description description) {
             this.starts.put(description, Long.valueOf(System.nanoTime()));
         }
 
-        @Override // org.junit.runner.notification.RunListener
         public void testFinished(Description description) {
             MaxHistory.this.putTestDuration(description, System.nanoTime() - ((Long) this.starts.get(description)).longValue());
         }
 
-        @Override // org.junit.runner.notification.RunListener
         public void testFailure(Failure failure) {
             MaxHistory.this.putTestFailureTimestamp(failure.getDescription(), this.overallStart);
         }
 
-        @Override // org.junit.runner.notification.RunListener
         public void testRunFinished(Result result) throws Throwable {
             MaxHistory.this.save();
         }

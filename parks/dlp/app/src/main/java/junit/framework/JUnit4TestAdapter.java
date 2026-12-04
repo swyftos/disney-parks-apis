@@ -15,7 +15,7 @@ import org.junit.runner.manipulation.Orderable;
 import org.junit.runner.manipulation.Orderer;
 import org.junit.runner.manipulation.Sorter;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class JUnit4TestAdapter implements Test, Filterable, Orderable, Describable {
     private final JUnit4TestAdapterCache fCache;
     private final Class fNewTestClass;

@@ -1,12 +1,13 @@
 package org.bouncycastle.crypto.prng.drbg;
 
 import java.util.Hashtable;
+import org.bouncycastle.asn1.eac.CertificateHolderAuthorization;
 import org.bouncycastle.crypto.Digest;
 import org.bouncycastle.crypto.Mac;
 import org.bouncycastle.pqc.crypto.sphincs.SPHINCSKeyParameters;
 import org.bouncycastle.util.Integers;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 abstract class Utils {
     static final Hashtable maxSecurityStrengths;
 
@@ -14,11 +15,11 @@ abstract class Utils {
         Hashtable hashtable = new Hashtable();
         maxSecurityStrengths = hashtable;
         hashtable.put("SHA-1", Integers.valueOf(128));
-        hashtable.put("SHA-224", Integers.valueOf(192));
+        hashtable.put("SHA-224", Integers.valueOf(CertificateHolderAuthorization.CVCA));
         hashtable.put("SHA-256", Integers.valueOf(256));
         hashtable.put("SHA-384", Integers.valueOf(256));
         hashtable.put("SHA-512", Integers.valueOf(256));
-        hashtable.put("SHA-512/224", Integers.valueOf(192));
+        hashtable.put("SHA-512/224", Integers.valueOf(CertificateHolderAuthorization.CVCA));
         hashtable.put(SPHINCSKeyParameters.SHA512_256, Integers.valueOf(256));
     }
 

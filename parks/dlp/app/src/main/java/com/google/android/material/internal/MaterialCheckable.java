@@ -6,7 +6,7 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
 import com.google.android.material.internal.MaterialCheckable;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public interface MaterialCheckable<T extends MaterialCheckable<T>> extends Checkable {
 

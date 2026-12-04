@@ -21,7 +21,7 @@ import com.fasterxml.jackson.databind.util.BeanUtil;
 import com.fasterxml.jackson.databind.util.NameTransformer;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class ReferenceTypeSerializer<T> extends StdSerializer<T> implements ContextualSerializer {
     public static final Object MARKER_FOR_EMPTY = JsonInclude.Include.NON_EMPTY;
     private static final long serialVersionUID = 1;
@@ -105,7 +105,7 @@ public abstract class ReferenceTypeSerializer<T> extends StdSerializer<T> implem
         if (beanProperty == null || (valueFindPropertyInclusion = beanProperty.findPropertyInclusion(serializerProvider.getConfig(), handledType())) == null || (contentInclusion = valueFindPropertyInclusion.getContentInclusion()) == JsonInclude.Include.USE_DEFAULTS) {
             return referenceTypeSerializerWithResolved;
         }
-        int i = C33761.$SwitchMap$com$fasterxml$jackson$annotation$JsonInclude$Include[contentInclusion.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$fasterxml$jackson$annotation$JsonInclude$Include[contentInclusion.ordinal()];
         boolean zIncludeFilterSuppressNulls = true;
         if (i != 1) {
             defaultValue = null;
@@ -132,8 +132,8 @@ public abstract class ReferenceTypeSerializer<T> extends StdSerializer<T> implem
         return (this._suppressableValue == defaultValue && this._suppressNulls == zIncludeFilterSuppressNulls) ? referenceTypeSerializerWithResolved : referenceTypeSerializerWithResolved.withContentInclusion(defaultValue, zIncludeFilterSuppressNulls);
     }
 
-    /* JADX INFO: renamed from: com.fasterxml.jackson.databind.ser.std.ReferenceTypeSerializer$1 */
-    static /* synthetic */ class C33761 {
+    /* JADX INFO: renamed from: com.fasterxml.jackson.databind.ser.std.ReferenceTypeSerializer$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$fasterxml$jackson$annotation$JsonInclude$Include;
 
         static {

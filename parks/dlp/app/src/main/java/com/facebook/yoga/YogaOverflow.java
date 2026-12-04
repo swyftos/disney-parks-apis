@@ -1,6 +1,6 @@
 package com.facebook.yoga;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public enum YogaOverflow {
     VISIBLE(0),
     HIDDEN(1),

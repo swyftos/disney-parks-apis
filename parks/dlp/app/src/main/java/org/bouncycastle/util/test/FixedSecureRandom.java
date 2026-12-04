@@ -1,6 +1,5 @@
 package org.bouncycastle.util.test;
 
-import ch.qos.logback.core.net.SyslogConstants;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.security.Provider;
@@ -8,7 +7,7 @@ import java.security.SecureRandom;
 import org.bouncycastle.util.Pack;
 import org.bouncycastle.util.encoders.Hex;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class FixedSecureRandom extends SecureRandom {
     private static final boolean isAndroidStyle;
     private static final boolean isClasspathStyle;
@@ -76,7 +75,7 @@ public class FixedSecureRandom extends SecureRandom {
 
     static {
         java.math.BigInteger bigInteger = new java.math.BigInteger(128, new RandomChecker());
-        java.math.BigInteger bigInteger2 = new java.math.BigInteger(SyslogConstants.LOG_CLOCK, new RandomChecker());
+        java.math.BigInteger bigInteger2 = new java.math.BigInteger(120, new RandomChecker());
         isAndroidStyle = bigInteger.equals(ANDROID);
         isRegularStyle = bigInteger.equals(REGULAR);
         isClasspathStyle = bigInteger2.equals(CLASSPATH);

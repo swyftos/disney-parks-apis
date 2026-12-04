@@ -5,14 +5,14 @@ import android.content.pm.PackageManager;
 import android.content.pm.Signature;
 import android.content.pm.SigningInfo;
 import android.util.Log;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import java.io.IOException;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 abstract class PackageIdentityUtils {
 
     interface SignaturesCompat {
@@ -49,7 +49,7 @@ abstract class PackageIdentityUtils {
 
         @Override // androidx.browser.trusted.PackageIdentityUtils.SignaturesCompat
         public List getFingerprintsForPackage(String str, PackageManager packageManager) throws PackageManager.NameNotFoundException {
-            PackageInfo packageInfo = packageManager.getPackageInfo(str, C0740C.BUFFER_FLAG_FIRST_SAMPLE);
+            PackageInfo packageInfo = packageManager.getPackageInfo(str, C.BUFFER_FLAG_FIRST_SAMPLE);
             ArrayList arrayList = new ArrayList();
             SigningInfo signingInfo = packageInfo.signingInfo;
             if (signingInfo.hasMultipleSigners()) {

@@ -11,7 +11,7 @@ import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.asn1.ASN1OctetString;
 import org.bouncycastle.asn1.cryptopro.GOST28147Parameters;
 import org.bouncycastle.asn1.x509.AlgorithmIdentifier;
-import org.bouncycastle.jcajce.p179io.CipherInputStream;
+import org.bouncycastle.jcajce.io.CipherInputStream;
 import org.bouncycastle.jcajce.spec.GOST28147ParameterSpec;
 import org.bouncycastle.jcajce.util.DefaultJcaJceHelper;
 import org.bouncycastle.jcajce.util.JcaJceHelper;
@@ -22,7 +22,7 @@ import org.bouncycastle.operator.InputDecryptorProvider;
 import org.bouncycastle.operator.OperatorCreationException;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class JceInputDecryptorProviderBuilder {
     private JcaJceHelper helper = new DefaultJcaJceHelper();
 
@@ -54,12 +54,12 @@ public class JceInputDecryptorProviderBuilder {
                     return new InputDecryptor() { // from class: org.bouncycastle.operator.jcajce.JceInputDecryptorProviderBuilder.1.1
                         @Override // org.bouncycastle.operator.InputDecryptor
                         public AlgorithmIdentifier getAlgorithmIdentifier() {
-                            return C79361.this.encryptionAlg;
+                            return AnonymousClass1.this.encryptionAlg;
                         }
 
                         @Override // org.bouncycastle.operator.InputDecryptor
                         public InputStream getInputStream(InputStream inputStream) {
-                            return new CipherInputStream(inputStream, C79361.this.cipher);
+                            return new CipherInputStream(inputStream, AnonymousClass1.this.cipher);
                         }
                     };
                 } catch (Exception e) {

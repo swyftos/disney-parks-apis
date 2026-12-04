@@ -1,6 +1,5 @@
 package kotlin.reflect.jvm.internal.impl.load.java.typeEnhancement;
 
-import androidx.exifinterface.media.ExifInterface;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
@@ -22,7 +21,7 @@ import kotlin.reflect.jvm.internal.impl.resolve.jvm.JvmPrimitiveType;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class SignatureEnhancementBuilder {
     private final Map signatures = new LinkedHashMap();
 
@@ -30,10 +29,10 @@ final class SignatureEnhancementBuilder {
         private final String className;
         final /* synthetic */ SignatureEnhancementBuilder this$0;
 
-        public ClassEnhancementBuilder(@NotNull SignatureEnhancementBuilder signatureEnhancementBuilder, String className) {
-            Intrinsics.checkNotNullParameter(className, "className");
+        public ClassEnhancementBuilder(@NotNull SignatureEnhancementBuilder signatureEnhancementBuilder, String str) {
+            Intrinsics.checkNotNullParameter(str, "className");
             this.this$0 = signatureEnhancementBuilder;
-            this.className = className;
+            this.className = str;
         }
 
         @NotNull
@@ -48,12 +47,12 @@ final class SignatureEnhancementBuilder {
             classEnhancementBuilder.function(str, str2, function1);
         }
 
-        public final void function(@NotNull String name, @Nullable String str, @NotNull Function1<? super FunctionEnhancementBuilder, Unit> block) {
-            Intrinsics.checkNotNullParameter(name, "name");
-            Intrinsics.checkNotNullParameter(block, "block");
+        public final void function(@NotNull String str, @Nullable String str2, @NotNull Function1<? super FunctionEnhancementBuilder, Unit> function1) {
+            Intrinsics.checkNotNullParameter(str, "name");
+            Intrinsics.checkNotNullParameter(function1, "block");
             Map map = this.this$0.signatures;
-            FunctionEnhancementBuilder functionEnhancementBuilder = new FunctionEnhancementBuilder(this, name, str);
-            block.invoke(functionEnhancementBuilder);
+            FunctionEnhancementBuilder functionEnhancementBuilder = new FunctionEnhancementBuilder(this, str, str2);
+            function1.invoke(functionEnhancementBuilder);
             Pair<String, PredefinedFunctionEnhancementInfo> pairBuild = functionEnhancementBuilder.build();
             map.put(pairBuild.getFirst(), pairBuild.getSecond());
         }
@@ -66,49 +65,49 @@ final class SignatureEnhancementBuilder {
             private Pair returnType;
             final /* synthetic */ ClassEnhancementBuilder this$0;
 
-            public FunctionEnhancementBuilder(@NotNull ClassEnhancementBuilder classEnhancementBuilder, @Nullable String functionName, String str) {
-                Intrinsics.checkNotNullParameter(functionName, "functionName");
+            public FunctionEnhancementBuilder(@NotNull ClassEnhancementBuilder classEnhancementBuilder, @Nullable String str, String str2) {
+                Intrinsics.checkNotNullParameter(str, "functionName");
                 this.this$0 = classEnhancementBuilder;
-                this.functionName = functionName;
-                this.errorsSinceLanguageVersion = str;
+                this.functionName = str;
+                this.errorsSinceLanguageVersion = str2;
                 this.parameters = new ArrayList();
-                this.returnType = TuplesKt.m1842to(ExifInterface.GPS_MEASUREMENT_INTERRUPTED, null);
+                this.returnType = TuplesKt.to("V", (Object) null);
             }
 
-            public final void parameter(@NotNull String type, @NotNull JavaTypeQualifiers... qualifiers) {
+            public final void parameter(@NotNull String str, @NotNull JavaTypeQualifiers... javaTypeQualifiersArr) {
                 TypeEnhancementInfo typeEnhancementInfo;
-                Intrinsics.checkNotNullParameter(type, "type");
-                Intrinsics.checkNotNullParameter(qualifiers, "qualifiers");
+                Intrinsics.checkNotNullParameter(str, "type");
+                Intrinsics.checkNotNullParameter(javaTypeQualifiersArr, "qualifiers");
                 List list = this.parameters;
-                if (qualifiers.length == 0) {
+                if (javaTypeQualifiersArr.length == 0) {
                     typeEnhancementInfo = null;
                 } else {
-                    Iterable<IndexedValue> iterableWithIndex = ArraysKt.withIndex(qualifiers);
+                    Iterable<IndexedValue> iterableWithIndex = ArraysKt.withIndex(javaTypeQualifiersArr);
                     LinkedHashMap linkedHashMap = new LinkedHashMap(RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault(iterableWithIndex, 10)), 16));
                     for (IndexedValue indexedValue : iterableWithIndex) {
                         linkedHashMap.put(Integer.valueOf(indexedValue.getIndex()), (JavaTypeQualifiers) indexedValue.getValue());
                     }
                     typeEnhancementInfo = new TypeEnhancementInfo(linkedHashMap);
                 }
-                list.add(TuplesKt.m1842to(type, typeEnhancementInfo));
+                list.add(TuplesKt.to(str, typeEnhancementInfo));
             }
 
-            public final void returns(@NotNull String type, @NotNull JavaTypeQualifiers... qualifiers) {
-                Intrinsics.checkNotNullParameter(type, "type");
-                Intrinsics.checkNotNullParameter(qualifiers, "qualifiers");
-                Iterable<IndexedValue> iterableWithIndex = ArraysKt.withIndex(qualifiers);
+            public final void returns(@NotNull String str, @NotNull JavaTypeQualifiers... javaTypeQualifiersArr) {
+                Intrinsics.checkNotNullParameter(str, "type");
+                Intrinsics.checkNotNullParameter(javaTypeQualifiersArr, "qualifiers");
+                Iterable<IndexedValue> iterableWithIndex = ArraysKt.withIndex(javaTypeQualifiersArr);
                 LinkedHashMap linkedHashMap = new LinkedHashMap(RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault(iterableWithIndex, 10)), 16));
                 for (IndexedValue indexedValue : iterableWithIndex) {
                     linkedHashMap.put(Integer.valueOf(indexedValue.getIndex()), (JavaTypeQualifiers) indexedValue.getValue());
                 }
-                this.returnType = TuplesKt.m1842to(type, new TypeEnhancementInfo(linkedHashMap));
+                this.returnType = TuplesKt.to(str, new TypeEnhancementInfo(linkedHashMap));
             }
 
-            public final void returns(@NotNull JvmPrimitiveType type) {
-                Intrinsics.checkNotNullParameter(type, "type");
-                String desc = type.getDesc();
+            public final void returns(@NotNull JvmPrimitiveType jvmPrimitiveType) {
+                Intrinsics.checkNotNullParameter(jvmPrimitiveType, "type");
+                String desc = jvmPrimitiveType.getDesc();
                 Intrinsics.checkNotNullExpressionValue(desc, "getDesc(...)");
-                this.returnType = TuplesKt.m1842to(desc, null);
+                this.returnType = TuplesKt.to(desc, (Object) null);
             }
 
             @NotNull
@@ -130,7 +129,7 @@ final class SignatureEnhancementBuilder {
                 while (it2.hasNext()) {
                     arrayList2.add((TypeEnhancementInfo) ((Pair) it2.next()).getSecond());
                 }
-                return TuplesKt.m1842to(strSignature, new PredefinedFunctionEnhancementInfo(typeEnhancementInfo, arrayList2, this.errorsSinceLanguageVersion));
+                return TuplesKt.to(strSignature, new PredefinedFunctionEnhancementInfo(typeEnhancementInfo, arrayList2, this.errorsSinceLanguageVersion));
             }
         }
     }

@@ -2,6 +2,7 @@ package com.facebook.react.modules.share;
 
 import android.app.Activity;
 import android.content.Intent;
+import com.facebook.common.util.UriUtil;
 import com.facebook.fbreact.specs.NativeShareModuleSpec;
 import com.facebook.react.bridge.Arguments;
 import com.facebook.react.bridge.BaseJavaModule;
@@ -9,15 +10,16 @@ import com.facebook.react.bridge.Promise;
 import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.bridge.ReadableMap;
 import com.facebook.react.bridge.WritableMap;
+import com.facebook.react.devsupport.StackTraceHelper;
 import com.facebook.react.module.annotations.ReactModule;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @ReactModule(name = "ShareModule")
-@Metadata(m1835d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0007\u0018\u0000 \u000e2\u00020\u0001:\u0001\u000eB\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J$\u0010\u0006\u001a\u00020\u00072\b\u0010\b\u001a\u0004\u0018\u00010\t2\b\u0010\n\u001a\u0004\u0018\u00010\u000b2\u0006\u0010\f\u001a\u00020\rH\u0016¨\u0006\u000f"}, m1836d2 = {"Lcom/facebook/react/modules/share/ShareModule;", "Lcom/facebook/fbreact/specs/NativeShareModuleSpec;", "reactContext", "Lcom/facebook/react/bridge/ReactApplicationContext;", "<init>", "(Lcom/facebook/react/bridge/ReactApplicationContext;)V", "share", "", "content", "Lcom/facebook/react/bridge/ReadableMap;", "dialogTitle", "", BaseJavaModule.METHOD_TYPE_PROMISE, "Lcom/facebook/react/bridge/Promise;", "Companion", "ReactAndroid_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+@Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0007\u0018\u0000 \u000e2\u00020\u0001:\u0001\u000eB\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J$\u0010\u0006\u001a\u00020\u00072\b\u0010\b\u001a\u0004\u0018\u00010\t2\b\u0010\n\u001a\u0004\u0018\u00010\u000b2\u0006\u0010\f\u001a\u00020\rH\u0016¨\u0006\u000f"}, d2 = {"Lcom/facebook/react/modules/share/ShareModule;", "Lcom/facebook/fbreact/specs/NativeShareModuleSpec;", "reactContext", "Lcom/facebook/react/bridge/ReactApplicationContext;", "<init>", "(Lcom/facebook/react/bridge/ReactApplicationContext;)V", "share", "", UriUtil.LOCAL_CONTENT_SCHEME, "Lcom/facebook/react/bridge/ReadableMap;", "dialogTitle", "", BaseJavaModule.METHOD_TYPE_PROMISE, "Lcom/facebook/react/bridge/Promise;", "Companion", "ReactAndroid_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
 public final class ShareModule extends NativeShareModuleSpec {
 
     @NotNull
@@ -33,14 +35,14 @@ public final class ShareModule extends NativeShareModuleSpec {
     public static final String NAME = "ShareModule";
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ShareModule(@NotNull ReactApplicationContext reactContext) {
-        super(reactContext);
-        Intrinsics.checkNotNullParameter(reactContext, "reactContext");
+    public ShareModule(@NotNull ReactApplicationContext reactApplicationContext) {
+        super(reactApplicationContext);
+        Intrinsics.checkNotNullParameter(reactApplicationContext, "reactContext");
     }
 
     @Override // com.facebook.fbreact.specs.NativeShareModuleSpec
     public void share(@Nullable ReadableMap content, @Nullable String dialogTitle, @NotNull Promise promise) {
-        Intrinsics.checkNotNullParameter(promise, "promise");
+        Intrinsics.checkNotNullParameter(promise, BaseJavaModule.METHOD_TYPE_PROMISE);
         if (content == null) {
             promise.reject(ERROR_INVALID_CONTENT, "Content cannot be null");
             return;
@@ -51,8 +53,8 @@ public final class ShareModule extends NativeShareModuleSpec {
             if (content.hasKey("title")) {
                 intent.putExtra("android.intent.extra.SUBJECT", content.getString("title"));
             }
-            if (content.hasKey("message")) {
-                intent.putExtra("android.intent.extra.TEXT", content.getString("message"));
+            if (content.hasKey(StackTraceHelper.MESSAGE_KEY)) {
+                intent.putExtra("android.intent.extra.TEXT", content.getString(StackTraceHelper.MESSAGE_KEY));
             }
             Intent intentCreateChooser = Intent.createChooser(intent, dialogTitle);
             intentCreateChooser.addCategory("android.intent.category.DEFAULT");

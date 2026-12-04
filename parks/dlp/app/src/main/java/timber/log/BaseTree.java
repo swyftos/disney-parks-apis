@@ -1,10 +1,10 @@
 package timber.log;
 
-import com.michaelflisar.lumberjack.C4425L;
+import com.michaelflisar.lumberjack.L;
 import com.michaelflisar.lumberjack.LogUtil;
 import com.michaelflisar.lumberjack.filter.ILogFilter;
 
-/* JADX INFO: loaded from: classes7.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class BaseTree extends Timber.Tree {
     private static final int CALL_STACK_INDEX = 8;
     protected static final int MAX_LOG_LENGTH = 4000;
@@ -42,13 +42,13 @@ public abstract class BaseTree extends Timber.Tree {
         LogUtil.StackData stackData = LogUtil.getStackData(callStackCorrection.intValue() + 8);
         this.mStackData = stackData;
         String stackTag = stackData.getStackTag();
-        return tag == null ? stackTag : C4425L.getFormatter().combineTagAndGroup(stackTag, tag);
+        return tag == null ? stackTag : L.getFormatter().combineTagAndGroup(stackTag, tag);
     }
 
     @Override // timber.log.Timber.Tree
     protected final void log(int i, String str, String str2, Throwable th) {
         if (isReady()) {
-            String strExtractGroupFromTag = this.mCombineTags ? C4425L.getFormatter().extractGroupFromTag(str) : str;
+            String strExtractGroupFromTag = this.mCombineTags ? L.getFormatter().extractGroupFromTag(str) : str;
             ILogFilter iLogFilter = this.mFilter;
             if (iLogFilter == null || iLogFilter.valid(strExtractGroupFromTag, i)) {
                 doLog(i, str, str2, th);

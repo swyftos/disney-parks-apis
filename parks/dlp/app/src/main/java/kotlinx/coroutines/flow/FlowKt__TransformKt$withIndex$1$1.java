@@ -6,8 +6,9 @@ import kotlin.collections.IndexedValue;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.jvm.internal.Ref;
+import org.bouncycastle.asn1.cmp.PKIFailureInfo;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class FlowKt__TransformKt$withIndex$1$1 implements FlowCollector {
     final /* synthetic */ Ref.IntRef $index;
     final /* synthetic */ FlowCollector $this_flow;
@@ -24,8 +25,8 @@ final class FlowKt__TransformKt$withIndex$1$1 implements FlowCollector {
         if (continuation instanceof FlowKt__TransformKt$withIndex$1$1$emit$1) {
             flowKt__TransformKt$withIndex$1$1$emit$1 = (FlowKt__TransformKt$withIndex$1$1$emit$1) continuation;
             int i = flowKt__TransformKt$withIndex$1$1$emit$1.label;
-            if ((i & Integer.MIN_VALUE) != 0) {
-                flowKt__TransformKt$withIndex$1$1$emit$1.label = i - Integer.MIN_VALUE;
+            if ((i & PKIFailureInfo.systemUnavail) != 0) {
+                flowKt__TransformKt$withIndex$1$1$emit$1.label = i - PKIFailureInfo.systemUnavail;
             } else {
                 flowKt__TransformKt$withIndex$1$1$emit$1 = new FlowKt__TransformKt$withIndex$1$1$emit$1(this, continuation);
             }

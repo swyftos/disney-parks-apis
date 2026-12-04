@@ -24,7 +24,7 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Collection;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class RangeDateSelector implements DateSelector<Pair<Long, Long>> {
     public static final Parcelable.Creator<RangeDateSelector> CREATOR = new Parcelable.Creator() { // from class: com.google.android.material.datepicker.RangeDateSelector.3
@@ -80,14 +80,14 @@ public class RangeDateSelector implements DateSelector<Pair<Long, Long>> {
 
     @Override // com.google.android.material.datepicker.DateSelector
     public void setSelection(@NonNull Pair<Long, Long> pair) {
-        Long l = pair.first;
-        if (l != null && pair.second != null) {
-            Preconditions.checkArgument(isValidRange(l.longValue(), pair.second.longValue()));
+        Object obj = pair.first;
+        if (obj != null && pair.second != null) {
+            Preconditions.checkArgument(isValidRange(((Long) obj).longValue(), ((Long) pair.second).longValue()));
         }
-        Long l2 = pair.first;
-        this.selectedStartItem = l2 == null ? null : Long.valueOf(UtcDates.canonicalYearMonthDay(l2.longValue()));
-        Long l3 = pair.second;
-        this.selectedEndItem = l3 != null ? Long.valueOf(UtcDates.canonicalYearMonthDay(l3.longValue())) : null;
+        Object obj2 = pair.first;
+        this.selectedStartItem = obj2 == null ? null : Long.valueOf(UtcDates.canonicalYearMonthDay(((Long) obj2).longValue()));
+        Object obj3 = pair.second;
+        this.selectedEndItem = obj3 != null ? Long.valueOf(UtcDates.canonicalYearMonthDay(((Long) obj3).longValue())) : null;
     }
 
     /* JADX WARN: Can't rename method to resolve collision */
@@ -152,7 +152,6 @@ public class RangeDateSelector implements DateSelector<Pair<Long, Long>> {
         return resources.getString(R.string.mtrl_picker_range_header_selected, dateRangeString.first, dateRangeString.second);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @Override // com.google.android.material.datepicker.DateSelector
     @NonNull
     public String getSelectionContentDescription(@NonNull Context context) {
@@ -160,17 +159,17 @@ public class RangeDateSelector implements DateSelector<Pair<Long, Long>> {
         String string2;
         Resources resources = context.getResources();
         Pair dateRangeString = DateStrings.getDateRangeString(this.selectedStartItem, this.selectedEndItem);
-        F f = dateRangeString.first;
-        if (f == 0) {
+        Object obj = dateRangeString.first;
+        if (obj == null) {
             string = resources.getString(R.string.mtrl_picker_announce_current_selection_none);
         } else {
-            string = (String) f;
+            string = (String) obj;
         }
-        S s = dateRangeString.second;
-        if (s == 0) {
+        Object obj2 = dateRangeString.second;
+        if (obj2 == null) {
             string2 = resources.getString(R.string.mtrl_picker_announce_current_selection_none);
         } else {
-            string2 = (String) s;
+            string2 = (String) obj2;
         }
         return resources.getString(R.string.mtrl_picker_announce_current_range_selection, string, string2);
     }

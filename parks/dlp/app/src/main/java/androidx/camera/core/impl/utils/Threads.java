@@ -7,7 +7,7 @@ import androidx.core.util.Preconditions;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class Threads {
     public static boolean isMainThread() {
         return Looper.getMainLooper().getThread() == Thread.currentThread();

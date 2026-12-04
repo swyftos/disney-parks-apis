@@ -19,7 +19,7 @@ import com.appdynamics.eumagent.runtime.InstrumentationCallbacks;
 import com.google.android.material.R;
 import com.google.android.material.motion.MaterialBackOrchestrator;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class SheetDialog extends AppCompatDialog {
     private static final int COORDINATOR_LAYOUT_ID = R.id.coordinator;
     private static final int TOUCH_OUTSIDE_ID = R.id.touch_outside;
@@ -49,22 +49,19 @@ abstract class SheetDialog extends AppCompatDialog {
         supportRequestWindowFeature(1);
     }
 
-    @Override // androidx.appcompat.app.AppCompatDialog, androidx.activity.ComponentDialog, android.app.Dialog
     public void setContentView(int i) {
         super.setContentView(wrapInSheet(i, null, null));
     }
 
-    @Override // androidx.appcompat.app.AppCompatDialog, androidx.activity.ComponentDialog, android.app.Dialog
     public void setContentView(View view) {
         super.setContentView(wrapInSheet(0, view, null));
     }
 
-    @Override // androidx.appcompat.app.AppCompatDialog, androidx.activity.ComponentDialog, android.app.Dialog
     public void setContentView(View view, ViewGroup.LayoutParams layoutParams) {
         super.setContentView(wrapInSheet(0, view, layoutParams));
     }
 
-    @Override // androidx.appcompat.app.AppCompatDialog, androidx.activity.ComponentDialog, android.app.Dialog
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onCreate(@Nullable Bundle bundle) {
         super.onCreate(bundle);
         Window window = getWindow();
@@ -75,9 +72,9 @@ abstract class SheetDialog extends AppCompatDialog {
         }
     }
 
-    @Override // android.app.Dialog
+    /* JADX WARN: Multi-variable type inference failed */
     public void setCancelable(boolean z) {
-        super.setCancelable(z);
+        super/*android.app.Dialog*/.setCancelable(z);
         if (this.cancelable != z) {
             this.cancelable = z;
         }
@@ -98,9 +95,8 @@ abstract class SheetDialog extends AppCompatDialog {
         }
     }
 
-    @Override // androidx.activity.ComponentDialog, android.app.Dialog
     protected void onStart() {
-        super.onStart();
+        super/*androidx.activity.ComponentDialog*/.onStart();
         Sheet sheet = this.behavior;
         if (sheet == null || sheet.getState() != 5) {
             return;
@@ -108,35 +104,35 @@ abstract class SheetDialog extends AppCompatDialog {
         this.behavior.setState(getStateOnStart());
     }
 
-    @Override // android.app.Dialog, android.view.Window.Callback
+    /* JADX WARN: Multi-variable type inference failed */
     public void onAttachedToWindow() {
-        super.onAttachedToWindow();
+        super/*android.app.Dialog*/.onAttachedToWindow();
         maybeUpdateWindowAnimationsBasedOnLayoutDirection();
         updateListeningForBackCallbacks();
     }
 
-    @Override // android.app.Dialog, android.view.Window.Callback
+    /* JADX WARN: Multi-variable type inference failed */
     public void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
+        super/*android.app.Dialog*/.onDetachedFromWindow();
         MaterialBackOrchestrator materialBackOrchestrator = this.backOrchestrator;
         if (materialBackOrchestrator != null) {
             materialBackOrchestrator.stopListeningForBackCallbacks();
         }
     }
 
-    @Override // android.app.Dialog, android.content.DialogInterface
+    /* JADX WARN: Multi-variable type inference failed */
     public void cancel() {
         Sheet behavior = getBehavior();
         if (!this.dismissWithAnimation || behavior.getState() == 5) {
-            super.cancel();
+            super/*android.app.Dialog*/.cancel();
         } else {
             behavior.setState(5);
         }
     }
 
-    @Override // android.app.Dialog
+    /* JADX WARN: Multi-variable type inference failed */
     public void setCanceledOnTouchOutside(boolean z) {
-        super.setCanceledOnTouchOutside(z);
+        super/*android.app.Dialog*/.setCanceledOnTouchOutside(z);
         if (z && !this.cancelable) {
             this.cancelable = true;
         }
@@ -152,6 +148,7 @@ abstract class SheetDialog extends AppCompatDialog {
         return this.dismissWithAnimation;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void ensureContainerAndBehavior() {
         if (this.container == null) {
             FrameLayout frameLayout = (FrameLayout) View.inflate(getContext(), getLayoutResId(), null);
@@ -186,11 +183,12 @@ abstract class SheetDialog extends AppCompatDialog {
         return this.behavior;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private View wrapInSheet(int i, View view, ViewGroup.LayoutParams layoutParams) {
         ensureContainerAndBehavior();
-        CoordinatorLayout coordinatorLayout = (CoordinatorLayout) getContainer().findViewById(COORDINATOR_LAYOUT_ID);
+        CoordinatorLayout coordinatorLayoutFindViewById = getContainer().findViewById(COORDINATOR_LAYOUT_ID);
         if (i != 0 && view == null) {
-            view = getLayoutInflater().inflate(i, (ViewGroup) coordinatorLayout, false);
+            view = getLayoutInflater().inflate(i, (ViewGroup) coordinatorLayoutFindViewById, false);
         }
         FrameLayout sheet = getSheet();
         sheet.removeAllViews();
@@ -199,14 +197,13 @@ abstract class SheetDialog extends AppCompatDialog {
         } else {
             sheet.addView(view, layoutParams);
         }
-        InstrumentationCallbacks.setOnClickListenerCalled(coordinatorLayout.findViewById(TOUCH_OUTSIDE_ID), new View.OnClickListener() { // from class: com.google.android.material.sidesheet.SheetDialog$$ExternalSyntheticLambda0
+        InstrumentationCallbacks.setOnClickListenerCalled(coordinatorLayoutFindViewById.findViewById(TOUCH_OUTSIDE_ID), new View.OnClickListener() { // from class: com.google.android.material.sidesheet.SheetDialog$$ExternalSyntheticLambda0
             @Override // android.view.View.OnClickListener
             public final void onClick(View view2) {
                 this.f$0.lambda$wrapInSheet$0(view2);
             }
         });
         ViewCompat.setAccessibilityDelegate(getSheet(), new AccessibilityDelegateCompat() { // from class: com.google.android.material.sidesheet.SheetDialog.1
-            @Override // androidx.core.view.AccessibilityDelegateCompat
             public void onInitializeAccessibilityNodeInfo(View view2, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
                 super.onInitializeAccessibilityNodeInfo(view2, accessibilityNodeInfoCompat);
                 if (SheetDialog.this.cancelable) {
@@ -217,7 +214,6 @@ abstract class SheetDialog extends AppCompatDialog {
                 }
             }
 
-            @Override // androidx.core.view.AccessibilityDelegateCompat
             public boolean performAccessibilityAction(View view2, int i2, Bundle bundle) {
                 if (i2 == 1048576) {
                     SheetDialog sheetDialog = SheetDialog.this;
@@ -233,6 +229,7 @@ abstract class SheetDialog extends AppCompatDialog {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Multi-variable type inference failed */
     public /* synthetic */ void lambda$wrapInSheet$0(View view) {
         if (this.cancelable && isShowing() && shouldWindowCloseOnTouchOutside()) {
             cancel();
@@ -247,13 +244,14 @@ abstract class SheetDialog extends AppCompatDialog {
         if (ViewCompat.isLaidOut(frameLayout)) {
             throw new IllegalStateException("Sheet view has been laid out; sheet edge cannot be changed once the sheet has been laid out.");
         }
-        ViewGroup.LayoutParams layoutParams = this.sheet.getLayoutParams();
+        CoordinatorLayout.LayoutParams layoutParams = this.sheet.getLayoutParams();
         if (layoutParams instanceof CoordinatorLayout.LayoutParams) {
-            ((CoordinatorLayout.LayoutParams) layoutParams).gravity = i;
+            layoutParams.gravity = i;
             maybeUpdateWindowAnimationsBasedOnLayoutDirection();
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void maybeUpdateWindowAnimationsBasedOnLayoutDirection() {
         FrameLayout frameLayout;
         int i;
@@ -261,7 +259,7 @@ abstract class SheetDialog extends AppCompatDialog {
         if (window == null || (frameLayout = this.sheet) == null || !(frameLayout.getLayoutParams() instanceof CoordinatorLayout.LayoutParams)) {
             return;
         }
-        if (GravityCompat.getAbsoluteGravity(((CoordinatorLayout.LayoutParams) this.sheet.getLayoutParams()).gravity, ViewCompat.getLayoutDirection(this.sheet)) == 3) {
+        if (GravityCompat.getAbsoluteGravity(this.sheet.getLayoutParams().gravity, ViewCompat.getLayoutDirection(this.sheet)) == 3) {
             i = R.style.Animation_Material3_SideSheetDialog_Left;
         } else {
             i = R.style.Animation_Material3_SideSheetDialog_Right;
@@ -269,6 +267,7 @@ abstract class SheetDialog extends AppCompatDialog {
         window.setWindowAnimations(i);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private boolean shouldWindowCloseOnTouchOutside() {
         if (!this.canceledOnTouchOutsideSet) {
             TypedArray typedArrayObtainStyledAttributes = getContext().obtainStyledAttributes(new int[]{android.R.attr.windowCloseOnTouchOutside});

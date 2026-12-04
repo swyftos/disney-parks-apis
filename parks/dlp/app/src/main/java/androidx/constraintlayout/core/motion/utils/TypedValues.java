@@ -1,8 +1,6 @@
 package androidx.constraintlayout.core.motion.utils;
 
-import com.google.common.base.Ascii;
-
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public interface TypedValues {
     public static final int BOOLEAN_MASK = 1;
     public static final int FLOAT_MASK = 4;
@@ -125,115 +123,48 @@ public interface TypedValues {
             }
         }
 
-        /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
         static int getId(String str) {
-            byte b;
             str.hashCode();
-            switch (str.hashCode()) {
-                case -1310311125:
-                    b = !str.equals("easing") ? (byte) -1 : (byte) 0;
-                    break;
-                case -1249320806:
-                    b = !str.equals("rotationX") ? (byte) -1 : (byte) 1;
-                    break;
-                case -1249320805:
-                    b = !str.equals("rotationY") ? (byte) -1 : (byte) 2;
-                    break;
-                case -1249320804:
-                    b = !str.equals("rotationZ") ? (byte) -1 : (byte) 3;
-                    break;
-                case -1225497657:
-                    b = !str.equals("translationX") ? (byte) -1 : (byte) 4;
-                    break;
-                case -1225497656:
-                    b = !str.equals("translationY") ? (byte) -1 : (byte) 5;
-                    break;
-                case -1225497655:
-                    b = !str.equals("translationZ") ? (byte) -1 : (byte) 6;
-                    break;
-                case -1001078227:
-                    b = !str.equals("progress") ? (byte) -1 : (byte) 7;
-                    break;
-                case -987906986:
-                    b = !str.equals("pivotX") ? (byte) -1 : (byte) 8;
-                    break;
-                case -987906985:
-                    b = !str.equals("pivotY") ? (byte) -1 : (byte) 9;
-                    break;
-                case -908189618:
-                    b = !str.equals("scaleX") ? (byte) -1 : (byte) 10;
-                    break;
-                case -908189617:
-                    b = !str.equals("scaleY") ? (byte) -1 : Ascii.f3535VT;
-                    break;
-                case -880905839:
-                    b = !str.equals(S_TARGET) ? (byte) -1 : Ascii.f3524FF;
-                    break;
-                case -4379043:
-                    b = !str.equals("elevation") ? (byte) -1 : Ascii.f3522CR;
-                    break;
-                case 92909918:
-                    b = !str.equals("alpha") ? (byte) -1 : Ascii.f3532SO;
-                    break;
-                case 97692013:
-                    b = !str.equals(S_FRAME) ? (byte) -1 : Ascii.f3531SI;
-                    break;
-                case 579057826:
-                    b = !str.equals("curveFit") ? (byte) -1 : Ascii.DLE;
-                    break;
-                case 803192288:
-                    b = !str.equals("pathRotate") ? (byte) -1 : (byte) 17;
-                    break;
-                case 1167159411:
-                    b = !str.equals(S_PIVOT_TARGET) ? (byte) -1 : Ascii.DC2;
-                    break;
-                case 1941332754:
-                    b = !str.equals("visibility") ? (byte) -1 : (byte) 19;
-                    break;
-                default:
-                    b = -1;
-                    break;
-            }
-            switch (b) {
-                case 0:
+            switch (str) {
+                case "easing":
                     return TYPE_EASING;
-                case 1:
+                case "rotationX":
                     return 308;
-                case 2:
+                case "rotationY":
                     return 309;
-                case 3:
+                case "rotationZ":
                     return 310;
-                case 4:
+                case "translationX":
                     return 304;
-                case 5:
+                case "translationY":
                     return 305;
-                case 6:
+                case "translationZ":
                     return 306;
-                case 7:
+                case "progress":
                     return 315;
-                case 8:
+                case "pivotX":
                     return 313;
-                case 9:
+                case "pivotY":
                     return 314;
-                case 10:
+                case "scaleX":
                     return 311;
-                case 11:
+                case "scaleY":
                     return 312;
-                case 12:
-                    return 101;
-                case 13:
+                case "target":
+                    return TypedValues.TYPE_TARGET;
+                case "elevation":
                     return 307;
-                case 14:
+                case "alpha":
                     return 303;
-                case 15:
+                case "frame":
                     return 100;
-                case 16:
+                case "curveFit":
                     return 301;
-                case 17:
+                case "pathRotate":
                     return TYPE_PATH_ROTATE;
-                case 18:
+                case "pivotTarget":
                     return TYPE_PIVOT_TARGET;
-                case 19:
+                case "visibility":
                     return 302;
                 default:
                     return -1;
@@ -321,7 +252,7 @@ public interface TypedValues {
                         case TYPE_CURVE_FIT /* 401 */:
                         case TYPE_VISIBILITY /* 402 */:
                             return 2;
-                        case 403:
+                        case TYPE_ALPHA /* 403 */:
                             return 4;
                         default:
                             switch (i) {
@@ -336,95 +267,40 @@ public interface TypedValues {
             }
         }
 
-        /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
         static int getId(String str) {
-            byte b;
             str.hashCode();
-            switch (str.hashCode()) {
-                case -1310311125:
-                    b = !str.equals("easing") ? (byte) -1 : (byte) 0;
-                    break;
-                case -1249320806:
-                    b = !str.equals("rotationX") ? (byte) -1 : (byte) 1;
-                    break;
-                case -1249320805:
-                    b = !str.equals("rotationY") ? (byte) -1 : (byte) 2;
-                    break;
-                case -1249320804:
-                    b = !str.equals("rotationZ") ? (byte) -1 : (byte) 3;
-                    break;
-                case -1225497657:
-                    b = !str.equals("translationX") ? (byte) -1 : (byte) 4;
-                    break;
-                case -1225497656:
-                    b = !str.equals("translationY") ? (byte) -1 : (byte) 5;
-                    break;
-                case -1225497655:
-                    b = !str.equals("translationZ") ? (byte) -1 : (byte) 6;
-                    break;
-                case -1001078227:
-                    b = !str.equals("progress") ? (byte) -1 : (byte) 7;
-                    break;
-                case -987906986:
-                    b = !str.equals("pivotX") ? (byte) -1 : (byte) 8;
-                    break;
-                case -987906985:
-                    b = !str.equals("pivotY") ? (byte) -1 : (byte) 9;
-                    break;
-                case -908189618:
-                    b = !str.equals("scaleX") ? (byte) -1 : (byte) 10;
-                    break;
-                case -908189617:
-                    b = !str.equals("scaleY") ? (byte) -1 : Ascii.f3535VT;
-                    break;
-                case 92909918:
-                    b = !str.equals("alpha") ? (byte) -1 : Ascii.f3524FF;
-                    break;
-                case 579057826:
-                    b = !str.equals("curveFit") ? (byte) -1 : Ascii.f3522CR;
-                    break;
-                case 803192288:
-                    b = !str.equals("pathRotate") ? (byte) -1 : Ascii.f3532SO;
-                    break;
-                case 1941332754:
-                    b = !str.equals("visibility") ? (byte) -1 : Ascii.f3531SI;
-                    break;
-                default:
-                    b = -1;
-                    break;
-            }
-            switch (b) {
-                case 0:
+            switch (str) {
+                case "easing":
                     return TYPE_EASING;
-                case 1:
+                case "rotationX":
                     return 308;
-                case 2:
+                case "rotationY":
                     return 309;
-                case 3:
+                case "rotationZ":
                     return 310;
-                case 4:
+                case "translationX":
                     return 304;
-                case 5:
+                case "translationY":
                     return 305;
-                case 6:
+                case "translationZ":
                     return 306;
-                case 7:
+                case "progress":
                     return 315;
-                case 8:
+                case "pivotX":
                     return 313;
-                case 9:
+                case "pivotY":
                     return 314;
-                case 10:
+                case "scaleX":
                     return 311;
-                case 11:
+                case "scaleY":
                     return 312;
-                case 12:
-                    return 403;
-                case 13:
+                case "alpha":
+                    return TYPE_ALPHA;
+                case "curveFit":
                     return TYPE_CURVE_FIT;
-                case 14:
+                case "pathRotate":
                     return TYPE_PATH_ROTATE;
-                case 15:
+                case "visibility":
                     return TYPE_VISIBILITY;
                 default:
                     return -1;
@@ -460,75 +336,32 @@ public interface TypedValues {
         public static final String VIEW_TRANSITION_ON_NEGATIVE_CROSS = "viewTransitionOnNegativeCross";
         public static final String VIEW_TRANSITION_ON_POSITIVE_CROSS = "viewTransitionOnPositiveCross";
 
-        /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
         static int getId(String str) {
-            byte b;
             str.hashCode();
-            switch (str.hashCode()) {
-                case -1594793529:
-                    b = !str.equals("positiveCross") ? (byte) -1 : (byte) 0;
-                    break;
-                case -966421266:
-                    b = !str.equals("viewTransitionOnPositiveCross") ? (byte) -1 : (byte) 1;
-                    break;
-                case -786670827:
-                    b = !str.equals("triggerCollisionId") ? (byte) -1 : (byte) 2;
-                    break;
-                case -648752941:
-                    b = !str.equals("triggerID") ? (byte) -1 : (byte) 3;
-                    break;
-                case -638126837:
-                    b = !str.equals("negativeCross") ? (byte) -1 : (byte) 4;
-                    break;
-                case -76025313:
-                    b = !str.equals("triggerCollisionView") ? (byte) -1 : (byte) 5;
-                    break;
-                case -9754574:
-                    b = !str.equals("viewTransitionOnNegativeCross") ? (byte) -1 : (byte) 6;
-                    break;
-                case 64397344:
-                    b = !str.equals("CROSS") ? (byte) -1 : (byte) 7;
-                    break;
-                case 364489912:
-                    b = !str.equals("triggerSlack") ? (byte) -1 : (byte) 8;
-                    break;
-                case 1301930599:
-                    b = !str.equals("viewTransitionOnCross") ? (byte) -1 : (byte) 9;
-                    break;
-                case 1401391082:
-                    b = !str.equals("postLayout") ? (byte) -1 : (byte) 10;
-                    break;
-                case 1535404999:
-                    b = !str.equals("triggerReceiver") ? (byte) -1 : Ascii.f3535VT;
-                    break;
-                default:
-                    b = -1;
-                    break;
-            }
-            switch (b) {
-                case 0:
+            switch (str) {
+                case "positiveCross":
                     return 309;
-                case 1:
+                case "viewTransitionOnPositiveCross":
                     return 302;
-                case 2:
+                case "triggerCollisionId":
                     return 307;
-                case 3:
+                case "triggerID":
                     return 308;
-                case 4:
+                case "negativeCross":
                     return 310;
-                case 5:
+                case "triggerCollisionView":
                     return 306;
-                case 6:
+                case "viewTransitionOnNegativeCross":
                     return 303;
-                case 7:
+                case "CROSS":
                     return 312;
-                case 8:
+                case "triggerSlack":
                     return 305;
-                case 9:
+                case "viewTransitionOnCross":
                     return 301;
-                case 10:
+                case "postLayout":
                     return 304;
-                case 11:
+                case "triggerReceiver":
                     return 311;
                 default:
                     return -1;
@@ -569,7 +402,7 @@ public interface TypedValues {
                 case TYPE_DRAWPATH /* 502 */:
                     return 8;
                 case TYPE_PERCENT_WIDTH /* 503 */:
-                case 504:
+                case TYPE_PERCENT_HEIGHT /* 504 */:
                 case TYPE_SIZE_PERCENT /* 505 */:
                 case TYPE_PERCENT_X /* 506 */:
                 case TYPE_PERCENT_Y /* 507 */:
@@ -589,7 +422,7 @@ public interface TypedValues {
                 case "percentWidth":
                     return TYPE_PERCENT_WIDTH;
                 case "percentHeight":
-                    return 504;
+                    return TYPE_PERCENT_HEIGHT;
                 case "drawPath":
                     return TYPE_DRAWPATH;
                 case "sizePercent":
@@ -634,80 +467,34 @@ public interface TypedValues {
         public static final String S_QUANTIZE_INTERPOLATOR_ID = "QuantizeInterpolatorID";
         public static final String[] KEY_WORDS = {S_STAGGER, S_PATH_ROTATE, S_QUANTIZE_MOTION_PHASE, S_EASING, S_QUANTIZE_INTERPOLATOR, S_ANIMATE_RELATIVE_TO, S_ANIMATE_CIRCLEANGLE_TO, S_PATHMOTION_ARC, S_DRAW_PATH, S_POLAR_RELATIVETO, S_QUANTIZE_MOTIONSTEPS, S_QUANTIZE_INTERPOLATOR_TYPE, S_QUANTIZE_INTERPOLATOR_ID};
 
-        /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
         static int getId(String str) {
-            byte b;
             str.hashCode();
-            switch (str.hashCode()) {
-                case -2033446275:
-                    b = !str.equals(S_ANIMATE_CIRCLEANGLE_TO) ? (byte) -1 : (byte) 0;
-                    break;
-                case -1532277420:
-                    b = !str.equals(S_QUANTIZE_MOTION_PHASE) ? (byte) -1 : (byte) 1;
-                    break;
-                case -1529145600:
-                    b = !str.equals(S_QUANTIZE_MOTIONSTEPS) ? (byte) -1 : (byte) 2;
-                    break;
-                case -1498310144:
-                    b = !str.equals(S_PATH_ROTATE) ? (byte) -1 : (byte) 3;
-                    break;
-                case -1030753096:
-                    b = !str.equals(S_QUANTIZE_INTERPOLATOR) ? (byte) -1 : (byte) 4;
-                    break;
-                case -762370135:
-                    b = !str.equals(S_DRAW_PATH) ? (byte) -1 : (byte) 5;
-                    break;
-                case -232872051:
-                    b = !str.equals(S_STAGGER) ? (byte) -1 : (byte) 6;
-                    break;
-                case 1138491429:
-                    b = !str.equals(S_POLAR_RELATIVETO) ? (byte) -1 : (byte) 7;
-                    break;
-                case 1539234834:
-                    b = !str.equals(S_QUANTIZE_INTERPOLATOR_TYPE) ? (byte) -1 : (byte) 8;
-                    break;
-                case 1583722451:
-                    b = !str.equals(S_QUANTIZE_INTERPOLATOR_ID) ? (byte) -1 : (byte) 9;
-                    break;
-                case 1639368448:
-                    b = !str.equals(S_EASING) ? (byte) -1 : (byte) 10;
-                    break;
-                case 1900899336:
-                    b = !str.equals(S_ANIMATE_RELATIVE_TO) ? (byte) -1 : Ascii.f3535VT;
-                    break;
-                case 2109694967:
-                    b = !str.equals(S_PATHMOTION_ARC) ? (byte) -1 : Ascii.f3524FF;
-                    break;
-                default:
-                    b = -1;
-                    break;
-            }
-            switch (b) {
-                case 0:
+            switch (str) {
+                case "AnimateCircleAngleTo":
                     return TYPE_ANIMATE_CIRCLEANGLE_TO;
-                case 1:
+                case "QuantizeMotionPhase":
                     return TYPE_QUANTIZE_MOTION_PHASE;
-                case 2:
+                case "QuantizeMotionSteps":
                     return TYPE_QUANTIZE_MOTIONSTEPS;
-                case 3:
+                case "PathRotate":
                     return 601;
-                case 4:
-                    return 604;
-                case 5:
-                    return 608;
-                case 6:
+                case "QuantizeInterpolator":
+                    return TYPE_QUANTIZE_INTERPOLATOR;
+                case "DrawPath":
+                    return TYPE_DRAW_PATH;
+                case "Stagger":
                     return 600;
-                case 7:
+                case "PolarRelativeTo":
                     return TYPE_POLAR_RELATIVETO;
-                case 8:
+                case "QuantizeInterpolatorType":
                     return TYPE_QUANTIZE_INTERPOLATOR_TYPE;
-                case 9:
+                case "QuantizeInterpolatorID":
                     return TYPE_QUANTIZE_INTERPOLATOR_ID;
-                case 10:
+                case "TransitionEasing":
                     return TYPE_EASING;
-                case 11:
+                case "AnimateRelativeTo":
                     return TYPE_ANIMATE_RELATIVE_TO;
-                case 12:
+                case "PathMotionArc":
                     return TYPE_PATHMOTION_ARC;
                 default:
                     return -1;
@@ -717,10 +504,7 @@ public interface TypedValues {
 
     public interface Custom {
         public static final String NAME = "Custom";
-        public static final String S_BOOLEAN = "boolean";
-        public static final String S_COLOR = "color";
         public static final String S_INT = "integer";
-        public static final String S_STRING = "string";
         public static final int TYPE_BOOLEAN = 904;
         public static final int TYPE_COLOR = 902;
         public static final int TYPE_DIMENSION = 905;
@@ -729,9 +513,12 @@ public interface TypedValues {
         public static final int TYPE_REFERENCE = 906;
         public static final int TYPE_STRING = 903;
         public static final String S_FLOAT = "float";
+        public static final String S_COLOR = "color";
+        public static final String S_STRING = "string";
+        public static final String S_BOOLEAN = "boolean";
         public static final String S_DIMENSION = "dimension";
         public static final String S_REFERENCE = "refrence";
-        public static final String[] KEY_WORDS = {S_FLOAT, "color", "string", "boolean", S_DIMENSION, S_REFERENCE};
+        public static final String[] KEY_WORDS = {S_FLOAT, S_COLOR, S_STRING, S_BOOLEAN, S_DIMENSION, S_REFERENCE};
 
         static int getId(String str) {
             str.hashCode();
@@ -747,9 +534,9 @@ public interface TypedValues {
                 case "color":
                     return TYPE_COLOR;
                 case "float":
-                    return 901;
+                    return TYPE_FLOAT;
                 case "integer":
-                    return 900;
+                    return TYPE_INT;
                 default:
                     return -1;
             }
@@ -782,7 +569,6 @@ public interface TypedValues {
 
     public interface TransitionType {
         public static final String NAME = "Transitions";
-        public static final String S_FROM = "from";
         public static final int TYPE_AUTO_TRANSITION = 704;
         public static final int TYPE_DURATION = 700;
         public static final int TYPE_FROM = 701;
@@ -792,30 +578,31 @@ public interface TypedValues {
         public static final int TYPE_TO = 702;
         public static final int TYPE_TRANSITION_FLAGS = 707;
         public static final String S_DURATION = "duration";
+        public static final String S_FROM = "from";
         public static final String S_TO = "to";
         public static final String S_PATH_MOTION_ARC = "pathMotionArc";
         public static final String S_AUTO_TRANSITION = "autoTransition";
         public static final String S_INTERPOLATOR = "motionInterpolator";
         public static final String S_STAGGERED = "staggered";
         public static final String S_TRANSITION_FLAGS = "transitionFlags";
-        public static final String[] KEY_WORDS = {S_DURATION, "from", S_TO, S_PATH_MOTION_ARC, S_AUTO_TRANSITION, S_INTERPOLATOR, S_STAGGERED, "from", S_TRANSITION_FLAGS};
+        public static final String[] KEY_WORDS = {S_DURATION, S_FROM, S_TO, S_PATH_MOTION_ARC, S_AUTO_TRANSITION, S_INTERPOLATOR, S_STAGGERED, S_FROM, S_TRANSITION_FLAGS};
 
         static int getType(int i) {
             if (i == 509) {
                 return 2;
             }
             switch (i) {
-                case 700:
+                case TYPE_DURATION /* 700 */:
                     return 2;
                 case TYPE_FROM /* 701 */:
-                case 702:
+                case TYPE_TO /* 702 */:
                     return 8;
                 default:
                     switch (i) {
                         case TYPE_INTERPOLATOR /* 705 */:
                         case TYPE_TRANSITION_FLAGS /* 707 */:
                             return 8;
-                        case 706:
+                        case TYPE_STAGGERED /* 706 */:
                             return 4;
                         default:
                             return -1;
@@ -829,19 +616,19 @@ public interface TypedValues {
                 case "transitionFlags":
                     return TYPE_TRANSITION_FLAGS;
                 case "duration":
-                    return 700;
+                    return TYPE_DURATION;
                 case "motionInterpolator":
                     return TYPE_INTERPOLATOR;
                 case "autoTransition":
-                    return 704;
+                    return TYPE_AUTO_TRANSITION;
                 case "to":
-                    return 702;
+                    return TYPE_TO;
                 case "from":
                     return TYPE_FROM;
                 case "pathMotionArc":
                     return 509;
                 case "staggered":
-                    return 706;
+                    return TYPE_STAGGERED;
                 default:
                     return -1;
             }

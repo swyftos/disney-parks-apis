@@ -4,7 +4,7 @@ import androidx.annotation.RestrictTo;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import com.google.errorprone.annotations.CheckReturnValue;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @CheckReturnValue
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class Scheme {
@@ -74,11 +74,11 @@ public class Scheme {
     }
 
     public static Scheme light(int i) {
-        return lightFromCorePalette(CorePalette.m1475of(i));
+        return lightFromCorePalette(CorePalette.of(i));
     }
 
     public static Scheme dark(int i) {
-        return darkFromCorePalette(CorePalette.m1475of(i));
+        return darkFromCorePalette(CorePalette.of(i));
     }
 
     public static Scheme lightContent(int i) {
@@ -90,11 +90,11 @@ public class Scheme {
     }
 
     private static Scheme lightFromCorePalette(CorePalette corePalette) {
-        return new Scheme().withPrimary(corePalette.f3489a1.tone(40)).withOnPrimary(corePalette.f3489a1.tone(100)).withPrimaryContainer(corePalette.f3489a1.tone(90)).withOnPrimaryContainer(corePalette.f3489a1.tone(10)).withSecondary(corePalette.f3490a2.tone(40)).withOnSecondary(corePalette.f3490a2.tone(100)).withSecondaryContainer(corePalette.f3490a2.tone(90)).withOnSecondaryContainer(corePalette.f3490a2.tone(10)).withTertiary(corePalette.f3491a3.tone(40)).withOnTertiary(corePalette.f3491a3.tone(100)).withTertiaryContainer(corePalette.f3491a3.tone(90)).withOnTertiaryContainer(corePalette.f3491a3.tone(10)).withError(corePalette.error.tone(40)).withOnError(corePalette.error.tone(100)).withErrorContainer(corePalette.error.tone(90)).withOnErrorContainer(corePalette.error.tone(10)).withBackground(corePalette.f3492n1.tone(99)).withOnBackground(corePalette.f3492n1.tone(10)).withSurface(corePalette.f3492n1.tone(99)).withOnSurface(corePalette.f3492n1.tone(10)).withSurfaceVariant(corePalette.f3493n2.tone(90)).withOnSurfaceVariant(corePalette.f3493n2.tone(30)).withOutline(corePalette.f3493n2.tone(50)).withOutlineVariant(corePalette.f3493n2.tone(80)).withShadow(corePalette.f3492n1.tone(0)).withScrim(corePalette.f3492n1.tone(0)).withInverseSurface(corePalette.f3492n1.tone(20)).withInverseOnSurface(corePalette.f3492n1.tone(95)).withInversePrimary(corePalette.f3489a1.tone(80));
+        return new Scheme().withPrimary(corePalette.a1.tone(40)).withOnPrimary(corePalette.a1.tone(100)).withPrimaryContainer(corePalette.a1.tone(90)).withOnPrimaryContainer(corePalette.a1.tone(10)).withSecondary(corePalette.a2.tone(40)).withOnSecondary(corePalette.a2.tone(100)).withSecondaryContainer(corePalette.a2.tone(90)).withOnSecondaryContainer(corePalette.a2.tone(10)).withTertiary(corePalette.a3.tone(40)).withOnTertiary(corePalette.a3.tone(100)).withTertiaryContainer(corePalette.a3.tone(90)).withOnTertiaryContainer(corePalette.a3.tone(10)).withError(corePalette.error.tone(40)).withOnError(corePalette.error.tone(100)).withErrorContainer(corePalette.error.tone(90)).withOnErrorContainer(corePalette.error.tone(10)).withBackground(corePalette.n1.tone(99)).withOnBackground(corePalette.n1.tone(10)).withSurface(corePalette.n1.tone(99)).withOnSurface(corePalette.n1.tone(10)).withSurfaceVariant(corePalette.n2.tone(90)).withOnSurfaceVariant(corePalette.n2.tone(30)).withOutline(corePalette.n2.tone(50)).withOutlineVariant(corePalette.n2.tone(80)).withShadow(corePalette.n1.tone(0)).withScrim(corePalette.n1.tone(0)).withInverseSurface(corePalette.n1.tone(20)).withInverseOnSurface(corePalette.n1.tone(95)).withInversePrimary(corePalette.a1.tone(80));
     }
 
     private static Scheme darkFromCorePalette(CorePalette corePalette) {
-        return new Scheme().withPrimary(corePalette.f3489a1.tone(80)).withOnPrimary(corePalette.f3489a1.tone(20)).withPrimaryContainer(corePalette.f3489a1.tone(30)).withOnPrimaryContainer(corePalette.f3489a1.tone(90)).withSecondary(corePalette.f3490a2.tone(80)).withOnSecondary(corePalette.f3490a2.tone(20)).withSecondaryContainer(corePalette.f3490a2.tone(30)).withOnSecondaryContainer(corePalette.f3490a2.tone(90)).withTertiary(corePalette.f3491a3.tone(80)).withOnTertiary(corePalette.f3491a3.tone(20)).withTertiaryContainer(corePalette.f3491a3.tone(30)).withOnTertiaryContainer(corePalette.f3491a3.tone(90)).withError(corePalette.error.tone(80)).withOnError(corePalette.error.tone(20)).withErrorContainer(corePalette.error.tone(30)).withOnErrorContainer(corePalette.error.tone(80)).withBackground(corePalette.f3492n1.tone(10)).withOnBackground(corePalette.f3492n1.tone(90)).withSurface(corePalette.f3492n1.tone(10)).withOnSurface(corePalette.f3492n1.tone(90)).withSurfaceVariant(corePalette.f3493n2.tone(30)).withOnSurfaceVariant(corePalette.f3493n2.tone(80)).withOutline(corePalette.f3493n2.tone(60)).withOutlineVariant(corePalette.f3493n2.tone(30)).withShadow(corePalette.f3492n1.tone(0)).withScrim(corePalette.f3492n1.tone(0)).withInverseSurface(corePalette.f3492n1.tone(90)).withInverseOnSurface(corePalette.f3492n1.tone(20)).withInversePrimary(corePalette.f3489a1.tone(40));
+        return new Scheme().withPrimary(corePalette.a1.tone(80)).withOnPrimary(corePalette.a1.tone(20)).withPrimaryContainer(corePalette.a1.tone(30)).withOnPrimaryContainer(corePalette.a1.tone(90)).withSecondary(corePalette.a2.tone(80)).withOnSecondary(corePalette.a2.tone(20)).withSecondaryContainer(corePalette.a2.tone(30)).withOnSecondaryContainer(corePalette.a2.tone(90)).withTertiary(corePalette.a3.tone(80)).withOnTertiary(corePalette.a3.tone(20)).withTertiaryContainer(corePalette.a3.tone(30)).withOnTertiaryContainer(corePalette.a3.tone(90)).withError(corePalette.error.tone(80)).withOnError(corePalette.error.tone(20)).withErrorContainer(corePalette.error.tone(30)).withOnErrorContainer(corePalette.error.tone(80)).withBackground(corePalette.n1.tone(10)).withOnBackground(corePalette.n1.tone(90)).withSurface(corePalette.n1.tone(10)).withOnSurface(corePalette.n1.tone(90)).withSurfaceVariant(corePalette.n2.tone(30)).withOnSurfaceVariant(corePalette.n2.tone(80)).withOutline(corePalette.n2.tone(60)).withOutlineVariant(corePalette.n2.tone(30)).withShadow(corePalette.n1.tone(0)).withScrim(corePalette.n1.tone(0)).withInverseSurface(corePalette.n1.tone(90)).withInverseOnSurface(corePalette.n1.tone(20)).withInversePrimary(corePalette.a1.tone(40));
     }
 
     public int getPrimary() {

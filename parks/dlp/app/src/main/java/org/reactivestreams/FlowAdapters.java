@@ -3,7 +3,7 @@ package org.reactivestreams;
 import java.util.Objects;
 import java.util.concurrent.Flow;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class FlowAdapters {
     public static <T> Publisher<T> toPublisher(Flow.Publisher<? extends T> publisher) {
         Objects.requireNonNull(publisher, "flowPublisher");
@@ -21,8 +21,8 @@ public final class FlowAdapters {
         if (publisher instanceof ReactivePublisherFromFlow) {
             return ((ReactivePublisherFromFlow) publisher).flow;
         }
-        if (FlowAdapters$$ExternalSyntheticApiModelOutline0.m2130m(publisher)) {
-            return FlowAdapters$$ExternalSyntheticApiModelOutline1.m2131m(publisher);
+        if (FlowAdapters$$ExternalSyntheticApiModelOutline0.m(publisher)) {
+            return FlowAdapters$$ExternalSyntheticApiModelOutline1.m(publisher);
         }
         return new FlowPublisherFromReactive(publisher);
     }
@@ -43,8 +43,8 @@ public final class FlowAdapters {
         if (processor instanceof ReactiveToFlowProcessor) {
             return ((ReactiveToFlowProcessor) processor).flow;
         }
-        if (FlowAdapters$$ExternalSyntheticApiModelOutline4.m2134m(processor)) {
-            return FlowAdapters$$ExternalSyntheticApiModelOutline5.m2135m(processor);
+        if (FlowAdapters$$ExternalSyntheticApiModelOutline4.m(processor)) {
+            return FlowAdapters$$ExternalSyntheticApiModelOutline5.m(processor);
         }
         return new FlowToReactiveProcessor(processor);
     }
@@ -54,8 +54,8 @@ public final class FlowAdapters {
         if (subscriber instanceof ReactiveToFlowSubscriber) {
             return ((ReactiveToFlowSubscriber) subscriber).flow;
         }
-        if (FlowAdapters$$ExternalSyntheticApiModelOutline2.m2132m(subscriber)) {
-            return FlowAdapters$$ExternalSyntheticApiModelOutline3.m2133m(subscriber);
+        if (FlowAdapters$$ExternalSyntheticApiModelOutline2.m(subscriber)) {
+            return FlowAdapters$$ExternalSyntheticApiModelOutline3.m(subscriber);
         }
         return new FlowToReactiveSubscriber(subscriber);
     }

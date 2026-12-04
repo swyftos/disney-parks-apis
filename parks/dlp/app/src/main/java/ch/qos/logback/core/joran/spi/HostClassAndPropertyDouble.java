@@ -1,6 +1,6 @@
 package ch.qos.logback.core.joran.spi;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class HostClassAndPropertyDouble {
     final Class hostClass;
     final String propertyName;

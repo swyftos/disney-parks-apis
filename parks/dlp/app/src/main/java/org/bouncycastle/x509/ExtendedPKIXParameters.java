@@ -1,6 +1,5 @@
 package org.bouncycastle.x509;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import java.security.InvalidAlgorithmParameterException;
 import java.security.cert.CertSelector;
 import java.security.cert.CertStore;
@@ -16,7 +15,7 @@ import java.util.Set;
 import org.bouncycastle.util.Selector;
 import org.bouncycastle.util.Store;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ExtendedPKIXParameters extends PKIXParameters {
     public static final int CHAIN_VALIDITY_MODEL = 1;
     public static final int PKIX_VALIDITY_MODEL = 0;
@@ -136,7 +135,7 @@ public class ExtendedPKIXParameters extends PKIXParameters {
         Iterator it = set.iterator();
         while (it.hasNext()) {
             if (!(it.next() instanceof PKIXAttrCertChecker)) {
-                throw new ClassCastException("All elements of set must be of type " + PKIXAttrCertChecker.class.getName() + InstructionFileId.DOT);
+                throw new ClassCastException("All elements of set must be of type " + PKIXAttrCertChecker.class.getName() + ".");
             }
         }
         this.attrCertCheckers.clear();
@@ -248,7 +247,7 @@ public class ExtendedPKIXParameters extends PKIXParameters {
         Iterator it = set.iterator();
         while (it.hasNext()) {
             if (!(it.next() instanceof TrustAnchor)) {
-                throw new ClassCastException("All elements of set must be of type " + TrustAnchor.class.getName() + InstructionFileId.DOT);
+                throw new ClassCastException("All elements of set must be of type " + TrustAnchor.class.getName() + ".");
             }
         }
         this.trustedACIssuers.clear();

@@ -3,8 +3,9 @@ package org.bouncycastle.pqc.math.linearalgebra;
 import java.lang.reflect.Array;
 import java.security.SecureRandom;
 import java.util.Random;
+import org.apache.commons.codec.language.bm.Rule;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class GF2nONBField extends GF2nField {
     private int mBit;
     private int mLength;
@@ -221,7 +222,7 @@ public class GF2nONBField extends GF2nField {
         GF2Polynomial gF2Polynomial;
         int i = this.mType;
         if (i == 1) {
-            gF2Polynomial = new GF2Polynomial(this.mDegree + 1, "ALL");
+            gF2Polynomial = new GF2Polynomial(this.mDegree + 1, Rule.ALL);
         } else {
             if (i != 2) {
                 return;
@@ -275,6 +276,6 @@ public class GF2nONBField extends GF2nField {
             }
             gF2nPolynomial = (degree << 1) > degree2 ? gF2nPolynomial.quotient(gF2nPolynomialGcd) : new GF2nPolynomial(gF2nPolynomialGcd);
         }
-        return gF2nPolynomial.m2113at(0);
+        return gF2nPolynomial.at(0);
     }
 }

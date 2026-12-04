@@ -1,6 +1,6 @@
 package androidx.media3.exoplayer.upstream.experimental;
 
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.Clock;
 import androidx.media3.common.util.UnstableApi;
@@ -8,11 +8,10 @@ import androidx.media3.common.util.Util;
 import androidx.media3.datasource.DataSpec;
 import androidx.media3.exoplayer.upstream.SlidingPercentile;
 import androidx.media3.exoplayer.upstream.TimeToFirstByteEstimator;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class PercentileTimeToFirstByteEstimator implements TimeToFirstByteEstimator {
     public static final int DEFAULT_MAX_SAMPLES_COUNT = 10;
@@ -32,7 +31,7 @@ public final class PercentileTimeToFirstByteEstimator implements TimeToFirstByte
     }
 
     PercentileTimeToFirstByteEstimator(int i, float f, Clock clock) {
-        Assertions.checkArgument(i > 0 && f > BitmapDescriptorFactory.HUE_RED && f <= 1.0f);
+        Assertions.checkArgument(i > 0 && f > 0.0f && f <= 1.0f);
         this.percentile = f;
         this.clock = clock;
         this.initializedDataSpecs = new FixedSizeLinkedHashMap(10);
@@ -42,7 +41,7 @@ public final class PercentileTimeToFirstByteEstimator implements TimeToFirstByte
 
     @Override // androidx.media3.exoplayer.upstream.TimeToFirstByteEstimator
     public long getTimeToFirstByteEstimateUs() {
-        return !this.isEmpty ? (long) this.slidingPercentile.getPercentile(this.percentile) : C0740C.TIME_UNSET;
+        return !this.isEmpty ? (long) this.slidingPercentile.getPercentile(this.percentile) : C.TIME_UNSET;
     }
 
     @Override // androidx.media3.exoplayer.upstream.TimeToFirstByteEstimator

@@ -5,7 +5,7 @@ import org.junit.rules.TestRule;
 import org.junit.runner.Description;
 import org.junit.runners.model.Statement;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class DisableOnAndroidDebug implements TestRule {
     private final TestRule rule;
 
@@ -13,7 +13,6 @@ public class DisableOnAndroidDebug implements TestRule {
         this.rule = testRule;
     }
 
-    @Override // org.junit.rules.TestRule
     public final Statement apply(Statement statement, Description description) {
         return isDebugging() ? statement : this.rule.apply(statement, description);
     }

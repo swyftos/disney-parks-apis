@@ -1,24 +1,19 @@
 package org.apache.commons.codec.language;
 
-import androidx.exifinterface.media.ExifInterface;
-import androidx.media3.extractor.p007ts.TsExtractor;
-import ch.qos.logback.core.net.SyslogConstants;
-import com.contentsquare.android.api.Currencies;
-import com.facebook.imagepipeline.transcoder.JpegTranscoderUtils;
 import java.util.Locale;
 import org.apache.commons.codec.EncoderException;
 import org.apache.commons.codec.StringEncoder;
-import org.apache.commons.codec.binary.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.bouncycastle.asn1.eac.EACTags;
 import org.bouncycastle.pqc.math.linearalgebra.Matrix;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class DoubleMetaphone implements StringEncoder {
     private int maxCodeLen = 4;
     private static final String[] SILENT_START = {"GN", "KN", "PN", "WR", "PS"};
-    private static final String[] L_R_N_M_B_H_F_V_W_SPACE = {"L", "R", "N", "M", "B", "H", "F", ExifInterface.GPS_MEASUREMENT_INTERRUPTED, ExifInterface.LONGITUDE_WEST, " "};
+    private static final String[] L_R_N_M_B_H_F_V_W_SPACE = {"L", "R", "N", "M", "B", "H", "F", "V", "W", StringUtils.SPACE};
     private static final String[] ES_EP_EB_EL_EY_IB_IL_IN_IE_EI_ER = {"ES", "EP", "EB", "EL", "EY", "IB", "IL", "IN", "IE", "EI", "ER"};
-    private static final String[] L_T_K_S_N_M_B_Z = {"L", ExifInterface.GPS_DIRECTION_TRUE, "K", ExifInterface.LATITUDE_SOUTH, "N", "M", "B", "Z"};
+    private static final String[] L_T_K_S_N_M_B_Z = {"L", "T", "K", "S", "N", "M", "B", "Z"};
 
     public String doubleMetaphone(String str) {
         return doubleMetaphone(str, false);
@@ -66,8 +61,8 @@ public class DoubleMetaphone implements StringEncoder {
                     case EACTags.DISPLAY_IMAGE /* 69 */:
                     case 'I':
                     case 'O':
-                    case JpegTranscoderUtils.DEFAULT_JPEG_QUALITY /* 85 */:
-                    case TsExtractor.TS_STREAM_TYPE_DVBSUBS /* 89 */:
+                    case 'U':
+                    case 'Y':
                         IsSilentStart = handleAEIOUY(doubleMetaphoneResult, IsSilentStart);
                         break;
                     case EACTags.ADDRESS /* 66 */:
@@ -75,10 +70,10 @@ public class DoubleMetaphone implements StringEncoder {
                         i = IsSilentStart + 1;
                         IsSilentStart = charAt(CleanInput, i) != 'B' ? i : IsSilentStart + 2;
                         break;
-                    case 'C':
+                    case EACTags.CARDHOLDER_HANDWRITTEN_SIGNATURE /* 67 */:
                         IsSilentStart = handleC(CleanInput, doubleMetaphoneResult, IsSilentStart);
                         break;
-                    case 'D':
+                    case EACTags.APPLICATION_IMAGE /* 68 */:
                         IsSilentStart = handleD(CleanInput, doubleMetaphoneResult, IsSilentStart);
                         break;
                     case 'F':
@@ -87,7 +82,7 @@ public class DoubleMetaphone implements StringEncoder {
                         if (charAt(CleanInput, i) != 'F') {
                         }
                         break;
-                    case 'G':
+                    case EACTags.MESSAGE_REFERENCE /* 71 */:
                         IsSilentStart = handleG(CleanInput, doubleMetaphoneResult, IsSilentStart, zIsSlavoGermanic);
                         break;
                     case 'H':
@@ -116,7 +111,7 @@ public class DoubleMetaphone implements StringEncoder {
                         if (charAt(CleanInput, i) != 'N') {
                         }
                         break;
-                    case 'P':
+                    case EACTags.UNIFORM_RESOURCE_LOCATOR /* 80 */:
                         IsSilentStart = handleP(CleanInput, doubleMetaphoneResult, IsSilentStart);
                         break;
                     case EACTags.ANSWER_TO_RESET /* 81 */:
@@ -131,7 +126,7 @@ public class DoubleMetaphone implements StringEncoder {
                     case 'S':
                         IsSilentStart = handleS(CleanInput, doubleMetaphoneResult, IsSilentStart, zIsSlavoGermanic);
                         break;
-                    case Currencies.BZD /* 84 */:
+                    case 'T':
                         IsSilentStart = handleT(CleanInput, doubleMetaphoneResult, IsSilentStart);
                         break;
                     case 'V':
@@ -143,7 +138,7 @@ public class DoubleMetaphone implements StringEncoder {
                     case 'W':
                         IsSilentStart = handleW(CleanInput, doubleMetaphoneResult, IsSilentStart);
                         break;
-                    case SyslogConstants.LOG_FTP /* 88 */:
+                    case 'X':
                         IsSilentStart = handleX(CleanInput, doubleMetaphoneResult, IsSilentStart);
                         break;
                     case 'Z':
@@ -178,7 +173,7 @@ public class DoubleMetaphone implements StringEncoder {
     }
 
     public boolean isDoubleMetaphoneEqual(String str, String str2, boolean z) {
-        return StringUtils.equals(doubleMetaphone(str, z), doubleMetaphone(str2, z));
+        return org.apache.commons.codec.binary.StringUtils.equals(doubleMetaphone(str, z), doubleMetaphone(str2, z));
     }
 
     public int getMaxCodeLen() {
@@ -240,7 +235,7 @@ public class DoubleMetaphone implements StringEncoder {
 
     private int handleCC(String str, DoubleMetaphoneResult doubleMetaphoneResult, int i) {
         int i2 = i + 2;
-        if (contains(str, i2, 1, "I", ExifInterface.LONGITUDE_EAST, "H") && !contains(str, i2, 2, "HU")) {
+        if (contains(str, i2, 1, "I", "E", "H") && !contains(str, i2, 2, "HU")) {
             if ((i == 1 && charAt(str, i - 1) == 'A') || contains(str, i - 1, 5, "UCCEE", "UCCES")) {
                 doubleMetaphoneResult.append("KS");
             } else {
@@ -276,7 +271,7 @@ public class DoubleMetaphone implements StringEncoder {
     private int handleD(String str, DoubleMetaphoneResult doubleMetaphoneResult, int i) {
         if (contains(str, i, 2, "DG")) {
             int i2 = i + 2;
-            if (contains(str, i2, 1, "I", ExifInterface.LONGITUDE_EAST, "Y")) {
+            if (contains(str, i2, 1, "I", "E", "Y")) {
                 doubleMetaphoneResult.append('J');
                 return i + 3;
             }
@@ -312,9 +307,9 @@ public class DoubleMetaphone implements StringEncoder {
             doubleMetaphoneResult.append('K', 'J');
         } else if ((contains(str, i2, 2, "ER") || charAt(str, i2) == 'Y') && !contains(str, 0, 6, "DANGER", "RANGER", "MANGER")) {
             int i3 = i - 1;
-            if (!contains(str, i3, 1, ExifInterface.LONGITUDE_EAST, "I") && !contains(str, i3, 3, "RGY", "OGY")) {
+            if (!contains(str, i3, 1, "E", "I") && !contains(str, i3, 3, "RGY", "OGY")) {
                 doubleMetaphoneResult.append('K', 'J');
-            } else if (!contains(str, i2, 1, ExifInterface.LONGITUDE_EAST, "I", "Y") || contains(str, i - 1, 4, "AGGI", "OGGI")) {
+            } else if (!contains(str, i2, 1, "E", "I", "Y") || contains(str, i - 1, 4, "AGGI", "OGGI")) {
                 if (!contains(str, 0, 4, "VAN ", "VON ") || contains(str, 0, 3, "SCH") || contains(str, i2, 2, "ET")) {
                     doubleMetaphoneResult.append('K');
                 } else if (contains(str, i2, 3, "IER")) {
@@ -332,7 +327,7 @@ public class DoubleMetaphone implements StringEncoder {
                 return i2;
             }
         } else {
-            if (!contains(str, i2, 1, ExifInterface.LONGITUDE_EAST, "I", "Y")) {
+            if (!contains(str, i2, 1, "E", "I", "Y")) {
             }
             if (!contains(str, 0, 4, "VAN ", "VON ")) {
                 doubleMetaphoneResult.append('K');
@@ -357,7 +352,7 @@ public class DoubleMetaphone implements StringEncoder {
                 return i2;
             }
             if ((i <= 1 || !contains(str, i - 2, 1, "B", "H", "D")) && ((i <= 2 || !contains(str, i - 3, 1, "B", "H", "D")) && (i <= 3 || !contains(str, i - 4, 1, "B", "H")))) {
-                if (i > 2 && charAt(str, i - 1) == 'U' && contains(str, i - 3, 1, "C", "G", "L", "R", ExifInterface.GPS_DIRECTION_TRUE)) {
+                if (i > 2 && charAt(str, i - 1) == 'U' && contains(str, i - 3, 1, "C", "G", "L", "R", "T")) {
                     doubleMetaphoneResult.append('F');
                 } else if (i > 0 && charAt(str, i - 1) != 'I') {
                     doubleMetaphoneResult.append('K');
@@ -402,7 +397,7 @@ public class DoubleMetaphone implements StringEncoder {
                 }
             } else if (i == str.length() - 1) {
                 doubleMetaphoneResult.append('J', ' ');
-            } else if (!contains(str, i + 1, 1, L_T_K_S_N_M_B_Z) && !contains(str, i2, 1, ExifInterface.LATITUDE_SOUTH, "K", "L")) {
+            } else if (!contains(str, i + 1, 1, L_T_K_S_N_M_B_Z) && !contains(str, i2, 1, "S", "K", "L")) {
                 doubleMetaphoneResult.append('J');
             }
         }
@@ -470,7 +465,7 @@ public class DoubleMetaphone implements StringEncoder {
                         }
                         return i + 3;
                     }
-                    if (i != 0 || !contains(str, i + 1, 1, "M", "N", "L", ExifInterface.LONGITUDE_WEST)) {
+                    if (i != 0 || !contains(str, i + 1, 1, "M", "N", "L", "W")) {
                         int i3 = i + 1;
                         if (contains(str, i3, 1, "Z")) {
                             doubleMetaphoneResult.append('S', 'X');
@@ -487,7 +482,7 @@ public class DoubleMetaphone implements StringEncoder {
                             } else {
                                 doubleMetaphoneResult.append('S');
                             }
-                            if (!contains(str, i3, 1, ExifInterface.LATITUDE_SOUTH, "Z")) {
+                            if (!contains(str, i3, 1, "S", "Z")) {
                                 return i3;
                             }
                         }
@@ -520,7 +515,7 @@ public class DoubleMetaphone implements StringEncoder {
             } else {
                 doubleMetaphoneResult.append('X');
             }
-        } else if (contains(str, i2, 1, "I", ExifInterface.LONGITUDE_EAST, "Y")) {
+        } else if (contains(str, i2, 1, "I", "E", "Y")) {
             doubleMetaphoneResult.append('S');
         } else {
             doubleMetaphoneResult.append("SK");
@@ -544,7 +539,7 @@ public class DoubleMetaphone implements StringEncoder {
         }
         doubleMetaphoneResult.append('T');
         int i3 = i + 1;
-        return contains(str, i3, 1, ExifInterface.GPS_DIRECTION_TRUE, "D") ? i + 2 : i3;
+        return contains(str, i3, 1, "T", "D") ? i + 2 : i3;
     }
 
     private int handleW(String str, DoubleMetaphoneResult doubleMetaphoneResult, int i) {
@@ -591,7 +586,7 @@ public class DoubleMetaphone implements StringEncoder {
             return i + 2;
         }
         if (contains(str, i2, 2, "ZO", "ZI", "ZA") || (z && i > 0 && charAt(str, i - 1) != 'T')) {
-            doubleMetaphoneResult.append(ExifInterface.LATITUDE_SOUTH, "TS");
+            doubleMetaphoneResult.append("S", "TS");
         } else {
             doubleMetaphoneResult.append('S');
         }
@@ -627,8 +622,8 @@ public class DoubleMetaphone implements StringEncoder {
     private boolean conditionCH1(String str, int i) {
         if (!contains(str, 0, 4, "VAN ", "VON ") && !contains(str, 0, 3, "SCH") && !contains(str, i - 2, 6, "ORCHES", "ARCHIT", "ORCHID")) {
             int i2 = i + 2;
-            if (!contains(str, i2, 1, ExifInterface.GPS_DIRECTION_TRUE, ExifInterface.LATITUDE_SOUTH)) {
-                if (!contains(str, i - 1, 1, ExifInterface.GPS_MEASUREMENT_IN_PROGRESS, "O", "U", ExifInterface.LONGITUDE_EAST) && i != 0) {
+            if (!contains(str, i2, 1, "T", "S")) {
+                if (!contains(str, i - 1, 1, "A", "O", "U", "E") && i != 0) {
                     return false;
                 }
                 if (!contains(str, i2, 1, L_R_N_M_B_H_F_V_W_SPACE) && i + 1 != str.length() - 1) {
@@ -643,7 +638,7 @@ public class DoubleMetaphone implements StringEncoder {
         if (i == str.length() - 3 && contains(str, i - 1, 4, "ILLO", "ILLA", "ALLE")) {
             return true;
         }
-        return (contains(str, str.length() - 2, 2, "AS", "OS") || contains(str, str.length() - 1, 1, ExifInterface.GPS_MEASUREMENT_IN_PROGRESS, "O")) && contains(str, i - 1, 4, "ALLE");
+        return (contains(str, str.length() - 2, 2, "AS", "OS") || contains(str, str.length() - 1, 1, "A", "O")) && contains(str, i - 1, 4, "ALLE");
     }
 
     private boolean conditionM0(String str, int i) {

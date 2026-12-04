@@ -2,9 +2,8 @@ package androidx.core.graphics;
 
 import android.graphics.PointF;
 import androidx.core.util.Preconditions;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class PathSegment {
     private final PointF mEnd;
     private final float mEndFraction;
@@ -48,9 +47,9 @@ public final class PathSegment {
     public int hashCode() {
         int iHashCode = this.mStart.hashCode() * 31;
         float f = this.mStartFraction;
-        int iFloatToIntBits = (((iHashCode + (f != BitmapDescriptorFactory.HUE_RED ? Float.floatToIntBits(f) : 0)) * 31) + this.mEnd.hashCode()) * 31;
+        int iFloatToIntBits = (((iHashCode + (f != 0.0f ? Float.floatToIntBits(f) : 0)) * 31) + this.mEnd.hashCode()) * 31;
         float f2 = this.mEndFraction;
-        return iFloatToIntBits + (f2 != BitmapDescriptorFactory.HUE_RED ? Float.floatToIntBits(f2) : 0);
+        return iFloatToIntBits + (f2 != 0.0f ? Float.floatToIntBits(f2) : 0);
     }
 
     public String toString() {

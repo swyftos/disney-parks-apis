@@ -5,15 +5,13 @@ import android.util.SparseArray;
 import android.view.View;
 import androidx.constraintlayout.core.motion.utils.CurveFit;
 import androidx.constraintlayout.core.motion.utils.SplineSet;
-import androidx.constraintlayout.motion.widget.Key;
 import androidx.constraintlayout.motion.widget.MotionLayout;
 import androidx.constraintlayout.widget.ConstraintAttribute;
-import com.google.common.base.Ascii;
 import java.lang.reflect.Array;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public abstract class ViewSpline extends SplineSet {
     public abstract void setProperty(View view, float f);
 
@@ -21,124 +19,40 @@ public abstract class ViewSpline extends SplineSet {
         return new CustomSet(str, sparseArray);
     }
 
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
     public static ViewSpline makeSpline(String str) {
         str.hashCode();
-        byte b = -1;
-        switch (str.hashCode()) {
-            case -1249320806:
-                if (str.equals("rotationX")) {
-                    b = 0;
-                }
-                break;
-            case -1249320805:
-                if (str.equals("rotationY")) {
-                    b = 1;
-                }
-                break;
-            case -1225497657:
-                if (str.equals("translationX")) {
-                    b = 2;
-                }
-                break;
-            case -1225497656:
-                if (str.equals("translationY")) {
-                    b = 3;
-                }
-                break;
-            case -1225497655:
-                if (str.equals("translationZ")) {
-                    b = 4;
-                }
-                break;
-            case -1001078227:
-                if (str.equals("progress")) {
-                    b = 5;
-                }
-                break;
-            case -908189618:
-                if (str.equals("scaleX")) {
-                    b = 6;
-                }
-                break;
-            case -908189617:
-                if (str.equals("scaleY")) {
-                    b = 7;
-                }
-                break;
-            case -797520672:
-                if (str.equals(Key.WAVE_VARIES_BY)) {
-                    b = 8;
-                }
-                break;
-            case -760884510:
-                if (str.equals(Key.PIVOT_X)) {
-                    b = 9;
-                }
-                break;
-            case -760884509:
-                if (str.equals(Key.PIVOT_Y)) {
-                    b = 10;
-                }
-                break;
-            case -40300674:
-                if (str.equals("rotation")) {
-                    b = Ascii.f3535VT;
-                }
-                break;
-            case -4379043:
-                if (str.equals("elevation")) {
-                    b = Ascii.f3524FF;
-                }
-                break;
-            case 37232917:
-                if (str.equals("transitionPathRotate")) {
-                    b = Ascii.f3522CR;
-                }
-                break;
-            case 92909918:
-                if (str.equals("alpha")) {
-                    b = Ascii.f3532SO;
-                }
-                break;
-            case 156108012:
-                if (str.equals("waveOffset")) {
-                    b = Ascii.f3531SI;
-                }
-                break;
-        }
-        switch (b) {
-            case 0:
+        switch (str) {
+            case "rotationX":
                 return new RotationXset();
-            case 1:
+            case "rotationY":
                 return new RotationYset();
-            case 2:
+            case "translationX":
                 return new TranslationXset();
-            case 3:
+            case "translationY":
                 return new TranslationYset();
-            case 4:
+            case "translationZ":
                 return new TranslationZset();
-            case 5:
+            case "progress":
                 return new ProgressSet();
-            case 6:
+            case "scaleX":
                 return new ScaleXset();
-            case 7:
+            case "scaleY":
                 return new ScaleYset();
-            case 8:
+            case "waveVariesBy":
                 return new AlphaSet();
-            case 9:
+            case "transformPivotX":
                 return new PivotXset();
-            case 10:
+            case "transformPivotY":
                 return new PivotYset();
-            case 11:
+            case "rotation":
                 return new RotationSet();
-            case 12:
+            case "elevation":
                 return new ElevationSet();
-            case 13:
+            case "transitionPathRotate":
                 return new PathRotate();
-            case 14:
+            case "alpha":
                 return new AlphaSet();
-            case 15:
+            case "waveOffset":
                 return new AlphaSet();
             default:
                 return null;

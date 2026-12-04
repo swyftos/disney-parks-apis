@@ -7,6 +7,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import com.facebook.react.devsupport.StackTraceHelper;
 import com.google.android.gms.common.annotation.KeepForSdk;
 import com.google.android.gms.common.internal.Objects;
 import com.google.android.gms.common.internal.Preconditions;
@@ -15,7 +16,7 @@ import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "ConnectionResultCreator")
 public final class ConnectionResult extends AbstractSafeParcelable {
     public static final int API_DISABLED = 23;
@@ -191,7 +192,7 @@ public final class ConnectionResult extends AbstractSafeParcelable {
         Objects.ToStringHelper stringHelper = Objects.toStringHelper(this);
         stringHelper.add("statusCode", zza(this.zzb));
         stringHelper.add("resolution", this.zzc);
-        stringHelper.add("message", this.zzd);
+        stringHelper.add(StackTraceHelper.MESSAGE_KEY, this.zzd);
         return stringHelper.toString();
     }
 

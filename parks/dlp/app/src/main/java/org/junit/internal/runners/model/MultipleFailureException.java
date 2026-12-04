@@ -2,7 +2,7 @@ package org.junit.internal.runners.model;
 
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @Deprecated
 public class MultipleFailureException extends org.junit.runners.model.MultipleFailureException {
     private static final long serialVersionUID = 1;

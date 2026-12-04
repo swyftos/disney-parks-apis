@@ -3,7 +3,7 @@ package com.google.maps.android.data.kml;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class KmlUtil {
     public static String substituteProperties(String str, KmlPlacemark kmlPlacemark) {
         StringBuffer stringBuffer = new StringBuffer();

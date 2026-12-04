@@ -16,7 +16,7 @@ import java.util.TimeZone;
 import java.util.concurrent.TimeUnit;
 import org.apache.commons.lang3.LocaleUtils;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class DateUtils {
     public static final long MILLIS_PER_DAY = 86400000;
     public static final long MILLIS_PER_HOUR = 3600000;
@@ -385,7 +385,7 @@ public class DateUtils {
         }
         int i5 = calendar.get(12);
         if (!z2 && (modifyType2 == modifyType || i5 < 30)) {
-            time2 -= ((long) i5) * 60000;
+            time2 -= ((long) i5) * MILLIS_PER_MINUTE;
         }
         if (time.getTime() != time2) {
             time.setTime(time2);

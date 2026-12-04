@@ -1,6 +1,5 @@
 package org.bouncycastle.jce.provider;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import java.security.InvalidAlgorithmParameterException;
 import java.security.cert.CertPath;
 import java.security.cert.CertPathBuilderException;
@@ -30,7 +29,7 @@ import org.bouncycastle.x509.ExtendedPKIXParameters;
 import org.bouncycastle.x509.X509AttributeCertStoreSelector;
 import org.bouncycastle.x509.X509AttributeCertificate;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class PKIXAttrCertPathBuilderSpi extends CertPathBuilderSpi {
     private Exception certPathException;
 
@@ -45,8 +44,8 @@ public class PKIXAttrCertPathBuilderSpi extends CertPathBuilderSpi {
         }
         list.add(x509Certificate);
         try {
-            CertificateFactory certificateFactory = CertificateFactory.getInstance("X.509", "BC");
-            CertPathValidator certPathValidator = CertPathValidator.getInstance("RFC3281", "BC");
+            CertificateFactory certificateFactory = CertificateFactory.getInstance("X.509", BouncyCastleProvider.PROVIDER_NAME);
+            CertPathValidator certPathValidator = CertPathValidator.getInstance("RFC3281", BouncyCastleProvider.PROVIDER_NAME);
             try {
                 PKIXExtendedParameters baseParameters = pKIXExtendedBuilderParameters.getBaseParameters();
                 if (CertPathValidatorUtilities.isIssuerTrustAnchor(x509Certificate, baseParameters.getTrustAnchors(), baseParameters.getSigProvider())) {
@@ -121,7 +120,7 @@ public class PKIXAttrCertPathBuilderSpi extends CertPathBuilderSpi {
         PKIXExtendedBuilderParameters pKIXExtendedBuilderParametersBuild;
         boolean z = certPathParameters instanceof PKIXBuilderParameters;
         if (!z && !(certPathParameters instanceof ExtendedPKIXBuilderParameters) && !(certPathParameters instanceof PKIXExtendedBuilderParameters)) {
-            throw new InvalidAlgorithmParameterException("Parameters must be an instance of " + PKIXBuilderParameters.class.getName() + " or " + PKIXExtendedBuilderParameters.class.getName() + InstructionFileId.DOT);
+            throw new InvalidAlgorithmParameterException("Parameters must be an instance of " + PKIXBuilderParameters.class.getName() + " or " + PKIXExtendedBuilderParameters.class.getName() + ".");
         }
         new ArrayList();
         if (z) {

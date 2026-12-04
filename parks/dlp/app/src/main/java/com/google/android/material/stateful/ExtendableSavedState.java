@@ -7,7 +7,7 @@ import androidx.annotation.NonNull;
 import androidx.collection.SimpleArrayMap;
 import androidx.customview.view.AbsSavedState;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ExtendableSavedState extends AbsSavedState {
     public static final Parcelable.Creator<ExtendableSavedState> CREATOR = new Parcelable.ClassLoaderCreator() { // from class: com.google.android.material.stateful.ExtendableSavedState.1
         @Override // android.os.Parcelable.ClassLoaderCreator
@@ -15,6 +15,7 @@ public class ExtendableSavedState extends AbsSavedState {
             return new ExtendableSavedState(parcel, classLoader);
         }
 
+        /* JADX WARN: Multi-variable type inference failed */
         @Override // android.os.Parcelable.Creator
         public ExtendableSavedState createFromParcel(Parcel parcel) {
             return new ExtendableSavedState(parcel, null);
@@ -47,16 +48,15 @@ public class ExtendableSavedState extends AbsSavedState {
         }
     }
 
-    @Override // androidx.customview.view.AbsSavedState, android.os.Parcelable
     public void writeToParcel(@NonNull Parcel parcel, int i) {
         super.writeToParcel(parcel, i);
-        int size = this.extendableStates.getSize();
+        int size = this.extendableStates.size();
         parcel.writeInt(size);
         String[] strArr = new String[size];
         Bundle[] bundleArr = new Bundle[size];
         for (int i2 = 0; i2 < size; i2++) {
-            strArr[i2] = this.extendableStates.keyAt(i2);
-            bundleArr[i2] = this.extendableStates.valueAt(i2);
+            strArr[i2] = (String) this.extendableStates.keyAt(i2);
+            bundleArr[i2] = (Bundle) this.extendableStates.valueAt(i2);
         }
         parcel.writeStringArray(strArr);
         parcel.writeTypedArray(bundleArr, 0);

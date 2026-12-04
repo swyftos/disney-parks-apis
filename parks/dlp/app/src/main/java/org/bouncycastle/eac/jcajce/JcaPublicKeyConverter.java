@@ -20,15 +20,15 @@ import org.bouncycastle.asn1.eac.ECDSAPublicKey;
 import org.bouncycastle.asn1.eac.PublicKeyDataObject;
 import org.bouncycastle.asn1.eac.RSAPublicKey;
 import org.bouncycastle.eac.EACException;
+import org.bouncycastle.math.ec.ECAlgorithms;
+import org.bouncycastle.math.ec.ECCurve;
+import org.bouncycastle.math.ec.ECPoint;
 import org.bouncycastle.math.field.FiniteField;
 import org.bouncycastle.math.field.Polynomial;
 import org.bouncycastle.math.field.PolynomialExtensionField;
-import org.bouncycastle.math.p183ec.ECAlgorithms;
-import org.bouncycastle.math.p183ec.ECCurve;
-import org.bouncycastle.math.p183ec.ECPoint;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class JcaPublicKeyConverter {
     private EACHelper helper = new DefaultEACHelper();
 
@@ -38,10 +38,10 @@ public class JcaPublicKeyConverter {
 
     private static ECCurve convertCurve(EllipticCurve ellipticCurve, BigInteger bigInteger, int i) {
         ECField field = ellipticCurve.getField();
-        BigInteger a2 = ellipticCurve.getA();
+        BigInteger a = ellipticCurve.getA();
         BigInteger b = ellipticCurve.getB();
         if (field instanceof ECFieldFp) {
-            return new ECCurve.C7835Fp(((ECFieldFp) field).getP(), a2, b, bigInteger, BigInteger.valueOf(i));
+            return new ECCurve.Fp(((ECFieldFp) field).getP(), a, b, bigInteger, BigInteger.valueOf(i));
         }
         throw new IllegalStateException("not implemented yet!!!");
     }
@@ -73,21 +73,21 @@ public class JcaPublicKeyConverter {
         if (!eCDSAPublicKey.hasParameters()) {
             throw new IllegalArgumentException("Public key does not contains EC Params");
         }
-        ECCurve.C7835Fp c7835Fp = new ECCurve.C7835Fp(eCDSAPublicKey.getPrimeModulusP(), eCDSAPublicKey.getFirstCoefA(), eCDSAPublicKey.getSecondCoefB(), eCDSAPublicKey.getOrderOfBasePointR(), eCDSAPublicKey.getCofactorF());
-        ECPoint eCPointDecodePoint = c7835Fp.decodePoint(eCDSAPublicKey.getBasePointG());
-        return new ECParameterSpec(convertCurve(c7835Fp), new java.security.spec.ECPoint(eCPointDecodePoint.getAffineXCoord().toBigInteger(), eCPointDecodePoint.getAffineYCoord().toBigInteger()), eCDSAPublicKey.getOrderOfBasePointR(), eCDSAPublicKey.getCofactorF().intValue());
+        ECCurve.Fp fp = new ECCurve.Fp(eCDSAPublicKey.getPrimeModulusP(), eCDSAPublicKey.getFirstCoefA(), eCDSAPublicKey.getSecondCoefB(), eCDSAPublicKey.getOrderOfBasePointR(), eCDSAPublicKey.getCofactorF());
+        ECPoint eCPointDecodePoint = fp.decodePoint(eCDSAPublicKey.getBasePointG());
+        return new ECParameterSpec(convertCurve(fp), new java.security.spec.ECPoint(eCPointDecodePoint.getAffineXCoord().toBigInteger(), eCPointDecodePoint.getAffineYCoord().toBigInteger()), eCDSAPublicKey.getOrderOfBasePointR(), eCDSAPublicKey.getCofactorF().intValue());
     }
 
     private java.security.spec.ECPoint getPublicPoint(ECDSAPublicKey eCDSAPublicKey) {
         if (!eCDSAPublicKey.hasParameters()) {
             throw new IllegalArgumentException("Public key does not contains EC Params");
         }
-        ECPoint.C7838Fp c7838Fp = (ECPoint.C7838Fp) new ECCurve.C7835Fp(eCDSAPublicKey.getPrimeModulusP(), eCDSAPublicKey.getFirstCoefA(), eCDSAPublicKey.getSecondCoefB(), eCDSAPublicKey.getOrderOfBasePointR(), eCDSAPublicKey.getCofactorF()).decodePoint(eCDSAPublicKey.getPublicPointY());
-        return new java.security.spec.ECPoint(c7838Fp.getAffineXCoord().toBigInteger(), c7838Fp.getAffineYCoord().toBigInteger());
+        ECPoint.Fp fp = (ECPoint.Fp) new ECCurve.Fp(eCDSAPublicKey.getPrimeModulusP(), eCDSAPublicKey.getFirstCoefA(), eCDSAPublicKey.getSecondCoefB(), eCDSAPublicKey.getOrderOfBasePointR(), eCDSAPublicKey.getCofactorF()).decodePoint(eCDSAPublicKey.getPublicPointY());
+        return new java.security.spec.ECPoint(fp.getAffineXCoord().toBigInteger(), fp.getAffineYCoord().toBigInteger());
     }
 
     public PublicKey getKey(PublicKeyDataObject publicKeyDataObject) throws EACException, InvalidKeySpecException {
-        if (publicKeyDataObject.getUsage().m1988on(EACObjectIdentifiers.id_TA_ECDSA)) {
+        if (publicKeyDataObject.getUsage().on(EACObjectIdentifiers.id_TA_ECDSA)) {
             return getECPublicKeyPublicKey((ECDSAPublicKey) publicKeyDataObject);
         }
         RSAPublicKey rSAPublicKey = (RSAPublicKey) publicKeyDataObject;

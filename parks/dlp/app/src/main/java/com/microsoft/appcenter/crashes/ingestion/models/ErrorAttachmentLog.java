@@ -6,12 +6,11 @@ import com.microsoft.appcenter.ingestion.models.json.JSONUtils;
 import java.nio.charset.Charset;
 import java.util.Arrays;
 import java.util.UUID;
-import org.bouncycastle.cms.CMSAttributeTableGenerator;
 import org.json.JSONException;
 import org.json.JSONObject;
 import org.json.JSONStringer;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ErrorAttachmentLog extends AbstractLog {
     static final Charset CHARSET = Charset.forName("UTF-8");
     public static final String CONTENT_TYPE_TEXT_PLAIN = "text/plain";
@@ -20,12 +19,10 @@ public class ErrorAttachmentLog extends AbstractLog {
     private byte[] data;
     private UUID errorId;
     private String fileName;
-
-    /* JADX INFO: renamed from: id */
-    private UUID f3660id;
+    private UUID id;
 
     public static ErrorAttachmentLog attachmentWithText(String str, String str2) {
-        return attachmentWithBinary(str.getBytes(CHARSET), str2, "text/plain");
+        return attachmentWithBinary(str.getBytes(CHARSET), str2, CONTENT_TYPE_TEXT_PLAIN);
     }
 
     public static ErrorAttachmentLog attachmentWithBinary(byte[] bArr, String str, String str2) {
@@ -42,11 +39,11 @@ public class ErrorAttachmentLog extends AbstractLog {
     }
 
     public UUID getId() {
-        return this.f3660id;
+        return this.id;
     }
 
     public void setId(UUID uuid) {
-        this.f3660id = uuid;
+        this.id = uuid;
     }
 
     public UUID getErrorId() {
@@ -90,7 +87,7 @@ public class ErrorAttachmentLog extends AbstractLog {
         super.read(jSONObject);
         setId(UUID.fromString(jSONObject.getString("id")));
         setErrorId(UUID.fromString(jSONObject.getString("errorId")));
-        setContentType(jSONObject.getString(CMSAttributeTableGenerator.CONTENT_TYPE));
+        setContentType(jSONObject.getString("contentType"));
         setFileName(jSONObject.optString("fileName", null));
         try {
             setData(Base64.decode(jSONObject.getString("data"), 0));
@@ -104,7 +101,7 @@ public class ErrorAttachmentLog extends AbstractLog {
         super.write(jSONStringer);
         JSONUtils.write(jSONStringer, "id", getId());
         JSONUtils.write(jSONStringer, "errorId", getErrorId());
-        JSONUtils.write(jSONStringer, CMSAttributeTableGenerator.CONTENT_TYPE, getContentType());
+        JSONUtils.write(jSONStringer, "contentType", getContentType());
         JSONUtils.write(jSONStringer, "fileName", getFileName());
         JSONUtils.write(jSONStringer, "data", Base64.encodeToString(getData(), 2));
     }
@@ -118,8 +115,8 @@ public class ErrorAttachmentLog extends AbstractLog {
             return false;
         }
         ErrorAttachmentLog errorAttachmentLog = (ErrorAttachmentLog) obj;
-        UUID uuid = this.f3660id;
-        if (uuid == null ? errorAttachmentLog.f3660id != null : !uuid.equals(errorAttachmentLog.f3660id)) {
+        UUID uuid = this.id;
+        if (uuid == null ? errorAttachmentLog.id != null : !uuid.equals(errorAttachmentLog.id)) {
             return false;
         }
         UUID uuid2 = this.errorId;
@@ -140,7 +137,7 @@ public class ErrorAttachmentLog extends AbstractLog {
     @Override // com.microsoft.appcenter.ingestion.models.AbstractLog
     public int hashCode() {
         int iHashCode = super.hashCode() * 31;
-        UUID uuid = this.f3660id;
+        UUID uuid = this.id;
         int iHashCode2 = (iHashCode + (uuid != null ? uuid.hashCode() : 0)) * 31;
         UUID uuid2 = this.errorId;
         int iHashCode3 = (iHashCode2 + (uuid2 != null ? uuid2.hashCode() : 0)) * 31;

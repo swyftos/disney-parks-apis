@@ -12,11 +12,9 @@ import org.bouncycastle.asn1.DERTaggedObject;
 import org.bouncycastle.asn1.x509.Extensions;
 import org.bouncycastle.asn1.x509.X509Extensions;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ResponseData extends ASN1Object {
-
-    /* JADX INFO: renamed from: V1 */
-    private static final ASN1Integer f4020V1 = new ASN1Integer(0);
+    private static final ASN1Integer V1 = new ASN1Integer(0);
     private ASN1GeneralizedTime producedAt;
     private ResponderID responderID;
     private Extensions responseExtensions;
@@ -39,7 +37,7 @@ public class ResponseData extends ASN1Object {
             this.version = ASN1Integer.getInstance((ASN1TaggedObject) aSN1Sequence.getObjectAt(0), true);
             i = 1;
         } else {
-            this.version = f4020V1;
+            this.version = V1;
         }
         this.responderID = ResponderID.getInstance(aSN1Sequence.getObjectAt(i));
         int i2 = i + 2;
@@ -52,11 +50,11 @@ public class ResponseData extends ASN1Object {
     }
 
     public ResponseData(ResponderID responderID, ASN1GeneralizedTime aSN1GeneralizedTime, ASN1Sequence aSN1Sequence, Extensions extensions) {
-        this(f4020V1, responderID, aSN1GeneralizedTime, aSN1Sequence, extensions);
+        this(V1, responderID, aSN1GeneralizedTime, aSN1Sequence, extensions);
     }
 
     public ResponseData(ResponderID responderID, ASN1GeneralizedTime aSN1GeneralizedTime, ASN1Sequence aSN1Sequence, X509Extensions x509Extensions) {
-        this(f4020V1, responderID, ASN1GeneralizedTime.getInstance(aSN1GeneralizedTime), aSN1Sequence, Extensions.getInstance(x509Extensions));
+        this(V1, responderID, ASN1GeneralizedTime.getInstance(aSN1GeneralizedTime), aSN1Sequence, Extensions.getInstance(x509Extensions));
     }
 
     public static ResponseData getInstance(Object obj) {
@@ -96,7 +94,7 @@ public class ResponseData extends ASN1Object {
     @Override // org.bouncycastle.asn1.ASN1Object, org.bouncycastle.asn1.ASN1Encodable
     public ASN1Primitive toASN1Primitive() {
         ASN1EncodableVector aSN1EncodableVector = new ASN1EncodableVector(5);
-        if (this.versionPresent || !this.version.equals((ASN1Primitive) f4020V1)) {
+        if (this.versionPresent || !this.version.equals((ASN1Primitive) V1)) {
             aSN1EncodableVector.add(new DERTaggedObject(true, 0, this.version));
         }
         aSN1EncodableVector.add(this.responderID);

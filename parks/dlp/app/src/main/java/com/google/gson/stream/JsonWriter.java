@@ -3,6 +3,9 @@ package com.google.gson.stream;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import com.google.gson.FormattingStyle;
 import com.google.gson.Strictness;
+import com.google.maps.android.BuildConfig;
+import com.google.mlkit.vision.barcode.common.Barcode;
+import com.microsoft.appcenter.Constants;
 import java.io.Closeable;
 import java.io.Flushable;
 import java.io.IOException;
@@ -14,9 +17,8 @@ import java.util.Objects;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.regex.Pattern;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class JsonWriter implements Closeable, Flushable {
     private static final String[] HTML_SAFE_REPLACEMENT_CHARS;
     private String deferredName;
@@ -31,7 +33,7 @@ public class JsonWriter implements Closeable, Flushable {
     private Strictness strictness;
     private boolean usesEmptyNewlineAndIndent;
     private static final Pattern VALID_JSON_NUMBER_PATTERN = Pattern.compile("-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?(?:[eE][-+]?[0-9]+)?");
-    private static final String[] REPLACEMENT_CHARS = new String[128];
+    private static final String[] REPLACEMENT_CHARS = new String[Barcode.FORMAT_ITF];
 
     static {
         for (int i = 0; i <= 31; i++) {
@@ -81,7 +83,7 @@ public class JsonWriter implements Closeable, Flushable {
                 this.formattedComma = ", ";
             }
         } else {
-            this.formattedColon = ":";
+            this.formattedColon = Constants.COMMON_SCHEMA_PREFIX_SEPARATOR;
         }
         this.usesEmptyNewlineAndIndent = this.formattingStyle.getNewline().isEmpty() && this.formattingStyle.getIndent().isEmpty();
     }
@@ -127,12 +129,12 @@ public class JsonWriter implements Closeable, Flushable {
     @CanIgnoreReturnValue
     public JsonWriter beginArray() throws IOException {
         writeDeferredName();
-        return openScope(1, AbstractJsonLexerKt.BEGIN_LIST);
+        return openScope(1, '[');
     }
 
     @CanIgnoreReturnValue
     public JsonWriter endArray() throws IOException {
-        return closeScope(1, 2, AbstractJsonLexerKt.END_LIST);
+        return closeScope(1, 2, ']');
     }
 
     @CanIgnoreReturnValue
@@ -308,7 +310,7 @@ public class JsonWriter implements Closeable, Flushable {
             }
         }
         beforeValue();
-        this.out.write("null");
+        this.out.write(BuildConfig.TRAVIS);
         return this;
     }
 

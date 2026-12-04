@@ -8,9 +8,8 @@ import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.LinearSmoothScroller;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.SnapHelper;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class CarouselSnapHelper extends SnapHelper {
     private final boolean disableFling;
     private RecyclerView recyclerView;
@@ -23,13 +22,11 @@ public class CarouselSnapHelper extends SnapHelper {
         this.disableFling = z;
     }
 
-    @Override // androidx.recyclerview.widget.SnapHelper
     public void attachToRecyclerView(@Nullable RecyclerView recyclerView) {
         super.attachToRecyclerView(recyclerView);
         this.recyclerView = recyclerView;
     }
 
-    @Override // androidx.recyclerview.widget.SnapHelper
     @Nullable
     public int[] calculateDistanceToFinalSnap(@NonNull RecyclerView.LayoutManager layoutManager, @NonNull View view) {
         return calculateDistanceToSnap(layoutManager, view, false);
@@ -54,7 +51,6 @@ public class CarouselSnapHelper extends SnapHelper {
         return carouselLayoutManager.getOffsetToScrollToPositionForSnap(carouselLayoutManager.getPosition(view), z);
     }
 
-    @Override // androidx.recyclerview.widget.SnapHelper
     @Nullable
     public View findSnapView(RecyclerView.LayoutManager layoutManager) {
         return findViewNearestFirstKeyline(layoutManager);
@@ -78,7 +74,6 @@ public class CarouselSnapHelper extends SnapHelper {
         return view;
     }
 
-    @Override // androidx.recyclerview.widget.SnapHelper
     public int findTargetSnapPosition(RecyclerView.LayoutManager layoutManager, int i, int i2) {
         int itemCount;
         if (!this.disableFling || (itemCount = layoutManager.getItemCount()) == 0) {
@@ -130,22 +125,19 @@ public class CarouselSnapHelper extends SnapHelper {
         return i2 > 0;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private boolean isReverseLayout(RecyclerView.LayoutManager layoutManager) {
         PointF pointFComputeScrollVectorForPosition;
         int itemCount = layoutManager.getItemCount();
         if (!(layoutManager instanceof RecyclerView.SmoothScroller.ScrollVectorProvider) || (pointFComputeScrollVectorForPosition = ((RecyclerView.SmoothScroller.ScrollVectorProvider) layoutManager).computeScrollVectorForPosition(itemCount - 1)) == null) {
             return false;
         }
-        return pointFComputeScrollVectorForPosition.x < BitmapDescriptorFactory.HUE_RED || pointFComputeScrollVectorForPosition.y < BitmapDescriptorFactory.HUE_RED;
+        return pointFComputeScrollVectorForPosition.x < 0.0f || pointFComputeScrollVectorForPosition.y < 0.0f;
     }
 
-    @Override // androidx.recyclerview.widget.SnapHelper
     @Nullable
     protected RecyclerView.SmoothScroller createScroller(@NonNull final RecyclerView.LayoutManager layoutManager) {
         if (layoutManager instanceof RecyclerView.SmoothScroller.ScrollVectorProvider) {
             return new LinearSmoothScroller(this.recyclerView.getContext()) { // from class: com.google.android.material.carousel.CarouselSnapHelper.1
-                @Override // androidx.recyclerview.widget.LinearSmoothScroller, androidx.recyclerview.widget.RecyclerView.SmoothScroller
                 protected void onTargetFound(View view, RecyclerView.State state, RecyclerView.SmoothScroller.Action action) {
                     if (CarouselSnapHelper.this.recyclerView != null) {
                         CarouselSnapHelper carouselSnapHelper = CarouselSnapHelper.this;
@@ -154,12 +146,11 @@ public class CarouselSnapHelper extends SnapHelper {
                         int i2 = iArrCalculateDistanceToSnap[1];
                         int iCalculateTimeForDeceleration = calculateTimeForDeceleration(Math.max(Math.abs(i), Math.abs(i2)));
                         if (iCalculateTimeForDeceleration > 0) {
-                            action.update(i, i2, iCalculateTimeForDeceleration, this.mDecelerateInterpolator);
+                            action.update(i, i2, iCalculateTimeForDeceleration, ((LinearSmoothScroller) this).mDecelerateInterpolator);
                         }
                     }
                 }
 
-                @Override // androidx.recyclerview.widget.LinearSmoothScroller
                 protected float calculateSpeedPerPixel(DisplayMetrics displayMetrics) {
                     float f;
                     float f2;

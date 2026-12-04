@@ -1,22 +1,23 @@
 package com.fasterxml.jackson.core.json.async;
 
-import androidx.media3.exoplayer.analytics.AnalyticsListener;
+import com.facebook.react.devsupport.StackTraceHelper;
 import com.fasterxml.jackson.core.JsonParseException;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.core.JsonToken;
 import com.fasterxml.jackson.core.async.ByteArrayFeeder;
+import com.fasterxml.jackson.core.base.GeneratorBase;
 import com.fasterxml.jackson.core.base.ParserBase;
 import com.fasterxml.jackson.core.base.ParserMinimalBase;
-import com.fasterxml.jackson.core.p028io.CharTypes;
-import com.fasterxml.jackson.core.p028io.IOContext;
+import com.fasterxml.jackson.core.io.CharTypes;
+import com.fasterxml.jackson.core.io.IOContext;
 import com.fasterxml.jackson.core.sym.ByteQuadsCanonicalizer;
 import com.fasterxml.jackson.core.util.TextBuffer;
 import com.fasterxml.jackson.core.util.VersionUtil;
+import com.fasterxml.jackson.dataformat.cbor.CBORConstants;
 import java.io.IOException;
 import java.io.OutputStream;
-import org.bouncycastle.asn1.eac.EACTags;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements ByteArrayFeeder {
     protected byte[] _inputBuffer;
     protected int _origBufferLen;
@@ -112,7 +113,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
         this._binaryValue = null;
         byte[] bArr = this._inputBuffer;
         this._inputPtr = i + 1;
-        int i2 = bArr[i] & 255;
+        int i2 = bArr[i] & CBORConstants.BYTE_BREAK;
         switch (this._majorState) {
             case 0:
                 return _startDocument(i2);
@@ -143,13 +144,13 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
             byte[] bArr = this._inputBuffer;
             int i2 = this._inputPtr;
             this._inputPtr = i2 + 1;
-            return _startFieldName(bArr[i2] & 255);
+            return _startFieldName(bArr[i2] & CBORConstants.BYTE_BREAK);
         }
         if (i == 5) {
             byte[] bArr2 = this._inputBuffer;
             int i3 = this._inputPtr;
             this._inputPtr = i3 + 1;
-            return _startFieldNameAfterComma(bArr2[i3] & 255);
+            return _startFieldNameAfterComma(bArr2[i3] & CBORConstants.BYTE_BREAK);
         }
         switch (i) {
             case 7:
@@ -166,22 +167,22 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
                         byte[] bArr3 = this._inputBuffer;
                         int i4 = this._inputPtr;
                         this._inputPtr = i4 + 1;
-                        return _startValue(bArr3[i4] & 255);
+                        return _startValue(bArr3[i4] & CBORConstants.BYTE_BREAK);
                     case 13:
                         byte[] bArr4 = this._inputBuffer;
                         int i5 = this._inputPtr;
                         this._inputPtr = i5 + 1;
-                        return _startValueExpectComma(bArr4[i5] & 255);
+                        return _startValueExpectComma(bArr4[i5] & CBORConstants.BYTE_BREAK);
                     case 14:
                         byte[] bArr5 = this._inputBuffer;
                         int i6 = this._inputPtr;
                         this._inputPtr = i6 + 1;
-                        return _startValueExpectColon(bArr5[i6] & 255);
+                        return _startValueExpectColon(bArr5[i6] & CBORConstants.BYTE_BREAK);
                     case 15:
                         byte[] bArr6 = this._inputBuffer;
                         int i7 = this._inputPtr;
                         this._inputPtr = i7 + 1;
-                        return _startValueAfterComma(bArr6[i7] & 255);
+                        return _startValueAfterComma(bArr6[i7] & CBORConstants.BYTE_BREAK);
                     case 16:
                         return _finishKeywordToken("null", this._pending32, JsonToken.VALUE_NULL);
                     case 17:
@@ -196,7 +197,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
                                 byte[] bArr7 = this._inputBuffer;
                                 int i8 = this._inputPtr;
                                 this._inputPtr = i8 + 1;
-                                return _finishNumberMinus(bArr7[i8] & 255);
+                                return _finishNumberMinus(bArr7[i8] & CBORConstants.BYTE_BREAK);
                             case 24:
                                 return _finishNumberLeadingZeroes();
                             case 25:
@@ -207,16 +208,16 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
                                 switch (i) {
                                     case 30:
                                         return _finishFloatFraction();
-                                    case 31:
+                                    case CBORConstants.SUFFIX_INDEFINITE /* 31 */:
                                         byte[] bArr8 = this._inputBuffer;
                                         int i9 = this._inputPtr;
                                         this._inputPtr = i9 + 1;
-                                        return _finishFloatExponent(true, bArr8[i9] & 255);
+                                        return _finishFloatExponent(true, bArr8[i9] & CBORConstants.BYTE_BREAK);
                                     case 32:
                                         byte[] bArr9 = this._inputBuffer;
                                         int i10 = this._inputPtr;
                                         this._inputPtr = i10 + 1;
-                                        return _finishFloatExponent(false, bArr9[i10] & 255);
+                                        return _finishFloatExponent(false, bArr9[i10] & CBORConstants.BYTE_BREAK);
                                     default:
                                         switch (i) {
                                             case 40:
@@ -278,9 +279,9 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
                                                         return _startSlashComment(this._pending32);
                                                     case 52:
                                                         return _finishCComment(this._pending32, true);
-                                                    case EACTags.SEX /* 53 */:
+                                                    case 53:
                                                         return _finishCComment(this._pending32, false);
-                                                    case EACTags.CURRENCY_EXPONENT /* 54 */:
+                                                    case 54:
                                                         return _finishCppComment(this._pending32);
                                                     case 55:
                                                         return _finishHashComment(this._pending32);
@@ -332,7 +333,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
                                 case 30:
                                     this._expLength = 0;
                                     return _valueComplete(JsonToken.VALUE_NUMBER_FLOAT);
-                                case 31:
+                                case CBORConstants.SUFFIX_INDEFINITE /* 31 */:
                                     _reportInvalidEOF(": was expecting fraction after exponent marker", JsonToken.VALUE_NUMBER_FLOAT);
                                     _reportInvalidEOF(": was expecting closing '*/' for comment", JsonToken.NOT_AVAILABLE);
                                     return _eofAsNextToken();
@@ -341,10 +342,10 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
                                 default:
                                     switch (i) {
                                         case 52:
-                                        case EACTags.SEX /* 53 */:
+                                        case 53:
                                             _reportInvalidEOF(": was expecting closing '*/' for comment", JsonToken.NOT_AVAILABLE);
                                             break;
-                                        case EACTags.CURRENCY_EXPONENT /* 54 */:
+                                        case 54:
                                         case 55:
                                             break;
                                         default:
@@ -389,7 +390,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
             }
             byte[] bArr = this._inputBuffer;
             this._inputPtr = i3 + 1;
-            i2 = bArr[i3] & 255;
+            i2 = bArr[i3] & CBORConstants.BYTE_BREAK;
         }
         return _startValue(i2);
     }
@@ -400,7 +401,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
             if (i2 < this._inputEnd) {
                 byte[] bArr = this._inputBuffer;
                 this._inputPtr = i2 + 1;
-                int i3 = bArr[i2] & 255;
+                int i3 = bArr[i2] & CBORConstants.BYTE_BREAK;
                 if (i != 1) {
                     if (i != 2) {
                         if (i == 3) {
@@ -531,8 +532,8 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
                 case 50:
                 case 51:
                 case 52:
-                case EACTags.SEX /* 53 */:
-                case EACTags.CURRENCY_EXPONENT /* 54 */:
+                case 53:
+                case 54:
                 case 55:
                 case 56:
                 case 57:
@@ -614,8 +615,8 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
                     case 50:
                     case 51:
                     case 52:
-                    case EACTags.SEX /* 53 */:
-                    case EACTags.CURRENCY_EXPONENT /* 54 */:
+                    case 53:
+                    case 54:
                     case 55:
                     case 56:
                     case 57:
@@ -690,8 +691,8 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
                 case 50:
                 case 51:
                 case 52:
-                case EACTags.SEX /* 53 */:
-                case EACTags.CURRENCY_EXPONENT /* 54 */:
+                case 53:
+                case 54:
                 case 55:
                 case 56:
                 case 57:
@@ -744,8 +745,8 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
                     case 50:
                     case 51:
                     case 52:
-                    case EACTags.SEX /* 53 */:
-                    case EACTags.CURRENCY_EXPONENT /* 54 */:
+                    case 53:
+                    case 54:
                     case 55:
                     case 56:
                     case 57:
@@ -816,7 +817,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
             }
             byte[] bArr = this._inputBuffer;
             this._inputPtr = i2 + 1;
-            i = bArr[i2] & 255;
+            i = bArr[i2] & CBORConstants.BYTE_BREAK;
         } while (i <= 32);
         return i;
     }
@@ -842,7 +843,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
         if (b == 47) {
             return _finishCppComment(i);
         }
-        _reportUnexpectedChar(b & 255, "was expecting either '*' or '/' for a comment");
+        _reportUnexpectedChar(b & CBORConstants.BYTE_BREAK, "was expecting either '*' or '/' for a comment");
         return null;
     }
 
@@ -862,7 +863,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
             byte[] bArr = this._inputBuffer;
             int i3 = i2 + 1;
             this._inputPtr = i3;
-            int i4 = bArr[i2] & 255;
+            int i4 = bArr[i2] & CBORConstants.BYTE_BREAK;
             if (i4 < 32) {
                 if (i4 == 10) {
                     this._currInputRow++;
@@ -891,7 +892,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
             byte[] bArr = this._inputBuffer;
             int i3 = i2 + 1;
             this._inputPtr = i3;
-            int i4 = bArr[i2] & 255;
+            int i4 = bArr[i2] & CBORConstants.BYTE_BREAK;
             if (i4 < 32) {
                 if (i4 == 10) {
                     this._currInputRow++;
@@ -920,7 +921,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
             byte[] bArr = this._inputBuffer;
             int i3 = i2 + 1;
             this._inputPtr = i3;
-            int i4 = bArr[i2] & 255;
+            int i4 = bArr[i2] & CBORConstants.BYTE_BREAK;
             if (i4 < 32) {
                 if (i4 == 10) {
                     this._currInputRow++;
@@ -950,7 +951,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
         }
         byte[] bArr = this._inputBuffer;
         this._inputPtr = i2 + 1;
-        int i3 = bArr[i2] & 255;
+        int i3 = bArr[i2] & CBORConstants.BYTE_BREAK;
         if (i == 4) {
             return _startFieldName(i3);
         }
@@ -984,7 +985,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
                     int i5 = i2 + 3;
                     if (bArr[i4] == 115) {
                         int i6 = i2 + 4;
-                        if (bArr[i5] == 101 && ((i = bArr[i6] & 255) < 48 || i == 93 || i == 125)) {
+                        if (bArr[i5] == 101 && ((i = bArr[i6] & CBORConstants.BYTE_BREAK) < 48 || i == 93 || i == 125)) {
                             this._inputPtr = i6;
                             return _valueComplete(JsonToken.VALUE_FALSE);
                         }
@@ -1006,7 +1007,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
                 int i4 = i2 + 2;
                 if (bArr[i3] == 117) {
                     int i5 = i2 + 3;
-                    if (bArr[i4] == 101 && ((i = bArr[i5] & 255) < 48 || i == 93 || i == 125)) {
+                    if (bArr[i4] == 101 && ((i = bArr[i5] & CBORConstants.BYTE_BREAK) < 48 || i == 93 || i == 125)) {
                         this._inputPtr = i5;
                         return _valueComplete(JsonToken.VALUE_TRUE);
                     }
@@ -1027,7 +1028,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
                 int i4 = i2 + 2;
                 if (bArr[i3] == 108) {
                     int i5 = i2 + 3;
-                    if (bArr[i4] == 108 && ((i = bArr[i5] & 255) < 48 || i == 93 || i == 125)) {
+                    if (bArr[i4] == 108 && ((i = bArr[i5] & CBORConstants.BYTE_BREAK) < 48 || i == 93 || i == 125)) {
                         this._inputPtr = i5;
                         return _valueComplete(JsonToken.VALUE_NULL);
                     }
@@ -1156,7 +1157,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
             this._currToken = jsonToken;
             return jsonToken;
         }
-        int i3 = this._inputBuffer[i2] & 255;
+        int i3 = this._inputBuffer[i2] & CBORConstants.BYTE_BREAK;
         int i4 = 1;
         while (i3 >= 48) {
             if (i3 <= 57) {
@@ -1174,7 +1175,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
                     this._currToken = jsonToken2;
                     return jsonToken2;
                 }
-                i3 = this._inputBuffer[i6] & 255;
+                i3 = this._inputBuffer[i6] & CBORConstants.BYTE_BREAK;
                 i4 = i5;
             } else {
                 if (i3 == 101 || i3 == 69) {
@@ -1208,7 +1209,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
         }
         byte[] bArr = this._inputBuffer;
         this._inputPtr = i + 1;
-        int i2 = bArr[i] & 255;
+        int i2 = bArr[i] & CBORConstants.BYTE_BREAK;
         int i3 = 2;
         if (i2 <= 48) {
             if (i2 == 48) {
@@ -1250,7 +1251,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
                     this._currToken = jsonToken3;
                     return jsonToken3;
                 }
-                i5 = this._inputBuffer[i7] & 255;
+                i5 = this._inputBuffer[i7] & CBORConstants.BYTE_BREAK;
                 i3 = i6;
             } else {
                 if (i5 == 101 || i5 == 69) {
@@ -1282,7 +1283,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
             return jsonToken;
         }
         int i2 = i + 1;
-        int i3 = this._inputBuffer[i] & 255;
+        int i3 = this._inputBuffer[i] & CBORConstants.BYTE_BREAK;
         if (i3 < 48) {
             if (i3 == 46) {
                 this._inputPtr = i2;
@@ -1340,7 +1341,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
             }
             byte[] bArr = this._inputBuffer;
             this._inputPtr = i2 + 1;
-            i = bArr[i2] & 255;
+            i = bArr[i2] & CBORConstants.BYTE_BREAK;
             if (i < 48) {
                 if (i == 46) {
                     char[] cArrEmptyAndGetCurrentSegment = this._textBuffer.emptyAndGetCurrentSegment();
@@ -1382,7 +1383,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
             }
             byte[] bArr = this._inputBuffer;
             this._inputPtr = i2 + 1;
-            i = bArr[i2] & 255;
+            i = bArr[i2] & CBORConstants.BYTE_BREAK;
             if (i < 48) {
                 if (i == 46) {
                     char[] cArrEmptyAndGetCurrentSegment = this._textBuffer.emptyAndGetCurrentSegment();
@@ -1426,7 +1427,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
                 this._currToken = jsonToken;
                 return jsonToken;
             }
-            int i4 = this._inputBuffer[i3] & 255;
+            int i4 = this._inputBuffer[i3] & CBORConstants.BYTE_BREAK;
             if (i4 < 48) {
                 if (i4 != 46) {
                     break;
@@ -1493,7 +1494,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
                 i4++;
                 i++;
             }
-            i3 = b & 255;
+            i3 = b & CBORConstants.BYTE_BREAK;
             if (i4 == 0) {
                 reportUnexpectedNumberChar(i3, "Decimal point not followed by a digit");
             }
@@ -1542,7 +1543,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
                 i = i8;
             }
             if (b2 >= 48 || b2 > 57) {
-                i5 = b2 & 255;
+                i5 = b2 & CBORConstants.BYTE_BREAK;
                 if (i6 == 0) {
                     reportUnexpectedNumberChar(i5, "Exponent indicator not followed by a digit");
                 }
@@ -1568,7 +1569,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
                 i = i8;
                 if (b2 >= 48) {
                 }
-                i5 = b2 & 255;
+                i5 = b2 & CBORConstants.BYTE_BREAK;
                 if (i6 == 0) {
                     reportUnexpectedNumberChar(i5, "Exponent indicator not followed by a digit");
                 }
@@ -1622,7 +1623,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
             this._minorState = 32;
             byte[] bArr2 = this._inputBuffer;
             this._inputPtr = i4 + 1;
-            return _finishFloatExponent(true, bArr2[i4] & 255);
+            return _finishFloatExponent(true, bArr2[i4] & CBORConstants.BYTE_BREAK);
         }
         this._inputPtr--;
         this._textBuffer.setCurrentLength(currentSegmentSize);
@@ -1682,7 +1683,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
         int[] iArr = _icLatin1;
         int i = this._inputPtr;
         int i2 = i + 1;
-        int i3 = bArr[i] & 255;
+        int i3 = bArr[i] & CBORConstants.BYTE_BREAK;
         if (iArr[i3] != 0) {
             if (i3 != 34) {
                 return null;
@@ -1691,7 +1692,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
             return "";
         }
         int i4 = i + 2;
-        int i5 = bArr[i2] & 255;
+        int i5 = bArr[i2] & CBORConstants.BYTE_BREAK;
         if (iArr[i5] != 0) {
             if (i5 != 34) {
                 return null;
@@ -1701,7 +1702,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
         }
         int i6 = i5 | (i3 << 8);
         int i7 = i + 3;
-        int i8 = bArr[i4] & 255;
+        int i8 = bArr[i4] & CBORConstants.BYTE_BREAK;
         if (iArr[i8] != 0) {
             if (i8 != 34) {
                 return null;
@@ -1711,7 +1712,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
         }
         int i9 = (i6 << 8) | i8;
         int i10 = i + 4;
-        int i11 = bArr[i7] & 255;
+        int i11 = bArr[i7] & CBORConstants.BYTE_BREAK;
         if (iArr[i11] != 0) {
             if (i11 != 34) {
                 return null;
@@ -1721,7 +1722,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
         }
         int i12 = (i9 << 8) | i11;
         int i13 = i + 5;
-        int i14 = bArr[i10] & 255;
+        int i14 = bArr[i10] & CBORConstants.BYTE_BREAK;
         if (iArr[i14] == 0) {
             this._quad1 = i12;
             return _parseMediumName(i13, i14);
@@ -1737,7 +1738,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
         byte[] bArr = this._inputBuffer;
         int[] iArr = _icLatin1;
         int i3 = i + 1;
-        int i4 = bArr[i] & 255;
+        int i4 = bArr[i] & CBORConstants.BYTE_BREAK;
         if (iArr[i4] != 0) {
             if (i4 != 34) {
                 return null;
@@ -1747,7 +1748,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
         }
         int i5 = (i2 << 8) | i4;
         int i6 = i + 2;
-        int i7 = bArr[i3] & 255;
+        int i7 = bArr[i3] & CBORConstants.BYTE_BREAK;
         if (iArr[i7] != 0) {
             if (i7 != 34) {
                 return null;
@@ -1757,7 +1758,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
         }
         int i8 = (i5 << 8) | i7;
         int i9 = i + 3;
-        int i10 = bArr[i6] & 255;
+        int i10 = bArr[i6] & CBORConstants.BYTE_BREAK;
         if (iArr[i10] != 0) {
             if (i10 != 34) {
                 return null;
@@ -1767,7 +1768,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
         }
         int i11 = (i8 << 8) | i10;
         int i12 = i + 4;
-        int i13 = bArr[i9] & 255;
+        int i13 = bArr[i9] & CBORConstants.BYTE_BREAK;
         if (iArr[i13] == 0) {
             return _parseMediumName2(i12, i13, i11);
         }
@@ -1782,7 +1783,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
         byte[] bArr = this._inputBuffer;
         int[] iArr = _icLatin1;
         int i4 = i + 1;
-        int i5 = bArr[i] & 255;
+        int i5 = bArr[i] & CBORConstants.BYTE_BREAK;
         if (iArr[i5] != 0) {
             if (i5 != 34) {
                 return null;
@@ -1792,7 +1793,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
         }
         int i6 = (i2 << 8) | i5;
         int i7 = i + 2;
-        int i8 = bArr[i4] & 255;
+        int i8 = bArr[i4] & CBORConstants.BYTE_BREAK;
         if (iArr[i8] != 0) {
             if (i8 != 34) {
                 return null;
@@ -1802,7 +1803,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
         }
         int i9 = (i6 << 8) | i8;
         int i10 = i + 3;
-        int i11 = bArr[i7] & 255;
+        int i11 = bArr[i7] & CBORConstants.BYTE_BREAK;
         if (iArr[i11] != 0) {
             if (i11 != 34) {
                 return null;
@@ -1812,7 +1813,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
         }
         int i12 = (i9 << 8) | i11;
         int i13 = i + 4;
-        if ((bArr[i10] & 255) != 34) {
+        if ((bArr[i10] & CBORConstants.BYTE_BREAK) != 34) {
             return null;
         }
         this._inputPtr = i13;
@@ -1836,7 +1837,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
             }
             byte[] bArr = this._inputBuffer;
             this._inputPtr = i5 + 1;
-            int i_decodeCharEscape = bArr[i5] & 255;
+            int i_decodeCharEscape = bArr[i5] & CBORConstants.BYTE_BREAK;
             if (iArr[i_decodeCharEscape] == 0) {
                 if (i3 < 4) {
                     i3++;
@@ -1855,7 +1856,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
                 }
             } else if (i_decodeCharEscape != 34) {
                 if (i_decodeCharEscape != 92) {
-                    _throwUnquotedSpace(i_decodeCharEscape, "name");
+                    _throwUnquotedSpace(i_decodeCharEscape, StackTraceHelper.NAME_KEY);
                 } else {
                     i_decodeCharEscape = _decodeCharEscape();
                     if (i_decodeCharEscape < 0) {
@@ -1967,7 +1968,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
                 this._currToken = jsonToken;
                 return jsonToken;
             }
-            int i5 = this._inputBuffer[i4] & 255;
+            int i5 = this._inputBuffer[i4] & CBORConstants.BYTE_BREAK;
             if (inputCodeUtf8JsNames[i5] == 0) {
                 this._inputPtr = i4 + 1;
                 if (i3 < 4) {
@@ -2017,11 +2018,11 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
             }
             byte[] bArr = this._inputBuffer;
             this._inputPtr = i4 + 1;
-            int i_decodeCharEscape = bArr[i4] & 255;
+            int i_decodeCharEscape = bArr[i4] & CBORConstants.BYTE_BREAK;
             if (i_decodeCharEscape != 39) {
                 if (i_decodeCharEscape != 34 && iArr[i_decodeCharEscape] != 0) {
                     if (i_decodeCharEscape != 92) {
-                        _throwUnquotedSpace(i_decodeCharEscape, "name");
+                        _throwUnquotedSpace(i_decodeCharEscape, StackTraceHelper.NAME_KEY);
                     } else {
                         i_decodeCharEscape = _decodeCharEscape();
                         if (i_decodeCharEscape < 0) {
@@ -2209,7 +2210,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
             this._inputPtr = i3 + 2;
             b = bArr[i5];
         }
-        int i6 = b & 255;
+        int i6 = b & CBORConstants.BYTE_BREAK;
         while (true) {
             int iCharToHex = CharTypes.charToHex(i6);
             if (iCharToHex < 0) {
@@ -2228,7 +2229,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
             }
             byte[] bArr2 = this._inputBuffer;
             this._inputPtr = i7 + 1;
-            i6 = bArr2[i7] & 255;
+            i6 = bArr2[i7] & CBORConstants.BYTE_BREAK;
         }
     }
 
@@ -2240,7 +2241,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
         byte[] bArr = this._inputBuffer;
         int i2 = 0;
         while (i < iMin) {
-            int i3 = bArr[i] & 255;
+            int i3 = bArr[i] & CBORConstants.BYTE_BREAK;
             if (iArr[i3] != 0) {
                 if (i3 != 34) {
                     break;
@@ -2274,7 +2275,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
             int iMin = Math.min(this._inputEnd, (bufferWithoutReset.length - currentSegmentSize) + i);
             while (i < iMin) {
                 int i4 = i + 1;
-                int i_decodeFastCharEscape = bArr[i] & 255;
+                int i_decodeFastCharEscape = bArr[i] & CBORConstants.BYTE_BREAK;
                 int i5 = iArr[i_decodeFastCharEscape];
                 if (i5 != 0) {
                     if (i_decodeFastCharEscape != 34) {
@@ -2319,14 +2320,14 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
                             i += 4;
                             int i_decodeUTF8_4 = _decodeUTF8_4(i_decodeFastCharEscape, b, b2, bArr3[i7]);
                             int i8 = currentSegmentSize + 1;
-                            bufferWithoutReset[currentSegmentSize] = (char) ((i_decodeUTF8_4 >> 10) | 55296);
+                            bufferWithoutReset[currentSegmentSize] = (char) ((i_decodeUTF8_4 >> 10) | GeneratorBase.SURR1_FIRST);
                             if (i8 >= bufferWithoutReset.length) {
                                 bufferWithoutReset = this._textBuffer.finishCurrentSegment();
                                 currentSegmentSize = 0;
                             } else {
                                 currentSegmentSize = i8;
                             }
-                            i_decodeFastCharEscape = (i_decodeUTF8_4 & AnalyticsListener.EVENT_DRM_KEYS_LOADED) | 56320;
+                            i_decodeFastCharEscape = (i_decodeUTF8_4 & 1023) | GeneratorBase.SURR2_FIRST;
                         }
                         if (currentSegmentSize >= bufferWithoutReset.length) {
                             bufferWithoutReset = this._textBuffer.finishCurrentSegment();
@@ -2362,7 +2363,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
         byte[] bArr = this._inputBuffer;
         int i2 = 0;
         while (i < iMin) {
-            int i3 = bArr[i] & 255;
+            int i3 = bArr[i] & CBORConstants.BYTE_BREAK;
             if (i3 == 39) {
                 this._inputPtr = i + 1;
                 this._textBuffer.setCurrentLength(i2);
@@ -2396,7 +2397,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
             int iMin = Math.min(this._inputEnd, (bufferWithoutReset.length - currentSegmentSize) + i);
             while (i < iMin) {
                 int i4 = i + 1;
-                int i_decodeFastCharEscape = bArr[i] & 255;
+                int i_decodeFastCharEscape = bArr[i] & CBORConstants.BYTE_BREAK;
                 int i5 = iArr[i_decodeFastCharEscape];
                 if (i5 != 0 && i_decodeFastCharEscape != 34) {
                     if (i4 >= i2) {
@@ -2440,14 +2441,14 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
                         i += 4;
                         int i_decodeUTF8_4 = _decodeUTF8_4(i_decodeFastCharEscape, b, b2, bArr3[i7]);
                         int i8 = currentSegmentSize + 1;
-                        bufferWithoutReset[currentSegmentSize] = (char) ((i_decodeUTF8_4 >> 10) | 55296);
+                        bufferWithoutReset[currentSegmentSize] = (char) ((i_decodeUTF8_4 >> 10) | GeneratorBase.SURR1_FIRST);
                         if (i8 >= bufferWithoutReset.length) {
                             bufferWithoutReset = this._textBuffer.finishCurrentSegment();
                             currentSegmentSize = 0;
                         } else {
                             currentSegmentSize = i8;
                         }
-                        i_decodeFastCharEscape = (i_decodeUTF8_4 & AnalyticsListener.EVENT_DRM_KEYS_LOADED) | 56320;
+                        i_decodeFastCharEscape = (i_decodeUTF8_4 & 1023) | GeneratorBase.SURR2_FIRST;
                     }
                     if (currentSegmentSize >= bufferWithoutReset.length) {
                         bufferWithoutReset = this._textBuffer.finishCurrentSegment();
@@ -2595,8 +2596,8 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
             _reportInvalidOther(i3 & 255, this._inputPtr);
         }
         int i6 = ((i << 6) | (i3 & 63)) - 65536;
-        this._textBuffer.append((char) ((i6 >> 10) | 55296));
-        this._textBuffer.append((char) ((i6 & AnalyticsListener.EVENT_DRM_KEYS_LOADED) | 56320));
+        this._textBuffer.append((char) ((i6 >> 10) | GeneratorBase.SURR1_FIRST));
+        this._textBuffer.append((char) ((i6 & 1023) | GeneratorBase.SURR2_FIRST));
         return true;
     }
 
@@ -2664,7 +2665,7 @@ public class NonBlockingJsonParser extends NonBlockingJsonParserBase implements 
                 b2 = b3;
             }
         }
-        _reportUnexpectedChar(b2 & 255, "expected a hex-digit for character escape sequence");
+        _reportUnexpectedChar(b2 & CBORConstants.BYTE_BREAK, "expected a hex-digit for character escape sequence");
         return -1;
     }
 

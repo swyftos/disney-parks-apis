@@ -3,13 +3,11 @@ package androidx.documentfile.provider;
 import android.net.Uri;
 import android.util.Log;
 import android.webkit.MimeTypeMap;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
-import com.amazonaws.services.p017s3.util.Mimetypes;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class RawDocumentFile extends DocumentFile {
     private File mFile;
 
@@ -27,7 +25,7 @@ class RawDocumentFile extends DocumentFile {
     public DocumentFile createFile(String str, String str2) {
         String extensionFromMimeType = MimeTypeMap.getSingleton().getExtensionFromMimeType(str);
         if (extensionFromMimeType != null) {
-            str2 = str2 + InstructionFileId.DOT + extensionFromMimeType;
+            str2 = str2 + "." + extensionFromMimeType;
         }
         File file = new File(this.mFile, str2);
         try {
@@ -133,9 +131,9 @@ class RawDocumentFile extends DocumentFile {
         int iLastIndexOf = str.lastIndexOf(46);
         if (iLastIndexOf >= 0) {
             String mimeTypeFromExtension = MimeTypeMap.getSingleton().getMimeTypeFromExtension(str.substring(iLastIndexOf + 1).toLowerCase());
-            return mimeTypeFromExtension != null ? mimeTypeFromExtension : Mimetypes.MIMETYPE_OCTET_STREAM;
+            return mimeTypeFromExtension != null ? mimeTypeFromExtension : "application/octet-stream";
         }
-        return Mimetypes.MIMETYPE_OCTET_STREAM;
+        return "application/octet-stream";
     }
 
     private static boolean deleteContents(File file) {

@@ -15,7 +15,6 @@ import androidx.media3.common.text.CueGroup;
 import androidx.media3.common.util.Size;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
-import com.disney.p026id.android.lightbox.WebToNativeBridgeBase;
 import com.google.common.base.Objects;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.lang.annotation.Documented;
@@ -26,7 +25,7 @@ import java.lang.annotation.Target;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public interface Player {
 
     @Deprecated
@@ -366,7 +365,7 @@ public interface Player {
 
     Commands getAvailableCommands();
 
-    @IntRange(from = 0, m4to = WebToNativeBridgeBase.CLOSE_WAIT_DURATION_MILLISECONDS)
+    @IntRange(from = 0, to = 100)
     int getBufferedPercentage();
 
     long getBufferedPosition();
@@ -463,7 +462,7 @@ public interface Player {
 
     VideoSize getVideoSize();
 
-    @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d)
+    @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 1.0d)
     float getVolume();
 
     @UnstableApi
@@ -623,7 +622,7 @@ public interface Player {
 
     void setVideoTextureView(@Nullable TextureView textureView);
 
-    void setVolume(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d) float f);
+    void setVolume(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 1.0d) float f);
 
     void stop();
 
@@ -727,7 +726,7 @@ public interface Player {
         }
 
         public int hashCode() {
-            return Objects.hashCode(this.windowUid, Integer.valueOf(this.mediaItemIndex), this.mediaItem, this.periodUid, Integer.valueOf(this.periodIndex), Long.valueOf(this.positionMs), Long.valueOf(this.contentPositionMs), Integer.valueOf(this.adGroupIndex), Integer.valueOf(this.adIndexInAdGroup));
+            return Objects.hashCode(new Object[]{this.windowUid, Integer.valueOf(this.mediaItemIndex), this.mediaItem, this.periodUid, Integer.valueOf(this.periodIndex), Long.valueOf(this.positionMs), Long.valueOf(this.contentPositionMs), Integer.valueOf(this.adGroupIndex), Integer.valueOf(this.adIndexInAdGroup)});
         }
 
         @UnstableApi

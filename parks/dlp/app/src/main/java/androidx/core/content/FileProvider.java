@@ -19,8 +19,6 @@ import androidx.annotation.GuardedBy;
 import androidx.annotation.VisibleForTesting;
 import androidx.annotation.XmlRes;
 import androidx.core.util.ObjectsCompat;
-import com.amazonaws.services.p017s3.util.Mimetypes;
-import com.contentsquare.android.core.system.DeviceInfo;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -28,7 +26,7 @@ import java.util.HashMap;
 import java.util.Map;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class FileProvider extends ContentProvider {
     private static final String ATTR_NAME = "name";
     private static final String ATTR_PATH = "path";
@@ -95,10 +93,10 @@ public class FileProvider extends ContentProvider {
                         try {
                             pathStrategy = parsePathStrategy(context, str, i);
                             map.put(str, pathStrategy);
-                        } catch (XmlPullParserException e) {
+                        } catch (IOException e) {
                             throw new IllegalArgumentException("Failed to parse android.support.FILE_PROVIDER_PATHS meta-data", e);
                         }
-                    } catch (IOException e2) {
+                    } catch (XmlPullParserException e2) {
                         throw new IllegalArgumentException("Failed to parse android.support.FILE_PROVIDER_PATHS meta-data", e2);
                     }
                 }
@@ -138,7 +136,7 @@ public class FileProvider extends ContentProvider {
                 String name = fileProviderPathsMetaData.getName();
                 File externalStorageDirectory = null;
                 String attributeValue = fileProviderPathsMetaData.getAttributeValue(null, "name");
-                String attributeValue2 = fileProviderPathsMetaData.getAttributeValue(null, "path");
+                String attributeValue2 = fileProviderPathsMetaData.getAttributeValue(null, ATTR_PATH);
                 if (TAG_ROOT_PATH.equals(name)) {
                     externalStorageDirectory = DEVICE_ROOT;
                 } else if (TAG_FILES_PATH.equals(name)) {
@@ -174,7 +172,7 @@ public class FileProvider extends ContentProvider {
         if ("r".equals(str)) {
             return 268435456;
         }
-        if (DeviceInfo.WIDTH.equals(str) || "wt".equals(str)) {
+        if ("w".equals(str) || "wt".equals(str)) {
             return 738197504;
         }
         if ("wa".equals(str)) {
@@ -277,14 +275,14 @@ public class FileProvider extends ContentProvider {
         int iLastIndexOf = fileForUri.getName().lastIndexOf(46);
         if (iLastIndexOf >= 0) {
             String mimeTypeFromExtension = MimeTypeMap.getSingleton().getMimeTypeFromExtension(fileForUri.getName().substring(iLastIndexOf + 1));
-            return mimeTypeFromExtension != null ? mimeTypeFromExtension : Mimetypes.MIMETYPE_OCTET_STREAM;
+            return mimeTypeFromExtension != null ? mimeTypeFromExtension : "application/octet-stream";
         }
-        return Mimetypes.MIMETYPE_OCTET_STREAM;
+        return "application/octet-stream";
     }
 
     @Override // android.content.ContentProvider
     public String getTypeAnonymous(Uri uri) {
-        return Mimetypes.MIMETYPE_OCTET_STREAM;
+        return "application/octet-stream";
     }
 
     @Override // android.content.ContentProvider

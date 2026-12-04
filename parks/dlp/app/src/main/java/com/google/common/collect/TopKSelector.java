@@ -9,14 +9,12 @@ import java.util.Comparator;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class TopKSelector {
     private final Object[] buffer;
     private int bufferSize;
     private final Comparator comparator;
-
-    /* JADX INFO: renamed from: k */
-    private final int f3545k;
+    private final int k;
     private Object threshold;
 
     public static TopKSelector least(int i, Comparator comparator) {
@@ -25,7 +23,7 @@ final class TopKSelector {
 
     private TopKSelector(Comparator comparator, int i) {
         this.comparator = (Comparator) Preconditions.checkNotNull(comparator, "comparator");
-        this.f3545k = i;
+        this.k = i;
         Preconditions.checkArgument(i >= 0, "k (%s) must be >= 0", i);
         Preconditions.checkArgument(i <= 1073741823, "k (%s) must be <= Integer.MAX_VALUE / 2", i);
         this.buffer = new Object[IntMath.checkedMultiply(i, 2)];
@@ -34,7 +32,7 @@ final class TopKSelector {
     }
 
     public void offer(Object obj) {
-        int i = this.f3545k;
+        int i = this.k;
         if (i == 0) {
             return;
         }
@@ -61,21 +59,21 @@ final class TopKSelector {
             int i4 = i3 + 1;
             this.bufferSize = i4;
             objArr2[i3] = obj;
-            if (i4 == this.f3545k * 2) {
+            if (i4 == this.k * 2) {
                 trim();
             }
         }
     }
 
     private void trim() {
-        int i = (this.f3545k * 2) - 1;
+        int i = (this.k * 2) - 1;
         int iLog2 = IntMath.log2(i, RoundingMode.CEILING) * 3;
         int iMax = 0;
         int i2 = 0;
         int i3 = 0;
         while (iMax < i) {
             int iPartition = partition(iMax, i, ((iMax + i) + 1) >>> 1);
-            int i4 = this.f3545k;
+            int i4 = this.k;
             if (iPartition <= i4) {
                 if (iPartition >= i4) {
                     break;
@@ -91,11 +89,11 @@ final class TopKSelector {
                 break;
             }
         }
-        this.bufferSize = this.f3545k;
+        this.bufferSize = this.k;
         this.threshold = NullnessCasts.uncheckedCastNullableTToT(this.buffer[i3]);
         while (true) {
             i3++;
-            if (i3 >= this.f3545k) {
+            if (i3 >= this.k) {
                 return;
             }
             if (this.comparator.compare(NullnessCasts.uncheckedCastNullableTToT(this.buffer[i3]), NullnessCasts.uncheckedCastNullableTToT(this.threshold)) > 0) {
@@ -139,11 +137,11 @@ final class TopKSelector {
         Object[] objArr = this.buffer;
         Arrays.sort(objArr, 0, this.bufferSize, this.comparator);
         int i = this.bufferSize;
-        int i2 = this.f3545k;
+        int i2 = this.k;
         if (i > i2) {
             Object[] objArr2 = this.buffer;
             Arrays.fill(objArr2, i2, objArr2.length, (Object) null);
-            int i3 = this.f3545k;
+            int i3 = this.k;
             this.bufferSize = i3;
             this.threshold = this.buffer[i3 - 1];
         }

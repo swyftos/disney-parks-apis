@@ -17,7 +17,7 @@ import com.google.common.util.concurrent.SettableFuture;
 import java.util.Map;
 import java.util.concurrent.ExecutionException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class OfflineLicenseHelper {
     private static final Format FORMAT_WITH_EMPTY_DRM_INIT_DATA = new Format.Builder().setDrmInitData(new DrmInitData(new DrmInitData.SchemeData[0])).build();
@@ -140,7 +140,7 @@ public final class OfflineLicenseHelper {
         this.handler.post(new Runnable() { // from class: androidx.media3.exoplayer.drm.OfflineLicenseHelper$$ExternalSyntheticLambda1
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.m334xfae744aa(settableFutureCreate, drmSessionAcquireFirstSessionOnHandlerThread);
+                this.f$0.lambda$acquireSessionAndGetOfflineLicenseKeySetIdOnHandlerThread$1(settableFutureCreate, drmSessionAcquireFirstSessionOnHandlerThread);
             }
         });
         try {
@@ -158,8 +158,7 @@ public final class OfflineLicenseHelper {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX INFO: renamed from: lambda$acquireSessionAndGetOfflineLicenseKeySetIdOnHandlerThread$1 */
-    public /* synthetic */ void m334xfae744aa(SettableFuture settableFuture, DrmSession drmSession) {
+    public /* synthetic */ void lambda$acquireSessionAndGetOfflineLicenseKeySetIdOnHandlerThread$1(SettableFuture settableFuture, DrmSession drmSession) {
         try {
             settableFuture.set(drmSession.getOfflineLicenseKeySetId());
         } catch (Throwable th) {
@@ -256,7 +255,7 @@ public final class OfflineLicenseHelper {
     public /* synthetic */ void lambda$releaseManagerOnHandlerThread$4(SettableFuture settableFuture) {
         try {
             this.drmSessionManager.release();
-            settableFuture.set(null);
+            settableFuture.set((Object) null);
         } catch (Throwable th) {
             settableFuture.setException(th);
         }

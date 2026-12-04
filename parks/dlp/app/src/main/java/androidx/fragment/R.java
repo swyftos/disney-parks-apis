@@ -1,6 +1,6 @@
 package androidx.fragment;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class R {
 
     public static final class anim {
@@ -17,9 +17,9 @@ public final class R {
     }
 
     public static final class id {
-        public static int fragment_container_view_tag = 0x7f0a0186;
-        public static int special_effects_controller_view_tag = 0x7f0a02a5;
-        public static int visible_removing_fragment_view_tag = 0x7f0a0326;
+        public static int fragment_container_view_tag = 0x7f0a0185;
+        public static int special_effects_controller_view_tag = 0x7f0a02a4;
+        public static int visible_removing_fragment_view_tag = 0x7f0a0325;
     }
 
     public static final class styleable {

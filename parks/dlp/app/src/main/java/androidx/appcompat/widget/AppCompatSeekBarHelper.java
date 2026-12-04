@@ -9,9 +9,8 @@ import android.widget.SeekBar;
 import androidx.appcompat.R;
 import androidx.core.graphics.drawable.DrawableCompat;
 import androidx.core.view.ViewCompat;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class AppCompatSeekBarHelper extends AppCompatProgressBarHelper {
     private boolean mHasTickMarkTint;
     private boolean mHasTickMarkTintMode;
@@ -116,7 +115,7 @@ class AppCompatSeekBarHelper extends AppCompatProgressBarHelper {
                 canvas.translate(this.mView.getPaddingLeft(), this.mView.getHeight() / 2);
                 for (int i3 = 0; i3 <= max; i3++) {
                     this.mTickMark.draw(canvas);
-                    canvas.translate(width, BitmapDescriptorFactory.HUE_RED);
+                    canvas.translate(width, 0.0f);
                 }
                 canvas.restoreToCount(iSave);
             }

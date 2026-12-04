@@ -9,7 +9,7 @@ import androidx.camera.core.impl.utils.Threads;
 import com.google.common.util.concurrent.ListenableFuture;
 import java.util.Collection;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class VirtualCamera implements CameraInternal {
     private final CameraInternal mParentCamera;
     private final UseCase.StateChangeCallback mStateChangeCallback;

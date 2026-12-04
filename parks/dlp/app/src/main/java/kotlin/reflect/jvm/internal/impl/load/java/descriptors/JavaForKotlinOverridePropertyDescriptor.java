@@ -9,20 +9,20 @@ import kotlin.reflect.jvm.internal.impl.descriptors.annotations.Annotations;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class JavaForKotlinOverridePropertyDescriptor extends JavaPropertyDescriptor {
     private final SimpleFunctionDescriptor getterMethod;
     private final PropertyDescriptor overriddenProperty;
     private final SimpleFunctionDescriptor setterMethod;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public JavaForKotlinOverridePropertyDescriptor(@NotNull ClassDescriptor ownerDescriptor, @NotNull SimpleFunctionDescriptor getterMethod, @Nullable SimpleFunctionDescriptor simpleFunctionDescriptor, @NotNull PropertyDescriptor overriddenProperty) {
-        super(ownerDescriptor, Annotations.Companion.getEMPTY(), getterMethod.getModality(), getterMethod.getVisibility(), simpleFunctionDescriptor != null, overriddenProperty.getName(), getterMethod.getSource(), null, CallableMemberDescriptor.Kind.DECLARATION, false, null);
-        Intrinsics.checkNotNullParameter(ownerDescriptor, "ownerDescriptor");
-        Intrinsics.checkNotNullParameter(getterMethod, "getterMethod");
-        Intrinsics.checkNotNullParameter(overriddenProperty, "overriddenProperty");
-        this.getterMethod = getterMethod;
-        this.setterMethod = simpleFunctionDescriptor;
-        this.overriddenProperty = overriddenProperty;
+    public JavaForKotlinOverridePropertyDescriptor(@NotNull ClassDescriptor classDescriptor, @NotNull SimpleFunctionDescriptor simpleFunctionDescriptor, @Nullable SimpleFunctionDescriptor simpleFunctionDescriptor2, @NotNull PropertyDescriptor propertyDescriptor) {
+        super(classDescriptor, Annotations.Companion.getEMPTY(), simpleFunctionDescriptor.getModality(), simpleFunctionDescriptor.getVisibility(), simpleFunctionDescriptor2 != null, propertyDescriptor.getName(), simpleFunctionDescriptor.getSource(), null, CallableMemberDescriptor.Kind.DECLARATION, false, null);
+        Intrinsics.checkNotNullParameter(classDescriptor, "ownerDescriptor");
+        Intrinsics.checkNotNullParameter(simpleFunctionDescriptor, "getterMethod");
+        Intrinsics.checkNotNullParameter(propertyDescriptor, "overriddenProperty");
+        this.getterMethod = simpleFunctionDescriptor;
+        this.setterMethod = simpleFunctionDescriptor2;
+        this.overriddenProperty = propertyDescriptor;
     }
 }

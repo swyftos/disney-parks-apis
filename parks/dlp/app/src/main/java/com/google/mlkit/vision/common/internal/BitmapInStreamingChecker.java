@@ -9,7 +9,7 @@ import com.google.mlkit.vision.common.InputImage;
 import java.util.LinkedList;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @KeepForSdk
 public class BitmapInStreamingChecker {
     private static final GmsLogger zza = new GmsLogger("StreamingFormatChecker", "");
@@ -32,7 +32,7 @@ public class BitmapInStreamingChecker {
         long j = this.zzc;
         if (j == -1 || jElapsedRealtime - j >= TimeUnit.SECONDS.toMillis(5L)) {
             this.zzc = jElapsedRealtime;
-            zza.m1449w("StreamingFormatChecker", "ML Kit has detected that you seem to pass camera frames to the detector as a Bitmap object. This is inefficient. Please use YUV_420_888 format for camera2 API or NV21 format for (legacy) camera API and directly pass down the byte array to ML Kit.");
+            zza.w("StreamingFormatChecker", "ML Kit has detected that you seem to pass camera frames to the detector as a Bitmap object. This is inefficient. Please use YUV_420_888 format for camera2 API or NV21 format for (legacy) camera API and directly pass down the byte array to ML Kit.");
         }
     }
 }

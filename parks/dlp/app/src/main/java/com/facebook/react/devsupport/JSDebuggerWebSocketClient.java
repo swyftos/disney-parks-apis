@@ -9,8 +9,7 @@ import com.facebook.common.logging.FLog;
 import com.facebook.infer.annotation.Assertions;
 import com.facebook.react.common.JavascriptException;
 import com.facebook.react.common.annotations.VisibleForTesting;
-import com.google.firebase.messaging.Constants;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
+import com.google.android.gms.common.internal.ImagesContract;
 import java.io.IOException;
 import java.io.StringReader;
 import java.io.StringWriter;
@@ -25,7 +24,7 @@ import okhttp3.Response;
 import okhttp3.WebSocket;
 import okhttp3.WebSocketListener;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 class JSDebuggerWebSocketClient extends WebSocketListener {
     private static final String TAG = "JSDebuggerWebSocketClient";
 
@@ -67,7 +66,7 @@ class JSDebuggerWebSocketClient extends WebSocketListener {
         this.mCallbacks.put(Integer.valueOf(andIncrement), jSDebuggerCallback);
         try {
             StringWriter stringWriter = new StringWriter();
-            new JsonWriter(stringWriter).beginObject().name("id").value(andIncrement).name(TCEventPropertiesNames.TCE_METHOD).value("prepareJSRuntime").endObject().close();
+            new JsonWriter(stringWriter).beginObject().name("id").value(andIncrement).name("method").value("prepareJSRuntime").endObject().close();
             sendMessage(andIncrement, stringWriter.toString());
         } catch (IOException e) {
             triggerRequestFailure(andIncrement, e);
@@ -79,7 +78,7 @@ class JSDebuggerWebSocketClient extends WebSocketListener {
         this.mCallbacks.put(Integer.valueOf(andIncrement), jSDebuggerCallback);
         try {
             StringWriter stringWriter = new StringWriter();
-            JsonWriter jsonWriterBeginObject = new JsonWriter(stringWriter).beginObject().name("id").value(andIncrement).name(TCEventPropertiesNames.TCE_METHOD).value("executeApplicationScript").name("url").value(str).name("inject").beginObject();
+            JsonWriter jsonWriterBeginObject = new JsonWriter(stringWriter).beginObject().name("id").value(andIncrement).name("method").value("executeApplicationScript").name(ImagesContract.URL).value(str).name("inject").beginObject();
             for (String str2 : map.keySet()) {
                 jsonWriterBeginObject.name(str2).value(map.get(str2));
             }
@@ -96,7 +95,7 @@ class JSDebuggerWebSocketClient extends WebSocketListener {
         try {
             StringWriter stringWriter = new StringWriter();
             JsonWriter jsonWriter = new JsonWriter(stringWriter);
-            jsonWriter.beginObject().name("id").value(andIncrement).name(TCEventPropertiesNames.TCE_METHOD).value(str);
+            jsonWriter.beginObject().name("id").value(andIncrement).name("method").value(str);
             stringWriter.append((CharSequence) ",\"arguments\":").append((CharSequence) str2);
             jsonWriter.endObject().close();
             sendMessage(andIncrement, stringWriter.toString());
@@ -148,7 +147,6 @@ class JSDebuggerWebSocketClient extends WebSocketListener {
         }
     }
 
-    @Override // okhttp3.WebSocketListener
     public void onMessage(@Nullable WebSocket webSocket, String str) {
         Integer numValueOf = null;
         try {
@@ -163,7 +161,7 @@ class JSDebuggerWebSocketClient extends WebSocketListener {
                     numValueOf = Integer.valueOf(jsonReader.nextInt());
                 } else if ("result".equals(strNextName)) {
                     strNextString = jsonReader.nextString();
-                } else if (Constants.IPC_BUNDLE_KEY_SEND_ERROR.equals(strNextName)) {
+                } else if ("error".equals(strNextName)) {
                     String strNextString2 = jsonReader.nextString();
                     abort(strNextString2, new JavascriptException(strNextString2));
                 }
@@ -180,26 +178,23 @@ class JSDebuggerWebSocketClient extends WebSocketListener {
         }
     }
 
-    @Override // okhttp3.WebSocketListener
     public void onFailure(WebSocket webSocket, Throwable th, Response response) {
         abort("Websocket exception", th);
     }
 
-    @Override // okhttp3.WebSocketListener
     public void onOpen(WebSocket webSocket, Response response) {
         this.mWebSocket = webSocket;
         ((JSDebuggerCallback) Assertions.assertNotNull(this.mConnectCallback)).onSuccess(null);
         this.mConnectCallback = null;
     }
 
-    @Override // okhttp3.WebSocketListener
     public void onClosed(WebSocket webSocket, int i, String str) {
         this.mWebSocket = null;
     }
 
     @VisibleForTesting
     void abort(String str, Throwable th) {
-        FLog.m1292e(TAG, "Error occurred, shutting down websocket connection: " + str, th);
+        FLog.e(TAG, "Error occurred, shutting down websocket connection: " + str, th);
         closeQuietly();
         JSDebuggerCallback jSDebuggerCallback = this.mConnectCallback;
         if (jSDebuggerCallback != null) {

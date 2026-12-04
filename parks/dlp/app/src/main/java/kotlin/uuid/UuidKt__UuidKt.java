@@ -1,24 +1,24 @@
 package kotlin.uuid;
 
-import com.google.common.base.Ascii;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.HexExtensionsKt;
 import okio.Utf8;
+import org.bouncycastle.bcpg.sig.RevocationKeyTags;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 abstract class UuidKt__UuidKt extends UuidKt__UuidJVMKt {
     @ExperimentalUuidApi
     @NotNull
-    public static final Uuid uuidFromRandomBytes(@NotNull byte[] randomBytes) {
-        Intrinsics.checkNotNullParameter(randomBytes, "randomBytes");
-        byte b = (byte) (randomBytes[6] & Ascii.f3531SI);
-        randomBytes[6] = b;
-        randomBytes[6] = (byte) (b | 64);
-        byte b2 = (byte) (randomBytes[8] & Utf8.REPLACEMENT_BYTE);
-        randomBytes[8] = b2;
-        randomBytes[8] = (byte) (b2 | 128);
-        return Uuid.Companion.fromByteArray(randomBytes);
+    public static final Uuid uuidFromRandomBytes(@NotNull byte[] bArr) {
+        Intrinsics.checkNotNullParameter(bArr, "randomBytes");
+        byte b = (byte) (bArr[6] & 15);
+        bArr[6] = b;
+        bArr[6] = (byte) (b | RevocationKeyTags.CLASS_SENSITIVE);
+        byte b2 = (byte) (bArr[8] & Utf8.REPLACEMENT_BYTE);
+        bArr[8] = b2;
+        bArr[8] = (byte) (b2 | RevocationKeyTags.CLASS_DEFAULT);
+        return Uuid.Companion.fromByteArray(bArr);
     }
 
     /* JADX INFO: Access modifiers changed from: private */

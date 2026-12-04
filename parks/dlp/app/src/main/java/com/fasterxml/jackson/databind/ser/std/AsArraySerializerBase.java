@@ -22,11 +22,10 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.fasterxml.jackson.databind.ser.ContainerSerializer;
 import com.fasterxml.jackson.databind.ser.ContextualSerializer;
 import com.fasterxml.jackson.databind.ser.impl.PropertySerializerMap;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
 import java.io.IOException;
 import java.lang.reflect.Type;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class AsArraySerializerBase<T> extends ContainerSerializer<T> implements ContextualSerializer {
     protected PropertySerializerMap _dynamicSerializers;
     protected final JsonSerializer<Object> _elementSerializer;
@@ -166,7 +165,7 @@ public abstract class AsArraySerializerBase<T> extends ContainerSerializer<T> im
             if (schema == null) {
                 schema = JsonSchema.getDefaultSchemaNode();
             }
-            objectNodeCreateSchemaNode.set(TCEventPropertiesNames.TCE_ITEMS, schema);
+            objectNodeCreateSchemaNode.set("items", schema);
         }
         return objectNodeCreateSchemaNode;
     }

@@ -1,6 +1,6 @@
 package androidx.camera.video.internal.audio;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class AutoValue_AudioSettings extends AudioSettings {
     private final int audioFormat;
     private final int audioSource;

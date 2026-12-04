@@ -1,7 +1,7 @@
 package com.contentsquare.android.internal.core.logmonitor.processing;
 
 import com.contentsquare.android.internal.features.initialize.CsApplicationModule;
-import com.contentsquare.android.sdk.C2793k2;
+import com.contentsquare.android.sdk.C0197k2;
 import kotlin.Deprecated;
 import kotlin.DeprecationLevel;
 import kotlin.ReplaceWith;
@@ -13,31 +13,26 @@ import kotlinx.serialization.json.JsonElement;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @Serializable
 public final class LogContext {
 
     @NotNull
-    public static final C2408a Companion = new C2408a();
+    public static final a Companion = new a();
 
-    /* JADX INFO: renamed from: a */
     @NotNull
-    public final String f1222a;
+    public final String a;
 
-    /* JADX INFO: renamed from: b */
     @Nullable
-    public final JsonElement f1223b;
+    public final JsonElement b;
 
-    /* JADX INFO: renamed from: c */
     @NotNull
-    public final String f1224c;
+    public final String c;
 
-    /* JADX INFO: renamed from: d */
     @NotNull
-    public final String f1225d;
+    public final String d;
 
-    /* JADX INFO: renamed from: com.contentsquare.android.internal.core.logmonitor.processing.LogContext$a */
-    public static final class C2408a {
+    public static final class a {
         @NotNull
         public final KSerializer<LogContext> serializer() {
             return LogContext$$serializer.INSTANCE;
@@ -51,46 +46,46 @@ public final class LogContext {
     @Deprecated(level = DeprecationLevel.HIDDEN, message = "This synthesized declaration should not be used directly", replaceWith = @ReplaceWith(expression = "", imports = {}))
     public LogContext(int i, String str, JsonElement jsonElement, @SerialName("screen_name") String str2, @SerialName("screen_url") String str3) {
         if ((i & 1) == 0) {
-            this.f1222a = "";
+            this.a = "";
         } else {
-            this.f1222a = str;
+            this.a = str;
         }
         if ((i & 2) == 0) {
-            this.f1223b = null;
+            this.b = null;
         } else {
-            this.f1223b = jsonElement;
+            this.b = jsonElement;
         }
         if ((i & 4) == 0) {
-            this.f1224c = "";
+            this.c = "";
         } else {
-            this.f1224c = str2;
+            this.c = str2;
         }
         if ((i & 8) == 0) {
-            this.f1225d = "";
+            this.d = "";
         } else {
-            this.f1225d = str3;
+            this.d = str3;
         }
         CsApplicationModule csApplicationModule = CsApplicationModule.getInstance();
         if (csApplicationModule != null) {
-            String str4 = ((C2793k2) csApplicationModule.getGesturesInterceptor()).f2810e;
-            this.f1224c = str4 == null ? "" : str4;
-            String str5 = ((C2793k2) csApplicationModule.getGesturesInterceptor()).f2809d;
-            this.f1225d = str5 != null ? str5 : "";
+            String str4 = ((C0197k2) csApplicationModule.getGesturesInterceptor()).e;
+            this.c = str4 == null ? "" : str4;
+            String str5 = ((C0197k2) csApplicationModule.getGesturesInterceptor()).d;
+            this.d = str5 != null ? str5 : "";
         }
     }
 
-    public LogContext(@NotNull String description, @Nullable JsonElement jsonElement) {
-        Intrinsics.checkNotNullParameter(description, "description");
-        this.f1222a = description;
-        this.f1223b = jsonElement;
-        this.f1224c = "";
-        this.f1225d = "";
+    public LogContext(@NotNull String str, @Nullable JsonElement jsonElement) {
+        Intrinsics.checkNotNullParameter(str, "description");
+        this.a = str;
+        this.b = jsonElement;
+        this.c = "";
+        this.d = "";
         CsApplicationModule csApplicationModule = CsApplicationModule.getInstance();
         if (csApplicationModule != null) {
-            String str = ((C2793k2) csApplicationModule.getGesturesInterceptor()).f2810e;
-            this.f1224c = str == null ? "" : str;
-            String str2 = ((C2793k2) csApplicationModule.getGesturesInterceptor()).f2809d;
-            this.f1225d = str2 != null ? str2 : "";
+            String str2 = ((C0197k2) csApplicationModule.getGesturesInterceptor()).e;
+            this.c = str2 == null ? "" : str2;
+            String str3 = ((C0197k2) csApplicationModule.getGesturesInterceptor()).d;
+            this.d = str3 != null ? str3 : "";
         }
     }
 }

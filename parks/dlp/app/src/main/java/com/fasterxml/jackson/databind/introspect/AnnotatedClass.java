@@ -12,7 +12,7 @@ import java.lang.reflect.Type;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class AnnotatedClass extends Annotated implements TypeResolutionContext {
     private static final Creators NO_CREATORS = new Creators(null, Collections.emptyList(), Collections.emptyList());
     protected final AnnotationIntrospector _annotationIntrospector;

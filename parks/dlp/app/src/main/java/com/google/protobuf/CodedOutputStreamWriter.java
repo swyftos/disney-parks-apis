@@ -6,7 +6,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class CodedOutputStreamWriter implements Writer {
     private final CodedOutputStream output;
 
@@ -502,8 +502,8 @@ final class CodedOutputStreamWriter implements Writer {
         }
     }
 
-    /* JADX INFO: renamed from: com.google.protobuf.CodedOutputStreamWriter$1 */
-    static /* synthetic */ class C43071 {
+    /* JADX INFO: renamed from: com.google.protobuf.CodedOutputStreamWriter$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$WireFormat$FieldType;
 
         static {
@@ -561,7 +561,7 @@ final class CodedOutputStreamWriter implements Writer {
     }
 
     private void writeDeterministicMap(int i, MapEntryLite.Metadata metadata, Map map) throws IOException {
-        switch (C43071.$SwitchMap$com$google$protobuf$WireFormat$FieldType[metadata.keyType.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$com$google$protobuf$WireFormat$FieldType[metadata.keyType.ordinal()]) {
             case 1:
                 Object obj = map.get(Boolean.FALSE);
                 if (obj != null) {

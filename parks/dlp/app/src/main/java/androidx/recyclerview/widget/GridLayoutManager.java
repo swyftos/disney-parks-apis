@@ -10,10 +10,9 @@ import android.view.ViewGroup;
 import android.widget.GridView;
 import androidx.annotation.NonNull;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class GridLayoutManager extends LinearLayoutManager {
     public static final int DEFAULT_SPAN_COUNT = -1;
     int[] mCachedBorders;
@@ -479,7 +478,7 @@ public class GridLayoutManager extends LinearLayoutManager {
             return;
         }
         assignSpans(recycler, state, i9, z2);
-        float f = BitmapDescriptorFactory.HUE_RED;
+        float f = 0.0f;
         int i11 = 0;
         for (int i12 = 0; i12 < i9; i12++) {
             View view = this.mSet[i12];

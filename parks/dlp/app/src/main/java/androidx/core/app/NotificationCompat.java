@@ -36,11 +36,10 @@ import androidx.annotation.RestrictTo;
 import androidx.core.R;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.LocusIdCompat;
-import androidx.core.content.p005pm.ShortcutInfoCompat;
+import androidx.core.content.pm.ShortcutInfoCompat;
 import androidx.core.graphics.drawable.IconCompat;
 import androidx.core.view.GravityCompat;
-import com.ReactNativeBlobUtil.ReactNativeBlobUtilConst;
-import com.facebook.react.modules.appstate.AppStateModule;
+import androidx.media3.common.MimeTypes;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.text.NumberFormat;
@@ -51,7 +50,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class NotificationCompat {
     public static final int BADGE_ICON_LARGE = 2;
     public static final int BADGE_ICON_NONE = 0;
@@ -1955,7 +1954,7 @@ public class NotificationCompat {
                 Bundle bundle = new Bundle();
                 CharSequence charSequence = this.mText;
                 if (charSequence != null) {
-                    bundle.putCharSequence("text", charSequence);
+                    bundle.putCharSequence(MimeTypes.BASE_TYPE_TEXT, charSequence);
                 }
                 bundle.putLong("time", this.mTimestamp);
                 Person person = this.mPerson;
@@ -1969,7 +1968,7 @@ public class NotificationCompat {
                 }
                 Uri uri = this.mDataUri;
                 if (uri != null) {
-                    bundle.putParcelable(ReactNativeBlobUtilConst.DATA_ENCODE_URI, uri);
+                    bundle.putParcelable("uri", uri);
                 }
                 Bundle bundle2 = this.mExtras;
                 if (bundle2 != null) {
@@ -2001,7 +2000,7 @@ public class NotificationCompat {
             static Message getMessageFromBundle(Bundle bundle) {
                 Person personBuild;
                 try {
-                    if (bundle.containsKey("text") && bundle.containsKey("time")) {
+                    if (bundle.containsKey(MimeTypes.BASE_TYPE_TEXT) && bundle.containsKey("time")) {
                         if (bundle.containsKey("person")) {
                             personBuild = Person.fromBundle(bundle.getBundle("person"));
                         } else if (bundle.containsKey("sender_person")) {
@@ -2009,9 +2008,9 @@ public class NotificationCompat {
                         } else {
                             personBuild = bundle.containsKey("sender") ? new Person.Builder().setName(bundle.getCharSequence("sender")).build() : null;
                         }
-                        Message message = new Message(bundle.getCharSequence("text"), bundle.getLong("time"), personBuild);
-                        if (bundle.containsKey("type") && bundle.containsKey(ReactNativeBlobUtilConst.DATA_ENCODE_URI)) {
-                            message.setData(bundle.getString("type"), (Uri) bundle.getParcelable(ReactNativeBlobUtilConst.DATA_ENCODE_URI));
+                        Message message = new Message(bundle.getCharSequence(MimeTypes.BASE_TYPE_TEXT), bundle.getLong("time"), personBuild);
+                        if (bundle.containsKey("type") && bundle.containsKey("uri")) {
+                            message.setData(bundle.getString("type"), (Uri) bundle.getParcelable("uri"));
                         }
                         if (bundle.containsKey("extras")) {
                             message.getExtras().putAll(bundle.getBundle("extras"));
@@ -2934,7 +2933,7 @@ public class NotificationCompat {
             }
 
             /* JADX INFO: renamed from: clone, reason: merged with bridge method [inline-methods] */
-            public WearableExtender m2370clone() {
+            public WearableExtender m223clone() {
                 WearableExtender wearableExtender = new WearableExtender();
                 wearableExtender.mFlags = this.mFlags;
                 wearableExtender.mInProgressLabel = this.mInProgressLabel;
@@ -3090,7 +3089,7 @@ public class NotificationCompat {
                 if (notificationArrayFromBundle != null) {
                     Collections.addAll(this.mPages, notificationArrayFromBundle);
                 }
-                this.mBackground = (Bitmap) bundle.getParcelable(AppStateModule.APP_STATE_BACKGROUND);
+                this.mBackground = (Bitmap) bundle.getParcelable("background");
                 this.mContentIcon = bundle.getInt("contentIcon");
                 this.mContentIconGravity = bundle.getInt("contentIconGravity", GravityCompat.END);
                 this.mContentActionIndex = bundle.getInt("contentActionIndex", -1);
@@ -3128,7 +3127,7 @@ public class NotificationCompat {
             }
             Bitmap bitmap = this.mBackground;
             if (bitmap != null) {
-                bundle.putParcelable(AppStateModule.APP_STATE_BACKGROUND, bitmap);
+                bundle.putParcelable("background", bitmap);
             }
             int i2 = this.mContentIcon;
             if (i2 != 0) {
@@ -3196,7 +3195,7 @@ public class NotificationCompat {
         }
 
         /* JADX INFO: renamed from: clone, reason: merged with bridge method [inline-methods] */
-        public WearableExtender m2371clone() {
+        public WearableExtender m224clone() {
             WearableExtender wearableExtender = new WearableExtender();
             wearableExtender.mActions = new ArrayList(this.mActions);
             wearableExtender.mFlags = this.mFlags;
@@ -3519,7 +3518,7 @@ public class NotificationCompat {
                 for (int i = 0; i < length; i++) {
                     Parcelable parcelable = parcelableArray[i];
                     if (parcelable instanceof Bundle) {
-                        String string = ((Bundle) parcelable).getString("text");
+                        String string = ((Bundle) parcelable).getString(MimeTypes.BASE_TYPE_TEXT);
                         strArr2[i] = string;
                         if (string != null) {
                         }
@@ -3547,7 +3546,7 @@ public class NotificationCompat {
             Parcelable[] parcelableArr = new Parcelable[length];
             for (int i = 0; i < length; i++) {
                 Bundle bundle2 = new Bundle();
-                bundle2.putString("text", unreadConversation.getMessages()[i]);
+                bundle2.putString(MimeTypes.BASE_TYPE_TEXT, unreadConversation.getMessages()[i]);
                 bundle2.putString("author", str);
                 parcelableArr[i] = bundle2;
             }

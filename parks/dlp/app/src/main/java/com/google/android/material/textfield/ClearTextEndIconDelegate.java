@@ -8,12 +8,11 @@ import android.animation.ValueAnimator;
 import android.text.Editable;
 import android.view.View;
 import android.widget.EditText;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.R;
 import com.google.android.material.animation.AnimationUtils;
 import com.google.android.material.motion.MotionUtils;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class ClearTextEndIconDelegate extends EndIconDelegate {
     private final int animationFadeDuration;
     private final TimeInterpolator animationFadeInterpolator;
@@ -156,7 +155,7 @@ class ClearTextEndIconDelegate extends EndIconDelegate {
 
     private void initAnimators() {
         ValueAnimator scaleAnimator = getScaleAnimator();
-        ValueAnimator alphaAnimator = getAlphaAnimator(BitmapDescriptorFactory.HUE_RED, 1.0f);
+        ValueAnimator alphaAnimator = getAlphaAnimator(0.0f, 1.0f);
         AnimatorSet animatorSet = new AnimatorSet();
         this.iconInAnim = animatorSet;
         animatorSet.playTogether(scaleAnimator, alphaAnimator);
@@ -166,7 +165,7 @@ class ClearTextEndIconDelegate extends EndIconDelegate {
                 ClearTextEndIconDelegate.this.endLayout.setEndIconVisible(true);
             }
         });
-        ValueAnimator alphaAnimator2 = getAlphaAnimator(1.0f, BitmapDescriptorFactory.HUE_RED);
+        ValueAnimator alphaAnimator2 = getAlphaAnimator(1.0f, 0.0f);
         this.iconOutAnim = alphaAnimator2;
         alphaAnimator2.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.textfield.ClearTextEndIconDelegate.2
             @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
@@ -190,6 +189,16 @@ class ClearTextEndIconDelegate extends EndIconDelegate {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Type inference fix 'apply assigned field type' failed
+    java.lang.UnsupportedOperationException: ArgType.getObject(), call class: class jadx.core.dex.instructions.args.ArgType$PrimitiveArg
+    	at jadx.core.dex.instructions.args.ArgType.getObject(ArgType.java:596)
+    	at jadx.core.dex.attributes.nodes.ClassTypeVarsAttr.getTypeVarsMapFor(ClassTypeVarsAttr.java:35)
+    	at jadx.core.dex.nodes.utils.TypeUtils.replaceClassGenerics(TypeUtils.java:177)
+    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.insertExplicitUseCast(FixTypesVisitor.java:397)
+    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.tryFieldTypeWithNewCasts(FixTypesVisitor.java:359)
+    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.applyFieldType(FixTypesVisitor.java:309)
+    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.visit(FixTypesVisitor.java:94)
+     */
     public /* synthetic */ void lambda$getAlphaAnimator$3(ValueAnimator valueAnimator) {
         this.endIconView.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
     }
@@ -208,6 +217,16 @@ class ClearTextEndIconDelegate extends EndIconDelegate {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Type inference fix 'apply assigned field type' failed
+    java.lang.UnsupportedOperationException: ArgType.getObject(), call class: class jadx.core.dex.instructions.args.ArgType$PrimitiveArg
+    	at jadx.core.dex.instructions.args.ArgType.getObject(ArgType.java:596)
+    	at jadx.core.dex.attributes.nodes.ClassTypeVarsAttr.getTypeVarsMapFor(ClassTypeVarsAttr.java:35)
+    	at jadx.core.dex.nodes.utils.TypeUtils.replaceClassGenerics(TypeUtils.java:177)
+    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.insertExplicitUseCast(FixTypesVisitor.java:397)
+    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.tryFieldTypeWithNewCasts(FixTypesVisitor.java:359)
+    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.applyFieldType(FixTypesVisitor.java:309)
+    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.visit(FixTypesVisitor.java:94)
+     */
     public /* synthetic */ void lambda$getScaleAnimator$4(ValueAnimator valueAnimator) {
         float fFloatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         this.endIconView.setScaleX(fFloatValue);

@@ -7,14 +7,14 @@ import org.junit.runner.FilterFactory;
 import org.junit.runner.FilterFactoryParams;
 import org.junit.runner.manipulation.Filter;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 abstract class CategoryFilterFactory implements FilterFactory {
     protected abstract Filter createFilter(List list);
 
     CategoryFilterFactory() {
     }
 
-    @Override // org.junit.runner.FilterFactory
+    /* JADX INFO: Thrown type has an unknown type hierarchy: org.junit.runner.FilterFactory$FilterNotCreatedException */
     public Filter createFilter(FilterFactoryParams filterFactoryParams) throws FilterFactory.FilterNotCreatedException {
         try {
             return createFilter(parseCategories(filterFactoryParams.getArgs()));

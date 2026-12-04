@@ -9,7 +9,7 @@ import kotlin.reflect.jvm.internal.impl.types.error.ErrorTypeKind;
 import kotlin.reflect.jvm.internal.impl.types.error.ErrorUtils;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class ErrorValue extends ConstantValue<Unit> {
 
     @NotNull
@@ -28,15 +28,15 @@ public abstract class ErrorValue extends ConstantValue<Unit> {
     public static final class ErrorValueWithMessage extends ErrorValue {
         private final String message;
 
-        public ErrorValueWithMessage(@NotNull String message) {
-            Intrinsics.checkNotNullParameter(message, "message");
-            this.message = message;
+        public ErrorValueWithMessage(@NotNull String str) {
+            Intrinsics.checkNotNullParameter(str, "message");
+            this.message = str;
         }
 
         @Override // kotlin.reflect.jvm.internal.impl.resolve.constants.ConstantValue
         @NotNull
-        public ErrorType getType(@NotNull ModuleDescriptor module) {
-            Intrinsics.checkNotNullParameter(module, "module");
+        public ErrorType getType(@NotNull ModuleDescriptor moduleDescriptor) {
+            Intrinsics.checkNotNullParameter(moduleDescriptor, "module");
             return ErrorUtils.createErrorType(ErrorTypeKind.ERROR_CONSTANT_VALUE, this.message);
         }
 
@@ -56,9 +56,9 @@ public abstract class ErrorValue extends ConstantValue<Unit> {
         }
 
         @NotNull
-        public final ErrorValue create(@NotNull String message) {
-            Intrinsics.checkNotNullParameter(message, "message");
-            return new ErrorValueWithMessage(message);
+        public final ErrorValue create(@NotNull String str) {
+            Intrinsics.checkNotNullParameter(str, "message");
+            return new ErrorValueWithMessage(str);
         }
     }
 }

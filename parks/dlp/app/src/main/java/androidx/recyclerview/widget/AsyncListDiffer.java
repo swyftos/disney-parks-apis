@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class AsyncListDiffer<T> {
     private static final Executor sMainThreadExecutor = new MainThreadExecutor();
     final AsyncDifferConfig mConfig;
@@ -142,7 +142,7 @@ public class AsyncListDiffer<T> {
                 AsyncListDiffer.this.mMainThreadExecutor.execute(new Runnable() { // from class: androidx.recyclerview.widget.AsyncListDiffer.1.2
                     @Override // java.lang.Runnable
                     public void run() {
-                        RunnableC11641 runnableC11641 = RunnableC11641.this;
+                        AnonymousClass1 anonymousClass1 = AnonymousClass1.this;
                         AsyncListDiffer asyncListDiffer = AsyncListDiffer.this;
                         if (asyncListDiffer.mMaxScheduledGeneration == i) {
                             asyncListDiffer.latchList(list, diffResultCalculateDiff, runnable);

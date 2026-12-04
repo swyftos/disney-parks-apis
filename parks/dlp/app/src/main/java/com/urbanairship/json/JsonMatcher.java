@@ -3,11 +3,12 @@ package com.urbanairship.json;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import com.urbanairship.Predicate;
+import expo.modules.interfaces.permissions.PermissionsResponse;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class JsonMatcher implements JsonSerializable, Predicate<JsonSerializable> {
     private final Boolean ignoreCase;
     private final String key;
@@ -25,10 +26,9 @@ public class JsonMatcher implements JsonSerializable, Predicate<JsonSerializable
     @NonNull
     /* JADX INFO: renamed from: toJsonValue */
     public JsonValue getJsonValue() {
-        return JsonMap.newBuilder().putOpt("key", this.key).putOpt("scope", this.scopeList).put("value", this.value).putOpt("ignore_case", this.ignoreCase).build().getJsonValue();
+        return JsonMap.newBuilder().putOpt("key", this.key).putOpt(PermissionsResponse.SCOPE_KEY, this.scopeList).put("value", this.value).putOpt("ignore_case", this.ignoreCase).build().getJsonValue();
     }
 
-    @Override // com.urbanairship.Predicate
     public boolean apply(@Nullable JsonSerializable jsonSerializable) {
         JsonValue jsonValue = jsonSerializable == null ? JsonValue.NULL : jsonSerializable.getJsonValue();
         Iterator it = this.scopeList.iterator();
@@ -56,7 +56,7 @@ public class JsonMatcher implements JsonSerializable, Predicate<JsonSerializable
             throw new JsonException("JsonMatcher must contain a value matcher.");
         }
         Builder valueMatcher = newBuilder().setKey(jsonMapOptMap.opt("key").getString()).setValueMatcher(ValueMatcher.parse(jsonMapOptMap.get("value")));
-        JsonValue jsonValueOpt = jsonMapOptMap.opt("scope");
+        JsonValue jsonValueOpt = jsonMapOptMap.opt(PermissionsResponse.SCOPE_KEY);
         if (jsonValueOpt.isString()) {
             valueMatcher.setScope(jsonValueOpt.optString());
         } else if (jsonValueOpt.isJsonList()) {

@@ -13,7 +13,7 @@ import java.text.DateFormat;
 import java.util.Locale;
 import java.util.TimeZone;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class BaseSettings implements Serializable {
     private static final TimeZone DEFAULT_TIMEZONE = TimeZone.getTimeZone("UTC");
     private static final long serialVersionUID = 1;

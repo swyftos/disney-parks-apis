@@ -15,7 +15,7 @@ import kotlin.reflect.jvm.internal.impl.descriptors.deserialization.PlatformDepe
 import kotlin.reflect.jvm.internal.impl.storage.StorageManager;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface BuiltInsLoader {
 
     @NotNull
@@ -26,8 +26,7 @@ public interface BuiltInsLoader {
 
     public static final class Companion {
         static final /* synthetic */ Companion $$INSTANCE = new Companion();
-        private static final Lazy Instance$delegate = LazyKt.lazy(LazyThreadSafetyMode.PUBLICATION, (Function0) new Function0() { // from class: kotlin.reflect.jvm.internal.impl.builtins.BuiltInsLoader$Companion$$Lambda$0
-            @Override // kotlin.jvm.functions.Function0
+        private static final Lazy Instance$delegate = LazyKt.lazy(LazyThreadSafetyMode.PUBLICATION, new Function0() { // from class: kotlin.reflect.jvm.internal.impl.builtins.BuiltInsLoader$Companion$$Lambda$0
             public Object invoke() {
                 return BuiltInsLoader.Companion.Instance_delegate$lambda$0();
             }

@@ -1,13 +1,12 @@
 package com.google.common.reflect;
 
-import com.urbanairship.json.matchers.ExactValueMatcher;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
 import java.util.Arrays;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public abstract class AbstractInvocationHandler implements InvocationHandler {
     private static final Object[] NO_ARGS = new Object[0];
 
@@ -23,7 +22,7 @@ public abstract class AbstractInvocationHandler implements InvocationHandler {
         if (objArr.length == 0 && method.getName().equals("hashCode")) {
             return Integer.valueOf(hashCode());
         }
-        if (objArr.length == 1 && method.getName().equals(ExactValueMatcher.EQUALS_VALUE_KEY) && method.getParameterTypes()[0] == Object.class) {
+        if (objArr.length == 1 && method.getName().equals("equals") && method.getParameterTypes()[0] == Object.class) {
             Object obj2 = objArr[0];
             if (obj2 == null) {
                 return Boolean.FALSE;

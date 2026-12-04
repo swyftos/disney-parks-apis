@@ -4,9 +4,8 @@ import android.content.Intent;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
-import ch.qos.logback.core.CoreConstants;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class NotificationInfo {
     private final PushMessage message;
     private final int notificationId;
@@ -43,6 +42,6 @@ public class NotificationInfo {
 
     @NonNull
     public String toString() {
-        return "NotificationInfo{alert=" + this.message.getAlert() + ", notificationId=" + this.notificationId + ", notificationTag='" + this.notificationTag + CoreConstants.SINGLE_QUOTE_CHAR + '}';
+        return "NotificationInfo{alert=" + this.message.getAlert() + ", notificationId=" + this.notificationId + ", notificationTag='" + this.notificationTag + "'}";
     }
 }

@@ -33,7 +33,6 @@ import androidx.core.view.PointerIconCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.widget.TextViewCompat;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.animation.AnimationUtils;
 import com.google.android.material.badge.BadgeDrawable;
 import com.google.android.material.badge.BadgeUtils;
@@ -41,7 +40,7 @@ import com.google.android.material.motion.MotionUtils;
 import com.google.android.material.resources.MaterialResources;
 import com.google.android.material.ripple.RippleUtils;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public abstract class NavigationBarItemView extends FrameLayout implements MenuView.ItemView {
     private static final ActiveIndicatorTransform ACTIVE_INDICATOR_LABELED_TRANSFORM;
@@ -83,16 +82,13 @@ public abstract class NavigationBarItemView extends FrameLayout implements MenuV
     @LayoutRes
     protected abstract int getItemLayoutResId();
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
     public boolean prefersCondensedTitle() {
         return false;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
     public void setShortcut(boolean z, char c) {
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
     public boolean showsIcon() {
         return true;
     }
@@ -108,7 +104,7 @@ public abstract class NavigationBarItemView extends FrameLayout implements MenuV
         this.itemPosition = -1;
         this.activeTextAppearance = 0;
         this.activeIndicatorTransform = ACTIVE_INDICATOR_LABELED_TRANSFORM;
-        this.activeIndicatorProgress = BitmapDescriptorFactory.HUE_RED;
+        this.activeIndicatorProgress = 0.0f;
         this.activeIndicatorEnabled = false;
         this.activeIndicatorDesiredWidth = 0;
         this.activeIndicatorDesiredHeight = 0;
@@ -158,7 +154,6 @@ public abstract class NavigationBarItemView extends FrameLayout implements MenuV
         return getSuggestedIconHeight() + (this.labelGroup.getVisibility() == 0 ? this.activeIndicatorLabelPadding : 0) + layoutParams.topMargin + this.labelGroup.getMeasuredHeight() + layoutParams.bottomMargin;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
     public void initialize(@NonNull MenuItemImpl menuItemImpl, int i) {
         CharSequence title;
         this.itemData = menuItemImpl;
@@ -184,7 +179,7 @@ public abstract class NavigationBarItemView extends FrameLayout implements MenuV
     void clear() {
         removeBadge();
         this.itemData = null;
-        this.activeIndicatorProgress = BitmapDescriptorFactory.HUE_RED;
+        this.activeIndicatorProgress = 0.0f;
         this.initialized = false;
     }
 
@@ -217,13 +212,11 @@ public abstract class NavigationBarItemView extends FrameLayout implements MenuV
         }
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
     @Nullable
     public MenuItemImpl getItemData() {
         return this.itemData;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
     public void setTitle(@Nullable CharSequence charSequence) {
         this.smallLabel.setText(charSequence);
         this.largeLabel.setText(charSequence);
@@ -238,7 +231,6 @@ public abstract class NavigationBarItemView extends FrameLayout implements MenuV
         TooltipCompat.setTooltipText(this, charSequence);
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
     public void setCheckable(boolean z) {
         refreshDrawableState();
     }
@@ -301,7 +293,6 @@ public abstract class NavigationBarItemView extends FrameLayout implements MenuV
         }
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
     public void setChecked(boolean z) {
         TextView textView = this.largeLabel;
         textView.setPivotX(textView.getWidth() / 2);
@@ -311,7 +302,7 @@ public abstract class NavigationBarItemView extends FrameLayout implements MenuV
         textView3.setPivotX(textView3.getWidth() / 2);
         TextView textView4 = this.smallLabel;
         textView4.setPivotY(textView4.getBaseline());
-        maybeAnimateActiveIndicatorToProgress(z ? 1.0f : BitmapDescriptorFactory.HUE_RED);
+        maybeAnimateActiveIndicatorToProgress(z ? 1.0f : 0.0f);
         int i = this.labelVisibilityMode;
         if (i != -1) {
             if (i == 0) {
@@ -427,7 +418,7 @@ public abstract class NavigationBarItemView extends FrameLayout implements MenuV
         view.setPadding(view.getPaddingLeft(), view.getPaddingTop(), view.getPaddingRight(), i);
     }
 
-    @Override // android.view.View, androidx.appcompat.view.menu.MenuView.ItemView
+    @Override // android.view.View
     public void setEnabled(boolean z) {
         super.setEnabled(z);
         this.smallLabel.setEnabled(z);
@@ -436,7 +427,7 @@ public abstract class NavigationBarItemView extends FrameLayout implements MenuV
         if (z) {
             ViewCompat.setPointerIcon(this, PointerIconCompat.getSystemIcon(getContext(), 1002));
         } else {
-            ViewCompat.setPointerIcon(this, null);
+            ViewCompat.setPointerIcon(this, (PointerIconCompat) null);
         }
     }
 
@@ -451,7 +442,6 @@ public abstract class NavigationBarItemView extends FrameLayout implements MenuV
         return iArrOnCreateDrawableState;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
     public void setIcon(@Nullable Drawable drawable) {
         if (drawable == this.originalIconDrawable) {
             return;
@@ -755,7 +745,7 @@ public abstract class NavigationBarItemView extends FrameLayout implements MenuV
         }
 
         protected float calculateAlpha(float f, float f2) {
-            return AnimationUtils.lerp(BitmapDescriptorFactory.HUE_RED, 1.0f, f2 == BitmapDescriptorFactory.HUE_RED ? 0.8f : 0.0f, f2 == BitmapDescriptorFactory.HUE_RED ? 1.0f : 0.2f, f);
+            return AnimationUtils.lerp(0.0f, 1.0f, f2 == 0.0f ? 0.8f : 0.0f, f2 == 0.0f ? 1.0f : 0.2f, f);
         }
 
         protected float calculateScaleX(float f, float f2) {

@@ -35,7 +35,7 @@ import org.bouncycastle.operator.OperatorCreationException;
 import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.Store;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class TimeStampToken {
     CertID certID;
     CMSSignedData tsToken;
@@ -128,7 +128,7 @@ public class TimeStampToken {
     }
 
     public byte[] getEncoded() throws IOException {
-        return this.tsToken.getEncoded(ASN1Encoding.f4000DL);
+        return this.tsToken.getEncoded(ASN1Encoding.DL);
     }
 
     public byte[] getEncoded(String str) throws IOException {

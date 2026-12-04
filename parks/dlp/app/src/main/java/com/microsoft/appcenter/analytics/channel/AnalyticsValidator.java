@@ -20,7 +20,7 @@ import java.util.List;
 import java.util.ListIterator;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class AnalyticsValidator extends AbstractChannelListener {
     private boolean validateLog(LogWithNameAndProperties logWithNameAndProperties) {
         String strValidateName = validateName(logWithNameAndProperties.getName(), logWithNameAndProperties.getType());
@@ -141,7 +141,7 @@ public class AnalyticsValidator extends AbstractChannelListener {
     private static TypedProperty copyProperty(TypedProperty typedProperty, String str) {
         TypedProperty typedProperty2;
         String type = typedProperty.getType();
-        if ("boolean".equals(type)) {
+        if (BooleanTypedProperty.TYPE.equals(type)) {
             BooleanTypedProperty booleanTypedProperty = new BooleanTypedProperty();
             booleanTypedProperty.setValue(((BooleanTypedProperty) typedProperty).getValue());
             typedProperty2 = booleanTypedProperty;

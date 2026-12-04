@@ -8,13 +8,11 @@ import org.bouncycastle.asn1.nist.NISTObjectIdentifiers;
 import org.bouncycastle.crypto.Digest;
 import org.bouncycastle.util.Integers;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class XMSSParameters {
     private static final Map paramsLookupTable;
     private final int height;
-
-    /* JADX INFO: renamed from: k */
-    private final int f4917k;
+    private final int k;
     private final XMSSOid oid;
     private final String treeDigest;
     private final ASN1ObjectIdentifier treeDigestOID;
@@ -55,7 +53,7 @@ public final class XMSSParameters {
             throw new NullPointerException("digest == null");
         }
         this.height = i;
-        this.f4917k = determineMinK();
+        this.k = determineMinK();
         String digestName = DigestUtil.getDigestName(aSN1ObjectIdentifier);
         this.treeDigest = digestName;
         this.treeDigestOID = aSN1ObjectIdentifier;
@@ -95,7 +93,7 @@ public final class XMSSParameters {
     }
 
     int getK() {
-        return this.f4917k;
+        return this.k;
     }
 
     int getLen() {

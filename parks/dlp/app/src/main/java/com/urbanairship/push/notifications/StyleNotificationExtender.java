@@ -14,9 +14,8 @@ import com.urbanairship.util.UAStringUtil;
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.util.Iterator;
-import org.bouncycastle.i18n.ErrorBundle;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class StyleNotificationExtender implements NotificationCompat.Extender {
     private final Context context;
     private NotificationCompat.Style defaultStyle;
@@ -33,7 +32,6 @@ public class StyleNotificationExtender implements NotificationCompat.Extender {
         return this;
     }
 
-    @Override // androidx.core.app.NotificationCompat.Extender
     @NonNull
     public NotificationCompat.Builder extend(@NonNull NotificationCompat.Builder builder) {
         NotificationCompat.Style style;
@@ -62,11 +60,11 @@ public class StyleNotificationExtender implements NotificationCompat.Extender {
                 case "big_picture":
                     return applyBigPictureStyle(builder, jsonMapOptMap);
                 default:
-                    UALog.m1744e("Unrecognized notification style type: %s", strOptString);
+                    UALog.e("Unrecognized notification style type: %s", new Object[]{strOptString});
                     return false;
             }
         } catch (JsonException e) {
-            UALog.m1746e(e, "Failed to parse notification style payload.", new Object[0]);
+            UALog.e(e, "Failed to parse notification style payload.", new Object[0]);
             return false;
         }
     }
@@ -74,7 +72,7 @@ public class StyleNotificationExtender implements NotificationCompat.Extender {
     private boolean applyBigTextStyle(NotificationCompat.Builder builder, JsonMap jsonMap) {
         NotificationCompat.BigTextStyle bigTextStyle = new NotificationCompat.BigTextStyle();
         String string = jsonMap.opt("title").getString();
-        String string2 = jsonMap.opt(ErrorBundle.SUMMARY_ENTRY).getString();
+        String string2 = jsonMap.opt("summary").getString();
         String string3 = jsonMap.opt("big_text").getString();
         if (!UAStringUtil.isEmpty(string3)) {
             bigTextStyle.bigText(string3);
@@ -92,7 +90,7 @@ public class StyleNotificationExtender implements NotificationCompat.Extender {
     private boolean applyBigPictureStyle(NotificationCompat.Builder builder, JsonMap jsonMap) {
         NotificationCompat.BigPictureStyle bigPictureStyle = new NotificationCompat.BigPictureStyle();
         String string = jsonMap.opt("title").getString();
-        String string2 = jsonMap.opt(ErrorBundle.SUMMARY_ENTRY).getString();
+        String string2 = jsonMap.opt("summary").getString();
         try {
             Bitmap bitmapFetchBigImage = NotificationUtils.fetchBigImage(this.context, new URL(jsonMap.opt("big_picture").optString()));
             if (bitmapFetchBigImage == null) {
@@ -110,7 +108,7 @@ public class StyleNotificationExtender implements NotificationCompat.Extender {
             builder.setStyle(bigPictureStyle);
             return true;
         } catch (MalformedURLException e) {
-            UALog.m1746e(e, "Malformed big picture URL.", new Object[0]);
+            UALog.e(e, "Malformed big picture URL.", new Object[0]);
             return false;
         }
     }
@@ -118,7 +116,7 @@ public class StyleNotificationExtender implements NotificationCompat.Extender {
     private void applyInboxStyle(NotificationCompat.Builder builder, JsonMap jsonMap) {
         NotificationCompat.InboxStyle inboxStyle = new NotificationCompat.InboxStyle();
         String string = jsonMap.opt("title").getString();
-        String string2 = jsonMap.opt(ErrorBundle.SUMMARY_ENTRY).getString();
+        String string2 = jsonMap.opt("summary").getString();
         Iterator<JsonValue> it = jsonMap.opt("lines").optList().iterator();
         while (it.hasNext()) {
             String string3 = it.next().getString();

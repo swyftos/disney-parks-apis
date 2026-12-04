@@ -2,9 +2,8 @@ package io.cucumber.datatable.dependency.com.fasterxml.jackson.core.util;
 
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonGenerator;
 import java.io.IOException;
-import org.apache.commons.lang3.SystemProperties;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class DefaultIndenter extends DefaultPrettyPrinter.NopIndenter {
     public static final DefaultIndenter SYSTEM_LINEFEED_INSTANCE;
     public static final String SYS_LF;
@@ -21,7 +20,7 @@ public class DefaultIndenter extends DefaultPrettyPrinter.NopIndenter {
     static {
         String property;
         try {
-            property = System.getProperty(SystemProperties.LINE_SEPARATOR);
+            property = System.getProperty("line.separator");
         } catch (Throwable unused) {
             property = "\n";
         }

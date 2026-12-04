@@ -5,6 +5,7 @@ import com.amazonaws.ResponseMetadata;
 import com.amazonaws.internal.CRC32MismatchException;
 import com.amazonaws.logging.Log;
 import com.amazonaws.logging.LogFactory;
+import com.amazonaws.services.s3.Headers;
 import com.amazonaws.transform.JsonUnmarshallerContext;
 import com.amazonaws.transform.Unmarshaller;
 import com.amazonaws.transform.VoidJsonUnmarshaller;
@@ -19,7 +20,7 @@ import java.io.InputStreamReader;
 import java.util.HashMap;
 import java.util.zip.GZIPInputStream;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class JsonResponseHandler<T> implements HttpResponseHandler<AmazonWebServiceResponse<T>> {
     private static final Log log = LogFactory.getLog("com.amazonaws.request");
     public boolean needsConnectionLeftOpen = false;
@@ -48,8 +49,8 @@ public class JsonResponseHandler<T> implements HttpResponseHandler<AmazonWebServ
             rawContent = new ByteArrayInputStream("{}".getBytes(StringUtils.UTF8));
         }
         log2.debug("CRC32Checksum = " + str);
-        log2.debug("content encoding = " + httpResponse.getHeaders().get("Content-Encoding"));
-        boolean zEquals = "gzip".equals(httpResponse.getHeaders().get("Content-Encoding"));
+        log2.debug("content encoding = " + httpResponse.getHeaders().get(Headers.CONTENT_ENCODING));
+        boolean zEquals = "gzip".equals(httpResponse.getHeaders().get(Headers.CONTENT_ENCODING));
         if (str != null) {
             cRC32ChecksumCalculatingInputStream = new CRC32ChecksumCalculatingInputStream(rawContent);
             rawContent = cRC32ChecksumCalculatingInputStream;

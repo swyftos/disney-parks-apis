@@ -11,7 +11,7 @@ import java.util.Comparator;
 import java.util.Map;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @Immutable
 @Beta
 public final class ElementOrder<T> {
@@ -91,8 +91,8 @@ public final class ElementOrder<T> {
         return toStringHelperAdd.toString();
     }
 
-    /* JADX INFO: renamed from: com.google.common.graph.ElementOrder$1 */
-    static /* synthetic */ class C40181 {
+    /* JADX INFO: renamed from: com.google.common.graph.ElementOrder$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$google$common$graph$ElementOrder$Type;
 
         static {
@@ -118,7 +118,7 @@ public final class ElementOrder<T> {
     }
 
     Map createMap(int i) {
-        int i2 = C40181.$SwitchMap$com$google$common$graph$ElementOrder$Type[this.type.ordinal()];
+        int i2 = AnonymousClass1.$SwitchMap$com$google$common$graph$ElementOrder$Type[this.type.ordinal()];
         if (i2 == 1) {
             return Maps.newHashMapWithExpectedSize(i);
         }

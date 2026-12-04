@@ -9,6 +9,7 @@ import android.util.Base64;
 import androidx.annotation.Nullable;
 import androidx.annotation.RawRes;
 import androidx.annotation.WorkerThread;
+import ch.qos.logback.core.net.SyslogConstants;
 import com.airbnb.lottie.model.Font;
 import com.airbnb.lottie.model.LottieCompositionCache;
 import com.airbnb.lottie.network.NetworkCache;
@@ -16,9 +17,8 @@ import com.airbnb.lottie.parser.LottieCompositionMoshiParser;
 import com.airbnb.lottie.parser.moshi.JsonReader;
 import com.airbnb.lottie.utils.Logger;
 import com.airbnb.lottie.utils.Utils;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
-import com.google.common.base.Ascii;
-import com.google.mlkit.common.sdkinternal.Constants;
+import com.amazonaws.services.s3.model.InstructionFileId;
+import com.contentsquare.android.core.utils.UriBuilder;
 import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -41,12 +41,12 @@ import okio.Okio;
 import okio.Source;
 import org.json.JSONObject;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class LottieCompositionFactory {
     private static final Map taskCache = new HashMap();
     private static final Set taskIdleListeners = new HashSet();
     private static final byte[] ZIP_MAGIC = {80, 75, 3, 4};
-    private static final byte[] GZIP_MAGIC = {Ascii.f3534US, -117, 8};
+    private static final byte[] GZIP_MAGIC = {31, -117, 8};
 
     public static void setMaxCacheSize(int i) {
         LottieCompositionCache.getInstance().resize(i);
@@ -55,7 +55,7 @@ public class LottieCompositionFactory {
     public static void clearCache(Context context) {
         taskCache.clear();
         LottieCompositionCache.getInstance().clear();
-        NetworkCache networkCache = C1806L.networkCache(context);
+        NetworkCache networkCache = L.networkCache(context);
         if (networkCache != null) {
             networkCache.clear();
         }
@@ -85,7 +85,7 @@ public class LottieCompositionFactory {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ LottieResult lambda$fromUrl$0(Context context, String str, String str2) {
-        LottieResult<LottieComposition> lottieResultFetchSync = C1806L.networkFetcher(context).fetchSync(context, str, str2);
+        LottieResult<LottieComposition> lottieResultFetchSync = L.networkFetcher(context).fetchSync(context, str, str2);
         if (str2 != null && lottieResultFetchSync.getValue() != null) {
             LottieCompositionCache.getInstance().put(str2, lottieResultFetchSync.getValue());
         }
@@ -103,7 +103,7 @@ public class LottieCompositionFactory {
         if (lottieComposition != null) {
             return new LottieResult<>(lottieComposition);
         }
-        LottieResult<LottieComposition> lottieResultFetchSync = C1806L.networkFetcher(context).fetchSync(context, str, str2);
+        LottieResult<LottieComposition> lottieResultFetchSync = L.networkFetcher(context).fetchSync(context, str, str2);
         if (str2 != null && lottieResultFetchSync.getValue() != null) {
             LottieCompositionCache.getInstance().put(str2, lottieResultFetchSync.getValue());
         }
@@ -143,7 +143,7 @@ public class LottieCompositionFactory {
             if (isGzipCompressed(bufferedSourceBuffer).booleanValue()) {
                 return fromJsonInputStreamSync(new GZIPInputStream(bufferedSourceBuffer.inputStream()), str2);
             }
-            return fromJsonReaderSync(JsonReader.m433of(bufferedSourceBuffer), str2);
+            return fromJsonReaderSync(JsonReader.of(bufferedSourceBuffer), str2);
         } catch (IOException e) {
             return new LottieResult<>((Throwable) e);
         }
@@ -196,7 +196,7 @@ public class LottieCompositionFactory {
                     return new LottieResult<>((Throwable) e);
                 }
             }
-            return fromJsonReaderSync(JsonReader.m433of(bufferedSourceBuffer), str);
+            return fromJsonReaderSync(JsonReader.of(bufferedSourceBuffer), str);
         } catch (Resources.NotFoundException e2) {
             return new LottieResult<>((Throwable) e2);
         }
@@ -310,7 +310,7 @@ public class LottieCompositionFactory {
 
     @WorkerThread
     public static LottieResult<LottieComposition> fromJsonSourceSync(Source source, @Nullable String str, boolean z) {
-        return fromJsonReaderSyncInternal(JsonReader.m433of(Okio.buffer(source)), str, z);
+        return fromJsonReaderSyncInternal(JsonReader.of(Okio.buffer(source)), str, z);
     }
 
     public static LottieTask<LottieComposition> fromJsonReader(final JsonReader jsonReader, @Nullable final String str) {
@@ -439,10 +439,10 @@ public class LottieCompositionFactory {
             String name = nextEntry.getName();
             if (name.contains("__MACOSX")) {
                 zipInputStream.closeEntry();
-            } else if (nextEntry.getName().equalsIgnoreCase(Constants.AUTOML_IMAGE_LABELING_MANIFEST_JSON_FILE_NAME)) {
+            } else if (nextEntry.getName().equalsIgnoreCase("manifest.json")) {
                 zipInputStream.closeEntry();
-            } else if (nextEntry.getName().contains(".json")) {
-                lottieComposition2 = (LottieComposition) fromJsonReaderSyncInternal(JsonReader.m433of(Okio.buffer(Okio.source(zipInputStream))), null, false).getValue();
+            } else if (nextEntry.getName().contains(UriBuilder.CONFIG_ENDPOINT_EXTENSION)) {
+                lottieComposition2 = (LottieComposition) fromJsonReaderSyncInternal(JsonReader.of(Okio.buffer(Okio.source(zipInputStream))), null, false).getValue();
             } else if (name.contains(".png") || name.contains(".webp") || name.contains(".jpg") || name.contains(".jpeg")) {
                 String[] strArrSplit = name.split("/");
                 map.put(strArrSplit[strArrSplit.length - 1], BitmapFactory.decodeStream(zipInputStream));
@@ -470,11 +470,6 @@ public class LottieCompositionFactory {
                             fileOutputStream2.flush();
                             fileOutputStream2.close();
                             fileOutputStream.close();
-                            Typeface typefaceCreateFromFile = Typeface.createFromFile(file);
-                            if (!file.delete()) {
-                                Logger.warning("Failed to delete temp font file " + file.getAbsolutePath() + InstructionFileId.DOT);
-                            }
-                            map2.put(str3, typefaceCreateFromFile);
                         } catch (Throwable th) {
                             try {
                                 fileOutputStream2.close();
@@ -494,6 +489,11 @@ public class LottieCompositionFactory {
                 } catch (Throwable th5) {
                     Logger.warning("Unable to save font " + str3 + " to the temporary file: " + str2 + ". ", th5);
                 }
+                Typeface typefaceCreateFromFile = Typeface.createFromFile(file);
+                if (!file.delete()) {
+                    Logger.warning("Failed to delete temp font file " + file.getAbsolutePath() + InstructionFileId.DOT);
+                }
+                map2.put(str3, typefaceCreateFromFile);
             } else {
                 zipInputStream.closeEntry();
             }
@@ -530,7 +530,7 @@ public class LottieCompositionFactory {
                 String fileName = value.getFileName();
                 BitmapFactory.Options options = new BitmapFactory.Options();
                 options.inScaled = true;
-                options.inDensity = 160;
+                options.inDensity = SyslogConstants.LOG_LOCAL4;
                 if (fileName.startsWith("data:") && fileName.indexOf("base64,") > 0) {
                     try {
                         byte[] bArrDecode = Base64.decode(fileName.substring(fileName.indexOf(44) + 1), 0);

@@ -1,17 +1,16 @@
 package androidx.fragment.app;
 
 import android.util.Log;
-import androidx.lifecycle.ViewModel;
-import androidx.lifecycle.ViewModelProvider;
-import androidx.lifecycle.ViewModelStore;
-import ch.qos.logback.core.CoreConstants;
+import androidx.savedstate.ViewModel;
+import androidx.savedstate.ViewModelProvider;
+import androidx.savedstate.ViewModelStore;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class FragmentManagerViewModel extends ViewModel {
     private static final ViewModelProvider.Factory FACTORY = new ViewModelProvider.Factory() { // from class: androidx.fragment.app.FragmentManagerViewModel.1
         @Override // androidx.lifecycle.ViewModelProvider.Factory
@@ -39,7 +38,7 @@ final class FragmentManagerViewModel extends ViewModel {
         this.mIsStateSaved = z;
     }
 
-    @Override // androidx.lifecycle.ViewModel
+    @Override // androidx.savedstate.ViewModel
     protected void onCleared() {
         if (FragmentManager.isLoggingEnabled(3)) {
             Log.d(FragmentManager.TAG, "onCleared called for " + this);
@@ -242,7 +241,7 @@ final class FragmentManagerViewModel extends ViewModel {
                 sb.append(", ");
             }
         }
-        sb.append(CoreConstants.RIGHT_PARENTHESIS_CHAR);
+        sb.append(')');
         return sb.toString();
     }
 }

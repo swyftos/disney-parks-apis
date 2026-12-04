@@ -5,7 +5,7 @@ import java.lang.reflect.Method;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class Java16RecordComponentsLoader {
     public static final Java16RecordComponentsLoader INSTANCE = new Java16RecordComponentsLoader();
     private static Cache _cache;
@@ -52,24 +52,24 @@ final class Java16RecordComponentsLoader {
         return cacheBuildCache;
     }
 
-    public final Class loadGetType(Object recordComponent) throws IllegalAccessException, InvocationTargetException {
-        Intrinsics.checkNotNullParameter(recordComponent, "recordComponent");
-        Method getType = initCache(recordComponent).getGetType();
+    public final Class loadGetType(Object obj) throws IllegalAccessException, InvocationTargetException {
+        Intrinsics.checkNotNullParameter(obj, "recordComponent");
+        Method getType = initCache(obj).getGetType();
         if (getType == null) {
             return null;
         }
-        Object objInvoke = getType.invoke(recordComponent, new Object[0]);
+        Object objInvoke = getType.invoke(obj, new Object[0]);
         Intrinsics.checkNotNull(objInvoke, "null cannot be cast to non-null type java.lang.Class<*>");
         return (Class) objInvoke;
     }
 
-    public final Method loadGetAccessor(Object recordComponent) throws IllegalAccessException, InvocationTargetException {
-        Intrinsics.checkNotNullParameter(recordComponent, "recordComponent");
-        Method getAccessor = initCache(recordComponent).getGetAccessor();
+    public final Method loadGetAccessor(Object obj) throws IllegalAccessException, InvocationTargetException {
+        Intrinsics.checkNotNullParameter(obj, "recordComponent");
+        Method getAccessor = initCache(obj).getGetAccessor();
         if (getAccessor == null) {
             return null;
         }
-        Object objInvoke = getAccessor.invoke(recordComponent, new Object[0]);
+        Object objInvoke = getAccessor.invoke(obj, new Object[0]);
         Intrinsics.checkNotNull(objInvoke, "null cannot be cast to non-null type java.lang.reflect.Method");
         return (Method) objInvoke;
     }

@@ -5,7 +5,7 @@ import java.security.cert.CertPath;
 import java.security.cert.X509Certificate;
 import java.util.Date;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class PKIXCertRevocationCheckerParameters {
     private final CertPath certPath;
     private final int index;

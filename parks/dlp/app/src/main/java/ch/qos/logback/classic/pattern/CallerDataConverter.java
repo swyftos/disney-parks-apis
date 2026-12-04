@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class CallerDataConverter extends ClassicConverter {
     public static final String DEFAULT_CALLER_LINE_PREFIX = "Caller+";
     public static final String DEFAULT_RANGE_DELIMITER = "..";

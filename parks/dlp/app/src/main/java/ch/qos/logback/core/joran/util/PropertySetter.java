@@ -5,21 +5,21 @@ import ch.qos.logback.core.joran.spi.DefaultNestedComponentRegistry;
 import ch.qos.logback.core.spi.ContextAwareBase;
 import ch.qos.logback.core.util.AggregationType;
 import ch.qos.logback.core.util.PropertySetterException;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
+import com.amazonaws.services.s3.model.InstructionFileId;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class PropertySetter extends ContextAwareBase {
     protected MethodDescriptor[] methodDescriptors;
     protected Object obj;
     protected Class<?> objClass;
     protected PropertyDescriptor[] propertyDescriptors;
 
-    /* JADX INFO: renamed from: ch.qos.logback.core.joran.util.PropertySetter$1 */
-    static /* synthetic */ class C17231 {
+    /* JADX INFO: renamed from: ch.qos.logback.core.joran.util.PropertySetter$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$ch$qos$logback$core$util$AggregationType;
 
         static {
@@ -153,7 +153,7 @@ public class PropertySetter extends ContextAwareBase {
         Method methodFindAdderMethod = findAdderMethod(str);
         if (methodFindAdderMethod != null) {
             AggregationType aggregationTypeComputeRawAggregationType = computeRawAggregationType(methodFindAdderMethod);
-            int i = C17231.$SwitchMap$ch$qos$logback$core$util$AggregationType[aggregationTypeComputeRawAggregationType.ordinal()];
+            int i = AnonymousClass1.$SwitchMap$ch$qos$logback$core$util$AggregationType[aggregationTypeComputeRawAggregationType.ordinal()];
             if (i == 1) {
                 return AggregationType.NOT_FOUND;
             }

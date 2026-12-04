@@ -25,7 +25,7 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class SynchronizedCaptureSessionImpl extends SynchronizedCaptureSessionBaseImpl {
     private final ForceCloseDeferrableSurface mCloseSurfaceQuirk;
     private final AtomicBoolean mClosed;
@@ -217,6 +217,6 @@ class SynchronizedCaptureSessionImpl extends SynchronizedCaptureSessionBaseImpl 
     }
 
     void debugLog(String str) {
-        Logger.m28d("SyncCaptureSessionImpl", "[" + this + "] " + str);
+        Logger.d("SyncCaptureSessionImpl", "[" + this + "] " + str);
     }
 }

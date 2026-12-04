@@ -1,5 +1,8 @@
 package javax.xml.bind;
 
+import cucumber.util.Encoding;
+import gherkin.GherkinLanguageConstants;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonPointer;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
@@ -16,7 +19,7 @@ import java.util.logging.ConsoleHandler;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 abstract class ContextFinder {
     private static ServiceLoaderUtil.ExceptionHandler EXCEPTION_HANDLER;
     private static final Logger logger;
@@ -290,7 +293,7 @@ abstract class ContextFinder {
     }
 
     static URL which(Class cls, ClassLoader classLoader) {
-        String str = cls.getName().replace('.', '/') + ".class";
+        String str = cls.getName().replace('.', JsonPointer.SEPARATOR) + ".class";
         if (classLoader == null) {
             classLoader = getSystemClassLoader();
         }
@@ -352,7 +355,7 @@ abstract class ContextFinder {
                     resourceAsStream = classLoader.getResourceAsStream(str);
                 }
                 if (resourceAsStream != null) {
-                    BufferedReader bufferedReader2 = new BufferedReader(new InputStreamReader(resourceAsStream, "UTF-8"));
+                    BufferedReader bufferedReader2 = new BufferedReader(new InputStreamReader(resourceAsStream, Encoding.DEFAULT_ENCODING));
                     try {
                         String line = bufferedReader2.readLine();
                         if (line != null) {
@@ -384,17 +387,17 @@ abstract class ContextFinder {
                 }
                 logger2.log(Level.FINE, "Unable to load:{0}", str);
                 return null;
-            } catch (Throwable th2) {
-                th = th2;
+            } catch (IOException e4) {
+                e = e4;
             }
-        } catch (IOException e4) {
-            e = e4;
+        } catch (Throwable th2) {
+            th = th2;
         }
     }
 
     private static String jaxbProperties(String str, ClassLoader classLoader, String str2) {
-        for (String str3 : str.split(":")) {
-            URL resourceUrl = getResourceUrl(classLoader, str3.replace('.', '/') + "/jaxb.properties");
+        for (String str3 : str.split(GherkinLanguageConstants.TITLE_KEYWORD_SEPARATOR)) {
+            URL resourceUrl = getResourceUrl(classLoader, str3.replace('.', JsonPointer.SEPARATOR) + "/jaxb.properties");
             if (resourceUrl != null) {
                 return classNameFromPackageProperties(resourceUrl, str2, "javax.xml.bind.context.factory");
             }

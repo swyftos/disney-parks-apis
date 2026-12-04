@@ -4,7 +4,7 @@ import androidx.annotation.NonNull;
 import androidx.camera.core.ZoomState;
 import com.google.auto.value.AutoValue;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @AutoValue
 public abstract class ImmutableZoomState implements ZoomState {
     @Override // androidx.camera.core.ZoomState

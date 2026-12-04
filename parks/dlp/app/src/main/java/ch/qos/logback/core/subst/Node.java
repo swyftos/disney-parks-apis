@@ -1,16 +1,17 @@
 package ch.qos.logback.core.subst;
 
+import ch.qos.logback.core.CoreConstants;
 import java.io.PrintStream;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class Node {
     Object defaultPart;
     Node next;
     Object payload;
     Type type;
 
-    /* JADX INFO: renamed from: ch.qos.logback.core.subst.Node$1 */
-    static /* synthetic */ class C17401 {
+    /* JADX INFO: renamed from: ch.qos.logback.core.subst.Node$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$ch$qos$logback$core$subst$Node$Type;
 
         static {
@@ -117,7 +118,7 @@ public class Node {
     }
 
     public String toString() {
-        int i = C17401.$SwitchMap$ch$qos$logback$core$subst$Node$Type[this.type.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$ch$qos$logback$core$subst$Node$Type[this.type.ordinal()];
         if (i == 1) {
             return "Node{type=" + this.type + ", payload='" + this.payload + "'}";
         }
@@ -135,6 +136,6 @@ public class Node {
         if (this.defaultPart != null) {
             str = str + ", defaultPart=" + sb2.toString();
         }
-        return str + '}';
+        return str + CoreConstants.CURLY_RIGHT;
     }
 }

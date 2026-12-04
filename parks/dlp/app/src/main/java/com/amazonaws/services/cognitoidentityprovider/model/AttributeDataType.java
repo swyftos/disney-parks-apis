@@ -1,14 +1,13 @@
 package com.amazonaws.services.cognitoidentityprovider.model;
 
-import androidx.exifinterface.media.ExifInterface;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public enum AttributeDataType {
     String("String"),
     Number("Number"),
-    DateTime(ExifInterface.TAG_DATETIME),
+    DateTime("DateTime"),
     Boolean("Boolean");
 
     private static final Map enumMap;
@@ -23,7 +22,7 @@ public enum AttributeDataType {
         enumMap = map;
         map.put("String", attributeDataType);
         map.put("Number", attributeDataType2);
-        map.put(ExifInterface.TAG_DATETIME, attributeDataType3);
+        map.put("DateTime", attributeDataType3);
         map.put("Boolean", attributeDataType4);
     }
 

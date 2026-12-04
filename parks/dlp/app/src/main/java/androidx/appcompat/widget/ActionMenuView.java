@@ -22,9 +22,8 @@ import androidx.appcompat.view.menu.MenuBuilder;
 import androidx.appcompat.view.menu.MenuItemImpl;
 import androidx.appcompat.view.menu.MenuPresenter;
 import androidx.appcompat.view.menu.MenuView;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class ActionMenuView extends LinearLayoutCompat implements MenuBuilder.ItemInvoker, MenuView {
     private MenuPresenter.Callback mActionMenuPresenterCallback;
     private boolean mFormatItems;
@@ -298,7 +297,7 @@ public class ActionMenuView extends LinearLayoutCompat implements MenuBuilder.It
                     fBitCount -= 0.5f;
                 }
             }
-            int i28 = fBitCount > BitmapDescriptorFactory.HUE_RED ? (int) ((i7 * i9) / fBitCount) : i4;
+            int i28 = fBitCount > 0.0f ? (int) ((i7 * i9) / fBitCount) : i4;
             z2 = z;
             for (int i29 = i4; i29 < childCount; i29++) {
                 if ((j & ((long) (1 << i29))) != 0) {

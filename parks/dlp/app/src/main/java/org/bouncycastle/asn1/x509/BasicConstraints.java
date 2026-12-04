@@ -10,36 +10,34 @@ import org.bouncycastle.asn1.ASN1Sequence;
 import org.bouncycastle.asn1.ASN1TaggedObject;
 import org.bouncycastle.asn1.DERSequence;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class BasicConstraints extends ASN1Object {
-
-    /* JADX INFO: renamed from: cA */
-    ASN1Boolean f4056cA;
+    ASN1Boolean cA;
     ASN1Integer pathLenConstraint;
 
     public BasicConstraints(int i) {
-        this.f4056cA = ASN1Boolean.getInstance(false);
+        this.cA = ASN1Boolean.getInstance(false);
         this.pathLenConstraint = null;
-        this.f4056cA = ASN1Boolean.getInstance(true);
+        this.cA = ASN1Boolean.getInstance(true);
         this.pathLenConstraint = new ASN1Integer(i);
     }
 
     private BasicConstraints(ASN1Sequence aSN1Sequence) {
-        this.f4056cA = ASN1Boolean.getInstance(false);
+        this.cA = ASN1Boolean.getInstance(false);
         this.pathLenConstraint = null;
         if (aSN1Sequence.size() == 0) {
-            this.f4056cA = null;
+            this.cA = null;
             this.pathLenConstraint = null;
             return;
         }
         if (aSN1Sequence.getObjectAt(0) instanceof ASN1Boolean) {
-            this.f4056cA = ASN1Boolean.getInstance(aSN1Sequence.getObjectAt(0));
+            this.cA = ASN1Boolean.getInstance(aSN1Sequence.getObjectAt(0));
         } else {
-            this.f4056cA = null;
+            this.cA = null;
             this.pathLenConstraint = ASN1Integer.getInstance(aSN1Sequence.getObjectAt(0));
         }
         if (aSN1Sequence.size() > 1) {
-            if (this.f4056cA == null) {
+            if (this.cA == null) {
                 throw new IllegalArgumentException("wrong sequence in constructor");
             }
             this.pathLenConstraint = ASN1Integer.getInstance(aSN1Sequence.getObjectAt(1));
@@ -47,12 +45,12 @@ public class BasicConstraints extends ASN1Object {
     }
 
     public BasicConstraints(boolean z) {
-        this.f4056cA = ASN1Boolean.getInstance(false);
+        this.cA = ASN1Boolean.getInstance(false);
         this.pathLenConstraint = null;
         if (z) {
-            this.f4056cA = ASN1Boolean.getInstance(true);
+            this.cA = ASN1Boolean.getInstance(true);
         } else {
-            this.f4056cA = null;
+            this.cA = null;
         }
         this.pathLenConstraint = null;
     }
@@ -87,14 +85,14 @@ public class BasicConstraints extends ASN1Object {
     }
 
     public boolean isCA() {
-        ASN1Boolean aSN1Boolean = this.f4056cA;
+        ASN1Boolean aSN1Boolean = this.cA;
         return aSN1Boolean != null && aSN1Boolean.isTrue();
     }
 
     @Override // org.bouncycastle.asn1.ASN1Object, org.bouncycastle.asn1.ASN1Encodable
     public ASN1Primitive toASN1Primitive() {
         ASN1EncodableVector aSN1EncodableVector = new ASN1EncodableVector(2);
-        ASN1Boolean aSN1Boolean = this.f4056cA;
+        ASN1Boolean aSN1Boolean = this.cA;
         if (aSN1Boolean != null) {
             aSN1EncodableVector.add(aSN1Boolean);
         }

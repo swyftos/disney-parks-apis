@@ -14,6 +14,9 @@ import androidx.annotation.RequiresApi;
 import androidx.annotation.RestrictTo;
 import androidx.collection.ArrayMap;
 import androidx.collection.ArraySet;
+import androidx.test.internal.runner.listener.InstrumentationResultPrinter;
+import com.amazonaws.util.ImmutableMapParameter;
+import com.bumptech.glide.integration.webp.WebpHeaderParser;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -30,7 +33,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP_PREFIX})
 public abstract class VersionedParcel {
     protected final ArrayMap<String, Class> mParcelizerCache;
@@ -216,7 +219,7 @@ public abstract class VersionedParcel {
         writeInt(b);
     }
 
-    @RequiresApi(api = 21)
+    @RequiresApi(api = WebpHeaderParser.MAX_WEBP_HEADER_SIZE)
     public void writeSize(Size size, int i) {
         setOutputField(i);
         writeBoolean(size != null);
@@ -226,7 +229,7 @@ public abstract class VersionedParcel {
         }
     }
 
-    @RequiresApi(api = 21)
+    @RequiresApi(api = WebpHeaderParser.MAX_WEBP_HEADER_SIZE)
     public void writeSizeF(SizeF sizeF, int i) {
         setOutputField(i);
         writeBoolean(sizeF != null);
@@ -733,9 +736,9 @@ public abstract class VersionedParcel {
                 return new NetworkOnMainThreadException();
             case -5:
                 return new IllegalStateException(str);
-            case -4:
+            case InstrumentationResultPrinter.REPORT_VALUE_RESULT_ASSUMPTION_FAILURE /* -4 */:
                 return new NullPointerException(str);
-            case -3:
+            case InstrumentationResultPrinter.REPORT_VALUE_RESULT_IGNORED /* -3 */:
                 return new IllegalArgumentException(str);
             case -2:
                 return new BadParcelableException(str);
@@ -748,7 +751,7 @@ public abstract class VersionedParcel {
         return !readField(i) ? b : (byte) (readInt() & 255);
     }
 
-    @RequiresApi(api = 21)
+    @RequiresApi(api = WebpHeaderParser.MAX_WEBP_HEADER_SIZE)
     public Size readSize(Size size, int i) {
         if (!readField(i)) {
             return size;
@@ -759,7 +762,7 @@ public abstract class VersionedParcel {
         return null;
     }
 
-    @RequiresApi(api = 21)
+    @RequiresApi(api = WebpHeaderParser.MAX_WEBP_HEADER_SIZE)
     public SizeF readSizeF(SizeF sizeF, int i) {
         if (!readField(i)) {
             return sizeF;
@@ -842,18 +845,18 @@ public abstract class VersionedParcel {
         if (i2 < 0) {
             return null;
         }
-        ArrayMap arrayMap = new ArrayMap();
+        ImmutableMapParameter immutableMapParameter = (Map<K, V>) new ArrayMap();
         if (i2 == 0) {
-            return arrayMap;
+            return immutableMapParameter;
         }
         ArrayList arrayList = new ArrayList();
         ArrayList arrayList2 = new ArrayList();
         readCollection(arrayList);
         readCollection(arrayList2);
         for (int i3 = 0; i3 < i2; i3++) {
-            arrayMap.put(arrayList.get(i3), arrayList2.get(i3));
+            immutableMapParameter.put(arrayList.get(i3), arrayList2.get(i3));
         }
-        return arrayMap;
+        return immutableMapParameter;
     }
 
     public <T> T[] readArray(T[] tArr, int i) {
@@ -968,7 +971,7 @@ public abstract class VersionedParcel {
     }
 
     private Method getReadMethod(String str) throws NoSuchMethodException {
-        Method method = this.mReadCache.get(str);
+        Method method = (Method) this.mReadCache.get(str);
         if (method != null) {
             return method;
         }
@@ -979,7 +982,7 @@ public abstract class VersionedParcel {
     }
 
     private Method getWriteMethod(Class cls) throws NoSuchMethodException, ClassNotFoundException {
-        Method method = this.mWriteCache.get(cls.getName());
+        Method method = (Method) this.mWriteCache.get(cls.getName());
         if (method != null) {
             return method;
         }
@@ -991,7 +994,7 @@ public abstract class VersionedParcel {
     }
 
     private Class findParcelClass(Class cls) throws ClassNotFoundException {
-        Class cls2 = this.mParcelizerCache.get(cls.getName());
+        Class cls2 = (Class) this.mParcelizerCache.get(cls.getName());
         if (cls2 != null) {
             return cls2;
         }

@@ -5,7 +5,7 @@ import com.google.android.gms.common.internal.Preconditions;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzw extends Task {
     private final Object zza = new Object();
     private final zzr zzb = new zzr();
@@ -29,7 +29,7 @@ final class zzw extends Task {
 
     private final void zzh() {
         if (this.zzc) {
-            throw DuplicateTaskCompletionException.m1463of(this);
+            throw DuplicateTaskCompletionException.of(this);
         }
     }
 

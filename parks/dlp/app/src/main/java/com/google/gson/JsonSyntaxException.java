@@ -1,6 +1,6 @@
 package com.google.gson;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class JsonSyntaxException extends JsonParseException {
     private static final long serialVersionUID = 1;
 

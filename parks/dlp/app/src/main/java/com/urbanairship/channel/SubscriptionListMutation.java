@@ -4,7 +4,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
 import androidx.core.util.ObjectsCompat;
-import ch.qos.logback.core.CoreConstants;
 import com.urbanairship.UALog;
 import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonList;
@@ -19,7 +18,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class SubscriptionListMutation implements JsonSerializable {
 
@@ -69,7 +68,7 @@ public class SubscriptionListMutation implements JsonSerializable {
             try {
                 arrayList.add(fromJsonValue(it.next()));
             } catch (JsonException e) {
-                UALog.m1746e(e, "Invalid subscription list mutation!", new Object[0]);
+                UALog.e(e, "Invalid subscription list mutation!", new Object[0]);
             }
         }
         return arrayList;
@@ -77,9 +76,8 @@ public class SubscriptionListMutation implements JsonSerializable {
 
     @Override // com.urbanairship.json.JsonSerializable
     @NonNull
-    /* JADX INFO: renamed from: toJsonValue */
-    public JsonValue getJsonValue() {
-        return JsonMap.newBuilder().put("action", this.action).put("list_id", this.listId).put("timestamp", this.timestamp).build().getJsonValue();
+    public JsonValue toJsonValue() {
+        return JsonMap.newBuilder().put("action", this.action).put("list_id", this.listId).put("timestamp", this.timestamp).build().toJsonValue();
     }
 
     public static List<SubscriptionListMutation> collapseMutations(List<SubscriptionListMutation> list) {
@@ -134,10 +132,10 @@ public class SubscriptionListMutation implements JsonSerializable {
     }
 
     public int hashCode() {
-        return ObjectsCompat.hash(this.action, this.listId, this.timestamp);
+        return ObjectsCompat.hash(new Object[]{this.action, this.listId, this.timestamp});
     }
 
     public String toString() {
-        return "SubscriptionListMutation{action='" + this.action + CoreConstants.SINGLE_QUOTE_CHAR + ", listId='" + this.listId + CoreConstants.SINGLE_QUOTE_CHAR + ", timestamp='" + this.timestamp + CoreConstants.SINGLE_QUOTE_CHAR + '}';
+        return "SubscriptionListMutation{action='" + this.action + "', listId='" + this.listId + "', timestamp='" + this.timestamp + "'}";
     }
 }

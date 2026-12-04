@@ -6,7 +6,7 @@ import androidx.core.util.Pools;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class FactoryPools {
     private static final Resetter EMPTY_RESETTER = new Resetter() { // from class: com.bumptech.glide.util.pool.FactoryPools.1
         @Override // com.bumptech.glide.util.pool.FactoryPools.Resetter
@@ -85,7 +85,6 @@ public final class FactoryPools {
             this.resetter = resetter;
         }
 
-        @Override // androidx.core.util.Pools.Pool
         public Object acquire() {
             Object objAcquire = this.pool.acquire();
             if (objAcquire == null) {
@@ -100,7 +99,6 @@ public final class FactoryPools {
             return objAcquire;
         }
 
-        @Override // androidx.core.util.Pools.Pool
         public boolean release(Object obj) {
             if (obj instanceof Poolable) {
                 ((Poolable) obj).getVerifier().setRecycled(true);

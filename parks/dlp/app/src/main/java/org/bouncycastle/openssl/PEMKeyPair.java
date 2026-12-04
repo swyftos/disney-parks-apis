@@ -3,7 +3,7 @@ package org.bouncycastle.openssl;
 import org.bouncycastle.asn1.pkcs.PrivateKeyInfo;
 import org.bouncycastle.asn1.x509.SubjectPublicKeyInfo;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class PEMKeyPair {
     private final PrivateKeyInfo privateKeyInfo;
     private final SubjectPublicKeyInfo publicKeyInfo;

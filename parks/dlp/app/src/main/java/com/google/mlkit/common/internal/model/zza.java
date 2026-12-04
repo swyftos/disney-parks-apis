@@ -12,7 +12,7 @@ import com.google.mlkit.common.sdkinternal.model.ModelFileHelper;
 import com.google.mlkit.common.sdkinternal.model.RemoteModelFileMover;
 import java.io.File;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class zza implements RemoteModelFileMover {
     private static final GmsLogger zza = new GmsLogger("CustomModelFileMover", "");
     private final String zzb;
@@ -27,15 +27,15 @@ public final class zza implements RemoteModelFileMover {
         String absolutePath = file.getAbsolutePath();
         String absolutePath2 = file2.getAbsolutePath();
         if (file.renameTo(file2)) {
-            zza.m1441d("CustomModelFileMover", String.format("Moved file from %s to %s successfully", absolutePath, absolutePath2));
+            zza.d("CustomModelFileMover", String.format("Moved file from %s to %s successfully", absolutePath, absolutePath2));
             file2.setExecutable(false);
             file2.setWritable(false);
             return true;
         }
         GmsLogger gmsLogger = zza;
-        gmsLogger.m1441d("CustomModelFileMover", String.format("Move file to %s failed, remove the temp file %s.", absolutePath2, absolutePath));
+        gmsLogger.d("CustomModelFileMover", String.format("Move file to %s failed, remove the temp file %s.", absolutePath2, absolutePath));
         if (!file.delete()) {
-            gmsLogger.m1441d("CustomModelFileMover", "Failed to delete the temp file: ".concat(String.valueOf(absolutePath)));
+            gmsLogger.d("CustomModelFileMover", "Failed to delete the temp file: ".concat(String.valueOf(absolutePath)));
         }
         return false;
     }

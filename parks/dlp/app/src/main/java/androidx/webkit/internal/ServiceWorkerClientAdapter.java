@@ -5,9 +5,10 @@ import android.webkit.WebResourceResponse;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.webkit.ServiceWorkerClientCompat;
+import androidx.webkit.WebViewFeature;
 import org.chromium.support_lib_boundary.ServiceWorkerClientBoundaryInterface;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ServiceWorkerClientAdapter implements ServiceWorkerClientBoundaryInterface {
     private final ServiceWorkerClientCompat mClient;
 
@@ -15,15 +16,13 @@ public class ServiceWorkerClientAdapter implements ServiceWorkerClientBoundaryIn
         this.mClient = serviceWorkerClientCompat;
     }
 
-    @Override // org.chromium.support_lib_boundary.ServiceWorkerClientBoundaryInterface
     @Nullable
     public WebResourceResponse shouldInterceptRequest(@NonNull WebResourceRequest webResourceRequest) {
         return this.mClient.shouldInterceptRequest(webResourceRequest);
     }
 
-    @Override // org.chromium.support_lib_boundary.FeatureFlagHolderBoundaryInterface
     @NonNull
     public String[] getSupportedFeatures() {
-        return new String[]{"SERVICE_WORKER_SHOULD_INTERCEPT_REQUEST"};
+        return new String[]{WebViewFeature.SERVICE_WORKER_SHOULD_INTERCEPT_REQUEST};
     }
 }

@@ -7,7 +7,7 @@ import kotlin.reflect.jvm.internal.impl.types.checker.KotlinTypeRefiner;
 import kotlin.reflect.jvm.internal.impl.types.model.KotlinTypeMarker;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class FlexibleTypeWithEnhancement extends FlexibleType implements TypeWithEnhancement {
     private final KotlinType enhancement;
     private final FlexibleType origin;
@@ -25,19 +25,19 @@ public final class FlexibleTypeWithEnhancement extends FlexibleType implements T
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public FlexibleTypeWithEnhancement(@NotNull FlexibleType origin, @NotNull KotlinType enhancement) {
-        super(origin.getLowerBound(), origin.getUpperBound());
-        Intrinsics.checkNotNullParameter(origin, "origin");
-        Intrinsics.checkNotNullParameter(enhancement, "enhancement");
-        this.origin = origin;
-        this.enhancement = enhancement;
+    public FlexibleTypeWithEnhancement(@NotNull FlexibleType flexibleType, @NotNull KotlinType kotlinType) {
+        super(flexibleType.getLowerBound(), flexibleType.getUpperBound());
+        Intrinsics.checkNotNullParameter(flexibleType, "origin");
+        Intrinsics.checkNotNullParameter(kotlinType, "enhancement");
+        this.origin = flexibleType;
+        this.enhancement = kotlinType;
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.types.UnwrappedType
     @NotNull
-    public UnwrappedType replaceAttributes(@NotNull TypeAttributes newAttributes) {
-        Intrinsics.checkNotNullParameter(newAttributes, "newAttributes");
-        return TypeWithEnhancementKt.wrapEnhancement(getOrigin().replaceAttributes(newAttributes), getEnhancement());
+    public UnwrappedType replaceAttributes(@NotNull TypeAttributes typeAttributes) {
+        Intrinsics.checkNotNullParameter(typeAttributes, "newAttributes");
+        return TypeWithEnhancementKt.wrapEnhancement(getOrigin().replaceAttributes(typeAttributes), getEnhancement());
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.types.UnwrappedType
@@ -48,13 +48,13 @@ public final class FlexibleTypeWithEnhancement extends FlexibleType implements T
 
     @Override // kotlin.reflect.jvm.internal.impl.types.FlexibleType
     @NotNull
-    public String render(@NotNull DescriptorRenderer renderer, @NotNull DescriptorRendererOptions options) {
-        Intrinsics.checkNotNullParameter(renderer, "renderer");
-        Intrinsics.checkNotNullParameter(options, "options");
-        if (options.getEnhancedTypes()) {
-            return renderer.renderType(getEnhancement());
+    public String render(@NotNull DescriptorRenderer descriptorRenderer, @NotNull DescriptorRendererOptions descriptorRendererOptions) {
+        Intrinsics.checkNotNullParameter(descriptorRenderer, "renderer");
+        Intrinsics.checkNotNullParameter(descriptorRendererOptions, "options");
+        if (descriptorRendererOptions.getEnhancedTypes()) {
+            return descriptorRenderer.renderType(getEnhancement());
         }
-        return getOrigin().render(renderer, options);
+        return getOrigin().render(descriptorRenderer, descriptorRendererOptions);
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.types.FlexibleType

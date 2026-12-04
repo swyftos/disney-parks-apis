@@ -8,7 +8,7 @@ import javax.security.auth.x500.X500Principal;
 import org.bouncycastle.asn1.x500.X500Name;
 import org.bouncycastle.cert.X509v2CRLBuilder;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class JcaX509v2CRLBuilder extends X509v2CRLBuilder {
     public JcaX509v2CRLBuilder(X509CRL x509crl) throws CRLException {
         super(new JcaX509CRLHolder(x509crl));

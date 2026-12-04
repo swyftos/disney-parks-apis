@@ -9,10 +9,8 @@ import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import com.google.errorprone.annotations.Immutable;
 import java.io.Serializable;
 import javax.annotation.CheckForNull;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-import org.slf4j.Marker;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @Immutable
 @GwtCompatible
 public final class HostAndPort implements Serializable {
@@ -85,7 +83,7 @@ public final class HostAndPort implements Serializable {
                     strSubstring = str.substring(i2);
                 }
                 if (!Strings.isNullOrEmpty(strSubstring)) {
-                    Preconditions.checkArgument(strSubstring.startsWith(Marker.ANY_NON_NULL_MARKER) && CharMatcher.ascii().matchesAllOf(strSubstring), "Unparseable port number: %s", str);
+                    Preconditions.checkArgument(strSubstring.startsWith("+") && CharMatcher.ascii().matchesAllOf(strSubstring), "Unparseable port number: %s", str);
                     try {
                         i = Integer.parseInt(strSubstring);
                         Preconditions.checkArgument(isValidPort(i), "Port number out of range: %s", str);
@@ -99,7 +97,7 @@ public final class HostAndPort implements Serializable {
             z = iIndexOf >= 0;
             strSubstring = null;
             if (!Strings.isNullOrEmpty(strSubstring)) {
-                Preconditions.checkArgument(strSubstring.startsWith(Marker.ANY_NON_NULL_MARKER) && CharMatcher.ascii().matchesAllOf(strSubstring), "Unparseable port number: %s", str);
+                Preconditions.checkArgument(strSubstring.startsWith("+") && CharMatcher.ascii().matchesAllOf(strSubstring), "Unparseable port number: %s", str);
                 i = Integer.parseInt(strSubstring);
                 Preconditions.checkArgument(isValidPort(i), "Port number out of range: %s", str);
             }
@@ -108,7 +106,7 @@ public final class HostAndPort implements Serializable {
         str2 = strSubstring2;
         z = false;
         if (!Strings.isNullOrEmpty(strSubstring)) {
-            Preconditions.checkArgument(strSubstring.startsWith(Marker.ANY_NON_NULL_MARKER) && CharMatcher.ascii().matchesAllOf(strSubstring), "Unparseable port number: %s", str);
+            Preconditions.checkArgument(strSubstring.startsWith("+") && CharMatcher.ascii().matchesAllOf(strSubstring), "Unparseable port number: %s", str);
             i = Integer.parseInt(strSubstring);
             Preconditions.checkArgument(isValidPort(i), "Port number out of range: %s", str);
         }
@@ -162,9 +160,9 @@ public final class HostAndPort implements Serializable {
     public String toString() {
         StringBuilder sb = new StringBuilder(this.host.length() + 8);
         if (this.host.indexOf(58) >= 0) {
-            sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+            sb.append('[');
             sb.append(this.host);
-            sb.append(AbstractJsonLexerKt.END_LIST);
+            sb.append(']');
         } else {
             sb.append(this.host);
         }

@@ -5,7 +5,7 @@ import com.bumptech.glide.util.LruCache;
 import com.bumptech.glide.util.Util;
 import java.util.Queue;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ModelCache<A, B> {
     private final LruCache cache;
 
@@ -24,15 +24,15 @@ public class ModelCache<A, B> {
     }
 
     @Nullable
-    public B get(A a2, int i, int i2) {
-        ModelKey modelKey = ModelKey.get(a2, i, i2);
+    public B get(A a, int i, int i2) {
+        ModelKey modelKey = ModelKey.get(a, i, i2);
         B b = (B) this.cache.get(modelKey);
         modelKey.release();
         return b;
     }
 
-    public void put(A a2, int i, int i2, B b) {
-        this.cache.put(ModelKey.get(a2, i, i2), b);
+    public void put(A a, int i, int i2, B b) {
+        this.cache.put(ModelKey.get(a, i, i2), b);
     }
 
     public void clear() {

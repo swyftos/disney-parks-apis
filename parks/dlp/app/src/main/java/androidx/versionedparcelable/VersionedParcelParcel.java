@@ -9,7 +9,7 @@ import android.text.TextUtils;
 import android.util.SparseIntArray;
 import androidx.collection.ArrayMap;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class VersionedParcelParcel extends VersionedParcel {
     private int mCurrentField;
     private final int mEnd;

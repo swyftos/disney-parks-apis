@@ -4,7 +4,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.lang.reflect.Array;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class CBZip2InputStream extends InputStream implements BZip2Constants {
     private int[][] base;
     private boolean blockRandomised;
@@ -19,15 +19,9 @@ public class CBZip2InputStream extends InputStream implements BZip2Constants {
     int count;
     private int currentChar;
     private int currentState;
-
-    /* JADX INFO: renamed from: i */
-    int f3992i;
-
-    /* JADX INFO: renamed from: i2 */
-    int f3993i2;
-
-    /* JADX INFO: renamed from: j2 */
-    int f3994j2;
+    int i;
+    int i2;
+    int j2;
     private int last;
     private int[][] limit;
     private char[] ll8;
@@ -41,12 +35,8 @@ public class CBZip2InputStream extends InputStream implements BZip2Constants {
     private int storedCombinedCRC;
     private boolean streamEnd;
     int tPos;
-
-    /* JADX INFO: renamed from: tt */
-    private int[] f3995tt;
-
-    /* JADX INFO: renamed from: z */
-    char f3996z;
+    private int[] tt;
+    char z;
     private CRC mCrc = new CRC();
     private boolean[] inUse = new boolean[256];
     private char[] seqToUnseq = new char[256];
@@ -68,7 +58,7 @@ public class CBZip2InputStream extends InputStream implements BZip2Constants {
         this.rNToGo = 0;
         this.rTPos = 0;
         this.ll8 = null;
-        this.f3995tt = null;
+        this.tt = null;
         bsSetStream(inputStream);
         initialize();
         initBlock();
@@ -181,7 +171,7 @@ public class CBZip2InputStream extends InputStream implements BZip2Constants {
         int i3;
         char c4;
         char[] cArr = new char[256];
-        int i4 = this.blockSize100k * 100000;
+        int i4 = this.blockSize100k * BZip2Constants.baseBlockSize;
         this.origPtr = bsGetIntVS(24);
         recvDecodingTables();
         int i5 = this.nInUse + 1;
@@ -524,46 +514,46 @@ public class CBZip2InputStream extends InputStream implements BZip2Constants {
         if (i == 0) {
             return;
         }
-        int i2 = i * 100000;
+        int i2 = i * BZip2Constants.baseBlockSize;
         this.ll8 = new char[i2];
-        this.f3995tt = new int[i2];
+        this.tt = new int[i2];
     }
 
     private void setupBlock() {
         int[] iArr = new int[257];
         iArr[0] = 0;
-        this.f3992i = 1;
+        this.i = 1;
         while (true) {
-            int i = this.f3992i;
+            int i = this.i;
             if (i > 256) {
                 break;
             }
             iArr[i] = this.unzftab[i - 1];
-            this.f3992i = i + 1;
+            this.i = i + 1;
         }
-        this.f3992i = 1;
+        this.i = 1;
         while (true) {
-            int i2 = this.f3992i;
+            int i2 = this.i;
             if (i2 > 256) {
                 break;
             }
             iArr[i2] = iArr[i2] + iArr[i2 - 1];
-            this.f3992i = i2 + 1;
+            this.i = i2 + 1;
         }
-        this.f3992i = 0;
+        this.i = 0;
         while (true) {
-            int i3 = this.f3992i;
+            int i3 = this.i;
             if (i3 > this.last) {
                 break;
             }
             char c = this.ll8[i3];
-            this.f3995tt[iArr[c]] = i3;
+            this.tt[iArr[c]] = i3;
             iArr[c] = iArr[c] + 1;
-            this.f3992i = i3 + 1;
+            this.i = i3 + 1;
         }
-        this.tPos = this.f3995tt[this.origPtr];
+        this.tPos = this.tt[this.origPtr];
         this.count = 0;
-        this.f3993i2 = 0;
+        this.i2 = 0;
         this.ch2 = 256;
         if (!this.blockRandomised) {
             setupNoRandPartA();
@@ -575,7 +565,7 @@ public class CBZip2InputStream extends InputStream implements BZip2Constants {
     }
 
     private void setupNoRandPartA() {
-        int i = this.f3993i2;
+        int i = this.i2;
         if (i > this.last) {
             endBlock();
             initBlock();
@@ -587,8 +577,8 @@ public class CBZip2InputStream extends InputStream implements BZip2Constants {
         int i2 = this.tPos;
         char c = cArr[i2];
         this.ch2 = c;
-        this.tPos = this.f3995tt[i2];
-        this.f3993i2 = i + 1;
+        this.tPos = this.tt[i2];
+        this.i2 = i + 1;
         this.currentChar = c;
         this.currentState = 6;
         this.mCrc.updateCRC(c);
@@ -604,10 +594,10 @@ public class CBZip2InputStream extends InputStream implements BZip2Constants {
             if (i >= 4) {
                 char[] cArr = this.ll8;
                 int i2 = this.tPos;
-                this.f3996z = cArr[i2];
-                this.tPos = this.f3995tt[i2];
+                this.z = cArr[i2];
+                this.tPos = this.tt[i2];
                 this.currentState = 7;
-                this.f3994j2 = 0;
+                this.j2 = 0;
                 setupNoRandPartC();
                 return;
             }
@@ -617,21 +607,21 @@ public class CBZip2InputStream extends InputStream implements BZip2Constants {
     }
 
     private void setupNoRandPartC() {
-        if (this.f3994j2 < this.f3996z) {
+        if (this.j2 < this.z) {
             int i = this.ch2;
             this.currentChar = i;
             this.mCrc.updateCRC(i);
-            this.f3994j2++;
+            this.j2++;
             return;
         }
         this.currentState = 5;
-        this.f3993i2++;
+        this.i2++;
         this.count = 0;
         setupNoRandPartA();
     }
 
     private void setupRandPartA() {
-        int i = this.f3993i2;
+        int i = this.i2;
         if (i > this.last) {
             endBlock();
             initBlock();
@@ -643,7 +633,7 @@ public class CBZip2InputStream extends InputStream implements BZip2Constants {
         int i2 = this.tPos;
         char c = cArr[i2];
         this.ch2 = c;
-        this.tPos = this.f3995tt[i2];
+        this.tPos = this.tt[i2];
         if (this.rNToGo == 0) {
             int[] iArr = BZip2Constants.rNums;
             int i3 = this.rTPos;
@@ -658,7 +648,7 @@ public class CBZip2InputStream extends InputStream implements BZip2Constants {
         this.rNToGo = i5;
         int i6 = c ^ (i5 == 1 ? (char) 1 : (char) 0);
         this.ch2 = i6;
-        this.f3993i2 = i + 1;
+        this.i2 = i + 1;
         this.currentChar = i6;
         this.currentState = 3;
         this.mCrc.updateCRC(i6);
@@ -675,8 +665,8 @@ public class CBZip2InputStream extends InputStream implements BZip2Constants {
                 char[] cArr = this.ll8;
                 int i2 = this.tPos;
                 char c = cArr[i2];
-                this.f3996z = c;
-                this.tPos = this.f3995tt[i2];
+                this.z = c;
+                this.tPos = this.tt[i2];
                 if (this.rNToGo == 0) {
                     int[] iArr = BZip2Constants.rNums;
                     int i3 = this.rTPos;
@@ -689,8 +679,8 @@ public class CBZip2InputStream extends InputStream implements BZip2Constants {
                 }
                 int i5 = this.rNToGo - 1;
                 this.rNToGo = i5;
-                this.f3996z = (char) (c ^ (i5 != 1 ? (char) 0 : (char) 1));
-                this.f3994j2 = 0;
+                this.z = (char) (c ^ (i5 != 1 ? (char) 0 : (char) 1));
+                this.j2 = 0;
                 this.currentState = 4;
                 setupRandPartC();
                 return;
@@ -701,15 +691,15 @@ public class CBZip2InputStream extends InputStream implements BZip2Constants {
     }
 
     private void setupRandPartC() {
-        if (this.f3994j2 < this.f3996z) {
+        if (this.j2 < this.z) {
             int i = this.ch2;
             this.currentChar = i;
             this.mCrc.updateCRC(i);
-            this.f3994j2++;
+            this.j2++;
             return;
         }
         this.currentState = 2;
-        this.f3993i2++;
+        this.i2++;
         this.count = 0;
         setupRandPartA();
     }

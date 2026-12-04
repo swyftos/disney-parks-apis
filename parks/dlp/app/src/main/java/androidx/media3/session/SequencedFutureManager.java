@@ -9,7 +9,7 @@ import com.google.common.util.concurrent.AbstractFuture;
 import java.util.ArrayList;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class SequencedFutureManager {
     private boolean isReleased;
     private int nextSequenceNumber;
@@ -53,7 +53,7 @@ final class SequencedFutureManager {
                     if (sequencedFuture.getResultWhenClosed().getClass() == obj.getClass()) {
                         sequencedFuture.set(obj);
                     } else {
-                        Log.m230w("SequencedFutureManager", "Type mismatch, expected " + sequencedFuture.getResultWhenClosed().getClass() + ", but was " + obj.getClass());
+                        Log.w("SequencedFutureManager", "Type mismatch, expected " + sequencedFuture.getResultWhenClosed().getClass() + ", but was " + obj.getClass());
                     }
                 }
                 if (this.pendingLazyReleaseCallback != null && this.seqToFutureMap.isEmpty()) {
@@ -118,7 +118,6 @@ final class SequencedFutureManager {
             this.resultWhenClosed = obj;
         }
 
-        @Override // com.google.common.util.concurrent.AbstractFuture
         public boolean set(T t) {
             return super.set(t);
         }

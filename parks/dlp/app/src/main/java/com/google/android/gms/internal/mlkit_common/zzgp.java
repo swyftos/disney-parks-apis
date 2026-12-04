@@ -1,17 +1,10 @@
 package com.google.android.gms.internal.mlkit_common;
 
-import androidx.media3.extractor.p007ts.TsExtractor;
-import ch.qos.logback.core.net.SyslogConstants;
-import com.contentsquare.android.api.Currencies;
 import com.google.firebase.encoders.FieldDescriptor;
 import com.google.firebase.encoders.ObjectEncoder;
 import com.google.firebase.encoders.ObjectEncoderContext;
-import com.microsoft.appcenter.crashes.utils.ErrorLogHelper;
-import java.io.IOException;
-import okhttp3.internal.p166ws.WebSocketProtocol;
-import org.bouncycastle.bcpg.PublicKeyAlgorithmTags;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzgp implements ObjectEncoder {
     private static final FieldDescriptor zzA;
     private static final FieldDescriptor zzB;
@@ -542,7 +535,7 @@ final class zzgp implements ObjectEncoder {
         zzaV = builder99.withProperty(zzayVar99.zzb()).build();
         FieldDescriptor.Builder builder100 = FieldDescriptor.builder("onDeviceDocumentEnhancementLoadLogEvent");
         zzay zzayVar100 = new zzay();
-        zzayVar100.zza(PublicKeyAlgorithmTags.EXPERIMENTAL_4);
+        zzayVar100.zza(103);
         zzaW = builder100.withProperty(zzayVar100.zzb()).build();
         FieldDescriptor.Builder builder101 = FieldDescriptor.builder("onDeviceDocumentEnhancementLogEvent");
         zzay zzayVar101 = new zzay();
@@ -554,11 +547,11 @@ final class zzgp implements ObjectEncoder {
         zzaY = builder102.withProperty(zzayVar102.zzb()).build();
         FieldDescriptor.Builder builder103 = FieldDescriptor.builder("scannerAutoZoomEvent");
         zzay zzayVar103 = new zzay();
-        zzayVar103.zza(PublicKeyAlgorithmTags.EXPERIMENTAL_7);
+        zzayVar103.zza(106);
         zzaZ = builder103.withProperty(zzayVar103.zzb()).build();
         FieldDescriptor.Builder builder104 = FieldDescriptor.builder("lowLightAutoExposureComputationEvent");
         zzay zzayVar104 = new zzay();
-        zzayVar104.zza(PublicKeyAlgorithmTags.EXPERIMENTAL_8);
+        zzayVar104.zza(107);
         zzba = builder104.withProperty(zzayVar104.zzb()).build();
         FieldDescriptor.Builder builder105 = FieldDescriptor.builder("lowLightFrameProcessEvent");
         zzay zzayVar105 = new zzay();
@@ -570,7 +563,7 @@ final class zzgp implements ObjectEncoder {
         zzbc = builder106.withProperty(zzayVar106.zzb()).build();
         FieldDescriptor.Builder builder107 = FieldDescriptor.builder("onDeviceStainRemovalLogEvent");
         zzay zzayVar107 = new zzay();
-        zzayVar107.zza(PublicKeyAlgorithmTags.EXPERIMENTAL_11);
+        zzayVar107.zza(110);
         zzbd = builder107.withProperty(zzayVar107.zzb()).build();
         FieldDescriptor.Builder builder108 = FieldDescriptor.builder("aggregatedOnDeviceStainRemovalLogEvent");
         zzay zzayVar108 = new zzay();
@@ -578,7 +571,7 @@ final class zzgp implements ObjectEncoder {
         zzbe = builder108.withProperty(zzayVar108.zzb()).build();
         FieldDescriptor.Builder builder109 = FieldDescriptor.builder("stainRemovalOptionalModuleLogEvent");
         zzay zzayVar109 = new zzay();
-        zzayVar109.zza(SyslogConstants.LOG_ALERT);
+        zzayVar109.zza(112);
         zzbf = builder109.withProperty(zzayVar109.zzb()).build();
         FieldDescriptor.Builder builder110 = FieldDescriptor.builder("onDeviceShadowRemovalLogEvent");
         zzay zzayVar110 = new zzay();
@@ -610,7 +603,7 @@ final class zzgp implements ObjectEncoder {
         zzbm = builder116.withProperty(zzayVar116.zzb()).build();
         FieldDescriptor.Builder builder117 = FieldDescriptor.builder("onDeviceDocumentScannerUiFinishLogEvent");
         zzay zzayVar117 = new zzay();
-        zzayVar117.zza(SyslogConstants.LOG_CLOCK);
+        zzayVar117.zza(120);
         zzbn = builder117.withProperty(zzayVar117.zzb()).build();
         FieldDescriptor.Builder builder118 = FieldDescriptor.builder("documentScannerUiOptionalModuleSessionStartLogEvent");
         zzay zzayVar118 = new zzay();
@@ -626,15 +619,15 @@ final class zzgp implements ObjectEncoder {
         zzbq = builder120.withProperty(zzayVar120.zzb()).build();
         FieldDescriptor.Builder builder121 = FieldDescriptor.builder("onDeviceSubjectSegmentationCreateLogEvent");
         zzay zzayVar121 = new zzay();
-        zzayVar121.zza(Currencies.CAD);
+        zzayVar121.zza(124);
         zzbr = builder121.withProperty(zzayVar121.zzb()).build();
         FieldDescriptor.Builder builder122 = FieldDescriptor.builder("onDeviceSubjectSegmentationLoadLogEvent");
         zzay zzayVar122 = new zzay();
-        zzayVar122.zza(ErrorLogHelper.MAX_PROPERTY_ITEM_LENGTH);
+        zzayVar122.zza(125);
         zzbs = builder122.withProperty(zzayVar122.zzb()).build();
         FieldDescriptor.Builder builder123 = FieldDescriptor.builder("onDeviceSubjectSegmentationInferenceLogEvent");
         zzay zzayVar123 = new zzay();
-        zzayVar123.zza(WebSocketProtocol.PAYLOAD_SHORT);
+        zzayVar123.zza(126);
         zzbt = builder123.withProperty(zzayVar123.zzb()).build();
         FieldDescriptor.Builder builder124 = FieldDescriptor.builder("aggregatedOnDeviceSubjectSegmentationLogEvent");
         zzay zzayVar124 = new zzay();
@@ -646,11 +639,11 @@ final class zzgp implements ObjectEncoder {
         zzbv = builder125.withProperty(zzayVar125.zzb()).build();
         FieldDescriptor.Builder builder126 = FieldDescriptor.builder("documentScannerUiModuleScreenViewEvent");
         zzay zzayVar126 = new zzay();
-        zzayVar126.zza(TsExtractor.TS_STREAM_TYPE_AC3);
+        zzayVar126.zza(129);
         zzbw = builder126.withProperty(zzayVar126.zzb()).build();
         FieldDescriptor.Builder builder127 = FieldDescriptor.builder("documentScannerUiModuleScreenClickEvent");
         zzay zzayVar127 = new zzay();
-        zzayVar127.zza(TsExtractor.TS_STREAM_TYPE_HDMV_DTS);
+        zzayVar127.zza(130);
         zzbx = builder127.withProperty(zzayVar127.zzb()).build();
         FieldDescriptor.Builder builder128 = FieldDescriptor.builder("documentScannerUiModuleScreenErrorEvent");
         zzay zzayVar128 = new zzay();
@@ -661,8 +654,7 @@ final class zzgp implements ObjectEncoder {
     private zzgp() {
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoder
-    public final /* bridge */ /* synthetic */ void encode(Object obj, Object obj2) throws IOException {
+    public final /* bridge */ /* synthetic */ void encode(Object obj, Object obj2) {
         zzmy zzmyVar = (zzmy) obj;
         ObjectEncoderContext objectEncoderContext = (ObjectEncoderContext) obj2;
         objectEncoderContext.add(zzb, zzmyVar.zzf());

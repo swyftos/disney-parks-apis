@@ -2,23 +2,19 @@ package org.bouncycastle.pqc.math.linearalgebra;
 
 import java.security.SecureRandom;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class GF2nPolynomialField extends GF2nField {
     private boolean isPentanomial;
     private boolean isTrinomial;
-
-    /* JADX INFO: renamed from: pc */
-    private int[] f4932pc;
+    private int[] pc;
     GF2Polynomial[] squaringMatrix;
-
-    /* JADX INFO: renamed from: tc */
-    private int f4933tc;
+    private int tc;
 
     public GF2nPolynomialField(int i, SecureRandom secureRandom) {
         super(secureRandom);
         this.isTrinomial = false;
         this.isPentanomial = false;
-        this.f4932pc = new int[3];
+        this.pc = new int[3];
         if (i < 3) {
             throw new IllegalArgumentException("k must be at least 3");
         }
@@ -33,7 +29,7 @@ public class GF2nPolynomialField extends GF2nField {
         super(secureRandom);
         this.isTrinomial = false;
         this.isPentanomial = false;
-        this.f4932pc = new int[3];
+        this.pc = new int[3];
         if (i < 3) {
             throw new IllegalArgumentException("degree must be at least 3");
         }
@@ -51,10 +47,10 @@ public class GF2nPolynomialField extends GF2nField {
             if (this.fieldPolynomial.testBit(i3)) {
                 int i4 = i2 + 1;
                 if (i4 == 3) {
-                    this.f4933tc = i3;
+                    this.tc = i3;
                 }
                 if (i4 <= 5) {
-                    this.f4932pc[i2 - 2] = i3;
+                    this.pc[i2 - 2] = i3;
                 }
                 i2 = i4;
             }
@@ -73,7 +69,7 @@ public class GF2nPolynomialField extends GF2nField {
         super(secureRandom);
         this.isTrinomial = false;
         this.isPentanomial = false;
-        this.f4932pc = new int[3];
+        this.pc = new int[3];
         if (i < 3) {
             throw new IllegalArgumentException("k must be at least 3");
         }
@@ -145,7 +141,7 @@ public class GF2nPolynomialField extends GF2nField {
                     this.fieldPolynomial.setBit(i5);
                     if (((((this.mDegree & 1) != 0) | ((i & 1) != 0) | ((i3 & 1) != 0)) || ((i5 & 1) != 0)) && (zIsIrreducible = this.fieldPolynomial.isIrreducible())) {
                         this.isPentanomial = true;
-                        int[] iArr = this.f4932pc;
+                        int[] iArr = this.pc;
                         iArr[0] = i;
                         iArr[1] = i3;
                         iArr[2] = i5;
@@ -183,7 +179,7 @@ public class GF2nPolynomialField extends GF2nField {
             boolean zIsIrreducible2 = this.fieldPolynomial.isIrreducible();
             if (zIsIrreducible2) {
                 this.isTrinomial = true;
-                this.f4933tc = i;
+                this.tc = i;
                 return zIsIrreducible2;
             }
             this.fieldPolynomial.resetBit(i);
@@ -276,7 +272,7 @@ public class GF2nPolynomialField extends GF2nField {
             throw new RuntimeException();
         }
         int[] iArr = new int[3];
-        System.arraycopy(this.f4932pc, 0, iArr, 0, 3);
+        System.arraycopy(this.pc, 0, iArr, 0, 3);
         return iArr;
     }
 
@@ -304,7 +300,7 @@ public class GF2nPolynomialField extends GF2nField {
             }
             gF2nPolynomial = (degree << 1) > degree2 ? gF2nPolynomial.quotient(gF2nPolynomialGcd) : new GF2nPolynomial(gF2nPolynomialGcd);
         }
-        return gF2nPolynomial.m2113at(0);
+        return gF2nPolynomial.at(0);
     }
 
     public GF2Polynomial getSquaringVector(int i) {
@@ -313,7 +309,7 @@ public class GF2nPolynomialField extends GF2nField {
 
     public int getTc() throws RuntimeException {
         if (this.isTrinomial) {
-            return this.f4933tc;
+            return this.tc;
         }
         throw new RuntimeException();
     }

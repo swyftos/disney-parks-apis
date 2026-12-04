@@ -24,8 +24,6 @@ import androidx.annotation.RestrictTo;
 import androidx.appcompat.widget.AppCompatEditText;
 import androidx.appcompat.widget.SwitchCompat;
 import androidx.core.graphics.ColorUtils;
-import androidx.media3.extractor.p007ts.TsExtractor;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.R;
 import com.google.android.material.color.MaterialColors;
 import com.google.android.material.imageview.ShapeableImageView;
@@ -55,7 +53,7 @@ import java.util.Iterator;
 import java.util.List;
 import kotlin.jvm.functions.Function1;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public final class LayoutUtils {
     public static final int DEFAULT_BORDER_RADIUS = 0;
@@ -87,7 +85,6 @@ public final class LayoutUtils {
         }
         ShapeAppearanceModel.Builder builder = ShapeAppearanceModel.builder();
         border.applyToShape(builder, new Function1() { // from class: com.urbanairship.android.layout.util.LayoutUtils$$ExternalSyntheticLambda2
-            @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
                 return LayoutUtils.lambda$applyBorderAndBackground$0(context, (Integer) obj);
             }
@@ -95,7 +92,6 @@ public final class LayoutUtils {
         MaterialShapeDrawable materialShapeDrawable = new MaterialShapeDrawable(builder.build());
         if (view instanceof Clippable) {
             border.applyToClippable((Clippable) view, new Function1() { // from class: com.urbanairship.android.layout.util.LayoutUtils$$ExternalSyntheticLambda3
-                @Override // kotlin.jvm.functions.Function1
                 public final Object invoke(Object obj) {
                     return LayoutUtils.lambda$applyBorderAndBackground$1(context, (Integer) obj);
                 }
@@ -145,7 +141,6 @@ public final class LayoutUtils {
         }
         ShapeAppearanceModel.Builder builder = ShapeAppearanceModel.builder();
         border.applyToShape(builder, new Function1() { // from class: com.urbanairship.android.layout.util.LayoutUtils$$ExternalSyntheticLambda5
-            @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
                 return LayoutUtils.lambda$applyMediaVideoBorderAndBackground$2(context, (Integer) obj);
             }
@@ -153,7 +148,6 @@ public final class LayoutUtils {
         MaterialShapeDrawable materialShapeDrawable = new MaterialShapeDrawable(builder.build());
         if (view instanceof Clippable) {
             border.applyToClippable((Clippable) view, new Function1() { // from class: com.urbanairship.android.layout.util.LayoutUtils$$ExternalSyntheticLambda6
-                @Override // kotlin.jvm.functions.Function1
                 public final Object invoke(Object obj) {
                     return LayoutUtils.lambda$applyMediaVideoBorderAndBackground$3(context, (Integer) obj);
                 }
@@ -193,6 +187,7 @@ public final class LayoutUtils {
         return Float.valueOf(ResourceUtils.dpToPx(context, num.intValue()));
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public static void applyMediaImageBorderAndBackground(@NonNull ShapeableImageView shapeableImageView, @Nullable Drawable drawable, @Nullable Border border, @Nullable Color color) {
         final Context context = shapeableImageView.getContext();
         if (border == null) {
@@ -204,7 +199,6 @@ public final class LayoutUtils {
         }
         ShapeAppearanceModel.Builder builder = ShapeAppearanceModel.builder();
         border.applyToShape(builder, new Function1() { // from class: com.urbanairship.android.layout.util.LayoutUtils$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
                 return LayoutUtils.lambda$applyMediaImageBorderAndBackground$4(context, (Integer) obj);
             }
@@ -241,7 +235,6 @@ public final class LayoutUtils {
         if (tapEffect instanceof TapEffect.Default) {
             Border border = ((ButtonLayoutInfo) buttonLayoutModel.getViewInfo()).getBorder();
             if (border == null || (fArrRadii = border.radii(new Function1() { // from class: com.urbanairship.android.layout.util.LayoutUtils$$ExternalSyntheticLambda4
-                @Override // kotlin.jvm.functions.Function1
                 public final Object invoke(Object obj) {
                     return LayoutUtils.lambda$applyButtonLayoutModel$5(frameLayout, (Integer) obj);
                 }
@@ -269,7 +262,6 @@ public final class LayoutUtils {
             Arrays.fill(fArrRadii, dpToPx(frameLayout.getContext(), 0));
         } else {
             fArrRadii = border.radii(new Function1() { // from class: com.urbanairship.android.layout.util.LayoutUtils$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function1
                 public final Object invoke(Object obj) {
                     return LayoutUtils.lambda$applyToggleLayoutRippleEffect$6(frameLayout, (Integer) obj);
                 }
@@ -296,7 +288,7 @@ public final class LayoutUtils {
 
     public static void applyImageButtonRippleAndTint(@NonNull ImageButton imageButton, @Nullable Integer num) {
         float[] fArr = new float[8];
-        Arrays.fill(fArr, num == null ? BitmapDescriptorFactory.HUE_RED : dpToPx(imageButton.getContext(), num.intValue()));
+        Arrays.fill(fArr, num == null ? 0.0f : dpToPx(imageButton.getContext(), num.intValue()));
         applyImageButtonRippleAndTint(imageButton, fArr);
     }
 
@@ -366,9 +358,9 @@ public final class LayoutUtils {
         int i = 0;
         textView.setTextColor(new ColorStateListBuilder().add(generateDisabledColor(0, iResolve), -16842910).add(iResolve).build());
         Iterator<TextStyle> it = textAppearance.getTextStyles().iterator();
-        int i2 = TsExtractor.TS_STREAM_TYPE_AC3;
+        int i2 = 129;
         while (it.hasNext()) {
-            int i3 = C48762.$SwitchMap$com$urbanairship$android$layout$property$TextStyle[it.next().ordinal()];
+            int i3 = AnonymousClass2.$SwitchMap$com$urbanairship$android$layout$property$TextStyle[it.next().ordinal()];
             if (i3 == 1) {
                 i |= 1;
             } else if (i3 == 2) {
@@ -377,7 +369,7 @@ public final class LayoutUtils {
                 i2 = 137;
             }
         }
-        int i4 = C48762.f3735x665b25ff[textAppearance.getAlignment().ordinal()];
+        int i4 = AnonymousClass2.$SwitchMap$com$urbanairship$android$layout$property$TextAlignment[textAppearance.getAlignment().ordinal()];
         if (i4 == 1) {
             textView.setGravity(17);
         } else if (i4 == 2) {
@@ -389,26 +381,24 @@ public final class LayoutUtils {
         textView.setPaintFlags(i2);
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.android.layout.util.LayoutUtils$2 */
-    static /* synthetic */ class C48762 {
-
-        /* JADX INFO: renamed from: $SwitchMap$com$urbanairship$android$layout$property$TextAlignment */
-        static final /* synthetic */ int[] f3735x665b25ff;
+    /* JADX INFO: renamed from: com.urbanairship.android.layout.util.LayoutUtils$2, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass2 {
+        static final /* synthetic */ int[] $SwitchMap$com$urbanairship$android$layout$property$TextAlignment;
         static final /* synthetic */ int[] $SwitchMap$com$urbanairship$android$layout$property$TextStyle;
 
         static {
             int[] iArr = new int[TextAlignment.values().length];
-            f3735x665b25ff = iArr;
+            $SwitchMap$com$urbanairship$android$layout$property$TextAlignment = iArr;
             try {
                 iArr[TextAlignment.CENTER.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f3735x665b25ff[TextAlignment.START.ordinal()] = 2;
+                $SwitchMap$com$urbanairship$android$layout$property$TextAlignment[TextAlignment.START.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                f3735x665b25ff[TextAlignment.END.ordinal()] = 3;
+                $SwitchMap$com$urbanairship$android$layout$property$TextAlignment[TextAlignment.END.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
             int[] iArr2 = new int[TextStyle.values().length];
@@ -458,7 +448,7 @@ public final class LayoutUtils {
     }
 
     public static ColorStateList pressedColorStateList(@ColorInt int i) {
-        return new ColorStateListBuilder().add(generatePressedColor(i, -16777216), android.R.attr.state_pressed).add(generateHoveredColor(i, -16777216), android.R.attr.state_hovered).add(generateDisabledColor(i), -16842910).add(i).build();
+        return new ColorStateListBuilder().add(generatePressedColor(i, Color.BLACK), android.R.attr.state_pressed).add(generateHoveredColor(i, Color.BLACK), android.R.attr.state_hovered).add(generateDisabledColor(i), -16842910).add(i).build();
     }
 
     public static void dismissSoftKeyboard(@NonNull View view) {

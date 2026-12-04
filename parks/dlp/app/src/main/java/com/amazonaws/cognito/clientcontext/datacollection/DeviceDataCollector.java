@@ -4,7 +4,6 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.view.Display;
 import android.view.WindowManager;
-import com.google.firebase.messaging.Constants;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Locale;
@@ -13,7 +12,7 @@ import java.util.TimeZone;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class DeviceDataCollector extends DataCollector {
     protected static final String LOCAL_STORAGE_DEVICE_ID_KEY = "CognitoDeviceId";
     protected static final String LOCAL_STORAGE_PATH = "AWS.Cognito.ContextData";
@@ -22,7 +21,7 @@ public class DeviceDataCollector extends DataCollector {
     public Map<String, String> collect(Context context) {
         HashMap map = new HashMap();
         map.put(DataRecordKey.TIMEZONE, getTimezoneOffset());
-        map.put(DataRecordKey.PLATFORM, Constants.FirelogAnalytics.SDK_PLATFORM_ANDROID);
+        map.put(DataRecordKey.PLATFORM, "ANDROID");
         map.put(DataRecordKey.THIRD_PARTY_DEVICE_AGENT, getThirdPartyDeviceAgent());
         map.put(DataRecordKey.DEVICE_AGENT, getCognitoDeviceAgent(context));
         map.put(DataRecordKey.DEVICE_LANGUAGE, getLanguage());

@@ -9,7 +9,7 @@ import java.util.concurrent.Callable;
 import org.chromium.support_lib_boundary.WebViewRendererBoundaryInterface;
 import org.chromium.support_lib_boundary.util.BoundaryInterfaceReflectionUtil;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class WebViewRenderProcessImpl extends WebViewRenderProcess {
     private static final WeakHashMap sFrameworkMap = new WeakHashMap();
     private WebViewRendererBoundaryInterface mBoundaryInterface;
@@ -48,12 +48,12 @@ public class WebViewRenderProcessImpl extends WebViewRenderProcess {
 
     @Override // androidx.webkit.WebViewRenderProcess
     public boolean terminate() {
-        ApiFeature.C1593Q c1593q = WebViewFeatureInternal.WEB_VIEW_RENDERER_TERMINATE;
-        if (c1593q.isSupportedByFramework()) {
+        ApiFeature.Q q = WebViewFeatureInternal.WEB_VIEW_RENDERER_TERMINATE;
+        if (q.isSupportedByFramework()) {
             android.webkit.WebViewRenderProcess webViewRenderProcess = (android.webkit.WebViewRenderProcess) this.mFrameworkObject.get();
             return webViewRenderProcess != null && ApiHelperForQ.terminate(webViewRenderProcess);
         }
-        if (c1593q.isSupportedByWebView()) {
+        if (q.isSupportedByWebView()) {
             return this.mBoundaryInterface.terminate();
         }
         throw WebViewFeatureInternal.getUnsupportedOperationException();

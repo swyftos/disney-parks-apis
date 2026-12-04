@@ -2,10 +2,11 @@ package com.facebook.imagepipeline.cache;
 
 import android.app.ActivityManager;
 import com.facebook.common.internal.Supplier;
+import com.facebook.common.util.ByteConstants;
 import com.facebook.infer.annotation.Nullsafe;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class DefaultBitmapMemoryCacheParamsSupplier implements Supplier<MemoryCacheParams> {
     private static final long PARAMS_CHECK_INTERVAL_MS = TimeUnit.MINUTES.toMillis(5);
@@ -22,7 +23,7 @@ public class DefaultBitmapMemoryCacheParamsSupplier implements Supplier<MemoryCa
     }
 
     private int getMaxCacheSize() {
-        int iMin = Math.min(this.mActivityManager.getMemoryClass() * 1048576, Integer.MAX_VALUE);
+        int iMin = Math.min(this.mActivityManager.getMemoryClass() * ByteConstants.MB, Integer.MAX_VALUE);
         if (iMin < 33554432) {
             return 4194304;
         }

@@ -8,7 +8,7 @@ import com.facebook.infer.annotation.Nullsafe;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class ScalingUtils {
 
@@ -32,8 +32,8 @@ public class ScalingUtils {
         Object getState();
     }
 
-    /* JADX INFO: renamed from: com.facebook.drawee.drawable.ScalingUtils$1 */
-    static /* synthetic */ class C30581 {
+    /* JADX INFO: renamed from: com.facebook.drawee.drawable.ScalingUtils$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$android$widget$ImageView$ScaleType;
 
         static {
@@ -76,7 +76,7 @@ public class ScalingUtils {
 
     @Nullable
     public static ScaleType convertFromImageViewScaleType(ImageView.ScaleType scaleType) {
-        switch (C30581.$SwitchMap$android$widget$ImageView$ScaleType[scaleType.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$android$widget$ImageView$ScaleType[scaleType.ordinal()]) {
             case 1:
                 return ScaleType.CENTER;
             case 2:

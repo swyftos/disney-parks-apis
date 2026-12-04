@@ -10,44 +10,32 @@ import org.bouncycastle.asn1.ASN1Sequence;
 import org.bouncycastle.asn1.ASN1TaggedObject;
 import org.bouncycastle.asn1.DERSequence;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ECGOST3410ParamSetParameters extends ASN1Object {
-
-    /* JADX INFO: renamed from: a */
-    ASN1Integer f4007a;
-
-    /* JADX INFO: renamed from: b */
-    ASN1Integer f4008b;
-
-    /* JADX INFO: renamed from: p */
-    ASN1Integer f4009p;
-
-    /* JADX INFO: renamed from: q */
-    ASN1Integer f4010q;
-
-    /* JADX INFO: renamed from: x */
-    ASN1Integer f4011x;
-
-    /* JADX INFO: renamed from: y */
-    ASN1Integer f4012y;
+    ASN1Integer a;
+    ASN1Integer b;
+    ASN1Integer p;
+    ASN1Integer q;
+    ASN1Integer x;
+    ASN1Integer y;
 
     public ECGOST3410ParamSetParameters(BigInteger bigInteger, BigInteger bigInteger2, BigInteger bigInteger3, BigInteger bigInteger4, int i, BigInteger bigInteger5) {
-        this.f4007a = new ASN1Integer(bigInteger);
-        this.f4008b = new ASN1Integer(bigInteger2);
-        this.f4009p = new ASN1Integer(bigInteger3);
-        this.f4010q = new ASN1Integer(bigInteger4);
-        this.f4011x = new ASN1Integer(i);
-        this.f4012y = new ASN1Integer(bigInteger5);
+        this.a = new ASN1Integer(bigInteger);
+        this.b = new ASN1Integer(bigInteger2);
+        this.p = new ASN1Integer(bigInteger3);
+        this.q = new ASN1Integer(bigInteger4);
+        this.x = new ASN1Integer(i);
+        this.y = new ASN1Integer(bigInteger5);
     }
 
     public ECGOST3410ParamSetParameters(ASN1Sequence aSN1Sequence) {
         Enumeration objects = aSN1Sequence.getObjects();
-        this.f4007a = (ASN1Integer) objects.nextElement();
-        this.f4008b = (ASN1Integer) objects.nextElement();
-        this.f4009p = (ASN1Integer) objects.nextElement();
-        this.f4010q = (ASN1Integer) objects.nextElement();
-        this.f4011x = (ASN1Integer) objects.nextElement();
-        this.f4012y = (ASN1Integer) objects.nextElement();
+        this.a = (ASN1Integer) objects.nextElement();
+        this.b = (ASN1Integer) objects.nextElement();
+        this.p = (ASN1Integer) objects.nextElement();
+        this.q = (ASN1Integer) objects.nextElement();
+        this.x = (ASN1Integer) objects.nextElement();
+        this.y = (ASN1Integer) objects.nextElement();
     }
 
     public static ECGOST3410ParamSetParameters getInstance(Object obj) {
@@ -65,26 +53,26 @@ public class ECGOST3410ParamSetParameters extends ASN1Object {
     }
 
     public BigInteger getA() {
-        return this.f4007a.getPositiveValue();
+        return this.a.getPositiveValue();
     }
 
     public BigInteger getP() {
-        return this.f4009p.getPositiveValue();
+        return this.p.getPositiveValue();
     }
 
     public BigInteger getQ() {
-        return this.f4010q.getPositiveValue();
+        return this.q.getPositiveValue();
     }
 
     @Override // org.bouncycastle.asn1.ASN1Object, org.bouncycastle.asn1.ASN1Encodable
     public ASN1Primitive toASN1Primitive() {
         ASN1EncodableVector aSN1EncodableVector = new ASN1EncodableVector(6);
-        aSN1EncodableVector.add(this.f4007a);
-        aSN1EncodableVector.add(this.f4008b);
-        aSN1EncodableVector.add(this.f4009p);
-        aSN1EncodableVector.add(this.f4010q);
-        aSN1EncodableVector.add(this.f4011x);
-        aSN1EncodableVector.add(this.f4012y);
+        aSN1EncodableVector.add(this.a);
+        aSN1EncodableVector.add(this.b);
+        aSN1EncodableVector.add(this.p);
+        aSN1EncodableVector.add(this.q);
+        aSN1EncodableVector.add(this.x);
+        aSN1EncodableVector.add(this.y);
         return new DERSequence(aSN1EncodableVector);
     }
 }

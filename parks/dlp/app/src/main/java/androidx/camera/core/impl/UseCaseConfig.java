@@ -11,7 +11,7 @@ import androidx.camera.core.imagecapture.TakePictureManagerImpl;
 import androidx.camera.core.internal.TargetConfig;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public interface UseCaseConfig<T extends UseCase> extends TargetConfig<T>, ImageInputConfig {
     public static final Config.Option<UseCaseConfigFactory.CaptureType> OPTION_CAPTURE_TYPE;
     public static final Config.Option<Boolean> OPTION_HIGH_RESOLUTION_DISABLED;

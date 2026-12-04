@@ -1,9 +1,8 @@
 package androidx.emoji2.text.flatbuffer;
 
 import java.nio.ByteBuffer;
-import kotlin.UShort;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class ShortVector extends BaseVector {
     public ShortVector __assign(int i, ByteBuffer byteBuffer) {
         __reset(i, 2, byteBuffer);
@@ -11,10 +10,10 @@ public final class ShortVector extends BaseVector {
     }
 
     public short get(int i) {
-        return this.f91bb.getShort(__element(i));
+        return this.bb.getShort(__element(i));
     }
 
     public int getAsUnsigned(int i) {
-        return get(i) & UShort.MAX_VALUE;
+        return get(i) & 65535;
     }
 }

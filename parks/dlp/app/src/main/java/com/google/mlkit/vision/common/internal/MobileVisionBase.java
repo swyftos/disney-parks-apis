@@ -26,7 +26,7 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @KeepForSdk
 public class MobileVisionBase<DetectionResultT> implements Closeable, LifecycleObserver {
     public static final /* synthetic */ int zza = 0;
@@ -51,9 +51,8 @@ public class MobileVisionBase<DetectionResultT> implements Closeable, LifecycleO
                 return null;
             }
         }, cancellationTokenSource.getToken()).addOnFailureListener(new OnFailureListener() { // from class: com.google.mlkit.vision.common.internal.zzc
-            @Override // com.google.android.gms.tasks.OnFailureListener
             public final void onFailure(Exception exc) {
-                MobileVisionBase.zzb.m1444e("MobileVisionBase", "Error preloading model resource", exc);
+                MobileVisionBase.zzb.e("MobileVisionBase", "Error preloading model resource", exc);
             }
         });
     }
@@ -73,7 +72,7 @@ public class MobileVisionBase<DetectionResultT> implements Closeable, LifecycleO
     @KeepForSdk
     public synchronized Task<Void> closeWithTask() {
         if (this.zzc.getAndSet(true)) {
-            return Tasks.forResult(null);
+            return Tasks.forResult((Object) null);
         }
         this.zze.cancel();
         return this.zzd.unpinWithTask(this.zzf);
@@ -108,7 +107,6 @@ public class MobileVisionBase<DetectionResultT> implements Closeable, LifecycleO
                 return this.zza.zzb(mlImage);
             }
         }, this.zze.getToken()).addOnCompleteListener(new OnCompleteListener() { // from class: com.google.mlkit.vision.common.internal.zze
-            @Override // com.google.android.gms.tasks.OnCompleteListener
             public final void onComplete(Task task) {
                 MlImage mlImage2 = mlImage;
                 int i = MobileVisionBase.zza;

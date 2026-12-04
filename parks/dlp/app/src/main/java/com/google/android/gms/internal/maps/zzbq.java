@@ -1,9 +1,8 @@
 package com.google.android.gms.internal.maps;
 
-import com.urbanairship.json.matchers.ArrayContainsMatcher;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzbq extends zzbk {
     static final zzbk zza = new zzbq(new Object[0], 0);
     final transient Object[] zzb;
@@ -16,7 +15,7 @@ final class zzbq extends zzbk {
 
     @Override // java.util.List
     public final Object get(int i) {
-        zzbc.zza(i, this.zzc, ArrayContainsMatcher.INDEX_KEY);
+        zzbc.zza(i, this.zzc, "index");
         Object obj = this.zzb[i];
         Objects.requireNonNull(obj);
         return obj;

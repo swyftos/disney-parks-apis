@@ -1,6 +1,6 @@
 package com.fasterxml.jackson.core;
 
-import com.fasterxml.jackson.core.p028io.CharacterEscapes;
+import com.fasterxml.jackson.core.io.CharacterEscapes;
 import com.fasterxml.jackson.core.type.WritableTypeId;
 import com.fasterxml.jackson.core.util.VersionUtil;
 import java.io.Closeable;
@@ -14,7 +14,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class JsonGenerator implements Closeable, Flushable, Versioned {
     protected PrettyPrinter _cfgPrettyPrinter;
 
@@ -390,7 +390,7 @@ public abstract class JsonGenerator implements Closeable, Flushable, Versioned {
     }
 
     public WritableTypeId writeTypePrefix(WritableTypeId writableTypeId) throws IOException {
-        Object obj = writableTypeId.f3425id;
+        Object obj = writableTypeId.id;
         JsonToken jsonToken = writableTypeId.valueShape;
         if (canWriteTypeId()) {
             writableTypeId.wrapperWritten = false;
@@ -403,7 +403,7 @@ public abstract class JsonGenerator implements Closeable, Flushable, Versioned {
                 inclusion = WritableTypeId.Inclusion.WRAPPER_ARRAY;
                 writableTypeId.include = inclusion;
             }
-            int i = C33341.f3406xa51b40dc[inclusion.ordinal()];
+            int i = AnonymousClass1.$SwitchMap$com$fasterxml$jackson$core$type$WritableTypeId$Inclusion[inclusion.ordinal()];
             if (i != 1 && i != 2) {
                 if (i == 3) {
                     writeStartObject(writableTypeId.forValue);
@@ -427,33 +427,31 @@ public abstract class JsonGenerator implements Closeable, Flushable, Versioned {
         return writableTypeId;
     }
 
-    /* JADX INFO: renamed from: com.fasterxml.jackson.core.JsonGenerator$1 */
-    static /* synthetic */ class C33341 {
-
-        /* JADX INFO: renamed from: $SwitchMap$com$fasterxml$jackson$core$type$WritableTypeId$Inclusion */
-        static final /* synthetic */ int[] f3406xa51b40dc;
+    /* JADX INFO: renamed from: com.fasterxml.jackson.core.JsonGenerator$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
+        static final /* synthetic */ int[] $SwitchMap$com$fasterxml$jackson$core$type$WritableTypeId$Inclusion;
 
         static {
             int[] iArr = new int[WritableTypeId.Inclusion.values().length];
-            f3406xa51b40dc = iArr;
+            $SwitchMap$com$fasterxml$jackson$core$type$WritableTypeId$Inclusion = iArr;
             try {
                 iArr[WritableTypeId.Inclusion.PARENT_PROPERTY.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f3406xa51b40dc[WritableTypeId.Inclusion.PAYLOAD_PROPERTY.ordinal()] = 2;
+                $SwitchMap$com$fasterxml$jackson$core$type$WritableTypeId$Inclusion[WritableTypeId.Inclusion.PAYLOAD_PROPERTY.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                f3406xa51b40dc[WritableTypeId.Inclusion.METADATA_PROPERTY.ordinal()] = 3;
+                $SwitchMap$com$fasterxml$jackson$core$type$WritableTypeId$Inclusion[WritableTypeId.Inclusion.METADATA_PROPERTY.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
             try {
-                f3406xa51b40dc[WritableTypeId.Inclusion.WRAPPER_OBJECT.ordinal()] = 4;
+                $SwitchMap$com$fasterxml$jackson$core$type$WritableTypeId$Inclusion[WritableTypeId.Inclusion.WRAPPER_OBJECT.ordinal()] = 4;
             } catch (NoSuchFieldError unused4) {
             }
             try {
-                f3406xa51b40dc[WritableTypeId.Inclusion.WRAPPER_ARRAY.ordinal()] = 5;
+                $SwitchMap$com$fasterxml$jackson$core$type$WritableTypeId$Inclusion[WritableTypeId.Inclusion.WRAPPER_ARRAY.ordinal()] = 5;
             } catch (NoSuchFieldError unused5) {
             }
         }
@@ -467,9 +465,9 @@ public abstract class JsonGenerator implements Closeable, Flushable, Versioned {
             writeEndArray();
         }
         if (writableTypeId.wrapperWritten) {
-            int i = C33341.f3406xa51b40dc[writableTypeId.include.ordinal()];
+            int i = AnonymousClass1.$SwitchMap$com$fasterxml$jackson$core$type$WritableTypeId$Inclusion[writableTypeId.include.ordinal()];
             if (i == 1) {
-                Object obj = writableTypeId.f3425id;
+                Object obj = writableTypeId.id;
                 writeStringField(writableTypeId.asProperty, obj instanceof String ? (String) obj : String.valueOf(obj));
             } else if (i != 2 && i != 3) {
                 if (i == 5) {
@@ -544,7 +542,7 @@ public abstract class JsonGenerator implements Closeable, Flushable, Versioned {
 
     public void copyCurrentEvent(JsonParser jsonParser) throws IOException {
         JsonToken jsonTokenCurrentToken = jsonParser.currentToken();
-        switch (jsonTokenCurrentToken == null ? -1 : jsonTokenCurrentToken.m1413id()) {
+        switch (jsonTokenCurrentToken == null ? -1 : jsonTokenCurrentToken.id()) {
             case -1:
                 _reportError("No current event to copy");
                 return;
@@ -615,16 +613,16 @@ public abstract class JsonGenerator implements Closeable, Flushable, Versioned {
 
     public void copyCurrentStructure(JsonParser jsonParser) throws IOException {
         JsonToken jsonTokenCurrentToken = jsonParser.currentToken();
-        int iM1413id = jsonTokenCurrentToken == null ? -1 : jsonTokenCurrentToken.m1413id();
-        if (iM1413id == 5) {
+        int iId = jsonTokenCurrentToken == null ? -1 : jsonTokenCurrentToken.id();
+        if (iId == 5) {
             writeFieldName(jsonParser.getCurrentName());
             JsonToken jsonTokenNextToken = jsonParser.nextToken();
-            iM1413id = jsonTokenNextToken != null ? jsonTokenNextToken.m1413id() : -1;
+            iId = jsonTokenNextToken != null ? jsonTokenNextToken.id() : -1;
         }
-        if (iM1413id == 1) {
+        if (iId == 1) {
             writeStartObject();
             _copyCurrentContents(jsonParser);
-        } else if (iM1413id == 3) {
+        } else if (iId == 3) {
             writeStartArray();
             _copyCurrentContents(jsonParser);
         } else {
@@ -639,7 +637,7 @@ public abstract class JsonGenerator implements Closeable, Flushable, Versioned {
             if (jsonTokenNextToken == null) {
                 return;
             }
-            switch (jsonTokenNextToken.m1413id()) {
+            switch (jsonTokenNextToken.id()) {
                 case 1:
                     writeStartObject();
                     break;

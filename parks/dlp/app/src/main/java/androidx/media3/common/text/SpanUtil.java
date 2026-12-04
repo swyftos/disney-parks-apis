@@ -4,7 +4,7 @@ import android.text.Spannable;
 import android.text.style.RelativeSizeSpan;
 import androidx.media3.common.util.UnstableApi;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class SpanUtil {
     public static void addOrReplaceSpan(Spannable spannable, Object obj, int i, int i2, int i3) {

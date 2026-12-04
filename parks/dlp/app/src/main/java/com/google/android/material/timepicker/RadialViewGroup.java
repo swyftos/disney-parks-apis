@@ -12,7 +12,6 @@ import android.view.ViewGroup;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.constraintlayout.widget.ConstraintSet;
 import androidx.core.view.ViewCompat;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.R;
 import com.google.android.material.shape.MaterialShapeDrawable;
 import com.google.android.material.shape.RelativeCornerSize;
@@ -22,15 +21,16 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class RadialViewGroup extends ConstraintLayout {
     private MaterialShapeDrawable background;
     private int radius;
     private final Runnable updateLayoutParametersRunnable;
 
+    /* JADX WARN: Multi-variable type inference failed */
     public RadialViewGroup(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        LayoutInflater.from(context).inflate(R.layout.material_radial_view_group, this);
+        LayoutInflater.from(context).inflate(R.layout.material_radial_view_group, (ViewGroup) this);
         ViewCompat.setBackground(this, createBackground());
         TypedArray typedArrayObtainStyledAttributes = context.obtainStyledAttributes(attributeSet, R.styleable.RadialViewGroup, i, 0);
         this.radius = typedArrayObtainStyledAttributes.getDimensionPixelSize(R.styleable.RadialViewGroup_materialCircleRadius, 0);
@@ -51,26 +51,25 @@ abstract class RadialViewGroup extends ConstraintLayout {
         return this.background;
     }
 
-    @Override // android.view.View
     public void setBackgroundColor(int i) {
         this.background.setFillColor(ColorStateList.valueOf(i));
     }
 
-    @Override // android.view.ViewGroup
+    /* JADX WARN: Multi-variable type inference failed */
     public void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
-        super.addView(view, i, layoutParams);
+        super/*android.view.ViewGroup*/.addView(view, i, layoutParams);
         if (view.getId() == -1) {
             view.setId(ViewCompat.generateViewId());
         }
         updateLayoutParamsAsync();
     }
 
-    @Override // androidx.constraintlayout.widget.ConstraintLayout, android.view.ViewGroup
     public void onViewRemoved(View view) {
         super.onViewRemoved(view);
         updateLayoutParamsAsync();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void updateLayoutParamsAsync() {
         Handler handler = getHandler();
         if (handler != null) {
@@ -79,12 +78,13 @@ abstract class RadialViewGroup extends ConstraintLayout {
         }
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onFinishInflate() {
-        super.onFinishInflate();
+        super/*android.view.View*/.onFinishInflate();
         updateLayoutParams();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     protected void updateLayoutParams() {
         ConstraintSet constraintSet = new ConstraintSet();
         constraintSet.clone(this);
@@ -110,7 +110,7 @@ abstract class RadialViewGroup extends ConstraintLayout {
 
     private void addConstraints(List list, ConstraintSet constraintSet, int i) {
         Iterator it = list.iterator();
-        float size = BitmapDescriptorFactory.HUE_RED;
+        float size = 0.0f;
         while (it.hasNext()) {
             constraintSet.constrainCircle(((View) it.next()).getId(), R.id.circle_center, i, size);
             size += 360.0f / list.size();

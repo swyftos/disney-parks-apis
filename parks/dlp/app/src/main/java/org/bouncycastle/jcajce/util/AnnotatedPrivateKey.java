@@ -5,7 +5,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class AnnotatedPrivateKey implements PrivateKey {
     public static final String LABEL = "label";
     private final Map annotations;
@@ -13,7 +13,7 @@ public class AnnotatedPrivateKey implements PrivateKey {
 
     AnnotatedPrivateKey(PrivateKey privateKey, String str) {
         this.key = privateKey;
-        this.annotations = Collections.singletonMap("label", str);
+        this.annotations = Collections.singletonMap(LABEL, str);
     }
 
     AnnotatedPrivateKey(PrivateKey privateKey, Map map) {
@@ -71,6 +71,6 @@ public class AnnotatedPrivateKey implements PrivateKey {
     }
 
     public String toString() {
-        return (this.annotations.containsKey("label") ? this.annotations.get("label") : this.key).toString();
+        return (this.annotations.containsKey(LABEL) ? this.annotations.get(LABEL) : this.key).toString();
     }
 }

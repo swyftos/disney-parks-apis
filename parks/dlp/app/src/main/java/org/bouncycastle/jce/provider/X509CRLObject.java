@@ -34,11 +34,9 @@ import org.bouncycastle.asn1.x509.IssuingDistributionPoint;
 import org.bouncycastle.asn1.x509.TBSCertList;
 import org.bouncycastle.jce.X509Principal;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class X509CRLObject extends X509CRL {
-
-    /* JADX INFO: renamed from: c */
-    private CertificateList f4666c;
+    private CertificateList c;
     private int hashCodeValue;
     private boolean isHashCodeSet = false;
     private boolean isIndirect;
@@ -46,7 +44,7 @@ public class X509CRLObject extends X509CRL {
     private byte[] sigAlgParams;
 
     public X509CRLObject(CertificateList certificateList) throws CRLException {
-        this.f4666c = certificateList;
+        this.c = certificateList;
         try {
             this.sigAlgName = X509SignatureUtil.getSignatureName(certificateList.getSignatureAlgorithm());
             if (certificateList.getSignatureAlgorithm().getParameters() != null) {
@@ -61,7 +59,7 @@ public class X509CRLObject extends X509CRL {
     }
 
     private void doVerify(PublicKey publicKey, Signature signature) throws SignatureException, InvalidKeyException, CRLException {
-        if (!this.f4666c.getSignatureAlgorithm().equals(this.f4666c.getTBSCertList().getSignature())) {
+        if (!this.c.getSignatureAlgorithm().equals(this.c.getTBSCertList().getSignature())) {
             throw new CRLException("Signature algorithm on CertificateList does not match TBSCertList.");
         }
         signature.initVerify(publicKey);
@@ -73,7 +71,7 @@ public class X509CRLObject extends X509CRL {
 
     private Set getExtensionOIDs(boolean z) {
         Extensions extensions;
-        if (getVersion() != 2 || (extensions = this.f4666c.getTBSCertList().getExtensions()) == null) {
+        if (getVersion() != 2 || (extensions = this.c.getTBSCertList().getExtensions()) == null) {
             return null;
         }
         HashSet hashSet = new HashSet();
@@ -99,7 +97,7 @@ public class X509CRLObject extends X509CRL {
     private Set loadCRLEntries() {
         Extension extension;
         HashSet hashSet = new HashSet();
-        Enumeration revokedCertificateEnumeration = this.f4666c.getRevokedCertificateEnumeration();
+        Enumeration revokedCertificateEnumeration = this.c.getRevokedCertificateEnumeration();
         X500Name x500Name = null;
         while (revokedCertificateEnumeration.hasMoreElements()) {
             TBSCertList.CRLEntry cRLEntry = (TBSCertList.CRLEntry) revokedCertificateEnumeration.nextElement();
@@ -126,7 +124,7 @@ public class X509CRLObject extends X509CRL {
         if (this.isHashCodeSet && x509CRLObject.isHashCodeSet && x509CRLObject.hashCodeValue != this.hashCodeValue) {
             return false;
         }
-        return this.f4666c.equals(x509CRLObject.f4666c);
+        return this.c.equals(x509CRLObject.c);
     }
 
     @Override // java.security.cert.X509Extension
@@ -137,7 +135,7 @@ public class X509CRLObject extends X509CRL {
     @Override // java.security.cert.X509CRL
     public byte[] getEncoded() throws CRLException {
         try {
-            return this.f4666c.getEncoded(ASN1Encoding.DER);
+            return this.c.getEncoded(ASN1Encoding.DER);
         } catch (IOException e) {
             throw new CRLException(e.toString());
         }
@@ -146,7 +144,7 @@ public class X509CRLObject extends X509CRL {
     @Override // java.security.cert.X509Extension
     public byte[] getExtensionValue(String str) {
         Extension extension;
-        Extensions extensions = this.f4666c.getTBSCertList().getExtensions();
+        Extensions extensions = this.c.getTBSCertList().getExtensions();
         if (extensions == null || (extension = extensions.getExtension(new ASN1ObjectIdentifier(str))) == null) {
             return null;
         }
@@ -159,13 +157,13 @@ public class X509CRLObject extends X509CRL {
 
     @Override // java.security.cert.X509CRL
     public Principal getIssuerDN() {
-        return new X509Principal(X500Name.getInstance(this.f4666c.getIssuer().toASN1Primitive()));
+        return new X509Principal(X500Name.getInstance(this.c.getIssuer().toASN1Primitive()));
     }
 
     @Override // java.security.cert.X509CRL
     public X500Principal getIssuerX500Principal() {
         try {
-            return new X500Principal(this.f4666c.getIssuer().getEncoded());
+            return new X500Principal(this.c.getIssuer().getEncoded());
         } catch (IOException unused) {
             throw new IllegalStateException("can't encode issuer DN");
         }
@@ -173,8 +171,8 @@ public class X509CRLObject extends X509CRL {
 
     @Override // java.security.cert.X509CRL
     public Date getNextUpdate() {
-        if (this.f4666c.getNextUpdate() != null) {
-            return this.f4666c.getNextUpdate().getDate();
+        if (this.c.getNextUpdate() != null) {
+            return this.c.getNextUpdate().getDate();
         }
         return null;
     }
@@ -187,7 +185,7 @@ public class X509CRLObject extends X509CRL {
     @Override // java.security.cert.X509CRL
     public X509CRLEntry getRevokedCertificate(BigInteger bigInteger) {
         Extension extension;
-        Enumeration revokedCertificateEnumeration = this.f4666c.getRevokedCertificateEnumeration();
+        Enumeration revokedCertificateEnumeration = this.c.getRevokedCertificateEnumeration();
         X500Name x500Name = null;
         while (revokedCertificateEnumeration.hasMoreElements()) {
             TBSCertList.CRLEntry cRLEntry = (TBSCertList.CRLEntry) revokedCertificateEnumeration.nextElement();
@@ -217,7 +215,7 @@ public class X509CRLObject extends X509CRL {
 
     @Override // java.security.cert.X509CRL
     public String getSigAlgOID() {
-        return this.f4666c.getSignatureAlgorithm().getAlgorithm().getId();
+        return this.c.getSignatureAlgorithm().getAlgorithm().getId();
     }
 
     @Override // java.security.cert.X509CRL
@@ -234,13 +232,13 @@ public class X509CRLObject extends X509CRL {
 
     @Override // java.security.cert.X509CRL
     public byte[] getSignature() {
-        return this.f4666c.getSignature().getOctets();
+        return this.c.getSignature().getOctets();
     }
 
     @Override // java.security.cert.X509CRL
     public byte[] getTBSCertList() throws CRLException {
         try {
-            return this.f4666c.getTBSCertList().getEncoded(ASN1Encoding.DER);
+            return this.c.getTBSCertList().getEncoded(ASN1Encoding.DER);
         } catch (IOException e) {
             throw new CRLException(e.toString());
         }
@@ -248,12 +246,12 @@ public class X509CRLObject extends X509CRL {
 
     @Override // java.security.cert.X509CRL
     public Date getThisUpdate() {
-        return this.f4666c.getThisUpdate().getDate();
+        return this.c.getThisUpdate().getDate();
     }
 
     @Override // java.security.cert.X509CRL
     public int getVersion() {
-        return this.f4666c.getVersionNumber();
+        return this.c.getVersionNumber();
     }
 
     @Override // java.security.cert.X509Extension
@@ -283,8 +281,8 @@ public class X509CRLObject extends X509CRL {
         if (!certificate.getType().equals("X.509")) {
             throw new RuntimeException("X.509 CRL used with non X.509 Cert");
         }
-        Enumeration revokedCertificateEnumeration = this.f4666c.getRevokedCertificateEnumeration();
-        X500Name issuer2 = this.f4666c.getIssuer();
+        Enumeration revokedCertificateEnumeration = this.c.getRevokedCertificateEnumeration();
+        X500Name issuer2 = this.c.getIssuer();
         if (revokedCertificateEnumeration != null) {
             X509Certificate x509Certificate = (X509Certificate) certificate;
             BigInteger serialNumber = x509Certificate.getSerialNumber();
@@ -330,7 +328,7 @@ public class X509CRLObject extends X509CRL {
     public java.lang.String toString() {
         /*
             Method dump skipped, instruction units count: 433
-            To view this dump change 'Code comments level' option to 'DEBUG'
+            To view this dump add '--comments-level debug' option
         */
         throw new UnsupportedOperationException("Method not decompiled: org.bouncycastle.jce.provider.X509CRLObject.toString():java.lang.String");
     }
@@ -339,7 +337,7 @@ public class X509CRLObject extends X509CRL {
     public void verify(PublicKey publicKey) throws SignatureException, NoSuchAlgorithmException, InvalidKeyException, CRLException, NoSuchProviderException {
         Signature signature;
         try {
-            signature = Signature.getInstance(getSigAlgName(), "BC");
+            signature = Signature.getInstance(getSigAlgName(), BouncyCastleProvider.PROVIDER_NAME);
         } catch (Exception unused) {
             signature = Signature.getInstance(getSigAlgName());
         }

@@ -9,29 +9,23 @@ import org.bouncycastle.asn1.ASN1Primitive;
 import org.bouncycastle.asn1.ASN1Sequence;
 import org.bouncycastle.asn1.DERSequence;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class DHParameter extends ASN1Object {
-
-    /* JADX INFO: renamed from: g */
-    ASN1Integer f4024g;
-
-    /* JADX INFO: renamed from: l */
-    ASN1Integer f4025l;
-
-    /* JADX INFO: renamed from: p */
-    ASN1Integer f4026p;
+    ASN1Integer g;
+    ASN1Integer l;
+    ASN1Integer p;
 
     public DHParameter(BigInteger bigInteger, BigInteger bigInteger2, int i) {
-        this.f4026p = new ASN1Integer(bigInteger);
-        this.f4024g = new ASN1Integer(bigInteger2);
-        this.f4025l = i != 0 ? new ASN1Integer(i) : null;
+        this.p = new ASN1Integer(bigInteger);
+        this.g = new ASN1Integer(bigInteger2);
+        this.l = i != 0 ? new ASN1Integer(i) : null;
     }
 
     private DHParameter(ASN1Sequence aSN1Sequence) {
         Enumeration objects = aSN1Sequence.getObjects();
-        this.f4026p = ASN1Integer.getInstance(objects.nextElement());
-        this.f4024g = ASN1Integer.getInstance(objects.nextElement());
-        this.f4025l = objects.hasMoreElements() ? (ASN1Integer) objects.nextElement() : null;
+        this.p = ASN1Integer.getInstance(objects.nextElement());
+        this.g = ASN1Integer.getInstance(objects.nextElement());
+        this.l = objects.hasMoreElements() ? (ASN1Integer) objects.nextElement() : null;
     }
 
     public static DHParameter getInstance(Object obj) {
@@ -45,11 +39,11 @@ public class DHParameter extends ASN1Object {
     }
 
     public BigInteger getG() {
-        return this.f4024g.getPositiveValue();
+        return this.g.getPositiveValue();
     }
 
     public BigInteger getL() {
-        ASN1Integer aSN1Integer = this.f4025l;
+        ASN1Integer aSN1Integer = this.l;
         if (aSN1Integer == null) {
             return null;
         }
@@ -57,16 +51,16 @@ public class DHParameter extends ASN1Object {
     }
 
     public BigInteger getP() {
-        return this.f4026p.getPositiveValue();
+        return this.p.getPositiveValue();
     }
 
     @Override // org.bouncycastle.asn1.ASN1Object, org.bouncycastle.asn1.ASN1Encodable
     public ASN1Primitive toASN1Primitive() {
         ASN1EncodableVector aSN1EncodableVector = new ASN1EncodableVector(3);
-        aSN1EncodableVector.add(this.f4026p);
-        aSN1EncodableVector.add(this.f4024g);
+        aSN1EncodableVector.add(this.p);
+        aSN1EncodableVector.add(this.g);
         if (getL() != null) {
-            aSN1EncodableVector.add(this.f4025l);
+            aSN1EncodableVector.add(this.l);
         }
         return new DERSequence(aSN1EncodableVector);
     }

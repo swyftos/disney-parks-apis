@@ -3,14 +3,16 @@ package com.contentsquare.android.core.system;
 import android.content.Context;
 import android.telephony.TelephonyDisplayInfo;
 import androidx.annotation.RequiresApi;
+import androidx.media3.common.util.NetworkTypeObserver$Api31$DisplayInfoCallback$;
+import ch.qos.logback.core.CoreConstants;
 import com.contentsquare.android.core.utils.BuildInstantiable;
 import kotlin.Metadata;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes2.dex */
-@Metadata(m1835d1 = {"\u00008\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\u0010\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\nH\u0007J\u000e\u0010\u0007\u001a\u00020\b2\u0006\u0010\u000b\u001a\u00020\fJ\u0006\u0010\r\u001a\u00020\u000eJ\u0014\u0010\u000f\u001a\u00020\u000e*\u00020\u00032\u0006\u0010\u0010\u001a\u00020\u0011H\u0002R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0012"}, m1836d2 = {"Lcom/contentsquare/android/core/system/CellularNetworkHelper;", "", "context", "Landroid/content/Context;", "buildInstantiable", "Lcom/contentsquare/android/core/utils/BuildInstantiable;", "(Landroid/content/Context;Lcom/contentsquare/android/core/utils/BuildInstantiable;)V", "determineCellularConnectionType", "Lcom/contentsquare/android/core/system/ConnectionType;", "telephonyDisplayInfo", "Landroid/telephony/TelephonyDisplayInfo;", "networkSubtype", "", "isCellularPermissionsGranted", "", "hasPermissionGranted", "permission", "", "core_release"}, m1837k = 1, m1838mv = {1, 8, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@Metadata(d1 = {"\u00008\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\u0010\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\nH\u0007J\u000e\u0010\u0007\u001a\u00020\b2\u0006\u0010\u000b\u001a\u00020\fJ\u0006\u0010\r\u001a\u00020\u000eJ\u0014\u0010\u000f\u001a\u00020\u000e*\u00020\u00032\u0006\u0010\u0010\u001a\u00020\u0011H\u0002R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0012"}, d2 = {"Lcom/contentsquare/android/core/system/CellularNetworkHelper;", "", CoreConstants.CONTEXT_SCOPE_VALUE, "Landroid/content/Context;", "buildInstantiable", "Lcom/contentsquare/android/core/utils/BuildInstantiable;", "(Landroid/content/Context;Lcom/contentsquare/android/core/utils/BuildInstantiable;)V", "determineCellularConnectionType", "Lcom/contentsquare/android/core/system/ConnectionType;", "telephonyDisplayInfo", "Landroid/telephony/TelephonyDisplayInfo;", "networkSubtype", "", "isCellularPermissionsGranted", "", "hasPermissionGranted", "permission", "", "core_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
 public final class CellularNetworkHelper {
 
     @NotNull
@@ -20,7 +22,7 @@ public final class CellularNetworkHelper {
     private final Context context;
 
     public CellularNetworkHelper(Context context, BuildInstantiable buildInstantiable) {
-        Intrinsics.checkNotNullParameter(context, "context");
+        Intrinsics.checkNotNullParameter(context, CoreConstants.CONTEXT_SCOPE_VALUE);
         Intrinsics.checkNotNullParameter(buildInstantiable, "buildInstantiable");
         this.context = context;
         this.buildInstantiable = buildInstantiable;
@@ -78,13 +80,13 @@ public final class CellularNetworkHelper {
         this(context, (i & 2) != 0 ? new BuildInstantiable() : buildInstantiable);
     }
 
-    @RequiresApi(30)
+    @RequiresApi(CoreConstants.SECONDS_TO_WAIT_FOR_COMPRESSION_JOBS)
     @NotNull
     public final ConnectionType determineCellularConnectionType(TelephonyDisplayInfo telephonyDisplayInfo) {
         Intrinsics.checkNotNullParameter(telephonyDisplayInfo, "telephonyDisplayInfo");
-        int overrideNetworkType = telephonyDisplayInfo.getOverrideNetworkType();
-        if (overrideNetworkType != 1) {
-            return (overrideNetworkType == 2 || overrideNetworkType == 3 || overrideNetworkType == 5) ? ConnectionType.MOBILE_5G : determineCellularConnectionType(telephonyDisplayInfo.getNetworkType());
+        int iM = NetworkTypeObserver$Api31$DisplayInfoCallback$.ExternalSyntheticApiModelOutline0.m(telephonyDisplayInfo);
+        if (iM != 1) {
+            return (iM == 2 || iM == 3 || iM == 5) ? ConnectionType.MOBILE_5G : determineCellularConnectionType(telephonyDisplayInfo.getNetworkType());
         }
         return ConnectionType.MOBILE_4G;
     }

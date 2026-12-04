@@ -2,7 +2,7 @@ package com.amazonaws;
 
 import java.util.concurrent.atomic.AtomicInteger;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class SDKGlobalConfiguration {
     public static final String ACCESS_KEY_ENV_VAR = "AWS_ACCESS_KEY_ID";
     public static final String ACCESS_KEY_SYSTEM_PROPERTY = "aws.accessKeyId";

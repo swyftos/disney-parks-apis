@@ -6,7 +6,7 @@ import android.os.Parcel;
 import android.os.RemoteException;
 import com.google.android.gms.dynamic.IObjectWrapper;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class zzaj extends zza implements IInterface {
     zzaj(IBinder iBinder) {
         super(iBinder, "com.google.android.gms.vision.barcode.internal.client.INativeBarcodeDetector");

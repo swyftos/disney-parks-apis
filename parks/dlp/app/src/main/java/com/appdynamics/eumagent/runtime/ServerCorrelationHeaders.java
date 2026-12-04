@@ -1,12 +1,12 @@
 package com.appdynamics.eumagent.runtime;
 
-import com.appdynamics.eumagent.runtime.p192private.C2103bz;
+import com.appdynamics.eumagent.runtime.p000private.bz;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @DontObfuscate
 public class ServerCorrelationHeaders {
     public static final String ADEUM_TRACE_ID_HEADER = "trace-id";
@@ -25,7 +25,7 @@ public class ServerCorrelationHeaders {
     }
 
     public static List<String> generateTraceParentHeaderValue() {
-        return Collections.singletonList(C2103bz.m625a());
+        return Collections.singletonList(bz.a());
     }
 
     public static Map<String, List<String>> generate() {
@@ -37,9 +37,9 @@ public class ServerCorrelationHeaders {
             HashMap map = new HashMap(4);
             map.put("ADRUM", Collections.singletonList("isAjax:true"));
             map.put("ADRUM_1", Collections.singletonList("isMobile:true"));
-            String strM625a = C2103bz.m625a();
-            String str = strM625a.split("-")[1];
-            map.put(ADEUM_TRACE_PARENT_HEADER, Collections.singletonList(strM625a));
+            String strA = bz.a();
+            String str = strA.split("-")[1];
+            map.put(ADEUM_TRACE_PARENT_HEADER, Collections.singletonList(strA));
             map.put(ADEUM_TRACE_ID_HEADER, Collections.singletonList(str));
             return Collections.unmodifiableMap(map);
         }

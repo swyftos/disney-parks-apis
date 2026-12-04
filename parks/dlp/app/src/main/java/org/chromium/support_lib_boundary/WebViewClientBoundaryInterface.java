@@ -6,7 +6,7 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
 import java.lang.reflect.InvocationHandler;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface WebViewClientBoundaryInterface extends FeatureFlagHolderBoundaryInterface {
     void onPageCommitVisible(WebView webView, String str);
 

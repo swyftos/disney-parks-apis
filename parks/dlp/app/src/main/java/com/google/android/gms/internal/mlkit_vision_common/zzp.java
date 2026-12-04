@@ -1,6 +1,5 @@
 package com.google.android.gms.internal.mlkit_vision_common;
 
-import com.urbanairship.json.matchers.ArrayContainsMatcher;
 import java.util.Collection;
 import java.util.Iterator;
 import java.util.List;
@@ -8,7 +7,7 @@ import java.util.ListIterator;
 import java.util.RandomAccess;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class zzp extends zzl implements List, RandomAccess {
     private static final zzac zza = new zzn(zzu.zza, 0);
 
@@ -170,7 +169,7 @@ public abstract class zzp extends zzl implements List, RandomAccess {
     @Override // java.util.List
     /* JADX INFO: renamed from: zzk, reason: merged with bridge method [inline-methods] */
     public final zzac listIterator(int i) {
-        zzf.zzb(i, size(), ArrayContainsMatcher.INDEX_KEY);
+        zzf.zzb(i, size(), "index");
         return isEmpty() ? zza : new zzn(this, i);
     }
 }

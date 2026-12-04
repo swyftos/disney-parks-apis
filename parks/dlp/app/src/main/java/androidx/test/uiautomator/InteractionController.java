@@ -13,13 +13,12 @@ import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.ViewConfiguration;
 import android.view.accessibility.AccessibilityEvent;
-import androidx.core.view.InputDeviceCompat;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.TimeoutException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class InteractionController {
     private static final boolean DEBUG = Log.isLoggable(InteractionController.class.getSimpleName(), 3);
     private static final String LOG_TAG = "InteractionController";
@@ -418,11 +417,11 @@ class InteractionController {
             pointerCoordsArr3[i] = pointerCoordsArr[i][0];
         }
         long jUptimeMillis = SystemClock.uptimeMillis();
-        boolean zInjectEventSync = injectEventSync(MotionEvent.obtain(jUptimeMillis, SystemClock.uptimeMillis(), 0, 1, pointerPropertiesArr, pointerCoordsArr3, 0, 0, 1.0f, 1.0f, 0, 0, InputDeviceCompat.SOURCE_TOUCHSCREEN, 0));
+        boolean zInjectEventSync = injectEventSync(MotionEvent.obtain(jUptimeMillis, SystemClock.uptimeMillis(), 0, 1, pointerPropertiesArr, pointerCoordsArr3, 0, 0, 1.0f, 1.0f, 0, 0, 4098, 0));
         int i2 = 1;
         while (i2 < pointerCoordsArr.length) {
             int i3 = i2 + 1;
-            zInjectEventSync &= injectEventSync(MotionEvent.obtain(jUptimeMillis, SystemClock.uptimeMillis(), getPointerAction(5, i2), i3, pointerPropertiesArr, pointerCoordsArr3, 0, 0, 1.0f, 1.0f, 0, 0, InputDeviceCompat.SOURCE_TOUCHSCREEN, 0));
+            zInjectEventSync &= injectEventSync(MotionEvent.obtain(jUptimeMillis, SystemClock.uptimeMillis(), getPointerAction(5, i2), i3, pointerPropertiesArr, pointerCoordsArr3, 0, 0, 1.0f, 1.0f, 0, 0, 4098, 0));
             i2 = i3;
         }
         for (int i4 = 1; i4 < length - 1; i4++) {
@@ -434,7 +433,7 @@ class InteractionController {
                     pointerCoordsArr3[i5] = pointerCoordsArr4[pointerCoordsArr4.length - 1];
                 }
             }
-            zInjectEventSync &= injectEventSync(MotionEvent.obtain(jUptimeMillis, SystemClock.uptimeMillis(), 2, pointerCoordsArr.length, pointerPropertiesArr, pointerCoordsArr3, 0, 0, 1.0f, 1.0f, 0, 0, InputDeviceCompat.SOURCE_TOUCHSCREEN, 0));
+            zInjectEventSync &= injectEventSync(MotionEvent.obtain(jUptimeMillis, SystemClock.uptimeMillis(), 2, pointerCoordsArr.length, pointerPropertiesArr, pointerCoordsArr3, 0, 0, 1.0f, 1.0f, 0, 0, 4098, 0));
             SystemClock.sleep(5L);
         }
         for (int i6 = 0; i6 < pointerCoordsArr.length; i6++) {
@@ -446,10 +445,10 @@ class InteractionController {
             long jUptimeMillis2 = SystemClock.uptimeMillis();
             int pointerAction = getPointerAction(6, i7);
             i7++;
-            zInjectEventSync &= injectEventSync(MotionEvent.obtain(jUptimeMillis, jUptimeMillis2, pointerAction, i7, pointerPropertiesArr, pointerCoordsArr3, 0, 0, 1.0f, 1.0f, 0, 0, InputDeviceCompat.SOURCE_TOUCHSCREEN, 0));
+            zInjectEventSync &= injectEventSync(MotionEvent.obtain(jUptimeMillis, jUptimeMillis2, pointerAction, i7, pointerPropertiesArr, pointerCoordsArr3, 0, 0, 1.0f, 1.0f, 0, 0, 4098, 0));
         }
         Log.i(LOG_TAG, "x " + pointerCoordsArr3[0].x);
-        return zInjectEventSync & injectEventSync(MotionEvent.obtain(jUptimeMillis, SystemClock.uptimeMillis(), 1, 1, pointerPropertiesArr, pointerCoordsArr3, 0, 0, 1.0f, 1.0f, 0, 0, InputDeviceCompat.SOURCE_TOUCHSCREEN, 0));
+        return zInjectEventSync & injectEventSync(MotionEvent.obtain(jUptimeMillis, SystemClock.uptimeMillis(), 1, 1, pointerPropertiesArr, pointerCoordsArr3, 0, 0, 1.0f, 1.0f, 0, 0, 4098, 0));
     }
 
     public boolean toggleRecentApps() {
@@ -473,7 +472,7 @@ class InteractionController {
         pointerCoords.size = 1.0f;
         pointerCoords.x = f;
         pointerCoords.y = f2;
-        return MotionEvent.obtain(j, j2, i, 1, new MotionEvent.PointerProperties[]{pointerProperties}, new MotionEvent.PointerCoords[]{pointerCoords}, 0, 0, 1.0f, 1.0f, 0, 0, InputDeviceCompat.SOURCE_TOUCHSCREEN, 0);
+        return MotionEvent.obtain(j, j2, i, 1, new MotionEvent.PointerProperties[]{pointerProperties}, new MotionEvent.PointerCoords[]{pointerCoords}, 0, 0, 1.0f, 1.0f, 0, 0, 4098, 0);
     }
 
     UiAutomation getUiAutomation() {

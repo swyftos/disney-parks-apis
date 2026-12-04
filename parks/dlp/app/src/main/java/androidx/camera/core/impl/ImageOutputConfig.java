@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public interface ImageOutputConfig extends ReadableConfig {
     public static final int INVALID_ROTATION = -1;
     public static final Config.Option<Integer> OPTION_APP_TARGET_ROTATION;

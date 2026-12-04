@@ -5,15 +5,14 @@ import java.lang.annotation.Annotation;
 import java.util.Collections;
 import java.util.HashMap;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class AnnotationMap implements Annotations {
     protected HashMap<Class<?>, Annotation> _annotations;
 
     public AnnotationMap() {
     }
 
-    /* JADX INFO: renamed from: of */
-    public static AnnotationMap m1420of(Class<?> cls, Annotation annotation) {
+    public static AnnotationMap of(Class<?> cls, Annotation annotation) {
         HashMap map = new HashMap(4);
         map.put(cls, annotation);
         return new AnnotationMap(map);

@@ -14,7 +14,7 @@ import androidx.concurrent.futures.CallbackToFutureAdapter;
 import com.google.common.util.concurrent.ListenableFuture;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public abstract class DeferrableSurface {
     private CallbackToFutureAdapter.Completer mCloseCompleter;
     private final ListenableFuture mCloseFuture;
@@ -112,7 +112,7 @@ public abstract class DeferrableSurface {
             this.mTerminationFuture.get();
             printGlobalDebugCounts("Surface terminated", TOTAL_COUNT.decrementAndGet(), USED_COUNT.get());
         } catch (Exception e) {
-            Logger.m30e("DeferrableSurface", "Unexpected surface termination for " + this + "\nStack Trace:\n" + str);
+            Logger.e("DeferrableSurface", "Unexpected surface termination for " + this + "\nStack Trace:\n" + str);
             synchronized (this.mLock) {
                 throw new IllegalArgumentException(String.format("DeferrableSurface %s [closed: %b, use_count: %s] terminated with unexpected exception.", this, Boolean.valueOf(this.mClosed), Integer.valueOf(this.mUseCount)), e);
             }
@@ -121,9 +121,9 @@ public abstract class DeferrableSurface {
 
     private void printGlobalDebugCounts(String str, int i, int i2) {
         if (!DEBUG && Logger.isDebugEnabled("DeferrableSurface")) {
-            Logger.m28d("DeferrableSurface", "DeferrableSurface usage statistics may be inaccurate since debug logging was not enabled at static initialization time. App restart may be required to enable accurate usage statistics.");
+            Logger.d("DeferrableSurface", "DeferrableSurface usage statistics may be inaccurate since debug logging was not enabled at static initialization time. App restart may be required to enable accurate usage statistics.");
         }
-        Logger.m28d("DeferrableSurface", str + "[total_surfaces=" + i + ", used_surfaces=" + i2 + "](" + this + "}");
+        Logger.d("DeferrableSurface", str + "[total_surfaces=" + i + ", used_surfaces=" + i2 + "](" + this + "}");
     }
 
     @NonNull
@@ -157,7 +157,7 @@ public abstract class DeferrableSurface {
                     if (this.mUseCount == 1) {
                         printGlobalDebugCounts("New surface in use", TOTAL_COUNT.get(), USED_COUNT.incrementAndGet());
                     }
-                    Logger.m28d("DeferrableSurface", "use count+1, useCount=" + this.mUseCount + " " + this);
+                    Logger.d("DeferrableSurface", "use count+1, useCount=" + this.mUseCount + " " + this);
                 }
             } catch (Throwable th) {
                 throw th;
@@ -181,7 +181,7 @@ public abstract class DeferrableSurface {
                         completer = null;
                     }
                     if (Logger.isDebugEnabled("DeferrableSurface")) {
-                        Logger.m28d("DeferrableSurface", "surface closed,  useCount=" + this.mUseCount + " closed=true " + this);
+                        Logger.d("DeferrableSurface", "surface closed,  useCount=" + this.mUseCount + " closed=true " + this);
                     }
                 }
             } catch (Throwable th) {
@@ -215,7 +215,7 @@ public abstract class DeferrableSurface {
                     completer = null;
                 }
                 if (Logger.isDebugEnabled("DeferrableSurface")) {
-                    Logger.m28d("DeferrableSurface", "use count-1,  useCount=" + this.mUseCount + " closed=" + this.mClosed + " " + this);
+                    Logger.d("DeferrableSurface", "use count-1,  useCount=" + this.mUseCount + " closed=" + this.mClosed + " " + this);
                     if (this.mUseCount == 0) {
                         printGlobalDebugCounts("Surface no longer in use", TOTAL_COUNT.get(), USED_COUNT.decrementAndGet());
                     }

@@ -8,18 +8,18 @@ import java.io.OutputStream;
 import java.util.concurrent.Executor;
 import org.chromium.support_lib_boundary.TracingControllerBoundaryInterface;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class TracingControllerImpl extends TracingController {
     private TracingControllerBoundaryInterface mBoundaryInterface;
     private android.webkit.TracingController mFrameworksImpl;
 
     public TracingControllerImpl() {
-        ApiFeature.C1592P c1592p = WebViewFeatureInternal.TRACING_CONTROLLER_BASIC_USAGE;
-        if (c1592p.isSupportedByFramework()) {
+        ApiFeature.P p = WebViewFeatureInternal.TRACING_CONTROLLER_BASIC_USAGE;
+        if (p.isSupportedByFramework()) {
             this.mFrameworksImpl = ApiHelperForP.getTracingControllerInstance();
             this.mBoundaryInterface = null;
         } else {
-            if (c1592p.isSupportedByWebView()) {
+            if (p.isSupportedByWebView()) {
                 this.mFrameworksImpl = null;
                 this.mBoundaryInterface = WebViewGlueCommunicator.getFactory().getTracingController();
                 return;
@@ -44,11 +44,11 @@ public class TracingControllerImpl extends TracingController {
 
     @Override // androidx.webkit.TracingController
     public boolean isTracing() {
-        ApiFeature.C1592P c1592p = WebViewFeatureInternal.TRACING_CONTROLLER_BASIC_USAGE;
-        if (c1592p.isSupportedByFramework()) {
+        ApiFeature.P p = WebViewFeatureInternal.TRACING_CONTROLLER_BASIC_USAGE;
+        if (p.isSupportedByFramework()) {
             return ApiHelperForP.isTracing(getFrameworksImpl());
         }
-        if (c1592p.isSupportedByWebView()) {
+        if (p.isSupportedByWebView()) {
             return getBoundaryInterface().isTracing();
         }
         throw WebViewFeatureInternal.getUnsupportedOperationException();
@@ -59,11 +59,11 @@ public class TracingControllerImpl extends TracingController {
         if (tracingConfig == null) {
             throw new IllegalArgumentException("Tracing config must be non null");
         }
-        ApiFeature.C1592P c1592p = WebViewFeatureInternal.TRACING_CONTROLLER_BASIC_USAGE;
-        if (c1592p.isSupportedByFramework()) {
+        ApiFeature.P p = WebViewFeatureInternal.TRACING_CONTROLLER_BASIC_USAGE;
+        if (p.isSupportedByFramework()) {
             ApiHelperForP.start(getFrameworksImpl(), tracingConfig);
         } else {
-            if (c1592p.isSupportedByWebView()) {
+            if (p.isSupportedByWebView()) {
                 getBoundaryInterface().start(tracingConfig.getPredefinedCategories(), tracingConfig.getCustomIncludedCategories(), tracingConfig.getTracingMode());
                 return;
             }
@@ -73,11 +73,11 @@ public class TracingControllerImpl extends TracingController {
 
     @Override // androidx.webkit.TracingController
     public boolean stop(@Nullable OutputStream outputStream, @NonNull Executor executor) {
-        ApiFeature.C1592P c1592p = WebViewFeatureInternal.TRACING_CONTROLLER_BASIC_USAGE;
-        if (c1592p.isSupportedByFramework()) {
+        ApiFeature.P p = WebViewFeatureInternal.TRACING_CONTROLLER_BASIC_USAGE;
+        if (p.isSupportedByFramework()) {
             return ApiHelperForP.stop(getFrameworksImpl(), outputStream, executor);
         }
-        if (c1592p.isSupportedByWebView()) {
+        if (p.isSupportedByWebView()) {
             return getBoundaryInterface().stop(outputStream, executor);
         }
         throw WebViewFeatureInternal.getUnsupportedOperationException();

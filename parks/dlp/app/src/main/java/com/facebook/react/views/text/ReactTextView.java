@@ -17,10 +17,9 @@ import android.view.ViewGroup;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.AppCompatTextView;
 import androidx.appcompat.widget.TintContextWrapper;
-import androidx.core.view.AccessibilityDelegateCompat;
-import androidx.core.view.GravityCompat;
 import androidx.core.view.ViewCompat;
 import androidx.customview.widget.ExploreByTouchHelper;
+import com.dlp.BluetoothManager;
 import com.facebook.common.logging.FLog;
 import com.facebook.infer.annotation.Assertions;
 import com.facebook.react.bridge.Arguments;
@@ -46,13 +45,13 @@ import com.facebook.react.views.text.internal.span.TextInlineImageSpan;
 import com.facebook.react.views.text.internal.span.TextInlineViewPlaceholderSpan;
 import com.facebook.yoga.YogaMeasureMode;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.urbanairship.json.matchers.ArrayContainsMatcher;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Iterator;
+import kotlin.NoWhenBranchMatchedException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class ReactTextView extends AppCompatTextView implements ReactCompoundView {
     private static final int DEFAULT_GRAVITY = 8388659;
     private static final ViewGroup.LayoutParams EMPTY_LAYOUT_PARAMS = new ViewGroup.LayoutParams(0, 0);
@@ -70,7 +69,6 @@ public class ReactTextView extends AppCompatTextView implements ReactCompoundVie
     private Spannable mSpanned;
     private boolean mTextIsSelectable;
 
-    @Override // android.widget.TextView, android.view.View
     public boolean hasOverlappingRendering() {
         return false;
     }
@@ -96,6 +94,7 @@ public class ReactTextView extends AppCompatTextView implements ReactCompoundVie
         this.mSpanned = null;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     void recycleView() {
         initView();
         BackgroundStyleApplicator.reset(this);
@@ -103,9 +102,9 @@ public class ReactTextView extends AppCompatTextView implements ReactCompoundVie
         setMovementMethod(getDefaultMovementMethod());
         setJustificationMode(0);
         setLayoutParams(EMPTY_LAYOUT_PARAMS);
-        super.setText((CharSequence) null);
+        super/*android.widget.TextView*/.setText((CharSequence) null);
         applyTextAttributes();
-        setGravity(8388659);
+        setGravity(DEFAULT_GRAVITY);
         setNumberOfLines(this.mNumberOfLines);
         setAdjustFontSizeToFit(this.mAdjustsFontSizeToFit);
         setLinkifyMask(this.mLinkifyMaskType);
@@ -124,32 +123,33 @@ public class ReactTextView extends AppCompatTextView implements ReactCompoundVie
         WritableMap writableMapCreateMap = Arguments.createMap();
         if (i == 8) {
             writableMapCreateMap.putString("visibility", "gone");
-            writableMapCreateMap.putInt(ArrayContainsMatcher.INDEX_KEY, i2);
+            writableMapCreateMap.putInt("index", i2);
         } else if (i == 0) {
             writableMapCreateMap.putString("visibility", ViewProps.VISIBLE);
-            writableMapCreateMap.putInt(ArrayContainsMatcher.INDEX_KEY, i2);
+            writableMapCreateMap.putInt("index", i2);
             writableMapCreateMap.putDouble(ViewProps.LEFT, PixelUtil.toDIPFromPixel(i3));
             writableMapCreateMap.putDouble(ViewProps.TOP, PixelUtil.toDIPFromPixel(i4));
             writableMapCreateMap.putDouble(ViewProps.RIGHT, PixelUtil.toDIPFromPixel(i5));
             writableMapCreateMap.putDouble(ViewProps.BOTTOM, PixelUtil.toDIPFromPixel(i6));
         } else {
-            writableMapCreateMap.putString("visibility", "unknown");
-            writableMapCreateMap.putInt(ArrayContainsMatcher.INDEX_KEY, i2);
+            writableMapCreateMap.putString("visibility", BluetoothManager.BLE_STATUS_UNKNOWN);
+            writableMapCreateMap.putInt("index", i2);
         }
         return writableMapCreateMap;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private ReactContext getReactContext() {
-        Context context = getContext();
+        TintContextWrapper context = getContext();
         if (context instanceof TintContextWrapper) {
-            return (ReactContext) ((TintContextWrapper) context).getBaseContext();
+            return (ReactContext) context.getBaseContext();
         }
         return (ReactContext) context;
     }
 
     /* JADX WARN: Code duplicated, block: B:41:0x00dd  */
     /* JADX WARN: Code duplicated, block: B:42:0x00e1  */
-    @Override // androidx.appcompat.widget.AppCompatTextView, android.widget.TextView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         TextInlineViewPlaceholderSpan[] textInlineViewPlaceholderSpanArr;
         int i5;
@@ -261,7 +261,7 @@ public class ReactTextView extends AppCompatTextView implements ReactCompoundVie
             Collections.sort(arrayList, new Comparator() { // from class: com.facebook.react.views.text.ReactTextView.1
                 @Override // java.util.Comparator
                 public int compare(Object obj, Object obj2) {
-                    return ((WritableMap) obj).getInt(ArrayContainsMatcher.INDEX_KEY) - ((WritableMap) obj2).getInt(ArrayContainsMatcher.INDEX_KEY);
+                    return ((WritableMap) obj).getInt("index") - ((WritableMap) obj2).getInt("index");
                 }
             });
             WritableArray writableArrayCreateArray = Arguments.createArray();
@@ -277,7 +277,7 @@ public class ReactTextView extends AppCompatTextView implements ReactCompoundVie
         }
     }
 
-    @Override // android.widget.TextView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onDraw(Canvas canvas) {
         SystraceSection systraceSection = new SystraceSection("ReactTextView.onDraw");
         try {
@@ -292,7 +292,7 @@ public class ReactTextView extends AppCompatTextView implements ReactCompoundVie
             if (this.mOverflow != Overflow.VISIBLE) {
                 BackgroundStyleApplicator.clipToPaddingBox(this, canvas);
             }
-            super.onDraw(canvas);
+            super/*android.view.View*/.onDraw(canvas);
             systraceSection.close();
         } catch (Throwable th) {
             try {
@@ -305,7 +305,6 @@ public class ReactTextView extends AppCompatTextView implements ReactCompoundVie
         }
     }
 
-    @Override // androidx.appcompat.widget.AppCompatTextView, android.widget.TextView, android.view.View
     protected void onMeasure(int i, int i2) {
         SystraceSection systraceSection = new SystraceSection("ReactTextView.onMeasure");
         try {
@@ -321,6 +320,7 @@ public class ReactTextView extends AppCompatTextView implements ReactCompoundVie
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setText(ReactTextUpdate reactTextUpdate) {
         SystraceSection systraceSection = new SystraceSection("ReactTextView.setText(ReactTextUpdate)");
         try {
@@ -364,6 +364,7 @@ public class ReactTextView extends AppCompatTextView implements ReactCompoundVie
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // com.facebook.react.uimanager.ReactCompoundView
     public int reactTagForTouch(float f, float f2) {
         int i;
@@ -395,13 +396,13 @@ public class ReactTextView extends AppCompatTextView implements ReactCompoundVie
                     }
                 }
             } catch (ArrayIndexOutOfBoundsException e) {
-                FLog.m1291e(ReactConstants.TAG, "Crash in HorizontalMeasurementProvider: " + e.getMessage());
+                FLog.e(ReactConstants.TAG, "Crash in HorizontalMeasurementProvider: " + e.getMessage());
             }
         }
         return id;
     }
 
-    @Override // android.widget.TextView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected boolean verifyDrawable(Drawable drawable) {
         if (this.mContainsImages && (getText() instanceof Spanned)) {
             Spanned spanned = (Spanned) getText();
@@ -411,10 +412,10 @@ public class ReactTextView extends AppCompatTextView implements ReactCompoundVie
                 }
             }
         }
-        return super.verifyDrawable(drawable);
+        return super/*android.view.View*/.verifyDrawable(drawable);
     }
 
-    @Override // android.widget.TextView, android.view.View, android.graphics.drawable.Drawable.Callback
+    /* JADX WARN: Multi-variable type inference failed */
     public void invalidateDrawable(Drawable drawable) {
         if (this.mContainsImages && (getText() instanceof Spanned)) {
             Spanned spanned = (Spanned) getText();
@@ -424,10 +425,9 @@ public class ReactTextView extends AppCompatTextView implements ReactCompoundVie
                 }
             }
         }
-        super.invalidateDrawable(drawable);
+        super/*android.view.View*/.invalidateDrawable(drawable);
     }
 
-    @Override // androidx.appcompat.widget.AppCompatTextView, android.view.View
     public void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         if (this.mContainsImages && (getText() instanceof Spanned)) {
@@ -438,9 +438,9 @@ public class ReactTextView extends AppCompatTextView implements ReactCompoundVie
         }
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void onStartTemporaryDetach() {
-        super.onStartTemporaryDetach();
+        super/*android.view.View*/.onStartTemporaryDetach();
         if (this.mContainsImages && (getText() instanceof Spanned)) {
             Spanned spanned = (Spanned) getText();
             for (TextInlineImageSpan textInlineImageSpan : (TextInlineImageSpan[]) spanned.getSpans(0, spanned.length(), TextInlineImageSpan.class)) {
@@ -449,15 +449,15 @@ public class ReactTextView extends AppCompatTextView implements ReactCompoundVie
         }
     }
 
-    @Override // android.widget.TextView
+    /* JADX WARN: Multi-variable type inference failed */
     public void setTextIsSelectable(boolean z) {
         this.mTextIsSelectable = z;
-        super.setTextIsSelectable(z);
+        super/*android.widget.TextView*/.setTextIsSelectable(z);
     }
 
-    @Override // android.widget.TextView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void onAttachedToWindow() {
-        super.onAttachedToWindow();
+        super/*android.view.View*/.onAttachedToWindow();
         setTextIsSelectable(this.mTextIsSelectable);
         if (this.mContainsImages && (getText() instanceof Spanned)) {
             Spanned spanned = (Spanned) getText();
@@ -467,9 +467,9 @@ public class ReactTextView extends AppCompatTextView implements ReactCompoundVie
         }
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void onFinishTemporaryDetach() {
-        super.onFinishTemporaryDetach();
+        super/*android.view.View*/.onFinishTemporaryDetach();
         if (this.mContainsImages && (getText() instanceof Spanned)) {
             Spanned spanned = (Spanned) getText();
             for (TextInlineImageSpan textInlineImageSpan : (TextInlineImageSpan[]) spanned.getSpans(0, spanned.length(), TextInlineImageSpan.class)) {
@@ -478,17 +478,20 @@ public class ReactTextView extends AppCompatTextView implements ReactCompoundVie
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     int getGravityHorizontal() {
-        return getGravity() & GravityCompat.RELATIVE_HORIZONTAL_GRAVITY_MASK;
+        return getGravity() & 8388615;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     void setGravityHorizontal(int i) {
         if (i == 0) {
-            i = GravityCompat.START;
+            i = 8388611;
         }
         setGravity(i | (getGravity() & (-8388616)));
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     void setGravityVertical(int i) {
         if (i == 0) {
             i = 48;
@@ -496,6 +499,7 @@ public class ReactTextView extends AppCompatTextView implements ReactCompoundVie
         setGravity(i | (getGravity() & (-113)));
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setNumberOfLines(int i) {
         if (i == 0) {
             i = Integer.MAX_VALUE;
@@ -525,25 +529,24 @@ public class ReactTextView extends AppCompatTextView implements ReactCompoundVie
         this.mShouldAdjustSpannableFontSize = true;
     }
 
-    @Override // android.widget.TextView
+    /* JADX WARN: Multi-variable type inference failed */
     public void setIncludeFontPadding(boolean z) {
-        super.setIncludeFontPadding(z);
+        super/*android.widget.TextView*/.setIncludeFontPadding(z);
         this.mShouldAdjustSpannableFontSize = true;
     }
 
-    @Override // android.widget.TextView
+    /* JADX WARN: Multi-variable type inference failed */
     public void setBreakStrategy(int i) {
-        super.setBreakStrategy(i);
+        super/*android.widget.TextView*/.setBreakStrategy(i);
         this.mShouldAdjustSpannableFontSize = true;
     }
 
-    @Override // android.widget.TextView
+    /* JADX WARN: Multi-variable type inference failed */
     public void setHyphenationFrequency(int i) {
-        super.setHyphenationFrequency(i);
+        super/*android.widget.TextView*/.setHyphenationFrequency(i);
         this.mShouldAdjustSpannableFontSize = true;
     }
 
-    @Override // android.widget.TextView
     public void setLetterSpacing(float f) {
         if (Float.isNaN(f)) {
             return;
@@ -560,31 +563,38 @@ public class ReactTextView extends AppCompatTextView implements ReactCompoundVie
         this.mNotifyOnInlineViewLayout = z;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void updateView() {
         setEllipsize((this.mNumberOfLines == Integer.MAX_VALUE || this.mAdjustsFontSizeToFit) ? null : this.mEllipsizeLocation);
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void setBackgroundColor(int i) {
         BackgroundStyleApplicator.setBackgroundColor(this, Integer.valueOf(i));
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setBorderWidth(int i, float f) {
         BackgroundStyleApplicator.setBorderWidth(this, LogicalEdge.values()[i], Float.valueOf(PixelUtil.toDIPFromPixel(f)));
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setBorderColor(int i, @Nullable Integer num) {
         BackgroundStyleApplicator.setBorderColor(this, LogicalEdge.values()[i], num);
     }
 
-    public void setBorderRadius(float f) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
+    public void setBorderRadius(float f) throws NoWhenBranchMatchedException {
         setBorderRadius(f, BorderRadiusProp.BORDER_RADIUS.ordinal());
     }
 
-    public void setBorderRadius(float f, int i) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
+    /* JADX WARN: Multi-variable type inference failed */
+    public void setBorderRadius(float f, int i) throws NoWhenBranchMatchedException {
         BackgroundStyleApplicator.setBorderRadius(this, BorderRadiusProp.values()[i], Float.isNaN(f) ? null : new LengthPercentage(PixelUtil.toDIPFromPixel(f), LengthPercentageType.POINT));
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setBorderStyle(@Nullable String str) {
         BackgroundStyleApplicator.setBorderStyle(this, str == null ? null : BorderStyle.fromString(str));
     }
@@ -602,33 +612,34 @@ public class ReactTextView extends AppCompatTextView implements ReactCompoundVie
         this.mLinkifyMaskType = i;
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected boolean dispatchHoverEvent(MotionEvent motionEvent) {
         if (ViewCompat.hasAccessibilityDelegate(this)) {
-            AccessibilityDelegateCompat accessibilityDelegate = ViewCompat.getAccessibilityDelegate(this);
+            ExploreByTouchHelper accessibilityDelegate = ViewCompat.getAccessibilityDelegate(this);
             if (accessibilityDelegate instanceof ExploreByTouchHelper) {
-                return ((ExploreByTouchHelper) accessibilityDelegate).dispatchHoverEvent(motionEvent) || super.dispatchHoverEvent(motionEvent);
+                return accessibilityDelegate.dispatchHoverEvent(motionEvent) || super/*android.view.View*/.dispatchHoverEvent(motionEvent);
             }
         }
-        return super.dispatchHoverEvent(motionEvent);
+        return super/*android.view.View*/.dispatchHoverEvent(motionEvent);
     }
 
-    @Override // android.widget.TextView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public final void onFocusChanged(boolean z, int i, @Nullable Rect rect) {
-        super.onFocusChanged(z, i, rect);
-        AccessibilityDelegateCompat accessibilityDelegate = ViewCompat.getAccessibilityDelegate(this);
+        super/*android.view.View*/.onFocusChanged(z, i, rect);
+        ReactTextViewAccessibilityDelegate accessibilityDelegate = ViewCompat.getAccessibilityDelegate(this);
         if (accessibilityDelegate == null || !(accessibilityDelegate instanceof ReactTextViewAccessibilityDelegate)) {
             return;
         }
-        ((ReactTextViewAccessibilityDelegate) accessibilityDelegate).onFocusChanged(z, i, rect);
+        accessibilityDelegate.onFocusChanged(z, i, rect);
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        AccessibilityDelegateCompat accessibilityDelegate = ViewCompat.getAccessibilityDelegate(this);
-        return (accessibilityDelegate != null && (accessibilityDelegate instanceof ReactTextViewAccessibilityDelegate) && ((ReactTextViewAccessibilityDelegate) accessibilityDelegate).dispatchKeyEvent(keyEvent)) || super.dispatchKeyEvent(keyEvent);
+        ReactTextViewAccessibilityDelegate accessibilityDelegate = ViewCompat.getAccessibilityDelegate(this);
+        return (accessibilityDelegate != null && (accessibilityDelegate instanceof ReactTextViewAccessibilityDelegate) && accessibilityDelegate.dispatchKeyEvent(keyEvent)) || super/*android.view.View*/.dispatchKeyEvent(keyEvent);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void applyTextAttributes() {
         if (!Float.isNaN(this.mFontSize)) {
             setTextSize(0, this.mFontSize);
@@ -636,9 +647,10 @@ public class ReactTextView extends AppCompatTextView implements ReactCompoundVie
         if (Float.isNaN(this.mLetterSpacing)) {
             return;
         }
-        super.setLetterSpacing(this.mLetterSpacing);
+        super/*android.widget.TextView*/.setLetterSpacing(this.mLetterSpacing);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setOverflow(@Nullable String str) {
         if (str == null) {
             this.mOverflow = Overflow.VISIBLE;

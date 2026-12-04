@@ -4,7 +4,7 @@ import com.facebook.infer.annotation.Nullsafe;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 @Deprecated
 public class MapBuilder {
@@ -12,79 +12,71 @@ public class MapBuilder {
         return new HashMap<>();
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> Map<K, V> m1372of() {
+    public static <K, V> Map<K, V> of() {
         return newHashMap();
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> Map<K, V> m1373of(K k, V v) {
-        Map<K, V> mapM1372of = m1372of();
-        mapM1372of.put(k, v);
-        return mapM1372of;
+    public static <K, V> Map<K, V> of(K k, V v) {
+        Map<K, V> mapOf = of();
+        mapOf.put(k, v);
+        return mapOf;
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> Map<K, V> m1374of(K k, V v, K k2, V v2) {
-        Map<K, V> mapM1372of = m1372of();
-        mapM1372of.put(k, v);
-        mapM1372of.put(k2, v2);
-        return mapM1372of;
+    public static <K, V> Map<K, V> of(K k, V v, K k2, V v2) {
+        Map<K, V> mapOf = of();
+        mapOf.put(k, v);
+        mapOf.put(k2, v2);
+        return mapOf;
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> Map<K, V> m1375of(K k, V v, K k2, V v2, K k3, V v3) {
-        Map<K, V> mapM1372of = m1372of();
-        mapM1372of.put(k, v);
-        mapM1372of.put(k2, v2);
-        mapM1372of.put(k3, v3);
-        return mapM1372of;
+    public static <K, V> Map<K, V> of(K k, V v, K k2, V v2, K k3, V v3) {
+        Map<K, V> mapOf = of();
+        mapOf.put(k, v);
+        mapOf.put(k2, v2);
+        mapOf.put(k3, v3);
+        return mapOf;
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> Map<K, V> m1376of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4) {
-        Map<K, V> mapM1372of = m1372of();
-        mapM1372of.put(k, v);
-        mapM1372of.put(k2, v2);
-        mapM1372of.put(k3, v3);
-        mapM1372of.put(k4, v4);
-        return mapM1372of;
+    public static <K, V> Map<K, V> of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4) {
+        Map<K, V> mapOf = of();
+        mapOf.put(k, v);
+        mapOf.put(k2, v2);
+        mapOf.put(k3, v3);
+        mapOf.put(k4, v4);
+        return mapOf;
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> Map<K, V> m1377of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5) {
-        Map<K, V> mapM1372of = m1372of();
-        mapM1372of.put(k, v);
-        mapM1372of.put(k2, v2);
-        mapM1372of.put(k3, v3);
-        mapM1372of.put(k4, v4);
-        mapM1372of.put(k5, v5);
-        return mapM1372of;
+    public static <K, V> Map<K, V> of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5) {
+        Map<K, V> mapOf = of();
+        mapOf.put(k, v);
+        mapOf.put(k2, v2);
+        mapOf.put(k3, v3);
+        mapOf.put(k4, v4);
+        mapOf.put(k5, v5);
+        return mapOf;
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> Map<K, V> m1378of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5, K k6, V v6) {
-        Map<K, V> mapM1372of = m1372of();
-        mapM1372of.put(k, v);
-        mapM1372of.put(k2, v2);
-        mapM1372of.put(k3, v3);
-        mapM1372of.put(k4, v4);
-        mapM1372of.put(k5, v5);
-        mapM1372of.put(k6, v6);
-        return mapM1372of;
+    public static <K, V> Map<K, V> of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5, K k6, V v6) {
+        Map<K, V> mapOf = of();
+        mapOf.put(k, v);
+        mapOf.put(k2, v2);
+        mapOf.put(k3, v3);
+        mapOf.put(k4, v4);
+        mapOf.put(k5, v5);
+        mapOf.put(k6, v6);
+        return mapOf;
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> Map<K, V> m1379of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5, K k6, V v6, K k7, V v7) {
-        Map<K, V> mapM1372of = m1372of();
-        mapM1372of.put(k, v);
-        mapM1372of.put(k2, v2);
-        mapM1372of.put(k3, v3);
-        mapM1372of.put(k4, v4);
-        mapM1372of.put(k5, v5);
-        mapM1372of.put(k6, v6);
-        mapM1372of.put(k7, v7);
-        return mapM1372of;
+    public static <K, V> Map<K, V> of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5, K k6, V v6, K k7, V v7) {
+        Map<K, V> mapOf = of();
+        mapOf.put(k, v);
+        mapOf.put(k2, v2);
+        mapOf.put(k3, v3);
+        mapOf.put(k4, v4);
+        mapOf.put(k5, v5);
+        mapOf.put(k6, v6);
+        mapOf.put(k7, v7);
+        return mapOf;
     }
 
     public static <K, V> Builder<K, V> builder() {

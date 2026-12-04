@@ -13,9 +13,8 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
-import kotlin.text.Typography;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @KeepForSdk
 public class HttpUtils {
     private static final Pattern zza = Pattern.compile("^(25[0-5]|2[0-4]\\d|[0-1]?\\d?\\d)(\\.(25[0-5]|2[0-4]\\d|[0-1]?\\d?\\d)){3}$");
@@ -30,7 +29,7 @@ public class HttpUtils {
         if (rawQuery != null && rawQuery.length() > 0) {
             mapEmptyMap = new HashMap<>();
             zzx zzxVarZzc = zzx.zzc(zzo.zzb('='));
-            Iterator it = zzx.zzc(zzo.zzb(Typography.amp)).zzb().zzd(rawQuery).iterator();
+            Iterator it = zzx.zzc(zzo.zzb('&')).zzb().zzd(rawQuery).iterator();
             while (it.hasNext()) {
                 List listZzf = zzxVarZzc.zzf((String) it.next());
                 if (listZzf.isEmpty() || listZzf.size() > 2) {

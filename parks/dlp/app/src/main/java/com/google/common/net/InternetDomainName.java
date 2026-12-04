@@ -1,6 +1,5 @@
 package com.google.common.net;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import com.google.common.annotations.GwtCompatible;
 import com.google.common.base.Ascii;
 import com.google.common.base.CharMatcher;
@@ -15,9 +14,8 @@ import com.google.thirdparty.publicsuffix.PublicSuffixPatterns;
 import com.google.thirdparty.publicsuffix.PublicSuffixType;
 import java.util.List;
 import javax.annotation.CheckForNull;
-import org.bouncycastle.pqc.math.linearalgebra.Matrix;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @Immutable
 @GwtCompatible(emulated = true)
 public final class InternetDomainName {
@@ -30,22 +28,22 @@ public final class InternetDomainName {
     private int publicSuffixIndexCache = -2;
     private int registrySuffixIndexCache = -2;
     private static final CharMatcher DOTS_MATCHER = CharMatcher.anyOf(".。．｡");
-    private static final Splitter DOT_SPLITTER = Splitter.m1495on('.');
-    private static final Joiner DOT_JOINER = Joiner.m1488on('.');
+    private static final Splitter DOT_SPLITTER = Splitter.on('.');
+    private static final Joiner DOT_JOINER = Joiner.on('.');
 
     static {
         CharMatcher charMatcherAnyOf = CharMatcher.anyOf("-_");
         DASH_MATCHER = charMatcherAnyOf;
         CharMatcher charMatcherInRange = CharMatcher.inRange('0', '9');
         DIGIT_MATCHER = charMatcherInRange;
-        CharMatcher charMatcherMo1487or = CharMatcher.inRange('a', 'z').mo1487or(CharMatcher.inRange('A', Matrix.MATRIX_TYPE_ZERO));
-        LETTER_MATCHER = charMatcherMo1487or;
-        PART_CHAR_MATCHER = charMatcherInRange.mo1487or(charMatcherMo1487or).mo1487or(charMatcherAnyOf);
+        CharMatcher charMatcherOr = CharMatcher.inRange('a', 'z').or(CharMatcher.inRange('A', 'Z'));
+        LETTER_MATCHER = charMatcherOr;
+        PART_CHAR_MATCHER = charMatcherInRange.or(charMatcherOr).or(charMatcherAnyOf);
     }
 
     InternetDomainName(String str) {
         String lowerCase = Ascii.toLowerCase(DOTS_MATCHER.replaceFrom((CharSequence) str, '.'));
-        lowerCase = lowerCase.endsWith(InstructionFileId.DOT) ? lowerCase.substring(0, lowerCase.length() - 1) : lowerCase;
+        lowerCase = lowerCase.endsWith(".") ? lowerCase.substring(0, lowerCase.length() - 1) : lowerCase;
         Preconditions.checkArgument(lowerCase.length() <= 253, "Domain name too long: '%s':", lowerCase);
         this.name = lowerCase;
         ImmutableList immutableListCopyOf = ImmutableList.copyOf(DOT_SPLITTER.split(lowerCase));
@@ -75,7 +73,7 @@ public final class InternetDomainName {
         if (i != -2) {
             return i;
         }
-        int iFindSuffixOfType = findSuffixOfType(Optional.m1490of(PublicSuffixType.REGISTRY));
+        int iFindSuffixOfType = findSuffixOfType(Optional.of(PublicSuffixType.REGISTRY));
         this.registrySuffixIndexCache = iFindSuffixOfType;
         return iFindSuffixOfType;
     }
@@ -217,7 +215,7 @@ public final class InternetDomainName {
     }
 
     public InternetDomainName child(String str) {
-        return from(((String) Preconditions.checkNotNull(str)) + InstructionFileId.DOT + this.name);
+        return from(((String) Preconditions.checkNotNull(str)) + "." + this.name);
     }
 
     public static boolean isValid(String str) {

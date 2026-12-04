@@ -6,7 +6,7 @@ import kotlin.reflect.jvm.internal.impl.descriptors.SourceElement;
 import kotlin.reflect.jvm.internal.impl.descriptors.SourceFile;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class ReflectAnnotationSource implements SourceElement {
     private final Annotation annotation;
 
@@ -23,8 +23,8 @@ public final class ReflectAnnotationSource implements SourceElement {
     @Override // kotlin.reflect.jvm.internal.impl.descriptors.SourceElement
     @NotNull
     public SourceFile getContainingFile() {
-        SourceFile NO_SOURCE_FILE = SourceFile.NO_SOURCE_FILE;
-        Intrinsics.checkNotNullExpressionValue(NO_SOURCE_FILE, "NO_SOURCE_FILE");
-        return NO_SOURCE_FILE;
+        SourceFile sourceFile = SourceFile.NO_SOURCE_FILE;
+        Intrinsics.checkNotNullExpressionValue(sourceFile, "NO_SOURCE_FILE");
+        return sourceFile;
     }
 }

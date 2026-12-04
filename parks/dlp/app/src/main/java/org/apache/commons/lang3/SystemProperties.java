@@ -1,6 +1,5 @@
 package org.apache.commons.lang3;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.function.BooleanSupplier;
@@ -9,7 +8,7 @@ import java.util.function.LongSupplier;
 import java.util.function.Supplier;
 import org.apache.commons.lang3.function.Suppliers;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class SystemProperties {
     public static final String APPLE_AWT_ENABLE_TEMPLATE_IMAGES = "apple.awt.enableTemplateImages";
 
@@ -1084,7 +1083,7 @@ public final class SystemProperties {
     }
 
     private static String toKey(Class cls, String str, boolean z) {
-        return ClassUtils.getName(cls, "", z) + InstructionFileId.DOT + str;
+        return ClassUtils.getName(cls, "", z) + "." + str;
     }
 
     @Deprecated

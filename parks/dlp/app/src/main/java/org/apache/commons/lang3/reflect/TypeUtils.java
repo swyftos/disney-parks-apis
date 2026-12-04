@@ -16,6 +16,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.function.Supplier;
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
 import okhttp3.HttpUrl;
 import org.apache.commons.lang3.AppendableJoiner;
 import org.apache.commons.lang3.ArrayUtils;
@@ -25,7 +26,7 @@ import org.apache.commons.lang3.Validate;
 import org.apache.commons.lang3.builder.Builder;
 import org.apache.commons.lang3.function.FailableBiConsumer;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class TypeUtils {
     private static final AppendableJoiner AMP_JOINER = AppendableJoiner.builder().setDelimiter(" & ").setElementAppender(new FailableBiConsumer() { // from class: org.apache.commons.lang3.reflect.TypeUtils$$ExternalSyntheticLambda0
         @Override // org.apache.commons.lang3.function.FailableBiConsumer
@@ -903,7 +904,7 @@ public class TypeUtils {
         } else {
             sb.append(genericDeclaration);
         }
-        sb.append(':');
+        sb.append(AbstractJsonLexerKt.COLON);
         sb.append(typeVariableToString(typeVariable));
         return sb.toString();
     }

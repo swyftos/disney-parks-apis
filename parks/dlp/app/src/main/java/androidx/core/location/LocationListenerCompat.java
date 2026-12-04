@@ -5,7 +5,7 @@ import android.location.LocationListener;
 import android.os.Bundle;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public interface LocationListenerCompat extends LocationListener {
     @Override // android.location.LocationListener
     default void onFlushComplete(int i) {

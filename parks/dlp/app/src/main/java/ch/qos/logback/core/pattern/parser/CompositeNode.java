@@ -1,6 +1,6 @@
 package ch.qos.logback.core.pattern.parser;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class CompositeNode extends SimpleKeywordNode {
     Node childNode;
 

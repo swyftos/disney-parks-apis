@@ -18,7 +18,7 @@ import java.util.NavigableSet;
 import java.util.SortedSet;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible(emulated = true, serializable = true)
 public abstract class ImmutableSortedSet<E> extends ImmutableSet<E> implements NavigableSet<E>, SortedIterable {
     private static final long serialVersionUID = 912559;
@@ -44,47 +44,40 @@ public abstract class ImmutableSortedSet<E> extends ImmutableSet<E> implements N
         if (Ordering.natural().equals(comparator)) {
             return RegularImmutableSortedSet.NATURAL_EMPTY_SET;
         }
-        return new RegularImmutableSortedSet(ImmutableList.m1516of(), comparator);
+        return new RegularImmutableSortedSet(ImmutableList.of(), comparator);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableSortedSet<E> m1611of() {
+    public static <E> ImmutableSortedSet<E> of() {
         return RegularImmutableSortedSet.NATURAL_EMPTY_SET;
     }
 
     /* JADX WARN: Incorrect types in method signature: <E::Ljava/lang/Comparable<-TE;>;>(TE;)Lcom/google/common/collect/ImmutableSortedSet<TE;>; */
-    /* JADX INFO: renamed from: of */
-    public static ImmutableSortedSet m1612of(Comparable comparable) {
-        return new RegularImmutableSortedSet(ImmutableList.m1517of(comparable), Ordering.natural());
+    public static ImmutableSortedSet of(Comparable comparable) {
+        return new RegularImmutableSortedSet(ImmutableList.of(comparable), Ordering.natural());
     }
 
     /* JADX WARN: Incorrect types in method signature: <E::Ljava/lang/Comparable<-TE;>;>(TE;TE;)Lcom/google/common/collect/ImmutableSortedSet<TE;>; */
-    /* JADX INFO: renamed from: of */
-    public static ImmutableSortedSet m1613of(Comparable comparable, Comparable comparable2) {
+    public static ImmutableSortedSet of(Comparable comparable, Comparable comparable2) {
         return construct(Ordering.natural(), 2, comparable, comparable2);
     }
 
     /* JADX WARN: Incorrect types in method signature: <E::Ljava/lang/Comparable<-TE;>;>(TE;TE;TE;)Lcom/google/common/collect/ImmutableSortedSet<TE;>; */
-    /* JADX INFO: renamed from: of */
-    public static ImmutableSortedSet m1614of(Comparable comparable, Comparable comparable2, Comparable comparable3) {
+    public static ImmutableSortedSet of(Comparable comparable, Comparable comparable2, Comparable comparable3) {
         return construct(Ordering.natural(), 3, comparable, comparable2, comparable3);
     }
 
     /* JADX WARN: Incorrect types in method signature: <E::Ljava/lang/Comparable<-TE;>;>(TE;TE;TE;TE;)Lcom/google/common/collect/ImmutableSortedSet<TE;>; */
-    /* JADX INFO: renamed from: of */
-    public static ImmutableSortedSet m1615of(Comparable comparable, Comparable comparable2, Comparable comparable3, Comparable comparable4) {
+    public static ImmutableSortedSet of(Comparable comparable, Comparable comparable2, Comparable comparable3, Comparable comparable4) {
         return construct(Ordering.natural(), 4, comparable, comparable2, comparable3, comparable4);
     }
 
     /* JADX WARN: Incorrect types in method signature: <E::Ljava/lang/Comparable<-TE;>;>(TE;TE;TE;TE;TE;)Lcom/google/common/collect/ImmutableSortedSet<TE;>; */
-    /* JADX INFO: renamed from: of */
-    public static ImmutableSortedSet m1616of(Comparable comparable, Comparable comparable2, Comparable comparable3, Comparable comparable4, Comparable comparable5) {
+    public static ImmutableSortedSet of(Comparable comparable, Comparable comparable2, Comparable comparable3, Comparable comparable4, Comparable comparable5) {
         return construct(Ordering.natural(), 5, comparable, comparable2, comparable3, comparable4, comparable5);
     }
 
     /* JADX WARN: Incorrect types in method signature: <E::Ljava/lang/Comparable<-TE;>;>(TE;TE;TE;TE;TE;TE;[TE;)Lcom/google/common/collect/ImmutableSortedSet<TE;>; */
-    /* JADX INFO: renamed from: of */
-    public static ImmutableSortedSet m1617of(Comparable comparable, Comparable comparable2, Comparable comparable3, Comparable comparable4, Comparable comparable5, Comparable comparable6, Comparable... comparableArr) {
+    public static ImmutableSortedSet of(Comparable comparable, Comparable comparable2, Comparable comparable3, Comparable comparable4, Comparable comparable5, Comparable comparable6, Comparable... comparableArr) {
         int length = comparableArr.length + 6;
         Comparable[] comparableArr2 = new Comparable[length];
         comparableArr2[0] = comparable;
@@ -375,43 +368,37 @@ public abstract class ImmutableSortedSet<E> extends ImmutableSet<E> implements N
 
     @DoNotCall("Pass a parameter of type Comparable")
     @Deprecated
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableSortedSet<E> m1618of(E e) {
+    public static <E> ImmutableSortedSet<E> of(E e) {
         throw new UnsupportedOperationException();
     }
 
     @DoNotCall("Pass parameters of type Comparable")
     @Deprecated
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableSortedSet<E> m1619of(E e, E e2) {
+    public static <E> ImmutableSortedSet<E> of(E e, E e2) {
         throw new UnsupportedOperationException();
     }
 
     @DoNotCall("Pass parameters of type Comparable")
     @Deprecated
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableSortedSet<E> m1620of(E e, E e2, E e3) {
+    public static <E> ImmutableSortedSet<E> of(E e, E e2, E e3) {
         throw new UnsupportedOperationException();
     }
 
     @DoNotCall("Pass parameters of type Comparable")
     @Deprecated
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableSortedSet<E> m1621of(E e, E e2, E e3, E e4) {
+    public static <E> ImmutableSortedSet<E> of(E e, E e2, E e3, E e4) {
         throw new UnsupportedOperationException();
     }
 
     @DoNotCall("Pass parameters of type Comparable")
     @Deprecated
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableSortedSet<E> m1622of(E e, E e2, E e3, E e4, E e5) {
+    public static <E> ImmutableSortedSet<E> of(E e, E e2, E e3, E e4, E e5) {
         throw new UnsupportedOperationException();
     }
 
     @DoNotCall("Pass parameters of type Comparable")
     @Deprecated
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableSortedSet<E> m1623of(E e, E e2, E e3, E e4, E e5, E e6, E... eArr) {
+    public static <E> ImmutableSortedSet<E> of(E e, E e2, E e3, E e4, E e5, E e6, E... eArr) {
         throw new UnsupportedOperationException();
     }
 

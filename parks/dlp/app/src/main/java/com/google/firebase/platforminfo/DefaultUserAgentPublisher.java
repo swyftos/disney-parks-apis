@@ -6,7 +6,7 @@ import com.google.firebase.components.Dependency;
 import java.util.Iterator;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class DefaultUserAgentPublisher implements UserAgentPublisher {
     private final GlobalLibraryVersionRegistrar gamesSDKRegistrar;
     private final String javaSDKVersionUserAgent;

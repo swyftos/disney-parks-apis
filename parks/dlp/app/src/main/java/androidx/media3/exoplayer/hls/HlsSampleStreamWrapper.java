@@ -3,7 +3,7 @@ package androidx.media3.exoplayer.hls;
 import android.net.Uri;
 import android.os.Handler;
 import android.util.SparseIntArray;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.DataReader;
 import androidx.media3.common.DrmInitData;
 import androidx.media3.common.Format;
@@ -57,7 +57,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class HlsSampleStreamWrapper implements Loader.Callback, Loader.ReleaseCallback, SequenceableLoader, ExtractorOutput, SampleQueue.UpstreamFormatChangedListener {
     private static final Set MAPPABLE_TYPES = Collections.unmodifiableSet(new HashSet(Arrays.asList(1, 2, 5)));
     private final Allocator allocator;
@@ -302,7 +302,7 @@ final class HlsSampleStreamWrapper implements Loader.Callback, Loader.ReleaseCal
                 if (!this.seenFirstTrackSelection) {
                     long j2 = j < 0 ? -j : 0L;
                     HlsMediaChunk lastMediaChunk = getLastMediaChunk();
-                    exoTrackSelection.updateSelectedTrack(j, j2, C0740C.TIME_UNSET, this.readOnlyMediaChunks, this.chunkSource.createMediaChunkIterators(lastMediaChunk, j));
+                    exoTrackSelection.updateSelectedTrack(j, j2, C.TIME_UNSET, this.readOnlyMediaChunks, this.chunkSource.createMediaChunkIterators(lastMediaChunk, j));
                     if (exoTrackSelection.getSelectedIndexInTrackGroup() == this.chunkSource.getTrackGroup().indexOf(lastMediaChunk.trackFormat)) {
                         z2 = z;
                     }
@@ -436,7 +436,7 @@ final class HlsSampleStreamWrapper implements Loader.Callback, Loader.ReleaseCal
             return true;
         }
         long j = (z || (fallbackSelectionFor = this.loadErrorHandlingPolicy.getFallbackSelectionFor(TrackSelectionUtil.createFallbackOptions(this.chunkSource.getTrackSelection()), loadErrorInfo)) == null || fallbackSelectionFor.type != 2) ? -9223372036854775807L : fallbackSelectionFor.exclusionDurationMs;
-        return this.chunkSource.onPlaylistError(uri, j) && j != C0740C.TIME_UNSET;
+        return this.chunkSource.onPlaylistError(uri, j) && j != C.TIME_UNSET;
     }
 
     public boolean isVideoSampleStream() {
@@ -509,7 +509,7 @@ final class HlsSampleStreamWrapper implements Loader.Callback, Loader.ReleaseCal
         }
         HlsSampleQueue hlsSampleQueue = this.sampleQueues[i];
         int skipCount = hlsSampleQueue.getSkipCount(j, this.loadingFinished);
-        HlsMediaChunk hlsMediaChunk = (HlsMediaChunk) Iterables.getLast(this.mediaChunks, null);
+        HlsMediaChunk hlsMediaChunk = (HlsMediaChunk) Iterables.getLast(this.mediaChunks, (Object) null);
         if (hlsMediaChunk != null && !hlsMediaChunk.isPublished()) {
             skipCount = Math.min(skipCount, hlsMediaChunk.getFirstSampleIndex(i) - hlsSampleQueue.getReadIndex());
         }
@@ -588,7 +588,7 @@ final class HlsSampleStreamWrapper implements Loader.Callback, Loader.ReleaseCal
         Chunk chunk = hlsChunkHolder.chunk;
         Uri uri = hlsChunkHolder.playlistUrl;
         if (z) {
-            this.pendingResetPositionUs = C0740C.TIME_UNSET;
+            this.pendingResetPositionUs = C.TIME_UNSET;
             this.loadingFinished = true;
             return true;
         }
@@ -694,7 +694,7 @@ final class HlsSampleStreamWrapper implements Loader.Callback, Loader.ReleaseCal
             loadErrorActionCreateRetryAction = Loader.DONT_RETRY;
         } else {
             long retryDelayMsFor = this.loadErrorHandlingPolicy.getRetryDelayMsFor(loadErrorInfo);
-            if (retryDelayMsFor != C0740C.TIME_UNSET) {
+            if (retryDelayMsFor != C.TIME_UNSET) {
                 loadErrorActionCreateRetryAction = Loader.createRetryAction(false, retryDelayMsFor);
             } else {
                 loadErrorActionCreateRetryAction = Loader.DONT_RETRY_FATAL;
@@ -720,7 +720,7 @@ final class HlsSampleStreamWrapper implements Loader.Callback, Loader.ReleaseCal
     private void initMediaChunkLoad(HlsMediaChunk hlsMediaChunk) {
         this.sourceChunk = hlsMediaChunk;
         this.upstreamTrackFormat = hlsMediaChunk.trackFormat;
-        this.pendingResetPositionUs = C0740C.TIME_UNSET;
+        this.pendingResetPositionUs = C.TIME_UNSET;
         this.mediaChunks.add(hlsMediaChunk);
         ImmutableList.Builder builder = ImmutableList.builder();
         for (HlsSampleQueue hlsSampleQueue : this.sampleQueues) {
@@ -1068,7 +1068,7 @@ final class HlsSampleStreamWrapper implements Loader.Callback, Loader.ReleaseCal
                 Format format = trackGroup.getFormat(i2);
                 formatArr[i2] = format.copyWithCryptoType(this.drmSessionManager.getCryptoType(format));
             }
-            trackGroupArr[i] = new TrackGroup(trackGroup.f107id, formatArr);
+            trackGroupArr[i] = new TrackGroup(trackGroup.id, formatArr);
         }
         return new TrackGroupArray(trackGroupArr);
     }
@@ -1079,7 +1079,7 @@ final class HlsSampleStreamWrapper implements Loader.Callback, Loader.ReleaseCal
     }
 
     private boolean isPendingReset() {
-        return this.pendingResetPositionUs != C0740C.TIME_UNSET;
+        return this.pendingResetPositionUs != C.TIME_UNSET;
     }
 
     private boolean seekInsideBufferUs(long j, HlsMediaChunk hlsMediaChunk) {
@@ -1123,7 +1123,7 @@ final class HlsSampleStreamWrapper implements Loader.Callback, Loader.ReleaseCal
             codecsCorrespondingToMimeType = MimeTypes.getCodecsCorrespondingToMimeType(format.codecs, format2.sampleMimeType);
             mediaMimeType = format2.sampleMimeType;
         }
-        Format.Builder codecs = format2.buildUpon().setId(format.f102id).setLabel(format.label).setLabels(format.labels).setLanguage(format.language).setSelectionFlags(format.selectionFlags).setRoleFlags(format.roleFlags).setAverageBitrate(z ? format.averageBitrate : -1).setPeakBitrate(z ? format.peakBitrate : -1).setCodecs(codecsCorrespondingToMimeType);
+        Format.Builder codecs = format2.buildUpon().setId(format.id).setLabel(format.label).setLabels(format.labels).setLanguage(format.language).setSelectionFlags(format.selectionFlags).setRoleFlags(format.roleFlags).setAverageBitrate(z ? format.averageBitrate : -1).setPeakBitrate(z ? format.peakBitrate : -1).setCodecs(codecsCorrespondingToMimeType);
         if (trackType == 2) {
             codecs.setWidth(format.width).setHeight(format.height).setFrameRate(format.frameRate);
         }
@@ -1163,7 +1163,7 @@ final class HlsSampleStreamWrapper implements Loader.Callback, Loader.ReleaseCal
     }
 
     private static DiscardingTrackOutput createDiscardingTrackOutput(int i, int i2) {
-        Log.m230w("HlsSampleStreamWrapper", "Unmapped track with id " + i + " of type " + i2);
+        Log.w("HlsSampleStreamWrapper", "Unmapped track with id " + i + " of type " + i2);
         return new DiscardingTrackOutput();
     }
 
@@ -1300,12 +1300,12 @@ final class HlsSampleStreamWrapper implements Loader.Callback, Loader.ReleaseCal
                 if (MimeTypes.APPLICATION_EMSG.equals(this.format.sampleMimeType)) {
                     EventMessage eventMessageDecode = this.emsgDecoder.decode(sampleAndTrimBuffer);
                     if (!emsgContainsExpectedWrappedFormat(eventMessageDecode)) {
-                        Log.m230w("HlsSampleStreamWrapper", String.format("Ignoring EMSG. Expected it to contain wrapped %s but actual wrapped format: %s", this.delegateFormat.sampleMimeType, eventMessageDecode.getWrappedMetadataFormat()));
+                        Log.w("HlsSampleStreamWrapper", String.format("Ignoring EMSG. Expected it to contain wrapped %s but actual wrapped format: %s", this.delegateFormat.sampleMimeType, eventMessageDecode.getWrappedMetadataFormat()));
                         return;
                     }
                     sampleAndTrimBuffer = new ParsableByteArray((byte[]) Assertions.checkNotNull(eventMessageDecode.getWrappedMetadataBytes()));
                 } else {
-                    Log.m230w("HlsSampleStreamWrapper", "Ignoring sample for unsupported format: " + this.format.sampleMimeType);
+                    Log.w("HlsSampleStreamWrapper", "Ignoring sample for unsupported format: " + this.format.sampleMimeType);
                     return;
                 }
             }

@@ -6,7 +6,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
 import java.util.concurrent.Future;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class Futures extends GwtFuturesCatchingSpecialization {
     public static <V> V getDone(Future<V> future) throws ExecutionException {
         Preconditions.checkState(future.isDone(), "Future was expected to be done: %s", future);

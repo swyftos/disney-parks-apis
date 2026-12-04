@@ -1,9 +1,10 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.core.util;
 
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonLocation;
 import java.io.OutputStream;
 import java.util.LinkedList;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class ByteArrayBuilder extends OutputStream {
     public static final byte[] NO_BYTES = new byte[0];
     private final BufferRecycler _bufferRecycler;
@@ -25,7 +26,7 @@ public final class ByteArrayBuilder extends OutputStream {
     }
 
     public ByteArrayBuilder(BufferRecycler bufferRecycler) {
-        this(bufferRecycler, 500);
+        this(bufferRecycler, JsonLocation.MAX_CONTENT_SNIPPET);
     }
 
     public ByteArrayBuilder(int i) {

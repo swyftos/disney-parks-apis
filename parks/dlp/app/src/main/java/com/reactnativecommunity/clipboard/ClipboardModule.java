@@ -14,10 +14,11 @@ import com.facebook.react.bridge.ReactMethod;
 import com.facebook.react.bridge.ReadableArray;
 import com.facebook.react.module.annotations.ReactModule;
 import com.facebook.react.modules.core.DeviceEventManagerModule;
+import com.microsoft.appcenter.crashes.ingestion.models.ErrorAttachmentLog;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @ReactModule(name = "RNCClipboard")
 public class ClipboardModule extends NativeClipboardModuleSpec {
     public static final String CLIPBOARD_TEXT_CHANGED = "RNCClipboard_TEXT_CHANGED";
@@ -54,7 +55,7 @@ public class ClipboardModule extends NativeClipboardModuleSpec {
         this.reactContext = reactApplicationContext;
     }
 
-    @Override // com.reactnativecommunity.clipboard.NativeClipboardModuleSpec, com.facebook.react.bridge.NativeModule
+    @Override // com.reactnativecommunity.clipboard.NativeClipboardModuleSpec
     public String getName() {
         return "RNCClipboard";
     }
@@ -163,7 +164,7 @@ public class ClipboardModule extends NativeClipboardModuleSpec {
             promise.resolve("");
             return;
         }
-        if (clipboardService.getPrimaryClipDescription().hasMimeType("text/plain")) {
+        if (clipboardService.getPrimaryClipDescription().hasMimeType(ErrorAttachmentLog.CONTENT_TYPE_TEXT_PLAIN)) {
             promise.resolve("");
             return;
         }
@@ -174,28 +175,28 @@ public class ClipboardModule extends NativeClipboardModuleSpec {
                 ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
                 switch (type.hashCode()) {
                     case -1487464693:
-                        if (!type.equals("image/heic")) {
+                        if (!type.equals(MIMETYPE_HEIC)) {
                             b = -1;
                         } else {
                             b = 3;
                         }
                         break;
                     case -1487464690:
-                        if (!type.equals("image/heif")) {
+                        if (!type.equals(MIMETYPE_HEIF)) {
                             b = -1;
                         } else {
                             b = 4;
                         }
                         break;
                     case -1487394660:
-                        if (!type.equals("image/jpeg")) {
+                        if (!type.equals(MIMETYPE_JPEG)) {
                             b = -1;
                         } else {
                             b = 0;
                         }
                         break;
                     case -1487018032:
-                        if (!type.equals("image/webp")) {
+                        if (!type.equals(MIMETYPE_WEBP)) {
                             b = -1;
                         } else {
                             b = 5;
@@ -209,7 +210,7 @@ public class ClipboardModule extends NativeClipboardModuleSpec {
                         }
                         break;
                     case -879258763:
-                        if (!type.equals("image/png")) {
+                        if (!type.equals(MIMETYPE_PNG)) {
                             b = -1;
                         } else {
                             b = 2;
@@ -250,7 +251,7 @@ public class ClipboardModule extends NativeClipboardModuleSpec {
             ClipboardManager.OnPrimaryClipChangedListener onPrimaryClipChangedListener = new ClipboardManager.OnPrimaryClipChangedListener() { // from class: com.reactnativecommunity.clipboard.ClipboardModule.1
                 @Override // android.content.ClipboardManager.OnPrimaryClipChangedListener
                 public void onPrimaryClipChanged() {
-                    ((DeviceEventManagerModule.RCTDeviceEventEmitter) ClipboardModule.this.reactContext.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class)).emit(ClipboardModule.CLIPBOARD_TEXT_CHANGED, null);
+                    ClipboardModule.this.reactContext.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class).emit(ClipboardModule.CLIPBOARD_TEXT_CHANGED, (Object) null);
                 }
             };
             this.listener = onPrimaryClipChangedListener;

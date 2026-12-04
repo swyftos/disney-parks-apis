@@ -5,7 +5,7 @@ import androidx.annotation.Nullable;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class ActionResult {
     public static final int STATUS_ACTION_NOT_FOUND = 3;
     public static final int STATUS_COMPLETED = 1;

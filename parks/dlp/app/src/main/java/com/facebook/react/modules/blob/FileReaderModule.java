@@ -1,16 +1,13 @@
 package com.facebook.react.modules.blob;
 
 import android.util.Base64;
-import androidx.constraintlayout.core.motion.utils.TypedValues;
-import com.amazonaws.services.p017s3.util.Mimetypes;
 import com.facebook.fbreact.specs.NativeFileReaderModuleSpec;
 import com.facebook.react.bridge.Promise;
 import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.bridge.ReadableMap;
 import com.facebook.react.module.annotations.ReactModule;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @ReactModule(name = NativeFileReaderModuleSpec.NAME)
 public class FileReaderModule extends NativeFileReaderModuleSpec {
     private static final String ERROR_INVALID_BLOB = "ERROR_INVALID_BLOB";
@@ -38,7 +35,7 @@ public class FileReaderModule extends NativeFileReaderModuleSpec {
             promise.reject(ERROR_INVALID_BLOB, "The specified blob is null");
             return;
         }
-        byte[] bArrResolve = blobModule.resolve(readableMap.getString("blobId"), readableMap.getInt(TypedValues.CycleType.S_WAVE_OFFSET), readableMap.getInt(TCEventPropertiesNames.TCP_SIZE));
+        byte[] bArrResolve = blobModule.resolve(readableMap.getString("blobId"), readableMap.getInt("offset"), readableMap.getInt("size"));
         if (bArrResolve == null) {
             promise.reject(ERROR_INVALID_BLOB, "The specified blob is invalid");
             return;
@@ -61,7 +58,7 @@ public class FileReaderModule extends NativeFileReaderModuleSpec {
             promise.reject(ERROR_INVALID_BLOB, "The specified blob is null");
             return;
         }
-        byte[] bArrResolve = blobModule.resolve(readableMap.getString("blobId"), readableMap.getInt(TypedValues.CycleType.S_WAVE_OFFSET), readableMap.getInt(TCEventPropertiesNames.TCP_SIZE));
+        byte[] bArrResolve = blobModule.resolve(readableMap.getString("blobId"), readableMap.getInt("offset"), readableMap.getInt("size"));
         if (bArrResolve == null) {
             promise.reject(ERROR_INVALID_BLOB, "The specified blob is invalid");
             return;
@@ -72,7 +69,7 @@ public class FileReaderModule extends NativeFileReaderModuleSpec {
             if (readableMap.hasKey("type") && !readableMap.getString("type").isEmpty()) {
                 sb.append(readableMap.getString("type"));
             } else {
-                sb.append(Mimetypes.MIMETYPE_OCTET_STREAM);
+                sb.append("application/octet-stream");
             }
             sb.append(";base64,");
             sb.append(Base64.encodeToString(bArrResolve, 2));

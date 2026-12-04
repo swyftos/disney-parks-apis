@@ -5,7 +5,7 @@ import androidx.camera.core.ImageCapture;
 import androidx.camera.core.impl.ConfigProvider;
 import androidx.camera.core.impl.ImageCaptureConfig;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class ImageCaptureConfigProvider implements ConfigProvider<ImageCaptureConfig> {
     private final VendorExtender mVendorExtender;
 

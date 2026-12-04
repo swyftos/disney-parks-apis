@@ -11,10 +11,11 @@ import io.reactivex.internal.queue.SpscArrayQueue;
 import io.reactivex.internal.queue.SpscLinkedArrayQueue;
 import java.util.Queue;
 import java.util.concurrent.atomic.AtomicLong;
+import kotlin.jvm.internal.LongCompanionObject;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class QueueDrainHelper {
     public static <T, U> void drainMaxLoop(SimplePlainQueue<T> simplePlainQueue, Subscriber<? super U> subscriber, boolean z, Disposable disposable, QueueDrain<T, U> queueDrain) {
         int iLeave = 1;
@@ -31,7 +32,7 @@ public final class QueueDrainHelper {
             } else if (!z2) {
                 long jRequested = queueDrain.requested();
                 if (jRequested != 0) {
-                    if (queueDrain.accept(subscriber, tPoll) && jRequested != Long.MAX_VALUE) {
+                    if (queueDrain.accept(subscriber, tPoll) && jRequested != LongCompanionObject.MAX_VALUE) {
                         queueDrain.produced(1L);
                     }
                 } else {
@@ -158,14 +159,14 @@ public final class QueueDrainHelper {
     }
 
     public static void request(Subscription subscription, int i) {
-        subscription.request(i < 0 ? Long.MAX_VALUE : i);
+        subscription.request(i < 0 ? LongCompanionObject.MAX_VALUE : i);
     }
 
     public static <T> boolean postCompleteRequest(long j, Subscriber<? super T> subscriber, Queue<T> queue, AtomicLong atomicLong, BooleanSupplier booleanSupplier) {
         long j2;
         do {
             j2 = atomicLong.get();
-        } while (!atomicLong.compareAndSet(j2, BackpressureHelper.addCap(Long.MAX_VALUE & j2, j) | (j2 & Long.MIN_VALUE)));
+        } while (!atomicLong.compareAndSet(j2, BackpressureHelper.addCap(LongCompanionObject.MAX_VALUE & j2, j) | (j2 & Long.MIN_VALUE)));
         if (j2 != Long.MIN_VALUE) {
             return false;
         }
@@ -206,8 +207,8 @@ public final class QueueDrainHelper {
                 }
                 j = atomicLong.get();
                 if (j == j2) {
-                    long jAddAndGet = atomicLong.addAndGet(-(j2 & Long.MAX_VALUE));
-                    if ((Long.MAX_VALUE & jAddAndGet) == 0) {
+                    long jAddAndGet = atomicLong.addAndGet(-(j2 & LongCompanionObject.MAX_VALUE));
+                    if ((LongCompanionObject.MAX_VALUE & jAddAndGet) == 0) {
                         return false;
                     }
                     j = jAddAndGet;

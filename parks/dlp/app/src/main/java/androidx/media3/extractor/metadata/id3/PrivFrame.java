@@ -7,7 +7,7 @@ import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class PrivFrame extends Id3Frame {
     public static final Parcelable.Creator<PrivFrame> CREATOR = new Parcelable.Creator() { // from class: androidx.media3.extractor.metadata.id3.PrivFrame.1
@@ -21,20 +21,18 @@ public final class PrivFrame extends Id3Frame {
             return new PrivFrame[i];
         }
     };
-
-    /* JADX INFO: renamed from: ID */
-    public static final String f134ID = "PRIV";
+    public static final String ID = "PRIV";
     public final String owner;
     public final byte[] privateData;
 
     public PrivFrame(String str, byte[] bArr) {
-        super(f134ID);
+        super(ID);
         this.owner = str;
         this.privateData = bArr;
     }
 
     PrivFrame(Parcel parcel) {
-        super(f134ID);
+        super(ID);
         this.owner = (String) Util.castNonNull(parcel.readString());
         this.privateData = (byte[]) Util.castNonNull(parcel.createByteArray());
     }
@@ -57,7 +55,7 @@ public final class PrivFrame extends Id3Frame {
 
     @Override // androidx.media3.extractor.metadata.id3.Id3Frame
     public String toString() {
-        return this.f131id + ": owner=" + this.owner;
+        return this.id + ": owner=" + this.owner;
     }
 
     @Override // android.os.Parcelable

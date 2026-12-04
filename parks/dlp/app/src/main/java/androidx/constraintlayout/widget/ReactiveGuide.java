@@ -8,7 +8,7 @@ import android.util.AttributeSet;
 import android.view.View;
 import androidx.constraintlayout.motion.widget.MotionLayout;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class ReactiveGuide extends View implements SharedValues.SharedValuesListener {
     private boolean mAnimateChange;
     private boolean mApplyToAllConstraintSets;
@@ -74,9 +74,9 @@ public class ReactiveGuide extends View implements SharedValues.SharedValuesList
                     this.mAttributeId = typedArrayObtainStyledAttributes.getResourceId(index, this.mAttributeId);
                 } else if (index == R.styleable.ConstraintLayout_ReactiveGuide_reactiveGuide_animateChange) {
                     this.mAnimateChange = typedArrayObtainStyledAttributes.getBoolean(index, this.mAnimateChange);
-                } else if (index == R.styleable.f79x2694048c) {
+                } else if (index == R.styleable.ConstraintLayout_ReactiveGuide_reactiveGuide_applyToConstraintSet) {
                     this.mApplyToConstraintSetId = typedArrayObtainStyledAttributes.getResourceId(index, this.mApplyToConstraintSetId);
-                } else if (index == R.styleable.f78xfdeff96) {
+                } else if (index == R.styleable.ConstraintLayout_ReactiveGuide_reactiveGuide_applyToAllConstraintSets) {
                     this.mApplyToAllConstraintSets = typedArrayObtainStyledAttributes.getBoolean(index, this.mApplyToAllConstraintSets);
                 }
             }

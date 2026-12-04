@@ -3,12 +3,11 @@ package com.google.android.gms.maps.model;
 import android.os.Parcel;
 import android.os.Parcelable;
 import androidx.annotation.NonNull;
-import androidx.camera.video.AudioStats;
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "StyleSpanCreator")
 @SafeParcelable.Reserved({1})
 public final class StyleSpan extends AbstractSafeParcelable {
@@ -41,7 +40,7 @@ public final class StyleSpan extends AbstractSafeParcelable {
     }
 
     public StyleSpan(int i, double d) {
-        if (d <= AudioStats.AUDIO_AMPLITUDE_NONE) {
+        if (d <= 0.0d) {
             throw new IllegalArgumentException("A style must be applied to some segments on a polyline.");
         }
         this.zza = StrokeStyle.colorBuilder(i).build();
@@ -54,8 +53,8 @@ public final class StyleSpan extends AbstractSafeParcelable {
     }
 
     @SafeParcelable.Constructor
-    public StyleSpan(@NonNull @SafeParcelable.Param(m1452id = 2) StrokeStyle strokeStyle, @SafeParcelable.Param(m1452id = 3) double d) {
-        if (d > AudioStats.AUDIO_AMPLITUDE_NONE) {
+    public StyleSpan(@NonNull @SafeParcelable.Param(id = 2) StrokeStyle strokeStyle, @SafeParcelable.Param(id = 3) double d) {
+        if (d > 0.0d) {
             this.zza = strokeStyle;
             this.zzb = d;
             return;

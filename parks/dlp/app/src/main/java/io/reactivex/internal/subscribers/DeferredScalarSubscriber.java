@@ -3,10 +3,11 @@ package io.reactivex.internal.subscribers;
 import io.reactivex.FlowableSubscriber;
 import io.reactivex.internal.subscriptions.DeferredScalarSubscription;
 import io.reactivex.internal.subscriptions.SubscriptionHelper;
+import kotlin.jvm.internal.LongCompanionObject;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class DeferredScalarSubscriber<T, R> extends DeferredScalarSubscription<R> implements FlowableSubscriber<T> {
     private static final long serialVersionUID = 2984505488220891551L;
     protected boolean hasValue;
@@ -20,7 +21,7 @@ public abstract class DeferredScalarSubscriber<T, R> extends DeferredScalarSubsc
         if (SubscriptionHelper.validate(this.upstream, subscription)) {
             this.upstream = subscription;
             this.downstream.onSubscribe(this);
-            subscription.request(Long.MAX_VALUE);
+            subscription.request(LongCompanionObject.MAX_VALUE);
         }
     }
 

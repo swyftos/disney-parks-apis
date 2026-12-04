@@ -41,12 +41,10 @@ import androidx.core.view.ScrollingView;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityRecordCompat;
-import androidx.media3.extractor.p007ts.TsExtractor;
-import androidx.recyclerview.widget.ItemTouchHelper;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import androidx.media3.extractor.ts.TsExtractor;
 import java.util.ArrayList;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class NestedScrollView extends FrameLayout implements NestedScrollingParent3, NestedScrollingChild3, ScrollingView {
     private int mActivePointerId;
     private final NestedScrollingChildHelper mChildHelper;
@@ -286,7 +284,7 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
         if (z) {
             return false;
         }
-        dispatchNestedFling(BitmapDescriptorFactory.HUE_RED, f2, true);
+        dispatchNestedFling(0.0f, f2, true);
         fling((int) f2);
         return true;
     }
@@ -304,7 +302,7 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
     @Override // android.view.View
     protected float getTopFadingEdgeStrength() {
         if (getChildCount() == 0) {
-            return BitmapDescriptorFactory.HUE_RED;
+            return 0.0f;
         }
         int verticalFadingEdgeLength = getVerticalFadingEdgeLength();
         int scrollY = getScrollY();
@@ -317,7 +315,7 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
     @Override // android.view.View
     protected float getBottomFadingEdgeStrength() {
         if (getChildCount() == 0) {
-            return BitmapDescriptorFactory.HUE_RED;
+            return 0.0f;
         }
         View childAt = getChildAt(0);
         FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
@@ -613,7 +611,7 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
             this.mNestedYOffset = 0;
         }
         MotionEvent motionEventObtain = MotionEvent.obtain(motionEvent);
-        motionEventObtain.offsetLocation(BitmapDescriptorFactory.HUE_RED, this.mNestedYOffset);
+        motionEventObtain.offsetLocation(0.0f, this.mNestedYOffset);
         if (actionMasked != 0) {
             if (actionMasked == 1) {
                 VelocityTracker velocityTracker = this.mVelocityTracker;
@@ -623,8 +621,8 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
                     if (!edgeEffectFling(yVelocity)) {
                         int i = -yVelocity;
                         float f = i;
-                        if (!dispatchNestedPreFling(BitmapDescriptorFactory.HUE_RED, f)) {
-                            dispatchNestedFling(BitmapDescriptorFactory.HUE_RED, f, true);
+                        if (!dispatchNestedPreFling(0.0f, f)) {
+                            dispatchNestedFling(0.0f, f, true);
                             fling(i);
                         }
                     }
@@ -780,14 +778,14 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
 
     int consumeFlingInVerticalStretch(int i) {
         int height = getHeight();
-        if (i > 0 && EdgeEffectCompat.getDistance(this.mEdgeGlowTop) != BitmapDescriptorFactory.HUE_RED) {
+        if (i > 0 && EdgeEffectCompat.getDistance(this.mEdgeGlowTop) != 0.0f) {
             int iRound = Math.round(((-height) / 4.0f) * EdgeEffectCompat.onPullDistance(this.mEdgeGlowTop, ((-i) * 4.0f) / height, 0.5f));
             if (iRound != i) {
                 this.mEdgeGlowTop.finish();
             }
             return i - iRound;
         }
-        if (i >= 0 || EdgeEffectCompat.getDistance(this.mEdgeGlowBottom) == BitmapDescriptorFactory.HUE_RED) {
+        if (i >= 0 || EdgeEffectCompat.getDistance(this.mEdgeGlowBottom) == 0.0f) {
             return i;
         }
         float f = height;
@@ -805,14 +803,14 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
     }
 
     private boolean edgeEffectFling(int i) {
-        if (EdgeEffectCompat.getDistance(this.mEdgeGlowTop) != BitmapDescriptorFactory.HUE_RED) {
+        if (EdgeEffectCompat.getDistance(this.mEdgeGlowTop) != 0.0f) {
             if (shouldAbsorb(this.mEdgeGlowTop, i)) {
                 this.mEdgeGlowTop.onAbsorb(i);
             } else {
                 fling(-i);
             }
         } else {
-            if (EdgeEffectCompat.getDistance(this.mEdgeGlowBottom) == BitmapDescriptorFactory.HUE_RED) {
+            if (EdgeEffectCompat.getDistance(this.mEdgeGlowBottom) == 0.0f) {
                 return false;
             }
             int i2 = -i;
@@ -827,16 +825,16 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
 
     private boolean stopGlowAnimations(MotionEvent motionEvent) {
         boolean z;
-        if (EdgeEffectCompat.getDistance(this.mEdgeGlowTop) != BitmapDescriptorFactory.HUE_RED) {
-            EdgeEffectCompat.onPullDistance(this.mEdgeGlowTop, BitmapDescriptorFactory.HUE_RED, motionEvent.getX() / getWidth());
+        if (EdgeEffectCompat.getDistance(this.mEdgeGlowTop) != 0.0f) {
+            EdgeEffectCompat.onPullDistance(this.mEdgeGlowTop, 0.0f, motionEvent.getX() / getWidth());
             z = true;
         } else {
             z = false;
         }
-        if (EdgeEffectCompat.getDistance(this.mEdgeGlowBottom) == BitmapDescriptorFactory.HUE_RED) {
+        if (EdgeEffectCompat.getDistance(this.mEdgeGlowBottom) == 0.0f) {
             return z;
         }
-        EdgeEffectCompat.onPullDistance(this.mEdgeGlowBottom, BitmapDescriptorFactory.HUE_RED, 1.0f - (motionEvent.getX() / getWidth()));
+        EdgeEffectCompat.onPullDistance(this.mEdgeGlowBottom, 0.0f, 1.0f - (motionEvent.getX() / getWidth()));
         return true;
     }
 
@@ -873,7 +871,7 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
                 width = 0;
                 axisValue = 0.0f;
             }
-            if (axisValue != BitmapDescriptorFactory.HUE_RED) {
+            if (axisValue != 0.0f) {
                 scrollBy(-((int) (axisValue * getVerticalScrollFactorCompat())), i, motionEvent, width, 1, MotionEventCompat.isFromSource(motionEvent, 8194));
                 if (i == 0) {
                     return true;
@@ -895,7 +893,7 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
 
     @VisibleForTesting
     float getVerticalScrollFactorCompat() {
-        if (this.mVerticalScrollFactor == BitmapDescriptorFactory.HUE_RED) {
+        if (this.mVerticalScrollFactor == 0.0f) {
             TypedValue typedValue = new TypedValue();
             Context context = getContext();
             if (!context.getTheme().resolveAttribute(R.attr.listPreferredItemHeight, typedValue, true)) {
@@ -1116,7 +1114,7 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
     }
 
     public final void smoothScrollBy(int i, int i2) {
-        smoothScrollBy(i, i2, ItemTouchHelper.Callback.DEFAULT_SWIPE_ANIMATION_DURATION, false);
+        smoothScrollBy(i, i2, 250, false);
     }
 
     public final void smoothScrollBy(int i, int i2, int i3) {
@@ -1145,7 +1143,7 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
     }
 
     public final void smoothScrollTo(int i, int i2) {
-        smoothScrollTo(i, i2, ItemTouchHelper.Callback.DEFAULT_SWIPE_ANIMATION_DURATION, false);
+        smoothScrollTo(i, i2, 250, false);
     }
 
     public final void smoothScrollTo(int i, int i2, int i3) {
@@ -1153,7 +1151,7 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
     }
 
     void smoothScrollTo(int i, int i2, boolean z) {
-        smoothScrollTo(i, i2, ItemTouchHelper.Callback.DEFAULT_SWIPE_ANIMATION_DURATION, z);
+        smoothScrollTo(i, i2, 250, z);
     }
 
     void smoothScrollTo(int i, int i2, int i3, boolean z) {
@@ -1272,17 +1270,16 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
         int iRound;
         float width = f / getWidth();
         float height = i / getHeight();
-        float distance = EdgeEffectCompat.getDistance(this.mEdgeGlowTop);
-        float f2 = BitmapDescriptorFactory.HUE_RED;
-        if (distance != BitmapDescriptorFactory.HUE_RED) {
+        float f2 = 0.0f;
+        if (EdgeEffectCompat.getDistance(this.mEdgeGlowTop) != 0.0f) {
             fOnPullDistance = -EdgeEffectCompat.onPullDistance(this.mEdgeGlowTop, -height, width);
-            if (EdgeEffectCompat.getDistance(this.mEdgeGlowTop) == BitmapDescriptorFactory.HUE_RED) {
+            if (EdgeEffectCompat.getDistance(this.mEdgeGlowTop) == 0.0f) {
                 this.mEdgeGlowTop.onRelease();
             }
         } else {
-            if (EdgeEffectCompat.getDistance(this.mEdgeGlowBottom) != BitmapDescriptorFactory.HUE_RED) {
+            if (EdgeEffectCompat.getDistance(this.mEdgeGlowBottom) != 0.0f) {
                 fOnPullDistance = EdgeEffectCompat.onPullDistance(this.mEdgeGlowBottom, height, 1.0f - width);
-                if (EdgeEffectCompat.getDistance(this.mEdgeGlowBottom) == BitmapDescriptorFactory.HUE_RED) {
+                if (EdgeEffectCompat.getDistance(this.mEdgeGlowBottom) == 0.0f) {
                     this.mEdgeGlowBottom.onRelease();
                 }
             }
@@ -1543,7 +1540,7 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
             iMax -= getPaddingBottom();
         }
         canvas.translate(paddingLeft2 - width2, iMax);
-        canvas.rotate(180.0f, width2, BitmapDescriptorFactory.HUE_RED);
+        canvas.rotate(180.0f, width2, 0.0f);
         this.mEdgeGlowBottom.setSize(width2, height2);
         if (this.mEdgeGlowBottom.draw(canvas)) {
             postInvalidateOnAnimation();
@@ -1689,7 +1686,7 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
 
         @Override // androidx.core.view.DifferentialMotionFlingTarget
         public boolean startDifferentialMotionFling(float f) {
-            if (f == BitmapDescriptorFactory.HUE_RED) {
+            if (f == 0.0f) {
                 return false;
             }
             stopDifferentialMotionFling();

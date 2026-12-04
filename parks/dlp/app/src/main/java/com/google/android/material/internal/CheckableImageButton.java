@@ -15,8 +15,9 @@ import androidx.core.view.AccessibilityDelegateCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.customview.view.AbsSavedState;
+import com.google.mlkit.vision.barcode.common.Barcode;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class CheckableImageButton extends AppCompatImageButton implements Checkable {
     private static final int[] DRAWABLE_STATE_CHECKED = {R.attr.state_checked};
@@ -32,18 +33,17 @@ public class CheckableImageButton extends AppCompatImageButton implements Checka
         this(context, attributeSet, androidx.appcompat.R.attr.imageButtonStyle);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public CheckableImageButton(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
         this.checkable = true;
         this.pressable = true;
         ViewCompat.setAccessibilityDelegate(this, new AccessibilityDelegateCompat() { // from class: com.google.android.material.internal.CheckableImageButton.1
-            @Override // androidx.core.view.AccessibilityDelegateCompat
             public void onInitializeAccessibilityEvent(View view, AccessibilityEvent accessibilityEvent) {
                 super.onInitializeAccessibilityEvent(view, accessibilityEvent);
                 accessibilityEvent.setChecked(CheckableImageButton.this.isChecked());
             }
 
-            @Override // androidx.core.view.AccessibilityDelegateCompat
             public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
                 super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfoCompat);
                 accessibilityNodeInfoCompat.setCheckable(CheckableImageButton.this.isCheckable());
@@ -52,6 +52,7 @@ public class CheckableImageButton extends AppCompatImageButton implements Checka
         });
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // android.widget.Checkable
     public void setChecked(boolean z) {
         if (!this.checkable || this.checked == z) {
@@ -59,7 +60,7 @@ public class CheckableImageButton extends AppCompatImageButton implements Checka
         }
         this.checked = z;
         refreshDrawableState();
-        sendAccessibilityEvent(2048);
+        sendAccessibilityEvent(Barcode.FORMAT_PDF417);
     }
 
     @Override // android.widget.Checkable
@@ -72,41 +73,43 @@ public class CheckableImageButton extends AppCompatImageButton implements Checka
         setChecked(!this.checked);
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void setPressed(boolean z) {
         if (this.pressable) {
-            super.setPressed(z);
+            super/*android.view.View*/.setPressed(z);
         }
     }
 
-    @Override // android.widget.ImageView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public int[] onCreateDrawableState(int i) {
         if (this.checked) {
             int[] iArr = DRAWABLE_STATE_CHECKED;
-            return View.mergeDrawableStates(super.onCreateDrawableState(i + iArr.length), iArr);
+            return View.mergeDrawableStates(super/*android.view.View*/.onCreateDrawableState(i + iArr.length), iArr);
         }
-        return super.onCreateDrawableState(i);
+        return super/*android.view.View*/.onCreateDrawableState(i);
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r1v0, types: [android.os.Parcelable, com.google.android.material.internal.CheckableImageButton$SavedState] */
     @NonNull
     protected Parcelable onSaveInstanceState() {
-        SavedState savedState = new SavedState(super.onSaveInstanceState());
+        ?? savedState = new SavedState(super/*android.view.View*/.onSaveInstanceState());
         savedState.checked = this.checked;
         return savedState;
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onRestoreInstanceState(Parcelable parcelable) {
         if (!(parcelable instanceof SavedState)) {
-            super.onRestoreInstanceState(parcelable);
+            super/*android.view.View*/.onRestoreInstanceState(parcelable);
             return;
         }
         SavedState savedState = (SavedState) parcelable;
-        super.onRestoreInstanceState(savedState.getSuperState());
+        super/*android.view.View*/.onRestoreInstanceState(savedState.getSuperState());
         setChecked(savedState.checked);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setCheckable(boolean z) {
         if (this.checkable != z) {
             this.checkable = z;
@@ -154,7 +157,6 @@ public class CheckableImageButton extends AppCompatImageButton implements Checka
             readFromParcel(parcel);
         }
 
-        @Override // androidx.customview.view.AbsSavedState, android.os.Parcelable
         public void writeToParcel(Parcel parcel, int i) {
             super.writeToParcel(parcel, i);
             parcel.writeInt(this.checked ? 1 : 0);

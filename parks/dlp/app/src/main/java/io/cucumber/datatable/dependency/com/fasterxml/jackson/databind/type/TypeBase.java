@@ -1,6 +1,7 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.type;
 
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonGenerator;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonPointer;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonToken;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.type.WritableTypeId;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.JavaType;
@@ -11,9 +12,8 @@ import java.io.IOException;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
-import org.bouncycastle.pqc.math.linearalgebra.Matrix;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class TypeBase extends JavaType implements JsonSerializable {
     private static final TypeBindings NO_BINDINGS = TypeBindings.emptyBindings();
     private static final JavaType[] NO_TYPES = new JavaType[0];
@@ -143,7 +143,7 @@ public abstract class TypeBase extends JavaType implements JsonSerializable {
     protected static StringBuilder _classSignature(Class<?> cls, StringBuilder sb, boolean z) {
         if (cls.isPrimitive()) {
             if (cls == Boolean.TYPE) {
-                sb.append(Matrix.MATRIX_TYPE_ZERO);
+                sb.append('Z');
             } else if (cls == Byte.TYPE) {
                 sb.append('B');
             } else if (cls == Short.TYPE) {
@@ -164,13 +164,13 @@ public abstract class TypeBase extends JavaType implements JsonSerializable {
                 throw new IllegalStateException("Unrecognized primitive type: " + cls.getName());
             }
         } else {
-            sb.append(Matrix.MATRIX_TYPE_RANDOM_LT);
+            sb.append('L');
             String name = cls.getName();
             int length = name.length();
             for (int i = 0; i < length; i++) {
                 char cCharAt = name.charAt(i);
                 if (cCharAt == '.') {
-                    cCharAt = '/';
+                    cCharAt = JsonPointer.SEPARATOR;
                 }
                 sb.append(cCharAt);
             }

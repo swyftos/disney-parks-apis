@@ -6,7 +6,7 @@ import android.util.Log;
 import androidx.test.services.events.internal.StackTrimmer;
 import org.junit.runner.notification.Failure;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class ParcelableFailure implements Parcelable {
     public static final Parcelable.Creator<ParcelableFailure> CREATOR = new Parcelable.Creator<ParcelableFailure>() { // from class: androidx.test.orchestrator.junit.ParcelableFailure.1
         /* JADX WARN: Can't rename method to resolve collision */

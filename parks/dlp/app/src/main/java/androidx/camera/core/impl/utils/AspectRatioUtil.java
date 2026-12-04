@@ -7,10 +7,9 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.camera.core.internal.utils.SizeUtil;
 import androidx.core.util.Preconditions;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.Comparator;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class AspectRatioUtil {
     public static final Rational ASPECT_RATIO_4_3 = new Rational(4, 3);
     public static final Rational ASPECT_RATIO_3_4 = new Rational(3, 4);
@@ -91,12 +90,12 @@ public final class AspectRatioUtil {
 
         private RectF getTransformedMappingArea(Rational rational) {
             if (rational.floatValue() == this.mFullFovRatio.floatValue()) {
-                return new RectF(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, this.mFullFovRatio.getNumerator(), this.mFullFovRatio.getDenominator());
+                return new RectF(0.0f, 0.0f, this.mFullFovRatio.getNumerator(), this.mFullFovRatio.getDenominator());
             }
             if (rational.floatValue() > this.mFullFovRatio.floatValue()) {
-                return new RectF(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, this.mFullFovRatio.getNumerator(), (rational.getDenominator() * this.mFullFovRatio.getNumerator()) / rational.getNumerator());
+                return new RectF(0.0f, 0.0f, this.mFullFovRatio.getNumerator(), (rational.getDenominator() * this.mFullFovRatio.getNumerator()) / rational.getNumerator());
             }
-            return new RectF(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, (rational.getNumerator() * this.mFullFovRatio.getDenominator()) / rational.getDenominator(), this.mFullFovRatio.getDenominator());
+            return new RectF(0.0f, 0.0f, (rational.getNumerator() * this.mFullFovRatio.getDenominator()) / rational.getDenominator(), this.mFullFovRatio.getDenominator());
         }
 
         private boolean isMappingAreaCovered(RectF rectF, RectF rectF2) {

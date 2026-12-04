@@ -7,7 +7,7 @@ import com.google.maps.android.clustering.ClusterItem;
 import java.util.Collection;
 import java.util.LinkedHashSet;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class StaticCluster<T extends ClusterItem> implements Cluster<T> {
     private final LatLng mCenter;
     private final Collection mItems = new LinkedHashSet();

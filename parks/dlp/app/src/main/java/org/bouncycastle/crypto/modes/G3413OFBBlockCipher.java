@@ -7,22 +7,16 @@ import org.bouncycastle.crypto.StreamBlockCipher;
 import org.bouncycastle.crypto.params.ParametersWithIV;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class G3413OFBBlockCipher extends StreamBlockCipher {
-
-    /* JADX INFO: renamed from: R */
-    private byte[] f4490R;
+    private byte[] R;
     private byte[] R_init;
-
-    /* JADX INFO: renamed from: Y */
-    private byte[] f4491Y;
+    private byte[] Y;
     private int blockSize;
     private int byteCount;
     private BlockCipher cipher;
     private boolean initialized;
-
-    /* JADX INFO: renamed from: m */
-    private int f4492m;
+    private int m;
 
     public G3413OFBBlockCipher(BlockCipher blockCipher) {
         super(blockCipher);
@@ -30,27 +24,27 @@ public class G3413OFBBlockCipher extends StreamBlockCipher {
         int blockSize = blockCipher.getBlockSize();
         this.blockSize = blockSize;
         this.cipher = blockCipher;
-        this.f4491Y = new byte[blockSize];
+        this.Y = new byte[blockSize];
     }
 
     private void generateR() {
-        byte[] bArrLSB = GOST3413CipherUtil.LSB(this.f4490R, this.f4492m - this.blockSize);
-        System.arraycopy(bArrLSB, 0, this.f4490R, 0, bArrLSB.length);
-        System.arraycopy(this.f4491Y, 0, this.f4490R, bArrLSB.length, this.f4492m - bArrLSB.length);
+        byte[] bArrLSB = GOST3413CipherUtil.LSB(this.R, this.m - this.blockSize);
+        System.arraycopy(bArrLSB, 0, this.R, 0, bArrLSB.length);
+        System.arraycopy(this.Y, 0, this.R, bArrLSB.length, this.m - bArrLSB.length);
     }
 
     private void generateY() {
-        this.cipher.processBlock(GOST3413CipherUtil.MSB(this.f4490R, this.blockSize), 0, this.f4491Y, 0);
+        this.cipher.processBlock(GOST3413CipherUtil.MSB(this.R, this.blockSize), 0, this.Y, 0);
     }
 
     private void initArrays() {
-        int i = this.f4492m;
-        this.f4490R = new byte[i];
+        int i = this.m;
+        this.R = new byte[i];
         this.R_init = new byte[i];
     }
 
     private void setupDefaultParams() {
-        this.f4492m = this.blockSize * 2;
+        this.m = this.blockSize * 2;
     }
 
     @Override // org.bouncycastle.crypto.StreamBlockCipher
@@ -58,7 +52,7 @@ public class G3413OFBBlockCipher extends StreamBlockCipher {
         if (this.byteCount == 0) {
             generateY();
         }
-        byte[] bArr = this.f4491Y;
+        byte[] bArr = this.Y;
         int i = this.byteCount;
         byte b2 = (byte) (b ^ bArr[i]);
         int i2 = i + 1;
@@ -89,11 +83,11 @@ public class G3413OFBBlockCipher extends StreamBlockCipher {
             if (iv.length < this.blockSize) {
                 throw new IllegalArgumentException("Parameter m must blockSize <= m");
             }
-            this.f4492m = iv.length;
+            this.m = iv.length;
             initArrays();
             byte[] bArrClone = Arrays.clone(iv);
             this.R_init = bArrClone;
-            System.arraycopy(bArrClone, 0, this.f4490R, 0, bArrClone.length);
+            System.arraycopy(bArrClone, 0, this.R, 0, bArrClone.length);
             if (parametersWithIV.getParameters() != null) {
                 blockCipher = this.cipher;
                 cipherParameters = parametersWithIV.getParameters();
@@ -103,7 +97,7 @@ public class G3413OFBBlockCipher extends StreamBlockCipher {
             setupDefaultParams();
             initArrays();
             byte[] bArr = this.R_init;
-            System.arraycopy(bArr, 0, this.f4490R, 0, bArr.length);
+            System.arraycopy(bArr, 0, this.R, 0, bArr.length);
             if (cipherParameters != null) {
                 blockCipher = this.cipher;
                 blockCipher.init(true, cipherParameters);
@@ -122,8 +116,8 @@ public class G3413OFBBlockCipher extends StreamBlockCipher {
     public void reset() {
         if (this.initialized) {
             byte[] bArr = this.R_init;
-            System.arraycopy(bArr, 0, this.f4490R, 0, bArr.length);
-            Arrays.clear(this.f4491Y);
+            System.arraycopy(bArr, 0, this.R, 0, bArr.length);
+            Arrays.clear(this.Y);
             this.byteCount = 0;
             this.cipher.reset();
         }

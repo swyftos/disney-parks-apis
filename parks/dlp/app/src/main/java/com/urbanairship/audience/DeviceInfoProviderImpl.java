@@ -1,11 +1,9 @@
 package com.urbanairship.audience;
 
 import android.content.pm.PackageInfo;
-import com.facebook.hermes.intl.Constants;
 import com.urbanairship.UAirship;
 import com.urbanairship.contacts.Contact;
 import com.urbanairship.contacts.StableContactInfo;
-import com.urbanairship.deferred.DeferredApiClient;
 import com.urbanairship.util.PlatformUtils;
 import java.util.Locale;
 import java.util.Set;
@@ -21,14 +19,14 @@ import kotlinx.coroutines.flow.FlowKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000F\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\t\n\u0002\b\b\n\u0002\u0010\"\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0000\u0018\u00002\u00020\u0001B\u0011\u0012\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\u0002\u0010\u0004J\u000e\u0010\u001f\u001a\u00020\u0003H\u0096@¢\u0006\u0002\u0010 J\u001a\u0010!\u001a\u000e\u0012\u0004\u0012\u00020#\u0012\u0004\u0012\u00020$0\"H\u0096@¢\u0006\u0002\u0010 J\u000e\u0010%\u001a\u00020&H\u0096@¢\u0006\u0002\u0010 R\u0014\u0010\u0005\u001a\u00020\u00068VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0007\u0010\bR\u0014\u0010\t\u001a\u00020\n8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u000b\u0010\fR\u0014\u0010\r\u001a\u00020\u00038VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u000e\u0010\u000fR\u0014\u0010\u0010\u001a\u00020\u00068VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0011\u0010\bR\u001a\u0010\u0012\u001a\b\u0012\u0004\u0012\u00020\u00030\u00138VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0014\u0010\u0015R\u0010\u0010\u0002\u001a\u0004\u0018\u00010\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0016\u001a\u00020\n8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0017\u0010\fR\u0014\u0010\u0018\u001a\u00020\u00068VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0018\u0010\bR\u0014\u0010\u0019\u001a\u00020\u001a8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u001b\u0010\u001cR\u0014\u0010\u001d\u001a\u00020\u00038VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u001e\u0010\u000f¨\u0006'"}, m1836d2 = {"Lcom/urbanairship/audience/DeviceInfoProviderImpl;", "Lcom/urbanairship/audience/DeviceInfoProvider;", "contactId", "", "(Ljava/lang/String;)V", "analyticsEnabled", "", "getAnalyticsEnabled", "()Z", "appVersionCode", "", "getAppVersionCode", "()J", "appVersionName", "getAppVersionName", "()Ljava/lang/String;", "channelCreated", "getChannelCreated", "channelTags", "", "getChannelTags", "()Ljava/util/Set;", "installDateMilliseconds", "getInstallDateMilliseconds", "isNotificationsOptedIn", Constants.LOCALE, "Ljava/util/Locale;", "getLocale", "()Ljava/util/Locale;", DeferredApiClient.KEY_PLATFORM, "getPlatform", "getChannelId", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "getPermissionStatuses", "", "Lcom/urbanairship/permission/Permission;", "Lcom/urbanairship/permission/PermissionStatus;", "getStableContactInfo", "Lcom/urbanairship/contacts/StableContactInfo;", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
+@Metadata(d1 = {"\u0000F\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\t\n\u0002\b\b\n\u0002\u0010\"\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0000\u0018\u00002\u00020\u0001B\u0011\u0012\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\u0002\u0010\u0004J\u000e\u0010\u001f\u001a\u00020\u0003H\u0096@¢\u0006\u0002\u0010 J\u001a\u0010!\u001a\u000e\u0012\u0004\u0012\u00020#\u0012\u0004\u0012\u00020$0\"H\u0096@¢\u0006\u0002\u0010 J\u000e\u0010%\u001a\u00020&H\u0096@¢\u0006\u0002\u0010 R\u0014\u0010\u0005\u001a\u00020\u00068VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0007\u0010\bR\u0014\u0010\t\u001a\u00020\n8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u000b\u0010\fR\u0014\u0010\r\u001a\u00020\u00038VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u000e\u0010\u000fR\u0014\u0010\u0010\u001a\u00020\u00068VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0011\u0010\bR\u001a\u0010\u0012\u001a\b\u0012\u0004\u0012\u00020\u00030\u00138VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0014\u0010\u0015R\u0010\u0010\u0002\u001a\u0004\u0018\u00010\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0016\u001a\u00020\n8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0017\u0010\fR\u0014\u0010\u0018\u001a\u00020\u00068VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0018\u0010\bR\u0014\u0010\u0019\u001a\u00020\u001a8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u001b\u0010\u001cR\u0014\u0010\u001d\u001a\u00020\u00038VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u001e\u0010\u000f¨\u0006'"}, d2 = {"Lcom/urbanairship/audience/DeviceInfoProviderImpl;", "Lcom/urbanairship/audience/DeviceInfoProvider;", "contactId", "", "(Ljava/lang/String;)V", "analyticsEnabled", "", "getAnalyticsEnabled", "()Z", "appVersionCode", "", "getAppVersionCode", "()J", "appVersionName", "getAppVersionName", "()Ljava/lang/String;", "channelCreated", "getChannelCreated", "channelTags", "", "getChannelTags", "()Ljava/util/Set;", "installDateMilliseconds", "getInstallDateMilliseconds", "isNotificationsOptedIn", "locale", "Ljava/util/Locale;", "getLocale", "()Ljava/util/Locale;", "platform", "getPlatform", "getChannelId", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "getPermissionStatuses", "", "Lcom/urbanairship/permission/Permission;", "Lcom/urbanairship/permission/PermissionStatus;", "getStableContactInfo", "Lcom/urbanairship/contacts/StableContactInfo;", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nDeviceInfoProvider.kt\nKotlin\n*S Kotlin\n*F\n+ 1 DeviceInfoProvider.kt\ncom/urbanairship/audience/DeviceInfoProviderImpl\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,216:1\n1271#2,2:217\n1285#2,4:219\n*S KotlinDebug\n*F\n+ 1 DeviceInfoProvider.kt\ncom/urbanairship/audience/DeviceInfoProviderImpl\n*L\n93#1:217,2\n93#1:219,4\n*E\n"})
 public final class DeviceInfoProviderImpl implements DeviceInfoProvider {
     private final String contactId;
 
-    /* JADX INFO: renamed from: com.urbanairship.audience.DeviceInfoProviderImpl$getPermissionStatuses$1 */
-    static final class C49631 extends ContinuationImpl {
+    /* JADX INFO: renamed from: com.urbanairship.audience.DeviceInfoProviderImpl$getPermissionStatuses$1, reason: invalid class name */
+    static final class AnonymousClass1 extends ContinuationImpl {
         Object L$0;
         Object L$1;
         Object L$2;
@@ -37,11 +35,10 @@ public final class DeviceInfoProviderImpl implements DeviceInfoProvider {
         int label;
         /* synthetic */ Object result;
 
-        C49631(Continuation continuation) {
+        AnonymousClass1(Continuation continuation) {
             super(continuation);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             this.result = obj;
             this.label |= Integer.MIN_VALUE;
@@ -49,17 +46,16 @@ public final class DeviceInfoProviderImpl implements DeviceInfoProvider {
         }
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.audience.DeviceInfoProviderImpl$getStableContactInfo$1 */
-    static final class C49641 extends ContinuationImpl {
+    /* JADX INFO: renamed from: com.urbanairship.audience.DeviceInfoProviderImpl$getStableContactInfo$1, reason: invalid class name and case insensitive filesystem */
+    static final class C01401 extends ContinuationImpl {
         Object L$0;
         int label;
         /* synthetic */ Object result;
 
-        C49641(Continuation continuation) {
+        C01401(Continuation continuation) {
             super(continuation);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             this.result = obj;
             this.label |= Integer.MIN_VALUE;
@@ -67,8 +63,10 @@ public final class DeviceInfoProviderImpl implements DeviceInfoProvider {
         }
     }
 
+    /* JADX WARN: Illegal instructions before constructor call */
     public DeviceInfoProviderImpl() {
-        this(null, 1, 0 == true ? 1 : 0);
+        String str = null;
+        this(str, 1, str);
     }
 
     public DeviceInfoProviderImpl(@Nullable String str) {
@@ -154,10 +152,10 @@ public final class DeviceInfoProviderImpl implements DeviceInfoProvider {
     public java.lang.Object getPermissionStatuses(@org.jetbrains.annotations.NotNull kotlin.coroutines.Continuation<? super java.util.Map<com.urbanairship.permission.Permission, ? extends com.urbanairship.permission.PermissionStatus>> r8) {
         /*
             r7 = this;
-            boolean r0 = r8 instanceof com.urbanairship.audience.DeviceInfoProviderImpl.C49631
+            boolean r0 = r8 instanceof com.urbanairship.audience.DeviceInfoProviderImpl.AnonymousClass1
             if (r0 == 0) goto L13
             r0 = r8
-            com.urbanairship.audience.DeviceInfoProviderImpl$getPermissionStatuses$1 r0 = (com.urbanairship.audience.DeviceInfoProviderImpl.C49631) r0
+            com.urbanairship.audience.DeviceInfoProviderImpl$getPermissionStatuses$1 r0 = (com.urbanairship.audience.DeviceInfoProviderImpl.AnonymousClass1) r0
             int r1 = r0.label
             r2 = -2147483648(0xffffffff80000000, float:-0.0)
             r3 = r1 & r2
@@ -241,27 +239,27 @@ public final class DeviceInfoProviderImpl implements DeviceInfoProvider {
     @Override // com.urbanairship.audience.DeviceInfoProvider
     @Nullable
     public Object getStableContactInfo(@NotNull Continuation<? super StableContactInfo> continuation) {
-        C49641 c49641;
-        if (continuation instanceof C49641) {
-            c49641 = (C49641) continuation;
-            int i = c49641.label;
+        C01401 c01401;
+        if (continuation instanceof C01401) {
+            c01401 = (C01401) continuation;
+            int i = c01401.label;
             if ((i & Integer.MIN_VALUE) != 0) {
-                c49641.label = i - Integer.MIN_VALUE;
+                c01401.label = i - Integer.MIN_VALUE;
             } else {
-                c49641 = new C49641(continuation);
+                c01401 = new C01401(continuation);
             }
         } else {
-            c49641 = new C49641(continuation);
+            c01401 = new C01401(continuation);
         }
-        Object objStableContactInfo$urbanairship_core_release = c49641.result;
+        Object objStableContactInfo$urbanairship_core_release = c01401.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i2 = c49641.label;
+        int i2 = c01401.label;
         if (i2 == 0) {
             ResultKt.throwOnFailure(objStableContactInfo$urbanairship_core_release);
             Contact contact = UAirship.shared().getContact();
-            c49641.L$0 = this;
-            c49641.label = 1;
-            objStableContactInfo$urbanairship_core_release = contact.stableContactInfo$urbanairship_core_release(c49641);
+            c01401.L$0 = this;
+            c01401.label = 1;
+            objStableContactInfo$urbanairship_core_release = contact.stableContactInfo$urbanairship_core_release(c01401);
             if (objStableContactInfo$urbanairship_core_release == coroutine_suspended) {
                 return coroutine_suspended;
             }
@@ -269,11 +267,11 @@ public final class DeviceInfoProviderImpl implements DeviceInfoProvider {
             if (i2 != 1) {
                 throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
-            this = (DeviceInfoProviderImpl) c49641.L$0;
+            this = (DeviceInfoProviderImpl) c01401.L$0;
             ResultKt.throwOnFailure(objStableContactInfo$urbanairship_core_release);
         }
         StableContactInfo stableContactInfo = (StableContactInfo) objStableContactInfo$urbanairship_core_release;
-        return (this.contactId == null || Intrinsics.areEqual(stableContactInfo.getContactId(), this.contactId)) ? stableContactInfo : new StableContactInfo(this.contactId, null);
+        return (this.contactId == null || Intrinsics.areEqual(stableContactInfo.getContactId(), this.contactId)) ? stableContactInfo : new StableContactInfo(this.contactId, (String) null);
     }
 
     @Override // com.urbanairship.audience.DeviceInfoProvider

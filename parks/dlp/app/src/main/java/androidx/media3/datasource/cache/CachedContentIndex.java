@@ -13,7 +13,6 @@ import androidx.media3.common.util.Util;
 import androidx.media3.database.DatabaseIOException;
 import androidx.media3.database.DatabaseProvider;
 import androidx.media3.database.VersionTable;
-import com.amazonaws.services.p017s3.internal.crypto.JceEncryptionConstants;
 import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.UnmodifiableIterator;
 import java.io.BufferedInputStream;
@@ -43,7 +42,7 @@ import javax.crypto.NoSuchPaddingException;
 import javax.crypto.spec.IvParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class CachedContentIndex {
     private final SparseArray idToKey;
     private final HashMap keyToContent;
@@ -139,7 +138,7 @@ class CachedContentIndex {
     }
 
     public int assignIdForKey(String str) {
-        return getOrAdd(str).f109id;
+        return getOrAdd(str).id;
     }
 
     public String getKeyForId(int i) {
@@ -150,7 +149,7 @@ class CachedContentIndex {
         CachedContent cachedContent = (CachedContent) this.keyToContent.get(str);
         if (cachedContent != null && cachedContent.isEmpty() && cachedContent.isFullyUnlocked()) {
             this.keyToContent.remove(str);
-            int i = cachedContent.f109id;
+            int i = cachedContent.id;
             boolean z = this.newIds.get(i);
             this.storage.onRemove(cachedContent, z);
             if (z) {
@@ -163,9 +162,8 @@ class CachedContentIndex {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public void removeEmpty() {
-        UnmodifiableIterator it = ImmutableSet.copyOf((Collection) this.keyToContent.keySet()).iterator();
+        UnmodifiableIterator it = ImmutableSet.copyOf(this.keyToContent.keySet()).iterator();
         while (it.hasNext()) {
             maybeRemove((String) it.next());
         }
@@ -268,7 +266,7 @@ class CachedContentIndex {
                 Assertions.checkArgument(bArr.length == 16);
                 try {
                     cipher = Cipher.getInstance("AES/CBC/PKCS5PADDING");
-                    secretKeySpec = new SecretKeySpec(bArr, JceEncryptionConstants.SYMMETRIC_KEY_ALGORITHM);
+                    secretKeySpec = new SecretKeySpec(bArr, "AES");
                 } catch (NoSuchAlgorithmException | NoSuchPaddingException e) {
                     throw new IllegalStateException(e);
                 }
@@ -361,7 +359,7 @@ class CachedContentIndex {
                         for (int i3 = 0; i3 < i2; i3++) {
                             CachedContent cachedContent = readCachedContent(i, dataInputStream2);
                             map.put(cachedContent.key, cachedContent);
-                            sparseArray.put(cachedContent.f109id, cachedContent.key);
+                            sparseArray.put(cachedContent.id, cachedContent.key);
                             iHashCachedContent += hashCachedContent(cachedContent, i);
                         }
                         int i4 = dataInputStream2.readInt();
@@ -455,7 +453,7 @@ class CachedContentIndex {
         private int hashCachedContent(CachedContent cachedContent, int i) {
             int i2;
             int iHashCode;
-            int iHashCode2 = (cachedContent.f109id * 31) + cachedContent.key.hashCode();
+            int iHashCode2 = (cachedContent.id * 31) + cachedContent.key.hashCode();
             if (i < 2) {
                 long contentLength = ContentMetadata.getContentLength(cachedContent.getMetadata());
                 i2 = iHashCode2 * 31;
@@ -483,7 +481,7 @@ class CachedContentIndex {
         }
 
         private void writeCachedContent(CachedContent cachedContent, DataOutputStream dataOutputStream) throws IOException {
-            dataOutputStream.writeInt(cachedContent.f109id);
+            dataOutputStream.writeInt(cachedContent.id);
             dataOutputStream.writeUTF(cachedContent.key);
             CachedContentIndex.writeContentMetadata(cachedContent.getMetadata(), dataOutputStream);
         }
@@ -546,7 +544,7 @@ class CachedContentIndex {
                     try {
                         CachedContent cachedContent = new CachedContent(cursor.getInt(0), (String) Assertions.checkNotNull(cursor.getString(1)), CachedContentIndex.readContentMetadata(new DataInputStream(new ByteArrayInputStream(cursor.getBlob(2)))));
                         map.put(cachedContent.key, cachedContent);
-                        sparseArray.put(cachedContent.f109id, cachedContent.key);
+                        sparseArray.put(cachedContent.id, cachedContent.key);
                     } catch (Throwable th2) {
                         if (cursor != null) {
                             try {
@@ -618,15 +616,15 @@ class CachedContentIndex {
 
         @Override // androidx.media3.datasource.cache.CachedContentIndex.Storage
         public void onUpdate(CachedContent cachedContent) {
-            this.pendingUpdates.put(cachedContent.f109id, cachedContent);
+            this.pendingUpdates.put(cachedContent.id, cachedContent);
         }
 
         @Override // androidx.media3.datasource.cache.CachedContentIndex.Storage
         public void onRemove(CachedContent cachedContent, boolean z) {
             if (z) {
-                this.pendingUpdates.delete(cachedContent.f109id);
+                this.pendingUpdates.delete(cachedContent.id);
             } else {
-                this.pendingUpdates.put(cachedContent.f109id, null);
+                this.pendingUpdates.put(cachedContent.id, null);
             }
         }
 
@@ -649,7 +647,7 @@ class CachedContentIndex {
             CachedContentIndex.writeContentMetadata(cachedContent.getMetadata(), new DataOutputStream(byteArrayOutputStream));
             byte[] byteArray = byteArrayOutputStream.toByteArray();
             ContentValues contentValues = new ContentValues();
-            contentValues.put("id", Integer.valueOf(cachedContent.f109id));
+            contentValues.put("id", Integer.valueOf(cachedContent.id));
             contentValues.put("key", cachedContent.key);
             contentValues.put("metadata", byteArray);
             sQLiteDatabase.replaceOrThrow((String) Assertions.checkNotNull(this.tableName), null, contentValues);

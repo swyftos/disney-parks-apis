@@ -2,7 +2,7 @@ package org.chromium.support_lib_boundary;
 
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface ProxyControllerBoundaryInterface {
     void clearProxyOverride(Runnable runnable, Executor executor);
 

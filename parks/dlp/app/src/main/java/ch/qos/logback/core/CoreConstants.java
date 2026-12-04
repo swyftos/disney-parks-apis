@@ -1,9 +1,8 @@
 package ch.qos.logback.core;
 
 import ch.qos.logback.core.util.EnvUtil;
-import org.apache.commons.lang3.SystemProperties;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class CoreConstants {
     public static final int BYTES_PER_INT = 4;
     public static final String CAUSED_BY = "Caused by: ";
@@ -77,10 +76,10 @@ public class CoreConstants {
     public static final String XML_PARSING = "XML_PARSING";
 
     static {
-        String property = System.getProperty(SystemProperties.LINE_SEPARATOR);
+        String property = System.getProperty("line.separator");
         LINE_SEPARATOR = property;
         LINE_SEPARATOR_LEN = property.length();
-        LEFT_ACCOLADE = "{";
-        RIGHT_ACCOLADE = "}";
+        LEFT_ACCOLADE = new String(new char[]{CURLY_LEFT});
+        RIGHT_ACCOLADE = new String(new char[]{CURLY_RIGHT});
     }
 }

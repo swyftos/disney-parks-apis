@@ -2,7 +2,7 @@ package retrofit2.adapter.rxjava2;
 
 import retrofit2.Response;
 
-/* JADX INFO: loaded from: classes7.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @Deprecated
 public final class HttpException extends retrofit2.HttpException {
     public HttpException(Response<?> response) {

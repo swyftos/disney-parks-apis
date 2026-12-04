@@ -16,7 +16,7 @@ import java.util.Arrays;
 import java.util.Locale;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY})
 @UnstableApi
 public class AudioAttributesCompat {
@@ -533,7 +533,7 @@ public class AudioAttributesCompat {
                         this.mContentType = 1;
                         break;
                     default:
-                        Log.m226e("AudioAttributesCompat", "Invalid stream type " + i + " for AudioAttributesCompat");
+                        Log.e("AudioAttributesCompat", "Invalid stream type " + i + " for AudioAttributesCompat");
                         break;
                 }
                 this.mUsage = AudioAttributesImplBase.usageForStreamType(i);

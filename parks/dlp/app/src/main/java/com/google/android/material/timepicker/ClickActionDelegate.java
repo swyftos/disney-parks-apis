@@ -5,7 +5,7 @@ import android.view.View;
 import androidx.core.view.AccessibilityDelegateCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class ClickActionDelegate extends AccessibilityDelegateCompat {
     private final AccessibilityNodeInfoCompat.AccessibilityActionCompat clickAction;
 
@@ -13,7 +13,6 @@ abstract class ClickActionDelegate extends AccessibilityDelegateCompat {
         this.clickAction = new AccessibilityNodeInfoCompat.AccessibilityActionCompat(16, context.getString(i));
     }
 
-    @Override // androidx.core.view.AccessibilityDelegateCompat
     public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
         super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfoCompat);
         accessibilityNodeInfoCompat.addAction(this.clickAction);

@@ -1,8 +1,6 @@
 package com.urbanairship.iam.analytics.events;
 
 import androidx.core.util.ObjectsCompat;
-import ch.qos.logback.core.CoreConstants;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
 import com.urbanairship.analytics.EventType;
 import com.urbanairship.json.JsonExtensionsKt;
 import com.urbanairship.json.JsonSerializable;
@@ -17,8 +15,8 @@ import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000B\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0000\u0018\u00002\u00020\u0001:\u0001\u0018B\u001d\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0005¢\u0006\u0002\u0010\u0007J\u0013\u0010\u0012\u001a\u00020\u00132\b\u0010\u0014\u001a\u0004\u0018\u00010\u0015H\u0096\u0002J\b\u0010\u0016\u001a\u00020\u0017H\u0016R\u0014\u0010\b\u001a\u00020\tX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0014\u0010\f\u001a\u00020\rX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0019"}, m1836d2 = {"Lcom/urbanairship/iam/analytics/events/InAppPermissionResultEvent;", "Lcom/urbanairship/iam/analytics/events/InAppEvent;", "permission", "Lcom/urbanairship/permission/Permission;", "startingStatus", "Lcom/urbanairship/permission/PermissionStatus;", "endingStatus", "(Lcom/urbanairship/permission/Permission;Lcom/urbanairship/permission/PermissionStatus;Lcom/urbanairship/permission/PermissionStatus;)V", "data", "Lcom/urbanairship/json/JsonSerializable;", "getData", "()Lcom/urbanairship/json/JsonSerializable;", "eventType", "Lcom/urbanairship/analytics/EventType;", "getEventType", "()Lcom/urbanairship/analytics/EventType;", "reportData", "Lcom/urbanairship/iam/analytics/events/InAppPermissionResultEvent$PermissionResultData;", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "PermissionResultData", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u0000B\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0000\u0018\u00002\u00020\u0001:\u0001\u0018B\u001d\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0005¢\u0006\u0002\u0010\u0007J\u0013\u0010\u0012\u001a\u00020\u00132\b\u0010\u0014\u001a\u0004\u0018\u00010\u0015H\u0096\u0002J\b\u0010\u0016\u001a\u00020\u0017H\u0016R\u0014\u0010\b\u001a\u00020\tX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0014\u0010\f\u001a\u00020\rX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0019"}, d2 = {"Lcom/urbanairship/iam/analytics/events/InAppPermissionResultEvent;", "Lcom/urbanairship/iam/analytics/events/InAppEvent;", "permission", "Lcom/urbanairship/permission/Permission;", "startingStatus", "Lcom/urbanairship/permission/PermissionStatus;", "endingStatus", "(Lcom/urbanairship/permission/Permission;Lcom/urbanairship/permission/PermissionStatus;Lcom/urbanairship/permission/PermissionStatus;)V", "data", "Lcom/urbanairship/json/JsonSerializable;", "getData", "()Lcom/urbanairship/json/JsonSerializable;", "eventType", "Lcom/urbanairship/analytics/EventType;", "getEventType", "()Lcom/urbanairship/analytics/EventType;", "reportData", "Lcom/urbanairship/iam/analytics/events/InAppPermissionResultEvent$PermissionResultData;", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "PermissionResultData", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 public final class InAppPermissionResultEvent implements InAppEvent {
     private final JsonSerializable data;
     private final EventType eventType;
@@ -74,7 +72,7 @@ public final class InAppPermissionResultEvent implements InAppEvent {
         }
 
         public String toString() {
-            return "PermissionResultData(permission=" + this.permission + ", startingStatus=" + this.startingStatus + ", endingStatus=" + this.endingStatus + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "PermissionResultData(permission=" + this.permission + ", startingStatus=" + this.startingStatus + ", endingStatus=" + this.endingStatus + ')';
         }
 
         public PermissionResultData(String permission, String startingStatus, String endingStatus) {
@@ -86,7 +84,7 @@ public final class InAppPermissionResultEvent implements InAppEvent {
             this.endingStatus = endingStatus;
         }
 
-        @Metadata(m1835d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0007"}, m1836d2 = {"Lcom/urbanairship/iam/analytics/events/InAppPermissionResultEvent$PermissionResultData$Companion;", "", "()V", "ENDING_STATUS", "", "PERMISSION", "STARTING_STATUS", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0007"}, d2 = {"Lcom/urbanairship/iam/analytics/events/InAppPermissionResultEvent$PermissionResultData$Companion;", "", "()V", "ENDING_STATUS", "", "PERMISSION", "STARTING_STATUS", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         public static final class Companion {
             public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
                 this();
@@ -99,7 +97,7 @@ public final class InAppPermissionResultEvent implements InAppEvent {
         @Override // com.urbanairship.json.JsonSerializable
         /* JADX INFO: renamed from: toJsonValue */
         public JsonValue getJsonValue() {
-            JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.m1842to("permission", this.permission), TuplesKt.m1842to("starting_permission_status", this.startingStatus), TuplesKt.m1842to("ending_permission_status", this.endingStatus)).getJsonValue();
+            JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.to("permission", this.permission), TuplesKt.to("starting_permission_status", this.startingStatus), TuplesKt.to("ending_permission_status", this.endingStatus)).getJsonValue();
             Intrinsics.checkNotNullExpressionValue(jsonValue, "toJsonValue(...)");
             return jsonValue;
         }
@@ -118,6 +116,6 @@ public final class InAppPermissionResultEvent implements InAppEvent {
     }
 
     public int hashCode() {
-        return ObjectsCompat.hash(getEventType(), getData());
+        return ObjectsCompat.hash(new Object[]{getEventType(), getData()});
     }
 }

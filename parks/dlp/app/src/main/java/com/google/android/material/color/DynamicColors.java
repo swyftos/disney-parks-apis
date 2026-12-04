@@ -13,7 +13,6 @@ import androidx.annotation.ChecksSdkIntAtLeast;
 import androidx.annotation.NonNull;
 import androidx.annotation.StyleRes;
 import androidx.core.os.BuildCompat;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.R;
 import com.google.android.material.color.utilities.Hct;
 import com.google.android.material.color.utilities.SchemeContent;
@@ -23,7 +22,7 @@ import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class DynamicColors {
     private static final DeviceSupportCondition DEFAULT_DEVICE_SUPPORT_CONDITION;
     private static final Map DYNAMIC_COLOR_SUPPORTED_BRANDS;
@@ -275,6 +274,9 @@ public class DynamicColors {
 
     private static float getSystemContrast(Context context) {
         UiModeManager uiModeManager = (UiModeManager) context.getSystemService("uimode");
-        return (uiModeManager == null || Build.VERSION.SDK_INT < 34) ? BitmapDescriptorFactory.HUE_RED : uiModeManager.getContrast();
+        if (uiModeManager == null || Build.VERSION.SDK_INT < 34) {
+            return 0.0f;
+        }
+        return uiModeManager.getContrast();
     }
 }

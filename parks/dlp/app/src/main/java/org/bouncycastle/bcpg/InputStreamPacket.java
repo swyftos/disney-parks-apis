@@ -1,16 +1,14 @@
 package org.bouncycastle.bcpg;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class InputStreamPacket extends Packet {
-
-    /* JADX INFO: renamed from: in */
-    private BCPGInputStream f4104in;
+    private BCPGInputStream in;
 
     public InputStreamPacket(BCPGInputStream bCPGInputStream) {
-        this.f4104in = bCPGInputStream;
+        this.in = bCPGInputStream;
     }
 
     public BCPGInputStream getInputStream() {
-        return this.f4104in;
+        return this.in;
     }
 }

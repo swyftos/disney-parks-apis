@@ -1,6 +1,6 @@
 package io.reactivex.observers;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import io.reactivex.CompletableObserver;
 import io.reactivex.MaybeObserver;
 import io.reactivex.Observer;
@@ -12,12 +12,10 @@ import io.reactivex.internal.fuseable.QueueDisposable;
 import io.reactivex.internal.util.ExceptionHelper;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class TestObserver<T> extends BaseTestConsumer<T, TestObserver<T>> implements Observer<T>, Disposable, MaybeObserver<T>, SingleObserver<T>, CompletableObserver {
     private final Observer downstream;
-
-    /* JADX INFO: renamed from: qd */
-    private QueueDisposable f3916qd;
+    private QueueDisposable qd;
     private final AtomicReference upstream;
 
     enum EmptyObserver implements Observer {
@@ -64,7 +62,7 @@ public class TestObserver<T> extends BaseTestConsumer<T, TestObserver<T>> implem
             this.errors.add(new NullPointerException("onSubscribe received a null Subscription"));
             return;
         }
-        if (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.upstream, null, disposable)) {
+        if (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.upstream, (Object) null, disposable)) {
             disposable.dispose();
             if (this.upstream.get() != DisposableHelper.DISPOSED) {
                 this.errors.add(new IllegalStateException("onSubscribe received multiple subscriptions: " + disposable));
@@ -75,7 +73,7 @@ public class TestObserver<T> extends BaseTestConsumer<T, TestObserver<T>> implem
         int i = this.initialFusionMode;
         if (i != 0 && (disposable instanceof QueueDisposable)) {
             QueueDisposable queueDisposable = (QueueDisposable) disposable;
-            this.f3916qd = queueDisposable;
+            this.qd = queueDisposable;
             int iRequestFusion = queueDisposable.requestFusion(i);
             this.establishedFusionMode = iRequestFusion;
             if (iRequestFusion == 1) {
@@ -83,7 +81,7 @@ public class TestObserver<T> extends BaseTestConsumer<T, TestObserver<T>> implem
                 this.lastThread = Thread.currentThread();
                 while (true) {
                     try {
-                        T tPoll = this.f3916qd.poll();
+                        T tPoll = this.qd.poll();
                         if (tPoll != null) {
                             this.values.add(tPoll);
                         } else {
@@ -120,7 +118,7 @@ public class TestObserver<T> extends BaseTestConsumer<T, TestObserver<T>> implem
         }
         while (true) {
             try {
-                T tPoll = this.f3916qd.poll();
+                T tPoll = this.qd.poll();
                 if (tPoll == null) {
                     return;
                 } else {
@@ -128,7 +126,7 @@ public class TestObserver<T> extends BaseTestConsumer<T, TestObserver<T>> implem
                 }
             } catch (Throwable th) {
                 this.errors.add(th);
-                this.f3916qd.dispose();
+                this.qd.dispose();
                 return;
             }
         }

@@ -3,8 +3,9 @@ package androidx.test.services.storage.file;
 import android.net.Uri;
 import androidx.test.internal.util.Checks;
 import androidx.test.services.storage.TestStorageConstants;
+import com.urbanairship.android.framework.proxy.proxies.LiveUpdateRequest;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class PropertyFile {
 
     public enum Column {
@@ -54,12 +55,12 @@ public final class PropertyFile {
 
     public static Uri buildUri(Authority authority) {
         Checks.checkNotNull(authority);
-        return new Uri.Builder().scheme("content").authority(authority.getAuthority()).build();
+        return new Uri.Builder().scheme(LiveUpdateRequest.CONTENT).authority(authority.getAuthority()).build();
     }
 
     public static Uri buildUri(Authority authority, String str) {
         Checks.checkNotNull(authority);
         Checks.checkNotNull(str);
-        return new Uri.Builder().scheme("content").authority(authority.getAuthority()).path(str).build();
+        return new Uri.Builder().scheme(LiveUpdateRequest.CONTENT).authority(authority.getAuthority()).path(str).build();
     }
 }

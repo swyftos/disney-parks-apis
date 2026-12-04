@@ -1,13 +1,13 @@
 package androidx.media3.session;
 
 import android.os.Bundle;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.Player;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.Util;
 import com.google.common.base.Objects;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class SessionPositionInfo {
     public static final SessionPositionInfo DEFAULT;
     public static final Player.PositionInfo DEFAULT_POSITION_INFO;
@@ -35,7 +35,7 @@ final class SessionPositionInfo {
     static {
         Player.PositionInfo positionInfo = new Player.PositionInfo(null, 0, null, null, 0, 0L, 0L, -1, -1);
         DEFAULT_POSITION_INFO = positionInfo;
-        DEFAULT = new SessionPositionInfo(positionInfo, false, C0740C.TIME_UNSET, C0740C.TIME_UNSET, 0L, 0, 0L, C0740C.TIME_UNSET, C0740C.TIME_UNSET, 0L);
+        DEFAULT = new SessionPositionInfo(positionInfo, false, C.TIME_UNSET, C.TIME_UNSET, 0L, 0, 0L, C.TIME_UNSET, C.TIME_UNSET, 0L);
         FIELD_POSITION_INFO = Util.intToStringMaxRadix(0);
         FIELD_IS_PLAYING_AD = Util.intToStringMaxRadix(1);
         FIELD_EVENT_TIME_MS = Util.intToStringMaxRadix(2);
@@ -74,7 +74,7 @@ final class SessionPositionInfo {
     }
 
     public int hashCode() {
-        return Objects.hashCode(this.positionInfo, Boolean.valueOf(this.isPlayingAd));
+        return Objects.hashCode(new Object[]{this.positionInfo, Boolean.valueOf(this.isPlayingAd)});
     }
 
     public String toString() {
@@ -85,7 +85,7 @@ final class SessionPositionInfo {
         if (z && z2) {
             return this;
         }
-        return new SessionPositionInfo(this.positionInfo.filterByAvailableCommands(z, z2), z && this.isPlayingAd, this.eventTimeMs, z ? this.durationMs : C0740C.TIME_UNSET, z ? this.bufferedPositionMs : 0L, z ? this.bufferedPercentage : 0, z ? this.totalBufferedDurationMs : 0L, z ? this.currentLiveOffsetMs : C0740C.TIME_UNSET, z ? this.contentDurationMs : C0740C.TIME_UNSET, z ? this.contentBufferedPositionMs : 0L);
+        return new SessionPositionInfo(this.positionInfo.filterByAvailableCommands(z, z2), z && this.isPlayingAd, this.eventTimeMs, z ? this.durationMs : C.TIME_UNSET, z ? this.bufferedPositionMs : 0L, z ? this.bufferedPercentage : 0, z ? this.totalBufferedDurationMs : 0L, z ? this.currentLiveOffsetMs : C.TIME_UNSET, z ? this.contentDurationMs : C.TIME_UNSET, z ? this.contentBufferedPositionMs : 0L);
     }
 
     public Bundle toBundle(int i) {
@@ -98,11 +98,11 @@ final class SessionPositionInfo {
             bundle.putBoolean(FIELD_IS_PLAYING_AD, z);
         }
         long j = this.eventTimeMs;
-        if (j != C0740C.TIME_UNSET) {
+        if (j != C.TIME_UNSET) {
             bundle.putLong(FIELD_EVENT_TIME_MS, j);
         }
         long j2 = this.durationMs;
-        if (j2 != C0740C.TIME_UNSET) {
+        if (j2 != C.TIME_UNSET) {
             bundle.putLong(FIELD_DURATION_MS, j2);
         }
         if (i < 3 || this.bufferedPositionMs != 0) {
@@ -117,11 +117,11 @@ final class SessionPositionInfo {
             bundle.putLong(FIELD_TOTAL_BUFFERED_DURATION_MS, j3);
         }
         long j4 = this.currentLiveOffsetMs;
-        if (j4 != C0740C.TIME_UNSET) {
+        if (j4 != C.TIME_UNSET) {
             bundle.putLong(FIELD_CURRENT_LIVE_OFFSET_MS, j4);
         }
         long j5 = this.contentDurationMs;
-        if (j5 != C0740C.TIME_UNSET) {
+        if (j5 != C.TIME_UNSET) {
             bundle.putLong(FIELD_CONTENT_DURATION_MS, j5);
         }
         if (i < 3 || this.contentBufferedPositionMs != 0) {
@@ -138,6 +138,6 @@ final class SessionPositionInfo {
         } else {
             positionInfoFromBundle = Player.PositionInfo.fromBundle(bundle2);
         }
-        return new SessionPositionInfo(positionInfoFromBundle, bundle.getBoolean(FIELD_IS_PLAYING_AD, false), bundle.getLong(FIELD_EVENT_TIME_MS, C0740C.TIME_UNSET), bundle.getLong(FIELD_DURATION_MS, C0740C.TIME_UNSET), bundle.getLong(FIELD_BUFFERED_POSITION_MS, 0L), bundle.getInt(FIELD_BUFFERED_PERCENTAGE, 0), bundle.getLong(FIELD_TOTAL_BUFFERED_DURATION_MS, 0L), bundle.getLong(FIELD_CURRENT_LIVE_OFFSET_MS, C0740C.TIME_UNSET), bundle.getLong(FIELD_CONTENT_DURATION_MS, C0740C.TIME_UNSET), bundle.getLong(FIELD_CONTENT_BUFFERED_POSITION_MS, 0L));
+        return new SessionPositionInfo(positionInfoFromBundle, bundle.getBoolean(FIELD_IS_PLAYING_AD, false), bundle.getLong(FIELD_EVENT_TIME_MS, C.TIME_UNSET), bundle.getLong(FIELD_DURATION_MS, C.TIME_UNSET), bundle.getLong(FIELD_BUFFERED_POSITION_MS, 0L), bundle.getInt(FIELD_BUFFERED_PERCENTAGE, 0), bundle.getLong(FIELD_TOTAL_BUFFERED_DURATION_MS, 0L), bundle.getLong(FIELD_CURRENT_LIVE_OFFSET_MS, C.TIME_UNSET), bundle.getLong(FIELD_CONTENT_DURATION_MS, C.TIME_UNSET), bundle.getLong(FIELD_CONTENT_BUFFERED_POSITION_MS, 0L));
     }
 }

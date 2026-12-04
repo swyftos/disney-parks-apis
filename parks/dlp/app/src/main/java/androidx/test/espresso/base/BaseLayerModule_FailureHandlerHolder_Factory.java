@@ -3,7 +3,7 @@ package androidx.test.espresso.base;
 import androidx.test.espresso.FailureHandler;
 import javax.inject.Provider;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class BaseLayerModule_FailureHandlerHolder_Factory implements Provider<BaseLayerModule.FailureHandlerHolder> {
     private final Provider defaultHandlerProvider;
 
@@ -19,10 +19,8 @@ public final class BaseLayerModule_FailureHandlerHolder_Factory implements Provi
         return new BaseLayerModule.FailureHandlerHolder(failureHandler);
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // javax.inject.Provider
-    /* JADX INFO: renamed from: get */
-    public BaseLayerModule.FailureHandlerHolder get2() {
-        return newInstance((FailureHandler) this.defaultHandlerProvider.get2());
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public BaseLayerModule.FailureHandlerHolder m37get() {
+        return newInstance((FailureHandler) this.defaultHandlerProvider.get());
     }
 }

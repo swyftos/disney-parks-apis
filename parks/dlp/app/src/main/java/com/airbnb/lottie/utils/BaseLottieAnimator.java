@@ -7,7 +7,7 @@ import java.util.Iterator;
 import java.util.Set;
 import java.util.concurrent.CopyOnWriteArraySet;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class BaseLottieAnimator extends ValueAnimator {
     private final Set updateListeners = new CopyOnWriteArraySet();
     private final Set listeners = new CopyOnWriteArraySet();

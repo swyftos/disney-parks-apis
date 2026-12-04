@@ -7,7 +7,7 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.jsontype.
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.util.ClassUtil;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class AsWrapperTypeSerializer extends TypeSerializerBase {
     public AsWrapperTypeSerializer(TypeIdResolver typeIdResolver, BeanProperty beanProperty) {
         super(typeIdResolver, beanProperty);
@@ -19,8 +19,8 @@ public class AsWrapperTypeSerializer extends TypeSerializerBase {
     }
 
     @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.jsontype.impl.TypeSerializerBase, io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.jsontype.TypeSerializer
-    public JsonTypeInfo.EnumC6683As getTypeInclusion() {
-        return JsonTypeInfo.EnumC6683As.WRAPPER_OBJECT;
+    public JsonTypeInfo.As getTypeInclusion() {
+        return JsonTypeInfo.As.WRAPPER_OBJECT;
     }
 
     protected String _validTypeId(String str) {

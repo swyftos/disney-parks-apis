@@ -4,7 +4,7 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.reflect.jvm.internal.impl.descriptors.DeclarationDescriptor;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface ModuleVisibilityHelper {
     boolean isInFriendModule(@NotNull DeclarationDescriptor declarationDescriptor, @NotNull DeclarationDescriptor declarationDescriptor2);
 
@@ -14,9 +14,9 @@ public interface ModuleVisibilityHelper {
         public static final EMPTY INSTANCE = new EMPTY();
 
         @Override // kotlin.reflect.jvm.internal.impl.util.ModuleVisibilityHelper
-        public boolean isInFriendModule(@NotNull DeclarationDescriptor what, @NotNull DeclarationDescriptor from) {
-            Intrinsics.checkNotNullParameter(what, "what");
-            Intrinsics.checkNotNullParameter(from, "from");
+        public boolean isInFriendModule(@NotNull DeclarationDescriptor declarationDescriptor, @NotNull DeclarationDescriptor declarationDescriptor2) {
+            Intrinsics.checkNotNullParameter(declarationDescriptor, "what");
+            Intrinsics.checkNotNullParameter(declarationDescriptor2, "from");
             return true;
         }
 

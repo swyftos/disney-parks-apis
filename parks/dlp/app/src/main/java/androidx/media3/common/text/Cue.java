@@ -11,6 +11,7 @@ import android.text.SpannedString;
 import android.text.TextUtils;
 import androidx.annotation.ColorInt;
 import androidx.annotation.Nullable;
+import androidx.core.view.ViewCompat;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
@@ -26,7 +27,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import org.checkerframework.dataflow.qual.Pure;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class Cue {
     public static final int ANCHOR_TYPE_END = 2;
     public static final int ANCHOR_TYPE_MIDDLE = 1;
@@ -162,7 +163,7 @@ public final class Cue {
     }
 
     public int hashCode() {
-        return Objects.hashCode(this.text, this.textAlignment, this.multiRowAlignment, this.bitmap, Float.valueOf(this.line), Integer.valueOf(this.lineType), Integer.valueOf(this.lineAnchor), Float.valueOf(this.position), Integer.valueOf(this.positionAnchor), Float.valueOf(this.size), Float.valueOf(this.bitmapHeight), Boolean.valueOf(this.windowColorSet), Integer.valueOf(this.windowColor), Integer.valueOf(this.textSizeType), Float.valueOf(this.textSize), Integer.valueOf(this.verticalType), Float.valueOf(this.shearDegrees));
+        return Objects.hashCode(new Object[]{this.text, this.textAlignment, this.multiRowAlignment, this.bitmap, Float.valueOf(this.line), Integer.valueOf(this.lineType), Integer.valueOf(this.lineAnchor), Float.valueOf(this.position), Integer.valueOf(this.positionAnchor), Float.valueOf(this.size), Float.valueOf(this.bitmapHeight), Boolean.valueOf(this.windowColorSet), Integer.valueOf(this.windowColor), Integer.valueOf(this.textSizeType), Float.valueOf(this.textSize), Integer.valueOf(this.verticalType), Float.valueOf(this.shearDegrees)});
     }
 
     @UnstableApi
@@ -200,7 +201,7 @@ public final class Cue {
             this.size = -3.4028235E38f;
             this.bitmapHeight = -3.4028235E38f;
             this.windowColorSet = false;
-            this.windowColor = -16777216;
+            this.windowColor = ViewCompat.MEASURED_STATE_MASK;
             this.verticalType = Integer.MIN_VALUE;
         }
 

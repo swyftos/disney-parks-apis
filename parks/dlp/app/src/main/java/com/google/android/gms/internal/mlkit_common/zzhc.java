@@ -2,9 +2,8 @@ package com.google.android.gms.internal.mlkit_common;
 
 import com.google.firebase.encoders.FieldDescriptor;
 import com.google.firebase.encoders.ObjectEncoder;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzhc implements ObjectEncoder {
     static final zzhc zza = new zzhc();
 
@@ -17,11 +16,11 @@ final class zzhc implements ObjectEncoder {
         zzay zzayVar2 = new zzay();
         zzayVar2.zza(2);
         builder2.withProperty(zzayVar2.zzb()).build();
-        FieldDescriptor.Builder builder3 = FieldDescriptor.builder(TCEventPropertiesNames.TCD_MODEL);
+        FieldDescriptor.Builder builder3 = FieldDescriptor.builder("model");
         zzay zzayVar3 = new zzay();
         zzayVar3.zza(3);
         builder3.withProperty(zzayVar3.zzb()).build();
-        FieldDescriptor.Builder builder4 = FieldDescriptor.builder(TCEventPropertiesNames.TCD_LANGUAGE);
+        FieldDescriptor.Builder builder4 = FieldDescriptor.builder("language");
         zzay zzayVar4 = new zzay();
         zzayVar4.zza(4);
         builder4.withProperty(zzayVar4.zzb()).build();
@@ -58,7 +57,6 @@ final class zzhc implements ObjectEncoder {
     private zzhc() {
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoder
     public final /* bridge */ /* synthetic */ void encode(Object obj, Object obj2) {
         throw null;
     }

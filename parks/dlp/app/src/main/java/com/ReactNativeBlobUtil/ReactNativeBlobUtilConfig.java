@@ -1,11 +1,11 @@
 package com.ReactNativeBlobUtil;
 
+import ch.qos.logback.core.joran.action.Action;
 import com.facebook.react.bridge.ReadableArray;
 import com.facebook.react.bridge.ReadableMap;
 import java.util.Locale;
-import org.bouncycastle.cms.CMSAttributeTableGenerator;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class ReactNativeBlobUtilConfig {
     public ReadableMap addAndroidDownloads;
     public String appendExt;
@@ -38,7 +38,7 @@ class ReactNativeBlobUtilConfig {
         }
         this.fileCache = Boolean.valueOf(readableMap.hasKey("fileCache") && readableMap.getBoolean("fileCache"));
         this.transformFile = Boolean.valueOf(readableMap.hasKey("transformFile") ? readableMap.getBoolean("transformFile") : false);
-        this.path = readableMap.hasKey("path") ? readableMap.getString("path") : null;
+        this.path = readableMap.hasKey(ReactNativeBlobUtilConst.RNFB_RESPONSE_PATH) ? readableMap.getString(ReactNativeBlobUtilConst.RNFB_RESPONSE_PATH) : null;
         this.appendExt = readableMap.hasKey("appendExt") ? readableMap.getString("appendExt") : "";
         this.trusty = Boolean.valueOf(readableMap.hasKey("trusty") && readableMap.getBoolean("trusty"));
         this.wifiOnly = Boolean.valueOf(readableMap.hasKey("wifiOnly") && readableMap.getBoolean("wifiOnly"));
@@ -59,8 +59,8 @@ class ReactNativeBlobUtilConfig {
         if (readableMap.hasKey("followRedirect")) {
             this.followRedirect = Boolean.valueOf(readableMap.getBoolean("followRedirect"));
         }
-        this.key = readableMap.hasKey("key") ? readableMap.getString("key") : null;
-        this.mime = readableMap.hasKey(CMSAttributeTableGenerator.CONTENT_TYPE) ? readableMap.getString(CMSAttributeTableGenerator.CONTENT_TYPE) : null;
+        this.key = readableMap.hasKey(Action.KEY_ATTRIBUTE) ? readableMap.getString(Action.KEY_ATTRIBUTE) : null;
+        this.mime = readableMap.hasKey("contentType") ? readableMap.getString("contentType") : null;
         this.increment = Boolean.valueOf(readableMap.hasKey("increment") && readableMap.getBoolean("increment"));
         this.auto = Boolean.valueOf(readableMap.hasKey("auto") && readableMap.getBoolean("auto"));
         if (readableMap.hasKey("timeout")) {

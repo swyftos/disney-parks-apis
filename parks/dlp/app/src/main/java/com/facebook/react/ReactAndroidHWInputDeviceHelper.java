@@ -2,13 +2,13 @@ package com.facebook.react;
 
 import android.view.KeyEvent;
 import android.view.View;
-import com.disney.p026id.android.tracker.OneIDTrackerEvent;
+import com.disney.id.android.tracker.OneIDTrackerEvent;
 import com.facebook.react.bridge.WritableNativeMap;
 import com.facebook.react.common.MapBuilder;
 import com.facebook.react.uimanager.ViewProps;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 class ReactAndroidHWInputDeviceHelper {
     private static final Map<Integer, String> KEY_EVENTS_ACTIONS = MapBuilder.builder().put(23, "select").put(66, "select").put(62, "select").put(85, "playPause").put(89, "rewind").put(90, "fastForward").put(86, "stop").put(87, "next").put(88, "previous").put(19, "up").put(22, ViewProps.RIGHT).put(20, "down").put(21, ViewProps.LEFT).put(165, OneIDTrackerEvent.EVENT_PARAM_ERROR_INFO).put(82, "menu").build();
     private int mLastFocusedViewId = -1;

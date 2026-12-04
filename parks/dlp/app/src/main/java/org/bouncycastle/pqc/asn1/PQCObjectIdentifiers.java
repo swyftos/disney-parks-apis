@@ -1,14 +1,13 @@
 package org.bouncycastle.pqc.asn1;
 
-import androidx.exifinterface.media.ExifInterface;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
-import org.bouncycastle.asn1.p169bc.BCObjectIdentifiers;
+import org.bouncycastle.asn1.bc.BCObjectIdentifiers;
 import org.bouncycastle.pqc.crypto.gmss.GMSSKeyPairGenerator;
 import org.bouncycastle.pqc.crypto.mceliece.McElieceFujisakiCipher;
 import org.bouncycastle.pqc.crypto.mceliece.McElieceKobaraImaiCipher;
 import org.bouncycastle.pqc.crypto.mceliece.McEliecePointchevalCipher;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface PQCObjectIdentifiers {
     public static final ASN1ObjectIdentifier gmss;
     public static final ASN1ObjectIdentifier gmssWithSha1;
@@ -66,15 +65,15 @@ public interface PQCObjectIdentifiers {
         ASN1ObjectIdentifier aSN1ObjectIdentifier = new ASN1ObjectIdentifier("1.3.6.1.4.1.8301.3.1.3.5.3.2");
         rainbow = aSN1ObjectIdentifier;
         rainbowWithSha1 = aSN1ObjectIdentifier.branch("1");
-        rainbowWithSha224 = aSN1ObjectIdentifier.branch(ExifInterface.GPS_MEASUREMENT_2D);
-        rainbowWithSha256 = aSN1ObjectIdentifier.branch(ExifInterface.GPS_MEASUREMENT_3D);
+        rainbowWithSha224 = aSN1ObjectIdentifier.branch("2");
+        rainbowWithSha256 = aSN1ObjectIdentifier.branch("3");
         rainbowWithSha384 = aSN1ObjectIdentifier.branch("4");
         rainbowWithSha512 = aSN1ObjectIdentifier.branch("5");
         ASN1ObjectIdentifier aSN1ObjectIdentifier2 = new ASN1ObjectIdentifier(GMSSKeyPairGenerator.OID);
         gmss = aSN1ObjectIdentifier2;
         gmssWithSha1 = aSN1ObjectIdentifier2.branch("1");
-        gmssWithSha224 = aSN1ObjectIdentifier2.branch(ExifInterface.GPS_MEASUREMENT_2D);
-        gmssWithSha256 = aSN1ObjectIdentifier2.branch(ExifInterface.GPS_MEASUREMENT_3D);
+        gmssWithSha224 = aSN1ObjectIdentifier2.branch("2");
+        gmssWithSha256 = aSN1ObjectIdentifier2.branch("3");
         gmssWithSha384 = aSN1ObjectIdentifier2.branch("4");
         gmssWithSha512 = aSN1ObjectIdentifier2.branch("5");
         mcEliece = new ASN1ObjectIdentifier("1.3.6.1.4.1.8301.3.1.3.4.1");

@@ -15,7 +15,7 @@ import okhttp3.WebSocket;
 import okhttp3.WebSocketListener;
 import okio.ByteString;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class ReconnectingWebSocket extends WebSocketListener {
     private static final int RECONNECT_DELAY_MS = 2000;
     private static final String TAG = "ReconnectingWebSocket";
@@ -76,7 +76,7 @@ public final class ReconnectingWebSocket extends WebSocketListener {
             throw new IllegalStateException("Can't reconnect closed client");
         }
         if (!this.mSuppressConnectionErrors) {
-            FLog.m1331w(TAG, "Couldn't connect to \"" + this.mUrl + "\", will silently retry");
+            FLog.w(TAG, "Couldn't connect to \"" + this.mUrl + "\", will silently retry");
             this.mSuppressConnectionErrors = true;
         }
         this.mHandler.postDelayed(new Runnable() { // from class: com.facebook.react.packagerconnection.ReconnectingWebSocket.1
@@ -109,11 +109,10 @@ public final class ReconnectingWebSocket extends WebSocketListener {
     }
 
     private void abort(String str, Throwable th) {
-        FLog.m1292e(TAG, "Error occurred, shutting down websocket connection: " + str, th);
+        FLog.e(TAG, "Error occurred, shutting down websocket connection: " + str, th);
         closeWebSocketQuietly();
     }
 
-    @Override // okhttp3.WebSocketListener
     public synchronized void onOpen(WebSocket webSocket, Response response) {
         this.mWebSocket = webSocket;
         this.mSuppressConnectionErrors = false;
@@ -123,7 +122,6 @@ public final class ReconnectingWebSocket extends WebSocketListener {
         }
     }
 
-    @Override // okhttp3.WebSocketListener
     public synchronized void onFailure(WebSocket webSocket, Throwable th, Response response) {
         try {
             if (this.mWebSocket != null) {
@@ -141,7 +139,6 @@ public final class ReconnectingWebSocket extends WebSocketListener {
         }
     }
 
-    @Override // okhttp3.WebSocketListener
     public synchronized void onMessage(WebSocket webSocket, String str) {
         MessageCallback messageCallback = this.mMessageCallback;
         if (messageCallback != null) {
@@ -149,7 +146,6 @@ public final class ReconnectingWebSocket extends WebSocketListener {
         }
     }
 
-    @Override // okhttp3.WebSocketListener
     public synchronized void onMessage(WebSocket webSocket, ByteString byteString) {
         MessageCallback messageCallback = this.mMessageCallback;
         if (messageCallback != null) {
@@ -157,7 +153,6 @@ public final class ReconnectingWebSocket extends WebSocketListener {
         }
     }
 
-    @Override // okhttp3.WebSocketListener
     public synchronized void onClosed(WebSocket webSocket, int i, String str) {
         try {
             this.mWebSocket = null;

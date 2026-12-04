@@ -1,20 +1,18 @@
 package androidx.camera.core.impl.utils;
 
 import androidx.camera.core.Logger;
-import com.contentsquare.android.api.Currencies;
-import com.facebook.imagepipeline.common.RotationOptions;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class CameraOrientationUtil {
     public static int getRelativeImageRotation(int i, int i2, boolean z) {
         int i3;
         if (z) {
-            i3 = ((i2 - i) + Currencies.IDR) % Currencies.IDR;
+            i3 = ((i2 - i) + 360) % 360;
         } else {
-            i3 = (i2 + i) % Currencies.IDR;
+            i3 = (i2 + i) % 360;
         }
         if (Logger.isVerboseEnabled("CameraOrientationUtil")) {
-            Logger.m28d("CameraOrientationUtil", String.format("getRelativeImageRotation: destRotationDegrees=%s, sourceRotationDegrees=%s, isOppositeFacing=%s, result=%s", Integer.valueOf(i), Integer.valueOf(i2), Boolean.valueOf(z), Integer.valueOf(i3)));
+            Logger.d("CameraOrientationUtil", String.format("getRelativeImageRotation: destRotationDegrees=%s, sourceRotationDegrees=%s, isOppositeFacing=%s, result=%s", Integer.valueOf(i), Integer.valueOf(i2), Boolean.valueOf(z), Integer.valueOf(i3)));
         }
         return i3;
     }
@@ -27,7 +25,7 @@ public final class CameraOrientationUtil {
             return 90;
         }
         if (i == 2) {
-            return RotationOptions.ROTATE_180;
+            return 180;
         }
         if (i == 3) {
             return 270;

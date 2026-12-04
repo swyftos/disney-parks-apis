@@ -3,7 +3,7 @@ package com.facebook.datasource;
 import com.facebook.common.internal.Preconditions;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class SimpleDataSource<T> extends AbstractDataSource<T> {
     private SimpleDataSource() {
     }

@@ -1,7 +1,5 @@
 package kotlin.reflect.jvm.internal.impl.load.java.typeEnhancement;
 
-import androidx.test.internal.runner.listener.InstrumentationResultPrinter;
-import ch.qos.logback.core.pattern.parser.Parser;
 import java.util.Map;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
@@ -11,7 +9,7 @@ import kotlin.reflect.jvm.internal.impl.load.kotlin.SignatureBuildingComponents;
 import kotlin.reflect.jvm.internal.impl.resolve.jvm.JvmPrimitiveType;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\npredefinedEnhancementInfo.kt\nKotlin\n*S Kotlin\n*F\n+ 1 predefinedEnhancementInfo.kt\norg/jetbrains/kotlin/load/java/typeEnhancement/PredefinedEnhancementInfoKt\n+ 2 SignatureBuildingComponents.kt\norg/jetbrains/kotlin/load/kotlin/SignatureBuildingComponentsKt\n+ 3 predefinedEnhancementInfo.kt\norg/jetbrains/kotlin/load/java/typeEnhancement/SignatureEnhancementBuilder\n*L\n1#1,315:1\n255#1:317\n13#2:316\n261#3:318\n261#3:319\n261#3:320\n261#3:321\n261#3:322\n261#3:323\n261#3:324\n261#3:325\n261#3:326\n261#3:327\n261#3:328\n261#3:329\n261#3:330\n261#3:331\n261#3:332\n*S KotlinDebug\n*F\n+ 1 predefinedEnhancementInfo.kt\norg/jetbrains/kotlin/load/java/typeEnhancement/PredefinedEnhancementInfoKt\n*L\n67#1:317\n56#1:316\n68#1:318\n73#1:319\n78#1:320\n93#1:321\n117#1:322\n134#1:323\n182#1:324\n202#1:325\n208#1:326\n214#1:327\n221#1:328\n226#1:329\n232#1:330\n238#1:331\n245#1:332\n*E\n"})
 public final class PredefinedEnhancementInfoKt {
     private static final JavaTypeQualifiers NOT_NULLABLE;
@@ -41,9 +39,8 @@ public final class PredefinedEnhancementInfoKt {
                 this.arg$0 = strJavaFunction3;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
-                return PredefinedEnhancementInfoKt.m1858x6fb0e4ea(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
+                return PredefinedEnhancementInfoKt.PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$1$lambda$0(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
             }
         }, 2, null);
         SignatureEnhancementBuilder.ClassEnhancementBuilder.function$default(new SignatureEnhancementBuilder.ClassEnhancementBuilder(signatureEnhancementBuilder, signatureBuildingComponents.javaLang("Iterable")), "spliterator", null, new Function1(signatureBuildingComponents) { // from class: kotlin.reflect.jvm.internal.impl.load.java.typeEnhancement.PredefinedEnhancementInfoKt$$Lambda$1
@@ -53,9 +50,8 @@ public final class PredefinedEnhancementInfoKt {
                 this.arg$0 = signatureBuildingComponents;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
-                return PredefinedEnhancementInfoKt.m1877x5843c72a(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
+                return PredefinedEnhancementInfoKt.PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$3$lambda$2(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
             }
         }, 2, null);
         SignatureEnhancementBuilder.ClassEnhancementBuilder classEnhancementBuilder = new SignatureEnhancementBuilder.ClassEnhancementBuilder(signatureEnhancementBuilder, signatureBuildingComponents.javaUtil("Collection"));
@@ -66,9 +62,8 @@ public final class PredefinedEnhancementInfoKt {
                 this.arg$0 = strJavaFunction;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
-                return PredefinedEnhancementInfoKt.m1891x29698ba8(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
+                return PredefinedEnhancementInfoKt.PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$7$lambda$4(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
             }
         }, 2, null);
         SignatureEnhancementBuilder.ClassEnhancementBuilder.function$default(classEnhancementBuilder, "stream", null, new Function1(strJavaUtil) { // from class: kotlin.reflect.jvm.internal.impl.load.java.typeEnhancement.PredefinedEnhancementInfoKt$$Lambda$3
@@ -78,9 +73,8 @@ public final class PredefinedEnhancementInfoKt {
                 this.arg$0 = strJavaUtil;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
-                return PredefinedEnhancementInfoKt.m1892x29698ba9(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
+                return PredefinedEnhancementInfoKt.PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$7$lambda$5(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
             }
         }, 2, null);
         SignatureEnhancementBuilder.ClassEnhancementBuilder.function$default(classEnhancementBuilder, "parallelStream", null, new Function1(strJavaUtil) { // from class: kotlin.reflect.jvm.internal.impl.load.java.typeEnhancement.PredefinedEnhancementInfoKt$$Lambda$4
@@ -90,9 +84,8 @@ public final class PredefinedEnhancementInfoKt {
                 this.arg$0 = strJavaUtil;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
-                return PredefinedEnhancementInfoKt.m1893x29698baa(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
+                return PredefinedEnhancementInfoKt.PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$7$lambda$6(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
             }
         }, 2, null);
         SignatureEnhancementBuilder.ClassEnhancementBuilder classEnhancementBuilder2 = new SignatureEnhancementBuilder.ClassEnhancementBuilder(signatureEnhancementBuilder, signatureBuildingComponents.javaUtil("List"));
@@ -103,9 +96,8 @@ public final class PredefinedEnhancementInfoKt {
                 this.arg$0 = strJavaFunction6;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
-                return PredefinedEnhancementInfoKt.m1862x3207a819(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
+                return PredefinedEnhancementInfoKt.PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$13$lambda$8(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
             }
         }, 2, null);
         classEnhancementBuilder2.function("addFirst", "2.1", new Function1(strJavaLang) { // from class: kotlin.reflect.jvm.internal.impl.load.java.typeEnhancement.PredefinedEnhancementInfoKt$$Lambda$6
@@ -115,9 +107,8 @@ public final class PredefinedEnhancementInfoKt {
                 this.arg$0 = strJavaLang;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
-                return PredefinedEnhancementInfoKt.m1863x3207a81a(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
+                return PredefinedEnhancementInfoKt.PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$13$lambda$9(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
             }
         });
         classEnhancementBuilder2.function("addLast", "2.1", new Function1(strJavaLang) { // from class: kotlin.reflect.jvm.internal.impl.load.java.typeEnhancement.PredefinedEnhancementInfoKt$$Lambda$7
@@ -127,9 +118,8 @@ public final class PredefinedEnhancementInfoKt {
                 this.arg$0 = strJavaLang;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
-                return PredefinedEnhancementInfoKt.m1859xeed5a5e(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
+                return PredefinedEnhancementInfoKt.PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$13$lambda$10(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
             }
         });
         classEnhancementBuilder2.function("removeFirst", "2.1", new Function1(strJavaLang) { // from class: kotlin.reflect.jvm.internal.impl.load.java.typeEnhancement.PredefinedEnhancementInfoKt$$Lambda$8
@@ -139,9 +129,8 @@ public final class PredefinedEnhancementInfoKt {
                 this.arg$0 = strJavaLang;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
-                return PredefinedEnhancementInfoKt.m1860xeed5a5f(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
+                return PredefinedEnhancementInfoKt.PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$13$lambda$11(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
             }
         });
         classEnhancementBuilder2.function("removeLast", "2.1", new Function1(strJavaLang) { // from class: kotlin.reflect.jvm.internal.impl.load.java.typeEnhancement.PredefinedEnhancementInfoKt$$Lambda$9
@@ -151,9 +140,8 @@ public final class PredefinedEnhancementInfoKt {
                 this.arg$0 = strJavaLang;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
-                return PredefinedEnhancementInfoKt.m1861xeed5a60(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
+                return PredefinedEnhancementInfoKt.PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$13$lambda$12(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
             }
         });
         SignatureEnhancementBuilder.ClassEnhancementBuilder classEnhancementBuilder3 = new SignatureEnhancementBuilder.ClassEnhancementBuilder(signatureEnhancementBuilder, signatureBuildingComponents.javaUtil("LinkedList"));
@@ -164,9 +152,8 @@ public final class PredefinedEnhancementInfoKt {
                 this.arg$0 = strJavaLang;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
-                return PredefinedEnhancementInfoKt.m1864xf764d827(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
+                return PredefinedEnhancementInfoKt.PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$18$lambda$14(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
             }
         });
         classEnhancementBuilder3.function("addLast", "2.1", new Function1(strJavaLang) { // from class: kotlin.reflect.jvm.internal.impl.load.java.typeEnhancement.PredefinedEnhancementInfoKt$$Lambda$11
@@ -176,9 +163,8 @@ public final class PredefinedEnhancementInfoKt {
                 this.arg$0 = strJavaLang;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
-                return PredefinedEnhancementInfoKt.m1865xf764d828(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
+                return PredefinedEnhancementInfoKt.PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$18$lambda$15(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
             }
         });
         classEnhancementBuilder3.function("removeFirst", "2.1", new Function1(strJavaLang) { // from class: kotlin.reflect.jvm.internal.impl.load.java.typeEnhancement.PredefinedEnhancementInfoKt$$Lambda$12
@@ -188,9 +174,8 @@ public final class PredefinedEnhancementInfoKt {
                 this.arg$0 = strJavaLang;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
-                return PredefinedEnhancementInfoKt.m1866xf764d829(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
+                return PredefinedEnhancementInfoKt.PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$18$lambda$16(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
             }
         });
         classEnhancementBuilder3.function("removeLast", "2.1", new Function1(strJavaLang) { // from class: kotlin.reflect.jvm.internal.impl.load.java.typeEnhancement.PredefinedEnhancementInfoKt$$Lambda$13
@@ -200,9 +185,8 @@ public final class PredefinedEnhancementInfoKt {
                 this.arg$0 = strJavaLang;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
-                return PredefinedEnhancementInfoKt.m1867xf764d82a(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
+                return PredefinedEnhancementInfoKt.PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$18$lambda$17(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
             }
         });
         SignatureEnhancementBuilder.ClassEnhancementBuilder classEnhancementBuilder4 = new SignatureEnhancementBuilder.ClassEnhancementBuilder(signatureEnhancementBuilder, signatureBuildingComponents.javaUtil("Map"));
@@ -213,9 +197,8 @@ public final class PredefinedEnhancementInfoKt {
                 this.arg$0 = strJavaFunction5;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
-                return PredefinedEnhancementInfoKt.m1868xff167d8b(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
+                return PredefinedEnhancementInfoKt.PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$28$lambda$19(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
             }
         }, 2, null);
         SignatureEnhancementBuilder.ClassEnhancementBuilder.function$default(classEnhancementBuilder4, "putIfAbsent", null, new Function1(strJavaLang) { // from class: kotlin.reflect.jvm.internal.impl.load.java.typeEnhancement.PredefinedEnhancementInfoKt$$Lambda$15
@@ -225,33 +208,30 @@ public final class PredefinedEnhancementInfoKt {
                 this.arg$0 = strJavaLang;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
-                return PredefinedEnhancementInfoKt.m1869xff167da1(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
+                return PredefinedEnhancementInfoKt.PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$28$lambda$20(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
             }
         }, 2, null);
-        SignatureEnhancementBuilder.ClassEnhancementBuilder.function$default(classEnhancementBuilder4, Parser.REPLACE_CONVERTER_WORD, null, new Function1(strJavaLang) { // from class: kotlin.reflect.jvm.internal.impl.load.java.typeEnhancement.PredefinedEnhancementInfoKt$$Lambda$16
+        SignatureEnhancementBuilder.ClassEnhancementBuilder.function$default(classEnhancementBuilder4, "replace", null, new Function1(strJavaLang) { // from class: kotlin.reflect.jvm.internal.impl.load.java.typeEnhancement.PredefinedEnhancementInfoKt$$Lambda$16
             private final String arg$0;
 
             {
                 this.arg$0 = strJavaLang;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
-                return PredefinedEnhancementInfoKt.m1870xff167da2(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
+                return PredefinedEnhancementInfoKt.PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$28$lambda$21(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
             }
         }, 2, null);
-        SignatureEnhancementBuilder.ClassEnhancementBuilder.function$default(classEnhancementBuilder4, Parser.REPLACE_CONVERTER_WORD, null, new Function1(strJavaLang) { // from class: kotlin.reflect.jvm.internal.impl.load.java.typeEnhancement.PredefinedEnhancementInfoKt$$Lambda$17
+        SignatureEnhancementBuilder.ClassEnhancementBuilder.function$default(classEnhancementBuilder4, "replace", null, new Function1(strJavaLang) { // from class: kotlin.reflect.jvm.internal.impl.load.java.typeEnhancement.PredefinedEnhancementInfoKt$$Lambda$17
             private final String arg$0;
 
             {
                 this.arg$0 = strJavaLang;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
-                return PredefinedEnhancementInfoKt.m1871xff167da3(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
+                return PredefinedEnhancementInfoKt.PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$28$lambda$22(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
             }
         }, 2, null);
         SignatureEnhancementBuilder.ClassEnhancementBuilder.function$default(classEnhancementBuilder4, "replaceAll", null, new Function1(strJavaFunction4) { // from class: kotlin.reflect.jvm.internal.impl.load.java.typeEnhancement.PredefinedEnhancementInfoKt$$Lambda$18
@@ -261,9 +241,8 @@ public final class PredefinedEnhancementInfoKt {
                 this.arg$0 = strJavaFunction4;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
-                return PredefinedEnhancementInfoKt.m1872xff167da4(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
+                return PredefinedEnhancementInfoKt.PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$28$lambda$23(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
             }
         }, 2, null);
         SignatureEnhancementBuilder.ClassEnhancementBuilder.function$default(classEnhancementBuilder4, "compute", null, new Function1(strJavaLang, strJavaFunction4) { // from class: kotlin.reflect.jvm.internal.impl.load.java.typeEnhancement.PredefinedEnhancementInfoKt$$Lambda$19
@@ -275,9 +254,8 @@ public final class PredefinedEnhancementInfoKt {
                 this.arg$1 = strJavaFunction4;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
-                return PredefinedEnhancementInfoKt.m1873xff167da5(this.arg$0, this.arg$1, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
+                return PredefinedEnhancementInfoKt.PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$28$lambda$24(this.arg$0, this.arg$1, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
             }
         }, 2, null);
         SignatureEnhancementBuilder.ClassEnhancementBuilder.function$default(classEnhancementBuilder4, "computeIfAbsent", null, new Function1(strJavaLang, strJavaFunction2) { // from class: kotlin.reflect.jvm.internal.impl.load.java.typeEnhancement.PredefinedEnhancementInfoKt$$Lambda$20
@@ -289,9 +267,8 @@ public final class PredefinedEnhancementInfoKt {
                 this.arg$1 = strJavaFunction2;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
-                return PredefinedEnhancementInfoKt.m1874xff167da6(this.arg$0, this.arg$1, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
+                return PredefinedEnhancementInfoKt.PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$28$lambda$25(this.arg$0, this.arg$1, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
             }
         }, 2, null);
         SignatureEnhancementBuilder.ClassEnhancementBuilder.function$default(classEnhancementBuilder4, "computeIfPresent", null, new Function1(strJavaLang, strJavaFunction4) { // from class: kotlin.reflect.jvm.internal.impl.load.java.typeEnhancement.PredefinedEnhancementInfoKt$$Lambda$21
@@ -303,9 +280,8 @@ public final class PredefinedEnhancementInfoKt {
                 this.arg$1 = strJavaFunction4;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
-                return PredefinedEnhancementInfoKt.m1875xff167da7(this.arg$0, this.arg$1, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
+                return PredefinedEnhancementInfoKt.PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$28$lambda$26(this.arg$0, this.arg$1, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
             }
         }, 2, null);
         SignatureEnhancementBuilder.ClassEnhancementBuilder.function$default(classEnhancementBuilder4, "merge", null, new Function1(strJavaLang, strJavaFunction4) { // from class: kotlin.reflect.jvm.internal.impl.load.java.typeEnhancement.PredefinedEnhancementInfoKt$$Lambda$22
@@ -317,9 +293,8 @@ public final class PredefinedEnhancementInfoKt {
                 this.arg$1 = strJavaFunction4;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
-                return PredefinedEnhancementInfoKt.m1876xff167da8(this.arg$0, this.arg$1, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
+                return PredefinedEnhancementInfoKt.PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$28$lambda$27(this.arg$0, this.arg$1, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
             }
         }, 2, null);
         SignatureEnhancementBuilder.ClassEnhancementBuilder classEnhancementBuilder5 = new SignatureEnhancementBuilder.ClassEnhancementBuilder(signatureEnhancementBuilder, strJavaUtil2);
@@ -330,9 +305,8 @@ public final class PredefinedEnhancementInfoKt {
                 this.arg$0 = strJavaUtil2;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
-                return PredefinedEnhancementInfoKt.m1878xb3355805(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
+                return PredefinedEnhancementInfoKt.PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$34$lambda$29(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
             }
         }, 2, null);
         SignatureEnhancementBuilder.ClassEnhancementBuilder.function$default(classEnhancementBuilder5, "of", null, new Function1(strJavaLang, strJavaUtil2) { // from class: kotlin.reflect.jvm.internal.impl.load.java.typeEnhancement.PredefinedEnhancementInfoKt$$Lambda$24
@@ -344,9 +318,8 @@ public final class PredefinedEnhancementInfoKt {
                 this.arg$1 = strJavaUtil2;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
-                return PredefinedEnhancementInfoKt.m1879xb335581b(this.arg$0, this.arg$1, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
+                return PredefinedEnhancementInfoKt.PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$34$lambda$30(this.arg$0, this.arg$1, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
             }
         }, 2, null);
         SignatureEnhancementBuilder.ClassEnhancementBuilder.function$default(classEnhancementBuilder5, "ofNullable", null, new Function1(strJavaLang, strJavaUtil2) { // from class: kotlin.reflect.jvm.internal.impl.load.java.typeEnhancement.PredefinedEnhancementInfoKt$$Lambda$25
@@ -358,9 +331,8 @@ public final class PredefinedEnhancementInfoKt {
                 this.arg$1 = strJavaUtil2;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
-                return PredefinedEnhancementInfoKt.m1880xb335581c(this.arg$0, this.arg$1, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
+                return PredefinedEnhancementInfoKt.PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$34$lambda$31(this.arg$0, this.arg$1, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
             }
         }, 2, null);
         SignatureEnhancementBuilder.ClassEnhancementBuilder.function$default(classEnhancementBuilder5, "get", null, new Function1(strJavaLang) { // from class: kotlin.reflect.jvm.internal.impl.load.java.typeEnhancement.PredefinedEnhancementInfoKt$$Lambda$26
@@ -370,9 +342,8 @@ public final class PredefinedEnhancementInfoKt {
                 this.arg$0 = strJavaLang;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
-                return PredefinedEnhancementInfoKt.m1881xb335581d(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
+                return PredefinedEnhancementInfoKt.PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$34$lambda$32(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
             }
         }, 2, null);
         SignatureEnhancementBuilder.ClassEnhancementBuilder.function$default(classEnhancementBuilder5, "ifPresent", null, new Function1(strJavaFunction3) { // from class: kotlin.reflect.jvm.internal.impl.load.java.typeEnhancement.PredefinedEnhancementInfoKt$$Lambda$27
@@ -382,9 +353,8 @@ public final class PredefinedEnhancementInfoKt {
                 this.arg$0 = strJavaFunction3;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
-                return PredefinedEnhancementInfoKt.m1882xb335581e(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
+                return PredefinedEnhancementInfoKt.PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$34$lambda$33(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
             }
         }, 2, null);
         SignatureEnhancementBuilder.ClassEnhancementBuilder.function$default(new SignatureEnhancementBuilder.ClassEnhancementBuilder(signatureEnhancementBuilder, signatureBuildingComponents.javaLang("ref/Reference")), "get", null, new Function1(strJavaLang) { // from class: kotlin.reflect.jvm.internal.impl.load.java.typeEnhancement.PredefinedEnhancementInfoKt$$Lambda$28
@@ -394,33 +364,30 @@ public final class PredefinedEnhancementInfoKt {
                 this.arg$0 = strJavaLang;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
-                return PredefinedEnhancementInfoKt.m1883xdcfebda2(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
+                return PredefinedEnhancementInfoKt.PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$36$lambda$35(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
             }
         }, 2, null);
-        SignatureEnhancementBuilder.ClassEnhancementBuilder.function$default(new SignatureEnhancementBuilder.ClassEnhancementBuilder(signatureEnhancementBuilder, strJavaFunction), InstrumentationResultPrinter.REPORT_KEY_NAME_TEST, null, new Function1(strJavaLang) { // from class: kotlin.reflect.jvm.internal.impl.load.java.typeEnhancement.PredefinedEnhancementInfoKt$$Lambda$29
+        SignatureEnhancementBuilder.ClassEnhancementBuilder.function$default(new SignatureEnhancementBuilder.ClassEnhancementBuilder(signatureEnhancementBuilder, strJavaFunction), "test", null, new Function1(strJavaLang) { // from class: kotlin.reflect.jvm.internal.impl.load.java.typeEnhancement.PredefinedEnhancementInfoKt$$Lambda$29
             private final String arg$0;
 
             {
                 this.arg$0 = strJavaLang;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
-                return PredefinedEnhancementInfoKt.m1884x6c82326(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
+                return PredefinedEnhancementInfoKt.PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$38$lambda$37(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
             }
         }, 2, null);
-        SignatureEnhancementBuilder.ClassEnhancementBuilder.function$default(new SignatureEnhancementBuilder.ClassEnhancementBuilder(signatureEnhancementBuilder, signatureBuildingComponents.javaFunction("BiPredicate")), InstrumentationResultPrinter.REPORT_KEY_NAME_TEST, null, new Function1(strJavaLang) { // from class: kotlin.reflect.jvm.internal.impl.load.java.typeEnhancement.PredefinedEnhancementInfoKt$$Lambda$30
+        SignatureEnhancementBuilder.ClassEnhancementBuilder.function$default(new SignatureEnhancementBuilder.ClassEnhancementBuilder(signatureEnhancementBuilder, signatureBuildingComponents.javaFunction("BiPredicate")), "test", null, new Function1(strJavaLang) { // from class: kotlin.reflect.jvm.internal.impl.load.java.typeEnhancement.PredefinedEnhancementInfoKt$$Lambda$30
             private final String arg$0;
 
             {
                 this.arg$0 = strJavaLang;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
-                return PredefinedEnhancementInfoKt.m1885x6754327f(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
+                return PredefinedEnhancementInfoKt.PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$40$lambda$39(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
             }
         }, 2, null);
         SignatureEnhancementBuilder.ClassEnhancementBuilder.function$default(new SignatureEnhancementBuilder.ClassEnhancementBuilder(signatureEnhancementBuilder, strJavaFunction3), "accept", null, new Function1(strJavaLang) { // from class: kotlin.reflect.jvm.internal.impl.load.java.typeEnhancement.PredefinedEnhancementInfoKt$$Lambda$31
@@ -430,9 +397,8 @@ public final class PredefinedEnhancementInfoKt {
                 this.arg$0 = strJavaLang;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
-                return PredefinedEnhancementInfoKt.m1886x911d9818(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
+                return PredefinedEnhancementInfoKt.PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$42$lambda$41(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
             }
         }, 2, null);
         SignatureEnhancementBuilder.ClassEnhancementBuilder.function$default(new SignatureEnhancementBuilder.ClassEnhancementBuilder(signatureEnhancementBuilder, strJavaFunction5), "accept", null, new Function1(strJavaLang) { // from class: kotlin.reflect.jvm.internal.impl.load.java.typeEnhancement.PredefinedEnhancementInfoKt$$Lambda$32
@@ -442,9 +408,8 @@ public final class PredefinedEnhancementInfoKt {
                 this.arg$0 = strJavaLang;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
-                return PredefinedEnhancementInfoKt.m1887xbae6fd9c(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
+                return PredefinedEnhancementInfoKt.PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$44$lambda$43(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
             }
         }, 2, null);
         SignatureEnhancementBuilder.ClassEnhancementBuilder.function$default(new SignatureEnhancementBuilder.ClassEnhancementBuilder(signatureEnhancementBuilder, strJavaFunction2), "apply", null, new Function1(strJavaLang) { // from class: kotlin.reflect.jvm.internal.impl.load.java.typeEnhancement.PredefinedEnhancementInfoKt$$Lambda$33
@@ -454,9 +419,8 @@ public final class PredefinedEnhancementInfoKt {
                 this.arg$0 = strJavaLang;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
-                return PredefinedEnhancementInfoKt.m1888xe4b06320(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
+                return PredefinedEnhancementInfoKt.PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$46$lambda$45(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
             }
         }, 2, null);
         SignatureEnhancementBuilder.ClassEnhancementBuilder.function$default(new SignatureEnhancementBuilder.ClassEnhancementBuilder(signatureEnhancementBuilder, strJavaFunction4), "apply", null, new Function1(strJavaLang) { // from class: kotlin.reflect.jvm.internal.impl.load.java.typeEnhancement.PredefinedEnhancementInfoKt$$Lambda$34
@@ -466,9 +430,8 @@ public final class PredefinedEnhancementInfoKt {
                 this.arg$0 = strJavaLang;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
-                return PredefinedEnhancementInfoKt.m1889xe79c8a4(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
+                return PredefinedEnhancementInfoKt.PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$48$lambda$47(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
             }
         }, 2, null);
         SignatureEnhancementBuilder.ClassEnhancementBuilder.function$default(new SignatureEnhancementBuilder.ClassEnhancementBuilder(signatureEnhancementBuilder, signatureBuildingComponents.javaFunction("Supplier")), "get", null, new Function1(strJavaLang) { // from class: kotlin.reflect.jvm.internal.impl.load.java.typeEnhancement.PredefinedEnhancementInfoKt$$Lambda$35
@@ -478,9 +441,8 @@ public final class PredefinedEnhancementInfoKt {
                 this.arg$0 = strJavaLang;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
-                return PredefinedEnhancementInfoKt.m1890x6f05d7fd(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
+                return PredefinedEnhancementInfoKt.PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$50$lambda$49(this.arg$0, (SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder) obj);
             }
         }, 2, null);
         PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE = signatureEnhancementBuilder.build();
@@ -492,342 +454,306 @@ public final class PredefinedEnhancementInfoKt {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX INFO: renamed from: PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$1$lambda$0 */
-    public static final Unit m1858x6fb0e4ea(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder function) {
-        Intrinsics.checkNotNullParameter(function, "$this$function");
+    public static final Unit PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$1$lambda$0(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder functionEnhancementBuilder) {
+        Intrinsics.checkNotNullParameter(functionEnhancementBuilder, "$this$function");
         JavaTypeQualifiers javaTypeQualifiers = NOT_PLATFORM;
-        function.parameter(str, javaTypeQualifiers, javaTypeQualifiers);
+        functionEnhancementBuilder.parameter(str, javaTypeQualifiers, javaTypeQualifiers);
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX INFO: renamed from: PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$3$lambda$2 */
-    public static final Unit m1877x5843c72a(SignatureBuildingComponents signatureBuildingComponents, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder function) {
-        Intrinsics.checkNotNullParameter(function, "$this$function");
+    public static final Unit PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$3$lambda$2(SignatureBuildingComponents signatureBuildingComponents, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder functionEnhancementBuilder) {
+        Intrinsics.checkNotNullParameter(functionEnhancementBuilder, "$this$function");
         String strJavaUtil = signatureBuildingComponents.javaUtil("Spliterator");
         JavaTypeQualifiers javaTypeQualifiers = NOT_PLATFORM;
-        function.returns(strJavaUtil, javaTypeQualifiers, javaTypeQualifiers);
+        functionEnhancementBuilder.returns(strJavaUtil, javaTypeQualifiers, javaTypeQualifiers);
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX INFO: renamed from: PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$7$lambda$4 */
-    public static final Unit m1891x29698ba8(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder function) {
-        Intrinsics.checkNotNullParameter(function, "$this$function");
+    public static final Unit PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$7$lambda$4(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder functionEnhancementBuilder) {
+        Intrinsics.checkNotNullParameter(functionEnhancementBuilder, "$this$function");
         JavaTypeQualifiers javaTypeQualifiers = NOT_PLATFORM;
-        function.parameter(str, javaTypeQualifiers, javaTypeQualifiers);
-        function.returns(JvmPrimitiveType.BOOLEAN);
+        functionEnhancementBuilder.parameter(str, javaTypeQualifiers, javaTypeQualifiers);
+        functionEnhancementBuilder.returns(JvmPrimitiveType.BOOLEAN);
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX INFO: renamed from: PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$7$lambda$5 */
-    public static final Unit m1892x29698ba9(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder function) {
-        Intrinsics.checkNotNullParameter(function, "$this$function");
+    public static final Unit PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$7$lambda$5(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder functionEnhancementBuilder) {
+        Intrinsics.checkNotNullParameter(functionEnhancementBuilder, "$this$function");
         JavaTypeQualifiers javaTypeQualifiers = NOT_PLATFORM;
-        function.returns(str, javaTypeQualifiers, javaTypeQualifiers);
+        functionEnhancementBuilder.returns(str, javaTypeQualifiers, javaTypeQualifiers);
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX INFO: renamed from: PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$7$lambda$6 */
-    public static final Unit m1893x29698baa(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder function) {
-        Intrinsics.checkNotNullParameter(function, "$this$function");
+    public static final Unit PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$7$lambda$6(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder functionEnhancementBuilder) {
+        Intrinsics.checkNotNullParameter(functionEnhancementBuilder, "$this$function");
         JavaTypeQualifiers javaTypeQualifiers = NOT_PLATFORM;
-        function.returns(str, javaTypeQualifiers, javaTypeQualifiers);
+        functionEnhancementBuilder.returns(str, javaTypeQualifiers, javaTypeQualifiers);
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX INFO: renamed from: PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$13$lambda$8 */
-    public static final Unit m1862x3207a819(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder function) {
-        Intrinsics.checkNotNullParameter(function, "$this$function");
+    public static final Unit PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$13$lambda$8(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder functionEnhancementBuilder) {
+        Intrinsics.checkNotNullParameter(functionEnhancementBuilder, "$this$function");
         JavaTypeQualifiers javaTypeQualifiers = NOT_PLATFORM;
-        function.parameter(str, javaTypeQualifiers, javaTypeQualifiers);
+        functionEnhancementBuilder.parameter(str, javaTypeQualifiers, javaTypeQualifiers);
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX INFO: renamed from: PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$13$lambda$9 */
-    public static final Unit m1863x3207a81a(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder function) {
-        Intrinsics.checkNotNullParameter(function, "$this$function");
-        function.parameter(str, NOT_PLATFORM);
+    public static final Unit PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$13$lambda$9(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder functionEnhancementBuilder) {
+        Intrinsics.checkNotNullParameter(functionEnhancementBuilder, "$this$function");
+        functionEnhancementBuilder.parameter(str, NOT_PLATFORM);
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX INFO: renamed from: PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$13$lambda$10 */
-    public static final Unit m1859xeed5a5e(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder function) {
-        Intrinsics.checkNotNullParameter(function, "$this$function");
-        function.parameter(str, NOT_PLATFORM);
+    public static final Unit PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$13$lambda$10(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder functionEnhancementBuilder) {
+        Intrinsics.checkNotNullParameter(functionEnhancementBuilder, "$this$function");
+        functionEnhancementBuilder.parameter(str, NOT_PLATFORM);
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX INFO: renamed from: PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$13$lambda$11 */
-    public static final Unit m1860xeed5a5f(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder function) {
-        Intrinsics.checkNotNullParameter(function, "$this$function");
-        function.returns(str, NOT_PLATFORM);
+    public static final Unit PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$13$lambda$11(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder functionEnhancementBuilder) {
+        Intrinsics.checkNotNullParameter(functionEnhancementBuilder, "$this$function");
+        functionEnhancementBuilder.returns(str, NOT_PLATFORM);
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX INFO: renamed from: PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$13$lambda$12 */
-    public static final Unit m1861xeed5a60(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder function) {
-        Intrinsics.checkNotNullParameter(function, "$this$function");
-        function.returns(str, NOT_PLATFORM);
+    public static final Unit PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$13$lambda$12(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder functionEnhancementBuilder) {
+        Intrinsics.checkNotNullParameter(functionEnhancementBuilder, "$this$function");
+        functionEnhancementBuilder.returns(str, NOT_PLATFORM);
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX INFO: renamed from: PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$18$lambda$14 */
-    public static final Unit m1864xf764d827(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder function) {
-        Intrinsics.checkNotNullParameter(function, "$this$function");
-        function.parameter(str, NOT_PLATFORM);
+    public static final Unit PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$18$lambda$14(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder functionEnhancementBuilder) {
+        Intrinsics.checkNotNullParameter(functionEnhancementBuilder, "$this$function");
+        functionEnhancementBuilder.parameter(str, NOT_PLATFORM);
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX INFO: renamed from: PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$18$lambda$15 */
-    public static final Unit m1865xf764d828(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder function) {
-        Intrinsics.checkNotNullParameter(function, "$this$function");
-        function.parameter(str, NOT_PLATFORM);
+    public static final Unit PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$18$lambda$15(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder functionEnhancementBuilder) {
+        Intrinsics.checkNotNullParameter(functionEnhancementBuilder, "$this$function");
+        functionEnhancementBuilder.parameter(str, NOT_PLATFORM);
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX INFO: renamed from: PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$18$lambda$16 */
-    public static final Unit m1866xf764d829(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder function) {
-        Intrinsics.checkNotNullParameter(function, "$this$function");
-        function.returns(str, NOT_PLATFORM);
+    public static final Unit PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$18$lambda$16(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder functionEnhancementBuilder) {
+        Intrinsics.checkNotNullParameter(functionEnhancementBuilder, "$this$function");
+        functionEnhancementBuilder.returns(str, NOT_PLATFORM);
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX INFO: renamed from: PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$18$lambda$17 */
-    public static final Unit m1867xf764d82a(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder function) {
-        Intrinsics.checkNotNullParameter(function, "$this$function");
-        function.returns(str, NOT_PLATFORM);
+    public static final Unit PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$18$lambda$17(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder functionEnhancementBuilder) {
+        Intrinsics.checkNotNullParameter(functionEnhancementBuilder, "$this$function");
+        functionEnhancementBuilder.returns(str, NOT_PLATFORM);
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX INFO: renamed from: PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$28$lambda$19 */
-    public static final Unit m1868xff167d8b(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder function) {
-        Intrinsics.checkNotNullParameter(function, "$this$function");
+    public static final Unit PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$28$lambda$19(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder functionEnhancementBuilder) {
+        Intrinsics.checkNotNullParameter(functionEnhancementBuilder, "$this$function");
         JavaTypeQualifiers javaTypeQualifiers = NOT_PLATFORM;
-        function.parameter(str, javaTypeQualifiers, javaTypeQualifiers, javaTypeQualifiers);
+        functionEnhancementBuilder.parameter(str, javaTypeQualifiers, javaTypeQualifiers, javaTypeQualifiers);
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX INFO: renamed from: PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$28$lambda$20 */
-    public static final Unit m1869xff167da1(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder function) {
-        Intrinsics.checkNotNullParameter(function, "$this$function");
+    public static final Unit PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$28$lambda$20(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder functionEnhancementBuilder) {
+        Intrinsics.checkNotNullParameter(functionEnhancementBuilder, "$this$function");
         JavaTypeQualifiers javaTypeQualifiers = NOT_PLATFORM;
-        function.parameter(str, javaTypeQualifiers);
-        function.parameter(str, javaTypeQualifiers);
-        function.returns(str, NULLABLE);
+        functionEnhancementBuilder.parameter(str, javaTypeQualifiers);
+        functionEnhancementBuilder.parameter(str, javaTypeQualifiers);
+        functionEnhancementBuilder.returns(str, NULLABLE);
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX INFO: renamed from: PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$28$lambda$21 */
-    public static final Unit m1870xff167da2(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder function) {
-        Intrinsics.checkNotNullParameter(function, "$this$function");
+    public static final Unit PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$28$lambda$21(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder functionEnhancementBuilder) {
+        Intrinsics.checkNotNullParameter(functionEnhancementBuilder, "$this$function");
         JavaTypeQualifiers javaTypeQualifiers = NOT_PLATFORM;
-        function.parameter(str, javaTypeQualifiers);
-        function.parameter(str, javaTypeQualifiers);
-        function.returns(str, NULLABLE);
+        functionEnhancementBuilder.parameter(str, javaTypeQualifiers);
+        functionEnhancementBuilder.parameter(str, javaTypeQualifiers);
+        functionEnhancementBuilder.returns(str, NULLABLE);
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX INFO: renamed from: PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$28$lambda$22 */
-    public static final Unit m1871xff167da3(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder function) {
-        Intrinsics.checkNotNullParameter(function, "$this$function");
+    public static final Unit PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$28$lambda$22(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder functionEnhancementBuilder) {
+        Intrinsics.checkNotNullParameter(functionEnhancementBuilder, "$this$function");
         JavaTypeQualifiers javaTypeQualifiers = NOT_PLATFORM;
-        function.parameter(str, javaTypeQualifiers);
-        function.parameter(str, javaTypeQualifiers);
-        function.parameter(str, javaTypeQualifiers);
-        function.returns(JvmPrimitiveType.BOOLEAN);
+        functionEnhancementBuilder.parameter(str, javaTypeQualifiers);
+        functionEnhancementBuilder.parameter(str, javaTypeQualifiers);
+        functionEnhancementBuilder.parameter(str, javaTypeQualifiers);
+        functionEnhancementBuilder.returns(JvmPrimitiveType.BOOLEAN);
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX INFO: renamed from: PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$28$lambda$23 */
-    public static final Unit m1872xff167da4(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder function) {
-        Intrinsics.checkNotNullParameter(function, "$this$function");
+    public static final Unit PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$28$lambda$23(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder functionEnhancementBuilder) {
+        Intrinsics.checkNotNullParameter(functionEnhancementBuilder, "$this$function");
         JavaTypeQualifiers javaTypeQualifiers = NOT_PLATFORM;
-        function.parameter(str, javaTypeQualifiers, javaTypeQualifiers, javaTypeQualifiers, javaTypeQualifiers);
+        functionEnhancementBuilder.parameter(str, javaTypeQualifiers, javaTypeQualifiers, javaTypeQualifiers, javaTypeQualifiers);
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX INFO: renamed from: PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$28$lambda$24 */
-    public static final Unit m1873xff167da5(String str, String str2, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder function) {
-        Intrinsics.checkNotNullParameter(function, "$this$function");
+    public static final Unit PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$28$lambda$24(String str, String str2, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder functionEnhancementBuilder) {
+        Intrinsics.checkNotNullParameter(functionEnhancementBuilder, "$this$function");
         JavaTypeQualifiers javaTypeQualifiers = NOT_PLATFORM;
-        function.parameter(str, javaTypeQualifiers);
+        functionEnhancementBuilder.parameter(str, javaTypeQualifiers);
         JavaTypeQualifiers javaTypeQualifiers2 = NULLABLE;
-        function.parameter(str2, javaTypeQualifiers, javaTypeQualifiers, javaTypeQualifiers2, javaTypeQualifiers2);
-        function.returns(str, javaTypeQualifiers2);
+        functionEnhancementBuilder.parameter(str2, javaTypeQualifiers, javaTypeQualifiers, javaTypeQualifiers2, javaTypeQualifiers2);
+        functionEnhancementBuilder.returns(str, javaTypeQualifiers2);
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX INFO: renamed from: PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$28$lambda$25 */
-    public static final Unit m1874xff167da6(String str, String str2, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder function) {
-        Intrinsics.checkNotNullParameter(function, "$this$function");
+    public static final Unit PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$28$lambda$25(String str, String str2, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder functionEnhancementBuilder) {
+        Intrinsics.checkNotNullParameter(functionEnhancementBuilder, "$this$function");
         JavaTypeQualifiers javaTypeQualifiers = NOT_PLATFORM;
-        function.parameter(str, javaTypeQualifiers);
-        function.parameter(str2, javaTypeQualifiers, javaTypeQualifiers, javaTypeQualifiers);
-        function.returns(str, javaTypeQualifiers);
+        functionEnhancementBuilder.parameter(str, javaTypeQualifiers);
+        functionEnhancementBuilder.parameter(str2, javaTypeQualifiers, javaTypeQualifiers, javaTypeQualifiers);
+        functionEnhancementBuilder.returns(str, javaTypeQualifiers);
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX INFO: renamed from: PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$28$lambda$26 */
-    public static final Unit m1875xff167da7(String str, String str2, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder function) {
-        Intrinsics.checkNotNullParameter(function, "$this$function");
+    public static final Unit PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$28$lambda$26(String str, String str2, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder functionEnhancementBuilder) {
+        Intrinsics.checkNotNullParameter(functionEnhancementBuilder, "$this$function");
         JavaTypeQualifiers javaTypeQualifiers = NOT_PLATFORM;
-        function.parameter(str, javaTypeQualifiers);
+        functionEnhancementBuilder.parameter(str, javaTypeQualifiers);
         JavaTypeQualifiers javaTypeQualifiers2 = NOT_NULLABLE;
         JavaTypeQualifiers javaTypeQualifiers3 = NULLABLE;
-        function.parameter(str2, javaTypeQualifiers, javaTypeQualifiers, javaTypeQualifiers2, javaTypeQualifiers3);
-        function.returns(str, javaTypeQualifiers3);
+        functionEnhancementBuilder.parameter(str2, javaTypeQualifiers, javaTypeQualifiers, javaTypeQualifiers2, javaTypeQualifiers3);
+        functionEnhancementBuilder.returns(str, javaTypeQualifiers3);
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX INFO: renamed from: PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$28$lambda$27 */
-    public static final Unit m1876xff167da8(String str, String str2, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder function) {
-        Intrinsics.checkNotNullParameter(function, "$this$function");
+    public static final Unit PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$28$lambda$27(String str, String str2, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder functionEnhancementBuilder) {
+        Intrinsics.checkNotNullParameter(functionEnhancementBuilder, "$this$function");
         JavaTypeQualifiers javaTypeQualifiers = NOT_PLATFORM;
-        function.parameter(str, javaTypeQualifiers);
+        functionEnhancementBuilder.parameter(str, javaTypeQualifiers);
         JavaTypeQualifiers javaTypeQualifiers2 = NOT_NULLABLE;
-        function.parameter(str, javaTypeQualifiers2);
+        functionEnhancementBuilder.parameter(str, javaTypeQualifiers2);
         JavaTypeQualifiers javaTypeQualifiers3 = NULLABLE;
-        function.parameter(str2, javaTypeQualifiers, javaTypeQualifiers2, javaTypeQualifiers2, javaTypeQualifiers3);
-        function.returns(str, javaTypeQualifiers3);
+        functionEnhancementBuilder.parameter(str2, javaTypeQualifiers, javaTypeQualifiers2, javaTypeQualifiers2, javaTypeQualifiers3);
+        functionEnhancementBuilder.returns(str, javaTypeQualifiers3);
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX INFO: renamed from: PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$34$lambda$29 */
-    public static final Unit m1878xb3355805(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder function) {
-        Intrinsics.checkNotNullParameter(function, "$this$function");
-        function.returns(str, NOT_PLATFORM, NOT_NULLABLE);
+    public static final Unit PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$34$lambda$29(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder functionEnhancementBuilder) {
+        Intrinsics.checkNotNullParameter(functionEnhancementBuilder, "$this$function");
+        functionEnhancementBuilder.returns(str, NOT_PLATFORM, NOT_NULLABLE);
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX INFO: renamed from: PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$34$lambda$30 */
-    public static final Unit m1879xb335581b(String str, String str2, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder function) {
-        Intrinsics.checkNotNullParameter(function, "$this$function");
+    public static final Unit PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$34$lambda$30(String str, String str2, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder functionEnhancementBuilder) {
+        Intrinsics.checkNotNullParameter(functionEnhancementBuilder, "$this$function");
         JavaTypeQualifiers javaTypeQualifiers = NOT_NULLABLE;
-        function.parameter(str, javaTypeQualifiers);
-        function.returns(str2, NOT_PLATFORM, javaTypeQualifiers);
+        functionEnhancementBuilder.parameter(str, javaTypeQualifiers);
+        functionEnhancementBuilder.returns(str2, NOT_PLATFORM, javaTypeQualifiers);
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX INFO: renamed from: PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$34$lambda$31 */
-    public static final Unit m1880xb335581c(String str, String str2, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder function) {
-        Intrinsics.checkNotNullParameter(function, "$this$function");
-        function.parameter(str, NULLABLE);
-        function.returns(str2, NOT_PLATFORM, NOT_NULLABLE);
+    public static final Unit PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$34$lambda$31(String str, String str2, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder functionEnhancementBuilder) {
+        Intrinsics.checkNotNullParameter(functionEnhancementBuilder, "$this$function");
+        functionEnhancementBuilder.parameter(str, NULLABLE);
+        functionEnhancementBuilder.returns(str2, NOT_PLATFORM, NOT_NULLABLE);
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX INFO: renamed from: PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$34$lambda$32 */
-    public static final Unit m1881xb335581d(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder function) {
-        Intrinsics.checkNotNullParameter(function, "$this$function");
-        function.returns(str, NOT_NULLABLE);
+    public static final Unit PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$34$lambda$32(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder functionEnhancementBuilder) {
+        Intrinsics.checkNotNullParameter(functionEnhancementBuilder, "$this$function");
+        functionEnhancementBuilder.returns(str, NOT_NULLABLE);
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX INFO: renamed from: PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$34$lambda$33 */
-    public static final Unit m1882xb335581e(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder function) {
-        Intrinsics.checkNotNullParameter(function, "$this$function");
-        function.parameter(str, NOT_PLATFORM, NOT_NULLABLE);
+    public static final Unit PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$34$lambda$33(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder functionEnhancementBuilder) {
+        Intrinsics.checkNotNullParameter(functionEnhancementBuilder, "$this$function");
+        functionEnhancementBuilder.parameter(str, NOT_PLATFORM, NOT_NULLABLE);
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX INFO: renamed from: PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$36$lambda$35 */
-    public static final Unit m1883xdcfebda2(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder function) {
-        Intrinsics.checkNotNullParameter(function, "$this$function");
-        function.returns(str, NULLABLE);
+    public static final Unit PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$36$lambda$35(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder functionEnhancementBuilder) {
+        Intrinsics.checkNotNullParameter(functionEnhancementBuilder, "$this$function");
+        functionEnhancementBuilder.returns(str, NULLABLE);
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX INFO: renamed from: PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$38$lambda$37 */
-    public static final Unit m1884x6c82326(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder function) {
-        Intrinsics.checkNotNullParameter(function, "$this$function");
-        function.parameter(str, NOT_PLATFORM);
-        function.returns(JvmPrimitiveType.BOOLEAN);
+    public static final Unit PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$38$lambda$37(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder functionEnhancementBuilder) {
+        Intrinsics.checkNotNullParameter(functionEnhancementBuilder, "$this$function");
+        functionEnhancementBuilder.parameter(str, NOT_PLATFORM);
+        functionEnhancementBuilder.returns(JvmPrimitiveType.BOOLEAN);
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX INFO: renamed from: PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$40$lambda$39 */
-    public static final Unit m1885x6754327f(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder function) {
-        Intrinsics.checkNotNullParameter(function, "$this$function");
+    public static final Unit PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$40$lambda$39(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder functionEnhancementBuilder) {
+        Intrinsics.checkNotNullParameter(functionEnhancementBuilder, "$this$function");
         JavaTypeQualifiers javaTypeQualifiers = NOT_PLATFORM;
-        function.parameter(str, javaTypeQualifiers);
-        function.parameter(str, javaTypeQualifiers);
-        function.returns(JvmPrimitiveType.BOOLEAN);
+        functionEnhancementBuilder.parameter(str, javaTypeQualifiers);
+        functionEnhancementBuilder.parameter(str, javaTypeQualifiers);
+        functionEnhancementBuilder.returns(JvmPrimitiveType.BOOLEAN);
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX INFO: renamed from: PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$42$lambda$41 */
-    public static final Unit m1886x911d9818(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder function) {
-        Intrinsics.checkNotNullParameter(function, "$this$function");
-        function.parameter(str, NOT_PLATFORM);
+    public static final Unit PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$42$lambda$41(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder functionEnhancementBuilder) {
+        Intrinsics.checkNotNullParameter(functionEnhancementBuilder, "$this$function");
+        functionEnhancementBuilder.parameter(str, NOT_PLATFORM);
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX INFO: renamed from: PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$44$lambda$43 */
-    public static final Unit m1887xbae6fd9c(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder function) {
-        Intrinsics.checkNotNullParameter(function, "$this$function");
+    public static final Unit PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$44$lambda$43(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder functionEnhancementBuilder) {
+        Intrinsics.checkNotNullParameter(functionEnhancementBuilder, "$this$function");
         JavaTypeQualifiers javaTypeQualifiers = NOT_PLATFORM;
-        function.parameter(str, javaTypeQualifiers);
-        function.parameter(str, javaTypeQualifiers);
+        functionEnhancementBuilder.parameter(str, javaTypeQualifiers);
+        functionEnhancementBuilder.parameter(str, javaTypeQualifiers);
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX INFO: renamed from: PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$46$lambda$45 */
-    public static final Unit m1888xe4b06320(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder function) {
-        Intrinsics.checkNotNullParameter(function, "$this$function");
+    public static final Unit PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$46$lambda$45(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder functionEnhancementBuilder) {
+        Intrinsics.checkNotNullParameter(functionEnhancementBuilder, "$this$function");
         JavaTypeQualifiers javaTypeQualifiers = NOT_PLATFORM;
-        function.parameter(str, javaTypeQualifiers);
-        function.returns(str, javaTypeQualifiers);
+        functionEnhancementBuilder.parameter(str, javaTypeQualifiers);
+        functionEnhancementBuilder.returns(str, javaTypeQualifiers);
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX INFO: renamed from: PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$48$lambda$47 */
-    public static final Unit m1889xe79c8a4(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder function) {
-        Intrinsics.checkNotNullParameter(function, "$this$function");
+    public static final Unit PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$48$lambda$47(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder functionEnhancementBuilder) {
+        Intrinsics.checkNotNullParameter(functionEnhancementBuilder, "$this$function");
         JavaTypeQualifiers javaTypeQualifiers = NOT_PLATFORM;
-        function.parameter(str, javaTypeQualifiers);
-        function.parameter(str, javaTypeQualifiers);
-        function.returns(str, javaTypeQualifiers);
+        functionEnhancementBuilder.parameter(str, javaTypeQualifiers);
+        functionEnhancementBuilder.parameter(str, javaTypeQualifiers);
+        functionEnhancementBuilder.returns(str, javaTypeQualifiers);
         return Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX INFO: renamed from: PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$50$lambda$49 */
-    public static final Unit m1890x6f05d7fd(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder function) {
-        Intrinsics.checkNotNullParameter(function, "$this$function");
-        function.returns(str, NOT_PLATFORM);
+    public static final Unit PREDEFINED_FUNCTION_ENHANCEMENT_INFO_BY_SIGNATURE$lambda$52$lambda$51$lambda$50$lambda$49(String str, SignatureEnhancementBuilder.ClassEnhancementBuilder.FunctionEnhancementBuilder functionEnhancementBuilder) {
+        Intrinsics.checkNotNullParameter(functionEnhancementBuilder, "$this$function");
+        functionEnhancementBuilder.returns(str, NOT_PLATFORM);
         return Unit.INSTANCE;
     }
 }

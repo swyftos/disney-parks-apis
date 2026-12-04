@@ -16,14 +16,13 @@ import androidx.media3.common.util.Util;
 import androidx.media3.database.DatabaseIOException;
 import androidx.media3.database.DatabaseProvider;
 import androidx.media3.database.VersionTable;
-import ch.qos.logback.core.CoreConstants;
-import com.ReactNativeBlobUtil.ReactNativeBlobUtilConst;
-import com.dlp.BluetoothManager;
+import androidx.media3.datasource.DataSchemeDataSource;
+import androidx.media3.extractor.metadata.icy.IcyHeaders;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class DefaultDownloadIndex implements WritableDownloadIndex {
     private final DatabaseProvider databaseProvider;
@@ -32,7 +31,7 @@ public final class DefaultDownloadIndex implements WritableDownloadIndex {
     private final String name;
     private final String tableName;
     private static final String WHERE_STATE_IS_TERMINAL = getStateQuery(3, 4);
-    private static final String[] COLUMNS = {"id", "mime_type", ReactNativeBlobUtilConst.DATA_ENCODE_URI, "stream_keys", "custom_cache_key", "data", BluetoothManager.BLE_STATUS_PARAM, "start_time_ms", "update_time_ms", "content_length", DownloadService.KEY_STOP_REASON, "failure_reason", "percent_downloaded", "bytes_downloaded", "key_set_id"};
+    private static final String[] COLUMNS = {"id", "mime_type", "uri", "stream_keys", "custom_cache_key", DataSchemeDataSource.SCHEME_DATA, "state", "start_time_ms", "update_time_ms", "content_length", DownloadService.KEY_STOP_REASON, "failure_reason", "percent_downloaded", "bytes_downloaded", "key_set_id"};
 
     public DefaultDownloadIndex(DatabaseProvider databaseProvider) {
         this(databaseProvider, "");
@@ -107,7 +106,7 @@ public final class DefaultDownloadIndex implements WritableDownloadIndex {
         ensureInitialized();
         try {
             ContentValues contentValues = new ContentValues();
-            contentValues.put(BluetoothManager.BLE_STATUS_PARAM, (Integer) 0);
+            contentValues.put("state", (Integer) 0);
             this.databaseProvider.getWritableDatabase().update(this.tableName, contentValues, "state = 2", null);
         } catch (SQLException e) {
             throw new DatabaseIOException(e);
@@ -119,7 +118,7 @@ public final class DefaultDownloadIndex implements WritableDownloadIndex {
         ensureInitialized();
         try {
             ContentValues contentValues = new ContentValues();
-            contentValues.put(BluetoothManager.BLE_STATUS_PARAM, (Integer) 5);
+            contentValues.put("state", (Integer) 5);
             contentValues.put("failure_reason", (Integer) 0);
             this.databaseProvider.getWritableDatabase().update(this.tableName, contentValues, null, null);
         } catch (SQLException e) {
@@ -190,13 +189,13 @@ public final class DefaultDownloadIndex implements WritableDownloadIndex {
             bArr = Util.EMPTY_BYTE_ARRAY;
         }
         ContentValues contentValues = new ContentValues();
-        contentValues.put("id", download.request.f117id);
+        contentValues.put("id", download.request.id);
         contentValues.put("mime_type", download.request.mimeType);
-        contentValues.put(ReactNativeBlobUtilConst.DATA_ENCODE_URI, download.request.uri.toString());
+        contentValues.put("uri", download.request.uri.toString());
         contentValues.put("stream_keys", encodeStreamKeys(download.request.streamKeys));
         contentValues.put("custom_cache_key", download.request.customCacheKey);
-        contentValues.put("data", download.request.data);
-        contentValues.put(BluetoothManager.BLE_STATUS_PARAM, Integer.valueOf(download.state));
+        contentValues.put(DataSchemeDataSource.SCHEME_DATA, download.request.data);
+        contentValues.put("state", Integer.valueOf(download.state));
         contentValues.put("start_time_ms", Long.valueOf(download.startTimeMs));
         contentValues.put("update_time_ms", Long.valueOf(download.updateTimeMs));
         contentValues.put("content_length", Long.valueOf(download.contentLength));
@@ -213,7 +212,7 @@ public final class DefaultDownloadIndex implements WritableDownloadIndex {
         if (!Util.tableExists(sQLiteDatabase, this.tableName)) {
             return arrayList;
         }
-        Cursor cursorQuery = sQLiteDatabase.query(this.tableName, new String[]{"id", "title", ReactNativeBlobUtilConst.DATA_ENCODE_URI, "stream_keys", "custom_cache_key", "data", BluetoothManager.BLE_STATUS_PARAM, "start_time_ms", "update_time_ms", "content_length", DownloadService.KEY_STOP_REASON, "failure_reason", "percent_downloaded", "bytes_downloaded"}, null, null, null, null, null);
+        Cursor cursorQuery = sQLiteDatabase.query(this.tableName, new String[]{"id", "title", "uri", "stream_keys", "custom_cache_key", DataSchemeDataSource.SCHEME_DATA, "state", "start_time_ms", "update_time_ms", "content_length", DownloadService.KEY_STOP_REASON, "failure_reason", "percent_downloaded", "bytes_downloaded"}, null, null, null, null, null);
         while (cursorQuery.moveToNext()) {
             try {
                 arrayList.add(getDownloadForCurrentRowV2(cursorQuery));
@@ -274,10 +273,10 @@ public final class DefaultDownloadIndex implements WritableDownloadIndex {
 
     private static String getStateQuery(int... iArr) {
         if (iArr.length == 0) {
-            return "1";
+            return IcyHeaders.REQUEST_HEADER_ENABLE_METADATA_VALUE;
         }
         StringBuilder sb = new StringBuilder();
-        sb.append(BluetoothManager.BLE_STATUS_PARAM);
+        sb.append("state");
         sb.append(" IN (");
         for (int i = 0; i < iArr.length; i++) {
             if (i > 0) {
@@ -285,7 +284,7 @@ public final class DefaultDownloadIndex implements WritableDownloadIndex {
             }
             sb.append(iArr[i]);
         }
-        sb.append(CoreConstants.RIGHT_PARENTHESIS_CHAR);
+        sb.append(')');
         return sb.toString();
     }
 

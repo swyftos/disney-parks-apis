@@ -1,5 +1,6 @@
 package com.amazonaws.retry;
 
+import ch.qos.logback.classic.Level;
 import com.amazonaws.AmazonClientException;
 import com.amazonaws.AmazonServiceException;
 import com.amazonaws.AmazonWebServiceRequest;
@@ -7,13 +8,13 @@ import java.io.IOException;
 import java.io.InterruptedIOException;
 import java.util.Random;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class PredefinedRetryPolicies {
     public static final int DEFAULT_MAX_ERROR_RETRY = 3;
     public static final int DYNAMODB_DEFAULT_MAX_ERROR_RETRY = 10;
     public static final RetryPolicy NO_RETRY_POLICY = new RetryPolicy(RetryPolicy.RetryCondition.NO_RETRY_CONDITION, RetryPolicy.BackoffStrategy.NO_DELAY, 0, false);
     public static final RetryPolicy.RetryCondition DEFAULT_RETRY_CONDITION = new SDKDefaultRetryCondition();
-    public static final RetryPolicy.BackoffStrategy DEFAULT_BACKOFF_STRATEGY = new SDKDefaultBackoffStrategy(100, 20000);
+    public static final RetryPolicy.BackoffStrategy DEFAULT_BACKOFF_STRATEGY = new SDKDefaultBackoffStrategy(100, Level.INFO_INT);
     public static final RetryPolicy DEFAULT = getDefaultRetryPolicy();
     public static final RetryPolicy DYNAMODB_DEFAULT = getDynamoDBDefaultRetryPolicy();
 

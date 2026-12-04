@@ -9,7 +9,7 @@ import android.os.Parcel;
 import android.os.RemoteException;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public interface ICustomTabsService extends IInterface {
 
     public static class Default implements ICustomTabsService {

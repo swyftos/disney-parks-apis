@@ -12,7 +12,7 @@ import androidx.media3.common.util.Util;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class IcyHeaders implements Metadata.Entry {
     public static final Parcelable.Creator<IcyHeaders> CREATOR = new Parcelable.Creator() { // from class: androidx.media3.extractor.metadata.icy.IcyHeaders.1
@@ -66,11 +66,11 @@ public final class IcyHeaders implements Metadata.Entry {
                     z = true;
                 } else {
                     try {
-                        Log.m230w("IcyHeaders", "Invalid bitrate: " + str4);
+                        Log.w("IcyHeaders", "Invalid bitrate: " + str4);
                         z = false;
                         i2 = -1;
                     } catch (NumberFormatException unused) {
-                        Log.m230w("IcyHeaders", "Invalid bitrate header: " + str4);
+                        Log.w("IcyHeaders", "Invalid bitrate header: " + str4);
                         z = false;
                     }
                 }
@@ -105,7 +105,7 @@ public final class IcyHeaders implements Metadata.Entry {
         }
         List<String> list5 = map.get("icy-pub");
         if (list5 != null) {
-            zEquals = list5.get(0).equals("1");
+            zEquals = list5.get(0).equals(REQUEST_HEADER_ENABLE_METADATA_VALUE);
             z = true;
         } else {
             zEquals = false;
@@ -119,11 +119,11 @@ public final class IcyHeaders implements Metadata.Entry {
                     i3 = i4;
                 } else {
                     try {
-                        Log.m230w("IcyHeaders", "Invalid metadata interval: " + str5);
+                        Log.w("IcyHeaders", "Invalid metadata interval: " + str5);
                         z2 = z;
                     } catch (NumberFormatException unused3) {
                         i3 = i4;
-                        Log.m230w("IcyHeaders", "Invalid metadata interval: " + str5);
+                        Log.w("IcyHeaders", "Invalid metadata interval: " + str5);
                     }
                 }
                 z = z2;

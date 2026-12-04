@@ -4,7 +4,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
 import androidx.annotation.Size;
-import androidx.collection.ScatterMapKt;
 import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonSerializable;
 import com.urbanairship.json.JsonValue;
@@ -14,7 +13,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class AssociatedIdentifiers implements JsonSerializable {
     public static final int MAX_CHARACTER_COUNT = 255;
     public static final int MAX_IDS = 100;
@@ -43,19 +42,19 @@ public class AssociatedIdentifiers implements JsonSerializable {
         return str != null && str.equalsIgnoreCase("true");
     }
 
-    @Override // com.urbanairship.json.JsonSerializable
     @NonNull
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
     public JsonValue toJsonValue() {
         return JsonValue.wrapOpt(this.ids);
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.urbanairship.json.JsonException */
     @NonNull
     public static AssociatedIdentifiers fromJson(@NonNull JsonValue jsonValue) throws JsonException {
         HashMap map = new HashMap();
         if (jsonValue.isJsonMap()) {
-            for (Map.Entry<String, JsonValue> entry : jsonValue.optMap()) {
-                map.put(entry.getKey(), entry.getValue().optString());
+            for (Map.Entry entry : jsonValue.optMap()) {
+                map.put((String) entry.getKey(), ((JsonValue) entry.getValue()).optString());
             }
             return new AssociatedIdentifiers(map);
         }
@@ -70,7 +69,7 @@ public class AssociatedIdentifiers implements JsonSerializable {
         abstract void onApply(boolean z, Map map, List list);
 
         @NonNull
-        public Editor setAdvertisingId(@NonNull @Size(max = ScatterMapKt.Sentinel, min = 1) String str, boolean z) {
+        public Editor setAdvertisingId(@NonNull @Size(max = 255, min = 1) String str, boolean z) {
             addIdentifier("com.urbanairship.aaid", str);
             addIdentifier("com.urbanairship.limited_ad_tracking_enabled", z ? "true" : "false");
             return this;
@@ -84,14 +83,14 @@ public class AssociatedIdentifiers implements JsonSerializable {
         }
 
         @NonNull
-        public Editor addIdentifier(@NonNull @Size(max = ScatterMapKt.Sentinel, min = 1) String str, @NonNull @Size(max = ScatterMapKt.Sentinel, min = 1) String str2) {
+        public Editor addIdentifier(@NonNull @Size(max = 255, min = 1) String str, @NonNull @Size(max = 255, min = 1) String str2) {
             this.idsToRemove.remove(str);
             this.idsToAdd.put(str, str2);
             return this;
         }
 
         @NonNull
-        public Editor removeIdentifier(@NonNull @Size(max = ScatterMapKt.Sentinel, min = 1) String str) {
+        public Editor removeIdentifier(@NonNull @Size(max = 255, min = 1) String str) {
             this.idsToAdd.remove(str);
             this.idsToRemove.add(str);
             return this;

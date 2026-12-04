@@ -5,7 +5,7 @@ import kotlin.reflect.jvm.internal.impl.descriptors.ClassDescriptor;
 import kotlin.reflect.jvm.internal.impl.descriptors.SimpleFunctionDescriptor;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface PlatformDependentDeclarationFilter {
     boolean isFunctionAvailable(@NotNull ClassDescriptor classDescriptor, @NotNull SimpleFunctionDescriptor simpleFunctionDescriptor);
 
@@ -15,9 +15,9 @@ public interface PlatformDependentDeclarationFilter {
         public static final All INSTANCE = new All();
 
         @Override // kotlin.reflect.jvm.internal.impl.descriptors.deserialization.PlatformDependentDeclarationFilter
-        public boolean isFunctionAvailable(@NotNull ClassDescriptor classDescriptor, @NotNull SimpleFunctionDescriptor functionDescriptor) {
+        public boolean isFunctionAvailable(@NotNull ClassDescriptor classDescriptor, @NotNull SimpleFunctionDescriptor simpleFunctionDescriptor) {
             Intrinsics.checkNotNullParameter(classDescriptor, "classDescriptor");
-            Intrinsics.checkNotNullParameter(functionDescriptor, "functionDescriptor");
+            Intrinsics.checkNotNullParameter(simpleFunctionDescriptor, "functionDescriptor");
             return true;
         }
 
@@ -34,10 +34,10 @@ public interface PlatformDependentDeclarationFilter {
         }
 
         @Override // kotlin.reflect.jvm.internal.impl.descriptors.deserialization.PlatformDependentDeclarationFilter
-        public boolean isFunctionAvailable(@NotNull ClassDescriptor classDescriptor, @NotNull SimpleFunctionDescriptor functionDescriptor) {
+        public boolean isFunctionAvailable(@NotNull ClassDescriptor classDescriptor, @NotNull SimpleFunctionDescriptor simpleFunctionDescriptor) {
             Intrinsics.checkNotNullParameter(classDescriptor, "classDescriptor");
-            Intrinsics.checkNotNullParameter(functionDescriptor, "functionDescriptor");
-            return !functionDescriptor.getAnnotations().hasAnnotation(PlatformDependentDeclarationFilterKt.getPLATFORM_DEPENDENT_ANNOTATION_FQ_NAME());
+            Intrinsics.checkNotNullParameter(simpleFunctionDescriptor, "functionDescriptor");
+            return !simpleFunctionDescriptor.getAnnotations().hasAnnotation(PlatformDependentDeclarationFilterKt.getPLATFORM_DEPENDENT_ANNOTATION_FQ_NAME());
         }
     }
 }

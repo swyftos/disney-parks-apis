@@ -23,7 +23,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class TurboModuleManager implements TurboModuleRegistry {
     private static final String TAG = "TurboModuleManager";
     private final TurboModuleManagerDelegate mDelegate;
@@ -187,7 +187,7 @@ public class TurboModuleManager implements TurboModuleRegistry {
         synchronized (this.mModuleCleanupLock) {
             try {
                 if (this.mModuleCleanupStarted) {
-                    FLog.m1293e(TAG, "getModule(): Tried to get module \"%s\", but TurboModuleManager was tearing down (legacy: %b, turbo: %b)", str, Boolean.valueOf(isLegacyModule(str)), Boolean.valueOf(isTurboModule(str)));
+                    FLog.e(TAG, "getModule(): Tried to get module \"%s\", but TurboModuleManager was tearing down (legacy: %b, turbo: %b)", str, Boolean.valueOf(isLegacyModule(str)), Boolean.valueOf(isTurboModule(str)));
                     return null;
                 }
                 if (!this.mModuleHolders.containsKey(str)) {
@@ -241,7 +241,7 @@ public class TurboModuleManager implements TurboModuleRegistry {
                         }
                         module2.initialize();
                     } else {
-                        FLog.m1293e(TAG, "getOrCreateModule(): Unable to create module \"%s\" (legacy: %b, turbo: %b)", str, Boolean.valueOf(isLegacyModule(str)), Boolean.valueOf(isTurboModule(str)));
+                        FLog.e(TAG, "getOrCreateModule(): Unable to create module \"%s\" (legacy: %b, turbo: %b)", str, Boolean.valueOf(isLegacyModule(str)), Boolean.valueOf(isTurboModule(str)));
                     }
                     TurboModulePerfLogger.moduleCreateSetUpEnd(str, moduleHolder.getModuleId());
                     synchronized (moduleHolder) {

@@ -1,5 +1,7 @@
 package gherkin;
 
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.sym.CharsToNameCanonicalizer;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.deser.std.StdKeyDeserializer;
 import java.io.Reader;
 import java.io.StringReader;
 import java.util.ArrayDeque;
@@ -10,7 +12,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class Parser<T> {
     private final Builder builder;
     public boolean stopAtFirstError;
@@ -434,13 +436,13 @@ public class Parser<T> {
                 return matchTokenAt_12(token, parserContext);
             case 13:
                 return matchTokenAt_13(token, parserContext);
-            case 14:
+            case StdKeyDeserializer.TYPE_URL /* 14 */:
                 return matchTokenAt_14(token, parserContext);
             case 15:
                 return matchTokenAt_15(token, parserContext);
             case 16:
                 return matchTokenAt_16(token, parserContext);
-            case 17:
+            case StdKeyDeserializer.TYPE_BYTE_ARRAY /* 17 */:
                 return matchTokenAt_17(token, parserContext);
             case 18:
                 return matchTokenAt_18(token, parserContext);
@@ -473,7 +475,7 @@ public class Parser<T> {
                 return matchTokenAt_31(token, parserContext);
             case 32:
                 return matchTokenAt_32(token, parserContext);
-            case 33:
+            case CharsToNameCanonicalizer.HASH_MULT /* 33 */:
                 return matchTokenAt_33(token, parserContext);
         }
     }

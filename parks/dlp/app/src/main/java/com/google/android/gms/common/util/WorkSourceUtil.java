@@ -11,12 +11,11 @@ import androidx.core.content.ContextCompat;
 import com.google.android.gms.common.annotation.KeepForSdk;
 import com.google.android.gms.common.internal.Preconditions;
 import com.google.android.gms.common.wrappers.Wrappers;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @KeepForSdk
 public class WorkSourceUtil {
     private static final int zza = Process.myUid();
@@ -56,7 +55,7 @@ public class WorkSourceUtil {
         }
         zzc = method2;
         try {
-            method3 = WorkSource.class.getMethod(TCEventPropertiesNames.TCP_SIZE, new Class[0]);
+            method3 = WorkSource.class.getMethod("size", new Class[0]);
         } catch (Exception unused3) {
             method3 = null;
         }

@@ -14,7 +14,6 @@ import com.facebook.react.bridge.WritableNativeMap;
 import com.facebook.react.module.annotations.ReactModule;
 import com.facebook.react.modules.core.PermissionAwareActivity;
 import com.facebook.react.modules.core.PermissionListener;
-import expo.modules.interfaces.permissions.PermissionsResponse;
 import java.util.ArrayList;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
@@ -22,9 +21,9 @@ import kotlin.jvm.internal.SourceDebugExtension;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @ReactModule(name = "PermissionsAndroid")
-@Metadata(m1835d1 = {"\u0000^\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\u0010\u0011\n\u0000\n\u0002\u0010\u0015\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\b\u0007\u0018\u0000 $2\u00020\u00012\u00020\u0002:\u0001$B\u0011\u0012\b\u0010\u0003\u001a\u0004\u0018\u00010\u0004¢\u0006\u0004\b\u0005\u0010\u0006J\u0018\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\r2\u0006\u0010\u0013\u001a\u00020\u0014H\u0016J\u0018\u0010\u0015\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\r2\u0006\u0010\u0013\u001a\u00020\u0014H\u0016J\u0018\u0010\u0016\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\r2\u0006\u0010\u0013\u001a\u00020\u0014H\u0016J\u0018\u0010\u0017\u001a\u00020\u00112\u0006\u0010\u0018\u001a\u00020\u00192\u0006\u0010\u0013\u001a\u00020\u0014H\u0016J+\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\n\u001a\u00020\u000b2\f\u0010\u0018\u001a\b\u0012\u0004\u0012\u00020\r0\u001c2\u0006\u0010\u001d\u001a\u00020\u001eH\u0016¢\u0006\u0002\u0010\u001fR\u0014\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\t0\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\rX\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\rX\u0082D¢\u0006\u0002\n\u0000R\u0014\u0010 \u001a\u00020!8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\"\u0010#¨\u0006%"}, m1836d2 = {"Lcom/facebook/react/modules/permissions/PermissionsModule;", "Lcom/facebook/fbreact/specs/NativePermissionsAndroidSpec;", "Lcom/facebook/react/modules/core/PermissionListener;", "reactContext", "Lcom/facebook/react/bridge/ReactApplicationContext;", "<init>", "(Lcom/facebook/react/bridge/ReactApplicationContext;)V", "callbacks", "Landroid/util/SparseArray;", "Lcom/facebook/react/bridge/Callback;", "requestCode", "", "GRANTED", "", "DENIED", "NEVER_ASK_AGAIN", "checkPermission", "", "permission", BaseJavaModule.METHOD_TYPE_PROMISE, "Lcom/facebook/react/bridge/Promise;", "shouldShowRequestPermissionRationale", "requestPermission", "requestMultiplePermissions", "permissions", "Lcom/facebook/react/bridge/ReadableArray;", "onRequestPermissionsResult", "", "", "grantResults", "", "(I[Ljava/lang/String;[I)Z", "permissionAwareActivity", "Lcom/facebook/react/modules/core/PermissionAwareActivity;", "getPermissionAwareActivity", "()Lcom/facebook/react/modules/core/PermissionAwareActivity;", "Companion", "ReactAndroid_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+@Metadata(d1 = {"\u0000^\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\u0010\u0011\n\u0000\n\u0002\u0010\u0015\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\b\u0007\u0018\u0000 $2\u00020\u00012\u00020\u0002:\u0001$B\u0011\u0012\b\u0010\u0003\u001a\u0004\u0018\u00010\u0004¢\u0006\u0004\b\u0005\u0010\u0006J\u0018\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\r2\u0006\u0010\u0013\u001a\u00020\u0014H\u0016J\u0018\u0010\u0015\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\r2\u0006\u0010\u0013\u001a\u00020\u0014H\u0016J\u0018\u0010\u0016\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\r2\u0006\u0010\u0013\u001a\u00020\u0014H\u0016J\u0018\u0010\u0017\u001a\u00020\u00112\u0006\u0010\u0018\u001a\u00020\u00192\u0006\u0010\u0013\u001a\u00020\u0014H\u0016J+\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\n\u001a\u00020\u000b2\f\u0010\u0018\u001a\b\u0012\u0004\u0012\u00020\r0\u001c2\u0006\u0010\u001d\u001a\u00020\u001eH\u0016¢\u0006\u0002\u0010\u001fR\u0014\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\t0\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\rX\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\rX\u0082D¢\u0006\u0002\n\u0000R\u0014\u0010 \u001a\u00020!8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\"\u0010#¨\u0006%"}, d2 = {"Lcom/facebook/react/modules/permissions/PermissionsModule;", "Lcom/facebook/fbreact/specs/NativePermissionsAndroidSpec;", "Lcom/facebook/react/modules/core/PermissionListener;", "reactContext", "Lcom/facebook/react/bridge/ReactApplicationContext;", "<init>", "(Lcom/facebook/react/bridge/ReactApplicationContext;)V", "callbacks", "Landroid/util/SparseArray;", "Lcom/facebook/react/bridge/Callback;", "requestCode", "", "GRANTED", "", "DENIED", "NEVER_ASK_AGAIN", "checkPermission", "", "permission", BaseJavaModule.METHOD_TYPE_PROMISE, "Lcom/facebook/react/bridge/Promise;", "shouldShowRequestPermissionRationale", "requestPermission", "requestMultiplePermissions", "permissions", "Lcom/facebook/react/bridge/ReadableArray;", "onRequestPermissionsResult", "", "", "grantResults", "", "(I[Ljava/lang/String;[I)Z", "permissionAwareActivity", "Lcom/facebook/react/modules/core/PermissionAwareActivity;", "getPermissionAwareActivity", "()Lcom/facebook/react/modules/core/PermissionAwareActivity;", "Companion", "ReactAndroid_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nPermissionsModule.kt\nKotlin\n*S Kotlin\n*F\n+ 1 PermissionsModule.kt\ncom/facebook/react/modules/permissions/PermissionsModule\n+ 2 ArraysJVM.kt\nkotlin/collections/ArraysKt__ArraysJVMKt\n+ 3 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,191:1\n37#2,2:192\n1#3:194\n*S KotlinDebug\n*F\n+ 1 PermissionsModule.kt\ncom/facebook/react/modules/permissions/PermissionsModule\n*L\n146#1:192,2\n*E\n"})
 public final class PermissionsModule extends NativePermissionsAndroidSpec implements PermissionListener {
 
@@ -50,7 +49,7 @@ public final class PermissionsModule extends NativePermissionsAndroidSpec implem
     public PermissionsModule(@Nullable ReactApplicationContext reactApplicationContext) {
         super(reactApplicationContext);
         this.callbacks = new SparseArray<>();
-        this.GRANTED = PermissionsResponse.GRANTED_KEY;
+        this.GRANTED = "granted";
         this.DENIED = "denied";
         this.NEVER_ASK_AGAIN = "never_ask_again";
     }
@@ -58,14 +57,14 @@ public final class PermissionsModule extends NativePermissionsAndroidSpec implem
     @Override // com.facebook.fbreact.specs.NativePermissionsAndroidSpec
     public void checkPermission(@NotNull String permission, @NotNull Promise promise) {
         Intrinsics.checkNotNullParameter(permission, "permission");
-        Intrinsics.checkNotNullParameter(promise, "promise");
+        Intrinsics.checkNotNullParameter(promise, BaseJavaModule.METHOD_TYPE_PROMISE);
         promise.resolve(Boolean.valueOf(getReactApplicationContext().getBaseContext().checkSelfPermission(permission) == 0));
     }
 
     @Override // com.facebook.fbreact.specs.NativePermissionsAndroidSpec
     public void shouldShowRequestPermissionRationale(@NotNull String permission, @NotNull Promise promise) {
         Intrinsics.checkNotNullParameter(permission, "permission");
-        Intrinsics.checkNotNullParameter(promise, "promise");
+        Intrinsics.checkNotNullParameter(promise, BaseJavaModule.METHOD_TYPE_PROMISE);
         try {
             promise.resolve(Boolean.valueOf(getPermissionAwareActivity().shouldShowRequestPermissionRationale(permission)));
         } catch (IllegalStateException e) {
@@ -76,7 +75,7 @@ public final class PermissionsModule extends NativePermissionsAndroidSpec implem
     @Override // com.facebook.fbreact.specs.NativePermissionsAndroidSpec
     public void requestPermission(@NotNull final String permission, @NotNull final Promise promise) {
         Intrinsics.checkNotNullParameter(permission, "permission");
-        Intrinsics.checkNotNullParameter(promise, "promise");
+        Intrinsics.checkNotNullParameter(promise, BaseJavaModule.METHOD_TYPE_PROMISE);
         if (getReactApplicationContext().getBaseContext().checkSelfPermission(permission) == 0) {
             promise.resolve(this.GRANTED);
             return;
@@ -113,7 +112,7 @@ public final class PermissionsModule extends NativePermissionsAndroidSpec implem
     @Override // com.facebook.fbreact.specs.NativePermissionsAndroidSpec
     public void requestMultiplePermissions(@NotNull ReadableArray permissions, @NotNull final Promise promise) {
         Intrinsics.checkNotNullParameter(permissions, "permissions");
-        Intrinsics.checkNotNullParameter(promise, "promise");
+        Intrinsics.checkNotNullParameter(promise, BaseJavaModule.METHOD_TYPE_PROMISE);
         final WritableNativeMap writableNativeMap = new WritableNativeMap();
         final ArrayList arrayList = new ArrayList();
         Context baseContext = getReactApplicationContext().getBaseContext();
@@ -179,11 +178,11 @@ public final class PermissionsModule extends NativePermissionsAndroidSpec implem
                 callback.invoke(grantResults, getPermissionAwareActivity());
                 this.callbacks.remove(requestCode);
             } else {
-                FLog.m1333w("PermissionsModule", "Unable to find callback with requestCode %d", Integer.valueOf(requestCode));
+                FLog.w("PermissionsModule", "Unable to find callback with requestCode %d", Integer.valueOf(requestCode));
             }
             return this.callbacks.size() == 0;
         } catch (IllegalStateException e) {
-            FLog.m1294e("PermissionsModule", e, "Unexpected invocation of `onRequestPermissionsResult` with invalid current activity", new Object[0]);
+            FLog.e("PermissionsModule", e, "Unexpected invocation of `onRequestPermissionsResult` with invalid current activity", new Object[0]);
             return false;
         }
     }

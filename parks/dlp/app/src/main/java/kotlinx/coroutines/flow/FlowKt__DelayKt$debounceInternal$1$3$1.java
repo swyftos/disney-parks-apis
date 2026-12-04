@@ -10,7 +10,7 @@ import kotlin.jvm.internal.Ref;
 import kotlinx.coroutines.flow.internal.NullSurrogateKt;
 import kotlinx.coroutines.internal.Symbol;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class FlowKt__DelayKt$debounceInternal$1$3$1 extends SuspendLambda implements Function1 {
     final /* synthetic */ FlowCollector $downstream;
     final /* synthetic */ Ref.ObjectRef $lastValue;
@@ -23,17 +23,14 @@ final class FlowKt__DelayKt$debounceInternal$1$3$1 extends SuspendLambda impleme
         this.$lastValue = objectRef;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Continuation create(Continuation continuation) {
         return new FlowKt__DelayKt$debounceInternal$1$3$1(this.$downstream, this.$lastValue, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function1
     public final Object invoke(Continuation continuation) {
-        return ((FlowKt__DelayKt$debounceInternal$1$3$1) create(continuation)).invokeSuspend(Unit.INSTANCE);
+        return create(continuation).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;

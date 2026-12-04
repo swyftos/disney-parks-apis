@@ -5,7 +5,7 @@ import ch.qos.logback.core.util.COWArrayList;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class FilterAttachableImpl<E> implements FilterAttachable<E> {
     COWArrayList filterList = new COWArrayList(new Filter[0]);
 

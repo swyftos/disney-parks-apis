@@ -17,7 +17,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ChangeImageTransform extends Transition {
     private static final String[] sTransitionProperties = {"android:changeImageTransform:matrix", "android:changeImageTransform:bounds"};
     private static final TypeEvaluator NULL_MATRIX_EVALUATOR = new TypeEvaluator() { // from class: androidx.transition.ChangeImageTransform.1
@@ -135,7 +135,7 @@ public class ChangeImageTransform extends Transition {
     private static Matrix copyImageMatrix(ImageView imageView) {
         Drawable drawable = imageView.getDrawable();
         if (drawable.getIntrinsicWidth() > 0 && drawable.getIntrinsicHeight() > 0) {
-            int i = C15333.$SwitchMap$android$widget$ImageView$ScaleType[imageView.getScaleType().ordinal()];
+            int i = AnonymousClass3.$SwitchMap$android$widget$ImageView$ScaleType[imageView.getScaleType().ordinal()];
             if (i == 1) {
                 return fitXYMatrix(imageView);
             }
@@ -147,8 +147,8 @@ public class ChangeImageTransform extends Transition {
         return new Matrix(imageView.getImageMatrix());
     }
 
-    /* JADX INFO: renamed from: androidx.transition.ChangeImageTransform$3 */
-    static /* synthetic */ class C15333 {
+    /* JADX INFO: renamed from: androidx.transition.ChangeImageTransform$3, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass3 {
         static final /* synthetic */ int[] $SwitchMap$android$widget$ImageView$ScaleType;
 
         static {

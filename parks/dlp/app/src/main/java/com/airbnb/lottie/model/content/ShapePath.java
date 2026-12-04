@@ -1,5 +1,6 @@
 package com.airbnb.lottie.model.content;
 
+import ch.qos.logback.core.CoreConstants;
 import com.airbnb.lottie.LottieComposition;
 import com.airbnb.lottie.LottieDrawable;
 import com.airbnb.lottie.animation.content.Content;
@@ -7,7 +8,7 @@ import com.airbnb.lottie.animation.content.ShapeContent;
 import com.airbnb.lottie.model.animatable.AnimatableShapeValue;
 import com.airbnb.lottie.model.layer.BaseLayer;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ShapePath implements ContentModel {
     private final boolean hidden;
     private final int index;
@@ -39,6 +40,6 @@ public class ShapePath implements ContentModel {
     }
 
     public String toString() {
-        return "ShapePath{name=" + this.name + ", index=" + this.index + '}';
+        return "ShapePath{name=" + this.name + ", index=" + this.index + CoreConstants.CURLY_RIGHT;
     }
 }

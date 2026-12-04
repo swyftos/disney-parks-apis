@@ -4,23 +4,21 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.ByteBuffer;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class ByteBufferBackedOutputStream extends OutputStream {
-
-    /* JADX INFO: renamed from: _b */
-    protected final ByteBuffer f3826_b;
+    protected final ByteBuffer _b;
 
     public ByteBufferBackedOutputStream(ByteBuffer byteBuffer) {
-        this.f3826_b = byteBuffer;
+        this._b = byteBuffer;
     }
 
     @Override // java.io.OutputStream
     public void write(int i) throws IOException {
-        this.f3826_b.put((byte) i);
+        this._b.put((byte) i);
     }
 
     @Override // java.io.OutputStream
     public void write(byte[] bArr, int i, int i2) throws IOException {
-        this.f3826_b.put(bArr, i, i2);
+        this._b.put(bArr, i, i2);
     }
 }

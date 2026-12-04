@@ -4,14 +4,14 @@ import org.json.JSONException;
 import org.json.JSONObject;
 import org.json.JSONStringer;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class StringTypedProperty extends TypedProperty {
     public static final String TYPE = "string";
     private String value;
 
     @Override // com.microsoft.appcenter.ingestion.models.properties.TypedProperty
     public String getType() {
-        return "string";
+        return TYPE;
     }
 
     public String getValue() {

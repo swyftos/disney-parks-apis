@@ -1,9 +1,10 @@
 package com.google.android.gms.internal.mlkit_common;
 
+import com.disney.id.android.localdata.EncryptedSharedPreferences;
 import com.google.firebase.encoders.FieldDescriptor;
 import com.google.firebase.encoders.ObjectEncoder;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzfy implements ObjectEncoder {
     static final zzfy zza = new zzfy();
 
@@ -16,7 +17,7 @@ final class zzfy implements ObjectEncoder {
         zzay zzayVar2 = new zzay();
         zzayVar2.zza(2);
         builder2.withProperty(zzayVar2.zzb()).build();
-        FieldDescriptor.Builder builder3 = FieldDescriptor.builder("version");
+        FieldDescriptor.Builder builder3 = FieldDescriptor.builder(EncryptedSharedPreferences.STORAGE_VERSION_KEY);
         zzay zzayVar3 = new zzay();
         zzayVar3.zza(3);
         builder3.withProperty(zzayVar3.zzb()).build();
@@ -41,7 +42,6 @@ final class zzfy implements ObjectEncoder {
     private zzfy() {
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoder
     public final /* bridge */ /* synthetic */ void encode(Object obj, Object obj2) {
         throw null;
     }

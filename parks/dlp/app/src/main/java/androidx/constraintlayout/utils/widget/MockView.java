@@ -9,9 +9,8 @@ import android.graphics.Rect;
 import android.util.AttributeSet;
 import android.view.View;
 import androidx.constraintlayout.widget.R;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class MockView extends View {
     private int mDiagonalsColor;
     private boolean mDrawDiagonals;
@@ -119,12 +118,12 @@ public class MockView extends View {
             height--;
             float f = width;
             float f2 = height;
-            canvas.drawLine(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, f, f2, this.mPaintDiagonals);
-            canvas.drawLine(BitmapDescriptorFactory.HUE_RED, f2, f, BitmapDescriptorFactory.HUE_RED, this.mPaintDiagonals);
-            canvas.drawLine(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, f, BitmapDescriptorFactory.HUE_RED, this.mPaintDiagonals);
-            canvas.drawLine(f, BitmapDescriptorFactory.HUE_RED, f, f2, this.mPaintDiagonals);
-            canvas.drawLine(f, f2, BitmapDescriptorFactory.HUE_RED, f2, this.mPaintDiagonals);
-            canvas.drawLine(BitmapDescriptorFactory.HUE_RED, f2, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, this.mPaintDiagonals);
+            canvas.drawLine(0.0f, 0.0f, f, f2, this.mPaintDiagonals);
+            canvas.drawLine(0.0f, f2, f, 0.0f, this.mPaintDiagonals);
+            canvas.drawLine(0.0f, 0.0f, f, 0.0f, this.mPaintDiagonals);
+            canvas.drawLine(f, 0.0f, f, f2, this.mPaintDiagonals);
+            canvas.drawLine(f, f2, 0.0f, f2, this.mPaintDiagonals);
+            canvas.drawLine(0.0f, f2, 0.0f, 0.0f, this.mPaintDiagonals);
         }
         String str = this.mText;
         if (str == null || !this.mDrawLabel) {

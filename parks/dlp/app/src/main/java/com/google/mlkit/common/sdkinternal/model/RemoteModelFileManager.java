@@ -22,7 +22,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @KeepForSdk
 public class RemoteModelFileManager {
     private static final GmsLogger zza = new GmsLogger("RemoteModelFileManager", "");
@@ -92,8 +92,8 @@ public class RemoteModelFileManager {
                                 this.zzg.setIncompatibleModelInfo(remoteModel, str, appVersion);
                                 String strValueOf = String.valueOf(str);
                                 GmsLogger gmsLogger = zza;
-                                gmsLogger.m1441d("RemoteModelFileManager", "Model is not compatible. Model hash: ".concat(strValueOf));
-                                gmsLogger.m1441d("RemoteModelFileManager", "The current app version is: ".concat(String.valueOf(appVersion)));
+                                gmsLogger.d("RemoteModelFileManager", "Model is not compatible. Model hash: ".concat(strValueOf));
+                                gmsLogger.d("RemoteModelFileManager", "The current app version is: ".concat(String.valueOf(appVersion)));
                             }
                         }
                         if (zZza && (validationResultValidateModel == null || validationResultValidateModel.isValid())) {
@@ -101,14 +101,14 @@ public class RemoteModelFileManager {
                         if (zZza) {
                             mlKitException = new MlKitException("Model is not compatible with TFLite run time", 100);
                         } else {
-                            zza.m1441d("RemoteModelFileManager", "Hash does not match with expected: ".concat(String.valueOf(str)));
-                            zzss.zzb("common").zzf(zzsk.zzg(), remoteModel, zzmu.MODEL_HASH_MISMATCH, true, this.zzd, zzna.SUCCEEDED);
-                            mlKitException = new MlKitException("Hash does not match with expected", 102);
+                            zza.d("RemoteModelFileManager", "Hash does not match with expected: ".concat(String.valueOf(str)));
+                            zzss.zzb("common").zzf(zzsk.zzg(), remoteModel, zzmu.zzA, true, this.zzd, zzna.zzh);
+                            mlKitException = new MlKitException("Hash does not match with expected", MlKitException.MODEL_HASH_MISMATCH);
                         }
                         if (file.delete()) {
                             throw mlKitException;
                         }
-                        zza.m1441d("RemoteModelFileManager", "Failed to delete the temp file: ".concat(String.valueOf(file.getAbsolutePath())));
+                        zza.d("RemoteModelFileManager", "Failed to delete the temp file: ".concat(String.valueOf(file.getAbsolutePath())));
                         throw mlKitException;
                     } catch (Throwable th2) {
                         try {
@@ -123,7 +123,7 @@ public class RemoteModelFileManager {
                     throw th4;
                 }
             } catch (IOException e) {
-                zza.m1443e("RemoteModelFileManager", "Failed to copy downloaded model file to private folder: ".concat(e.toString()));
+                zza.e("RemoteModelFileManager", "Failed to copy downloaded model file to private folder: ".concat(e.toString()));
                 return null;
             }
         } catch (Throwable th5) {

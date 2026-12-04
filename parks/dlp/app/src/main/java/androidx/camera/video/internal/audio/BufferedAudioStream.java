@@ -14,7 +14,7 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.FutureTask;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class BufferedAudioStream implements AudioStream {
     private final AudioStream mAudioStream;
     private int mBufferSize;
@@ -126,7 +126,7 @@ public class BufferedAudioStream implements AudioStream {
         checkNotReleasedOrThrow();
         checkStartedOrThrow();
         updateCollectionBufferSizeAsync(byteBuffer.remaining());
-        AudioStream.PacketInfo packetInfoM85of = AudioStream.PacketInfo.m85of(0, 0L);
+        AudioStream.PacketInfo packetInfoOf = AudioStream.PacketInfo.of(0, 0L);
         do {
             synchronized (this.mLock) {
                 try {
@@ -136,7 +136,7 @@ public class BufferedAudioStream implements AudioStream {
                         audioData = (AudioData) this.mAudioDataQueue.poll();
                     }
                     if (audioData != null) {
-                        packetInfoM85of = audioData.read(byteBuffer);
+                        packetInfoOf = audioData.read(byteBuffer);
                         if (audioData.getRemainingBufferSizeInBytes() > 0) {
                             this.mAudioDataNotFullyRead = audioData;
                         }
@@ -145,16 +145,16 @@ public class BufferedAudioStream implements AudioStream {
                     throw th;
                 }
             }
-            z = packetInfoM85of.getSizeInBytes() <= 0 && this.mIsStarted.get() && !this.mIsReleased.get();
+            z = packetInfoOf.getSizeInBytes() <= 0 && this.mIsStarted.get() && !this.mIsReleased.get();
             if (z) {
                 try {
                     Thread.sleep(1L);
                 } catch (InterruptedException e) {
-                    Logger.m35w("BufferedAudioStream", "Interruption while waiting for audio data", e);
+                    Logger.w("BufferedAudioStream", "Interruption while waiting for audio data", e);
                 }
             }
         } while (z);
-        return packetInfoM85of;
+        return packetInfoOf;
     }
 
     @Override // androidx.camera.video.internal.audio.AudioStream
@@ -205,7 +205,7 @@ public class BufferedAudioStream implements AudioStream {
         }
         int i3 = this.mBytesPerFrame;
         this.mBufferSize = (i / i3) * i3;
-        Logger.m28d("BufferedAudioStream", "Update buffer size from " + i2 + " to " + this.mBufferSize);
+        Logger.d("BufferedAudioStream", "Update buffer size from " + i2 + " to " + this.mBufferSize);
     }
 
     private void startCollectingAudioData() {
@@ -226,7 +226,7 @@ public class BufferedAudioStream implements AudioStream {
                     this.mAudioDataQueue.offer(audioData);
                     while (this.mAudioDataQueue.size() > i) {
                         this.mAudioDataQueue.poll();
-                        Logger.m34w("BufferedAudioStream", "Drop audio data due to full of queue.");
+                        Logger.w("BufferedAudioStream", "Drop audio data due to full of queue.");
                     }
                 } catch (Throwable th) {
                     throw th;
@@ -281,7 +281,7 @@ public class BufferedAudioStream implements AudioStream {
                 byteBuffer.put(this.mByteBuffer).limit(iPosition2 + iRemaining).position(iPosition2);
             }
             this.mByteBuffer.position(iPosition + iRemaining);
-            return AudioStream.PacketInfo.m85of(iRemaining, j);
+            return AudioStream.PacketInfo.of(iRemaining, j);
         }
     }
 }

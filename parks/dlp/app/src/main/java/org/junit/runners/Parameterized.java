@@ -24,7 +24,7 @@ import org.junit.runners.parameterized.BlockJUnit4ClassRunnerWithParametersFacto
 import org.junit.runners.parameterized.ParametersRunnerFactory;
 import org.junit.runners.parameterized.TestWithParameters;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class Parameterized extends Suite {
 
     @Target({ElementType.METHOD})
@@ -98,7 +98,7 @@ public class Parameterized extends Suite {
             return this.description;
         }
 
-        @Override // org.junit.runner.Runner
+        @Override // org.junit.runner.Runner, io.cucumber.junit.PickleRunners.PickleRunner
         public void run(RunNotifier runNotifier) {
             runNotifier.fireTestAssumptionFailed(new Failure(this.description, this.exception));
         }

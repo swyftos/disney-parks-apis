@@ -16,7 +16,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "SleepClassifyEventCreator")
 public class SleepClassifyEvent extends AbstractSafeParcelable {
 
@@ -34,7 +34,7 @@ public class SleepClassifyEvent extends AbstractSafeParcelable {
 
     @ShowFirstParty
     @SafeParcelable.Constructor
-    public SleepClassifyEvent(@SafeParcelable.Param(m1452id = 1) int i, @SafeParcelable.Param(m1452id = 2) int i2, @SafeParcelable.Param(m1452id = 3) int i3, @SafeParcelable.Param(m1452id = 4) int i4, @SafeParcelable.Param(m1452id = 5) int i5, @SafeParcelable.Param(m1452id = 6) int i6, @SafeParcelable.Param(m1452id = 7) int i7, @SafeParcelable.Param(m1452id = 8) boolean z, @SafeParcelable.Param(m1452id = 9) int i8) {
+    public SleepClassifyEvent(@SafeParcelable.Param(id = 1) int i, @SafeParcelable.Param(id = 2) int i2, @SafeParcelable.Param(id = 3) int i3, @SafeParcelable.Param(id = 4) int i4, @SafeParcelable.Param(id = 5) int i5, @SafeParcelable.Param(id = 6) int i6, @SafeParcelable.Param(id = 7) int i7, @SafeParcelable.Param(id = 8) boolean z, @SafeParcelable.Param(id = 9) int i8) {
         this.zza = i;
         this.zzb = i2;
         this.zzc = i3;

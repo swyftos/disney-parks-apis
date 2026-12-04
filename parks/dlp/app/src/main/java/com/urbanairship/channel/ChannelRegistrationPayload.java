@@ -4,13 +4,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
 import androidx.core.util.ObjectsCompat;
-import ch.qos.logback.core.CoreConstants;
-import com.disney.p026id.android.tracker.OneIDTrackerEvent;
-import com.facebook.react.modules.appstate.AppStateModule;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
-import com.tagcommander.lib.p193serverside.schemas.TCVideoEventPropertiesNames;
 import com.urbanairship.UALog;
-import com.urbanairship.actions.FetchDeviceInfoAction;
 import com.urbanairship.deferred.DeferredApiClient;
 import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonMap;
@@ -25,7 +19,7 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class ChannelRegistrationPayload implements JsonSerializable {
 
@@ -288,7 +282,7 @@ public class ChannelRegistrationPayload implements JsonSerializable {
                 try {
                     builder.setTagChanges(getTagChanges(channelRegistrationPayload.tags));
                 } catch (JsonException e) {
-                    UALog.m1742d(e, "ChannelRegistrationPayload - Failed to wrap tag changes to JsonMap", new Object[0]);
+                    UALog.d(e, "ChannelRegistrationPayload - Failed to wrap tag changes to JsonMap", new Object[0]);
                 }
             } else {
                 builder.setTags(false, null);
@@ -363,7 +357,7 @@ public class ChannelRegistrationPayload implements JsonSerializable {
     public JsonValue toJsonValue() {
         JsonMap jsonMap;
         Set<String> set;
-        JsonMap.Builder builderPut = JsonMap.newBuilder().put("device_type", this.deviceType).put("set_tags", this.setTags).put("opt_in", this.optIn).put("push_address", this.pushAddress).put(AppStateModule.APP_STATE_BACKGROUND, this.backgroundEnabled).put(TCEventPropertiesNames.TCD_TIMEZONE, this.timezone).put("locale_language", this.language).put("locale_country", this.country).put("app_version", this.appVersion).put(OneIDTrackerEvent.EVENT_PARAM_SDK_VERSION, this.sdkVersion).put("device_model", this.deviceModel).put("carrier", this.carrier).put(DeferredApiClient.KEY_CONTACT_ID, this.contactId).put("is_activity", this.isActive);
+        JsonMap.Builder builderPut = JsonMap.newBuilder().put("device_type", this.deviceType).put("set_tags", this.setTags).put("opt_in", this.optIn).put("push_address", this.pushAddress).put("background", this.backgroundEnabled).put("timezone", this.timezone).put("locale_language", this.language).put("locale_country", this.country).put("app_version", this.appVersion).put("sdk_version", this.sdkVersion).put("device_model", this.deviceModel).put("carrier", this.carrier).put(DeferredApiClient.KEY_CONTACT_ID, this.contactId).put("is_activity", this.isActive);
         if ("android".equals(this.deviceType) && this.deliveryType != null) {
             builderPut.put("android", JsonMap.newBuilder().put("delivery_type", this.deliveryType).build());
         }
@@ -376,7 +370,7 @@ public class ChannelRegistrationPayload implements JsonSerializable {
             builderPut.put("android_api_version", num.intValue());
         }
         if (this.setTags && (set = this.tags) != null) {
-            builderPut.put(FetchDeviceInfoAction.TAGS_KEY, JsonValue.wrapOpt(set).getList());
+            builderPut.put("tags", JsonValue.wrapOpt(set).getList());
         }
         if (this.setTags && (jsonMap = this.tagChanges) != null) {
             builderPut.put("tag_changes", JsonValue.wrapOpt(jsonMap).getMap());
@@ -389,7 +383,7 @@ public class ChannelRegistrationPayload implements JsonSerializable {
             builderPut.put("permissions", builderNewBuilder.build());
         }
         JsonMap.Builder builderPut2 = JsonMap.newBuilder().put("user_id", this.userId).put("accengage_device_id", this.accengageDeviceId);
-        JsonMap.Builder builderPut3 = JsonMap.newBuilder().put(TCVideoEventPropertiesNames.TCV_CHANNEL, builderPut.build());
+        JsonMap.Builder builderPut3 = JsonMap.newBuilder().put("channel", builderPut.build());
         JsonMap jsonMapBuild = builderPut2.build();
         if (!jsonMapBuild.isEmpty()) {
             builderPut3.put("identity_hints", jsonMapBuild);
@@ -415,24 +409,24 @@ public class ChannelRegistrationPayload implements JsonSerializable {
     }
 
     public int hashCode() {
-        return ObjectsCompat.hash(Boolean.valueOf(this.optIn), Boolean.valueOf(this.backgroundEnabled), this.deviceType, this.pushAddress, Boolean.valueOf(this.setTags), this.tags, this.tagChanges, this.userId, this.timezone, this.language, this.country, this.locationSettings, this.appVersion, this.sdkVersion, this.deviceModel, this.apiVersion, this.carrier, this.accengageDeviceId, this.deliveryType, this.contactId, this.permissions);
+        return ObjectsCompat.hash(new Object[]{Boolean.valueOf(this.optIn), Boolean.valueOf(this.backgroundEnabled), this.deviceType, this.pushAddress, Boolean.valueOf(this.setTags), this.tags, this.tagChanges, this.userId, this.timezone, this.language, this.country, this.locationSettings, this.appVersion, this.sdkVersion, this.deviceModel, this.apiVersion, this.carrier, this.accengageDeviceId, this.deliveryType, this.contactId, this.permissions});
     }
 
     @NonNull
     public String toString() {
-        return "ChannelRegistrationPayload{optIn=" + this.optIn + ", backgroundEnabled=" + this.backgroundEnabled + ", deviceType='" + this.deviceType + CoreConstants.SINGLE_QUOTE_CHAR + ", pushAddress='" + this.pushAddress + CoreConstants.SINGLE_QUOTE_CHAR + ", setTags=" + this.setTags + ", tags=" + this.tags + ", tagChanges=" + this.tagChanges + ", userId='" + this.userId + CoreConstants.SINGLE_QUOTE_CHAR + ", timezone='" + this.timezone + CoreConstants.SINGLE_QUOTE_CHAR + ", language='" + this.language + CoreConstants.SINGLE_QUOTE_CHAR + ", country='" + this.country + CoreConstants.SINGLE_QUOTE_CHAR + ", locationSettings=" + this.locationSettings + ", appVersion='" + this.appVersion + CoreConstants.SINGLE_QUOTE_CHAR + ", sdkVersion='" + this.sdkVersion + CoreConstants.SINGLE_QUOTE_CHAR + ", deviceModel='" + this.deviceModel + CoreConstants.SINGLE_QUOTE_CHAR + ", apiVersion=" + this.apiVersion + ", carrier='" + this.carrier + CoreConstants.SINGLE_QUOTE_CHAR + ", accengageDeviceId='" + this.accengageDeviceId + CoreConstants.SINGLE_QUOTE_CHAR + ", deliveryType='" + this.deliveryType + CoreConstants.SINGLE_QUOTE_CHAR + ", contactId='" + this.contactId + CoreConstants.SINGLE_QUOTE_CHAR + ", isActive=" + this.isActive + ", permissions=" + this.permissions + '}';
+        return "ChannelRegistrationPayload{optIn=" + this.optIn + ", backgroundEnabled=" + this.backgroundEnabled + ", deviceType='" + this.deviceType + "', pushAddress='" + this.pushAddress + "', setTags=" + this.setTags + ", tags=" + this.tags + ", tagChanges=" + this.tagChanges + ", userId='" + this.userId + "', timezone='" + this.timezone + "', language='" + this.language + "', country='" + this.country + "', locationSettings=" + this.locationSettings + ", appVersion='" + this.appVersion + "', sdkVersion='" + this.sdkVersion + "', deviceModel='" + this.deviceModel + "', apiVersion=" + this.apiVersion + ", carrier='" + this.carrier + "', accengageDeviceId='" + this.accengageDeviceId + "', deliveryType='" + this.deliveryType + "', contactId='" + this.contactId + "', isActive=" + this.isActive + ", permissions=" + this.permissions + '}';
     }
 
     static ChannelRegistrationPayload fromJson(JsonValue jsonValue) throws JsonException {
         HashMap map;
         JsonMap jsonMapOptMap = jsonValue.optMap();
-        JsonMap jsonMapOptMap2 = jsonMapOptMap.opt(TCVideoEventPropertiesNames.TCV_CHANNEL).optMap();
+        JsonMap jsonMapOptMap2 = jsonMapOptMap.opt("channel").optMap();
         JsonMap jsonMapOptMap3 = jsonMapOptMap.opt("identity_hints").optMap();
         if (jsonMapOptMap2.isEmpty() && jsonMapOptMap3.isEmpty()) {
             throw new JsonException("Invalid channel payload: " + jsonValue);
         }
         HashSet hashSet = new HashSet();
-        for (JsonValue jsonValue2 : jsonMapOptMap2.opt(FetchDeviceInfoAction.TAGS_KEY).optList()) {
+        for (JsonValue jsonValue2 : jsonMapOptMap2.opt("tags").optList()) {
             if (jsonValue2.isString()) {
                 hashSet.add(jsonValue2.getString());
             } else {
@@ -451,10 +445,10 @@ public class ChannelRegistrationPayload implements JsonSerializable {
         } else {
             map = null;
         }
-        Builder tags = new Builder().setOptIn(jsonMapOptMap2.opt("opt_in").getBoolean(false)).setBackgroundEnabled(jsonMapOptMap2.opt(AppStateModule.APP_STATE_BACKGROUND).getBoolean(false)).setDeviceType(jsonMapOptMap2.opt("device_type").getString()).setPushAddress(jsonMapOptMap2.opt("push_address").getString()).setLanguage(jsonMapOptMap2.opt("locale_language").getString()).setCountry(jsonMapOptMap2.opt("locale_country").getString()).setTimezone(jsonMapOptMap2.opt(TCEventPropertiesNames.TCD_TIMEZONE).getString()).setTags(jsonMapOptMap2.opt("set_tags").getBoolean(false), hashSet);
+        Builder tags = new Builder().setOptIn(jsonMapOptMap2.opt("opt_in").getBoolean(false)).setBackgroundEnabled(jsonMapOptMap2.opt("background").getBoolean(false)).setDeviceType(jsonMapOptMap2.opt("device_type").getString()).setPushAddress(jsonMapOptMap2.opt("push_address").getString()).setLanguage(jsonMapOptMap2.opt("locale_language").getString()).setCountry(jsonMapOptMap2.opt("locale_country").getString()).setTimezone(jsonMapOptMap2.opt("timezone").getString()).setTags(jsonMapOptMap2.opt("set_tags").getBoolean(false), hashSet);
         if (jsonMapOptMap4.isEmpty()) {
             jsonMapOptMap4 = null;
         }
-        return tags.setTagChanges(jsonMapOptMap4).setUserId(jsonMapOptMap3.opt("user_id").getString()).setAccengageDeviceId(jsonMapOptMap3.opt("accengage_device_id").getString()).setLocationSettings(boolValueOf).setAppVersion(jsonMapOptMap2.opt("app_version").getString()).setSdkVersion(jsonMapOptMap2.opt(OneIDTrackerEvent.EVENT_PARAM_SDK_VERSION).getString()).setDeviceModel(jsonMapOptMap2.opt("device_model").getString()).setApiVersion(numValueOf).setCarrier(jsonMapOptMap2.opt("carrier").getString()).setDeliveryType(string).setContactId(jsonMapOptMap2.opt(DeferredApiClient.KEY_CONTACT_ID).getString()).setIsActive(jsonMapOptMap2.opt("is_activity").getBoolean(false)).setPermissions(map).build();
+        return tags.setTagChanges(jsonMapOptMap4).setUserId(jsonMapOptMap3.opt("user_id").getString()).setAccengageDeviceId(jsonMapOptMap3.opt("accengage_device_id").getString()).setLocationSettings(boolValueOf).setAppVersion(jsonMapOptMap2.opt("app_version").getString()).setSdkVersion(jsonMapOptMap2.opt("sdk_version").getString()).setDeviceModel(jsonMapOptMap2.opt("device_model").getString()).setApiVersion(numValueOf).setCarrier(jsonMapOptMap2.opt("carrier").getString()).setDeliveryType(string).setContactId(jsonMapOptMap2.opt(DeferredApiClient.KEY_CONTACT_ID).getString()).setIsActive(jsonMapOptMap2.opt("is_activity").getBoolean(false)).setPermissions(map).build();
     }
 }

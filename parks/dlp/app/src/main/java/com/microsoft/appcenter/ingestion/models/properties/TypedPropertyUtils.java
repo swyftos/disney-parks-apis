@@ -8,10 +8,10 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class TypedPropertyUtils {
     public static TypedProperty create(@NonNull String str) throws JSONException {
-        if ("boolean".equals(str)) {
+        if (BooleanTypedProperty.TYPE.equals(str)) {
             return new BooleanTypedProperty();
         }
         if (DateTimeTypedProperty.TYPE.equals(str)) {
@@ -23,7 +23,7 @@ public class TypedPropertyUtils {
         if (LongTypedProperty.TYPE.equals(str)) {
             return new LongTypedProperty();
         }
-        if ("string".equals(str)) {
+        if (StringTypedProperty.TYPE.equals(str)) {
             return new StringTypedProperty();
         }
         throw new JSONException("Unsupported type: " + str);

@@ -4,10 +4,9 @@ import android.view.View;
 import android.view.ViewGroup;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final class ScrollEventAdapter extends RecyclerView.OnScrollListener {
     private int mAdapterState;
     private ViewPager2.OnPageChangeCallback mCallback;
@@ -63,7 +62,7 @@ final class ScrollEventAdapter extends RecyclerView.OnScrollListener {
             if (!this.mScrollHappened) {
                 int i2 = this.mScrollValues.mPosition;
                 if (i2 != -1) {
-                    dispatchScrolled(i2, BitmapDescriptorFactory.HUE_RED, 0);
+                    dispatchScrolled(i2, 0.0f, 0);
                 }
             } else {
                 ScrollEventValues scrollEventValues = this.mScrollValues;
@@ -195,7 +194,7 @@ final class ScrollEventAdapter extends RecyclerView.OnScrollListener {
             }
             throw new IllegalStateException(String.format(Locale.US, "Page can only be offset by a positive amount, not by %d", Integer.valueOf(scrollEventValues.mOffsetPx)));
         }
-        scrollEventValues.mOffset = height == 0 ? BitmapDescriptorFactory.HUE_RED : i / height;
+        scrollEventValues.mOffset = height == 0 ? 0.0f : i / height;
     }
 
     private void startDrag(boolean z) {
@@ -319,7 +318,7 @@ final class ScrollEventAdapter extends RecyclerView.OnScrollListener {
 
         void reset() {
             this.mPosition = -1;
-            this.mOffset = BitmapDescriptorFactory.HUE_RED;
+            this.mOffset = 0.0f;
             this.mOffsetPx = 0;
         }
     }

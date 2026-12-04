@@ -22,10 +22,9 @@ import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
 import androidx.annotation.RestrictTo;
 import androidx.core.content.ContextCompat;
-import com.urbanairship.util.PendingIntentCompat;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class MediaButtonReceiver extends BroadcastReceiver {
     @Override // android.content.BroadcastReceiver
     public void onReceive(Context context, Intent intent) {
@@ -136,7 +135,7 @@ public class MediaButtonReceiver extends BroadcastReceiver {
         intent.putExtra("android.intent.extra.KEY_EVENT", new KeyEvent(0, keyCode));
         int i = Build.VERSION.SDK_INT;
         intent.addFlags(268435456);
-        return PendingIntent.getBroadcast(context, keyCode, intent, i >= 31 ? PendingIntentCompat.FLAG_MUTABLE : 0);
+        return PendingIntent.getBroadcast(context, keyCode, intent, i >= 31 ? 33554432 : 0);
     }
 
     @RestrictTo({RestrictTo.Scope.LIBRARY})
@@ -173,12 +172,12 @@ public class MediaButtonReceiver extends BroadcastReceiver {
     private static final class Api31 {
         @DoNotInline
         public static boolean instanceOfForegroundServiceStartNotAllowedException(IllegalStateException illegalStateException) {
-            return MediaButtonReceiver$Api31$$ExternalSyntheticApiModelOutline1.m221m(illegalStateException);
+            return MediaButtonReceiver$Api31$$ExternalSyntheticApiModelOutline1.m(illegalStateException);
         }
 
         @DoNotInline
         public static ForegroundServiceStartNotAllowedException castToForegroundServiceStartNotAllowedException(IllegalStateException illegalStateException) {
-            return MediaButtonReceiver$Api31$$ExternalSyntheticApiModelOutline0.m220m(illegalStateException);
+            return MediaButtonReceiver$Api31$$ExternalSyntheticApiModelOutline0.m(illegalStateException);
         }
     }
 }

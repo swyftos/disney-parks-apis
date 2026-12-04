@@ -20,13 +20,11 @@ import org.bouncycastle.jce.spec.GOST3410ParameterSpec;
 import org.bouncycastle.jce.spec.GOST3410PublicKeyParameterSetSpec;
 import org.bouncycastle.jce.spec.GOST3410PublicKeySpec;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class BCGOST3410PublicKey implements GOST3410PublicKey {
     static final long serialVersionUID = -6251023343619275990L;
     private transient GOST3410Params gost3410Spec;
-
-    /* JADX INFO: renamed from: y */
-    private BigInteger f4635y;
+    private BigInteger y;
 
     BCGOST3410PublicKey(SubjectPublicKeyInfo subjectPublicKeyInfo) {
         GOST3410PublicKeyAlgParameters gOST3410PublicKeyAlgParameters = GOST3410PublicKeyAlgParameters.getInstance(subjectPublicKeyInfo.getAlgorithm().getParameters());
@@ -36,7 +34,7 @@ public class BCGOST3410PublicKey implements GOST3410PublicKey {
             for (int i = 0; i != octets.length; i++) {
                 bArr[i] = octets[(octets.length - 1) - i];
             }
-            this.f4635y = new BigInteger(1, bArr);
+            this.y = new BigInteger(1, bArr);
             this.gost3410Spec = GOST3410ParameterSpec.fromPublicKeyAlg(gOST3410PublicKeyAlgParameters);
         } catch (IOException unused) {
             throw new IllegalArgumentException("invalid info structure in GOST3410 public key");
@@ -44,17 +42,17 @@ public class BCGOST3410PublicKey implements GOST3410PublicKey {
     }
 
     BCGOST3410PublicKey(GOST3410PublicKeyParameters gOST3410PublicKeyParameters, GOST3410ParameterSpec gOST3410ParameterSpec) {
-        this.f4635y = gOST3410PublicKeyParameters.getY();
+        this.y = gOST3410PublicKeyParameters.getY();
         this.gost3410Spec = gOST3410ParameterSpec;
     }
 
     BCGOST3410PublicKey(GOST3410PublicKey gOST3410PublicKey) {
-        this.f4635y = gOST3410PublicKey.getY();
+        this.y = gOST3410PublicKey.getY();
         this.gost3410Spec = gOST3410PublicKey.getParameters();
     }
 
     BCGOST3410PublicKey(GOST3410PublicKeySpec gOST3410PublicKeySpec) {
-        this.f4635y = gOST3410PublicKeySpec.getY();
+        this.y = gOST3410PublicKeySpec.getY();
         this.gost3410Spec = new GOST3410ParameterSpec(new GOST3410PublicKeyParameterSetSpec(gOST3410PublicKeySpec.getP(), gOST3410PublicKeySpec.getQ(), gOST3410PublicKeySpec.getA()));
     }
 
@@ -71,17 +69,17 @@ public class BCGOST3410PublicKey implements GOST3410PublicKey {
     }
 
     private void writeObject(ObjectOutputStream objectOutputStream) throws IOException {
-        Object a2;
+        Object a;
         objectOutputStream.defaultWriteObject();
         if (this.gost3410Spec.getPublicKeyParamSetOID() != null) {
-            a2 = this.gost3410Spec.getPublicKeyParamSetOID();
+            a = this.gost3410Spec.getPublicKeyParamSetOID();
         } else {
             objectOutputStream.writeObject(null);
             objectOutputStream.writeObject(this.gost3410Spec.getPublicKeyParameters().getP());
             objectOutputStream.writeObject(this.gost3410Spec.getPublicKeyParameters().getQ());
-            a2 = this.gost3410Spec.getPublicKeyParameters().getA();
+            a = this.gost3410Spec.getPublicKeyParameters().getA();
         }
-        objectOutputStream.writeObject(a2);
+        objectOutputStream.writeObject(a);
         objectOutputStream.writeObject(this.gost3410Spec.getDigestParamSetOID());
         objectOutputStream.writeObject(this.gost3410Spec.getEncryptionParamSetOID());
     }
@@ -91,7 +89,7 @@ public class BCGOST3410PublicKey implements GOST3410PublicKey {
             return false;
         }
         BCGOST3410PublicKey bCGOST3410PublicKey = (BCGOST3410PublicKey) obj;
-        return this.f4635y.equals(bCGOST3410PublicKey.f4635y) && this.gost3410Spec.equals(bCGOST3410PublicKey.gost3410Spec);
+        return this.y.equals(bCGOST3410PublicKey.y) && this.gost3410Spec.equals(bCGOST3410PublicKey.gost3410Spec);
     }
 
     @Override // java.security.Key
@@ -126,16 +124,16 @@ public class BCGOST3410PublicKey implements GOST3410PublicKey {
 
     @Override // org.bouncycastle.jce.interfaces.GOST3410PublicKey
     public BigInteger getY() {
-        return this.f4635y;
+        return this.y;
     }
 
     public int hashCode() {
-        return this.gost3410Spec.hashCode() ^ this.f4635y.hashCode();
+        return this.gost3410Spec.hashCode() ^ this.y.hashCode();
     }
 
     public String toString() {
         try {
-            return GOSTUtil.publicKeyToString("GOST3410", this.f4635y, ((GOST3410PublicKeyParameters) GOST3410Util.generatePublicKeyParameter(this)).getParameters());
+            return GOSTUtil.publicKeyToString("GOST3410", this.y, ((GOST3410PublicKeyParameters) GOST3410Util.generatePublicKeyParameter(this)).getParameters());
         } catch (InvalidKeyException e) {
             throw new IllegalStateException(e.getMessage());
         }

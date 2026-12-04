@@ -10,10 +10,9 @@ import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
 import com.google.common.collect.ImmutableList;
-import java.util.Collection;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class BundleListRetriever extends Binder {
     private static final int SUGGESTED_MAX_IPC_SIZE;
@@ -24,10 +23,9 @@ public final class BundleListRetriever extends Binder {
     }
 
     public BundleListRetriever(List<Bundle> list) {
-        this.list = ImmutableList.copyOf((Collection) list);
+        this.list = ImmutableList.copyOf(list);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @Override // android.os.Binder
     protected boolean onTransact(int i, Parcel parcel, @Nullable Parcel parcel2, int i2) throws RemoteException {
         if (i != 1) {

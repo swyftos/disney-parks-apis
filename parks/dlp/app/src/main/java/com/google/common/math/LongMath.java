@@ -1,10 +1,5 @@
 package com.google.common.math;
 
-import androidx.media3.common.C0740C;
-import androidx.media3.exoplayer.audio.SilenceSkippingAudioProcessor;
-import androidx.media3.exoplayer.upstream.CmcdData;
-import androidx.media3.extractor.p007ts.TsExtractor;
-import com.contentsquare.android.api.Currencies;
 import com.google.common.annotations.GwtCompatible;
 import com.google.common.annotations.GwtIncompatible;
 import com.google.common.base.Ascii;
@@ -14,18 +9,16 @@ import com.google.common.primitives.UnsignedLongs;
 import com.google.mlkit.common.MlKitException;
 import com.microsoft.appcenter.crashes.utils.ErrorLogHelper;
 import java.math.RoundingMode;
-import okhttp3.internal.connection.RealConnection;
-import org.bouncycastle.asn1.cmc.BodyPartID;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible(emulated = true)
 public final class LongMath {
-    static final byte[] maxLog10ForLeadingZeros = {19, Ascii.DC2, Ascii.DC2, Ascii.DC2, Ascii.DC2, 17, 17, 17, Ascii.DLE, Ascii.DLE, Ascii.DLE, Ascii.f3531SI, Ascii.f3531SI, Ascii.f3531SI, Ascii.f3531SI, Ascii.f3532SO, Ascii.f3532SO, Ascii.f3532SO, Ascii.f3522CR, Ascii.f3522CR, Ascii.f3522CR, Ascii.f3524FF, Ascii.f3524FF, Ascii.f3524FF, Ascii.f3524FF, Ascii.f3535VT, Ascii.f3535VT, Ascii.f3535VT, 10, 10, 10, 9, 9, 9, 9, 8, 8, 8, 7, 7, 7, 6, 6, 6, 6, 5, 5, 5, 4, 4, 4, 3, 3, 3, 3, 2, 2, 2, 1, 1, 1, 0, 0, 0};
-    static final long[] powersOf10 = {1, 10, 100, 1000, 10000, SilenceSkippingAudioProcessor.DEFAULT_MINIMUM_SILENCE_DURATION_US, 1000000, 10000000, 100000000, C0740C.NANOS_PER_SECOND, RealConnection.IDLE_CONNECTION_HEALTHY_NS, 100000000000L, 1000000000000L, 10000000000000L, 100000000000000L, 1000000000000000L, 10000000000000000L, 100000000000000000L, 1000000000000000000L};
+    static final byte[] maxLog10ForLeadingZeros = {19, Ascii.DC2, Ascii.DC2, Ascii.DC2, Ascii.DC2, 17, 17, 17, Ascii.DLE, Ascii.DLE, Ascii.DLE, Ascii.SI, Ascii.SI, Ascii.SI, Ascii.SI, Ascii.SO, Ascii.SO, Ascii.SO, Ascii.CR, Ascii.CR, Ascii.CR, Ascii.FF, Ascii.FF, Ascii.FF, Ascii.FF, Ascii.VT, Ascii.VT, Ascii.VT, 10, 10, 10, 9, 9, 9, 9, 8, 8, 8, 7, 7, 7, 6, 6, 6, 6, 5, 5, 5, 4, 4, 4, 3, 3, 3, 3, 2, 2, 2, 1, 1, 1, 0, 0, 0};
+    static final long[] powersOf10 = {1, 10, 100, 1000, 10000, 100000, 1000000, 10000000, 100000000, 1000000000, 10000000000L, 100000000000L, 1000000000000L, 10000000000000L, 100000000000000L, 1000000000000000L, 10000000000000000L, 100000000000000000L, 1000000000000000000L};
     static final long[] halfPowersOf10 = {3, 31, 316, 3162, 31622, 316227, 3162277, 31622776, 316227766, 3162277660L, 31622776601L, 316227766016L, 3162277660168L, 31622776601683L, 316227766016837L, 3162277660168379L, 31622776601683793L, 316227766016837933L, 3162277660168379331L};
     static final long[] factorials = {1, 1, 2, 6, 24, 120, 720, 5040, 40320, 362880, 3628800, 39916800, 479001600, 6227020800L, 87178291200L, 1307674368000L, 20922789888000L, 355687428096000L, 6402373705728000L, 121645100408832000L, 2432902008176640000L};
-    static final int[] biggestBinomials = {Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, 3810779, 121977, 16175, 4337, 1733, 887, 534, 361, 265, MlKitException.CODE_SCANNER_PIPELINE_INFERENCE_ERROR, 169, 143, ErrorLogHelper.MAX_PROPERTY_ITEM_LENGTH, 111, 101, 94, 88, 83, 79, 76, 74, 72, 70, 69, 68, 67, 67, 66, 66, 66, 66};
-    static final int[] biggestSimpleBinomials = {Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, 2642246, 86251, 11724, 3218, 1313, 684, 419, 287, Currencies.DOP, 169, TsExtractor.TS_STREAM_TYPE_DTS_UHD, 119, 105, 95, 87, 81, 76, 73, 70, 68, 66, 64, 63, 62, 62, 61, 61, 61};
+    static final int[] biggestBinomials = {Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, 3810779, 121977, 16175, 4337, 1733, 887, 534, 361, 265, MlKitException.CODE_SCANNER_PIPELINE_INFERENCE_ERROR, 169, 143, ErrorLogHelper.MAX_PROPERTY_ITEM_LENGTH, 111, MlKitException.NOT_ENOUGH_SPACE, 94, 88, 83, 79, 76, 74, 72, 70, 69, 68, 67, 67, 66, 66, 66, 66};
+    static final int[] biggestSimpleBinomials = {Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, 2642246, 86251, 11724, 3218, 1313, 684, 419, 287, 214, 169, 139, 119, 105, 95, 87, 81, 76, 73, 70, 68, 66, 64, 63, 62, 62, 61, 61, 61};
     private static final long[][] millerRabinBaseSets = {new long[]{291830, 126401071349994536L}, new long[]{885594168, 725270293939359937L, 3569819667048198375L}, new long[]{273919523040L, 15, 7363882082L, 992620450144556L}, new long[]{47636622961200L, 2, 2570940, 211991001, 3749873356L}, new long[]{7999252175582850L, 2, 4130806001517L, 149795463772692060L, 186635894390467037L, 3967304179347715805L}, new long[]{585226005592931976L, 2, 123635709730000L, 9233062284813009L, 43835965440333360L, 761179012939631437L, 1263739024124850375L}, new long[]{Long.MAX_VALUE, 2, 325, 9375, 28178, 450775, 9780504, 1795265022}};
 
     static boolean fitsInInt(long j) {
@@ -67,8 +60,8 @@ public final class LongMath {
         return 1 << (63 - Long.numberOfLeadingZeros(j));
     }
 
-    /* JADX INFO: renamed from: com.google.common.math.LongMath$1 */
-    static /* synthetic */ class C40791 {
+    /* JADX INFO: renamed from: com.google.common.math.LongMath$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$java$math$RoundingMode;
 
         static {
@@ -111,7 +104,7 @@ public final class LongMath {
 
     public static int log2(long j, RoundingMode roundingMode) {
         MathPreconditions.checkPositive("x", j);
-        switch (C40791.$SwitchMap$java$math$RoundingMode[roundingMode.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$java$math$RoundingMode[roundingMode.ordinal()]) {
             case 1:
                 MathPreconditions.checkRoundingUnnecessary(isPowerOfTwo(j));
                 break;
@@ -138,7 +131,7 @@ public final class LongMath {
         MathPreconditions.checkPositive("x", j);
         int iLog10Floor = log10Floor(j);
         long j2 = powersOf10[iLog10Floor];
-        switch (C40791.$SwitchMap$java$math$RoundingMode[roundingMode.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$java$math$RoundingMode[roundingMode.ordinal()]) {
             case 1:
                 MathPreconditions.checkRoundingUnnecessary(j == j2);
             case 2:
@@ -211,7 +204,7 @@ public final class LongMath {
         }
         long jSqrt = (long) Math.sqrt(j);
         long j2 = jSqrt * jSqrt;
-        switch (C40791.$SwitchMap$java$math$RoundingMode[roundingMode.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$java$math$RoundingMode[roundingMode.ordinal()]) {
             case 1:
                 MathPreconditions.checkRoundingUnnecessary(j2 == j);
                 return jSqrt;
@@ -240,7 +233,7 @@ public final class LongMath {
             return j3;
         }
         int i = ((int) ((j ^ j2) >> 63)) | 1;
-        switch (C40791.$SwitchMap$java$math$RoundingMode[roundingMode.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$java$math$RoundingMode[roundingMode.ordinal()]) {
             case 1:
                 MathPreconditions.checkRoundingUnnecessary(j4 == 0);
                 return j3;
@@ -291,7 +284,7 @@ public final class LongMath {
     }
 
     public static long gcd(long j, long j2) {
-        MathPreconditions.checkNonNegative(CmcdData.Factory.OBJECT_TYPE_AUDIO_ONLY, j);
+        MathPreconditions.checkNonNegative("a", j);
         MathPreconditions.checkNonNegative("b", j2);
         if (j == 0) {
             return j2;
@@ -578,8 +571,8 @@ public final class LongMath {
             long mulMod(long j, long j2, long j3) {
                 long j4 = j >>> 32;
                 long j5 = j2 >>> 32;
-                long j6 = j & BodyPartID.bodyIdMax;
-                long j7 = j2 & BodyPartID.bodyIdMax;
+                long j6 = j & 4294967295L;
+                long j7 = j2 & 4294967295L;
                 long jTimes2ToThe32Mod = times2ToThe32Mod(j4 * j5, j3) + (j4 * j7);
                 if (jTimes2ToThe32Mod < 0) {
                     jTimes2ToThe32Mod = UnsignedLongs.remainder(jTimes2ToThe32Mod, j3);
@@ -590,7 +583,7 @@ public final class LongMath {
             @Override // com.google.common.math.LongMath.MillerRabinTester
             long squareMod(long j, long j2) {
                 long j3 = j >>> 32;
-                long j4 = j & BodyPartID.bodyIdMax;
+                long j4 = j & 4294967295L;
                 long jTimes2ToThe32Mod = times2ToThe32Mod(j3 * j3, j2);
                 long jRemainder = j3 * j4 * 2;
                 if (jRemainder < 0) {
@@ -604,7 +597,7 @@ public final class LongMath {
 
         abstract long squareMod(long j, long j2);
 
-        /* synthetic */ MillerRabinTester(C40791 c40791) {
+        /* synthetic */ MillerRabinTester(AnonymousClass1 anonymousClass1) {
             this();
         }
 
@@ -655,7 +648,7 @@ public final class LongMath {
         double d = j;
         long jFloor = (long) d;
         int iCompare = jFloor == Long.MAX_VALUE ? -1 : Longs.compare(j, jFloor);
-        int[] iArr = C40791.$SwitchMap$java$math$RoundingMode;
+        int[] iArr = AnonymousClass1.$SwitchMap$java$math$RoundingMode;
         switch (iArr[roundingMode.ordinal()]) {
             case 1:
                 MathPreconditions.checkRoundingUnnecessary(iCompare == 0);

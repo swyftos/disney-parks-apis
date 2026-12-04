@@ -10,9 +10,9 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.autofill.inline.common.SlicedContent;
-import androidx.autofill.inline.p004v1.InlineSuggestionUi;
+import androidx.autofill.inline.v1.InlineSuggestionUi;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @RequiresApi(api = 30)
 public final class Renderer {
     @NonNull

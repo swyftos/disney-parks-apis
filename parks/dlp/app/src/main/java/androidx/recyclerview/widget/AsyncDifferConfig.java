@@ -6,7 +6,7 @@ import androidx.annotation.RestrictTo;
 import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class AsyncDifferConfig<T> {
     private final Executor mBackgroundThreadExecutor;
     private final DiffUtil.ItemCallback mDiffCallback;

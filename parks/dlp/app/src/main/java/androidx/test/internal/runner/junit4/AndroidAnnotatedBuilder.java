@@ -9,7 +9,7 @@ import org.junit.runner.RunWith;
 import org.junit.runner.Runner;
 import org.junit.runners.model.RunnerBuilder;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class AndroidAnnotatedBuilder extends AnnotatedBuilder {
     private final AndroidRunnerParams androidRunnerParams;
 
@@ -18,12 +18,11 @@ public class AndroidAnnotatedBuilder extends AnnotatedBuilder {
         this.androidRunnerParams = androidRunnerParams;
     }
 
-    @Override // org.junit.internal.builders.AnnotatedBuilder, org.junit.runners.model.RunnerBuilder
     public Runner runnerForClass(Class<?> cls) throws Exception {
         try {
-            RunWith runWith = (RunWith) cls.getAnnotation(RunWith.class);
-            if (runWith != null && AndroidJUnit4.class.equals(runWith.value())) {
-                Class<? extends Runner> clsValue = runWith.value();
+            RunWith annotation = cls.getAnnotation(RunWith.class);
+            if (annotation != null && AndroidJUnit4.class.equals(annotation.value())) {
+                Class<? extends Runner> clsValue = annotation.value();
                 try {
                     Runner runnerBuildAndroidRunner = buildAndroidRunner(clsValue, cls);
                     if (runnerBuildAndroidRunner != null) {

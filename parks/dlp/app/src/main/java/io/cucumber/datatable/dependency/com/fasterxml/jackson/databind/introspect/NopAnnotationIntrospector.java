@@ -5,7 +5,7 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.Annotatio
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.cfg.PackageVersion;
 import java.io.Serializable;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class NopAnnotationIntrospector extends AnnotationIntrospector implements Serializable {
     public static final NopAnnotationIntrospector instance = new NopAnnotationIntrospector() { // from class: io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.introspect.NopAnnotationIntrospector.1
         private static final long serialVersionUID = 1;

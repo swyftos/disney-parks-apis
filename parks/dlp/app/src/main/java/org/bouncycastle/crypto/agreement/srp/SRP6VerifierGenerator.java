@@ -4,29 +4,25 @@ import java.math.BigInteger;
 import org.bouncycastle.crypto.Digest;
 import org.bouncycastle.crypto.params.SRP6GroupParameters;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class SRP6VerifierGenerator {
-
-    /* JADX INFO: renamed from: N */
-    protected BigInteger f4166N;
+    protected BigInteger N;
     protected Digest digest;
-
-    /* JADX INFO: renamed from: g */
-    protected BigInteger f4167g;
+    protected BigInteger g;
 
     public BigInteger generateVerifier(byte[] bArr, byte[] bArr2, byte[] bArr3) {
-        return this.f4167g.modPow(SRP6Util.calculateX(this.digest, this.f4166N, bArr, bArr2, bArr3), this.f4166N);
+        return this.g.modPow(SRP6Util.calculateX(this.digest, this.N, bArr, bArr2, bArr3), this.N);
     }
 
     public void init(BigInteger bigInteger, BigInteger bigInteger2, Digest digest) {
-        this.f4166N = bigInteger;
-        this.f4167g = bigInteger2;
+        this.N = bigInteger;
+        this.g = bigInteger2;
         this.digest = digest;
     }
 
     public void init(SRP6GroupParameters sRP6GroupParameters, Digest digest) {
-        this.f4166N = sRP6GroupParameters.getN();
-        this.f4167g = sRP6GroupParameters.getG();
+        this.N = sRP6GroupParameters.getN();
+        this.g = sRP6GroupParameters.getG();
         this.digest = digest;
     }
 }

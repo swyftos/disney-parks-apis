@@ -8,7 +8,7 @@ import okio.BufferedSink;
 import okio.BufferedSource;
 import okio.ByteString;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class JsonReader implements Closeable {
     private static final String[] REPLACEMENT_CHARS = new String[128];
     boolean failOnUnknown;
@@ -73,8 +73,7 @@ public abstract class JsonReader implements Closeable {
         strArr[12] = "\\f";
     }
 
-    /* JADX INFO: renamed from: of */
-    public static JsonReader m433of(BufferedSource bufferedSource) {
+    public static JsonReader of(BufferedSource bufferedSource) {
         return new JsonUtf8Reader(bufferedSource);
     }
 
@@ -117,8 +116,7 @@ public abstract class JsonReader implements Closeable {
             this.doubleQuoteSuffix = options;
         }
 
-        /* JADX INFO: renamed from: of */
-        public static Options m434of(String... strArr) {
+        public static Options of(String... strArr) {
             try {
                 ByteString[] byteStringArr = new ByteString[strArr.length];
                 Buffer buffer = new Buffer();
@@ -127,7 +125,7 @@ public abstract class JsonReader implements Closeable {
                     buffer.readByte();
                     byteStringArr[i] = buffer.readByteString();
                 }
-                return new Options((String[]) strArr.clone(), okio.Options.m1934of(byteStringArr));
+                return new Options((String[]) strArr.clone(), okio.Options.of(byteStringArr));
             } catch (IOException e) {
                 throw new AssertionError(e);
             }
@@ -136,7 +134,7 @@ public abstract class JsonReader implements Closeable {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX WARN: Code duplicated, block: B:16:0x002b  */
-    public static void string(BufferedSink bufferedSink, String str) throws IOException {
+    public static void string(BufferedSink bufferedSink, String str) {
         String str2;
         String[] strArr = REPLACEMENT_CHARS;
         bufferedSink.writeByte(34);

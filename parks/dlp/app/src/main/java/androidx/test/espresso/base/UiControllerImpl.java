@@ -30,7 +30,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.FutureTask;
 import javax.inject.Provider;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final class UiControllerImpl implements InterruptableUiController, Handler.Callback, IdlingUiController {
     private static final Callable NO_OP = new Callable<Void>() { // from class: androidx.test.espresso.base.UiControllerImpl.1
         @Override // java.util.concurrent.Callable
@@ -51,25 +51,23 @@ final class UiControllerImpl implements InterruptableUiController, Handler.Callb
     private int generation = 0;
     private final BitSet conditionSet = IdleCondition.createConditionSet();
 
-    /* JADX INFO: renamed from: androidx.test.espresso.base.UiControllerImpl$7 */
-    static /* synthetic */ class C13547 {
-
-        /* JADX INFO: renamed from: $SwitchMap$androidx$test$espresso$base$UiControllerImpl$IdleCondition */
-        static final /* synthetic */ int[] f165x22726293;
+    /* JADX INFO: renamed from: androidx.test.espresso.base.UiControllerImpl$7, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass7 {
+        static final /* synthetic */ int[] $SwitchMap$androidx$test$espresso$base$UiControllerImpl$IdleCondition;
 
         static {
             int[] iArr = new int[IdleCondition.values().length];
-            f165x22726293 = iArr;
+            $SwitchMap$androidx$test$espresso$base$UiControllerImpl$IdleCondition = iArr;
             try {
                 iArr[IdleCondition.ASYNC_TASKS_HAVE_IDLED.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f165x22726293[IdleCondition.COMPAT_TASKS_HAVE_IDLED.ordinal()] = 2;
+                $SwitchMap$androidx$test$espresso$base$UiControllerImpl$IdleCondition[IdleCondition.COMPAT_TASKS_HAVE_IDLED.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                f165x22726293[IdleCondition.DYNAMIC_TASKS_HAVE_IDLED.ordinal()] = 3;
+                $SwitchMap$androidx$test$espresso$base$UiControllerImpl$IdleCondition[IdleCondition.DYNAMIC_TASKS_HAVE_IDLED.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
         }
@@ -316,7 +314,7 @@ final class UiControllerImpl implements InterruptableUiController, Handler.Callb
         IdleCondition idleCondition = IdleCondition.KEY_INJECT_HAS_COMPLETED;
         SignalingTask signalingTask = new SignalingTask(callable, idleCondition, this.generation);
         this.keyEventExecutor.submit(signalingTask);
-        loopUntil(idleCondition, (IdleNotifier) this.dynamicIdleProvider.get2());
+        loopUntil(idleCondition, (IdleNotifier) this.dynamicIdleProvider.get());
         try {
             Preconditions.checkState(signalingTask.isDone(), "Key injection was signaled - but it wasnt done.");
             return ((Boolean) signalingTask.get()).booleanValue();
@@ -346,7 +344,7 @@ final class UiControllerImpl implements InterruptableUiController, Handler.Callb
         IdleCondition idleCondition = IdleCondition.MOTION_INJECTION_HAS_COMPLETED;
         SignalingTask signalingTask = new SignalingTask(callable, idleCondition, this.generation);
         this.keyEventExecutor.submit(signalingTask);
-        loopUntil(idleCondition, (IdleNotifier) this.dynamicIdleProvider.get2());
+        loopUntil(idleCondition, (IdleNotifier) this.dynamicIdleProvider.get());
         try {
             try {
                 Preconditions.checkState(signalingTask.isDone(), "Motion event injection was signaled - but it wasnt done.");
@@ -400,7 +398,7 @@ final class UiControllerImpl implements InterruptableUiController, Handler.Callb
         IdleCondition idleCondition = IdleCondition.MOTION_INJECTION_HAS_COMPLETED;
         SignalingTask signalingTask = new SignalingTask(callable, idleCondition, this.generation);
         this.keyEventExecutor.submit(signalingTask);
-        loopUntil(idleCondition, (IdleNotifier) this.dynamicIdleProvider.get2());
+        loopUntil(idleCondition, (IdleNotifier) this.dynamicIdleProvider.get());
         try {
             try {
                 Preconditions.checkState(signalingTask.isDone(), "MotionEvents injection was signaled - but it wasnt done.");
@@ -479,7 +477,7 @@ final class UiControllerImpl implements InterruptableUiController, Handler.Callb
         Preconditions.checkState(!idleCondition.isSignaled(this.conditionSet), "recursion detected!");
         Preconditions.checkArgument(j > 0);
         this.controllerHandler.postAtTime(new SignalingTask(NO_OP, idleCondition, this.generation), Integer.valueOf(this.generation), SystemClock.uptimeMillis() + j);
-        loopUntil(idleCondition, (IdleNotifier) this.dynamicIdleProvider.get2());
+        loopUntil(idleCondition, (IdleNotifier) this.dynamicIdleProvider.get());
         loopMainThreadUntilIdle();
     }
 
@@ -487,7 +485,7 @@ final class UiControllerImpl implements InterruptableUiController, Handler.Callb
     public void loopMainThreadUntilIdle() {
         initialize();
         Preconditions.checkState(Looper.myLooper() == this.mainLooper, "Expecting to be on main thread!");
-        IdleNotifier idleNotifierLoopUntil = (IdleNotifier) this.dynamicIdleProvider.get2();
+        IdleNotifier idleNotifierLoopUntil = (IdleNotifier) this.dynamicIdleProvider.get();
         while (true) {
             EnumSet enumSetNoneOf = EnumSet.noneOf(IdleCondition.class);
             if (!this.asyncIdle.isIdleNow()) {
@@ -576,14 +574,14 @@ final class UiControllerImpl implements InterruptableUiController, Handler.Callb
                 IdleCondition idleCondition = (IdleCondition) it2.next();
                 if (!idleCondition.isSignaled(this.conditionSet)) {
                     arrayListNewArrayList.add(idleCondition.name());
-                    int i = C13547.f165x22726293[idleCondition.ordinal()];
+                    int i = AnonymousClass7.$SwitchMap$androidx$test$espresso$base$UiControllerImpl$IdleCondition[idleCondition.ordinal()];
                     if (i != 1) {
                         if (i != 2) {
                             if (i == 3 && (dynamicIdlingResourceErrorPolicy.getDisableOnTimeout() || (!masterIdlingPolicy.getTimeoutIfDebuggerAttached() && Debug.isDebuggerConnected()))) {
                                 idleNotifier.cancelCallback();
                                 NoopIdleNotificationCallbackIdleNotifierProvider noopIdleNotificationCallbackIdleNotifierProvider = new NoopIdleNotificationCallbackIdleNotifierProvider();
                                 this.dynamicIdleProvider = noopIdleNotificationCallbackIdleNotifierProvider;
-                                idleNotifier = (IdleNotifier) noopIdleNotificationCallbackIdleNotifierProvider.get2();
+                                idleNotifier = (IdleNotifier) noopIdleNotificationCallbackIdleNotifierProvider.get();
                             }
                         } else if (masterIdlingPolicy.getDisableOnTimeout() || (!masterIdlingPolicy.getTimeoutIfDebuggerAttached() && Debug.isDebuggerConnected())) {
                             this.compatIdle.cancelCallback();

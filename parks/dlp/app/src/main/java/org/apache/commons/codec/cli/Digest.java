@@ -10,8 +10,10 @@ import java.util.Locale;
 import org.apache.commons.codec.binary.Hex;
 import org.apache.commons.codec.digest.DigestUtils;
 import org.apache.commons.codec.digest.MessageDigestAlgorithms;
+import org.apache.commons.codec.language.bm.Rule;
+import org.apache.commons.lang3.StringUtils;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class Digest {
     private final String algorithm;
     private final String[] args;
@@ -59,7 +61,7 @@ public class Digest {
     }
 
     private void run() {
-        if (this.algorithm.equalsIgnoreCase("ALL") || this.algorithm.equals("*")) {
+        if (this.algorithm.equalsIgnoreCase(Rule.ALL) || this.algorithm.equals("*")) {
             run(MessageDigestAlgorithms.values());
             return;
         }
@@ -74,7 +76,7 @@ public class Digest {
     private void run(String[] strArr) {
         for (String str : strArr) {
             if (DigestUtils.isAvailable(str)) {
-                run(str + " ", str);
+                run(str + StringUtils.SPACE, str);
             }
         }
     }

@@ -1,12 +1,5 @@
 package kotlin.reflect.jvm.internal.impl.resolve;
 
-import androidx.media3.exoplayer.upstream.CmcdData;
-import androidx.media3.extractor.p007ts.TsExtractor;
-import ch.qos.logback.core.net.SyslogConstants;
-import com.contentsquare.android.api.Currencies;
-import com.disney.p026id.android.tracker.OneIDTrackerEvent;
-import com.facebook.imagepipeline.transcoder.JpegTranscoderUtils;
-import com.urbanairship.json.matchers.ExactValueMatcher;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -22,6 +15,7 @@ import java.util.ServiceLoader;
 import java.util.Set;
 import kotlin.Pair;
 import kotlin.Unit;
+import kotlin.collections.AbstractMutableSet;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
@@ -63,7 +57,7 @@ import org.bouncycastle.bcpg.PublicKeyAlgorithmTags;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class OverridingUtil {
     public static final OverridingUtil DEFAULT;
     private static final KotlinTypeChecker.TypeConstructorEquality DEFAULT_TYPE_CONSTRUCTOR_EQUALITY;
@@ -86,8 +80,8 @@ public class OverridingUtil {
                             switch (i) {
                                 default:
                                     switch (i) {
-                                        case SyslogConstants.LOG_FTP /* 88 */:
-                                        case TsExtractor.TS_STREAM_TYPE_DVBSUBS /* 89 */:
+                                        case 88:
+                                        case 89:
                                         case 90:
                                             break;
                                         default:
@@ -96,7 +90,7 @@ public class OverridingUtil {
                                     }
                                 case 78:
                                 case 79:
-                                case 80:
+                                case EACTags.UNIFORM_RESOURCE_LOCATOR /* 80 */:
                                 case EACTags.ANSWER_TO_RESET /* 81 */:
                                 case EACTags.HISTORICAL_BYTES /* 82 */:
                                     str = "@NotNull method %s.%s must not return null";
@@ -108,7 +102,7 @@ public class OverridingUtil {
                         case 33:
                         case 34:
                         case 35:
-                        case 36:
+                        case EACTags.APPLICATION_EXPIRATION_DATE /* 36 */:
                         case 37:
                             str = "@NotNull method %s.%s must not return null";
                             break;
@@ -139,7 +133,7 @@ public class OverridingUtil {
                         case 33:
                         case 34:
                         case 35:
-                        case 36:
+                        case EACTags.APPLICATION_EXPIRATION_DATE /* 36 */:
                         case 37:
                             i2 = 2;
                             break;
@@ -147,15 +141,15 @@ public class OverridingUtil {
                             switch (i) {
                                 case 78:
                                 case 79:
-                                case 80:
+                                case EACTags.UNIFORM_RESOURCE_LOCATOR /* 80 */:
                                 case EACTags.ANSWER_TO_RESET /* 81 */:
                                 case EACTags.HISTORICAL_BYTES /* 82 */:
                                     i2 = 2;
                                     break;
                                 default:
                                     switch (i) {
-                                        case SyslogConstants.LOG_FTP /* 88 */:
-                                        case TsExtractor.TS_STREAM_TYPE_DVBSUBS /* 89 */:
+                                        case 88:
+                                        case 89:
                                         case 90:
                                             i2 = 2;
                                             break;
@@ -213,17 +207,17 @@ public class OverridingUtil {
             case 33:
             case 34:
             case 35:
-            case 36:
+            case EACTags.APPLICATION_EXPIRATION_DATE /* 36 */:
             case 37:
-            case 42:
-            case 43:
+            case EACTags.CURRENCY_CODE /* 42 */:
+            case EACTags.DATE_OF_BIRTH /* 43 */:
             case 78:
             case 79:
-            case 80:
+            case EACTags.UNIFORM_RESOURCE_LOCATOR /* 80 */:
             case EACTags.ANSWER_TO_RESET /* 81 */:
             case EACTags.HISTORICAL_BYTES /* 82 */:
-            case SyslogConstants.LOG_FTP /* 88 */:
-            case TsExtractor.TS_STREAM_TYPE_DVBSUBS /* 89 */:
+            case 88:
+            case 89:
             case 90:
             case 93:
             case 96:
@@ -246,25 +240,25 @@ public class OverridingUtil {
             case 19:
             case 22:
             case 28:
-            case 38:
+            case EACTags.CARD_EFFECTIVE_DATE /* 38 */:
                 objArr[0] = "superDescriptor";
                 break;
             case 20:
             case 23:
             case 29:
-            case 39:
+            case EACTags.INTERCHANGE_CONTROL /* 39 */:
                 objArr[0] = "subDescriptor";
                 break;
             case 40:
                 objArr[0] = "firstParameters";
                 break;
-            case 41:
+            case EACTags.INTERCHANGE_PROFILE /* 41 */:
                 objArr[0] = "secondParameters";
                 break;
-            case 44:
+            case EACTags.CARDHOLDER_NATIONALITY /* 44 */:
                 objArr[0] = "typeInSuper";
                 break;
-            case 45:
+            case EACTags.LANGUAGE_PREFERENCES /* 45 */:
                 objArr[0] = "typeInSub";
                 break;
             case 46:
@@ -272,7 +266,7 @@ public class OverridingUtil {
             case EACTags.DEPRECATED /* 75 */:
                 objArr[0] = "typeCheckerState";
                 break;
-            case 47:
+            case EACTags.PIN_USAGE_POLICY /* 47 */:
                 objArr[0] = "superTypeParameter";
                 break;
             case 48:
@@ -281,16 +275,16 @@ public class OverridingUtil {
             case 50:
                 objArr[0] = "name";
                 break;
-            case 51:
+            case EACTags.TRANSACTION_DATE /* 51 */:
                 objArr[0] = "membersFromSupertypes";
                 break;
-            case 52:
+            case EACTags.CARD_SEQUENCE_NUMBER /* 52 */:
                 objArr[0] = "membersFromCurrent";
                 break;
             case EACTags.SEX /* 53 */:
             case EACTags.DYNAMIC_EXTERNAL_AUTHENTIFICATION /* 59 */:
             case PacketTags.EXPERIMENTAL_3 /* 62 */:
-            case Currencies.BZD /* 84 */:
+            case 84:
             case 87:
             case 94:
                 objArr[0] = "current";
@@ -298,8 +292,8 @@ public class OverridingUtil {
             case EACTags.CURRENCY_EXPONENT /* 54 */:
             case 60:
             case 64:
-            case JpegTranscoderUtils.DEFAULT_JPEG_QUALITY /* 85 */:
-            case 104:
+            case 85:
+            case PublicKeyAlgorithmTags.EXPERIMENTAL_5 /* 104 */:
                 objArr[0] = "strategy";
                 break;
             case 55:
@@ -311,7 +305,7 @@ public class OverridingUtil {
             case 57:
                 objArr[0] = "fromCurrent";
                 break;
-            case 58:
+            case EACTags.DYNAMIC_INTERNAL_AUTHENTIFICATION /* 58 */:
                 objArr[0] = "descriptorsFromSuper";
                 break;
             case 61:
@@ -319,12 +313,12 @@ public class OverridingUtil {
                 objArr[0] = "notOverridden";
                 break;
             case EACTags.ELEMENT_LIST /* 65 */:
-            case 67:
-            case 71:
-                objArr[0] = CmcdData.Factory.OBJECT_TYPE_AUDIO_ONLY;
+            case EACTags.CARDHOLDER_HANDWRITTEN_SIGNATURE /* 67 */:
+            case EACTags.MESSAGE_REFERENCE /* 71 */:
+                objArr[0] = "a";
                 break;
             case EACTags.ADDRESS /* 66 */:
-            case 68:
+            case EACTags.APPLICATION_IMAGE /* 68 */:
             case 73:
                 objArr[0] = "b";
                 break;
@@ -358,7 +352,7 @@ public class OverridingUtil {
                 objArr[0] = "toFilter";
                 break;
             case 97:
-            case 102:
+            case PublicKeyAlgorithmTags.EXPERIMENTAL_3 /* 102 */:
                 objArr[0] = "overrider";
                 break;
             case 98:
@@ -368,7 +362,7 @@ public class OverridingUtil {
             case 100:
                 objArr[0] = "onConflict";
                 break;
-            case 105:
+            case PublicKeyAlgorithmTags.EXPERIMENTAL_6 /* 105 */:
             case PublicKeyAlgorithmTags.EXPERIMENTAL_7 /* 106 */:
                 objArr[0] = "memberDescriptor";
                 break;
@@ -401,7 +395,7 @@ public class OverridingUtil {
                         case 33:
                         case 34:
                         case 35:
-                        case 36:
+                        case EACTags.APPLICATION_EXPIRATION_DATE /* 36 */:
                         case 37:
                             objArr[1] = "isOverridableByWithoutExternalConditions";
                             break;
@@ -409,15 +403,15 @@ public class OverridingUtil {
                             switch (i) {
                                 case 78:
                                 case 79:
-                                case 80:
+                                case EACTags.UNIFORM_RESOURCE_LOCATOR /* 80 */:
                                 case EACTags.ANSWER_TO_RESET /* 81 */:
                                 case EACTags.HISTORICAL_BYTES /* 82 */:
                                     objArr[1] = "selectMostSpecificMember";
                                     break;
                                 default:
                                     switch (i) {
-                                        case SyslogConstants.LOG_FTP /* 88 */:
-                                        case TsExtractor.TS_STREAM_TYPE_DVBSUBS /* 89 */:
+                                        case 88:
+                                        case 89:
                                         case 90:
                                             objArr[1] = "determineModalityForFakeOverride";
                                             break;
@@ -469,17 +463,17 @@ public class OverridingUtil {
             case 33:
             case 34:
             case 35:
-            case 36:
+            case EACTags.APPLICATION_EXPIRATION_DATE /* 36 */:
             case 37:
-            case 42:
-            case 43:
+            case EACTags.CURRENCY_CODE /* 42 */:
+            case EACTags.DATE_OF_BIRTH /* 43 */:
             case 78:
             case 79:
-            case 80:
+            case EACTags.UNIFORM_RESOURCE_LOCATOR /* 80 */:
             case EACTags.ANSWER_TO_RESET /* 81 */:
             case EACTags.HISTORICAL_BYTES /* 82 */:
-            case SyslogConstants.LOG_FTP /* 88 */:
-            case TsExtractor.TS_STREAM_TYPE_DVBSUBS /* 89 */:
+            case 88:
+            case 89:
             case 90:
             case 93:
             case 96:
@@ -506,27 +500,27 @@ public class OverridingUtil {
             case 29:
                 objArr[2] = "isOverridableByWithoutExternalConditions";
                 break;
-            case 38:
-            case 39:
+            case EACTags.CARD_EFFECTIVE_DATE /* 38 */:
+            case EACTags.INTERCHANGE_CONTROL /* 39 */:
                 objArr[2] = "getBasicOverridabilityProblem";
                 break;
             case 40:
-            case 41:
+            case EACTags.INTERCHANGE_PROFILE /* 41 */:
                 objArr[2] = "createTypeCheckerState";
                 break;
-            case 44:
-            case 45:
+            case EACTags.CARDHOLDER_NATIONALITY /* 44 */:
+            case EACTags.LANGUAGE_PREFERENCES /* 45 */:
             case 46:
                 objArr[2] = "areTypesEquivalent";
                 break;
-            case 47:
+            case EACTags.PIN_USAGE_POLICY /* 47 */:
             case 48:
             case 49:
                 objArr[2] = "areTypeParametersEquivalent";
                 break;
             case 50:
-            case 51:
-            case 52:
+            case EACTags.TRANSACTION_DATE /* 51 */:
+            case EACTags.CARD_SEQUENCE_NUMBER /* 52 */:
             case EACTags.SEX /* 53 */:
             case EACTags.CURRENCY_EXPONENT /* 54 */:
                 objArr[2] = "generateOverridesInFunctionGroup";
@@ -536,7 +530,7 @@ public class OverridingUtil {
                 objArr[2] = "isVisibleForOverride";
                 break;
             case 57:
-            case 58:
+            case EACTags.DYNAMIC_INTERNAL_AUTHENTIFICATION /* 58 */:
             case EACTags.DYNAMIC_EXTERNAL_AUTHENTIFICATION /* 59 */:
             case 60:
                 objArr[2] = "extractAndBindOverridesForMember";
@@ -553,15 +547,15 @@ public class OverridingUtil {
             case EACTags.ADDRESS /* 66 */:
                 objArr[2] = "isMoreSpecific";
                 break;
-            case 67:
-            case 68:
+            case EACTags.CARDHOLDER_HANDWRITTEN_SIGNATURE /* 67 */:
+            case EACTags.APPLICATION_IMAGE /* 68 */:
                 objArr[2] = "isVisibilityMoreSpecific";
                 break;
             case EACTags.DISPLAY_IMAGE /* 69 */:
             case 70:
                 objArr[2] = "isMoreSpecificThenAllOf";
                 break;
-            case 71:
+            case EACTags.MESSAGE_REFERENCE /* 71 */:
             case 72:
             case 73:
             case EACTags.CERTIFICATION_AUTHORITY_PUBLIC_KEY /* 74 */:
@@ -573,8 +567,8 @@ public class OverridingUtil {
                 objArr[2] = "selectMostSpecificMember";
                 break;
             case 83:
-            case Currencies.BZD /* 84 */:
-            case JpegTranscoderUtils.DEFAULT_JPEG_QUALITY /* 85 */:
+            case 84:
+            case 85:
                 objArr[2] = "createAndBindFakeOverride";
                 break;
             case 86:
@@ -593,12 +587,12 @@ public class OverridingUtil {
             case 98:
             case DatabaseUtils.STATEMENT_OTHER /* 99 */:
             case 100:
-            case 102:
+            case PublicKeyAlgorithmTags.EXPERIMENTAL_3 /* 102 */:
             case PublicKeyAlgorithmTags.EXPERIMENTAL_4 /* 103 */:
-            case 104:
+            case PublicKeyAlgorithmTags.EXPERIMENTAL_5 /* 104 */:
                 objArr[2] = "extractMembersOverridableInBothWays";
                 break;
-            case 105:
+            case PublicKeyAlgorithmTags.EXPERIMENTAL_6 /* 105 */:
                 objArr[2] = "resolveUnknownVisibilityForMember";
                 break;
             case PublicKeyAlgorithmTags.EXPERIMENTAL_7 /* 106 */:
@@ -627,21 +621,21 @@ public class OverridingUtil {
                         case 33:
                         case 34:
                         case 35:
-                        case 36:
+                        case EACTags.APPLICATION_EXPIRATION_DATE /* 36 */:
                         case 37:
                             break;
                         default:
                             switch (i) {
                                 case 78:
                                 case 79:
-                                case 80:
+                                case EACTags.UNIFORM_RESOURCE_LOCATOR /* 80 */:
                                 case EACTags.ANSWER_TO_RESET /* 81 */:
                                 case EACTags.HISTORICAL_BYTES /* 82 */:
                                     break;
                                 default:
                                     switch (i) {
-                                        case SyslogConstants.LOG_FTP /* 88 */:
-                                        case TsExtractor.TS_STREAM_TYPE_DVBSUBS /* 89 */:
+                                        case 88:
+                                        case 89:
                                         case 90:
                                             break;
                                         default:
@@ -662,12 +656,12 @@ public class OverridingUtil {
             private static /* synthetic */ void $$$reportNull$$$0(int i) {
                 Object[] objArr = new Object[3];
                 if (i != 1) {
-                    objArr[0] = CmcdData.Factory.OBJECT_TYPE_AUDIO_ONLY;
+                    objArr[0] = "a";
                 } else {
                     objArr[0] = "b";
                 }
                 objArr[1] = "kotlin/reflect/jvm/internal/impl/resolve/OverridingUtil$1";
-                objArr[2] = ExactValueMatcher.EQUALS_VALUE_KEY;
+                objArr[2] = "equals";
                 throw new IllegalArgumentException(String.format("Argument for @NotNull parameter '%s' of %s.%s must not be null", objArr));
             }
 
@@ -727,7 +721,6 @@ public class OverridingUtil {
             $$$reportNull$$$0(8);
         }
         return filterOverrides(set, !set.isEmpty() && DescriptorUtilsKt.isTypeRefinementEnabled(DescriptorUtilsKt.getModule(set.iterator().next())), null, new Function2() { // from class: kotlin.reflect.jvm.internal.impl.resolve.OverridingUtil.2
-            @Override // kotlin.jvm.functions.Function2
             public Pair invoke(CallableDescriptor callableDescriptor, CallableDescriptor callableDescriptor2) {
                 return new Pair(callableDescriptor, callableDescriptor2);
             }
@@ -746,23 +739,23 @@ public class OverridingUtil {
             return set;
         }
         LinkedHashSet linkedHashSet = new LinkedHashSet();
-        for (Object obj : set) {
+        for (D d : set) {
             if (function0 != null) {
                 function0.invoke();
             }
             Iterator it = linkedHashSet.iterator();
             while (true) {
                 if (it.hasNext()) {
-                    Pair<CallableDescriptor, CallableDescriptor> pairInvoke = function2.invoke(obj, (Object) it.next());
-                    CallableDescriptor callableDescriptorComponent1 = pairInvoke.component1();
-                    CallableDescriptor callableDescriptorComponent2 = pairInvoke.component2();
-                    if (overrides(callableDescriptorComponent1, callableDescriptorComponent2, z, true)) {
+                    Pair pair = (Pair) function2.invoke(d, it.next());
+                    CallableDescriptor callableDescriptor = (CallableDescriptor) pair.component1();
+                    CallableDescriptor callableDescriptor2 = (CallableDescriptor) pair.component2();
+                    if (overrides(callableDescriptor, callableDescriptor2, z, true)) {
                         it.remove();
-                    } else if (overrides(callableDescriptorComponent2, callableDescriptorComponent1, z, true)) {
+                    } else if (overrides(callableDescriptor2, callableDescriptor, z, true)) {
                         break;
                     }
                 } else {
-                    linkedHashSet.add(obj);
+                    linkedHashSet.add(d);
                     break;
                 }
             }
@@ -847,7 +840,7 @@ public class OverridingUtil {
         boolean z2 = overrideCompatibilityInfoIsOverridableByWithoutExternalConditions.getResult() == OverrideCompatibilityInfo.Result.OVERRIDABLE;
         for (ExternalOverridabilityCondition externalOverridabilityCondition : EXTERNAL_CONDITIONS) {
             if (externalOverridabilityCondition.getContract() != ExternalOverridabilityCondition.Contract.CONFLICTS_ONLY && (!z2 || externalOverridabilityCondition.getContract() != ExternalOverridabilityCondition.Contract.SUCCESS_ONLY)) {
-                int i = C71578.f3942x42e2f52f[externalOverridabilityCondition.isOverridable(callableDescriptor, callableDescriptor2, classDescriptor).ordinal()];
+                int i = AnonymousClass8.$SwitchMap$org$jetbrains$kotlin$resolve$ExternalOverridabilityCondition$Result[externalOverridabilityCondition.isOverridable(callableDescriptor, callableDescriptor2, classDescriptor).ordinal()];
                 if (i == 1) {
                     z2 = true;
                 } else if (i == 2) {
@@ -864,7 +857,7 @@ public class OverridingUtil {
         }
         for (ExternalOverridabilityCondition externalOverridabilityCondition2 : EXTERNAL_CONDITIONS) {
             if (externalOverridabilityCondition2.getContract() == ExternalOverridabilityCondition.Contract.CONFLICTS_ONLY) {
-                int i2 = C71578.f3942x42e2f52f[externalOverridabilityCondition2.isOverridable(callableDescriptor, callableDescriptor2, classDescriptor).ordinal()];
+                int i2 = AnonymousClass8.$SwitchMap$org$jetbrains$kotlin$resolve$ExternalOverridabilityCondition$Result[externalOverridabilityCondition2.isOverridable(callableDescriptor, callableDescriptor2, classDescriptor).ordinal()];
                 if (i2 == 1) {
                     throw new IllegalStateException("Contract violation in " + externalOverridabilityCondition2.getClass().getName() + " condition. It's not supposed to end with success");
                 }
@@ -1128,16 +1121,16 @@ public class OverridingUtil {
             $$$reportNull$$$0(60);
         }
         ArrayList arrayList = new ArrayList(collection.size());
-        SmartSet smartSetCreate = SmartSet.create();
+        AbstractMutableSet abstractMutableSetCreate = SmartSet.create();
         Iterator it = collection.iterator();
         while (it.hasNext()) {
             CallableMemberDescriptor callableMemberDescriptor2 = (CallableMemberDescriptor) it.next();
             OverrideCompatibilityInfo.Result result = isOverridableBy(callableMemberDescriptor2, callableMemberDescriptor, classDescriptor).getResult();
             boolean zIsVisibleForOverride = isVisibleForOverride(callableMemberDescriptor, callableMemberDescriptor2, false);
-            int i = C71578.f3943xb0ae9f3b[result.ordinal()];
+            int i = AnonymousClass8.$SwitchMap$org$jetbrains$kotlin$resolve$OverridingUtil$OverrideCompatibilityInfo$Result[result.ordinal()];
             if (i == 1) {
                 if (zIsVisibleForOverride) {
-                    smartSetCreate.add(callableMemberDescriptor2);
+                    abstractMutableSetCreate.add(callableMemberDescriptor2);
                 }
                 arrayList.add(callableMemberDescriptor2);
             } else if (i == 2) {
@@ -1147,7 +1140,7 @@ public class OverridingUtil {
                 arrayList.add(callableMemberDescriptor2);
             }
         }
-        overridingStrategy.setOverriddenDescriptors(callableMemberDescriptor, smartSetCreate);
+        overridingStrategy.setOverriddenDescriptors(callableMemberDescriptor, abstractMutableSetCreate);
         return arrayList;
     }
 
@@ -1160,7 +1153,6 @@ public class OverridingUtil {
         }
         final DeclarationDescriptor containingDeclaration = ((CallableMemberDescriptor) collection.iterator().next()).getContainingDeclaration();
         return CollectionsKt.all(collection, new Function1() { // from class: kotlin.reflect.jvm.internal.impl.resolve.OverridingUtil.3
-            @Override // kotlin.jvm.functions.Function1
             public Boolean invoke(CallableMemberDescriptor callableMemberDescriptor) {
                 return Boolean.valueOf(callableMemberDescriptor.getContainingDeclaration() == containingDeclaration);
             }
@@ -1292,13 +1284,13 @@ public class OverridingUtil {
         ArrayList arrayList = new ArrayList(2);
         List map = CollectionsKt.map(collection, function1);
         H h3 = (H) CollectionsKt.first(collection);
-        CallableDescriptor callableDescriptorInvoke = function1.invoke(h3);
+        CallableDescriptor callableDescriptor = (CallableDescriptor) function1.invoke(h3);
         for (H h4 : collection) {
-            CallableDescriptor callableDescriptorInvoke2 = function1.invoke(h4);
-            if (isMoreSpecificThenAllOf(callableDescriptorInvoke2, map)) {
+            CallableDescriptor callableDescriptor2 = (CallableDescriptor) function1.invoke(h4);
+            if (isMoreSpecificThenAllOf(callableDescriptor2, map)) {
                 arrayList.add(h4);
             }
-            if (isMoreSpecific(callableDescriptorInvoke2, callableDescriptorInvoke) && !isMoreSpecific(callableDescriptorInvoke, callableDescriptorInvoke2)) {
+            if (isMoreSpecific(callableDescriptor2, callableDescriptor) && !isMoreSpecific(callableDescriptor, callableDescriptor2)) {
                 h3 = h4;
             }
         }
@@ -1309,7 +1301,7 @@ public class OverridingUtil {
             return h3;
         }
         if (arrayList.size() == 1) {
-            H h5 = (H) CollectionsKt.first((Iterable) arrayList);
+            H h5 = (H) CollectionsKt.first(arrayList);
             if (h5 == null) {
                 $$$reportNull$$$0(80);
             }
@@ -1322,11 +1314,11 @@ public class OverridingUtil {
                 break;
             }
             h = (H) it.next();
-        } while (FlexibleTypesKt.isFlexible(function1.invoke(h).getReturnType()));
+        } while (FlexibleTypesKt.isFlexible(((CallableDescriptor) function1.invoke(h)).getReturnType()));
         if (h != null) {
             return h;
         }
-        H h6 = (H) CollectionsKt.first((Iterable) arrayList);
+        H h6 = (H) CollectionsKt.first(arrayList);
         if (h6 == null) {
             $$$reportNull$$$0(82);
         }
@@ -1350,7 +1342,6 @@ public class OverridingUtil {
             collection = collectionFilterVisibleFakeOverrides;
         }
         CallableMemberDescriptor callableMemberDescriptorCopy = ((CallableMemberDescriptor) selectMostSpecificMember(collection, new Function1() { // from class: kotlin.reflect.jvm.internal.impl.resolve.OverridingUtil.4
-            @Override // kotlin.jvm.functions.Function1
             public CallableMemberDescriptor invoke(CallableMemberDescriptor callableMemberDescriptor) {
                 return callableMemberDescriptor;
             }
@@ -1359,15 +1350,11 @@ public class OverridingUtil {
         overridingStrategy.addFakeOverride(callableMemberDescriptorCopy);
     }
 
-    /* JADX INFO: renamed from: kotlin.reflect.jvm.internal.impl.resolve.OverridingUtil$8 */
-    static /* synthetic */ class C71578 {
+    /* JADX INFO: renamed from: kotlin.reflect.jvm.internal.impl.resolve.OverridingUtil$8, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass8 {
         static final /* synthetic */ int[] $SwitchMap$org$jetbrains$kotlin$descriptors$Modality;
-
-        /* JADX INFO: renamed from: $SwitchMap$org$jetbrains$kotlin$resolve$ExternalOverridabilityCondition$Result */
-        static final /* synthetic */ int[] f3942x42e2f52f;
-
-        /* JADX INFO: renamed from: $SwitchMap$org$jetbrains$kotlin$resolve$OverridingUtil$OverrideCompatibilityInfo$Result */
-        static final /* synthetic */ int[] f3943xb0ae9f3b;
+        static final /* synthetic */ int[] $SwitchMap$org$jetbrains$kotlin$resolve$ExternalOverridabilityCondition$Result;
+        static final /* synthetic */ int[] $SwitchMap$org$jetbrains$kotlin$resolve$OverridingUtil$OverrideCompatibilityInfo$Result;
 
         static {
             int[] iArr = new int[Modality.values().length];
@@ -1389,31 +1376,31 @@ public class OverridingUtil {
             } catch (NoSuchFieldError unused4) {
             }
             int[] iArr2 = new int[OverrideCompatibilityInfo.Result.values().length];
-            f3943xb0ae9f3b = iArr2;
+            $SwitchMap$org$jetbrains$kotlin$resolve$OverridingUtil$OverrideCompatibilityInfo$Result = iArr2;
             try {
                 iArr2[OverrideCompatibilityInfo.Result.OVERRIDABLE.ordinal()] = 1;
             } catch (NoSuchFieldError unused5) {
             }
             try {
-                f3943xb0ae9f3b[OverrideCompatibilityInfo.Result.CONFLICT.ordinal()] = 2;
+                $SwitchMap$org$jetbrains$kotlin$resolve$OverridingUtil$OverrideCompatibilityInfo$Result[OverrideCompatibilityInfo.Result.CONFLICT.ordinal()] = 2;
             } catch (NoSuchFieldError unused6) {
             }
             try {
-                f3943xb0ae9f3b[OverrideCompatibilityInfo.Result.INCOMPATIBLE.ordinal()] = 3;
+                $SwitchMap$org$jetbrains$kotlin$resolve$OverridingUtil$OverrideCompatibilityInfo$Result[OverrideCompatibilityInfo.Result.INCOMPATIBLE.ordinal()] = 3;
             } catch (NoSuchFieldError unused7) {
             }
             int[] iArr3 = new int[ExternalOverridabilityCondition.Result.values().length];
-            f3942x42e2f52f = iArr3;
+            $SwitchMap$org$jetbrains$kotlin$resolve$ExternalOverridabilityCondition$Result = iArr3;
             try {
                 iArr3[ExternalOverridabilityCondition.Result.OVERRIDABLE.ordinal()] = 1;
             } catch (NoSuchFieldError unused8) {
             }
             try {
-                f3942x42e2f52f[ExternalOverridabilityCondition.Result.INCOMPATIBLE.ordinal()] = 2;
+                $SwitchMap$org$jetbrains$kotlin$resolve$ExternalOverridabilityCondition$Result[ExternalOverridabilityCondition.Result.INCOMPATIBLE.ordinal()] = 2;
             } catch (NoSuchFieldError unused9) {
             }
             try {
-                f3942x42e2f52f[ExternalOverridabilityCondition.Result.UNKNOWN.ordinal()] = 3;
+                $SwitchMap$org$jetbrains$kotlin$resolve$ExternalOverridabilityCondition$Result[ExternalOverridabilityCondition.Result.UNKNOWN.ordinal()] = 3;
             } catch (NoSuchFieldError unused10) {
             }
         }
@@ -1432,7 +1419,7 @@ public class OverridingUtil {
         boolean z3 = false;
         while (it.hasNext()) {
             CallableMemberDescriptor callableMemberDescriptor = (CallableMemberDescriptor) it.next();
-            int i = C71578.$SwitchMap$org$jetbrains$kotlin$descriptors$Modality[callableMemberDescriptor.getModality().ordinal()];
+            int i = AnonymousClass8.$SwitchMap$org$jetbrains$kotlin$descriptors$Modality[callableMemberDescriptor.getModality().ordinal()];
             if (i == 1) {
                 Modality modality = Modality.FINAL;
                 if (modality == null) {
@@ -1505,7 +1492,6 @@ public class OverridingUtil {
             $$$reportNull$$$0(95);
         }
         List listFilter = CollectionsKt.filter(collection, new Function1() { // from class: kotlin.reflect.jvm.internal.impl.resolve.OverridingUtil.5
-            @Override // kotlin.jvm.functions.Function1
             public Boolean invoke(CallableMemberDescriptor callableMemberDescriptor) {
                 boolean z = false;
                 if (!DescriptorVisibilities.isPrivate(callableMemberDescriptor.getVisibility()) && DescriptorVisibilities.isVisibleIgnoringReceiver(callableMemberDescriptor, classDescriptor, false)) {
@@ -1536,15 +1522,15 @@ public class OverridingUtil {
         }
         ArrayList arrayList = new ArrayList();
         arrayList.add(h);
-        CallableDescriptor callableDescriptorInvoke = function1.invoke(h);
+        CallableDescriptor callableDescriptor = (CallableDescriptor) function1.invoke(h);
         Iterator<H> it = collection.iterator();
         while (it.hasNext()) {
             H next = it.next();
-            CallableDescriptor callableDescriptorInvoke2 = function1.invoke(next);
+            CallableDescriptor callableDescriptor2 = (CallableDescriptor) function1.invoke(next);
             if (h == next) {
                 it.remove();
             } else {
-                OverrideCompatibilityInfo.Result bothWaysOverridability = getBothWaysOverridability(callableDescriptorInvoke, callableDescriptorInvoke2);
+                OverrideCompatibilityInfo.Result bothWaysOverridability = getBothWaysOverridability(callableDescriptor, callableDescriptor2);
                 if (bothWaysOverridability == OverrideCompatibilityInfo.Result.OVERRIDABLE) {
                     arrayList.add(next);
                     it.remove();
@@ -1572,21 +1558,19 @@ public class OverridingUtil {
 
     private static Collection extractMembersOverridableInBothWays(final CallableMemberDescriptor callableMemberDescriptor, Queue queue, final OverridingStrategy overridingStrategy) {
         if (callableMemberDescriptor == null) {
-            $$$reportNull$$$0(102);
+            $$$reportNull$$$0(PublicKeyAlgorithmTags.EXPERIMENTAL_3);
         }
         if (queue == null) {
             $$$reportNull$$$0(PublicKeyAlgorithmTags.EXPERIMENTAL_4);
         }
         if (overridingStrategy == null) {
-            $$$reportNull$$$0(104);
+            $$$reportNull$$$0(PublicKeyAlgorithmTags.EXPERIMENTAL_5);
         }
         return extractMembersOverridableInBothWays(callableMemberDescriptor, queue, new Function1() { // from class: kotlin.reflect.jvm.internal.impl.resolve.OverridingUtil.6
-            @Override // kotlin.jvm.functions.Function1
             public CallableDescriptor invoke(CallableMemberDescriptor callableMemberDescriptor2) {
                 return callableMemberDescriptor2;
             }
         }, new Function1() { // from class: kotlin.reflect.jvm.internal.impl.resolve.OverridingUtil.7
-            @Override // kotlin.jvm.functions.Function1
             public Unit invoke(CallableMemberDescriptor callableMemberDescriptor2) {
                 overridingStrategy.inheritanceConflict(callableMemberDescriptor, callableMemberDescriptor2);
                 return Unit.INSTANCE;
@@ -1597,7 +1581,7 @@ public class OverridingUtil {
     public static void resolveUnknownVisibilityForMember(@NotNull CallableMemberDescriptor callableMemberDescriptor, @Nullable Function1<CallableMemberDescriptor, Unit> function1) {
         DescriptorVisibility descriptorVisibility;
         if (callableMemberDescriptor == null) {
-            $$$reportNull$$$0(105);
+            $$$reportNull$$$0(PublicKeyAlgorithmTags.EXPERIMENTAL_6);
         }
         for (CallableMemberDescriptor callableMemberDescriptor2 : callableMemberDescriptor.getOverriddenDescriptors()) {
             if (callableMemberDescriptor2.getVisibility() == DescriptorVisibilities.INHERITED) {
@@ -1714,7 +1698,7 @@ public class OverridingUtil {
             if (i == 1 || i == 2) {
                 objArr[0] = "debugMessage";
             } else if (i == 3) {
-                objArr[0] = OneIDTrackerEvent.EVENT_PARAM_SUCCESS;
+                objArr[0] = "success";
             } else if (i != 4) {
                 objArr[0] = "kotlin/reflect/jvm/internal/impl/resolve/OverridingUtil$OverrideCompatibilityInfo";
             } else {
@@ -1734,7 +1718,7 @@ public class OverridingUtil {
                     objArr[1] = "getDebugMessage";
                     break;
                 default:
-                    objArr[1] = OneIDTrackerEvent.EVENT_PARAM_SUCCESS;
+                    objArr[1] = "success";
                     break;
             }
             if (i == 1) {

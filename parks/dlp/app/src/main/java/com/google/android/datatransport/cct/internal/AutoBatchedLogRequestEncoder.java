@@ -6,11 +6,8 @@ import com.google.firebase.encoders.ObjectEncoder;
 import com.google.firebase.encoders.ObjectEncoderContext;
 import com.google.firebase.encoders.config.Configurator;
 import com.google.firebase.encoders.config.EncoderConfig;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
-import com.urbanairship.util.Attributes;
-import java.io.IOException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class AutoBatchedLogRequestEncoder implements Configurator {
     public static final int CODEGEN_VERSION = 2;
     public static final Configurator CONFIG = new AutoBatchedLogRequestEncoder();
@@ -18,7 +15,6 @@ public final class AutoBatchedLogRequestEncoder implements Configurator {
     private AutoBatchedLogRequestEncoder() {
     }
 
-    @Override // com.google.firebase.encoders.config.Configurator
     public void configure(EncoderConfig<?> encoderConfig) {
         BatchedLogRequestEncoder batchedLogRequestEncoder = BatchedLogRequestEncoder.INSTANCE;
         encoderConfig.registerEncoder(BatchedLogRequest.class, batchedLogRequestEncoder);
@@ -42,32 +38,30 @@ public final class AutoBatchedLogRequestEncoder implements Configurator {
 
     private static final class BatchedLogRequestEncoder implements ObjectEncoder {
         static final BatchedLogRequestEncoder INSTANCE = new BatchedLogRequestEncoder();
-        private static final FieldDescriptor LOGREQUEST_DESCRIPTOR = FieldDescriptor.m1676of("logRequest");
+        private static final FieldDescriptor LOGREQUEST_DESCRIPTOR = FieldDescriptor.of("logRequest");
 
         private BatchedLogRequestEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.ObjectEncoder
-        public void encode(BatchedLogRequest batchedLogRequest, ObjectEncoderContext objectEncoderContext) throws IOException {
+        public void encode(BatchedLogRequest batchedLogRequest, ObjectEncoderContext objectEncoderContext) {
             objectEncoderContext.add(LOGREQUEST_DESCRIPTOR, batchedLogRequest.getLogRequests());
         }
     }
 
     private static final class LogRequestEncoder implements ObjectEncoder {
         static final LogRequestEncoder INSTANCE = new LogRequestEncoder();
-        private static final FieldDescriptor REQUESTTIMEMS_DESCRIPTOR = FieldDescriptor.m1676of("requestTimeMs");
-        private static final FieldDescriptor REQUESTUPTIMEMS_DESCRIPTOR = FieldDescriptor.m1676of("requestUptimeMs");
-        private static final FieldDescriptor CLIENTINFO_DESCRIPTOR = FieldDescriptor.m1676of("clientInfo");
-        private static final FieldDescriptor LOGSOURCE_DESCRIPTOR = FieldDescriptor.m1676of("logSource");
-        private static final FieldDescriptor LOGSOURCENAME_DESCRIPTOR = FieldDescriptor.m1676of("logSourceName");
-        private static final FieldDescriptor LOGEVENT_DESCRIPTOR = FieldDescriptor.m1676of("logEvent");
-        private static final FieldDescriptor QOSTIER_DESCRIPTOR = FieldDescriptor.m1676of("qosTier");
+        private static final FieldDescriptor REQUESTTIMEMS_DESCRIPTOR = FieldDescriptor.of("requestTimeMs");
+        private static final FieldDescriptor REQUESTUPTIMEMS_DESCRIPTOR = FieldDescriptor.of("requestUptimeMs");
+        private static final FieldDescriptor CLIENTINFO_DESCRIPTOR = FieldDescriptor.of("clientInfo");
+        private static final FieldDescriptor LOGSOURCE_DESCRIPTOR = FieldDescriptor.of("logSource");
+        private static final FieldDescriptor LOGSOURCENAME_DESCRIPTOR = FieldDescriptor.of("logSourceName");
+        private static final FieldDescriptor LOGEVENT_DESCRIPTOR = FieldDescriptor.of("logEvent");
+        private static final FieldDescriptor QOSTIER_DESCRIPTOR = FieldDescriptor.of("qosTier");
 
         private LogRequestEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.ObjectEncoder
-        public void encode(LogRequest logRequest, ObjectEncoderContext objectEncoderContext) throws IOException {
+        public void encode(LogRequest logRequest, ObjectEncoderContext objectEncoderContext) {
             objectEncoderContext.add(REQUESTTIMEMS_DESCRIPTOR, logRequest.getRequestTimeMs());
             objectEncoderContext.add(REQUESTUPTIMEMS_DESCRIPTOR, logRequest.getRequestUptimeMs());
             objectEncoderContext.add(CLIENTINFO_DESCRIPTOR, logRequest.getClientInfo());
@@ -80,14 +74,13 @@ public final class AutoBatchedLogRequestEncoder implements Configurator {
 
     private static final class ClientInfoEncoder implements ObjectEncoder {
         static final ClientInfoEncoder INSTANCE = new ClientInfoEncoder();
-        private static final FieldDescriptor CLIENTTYPE_DESCRIPTOR = FieldDescriptor.m1676of("clientType");
-        private static final FieldDescriptor ANDROIDCLIENTINFO_DESCRIPTOR = FieldDescriptor.m1676of("androidClientInfo");
+        private static final FieldDescriptor CLIENTTYPE_DESCRIPTOR = FieldDescriptor.of("clientType");
+        private static final FieldDescriptor ANDROIDCLIENTINFO_DESCRIPTOR = FieldDescriptor.of("androidClientInfo");
 
         private ClientInfoEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.ObjectEncoder
-        public void encode(ClientInfo clientInfo, ObjectEncoderContext objectEncoderContext) throws IOException {
+        public void encode(ClientInfo clientInfo, ObjectEncoderContext objectEncoderContext) {
             objectEncoderContext.add(CLIENTTYPE_DESCRIPTOR, clientInfo.getClientType());
             objectEncoderContext.add(ANDROIDCLIENTINFO_DESCRIPTOR, clientInfo.getAndroidClientInfo());
         }
@@ -95,24 +88,23 @@ public final class AutoBatchedLogRequestEncoder implements Configurator {
 
     private static final class AndroidClientInfoEncoder implements ObjectEncoder {
         static final AndroidClientInfoEncoder INSTANCE = new AndroidClientInfoEncoder();
-        private static final FieldDescriptor SDKVERSION_DESCRIPTOR = FieldDescriptor.m1676of("sdkVersion");
-        private static final FieldDescriptor MODEL_DESCRIPTOR = FieldDescriptor.m1676of(TCEventPropertiesNames.TCD_MODEL);
-        private static final FieldDescriptor HARDWARE_DESCRIPTOR = FieldDescriptor.m1676of("hardware");
-        private static final FieldDescriptor DEVICE_DESCRIPTOR = FieldDescriptor.m1676of("device");
-        private static final FieldDescriptor PRODUCT_DESCRIPTOR = FieldDescriptor.m1676of(TCEventPropertiesNames.TCI_PRODUCT);
-        private static final FieldDescriptor OSBUILD_DESCRIPTOR = FieldDescriptor.m1676of("osBuild");
-        private static final FieldDescriptor MANUFACTURER_DESCRIPTOR = FieldDescriptor.m1676of(TCEventPropertiesNames.TCD_MANUFACTURER);
-        private static final FieldDescriptor FINGERPRINT_DESCRIPTOR = FieldDescriptor.m1676of("fingerprint");
-        private static final FieldDescriptor LOCALE_DESCRIPTOR = FieldDescriptor.m1676of(Constants.LOCALE);
-        private static final FieldDescriptor COUNTRY_DESCRIPTOR = FieldDescriptor.m1676of(Attributes.COUNTRY);
-        private static final FieldDescriptor MCCMNC_DESCRIPTOR = FieldDescriptor.m1676of("mccMnc");
-        private static final FieldDescriptor APPLICATIONBUILD_DESCRIPTOR = FieldDescriptor.m1676of("applicationBuild");
+        private static final FieldDescriptor SDKVERSION_DESCRIPTOR = FieldDescriptor.of("sdkVersion");
+        private static final FieldDescriptor MODEL_DESCRIPTOR = FieldDescriptor.of("model");
+        private static final FieldDescriptor HARDWARE_DESCRIPTOR = FieldDescriptor.of("hardware");
+        private static final FieldDescriptor DEVICE_DESCRIPTOR = FieldDescriptor.of("device");
+        private static final FieldDescriptor PRODUCT_DESCRIPTOR = FieldDescriptor.of("product");
+        private static final FieldDescriptor OSBUILD_DESCRIPTOR = FieldDescriptor.of("osBuild");
+        private static final FieldDescriptor MANUFACTURER_DESCRIPTOR = FieldDescriptor.of("manufacturer");
+        private static final FieldDescriptor FINGERPRINT_DESCRIPTOR = FieldDescriptor.of("fingerprint");
+        private static final FieldDescriptor LOCALE_DESCRIPTOR = FieldDescriptor.of(Constants.LOCALE);
+        private static final FieldDescriptor COUNTRY_DESCRIPTOR = FieldDescriptor.of("country");
+        private static final FieldDescriptor MCCMNC_DESCRIPTOR = FieldDescriptor.of("mccMnc");
+        private static final FieldDescriptor APPLICATIONBUILD_DESCRIPTOR = FieldDescriptor.of("applicationBuild");
 
         private AndroidClientInfoEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.ObjectEncoder
-        public void encode(AndroidClientInfo androidClientInfo, ObjectEncoderContext objectEncoderContext) throws IOException {
+        public void encode(AndroidClientInfo androidClientInfo, ObjectEncoderContext objectEncoderContext) {
             objectEncoderContext.add(SDKVERSION_DESCRIPTOR, androidClientInfo.getSdkVersion());
             objectEncoderContext.add(MODEL_DESCRIPTOR, androidClientInfo.getModel());
             objectEncoderContext.add(HARDWARE_DESCRIPTOR, androidClientInfo.getHardware());
@@ -130,19 +122,18 @@ public final class AutoBatchedLogRequestEncoder implements Configurator {
 
     private static final class LogEventEncoder implements ObjectEncoder {
         static final LogEventEncoder INSTANCE = new LogEventEncoder();
-        private static final FieldDescriptor EVENTTIMEMS_DESCRIPTOR = FieldDescriptor.m1676of("eventTimeMs");
-        private static final FieldDescriptor EVENTCODE_DESCRIPTOR = FieldDescriptor.m1676of("eventCode");
-        private static final FieldDescriptor EVENTUPTIMEMS_DESCRIPTOR = FieldDescriptor.m1676of("eventUptimeMs");
-        private static final FieldDescriptor SOURCEEXTENSION_DESCRIPTOR = FieldDescriptor.m1676of("sourceExtension");
-        private static final FieldDescriptor SOURCEEXTENSIONJSONPROTO3_DESCRIPTOR = FieldDescriptor.m1676of("sourceExtensionJsonProto3");
-        private static final FieldDescriptor TIMEZONEOFFSETSECONDS_DESCRIPTOR = FieldDescriptor.m1676of("timezoneOffsetSeconds");
-        private static final FieldDescriptor NETWORKCONNECTIONINFO_DESCRIPTOR = FieldDescriptor.m1676of("networkConnectionInfo");
+        private static final FieldDescriptor EVENTTIMEMS_DESCRIPTOR = FieldDescriptor.of("eventTimeMs");
+        private static final FieldDescriptor EVENTCODE_DESCRIPTOR = FieldDescriptor.of("eventCode");
+        private static final FieldDescriptor EVENTUPTIMEMS_DESCRIPTOR = FieldDescriptor.of("eventUptimeMs");
+        private static final FieldDescriptor SOURCEEXTENSION_DESCRIPTOR = FieldDescriptor.of("sourceExtension");
+        private static final FieldDescriptor SOURCEEXTENSIONJSONPROTO3_DESCRIPTOR = FieldDescriptor.of("sourceExtensionJsonProto3");
+        private static final FieldDescriptor TIMEZONEOFFSETSECONDS_DESCRIPTOR = FieldDescriptor.of("timezoneOffsetSeconds");
+        private static final FieldDescriptor NETWORKCONNECTIONINFO_DESCRIPTOR = FieldDescriptor.of("networkConnectionInfo");
 
         private LogEventEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.ObjectEncoder
-        public void encode(LogEvent logEvent, ObjectEncoderContext objectEncoderContext) throws IOException {
+        public void encode(LogEvent logEvent, ObjectEncoderContext objectEncoderContext) {
             objectEncoderContext.add(EVENTTIMEMS_DESCRIPTOR, logEvent.getEventTimeMs());
             objectEncoderContext.add(EVENTCODE_DESCRIPTOR, logEvent.getEventCode());
             objectEncoderContext.add(EVENTUPTIMEMS_DESCRIPTOR, logEvent.getEventUptimeMs());
@@ -155,14 +146,13 @@ public final class AutoBatchedLogRequestEncoder implements Configurator {
 
     private static final class NetworkConnectionInfoEncoder implements ObjectEncoder {
         static final NetworkConnectionInfoEncoder INSTANCE = new NetworkConnectionInfoEncoder();
-        private static final FieldDescriptor NETWORKTYPE_DESCRIPTOR = FieldDescriptor.m1676of("networkType");
-        private static final FieldDescriptor MOBILESUBTYPE_DESCRIPTOR = FieldDescriptor.m1676of("mobileSubtype");
+        private static final FieldDescriptor NETWORKTYPE_DESCRIPTOR = FieldDescriptor.of("networkType");
+        private static final FieldDescriptor MOBILESUBTYPE_DESCRIPTOR = FieldDescriptor.of("mobileSubtype");
 
         private NetworkConnectionInfoEncoder() {
         }
 
-        @Override // com.google.firebase.encoders.ObjectEncoder
-        public void encode(NetworkConnectionInfo networkConnectionInfo, ObjectEncoderContext objectEncoderContext) throws IOException {
+        public void encode(NetworkConnectionInfo networkConnectionInfo, ObjectEncoderContext objectEncoderContext) {
             objectEncoderContext.add(NETWORKTYPE_DESCRIPTOR, networkConnectionInfo.getNetworkType());
             objectEncoderContext.add(MOBILESUBTYPE_DESCRIPTOR, networkConnectionInfo.getMobileSubtype());
         }

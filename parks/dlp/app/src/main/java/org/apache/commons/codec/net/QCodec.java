@@ -1,18 +1,17 @@
 package org.apache.commons.codec.net;
 
-import com.contentsquare.android.api.Currencies;
-import com.microsoft.appcenter.crashes.utils.ErrorLogHelper;
 import java.io.UnsupportedEncodingException;
 import java.nio.charset.Charset;
 import java.util.BitSet;
-import okhttp3.internal.p166ws.WebSocketProtocol;
+import okhttp3.internal.ws.WebSocketProtocol;
 import org.apache.commons.codec.Charsets;
 import org.apache.commons.codec.DecoderException;
 import org.apache.commons.codec.EncoderException;
 import org.apache.commons.codec.StringDecoder;
 import org.apache.commons.codec.StringEncoder;
+import org.bouncycastle.bcpg.sig.RevocationReasonTags;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class QCodec extends RFC1522Codec implements StringEncoder, StringDecoder {
     private static final BitSet PRINTABLE_CHARS;
     private final Charset charset;
@@ -60,8 +59,8 @@ public class QCodec extends RFC1522Codec implements StringEncoder, StringDecoder
         }
         BitSet bitSet4 = PRINTABLE_CHARS;
         bitSet4.set(123);
-        bitSet4.set(Currencies.CAD);
-        bitSet4.set(ErrorLogHelper.MAX_PROPERTY_ITEM_LENGTH);
+        bitSet4.set(124);
+        bitSet4.set(125);
         bitSet4.set(WebSocketProtocol.PAYLOAD_SHORT);
     }
 
@@ -112,7 +111,7 @@ public class QCodec extends RFC1522Codec implements StringEncoder, StringDecoder
                     if (b2 != 95) {
                         bArr2[i] = b2;
                     } else {
-                        bArr2[i] = 32;
+                        bArr2[i] = RevocationReasonTags.USER_NO_LONGER_VALID;
                     }
                 }
                 return QuotedPrintableCodec.decodeQuotedPrintable(bArr2);

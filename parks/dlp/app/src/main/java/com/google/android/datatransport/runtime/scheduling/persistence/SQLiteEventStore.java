@@ -9,8 +9,7 @@ import android.util.Base64;
 import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
 import androidx.annotation.WorkerThread;
-import ch.qos.logback.core.CoreConstants;
-import com.contentsquare.android.core.utils.UriBuilder;
+import com.facebook.react.devsupport.StackTraceHelper;
 import com.google.android.datatransport.Encoding;
 import com.google.android.datatransport.runtime.EncodedPayload;
 import com.google.android.datatransport.runtime.EventInternal;
@@ -20,8 +19,6 @@ import com.google.android.datatransport.runtime.synchronization.SynchronizationE
 import com.google.android.datatransport.runtime.synchronization.SynchronizationGuard;
 import com.google.android.datatransport.runtime.time.Clock;
 import com.google.android.datatransport.runtime.util.PriorityMapping;
-import com.google.firebase.messaging.Constants;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -33,11 +30,11 @@ import java.util.Map;
 import java.util.Set;
 import javax.inject.Singleton;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Singleton
 @WorkerThread
 public class SQLiteEventStore implements EventStore, SynchronizationGuard {
-    private static final Encoding PROTOBUF_ENCODING = Encoding.m1428of("proto");
+    private static final Encoding PROTOBUF_ENCODING = Encoding.of("proto");
     private final EventStoreConfig config;
     private final Clock monotonicClock;
     private final SchemaManager schemaManager;
@@ -71,7 +68,7 @@ public class SQLiteEventStore implements EventStore, SynchronizationGuard {
     @Override // com.google.android.datatransport.runtime.scheduling.persistence.EventStore
     @Nullable
     public PersistedEvent persist(TransportContext transportContext, EventInternal eventInternal) {
-        Logging.m1433d("SQLiteEventStore", "Storing event with priority=%s, name=%s for destination %s", transportContext.getPriority(), eventInternal.getTransportName(), transportContext.getBackendName());
+        Logging.d("SQLiteEventStore", "Storing event with priority=%s, name=%s for destination %s", transportContext.getPriority(), eventInternal.getTransportName(), transportContext.getBackendName());
         long jLongValue = ((Long) inTransaction(SQLiteEventStore$$Lambda$5.lambdaFactory$(this, transportContext, eventInternal))).longValue();
         if (jLongValue < 1) {
             return null;
@@ -97,13 +94,13 @@ public class SQLiteEventStore implements EventStore, SynchronizationGuard {
         contentValues.put("num_attempts", (Integer) 0);
         contentValues.put("inline", Boolean.valueOf(z));
         contentValues.put("payload", z ? bytes : new byte[0]);
-        long jInsert = sQLiteDatabase.insert(UriBuilder.ANALYTICS_EVENT_ENDPOINT, null, contentValues);
+        long jInsert = sQLiteDatabase.insert("events", null, contentValues);
         if (!z) {
             int iCeil = (int) Math.ceil(((double) bytes.length) / ((double) maxBlobByteSizePerRow));
             for (int i = 1; i <= iCeil; i++) {
                 byte[] bArrCopyOfRange = Arrays.copyOfRange(bytes, (i - 1) * maxBlobByteSizePerRow, Math.min(i * maxBlobByteSizePerRow, bytes.length));
                 ContentValues contentValues2 = new ContentValues();
-                contentValues2.put(TCEventPropertiesNames.TCE_EVENTID, Long.valueOf(jInsert));
+                contentValues2.put("event_id", Long.valueOf(jInsert));
                 contentValues2.put("sequence_num", Integer.valueOf(i));
                 contentValues2.put("bytes", bArrCopyOfRange);
                 sQLiteDatabase.insert("event_payloads", null, contentValues2);
@@ -111,8 +108,8 @@ public class SQLiteEventStore implements EventStore, SynchronizationGuard {
         }
         for (Map.Entry<String, String> entry : eventInternal.getMetadata().entrySet()) {
             ContentValues contentValues3 = new ContentValues();
-            contentValues3.put(TCEventPropertiesNames.TCE_EVENTID, Long.valueOf(jInsert));
-            contentValues3.put("name", entry.getKey());
+            contentValues3.put("event_id", Long.valueOf(jInsert));
+            contentValues3.put(StackTraceHelper.NAME_KEY, entry.getKey());
             contentValues3.put("value", entry.getValue());
             sQLiteDatabase.insert("event_metadata", null, contentValues3);
         }
@@ -126,7 +123,7 @@ public class SQLiteEventStore implements EventStore, SynchronizationGuard {
         }
         ContentValues contentValues = new ContentValues();
         contentValues.put("backend_name", transportContext.getBackendName());
-        contentValues.put(Constants.FirelogAnalytics.PARAM_PRIORITY, Integer.valueOf(PriorityMapping.toInt(transportContext.getPriority())));
+        contentValues.put("priority", Integer.valueOf(PriorityMapping.toInt(transportContext.getPriority())));
         contentValues.put("next_request_ms", (Integer) 0);
         if (transportContext.getExtras() != null) {
             contentValues.put("extras", Base64.encodeToString(transportContext.getExtras(), 0));
@@ -182,7 +179,7 @@ public class SQLiteEventStore implements EventStore, SynchronizationGuard {
                 sb.append(',');
             }
         }
-        sb.append(CoreConstants.RIGHT_PARENTHESIS_CHAR);
+        sb.append(')');
         return sb.toString();
     }
 
@@ -221,7 +218,7 @@ public class SQLiteEventStore implements EventStore, SynchronizationGuard {
         contentValues.put("next_request_ms", Long.valueOf(j));
         if (sQLiteDatabase.update("transport_contexts", contentValues, "backend_name = ? and priority = ?", new String[]{transportContext.getBackendName(), String.valueOf(PriorityMapping.toInt(transportContext.getPriority()))}) < 1) {
             contentValues.put("backend_name", transportContext.getBackendName());
-            contentValues.put(Constants.FirelogAnalytics.PARAM_PRIORITY, Integer.valueOf(PriorityMapping.toInt(transportContext.getPriority())));
+            contentValues.put("priority", Integer.valueOf(PriorityMapping.toInt(transportContext.getPriority())));
             sQLiteDatabase.insert("transport_contexts", null, contentValues);
         }
         return null;
@@ -259,6 +256,10 @@ public class SQLiteEventStore implements EventStore, SynchronizationGuard {
         return ((Integer) inTransaction(SQLiteEventStore$$Lambda$13.lambdaFactory$(this.wallClock.getTime() - this.config.getEventCleanUpAge()))).intValue();
     }
 
+    static /* synthetic */ Integer lambda$cleanUp$10(long j, SQLiteDatabase sQLiteDatabase) {
+        return Integer.valueOf(sQLiteDatabase.delete("events", "timestamp_ms < ?", new String[]{String.valueOf(j)}));
+    }
+
     @Override // java.io.Closeable, java.lang.AutoCloseable
     public void close() {
         this.schemaManager.close();
@@ -270,7 +271,7 @@ public class SQLiteEventStore implements EventStore, SynchronizationGuard {
     }
 
     static /* synthetic */ Object lambda$clearDb$11(SQLiteDatabase sQLiteDatabase) {
-        sQLiteDatabase.delete(UriBuilder.ANALYTICS_EVENT_ENDPOINT, null, new String[0]);
+        sQLiteDatabase.delete("events", null, new String[0]);
         sQLiteDatabase.delete("transport_contexts", null, new String[0]);
         return null;
     }
@@ -288,7 +289,7 @@ public class SQLiteEventStore implements EventStore, SynchronizationGuard {
         if (transportContextId == null) {
             return arrayList;
         }
-        tryWithCursor(sQLiteDatabase.query(UriBuilder.ANALYTICS_EVENT_ENDPOINT, new String[]{"_id", "transport_name", "timestamp_ms", "uptime_ms", "payload_encoding", "payload", "code", "inline"}, "context_id = ?", new String[]{transportContextId.toString()}, null, null, null, String.valueOf(this.config.getLoadBatchSize())), SQLiteEventStore$$Lambda$15.lambdaFactory$(this, arrayList, transportContext));
+        tryWithCursor(sQLiteDatabase.query("events", new String[]{"_id", "transport_name", "timestamp_ms", "uptime_ms", "payload_encoding", "payload", "code", "inline"}, "context_id = ?", new String[]{transportContextId.toString()}, null, null, null, String.valueOf(this.config.getLoadBatchSize())), SQLiteEventStore$$Lambda$15.lambdaFactory$(this, arrayList, transportContext));
         return arrayList;
     }
 
@@ -336,7 +337,7 @@ public class SQLiteEventStore implements EventStore, SynchronizationGuard {
         if (str == null) {
             return PROTOBUF_ENCODING;
         }
-        return Encoding.m1428of(str);
+        return Encoding.of(str);
     }
 
     private Map loadMetadata(SQLiteDatabase sQLiteDatabase, List list) {
@@ -348,8 +349,8 @@ public class SQLiteEventStore implements EventStore, SynchronizationGuard {
                 sb.append(',');
             }
         }
-        sb.append(CoreConstants.RIGHT_PARENTHESIS_CHAR);
-        tryWithCursor(sQLiteDatabase.query("event_metadata", new String[]{TCEventPropertiesNames.TCE_EVENTID, "name", "value"}, sb.toString(), null, null, null, null), SQLiteEventStore$$Lambda$17.lambdaFactory$(map));
+        sb.append(')');
+        tryWithCursor(sQLiteDatabase.query("event_metadata", new String[]{"event_id", StackTraceHelper.NAME_KEY, "value"}, sb.toString(), null, null, null, null), SQLiteEventStore$$Lambda$17.lambdaFactory$(map));
         return map;
     }
 

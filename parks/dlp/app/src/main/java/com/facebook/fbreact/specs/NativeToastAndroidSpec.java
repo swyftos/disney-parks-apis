@@ -1,6 +1,5 @@
 package com.facebook.fbreact.specs;
 
-import com.contentsquare.android.api.Currencies;
 import com.facebook.proguard.annotations.DoNotStrip;
 import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.bridge.ReactContextBaseJavaModule;
@@ -13,7 +12,7 @@ import java.util.Map;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class NativeToastAndroidSpec extends ReactContextBaseJavaModule implements TurboModule {
     public static final String NAME = "ToastAndroid";
 
@@ -47,7 +46,7 @@ public abstract class NativeToastAndroidSpec extends ReactContextBaseJavaModule 
     public final Map<String, Object> getConstants() {
         Map<String, Object> typedExportedConstants = getTypedExportedConstants();
         if (ReactBuildConfig.DEBUG || ReactBuildConfig.IS_INTERNAL_BUILD) {
-            HashSet hashSet = new HashSet(Arrays.asList("BOTTOM", "CENTER", "LONG", "SHORT", Currencies.AlphabeticCode.TOP_STR));
+            HashSet hashSet = new HashSet(Arrays.asList("BOTTOM", "CENTER", "LONG", "SHORT", "TOP"));
             HashSet hashSet2 = new HashSet();
             HashSet hashSet3 = new HashSet(typedExportedConstants.keySet());
             hashSet3.removeAll(hashSet);

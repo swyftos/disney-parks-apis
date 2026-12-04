@@ -1,8 +1,9 @@
 package com.google.android.material.color.utilities;
 
 import androidx.annotation.RestrictTo;
+import com.urbanairship.android.layout.property.Color;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class ColorUtils {
     static final double[][] SRGB_TO_XYZ = {new double[]{0.41233895d, 0.35762064d, 0.18051042d}, new double[]{0.2126d, 0.7152d, 0.0722d}, new double[]{0.01932141d, 0.11916382d, 0.95034478d}};
@@ -14,7 +15,7 @@ public class ColorUtils {
     }
 
     public static int argbFromRgb(int i, int i2, int i3) {
-        return ((i & 255) << 16) | (-16777216) | ((i2 & 255) << 8) | (i3 & 255);
+        return ((i & 255) << 16) | Color.BLACK | ((i2 & 255) << 8) | (i3 & 255);
     }
 
     public static int blueFromArgb(int i) {

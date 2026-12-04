@@ -1,6 +1,5 @@
 package androidx.test.espresso.core.internal.deps.guava.cache;
 
-import com.facebook.hermes.intl.Constants;
 import java.lang.reflect.Field;
 import java.security.AccessController;
 import java.security.PrivilegedActionException;
@@ -8,7 +7,7 @@ import java.security.PrivilegedExceptionAction;
 import java.util.Random;
 import sun.misc.Unsafe;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 abstract class Striped64 extends Number {
     private static final Unsafe UNSAFE;
     private static final long baseOffset;
@@ -48,7 +47,7 @@ abstract class Striped64 extends Number {
         try {
             Unsafe unsafe = getUnsafe();
             UNSAFE = unsafe;
-            baseOffset = unsafe.objectFieldOffset(Striped64.class.getDeclaredField(Constants.SENSITIVITY_BASE));
+            baseOffset = unsafe.objectFieldOffset(Striped64.class.getDeclaredField("base"));
             busyOffset = unsafe.objectFieldOffset(Striped64.class.getDeclaredField("busy"));
         } catch (Exception e) {
             throw new Error(e);
@@ -63,23 +62,23 @@ abstract class Striped64 extends Number {
         try {
             try {
                 return Unsafe.getUnsafe();
-            } catch (SecurityException unused) {
-                return (Unsafe) AccessController.doPrivileged(new PrivilegedExceptionAction<Unsafe>() { // from class: androidx.test.espresso.core.internal.deps.guava.cache.Striped64.1
-                    @Override // java.security.PrivilegedExceptionAction
-                    public Unsafe run() throws IllegalAccessException {
-                        for (Field field : Unsafe.class.getDeclaredFields()) {
-                            field.setAccessible(true);
-                            Object obj = field.get(null);
-                            if (Unsafe.class.isInstance(obj)) {
-                                return (Unsafe) Unsafe.class.cast(obj);
-                            }
-                        }
-                        throw new NoSuchFieldError("the Unsafe");
-                    }
-                });
+            } catch (PrivilegedActionException e) {
+                throw new RuntimeException("Could not initialize intrinsics", e.getCause());
             }
-        } catch (PrivilegedActionException e) {
-            throw new RuntimeException("Could not initialize intrinsics", e.getCause());
+        } catch (SecurityException unused) {
+            return (Unsafe) AccessController.doPrivileged(new PrivilegedExceptionAction<Unsafe>() { // from class: androidx.test.espresso.core.internal.deps.guava.cache.Striped64.1
+                @Override // java.security.PrivilegedExceptionAction
+                public Unsafe run() throws IllegalAccessException {
+                    for (Field field : Unsafe.class.getDeclaredFields()) {
+                        field.setAccessible(true);
+                        Object obj = field.get(null);
+                        if (Unsafe.class.isInstance(obj)) {
+                            return (Unsafe) Unsafe.class.cast(obj);
+                        }
+                    }
+                    throw new NoSuchFieldError("the Unsafe");
+                }
+            });
         }
     }
 
@@ -91,8 +90,7 @@ abstract class Striped64 extends Number {
         return UNSAFE.compareAndSwapInt(this, busyOffset, 0, 1);
     }
 
-    /* JADX INFO: renamed from: fn */
-    abstract long mo386fn(long j, long j2);
+    abstract long fn(long j, long j2);
 
     /* JADX WARN: Code duplicated, block: B:32:0x0058  */
     final void retryUpdate(long j, int[] iArr, boolean z) {
@@ -156,7 +154,7 @@ abstract class Striped64 extends Number {
                 } else {
                     if (z5) {
                         long j2 = cell.value;
-                        if (cell.cas(j2, mo386fn(j2, j))) {
+                        if (cell.cas(j2, fn(j2, j))) {
                             return;
                         }
                         if (length >= NCPU || this.cells != cellArr) {
@@ -207,7 +205,7 @@ abstract class Striped64 extends Number {
                 }
             } else {
                 long j3 = this.base;
-                if (casBase(j3, mo386fn(j3, j))) {
+                if (casBase(j3, fn(j3, j))) {
                     return;
                 }
             }

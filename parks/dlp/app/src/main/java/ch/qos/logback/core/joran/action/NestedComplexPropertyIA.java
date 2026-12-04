@@ -12,12 +12,12 @@ import ch.qos.logback.core.util.OptionHelper;
 import java.util.Stack;
 import org.xml.sax.Attributes;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class NestedComplexPropertyIA extends ImplicitAction {
     Stack actionDataStack = new Stack();
 
-    /* JADX INFO: renamed from: ch.qos.logback.core.joran.action.NestedComplexPropertyIA$1 */
-    static /* synthetic */ class C17201 {
+    /* JADX INFO: renamed from: ch.qos.logback.core.joran.action.NestedComplexPropertyIA$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$ch$qos$logback$core$util$AggregationType;
 
         static {
@@ -91,7 +91,7 @@ public class NestedComplexPropertyIA extends ImplicitAction {
             str2 = "The object on the top the of the stack is not the component pushed earlier.";
         } else {
             interpretationContext.popObject();
-            int i = C17201.$SwitchMap$ch$qos$logback$core$util$AggregationType[iADataForComplexProperty.aggregationType.ordinal()];
+            int i = AnonymousClass1.$SwitchMap$ch$qos$logback$core$util$AggregationType[iADataForComplexProperty.aggregationType.ordinal()];
             if (i == 4) {
                 iADataForComplexProperty.parentBean.addComplexProperty(str, iADataForComplexProperty.getNestedComplexProperty());
                 return;
@@ -115,7 +115,7 @@ public class NestedComplexPropertyIA extends ImplicitAction {
         PropertySetter propertySetter = new PropertySetter(interpretationContext.peekObject());
         propertySetter.setContext(this.context);
         AggregationType aggregationTypeComputeAggregationType = propertySetter.computeAggregationType(strPeekLast);
-        int i = C17201.$SwitchMap$ch$qos$logback$core$util$AggregationType[aggregationTypeComputeAggregationType.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$ch$qos$logback$core$util$AggregationType[aggregationTypeComputeAggregationType.ordinal()];
         if (i == 1 || i == 2 || i == 3) {
             return false;
         }

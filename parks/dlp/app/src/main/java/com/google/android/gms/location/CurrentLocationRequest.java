@@ -11,12 +11,11 @@ import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 import com.google.android.gms.common.util.WorkSourceUtil;
-import com.google.android.gms.internal.identity.ClientIdentity;
-import com.google.android.gms.internal.identity.zzeo;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
+import com.google.android.gms.libs.identity.ClientIdentity;
+import com.google.android.gms.libs.identity.zzeo;
 import org.checkerframework.dataflow.qual.Pure;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "CurrentLocationRequestCreator")
 @SafeParcelable.Reserved({8})
 public final class CurrentLocationRequest extends AbstractSafeParcelable {
@@ -174,7 +173,7 @@ public final class CurrentLocationRequest extends AbstractSafeParcelable {
             sb.append(", impersonation=");
             sb.append(this.zzh);
         }
-        sb.append(AbstractJsonLexerKt.END_LIST);
+        sb.append(']');
         return sb.toString();
     }
 

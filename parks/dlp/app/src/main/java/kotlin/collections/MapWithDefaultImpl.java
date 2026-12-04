@@ -6,11 +6,11 @@ import java.util.Set;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class MapWithDefaultImpl implements MapWithDefault {
 
     /* JADX INFO: renamed from: default, reason: not valid java name */
-    private final Function1 f4966default;
+    private final Function1 f4default;
     private final Map map;
 
     @Override // java.util.Map
@@ -37,7 +37,7 @@ final class MapWithDefaultImpl implements MapWithDefault {
         Intrinsics.checkNotNullParameter(map, "map");
         Intrinsics.checkNotNullParameter(function1, "default");
         this.map = map;
-        this.f4966default = function1;
+        this.f4default = function1;
     }
 
     @Override // java.util.Map
@@ -119,6 +119,6 @@ final class MapWithDefaultImpl implements MapWithDefault {
     public Object getOrImplicitDefault(Object obj) {
         Map map = getMap();
         Object obj2 = map.get(obj);
-        return (obj2 != null || map.containsKey(obj)) ? obj2 : this.f4966default.invoke(obj);
+        return (obj2 != null || map.containsKey(obj)) ? obj2 : this.f4default.invoke(obj);
     }
 }

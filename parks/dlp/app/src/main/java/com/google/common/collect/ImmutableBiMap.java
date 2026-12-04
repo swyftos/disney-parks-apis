@@ -12,7 +12,7 @@ import java.util.Comparator;
 import java.util.Map;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible(emulated = true, serializable = true)
 public abstract class ImmutableBiMap<K, V> extends ImmutableMap<K, V> implements BiMap<K, V> {
     private static final long serialVersionUID = 912559;
@@ -20,34 +20,29 @@ public abstract class ImmutableBiMap<K, V> extends ImmutableMap<K, V> implements
     @Override // com.google.common.collect.BiMap
     public abstract ImmutableBiMap<V, K> inverse();
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableBiMap<K, V> m1503of() {
+    public static <K, V> ImmutableBiMap<K, V> of() {
         return RegularImmutableBiMap.EMPTY;
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableBiMap<K, V> m1504of(K k, V v) {
+    public static <K, V> ImmutableBiMap<K, V> of(K k, V v) {
         CollectPreconditions.checkEntryNotNull(k, v);
         return new RegularImmutableBiMap(new Object[]{k, v}, 1);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableBiMap<K, V> m1505of(K k, V v, K k2, V v2) {
+    public static <K, V> ImmutableBiMap<K, V> of(K k, V v, K k2, V v2) {
         CollectPreconditions.checkEntryNotNull(k, v);
         CollectPreconditions.checkEntryNotNull(k2, v2);
         return new RegularImmutableBiMap(new Object[]{k, v, k2, v2}, 2);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableBiMap<K, V> m1506of(K k, V v, K k2, V v2, K k3, V v3) {
+    public static <K, V> ImmutableBiMap<K, V> of(K k, V v, K k2, V v2, K k3, V v3) {
         CollectPreconditions.checkEntryNotNull(k, v);
         CollectPreconditions.checkEntryNotNull(k2, v2);
         CollectPreconditions.checkEntryNotNull(k3, v3);
         return new RegularImmutableBiMap(new Object[]{k, v, k2, v2, k3, v3}, 3);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableBiMap<K, V> m1507of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4) {
+    public static <K, V> ImmutableBiMap<K, V> of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4) {
         CollectPreconditions.checkEntryNotNull(k, v);
         CollectPreconditions.checkEntryNotNull(k2, v2);
         CollectPreconditions.checkEntryNotNull(k3, v3);
@@ -55,8 +50,7 @@ public abstract class ImmutableBiMap<K, V> extends ImmutableMap<K, V> implements
         return new RegularImmutableBiMap(new Object[]{k, v, k2, v2, k3, v3, k4, v4}, 4);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableBiMap<K, V> m1508of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5) {
+    public static <K, V> ImmutableBiMap<K, V> of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5) {
         CollectPreconditions.checkEntryNotNull(k, v);
         CollectPreconditions.checkEntryNotNull(k2, v2);
         CollectPreconditions.checkEntryNotNull(k3, v3);
@@ -65,8 +59,7 @@ public abstract class ImmutableBiMap<K, V> extends ImmutableMap<K, V> implements
         return new RegularImmutableBiMap(new Object[]{k, v, k2, v2, k3, v3, k4, v4, k5, v5}, 5);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableBiMap<K, V> m1509of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5, K k6, V v6) {
+    public static <K, V> ImmutableBiMap<K, V> of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5, K k6, V v6) {
         CollectPreconditions.checkEntryNotNull(k, v);
         CollectPreconditions.checkEntryNotNull(k2, v2);
         CollectPreconditions.checkEntryNotNull(k3, v3);
@@ -76,8 +69,7 @@ public abstract class ImmutableBiMap<K, V> extends ImmutableMap<K, V> implements
         return new RegularImmutableBiMap(new Object[]{k, v, k2, v2, k3, v3, k4, v4, k5, v5, k6, v6}, 6);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableBiMap<K, V> m1510of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5, K k6, V v6, K k7, V v7) {
+    public static <K, V> ImmutableBiMap<K, V> of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5, K k6, V v6, K k7, V v7) {
         CollectPreconditions.checkEntryNotNull(k, v);
         CollectPreconditions.checkEntryNotNull(k2, v2);
         CollectPreconditions.checkEntryNotNull(k3, v3);
@@ -88,8 +80,7 @@ public abstract class ImmutableBiMap<K, V> extends ImmutableMap<K, V> implements
         return new RegularImmutableBiMap(new Object[]{k, v, k2, v2, k3, v3, k4, v4, k5, v5, k6, v6, k7, v7}, 7);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableBiMap<K, V> m1511of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5, K k6, V v6, K k7, V v7, K k8, V v8) {
+    public static <K, V> ImmutableBiMap<K, V> of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5, K k6, V v6, K k7, V v7, K k8, V v8) {
         CollectPreconditions.checkEntryNotNull(k, v);
         CollectPreconditions.checkEntryNotNull(k2, v2);
         CollectPreconditions.checkEntryNotNull(k3, v3);
@@ -101,8 +92,7 @@ public abstract class ImmutableBiMap<K, V> extends ImmutableMap<K, V> implements
         return new RegularImmutableBiMap(new Object[]{k, v, k2, v2, k3, v3, k4, v4, k5, v5, k6, v6, k7, v7, k8, v8}, 8);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableBiMap<K, V> m1512of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5, K k6, V v6, K k7, V v7, K k8, V v8, K k9, V v9) {
+    public static <K, V> ImmutableBiMap<K, V> of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5, K k6, V v6, K k7, V v7, K k8, V v8, K k9, V v9) {
         CollectPreconditions.checkEntryNotNull(k, v);
         CollectPreconditions.checkEntryNotNull(k2, v2);
         CollectPreconditions.checkEntryNotNull(k3, v3);
@@ -115,8 +105,7 @@ public abstract class ImmutableBiMap<K, V> extends ImmutableMap<K, V> implements
         return new RegularImmutableBiMap(new Object[]{k, v, k2, v2, k3, v3, k4, v4, k5, v5, k6, v6, k7, v7, k8, v8, k9, v9}, 9);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableBiMap<K, V> m1513of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5, K k6, V v6, K k7, V v7, K k8, V v8, K k9, V v9, K k10, V v10) {
+    public static <K, V> ImmutableBiMap<K, V> of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5, K k6, V v6, K k7, V v7, K k8, V v8, K k9, V v9, K k10, V v10) {
         CollectPreconditions.checkEntryNotNull(k, v);
         CollectPreconditions.checkEntryNotNull(k2, v2);
         CollectPreconditions.checkEntryNotNull(k3, v3);
@@ -196,7 +185,7 @@ public abstract class ImmutableBiMap<K, V> extends ImmutableMap<K, V> implements
         public ImmutableBiMap<K, V> buildOrThrow() {
             int i = this.size;
             if (i == 0) {
-                return ImmutableBiMap.m1503of();
+                return ImmutableBiMap.of();
             }
             if (this.valueComparator != null) {
                 if (this.entriesUsed) {

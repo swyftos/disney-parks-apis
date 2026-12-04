@@ -2,13 +2,13 @@ package androidx.media3.exoplayer.source;
 
 import android.net.Uri;
 import androidx.annotation.Nullable;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.MediaItem;
 import androidx.media3.common.Timeline;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.UnstableApi;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class SinglePeriodTimeline extends Timeline {
     private final long elapsedRealtimeEpochOffsetMs;
@@ -48,11 +48,11 @@ public final class SinglePeriodTimeline extends Timeline {
 
     @Deprecated
     public SinglePeriodTimeline(long j, long j2, long j3, long j4, boolean z, boolean z2, boolean z3, @Nullable Object obj, @Nullable Object obj2) {
-        this(C0740C.TIME_UNSET, C0740C.TIME_UNSET, C0740C.TIME_UNSET, j, j2, j3, j4, z, z2, z3, obj, obj2);
+        this(C.TIME_UNSET, C.TIME_UNSET, C.TIME_UNSET, j, j2, j3, j4, z, z2, z3, obj, obj2);
     }
 
     public SinglePeriodTimeline(long j, long j2, long j3, long j4, boolean z, boolean z2, boolean z3, @Nullable Object obj, MediaItem mediaItem) {
-        this(C0740C.TIME_UNSET, C0740C.TIME_UNSET, C0740C.TIME_UNSET, j, j2, j3, j4, z, z2, false, obj, mediaItem, z3 ? mediaItem.liveConfiguration : null);
+        this(C.TIME_UNSET, C.TIME_UNSET, C.TIME_UNSET, j, j2, j3, j4, z, z2, false, obj, mediaItem, z3 ? mediaItem.liveConfiguration : null);
     }
 
     /* JADX WARN: Illegal instructions before constructor call */
@@ -95,7 +95,7 @@ public final class SinglePeriodTimeline extends Timeline {
             j2 = j3;
         } else {
             long j4 = this.windowDurationUs;
-            if (j4 != C0740C.TIME_UNSET) {
+            if (j4 != C.TIME_UNSET) {
                 j3 += j;
                 if (j3 <= j4) {
                     j2 = j3;

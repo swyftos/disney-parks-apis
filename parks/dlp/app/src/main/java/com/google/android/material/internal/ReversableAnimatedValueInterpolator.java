@@ -4,7 +4,7 @@ import android.animation.TimeInterpolator;
 import androidx.annotation.NonNull;
 import androidx.annotation.RestrictTo;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class ReversableAnimatedValueInterpolator implements TimeInterpolator {
     private final TimeInterpolator sourceInterpolator;
@@ -14,8 +14,7 @@ public class ReversableAnimatedValueInterpolator implements TimeInterpolator {
     }
 
     @NonNull
-    /* JADX INFO: renamed from: of */
-    public static TimeInterpolator m1476of(boolean z, @NonNull TimeInterpolator timeInterpolator) {
+    public static TimeInterpolator of(boolean z, @NonNull TimeInterpolator timeInterpolator) {
         return z ? timeInterpolator : new ReversableAnimatedValueInterpolator(timeInterpolator);
     }
 

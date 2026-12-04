@@ -11,7 +11,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class UndirectedGraphConnections implements GraphConnections {
     private final Map adjacentNodeValues;
 
@@ -19,8 +19,8 @@ final class UndirectedGraphConnections implements GraphConnections {
         this.adjacentNodeValues = (Map) Preconditions.checkNotNull(map);
     }
 
-    /* JADX INFO: renamed from: com.google.common.graph.UndirectedGraphConnections$1 */
-    static /* synthetic */ class C40361 {
+    /* JADX INFO: renamed from: com.google.common.graph.UndirectedGraphConnections$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$google$common$graph$ElementOrder$Type;
 
         static {
@@ -37,9 +37,8 @@ final class UndirectedGraphConnections implements GraphConnections {
         }
     }
 
-    /* JADX INFO: renamed from: of */
-    static UndirectedGraphConnections m1633of(ElementOrder elementOrder) {
-        int i = C40361.$SwitchMap$com$google$common$graph$ElementOrder$Type[elementOrder.type().ordinal()];
+    static UndirectedGraphConnections of(ElementOrder elementOrder) {
+        int i = AnonymousClass1.$SwitchMap$com$google$common$graph$ElementOrder$Type[elementOrder.type().ordinal()];
         if (i == 1) {
             return new UndirectedGraphConnections(new HashMap(2, 1.0f));
         }

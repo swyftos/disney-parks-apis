@@ -6,7 +6,7 @@ import android.util.Rational;
 import androidx.camera.camera2.internal.compat.CameraCharacteristicsCompat;
 import androidx.camera.core.ExposureState;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class ExposureStateImpl implements ExposureState {
     private final CameraCharacteristicsCompat mCameraCharacteristics;
     private int mExposureCompensation;

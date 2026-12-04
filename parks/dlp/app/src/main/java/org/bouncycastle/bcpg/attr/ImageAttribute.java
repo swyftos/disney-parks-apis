@@ -4,7 +4,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import org.bouncycastle.bcpg.UserAttributeSubpacket;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ImageAttribute extends UserAttributeSubpacket {
     public static final int JPEG = 1;
     private static final byte[] ZEROES = new byte[12];

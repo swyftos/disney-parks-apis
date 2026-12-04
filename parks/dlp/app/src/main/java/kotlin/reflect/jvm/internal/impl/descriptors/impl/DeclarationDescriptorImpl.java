@@ -1,14 +1,14 @@
 package kotlin.reflect.jvm.internal.impl.descriptors.impl;
 
-import gherkin.GherkinLanguageConstants;
 import kotlin.reflect.jvm.internal.impl.descriptors.DeclarationDescriptor;
 import kotlin.reflect.jvm.internal.impl.descriptors.annotations.AnnotatedImpl;
 import kotlin.reflect.jvm.internal.impl.descriptors.annotations.Annotations;
 import kotlin.reflect.jvm.internal.impl.name.Name;
 import kotlin.reflect.jvm.internal.impl.renderer.DescriptorRenderer;
+import org.apache.commons.lang3.StringUtils;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class DeclarationDescriptorImpl extends AnnotatedImpl implements DeclarationDescriptor {
     private final Name name;
 
@@ -92,13 +92,13 @@ public abstract class DeclarationDescriptorImpl extends AnnotatedImpl implements
             $$$reportNull$$$0(4);
         }
         try {
-            String str = DescriptorRenderer.DEBUG_TEXT.render(declarationDescriptor) + "[" + declarationDescriptor.getClass().getSimpleName() + GherkinLanguageConstants.TAG_PREFIX + Integer.toHexString(System.identityHashCode(declarationDescriptor)) + "]";
+            String str = DescriptorRenderer.DEBUG_TEXT.render(declarationDescriptor) + "[" + declarationDescriptor.getClass().getSimpleName() + "@" + Integer.toHexString(System.identityHashCode(declarationDescriptor)) + "]";
             if (str == null) {
                 $$$reportNull$$$0(5);
             }
             return str;
         } catch (Throwable unused) {
-            String str2 = declarationDescriptor.getClass().getSimpleName() + " " + declarationDescriptor.getName();
+            String str2 = declarationDescriptor.getClass().getSimpleName() + StringUtils.SPACE + declarationDescriptor.getName();
             if (str2 == null) {
                 $$$reportNull$$$0(6);
             }

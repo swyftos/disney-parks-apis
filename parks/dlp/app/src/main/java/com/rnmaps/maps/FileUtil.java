@@ -4,7 +4,6 @@ import android.content.Context;
 import android.net.Uri;
 import android.os.AsyncTask;
 import com.facebook.common.logging.FLog;
-import com.facebook.react.common.ReactConstants;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -14,7 +13,7 @@ import java.net.URL;
 import java.nio.channels.Channels;
 import java.nio.channels.ReadableByteChannel;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class FileUtil extends AsyncTask<String, Void, InputStream> {
     private Context context;
 
@@ -32,7 +31,7 @@ public class FileUtil extends AsyncTask<String, Void, InputStream> {
             }
             return this.context.getContentResolver().openInputStream(uri);
         } catch (Exception e) {
-            FLog.m1292e(ReactConstants.TAG, "Could not retrieve file for contentUri " + strArr[0], e);
+            FLog.e("ReactNative", "Could not retrieve file for contentUri " + strArr[0], e);
             return null;
         }
     }

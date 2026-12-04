@@ -3,7 +3,7 @@ package androidx.camera.core.impl;
 import android.util.Size;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class AutoValue_SurfaceSizeDefinition extends SurfaceSizeDefinition {
     private final Size analysisSize;
     private final Map maximumSizeMap;

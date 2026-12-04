@@ -5,8 +5,9 @@ import android.content.DialogInterface;
 import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import ch.qos.logback.core.joran.action.Action;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @Deprecated
 public class ListPreferenceDialogFragment extends PreferenceDialogFragment {
     int mClickedDialogEntryIndex;
@@ -22,7 +23,7 @@ public class ListPreferenceDialogFragment extends PreferenceDialogFragment {
     public static ListPreferenceDialogFragment newInstance(String str) {
         ListPreferenceDialogFragment listPreferenceDialogFragment = new ListPreferenceDialogFragment();
         Bundle bundle = new Bundle(1);
-        bundle.putString("key", str);
+        bundle.putString(Action.KEY_ATTRIBUTE, str);
         listPreferenceDialogFragment.setArguments(bundle);
         return listPreferenceDialogFragment;
     }

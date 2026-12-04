@@ -3,46 +3,44 @@ package androidx.test.services.events.run;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final class TestRunEventFactory implements Parcelable.Creator<TestRunEvent> {
     TestRunEventFactory() {
     }
 
-    /* JADX INFO: renamed from: androidx.test.services.events.run.TestRunEventFactory$1 */
-    static /* synthetic */ class C14901 {
-
-        /* JADX INFO: renamed from: $SwitchMap$androidx$test$services$events$run$TestRunEvent$EventType */
-        static final /* synthetic */ int[] f170xe62b46e6;
+    /* JADX INFO: renamed from: androidx.test.services.events.run.TestRunEventFactory$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
+        static final /* synthetic */ int[] $SwitchMap$androidx$test$services$events$run$TestRunEvent$EventType;
 
         static {
             int[] iArr = new int[TestRunEvent.EventType.values().length];
-            f170xe62b46e6 = iArr;
+            $SwitchMap$androidx$test$services$events$run$TestRunEvent$EventType = iArr;
             try {
                 iArr[TestRunEvent.EventType.STARTED.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f170xe62b46e6[TestRunEvent.EventType.TEST_STARTED.ordinal()] = 2;
+                $SwitchMap$androidx$test$services$events$run$TestRunEvent$EventType[TestRunEvent.EventType.TEST_STARTED.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                f170xe62b46e6[TestRunEvent.EventType.TEST_FINISHED.ordinal()] = 3;
+                $SwitchMap$androidx$test$services$events$run$TestRunEvent$EventType[TestRunEvent.EventType.TEST_FINISHED.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
             try {
-                f170xe62b46e6[TestRunEvent.EventType.TEST_ASSUMPTION_FAILURE.ordinal()] = 4;
+                $SwitchMap$androidx$test$services$events$run$TestRunEvent$EventType[TestRunEvent.EventType.TEST_ASSUMPTION_FAILURE.ordinal()] = 4;
             } catch (NoSuchFieldError unused4) {
             }
             try {
-                f170xe62b46e6[TestRunEvent.EventType.TEST_FAILURE.ordinal()] = 5;
+                $SwitchMap$androidx$test$services$events$run$TestRunEvent$EventType[TestRunEvent.EventType.TEST_FAILURE.ordinal()] = 5;
             } catch (NoSuchFieldError unused5) {
             }
             try {
-                f170xe62b46e6[TestRunEvent.EventType.TEST_IGNORED.ordinal()] = 6;
+                $SwitchMap$androidx$test$services$events$run$TestRunEvent$EventType[TestRunEvent.EventType.TEST_IGNORED.ordinal()] = 6;
             } catch (NoSuchFieldError unused6) {
             }
             try {
-                f170xe62b46e6[TestRunEvent.EventType.FINISHED.ordinal()] = 7;
+                $SwitchMap$androidx$test$services$events$run$TestRunEvent$EventType[TestRunEvent.EventType.FINISHED.ordinal()] = 7;
             } catch (NoSuchFieldError unused7) {
             }
         }
@@ -52,7 +50,7 @@ final class TestRunEventFactory implements Parcelable.Creator<TestRunEvent> {
     @Override // android.os.Parcelable.Creator
     public TestRunEvent createFromParcel(Parcel parcel) {
         TestRunEvent.EventType eventTypeValueOf = TestRunEvent.EventType.valueOf(parcel.readString());
-        switch (C14901.f170xe62b46e6[eventTypeValueOf.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$androidx$test$services$events$run$TestRunEvent$EventType[eventTypeValueOf.ordinal()]) {
             case 1:
                 return new TestRunStartedEvent(parcel);
             case 2:

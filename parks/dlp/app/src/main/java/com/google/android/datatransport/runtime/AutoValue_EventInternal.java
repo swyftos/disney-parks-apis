@@ -2,7 +2,7 @@ package com.google.android.datatransport.runtime;
 
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class AutoValue_EventInternal extends EventInternal {
     private final Map autoMetadata;
     private final Integer code;

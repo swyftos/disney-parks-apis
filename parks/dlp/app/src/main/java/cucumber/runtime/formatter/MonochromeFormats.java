@@ -1,6 +1,6 @@
 package cucumber.runtime.formatter;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class MonochromeFormats implements Formats {
     private static final Format FORMAT = new Format() { // from class: cucumber.runtime.formatter.MonochromeFormats.1
         @Override // cucumber.runtime.formatter.Format
@@ -18,8 +18,7 @@ final class MonochromeFormats implements Formats {
     }
 
     @Override // cucumber.runtime.formatter.Formats
-    /* JADX INFO: renamed from: up */
-    public String mo1798up(int i) {
+    public String up(int i) {
         return "";
     }
 }

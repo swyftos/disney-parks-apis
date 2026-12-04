@@ -6,12 +6,11 @@ import android.content.pm.ServiceInfo;
 import androidx.annotation.DoNotInline;
 import androidx.annotation.RequiresApi;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @RequiresApi(33)
 public class ApiHelperForTiramisu {
     @DoNotInline
-    /* JADX INFO: renamed from: of */
-    static PackageManager.ComponentInfoFlags m402of(long j) {
+    static PackageManager.ComponentInfoFlags of(long j) {
         return PackageManager.ComponentInfoFlags.of(j);
     }
 

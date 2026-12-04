@@ -3,7 +3,7 @@ package cucumber.api.cli;
 import io.cucumber.core.logging.Logger;
 import io.cucumber.core.logging.LoggerFactory;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @Deprecated
 public class Main {
     private static final Logger log = LoggerFactory.getLogger(Main.class);

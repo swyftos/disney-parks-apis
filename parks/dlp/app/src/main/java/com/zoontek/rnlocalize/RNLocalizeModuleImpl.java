@@ -10,16 +10,12 @@ import android.provider.Settings;
 import android.text.TextUtils;
 import android.text.format.DateFormat;
 import androidx.core.os.LocaleListCompat;
-import androidx.core.text.util.LocalePreferences;
-import com.contentsquare.android.api.Currencies;
-import com.facebook.hermes.intl.Constants;
 import com.facebook.react.bridge.Arguments;
-import com.facebook.react.bridge.BaseJavaModule;
 import com.facebook.react.bridge.Promise;
 import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.bridge.WritableArray;
 import com.facebook.react.bridge.WritableMap;
-import com.urbanairship.AirshipConfigOptions;
+import com.urbanairship.preferencecenter.data.PreferenceCenterConfig;
 import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
 import java.util.Currency;
@@ -36,8 +32,8 @@ import kotlin.jvm.internal.SourceDebugExtension;
 import kotlin.text.StringsKt;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000R\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\b\bÆ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J'\u0010\b\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00042\u0006\u0010\u0006\u001a\u00020\u00042\u0006\u0010\u0007\u001a\u00020\u0004H\u0002¢\u0006\u0004\b\b\u0010\tJ\u0017\u0010\f\u001a\u00020\u00042\u0006\u0010\u000b\u001a\u00020\nH\u0002¢\u0006\u0004\b\f\u0010\rJ\u0017\u0010\u000e\u001a\u00020\u00042\u0006\u0010\u000b\u001a\u00020\nH\u0002¢\u0006\u0004\b\u000e\u0010\rJ\u001f\u0010\u0010\u001a\n \u000f*\u0004\u0018\u00010\u00040\u00042\u0006\u0010\u000b\u001a\u00020\nH\u0002¢\u0006\u0004\b\u0010\u0010\rJ\u001f\u0010\u0011\u001a\n \u000f*\u0004\u0018\u00010\u00040\u00042\u0006\u0010\u000b\u001a\u00020\nH\u0002¢\u0006\u0004\b\u0011\u0010\rJ\u0017\u0010\u0014\u001a\u00020\n2\u0006\u0010\u0013\u001a\u00020\u0012H\u0002¢\u0006\u0004\b\u0014\u0010\u0015J\u001d\u0010\u0017\u001a\b\u0012\u0004\u0012\u00020\n0\u00162\u0006\u0010\u0013\u001a\u00020\u0012H\u0002¢\u0006\u0004\b\u0017\u0010\u0018J\u000f\u0010\u0019\u001a\u00020\u0004H\u0002¢\u0006\u0004\b\u0019\u0010\u001aJ\r\u0010\u001b\u001a\u00020\u0004¢\u0006\u0004\b\u001b\u0010\u001aJ\u0015\u0010\u001c\u001a\u00020\u00042\u0006\u0010\u0013\u001a\u00020\u0012¢\u0006\u0004\b\u001c\u0010\u001dJ\u0015\u0010\u001f\u001a\u00020\u001e2\u0006\u0010\u0013\u001a\u00020\u0012¢\u0006\u0004\b\u001f\u0010 J\u0015\u0010!\u001a\u00020\u001e2\u0006\u0010\u0013\u001a\u00020\u0012¢\u0006\u0004\b!\u0010 J\u0015\u0010#\u001a\u00020\"2\u0006\u0010\u0013\u001a\u00020\u0012¢\u0006\u0004\b#\u0010$J\u0015\u0010%\u001a\u00020\u00042\u0006\u0010\u0013\u001a\u00020\u0012¢\u0006\u0004\b%\u0010\u001dJ\r\u0010&\u001a\u00020\u0004¢\u0006\u0004\b&\u0010\u001aJ\u0015\u0010(\u001a\u00020'2\u0006\u0010\u0013\u001a\u00020\u0012¢\u0006\u0004\b(\u0010)J\u0015\u0010*\u001a\u00020'2\u0006\u0010\u0013\u001a\u00020\u0012¢\u0006\u0004\b*\u0010)J\u0015\u0010+\u001a\u00020'2\u0006\u0010\u0013\u001a\u00020\u0012¢\u0006\u0004\b+\u0010)J\u0015\u0010,\u001a\u00020'2\u0006\u0010\u0013\u001a\u00020\u0012¢\u0006\u0004\b,\u0010)J\u001d\u00100\u001a\u00020/2\u0006\u0010\u0013\u001a\u00020\u00122\u0006\u0010.\u001a\u00020-¢\u0006\u0004\b0\u00101R\u0014\u00102\u001a\u00020\u00048\u0006X\u0086T¢\u0006\u0006\n\u0004\b2\u00103R\u001a\u00104\u001a\b\u0012\u0004\u0012\u00020\u00040\u00168\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b4\u00105R\u001a\u00106\u001a\b\u0012\u0004\u0012\u00020\u00040\u00168\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b6\u00105¨\u00067"}, m1836d2 = {"Lcom/zoontek/rnlocalize/RNLocalizeModuleImpl;", "", "<init>", "()V", "", "languageCode", "scriptCode", "countryCode", "createLanguageTag", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;", "Ljava/util/Locale;", Constants.LOCALE, "getCountryCodeForLocale", "(Ljava/util/Locale;)Ljava/lang/String;", "getCurrencyCodeForLocale", "kotlin.jvm.PlatformType", "getLanguageCodeForLocale", "getScriptCodeForLocale", "Lcom/facebook/react/bridge/ReactApplicationContext;", "reactContext", "getSystemLocale", "(Lcom/facebook/react/bridge/ReactApplicationContext;)Ljava/util/Locale;", "", "getSystemLocales", "(Lcom/facebook/react/bridge/ReactApplicationContext;)Ljava/util/List;", "getMiuiRegionCode", "()Ljava/lang/String;", "getCalendar", "getCountry", "(Lcom/facebook/react/bridge/ReactApplicationContext;)Ljava/lang/String;", "Lcom/facebook/react/bridge/WritableArray;", "getCurrencies", "(Lcom/facebook/react/bridge/ReactApplicationContext;)Lcom/facebook/react/bridge/WritableArray;", "getLocales", "Lcom/facebook/react/bridge/WritableMap;", "getNumberFormatSettings", "(Lcom/facebook/react/bridge/ReactApplicationContext;)Lcom/facebook/react/bridge/WritableMap;", "getTemperatureUnit", "getTimeZone", "", "uses24HourClock", "(Lcom/facebook/react/bridge/ReactApplicationContext;)Z", "usesMetricSystem", "usesAutoDateAndTime", "usesAutoTimeZone", "Lcom/facebook/react/bridge/Promise;", BaseJavaModule.METHOD_TYPE_PROMISE, "", "openAppLanguageSettings", "(Lcom/facebook/react/bridge/ReactApplicationContext;Lcom/facebook/react/bridge/Promise;)V", "NAME", "Ljava/lang/String;", "USES_FAHRENHEIT", "Ljava/util/List;", "USES_IMPERIAL", "react-native-localize_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u0000R\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\b\bÆ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J'\u0010\b\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00042\u0006\u0010\u0006\u001a\u00020\u00042\u0006\u0010\u0007\u001a\u00020\u0004H\u0002¢\u0006\u0004\b\b\u0010\tJ\u0017\u0010\f\u001a\u00020\u00042\u0006\u0010\u000b\u001a\u00020\nH\u0002¢\u0006\u0004\b\f\u0010\rJ\u0017\u0010\u000e\u001a\u00020\u00042\u0006\u0010\u000b\u001a\u00020\nH\u0002¢\u0006\u0004\b\u000e\u0010\rJ\u001f\u0010\u0010\u001a\n \u000f*\u0004\u0018\u00010\u00040\u00042\u0006\u0010\u000b\u001a\u00020\nH\u0002¢\u0006\u0004\b\u0010\u0010\rJ\u001f\u0010\u0011\u001a\n \u000f*\u0004\u0018\u00010\u00040\u00042\u0006\u0010\u000b\u001a\u00020\nH\u0002¢\u0006\u0004\b\u0011\u0010\rJ\u0017\u0010\u0014\u001a\u00020\n2\u0006\u0010\u0013\u001a\u00020\u0012H\u0002¢\u0006\u0004\b\u0014\u0010\u0015J\u001d\u0010\u0017\u001a\b\u0012\u0004\u0012\u00020\n0\u00162\u0006\u0010\u0013\u001a\u00020\u0012H\u0002¢\u0006\u0004\b\u0017\u0010\u0018J\u000f\u0010\u0019\u001a\u00020\u0004H\u0002¢\u0006\u0004\b\u0019\u0010\u001aJ\r\u0010\u001b\u001a\u00020\u0004¢\u0006\u0004\b\u001b\u0010\u001aJ\u0015\u0010\u001c\u001a\u00020\u00042\u0006\u0010\u0013\u001a\u00020\u0012¢\u0006\u0004\b\u001c\u0010\u001dJ\u0015\u0010\u001f\u001a\u00020\u001e2\u0006\u0010\u0013\u001a\u00020\u0012¢\u0006\u0004\b\u001f\u0010 J\u0015\u0010!\u001a\u00020\u001e2\u0006\u0010\u0013\u001a\u00020\u0012¢\u0006\u0004\b!\u0010 J\u0015\u0010#\u001a\u00020\"2\u0006\u0010\u0013\u001a\u00020\u0012¢\u0006\u0004\b#\u0010$J\u0015\u0010%\u001a\u00020\u00042\u0006\u0010\u0013\u001a\u00020\u0012¢\u0006\u0004\b%\u0010\u001dJ\r\u0010&\u001a\u00020\u0004¢\u0006\u0004\b&\u0010\u001aJ\u0015\u0010(\u001a\u00020'2\u0006\u0010\u0013\u001a\u00020\u0012¢\u0006\u0004\b(\u0010)J\u0015\u0010*\u001a\u00020'2\u0006\u0010\u0013\u001a\u00020\u0012¢\u0006\u0004\b*\u0010)J\u0015\u0010+\u001a\u00020'2\u0006\u0010\u0013\u001a\u00020\u0012¢\u0006\u0004\b+\u0010)J\u0015\u0010,\u001a\u00020'2\u0006\u0010\u0013\u001a\u00020\u0012¢\u0006\u0004\b,\u0010)J\u001d\u00100\u001a\u00020/2\u0006\u0010\u0013\u001a\u00020\u00122\u0006\u0010.\u001a\u00020-¢\u0006\u0004\b0\u00101R\u0014\u00102\u001a\u00020\u00048\u0006X\u0086T¢\u0006\u0006\n\u0004\b2\u00103R\u001a\u00104\u001a\b\u0012\u0004\u0012\u00020\u00040\u00168\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b4\u00105R\u001a\u00106\u001a\b\u0012\u0004\u0012\u00020\u00040\u00168\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b6\u00105¨\u00067"}, d2 = {"Lcom/zoontek/rnlocalize/RNLocalizeModuleImpl;", "", "<init>", "()V", "", "languageCode", "scriptCode", "countryCode", "createLanguageTag", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;", "Ljava/util/Locale;", "locale", "getCountryCodeForLocale", "(Ljava/util/Locale;)Ljava/lang/String;", "getCurrencyCodeForLocale", "kotlin.jvm.PlatformType", "getLanguageCodeForLocale", "getScriptCodeForLocale", "Lcom/facebook/react/bridge/ReactApplicationContext;", "reactContext", "getSystemLocale", "(Lcom/facebook/react/bridge/ReactApplicationContext;)Ljava/util/Locale;", "", "getSystemLocales", "(Lcom/facebook/react/bridge/ReactApplicationContext;)Ljava/util/List;", "getMiuiRegionCode", "()Ljava/lang/String;", "getCalendar", "getCountry", "(Lcom/facebook/react/bridge/ReactApplicationContext;)Ljava/lang/String;", "Lcom/facebook/react/bridge/WritableArray;", "getCurrencies", "(Lcom/facebook/react/bridge/ReactApplicationContext;)Lcom/facebook/react/bridge/WritableArray;", "getLocales", "Lcom/facebook/react/bridge/WritableMap;", "getNumberFormatSettings", "(Lcom/facebook/react/bridge/ReactApplicationContext;)Lcom/facebook/react/bridge/WritableMap;", "getTemperatureUnit", "getTimeZone", "", "uses24HourClock", "(Lcom/facebook/react/bridge/ReactApplicationContext;)Z", "usesMetricSystem", "usesAutoDateAndTime", "usesAutoTimeZone", "Lcom/facebook/react/bridge/Promise;", "promise", "", "openAppLanguageSettings", "(Lcom/facebook/react/bridge/ReactApplicationContext;Lcom/facebook/react/bridge/Promise;)V", "NAME", "Ljava/lang/String;", "USES_FAHRENHEIT", "Ljava/util/List;", "USES_IMPERIAL", "react-native-localize_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nRNLocalizeModuleImpl.kt\nKotlin\n*S Kotlin\n*F\n+ 1 RNLocalizeModuleImpl.kt\ncom/zoontek/rnlocalize/RNLocalizeModuleImpl\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 3 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,248:1\n1#2:249\n1863#3,2:250\n*S KotlinDebug\n*F\n+ 1 RNLocalizeModuleImpl.kt\ncom/zoontek/rnlocalize/RNLocalizeModuleImpl\n*L\n134#1:250,2\n*E\n"})
 public final class RNLocalizeModuleImpl {
 
@@ -46,8 +42,8 @@ public final class RNLocalizeModuleImpl {
 
     @NotNull
     public static final RNLocalizeModuleImpl INSTANCE = new RNLocalizeModuleImpl();
-    private static final List USES_FAHRENHEIT = CollectionsKt.listOf((Object[]) new String[]{"BS", "BZ", "KY", "PR", "PW", AirshipConfigOptions.SITE_US});
-    private static final List USES_IMPERIAL = CollectionsKt.listOf((Object[]) new String[]{"LR", "MM", AirshipConfigOptions.SITE_US});
+    private static final List USES_FAHRENHEIT = CollectionsKt.listOf((Object[]) new String[]{"BS", "BZ", "KY", "PR", "PW", "US"});
+    private static final List USES_IMPERIAL = CollectionsKt.listOf((Object[]) new String[]{"LR", "MM", "US"});
 
     private RNLocalizeModuleImpl() {
     }
@@ -101,7 +97,7 @@ public final class RNLocalizeModuleImpl {
         }
         int iHashCode = language.hashCode();
         if (iHashCode == 3365) {
-            return !language.equals("in") ? language : "id";
+            return !language.equals("in") ? language : PreferenceCenterConfig.KEY_ID;
         }
         if (iHashCode != 3374) {
             return (iHashCode == 3391 && language.equals("ji")) ? "yi" : language;
@@ -148,7 +144,7 @@ public final class RNLocalizeModuleImpl {
 
     @NotNull
     public final String getCalendar() {
-        return LocalePreferences.CalendarType.GREGORIAN;
+        return "gregorian";
     }
 
     @NotNull
@@ -159,7 +155,7 @@ public final class RNLocalizeModuleImpl {
         if (miuiRegionCode.length() > 0) {
             return miuiRegionCode;
         }
-        return countryCodeForLocale.length() == 0 ? AirshipConfigOptions.SITE_US : countryCodeForLocale;
+        return countryCodeForLocale.length() == 0 ? "US" : countryCodeForLocale;
     }
 
     @NotNull
@@ -176,7 +172,7 @@ public final class RNLocalizeModuleImpl {
             }
         }
         if (writableArrayCreateArray.size() == 0) {
-            writableArrayCreateArray.pushString(Currencies.AlphabeticCode.USD_STR);
+            writableArrayCreateArray.pushString("USD");
         }
         Intrinsics.checkNotNull(writableArrayCreateArray);
         return writableArrayCreateArray;
@@ -230,13 +226,13 @@ public final class RNLocalizeModuleImpl {
     public final String getTemperatureUnit(@NotNull ReactApplicationContext reactContext) {
         Intrinsics.checkNotNullParameter(reactContext, "reactContext");
         if (Build.VERSION.SDK_INT >= 33) {
-            String identifier = RNLocalizeModuleImpl$$ExternalSyntheticApiModelOutline2.m1790m(RNLocalizeModuleImpl$$ExternalSyntheticApiModelOutline2.m1790m(NumberFormatter.with().usage("weather")).unit(MeasureUnit.CELSIUS)).locale(getSystemLocale(reactContext)).format(1L).getOutputUnit().getIdentifier();
+            String identifier = RNLocalizeModuleImpl$$ExternalSyntheticApiModelOutline2.m(RNLocalizeModuleImpl$$ExternalSyntheticApiModelOutline2.m(NumberFormatter.with().usage("weather")).unit(MeasureUnit.CELSIUS)).locale(getSystemLocale(reactContext)).format(1L).getOutputUnit().getIdentifier();
             Intrinsics.checkNotNull(identifier);
-            if (!StringsKt.startsWith$default(identifier, LocalePreferences.TemperatureUnit.FAHRENHEIT, false, 2, (Object) null)) {
-                return LocalePreferences.TemperatureUnit.CELSIUS;
+            if (!StringsKt.startsWith$default(identifier, "fahrenhe", false, 2, (Object) null)) {
+                return "celsius";
             }
         } else if (!USES_FAHRENHEIT.contains(getCountry(reactContext))) {
-            return LocalePreferences.TemperatureUnit.CELSIUS;
+            return "celsius";
         }
         return "fahrenheit";
     }

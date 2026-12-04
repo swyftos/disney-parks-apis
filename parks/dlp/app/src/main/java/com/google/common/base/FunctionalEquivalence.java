@@ -2,7 +2,7 @@ package com.google.common.base;
 
 import java.io.Serializable;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class FunctionalEquivalence extends Equivalence implements Serializable {
     private static final long serialVersionUID = 0;
     private final Function function;

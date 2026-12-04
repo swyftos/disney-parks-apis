@@ -5,7 +5,7 @@ import android.app.PendingIntent;
 import android.content.IntentSender;
 import androidx.annotation.NonNull;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class ResolvableApiException extends ApiException {
     public ResolvableApiException(@NonNull Status status) {
         super(status);

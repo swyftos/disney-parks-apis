@@ -1,7 +1,5 @@
 package com.facebook.react.internal.turbomodule.core;
 
-import androidx.exifinterface.media.ExifInterface;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import com.facebook.proguard.annotations.DoNotStrip;
 import com.facebook.react.bridge.Callback;
 import com.facebook.react.bridge.Dynamic;
@@ -13,14 +11,14 @@ import com.facebook.react.bridge.ReadableMap;
 import com.facebook.react.bridge.WritableArray;
 import com.facebook.react.bridge.WritableMap;
 import com.facebook.react.turbomodule.core.interfaces.TurboModule;
+import com.fasterxml.jackson.core.JsonPointer;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import org.bouncycastle.pqc.math.linearalgebra.Matrix;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 class TurboModuleInteropUtils {
     TurboModuleInteropUtils() {
     }
@@ -53,7 +51,7 @@ class TurboModuleInteropUtils {
         }
 
         ParsingException(String str, String str2, String str3) {
-            super("Unable to parse @ReactMethod annotation from native module method: " + str + InstructionFileId.DOT + str2 + "(). Details: " + str3);
+            super("Unable to parse @ReactMethod annotation from native module method: " + str + "." + str2 + "(). Details: " + str3);
         }
     }
 
@@ -133,7 +131,7 @@ class TurboModuleInteropUtils {
             return "F";
         }
         if (cls == Void.TYPE) {
-            return ExifInterface.GPS_MEASUREMENT_INTERRUPTED;
+            return "V";
         }
         if (cls == Boolean.class || cls == Integer.class || cls == Double.class || cls == Float.class || cls == String.class || cls == WritableMap.class || cls == WritableArray.class || cls == Map.class) {
             return convertClassToJniType(cls);
@@ -142,7 +140,7 @@ class TurboModuleInteropUtils {
     }
 
     private static String convertClassToJniType(Class<?> cls) {
-        return Matrix.MATRIX_TYPE_RANDOM_LT + cls.getCanonicalName().replace('.', '/') + ';';
+        return 'L' + cls.getCanonicalName().replace('.', JsonPointer.SEPARATOR) + ';';
     }
 
     private static int getJsArgCount(String str, String str2, Class<?>[] clsArr) {

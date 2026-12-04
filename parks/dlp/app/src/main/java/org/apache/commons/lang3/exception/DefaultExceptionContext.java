@@ -9,11 +9,12 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
 import org.apache.commons.lang3.Strings;
 import org.apache.commons.lang3.tuple.ImmutablePair;
 import org.apache.commons.lang3.tuple.Pair;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class DefaultExceptionContext implements ExceptionContext, Serializable {
     private static final long serialVersionUID = 20110706;
     private final List contextValues = new ArrayList();
@@ -41,7 +42,7 @@ public class DefaultExceptionContext implements ExceptionContext, Serializable {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ boolean lambda$getContextValues$0(String str, Pair pair) {
-        return Strings.f3987CS.equals(str, (String) pair.getKey());
+        return Strings.CS.equals(str, (String) pair.getKey());
     }
 
     @Override // org.apache.commons.lang3.exception.ExceptionContext
@@ -56,7 +57,7 @@ public class DefaultExceptionContext implements ExceptionContext, Serializable {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ boolean lambda$getFirstContextValue$0(String str, Pair pair) {
-        return Strings.f3987CS.equals(str, (String) pair.getKey());
+        return Strings.CS.equals(str, (String) pair.getKey());
     }
 
     @Override // org.apache.commons.lang3.exception.ExceptionContext
@@ -85,7 +86,7 @@ public class DefaultExceptionContext implements ExceptionContext, Serializable {
                 sb.append("\t[");
                 i++;
                 sb.append(i);
-                sb.append(':');
+                sb.append(AbstractJsonLexerKt.COLON);
                 sb.append((String) pair.getKey());
                 sb.append("=");
                 try {
@@ -103,7 +104,7 @@ public class DefaultExceptionContext implements ExceptionContext, Serializable {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ boolean lambda$setContextValue$0(String str, Pair pair) {
-        return Strings.f3987CS.equals(str, (String) pair.getKey());
+        return Strings.CS.equals(str, (String) pair.getKey());
     }
 
     @Override // org.apache.commons.lang3.exception.ExceptionContext

@@ -6,7 +6,7 @@ import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "ImageMetadataParcelCreator")
 public final class zzcc extends AbstractSafeParcelable {
     public static final Parcelable.Creator<zzcc> CREATOR = new zzcd();
@@ -17,7 +17,7 @@ public final class zzcc extends AbstractSafeParcelable {
     private final long zze;
 
     @SafeParcelable.Constructor
-    public zzcc(@SafeParcelable.Param(m1452id = 1) int i, @SafeParcelable.Param(m1452id = 2) int i2, @SafeParcelable.Param(m1452id = 3) int i3, @SafeParcelable.Param(m1452id = 4) int i4, @SafeParcelable.Param(m1452id = 5) long j) {
+    public zzcc(@SafeParcelable.Param(id = 1) int i, @SafeParcelable.Param(id = 2) int i2, @SafeParcelable.Param(id = 3) int i3, @SafeParcelable.Param(id = 4) int i4, @SafeParcelable.Param(id = 5) long j) {
         this.zza = i;
         this.zzb = i2;
         this.zzc = i3;

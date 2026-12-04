@@ -8,7 +8,7 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Ref;
 import kotlinx.coroutines.flow.FlowCollector;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class AutoRefreshingDataProvider$updates$2$2$fetchUpdates$1 extends SuspendLambda implements Function2 {
     final /* synthetic */ UUID $changeToken;
     final /* synthetic */ String $identifier;
@@ -60,7 +60,7 @@ final class AutoRefreshingDataProvider$updates$2$2$fetchUpdates$1 extends Suspen
     public final java.lang.Object invokeSuspend(java.lang.Object r14) {
         /*
             Method dump skipped, instruction units count: 260
-            To view this dump change 'Code comments level' option to 'DEBUG'
+            To view this dump add '--comments-level debug' option
         */
         throw new UnsupportedOperationException("Method not decompiled: com.urbanairship.util.AutoRefreshingDataProvider$updates$2$2$fetchUpdates$1.invokeSuspend(java.lang.Object):java.lang.Object");
     }

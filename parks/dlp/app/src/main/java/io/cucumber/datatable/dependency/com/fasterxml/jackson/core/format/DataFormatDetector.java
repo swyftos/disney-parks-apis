@@ -4,9 +4,8 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonFactory;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Collection;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class DataFormatDetector {
     public static final int DEFAULT_MAX_INPUT_LOOKAHEAD = 64;
     protected final JsonFactory[] _detectors;
@@ -55,7 +54,7 @@ public class DataFormatDetector {
 
     public String toString() {
         StringBuilder sb = new StringBuilder();
-        sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+        sb.append('[');
         JsonFactory[] jsonFactoryArr = this._detectors;
         int length = jsonFactoryArr.length;
         if (length > 0) {
@@ -65,7 +64,7 @@ public class DataFormatDetector {
                 sb.append(this._detectors[i].getFormatName());
             }
         }
-        sb.append(AbstractJsonLexerKt.END_LIST);
+        sb.append(']');
         return sb.toString();
     }
 

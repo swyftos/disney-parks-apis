@@ -1,7 +1,7 @@
 package com.urbanairship.automation.engine;
 
 import android.net.Uri;
-import com.disney.p026id.android.tracker.OneIDTrackerEvent;
+import com.contentsquare.android.api.Currencies;
 import com.urbanairship.UALog;
 import com.urbanairship.audience.AirshipDeviceAudienceResult;
 import com.urbanairship.audience.AudienceEvaluator;
@@ -55,8 +55,8 @@ import kotlin.time.DurationUnit;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000Î\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0000\u0018\u0000 O2\u00020\u0001:\u0001OB\u0095\u0001\b\u0000\u0012\u0012\u0010\u0002\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00040\u0003\u0012\u0012\u0010\u0005\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00070\u0003\u0012\u0006\u0010\b\u001a\u00020\t\u0012\u0006\u0010\n\u001a\u00020\u000b\u0012\u0016\b\u0002\u0010\f\u001a\u0010\u0012\u0006\u0012\u0004\u0018\u00010\u000e\u0012\u0004\u0012\u00020\u000f0\r\u0012\u0006\u0010\u0010\u001a\u00020\u0011\u0012\u0006\u0010\u0012\u001a\u00020\u0013\u0012\u0006\u0010\u0014\u001a\u00020\u0015\u0012\u0006\u0010\u0016\u001a\u00020\u0017\u0012\u0012\b\u0002\u0010\u0018\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010\u001a\u0018\u00010\u0019\u0012\b\b\u0002\u0010\u001b\u001a\u00020\u001c¢\u0006\u0002\u0010\u001dJ\u0016\u0010\u001e\u001a\u00020\u001f2\u0006\u0010 \u001a\u00020!H\u0086@¢\u0006\u0002\u0010\"J(\u0010#\u001a\u00020$2\u0006\u0010%\u001a\u00020&2\b\u0010'\u001a\u0004\u0018\u00010(2\u0006\u0010)\u001a\u00020\u000fH\u0082@¢\u0006\u0002\u0010*J.\u0010+\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010-0,2\u0006\u0010 \u001a\u00020!2\u0006\u0010)\u001a\u00020\u000fH\u0082@ø\u0001\u0000ø\u0001\u0001¢\u0006\u0004\b.\u0010/J(\u00100\u001a\u0002012\u0006\u0010 \u001a\u00020!2\b\u00102\u001a\u0004\u0018\u00010(2\u0006\u00103\u001a\u00020\u000eH\u0086@¢\u0006\u0002\u00104J\u008e\u0001\u00105\u001a\b\u0012\u0004\u0012\u000201062\u0006\u00107\u001a\u0002082\u0006\u00109\u001a\u00020:2\u0006\u0010 \u001a\u00020!2\"\u0010;\u001a\u001e\b\u0001\u0012\u0004\u0012\u00020&\u0012\n\u0012\b\u0012\u0004\u0012\u00020$0=\u0012\u0006\u0012\u0004\u0018\u00010\u00010<2\"\u0010>\u001a\u001e\b\u0001\u0012\u0010\u0012\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020?0,0=\u0012\u0006\u0012\u0004\u0018\u00010\u00010\r2\u0018\u0010@\u001a\u0014\u0012\u0004\u0012\u00020?\u0012\u0004\u0012\u00020A\u0012\u0004\u0012\u00020B0<H\u0082@¢\u0006\u0002\u0010CJ^\u0010D\u001a\b\u0012\u0004\u0012\u000201062\u0006\u00107\u001a\u0002082\u0006\u0010%\u001a\u00020&2\u0006\u0010#\u001a\u00020$2\u0006\u0010 \u001a\u00020!2(\u0010E\u001a$\b\u0001\u0012\u0004\u0012\u00020:\u0012\u0010\u0012\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u000201060=\u0012\u0006\u0012\u0004\u0018\u00010\u00010<H\u0082@¢\u0006\u0002\u0010FJ>\u0010G\u001a\b\u0012\u0004\u0012\u00020?0,2\u0006\u0010 \u001a\u00020!2\b\u0010H\u001a\u0004\u0018\u00010-2\u0006\u0010)\u001a\u00020\u000f2\u0006\u00103\u001a\u00020\u000eH\u0082@ø\u0001\u0000ø\u0001\u0001¢\u0006\u0004\bI\u0010JJ\"\u0010K\u001a\u00020B2\u0006\u0010L\u001a\u00020?2\u0006\u00109\u001a\u00020A2\b\u0010M\u001a\u0004\u0018\u00010NH\u0002R\u001a\u0010\u0002\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00040\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0017X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u001c\u0010\f\u001a\u0010\u0012\u0006\u0012\u0004\u0018\u00010\u000e\u0012\u0004\u0012\u00020\u000f0\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u0005\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00070\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001b\u001a\u00020\u001cX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0013X\u0082\u0004¢\u0006\u0002\n\u0000\u0082\u0002\u000b\n\u0002\b!\n\u0005\b¡\u001e0\u0001¨\u0006P"}, m1836d2 = {"Lcom/urbanairship/automation/engine/AutomationPreparer;", "", "actionPreparer", "Lcom/urbanairship/automation/engine/AutomationPreparerDelegate;", "Lcom/urbanairship/json/JsonValue;", "messagePreparer", "Lcom/urbanairship/iam/InAppMessage;", "Lcom/urbanairship/iam/PreparedInAppMessageData;", "deferredResolver", "Lcom/urbanairship/deferred/DeferredResolver;", "frequencyLimitManager", "Lcom/urbanairship/automation/limits/FrequencyLimitManager;", "deviceInfoProviderFactory", "Lkotlin/Function1;", "", "Lcom/urbanairship/audience/DeviceInfoProvider;", ExperimentManager.PAYLOAD_TYPE, "Lcom/urbanairship/experiment/ExperimentManager;", "remoteDataAccess", "Lcom/urbanairship/automation/remotedata/AutomationRemoteDataAccess;", "additionalAudienceResolver", "Lcom/urbanairship/automation/audiencecheck/AdditionalAudienceCheckerResolver;", "audienceEvaluator", "Lcom/urbanairship/audience/AudienceEvaluator;", "queueConfigSupplier", "Lcom/urbanairship/base/Supplier;", "Lcom/urbanairship/remoteconfig/RetryingQueueConfig;", "queues", "Lcom/urbanairship/automation/engine/Queues;", "(Lcom/urbanairship/automation/engine/AutomationPreparerDelegate;Lcom/urbanairship/automation/engine/AutomationPreparerDelegate;Lcom/urbanairship/deferred/DeferredResolver;Lcom/urbanairship/automation/limits/FrequencyLimitManager;Lkotlin/jvm/functions/Function1;Lcom/urbanairship/experiment/ExperimentManager;Lcom/urbanairship/automation/remotedata/AutomationRemoteDataAccess;Lcom/urbanairship/automation/audiencecheck/AdditionalAudienceCheckerResolver;Lcom/urbanairship/audience/AudienceEvaluator;Lcom/urbanairship/base/Supplier;Lcom/urbanairship/automation/engine/Queues;)V", "cancelled", "", "schedule", "Lcom/urbanairship/automation/AutomationSchedule;", "(Lcom/urbanairship/automation/AutomationSchedule;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "deferredRequest", "Lcom/urbanairship/deferred/DeferredRequest;", "deferred", "Lcom/urbanairship/automation/deferred/DeferredAutomationData;", "triggerContext", "Lcom/urbanairship/deferred/DeferredTriggerContext;", "deviceInfoProvider", "(Lcom/urbanairship/automation/deferred/DeferredAutomationData;Lcom/urbanairship/deferred/DeferredTriggerContext;Lcom/urbanairship/audience/DeviceInfoProvider;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "evaluateExperiments", "Lkotlin/Result;", "Lcom/urbanairship/experiment/ExperimentResult;", "evaluateExperiments-0E7RQCE", "(Lcom/urbanairship/automation/AutomationSchedule;Lcom/urbanairship/audience/DeviceInfoProvider;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "prepare", "Lcom/urbanairship/automation/engine/SchedulePrepareResult;", "deferredContext", "triggerSessionId", "(Lcom/urbanairship/automation/AutomationSchedule;Lcom/urbanairship/deferred/DeferredTriggerContext;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "prepareData", "Lcom/urbanairship/automation/utils/RetryingQueue$Result;", "prepareCache", "Lcom/urbanairship/automation/engine/PrepareCache;", "data", "Lcom/urbanairship/automation/AutomationSchedule$ScheduleData;", "onDeferredRequest", "Lkotlin/Function2;", "Lkotlin/coroutines/Continuation;", "onPrepareInfo", "Lcom/urbanairship/automation/engine/PreparedScheduleInfo;", "onPrepareSchedule", "Lcom/urbanairship/automation/engine/PreparedScheduleData;", "Lcom/urbanairship/automation/engine/PreparedSchedule;", "(Lcom/urbanairship/automation/engine/PrepareCache;Lcom/urbanairship/automation/AutomationSchedule$ScheduleData;Lcom/urbanairship/automation/AutomationSchedule;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "prepareDeferred", "onResult", "(Lcom/urbanairship/automation/engine/PrepareCache;Lcom/urbanairship/automation/deferred/DeferredAutomationData;Lcom/urbanairship/deferred/DeferredRequest;Lcom/urbanairship/automation/AutomationSchedule;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "prepareInfo", "experimentResult", "prepareInfo-yxL6bBk", "(Lcom/urbanairship/automation/AutomationSchedule;Lcom/urbanairship/experiment/ExperimentResult;Lcom/urbanairship/audience/DeviceInfoProvider;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "prepareSchedule", OneIDTrackerEvent.EVENT_PARAM_ERROR_INFO, "frequencyChecker", "Lcom/urbanairship/automation/limits/FrequencyChecker;", "Companion", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@Metadata(d1 = {"\u0000Î\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0000\u0018\u0000 O2\u00020\u0001:\u0001OB\u0095\u0001\b\u0000\u0012\u0012\u0010\u0002\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00040\u0003\u0012\u0012\u0010\u0005\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00070\u0003\u0012\u0006\u0010\b\u001a\u00020\t\u0012\u0006\u0010\n\u001a\u00020\u000b\u0012\u0016\b\u0002\u0010\f\u001a\u0010\u0012\u0006\u0012\u0004\u0018\u00010\u000e\u0012\u0004\u0012\u00020\u000f0\r\u0012\u0006\u0010\u0010\u001a\u00020\u0011\u0012\u0006\u0010\u0012\u001a\u00020\u0013\u0012\u0006\u0010\u0014\u001a\u00020\u0015\u0012\u0006\u0010\u0016\u001a\u00020\u0017\u0012\u0012\b\u0002\u0010\u0018\u001a\f\u0012\u0006\u0012\u0004\u0018\u00010\u001a\u0018\u00010\u0019\u0012\b\b\u0002\u0010\u001b\u001a\u00020\u001c¢\u0006\u0002\u0010\u001dJ\u0016\u0010\u001e\u001a\u00020\u001f2\u0006\u0010 \u001a\u00020!H\u0086@¢\u0006\u0002\u0010\"J(\u0010#\u001a\u00020$2\u0006\u0010%\u001a\u00020&2\b\u0010'\u001a\u0004\u0018\u00010(2\u0006\u0010)\u001a\u00020\u000fH\u0082@¢\u0006\u0002\u0010*J.\u0010+\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010-0,2\u0006\u0010 \u001a\u00020!2\u0006\u0010)\u001a\u00020\u000fH\u0082@ø\u0001\u0000ø\u0001\u0001¢\u0006\u0004\b.\u0010/J(\u00100\u001a\u0002012\u0006\u0010 \u001a\u00020!2\b\u00102\u001a\u0004\u0018\u00010(2\u0006\u00103\u001a\u00020\u000eH\u0086@¢\u0006\u0002\u00104J\u008e\u0001\u00105\u001a\b\u0012\u0004\u0012\u000201062\u0006\u00107\u001a\u0002082\u0006\u00109\u001a\u00020:2\u0006\u0010 \u001a\u00020!2\"\u0010;\u001a\u001e\b\u0001\u0012\u0004\u0012\u00020&\u0012\n\u0012\b\u0012\u0004\u0012\u00020$0=\u0012\u0006\u0012\u0004\u0018\u00010\u00010<2\"\u0010>\u001a\u001e\b\u0001\u0012\u0010\u0012\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020?0,0=\u0012\u0006\u0012\u0004\u0018\u00010\u00010\r2\u0018\u0010@\u001a\u0014\u0012\u0004\u0012\u00020?\u0012\u0004\u0012\u00020A\u0012\u0004\u0012\u00020B0<H\u0082@¢\u0006\u0002\u0010CJ^\u0010D\u001a\b\u0012\u0004\u0012\u000201062\u0006\u00107\u001a\u0002082\u0006\u0010%\u001a\u00020&2\u0006\u0010#\u001a\u00020$2\u0006\u0010 \u001a\u00020!2(\u0010E\u001a$\b\u0001\u0012\u0004\u0012\u00020:\u0012\u0010\u0012\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u000201060=\u0012\u0006\u0012\u0004\u0018\u00010\u00010<H\u0082@¢\u0006\u0002\u0010FJ>\u0010G\u001a\b\u0012\u0004\u0012\u00020?0,2\u0006\u0010 \u001a\u00020!2\b\u0010H\u001a\u0004\u0018\u00010-2\u0006\u0010)\u001a\u00020\u000f2\u0006\u00103\u001a\u00020\u000eH\u0082@ø\u0001\u0000ø\u0001\u0001¢\u0006\u0004\bI\u0010JJ\"\u0010K\u001a\u00020B2\u0006\u0010L\u001a\u00020?2\u0006\u00109\u001a\u00020A2\b\u0010M\u001a\u0004\u0018\u00010NH\u0002R\u001a\u0010\u0002\u001a\u000e\u0012\u0004\u0012\u00020\u0004\u0012\u0004\u0012\u00020\u00040\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0017X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u001c\u0010\f\u001a\u0010\u0012\u0006\u0012\u0004\u0018\u00010\u000e\u0012\u0004\u0012\u00020\u000f0\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u0005\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00070\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001b\u001a\u00020\u001cX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0013X\u0082\u0004¢\u0006\u0002\n\u0000\u0082\u0002\u000b\n\u0002\b!\n\u0005\b¡\u001e0\u0001¨\u0006P"}, d2 = {"Lcom/urbanairship/automation/engine/AutomationPreparer;", "", "actionPreparer", "Lcom/urbanairship/automation/engine/AutomationPreparerDelegate;", "Lcom/urbanairship/json/JsonValue;", "messagePreparer", "Lcom/urbanairship/iam/InAppMessage;", "Lcom/urbanairship/iam/PreparedInAppMessageData;", "deferredResolver", "Lcom/urbanairship/deferred/DeferredResolver;", "frequencyLimitManager", "Lcom/urbanairship/automation/limits/FrequencyLimitManager;", "deviceInfoProviderFactory", "Lkotlin/Function1;", "", "Lcom/urbanairship/audience/DeviceInfoProvider;", "experiments", "Lcom/urbanairship/experiment/ExperimentManager;", "remoteDataAccess", "Lcom/urbanairship/automation/remotedata/AutomationRemoteDataAccess;", "additionalAudienceResolver", "Lcom/urbanairship/automation/audiencecheck/AdditionalAudienceCheckerResolver;", "audienceEvaluator", "Lcom/urbanairship/audience/AudienceEvaluator;", "queueConfigSupplier", "Lcom/urbanairship/base/Supplier;", "Lcom/urbanairship/remoteconfig/RetryingQueueConfig;", "queues", "Lcom/urbanairship/automation/engine/Queues;", "(Lcom/urbanairship/automation/engine/AutomationPreparerDelegate;Lcom/urbanairship/automation/engine/AutomationPreparerDelegate;Lcom/urbanairship/deferred/DeferredResolver;Lcom/urbanairship/automation/limits/FrequencyLimitManager;Lkotlin/jvm/functions/Function1;Lcom/urbanairship/experiment/ExperimentManager;Lcom/urbanairship/automation/remotedata/AutomationRemoteDataAccess;Lcom/urbanairship/automation/audiencecheck/AdditionalAudienceCheckerResolver;Lcom/urbanairship/audience/AudienceEvaluator;Lcom/urbanairship/base/Supplier;Lcom/urbanairship/automation/engine/Queues;)V", "cancelled", "", "schedule", "Lcom/urbanairship/automation/AutomationSchedule;", "(Lcom/urbanairship/automation/AutomationSchedule;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "deferredRequest", "Lcom/urbanairship/deferred/DeferredRequest;", "deferred", "Lcom/urbanairship/automation/deferred/DeferredAutomationData;", "triggerContext", "Lcom/urbanairship/deferred/DeferredTriggerContext;", "deviceInfoProvider", "(Lcom/urbanairship/automation/deferred/DeferredAutomationData;Lcom/urbanairship/deferred/DeferredTriggerContext;Lcom/urbanairship/audience/DeviceInfoProvider;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "evaluateExperiments", "Lkotlin/Result;", "Lcom/urbanairship/experiment/ExperimentResult;", "evaluateExperiments-0E7RQCE", "(Lcom/urbanairship/automation/AutomationSchedule;Lcom/urbanairship/audience/DeviceInfoProvider;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "prepare", "Lcom/urbanairship/automation/engine/SchedulePrepareResult;", "deferredContext", "triggerSessionId", "(Lcom/urbanairship/automation/AutomationSchedule;Lcom/urbanairship/deferred/DeferredTriggerContext;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "prepareData", "Lcom/urbanairship/automation/utils/RetryingQueue$Result;", "prepareCache", "Lcom/urbanairship/automation/engine/PrepareCache;", "data", "Lcom/urbanairship/automation/AutomationSchedule$ScheduleData;", "onDeferredRequest", "Lkotlin/Function2;", "Lkotlin/coroutines/Continuation;", "onPrepareInfo", "Lcom/urbanairship/automation/engine/PreparedScheduleInfo;", "onPrepareSchedule", "Lcom/urbanairship/automation/engine/PreparedScheduleData;", "Lcom/urbanairship/automation/engine/PreparedSchedule;", "(Lcom/urbanairship/automation/engine/PrepareCache;Lcom/urbanairship/automation/AutomationSchedule$ScheduleData;Lcom/urbanairship/automation/AutomationSchedule;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "prepareDeferred", "onResult", "(Lcom/urbanairship/automation/engine/PrepareCache;Lcom/urbanairship/automation/deferred/DeferredAutomationData;Lcom/urbanairship/deferred/DeferredRequest;Lcom/urbanairship/automation/AutomationSchedule;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "prepareInfo", "experimentResult", "prepareInfo-yxL6bBk", "(Lcom/urbanairship/automation/AutomationSchedule;Lcom/urbanairship/experiment/ExperimentResult;Lcom/urbanairship/audience/DeviceInfoProvider;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "prepareSchedule", "info", "frequencyChecker", "Lcom/urbanairship/automation/limits/FrequencyChecker;", "Companion", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 public final class AutomationPreparer {
     private final AutomationPreparerDelegate actionPreparer;
     private final AdditionalAudienceCheckerResolver additionalAudienceResolver;
@@ -69,7 +69,7 @@ public final class AutomationPreparer {
     private final Queues queues;
     private final AutomationRemoteDataAccess remoteDataAccess;
 
-    @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
     public /* synthetic */ class WhenMappings {
         public static final /* synthetic */ int[] $EnumSwitchMapping$0;
 
@@ -87,8 +87,8 @@ public final class AutomationPreparer {
         }
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.automation.engine.AutomationPreparer$deferredRequest$1 */
-    static final class C50651 extends ContinuationImpl {
+    /* JADX INFO: renamed from: com.urbanairship.automation.engine.AutomationPreparer$deferredRequest$1, reason: invalid class name and case insensitive filesystem */
+    static final class C04001 extends ContinuationImpl {
         Object L$0;
         Object L$1;
         Object L$2;
@@ -96,11 +96,10 @@ public final class AutomationPreparer {
         int label;
         /* synthetic */ Object result;
 
-        C50651(Continuation continuation) {
+        C04001(Continuation continuation) {
             super(continuation);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             this.result = obj;
             this.label |= Integer.MIN_VALUE;
@@ -108,8 +107,8 @@ public final class AutomationPreparer {
         }
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.automation.engine.AutomationPreparer$prepareData$1 */
-    static final class C50681 extends ContinuationImpl {
+    /* JADX INFO: renamed from: com.urbanairship.automation.engine.AutomationPreparer$prepareData$1, reason: invalid class name and case insensitive filesystem */
+    static final class C04011 extends ContinuationImpl {
         Object L$0;
         Object L$1;
         Object L$2;
@@ -122,11 +121,10 @@ public final class AutomationPreparer {
         int label;
         /* synthetic */ Object result;
 
-        C50681(Continuation continuation) {
+        C04011(Continuation continuation) {
             super(continuation);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             this.result = obj;
             this.label |= Integer.MIN_VALUE;
@@ -134,8 +132,8 @@ public final class AutomationPreparer {
         }
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.automation.engine.AutomationPreparer$prepareDeferred$1 */
-    static final class C50711 extends ContinuationImpl {
+    /* JADX INFO: renamed from: com.urbanairship.automation.engine.AutomationPreparer$prepareDeferred$1, reason: invalid class name and case insensitive filesystem */
+    static final class C04021 extends ContinuationImpl {
         Object L$0;
         Object L$1;
         Object L$2;
@@ -144,11 +142,10 @@ public final class AutomationPreparer {
         int label;
         /* synthetic */ Object result;
 
-        C50711(Continuation continuation) {
+        C04021(Continuation continuation) {
             super(continuation);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             this.result = obj;
             this.label |= Integer.MIN_VALUE;
@@ -156,25 +153,25 @@ public final class AutomationPreparer {
         }
     }
 
-    public AutomationPreparer(@NotNull AutomationPreparerDelegate<JsonValue, JsonValue> actionPreparer, @NotNull AutomationPreparerDelegate<InAppMessage, PreparedInAppMessageData> messagePreparer, @NotNull DeferredResolver deferredResolver, @NotNull FrequencyLimitManager frequencyLimitManager, @NotNull Function1<? super String, ? extends DeviceInfoProvider> deviceInfoProviderFactory, @NotNull ExperimentManager experiments, @NotNull AutomationRemoteDataAccess remoteDataAccess, @NotNull AdditionalAudienceCheckerResolver additionalAudienceResolver, @NotNull AudienceEvaluator audienceEvaluator, @Nullable Supplier<RetryingQueueConfig> supplier, @NotNull Queues queues) {
-        Intrinsics.checkNotNullParameter(actionPreparer, "actionPreparer");
-        Intrinsics.checkNotNullParameter(messagePreparer, "messagePreparer");
+    public AutomationPreparer(@NotNull AutomationPreparerDelegate<JsonValue, JsonValue> automationPreparerDelegate, @NotNull AutomationPreparerDelegate<InAppMessage, PreparedInAppMessageData> automationPreparerDelegate2, @NotNull DeferredResolver deferredResolver, @NotNull FrequencyLimitManager frequencyLimitManager, @NotNull Function1<? super String, ? extends DeviceInfoProvider> function1, @NotNull ExperimentManager experimentManager, @NotNull AutomationRemoteDataAccess automationRemoteDataAccess, @NotNull AdditionalAudienceCheckerResolver additionalAudienceCheckerResolver, @NotNull AudienceEvaluator audienceEvaluator, @Nullable Supplier<RetryingQueueConfig> supplier, @NotNull Queues queues) {
+        Intrinsics.checkNotNullParameter(automationPreparerDelegate, "actionPreparer");
+        Intrinsics.checkNotNullParameter(automationPreparerDelegate2, "messagePreparer");
         Intrinsics.checkNotNullParameter(deferredResolver, "deferredResolver");
         Intrinsics.checkNotNullParameter(frequencyLimitManager, "frequencyLimitManager");
-        Intrinsics.checkNotNullParameter(deviceInfoProviderFactory, "deviceInfoProviderFactory");
-        Intrinsics.checkNotNullParameter(experiments, "experiments");
-        Intrinsics.checkNotNullParameter(remoteDataAccess, "remoteDataAccess");
-        Intrinsics.checkNotNullParameter(additionalAudienceResolver, "additionalAudienceResolver");
+        Intrinsics.checkNotNullParameter(function1, "deviceInfoProviderFactory");
+        Intrinsics.checkNotNullParameter(experimentManager, "experiments");
+        Intrinsics.checkNotNullParameter(automationRemoteDataAccess, "remoteDataAccess");
+        Intrinsics.checkNotNullParameter(additionalAudienceCheckerResolver, "additionalAudienceResolver");
         Intrinsics.checkNotNullParameter(audienceEvaluator, "audienceEvaluator");
         Intrinsics.checkNotNullParameter(queues, "queues");
-        this.actionPreparer = actionPreparer;
-        this.messagePreparer = messagePreparer;
+        this.actionPreparer = automationPreparerDelegate;
+        this.messagePreparer = automationPreparerDelegate2;
         this.deferredResolver = deferredResolver;
         this.frequencyLimitManager = frequencyLimitManager;
-        this.deviceInfoProviderFactory = deviceInfoProviderFactory;
-        this.experiments = experiments;
-        this.remoteDataAccess = remoteDataAccess;
-        this.additionalAudienceResolver = additionalAudienceResolver;
+        this.deviceInfoProviderFactory = function1;
+        this.experiments = experimentManager;
+        this.remoteDataAccess = automationRemoteDataAccess;
+        this.additionalAudienceResolver = additionalAudienceCheckerResolver;
         this.audienceEvaluator = audienceEvaluator;
         this.queues = queues;
     }
@@ -182,12 +179,11 @@ public final class AutomationPreparer {
     /* JADX WARN: Illegal instructions before constructor call */
     public /* synthetic */ AutomationPreparer(AutomationPreparerDelegate automationPreparerDelegate, AutomationPreparerDelegate automationPreparerDelegate2, DeferredResolver deferredResolver, FrequencyLimitManager frequencyLimitManager, Function1 function1, ExperimentManager experimentManager, AutomationRemoteDataAccess automationRemoteDataAccess, AdditionalAudienceCheckerResolver additionalAudienceCheckerResolver, AudienceEvaluator audienceEvaluator, Supplier supplier, Queues queues, int i, DefaultConstructorMarker defaultConstructorMarker) {
         Function1 function2 = (i & 16) != 0 ? new Function1() { // from class: com.urbanairship.automation.engine.AutomationPreparer.1
-            @Override // kotlin.jvm.functions.Function1
             public final DeviceInfoProvider invoke(String str) {
-                return DeviceInfoProvider.INSTANCE.newCachingProvider(str);
+                return DeviceInfoProvider.Companion.newCachingProvider(str);
             }
         } : function1;
-        Supplier supplier2 = (i & 512) != 0 ? null : supplier;
+        Supplier supplier2 = (i & Currencies.OMR) != 0 ? null : supplier;
         this(automationPreparerDelegate, automationPreparerDelegate2, deferredResolver, frequencyLimitManager, function2, experimentManager, automationRemoteDataAccess, additionalAudienceCheckerResolver, audienceEvaluator, supplier2, (i & 1024) != 0 ? new Queues(supplier2) : queues);
     }
 
@@ -203,22 +199,22 @@ public final class AutomationPreparer {
 
     @Nullable
     public final Object prepare(@NotNull final AutomationSchedule automationSchedule, @Nullable DeferredTriggerContext deferredTriggerContext, @NotNull String str, @NotNull Continuation<? super SchedulePrepareResult> continuation) {
-        UALog.v$default(null, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer.prepare.2
+        UALog.v$default((Throwable) null, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer.prepare.2
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
                 super(0);
             }
 
-            @Override // kotlin.jvm.functions.Function0
             public final String invoke() {
                 return "Preparing " + automationSchedule.getIdentifier();
             }
-        }, 1, null);
+        }, 1, (Object) null);
         PrepareCache prepareCache = new PrepareCache(null, 1, null);
-        return RetryingQueue.run$default(this.queues.queue(automationSchedule.getQueue()), "Schedule " + automationSchedule.getIdentifier(), 0, new C50673(automationSchedule, prepareCache, deferredTriggerContext, str, null), continuation, 2, null);
+        return RetryingQueue.run$default(this.queues.queue(automationSchedule.getQueue$urbanairship_automation_release()), "Schedule " + automationSchedule.getIdentifier(), 0, new AnonymousClass3(automationSchedule, prepareCache, deferredTriggerContext, str, null), continuation, 2, null);
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.automation.engine.AutomationPreparer$prepare$3 */
-    static final class C50673 extends SuspendLambda implements Function1 {
+    /* JADX INFO: renamed from: com.urbanairship.automation.engine.AutomationPreparer$prepare$3, reason: invalid class name */
+    static final class AnonymousClass3 extends SuspendLambda implements Function1 {
         final /* synthetic */ DeferredTriggerContext $deferredContext;
         final /* synthetic */ PrepareCache $prepareCache;
         final /* synthetic */ AutomationSchedule $schedule;
@@ -228,7 +224,7 @@ public final class AutomationPreparer {
         int label;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C50673(AutomationSchedule automationSchedule, PrepareCache prepareCache, DeferredTriggerContext deferredTriggerContext, String str, Continuation continuation) {
+        AnonymousClass3(AutomationSchedule automationSchedule, PrepareCache prepareCache, DeferredTriggerContext deferredTriggerContext, String str, Continuation continuation) {
             super(1, continuation);
             this.$schedule = automationSchedule;
             this.$prepareCache = prepareCache;
@@ -236,16 +232,15 @@ public final class AutomationPreparer {
             this.$triggerSessionId = str;
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Continuation continuation) {
-            return AutomationPreparer.this.new C50673(this.$schedule, this.$prepareCache, this.$deferredContext, this.$triggerSessionId, continuation);
+            return AutomationPreparer.this.new AnonymousClass3(this.$schedule, this.$prepareCache, this.$deferredContext, this.$triggerSessionId, continuation);
         }
 
-        @Override // kotlin.jvm.functions.Function1
         public final Object invoke(Continuation continuation) {
-            return ((C50673) create(continuation)).invokeSuspend(Unit.INSTANCE);
+            return create(continuation).invokeSuspend(Unit.INSTANCE);
         }
 
+        /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
         /* JADX WARN: Code duplicated, block: B:28:0x00d5  */
         /* JADX WARN: Code duplicated, block: B:30:0x00e7  */
         /* JADX WARN: Code duplicated, block: B:32:0x00fe A[RETURN] */
@@ -267,30 +262,29 @@ public final class AutomationPreparer {
         /* JADX WARN: Code duplicated, block: B:69:0x01f2  */
         /* JADX WARN: Code duplicated, block: B:71:0x0209 A[RETURN] */
         /* JADX WARN: Code duplicated, block: B:74:? A[RETURN, SYNTHETIC] */
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
-        public final Object invokeSuspend(Object obj) {
+        public final Object invokeSuspend(Object obj) throws NoWhenBranchMatchedException {
             DeviceInfoProvider deviceInfoProvider;
             Object objBestEffortRefresh;
-            Object objM5057getFrequencyCheckergIAlus;
+            Object objM413getFrequencyCheckergIAlus;
             DeviceInfoProvider deviceInfoProvider2;
             AutomationPreparer automationPreparer;
             final AutomationSchedule automationSchedule;
-            Throwable thM5280exceptionOrNullimpl;
+            Throwable th;
             AutomationRemoteDataAccess automationRemoteDataAccess;
             FrequencyChecker frequencyChecker;
             AutomationCompoundAudience compoundAudience;
-            CompoundAudienceSelector selector;
+            CompoundAudienceSelector selector$urbanairship_automation_release;
             AutomationAudience audience;
-            AudienceSelector audienceSelector;
+            AudienceSelector audienceSelector$urbanairship_automation_release;
             CompoundAudienceSelector compoundAudienceSelectorCombine;
             DeviceInfoProvider deviceInfoProvider3;
             Object objEvaluate;
             final FrequencyChecker frequencyChecker2;
-            Object objM5047evaluateExperiments0E7RQCE;
+            Object objM382evaluateExperiments0E7RQCE;
             DeviceInfoProvider deviceInfoProvider4;
             AutomationPreparer automationPreparer2;
             final AutomationSchedule automationSchedule2;
-            Throwable thM5280exceptionOrNullimpl2;
+            Throwable th2;
             AutomationRemoteDataAccess automationRemoteDataAccess2;
             Object objPrepareData;
             Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
@@ -312,21 +306,21 @@ public final class AutomationPreparer {
                             List<String> frequencyConstraintIds$urbanairship_automation_release = this.$schedule.getFrequencyConstraintIds$urbanairship_automation_release();
                             this.L$0 = deviceInfoProvider;
                             this.label = 3;
-                            objM5057getFrequencyCheckergIAlus = frequencyLimitManager.m5057getFrequencyCheckergIAlus(frequencyConstraintIds$urbanairship_automation_release, this);
-                            if (objM5057getFrequencyCheckergIAlus == coroutine_suspended) {
+                            objM413getFrequencyCheckergIAlus = frequencyLimitManager.m413getFrequencyCheckergIAlus(frequencyConstraintIds$urbanairship_automation_release, this);
+                            if (objM413getFrequencyCheckergIAlus == coroutine_suspended) {
                                 return coroutine_suspended;
                             }
                             deviceInfoProvider2 = deviceInfoProvider;
                             automationPreparer = AutomationPreparer.this;
                             automationSchedule = this.$schedule;
-                            thM5280exceptionOrNullimpl = Result.m5280exceptionOrNullimpl(objM5057getFrequencyCheckergIAlus);
-                            if (thM5280exceptionOrNullimpl != null) {
-                                UALog.m1747e(thM5280exceptionOrNullimpl, (Function0<String>) new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer$prepare$3$frequencyChecker$1$1
+                            th = Result.exceptionOrNull-impl(objM413getFrequencyCheckergIAlus);
+                            if (th != null) {
+                                UALog.e(th, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer$prepare$3$frequencyChecker$1$1
+                                    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                                     {
                                         super(0);
                                     }
 
-                                    @Override // kotlin.jvm.functions.Function0
                                     public final String invoke() {
                                         return "Failed to fetch frequency checker for schedule " + automationSchedule.getIdentifier();
                                     }
@@ -339,44 +333,44 @@ public final class AutomationPreparer {
                                 }
                                 return new RetryingQueue.Result.Success(SchedulePrepareResult.Invalidate.INSTANCE, false, 2, null);
                             }
-                            frequencyChecker = (FrequencyChecker) objM5057getFrequencyCheckergIAlus;
-                            CompoundAudienceSelector.Companion companion = CompoundAudienceSelector.INSTANCE;
+                            frequencyChecker = (FrequencyChecker) objM413getFrequencyCheckergIAlus;
+                            CompoundAudienceSelector.Companion companion = CompoundAudienceSelector.Companion;
                             compoundAudience = this.$schedule.getCompoundAudience();
                             if (compoundAudience != null) {
-                                selector = compoundAudience.getSelector();
+                                selector$urbanairship_automation_release = compoundAudience.getSelector$urbanairship_automation_release();
                             } else {
-                                selector = null;
+                                selector$urbanairship_automation_release = null;
                             }
                             audience = this.$schedule.getAudience();
                             if (audience != null) {
-                                audienceSelector = audience.getAudienceSelector();
+                                audienceSelector$urbanairship_automation_release = audience.getAudienceSelector$urbanairship_automation_release();
                             } else {
-                                audienceSelector = null;
+                                audienceSelector$urbanairship_automation_release = null;
                             }
-                            compoundAudienceSelectorCombine = companion.combine(selector, audienceSelector);
+                            compoundAudienceSelectorCombine = companion.combine(selector$urbanairship_automation_release, audienceSelector$urbanairship_automation_release);
                             if (compoundAudienceSelectorCombine != null) {
                                 AudienceEvaluator audienceEvaluator = AutomationPreparer.this.audienceEvaluator;
-                                long created = this.$schedule.getCreated();
+                                long j = this.$schedule.getCreated-s-VKNKU$urbanairship_automation_release();
                                 this.L$0 = deviceInfoProvider2;
                                 this.L$1 = frequencyChecker;
                                 this.label = 5;
-                                objEvaluate = audienceEvaluator.evaluate(compoundAudienceSelectorCombine, created, deviceInfoProvider2, this);
+                                objEvaluate = audienceEvaluator.evaluate(compoundAudienceSelectorCombine, j, deviceInfoProvider2, this);
                                 if (objEvaluate == coroutine_suspended) {
                                     return coroutine_suspended;
                                 }
                                 deviceInfoProvider3 = deviceInfoProvider2;
                                 if (!((AirshipDeviceAudienceResult) objEvaluate).isMatch()) {
                                     final AutomationSchedule automationSchedule4 = this.$schedule;
-                                    UALog.v$default(null, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer.prepare.3.3
+                                    UALog.v$default((Throwable) null, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer.prepare.3.3
+                                        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                                         {
                                             super(0);
                                         }
 
-                                        @Override // kotlin.jvm.functions.Function0
                                         public final String invoke() {
                                             return "Local audience miss for schedule " + automationSchedule4.getIdentifier();
                                         }
-                                    }, 1, null);
+                                    }, 1, (Object) null);
                                     return new RetryingQueue.Result.Success(AutomationPreparerKt.audienceMissBehaviorResult(this.$schedule), true);
                                 }
                             } else {
@@ -388,21 +382,21 @@ public final class AutomationPreparer {
                             this.L$0 = deviceInfoProvider3;
                             this.L$1 = frequencyChecker2;
                             this.label = 6;
-                            objM5047evaluateExperiments0E7RQCE = automationPreparer3.m5047evaluateExperiments0E7RQCE(automationSchedule5, deviceInfoProvider3, this);
-                            if (objM5047evaluateExperiments0E7RQCE == coroutine_suspended) {
+                            objM382evaluateExperiments0E7RQCE = automationPreparer3.m382evaluateExperiments0E7RQCE(automationSchedule5, deviceInfoProvider3, this);
+                            if (objM382evaluateExperiments0E7RQCE == coroutine_suspended) {
                                 return coroutine_suspended;
                             }
                             deviceInfoProvider4 = deviceInfoProvider3;
                             automationPreparer2 = AutomationPreparer.this;
                             automationSchedule2 = this.$schedule;
-                            thM5280exceptionOrNullimpl2 = Result.m5280exceptionOrNullimpl(objM5047evaluateExperiments0E7RQCE);
-                            if (thM5280exceptionOrNullimpl2 != null) {
-                                UALog.m1747e(thM5280exceptionOrNullimpl2, (Function0<String>) new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer$prepare$3$experimentResult$1$1
+                            th2 = Result.exceptionOrNull-impl(objM382evaluateExperiments0E7RQCE);
+                            if (th2 != null) {
+                                UALog.e(th2, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer$prepare$3$experimentResult$1$1
+                                    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                                     {
                                         super(0);
                                     }
 
-                                    @Override // kotlin.jvm.functions.Function0
                                     public final String invoke() {
                                         return "Failed to evaluate hold out groups " + automationSchedule2.getIdentifier();
                                     }
@@ -416,7 +410,7 @@ public final class AutomationPreparer {
                                 }
                                 return new RetryingQueue.Result.Retry(null, 1, null);
                             }
-                            ExperimentResult experimentResult = (ExperimentResult) objM5047evaluateExperiments0E7RQCE;
+                            ExperimentResult experimentResult = (ExperimentResult) objM382evaluateExperiments0E7RQCE;
                             AutomationPreparer automationPreparer4 = AutomationPreparer.this;
                             PrepareCache prepareCache = this.$prepareCache;
                             AutomationSchedule.ScheduleData data = this.$schedule.getData();
@@ -430,11 +424,10 @@ public final class AutomationPreparer {
                                     super(2);
                                 }
 
-                                @Override // kotlin.jvm.functions.Function2
-                                public final PreparedSchedule invoke(PreparedScheduleInfo info, PreparedScheduleData data2) {
-                                    Intrinsics.checkNotNullParameter(info, "info");
-                                    Intrinsics.checkNotNullParameter(data2, "data");
-                                    return automationPreparer5.prepareSchedule(info, data2, frequencyChecker2);
+                                public final PreparedSchedule invoke(PreparedScheduleInfo preparedScheduleInfo, PreparedScheduleData preparedScheduleData) {
+                                    Intrinsics.checkNotNullParameter(preparedScheduleInfo, "info");
+                                    Intrinsics.checkNotNullParameter(preparedScheduleData, "data");
+                                    return automationPreparer5.prepareSchedule(preparedScheduleInfo, preparedScheduleData, frequencyChecker2);
                                 }
                             };
                             this.L$0 = null;
@@ -447,29 +440,29 @@ public final class AutomationPreparer {
                             return objPrepareData;
                         }
                         final AutomationSchedule automationSchedule7 = this.$schedule;
-                        UALog.v$default(null, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer.prepare.3.2
+                        UALog.v$default((Throwable) null, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer.prepare.3.2
+                            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                             {
                                 super(0);
                             }
 
-                            @Override // kotlin.jvm.functions.Function0
                             public final String invoke() {
                                 return "Schedule out of date " + automationSchedule7.getIdentifier();
                             }
-                        }, 1, null);
+                        }, 1, (Object) null);
                         return new RetryingQueue.Result.Success(SchedulePrepareResult.Invalidate.INSTANCE, false, 2, null);
                     }
                     final AutomationSchedule automationSchedule8 = this.$schedule;
-                    UALog.v$default(null, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer.prepare.3.1
+                    UALog.v$default((Throwable) null, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer.prepare.3.1
+                        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                         {
                             super(0);
                         }
 
-                        @Override // kotlin.jvm.functions.Function0
                         public final String invoke() {
                             return "Schedule out of date " + automationSchedule8.getIdentifier();
                         }
-                    }, 1, null);
+                    }, 1, (Object) null);
                     AutomationRemoteDataAccess automationRemoteDataAccess4 = AutomationPreparer.this.remoteDataAccess;
                     AutomationSchedule automationSchedule9 = this.$schedule;
                     this.label = 1;
@@ -489,21 +482,21 @@ public final class AutomationPreparer {
                         List<String> frequencyConstraintIds$urbanairship_automation_release2 = this.$schedule.getFrequencyConstraintIds$urbanairship_automation_release();
                         this.L$0 = deviceInfoProvider;
                         this.label = 3;
-                        objM5057getFrequencyCheckergIAlus = frequencyLimitManager2.m5057getFrequencyCheckergIAlus(frequencyConstraintIds$urbanairship_automation_release2, this);
-                        if (objM5057getFrequencyCheckergIAlus == coroutine_suspended) {
+                        objM413getFrequencyCheckergIAlus = frequencyLimitManager2.m413getFrequencyCheckergIAlus(frequencyConstraintIds$urbanairship_automation_release2, this);
+                        if (objM413getFrequencyCheckergIAlus == coroutine_suspended) {
                             return coroutine_suspended;
                         }
                         deviceInfoProvider2 = deviceInfoProvider;
                         automationPreparer = AutomationPreparer.this;
                         automationSchedule = this.$schedule;
-                        thM5280exceptionOrNullimpl = Result.m5280exceptionOrNullimpl(objM5057getFrequencyCheckergIAlus);
-                        if (thM5280exceptionOrNullimpl != null) {
-                            UALog.m1747e(thM5280exceptionOrNullimpl, (Function0<String>) new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer$prepare$3$frequencyChecker$1$1
+                        th = Result.exceptionOrNull-impl(objM413getFrequencyCheckergIAlus);
+                        if (th != null) {
+                            UALog.e(th, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer$prepare$3$frequencyChecker$1$1
+                                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                                 {
                                     super(0);
                                 }
 
-                                @Override // kotlin.jvm.functions.Function0
                                 public final String invoke() {
                                     return "Failed to fetch frequency checker for schedule " + automationSchedule.getIdentifier();
                                 }
@@ -516,44 +509,44 @@ public final class AutomationPreparer {
                             }
                             return new RetryingQueue.Result.Success(SchedulePrepareResult.Invalidate.INSTANCE, false, 2, null);
                         }
-                        frequencyChecker = (FrequencyChecker) objM5057getFrequencyCheckergIAlus;
-                        CompoundAudienceSelector.Companion companion2 = CompoundAudienceSelector.INSTANCE;
+                        frequencyChecker = (FrequencyChecker) objM413getFrequencyCheckergIAlus;
+                        CompoundAudienceSelector.Companion companion2 = CompoundAudienceSelector.Companion;
                         compoundAudience = this.$schedule.getCompoundAudience();
                         if (compoundAudience != null) {
-                            selector = compoundAudience.getSelector();
+                            selector$urbanairship_automation_release = compoundAudience.getSelector$urbanairship_automation_release();
                         } else {
-                            selector = null;
+                            selector$urbanairship_automation_release = null;
                         }
                         audience = this.$schedule.getAudience();
                         if (audience != null) {
-                            audienceSelector = audience.getAudienceSelector();
+                            audienceSelector$urbanairship_automation_release = audience.getAudienceSelector$urbanairship_automation_release();
                         } else {
-                            audienceSelector = null;
+                            audienceSelector$urbanairship_automation_release = null;
                         }
-                        compoundAudienceSelectorCombine = companion2.combine(selector, audienceSelector);
+                        compoundAudienceSelectorCombine = companion2.combine(selector$urbanairship_automation_release, audienceSelector$urbanairship_automation_release);
                         if (compoundAudienceSelectorCombine != null) {
                             AudienceEvaluator audienceEvaluator2 = AutomationPreparer.this.audienceEvaluator;
-                            long created2 = this.$schedule.getCreated();
+                            long j2 = this.$schedule.getCreated-s-VKNKU$urbanairship_automation_release();
                             this.L$0 = deviceInfoProvider2;
                             this.L$1 = frequencyChecker;
                             this.label = 5;
-                            objEvaluate = audienceEvaluator2.evaluate(compoundAudienceSelectorCombine, created2, deviceInfoProvider2, this);
+                            objEvaluate = audienceEvaluator2.evaluate(compoundAudienceSelectorCombine, j2, deviceInfoProvider2, this);
                             if (objEvaluate == coroutine_suspended) {
                                 return coroutine_suspended;
                             }
                             deviceInfoProvider3 = deviceInfoProvider2;
                             if (!((AirshipDeviceAudienceResult) objEvaluate).isMatch()) {
                                 final AutomationSchedule automationSchedule10 = this.$schedule;
-                                UALog.v$default(null, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer.prepare.3.3
+                                UALog.v$default((Throwable) null, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer.prepare.3.3
+                                    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                                     {
                                         super(0);
                                     }
 
-                                    @Override // kotlin.jvm.functions.Function0
                                     public final String invoke() {
                                         return "Local audience miss for schedule " + automationSchedule10.getIdentifier();
                                     }
-                                }, 1, null);
+                                }, 1, (Object) null);
                                 return new RetryingQueue.Result.Success(AutomationPreparerKt.audienceMissBehaviorResult(this.$schedule), true);
                             }
                         } else {
@@ -565,21 +558,21 @@ public final class AutomationPreparer {
                         this.L$0 = deviceInfoProvider3;
                         this.L$1 = frequencyChecker2;
                         this.label = 6;
-                        objM5047evaluateExperiments0E7RQCE = automationPreparer6.m5047evaluateExperiments0E7RQCE(automationSchedule11, deviceInfoProvider3, this);
-                        if (objM5047evaluateExperiments0E7RQCE == coroutine_suspended) {
+                        objM382evaluateExperiments0E7RQCE = automationPreparer6.m382evaluateExperiments0E7RQCE(automationSchedule11, deviceInfoProvider3, this);
+                        if (objM382evaluateExperiments0E7RQCE == coroutine_suspended) {
                             return coroutine_suspended;
                         }
                         deviceInfoProvider4 = deviceInfoProvider3;
                         automationPreparer2 = AutomationPreparer.this;
                         automationSchedule2 = this.$schedule;
-                        thM5280exceptionOrNullimpl2 = Result.m5280exceptionOrNullimpl(objM5047evaluateExperiments0E7RQCE);
-                        if (thM5280exceptionOrNullimpl2 != null) {
-                            UALog.m1747e(thM5280exceptionOrNullimpl2, (Function0<String>) new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer$prepare$3$experimentResult$1$1
+                        th2 = Result.exceptionOrNull-impl(objM382evaluateExperiments0E7RQCE);
+                        if (th2 != null) {
+                            UALog.e(th2, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer$prepare$3$experimentResult$1$1
+                                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                                 {
                                     super(0);
                                 }
 
-                                @Override // kotlin.jvm.functions.Function0
                                 public final String invoke() {
                                     return "Failed to evaluate hold out groups " + automationSchedule2.getIdentifier();
                                 }
@@ -593,7 +586,7 @@ public final class AutomationPreparer {
                             }
                             return new RetryingQueue.Result.Retry(null, 1, null);
                         }
-                        ExperimentResult experimentResult2 = (ExperimentResult) objM5047evaluateExperiments0E7RQCE;
+                        ExperimentResult experimentResult2 = (ExperimentResult) objM382evaluateExperiments0E7RQCE;
                         AutomationPreparer automationPreparer7 = AutomationPreparer.this;
                         PrepareCache prepareCache2 = this.$prepareCache;
                         AutomationSchedule.ScheduleData data2 = this.$schedule.getData();
@@ -607,11 +600,10 @@ public final class AutomationPreparer {
                                 super(2);
                             }
 
-                            @Override // kotlin.jvm.functions.Function2
-                            public final PreparedSchedule invoke(PreparedScheduleInfo info, PreparedScheduleData data3) {
-                                Intrinsics.checkNotNullParameter(info, "info");
-                                Intrinsics.checkNotNullParameter(data3, "data");
-                                return automationPreparer8.prepareSchedule(info, data3, frequencyChecker2);
+                            public final PreparedSchedule invoke(PreparedScheduleInfo preparedScheduleInfo, PreparedScheduleData preparedScheduleData) {
+                                Intrinsics.checkNotNullParameter(preparedScheduleInfo, "info");
+                                Intrinsics.checkNotNullParameter(preparedScheduleData, "data");
+                                return automationPreparer8.prepareSchedule(preparedScheduleInfo, preparedScheduleData, frequencyChecker2);
                             }
                         };
                         this.L$0 = null;
@@ -624,32 +616,32 @@ public final class AutomationPreparer {
                         return objPrepareData;
                     }
                     final AutomationSchedule automationSchedule13 = this.$schedule;
-                    UALog.v$default(null, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer.prepare.3.2
+                    UALog.v$default((Throwable) null, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer.prepare.3.2
+                        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                         {
                             super(0);
                         }
 
-                        @Override // kotlin.jvm.functions.Function0
                         public final String invoke() {
                             return "Schedule out of date " + automationSchedule13.getIdentifier();
                         }
-                    }, 1, null);
+                    }, 1, (Object) null);
                     return new RetryingQueue.Result.Success(SchedulePrepareResult.Invalidate.INSTANCE, false, 2, null);
                 case 3:
                     deviceInfoProvider = (DeviceInfoProvider) this.L$0;
                     ResultKt.throwOnFailure(obj);
-                    objM5057getFrequencyCheckergIAlus = ((Result) obj).getValue();
+                    objM413getFrequencyCheckergIAlus = ((Result) obj).unbox-impl();
                     deviceInfoProvider2 = deviceInfoProvider;
                     automationPreparer = AutomationPreparer.this;
                     automationSchedule = this.$schedule;
-                    thM5280exceptionOrNullimpl = Result.m5280exceptionOrNullimpl(objM5057getFrequencyCheckergIAlus);
-                    if (thM5280exceptionOrNullimpl != null) {
-                        UALog.m1747e(thM5280exceptionOrNullimpl, (Function0<String>) new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer$prepare$3$frequencyChecker$1$1
+                    th = Result.exceptionOrNull-impl(objM413getFrequencyCheckergIAlus);
+                    if (th != null) {
+                        UALog.e(th, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer$prepare$3$frequencyChecker$1$1
+                            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                             {
                                 super(0);
                             }
 
-                            @Override // kotlin.jvm.functions.Function0
                             public final String invoke() {
                                 return "Failed to fetch frequency checker for schedule " + automationSchedule.getIdentifier();
                             }
@@ -662,44 +654,44 @@ public final class AutomationPreparer {
                         }
                         return new RetryingQueue.Result.Success(SchedulePrepareResult.Invalidate.INSTANCE, false, 2, null);
                     }
-                    frequencyChecker = (FrequencyChecker) objM5057getFrequencyCheckergIAlus;
-                    CompoundAudienceSelector.Companion companion3 = CompoundAudienceSelector.INSTANCE;
+                    frequencyChecker = (FrequencyChecker) objM413getFrequencyCheckergIAlus;
+                    CompoundAudienceSelector.Companion companion3 = CompoundAudienceSelector.Companion;
                     compoundAudience = this.$schedule.getCompoundAudience();
                     if (compoundAudience != null) {
-                        selector = compoundAudience.getSelector();
+                        selector$urbanairship_automation_release = compoundAudience.getSelector$urbanairship_automation_release();
                     } else {
-                        selector = null;
+                        selector$urbanairship_automation_release = null;
                     }
                     audience = this.$schedule.getAudience();
                     if (audience != null) {
-                        audienceSelector = audience.getAudienceSelector();
+                        audienceSelector$urbanairship_automation_release = audience.getAudienceSelector$urbanairship_automation_release();
                     } else {
-                        audienceSelector = null;
+                        audienceSelector$urbanairship_automation_release = null;
                     }
-                    compoundAudienceSelectorCombine = companion3.combine(selector, audienceSelector);
+                    compoundAudienceSelectorCombine = companion3.combine(selector$urbanairship_automation_release, audienceSelector$urbanairship_automation_release);
                     if (compoundAudienceSelectorCombine != null) {
                         AudienceEvaluator audienceEvaluator3 = AutomationPreparer.this.audienceEvaluator;
-                        long created3 = this.$schedule.getCreated();
+                        long j3 = this.$schedule.getCreated-s-VKNKU$urbanairship_automation_release();
                         this.L$0 = deviceInfoProvider2;
                         this.L$1 = frequencyChecker;
                         this.label = 5;
-                        objEvaluate = audienceEvaluator3.evaluate(compoundAudienceSelectorCombine, created3, deviceInfoProvider2, this);
+                        objEvaluate = audienceEvaluator3.evaluate(compoundAudienceSelectorCombine, j3, deviceInfoProvider2, this);
                         if (objEvaluate == coroutine_suspended) {
                             return coroutine_suspended;
                         }
                         deviceInfoProvider3 = deviceInfoProvider2;
                         if (!((AirshipDeviceAudienceResult) objEvaluate).isMatch()) {
                             final AutomationSchedule automationSchedule14 = this.$schedule;
-                            UALog.v$default(null, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer.prepare.3.3
+                            UALog.v$default((Throwable) null, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer.prepare.3.3
+                                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                                 {
                                     super(0);
                                 }
 
-                                @Override // kotlin.jvm.functions.Function0
                                 public final String invoke() {
                                     return "Local audience miss for schedule " + automationSchedule14.getIdentifier();
                                 }
-                            }, 1, null);
+                            }, 1, (Object) null);
                             return new RetryingQueue.Result.Success(AutomationPreparerKt.audienceMissBehaviorResult(this.$schedule), true);
                         }
                     } else {
@@ -711,21 +703,21 @@ public final class AutomationPreparer {
                     this.L$0 = deviceInfoProvider3;
                     this.L$1 = frequencyChecker2;
                     this.label = 6;
-                    objM5047evaluateExperiments0E7RQCE = automationPreparer9.m5047evaluateExperiments0E7RQCE(automationSchedule15, deviceInfoProvider3, this);
-                    if (objM5047evaluateExperiments0E7RQCE == coroutine_suspended) {
+                    objM382evaluateExperiments0E7RQCE = automationPreparer9.m382evaluateExperiments0E7RQCE(automationSchedule15, deviceInfoProvider3, this);
+                    if (objM382evaluateExperiments0E7RQCE == coroutine_suspended) {
                         return coroutine_suspended;
                     }
                     deviceInfoProvider4 = deviceInfoProvider3;
                     automationPreparer2 = AutomationPreparer.this;
                     automationSchedule2 = this.$schedule;
-                    thM5280exceptionOrNullimpl2 = Result.m5280exceptionOrNullimpl(objM5047evaluateExperiments0E7RQCE);
-                    if (thM5280exceptionOrNullimpl2 != null) {
-                        UALog.m1747e(thM5280exceptionOrNullimpl2, (Function0<String>) new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer$prepare$3$experimentResult$1$1
+                    th2 = Result.exceptionOrNull-impl(objM382evaluateExperiments0E7RQCE);
+                    if (th2 != null) {
+                        UALog.e(th2, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer$prepare$3$experimentResult$1$1
+                            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                             {
                                 super(0);
                             }
 
-                            @Override // kotlin.jvm.functions.Function0
                             public final String invoke() {
                                 return "Failed to evaluate hold out groups " + automationSchedule2.getIdentifier();
                             }
@@ -739,7 +731,7 @@ public final class AutomationPreparer {
                         }
                         return new RetryingQueue.Result.Retry(null, 1, null);
                     }
-                    ExperimentResult experimentResult3 = (ExperimentResult) objM5047evaluateExperiments0E7RQCE;
+                    ExperimentResult experimentResult3 = (ExperimentResult) objM382evaluateExperiments0E7RQCE;
                     AutomationPreparer automationPreparer10 = AutomationPreparer.this;
                     PrepareCache prepareCache3 = this.$prepareCache;
                     AutomationSchedule.ScheduleData data3 = this.$schedule.getData();
@@ -753,11 +745,10 @@ public final class AutomationPreparer {
                             super(2);
                         }
 
-                        @Override // kotlin.jvm.functions.Function2
-                        public final PreparedSchedule invoke(PreparedScheduleInfo info, PreparedScheduleData data4) {
-                            Intrinsics.checkNotNullParameter(info, "info");
-                            Intrinsics.checkNotNullParameter(data4, "data");
-                            return automationPreparer11.prepareSchedule(info, data4, frequencyChecker2);
+                        public final PreparedSchedule invoke(PreparedScheduleInfo preparedScheduleInfo, PreparedScheduleData preparedScheduleData) {
+                            Intrinsics.checkNotNullParameter(preparedScheduleInfo, "info");
+                            Intrinsics.checkNotNullParameter(preparedScheduleData, "data");
+                            return automationPreparer11.prepareSchedule(preparedScheduleInfo, preparedScheduleData, frequencyChecker2);
                         }
                     };
                     this.L$0 = null;
@@ -779,16 +770,16 @@ public final class AutomationPreparer {
                     objEvaluate = obj;
                     if (!((AirshipDeviceAudienceResult) objEvaluate).isMatch()) {
                         final AutomationSchedule automationSchedule17 = this.$schedule;
-                        UALog.v$default(null, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer.prepare.3.3
+                        UALog.v$default((Throwable) null, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer.prepare.3.3
+                            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                             {
                                 super(0);
                             }
 
-                            @Override // kotlin.jvm.functions.Function0
                             public final String invoke() {
                                 return "Local audience miss for schedule " + automationSchedule17.getIdentifier();
                             }
-                        }, 1, null);
+                        }, 1, (Object) null);
                         return new RetryingQueue.Result.Success(AutomationPreparerKt.audienceMissBehaviorResult(this.$schedule), true);
                     }
                     frequencyChecker2 = frequencyChecker;
@@ -797,21 +788,21 @@ public final class AutomationPreparer {
                     this.L$0 = deviceInfoProvider3;
                     this.L$1 = frequencyChecker2;
                     this.label = 6;
-                    objM5047evaluateExperiments0E7RQCE = automationPreparer12.m5047evaluateExperiments0E7RQCE(automationSchedule18, deviceInfoProvider3, this);
-                    if (objM5047evaluateExperiments0E7RQCE == coroutine_suspended) {
+                    objM382evaluateExperiments0E7RQCE = automationPreparer12.m382evaluateExperiments0E7RQCE(automationSchedule18, deviceInfoProvider3, this);
+                    if (objM382evaluateExperiments0E7RQCE == coroutine_suspended) {
                         return coroutine_suspended;
                     }
                     deviceInfoProvider4 = deviceInfoProvider3;
                     automationPreparer2 = AutomationPreparer.this;
                     automationSchedule2 = this.$schedule;
-                    thM5280exceptionOrNullimpl2 = Result.m5280exceptionOrNullimpl(objM5047evaluateExperiments0E7RQCE);
-                    if (thM5280exceptionOrNullimpl2 != null) {
-                        UALog.m1747e(thM5280exceptionOrNullimpl2, (Function0<String>) new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer$prepare$3$experimentResult$1$1
+                    th2 = Result.exceptionOrNull-impl(objM382evaluateExperiments0E7RQCE);
+                    if (th2 != null) {
+                        UALog.e(th2, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer$prepare$3$experimentResult$1$1
+                            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                             {
                                 super(0);
                             }
 
-                            @Override // kotlin.jvm.functions.Function0
                             public final String invoke() {
                                 return "Failed to evaluate hold out groups " + automationSchedule2.getIdentifier();
                             }
@@ -825,7 +816,7 @@ public final class AutomationPreparer {
                         }
                         return new RetryingQueue.Result.Retry(null, 1, null);
                     }
-                    ExperimentResult experimentResult4 = (ExperimentResult) objM5047evaluateExperiments0E7RQCE;
+                    ExperimentResult experimentResult4 = (ExperimentResult) objM382evaluateExperiments0E7RQCE;
                     AutomationPreparer automationPreparer13 = AutomationPreparer.this;
                     PrepareCache prepareCache4 = this.$prepareCache;
                     AutomationSchedule.ScheduleData data4 = this.$schedule.getData();
@@ -839,11 +830,10 @@ public final class AutomationPreparer {
                             super(2);
                         }
 
-                        @Override // kotlin.jvm.functions.Function2
-                        public final PreparedSchedule invoke(PreparedScheduleInfo info, PreparedScheduleData data5) {
-                            Intrinsics.checkNotNullParameter(info, "info");
-                            Intrinsics.checkNotNullParameter(data5, "data");
-                            return automationPreparer14.prepareSchedule(info, data5, frequencyChecker2);
+                        public final PreparedSchedule invoke(PreparedScheduleInfo preparedScheduleInfo, PreparedScheduleData preparedScheduleData) {
+                            Intrinsics.checkNotNullParameter(preparedScheduleInfo, "info");
+                            Intrinsics.checkNotNullParameter(preparedScheduleData, "data");
+                            return automationPreparer14.prepareSchedule(preparedScheduleInfo, preparedScheduleData, frequencyChecker2);
                         }
                     };
                     this.L$0 = null;
@@ -858,18 +848,18 @@ public final class AutomationPreparer {
                     frequencyChecker2 = (FrequencyChecker) this.L$1;
                     deviceInfoProvider3 = (DeviceInfoProvider) this.L$0;
                     ResultKt.throwOnFailure(obj);
-                    objM5047evaluateExperiments0E7RQCE = ((Result) obj).getValue();
+                    objM382evaluateExperiments0E7RQCE = ((Result) obj).unbox-impl();
                     deviceInfoProvider4 = deviceInfoProvider3;
                     automationPreparer2 = AutomationPreparer.this;
                     automationSchedule2 = this.$schedule;
-                    thM5280exceptionOrNullimpl2 = Result.m5280exceptionOrNullimpl(objM5047evaluateExperiments0E7RQCE);
-                    if (thM5280exceptionOrNullimpl2 != null) {
-                        UALog.m1747e(thM5280exceptionOrNullimpl2, (Function0<String>) new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer$prepare$3$experimentResult$1$1
+                    th2 = Result.exceptionOrNull-impl(objM382evaluateExperiments0E7RQCE);
+                    if (th2 != null) {
+                        UALog.e(th2, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer$prepare$3$experimentResult$1$1
+                            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                             {
                                 super(0);
                             }
 
-                            @Override // kotlin.jvm.functions.Function0
                             public final String invoke() {
                                 return "Failed to evaluate hold out groups " + automationSchedule2.getIdentifier();
                             }
@@ -883,7 +873,7 @@ public final class AutomationPreparer {
                         }
                         return new RetryingQueue.Result.Retry(null, 1, null);
                     }
-                    ExperimentResult experimentResult5 = (ExperimentResult) objM5047evaluateExperiments0E7RQCE;
+                    ExperimentResult experimentResult5 = (ExperimentResult) objM382evaluateExperiments0E7RQCE;
                     AutomationPreparer automationPreparer15 = AutomationPreparer.this;
                     PrepareCache prepareCache5 = this.$prepareCache;
                     AutomationSchedule.ScheduleData data5 = this.$schedule.getData();
@@ -897,11 +887,10 @@ public final class AutomationPreparer {
                             super(2);
                         }
 
-                        @Override // kotlin.jvm.functions.Function2
-                        public final PreparedSchedule invoke(PreparedScheduleInfo info, PreparedScheduleData data6) {
-                            Intrinsics.checkNotNullParameter(info, "info");
-                            Intrinsics.checkNotNullParameter(data6, "data");
-                            return automationPreparer16.prepareSchedule(info, data6, frequencyChecker2);
+                        public final PreparedSchedule invoke(PreparedScheduleInfo preparedScheduleInfo, PreparedScheduleData preparedScheduleData) {
+                            Intrinsics.checkNotNullParameter(preparedScheduleInfo, "info");
+                            Intrinsics.checkNotNullParameter(preparedScheduleData, "data");
+                            return automationPreparer16.prepareSchedule(preparedScheduleInfo, preparedScheduleData, frequencyChecker2);
                         }
                     };
                     this.L$0 = null;
@@ -939,19 +928,16 @@ public final class AutomationPreparer {
                 this.$deviceInfoProvider = deviceInfoProvider;
             }
 
-            @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
             public final Continuation create(Object obj, Continuation continuation) {
                 AnonymousClass4 anonymousClass4 = new AnonymousClass4(this.this$0, this.$deferredContext, this.$deviceInfoProvider, continuation);
                 anonymousClass4.L$0 = obj;
                 return anonymousClass4;
             }
 
-            @Override // kotlin.jvm.functions.Function2
             public final Object invoke(DeferredAutomationData deferredAutomationData, Continuation continuation) {
-                return ((AnonymousClass4) create(deferredAutomationData, continuation)).invokeSuspend(Unit.INSTANCE);
+                return create(deferredAutomationData, continuation).invokeSuspend(Unit.INSTANCE);
             }
 
-            @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
             public final Object invokeSuspend(Object obj) {
                 Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
                 int i = this.label;
@@ -995,19 +981,16 @@ public final class AutomationPreparer {
                 this.$triggerSessionId = str;
             }
 
-            @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
             public final Continuation create(Continuation continuation) {
                 return new AnonymousClass5(this.this$0, this.$schedule, this.$experimentResult, this.$deviceInfoProvider, this.$triggerSessionId, continuation);
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Continuation continuation) {
-                return ((AnonymousClass5) create(continuation)).invokeSuspend(Unit.INSTANCE);
+                return create(continuation).invokeSuspend(Unit.INSTANCE);
             }
 
-            @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
             public final Object invokeSuspend(Object obj) {
-                Object objM5048prepareInfoyxL6bBk;
+                Object objM383prepareInfoyxL6bBk;
                 Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
                 int i = this.label;
                 if (i == 0) {
@@ -1018,8 +1001,8 @@ public final class AutomationPreparer {
                     DeviceInfoProvider deviceInfoProvider = this.$deviceInfoProvider;
                     String str = this.$triggerSessionId;
                     this.label = 1;
-                    objM5048prepareInfoyxL6bBk = automationPreparer.m5048prepareInfoyxL6bBk(automationSchedule, experimentResult, deviceInfoProvider, str, this);
-                    if (objM5048prepareInfoyxL6bBk == coroutine_suspended) {
+                    objM383prepareInfoyxL6bBk = automationPreparer.m383prepareInfoyxL6bBk(automationSchedule, experimentResult, deviceInfoProvider, str, this);
+                    if (objM383prepareInfoyxL6bBk == coroutine_suspended) {
                         return coroutine_suspended;
                     }
                 } else {
@@ -1027,9 +1010,9 @@ public final class AutomationPreparer {
                         throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
                     }
                     ResultKt.throwOnFailure(obj);
-                    objM5048prepareInfoyxL6bBk = ((Result) obj).getValue();
+                    objM383prepareInfoyxL6bBk = ((Result) obj).unbox-impl();
                 }
-                return Result.m5276boximpl(objM5048prepareInfoyxL6bBk);
+                return Result.box-impl(objM383prepareInfoyxL6bBk);
             }
         }
     }
@@ -1039,11 +1022,11 @@ public final class AutomationPreparer {
     /* JADX WARN: Code duplicated, block: B:30:0x00ec  */
     /* JADX WARN: Code duplicated, block: B:7:0x0019  */
     /* JADX INFO: renamed from: prepareInfo-yxL6bBk, reason: not valid java name */
-    public final Object m5048prepareInfoyxL6bBk(AutomationSchedule automationSchedule, ExperimentResult experimentResult, DeviceInfoProvider deviceInfoProvider, String str, Continuation continuation) {
+    public final Object m383prepareInfoyxL6bBk(AutomationSchedule automationSchedule, ExperimentResult experimentResult, DeviceInfoProvider deviceInfoProvider, String str, Continuation continuation) {
         AutomationPreparer$prepareInfo$1 automationPreparer$prepareInfo$1;
         final AutomationSchedule automationSchedule2;
         ExperimentResult experimentResult2;
-        Object objM5040resolve0E7RQCE;
+        Object objM340resolve0E7RQCE;
         String str2;
         String str3;
         boolean z;
@@ -1072,7 +1055,7 @@ public final class AutomationPreparer {
         if (i2 == 0) {
             ResultKt.throwOnFailure(obj);
             AdditionalAudienceCheckerResolver additionalAudienceCheckerResolver = this.additionalAudienceResolver;
-            AdditionalAudienceCheckOverrides additionalAudienceCheckOverrides = automationSchedule.getAdditionalAudienceCheckOverrides();
+            AdditionalAudienceCheckOverrides additionalAudienceCheckOverrides$urbanairship_automation_release = automationSchedule.getAdditionalAudienceCheckOverrides$urbanairship_automation_release();
             automationSchedule2 = automationSchedule;
             automationPreparer$prepareInfo$1.L$0 = automationSchedule2;
             experimentResult2 = experimentResult;
@@ -1080,8 +1063,8 @@ public final class AutomationPreparer {
             automationPreparer$prepareInfo$1.L$2 = deviceInfoProvider2;
             automationPreparer$prepareInfo$1.L$3 = str;
             automationPreparer$prepareInfo$1.label = 1;
-            objM5040resolve0E7RQCE = additionalAudienceCheckerResolver.m5040resolve0E7RQCE(deviceInfoProvider2, additionalAudienceCheckOverrides, automationPreparer$prepareInfo$1);
-            if (objM5040resolve0E7RQCE == coroutine_suspended) {
+            objM340resolve0E7RQCE = additionalAudienceCheckerResolver.m340resolve0E7RQCE(deviceInfoProvider2, additionalAudienceCheckOverrides$urbanairship_automation_release, automationPreparer$prepareInfo$1);
+            if (objM340resolve0E7RQCE == coroutine_suspended) {
                 return coroutine_suspended;
             }
             str2 = str;
@@ -1092,7 +1075,7 @@ public final class AutomationPreparer {
                 ExperimentResult experimentResult4 = (ExperimentResult) automationPreparer$prepareInfo$1.L$1;
                 AutomationSchedule automationSchedule4 = (AutomationSchedule) automationPreparer$prepareInfo$1.L$0;
                 ResultKt.throwOnFailure(obj);
-                objM5040resolve0E7RQCE = ((Result) obj).getValue();
+                objM340resolve0E7RQCE = ((Result) obj).unbox-impl();
                 experimentResult2 = experimentResult4;
                 automationSchedule2 = automationSchedule4;
             } else {
@@ -1115,39 +1098,39 @@ public final class AutomationPreparer {
                 experimentResult3 = experimentResult5;
             }
             String contactId = ((StableContactInfo) obj).getContactId();
-            JsonValue reportingContext = automationSchedule3.getReportingContext();
+            JsonValue reportingContext$urbanairship_automation_release = automationSchedule3.getReportingContext$urbanairship_automation_release();
             priority = automationSchedule3.getPriority();
             if (priority != null) {
                 iIntValue = priority.intValue();
             } else {
                 iIntValue = 0;
             }
-            return Result.m5277constructorimpl(new PreparedScheduleInfo(str4, str5, jsonValue, contactId, experimentResult3, reportingContext, str3, z, iIntValue));
+            return Result.constructor-impl(new PreparedScheduleInfo(str4, str5, jsonValue, contactId, experimentResult3, reportingContext$urbanairship_automation_release, str3, z, iIntValue));
         }
-        Throwable thM5280exceptionOrNullimpl = Result.m5280exceptionOrNullimpl(objM5040resolve0E7RQCE);
-        if (thM5280exceptionOrNullimpl != null) {
-            UALog.m1753v(thM5280exceptionOrNullimpl, (Function0<String>) new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer$prepareInfo$additionalAudienceCheckResult$1$1
+        Throwable th = Result.exceptionOrNull-impl(objM340resolve0E7RQCE);
+        if (th != null) {
+            UALog.v(th, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer$prepareInfo$additionalAudienceCheckResult$1$1
+                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                 {
                     super(0);
                 }
 
-                @Override // kotlin.jvm.functions.Function0
                 public final String invoke() {
                     return "Additional audience check failed " + automationSchedule2.getIdentifier();
                 }
             });
-            return Result.m5277constructorimpl(ResultKt.createFailure(thM5280exceptionOrNullimpl));
+            return Result.constructor-impl(ResultKt.createFailure(th));
         }
-        boolean zBooleanValue = ((Boolean) objM5040resolve0E7RQCE).booleanValue();
+        boolean zBooleanValue = ((Boolean) objM340resolve0E7RQCE).booleanValue();
         String identifier = automationSchedule2.getIdentifier();
-        String productId = automationSchedule2.getProductId();
-        JsonValue campaigns = automationSchedule2.getCampaigns();
+        String productId$urbanairship_automation_release = automationSchedule2.getProductId$urbanairship_automation_release();
+        JsonValue campaigns$urbanairship_automation_release = automationSchedule2.getCampaigns$urbanairship_automation_release();
         automationPreparer$prepareInfo$1.L$0 = automationSchedule2;
         automationPreparer$prepareInfo$1.L$1 = experimentResult2;
         automationPreparer$prepareInfo$1.L$2 = str2;
         automationPreparer$prepareInfo$1.L$3 = identifier;
-        automationPreparer$prepareInfo$1.L$4 = productId;
-        automationPreparer$prepareInfo$1.L$5 = campaigns;
+        automationPreparer$prepareInfo$1.L$4 = productId$urbanairship_automation_release;
+        automationPreparer$prepareInfo$1.L$5 = campaigns$urbanairship_automation_release;
         automationPreparer$prepareInfo$1.Z$0 = zBooleanValue;
         automationPreparer$prepareInfo$1.label = 2;
         Object stableContactInfo = deviceInfoProvider2.getStableContactInfo(automationPreparer$prepareInfo$1);
@@ -1159,18 +1142,18 @@ public final class AutomationPreparer {
         automationSchedule3 = automationSchedule2;
         str4 = identifier;
         experimentResult3 = experimentResult2;
-        str5 = productId;
-        jsonValue = campaigns;
+        str5 = productId$urbanairship_automation_release;
+        jsonValue = campaigns$urbanairship_automation_release;
         obj = stableContactInfo;
         String contactId2 = ((StableContactInfo) obj).getContactId();
-        JsonValue reportingContext2 = automationSchedule3.getReportingContext();
+        JsonValue reportingContext$urbanairship_automation_release2 = automationSchedule3.getReportingContext$urbanairship_automation_release();
         priority = automationSchedule3.getPriority();
         if (priority != null) {
             iIntValue = priority.intValue();
         } else {
             iIntValue = 0;
         }
-        return Result.m5277constructorimpl(new PreparedScheduleInfo(str4, str5, jsonValue, contactId2, experimentResult3, reportingContext2, str3, z, iIntValue));
+        return Result.constructor-impl(new PreparedScheduleInfo(str4, str5, jsonValue, contactId2, experimentResult3, reportingContext$urbanairship_automation_release2, str3, z, iIntValue));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -1181,7 +1164,7 @@ public final class AutomationPreparer {
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX WARN: Code duplicated, block: B:7:0x0017  */
     public final Object deferredRequest(DeferredAutomationData deferredAutomationData, DeferredTriggerContext deferredTriggerContext, DeviceInfoProvider deviceInfoProvider, Continuation continuation) {
-        C50651 c50651;
+        C04001 c04001;
         DeferredTriggerContext deferredTriggerContext2;
         Uri uri;
         String str;
@@ -1189,25 +1172,25 @@ public final class AutomationPreparer {
         Uri uri2;
         DeviceInfoProvider deviceInfoProvider2;
         DeviceInfoProvider deviceInfoProvider3 = deviceInfoProvider;
-        if (continuation instanceof C50651) {
-            c50651 = (C50651) continuation;
-            int i = c50651.label;
+        if (continuation instanceof C04001) {
+            c04001 = (C04001) continuation;
+            int i = c04001.label;
             if ((i & Integer.MIN_VALUE) != 0) {
-                c50651.label = i - Integer.MIN_VALUE;
+                c04001.label = i - Integer.MIN_VALUE;
             } else {
-                c50651 = new C50651(continuation);
+                c04001 = new C04001(continuation);
             }
         } else {
-            c50651 = new C50651(continuation);
+            c04001 = new C04001(continuation);
         }
-        Object obj = c50651.result;
+        Object obj = c04001.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i2 = c50651.label;
+        int i2 = c04001.label;
         if (i2 != 0) {
             if (i2 == 1) {
-                Uri uri3 = (Uri) c50651.L$2;
-                DeviceInfoProvider deviceInfoProvider4 = (DeviceInfoProvider) c50651.L$1;
-                DeferredTriggerContext deferredTriggerContext4 = (DeferredTriggerContext) c50651.L$0;
+                Uri uri3 = (Uri) c04001.L$2;
+                DeviceInfoProvider deviceInfoProvider4 = (DeviceInfoProvider) c04001.L$1;
+                DeferredTriggerContext deferredTriggerContext4 = (DeferredTriggerContext) c04001.L$0;
                 ResultKt.throwOnFailure(obj);
                 uri = uri3;
                 deviceInfoProvider3 = deviceInfoProvider4;
@@ -1216,37 +1199,37 @@ public final class AutomationPreparer {
                 if (i2 != 2) {
                     throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
                 }
-                String str2 = (String) c50651.L$3;
-                Uri uri4 = (Uri) c50651.L$2;
-                deviceInfoProvider2 = (DeviceInfoProvider) c50651.L$1;
-                DeferredTriggerContext deferredTriggerContext5 = (DeferredTriggerContext) c50651.L$0;
+                String str2 = (String) c04001.L$3;
+                Uri uri4 = (Uri) c04001.L$2;
+                deviceInfoProvider2 = (DeviceInfoProvider) c04001.L$1;
+                DeferredTriggerContext deferredTriggerContext5 = (DeferredTriggerContext) c04001.L$0;
                 ResultKt.throwOnFailure(obj);
                 str = str2;
                 deferredTriggerContext3 = deferredTriggerContext5;
                 uri2 = uri4;
             }
-            return new DeferredRequest(uri2, str, ((StableContactInfo) obj).getContactId(), deferredTriggerContext3, deviceInfoProvider2.getLocale(), deviceInfoProvider2.isNotificationsOptedIn(), deviceInfoProvider2.getAppVersionName(), null, 128, null);
+            return new DeferredRequest(uri2, str, ((StableContactInfo) obj).getContactId(), deferredTriggerContext3, deviceInfoProvider2.getLocale(), deviceInfoProvider2.isNotificationsOptedIn(), deviceInfoProvider2.getAppVersionName(), (String) null, 128, (DefaultConstructorMarker) null);
         }
         ResultKt.throwOnFailure(obj);
         Uri url = deferredAutomationData.getUrl();
         deferredTriggerContext2 = deferredTriggerContext;
-        c50651.L$0 = deferredTriggerContext2;
-        c50651.L$1 = deviceInfoProvider3;
-        c50651.L$2 = url;
-        c50651.label = 1;
-        Object channelId = deviceInfoProvider3.getChannelId(c50651);
+        c04001.L$0 = deferredTriggerContext2;
+        c04001.L$1 = deviceInfoProvider3;
+        c04001.L$2 = url;
+        c04001.label = 1;
+        Object channelId = deviceInfoProvider3.getChannelId(c04001);
         if (channelId == coroutine_suspended) {
             return coroutine_suspended;
         }
         uri = url;
         obj = channelId;
         String str3 = (String) obj;
-        c50651.L$0 = deferredTriggerContext2;
-        c50651.L$1 = deviceInfoProvider3;
-        c50651.L$2 = uri;
-        c50651.L$3 = str3;
-        c50651.label = 2;
-        Object stableContactInfo = deviceInfoProvider3.getStableContactInfo(c50651);
+        c04001.L$0 = deferredTriggerContext2;
+        c04001.L$1 = deviceInfoProvider3;
+        c04001.L$2 = uri;
+        c04001.L$3 = str3;
+        c04001.label = 2;
+        Object stableContactInfo = deviceInfoProvider3.getStableContactInfo(c04001);
         if (stableContactInfo == coroutine_suspended) {
             return coroutine_suspended;
         }
@@ -1255,10 +1238,11 @@ public final class AutomationPreparer {
         deferredTriggerContext3 = deferredTriggerContext2;
         uri2 = uri;
         deviceInfoProvider2 = deviceInfoProvider3;
-        return new DeferredRequest(uri2, str, ((StableContactInfo) obj).getContactId(), deferredTriggerContext3, deviceInfoProvider2.getLocale(), deviceInfoProvider2.isNotificationsOptedIn(), deviceInfoProvider2.getAppVersionName(), null, 128, null);
+        return new DeferredRequest(uri2, str, ((StableContactInfo) obj).getContactId(), deferredTriggerContext3, deviceInfoProvider2.getLocale(), deviceInfoProvider2.isNotificationsOptedIn(), deviceInfoProvider2.getAppVersionName(), (String) null, 128, (DefaultConstructorMarker) null);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
     /* JADX WARN: Code duplicated, block: B:26:0x00e8  */
     /* JADX WARN: Code duplicated, block: B:28:0x0100 A[RETURN] */
     /* JADX WARN: Code duplicated, block: B:29:0x0101  */
@@ -1275,159 +1259,154 @@ public final class AutomationPreparer {
     /* JADX WARN: Code duplicated, block: B:69:0x023b A[PHI: r7
   0x023b: PHI (r7v17 java.lang.Object) = (r7v15 java.lang.Object), (r7v1 java.lang.Object) binds: [B:67:0x0238, B:12:0x003f] A[DONT_GENERATE, DONT_INLINE], RETURN] */
     /* JADX WARN: Code duplicated, block: B:7:0x0023  */
-    public final Object prepareData(PrepareCache prepareCache, final AutomationSchedule.ScheduleData scheduleData, AutomationSchedule automationSchedule, Function2 function2, Function1 function1, Function2 function3, Continuation continuation) {
-        C50681 c50681;
+    public final Object prepareData(PrepareCache prepareCache, final AutomationSchedule.ScheduleData scheduleData, AutomationSchedule automationSchedule, Function2 function2, Function1 function1, Function2 function3, Continuation continuation) throws NoWhenBranchMatchedException {
+        C04011 c04011;
         DeferredAutomationData deferred$urbanairship_automation_release;
         Object objInvoke;
         AutomationPreparer automationPreparer;
         PrepareCache prepareCache2;
         AutomationSchedule.ScheduleData scheduleData2;
         AutomationSchedule.ScheduleData scheduleData3;
-        Object value;
-        Throwable thM5280exceptionOrNullimpl;
+        Object obj;
+        Throwable th;
         PreparedScheduleInfo preparedScheduleInfo;
-        Object objMo5033prepare0E7RQCE;
+        Object objM400prepare0E7RQCE;
         Function2 function4;
-        Object value2;
+        Object obj2;
         PreparedScheduleInfo preparedScheduleInfo2;
-        Throwable thM5280exceptionOrNullimpl2;
-        Object value3;
-        Throwable thM5280exceptionOrNullimpl3;
+        Throwable th2;
+        Object obj3;
+        Throwable th3;
         PreparedScheduleInfo preparedScheduleInfo3;
-        Object objMo5033prepare0E7RQCE2;
+        Object objM400prepare0E7RQCE2;
         Function2 function5;
-        Object value4;
+        Object obj4;
         PreparedScheduleInfo preparedScheduleInfo4;
-        Throwable thM5280exceptionOrNullimpl4;
+        Throwable th4;
         AutomationPreparer automationPreparer2 = this;
         PrepareCache prepareCache3 = prepareCache;
         final AutomationSchedule automationSchedule2 = automationSchedule;
         Function2 function6 = function2;
         Function1 function7 = function1;
         Function2 function8 = function3;
-        if (continuation instanceof C50681) {
-            c50681 = (C50681) continuation;
-            int i = c50681.label;
+        if (continuation instanceof C04011) {
+            c04011 = (C04011) continuation;
+            int i = c04011.label;
             if ((i & Integer.MIN_VALUE) != 0) {
-                c50681.label = i - Integer.MIN_VALUE;
+                c04011.label = i - Integer.MIN_VALUE;
             } else {
-                c50681 = automationPreparer2.new C50681(continuation);
+                c04011 = automationPreparer2.new C04011(continuation);
             }
         } else {
-            c50681 = automationPreparer2.new C50681(continuation);
+            c04011 = automationPreparer2.new C04011(continuation);
         }
-        Object objInvoke2 = c50681.result;
+        Object objInvoke2 = c04011.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        switch (c50681.label) {
+        switch (c04011.label) {
             case 0:
                 ResultKt.throwOnFailure(objInvoke2);
                 if (scheduleData instanceof AutomationSchedule.ScheduleData.Actions) {
-                    c50681.L$0 = automationPreparer2;
-                    c50681.L$1 = scheduleData;
-                    c50681.L$2 = function8;
-                    c50681.label = 1;
-                    objInvoke2 = function7.invoke(c50681);
+                    c04011.L$0 = automationPreparer2;
+                    c04011.L$1 = scheduleData;
+                    c04011.L$2 = function8;
+                    c04011.label = 1;
+                    objInvoke2 = function7.invoke(c04011);
                     if (objInvoke2 == coroutine_suspended) {
                         return coroutine_suspended;
                     }
                     scheduleData3 = scheduleData;
-                    value = ((Result) objInvoke2).getValue();
-                    thM5280exceptionOrNullimpl = Result.m5280exceptionOrNullimpl(value);
-                    if (thM5280exceptionOrNullimpl == null) {
-                        UALog.m1747e(thM5280exceptionOrNullimpl, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer$prepareData$info$1$1
-                            @Override // kotlin.jvm.functions.Function0
+                    obj = ((Result) objInvoke2).unbox-impl();
+                    th = Result.exceptionOrNull-impl(obj);
+                    if (th == null) {
+                        UALog.e(th, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer$prepareData$info$1$1
                             public final String invoke() {
                                 return "Failed to prepare schedule data";
                             }
                         });
                         return new RetryingQueue.Result.Retry(null, 1, null);
                     }
-                    preparedScheduleInfo = (PreparedScheduleInfo) value;
+                    preparedScheduleInfo = (PreparedScheduleInfo) obj;
                     AutomationPreparerDelegate automationPreparerDelegate = automationPreparer2.actionPreparer;
                     JsonValue actions = ((AutomationSchedule.ScheduleData.Actions) scheduleData3).getActions();
-                    c50681.L$0 = function8;
-                    c50681.L$1 = preparedScheduleInfo;
-                    c50681.L$2 = null;
-                    c50681.label = 2;
-                    objMo5033prepare0E7RQCE = automationPreparerDelegate.mo5033prepare0E7RQCE(actions, preparedScheduleInfo, c50681);
-                    if (objMo5033prepare0E7RQCE == coroutine_suspended) {
+                    c04011.L$0 = function8;
+                    c04011.L$1 = preparedScheduleInfo;
+                    c04011.L$2 = null;
+                    c04011.label = 2;
+                    objM400prepare0E7RQCE = automationPreparerDelegate.m400prepare0E7RQCE(actions, preparedScheduleInfo, c04011);
+                    if (objM400prepare0E7RQCE == coroutine_suspended) {
                         return coroutine_suspended;
                     }
                     function4 = function8;
-                    value2 = objMo5033prepare0E7RQCE;
+                    obj2 = objM400prepare0E7RQCE;
                     preparedScheduleInfo2 = preparedScheduleInfo;
-                    thM5280exceptionOrNullimpl2 = Result.m5280exceptionOrNullimpl(value2);
-                    if (thM5280exceptionOrNullimpl2 != null) {
-                        UALog.m1747e(thM5280exceptionOrNullimpl2, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer$prepareData$3$1
-                            @Override // kotlin.jvm.functions.Function0
+                    th2 = Result.exceptionOrNull-impl(obj2);
+                    if (th2 != null) {
+                        UALog.e(th2, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer$prepareData$3$1
                             public final String invoke() {
                                 return "Failed to prepare actions";
                             }
                         });
                         return new RetryingQueue.Result.Retry(null, 1, null);
                     }
-                    return new RetryingQueue.Result.Success(new SchedulePrepareResult.Prepared((PreparedSchedule) function4.invoke(preparedScheduleInfo2, new PreparedScheduleData.Action((JsonValue) value2))), false, 2, null);
+                    return new RetryingQueue.Result.Success(new SchedulePrepareResult.Prepared((PreparedSchedule) function4.invoke(preparedScheduleInfo2, new PreparedScheduleData.Action((JsonValue) obj2))), false, 2, null);
                 }
                 if (scheduleData instanceof AutomationSchedule.ScheduleData.InAppMessageData) {
                     if (!((AutomationSchedule.ScheduleData.InAppMessageData) scheduleData).getMessage().getDisplayContent().validate()) {
-                        UALog.d$default(null, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer.prepareData.4
+                        UALog.d$default((Throwable) null, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer.prepareData.4
                             /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                             {
                                 super(0);
                             }
 
-                            @Override // kotlin.jvm.functions.Function0
                             public final String invoke() {
-                                return "⚠️ Message did not pass validation: " + ((AutomationSchedule.ScheduleData.InAppMessageData) scheduleData).getMessage().getName() + " - skipping(" + automationSchedule2.getIdentifier() + ").";
+                                return "⚠️ Message did not pass validation: " + scheduleData.getMessage().getName() + " - skipping(" + automationSchedule2.getIdentifier() + ").";
                             }
-                        }, 1, null);
+                        }, 1, (Object) null);
                         return new RetryingQueue.Result.Success(SchedulePrepareResult.Skip.INSTANCE, false, 2, null);
                     }
-                    c50681.L$0 = automationPreparer2;
-                    c50681.L$1 = scheduleData;
-                    c50681.L$2 = function8;
-                    c50681.label = 3;
-                    objInvoke2 = function7.invoke(c50681);
+                    c04011.L$0 = automationPreparer2;
+                    c04011.L$1 = scheduleData;
+                    c04011.L$2 = function8;
+                    c04011.label = 3;
+                    objInvoke2 = function7.invoke(c04011);
                     if (objInvoke2 == coroutine_suspended) {
                         return coroutine_suspended;
                     }
                     scheduleData2 = scheduleData;
-                    value3 = ((Result) objInvoke2).getValue();
-                    thM5280exceptionOrNullimpl3 = Result.m5280exceptionOrNullimpl(value3);
-                    if (thM5280exceptionOrNullimpl3 == null) {
-                        UALog.m1747e(thM5280exceptionOrNullimpl3, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer$prepareData$info$2$1
-                            @Override // kotlin.jvm.functions.Function0
+                    obj3 = ((Result) objInvoke2).unbox-impl();
+                    th3 = Result.exceptionOrNull-impl(obj3);
+                    if (th3 == null) {
+                        UALog.e(th3, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer$prepareData$info$2$1
                             public final String invoke() {
                                 return "Failed to prepare schedule data";
                             }
                         });
                         return new RetryingQueue.Result.Retry(null, 1, null);
                     }
-                    preparedScheduleInfo3 = (PreparedScheduleInfo) value3;
+                    preparedScheduleInfo3 = (PreparedScheduleInfo) obj3;
                     AutomationPreparerDelegate automationPreparerDelegate2 = automationPreparer2.messagePreparer;
                     InAppMessage message = ((AutomationSchedule.ScheduleData.InAppMessageData) scheduleData2).getMessage();
-                    c50681.L$0 = function8;
-                    c50681.L$1 = preparedScheduleInfo3;
-                    c50681.L$2 = null;
-                    c50681.label = 4;
-                    objMo5033prepare0E7RQCE2 = automationPreparerDelegate2.mo5033prepare0E7RQCE(message, preparedScheduleInfo3, c50681);
-                    if (objMo5033prepare0E7RQCE2 == coroutine_suspended) {
+                    c04011.L$0 = function8;
+                    c04011.L$1 = preparedScheduleInfo3;
+                    c04011.L$2 = null;
+                    c04011.label = 4;
+                    objM400prepare0E7RQCE2 = automationPreparerDelegate2.m400prepare0E7RQCE(message, preparedScheduleInfo3, c04011);
+                    if (objM400prepare0E7RQCE2 == coroutine_suspended) {
                         return coroutine_suspended;
                     }
                     function5 = function8;
-                    value4 = objMo5033prepare0E7RQCE2;
+                    obj4 = objM400prepare0E7RQCE2;
                     preparedScheduleInfo4 = preparedScheduleInfo3;
-                    thM5280exceptionOrNullimpl4 = Result.m5280exceptionOrNullimpl(value4);
-                    if (thM5280exceptionOrNullimpl4 != null) {
-                        UALog.m1747e(thM5280exceptionOrNullimpl4, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer$prepareData$6$1
-                            @Override // kotlin.jvm.functions.Function0
+                    th4 = Result.exceptionOrNull-impl(obj4);
+                    if (th4 != null) {
+                        UALog.e(th4, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer$prepareData$6$1
                             public final String invoke() {
                                 return "Failed to prepare message";
                             }
                         });
                         return new RetryingQueue.Result.Retry(null, 1, null);
                     }
-                    return new RetryingQueue.Result.Success(new SchedulePrepareResult.Prepared((PreparedSchedule) function5.invoke(preparedScheduleInfo4, new PreparedScheduleData.InAppMessage((PreparedInAppMessageData) value4))), false, 2, null);
+                    return new RetryingQueue.Result.Success(new SchedulePrepareResult.Prepared((PreparedSchedule) function5.invoke(preparedScheduleInfo4, new PreparedScheduleData.InAppMessage((PreparedInAppMessageData) obj4))), false, 2, null);
                 }
                 if (!(scheduleData instanceof AutomationSchedule.ScheduleData.Deferred)) {
                     throw new NoWhenBranchMatchedException();
@@ -1435,166 +1414,160 @@ public final class AutomationPreparer {
                 AutomationSchedule.ScheduleData.Deferred deferred = (AutomationSchedule.ScheduleData.Deferred) scheduleData;
                 deferred$urbanairship_automation_release = deferred.getDeferred$urbanairship_automation_release();
                 DeferredAutomationData deferred$urbanairship_automation_release2 = deferred.getDeferred$urbanairship_automation_release();
-                c50681.L$0 = automationPreparer2;
-                c50681.L$1 = prepareCache3;
-                c50681.L$2 = automationSchedule2;
-                c50681.L$3 = function6;
-                c50681.L$4 = function7;
-                c50681.L$5 = function8;
-                c50681.L$6 = automationPreparer2;
-                c50681.L$7 = prepareCache3;
-                c50681.L$8 = deferred$urbanairship_automation_release;
-                c50681.label = 5;
-                objInvoke = function6.invoke(deferred$urbanairship_automation_release2, c50681);
+                c04011.L$0 = automationPreparer2;
+                c04011.L$1 = prepareCache3;
+                c04011.L$2 = automationSchedule2;
+                c04011.L$3 = function6;
+                c04011.L$4 = function7;
+                c04011.L$5 = function8;
+                c04011.L$6 = automationPreparer2;
+                c04011.L$7 = prepareCache3;
+                c04011.L$8 = deferred$urbanairship_automation_release;
+                c04011.label = 5;
+                objInvoke = function6.invoke(deferred$urbanairship_automation_release2, c04011);
                 if (objInvoke == coroutine_suspended) {
                     return coroutine_suspended;
                 }
                 automationPreparer = automationPreparer2;
                 prepareCache2 = prepareCache3;
-                C50707 c50707 = automationPreparer.new C50707(prepareCache2, automationSchedule2, function6, function7, function8, null);
-                c50681.L$0 = null;
-                c50681.L$1 = null;
-                c50681.L$2 = null;
-                c50681.L$3 = null;
-                c50681.L$4 = null;
-                c50681.L$5 = null;
-                c50681.L$6 = null;
-                c50681.L$7 = null;
-                c50681.L$8 = null;
-                c50681.label = 6;
-                objInvoke2 = automationPreparer2.prepareDeferred(prepareCache3, deferred$urbanairship_automation_release, (DeferredRequest) objInvoke, automationSchedule2, c50707, c50681);
+                AnonymousClass7 anonymousClass7 = automationPreparer.new AnonymousClass7(prepareCache2, automationSchedule2, function6, function7, function8, null);
+                c04011.L$0 = null;
+                c04011.L$1 = null;
+                c04011.L$2 = null;
+                c04011.L$3 = null;
+                c04011.L$4 = null;
+                c04011.L$5 = null;
+                c04011.L$6 = null;
+                c04011.L$7 = null;
+                c04011.L$8 = null;
+                c04011.label = 6;
+                objInvoke2 = automationPreparer2.prepareDeferred(prepareCache3, deferred$urbanairship_automation_release, (DeferredRequest) objInvoke, automationSchedule2, anonymousClass7, c04011);
                 if (objInvoke2 == coroutine_suspended) {
                     return coroutine_suspended;
                 }
                 return objInvoke2;
             case 1:
-                Function2 function9 = (Function2) c50681.L$2;
-                scheduleData3 = (AutomationSchedule.ScheduleData) c50681.L$1;
-                AutomationPreparer automationPreparer3 = (AutomationPreparer) c50681.L$0;
+                Function2 function9 = (Function2) c04011.L$2;
+                scheduleData3 = (AutomationSchedule.ScheduleData) c04011.L$1;
+                AutomationPreparer automationPreparer3 = (AutomationPreparer) c04011.L$0;
                 ResultKt.throwOnFailure(objInvoke2);
                 function8 = function9;
                 automationPreparer2 = automationPreparer3;
-                value = ((Result) objInvoke2).getValue();
-                thM5280exceptionOrNullimpl = Result.m5280exceptionOrNullimpl(value);
-                if (thM5280exceptionOrNullimpl == null) {
-                    UALog.m1747e(thM5280exceptionOrNullimpl, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer$prepareData$info$1$1
-                        @Override // kotlin.jvm.functions.Function0
+                obj = ((Result) objInvoke2).unbox-impl();
+                th = Result.exceptionOrNull-impl(obj);
+                if (th == null) {
+                    UALog.e(th, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer$prepareData$info$1$1
                         public final String invoke() {
                             return "Failed to prepare schedule data";
                         }
                     });
                     return new RetryingQueue.Result.Retry(null, 1, null);
                 }
-                preparedScheduleInfo = (PreparedScheduleInfo) value;
+                preparedScheduleInfo = (PreparedScheduleInfo) obj;
                 AutomationPreparerDelegate automationPreparerDelegate3 = automationPreparer2.actionPreparer;
                 JsonValue actions2 = ((AutomationSchedule.ScheduleData.Actions) scheduleData3).getActions();
-                c50681.L$0 = function8;
-                c50681.L$1 = preparedScheduleInfo;
-                c50681.L$2 = null;
-                c50681.label = 2;
-                objMo5033prepare0E7RQCE = automationPreparerDelegate3.mo5033prepare0E7RQCE(actions2, preparedScheduleInfo, c50681);
-                if (objMo5033prepare0E7RQCE == coroutine_suspended) {
+                c04011.L$0 = function8;
+                c04011.L$1 = preparedScheduleInfo;
+                c04011.L$2 = null;
+                c04011.label = 2;
+                objM400prepare0E7RQCE = automationPreparerDelegate3.m400prepare0E7RQCE(actions2, preparedScheduleInfo, c04011);
+                if (objM400prepare0E7RQCE == coroutine_suspended) {
                     return coroutine_suspended;
                 }
                 function4 = function8;
-                value2 = objMo5033prepare0E7RQCE;
+                obj2 = objM400prepare0E7RQCE;
                 preparedScheduleInfo2 = preparedScheduleInfo;
-                thM5280exceptionOrNullimpl2 = Result.m5280exceptionOrNullimpl(value2);
-                if (thM5280exceptionOrNullimpl2 != null) {
-                    UALog.m1747e(thM5280exceptionOrNullimpl2, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer$prepareData$3$1
-                        @Override // kotlin.jvm.functions.Function0
+                th2 = Result.exceptionOrNull-impl(obj2);
+                if (th2 != null) {
+                    UALog.e(th2, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer$prepareData$3$1
                         public final String invoke() {
                             return "Failed to prepare actions";
                         }
                     });
                     return new RetryingQueue.Result.Retry(null, 1, null);
                 }
-                return new RetryingQueue.Result.Success(new SchedulePrepareResult.Prepared((PreparedSchedule) function4.invoke(preparedScheduleInfo2, new PreparedScheduleData.Action((JsonValue) value2))), false, 2, null);
+                return new RetryingQueue.Result.Success(new SchedulePrepareResult.Prepared((PreparedSchedule) function4.invoke(preparedScheduleInfo2, new PreparedScheduleData.Action((JsonValue) obj2))), false, 2, null);
             case 2:
-                preparedScheduleInfo2 = (PreparedScheduleInfo) c50681.L$1;
-                function4 = (Function2) c50681.L$0;
+                preparedScheduleInfo2 = (PreparedScheduleInfo) c04011.L$1;
+                function4 = (Function2) c04011.L$0;
                 ResultKt.throwOnFailure(objInvoke2);
-                value2 = ((Result) objInvoke2).getValue();
-                thM5280exceptionOrNullimpl2 = Result.m5280exceptionOrNullimpl(value2);
-                if (thM5280exceptionOrNullimpl2 != null) {
-                    UALog.m1747e(thM5280exceptionOrNullimpl2, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer$prepareData$3$1
-                        @Override // kotlin.jvm.functions.Function0
+                obj2 = ((Result) objInvoke2).unbox-impl();
+                th2 = Result.exceptionOrNull-impl(obj2);
+                if (th2 != null) {
+                    UALog.e(th2, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer$prepareData$3$1
                         public final String invoke() {
                             return "Failed to prepare actions";
                         }
                     });
                     return new RetryingQueue.Result.Retry(null, 1, null);
                 }
-                return new RetryingQueue.Result.Success(new SchedulePrepareResult.Prepared((PreparedSchedule) function4.invoke(preparedScheduleInfo2, new PreparedScheduleData.Action((JsonValue) value2))), false, 2, null);
+                return new RetryingQueue.Result.Success(new SchedulePrepareResult.Prepared((PreparedSchedule) function4.invoke(preparedScheduleInfo2, new PreparedScheduleData.Action((JsonValue) obj2))), false, 2, null);
             case 3:
-                Function2 function10 = (Function2) c50681.L$2;
-                scheduleData2 = (AutomationSchedule.ScheduleData) c50681.L$1;
-                AutomationPreparer automationPreparer4 = (AutomationPreparer) c50681.L$0;
+                Function2 function10 = (Function2) c04011.L$2;
+                scheduleData2 = (AutomationSchedule.ScheduleData) c04011.L$1;
+                AutomationPreparer automationPreparer4 = (AutomationPreparer) c04011.L$0;
                 ResultKt.throwOnFailure(objInvoke2);
                 function8 = function10;
                 automationPreparer2 = automationPreparer4;
-                value3 = ((Result) objInvoke2).getValue();
-                thM5280exceptionOrNullimpl3 = Result.m5280exceptionOrNullimpl(value3);
-                if (thM5280exceptionOrNullimpl3 == null) {
-                    UALog.m1747e(thM5280exceptionOrNullimpl3, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer$prepareData$info$2$1
-                        @Override // kotlin.jvm.functions.Function0
+                obj3 = ((Result) objInvoke2).unbox-impl();
+                th3 = Result.exceptionOrNull-impl(obj3);
+                if (th3 == null) {
+                    UALog.e(th3, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer$prepareData$info$2$1
                         public final String invoke() {
                             return "Failed to prepare schedule data";
                         }
                     });
                     return new RetryingQueue.Result.Retry(null, 1, null);
                 }
-                preparedScheduleInfo3 = (PreparedScheduleInfo) value3;
+                preparedScheduleInfo3 = (PreparedScheduleInfo) obj3;
                 AutomationPreparerDelegate automationPreparerDelegate4 = automationPreparer2.messagePreparer;
                 InAppMessage message2 = ((AutomationSchedule.ScheduleData.InAppMessageData) scheduleData2).getMessage();
-                c50681.L$0 = function8;
-                c50681.L$1 = preparedScheduleInfo3;
-                c50681.L$2 = null;
-                c50681.label = 4;
-                objMo5033prepare0E7RQCE2 = automationPreparerDelegate4.mo5033prepare0E7RQCE(message2, preparedScheduleInfo3, c50681);
-                if (objMo5033prepare0E7RQCE2 == coroutine_suspended) {
+                c04011.L$0 = function8;
+                c04011.L$1 = preparedScheduleInfo3;
+                c04011.L$2 = null;
+                c04011.label = 4;
+                objM400prepare0E7RQCE2 = automationPreparerDelegate4.m400prepare0E7RQCE(message2, preparedScheduleInfo3, c04011);
+                if (objM400prepare0E7RQCE2 == coroutine_suspended) {
                     return coroutine_suspended;
                 }
                 function5 = function8;
-                value4 = objMo5033prepare0E7RQCE2;
+                obj4 = objM400prepare0E7RQCE2;
                 preparedScheduleInfo4 = preparedScheduleInfo3;
-                thM5280exceptionOrNullimpl4 = Result.m5280exceptionOrNullimpl(value4);
-                if (thM5280exceptionOrNullimpl4 != null) {
-                    UALog.m1747e(thM5280exceptionOrNullimpl4, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer$prepareData$6$1
-                        @Override // kotlin.jvm.functions.Function0
+                th4 = Result.exceptionOrNull-impl(obj4);
+                if (th4 != null) {
+                    UALog.e(th4, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer$prepareData$6$1
                         public final String invoke() {
                             return "Failed to prepare message";
                         }
                     });
                     return new RetryingQueue.Result.Retry(null, 1, null);
                 }
-                return new RetryingQueue.Result.Success(new SchedulePrepareResult.Prepared((PreparedSchedule) function5.invoke(preparedScheduleInfo4, new PreparedScheduleData.InAppMessage((PreparedInAppMessageData) value4))), false, 2, null);
+                return new RetryingQueue.Result.Success(new SchedulePrepareResult.Prepared((PreparedSchedule) function5.invoke(preparedScheduleInfo4, new PreparedScheduleData.InAppMessage((PreparedInAppMessageData) obj4))), false, 2, null);
             case 4:
-                preparedScheduleInfo4 = (PreparedScheduleInfo) c50681.L$1;
-                function5 = (Function2) c50681.L$0;
+                preparedScheduleInfo4 = (PreparedScheduleInfo) c04011.L$1;
+                function5 = (Function2) c04011.L$0;
                 ResultKt.throwOnFailure(objInvoke2);
-                value4 = ((Result) objInvoke2).getValue();
-                thM5280exceptionOrNullimpl4 = Result.m5280exceptionOrNullimpl(value4);
-                if (thM5280exceptionOrNullimpl4 != null) {
-                    UALog.m1747e(thM5280exceptionOrNullimpl4, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer$prepareData$6$1
-                        @Override // kotlin.jvm.functions.Function0
+                obj4 = ((Result) objInvoke2).unbox-impl();
+                th4 = Result.exceptionOrNull-impl(obj4);
+                if (th4 != null) {
+                    UALog.e(th4, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer$prepareData$6$1
                         public final String invoke() {
                             return "Failed to prepare message";
                         }
                     });
                     return new RetryingQueue.Result.Retry(null, 1, null);
                 }
-                return new RetryingQueue.Result.Success(new SchedulePrepareResult.Prepared((PreparedSchedule) function5.invoke(preparedScheduleInfo4, new PreparedScheduleData.InAppMessage((PreparedInAppMessageData) value4))), false, 2, null);
+                return new RetryingQueue.Result.Success(new SchedulePrepareResult.Prepared((PreparedSchedule) function5.invoke(preparedScheduleInfo4, new PreparedScheduleData.InAppMessage((PreparedInAppMessageData) obj4))), false, 2, null);
             case 5:
-                DeferredAutomationData deferredAutomationData = (DeferredAutomationData) c50681.L$8;
-                prepareCache3 = (PrepareCache) c50681.L$7;
-                AutomationPreparer automationPreparer5 = (AutomationPreparer) c50681.L$6;
-                Function2 function11 = (Function2) c50681.L$5;
-                Function1 function12 = (Function1) c50681.L$4;
-                Function2 function13 = (Function2) c50681.L$3;
-                AutomationSchedule automationSchedule3 = (AutomationSchedule) c50681.L$2;
-                prepareCache2 = (PrepareCache) c50681.L$1;
-                automationPreparer = (AutomationPreparer) c50681.L$0;
+                DeferredAutomationData deferredAutomationData = (DeferredAutomationData) c04011.L$8;
+                prepareCache3 = (PrepareCache) c04011.L$7;
+                AutomationPreparer automationPreparer5 = (AutomationPreparer) c04011.L$6;
+                Function2 function11 = (Function2) c04011.L$5;
+                Function1 function12 = (Function1) c04011.L$4;
+                Function2 function13 = (Function2) c04011.L$3;
+                AutomationSchedule automationSchedule3 = (AutomationSchedule) c04011.L$2;
+                prepareCache2 = (PrepareCache) c04011.L$1;
+                automationPreparer = (AutomationPreparer) c04011.L$0;
                 ResultKt.throwOnFailure(objInvoke2);
                 deferred$urbanairship_automation_release = deferredAutomationData;
                 automationPreparer2 = automationPreparer5;
@@ -1603,18 +1576,18 @@ public final class AutomationPreparer {
                 automationSchedule2 = automationSchedule3;
                 function7 = function12;
                 function6 = function13;
-                C50707 c50708 = automationPreparer.new C50707(prepareCache2, automationSchedule2, function6, function7, function8, null);
-                c50681.L$0 = null;
-                c50681.L$1 = null;
-                c50681.L$2 = null;
-                c50681.L$3 = null;
-                c50681.L$4 = null;
-                c50681.L$5 = null;
-                c50681.L$6 = null;
-                c50681.L$7 = null;
-                c50681.L$8 = null;
-                c50681.label = 6;
-                objInvoke2 = automationPreparer2.prepareDeferred(prepareCache3, deferred$urbanairship_automation_release, (DeferredRequest) objInvoke, automationSchedule2, c50708, c50681);
+                AnonymousClass7 anonymousClass8 = automationPreparer.new AnonymousClass7(prepareCache2, automationSchedule2, function6, function7, function8, null);
+                c04011.L$0 = null;
+                c04011.L$1 = null;
+                c04011.L$2 = null;
+                c04011.L$3 = null;
+                c04011.L$4 = null;
+                c04011.L$5 = null;
+                c04011.L$6 = null;
+                c04011.L$7 = null;
+                c04011.L$8 = null;
+                c04011.label = 6;
+                objInvoke2 = automationPreparer2.prepareDeferred(prepareCache3, deferred$urbanairship_automation_release, (DeferredRequest) objInvoke, automationSchedule2, anonymousClass8, c04011);
                 if (objInvoke2 == coroutine_suspended) {
                     return coroutine_suspended;
                 }
@@ -1627,8 +1600,8 @@ public final class AutomationPreparer {
         }
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.automation.engine.AutomationPreparer$prepareData$7 */
-    static final class C50707 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: com.urbanairship.automation.engine.AutomationPreparer$prepareData$7, reason: invalid class name */
+    static final class AnonymousClass7 extends SuspendLambda implements Function2 {
         final /* synthetic */ Function2 $onDeferredRequest;
         final /* synthetic */ Function1 $onPrepareInfo;
         final /* synthetic */ Function2 $onPrepareSchedule;
@@ -1638,7 +1611,7 @@ public final class AutomationPreparer {
         int label;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C50707(PrepareCache prepareCache, AutomationSchedule automationSchedule, Function2 function2, Function1 function1, Function2 function3, Continuation continuation) {
+        AnonymousClass7(PrepareCache prepareCache, AutomationSchedule automationSchedule, Function2 function2, Function1 function1, Function2 function3, Continuation continuation) {
             super(2, continuation);
             this.$prepareCache = prepareCache;
             this.$schedule = automationSchedule;
@@ -1647,20 +1620,18 @@ public final class AutomationPreparer {
             this.$onPrepareSchedule = function3;
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            C50707 c50707 = AutomationPreparer.this.new C50707(this.$prepareCache, this.$schedule, this.$onDeferredRequest, this.$onPrepareInfo, this.$onPrepareSchedule, continuation);
-            c50707.L$0 = obj;
-            return c50707;
+            AnonymousClass7 anonymousClass7 = AutomationPreparer.this.new AnonymousClass7(this.$prepareCache, this.$schedule, this.$onDeferredRequest, this.$onPrepareInfo, this.$onPrepareSchedule, continuation);
+            anonymousClass7.L$0 = obj;
+            return anonymousClass7;
         }
 
-        @Override // kotlin.jvm.functions.Function2
         public final Object invoke(AutomationSchedule.ScheduleData scheduleData, Continuation continuation) {
-            return ((C50707) create(scheduleData, continuation)).invokeSuspend(Unit.INSTANCE);
+            return create(scheduleData, continuation).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
-        public final Object invokeSuspend(Object obj) {
+        /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
+        public final Object invokeSuspend(Object obj) throws NoWhenBranchMatchedException {
             Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             int i = this.label;
             if (i == 0) {
@@ -1690,7 +1661,7 @@ public final class AutomationPreparer {
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX WARN: Code duplicated, block: B:7:0x0013  */
     /* JADX INFO: renamed from: evaluateExperiments-0E7RQCE, reason: not valid java name */
-    public final Object m5047evaluateExperiments0E7RQCE(AutomationSchedule automationSchedule, DeviceInfoProvider deviceInfoProvider, Continuation continuation) {
+    public final Object m382evaluateExperiments0E7RQCE(AutomationSchedule automationSchedule, DeviceInfoProvider deviceInfoProvider, Continuation continuation) {
         AutomationPreparer$evaluateExperiments$1 automationPreparer$evaluateExperiments$1;
         if (continuation instanceof AutomationPreparer$evaluateExperiments$1) {
             automationPreparer$evaluateExperiments$1 = (AutomationPreparer$evaluateExperiments$1) continuation;
@@ -1711,24 +1682,25 @@ public final class AutomationPreparer {
                 throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
             ResultKt.throwOnFailure(obj);
-            return ((Result) obj).getValue();
+            return ((Result) obj).unbox-impl();
         }
         ResultKt.throwOnFailure(obj);
         if (AutomationPreparerKt.evaluateExperiments(automationSchedule)) {
             ExperimentManager experimentManager = this.experiments;
-            String messageType = automationSchedule.getMessageType();
-            if (messageType == null) {
-                messageType = AutomationSchedule.DEFAULT_MESSAGE_TYPE;
+            String messageType$urbanairship_automation_release = automationSchedule.getMessageType$urbanairship_automation_release();
+            if (messageType$urbanairship_automation_release == null) {
+                messageType$urbanairship_automation_release = "transactional";
             }
-            MessageInfo messageInfo = new MessageInfo(messageType, automationSchedule.getCampaigns());
+            MessageInfo messageInfo = new MessageInfo(messageType$urbanairship_automation_release, automationSchedule.getCampaigns$urbanairship_automation_release());
             automationPreparer$evaluateExperiments$1.label = 1;
-            Object objM5086evaluateExperiments0E7RQCE = experimentManager.m5086evaluateExperiments0E7RQCE(messageInfo, deviceInfoProvider, automationPreparer$evaluateExperiments$1);
-            return objM5086evaluateExperiments0E7RQCE == coroutine_suspended ? coroutine_suspended : objM5086evaluateExperiments0E7RQCE;
+            Object obj2 = experimentManager.evaluateExperiments-0E7RQCE(messageInfo, deviceInfoProvider, automationPreparer$evaluateExperiments$1);
+            return obj2 == coroutine_suspended ? coroutine_suspended : obj2;
         }
-        return Result.m5277constructorimpl(null);
+        return Result.constructor-impl((Object) null);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
     /* JADX WARN: Code duplicated, block: B:32:0x00bc  */
     /* JADX WARN: Code duplicated, block: B:34:0x00d0 A[RETURN] */
     /* JADX WARN: Code duplicated, block: B:36:0x00da  */
@@ -1762,8 +1734,8 @@ public final class AutomationPreparer {
     /* JADX WARN: Code duplicated, block: B:78:0x01d5  */
     /* JADX WARN: Code duplicated, block: B:7:0x0019  */
     /* JADX WARN: Code duplicated, block: B:80:0x01df  */
-    public final Object prepareDeferred(PrepareCache prepareCache, DeferredAutomationData deferredAutomationData, DeferredRequest deferredRequest, AutomationSchedule automationSchedule, Function2 function2, Continuation continuation) {
-        C50711 c50711;
+    public final Object prepareDeferred(PrepareCache prepareCache, DeferredAutomationData deferredAutomationData, DeferredRequest deferredRequest, AutomationSchedule automationSchedule, Function2 function2, Continuation continuation) throws NoWhenBranchMatchedException {
+        C04021 c04021;
         final DeferredResult deferredResult;
         PrepareCache prepareCache2;
         Function2 function3;
@@ -1774,49 +1746,49 @@ public final class AutomationPreparer {
         JsonValue actions;
         InAppMessage message;
         Long retryAfter;
-        Duration durationM5770boximpl;
+        Duration duration;
         AutomationRemoteDataAccess automationRemoteDataAccess;
         AutomationRemoteDataAccess automationRemoteDataAccess2;
         final AutomationSchedule automationSchedule2 = automationSchedule;
-        if (continuation instanceof C50711) {
-            c50711 = (C50711) continuation;
-            int i2 = c50711.label;
+        if (continuation instanceof C04021) {
+            c04021 = (C04021) continuation;
+            int i2 = c04021.label;
             if ((i2 & Integer.MIN_VALUE) != 0) {
-                c50711.label = i2 - Integer.MIN_VALUE;
+                c04021.label = i2 - Integer.MIN_VALUE;
             } else {
-                c50711 = new C50711(continuation);
+                c04021 = new C04021(continuation);
             }
         } else {
-            c50711 = new C50711(continuation);
+            c04021 = new C04021(continuation);
         }
-        Object objResolve = c50711.result;
+        Object objResolve = c04021.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i3 = c50711.label;
+        int i3 = c04021.label;
         if (i3 == 0) {
             ResultKt.throwOnFailure(objResolve);
-            UALog.v$default(null, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer.prepareDeferred.2
+            UALog.v$default((Throwable) null, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer.prepareDeferred.2
+                /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                 {
                     super(0);
                 }
 
-                @Override // kotlin.jvm.functions.Function0
                 public final String invoke() {
                     return "Resolving deferred " + automationSchedule2.getIdentifier();
                 }
-            }, 1, null);
+            }, 1, (Object) null);
             deferredResult = prepareCache.getDeferredResult();
             if (deferredResult == null) {
                 DeferredResolver deferredResolver = this.deferredResolver;
                 AutomationPreparer$prepareDeferred$result$1 automationPreparer$prepareDeferred$result$1 = new AutomationPreparer$prepareDeferred$result$1(DeferredScheduleResult.INSTANCE);
-                c50711.L$0 = this;
+                c04021.L$0 = this;
                 prepareCache2 = prepareCache;
-                c50711.L$1 = prepareCache2;
-                c50711.L$2 = deferredAutomationData;
-                c50711.L$3 = automationSchedule2;
+                c04021.L$1 = prepareCache2;
+                c04021.L$2 = deferredAutomationData;
+                c04021.L$3 = automationSchedule2;
                 function3 = function2;
-                c50711.L$4 = function3;
-                c50711.label = 1;
-                objResolve = deferredResolver.resolve(deferredRequest, automationPreparer$prepareDeferred$result$1, c50711);
+                c04021.L$4 = function3;
+                c04021.label = 1;
+                objResolve = deferredResolver.resolve(deferredRequest, automationPreparer$prepareDeferred$result$1, c04021);
                 if (objResolve == coroutine_suspended) {
                     return coroutine_suspended;
                 }
@@ -1828,39 +1800,38 @@ public final class AutomationPreparer {
                 deferredAutomationData2 = deferredAutomationData;
                 automationPreparer = this;
             }
-            UALog.v$default(null, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer.prepareDeferred.3
+            UALog.v$default((Throwable) null, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer.prepareDeferred.3
                 /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                 {
                     super(0);
                 }
 
-                @Override // kotlin.jvm.functions.Function0
                 public final String invoke() {
                     return "Deferred result " + automationSchedule2.getIdentifier() + ' ' + deferredResult;
                 }
-            }, 1, null);
+            }, 1, (Object) null);
             if (deferredResult instanceof DeferredResult.NotFound) {
                 automationRemoteDataAccess2 = automationPreparer.remoteDataAccess;
-                c50711.L$0 = null;
-                c50711.L$1 = null;
-                c50711.L$2 = null;
-                c50711.L$3 = null;
-                c50711.L$4 = null;
-                c50711.label = 2;
-                if (automationRemoteDataAccess2.notifyOutdated(automationSchedule2, c50711) == coroutine_suspended) {
+                c04021.L$0 = null;
+                c04021.L$1 = null;
+                c04021.L$2 = null;
+                c04021.L$3 = null;
+                c04021.L$4 = null;
+                c04021.label = 2;
+                if (automationRemoteDataAccess2.notifyOutdated(automationSchedule2, c04021) == coroutine_suspended) {
                     return coroutine_suspended;
                 }
                 return new RetryingQueue.Result.Success(SchedulePrepareResult.Invalidate.INSTANCE, false, 2, null);
             }
             if (deferredResult instanceof DeferredResult.OutOfDate) {
                 automationRemoteDataAccess = automationPreparer.remoteDataAccess;
-                c50711.L$0 = null;
-                c50711.L$1 = null;
-                c50711.L$2 = null;
-                c50711.L$3 = null;
-                c50711.L$4 = null;
-                c50711.label = 3;
-                if (automationRemoteDataAccess.notifyOutdated(automationSchedule2, c50711) == coroutine_suspended) {
+                c04021.L$0 = null;
+                c04021.L$1 = null;
+                c04021.L$2 = null;
+                c04021.L$3 = null;
+                c04021.L$4 = null;
+                c04021.label = 3;
+                if (automationRemoteDataAccess.notifyOutdated(automationSchedule2, c04021) == coroutine_suspended) {
                     return coroutine_suspended;
                 }
                 return new RetryingQueue.Result.Success(SchedulePrepareResult.Invalidate.INSTANCE, false, 2, null);
@@ -1868,12 +1839,12 @@ public final class AutomationPreparer {
             if (deferredResult instanceof DeferredResult.RetriableError) {
                 retryAfter = ((DeferredResult.RetriableError) deferredResult).getRetryAfter();
                 if (retryAfter != null) {
-                    Duration.Companion companion = Duration.INSTANCE;
-                    durationM5770boximpl = Duration.m5770boximpl(DurationKt.toDuration(retryAfter.longValue(), DurationUnit.SECONDS));
+                    Duration.Companion companion = Duration.Companion;
+                    duration = Duration.box-impl(DurationKt.toDuration(retryAfter.longValue(), DurationUnit.SECONDS));
                 } else {
-                    durationM5770boximpl = null;
+                    duration = null;
                 }
-                return new RetryingQueue.Result.Retry(durationM5770boximpl, null);
+                return new RetryingQueue.Result.Retry(duration, null);
             }
             if (deferredResult instanceof DeferredResult.TimedOut) {
                 if (!Intrinsics.areEqual(deferredAutomationData2.getRetryOnTimeOut(), Boxing.boxBoolean(false))) {
@@ -1891,26 +1862,26 @@ public final class AutomationPreparer {
                 if (i != 1) {
                     actions = ((DeferredScheduleResult) success.getResult()).getActions();
                     if (actions == null) {
-                        UALog.v$default(null, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer.prepareDeferred.4
+                        UALog.v$default((Throwable) null, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer.prepareDeferred.4
+                            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                             {
                                 super(0);
                             }
 
-                            @Override // kotlin.jvm.functions.Function0
                             public final String invoke() {
                                 return "Failed to get result for deferred " + automationSchedule2.getIdentifier();
                             }
-                        }, 1, null);
+                        }, 1, (Object) null);
                         return new RetryingQueue.Result.Retry(null, 1, null);
                     }
                     AutomationSchedule.ScheduleData.Actions actions2 = new AutomationSchedule.ScheduleData.Actions(actions);
-                    c50711.L$0 = null;
-                    c50711.L$1 = null;
-                    c50711.L$2 = null;
-                    c50711.L$3 = null;
-                    c50711.L$4 = null;
-                    c50711.label = 4;
-                    objResolve = function3.invoke(actions2, c50711);
+                    c04021.L$0 = null;
+                    c04021.L$1 = null;
+                    c04021.L$2 = null;
+                    c04021.L$3 = null;
+                    c04021.L$4 = null;
+                    c04021.label = 4;
+                    objResolve = function3.invoke(actions2, c04021);
                     if (objResolve == coroutine_suspended) {
                         return coroutine_suspended;
                     }
@@ -1919,26 +1890,26 @@ public final class AutomationPreparer {
                 if (i == 2) {
                     message = ((DeferredScheduleResult) success.getResult()).getMessage();
                     if (message == null) {
-                        UALog.v$default(null, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer.prepareDeferred.5
+                        UALog.v$default((Throwable) null, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer.prepareDeferred.5
+                            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                             {
                                 super(0);
                             }
 
-                            @Override // kotlin.jvm.functions.Function0
                             public final String invoke() {
                                 return "Failed to get result for deferred " + automationSchedule2.getIdentifier();
                             }
-                        }, 1, null);
+                        }, 1, (Object) null);
                         return new RetryingQueue.Result.Retry(null, 1, null);
                     }
                     AutomationSchedule.ScheduleData.InAppMessageData inAppMessageData = new AutomationSchedule.ScheduleData.InAppMessageData(message);
-                    c50711.L$0 = null;
-                    c50711.L$1 = null;
-                    c50711.L$2 = null;
-                    c50711.L$3 = null;
-                    c50711.L$4 = null;
-                    c50711.label = 5;
-                    objResolve = function3.invoke(inAppMessageData, c50711);
+                    c04021.L$0 = null;
+                    c04021.L$1 = null;
+                    c04021.L$2 = null;
+                    c04021.L$3 = null;
+                    c04021.L$4 = null;
+                    c04021.label = 5;
+                    objResolve = function3.invoke(inAppMessageData, c04021);
                     if (objResolve == coroutine_suspended) {
                         return coroutine_suspended;
                     }
@@ -1967,47 +1938,46 @@ public final class AutomationPreparer {
             ResultKt.throwOnFailure(objResolve);
             return objResolve;
         }
-        Function2 function4 = (Function2) c50711.L$4;
-        automationSchedule2 = (AutomationSchedule) c50711.L$3;
-        deferredAutomationData2 = (DeferredAutomationData) c50711.L$2;
-        prepareCache2 = (PrepareCache) c50711.L$1;
-        automationPreparer = (AutomationPreparer) c50711.L$0;
+        Function2 function4 = (Function2) c04021.L$4;
+        automationSchedule2 = (AutomationSchedule) c04021.L$3;
+        deferredAutomationData2 = (DeferredAutomationData) c04021.L$2;
+        prepareCache2 = (PrepareCache) c04021.L$1;
+        automationPreparer = (AutomationPreparer) c04021.L$0;
         ResultKt.throwOnFailure(objResolve);
         function3 = function4;
         deferredResult = (DeferredResult) objResolve;
-        UALog.v$default(null, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer.prepareDeferred.3
+        UALog.v$default((Throwable) null, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer.prepareDeferred.3
             /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
                 super(0);
             }
 
-            @Override // kotlin.jvm.functions.Function0
             public final String invoke() {
                 return "Deferred result " + automationSchedule2.getIdentifier() + ' ' + deferredResult;
             }
-        }, 1, null);
+        }, 1, (Object) null);
         if (deferredResult instanceof DeferredResult.NotFound) {
             automationRemoteDataAccess2 = automationPreparer.remoteDataAccess;
-            c50711.L$0 = null;
-            c50711.L$1 = null;
-            c50711.L$2 = null;
-            c50711.L$3 = null;
-            c50711.L$4 = null;
-            c50711.label = 2;
-            if (automationRemoteDataAccess2.notifyOutdated(automationSchedule2, c50711) == coroutine_suspended) {
+            c04021.L$0 = null;
+            c04021.L$1 = null;
+            c04021.L$2 = null;
+            c04021.L$3 = null;
+            c04021.L$4 = null;
+            c04021.label = 2;
+            if (automationRemoteDataAccess2.notifyOutdated(automationSchedule2, c04021) == coroutine_suspended) {
                 return coroutine_suspended;
             }
             return new RetryingQueue.Result.Success(SchedulePrepareResult.Invalidate.INSTANCE, false, 2, null);
         }
         if (deferredResult instanceof DeferredResult.OutOfDate) {
             automationRemoteDataAccess = automationPreparer.remoteDataAccess;
-            c50711.L$0 = null;
-            c50711.L$1 = null;
-            c50711.L$2 = null;
-            c50711.L$3 = null;
-            c50711.L$4 = null;
-            c50711.label = 3;
-            if (automationRemoteDataAccess.notifyOutdated(automationSchedule2, c50711) == coroutine_suspended) {
+            c04021.L$0 = null;
+            c04021.L$1 = null;
+            c04021.L$2 = null;
+            c04021.L$3 = null;
+            c04021.L$4 = null;
+            c04021.label = 3;
+            if (automationRemoteDataAccess.notifyOutdated(automationSchedule2, c04021) == coroutine_suspended) {
                 return coroutine_suspended;
             }
             return new RetryingQueue.Result.Success(SchedulePrepareResult.Invalidate.INSTANCE, false, 2, null);
@@ -2015,12 +1985,12 @@ public final class AutomationPreparer {
         if (deferredResult instanceof DeferredResult.RetriableError) {
             retryAfter = ((DeferredResult.RetriableError) deferredResult).getRetryAfter();
             if (retryAfter != null) {
-                Duration.Companion companion2 = Duration.INSTANCE;
-                durationM5770boximpl = Duration.m5770boximpl(DurationKt.toDuration(retryAfter.longValue(), DurationUnit.SECONDS));
+                Duration.Companion companion2 = Duration.Companion;
+                duration = Duration.box-impl(DurationKt.toDuration(retryAfter.longValue(), DurationUnit.SECONDS));
             } else {
-                durationM5770boximpl = null;
+                duration = null;
             }
-            return new RetryingQueue.Result.Retry(durationM5770boximpl, null);
+            return new RetryingQueue.Result.Retry(duration, null);
         }
         if (deferredResult instanceof DeferredResult.TimedOut) {
             if (!Intrinsics.areEqual(deferredAutomationData2.getRetryOnTimeOut(), Boxing.boxBoolean(false))) {
@@ -2038,26 +2008,26 @@ public final class AutomationPreparer {
             if (i != 1) {
                 actions = ((DeferredScheduleResult) success.getResult()).getActions();
                 if (actions == null) {
-                    UALog.v$default(null, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer.prepareDeferred.4
+                    UALog.v$default((Throwable) null, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer.prepareDeferred.4
+                        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                         {
                             super(0);
                         }
 
-                        @Override // kotlin.jvm.functions.Function0
                         public final String invoke() {
                             return "Failed to get result for deferred " + automationSchedule2.getIdentifier();
                         }
-                    }, 1, null);
+                    }, 1, (Object) null);
                     return new RetryingQueue.Result.Retry(null, 1, null);
                 }
                 AutomationSchedule.ScheduleData.Actions actions3 = new AutomationSchedule.ScheduleData.Actions(actions);
-                c50711.L$0 = null;
-                c50711.L$1 = null;
-                c50711.L$2 = null;
-                c50711.L$3 = null;
-                c50711.L$4 = null;
-                c50711.label = 4;
-                objResolve = function3.invoke(actions3, c50711);
+                c04021.L$0 = null;
+                c04021.L$1 = null;
+                c04021.L$2 = null;
+                c04021.L$3 = null;
+                c04021.L$4 = null;
+                c04021.label = 4;
+                objResolve = function3.invoke(actions3, c04021);
                 if (objResolve == coroutine_suspended) {
                     return coroutine_suspended;
                 }
@@ -2066,26 +2036,26 @@ public final class AutomationPreparer {
             if (i == 2) {
                 message = ((DeferredScheduleResult) success.getResult()).getMessage();
                 if (message == null) {
-                    UALog.v$default(null, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer.prepareDeferred.5
+                    UALog.v$default((Throwable) null, new Function0() { // from class: com.urbanairship.automation.engine.AutomationPreparer.prepareDeferred.5
+                        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                         {
                             super(0);
                         }
 
-                        @Override // kotlin.jvm.functions.Function0
                         public final String invoke() {
                             return "Failed to get result for deferred " + automationSchedule2.getIdentifier();
                         }
-                    }, 1, null);
+                    }, 1, (Object) null);
                     return new RetryingQueue.Result.Retry(null, 1, null);
                 }
                 AutomationSchedule.ScheduleData.InAppMessageData inAppMessageData2 = new AutomationSchedule.ScheduleData.InAppMessageData(message);
-                c50711.L$0 = null;
-                c50711.L$1 = null;
-                c50711.L$2 = null;
-                c50711.L$3 = null;
-                c50711.L$4 = null;
-                c50711.label = 5;
-                objResolve = function3.invoke(inAppMessageData2, c50711);
+                c04021.L$0 = null;
+                c04021.L$1 = null;
+                c04021.L$2 = null;
+                c04021.L$3 = null;
+                c04021.L$4 = null;
+                c04021.label = 5;
+                objResolve = function3.invoke(inAppMessageData2, c04021);
                 if (objResolve == coroutine_suspended) {
                     return coroutine_suspended;
                 }

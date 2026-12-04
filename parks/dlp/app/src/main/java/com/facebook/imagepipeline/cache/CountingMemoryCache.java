@@ -9,7 +9,7 @@ import com.facebook.infer.annotation.Nullsafe;
 import java.util.Map;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public interface CountingMemoryCache<K, V> extends MemoryCache<K, V>, MemoryTrimmable {
 
@@ -61,14 +61,12 @@ public interface CountingMemoryCache<K, V> extends MemoryCache<K, V>, MemoryTrim
         }
 
         @VisibleForTesting
-        /* JADX INFO: renamed from: of */
-        public static <K, V> Entry<K, V> m1357of(K k, CloseableReference<V> closeableReference, @Nullable EntryStateObserver<K> entryStateObserver) {
-            return m1356of(k, closeableReference, -1, entryStateObserver);
+        public static <K, V> Entry<K, V> of(K k, CloseableReference<V> closeableReference, @Nullable EntryStateObserver<K> entryStateObserver) {
+            return of(k, closeableReference, -1, entryStateObserver);
         }
 
         @VisibleForTesting
-        /* JADX INFO: renamed from: of */
-        public static <K, V> Entry<K, V> m1356of(K k, CloseableReference<V> closeableReference, int i, @Nullable EntryStateObserver<K> entryStateObserver) {
+        public static <K, V> Entry<K, V> of(K k, CloseableReference<V> closeableReference, int i, @Nullable EntryStateObserver<K> entryStateObserver) {
             return new Entry<>(k, closeableReference, entryStateObserver, i);
         }
     }

@@ -2,13 +2,12 @@ package androidx.camera.core.processing;
 
 import androidx.annotation.NonNull;
 import androidx.core.util.Preconditions;
-import gherkin.GherkinLanguageConstants;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Iterator;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class TargetUtils {
     public static int getNumberOfTargets(int i) {
         int i2 = 0;
@@ -48,6 +47,6 @@ public class TargetUtils {
         if ((i & 2) != 0) {
             arrayList.add("VIDEO_CAPTURE");
         }
-        return String.join(GherkinLanguageConstants.TABLE_CELL_SEPARATOR, arrayList);
+        return String.join("|", arrayList);
     }
 }

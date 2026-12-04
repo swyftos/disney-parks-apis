@@ -1,12 +1,8 @@
 package com.google.android.gms.internal.mlkit_vision_barcode_bundled;
 
-import ch.qos.logback.core.net.SyslogConstants;
-import com.contentsquare.android.api.Currencies;
 import com.facebook.imagepipeline.transcoder.JpegTranscoderUtils;
-import org.bouncycastle.asn1.eac.EACTags;
-import org.bouncycastle.math.Primes;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzag implements zzel {
     static final zzel zza = new zzag();
 
@@ -37,10 +33,10 @@ final class zzag implements zzel {
                         return true;
                     default:
                         switch (i) {
-                            case EACTags.ANSWER_TO_RESET /* 81 */:
-                            case EACTags.HISTORICAL_BYTES /* 82 */:
+                            case 81:
+                            case 82:
                             case 83:
-                            case Currencies.BZD /* 84 */:
+                            case 84:
                             case JpegTranscoderUtils.DEFAULT_JPEG_QUALITY /* 85 */:
                                 return true;
                             default:
@@ -50,12 +46,12 @@ final class zzag implements zzel {
                                     case 165:
                                     case 166:
                                     case 167:
-                                    case SyslogConstants.LOG_LOCAL5 /* 168 */:
+                                    case 168:
                                     case 169:
                                         return true;
                                     default:
                                         switch (i) {
-                                            case Primes.SMALL_FACTOR_LIMIT /* 211 */:
+                                            case 211:
                                             case 212:
                                             case 213:
                                                 return true;

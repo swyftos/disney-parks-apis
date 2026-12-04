@@ -7,9 +7,10 @@ import kotlin.reflect.jvm.internal.impl.descriptors.annotations.Annotations;
 import kotlin.reflect.jvm.internal.impl.name.Name;
 import kotlin.reflect.jvm.internal.impl.storage.StorageManager;
 import kotlin.reflect.jvm.internal.impl.types.Variance;
+import org.apache.commons.lang3.StringUtils;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class AbstractLazyTypeParameterDescriptor extends AbstractTypeParameterDescriptor {
     private static /* synthetic */ void $$$reportNull$$$0(int i) {
         Object[] objArr = new Object[3];
@@ -72,7 +73,7 @@ public abstract class AbstractLazyTypeParameterDescriptor extends AbstractTypePa
         String str = "";
         String str2 = isReified() ? "reified " : "";
         if (getVariance() != Variance.INVARIANT) {
-            str = getVariance() + " ";
+            str = getVariance() + StringUtils.SPACE;
         }
         return String.format("%s%s%s", str2, str, getName());
     }

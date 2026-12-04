@@ -11,11 +11,12 @@ import io.reactivex.internal.util.BackpressureHelper;
 import io.reactivex.parallel.ParallelFlowable;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLongArray;
+import kotlin.jvm.internal.LongCompanionObject;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class ParallelFromPublisher<T> extends ParallelFlowable<T> {
     final int parallelism;
     final int prefetch;
@@ -110,16 +111,12 @@ public final class ParallelFromPublisher<T> extends ParallelFlowable<T> {
         }
 
         final class RailSubscription implements Subscription {
-
-            /* JADX INFO: renamed from: j */
-            final int f3903j;
-
-            /* JADX INFO: renamed from: m */
-            final int f3904m;
+            final int j;
+            final int m;
 
             RailSubscription(int i, int i2) {
-                this.f3903j = i;
-                this.f3904m = i2;
+                this.j = i;
+                this.m = i2;
             }
 
             @Override // org.reactivestreams.Subscription
@@ -128,12 +125,12 @@ public final class ParallelFromPublisher<T> extends ParallelFlowable<T> {
                 if (SubscriptionHelper.validate(j)) {
                     AtomicLongArray atomicLongArray = ParallelDispatcher.this.requests;
                     do {
-                        j2 = atomicLongArray.get(this.f3903j);
-                        if (j2 == Long.MAX_VALUE) {
+                        j2 = atomicLongArray.get(this.j);
+                        if (j2 == LongCompanionObject.MAX_VALUE) {
                             return;
                         }
-                    } while (!atomicLongArray.compareAndSet(this.f3903j, j2, BackpressureHelper.addCap(j2, j)));
-                    if (ParallelDispatcher.this.subscriberCount.get() == this.f3904m) {
+                    } while (!atomicLongArray.compareAndSet(this.j, j2, BackpressureHelper.addCap(j2, j)));
+                    if (ParallelDispatcher.this.subscriberCount.get() == this.m) {
                         ParallelDispatcher.this.drain();
                     }
                 }
@@ -141,9 +138,9 @@ public final class ParallelFromPublisher<T> extends ParallelFlowable<T> {
 
             @Override // org.reactivestreams.Subscription
             public void cancel() {
-                if (ParallelDispatcher.this.requests.compareAndSet(this.f3903j + this.f3904m, 0L, 1L)) {
+                if (ParallelDispatcher.this.requests.compareAndSet(this.j + this.m, 0L, 1L)) {
                     ParallelDispatcher parallelDispatcher = ParallelDispatcher.this;
-                    int i = this.f3904m;
+                    int i = this.m;
                     parallelDispatcher.cancel(i + i);
                 }
             }

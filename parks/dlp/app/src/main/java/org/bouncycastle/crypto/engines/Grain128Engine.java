@@ -1,7 +1,5 @@
 package org.bouncycastle.crypto.engines;
 
-import androidx.core.view.MotionEventCompat;
-import com.google.common.base.Ascii;
 import org.bouncycastle.crypto.CipherParameters;
 import org.bouncycastle.crypto.DataLengthException;
 import org.bouncycastle.crypto.OutputLengthException;
@@ -9,7 +7,7 @@ import org.bouncycastle.crypto.StreamCipher;
 import org.bouncycastle.crypto.params.KeyParameter;
 import org.bouncycastle.crypto.params.ParametersWithIV;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class Grain128Engine implements StreamCipher {
     private int index = 4;
     private boolean initialised = false;
@@ -129,10 +127,10 @@ public class Grain128Engine implements StreamCipher {
             int i3 = i2 + 3;
             int i4 = i2 + 2;
             int i5 = i2 + 1;
-            iArr[i] = (bArr3[i2] & 255) | (bArr3[i3] << Ascii.CAN) | ((bArr3[i4] << Ascii.DLE) & 16711680) | ((bArr3[i5] << 8) & MotionEventCompat.ACTION_POINTER_INDEX_MASK);
+            iArr[i] = (bArr3[i2] & 255) | (bArr3[i3] << 24) | ((bArr3[i4] << 16) & 16711680) | ((bArr3[i5] << 8) & 65280);
             int[] iArr2 = this.lfsr;
             byte[] bArr4 = this.workingIV;
-            iArr2[i] = (bArr4[i2] & 255) | (bArr4[i3] << Ascii.CAN) | ((bArr4[i4] << Ascii.DLE) & 16711680) | ((bArr4[i5] << 8) & MotionEventCompat.ACTION_POINTER_INDEX_MASK);
+            iArr2[i] = (bArr4[i2] & 255) | (bArr4[i3] << 24) | ((bArr4[i4] << 16) & 16711680) | ((bArr4[i5] << 8) & 65280);
             i2 += 4;
             i++;
         }

@@ -5,9 +5,8 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import com.facebook.common.logging.FLog;
 import com.facebook.react.bridge.ReactContext;
-import com.facebook.react.common.ReactConstants;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @SuppressLint({"ViewConstructor"})
 class ClipPathView extends GroupView {
     @Override // com.horcrux.svg.GroupView, com.horcrux.svg.RenderableView, com.horcrux.svg.VirtualView
@@ -34,7 +33,7 @@ class ClipPathView extends GroupView {
 
     @Override // com.horcrux.svg.GroupView, com.horcrux.svg.RenderableView, com.horcrux.svg.VirtualView
     void draw(Canvas canvas, Paint paint, float f) {
-        FLog.m1331w(ReactConstants.TAG, "RNSVG: ClipPath can't be drawn, it should be defined as a child component for `Defs` ");
+        FLog.w("ReactNative", "RNSVG: ClipPath can't be drawn, it should be defined as a child component for `Defs` ");
     }
 
     @Override // com.horcrux.svg.GroupView, com.horcrux.svg.VirtualView

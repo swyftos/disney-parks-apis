@@ -1,12 +1,11 @@
 package org.bouncycastle.crypto.digests;
 
-import ch.qos.logback.core.joran.action.ActionConst;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import org.bouncycastle.crypto.Digest;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class NullDigest implements Digest {
     private OpenByteArrayOutputStream bOut = new OpenByteArrayOutputStream();
 
@@ -35,7 +34,7 @@ public class NullDigest implements Digest {
 
     @Override // org.bouncycastle.crypto.Digest
     public String getAlgorithmName() {
-        return ActionConst.NULL;
+        return "NULL";
     }
 
     @Override // org.bouncycastle.crypto.Digest

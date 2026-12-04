@@ -6,7 +6,7 @@ import androidx.camera.video.AudioStats;
 import androidx.camera.video.internal.compat.quirk.DeviceQuirks;
 import androidx.camera.video.internal.compat.quirk.NegativeLatLongSavesIncorrectlyQuirk;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class CorrectNegativeLatLongForMediaMuxer {
     private static double adjustInternal(double d) {
         return d >= AudioStats.AUDIO_AMPLITUDE_NONE ? d : ((d * 10000.0d) - 1.0d) / 10000.0d;

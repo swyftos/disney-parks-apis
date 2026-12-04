@@ -1,9 +1,8 @@
 package com.horcrux.svg;
 
 import android.graphics.Bitmap;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class CustomFilter {
     public static Bitmap apply(Bitmap bitmap, Bitmap bitmap2, CustomFilterFunction customFilterFunction) {
         int width = bitmap.getWidth();
@@ -12,8 +11,8 @@ public class CustomFilter {
         int[] iArr = new int[i];
         int[] iArr2 = new int[i];
         int[] iArr3 = new int[i];
-        float[] fArr = {BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED};
-        float[] fArr2 = {BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED};
+        float[] fArr = {0.0f, 0.0f, 0.0f, 0.0f};
+        float[] fArr2 = {0.0f, 0.0f, 0.0f, 0.0f};
         try {
             bitmap.getPixels(iArr, 0, width, 0, 0, width, height);
             bitmap2.getPixels(iArr2, 0, width, 0, 0, width, height);

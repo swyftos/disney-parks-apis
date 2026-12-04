@@ -6,7 +6,7 @@ import com.airbnb.lottie.animation.keyframe.SplitDimensionPathKeyframeAnimation;
 import com.airbnb.lottie.value.Keyframe;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class AnimatableSplitDimensionPathValue implements AnimatableValue<PointF, PointF> {
     private final AnimatableFloatValue animatableXDimension;
     private final AnimatableFloatValue animatableYDimension;

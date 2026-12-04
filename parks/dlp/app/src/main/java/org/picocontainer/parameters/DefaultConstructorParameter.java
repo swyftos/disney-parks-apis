@@ -9,7 +9,7 @@ import org.picocontainer.Parameter;
 import org.picocontainer.PicoContainer;
 import org.picocontainer.PicoVisitor;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class DefaultConstructorParameter extends AbstractParameter implements Parameter, Serializable {
     public static final DefaultConstructorParameter INSTANCE = new DefaultConstructorParameter();
 

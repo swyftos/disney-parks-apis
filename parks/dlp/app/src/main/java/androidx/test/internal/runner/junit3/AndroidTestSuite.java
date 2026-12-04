@@ -15,7 +15,7 @@ import junit.framework.TestResult;
 import junit.framework.TestSuite;
 import org.junit.Ignore;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @Ignore
 class AndroidTestSuite extends DelegatingFilterableTestSuite {
     private final AndroidRunnerParams androidRunnerParams;
@@ -29,7 +29,7 @@ class AndroidTestSuite extends DelegatingFilterableTestSuite {
         this.androidRunnerParams = androidRunnerParams;
     }
 
-    @Override // androidx.test.internal.runner.junit3.DelegatingTestSuite, junit.framework.TestSuite, junit.framework.Test
+    @Override // androidx.test.internal.runner.junit3.DelegatingTestSuite
     public void run(TestResult testResult) {
         AndroidTestResult androidTestResult = new AndroidTestResult(this.androidRunnerParams.getBundle(), this.androidRunnerParams.getInstrumentation(), testResult);
         long perTestTimeout = this.androidRunnerParams.getPerTestTimeout();
@@ -78,11 +78,11 @@ class AndroidTestSuite extends DelegatingFilterableTestSuite {
             try {
                 try {
                     futureSubmit.get(0L, timeUnit);
-                } catch (ExecutionException e) {
-                    Log.e("AndroidTestSuite", "Exception from the execution thread", e.getCause());
+                } catch (TimeoutException e) {
+                    Log.e("AndroidTestSuite", "Exception from the execution thread", e);
                 }
-            } catch (TimeoutException e2) {
-                Log.e("AndroidTestSuite", "Exception from the execution thread", e2);
+            } catch (ExecutionException e2) {
+                Log.e("AndroidTestSuite", "Exception from the execution thread", e2.getCause());
             }
             terminateAllRunnerExecution(new IllegalStateException(String.format("Test timed out after %d milliseconds but execution thread failed to terminate\nDumping instr and main threads:\n%s", Long.valueOf(j), getStackTraces())));
         } catch (InterruptedException e3) {

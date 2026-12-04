@@ -2,7 +2,7 @@ package com.google.android.material.transition;
 
 import android.graphics.RectF;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 interface FitModeEvaluator {
     void applyMask(RectF rectF, float f, FitModeResult fitModeResult);
 

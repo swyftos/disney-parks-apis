@@ -7,131 +7,96 @@ import java.util.HashMap;
 import java.util.TreeMap;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class ProcMapInfo {
-
-    /* JADX INFO: renamed from: b */
-    private static final Pattern f446b = Pattern.compile("\\p{Space}+");
-
-    /* JADX INFO: renamed from: c */
-    private static final Pattern f447c = Pattern.compile("\\-");
-
-    /* JADX INFO: renamed from: d */
-    private static final Pattern f448d = Pattern.compile(":");
-
-    /* JADX INFO: renamed from: a */
-    public final TreeMap<BigInteger, C2048a> f449a = new TreeMap<>();
-
-    /* JADX INFO: renamed from: e */
-    private final HashMap<String, FileInfo> f450e = new HashMap<>();
+    private static final Pattern b = Pattern.compile("\\p{Space}+");
+    private static final Pattern c = Pattern.compile("\\-");
+    private static final Pattern d = Pattern.compile(":");
+    public final TreeMap<BigInteger, a> a = new TreeMap<>();
+    private final HashMap<String, FileInfo> e = new HashMap<>();
 
     public static class FileInfo {
-
-        /* JADX INFO: renamed from: a */
-        public final BigInteger f451a;
-
-        /* JADX INFO: renamed from: b */
-        public String f452b;
-
-        /* JADX INFO: renamed from: c */
-        public boolean f453c;
-
-        /* JADX INFO: renamed from: d */
-        public Boolean f454d;
-
-        /* JADX INFO: renamed from: e */
-        private int f455e;
-
-        /* JADX INFO: renamed from: f */
-        private int f456f;
+        public final BigInteger a;
+        public String b;
+        public boolean c;
+        public Boolean d;
+        private int e;
+        private int f;
 
         private native boolean verifyFileStats(String str, int i, int i2, long j);
 
         FileInfo(int i, int i2, BigInteger bigInteger) {
-            this.f455e = i;
-            this.f456f = i2;
-            this.f451a = bigInteger;
+            this.e = i;
+            this.f = i2;
+            this.a = bigInteger;
         }
 
-        /* JADX INFO: renamed from: a */
-        static String m498a(int i, int i2, BigInteger bigInteger) {
+        static String a(int i, int i2, BigInteger bigInteger) {
             if (BigInteger.ZERO.equals(bigInteger)) {
                 return null;
             }
             return Integer.toHexString(i) + ":" + Integer.toHexString(i2) + ":" + bigInteger.toString(10);
         }
 
-        /* JADX INFO: renamed from: a */
-        public final boolean m499a(String str) {
+        public final boolean a(String str) {
             try {
-                return verifyFileStats(str, this.f455e, this.f456f, this.f451a.longValue());
+                return verifyFileStats(str, this.e, this.f, this.a.longValue());
             } catch (UnsatisfiedLinkError unused) {
                 return true;
             }
         }
     }
 
-    /* JADX INFO: renamed from: com.appdynamics.eumagent.runtime.crashes.ProcMapInfo$a */
-    public class C2048a {
+    public class a {
+        public final BigInteger a;
+        public final BigInteger b;
+        public final FileInfo c;
+        public final long d;
+        private String e;
 
-        /* JADX INFO: renamed from: a */
-        public final BigInteger f457a;
-
-        /* JADX INFO: renamed from: b */
-        public final BigInteger f458b;
-
-        /* JADX INFO: renamed from: c */
-        public final FileInfo f459c;
-
-        /* JADX INFO: renamed from: d */
-        public final long f460d;
-
-        /* JADX INFO: renamed from: e */
-        private String f461e;
-
-        public C2048a(ProcMapInfo procMapInfo, String str) {
-            String[] strArrSplit = ProcMapInfo.f446b.split(str, 6);
+        public a(ProcMapInfo procMapInfo, String str) {
+            String[] strArrSplit = ProcMapInfo.b.split(str, 6);
             if (strArrSplit.length >= 5) {
-                String[] strArrSplit2 = ProcMapInfo.f447c.split(strArrSplit[0], 2);
+                String[] strArrSplit2 = ProcMapInfo.c.split(strArrSplit[0], 2);
                 if (strArrSplit2.length != 2) {
                     throw new IllegalArgumentException("bad address field: " + strArrSplit[0]);
                 }
-                this.f457a = new BigInteger(strArrSplit2[0], 16);
-                this.f458b = new BigInteger(strArrSplit2[1], 16);
+                this.a = new BigInteger(strArrSplit2[0], 16);
+                this.b = new BigInteger(strArrSplit2[1], 16);
                 String str2 = strArrSplit[1];
-                this.f461e = str2;
+                this.e = str2;
                 if (str2.length() != 4) {
-                    throw new IllegalArgumentException("bad permissions: " + this.f461e);
+                    throw new IllegalArgumentException("bad permissions: " + this.e);
                 }
-                this.f460d = Long.valueOf(strArrSplit[2], 16).longValue();
-                String[] strArrSplit3 = ProcMapInfo.f448d.split(strArrSplit[3], 2);
+                this.d = Long.valueOf(strArrSplit[2], 16).longValue();
+                String[] strArrSplit3 = ProcMapInfo.d.split(strArrSplit[3], 2);
                 if (strArrSplit3.length != 2) {
                     throw new IllegalArgumentException("bad dev field: " + strArrSplit[3]);
                 }
                 int iIntValue = Integer.valueOf(strArrSplit3[0], 16).intValue();
                 int iIntValue2 = Integer.valueOf(strArrSplit3[1], 16).intValue();
                 BigInteger bigInteger = new BigInteger(strArrSplit[4], 10);
-                String strM498a = FileInfo.m498a(iIntValue, iIntValue2, bigInteger);
-                if (strM498a != null) {
-                    FileInfo fileInfo = (FileInfo) procMapInfo.f450e.get(strM498a);
+                String strA = FileInfo.a(iIntValue, iIntValue2, bigInteger);
+                if (strA != null) {
+                    FileInfo fileInfo = (FileInfo) procMapInfo.e.get(strA);
                     if (fileInfo == null) {
                         fileInfo = new FileInfo(iIntValue, iIntValue2, bigInteger);
-                        procMapInfo.f450e.put(strM498a, fileInfo);
+                        procMapInfo.e.put(strA, fileInfo);
                     }
-                    this.f459c = fileInfo;
+                    this.c = fileInfo;
                 } else {
-                    this.f459c = new FileInfo(iIntValue, iIntValue2, bigInteger);
+                    this.c = new FileInfo(iIntValue, iIntValue2, bigInteger);
                 }
                 if (strArrSplit.length > 5) {
-                    FileInfo fileInfo2 = this.f459c;
+                    FileInfo fileInfo2 = this.c;
                     String strTrim = strArrSplit[5].trim();
-                    if (fileInfo2.f452b == null) {
+                    if (fileInfo2.b == null) {
                         int iLastIndexOf = strTrim.lastIndexOf(32);
                         if (iLastIndexOf != -1 && "(deleted)".equals(strTrim.substring(iLastIndexOf + 1))) {
                             strTrim = strTrim.substring(0, iLastIndexOf);
-                            fileInfo2.f453c = true;
+                            fileInfo2.c = true;
                         }
-                        fileInfo2.f452b = strTrim;
+                        fileInfo2.b = strTrim;
                         return;
                     }
                     return;
@@ -142,8 +107,7 @@ public final class ProcMapInfo {
         }
     }
 
-    /* JADX INFO: renamed from: a */
-    public static String m493a(byte[] bArr, int i) {
+    public static String a(byte[] bArr, int i) {
         int i2 = i;
         while (i2 < bArr.length && bArr[i2] != 10) {
             i2++;

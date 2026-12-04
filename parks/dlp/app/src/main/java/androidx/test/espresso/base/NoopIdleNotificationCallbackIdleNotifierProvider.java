@@ -2,7 +2,7 @@ package androidx.test.espresso.base;
 
 import javax.inject.Provider;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final class NoopIdleNotificationCallbackIdleNotifierProvider implements Provider<IdleNotifier<IdlingResourceRegistry.IdleNotificationCallback>> {
 
     private static class NoopIdleNotificationCallbackIdleNotifier implements IdleNotifier<IdlingResourceRegistry.IdleNotificationCallback> {
@@ -27,9 +27,8 @@ final class NoopIdleNotificationCallbackIdleNotifierProvider implements Provider
     NoopIdleNotificationCallbackIdleNotifierProvider() {
     }
 
-    @Override // javax.inject.Provider
     /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
-    public IdleNotifier<IdlingResourceRegistry.IdleNotificationCallback> get2() {
+    public NoopIdleNotificationCallbackIdleNotifier m54get() {
         return new NoopIdleNotificationCallbackIdleNotifier();
     }
 }

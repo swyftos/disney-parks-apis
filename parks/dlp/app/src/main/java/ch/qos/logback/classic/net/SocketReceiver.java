@@ -19,7 +19,7 @@ import java.util.concurrent.Future;
 import java.util.concurrent.RejectedExecutionException;
 import javax.net.SocketFactory;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class SocketReceiver extends ReceiverBase implements Runnable, SocketConnector.ExceptionHandler {
     private int acceptConnectionTimeout = 5000;
     private InetAddress address;
@@ -57,9 +57,9 @@ public class SocketReceiver extends ReceiverBase implements Runnable, SocketConn
                     addInfo(this.receiverId + "connection established");
                     while (true) {
                         ILoggingEvent iLoggingEvent = (ILoggingEvent) hardenedLoggingEventInputStream.readObject();
-                        Logger logger = loggerContext.getLogger(iLoggingEvent.getLoggerName());
-                        if (logger.isEnabledFor(iLoggingEvent.getLevel())) {
-                            logger.callAppenders(iLoggingEvent);
+                        Logger loggerM96getLogger = loggerContext.m96getLogger(iLoggingEvent.getLoggerName());
+                        if (loggerM96getLogger.isEnabledFor(iLoggingEvent.getLevel())) {
+                            loggerM96getLogger.callAppenders(iLoggingEvent);
                         }
                     }
                 } catch (EOFException unused) {
@@ -92,14 +92,6 @@ public class SocketReceiver extends ReceiverBase implements Runnable, SocketConn
                     sb.append("connection closed");
                     addInfo(sb.toString());
                 }
-            } catch (EOFException unused2) {
-                hardenedLoggingEventInputStream = null;
-            } catch (IOException e3) {
-                e = e3;
-                hardenedLoggingEventInputStream = null;
-            } catch (ClassNotFoundException e4) {
-                e = e4;
-                hardenedLoggingEventInputStream = null;
             } catch (Throwable th) {
                 th = th;
                 CloseUtil.closeQuietly((Closeable) null);
@@ -108,6 +100,14 @@ public class SocketReceiver extends ReceiverBase implements Runnable, SocketConn
                 addInfo(this.receiverId + "connection closed");
                 throw th;
             }
+        } catch (EOFException unused2) {
+            hardenedLoggingEventInputStream = null;
+        } catch (IOException e3) {
+            e = e3;
+            hardenedLoggingEventInputStream = null;
+        } catch (ClassNotFoundException e4) {
+            e = e4;
+            hardenedLoggingEventInputStream = null;
         } catch (Throwable th2) {
             th = th2;
             CloseUtil.closeQuietly((Closeable) null);

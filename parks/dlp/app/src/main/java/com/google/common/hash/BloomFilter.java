@@ -1,6 +1,5 @@
 package com.google.common.hash;
 
-import androidx.camera.video.AudioStats;
 import com.google.common.annotations.Beta;
 import com.google.common.base.Objects;
 import com.google.common.base.Preconditions;
@@ -21,7 +20,7 @@ import java.io.Serializable;
 import java.math.RoundingMode;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @Beta
 public final class BloomFilter<T> implements Predicate<T>, Serializable {
     private static final long serialVersionUID = 912559;
@@ -123,7 +122,7 @@ public final class BloomFilter<T> implements Predicate<T>, Serializable {
     static BloomFilter create(Funnel funnel, long j, double d, Strategy strategy) {
         Preconditions.checkNotNull(funnel);
         Preconditions.checkArgument(j >= 0, "Expected insertions (%s) must be >= 0", j);
-        Preconditions.checkArgument(d > AudioStats.AUDIO_AMPLITUDE_NONE, "False positive probability (%s) must be > 0.0", Double.valueOf(d));
+        Preconditions.checkArgument(d > 0.0d, "False positive probability (%s) must be > 0.0", Double.valueOf(d));
         Preconditions.checkArgument(d < 1.0d, "False positive probability (%s) must be < 1.0", Double.valueOf(d));
         Preconditions.checkNotNull(strategy);
         if (j == 0) {
@@ -150,7 +149,7 @@ public final class BloomFilter<T> implements Predicate<T>, Serializable {
     }
 
     static long optimalNumOfBits(long j, double d) {
-        if (d == AudioStats.AUDIO_AMPLITUDE_NONE) {
+        if (d == 0.0d) {
             d = Double.MIN_VALUE;
         }
         return (long) (((-j) * Math.log(d)) / (Math.log(2.0d) * Math.log(2.0d)));
@@ -226,13 +225,13 @@ public final class BloomFilter<T> implements Predicate<T>, Serializable {
                     i3 = b;
                     i = -1;
                 }
-            } catch (Exception e3) {
-                e = e3;
-                i = -1;
-                i2 = -1;
+            } catch (IOException e3) {
+                throw e3;
             }
-        } catch (IOException e4) {
-            throw e4;
+        } catch (Exception e4) {
+            e = e4;
+            i = -1;
+            i2 = -1;
         }
     }
 }

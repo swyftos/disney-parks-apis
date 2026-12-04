@@ -9,7 +9,7 @@ import ch.qos.logback.core.joran.spi.InterpretationContext;
 import ch.qos.logback.core.util.OptionHelper;
 import org.xml.sax.Attributes;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class LoggerAction extends Action {
     public static final String LEVEL_ATTRIBUTE = "level";
     boolean inError = false;
@@ -26,7 +26,7 @@ public class LoggerAction extends Action {
             addError("No 'name' attribute in element " + str + ", around " + getLineColStr(interpretationContext));
             return;
         }
-        this.logger = loggerContext.getLogger(strSubst);
+        this.logger = loggerContext.m96getLogger(strSubst);
         String strSubst2 = interpretationContext.subst(attributes.getValue("level"));
         if (!OptionHelper.isEmpty(strSubst2)) {
             if (ActionConst.INHERITED.equalsIgnoreCase(strSubst2) || ActionConst.NULL.equalsIgnoreCase(strSubst2)) {

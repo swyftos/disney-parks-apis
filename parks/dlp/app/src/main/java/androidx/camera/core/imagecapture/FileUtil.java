@@ -6,7 +6,6 @@ import android.net.Uri;
 import androidx.camera.core.ImageCapture;
 import androidx.camera.core.ImageCaptureException;
 import androidx.camera.core.impl.utils.Exif;
-import com.facebook.cache.disk.DefaultDiskStorage;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
@@ -15,7 +14,7 @@ import java.io.OutputStream;
 import java.util.Objects;
 import java.util.UUID;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class FileUtil {
     static File createTempFile(ImageCapture.OutputFileOptions outputFileOptions) {
         try {
@@ -23,7 +22,7 @@ public final class FileUtil {
             if (file != null) {
                 return new File(file.getParent(), "CameraX" + UUID.randomUUID().toString() + getFileExtensionWithDot(file));
             }
-            return File.createTempFile("CameraX", DefaultDiskStorage.FileType.TEMP);
+            return File.createTempFile("CameraX", ".tmp");
         } catch (IOException e) {
             throw new ImageCaptureException(1, "Failed to create temp file.", e);
         }
@@ -109,24 +108,24 @@ public final class FileUtil {
                         copyTempFileToUri(file, uriInsert, contentResolver);
                         updateUriPendingStatus(uriInsert, contentResolver, 0);
                         return uriInsert;
-                    } catch (IOException | SecurityException e) {
-                        e = e;
+                    } catch (Throwable th) {
+                        th = th;
                         uri = uriInsert;
-                        throw new ImageCaptureException(1, "Failed to write to MediaStore URI: " + uri, e);
+                        if (uri != null) {
+                            updateUriPendingStatus(uri, contentResolver, 0);
+                        }
+                        throw th;
                     }
-                } catch (Throwable th) {
-                    th = th;
+                } catch (IOException | SecurityException e) {
+                    e = e;
                     uri = uriInsert;
-                    if (uri != null) {
-                        updateUriPendingStatus(uri, contentResolver, 0);
-                    }
-                    throw th;
+                    throw new ImageCaptureException(1, "Failed to write to MediaStore URI: " + uri, e);
                 }
-            } catch (IOException | SecurityException e2) {
-                e = e2;
+            } catch (Throwable th2) {
+                th = th2;
             }
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (IOException | SecurityException e2) {
+            e = e2;
         }
     }
 

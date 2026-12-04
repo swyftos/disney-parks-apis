@@ -6,9 +6,8 @@ import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.util.HashMap;
 import java.util.Map;
 import javax.annotation.CheckForNull;
-import kotlin.jvm.internal.CharCompanionObject;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible
 public final class Escapers {
     private static final Escaper NULL_ESCAPER = new CharEscaper() { // from class: com.google.common.escape.Escapers.1
@@ -40,7 +39,7 @@ public final class Escapers {
         private Builder() {
             this.replacementMap = new HashMap();
             this.safeMin = (char) 0;
-            this.safeMax = CharCompanionObject.MAX_VALUE;
+            this.safeMax = (char) 65535;
             this.unsafeReplacement = null;
         }
 

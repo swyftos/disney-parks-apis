@@ -10,7 +10,7 @@ import com.airbnb.lottie.LottieComposition;
 import com.airbnb.lottie.LottieCompositionFactory;
 import com.airbnb.lottie.LottieResult;
 import com.airbnb.lottie.utils.Logger;
-import com.amazonaws.services.p017s3.util.Mimetypes;
+import com.amazonaws.services.s3.util.Mimetypes;
 import java.io.Closeable;
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -18,7 +18,7 @@ import java.io.InputStream;
 import java.util.zip.GZIPInputStream;
 import java.util.zip.ZipInputStream;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY})
 public class NetworkFetcher {
     private final LottieNetworkFetcher fetcher;
@@ -49,7 +49,7 @@ public class NetworkFetcher {
         }
         FileExtension fileExtension = (FileExtension) pairFetch.first;
         InputStream inputStream = (InputStream) pairFetch.second;
-        int i = C18291.$SwitchMap$com$airbnb$lottie$network$FileExtension[fileExtension.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$airbnb$lottie$network$FileExtension[fileExtension.ordinal()];
         if (i == 1) {
             lottieResultFromZipStreamSync = LottieCompositionFactory.fromZipStreamSync(context, new ZipInputStream(inputStream), str2);
         } else if (i == 2) {
@@ -67,8 +67,8 @@ public class NetworkFetcher {
         return null;
     }
 
-    /* JADX INFO: renamed from: com.airbnb.lottie.network.NetworkFetcher$1 */
-    static /* synthetic */ class C18291 {
+    /* JADX INFO: renamed from: com.airbnb.lottie.network.NetworkFetcher$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$airbnb$lottie$network$FileExtension;
 
         static {

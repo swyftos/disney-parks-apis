@@ -17,12 +17,12 @@ import com.facebook.drawee.drawable.MatrixDrawable;
 import com.facebook.drawee.drawable.ScaleTypeDrawable;
 import com.facebook.drawee.drawable.ScalingUtils;
 import com.facebook.drawee.interfaces.SettableDraweeHierarchy;
-import com.facebook.fresco.p027ui.common.OnFadeListener;
+import com.facebook.fresco.ui.common.OnFadeListener;
 import com.facebook.imagepipeline.systrace.FrescoSystrace;
 import java.util.Iterator;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class GenericDraweeHierarchy implements SettableDraweeHierarchy {
     private final ForwardingDrawable mActualImageWrapper;
     private final Drawable mEmptyActualImageDrawable;

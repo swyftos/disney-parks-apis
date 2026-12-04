@@ -3,10 +3,9 @@ package com.airbnb.lottie.animation.keyframe;
 import androidx.annotation.Nullable;
 import com.airbnb.lottie.value.Keyframe;
 import com.airbnb.lottie.value.LottieValueCallback;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.Collections;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ValueCallbackKeyframeAnimation<K, A> extends BaseKeyframeAnimation<K, A> {
     private final Object valueCallbackValue;
 
@@ -19,10 +18,10 @@ public class ValueCallbackKeyframeAnimation<K, A> extends BaseKeyframeAnimation<
         this(lottieValueCallback, null);
     }
 
-    public ValueCallbackKeyframeAnimation(LottieValueCallback<A> lottieValueCallback, @Nullable A a2) {
+    public ValueCallbackKeyframeAnimation(LottieValueCallback<A> lottieValueCallback, @Nullable A a) {
         super(Collections.emptyList());
         setValueCallback(lottieValueCallback);
-        this.valueCallbackValue = a2;
+        this.valueCallbackValue = a;
     }
 
     @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation
@@ -51,7 +50,7 @@ public class ValueCallbackKeyframeAnimation<K, A> extends BaseKeyframeAnimation<
     public A getValue() {
         LottieValueCallback<A> lottieValueCallback = this.valueCallback;
         Object obj = this.valueCallbackValue;
-        return (A) lottieValueCallback.getValueInternal(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, (A) obj, (A) obj, getProgress(), getProgress(), getProgress());
+        return (A) lottieValueCallback.getValueInternal(0.0f, 0.0f, (A) obj, (A) obj, getProgress(), getProgress(), getProgress());
     }
 
     @Override // com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation

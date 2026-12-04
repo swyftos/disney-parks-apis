@@ -2,7 +2,7 @@ package com.google.android.datatransport.runtime.dagger.internal;
 
 import com.google.android.datatransport.runtime.dagger.Lazy;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class InstanceFactory<T> implements Factory<T>, Lazy<T> {
     private static final InstanceFactory NULL_INSTANCE_FACTORY = new InstanceFactory(null);
     private final Object instance;
@@ -26,7 +26,7 @@ public final class InstanceFactory<T> implements Factory<T>, Lazy<T> {
         this.instance = obj;
     }
 
-    @Override // javax.inject.Provider
+    @Override // com.google.android.datatransport.runtime.dagger.Lazy
     public T get() {
         return (T) this.instance;
     }

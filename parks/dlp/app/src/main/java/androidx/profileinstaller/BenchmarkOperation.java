@@ -1,19 +1,12 @@
 package androidx.profileinstaller;
 
 import android.content.Context;
-import android.os.Build;
 import java.io.File;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 abstract class BenchmarkOperation {
     static void dropShaderCache(Context context, ProfileInstallReceiver.ResultDiagnostics resultDiagnostics) {
-        File codeCacheDir;
-        if (Build.VERSION.SDK_INT >= 34) {
-            codeCacheDir = Api24ContextHelper.createDeviceProtectedStorageContext(context).getCacheDir();
-        } else {
-            codeCacheDir = Api21ContextHelper.getCodeCacheDir(Api24ContextHelper.createDeviceProtectedStorageContext(context));
-        }
-        if (deleteFilesRecursively(codeCacheDir)) {
+        if (deleteFilesRecursively(Api24ContextHelper.getDeviceProtectedCodeCacheDir(context))) {
             resultDiagnostics.onResultReceived(14, null);
         } else {
             resultDiagnostics.onResultReceived(15, null);
@@ -36,15 +29,9 @@ abstract class BenchmarkOperation {
         return true;
     }
 
-    private static class Api21ContextHelper {
-        static File getCodeCacheDir(Context context) {
-            return context.getCodeCacheDir();
-        }
-    }
-
     private static class Api24ContextHelper {
-        static Context createDeviceProtectedStorageContext(Context context) {
-            return context.createDeviceProtectedStorageContext();
+        static File getDeviceProtectedCodeCacheDir(Context context) {
+            return context.createDeviceProtectedStorageContext().getCodeCacheDir();
         }
     }
 }

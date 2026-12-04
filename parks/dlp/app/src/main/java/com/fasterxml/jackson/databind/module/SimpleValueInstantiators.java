@@ -8,7 +8,7 @@ import com.fasterxml.jackson.databind.type.ClassKey;
 import java.io.Serializable;
 import java.util.HashMap;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class SimpleValueInstantiators extends ValueInstantiators.Base implements Serializable {
     private static final long serialVersionUID = -8929386427526115130L;
     protected HashMap<ClassKey, ValueInstantiator> _classMappings = new HashMap<>();

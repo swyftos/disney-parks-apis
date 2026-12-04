@@ -5,10 +5,10 @@ import android.view.View;
 import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.lifecycle.Lifecycle;
+import androidx.savedstate.Lifecycle;
 import androidx.viewpager.widget.PagerAdapter;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @Deprecated
 public abstract class FragmentPagerAdapter extends PagerAdapter {
     public static final int BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT = 1;
@@ -28,11 +28,9 @@ public abstract class FragmentPagerAdapter extends PagerAdapter {
         return i;
     }
 
-    @Override // androidx.viewpager.widget.PagerAdapter
     public void restoreState(@Nullable Parcelable parcelable, @Nullable ClassLoader classLoader) {
     }
 
-    @Override // androidx.viewpager.widget.PagerAdapter
     @Nullable
     public Parcelable saveState() {
         return null;
@@ -50,7 +48,6 @@ public abstract class FragmentPagerAdapter extends PagerAdapter {
         this.mBehavior = i;
     }
 
-    @Override // androidx.viewpager.widget.PagerAdapter
     public void startUpdate(@NonNull ViewGroup viewGroup) {
         if (viewGroup.getId() != -1) {
             return;
@@ -58,7 +55,6 @@ public abstract class FragmentPagerAdapter extends PagerAdapter {
         throw new IllegalStateException("ViewPager with adapter " + this + " requires a view id");
     }
 
-    @Override // androidx.viewpager.widget.PagerAdapter
     @NonNull
     public Object instantiateItem(@NonNull ViewGroup viewGroup, int i) {
         if (this.mCurTransaction == null) {
@@ -83,7 +79,6 @@ public abstract class FragmentPagerAdapter extends PagerAdapter {
         return fragmentFindFragmentByTag;
     }
 
-    @Override // androidx.viewpager.widget.PagerAdapter
     public void destroyItem(@NonNull ViewGroup viewGroup, int i, @NonNull Object obj) {
         Fragment fragment = (Fragment) obj;
         if (this.mCurTransaction == null) {
@@ -95,7 +90,6 @@ public abstract class FragmentPagerAdapter extends PagerAdapter {
         }
     }
 
-    @Override // androidx.viewpager.widget.PagerAdapter
     public void setPrimaryItem(@NonNull ViewGroup viewGroup, int i, @NonNull Object obj) {
         Fragment fragment = (Fragment) obj;
         Fragment fragment2 = this.mCurrentPrimaryItem;
@@ -124,7 +118,6 @@ public abstract class FragmentPagerAdapter extends PagerAdapter {
         }
     }
 
-    @Override // androidx.viewpager.widget.PagerAdapter
     public void finishUpdate(@NonNull ViewGroup viewGroup) {
         FragmentTransaction fragmentTransaction = this.mCurTransaction;
         if (fragmentTransaction != null) {
@@ -142,7 +135,6 @@ public abstract class FragmentPagerAdapter extends PagerAdapter {
         }
     }
 
-    @Override // androidx.viewpager.widget.PagerAdapter
     public boolean isViewFromObject(@NonNull View view, @NonNull Object obj) {
         return ((Fragment) obj).getView() == view;
     }

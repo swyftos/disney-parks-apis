@@ -1,21 +1,25 @@
 package org.apache.commons.lang3.function;
 
-import androidx.camera.video.AudioStats;
 import java.lang.Throwable;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface FailableDoubleUnaryOperator<E extends Throwable> {
     public static final FailableDoubleUnaryOperator NOP = new FailableDoubleUnaryOperator() { // from class: org.apache.commons.lang3.function.FailableDoubleUnaryOperator$$ExternalSyntheticLambda1
         @Override // org.apache.commons.lang3.function.FailableDoubleUnaryOperator
         public final double applyAsDouble(double d) {
-            return AudioStats.AUDIO_AMPLITUDE_NONE;
+            return FailableDoubleUnaryOperator.lambda$static$0(d);
         }
     };
 
     /* JADX INFO: Access modifiers changed from: private */
     static /* synthetic */ double lambda$identity$0(double d) {
         return d;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    static /* synthetic */ double lambda$static$0(double d) {
+        return 0.0d;
     }
 
     double applyAsDouble(double d) throws Throwable;

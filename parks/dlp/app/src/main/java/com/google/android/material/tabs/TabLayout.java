@@ -45,7 +45,6 @@ import androidx.appcompat.content.res.AppCompatResources;
 import androidx.appcompat.widget.TooltipCompat;
 import androidx.core.graphics.drawable.DrawableCompat;
 import androidx.core.util.Pools;
-import androidx.core.view.GravityCompat;
 import androidx.core.view.MarginLayoutParamsCompat;
 import androidx.core.view.PointerIconCompat;
 import androidx.core.view.ViewCompat;
@@ -53,7 +52,6 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.widget.TextViewCompat;
 import androidx.viewpager.widget.PagerAdapter;
 import androidx.viewpager.widget.ViewPager;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.R;
 import com.google.android.material.animation.AnimationUtils;
 import com.google.android.material.badge.BadgeDrawable;
@@ -67,14 +65,16 @@ import com.google.android.material.ripple.RippleUtils;
 import com.google.android.material.shape.MaterialShapeDrawable;
 import com.google.android.material.shape.MaterialShapeUtils;
 import com.google.android.material.theme.overlay.MaterialThemeOverlay;
+import com.google.common.primitives.Ints;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
+import com.google.mlkit.common.MlKitException;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @ViewPager.DecorView
 public class TabLayout extends HorizontalScrollView {
     public static final int GRAVITY_CENTER = 1;
@@ -267,7 +267,7 @@ public class TabLayout extends HorizontalScrollView {
             this.tabIconTint = MaterialResources.getColorStateList(context2, typedArrayObtainStyledAttributes, R.styleable.TabLayout_tabIconTint);
             this.tabIconTintMode = ViewUtils.parseTintMode(typedArrayObtainStyledAttributes.getInt(R.styleable.TabLayout_tabIconTintMode, -1), null);
             this.tabRippleColorStateList = MaterialResources.getColorStateList(context2, typedArrayObtainStyledAttributes, R.styleable.TabLayout_tabRippleColor);
-            this.tabIndicatorAnimationDuration = typedArrayObtainStyledAttributes.getInt(R.styleable.TabLayout_tabIndicatorAnimationDuration, 300);
+            this.tabIndicatorAnimationDuration = typedArrayObtainStyledAttributes.getInt(R.styleable.TabLayout_tabIndicatorAnimationDuration, MlKitException.LOW_LIGHT_AUTO_EXPOSURE_COMPUTATION_FAILURE);
             this.tabIndicatorTimeInterpolator = MotionUtils.resolveThemeInterpolator(context2, R.attr.motionEasingEmphasizedInterpolator, AnimationUtils.FAST_OUT_SLOW_IN_INTERPOLATOR);
             this.requestedTabMinWidth = typedArrayObtainStyledAttributes.getDimensionPixelSize(R.styleable.TabLayout_tabMinWidth, -1);
             this.requestedTabMaxWidth = typedArrayObtainStyledAttributes.getDimensionPixelSize(R.styleable.TabLayout_tabMaxWidth, -1);
@@ -445,8 +445,8 @@ public class TabLayout extends HorizontalScrollView {
         Tab tabCreateTabFromPool = createTabFromPool();
         tabCreateTabFromPool.parent = this;
         tabCreateTabFromPool.view = createTabView(tabCreateTabFromPool);
-        if (tabCreateTabFromPool.f3512id != -1) {
-            tabCreateTabFromPool.view.setId(tabCreateTabFromPool.f3512id);
+        if (tabCreateTabFromPool.id != -1) {
+            tabCreateTabFromPool.view.setId(tabCreateTabFromPool.id);
         }
         return tabCreateTabFromPool;
     }
@@ -753,7 +753,7 @@ public class TabLayout extends HorizontalScrollView {
             }
             this.adapterChangeListener.setAutoRefresh(z);
             viewPager.addOnAdapterChangeListener(this.adapterChangeListener);
-            setScrollPosition(viewPager.getCurrentItem(), BitmapDescriptorFactory.HUE_RED, true);
+            setScrollPosition(viewPager.getCurrentItem(), 0.0f, true);
         } else {
             this.viewPager = null;
             setPagerAdapter(null, false);
@@ -918,7 +918,7 @@ public class TabLayout extends HorizontalScrollView {
             layoutParams.weight = 1.0f;
         } else {
             layoutParams.width = -2;
-            layoutParams.weight = BitmapDescriptorFactory.HUE_RED;
+            layoutParams.weight = 0.0f;
         }
     }
 
@@ -953,7 +953,7 @@ public class TabLayout extends HorizontalScrollView {
         int mode = View.MeasureSpec.getMode(i2);
         if (mode != Integer.MIN_VALUE) {
             if (mode == 0) {
-                i2 = View.MeasureSpec.makeMeasureSpec(iRound + getPaddingTop() + getPaddingBottom(), 1073741824);
+                i2 = View.MeasureSpec.makeMeasureSpec(iRound + getPaddingTop() + getPaddingBottom(), Ints.MAX_POWER_OF_TWO);
             }
         } else if (getChildCount() == 1 && View.MeasureSpec.getSize(i2) >= iRound) {
             getChildAt(0).setMinimumHeight(iRound);
@@ -984,7 +984,7 @@ public class TabLayout extends HorizontalScrollView {
             } else if (childAt.getMeasuredWidth() == getMeasuredWidth()) {
                 return;
             }
-            childAt.measure(View.MeasureSpec.makeMeasureSpec(getMeasuredWidth(), 1073741824), ViewGroup.getChildMeasureSpec(i2, getPaddingTop() + getPaddingBottom(), childAt.getLayoutParams().height));
+            childAt.measure(View.MeasureSpec.makeMeasureSpec(getMeasuredWidth(), Ints.MAX_POWER_OF_TWO), ViewGroup.getChildMeasureSpec(i2, getPaddingTop() + getPaddingBottom(), childAt.getLayoutParams().height));
         }
     }
 
@@ -1003,11 +1003,11 @@ public class TabLayout extends HorizontalScrollView {
             return;
         }
         if (getWindowToken() == null || !ViewCompat.isLaidOut(this) || this.slidingTabIndicator.childrenNeedLayout()) {
-            setScrollPosition(i, BitmapDescriptorFactory.HUE_RED, true);
+            setScrollPosition(i, 0.0f, true);
             return;
         }
         int scrollX = getScrollX();
-        int iCalculateScrollXForTab = calculateScrollXForTab(i, BitmapDescriptorFactory.HUE_RED);
+        int iCalculateScrollXForTab = calculateScrollXForTab(i, 0.0f);
         if (scrollX != iCalculateScrollXForTab) {
             ensureScrollAnimator();
             this.scrollAnimator.setIntValues(scrollX, iCalculateScrollXForTab);
@@ -1074,7 +1074,7 @@ public class TabLayout extends HorizontalScrollView {
         int position = tab != null ? tab.getPosition() : -1;
         if (z) {
             if ((tab2 == null || tab2.getPosition() == -1) && position != -1) {
-                setScrollPosition(position, BitmapDescriptorFactory.HUE_RED, true);
+                setScrollPosition(position, 0.0f, true);
             } else {
                 animateToTab(position);
             }
@@ -1148,7 +1148,7 @@ public class TabLayout extends HorizontalScrollView {
         } else if (i != 2) {
             return;
         }
-        this.slidingTabIndicator.setGravity(GravityCompat.START);
+        this.slidingTabIndicator.setGravity(8388611);
     }
 
     void updateTabViews(boolean z) {
@@ -1177,9 +1177,7 @@ public class TabLayout extends HorizontalScrollView {
         public TabView view;
         private int position = -1;
         private int labelVisibilityMode = 1;
-
-        /* JADX INFO: renamed from: id */
-        private int f3512id = -1;
+        private int id = -1;
 
         @Nullable
         public Object getTag() {
@@ -1196,7 +1194,7 @@ public class TabLayout extends HorizontalScrollView {
         @NonNull
         @CanIgnoreReturnValue
         public Tab setId(int i) {
-            this.f3512id = i;
+            this.id = i;
             TabView tabView = this.view;
             if (tabView != null) {
                 tabView.setId(i);
@@ -1205,7 +1203,7 @@ public class TabLayout extends HorizontalScrollView {
         }
 
         public int getId() {
-            return this.f3512id;
+            return this.id;
         }
 
         @Nullable
@@ -1381,7 +1379,7 @@ public class TabLayout extends HorizontalScrollView {
             this.view = null;
             this.tag = null;
             this.icon = null;
-            this.f3512id = -1;
+            this.id = -1;
             this.text = null;
             this.contentDesc = null;
             this.position = -1;
@@ -1977,9 +1975,9 @@ public class TabLayout extends HorizontalScrollView {
                     boolean z2 = false;
                     for (int i4 = 0; i4 < childCount; i4++) {
                         LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) getChildAt(i4).getLayoutParams();
-                        if (layoutParams.width != iMax || layoutParams.weight != BitmapDescriptorFactory.HUE_RED) {
+                        if (layoutParams.width != iMax || layoutParams.weight != 0.0f) {
                             layoutParams.width = iMax;
-                            layoutParams.weight = BitmapDescriptorFactory.HUE_RED;
+                            layoutParams.weight = 0.0f;
                             z2 = true;
                         }
                     }
@@ -2073,7 +2071,7 @@ public class TabLayout extends HorizontalScrollView {
                 this.indicatorAnimator = valueAnimator;
                 valueAnimator.setInterpolator(TabLayout.this.tabIndicatorTimeInterpolator);
                 valueAnimator.setDuration(i2);
-                valueAnimator.setFloatValues(BitmapDescriptorFactory.HUE_RED, 1.0f);
+                valueAnimator.setFloatValues(0.0f, 1.0f);
                 valueAnimator.addUpdateListener(animatorUpdateListener);
                 valueAnimator.start();
                 return;
@@ -2159,7 +2157,6 @@ public class TabLayout extends HorizontalScrollView {
             this.tabLayoutRef = new WeakReference(tabLayout);
         }
 
-        @Override // androidx.viewpager.widget.ViewPager.OnPageChangeListener
         public void onPageScrollStateChanged(int i) {
             this.previousScrollState = this.scrollState;
             this.scrollState = i;
@@ -2169,7 +2166,6 @@ public class TabLayout extends HorizontalScrollView {
             }
         }
 
-        @Override // androidx.viewpager.widget.ViewPager.OnPageChangeListener
         public void onPageScrolled(int i, float f, int i2) {
             TabLayout tabLayout = (TabLayout) this.tabLayoutRef.get();
             if (tabLayout != null) {
@@ -2178,7 +2174,6 @@ public class TabLayout extends HorizontalScrollView {
             }
         }
 
-        @Override // androidx.viewpager.widget.ViewPager.OnPageChangeListener
         public void onPageSelected(int i) {
             TabLayout tabLayout = (TabLayout) this.tabLayoutRef.get();
             if (tabLayout == null || tabLayout.getSelectedTabPosition() == i || i >= tabLayout.getTabCount()) {
@@ -2236,7 +2231,6 @@ public class TabLayout extends HorizontalScrollView {
         AdapterChangeListener() {
         }
 
-        @Override // androidx.viewpager.widget.ViewPager.OnAdapterChangeListener
         public void onAdapterChanged(ViewPager viewPager, PagerAdapter pagerAdapter, PagerAdapter pagerAdapter2) {
             TabLayout tabLayout = TabLayout.this;
             if (tabLayout.viewPager == viewPager) {

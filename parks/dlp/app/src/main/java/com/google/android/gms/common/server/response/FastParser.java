@@ -2,8 +2,7 @@ package com.google.android.gms.common.server.response;
 
 import android.util.Log;
 import androidx.annotation.NonNull;
-import androidx.camera.video.AudioStats;
-import androidx.media3.common.C0740C;
+import com.fasterxml.jackson.core.JsonFactory;
 import com.google.android.gms.common.annotation.KeepForSdk;
 import com.google.android.gms.common.internal.ShowFirstParty;
 import com.google.android.gms.common.server.response.FastJsonResponse;
@@ -20,17 +19,16 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Stack;
-import okio.internal.Buffer;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @ShowFirstParty
 @KeepForSdk
 public class FastParser<T extends FastJsonResponse> {
     private static final char[] zaa = {'u', 'l', 'l'};
     private static final char[] zab = {'r', 'u', 'e'};
-    private static final char[] zac = {'r', 'u', 'e', '\"'};
+    private static final char[] zac = {'r', 'u', 'e', JsonFactory.DEFAULT_QUOTE_CHAR};
     private static final char[] zad = {'a', 'l', 's', 'e'};
-    private static final char[] zae = {'a', 'l', 's', 'e', '\"'};
+    private static final char[] zae = {'a', 'l', 's', 'e', JsonFactory.DEFAULT_QUOTE_CHAR};
     private static final char[] zaf = {'\n'};
     private static final zai zag = new zaa();
     private static final zai zah = new zab();
@@ -114,7 +112,10 @@ public class FastParser<T extends FastJsonResponse> {
     /* JADX INFO: Access modifiers changed from: private */
     public final double zaj(BufferedReader bufferedReader) throws ParseException, IOException {
         int iZam = zam(bufferedReader, this.zaq);
-        return iZam == 0 ? AudioStats.AUDIO_AMPLITUDE_NONE : Double.parseDouble(new String(this.zaq, 0, iZam));
+        if (iZam == 0) {
+            return 0.0d;
+        }
+        return Double.parseDouble(new String(this.zaq, 0, iZam));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -136,7 +137,7 @@ public class FastParser<T extends FastJsonResponse> {
             throw new ParseException("No number to parse");
         }
         char c = cArr[0];
-        int i3 = c == '-' ? Integer.MIN_VALUE : C0740C.RATE_UNSET_INT;
+        int i3 = c == '-' ? Integer.MIN_VALUE : -2147483647;
         int i4 = c == '-' ? 1 : 0;
         if (i4 < iZam) {
             i2 = i4 + 1;
@@ -243,7 +244,7 @@ public class FastParser<T extends FastJsonResponse> {
             throw new ParseException("No number to parse");
         }
         char c = cArr[0];
-        long j2 = c == '-' ? Long.MIN_VALUE : C0740C.TIME_UNSET;
+        long j2 = c == '-' ? Long.MIN_VALUE : -9223372036854775807L;
         int i2 = c == '-' ? 1 : 0;
         if (i2 < iZam) {
             i = i2 + 1;
@@ -262,7 +263,7 @@ public class FastParser<T extends FastJsonResponse> {
             if (iDigit2 < 0) {
                 throw new ParseException("Unexpected non-digit character");
             }
-            if (j < Buffer.OVERFLOW_ZONE) {
+            if (j < -922337203685477580L) {
                 throw new ParseException("Number too large");
             }
             long j3 = j * 10;

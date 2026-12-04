@@ -1,10 +1,6 @@
 package org.picocontainer.paranamer;
 
-import androidx.constraintlayout.core.motion.utils.TypedValues;
-import androidx.exifinterface.media.ExifInterface;
-import com.google.common.base.Ascii;
-import com.microsoft.appcenter.ingestion.models.properties.DoubleTypedProperty;
-import com.microsoft.appcenter.ingestion.models.properties.LongTypedProperty;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonPointer;
 import java.io.IOException;
 import java.io.InputStream;
 import java.lang.reflect.AccessibleObject;
@@ -13,11 +9,9 @@ import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.util.HashMap;
 import java.util.Map;
-import okhttp3.HttpUrl;
-import okio.Utf8;
-import org.bouncycastle.asn1.eac.EACTags;
+import kotlin.UByte;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class BytecodeReadingParanamer implements Paranamer {
     public static final String __PARANAMER_DATA = "lookupParameterNames java.lang.reflect.AccessibleObject methodOrConstructor \nlookupParameterNames java.lang.reflect.AccessibleObject,boolean methodOrCtor,throwExceptionIfMissing \n";
     private static final Map primitives = new HashMap() { // from class: org.picocontainer.paranamer.BytecodeReadingParanamer.1
@@ -25,10 +19,10 @@ public class BytecodeReadingParanamer implements Paranamer {
             put("int", "I");
             put("boolean", "Z");
             put("char", "C");
-            put("short", ExifInterface.LATITUDE_SOUTH);
-            put(TypedValues.Custom.S_FLOAT, "F");
-            put(LongTypedProperty.TYPE, "J");
-            put(DoubleTypedProperty.TYPE, "D");
+            put("short", "S");
+            put("float", "F");
+            put("long", "J");
+            put("double", "D");
         }
     };
 
@@ -90,7 +84,7 @@ public class BytecodeReadingParanamer implements Paranamer {
     }
 
     private InputStream getClassAsStream(ClassLoader classLoader, String str) {
-        String str2 = str.replace('.', '/') + ".class";
+        String str2 = str.replace('.', JsonPointer.SEPARATOR) + ".class";
         InputStream resourceAsStream = classLoader.getResourceAsStream(str2);
         return resourceAsStream == null ? BytecodeReadingParanamer.class.getResourceAsStream(str2) : resourceAsStream;
     }
@@ -115,7 +109,7 @@ public class BytecodeReadingParanamer implements Paranamer {
             Type[] argumentTypes = Type.getArgumentTypes(str2);
             int i2 = 0;
             for (Type type : argumentTypes) {
-                if (type.getClassName().equals(LongTypedProperty.TYPE) || type.getClassName().equals(DoubleTypedProperty.TYPE)) {
+                if (type.getClassName().equals("long") || type.getClassName().equals("double")) {
                     i2++;
                 }
             }
@@ -135,7 +129,7 @@ public class BytecodeReadingParanamer implements Paranamer {
         private String correctTypeName(Type[] typeArr, int i) {
             String className = typeArr[i].getClassName();
             String str = "";
-            while (className.endsWith(HttpUrl.PATH_SEGMENT_ENCODE_SET_URI)) {
+            while (className.endsWith("[]")) {
                 str = str + "[";
                 className = className.substring(0, className.length() - 2);
             }
@@ -204,9 +198,7 @@ public class BytecodeReadingParanamer implements Paranamer {
     }
 
     private static class ClassReader {
-
-        /* JADX INFO: renamed from: b */
-        public final byte[] f4947b;
+        public final byte[] b;
         public final int header;
         private final int[] items;
         private final int maxStringLength;
@@ -217,7 +209,7 @@ public class BytecodeReadingParanamer implements Paranamer {
         }
 
         private ClassReader(byte[] bArr, int i) {
-            this.f4947b = bArr;
+            this.b = bArr;
             int[] iArr = new int[readUnsignedShort(i + 8)];
             this.items = iArr;
             int length = iArr.length;
@@ -399,13 +391,13 @@ public class BytecodeReadingParanamer implements Paranamer {
         }
 
         private int readUnsignedShort(int i) {
-            byte[] bArr = this.f4947b;
-            return (bArr[i + 1] & 255) | ((bArr[i] & 255) << 8);
+            byte[] bArr = this.b;
+            return (bArr[i + 1] & UByte.MAX_VALUE) | ((bArr[i] & UByte.MAX_VALUE) << 8);
         }
 
         private int readInt(int i) {
-            byte[] bArr = this.f4947b;
-            return (bArr[i + 3] & 255) | ((bArr[i] & 255) << 24) | ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8);
+            byte[] bArr = this.b;
+            return (bArr[i + 3] & UByte.MAX_VALUE) | ((bArr[i] & UByte.MAX_VALUE) << 24) | ((bArr[i + 1] & UByte.MAX_VALUE) << 16) | ((bArr[i + 2] & UByte.MAX_VALUE) << 8);
         }
 
         private String readUTF8(int i, char[] cArr) {
@@ -424,7 +416,7 @@ public class BytecodeReadingParanamer implements Paranamer {
         private String readUTF(int i, int i2, char[] cArr) {
             int i3;
             int i4 = i2 + i;
-            byte[] bArr = this.f4947b;
+            byte[] bArr = this.b;
             int i5 = 0;
             char c = 0;
             char c2 = 0;
@@ -432,24 +424,24 @@ public class BytecodeReadingParanamer implements Paranamer {
                 int i6 = i + 1;
                 byte b = bArr[i];
                 if (c == 0) {
-                    int i7 = b & 255;
+                    int i7 = b & UByte.MAX_VALUE;
                     if (i7 < 128) {
                         cArr[i5] = (char) i7;
                         i5++;
                     } else if (i7 >= 224 || i7 <= 191) {
-                        c2 = (char) (b & Ascii.f3531SI);
+                        c2 = (char) (b & 15);
                         c = 2;
                     } else {
-                        i3 = b & Ascii.f3534US;
+                        i3 = b & 31;
                         c2 = (char) i3;
                         c = 1;
                     }
                 } else if (c == 1) {
-                    cArr[i5] = (char) ((b & Utf8.REPLACEMENT_BYTE) | (c2 << 6));
+                    cArr[i5] = (char) ((b & 63) | (c2 << 6));
                     i5++;
                     c = 0;
                 } else if (c == 2) {
-                    i3 = (b & Utf8.REPLACEMENT_BYTE) | (c2 << 6);
+                    i3 = (b & 63) | (c2 << 6);
                     c2 = (char) i3;
                     c = 1;
                 }
@@ -543,7 +535,7 @@ public class BytecodeReadingParanamer implements Paranamer {
             }
             if (c2 != '[') {
                 switch (c2) {
-                    case EACTags.ADDRESS /* 66 */:
+                    case 'B':
                         return BYTE_TYPE;
                     case 'C':
                         return CHAR_TYPE;
@@ -601,19 +593,19 @@ public class BytecodeReadingParanamer implements Paranamer {
                 case 5:
                     return "int";
                 case 6:
-                    return TypedValues.Custom.S_FLOAT;
+                    return "float";
                 case 7:
-                    return LongTypedProperty.TYPE;
+                    return "long";
                 case 8:
-                    return DoubleTypedProperty.TYPE;
+                    return "double";
                 case 9:
                     StringBuffer stringBuffer = new StringBuffer(getElementType().getClassName());
                     for (int dimensions = getDimensions(); dimensions > 0; dimensions--) {
-                        stringBuffer.append(HttpUrl.PATH_SEGMENT_ENCODE_SET_URI);
+                        stringBuffer.append("[]");
                     }
                     return stringBuffer.toString();
                 default:
-                    return new String(this.buf, this.off, this.len).replace('/', '.');
+                    return new String(this.buf, this.off, this.len).replace(JsonPointer.SEPARATOR, '.');
             }
         }
     }

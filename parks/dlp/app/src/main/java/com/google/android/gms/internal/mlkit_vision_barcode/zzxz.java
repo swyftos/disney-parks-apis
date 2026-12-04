@@ -7,7 +7,7 @@ import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "UrlBookmarkParcelCreator")
 public final class zzxz extends AbstractSafeParcelable {
     public static final Parcelable.Creator<zzxz> CREATOR = new zzys();
@@ -15,7 +15,7 @@ public final class zzxz extends AbstractSafeParcelable {
     private final String zzb;
 
     @SafeParcelable.Constructor
-    public zzxz(@Nullable @SafeParcelable.Param(m1452id = 1) String str, @Nullable @SafeParcelable.Param(m1452id = 2) String str2) {
+    public zzxz(@Nullable @SafeParcelable.Param(id = 1) String str, @Nullable @SafeParcelable.Param(id = 2) String str2) {
         this.zza = str;
         this.zzb = str2;
     }

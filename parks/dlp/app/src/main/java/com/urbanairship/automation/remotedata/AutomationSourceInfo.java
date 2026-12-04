@@ -1,18 +1,15 @@
 package com.urbanairship.automation.remotedata;
 
-import androidx.camera.video.AudioStats;
 import ch.qos.logback.core.CoreConstants;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
 import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonExtensionsKt;
 import com.urbanairship.json.JsonList;
 import com.urbanairship.json.JsonMap;
 import com.urbanairship.json.JsonSerializable;
 import com.urbanairship.json.JsonValue;
-import com.urbanairship.json.matchers.ExactValueMatcher;
 import com.urbanairship.remotedata.RemoteDataInfo;
 import kotlin.Metadata;
+import kotlin.Pair;
 import kotlin.TuplesKt;
 import kotlin.UInt;
 import kotlin.ULong;
@@ -24,8 +21,8 @@ import kotlin.reflect.KClass;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u00008\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0010\u000e\n\u0002\b\f\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0080\b\u0018\u0000 \u001c2\u00020\u0001:\u0001\u001cB!\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007¢\u0006\u0002\u0010\bJ\u000b\u0010\u000f\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\t\u0010\u0010\u001a\u00020\u0005HÆ\u0003J\u000b\u0010\u0011\u001a\u0004\u0018\u00010\u0007HÆ\u0003J+\u0010\u0012\u001a\u00020\u00002\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0007HÆ\u0001J\u0013\u0010\u0013\u001a\u00020\u00142\b\u0010\u0015\u001a\u0004\u0018\u00010\u0016HÖ\u0003J\t\u0010\u0017\u001a\u00020\u0018HÖ\u0001J\b\u0010\u0019\u001a\u00020\u001aH\u0016J\t\u0010\u001b\u001a\u00020\u0007HÖ\u0001R\u0013\u0010\u0006\u001a\u0004\u0018\u00010\u0007¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0013\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u001d"}, m1836d2 = {"Lcom/urbanairship/automation/remotedata/AutomationSourceInfo;", "Lcom/urbanairship/json/JsonSerializable;", "remoteDataInfo", "Lcom/urbanairship/remotedata/RemoteDataInfo;", "payloadTimestamp", "", "airshipSDKVersion", "", "(Lcom/urbanairship/remotedata/RemoteDataInfo;JLjava/lang/String;)V", "getAirshipSDKVersion", "()Ljava/lang/String;", "getPayloadTimestamp", "()J", "getRemoteDataInfo", "()Lcom/urbanairship/remotedata/RemoteDataInfo;", "component1", "component2", "component3", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "toString", "Companion", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@Metadata(d1 = {"\u00008\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0010\u000e\n\u0002\b\f\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0080\b\u0018\u0000 \u001c2\u00020\u0001:\u0001\u001cB!\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007¢\u0006\u0002\u0010\bJ\u000b\u0010\u000f\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\t\u0010\u0010\u001a\u00020\u0005HÆ\u0003J\u000b\u0010\u0011\u001a\u0004\u0018\u00010\u0007HÆ\u0003J+\u0010\u0012\u001a\u00020\u00002\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0007HÆ\u0001J\u0013\u0010\u0013\u001a\u00020\u00142\b\u0010\u0015\u001a\u0004\u0018\u00010\u0016HÖ\u0003J\t\u0010\u0017\u001a\u00020\u0018HÖ\u0001J\b\u0010\u0019\u001a\u00020\u001aH\u0016J\t\u0010\u001b\u001a\u00020\u0007HÖ\u0001R\u0013\u0010\u0006\u001a\u0004\u0018\u00010\u0007¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0013\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u001d"}, d2 = {"Lcom/urbanairship/automation/remotedata/AutomationSourceInfo;", "Lcom/urbanairship/json/JsonSerializable;", "remoteDataInfo", "Lcom/urbanairship/remotedata/RemoteDataInfo;", "payloadTimestamp", "", "airshipSDKVersion", "", "(Lcom/urbanairship/remotedata/RemoteDataInfo;JLjava/lang/String;)V", "getAirshipSDKVersion", "()Ljava/lang/String;", "getPayloadTimestamp", "()J", "getRemoteDataInfo", "()Lcom/urbanairship/remotedata/RemoteDataInfo;", "component1", "component2", "component3", "copy", "equals", "", "other", "", "hashCode", "", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "toString", "Companion", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 public final /* data */ class AutomationSourceInfo implements JsonSerializable {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -113,7 +110,7 @@ public final /* data */ class AutomationSourceInfo implements JsonSerializable {
         return this.airshipSDKVersion;
     }
 
-    @Metadata(m1835d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0010\u0010\u0007\u001a\u0004\u0018\u00010\b2\u0006\u0010\t\u001a\u00020\nR\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u000b"}, m1836d2 = {"Lcom/urbanairship/automation/remotedata/AutomationSourceInfo$Companion;", "", "()V", "AIRSHIP_SDK_VERSION", "", "PAYLOAD_TIMESTAMP", "REMOTE_DATA_INFO", "fromJson", "Lcom/urbanairship/automation/remotedata/AutomationSourceInfo;", "value", "Lcom/urbanairship/json/JsonValue;", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0010\u0010\u0007\u001a\u0004\u0018\u00010\b2\u0006\u0010\t\u001a\u00020\nR\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u000b"}, d2 = {"Lcom/urbanairship/automation/remotedata/AutomationSourceInfo$Companion;", "", "()V", "AIRSHIP_SDK_VERSION", "", "PAYLOAD_TIMESTAMP", "REMOTE_DATA_INFO", "fromJson", "Lcom/urbanairship/automation/remotedata/AutomationSourceInfo;", "value", "Lcom/urbanairship/json/JsonValue;", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     @SourceDebugExtension({"SMAP\nAutomationSourceInfoStore.kt\nKotlin\n*S Kotlin\n*F\n+ 1 AutomationSourceInfoStore.kt\ncom/urbanairship/automation/remotedata/AutomationSourceInfo$Companion\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 3 JsonExtensions.kt\ncom/urbanairship/json/JsonExtensionsKt\n*L\n1#1,128:1\n1#2:129\n44#3,15:130\n*S KotlinDebug\n*F\n+ 1 AutomationSourceInfoStore.kt\ncom/urbanairship/automation/remotedata/AutomationSourceInfo$Companion\n*L\n29#1:130,15\n*E\n"})
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
@@ -123,6 +120,7 @@ public final /* data */ class AutomationSourceInfo implements JsonSerializable {
         private Companion() {
         }
 
+        /* JADX INFO: Thrown type has an unknown type hierarchy: com.urbanairship.json.JsonException */
         @Nullable
         public final AutomationSourceInfo fromJson(@NotNull JsonValue value) {
             Long lValueOf;
@@ -154,36 +152,36 @@ public final /* data */ class AutomationSourceInfo implements JsonSerializable {
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                     lValueOf = Long.valueOf(jsonValue2.getLong(0L));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                    lValueOf = (Long) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue2.getLong(0L)));
+                    lValueOf = (Long) ULong.box-impl(ULong.constructor-impl(jsonValue2.getLong(0L)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                    lValueOf = (Long) Double.valueOf(jsonValue2.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                    lValueOf = (Long) Double.valueOf(jsonValue2.getDouble(0.0d));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                    lValueOf = (Long) Float.valueOf(jsonValue2.getFloat(BitmapDescriptorFactory.HUE_RED));
+                    lValueOf = (Long) Float.valueOf(jsonValue2.getFloat(0.0f));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
                     lValueOf = (Long) Integer.valueOf(jsonValue2.getInt(0));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                    lValueOf = (Long) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue2.getInt(0)));
+                    lValueOf = (Long) UInt.box-impl(UInt.constructor-impl(jsonValue2.getInt(0)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                    Object objOptList = jsonValue2.optList();
-                    if (objOptList == null) {
+                    JsonList jsonListOptList = jsonValue2.optList();
+                    if (jsonListOptList == null) {
                         throw new NullPointerException("null cannot be cast to non-null type kotlin.Long");
                     }
-                    lValueOf = (Long) objOptList;
+                    lValueOf = (Long) jsonListOptList;
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                    Object objOptMap = jsonValue2.optMap();
-                    if (objOptMap == null) {
+                    JsonMap jsonMapOptMap = jsonValue2.optMap();
+                    if (jsonMapOptMap == null) {
                         throw new NullPointerException("null cannot be cast to non-null type kotlin.Long");
                     }
-                    lValueOf = (Long) objOptMap;
+                    lValueOf = (Long) jsonMapOptMap;
                 } else {
                     if (!Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
                         throw new JsonException("Invalid type '" + Long.class.getSimpleName() + "' for field 'payloadTimestamp" + CoreConstants.SINGLE_QUOTE_CHAR);
                     }
-                    Object jsonValue3 = jsonValue2.getJsonValue();
+                    Long jsonValue3 = jsonValue2.toJsonValue();
                     if (jsonValue3 == null) {
                         throw new NullPointerException("null cannot be cast to non-null type kotlin.Long");
                     }
-                    lValueOf = (Long) jsonValue3;
+                    lValueOf = jsonValue3;
                 }
                 long jLongValue = lValueOf.longValue();
                 JsonValue jsonValue4 = jsonMapRequireMap.get("airshipSDKVersion");
@@ -194,11 +192,9 @@ public final /* data */ class AutomationSourceInfo implements JsonSerializable {
         }
     }
 
-    @Override // com.urbanairship.json.JsonSerializable
     @NotNull
-    /* JADX INFO: renamed from: toJsonValue */
-    public JsonValue getJsonValue() {
-        JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.m1842to("remoteDataInfo", this.remoteDataInfo), TuplesKt.m1842to("payloadTimestamp", Long.valueOf(this.payloadTimestamp)), TuplesKt.m1842to("airshipSDKVersion", this.airshipSDKVersion)).getJsonValue();
+    public JsonValue toJsonValue() {
+        JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(new Pair[]{TuplesKt.to("remoteDataInfo", this.remoteDataInfo), TuplesKt.to("payloadTimestamp", Long.valueOf(this.payloadTimestamp)), TuplesKt.to("airshipSDKVersion", this.airshipSDKVersion)}).toJsonValue();
         Intrinsics.checkNotNullExpressionValue(jsonValue, "toJsonValue(...)");
         return jsonValue;
     }

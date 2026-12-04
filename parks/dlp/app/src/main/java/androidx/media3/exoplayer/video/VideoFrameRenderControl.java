@@ -1,15 +1,14 @@
 package androidx.media3.exoplayer.video;
 
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.VideoSize;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.LongArrayQueue;
 import androidx.media3.common.util.TimedValueQueue;
 import androidx.media3.common.util.Util;
 import androidx.media3.exoplayer.ExoPlaybackException;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class VideoFrameRenderControl {
     private final FrameRenderer frameRenderer;
     private long outputStreamOffsetUs;
@@ -20,7 +19,7 @@ final class VideoFrameRenderControl {
     private final TimedValueQueue streamOffsets = new TimedValueQueue();
     private final LongArrayQueue presentationTimestampsUs = new LongArrayQueue();
     private VideoSize reportedVideoSize = VideoSize.UNKNOWN;
-    private long lastPresentationTimeUs = C0740C.TIME_UNSET;
+    private long lastPresentationTimeUs = C.TIME_UNSET;
 
     interface FrameRenderer {
         void dropFrame();
@@ -37,7 +36,7 @@ final class VideoFrameRenderControl {
 
     public void flush() {
         this.presentationTimestampsUs.clear();
-        this.lastPresentationTimeUs = C0740C.TIME_UNSET;
+        this.lastPresentationTimeUs = C.TIME_UNSET;
         if (this.streamOffsets.size() > 0) {
             Long l = (Long) getLastAndClear(this.streamOffsets);
             l.longValue();
@@ -59,11 +58,11 @@ final class VideoFrameRenderControl {
 
     public boolean hasReleasedFrame(long j) {
         long j2 = this.lastPresentationTimeUs;
-        return j2 != C0740C.TIME_UNSET && j2 >= j;
+        return j2 != C.TIME_UNSET && j2 >= j;
     }
 
     public void setPlaybackSpeed(float f) {
-        Assertions.checkArgument(f > BitmapDescriptorFactory.HUE_RED);
+        Assertions.checkArgument(f > 0.0f);
         this.videoFrameReleaseControl.setPlaybackSpeed(f);
     }
 

@@ -3,8 +3,8 @@ package androidx.camera.core.processing.concurrent;
 import androidx.camera.core.processing.SurfaceEdge;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
-final class AutoValue_DualSurfaceProcessorNode_In extends DualSurfaceProcessorNode.AbstractC0280In {
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
+final class AutoValue_DualSurfaceProcessorNode_In extends DualSurfaceProcessorNode.In {
     private final List outConfigs;
     private final SurfaceEdge primarySurfaceEdge;
     private final SurfaceEdge secondarySurfaceEdge;
@@ -24,17 +24,17 @@ final class AutoValue_DualSurfaceProcessorNode_In extends DualSurfaceProcessorNo
         this.outConfigs = list;
     }
 
-    @Override // androidx.camera.core.processing.concurrent.DualSurfaceProcessorNode.AbstractC0280In
+    @Override // androidx.camera.core.processing.concurrent.DualSurfaceProcessorNode.In
     public SurfaceEdge getPrimarySurfaceEdge() {
         return this.primarySurfaceEdge;
     }
 
-    @Override // androidx.camera.core.processing.concurrent.DualSurfaceProcessorNode.AbstractC0280In
+    @Override // androidx.camera.core.processing.concurrent.DualSurfaceProcessorNode.In
     public SurfaceEdge getSecondarySurfaceEdge() {
         return this.secondarySurfaceEdge;
     }
 
-    @Override // androidx.camera.core.processing.concurrent.DualSurfaceProcessorNode.AbstractC0280In
+    @Override // androidx.camera.core.processing.concurrent.DualSurfaceProcessorNode.In
     public List getOutConfigs() {
         return this.outConfigs;
     }
@@ -47,11 +47,11 @@ final class AutoValue_DualSurfaceProcessorNode_In extends DualSurfaceProcessorNo
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof DualSurfaceProcessorNode.AbstractC0280In)) {
+        if (!(obj instanceof DualSurfaceProcessorNode.In)) {
             return false;
         }
-        DualSurfaceProcessorNode.AbstractC0280In abstractC0280In = (DualSurfaceProcessorNode.AbstractC0280In) obj;
-        return this.primarySurfaceEdge.equals(abstractC0280In.getPrimarySurfaceEdge()) && this.secondarySurfaceEdge.equals(abstractC0280In.getSecondarySurfaceEdge()) && this.outConfigs.equals(abstractC0280In.getOutConfigs());
+        DualSurfaceProcessorNode.In in = (DualSurfaceProcessorNode.In) obj;
+        return this.primarySurfaceEdge.equals(in.getPrimarySurfaceEdge()) && this.secondarySurfaceEdge.equals(in.getSecondarySurfaceEdge()) && this.outConfigs.equals(in.getOutConfigs());
     }
 
     public int hashCode() {

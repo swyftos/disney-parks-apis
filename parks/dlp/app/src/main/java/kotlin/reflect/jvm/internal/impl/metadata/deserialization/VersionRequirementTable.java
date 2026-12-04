@@ -7,7 +7,7 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.reflect.jvm.internal.impl.metadata.ProtoBuf;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class VersionRequirementTable {
 
     @NotNull
@@ -37,12 +37,12 @@ public final class VersionRequirementTable {
         }
 
         @NotNull
-        public final VersionRequirementTable create(@NotNull ProtoBuf.VersionRequirementTable table) {
-            Intrinsics.checkNotNullParameter(table, "table");
-            if (table.getRequirementCount() == 0) {
+        public final VersionRequirementTable create(@NotNull ProtoBuf.VersionRequirementTable versionRequirementTable) {
+            Intrinsics.checkNotNullParameter(versionRequirementTable, "table");
+            if (versionRequirementTable.getRequirementCount() == 0) {
                 return getEMPTY();
             }
-            List<ProtoBuf.VersionRequirement> requirementList = table.getRequirementList();
+            List<ProtoBuf.VersionRequirement> requirementList = versionRequirementTable.getRequirementList();
             Intrinsics.checkNotNullExpressionValue(requirementList, "getRequirementList(...)");
             return new VersionRequirementTable(requirementList, null);
         }

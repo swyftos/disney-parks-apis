@@ -1,6 +1,6 @@
 package io.reactivex.subjects;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import io.reactivex.Completable;
 import io.reactivex.CompletableObserver;
 import io.reactivex.annotations.CheckReturnValue;
@@ -12,7 +12,7 @@ import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class CompletableSubject extends Completable implements CompletableObserver {
     static final CompletableDisposable[] EMPTY = new CompletableDisposable[0];
     static final CompletableDisposable[] TERMINATED = new CompletableDisposable[0];
@@ -88,7 +88,7 @@ public final class CompletableSubject extends Completable implements Completable
             completableDisposableArr2 = new CompletableDisposable[length + 1];
             System.arraycopy(completableDisposableArr, 0, completableDisposableArr2, 0, length);
             completableDisposableArr2[length] = completableDisposable;
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.observers, completableDisposableArr, completableDisposableArr2));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.observers, completableDisposableArr, completableDisposableArr2));
         return true;
     }
 
@@ -123,7 +123,7 @@ public final class CompletableSubject extends Completable implements Completable
                 System.arraycopy(completableDisposableArr, i + 1, completableDisposableArr3, i, (length - i) - 1);
                 completableDisposableArr2 = completableDisposableArr3;
             }
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.observers, completableDisposableArr, completableDisposableArr2));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.observers, completableDisposableArr, completableDisposableArr2));
     }
 
     @Nullable

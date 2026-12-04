@@ -17,7 +17,7 @@ import org.junit.runner.manipulation.Sorter;
 import org.junit.runner.notification.Failure;
 import org.junit.runner.notification.RunNotifier;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @Deprecated
 public class JUnit4ClassRunner extends Runner implements Filterable, Sortable {
     private TestClass testClass;
@@ -38,7 +38,7 @@ public class JUnit4ClassRunner extends Runner implements Filterable, Sortable {
         methodValidator.assertValid();
     }
 
-    @Override // org.junit.runner.Runner
+    @Override // org.junit.runner.Runner, io.cucumber.junit.PickleRunners.PickleRunner
     public void run(final RunNotifier runNotifier) {
         new ClassRoadie(runNotifier, this.testClass, getDescription(), new Runnable() { // from class: org.junit.internal.runners.JUnit4ClassRunner.1
             @Override // java.lang.Runnable

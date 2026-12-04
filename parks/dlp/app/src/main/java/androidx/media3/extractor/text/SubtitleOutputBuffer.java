@@ -6,7 +6,7 @@ import androidx.media3.common.util.UnstableApi;
 import androidx.media3.decoder.DecoderOutputBuffer;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public abstract class SubtitleOutputBuffer extends DecoderOutputBuffer implements Subtitle {
     private long subsampleOffsetUs;
@@ -37,8 +37,9 @@ public abstract class SubtitleOutputBuffer extends DecoderOutputBuffer implement
     }
 
     @Override // androidx.media3.extractor.text.Subtitle
-    public List<Cue> getCues(long j) {
-        return ((Subtitle) Assertions.checkNotNull(this.subtitle)).getCues(j - this.subsampleOffsetUs);
+    /* JADX INFO: renamed from: getCues */
+    public List<Cue> mo440getCues(long j) {
+        return ((Subtitle) Assertions.checkNotNull(this.subtitle)).mo440getCues(j - this.subsampleOffsetUs);
     }
 
     @Override // androidx.media3.decoder.DecoderOutputBuffer, androidx.media3.decoder.Buffer

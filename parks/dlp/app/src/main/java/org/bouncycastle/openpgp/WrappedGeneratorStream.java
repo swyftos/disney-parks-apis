@@ -3,7 +3,7 @@ package org.bouncycastle.openpgp;
 import java.io.IOException;
 import java.io.OutputStream;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 class WrappedGeneratorStream extends OutputStream {
     private final OutputStream _out;
     private final StreamGenerator _sGen;

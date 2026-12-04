@@ -2,7 +2,7 @@ package com.fasterxml.jackson.databind.jsonFormatVisitors;
 
 import com.fasterxml.jackson.core.JsonParser;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public interface JsonIntegerFormatVisitor extends JsonValueFormatVisitor {
 
     public static class Base extends JsonValueFormatVisitor.Base implements JsonIntegerFormatVisitor {

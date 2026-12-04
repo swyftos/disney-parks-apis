@@ -9,9 +9,8 @@ import com.facebook.react.module.model.ReactModuleInfoProvider;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class RNDateTimePickerPackage extends TurboReactPackage {
-    @Override // com.facebook.react.BaseReactPackage, com.facebook.react.ReactPackage
     @Nullable
     public NativeModule getModule(String str, ReactApplicationContext reactApplicationContext) {
         if (str.equals("RNCDatePicker")) {
@@ -29,10 +28,8 @@ public class RNDateTimePickerPackage extends TurboReactPackage {
         return null;
     }
 
-    @Override // com.facebook.react.BaseReactPackage
     public ReactModuleInfoProvider getReactModuleInfoProvider() {
         return new ReactModuleInfoProvider() { // from class: com.reactcommunity.rndatetimepicker.RNDateTimePickerPackage$$ExternalSyntheticLambda0
-            @Override // com.facebook.react.module.model.ReactModuleInfoProvider
             public final Map getReactModuleInfos() {
                 return RNDateTimePickerPackage.lambda$getReactModuleInfoProvider$0();
             }

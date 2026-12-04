@@ -5,7 +5,7 @@ import kotlin.collections.AbstractList;
 import kotlin.collections.ArraysKt;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class EnumEntriesList extends AbstractList implements EnumEntries, Serializable {
     private final Enum[] entries;
 

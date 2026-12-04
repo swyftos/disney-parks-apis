@@ -2,7 +2,7 @@ package org.bouncycastle.asn1.x509;
 
 import java.util.Vector;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class GeneralNamesBuilder {
     private Vector names = new Vector();
 

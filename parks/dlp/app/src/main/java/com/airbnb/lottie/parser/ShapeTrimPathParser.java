@@ -1,15 +1,14 @@
 package com.airbnb.lottie.parser;
 
-import androidx.media3.exoplayer.upstream.CmcdData;
 import com.airbnb.lottie.LottieComposition;
 import com.airbnb.lottie.model.animatable.AnimatableFloatValue;
 import com.airbnb.lottie.model.content.ShapeTrimPath;
 import com.airbnb.lottie.parser.moshi.JsonReader;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 abstract class ShapeTrimPathParser {
-    private static final JsonReader.Options NAMES = JsonReader.Options.m434of(CmcdData.Factory.STREAMING_FORMAT_SS, "e", "o", "nm", "m", "hd");
+    private static final JsonReader.Options NAMES = JsonReader.Options.of("s", "e", "o", "nm", "m", "hd");
 
     static ShapeTrimPath parse(JsonReader jsonReader, LottieComposition lottieComposition) throws IOException {
         String strNextString = null;

@@ -4,7 +4,7 @@ import android.graphics.Rect;
 import android.util.Size;
 import androidx.camera.core.impl.CameraInternal;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class AutoValue_SurfaceOutput_CameraInputInfo extends SurfaceOutput.CameraInputInfo {
     private final CameraInternal cameraInternal;
     private final Rect inputCropRect;

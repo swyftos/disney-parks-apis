@@ -6,7 +6,7 @@ import com.google.android.gms.maps.model.UrlTileProvider;
 import java.net.MalformedURLException;
 import java.net.URL;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class MapWMSTile extends MapUrlTile {
     private static final double[] mapBound = {-2.003750834789244E7d, 2.003750834789244E7d};
 
@@ -22,7 +22,6 @@ public class MapWMSTile extends MapUrlTile {
                 this.tileSize = i;
             }
 
-            @Override // com.google.android.gms.maps.model.UrlTileProvider
             public URL getTileUrl(int i, int i2, int i3) {
                 AIRMapGSUrlTileProvider aIRMapGSUrlTileProvider = AIRMapGSUrlTileProvider.this;
                 MapWMSTile mapWMSTile = MapWMSTile.this;

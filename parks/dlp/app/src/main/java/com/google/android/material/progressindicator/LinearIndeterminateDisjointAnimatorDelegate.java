@@ -9,12 +9,10 @@ import android.view.animation.Interpolator;
 import androidx.core.math.MathUtils;
 import androidx.vectordrawable.graphics.drawable.Animatable2Compat;
 import androidx.vectordrawable.graphics.drawable.AnimationUtilsCompat;
-import com.contentsquare.android.api.Currencies;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.R;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class LinearIndeterminateDisjointAnimatorDelegate extends IndeterminateAnimatorDelegate {
     private float animationFraction;
     private ObjectAnimator animator;
@@ -24,7 +22,7 @@ final class LinearIndeterminateDisjointAnimatorDelegate extends IndeterminateAni
     private boolean dirtyColors;
     private int indicatorColorIndex;
     private final Interpolator[] interpolatorArray;
-    private static final int[] DURATION_TO_MOVE_SEGMENT_ENDS = {Currencies.AWG, 567, 850, 750};
+    private static final int[] DURATION_TO_MOVE_SEGMENT_ENDS = {533, 567, 850, 750};
     private static final int[] DELAY_TO_MOVE_SEGMENT_ENDS = {1267, 1000, 333, 0};
     private static final Property ANIMATION_FRACTION = new Property(Float.class, "animationFraction") { // from class: com.google.android.material.progressindicator.LinearIndeterminateDisjointAnimatorDelegate.3
         @Override // android.util.Property
@@ -55,7 +53,7 @@ final class LinearIndeterminateDisjointAnimatorDelegate extends IndeterminateAni
 
     private void maybeInitializeAnimators() {
         if (this.animator == null) {
-            ObjectAnimator objectAnimatorOfFloat = ObjectAnimator.ofFloat(this, (Property<LinearIndeterminateDisjointAnimatorDelegate, Float>) ANIMATION_FRACTION, BitmapDescriptorFactory.HUE_RED, 1.0f);
+            ObjectAnimator objectAnimatorOfFloat = ObjectAnimator.ofFloat(this, (Property<LinearIndeterminateDisjointAnimatorDelegate, Float>) ANIMATION_FRACTION, 0.0f, 1.0f);
             this.animator = objectAnimatorOfFloat;
             objectAnimatorOfFloat.setDuration(1800L);
             this.animator.setInterpolator(null);
@@ -134,9 +132,9 @@ final class LinearIndeterminateDisjointAnimatorDelegate extends IndeterminateAni
             int i3 = i2 * 2;
             int i4 = iArr[i3];
             int[] iArr2 = DURATION_TO_MOVE_SEGMENT_ENDS;
-            activeIndicator.startFraction = MathUtils.clamp(this.interpolatorArray[i3].getInterpolation(getFractionInRange(i, i4, iArr2[i3])), BitmapDescriptorFactory.HUE_RED, 1.0f);
+            activeIndicator.startFraction = MathUtils.clamp(this.interpolatorArray[i3].getInterpolation(getFractionInRange(i, i4, iArr2[i3])), 0.0f, 1.0f);
             int i5 = i3 + 1;
-            activeIndicator.endFraction = MathUtils.clamp(this.interpolatorArray[i5].getInterpolation(getFractionInRange(i, iArr[i5], iArr2[i5])), BitmapDescriptorFactory.HUE_RED, 1.0f);
+            activeIndicator.endFraction = MathUtils.clamp(this.interpolatorArray[i5].getInterpolation(getFractionInRange(i, iArr[i5], iArr2[i5])), 0.0f, 1.0f);
         }
     }
 

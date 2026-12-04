@@ -1,12 +1,11 @@
 package com.facebook.react.views.textinput;
 
 import androidx.annotation.Nullable;
-import androidx.constraintlayout.core.motion.utils.TypedValues;
 import com.facebook.react.bridge.Arguments;
 import com.facebook.react.bridge.WritableMap;
 import com.facebook.react.uimanager.events.Event;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 class ReactTextInputSubmitEditingEvent extends Event<ReactTextInputSubmitEditingEvent> {
     private static final String EVENT_NAME = "topSubmitEditing";
     private String mText;
@@ -33,10 +32,9 @@ class ReactTextInputSubmitEditingEvent extends Event<ReactTextInputSubmitEditing
 
     @Override // com.facebook.react.uimanager.events.Event
     @Nullable
-    /* JADX INFO: renamed from: getEventData */
-    protected WritableMap getData() {
+    protected WritableMap getEventData() {
         WritableMap writableMapCreateMap = Arguments.createMap();
-        writableMapCreateMap.putInt(TypedValues.AttributesType.S_TARGET, getViewTag());
+        writableMapCreateMap.putInt("target", getViewTag());
         writableMapCreateMap.putString("text", this.mText);
         return writableMapCreateMap;
     }

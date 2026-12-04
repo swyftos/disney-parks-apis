@@ -4,7 +4,7 @@ import androidx.media3.common.util.Log;
 import androidx.media3.common.util.ParsableByteArray;
 import androidx.media3.common.util.Util;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class AviStreamHeaderChunk implements AviChunk {
     public final int initialFrames;
     public final int length;
@@ -51,7 +51,7 @@ final class AviStreamHeaderChunk implements AviChunk {
         if (i == 1937012852) {
             return 3;
         }
-        Log.m230w("AviStreamHeaderChunk", "Found unsupported streamType fourCC: " + Integer.toHexString(this.streamType));
+        Log.w("AviStreamHeaderChunk", "Found unsupported streamType fourCC: " + Integer.toHexString(this.streamType));
         return -1;
     }
 

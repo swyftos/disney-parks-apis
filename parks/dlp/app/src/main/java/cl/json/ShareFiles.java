@@ -4,15 +4,17 @@ import android.net.Uri;
 import android.os.Environment;
 import android.util.Base64;
 import android.webkit.MimeTypeMap;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
+import ch.qos.logback.core.joran.action.Action;
+import com.amazonaws.services.s3.model.InstructionFileId;
 import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.bridge.ReadableArray;
+import com.urbanairship.android.framework.proxy.proxies.LiveUpdateRequest;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.ArrayList;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ShareFiles {
     private ArrayList filenames;
     private String intentType;
@@ -79,7 +81,7 @@ public class ShareFiles {
     }
 
     private boolean isLocalFile(Uri uri) {
-        if ((uri.getScheme() == null || !uri.getScheme().equals("content")) && !"file".equals(uri.getScheme())) {
+        if ((uri.getScheme() == null || !uri.getScheme().equals(LiveUpdateRequest.CONTENT)) && !Action.FILE_ATTRIBUTE.equals(uri.getScheme())) {
             return false;
         }
         String mimeType = getMimeType(uri.toString());

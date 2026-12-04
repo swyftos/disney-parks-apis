@@ -3,7 +3,7 @@ package io.cucumber.junit;
 import cucumber.api.SnippetType;
 import io.cucumber.core.options.CucumberOptionsAnnotationParser;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class JUnitCucumberOptionsProvider implements CucumberOptionsAnnotationParser.OptionsProvider {
     JUnitCucumberOptionsProvider() {
     }
@@ -71,7 +71,7 @@ final class JUnitCucumberOptionsProvider implements CucumberOptionsAnnotationPar
 
         @Override // io.cucumber.core.options.CucumberOptionsAnnotationParser.CucumberOptions
         public SnippetType snippets() {
-            int i = C68571.$SwitchMap$io$cucumber$junit$CucumberOptions$SnippetType[this.annotation.snippets().ordinal()];
+            int i = AnonymousClass1.$SwitchMap$io$cucumber$junit$CucumberOptions$SnippetType[this.annotation.snippets().ordinal()];
             if (i == 1) {
                 return SnippetType.UNDERSCORE;
             }
@@ -87,8 +87,8 @@ final class JUnitCucumberOptionsProvider implements CucumberOptionsAnnotationPar
         }
     }
 
-    /* JADX INFO: renamed from: io.cucumber.junit.JUnitCucumberOptionsProvider$1 */
-    static /* synthetic */ class C68571 {
+    /* JADX INFO: renamed from: io.cucumber.junit.JUnitCucumberOptionsProvider$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$io$cucumber$junit$CucumberOptions$SnippetType;
 
         static {

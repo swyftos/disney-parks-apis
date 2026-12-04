@@ -3,7 +3,7 @@ package org.bouncycastle.math.raw;
 import java.math.BigInteger;
 import org.bouncycastle.util.Pack;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class Nat320 {
     public static void copy64(long[] jArr, int i, long[] jArr2, int i2) {
         jArr2[i2] = jArr[i];

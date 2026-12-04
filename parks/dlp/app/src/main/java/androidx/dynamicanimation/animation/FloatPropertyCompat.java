@@ -3,7 +3,7 @@ package androidx.dynamicanimation.animation;
 import android.util.FloatProperty;
 import androidx.annotation.RequiresApi;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public abstract class FloatPropertyCompat<T> {
     final String mPropertyName;
 

@@ -6,11 +6,8 @@ import androidx.annotation.NonNull;
 import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.bridge.ReactContextBaseJavaModule;
 import com.facebook.react.bridge.ReactMethod;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
-import com.tagcommander.lib.p193serverside.schemas.TCVideoEventPropertiesNames;
-import com.urbanairship.actions.EnableFeatureAction;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class OpenSettings extends ReactContextBaseJavaModule {
     private ReactApplicationContext reactContext;
 
@@ -34,13 +31,13 @@ public class OpenSettings extends ReactContextBaseJavaModule {
             this.reactContext.startActivity(intent);
             return;
         }
-        if (EnableFeatureAction.FEATURE_LOCATION.equals(str)) {
+        if ("location".equals(str)) {
             Intent intent2 = new Intent("android.settings.LOCATION_SOURCE_SETTINGS");
             intent2.addFlags(268435456);
             this.reactContext.startActivity(intent2);
             return;
         }
-        if (TCEventPropertiesNames.TCN_NETWORK.equals(str)) {
+        if ("network".equals(str)) {
             Intent intent3 = new Intent("android.settings.WIRELESS_SETTINGS");
             intent3.addFlags(268435456);
             this.reactContext.startActivity(intent3);
@@ -64,7 +61,7 @@ public class OpenSettings extends ReactContextBaseJavaModule {
             this.reactContext.startActivity(intent6);
             return;
         }
-        if (TCVideoEventPropertiesNames.TCV_SOUND.equals(str)) {
+        if ("sound".equals(str)) {
             Intent intent7 = new Intent("android.settings.SOUND_SETTINGS");
             intent7.addFlags(268435456);
             this.reactContext.startActivity(intent7);

@@ -2,6 +2,7 @@ package com.microsoft.appcenter.ingestion;
 
 import androidx.annotation.NonNull;
 import com.microsoft.appcenter.Constants;
+import com.microsoft.appcenter.http.DefaultHttpClient;
 import com.microsoft.appcenter.http.HttpClient;
 import com.microsoft.appcenter.http.HttpUtils;
 import com.microsoft.appcenter.http.ServiceCall;
@@ -23,7 +24,7 @@ import java.util.UUID;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class OneCollectorIngestion implements Ingestion {
     private final HttpClient mHttpClient;
     private final LogSerializer mLogSerializer;
@@ -78,7 +79,7 @@ public class OneCollectorIngestion implements Ingestion {
         map.put("Content-Type", "application/x-json-stream; charset=utf-8");
         map.put("Client-Version", String.format("ACS-Android-Java-no-%s-no", "3.3.0"));
         map.put("Upload-Time", String.valueOf(System.currentTimeMillis()));
-        return this.mHttpClient.callAsync(this.mLogUrl, "POST", map, new IngestionCallTemplate(this.mLogSerializer, logContainer), serviceCallback);
+        return this.mHttpClient.callAsync(this.mLogUrl, DefaultHttpClient.METHOD_POST, map, new IngestionCallTemplate(this.mLogSerializer, logContainer), serviceCallback);
     }
 
     @Override // com.microsoft.appcenter.ingestion.Ingestion

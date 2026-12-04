@@ -1,8 +1,6 @@
 package com.google.android.gms.internal.mlkit_vision_barcode_bundled;
 
-import ch.qos.logback.core.net.AbstractSocketAppender;
-
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public enum zzr implements zzej {
     PROVIDER_ANY(0),
     PROVIDER_UNKNOWN(4369),
@@ -546,7 +544,7 @@ public enum zzr implements zzej {
     PROVIDER_NAVIGO(4557),
     PROVIDER_ITALIAMAPPE(4558),
     PROVIDER_CZECOT(4559),
-    PROVIDER_NATURAL_EARTH(AbstractSocketAppender.DEFAULT_PORT),
+    PROVIDER_NATURAL_EARTH(4560),
     PROVIDER_REGIO(4561),
     PROVIDER_SHIPWRECK_CENTRAL(4562),
     PROVIDER_RUTGERS_STATE_UNIVERSITY(4563),
@@ -1039,7 +1037,7 @@ public enum zzr implements zzej {
                     return PROVIDER_ITALIAMAPPE;
                 case 4559:
                     return PROVIDER_CZECOT;
-                case AbstractSocketAppender.DEFAULT_PORT /* 4560 */:
+                case 4560:
                     return PROVIDER_NATURAL_EARTH;
                 case 4561:
                     return PROVIDER_REGIO;

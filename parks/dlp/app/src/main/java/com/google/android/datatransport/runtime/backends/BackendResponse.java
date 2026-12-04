@@ -2,7 +2,7 @@ package com.google.android.datatransport.runtime.backends;
 
 import com.google.auto.value.AutoValue;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @AutoValue
 public abstract class BackendResponse {
 
@@ -24,8 +24,7 @@ public abstract class BackendResponse {
         return new AutoValue_BackendResponse(Status.FATAL_ERROR, -1L);
     }
 
-    /* JADX INFO: renamed from: ok */
-    public static BackendResponse m1429ok(long j) {
+    public static BackendResponse ok(long j) {
         return new AutoValue_BackendResponse(Status.OK, j);
     }
 }

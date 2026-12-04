@@ -1,6 +1,5 @@
 package org.apache.commons.lang3.event;
 
-import com.google.android.gms.common.internal.ServiceSpecificExtraArgs;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
@@ -19,7 +18,7 @@ import org.apache.commons.lang3.Validate;
 import org.apache.commons.lang3.exception.ExceptionUtils;
 import org.apache.commons.lang3.function.FailableConsumer;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class EventListenerSupport<L> implements Serializable {
     private static final long serialVersionUID = 3593265990380473632L;
     private List listeners;
@@ -86,7 +85,7 @@ public class EventListenerSupport<L> implements Serializable {
     }
 
     public void addListener(L l, boolean z) {
-        Objects.requireNonNull(l, ServiceSpecificExtraArgs.CastExtraArgs.LISTENER);
+        Objects.requireNonNull(l, "listener");
         if (z || !this.listeners.contains(l)) {
             this.listeners.add(l);
         }
@@ -121,7 +120,7 @@ public class EventListenerSupport<L> implements Serializable {
 
     public void removeListener(L l) {
         List list = this.listeners;
-        Objects.requireNonNull(l, ServiceSpecificExtraArgs.CastExtraArgs.LISTENER);
+        Objects.requireNonNull(l, "listener");
         list.remove(l);
     }
 

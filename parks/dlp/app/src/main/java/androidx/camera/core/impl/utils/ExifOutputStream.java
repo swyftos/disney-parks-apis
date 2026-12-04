@@ -11,9 +11,8 @@ import java.nio.ByteOrder;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
-import kotlin.UShort;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class ExifOutputStream extends FilterOutputStream {
     private static final byte[] IDENTIFIER_EXIF_APP1 = "Exif\u0000\u0000".getBytes(ExifAttribute.ASCII);
     private final ByteBuffer mBuffer;
@@ -101,11 +100,11 @@ public final class ExifOutputStream extends FilterOutputStream {
                 this.mBuffer.rewind();
                 short s = this.mBuffer.getShort();
                 if (s == -31) {
-                    this.mByteToSkip = (this.mBuffer.getShort() & UShort.MAX_VALUE) - 2;
+                    this.mByteToSkip = (this.mBuffer.getShort() & 65535) - 2;
                     this.mState = 2;
                 } else if (!JpegHeader.isSofMarker(s)) {
                     ((FilterOutputStream) this).out.write(this.mBuffer.array(), 0, 4);
-                    this.mByteToCopy = (this.mBuffer.getShort() & UShort.MAX_VALUE) - 2;
+                    this.mByteToCopy = (this.mBuffer.getShort() & 65535) - 2;
                 } else {
                     ((FilterOutputStream) this).out.write(this.mBuffer.array(), 0, 4);
                     this.mState = 2;

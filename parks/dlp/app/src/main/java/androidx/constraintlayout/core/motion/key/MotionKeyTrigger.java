@@ -6,7 +6,7 @@ import androidx.constraintlayout.core.motion.utils.SplineSet;
 import java.util.HashMap;
 import java.util.HashSet;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class MotionKeyTrigger extends MotionKey {
     public static final String CROSS = "CROSS";
     public static final int KEY_TYPE = 5;
@@ -142,7 +142,7 @@ public class MotionKeyTrigger extends MotionKey {
 
     @Override // androidx.constraintlayout.core.motion.key.MotionKey
     /* JADX INFO: renamed from: clone */
-    public MotionKey mo2362clone() {
+    public MotionKey mo215clone() {
         return new MotionKeyTrigger().copy((MotionKey) this);
     }
 

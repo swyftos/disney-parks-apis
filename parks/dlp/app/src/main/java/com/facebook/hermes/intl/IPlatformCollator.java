@@ -1,6 +1,6 @@
 package com.facebook.hermes.intl;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public interface IPlatformCollator {
     int compare(String str, String str2);
 
@@ -27,7 +27,7 @@ public interface IPlatformCollator {
 
         @Override // java.lang.Enum
         public String toString() {
-            int i = C30611.f3356x17be7a55[ordinal()];
+            int i = AnonymousClass1.$SwitchMap$com$facebook$hermes$intl$IPlatformCollator$Sensitivity[ordinal()];
             if (i == 1) {
                 return Constants.SENSITIVITY_BASE;
             }
@@ -38,7 +38,7 @@ public interface IPlatformCollator {
                 return Constants.SENSITIVITY_CASE;
             }
             if (i == 4) {
-                return "variant";
+                return Constants.SENSITIVITY_VARIANT;
             }
             if (i == 5) {
                 return "";
@@ -53,7 +53,7 @@ public interface IPlatformCollator {
 
         @Override // java.lang.Enum
         public String toString() {
-            int i = C30611.$SwitchMap$com$facebook$hermes$intl$IPlatformCollator$Usage[ordinal()];
+            int i = AnonymousClass1.$SwitchMap$com$facebook$hermes$intl$IPlatformCollator$Usage[ordinal()];
             if (i == 1) {
                 return Constants.SORT;
             }
@@ -64,12 +64,10 @@ public interface IPlatformCollator {
         }
     }
 
-    /* JADX INFO: renamed from: com.facebook.hermes.intl.IPlatformCollator$1 */
-    static /* synthetic */ class C30611 {
+    /* JADX INFO: renamed from: com.facebook.hermes.intl.IPlatformCollator$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$facebook$hermes$intl$IPlatformCollator$CaseFirst;
-
-        /* JADX INFO: renamed from: $SwitchMap$com$facebook$hermes$intl$IPlatformCollator$Sensitivity */
-        static final /* synthetic */ int[] f3356x17be7a55;
+        static final /* synthetic */ int[] $SwitchMap$com$facebook$hermes$intl$IPlatformCollator$Sensitivity;
         static final /* synthetic */ int[] $SwitchMap$com$facebook$hermes$intl$IPlatformCollator$Usage;
 
         static {
@@ -98,25 +96,25 @@ public interface IPlatformCollator {
             } catch (NoSuchFieldError unused5) {
             }
             int[] iArr3 = new int[Sensitivity.values().length];
-            f3356x17be7a55 = iArr3;
+            $SwitchMap$com$facebook$hermes$intl$IPlatformCollator$Sensitivity = iArr3;
             try {
                 iArr3[Sensitivity.BASE.ordinal()] = 1;
             } catch (NoSuchFieldError unused6) {
             }
             try {
-                f3356x17be7a55[Sensitivity.ACCENT.ordinal()] = 2;
+                $SwitchMap$com$facebook$hermes$intl$IPlatformCollator$Sensitivity[Sensitivity.ACCENT.ordinal()] = 2;
             } catch (NoSuchFieldError unused7) {
             }
             try {
-                f3356x17be7a55[Sensitivity.CASE.ordinal()] = 3;
+                $SwitchMap$com$facebook$hermes$intl$IPlatformCollator$Sensitivity[Sensitivity.CASE.ordinal()] = 3;
             } catch (NoSuchFieldError unused8) {
             }
             try {
-                f3356x17be7a55[Sensitivity.VARIANT.ordinal()] = 4;
+                $SwitchMap$com$facebook$hermes$intl$IPlatformCollator$Sensitivity[Sensitivity.VARIANT.ordinal()] = 4;
             } catch (NoSuchFieldError unused9) {
             }
             try {
-                f3356x17be7a55[Sensitivity.LOCALE.ordinal()] = 5;
+                $SwitchMap$com$facebook$hermes$intl$IPlatformCollator$Sensitivity[Sensitivity.LOCALE.ordinal()] = 5;
             } catch (NoSuchFieldError unused10) {
             }
         }
@@ -129,7 +127,7 @@ public interface IPlatformCollator {
 
         @Override // java.lang.Enum
         public String toString() {
-            int i = C30611.$SwitchMap$com$facebook$hermes$intl$IPlatformCollator$CaseFirst[ordinal()];
+            int i = AnonymousClass1.$SwitchMap$com$facebook$hermes$intl$IPlatformCollator$CaseFirst[ordinal()];
             if (i == 1) {
                 return Constants.CASEFIRST_UPPER;
             }

@@ -10,7 +10,7 @@ import kotlin.time.Duration;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.DelayKt;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class LayoutState$setState$job$1 extends SuspendLambda implements Function2 {
     final /* synthetic */ LayoutState.StateMutation $mutation;
     final /* synthetic */ Duration $ttl;
@@ -25,25 +25,22 @@ final class LayoutState$setState$job$1 extends SuspendLambda implements Function
         this.$mutation = stateMutation;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Continuation create(Object obj, Continuation continuation) {
         return new LayoutState$setState$job$1(this.$ttl, this.this$0, this.$mutation, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
     public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-        return ((LayoutState$setState$job$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+        return create(coroutineScope, continuation).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
         if (i == 0) {
             ResultKt.throwOnFailure(obj);
-            long rawValue = this.$ttl.getRawValue();
+            long j = this.$ttl.unbox-impl();
             this.label = 1;
-            if (DelayKt.m5913delayVtjQ1oo(rawValue, this) == coroutine_suspended) {
+            if (DelayKt.delay-VtjQ1oo(j, this) == coroutine_suspended) {
                 return coroutine_suspended;
             }
         } else {

@@ -6,7 +6,7 @@ import androidx.annotation.Nullable;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class UrlLinkFrame extends Id3Frame {
     public static final Parcelable.Creator<UrlLinkFrame> CREATOR = new Parcelable.Creator() { // from class: androidx.media3.extractor.metadata.id3.UrlLinkFrame.1
@@ -45,11 +45,11 @@ public final class UrlLinkFrame extends Id3Frame {
             return false;
         }
         UrlLinkFrame urlLinkFrame = (UrlLinkFrame) obj;
-        return this.f131id.equals(urlLinkFrame.f131id) && Util.areEqual(this.description, urlLinkFrame.description) && Util.areEqual(this.url, urlLinkFrame.url);
+        return this.id.equals(urlLinkFrame.id) && Util.areEqual(this.description, urlLinkFrame.description) && Util.areEqual(this.url, urlLinkFrame.url);
     }
 
     public int hashCode() {
-        int iHashCode = (527 + this.f131id.hashCode()) * 31;
+        int iHashCode = (527 + this.id.hashCode()) * 31;
         String str = this.description;
         int iHashCode2 = (iHashCode + (str != null ? str.hashCode() : 0)) * 31;
         String str2 = this.url;
@@ -58,12 +58,12 @@ public final class UrlLinkFrame extends Id3Frame {
 
     @Override // androidx.media3.extractor.metadata.id3.Id3Frame
     public String toString() {
-        return this.f131id + ": url=" + this.url;
+        return this.id + ": url=" + this.url;
     }
 
     @Override // android.os.Parcelable
     public void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.f131id);
+        parcel.writeString(this.id);
         parcel.writeString(this.description);
         parcel.writeString(this.url);
     }

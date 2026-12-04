@@ -6,7 +6,7 @@ import org.hamcrest.Factory;
 import org.hamcrest.Matcher;
 import org.hamcrest.TypeSafeMatcher;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class IsEmptyCollection<E> extends TypeSafeMatcher<Collection<? extends E>> {
     @Override // org.hamcrest.TypeSafeMatcher
     public boolean matchesSafely(Collection<? extends E> collection) {

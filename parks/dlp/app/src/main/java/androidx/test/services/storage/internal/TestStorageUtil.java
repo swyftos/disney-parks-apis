@@ -13,7 +13,7 @@ import java.io.FileNotFoundException;
 import java.io.InputStream;
 import java.io.OutputStream;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class TestStorageUtil {
     public static InputStream getInputStream(Uri uri, ContentResolver contentResolver) throws FileNotFoundException {
         Checks.checkNotNull(uri);

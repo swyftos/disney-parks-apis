@@ -1,6 +1,5 @@
 package com.google.gson.internal.bind;
 
-import ch.qos.logback.core.CoreConstants;
 import com.google.gson.Gson;
 import com.google.gson.JsonSyntaxException;
 import com.google.gson.TypeAdapter;
@@ -25,7 +24,7 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.TimeZone;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class DefaultDateTypeAdapter<T extends Date> extends TypeAdapter<T> {
     public static final TypeAdapterFactory DEFAULT_STYLE_FACTORY = new TypeAdapterFactory() { // from class: com.google.gson.internal.bind.DefaultDateTypeAdapter.1
         @Override // com.google.gson.TypeAdapterFactory
@@ -137,12 +136,12 @@ public final class DefaultDateTypeAdapter<T extends Date> extends TypeAdapter<T>
                             Date date = dateFormat.parse(strNextString);
                             dateFormat.setTimeZone(timeZone);
                             return date;
-                        } catch (ParseException unused) {
+                        } catch (Throwable th) {
                             dateFormat.setTimeZone(timeZone);
+                            throw th;
                         }
-                    } catch (Throwable th) {
+                    } catch (ParseException unused) {
                         dateFormat.setTimeZone(timeZone);
-                        throw th;
                     }
                 }
                 try {
@@ -159,8 +158,8 @@ public final class DefaultDateTypeAdapter<T extends Date> extends TypeAdapter<T>
     public String toString() {
         DateFormat dateFormat = (DateFormat) this.dateFormats.get(0);
         if (dateFormat instanceof SimpleDateFormat) {
-            return "DefaultDateTypeAdapter(" + ((SimpleDateFormat) dateFormat).toPattern() + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "DefaultDateTypeAdapter(" + ((SimpleDateFormat) dateFormat).toPattern() + ')';
         }
-        return "DefaultDateTypeAdapter(" + dateFormat.getClass().getSimpleName() + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+        return "DefaultDateTypeAdapter(" + dateFormat.getClass().getSimpleName() + ')';
     }
 }

@@ -3,7 +3,7 @@ package org.apache.commons.lang3.function;
 import java.lang.Throwable;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @FunctionalInterface
 public interface FailableLongPredicate<E extends Throwable> {
     public static final FailableLongPredicate FALSE = new FailableLongPredicate() { // from class: org.apache.commons.lang3.function.FailableLongPredicate$$ExternalSyntheticLambda3
@@ -68,8 +68,7 @@ public interface FailableLongPredicate<E extends Throwable> {
         };
     }
 
-    /* JADX INFO: renamed from: or */
-    default FailableLongPredicate<E> m1963or(final FailableLongPredicate<E> failableLongPredicate) {
+    default FailableLongPredicate<E> or(final FailableLongPredicate<E> failableLongPredicate) {
         Objects.requireNonNull(failableLongPredicate);
         return new FailableLongPredicate() { // from class: org.apache.commons.lang3.function.FailableLongPredicate$$ExternalSyntheticLambda2
             @Override // org.apache.commons.lang3.function.FailableLongPredicate

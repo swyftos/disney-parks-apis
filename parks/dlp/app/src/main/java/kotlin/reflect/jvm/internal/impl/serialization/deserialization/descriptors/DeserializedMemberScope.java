@@ -51,12 +51,10 @@ import kotlin.sequences.SequencesKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class DeserializedMemberScope extends MemberScopeImpl {
     static final /* synthetic */ KProperty[] $$delegatedProperties = {Reflection.property1(new PropertyReference1Impl(Reflection.getOrCreateKotlinClass(DeserializedMemberScope.class), "classNames", "getClassNames$deserialization()Ljava/util/Set;")), Reflection.property1(new PropertyReference1Impl(Reflection.getOrCreateKotlinClass(DeserializedMemberScope.class), "classifierNamesLazy", "getClassifierNamesLazy()Ljava/util/Set;"))};
-
-    /* JADX INFO: renamed from: c */
-    private final DeserializationContext f3947c;
+    private final DeserializationContext c;
     private final NotNullLazyValue classNames$delegate;
     private final NullableLazyValue classifierNamesLazy$delegate;
     private final Implementation impl;
@@ -79,14 +77,14 @@ public abstract class DeserializedMemberScope extends MemberScopeImpl {
 
     protected abstract void addEnumEntryDescriptors(@NotNull Collection<DeclarationDescriptor> collection, @NotNull Function1<? super Name, Boolean> function1);
 
-    protected void computeNonDeclaredFunctions(@NotNull Name name, @NotNull List<SimpleFunctionDescriptor> functions) {
+    protected void computeNonDeclaredFunctions(@NotNull Name name, @NotNull List<SimpleFunctionDescriptor> list) {
         Intrinsics.checkNotNullParameter(name, "name");
-        Intrinsics.checkNotNullParameter(functions, "functions");
+        Intrinsics.checkNotNullParameter(list, "functions");
     }
 
-    protected void computeNonDeclaredProperties(@NotNull Name name, @NotNull List<PropertyDescriptor> descriptors) {
+    protected void computeNonDeclaredProperties(@NotNull Name name, @NotNull List<PropertyDescriptor> list) {
         Intrinsics.checkNotNullParameter(name, "name");
-        Intrinsics.checkNotNullParameter(descriptors, "descriptors");
+        Intrinsics.checkNotNullParameter(list, "descriptors");
     }
 
     @NotNull
@@ -101,44 +99,42 @@ public abstract class DeserializedMemberScope extends MemberScopeImpl {
     @NotNull
     protected abstract Set<Name> getNonDeclaredVariableNames();
 
-    protected boolean isDeclaredFunctionAvailable(@NotNull SimpleFunctionDescriptor function) {
-        Intrinsics.checkNotNullParameter(function, "function");
+    protected boolean isDeclaredFunctionAvailable(@NotNull SimpleFunctionDescriptor simpleFunctionDescriptor) {
+        Intrinsics.checkNotNullParameter(simpleFunctionDescriptor, "function");
         return true;
     }
 
     @NotNull
     protected final DeserializationContext getC() {
-        return this.f3947c;
+        return this.c;
     }
 
-    protected DeserializedMemberScope(@NotNull DeserializationContext c, @NotNull List<ProtoBuf.Function> functionList, @NotNull List<ProtoBuf.Property> propertyList, @NotNull List<ProtoBuf.TypeAlias> typeAliasList, @NotNull final Function0<? extends Collection<Name>> classNames) {
-        Intrinsics.checkNotNullParameter(c, "c");
-        Intrinsics.checkNotNullParameter(functionList, "functionList");
-        Intrinsics.checkNotNullParameter(propertyList, "propertyList");
-        Intrinsics.checkNotNullParameter(typeAliasList, "typeAliasList");
-        Intrinsics.checkNotNullParameter(classNames, "classNames");
-        this.f3947c = c;
-        this.impl = createImplementation(functionList, propertyList, typeAliasList);
-        this.classNames$delegate = c.getStorageManager().createLazyValue(new Function0(classNames) { // from class: kotlin.reflect.jvm.internal.impl.serialization.deserialization.descriptors.DeserializedMemberScope$$Lambda$0
+    protected DeserializedMemberScope(@NotNull DeserializationContext deserializationContext, @NotNull List<ProtoBuf.Function> list, @NotNull List<ProtoBuf.Property> list2, @NotNull List<ProtoBuf.TypeAlias> list3, @NotNull final Function0<? extends Collection<Name>> function0) {
+        Intrinsics.checkNotNullParameter(deserializationContext, "c");
+        Intrinsics.checkNotNullParameter(list, "functionList");
+        Intrinsics.checkNotNullParameter(list2, "propertyList");
+        Intrinsics.checkNotNullParameter(list3, "typeAliasList");
+        Intrinsics.checkNotNullParameter(function0, "classNames");
+        this.c = deserializationContext;
+        this.impl = createImplementation(list, list2, list3);
+        this.classNames$delegate = deserializationContext.getStorageManager().createLazyValue(new Function0(function0) { // from class: kotlin.reflect.jvm.internal.impl.serialization.deserialization.descriptors.DeserializedMemberScope$$Lambda$0
             private final Function0 arg$0;
 
             {
-                this.arg$0 = classNames;
+                this.arg$0 = function0;
             }
 
-            @Override // kotlin.jvm.functions.Function0
             public Object invoke() {
                 return DeserializedMemberScope.classNames_delegate$lambda$0(this.arg$0);
             }
         });
-        this.classifierNamesLazy$delegate = c.getStorageManager().createNullableLazyValue(new Function0(this) { // from class: kotlin.reflect.jvm.internal.impl.serialization.deserialization.descriptors.DeserializedMemberScope$$Lambda$1
+        this.classifierNamesLazy$delegate = deserializationContext.getStorageManager().createNullableLazyValue(new Function0(this) { // from class: kotlin.reflect.jvm.internal.impl.serialization.deserialization.descriptors.DeserializedMemberScope$$Lambda$1
             private final DeserializedMemberScope arg$0;
 
             {
                 this.arg$0 = this;
             }
 
-            @Override // kotlin.jvm.functions.Function0
             public Object invoke() {
                 return DeserializedMemberScope.classifierNamesLazy_delegate$lambda$1(this.arg$0);
             }
@@ -165,7 +161,7 @@ public abstract class DeserializedMemberScope extends MemberScopeImpl {
         if (nonDeclaredClassifierNames == null) {
             return null;
         }
-        return SetsKt.plus(SetsKt.plus((Set) deserializedMemberScope.getClassNames$deserialization(), (Iterable) deserializedMemberScope.impl.getTypeAliasNames()), (Iterable) nonDeclaredClassifierNames);
+        return SetsKt.plus(SetsKt.plus(deserializedMemberScope.getClassNames$deserialization(), deserializedMemberScope.impl.getTypeAliasNames()), nonDeclaredClassifierNames);
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.resolve.scopes.MemberScopeImpl, kotlin.reflect.jvm.internal.impl.resolve.scopes.MemberScope
@@ -188,10 +184,10 @@ public abstract class DeserializedMemberScope extends MemberScopeImpl {
 
     @Override // kotlin.reflect.jvm.internal.impl.resolve.scopes.MemberScopeImpl, kotlin.reflect.jvm.internal.impl.resolve.scopes.MemberScope, kotlin.reflect.jvm.internal.impl.resolve.scopes.ResolutionScope
     @NotNull
-    public Collection<SimpleFunctionDescriptor> getContributedFunctions(@NotNull Name name, @NotNull LookupLocation location) {
+    public Collection<SimpleFunctionDescriptor> getContributedFunctions(@NotNull Name name, @NotNull LookupLocation lookupLocation) {
         Intrinsics.checkNotNullParameter(name, "name");
-        Intrinsics.checkNotNullParameter(location, "location");
-        return this.impl.getContributedFunctions(name, location);
+        Intrinsics.checkNotNullParameter(lookupLocation, "location");
+        return this.impl.getContributedFunctions(name, lookupLocation);
     }
 
     private final TypeAliasDescriptor getTypeAliasByName(Name name) {
@@ -200,33 +196,33 @@ public abstract class DeserializedMemberScope extends MemberScopeImpl {
 
     @Override // kotlin.reflect.jvm.internal.impl.resolve.scopes.MemberScopeImpl, kotlin.reflect.jvm.internal.impl.resolve.scopes.MemberScope
     @NotNull
-    public Collection<PropertyDescriptor> getContributedVariables(@NotNull Name name, @NotNull LookupLocation location) {
+    public Collection<PropertyDescriptor> getContributedVariables(@NotNull Name name, @NotNull LookupLocation lookupLocation) {
         Intrinsics.checkNotNullParameter(name, "name");
-        Intrinsics.checkNotNullParameter(location, "location");
-        return this.impl.getContributedVariables(name, location);
+        Intrinsics.checkNotNullParameter(lookupLocation, "location");
+        return this.impl.getContributedVariables(name, lookupLocation);
     }
 
     @NotNull
-    protected final Collection<DeclarationDescriptor> computeDescriptors(@NotNull DescriptorKindFilter kindFilter, @NotNull Function1<? super Name, Boolean> nameFilter, @NotNull LookupLocation location) {
-        Intrinsics.checkNotNullParameter(kindFilter, "kindFilter");
-        Intrinsics.checkNotNullParameter(nameFilter, "nameFilter");
-        Intrinsics.checkNotNullParameter(location, "location");
+    protected final Collection<DeclarationDescriptor> computeDescriptors(@NotNull DescriptorKindFilter descriptorKindFilter, @NotNull Function1<? super Name, Boolean> function1, @NotNull LookupLocation lookupLocation) {
+        Intrinsics.checkNotNullParameter(descriptorKindFilter, "kindFilter");
+        Intrinsics.checkNotNullParameter(function1, "nameFilter");
+        Intrinsics.checkNotNullParameter(lookupLocation, "location");
         ArrayList arrayList = new ArrayList(0);
         DescriptorKindFilter.Companion companion = DescriptorKindFilter.Companion;
-        if (kindFilter.acceptsKinds(companion.getSINGLETON_CLASSIFIERS_MASK())) {
-            addEnumEntryDescriptors(arrayList, nameFilter);
+        if (descriptorKindFilter.acceptsKinds(companion.getSINGLETON_CLASSIFIERS_MASK())) {
+            addEnumEntryDescriptors(arrayList, function1);
         }
-        this.impl.addFunctionsAndPropertiesTo(arrayList, kindFilter, nameFilter, location);
-        if (kindFilter.acceptsKinds(companion.getCLASSIFIERS_MASK())) {
+        this.impl.addFunctionsAndPropertiesTo(arrayList, descriptorKindFilter, function1, lookupLocation);
+        if (descriptorKindFilter.acceptsKinds(companion.getCLASSIFIERS_MASK())) {
             for (Name name : getClassNames$deserialization()) {
-                if (nameFilter.invoke(name).booleanValue()) {
+                if (((Boolean) function1.invoke(name)).booleanValue()) {
                     kotlin.reflect.jvm.internal.impl.utils.CollectionsKt.addIfNotNull(arrayList, deserializeClass(name));
                 }
             }
         }
-        if (kindFilter.acceptsKinds(DescriptorKindFilter.Companion.getTYPE_ALIASES_MASK())) {
+        if (descriptorKindFilter.acceptsKinds(DescriptorKindFilter.Companion.getTYPE_ALIASES_MASK())) {
             for (Name name2 : this.impl.getTypeAliasNames()) {
-                if (nameFilter.invoke(name2).booleanValue()) {
+                if (((Boolean) function1.invoke(name2)).booleanValue()) {
                     kotlin.reflect.jvm.internal.impl.utils.CollectionsKt.addIfNotNull(arrayList, this.impl.getTypeAliasByName(name2));
                 }
             }
@@ -237,9 +233,9 @@ public abstract class DeserializedMemberScope extends MemberScopeImpl {
     @Override // kotlin.reflect.jvm.internal.impl.resolve.scopes.MemberScopeImpl, kotlin.reflect.jvm.internal.impl.resolve.scopes.ResolutionScope
     @Nullable
     /* JADX INFO: renamed from: getContributedClassifier */
-    public ClassifierDescriptor mo5741getContributedClassifier(@NotNull Name name, @NotNull LookupLocation location) {
+    public ClassifierDescriptor mo34getContributedClassifier(@NotNull Name name, @NotNull LookupLocation lookupLocation) {
         Intrinsics.checkNotNullParameter(name, "name");
-        Intrinsics.checkNotNullParameter(location, "location");
+        Intrinsics.checkNotNullParameter(lookupLocation, "location");
         if (hasClass(name)) {
             return deserializeClass(name);
         }
@@ -250,7 +246,7 @@ public abstract class DeserializedMemberScope extends MemberScopeImpl {
     }
 
     private final ClassDescriptor deserializeClass(Name name) {
-        return this.f3947c.getComponents().deserializeClass(createClassId(name));
+        return this.c.getComponents().deserializeClass(createClassId(name));
     }
 
     protected boolean hasClass(@NotNull Name name) {
@@ -259,7 +255,7 @@ public abstract class DeserializedMemberScope extends MemberScopeImpl {
     }
 
     private final Implementation createImplementation(List list, List list2, List list3) {
-        if (this.f3947c.getComponents().getConfiguration().getPreserveDeclarationsOrdering()) {
+        if (this.c.getComponents().getConfiguration().getPreserveDeclarationsOrdering()) {
             return new NoReorderImplementation(this, list, list2, list3);
         }
         return new OptimizedImplementation(this, list, list2, list3);
@@ -278,14 +274,14 @@ public abstract class DeserializedMemberScope extends MemberScopeImpl {
         private final Map typeAliasBytes;
         private final NotNullLazyValue variableNames$delegate;
 
-        public OptimizedImplementation(DeserializedMemberScope deserializedMemberScope, List functionList, List propertyList, List typeAliasList) throws IOException {
+        public OptimizedImplementation(DeserializedMemberScope deserializedMemberScope, List list, List list2, List list3) throws IOException {
             Map mapEmptyMap;
-            Intrinsics.checkNotNullParameter(functionList, "functionList");
-            Intrinsics.checkNotNullParameter(propertyList, "propertyList");
-            Intrinsics.checkNotNullParameter(typeAliasList, "typeAliasList");
+            Intrinsics.checkNotNullParameter(list, "functionList");
+            Intrinsics.checkNotNullParameter(list2, "propertyList");
+            Intrinsics.checkNotNullParameter(list3, "typeAliasList");
             this.this$0 = deserializedMemberScope;
             LinkedHashMap linkedHashMap = new LinkedHashMap();
-            for (Object obj : functionList) {
+            for (Object obj : list) {
                 Name name = NameResolverUtilKt.getName(deserializedMemberScope.getC().getNameResolver(), ((ProtoBuf.Function) ((MessageLite) obj)).getName());
                 Object arrayList = linkedHashMap.get(name);
                 if (arrayList == null) {
@@ -297,7 +293,7 @@ public abstract class DeserializedMemberScope extends MemberScopeImpl {
             this.functionProtosBytes = packToByteArray(linkedHashMap);
             DeserializedMemberScope deserializedMemberScope2 = this.this$0;
             LinkedHashMap linkedHashMap2 = new LinkedHashMap();
-            for (Object obj2 : propertyList) {
+            for (Object obj2 : list2) {
                 Name name2 = NameResolverUtilKt.getName(deserializedMemberScope2.getC().getNameResolver(), ((ProtoBuf.Property) ((MessageLite) obj2)).getName());
                 Object arrayList2 = linkedHashMap2.get(name2);
                 if (arrayList2 == null) {
@@ -310,7 +306,7 @@ public abstract class DeserializedMemberScope extends MemberScopeImpl {
             if (this.this$0.getC().getComponents().getConfiguration().getTypeAliasesAllowed()) {
                 DeserializedMemberScope deserializedMemberScope3 = this.this$0;
                 LinkedHashMap linkedHashMap3 = new LinkedHashMap();
-                for (Object obj3 : typeAliasList) {
+                for (Object obj3 : list3) {
                     Name name3 = NameResolverUtilKt.getName(deserializedMemberScope3.getC().getNameResolver(), ((ProtoBuf.TypeAlias) ((MessageLite) obj3)).getName());
                     Object arrayList3 = linkedHashMap3.get(name3);
                     if (arrayList3 == null) {
@@ -331,7 +327,6 @@ public abstract class DeserializedMemberScope extends MemberScopeImpl {
                     this.arg$0 = this;
                 }
 
-                @Override // kotlin.jvm.functions.Function1
                 public Object invoke(Object obj4) {
                     return DeserializedMemberScope.OptimizedImplementation.functions$lambda$5(this.arg$0, (Name) obj4);
                 }
@@ -343,7 +338,6 @@ public abstract class DeserializedMemberScope extends MemberScopeImpl {
                     this.arg$0 = this;
                 }
 
-                @Override // kotlin.jvm.functions.Function1
                 public Object invoke(Object obj4) {
                     return DeserializedMemberScope.OptimizedImplementation.properties$lambda$6(this.arg$0, (Name) obj4);
                 }
@@ -355,7 +349,6 @@ public abstract class DeserializedMemberScope extends MemberScopeImpl {
                     this.arg$0 = this;
                 }
 
-                @Override // kotlin.jvm.functions.Function1
                 public Object invoke(Object obj4) {
                     return DeserializedMemberScope.OptimizedImplementation.typeAliasByName$lambda$7(this.arg$0, (Name) obj4);
                 }
@@ -371,7 +364,6 @@ public abstract class DeserializedMemberScope extends MemberScopeImpl {
                     this.arg$1 = deserializedMemberScope4;
                 }
 
-                @Override // kotlin.jvm.functions.Function0
                 public Object invoke() {
                     return DeserializedMemberScope.OptimizedImplementation.functionNames_delegate$lambda$8(this.arg$0, this.arg$1);
                 }
@@ -387,7 +379,6 @@ public abstract class DeserializedMemberScope extends MemberScopeImpl {
                     this.arg$1 = deserializedMemberScope5;
                 }
 
-                @Override // kotlin.jvm.functions.Function0
                 public Object invoke() {
                     return DeserializedMemberScope.OptimizedImplementation.variableNames_delegate$lambda$9(this.arg$0, this.arg$1);
                 }
@@ -395,21 +386,21 @@ public abstract class DeserializedMemberScope extends MemberScopeImpl {
         }
 
         /* JADX INFO: Access modifiers changed from: private */
-        public static final Collection functions$lambda$5(OptimizedImplementation optimizedImplementation, Name it) {
-            Intrinsics.checkNotNullParameter(it, "it");
-            return optimizedImplementation.computeFunctions(it);
+        public static final Collection functions$lambda$5(OptimizedImplementation optimizedImplementation, Name name) {
+            Intrinsics.checkNotNullParameter(name, "it");
+            return optimizedImplementation.computeFunctions(name);
         }
 
         /* JADX INFO: Access modifiers changed from: private */
-        public static final Collection properties$lambda$6(OptimizedImplementation optimizedImplementation, Name it) {
-            Intrinsics.checkNotNullParameter(it, "it");
-            return optimizedImplementation.computeProperties(it);
+        public static final Collection properties$lambda$6(OptimizedImplementation optimizedImplementation, Name name) {
+            Intrinsics.checkNotNullParameter(name, "it");
+            return optimizedImplementation.computeProperties(name);
         }
 
         /* JADX INFO: Access modifiers changed from: private */
-        public static final TypeAliasDescriptor typeAliasByName$lambda$7(OptimizedImplementation optimizedImplementation, Name it) {
-            Intrinsics.checkNotNullParameter(it, "it");
-            return optimizedImplementation.createTypeAlias(it);
+        public static final TypeAliasDescriptor typeAliasByName$lambda$7(OptimizedImplementation optimizedImplementation, Name name) {
+            Intrinsics.checkNotNullParameter(name, "it");
+            return optimizedImplementation.createTypeAlias(name);
         }
 
         @Override // kotlin.reflect.jvm.internal.impl.serialization.deserialization.descriptors.DeserializedMemberScope.Implementation
@@ -419,7 +410,7 @@ public abstract class DeserializedMemberScope extends MemberScopeImpl {
 
         /* JADX INFO: Access modifiers changed from: private */
         public static final Set functionNames_delegate$lambda$8(OptimizedImplementation optimizedImplementation, DeserializedMemberScope deserializedMemberScope) {
-            return SetsKt.plus(optimizedImplementation.functionProtosBytes.keySet(), (Iterable) deserializedMemberScope.getNonDeclaredFunctionNames());
+            return SetsKt.plus(optimizedImplementation.functionProtosBytes.keySet(), deserializedMemberScope.getNonDeclaredFunctionNames());
         }
 
         @Override // kotlin.reflect.jvm.internal.impl.serialization.deserialization.descriptors.DeserializedMemberScope.Implementation
@@ -429,7 +420,7 @@ public abstract class DeserializedMemberScope extends MemberScopeImpl {
 
         /* JADX INFO: Access modifiers changed from: private */
         public static final Set variableNames_delegate$lambda$9(OptimizedImplementation optimizedImplementation, DeserializedMemberScope deserializedMemberScope) {
-            return SetsKt.plus(optimizedImplementation.propertyProtosBytes.keySet(), (Iterable) deserializedMemberScope.getNonDeclaredVariableNames());
+            return SetsKt.plus(optimizedImplementation.propertyProtosBytes.keySet(), deserializedMemberScope.getNonDeclaredVariableNames());
         }
 
         @Override // kotlin.reflect.jvm.internal.impl.serialization.deserialization.descriptors.DeserializedMemberScope.Implementation
@@ -441,12 +432,12 @@ public abstract class DeserializedMemberScope extends MemberScopeImpl {
         private final Collection computeFunctions(Name name) {
             List<ProtoBuf.Function> listEmptyList;
             Map map = this.functionProtosBytes;
-            Parser<ProtoBuf.Function> PARSER = ProtoBuf.Function.PARSER;
-            Intrinsics.checkNotNullExpressionValue(PARSER, "PARSER");
+            Parser<ProtoBuf.Function> parser = ProtoBuf.Function.PARSER;
+            Intrinsics.checkNotNullExpressionValue(parser, "PARSER");
             DeserializedMemberScope deserializedMemberScope = this.this$0;
             byte[] bArr = (byte[]) map.get(name);
             if (bArr != null) {
-                listEmptyList = SequencesKt.toList(SequencesKt.generateSequence(new C7173xb5e458c1(PARSER, new ByteArrayInputStream(bArr), this.this$0)));
+                listEmptyList = SequencesKt.toList(SequencesKt.generateSequence(new DeserializedMemberScope$OptimizedImplementation$computeDescriptors$1$1(parser, new ByteArrayInputStream(bArr), this.this$0)));
                 if (listEmptyList == null) {
                     listEmptyList = CollectionsKt.emptyList();
                 }
@@ -473,12 +464,12 @@ public abstract class DeserializedMemberScope extends MemberScopeImpl {
         private final Collection computeProperties(Name name) {
             List<ProtoBuf.Property> listEmptyList;
             Map map = this.propertyProtosBytes;
-            Parser<ProtoBuf.Property> PARSER = ProtoBuf.Property.PARSER;
-            Intrinsics.checkNotNullExpressionValue(PARSER, "PARSER");
+            Parser<ProtoBuf.Property> parser = ProtoBuf.Property.PARSER;
+            Intrinsics.checkNotNullExpressionValue(parser, "PARSER");
             DeserializedMemberScope deserializedMemberScope = this.this$0;
             byte[] bArr = (byte[]) map.get(name);
             if (bArr != null) {
-                listEmptyList = SequencesKt.toList(SequencesKt.generateSequence(new C7173xb5e458c1(PARSER, new ByteArrayInputStream(bArr), this.this$0)));
+                listEmptyList = SequencesKt.toList(SequencesKt.generateSequence(new DeserializedMemberScope$OptimizedImplementation$computeDescriptors$1$1(parser, new ByteArrayInputStream(bArr), this.this$0)));
                 if (listEmptyList == null) {
                     listEmptyList = CollectionsKt.emptyList();
                 }
@@ -508,9 +499,9 @@ public abstract class DeserializedMemberScope extends MemberScopeImpl {
         }
 
         @Override // kotlin.reflect.jvm.internal.impl.serialization.deserialization.descriptors.DeserializedMemberScope.Implementation
-        public Collection getContributedFunctions(Name name, LookupLocation location) {
+        public Collection getContributedFunctions(Name name, LookupLocation lookupLocation) {
             Intrinsics.checkNotNullParameter(name, "name");
-            Intrinsics.checkNotNullParameter(location, "location");
+            Intrinsics.checkNotNullParameter(lookupLocation, "location");
             return !getFunctionNames().contains(name) ? CollectionsKt.emptyList() : (Collection) this.functions.invoke(name);
         }
 
@@ -521,43 +512,43 @@ public abstract class DeserializedMemberScope extends MemberScopeImpl {
         }
 
         @Override // kotlin.reflect.jvm.internal.impl.serialization.deserialization.descriptors.DeserializedMemberScope.Implementation
-        public Collection getContributedVariables(Name name, LookupLocation location) {
+        public Collection getContributedVariables(Name name, LookupLocation lookupLocation) {
             Intrinsics.checkNotNullParameter(name, "name");
-            Intrinsics.checkNotNullParameter(location, "location");
+            Intrinsics.checkNotNullParameter(lookupLocation, "location");
             return !getVariableNames().contains(name) ? CollectionsKt.emptyList() : (Collection) this.properties.invoke(name);
         }
 
         @Override // kotlin.reflect.jvm.internal.impl.serialization.deserialization.descriptors.DeserializedMemberScope.Implementation
-        public void addFunctionsAndPropertiesTo(Collection result, DescriptorKindFilter kindFilter, Function1 nameFilter, LookupLocation location) {
-            Intrinsics.checkNotNullParameter(result, "result");
-            Intrinsics.checkNotNullParameter(kindFilter, "kindFilter");
-            Intrinsics.checkNotNullParameter(nameFilter, "nameFilter");
-            Intrinsics.checkNotNullParameter(location, "location");
-            if (kindFilter.acceptsKinds(DescriptorKindFilter.Companion.getVARIABLES_MASK())) {
+        public void addFunctionsAndPropertiesTo(Collection collection, DescriptorKindFilter descriptorKindFilter, Function1 function1, LookupLocation lookupLocation) {
+            Intrinsics.checkNotNullParameter(collection, "result");
+            Intrinsics.checkNotNullParameter(descriptorKindFilter, "kindFilter");
+            Intrinsics.checkNotNullParameter(function1, "nameFilter");
+            Intrinsics.checkNotNullParameter(lookupLocation, "location");
+            if (descriptorKindFilter.acceptsKinds(DescriptorKindFilter.Companion.getVARIABLES_MASK())) {
                 Set<Name> variableNames = getVariableNames();
                 ArrayList arrayList = new ArrayList();
                 for (Name name : variableNames) {
-                    if (((Boolean) nameFilter.invoke(name)).booleanValue()) {
-                        arrayList.addAll(getContributedVariables(name, location));
+                    if (((Boolean) function1.invoke(name)).booleanValue()) {
+                        arrayList.addAll(getContributedVariables(name, lookupLocation));
                     }
                 }
-                MemberComparator.NameAndTypeMemberComparator INSTANCE = MemberComparator.NameAndTypeMemberComparator.INSTANCE;
-                Intrinsics.checkNotNullExpressionValue(INSTANCE, "INSTANCE");
-                CollectionsKt.sortWith(arrayList, INSTANCE);
-                result.addAll(arrayList);
+                MemberComparator.NameAndTypeMemberComparator nameAndTypeMemberComparator = MemberComparator.NameAndTypeMemberComparator.INSTANCE;
+                Intrinsics.checkNotNullExpressionValue(nameAndTypeMemberComparator, "INSTANCE");
+                CollectionsKt.sortWith(arrayList, nameAndTypeMemberComparator);
+                collection.addAll(arrayList);
             }
-            if (kindFilter.acceptsKinds(DescriptorKindFilter.Companion.getFUNCTIONS_MASK())) {
+            if (descriptorKindFilter.acceptsKinds(DescriptorKindFilter.Companion.getFUNCTIONS_MASK())) {
                 Set<Name> functionNames = getFunctionNames();
                 ArrayList arrayList2 = new ArrayList();
                 for (Name name2 : functionNames) {
-                    if (((Boolean) nameFilter.invoke(name2)).booleanValue()) {
-                        arrayList2.addAll(getContributedFunctions(name2, location));
+                    if (((Boolean) function1.invoke(name2)).booleanValue()) {
+                        arrayList2.addAll(getContributedFunctions(name2, lookupLocation));
                     }
                 }
-                MemberComparator.NameAndTypeMemberComparator INSTANCE2 = MemberComparator.NameAndTypeMemberComparator.INSTANCE;
-                Intrinsics.checkNotNullExpressionValue(INSTANCE2, "INSTANCE");
-                CollectionsKt.sortWith(arrayList2, INSTANCE2);
-                result.addAll(arrayList2);
+                MemberComparator.NameAndTypeMemberComparator nameAndTypeMemberComparator2 = MemberComparator.NameAndTypeMemberComparator.INSTANCE;
+                Intrinsics.checkNotNullExpressionValue(nameAndTypeMemberComparator2, "INSTANCE");
+                CollectionsKt.sortWith(arrayList2, nameAndTypeMemberComparator2);
+                collection.addAll(arrayList2);
             }
         }
 
@@ -597,14 +588,14 @@ public abstract class DeserializedMemberScope extends MemberScopeImpl {
         private final NotNullLazyValue typeAliasesByName$delegate;
         private final NotNullLazyValue variableNames$delegate;
 
-        public NoReorderImplementation(final DeserializedMemberScope deserializedMemberScope, List functionList, List propertyList, List typeAliasList) {
-            Intrinsics.checkNotNullParameter(functionList, "functionList");
-            Intrinsics.checkNotNullParameter(propertyList, "propertyList");
-            Intrinsics.checkNotNullParameter(typeAliasList, "typeAliasList");
+        public NoReorderImplementation(final DeserializedMemberScope deserializedMemberScope, List list, List list2, List list3) {
+            Intrinsics.checkNotNullParameter(list, "functionList");
+            Intrinsics.checkNotNullParameter(list2, "propertyList");
+            Intrinsics.checkNotNullParameter(list3, "typeAliasList");
             this.this$0 = deserializedMemberScope;
-            this.functionList = functionList;
-            this.propertyList = propertyList;
-            this.typeAliasList = deserializedMemberScope.getC().getComponents().getConfiguration().getTypeAliasesAllowed() ? typeAliasList : CollectionsKt.emptyList();
+            this.functionList = list;
+            this.propertyList = list2;
+            this.typeAliasList = deserializedMemberScope.getC().getComponents().getConfiguration().getTypeAliasesAllowed() ? list3 : CollectionsKt.emptyList();
             this.declaredFunctions$delegate = deserializedMemberScope.getC().getStorageManager().createLazyValue(new Function0(this) { // from class: kotlin.reflect.jvm.internal.impl.serialization.deserialization.descriptors.DeserializedMemberScope$NoReorderImplementation$$Lambda$0
                 private final DeserializedMemberScope.NoReorderImplementation arg$0;
 
@@ -612,7 +603,6 @@ public abstract class DeserializedMemberScope extends MemberScopeImpl {
                     this.arg$0 = this;
                 }
 
-                @Override // kotlin.jvm.functions.Function0
                 public Object invoke() {
                     return this.arg$0.computeFunctions();
                 }
@@ -624,7 +614,6 @@ public abstract class DeserializedMemberScope extends MemberScopeImpl {
                     this.arg$0 = this;
                 }
 
-                @Override // kotlin.jvm.functions.Function0
                 public Object invoke() {
                     return this.arg$0.computeProperties();
                 }
@@ -636,7 +625,6 @@ public abstract class DeserializedMemberScope extends MemberScopeImpl {
                     this.arg$0 = this;
                 }
 
-                @Override // kotlin.jvm.functions.Function0
                 public Object invoke() {
                     return this.arg$0.computeTypeAliases();
                 }
@@ -648,7 +636,6 @@ public abstract class DeserializedMemberScope extends MemberScopeImpl {
                     this.arg$0 = this;
                 }
 
-                @Override // kotlin.jvm.functions.Function0
                 public Object invoke() {
                     return DeserializedMemberScope.NoReorderImplementation.allFunctions_delegate$lambda$3(this.arg$0);
                 }
@@ -660,7 +647,6 @@ public abstract class DeserializedMemberScope extends MemberScopeImpl {
                     this.arg$0 = this;
                 }
 
-                @Override // kotlin.jvm.functions.Function0
                 public Object invoke() {
                     return DeserializedMemberScope.NoReorderImplementation.allProperties_delegate$lambda$4(this.arg$0);
                 }
@@ -672,7 +658,6 @@ public abstract class DeserializedMemberScope extends MemberScopeImpl {
                     this.arg$0 = this;
                 }
 
-                @Override // kotlin.jvm.functions.Function0
                 public Object invoke() {
                     return DeserializedMemberScope.NoReorderImplementation.typeAliasesByName_delegate$lambda$6(this.arg$0);
                 }
@@ -684,7 +669,6 @@ public abstract class DeserializedMemberScope extends MemberScopeImpl {
                     this.arg$0 = this;
                 }
 
-                @Override // kotlin.jvm.functions.Function0
                 public Object invoke() {
                     return DeserializedMemberScope.NoReorderImplementation.functionsByName_delegate$lambda$8(this.arg$0);
                 }
@@ -696,7 +680,6 @@ public abstract class DeserializedMemberScope extends MemberScopeImpl {
                     this.arg$0 = this;
                 }
 
-                @Override // kotlin.jvm.functions.Function0
                 public Object invoke() {
                     return DeserializedMemberScope.NoReorderImplementation.propertiesByName_delegate$lambda$10(this.arg$0);
                 }
@@ -710,7 +693,6 @@ public abstract class DeserializedMemberScope extends MemberScopeImpl {
                     this.arg$1 = deserializedMemberScope;
                 }
 
-                @Override // kotlin.jvm.functions.Function0
                 public Object invoke() {
                     return DeserializedMemberScope.NoReorderImplementation.functionNames_delegate$lambda$12(this.arg$0, this.arg$1);
                 }
@@ -724,7 +706,6 @@ public abstract class DeserializedMemberScope extends MemberScopeImpl {
                     this.arg$1 = deserializedMemberScope;
                 }
 
-                @Override // kotlin.jvm.functions.Function0
                 public Object invoke() {
                     return DeserializedMemberScope.NoReorderImplementation.variableNames_delegate$lambda$14(this.arg$0, this.arg$1);
                 }
@@ -745,7 +726,7 @@ public abstract class DeserializedMemberScope extends MemberScopeImpl {
 
         /* JADX INFO: Access modifiers changed from: private */
         public static final List allFunctions_delegate$lambda$3(NoReorderImplementation noReorderImplementation) {
-            return CollectionsKt.plus((Collection) noReorderImplementation.getDeclaredFunctions(), (Iterable) noReorderImplementation.computeAllNonDeclaredFunctions());
+            return CollectionsKt.plus(noReorderImplementation.getDeclaredFunctions(), noReorderImplementation.computeAllNonDeclaredFunctions());
         }
 
         private final List getAllFunctions() {
@@ -754,7 +735,7 @@ public abstract class DeserializedMemberScope extends MemberScopeImpl {
 
         /* JADX INFO: Access modifiers changed from: private */
         public static final List allProperties_delegate$lambda$4(NoReorderImplementation noReorderImplementation) {
-            return CollectionsKt.plus((Collection) noReorderImplementation.getDeclaredProperties(), (Iterable) noReorderImplementation.computeAllNonDeclaredProperties());
+            return CollectionsKt.plus(noReorderImplementation.getDeclaredProperties(), noReorderImplementation.computeAllNonDeclaredProperties());
         }
 
         private final List getAllProperties() {
@@ -833,7 +814,7 @@ public abstract class DeserializedMemberScope extends MemberScopeImpl {
             while (it.hasNext()) {
                 linkedHashSet.add(NameResolverUtilKt.getName(deserializedMemberScope2.getC().getNameResolver(), ((ProtoBuf.Function) ((MessageLite) it.next())).getName()));
             }
-            return SetsKt.plus((Set) linkedHashSet, (Iterable) deserializedMemberScope.getNonDeclaredFunctionNames());
+            return SetsKt.plus(linkedHashSet, deserializedMemberScope.getNonDeclaredFunctionNames());
         }
 
         @Override // kotlin.reflect.jvm.internal.impl.serialization.deserialization.descriptors.DeserializedMemberScope.Implementation
@@ -850,7 +831,7 @@ public abstract class DeserializedMemberScope extends MemberScopeImpl {
             while (it.hasNext()) {
                 linkedHashSet.add(NameResolverUtilKt.getName(deserializedMemberScope2.getC().getNameResolver(), ((ProtoBuf.Property) ((MessageLite) it.next())).getName()));
             }
-            return SetsKt.plus((Set) linkedHashSet, (Iterable) deserializedMemberScope.getNonDeclaredVariableNames());
+            return SetsKt.plus(linkedHashSet, deserializedMemberScope.getNonDeclaredVariableNames());
         }
 
         @Override // kotlin.reflect.jvm.internal.impl.serialization.deserialization.descriptors.DeserializedMemberScope.Implementation
@@ -962,10 +943,10 @@ public abstract class DeserializedMemberScope extends MemberScopeImpl {
         }
 
         @Override // kotlin.reflect.jvm.internal.impl.serialization.deserialization.descriptors.DeserializedMemberScope.Implementation
-        public Collection getContributedFunctions(Name name, LookupLocation location) {
+        public Collection getContributedFunctions(Name name, LookupLocation lookupLocation) {
             Collection collection;
             Intrinsics.checkNotNullParameter(name, "name");
-            Intrinsics.checkNotNullParameter(location, "location");
+            Intrinsics.checkNotNullParameter(lookupLocation, "location");
             return (getFunctionNames().contains(name) && (collection = (Collection) getFunctionsByName().get(name)) != null) ? collection : CollectionsKt.emptyList();
         }
 
@@ -976,34 +957,34 @@ public abstract class DeserializedMemberScope extends MemberScopeImpl {
         }
 
         @Override // kotlin.reflect.jvm.internal.impl.serialization.deserialization.descriptors.DeserializedMemberScope.Implementation
-        public Collection getContributedVariables(Name name, LookupLocation location) {
+        public Collection getContributedVariables(Name name, LookupLocation lookupLocation) {
             Collection collection;
             Intrinsics.checkNotNullParameter(name, "name");
-            Intrinsics.checkNotNullParameter(location, "location");
+            Intrinsics.checkNotNullParameter(lookupLocation, "location");
             return (getVariableNames().contains(name) && (collection = (Collection) getPropertiesByName().get(name)) != null) ? collection : CollectionsKt.emptyList();
         }
 
         @Override // kotlin.reflect.jvm.internal.impl.serialization.deserialization.descriptors.DeserializedMemberScope.Implementation
-        public void addFunctionsAndPropertiesTo(Collection result, DescriptorKindFilter kindFilter, Function1 nameFilter, LookupLocation location) {
-            Intrinsics.checkNotNullParameter(result, "result");
-            Intrinsics.checkNotNullParameter(kindFilter, "kindFilter");
-            Intrinsics.checkNotNullParameter(nameFilter, "nameFilter");
-            Intrinsics.checkNotNullParameter(location, "location");
-            if (kindFilter.acceptsKinds(DescriptorKindFilter.Companion.getVARIABLES_MASK())) {
+        public void addFunctionsAndPropertiesTo(Collection collection, DescriptorKindFilter descriptorKindFilter, Function1 function1, LookupLocation lookupLocation) {
+            Intrinsics.checkNotNullParameter(collection, "result");
+            Intrinsics.checkNotNullParameter(descriptorKindFilter, "kindFilter");
+            Intrinsics.checkNotNullParameter(function1, "nameFilter");
+            Intrinsics.checkNotNullParameter(lookupLocation, "location");
+            if (descriptorKindFilter.acceptsKinds(DescriptorKindFilter.Companion.getVARIABLES_MASK())) {
                 for (Object obj : getAllProperties()) {
                     Name name = ((PropertyDescriptor) obj).getName();
                     Intrinsics.checkNotNullExpressionValue(name, "getName(...)");
-                    if (((Boolean) nameFilter.invoke(name)).booleanValue()) {
-                        result.add(obj);
+                    if (((Boolean) function1.invoke(name)).booleanValue()) {
+                        collection.add(obj);
                     }
                 }
             }
-            if (kindFilter.acceptsKinds(DescriptorKindFilter.Companion.getFUNCTIONS_MASK())) {
+            if (descriptorKindFilter.acceptsKinds(DescriptorKindFilter.Companion.getFUNCTIONS_MASK())) {
                 for (Object obj2 : getAllFunctions()) {
                     Name name2 = ((SimpleFunctionDescriptor) obj2).getName();
                     Intrinsics.checkNotNullExpressionValue(name2, "getName(...)");
-                    if (((Boolean) nameFilter.invoke(name2)).booleanValue()) {
-                        result.add(obj2);
+                    if (((Boolean) function1.invoke(name2)).booleanValue()) {
+                        collection.add(obj2);
                     }
                 }
             }

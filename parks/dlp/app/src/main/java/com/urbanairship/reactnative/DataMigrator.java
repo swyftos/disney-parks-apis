@@ -2,8 +2,6 @@ package com.urbanairship.reactnative;
 
 import android.content.Context;
 import android.content.SharedPreferences;
-import com.urbanairship.AirshipConfigOptions;
-import com.urbanairship.actions.EnableFeatureAction;
 import com.urbanairship.android.framework.proxy.NotificationConfig;
 import com.urbanairship.android.framework.proxy.ProxyConfig;
 import com.urbanairship.android.framework.proxy.ProxyLogger;
@@ -24,11 +22,11 @@ import kotlin.jvm.internal.SourceDebugExtension;
 import kotlin.text.StringsKt;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0000\u0018\u0000 \u000e2\u00020\u0001:\u0001\u000eB\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u000e\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\rR\u0018\u0010\u0006\u001a\n \b*\u0004\u0018\u00010\u00070\u0007X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\t¨\u0006\u000f"}, m1836d2 = {"Lcom/urbanairship/reactnative/DataMigrator;", "", "context", "Landroid/content/Context;", "<init>", "(Landroid/content/Context;)V", PreferenceCenter.DEEP_LINK_HOST, "Landroid/content/SharedPreferences;", "kotlin.jvm.PlatformType", "Landroid/content/SharedPreferences;", "migrateData", "", "proxyStore", "Lcom/urbanairship/android/framework/proxy/ProxyStore;", "Companion", "ua_react-native-airship_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0000\u0018\u0000 \u000e2\u00020\u0001:\u0001\u000eB\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u000e\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\rR\u0018\u0010\u0006\u001a\n \b*\u0004\u0018\u00010\u00070\u0007X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\t¨\u0006\u000f"}, d2 = {"Lcom/urbanairship/reactnative/DataMigrator;", "", "context", "Landroid/content/Context;", "<init>", "(Landroid/content/Context;)V", PreferenceCenter.DEEP_LINK_HOST, "Landroid/content/SharedPreferences;", "kotlin.jvm.PlatformType", "Landroid/content/SharedPreferences;", "migrateData", "", "proxyStore", "Lcom/urbanairship/android/framework/proxy/ProxyStore;", "Companion", "ua_react-native-airship_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nDataMigrator.kt\nKotlin\n*S Kotlin\n*F\n+ 1 DataMigrator.kt\ncom/urbanairship/reactnative/DataMigrator\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n+ 3 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 4 Maps.kt\nkotlin/collections/MapsKt__MapsKt\n+ 5 _Maps.kt\nkotlin/collections/MapsKt___MapsKt\n*L\n1#1,118:1\n1611#2,9:119\n1863#2:128\n1864#2:130\n1620#2:131\n1246#2,4:141\n1#3:129\n535#4:132\n520#4,6:133\n462#4:139\n412#4:140\n216#5,2:145\n*S KotlinDebug\n*F\n+ 1 DataMigrator.kt\ncom/urbanairship/reactnative/DataMigrator\n*L\n51#1:119,9\n51#1:128\n51#1:130\n51#1:131\n81#1:141,4\n51#1:129\n79#1:132\n79#1:133,6\n81#1:139\n81#1:140\n87#1:145,2\n*E\n"})
 public final class DataMigrator {
-    private static final Map FEATURE_NAME_MAP = MapsKt.mapOf(TuplesKt.m1842to("FEATURE_NONE", "none"), TuplesKt.m1842to("FEATURE_IN_APP_AUTOMATION", AirshipConfigOptions.FEATURE_IN_APP_AUTOMATION), TuplesKt.m1842to("FEATURE_MESSAGE_CENTER", AirshipConfigOptions.FEATURE_MESSAGE_CENTER), TuplesKt.m1842to("FEATURE_PUSH", AirshipConfigOptions.FEATURE_PUSH), TuplesKt.m1842to("FEATURE_CHAT", "chat"), TuplesKt.m1842to("FEATURE_ANALYTICS", AirshipConfigOptions.FEATURE_ANALYTICS), TuplesKt.m1842to("FEATURE_TAGS_AND_ATTRIBUTES", AirshipConfigOptions.FEATURE_TAGS_AND_ATTRIBUTES), TuplesKt.m1842to("FEATURE_CONTACTS", AirshipConfigOptions.FEATURE_CONTACTS), TuplesKt.m1842to("FEATURE_LOCATION", EnableFeatureAction.FEATURE_LOCATION), TuplesKt.m1842to("FEATURE_ALL", AirshipConfigOptions.FEATURE_ALL));
+    private static final Map FEATURE_NAME_MAP = MapsKt.mapOf(TuplesKt.to("FEATURE_NONE", "none"), TuplesKt.to("FEATURE_IN_APP_AUTOMATION", "in_app_automation"), TuplesKt.to("FEATURE_MESSAGE_CENTER", "message_center"), TuplesKt.to("FEATURE_PUSH", "push"), TuplesKt.to("FEATURE_CHAT", "chat"), TuplesKt.to("FEATURE_ANALYTICS", "analytics"), TuplesKt.to("FEATURE_TAGS_AND_ATTRIBUTES", "tags_and_attributes"), TuplesKt.to("FEATURE_CONTACTS", "contacts"), TuplesKt.to("FEATURE_LOCATION", "location"), TuplesKt.to("FEATURE_ALL", "all"));
     private final SharedPreferences preferences;
 
     public DataMigrator(@NotNull Context context) {
@@ -68,7 +66,7 @@ public final class DataMigrator {
                 proxyStore.setAirshipConfig(new ProxyConfig(jsonMapBuild));
                 this.preferences.edit().remove("airship_config").apply();
             } catch (Exception e) {
-                ProxyLogger.error("Failed to migrate config", e);
+                ProxyLogger.error("Failed to migrate config", new Object[]{e});
             }
         }
         if (this.preferences.contains("com.urbanairship.auto_launch_message_center")) {
@@ -100,7 +98,7 @@ public final class DataMigrator {
         for (Map.Entry entry3 : linkedHashMap2.entrySet()) {
             Object key3 = entry3.getKey();
             Intrinsics.checkNotNullExpressionValue(key3, "<get-key>(...)");
-            proxyStore.setAutoLaunchPreferenceCenter(StringsKt.removePrefix((String) key3, (CharSequence) "preference_center_auto_launch_"), ((Boolean) entry3.getValue()).booleanValue());
+            proxyStore.setAutoLaunchPreferenceCenter(StringsKt.removePrefix((String) key3, "preference_center_auto_launch_"), ((Boolean) entry3.getValue()).booleanValue());
             this.preferences.edit().remove((String) entry3.getKey()).apply();
         }
     }

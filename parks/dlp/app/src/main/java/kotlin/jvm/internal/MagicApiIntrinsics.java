@@ -2,7 +2,7 @@ package kotlin.jvm.internal;
 
 import kotlin.SinceKotlin;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @SinceKotlin(version = "1.2")
 public class MagicApiIntrinsics {
     public static <T> T anyMagicApiCall(int i) {

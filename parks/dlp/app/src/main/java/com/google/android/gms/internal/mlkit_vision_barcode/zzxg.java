@@ -2,7 +2,7 @@ package com.google.android.gms.internal.mlkit_vision_barcode;
 
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzxg extends zzxn {
     private final float zza;
     private final float zzb;

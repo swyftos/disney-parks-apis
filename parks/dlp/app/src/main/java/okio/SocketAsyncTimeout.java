@@ -6,7 +6,7 @@ import java.net.SocketTimeoutException;
 import java.util.logging.Level;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class SocketAsyncTimeout extends AsyncTimeout {
     private final Socket socket;
 

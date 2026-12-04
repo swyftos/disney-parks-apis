@@ -6,7 +6,7 @@ import com.google.android.gms.maps.model.GroundOverlay;
 import com.google.android.gms.maps.model.GroundOverlayOptions;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class GroundOverlayManager extends MapObjectManager implements GoogleMap.OnGroundOverlayClickListener {
     @Override // com.google.maps.android.collections.MapObjectManager
     public /* bridge */ /* synthetic */ MapObjectManager.Collection getCollection(String str) {
@@ -46,7 +46,6 @@ public class GroundOverlayManager extends MapObjectManager implements GoogleMap.
         groundOverlay.remove();
     }
 
-    @Override // com.google.android.gms.maps.GoogleMap.OnGroundOverlayClickListener
     public void onGroundOverlayClick(@NonNull GroundOverlay groundOverlay) {
         Collection collection = (Collection) this.mAllObjects.get(groundOverlay);
         if (collection == null || collection.mGroundOverlayClickListener == null) {

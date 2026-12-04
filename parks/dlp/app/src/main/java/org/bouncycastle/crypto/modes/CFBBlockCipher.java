@@ -7,11 +7,9 @@ import org.bouncycastle.crypto.StreamBlockCipher;
 import org.bouncycastle.crypto.params.ParametersWithIV;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class CFBBlockCipher extends StreamBlockCipher {
-
-    /* JADX INFO: renamed from: IV */
-    private byte[] f4482IV;
+    private byte[] IV;
     private int blockSize;
     private int byteCount;
     private byte[] cfbOutV;
@@ -28,7 +26,7 @@ public class CFBBlockCipher extends StreamBlockCipher {
         }
         this.cipher = blockCipher;
         this.blockSize = i / 8;
-        this.f4482IV = new byte[blockCipher.getBlockSize()];
+        this.IV = new byte[blockCipher.getBlockSize()];
         this.cfbV = new byte[blockCipher.getBlockSize()];
         this.cfbOutV = new byte[blockCipher.getBlockSize()];
         this.inBuf = new byte[this.blockSize];
@@ -127,12 +125,12 @@ public class CFBBlockCipher extends StreamBlockCipher {
         ParametersWithIV parametersWithIV = (ParametersWithIV) cipherParameters;
         byte[] iv = parametersWithIV.getIV();
         int length = iv.length;
-        byte[] bArr = this.f4482IV;
+        byte[] bArr = this.IV;
         if (length < bArr.length) {
             System.arraycopy(iv, 0, bArr, bArr.length - iv.length, iv.length);
             int i = 0;
             while (true) {
-                byte[] bArr2 = this.f4482IV;
+                byte[] bArr2 = this.IV;
                 if (i >= bArr2.length - iv.length) {
                     break;
                 }
@@ -156,7 +154,7 @@ public class CFBBlockCipher extends StreamBlockCipher {
 
     @Override // org.bouncycastle.crypto.BlockCipher
     public void reset() {
-        byte[] bArr = this.f4482IV;
+        byte[] bArr = this.IV;
         System.arraycopy(bArr, 0, this.cfbV, 0, bArr.length);
         Arrays.fill(this.inBuf, (byte) 0);
         this.byteCount = 0;

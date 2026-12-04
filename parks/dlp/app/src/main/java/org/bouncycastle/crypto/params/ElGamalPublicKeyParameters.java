@@ -2,28 +2,26 @@ package org.bouncycastle.crypto.params;
 
 import java.math.BigInteger;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ElGamalPublicKeyParameters extends ElGamalKeyParameters {
-
-    /* JADX INFO: renamed from: y */
-    private BigInteger f4563y;
+    private BigInteger y;
 
     public ElGamalPublicKeyParameters(BigInteger bigInteger, ElGamalParameters elGamalParameters) {
         super(false, elGamalParameters);
-        this.f4563y = bigInteger;
+        this.y = bigInteger;
     }
 
     @Override // org.bouncycastle.crypto.params.ElGamalKeyParameters
     public boolean equals(Object obj) {
-        return (obj instanceof ElGamalPublicKeyParameters) && ((ElGamalPublicKeyParameters) obj).getY().equals(this.f4563y) && super.equals(obj);
+        return (obj instanceof ElGamalPublicKeyParameters) && ((ElGamalPublicKeyParameters) obj).getY().equals(this.y) && super.equals(obj);
     }
 
     public BigInteger getY() {
-        return this.f4563y;
+        return this.y;
     }
 
     @Override // org.bouncycastle.crypto.params.ElGamalKeyParameters
     public int hashCode() {
-        return super.hashCode() ^ this.f4563y.hashCode();
+        return super.hashCode() ^ this.y.hashCode();
     }
 }

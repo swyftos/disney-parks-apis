@@ -8,9 +8,8 @@ import java.lang.reflect.Method;
 import java.math.BigInteger;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
-import org.apache.commons.codec.digest.MessageDigestAlgorithms;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class SoFileLoaderImpl implements SoFileLoader {
     private final Runtime mRuntime = null;
     private final Method mNativeLoadRuntimeMethod = null;
@@ -29,7 +28,7 @@ public class SoFileLoaderImpl implements SoFileLoader {
      */
     /* JADX WARN: Code restructure failed: missing block: B:17:0x002e, code lost:
     
-        com.facebook.soloader.LogUtil.m1405e("SoFileLoaderImpl", "Error when loading library: " + r2 + ", library hash is " + getLibHash(r7) + ", LD_LIBRARY_PATH is " + r8);
+        com.facebook.soloader.LogUtil.e("SoFileLoaderImpl", "Error when loading library: " + r2 + ", library hash is " + getLibHash(r7) + ", LD_LIBRARY_PATH is " + r8);
      */
     /* JADX WARN: Code restructure failed: missing block: B:18:0x0058, code lost:
     
@@ -80,10 +79,9 @@ public class SoFileLoaderImpl implements SoFileLoader {
                         throw new RuntimeException(str4);
                     }
                 } catch (Throwable th4) {
-                    str2 = str4;
                     th = th4;
                     if (str2 != null) {
-                        LogUtil.m1405e("SoFileLoaderImpl", "Error when loading library: " + str2 + ", library hash is " + getLibHash(str) + ", LD_LIBRARY_PATH is " + str3);
+                        LogUtil.e("SoFileLoaderImpl", "Error when loading library: " + str2 + ", library hash is " + getLibHash(str) + ", LD_LIBRARY_PATH is " + str3);
                     }
                     throw th;
                 }
@@ -91,9 +89,10 @@ public class SoFileLoaderImpl implements SoFileLoader {
                 e = e3;
             }
         } catch (Throwable th5) {
+            str2 = str4;
             th = th5;
             if (str2 != null) {
-                LogUtil.m1405e("SoFileLoaderImpl", "Error when loading library: " + str2 + ", library hash is " + getLibHash(str) + ", LD_LIBRARY_PATH is " + str3);
+                LogUtil.e("SoFileLoaderImpl", "Error when loading library: " + str2 + ", library hash is " + getLibHash(str) + ", LD_LIBRARY_PATH is " + str3);
             }
             throw th;
         }
@@ -102,7 +101,7 @@ public class SoFileLoaderImpl implements SoFileLoader {
     private String getLibHash(String str) {
         try {
             File file = new File(str);
-            MessageDigest messageDigest = MessageDigest.getInstance(MessageDigestAlgorithms.MD5);
+            MessageDigest messageDigest = MessageDigest.getInstance("MD5");
             FileInputStream fileInputStream = new FileInputStream(file);
             try {
                 byte[] bArr = new byte[4096];

@@ -1,6 +1,5 @@
 package kotlinx.coroutines;
 
-import androidx.constraintlayout.core.motion.utils.TypedValues;
 import kotlin.KotlinNothingValueException;
 import kotlin.Metadata;
 import kotlin.NoWhenBranchMatchedException;
@@ -16,57 +15,58 @@ import kotlin.jvm.internal.SourceDebugExtension;
 import kotlin.time.Duration;
 import kotlin.time.DurationKt;
 import kotlin.time.DurationUnit;
+import org.bouncycastle.asn1.cmp.PKIFailureInfo;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
-@Metadata(m1835d1 = {"\u0000*\n\u0000\n\u0002\u0010\u0001\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\u001a\u000e\u0010\u0000\u001a\u00020\u0001H\u0086@¢\u0006\u0002\u0010\u0002\u001a\u0016\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006H\u0086@¢\u0006\u0002\u0010\u0007\u001a\u0018\u0010\u0003\u001a\u00020\u00042\u0006\u0010\b\u001a\u00020\tH\u0086@¢\u0006\u0004\b\n\u0010\u0007\u001a\u0013\u0010\u000f\u001a\u00020\u0006*\u00020\tH\u0000¢\u0006\u0004\b\u0010\u0010\u0011\"\u0018\u0010\u0003\u001a\u00020\u000b*\u00020\f8@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b\r\u0010\u000e¨\u0006\u0012"}, m1836d2 = {"awaitCancellation", "", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "delay", "", "timeMillis", "", "(JLkotlin/coroutines/Continuation;)Ljava/lang/Object;", TypedValues.TransitionType.S_DURATION, "Lkotlin/time/Duration;", "delay-VtjQ1oo", "Lkotlinx/coroutines/Delay;", "Lkotlin/coroutines/CoroutineContext;", "getDelay", "(Lkotlin/coroutines/CoroutineContext;)Lkotlinx/coroutines/Delay;", "toDelayMillis", "toDelayMillis-LRDsOJo", "(J)J", "kotlinx-coroutines-core"}, m1837k = 2, m1838mv = {2, 0, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
+@Metadata(d1 = {"\u0000*\n\u0000\n\u0002\u0010\u0001\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\u001a\u000e\u0010\u0000\u001a\u00020\u0001H\u0086@¢\u0006\u0002\u0010\u0002\u001a\u0016\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006H\u0086@¢\u0006\u0002\u0010\u0007\u001a\u0018\u0010\u0003\u001a\u00020\u00042\u0006\u0010\b\u001a\u00020\tH\u0086@¢\u0006\u0004\b\n\u0010\u0007\u001a\u0013\u0010\u000f\u001a\u00020\u0006*\u00020\tH\u0000¢\u0006\u0004\b\u0010\u0010\u0011\"\u0018\u0010\u0003\u001a\u00020\u000b*\u00020\f8@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b\r\u0010\u000e¨\u0006\u0012"}, d2 = {"awaitCancellation", "", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "delay", "", "timeMillis", "", "(JLkotlin/coroutines/Continuation;)Ljava/lang/Object;", "duration", "Lkotlin/time/Duration;", "delay-VtjQ1oo", "Lkotlinx/coroutines/Delay;", "Lkotlin/coroutines/CoroutineContext;", "getDelay", "(Lkotlin/coroutines/CoroutineContext;)Lkotlinx/coroutines/Delay;", "toDelayMillis", "toDelayMillis-LRDsOJo", "(J)J", "kotlinx-coroutines-core"}, k = 2, mv = {2, 0, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nDelay.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Delay.kt\nkotlinx/coroutines/DelayKt\n+ 2 CancellableContinuation.kt\nkotlinx/coroutines/CancellableContinuationKt\n*L\n1#1,159:1\n351#2,11:160\n351#2,11:171\n*S KotlinDebug\n*F\n+ 1 Delay.kt\nkotlinx/coroutines/DelayKt\n*L\n103#1:160,11\n123#1:171,11\n*E\n"})
 public final class DelayKt {
 
-    /* JADX INFO: renamed from: kotlinx.coroutines.DelayKt$awaitCancellation$1 */
-    static final class C72611 extends ContinuationImpl {
+    /* JADX INFO: renamed from: kotlinx.coroutines.DelayKt$awaitCancellation$1, reason: invalid class name */
+    static final class AnonymousClass1 extends ContinuationImpl {
         int label;
         /* synthetic */ Object result;
 
-        C72611(Continuation continuation) {
+        AnonymousClass1(Continuation continuation) {
             super(continuation);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             this.result = obj;
-            this.label |= Integer.MIN_VALUE;
+            this.label |= PKIFailureInfo.systemUnavail;
             return DelayKt.awaitCancellation(this);
         }
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.KotlinNothingValueException */
     /* JADX WARN: Code duplicated, block: B:7:0x0013  */
     @Nullable
-    public static final Object awaitCancellation(@NotNull Continuation<?> continuation) {
-        C72611 c72611;
-        if (continuation instanceof C72611) {
-            c72611 = (C72611) continuation;
-            int i = c72611.label;
-            if ((i & Integer.MIN_VALUE) != 0) {
-                c72611.label = i - Integer.MIN_VALUE;
+    public static final Object awaitCancellation(@NotNull Continuation<?> continuation) throws KotlinNothingValueException {
+        AnonymousClass1 anonymousClass1;
+        if (continuation instanceof AnonymousClass1) {
+            anonymousClass1 = (AnonymousClass1) continuation;
+            int i = anonymousClass1.label;
+            if ((i & PKIFailureInfo.systemUnavail) != 0) {
+                anonymousClass1.label = i - PKIFailureInfo.systemUnavail;
             } else {
-                c72611 = new C72611(continuation);
+                anonymousClass1 = new AnonymousClass1(continuation);
             }
         } else {
-            c72611 = new C72611(continuation);
+            anonymousClass1 = new AnonymousClass1(continuation);
         }
-        Object obj = c72611.result;
+        Object obj = anonymousClass1.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i2 = c72611.label;
+        int i2 = anonymousClass1.label;
         if (i2 == 0) {
             ResultKt.throwOnFailure(obj);
-            c72611.label = 1;
-            CancellableContinuationImpl cancellableContinuationImpl = new CancellableContinuationImpl(IntrinsicsKt.intercepted(c72611), 1);
+            anonymousClass1.label = 1;
+            CancellableContinuationImpl cancellableContinuationImpl = new CancellableContinuationImpl(IntrinsicsKt.intercepted(anonymousClass1), 1);
             cancellableContinuationImpl.initCancellability();
             Object result = cancellableContinuationImpl.getResult();
             if (result == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
-                DebugProbesKt.probeCoroutineSuspended(c72611);
+                DebugProbesKt.probeCoroutineSuspended(anonymousClass1);
             }
             if (result == coroutine_suspended) {
                 return coroutine_suspended;
@@ -88,7 +88,7 @@ public final class DelayKt {
         CancellableContinuationImpl cancellableContinuationImpl = new CancellableContinuationImpl(IntrinsicsKt.intercepted(continuation), 1);
         cancellableContinuationImpl.initCancellability();
         if (j < Long.MAX_VALUE) {
-            getDelay(cancellableContinuationImpl.getContext()).mo5991scheduleResumeAfterDelay(j, cancellableContinuationImpl);
+            getDelay(cancellableContinuationImpl.getContext()).mo305scheduleResumeAfterDelay(j, cancellableContinuationImpl);
         }
         Object result = cancellableContinuationImpl.getResult();
         if (result == IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
@@ -99,25 +99,26 @@ public final class DelayKt {
 
     @Nullable
     /* JADX INFO: renamed from: delay-VtjQ1oo, reason: not valid java name */
-    public static final Object m5913delayVtjQ1oo(long j, @NotNull Continuation<? super Unit> continuation) {
-        Object objDelay = delay(m5914toDelayMillisLRDsOJo(j), continuation);
+    public static final Object m222delayVtjQ1oo(long j, @NotNull Continuation<? super Unit> continuation) {
+        Object objDelay = delay(m223toDelayMillisLRDsOJo(j), continuation);
         return objDelay == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objDelay : Unit.INSTANCE;
     }
 
     @NotNull
     public static final Delay getDelay(@NotNull CoroutineContext coroutineContext) {
-        CoroutineContext.Element element = coroutineContext.get(ContinuationInterceptor.INSTANCE);
-        Delay delay = element instanceof Delay ? (Delay) element : null;
-        return delay == null ? DefaultExecutorKt.getDefaultDelay() : delay;
+        Delay delay = coroutineContext.get(ContinuationInterceptor.Key);
+        Delay delay2 = delay instanceof Delay ? delay : null;
+        return delay2 == null ? DefaultExecutorKt.getDefaultDelay() : delay2;
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
     /* JADX INFO: renamed from: toDelayMillis-LRDsOJo, reason: not valid java name */
-    public static final long m5914toDelayMillisLRDsOJo(long j) {
-        boolean zM5805isPositiveimpl = Duration.m5805isPositiveimpl(j);
-        if (zM5805isPositiveimpl) {
-            return Duration.m5790getInWholeMillisecondsimpl(Duration.m5807plusLRDsOJo(j, DurationKt.toDuration(999999L, DurationUnit.NANOSECONDS)));
+    public static final long m223toDelayMillisLRDsOJo(long j) throws NoWhenBranchMatchedException {
+        boolean zM114isPositiveimpl = Duration.m114isPositiveimpl(j);
+        if (zM114isPositiveimpl) {
+            return Duration.m99getInWholeMillisecondsimpl(Duration.m116plusLRDsOJo(j, DurationKt.toDuration(999999L, DurationUnit.NANOSECONDS)));
         }
-        if (zM5805isPositiveimpl) {
+        if (zM114isPositiveimpl) {
             throw new NoWhenBranchMatchedException();
         }
         return 0L;

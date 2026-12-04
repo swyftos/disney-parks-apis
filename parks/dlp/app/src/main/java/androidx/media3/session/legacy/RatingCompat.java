@@ -9,11 +9,10 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.UnstableApi;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @SuppressLint({"BanParcelableUsage"})
 @RestrictTo({RestrictTo.Scope.LIBRARY})
 @UnstableApi
@@ -59,7 +58,7 @@ public final class RatingCompat implements Parcelable {
         sb.append(this.mRatingStyle);
         sb.append(" rating=");
         float f = this.mRatingValue;
-        sb.append(f < BitmapDescriptorFactory.HUE_RED ? "unrated" : String.valueOf(f));
+        sb.append(f < 0.0f ? "unrated" : String.valueOf(f));
         return sb.toString();
     }
 
@@ -90,11 +89,11 @@ public final class RatingCompat implements Parcelable {
     }
 
     public static RatingCompat newHeartRating(boolean z) {
-        return new RatingCompat(1, z ? 1.0f : BitmapDescriptorFactory.HUE_RED);
+        return new RatingCompat(1, z ? 1.0f : 0.0f);
     }
 
     public static RatingCompat newThumbRating(boolean z) {
-        return new RatingCompat(2, z ? 1.0f : BitmapDescriptorFactory.HUE_RED);
+        return new RatingCompat(2, z ? 1.0f : 0.0f);
     }
 
     @Nullable
@@ -111,7 +110,7 @@ public final class RatingCompat implements Parcelable {
             }
             f2 = 5.0f;
         }
-        if (f < BitmapDescriptorFactory.HUE_RED || f > f2) {
+        if (f < 0.0f || f > f2) {
             Log.e("Rating", "Trying to set out of range star-based rating");
             return null;
         }
@@ -120,7 +119,7 @@ public final class RatingCompat implements Parcelable {
 
     @Nullable
     public static RatingCompat newPercentageRating(float f) {
-        if (f < BitmapDescriptorFactory.HUE_RED || f > 100.0f) {
+        if (f < 0.0f || f > 100.0f) {
             Log.e("Rating", "Invalid percentage-based rating value");
             return null;
         }
@@ -128,7 +127,7 @@ public final class RatingCompat implements Parcelable {
     }
 
     public boolean isRated() {
-        return this.mRatingValue >= BitmapDescriptorFactory.HUE_RED;
+        return this.mRatingValue >= 0.0f;
     }
 
     public int getRatingStyle() {

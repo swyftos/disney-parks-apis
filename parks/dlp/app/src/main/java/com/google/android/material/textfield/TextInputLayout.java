@@ -50,6 +50,7 @@ import androidx.annotation.StyleRes;
 import androidx.annotation.VisibleForTesting;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.appcompat.widget.AppCompatDrawableManager;
+import androidx.appcompat.widget.AppCompatImageButton;
 import androidx.appcompat.widget.AppCompatTextView;
 import androidx.appcompat.widget.DrawableUtils;
 import androidx.appcompat.widget.TintTypedArray;
@@ -64,7 +65,6 @@ import androidx.core.widget.TextViewCompat;
 import androidx.customview.view.AbsSavedState;
 import androidx.transition.Fade;
 import androidx.transition.TransitionManager;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.R;
 import com.google.android.material.animation.AnimationUtils;
 import com.google.android.material.color.MaterialColors;
@@ -78,12 +78,15 @@ import com.google.android.material.resources.MaterialResources;
 import com.google.android.material.shape.MaterialShapeDrawable;
 import com.google.android.material.shape.ShapeAppearanceModel;
 import com.google.android.material.theme.overlay.MaterialThemeOverlay;
+import com.google.android.material.transformation.FabTransformationScrimBehavior;
+import com.google.mlkit.vision.barcode.common.Barcode;
+import com.google.protobuf.RuntimeVersion;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class TextInputLayout extends LinearLayout implements ViewTreeObserver.OnGlobalLayoutListener {
     public static final int BOX_BACKGROUND_FILLED = 1;
     public static final int BOX_BACKGROUND_NONE = 0;
@@ -271,16 +274,16 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
         float dimension3 = tintTypedArrayObtainTintedStyledAttributes.getDimension(R.styleable.TextInputLayout_boxCornerRadiusBottomEnd, -1.0f);
         float dimension4 = tintTypedArrayObtainTintedStyledAttributes.getDimension(R.styleable.TextInputLayout_boxCornerRadiusBottomStart, -1.0f);
         ShapeAppearanceModel.Builder builder = this.shapeAppearanceModel.toBuilder();
-        if (dimension >= BitmapDescriptorFactory.HUE_RED) {
+        if (dimension >= 0.0f) {
             builder.setTopLeftCornerSize(dimension);
         }
-        if (dimension2 >= BitmapDescriptorFactory.HUE_RED) {
+        if (dimension2 >= 0.0f) {
             builder.setTopRightCornerSize(dimension2);
         }
-        if (dimension3 >= BitmapDescriptorFactory.HUE_RED) {
+        if (dimension3 >= 0.0f) {
             builder.setBottomRightCornerSize(dimension3);
         }
-        if (dimension4 >= BitmapDescriptorFactory.HUE_RED) {
+        if (dimension4 >= 0.0f) {
             builder.setBottomLeftCornerSize(dimension4);
         }
         this.shapeAppearanceModel = builder.build();
@@ -563,17 +566,17 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
     private MaterialShapeDrawable getDropDownMaterialShapeDrawable(boolean z) {
         float dimensionPixelOffset;
         float dimensionPixelOffset2 = getResources().getDimensionPixelOffset(R.dimen.mtrl_shape_corner_size_small_component);
-        float f = z ? dimensionPixelOffset2 : BitmapDescriptorFactory.HUE_RED;
-        EditText editText = this.editText;
-        if (editText instanceof MaterialAutoCompleteTextView) {
-            dimensionPixelOffset = ((MaterialAutoCompleteTextView) editText).getPopupElevation();
+        float f = z ? dimensionPixelOffset2 : 0.0f;
+        Object obj = this.editText;
+        if (obj instanceof MaterialAutoCompleteTextView) {
+            dimensionPixelOffset = ((MaterialAutoCompleteTextView) obj).getPopupElevation();
         } else {
             dimensionPixelOffset = getResources().getDimensionPixelOffset(R.dimen.m3_comp_outlined_autocomplete_menu_container_elevation);
         }
         int dimensionPixelOffset3 = getResources().getDimensionPixelOffset(R.dimen.mtrl_exposed_dropdown_menu_popup_vertical_padding);
         ShapeAppearanceModel shapeAppearanceModelBuild = ShapeAppearanceModel.builder().setTopLeftCornerSize(f).setTopRightCornerSize(f).setBottomLeftCornerSize(dimensionPixelOffset2).setBottomRightCornerSize(dimensionPixelOffset2).build();
-        EditText editText2 = this.editText;
-        MaterialShapeDrawable materialShapeDrawableCreateWithElevationOverlay = MaterialShapeDrawable.createWithElevationOverlay(getContext(), dimensionPixelOffset, editText2 instanceof MaterialAutoCompleteTextView ? ((MaterialAutoCompleteTextView) editText2).getDropDownBackgroundTintList() : null);
+        Object obj2 = this.editText;
+        MaterialShapeDrawable materialShapeDrawableCreateWithElevationOverlay = MaterialShapeDrawable.createWithElevationOverlay(getContext(), dimensionPixelOffset, obj2 instanceof MaterialAutoCompleteTextView ? ((MaterialAutoCompleteTextView) obj2).getDropDownBackgroundTintList() : null);
         materialShapeDrawableCreateWithElevationOverlay.setShapeAppearanceModel(shapeAppearanceModelBuild);
         materialShapeDrawableCreateWithElevationOverlay.setPadding(0, dimensionPixelOffset3, 0, dimensionPixelOffset3);
         return materialShapeDrawableCreateWithElevationOverlay;
@@ -796,7 +799,7 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
     }
 
     @Override // android.view.ViewGroup, android.view.View
-    @TargetApi(26)
+    @TargetApi(RuntimeVersion.MINOR)
     public void dispatchProvideAutofillStructure(@NonNull ViewStructure viewStructure, int i) {
         EditText editText = this.editText;
         if (editText == null) {
@@ -1067,7 +1070,7 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
     public void setHint(@Nullable CharSequence charSequence) {
         if (this.hintEnabled) {
             setHintInternal(charSequence);
-            sendAccessibilityEvent(2048);
+            sendAccessibilityEvent(Barcode.FORMAT_PDF417);
         }
     }
 
@@ -1870,7 +1873,6 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
             this.isEndIconChecked = parcel.readInt() == 1;
         }
 
-        @Override // androidx.customview.view.AbsSavedState, android.os.Parcelable
         public void writeToParcel(Parcel parcel, int i) {
             super.writeToParcel(parcel, i);
             TextUtils.writeToParcel(this.error, parcel, i);
@@ -1882,10 +1884,11 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
         }
     }
 
+    /* JADX WARN: Type inference failed for: r1v0, types: [android.os.Parcelable, com.google.android.material.textfield.TextInputLayout$SavedState] */
     @Override // android.view.View
     @Nullable
     public Parcelable onSaveInstanceState() {
-        SavedState savedState = new SavedState(super.onSaveInstanceState());
+        ?? savedState = new SavedState(super.onSaveInstanceState());
         if (shouldShowError()) {
             savedState.error = getError();
         }
@@ -1893,6 +1896,7 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
         return savedState;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // android.view.View
     protected void onRestoreInstanceState(@Nullable Parcelable parcelable) {
         if (!(parcelable instanceof SavedState)) {
@@ -2010,7 +2014,7 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
         return this.startLayout.getStartIconDrawable();
     }
 
-    public void setStartIconMinSize(@IntRange(from = 0) int i) {
+    public void setStartIconMinSize(@IntRange(from = FabTransformationScrimBehavior.COLLAPSE_DELAY) int i) {
         this.startLayout.setStartIconMinSize(i);
     }
 
@@ -2132,7 +2136,7 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
         return this.endLayout.getEndIconDrawable();
     }
 
-    public void setEndIconMinSize(@IntRange(from = 0) int i) {
+    public void setEndIconMinSize(@IntRange(from = FabTransformationScrimBehavior.COLLAPSE_DELAY) int i) {
         this.endLayout.setEndIconMinSize(i);
     }
 
@@ -2308,7 +2312,7 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
             }
         } else if (this.startDummyDrawable != null) {
             Drawable[] compoundDrawablesRelative2 = TextViewCompat.getCompoundDrawablesRelative(this.editText);
-            TextViewCompat.setCompoundDrawablesRelative(this.editText, null, compoundDrawablesRelative2[1], compoundDrawablesRelative2[2], compoundDrawablesRelative2[3]);
+            TextViewCompat.setCompoundDrawablesRelative(this.editText, (Drawable) null, compoundDrawablesRelative2[1], compoundDrawablesRelative2[2], compoundDrawablesRelative2[3]);
             this.startDummyDrawable = null;
             z = true;
         } else {
@@ -2316,7 +2320,7 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
         }
         if (shouldUpdateEndDummyDrawable()) {
             int measuredWidth2 = this.endLayout.getSuffixTextView().getMeasuredWidth() - this.editText.getPaddingRight();
-            CheckableImageButton currentEndIconView = this.endLayout.getCurrentEndIconView();
+            AppCompatImageButton currentEndIconView = this.endLayout.getCurrentEndIconView();
             if (currentEndIconView != null) {
                 measuredWidth2 = measuredWidth2 + currentEndIconView.getMeasuredWidth() + MarginLayoutParamsCompat.getMarginStart((ViewGroup.MarginLayoutParams) currentEndIconView.getLayoutParams());
             }
@@ -2465,7 +2469,7 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
         if (cutoutEnabled()) {
             RectF rectF = this.tmpRectF;
             this.collapsingTextHelper.getCollapsedTextActualBounds(rectF, this.editText.getWidth(), this.editText.getGravity());
-            if (rectF.width() <= BitmapDescriptorFactory.HUE_RED || rectF.height() <= BitmapDescriptorFactory.HUE_RED) {
+            if (rectF.width() <= 0.0f || rectF.height() <= 0.0f) {
                 return;
             }
             applyCutoutPadding(rectF);
@@ -2617,9 +2621,9 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
             this.animator.cancel();
         }
         if (z && this.hintAnimationEnabled) {
-            animateToExpansionFraction(BitmapDescriptorFactory.HUE_RED);
+            animateToExpansionFraction(0.0f);
         } else {
-            this.collapsingTextHelper.setExpansionFraction(BitmapDescriptorFactory.HUE_RED);
+            this.collapsingTextHelper.setExpansionFraction(0.0f);
         }
         if (cutoutEnabled() && ((CutoutDrawable) this.boxBackground).hasCutout()) {
             closeCutout();
@@ -2671,11 +2675,10 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
             this.layout = textInputLayout;
         }
 
-        @Override // androidx.core.view.AccessibilityDelegateCompat
         public void onInitializeAccessibilityNodeInfo(@NonNull View view, @NonNull AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
             super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfoCompat);
             EditText editText = this.layout.getEditText();
-            CharSequence text = editText != null ? editText.getText() : null;
+            Editable text = editText != null ? editText.getText() : null;
             CharSequence hint = this.layout.getHint();
             CharSequence error = this.layout.getError();
             CharSequence placeholderText = this.layout.getPlaceholderText();
@@ -2719,7 +2722,6 @@ public class TextInputLayout extends LinearLayout implements ViewTreeObserver.On
             this.layout.endLayout.getEndIconDelegate().onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfoCompat);
         }
 
-        @Override // androidx.core.view.AccessibilityDelegateCompat
         public void onPopulateAccessibilityEvent(@NonNull View view, @NonNull AccessibilityEvent accessibilityEvent) {
             super.onPopulateAccessibilityEvent(view, accessibilityEvent);
             this.layout.endLayout.getEndIconDelegate().onPopulateAccessibilityEvent(view, accessibilityEvent);

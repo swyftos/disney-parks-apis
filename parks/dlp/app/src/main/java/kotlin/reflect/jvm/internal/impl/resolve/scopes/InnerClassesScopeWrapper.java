@@ -18,14 +18,14 @@ import kotlin.reflect.jvm.internal.impl.name.Name;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nInnerClassesScopeWrapper.kt\nKotlin\n*S Kotlin\n*F\n+ 1 InnerClassesScopeWrapper.kt\norg/jetbrains/kotlin/resolve/scopes/InnerClassesScopeWrapper\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,55:1\n808#2,11:56\n*S KotlinDebug\n*F\n+ 1 InnerClassesScopeWrapper.kt\norg/jetbrains/kotlin/resolve/scopes/InnerClassesScopeWrapper\n*L\n35#1:56,11\n*E\n"})
 public final class InnerClassesScopeWrapper extends MemberScopeImpl {
     private final MemberScope workerScope;
 
-    public InnerClassesScopeWrapper(@NotNull MemberScope workerScope) {
-        Intrinsics.checkNotNullParameter(workerScope, "workerScope");
-        this.workerScope = workerScope;
+    public InnerClassesScopeWrapper(@NotNull MemberScope memberScope) {
+        Intrinsics.checkNotNullParameter(memberScope, "workerScope");
+        this.workerScope = memberScope;
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.resolve.scopes.MemberScopeImpl, kotlin.reflect.jvm.internal.impl.resolve.scopes.ResolutionScope
@@ -36,33 +36,33 @@ public final class InnerClassesScopeWrapper extends MemberScopeImpl {
     @Override // kotlin.reflect.jvm.internal.impl.resolve.scopes.MemberScopeImpl, kotlin.reflect.jvm.internal.impl.resolve.scopes.ResolutionScope
     @Nullable
     /* JADX INFO: renamed from: getContributedClassifier */
-    public ClassifierDescriptor mo5741getContributedClassifier(@NotNull Name name, @NotNull LookupLocation location) {
+    public ClassifierDescriptor mo34getContributedClassifier(@NotNull Name name, @NotNull LookupLocation lookupLocation) {
         Intrinsics.checkNotNullParameter(name, "name");
-        Intrinsics.checkNotNullParameter(location, "location");
-        ClassifierDescriptor classifierDescriptorMo5741getContributedClassifier = this.workerScope.mo5741getContributedClassifier(name, location);
-        if (classifierDescriptorMo5741getContributedClassifier == null) {
+        Intrinsics.checkNotNullParameter(lookupLocation, "location");
+        ClassifierDescriptor classifierDescriptorMo34getContributedClassifier = this.workerScope.mo34getContributedClassifier(name, lookupLocation);
+        if (classifierDescriptorMo34getContributedClassifier == null) {
             return null;
         }
-        ClassDescriptor classDescriptor = classifierDescriptorMo5741getContributedClassifier instanceof ClassDescriptor ? (ClassDescriptor) classifierDescriptorMo5741getContributedClassifier : null;
+        ClassDescriptor classDescriptor = classifierDescriptorMo34getContributedClassifier instanceof ClassDescriptor ? (ClassDescriptor) classifierDescriptorMo34getContributedClassifier : null;
         if (classDescriptor != null) {
             return classDescriptor;
         }
-        if (classifierDescriptorMo5741getContributedClassifier instanceof TypeAliasDescriptor) {
-            return (TypeAliasDescriptor) classifierDescriptorMo5741getContributedClassifier;
+        if (classifierDescriptorMo34getContributedClassifier instanceof TypeAliasDescriptor) {
+            return (TypeAliasDescriptor) classifierDescriptorMo34getContributedClassifier;
         }
         return null;
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.resolve.scopes.MemberScopeImpl, kotlin.reflect.jvm.internal.impl.resolve.scopes.ResolutionScope
     @NotNull
-    public List<ClassifierDescriptor> getContributedDescriptors(@NotNull DescriptorKindFilter kindFilter, @NotNull Function1<? super Name, Boolean> nameFilter) {
-        Intrinsics.checkNotNullParameter(kindFilter, "kindFilter");
-        Intrinsics.checkNotNullParameter(nameFilter, "nameFilter");
-        DescriptorKindFilter descriptorKindFilterRestrictedToKindsOrNull = kindFilter.restrictedToKindsOrNull(DescriptorKindFilter.Companion.getCLASSIFIERS_MASK());
+    public List<ClassifierDescriptor> getContributedDescriptors(@NotNull DescriptorKindFilter descriptorKindFilter, @NotNull Function1<? super Name, Boolean> function1) {
+        Intrinsics.checkNotNullParameter(descriptorKindFilter, "kindFilter");
+        Intrinsics.checkNotNullParameter(function1, "nameFilter");
+        DescriptorKindFilter descriptorKindFilterRestrictedToKindsOrNull = descriptorKindFilter.restrictedToKindsOrNull(DescriptorKindFilter.Companion.getCLASSIFIERS_MASK());
         if (descriptorKindFilterRestrictedToKindsOrNull == null) {
             return CollectionsKt.emptyList();
         }
-        Collection<DeclarationDescriptor> contributedDescriptors = this.workerScope.getContributedDescriptors(descriptorKindFilterRestrictedToKindsOrNull, nameFilter);
+        Collection<DeclarationDescriptor> contributedDescriptors = this.workerScope.getContributedDescriptors(descriptorKindFilterRestrictedToKindsOrNull, function1);
         ArrayList arrayList = new ArrayList();
         for (Object obj : contributedDescriptors) {
             if (obj instanceof ClassifierDescriptorWithTypeParameters) {
@@ -92,10 +92,10 @@ public final class InnerClassesScopeWrapper extends MemberScopeImpl {
 
     @Override // kotlin.reflect.jvm.internal.impl.resolve.scopes.MemberScopeImpl, kotlin.reflect.jvm.internal.impl.resolve.scopes.ResolutionScope
     /* JADX INFO: renamed from: recordLookup */
-    public void mo5745recordLookup(@NotNull Name name, @NotNull LookupLocation location) {
+    public void mo39recordLookup(@NotNull Name name, @NotNull LookupLocation lookupLocation) {
         Intrinsics.checkNotNullParameter(name, "name");
-        Intrinsics.checkNotNullParameter(location, "location");
-        this.workerScope.mo5745recordLookup(name, location);
+        Intrinsics.checkNotNullParameter(lookupLocation, "location");
+        this.workerScope.mo39recordLookup(name, lookupLocation);
     }
 
     @NotNull

@@ -1,9 +1,10 @@
 package com.github.penfeizhou.animation.gif.decode;
 
-import com.github.penfeizhou.animation.gif.p031io.GifReader;
+import com.fasterxml.jackson.dataformat.cbor.CBORConstants;
+import com.github.penfeizhou.animation.gif.io.GifReader;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class DataSubBlock implements Block {
     public static final DataSubBlock sBlockTerminal = new DataSubBlock(0);
     private final int blockSize;
@@ -14,7 +15,7 @@ public class DataSubBlock implements Block {
     }
 
     public static DataSubBlock retrieve(GifReader gifReader) throws IOException {
-        int iPeek = gifReader.peek() & 255;
+        int iPeek = gifReader.peek() & CBORConstants.BYTE_BREAK;
         if (iPeek == 0) {
             return sBlockTerminal;
         }

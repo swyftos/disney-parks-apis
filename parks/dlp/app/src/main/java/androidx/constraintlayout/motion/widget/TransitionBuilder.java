@@ -2,7 +2,7 @@ package androidx.constraintlayout.motion.widget;
 
 import androidx.constraintlayout.widget.ConstraintSet;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class TransitionBuilder {
     public static void validate(MotionLayout motionLayout) {
         MotionScene motionScene = motionLayout.mScene;

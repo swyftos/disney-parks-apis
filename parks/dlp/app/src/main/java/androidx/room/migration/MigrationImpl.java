@@ -1,9 +1,9 @@
 package androidx.room.migration;
 
-import androidx.sqlite.p009db.SupportSQLiteDatabase;
+import androidx.sqlite.db.SupportSQLiteDatabase;
 import kotlin.jvm.functions.Function1;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final class MigrationImpl extends Migration {
     private final Function1 migrateCallback;
 

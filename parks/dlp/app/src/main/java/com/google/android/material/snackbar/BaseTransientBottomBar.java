@@ -42,8 +42,6 @@ import androidx.core.view.OnApplyWindowInsetsListener;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import androidx.recyclerview.widget.ItemTouchHelper;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.R;
 import com.google.android.material.animation.AnimationUtils;
 import com.google.android.material.behavior.SwipeDismissBehavior;
@@ -57,13 +55,14 @@ import com.google.android.material.shape.MaterialShapeDrawable;
 import com.google.android.material.shape.ShapeAppearanceModel;
 import com.google.android.material.snackbar.BaseTransientBottomBar;
 import com.google.android.material.theme.overlay.MaterialThemeOverlay;
+import com.google.common.primitives.Ints;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>> {
     public static final int ANIMATION_MODE_FADE = 1;
     public static final int ANIMATION_MODE_SLIDE = 0;
@@ -223,7 +222,6 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
         ViewCompat.setImportantForAccessibility(snackbarBaseLayout, 1);
         ViewCompat.setFitsSystemWindows(snackbarBaseLayout, true);
         ViewCompat.setOnApplyWindowInsetsListener(snackbarBaseLayout, new OnApplyWindowInsetsListener() { // from class: com.google.android.material.snackbar.BaseTransientBottomBar.3
-            @Override // androidx.core.view.OnApplyWindowInsetsListener
             public WindowInsetsCompat onApplyWindowInsets(View view2, WindowInsetsCompat windowInsetsCompat) {
                 BaseTransientBottomBar.this.extraBottomMarginWindowInset = windowInsetsCompat.getSystemWindowInsetBottom();
                 BaseTransientBottomBar.this.extraLeftMarginWindowInset = windowInsetsCompat.getSystemWindowInsetLeft();
@@ -233,14 +231,12 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
             }
         });
         ViewCompat.setAccessibilityDelegate(snackbarBaseLayout, new AccessibilityDelegateCompat() { // from class: com.google.android.material.snackbar.BaseTransientBottomBar.4
-            @Override // androidx.core.view.AccessibilityDelegateCompat
             public void onInitializeAccessibilityNodeInfo(View view2, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
                 super.onInitializeAccessibilityNodeInfo(view2, accessibilityNodeInfoCompat);
                 accessibilityNodeInfoCompat.addAction(1048576);
                 accessibilityNodeInfoCompat.setDismissable(true);
             }
 
-            @Override // androidx.core.view.AccessibilityDelegateCompat
             public boolean performAccessibilityAction(View view2, int i, Bundle bundle) {
                 if (i == 1048576) {
                     BaseTransientBottomBar.this.dismiss();
@@ -250,7 +246,7 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
             }
         });
         this.accessibilityManager = (AccessibilityManager) context.getSystemService("accessibility");
-        this.animationSlideDuration = MotionUtils.resolveThemeDuration(context, R.attr.motionDurationLong2, ItemTouchHelper.Callback.DEFAULT_SWIPE_ANIMATION_DURATION);
+        this.animationSlideDuration = MotionUtils.resolveThemeDuration(context, R.attr.motionDurationLong2, 250);
         this.animationFadeInDuration = MotionUtils.resolveThemeDuration(context, R.attr.motionDurationLong2, 150);
         this.animationFadeOutDuration = MotionUtils.resolveThemeDuration(context, R.attr.motionDurationMedium1, 75);
         this.animationFadeInterpolator = MotionUtils.resolveThemeInterpolator(context, R.attr.motionEasingEmphasizedInterpolator, DEFAULT_ANIMATION_FADE_INTERPOLATOR);
@@ -296,8 +292,8 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
     }
 
     private boolean isSwipeDismissable() {
-        ViewGroup.LayoutParams layoutParams = this.view.getLayoutParams();
-        return (layoutParams instanceof CoordinatorLayout.LayoutParams) && (((CoordinatorLayout.LayoutParams) layoutParams).getBehavior() instanceof SwipeDismissBehavior);
+        CoordinatorLayout.LayoutParams layoutParams = this.view.getLayoutParams();
+        return (layoutParams instanceof CoordinatorLayout.LayoutParams) && (layoutParams.getBehavior() instanceof SwipeDismissBehavior);
     }
 
     @LayoutRes
@@ -447,9 +443,9 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
 
     final void showView() {
         if (this.view.getParent() == null) {
-            ViewGroup.LayoutParams layoutParams = this.view.getLayoutParams();
+            CoordinatorLayout.LayoutParams layoutParams = this.view.getLayoutParams();
             if (layoutParams instanceof CoordinatorLayout.LayoutParams) {
-                setUpBehavior((CoordinatorLayout.LayoutParams) layoutParams);
+                setUpBehavior(layoutParams);
             }
             this.view.addToTargetParent(this.targetParent);
             recalculateAndUpdateMargins();
@@ -586,7 +582,7 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
 
     /* JADX INFO: Access modifiers changed from: private */
     public void startFadeInAnimation() {
-        ValueAnimator alphaAnimator = getAlphaAnimator(BitmapDescriptorFactory.HUE_RED, 1.0f);
+        ValueAnimator alphaAnimator = getAlphaAnimator(0.0f, 1.0f);
         ValueAnimator scaleAnimator = getScaleAnimator(0.8f, 1.0f);
         AnimatorSet animatorSet = new AnimatorSet();
         animatorSet.playTogether(alphaAnimator, scaleAnimator);
@@ -601,7 +597,7 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
     }
 
     private void startFadeOutAnimation(final int i) {
-        ValueAnimator alphaAnimator = getAlphaAnimator(1.0f, BitmapDescriptorFactory.HUE_RED);
+        ValueAnimator alphaAnimator = getAlphaAnimator(1.0f, 0.0f);
         alphaAnimator.setDuration(this.animationFadeOutDuration);
         alphaAnimator.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.snackbar.BaseTransientBottomBar.10
             @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
@@ -866,7 +862,7 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
                 int measuredWidth = getMeasuredWidth();
                 int i3 = this.maxWidth;
                 if (measuredWidth > i3) {
-                    super.onMeasure(View.MeasureSpec.makeMeasureSpec(i3, 1073741824), i2);
+                    super.onMeasure(View.MeasureSpec.makeMeasureSpec(i3, Ints.MAX_POWER_OF_TWO), i2);
                 }
             }
         }
@@ -994,7 +990,7 @@ public abstract class BaseTransientBottomBar<B extends BaseTransientBottomBar<B>
             return this.delegate.canSwipeDismissView(view);
         }
 
-        @Override // com.google.android.material.behavior.SwipeDismissBehavior, androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+        @Override // com.google.android.material.behavior.SwipeDismissBehavior
         public boolean onInterceptTouchEvent(@NonNull CoordinatorLayout coordinatorLayout, @NonNull View view, @NonNull MotionEvent motionEvent) {
             this.delegate.onInterceptTouchEvent(coordinatorLayout, view, motionEvent);
             return super.onInterceptTouchEvent(coordinatorLayout, view, motionEvent);

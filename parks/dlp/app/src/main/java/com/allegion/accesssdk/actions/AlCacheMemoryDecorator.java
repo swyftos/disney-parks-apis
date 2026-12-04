@@ -9,7 +9,7 @@ import io.reactivex.functions.Consumer;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ConcurrentHashMap;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final class AlCacheMemoryDecorator<Q extends IAlRequestCacheable, P> implements IAlActionSingleExecution<Q, P> {
     private static ConcurrentHashMap<Object, Object> memoryCache = new ConcurrentHashMap<>();
     private final IAlActionSingleExecution<Q, P> action;
@@ -27,14 +27,13 @@ final class AlCacheMemoryDecorator<Q extends IAlRequestCacheable, P> implements 
     public /* synthetic */ SingleSource lambda$run$1(final IAlRequestCacheable iAlRequestCacheable) throws Exception {
         Object obj;
         try {
-            if (!iAlRequestCacheable.getIgnoreCache() && memoryCache.containsKey(iAlRequestCacheable) && (obj = memoryCache.get(iAlRequestCacheable)) != null) {
+            if (!iAlRequestCacheable.getShouldIgnoreCache() && memoryCache.containsKey(iAlRequestCacheable) && (obj = memoryCache.get(iAlRequestCacheable)) != null) {
                 return Single.just(obj);
             }
         } catch (Exception e) {
-            AlLog.m448e(e);
+            AlLog.e(e);
         }
         return this.action.run(iAlRequestCacheable).doOnSuccess(new Consumer() { // from class: com.allegion.accesssdk.actions.AlCacheMemoryDecorator$$ExternalSyntheticLambda0
-            @Override // io.reactivex.functions.Consumer
             public final void accept(Object obj2) throws Exception {
                 AlCacheMemoryDecorator.lambda$run$0(iAlRequestCacheable, obj2);
             }

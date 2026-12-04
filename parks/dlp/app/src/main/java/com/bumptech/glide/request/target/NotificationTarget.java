@@ -10,11 +10,11 @@ import android.widget.RemoteViews;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresPermission;
-import com.amazonaws.mobileconnectors.p016s3.transferutility.TransferService;
+import com.amazonaws.mobileconnectors.s3.transferutility.TransferService;
 import com.bumptech.glide.request.transition.Transition;
 import com.bumptech.glide.util.Preconditions;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class NotificationTarget extends CustomTarget<Bitmap> {
     private final Context context;
     private final Notification notification;

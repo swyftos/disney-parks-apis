@@ -9,7 +9,6 @@ import androidx.camera.core.Logger;
 import androidx.camera.core.impl.CameraCaptureMetaData;
 import androidx.core.util.Preconditions;
 import androidx.exifinterface.media.ExifInterface;
-import com.facebook.imageutils.TiffUtil;
 import java.nio.ByteOrder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -25,9 +24,8 @@ import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import okhttp3.internal.p166ws.WebSocketProtocol;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class ExifData {
     private static final String COMPONENTS_CONFIGURATION_YCBCR;
     static final ExifTag[] EXIF_POINTER_TAGS;
@@ -47,7 +45,7 @@ public class ExifData {
     }
 
     static {
-        ExifTag[] exifTagArr = {new ExifTag(ExifInterface.TAG_IMAGE_WIDTH, 256, 3, 4), new ExifTag(ExifInterface.TAG_IMAGE_LENGTH, 257, 3, 4), new ExifTag(ExifInterface.TAG_MAKE, 271, 2), new ExifTag(ExifInterface.TAG_MODEL, 272, 2), new ExifTag(ExifInterface.TAG_ORIENTATION, TiffUtil.TIFF_TAG_ORIENTATION, 3), new ExifTag(ExifInterface.TAG_X_RESOLUTION, 282, 5), new ExifTag(ExifInterface.TAG_Y_RESOLUTION, 283, 5), new ExifTag(ExifInterface.TAG_RESOLUTION_UNIT, 296, 3), new ExifTag(ExifInterface.TAG_SOFTWARE, 305, 2), new ExifTag(ExifInterface.TAG_DATETIME, 306, 2), new ExifTag(ExifInterface.TAG_Y_CB_CR_POSITIONING, 531, 3), new ExifTag("SubIFDPointer", 330, 4), new ExifTag("ExifIFDPointer", 34665, 4), new ExifTag("GPSInfoIFDPointer", 34853, 4)};
+        ExifTag[] exifTagArr = {new ExifTag(ExifInterface.TAG_IMAGE_WIDTH, 256, 3, 4), new ExifTag(ExifInterface.TAG_IMAGE_LENGTH, 257, 3, 4), new ExifTag(ExifInterface.TAG_MAKE, 271, 2), new ExifTag(ExifInterface.TAG_MODEL, 272, 2), new ExifTag(ExifInterface.TAG_ORIENTATION, 274, 3), new ExifTag(ExifInterface.TAG_X_RESOLUTION, 282, 5), new ExifTag(ExifInterface.TAG_Y_RESOLUTION, 283, 5), new ExifTag(ExifInterface.TAG_RESOLUTION_UNIT, 296, 3), new ExifTag(ExifInterface.TAG_SOFTWARE, 305, 2), new ExifTag(ExifInterface.TAG_DATETIME, 306, 2), new ExifTag(ExifInterface.TAG_Y_CB_CR_POSITIONING, 531, 3), new ExifTag("SubIFDPointer", 330, 4), new ExifTag("ExifIFDPointer", 34665, 4), new ExifTag("GPSInfoIFDPointer", 34853, 4)};
         IFD_TIFF_TAGS = exifTagArr;
         ExifTag[] exifTagArr2 = {new ExifTag(ExifInterface.TAG_EXPOSURE_TIME, 33434, 5), new ExifTag(ExifInterface.TAG_F_NUMBER, 33437, 5), new ExifTag(ExifInterface.TAG_EXPOSURE_PROGRAM, 34850, 3), new ExifTag(ExifInterface.TAG_PHOTOGRAPHIC_SENSITIVITY, 34855, 3), new ExifTag(ExifInterface.TAG_SENSITIVITY_TYPE, 34864, 3), new ExifTag(ExifInterface.TAG_EXIF_VERSION, 36864, 2), new ExifTag(ExifInterface.TAG_DATETIME_ORIGINAL, 36867, 2), new ExifTag(ExifInterface.TAG_DATETIME_DIGITIZED, 36868, 2), new ExifTag(ExifInterface.TAG_COMPONENTS_CONFIGURATION, 37121, 7), new ExifTag(ExifInterface.TAG_SHUTTER_SPEED_VALUE, 37377, 10), new ExifTag(ExifInterface.TAG_APERTURE_VALUE, 37378, 5), new ExifTag(ExifInterface.TAG_BRIGHTNESS_VALUE, 37379, 10), new ExifTag(ExifInterface.TAG_EXPOSURE_BIAS_VALUE, 37380, 10), new ExifTag(ExifInterface.TAG_MAX_APERTURE_VALUE, 37381, 5), new ExifTag(ExifInterface.TAG_METERING_MODE, 37383, 3), new ExifTag(ExifInterface.TAG_LIGHT_SOURCE, 37384, 3), new ExifTag(ExifInterface.TAG_FLASH, 37385, 3), new ExifTag(ExifInterface.TAG_FOCAL_LENGTH, 37386, 5), new ExifTag(ExifInterface.TAG_SUBSEC_TIME, 37520, 2), new ExifTag(ExifInterface.TAG_SUBSEC_TIME_ORIGINAL, 37521, 2), new ExifTag(ExifInterface.TAG_SUBSEC_TIME_DIGITIZED, 37522, 2), new ExifTag(ExifInterface.TAG_FLASHPIX_VERSION, 40960, 7), new ExifTag(ExifInterface.TAG_COLOR_SPACE, 40961, 3), new ExifTag(ExifInterface.TAG_PIXEL_X_DIMENSION, 40962, 3, 4), new ExifTag(ExifInterface.TAG_PIXEL_Y_DIMENSION, 40963, 3, 4), new ExifTag("InteroperabilityIFDPointer", 40965, 4), new ExifTag(ExifInterface.TAG_FOCAL_PLANE_RESOLUTION_UNIT, 41488, 3), new ExifTag(ExifInterface.TAG_SENSING_METHOD, 41495, 3), new ExifTag(ExifInterface.TAG_FILE_SOURCE, 41728, 7), new ExifTag(ExifInterface.TAG_SCENE_TYPE, 41729, 7), new ExifTag(ExifInterface.TAG_CUSTOM_RENDERED, 41985, 3), new ExifTag(ExifInterface.TAG_EXPOSURE_MODE, 41986, 3), new ExifTag(ExifInterface.TAG_WHITE_BALANCE, 41987, 3), new ExifTag(ExifInterface.TAG_SCENE_CAPTURE_TYPE, 41990, 3), new ExifTag(ExifInterface.TAG_CONTRAST, 41992, 3), new ExifTag(ExifInterface.TAG_SATURATION, 41993, 3), new ExifTag(ExifInterface.TAG_SHARPNESS, 41994, 3)};
         IFD_EXIF_TAGS = exifTagArr2;
@@ -97,12 +95,12 @@ public class ExifData {
             if (str.equals(ExifInterface.TAG_GPS_TIMESTAMP)) {
                 int i = exifAttribute.format;
                 if (i != 5 && i != 10) {
-                    Logger.m34w("ExifData", "GPS Timestamp format is not rational. format=" + exifAttribute.format);
+                    Logger.w("ExifData", "GPS Timestamp format is not rational. format=" + exifAttribute.format);
                     return null;
                 }
                 LongRational[] longRationalArr = (LongRational[]) exifAttribute.getValue(this.mByteOrder);
                 if (longRationalArr == null || longRationalArr.length != 3) {
-                    Logger.m34w("ExifData", "Invalid GPS Timestamp array. array=" + Arrays.toString(longRationalArr));
+                    Logger.w("ExifData", "Invalid GPS Timestamp array. array=" + Arrays.toString(longRationalArr));
                     return null;
                 }
                 return String.format(Locale.US, "%02d:%02d:%02d", Integer.valueOf((int) (longRationalArr[0].getNumerator() / longRationalArr[0].getDenominator())), Integer.valueOf((int) (longRationalArr[1].getNumerator() / longRationalArr[1].getDenominator())), Integer.valueOf((int) (longRationalArr[2].getNumerator() / longRationalArr[2].getDenominator())));
@@ -195,7 +193,7 @@ public class ExifData {
             } else if (i == 180) {
                 i2 = 3;
             } else if (i != 270) {
-                Logger.m34w("ExifData", "Unexpected orientation value: " + i + ". Must be one of 0, 90, 180, 270.");
+                Logger.w("ExifData", "Unexpected orientation value: " + i + ". Must be one of 0, 90, 180, 270.");
                 i2 = 0;
             } else {
                 i2 = 8;
@@ -209,14 +207,14 @@ public class ExifData {
             if (flashState == CameraCaptureMetaData.FlashState.UNKNOWN) {
                 return this;
             }
-            int i2 = C02571.f22x649fcb98[flashState.ordinal()];
+            int i2 = AnonymousClass1.$SwitchMap$androidx$camera$core$impl$CameraCaptureMetaData$FlashState[flashState.ordinal()];
             if (i2 == 1) {
                 i = 0;
             } else if (i2 == 2) {
                 i = 32;
             } else {
                 if (i2 != 3) {
-                    Logger.m34w("ExifData", "Unknown flash state: " + flashState);
+                    Logger.w("ExifData", "Unknown flash state: " + flashState);
                     return this;
                 }
                 i = 1;
@@ -291,7 +289,7 @@ public class ExifData {
                 boolean zFind = DATETIME_PRIMARY_FORMAT_PATTERN.matcher(strReplaceAll).find();
                 boolean zFind2 = DATETIME_SECONDARY_FORMAT_PATTERN.matcher(strReplaceAll).find();
                 if (str2.length() != 19 || (!zFind && !zFind2)) {
-                    Logger.m34w("ExifData", "Invalid value for " + str3 + " : " + strReplaceAll);
+                    Logger.w("ExifData", "Invalid value for " + str3 + " : " + strReplaceAll);
                     return;
                 }
                 if (zFind2) {
@@ -307,7 +305,7 @@ public class ExifData {
                 if (str3.equals(ExifInterface.TAG_GPS_TIMESTAMP)) {
                     Matcher matcher = GPS_TIMESTAMP_PATTERN.matcher(strReplaceAll);
                     if (!matcher.find()) {
-                        Logger.m34w("ExifData", "Invalid value for " + str3 + " : " + strReplaceAll);
+                        Logger.w("ExifData", "Invalid value for " + str3 + " : " + strReplaceAll);
                         return;
                     }
                     strReplaceAll = Integer.parseInt((String) Preconditions.checkNotNull(matcher.group(1))) + "/1," + Integer.parseInt((String) Preconditions.checkNotNull(matcher.group(2))) + "/1," + Integer.parseInt((String) Preconditions.checkNotNull(matcher.group(3))) + "/1";
@@ -315,7 +313,7 @@ public class ExifData {
                     try {
                         strReplaceAll = new LongRational(Double.parseDouble(strReplaceAll)).toString();
                     } catch (NumberFormatException e) {
-                        Logger.m35w("ExifData", "Invalid value for " + str3 + " : " + strReplaceAll, e);
+                        Logger.w("ExifData", "Invalid value for " + str3 + " : " + strReplaceAll, e);
                         return;
                     }
                 }
@@ -518,7 +516,7 @@ public class ExifData {
             try {
                 try {
                     long j3 = Long.parseLong(str);
-                    if (j3 >= 0 && j3 <= WebSocketProtocol.PAYLOAD_SHORT_MAX) {
+                    if (j3 >= 0 && j3 <= 65535) {
                         return new Pair(3, 4);
                     }
                     if (j3 < 0) {
@@ -526,34 +524,32 @@ public class ExifData {
                     }
                     return new Pair(4, -1);
                 } catch (NumberFormatException unused2) {
-                    Double.parseDouble(str);
-                    return new Pair(12, -1);
+                    return new Pair(2, -1);
                 }
             } catch (NumberFormatException unused3) {
-                return new Pair(2, -1);
+                Double.parseDouble(str);
+                return new Pair(12, -1);
             }
         }
     }
 
-    /* JADX INFO: renamed from: androidx.camera.core.impl.utils.ExifData$1 */
-    static /* synthetic */ class C02571 {
-
-        /* JADX INFO: renamed from: $SwitchMap$androidx$camera$core$impl$CameraCaptureMetaData$FlashState */
-        static final /* synthetic */ int[] f22x649fcb98;
+    /* JADX INFO: renamed from: androidx.camera.core.impl.utils.ExifData$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
+        static final /* synthetic */ int[] $SwitchMap$androidx$camera$core$impl$CameraCaptureMetaData$FlashState;
 
         static {
             int[] iArr = new int[CameraCaptureMetaData.FlashState.values().length];
-            f22x649fcb98 = iArr;
+            $SwitchMap$androidx$camera$core$impl$CameraCaptureMetaData$FlashState = iArr;
             try {
                 iArr[CameraCaptureMetaData.FlashState.READY.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f22x649fcb98[CameraCaptureMetaData.FlashState.NONE.ordinal()] = 2;
+                $SwitchMap$androidx$camera$core$impl$CameraCaptureMetaData$FlashState[CameraCaptureMetaData.FlashState.NONE.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                f22x649fcb98[CameraCaptureMetaData.FlashState.FIRED.ordinal()] = 3;
+                $SwitchMap$androidx$camera$core$impl$CameraCaptureMetaData$FlashState[CameraCaptureMetaData.FlashState.FIRED.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
         }

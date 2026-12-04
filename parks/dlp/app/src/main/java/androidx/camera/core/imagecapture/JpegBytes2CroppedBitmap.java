@@ -12,7 +12,7 @@ import androidx.camera.core.processing.Packet;
 import java.io.IOException;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class JpegBytes2CroppedBitmap implements Operation {
     JpegBytes2CroppedBitmap() {
     }
@@ -23,7 +23,7 @@ final class JpegBytes2CroppedBitmap implements Operation {
         Bitmap bitmapCreateCroppedBitmap = createCroppedBitmap((byte[]) packet.getData(), cropRect);
         Exif exif = packet.getExif();
         Objects.requireNonNull(exif);
-        return Packet.m56of(bitmapCreateCroppedBitmap, exif, new Rect(0, 0, bitmapCreateCroppedBitmap.getWidth(), bitmapCreateCroppedBitmap.getHeight()), packet.getRotationDegrees(), TransformUtils.updateSensorToBufferTransform(packet.getSensorToBufferTransform(), cropRect), packet.getCameraCaptureResult());
+        return Packet.of(bitmapCreateCroppedBitmap, exif, new Rect(0, 0, bitmapCreateCroppedBitmap.getWidth(), bitmapCreateCroppedBitmap.getHeight()), packet.getRotationDegrees(), TransformUtils.updateSensorToBufferTransform(packet.getSensorToBufferTransform(), cropRect), packet.getCameraCaptureResult());
     }
 
     private Bitmap createCroppedBitmap(byte[] bArr, Rect rect) throws ImageCaptureException {

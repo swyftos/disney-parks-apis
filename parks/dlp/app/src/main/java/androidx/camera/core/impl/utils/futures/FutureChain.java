@@ -11,7 +11,7 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class FutureChain<V> implements ListenableFuture<V> {
     CallbackToFutureAdapter.Completer mCompleter;
     private final ListenableFuture mDelegate;
@@ -50,36 +50,30 @@ public class FutureChain<V> implements ListenableFuture<V> {
         });
     }
 
-    @Override // com.google.common.util.concurrent.ListenableFuture
     public void addListener(@NonNull Runnable runnable, @NonNull Executor executor) {
         this.mDelegate.addListener(runnable, executor);
     }
 
-    @Override // java.util.concurrent.Future
     public boolean cancel(boolean z) {
         return this.mDelegate.cancel(z);
     }
 
-    @Override // java.util.concurrent.Future
     public boolean isCancelled() {
         return this.mDelegate.isCancelled();
     }
 
-    @Override // java.util.concurrent.Future
     public boolean isDone() {
         return this.mDelegate.isDone();
     }
 
-    @Override // java.util.concurrent.Future
     @Nullable
     public V get() throws ExecutionException, InterruptedException {
-        return this.mDelegate.get();
+        return (V) this.mDelegate.get();
     }
 
-    @Override // java.util.concurrent.Future
     @Nullable
     public V get(long j, @NonNull TimeUnit timeUnit) throws ExecutionException, InterruptedException, TimeoutException {
-        return this.mDelegate.get(j, timeUnit);
+        return (V) this.mDelegate.get(j, timeUnit);
     }
 
     boolean set(Object obj) {

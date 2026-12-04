@@ -5,7 +5,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class Component<T> {
     private final Set dependencies;
     private final ComponentFactory factory;
@@ -81,14 +81,12 @@ public final class Component<T> {
     }
 
     @Deprecated
-    /* JADX INFO: renamed from: of */
-    public static <T> Component<T> m1673of(Class<T> cls, T t) {
+    public static <T> Component<T> of(Class<T> cls, T t) {
         return builder(cls).factory(Component$$Lambda$1.lambdaFactory$(t)).build();
     }
 
     @SafeVarargs
-    /* JADX INFO: renamed from: of */
-    public static <T> Component<T> m1674of(T t, Class<T> cls, Class<? super T>... clsArr) {
+    public static <T> Component<T> of(T t, Class<T> cls, Class<? super T>... clsArr) {
         return builder(cls, clsArr).factory(Component$$Lambda$2.lambdaFactory$(t)).build();
     }
 

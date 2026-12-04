@@ -9,13 +9,13 @@ import kotlin.reflect.jvm.internal.impl.types.model.TypeParameterMarker;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class ExpandedTypeUtilsKt {
     @Nullable
-    public static final KotlinTypeMarker computeExpandedTypeForInlineClass(@NotNull TypeSystemCommonBackendContext typeSystemCommonBackendContext, @NotNull KotlinTypeMarker inlineClassType) {
+    public static final KotlinTypeMarker computeExpandedTypeForInlineClass(@NotNull TypeSystemCommonBackendContext typeSystemCommonBackendContext, @NotNull KotlinTypeMarker kotlinTypeMarker) {
         Intrinsics.checkNotNullParameter(typeSystemCommonBackendContext, "<this>");
-        Intrinsics.checkNotNullParameter(inlineClassType, "inlineClassType");
-        return computeExpandedTypeInner(typeSystemCommonBackendContext, inlineClassType, new HashSet());
+        Intrinsics.checkNotNullParameter(kotlinTypeMarker, "inlineClassType");
+        return computeExpandedTypeInner(typeSystemCommonBackendContext, kotlinTypeMarker, new HashSet());
     }
 
     private static final KotlinTypeMarker computeExpandedTypeInner(TypeSystemCommonBackendContext typeSystemCommonBackendContext, KotlinTypeMarker kotlinTypeMarker, HashSet hashSet) {

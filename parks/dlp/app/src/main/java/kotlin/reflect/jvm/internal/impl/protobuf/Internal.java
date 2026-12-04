@@ -3,7 +3,7 @@ package kotlin.reflect.jvm.internal.impl.protobuf;
 import java.io.UnsupportedEncodingException;
 import java.nio.ByteBuffer;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class Internal {
     public static final byte[] EMPTY_BYTE_ARRAY;
     public static final ByteBuffer EMPTY_BYTE_BUFFER;

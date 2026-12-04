@@ -1,15 +1,18 @@
 package com.urbanairship.automation.storage;
 
 import ch.qos.logback.core.CoreConstants;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
 import com.urbanairship.UALog;
+import com.urbanairship.android.framework.proxy.proxies.LiveUpdateRequest;
+import com.urbanairship.automation.AdditionalAudienceCheckOverrides;
 import com.urbanairship.automation.AutomationAppState;
 import com.urbanairship.automation.AutomationAudience;
+import com.urbanairship.automation.AutomationCompoundAudience;
 import com.urbanairship.automation.AutomationDelay;
 import com.urbanairship.automation.AutomationSchedule;
 import com.urbanairship.automation.AutomationTrigger;
 import com.urbanairship.automation.EventAutomationTrigger;
 import com.urbanairship.automation.EventAutomationTriggerType;
+import com.urbanairship.automation.ExecutionWindow;
 import com.urbanairship.automation.engine.AutomationScheduleData;
 import com.urbanairship.automation.engine.AutomationScheduleState;
 import com.urbanairship.automation.engine.AutomationStoreInterface;
@@ -19,7 +22,6 @@ import com.urbanairship.automation.engine.triggerprocessor.TriggerData;
 import com.urbanairship.automation.engine.triggerprocessor.TriggerExecutionType;
 import com.urbanairship.json.JsonMap;
 import com.urbanairship.json.JsonValue;
-import com.urbanairship.json.matchers.ExactValueMatcher;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
@@ -38,20 +40,21 @@ import kotlin.coroutines.Continuation;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function2;
+import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.SourceDebugExtension;
 import kotlin.ranges.RangesKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000\u0084\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0004\b\u0000\u0018\u00002\u00020\u0001:\u0001-B\u0015\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\u001c\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\t0\b2\f\u0010\n\u001a\b\u0012\u0004\u0012\u00020\u000b0\bH\u0002J\u0012\u0010\f\u001a\u0004\u0018\u00010\r2\u0006\u0010\u000e\u001a\u00020\u000fH\u0002J\u0010\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u000fH\u0002J\u001c\u0010\u0013\u001a\b\u0012\u0004\u0012\u00020\u00140\b2\f\u0010\u0015\u001a\b\u0012\u0004\u0012\u00020\u00160\bH\u0002J\u0010\u0010\u0017\u001a\u00020\u00182\u0006\u0010\u0019\u001a\u00020\u000bH\u0002J\u001c\u0010\u001a\u001a\u0004\u0018\u00010\u001b2\u0006\u0010\u001c\u001a\u00020\u001d2\b\b\u0002\u0010\u001e\u001a\u00020\u001fH\u0002J\u0012\u0010 \u001a\u0004\u0018\u00010!2\u0006\u0010\"\u001a\u00020\u001dH\u0002J\u0010\u0010#\u001a\u00020$2\u0006\u0010\u001c\u001a\u00020\u001dH\u0002J\u001e\u0010%\u001a\b\u0012\u0004\u0012\u00020&0\b2\u0006\u0010\u0019\u001a\u00020\u000b2\u0006\u0010'\u001a\u00020(H\u0002J\u0010\u0010)\u001a\u00020*H\u0080@¢\u0006\u0004\b+\u0010,R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006."}, m1836d2 = {"Lcom/urbanairship/automation/storage/AutomationStoreMigrator;", "", "legacyDatabase", "Lcom/urbanairship/automation/storage/AutomationDatabase;", "store", "Lcom/urbanairship/automation/engine/AutomationStoreInterface;", "(Lcom/urbanairship/automation/storage/AutomationDatabase;Lcom/urbanairship/automation/engine/AutomationStoreInterface;)V", "convert", "", "Lcom/urbanairship/automation/storage/AutomationStoreMigrator$Converted;", "fullSchedules", "Lcom/urbanairship/automation/storage/FullSchedule;", "convertLegacyType", "Lcom/urbanairship/automation/EventAutomationTriggerType;", "legacyType", "", "convertScheduleState", "Lcom/urbanairship/automation/engine/AutomationScheduleState;", "scheduleState", "convertTriggers", "Lcom/urbanairship/automation/engine/triggerprocessor/TriggerData;", "triggers", "Lcom/urbanairship/automation/storage/TriggerEntity;", "getDelay", "Lcom/urbanairship/automation/AutomationDelay;", "fullSchedule", "getPreparedScheduleInfo", "Lcom/urbanairship/automation/engine/PreparedScheduleInfo;", "schedule", "Lcom/urbanairship/automation/storage/ScheduleEntity;", "audienceCheck", "", "getScheduleData", "Lcom/urbanairship/automation/AutomationSchedule$ScheduleData;", "entity", "getTriggeringInfo", "Lcom/urbanairship/automation/engine/TriggeringInfo;", "getTriggers", "Lcom/urbanairship/automation/AutomationTrigger$Event;", "executionType", "Lcom/urbanairship/automation/engine/triggerprocessor/TriggerExecutionType;", "migrateData", "", "migrateData$urbanairship_automation_release", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "Converted", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@Metadata(d1 = {"\u0000\u0084\u0001\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0004\b\u0000\u0018\u00002\u00020\u0001:\u0001-B\u0015\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\u001c\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\t0\b2\f\u0010\n\u001a\b\u0012\u0004\u0012\u00020\u000b0\bH\u0002J\u0012\u0010\f\u001a\u0004\u0018\u00010\r2\u0006\u0010\u000e\u001a\u00020\u000fH\u0002J\u0010\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u000fH\u0002J\u001c\u0010\u0013\u001a\b\u0012\u0004\u0012\u00020\u00140\b2\f\u0010\u0015\u001a\b\u0012\u0004\u0012\u00020\u00160\bH\u0002J\u0010\u0010\u0017\u001a\u00020\u00182\u0006\u0010\u0019\u001a\u00020\u000bH\u0002J\u001c\u0010\u001a\u001a\u0004\u0018\u00010\u001b2\u0006\u0010\u001c\u001a\u00020\u001d2\b\b\u0002\u0010\u001e\u001a\u00020\u001fH\u0002J\u0012\u0010 \u001a\u0004\u0018\u00010!2\u0006\u0010\"\u001a\u00020\u001dH\u0002J\u0010\u0010#\u001a\u00020$2\u0006\u0010\u001c\u001a\u00020\u001dH\u0002J\u001e\u0010%\u001a\b\u0012\u0004\u0012\u00020&0\b2\u0006\u0010\u0019\u001a\u00020\u000b2\u0006\u0010'\u001a\u00020(H\u0002J\u0010\u0010)\u001a\u00020*H\u0080@¢\u0006\u0004\b+\u0010,R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006."}, d2 = {"Lcom/urbanairship/automation/storage/AutomationStoreMigrator;", "", "legacyDatabase", "Lcom/urbanairship/automation/storage/AutomationDatabase;", "store", "Lcom/urbanairship/automation/engine/AutomationStoreInterface;", "(Lcom/urbanairship/automation/storage/AutomationDatabase;Lcom/urbanairship/automation/engine/AutomationStoreInterface;)V", "convert", "", "Lcom/urbanairship/automation/storage/AutomationStoreMigrator$Converted;", "fullSchedules", "Lcom/urbanairship/automation/storage/FullSchedule;", "convertLegacyType", "Lcom/urbanairship/automation/EventAutomationTriggerType;", "legacyType", "", "convertScheduleState", "Lcom/urbanairship/automation/engine/AutomationScheduleState;", "scheduleState", "convertTriggers", "Lcom/urbanairship/automation/engine/triggerprocessor/TriggerData;", "triggers", "Lcom/urbanairship/automation/storage/TriggerEntity;", "getDelay", "Lcom/urbanairship/automation/AutomationDelay;", "fullSchedule", "getPreparedScheduleInfo", "Lcom/urbanairship/automation/engine/PreparedScheduleInfo;", "schedule", "Lcom/urbanairship/automation/storage/ScheduleEntity;", "audienceCheck", "", "getScheduleData", "Lcom/urbanairship/automation/AutomationSchedule$ScheduleData;", "entity", "getTriggeringInfo", "Lcom/urbanairship/automation/engine/TriggeringInfo;", "getTriggers", "Lcom/urbanairship/automation/AutomationTrigger$Event;", "executionType", "Lcom/urbanairship/automation/engine/triggerprocessor/TriggerExecutionType;", "migrateData", "", "migrateData$urbanairship_automation_release", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "Converted", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nAutomationStoreMigrator.kt\nKotlin\n*S Kotlin\n*F\n+ 1 AutomationStoreMigrator.kt\ncom/urbanairship/automation/storage/AutomationStoreMigrator\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n+ 3 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,241:1\n1194#2,2:242\n1222#2,4:244\n1360#2:248\n1446#2,5:249\n1603#2,9:254\n1855#2:263\n1856#2:266\n1612#2:267\n766#2:268\n857#2,2:269\n1603#2,9:271\n1855#2:280\n1856#2:282\n1612#2:283\n1603#2,9:284\n1855#2:293\n1856#2:295\n1612#2:296\n1#3:264\n1#3:265\n1#3:281\n1#3:294\n*S KotlinDebug\n*F\n+ 1 AutomationStoreMigrator.kt\ncom/urbanairship/automation/storage/AutomationStoreMigrator\n*L\n36#1:242,2\n36#1:244,4\n40#1:248\n40#1:249,5\n46#1:254,9\n46#1:263\n46#1:266\n46#1:267\n142#1:268\n142#1:269,2\n147#1:271,9\n147#1:280\n147#1:282\n147#1:283\n217#1:284,9\n217#1:293\n217#1:295\n217#1:296\n46#1:265\n147#1:281\n217#1:294\n*E\n"})
 public final class AutomationStoreMigrator {
     private final AutomationDatabase legacyDatabase;
     private final AutomationStoreInterface store;
 
-    @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
     public /* synthetic */ class WhenMappings {
         public static final /* synthetic */ int[] $EnumSwitchMapping$0;
 
@@ -69,16 +72,17 @@ public final class AutomationStoreMigrator {
         }
     }
 
-    public AutomationStoreMigrator(@NotNull AutomationDatabase legacyDatabase, @NotNull AutomationStoreInterface store) {
-        Intrinsics.checkNotNullParameter(legacyDatabase, "legacyDatabase");
-        Intrinsics.checkNotNullParameter(store, "store");
-        this.legacyDatabase = legacyDatabase;
-        this.store = store;
+    public AutomationStoreMigrator(@NotNull AutomationDatabase automationDatabase, @NotNull AutomationStoreInterface automationStoreInterface) {
+        Intrinsics.checkNotNullParameter(automationDatabase, "legacyDatabase");
+        Intrinsics.checkNotNullParameter(automationStoreInterface, "store");
+        this.legacyDatabase = automationDatabase;
+        this.store = automationStoreInterface;
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
     /* JADX WARN: Code duplicated, block: B:7:0x0013  */
     @Nullable
-    public final Object migrateData$urbanairship_automation_release(@NotNull Continuation<? super Unit> continuation) {
+    public final Object migrateData$urbanairship_automation_release(@NotNull Continuation<? super Unit> continuation) throws NoWhenBranchMatchedException {
         AutomationStoreMigrator$migrateData$1 automationStoreMigrator$migrateData$1;
         AutomationDao scheduleDao;
         List<FullSchedule> schedules;
@@ -121,10 +125,9 @@ public final class AutomationStoreMigrator {
                         super(2);
                     }
 
-                    @Override // kotlin.jvm.functions.Function2
-                    public final AutomationScheduleData invoke(String id, AutomationScheduleData automationScheduleData) {
-                        Intrinsics.checkNotNullParameter(id, "id");
-                        AutomationStoreMigrator.Converted converted = (AutomationStoreMigrator.Converted) linkedHashMap.get(id);
+                    public final AutomationScheduleData invoke(String str, AutomationScheduleData automationScheduleData) {
+                        Intrinsics.checkNotNullParameter(str, "id");
+                        AutomationStoreMigrator.Converted converted = (AutomationStoreMigrator.Converted) linkedHashMap.get(str);
                         AutomationScheduleData scheduleData = converted != null ? converted.getScheduleData() : null;
                         if (scheduleData != null) {
                             return scheduleData;
@@ -187,9 +190,10 @@ public final class AutomationStoreMigrator {
         return Unit.INSTANCE;
     }
 
-    /* JADX WARN: Code duplicated, block: B:68:0x01ae  */
-    /* JADX WARN: Code duplicated, block: B:88:0x01b1 A[SYNTHETIC] */
-    private final List convert(List fullSchedules) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
+    /* JADX WARN: Code duplicated, block: B:68:0x01b0  */
+    /* JADX WARN: Code duplicated, block: B:88:0x01b3 A[SYNTHETIC] */
+    private final List convert(List fullSchedules) throws NoWhenBranchMatchedException {
         String str;
         ArrayList arrayList;
         Iterator it;
@@ -219,19 +223,19 @@ public final class AutomationStoreMigrator {
                     String str3 = fullSchedule.schedule.scheduleId;
                     List triggers = automationStoreMigrator2.getTriggers(fullSchedule, TriggerExecutionType.EXECUTION);
                     long j = fullSchedule.schedule.scheduleStart;
-                    ULong uLongM5336boximpl = j >= 0 ? ULong.m5336boximpl(ULong.m5337constructorimpl(j)) : null;
+                    ULong uLong = j >= 0 ? ULong.box-impl(ULong.constructor-impl(j)) : null;
                     long j2 = fullSchedule.schedule.scheduleEnd;
-                    ULong uLongM5336boximpl2 = j2 >= 0 ? ULong.m5336boximpl(ULong.m5337constructorimpl(j2)) : null;
-                    long jM5337constructorimpl = ULong.m5337constructorimpl(fullSchedule.schedule.newUserEvaluationDate);
+                    ULong uLong2 = j2 >= 0 ? ULong.box-impl(ULong.constructor-impl(j2)) : null;
+                    long j3 = ULong.constructor-impl(fullSchedule.schedule.newUserEvaluationDate);
                     ScheduleEntity scheduleEntity2 = fullSchedule.schedule;
                     String str4 = scheduleEntity2.group;
                     int i = scheduleEntity2.priority;
                     int i2 = scheduleEntity2.limit;
-                    UInt uIntM5311boximpl = i2 >= 0 ? UInt.m5311boximpl(UInt.m5312constructorimpl(i2)) : null;
-                    long jM5337constructorimpl2 = ULong.m5337constructorimpl(fullSchedule.schedule.interval);
+                    UInt uInt = i2 >= 0 ? UInt.box-impl(UInt.constructor-impl(i2)) : null;
+                    long j4 = ULong.constructor-impl(fullSchedule.schedule.interval);
                     AutomationDelay delay = automationStoreMigrator2.getDelay(fullSchedule);
                     JsonMap jsonMap = fullSchedule.schedule.metadata;
-                    JsonValue jsonValue = jsonMap != null ? jsonMap.getJsonValue() : null;
+                    JsonValue jsonValue = jsonMap != null ? jsonMap.toJsonValue() : null;
                     ScheduleEntity scheduleEntity3 = fullSchedule.schedule;
                     JsonValue jsonValue2 = scheduleEntity3.campaigns;
                     it = it2;
@@ -239,7 +243,7 @@ public final class AutomationStoreMigrator {
                         String str5 = str2;
                         arrayList = arrayList3;
                         try {
-                            long jM5337constructorimpl3 = ULong.m5337constructorimpl(TimeUnit.MILLISECONDS.toDays(scheduleEntity3.editGracePeriod));
+                            long j5 = ULong.constructor-impl(TimeUnit.MILLISECONDS.toDays(scheduleEntity3.editGracePeriod));
                             ScheduleEntity scheduleEntity4 = fullSchedule.schedule;
                             String str6 = scheduleEntity4.productId;
                             List<String> list2 = scheduleEntity4.frequencyConstraintIds;
@@ -257,7 +261,7 @@ public final class AutomationStoreMigrator {
                                 String str7 = scheduleEntity5.messageType;
                                 String str8 = scheduleEntity5.audience;
                                 if (str8 != null) {
-                                    AutomationAudience.Companion companion = AutomationAudience.INSTANCE;
+                                    AutomationAudience.Companion companion = AutomationAudience.Companion;
                                     JsonValue string = JsonValue.parseString(str8);
                                     Intrinsics.checkNotNullExpressionValue(string, "parseString(...)");
                                     automationAudienceFromJson = companion.fromJson(string);
@@ -268,12 +272,12 @@ public final class AutomationStoreMigrator {
                                 boolean z = scheduleEntity6.bypassHoldoutGroups;
                                 JsonValue jsonValue3 = scheduleEntity6.reportingContext;
                                 Intrinsics.checkNotNull(str3);
-                                AutomationSchedule automationSchedule = new AutomationSchedule(str3, triggers, str4, Integer.valueOf(i), uIntM5311boximpl, uLongM5336boximpl, uLongM5336boximpl2, automationAudienceFromJson, null, delay, ULong.m5336boximpl(jM5337constructorimpl2), scheduleData, Boolean.valueOf(z), ULong.m5336boximpl(jM5337constructorimpl3), jsonValue, list, str7, jsonValue2, jsonValue3, str6, null, jM5337constructorimpl, null, null, 13631744, null);
+                                AutomationSchedule automationSchedule = new AutomationSchedule(str3, triggers, str4, Integer.valueOf(i), uInt, uLong, uLong2, automationAudienceFromJson, (AutomationCompoundAudience) null, delay, ULong.box-impl(j4), scheduleData, Boolean.valueOf(z), ULong.box-impl(j5), jsonValue, list, str7, jsonValue2, jsonValue3, str6, (String) null, j3, (String) null, (AdditionalAudienceCheckOverrides) null, 13631744, (DefaultConstructorMarker) null);
                                 automationStoreMigrator = this;
                                 try {
                                     AutomationScheduleState automationScheduleStateConvertScheduleState = automationStoreMigrator.convertScheduleState(fullSchedule.schedule.executionState);
                                     ScheduleEntity scheduleEntity7 = fullSchedule.schedule;
-                                    long j3 = scheduleEntity7.executionStateChangeDate;
+                                    long j6 = scheduleEntity7.executionStateChangeDate;
                                     int i3 = scheduleEntity7.count;
                                     str = str5;
                                     try {
@@ -286,14 +290,13 @@ public final class AutomationStoreMigrator {
                                             PreparedScheduleInfo preparedScheduleInfo$default = getPreparedScheduleInfo$default(automationStoreMigrator, scheduleEntity8, false, 2, null);
                                             String string2 = UUID.randomUUID().toString();
                                             Intrinsics.checkNotNullExpressionValue(string2, "toString(...)");
-                                            AutomationScheduleData automationScheduleData = new AutomationScheduleData(automationSchedule, automationScheduleStateConvertScheduleState, j3, i3, triggeringInfo, preparedScheduleInfo$default, null, string2, 64, null);
-                                            List<TriggerEntity> triggers2 = fullSchedule.triggers;
-                                            Intrinsics.checkNotNullExpressionValue(triggers2, "triggers");
-                                            converted2 = new Converted(automationScheduleData, automationStoreMigrator.convertTriggers(triggers2));
+                                            AutomationScheduleData automationScheduleData = new AutomationScheduleData(automationSchedule, automationScheduleStateConvertScheduleState, j6, i3, triggeringInfo, preparedScheduleInfo$default, null, string2, 64, null);
+                                            List<TriggerEntity> list3 = fullSchedule.triggers;
+                                            Intrinsics.checkNotNullExpressionValue(list3, "triggers");
+                                            converted2 = new Converted(automationScheduleData, automationStoreMigrator.convertTriggers(list3));
                                         } catch (Exception e) {
                                             e = e;
-                                            UALog.m1747e(e, new Function0() { // from class: com.urbanairship.automation.storage.AutomationStoreMigrator$convert$1$1
-                                                @Override // kotlin.jvm.functions.Function0
+                                            UALog.e(e, new Function0() { // from class: com.urbanairship.automation.storage.AutomationStoreMigrator$convert$1$1
                                                 public final String invoke() {
                                                     return "Failed to convert schedule.";
                                                 }
@@ -303,8 +306,7 @@ public final class AutomationStoreMigrator {
                                     } catch (Exception e2) {
                                         e = e2;
                                         converted = null;
-                                        UALog.m1747e(e, new Function0() { // from class: com.urbanairship.automation.storage.AutomationStoreMigrator$convert$1$1
-                                            @Override // kotlin.jvm.functions.Function0
+                                        UALog.e(e, new Function0() { // from class: com.urbanairship.automation.storage.AutomationStoreMigrator$convert$1$1
                                             public final String invoke() {
                                                 return "Failed to convert schedule.";
                                             }
@@ -323,8 +325,7 @@ public final class AutomationStoreMigrator {
                                     e = e3;
                                     str = str5;
                                     converted = null;
-                                    UALog.m1747e(e, new Function0() { // from class: com.urbanairship.automation.storage.AutomationStoreMigrator$convert$1$1
-                                        @Override // kotlin.jvm.functions.Function0
+                                    UALog.e(e, new Function0() { // from class: com.urbanairship.automation.storage.AutomationStoreMigrator$convert$1$1
                                         public final String invoke() {
                                             return "Failed to convert schedule.";
                                         }
@@ -381,26 +382,27 @@ public final class AutomationStoreMigrator {
         if (map != null) {
             JsonMap.Builder builderPutAll = JsonMap.newBuilder().putAll(map);
             Intrinsics.checkNotNullExpressionValue(builderPutAll, "putAll(...)");
-            builderPutAll.put("type", JsonValue.wrap(entity.scheduleType));
-            if (Intrinsics.areEqual(entity.scheduleType, AutomationSchedule.ScheduleType.IN_APP_MESSAGE.getJson())) {
+            builderPutAll.put(LiveUpdateRequest.TYPE, JsonValue.wrap(entity.scheduleType));
+            if (Intrinsics.areEqual(entity.scheduleType, AutomationSchedule.ScheduleType.IN_APP_MESSAGE.getJson$urbanairship_automation_release())) {
                 builderPutAll.put("message", map);
             }
-            if (Intrinsics.areEqual(entity.scheduleType, AutomationSchedule.ScheduleType.DEFERRED.getJson())) {
+            if (Intrinsics.areEqual(entity.scheduleType, AutomationSchedule.ScheduleType.DEFERRED.getJson$urbanairship_automation_release())) {
                 builderPutAll.put("deferred", map);
             }
-            if (Intrinsics.areEqual(entity.scheduleType, AutomationSchedule.ScheduleType.ACTIONS.getJson())) {
+            if (Intrinsics.areEqual(entity.scheduleType, AutomationSchedule.ScheduleType.ACTIONS.getJson$urbanairship_automation_release())) {
                 builderPutAll.put("actions", map);
             }
-            AutomationSchedule.ScheduleData.Companion companion = AutomationSchedule.ScheduleData.INSTANCE;
-            JsonValue jsonValue = builderPutAll.build().getJsonValue();
+            AutomationSchedule.ScheduleData.Companion companion = AutomationSchedule.ScheduleData.Companion;
+            JsonValue jsonValue = builderPutAll.build().toJsonValue();
             Intrinsics.checkNotNullExpressionValue(jsonValue, "toJsonValue(...)");
             return companion.fromJson$urbanairship_automation_release(jsonValue);
         }
-        UALog.m1744e("Failed to parse scheduleEntity, map is null", new Object[0]);
+        UALog.e("Failed to parse scheduleEntity, map is null", new Object[0]);
         throw new Exception();
     }
 
-    private final AutomationDelay getDelay(FullSchedule fullSchedule) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
+    private final AutomationDelay getDelay(FullSchedule fullSchedule) throws NoWhenBranchMatchedException {
         AutomationAppState automationAppState;
         AutomationAppState automationAppState2;
         Long lValueOf = Long.valueOf(fullSchedule.schedule.seconds);
@@ -417,30 +419,30 @@ public final class AutomationStoreMigrator {
             } else if (i == 3) {
                 automationAppState2 = AutomationAppState.BACKGROUND;
             } else {
-                UALog.e$default(null, new Function0() { // from class: com.urbanairship.automation.storage.AutomationStoreMigrator$getDelay$2$1
+                UALog.e$default((Throwable) null, new Function0() { // from class: com.urbanairship.automation.storage.AutomationStoreMigrator$getDelay$2$1
                     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                     {
                         super(0);
                     }
 
-                    @Override // kotlin.jvm.functions.Function0
                     public final String invoke() {
                         return "Unexpected app state " + i + ' ';
                     }
-                }, 1, null);
+                }, 1, (Object) null);
                 automationAppState = null;
             }
             automationAppState = automationAppState2;
         }
         List triggers = getTriggers(fullSchedule, TriggerExecutionType.DELAY_CANCELLATION);
-        return new AutomationDelay(lValueOf, list2, null, str, automationAppState, triggers.isEmpty() ? null : triggers, 4, null);
+        return new AutomationDelay(lValueOf, list2, (ExecutionWindow) null, str, automationAppState, triggers.isEmpty() ? null : triggers, 4, (DefaultConstructorMarker) null);
     }
 
-    private final List getTriggers(FullSchedule fullSchedule, TriggerExecutionType executionType) {
-        List<TriggerEntity> triggers = fullSchedule.triggers;
-        Intrinsics.checkNotNullExpressionValue(triggers, "triggers");
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
+    private final List getTriggers(FullSchedule fullSchedule, TriggerExecutionType executionType) throws NoWhenBranchMatchedException {
+        List<TriggerEntity> list = fullSchedule.triggers;
+        Intrinsics.checkNotNullExpressionValue(list, "triggers");
         ArrayList<TriggerEntity> arrayList = new ArrayList();
-        for (Object obj : triggers) {
+        for (Object obj : list) {
             TriggerEntity triggerEntity = (TriggerEntity) obj;
             int i = WhenMappings.$EnumSwitchMapping$0[executionType.ordinal()];
             boolean z = true;
@@ -461,7 +463,7 @@ public final class AutomationStoreMigrator {
         ArrayList arrayList2 = new ArrayList();
         for (TriggerEntity triggerEntity2 : arrayList) {
             EventAutomationTriggerType eventAutomationTriggerTypeConvertLegacyType = convertLegacyType(triggerEntity2.triggerType);
-            AutomationTrigger.Event event = eventAutomationTriggerTypeConvertLegacyType == null ? null : new AutomationTrigger.Event(new EventAutomationTrigger(AutomationTrigger.INSTANCE.generateStableId$urbanairship_automation_release(eventAutomationTriggerTypeConvertLegacyType.getValue(), triggerEntity2.goal, triggerEntity2.jsonPredicate, executionType), eventAutomationTriggerTypeConvertLegacyType, triggerEntity2.goal, triggerEntity2.jsonPredicate));
+            AutomationTrigger.Event event = eventAutomationTriggerTypeConvertLegacyType == null ? null : new AutomationTrigger.Event(new EventAutomationTrigger(AutomationTrigger.Companion.generateStableId$urbanairship_automation_release(eventAutomationTriggerTypeConvertLegacyType.getValue$urbanairship_automation_release(), triggerEntity2.goal, triggerEntity2.jsonPredicate, executionType), eventAutomationTriggerTypeConvertLegacyType, triggerEntity2.goal, triggerEntity2.jsonPredicate));
             if (event != null) {
                 arrayList2.add(event);
             }
@@ -514,14 +516,14 @@ public final class AutomationStoreMigrator {
         if (i != 6 && i != 2) {
             return null;
         }
-        String scheduleId = schedule.scheduleId;
-        Intrinsics.checkNotNullExpressionValue(scheduleId, "scheduleId");
-        String str = schedule.productId;
+        String str = schedule.scheduleId;
+        Intrinsics.checkNotNullExpressionValue(str, "scheduleId");
+        String str2 = schedule.productId;
         JsonValue jsonValue = schedule.campaigns;
         JsonValue jsonValue2 = schedule.reportingContext;
         String string = UUID.randomUUID().toString();
         Intrinsics.checkNotNullExpressionValue(string, "toString(...)");
-        return new PreparedScheduleInfo(scheduleId, str, jsonValue, null, null, jsonValue2, string, audienceCheck, schedule.priority);
+        return new PreparedScheduleInfo(str, str2, jsonValue, null, null, jsonValue2, string, audienceCheck, schedule.priority);
     }
 
     private final AutomationScheduleState convertScheduleState(int scheduleState) {
@@ -545,7 +547,7 @@ public final class AutomationStoreMigrator {
         }
     }
 
-    @Metadata(m1835d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\u001b\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005¢\u0006\u0002\u0010\u0007J\t\u0010\f\u001a\u00020\u0003HÆ\u0003J\u000f\u0010\r\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005HÆ\u0003J#\u0010\u000e\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\u000e\b\u0002\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005HÆ\u0001J\u0013\u0010\u000f\u001a\u00020\u00102\b\u0010\u0011\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u0012\u001a\u00020\u0013HÖ\u0001J\t\u0010\u0014\u001a\u00020\u0015HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0017\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000b¨\u0006\u0016"}, m1836d2 = {"Lcom/urbanairship/automation/storage/AutomationStoreMigrator$Converted;", "", "scheduleData", "Lcom/urbanairship/automation/engine/AutomationScheduleData;", "triggerData", "", "Lcom/urbanairship/automation/engine/triggerprocessor/TriggerData;", "(Lcom/urbanairship/automation/engine/AutomationScheduleData;Ljava/util/List;)V", "getScheduleData", "()Lcom/urbanairship/automation/engine/AutomationScheduleData;", "getTriggerData", "()Ljava/util/List;", "component1", "component2", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "hashCode", "", "toString", "", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\u001b\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005¢\u0006\u0002\u0010\u0007J\t\u0010\f\u001a\u00020\u0003HÆ\u0003J\u000f\u0010\r\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005HÆ\u0003J#\u0010\u000e\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\u000e\b\u0002\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005HÆ\u0001J\u0013\u0010\u000f\u001a\u00020\u00102\b\u0010\u0011\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u0012\u001a\u00020\u0013HÖ\u0001J\t\u0010\u0014\u001a\u00020\u0015HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0017\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00060\u0005¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000b¨\u0006\u0016"}, d2 = {"Lcom/urbanairship/automation/storage/AutomationStoreMigrator$Converted;", "", "scheduleData", "Lcom/urbanairship/automation/engine/AutomationScheduleData;", "triggerData", "", "Lcom/urbanairship/automation/engine/triggerprocessor/TriggerData;", "(Lcom/urbanairship/automation/engine/AutomationScheduleData;Ljava/util/List;)V", "getScheduleData", "()Lcom/urbanairship/automation/engine/AutomationScheduleData;", "getTriggerData", "()Ljava/util/List;", "component1", "component2", "copy", "equals", "", "other", "hashCode", "", "toString", "", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class Converted {
         private final AutomationScheduleData scheduleData;
         private final List triggerData;
@@ -599,11 +601,11 @@ public final class AutomationStoreMigrator {
             return "Converted(scheduleData=" + this.scheduleData + ", triggerData=" + this.triggerData + CoreConstants.RIGHT_PARENTHESIS_CHAR;
         }
 
-        public Converted(@NotNull AutomationScheduleData scheduleData, @NotNull List<TriggerData> triggerData) {
-            Intrinsics.checkNotNullParameter(scheduleData, "scheduleData");
-            Intrinsics.checkNotNullParameter(triggerData, "triggerData");
-            this.scheduleData = scheduleData;
-            this.triggerData = triggerData;
+        public Converted(@NotNull AutomationScheduleData automationScheduleData, @NotNull List<TriggerData> list) {
+            Intrinsics.checkNotNullParameter(automationScheduleData, "scheduleData");
+            Intrinsics.checkNotNullParameter(list, "triggerData");
+            this.scheduleData = automationScheduleData;
+            this.triggerData = list;
         }
 
         @NotNull
@@ -634,9 +636,9 @@ public final class AutomationStoreMigrator {
                     triggerExecutionType = TriggerExecutionType.EXECUTION;
                 }
                 TriggerExecutionType triggerExecutionType2 = triggerExecutionType;
-                String parentScheduleId = triggerEntity.parentScheduleId;
-                Intrinsics.checkNotNullExpressionValue(parentScheduleId, "parentScheduleId");
-                triggerData = new TriggerData(parentScheduleId, AutomationTrigger.INSTANCE.generateStableId$urbanairship_automation_release(eventAutomationTriggerTypeConvertLegacyType.getValue(), triggerEntity.goal, triggerEntity.jsonPredicate, triggerExecutionType2), triggerEntity.progress, MapsKt.emptyMap(), null);
+                String str = triggerEntity.parentScheduleId;
+                Intrinsics.checkNotNullExpressionValue(str, "parentScheduleId");
+                triggerData = new TriggerData(str, AutomationTrigger.Companion.generateStableId$urbanairship_automation_release(eventAutomationTriggerTypeConvertLegacyType.getValue$urbanairship_automation_release(), triggerEntity.goal, triggerEntity.jsonPredicate, triggerExecutionType2), triggerEntity.progress, MapsKt.emptyMap(), null);
             }
             if (triggerData != null) {
                 arrayList.add(triggerData);

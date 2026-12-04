@@ -9,7 +9,7 @@ import com.urbanairship.UAirship;
 import com.urbanairship.util.UAStringUtil;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 interface JobRunner {
     void run(JobInfo jobInfo, Consumer consumer);
 
@@ -30,13 +30,13 @@ interface JobRunner {
         public /* synthetic */ void lambda$run$1(final JobInfo jobInfo, final Consumer consumer) {
             final UAirship uAirshipWaitForTakeOff = UAirship.waitForTakeOff(5000L);
             if (uAirshipWaitForTakeOff == null) {
-                UALog.m1744e("UAirship not ready. Rescheduling job: %s", jobInfo);
+                UALog.e("UAirship not ready. Rescheduling job: %s", new Object[]{jobInfo});
                 consumer.accept(JobResult.RETRY);
                 return;
             }
             final AirshipComponent airshipComponentFindAirshipComponent = findAirshipComponent(uAirshipWaitForTakeOff, jobInfo.getAirshipComponentName());
             if (airshipComponentFindAirshipComponent == null) {
-                UALog.m1744e("Unavailable to find airship components for jobInfo: %s", jobInfo);
+                UALog.e("Unavailable to find airship components for jobInfo: %s", new Object[]{jobInfo});
                 consumer.accept(JobResult.SUCCESS);
             } else {
                 airshipComponentFindAirshipComponent.getJobExecutor(jobInfo).execute(new Runnable() { // from class: com.urbanairship.job.JobRunner$DefaultRunner$$ExternalSyntheticLambda1
@@ -51,7 +51,7 @@ interface JobRunner {
         /* JADX INFO: Access modifiers changed from: private */
         public static /* synthetic */ void lambda$run$0(AirshipComponent airshipComponent, UAirship uAirship, JobInfo jobInfo, Consumer consumer) {
             JobResult jobResultOnPerformJob = airshipComponent.onPerformJob(uAirship, jobInfo);
-            UALog.m1751v("Finished: %s with result: %s", jobInfo, jobResultOnPerformJob);
+            UALog.v("Finished: %s with result: %s", new Object[]{jobInfo, jobResultOnPerformJob});
             consumer.accept(jobResultOnPerformJob);
         }
 

@@ -1,14 +1,13 @@
 package com.urbanairship.android.layout.property;
 
 import androidx.annotation.NonNull;
-import androidx.media3.common.MimeTypes;
 import com.urbanairship.json.JsonException;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public enum MediaType {
-    IMAGE(MimeTypes.BASE_TYPE_IMAGE),
-    VIDEO(MimeTypes.BASE_TYPE_VIDEO),
+    IMAGE("image"),
+    VIDEO("video"),
     YOUTUBE("youtube"),
     VIMEO("vimeo");
 
@@ -18,6 +17,7 @@ public enum MediaType {
         this.value = str;
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.urbanairship.json.JsonException */
     @NonNull
     public static MediaType from(@NonNull String str) throws JsonException {
         for (MediaType mediaType : values()) {

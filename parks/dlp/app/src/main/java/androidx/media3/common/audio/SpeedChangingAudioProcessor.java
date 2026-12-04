@@ -1,6 +1,6 @@
 package androidx.media3.common.audio;
 
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.LongArray;
 import androidx.media3.common.util.LongArrayQueue;
@@ -13,7 +13,7 @@ import java.nio.ByteBuffer;
 import java.util.ArrayDeque;
 import java.util.Queue;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class SpeedChangingAudioProcessor extends BaseAudioProcessor {
     private long bytesRead;
@@ -42,7 +42,7 @@ public final class SpeedChangingAudioProcessor extends BaseAudioProcessor {
         this.sonicAudioProcessor = new SynchronizedSonicAudioProcessor(obj);
         this.pendingCallbackInputTimesUs = new LongArrayQueue();
         this.pendingCallbacks = new ArrayDeque();
-        this.speedAdjustedTimeAsyncInputTimeUs = C0740C.TIME_UNSET;
+        this.speedAdjustedTimeAsyncInputTimeUs = C.TIME_UNSET;
         resetState();
     }
 
@@ -65,7 +65,7 @@ public final class SpeedChangingAudioProcessor extends BaseAudioProcessor {
         updateSpeed(this.speedProvider.getSpeed(jScaleLargeTimestamp), jScaleLargeTimestamp);
         int iLimit = byteBuffer.limit();
         long nextSpeedChangeTimeUs = this.speedProvider.getNextSpeedChangeTimeUs(jScaleLargeTimestamp);
-        if (nextSpeedChangeTimeUs != C0740C.TIME_UNSET) {
+        if (nextSpeedChangeTimeUs != C.TIME_UNSET) {
             long j2 = nextSpeedChangeTimeUs - jScaleLargeTimestamp;
             AudioProcessor.AudioFormat audioFormat2 = this.inputAudioFormat;
             iScaleLargeValue = (int) Util.scaleLargeValue(j2, ((long) audioFormat2.sampleRate) * ((long) audioFormat2.bytesPerFrame), 1000000L, RoundingMode.CEILING);

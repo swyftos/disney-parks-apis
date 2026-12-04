@@ -8,7 +8,7 @@ import org.hamcrest.Matcher;
 import org.hamcrest.Matchers;
 import org.hamcrest.StringDescription;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class BoundedDiagnosingMatcher<S, T extends S> extends BaseMatcher<S> {
     private final Matcher matcher;
 
@@ -16,7 +16,6 @@ public abstract class BoundedDiagnosingMatcher<S, T extends S> extends BaseMatch
         this.matcher = Matchers.instanceOf((Class) Preconditions.checkNotNull(cls));
     }
 
-    @Override // org.hamcrest.BaseMatcher, org.hamcrest.Matcher
     public final void describeMismatch(Object obj, Description description) {
         if (obj == null) {
             description.appendText("was null");
@@ -29,7 +28,6 @@ public abstract class BoundedDiagnosingMatcher<S, T extends S> extends BaseMatch
 
     protected abstract void describeMoreTo(Description description);
 
-    @Override // org.hamcrest.SelfDescribing
     public final void describeTo(Description description) {
         this.matcher.describeTo(description);
         StringDescription stringDescription = new StringDescription();
@@ -41,7 +39,6 @@ public abstract class BoundedDiagnosingMatcher<S, T extends S> extends BaseMatch
         description.appendText(" and ").appendText(string);
     }
 
-    @Override // org.hamcrest.Matcher
     public final boolean matches(Object obj) {
         return obj != null && this.matcher.matches(obj) && matchesSafely(obj, Description.NONE);
     }

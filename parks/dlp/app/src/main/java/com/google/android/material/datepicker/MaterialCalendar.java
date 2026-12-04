@@ -28,7 +28,7 @@ import com.google.android.material.button.MaterialButton;
 import java.util.Calendar;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public final class MaterialCalendar<S> extends PickerFragment {
     private CalendarConstraints calendarConstraints;
@@ -76,7 +76,6 @@ public final class MaterialCalendar<S> extends PickerFragment {
         return materialCalendar;
     }
 
-    @Override // androidx.fragment.app.Fragment
     public void onSaveInstanceState(@NonNull Bundle bundle) {
         super.onSaveInstanceState(bundle);
         bundle.putInt("THEME_RES_ID_KEY", this.themeResId);
@@ -86,7 +85,6 @@ public final class MaterialCalendar<S> extends PickerFragment {
         bundle.putParcelable("CURRENT_MONTH_KEY", this.current);
     }
 
-    @Override // androidx.fragment.app.Fragment
     public void onCreate(@Nullable Bundle bundle) {
         super.onCreate(bundle);
         if (bundle == null) {
@@ -99,7 +97,6 @@ public final class MaterialCalendar<S> extends PickerFragment {
         this.current = (Month) bundle.getParcelable("CURRENT_MONTH_KEY");
     }
 
-    @Override // androidx.fragment.app.Fragment
     @NonNull
     public View onCreateView(@NonNull LayoutInflater layoutInflater, @Nullable ViewGroup viewGroup, @Nullable Bundle bundle) {
         int i;
@@ -119,19 +116,17 @@ public final class MaterialCalendar<S> extends PickerFragment {
         viewInflate.setMinimumHeight(getDialogPickerHeight(requireContext()));
         GridView gridView = (GridView) viewInflate.findViewById(R.id.mtrl_calendar_days_of_week);
         ViewCompat.setAccessibilityDelegate(gridView, new AccessibilityDelegateCompat() { // from class: com.google.android.material.datepicker.MaterialCalendar.1
-            @Override // androidx.core.view.AccessibilityDelegateCompat
             public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
                 super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfoCompat);
-                accessibilityNodeInfoCompat.setCollectionInfo(null);
+                accessibilityNodeInfoCompat.setCollectionInfo((Object) null);
             }
         });
         int firstDayOfWeek = this.calendarConstraints.getFirstDayOfWeek();
         gridView.setAdapter((ListAdapter) (firstDayOfWeek > 0 ? new DaysOfWeekAdapter(firstDayOfWeek) : new DaysOfWeekAdapter()));
         gridView.setNumColumns(start.daysInWeek);
         gridView.setEnabled(false);
-        this.recyclerView = (RecyclerView) viewInflate.findViewById(R.id.mtrl_calendar_months);
+        this.recyclerView = viewInflate.findViewById(R.id.mtrl_calendar_months);
         this.recyclerView.setLayoutManager(new SmoothCalendarLayoutManager(getContext(), i2, false) { // from class: com.google.android.material.datepicker.MaterialCalendar.2
-            @Override // androidx.recyclerview.widget.LinearLayoutManager
             protected void calculateExtraLayoutSpace(RecyclerView.State state, int[] iArr) {
                 if (i2 == 0) {
                     iArr[0] = MaterialCalendar.this.recyclerView.getWidth();
@@ -161,11 +156,11 @@ public final class MaterialCalendar<S> extends PickerFragment {
         });
         this.recyclerView.setAdapter(monthsPagerAdapter);
         int integer = contextThemeWrapper.getResources().getInteger(R.integer.mtrl_calendar_year_selector_span);
-        RecyclerView recyclerView = (RecyclerView) viewInflate.findViewById(R.id.mtrl_calendar_year_selector_frame);
-        this.yearSelector = recyclerView;
-        if (recyclerView != null) {
-            recyclerView.setHasFixedSize(true);
-            this.yearSelector.setLayoutManager(new GridLayoutManager((Context) contextThemeWrapper, integer, 1, false));
+        RecyclerView recyclerViewFindViewById = viewInflate.findViewById(R.id.mtrl_calendar_year_selector_frame);
+        this.yearSelector = recyclerViewFindViewById;
+        if (recyclerViewFindViewById != null) {
+            recyclerViewFindViewById.setHasFixedSize(true);
+            this.yearSelector.setLayoutManager(new GridLayoutManager(contextThemeWrapper, integer, 1, false));
             this.yearSelector.setAdapter(new YearGridAdapter(this));
             this.yearSelector.addItemDecoration(createItemDecoration());
         }
@@ -182,7 +177,6 @@ public final class MaterialCalendar<S> extends PickerFragment {
 
     private void setUpForAccessibility() {
         ViewCompat.setAccessibilityDelegate(this.recyclerView, new AccessibilityDelegateCompat() { // from class: com.google.android.material.datepicker.MaterialCalendar.4
-            @Override // androidx.core.view.AccessibilityDelegateCompat
             public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
                 super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfoCompat);
                 accessibilityNodeInfoCompat.setScrollable(false);
@@ -195,26 +189,25 @@ public final class MaterialCalendar<S> extends PickerFragment {
             private final Calendar startItem = UtcDates.getUtcCalendar();
             private final Calendar endItem = UtcDates.getUtcCalendar();
 
-            @Override // androidx.recyclerview.widget.RecyclerView.ItemDecoration
             public void onDraw(Canvas canvas, RecyclerView recyclerView, RecyclerView.State state) {
                 int width;
                 if ((recyclerView.getAdapter() instanceof YearGridAdapter) && (recyclerView.getLayoutManager() instanceof GridLayoutManager)) {
                     YearGridAdapter yearGridAdapter = (YearGridAdapter) recyclerView.getAdapter();
-                    GridLayoutManager gridLayoutManager = (GridLayoutManager) recyclerView.getLayoutManager();
+                    GridLayoutManager layoutManager = recyclerView.getLayoutManager();
                     for (Pair<Long, Long> pair : MaterialCalendar.this.dateSelector.getSelectedRanges()) {
-                        Long l = pair.first;
-                        if (l != null && pair.second != null) {
-                            this.startItem.setTimeInMillis(l.longValue());
-                            this.endItem.setTimeInMillis(pair.second.longValue());
+                        Object obj = pair.first;
+                        if (obj != null && pair.second != null) {
+                            this.startItem.setTimeInMillis(((Long) obj).longValue());
+                            this.endItem.setTimeInMillis(((Long) pair.second).longValue());
                             int positionForYear = yearGridAdapter.getPositionForYear(this.startItem.get(1));
                             int positionForYear2 = yearGridAdapter.getPositionForYear(this.endItem.get(1));
-                            View viewFindViewByPosition = gridLayoutManager.findViewByPosition(positionForYear);
-                            View viewFindViewByPosition2 = gridLayoutManager.findViewByPosition(positionForYear2);
-                            int spanCount = positionForYear / gridLayoutManager.getSpanCount();
-                            int spanCount2 = positionForYear2 / gridLayoutManager.getSpanCount();
+                            View viewFindViewByPosition = layoutManager.findViewByPosition(positionForYear);
+                            View viewFindViewByPosition2 = layoutManager.findViewByPosition(positionForYear2);
+                            int spanCount = positionForYear / layoutManager.getSpanCount();
+                            int spanCount2 = positionForYear2 / layoutManager.getSpanCount();
                             int i = spanCount;
                             while (i <= spanCount2) {
-                                View viewFindViewByPosition3 = gridLayoutManager.findViewByPosition(gridLayoutManager.getSpanCount() * i);
+                                View viewFindViewByPosition3 = layoutManager.findViewByPosition(layoutManager.getSpanCount() * i);
                                 if (viewFindViewByPosition3 != null) {
                                     int top = viewFindViewByPosition3.getTop() + MaterialCalendar.this.calendarStyle.year.getTopInset();
                                     int bottom = viewFindViewByPosition3.getBottom() - MaterialCalendar.this.calendarStyle.year.getBottomInset();
@@ -303,11 +296,11 @@ public final class MaterialCalendar<S> extends PickerFragment {
         }
     }
 
+    /* JADX WARN: Type inference failed for: r0v2, types: [android.view.View, android.widget.TextView, com.google.android.material.button.MaterialButton] */
     private void addActionsToMonthNavigation(View view, final MonthsPagerAdapter monthsPagerAdapter) {
-        final MaterialButton materialButton = (MaterialButton) view.findViewById(R.id.month_navigation_fragment_toggle);
-        materialButton.setTag(SELECTOR_TOGGLE_TAG);
-        ViewCompat.setAccessibilityDelegate(materialButton, new AccessibilityDelegateCompat() { // from class: com.google.android.material.datepicker.MaterialCalendar.6
-            @Override // androidx.core.view.AccessibilityDelegateCompat
+        final ?? r0 = (MaterialButton) view.findViewById(R.id.month_navigation_fragment_toggle);
+        r0.setTag(SELECTOR_TOGGLE_TAG);
+        ViewCompat.setAccessibilityDelegate((View) r0, new AccessibilityDelegateCompat() { // from class: com.google.android.material.datepicker.MaterialCalendar.6
             public void onInitializeAccessibilityNodeInfo(View view2, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
                 String string;
                 super.onInitializeAccessibilityNodeInfo(view2, accessibilityNodeInfoCompat);
@@ -328,9 +321,8 @@ public final class MaterialCalendar<S> extends PickerFragment {
         this.yearFrame = view.findViewById(R.id.mtrl_calendar_year_selector_frame);
         this.dayFrame = view.findViewById(R.id.mtrl_calendar_day_selector_frame);
         setSelector(CalendarSelector.DAY);
-        materialButton.setText(this.current.getLongName());
+        r0.setText(this.current.getLongName());
         this.recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() { // from class: com.google.android.material.datepicker.MaterialCalendar.7
-            @Override // androidx.recyclerview.widget.RecyclerView.OnScrollListener
             public void onScrolled(RecyclerView recyclerView, int i, int i2) {
                 int iFindLastVisibleItemPosition;
                 if (i < 0) {
@@ -339,17 +331,16 @@ public final class MaterialCalendar<S> extends PickerFragment {
                     iFindLastVisibleItemPosition = MaterialCalendar.this.getLayoutManager().findLastVisibleItemPosition();
                 }
                 MaterialCalendar.this.current = monthsPagerAdapter.getPageMonth(iFindLastVisibleItemPosition);
-                materialButton.setText(monthsPagerAdapter.getPageTitle(iFindLastVisibleItemPosition));
+                r0.setText(monthsPagerAdapter.getPageTitle(iFindLastVisibleItemPosition));
             }
 
-            @Override // androidx.recyclerview.widget.RecyclerView.OnScrollListener
             public void onScrollStateChanged(RecyclerView recyclerView, int i) {
                 if (i == 0) {
-                    recyclerView.announceForAccessibility(materialButton.getText());
+                    recyclerView.announceForAccessibility(r0.getText());
                 }
             }
         });
-        InstrumentationCallbacks.setOnClickListenerCalled(materialButton, new View.OnClickListener() { // from class: com.google.android.material.datepicker.MaterialCalendar.8
+        InstrumentationCallbacks.setOnClickListenerCalled((View) r0, new View.OnClickListener() { // from class: com.google.android.material.datepicker.MaterialCalendar.8
             @Override // android.view.View.OnClickListener
             public void onClick(View view2) {
                 MaterialCalendar.this.toggleVisibleSelector();
@@ -393,7 +384,7 @@ public final class MaterialCalendar<S> extends PickerFragment {
     }
 
     LinearLayoutManager getLayoutManager() {
-        return (LinearLayoutManager) this.recyclerView.getLayoutManager();
+        return this.recyclerView.getLayoutManager();
     }
 
     @Override // com.google.android.material.datepicker.PickerFragment

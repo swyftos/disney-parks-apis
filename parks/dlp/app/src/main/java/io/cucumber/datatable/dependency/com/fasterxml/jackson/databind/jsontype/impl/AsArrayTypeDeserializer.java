@@ -15,7 +15,7 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.util.Toke
 import java.io.IOException;
 import java.io.Serializable;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class AsArrayTypeDeserializer extends TypeDeserializerBase implements Serializable {
     private static final long serialVersionUID = 1;
 
@@ -37,8 +37,8 @@ public class AsArrayTypeDeserializer extends TypeDeserializerBase implements Ser
     }
 
     @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.jsontype.impl.TypeDeserializerBase, io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.jsontype.TypeDeserializer
-    public JsonTypeInfo.EnumC6683As getTypeInclusion() {
-        return JsonTypeInfo.EnumC6683As.WRAPPER_ARRAY;
+    public JsonTypeInfo.As getTypeInclusion() {
+        return JsonTypeInfo.As.WRAPPER_ARRAY;
     }
 
     @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.jsontype.TypeDeserializer

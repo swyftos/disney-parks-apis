@@ -25,10 +25,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CancellationException;
 
-/* JADX INFO: loaded from: classes.dex */
-public class SurfaceProcessorNode implements Node<AbstractC0278In, Out> {
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
+public class SurfaceProcessorNode implements Node<In, Out> {
     final CameraInternal mCameraInternal;
-    private AbstractC0278In mInput;
+    private In mInput;
     private Out mOutput;
     final SurfaceProcessorInternal mSurfaceProcessor;
 
@@ -43,12 +43,12 @@ public class SurfaceProcessorNode implements Node<AbstractC0278In, Out> {
     @Override // androidx.camera.core.processing.Node
     @NonNull
     @MainThread
-    public Out transform(@NonNull AbstractC0278In abstractC0278In) {
+    public Out transform(@NonNull In in) {
         Threads.checkMainThread();
-        this.mInput = abstractC0278In;
+        this.mInput = in;
         this.mOutput = new Out();
-        SurfaceEdge surfaceEdge = abstractC0278In.getSurfaceEdge();
-        for (OutConfig outConfig : abstractC0278In.getOutConfigs()) {
+        SurfaceEdge surfaceEdge = in.getSurfaceEdge();
+        for (OutConfig outConfig : in.getOutConfigs()) {
             this.mOutput.put(outConfig, transformSingleOutput(surfaceEdge, outConfig));
         }
         sendSurfaceRequest(surfaceEdge);
@@ -83,7 +83,7 @@ public class SurfaceProcessorNode implements Node<AbstractC0278In, Out> {
         try {
             this.mSurfaceProcessor.onInputSurface(surfaceEdge.createSurfaceRequest(this.mCameraInternal));
         } catch (ProcessingException e) {
-            Logger.m31e("SurfaceProcessorNode", "Failed to send SurfaceRequest to SurfaceProcessor.", e);
+            Logger.e("SurfaceProcessorNode", "Failed to send SurfaceRequest to SurfaceProcessor.", e);
         }
     }
 
@@ -103,24 +103,24 @@ public class SurfaceProcessorNode implements Node<AbstractC0278In, Out> {
     /* JADX INFO: renamed from: createAndSendSurfaceOutput, reason: merged with bridge method [inline-methods] */
     public void lambda$sendSurfaceOutputs$0(SurfaceEdge surfaceEdge, Map.Entry entry) {
         final SurfaceEdge surfaceEdge2 = (SurfaceEdge) entry.getValue();
-        Futures.addCallback(surfaceEdge2.createSurfaceOutputFuture(((OutConfig) entry.getKey()).getFormat(), SurfaceOutput.CameraInputInfo.m38of(surfaceEdge.getStreamSpec().getResolution(), ((OutConfig) entry.getKey()).getCropRect(), surfaceEdge.hasCameraTransform() ? this.mCameraInternal : null, ((OutConfig) entry.getKey()).getRotationDegrees(), ((OutConfig) entry.getKey()).isMirroring()), null), new FutureCallback() { // from class: androidx.camera.core.processing.SurfaceProcessorNode.1
+        Futures.addCallback(surfaceEdge2.createSurfaceOutputFuture(((OutConfig) entry.getKey()).getFormat(), SurfaceOutput.CameraInputInfo.of(surfaceEdge.getStreamSpec().getResolution(), ((OutConfig) entry.getKey()).getCropRect(), surfaceEdge.hasCameraTransform() ? this.mCameraInternal : null, ((OutConfig) entry.getKey()).getRotationDegrees(), ((OutConfig) entry.getKey()).isMirroring()), null), new FutureCallback() { // from class: androidx.camera.core.processing.SurfaceProcessorNode.1
             @Override // androidx.camera.core.impl.utils.futures.FutureCallback
             public void onSuccess(SurfaceOutput surfaceOutput) {
                 Preconditions.checkNotNull(surfaceOutput);
                 try {
                     SurfaceProcessorNode.this.mSurfaceProcessor.onOutputSurface(surfaceOutput);
                 } catch (ProcessingException e) {
-                    Logger.m31e("SurfaceProcessorNode", "Failed to send SurfaceOutput to SurfaceProcessor.", e);
+                    Logger.e("SurfaceProcessorNode", "Failed to send SurfaceOutput to SurfaceProcessor.", e);
                 }
             }
 
             @Override // androidx.camera.core.impl.utils.futures.FutureCallback
             public void onFailure(Throwable th) {
                 if (surfaceEdge2.getTargets() == 2 && (th instanceof CancellationException)) {
-                    Logger.m28d("SurfaceProcessorNode", "Downstream VideoCapture failed to provide Surface.");
+                    Logger.d("SurfaceProcessorNode", "Downstream VideoCapture failed to provide Surface.");
                     return;
                 }
-                Logger.m35w("SurfaceProcessorNode", "Downstream node failed to provide Surface. Target: " + TargetUtils.getHumanReadableName(surfaceEdge2.getTargets()), th);
+                Logger.w("SurfaceProcessorNode", "Downstream node failed to provide Surface. Target: " + TargetUtils.getHumanReadableName(surfaceEdge2.getTargets()), th);
             }
         }, CameraXExecutors.mainThreadExecutor());
     }
@@ -172,9 +172,8 @@ public class SurfaceProcessorNode implements Node<AbstractC0278In, Out> {
         return this.mSurfaceProcessor;
     }
 
-    /* JADX INFO: renamed from: androidx.camera.core.processing.SurfaceProcessorNode$In */
     @AutoValue
-    public static abstract class AbstractC0278In {
+    public static abstract class In {
         @NonNull
         public abstract List<OutConfig> getOutConfigs();
 
@@ -182,8 +181,7 @@ public class SurfaceProcessorNode implements Node<AbstractC0278In, Out> {
         public abstract SurfaceEdge getSurfaceEdge();
 
         @NonNull
-        /* JADX INFO: renamed from: of */
-        public static AbstractC0278In m60of(@NonNull SurfaceEdge surfaceEdge, @NonNull List<OutConfig> list) {
+        public static In of(@NonNull SurfaceEdge surfaceEdge, @NonNull List<OutConfig> list) {
             return new AutoValue_SurfaceProcessorNode_In(surfaceEdge, list);
         }
     }

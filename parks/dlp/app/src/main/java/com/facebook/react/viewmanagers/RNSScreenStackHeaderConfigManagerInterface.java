@@ -2,9 +2,10 @@ package com.facebook.react.viewmanagers;
 
 import android.view.View;
 import androidx.annotation.Nullable;
+import com.facebook.react.bridge.ReadableArray;
 import com.facebook.react.uimanager.ViewManagerWithGeneratedInterface;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public interface RNSScreenStackHeaderConfigManagerInterface<T extends View> extends ViewManagerWithGeneratedInterface {
     void setBackButtonDisplayMode(T t, @Nullable String str);
 
@@ -27,6 +28,10 @@ public interface RNSScreenStackHeaderConfigManagerInterface<T extends View> exte
     void setDirection(T t, @Nullable String str);
 
     void setDisableBackButtonMenu(T t, boolean z);
+
+    void setHeaderLeftBarButtonItems(T t, @Nullable ReadableArray readableArray);
+
+    void setHeaderRightBarButtonItems(T t, @Nullable ReadableArray readableArray);
 
     void setHidden(T t, boolean z);
 

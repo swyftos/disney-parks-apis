@@ -2,16 +2,14 @@ package androidx.camera.video;
 
 import androidx.camera.core.SurfaceRequest;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class AutoValue_StreamInfo extends StreamInfo {
-
-    /* JADX INFO: renamed from: id */
-    private final int f27id;
+    private final int id;
     private final SurfaceRequest.TransformationInfo inProgressTransformationInfo;
     private final StreamInfo.StreamState streamState;
 
     AutoValue_StreamInfo(int i, StreamInfo.StreamState streamState, SurfaceRequest.TransformationInfo transformationInfo) {
-        this.f27id = i;
+        this.id = i;
         if (streamState == null) {
             throw new NullPointerException("Null streamState");
         }
@@ -21,7 +19,7 @@ final class AutoValue_StreamInfo extends StreamInfo {
 
     @Override // androidx.camera.video.StreamInfo
     public int getId() {
-        return this.f27id;
+        return this.id;
     }
 
     @Override // androidx.camera.video.StreamInfo
@@ -35,7 +33,7 @@ final class AutoValue_StreamInfo extends StreamInfo {
     }
 
     public String toString() {
-        return "StreamInfo{id=" + this.f27id + ", streamState=" + this.streamState + ", inProgressTransformationInfo=" + this.inProgressTransformationInfo + "}";
+        return "StreamInfo{id=" + this.id + ", streamState=" + this.streamState + ", inProgressTransformationInfo=" + this.inProgressTransformationInfo + "}";
     }
 
     public boolean equals(Object obj) {
@@ -46,7 +44,7 @@ final class AutoValue_StreamInfo extends StreamInfo {
             return false;
         }
         StreamInfo streamInfo = (StreamInfo) obj;
-        if (this.f27id == streamInfo.getId() && this.streamState.equals(streamInfo.getStreamState())) {
+        if (this.id == streamInfo.getId() && this.streamState.equals(streamInfo.getStreamState())) {
             SurfaceRequest.TransformationInfo transformationInfo = this.inProgressTransformationInfo;
             if (transformationInfo == null) {
                 if (streamInfo.getInProgressTransformationInfo() == null) {
@@ -60,7 +58,7 @@ final class AutoValue_StreamInfo extends StreamInfo {
     }
 
     public int hashCode() {
-        int iHashCode = (((this.f27id ^ 1000003) * 1000003) ^ this.streamState.hashCode()) * 1000003;
+        int iHashCode = (((this.id ^ 1000003) * 1000003) ^ this.streamState.hashCode()) * 1000003;
         SurfaceRequest.TransformationInfo transformationInfo = this.inProgressTransformationInfo;
         return (transformationInfo == null ? 0 : transformationInfo.hashCode()) ^ iHashCode;
     }

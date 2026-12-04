@@ -1,6 +1,6 @@
 package com.google.common.util.concurrent;
 
-import androidx.concurrent.futures.AbstractC0365xc40028dd;
+import androidx.concurrent.futures.AbstractResolvableFuture$SafeAtomicHelper$;
 import com.google.common.collect.Sets;
 import java.util.Objects;
 import java.util.Set;
@@ -8,7 +8,7 @@ import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
 import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 import java.util.logging.Level;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class AggregateFutureState extends AbstractFuture.TrustedFuture {
     private static final AtomicHelper ATOMIC_HELPER;
     private static final LazyLogger log = new LazyLogger(AggregateFutureState.class);
@@ -23,10 +23,11 @@ abstract class AggregateFutureState extends AbstractFuture.TrustedFuture {
         return i;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     static {
         AtomicHelper synchronizedAtomicHelper;
         Throwable th = null;
-        byte b = 0;
+        Object[] objArr = 0;
         try {
             synchronizedAtomicHelper = new SafeAtomicHelper(AtomicReferenceFieldUpdater.newUpdater(AggregateFutureState.class, Set.class, "seenExceptions"), AtomicIntegerFieldUpdater.newUpdater(AggregateFutureState.class, "remaining"));
         } catch (Throwable th2) {
@@ -85,7 +86,7 @@ abstract class AggregateFutureState extends AbstractFuture.TrustedFuture {
 
         @Override // com.google.common.util.concurrent.AggregateFutureState.AtomicHelper
         void compareAndSetSeenExceptions(AggregateFutureState aggregateFutureState, Set set, Set set2) {
-            AbstractC0365xc40028dd.m91m(this.seenExceptionsUpdater, aggregateFutureState, set, set2);
+            AbstractResolvableFuture$SafeAtomicHelper$.ExternalSyntheticBackportWithForwarding0.m(this.seenExceptionsUpdater, aggregateFutureState, set, set2);
         }
 
         @Override // com.google.common.util.concurrent.AggregateFutureState.AtomicHelper

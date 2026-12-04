@@ -18,11 +18,10 @@ import androidx.annotation.VisibleForTesting;
 import androidx.core.view.GravityCompat;
 import androidx.core.view.ViewCompat;
 import androidx.interpolator.view.animation.FastOutSlowInInterpolator;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.R;
 import com.google.android.material.animation.AnimationUtils;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class MaterialSideContainerBackHelper extends MaterialBackAnimationHelper<View> {
     private final float maxScaleXDistanceGrow;
@@ -57,9 +56,9 @@ public class MaterialSideContainerBackHelper extends MaterialBackAnimationHelper
         int width = this.view.getWidth();
         int height = this.view.getHeight();
         float f2 = width;
-        if (f2 > BitmapDescriptorFactory.HUE_RED) {
+        if (f2 > 0.0f) {
             float f3 = height;
-            if (f3 <= BitmapDescriptorFactory.HUE_RED) {
+            if (f3 <= 0.0f) {
                 return;
             }
             float f4 = this.maxScaleXDistanceShrink / f2;
@@ -73,10 +72,10 @@ public class MaterialSideContainerBackHelper extends MaterialBackAnimationHelper
             if (!z2) {
                 f5 = -f4;
             }
-            float fLerp = AnimationUtils.lerp(BitmapDescriptorFactory.HUE_RED, f5, fInterpolateProgress);
+            float fLerp = AnimationUtils.lerp(0.0f, f5, fInterpolateProgress);
             float f7 = fLerp + 1.0f;
             this.view.setScaleX(f7);
-            float fLerp2 = 1.0f - AnimationUtils.lerp(BitmapDescriptorFactory.HUE_RED, f6, fInterpolateProgress);
+            float fLerp2 = 1.0f - AnimationUtils.lerp(0.0f, f6, fInterpolateProgress);
             this.view.setScaleY(fLerp2);
             V v2 = this.view;
             if (v2 instanceof ViewGroup) {
@@ -91,7 +90,7 @@ public class MaterialSideContainerBackHelper extends MaterialBackAnimationHelper
                     childAt.setPivotX(right);
                     childAt.setPivotY(-childAt.getTop());
                     float f8 = z2 ? 1.0f - fLerp : 1.0f;
-                    float f9 = fLerp2 != BitmapDescriptorFactory.HUE_RED ? (f7 / fLerp2) * f8 : 1.0f;
+                    float f9 = fLerp2 != 0.0f ? (f7 / fLerp2) * f8 : 1.0f;
                     childAt.setScaleX(f8);
                     childAt.setScaleY(f9);
                 }
@@ -117,8 +116,8 @@ public class MaterialSideContainerBackHelper extends MaterialBackAnimationHelper
         objectAnimatorOfFloat.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.motion.MaterialSideContainerBackHelper.1
             @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
             public void onAnimationEnd(Animator animator) {
-                MaterialSideContainerBackHelper.this.view.setTranslationX(BitmapDescriptorFactory.HUE_RED);
-                MaterialSideContainerBackHelper.this.updateBackProgress(BitmapDescriptorFactory.HUE_RED, z, i);
+                MaterialSideContainerBackHelper.this.view.setTranslationX(0.0f);
+                MaterialSideContainerBackHelper.this.updateBackProgress(0.0f, z, i);
             }
         });
         if (animatorListener != null) {

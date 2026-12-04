@@ -19,7 +19,7 @@ import kotlin.jvm.internal.TypeIntrinsics;
 import kotlin.jvm.internal.markers.KMutableIterator;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nSmartSet.kt\nKotlin\n*S Kotlin\n*F\n+ 1 SmartSet.kt\norg/jetbrains/kotlin/utils/SmartSet\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,110:1\n1#2:111\n*E\n"})
 public final class SmartSet<T> extends AbstractMutableSet<T> {
 
@@ -53,20 +53,20 @@ public final class SmartSet<T> extends AbstractMutableSet<T> {
             return new SmartSet<>(null);
         }
 
+        /* JADX WARN: Type inference failed for: r1v2, types: [java.util.AbstractCollection, kotlin.reflect.jvm.internal.impl.utils.SmartSet, kotlin.reflect.jvm.internal.impl.utils.SmartSet<T>] */
         @JvmStatic
         @NotNull
-        public final <T> SmartSet<T> create(@NotNull Collection<? extends T> set) {
-            Intrinsics.checkNotNullParameter(set, "set");
-            SmartSet<T> smartSet = new SmartSet<>(null);
-            smartSet.addAll(set);
-            return smartSet;
+        public final <T> SmartSet<T> create(@NotNull Collection<? extends T> collection) {
+            Intrinsics.checkNotNullParameter(collection, "set");
+            ?? r1 = (SmartSet<T>) new SmartSet(null);
+            r1.addAll(collection);
+            return r1;
         }
     }
 
     private SmartSet() {
     }
 
-    @Override // kotlin.collections.AbstractMutableSet
     public int getSize() {
         return this.size;
     }
@@ -75,7 +75,6 @@ public final class SmartSet<T> extends AbstractMutableSet<T> {
         this.size = i;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
     @NotNull
     public Iterator<T> iterator() {
         Iterator<T> arrayIterator;
@@ -97,7 +96,6 @@ public final class SmartSet<T> extends AbstractMutableSet<T> {
         return arrayIterator;
     }
 
-    @Override // kotlin.collections.AbstractMutableSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
     public boolean add(T t) {
         Object obj;
         if (size() == 0) {
@@ -136,13 +134,11 @@ public final class SmartSet<T> extends AbstractMutableSet<T> {
         return true;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public void clear() {
         this.data = null;
         setSize(0);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public boolean contains(Object obj) {
         if (size() == 0) {
             return false;
@@ -191,9 +187,9 @@ public final class SmartSet<T> extends AbstractMutableSet<T> {
     private static final class ArrayIterator implements Iterator, KMutableIterator {
         private final Iterator arrayIterator;
 
-        public ArrayIterator(Object[] array) {
-            Intrinsics.checkNotNullParameter(array, "array");
-            this.arrayIterator = ArrayIteratorKt.iterator(array);
+        public ArrayIterator(Object[] objArr) {
+            Intrinsics.checkNotNullParameter(objArr, "array");
+            this.arrayIterator = ArrayIteratorKt.iterator(objArr);
         }
 
         @Override // java.util.Iterator

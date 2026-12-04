@@ -5,7 +5,6 @@ import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.LayerDrawable;
 import android.os.Build;
-import com.ReactNativeBlobUtil.ReactNativeBlobUtilConst;
 import com.facebook.react.bridge.ReadableArray;
 import com.facebook.react.bridge.ReadableMap;
 import com.facebook.react.common.MapBuilder;
@@ -15,16 +14,18 @@ import java.util.Iterator;
 import java.util.Map;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ReactSliderManagerImpl {
     public static final String REACT_CLASS = "RNCSlider";
 
+    /* JADX WARN: Type inference failed for: r0v0, types: [android.widget.AbsSeekBar, com.reactnativecommunity.slider.ReactSlider] */
     public static ReactSlider createViewInstance(ThemedReactContext themedReactContext) {
-        ReactSlider reactSlider = new ReactSlider(themedReactContext, null);
+        ?? reactSlider = new ReactSlider(themedReactContext, null);
         reactSlider.setSplitTrack(false);
         return reactSlider;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public static void setValue(ReactSlider reactSlider, double d) {
         if (reactSlider.isSliding()) {
             return;
@@ -56,10 +57,12 @@ public class ReactSliderManagerImpl {
         reactSlider.setStep(d);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public static void setDisabled(ReactSlider reactSlider, boolean z) {
         reactSlider.setEnabled(!z);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public static void setThumbTintColor(ReactSlider reactSlider, Integer num) {
         if (reactSlider.getThumb() != null) {
             if (num == null) {
@@ -70,6 +73,7 @@ public class ReactSliderManagerImpl {
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public static void setMinimumTrackTintColor(ReactSlider reactSlider, Integer num) {
         Drawable drawableFindDrawableByLayerId = ((LayerDrawable) reactSlider.getProgressDrawable().getCurrent()).findDrawableByLayerId(android.R.id.progress);
         if (num == null) {
@@ -80,9 +84,10 @@ public class ReactSliderManagerImpl {
     }
 
     public static void setThumbImage(ReactSlider reactSlider, @Nullable ReadableMap readableMap) {
-        reactSlider.setThumbImage(readableMap != null ? readableMap.getString(ReactNativeBlobUtilConst.DATA_ENCODE_URI) : null);
+        reactSlider.setThumbImage(readableMap != null ? readableMap.getString("uri") : null);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public static void setMaximumTrackTintColor(ReactSlider reactSlider, Integer num) {
         Drawable drawableFindDrawableByLayerId = ((LayerDrawable) reactSlider.getProgressDrawable().getCurrent()).findDrawableByLayerId(android.R.id.background);
         if (num == null) {
@@ -92,6 +97,7 @@ public class ReactSliderManagerImpl {
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public static void setInverted(ReactSlider reactSlider, boolean z) {
         if (z) {
             reactSlider.setScaleX(-1.0f);
@@ -105,9 +111,9 @@ public class ReactSliderManagerImpl {
     }
 
     public static void setAccessibilityIncrements(ReactSlider reactSlider, ReadableArray readableArray) {
-        ArrayList<Object> arrayList = readableArray.toArrayList();
+        ArrayList arrayList = readableArray.toArrayList();
         ArrayList arrayList2 = new ArrayList();
-        Iterator<Object> it = arrayList.iterator();
+        Iterator it = arrayList.iterator();
         while (it.hasNext()) {
             arrayList2.add((String) it.next());
         }
@@ -115,10 +121,10 @@ public class ReactSliderManagerImpl {
     }
 
     public static Map<String, Object> getExportedCustomBubblingEventTypeConstants() {
-        return MapBuilder.m1373of("topChange", MapBuilder.m1373of("registrationName", "topChange"));
+        return MapBuilder.of(ReactSliderEvent.EVENT_NAME, MapBuilder.of("registrationName", ReactSliderEvent.EVENT_NAME));
     }
 
     public static Map<String, Object> getExportedCustomDirectEventTypeConstants() {
-        return MapBuilder.m1374of(ReactSlidingStartEvent.EVENT_NAME, MapBuilder.m1373of("registrationName", ReactSlidingStartEvent.EVENT_NAME), ReactSlidingCompleteEvent.EVENT_NAME, MapBuilder.m1373of("registrationName", ReactSlidingCompleteEvent.EVENT_NAME));
+        return MapBuilder.of(ReactSlidingStartEvent.EVENT_NAME, MapBuilder.of("registrationName", ReactSlidingStartEvent.EVENT_NAME), ReactSlidingCompleteEvent.EVENT_NAME, MapBuilder.of("registrationName", ReactSlidingCompleteEvent.EVENT_NAME));
     }
 }

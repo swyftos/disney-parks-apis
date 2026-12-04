@@ -1,6 +1,5 @@
 package com.amazonaws.services.kms.model.transform;
 
-import androidx.constraintlayout.widget.Constraints;
 import com.amazonaws.AmazonClientException;
 import com.amazonaws.DefaultRequest;
 import com.amazonaws.Request;
@@ -15,7 +14,7 @@ import com.amazonaws.util.json.JsonUtils;
 import java.io.StringWriter;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class CreateGrantRequestMarshaller implements Marshaller<Request<CreateGrantRequest>, CreateGrantRequest> {
     @Override // com.amazonaws.transform.Marshaller
     public Request<CreateGrantRequest> marshall(CreateGrantRequest createGrantRequest) {
@@ -58,7 +57,7 @@ public class CreateGrantRequestMarshaller implements Marshaller<Request<CreateGr
             }
             if (createGrantRequest.getConstraints() != null) {
                 GrantConstraints constraints = createGrantRequest.getConstraints();
-                jsonWriter.name(Constraints.TAG);
+                jsonWriter.name("Constraints");
                 GrantConstraintsJsonMarshaller.getInstance().marshall(constraints, jsonWriter);
             }
             if (createGrantRequest.getGrantTokens() != null) {

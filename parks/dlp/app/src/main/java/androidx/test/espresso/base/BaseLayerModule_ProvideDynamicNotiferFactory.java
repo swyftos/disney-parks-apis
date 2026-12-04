@@ -3,7 +3,7 @@ package androidx.test.espresso.base;
 import androidx.test.espresso.core.internal.deps.dagger.internal.Preconditions;
 import javax.inject.Provider;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class BaseLayerModule_ProvideDynamicNotiferFactory implements Provider<IdleNotifier<IdlingResourceRegistry.IdleNotificationCallback>> {
     private final Provider dynamicRegistryProvider;
     private final BaseLayerModule module;
@@ -21,10 +21,8 @@ public final class BaseLayerModule_ProvideDynamicNotiferFactory implements Provi
         return (IdleNotifier) Preconditions.checkNotNullFromProvides(baseLayerModule.provideDynamicNotifer(idlingResourceRegistry));
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // javax.inject.Provider
-    /* JADX INFO: renamed from: get */
-    public IdleNotifier<IdlingResourceRegistry.IdleNotificationCallback> get2() {
-        return provideDynamicNotifer(this.module, (IdlingResourceRegistry) this.dynamicRegistryProvider.get2());
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public IdleNotifier<IdlingResourceRegistry.IdleNotificationCallback> m42get() {
+        return provideDynamicNotifer(this.module, (IdlingResourceRegistry) this.dynamicRegistryProvider.get());
     }
 }

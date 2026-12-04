@@ -14,7 +14,7 @@ import com.google.android.gms.tasks.TaskCompletionSource;
 import com.google.mlkit.common.MlKitException;
 import com.google.mlkit.common.model.RemoteModel;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class zzc extends BroadcastReceiver {
     final /* synthetic */ RemoteModelDownloadManager zza;
     private final long zzb;
@@ -38,7 +38,7 @@ final class zzc extends BroadcastReceiver {
             try {
                 this.zza.zze.getApplicationContext().unregisterReceiver(this);
             } catch (IllegalArgumentException e) {
-                RemoteModelDownloadManager.zza.m1450w("ModelDownloadManager", "Exception thrown while trying to unregister the broadcast receiver for the download", e);
+                RemoteModelDownloadManager.zza.w("ModelDownloadManager", "Exception thrown while trying to unregister the broadcast receiver for the download", e);
             }
             this.zza.zzc.remove(this.zzb);
             this.zza.zzd.remove(this.zzb);
@@ -60,12 +60,12 @@ final class zzc extends BroadcastReceiver {
                 zzry zzryVarZzg2 = zzsk.zzg();
                 RemoteModel remoteModel2 = remoteModelDownloadManager3.zzg;
                 zzsi zzsiVarZzh = zzsj.zzh();
-                zzsiVarZzh.zzb(zzmu.NO_ERROR);
+                zzsiVarZzh.zzb(zzmu.zza);
                 zzsiVarZzh.zze(true);
                 zzsiVarZzh.zzd(this.zza.zzg.getModelType());
-                zzsiVarZzh.zza(zzna.SUCCEEDED);
+                zzsiVarZzh.zza(zzna.zzh);
                 zzshVar2.zzg(zzryVarZzg2, remoteModel2, zzsiVarZzh.zzh());
-                this.zzc.setResult(null);
+                this.zzc.setResult((Object) null);
                 return;
             }
         }

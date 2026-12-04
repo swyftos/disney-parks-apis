@@ -2,7 +2,7 @@ package com.android.installreferrer.commons;
 
 import android.util.Log;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class InstallReferrerCommons {
     public static void logVerbose(String str, String str2) {
         if (Log.isLoggable(str, 2)) {

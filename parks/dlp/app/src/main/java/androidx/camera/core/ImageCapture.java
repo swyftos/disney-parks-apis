@@ -57,7 +57,6 @@ import androidx.camera.core.resolutionselector.AspectRatioStrategy;
 import androidx.camera.core.resolutionselector.ResolutionSelector;
 import androidx.camera.core.resolutionselector.ResolutionStrategy;
 import androidx.core.util.Preconditions;
-import com.disney.p026id.android.lightbox.WebToNativeBridgeBase;
 import com.google.common.util.concurrent.ListenableFuture;
 import java.io.File;
 import java.io.OutputStream;
@@ -76,7 +75,7 @@ import java.util.UUID;
 import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class ImageCapture extends UseCase {
     public static final int CAPTURE_MODE_MAXIMIZE_QUALITY = 0;
     public static final int CAPTURE_MODE_MINIMIZE_LATENCY = 1;
@@ -300,9 +299,9 @@ public final class ImageCapture extends UseCase {
             Config.Option<Boolean> option = ImageCaptureConfig.OPTION_USE_SOFTWARE_JPEG_ENCODER;
             Boolean bool2 = Boolean.TRUE;
             if (bool.equals(mutableConfig.retrieveOption(option, bool2))) {
-                Logger.m34w("ImageCapture", "Device quirk suggests software JPEG encoder, but it has been explicitly disabled.");
+                Logger.w("ImageCapture", "Device quirk suggests software JPEG encoder, but it has been explicitly disabled.");
             } else {
-                Logger.m32i("ImageCapture", "Requesting software JPEG due to device quirk.");
+                Logger.i("ImageCapture", "Requesting software JPEG due to device quirk.");
                 builder.getMutableConfig().insertOption(option, bool2);
             }
         }
@@ -363,7 +362,7 @@ public final class ImageCapture extends UseCase {
     @Override // androidx.camera.core.UseCase
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
     public void onCameraControlReady() {
-        Logger.m28d("ImageCapture", "onCameraControlReady");
+        Logger.d("ImageCapture", "onCameraControlReady");
         trySetFlashModeToCameraControl();
         setScreenFlashToCameraControl();
     }
@@ -388,7 +387,7 @@ public final class ImageCapture extends UseCase {
     }
 
     public void setFlashMode(int i) {
-        Logger.m28d("ImageCapture", "setFlashMode: flashMode = " + i);
+        Logger.d("ImageCapture", "setFlashMode: flashMode = " + i);
         if (i != 0 && i != 1 && i != 2) {
             if (i == 3) {
                 if (this.mScreenFlashWrapper.getScreenFlash() == null) {
@@ -445,7 +444,7 @@ public final class ImageCapture extends UseCase {
         return this.mCaptureMode;
     }
 
-    @IntRange(from = 1, m4to = WebToNativeBridgeBase.CLOSE_WAIT_DURATION_MILLISECONDS)
+    @IntRange(from = 1, to = 100)
     public int getJpegQuality() {
         return getJpegQualityInternal();
     }
@@ -676,7 +675,7 @@ public final class ImageCapture extends UseCase {
         boolean z2 = false;
         if (bool.equals(mutableConfig.retrieveOption(option, bool2))) {
             if (isSessionProcessorEnabledInCurrentCamera()) {
-                Logger.m34w("ImageCapture", "Software JPEG cannot be used with Extensions.");
+                Logger.w("ImageCapture", "Software JPEG cannot be used with Extensions.");
                 z = false;
             } else {
                 z = true;
@@ -685,10 +684,10 @@ public final class ImageCapture extends UseCase {
             if (num == null || num.intValue() == 256) {
                 z2 = z;
             } else {
-                Logger.m34w("ImageCapture", "Software JPEG cannot be used with non-JPEG output buffer format.");
+                Logger.w("ImageCapture", "Software JPEG cannot be used with non-JPEG output buffer format.");
             }
             if (!z2) {
-                Logger.m34w("ImageCapture", "Unable to support software JPEG. Disabling.");
+                Logger.w("ImageCapture", "Unable to support software JPEG. Disabling.");
                 mutableConfig.insertOption(option, bool2);
             }
         }
@@ -722,7 +721,7 @@ public final class ImageCapture extends UseCase {
     protected StreamSpec onSuggestedStreamSpecUpdated(@NonNull StreamSpec streamSpec, @Nullable StreamSpec streamSpec2) {
         SessionConfig.Builder builderCreatePipeline = createPipeline(getCameraId(), (ImageCaptureConfig) getCurrentConfig(), streamSpec);
         this.mSessionConfigBuilder = builderCreatePipeline;
-        updateSessionConfig(ImageAnalysis$$ExternalSyntheticBackport2.m23m(new Object[]{builderCreatePipeline.build()}));
+        updateSessionConfig(ImageAnalysis$$ExternalSyntheticBackport2.m(new Object[]{builderCreatePipeline.build()}));
         notifyActive();
         return streamSpec;
     }
@@ -732,7 +731,7 @@ public final class ImageCapture extends UseCase {
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
     protected StreamSpec onSuggestedStreamSpecImplementationOptionsUpdated(@NonNull Config config) {
         this.mSessionConfigBuilder.addImplementationOptions(config);
-        updateSessionConfig(ImageAnalysis$$ExternalSyntheticBackport2.m23m(new Object[]{this.mSessionConfigBuilder.build()}));
+        updateSessionConfig(ImageAnalysis$$ExternalSyntheticBackport2.m(new Object[]{this.mSessionConfigBuilder.build()}));
         return getAttachedStreamSpec().toBuilder().setImplementationOptions(config).build();
     }
 
@@ -836,7 +835,7 @@ public final class ImageCapture extends UseCase {
         clearPipeline(true);
         SessionConfig.Builder builderCreatePipeline = createPipeline(getCameraId(), (ImageCaptureConfig) getCurrentConfig(), (StreamSpec) Preconditions.checkNotNull(getAttachedStreamSpec()));
         this.mSessionConfigBuilder = builderCreatePipeline;
-        updateSessionConfig(ImageAnalysis$$ExternalSyntheticBackport2.m23m(new Object[]{builderCreatePipeline.build()}));
+        updateSessionConfig(ImageAnalysis$$ExternalSyntheticBackport2.m(new Object[]{builderCreatePipeline.build()}));
         notifyReset();
         this.mTakePictureManager.resume();
     }
@@ -861,7 +860,7 @@ public final class ImageCapture extends UseCase {
         }
         TakePictureManager takePictureManager = this.mTakePictureManager;
         Objects.requireNonNull(takePictureManager);
-        takePictureManager.offerRequest(TakePictureRequest.m50of(executor, onImageCapturedCallback, onImageSavedCallback, outputFileOptions, outputFileOptions2, getTakePictureCropRect(), getSensorToBufferTransformMatrix(), getRelativeRotation(camera), getJpegQualityInternal(), getCaptureMode(), z, this.mSessionConfigBuilder.getSingleCameraCaptureCallbacks()));
+        takePictureManager.offerRequest(TakePictureRequest.of(executor, onImageCapturedCallback, onImageSavedCallback, outputFileOptions, outputFileOptions2, getTakePictureCropRect(), getSensorToBufferTransformMatrix(), getRelativeRotation(camera), getJpegQualityInternal(), getCaptureMode(), z, this.mSessionConfigBuilder.getSingleCameraCaptureCallbacks()));
     }
 
     private void sendInvalidCameraError(Executor executor, OnImageCapturedCallback onImageCapturedCallback, OnImageSavedCallback onImageSavedCallback) {
@@ -1415,7 +1414,7 @@ public final class ImageCapture extends UseCase {
         }
 
         @NonNull
-        public Builder setJpegQuality(@IntRange(from = 1, m4to = WebToNativeBridgeBase.CLOSE_WAIT_DURATION_MILLISECONDS) int i) {
+        public Builder setJpegQuality(@IntRange(from = 1, to = 100) int i) {
             Preconditions.checkArgumentInRange(i, 1, 100, "jpegQuality");
             getMutableConfig().insertOption(ImageCaptureConfig.OPTION_JPEG_COMPRESSION_QUALITY, Integer.valueOf(i));
             return this;

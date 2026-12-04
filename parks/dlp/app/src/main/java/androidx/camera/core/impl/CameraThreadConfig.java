@@ -5,7 +5,7 @@ import androidx.annotation.NonNull;
 import com.google.auto.value.AutoValue;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @AutoValue
 public abstract class CameraThreadConfig {
     @NonNull

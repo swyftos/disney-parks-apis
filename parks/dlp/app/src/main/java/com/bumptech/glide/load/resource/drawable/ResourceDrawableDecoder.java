@@ -13,10 +13,9 @@ import com.bumptech.glide.load.Options;
 import com.bumptech.glide.load.ResourceDecoder;
 import com.bumptech.glide.load.engine.Resource;
 import com.bumptech.glide.util.Preconditions;
-import com.facebook.common.util.UriUtil;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ResourceDrawableDecoder implements ResourceDecoder<Uri, Drawable> {
     public static final Option<Resources.Theme> THEME = Option.memory("com.bumptech.glide.load.resource.bitmap.Downsampler.Theme");
     private final Context context;
@@ -28,7 +27,7 @@ public class ResourceDrawableDecoder implements ResourceDecoder<Uri, Drawable> {
     @Override // com.bumptech.glide.load.ResourceDecoder
     public boolean handles(@NonNull Uri uri, @NonNull Options options) {
         String scheme = uri.getScheme();
-        return scheme != null && scheme.equals(UriUtil.QUALIFIED_RESOURCE_SCHEME);
+        return scheme != null && scheme.equals("android.resource");
     }
 
     @Override // com.bumptech.glide.load.ResourceDecoder

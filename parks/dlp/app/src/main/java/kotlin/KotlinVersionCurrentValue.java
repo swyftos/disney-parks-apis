@@ -1,6 +1,6 @@
 package kotlin;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class KotlinVersionCurrentValue {
     public static final KotlinVersionCurrentValue INSTANCE = new KotlinVersionCurrentValue();
 

@@ -10,7 +10,7 @@ import com.fasterxml.jackson.databind.util.NameTransformer;
 import java.io.IOException;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class JsonSerializer<T> implements JsonFormatVisitable {
 
     public static abstract class None extends JsonSerializer<Object> {

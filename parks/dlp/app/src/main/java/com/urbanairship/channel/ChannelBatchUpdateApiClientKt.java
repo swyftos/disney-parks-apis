@@ -14,8 +14,8 @@ import kotlin.TuplesKt;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.SourceDebugExtension;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000\u0010\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\u001a\u0014\u0010\u0000\u001a\u0004\u0018\u00010\u0001*\b\u0012\u0004\u0012\u00020\u00030\u0002H\u0002¨\u0006\u0004"}, m1836d2 = {"tagsPayload", "Lcom/urbanairship/json/JsonMap;", "", "Lcom/urbanairship/channel/TagGroupsMutation;", "urbanairship-core_release"}, m1837k = 2, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u0000\u0010\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\u001a\u0014\u0010\u0000\u001a\u0004\u0018\u00010\u0001*\b\u0012\u0004\u0012\u00020\u00030\u0002H\u0002¨\u0006\u0004"}, d2 = {"tagsPayload", "Lcom/urbanairship/json/JsonMap;", "", "Lcom/urbanairship/channel/TagGroupsMutation;", "urbanairship-core_release"}, k = 2, mv = {1, 9, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nChannelBatchUpdateApiClient.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ChannelBatchUpdateApiClient.kt\ncom/urbanairship/channel/ChannelBatchUpdateApiClientKt\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n+ 3 _Maps.kt\nkotlin/collections/MapsKt___MapsKt\n+ 4 Maps.kt\nkotlin/collections/MapsKt__MapsKt\n+ 5 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,116:1\n1855#2:117\n1856#2:145\n215#3:118\n216#3:126\n215#3:127\n216#3:135\n215#3:136\n216#3:144\n372#4,7:119\n372#4,7:128\n372#4,7:137\n1#5:146\n*S KotlinDebug\n*F\n+ 1 ChannelBatchUpdateApiClient.kt\ncom/urbanairship/channel/ChannelBatchUpdateApiClientKt\n*L\n94#1:117\n94#1:145\n95#1:118\n95#1:126\n98#1:127\n98#1:135\n101#1:136\n101#1:144\n96#1:119,7\n99#1:128,7\n102#1:137,7\n*E\n"})
 public final class ChannelBatchUpdateApiClientKt {
     /* JADX INFO: Access modifiers changed from: private */
@@ -75,14 +75,14 @@ public final class ChannelBatchUpdateApiClientKt {
         if (linkedHashMap.isEmpty()) {
             linkedHashMap = null;
         }
-        Pair pairM1842to = TuplesKt.m1842to("add", linkedHashMap);
+        Pair pair = TuplesKt.to("add", linkedHashMap);
         if (linkedHashMap2.isEmpty()) {
             linkedHashMap2 = null;
         }
-        Pair pairM1842to2 = TuplesKt.m1842to(AttributeMutation.ATTRIBUTE_ACTION_REMOVE, linkedHashMap2);
+        Pair pair2 = TuplesKt.to(AttributeMutation.ATTRIBUTE_ACTION_REMOVE, linkedHashMap2);
         if (linkedHashMap3.isEmpty()) {
             linkedHashMap3 = null;
         }
-        return JsonExtensionsKt.jsonMapOf(pairM1842to, pairM1842to2, TuplesKt.m1842to(AttributeMutation.ATTRIBUTE_ACTION_SET, linkedHashMap3));
+        return JsonExtensionsKt.jsonMapOf(pair, pair2, TuplesKt.to(AttributeMutation.ATTRIBUTE_ACTION_SET, linkedHashMap3));
     }
 }

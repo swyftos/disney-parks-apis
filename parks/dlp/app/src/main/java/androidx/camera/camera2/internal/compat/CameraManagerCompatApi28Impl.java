@@ -4,7 +4,7 @@ import android.content.Context;
 import android.hardware.camera2.CameraManager;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 abstract class CameraManagerCompatApi28Impl extends CameraManagerCompatBaseImpl {
     CameraManagerCompatApi28Impl(Context context) {
         super(context, null);

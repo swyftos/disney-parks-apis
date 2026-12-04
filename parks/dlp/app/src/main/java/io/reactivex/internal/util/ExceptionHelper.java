@@ -1,6 +1,6 @@
 package io.reactivex.internal.util;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import io.reactivex.exceptions.CompositeException;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class ExceptionHelper {
     public static final Throwable TERMINATED = new Termination();
 
@@ -29,7 +29,7 @@ public final class ExceptionHelper {
             if (th2 == TERMINATED) {
                 return false;
             }
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(atomicReference, th2, th2 == null ? th : new CompositeException(th2, th)));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(atomicReference, th2, th2 == null ? th : new CompositeException(th2, th)));
         return true;
     }
 

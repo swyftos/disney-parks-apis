@@ -13,7 +13,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class UIManagerModuleConstantsHelper {
     private static final String BUBBLING_EVENTS_KEY = "bubblingEventTypes";
@@ -28,7 +28,7 @@ public class UIManagerModuleConstantsHelper {
     }
 
     public static Map<String, Object> getDefaultExportableEventTypes() {
-        return MapBuilder.m1374of(BUBBLING_EVENTS_KEY, UIManagerModuleConstants.getBubblingEventTypeConstants(), DIRECT_EVENTS_KEY, UIManagerModuleConstants.getDirectEventTypeConstants());
+        return MapBuilder.of(BUBBLING_EVENTS_KEY, UIManagerModuleConstants.getBubblingEventTypeConstants(), DIRECT_EVENTS_KEY, UIManagerModuleConstants.getDirectEventTypeConstants());
     }
 
     private static void validateDirectEventNames(String str, @Nullable Map<String, Object> map) {
@@ -39,7 +39,7 @@ public class UIManagerModuleConstantsHelper {
         for (String str3 : map.keySet()) {
             Object obj = map.get(str3);
             if (obj != null && (obj instanceof Map) && (str2 = (String) ((Map) obj).get("registrationName")) != null && str3.startsWith(ViewProps.TOP) && str2.startsWith("on") && !str3.substring(3).equals(str2.substring(2))) {
-                FLog.m1291e(TAG, String.format("Direct event name for '%s' doesn't correspond to the naming convention, expected 'topEventName'->'onEventName', got '%s'->'%s'", str, str3, str2));
+                FLog.e(TAG, String.format("Direct event name for '%s' doesn't correspond to the naming convention, expected 'topEventName'->'onEventName', got '%s'->'%s'", str, str3, str2));
             }
         }
     }

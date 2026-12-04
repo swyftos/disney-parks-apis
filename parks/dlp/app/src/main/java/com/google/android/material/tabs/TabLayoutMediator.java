@@ -3,10 +3,9 @@ package com.google.android.material.tabs;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager2.widget.ViewPager2;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.lang.ref.WeakReference;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class TabLayoutMediator {
     private RecyclerView.Adapter adapter;
     private boolean attached;
@@ -61,7 +60,7 @@ public final class TabLayoutMediator {
             this.adapter.registerAdapterDataObserver(pagerAdapterObserver);
         }
         populateTabsFromPagerAdapter();
-        this.tabLayout.setScrollPosition(this.viewPager.getCurrentItem(), BitmapDescriptorFactory.HUE_RED, true);
+        this.tabLayout.setScrollPosition(this.viewPager.getCurrentItem(), 0.0f, true);
     }
 
     public void detach() {
@@ -112,7 +111,6 @@ public final class TabLayoutMediator {
             reset();
         }
 
-        @Override // androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
         public void onPageScrollStateChanged(int i) {
             this.previousScrollState = this.scrollState;
             this.scrollState = i;
@@ -122,7 +120,6 @@ public final class TabLayoutMediator {
             }
         }
 
-        @Override // androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
         public void onPageScrolled(int i, float f, int i2) {
             TabLayout tabLayout = (TabLayout) this.tabLayoutRef.get();
             if (tabLayout != null) {
@@ -131,7 +128,6 @@ public final class TabLayoutMediator {
             }
         }
 
-        @Override // androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
         public void onPageSelected(int i) {
             TabLayout tabLayout = (TabLayout) this.tabLayoutRef.get();
             if (tabLayout == null || tabLayout.getSelectedTabPosition() == i || i >= tabLayout.getTabCount()) {
@@ -174,32 +170,26 @@ public final class TabLayoutMediator {
         PagerAdapterObserver() {
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
         public void onChanged() {
             TabLayoutMediator.this.populateTabsFromPagerAdapter();
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
         public void onItemRangeChanged(int i, int i2) {
             TabLayoutMediator.this.populateTabsFromPagerAdapter();
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
         public void onItemRangeChanged(int i, int i2, Object obj) {
             TabLayoutMediator.this.populateTabsFromPagerAdapter();
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
         public void onItemRangeInserted(int i, int i2) {
             TabLayoutMediator.this.populateTabsFromPagerAdapter();
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
         public void onItemRangeRemoved(int i, int i2) {
             TabLayoutMediator.this.populateTabsFromPagerAdapter();
         }
 
-        @Override // androidx.recyclerview.widget.RecyclerView.AdapterDataObserver
         public void onItemRangeMoved(int i, int i2, int i3) {
             TabLayoutMediator.this.populateTabsFromPagerAdapter();
         }

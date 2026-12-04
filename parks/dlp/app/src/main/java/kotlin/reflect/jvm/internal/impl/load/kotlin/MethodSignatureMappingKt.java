@@ -1,7 +1,5 @@
 package kotlin.reflect.jvm.internal.impl.load.kotlin;
 
-import androidx.exifinterface.media.ExifInterface;
-import com.urbanairship.channel.AttributeMutation;
 import java.util.Iterator;
 import java.util.List;
 import kotlin.collections.CollectionsKt;
@@ -30,7 +28,7 @@ import kotlin.reflect.jvm.internal.impl.types.KotlinType;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nmethodSignatureMapping.kt\nKotlin\n*S Kotlin\n*F\n+ 1 methodSignatureMapping.kt\norg/jetbrains/kotlin/load/kotlin/MethodSignatureMappingKt\n+ 2 SignatureBuildingComponents.kt\norg/jetbrains/kotlin/load/kotlin/SignatureBuildingComponentsKt\n*L\n1#1,200:1\n13#2:201\n*S KotlinDebug\n*F\n+ 1 methodSignatureMapping.kt\norg/jetbrains/kotlin/load/kotlin/MethodSignatureMappingKt\n*L\n81#1:201\n*E\n"})
 public final class MethodSignatureMappingKt {
     @NotNull
@@ -63,7 +61,7 @@ public final class MethodSignatureMappingKt {
         sb.append(")");
         if (z) {
             if (DescriptorBasedTypeSignatureMappingKt.hasVoidReturnType(functionDescriptor)) {
-                sb.append(ExifInterface.GPS_MEASUREMENT_INTERRUPTED);
+                sb.append("V");
             } else {
                 KotlinType returnType = functionDescriptor.getReturnType();
                 Intrinsics.checkNotNull(returnType);
@@ -85,19 +83,19 @@ public final class MethodSignatureMappingKt {
         return computeJvmDescriptor(functionDescriptor, z, z2);
     }
 
-    public static final boolean forceSingleValueParameterBoxing(@NotNull CallableDescriptor f) {
+    public static final boolean forceSingleValueParameterBoxing(@NotNull CallableDescriptor callableDescriptor) {
         FunctionDescriptor overriddenBuiltinFunctionWithErasedValueParametersInJava;
-        Intrinsics.checkNotNullParameter(f, "f");
-        if (!(f instanceof FunctionDescriptor)) {
+        Intrinsics.checkNotNullParameter(callableDescriptor, "f");
+        if (!(callableDescriptor instanceof FunctionDescriptor)) {
             return false;
         }
-        FunctionDescriptor functionDescriptor = (FunctionDescriptor) f;
-        if (!Intrinsics.areEqual(functionDescriptor.getName().asString(), AttributeMutation.ATTRIBUTE_ACTION_REMOVE) || functionDescriptor.getValueParameters().size() != 1 || SpecialBuiltinMembers.isFromJavaOrBuiltins((CallableMemberDescriptor) f)) {
+        FunctionDescriptor functionDescriptor = (FunctionDescriptor) callableDescriptor;
+        if (!Intrinsics.areEqual(functionDescriptor.getName().asString(), "remove") || functionDescriptor.getValueParameters().size() != 1 || SpecialBuiltinMembers.isFromJavaOrBuiltins((CallableMemberDescriptor) callableDescriptor)) {
             return false;
         }
         List<ValueParameterDescriptor> valueParameters = functionDescriptor.getOriginal().getValueParameters();
         Intrinsics.checkNotNullExpressionValue(valueParameters, "getValueParameters(...)");
-        KotlinType type = ((ValueParameterDescriptor) CollectionsKt.single((List) valueParameters)).getType();
+        KotlinType type = ((ValueParameterDescriptor) CollectionsKt.single(valueParameters)).getType();
         Intrinsics.checkNotNullExpressionValue(type, "getType(...)");
         JvmType jvmTypeMapToJvmType = mapToJvmType(type);
         JvmType.Primitive primitive = jvmTypeMapToJvmType instanceof JvmType.Primitive ? (JvmType.Primitive) jvmTypeMapToJvmType : null;
@@ -106,7 +104,7 @@ public final class MethodSignatureMappingKt {
         }
         List<ValueParameterDescriptor> valueParameters2 = overriddenBuiltinFunctionWithErasedValueParametersInJava.getOriginal().getValueParameters();
         Intrinsics.checkNotNullExpressionValue(valueParameters2, "getValueParameters(...)");
-        KotlinType type2 = ((ValueParameterDescriptor) CollectionsKt.single((List) valueParameters2)).getType();
+        KotlinType type2 = ((ValueParameterDescriptor) CollectionsKt.single(valueParameters2)).getType();
         Intrinsics.checkNotNullExpressionValue(type2, "getType(...)");
         JvmType jvmTypeMapToJvmType2 = mapToJvmType(type2);
         DeclarationDescriptor containingDeclaration = overriddenBuiltinFunctionWithErasedValueParametersInJava.getContainingDeclaration();

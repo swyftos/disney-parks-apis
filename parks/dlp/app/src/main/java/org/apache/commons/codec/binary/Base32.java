@@ -1,13 +1,11 @@
 package org.apache.commons.codec.binary;
 
-import com.google.common.base.Ascii;
-
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class Base32 extends BaseNCodec {
-    private static final byte[] CHUNK_SEPARATOR = {Ascii.f3522CR, 10};
-    private static final byte[] DECODE_TABLE = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, Ascii.SUB, Ascii.ESC, Ascii.f3525FS, Ascii.f3526GS, Ascii.f3530RS, Ascii.f3534US, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, Ascii.f3535VT, Ascii.f3524FF, Ascii.f3522CR, Ascii.f3532SO, Ascii.f3531SI, Ascii.DLE, 17, Ascii.DC2, 19, Ascii.DC4, Ascii.NAK, Ascii.SYN, Ascii.ETB, Ascii.CAN, Ascii.f3523EM, -1, -1, -1, -1, -1, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, Ascii.f3535VT, Ascii.f3524FF, Ascii.f3522CR, Ascii.f3532SO, Ascii.f3531SI, Ascii.DLE, 17, Ascii.DC2, 19, Ascii.DC4, Ascii.NAK, Ascii.SYN, Ascii.ETB, Ascii.CAN, Ascii.f3523EM};
+    private static final byte[] CHUNK_SEPARATOR = {13, 10};
+    private static final byte[] DECODE_TABLE = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 26, 27, 28, 29, 30, 31, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, -1, -1, -1, -1, -1, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25};
     private static final byte[] ENCODE_TABLE = {65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 50, 51, 52, 53, 54, 55};
-    private static final byte[] HEX_DECODE_TABLE = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, -1, -1, -1, -1, -1, -1, -1, 10, Ascii.f3535VT, Ascii.f3524FF, Ascii.f3522CR, Ascii.f3532SO, Ascii.f3531SI, Ascii.DLE, 17, Ascii.DC2, 19, Ascii.DC4, Ascii.NAK, Ascii.SYN, Ascii.ETB, Ascii.CAN, Ascii.f3523EM, Ascii.SUB, Ascii.ESC, Ascii.f3525FS, Ascii.f3526GS, Ascii.f3530RS, Ascii.f3534US, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 10, Ascii.f3535VT, Ascii.f3524FF, Ascii.f3522CR, Ascii.f3532SO, Ascii.f3531SI, Ascii.DLE, 17, Ascii.DC2, 19, Ascii.DC4, Ascii.NAK, Ascii.SYN, Ascii.ETB, Ascii.CAN, Ascii.f3523EM, Ascii.SUB, Ascii.ESC, Ascii.f3525FS, Ascii.f3526GS, Ascii.f3530RS, Ascii.f3534US};
+    private static final byte[] HEX_DECODE_TABLE = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, -1, -1, -1, -1, -1, -1, -1, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31};
     private static final byte[] HEX_ENCODE_TABLE = {48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86};
     private final int decodeSize;
     private final byte[] decodeTable;
@@ -24,7 +22,7 @@ public class Base32 extends BaseNCodec {
     }
 
     public Base32(boolean z) {
-        this(0, null, z, kotlin.p163io.encoding.Base64.padSymbol);
+        this(0, null, z, (byte) 61);
     }
 
     public Base32(boolean z, byte b) {
@@ -36,11 +34,11 @@ public class Base32 extends BaseNCodec {
     }
 
     public Base32(int i, byte[] bArr) {
-        this(i, bArr, false, kotlin.p163io.encoding.Base64.padSymbol);
+        this(i, bArr, false, (byte) 61);
     }
 
     public Base32(int i, byte[] bArr, boolean z) {
-        this(i, bArr, z, kotlin.p163io.encoding.Base64.padSymbol);
+        this(i, bArr, z, (byte) 61);
     }
 
     public Base32(int i, byte[] bArr, boolean z, byte b) {

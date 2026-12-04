@@ -10,9 +10,8 @@ import android.widget.FrameLayout;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class ClippableRoundedCornerLayout extends FrameLayout {
     private float cornerRadius;
@@ -44,7 +43,7 @@ public class ClippableRoundedCornerLayout extends FrameLayout {
 
     public void resetClipBoundsAndCornerRadius() {
         this.path = null;
-        this.cornerRadius = BitmapDescriptorFactory.HUE_RED;
+        this.cornerRadius = 0.0f;
         invalidate();
     }
 

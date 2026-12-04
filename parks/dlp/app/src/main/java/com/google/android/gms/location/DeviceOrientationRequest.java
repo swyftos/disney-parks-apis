@@ -8,10 +8,10 @@ import com.google.android.gms.common.internal.Objects;
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
-import com.google.android.gms.internal.identity.zzer;
+import com.google.android.gms.libs.identity.zzer;
 import org.checkerframework.dataflow.qual.Pure;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "DeviceOrientationRequestCreator")
 @SafeParcelable.Reserved({1, 3, 4, 5})
 public final class DeviceOrientationRequest extends AbstractSafeParcelable {

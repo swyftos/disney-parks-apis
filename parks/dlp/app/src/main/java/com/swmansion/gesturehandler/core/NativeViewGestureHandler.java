@@ -2,7 +2,6 @@ package com.swmansion.gesturehandler.core;
 
 import android.content.Context;
 import android.os.SystemClock;
-import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
@@ -15,10 +14,10 @@ import com.facebook.react.views.swiperefresh.ReactSwipeRefreshLayout;
 import com.facebook.react.views.text.ReactTextView;
 import com.facebook.react.views.textinput.ReactEditText;
 import com.facebook.react.views.view.ReactViewGroup;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.swmansion.gesturehandler.react.ExtensionsKt;
 import com.swmansion.gesturehandler.react.RNGestureHandlerButtonViewManager;
 import com.swmansion.gesturehandler.react.eventbuilders.NativeGestureHandlerEventDataBuilder;
+import com.tagcommander.lib.p000serverside.schemas.TCEventPropertiesNames;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
@@ -28,8 +27,8 @@ import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes4.dex */
-@Metadata(m1835d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u000e\u0018\u0000 \u001b2\u00020\u0001:\b\u001a\u001b\u001c\u001d\u001e\u001f !B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\b\u0010\f\u001a\u00020\rH\u0016J\u0010\u0010\u000e\u001a\u00020\u00052\u0006\u0010\u000f\u001a\u00020\u0001H\u0016J\u0010\u0010\u0010\u001a\u00020\u00052\u0006\u0010\u000f\u001a\u00020\u0001H\u0016J\b\u0010\u0011\u001a\u00020\rH\u0014J\u0018\u0010\u0012\u001a\u00020\r2\u0006\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u0014H\u0014J\b\u0010\u0016\u001a\u00020\rH\u0002J\b\u0010\u0017\u001a\u00020\rH\u0014J\b\u0010\u0018\u001a\u00020\rH\u0014J\b\u0010\u0019\u001a\u00020\rH\u0014R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u001e\u0010\u0007\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0005@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u000e\u0010\n\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\""}, m1836d2 = {"Lcom/swmansion/gesturehandler/core/NativeViewGestureHandler;", "Lcom/swmansion/gesturehandler/core/GestureHandler;", "<init>", "()V", "shouldActivateOnStart", "", "value", "disallowInterruption", "getDisallowInterruption", "()Z", "hook", "Lcom/swmansion/gesturehandler/core/NativeViewGestureHandler$NativeViewGestureHandlerHook;", "resetConfig", "", "shouldRecognizeSimultaneously", "handler", "shouldBeCancelledBy", "onPrepare", "onHandle", "event", "Landroid/view/MotionEvent;", "sourceEvent", "dispatchCancelEventToView", "onCancel", "onFail", "onReset", "Factory", "Companion", "NativeViewGestureHandlerHook", "TextViewHook", "EditTextHook", "SwipeRefreshLayoutHook", "ScrollViewHook", "ReactViewGroupHook", "react-native-gesture-handler_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
+@Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u000e\u0018\u0000 \u001b2\u00020\u0001:\b\u001a\u001b\u001c\u001d\u001e\u001f !B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\b\u0010\f\u001a\u00020\rH\u0016J\u0010\u0010\u000e\u001a\u00020\u00052\u0006\u0010\u000f\u001a\u00020\u0001H\u0016J\u0010\u0010\u0010\u001a\u00020\u00052\u0006\u0010\u000f\u001a\u00020\u0001H\u0016J\b\u0010\u0011\u001a\u00020\rH\u0014J\u0018\u0010\u0012\u001a\u00020\r2\u0006\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u0014H\u0014J\b\u0010\u0016\u001a\u00020\rH\u0002J\b\u0010\u0017\u001a\u00020\rH\u0014J\b\u0010\u0018\u001a\u00020\rH\u0014J\b\u0010\u0019\u001a\u00020\rH\u0014R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u001e\u0010\u0007\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0005@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u000e\u0010\n\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\""}, d2 = {"Lcom/swmansion/gesturehandler/core/NativeViewGestureHandler;", "Lcom/swmansion/gesturehandler/core/GestureHandler;", "<init>", "()V", "shouldActivateOnStart", "", "value", "disallowInterruption", "getDisallowInterruption", "()Z", "hook", "Lcom/swmansion/gesturehandler/core/NativeViewGestureHandler$NativeViewGestureHandlerHook;", "resetConfig", "", "shouldRecognizeSimultaneously", "handler", "shouldBeCancelledBy", "onPrepare", "onHandle", "event", "Landroid/view/MotionEvent;", "sourceEvent", "dispatchCancelEventToView", "onCancel", "onFail", "onReset", "Factory", "Companion", "NativeViewGestureHandlerHook", "TextViewHook", "EditTextHook", "SwipeRefreshLayoutHook", "ScrollViewHook", "ReactViewGroupHook", "react-native-gesture-handler_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
 public final class NativeViewGestureHandler extends GestureHandler {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -121,13 +120,13 @@ public final class NativeViewGestureHandler extends GestureHandler {
 
     @Override // com.swmansion.gesturehandler.core.GestureHandler
     protected void onPrepare() {
-        KeyEvent.Callback view = getView();
+        ReactEditText view = getView();
         if (view instanceof NativeViewGestureHandlerHook) {
             this.hook = (NativeViewGestureHandlerHook) view;
             return;
         }
         if (view instanceof ReactEditText) {
-            this.hook = new EditTextHook(this, (ReactEditText) view);
+            this.hook = new EditTextHook(this, view);
             return;
         }
         if (view instanceof ReactSwipeRefreshLayout) {
@@ -204,7 +203,7 @@ public final class NativeViewGestureHandler extends GestureHandler {
 
     private final void dispatchCancelEventToView() {
         long jUptimeMillis = SystemClock.uptimeMillis();
-        MotionEvent motionEventObtain = MotionEvent.obtain(jUptimeMillis, jUptimeMillis, 3, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, 0);
+        MotionEvent motionEventObtain = MotionEvent.obtain(jUptimeMillis, jUptimeMillis, 3, 0.0f, 0.0f, 0);
         motionEventObtain.setAction(3);
         NativeViewGestureHandlerHook nativeViewGestureHandlerHook = this.hook;
         View view = getView();
@@ -228,7 +227,7 @@ public final class NativeViewGestureHandler extends GestureHandler {
         this.hook = defaultHook;
     }
 
-    @Metadata(m1835d1 = {"\u0000<\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0018\u0000 \u00172\b\u0012\u0004\u0012\u00020\u00020\u0001:\u0001\u0017B\u0007¢\u0006\u0004\b\u0003\u0010\u0004J\u0012\u0010\r\u001a\u00020\u00022\b\u0010\u000e\u001a\u0004\u0018\u00010\u000fH\u0014J\u0018\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u00022\u0006\u0010\u0013\u001a\u00020\u0014H\u0016J\u0010\u0010\u0015\u001a\u00020\u00162\u0006\u0010\u0012\u001a\u00020\u0002H\u0016R\u001a\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00020\u0006X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0014\u0010\t\u001a\u00020\nX\u0096D¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\f¨\u0006\u0018"}, m1836d2 = {"Lcom/swmansion/gesturehandler/core/NativeViewGestureHandler$Factory;", "Lcom/swmansion/gesturehandler/core/GestureHandler$Factory;", "Lcom/swmansion/gesturehandler/core/NativeViewGestureHandler;", "<init>", "()V", "type", "Ljava/lang/Class;", "getType", "()Ljava/lang/Class;", "name", "", "getName", "()Ljava/lang/String;", "create", "context", "Landroid/content/Context;", "setConfig", "", "handler", "config", "Lcom/facebook/react/bridge/ReadableMap;", "createEventBuilder", "Lcom/swmansion/gesturehandler/react/eventbuilders/NativeGestureHandlerEventDataBuilder;", "Companion", "react-native-gesture-handler_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000<\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0018\u0000 \u00172\b\u0012\u0004\u0012\u00020\u00020\u0001:\u0001\u0017B\u0007¢\u0006\u0004\b\u0003\u0010\u0004J\u0012\u0010\r\u001a\u00020\u00022\b\u0010\u000e\u001a\u0004\u0018\u00010\u000fH\u0014J\u0018\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u00022\u0006\u0010\u0013\u001a\u00020\u0014H\u0016J\u0010\u0010\u0015\u001a\u00020\u00162\u0006\u0010\u0012\u001a\u00020\u0002H\u0016R\u001a\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00020\u0006X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0014\u0010\t\u001a\u00020\nX\u0096D¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\f¨\u0006\u0018"}, d2 = {"Lcom/swmansion/gesturehandler/core/NativeViewGestureHandler$Factory;", "Lcom/swmansion/gesturehandler/core/GestureHandler$Factory;", "Lcom/swmansion/gesturehandler/core/NativeViewGestureHandler;", "<init>", "()V", "type", "Ljava/lang/Class;", "getType", "()Ljava/lang/Class;", "name", "", "getName", "()Ljava/lang/String;", "create", TCEventPropertiesNames.TCE_CONTEXT, "Landroid/content/Context;", "setConfig", "", "handler", "config", "Lcom/facebook/react/bridge/ReadableMap;", "createEventBuilder", "Lcom/swmansion/gesturehandler/react/eventbuilders/NativeGestureHandlerEventDataBuilder;", "Companion", "react-native-gesture-handler_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
     public static final class Factory extends GestureHandler.Factory<NativeViewGestureHandler> {
         private final Class type = NativeViewGestureHandler.class;
         private final String name = "NativeViewGestureHandler";
@@ -273,7 +272,7 @@ public final class NativeViewGestureHandler extends GestureHandler {
         }
     }
 
-    @Metadata(m1835d1 = {"\u0000'\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\b\u0003*\u0001\u000e\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0018\u0010\b\u001a\u00020\u00052\u0006\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\fH\u0002R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u0010\u0010\r\u001a\u00020\u000eX\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u000f¨\u0006\u0010"}, m1836d2 = {"Lcom/swmansion/gesturehandler/core/NativeViewGestureHandler$Companion;", "", "<init>", "()V", "DEFAULT_SHOULD_CANCEL_WHEN_OUTSIDE", "", "DEFAULT_SHOULD_ACTIVATE_ON_START", "DEFAULT_DISALLOW_INTERRUPTION", "tryIntercept", "view", "Landroid/view/View;", "event", "Landroid/view/MotionEvent;", "defaultHook", "com/swmansion/gesturehandler/core/NativeViewGestureHandler$Companion$defaultHook$1", "Lcom/swmansion/gesturehandler/core/NativeViewGestureHandler$Companion$defaultHook$1;", "react-native-gesture-handler_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000'\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\b\u0003*\u0001\u000e\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0018\u0010\b\u001a\u00020\u00052\u0006\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\fH\u0002R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u0010\u0010\r\u001a\u00020\u000eX\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u000f¨\u0006\u0010"}, d2 = {"Lcom/swmansion/gesturehandler/core/NativeViewGestureHandler$Companion;", "", "<init>", "()V", "DEFAULT_SHOULD_CANCEL_WHEN_OUTSIDE", "", "DEFAULT_SHOULD_ACTIVATE_ON_START", "DEFAULT_DISALLOW_INTERRUPTION", "tryIntercept", "view", "Landroid/view/View;", "event", "Landroid/view/MotionEvent;", "defaultHook", "com/swmansion/gesturehandler/core/NativeViewGestureHandler$Companion$defaultHook$1", "Lcom/swmansion/gesturehandler/core/NativeViewGestureHandler$Companion$defaultHook$1;", "react-native-gesture-handler_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
@@ -288,7 +287,7 @@ public final class NativeViewGestureHandler extends GestureHandler {
         }
     }
 
-    @Metadata(m1835d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\bf\u0018\u00002\u00020\u0001J\u0010\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H\u0016J\u0010\u0010\u0006\u001a\u00020\u00032\u0006\u0010\u0007\u001a\u00020\bH\u0016J\u0010\u0010\t\u001a\u00020\n2\u0006\u0010\u0004\u001a\u00020\u0005H\u0016J\u0017\u0010\u000b\u001a\u0004\u0018\u00010\u00032\u0006\u0010\f\u001a\u00020\rH\u0016¢\u0006\u0002\u0010\u000eJ\b\u0010\u000f\u001a\u00020\u0003H\u0016J\u0010\u0010\u0010\u001a\u00020\n2\u0006\u0010\u0004\u001a\u00020\u0005H\u0016J\b\u0010\u0011\u001a\u00020\u0003H\u0016J!\u0010\u0012\u001a\u0004\u0018\u00010\u00032\b\u0010\u0007\u001a\u0004\u0018\u00010\b2\u0006\u0010\u0004\u001a\u00020\u0005H\u0016¢\u0006\u0002\u0010\u0013¨\u0006\u0014"}, m1836d2 = {"Lcom/swmansion/gesturehandler/core/NativeViewGestureHandler$NativeViewGestureHandlerHook;", "", "canBegin", "", "event", "Landroid/view/MotionEvent;", "canActivate", "view", "Landroid/view/View;", "afterGestureEnd", "", "shouldRecognizeSimultaneously", "handler", "Lcom/swmansion/gesturehandler/core/GestureHandler;", "(Lcom/swmansion/gesturehandler/core/GestureHandler;)Ljava/lang/Boolean;", "wantsToHandleEventBeforeActivation", "handleEventBeforeActivation", "shouldCancelRootViewGestureHandlerIfNecessary", "sendTouchEvent", "(Landroid/view/View;Landroid/view/MotionEvent;)Ljava/lang/Boolean;", "react-native-gesture-handler_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\bf\u0018\u00002\u00020\u0001J\u0010\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H\u0016J\u0010\u0010\u0006\u001a\u00020\u00032\u0006\u0010\u0007\u001a\u00020\bH\u0016J\u0010\u0010\t\u001a\u00020\n2\u0006\u0010\u0004\u001a\u00020\u0005H\u0016J\u0017\u0010\u000b\u001a\u0004\u0018\u00010\u00032\u0006\u0010\f\u001a\u00020\rH\u0016¢\u0006\u0002\u0010\u000eJ\b\u0010\u000f\u001a\u00020\u0003H\u0016J\u0010\u0010\u0010\u001a\u00020\n2\u0006\u0010\u0004\u001a\u00020\u0005H\u0016J\b\u0010\u0011\u001a\u00020\u0003H\u0016J!\u0010\u0012\u001a\u0004\u0018\u00010\u00032\b\u0010\u0007\u001a\u0004\u0018\u00010\b2\u0006\u0010\u0004\u001a\u00020\u0005H\u0016¢\u0006\u0002\u0010\u0013¨\u0006\u0014"}, d2 = {"Lcom/swmansion/gesturehandler/core/NativeViewGestureHandler$NativeViewGestureHandlerHook;", "", "canBegin", "", "event", "Landroid/view/MotionEvent;", "canActivate", "view", "Landroid/view/View;", "afterGestureEnd", "", "shouldRecognizeSimultaneously", "handler", "Lcom/swmansion/gesturehandler/core/GestureHandler;", "(Lcom/swmansion/gesturehandler/core/GestureHandler;)Ljava/lang/Boolean;", "wantsToHandleEventBeforeActivation", "handleEventBeforeActivation", "shouldCancelRootViewGestureHandlerIfNecessary", "sendTouchEvent", "(Landroid/view/View;Landroid/view/MotionEvent;)Ljava/lang/Boolean;", "react-native-gesture-handler_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
     public interface NativeViewGestureHandlerHook {
         void afterGestureEnd(@NotNull MotionEvent event);
 
@@ -308,19 +307,19 @@ public final class NativeViewGestureHandler extends GestureHandler {
 
         boolean wantsToHandleEventBeforeActivation();
 
-        @Metadata(m1837k = 3, m1838mv = {2, 0, 0}, m1840xi = 48)
+        @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
         public static final class DefaultImpls {
-            public static void afterGestureEnd(@NotNull NativeViewGestureHandlerHook nativeViewGestureHandlerHook, @NotNull MotionEvent event) {
-                Intrinsics.checkNotNullParameter(event, "event");
+            public static void afterGestureEnd(@NotNull NativeViewGestureHandlerHook nativeViewGestureHandlerHook, @NotNull MotionEvent motionEvent) {
+                Intrinsics.checkNotNullParameter(motionEvent, "event");
             }
 
-            public static boolean canBegin(@NotNull NativeViewGestureHandlerHook nativeViewGestureHandlerHook, @NotNull MotionEvent event) {
-                Intrinsics.checkNotNullParameter(event, "event");
+            public static boolean canBegin(@NotNull NativeViewGestureHandlerHook nativeViewGestureHandlerHook, @NotNull MotionEvent motionEvent) {
+                Intrinsics.checkNotNullParameter(motionEvent, "event");
                 return true;
             }
 
-            public static void handleEventBeforeActivation(@NotNull NativeViewGestureHandlerHook nativeViewGestureHandlerHook, @NotNull MotionEvent event) {
-                Intrinsics.checkNotNullParameter(event, "event");
+            public static void handleEventBeforeActivation(@NotNull NativeViewGestureHandlerHook nativeViewGestureHandlerHook, @NotNull MotionEvent motionEvent) {
+                Intrinsics.checkNotNullParameter(motionEvent, "event");
             }
 
             public static boolean shouldCancelRootViewGestureHandlerIfNecessary(@NotNull NativeViewGestureHandlerHook nativeViewGestureHandlerHook) {
@@ -328,8 +327,8 @@ public final class NativeViewGestureHandler extends GestureHandler {
             }
 
             @Nullable
-            public static Boolean shouldRecognizeSimultaneously(@NotNull NativeViewGestureHandlerHook nativeViewGestureHandlerHook, @NotNull GestureHandler handler) {
-                Intrinsics.checkNotNullParameter(handler, "handler");
+            public static Boolean shouldRecognizeSimultaneously(@NotNull NativeViewGestureHandlerHook nativeViewGestureHandlerHook, @NotNull GestureHandler gestureHandler) {
+                Intrinsics.checkNotNullParameter(gestureHandler, "handler");
                 return null;
             }
 
@@ -343,10 +342,10 @@ public final class NativeViewGestureHandler extends GestureHandler {
             }
 
             @Nullable
-            public static Boolean sendTouchEvent(@NotNull NativeViewGestureHandlerHook nativeViewGestureHandlerHook, @Nullable View view, @NotNull MotionEvent event) {
-                Intrinsics.checkNotNullParameter(event, "event");
+            public static Boolean sendTouchEvent(@NotNull NativeViewGestureHandlerHook nativeViewGestureHandlerHook, @Nullable View view, @NotNull MotionEvent motionEvent) {
+                Intrinsics.checkNotNullParameter(motionEvent, "event");
                 if (view != null) {
-                    return Boolean.valueOf(view.onTouchEvent(event));
+                    return Boolean.valueOf(view.onTouchEvent(motionEvent));
                 }
                 return null;
             }
@@ -385,8 +384,8 @@ public final class NativeViewGestureHandler extends GestureHandler {
         }
 
         @Override // com.swmansion.gesturehandler.core.NativeViewGestureHandler.NativeViewGestureHandlerHook
-        public Boolean shouldRecognizeSimultaneously(GestureHandler handler) {
-            Intrinsics.checkNotNullParameter(handler, "handler");
+        public Boolean shouldRecognizeSimultaneously(GestureHandler gestureHandler) {
+            Intrinsics.checkNotNullParameter(gestureHandler, "handler");
             return Boolean.FALSE;
         }
 
@@ -414,12 +413,12 @@ public final class NativeViewGestureHandler extends GestureHandler {
             return true;
         }
 
-        public EditTextHook(NativeViewGestureHandler handler, ReactEditText editText) {
-            Intrinsics.checkNotNullParameter(handler, "handler");
-            Intrinsics.checkNotNullParameter(editText, "editText");
-            this.handler = handler;
-            this.editText = editText;
-            ViewConfiguration viewConfiguration = ViewConfiguration.get(editText.getContext());
+        public EditTextHook(NativeViewGestureHandler nativeViewGestureHandler, ReactEditText reactEditText) {
+            Intrinsics.checkNotNullParameter(nativeViewGestureHandler, "handler");
+            Intrinsics.checkNotNullParameter(reactEditText, "editText");
+            this.handler = nativeViewGestureHandler;
+            this.editText = reactEditText;
+            ViewConfiguration viewConfiguration = ViewConfiguration.get(reactEditText.getContext());
             this.touchSlopSquared = viewConfiguration.getScaledTouchSlop() * viewConfiguration.getScaledTouchSlop();
         }
 
@@ -439,26 +438,26 @@ public final class NativeViewGestureHandler extends GestureHandler {
         }
 
         @Override // com.swmansion.gesturehandler.core.NativeViewGestureHandler.NativeViewGestureHandlerHook
-        public void afterGestureEnd(MotionEvent event) {
-            Intrinsics.checkNotNullParameter(event, "event");
-            if (((event.getX() - this.startX) * (event.getX() - this.startX)) + ((event.getY() - this.startY) * (event.getY() - this.startY)) < this.touchSlopSquared) {
+        public void afterGestureEnd(MotionEvent motionEvent) {
+            Intrinsics.checkNotNullParameter(motionEvent, "event");
+            if (((motionEvent.getX() - this.startX) * (motionEvent.getX() - this.startX)) + ((motionEvent.getY() - this.startY) * (motionEvent.getY() - this.startY)) < this.touchSlopSquared) {
                 this.editText.requestFocusFromJS();
             }
         }
 
         @Override // com.swmansion.gesturehandler.core.NativeViewGestureHandler.NativeViewGestureHandlerHook
-        public Boolean shouldRecognizeSimultaneously(GestureHandler handler) {
-            Intrinsics.checkNotNullParameter(handler, "handler");
-            return Boolean.valueOf(handler.getTag() > 0 && !(handler instanceof NativeViewGestureHandler));
+        public Boolean shouldRecognizeSimultaneously(GestureHandler gestureHandler) {
+            Intrinsics.checkNotNullParameter(gestureHandler, "handler");
+            return Boolean.valueOf(gestureHandler.getTag() > 0 && !(gestureHandler instanceof NativeViewGestureHandler));
         }
 
         @Override // com.swmansion.gesturehandler.core.NativeViewGestureHandler.NativeViewGestureHandlerHook
-        public void handleEventBeforeActivation(MotionEvent event) {
-            Intrinsics.checkNotNullParameter(event, "event");
+        public void handleEventBeforeActivation(MotionEvent motionEvent) {
+            Intrinsics.checkNotNullParameter(motionEvent, "event");
             this.handler.activate();
-            this.editText.onTouchEvent(event);
-            this.startX = event.getX();
-            this.startY = event.getY();
+            this.editText.onTouchEvent(motionEvent);
+            this.startX = motionEvent.getX();
+            this.startY = motionEvent.getY();
         }
     }
 
@@ -471,11 +470,11 @@ public final class NativeViewGestureHandler extends GestureHandler {
             return true;
         }
 
-        public SwipeRefreshLayoutHook(NativeViewGestureHandler handler, ReactSwipeRefreshLayout swipeRefreshLayout) {
-            Intrinsics.checkNotNullParameter(handler, "handler");
-            Intrinsics.checkNotNullParameter(swipeRefreshLayout, "swipeRefreshLayout");
-            this.handler = handler;
-            this.swipeRefreshLayout = swipeRefreshLayout;
+        public SwipeRefreshLayoutHook(NativeViewGestureHandler nativeViewGestureHandler, ReactSwipeRefreshLayout reactSwipeRefreshLayout) {
+            Intrinsics.checkNotNullParameter(nativeViewGestureHandler, "handler");
+            Intrinsics.checkNotNullParameter(reactSwipeRefreshLayout, "swipeRefreshLayout");
+            this.handler = nativeViewGestureHandler;
+            this.swipeRefreshLayout = reactSwipeRefreshLayout;
         }
 
         @Override // com.swmansion.gesturehandler.core.NativeViewGestureHandler.NativeViewGestureHandlerHook
@@ -509,9 +508,9 @@ public final class NativeViewGestureHandler extends GestureHandler {
         }
 
         @Override // com.swmansion.gesturehandler.core.NativeViewGestureHandler.NativeViewGestureHandlerHook
-        public void handleEventBeforeActivation(MotionEvent event) {
+        public void handleEventBeforeActivation(MotionEvent motionEvent) {
             ArrayList<GestureHandler> handlersForView;
-            Intrinsics.checkNotNullParameter(event, "event");
+            Intrinsics.checkNotNullParameter(motionEvent, "event");
             View childAt = this.swipeRefreshLayout.getChildAt(0);
             GestureHandler gestureHandler = null;
             ScrollView scrollView = childAt instanceof ScrollView ? (ScrollView) childAt : null;
@@ -614,10 +613,10 @@ public final class NativeViewGestureHandler extends GestureHandler {
         }
 
         @Override // com.swmansion.gesturehandler.core.NativeViewGestureHandler.NativeViewGestureHandlerHook
-        public Boolean sendTouchEvent(View view, MotionEvent event) {
-            Intrinsics.checkNotNullParameter(event, "event");
+        public Boolean sendTouchEvent(View view, MotionEvent motionEvent) {
+            Intrinsics.checkNotNullParameter(motionEvent, "event");
             if (view != null) {
-                return Boolean.valueOf(view.dispatchTouchEvent(event));
+                return Boolean.valueOf(view.dispatchTouchEvent(motionEvent));
             }
             return null;
         }

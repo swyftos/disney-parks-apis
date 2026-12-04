@@ -4,7 +4,7 @@ import android.view.MotionEvent;
 import com.github.barteksc.pdfviewer.link.LinkHandler;
 import com.github.barteksc.pdfviewer.model.LinkTapEvent;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class Callbacks {
     private LinkHandler linkHandler;
     private OnDrawListener onDrawAllListener;

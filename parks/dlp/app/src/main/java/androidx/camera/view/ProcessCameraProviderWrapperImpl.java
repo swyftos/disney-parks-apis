@@ -6,9 +6,9 @@ import androidx.camera.core.CameraSelector;
 import androidx.camera.core.UseCase;
 import androidx.camera.core.UseCaseGroup;
 import androidx.camera.lifecycle.ProcessCameraProvider;
-import androidx.lifecycle.LifecycleOwner;
+import androidx.savedstate.LifecycleOwner;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class ProcessCameraProviderWrapperImpl implements ProcessCameraProviderWrapper {
     private final ProcessCameraProvider mProcessCameraProvider;
 

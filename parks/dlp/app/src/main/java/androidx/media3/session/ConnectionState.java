@@ -13,7 +13,7 @@ import com.google.common.base.Function;
 import com.google.common.collect.ImmutableList;
 import java.util.ArrayList;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class ConnectionState {
     public final ImmutableList customLayout;
     public final int libraryVersion;
@@ -78,7 +78,7 @@ class ConnectionState {
     }
 
     public static ConnectionState fromBundle(Bundle bundle) {
-        ImmutableList immutableListM1516of;
+        ImmutableList immutableListOf;
         SessionCommands sessionCommandsFromBundle;
         Player.Commands commandsFromBundle;
         Player.Commands commandsFromBundle2;
@@ -93,16 +93,15 @@ class ConnectionState {
         PendingIntent pendingIntent = (PendingIntent) bundle.getParcelable(FIELD_SESSION_ACTIVITY);
         ArrayList parcelableArrayList = bundle.getParcelableArrayList(FIELD_CUSTOM_LAYOUT);
         if (parcelableArrayList != null) {
-            immutableListM1516of = BundleCollectionUtil.fromBundleList(new Function() { // from class: androidx.media3.session.ConnectionState$$ExternalSyntheticLambda1
-                @Override // com.google.common.base.Function
+            immutableListOf = BundleCollectionUtil.fromBundleList(new Function() { // from class: androidx.media3.session.ConnectionState$$ExternalSyntheticLambda1
                 public final Object apply(Object obj) {
                     return ConnectionState.lambda$fromBundle$0(i2, (Bundle) obj);
                 }
             }, parcelableArrayList);
         } else {
-            immutableListM1516of = ImmutableList.m1516of();
+            immutableListOf = ImmutableList.of();
         }
-        ImmutableList immutableList = immutableListM1516of;
+        ImmutableList immutableList = immutableListOf;
         Bundle bundle2 = bundle.getBundle(FIELD_SESSION_COMMANDS);
         if (bundle2 == null) {
             sessionCommandsFromBundle = SessionCommands.EMPTY;

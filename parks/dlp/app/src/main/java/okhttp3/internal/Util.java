@@ -1,10 +1,5 @@
 package okhttp3.internal;
 
-import androidx.constraintlayout.core.motion.utils.TypedValues;
-import androidx.exifinterface.media.ExifInterface;
-import com.google.common.net.HttpHeaders;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
-import com.urbanairship.json.JsonPredicate;
 import java.io.Closeable;
 import java.io.EOFException;
 import java.io.File;
@@ -20,7 +15,6 @@ import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Iterator;
@@ -38,6 +32,7 @@ import kotlin.collections.ArraysKt;
 import kotlin.collections.CollectionsKt;
 import kotlin.collections.IntIterator;
 import kotlin.collections.MapsKt;
+import kotlin.io.CloseableKt;
 import kotlin.jvm.JvmField;
 import kotlin.jvm.JvmName;
 import kotlin.jvm.functions.Function0;
@@ -48,13 +43,12 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.SourceDebugExtension;
 import kotlin.jvm.internal.StringCompanionObject;
 import kotlin.jvm.internal.TypeIntrinsics;
-import kotlin.p163io.CloseableKt;
 import kotlin.ranges.IntRange;
 import kotlin.ranges.RangesKt;
 import kotlin.text.Charsets;
 import kotlin.text.Regex;
 import kotlin.text.StringsKt;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
 import okhttp3.Call;
 import okhttp3.EventListener;
 import okhttp3.Headers;
@@ -65,7 +59,7 @@ import okhttp3.RequestBody;
 import okhttp3.Response;
 import okhttp3.ResponseBody;
 import okhttp3.internal.http2.Header;
-import okhttp3.internal.p165io.FileSystem;
+import okhttp3.internal.io.FileSystem;
 import okio.Buffer;
 import okio.BufferedSink;
 import okio.BufferedSource;
@@ -77,8 +71,8 @@ import org.apache.commons.lang3.time.TimeZones;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
-@Metadata(m1835d1 = {"\u0000¸\u0002\n\u0000\n\u0002\u0010\u0012\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0010\u0011\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010!\n\u0002\b\u0003\n\u0002\u0010\u0005\n\u0000\n\u0002\u0010\n\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\f\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u001c\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010$\n\u0002\b\b\n\u0002\u0010\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u001a \u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u00112\u0006\u0010\u0016\u001a\u00020\u00172\b\u0010\u0018\u001a\u0004\u0018\u00010\u0019\u001a\u001e\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u00172\u0006\u0010\u001d\u001a\u00020\u00172\u0006\u0010\u001e\u001a\u00020\u0017\u001a'\u0010\u001f\u001a\u00020\u00112\u0006\u0010\u001f\u001a\u00020\u00112\u0012\u0010 \u001a\n\u0012\u0006\b\u0001\u0012\u00020\"0!\"\u00020\"¢\u0006\u0002\u0010#\u001a\u001a\u0010$\u001a\u00020\u001b2\f\u0010%\u001a\b\u0012\u0004\u0012\u00020\u001b0&H\u0086\bø\u0001\u0000\u001a-\u0010'\u001a\b\u0012\u0004\u0012\u0002H)0(\"\u0004\b\u0000\u0010)2\u0012\u0010*\u001a\n\u0012\u0006\b\u0001\u0012\u0002H)0!\"\u0002H)H\u0007¢\u0006\u0002\u0010+\u001a\u000e\u0010,\u001a\u00020\u000f2\u0006\u0010\u0015\u001a\u00020\u0011\u001a1\u0010-\u001a\u0004\u0018\u0001H)\"\u0004\b\u0000\u0010)2\u0006\u0010.\u001a\u00020\"2\f\u0010/\u001a\b\u0012\u0004\u0012\u0002H)002\u0006\u00101\u001a\u00020\u0011¢\u0006\u0002\u00102\u001a\u0016\u00103\u001a\u0002042\u0006\u0010\u0015\u001a\u00020\u00112\u0006\u00105\u001a\u00020\u000f\u001a\"\u00106\u001a\u00020\u001b2\u0006\u0010\u0015\u001a\u00020\u00112\f\u0010%\u001a\b\u0012\u0004\u0012\u00020\u001b0&H\u0086\bø\u0001\u0000\u001a%\u00107\u001a\u00020\u001b\"\u0004\b\u0000\u00108*\b\u0012\u0004\u0012\u0002H8092\u0006\u0010:\u001a\u0002H8H\u0000¢\u0006\u0002\u0010;\u001a\u0015\u0010<\u001a\u00020\u0014*\u00020=2\u0006\u0010>\u001a\u00020\u0014H\u0086\u0004\u001a\u0015\u0010<\u001a\u00020\u0017*\u00020\u00142\u0006\u0010>\u001a\u00020\u0017H\u0086\u0004\u001a\u0015\u0010<\u001a\u00020\u0014*\u00020?2\u0006\u0010>\u001a\u00020\u0014H\u0086\u0004\u001a\n\u0010@\u001a\u00020A*\u00020B\u001a\r\u0010C\u001a\u00020\u001b*\u00020\"H\u0080\b\u001a\r\u0010D\u001a\u00020\u001b*\u00020\"H\u0080\b\u001a\n\u0010E\u001a\u00020\u000f*\u00020\u0011\u001a\u0012\u0010F\u001a\u00020\u000f*\u00020G2\u0006\u0010H\u001a\u00020G\u001a\n\u0010I\u001a\u00020\u001b*\u00020J\u001a\n\u0010I\u001a\u00020\u001b*\u00020K\u001a\n\u0010I\u001a\u00020\u001b*\u00020L\u001a#\u0010M\u001a\b\u0012\u0004\u0012\u00020\u00110!*\b\u0012\u0004\u0012\u00020\u00110!2\u0006\u0010N\u001a\u00020\u0011¢\u0006\u0002\u0010O\u001a&\u0010P\u001a\u00020\u0014*\u00020\u00112\u0006\u0010Q\u001a\u00020R2\b\b\u0002\u0010S\u001a\u00020\u00142\b\b\u0002\u0010T\u001a\u00020\u0014\u001a&\u0010P\u001a\u00020\u0014*\u00020\u00112\u0006\u0010U\u001a\u00020\u00112\b\b\u0002\u0010S\u001a\u00020\u00142\b\b\u0002\u0010T\u001a\u00020\u0014\u001a\u001a\u0010V\u001a\u00020\u000f*\u00020W2\u0006\u0010X\u001a\u00020\u00142\u0006\u0010Y\u001a\u00020\u0019\u001a;\u0010Z\u001a\b\u0012\u0004\u0012\u0002H)0(\"\u0004\b\u0000\u0010)*\b\u0012\u0004\u0012\u0002H)0[2\u0017\u0010\\\u001a\u0013\u0012\u0004\u0012\u0002H)\u0012\u0004\u0012\u00020\u000f0]¢\u0006\u0002\b^H\u0086\bø\u0001\u0000\u001a5\u0010_\u001a\u00020\u000f*\b\u0012\u0004\u0012\u00020\u00110!2\u000e\u0010H\u001a\n\u0012\u0004\u0012\u00020\u0011\u0018\u00010!2\u000e\u0010`\u001a\n\u0012\u0006\b\u0000\u0012\u00020\u00110a¢\u0006\u0002\u0010b\u001a\n\u0010c\u001a\u00020\u0017*\u00020d\u001a+\u0010e\u001a\u00020\u0014*\b\u0012\u0004\u0012\u00020\u00110!2\u0006\u0010N\u001a\u00020\u00112\f\u0010`\u001a\b\u0012\u0004\u0012\u00020\u00110a¢\u0006\u0002\u0010f\u001a\n\u0010g\u001a\u00020\u0014*\u00020\u0011\u001a\u001e\u0010h\u001a\u00020\u0014*\u00020\u00112\b\b\u0002\u0010S\u001a\u00020\u00142\b\b\u0002\u0010T\u001a\u00020\u0014\u001a\u001e\u0010i\u001a\u00020\u0014*\u00020\u00112\b\b\u0002\u0010S\u001a\u00020\u00142\b\b\u0002\u0010T\u001a\u00020\u0014\u001a\u0014\u0010j\u001a\u00020\u0014*\u00020\u00112\b\b\u0002\u0010S\u001a\u00020\u0014\u001a9\u0010k\u001a\b\u0012\u0004\u0012\u00020\u00110!*\b\u0012\u0004\u0012\u00020\u00110!2\f\u0010H\u001a\b\u0012\u0004\u0012\u00020\u00110!2\u000e\u0010`\u001a\n\u0012\u0006\b\u0000\u0012\u00020\u00110a¢\u0006\u0002\u0010l\u001a\u0012\u0010m\u001a\u00020\u000f*\u00020n2\u0006\u0010o\u001a\u00020p\u001a\u0012\u0010q\u001a\u00020\u000f*\u00020L2\u0006\u0010r\u001a\u00020s\u001a\r\u0010t\u001a\u00020\u001b*\u00020\"H\u0086\b\u001a\r\u0010u\u001a\u00020\u001b*\u00020\"H\u0086\b\u001a\n\u0010v\u001a\u00020\u0014*\u00020R\u001a\n\u0010w\u001a\u00020\u0011*\u00020L\u001a\u0012\u0010x\u001a\u00020y*\u00020s2\u0006\u0010z\u001a\u00020y\u001a\n\u0010{\u001a\u00020\u0014*\u00020s\u001a\u0012\u0010|\u001a\u00020\u0014*\u00020}2\u0006\u0010~\u001a\u00020=\u001a\u001a\u0010|\u001a\u00020\u000f*\u00020W2\u0006\u0010\u0016\u001a\u00020\u00142\u0006\u0010Y\u001a\u00020\u0019\u001a\u0011\u0010\u007f\u001a\t\u0012\u0005\u0012\u00030\u0080\u00010(*\u00020\u0003\u001a\u0012\u0010\u0081\u0001\u001a\u00020\u0003*\t\u0012\u0005\u0012\u00030\u0080\u00010(\u001a\u000b\u0010\u0082\u0001\u001a\u00020\u0011*\u00020\u0014\u001a\u000b\u0010\u0082\u0001\u001a\u00020\u0011*\u00020\u0017\u001a\u0016\u0010\u0083\u0001\u001a\u00020\u0011*\u00020G2\t\b\u0002\u0010\u0084\u0001\u001a\u00020\u000f\u001a\u001d\u0010\u0085\u0001\u001a\b\u0012\u0004\u0012\u0002H)0(\"\u0004\b\u0000\u0010)*\b\u0012\u0004\u0012\u0002H)0(\u001a7\u0010\u0086\u0001\u001a\u0011\u0012\u0005\u0012\u0003H\u0088\u0001\u0012\u0005\u0012\u0003H\u0089\u00010\u0087\u0001\"\u0005\b\u0000\u0010\u0088\u0001\"\u0005\b\u0001\u0010\u0089\u0001*\u0011\u0012\u0005\u0012\u0003H\u0088\u0001\u0012\u0005\u0012\u0003H\u0089\u00010\u0087\u0001\u001a\u0014\u0010\u008a\u0001\u001a\u00020\u0017*\u00020\u00112\u0007\u0010\u008b\u0001\u001a\u00020\u0017\u001a\u0016\u0010\u008c\u0001\u001a\u00020\u0014*\u0004\u0018\u00010\u00112\u0007\u0010\u008b\u0001\u001a\u00020\u0014\u001a\u001f\u0010\u008d\u0001\u001a\u00020\u0011*\u00020\u00112\b\b\u0002\u0010S\u001a\u00020\u00142\b\b\u0002\u0010T\u001a\u00020\u0014\u001a\u000e\u0010\u008e\u0001\u001a\u00020\u001b*\u00020\"H\u0086\b\u001a'\u0010\u008f\u0001\u001a\u00030\u0090\u0001*\b0\u0091\u0001j\u0003`\u0092\u00012\u0013\u0010\u0093\u0001\u001a\u000e\u0012\n\u0012\b0\u0091\u0001j\u0003`\u0092\u00010(\u001a\u0015\u0010\u0094\u0001\u001a\u00020\u001b*\u00030\u0095\u00012\u0007\u0010\u0096\u0001\u001a\u00020\u0014\"\u0010\u0010\u0000\u001a\u00020\u00018\u0006X\u0087\u0004¢\u0006\u0002\n\u0000\"\u0010\u0010\u0002\u001a\u00020\u00038\u0006X\u0087\u0004¢\u0006\u0002\n\u0000\"\u0010\u0010\u0004\u001a\u00020\u00058\u0006X\u0087\u0004¢\u0006\u0002\n\u0000\"\u0010\u0010\u0006\u001a\u00020\u00078\u0006X\u0087\u0004¢\u0006\u0002\n\u0000\"\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000\"\u0010\u0010\n\u001a\u00020\u000b8\u0006X\u0087\u0004¢\u0006\u0002\n\u0000\"\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000\"\u0010\u0010\u000e\u001a\u00020\u000f8\u0000X\u0081\u0004¢\u0006\u0002\n\u0000\"\u0010\u0010\u0010\u001a\u00020\u00118\u0000X\u0081\u0004¢\u0006\u0002\n\u0000\"\u000e\u0010\u0012\u001a\u00020\u0011X\u0086T¢\u0006\u0002\n\u0000\u0082\u0002\u0007\n\u0005\b\u009920\u0001¨\u0006\u0097\u0001"}, m1836d2 = {"EMPTY_BYTE_ARRAY", "", "EMPTY_HEADERS", "Lokhttp3/Headers;", "EMPTY_REQUEST", "Lokhttp3/RequestBody;", "EMPTY_RESPONSE", "Lokhttp3/ResponseBody;", "UNICODE_BOMS", "Lokio/Options;", "UTC", "Ljava/util/TimeZone;", "VERIFY_AS_IP_ADDRESS", "Lkotlin/text/Regex;", "assertionsEnabled", "", "okHttpName", "", "userAgent", "checkDuration", "", "name", TypedValues.TransitionType.S_DURATION, "", "unit", "Ljava/util/concurrent/TimeUnit;", "checkOffsetAndCount", "", "arrayLength", TypedValues.CycleType.S_WAVE_OFFSET, "count", "format", "args", "", "", "(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;", "ignoreIoExceptions", "block", "Lkotlin/Function0;", "immutableListOf", "", ExifInterface.GPS_DIRECTION_TRUE, "elements", "([Ljava/lang/Object;)Ljava/util/List;", "isSensitiveHeader", "readFieldOrNull", "instance", "fieldType", "Ljava/lang/Class;", "fieldName", "(Ljava/lang/Object;Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Object;", "threadFactory", "Ljava/util/concurrent/ThreadFactory;", "daemon", "threadName", "addIfAbsent", ExifInterface.LONGITUDE_EAST, "", "element", "(Ljava/util/List;Ljava/lang/Object;)V", JsonPredicate.AND_PREDICATE_TYPE, "", "mask", "", "asFactory", "Lokhttp3/EventListener$Factory;", "Lokhttp3/EventListener;", "assertThreadDoesntHoldLock", "assertThreadHoldsLock", "canParseAsIpAddress", "canReuseConnectionFor", "Lokhttp3/HttpUrl;", ETCPaymentMethod.OTHER, "closeQuietly", "Ljava/io/Closeable;", "Ljava/net/ServerSocket;", "Ljava/net/Socket;", "concat", "value", "([Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String;", "delimiterOffset", "delimiter", "", "startIndex", "endIndex", "delimiters", "discard", "Lokio/Source;", "timeout", "timeUnit", "filterList", "", "predicate", "Lkotlin/Function1;", "Lkotlin/ExtensionFunctionType;", "hasIntersection", "comparator", "Ljava/util/Comparator;", "([Ljava/lang/String;[Ljava/lang/String;Ljava/util/Comparator;)Z", "headersContentLength", "Lokhttp3/Response;", "indexOf", "([Ljava/lang/String;Ljava/lang/String;Ljava/util/Comparator;)I", "indexOfControlOrNonAscii", "indexOfFirstNonAsciiWhitespace", "indexOfLastNonAsciiWhitespace", "indexOfNonWhitespace", "intersect", "([Ljava/lang/String;[Ljava/lang/String;Ljava/util/Comparator;)[Ljava/lang/String;", "isCivilized", "Lokhttp3/internal/io/FileSystem;", "file", "Ljava/io/File;", "isHealthy", "source", "Lokio/BufferedSource;", "notify", "notifyAll", "parseHexDigit", "peerName", "readBomAsCharset", "Ljava/nio/charset/Charset;", "default", "readMedium", "skipAll", "Lokio/Buffer;", "b", "toHeaderList", "Lokhttp3/internal/http2/Header;", "toHeaders", "toHexString", "toHostHeader", "includeDefaultPort", "toImmutableList", "toImmutableMap", "", "K", ExifInterface.GPS_MEASUREMENT_INTERRUPTED, "toLongOrDefault", "defaultValue", "toNonNegativeInt", "trimSubstring", "wait", "withSuppressed", "", "Ljava/lang/Exception;", "Lkotlin/Exception;", "suppressed", "writeMedium", "Lokio/BufferedSink;", "medium", "okhttp"}, m1837k = 2, m1838mv = {1, 8, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
+@Metadata(d1 = {"\u0000¸\u0002\n\u0000\n\u0002\u0010\u0012\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0010\u0011\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010!\n\u0002\b\u0003\n\u0002\u0010\u0005\n\u0000\n\u0002\u0010\n\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\f\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u001c\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010$\n\u0002\b\b\n\u0002\u0010\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u001a \u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u00112\u0006\u0010\u0016\u001a\u00020\u00172\b\u0010\u0018\u001a\u0004\u0018\u00010\u0019\u001a\u001e\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u00172\u0006\u0010\u001d\u001a\u00020\u00172\u0006\u0010\u001e\u001a\u00020\u0017\u001a'\u0010\u001f\u001a\u00020\u00112\u0006\u0010\u001f\u001a\u00020\u00112\u0012\u0010 \u001a\n\u0012\u0006\b\u0001\u0012\u00020\"0!\"\u00020\"¢\u0006\u0002\u0010#\u001a\u001a\u0010$\u001a\u00020\u001b2\f\u0010%\u001a\b\u0012\u0004\u0012\u00020\u001b0&H\u0086\bø\u0001\u0000\u001a-\u0010'\u001a\b\u0012\u0004\u0012\u0002H)0(\"\u0004\b\u0000\u0010)2\u0012\u0010*\u001a\n\u0012\u0006\b\u0001\u0012\u0002H)0!\"\u0002H)H\u0007¢\u0006\u0002\u0010+\u001a\u000e\u0010,\u001a\u00020\u000f2\u0006\u0010\u0015\u001a\u00020\u0011\u001a1\u0010-\u001a\u0004\u0018\u0001H)\"\u0004\b\u0000\u0010)2\u0006\u0010.\u001a\u00020\"2\f\u0010/\u001a\b\u0012\u0004\u0012\u0002H)002\u0006\u00101\u001a\u00020\u0011¢\u0006\u0002\u00102\u001a\u0016\u00103\u001a\u0002042\u0006\u0010\u0015\u001a\u00020\u00112\u0006\u00105\u001a\u00020\u000f\u001a\"\u00106\u001a\u00020\u001b2\u0006\u0010\u0015\u001a\u00020\u00112\f\u0010%\u001a\b\u0012\u0004\u0012\u00020\u001b0&H\u0086\bø\u0001\u0000\u001a%\u00107\u001a\u00020\u001b\"\u0004\b\u0000\u00108*\b\u0012\u0004\u0012\u0002H8092\u0006\u0010:\u001a\u0002H8H\u0000¢\u0006\u0002\u0010;\u001a\u0015\u0010<\u001a\u00020\u0014*\u00020=2\u0006\u0010>\u001a\u00020\u0014H\u0086\u0004\u001a\u0015\u0010<\u001a\u00020\u0017*\u00020\u00142\u0006\u0010>\u001a\u00020\u0017H\u0086\u0004\u001a\u0015\u0010<\u001a\u00020\u0014*\u00020?2\u0006\u0010>\u001a\u00020\u0014H\u0086\u0004\u001a\n\u0010@\u001a\u00020A*\u00020B\u001a\r\u0010C\u001a\u00020\u001b*\u00020\"H\u0080\b\u001a\r\u0010D\u001a\u00020\u001b*\u00020\"H\u0080\b\u001a\n\u0010E\u001a\u00020\u000f*\u00020\u0011\u001a\u0012\u0010F\u001a\u00020\u000f*\u00020G2\u0006\u0010H\u001a\u00020G\u001a\n\u0010I\u001a\u00020\u001b*\u00020J\u001a\n\u0010I\u001a\u00020\u001b*\u00020K\u001a\n\u0010I\u001a\u00020\u001b*\u00020L\u001a#\u0010M\u001a\b\u0012\u0004\u0012\u00020\u00110!*\b\u0012\u0004\u0012\u00020\u00110!2\u0006\u0010N\u001a\u00020\u0011¢\u0006\u0002\u0010O\u001a&\u0010P\u001a\u00020\u0014*\u00020\u00112\u0006\u0010Q\u001a\u00020R2\b\b\u0002\u0010S\u001a\u00020\u00142\b\b\u0002\u0010T\u001a\u00020\u0014\u001a&\u0010P\u001a\u00020\u0014*\u00020\u00112\u0006\u0010U\u001a\u00020\u00112\b\b\u0002\u0010S\u001a\u00020\u00142\b\b\u0002\u0010T\u001a\u00020\u0014\u001a\u001a\u0010V\u001a\u00020\u000f*\u00020W2\u0006\u0010X\u001a\u00020\u00142\u0006\u0010Y\u001a\u00020\u0019\u001a;\u0010Z\u001a\b\u0012\u0004\u0012\u0002H)0(\"\u0004\b\u0000\u0010)*\b\u0012\u0004\u0012\u0002H)0[2\u0017\u0010\\\u001a\u0013\u0012\u0004\u0012\u0002H)\u0012\u0004\u0012\u00020\u000f0]¢\u0006\u0002\b^H\u0086\bø\u0001\u0000\u001a5\u0010_\u001a\u00020\u000f*\b\u0012\u0004\u0012\u00020\u00110!2\u000e\u0010H\u001a\n\u0012\u0004\u0012\u00020\u0011\u0018\u00010!2\u000e\u0010`\u001a\n\u0012\u0006\b\u0000\u0012\u00020\u00110a¢\u0006\u0002\u0010b\u001a\n\u0010c\u001a\u00020\u0017*\u00020d\u001a+\u0010e\u001a\u00020\u0014*\b\u0012\u0004\u0012\u00020\u00110!2\u0006\u0010N\u001a\u00020\u00112\f\u0010`\u001a\b\u0012\u0004\u0012\u00020\u00110a¢\u0006\u0002\u0010f\u001a\n\u0010g\u001a\u00020\u0014*\u00020\u0011\u001a\u001e\u0010h\u001a\u00020\u0014*\u00020\u00112\b\b\u0002\u0010S\u001a\u00020\u00142\b\b\u0002\u0010T\u001a\u00020\u0014\u001a\u001e\u0010i\u001a\u00020\u0014*\u00020\u00112\b\b\u0002\u0010S\u001a\u00020\u00142\b\b\u0002\u0010T\u001a\u00020\u0014\u001a\u0014\u0010j\u001a\u00020\u0014*\u00020\u00112\b\b\u0002\u0010S\u001a\u00020\u0014\u001a9\u0010k\u001a\b\u0012\u0004\u0012\u00020\u00110!*\b\u0012\u0004\u0012\u00020\u00110!2\f\u0010H\u001a\b\u0012\u0004\u0012\u00020\u00110!2\u000e\u0010`\u001a\n\u0012\u0006\b\u0000\u0012\u00020\u00110a¢\u0006\u0002\u0010l\u001a\u0012\u0010m\u001a\u00020\u000f*\u00020n2\u0006\u0010o\u001a\u00020p\u001a\u0012\u0010q\u001a\u00020\u000f*\u00020L2\u0006\u0010r\u001a\u00020s\u001a\r\u0010t\u001a\u00020\u001b*\u00020\"H\u0086\b\u001a\r\u0010u\u001a\u00020\u001b*\u00020\"H\u0086\b\u001a\n\u0010v\u001a\u00020\u0014*\u00020R\u001a\n\u0010w\u001a\u00020\u0011*\u00020L\u001a\u0012\u0010x\u001a\u00020y*\u00020s2\u0006\u0010z\u001a\u00020y\u001a\n\u0010{\u001a\u00020\u0014*\u00020s\u001a\u0012\u0010|\u001a\u00020\u0014*\u00020}2\u0006\u0010~\u001a\u00020=\u001a\u001a\u0010|\u001a\u00020\u000f*\u00020W2\u0006\u0010\u0016\u001a\u00020\u00142\u0006\u0010Y\u001a\u00020\u0019\u001a\u0011\u0010\u007f\u001a\t\u0012\u0005\u0012\u00030\u0080\u00010(*\u00020\u0003\u001a\u0012\u0010\u0081\u0001\u001a\u00020\u0003*\t\u0012\u0005\u0012\u00030\u0080\u00010(\u001a\u000b\u0010\u0082\u0001\u001a\u00020\u0011*\u00020\u0014\u001a\u000b\u0010\u0082\u0001\u001a\u00020\u0011*\u00020\u0017\u001a\u0016\u0010\u0083\u0001\u001a\u00020\u0011*\u00020G2\t\b\u0002\u0010\u0084\u0001\u001a\u00020\u000f\u001a\u001d\u0010\u0085\u0001\u001a\b\u0012\u0004\u0012\u0002H)0(\"\u0004\b\u0000\u0010)*\b\u0012\u0004\u0012\u0002H)0(\u001a7\u0010\u0086\u0001\u001a\u0011\u0012\u0005\u0012\u0003H\u0088\u0001\u0012\u0005\u0012\u0003H\u0089\u00010\u0087\u0001\"\u0005\b\u0000\u0010\u0088\u0001\"\u0005\b\u0001\u0010\u0089\u0001*\u0011\u0012\u0005\u0012\u0003H\u0088\u0001\u0012\u0005\u0012\u0003H\u0089\u00010\u0087\u0001\u001a\u0014\u0010\u008a\u0001\u001a\u00020\u0017*\u00020\u00112\u0007\u0010\u008b\u0001\u001a\u00020\u0017\u001a\u0016\u0010\u008c\u0001\u001a\u00020\u0014*\u0004\u0018\u00010\u00112\u0007\u0010\u008b\u0001\u001a\u00020\u0014\u001a\u001f\u0010\u008d\u0001\u001a\u00020\u0011*\u00020\u00112\b\b\u0002\u0010S\u001a\u00020\u00142\b\b\u0002\u0010T\u001a\u00020\u0014\u001a\u000e\u0010\u008e\u0001\u001a\u00020\u001b*\u00020\"H\u0086\b\u001a'\u0010\u008f\u0001\u001a\u00030\u0090\u0001*\b0\u0091\u0001j\u0003`\u0092\u00012\u0013\u0010\u0093\u0001\u001a\u000e\u0012\n\u0012\b0\u0091\u0001j\u0003`\u0092\u00010(\u001a\u0015\u0010\u0094\u0001\u001a\u00020\u001b*\u00030\u0095\u00012\u0007\u0010\u0096\u0001\u001a\u00020\u0014\"\u0010\u0010\u0000\u001a\u00020\u00018\u0006X\u0087\u0004¢\u0006\u0002\n\u0000\"\u0010\u0010\u0002\u001a\u00020\u00038\u0006X\u0087\u0004¢\u0006\u0002\n\u0000\"\u0010\u0010\u0004\u001a\u00020\u00058\u0006X\u0087\u0004¢\u0006\u0002\n\u0000\"\u0010\u0010\u0006\u001a\u00020\u00078\u0006X\u0087\u0004¢\u0006\u0002\n\u0000\"\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000\"\u0010\u0010\n\u001a\u00020\u000b8\u0006X\u0087\u0004¢\u0006\u0002\n\u0000\"\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000\"\u0010\u0010\u000e\u001a\u00020\u000f8\u0000X\u0081\u0004¢\u0006\u0002\n\u0000\"\u0010\u0010\u0010\u001a\u00020\u00118\u0000X\u0081\u0004¢\u0006\u0002\n\u0000\"\u000e\u0010\u0012\u001a\u00020\u0011X\u0086T¢\u0006\u0002\n\u0000\u0082\u0002\u0007\n\u0005\b\u009920\u0001¨\u0006\u0097\u0001"}, d2 = {"EMPTY_BYTE_ARRAY", "", "EMPTY_HEADERS", "Lokhttp3/Headers;", "EMPTY_REQUEST", "Lokhttp3/RequestBody;", "EMPTY_RESPONSE", "Lokhttp3/ResponseBody;", "UNICODE_BOMS", "Lokio/Options;", "UTC", "Ljava/util/TimeZone;", "VERIFY_AS_IP_ADDRESS", "Lkotlin/text/Regex;", "assertionsEnabled", "", "okHttpName", "", "userAgent", "checkDuration", "", "name", "duration", "", "unit", "Ljava/util/concurrent/TimeUnit;", "checkOffsetAndCount", "", "arrayLength", "offset", "count", "format", "args", "", "", "(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;", "ignoreIoExceptions", "block", "Lkotlin/Function0;", "immutableListOf", "", "T", "elements", "([Ljava/lang/Object;)Ljava/util/List;", "isSensitiveHeader", "readFieldOrNull", "instance", "fieldType", "Ljava/lang/Class;", "fieldName", "(Ljava/lang/Object;Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Object;", "threadFactory", "Ljava/util/concurrent/ThreadFactory;", "daemon", "threadName", "addIfAbsent", "E", "", "element", "(Ljava/util/List;Ljava/lang/Object;)V", "and", "", "mask", "", "asFactory", "Lokhttp3/EventListener$Factory;", "Lokhttp3/EventListener;", "assertThreadDoesntHoldLock", "assertThreadHoldsLock", "canParseAsIpAddress", "canReuseConnectionFor", "Lokhttp3/HttpUrl;", "other", "closeQuietly", "Ljava/io/Closeable;", "Ljava/net/ServerSocket;", "Ljava/net/Socket;", "concat", "value", "([Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String;", "delimiterOffset", "delimiter", "", "startIndex", "endIndex", "delimiters", "discard", "Lokio/Source;", "timeout", "timeUnit", "filterList", "", "predicate", "Lkotlin/Function1;", "Lkotlin/ExtensionFunctionType;", "hasIntersection", "comparator", "Ljava/util/Comparator;", "([Ljava/lang/String;[Ljava/lang/String;Ljava/util/Comparator;)Z", "headersContentLength", "Lokhttp3/Response;", "indexOf", "([Ljava/lang/String;Ljava/lang/String;Ljava/util/Comparator;)I", "indexOfControlOrNonAscii", "indexOfFirstNonAsciiWhitespace", "indexOfLastNonAsciiWhitespace", "indexOfNonWhitespace", "intersect", "([Ljava/lang/String;[Ljava/lang/String;Ljava/util/Comparator;)[Ljava/lang/String;", "isCivilized", "Lokhttp3/internal/io/FileSystem;", "file", "Ljava/io/File;", "isHealthy", "source", "Lokio/BufferedSource;", "notify", "notifyAll", "parseHexDigit", "peerName", "readBomAsCharset", "Ljava/nio/charset/Charset;", "default", "readMedium", "skipAll", "Lokio/Buffer;", "b", "toHeaderList", "Lokhttp3/internal/http2/Header;", "toHeaders", "toHexString", "toHostHeader", "includeDefaultPort", "toImmutableList", "toImmutableMap", "", "K", "V", "toLongOrDefault", "defaultValue", "toNonNegativeInt", "trimSubstring", "wait", "withSuppressed", "", "Ljava/lang/Exception;", "Lkotlin/Exception;", "suppressed", "writeMedium", "Lokio/BufferedSink;", "medium", "okhttp"}, k = 2, mv = {1, 8, 0}, xi = 48)
 @JvmName(name = "Util")
 @SourceDebugExtension({"SMAP\nUtil.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Util.kt\nokhttp3/internal/Util\n+ 2 ArraysJVM.kt\nkotlin/collections/ArraysKt__ArraysJVMKt\n+ 3 _Arrays.kt\nkotlin/collections/ArraysKt___ArraysKt\n+ 4 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 5 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,636:1\n37#2,2:637\n1627#3,6:639\n1#4:645\n1549#5:646\n1620#5,3:647\n*S KotlinDebug\n*F\n+ 1 Util.kt\nokhttp3/internal/Util\n*L\n127#1:637,2\n167#1:639,6\n300#1:646\n300#1:647,3\n*E\n"})
 public final class Util {
@@ -89,7 +83,7 @@ public final class Util {
 
     @JvmField
     @NotNull
-    public static final Headers EMPTY_HEADERS = Headers.INSTANCE.m1927of(new String[0]);
+    public static final Headers EMPTY_HEADERS = Headers.INSTANCE.of(new String[0]);
 
     @JvmField
     @NotNull
@@ -132,10 +126,10 @@ public final class Util {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final EventListener asFactory$lambda$8(EventListener this_asFactory, Call it) {
-        Intrinsics.checkNotNullParameter(this_asFactory, "$this_asFactory");
-        Intrinsics.checkNotNullParameter(it, "it");
-        return this_asFactory;
+    public static final EventListener asFactory$lambda$8(EventListener eventListener, Call call) {
+        Intrinsics.checkNotNullParameter(eventListener, "$this_asFactory");
+        Intrinsics.checkNotNullParameter(call, "it");
+        return eventListener;
     }
 
     public static final int parseHexDigit(char c) {
@@ -158,7 +152,7 @@ public final class Util {
         EMPTY_REQUEST = RequestBody.Companion.create$default(RequestBody.INSTANCE, bArr, (MediaType) null, 0, 0, 7, (Object) null);
         Options.Companion companion = Options.INSTANCE;
         ByteString.Companion companion2 = ByteString.INSTANCE;
-        UNICODE_BOMS = companion.m1935of(companion2.decodeHex("efbbbf"), companion2.decodeHex("feff"), companion2.decodeHex("fffe"), companion2.decodeHex("0000ffff"), companion2.decodeHex("ffff0000"));
+        UNICODE_BOMS = companion.of(companion2.decodeHex("efbbbf"), companion2.decodeHex("feff"), companion2.decodeHex("fffe"), companion2.decodeHex("0000ffff"), companion2.decodeHex("ffff0000"));
         TimeZone timeZone = TimeZone.getTimeZone(TimeZones.GMT_ID);
         Intrinsics.checkNotNull(timeZone);
         UTC = timeZone;
@@ -176,32 +170,32 @@ public final class Util {
     }
 
     @NotNull
-    public static final ThreadFactory threadFactory(@NotNull final String name, final boolean z) {
-        Intrinsics.checkNotNullParameter(name, "name");
+    public static final ThreadFactory threadFactory(@NotNull final String str, final boolean z) {
+        Intrinsics.checkNotNullParameter(str, "name");
         return new ThreadFactory() { // from class: okhttp3.internal.Util$$ExternalSyntheticLambda1
             @Override // java.util.concurrent.ThreadFactory
             public final Thread newThread(Runnable runnable) {
-                return Util.threadFactory$lambda$1(name, z, runnable);
+                return Util.threadFactory$lambda$1(str, z, runnable);
             }
         };
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final Thread threadFactory$lambda$1(String name, boolean z, Runnable runnable) {
-        Intrinsics.checkNotNullParameter(name, "$name");
-        Thread thread = new Thread(runnable, name);
+    public static final Thread threadFactory$lambda$1(String str, boolean z, Runnable runnable) {
+        Intrinsics.checkNotNullParameter(str, "$name");
+        Thread thread = new Thread(runnable, str);
         thread.setDaemon(z);
         return thread;
     }
 
     @NotNull
-    public static final String[] intersect(@NotNull String[] strArr, @NotNull String[] other, @NotNull Comparator<? super String> comparator) {
+    public static final String[] intersect(@NotNull String[] strArr, @NotNull String[] strArr2, @NotNull Comparator<? super String> comparator) {
         Intrinsics.checkNotNullParameter(strArr, "<this>");
-        Intrinsics.checkNotNullParameter(other, "other");
+        Intrinsics.checkNotNullParameter(strArr2, "other");
         Intrinsics.checkNotNullParameter(comparator, "comparator");
         ArrayList arrayList = new ArrayList();
         for (String str : strArr) {
-            for (String str2 : other) {
+            for (String str2 : strArr2) {
                 if (comparator.compare(str, str2) == 0) {
                     arrayList.add(str);
                     break;
@@ -246,17 +240,17 @@ public final class Util {
         if (!z && httpUrl.port() == HttpUrl.INSTANCE.defaultPort(httpUrl.scheme())) {
             return strHost;
         }
-        return strHost + ':' + httpUrl.port();
+        return strHost + AbstractJsonLexerKt.COLON + httpUrl.port();
     }
 
     @NotNull
-    public static final String[] concat(@NotNull String[] strArr, @NotNull String value) {
+    public static final String[] concat(@NotNull String[] strArr, @NotNull String str) {
         Intrinsics.checkNotNullParameter(strArr, "<this>");
-        Intrinsics.checkNotNullParameter(value, "value");
+        Intrinsics.checkNotNullParameter(str, "value");
         Object[] objArrCopyOf = Arrays.copyOf(strArr, strArr.length + 1);
         Intrinsics.checkNotNullExpressionValue(objArrCopyOf, "copyOf(this, newSize)");
         String[] strArr2 = (String[]) objArrCopyOf;
-        strArr2[ArraysKt.getLastIndex(strArr2)] = value;
+        strArr2[ArraysKt.getLastIndex(strArr2)] = str;
         return strArr2;
     }
 
@@ -338,11 +332,11 @@ public final class Util {
         return delimiterOffset(str, str2, i, i2);
     }
 
-    public static final int delimiterOffset(@NotNull String str, @NotNull String delimiters, int i, int i2) {
+    public static final int delimiterOffset(@NotNull String str, @NotNull String str2, int i, int i2) {
         Intrinsics.checkNotNullParameter(str, "<this>");
-        Intrinsics.checkNotNullParameter(delimiters, "delimiters");
+        Intrinsics.checkNotNullParameter(str2, "delimiters");
         while (i < i2) {
-            if (StringsKt.contains$default((CharSequence) delimiters, str.charAt(i), false, 2, (Object) null)) {
+            if (StringsKt.contains$default((CharSequence) str2, str.charAt(i), false, 2, (Object) null)) {
                 return i;
             }
             i++;
@@ -376,7 +370,7 @@ public final class Util {
         int length = str.length();
         for (int i = 0; i < length; i++) {
             char cCharAt = str.charAt(i);
-            if (Intrinsics.compare((int) cCharAt, 31) <= 0 || Intrinsics.compare((int) cCharAt, 127) >= 0) {
+            if (Intrinsics.compare(cCharAt, 31) <= 0 || Intrinsics.compare(cCharAt, 127) >= 0) {
                 return i;
             }
         }
@@ -388,21 +382,21 @@ public final class Util {
         return VERIFY_AS_IP_ADDRESS.matches(str);
     }
 
-    public static final boolean isSensitiveHeader(@NotNull String name) {
-        Intrinsics.checkNotNullParameter(name, "name");
-        return StringsKt.equals(name, "Authorization", true) || StringsKt.equals(name, HttpHeaders.COOKIE, true) || StringsKt.equals(name, HttpHeaders.PROXY_AUTHORIZATION, true) || StringsKt.equals(name, HttpHeaders.SET_COOKIE, true);
+    public static final boolean isSensitiveHeader(@NotNull String str) {
+        Intrinsics.checkNotNullParameter(str, "name");
+        return StringsKt.equals(str, "Authorization", true) || StringsKt.equals(str, "Cookie", true) || StringsKt.equals(str, "Proxy-Authorization", true) || StringsKt.equals(str, "Set-Cookie", true);
     }
 
     @NotNull
-    public static final String format(@NotNull String format, @NotNull Object... args) {
-        Intrinsics.checkNotNullParameter(format, "format");
-        Intrinsics.checkNotNullParameter(args, "args");
+    public static final String format(@NotNull String str, @NotNull Object... objArr) {
+        Intrinsics.checkNotNullParameter(str, "format");
+        Intrinsics.checkNotNullParameter(objArr, "args");
         StringCompanionObject stringCompanionObject = StringCompanionObject.INSTANCE;
         Locale locale = Locale.US;
-        Object[] objArrCopyOf = Arrays.copyOf(args, args.length);
-        String str = String.format(locale, format, Arrays.copyOf(objArrCopyOf, objArrCopyOf.length));
-        Intrinsics.checkNotNullExpressionValue(str, "format(locale, format, *args)");
-        return str;
+        Object[] objArrCopyOf = Arrays.copyOf(objArr, objArr.length);
+        String str2 = String.format(locale, str, Arrays.copyOf(objArrCopyOf, objArrCopyOf.length));
+        Intrinsics.checkNotNullExpressionValue(str2, "format(locale, format, *args)");
+        return str2;
     }
 
     @NotNull
@@ -414,19 +408,19 @@ public final class Util {
             return charset;
         }
         if (iSelect == 0) {
-            Charset UTF_8 = StandardCharsets.UTF_8;
-            Intrinsics.checkNotNullExpressionValue(UTF_8, "UTF_8");
-            return UTF_8;
+            Charset charset2 = StandardCharsets.UTF_8;
+            Intrinsics.checkNotNullExpressionValue(charset2, "UTF_8");
+            return charset2;
         }
         if (iSelect == 1) {
-            Charset UTF_16BE = StandardCharsets.UTF_16BE;
-            Intrinsics.checkNotNullExpressionValue(UTF_16BE, "UTF_16BE");
-            return UTF_16BE;
+            Charset charset3 = StandardCharsets.UTF_16BE;
+            Intrinsics.checkNotNullExpressionValue(charset3, "UTF_16BE");
+            return charset3;
         }
         if (iSelect == 2) {
-            Charset UTF_16LE = StandardCharsets.UTF_16LE;
-            Intrinsics.checkNotNullExpressionValue(UTF_16LE, "UTF_16LE");
-            return UTF_16LE;
+            Charset charset4 = StandardCharsets.UTF_16LE;
+            Intrinsics.checkNotNullExpressionValue(charset4, "UTF_16LE");
+            return charset4;
         }
         if (iSelect == 3) {
             return Charsets.INSTANCE.UTF32_BE();
@@ -437,22 +431,22 @@ public final class Util {
         throw new AssertionError();
     }
 
-    public static final int checkDuration(@NotNull String name, long j, @Nullable TimeUnit timeUnit) {
-        Intrinsics.checkNotNullParameter(name, "name");
+    public static final int checkDuration(@NotNull String str, long j, @Nullable TimeUnit timeUnit) {
+        Intrinsics.checkNotNullParameter(str, "name");
         if (j < 0) {
-            throw new IllegalStateException((name + " < 0").toString());
+            throw new IllegalStateException((str + " < 0").toString());
         }
         if (timeUnit == null) {
             throw new IllegalStateException("unit == null");
         }
         long millis = timeUnit.toMillis(j);
         if (millis > 2147483647L) {
-            throw new IllegalArgumentException((name + " too large.").toString());
+            throw new IllegalArgumentException((str + " too large.").toString());
         }
         if (millis != 0 || j <= 0) {
             return (int) millis;
         }
-        throw new IllegalArgumentException((name + " too small.").toString());
+        throw new IllegalArgumentException((str + " too small.").toString());
     }
 
     @NotNull
@@ -470,18 +464,18 @@ public final class Util {
         Intrinsics.checkNotNullParameter(headers, "<this>");
         IntRange intRangeUntil = RangesKt.until(0, headers.size());
         ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(intRangeUntil, 10));
-        Iterator<Integer> it = intRangeUntil.iterator();
+        IntIterator it = intRangeUntil.iterator();
         while (it.hasNext()) {
-            int iNextInt = ((IntIterator) it).nextInt();
+            int iNextInt = it.nextInt();
             arrayList.add(new Header(headers.name(iNextInt), headers.value(iNextInt)));
         }
         return arrayList;
     }
 
-    public static final boolean canReuseConnectionFor(@NotNull HttpUrl httpUrl, @NotNull HttpUrl other) {
+    public static final boolean canReuseConnectionFor(@NotNull HttpUrl httpUrl, @NotNull HttpUrl httpUrl2) {
         Intrinsics.checkNotNullParameter(httpUrl, "<this>");
-        Intrinsics.checkNotNullParameter(other, "other");
-        return Intrinsics.areEqual(httpUrl.host(), other.host()) && httpUrl.port() == other.port() && Intrinsics.areEqual(httpUrl.scheme(), other.scheme());
+        Intrinsics.checkNotNullParameter(httpUrl2, "other");
+        return Intrinsics.areEqual(httpUrl.host(), httpUrl2.host()) && httpUrl.port() == httpUrl2.port() && Intrinsics.areEqual(httpUrl.scheme(), httpUrl2.scheme());
     }
 
     @NotNull
@@ -511,31 +505,31 @@ public final class Util {
         Intrinsics.checkNotNullParameter(source, "<this>");
         Intrinsics.checkNotNullParameter(timeUnit, "timeUnit");
         long jNanoTime = System.nanoTime();
-        long jDeadlineNanoTime = source.getThis$0().getHasDeadline() ? source.getThis$0().deadlineNanoTime() - jNanoTime : Long.MAX_VALUE;
-        source.getThis$0().deadlineNanoTime(Math.min(jDeadlineNanoTime, timeUnit.toNanos(i)) + jNanoTime);
+        long jDeadlineNanoTime = source.getTimeout().getHasDeadline() ? source.getTimeout().deadlineNanoTime() - jNanoTime : Long.MAX_VALUE;
+        source.getTimeout().deadlineNanoTime(Math.min(jDeadlineNanoTime, timeUnit.toNanos(i)) + jNanoTime);
         try {
             Buffer buffer = new Buffer();
             while (source.read(buffer, 8192L) != -1) {
                 buffer.clear();
             }
             if (jDeadlineNanoTime == Long.MAX_VALUE) {
-                source.getThis$0().clearDeadline();
+                source.getTimeout().clearDeadline();
             } else {
-                source.getThis$0().deadlineNanoTime(jNanoTime + jDeadlineNanoTime);
+                source.getTimeout().deadlineNanoTime(jNanoTime + jDeadlineNanoTime);
             }
             return true;
         } catch (InterruptedIOException unused) {
             if (jDeadlineNanoTime == Long.MAX_VALUE) {
-                source.getThis$0().clearDeadline();
+                source.getTimeout().clearDeadline();
             } else {
-                source.getThis$0().deadlineNanoTime(jNanoTime + jDeadlineNanoTime);
+                source.getTimeout().deadlineNanoTime(jNanoTime + jDeadlineNanoTime);
             }
             return false;
         } catch (Throwable th) {
             if (jDeadlineNanoTime == Long.MAX_VALUE) {
-                source.getThis$0().clearDeadline();
+                source.getTimeout().clearDeadline();
             } else {
-                source.getThis$0().deadlineNanoTime(jNanoTime + jDeadlineNanoTime);
+                source.getTimeout().deadlineNanoTime(jNanoTime + jDeadlineNanoTime);
             }
             throw th;
         }
@@ -563,14 +557,14 @@ public final class Util {
         return hostName;
     }
 
-    public static final boolean isHealthy(@NotNull Socket socket, @NotNull BufferedSource source) {
+    public static final boolean isHealthy(@NotNull Socket socket, @NotNull BufferedSource bufferedSource) {
         Intrinsics.checkNotNullParameter(socket, "<this>");
-        Intrinsics.checkNotNullParameter(source, "source");
+        Intrinsics.checkNotNullParameter(bufferedSource, "source");
         try {
             int soTimeout = socket.getSoTimeout();
             try {
                 socket.setSoTimeout(1);
-                return !source.exhausted();
+                return !bufferedSource.exhausted();
             } finally {
                 socket.setSoTimeout(soTimeout);
             }
@@ -581,25 +575,25 @@ public final class Util {
         }
     }
 
-    public static final void ignoreIoExceptions(@NotNull Function0<Unit> block) {
-        Intrinsics.checkNotNullParameter(block, "block");
+    public static final void ignoreIoExceptions(@NotNull Function0<Unit> function0) {
+        Intrinsics.checkNotNullParameter(function0, "block");
         try {
-            block.invoke();
+            function0.invoke();
         } catch (IOException unused) {
         }
     }
 
-    public static final void threadName(@NotNull String name, @NotNull Function0<Unit> block) {
-        Intrinsics.checkNotNullParameter(name, "name");
-        Intrinsics.checkNotNullParameter(block, "block");
+    public static final void threadName(@NotNull String str, @NotNull Function0<Unit> function0) {
+        Intrinsics.checkNotNullParameter(str, "name");
+        Intrinsics.checkNotNullParameter(function0, "block");
         Thread threadCurrentThread = Thread.currentThread();
-        String name2 = threadCurrentThread.getName();
-        threadCurrentThread.setName(name);
+        String name = threadCurrentThread.getName();
+        threadCurrentThread.setName(str);
         try {
-            block.invoke();
+            function0.invoke();
         } finally {
             InlineMarker.finallyStart(1);
-            threadCurrentThread.setName(name2);
+            threadCurrentThread.setName(name);
             InlineMarker.finallyEnd(1);
         }
     }
@@ -672,16 +666,16 @@ public final class Util {
     @NotNull
     public static final <T> List<T> toImmutableList(@NotNull List<? extends T> list) {
         Intrinsics.checkNotNullParameter(list, "<this>");
-        List<T> listUnmodifiableList = Collections.unmodifiableList(CollectionsKt.toMutableList((Collection) list));
+        List<T> listUnmodifiableList = Collections.unmodifiableList(CollectionsKt.toMutableList(list));
         Intrinsics.checkNotNullExpressionValue(listUnmodifiableList, "unmodifiableList(toMutableList())");
         return listUnmodifiableList;
     }
 
     @SafeVarargs
     @NotNull
-    public static final <T> List<T> immutableListOf(@NotNull T... elements) {
-        Intrinsics.checkNotNullParameter(elements, "elements");
-        Object[] objArr = (Object[]) elements.clone();
+    public static final <T> List<T> immutableListOf(@NotNull T... tArr) {
+        Intrinsics.checkNotNullParameter(tArr, "elements");
+        Object[] objArr = (Object[]) tArr.clone();
         List<T> listUnmodifiableList = Collections.unmodifiableList(CollectionsKt.listOf(Arrays.copyOf(objArr, objArr.length)));
         Intrinsics.checkNotNullExpressionValue(listUnmodifiableList, "unmodifiableList(listOf(*elements.clone()))");
         return listUnmodifiableList;
@@ -739,21 +733,21 @@ public final class Util {
         try {
             try {
                 fileSystem.delete(file);
-                CloseableKt.closeFinally(sink, null);
+                CloseableKt.closeFinally(sink, (Throwable) null);
                 return true;
-            } catch (Throwable th) {
-                try {
-                    throw th;
-                } catch (Throwable th2) {
-                    CloseableKt.closeFinally(sink, th);
-                    throw th2;
-                }
+            } catch (IOException unused) {
+                Unit unit = Unit.INSTANCE;
+                CloseableKt.closeFinally(sink, (Throwable) null);
+                fileSystem.delete(file);
+                return false;
             }
-        } catch (IOException unused) {
-            Unit unit = Unit.INSTANCE;
-            CloseableKt.closeFinally(sink, null);
-            fileSystem.delete(file);
-            return false;
+        } catch (Throwable th) {
+            try {
+                throw th;
+            } catch (Throwable th2) {
+                CloseableKt.closeFinally(sink, th);
+                throw th2;
+            }
         }
     }
 
@@ -787,21 +781,21 @@ public final class Util {
     }
 
     @Nullable
-    public static final <T> T readFieldOrNull(@NotNull Object instance, @NotNull Class<T> fieldType, @NotNull String fieldName) throws IllegalAccessException {
+    public static final <T> T readFieldOrNull(@NotNull Object obj, @NotNull Class<T> cls, @NotNull String str) throws IllegalAccessException {
         Object fieldOrNull;
-        Intrinsics.checkNotNullParameter(instance, "instance");
-        Intrinsics.checkNotNullParameter(fieldType, "fieldType");
-        Intrinsics.checkNotNullParameter(fieldName, "fieldName");
-        Class<?> superclass = instance.getClass();
+        Intrinsics.checkNotNullParameter(obj, "instance");
+        Intrinsics.checkNotNullParameter(cls, "fieldType");
+        Intrinsics.checkNotNullParameter(str, "fieldName");
+        Class<?> superclass = obj.getClass();
         while (true) {
             T tCast = null;
             if (!Intrinsics.areEqual(superclass, Object.class)) {
                 try {
-                    Field declaredField = superclass.getDeclaredField(fieldName);
+                    Field declaredField = superclass.getDeclaredField(str);
                     declaredField.setAccessible(true);
-                    Object obj = declaredField.get(instance);
-                    if (fieldType.isInstance(obj)) {
-                        tCast = fieldType.cast(obj);
+                    Object obj2 = declaredField.get(obj);
+                    if (cls.isInstance(obj2)) {
+                        tCast = cls.cast(obj2);
                     }
                     return tCast;
                 } catch (NoSuchFieldException unused) {
@@ -809,10 +803,10 @@ public final class Util {
                     Intrinsics.checkNotNullExpressionValue(superclass, "c.superclass");
                 }
             } else {
-                if (Intrinsics.areEqual(fieldName, "delegate") || (fieldOrNull = readFieldOrNull(instance, Object.class, "delegate")) == null) {
+                if (Intrinsics.areEqual(str, "delegate") || (fieldOrNull = readFieldOrNull(obj, Object.class, "delegate")) == null) {
                     return null;
                 }
-                return (T) readFieldOrNull(fieldOrNull, fieldType, fieldName);
+                return (T) readFieldOrNull(fieldOrNull, cls, str);
             }
         }
     }
@@ -841,10 +835,10 @@ public final class Util {
     }
 
     @NotNull
-    public static final Throwable withSuppressed(@NotNull Exception exc, @NotNull List<? extends Exception> suppressed) {
+    public static final Throwable withSuppressed(@NotNull Exception exc, @NotNull List<? extends Exception> list) {
         Intrinsics.checkNotNullParameter(exc, "<this>");
-        Intrinsics.checkNotNullParameter(suppressed, "suppressed");
-        Iterator<? extends Exception> it = suppressed.iterator();
+        Intrinsics.checkNotNullParameter(list, "suppressed");
+        Iterator<? extends Exception> it = list.iterator();
         while (it.hasNext()) {
             ExceptionsKt.addSuppressed(exc, it.next());
         }
@@ -852,12 +846,12 @@ public final class Util {
     }
 
     @NotNull
-    public static final <T> List<T> filterList(@NotNull Iterable<? extends T> iterable, @NotNull Function1<? super T, Boolean> predicate) {
+    public static final <T> List<T> filterList(@NotNull Iterable<? extends T> iterable, @NotNull Function1<? super T, Boolean> function1) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         List<T> listEmptyList = CollectionsKt.emptyList();
         for (T t : iterable) {
-            if (predicate.invoke(t).booleanValue()) {
+            if (((Boolean) function1.invoke(t)).booleanValue()) {
                 if (listEmptyList.isEmpty()) {
                     listEmptyList = new ArrayList<>();
                 }
@@ -868,13 +862,13 @@ public final class Util {
         return listEmptyList;
     }
 
-    public static final int indexOf(@NotNull String[] strArr, @NotNull String value, @NotNull Comparator<String> comparator) {
+    public static final int indexOf(@NotNull String[] strArr, @NotNull String str, @NotNull Comparator<String> comparator) {
         Intrinsics.checkNotNullParameter(strArr, "<this>");
-        Intrinsics.checkNotNullParameter(value, "value");
+        Intrinsics.checkNotNullParameter(str, "value");
         Intrinsics.checkNotNullParameter(comparator, "comparator");
         int length = strArr.length;
         for (int i = 0; i < length; i++) {
-            if (comparator.compare(strArr[i], value) == 0) {
+            if (comparator.compare(strArr[i], str) == 0) {
                 return i;
             }
         }

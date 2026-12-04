@@ -9,31 +9,29 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Region;
 import android.view.View;
-import android.view.ViewParent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import com.facebook.common.logging.FLog;
 import com.facebook.react.bridge.Dynamic;
 import com.facebook.react.bridge.ReactContext;
 import com.facebook.react.bridge.ReadableArray;
 import com.facebook.react.bridge.ReadableType;
-import com.facebook.react.common.ReactConstants;
 import com.facebook.react.uimanager.DisplayMetricsHolder;
 import com.facebook.react.uimanager.OnLayoutEvent;
 import com.facebook.react.uimanager.PointerEvents;
+import com.facebook.react.uimanager.ReactCompoundView;
 import com.facebook.react.uimanager.UIManagerHelper;
 import com.facebook.react.uimanager.events.EventDispatcher;
 import com.facebook.react.views.view.ReactViewGroup;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.ArrayList;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @SuppressLint({"ViewConstructor"})
 public abstract class VirtualView extends ReactViewGroup {
     private static final int CLIP_RULE_EVENODD = 0;
     static final int CLIP_RULE_NONZERO = 1;
     private static final double M_SQRT1_2l = 0.7071067811865476d;
-    private static final float[] sRawMatrix = {1.0f, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, 1.0f, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, 1.0f};
+    private static final float[] sRawMatrix = {1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f};
     private double canvasDiagonal;
     private float canvasHeight;
     private float canvasWidth;
@@ -113,16 +111,15 @@ public abstract class VirtualView extends ReactViewGroup {
         this.mScale = DisplayMetricsHolder.getScreenDisplayMetrics().density;
     }
 
-    @Override // com.facebook.react.views.view.ReactViewGroup
     public void setPointerEvents(PointerEvents pointerEvents) {
         this.mPointerEvents = pointerEvents;
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        super/*android.view.View*/.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         if (this.mClientRect != null) {
-            SvgView svgView = getSvgView();
+            ReactCompoundView svgView = getSvgView();
             int[] iArr = new int[2];
             getSvgView().getLocationOnScreen(iArr);
             Rect rect = new Rect();
@@ -142,14 +139,14 @@ public abstract class VirtualView extends ReactViewGroup {
         }
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void invalidate() {
         if ((this instanceof RenderableView) && this.mPath == null) {
             return;
         }
         clearCache();
         clearParentCache();
-        super.invalidate();
+        super/*android.view.View*/.invalidate();
     }
 
     void clearCache() {
@@ -163,53 +160,60 @@ public abstract class VirtualView extends ReactViewGroup {
         this.mPath = null;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     void clearChildCache() {
         clearCache();
         for (int i = 0; i < getChildCount(); i++) {
-            View childAt = getChildAt(i);
+            Object childAt = getChildAt(i);
             if (childAt instanceof VirtualView) {
                 ((VirtualView) childAt).clearChildCache();
             }
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r1v1, types: [android.view.View] */
+    /* JADX WARN: Type inference failed for: r1v4 */
+    /* JADX WARN: Type inference failed for: r1v5 */
     private void clearParentCache() {
+        ?? r1 = this;
         while (true) {
-            ViewParent parent = this.getParent();
+            Object parent = r1.getParent();
             if (!(parent instanceof VirtualView)) {
                 return;
             }
-            this = (VirtualView) parent;
-            if (this.mPath == null) {
+            VirtualView virtualView = (VirtualView) parent;
+            if (virtualView.mPath == null) {
                 return;
-            } else {
-                this.clearCache();
             }
+            virtualView.clearCache();
+            r1 = virtualView;
         }
     }
 
     @Nullable
     GroupView getTextRoot() {
         if (this.mTextRoot == null) {
-            VirtualView virtualView = this;
-            while (virtualView != null) {
-                if (virtualView instanceof GroupView) {
-                    GroupView groupView = (GroupView) virtualView;
+            ReactViewGroup reactViewGroup = this;
+            while (reactViewGroup != null) {
+                if (reactViewGroup instanceof GroupView) {
+                    GroupView groupView = (GroupView) reactViewGroup;
                     if (groupView.getGlyphContext() != null) {
                         this.mTextRoot = groupView;
                         break;
                     }
                 }
-                ViewParent parent = virtualView.getParent();
-                virtualView = !(parent instanceof VirtualView) ? null : (VirtualView) parent;
+                ReactViewGroup parent = reactViewGroup.getParent();
+                reactViewGroup = !(parent instanceof VirtualView) ? null : (VirtualView) parent;
             }
         }
         return this.mTextRoot;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Nullable
     GroupView getParentTextRoot() {
-        ViewParent parent = getParent();
+        Object parent = getParent();
         if (parent instanceof VirtualView) {
             return ((VirtualView) parent).getTextRoot();
         }
@@ -300,6 +304,7 @@ public abstract class VirtualView extends ReactViewGroup {
         setMatrix((dynamic.isNull() || !dynamic.getType().equals(ReadableType.Array)) ? null : dynamic.asArray());
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setMatrix(@Nullable ReadableArray readableArray) {
         if (readableArray != null) {
             float[] fArr = sRawMatrix;
@@ -312,14 +317,14 @@ public abstract class VirtualView extends ReactViewGroup {
                 this.mMatrix.setValues(fArr);
                 this.mInvertible = this.mMatrix.invert(this.mInvMatrix);
             } else if (matrixData != -1) {
-                FLog.m1331w(ReactConstants.TAG, "RNSVG: Transform matrices must be of size 6");
+                FLog.w("ReactNative", "RNSVG: Transform matrices must be of size 6");
             }
         } else {
             this.mMatrix.reset();
             this.mInvMatrix.reset();
             this.mInvertible = true;
         }
-        super.invalidate();
+        super/*android.view.View*/.invalidate();
         clearParentCache();
     }
 
@@ -349,11 +354,11 @@ public abstract class VirtualView extends ReactViewGroup {
                 if (i == 0) {
                     path.setFillType(Path.FillType.EVEN_ODD);
                 } else if (i != 1) {
-                    FLog.m1331w(ReactConstants.TAG, "RNSVG: clipRule: " + this.mClipRule + " unrecognized");
+                    FLog.w("ReactNative", "RNSVG: clipRule: " + this.mClipRule + " unrecognized");
                 }
                 this.mCachedClipPath = path;
             } else {
-                FLog.m1331w(ReactConstants.TAG, "RNSVG: Undefined clipPath: " + this.mClipPath);
+                FLog.w("ReactNative", "RNSVG: Undefined clipPath: " + this.mClipPath);
             }
         }
         return getClipPath();
@@ -370,13 +375,14 @@ public abstract class VirtualView extends ReactViewGroup {
         return this.mResponsible;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Nullable
     public SvgView getSvgView() {
         SvgView svgView = this.svgView;
         if (svgView != null) {
             return svgView;
         }
-        ViewParent parent = getParent();
+        Object parent = getParent();
         if (parent == null) {
             return null;
         }
@@ -385,7 +391,7 @@ public abstract class VirtualView extends ReactViewGroup {
         } else if (parent instanceof VirtualView) {
             this.svgView = ((VirtualView) parent).getSvgView();
         } else {
-            FLog.m1291e(ReactConstants.TAG, "RNSVG: " + getClass().getName() + " should be descendant of a SvgView.");
+            FLog.e("ReactNative", "RNSVG: " + getClass().getName() + " should be descendant of a SvgView.");
         }
         return this.svgView;
     }
@@ -426,8 +432,8 @@ public abstract class VirtualView extends ReactViewGroup {
         return relativeOn(sVGLength, (float) getCanvasDiagonal());
     }
 
-    /* JADX INFO: renamed from: com.horcrux.svg.VirtualView$1 */
-    static /* synthetic */ class C44081 {
+    /* JADX INFO: renamed from: com.horcrux.svg.VirtualView$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$horcrux$svg$SVGLength$UnitType;
 
         static {
@@ -466,7 +472,7 @@ public abstract class VirtualView extends ReactViewGroup {
 
     private double fromRelativeFast(SVGLength sVGLength) {
         double fontSizeFromContext;
-        switch (C44081.$SwitchMap$com$horcrux$svg$SVGLength$UnitType[sVGLength.unit.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$com$horcrux$svg$SVGLength$UnitType[sVGLength.unit.ordinal()]) {
             case 1:
                 fontSizeFromContext = getFontSizeFromContext();
                 break;
@@ -539,7 +545,7 @@ public abstract class VirtualView extends ReactViewGroup {
         }
     }
 
-    @Override // com.facebook.react.views.view.ReactViewGroup, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onMeasure(int i, int i2) {
         int defaultSize;
         int defaultSize2;
@@ -558,7 +564,7 @@ public abstract class VirtualView extends ReactViewGroup {
         setMeasuredDimension(defaultSize, defaultSize2);
     }
 
-    @Override // com.facebook.react.views.view.ReactViewGroup, android.view.ViewGroup, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         RectF rectF = this.mClientRect;
         if (rectF == null) {
@@ -577,8 +583,9 @@ public abstract class VirtualView extends ReactViewGroup {
         setMeasuredDimension((int) Math.ceil(this.mClientRect.width()), (int) Math.ceil(this.mClientRect.height()));
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     void setClientRect(RectF rectF) {
-        SvgView svgView;
+        ReactCompoundView svgView;
         RectF rectF2 = this.mClientRect;
         if (rectF2 == null || !rectF2.equals(rectF)) {
             this.mClientRect = rectF;

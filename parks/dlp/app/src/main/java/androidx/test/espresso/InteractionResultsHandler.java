@@ -1,13 +1,10 @@
 package androidx.test.espresso;
 
-import androidx.media3.common.C0740C;
 import androidx.test.espresso.core.internal.deps.guava.base.MoreObjects;
 import androidx.test.espresso.core.internal.deps.guava.base.Preconditions;
 import androidx.test.espresso.core.internal.deps.guava.util.concurrent.ListenableFuture;
 import androidx.test.espresso.core.internal.deps.guava.util.concurrent.MoreExecutors;
 import androidx.test.espresso.remote.NoRemoteEspressoInstanceException;
-import com.disney.p026id.android.tracker.OneIDTrackerEvent;
-import com.google.firebase.messaging.Constants;
 import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
@@ -15,7 +12,7 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.Future;
 import java.util.concurrent.LinkedBlockingQueue;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 abstract class InteractionResultsHandler {
 
     private static class ExecutionResult<T> {
@@ -58,7 +55,7 @@ abstract class InteractionResultsHandler {
         }
 
         public String toString() {
-            return MoreObjects.toStringHelper(this).omitNullValues().add(Constants.FirelogAnalytics.PARAM_PRIORITY, this.priority).add(OneIDTrackerEvent.EVENT_PARAM_SUCCESS, this.success).add("result", this.result).add("failure", this.failure).toString();
+            return MoreObjects.toStringHelper(this).omitNullValues().add("priority", this.priority).add("success", this.success).add("result", this.result).add("failure", this.failure).toString();
         }
 
         public static ExecutionResult error(Throwable th, boolean z) {
@@ -160,7 +157,7 @@ abstract class InteractionResultsHandler {
             return Integer.MIN_VALUE;
         }
         if (!(th instanceof ExecutionException)) {
-            return C0740C.RATE_UNSET_INT;
+            return -2147483647;
         }
         if (th.getCause() instanceof NoRemoteEspressoInstanceException) {
             return 0;

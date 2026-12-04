@@ -6,7 +6,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 abstract class ClearKeyUtil {
     public static byte[] adjustRequestData(byte[] bArr) {
         return Util.SDK_INT >= 27 ? bArr : Util.getUtf8Bytes(base64ToBase64Url(Util.fromUtf8Bytes(bArr)));
@@ -36,7 +36,7 @@ abstract class ClearKeyUtil {
             sb.append("]}");
             return Util.getUtf8Bytes(sb.toString());
         } catch (JSONException e) {
-            Log.m227e("ClearKeyUtil", "Failed to adjust response data: " + Util.fromUtf8Bytes(bArr), e);
+            Log.e("ClearKeyUtil", "Failed to adjust response data: " + Util.fromUtf8Bytes(bArr), e);
             return bArr;
         }
     }

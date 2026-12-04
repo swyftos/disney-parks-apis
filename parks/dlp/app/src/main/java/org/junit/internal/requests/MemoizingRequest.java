@@ -5,7 +5,7 @@ import java.util.concurrent.locks.ReentrantLock;
 import org.junit.runner.Request;
 import org.junit.runner.Runner;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 abstract class MemoizingRequest extends Request {
     private volatile Runner runner;
     private final Lock runnerLock = new ReentrantLock();

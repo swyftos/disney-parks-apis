@@ -21,8 +21,8 @@ import android.view.WindowManager;
 import android.widget.FrameLayout;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
-import androidx.camera.video.AudioStats;
-import androidx.constraintlayout.core.motion.utils.TypedValues;
+import androidx.core.view.SoftwareKeyboardControllerCompat$Impl30$;
+import androidx.core.view.WindowInsetsCompat$Impl30$;
 import com.facebook.common.logging.FLog;
 import com.facebook.infer.annotation.Assertions;
 import com.facebook.infer.annotation.ThreadConfined;
@@ -39,6 +39,7 @@ import com.facebook.react.bridge.WritableMap;
 import com.facebook.react.bridge.WritableNativeMap;
 import com.facebook.react.common.annotations.VisibleForTesting;
 import com.facebook.react.config.ReactFeatureFlags;
+import com.facebook.react.devsupport.StackTraceHelper;
 import com.facebook.react.internal.featureflags.ReactNativeFeatureFlags;
 import com.facebook.react.modules.appregistry.AppRegistry;
 import com.facebook.react.modules.deviceinfo.DeviceInfoModule;
@@ -60,7 +61,7 @@ import com.facebook.systrace.Systrace;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class ReactRootView extends FrameLayout implements RootView, ReactRoot {
     private static final String TAG = "ReactRootView";
     private final ReactAndroidHWInputDeviceHelper mAndroidHWInputDeviceHelper;
@@ -236,17 +237,17 @@ public class ReactRootView extends FrameLayout implements RootView, ReactRoot {
 
     private boolean isDispatcherReady() {
         if (!hasActiveReactContext() || !isViewAttachedToReactInstance()) {
-            FLog.m1331w(TAG, "Unable to dispatch touch to JS as the catalyst instance has not been attached");
+            FLog.w(TAG, "Unable to dispatch touch to JS as the catalyst instance has not been attached");
             return false;
         }
         if (this.mJSTouchDispatcher == null) {
-            FLog.m1331w(TAG, "Unable to dispatch touch to JS before the dispatcher is available");
+            FLog.w(TAG, "Unable to dispatch touch to JS before the dispatcher is available");
             return false;
         }
         if (!ReactFeatureFlags.dispatchPointerEvents || this.mJSPointerDispatcher != null) {
             return true;
         }
-        FLog.m1331w(TAG, "Unable to dispatch pointer events to JS before the dispatcher is available");
+        FLog.w(TAG, "Unable to dispatch pointer events to JS before the dispatcher is available");
         return false;
     }
 
@@ -294,7 +295,7 @@ public class ReactRootView extends FrameLayout implements RootView, ReactRoot {
     protected boolean drawChild(Canvas canvas, View view, long j) {
         BlendMode blendMode;
         if (ViewUtil.getUIManagerType(this) == 2 && BlendModeHelper.needsIsolatedLayer(this)) {
-            blendMode = (BlendMode) view.getTag(C3142R.id.mix_blend_mode);
+            blendMode = (BlendMode) view.getTag(R.id.mix_blend_mode);
             if (blendMode != null) {
                 Paint paint = new Paint();
                 paint.setBlendMode(blendMode);
@@ -313,7 +314,7 @@ public class ReactRootView extends FrameLayout implements RootView, ReactRoot {
     @Override // android.view.ViewGroup, android.view.View
     public boolean dispatchKeyEvent(KeyEvent keyEvent) {
         if (!hasActiveReactContext() || !isViewAttachedToReactInstance()) {
-            FLog.m1331w(TAG, "Unable to handle key event as the catalyst instance has not been attached");
+            FLog.w(TAG, "Unable to handle key event as the catalyst instance has not been attached");
             return super.dispatchKeyEvent(keyEvent);
         }
         this.mAndroidHWInputDeviceHelper.handleKeyEvent(keyEvent);
@@ -323,7 +324,7 @@ public class ReactRootView extends FrameLayout implements RootView, ReactRoot {
     @Override // android.view.View
     protected void onFocusChanged(boolean z, int i, Rect rect) {
         if (!hasActiveReactContext() || !isViewAttachedToReactInstance()) {
-            FLog.m1331w(TAG, "Unable to handle focus changed event as the catalyst instance has not been attached");
+            FLog.w(TAG, "Unable to handle focus changed event as the catalyst instance has not been attached");
             super.onFocusChanged(z, i, rect);
         } else {
             this.mAndroidHWInputDeviceHelper.clearFocus();
@@ -334,7 +335,7 @@ public class ReactRootView extends FrameLayout implements RootView, ReactRoot {
     @Override // android.view.ViewGroup, android.view.ViewParent
     public void requestChildFocus(View view, View view2) {
         if (!hasActiveReactContext() || !isViewAttachedToReactInstance()) {
-            FLog.m1331w(TAG, "Unable to handle child focus changed event as the catalyst instance has not been attached");
+            FLog.w(TAG, "Unable to handle child focus changed event as the catalyst instance has not been attached");
             super.requestChildFocus(view, view2);
         } else {
             this.mAndroidHWInputDeviceHelper.onFocusChanged(view2);
@@ -344,12 +345,12 @@ public class ReactRootView extends FrameLayout implements RootView, ReactRoot {
 
     protected void dispatchJSPointerEvent(MotionEvent motionEvent, boolean z) {
         if (!hasActiveReactContext() || !isViewAttachedToReactInstance()) {
-            FLog.m1331w(TAG, "Unable to dispatch touch to JS as the catalyst instance has not been attached");
+            FLog.w(TAG, "Unable to dispatch touch to JS as the catalyst instance has not been attached");
             return;
         }
         if (this.mJSPointerDispatcher == null) {
             if (ReactFeatureFlags.dispatchPointerEvents) {
-                FLog.m1331w(TAG, "Unable to dispatch pointer events to JS before the dispatcher is available");
+                FLog.w(TAG, "Unable to dispatch pointer events to JS before the dispatcher is available");
             }
         } else {
             EventDispatcher eventDispatcher = UIManagerHelper.getEventDispatcher(getCurrentReactContext(), getUIManagerType());
@@ -361,11 +362,11 @@ public class ReactRootView extends FrameLayout implements RootView, ReactRoot {
 
     protected void dispatchJSTouchEvent(MotionEvent motionEvent) {
         if (!hasActiveReactContext() || !isViewAttachedToReactInstance()) {
-            FLog.m1331w(TAG, "Unable to dispatch touch to JS as the catalyst instance has not been attached");
+            FLog.w(TAG, "Unable to dispatch touch to JS as the catalyst instance has not been attached");
             return;
         }
         if (this.mJSTouchDispatcher == null) {
-            FLog.m1331w(TAG, "Unable to dispatch touch to JS before the dispatcher is available");
+            FLog.w(TAG, "Unable to dispatch touch to JS before the dispatcher is available");
             return;
         }
         EventDispatcher eventDispatcher = UIManagerHelper.getEventDispatcher(getCurrentReactContext(), getUIManagerType());
@@ -437,7 +438,7 @@ public class ReactRootView extends FrameLayout implements RootView, ReactRoot {
         startReactApplication(reactInstanceManager, str, null);
     }
 
-    @ThreadConfined(ThreadConfined.f3385UI)
+    @ThreadConfined(ThreadConfined.UI)
     public void startReactApplication(ReactInstanceManager reactInstanceManager, String str, @Nullable Bundle bundle) {
         Systrace.beginSection(0L, "startReactApplication");
         try {
@@ -501,13 +502,13 @@ public class ReactRootView extends FrameLayout implements RootView, ReactRoot {
         ReactMarker.logMarker(ReactMarkerConstants.ROOT_VIEW_UPDATE_LAYOUT_SPECS_START);
         if (!hasActiveReactInstance()) {
             ReactMarker.logMarker(ReactMarkerConstants.ROOT_VIEW_UPDATE_LAYOUT_SPECS_END);
-            FLog.m1331w(TAG, "Unable to update root layout specs for uninitialized ReactInstanceManager");
+            FLog.w(TAG, "Unable to update root layout specs for uninitialized ReactInstanceManager");
             return;
         }
         boolean zIsFabric = isFabric();
         if (zIsFabric && !isRootViewTagSet()) {
             ReactMarker.logMarker(ReactMarkerConstants.ROOT_VIEW_UPDATE_LAYOUT_SPECS_END);
-            FLog.m1291e(TAG, "Unable to update root layout specs for ReactRootView: no rootViewTag set yet");
+            FLog.e(TAG, "Unable to update root layout specs for ReactRootView: no rootViewTag set yet");
             return;
         }
         ReactContext currentReactContext = getCurrentReactContext();
@@ -529,7 +530,7 @@ public class ReactRootView extends FrameLayout implements RootView, ReactRoot {
         ReactMarker.logMarker(ReactMarkerConstants.ROOT_VIEW_UPDATE_LAYOUT_SPECS_END);
     }
 
-    @ThreadConfined(ThreadConfined.f3385UI)
+    @ThreadConfined(ThreadConfined.UI)
     public void unmountReactApplication() {
         UiThreadUtil.assertOnUiThread();
         ReactInstanceManager reactInstanceManager = this.mReactInstanceManager;
@@ -575,7 +576,7 @@ public class ReactRootView extends FrameLayout implements RootView, ReactRoot {
         return this.mAppProperties;
     }
 
-    @ThreadConfined(ThreadConfined.f3385UI)
+    @ThreadConfined(ThreadConfined.UI)
     public void setAppProperties(@Nullable Bundle bundle) {
         UiThreadUtil.assertOnUiThread();
         this.mAppProperties = bundle;
@@ -755,16 +756,16 @@ public class ReactRootView extends FrameLayout implements RootView, ReactRoot {
         /* JADX INFO: Access modifiers changed from: private */
         @RequiresApi(api = 30)
         public void checkForKeyboardEvents() {
-            boolean zIsVisible;
+            boolean zM;
             int i;
             ReactRootView.this.getRootView().getWindowVisibleDisplayFrame(this.mVisibleViewArea);
             WindowInsets rootWindowInsets = ReactRootView.this.getRootView().getRootWindowInsets();
-            if (rootWindowInsets == null || (zIsVisible = rootWindowInsets.isVisible(WindowInsets.Type.ime())) == this.mKeyboardIsVisible) {
+            if (rootWindowInsets == null || (zM = WindowInsetsCompat$Impl30$.ExternalSyntheticApiModelOutline3.m(rootWindowInsets, SoftwareKeyboardControllerCompat$Impl30$.ExternalSyntheticApiModelOutline1.m())) == this.mKeyboardIsVisible) {
                 return;
             }
-            this.mKeyboardIsVisible = zIsVisible;
-            if (zIsVisible) {
-                int i2 = rootWindowInsets.getInsets(WindowInsets.Type.ime()).bottom - rootWindowInsets.getInsets(WindowInsets.Type.systemBars()).bottom;
+            this.mKeyboardIsVisible = zM;
+            if (zM) {
+                int i2 = WindowInsetsCompat$Impl30$.ExternalSyntheticApiModelOutline1.m(rootWindowInsets, SoftwareKeyboardControllerCompat$Impl30$.ExternalSyntheticApiModelOutline1.m()).bottom - WindowInsetsCompat$Impl30$.ExternalSyntheticApiModelOutline1.m(rootWindowInsets, WindowInsets.Type.systemBars()).bottom;
                 ViewGroup.LayoutParams layoutParams = ReactRootView.this.getRootView().getLayoutParams();
                 Assertions.assertCondition(layoutParams instanceof WindowManager.LayoutParams);
                 if (((WindowManager.LayoutParams) layoutParams).softInputMode == 48) {
@@ -775,7 +776,7 @@ public class ReactRootView extends FrameLayout implements RootView, ReactRoot {
                 ReactRootView.this.sendEvent("keyboardDidShow", createKeyboardEventPayload(PixelUtil.toDIPFromPixel(i), PixelUtil.toDIPFromPixel(this.mVisibleViewArea.left), PixelUtil.toDIPFromPixel(this.mVisibleViewArea.width()), PixelUtil.toDIPFromPixel(i2)));
                 return;
             }
-            ReactRootView.this.sendEvent("keyboardDidHide", createKeyboardEventPayload(PixelUtil.toDIPFromPixel(this.mVisibleViewArea.height()), AudioStats.AUDIO_AMPLITUDE_NONE, PixelUtil.toDIPFromPixel(this.mVisibleViewArea.width()), AudioStats.AUDIO_AMPLITUDE_NONE));
+            ReactRootView.this.sendEvent("keyboardDidHide", createKeyboardEventPayload(PixelUtil.toDIPFromPixel(this.mVisibleViewArea.height()), 0.0d, PixelUtil.toDIPFromPixel(this.mVisibleViewArea.width()), 0.0d));
         }
 
         /* JADX INFO: Access modifiers changed from: private */
@@ -799,7 +800,7 @@ public class ReactRootView extends FrameLayout implements RootView, ReactRoot {
                 }
                 this.mKeyboardHeight = 0;
                 this.mKeyboardIsVisible = false;
-                ReactRootView.this.sendEvent("keyboardDidHide", createKeyboardEventPayload(PixelUtil.toDIPFromPixel(rect.height()), AudioStats.AUDIO_AMPLITUDE_NONE, PixelUtil.toDIPFromPixel(this.mVisibleViewArea.width()), AudioStats.AUDIO_AMPLITUDE_NONE));
+                ReactRootView.this.sendEvent("keyboardDidHide", createKeyboardEventPayload(PixelUtil.toDIPFromPixel(rect.height()), 0.0d, PixelUtil.toDIPFromPixel(this.mVisibleViewArea.width()), 0.0d));
             }
         }
 
@@ -838,10 +839,10 @@ public class ReactRootView extends FrameLayout implements RootView, ReactRoot {
                 z = true;
             } else {
                 str = "portrait-primary";
-                d = AudioStats.AUDIO_AMPLITUDE_NONE;
+                d = 0.0d;
             }
             WritableMap writableMapCreateMap = Arguments.createMap();
-            writableMapCreateMap.putString("name", str);
+            writableMapCreateMap.putString(StackTraceHelper.NAME_KEY, str);
             writableMapCreateMap.putDouble("rotationDegrees", d);
             writableMapCreateMap.putBoolean("isLandscape", z);
             ReactRootView.this.sendEvent("namedOrientationDidChange", writableMapCreateMap);
@@ -865,7 +866,7 @@ public class ReactRootView extends FrameLayout implements RootView, ReactRoot {
             writableMapCreateMap2.putDouble("screenY", d);
             writableMapCreateMap.putMap("endCoordinates", writableMapCreateMap2);
             writableMapCreateMap.putString("easing", "keyboard");
-            writableMapCreateMap.putDouble(TypedValues.TransitionType.S_DURATION, AudioStats.AUDIO_AMPLITUDE_NONE);
+            writableMapCreateMap.putDouble("duration", 0.0d);
             return writableMapCreateMap;
         }
     }

@@ -8,7 +8,7 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.annotatio
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.jsontype.TypeDeserializer;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @JacksonStdImpl
 public class StringDeserializer extends StdScalarDeserializer<String> {
     public static final StringDeserializer instance = new StringDeserializer();

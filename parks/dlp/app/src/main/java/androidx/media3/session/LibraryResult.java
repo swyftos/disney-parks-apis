@@ -18,11 +18,10 @@ import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
-import java.util.Collection;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class LibraryResult<V> {
     public static final int RESULT_ERROR_BAD_VALUE = -3;
     public static final int RESULT_ERROR_INVALID_STATE = -2;
@@ -84,7 +83,7 @@ public final class LibraryResult<V> {
         while (it.hasNext()) {
             verifyMediaItem(it.next());
         }
-        return new LibraryResult<>(0, SystemClock.elapsedRealtime(), libraryParams, null, ImmutableList.copyOf((Collection) list), 3);
+        return new LibraryResult<>(0, SystemClock.elapsedRealtime(), libraryParams, null, ImmutableList.copyOf(list), 3);
     }
 
     public static <V> LibraryResult<V> ofError(int i) {
@@ -152,7 +151,6 @@ public final class LibraryResult<V> {
                 bundle.putBundle(FIELD_VALUE, ((MediaItem) v).toBundle());
             } else if (i == 3) {
                 BundleCompat.putBinder(bundle, FIELD_VALUE, new BundleListRetriever(BundleCollectionUtil.toBundleList((ImmutableList) this.value, new Function() { // from class: androidx.media3.session.LibraryResult$$ExternalSyntheticLambda0
-                    @Override // com.google.common.base.Function
                     public final Object apply(Object obj) {
                         return ((MediaItem) obj).toBundle();
                     }
@@ -202,7 +200,7 @@ public final class LibraryResult<V> {
         int i2 = bundle.getInt(FIELD_RESULT_CODE, 0);
         long j = bundle.getLong(FIELD_COMPLETION_TIME_MS, SystemClock.elapsedRealtime());
         Bundle bundle3 = bundle.getBundle(FIELD_PARAMS);
-        Object objFromBundle = null;
+        ImmutableList immutableListFromBundle = null;
         MediaLibraryService.LibraryParams libraryParamsFromBundle = bundle3 == null ? null : MediaLibraryService.LibraryParams.fromBundle(bundle3);
         Bundle bundle4 = bundle.getBundle(FIELD_SESSION_ERROR);
         if (bundle4 != null) {
@@ -219,19 +217,19 @@ public final class LibraryResult<V> {
                     Assertions.checkState(num != null || num.intValue() == 2);
                     bundle2 = bundle.getBundle(FIELD_VALUE);
                     if (bundle2 != null) {
-                        objFromBundle = MediaItem.fromBundle(bundle2);
+                        immutableListFromBundle = MediaItem.fromBundle(bundle2);
                     }
                 } else if (i != 3) {
                     Assertions.checkState(num != null || num.intValue() == 3);
                     binder = BundleCompat.getBinder(bundle, FIELD_VALUE);
                     if (binder != null) {
-                        objFromBundle = BundleCollectionUtil.fromBundleList(new LibraryResult$$ExternalSyntheticLambda1(), BundleListRetriever.getList(binder));
+                        immutableListFromBundle = BundleCollectionUtil.fromBundleList(new LibraryResult$$ExternalSyntheticLambda1(), BundleListRetriever.getList(binder));
                     }
                 } else if (i != 4) {
                     throw new IllegalStateException();
                 }
             }
-            return new LibraryResult(i2, j, libraryParamsFromBundle, sessionError, objFromBundle, i);
+            return new LibraryResult(i2, j, libraryParamsFromBundle, sessionError, immutableListFromBundle, i);
         }
         sessionError = sessionError2;
         i = bundle.getInt(FIELD_VALUE_TYPE);
@@ -240,18 +238,18 @@ public final class LibraryResult<V> {
                 Assertions.checkState(num != null || num.intValue() == 2);
                 bundle2 = bundle.getBundle(FIELD_VALUE);
                 if (bundle2 != null) {
-                    objFromBundle = MediaItem.fromBundle(bundle2);
+                    immutableListFromBundle = MediaItem.fromBundle(bundle2);
                 }
             } else if (i != 3) {
                 Assertions.checkState(num != null || num.intValue() == 3);
                 binder = BundleCompat.getBinder(bundle, FIELD_VALUE);
                 if (binder != null) {
-                    objFromBundle = BundleCollectionUtil.fromBundleList(new LibraryResult$$ExternalSyntheticLambda1(), BundleListRetriever.getList(binder));
+                    immutableListFromBundle = BundleCollectionUtil.fromBundleList(new LibraryResult$$ExternalSyntheticLambda1(), BundleListRetriever.getList(binder));
                 }
             } else if (i != 4) {
                 throw new IllegalStateException();
             }
         }
-        return new LibraryResult(i2, j, libraryParamsFromBundle, sessionError, objFromBundle, i);
+        return new LibraryResult(i2, j, libraryParamsFromBundle, sessionError, immutableListFromBundle, i);
     }
 }

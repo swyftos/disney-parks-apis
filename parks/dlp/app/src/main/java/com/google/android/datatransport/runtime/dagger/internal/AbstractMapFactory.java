@@ -1,11 +1,12 @@
 package com.google.android.datatransport.runtime.dagger.internal;
 
+import com.disney.id.android.crypto.BasicCrypto;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import javax.inject.Provider;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 abstract class AbstractMapFactory implements Factory {
     private final Map contributingMap;
 
@@ -26,7 +27,7 @@ abstract class AbstractMapFactory implements Factory {
 
         /* JADX WARN: Multi-variable type inference failed */
         Builder put(Object obj, Provider provider) {
-            this.map.put(Preconditions.checkNotNull(obj, "key"), Preconditions.checkNotNull(provider, "provider"));
+            this.map.put(Preconditions.checkNotNull(obj, BasicCrypto.KEY_STORAGE_KEY), Preconditions.checkNotNull(provider, "provider"));
             return this;
         }
 

@@ -1,9 +1,5 @@
 package kotlin.reflect.jvm.internal.impl.resolve.jvm;
 
-import androidx.constraintlayout.core.motion.utils.TypedValues;
-import androidx.exifinterface.media.ExifInterface;
-import com.microsoft.appcenter.ingestion.models.properties.DoubleTypedProperty;
-import com.microsoft.appcenter.ingestion.models.properties.LongTypedProperty;
 import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -11,18 +7,19 @@ import java.util.Map;
 import java.util.Set;
 import kotlin.reflect.jvm.internal.impl.builtins.PrimitiveType;
 import kotlin.reflect.jvm.internal.impl.name.FqName;
+import org.apache.commons.io.IOUtils;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public enum JvmPrimitiveType {
     BOOLEAN(PrimitiveType.BOOLEAN, "boolean", "Z", "java.lang.Boolean"),
     CHAR(PrimitiveType.CHAR, "char", "C", "java.lang.Character"),
     BYTE(PrimitiveType.BYTE, "byte", "B", "java.lang.Byte"),
-    SHORT(PrimitiveType.SHORT, "short", ExifInterface.LATITUDE_SOUTH, "java.lang.Short"),
+    SHORT(PrimitiveType.SHORT, "short", "S", "java.lang.Short"),
     INT(PrimitiveType.INT, "int", "I", "java.lang.Integer"),
-    FLOAT(PrimitiveType.FLOAT, TypedValues.Custom.S_FLOAT, "F", "java.lang.Float"),
-    LONG(PrimitiveType.LONG, LongTypedProperty.TYPE, "J", "java.lang.Long"),
-    DOUBLE(PrimitiveType.DOUBLE, DoubleTypedProperty.TYPE, "D", "java.lang.Double");
+    FLOAT(PrimitiveType.FLOAT, "float", "F", "java.lang.Float"),
+    LONG(PrimitiveType.LONG, "long", "J", "java.lang.Long"),
+    DOUBLE(PrimitiveType.DOUBLE, "double", "D", "java.lang.Double");
 
     private final String desc;
     private final String name;
@@ -175,7 +172,7 @@ public enum JvmPrimitiveType {
             TYPE_BY_NAME.put(jvmPrimitiveType.getJavaKeywordName(), jvmPrimitiveType);
             TYPE_BY_PRIMITIVE_TYPE.put(jvmPrimitiveType.getPrimitiveType(), jvmPrimitiveType);
             TYPE_BY_DESC.put(jvmPrimitiveType.getDesc(), jvmPrimitiveType);
-            String strReplace = jvmPrimitiveType.wrapperFqName.asString().replace('.', '/');
+            String strReplace = jvmPrimitiveType.wrapperFqName.asString().replace('.', IOUtils.DIR_SEPARATOR_UNIX);
             WRAPPER_CLASS_INTERNAL_NAMES.add(strReplace);
             OWNER_TO_BOXING_METHOD_DESCRIPTOR.put(strReplace, "(" + jvmPrimitiveType.desc + ")L" + strReplace + ";");
         }

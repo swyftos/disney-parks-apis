@@ -47,7 +47,7 @@ import java.util.Queue;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class SurfaceMountingManager {
     private static final boolean SHOW_CHANGED_VIEW_HIERARCHIES;
     public static final String TAG = "SurfaceMountingManager";
@@ -65,13 +65,13 @@ public class SurfaceMountingManager {
     private ConcurrentHashMap<Integer, ViewState> mTagToViewState = new ConcurrentHashMap<>();
     private Queue<MountItem> mOnViewAttachMountItems = new ArrayDeque();
 
-    @ThreadConfined(ThreadConfined.f3385UI)
+    @ThreadConfined(ThreadConfined.UI)
     private final Set<Integer> mErroneouslyReaddedReactTags = new HashSet();
 
-    @ThreadConfined(ThreadConfined.f3385UI)
+    @ThreadConfined(ThreadConfined.UI)
     private final Set<Integer> mViewsWithActiveTouches = new HashSet();
 
-    @ThreadConfined(ThreadConfined.f3385UI)
+    @ThreadConfined(ThreadConfined.UI)
     private final Set<Integer> mViewsToDeleteAfterTouchFinishes = new HashSet();
 
     static {
@@ -113,18 +113,18 @@ public class SurfaceMountingManager {
     /* JADX INFO: Access modifiers changed from: private */
     public static void logViewHierarchy(ViewGroup viewGroup, boolean z) {
         int id = viewGroup.getId();
-        FLog.m1291e(TAG, "  <ViewGroup tag=" + id + " class=" + viewGroup.getClass().toString() + ">");
+        FLog.e(TAG, "  <ViewGroup tag=" + id + " class=" + viewGroup.getClass().toString() + ">");
         for (int i = 0; i < viewGroup.getChildCount(); i++) {
-            FLog.m1291e(TAG, "     <View idx=" + i + " tag=" + viewGroup.getChildAt(i).getId() + " class=" + viewGroup.getChildAt(i).getClass().toString() + ">");
+            FLog.e(TAG, "     <View idx=" + i + " tag=" + viewGroup.getChildAt(i).getId() + " class=" + viewGroup.getChildAt(i).getClass().toString() + ">");
         }
         String str = TAG;
-        FLog.m1291e(str, "  </ViewGroup tag=" + id + ">");
+        FLog.e(str, "  </ViewGroup tag=" + id + ">");
         if (z) {
-            FLog.m1291e(str, "Displaying Ancestors:");
+            FLog.e(str, "Displaying Ancestors:");
             for (ViewParent parent = viewGroup.getParent(); parent != null; parent = parent.getParent()) {
                 ViewGroup viewGroup2 = parent instanceof ViewGroup ? (ViewGroup) parent : null;
                 int id2 = viewGroup2 == null ? -1 : viewGroup2.getId();
-                FLog.m1291e(TAG, "<ViewParent tag=" + id2 + " class=" + parent.getClass().toString() + ">");
+                FLog.e(TAG, "<ViewParent tag=" + id2 + " class=" + parent.getClass().toString() + ">");
             }
         }
     }
@@ -141,7 +141,7 @@ public class SurfaceMountingManager {
         return concurrentHashMap.containsKey(Integer.valueOf(i));
     }
 
-    @ThreadConfined(ThreadConfined.f3385UI)
+    @ThreadConfined(ThreadConfined.UI)
     @UiThread
     public void scheduleMountItemOnViewAttach(MountItem mountItem) {
         this.mOnViewAttachMountItems.add(mountItem);
@@ -176,7 +176,7 @@ public class SurfaceMountingManager {
             ReactSoftExceptionLogger.logSoftException(TAG, new IllegalViewOperationException("Race condition in addRootView detected. Trying to set an id of [" + this.mSurfaceId + "] on the RootView, but that id has already been set. "));
         } else if (view.getId() != -1) {
             String str = TAG;
-            FLog.m1293e(str, "Trying to add RootTag to RootView that already has a tag: existing tag: [%d] new tag: [%d]", Integer.valueOf(view.getId()), Integer.valueOf(this.mSurfaceId));
+            FLog.e(str, "Trying to add RootTag to RootView that already has a tag: existing tag: [%d] new tag: [%d]", Integer.valueOf(view.getId()), Integer.valueOf(this.mSurfaceId));
             ReactSoftExceptionLogger.logSoftException(str, new IllegalViewOperationException("Trying to add a root view with an explicit id already set. React Native uses the id field to track react tags and will overwrite this field. If that is fine, explicitly overwrite the id field to View.NO_ID before calling addRootView."));
         }
         view.setId(this.mSurfaceId);
@@ -187,7 +187,7 @@ public class SurfaceMountingManager {
         this.mRootViewAttached = true;
     }
 
-    @ThreadConfined(ThreadConfined.f3385UI)
+    @ThreadConfined(ThreadConfined.UI)
     @UiThread
     private void executeMountItemsOnViewAttach() {
         this.mMountItemExecutor.executeItems(this.mOnViewAttachMountItems);
@@ -195,7 +195,7 @@ public class SurfaceMountingManager {
 
     @AnyThread
     public void stopSurface() {
-        FLog.m1291e(TAG, "Stopping surface [" + this.mSurfaceId + "]");
+        FLog.e(TAG, "Stopping surface [" + this.mSurfaceId + "]");
         if (isStopped()) {
             return;
         }
@@ -241,7 +241,7 @@ public class SurfaceMountingManager {
         this.mMountItemExecutor = null;
         this.mThemedReactContext = null;
         this.mOnViewAttachMountItems.clear();
-        FLog.m1291e(TAG, "Surface [" + this.mSurfaceId + "] was stopped on SurfaceMountingManager.");
+        FLog.e(TAG, "Surface [" + this.mSurfaceId + "] was stopped on SurfaceMountingManager.");
     }
 
     @UiThread
@@ -254,7 +254,7 @@ public class SurfaceMountingManager {
         View view = viewState.mView;
         if (!(view instanceof ViewGroup)) {
             String str = "Unable to add a view into a view that is not a ViewGroup. ParentTag: " + i + " - Tag: " + i2 + " - Index: " + i3;
-            FLog.m1291e(TAG, str);
+            FLog.e(TAG, str);
             throw new IllegalStateException(str);
         }
         final ViewGroup viewGroup = (ViewGroup) view;
@@ -265,7 +265,7 @@ public class SurfaceMountingManager {
         }
         boolean z = SHOW_CHANGED_VIEW_HIERARCHIES;
         if (z) {
-            FLog.m1291e(TAG, "addViewAt: [" + i2 + "] -> [" + i + "] idx: " + i3 + " BEFORE");
+            FLog.e(TAG, "addViewAt: [" + i2 + "] -> [" + i + "] idx: " + i3 + " BEFORE");
             logViewHierarchy(viewGroup, false);
         }
         ViewParent parent = view2.getParent();
@@ -284,7 +284,7 @@ public class SurfaceMountingManager {
                 UiThreadUtil.runOnUiThread(new Runnable() { // from class: com.facebook.react.fabric.mounting.SurfaceMountingManager.1
                     @Override // java.lang.Runnable
                     public void run() {
-                        FLog.m1291e(SurfaceMountingManager.TAG, "addViewAt: [" + i2 + "] -> [" + i + "] idx: " + i3 + " AFTER");
+                        FLog.e(SurfaceMountingManager.TAG, "addViewAt: [" + i2 + "] -> [" + i + "] idx: " + i3 + " AFTER");
                         SurfaceMountingManager.logViewHierarchy(viewGroup, false);
                     }
                 });
@@ -313,7 +313,7 @@ public class SurfaceMountingManager {
         View view = nullableViewState.mView;
         if (!(view instanceof ViewGroup)) {
             String str = "Unable to remove a view from a view that is not a ViewGroup. ParentTag: " + i2 + " - Tag: " + i + " - Index: " + i3;
-            FLog.m1291e(TAG, str);
+            FLog.e(TAG, str);
             throw new IllegalStateException(str);
         }
         final ViewGroup viewGroup = (ViewGroup) view;
@@ -322,7 +322,7 @@ public class SurfaceMountingManager {
         }
         int i5 = 0;
         if (SHOW_CHANGED_VIEW_HIERARCHIES) {
-            FLog.m1291e(TAG, "removeViewAt: [" + i + "] -> [" + i2 + "] idx: " + i3 + " BEFORE");
+            FLog.e(TAG, "removeViewAt: [" + i + "] -> [" + i2 + "] idx: " + i3 + " BEFORE");
             logViewHierarchy(viewGroup, false);
         }
         IViewGroupManager<ViewGroup> viewGroupManager = getViewGroupManager(nullableViewState);
@@ -341,7 +341,7 @@ public class SurfaceMountingManager {
                 }
             }
             if (i5 == -1) {
-                FLog.m1291e(TAG, "removeViewAt: [" + i + "] -> [" + i2 + "] @" + i3 + ": view already removed from parent! Children in parent: " + childCount);
+                FLog.e(TAG, "removeViewAt: [" + i + "] -> [" + i2 + "] @" + i3 + ": view already removed from parent! Children in parent: " + childCount);
                 return;
             }
             logViewHierarchy(viewGroup, true);
@@ -356,7 +356,7 @@ public class SurfaceMountingManager {
                 UiThreadUtil.runOnUiThread(new Runnable() { // from class: com.facebook.react.fabric.mounting.SurfaceMountingManager.2
                     @Override // java.lang.Runnable
                     public void run() {
-                        FLog.m1291e(SurfaceMountingManager.TAG, "removeViewAt: [" + i + "] -> [" + i2 + "] idx: " + i4 + " AFTER");
+                        FLog.e(SurfaceMountingManager.TAG, "removeViewAt: [" + i + "] -> [" + i2 + "] idx: " + i4 + " AFTER");
                         SurfaceMountingManager.logViewHierarchy(viewGroup, false);
                     }
                 });
@@ -711,7 +711,7 @@ public class SurfaceMountingManager {
     }
 
     public void printSurfaceState() {
-        FLog.m1293e(TAG, "Views created for surface {%d}:", Integer.valueOf(getSurfaceId()));
+        FLog.e(TAG, "Views created for surface {%d}:", Integer.valueOf(getSurfaceId()));
         for (ViewState viewState : this.mTagToViewState.values()) {
             ViewManager viewManager = viewState.mViewManager;
             Integer numValueOf = null;
@@ -721,7 +721,7 @@ public class SurfaceMountingManager {
             if (view2 != null) {
                 numValueOf = Integer.valueOf(view2.getId());
             }
-            FLog.m1293e(TAG, "<%s id=%d parentTag=%s isRoot=%b />", name, Integer.valueOf(viewState.mReactTag), numValueOf, Boolean.valueOf(viewState.mIsRoot));
+            FLog.e(TAG, "<%s id=%d parentTag=%s isRoot=%b />", name, Integer.valueOf(viewState.mReactTag), numValueOf, Boolean.valueOf(viewState.mIsRoot));
         }
     }
 
@@ -775,7 +775,7 @@ public class SurfaceMountingManager {
         final boolean mIsRoot;
 
         @Nullable
-        @ThreadConfined(ThreadConfined.f3385UI)
+        @ThreadConfined(ThreadConfined.UI)
         Queue<PendingViewEvent> mPendingEventQueue;
         final int mReactTag;
 

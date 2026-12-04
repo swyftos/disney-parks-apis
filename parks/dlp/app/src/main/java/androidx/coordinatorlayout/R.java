@@ -1,28 +1,28 @@
 package androidx.coordinatorlayout;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class R {
 
     public static final class attr {
         public static int coordinatorLayoutStyle = 0x7f040179;
-        public static int keylines = 0x7f0402b8;
-        public static int layout_anchor = 0x7f0402c8;
-        public static int layout_anchorGravity = 0x7f0402c9;
-        public static int layout_behavior = 0x7f0402ca;
-        public static int layout_dodgeInsetEdges = 0x7f0402fb;
-        public static int layout_insetEdge = 0x7f040305;
-        public static int layout_keyline = 0x7f040306;
-        public static int statusBarBackground = 0x7f0404c8;
+        public static int keylines = 0x7f0402b7;
+        public static int layout_anchor = 0x7f0402c7;
+        public static int layout_anchorGravity = 0x7f0402c8;
+        public static int layout_behavior = 0x7f0402c9;
+        public static int layout_dodgeInsetEdges = 0x7f0402fa;
+        public static int layout_insetEdge = 0x7f040304;
+        public static int layout_keyline = 0x7f040305;
+        public static int statusBarBackground = 0x7f0404c7;
     }
 
     public static final class id {
         public static int bottom = 0x7f0a0079;
-        public static int end = 0x7f0a0120;
-        public static int left = 0x7f0a01b5;
-        public static int none = 0x7f0a021e;
-        public static int right = 0x7f0a0261;
-        public static int start = 0x7f0a02b2;
-        public static int top = 0x7f0a02ee;
+        public static int end = 0x7f0a011f;
+        public static int left = 0x7f0a01b4;
+        public static int none = 0x7f0a021d;
+        public static int right = 0x7f0a0260;
+        public static int start = 0x7f0a02b1;
+        public static int top = 0x7f0a02ed;
     }
 
     public static final class style {
@@ -30,8 +30,8 @@ public final class R {
     }
 
     public static final class styleable {
-        public static int[] CoordinatorLayout = {2130969272, 2130969800};
-        public static int[] CoordinatorLayout_Layout = {android.R.attr.layout_gravity, 2130969288, 2130969289, 2130969290, 2130969339, 2130969349, 2130969350};
+        public static int[] CoordinatorLayout = {2130969271, 2130969799};
+        public static int[] CoordinatorLayout_Layout = {android.R.attr.layout_gravity, 2130969287, 2130969288, 2130969289, 2130969338, 2130969348, 2130969349};
         public static int CoordinatorLayout_Layout_android_layout_gravity = 0x00000000;
         public static int CoordinatorLayout_Layout_layout_anchor = 0x00000001;
         public static int CoordinatorLayout_Layout_layout_anchorGravity = 0x00000002;

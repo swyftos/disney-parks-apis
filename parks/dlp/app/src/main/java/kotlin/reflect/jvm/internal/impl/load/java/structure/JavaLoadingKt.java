@@ -1,13 +1,11 @@
 package kotlin.reflect.jvm.internal.impl.load.java.structure;
 
-import com.urbanairship.json.matchers.ExactValueMatcher;
-import java.util.List;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.reflect.jvm.internal.impl.name.FqName;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class JavaLoadingKt {
     public static final boolean isObjectMethodInInterface(@NotNull JavaMember javaMember) {
         Intrinsics.checkNotNullParameter(javaMember, "<this>");
@@ -36,7 +34,7 @@ public final class JavaLoadingKt {
             if (iHashCode != -1295482945) {
                 if (iHashCode == 147696667) {
                 }
-            } else if (strAsString.equals(ExactValueMatcher.EQUALS_VALUE_KEY)) {
+            } else if (strAsString.equals("equals")) {
                 return isMethodWithOneObjectParameter(javaMethod);
             }
             return false;
@@ -45,7 +43,7 @@ public final class JavaLoadingKt {
 
     private static final boolean isMethodWithOneObjectParameter(JavaMethod javaMethod) {
         FqName fqName;
-        JavaValueParameter javaValueParameter = (JavaValueParameter) CollectionsKt.singleOrNull((List) javaMethod.getValueParameters());
+        JavaValueParameter javaValueParameter = (JavaValueParameter) CollectionsKt.singleOrNull(javaMethod.getValueParameters());
         JavaType type = javaValueParameter != null ? javaValueParameter.getType() : null;
         JavaClassifierType javaClassifierType = type instanceof JavaClassifierType ? (JavaClassifierType) type : null;
         if (javaClassifierType == null) {

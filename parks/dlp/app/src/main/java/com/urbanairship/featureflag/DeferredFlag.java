@@ -1,9 +1,5 @@
 package com.urbanairship.featureflag;
 
-import androidx.camera.video.AudioStats;
-import ch.qos.logback.core.CoreConstants;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
 import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonExtensionsKt;
 import com.urbanairship.json.JsonList;
@@ -27,8 +23,8 @@ import kotlin.reflect.KClass;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b0\u0018\u0000 \u00032\u00020\u0001:\u0004\u0003\u0004\u0005\u0006B\u0007\b\u0004¢\u0006\u0002\u0010\u0002\u0082\u0001\u0002\u0007\b¨\u0006\t"}, m1836d2 = {"Lcom/urbanairship/featureflag/DeferredFlag;", "Lcom/urbanairship/json/JsonSerializable;", "()V", "Companion", "Found", "NotFound", "ResultType", "Lcom/urbanairship/featureflag/DeferredFlag$Found;", "Lcom/urbanairship/featureflag/DeferredFlag$NotFound;", "urbanairship-feature-flag_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b0\u0018\u0000 \u00032\u00020\u0001:\u0004\u0003\u0004\u0005\u0006B\u0007\b\u0004¢\u0006\u0002\u0010\u0002\u0082\u0001\u0002\u0007\b¨\u0006\t"}, d2 = {"Lcom/urbanairship/featureflag/DeferredFlag;", "Lcom/urbanairship/json/JsonSerializable;", "()V", "Companion", "Found", "NotFound", "ResultType", "Lcom/urbanairship/featureflag/DeferredFlag$Found;", "Lcom/urbanairship/featureflag/DeferredFlag$NotFound;", "urbanairship-feature-flag_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 public abstract class DeferredFlag implements JsonSerializable {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -42,7 +38,7 @@ public abstract class DeferredFlag implements JsonSerializable {
     private DeferredFlag() {
     }
 
-    @Metadata(m1835d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0007\b\u0080\u0081\u0002\u0018\u0000 \t2\b\u0012\u0004\u0012\u00020\u00000\u0001:\u0001\tB\u000f\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006j\u0002\b\u0007j\u0002\b\b¨\u0006\n"}, m1836d2 = {"Lcom/urbanairship/featureflag/DeferredFlag$ResultType;", "", "jsonValue", "", "(Ljava/lang/String;ILjava/lang/String;)V", "getJsonValue", "()Ljava/lang/String;", "FOUND", "NOT_FOUND", "Companion", "urbanairship-feature-flag_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0007\b\u0080\u0081\u0002\u0018\u0000 \t2\b\u0012\u0004\u0012\u00020\u00000\u0001:\u0001\tB\u000f\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006j\u0002\b\u0007j\u0002\b\b¨\u0006\n"}, d2 = {"Lcom/urbanairship/featureflag/DeferredFlag$ResultType;", "", "jsonValue", "", "(Ljava/lang/String;ILjava/lang/String;)V", "getJsonValue", "()Ljava/lang/String;", "FOUND", "NOT_FOUND", "Companion", "urbanairship-feature-flag_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public enum ResultType {
         FOUND("found"),
         NOT_FOUND("not_found");
@@ -68,7 +64,7 @@ public abstract class DeferredFlag implements JsonSerializable {
             return this.jsonValue;
         }
 
-        @Metadata(m1835d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006¨\u0006\u0007"}, m1836d2 = {"Lcom/urbanairship/featureflag/DeferredFlag$ResultType$Companion;", "", "()V", "fromJson", "Lcom/urbanairship/featureflag/DeferredFlag$ResultType;", "jsonValue", "Lcom/urbanairship/json/JsonValue;", "urbanairship-feature-flag_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006¨\u0006\u0007"}, d2 = {"Lcom/urbanairship/featureflag/DeferredFlag$ResultType$Companion;", "", "()V", "fromJson", "Lcom/urbanairship/featureflag/DeferredFlag$ResultType;", "jsonValue", "Lcom/urbanairship/json/JsonValue;", "urbanairship-feature-flag_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         @SourceDebugExtension({"SMAP\nFlagDeferredResolver.kt\nKotlin\n*S Kotlin\n*F\n+ 1 FlagDeferredResolver.kt\ncom/urbanairship/featureflag/DeferredFlag$ResultType$Companion\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,218:1\n288#2,2:219\n*S KotlinDebug\n*F\n+ 1 FlagDeferredResolver.kt\ncom/urbanairship/featureflag/DeferredFlag$ResultType$Companion\n*L\n154#1:219,2\n*E\n"})
         public static final class Companion {
             public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
@@ -101,11 +97,11 @@ public abstract class DeferredFlag implements JsonSerializable {
         }
     }
 
-    @Metadata(m1835d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tR\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\n"}, m1836d2 = {"Lcom/urbanairship/featureflag/DeferredFlag$Companion;", "", "()V", "KEY_FLAG", "", "KEY_TYPE", "fromJson", "Lcom/urbanairship/featureflag/DeferredFlag;", "jsonValue", "Lcom/urbanairship/json/JsonValue;", "urbanairship-feature-flag_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tR\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\n"}, d2 = {"Lcom/urbanairship/featureflag/DeferredFlag$Companion;", "", "()V", "KEY_FLAG", "", "KEY_TYPE", "fromJson", "Lcom/urbanairship/featureflag/DeferredFlag;", "jsonValue", "Lcom/urbanairship/json/JsonValue;", "urbanairship-feature-flag_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     @SourceDebugExtension({"SMAP\nFlagDeferredResolver.kt\nKotlin\n*S Kotlin\n*F\n+ 1 FlagDeferredResolver.kt\ncom/urbanairship/featureflag/DeferredFlag$Companion\n+ 2 JsonExtensions.kt\ncom/urbanairship/json/JsonExtensionsKt\n*L\n1#1,218:1\n44#2,15:219\n44#2,15:234\n*S KotlinDebug\n*F\n+ 1 FlagDeferredResolver.kt\ncom/urbanairship/featureflag/DeferredFlag$Companion\n*L\n165#1:219,15\n167#1:234,15\n*E\n"})
     public static final class Companion {
 
-        @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
         public /* synthetic */ class WhenMappings {
             public static final /* synthetic */ int[] $EnumSwitchMapping$0;
 
@@ -190,7 +186,7 @@ public abstract class DeferredFlag implements JsonSerializable {
             ResultType.Companion companion2 = ResultType.INSTANCE;
             JsonValue jsonValue5 = jsonMapRequireMap.get("type");
             if (jsonValue5 == null) {
-                throw new JsonException("Missing required field: 'type" + CoreConstants.SINGLE_QUOTE_CHAR);
+                throw new JsonException("Missing required field: 'type'");
             }
             KClass orCreateKotlinClass2 = Reflection.getOrCreateKotlinClass(JsonValue.class);
             if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(String.class))) {
@@ -209,15 +205,15 @@ public abstract class DeferredFlag implements JsonSerializable {
                     } else {
                         str = "null cannot be cast to non-null type com.urbanairship.json.JsonValue";
                         if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                            jsonValue2 = (JsonValue) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue5.getLong(0L)));
+                            jsonValue2 = (JsonValue) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue5.getLong(0L)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                            jsonValue2 = (JsonValue) Double.valueOf(jsonValue5.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                            jsonValue2 = (JsonValue) Double.valueOf(jsonValue5.getDouble(0.0d));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                            jsonValue2 = (JsonValue) Float.valueOf(jsonValue5.getFloat(BitmapDescriptorFactory.HUE_RED));
+                            jsonValue2 = (JsonValue) Float.valueOf(jsonValue5.getFloat(0.0f));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class))) {
                             jsonValue2 = (JsonValue) Integer.valueOf(jsonValue5.getInt(0));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                            jsonValue2 = (JsonValue) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue5.getInt(0)));
+                            jsonValue2 = (JsonValue) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue5.getInt(0)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                             JsonSerializable jsonSerializableOptList2 = jsonValue5.optList();
                             if (jsonSerializableOptList2 == null) {
@@ -232,9 +228,9 @@ public abstract class DeferredFlag implements JsonSerializable {
                             jsonValue2 = (JsonValue) jsonSerializableOptMap2;
                         } else {
                             if (!Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                throw new JsonException("Invalid type '" + JsonValue.class.getSimpleName() + "' for field 'type" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException("Invalid type '" + JsonValue.class.getSimpleName() + "' for field 'type'");
                             }
-                            jsonValue2 = jsonValue5.toJsonValue();
+                            jsonValue2 = jsonValue5.getJsonValue();
                             if (jsonValue2 == null) {
                                 throw new NullPointerException(str);
                             }
@@ -250,7 +246,7 @@ public abstract class DeferredFlag implements JsonSerializable {
                     companion = DeferredFlagInfo.INSTANCE;
                     jsonValue3 = jsonMapRequireMap.get("flag");
                     if (jsonValue3 != null) {
-                        throw new JsonException("Missing required field: 'flag" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Missing required field: 'flag'");
                     }
                     orCreateKotlinClass = Reflection.getOrCreateKotlinClass(JsonValue.class);
                     if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(String.class))) {
@@ -270,15 +266,15 @@ public abstract class DeferredFlag implements JsonSerializable {
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                         jsonValue4 = (JsonValue) Long.valueOf(jsonValue3.getLong(0L));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                        jsonValue4 = (JsonValue) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue3.getLong(0L)));
+                        jsonValue4 = (JsonValue) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue3.getLong(0L)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        jsonValue4 = (JsonValue) Double.valueOf(jsonValue3.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        jsonValue4 = (JsonValue) Double.valueOf(jsonValue3.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                        jsonValue4 = (JsonValue) Float.valueOf(jsonValue3.getFloat(BitmapDescriptorFactory.HUE_RED));
+                        jsonValue4 = (JsonValue) Float.valueOf(jsonValue3.getFloat(0.0f));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
                         jsonValue4 = (JsonValue) Integer.valueOf(jsonValue3.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                        jsonValue4 = (JsonValue) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue3.getInt(0)));
+                        jsonValue4 = (JsonValue) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue3.getInt(0)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                         jsonSerializableOptList = jsonValue3.optList();
                         if (jsonSerializableOptList != null) {
@@ -293,9 +289,9 @@ public abstract class DeferredFlag implements JsonSerializable {
                         jsonValue4 = (JsonValue) jsonSerializableOptMap;
                     } else {
                         if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                            throw new JsonException("Invalid type '" + JsonValue.class.getSimpleName() + "' for field 'flag" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Invalid type '" + JsonValue.class.getSimpleName() + "' for field 'flag'");
                         }
-                        jsonValue4 = jsonValue3.toJsonValue();
+                        jsonValue4 = jsonValue3.getJsonValue();
                         if (jsonValue4 == null) {
                             throw new NullPointerException(str);
                         }
@@ -319,7 +315,7 @@ public abstract class DeferredFlag implements JsonSerializable {
             companion = DeferredFlagInfo.INSTANCE;
             jsonValue3 = jsonMapRequireMap.get("flag");
             if (jsonValue3 != null) {
-                throw new JsonException("Missing required field: 'flag" + CoreConstants.SINGLE_QUOTE_CHAR);
+                throw new JsonException("Missing required field: 'flag'");
             }
             orCreateKotlinClass = Reflection.getOrCreateKotlinClass(JsonValue.class);
             if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(String.class))) {
@@ -339,15 +335,15 @@ public abstract class DeferredFlag implements JsonSerializable {
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                 jsonValue4 = (JsonValue) Long.valueOf(jsonValue3.getLong(0L));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                jsonValue4 = (JsonValue) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue3.getLong(0L)));
+                jsonValue4 = (JsonValue) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue3.getLong(0L)));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                jsonValue4 = (JsonValue) Double.valueOf(jsonValue3.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                jsonValue4 = (JsonValue) Double.valueOf(jsonValue3.getDouble(0.0d));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                jsonValue4 = (JsonValue) Float.valueOf(jsonValue3.getFloat(BitmapDescriptorFactory.HUE_RED));
+                jsonValue4 = (JsonValue) Float.valueOf(jsonValue3.getFloat(0.0f));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
                 jsonValue4 = (JsonValue) Integer.valueOf(jsonValue3.getInt(0));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                jsonValue4 = (JsonValue) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue3.getInt(0)));
+                jsonValue4 = (JsonValue) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue3.getInt(0)));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                 jsonSerializableOptList = jsonValue3.optList();
                 if (jsonSerializableOptList != null) {
@@ -362,9 +358,9 @@ public abstract class DeferredFlag implements JsonSerializable {
                 jsonValue4 = (JsonValue) jsonSerializableOptMap;
             } else {
                 if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                    throw new JsonException("Invalid type '" + JsonValue.class.getSimpleName() + "' for field 'flag" + CoreConstants.SINGLE_QUOTE_CHAR);
+                    throw new JsonException("Invalid type '" + JsonValue.class.getSimpleName() + "' for field 'flag'");
                 }
-                jsonValue4 = jsonValue3.toJsonValue();
+                jsonValue4 = jsonValue3.getJsonValue();
                 if (jsonValue4 == null) {
                     throw new NullPointerException(str);
                 }
@@ -373,7 +369,7 @@ public abstract class DeferredFlag implements JsonSerializable {
         }
     }
 
-    @Metadata(m1835d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001J\b\u0010\u000f\u001a\u00020\u0010H\u0016J\t\u0010\u0011\u001a\u00020\u0012HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0013"}, m1836d2 = {"Lcom/urbanairship/featureflag/DeferredFlag$Found;", "Lcom/urbanairship/featureflag/DeferredFlag;", "flagInfo", "Lcom/urbanairship/featureflag/DeferredFlagInfo;", "(Lcom/urbanairship/featureflag/DeferredFlagInfo;)V", "getFlagInfo", "()Lcom/urbanairship/featureflag/DeferredFlagInfo;", "component1", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "toString", "", "urbanairship-feature-flag_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001J\b\u0010\u000f\u001a\u00020\u0010H\u0016J\t\u0010\u0011\u001a\u00020\u0012HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0013"}, d2 = {"Lcom/urbanairship/featureflag/DeferredFlag$Found;", "Lcom/urbanairship/featureflag/DeferredFlag;", "flagInfo", "Lcom/urbanairship/featureflag/DeferredFlagInfo;", "(Lcom/urbanairship/featureflag/DeferredFlagInfo;)V", "getFlagInfo", "()Lcom/urbanairship/featureflag/DeferredFlagInfo;", "component1", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "toString", "", "urbanairship-feature-flag_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class Found extends DeferredFlag {
         private final DeferredFlagInfo flagInfo;
 
@@ -409,7 +405,7 @@ public abstract class DeferredFlag implements JsonSerializable {
 
         @NotNull
         public String toString() {
-            return "Found(flagInfo=" + this.flagInfo + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "Found(flagInfo=" + this.flagInfo + ')';
         }
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -426,14 +422,15 @@ public abstract class DeferredFlag implements JsonSerializable {
 
         @Override // com.urbanairship.json.JsonSerializable
         @NotNull
-        public JsonValue toJsonValue() throws JsonException {
-            JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.m1842to("type", ResultType.FOUND.getJsonValue()), TuplesKt.m1842to("flag", this.flagInfo)).toJsonValue();
+        /* JADX INFO: renamed from: toJsonValue */
+        public JsonValue getJsonValue() throws JsonException {
+            JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.to("type", ResultType.FOUND.getJsonValue()), TuplesKt.to("flag", this.flagInfo)).getJsonValue();
             Intrinsics.checkNotNullExpressionValue(jsonValue, "toJsonValue(...)");
             return jsonValue;
         }
     }
 
-    @Metadata(m1835d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\bÆ\n\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0013\u0010\u0003\u001a\u00020\u00042\b\u0010\u0005\u001a\u0004\u0018\u00010\u0006HÖ\u0003J\t\u0010\u0007\u001a\u00020\bHÖ\u0001J\b\u0010\t\u001a\u00020\nH\u0016J\t\u0010\u000b\u001a\u00020\fHÖ\u0001¨\u0006\r"}, m1836d2 = {"Lcom/urbanairship/featureflag/DeferredFlag$NotFound;", "Lcom/urbanairship/featureflag/DeferredFlag;", "()V", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "toString", "", "urbanairship-feature-flag_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\bÆ\n\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0013\u0010\u0003\u001a\u00020\u00042\b\u0010\u0005\u001a\u0004\u0018\u00010\u0006HÖ\u0003J\t\u0010\u0007\u001a\u00020\bHÖ\u0001J\b\u0010\t\u001a\u00020\nH\u0016J\t\u0010\u000b\u001a\u00020\fHÖ\u0001¨\u0006\r"}, d2 = {"Lcom/urbanairship/featureflag/DeferredFlag$NotFound;", "Lcom/urbanairship/featureflag/DeferredFlag;", "()V", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "toString", "", "urbanairship-feature-flag_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class NotFound extends DeferredFlag {
 
         @NotNull
@@ -458,8 +455,9 @@ public abstract class DeferredFlag implements JsonSerializable {
 
         @Override // com.urbanairship.json.JsonSerializable
         @NotNull
-        public JsonValue toJsonValue() throws JsonException {
-            JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.m1842to("type", ResultType.NOT_FOUND.getJsonValue())).toJsonValue();
+        /* JADX INFO: renamed from: toJsonValue */
+        public JsonValue getJsonValue() throws JsonException {
+            JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.to("type", ResultType.NOT_FOUND.getJsonValue())).getJsonValue();
             Intrinsics.checkNotNullExpressionValue(jsonValue, "toJsonValue(...)");
             return jsonValue;
         }

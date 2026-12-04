@@ -1,9 +1,10 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.core.util;
 
+import cucumber.util.Encoding;
 import java.io.IOException;
 import java.io.Serializable;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class RequestPayload implements Serializable {
     private static final long serialVersionUID = 1;
     protected String _charset;
@@ -15,7 +16,7 @@ public class RequestPayload implements Serializable {
             throw new IllegalArgumentException();
         }
         this._payloadAsBytes = bArr;
-        this._charset = (str == null || str.isEmpty()) ? "UTF-8" : str;
+        this._charset = (str == null || str.isEmpty()) ? Encoding.DEFAULT_ENCODING : str;
     }
 
     public RequestPayload(CharSequence charSequence) {

@@ -3,7 +3,7 @@ package androidx.camera.view.internal.compat.quirk;
 import android.os.Build;
 import androidx.camera.core.impl.Quirk;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class SurfaceViewStretchedQuirk implements Quirk {
     static boolean load() {
         return Build.VERSION.SDK_INT < 33 && (isSamsungFold2OrFold3() || isOppoFoldable() || isLenovoTablet());

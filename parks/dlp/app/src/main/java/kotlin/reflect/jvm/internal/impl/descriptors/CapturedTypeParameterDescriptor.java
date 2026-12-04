@@ -10,7 +10,7 @@ import kotlin.reflect.jvm.internal.impl.types.SimpleType;
 import kotlin.reflect.jvm.internal.impl.types.TypeConstructor;
 import kotlin.reflect.jvm.internal.impl.types.Variance;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class CapturedTypeParameterDescriptor implements TypeParameterDescriptor {
     private final DeclarationDescriptor declarationDescriptor;
     private final int declaredTypeParametersCount;
@@ -85,10 +85,10 @@ final class CapturedTypeParameterDescriptor implements TypeParameterDescriptor {
         return this.originalDescriptor.isReified();
     }
 
-    public CapturedTypeParameterDescriptor(TypeParameterDescriptor originalDescriptor, DeclarationDescriptor declarationDescriptor, int i) {
-        Intrinsics.checkNotNullParameter(originalDescriptor, "originalDescriptor");
+    public CapturedTypeParameterDescriptor(TypeParameterDescriptor typeParameterDescriptor, DeclarationDescriptor declarationDescriptor, int i) {
+        Intrinsics.checkNotNullParameter(typeParameterDescriptor, "originalDescriptor");
         Intrinsics.checkNotNullParameter(declarationDescriptor, "declarationDescriptor");
-        this.originalDescriptor = originalDescriptor;
+        this.originalDescriptor = typeParameterDescriptor;
         this.declarationDescriptor = declarationDescriptor;
         this.declaredTypeParametersCount = i;
     }

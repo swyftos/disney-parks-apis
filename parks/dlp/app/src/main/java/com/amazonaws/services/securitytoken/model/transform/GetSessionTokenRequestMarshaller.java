@@ -8,7 +8,7 @@ import com.amazonaws.services.securitytoken.model.GetSessionTokenRequest;
 import com.amazonaws.transform.Marshaller;
 import com.amazonaws.util.StringUtils;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class GetSessionTokenRequestMarshaller implements Marshaller<Request<GetSessionTokenRequest>, GetSessionTokenRequest> {
     @Override // com.amazonaws.transform.Marshaller
     public Request<GetSessionTokenRequest> marshall(GetSessionTokenRequest getSessionTokenRequest) {
@@ -17,7 +17,7 @@ public class GetSessionTokenRequestMarshaller implements Marshaller<Request<GetS
         }
         DefaultRequest defaultRequest = new DefaultRequest(getSessionTokenRequest, "AWSSecurityTokenService");
         defaultRequest.addParameter(JsonDocumentFields.ACTION, "GetSessionToken");
-        defaultRequest.addParameter("Version", "2011-06-15");
+        defaultRequest.addParameter(JsonDocumentFields.VERSION, "2011-06-15");
         if (getSessionTokenRequest.getDurationSeconds() != null) {
             defaultRequest.addParameter("DurationSeconds", StringUtils.fromInteger(getSessionTokenRequest.getDurationSeconds()));
         }

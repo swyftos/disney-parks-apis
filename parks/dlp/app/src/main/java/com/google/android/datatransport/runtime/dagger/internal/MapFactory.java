@@ -5,7 +5,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import javax.inject.Provider;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class MapFactory<K, V> extends AbstractMapFactory {
     private static final Provider EMPTY = InstanceFactory.create(Collections.emptyMap());
 
@@ -22,12 +22,10 @@ public final class MapFactory<K, V> extends AbstractMapFactory {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // javax.inject.Provider
-    /* JADX INFO: renamed from: get */
-    public Map<K, V> get2() {
+    public Map<K, V> get() {
         LinkedHashMap linkedHashMapNewLinkedHashMapWithExpectedSize = DaggerCollections.newLinkedHashMapWithExpectedSize(contributingMap().size());
         for (Map.Entry<K, V> entry : contributingMap().entrySet()) {
-            linkedHashMapNewLinkedHashMapWithExpectedSize.put(entry.getKey(), ((Provider) entry.getValue()).get2());
+            linkedHashMapNewLinkedHashMapWithExpectedSize.put(entry.getKey(), ((Provider) entry.getValue()).get());
         }
         return Collections.unmodifiableMap(linkedHashMapNewLinkedHashMapWithExpectedSize);
     }

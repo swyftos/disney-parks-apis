@@ -13,7 +13,7 @@ import com.airbnb.lottie.model.content.ShapeStroke;
 import com.airbnb.lottie.model.layer.BaseLayer;
 import com.airbnb.lottie.value.LottieValueCallback;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class StrokeContent extends BaseStrokeContent {
     private final BaseKeyframeAnimation colorAnimation;
     private BaseKeyframeAnimation colorFilterAnimation;

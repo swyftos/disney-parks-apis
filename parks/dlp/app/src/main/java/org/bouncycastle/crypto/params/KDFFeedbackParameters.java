@@ -3,35 +3,29 @@ package org.bouncycastle.crypto.params;
 import org.bouncycastle.crypto.DerivationParameters;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class KDFFeedbackParameters implements DerivationParameters {
     private final byte[] fixedInputData;
-
-    /* JADX INFO: renamed from: iv */
-    private final byte[] f4576iv;
-
-    /* JADX INFO: renamed from: ki */
-    private final byte[] f4577ki;
-
-    /* JADX INFO: renamed from: r */
-    private final int f4578r;
+    private final byte[] iv;
+    private final byte[] ki;
+    private final int r;
     private final boolean useCounter;
 
     private KDFFeedbackParameters(byte[] bArr, byte[] bArr2, byte[] bArr3, int i, boolean z) {
         if (bArr == null) {
             throw new IllegalArgumentException("A KDF requires Ki (a seed) as input");
         }
-        this.f4577ki = Arrays.clone(bArr);
+        this.ki = Arrays.clone(bArr);
         if (bArr3 == null) {
             this.fixedInputData = new byte[0];
         } else {
             this.fixedInputData = Arrays.clone(bArr3);
         }
-        this.f4578r = i;
+        this.r = i;
         if (bArr2 == null) {
-            this.f4576iv = new byte[0];
+            this.iv = new byte[0];
         } else {
-            this.f4576iv = Arrays.clone(bArr2);
+            this.iv = Arrays.clone(bArr2);
         }
         this.useCounter = z;
     }
@@ -52,15 +46,15 @@ public final class KDFFeedbackParameters implements DerivationParameters {
     }
 
     public byte[] getIV() {
-        return this.f4576iv;
+        return this.iv;
     }
 
     public byte[] getKI() {
-        return this.f4577ki;
+        return this.ki;
     }
 
     public int getR() {
-        return this.f4578r;
+        return this.r;
     }
 
     public boolean useCounter() {

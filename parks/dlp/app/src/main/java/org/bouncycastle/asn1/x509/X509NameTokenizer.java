@@ -1,6 +1,8 @@
 package org.bouncycastle.asn1.x509;
 
-/* JADX INFO: loaded from: classes6.dex */
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class X509NameTokenizer {
     private StringBuffer buf;
     private int index;
@@ -8,7 +10,7 @@ public class X509NameTokenizer {
     private String value;
 
     public X509NameTokenizer(String str) {
-        this(str, ',');
+        this(str, AbstractJsonLexerKt.COMMA);
     }
 
     public X509NameTokenizer(String str, char c) {

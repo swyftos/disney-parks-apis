@@ -6,7 +6,7 @@ import com.amazonaws.util.VersionInfoUtils;
 import java.net.InetAddress;
 import javax.net.ssl.TrustManager;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ClientConfiguration {
     public static final int DEFAULT_CONNECTION_TIMEOUT = 15000;
     public static final int DEFAULT_MAX_CONNECTIONS = 10;

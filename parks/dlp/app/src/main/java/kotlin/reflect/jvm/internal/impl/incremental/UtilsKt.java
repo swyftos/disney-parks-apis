@@ -12,20 +12,20 @@ import kotlin.reflect.jvm.internal.impl.name.Name;
 import kotlin.reflect.jvm.internal.impl.resolve.DescriptorUtils;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class UtilsKt {
-    public static final void record(@NotNull LookupTracker lookupTracker, @NotNull LookupLocation from, @NotNull ClassDescriptor scopeOwner, @NotNull Name name) {
+    public static final void record(@NotNull LookupTracker lookupTracker, @NotNull LookupLocation lookupLocation, @NotNull ClassDescriptor classDescriptor, @NotNull Name name) {
         LocationInfo location;
         Intrinsics.checkNotNullParameter(lookupTracker, "<this>");
-        Intrinsics.checkNotNullParameter(from, "from");
-        Intrinsics.checkNotNullParameter(scopeOwner, "scopeOwner");
+        Intrinsics.checkNotNullParameter(lookupLocation, "from");
+        Intrinsics.checkNotNullParameter(classDescriptor, "scopeOwner");
         Intrinsics.checkNotNullParameter(name, "name");
-        if (lookupTracker == LookupTracker.DO_NOTHING.INSTANCE || (location = from.getLocation()) == null) {
+        if (lookupTracker == LookupTracker.DO_NOTHING.INSTANCE || (location = lookupLocation.getLocation()) == null) {
             return;
         }
         Position position = lookupTracker.getRequiresPosition() ? location.getPosition() : Position.Companion.getNO_POSITION();
         String filePath = location.getFilePath();
-        String strAsString = DescriptorUtils.getFqName(scopeOwner).asString();
+        String strAsString = DescriptorUtils.getFqName(classDescriptor).asString();
         Intrinsics.checkNotNullExpressionValue(strAsString, "asString(...)");
         ScopeKind scopeKind = ScopeKind.CLASSIFIER;
         String strAsString2 = name.asString();
@@ -33,27 +33,27 @@ public final class UtilsKt {
         lookupTracker.record(filePath, position, strAsString, scopeKind, strAsString2);
     }
 
-    public static final void record(@NotNull LookupTracker lookupTracker, @NotNull LookupLocation from, @NotNull PackageFragmentDescriptor scopeOwner, @NotNull Name name) {
+    public static final void record(@NotNull LookupTracker lookupTracker, @NotNull LookupLocation lookupLocation, @NotNull PackageFragmentDescriptor packageFragmentDescriptor, @NotNull Name name) {
         Intrinsics.checkNotNullParameter(lookupTracker, "<this>");
-        Intrinsics.checkNotNullParameter(from, "from");
-        Intrinsics.checkNotNullParameter(scopeOwner, "scopeOwner");
+        Intrinsics.checkNotNullParameter(lookupLocation, "from");
+        Intrinsics.checkNotNullParameter(packageFragmentDescriptor, "scopeOwner");
         Intrinsics.checkNotNullParameter(name, "name");
-        String strAsString = scopeOwner.getFqName().asString();
+        String strAsString = packageFragmentDescriptor.getFqName().asString();
         Intrinsics.checkNotNullExpressionValue(strAsString, "asString(...)");
         String strAsString2 = name.asString();
         Intrinsics.checkNotNullExpressionValue(strAsString2, "asString(...)");
-        recordPackageLookup(lookupTracker, from, strAsString, strAsString2);
+        recordPackageLookup(lookupTracker, lookupLocation, strAsString, strAsString2);
     }
 
-    public static final void recordPackageLookup(@NotNull LookupTracker lookupTracker, @NotNull LookupLocation from, @NotNull String packageFqName, @NotNull String name) {
+    public static final void recordPackageLookup(@NotNull LookupTracker lookupTracker, @NotNull LookupLocation lookupLocation, @NotNull String str, @NotNull String str2) {
         LocationInfo location;
         Intrinsics.checkNotNullParameter(lookupTracker, "<this>");
-        Intrinsics.checkNotNullParameter(from, "from");
-        Intrinsics.checkNotNullParameter(packageFqName, "packageFqName");
-        Intrinsics.checkNotNullParameter(name, "name");
-        if (lookupTracker == LookupTracker.DO_NOTHING.INSTANCE || (location = from.getLocation()) == null) {
+        Intrinsics.checkNotNullParameter(lookupLocation, "from");
+        Intrinsics.checkNotNullParameter(str, "packageFqName");
+        Intrinsics.checkNotNullParameter(str2, "name");
+        if (lookupTracker == LookupTracker.DO_NOTHING.INSTANCE || (location = lookupLocation.getLocation()) == null) {
             return;
         }
-        lookupTracker.record(location.getFilePath(), lookupTracker.getRequiresPosition() ? location.getPosition() : Position.Companion.getNO_POSITION(), packageFqName, ScopeKind.PACKAGE, name);
+        lookupTracker.record(location.getFilePath(), lookupTracker.getRequiresPosition() ? location.getPosition() : Position.Companion.getNO_POSITION(), str, ScopeKind.PACKAGE, str2);
     }
 }

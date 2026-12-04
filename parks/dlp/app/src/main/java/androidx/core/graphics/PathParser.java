@@ -3,14 +3,15 @@ package androidx.core.graphics;
 import android.graphics.Path;
 import android.util.Log;
 import androidx.annotation.RestrictTo;
+import androidx.appcompat.app.AppCompatDelegate;
 import androidx.camera.video.AudioStats;
-import com.contentsquare.android.api.Currencies;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import androidx.core.location.LocationRequestCompat;
+import androidx.core.view.MotionEventCompat;
+import androidx.media3.container.MdtaMetadataEntry;
+import androidx.media3.extractor.metadata.dvbsi.AppInfoTableDecoder;
 import java.util.ArrayList;
-import net.zetetic.database.DatabaseUtils;
-import org.bouncycastle.asn1.eac.EACTags;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class PathParser {
     static float[] copyOfRange(float[] fArr, int i, int i2) {
         if (i > i2) {
@@ -147,7 +148,7 @@ public final class PathParser {
                 z3 = true;
             } else if (cCharAt != 'E' && cCharAt != 'e') {
                 switch (cCharAt) {
-                    case ',':
+                    case MotionEventCompat.AXIS_GENERIC_13 /* 44 */:
                         z = false;
                         z3 = true;
                         break;
@@ -160,7 +161,7 @@ public final class PathParser {
                             z3 = true;
                         }
                         break;
-                    case '.':
+                    case MotionEventCompat.AXIS_GENERIC_15 /* 46 */:
                         if (z2) {
                             extractFloatResult.mEndWithNegOrDot = true;
                             z = false;
@@ -279,32 +280,32 @@ public final class PathParser {
             float f13 = fArr[4];
             float f14 = fArr[5];
             switch (c3) {
-                case EACTags.ELEMENT_LIST /* 65 */:
+                case 'A':
                 case 'a':
                     i = 7;
                     i2 = i;
                     break;
-                case 'C':
-                case DatabaseUtils.STATEMENT_OTHER /* 99 */:
+                case MdtaMetadataEntry.TYPE_INDICATOR_INT32 /* 67 */:
+                case 'c':
                     i = 6;
                     i2 = i;
                     break;
                 case 'H':
                 case 'V':
-                case 'h':
+                case LocationRequestCompat.QUALITY_LOW_POWER /* 104 */:
                 case 'v':
                     i2 = 1;
                     break;
                 case 'L':
-                case EACTags.INTEGRATED_CIRCUIT_MANUFACTURER_ID /* 77 */:
-                case Currencies.BZD /* 84 */:
-                case 'l':
-                case 'm':
-                case 't':
+                case 'M':
+                case 'T':
+                case AppCompatDelegate.FEATURE_SUPPORT_ACTION_BAR /* 108 */:
+                case AppCompatDelegate.FEATURE_SUPPORT_ACTION_BAR_OVERLAY /* 109 */:
+                case AppInfoTableDecoder.APPLICATION_INFORMATION_TABLE_ID /* 116 */:
                 default:
                     i2 = 2;
                     break;
-                case EACTags.ANSWER_TO_RESET /* 81 */:
+                case 'Q':
                 case 'S':
                 case 'q':
                 case 's':
@@ -366,11 +367,11 @@ public final class PathParser {
                     } else if (c3 != 'a') {
                         if (c3 != 'c') {
                             if (c3 == 'h') {
-                                path.rLineTo(fArr2[i4], BitmapDescriptorFactory.HUE_RED);
+                                path.rLineTo(fArr2[i4], 0.0f);
                                 f15 += fArr2[i4];
                             } else if (c3 != 'q') {
                                 if (c3 == 'v') {
-                                    path.rLineTo(BitmapDescriptorFactory.HUE_RED, fArr2[i4]);
+                                    path.rLineTo(0.0f, fArr2[i4]);
                                     f4 = fArr2[i4];
                                 } else if (c3 == 'L') {
                                     int i12 = i4 + 1;
@@ -441,8 +442,8 @@ public final class PathParser {
                                         f5 = f16 - f12;
                                         f6 = f28;
                                     } else {
-                                        f6 = BitmapDescriptorFactory.HUE_RED;
-                                        f5 = BitmapDescriptorFactory.HUE_RED;
+                                        f6 = 0.0f;
+                                        f5 = 0.0f;
                                     }
                                     int i18 = i4 + 1;
                                     int i19 = i4 + 2;
@@ -457,8 +458,8 @@ public final class PathParser {
                                         f7 = f15 - f11;
                                         f8 = f16 - f12;
                                     } else {
-                                        f8 = BitmapDescriptorFactory.HUE_RED;
-                                        f7 = BitmapDescriptorFactory.HUE_RED;
+                                        f8 = 0.0f;
+                                        f7 = 0.0f;
                                     }
                                     int i21 = i4 + 1;
                                     path.rQuadTo(f7, f8, fArr2[i4], fArr2[i21]);
@@ -500,7 +501,7 @@ public final class PathParser {
                         int i29 = i4 + 5;
                         int i30 = i4 + 6;
                         i3 = i4;
-                        drawArc(path, f15, f16, fArr2[i29] + f15, fArr2[i30] + f16, fArr2[i4], fArr2[i4 + 1], fArr2[i4 + 2], fArr2[i4 + 3] != BitmapDescriptorFactory.HUE_RED, fArr2[i4 + 4] != BitmapDescriptorFactory.HUE_RED);
+                        drawArc(path, f15, f16, fArr2[i29] + f15, fArr2[i30] + f16, fArr2[i4], fArr2[i4 + 1], fArr2[i4 + 2], fArr2[i4 + 3] != 0.0f, fArr2[i4 + 4] != 0.0f);
                         f15 += fArr2[i29];
                         f16 += fArr2[i30];
                     }
@@ -512,7 +513,7 @@ public final class PathParser {
                     i3 = i4;
                     int i31 = i3 + 5;
                     int i32 = i3 + 6;
-                    drawArc(path, f15, f16, fArr2[i31], fArr2[i32], fArr2[i3], fArr2[i3 + 1], fArr2[i3 + 2], fArr2[i3 + 3] != BitmapDescriptorFactory.HUE_RED, fArr2[i3 + 4] != BitmapDescriptorFactory.HUE_RED);
+                    drawArc(path, f15, f16, fArr2[i31], fArr2[i32], fArr2[i3], fArr2[i3 + 1], fArr2[i3 + 2], fArr2[i3 + 3] != 0.0f, fArr2[i3 + 4] != 0.0f);
                     f15 = fArr2[i31];
                     f16 = fArr2[i32];
                 }
@@ -617,7 +618,7 @@ public final class PathParser {
                 double dTan = Math.tan(d29 / 2.0d);
                 double dSin4 = (Math.sin(d29) * (Math.sqrt(((dTan * 3.0d) * dTan) + 4.0d) - 1.0d)) / 3.0d;
                 double d30 = d21 + (d20 * dSin4);
-                path.rLineTo(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED);
+                path.rLineTo(0.0f, 0.0f);
                 path.cubicTo((float) d30, (float) (d22 + (d19 * dSin4)), (float) (d25 - (dSin4 * d27)), (float) (d26 - (dSin4 * d28)), (float) d25, (float) d26);
                 i++;
                 d18 = d18;

@@ -2,15 +2,14 @@ package com.facebook.common.util;
 
 import android.util.Base64;
 import com.facebook.infer.annotation.Nullsafe;
-import com.google.common.base.Ascii;
+import com.fasterxml.jackson.dataformat.cbor.CBORConstants;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UnsupportedEncodingException;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
-import org.apache.commons.codec.digest.MessageDigestAlgorithms;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class SecureHashUtil {
     static final byte[] HEX_CHAR_TABLE = {48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 97, 98, 99, 100, 101, 102};
@@ -50,19 +49,20 @@ public class SecureHashUtil {
     }
 
     public static String makeMD5Hash(byte[] bArr) {
-        return makeHash(bArr, MessageDigestAlgorithms.MD5);
+        return makeHash(bArr, "MD5");
     }
 
     public static String makeMD5Hash(InputStream inputStream) throws IOException {
-        return makeHash(inputStream, MessageDigestAlgorithms.MD5);
+        return makeHash(inputStream, "MD5");
     }
 
     public static String convertToHex(byte[] bArr) throws UnsupportedEncodingException {
         StringBuilder sb = new StringBuilder(bArr.length);
         for (byte b : bArr) {
+            int i = b & CBORConstants.BYTE_BREAK;
             byte[] bArr2 = HEX_CHAR_TABLE;
-            sb.append((char) bArr2[(b & 255) >>> 4]);
-            sb.append((char) bArr2[b & Ascii.f3531SI]);
+            sb.append((char) bArr2[i >>> 4]);
+            sb.append((char) bArr2[b & 15]);
         }
         return sb.toString();
     }

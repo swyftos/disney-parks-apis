@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class FragmentAdapter extends FragmentStateAdapter {
     private List childrenViews;
 
@@ -18,23 +18,19 @@ public class FragmentAdapter extends FragmentStateAdapter {
         this.childrenViews = new ArrayList();
     }
 
-    @Override // androidx.viewpager2.adapter.FragmentStateAdapter
     @NonNull
     public Fragment createFragment(int i) {
         return new ViewPagerFragment((View) this.childrenViews.get(i));
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public int getItemCount() {
         return this.childrenViews.size();
     }
 
-    @Override // androidx.viewpager2.adapter.FragmentStateAdapter, androidx.recyclerview.widget.RecyclerView.Adapter
     public long getItemId(int i) {
         return ((View) this.childrenViews.get(i)).getId();
     }
 
-    @Override // androidx.viewpager2.adapter.FragmentStateAdapter
     public boolean containsItem(long j) {
         Iterator it = this.childrenViews.iterator();
         while (it.hasNext()) {

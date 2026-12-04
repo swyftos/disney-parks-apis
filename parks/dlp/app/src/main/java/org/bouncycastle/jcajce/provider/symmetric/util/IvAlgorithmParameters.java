@@ -9,11 +9,9 @@ import org.bouncycastle.asn1.ASN1Primitive;
 import org.bouncycastle.asn1.DEROctetString;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class IvAlgorithmParameters extends BaseAlgorithmParameters {
-
-    /* JADX INFO: renamed from: iv */
-    private byte[] f4648iv;
+    private byte[] iv;
 
     @Override // java.security.AlgorithmParametersSpi
     protected byte[] engineGetEncoded() throws IOException {
@@ -26,7 +24,7 @@ public class IvAlgorithmParameters extends BaseAlgorithmParameters {
             return new DEROctetString(engineGetEncoded("RAW")).getEncoded();
         }
         if (str.equals("RAW")) {
-            return Arrays.clone(this.f4648iv);
+            return Arrays.clone(this.iv);
         }
         return null;
     }
@@ -36,7 +34,7 @@ public class IvAlgorithmParameters extends BaseAlgorithmParameters {
         if (!(algorithmParameterSpec instanceof IvParameterSpec)) {
             throw new InvalidParameterSpecException("IvParameterSpec required to initialise a IV parameters algorithm parameters object");
         }
-        this.f4648iv = ((IvParameterSpec) algorithmParameterSpec).getIV();
+        this.iv = ((IvParameterSpec) algorithmParameterSpec).getIV();
     }
 
     @Override // java.security.AlgorithmParametersSpi
@@ -44,7 +42,7 @@ public class IvAlgorithmParameters extends BaseAlgorithmParameters {
         if (bArr.length % 8 != 0 && bArr[0] == 4 && bArr[1] == bArr.length - 2) {
             bArr = ((ASN1OctetString) ASN1Primitive.fromByteArray(bArr)).getOctets();
         }
-        this.f4648iv = Arrays.clone(bArr);
+        this.iv = Arrays.clone(bArr);
     }
 
     @Override // java.security.AlgorithmParametersSpi
@@ -71,7 +69,7 @@ public class IvAlgorithmParameters extends BaseAlgorithmParameters {
     @Override // org.bouncycastle.jcajce.provider.symmetric.util.BaseAlgorithmParameters
     protected AlgorithmParameterSpec localEngineGetParameterSpec(Class cls) throws InvalidParameterSpecException {
         if (cls == IvParameterSpec.class || cls == AlgorithmParameterSpec.class) {
-            return new IvParameterSpec(this.f4648iv);
+            return new IvParameterSpec(this.iv);
         }
         throw new InvalidParameterSpecException("unknown parameter spec passed to IV parameters object.");
     }

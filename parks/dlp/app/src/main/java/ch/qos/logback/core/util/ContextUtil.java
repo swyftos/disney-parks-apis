@@ -4,11 +4,10 @@ import ch.qos.logback.core.Context;
 import ch.qos.logback.core.CoreConstants;
 import ch.qos.logback.core.rolling.helper.FileNamePattern;
 import ch.qos.logback.core.spi.ContextAwareBase;
-import com.facebook.react.modules.systeminfo.AndroidInfoHelpers;
 import java.util.Map;
 import java.util.Properties;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ContextUtil extends ContextAwareBase {
     public ContextUtil(Context context) {
         setContext(context);
@@ -29,7 +28,7 @@ public class ContextUtil extends ContextAwareBase {
     }
 
     public void addHostNameAsProperty() {
-        this.context.putProperty(CoreConstants.HOSTNAME_KEY, AndroidInfoHelpers.DEVICE_LOCALHOST);
+        this.context.putProperty(CoreConstants.HOSTNAME_KEY, "localhost");
     }
 
     public void addProperties(Properties properties) {

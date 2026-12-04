@@ -8,144 +8,68 @@ import com.facebook.react.uimanager.BaseViewManager;
 import com.facebook.react.uimanager.BaseViewManagerDelegate;
 import com.facebook.react.uimanager.LayoutShadowNode;
 import com.facebook.react.viewmanagers.RNSSearchBarManagerInterface;
-import com.facebook.react.views.textinput.ReactTextInputShadowNode;
-import com.google.common.base.Ascii;
-import com.reactcommunity.rndatetimepicker.Common;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class RNSSearchBarManagerDelegate<T extends View, U extends BaseViewManager<T, ? extends LayoutShadowNode> & RNSSearchBarManagerInterface<T>> extends BaseViewManagerDelegate<T, U> {
     /* JADX WARN: Incorrect types in method signature: (TU;)V */
     public RNSSearchBarManagerDelegate(BaseViewManager baseViewManager) {
         super(baseViewManager);
     }
 
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
     @Override // com.facebook.react.uimanager.BaseViewManagerDelegate, com.facebook.react.uimanager.ViewManagerDelegate
     /* JADX INFO: renamed from: setProperty */
     public void kotlinCompat$setProperty(T t, String str, @Nullable Object obj) {
         str.hashCode();
-        byte b = -1;
-        switch (str.hashCode()) {
-            case -1619312835:
-                if (str.equals("hideNavigationBar")) {
-                    b = 0;
-                }
+        switch (str) {
+            case "hideNavigationBar":
+                ((RNSSearchBarManagerInterface) this.mViewManager).setHideNavigationBar(t, (String) obj);
                 break;
-            case -1465798051:
-                if (str.equals("headerIconColor")) {
-                    b = 1;
-                }
-                break;
-            case -1339545093:
-                if (str.equals("autoCapitalize")) {
-                    b = 2;
-                }
-                break;
-            case -1063571914:
-                if (str.equals(Common.TEXT_COLOR)) {
-                    b = 3;
-                }
-                break;
-            case -336520619:
-                if (str.equals("barTintColor")) {
-                    b = 4;
-                }
-                break;
-            case -256845969:
-                if (str.equals("hintTextColor")) {
-                    b = 5;
-                }
-                break;
-            case -186579527:
-                if (str.equals("hideWhenScrolling")) {
-                    b = 6;
-                }
-                break;
-            case -146361959:
-                if (str.equals("cancelButtonText")) {
-                    b = 7;
-                }
-                break;
-            case -109380883:
-                if (str.equals("disableBackButtonOverride")) {
-                    b = 8;
-                }
-                break;
-            case -39414888:
-                if (str.equals("shouldShowHintSearchIcon")) {
-                    b = 9;
-                }
-                break;
-            case 598246771:
-                if (str.equals(ReactTextInputShadowNode.PROP_PLACEHOLDER)) {
-                    b = 10;
-                }
-                break;
-            case 1327599912:
-                if (str.equals("tintColor")) {
-                    b = Ascii.f3535VT;
-                }
-                break;
-            case 1584806451:
-                if (str.equals("obscureBackground")) {
-                    b = Ascii.f3524FF;
-                }
-                break;
-            case 1706976804:
-                if (str.equals("inputType")) {
-                    b = Ascii.f3522CR;
-                }
-                break;
-            case 1792938725:
-                if (str.equals("placement")) {
-                    b = Ascii.f3532SO;
-                }
-                break;
-        }
-        switch (b) {
-            case 0:
-                ((RNSSearchBarManagerInterface) this.mViewManager).setHideNavigationBar(t, obj != null ? ((Boolean) obj).booleanValue() : false);
-                break;
-            case 1:
+            case "headerIconColor":
                 ((RNSSearchBarManagerInterface) this.mViewManager).setHeaderIconColor(t, ColorPropConverter.getColor(obj, t.getContext()));
                 break;
-            case 2:
+            case "autoCapitalize":
                 ((RNSSearchBarManagerInterface) this.mViewManager).setAutoCapitalize(t, (String) obj);
                 break;
-            case 3:
+            case "textColor":
                 ((RNSSearchBarManagerInterface) this.mViewManager).setTextColor(t, ColorPropConverter.getColor(obj, t.getContext()));
                 break;
-            case 4:
+            case "barTintColor":
                 ((RNSSearchBarManagerInterface) this.mViewManager).setBarTintColor(t, ColorPropConverter.getColor(obj, t.getContext()));
                 break;
-            case 5:
+            case "hintTextColor":
                 ((RNSSearchBarManagerInterface) this.mViewManager).setHintTextColor(t, ColorPropConverter.getColor(obj, t.getContext()));
                 break;
-            case 6:
-                ((RNSSearchBarManagerInterface) this.mViewManager).setHideWhenScrolling(t, obj != null ? ((Boolean) obj).booleanValue() : false);
+            case "hideWhenScrolling":
+                ((RNSSearchBarManagerInterface) this.mViewManager).setHideWhenScrolling(t, obj != null ? ((Boolean) obj).booleanValue() : true);
                 break;
-            case 7:
+            case "cancelButtonText":
                 ((RNSSearchBarManagerInterface) this.mViewManager).setCancelButtonText(t, obj != null ? (String) obj : null);
                 break;
-            case 8:
+            case "disableBackButtonOverride":
                 ((RNSSearchBarManagerInterface) this.mViewManager).setDisableBackButtonOverride(t, obj != null ? ((Boolean) obj).booleanValue() : false);
                 break;
-            case 9:
+            case "shouldShowHintSearchIcon":
                 ((RNSSearchBarManagerInterface) this.mViewManager).setShouldShowHintSearchIcon(t, obj != null ? ((Boolean) obj).booleanValue() : true);
                 break;
-            case 10:
+            case "placeholder":
                 ((RNSSearchBarManagerInterface) this.mViewManager).setPlaceholder(t, obj != null ? (String) obj : null);
                 break;
-            case 11:
+            case "tintColor":
                 ((RNSSearchBarManagerInterface) this.mViewManager).setTintColor(t, ColorPropConverter.getColor(obj, t.getContext()));
                 break;
-            case 12:
-                ((RNSSearchBarManagerInterface) this.mViewManager).setObscureBackground(t, obj != null ? ((Boolean) obj).booleanValue() : false);
+            case "allowToolbarIntegration":
+                ((RNSSearchBarManagerInterface) this.mViewManager).setAllowToolbarIntegration(t, obj != null ? ((Boolean) obj).booleanValue() : true);
                 break;
-            case 13:
+            case "obscureBackground":
+                ((RNSSearchBarManagerInterface) this.mViewManager).setObscureBackground(t, (String) obj);
+                break;
+            case "autoFocus":
+                ((RNSSearchBarManagerInterface) this.mViewManager).setAutoFocus(t, obj != null ? ((Boolean) obj).booleanValue() : false);
+                break;
+            case "inputType":
                 ((RNSSearchBarManagerInterface) this.mViewManager).setInputType(t, obj != null ? (String) obj : null);
                 break;
-            case 14:
+            case "placement":
                 ((RNSSearchBarManagerInterface) this.mViewManager).setPlacement(t, (String) obj);
                 break;
             default:

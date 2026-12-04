@@ -1,6 +1,6 @@
 package org.apache.commons.lang3.exception;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class CloneFailedException extends RuntimeException {
     private static final long serialVersionUID = 20091223;
 

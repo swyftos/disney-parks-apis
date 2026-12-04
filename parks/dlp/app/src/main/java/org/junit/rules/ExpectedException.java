@@ -9,7 +9,7 @@ import org.junit.internal.matchers.ThrowableMessageMatcher;
 import org.junit.runner.Description;
 import org.junit.runners.model.Statement;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class ExpectedException implements TestRule {
     private final ExpectedExceptionMatcherBuilder matcherBuilder = new ExpectedExceptionMatcherBuilder();
     private String missingExceptionMessage = "Expected test to throw %s";

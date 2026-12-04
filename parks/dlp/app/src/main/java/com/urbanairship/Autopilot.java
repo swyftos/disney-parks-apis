@@ -7,8 +7,9 @@ import android.content.pm.PackageManager;
 import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import com.google.mlkit.vision.barcode.common.Barcode;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class Autopilot implements UAirship.OnReadyCallback {
 
     @NonNull
@@ -42,7 +43,7 @@ public class Autopilot implements UAirship.OnReadyCallback {
             AirshipAppBootstrap.init(application);
             if (!instanceCreationAttempted) {
                 try {
-                    ApplicationInfo applicationInfo = application.getPackageManager().getApplicationInfo(application.getPackageName(), 128);
+                    ApplicationInfo applicationInfo = application.getPackageManager().getApplicationInfo(application.getPackageName(), Barcode.FORMAT_ITF);
                     if (applicationInfo == null || applicationInfo.metaData == null) {
                         Log.e("Airship Autopilot", "Unable to load app info.");
                         return;
@@ -93,6 +94,6 @@ public class Autopilot implements UAirship.OnReadyCallback {
 
     @Override // com.urbanairship.UAirship.OnReadyCallback
     public void onAirshipReady(@NonNull UAirship uAirship) {
-        UALog.m1741d("Airship ready!", new Object[0]);
+        UALog.d("Airship ready!", new Object[0]);
     }
 }

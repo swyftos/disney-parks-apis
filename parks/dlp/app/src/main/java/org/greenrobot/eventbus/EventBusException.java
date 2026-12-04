@@ -1,6 +1,6 @@
 package org.greenrobot.eventbus;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class EventBusException extends RuntimeException {
     private static final long serialVersionUID = -2912559384646531479L;
 

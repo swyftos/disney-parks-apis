@@ -19,7 +19,6 @@ import androidx.core.os.CancellationSignal;
 import androidx.core.view.OneShotPreDrawListener;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.ViewGroupCompat;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Iterator;
@@ -40,21 +39,21 @@ import kotlin.jvm.internal.Ref;
 import kotlin.jvm.internal.SourceDebugExtension;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes.dex */
-@Metadata(m1835d1 = {"\u0000X\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010%\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u001e\n\u0002\b\t\b\u0000\u0018\u00002\u00020\u0001:\b\u001f !\"#$%&B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\u0016\u0010\u0005\u001a\u00020\u00062\f\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\t0\bH\u0003J\u001e\u0010\n\u001a\u00020\u00062\f\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\f0\b2\u0006\u0010\r\u001a\u00020\u000eH\u0016J2\u0010\u000f\u001a\u00020\u00062\f\u0010\u0010\u001a\b\u0012\u0004\u0012\u00020\u00110\b2\u0006\u0010\r\u001a\u00020\u000e2\b\u0010\u0012\u001a\u0004\u0018\u00010\f2\b\u0010\u0013\u001a\u0004\u0018\u00010\fH\u0002J$\u0010\u0014\u001a\u00020\u00062\u0012\u0010\u0015\u001a\u000e\u0012\u0004\u0012\u00020\u0017\u0012\u0004\u0012\u00020\u00180\u00162\u0006\u0010\u0019\u001a\u00020\u0018H\u0002J\u0016\u0010\u001a\u001a\u00020\u00062\f\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\f0\bH\u0002J&\u0010\u001b\u001a\u00020\u0006*\u000e\u0012\u0004\u0012\u00020\u0017\u0012\u0004\u0012\u00020\u00180\u001c2\f\u0010\u001d\u001a\b\u0012\u0004\u0012\u00020\u00170\u001eH\u0002¨\u0006'"}, m1836d2 = {"Landroidx/fragment/app/DefaultSpecialEffectsController;", "Landroidx/fragment/app/SpecialEffectsController;", "container", "Landroid/view/ViewGroup;", "(Landroid/view/ViewGroup;)V", "collectAnimEffects", "", "animationInfos", "", "Landroidx/fragment/app/DefaultSpecialEffectsController$AnimationInfo;", "collectEffects", "operations", "Landroidx/fragment/app/SpecialEffectsController$Operation;", "isPop", "", "createTransitionEffect", "transitionInfos", "Landroidx/fragment/app/DefaultSpecialEffectsController$TransitionInfo;", "firstOut", "lastIn", "findNamedViews", "namedViews", "", "", "Landroid/view/View;", "view", "syncAnimations", "retainMatchingViews", "Landroidx/collection/ArrayMap;", "names", "", "AnimationEffect", "AnimationInfo", "AnimatorEffect", "Api24Impl", "Api26Impl", "SpecialEffectsInfo", "TransitionEffect", "TransitionInfo", "fragment_release"}, m1837k = 1, m1838mv = {1, 8, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
+@Metadata(d1 = {"\u0000X\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010%\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u001e\n\u0002\b\t\b\u0000\u0018\u00002\u00020\u0001:\b\u001f !\"#$%&B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\u0016\u0010\u0005\u001a\u00020\u00062\f\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\t0\bH\u0003J\u001e\u0010\n\u001a\u00020\u00062\f\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\f0\b2\u0006\u0010\r\u001a\u00020\u000eH\u0016J2\u0010\u000f\u001a\u00020\u00062\f\u0010\u0010\u001a\b\u0012\u0004\u0012\u00020\u00110\b2\u0006\u0010\r\u001a\u00020\u000e2\b\u0010\u0012\u001a\u0004\u0018\u00010\f2\b\u0010\u0013\u001a\u0004\u0018\u00010\fH\u0002J$\u0010\u0014\u001a\u00020\u00062\u0012\u0010\u0015\u001a\u000e\u0012\u0004\u0012\u00020\u0017\u0012\u0004\u0012\u00020\u00180\u00162\u0006\u0010\u0019\u001a\u00020\u0018H\u0002J\u0016\u0010\u001a\u001a\u00020\u00062\f\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\f0\bH\u0002J&\u0010\u001b\u001a\u00020\u0006*\u000e\u0012\u0004\u0012\u00020\u0017\u0012\u0004\u0012\u00020\u00180\u001c2\f\u0010\u001d\u001a\b\u0012\u0004\u0012\u00020\u00170\u001eH\u0002¨\u0006'"}, d2 = {"Landroidx/fragment/app/DefaultSpecialEffectsController;", "Landroidx/fragment/app/SpecialEffectsController;", "container", "Landroid/view/ViewGroup;", "(Landroid/view/ViewGroup;)V", "collectAnimEffects", "", "animationInfos", "", "Landroidx/fragment/app/DefaultSpecialEffectsController$AnimationInfo;", "collectEffects", "operations", "Landroidx/fragment/app/SpecialEffectsController$Operation;", "isPop", "", "createTransitionEffect", "transitionInfos", "Landroidx/fragment/app/DefaultSpecialEffectsController$TransitionInfo;", "firstOut", "lastIn", "findNamedViews", "namedViews", "", "", "Landroid/view/View;", "view", "syncAnimations", "retainMatchingViews", "Landroidx/collection/ArrayMap;", "names", "", "AnimationEffect", "AnimationInfo", "AnimatorEffect", "Api24Impl", "Api26Impl", "SpecialEffectsInfo", "TransitionEffect", "TransitionInfo", "fragment_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nDefaultSpecialEffectsController.kt\nKotlin\n*S Kotlin\n*F\n+ 1 DefaultSpecialEffectsController.kt\nandroidx/fragment/app/DefaultSpecialEffectsController\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,1129:1\n288#2,2:1130\n533#2,6:1132\n1360#2:1138\n1446#2,5:1139\n819#2:1144\n847#2,2:1145\n766#2:1147\n857#2,2:1148\n1789#2,3:1150\n1726#2,3:1153\n1855#2,2:1156\n*S KotlinDebug\n*F\n+ 1 DefaultSpecialEffectsController.kt\nandroidx/fragment/app/DefaultSpecialEffectsController\n*L\n52#1:1130,2\n58#1:1132,6\n117#1:1138\n117#1:1139,5\n190#1:1144\n190#1:1145,2\n193#1:1147\n193#1:1148,2\n197#1:1150,3\n355#1:1153,3\n366#1:1156,2\n*E\n"})
 public final class DefaultSpecialEffectsController extends SpecialEffectsController {
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public DefaultSpecialEffectsController(@NotNull ViewGroup container) {
-        super(container);
-        Intrinsics.checkNotNullParameter(container, "container");
+    public DefaultSpecialEffectsController(@NotNull ViewGroup viewGroup) {
+        super(viewGroup);
+        Intrinsics.checkNotNullParameter(viewGroup, "container");
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void collectEffects$lambda$2(DefaultSpecialEffectsController this$0, SpecialEffectsController.Operation operation) {
-        Intrinsics.checkNotNullParameter(this$0, "this$0");
+    public static final void collectEffects$lambda$2(DefaultSpecialEffectsController defaultSpecialEffectsController, SpecialEffectsController.Operation operation) {
+        Intrinsics.checkNotNullParameter(defaultSpecialEffectsController, "this$0");
         Intrinsics.checkNotNullParameter(operation, "$operation");
-        this$0.applyContainerChangesToOperation$fragment_release(operation);
+        defaultSpecialEffectsController.applyContainerChangesToOperation$fragment_release(operation);
     }
 
     private final void syncAnimations(List operations) {
@@ -190,15 +189,14 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
     }
 
     private final void retainMatchingViews(ArrayMap arrayMap, final Collection collection) {
-        Set entries = arrayMap.entrySet();
-        Intrinsics.checkNotNullExpressionValue(entries, "entries");
-        CollectionsKt.retainAll(entries, new Function1() { // from class: androidx.fragment.app.DefaultSpecialEffectsController.retainMatchingViews.1
+        Set setEntrySet = arrayMap.entrySet();
+        Intrinsics.checkNotNullExpressionValue(setEntrySet, "entries");
+        CollectionsKt.retainAll(setEntrySet, new Function1() { // from class: androidx.fragment.app.DefaultSpecialEffectsController.retainMatchingViews.1
             /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public final Boolean invoke(Map.Entry entry) {
                 Intrinsics.checkNotNullParameter(entry, "entry");
                 return Boolean.valueOf(CollectionsKt.contains(collection, ViewCompat.getTransitionName((View) entry.getValue())));
@@ -215,16 +213,16 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
             ViewGroup viewGroup = (ViewGroup) view;
             int childCount = viewGroup.getChildCount();
             for (int i = 0; i < childCount; i++) {
-                View child = viewGroup.getChildAt(i);
-                if (child.getVisibility() == 0) {
-                    Intrinsics.checkNotNullExpressionValue(child, "child");
-                    findNamedViews(namedViews, child);
+                View childAt = viewGroup.getChildAt(i);
+                if (childAt.getVisibility() == 0) {
+                    Intrinsics.checkNotNullExpressionValue(childAt, "child");
+                    findNamedViews(namedViews, childAt);
                 }
             }
         }
     }
 
-    @Metadata(m1835d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0004\b\u0010\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004R\u0011\u0010\u0005\u001a\u00020\u00068F¢\u0006\u0006\u001a\u0004\b\u0005\u0010\u0007R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\t¨\u0006\n"}, m1836d2 = {"Landroidx/fragment/app/DefaultSpecialEffectsController$SpecialEffectsInfo;", "", "operation", "Landroidx/fragment/app/SpecialEffectsController$Operation;", "(Landroidx/fragment/app/SpecialEffectsController$Operation;)V", "isVisibilityUnchanged", "", "()Z", "getOperation", "()Landroidx/fragment/app/SpecialEffectsController$Operation;", "fragment_release"}, m1837k = 1, m1838mv = {1, 8, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0004\b\u0010\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004R\u0011\u0010\u0005\u001a\u00020\u00068F¢\u0006\u0006\u001a\u0004\b\u0005\u0010\u0007R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\t¨\u0006\n"}, d2 = {"Landroidx/fragment/app/DefaultSpecialEffectsController$SpecialEffectsInfo;", "", "operation", "Landroidx/fragment/app/SpecialEffectsController$Operation;", "(Landroidx/fragment/app/SpecialEffectsController$Operation;)V", "isVisibilityUnchanged", "", "()Z", "getOperation", "()Landroidx/fragment/app/SpecialEffectsController$Operation;", "fragment_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
     public static class SpecialEffectsInfo {
         private final SpecialEffectsController.Operation operation;
 
@@ -368,13 +366,13 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
         }
 
         @Override // androidx.fragment.app.SpecialEffectsController.Effect
-        public void onCommit(ViewGroup container) {
-            Intrinsics.checkNotNullParameter(container, "container");
+        public void onCommit(ViewGroup viewGroup) {
+            Intrinsics.checkNotNullParameter(viewGroup, "container");
             if (this.animationInfo.isVisibilityUnchanged()) {
                 this.animationInfo.getOperation().completeEffect(this);
                 return;
             }
-            Context context = container.getContext();
+            Context context = viewGroup.getContext();
             SpecialEffectsController.Operation operation = this.animationInfo.getOperation();
             View view = operation.getFragment().mView;
             AnimationInfo animationInfo = this.animationInfo;
@@ -392,9 +390,9 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
                 this.animationInfo.getOperation().completeEffect(this);
                 return;
             }
-            container.startViewTransition(view);
-            FragmentAnim.EndViewTransitionAnimation endViewTransitionAnimation = new FragmentAnim.EndViewTransitionAnimation(animation2, container, view);
-            endViewTransitionAnimation.setAnimationListener(new DefaultSpecialEffectsController$AnimationEffect$onCommit$1(operation, container, view, this));
+            viewGroup.startViewTransition(view);
+            FragmentAnim.EndViewTransitionAnimation endViewTransitionAnimation = new FragmentAnim.EndViewTransitionAnimation(animation2, viewGroup, view);
+            endViewTransitionAnimation.setAnimationListener(new DefaultSpecialEffectsController$AnimationEffect$onCommit$1(operation, viewGroup, view, this));
             view.startAnimation(endViewTransitionAnimation);
             if (FragmentManager.isLoggingEnabled(2)) {
                 Log.v(FragmentManager.TAG, "Animation from operation " + operation + " has started.");
@@ -402,12 +400,12 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
         }
 
         @Override // androidx.fragment.app.SpecialEffectsController.Effect
-        public void onCancel(ViewGroup container) {
-            Intrinsics.checkNotNullParameter(container, "container");
+        public void onCancel(ViewGroup viewGroup) {
+            Intrinsics.checkNotNullParameter(viewGroup, "container");
             SpecialEffectsController.Operation operation = this.animationInfo.getOperation();
             View view = operation.getFragment().mView;
             view.clearAnimation();
-            container.endViewTransition(view);
+            viewGroup.endViewTransition(view);
             this.animationInfo.getOperation().completeEffect(this);
             if (FragmentManager.isLoggingEnabled(2)) {
                 Log.v(FragmentManager.TAG, "Animation from operation " + operation + " has been cancelled.");
@@ -426,9 +424,9 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
             return true;
         }
 
-        public AnimatorEffect(AnimationInfo animatorInfo) {
-            Intrinsics.checkNotNullParameter(animatorInfo, "animatorInfo");
-            this.animatorInfo = animatorInfo;
+        public AnimatorEffect(AnimationInfo animationInfo) {
+            Intrinsics.checkNotNullParameter(animationInfo, "animatorInfo");
+            this.animatorInfo = animationInfo;
         }
 
         public final AnimationInfo getAnimatorInfo() {
@@ -436,12 +434,12 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
         }
 
         @Override // androidx.fragment.app.SpecialEffectsController.Effect
-        public void onStart(final ViewGroup container) {
-            Intrinsics.checkNotNullParameter(container, "container");
+        public void onStart(final ViewGroup viewGroup) {
+            Intrinsics.checkNotNullParameter(viewGroup, "container");
             if (this.animatorInfo.isVisibilityUnchanged()) {
                 return;
             }
-            Context context = container.getContext();
+            Context context = viewGroup.getContext();
             AnimationInfo animationInfo = this.animatorInfo;
             Intrinsics.checkNotNullExpressionValue(context, "context");
             FragmentAnim.AnimationOrAnimator animation = animationInfo.getAnimation(context);
@@ -450,19 +448,19 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
             Fragment fragment = operation.getFragment();
             final boolean z = operation.getFinalState() == SpecialEffectsController.Operation.State.GONE;
             final View view = fragment.mView;
-            container.startViewTransition(view);
+            viewGroup.startViewTransition(view);
             AnimatorSet animatorSet = this.animator;
             if (animatorSet != null) {
                 animatorSet.addListener(new AnimatorListenerAdapter() { // from class: androidx.fragment.app.DefaultSpecialEffectsController$AnimatorEffect$onStart$1
                     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
                     public void onAnimationEnd(@NotNull Animator anim) {
                         Intrinsics.checkNotNullParameter(anim, "anim");
-                        container.endViewTransition(view);
+                        viewGroup.endViewTransition(view);
                         if (z) {
                             SpecialEffectsController.Operation.State finalState = operation.getFinalState();
-                            View viewToAnimate = view;
-                            Intrinsics.checkNotNullExpressionValue(viewToAnimate, "viewToAnimate");
-                            finalState.applyState(viewToAnimate, container);
+                            View view2 = view;
+                            Intrinsics.checkNotNullExpressionValue(view2, "viewToAnimate");
+                            finalState.applyState(view2, viewGroup);
                         }
                         this.getAnimatorInfo().getOperation().completeEffect(this);
                         if (FragmentManager.isLoggingEnabled(2)) {
@@ -478,9 +476,9 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
         }
 
         @Override // androidx.fragment.app.SpecialEffectsController.Effect
-        public void onProgress(BackEventCompat backEvent, ViewGroup container) {
-            Intrinsics.checkNotNullParameter(backEvent, "backEvent");
-            Intrinsics.checkNotNullParameter(container, "container");
+        public void onProgress(BackEventCompat backEventCompat, ViewGroup viewGroup) {
+            Intrinsics.checkNotNullParameter(backEventCompat, "backEvent");
+            Intrinsics.checkNotNullParameter(viewGroup, "container");
             SpecialEffectsController.Operation operation = this.animatorInfo.getOperation();
             AnimatorSet animatorSet = this.animator;
             if (animatorSet == null) {
@@ -494,7 +492,7 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
                 Log.v(FragmentManager.TAG, "Adding BackProgressCallbacks for Animators to operation " + operation);
             }
             long j = Api24Impl.INSTANCE.totalDuration(animatorSet);
-            long progress = (long) (backEvent.getProgress() * j);
+            long progress = (long) (backEventCompat.getProgress() * j);
             if (progress == 0) {
                 progress = 1;
             }
@@ -508,8 +506,8 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
         }
 
         @Override // androidx.fragment.app.SpecialEffectsController.Effect
-        public void onCommit(ViewGroup container) {
-            Intrinsics.checkNotNullParameter(container, "container");
+        public void onCommit(ViewGroup viewGroup) {
+            Intrinsics.checkNotNullParameter(viewGroup, "container");
             SpecialEffectsController.Operation operation = this.animatorInfo.getOperation();
             AnimatorSet animatorSet = this.animator;
             if (animatorSet == null) {
@@ -523,8 +521,8 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
         }
 
         @Override // androidx.fragment.app.SpecialEffectsController.Effect
-        public void onCancel(ViewGroup container) {
-            Intrinsics.checkNotNullParameter(container, "container");
+        public void onCancel(ViewGroup viewGroup) {
+            Intrinsics.checkNotNullParameter(viewGroup, "container");
             AnimatorSet animatorSet = this.animator;
             if (animatorSet == null) {
                 this.animatorInfo.getOperation().completeEffect(this);
@@ -541,7 +539,7 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
                 sb.append("Animator from operation ");
                 sb.append(operation);
                 sb.append(" has been canceled");
-                sb.append(operation.getIsSeeking() ? " with seeking." : InstructionFileId.DOT);
+                sb.append(operation.getIsSeeking() ? " with seeking." : ".");
                 sb.append(' ');
                 Log.v(FragmentManager.TAG, sb.toString());
             }
@@ -582,28 +580,28 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
             return this.transitionImpl;
         }
 
-        public TransitionEffect(List transitionInfos, SpecialEffectsController.Operation operation, SpecialEffectsController.Operation operation2, FragmentTransitionImpl transitionImpl, Object obj, ArrayList sharedElementFirstOutViews, ArrayList sharedElementLastInViews, ArrayMap sharedElementNameMapping, ArrayList enteringNames, ArrayList exitingNames, ArrayMap firstOutViews, ArrayMap lastInViews, boolean z) {
-            Intrinsics.checkNotNullParameter(transitionInfos, "transitionInfos");
-            Intrinsics.checkNotNullParameter(transitionImpl, "transitionImpl");
-            Intrinsics.checkNotNullParameter(sharedElementFirstOutViews, "sharedElementFirstOutViews");
-            Intrinsics.checkNotNullParameter(sharedElementLastInViews, "sharedElementLastInViews");
-            Intrinsics.checkNotNullParameter(sharedElementNameMapping, "sharedElementNameMapping");
-            Intrinsics.checkNotNullParameter(enteringNames, "enteringNames");
-            Intrinsics.checkNotNullParameter(exitingNames, "exitingNames");
-            Intrinsics.checkNotNullParameter(firstOutViews, "firstOutViews");
-            Intrinsics.checkNotNullParameter(lastInViews, "lastInViews");
-            this.transitionInfos = transitionInfos;
+        public TransitionEffect(List list, SpecialEffectsController.Operation operation, SpecialEffectsController.Operation operation2, FragmentTransitionImpl fragmentTransitionImpl, Object obj, ArrayList arrayList, ArrayList arrayList2, ArrayMap arrayMap, ArrayList arrayList3, ArrayList arrayList4, ArrayMap arrayMap2, ArrayMap arrayMap3, boolean z) {
+            Intrinsics.checkNotNullParameter(list, "transitionInfos");
+            Intrinsics.checkNotNullParameter(fragmentTransitionImpl, "transitionImpl");
+            Intrinsics.checkNotNullParameter(arrayList, "sharedElementFirstOutViews");
+            Intrinsics.checkNotNullParameter(arrayList2, "sharedElementLastInViews");
+            Intrinsics.checkNotNullParameter(arrayMap, "sharedElementNameMapping");
+            Intrinsics.checkNotNullParameter(arrayList3, "enteringNames");
+            Intrinsics.checkNotNullParameter(arrayList4, "exitingNames");
+            Intrinsics.checkNotNullParameter(arrayMap2, "firstOutViews");
+            Intrinsics.checkNotNullParameter(arrayMap3, "lastInViews");
+            this.transitionInfos = list;
             this.firstOut = operation;
             this.lastIn = operation2;
-            this.transitionImpl = transitionImpl;
+            this.transitionImpl = fragmentTransitionImpl;
             this.sharedElementTransition = obj;
-            this.sharedElementFirstOutViews = sharedElementFirstOutViews;
-            this.sharedElementLastInViews = sharedElementLastInViews;
-            this.sharedElementNameMapping = sharedElementNameMapping;
-            this.enteringNames = enteringNames;
-            this.exitingNames = exitingNames;
-            this.firstOutViews = firstOutViews;
-            this.lastInViews = lastInViews;
+            this.sharedElementFirstOutViews = arrayList;
+            this.sharedElementLastInViews = arrayList2;
+            this.sharedElementNameMapping = arrayMap;
+            this.enteringNames = arrayList3;
+            this.exitingNames = arrayList4;
+            this.firstOutViews = arrayMap2;
+            this.lastInViews = arrayMap3;
             this.isPop = z;
             this.transitionSignal = new CancellationSignal();
         }
@@ -655,14 +653,14 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
         }
 
         @Override // androidx.fragment.app.SpecialEffectsController.Effect
-        public void onStart(final ViewGroup container) {
-            Intrinsics.checkNotNullParameter(container, "container");
-            if (!container.isLaidOut()) {
+        public void onStart(final ViewGroup viewGroup) {
+            Intrinsics.checkNotNullParameter(viewGroup, "container");
+            if (!viewGroup.isLaidOut()) {
                 Iterator it = this.transitionInfos.iterator();
                 while (it.hasNext()) {
                     SpecialEffectsController.Operation operation = ((TransitionInfo) it.next()).getOperation();
                     if (FragmentManager.isLoggingEnabled(2)) {
-                        Log.v(FragmentManager.TAG, "SpecialEffectsController: Container " + container + " has not been laid out. Skipping onStart for operation " + operation);
+                        Log.v(FragmentManager.TAG, "SpecialEffectsController: Container " + viewGroup + " has not been laid out. Skipping onStart for operation " + operation);
                     }
                 }
                 return;
@@ -672,7 +670,7 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
             }
             if (getIsSeekingSupported() && getTransitioning()) {
                 final Ref.ObjectRef objectRef = new Ref.ObjectRef();
-                Pair pairCreateMergedTransition = createMergedTransition(container, this.lastIn, this.firstOut);
+                Pair pairCreateMergedTransition = createMergedTransition(viewGroup, this.lastIn, this.firstOut);
                 ArrayList arrayList = (ArrayList) pairCreateMergedTransition.component1();
                 final Object objComponent2 = pairCreateMergedTransition.component2();
                 List list = this.transitionInfos;
@@ -694,55 +692,52 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
                         }
                     });
                 }
-                runTransition(arrayList, container, new Function0() { // from class: androidx.fragment.app.DefaultSpecialEffectsController$TransitionEffect$onStart$4
+                runTransition(arrayList, viewGroup, new Function0() { // from class: androidx.fragment.app.DefaultSpecialEffectsController$TransitionEffect$onStart$4
                     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                     {
                         super(0);
                     }
 
-                    @Override // kotlin.jvm.functions.Function0
                     public /* bridge */ /* synthetic */ Object invoke() {
-                        m2405invoke();
+                        m260invoke();
                         return Unit.INSTANCE;
                     }
 
-                    /* JADX WARN: Type inference failed for: r1v3, types: [T, androidx.fragment.app.DefaultSpecialEffectsController$TransitionEffect$onStart$4$2] */
                     /* JADX INFO: renamed from: invoke, reason: collision with other method in class */
-                    public final void m2405invoke() {
+                    public final void m260invoke() {
                         DefaultSpecialEffectsController.TransitionEffect transitionEffect = this.this$0;
-                        transitionEffect.setController(transitionEffect.getTransitionImpl().controlDelayedTransition(container, objComponent2));
+                        transitionEffect.setController(transitionEffect.getTransitionImpl().controlDelayedTransition(viewGroup, objComponent2));
                         boolean z = this.this$0.getController() != null;
                         Object obj = objComponent2;
-                        ViewGroup viewGroup = container;
+                        ViewGroup viewGroup2 = viewGroup;
                         if (!z) {
-                            throw new IllegalStateException(("Unable to start transition " + obj + " for container " + viewGroup + '.').toString());
+                            throw new IllegalStateException(("Unable to start transition " + obj + " for container " + viewGroup2 + '.').toString());
                         }
-                        objectRef.element = new C06162(this.this$0, viewGroup);
+                        objectRef.element = new AnonymousClass2(this.this$0, viewGroup2);
                         if (FragmentManager.isLoggingEnabled(2)) {
                             Log.v(FragmentManager.TAG, "Started executing operations from " + this.this$0.getFirstOut() + " to " + this.this$0.getLastIn());
                         }
                     }
 
-                    /* JADX INFO: renamed from: androidx.fragment.app.DefaultSpecialEffectsController$TransitionEffect$onStart$4$2 */
-                    static final class C06162 extends Lambda implements Function0 {
+                    /* JADX INFO: renamed from: androidx.fragment.app.DefaultSpecialEffectsController$TransitionEffect$onStart$4$2, reason: invalid class name */
+                    static final class AnonymousClass2 extends Lambda implements Function0 {
                         final /* synthetic */ ViewGroup $container;
                         final /* synthetic */ DefaultSpecialEffectsController.TransitionEffect this$0;
 
                         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-                        C06162(DefaultSpecialEffectsController.TransitionEffect transitionEffect, ViewGroup viewGroup) {
+                        AnonymousClass2(DefaultSpecialEffectsController.TransitionEffect transitionEffect, ViewGroup viewGroup) {
                             super(0);
                             this.this$0 = transitionEffect;
                             this.$container = viewGroup;
                         }
 
-                        @Override // kotlin.jvm.functions.Function0
                         public /* bridge */ /* synthetic */ Object invoke() {
-                            m2407invoke();
+                            m262invoke();
                             return Unit.INSTANCE;
                         }
 
                         /* JADX INFO: renamed from: invoke, reason: collision with other method in class */
-                        public final void m2407invoke() {
+                        public final void m262invoke() {
                             if (FragmentManager.isLoggingEnabled(2)) {
                                 Log.v(FragmentManager.TAG, "Animating to start");
                             }
@@ -760,7 +755,7 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
                                   (r2v0 'transitionEffect' androidx.fragment.app.DefaultSpecialEffectsController$TransitionEffect A[DONT_INLINE])
                                   (r4v1 'viewGroup' android.view.ViewGroup A[DONT_INLINE])
                                  A[MD:(androidx.fragment.app.DefaultSpecialEffectsController$TransitionEffect, android.view.ViewGroup):void (m), WRAPPED] call: androidx.fragment.app.DefaultSpecialEffectsController$TransitionEffect$onStart$4$2$$ExternalSyntheticLambda0.<init>(androidx.fragment.app.DefaultSpecialEffectsController$TransitionEffect, android.view.ViewGroup):void type: CONSTRUCTOR)
-                                 VIRTUAL call: androidx.fragment.app.FragmentTransitionImpl.animateToStart(java.lang.Object, java.lang.Runnable):void A[MD:(java.lang.Object, java.lang.Runnable):void (m)] in method: androidx.fragment.app.DefaultSpecialEffectsController$TransitionEffect$onStart$4.2.invoke():void, file: classes.dex
+                                 VIRTUAL call: androidx.fragment.app.FragmentTransitionImpl.animateToStart(java.lang.Object, java.lang.Runnable):void A[MD:(java.lang.Object, java.lang.Runnable):void (m)] in method: androidx.fragment.app.DefaultSpecialEffectsController$TransitionEffect$onStart$4.2.invoke():void, file: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex
                                 	at jadx.core.codegen.InsnGen.makeInsn(InsnGen.java:310)
                                 	at jadx.core.codegen.InsnGen.makeInsn(InsnGen.java:273)
                                 	at jadx.core.codegen.RegionGen.makeSimpleBlock(RegionGen.java:94)
@@ -773,110 +768,10 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
                                 	at jadx.core.codegen.ClassGen.addMethodCode(ClassGen.java:420)
                                 	at jadx.core.codegen.ClassGen.addMethod(ClassGen.java:345)
                                 	at jadx.core.codegen.ClassGen.lambda$addInnerClsAndMethods$2(ClassGen.java:299)
-                                	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(Unknown Source)
-                                	at java.base/java.util.ArrayList.forEach(Unknown Source)
-                                	at java.base/java.util.stream.SortedOps$RefSortingSink.end(Unknown Source)
-                                	at java.base/java.util.stream.Sink$ChainedReference.end(Unknown Source)
-                                	at java.base/java.util.stream.ReferencePipeline$7$1FlatMap.end(Unknown Source)
-                                	at java.base/java.util.stream.AbstractPipeline.copyInto(Unknown Source)
-                                	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(Unknown Source)
-                                	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(Unknown Source)
-                                	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(Unknown Source)
-                                	at java.base/java.util.stream.AbstractPipeline.evaluate(Unknown Source)
-                                	at java.base/java.util.stream.ReferencePipeline.forEach(Unknown Source)
-                                	at jadx.core.codegen.ClassGen.addInnerClsAndMethods(ClassGen.java:295)
-                                	at jadx.core.codegen.ClassGen.addClassBody(ClassGen.java:284)
-                                	at jadx.core.codegen.ClassGen.addClassBody(ClassGen.java:268)
-                                	at jadx.core.codegen.ClassGen.addClassCode(ClassGen.java:160)
-                                	at jadx.core.codegen.ClassGen.addInnerClass(ClassGen.java:320)
-                                	at jadx.core.codegen.ClassGen.lambda$addInnerClsAndMethods$2(ClassGen.java:297)
-                                	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(Unknown Source)
-                                	at java.base/java.util.ArrayList.forEach(Unknown Source)
-                                	at java.base/java.util.stream.SortedOps$RefSortingSink.end(Unknown Source)
-                                	at java.base/java.util.stream.Sink$ChainedReference.end(Unknown Source)
-                                	at java.base/java.util.stream.ReferencePipeline$7$1FlatMap.end(Unknown Source)
-                                	at java.base/java.util.stream.AbstractPipeline.copyInto(Unknown Source)
-                                	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(Unknown Source)
-                                	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(Unknown Source)
-                                	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(Unknown Source)
-                                	at java.base/java.util.stream.AbstractPipeline.evaluate(Unknown Source)
-                                	at java.base/java.util.stream.ReferencePipeline.forEach(Unknown Source)
-                                	at jadx.core.codegen.ClassGen.addInnerClsAndMethods(ClassGen.java:295)
-                                	at jadx.core.codegen.ClassGen.addClassBody(ClassGen.java:284)
-                                	at jadx.core.codegen.InsnGen.inlineAnonymousConstructor(InsnGen.java:845)
-                                	at jadx.core.codegen.InsnGen.makeConstructor(InsnGen.java:730)
-                                	at jadx.core.codegen.InsnGen.makeInsnBody(InsnGen.java:418)
-                                	at jadx.core.codegen.InsnGen.addWrappedArg(InsnGen.java:145)
-                                	at jadx.core.codegen.InsnGen.addArg(InsnGen.java:121)
-                                	at jadx.core.codegen.InsnGen.addArg(InsnGen.java:108)
-                                	at jadx.core.codegen.InsnGen.generateMethodArguments(InsnGen.java:1143)
-                                	at jadx.core.codegen.InsnGen.makeInvoke(InsnGen.java:910)
-                                	at jadx.core.codegen.InsnGen.makeInsnBody(InsnGen.java:422)
-                                	at jadx.core.codegen.InsnGen.makeInsn(InsnGen.java:303)
-                                	at jadx.core.codegen.InsnGen.makeInsn(InsnGen.java:273)
-                                	at jadx.core.codegen.RegionGen.makeSimpleBlock(RegionGen.java:94)
-                                	at jadx.core.dex.nodes.IBlock.generate(IBlock.java:15)
-                                	at jadx.core.codegen.RegionGen.makeRegion(RegionGen.java:66)
-                                	at jadx.core.dex.regions.Region.generate(Region.java:35)
-                                	at jadx.core.codegen.RegionGen.makeRegion(RegionGen.java:66)
-                                	at jadx.core.codegen.RegionGen.makeRegionIndent(RegionGen.java:83)
-                                	at jadx.core.codegen.RegionGen.makeIf(RegionGen.java:126)
-                                	at jadx.core.dex.regions.conditions.IfRegion.generate(IfRegion.java:90)
-                                	at jadx.core.codegen.RegionGen.makeRegion(RegionGen.java:66)
-                                	at jadx.core.dex.regions.Region.generate(Region.java:35)
-                                	at jadx.core.codegen.RegionGen.makeRegion(RegionGen.java:66)
-                                	at jadx.core.dex.regions.Region.generate(Region.java:35)
-                                	at jadx.core.codegen.RegionGen.makeRegion(RegionGen.java:66)
-                                	at jadx.core.dex.regions.Region.generate(Region.java:35)
-                                	at jadx.core.codegen.RegionGen.makeRegion(RegionGen.java:66)
-                                	at jadx.core.dex.regions.Region.generate(Region.java:35)
-                                	at jadx.core.codegen.RegionGen.makeRegion(RegionGen.java:66)
-                                	at jadx.core.codegen.MethodGen.addRegionInsns(MethodGen.java:291)
-                                	at jadx.core.codegen.MethodGen.addInstructions(MethodGen.java:270)
-                                	at jadx.core.codegen.ClassGen.addMethodCode(ClassGen.java:420)
-                                	at jadx.core.codegen.ClassGen.addMethod(ClassGen.java:345)
-                                	at jadx.core.codegen.ClassGen.lambda$addInnerClsAndMethods$2(ClassGen.java:299)
-                                	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(Unknown Source)
-                                	at java.base/java.util.ArrayList.forEach(Unknown Source)
-                                	at java.base/java.util.stream.SortedOps$RefSortingSink.end(Unknown Source)
-                                	at java.base/java.util.stream.Sink$ChainedReference.end(Unknown Source)
-                                	at java.base/java.util.stream.ReferencePipeline$7$1FlatMap.end(Unknown Source)
-                                	at java.base/java.util.stream.AbstractPipeline.copyInto(Unknown Source)
-                                	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(Unknown Source)
-                                	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(Unknown Source)
-                                	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(Unknown Source)
-                                	at java.base/java.util.stream.AbstractPipeline.evaluate(Unknown Source)
-                                	at java.base/java.util.stream.ReferencePipeline.forEach(Unknown Source)
-                                	at jadx.core.codegen.ClassGen.addInnerClsAndMethods(ClassGen.java:295)
-                                	at jadx.core.codegen.ClassGen.addClassBody(ClassGen.java:284)
-                                	at jadx.core.codegen.ClassGen.addClassBody(ClassGen.java:268)
-                                	at jadx.core.codegen.ClassGen.addClassCode(ClassGen.java:160)
-                                	at jadx.core.codegen.ClassGen.addInnerClass(ClassGen.java:320)
-                                	at jadx.core.codegen.ClassGen.lambda$addInnerClsAndMethods$2(ClassGen.java:297)
-                                	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(Unknown Source)
-                                	at java.base/java.util.ArrayList.forEach(Unknown Source)
-                                	at java.base/java.util.stream.SortedOps$RefSortingSink.end(Unknown Source)
-                                	at java.base/java.util.stream.Sink$ChainedReference.end(Unknown Source)
-                                	at java.base/java.util.stream.ReferencePipeline$7$1FlatMap.end(Unknown Source)
-                                	at java.base/java.util.stream.AbstractPipeline.copyInto(Unknown Source)
-                                	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(Unknown Source)
-                                	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(Unknown Source)
-                                	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(Unknown Source)
-                                	at java.base/java.util.stream.AbstractPipeline.evaluate(Unknown Source)
-                                	at java.base/java.util.stream.ReferencePipeline.forEach(Unknown Source)
-                                	at jadx.core.codegen.ClassGen.addInnerClsAndMethods(ClassGen.java:295)
-                                	at jadx.core.codegen.ClassGen.addClassBody(ClassGen.java:284)
-                                	at jadx.core.codegen.ClassGen.addClassBody(ClassGen.java:268)
-                                	at jadx.core.codegen.ClassGen.addClassCode(ClassGen.java:160)
-                                	at jadx.core.codegen.ClassGen.makeClass(ClassGen.java:104)
-                                	at jadx.core.codegen.CodeGen.wrapCodeGen(CodeGen.java:45)
-                                	at jadx.core.codegen.CodeGen.generateJavaCode(CodeGen.java:34)
-                                	at jadx.core.codegen.CodeGen.generate(CodeGen.java:22)
-                                	at jadx.core.ProcessClass.process(ProcessClass.java:89)
-                                	at jadx.core.ProcessClass.generateCode(ProcessClass.java:127)
-                                	at jadx.core.dex.nodes.ClassNode.generateClassCode(ClassNode.java:405)
-                                	at jadx.core.dex.nodes.ClassNode.decompile(ClassNode.java:393)
-                                	at jadx.core.dex.nodes.ClassNode.getCode(ClassNode.java:343)
+                                	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+                                	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+                                	at java.base/java.util.stream.SortedOps$RefSortingSink.end(SortedOps.java:395)
+                                	at java.base/java.util.stream.Sink$ChainedReference.end(Sink.java:261)
                                 Caused by: jadx.core.utils.exceptions.JadxRuntimeException: Expected class to be processed at this point, class: androidx.fragment.app.DefaultSpecialEffectsController$TransitionEffect$onStart$4$2$$ExternalSyntheticLambda0, state: NOT_LOADED
                                 	at jadx.core.dex.nodes.ClassNode.ensureProcessed(ClassNode.java:306)
                                 	at jadx.core.codegen.InsnGen.inlineAnonymousConstructor(InsnGen.java:807)
@@ -889,7 +784,7 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
                                 	at jadx.core.codegen.InsnGen.makeInvoke(InsnGen.java:910)
                                 	at jadx.core.codegen.InsnGen.makeInsnBody(InsnGen.java:422)
                                 	at jadx.core.codegen.InsnGen.makeInsn(InsnGen.java:303)
-                                	... 115 more
+                                	... 15 more
                                 */
                             /*
                                 this = this;
@@ -912,19 +807,19 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
                                 r0.animateToStart(r1, r3)
                                 return
                             */
-                            throw new UnsupportedOperationException("Method not decompiled: androidx.fragment.app.DefaultSpecialEffectsController$TransitionEffect$onStart$4.C06162.m2407invoke():void");
+                            throw new UnsupportedOperationException("Method not decompiled: androidx.fragment.app.DefaultSpecialEffectsController$TransitionEffect$onStart$4.AnonymousClass2.m262invoke():void");
                         }
 
                         /* JADX INFO: Access modifiers changed from: private */
-                        public static final void invoke$lambda$1(DefaultSpecialEffectsController.TransitionEffect this$0, ViewGroup container) {
-                            Intrinsics.checkNotNullParameter(this$0, "this$0");
-                            Intrinsics.checkNotNullParameter(container, "$container");
-                            Iterator it = this$0.getTransitionInfos().iterator();
+                        public static final void invoke$lambda$1(DefaultSpecialEffectsController.TransitionEffect transitionEffect, ViewGroup viewGroup) {
+                            Intrinsics.checkNotNullParameter(transitionEffect, "this$0");
+                            Intrinsics.checkNotNullParameter(viewGroup, "$container");
+                            Iterator it = transitionEffect.getTransitionInfos().iterator();
                             while (it.hasNext()) {
                                 SpecialEffectsController.Operation operation = ((DefaultSpecialEffectsController.TransitionInfo) it.next()).getOperation();
                                 View view = operation.getFragment().getView();
                                 if (view != null) {
-                                    operation.getFinalState().applyState(view, container);
+                                    operation.getFinalState().applyState(view, viewGroup);
                                 }
                             }
                         }
@@ -934,38 +829,38 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
         }
 
         /* JADX INFO: Access modifiers changed from: private */
-        public static final void onStart$lambda$6$lambda$4(Ref.ObjectRef seekCancelLambda) {
-            Intrinsics.checkNotNullParameter(seekCancelLambda, "$seekCancelLambda");
-            Function0 function0 = (Function0) seekCancelLambda.element;
+        public static final void onStart$lambda$6$lambda$4(Ref.ObjectRef objectRef) {
+            Intrinsics.checkNotNullParameter(objectRef, "$seekCancelLambda");
+            Function0 function0 = (Function0) objectRef.element;
             if (function0 != null) {
                 function0.invoke();
             }
         }
 
         /* JADX INFO: Access modifiers changed from: private */
-        public static final void onStart$lambda$6$lambda$5(SpecialEffectsController.Operation operation, TransitionEffect this$0) {
+        public static final void onStart$lambda$6$lambda$5(SpecialEffectsController.Operation operation, TransitionEffect transitionEffect) {
             Intrinsics.checkNotNullParameter(operation, "$operation");
-            Intrinsics.checkNotNullParameter(this$0, "this$0");
+            Intrinsics.checkNotNullParameter(transitionEffect, "this$0");
             if (FragmentManager.isLoggingEnabled(2)) {
                 Log.v(FragmentManager.TAG, "Transition for operation " + operation + " has completed");
             }
-            operation.completeEffect(this$0);
+            operation.completeEffect(transitionEffect);
         }
 
         @Override // androidx.fragment.app.SpecialEffectsController.Effect
-        public void onProgress(BackEventCompat backEvent, ViewGroup container) {
-            Intrinsics.checkNotNullParameter(backEvent, "backEvent");
-            Intrinsics.checkNotNullParameter(container, "container");
+        public void onProgress(BackEventCompat backEventCompat, ViewGroup viewGroup) {
+            Intrinsics.checkNotNullParameter(backEventCompat, "backEvent");
+            Intrinsics.checkNotNullParameter(viewGroup, "container");
             Object obj = this.controller;
             if (obj != null) {
-                this.transitionImpl.setCurrentPlayTime(obj, backEvent.getProgress());
+                this.transitionImpl.setCurrentPlayTime(obj, backEventCompat.getProgress());
             }
         }
 
         @Override // androidx.fragment.app.SpecialEffectsController.Effect
-        public void onCommit(final ViewGroup container) {
-            Intrinsics.checkNotNullParameter(container, "container");
-            if (container.isLaidOut()) {
+        public void onCommit(final ViewGroup viewGroup) {
+            Intrinsics.checkNotNullParameter(viewGroup, "container");
+            if (viewGroup.isLaidOut()) {
                 Object obj = this.controller;
                 if (obj != null) {
                     FragmentTransitionImpl fragmentTransitionImpl = this.transitionImpl;
@@ -977,7 +872,7 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
                     }
                     return;
                 }
-                Pair pairCreateMergedTransition = createMergedTransition(container, this.lastIn, this.firstOut);
+                Pair pairCreateMergedTransition = createMergedTransition(viewGroup, this.lastIn, this.firstOut);
                 ArrayList arrayList = (ArrayList) pairCreateMergedTransition.component1();
                 final Object objComponent2 = pairCreateMergedTransition.component2();
                 List list = this.transitionInfos;
@@ -994,21 +889,20 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
                         }
                     });
                 }
-                runTransition(arrayList, container, new Function0() { // from class: androidx.fragment.app.DefaultSpecialEffectsController$TransitionEffect$onCommit$4
+                runTransition(arrayList, viewGroup, new Function0() { // from class: androidx.fragment.app.DefaultSpecialEffectsController$TransitionEffect$onCommit$4
                     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                     {
                         super(0);
                     }
 
-                    @Override // kotlin.jvm.functions.Function0
                     public /* bridge */ /* synthetic */ Object invoke() {
-                        m2404invoke();
+                        m259invoke();
                         return Unit.INSTANCE;
                     }
 
                     /* JADX INFO: renamed from: invoke, reason: collision with other method in class */
-                    public final void m2404invoke() {
-                        this.this$0.getTransitionImpl().beginDelayedTransition(container, objComponent2);
+                    public final void m259invoke() {
+                        this.this$0.getTransitionImpl().beginDelayedTransition(viewGroup, objComponent2);
                     }
                 });
                 if (FragmentManager.isLoggingEnabled(2)) {
@@ -1020,20 +914,20 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
             for (TransitionInfo transitionInfo : this.transitionInfos) {
                 SpecialEffectsController.Operation operation2 = transitionInfo.getOperation();
                 if (FragmentManager.isLoggingEnabled(2)) {
-                    Log.v(FragmentManager.TAG, "SpecialEffectsController: Container " + container + " has not been laid out. Completing operation " + operation2);
+                    Log.v(FragmentManager.TAG, "SpecialEffectsController: Container " + viewGroup + " has not been laid out. Completing operation " + operation2);
                 }
                 transitionInfo.getOperation().completeEffect(this);
             }
         }
 
         /* JADX INFO: Access modifiers changed from: private */
-        public static final void onCommit$lambda$11$lambda$10(SpecialEffectsController.Operation operation, TransitionEffect this$0) {
+        public static final void onCommit$lambda$11$lambda$10(SpecialEffectsController.Operation operation, TransitionEffect transitionEffect) {
             Intrinsics.checkNotNullParameter(operation, "$operation");
-            Intrinsics.checkNotNullParameter(this$0, "this$0");
+            Intrinsics.checkNotNullParameter(transitionEffect, "this$0");
             if (FragmentManager.isLoggingEnabled(2)) {
                 Log.v(FragmentManager.TAG, "Transition for operation " + operation + " has completed");
             }
-            operation.completeEffect(this$0);
+            operation.completeEffect(transitionEffect);
         }
 
         private final Pair createMergedTransition(ViewGroup viewGroup, final SpecialEffectsController.Operation operation, final SpecialEffectsController.Operation operation2) {
@@ -1130,9 +1024,9 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
                         if (FragmentManager.isLoggingEnabled(2)) {
                             Log.v(FragmentManager.TAG, "Entering Transition: " + objCloneTransition);
                             Log.v(FragmentManager.TAG, ">>>>> EnteringViews <<<<<");
-                            for (View transitioningViews : arrayList2) {
-                                Intrinsics.checkNotNullExpressionValue(transitioningViews, "transitioningViews");
-                                Log.v(FragmentManager.TAG, "View: " + transitioningViews);
+                            for (View view5 : arrayList2) {
+                                Intrinsics.checkNotNullExpressionValue(view5, "transitioningViews");
+                                Log.v(FragmentManager.TAG, "View: " + view5);
                             }
                         }
                     } else {
@@ -1140,9 +1034,9 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
                         if (FragmentManager.isLoggingEnabled(2)) {
                             Log.v(FragmentManager.TAG, "Exiting Transition: " + objCloneTransition);
                             Log.v(FragmentManager.TAG, ">>>>> ExitingViews <<<<<");
-                            for (View transitioningViews2 : arrayList2) {
-                                Intrinsics.checkNotNullExpressionValue(transitioningViews2, "transitioningViews");
-                                Log.v(FragmentManager.TAG, "View: " + transitioningViews2);
+                            for (View view6 : arrayList2) {
+                                Intrinsics.checkNotNullExpressionValue(view6, "transitioningViews");
+                                Log.v(FragmentManager.TAG, "View: " + view6);
                             }
                         }
                     }
@@ -1163,22 +1057,22 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
         }
 
         /* JADX INFO: Access modifiers changed from: private */
-        public static final void createMergedTransition$lambda$12(SpecialEffectsController.Operation operation, SpecialEffectsController.Operation operation2, TransitionEffect this$0) {
-            Intrinsics.checkNotNullParameter(this$0, "this$0");
-            FragmentTransition.callSharedElementStartEnd(operation.getFragment(), operation2.getFragment(), this$0.isPop, this$0.lastInViews, false);
+        public static final void createMergedTransition$lambda$12(SpecialEffectsController.Operation operation, SpecialEffectsController.Operation operation2, TransitionEffect transitionEffect) {
+            Intrinsics.checkNotNullParameter(transitionEffect, "this$0");
+            FragmentTransition.callSharedElementStartEnd(operation.getFragment(), operation2.getFragment(), transitionEffect.isPop, transitionEffect.lastInViews, false);
         }
 
         /* JADX INFO: Access modifiers changed from: private */
-        public static final void createMergedTransition$lambda$13(FragmentTransitionImpl impl, View view, Rect lastInEpicenterRect) {
-            Intrinsics.checkNotNullParameter(impl, "$impl");
-            Intrinsics.checkNotNullParameter(lastInEpicenterRect, "$lastInEpicenterRect");
-            impl.getBoundsOnScreen(view, lastInEpicenterRect);
+        public static final void createMergedTransition$lambda$13(FragmentTransitionImpl fragmentTransitionImpl, View view, Rect rect) {
+            Intrinsics.checkNotNullParameter(fragmentTransitionImpl, "$impl");
+            Intrinsics.checkNotNullParameter(rect, "$lastInEpicenterRect");
+            fragmentTransitionImpl.getBoundsOnScreen(view, rect);
         }
 
         /* JADX INFO: Access modifiers changed from: private */
-        public static final void createMergedTransition$lambda$14(ArrayList transitioningViews) {
-            Intrinsics.checkNotNullParameter(transitioningViews, "$transitioningViews");
-            FragmentTransition.setViewVisibility(transitioningViews, 4);
+        public static final void createMergedTransition$lambda$14(ArrayList arrayList) {
+            Intrinsics.checkNotNullParameter(arrayList, "$transitioningViews");
+            FragmentTransition.setViewVisibility(arrayList, 4);
         }
 
         private final void runTransition(ArrayList arrayList, ViewGroup viewGroup, Function0 function0) {
@@ -1187,15 +1081,15 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
             if (FragmentManager.isLoggingEnabled(2)) {
                 Log.v(FragmentManager.TAG, ">>>>> Beginning transition <<<<<");
                 Log.v(FragmentManager.TAG, ">>>>> SharedElementFirstOutViews <<<<<");
-                for (Object sharedElementFirstOutViews : this.sharedElementFirstOutViews) {
-                    Intrinsics.checkNotNullExpressionValue(sharedElementFirstOutViews, "sharedElementFirstOutViews");
-                    View view = (View) sharedElementFirstOutViews;
+                for (Object obj : this.sharedElementFirstOutViews) {
+                    Intrinsics.checkNotNullExpressionValue(obj, "sharedElementFirstOutViews");
+                    View view = (View) obj;
                     Log.v(FragmentManager.TAG, "View: " + view + " Name: " + ViewCompat.getTransitionName(view));
                 }
                 Log.v(FragmentManager.TAG, ">>>>> SharedElementLastInViews <<<<<");
-                for (Object sharedElementLastInViews : this.sharedElementLastInViews) {
-                    Intrinsics.checkNotNullExpressionValue(sharedElementLastInViews, "sharedElementLastInViews");
-                    View view2 = (View) sharedElementLastInViews;
+                for (Object obj2 : this.sharedElementLastInViews) {
+                    Intrinsics.checkNotNullExpressionValue(obj2, "sharedElementLastInViews");
+                    View view2 = (View) obj2;
                     Log.v(FragmentManager.TAG, "View: " + view2 + " Name: " + ViewCompat.getTransitionName(view2));
                 }
             }
@@ -1206,8 +1100,8 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
         }
 
         @Override // androidx.fragment.app.SpecialEffectsController.Effect
-        public void onCancel(ViewGroup container) {
-            Intrinsics.checkNotNullParameter(container, "container");
+        public void onCancel(ViewGroup viewGroup) {
+            Intrinsics.checkNotNullParameter(viewGroup, "container");
             this.transitionSignal.cancel();
         }
 
@@ -1223,10 +1117,10 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
                 }
                 int childCount = viewGroup.getChildCount();
                 for (int i = 0; i < childCount; i++) {
-                    View child = viewGroup.getChildAt(i);
-                    if (child.getVisibility() == 0) {
-                        Intrinsics.checkNotNullExpressionValue(child, "child");
-                        captureTransitioningViews(arrayList, child);
+                    View childAt = viewGroup.getChildAt(i);
+                    if (childAt.getVisibility() == 0) {
+                        Intrinsics.checkNotNullExpressionValue(childAt, "child");
+                        captureTransitioningViews(arrayList, childAt);
                     }
                 }
                 return;
@@ -1239,7 +1133,7 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
     }
 
     @RequiresApi(24)
-    @Metadata(m1835d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0000\bÁ\u0002\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0010\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006H\u0007¨\u0006\u0007"}, m1836d2 = {"Landroidx/fragment/app/DefaultSpecialEffectsController$Api24Impl;", "", "()V", "totalDuration", "", "animatorSet", "Landroid/animation/AnimatorSet;", "fragment_release"}, m1837k = 1, m1838mv = {1, 8, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0000\bÁ\u0002\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0010\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006H\u0007¨\u0006\u0007"}, d2 = {"Landroidx/fragment/app/DefaultSpecialEffectsController$Api24Impl;", "", "()V", "totalDuration", "", "animatorSet", "Landroid/animation/AnimatorSet;", "fragment_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
     public static final class Api24Impl {
 
         @NotNull
@@ -1256,7 +1150,7 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
     }
 
     @RequiresApi(26)
-    @Metadata(m1835d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\t\n\u0000\bÁ\u0002\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0010\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006H\u0007J\u0018\u0010\u0007\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\tH\u0007¨\u0006\n"}, m1836d2 = {"Landroidx/fragment/app/DefaultSpecialEffectsController$Api26Impl;", "", "()V", "reverse", "", "animatorSet", "Landroid/animation/AnimatorSet;", "setCurrentPlayTime", "time", "", "fragment_release"}, m1837k = 1, m1838mv = {1, 8, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\t\n\u0000\bÁ\u0002\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0010\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006H\u0007J\u0018\u0010\u0007\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\tH\u0007¨\u0006\n"}, d2 = {"Landroidx/fragment/app/DefaultSpecialEffectsController$Api26Impl;", "", "()V", "reverse", "", "animatorSet", "Landroid/animation/AnimatorSet;", "setCurrentPlayTime", "time", "", "fragment_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
     public static final class Api26Impl {
 
         @NotNull
@@ -1356,9 +1250,9 @@ public final class DefaultSpecialEffectsController extends SpecialEffectsControl
                     }
                     sharedElementTargetNames = lastIn.getFragment().getSharedElementTargetNames();
                     Intrinsics.checkNotNullExpressionValue(sharedElementTargetNames, "lastIn.fragment.sharedElementTargetNames");
-                    Pair pairM1842to = !isPop ? TuplesKt.m1842to(firstOut.getFragment().getExitTransitionCallback(), lastIn.getFragment().getEnterTransitionCallback()) : TuplesKt.m1842to(firstOut.getFragment().getEnterTransitionCallback(), lastIn.getFragment().getExitTransitionCallback());
-                    SharedElementCallback sharedElementCallback = (SharedElementCallback) pairM1842to.component1();
-                    SharedElementCallback sharedElementCallback2 = (SharedElementCallback) pairM1842to.component2();
+                    Pair pair = !isPop ? TuplesKt.to(firstOut.getFragment().getExitTransitionCallback(), lastIn.getFragment().getEnterTransitionCallback()) : TuplesKt.to(firstOut.getFragment().getEnterTransitionCallback(), lastIn.getFragment().getExitTransitionCallback());
+                    SharedElementCallback sharedElementCallback = (SharedElementCallback) pair.component1();
+                    SharedElementCallback sharedElementCallback2 = (SharedElementCallback) pair.component2();
                     int size2 = sharedElementSourceNames.size();
                     int i3 = 0;
                     arrayList3 = arrayList5;

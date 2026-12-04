@@ -1,14 +1,15 @@
 package androidx.test.espresso.core.internal.deps.guava.collect;
 
 import androidx.test.espresso.core.internal.deps.guava.base.Function;
+import ch.qos.logback.core.CoreConstants;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class Maps {
 
-    /* JADX INFO: renamed from: androidx.test.espresso.core.internal.deps.guava.collect.Maps$1 */
-    abstract class AbstractC13991 extends TransformedIterator {
+    /* JADX INFO: renamed from: androidx.test.espresso.core.internal.deps.guava.collect.Maps$1, reason: invalid class name */
+    abstract class AnonymousClass1 extends TransformedIterator {
     }
 
     private enum EntryFunction implements Function<Map.Entry<?, ?>, Object> {
@@ -35,7 +36,7 @@ public final class Maps {
             }
         };
 
-        /* synthetic */ EntryFunction(AbstractC13991 abstractC13991) {
+        /* synthetic */ EntryFunction(AnonymousClass1 anonymousClass1) {
             this();
         }
     }
@@ -46,7 +47,7 @@ public final class Maps {
 
     static String toStringImpl(Map map) {
         StringBuilder sbNewStringBuilderForCollection = Collections2.newStringBuilderForCollection(map.size());
-        sbNewStringBuilderForCollection.append('{');
+        sbNewStringBuilderForCollection.append(CoreConstants.CURLY_LEFT);
         boolean z = true;
         for (Map.Entry entry : map.entrySet()) {
             if (!z) {
@@ -57,7 +58,7 @@ public final class Maps {
             sbNewStringBuilderForCollection.append(entry.getValue());
             z = false;
         }
-        sbNewStringBuilderForCollection.append('}');
+        sbNewStringBuilderForCollection.append(CoreConstants.CURLY_RIGHT);
         return sbNewStringBuilderForCollection.toString();
     }
 

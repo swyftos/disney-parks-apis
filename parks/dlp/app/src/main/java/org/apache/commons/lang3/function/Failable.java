@@ -17,7 +17,7 @@ import java.util.stream.Stream;
 import org.apache.commons.lang3.exception.ExceptionUtils;
 import org.apache.commons.lang3.stream.Streams;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class Failable {
     public static <T, U, E extends Throwable> void accept(final FailableBiConsumer<T, U, E> failableBiConsumer, final T t, final U u) {
         run(failableBiConsumer, new FailableRunnable() { // from class: org.apache.commons.lang3.function.Failable$$ExternalSyntheticLambda8
@@ -312,7 +312,7 @@ public class Failable {
                 }
             };
         }
-        Streams.m1973of(failableRunnableArr).forEach(new Consumer() { // from class: org.apache.commons.lang3.function.Failable$$ExternalSyntheticLambda14
+        Streams.of(failableRunnableArr).forEach(new Consumer() { // from class: org.apache.commons.lang3.function.Failable$$ExternalSyntheticLambda14
             @Override // java.util.function.Consumer
             public final void accept(Object obj) {
                 Objects.requireNonNull((FailableRunnable) obj, "runnable");

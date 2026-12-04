@@ -15,14 +15,14 @@ import kotlin.reflect.jvm.internal.impl.load.java.structure.JavaConstructor;
 import kotlin.reflect.jvm.internal.impl.load.java.structure.JavaValueParameter;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nReflectJavaConstructor.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ReflectJavaConstructor.kt\norg/jetbrains/kotlin/descriptors/runtime/structure/ReflectJavaConstructor\n+ 2 _Arrays.kt\nkotlin/collections/ArraysKt___ArraysKt\n*L\n1#1,51:1\n11165#2:52\n11500#2,3:53\n*S KotlinDebug\n*F\n+ 1 ReflectJavaConstructor.kt\norg/jetbrains/kotlin/descriptors/runtime/structure/ReflectJavaConstructor\n*L\n49#1:52\n49#1:53,3\n*E\n"})
 public final class ReflectJavaConstructor extends ReflectJavaMember implements JavaConstructor {
     private final Constructor member;
 
-    public ReflectJavaConstructor(@NotNull Constructor<?> member) {
-        Intrinsics.checkNotNullParameter(member, "member");
-        this.member = member;
+    public ReflectJavaConstructor(@NotNull Constructor<?> constructor) {
+        Intrinsics.checkNotNullParameter(constructor, "member");
+        this.member = constructor;
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.descriptors.runtime.structure.ReflectJavaMember

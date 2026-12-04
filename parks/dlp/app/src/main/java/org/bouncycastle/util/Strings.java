@@ -1,6 +1,5 @@
 package org.bouncycastle.util;
 
-import androidx.media3.extractor.p007ts.PsExtractor;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
@@ -9,9 +8,11 @@ import java.security.PrivilegedAction;
 import java.util.ArrayList;
 import java.util.Vector;
 import org.apache.commons.lang3.SystemProperties;
+import org.bouncycastle.asn1.cmp.PKIFailureInfo;
+import org.bouncycastle.asn1.eac.CertificateHolderAuthorization;
 import org.bouncycastle.util.encoders.UTF8;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class Strings {
     private static String LINE_SEPARATOR;
 
@@ -71,10 +72,10 @@ public final class Strings {
                     }
                 });
             } catch (Exception unused) {
-                LINE_SEPARATOR = "\n";
+                LINE_SEPARATOR = String.format("%n", new Object[0]);
             }
         } catch (Exception unused2) {
-            LINE_SEPARATOR = String.format("%n", new Object[0]);
+            LINE_SEPARATOR = "\n";
         }
     }
 
@@ -182,7 +183,7 @@ public final class Strings {
             if (c >= 128) {
                 if (c < 2048) {
                     i = c;
-                    i2 = (c >> 6) | 192;
+                    i2 = (c >> 6) | CertificateHolderAuthorization.CVCA;
                 } else {
                     if (c < 55296 || c > 57343) {
                         i = c;
@@ -201,8 +202,8 @@ public final class Strings {
                             throw new IllegalStateException("invalid UTF-16 codepoint");
                         }
                         i = c;
-                        int i5 = (((c & 1023) << 10) | (c2 & 1023)) + 65536;
-                        outputStream.write((i5 >> 18) | PsExtractor.VIDEO_STREAM_MASK);
+                        int i5 = (((c & 1023) << 10) | (c2 & 1023)) + PKIFailureInfo.notAuthorized;
+                        outputStream.write((i5 >> 18) | 240);
                         outputStream.write(((i5 >> 12) & 63) | 128);
                         outputStream.write(((i5 >> 6) & 63) | 128);
                         i3 = i5;

@@ -2,16 +2,15 @@ package androidx.webkit;
 
 import android.content.Context;
 import androidx.annotation.NonNull;
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import androidx.webkit.internal.ApiHelperForP;
 import androidx.webkit.internal.WebViewFeatureInternal;
 import java.io.File;
 import java.lang.reflect.Field;
 import java.util.HashMap;
 import java.util.concurrent.atomic.AtomicReference;
-import org.chromium.support_lib_boundary.ProcessGlobalConfigConstants;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ProcessGlobalConfig {
     String mCacheDirectoryBasePath;
     String mDataDirectoryBasePath;
@@ -66,18 +65,18 @@ public class ProcessGlobalConfig {
             if (WebViewFeatureInternal.STARTUP_FEATURE_SET_DATA_DIRECTORY_SUFFIX.isSupportedByFramework()) {
                 ApiHelperForP.setDataDirectorySuffix(processGlobalConfig.mDataDirectorySuffix);
             } else {
-                map.put(ProcessGlobalConfigConstants.DATA_DIRECTORY_SUFFIX, processGlobalConfig.mDataDirectorySuffix);
+                map.put("DATA_DIRECTORY_SUFFIX", processGlobalConfig.mDataDirectorySuffix);
             }
         }
         String str = processGlobalConfig.mDataDirectoryBasePath;
         if (str != null) {
-            map.put(ProcessGlobalConfigConstants.DATA_DIRECTORY_BASE_PATH, str);
+            map.put("DATA_DIRECTORY_BASE_PATH", str);
         }
         String str2 = processGlobalConfig.mCacheDirectoryBasePath;
         if (str2 != null) {
-            map.put(ProcessGlobalConfigConstants.CACHE_DIRECTORY_BASE_PATH, str2);
+            map.put("CACHE_DIRECTORY_BASE_PATH", str2);
         }
-        if (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(sProcessGlobalConfig, null, map)) {
+        if (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(sProcessGlobalConfig, (Object) null, map)) {
             throw new RuntimeException("Attempting to set ProcessGlobalConfig#sProcessGlobalConfig when it was already set");
         }
     }

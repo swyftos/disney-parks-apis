@@ -17,14 +17,10 @@ import androidx.media3.extractor.ExtractorsFactory;
 import androidx.media3.extractor.PositionHolder;
 import androidx.media3.extractor.TrackOutput;
 import androidx.media3.extractor.WavUtil;
-import androidx.media3.extractor.p007ts.TsExtractor;
-import com.contentsquare.android.api.Currencies;
-import com.google.common.base.Ascii;
+import androidx.media3.extractor.ts.TsExtractor;
 import java.io.IOException;
-import org.bouncycastle.asn1.cmc.BodyPartID;
-import org.bouncycastle.bcpg.PublicKeyAlgorithmTags;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class WavExtractor implements Extractor {
     public static final ExtractorsFactory FACTORY = new ExtractorsFactory() { // from class: androidx.media3.extractor.wav.WavExtractor$$ExternalSyntheticLambda0
@@ -154,13 +150,13 @@ public final class WavExtractor implements Extractor {
         this.dataStartPosition = ((Long) pairSkipToSampleData.first).intValue();
         long jLongValue = ((Long) pairSkipToSampleData.second).longValue();
         long j = this.rf64SampleDataSize;
-        if (j != -1 && jLongValue == BodyPartID.bodyIdMax) {
+        if (j != -1 && jLongValue == 4294967295L) {
             jLongValue = j;
         }
         this.dataEndPosition = ((long) this.dataStartPosition) + jLongValue;
         long length = extractorInput.getLength();
         if (length != -1 && this.dataEndPosition > length) {
-            Log.m230w("WavExtractor", "Data exceeds input length: " + this.dataEndPosition + ", " + length);
+            Log.w("WavExtractor", "Data exceeds input length: " + this.dataEndPosition + ", " + length);
             this.dataEndPosition = length;
         }
         ((OutputWriter) Assertions.checkNotNull(this.outputWriter)).init(this.dataStartPosition, this.dataEndPosition);
@@ -241,7 +237,7 @@ public final class WavExtractor implements Extractor {
 
     private static final class ImaAdPcmOutputWriter implements OutputWriter {
         private static final int[] INDEX_TABLE = {-1, -1, -1, -1, 2, 4, 6, 8, -1, -1, -1, -1, 2, 4, 6, 8};
-        private static final int[] STEP_TABLE = {7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 19, 21, 23, 25, 28, 31, 34, 37, 41, 45, 50, 55, 60, 66, 73, 80, 88, 97, PublicKeyAlgorithmTags.EXPERIMENTAL_8, 118, TsExtractor.TS_STREAM_TYPE_HDMV_DTS, 143, 157, 173, 190, 209, Currencies.ETB, 253, 279, 307, 337, 371, Currencies.KPW, 449, 494, 544, Currencies.PGK, 658, 724, 796, 876, Currencies.XTS, 1060, 1166, 1282, 1411, 1552, 1707, 1878, 2066, 2272, 2499, 2749, 3024, 3327, 3660, 4026, 4428, 4871, 5358, 5894, 6484, 7132, 7845, 8630, 9493, 10442, 11487, 12635, 13899, 15289, 16818, 18500, 20350, 22385, 24623, 27086, 29794, 32767};
+        private static final int[] STEP_TABLE = {7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 19, 21, 23, 25, 28, 31, 34, 37, 41, 45, 50, 55, 60, 66, 73, 80, 88, 97, 107, 118, TsExtractor.TS_STREAM_TYPE_HDMV_DTS, 143, 157, 173, 190, 209, 230, 253, 279, 307, 337, 371, 408, 449, 494, 544, 598, 658, 724, 796, 876, 963, 1060, 1166, 1282, 1411, 1552, 1707, 1878, 2066, 2272, 2499, 2749, 3024, 3327, 3660, 4026, 4428, 4871, 5358, 5894, 6484, 7132, 7845, 8630, 9493, 10442, 11487, 12635, 13899, 15289, 16818, 18500, 20350, 22385, 24623, 27086, 29794, 32767};
         private final ParsableByteArray decodedData;
         private final ExtractorOutput extractorOutput;
         private final Format format;
@@ -421,7 +417,7 @@ public final class WavExtractor implements Extractor {
             bArr2[i9 + 1] = (byte) (iConstrainValue >> 8);
             for (int i10 = 0; i10 < i7 * 2; i10++) {
                 byte b = bArr[((i10 / 8) * i4 * 4) + i6 + ((i10 / 2) % 4)];
-                int i11 = i10 % 2 == 0 ? b & Ascii.f3531SI : (b & 255) >> 4;
+                int i11 = i10 % 2 == 0 ? b & 15 : (b & 255) >> 4;
                 int i12 = ((((i11 & 7) * 2) + 1) * i8) >> 3;
                 if ((i11 & 8) != 0) {
                     i12 = -i12;

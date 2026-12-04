@@ -9,10 +9,9 @@ import android.net.NetworkInfo;
 import android.os.PowerManager;
 import android.util.Log;
 import com.google.firebase.iid.Metadata;
-import com.reactnativecommunity.netinfo.BroadcastReceiverConnectivityReceiver;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class TopicsSyncTask implements Runnable {
     private static final Object TOPIC_SYNC_TASK_LOCK = new Object();
     private static Boolean hasAccessNetworkStatePermission;
@@ -62,7 +61,7 @@ class TopicsSyncTask implements Runnable {
             if (TopicsSyncTask.isLoggable()) {
                 Log.d(Constants.TAG, "Connectivity change received registered");
             }
-            TopicsSyncTask.this.context.registerReceiver(this, new IntentFilter(BroadcastReceiverConnectivityReceiver.CONNECTIVITY_ACTION));
+            TopicsSyncTask.this.context.registerReceiver(this, new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE"));
         }
     }
 

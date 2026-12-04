@@ -5,6 +5,7 @@ import androidx.annotation.NonNull;
 import androidx.camera.core.impl.Quirk;
 import androidx.camera.core.impl.SurfaceCombination;
 import androidx.camera.core.impl.SurfaceConfig;
+import androidx.media3.extractor.metadata.icy.IcyHeaders;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -14,7 +15,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class ExtraSupportedSurfaceCombinationsQuirk implements Quirk {
     private static final SurfaceCombination FULL_LEVEL_YUV_PRIV_YUV_CONFIGURATION = createFullYuvPrivYuvConfiguration();
     private static final SurfaceCombination LEVEL_3_LEVEL_PRIV_PRIV_YUV_SUBSET_CONFIGURATION = createLevel3PrivPrivYuvSubsetConfiguration();
@@ -64,7 +65,7 @@ public class ExtraSupportedSurfaceCombinationsQuirk implements Quirk {
 
     private List getSamsungS7ExtraCombinations(String str) {
         ArrayList arrayList = new ArrayList();
-        if (str.equals("1")) {
+        if (str.equals(IcyHeaders.REQUEST_HEADER_ENABLE_METADATA_VALUE)) {
             arrayList.add(FULL_LEVEL_YUV_PRIV_YUV_CONFIGURATION);
         }
         return arrayList;

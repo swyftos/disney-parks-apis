@@ -1,9 +1,9 @@
 package net.zetetic.database.sqlcipher;
 
 import androidx.annotation.NonNull;
-import androidx.sqlite.p009db.SupportSQLiteOpenHelper;
+import androidx.sqlite.db.SupportSQLiteOpenHelper;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class SupportOpenHelperFactory implements SupportSQLiteOpenHelper.Factory {
     private final boolean enableWriteAheadLogging;
     private final SQLiteDatabaseHook hook;
@@ -25,7 +25,6 @@ public class SupportOpenHelperFactory implements SupportSQLiteOpenHelper.Factory
         this.minimumSupportedVersion = i;
     }
 
-    @Override // androidx.sqlite.db.SupportSQLiteOpenHelper.Factory
     @NonNull
     public SupportSQLiteOpenHelper create(@NonNull SupportSQLiteOpenHelper.Configuration configuration) {
         int i = this.minimumSupportedVersion;

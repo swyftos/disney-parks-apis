@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Map;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public interface DiskStorage {
 
@@ -69,15 +69,13 @@ public interface DiskStorage {
 
     public static class DiskDumpInfoEntry {
         public final String firstBits;
-
-        /* JADX INFO: renamed from: id */
-        public final String f3348id;
+        public final String id;
         public final String path;
         public final float size;
         public final String type;
 
         protected DiskDumpInfoEntry(String str, String str2, String str3, float f, String str4) {
-            this.f3348id = str;
+            this.id = str;
             this.path = str2;
             this.type = str3;
             this.size = f;

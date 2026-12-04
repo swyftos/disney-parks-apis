@@ -2,18 +2,16 @@ package org.bouncycastle.crypto.params;
 
 import java.math.BigInteger;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class GOST3410PublicKeyParameters extends GOST3410KeyParameters {
-
-    /* JADX INFO: renamed from: y */
-    private BigInteger f4568y;
+    private BigInteger y;
 
     public GOST3410PublicKeyParameters(BigInteger bigInteger, GOST3410Parameters gOST3410Parameters) {
         super(false, gOST3410Parameters);
-        this.f4568y = bigInteger;
+        this.y = bigInteger;
     }
 
     public BigInteger getY() {
-        return this.f4568y;
+        return this.y;
     }
 }

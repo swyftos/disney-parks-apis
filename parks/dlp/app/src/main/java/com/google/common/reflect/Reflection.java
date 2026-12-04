@@ -4,7 +4,7 @@ import com.google.common.base.Preconditions;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Proxy;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class Reflection {
     public static String getPackageName(Class<?> cls) {
         return getPackageName(cls.getName());

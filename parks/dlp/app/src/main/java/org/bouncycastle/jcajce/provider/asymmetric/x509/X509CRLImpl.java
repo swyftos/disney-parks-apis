@@ -40,24 +40,22 @@ import org.bouncycastle.asn1.x509.GeneralNames;
 import org.bouncycastle.asn1.x509.TBSCertList;
 import org.bouncycastle.asn1.x509.Time;
 import org.bouncycastle.jcajce.CompositePublicKey;
-import org.bouncycastle.jcajce.p179io.OutputStreamFactory;
+import org.bouncycastle.jcajce.io.OutputStreamFactory;
 import org.bouncycastle.jcajce.util.JcaJceHelper;
 import org.bouncycastle.jce.X509Principal;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 abstract class X509CRLImpl extends X509CRL {
     protected JcaJceHelper bcHelper;
-
-    /* JADX INFO: renamed from: c */
-    protected CertificateList f4637c;
+    protected CertificateList c;
     protected boolean isIndirect;
     protected String sigAlgName;
     protected byte[] sigAlgParams;
 
     X509CRLImpl(JcaJceHelper jcaJceHelper, CertificateList certificateList, String str, byte[] bArr, boolean z) {
         this.bcHelper = jcaJceHelper;
-        this.f4637c = certificateList;
+        this.c = certificateList;
         this.sigAlgName = str;
         this.sigAlgParams = bArr;
         this.isIndirect = z;
@@ -70,7 +68,7 @@ abstract class X509CRLImpl extends X509CRL {
         signature.initVerify(publicKey);
         try {
             BufferedOutputStream bufferedOutputStream = new BufferedOutputStream(OutputStreamFactory.createStream(signature), 512);
-            this.f4637c.getTBSCertList().encodeTo(bufferedOutputStream, ASN1Encoding.DER);
+            this.c.getTBSCertList().encodeTo(bufferedOutputStream, ASN1Encoding.DER);
             bufferedOutputStream.close();
             if (!signature.verify(bArr)) {
                 throw new SignatureException("CRL does not verify with supplied public key.");
@@ -81,14 +79,14 @@ abstract class X509CRLImpl extends X509CRL {
     }
 
     private void doVerify(PublicKey publicKey, SignatureCreator signatureCreator) throws NoSuchAlgorithmException, SignatureException, InvalidKeyException, CRLException {
-        if (!this.f4637c.getSignatureAlgorithm().equals(this.f4637c.getTBSCertList().getSignature())) {
+        if (!this.c.getSignatureAlgorithm().equals(this.c.getTBSCertList().getSignature())) {
             throw new CRLException("Signature algorithm on CertificateList does not match TBSCertList.");
         }
         int i = 0;
-        if ((publicKey instanceof CompositePublicKey) && X509SignatureUtil.isCompositeAlgorithm(this.f4637c.getSignatureAlgorithm())) {
+        if ((publicKey instanceof CompositePublicKey) && X509SignatureUtil.isCompositeAlgorithm(this.c.getSignatureAlgorithm())) {
             List<PublicKey> publicKeys = ((CompositePublicKey) publicKey).getPublicKeys();
-            ASN1Sequence aSN1Sequence = ASN1Sequence.getInstance(this.f4637c.getSignatureAlgorithm().getParameters());
-            ASN1Sequence aSN1Sequence2 = ASN1Sequence.getInstance(DERBitString.getInstance(this.f4637c.getSignature()).getBytes());
+            ASN1Sequence aSN1Sequence = ASN1Sequence.getInstance(this.c.getSignatureAlgorithm().getParameters());
+            ASN1Sequence aSN1Sequence2 = ASN1Sequence.getInstance(DERBitString.getInstance(this.c.getSignature()).getBytes());
             boolean z = false;
             while (i != publicKeys.size()) {
                 if (publicKeys.get(i) != null) {
@@ -111,7 +109,7 @@ abstract class X509CRLImpl extends X509CRL {
             }
             return;
         }
-        if (!X509SignatureUtil.isCompositeAlgorithm(this.f4637c.getSignatureAlgorithm())) {
+        if (!X509SignatureUtil.isCompositeAlgorithm(this.c.getSignatureAlgorithm())) {
             Signature signatureCreateSignature = signatureCreator.createSignature(getSigAlgName());
             byte[] bArr = this.sigAlgParams;
             if (bArr == null) {
@@ -125,8 +123,8 @@ abstract class X509CRLImpl extends X509CRL {
                 throw new SignatureException("cannot decode signature parameters: " + e2.getMessage());
             }
         }
-        ASN1Sequence aSN1Sequence3 = ASN1Sequence.getInstance(this.f4637c.getSignatureAlgorithm().getParameters());
-        ASN1Sequence aSN1Sequence4 = ASN1Sequence.getInstance(DERBitString.getInstance(this.f4637c.getSignature()).getBytes());
+        ASN1Sequence aSN1Sequence3 = ASN1Sequence.getInstance(this.c.getSignatureAlgorithm().getParameters());
+        ASN1Sequence aSN1Sequence4 = ASN1Sequence.getInstance(DERBitString.getInstance(this.c.getSignature()).getBytes());
         boolean z2 = false;
         while (i != aSN1Sequence4.size()) {
             AlgorithmIdentifier algorithmIdentifier2 = AlgorithmIdentifier.getInstance(aSN1Sequence3.getObjectAt(i));
@@ -151,7 +149,7 @@ abstract class X509CRLImpl extends X509CRL {
 
     private Set getExtensionOIDs(boolean z) {
         Extensions extensions;
-        if (getVersion() != 2 || (extensions = this.f4637c.getTBSCertList().getExtensions()) == null) {
+        if (getVersion() != 2 || (extensions = this.c.getTBSCertList().getExtensions()) == null) {
             return null;
         }
         HashSet hashSet = new HashSet();
@@ -185,7 +183,7 @@ abstract class X509CRLImpl extends X509CRL {
     private Set loadCRLEntries() {
         Extension extension;
         HashSet hashSet = new HashSet();
-        Enumeration revokedCertificateEnumeration = this.f4637c.getRevokedCertificateEnumeration();
+        Enumeration revokedCertificateEnumeration = this.c.getRevokedCertificateEnumeration();
         X500Name x500Name = null;
         while (revokedCertificateEnumeration.hasMoreElements()) {
             TBSCertList.CRLEntry cRLEntry = (TBSCertList.CRLEntry) revokedCertificateEnumeration.nextElement();
@@ -205,7 +203,7 @@ abstract class X509CRLImpl extends X509CRL {
     @Override // java.security.cert.X509CRL
     public byte[] getEncoded() throws CRLException {
         try {
-            return this.f4637c.getEncoded(ASN1Encoding.DER);
+            return this.c.getEncoded(ASN1Encoding.DER);
         } catch (IOException e) {
             throw new CRLException(e.toString());
         }
@@ -213,7 +211,7 @@ abstract class X509CRLImpl extends X509CRL {
 
     @Override // java.security.cert.X509Extension
     public byte[] getExtensionValue(String str) {
-        ASN1OctetString extensionValue = getExtensionValue(this.f4637c, str);
+        ASN1OctetString extensionValue = getExtensionValue(this.c, str);
         if (extensionValue == null) {
             return null;
         }
@@ -226,13 +224,13 @@ abstract class X509CRLImpl extends X509CRL {
 
     @Override // java.security.cert.X509CRL
     public Principal getIssuerDN() {
-        return new X509Principal(X500Name.getInstance(this.f4637c.getIssuer().toASN1Primitive()));
+        return new X509Principal(X500Name.getInstance(this.c.getIssuer().toASN1Primitive()));
     }
 
     @Override // java.security.cert.X509CRL
     public X500Principal getIssuerX500Principal() {
         try {
-            return new X500Principal(this.f4637c.getIssuer().getEncoded());
+            return new X500Principal(this.c.getIssuer().getEncoded());
         } catch (IOException unused) {
             throw new IllegalStateException("can't encode issuer DN");
         }
@@ -240,7 +238,7 @@ abstract class X509CRLImpl extends X509CRL {
 
     @Override // java.security.cert.X509CRL
     public Date getNextUpdate() {
-        Time nextUpdate = this.f4637c.getNextUpdate();
+        Time nextUpdate = this.c.getNextUpdate();
         if (nextUpdate == null) {
             return null;
         }
@@ -255,7 +253,7 @@ abstract class X509CRLImpl extends X509CRL {
     @Override // java.security.cert.X509CRL
     public X509CRLEntry getRevokedCertificate(BigInteger bigInteger) {
         Extension extension;
-        Enumeration revokedCertificateEnumeration = this.f4637c.getRevokedCertificateEnumeration();
+        Enumeration revokedCertificateEnumeration = this.c.getRevokedCertificateEnumeration();
         X500Name x500Name = null;
         while (revokedCertificateEnumeration.hasMoreElements()) {
             TBSCertList.CRLEntry cRLEntry = (TBSCertList.CRLEntry) revokedCertificateEnumeration.nextElement();
@@ -285,7 +283,7 @@ abstract class X509CRLImpl extends X509CRL {
 
     @Override // java.security.cert.X509CRL
     public String getSigAlgOID() {
-        return this.f4637c.getSignatureAlgorithm().getAlgorithm().getId();
+        return this.c.getSignatureAlgorithm().getAlgorithm().getId();
     }
 
     @Override // java.security.cert.X509CRL
@@ -295,13 +293,13 @@ abstract class X509CRLImpl extends X509CRL {
 
     @Override // java.security.cert.X509CRL
     public byte[] getSignature() {
-        return this.f4637c.getSignature().getOctets();
+        return this.c.getSignature().getOctets();
     }
 
     @Override // java.security.cert.X509CRL
     public byte[] getTBSCertList() throws CRLException {
         try {
-            return this.f4637c.getTBSCertList().getEncoded(ASN1Encoding.DER);
+            return this.c.getTBSCertList().getEncoded(ASN1Encoding.DER);
         } catch (IOException e) {
             throw new CRLException(e.toString());
         }
@@ -309,12 +307,12 @@ abstract class X509CRLImpl extends X509CRL {
 
     @Override // java.security.cert.X509CRL
     public Date getThisUpdate() {
-        return this.f4637c.getThisUpdate().getDate();
+        return this.c.getThisUpdate().getDate();
     }
 
     @Override // java.security.cert.X509CRL
     public int getVersion() {
-        return this.f4637c.getVersionNumber();
+        return this.c.getVersionNumber();
     }
 
     @Override // java.security.cert.X509Extension
@@ -335,8 +333,8 @@ abstract class X509CRLImpl extends X509CRL {
         if (!certificate.getType().equals("X.509")) {
             throw new IllegalArgumentException("X.509 CRL used with non X.509 Cert");
         }
-        Enumeration revokedCertificateEnumeration = this.f4637c.getRevokedCertificateEnumeration();
-        X500Name issuer2 = this.f4637c.getIssuer();
+        Enumeration revokedCertificateEnumeration = this.c.getRevokedCertificateEnumeration();
+        X500Name issuer2 = this.c.getIssuer();
         if (revokedCertificateEnumeration.hasMoreElements()) {
             X509Certificate x509Certificate = (X509Certificate) certificate;
             BigInteger serialNumber = x509Certificate.getSerialNumber();
@@ -382,7 +380,7 @@ abstract class X509CRLImpl extends X509CRL {
     public java.lang.String toString() {
         /*
             Method dump skipped, instruction units count: 369
-            To view this dump change 'Code comments level' option to 'DEBUG'
+            To view this dump add '--comments-level debug' option
         */
         throw new UnsupportedOperationException("Method not decompiled: org.bouncycastle.jcajce.provider.asymmetric.x509.X509CRLImpl.toString():java.lang.String");
     }

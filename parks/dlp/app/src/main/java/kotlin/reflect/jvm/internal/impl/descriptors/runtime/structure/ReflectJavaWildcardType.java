@@ -12,16 +12,16 @@ import kotlin.reflect.jvm.internal.impl.load.java.structure.JavaWildcardType;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nReflectJavaWildcardType.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ReflectJavaWildcardType.kt\norg/jetbrains/kotlin/descriptors/runtime/structure/ReflectJavaWildcardType\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,45:1\n1#2:46\n*E\n"})
 public final class ReflectJavaWildcardType extends ReflectJavaType implements JavaWildcardType {
     private final Collection annotations;
     private final boolean isDeprecatedInJavaDoc;
     private final WildcardType reflectType;
 
-    public ReflectJavaWildcardType(@NotNull WildcardType reflectType) {
-        Intrinsics.checkNotNullParameter(reflectType, "reflectType");
-        this.reflectType = reflectType;
+    public ReflectJavaWildcardType(@NotNull WildcardType wildcardType) {
+        Intrinsics.checkNotNullParameter(wildcardType, "reflectType");
+        this.reflectType = wildcardType;
         this.annotations = CollectionsKt.emptyList();
     }
 

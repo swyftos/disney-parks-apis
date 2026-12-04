@@ -6,14 +6,14 @@ import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "BarhopperAdvancedInitConfigParcelCreator")
 public final class zzbe extends AbstractSafeParcelable {
     public static final Parcelable.Creator<zzbe> CREATOR = new zzbf();
     private final zzbr zza;
 
     @SafeParcelable.Constructor
-    public zzbe(@SafeParcelable.Param(m1452id = 1) zzbr zzbrVar) {
+    public zzbe(@SafeParcelable.Param(id = 1) zzbr zzbrVar) {
         this.zza = zzbrVar;
     }
 

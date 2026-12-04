@@ -4,7 +4,7 @@ import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.crypto.Digest;
 import org.bouncycastle.crypto.Xof;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class KeyedHashFunctions {
     private final Digest digest;
     private final int digestSize;
@@ -33,8 +33,7 @@ final class KeyedHashFunctions {
         return bArr3;
     }
 
-    /* JADX INFO: renamed from: F */
-    protected byte[] m2111F(byte[] bArr, byte[] bArr2) {
+    protected byte[] F(byte[] bArr, byte[] bArr2) {
         int length = bArr.length;
         int i = this.digestSize;
         if (length != i) {
@@ -46,8 +45,7 @@ final class KeyedHashFunctions {
         throw new IllegalArgumentException("wrong in length");
     }
 
-    /* JADX INFO: renamed from: H */
-    protected byte[] m2112H(byte[] bArr, byte[] bArr2) {
+    protected byte[] H(byte[] bArr, byte[] bArr2) {
         int length = bArr.length;
         int i = this.digestSize;
         if (length != i) {

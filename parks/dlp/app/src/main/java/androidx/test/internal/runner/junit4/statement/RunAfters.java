@@ -6,7 +6,7 @@ import org.junit.runners.model.FrameworkMethod;
 import org.junit.runners.model.MultipleFailureException;
 import org.junit.runners.model.Statement;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class RunAfters extends UiThreadStatement {
     private final List afters;
     private final Statement next;
@@ -19,8 +19,8 @@ public class RunAfters extends UiThreadStatement {
         this.target = obj;
     }
 
-    @Override // androidx.test.internal.runner.junit4.statement.UiThreadStatement, org.junit.runners.model.Statement
-    public void evaluate() throws Exception {
+    @Override // androidx.test.internal.runner.junit4.statement.UiThreadStatement
+    public void evaluate() throws Throwable {
         final CopyOnWriteArrayList copyOnWriteArrayList = new CopyOnWriteArrayList();
         try {
             this.next.evaluate();

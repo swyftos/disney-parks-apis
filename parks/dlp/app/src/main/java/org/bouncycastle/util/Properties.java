@@ -11,8 +11,9 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.StringTokenizer;
+import org.apache.commons.lang3.BooleanUtils;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class Properties {
     private static final ThreadLocal threadProperties = new ThreadLocal();
 
@@ -118,7 +119,7 @@ public class Properties {
         if (map.isEmpty()) {
             threadLocal.remove();
         }
-        return "true".equals(Strings.toLowerCase(str2));
+        return BooleanUtils.TRUE.equals(Strings.toLowerCase(str2));
     }
 
     public static boolean setThreadOverride(String str, boolean z) {
@@ -129,7 +130,7 @@ public class Properties {
             map = new HashMap();
             threadLocal.set(map);
         }
-        map.put(str, z ? "true" : "false");
+        map.put(str, z ? BooleanUtils.TRUE : BooleanUtils.FALSE);
         return zIsOverrideSet;
     }
 }

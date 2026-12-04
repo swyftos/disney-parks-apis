@@ -8,7 +8,7 @@ import android.os.SystemClock;
 import android.text.TextUtils;
 import androidx.media3.common.AdPlaybackState;
 import androidx.media3.common.AudioAttributes;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.DeviceInfo;
 import androidx.media3.common.HeartRating;
 import androidx.media3.common.MediaItem;
@@ -44,10 +44,10 @@ import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 abstract class LegacyConversions {
     public static final MediaBrowserServiceCompat.BrowserRoot defaultBrowserRoot = new MediaBrowserServiceCompat.BrowserRoot(MediaLibraryService.SERVICE_INTERFACE, null);
-    public static final ImmutableSet KNOWN_METADATA_COMPAT_KEYS = ImmutableSet.m1569of("android.media.metadata.TITLE", "android.media.metadata.ARTIST", "android.media.metadata.DURATION", "android.media.metadata.ALBUM", "android.media.metadata.AUTHOR", "android.media.metadata.WRITER", "android.media.metadata.COMPOSER", "android.media.metadata.COMPILATION", "android.media.metadata.DATE", "android.media.metadata.YEAR", "android.media.metadata.GENRE", "android.media.metadata.TRACK_NUMBER", "android.media.metadata.NUM_TRACKS", "android.media.metadata.DISC_NUMBER", "android.media.metadata.ALBUM_ARTIST", "android.media.metadata.ART", "android.media.metadata.ART_URI", "android.media.metadata.ALBUM_ART", "android.media.metadata.ALBUM_ART_URI", "android.media.metadata.USER_RATING", "android.media.metadata.RATING", "android.media.metadata.DISPLAY_TITLE", "android.media.metadata.DISPLAY_SUBTITLE", "android.media.metadata.DISPLAY_DESCRIPTION", "android.media.metadata.DISPLAY_ICON", "android.media.metadata.DISPLAY_ICON_URI", "android.media.metadata.MEDIA_ID", "android.media.metadata.MEDIA_URI", "android.media.metadata.BT_FOLDER_TYPE", "android.media.metadata.ADVERTISEMENT", "android.media.metadata.DOWNLOAD_STATUS", MediaConstants.EXTRAS_KEY_MEDIA_TYPE_COMPAT);
+    public static final ImmutableSet KNOWN_METADATA_COMPAT_KEYS = ImmutableSet.of("android.media.metadata.TITLE", "android.media.metadata.ARTIST", "android.media.metadata.DURATION", "android.media.metadata.ALBUM", "android.media.metadata.AUTHOR", "android.media.metadata.WRITER", new String[]{"android.media.metadata.COMPOSER", "android.media.metadata.COMPILATION", "android.media.metadata.DATE", "android.media.metadata.YEAR", "android.media.metadata.GENRE", "android.media.metadata.TRACK_NUMBER", "android.media.metadata.NUM_TRACKS", "android.media.metadata.DISC_NUMBER", "android.media.metadata.ALBUM_ARTIST", "android.media.metadata.ART", "android.media.metadata.ART_URI", "android.media.metadata.ALBUM_ART", "android.media.metadata.ALBUM_ART_URI", "android.media.metadata.USER_RATING", "android.media.metadata.RATING", "android.media.metadata.DISPLAY_TITLE", "android.media.metadata.DISPLAY_SUBTITLE", "android.media.metadata.DISPLAY_DESCRIPTION", "android.media.metadata.DISPLAY_ICON", "android.media.metadata.DISPLAY_ICON_URI", "android.media.metadata.MEDIA_ID", "android.media.metadata.MEDIA_URI", "android.media.metadata.BT_FOLDER_TYPE", "android.media.metadata.ADVERTISEMENT", "android.media.metadata.DOWNLOAD_STATUS", MediaConstants.EXTRAS_KEY_MEDIA_TYPE_COMPAT});
 
     private static int convertToFolderType(long j) {
         if (j == 0) {
@@ -328,13 +328,13 @@ abstract class LegacyConversions {
 
     public static Timeline.Window convertToWindow(MediaItem mediaItem, int i) {
         Timeline.Window window = new Timeline.Window();
-        window.set(0, mediaItem, null, 0L, 0L, 0L, true, false, null, 0L, C0740C.TIME_UNSET, i, i, 0L);
+        window.set(0, mediaItem, null, 0L, 0L, 0L, true, false, null, 0L, C.TIME_UNSET, i, i, 0L);
         return window;
     }
 
     public static Timeline.Period convertToPeriod(int i) {
         Timeline.Period period = new Timeline.Period();
-        period.set(null, null, i, C0740C.TIME_UNSET, 0L, AdPlaybackState.NONE, true);
+        period.set(null, null, i, C.TIME_UNSET, 0L, AdPlaybackState.NONE, true);
         return period;
     }
 
@@ -361,7 +361,7 @@ abstract class LegacyConversions {
             try {
                 bArrConvertToByteArray = convertToByteArray(iconBitmap);
             } catch (IOException e) {
-                Log.m231w("LegacyConversions", "Failed to convert iconBitmap to artworkData", e);
+                Log.w("LegacyConversions", "Failed to convert iconBitmap to artworkData", e);
                 bArrConvertToByteArray = null;
             }
             builder.setArtworkData(bArrConvertToByteArray, 3);
@@ -391,7 +391,6 @@ abstract class LegacyConversions {
         return builder.build();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public static MediaMetadata convertToMediaMetadata(MediaMetadataCompat mediaMetadataCompat, int i) {
         if (mediaMetadataCompat == null) {
             return MediaMetadata.EMPTY;
@@ -428,7 +427,7 @@ abstract class LegacyConversions {
             try {
                 builder.setArtworkData(convertToByteArray(firstBitmap), 3);
             } catch (IOException e) {
-                Log.m231w("LegacyConversions", "Failed to convert artworkBitmap to artworkData", e);
+                Log.w("LegacyConversions", "Failed to convert artworkBitmap to artworkData", e);
             }
         }
         boolean zContainsKey = mediaMetadataCompat.containsKey("android.media.metadata.BT_FOLDER_TYPE");
@@ -520,10 +519,10 @@ abstract class LegacyConversions {
         if (num2 != null && num2.intValue() != -1) {
             builderPutString.putLong("android.media.metadata.BT_FOLDER_TYPE", convertToExtraBtFolderType(mediaMetadata.folderType.intValue()));
         }
-        if (j == C0740C.TIME_UNSET && (l = mediaMetadata.durationMs) != null) {
+        if (j == C.TIME_UNSET && (l = mediaMetadata.durationMs) != null) {
             j = l.longValue();
         }
-        if (j != C0740C.TIME_UNSET) {
+        if (j != C.TIME_UNSET) {
             builderPutString.putLong("android.media.metadata.DURATION", j);
         }
         RatingCompat ratingCompatConvertToRatingCompat = convertToRatingCompat(mediaMetadata.userRating);
@@ -775,7 +774,7 @@ abstract class LegacyConversions {
                 return 1;
             case 2:
                 long jConvertToDurationMs = convertToDurationMs(mediaMetadataCompat);
-                return (jConvertToDurationMs != C0740C.TIME_UNSET && convertToCurrentPositionMs(playbackStateCompat, mediaMetadataCompat, j) >= jConvertToDurationMs) ? 4 : 3;
+                return (jConvertToDurationMs != C.TIME_UNSET && convertToCurrentPositionMs(playbackStateCompat, mediaMetadataCompat, j) >= jConvertToDurationMs) ? 4 : 3;
             case 3:
                 return 3;
             case 4:
@@ -810,29 +809,29 @@ abstract class LegacyConversions {
         }
         long j2 = position;
         long jConvertToDurationMs = convertToDurationMs(mediaMetadataCompat);
-        if (jConvertToDurationMs == C0740C.TIME_UNSET) {
+        if (jConvertToDurationMs == C.TIME_UNSET) {
             return Math.max(0L, j2);
         }
         return Util.constrainValue(j2, 0L, jConvertToDurationMs);
     }
 
     private static long getCurrentPosition(PlaybackStateCompat playbackStateCompat, long j) {
-        return playbackStateCompat.getCurrentPosition(j == C0740C.TIME_UNSET ? null : Long.valueOf(j));
+        return playbackStateCompat.getCurrentPosition(j == C.TIME_UNSET ? null : Long.valueOf(j));
     }
 
     public static long convertToDurationMs(MediaMetadataCompat mediaMetadataCompat) {
         if (mediaMetadataCompat == null || !mediaMetadataCompat.containsKey("android.media.metadata.DURATION")) {
-            return C0740C.TIME_UNSET;
+            return C.TIME_UNSET;
         }
         long j = mediaMetadataCompat.getLong("android.media.metadata.DURATION");
-        return j <= 0 ? C0740C.TIME_UNSET : j;
+        return j <= 0 ? C.TIME_UNSET : j;
     }
 
     public static long convertToBufferedPositionMs(PlaybackStateCompat playbackStateCompat, MediaMetadataCompat mediaMetadataCompat, long j) {
         long bufferedPosition = playbackStateCompat == null ? 0L : playbackStateCompat.getBufferedPosition();
         long jConvertToCurrentPositionMs = convertToCurrentPositionMs(playbackStateCompat, mediaMetadataCompat, j);
         long jConvertToDurationMs = convertToDurationMs(mediaMetadataCompat);
-        if (jConvertToDurationMs == C0740C.TIME_UNSET) {
+        if (jConvertToDurationMs == C.TIME_UNSET) {
             return Math.max(jConvertToCurrentPositionMs, bufferedPosition);
         }
         return Util.constrainValue(bufferedPosition, jConvertToCurrentPositionMs, jConvertToDurationMs);
@@ -878,7 +877,7 @@ abstract class LegacyConversions {
         if (i != 1) {
             i2 = 2;
             if (i != 2 && i != 3) {
-                Log.m230w("LegacyConversions", "Unrecognized PlaybackStateCompat.RepeatMode: " + i + " was converted to `Player.REPEAT_MODE_OFF`");
+                Log.w("LegacyConversions", "Unrecognized PlaybackStateCompat.RepeatMode: " + i + " was converted to `Player.REPEAT_MODE_OFF`");
                 return 0;
             }
         }
@@ -893,7 +892,7 @@ abstract class LegacyConversions {
         if (i != 1) {
             i2 = 2;
             if (i != 2) {
-                Log.m230w("LegacyConversions", "Unrecognized RepeatMode: " + i + " was converted to `PlaybackStateCompat.REPEAT_MODE_NONE`");
+                Log.w("LegacyConversions", "Unrecognized RepeatMode: " + i + " was converted to `PlaybackStateCompat.REPEAT_MODE_NONE`");
                 return 0;
             }
         }
@@ -1025,11 +1024,11 @@ abstract class LegacyConversions {
 
     public static ImmutableList convertToCustomLayout(PlaybackStateCompat playbackStateCompat) {
         if (playbackStateCompat == null) {
-            return ImmutableList.m1516of();
+            return ImmutableList.of();
         }
         List<PlaybackStateCompat.CustomAction> customActions = playbackStateCompat.getCustomActions();
         if (customActions == null) {
-            return ImmutableList.m1516of();
+            return ImmutableList.of();
         }
         ImmutableList.Builder builder = new ImmutableList.Builder();
         for (PlaybackStateCompat.CustomAction customAction : customActions) {

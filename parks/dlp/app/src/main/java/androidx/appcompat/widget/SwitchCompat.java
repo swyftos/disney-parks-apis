@@ -41,12 +41,10 @@ import androidx.core.graphics.drawable.DrawableCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.widget.TextViewCompat;
 import androidx.emoji2.text.EmojiCompat;
-import ch.qos.logback.core.net.SyslogConstants;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.lang.ref.Reference;
 import java.lang.ref.WeakReference;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class SwitchCompat extends CompoundButton implements EmojiCompatConfigurationView {
     private static final String ACCESSIBILITY_EVENT_CLASS_NAME = "android.widget.Switch";
     private static final int MONOSPACE = 3;
@@ -310,7 +308,6 @@ public class SwitchCompat extends CompoundButton implements EmojiCompatConfigura
 
     public void setSwitchTypeface(Typeface typeface, int i) {
         Typeface typefaceCreate;
-        float f = BitmapDescriptorFactory.HUE_RED;
         if (i > 0) {
             if (typeface == null) {
                 typefaceCreate = Typeface.defaultFromStyle(i);
@@ -320,15 +317,11 @@ public class SwitchCompat extends CompoundButton implements EmojiCompatConfigura
             setSwitchTypeface(typefaceCreate);
             int i2 = (~(typefaceCreate != null ? typefaceCreate.getStyle() : 0)) & i;
             this.mTextPaint.setFakeBoldText((i2 & 1) != 0);
-            TextPaint textPaint = this.mTextPaint;
-            if ((i2 & 2) != 0) {
-                f = -0.25f;
-            }
-            textPaint.setTextSkewX(f);
+            this.mTextPaint.setTextSkewX((i2 & 2) != 0 ? -0.25f : 0.0f);
             return;
         }
         this.mTextPaint.setFakeBoldText(false);
-        this.mTextPaint.setTextSkewX(BitmapDescriptorFactory.HUE_RED);
+        this.mTextPaint.setTextSkewX(0.0f);
         setSwitchTypeface(typeface);
     }
 
@@ -626,7 +619,7 @@ public class SwitchCompat extends CompoundButton implements EmojiCompatConfigura
 
     private Layout makeLayout(CharSequence charSequence) {
         TextPaint textPaint = this.mTextPaint;
-        return new StaticLayout(charSequence, textPaint, charSequence != null ? (int) Math.ceil(Layout.getDesiredWidth(charSequence, textPaint)) : 0, Layout.Alignment.ALIGN_NORMAL, 1.0f, BitmapDescriptorFactory.HUE_RED, true);
+        return new StaticLayout(charSequence, textPaint, charSequence != null ? (int) Math.ceil(Layout.getDesiredWidth(charSequence, textPaint)) : 0, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, true);
     }
 
     private boolean hitThumb(float f, float f2) {
@@ -687,12 +680,12 @@ public class SwitchCompat extends CompoundButton implements EmojiCompatConfigura
                 if (thumbScrollRange != 0) {
                     f = f2 / thumbScrollRange;
                 } else {
-                    f = f2 > BitmapDescriptorFactory.HUE_RED ? 1.0f : -1.0f;
+                    f = f2 > 0.0f ? 1.0f : -1.0f;
                 }
                 if (ViewUtils.isLayoutRtl(this)) {
                     f = -f;
                 }
-                float fConstrain = constrain(this.mThumbPosition + f, BitmapDescriptorFactory.HUE_RED, 1.0f);
+                float fConstrain = constrain(this.mThumbPosition + f, 0.0f, 1.0f);
                 if (fConstrain != this.mThumbPosition) {
                     this.mTouchX = x3;
                     setThumbPosition(fConstrain);
@@ -727,7 +720,7 @@ public class SwitchCompat extends CompoundButton implements EmojiCompatConfigura
             this.mVelocityTracker.computeCurrentVelocity(1000);
             float xVelocity = this.mVelocityTracker.getXVelocity();
             if (Math.abs(xVelocity) > this.mMinFlingVelocity) {
-                if (!ViewUtils.isLayoutRtl(this) ? xVelocity <= BitmapDescriptorFactory.HUE_RED : xVelocity >= BitmapDescriptorFactory.HUE_RED) {
+                if (!ViewUtils.isLayoutRtl(this) ? xVelocity <= 0.0f : xVelocity >= 0.0f) {
                     targetCheckedState = false;
                 }
             } else {
@@ -744,7 +737,7 @@ public class SwitchCompat extends CompoundButton implements EmojiCompatConfigura
     }
 
     private void animateThumbToCheckedState(boolean z) {
-        ObjectAnimator objectAnimatorOfFloat = ObjectAnimator.ofFloat(this, THUMB_POS, z ? 1.0f : BitmapDescriptorFactory.HUE_RED);
+        ObjectAnimator objectAnimatorOfFloat = ObjectAnimator.ofFloat(this, THUMB_POS, z ? 1.0f : 0.0f);
         this.mPositionAnimator = objectAnimatorOfFloat;
         objectAnimatorOfFloat.setDuration(250L);
         this.mPositionAnimator.setAutoCancel(true);
@@ -762,7 +755,7 @@ public class SwitchCompat extends CompoundButton implements EmojiCompatConfigura
         return this.mThumbPosition > 0.5f;
     }
 
-    @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d)
+    @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 1.0d)
     protected final float getThumbPosition() {
         return this.mThumbPosition;
     }
@@ -790,7 +783,7 @@ public class SwitchCompat extends CompoundButton implements EmojiCompatConfigura
             animateThumbToCheckedState(zIsChecked);
         } else {
             cancelPositionAnimator();
-            setThumbPosition(zIsChecked ? 1.0f : BitmapDescriptorFactory.HUE_RED);
+            setThumbPosition(zIsChecked ? 1.0f : 0.0f);
         }
     }
 
@@ -825,7 +818,7 @@ public class SwitchCompat extends CompoundButton implements EmojiCompatConfigura
             width = (getWidth() - getPaddingRight()) - iMax2;
             paddingLeft = (width - this.mSwitchWidth) + iMax + iMax2;
         }
-        int gravity = getGravity() & SyslogConstants.LOG_ALERT;
+        int gravity = getGravity() & 112;
         if (gravity == 16) {
             int paddingTop2 = ((getPaddingTop() + getHeight()) - getPaddingBottom()) / 2;
             i5 = this.mSwitchHeight;

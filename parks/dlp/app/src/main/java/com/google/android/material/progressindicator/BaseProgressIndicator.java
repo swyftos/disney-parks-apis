@@ -18,7 +18,6 @@ import androidx.annotation.StyleRes;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.ViewCompat;
 import androidx.vectordrawable.graphics.drawable.Animatable2Compat;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.R;
 import com.google.android.material.color.MaterialColors;
 import com.google.android.material.internal.ThemeEnforcement;
@@ -28,7 +27,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public abstract class BaseProgressIndicator<S extends BaseProgressIndicatorSpec> extends ProgressBar {
     static final int DEF_STYLE_RES = R.style.Widget_MaterialComponents_ProgressIndicator;
     public static final int HIDE_ESCAPE = 3;
@@ -84,7 +83,6 @@ public abstract class BaseProgressIndicator<S extends BaseProgressIndicatorSpec>
             }
         };
         this.switchIndeterminateModeCallback = new Animatable2Compat.AnimationCallback() { // from class: com.google.android.material.progressindicator.BaseProgressIndicator.3
-            @Override // androidx.vectordrawable.graphics.drawable.Animatable2Compat.AnimationCallback
             public void onAnimationEnd(Drawable drawable) {
                 BaseProgressIndicator.this.setIndeterminate(false);
                 BaseProgressIndicator baseProgressIndicator = BaseProgressIndicator.this;
@@ -92,7 +90,6 @@ public abstract class BaseProgressIndicator<S extends BaseProgressIndicatorSpec>
             }
         };
         this.hideAnimationCallback = new Animatable2Compat.AnimationCallback() { // from class: com.google.android.material.progressindicator.BaseProgressIndicator.4
-            @Override // androidx.vectordrawable.graphics.drawable.Animatable2Compat.AnimationCallback
             public void onAnimationEnd(Drawable drawable) {
                 super.onAnimationEnd(drawable);
                 if (BaseProgressIndicator.this.isIndeterminateModeChangeRequested) {
@@ -471,7 +468,7 @@ public abstract class BaseProgressIndicator<S extends BaseProgressIndicatorSpec>
                 this.storedProgress = i;
                 this.storedProgressAnimated = z;
                 this.isIndeterminateModeChangeRequested = true;
-                if (!getIndeterminateDrawable().isVisible() || this.animatorDurationScaleProvider.getSystemAnimatorDurationScale(getContext().getContentResolver()) == BitmapDescriptorFactory.HUE_RED) {
+                if (!getIndeterminateDrawable().isVisible() || this.animatorDurationScaleProvider.getSystemAnimatorDurationScale(getContext().getContentResolver()) == 0.0f) {
                     this.switchIndeterminateModeCallback.onAnimationEnd(getIndeterminateDrawable());
                     return;
                 } else {

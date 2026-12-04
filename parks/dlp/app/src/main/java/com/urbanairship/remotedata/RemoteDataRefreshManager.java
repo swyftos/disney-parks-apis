@@ -1,6 +1,5 @@
 package com.urbanairship.remotedata;
 
-import com.facebook.hermes.intl.Constants;
 import com.urbanairship.AirshipDispatchers;
 import com.urbanairship.PrivacyManager;
 import com.urbanairship.job.JobDispatcher;
@@ -17,14 +16,16 @@ import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
 import kotlin.coroutines.Continuation;
+import kotlin.coroutines.CoroutineContext;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.AwaitKt;
 import kotlinx.coroutines.BuildersKt;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
 import kotlinx.coroutines.CoroutineScope;
+import kotlinx.coroutines.CoroutineStart;
+import kotlinx.coroutines.channels.BufferOverflow;
 import kotlinx.coroutines.flow.FlowKt;
 import kotlinx.coroutines.flow.MutableSharedFlow;
 import kotlinx.coroutines.flow.SharedFlow;
@@ -32,8 +33,8 @@ import kotlinx.coroutines.flow.SharedFlowKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000d\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0000\u0018\u00002\u00020\u0001B#\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\b0\u0007¢\u0006\u0002\u0010\tJ\u0006\u0010\u0017\u001a\u00020\u0018J&\u0010\u0019\u001a\u00020\u001a2\u0006\u0010\u001b\u001a\u00020\u001c2\u0006\u0010\u001d\u001a\u00020\u001e2\u0006\u0010\u001f\u001a\u00020 H\u0086@¢\u0006\u0002\u0010!R \u0010\n\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00020\r\u0012\u0004\u0012\u00020\u000e0\f0\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u0017\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\b0\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R#\u0010\u0011\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00020\r\u0012\u0004\u0012\u00020\u000e0\f0\u0012¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014R\u000e\u0010\u0015\u001a\u00020\u0016X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\""}, m1836d2 = {"Lcom/urbanairship/remotedata/RemoteDataRefreshManager;", "", "jobDispatcher", "Lcom/urbanairship/job/JobDispatcher;", "privacyManager", "Lcom/urbanairship/PrivacyManager;", "providers", "", "Lcom/urbanairship/remotedata/RemoteDataProvider;", "(Lcom/urbanairship/job/JobDispatcher;Lcom/urbanairship/PrivacyManager;Ljava/util/List;)V", "_refreshFlow", "Lkotlinx/coroutines/flow/MutableSharedFlow;", "Lkotlin/Pair;", "Lcom/urbanairship/remotedata/RemoteDataSource;", "Lcom/urbanairship/remotedata/RemoteDataProvider$RefreshResult;", "getProviders", "()Ljava/util/List;", "refreshFlow", "Lkotlinx/coroutines/flow/SharedFlow;", "getRefreshFlow", "()Lkotlinx/coroutines/flow/SharedFlow;", "refreshPending", "Ljava/util/concurrent/atomic/AtomicBoolean;", "dispatchRefreshJob", "", "performRefresh", "Lcom/urbanairship/job/JobResult;", "changeToken", "", Constants.LOCALE, "Ljava/util/Locale;", "randomValue", "", "(Ljava/lang/String;Ljava/util/Locale;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u0000d\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0000\u0018\u00002\u00020\u0001B#\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\b0\u0007¢\u0006\u0002\u0010\tJ\u0006\u0010\u0017\u001a\u00020\u0018J&\u0010\u0019\u001a\u00020\u001a2\u0006\u0010\u001b\u001a\u00020\u001c2\u0006\u0010\u001d\u001a\u00020\u001e2\u0006\u0010\u001f\u001a\u00020 H\u0086@¢\u0006\u0002\u0010!R \u0010\n\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00020\r\u0012\u0004\u0012\u00020\u000e0\f0\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u0017\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\b0\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R#\u0010\u0011\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00020\r\u0012\u0004\u0012\u00020\u000e0\f0\u0012¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014R\u000e\u0010\u0015\u001a\u00020\u0016X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\""}, d2 = {"Lcom/urbanairship/remotedata/RemoteDataRefreshManager;", "", "jobDispatcher", "Lcom/urbanairship/job/JobDispatcher;", "privacyManager", "Lcom/urbanairship/PrivacyManager;", "providers", "", "Lcom/urbanairship/remotedata/RemoteDataProvider;", "(Lcom/urbanairship/job/JobDispatcher;Lcom/urbanairship/PrivacyManager;Ljava/util/List;)V", "_refreshFlow", "Lkotlinx/coroutines/flow/MutableSharedFlow;", "Lkotlin/Pair;", "Lcom/urbanairship/remotedata/RemoteDataSource;", "Lcom/urbanairship/remotedata/RemoteDataProvider$RefreshResult;", "getProviders", "()Ljava/util/List;", "refreshFlow", "Lkotlinx/coroutines/flow/SharedFlow;", "getRefreshFlow", "()Lkotlinx/coroutines/flow/SharedFlow;", "refreshPending", "Ljava/util/concurrent/atomic/AtomicBoolean;", "dispatchRefreshJob", "", "performRefresh", "Lcom/urbanairship/job/JobResult;", "changeToken", "", "locale", "Ljava/util/Locale;", "randomValue", "", "(Ljava/lang/String;Ljava/util/Locale;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 public final class RemoteDataRefreshManager {
     private final MutableSharedFlow _refreshFlow;
     private final JobDispatcher jobDispatcher;
@@ -50,7 +51,7 @@ public final class RemoteDataRefreshManager {
         this.privacyManager = privacyManager;
         this.providers = providers;
         this.refreshPending = new AtomicBoolean(false);
-        MutableSharedFlow mutableSharedFlowMutableSharedFlow$default = SharedFlowKt.MutableSharedFlow$default(0, 0, null, 7, null);
+        MutableSharedFlow mutableSharedFlowMutableSharedFlow$default = SharedFlowKt.MutableSharedFlow$default(0, 0, (BufferOverflow) null, 7, (Object) null);
         this._refreshFlow = mutableSharedFlowMutableSharedFlow$default;
         this.refreshFlow = FlowKt.asSharedFlow(mutableSharedFlowMutableSharedFlow$default);
     }
@@ -65,8 +66,8 @@ public final class RemoteDataRefreshManager {
         return this.refreshFlow;
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteDataRefreshManager$performRefresh$2 */
-    static final class C58692 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteDataRefreshManager$performRefresh$2, reason: invalid class name */
+    static final class AnonymousClass2 extends SuspendLambda implements Function2 {
         final /* synthetic */ String $changeToken;
         final /* synthetic */ Locale $locale;
         final /* synthetic */ int $randomValue;
@@ -75,7 +76,7 @@ public final class RemoteDataRefreshManager {
         int label;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C58692(String str, Locale locale, int i, Continuation continuation) {
+        AnonymousClass2(String str, Locale locale, int i, Continuation continuation) {
             super(2, continuation);
             this.$changeToken = str;
             this.$locale = locale;
@@ -84,14 +85,14 @@ public final class RemoteDataRefreshManager {
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            C58692 c58692 = RemoteDataRefreshManager.this.new C58692(this.$changeToken, this.$locale, this.$randomValue, continuation);
-            c58692.L$0 = obj;
-            return c58692;
+            AnonymousClass2 anonymousClass2 = RemoteDataRefreshManager.this.new AnonymousClass2(this.$changeToken, this.$locale, this.$randomValue, continuation);
+            anonymousClass2.L$0 = obj;
+            return anonymousClass2;
         }
 
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-            return ((C58692) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return ((AnonymousClass2) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
         /* JADX WARN: Code duplicated, block: B:15:0x0050  */
@@ -165,7 +166,7 @@ public final class RemoteDataRefreshManager {
             Iterator<T> it2 = providers2.iterator();
             while (it2.hasNext()) {
                 ArrayList arrayList2 = arrayList;
-                arrayList2.add(BuildersKt__Builders_commonKt.async$default(coroutineScope, null, null, new RemoteDataRefreshManager$performRefresh$2$result$1$1((RemoteDataProvider) it2.next(), str, locale, i3, remoteDataRefreshManager2, null), 3, null));
+                arrayList2.add(BuildersKt.async$default(coroutineScope, (CoroutineContext) null, (CoroutineStart) null, new RemoteDataRefreshManager$performRefresh$2$result$1$1((RemoteDataProvider) it2.next(), str, locale, i3, remoteDataRefreshManager2, null), 3, (Object) null));
                 arrayList = arrayList2;
                 i2 = 2;
             }
@@ -184,7 +185,7 @@ public final class RemoteDataRefreshManager {
     @Nullable
     public final Object performRefresh(@NotNull String str, @NotNull Locale locale, int i, @NotNull Continuation<? super JobResult> continuation) {
         this.refreshPending.set(false);
-        return BuildersKt.withContext(AirshipDispatchers.INSTANCE.getIO(), new C58692(str, locale, i, null), continuation);
+        return BuildersKt.withContext(AirshipDispatchers.INSTANCE.getIO(), new AnonymousClass2(str, locale, i, null), continuation);
     }
 
     public final void dispatchRefreshJob() {

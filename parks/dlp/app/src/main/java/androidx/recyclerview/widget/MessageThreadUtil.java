@@ -7,37 +7,37 @@ import android.util.Log;
 import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class MessageThreadUtil implements ThreadUtil {
     MessageThreadUtil() {
     }
 
-    /* JADX INFO: renamed from: androidx.recyclerview.widget.MessageThreadUtil$1 */
-    class C11881 implements ThreadUtil.MainThreadCallback {
+    /* JADX INFO: renamed from: androidx.recyclerview.widget.MessageThreadUtil$1, reason: invalid class name */
+    class AnonymousClass1 implements ThreadUtil.MainThreadCallback {
         final /* synthetic */ ThreadUtil.MainThreadCallback val$callback;
         final MessageQueue mQueue = new MessageQueue();
         private final Handler mMainThreadHandler = new Handler(Looper.getMainLooper());
         private Runnable mMainThreadRunnable = new Runnable() { // from class: androidx.recyclerview.widget.MessageThreadUtil.1.1
             @Override // java.lang.Runnable
             public void run() {
-                SyncQueueItem next = C11881.this.mQueue.next();
+                SyncQueueItem next = AnonymousClass1.this.mQueue.next();
                 while (next != null) {
                     int i = next.what;
                     if (i == 1) {
-                        C11881.this.val$callback.updateItemCount(next.arg1, next.arg2);
+                        AnonymousClass1.this.val$callback.updateItemCount(next.arg1, next.arg2);
                     } else if (i == 2) {
-                        C11881.this.val$callback.addTile(next.arg1, (TileList.Tile) next.data);
+                        AnonymousClass1.this.val$callback.addTile(next.arg1, (TileList.Tile) next.data);
                     } else if (i == 3) {
-                        C11881.this.val$callback.removeTile(next.arg1, next.arg2);
+                        AnonymousClass1.this.val$callback.removeTile(next.arg1, next.arg2);
                     } else {
                         Log.e("ThreadUtil", "Unsupported message, what=" + next.what);
                     }
-                    next = C11881.this.mQueue.next();
+                    next = AnonymousClass1.this.mQueue.next();
                 }
             }
         };
 
-        C11881(ThreadUtil.MainThreadCallback mainThreadCallback) {
+        AnonymousClass1(ThreadUtil.MainThreadCallback mainThreadCallback) {
             this.val$callback = mainThreadCallback;
         }
 
@@ -64,11 +64,11 @@ class MessageThreadUtil implements ThreadUtil {
 
     @Override // androidx.recyclerview.widget.ThreadUtil
     public ThreadUtil.MainThreadCallback getMainThreadProxy(ThreadUtil.MainThreadCallback mainThreadCallback) {
-        return new C11881(mainThreadCallback);
+        return new AnonymousClass1(mainThreadCallback);
     }
 
-    /* JADX INFO: renamed from: androidx.recyclerview.widget.MessageThreadUtil$2 */
-    class C11892 implements ThreadUtil.BackgroundCallback {
+    /* JADX INFO: renamed from: androidx.recyclerview.widget.MessageThreadUtil$2, reason: invalid class name */
+    class AnonymousClass2 implements ThreadUtil.BackgroundCallback {
         final /* synthetic */ ThreadUtil.BackgroundCallback val$callback;
         final MessageQueue mQueue = new MessageQueue();
         private final Executor mExecutor = AsyncTask.THREAD_POOL_EXECUTOR;
@@ -77,32 +77,32 @@ class MessageThreadUtil implements ThreadUtil {
             @Override // java.lang.Runnable
             public void run() {
                 while (true) {
-                    SyncQueueItem next = C11892.this.mQueue.next();
+                    SyncQueueItem next = AnonymousClass2.this.mQueue.next();
                     if (next != null) {
                         int i = next.what;
                         if (i == 1) {
-                            C11892.this.mQueue.removeMessages(1);
-                            C11892.this.val$callback.refresh(next.arg1);
+                            AnonymousClass2.this.mQueue.removeMessages(1);
+                            AnonymousClass2.this.val$callback.refresh(next.arg1);
                         } else if (i == 2) {
-                            C11892.this.mQueue.removeMessages(2);
-                            C11892.this.mQueue.removeMessages(3);
-                            C11892.this.val$callback.updateRange(next.arg1, next.arg2, next.arg3, next.arg4, next.arg5);
+                            AnonymousClass2.this.mQueue.removeMessages(2);
+                            AnonymousClass2.this.mQueue.removeMessages(3);
+                            AnonymousClass2.this.val$callback.updateRange(next.arg1, next.arg2, next.arg3, next.arg4, next.arg5);
                         } else if (i == 3) {
-                            C11892.this.val$callback.loadTile(next.arg1, next.arg2);
+                            AnonymousClass2.this.val$callback.loadTile(next.arg1, next.arg2);
                         } else if (i == 4) {
-                            C11892.this.val$callback.recycleTile((TileList.Tile) next.data);
+                            AnonymousClass2.this.val$callback.recycleTile((TileList.Tile) next.data);
                         } else {
                             Log.e("ThreadUtil", "Unsupported message, what=" + next.what);
                         }
                     } else {
-                        C11892.this.mBackgroundRunning.set(false);
+                        AnonymousClass2.this.mBackgroundRunning.set(false);
                         return;
                     }
                 }
             }
         };
 
-        C11892(ThreadUtil.BackgroundCallback backgroundCallback) {
+        AnonymousClass2(ThreadUtil.BackgroundCallback backgroundCallback) {
             this.val$callback = backgroundCallback;
         }
 
@@ -145,7 +145,7 @@ class MessageThreadUtil implements ThreadUtil {
 
     @Override // androidx.recyclerview.widget.ThreadUtil
     public ThreadUtil.BackgroundCallback getBackgroundProxy(ThreadUtil.BackgroundCallback backgroundCallback) {
-        return new C11892(backgroundCallback);
+        return new AnonymousClass2(backgroundCallback);
     }
 
     static class SyncQueueItem {

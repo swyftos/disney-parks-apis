@@ -1,6 +1,6 @@
 package io.reactivex.subjects;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import io.reactivex.Observer;
 import io.reactivex.Scheduler;
 import io.reactivex.annotations.CheckReturnValue;
@@ -16,8 +16,10 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
+import kotlin.jvm.internal.IntCompanionObject;
+import kotlin.jvm.internal.LongCompanionObject;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class ReplaySubject<T> extends Subject<T> {
     final ReplayBuffer buffer;
     boolean done;
@@ -67,7 +69,7 @@ public final class ReplaySubject<T> extends Subject<T> {
     @CheckReturnValue
     @NonNull
     public static <T> ReplaySubject<T> createWithTime(long j, TimeUnit timeUnit, Scheduler scheduler) {
-        return new ReplaySubject<>(new SizeAndTimeBoundReplayBuffer(Integer.MAX_VALUE, j, timeUnit, scheduler));
+        return new ReplaySubject<>(new SizeAndTimeBoundReplayBuffer(IntCompanionObject.MAX_VALUE, j, timeUnit, scheduler));
     }
 
     @CheckReturnValue
@@ -205,7 +207,7 @@ public final class ReplaySubject<T> extends Subject<T> {
             replayDisposableArr2 = new ReplayDisposable[length + 1];
             System.arraycopy(replayDisposableArr, 0, replayDisposableArr2, 0, length);
             replayDisposableArr2[length] = replayDisposable;
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.observers, replayDisposableArr, replayDisposableArr2));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.observers, replayDisposableArr, replayDisposableArr2));
         return true;
     }
 
@@ -240,7 +242,7 @@ public final class ReplaySubject<T> extends Subject<T> {
                 System.arraycopy(replayDisposableArr, i + 1, replayDisposableArr3, i, (length - i) - 1);
                 replayDisposableArr2 = replayDisposableArr3;
             }
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.observers, replayDisposableArr, replayDisposableArr2));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.observers, replayDisposableArr, replayDisposableArr2));
     }
 
     ReplayDisposable[] terminate(Object obj) {
@@ -673,7 +675,7 @@ public final class ReplaySubject<T> extends Subject<T> {
 
         @Override // io.reactivex.subjects.ReplaySubject.ReplayBuffer
         public void addFinal(Object obj) {
-            TimedNode timedNode = new TimedNode(obj, Long.MAX_VALUE);
+            TimedNode timedNode = new TimedNode(obj, LongCompanionObject.MAX_VALUE);
             TimedNode timedNode2 = this.tail;
             this.tail = timedNode;
             this.size++;

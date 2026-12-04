@@ -4,7 +4,7 @@ import java.text.RuleBasedCollator;
 import java.util.ArrayList;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class PlatformCollatorAndroid implements IPlatformCollator {
     private RuleBasedCollator mCollator;
     private LocaleObjectAndroid mLocale;
@@ -53,29 +53,27 @@ public class PlatformCollatorAndroid implements IPlatformCollator {
         return IPlatformCollator.Sensitivity.VARIANT;
     }
 
-    /* JADX INFO: renamed from: com.facebook.hermes.intl.PlatformCollatorAndroid$1 */
-    static /* synthetic */ class C30651 {
-
-        /* JADX INFO: renamed from: $SwitchMap$com$facebook$hermes$intl$IPlatformCollator$Sensitivity */
-        static final /* synthetic */ int[] f3377x17be7a55;
+    /* JADX INFO: renamed from: com.facebook.hermes.intl.PlatformCollatorAndroid$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
+        static final /* synthetic */ int[] $SwitchMap$com$facebook$hermes$intl$IPlatformCollator$Sensitivity;
 
         static {
             int[] iArr = new int[IPlatformCollator.Sensitivity.values().length];
-            f3377x17be7a55 = iArr;
+            $SwitchMap$com$facebook$hermes$intl$IPlatformCollator$Sensitivity = iArr;
             try {
                 iArr[IPlatformCollator.Sensitivity.BASE.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f3377x17be7a55[IPlatformCollator.Sensitivity.ACCENT.ordinal()] = 2;
+                $SwitchMap$com$facebook$hermes$intl$IPlatformCollator$Sensitivity[IPlatformCollator.Sensitivity.ACCENT.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                f3377x17be7a55[IPlatformCollator.Sensitivity.VARIANT.ordinal()] = 3;
+                $SwitchMap$com$facebook$hermes$intl$IPlatformCollator$Sensitivity[IPlatformCollator.Sensitivity.VARIANT.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
             try {
-                f3377x17be7a55[IPlatformCollator.Sensitivity.CASE.ordinal()] = 4;
+                $SwitchMap$com$facebook$hermes$intl$IPlatformCollator$Sensitivity[IPlatformCollator.Sensitivity.CASE.ordinal()] = 4;
             } catch (NoSuchFieldError unused4) {
             }
         }
@@ -83,7 +81,7 @@ public class PlatformCollatorAndroid implements IPlatformCollator {
 
     @Override // com.facebook.hermes.intl.IPlatformCollator
     public IPlatformCollator setSensitivity(IPlatformCollator.Sensitivity sensitivity) {
-        int i = C30651.f3377x17be7a55[sensitivity.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$facebook$hermes$intl$IPlatformCollator$Sensitivity[sensitivity.ordinal()];
         if (i == 1) {
             this.mCollator.setStrength(0);
         } else if (i == 2) {

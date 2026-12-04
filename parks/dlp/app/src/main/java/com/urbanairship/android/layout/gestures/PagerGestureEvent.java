@@ -1,12 +1,9 @@
 package com.urbanairship.android.layout.gestures;
 
-import ch.qos.logback.core.CoreConstants;
-import com.amazonaws.auth.policy.internal.JsonDocumentFields;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
+import com.tagcommander.lib.p000serverside.ETCPaymentMethod;
 import com.urbanairship.actions.EnableFeatureAction;
 import com.urbanairship.android.layout.property.GestureDirection;
 import com.urbanairship.android.layout.property.GestureLocation;
-import com.urbanairship.json.matchers.ExactValueMatcher;
 import kotlin.Metadata;
 import kotlin.enums.EnumEntries;
 import kotlin.enums.EnumEntriesKt;
@@ -15,14 +12,14 @@ import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b0\u0018\u00002\u00020\u0001:\u0003\u0003\u0004\u0005B\u0007\b\u0004¢\u0006\u0002\u0010\u0002\u0082\u0001\u0003\u0006\u0007\b¨\u0006\t"}, m1836d2 = {"Lcom/urbanairship/android/layout/gestures/PagerGestureEvent;", "", "()V", "Hold", "Swipe", "Tap", "Lcom/urbanairship/android/layout/gestures/PagerGestureEvent$Hold;", "Lcom/urbanairship/android/layout/gestures/PagerGestureEvent$Swipe;", "Lcom/urbanairship/android/layout/gestures/PagerGestureEvent$Tap;", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
+@Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b0\u0018\u00002\u00020\u0001:\u0003\u0003\u0004\u0005B\u0007\b\u0004¢\u0006\u0002\u0010\u0002\u0082\u0001\u0003\u0006\u0007\b¨\u0006\t"}, d2 = {"Lcom/urbanairship/android/layout/gestures/PagerGestureEvent;", "", "()V", "Hold", "Swipe", "Tap", "Lcom/urbanairship/android/layout/gestures/PagerGestureEvent$Hold;", "Lcom/urbanairship/android/layout/gestures/PagerGestureEvent$Swipe;", "Lcom/urbanairship/android/layout/gestures/PagerGestureEvent$Tap;", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 public abstract class PagerGestureEvent {
     public /* synthetic */ PagerGestureEvent(DefaultConstructorMarker defaultConstructorMarker) {
         this();
     }
 
-    @Metadata(m1835d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001J\t\u0010\u000f\u001a\u00020\u0010HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0011"}, m1836d2 = {"Lcom/urbanairship/android/layout/gestures/PagerGestureEvent$Tap;", "Lcom/urbanairship/android/layout/gestures/PagerGestureEvent;", EnableFeatureAction.FEATURE_LOCATION, "Lcom/urbanairship/android/layout/property/GestureLocation;", "(Lcom/urbanairship/android/layout/property/GestureLocation;)V", "getLocation", "()Lcom/urbanairship/android/layout/property/GestureLocation;", "component1", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001J\t\u0010\u000f\u001a\u00020\u0010HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0011"}, d2 = {"Lcom/urbanairship/android/layout/gestures/PagerGestureEvent$Tap;", "Lcom/urbanairship/android/layout/gestures/PagerGestureEvent;", EnableFeatureAction.FEATURE_LOCATION, "Lcom/urbanairship/android/layout/property/GestureLocation;", "(Lcom/urbanairship/android/layout/property/GestureLocation;)V", "getLocation", "()Lcom/urbanairship/android/layout/property/GestureLocation;", "component1", "copy", "equals", "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class Tap extends PagerGestureEvent {
         private final GestureLocation location;
 
@@ -41,7 +38,7 @@ public abstract class PagerGestureEvent {
 
         @NotNull
         public final Tap copy(@NotNull GestureLocation location) {
-            Intrinsics.checkNotNullParameter(location, "location");
+            Intrinsics.checkNotNullParameter(location, EnableFeatureAction.FEATURE_LOCATION);
             return new Tap(location);
         }
 
@@ -58,14 +55,14 @@ public abstract class PagerGestureEvent {
 
         @NotNull
         public String toString() {
-            return "Tap(location=" + this.location + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "Tap(location=" + this.location + ')';
         }
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        public Tap(@NotNull GestureLocation location) {
+        public Tap(@NotNull GestureLocation gestureLocation) {
             super(null);
-            Intrinsics.checkNotNullParameter(location, "location");
-            this.location = location;
+            Intrinsics.checkNotNullParameter(gestureLocation, EnableFeatureAction.FEATURE_LOCATION);
+            this.location = gestureLocation;
         }
 
         @NotNull
@@ -77,11 +74,11 @@ public abstract class PagerGestureEvent {
     private PagerGestureEvent() {
     }
 
-    @Metadata(m1835d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001:\u0001\u0011B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001J\t\u0010\u000f\u001a\u00020\u0010HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0012"}, m1836d2 = {"Lcom/urbanairship/android/layout/gestures/PagerGestureEvent$Hold;", "Lcom/urbanairship/android/layout/gestures/PagerGestureEvent;", "action", "Lcom/urbanairship/android/layout/gestures/PagerGestureEvent$Hold$Action;", "(Lcom/urbanairship/android/layout/gestures/PagerGestureEvent$Hold$Action;)V", "getAction", "()Lcom/urbanairship/android/layout/gestures/PagerGestureEvent$Hold$Action;", "component1", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "", JsonDocumentFields.ACTION, "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001:\u0001\u0011B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001J\t\u0010\u000f\u001a\u00020\u0010HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0012"}, d2 = {"Lcom/urbanairship/android/layout/gestures/PagerGestureEvent$Hold;", "Lcom/urbanairship/android/layout/gestures/PagerGestureEvent;", "action", "Lcom/urbanairship/android/layout/gestures/PagerGestureEvent$Hold$Action;", "(Lcom/urbanairship/android/layout/gestures/PagerGestureEvent$Hold$Action;)V", "getAction", "()Lcom/urbanairship/android/layout/gestures/PagerGestureEvent$Hold$Action;", "component1", "copy", "equals", "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "", "Action", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class Hold extends PagerGestureEvent {
         private final Action action;
 
-        @Metadata(m1835d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\u0004\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002j\u0002\b\u0003j\u0002\b\u0004¨\u0006\u0005"}, m1836d2 = {"Lcom/urbanairship/android/layout/gestures/PagerGestureEvent$Hold$Action;", "", "(Ljava/lang/String;I)V", "PRESS", "RELEASE", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\u0004\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002j\u0002\b\u0003j\u0002\b\u0004¨\u0006\u0005"}, d2 = {"Lcom/urbanairship/android/layout/gestures/PagerGestureEvent$Hold$Action;", "", "(Ljava/lang/String;I)V", "PRESS", "RELEASE", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         public enum Action {
             PRESS,
             RELEASE;
@@ -126,7 +123,7 @@ public abstract class PagerGestureEvent {
 
         @NotNull
         public String toString() {
-            return "Hold(action=" + this.action + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "Hold(action=" + this.action + ')';
         }
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -142,7 +139,7 @@ public abstract class PagerGestureEvent {
         }
     }
 
-    @Metadata(m1835d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001J\t\u0010\u000f\u001a\u00020\u0010HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0011"}, m1836d2 = {"Lcom/urbanairship/android/layout/gestures/PagerGestureEvent$Swipe;", "Lcom/urbanairship/android/layout/gestures/PagerGestureEvent;", "direction", "Lcom/urbanairship/android/layout/property/GestureDirection;", "(Lcom/urbanairship/android/layout/property/GestureDirection;)V", "getDirection", "()Lcom/urbanairship/android/layout/property/GestureDirection;", "component1", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001J\t\u0010\u000f\u001a\u00020\u0010HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0011"}, d2 = {"Lcom/urbanairship/android/layout/gestures/PagerGestureEvent$Swipe;", "Lcom/urbanairship/android/layout/gestures/PagerGestureEvent;", "direction", "Lcom/urbanairship/android/layout/property/GestureDirection;", "(Lcom/urbanairship/android/layout/property/GestureDirection;)V", "getDirection", "()Lcom/urbanairship/android/layout/property/GestureDirection;", "component1", "copy", "equals", "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class Swipe extends PagerGestureEvent {
         private final GestureDirection direction;
 
@@ -178,14 +175,14 @@ public abstract class PagerGestureEvent {
 
         @NotNull
         public String toString() {
-            return "Swipe(direction=" + this.direction + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "Swipe(direction=" + this.direction + ')';
         }
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        public Swipe(@NotNull GestureDirection direction) {
+        public Swipe(@NotNull GestureDirection gestureDirection) {
             super(null);
-            Intrinsics.checkNotNullParameter(direction, "direction");
-            this.direction = direction;
+            Intrinsics.checkNotNullParameter(gestureDirection, "direction");
+            this.direction = gestureDirection;
         }
 
         @NotNull

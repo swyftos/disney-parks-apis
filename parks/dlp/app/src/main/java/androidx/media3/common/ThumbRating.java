@@ -7,7 +7,7 @@ import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
 import com.google.common.base.Objects;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class ThumbRating extends Rating {
     private final boolean isThumbsUp;
     private final boolean rated;
@@ -34,7 +34,7 @@ public final class ThumbRating extends Rating {
     }
 
     public int hashCode() {
-        return Objects.hashCode(Boolean.valueOf(this.rated), Boolean.valueOf(this.isThumbsUp));
+        return Objects.hashCode(new Object[]{Boolean.valueOf(this.rated), Boolean.valueOf(this.isThumbsUp)});
     }
 
     public boolean equals(@Nullable Object obj) {

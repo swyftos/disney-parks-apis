@@ -7,11 +7,9 @@ import org.json.JSONException;
 import org.json.JSONObject;
 import org.json.JSONStringer;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public abstract class CommonSchemaLog extends AbstractLog {
-
-    /* JADX INFO: renamed from: cV */
-    private String f3666cV;
+    private String cV;
     private Data data;
     private Extensions ext;
     private Long flags;
@@ -61,11 +59,11 @@ public abstract class CommonSchemaLog extends AbstractLog {
     }
 
     public String getCV() {
-        return this.f3666cV;
+        return this.cV;
     }
 
     public void setCV(String str) {
-        this.f3666cV = str;
+        this.cV = str;
     }
 
     public Extensions getExt() {
@@ -157,8 +155,8 @@ public abstract class CommonSchemaLog extends AbstractLog {
         if (l == null ? commonSchemaLog.flags != null : !l.equals(commonSchemaLog.flags)) {
             return false;
         }
-        String str4 = this.f3666cV;
-        if (str4 == null ? commonSchemaLog.f3666cV != null : !str4.equals(commonSchemaLog.f3666cV)) {
+        String str4 = this.cV;
+        if (str4 == null ? commonSchemaLog.cV != null : !str4.equals(commonSchemaLog.cV)) {
             return false;
         }
         Extensions extensions = this.ext;
@@ -185,7 +183,7 @@ public abstract class CommonSchemaLog extends AbstractLog {
         int iHashCode5 = (iHashCode4 + (str3 != null ? str3.hashCode() : 0)) * 31;
         Long l = this.flags;
         int iHashCode6 = (iHashCode5 + (l != null ? l.hashCode() : 0)) * 31;
-        String str4 = this.f3666cV;
+        String str4 = this.cV;
         int iHashCode7 = (iHashCode6 + (str4 != null ? str4.hashCode() : 0)) * 31;
         Extensions extensions = this.ext;
         int iHashCode8 = (iHashCode7 + (extensions != null ? extensions.hashCode() : 0)) * 31;

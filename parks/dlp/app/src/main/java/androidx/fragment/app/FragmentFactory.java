@@ -4,18 +4,18 @@ import androidx.annotation.NonNull;
 import androidx.collection.SimpleArrayMap;
 import java.lang.reflect.InvocationTargetException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class FragmentFactory {
-    private static final SimpleArrayMap sClassCacheMap = new SimpleArrayMap();
+    private static final SimpleArrayMap<ClassLoader, SimpleArrayMap<String, Class<?>>> sClassCacheMap = new SimpleArrayMap<>();
 
     private static Class loadClass(ClassLoader classLoader, String str) throws ClassNotFoundException {
-        SimpleArrayMap simpleArrayMap = sClassCacheMap;
-        SimpleArrayMap simpleArrayMap2 = (SimpleArrayMap) simpleArrayMap.get(classLoader);
+        SimpleArrayMap<ClassLoader, SimpleArrayMap<String, Class<?>>> simpleArrayMap = sClassCacheMap;
+        SimpleArrayMap<String, Class<?>> simpleArrayMap2 = simpleArrayMap.get(classLoader);
         if (simpleArrayMap2 == null) {
-            simpleArrayMap2 = new SimpleArrayMap();
+            simpleArrayMap2 = new SimpleArrayMap<>();
             simpleArrayMap.put(classLoader, simpleArrayMap2);
         }
-        Class cls = (Class) simpleArrayMap2.get(str);
+        Class<?> cls = simpleArrayMap2.get(str);
         if (cls != null) {
             return cls;
         }
@@ -24,7 +24,7 @@ public class FragmentFactory {
         return cls2;
     }
 
-    static boolean isFragmentClass(ClassLoader classLoader, String str) {
+    static boolean isFragmentClass(@NonNull ClassLoader classLoader, @NonNull String str) {
         try {
             return Fragment.class.isAssignableFrom(loadClass(classLoader, str));
         } catch (ClassNotFoundException unused) {

@@ -12,8 +12,8 @@ import kotlin.time.Duration;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0002\b\u0005\b\u0000\u0018\u0000 \u00132\u00020\u0001:\u0001\u0013B\u0017\b\u0016\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006B\u0015\u0012\u0006\u0010\u0007\u001a\u00020\b\u0012\u0006\u0010\t\u001a\u00020\b¢\u0006\u0002\u0010\nJ\u000e\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\bJ\u0010\u0010\u0011\u001a\u0004\u0018\u00010\u00002\u0006\u0010\u0012\u001a\u00020\u0000R\u0011\u0010\t\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0011\u0010\u0007\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\f¨\u0006\u0014"}, m1836d2 = {"Lcom/urbanairship/automation/DateRange;", "", "calendar", "Ljava/util/Calendar;", TypedValues.TransitionType.S_DURATION, "Lkotlin/time/Duration;", "(Ljava/util/Calendar;JLkotlin/jvm/internal/DefaultConstructorMarker;)V", "startDate", "Ljava/util/Date;", "endDate", "(Ljava/util/Date;Ljava/util/Date;)V", "getEndDate", "()Ljava/util/Date;", "getStartDate", "contains", "", "date", "intersection", "range", "Companion", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
+@Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0002\b\u0005\b\u0000\u0018\u0000 \u00132\u00020\u0001:\u0001\u0013B\u0017\b\u0016\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006B\u0015\u0012\u0006\u0010\u0007\u001a\u00020\b\u0012\u0006\u0010\t\u001a\u00020\b¢\u0006\u0002\u0010\nJ\u000e\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\bJ\u0010\u0010\u0011\u001a\u0004\u0018\u00010\u00002\u0006\u0010\u0012\u001a\u00020\u0000R\u0011\u0010\t\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0011\u0010\u0007\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\f¨\u0006\u0014"}, d2 = {"Lcom/urbanairship/automation/DateRange;", "", "calendar", "Ljava/util/Calendar;", TypedValues.TransitionType.S_DURATION, "Lkotlin/time/Duration;", "(Ljava/util/Calendar;JLkotlin/jvm/internal/DefaultConstructorMarker;)V", "startDate", "Ljava/util/Date;", "endDate", "(Ljava/util/Date;Ljava/util/Date;)V", "getEndDate", "()Ljava/util/Date;", "getStartDate", "contains", "", "date", "intersection", "range", "Companion", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 public final class DateRange {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -26,11 +26,11 @@ public final class DateRange {
         this(calendar, j);
     }
 
-    public DateRange(@NotNull Date startDate, @NotNull Date endDate) {
-        Intrinsics.checkNotNullParameter(startDate, "startDate");
-        Intrinsics.checkNotNullParameter(endDate, "endDate");
-        this.startDate = startDate;
-        this.endDate = endDate;
+    public DateRange(@NotNull Date date, @NotNull Date date2) {
+        Intrinsics.checkNotNullParameter(date, "startDate");
+        Intrinsics.checkNotNullParameter(date2, "endDate");
+        this.startDate = date;
+        this.endDate = date2;
     }
 
     @NotNull
@@ -48,7 +48,7 @@ public final class DateRange {
         Intrinsics.checkNotNullParameter(calendar, "calendar");
         Date time = calendar.getTime();
         Intrinsics.checkNotNullExpressionValue(time, "getTime(...)");
-        Date time2 = ExecutionWindowKt.addingSeconds(calendar, (int) Duration.m5793getInWholeSecondsimpl(j)).getTime();
+        Date time2 = ExecutionWindowKt.addingSeconds(calendar, (int) Duration.getInWholeSeconds-impl(j)).getTime();
         Intrinsics.checkNotNullExpressionValue(time2, "getTime(...)");
         this(time, time2);
     }
@@ -67,7 +67,7 @@ public final class DateRange {
         return new DateRange((Date) ComparisonsKt.maxOf(this.startDate, range.startDate), (Date) ComparisonsKt.minOf(this.endDate, range.endDate));
     }
 
-    @Metadata(m1835d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0004\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J*\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\n2\b\b\u0002\u0010\u000b\u001a\u00020\fH\u0002J\u001e\u0010\r\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\nJ\u001e\u0010\u000e\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\nJ\u001e\u0010\u000f\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\n¨\u0006\u0010"}, m1836d2 = {"Lcom/urbanairship/automation/DateRange$Companion;", "", "()V", "intervalWithOffset", "Lcom/urbanairship/automation/DateRange;", "calendar", "Lcom/urbanairship/automation/AirshipCalendar;", "date", "Ljava/util/Date;", "timeRange", "Lcom/urbanairship/automation/Rule$TimeRange;", "addingDays", "", "today", "tomorrow", "yesterday", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0004\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J*\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\n2\b\b\u0002\u0010\u000b\u001a\u00020\fH\u0002J\u001e\u0010\r\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\nJ\u001e\u0010\u000e\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\nJ\u001e\u0010\u000f\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\n¨\u0006\u0010"}, d2 = {"Lcom/urbanairship/automation/DateRange$Companion;", "", "()V", "intervalWithOffset", "Lcom/urbanairship/automation/DateRange;", "calendar", "Lcom/urbanairship/automation/AirshipCalendar;", "date", "Ljava/util/Date;", "timeRange", "Lcom/urbanairship/automation/Rule$TimeRange;", "addingDays", "", "today", "tomorrow", "yesterday", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();

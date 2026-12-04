@@ -4,7 +4,7 @@ import java.security.cert.X509CertSelector;
 import org.bouncycastle.cms.KeyTransRecipientId;
 import org.bouncycastle.cms.SignerId;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class JcaX509CertSelectorConverter extends org.bouncycastle.cert.selector.jcajce.JcaX509CertSelectorConverter {
     public X509CertSelector getCertSelector(KeyTransRecipientId keyTransRecipientId) {
         return doConversion(keyTransRecipientId.getIssuer(), keyTransRecipientId.getSerialNumber(), keyTransRecipientId.getSubjectKeyIdentifier());

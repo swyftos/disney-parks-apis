@@ -6,11 +6,10 @@ import android.content.Intent;
 import android.content.res.Configuration;
 import android.os.Bundle;
 import android.view.MotionEvent;
-import androidx.core.view.accessibility.AccessibilityEventCompat;
 import com.appdynamics.eumagent.runtime.InstrumentationCallbacks;
 import org.greenrobot.eventbus.EventBus;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ChromeTabsManagerActivity extends Activity {
     private boolean mOpened = false;
     private String resultType = null;
@@ -60,7 +59,7 @@ public class ChromeTabsManagerActivity extends Activity {
 
     public static Intent createDismissIntent(Context context) {
         Intent intentCreateBaseIntent = createBaseIntent(context);
-        intentCreateBaseIntent.addFlags(AccessibilityEventCompat.TYPE_VIEW_TARGETED_BY_SCROLL);
+        intentCreateBaseIntent.addFlags(67108864);
         return intentCreateBaseIntent;
     }
 
@@ -78,7 +77,7 @@ public class ChromeTabsManagerActivity extends Activity {
                 return;
             }
             Intent intent = (Intent) getIntent().getParcelableExtra("browserIntent");
-            intent.addFlags(AccessibilityEventCompat.TYPE_VIEW_TARGETED_BY_SCROLL);
+            intent.addFlags(67108864);
             startActivity(intent);
             this.resultType = "dismiss";
         } catch (Exception e) {

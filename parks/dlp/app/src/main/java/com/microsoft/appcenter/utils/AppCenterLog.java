@@ -4,18 +4,18 @@ import android.util.Log;
 import androidx.annotation.IntRange;
 import androidx.annotation.NonNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class AppCenterLog {
     public static final String LOG_TAG = "AppCenter";
     public static final int NONE = 8;
     private static int sLogLevel = 7;
 
-    @IntRange(from = 2, m4to = 8)
+    @IntRange(from = 2, to = 8)
     public static int getLogLevel() {
         return sLogLevel;
     }
 
-    public static void setLogLevel(@IntRange(from = 2, m4to = 8) int i) {
+    public static void setLogLevel(@IntRange(from = 2, to = 8) int i) {
         sLogLevel = i;
     }
 

@@ -1,15 +1,15 @@
 package com.urbanairship.messagecenter;
 
-import androidx.sqlite.p009db.SupportSQLiteDatabase;
-import com.urbanairship.p039db.RecoverableMigration;
+import androidx.sqlite.db.SupportSQLiteDatabase;
+import com.urbanairship.db.RecoverableMigration;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 class MessageDatabaseMultiMigration extends RecoverableMigration {
     public MessageDatabaseMultiMigration(int i, int i2) {
         super(i, i2);
     }
 
-    @Override // com.urbanairship.p039db.RecoverableMigration
+    @Override // com.urbanairship.db.RecoverableMigration
     public void tryMigrate(SupportSQLiteDatabase supportSQLiteDatabase) {
         createTable(supportSQLiteDatabase, "richpush_new");
         supportSQLiteDatabase.execSQL("DELETE FROM richpush WHERE _id NOT IN (SELECT MIN(_id) FROM richpush GROUP BY message_id)");
@@ -21,7 +21,7 @@ class MessageDatabaseMultiMigration extends RecoverableMigration {
         createUniqueIndexOnMessageId(supportSQLiteDatabase);
     }
 
-    @Override // com.urbanairship.p039db.RecoverableMigration
+    @Override // com.urbanairship.db.RecoverableMigration
     public void tryRecover(SupportSQLiteDatabase supportSQLiteDatabase, Exception exc) {
         supportSQLiteDatabase.execSQL("DROP TABLE IF EXISTS richpush_new");
         supportSQLiteDatabase.execSQL("DROP TABLE IF EXISTS richpush");

@@ -7,16 +7,14 @@ import org.hamcrest.Description;
 import org.hamcrest.Matcher;
 import org.hamcrest.TypeSafeMatcher;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class LayoutMatchers {
     public static Matcher<View> hasEllipsizedText() {
         return new TypeSafeMatcher<View>(TextView.class) { // from class: androidx.test.espresso.matcher.LayoutMatchers.1
-            @Override // org.hamcrest.SelfDescribing
             public void describeTo(Description description) {
                 description.appendText("has ellipsized text");
             }
 
-            @Override // org.hamcrest.TypeSafeMatcher
             public boolean matchesSafely(View view) {
                 int lineCount;
                 Layout layout = ((TextView) view).getLayout();
@@ -27,12 +25,10 @@ public final class LayoutMatchers {
 
     public static Matcher<View> hasMultilineText() {
         return new TypeSafeMatcher<View>(TextView.class) { // from class: androidx.test.espresso.matcher.LayoutMatchers.2
-            @Override // org.hamcrest.SelfDescribing
             public void describeTo(Description description) {
                 description.appendText("has more than one line of text");
             }
 
-            @Override // org.hamcrest.TypeSafeMatcher
             public boolean matchesSafely(View view) {
                 return ((TextView) view).getLineCount() > 1;
             }

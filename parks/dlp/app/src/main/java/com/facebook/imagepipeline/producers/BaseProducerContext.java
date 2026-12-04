@@ -13,7 +13,7 @@ import java.util.Map;
 import java.util.Set;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class BaseProducerContext implements ProducerContext {
     private final List mCallbacks;
@@ -29,7 +29,7 @@ public class BaseProducerContext implements ProducerContext {
     private Priority mPriority;
     private final ProducerListener2 mProducerListener;
     private final String mUiComponentId;
-    public static final Set<String> INITIAL_KEYS = ImmutableSet.m1269of((Object[]) new String[]{"id", "uri_source"});
+    public static final Set<String> INITIAL_KEYS = ImmutableSet.of((Object[]) new String[]{"id", "uri_source"});
     public static final Object CALLER_CONTEXT_UNSET = new Object();
 
     public BaseProducerContext(ImageRequest imageRequest, String str, ProducerListener2 producerListener2, @Nullable Object obj, ImageRequest.RequestLevel requestLevel, boolean z, boolean z2, Priority priority, ImagePipelineConfigInterface imagePipelineConfigInterface) {

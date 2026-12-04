@@ -4,7 +4,7 @@ import java.io.IOException;
 import java.util.AbstractMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class MapEntryLite<K, V> {
     private final Object key;
     private final Metadata metadata;
@@ -51,8 +51,8 @@ public class MapEntryLite<K, V> {
         return FieldSet.computeElementSize(metadata.keyType, 1, obj) + FieldSet.computeElementSize(metadata.valueType, 2, obj2);
     }
 
-    /* JADX INFO: renamed from: com.google.protobuf.MapEntryLite$1 */
-    static /* synthetic */ class C43311 {
+    /* JADX INFO: renamed from: com.google.protobuf.MapEntryLite$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$WireFormat$FieldType;
 
         static {
@@ -74,7 +74,7 @@ public class MapEntryLite<K, V> {
     }
 
     static Object parseField(CodedInputStream codedInputStream, ExtensionRegistryLite extensionRegistryLite, WireFormat.FieldType fieldType, Object obj) throws IOException {
-        int i = C43311.$SwitchMap$com$google$protobuf$WireFormat$FieldType[fieldType.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$google$protobuf$WireFormat$FieldType[fieldType.ordinal()];
         if (i == 1) {
             MessageLite.Builder builder = ((MessageLite) obj).toBuilder();
             codedInputStream.readMessage(builder, extensionRegistryLite);

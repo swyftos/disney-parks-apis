@@ -11,7 +11,7 @@ import androidx.annotation.RestrictTo;
 import androidx.camera.camera2.internal.compat.ApiCompat;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class OutputConfigurationCompat {
     public static final int STREAM_USE_CASE_NONE = -1;
     public static final int SURFACE_GROUP_ID_NONE = -1;

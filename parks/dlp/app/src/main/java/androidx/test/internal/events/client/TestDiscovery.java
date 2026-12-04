@@ -8,11 +8,10 @@ import androidx.test.services.events.TestEventException;
 import androidx.test.services.events.discovery.TestDiscoveryFinishedEvent;
 import androidx.test.services.events.discovery.TestDiscoveryStartedEvent;
 import androidx.test.services.events.discovery.TestFoundEvent;
-import gherkin.GherkinLanguageConstants;
 import java.util.Iterator;
 import org.junit.runner.Description;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class TestDiscovery {
     private final TestDiscoveryEventService testDiscoveryEventService;
 
@@ -39,7 +38,7 @@ public final class TestDiscovery {
                 StringBuilder sb = new StringBuilder(String.valueOf(className).length() + 38 + String.valueOf(methodName).length());
                 sb.append("JUnit reported ");
                 sb.append(className);
-                sb.append(GherkinLanguageConstants.COMMENT_PREFIX);
+                sb.append("#");
                 sb.append(methodName);
                 sb.append("; discarding as bogus.");
                 Log.w("TestDiscovery", sb.toString());
@@ -53,9 +52,9 @@ public final class TestDiscovery {
                 return;
             }
         }
-        Iterator<Description> it = description.getChildren().iterator();
+        Iterator it = description.getChildren().iterator();
         while (it.hasNext()) {
-            addTest(it.next());
+            addTest((Description) it.next());
         }
     }
 }

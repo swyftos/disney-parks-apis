@@ -2,7 +2,7 @@ package com.allegion.accesssdk.exceptions;
 
 import com.allegion.accesssdk.enums.AlErrorCode;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class AlAccountConflictException extends AlException {
     public AlAccountConflictException() {
         super(AlErrorCode.ENROLLMENT_ACCOUNT_CONFLICT, "An account is already registered for this device, please use that information or restart the entire enrollment process.", "409");

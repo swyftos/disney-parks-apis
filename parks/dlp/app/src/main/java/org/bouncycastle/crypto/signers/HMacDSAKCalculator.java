@@ -8,37 +8,31 @@ import org.bouncycastle.crypto.params.KeyParameter;
 import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.BigIntegers;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class HMacDSAKCalculator implements DSAKCalculator {
     private static final BigInteger ZERO = BigInteger.valueOf(0);
-
-    /* JADX INFO: renamed from: K */
-    private final byte[] f4608K;
-
-    /* JADX INFO: renamed from: V */
-    private final byte[] f4609V;
+    private final byte[] K;
+    private final byte[] V;
     private final HMac hMac;
-
-    /* JADX INFO: renamed from: n */
-    private BigInteger f4610n;
+    private BigInteger n;
 
     public HMacDSAKCalculator(Digest digest) {
         HMac hMac = new HMac(digest);
         this.hMac = hMac;
-        this.f4609V = new byte[hMac.getMacSize()];
-        this.f4608K = new byte[hMac.getMacSize()];
+        this.V = new byte[hMac.getMacSize()];
+        this.K = new byte[hMac.getMacSize()];
     }
 
     private BigInteger bitsToInt(byte[] bArr) {
         BigInteger bigInteger = new BigInteger(1, bArr);
-        return bArr.length * 8 > this.f4610n.bitLength() ? bigInteger.shiftRight((bArr.length * 8) - this.f4610n.bitLength()) : bigInteger;
+        return bArr.length * 8 > this.n.bitLength() ? bigInteger.shiftRight((bArr.length * 8) - this.n.bitLength()) : bigInteger;
     }
 
     @Override // org.bouncycastle.crypto.signers.DSAKCalculator
     public void init(BigInteger bigInteger, BigInteger bigInteger2, byte[] bArr) {
-        this.f4610n = bigInteger;
-        Arrays.fill(this.f4609V, (byte) 1);
-        Arrays.fill(this.f4608K, (byte) 0);
+        this.n = bigInteger;
+        Arrays.fill(this.V, (byte) 1);
+        Arrays.fill(this.K, (byte) 0);
         int unsignedByteLength = BigIntegers.getUnsignedByteLength(bigInteger);
         byte[] bArr2 = new byte[unsignedByteLength];
         byte[] bArrAsUnsignedByteArray = BigIntegers.asUnsignedByteArray(bigInteger2);
@@ -50,31 +44,31 @@ public class HMacDSAKCalculator implements DSAKCalculator {
         }
         byte[] bArrAsUnsignedByteArray2 = BigIntegers.asUnsignedByteArray(bigIntegerBitsToInt);
         System.arraycopy(bArrAsUnsignedByteArray2, 0, bArr3, unsignedByteLength - bArrAsUnsignedByteArray2.length, bArrAsUnsignedByteArray2.length);
-        this.hMac.init(new KeyParameter(this.f4608K));
+        this.hMac.init(new KeyParameter(this.K));
         HMac hMac = this.hMac;
-        byte[] bArr4 = this.f4609V;
+        byte[] bArr4 = this.V;
         hMac.update(bArr4, 0, bArr4.length);
         this.hMac.update((byte) 0);
         this.hMac.update(bArr2, 0, unsignedByteLength);
         this.hMac.update(bArr3, 0, unsignedByteLength);
-        this.hMac.doFinal(this.f4608K, 0);
-        this.hMac.init(new KeyParameter(this.f4608K));
+        this.hMac.doFinal(this.K, 0);
+        this.hMac.init(new KeyParameter(this.K));
         HMac hMac2 = this.hMac;
-        byte[] bArr5 = this.f4609V;
+        byte[] bArr5 = this.V;
         hMac2.update(bArr5, 0, bArr5.length);
-        this.hMac.doFinal(this.f4609V, 0);
+        this.hMac.doFinal(this.V, 0);
         HMac hMac3 = this.hMac;
-        byte[] bArr6 = this.f4609V;
+        byte[] bArr6 = this.V;
         hMac3.update(bArr6, 0, bArr6.length);
         this.hMac.update((byte) 1);
         this.hMac.update(bArr2, 0, unsignedByteLength);
         this.hMac.update(bArr3, 0, unsignedByteLength);
-        this.hMac.doFinal(this.f4608K, 0);
-        this.hMac.init(new KeyParameter(this.f4608K));
+        this.hMac.doFinal(this.K, 0);
+        this.hMac.init(new KeyParameter(this.K));
         HMac hMac4 = this.hMac;
-        byte[] bArr7 = this.f4609V;
+        byte[] bArr7 = this.V;
         hMac4.update(bArr7, 0, bArr7.length);
-        this.hMac.doFinal(this.f4609V, 0);
+        this.hMac.doFinal(this.V, 0);
     }
 
     @Override // org.bouncycastle.crypto.signers.DSAKCalculator
@@ -89,33 +83,33 @@ public class HMacDSAKCalculator implements DSAKCalculator {
 
     @Override // org.bouncycastle.crypto.signers.DSAKCalculator
     public BigInteger nextK() {
-        int unsignedByteLength = BigIntegers.getUnsignedByteLength(this.f4610n);
+        int unsignedByteLength = BigIntegers.getUnsignedByteLength(this.n);
         byte[] bArr = new byte[unsignedByteLength];
         while (true) {
             int i = 0;
             while (i < unsignedByteLength) {
                 HMac hMac = this.hMac;
-                byte[] bArr2 = this.f4609V;
+                byte[] bArr2 = this.V;
                 hMac.update(bArr2, 0, bArr2.length);
-                this.hMac.doFinal(this.f4609V, 0);
-                int iMin = Math.min(unsignedByteLength - i, this.f4609V.length);
-                System.arraycopy(this.f4609V, 0, bArr, i, iMin);
+                this.hMac.doFinal(this.V, 0);
+                int iMin = Math.min(unsignedByteLength - i, this.V.length);
+                System.arraycopy(this.V, 0, bArr, i, iMin);
                 i += iMin;
             }
             BigInteger bigIntegerBitsToInt = bitsToInt(bArr);
-            if (bigIntegerBitsToInt.compareTo(ZERO) > 0 && bigIntegerBitsToInt.compareTo(this.f4610n) < 0) {
+            if (bigIntegerBitsToInt.compareTo(ZERO) > 0 && bigIntegerBitsToInt.compareTo(this.n) < 0) {
                 return bigIntegerBitsToInt;
             }
             HMac hMac2 = this.hMac;
-            byte[] bArr3 = this.f4609V;
+            byte[] bArr3 = this.V;
             hMac2.update(bArr3, 0, bArr3.length);
             this.hMac.update((byte) 0);
-            this.hMac.doFinal(this.f4608K, 0);
-            this.hMac.init(new KeyParameter(this.f4608K));
+            this.hMac.doFinal(this.K, 0);
+            this.hMac.init(new KeyParameter(this.K));
             HMac hMac3 = this.hMac;
-            byte[] bArr4 = this.f4609V;
+            byte[] bArr4 = this.V;
             hMac3.update(bArr4, 0, bArr4.length);
-            this.hMac.doFinal(this.f4609V, 0);
+            this.hMac.doFinal(this.V, 0);
         }
     }
 }

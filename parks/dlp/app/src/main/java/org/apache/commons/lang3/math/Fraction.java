@@ -1,10 +1,10 @@
 package org.apache.commons.lang3.math;
 
-import androidx.camera.video.AudioStats;
 import java.math.BigInteger;
 import java.util.Objects;
+import org.apache.commons.lang3.StringUtils;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class Fraction extends Number implements Comparable<Fraction> {
     private static final long serialVersionUID = 65382027393090L;
     private final int denominator;
@@ -35,7 +35,7 @@ public final class Fraction extends Number implements Comparable<Fraction> {
 
     public static Fraction getFraction(double d) {
         int i;
-        int i2 = d < AudioStats.AUDIO_AMPLITUDE_NONE ? -1 : 1;
+        int i2 = d < 0.0d ? -1 : 1;
         double dAbs = Math.abs(d);
         if (dAbs > 2.147483647E9d || Double.isNaN(dAbs)) {
             throw new ArithmeticException("The value must not be greater than Integer.MAX_VALUE or NaN");
@@ -429,7 +429,7 @@ public final class Fraction extends Number implements Comparable<Fraction> {
                         if (properNumerator == 0) {
                             this.toProperString = Integer.toString(getProperWhole());
                         } else {
-                            this.toProperString = getProperWhole() + " " + properNumerator + "/" + getDenominator();
+                            this.toProperString = getProperWhole() + StringUtils.SPACE + properNumerator + "/" + getDenominator();
                         }
                     } else {
                         this.toProperString = getNumerator() + "/" + getDenominator();

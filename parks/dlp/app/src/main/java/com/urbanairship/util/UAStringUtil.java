@@ -6,6 +6,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
 import com.urbanairship.UALog;
+import cucumber.util.Encoding;
+import gherkin.GherkinLanguageConstants;
 import java.io.UnsupportedEncodingException;
 import java.security.InvalidKeyException;
 import java.security.MessageDigest;
@@ -16,7 +18,7 @@ import java.util.List;
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class UAStringUtil {
     @NonNull
     public static String repeat(@NonNull String str, int i, @NonNull String str2) {
@@ -62,9 +64,9 @@ public abstract class UAStringUtil {
             return null;
         }
         try {
-            return byteToHex(MessageDigest.getInstance("SHA-256").digest(str.getBytes("UTF-8")));
+            return byteToHex(MessageDigest.getInstance("SHA-256").digest(str.getBytes(Encoding.DEFAULT_ENCODING)));
         } catch (UnsupportedEncodingException | NoSuchAlgorithmException e) {
-            UALog.m1746e(e, "Failed to encode string: %s", str);
+            UALog.e(e, "Failed to encode string: %s", new Object[]{str});
             return null;
         }
     }
@@ -75,9 +77,9 @@ public abstract class UAStringUtil {
             return null;
         }
         try {
-            return MessageDigest.getInstance("SHA-256").digest(str.getBytes("UTF-8"));
+            return MessageDigest.getInstance("SHA-256").digest(str.getBytes(Encoding.DEFAULT_ENCODING));
         } catch (UnsupportedEncodingException | NoSuchAlgorithmException e) {
-            UALog.m1746e(e, "Failed to encode string: %s", str);
+            UALog.e(e, "Failed to encode string: %s", new Object[]{str});
             return null;
         }
     }
@@ -99,7 +101,7 @@ public abstract class UAStringUtil {
         try {
             return Base64.decode(str, 0);
         } catch (IllegalArgumentException unused) {
-            UALog.m1751v("Failed to decode string: %s", str);
+            UALog.v("Failed to decode string: %s", new Object[]{str});
             return null;
         }
     }
@@ -111,9 +113,9 @@ public abstract class UAStringUtil {
             return null;
         }
         try {
-            return new String(bArrBase64Decode, "UTF-8");
+            return new String(bArrBase64Decode, Encoding.DEFAULT_ENCODING);
         } catch (UnsupportedEncodingException e) {
-            UALog.m1746e(e, "Failed to create string", new Object[0]);
+            UALog.e(e, "Failed to create string", new Object[0]);
             return null;
         }
     }
@@ -136,7 +138,7 @@ public abstract class UAStringUtil {
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
     public static String generateSignedToken(@NonNull String str, @NonNull List<String> list) throws NoSuchAlgorithmException, InvalidKeyException, UnsupportedEncodingException {
         Mac mac = Mac.getInstance("HmacSHA256");
-        mac.init(new SecretKeySpec(str.getBytes("UTF-8"), "HmacSHA256"));
-        return Base64.encodeToString(mac.doFinal(String.join(":", list).getBytes("UTF-8")), 0);
+        mac.init(new SecretKeySpec(str.getBytes(Encoding.DEFAULT_ENCODING), "HmacSHA256"));
+        return Base64.encodeToString(mac.doFinal(String.join(GherkinLanguageConstants.TITLE_KEYWORD_SEPARATOR, list).getBytes(Encoding.DEFAULT_ENCODING)), 0);
     }
 }

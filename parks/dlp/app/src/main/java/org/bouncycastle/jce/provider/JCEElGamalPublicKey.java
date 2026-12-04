@@ -14,16 +14,14 @@ import org.bouncycastle.jcajce.provider.asymmetric.util.KeyUtil;
 import org.bouncycastle.jce.interfaces.ElGamalPublicKey;
 import org.bouncycastle.jce.spec.ElGamalParameterSpec;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class JCEElGamalPublicKey implements ElGamalPublicKey, DHPublicKey {
     static final long serialVersionUID = 8712728417091216948L;
     private ElGamalParameterSpec elSpec;
-
-    /* JADX INFO: renamed from: y */
-    private BigInteger f4660y;
+    private BigInteger y;
 
     private void readObject(ObjectInputStream objectInputStream) throws IOException, ClassNotFoundException {
-        this.f4660y = (BigInteger) objectInputStream.readObject();
+        this.y = (BigInteger) objectInputStream.readObject();
         this.elSpec = new ElGamalParameterSpec((BigInteger) objectInputStream.readObject(), (BigInteger) objectInputStream.readObject());
     }
 
@@ -40,7 +38,7 @@ public class JCEElGamalPublicKey implements ElGamalPublicKey, DHPublicKey {
 
     @Override // java.security.Key
     public byte[] getEncoded() {
-        return KeyUtil.getEncodedSubjectPublicKeyInfo(new AlgorithmIdentifier(OIWObjectIdentifiers.elGamalAlgorithm, new ElGamalParameter(this.elSpec.getP(), this.elSpec.getG())), new ASN1Integer(this.f4660y));
+        return KeyUtil.getEncodedSubjectPublicKeyInfo(new AlgorithmIdentifier(OIWObjectIdentifiers.elGamalAlgorithm, new ElGamalParameter(this.elSpec.getP(), this.elSpec.getG())), new ASN1Integer(this.y));
     }
 
     @Override // java.security.Key
@@ -60,6 +58,6 @@ public class JCEElGamalPublicKey implements ElGamalPublicKey, DHPublicKey {
 
     @Override // org.bouncycastle.jce.interfaces.ElGamalPublicKey, javax.crypto.interfaces.DHPublicKey
     public BigInteger getY() {
-        return this.f4660y;
+        return this.y;
     }
 }

@@ -3,9 +3,8 @@ package androidx.constraintlayout.core.widgets.analyzer;
 import androidx.constraintlayout.core.widgets.ConstraintAnchor;
 import androidx.constraintlayout.core.widgets.ConstraintWidget;
 import androidx.constraintlayout.core.widgets.Helper;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class VerticalWidgetRun extends WidgetRun {
     public DependencyNode baseline;
     DimensionDependency baselineDimension;
@@ -51,25 +50,23 @@ public class VerticalWidgetRun extends WidgetRun {
         return this.dimensionBehavior != ConstraintWidget.DimensionBehaviour.MATCH_CONSTRAINT || this.widget.mMatchConstraintDefaultHeight == 0;
     }
 
-    /* JADX INFO: renamed from: androidx.constraintlayout.core.widgets.analyzer.VerticalWidgetRun$1 */
-    static /* synthetic */ class C03821 {
-
-        /* JADX INFO: renamed from: $SwitchMap$androidx$constraintlayout$core$widgets$analyzer$WidgetRun$RunType */
-        static final /* synthetic */ int[] f63x56910102;
+    /* JADX INFO: renamed from: androidx.constraintlayout.core.widgets.analyzer.VerticalWidgetRun$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
+        static final /* synthetic */ int[] $SwitchMap$androidx$constraintlayout$core$widgets$analyzer$WidgetRun$RunType;
 
         static {
             int[] iArr = new int[WidgetRun.RunType.values().length];
-            f63x56910102 = iArr;
+            $SwitchMap$androidx$constraintlayout$core$widgets$analyzer$WidgetRun$RunType = iArr;
             try {
                 iArr[WidgetRun.RunType.START.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f63x56910102[WidgetRun.RunType.END.ordinal()] = 2;
+                $SwitchMap$androidx$constraintlayout$core$widgets$analyzer$WidgetRun$RunType[WidgetRun.RunType.END.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                f63x56910102[WidgetRun.RunType.CENTER.ordinal()] = 3;
+                $SwitchMap$androidx$constraintlayout$core$widgets$analyzer$WidgetRun$RunType[WidgetRun.RunType.CENTER.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
         }
@@ -81,7 +78,7 @@ public class VerticalWidgetRun extends WidgetRun {
         float dimensionRatio;
         float dimensionRatio2;
         int i;
-        int i2 = C03821.f63x56910102[this.mRunType.ordinal()];
+        int i2 = AnonymousClass1.$SwitchMap$androidx$constraintlayout$core$widgets$analyzer$WidgetRun$RunType[this.mRunType.ordinal()];
         if (i2 == 1) {
             updateRunStart(dependency);
         } else if (i2 == 2) {
@@ -354,7 +351,7 @@ public class VerticalWidgetRun extends WidgetRun {
                 }
                 ConstraintWidget.DimensionBehaviour dimensionBehaviour2 = this.dimensionBehavior;
                 ConstraintWidget.DimensionBehaviour dimensionBehaviour3 = ConstraintWidget.DimensionBehaviour.MATCH_CONSTRAINT;
-                if (dimensionBehaviour2 == dimensionBehaviour3 && this.widget.getDimensionRatio() > BitmapDescriptorFactory.HUE_RED) {
+                if (dimensionBehaviour2 == dimensionBehaviour3 && this.widget.getDimensionRatio() > 0.0f) {
                     HorizontalWidgetRun horizontalWidgetRun = this.widget.horizontalRun;
                     if (horizontalWidgetRun.dimensionBehavior == dimensionBehaviour3) {
                         horizontalWidgetRun.dimension.dependencies.add(this.dimension);
@@ -391,7 +388,7 @@ public class VerticalWidgetRun extends WidgetRun {
                     }
                     ConstraintWidget.DimensionBehaviour dimensionBehaviour4 = this.dimensionBehavior;
                     ConstraintWidget.DimensionBehaviour dimensionBehaviour5 = ConstraintWidget.DimensionBehaviour.MATCH_CONSTRAINT;
-                    if (dimensionBehaviour4 == dimensionBehaviour5 && this.widget.getDimensionRatio() > BitmapDescriptorFactory.HUE_RED) {
+                    if (dimensionBehaviour4 == dimensionBehaviour5 && this.widget.getDimensionRatio() > 0.0f) {
                         HorizontalWidgetRun horizontalWidgetRun2 = this.widget.horizontalRun;
                         if (horizontalWidgetRun2.dimensionBehavior == dimensionBehaviour5) {
                             horizontalWidgetRun2.dimension.dependencies.add(this.dimension);

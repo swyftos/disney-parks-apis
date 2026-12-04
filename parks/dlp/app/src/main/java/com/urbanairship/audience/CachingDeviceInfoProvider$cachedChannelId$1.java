@@ -7,7 +7,7 @@ import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function1;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class CachingDeviceInfoProvider$cachedChannelId$1 extends SuspendLambda implements Function1 {
     int label;
     final /* synthetic */ CachingDeviceInfoProvider this$0;
@@ -18,17 +18,14 @@ final class CachingDeviceInfoProvider$cachedChannelId$1 extends SuspendLambda im
         this.this$0 = cachingDeviceInfoProvider;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Continuation create(Continuation continuation) {
         return new CachingDeviceInfoProvider$cachedChannelId$1(this.this$0, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function1
     public final Object invoke(Continuation continuation) {
-        return ((CachingDeviceInfoProvider$cachedChannelId$1) create(continuation)).invokeSuspend(Unit.INSTANCE);
+        return create(continuation).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;

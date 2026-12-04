@@ -1,11 +1,12 @@
 package kotlin.reflect.jvm.internal.impl.types;
 
+import kotlin.NoWhenBranchMatchedException;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.reflect.jvm.internal.impl.types.checker.KotlinTypeRefiner;
 import kotlin.reflect.jvm.internal.impl.types.model.KotlinTypeMarker;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class SimpleTypeWithEnhancement extends DelegatingSimpleType implements TypeWithEnhancement {
     private final SimpleType delegate;
     private final KotlinType enhancement;
@@ -22,11 +23,11 @@ public final class SimpleTypeWithEnhancement extends DelegatingSimpleType implem
         return this.enhancement;
     }
 
-    public SimpleTypeWithEnhancement(@NotNull SimpleType delegate, @NotNull KotlinType enhancement) {
-        Intrinsics.checkNotNullParameter(delegate, "delegate");
-        Intrinsics.checkNotNullParameter(enhancement, "enhancement");
-        this.delegate = delegate;
-        this.enhancement = enhancement;
+    public SimpleTypeWithEnhancement(@NotNull SimpleType simpleType, @NotNull KotlinType kotlinType) {
+        Intrinsics.checkNotNullParameter(simpleType, "delegate");
+        Intrinsics.checkNotNullParameter(kotlinType, "enhancement");
+        this.delegate = simpleType;
+        this.enhancement = kotlinType;
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.types.TypeWithEnhancement
@@ -35,18 +36,20 @@ public final class SimpleTypeWithEnhancement extends DelegatingSimpleType implem
         return getDelegate();
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
     @Override // kotlin.reflect.jvm.internal.impl.types.UnwrappedType
     @NotNull
-    public SimpleType replaceAttributes(@NotNull TypeAttributes newAttributes) {
-        Intrinsics.checkNotNullParameter(newAttributes, "newAttributes");
-        UnwrappedType unwrappedTypeWrapEnhancement = TypeWithEnhancementKt.wrapEnhancement(getOrigin().replaceAttributes(newAttributes), getEnhancement());
+    public SimpleType replaceAttributes(@NotNull TypeAttributes typeAttributes) throws NoWhenBranchMatchedException {
+        Intrinsics.checkNotNullParameter(typeAttributes, "newAttributes");
+        UnwrappedType unwrappedTypeWrapEnhancement = TypeWithEnhancementKt.wrapEnhancement(getOrigin().replaceAttributes(typeAttributes), getEnhancement());
         Intrinsics.checkNotNull(unwrappedTypeWrapEnhancement, "null cannot be cast to non-null type org.jetbrains.kotlin.types.SimpleType");
         return (SimpleType) unwrappedTypeWrapEnhancement;
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
     @Override // kotlin.reflect.jvm.internal.impl.types.UnwrappedType
     @NotNull
-    public SimpleType makeNullableAsSpecified(boolean z) {
+    public SimpleType makeNullableAsSpecified(boolean z) throws NoWhenBranchMatchedException {
         UnwrappedType unwrappedTypeWrapEnhancement = TypeWithEnhancementKt.wrapEnhancement(getOrigin().makeNullableAsSpecified(z), getEnhancement().unwrap().makeNullableAsSpecified(z));
         Intrinsics.checkNotNull(unwrappedTypeWrapEnhancement, "null cannot be cast to non-null type org.jetbrains.kotlin.types.SimpleType");
         return (SimpleType) unwrappedTypeWrapEnhancement;
@@ -54,9 +57,9 @@ public final class SimpleTypeWithEnhancement extends DelegatingSimpleType implem
 
     @Override // kotlin.reflect.jvm.internal.impl.types.DelegatingSimpleType
     @NotNull
-    public SimpleTypeWithEnhancement replaceDelegate(@NotNull SimpleType delegate) {
-        Intrinsics.checkNotNullParameter(delegate, "delegate");
-        return new SimpleTypeWithEnhancement(delegate, getEnhancement());
+    public SimpleTypeWithEnhancement replaceDelegate(@NotNull SimpleType simpleType) {
+        Intrinsics.checkNotNullParameter(simpleType, "delegate");
+        return new SimpleTypeWithEnhancement(simpleType, getEnhancement());
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.types.DelegatingSimpleType, kotlin.reflect.jvm.internal.impl.types.UnwrappedType, kotlin.reflect.jvm.internal.impl.types.KotlinType

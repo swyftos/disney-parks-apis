@@ -1,11 +1,9 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.core.sym;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class Name1 extends Name {
     private static final Name1 EMPTY = new Name1("", 0, 0);
-
-    /* JADX INFO: renamed from: q */
-    private final int f3809q;
+    private final int q;
 
     @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.core.sym.Name
     public boolean equals(int i, int i2, int i3) {
@@ -14,7 +12,7 @@ public final class Name1 extends Name {
 
     Name1(String str, int i, int i2) {
         super(str, i);
-        this.f3809q = i2;
+        this.q = i2;
     }
 
     public static Name1 getEmptyName() {
@@ -23,16 +21,16 @@ public final class Name1 extends Name {
 
     @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.core.sym.Name
     public boolean equals(int i) {
-        return i == this.f3809q;
+        return i == this.q;
     }
 
     @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.core.sym.Name
     public boolean equals(int i, int i2) {
-        return i == this.f3809q && i2 == 0;
+        return i == this.q && i2 == 0;
     }
 
     @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.core.sym.Name
     public boolean equals(int[] iArr, int i) {
-        return i == 1 && iArr[0] == this.f3809q;
+        return i == 1 && iArr[0] == this.q;
     }
 }

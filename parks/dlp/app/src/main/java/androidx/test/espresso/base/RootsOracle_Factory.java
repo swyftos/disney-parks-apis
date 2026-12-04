@@ -3,7 +3,7 @@ package androidx.test.espresso.base;
 import android.os.Looper;
 import javax.inject.Provider;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class RootsOracle_Factory implements Provider<RootsOracle> {
     private final Provider mainLooperProvider;
 
@@ -19,9 +19,8 @@ public final class RootsOracle_Factory implements Provider<RootsOracle> {
         return new RootsOracle(looper);
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // javax.inject.Provider
-    public RootsOracle get() {
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public RootsOracle m58get() {
         return newInstance((Looper) this.mainLooperProvider.get());
     }
 }

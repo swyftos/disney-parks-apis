@@ -7,7 +7,7 @@ import java.lang.annotation.Annotation;
 import java.lang.reflect.Member;
 import java.util.Collections;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class AnnotatedMember extends Annotated implements Serializable {
     private static final long serialVersionUID = 1;
     protected final transient AnnotationMap _annotations;

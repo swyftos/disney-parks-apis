@@ -37,7 +37,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class Gson {
     private final ThreadLocal calls;
     private final ConstructorConstructor constructorConstructor;
@@ -436,16 +436,16 @@ public final class Gson {
                     T t = getAdapter(TypeToken.get(type)).read(jsonReader);
                     jsonReader.setLenient(zIsLenient);
                     return t;
-                } catch (EOFException e) {
-                    if (!z) {
-                        throw new JsonSyntaxException(e);
-                    }
-                    jsonReader.setLenient(zIsLenient);
-                    return null;
-                } catch (IllegalStateException e2) {
+                } catch (IOException e) {
+                    throw new JsonSyntaxException(e);
+                }
+            } catch (EOFException e2) {
+                if (!z) {
                     throw new JsonSyntaxException(e2);
                 }
-            } catch (IOException e3) {
+                jsonReader.setLenient(zIsLenient);
+                return null;
+            } catch (IllegalStateException e3) {
                 throw new JsonSyntaxException(e3);
             }
         } catch (Throwable th) {

@@ -18,7 +18,7 @@ import java.lang.annotation.RetentionPolicy;
 import java.util.List;
 import java.util.NoSuchElementException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public abstract class CustomTabsService extends Service {
     public static final String ACTION_CUSTOM_TABS_CONNECTION = "android.support.customtabs.action.CustomTabsService";
     public static final String CATEGORY_COLOR_SCHEME_CUSTOMIZATION = "androidx.browser.customtabs.category.ColorSchemeCustomization";
@@ -36,7 +36,7 @@ public abstract class CustomTabsService extends Service {
     public static final int RESULT_SUCCESS = 0;
     public static final String TRUSTED_WEB_ACTIVITY_CATEGORY = "androidx.browser.trusted.category.TrustedWebActivities";
     final SimpleArrayMap mDeathRecipientMap = new SimpleArrayMap();
-    private ICustomTabsService.Stub mBinder = new BinderC01711();
+    private ICustomTabsService.Stub mBinder = new AnonymousClass1();
 
     @Retention(RetentionPolicy.SOURCE)
     @RestrictTo({RestrictTo.Scope.LIBRARY})
@@ -70,9 +70,9 @@ public abstract class CustomTabsService extends Service {
 
     protected abstract boolean warmup(long j);
 
-    /* JADX INFO: renamed from: androidx.browser.customtabs.CustomTabsService$1 */
-    class BinderC01711 extends ICustomTabsService.Stub {
-        BinderC01711() {
+    /* JADX INFO: renamed from: androidx.browser.customtabs.CustomTabsService$1, reason: invalid class name */
+    class AnonymousClass1 extends ICustomTabsService.Stub {
+        AnonymousClass1() {
         }
 
         @Override // android.support.customtabs.ICustomTabsService

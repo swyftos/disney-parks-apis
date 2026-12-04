@@ -18,7 +18,7 @@ import kotlin.reflect.jvm.internal.impl.name.ClassId;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nProtoBasedClassDataFinder.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ProtoBasedClassDataFinder.kt\norg/jetbrains/kotlin/serialization/deserialization/ProtoBasedClassDataFinder\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,43:1\n1202#2,2:44\n1230#2,4:46\n*S KotlinDebug\n*F\n+ 1 ProtoBasedClassDataFinder.kt\norg/jetbrains/kotlin/serialization/deserialization/ProtoBasedClassDataFinder\n*L\n32#1:44,2\n32#1:46,4\n*E\n"})
 public final class ProtoBasedClassDataFinder implements ClassDataFinder {
     private final Map classIdToProto;
@@ -26,15 +26,15 @@ public final class ProtoBasedClassDataFinder implements ClassDataFinder {
     private final BinaryVersion metadataVersion;
     private final NameResolver nameResolver;
 
-    public ProtoBasedClassDataFinder(@NotNull ProtoBuf.PackageFragment proto, @NotNull NameResolver nameResolver, @NotNull BinaryVersion metadataVersion, @NotNull Function1<? super ClassId, ? extends SourceElement> classSource) {
-        Intrinsics.checkNotNullParameter(proto, "proto");
+    public ProtoBasedClassDataFinder(@NotNull ProtoBuf.PackageFragment packageFragment, @NotNull NameResolver nameResolver, @NotNull BinaryVersion binaryVersion, @NotNull Function1<? super ClassId, ? extends SourceElement> function1) {
+        Intrinsics.checkNotNullParameter(packageFragment, "proto");
         Intrinsics.checkNotNullParameter(nameResolver, "nameResolver");
-        Intrinsics.checkNotNullParameter(metadataVersion, "metadataVersion");
-        Intrinsics.checkNotNullParameter(classSource, "classSource");
+        Intrinsics.checkNotNullParameter(binaryVersion, "metadataVersion");
+        Intrinsics.checkNotNullParameter(function1, "classSource");
         this.nameResolver = nameResolver;
-        this.metadataVersion = metadataVersion;
-        this.classSource = classSource;
-        List<ProtoBuf.Class> class_List = proto.getClass_List();
+        this.metadataVersion = binaryVersion;
+        this.classSource = function1;
+        List<ProtoBuf.Class> class_List = packageFragment.getClass_List();
         Intrinsics.checkNotNullExpressionValue(class_List, "getClass_List(...)");
         LinkedHashMap linkedHashMap = new LinkedHashMap(RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault(class_List, 10)), 16));
         for (Object obj : class_List) {

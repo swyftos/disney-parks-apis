@@ -12,7 +12,7 @@ import java.lang.reflect.InvocationTargetException;
 import javax.annotation.Nullable;
 import javax.annotation.concurrent.NotThreadSafe;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @NotThreadSafe
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class PoolFactory {
@@ -108,19 +108,19 @@ public class PoolFactory {
             try {
                 this.mNativeMemoryChunkPool = (MemoryChunkPool) NativeMemoryChunkPool.class.getConstructor(MemoryTrimmableRegistry.class, PoolParams.class, PoolStatsTracker.class).newInstance(this.mConfig.getMemoryTrimmableRegistry(), this.mConfig.getMemoryChunkPoolParams(), this.mConfig.getMemoryChunkPoolStatsTracker());
             } catch (ClassNotFoundException e) {
-                FLog.m1292e("PoolFactory", "", e);
+                FLog.e("PoolFactory", "", e);
                 this.mNativeMemoryChunkPool = null;
             } catch (IllegalAccessException e2) {
-                FLog.m1292e("PoolFactory", "", e2);
+                FLog.e("PoolFactory", "", e2);
                 this.mNativeMemoryChunkPool = null;
             } catch (InstantiationException e3) {
-                FLog.m1292e("PoolFactory", "", e3);
+                FLog.e("PoolFactory", "", e3);
                 this.mNativeMemoryChunkPool = null;
             } catch (NoSuchMethodException e4) {
-                FLog.m1292e("PoolFactory", "", e4);
+                FLog.e("PoolFactory", "", e4);
                 this.mNativeMemoryChunkPool = null;
             } catch (InvocationTargetException e5) {
-                FLog.m1292e("PoolFactory", "", e5);
+                FLog.e("PoolFactory", "", e5);
                 this.mNativeMemoryChunkPool = null;
             }
         }

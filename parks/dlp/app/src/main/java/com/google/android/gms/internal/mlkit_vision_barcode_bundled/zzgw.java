@@ -2,7 +2,7 @@ package com.google.android.gms.internal.mlkit_vision_barcode_bundled;
 
 import sun.misc.Unsafe;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzgw extends zzgy {
     zzgw(Unsafe unsafe) {
         super(unsafe);
@@ -18,16 +18,12 @@ final class zzgw extends zzgy {
         return Float.intBitsToFloat(this.zza.getInt(obj, j));
     }
 
-    /* JADX WARN: Failed to inline method: com.google.android.gms.internal.mlkit_vision_barcode_bundled.zzgz.zzi(java.lang.Object, long, boolean):void */
-    /* JADX WARN: Failed to inline method: com.google.android.gms.internal.mlkit_vision_barcode_bundled.zzgz.zzj(java.lang.Object, long, boolean):void */
-    /* JADX WARN: Unknown register number '(r4v0 boolean)' in method call: com.google.android.gms.internal.mlkit_vision_barcode_bundled.zzgz.zzi(java.lang.Object, long, boolean):void */
-    /* JADX WARN: Unknown register number '(r4v0 boolean)' in method call: com.google.android.gms.internal.mlkit_vision_barcode_bundled.zzgz.zzj(java.lang.Object, long, boolean):void */
     @Override // com.google.android.gms.internal.mlkit_vision_barcode_bundled.zzgy
     public final void zzc(Object obj, long j, boolean z) {
         if (zzgz.zzb) {
-            zzgz.zzi(obj, j, z);
+            zzgz.zzD(obj, j, z ? (byte) 1 : (byte) 0);
         } else {
-            zzgz.zzj(obj, j, z);
+            zzgz.zzE(obj, j, z ? (byte) 1 : (byte) 0);
         }
     }
 

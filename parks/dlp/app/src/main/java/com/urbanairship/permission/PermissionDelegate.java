@@ -5,7 +5,7 @@ import androidx.annotation.MainThread;
 import androidx.annotation.NonNull;
 import androidx.core.util.Consumer;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public interface PermissionDelegate {
     @MainThread
     void checkPermissionStatus(@NonNull Context context, @NonNull Consumer<PermissionStatus> consumer);

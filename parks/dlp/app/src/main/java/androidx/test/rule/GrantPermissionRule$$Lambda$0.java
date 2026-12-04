@@ -3,7 +3,7 @@ package androidx.test.rule;
 import androidx.test.internal.platform.ServiceLoaderWrapper;
 import androidx.test.runner.permission.PermissionRequester;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final /* synthetic */ class GrantPermissionRule$$Lambda$0 implements ServiceLoaderWrapper.Factory {
     static final ServiceLoaderWrapper.Factory $instance = new GrantPermissionRule$$Lambda$0();
 

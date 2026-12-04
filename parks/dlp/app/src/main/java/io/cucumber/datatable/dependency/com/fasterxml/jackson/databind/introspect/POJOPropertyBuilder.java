@@ -21,7 +21,7 @@ import java.util.Iterator;
 import java.util.NoSuchElementException;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class POJOPropertyBuilder extends BeanPropertyDefinition implements Comparable<POJOPropertyBuilder> {
     private static final AnnotationIntrospector.ReferenceProperty NOT_REFEFERENCE_PROP = AnnotationIntrospector.ReferenceProperty.managed("");
     protected final AnnotationIntrospector _annotationIntrospector;
@@ -642,7 +642,7 @@ public class POJOPropertyBuilder extends BeanPropertyDefinition implements Compa
         if (accessFindAccess == null) {
             accessFindAccess = JsonProperty.Access.AUTO;
         }
-        int i = C669710.$SwitchMap$com$fasterxml$jackson$annotation$JsonProperty$Access[accessFindAccess.ordinal()];
+        int i = AnonymousClass10.$SwitchMap$com$fasterxml$jackson$annotation$JsonProperty$Access[accessFindAccess.ordinal()];
         if (i == 1) {
             this._setters = null;
             this._ctorParameters = null;
@@ -667,8 +667,8 @@ public class POJOPropertyBuilder extends BeanPropertyDefinition implements Compa
         return accessFindAccess;
     }
 
-    /* JADX INFO: renamed from: io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.introspect.POJOPropertyBuilder$10 */
-    static /* synthetic */ class C669710 {
+    /* JADX INFO: renamed from: io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.introspect.POJOPropertyBuilder$10, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass10 {
         static final /* synthetic */ int[] $SwitchMap$com$fasterxml$jackson$annotation$JsonProperty$Access;
 
         static {
@@ -843,7 +843,7 @@ public class POJOPropertyBuilder extends BeanPropertyDefinition implements Compa
         	at jadx.core.utils.InsnRemover.removeSsaVar(InsnRemover.java:164)
         	at jadx.core.utils.InsnRemover.unbindResult(InsnRemover.java:129)
         	at jadx.core.utils.InsnRemover.lambda$unbindInsns$1(InsnRemover.java:101)
-        	at java.base/java.util.ArrayList.forEach(Unknown Source)
+        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
         	at jadx.core.utils.InsnRemover.unbindInsns(InsnRemover.java:100)
         	at jadx.core.utils.InsnRemover.perform(InsnRemover.java:75)
         	at jadx.core.dex.visitors.ConstructorVisitor.replaceInvoke(ConstructorVisitor.java:59)
@@ -856,7 +856,7 @@ public class POJOPropertyBuilder extends BeanPropertyDefinition implements Compa
         	at jadx.core.utils.InsnRemover.removeSsaVar(InsnRemover.java:164)
         	at jadx.core.utils.InsnRemover.unbindResult(InsnRemover.java:129)
         	at jadx.core.utils.InsnRemover.lambda$unbindInsns$1(InsnRemover.java:101)
-        	at java.base/java.util.ArrayList.forEach(Unknown Source)
+        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
         	at jadx.core.utils.InsnRemover.unbindInsns(InsnRemover.java:100)
         	at jadx.core.utils.InsnRemover.perform(InsnRemover.java:75)
         	at jadx.core.dex.visitors.ConstructorVisitor.replaceInvoke(ConstructorVisitor.java:59)
@@ -869,30 +869,10 @@ public class POJOPropertyBuilder extends BeanPropertyDefinition implements Compa
         	at jadx.core.codegen.ClassGen.addMethodCode(ClassGen.java:415)
         	at jadx.core.codegen.ClassGen.addMethod(ClassGen.java:345)
         	at jadx.core.codegen.ClassGen.lambda$addInnerClsAndMethods$2(ClassGen.java:299)
-        	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(Unknown Source)
-        	at java.base/java.util.ArrayList.forEach(Unknown Source)
-        	at java.base/java.util.stream.SortedOps$RefSortingSink.end(Unknown Source)
-        	at java.base/java.util.stream.Sink$ChainedReference.end(Unknown Source)
-        	at java.base/java.util.stream.ReferencePipeline$7$1FlatMap.end(Unknown Source)
-        	at java.base/java.util.stream.AbstractPipeline.copyInto(Unknown Source)
-        	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(Unknown Source)
-        	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(Unknown Source)
-        	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(Unknown Source)
-        	at java.base/java.util.stream.AbstractPipeline.evaluate(Unknown Source)
-        	at java.base/java.util.stream.ReferencePipeline.forEach(Unknown Source)
-        	at jadx.core.codegen.ClassGen.addInnerClsAndMethods(ClassGen.java:295)
-        	at jadx.core.codegen.ClassGen.addClassBody(ClassGen.java:284)
-        	at jadx.core.codegen.ClassGen.addClassBody(ClassGen.java:268)
-        	at jadx.core.codegen.ClassGen.addClassCode(ClassGen.java:160)
-        	at jadx.core.codegen.ClassGen.makeClass(ClassGen.java:104)
-        	at jadx.core.codegen.CodeGen.wrapCodeGen(CodeGen.java:45)
-        	at jadx.core.codegen.CodeGen.generateJavaCode(CodeGen.java:34)
-        	at jadx.core.codegen.CodeGen.generate(CodeGen.java:22)
-        	at jadx.core.ProcessClass.process(ProcessClass.java:89)
-        	at jadx.core.ProcessClass.generateCode(ProcessClass.java:127)
-        	at jadx.core.dex.nodes.ClassNode.generateClassCode(ClassNode.java:405)
-        	at jadx.core.dex.nodes.ClassNode.decompile(ClassNode.java:393)
-        	at jadx.core.dex.nodes.ClassNode.getCode(ClassNode.java:343)
+        	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+        	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+        	at java.base/java.util.stream.SortedOps$RefSortingSink.end(SortedOps.java:395)
+        	at java.base/java.util.stream.Sink$ChainedReference.end(Sink.java:261)
         */
 
     private Set _findExplicitNames(Linked linked, Set set) {

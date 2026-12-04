@@ -14,7 +14,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 /* JADX INFO: Access modifiers changed from: package-private */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class RangesKt___RangesKt extends RangesKt__RangesKt {
     public static final byte coerceAtLeast(byte b, byte b2) {
         return b < b2 ? b2 : b;
@@ -1088,7 +1088,7 @@ public abstract class RangesKt___RangesKt extends RangesKt__RangesKt {
         throw new IllegalArgumentException("Cannot coerce value to an empty range: maximum " + f3 + " is less than minimum " + f2 + '.');
     }
 
-    public static double coerceIn(double d, double d2, double d3) {
+    public static final double coerceIn(double d, double d2, double d3) {
         if (d2 <= d3) {
             if (d < d2) {
                 return d2;

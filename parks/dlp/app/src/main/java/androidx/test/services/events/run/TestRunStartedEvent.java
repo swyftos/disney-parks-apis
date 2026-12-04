@@ -4,7 +4,7 @@ import android.os.Parcel;
 import androidx.annotation.NonNull;
 import androidx.test.services.events.TestCaseInfo;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class TestRunStartedEvent extends TestRunEventWithTestCase {
     public TestRunStartedEvent(@NonNull TestCaseInfo testCaseInfo) {
         super(testCaseInfo);

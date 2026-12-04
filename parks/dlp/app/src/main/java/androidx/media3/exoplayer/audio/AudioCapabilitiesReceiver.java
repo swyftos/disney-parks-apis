@@ -20,7 +20,7 @@ import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class AudioCapabilitiesReceiver {
     private AudioAttributes audioAttributes;
@@ -47,6 +47,7 @@ public final class AudioCapabilitiesReceiver {
         this(context, listener, audioAttributes, (Util.SDK_INT < 23 || audioDeviceInfo == null) ? null : new AudioDeviceInfoApi23(audioDeviceInfo));
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     AudioCapabilitiesReceiver(Context context, Listener listener, AudioAttributes audioAttributes, AudioDeviceInfoApi23 audioDeviceInfoApi23) {
         HdmiAudioPlugBroadcastReceiver hdmiAudioPlugBroadcastReceiver;
         Context applicationContext = context.getApplicationContext();
@@ -57,7 +58,7 @@ public final class AudioCapabilitiesReceiver {
         Handler handlerCreateHandlerForCurrentOrMainLooper = Util.createHandlerForCurrentOrMainLooper();
         this.handler = handlerCreateHandlerForCurrentOrMainLooper;
         int i = Util.SDK_INT;
-        byte b = 0;
+        Object[] objArr = 0;
         this.audioDeviceCallback = i >= 23 ? new AudioDeviceCallbackV23() : null;
         if (i >= 21) {
             hdmiAudioPlugBroadcastReceiver = new HdmiAudioPlugBroadcastReceiver();

@@ -33,7 +33,6 @@ import androidx.appcompat.widget.VectorEnabledTintResources;
 import androidx.collection.ArraySet;
 import androidx.core.app.AppLocalesStorageHelper;
 import androidx.core.os.LocaleListCompat;
-import com.facebook.hermes.intl.Constants;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.ref.WeakReference;
@@ -43,7 +42,7 @@ import java.util.Objects;
 import java.util.Queue;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public abstract class AppCompatDelegate {
     public static final int FEATURE_ACTION_MODE_OVERLAY = 10;
     public static final int FEATURE_SUPPORT_ACTION_BAR = 108;
@@ -318,7 +317,7 @@ public abstract class AppCompatDelegate {
         while (it.hasNext()) {
             AppCompatDelegate appCompatDelegate = (AppCompatDelegate) ((WeakReference) it.next()).get();
             if (appCompatDelegate != null && (contextForDelegate = appCompatDelegate.getContextForDelegate()) != null) {
-                return contextForDelegate.getSystemService(Constants.LOCALE);
+                return contextForDelegate.getSystemService("locale");
             }
         }
         return null;
@@ -419,7 +418,7 @@ public abstract class AppCompatDelegate {
             if (context.getPackageManager().getComponentEnabledSetting(componentName) != 1) {
                 if (getApplicationLocales().isEmpty()) {
                     String locales = AppLocalesStorageHelper.readLocales(context);
-                    Object systemService = context.getSystemService(Constants.LOCALE);
+                    Object systemService = context.getSystemService("locale");
                     if (systemService != null) {
                         Api33Impl.localeManagerSetApplicationLocales(systemService, Api24Impl.localeListForLanguageTags(locales));
                     }

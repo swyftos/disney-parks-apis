@@ -12,7 +12,7 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.node.Obje
 import java.io.Serializable;
 import java.lang.annotation.Annotation;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class PropertyWriter extends ConcreteBeanPropertyBase implements Serializable {
     private static final long serialVersionUID = 1;
 
@@ -55,7 +55,7 @@ public abstract class PropertyWriter extends ConcreteBeanPropertyBase implements
     }
 
     public <A extends Annotation> A findAnnotation(Class<A> cls) {
-        A a2 = (A) getAnnotation(cls);
-        return a2 == null ? (A) getContextAnnotation(cls) : a2;
+        A a = (A) getAnnotation(cls);
+        return a == null ? (A) getContextAnnotation(cls) : a;
     }
 }

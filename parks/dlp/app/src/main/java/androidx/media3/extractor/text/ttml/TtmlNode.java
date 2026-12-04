@@ -5,11 +5,10 @@ import android.graphics.BitmapFactory;
 import android.text.SpannableStringBuilder;
 import android.util.Base64;
 import android.util.Pair;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.text.Cue;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.exoplayer.upstream.CmcdConfiguration;
-import com.facebook.common.callercontext.ContextChain;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -18,7 +17,7 @@ import java.util.Map;
 import java.util.TreeMap;
 import java.util.TreeSet;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class TtmlNode {
     private List children;
     public final long endTimeUs;
@@ -35,7 +34,7 @@ final class TtmlNode {
     public final String text;
 
     public static TtmlNode buildTextNode(String str) {
-        return new TtmlNode(null, TtmlRenderUtil.applyTextElementSpacePolicy(str), C0740C.TIME_UNSET, C0740C.TIME_UNSET, null, null, "", null, null);
+        return new TtmlNode(null, TtmlRenderUtil.applyTextElementSpacePolicy(str), C.TIME_UNSET, C.TIME_UNSET, null, null, "", null, null);
     }
 
     public static TtmlNode buildNode(String str, long j, long j2, TtmlStyle ttmlStyle, String[] strArr, String str2, String str3, TtmlNode ttmlNode) {
@@ -59,7 +58,7 @@ final class TtmlNode {
 
     public boolean isActive(long j) {
         long j2 = this.startTimeUs;
-        return (j2 == C0740C.TIME_UNSET && this.endTimeUs == C0740C.TIME_UNSET) || (j2 <= j && this.endTimeUs == C0740C.TIME_UNSET) || ((j2 == C0740C.TIME_UNSET && j < this.endTimeUs) || (j2 <= j && j < this.endTimeUs));
+        return (j2 == C.TIME_UNSET && this.endTimeUs == C.TIME_UNSET) || (j2 <= j && this.endTimeUs == C.TIME_UNSET) || ((j2 == C.TIME_UNSET && j < this.endTimeUs) || (j2 <= j && j < this.endTimeUs));
     }
 
     public void addChild(TtmlNode ttmlNode) {
@@ -99,15 +98,15 @@ final class TtmlNode {
     }
 
     private void getEventTimes(TreeSet treeSet, boolean z) {
-        boolean zEquals = ContextChain.TAG_PRODUCT.equals(this.tag);
+        boolean zEquals = "p".equals(this.tag);
         boolean zEquals2 = "div".equals(this.tag);
         if (z || zEquals || (zEquals2 && this.imageId != null)) {
             long j = this.startTimeUs;
-            if (j != C0740C.TIME_UNSET) {
+            if (j != C.TIME_UNSET) {
                 treeSet.add(Long.valueOf(j));
             }
             long j2 = this.endTimeUs;
-            if (j2 != C0740C.TIME_UNSET) {
+            if (j2 != C.TIME_UNSET) {
                 treeSet.add(Long.valueOf(j2));
             }
         }
@@ -188,7 +187,7 @@ final class TtmlNode {
             for (Map.Entry entry : map.entrySet()) {
                 this.nodeStartsByRegion.put((String) entry.getKey(), Integer.valueOf(((CharSequence) Assertions.checkNotNull(((Cue.Builder) entry.getValue()).getText())).length()));
             }
-            boolean zEquals = ContextChain.TAG_PRODUCT.equals(this.tag);
+            boolean zEquals = "p".equals(this.tag);
             for (int i = 0; i < getChildCount(); i++) {
                 getChild(i).traverseForText(j, z || zEquals, str, map);
             }
@@ -243,7 +242,7 @@ final class TtmlNode {
         SpannableStringBuilder spannableStringBuilder2 = spannableStringBuilder;
         if (ttmlStyleResolveStyle != null) {
             TtmlRenderUtil.applyStylesToSpan(spannableStringBuilder2, i, i2, ttmlStyleResolveStyle, this.parent, map, i3);
-            if (ContextChain.TAG_PRODUCT.equals(this.tag)) {
+            if ("p".equals(this.tag)) {
                 if (ttmlStyleResolveStyle.getShearPercentage() != Float.MAX_VALUE) {
                     builder.setShearDegrees((ttmlStyleResolveStyle.getShearPercentage() * (-90.0f)) / 100.0f);
                 }

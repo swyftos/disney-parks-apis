@@ -9,7 +9,7 @@ import android.view.ViewPropertyAnimator;
 import android.view.animation.Interpolator;
 import java.lang.ref.WeakReference;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class ViewPropertyAnimatorCompat {
     private final WeakReference mView;
 
@@ -192,8 +192,7 @@ public final class ViewPropertyAnimatorCompat {
         }
     }
 
-    /* JADX INFO: renamed from: x */
-    public ViewPropertyAnimatorCompat m155x(float f) {
+    public ViewPropertyAnimatorCompat x(float f) {
         View view = (View) this.mView.get();
         if (view != null) {
             view.animate().x(f);
@@ -209,8 +208,7 @@ public final class ViewPropertyAnimatorCompat {
         return this;
     }
 
-    /* JADX INFO: renamed from: y */
-    public ViewPropertyAnimatorCompat m156y(float f) {
+    public ViewPropertyAnimatorCompat y(float f) {
         View view = (View) this.mView.get();
         if (view != null) {
             view.animate().y(f);
@@ -258,11 +256,10 @@ public final class ViewPropertyAnimatorCompat {
         return this;
     }
 
-    /* JADX INFO: renamed from: z */
-    public ViewPropertyAnimatorCompat m157z(float f) {
+    public ViewPropertyAnimatorCompat z(float f) {
         View view = (View) this.mView.get();
         if (view != null) {
-            Api21Impl.m158z(view.animate(), f);
+            Api21Impl.z(view.animate(), f);
         }
         return this;
     }
@@ -352,8 +349,7 @@ public final class ViewPropertyAnimatorCompat {
             return viewPropertyAnimator.translationZ(f);
         }
 
-        /* JADX INFO: renamed from: z */
-        static ViewPropertyAnimator m158z(ViewPropertyAnimator viewPropertyAnimator, float f) {
+        static ViewPropertyAnimator z(ViewPropertyAnimator viewPropertyAnimator, float f) {
             return viewPropertyAnimator.z(f);
         }
 

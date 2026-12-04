@@ -6,7 +6,7 @@ import com.google.common.collect.UnmodifiableIterator;
 import java.util.Collection;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class StandardMutableNetwork extends StandardNetwork implements MutableNetwork {
     StandardMutableNetwork(NetworkBuilder networkBuilder) {
         super(networkBuilder);
@@ -35,8 +35,8 @@ final class StandardMutableNetwork extends StandardNetwork implements MutableNet
         Preconditions.checkNotNull(obj3, "edge");
         if (containsEdge(obj3)) {
             EndpointPair endpointPairIncidentNodes = incidentNodes(obj3);
-            EndpointPair endpointPairM1630of = EndpointPair.m1630of(this, obj, obj2);
-            Preconditions.checkArgument(endpointPairIncidentNodes.equals(endpointPairM1630of), "Edge %s already exists between the following nodes: %s, so it cannot be reused to connect the following nodes: %s.", obj3, endpointPairIncidentNodes, endpointPairM1630of);
+            EndpointPair endpointPairOf = EndpointPair.of(this, obj, obj2);
+            Preconditions.checkArgument(endpointPairIncidentNodes.equals(endpointPairOf), "Edge %s already exists between the following nodes: %s, so it cannot be reused to connect the following nodes: %s.", obj3, endpointPairIncidentNodes, endpointPairOf);
             return false;
         }
         NetworkConnections networkConnectionsAddNodeInternal = (NetworkConnections) this.nodeConnections.get(obj);
@@ -108,13 +108,13 @@ final class StandardMutableNetwork extends StandardNetwork implements MutableNet
     private NetworkConnections newConnections() {
         if (isDirected()) {
             if (allowsParallelEdges()) {
-                return DirectedMultiNetworkConnections.m1627of();
+                return DirectedMultiNetworkConnections.of();
             }
-            return DirectedNetworkConnections.m1628of();
+            return DirectedNetworkConnections.of();
         }
         if (allowsParallelEdges()) {
-            return UndirectedMultiNetworkConnections.m1634of();
+            return UndirectedMultiNetworkConnections.of();
         }
-        return UndirectedNetworkConnections.m1635of();
+        return UndirectedNetworkConnections.of();
     }
 }

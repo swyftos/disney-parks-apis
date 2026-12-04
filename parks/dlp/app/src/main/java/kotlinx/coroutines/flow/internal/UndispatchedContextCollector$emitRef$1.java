@@ -8,7 +8,7 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.flow.FlowCollector;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class UndispatchedContextCollector$emitRef$1 extends SuspendLambda implements Function2 {
     final /* synthetic */ FlowCollector $downstream;
     /* synthetic */ Object L$0;
@@ -20,19 +20,16 @@ final class UndispatchedContextCollector$emitRef$1 extends SuspendLambda impleme
         this.$downstream = flowCollector;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Continuation create(Object obj, Continuation continuation) {
         UndispatchedContextCollector$emitRef$1 undispatchedContextCollector$emitRef$1 = new UndispatchedContextCollector$emitRef$1(this.$downstream, continuation);
         undispatchedContextCollector$emitRef$1.L$0 = obj;
         return undispatchedContextCollector$emitRef$1;
     }
 
-    @Override // kotlin.jvm.functions.Function2
     public final Object invoke(Object obj, Continuation continuation) {
-        return ((UndispatchedContextCollector$emitRef$1) create(obj, continuation)).invokeSuspend(Unit.INSTANCE);
+        return create(obj, continuation).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;

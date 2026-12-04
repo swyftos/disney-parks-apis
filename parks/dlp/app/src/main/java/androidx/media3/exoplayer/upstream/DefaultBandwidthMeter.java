@@ -2,45 +2,35 @@ package androidx.media3.exoplayer.upstream;
 
 import android.content.Context;
 import android.os.Handler;
+import androidx.appcompat.app.AppCompatDelegate;
+import androidx.constraintlayout.core.motion.utils.TypedValues;
+import androidx.core.location.LocationRequestCompat;
+import androidx.core.text.HtmlCompat;
+import androidx.core.view.MotionEventCompat;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.Clock;
 import androidx.media3.common.util.NetworkTypeObserver;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
+import androidx.media3.container.MdtaMetadataEntry;
 import androidx.media3.datasource.DataSource;
 import androidx.media3.datasource.DataSpec;
 import androidx.media3.datasource.TransferListener;
 import androidx.media3.exoplayer.DefaultLoadControl;
+import androidx.media3.exoplayer.ExoPlayer;
 import androidx.media3.exoplayer.audio.SilenceSkippingAudioProcessor;
-import androidx.media3.extractor.p007ts.PsExtractor;
-import androidx.media3.extractor.p007ts.TsExtractor;
-import ch.qos.logback.core.net.SyslogConstants;
-import com.contentsquare.android.api.Currencies;
-import com.facebook.imagepipeline.common.RotationOptions;
-import com.facebook.imagepipeline.transcoder.JpegTranscoderUtils;
-import com.facebook.imageutils.JfifUtil;
-import com.fasterxml.jackson.dataformat.cbor.CBORConstants;
+import androidx.media3.extractor.metadata.dvbsi.AppInfoTableDecoder;
+import androidx.media3.extractor.ts.PsExtractor;
+import androidx.media3.extractor.ts.TsExtractor;
 import com.google.common.base.Ascii;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
-import com.google.mlkit.common.MlKitException;
-import com.microsoft.appcenter.crashes.utils.ErrorLogHelper;
-import com.urbanairship.AirshipConfigOptions;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
-import kotlin.p163io.encoding.Base64;
-import net.zetetic.database.DatabaseUtils;
-import okhttp3.internal.p166ws.WebSocketProtocol;
-import okio.Utf8;
-import org.bouncycastle.asn1.eac.EACTags;
-import org.bouncycastle.bcpg.PacketTags;
-import org.bouncycastle.bcpg.PublicKeyAlgorithmTags;
-import org.bouncycastle.crypto.signers.PSSSigner;
-import org.bouncycastle.math.Primes;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class DefaultBandwidthMeter implements BandwidthMeter, TransferListener {
     public static final long DEFAULT_INITIAL_BITRATE_ESTIMATE = 1000000;
@@ -65,8 +55,8 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
     private int streamCount;
     private long totalBytesTransferred;
     private long totalElapsedTimeMs;
-    public static final ImmutableList<Long> DEFAULT_INITIAL_BITRATE_ESTIMATES_WIFI = ImmutableList.m1521of(4300000L, 3200000L, 2400000L, 1700000L, 860000L);
-    public static final ImmutableList<Long> DEFAULT_INITIAL_BITRATE_ESTIMATES_2G = ImmutableList.m1521of(1500000L, 980000L, 750000L, 520000L, 290000L);
+    public static final ImmutableList<Long> DEFAULT_INITIAL_BITRATE_ESTIMATES_WIFI = ImmutableList.of(4300000L, 3200000L, 2400000L, 1700000L, 860000L);
+    public static final ImmutableList<Long> DEFAULT_INITIAL_BITRATE_ESTIMATES_2G = ImmutableList.of(1500000L, 980000L, 750000L, 520000L, 290000L);
 
     @Override // androidx.media3.exoplayer.upstream.BandwidthMeter
     public TransferListener getTransferListener() {
@@ -79,10 +69,10 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
 
     static {
         Long lValueOf = Long.valueOf(SilenceSkippingAudioProcessor.DEFAULT_MAX_SILENCE_TO_KEEP_DURATION_US);
-        DEFAULT_INITIAL_BITRATE_ESTIMATES_3G = ImmutableList.m1521of((long) lValueOf, 1300000L, 1000000L, 860000L, 610000L);
-        DEFAULT_INITIAL_BITRATE_ESTIMATES_4G = ImmutableList.m1521of(2500000L, 1700000L, 1200000L, 970000L, 680000L);
-        DEFAULT_INITIAL_BITRATE_ESTIMATES_5G_NSA = ImmutableList.m1521of(4700000L, 2800000L, 2100000L, 1700000L, 980000L);
-        DEFAULT_INITIAL_BITRATE_ESTIMATES_5G_SA = ImmutableList.m1521of(2700000L, (long) lValueOf, 1600000L, 1300000L, 1000000L);
+        DEFAULT_INITIAL_BITRATE_ESTIMATES_3G = ImmutableList.of(lValueOf, 1300000L, 1000000L, 860000L, 610000L);
+        DEFAULT_INITIAL_BITRATE_ESTIMATES_4G = ImmutableList.of(2500000L, 1700000L, 1200000L, 970000L, 680000L);
+        DEFAULT_INITIAL_BITRATE_ESTIMATES_5G_NSA = ImmutableList.of(4700000L, 2800000L, 2100000L, 1700000L, 980000L);
+        DEFAULT_INITIAL_BITRATE_ESTIMATES_5G_SA = ImmutableList.of(2700000L, lValueOf, 1600000L, 1300000L, 1000000L);
     }
 
     public static final class Builder {
@@ -148,13 +138,13 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
             HashMap map = new HashMap(8);
             map.put(0, 1000000L);
             ImmutableList<Long> immutableList = DefaultBandwidthMeter.DEFAULT_INITIAL_BITRATE_ESTIMATES_WIFI;
-            map.put(2, immutableList.get(initialBitrateCountryGroupAssignment[0]));
-            map.put(3, DefaultBandwidthMeter.DEFAULT_INITIAL_BITRATE_ESTIMATES_2G.get(initialBitrateCountryGroupAssignment[1]));
-            map.put(4, DefaultBandwidthMeter.DEFAULT_INITIAL_BITRATE_ESTIMATES_3G.get(initialBitrateCountryGroupAssignment[2]));
-            map.put(5, DefaultBandwidthMeter.DEFAULT_INITIAL_BITRATE_ESTIMATES_4G.get(initialBitrateCountryGroupAssignment[3]));
-            map.put(10, DefaultBandwidthMeter.DEFAULT_INITIAL_BITRATE_ESTIMATES_5G_NSA.get(initialBitrateCountryGroupAssignment[4]));
-            map.put(9, DefaultBandwidthMeter.DEFAULT_INITIAL_BITRATE_ESTIMATES_5G_SA.get(initialBitrateCountryGroupAssignment[5]));
-            map.put(7, immutableList.get(initialBitrateCountryGroupAssignment[0]));
+            map.put(2, (Long) immutableList.get(initialBitrateCountryGroupAssignment[0]));
+            map.put(3, (Long) DefaultBandwidthMeter.DEFAULT_INITIAL_BITRATE_ESTIMATES_2G.get(initialBitrateCountryGroupAssignment[1]));
+            map.put(4, (Long) DefaultBandwidthMeter.DEFAULT_INITIAL_BITRATE_ESTIMATES_3G.get(initialBitrateCountryGroupAssignment[2]));
+            map.put(5, (Long) DefaultBandwidthMeter.DEFAULT_INITIAL_BITRATE_ESTIMATES_4G.get(initialBitrateCountryGroupAssignment[3]));
+            map.put(10, (Long) DefaultBandwidthMeter.DEFAULT_INITIAL_BITRATE_ESTIMATES_5G_NSA.get(initialBitrateCountryGroupAssignment[4]));
+            map.put(9, (Long) DefaultBandwidthMeter.DEFAULT_INITIAL_BITRATE_ESTIMATES_5G_SA.get(initialBitrateCountryGroupAssignment[5]));
+            map.put(7, (Long) immutableList.get(initialBitrateCountryGroupAssignment[0]));
             return map;
         }
     }
@@ -250,7 +240,7 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
                 this.totalBytesTransferred = j + j2;
                 if (i > 0) {
                     this.slidingPercentile.addSample((int) Math.sqrt(j2), (j2 * 8000.0f) / i);
-                    if (this.totalElapsedTimeMs >= 2000 || this.totalBytesTransferred >= 524288) {
+                    if (this.totalElapsedTimeMs >= ExoPlayer.DEFAULT_DETACH_SURFACE_TIMEOUT_MS || this.totalBytesTransferred >= 524288) {
                         this.bitrateEstimate = (long) this.slidingPercentile.getPercentile(0.5f);
                     }
                     maybeNotifyBandwidthSample(i, this.sampleBytesTransferred, this.bitrateEstimate);
@@ -352,67 +342,67 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
                 b = !str.equals("AS") ? (byte) -1 : (byte) 10;
                 break;
             case 2099:
-                b = !str.equals("AT") ? (byte) -1 : Ascii.f3535VT;
+                b = !str.equals("AT") ? (byte) -1 : (byte) 11;
                 break;
             case 2100:
-                b = !str.equals("AU") ? (byte) -1 : Ascii.f3524FF;
+                b = !str.equals("AU") ? (byte) -1 : (byte) 12;
                 break;
             case 2102:
-                b = !str.equals("AW") ? (byte) -1 : Ascii.f3522CR;
+                b = !str.equals("AW") ? (byte) -1 : (byte) 13;
                 break;
             case 2103:
-                b = !str.equals("AX") ? (byte) -1 : Ascii.f3532SO;
+                b = !str.equals("AX") ? (byte) -1 : (byte) 14;
                 break;
             case 2105:
-                b = !str.equals("AZ") ? (byte) -1 : Ascii.f3531SI;
+                b = !str.equals("AZ") ? (byte) -1 : (byte) 15;
                 break;
             case 2111:
-                b = !str.equals("BA") ? (byte) -1 : Ascii.DLE;
+                b = !str.equals("BA") ? (byte) -1 : (byte) 16;
                 break;
             case 2112:
                 b = !str.equals("BB") ? (byte) -1 : (byte) 17;
                 break;
             case 2114:
-                b = !str.equals("BD") ? (byte) -1 : Ascii.DC2;
+                b = !str.equals("BD") ? (byte) -1 : (byte) 18;
                 break;
             case 2115:
                 b = !str.equals("BE") ? (byte) -1 : (byte) 19;
                 break;
             case 2116:
-                b = !str.equals("BF") ? (byte) -1 : Ascii.DC4;
+                b = !str.equals("BF") ? (byte) -1 : (byte) 20;
                 break;
             case 2117:
-                b = !str.equals("BG") ? (byte) -1 : Ascii.NAK;
+                b = !str.equals("BG") ? (byte) -1 : (byte) 21;
                 break;
             case 2118:
-                b = !str.equals("BH") ? (byte) -1 : Ascii.SYN;
+                b = !str.equals("BH") ? (byte) -1 : (byte) 22;
                 break;
             case 2119:
-                b = !str.equals("BI") ? (byte) -1 : Ascii.ETB;
+                b = !str.equals("BI") ? (byte) -1 : (byte) 23;
                 break;
             case 2120:
-                b = !str.equals("BJ") ? (byte) -1 : Ascii.CAN;
+                b = !str.equals("BJ") ? (byte) -1 : (byte) 24;
                 break;
             case 2122:
-                b = !str.equals("BL") ? (byte) -1 : Ascii.f3523EM;
+                b = !str.equals("BL") ? (byte) -1 : (byte) 25;
                 break;
             case 2123:
-                b = !str.equals("BM") ? (byte) -1 : Ascii.SUB;
+                b = !str.equals("BM") ? (byte) -1 : (byte) 26;
                 break;
             case 2124:
-                b = !str.equals("BN") ? (byte) -1 : Ascii.ESC;
+                b = !str.equals("BN") ? (byte) -1 : (byte) 27;
                 break;
             case 2125:
-                b = !str.equals("BO") ? (byte) -1 : Ascii.f3525FS;
+                b = !str.equals("BO") ? (byte) -1 : (byte) 28;
                 break;
             case 2127:
-                b = !str.equals("BQ") ? (byte) -1 : Ascii.f3526GS;
+                b = !str.equals("BQ") ? (byte) -1 : (byte) 29;
                 break;
             case 2128:
-                b = !str.equals("BR") ? (byte) -1 : Ascii.f3530RS;
+                b = !str.equals("BR") ? (byte) -1 : (byte) 30;
                 break;
             case 2129:
-                b = !str.equals("BS") ? (byte) -1 : Ascii.f3534US;
+                b = !str.equals("BS") ? (byte) -1 : (byte) 31;
                 break;
             case 2130:
                 b = !str.equals("BT") ? (byte) -1 : (byte) 32;
@@ -502,13 +492,13 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
                 b = !str.equals("EC") ? (byte) -1 : (byte) 60;
                 break;
             case 2208:
-                b = !str.equals("EE") ? (byte) -1 : Base64.padSymbol;
+                b = !str.equals("EE") ? (byte) -1 : (byte) 61;
                 break;
             case 2210:
                 b = !str.equals("EG") ? (byte) -1 : (byte) 62;
                 break;
             case 2221:
-                b = !str.equals("ER") ? (byte) -1 : Utf8.REPLACEMENT_BYTE;
+                b = !str.equals("ER") ? (byte) -1 : (byte) 63;
                 break;
             case 2222:
                 b = !str.equals("ES") ? (byte) -1 : (byte) 64;
@@ -607,7 +597,7 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
                 b = !str.equals("IE") ? (byte) -1 : (byte) 95;
                 break;
             case 2339:
-                b = !str.equals("IL") ? (byte) -1 : CBORConstants.BYTE_EMPTY_STRING;
+                b = !str.equals("IL") ? (byte) -1 : (byte) 96;
                 break;
             case 2340:
                 b = !str.equals("IM") ? (byte) -1 : (byte) 97;
@@ -679,10 +669,10 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
                 b = !str.equals("LB") ? (byte) -1 : (byte) 119;
                 break;
             case 2423:
-                b = !str.equals("LC") ? (byte) -1 : CBORConstants.BYTE_STRING_1BYTE_LEN;
+                b = !str.equals("LC") ? (byte) -1 : (byte) 120;
                 break;
             case 2429:
-                b = !str.equals("LI") ? (byte) -1 : CBORConstants.BYTE_STRING_2BYTE_LEN;
+                b = !str.equals("LI") ? (byte) -1 : (byte) 121;
                 break;
             case 2431:
                 b = !str.equals("LK") ? (byte) -1 : (byte) 122;
@@ -709,7 +699,7 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
                 b = !str.equals("MA") ? (byte) -1 : (byte) 129;
                 break;
             case 2454:
-                b = !str.equals("MC") ? (byte) -1 : CBORConstants.BYTE_ARRAY_2_ELEMENTS;
+                b = !str.equals("MC") ? (byte) -1 : (byte) 130;
                 break;
             case 2455:
                 b = !str.equals("MD") ? (byte) -1 : (byte) 131;
@@ -796,7 +786,7 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
                 b = !str.equals("NL") ? (byte) -1 : (byte) 158;
                 break;
             case 2497:
-                b = !str.equals("NO") ? (byte) -1 : CBORConstants.BYTE_ARRAY_INDEFINITE;
+                b = !str.equals("NO") ? (byte) -1 : (byte) 159;
                 break;
             case 2498:
                 b = !str.equals("NP") ? (byte) -1 : (byte) 160;
@@ -883,7 +873,7 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
                 b = !str.equals("SD") ? (byte) -1 : (byte) 187;
                 break;
             case 2642:
-                b = !str.equals("SE") ? (byte) -1 : PSSSigner.TRAILER_IMPLICIT;
+                b = !str.equals("SE") ? (byte) -1 : (byte) 188;
                 break;
             case 2644:
                 b = !str.equals("SG") ? (byte) -1 : (byte) 189;
@@ -901,16 +891,16 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
                 b = !str.equals("SK") ? (byte) -1 : (byte) 193;
                 break;
             case 2649:
-                b = !str.equals("SL") ? (byte) -1 : CBORConstants.BYTE_TAG_BIGNUM_POS;
+                b = !str.equals("SL") ? (byte) -1 : (byte) 194;
                 break;
             case 2650:
-                b = !str.equals("SM") ? (byte) -1 : CBORConstants.BYTE_TAG_BIGNUM_NEG;
+                b = !str.equals("SM") ? (byte) -1 : (byte) 195;
                 break;
             case 2651:
-                b = !str.equals("SN") ? (byte) -1 : CBORConstants.BYTE_TAG_DECIMAL_FRACTION;
+                b = !str.equals("SN") ? (byte) -1 : (byte) 196;
                 break;
             case 2652:
-                b = !str.equals("SO") ? (byte) -1 : CBORConstants.BYTE_TAG_BIGFLOAT;
+                b = !str.equals("SO") ? (byte) -1 : (byte) 197;
                 break;
             case 2655:
                 b = !str.equals("SR") ? (byte) -1 : (byte) 198;
@@ -982,7 +972,7 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
                 b = !str.equals("UG") ? (byte) -1 : (byte) 220;
                 break;
             case 2718:
-                b = !str.equals(AirshipConfigOptions.SITE_US) ? (byte) -1 : (byte) 221;
+                b = !str.equals("US") ? (byte) -1 : (byte) 221;
                 break;
             case 2724:
                 b = !str.equals("UY") ? (byte) -1 : (byte) 222;
@@ -1047,17 +1037,17 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
             case 50:
             case 57:
             case 113:
-            case 116:
-            case MlKitException.CODE_SCANNER_CAMERA_PERMISSION_NOT_GRANTED /* 202 */:
-            case JfifUtil.MARKER_APP1 /* 225 */:
+            case AppInfoTableDecoder.APPLICATION_INFORMATION_TABLE_ID /* 116 */:
+            case 202:
+            case 225:
                 return new int[]{1, 2, 0, 0, 2, 2};
             case 1:
                 return new int[]{1, 4, 2, 3, 4, 1};
             case 2:
-            case MlKitException.CODE_SCANNER_TASK_IN_PROGRESS /* 204 */:
+            case 204:
                 return new int[]{4, 4, 3, 4, 2, 2};
             case 3:
-            case 41:
+            case MotionEventCompat.AXIS_GENERIC_10 /* 41 */:
                 return new int[]{2, 4, 3, 4, 2, 2};
             case 5:
                 return new int[]{1, 1, 1, 2, 2, 2};
@@ -1067,7 +1057,7 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
             case 7:
                 return new int[]{3, 4, 4, 3, 2, 2};
             case 8:
-            case 63:
+            case HtmlCompat.FROM_HTML_MODE_COMPACT /* 63 */:
             case 162:
             case 186:
             case 190:
@@ -1079,10 +1069,10 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
             case 11:
             case 61:
             case 93:
-            case 102:
+            case LocationRequestCompat.QUALITY_BALANCED_POWER_ACCURACY /* 102 */:
             case 127:
             case 145:
-            case 188:
+            case TsExtractor.TS_PACKET_SIZE /* 188 */:
                 return new int[]{0, 0, 0, 0, 0, 2};
             case 12:
                 return new int[]{0, 3, 1, 1, 3, 0};
@@ -1102,8 +1092,8 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
             case 194:
                 return new int[]{4, 2, 3, 3, 2, 2};
             case 16:
-            case PublicKeyAlgorithmTags.EXPERIMENTAL_7 /* 106 */:
-            case Currencies.DOP /* 214 */:
+            case 106:
+            case 214:
                 return new int[]{1, 1, 1, 1, 2, 2};
             case 18:
                 return new int[]{2, 1, 3, 2, 4, 2};
@@ -1112,16 +1102,16 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
             case 20:
             case 187:
             case 203:
-            case MlKitException.CODE_SCANNER_PIPELINE_INFERENCE_ERROR /* 206 */:
+            case 206:
                 return new int[]{4, 3, 4, 4, 2, 2};
             case 21:
             case 175:
-            case Currencies.HRK /* 191 */:
+            case 191:
                 return new int[]{0, 0, 0, 0, 1, 2};
             case 22:
                 return new int[]{1, 3, 1, 3, 4, 2};
             case 23:
-            case Currencies.BZD /* 84 */:
+            case 84:
             case 92:
             case 154:
             case 226:
@@ -1155,28 +1145,28 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
             case 36:
             case 219:
                 return new int[]{0, 2, 1, 2, 3, 3};
-            case 37:
+            case MotionEventCompat.AXIS_GENERIC_6 /* 37 */:
             case 137:
                 return new int[]{3, 3, 2, 2, 2, 2};
             case 38:
                 return new int[]{4, 2, 4, 2, 2, 2};
-            case 39:
-            case PacketTags.EXPERIMENTAL_3 /* 62 */:
+            case MotionEventCompat.AXIS_GENERIC_8 /* 39 */:
+            case 62:
             case TsExtractor.TS_STREAM_TYPE_SPLICE_INFO /* 134 */:
                 return new int[]{3, 4, 3, 3, 2, 2};
-            case 40:
+            case MotionEventCompat.AXIS_GENERIC_9 /* 40 */:
                 return new int[]{0, 1, 0, 0, 0, 2};
-            case 43:
+            case MotionEventCompat.AXIS_GENERIC_12 /* 43 */:
             case 208:
                 return new int[]{0, 1, 2, 2, 2, 2};
-            case 44:
+            case MotionEventCompat.AXIS_GENERIC_13 /* 44 */:
             case 143:
                 return new int[]{4, 3, 3, 4, 2, 2};
             case 45:
                 return new int[]{2, 0, 1, 1, 3, 1};
-            case 46:
+            case MotionEventCompat.AXIS_GENERIC_15 /* 46 */:
                 return new int[]{2, 3, 3, 2, 2, 2};
-            case 47:
+            case MotionEventCompat.AXIS_GENERIC_16 /* 47 */:
             case 157:
                 return new int[]{2, 4, 4, 4, 2, 2};
             case 48:
@@ -1188,73 +1178,73 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
                 return new int[]{2, 3, 0, 1, 2, 2};
             case 52:
                 return new int[]{1, 0, 1, 0, 0, 2};
-            case EACTags.SEX /* 53 */:
+            case 53:
                 return new int[]{0, 0, 2, 0, 1, 2};
-            case EACTags.CURRENCY_EXPONENT /* 54 */:
+            case 54:
                 return new int[]{0, 1, 4, 2, 2, 1};
             case 56:
                 return new int[]{0, 0, 2, 0, 0, 2};
             case 58:
             case 123:
                 return new int[]{3, 4, 4, 4, 2, 2};
-            case EACTags.DYNAMIC_EXTERNAL_AUTHENTIFICATION /* 59 */:
+            case 59:
             case 209:
                 return new int[]{3, 3, 4, 4, 2, 2};
             case 60:
                 return new int[]{1, 3, 2, 1, 2, 2};
             case 64:
                 return new int[]{0, 0, 0, 0, 1, 0};
-            case EACTags.ELEMENT_LIST /* 65 */:
+            case 65:
                 return new int[]{4, 3, 4, 4, 4, 2};
-            case EACTags.ADDRESS /* 66 */:
+            case 66:
                 return new int[]{0, 0, 0, 1, 0, 2};
-            case 67:
+            case MdtaMetadataEntry.TYPE_INDICATOR_INT32 /* 67 */:
                 return new int[]{3, 2, 2, 3, 2, 2};
             case 68:
             case 155:
-            case 192:
+            case PsExtractor.AUDIO_STREAM /* 192 */:
                 return new int[]{3, 2, 2, 2, 2, 2};
-            case EACTags.DISPLAY_IMAGE /* 69 */:
+            case 69:
                 return new int[]{4, 2, 4, 0, 2, 2};
             case 70:
                 return new int[]{0, 2, 2, 0, 2, 2};
-            case 71:
+            case TsExtractor.TS_SYNC_BYTE /* 71 */:
                 return new int[]{1, 1, 1, 1, 0, 2};
             case 72:
                 return new int[]{3, 4, 0, 0, 2, 2};
             case 73:
                 return new int[]{1, 1, 3, 2, 2, 2};
-            case EACTags.CERTIFICATION_AUTHORITY_PUBLIC_KEY /* 74 */:
+            case 74:
                 return new int[]{2, 2, 0, 0, 2, 2};
-            case EACTags.DEPRECATED /* 75 */:
+            case 75:
                 return new int[]{1, 1, 0, 2, 2, 2};
             case 76:
                 return new int[]{3, 2, 3, 3, 2, 2};
-            case EACTags.INTEGRATED_CIRCUIT_MANUFACTURER_ID /* 77 */:
+            case 77:
                 return new int[]{0, 2, 1, 1, 2, 2};
             case 78:
                 return new int[]{3, 3, 3, 2, 2, 2};
             case 79:
             case 97:
-            case 104:
+            case LocationRequestCompat.QUALITY_LOW_POWER /* 104 */:
                 return new int[]{0, 2, 0, 1, 2, 2};
             case 80:
             case TsExtractor.TS_STREAM_TYPE_HDMV_DTS /* 130 */:
                 return new int[]{1, 2, 2, 0, 2, 2};
-            case EACTags.ANSWER_TO_RESET /* 81 */:
+            case 81:
             case 199:
                 return new int[]{4, 3, 2, 4, 2, 2};
-            case EACTags.HISTORICAL_BYTES /* 82 */:
+            case 82:
                 return new int[]{3, 4, 4, 2, 2, 2};
             case 83:
                 return new int[]{2, 1, 1, 3, 2, 2};
-            case JpegTranscoderUtils.DEFAULT_JPEG_QUALITY /* 85 */:
+            case 85:
                 return new int[]{1, 0, 0, 0, 1, 2};
             case 86:
                 return new int[]{2, 1, 2, 1, 2, 2};
             case 87:
                 return new int[]{2, 2, 4, 3, 3, 2};
-            case SyslogConstants.LOG_FTP /* 88 */:
+            case 88:
                 return new int[]{4, 4, 1, 2, 2, 2};
             case TsExtractor.TS_STREAM_TYPE_DVBSUBS /* 89 */:
                 return new int[]{3, 1, 1, 3, 2, 2};
@@ -1271,26 +1261,26 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
                 return new int[]{1, 2, 2, 3, 4, 2};
             case 98:
                 return new int[]{1, 1, 3, 2, 2, 3};
-            case DatabaseUtils.STATEMENT_OTHER /* 99 */:
+            case 99:
                 return new int[]{3, 2, 2, 0, 2, 2};
             case 100:
                 return new int[]{3, 2, 3, 2, 2, 2};
-            case 101:
+            case TypedValues.TYPE_TARGET /* 101 */:
                 return new int[]{4, 2, 3, 3, 4, 3};
-            case PublicKeyAlgorithmTags.EXPERIMENTAL_4 /* 103 */:
+            case 103:
                 return new int[]{0, 1, 1, 2, 1, 2};
             case 105:
                 return new int[]{2, 4, 3, 1, 2, 2};
-            case PublicKeyAlgorithmTags.EXPERIMENTAL_8 /* 107 */:
+            case 107:
                 return new int[]{0, 3, 2, 3, 4, 2};
-            case 108:
+            case AppCompatDelegate.FEATURE_SUPPORT_ACTION_BAR /* 108 */:
                 return new int[]{3, 2, 1, 1, 1, 2};
-            case 109:
+            case AppCompatDelegate.FEATURE_SUPPORT_ACTION_BAR_OVERLAY /* 109 */:
                 return new int[]{2, 1, 1, 2, 2, 2};
-            case PublicKeyAlgorithmTags.EXPERIMENTAL_11 /* 110 */:
+            case 110:
                 return new int[]{1, 0, 4, 2, 2, 2};
-            case SyslogConstants.LOG_ALERT /* 112 */:
-            case Currencies.ETB /* 230 */:
+            case 112:
+            case 230:
                 return new int[]{4, 3, 3, 2, 2, 2};
             case 114:
                 return new int[]{0, 2, 2, 4, 4, 4};
@@ -1300,32 +1290,32 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
                 return new int[]{1, 2, 1, 3, 2, 2};
             case 119:
                 return new int[]{3, 1, 1, 2, 2, 2};
-            case SyslogConstants.LOG_CLOCK /* 120 */:
+            case 120:
                 return new int[]{2, 2, 1, 1, 2, 2};
             case 122:
             case TsExtractor.TS_STREAM_TYPE_DTS /* 138 */:
                 return new int[]{3, 2, 3, 3, 4, 2};
-            case Currencies.CAD /* 124 */:
-            case SyslogConstants.LOG_LOCAL5 /* 168 */:
+            case 124:
+            case 168:
                 return new int[]{4, 3, 3, 3, 2, 2};
-            case ErrorLogHelper.MAX_PROPERTY_ITEM_LENGTH /* 125 */:
+            case 125:
                 return new int[]{0, 1, 0, 1, 0, 2};
-            case WebSocketProtocol.PAYLOAD_SHORT /* 126 */:
+            case 126:
                 return new int[]{4, 0, 3, 2, 1, 3};
             case TsExtractor.TS_STREAM_TYPE_AC3 /* 129 */:
                 return new int[]{3, 3, 1, 1, 2, 2};
             case 131:
                 return new int[]{1, 0, 0, 0, 2, 2};
-            case Currencies.CVE /* 132 */:
+            case 132:
                 return new int[]{2, 0, 0, 1, 3, 2};
             case 133:
                 return new int[]{1, 2, 2, 3, 2, 2};
             case TsExtractor.TS_STREAM_TYPE_E_AC3 /* 135 */:
-            case Primes.SMALL_FACTOR_LIMIT /* 211 */:
-            case JfifUtil.MARKER_SOI /* 216 */:
+            case 211:
+            case 216:
             case 231:
                 return new int[]{4, 2, 2, 4, 2, 2};
-            case 136:
+            case TsExtractor.TS_STREAM_TYPE_DTS_HD /* 136 */:
                 return new int[]{1, 0, 0, 1, 3, 2};
             case TsExtractor.TS_STREAM_TYPE_DTS_UHD /* 139 */:
                 return new int[]{2, 0, 2, 2, 2, 2};
@@ -1344,14 +1334,14 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
             case 150:
                 return new int[]{1, 0, 4, 1, 1, 0};
             case 151:
-            case Currencies.ERN /* 232 */:
+            case 232:
                 return new int[]{3, 1, 2, 2, 2, 2};
             case 152:
                 return new int[]{3, 4, 3, 2, 2, 2};
             case 153:
             case 235:
                 return new int[]{2, 3, 3, 4, 2, 2};
-            case Currencies.CNY /* 156 */:
+            case 156:
                 return new int[]{3, 4, 2, 1, 2, 2};
             case 158:
                 return new int[]{2, 1, 4, 3, 0, 4};
@@ -1369,21 +1359,21 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
                 return new int[]{2, 2, 3, 1, 2, 2};
             case 169:
                 return new int[]{2, 1, 2, 3, 2, 1};
-            case Currencies.COP /* 170 */:
+            case 170:
                 return new int[]{3, 3, 3, 3, 2, 2};
             case 171:
                 return new int[]{1, 0, 2, 2, 4, 4};
             case 173:
                 return new int[]{2, 0, 2, 1, 2, 0};
-            case Currencies.KMF /* 174 */:
+            case 174:
                 return new int[]{3, 4, 1, 3, 2, 2};
-            case SyslogConstants.LOG_LOCAL6 /* 176 */:
+            case 176:
                 return new int[]{2, 2, 4, 1, 2, 2};
             case 178:
                 return new int[]{1, 4, 4, 4, 4, 2};
             case 179:
                 return new int[]{0, 3, 2, 3, 1, 2};
-            case RotationOptions.ROTATE_180 /* 180 */:
+            case 180:
                 return new int[]{0, 0, 1, 1, 3, 2};
             case 181:
                 return new int[]{1, 0, 0, 1, 2, 2};
@@ -1391,10 +1381,10 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
                 return new int[]{1, 0, 0, 1, 3, 3};
             case 183:
                 return new int[]{3, 3, 2, 0, 2, 2};
-            case SyslogConstants.LOG_LOCAL7 /* 184 */:
+            case 184:
                 return new int[]{3, 1, 1, 2, 2, 0};
             case 185:
-            case Currencies.FKP /* 238 */:
+            case 238:
                 return new int[]{4, 2, 4, 3, 2, 2};
             case PsExtractor.PRIVATE_STREAM_1 /* 189 */:
                 return new int[]{2, 3, 3, 3, 1, 1};
@@ -1408,27 +1398,27 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
                 return new int[]{2, 4, 4, 1, 2, 2};
             case 200:
                 return new int[]{2, 2, 1, 2, 2, 2};
-            case MlKitException.CODE_SCANNER_CANCELLED /* 201 */:
+            case 201:
                 return new int[]{2, 3, 2, 1, 2, 2};
-            case MlKitException.CODE_SCANNER_PIPELINE_INITIALIZATION_ERROR /* 205 */:
+            case 205:
                 return new int[]{3, 2, 1, 2, 2, 2};
-            case MlKitException.CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD /* 207 */:
+            case 207:
                 return new int[]{3, 4, 1, 0, 2, 2};
             case 212:
                 return new int[]{3, 1, 1, 1, 2, 2};
             case 213:
                 return new int[]{3, 2, 4, 3, 2, 2};
-            case JfifUtil.MARKER_RST7 /* 215 */:
+            case 215:
                 return new int[]{2, 4, 1, 0, 2, 2};
-            case JfifUtil.MARKER_EOI /* 217 */:
+            case 217:
                 return new int[]{0, 0, 0, 0, 0, 0};
-            case JfifUtil.MARKER_SOS /* 218 */:
+            case 218:
                 return new int[]{3, 4, 2, 1, 3, 2};
             case 220:
                 return new int[]{3, 3, 2, 3, 4, 2};
             case 221:
                 return new int[]{2, 2, 4, 1, 3, 1};
-            case Currencies.SVC /* 222 */:
+            case 222:
                 return new int[]{2, 1, 1, 2, 1, 2};
             case 223:
                 return new int[]{1, 2, 3, 4, 3, 2};

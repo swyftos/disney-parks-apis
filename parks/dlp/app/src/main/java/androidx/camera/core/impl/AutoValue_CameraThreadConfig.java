@@ -3,7 +3,7 @@ package androidx.camera.core.impl;
 import android.os.Handler;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class AutoValue_CameraThreadConfig extends CameraThreadConfig {
     private final Executor cameraExecutor;
     private final Handler schedulerHandler;

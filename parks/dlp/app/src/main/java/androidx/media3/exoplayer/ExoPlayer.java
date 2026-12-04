@@ -13,7 +13,7 @@ import androidx.annotation.RequiresApi;
 import androidx.annotation.VisibleForTesting;
 import androidx.media3.common.AudioAttributes;
 import androidx.media3.common.AuxEffectInfo;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.DeviceInfo;
 import androidx.media3.common.Effect;
 import androidx.media3.common.Format;
@@ -47,7 +47,7 @@ import com.google.common.base.Supplier;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public interface ExoPlayer extends Player {
 
     @UnstableApi
@@ -416,7 +416,7 @@ public interface ExoPlayer extends Player {
 
     @UnstableApi
     public static class PreloadConfiguration {
-        public static final PreloadConfiguration DEFAULT = new PreloadConfiguration(C0740C.TIME_UNSET);
+        public static final PreloadConfiguration DEFAULT = new PreloadConfiguration(C.TIME_UNSET);
         public final long targetPreloadDurationUs;
 
         public PreloadConfiguration(long j) {
@@ -543,12 +543,10 @@ public interface ExoPlayer extends Player {
 
         public Builder(final Context context) {
             this(context, new Supplier() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda7
-                @Override // com.google.common.base.Supplier
                 public final Object get() {
                     return ExoPlayer.Builder.lambda$new$0(context);
                 }
             }, new Supplier() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda8
-                @Override // com.google.common.base.Supplier
                 public final Object get() {
                     return ExoPlayer.Builder.lambda$new$1(context);
                 }
@@ -568,12 +566,10 @@ public interface ExoPlayer extends Player {
         @UnstableApi
         public Builder(final Context context, final RenderersFactory renderersFactory) {
             this(context, new Supplier() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda12
-                @Override // com.google.common.base.Supplier
                 public final Object get() {
                     return ExoPlayer.Builder.lambda$new$2(renderersFactory);
                 }
             }, new Supplier() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda13
-                @Override // com.google.common.base.Supplier
                 public final Object get() {
                     return ExoPlayer.Builder.lambda$new$3(context);
                 }
@@ -589,12 +585,10 @@ public interface ExoPlayer extends Player {
         @UnstableApi
         public Builder(final Context context, final MediaSource.Factory factory) {
             this(context, new Supplier() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda2
-                @Override // com.google.common.base.Supplier
                 public final Object get() {
                     return ExoPlayer.Builder.lambda$new$4(context);
                 }
             }, new Supplier() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda3
-                @Override // com.google.common.base.Supplier
                 public final Object get() {
                     return ExoPlayer.Builder.lambda$new$5(factory);
                 }
@@ -610,12 +604,10 @@ public interface ExoPlayer extends Player {
         @UnstableApi
         public Builder(Context context, final RenderersFactory renderersFactory, final MediaSource.Factory factory) {
             this(context, new Supplier() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda10
-                @Override // com.google.common.base.Supplier
                 public final Object get() {
                     return ExoPlayer.Builder.lambda$new$6(renderersFactory);
                 }
             }, new Supplier() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda11
-                @Override // com.google.common.base.Supplier
                 public final Object get() {
                     return ExoPlayer.Builder.lambda$new$7(factory);
                 }
@@ -627,32 +619,26 @@ public interface ExoPlayer extends Player {
         @UnstableApi
         public Builder(Context context, final RenderersFactory renderersFactory, final MediaSource.Factory factory, final TrackSelector trackSelector, final LoadControl loadControl, final BandwidthMeter bandwidthMeter, final AnalyticsCollector analyticsCollector) {
             this(context, new Supplier() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda14
-                @Override // com.google.common.base.Supplier
                 public final Object get() {
                     return ExoPlayer.Builder.lambda$new$8(renderersFactory);
                 }
             }, new Supplier() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda15
-                @Override // com.google.common.base.Supplier
                 public final Object get() {
                     return ExoPlayer.Builder.lambda$new$9(factory);
                 }
             }, new Supplier() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda16
-                @Override // com.google.common.base.Supplier
                 public final Object get() {
                     return ExoPlayer.Builder.lambda$new$10(trackSelector);
                 }
             }, new Supplier() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda17
-                @Override // com.google.common.base.Supplier
                 public final Object get() {
                     return ExoPlayer.Builder.lambda$new$11(loadControl);
                 }
             }, new Supplier() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda18
-                @Override // com.google.common.base.Supplier
                 public final Object get() {
                     return ExoPlayer.Builder.lambda$new$12(bandwidthMeter);
                 }
             }, new Function() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda19
-                @Override // com.google.common.base.Function
                 public final Object apply(Object obj) {
                     return ExoPlayer.Builder.lambda$new$13(analyticsCollector, (Clock) obj);
                 }
@@ -666,22 +652,18 @@ public interface ExoPlayer extends Player {
 
         private Builder(final Context context, Supplier supplier, Supplier supplier2) {
             this(context, supplier, supplier2, new Supplier() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda20
-                @Override // com.google.common.base.Supplier
                 public final Object get() {
                     return ExoPlayer.Builder.lambda$new$14(context);
                 }
             }, new Supplier() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda21
-                @Override // com.google.common.base.Supplier
                 public final Object get() {
                     return new DefaultLoadControl();
                 }
             }, new Supplier() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda22
-                @Override // com.google.common.base.Supplier
                 public final Object get() {
                     return DefaultBandwidthMeter.getSingletonInstance(context);
                 }
             }, new Function() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda23
-                @Override // com.google.common.base.Function
                 public final Object apply(Object obj) {
                     return new DefaultAnalyticsCollector((Clock) obj);
                 }
@@ -709,12 +691,12 @@ public interface ExoPlayer extends Player {
             this.useLazyPreparation = true;
             this.seekParameters = SeekParameters.DEFAULT;
             this.seekBackIncrementMs = 5000L;
-            this.seekForwardIncrementMs = 15000L;
-            this.maxSeekToPreviousPositionMs = C0740C.DEFAULT_MAX_SEEK_TO_PREVIOUS_POSITION_MS;
+            this.seekForwardIncrementMs = C.DEFAULT_SEEK_FORWARD_INCREMENT_MS;
+            this.maxSeekToPreviousPositionMs = C.DEFAULT_MAX_SEEK_TO_PREVIOUS_POSITION_MS;
             this.livePlaybackSpeedControl = new DefaultLivePlaybackSpeedControl.Builder().build();
             this.clock = Clock.DEFAULT;
             this.releaseTimeoutMs = 500L;
-            this.detachSurfaceTimeoutMs = 2000L;
+            this.detachSurfaceTimeoutMs = ExoPlayer.DEFAULT_DETACH_SURFACE_TIMEOUT_MS;
             this.usePlatformDiagnostics = true;
             this.playerName = "";
             this.priority = -1000;
@@ -750,7 +732,6 @@ public interface ExoPlayer extends Player {
             Assertions.checkState(!this.buildCalled);
             Assertions.checkNotNull(renderersFactory);
             this.renderersFactorySupplier = new Supplier() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda9
-                @Override // com.google.common.base.Supplier
                 public final Object get() {
                     return ExoPlayer.Builder.lambda$setRenderersFactory$16(renderersFactory);
                 }
@@ -763,7 +744,6 @@ public interface ExoPlayer extends Player {
             Assertions.checkState(!this.buildCalled);
             Assertions.checkNotNull(factory);
             this.mediaSourceFactorySupplier = new Supplier() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda5
-                @Override // com.google.common.base.Supplier
                 public final Object get() {
                     return ExoPlayer.Builder.lambda$setMediaSourceFactory$17(factory);
                 }
@@ -777,7 +757,6 @@ public interface ExoPlayer extends Player {
             Assertions.checkState(!this.buildCalled);
             Assertions.checkNotNull(trackSelector);
             this.trackSelectorSupplier = new Supplier() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda4
-                @Override // com.google.common.base.Supplier
                 public final Object get() {
                     return ExoPlayer.Builder.lambda$setTrackSelector$18(trackSelector);
                 }
@@ -791,7 +770,6 @@ public interface ExoPlayer extends Player {
             Assertions.checkState(!this.buildCalled);
             Assertions.checkNotNull(loadControl);
             this.loadControlSupplier = new Supplier() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda0
-                @Override // com.google.common.base.Supplier
                 public final Object get() {
                     return ExoPlayer.Builder.lambda$setLoadControl$19(loadControl);
                 }
@@ -805,7 +783,6 @@ public interface ExoPlayer extends Player {
             Assertions.checkState(!this.buildCalled);
             Assertions.checkNotNull(bandwidthMeter);
             this.bandwidthMeterSupplier = new Supplier() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda1
-                @Override // com.google.common.base.Supplier
                 public final Object get() {
                     return ExoPlayer.Builder.lambda$setBandwidthMeter$20(bandwidthMeter);
                 }
@@ -828,7 +805,6 @@ public interface ExoPlayer extends Player {
             Assertions.checkState(!this.buildCalled);
             Assertions.checkNotNull(analyticsCollector);
             this.analyticsCollectorFunction = new Function() { // from class: androidx.media3.exoplayer.ExoPlayer$Builder$$ExternalSyntheticLambda6
-                @Override // com.google.common.base.Function
                 public final Object apply(Object obj) {
                     return ExoPlayer.Builder.lambda$setAnalyticsCollector$21(analyticsCollector, (Clock) obj);
                 }

@@ -1,7 +1,5 @@
 package org.bouncycastle.crypto.modes;
 
-import com.fasterxml.jackson.dataformat.cbor.CBORConstants;
-import com.google.common.base.Ascii;
 import org.bouncycastle.crypto.BlockCipher;
 import org.bouncycastle.crypto.CipherParameters;
 import org.bouncycastle.crypto.DataLengthException;
@@ -11,11 +9,9 @@ import org.bouncycastle.crypto.params.ParametersWithIV;
 import org.bouncycastle.crypto.params.ParametersWithRandom;
 import org.bouncycastle.crypto.params.ParametersWithSBox;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class GCFBBlockCipher extends StreamBlockCipher {
-
-    /* JADX INFO: renamed from: C */
-    private static final byte[] f4493C = {105, 0, 114, 34, 100, -55, 4, 35, -115, 58, -37, -106, 70, -23, 42, CBORConstants.BYTE_TAG_DECIMAL_FRACTION, Ascii.CAN, -2, -84, -108, 0, -19, 7, Ascii.DC2, -64, -122, -36, CBORConstants.BYTE_TAG_BIGNUM_POS, -17, 76, -87, 43};
+    private static final byte[] C = {105, 0, 114, 34, 100, -55, 4, 35, -115, 58, -37, -106, 70, -23, 42, -60, 24, -2, -84, -108, 0, -19, 7, 18, -64, -122, -36, -62, -17, 76, -87, 43};
     private final CFBBlockCipher cfbEngine;
     private long counter;
     private boolean forEncryption;
@@ -34,7 +30,7 @@ public class GCFBBlockCipher extends StreamBlockCipher {
             BlockCipher underlyingCipher = this.cfbEngine.getUnderlyingCipher();
             underlyingCipher.init(false, this.key);
             byte[] bArr = new byte[32];
-            byte[] bArr2 = f4493C;
+            byte[] bArr2 = C;
             underlyingCipher.processBlock(bArr2, 0, bArr, 0);
             underlyingCipher.processBlock(bArr2, 8, bArr, 8);
             underlyingCipher.processBlock(bArr2, 16, bArr, 16);

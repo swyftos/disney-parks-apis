@@ -3,7 +3,7 @@ package androidx.transition;
 import android.graphics.Matrix;
 import android.graphics.RectF;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 abstract class MatrixUtils {
     static final Matrix IDENTITY_MATRIX = new Matrix() { // from class: androidx.transition.MatrixUtils.1
         void oops() {

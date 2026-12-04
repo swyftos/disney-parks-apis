@@ -1,11 +1,11 @@
 package timber.log;
 
 import android.util.Log;
-import com.michaelflisar.lumberjack.C4425L;
+import com.michaelflisar.lumberjack.L;
 import com.michaelflisar.lumberjack.LogUtil;
 import com.michaelflisar.lumberjack.filter.ILogFilter;
 
-/* JADX INFO: loaded from: classes7.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class ConsoleTree extends BaseTree {
     public ConsoleTree(boolean z, boolean z2, ILogFilter iLogFilter) {
         super(z, z2, iLogFilter);
@@ -43,7 +43,7 @@ public class ConsoleTree extends BaseTree {
     }
 
     private void logLine(int i, String str, String str2) {
-        String line = C4425L.getFormatter().formatLine(str, str2);
+        String line = L.getFormatter().formatLine(str, str2);
         if (i == 7) {
             Log.wtf(str, line);
         } else {

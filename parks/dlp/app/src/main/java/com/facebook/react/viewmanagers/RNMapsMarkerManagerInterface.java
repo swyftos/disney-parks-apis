@@ -4,7 +4,7 @@ import android.view.View;
 import androidx.annotation.Nullable;
 import com.facebook.react.bridge.ReadableMap;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public interface RNMapsMarkerManagerInterface<T extends View> {
     void animateToCoordinates(T t, double d, double d2, int i);
 
@@ -45,6 +45,8 @@ public interface RNMapsMarkerManagerInterface<T extends View> {
     void setTitle(T t, @Nullable String str);
 
     void setTitleVisibility(T t, @Nullable String str);
+
+    void setTracksViewChanges(T t, boolean z);
 
     void setUseLegacyPinView(T t, boolean z);
 

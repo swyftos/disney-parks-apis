@@ -1,6 +1,5 @@
 package com.google.common.collect;
 
-import androidx.exifinterface.media.ExifInterface;
 import com.google.common.annotations.GwtCompatible;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import com.google.errorprone.annotations.CompatibleWith;
@@ -10,7 +9,7 @@ import java.util.Map;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @DoNotMock("Use ImmutableMultimap, HashMultimap, or another implementation")
 @GwtCompatible
 public interface Multimap<K, V> {
@@ -18,11 +17,11 @@ public interface Multimap<K, V> {
 
     void clear();
 
-    boolean containsEntry(@CheckForNull @CompatibleWith("K") Object obj, @CheckForNull @CompatibleWith(ExifInterface.GPS_MEASUREMENT_INTERRUPTED) Object obj2);
+    boolean containsEntry(@CheckForNull @CompatibleWith("K") Object obj, @CheckForNull @CompatibleWith("V") Object obj2);
 
     boolean containsKey(@CheckForNull @CompatibleWith("K") Object obj);
 
-    boolean containsValue(@CheckForNull @CompatibleWith(ExifInterface.GPS_MEASUREMENT_INTERRUPTED) Object obj);
+    boolean containsValue(@CheckForNull @CompatibleWith("V") Object obj);
 
     Collection<Map.Entry<K, V>> entries();
 
@@ -48,7 +47,7 @@ public interface Multimap<K, V> {
     boolean putAll(K k, Iterable<? extends V> iterable);
 
     @CanIgnoreReturnValue
-    boolean remove(@CheckForNull @CompatibleWith("K") Object obj, @CheckForNull @CompatibleWith(ExifInterface.GPS_MEASUREMENT_INTERRUPTED) Object obj2);
+    boolean remove(@CheckForNull @CompatibleWith("K") Object obj, @CheckForNull @CompatibleWith("V") Object obj2);
 
     @CanIgnoreReturnValue
     Collection<V> removeAll(@CheckForNull @CompatibleWith("K") Object obj);

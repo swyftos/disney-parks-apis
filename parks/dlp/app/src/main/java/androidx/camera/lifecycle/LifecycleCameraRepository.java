@@ -5,10 +5,10 @@ import androidx.camera.core.concurrent.CameraCoordinator;
 import androidx.camera.core.impl.RestrictedCameraInfo;
 import androidx.camera.core.internal.CameraUseCaseAdapter;
 import androidx.core.util.Preconditions;
-import androidx.lifecycle.Lifecycle;
-import androidx.lifecycle.LifecycleObserver;
-import androidx.lifecycle.LifecycleOwner;
-import androidx.lifecycle.OnLifecycleEvent;
+import androidx.savedstate.Lifecycle;
+import androidx.savedstate.LifecycleObserver;
+import androidx.savedstate.LifecycleOwner;
+import androidx.savedstate.OnLifecycleEvent;
 import java.util.ArrayDeque;
 import java.util.Collection;
 import java.util.Collections;
@@ -19,7 +19,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class LifecycleCameraRepository {
     private static final Object INSTANCE_LOCK = new Object();
     private static LifecycleCameraRepository sInstance;

@@ -4,7 +4,7 @@ import java.security.Permission;
 import java.util.HashSet;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class CryptoServicesPermission extends Permission {
     public static final String DEFAULT_RANDOM = "defaultRandomConfig";
     public static final String GLOBAL_CONFIG = "globalConfig";

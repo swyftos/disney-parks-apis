@@ -2,7 +2,7 @@ package androidx.media3.session;
 
 import androidx.media3.common.util.UnstableApi;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class MediaConstants {
     public static final int ERROR_CODE_AUTHENTICATION_EXPIRED_COMPAT = 3;
 

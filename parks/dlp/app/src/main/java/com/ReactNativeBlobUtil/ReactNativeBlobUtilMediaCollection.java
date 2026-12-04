@@ -22,7 +22,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ReactNativeBlobUtilMediaCollection {
 
     public enum MediaType {
@@ -166,13 +166,13 @@ public class ReactNativeBlobUtilMediaCollection {
                             }
                             throw th;
                         }
-                    } catch (Exception e2) {
-                        e2.printStackTrace();
-                        promise.reject(new IOException("Failed to get output stream."));
-                        return false;
+                    } catch (Throwable th2) {
+                        th = th2;
                     }
-                } catch (Throwable th2) {
-                    th = th2;
+                } catch (Exception e2) {
+                    e2.printStackTrace();
+                    promise.reject(new IOException("Failed to get output stream."));
+                    return false;
                 }
             } catch (IOException e3) {
                 e = e3;
@@ -284,14 +284,14 @@ public class ReactNativeBlobUtilMediaCollection {
                     fileOutputStream = null;
                 }
             } catch (IOException e8) {
-                e = e8;
-                fileOutputStream = null;
-            } catch (Throwable th4) {
-                th = th4;
-                fileOutputStream = null;
+                e8.printStackTrace();
             }
         } catch (IOException e9) {
-            e9.printStackTrace();
+            e = e9;
+            fileOutputStream = null;
+        } catch (Throwable th4) {
+            th = th4;
+            fileOutputStream = null;
         }
         promise.resolve("");
     }
@@ -317,7 +317,7 @@ public class ReactNativeBlobUtilMediaCollection {
                 } else {
                     b = -1;
                 }
-            } else if (lowerCase.equals("base64")) {
+            } else if (lowerCase.equals(ReactNativeBlobUtilConst.RNFB_RESPONSE_BASE64)) {
                 b = 0;
             } else {
                 b = -1;

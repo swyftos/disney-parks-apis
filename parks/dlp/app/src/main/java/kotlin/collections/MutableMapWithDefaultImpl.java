@@ -6,18 +6,18 @@ import java.util.Set;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class MutableMapWithDefaultImpl implements MutableMapWithDefault {
 
     /* JADX INFO: renamed from: default, reason: not valid java name */
-    private final Function1 f4967default;
+    private final Function1 f5default;
     private final Map map;
 
     public MutableMapWithDefaultImpl(Map map, Function1 function1) {
         Intrinsics.checkNotNullParameter(map, "map");
         Intrinsics.checkNotNullParameter(function1, "default");
         this.map = map;
-        this.f4967default = function1;
+        this.f5default = function1;
     }
 
     @Override // java.util.Map
@@ -120,6 +120,6 @@ final class MutableMapWithDefaultImpl implements MutableMapWithDefault {
     public Object getOrImplicitDefault(Object obj) {
         Map map = getMap();
         Object obj2 = map.get(obj);
-        return (obj2 != null || map.containsKey(obj)) ? obj2 : this.f4967default.invoke(obj);
+        return (obj2 != null || map.containsKey(obj)) ? obj2 : this.f5default.invoke(obj);
     }
 }

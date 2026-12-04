@@ -9,12 +9,12 @@ import android.view.View;
 import android.view.ViewPropertyAnimator;
 import androidx.annotation.NonNull;
 import androidx.core.view.ViewCompat;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import ch.qos.logback.core.CoreConstants;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class DefaultItemAnimator extends SimpleItemAnimator {
     private static TimeInterpolator sDefaultInterpolator;
     private ArrayList mPendingRemovals = new ArrayList();
@@ -67,7 +67,7 @@ public class DefaultItemAnimator extends SimpleItemAnimator {
         }
 
         public String toString() {
-            return "ChangeInfo{oldHolder=" + this.oldHolder + ", newHolder=" + this.newHolder + ", fromX=" + this.fromX + ", fromY=" + this.fromY + ", toX=" + this.toX + ", toY=" + this.toY + '}';
+            return "ChangeInfo{oldHolder=" + this.oldHolder + ", newHolder=" + this.newHolder + ", fromX=" + this.fromX + ", fromY=" + this.fromY + ", toX=" + this.toX + ", toY=" + this.toY + CoreConstants.CURLY_RIGHT;
         }
     }
 
@@ -165,7 +165,7 @@ public class DefaultItemAnimator extends SimpleItemAnimator {
         final View view = viewHolder.itemView;
         final ViewPropertyAnimator viewPropertyAnimatorAnimate = view.animate();
         this.mRemoveAnimations.add(viewHolder);
-        viewPropertyAnimatorAnimate.setDuration(getRemoveDuration()).alpha(BitmapDescriptorFactory.HUE_RED).setListener(new AnimatorListenerAdapter() { // from class: androidx.recyclerview.widget.DefaultItemAnimator.4
+        viewPropertyAnimatorAnimate.setDuration(getRemoveDuration()).alpha(0.0f).setListener(new AnimatorListenerAdapter() { // from class: androidx.recyclerview.widget.DefaultItemAnimator.4
             @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
             public void onAnimationStart(Animator animator) {
                 DefaultItemAnimator.this.dispatchRemoveStarting(viewHolder);
@@ -186,7 +186,7 @@ public class DefaultItemAnimator extends SimpleItemAnimator {
     @SuppressLint({"UnknownNullness"})
     public boolean animateAdd(RecyclerView.ViewHolder viewHolder) {
         resetAnimation(viewHolder);
-        viewHolder.itemView.setAlpha(BitmapDescriptorFactory.HUE_RED);
+        viewHolder.itemView.setAlpha(0.0f);
         this.mPendingAdditions.add(viewHolder);
         return true;
     }
@@ -244,10 +244,10 @@ public class DefaultItemAnimator extends SimpleItemAnimator {
         final int i5 = i3 - i;
         final int i6 = i4 - i2;
         if (i5 != 0) {
-            view.animate().translationX(BitmapDescriptorFactory.HUE_RED);
+            view.animate().translationX(0.0f);
         }
         if (i6 != 0) {
-            view.animate().translationY(BitmapDescriptorFactory.HUE_RED);
+            view.animate().translationY(0.0f);
         }
         final ViewPropertyAnimator viewPropertyAnimatorAnimate = view.animate();
         this.mMoveAnimations.add(viewHolder);
@@ -260,10 +260,10 @@ public class DefaultItemAnimator extends SimpleItemAnimator {
             @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
             public void onAnimationCancel(Animator animator) {
                 if (i5 != 0) {
-                    view.setTranslationX(BitmapDescriptorFactory.HUE_RED);
+                    view.setTranslationX(0.0f);
                 }
                 if (i6 != 0) {
-                    view.setTranslationY(BitmapDescriptorFactory.HUE_RED);
+                    view.setTranslationY(0.0f);
                 }
             }
 
@@ -296,7 +296,7 @@ public class DefaultItemAnimator extends SimpleItemAnimator {
             resetAnimation(viewHolder2);
             viewHolder2.itemView.setTranslationX(-i5);
             viewHolder2.itemView.setTranslationY(-i6);
-            viewHolder2.itemView.setAlpha(BitmapDescriptorFactory.HUE_RED);
+            viewHolder2.itemView.setAlpha(0.0f);
         }
         this.mPendingChanges.add(new ChangeInfo(viewHolder, viewHolder2, i, i2, i3, i4));
         return true;
@@ -312,7 +312,7 @@ public class DefaultItemAnimator extends SimpleItemAnimator {
             this.mChangeAnimations.add(changeInfo.oldHolder);
             duration.translationX(changeInfo.toX - changeInfo.fromX);
             duration.translationY(changeInfo.toY - changeInfo.fromY);
-            duration.alpha(BitmapDescriptorFactory.HUE_RED).setListener(new AnimatorListenerAdapter() { // from class: androidx.recyclerview.widget.DefaultItemAnimator.7
+            duration.alpha(0.0f).setListener(new AnimatorListenerAdapter() { // from class: androidx.recyclerview.widget.DefaultItemAnimator.7
                 @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
                 public void onAnimationStart(Animator animator) {
                     DefaultItemAnimator.this.dispatchChangeStarting(changeInfo.oldHolder, true);
@@ -322,8 +322,8 @@ public class DefaultItemAnimator extends SimpleItemAnimator {
                 public void onAnimationEnd(Animator animator) {
                     duration.setListener(null);
                     view.setAlpha(1.0f);
-                    view.setTranslationX(BitmapDescriptorFactory.HUE_RED);
-                    view.setTranslationY(BitmapDescriptorFactory.HUE_RED);
+                    view.setTranslationX(0.0f);
+                    view.setTranslationY(0.0f);
                     DefaultItemAnimator.this.dispatchChangeFinished(changeInfo.oldHolder, true);
                     DefaultItemAnimator.this.mChangeAnimations.remove(changeInfo.oldHolder);
                     DefaultItemAnimator.this.dispatchFinishedWhenDone();
@@ -333,7 +333,7 @@ public class DefaultItemAnimator extends SimpleItemAnimator {
         if (view2 != null) {
             final ViewPropertyAnimator viewPropertyAnimatorAnimate = view2.animate();
             this.mChangeAnimations.add(changeInfo.newHolder);
-            viewPropertyAnimatorAnimate.translationX(BitmapDescriptorFactory.HUE_RED).translationY(BitmapDescriptorFactory.HUE_RED).setDuration(getChangeDuration()).alpha(1.0f).setListener(new AnimatorListenerAdapter() { // from class: androidx.recyclerview.widget.DefaultItemAnimator.8
+            viewPropertyAnimatorAnimate.translationX(0.0f).translationY(0.0f).setDuration(getChangeDuration()).alpha(1.0f).setListener(new AnimatorListenerAdapter() { // from class: androidx.recyclerview.widget.DefaultItemAnimator.8
                 @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
                 public void onAnimationStart(Animator animator) {
                     DefaultItemAnimator.this.dispatchChangeStarting(changeInfo.newHolder, false);
@@ -343,8 +343,8 @@ public class DefaultItemAnimator extends SimpleItemAnimator {
                 public void onAnimationEnd(Animator animator) {
                     viewPropertyAnimatorAnimate.setListener(null);
                     view2.setAlpha(1.0f);
-                    view2.setTranslationX(BitmapDescriptorFactory.HUE_RED);
-                    view2.setTranslationY(BitmapDescriptorFactory.HUE_RED);
+                    view2.setTranslationX(0.0f);
+                    view2.setTranslationY(0.0f);
                     DefaultItemAnimator.this.dispatchChangeFinished(changeInfo.newHolder, false);
                     DefaultItemAnimator.this.mChangeAnimations.remove(changeInfo.newHolder);
                     DefaultItemAnimator.this.dispatchFinishedWhenDone();
@@ -385,8 +385,8 @@ public class DefaultItemAnimator extends SimpleItemAnimator {
             z = true;
         }
         viewHolder.itemView.setAlpha(1.0f);
-        viewHolder.itemView.setTranslationX(BitmapDescriptorFactory.HUE_RED);
-        viewHolder.itemView.setTranslationY(BitmapDescriptorFactory.HUE_RED);
+        viewHolder.itemView.setTranslationX(0.0f);
+        viewHolder.itemView.setTranslationY(0.0f);
         dispatchChangeFinished(viewHolder, z);
         return true;
     }
@@ -403,8 +403,8 @@ public class DefaultItemAnimator extends SimpleItemAnimator {
                 break;
             }
             if (((MoveInfo) this.mPendingMoves.get(size)).holder == viewHolder) {
-                view.setTranslationY(BitmapDescriptorFactory.HUE_RED);
-                view.setTranslationX(BitmapDescriptorFactory.HUE_RED);
+                view.setTranslationY(0.0f);
+                view.setTranslationX(0.0f);
                 dispatchMoveFinished(viewHolder);
                 this.mPendingMoves.remove(size);
             }
@@ -429,8 +429,8 @@ public class DefaultItemAnimator extends SimpleItemAnimator {
             ArrayList arrayList2 = (ArrayList) this.mMovesList.get(size3);
             for (int size4 = arrayList2.size() - 1; size4 >= 0; size4--) {
                 if (((MoveInfo) arrayList2.get(size4)).holder == viewHolder) {
-                    view.setTranslationY(BitmapDescriptorFactory.HUE_RED);
-                    view.setTranslationX(BitmapDescriptorFactory.HUE_RED);
+                    view.setTranslationY(0.0f);
+                    view.setTranslationX(0.0f);
                     dispatchMoveFinished(viewHolder);
                     arrayList2.remove(size4);
                     if (!arrayList2.isEmpty()) {
@@ -488,8 +488,8 @@ public class DefaultItemAnimator extends SimpleItemAnimator {
             }
             MoveInfo moveInfo = (MoveInfo) this.mPendingMoves.get(size);
             View view = moveInfo.holder.itemView;
-            view.setTranslationY(BitmapDescriptorFactory.HUE_RED);
-            view.setTranslationX(BitmapDescriptorFactory.HUE_RED);
+            view.setTranslationY(0.0f);
+            view.setTranslationX(0.0f);
             dispatchMoveFinished(moveInfo.holder);
             this.mPendingMoves.remove(size);
         }
@@ -518,8 +518,8 @@ public class DefaultItemAnimator extends SimpleItemAnimator {
                 for (int size6 = arrayList.size() - 1; size6 >= 0; size6--) {
                     MoveInfo moveInfo2 = (MoveInfo) arrayList.get(size6);
                     View view2 = moveInfo2.holder.itemView;
-                    view2.setTranslationY(BitmapDescriptorFactory.HUE_RED);
-                    view2.setTranslationX(BitmapDescriptorFactory.HUE_RED);
+                    view2.setTranslationY(0.0f);
+                    view2.setTranslationX(0.0f);
                     dispatchMoveFinished(moveInfo2.holder);
                     arrayList.remove(size6);
                     if (arrayList.isEmpty()) {

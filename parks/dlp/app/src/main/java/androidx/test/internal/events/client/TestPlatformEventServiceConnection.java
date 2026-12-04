@@ -6,7 +6,7 @@ import androidx.test.internal.util.Checks;
 import androidx.test.services.events.platform.ITestPlatformEvent;
 import androidx.test.services.events.platform.TestPlatformEvent;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class TestPlatformEventServiceConnection extends TestEventServiceConnectionBase<ITestPlatformEvent> implements TestPlatformEventService {
     TestPlatformEventServiceConnection(String str, TestEventClientConnectListener testEventClientConnectListener) {
         super(str, TestPlatformEventServiceConnection$$Lambda$0.$instance, testEventClientConnectListener);

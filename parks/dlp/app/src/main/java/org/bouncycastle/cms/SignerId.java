@@ -5,7 +5,7 @@ import org.bouncycastle.asn1.x500.X500Name;
 import org.bouncycastle.cert.selector.X509CertificateHolderSelector;
 import org.bouncycastle.util.Selector;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class SignerId implements Selector {
     private X509CertificateHolderSelector baseSelector;
 

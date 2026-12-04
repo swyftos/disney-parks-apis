@@ -13,7 +13,7 @@ import androidx.camera.core.impl.UseCaseConfigFactory;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class ExtensionsUseCaseConfigFactory implements UseCaseConfigFactory {
     private final ImageAnalysisConfigProvider mImageAnalysisConfigProvider;
     private final ImageCaptureConfigProvider mImageCaptureConfigProvider;
@@ -41,29 +41,27 @@ public final class ExtensionsUseCaseConfigFactory implements UseCaseConfigFactor
         return false;
     }
 
-    /* JADX INFO: renamed from: androidx.camera.extensions.internal.ExtensionsUseCaseConfigFactory$1 */
-    static /* synthetic */ class C02891 {
-
-        /* JADX INFO: renamed from: $SwitchMap$androidx$camera$core$impl$UseCaseConfigFactory$CaptureType */
-        static final /* synthetic */ int[] f23x65b8d150;
+    /* JADX INFO: renamed from: androidx.camera.extensions.internal.ExtensionsUseCaseConfigFactory$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
+        static final /* synthetic */ int[] $SwitchMap$androidx$camera$core$impl$UseCaseConfigFactory$CaptureType;
 
         static {
             int[] iArr = new int[UseCaseConfigFactory.CaptureType.values().length];
-            f23x65b8d150 = iArr;
+            $SwitchMap$androidx$camera$core$impl$UseCaseConfigFactory$CaptureType = iArr;
             try {
                 iArr[UseCaseConfigFactory.CaptureType.IMAGE_CAPTURE.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f23x65b8d150[UseCaseConfigFactory.CaptureType.PREVIEW.ordinal()] = 2;
+                $SwitchMap$androidx$camera$core$impl$UseCaseConfigFactory$CaptureType[UseCaseConfigFactory.CaptureType.PREVIEW.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                f23x65b8d150[UseCaseConfigFactory.CaptureType.IMAGE_ANALYSIS.ordinal()] = 3;
+                $SwitchMap$androidx$camera$core$impl$UseCaseConfigFactory$CaptureType[UseCaseConfigFactory.CaptureType.IMAGE_ANALYSIS.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
             try {
-                f23x65b8d150[UseCaseConfigFactory.CaptureType.VIDEO_CAPTURE.ordinal()] = 4;
+                $SwitchMap$androidx$camera$core$impl$UseCaseConfigFactory$CaptureType[UseCaseConfigFactory.CaptureType.VIDEO_CAPTURE.ordinal()] = 4;
             } catch (NoSuchFieldError unused4) {
             }
         }
@@ -73,7 +71,7 @@ public final class ExtensionsUseCaseConfigFactory implements UseCaseConfigFactor
     @Nullable
     public Config getConfig(@NonNull UseCaseConfigFactory.CaptureType captureType, int i) {
         MutableOptionsBundle mutableOptionsBundleFrom;
-        int i2 = C02891.f23x65b8d150[captureType.ordinal()];
+        int i2 = AnonymousClass1.$SwitchMap$androidx$camera$core$impl$UseCaseConfigFactory$CaptureType[captureType.ordinal()];
         if (i2 == 1) {
             mutableOptionsBundleFrom = MutableOptionsBundle.from((Config) this.mImageCaptureConfigProvider.getConfig());
         } else if (i2 == 2) {

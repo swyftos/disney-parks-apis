@@ -3,7 +3,7 @@ package com.google.firebase;
 import android.content.Context;
 import com.google.firebase.inject.Provider;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final /* synthetic */ class FirebaseApp$$Lambda$1 implements Provider {
     private final FirebaseApp arg$1;
     private final Context arg$2;

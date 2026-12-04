@@ -8,7 +8,7 @@ import com.fasterxml.jackson.databind.jsontype.TypeIdResolver;
 import com.fasterxml.jackson.databind.jsontype.TypeSerializer;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class TypeSerializerBase extends TypeSerializer {
     protected final TypeIdResolver _idResolver;
     protected final BeanProperty _property;
@@ -19,7 +19,7 @@ public abstract class TypeSerializerBase extends TypeSerializer {
     }
 
     @Override // com.fasterxml.jackson.databind.jsontype.TypeSerializer
-    public abstract JsonTypeInfo.EnumC3332As getTypeInclusion();
+    public abstract JsonTypeInfo.As getTypeInclusion();
 
     protected void handleMissingId(Object obj) {
     }
@@ -47,7 +47,7 @@ public abstract class TypeSerializerBase extends TypeSerializer {
 
     protected void _generateTypeId(WritableTypeId writableTypeId) {
         String strIdFromValueAndType;
-        if (writableTypeId.f3425id == null) {
+        if (writableTypeId.id == null) {
             Object obj = writableTypeId.forValue;
             Class<?> cls = writableTypeId.forValueType;
             if (cls == null) {
@@ -55,7 +55,7 @@ public abstract class TypeSerializerBase extends TypeSerializer {
             } else {
                 strIdFromValueAndType = idFromValueAndType(obj, cls);
             }
-            writableTypeId.f3425id = strIdFromValueAndType;
+            writableTypeId.id = strIdFromValueAndType;
         }
     }
 

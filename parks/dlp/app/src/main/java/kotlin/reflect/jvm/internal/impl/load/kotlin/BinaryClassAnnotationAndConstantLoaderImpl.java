@@ -1,6 +1,5 @@
 package kotlin.reflect.jvm.internal.impl.load.kotlin;
 
-import androidx.exifinterface.media.ExifInterface;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -43,7 +42,7 @@ import kotlin.text.StringsKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class BinaryClassAnnotationAndConstantLoaderImpl extends AbstractBinaryClassAnnotationAndConstantLoader<AnnotationDescriptor, ConstantValue<?>> {
     private final AnnotationDeserializer annotationDeserializer;
     private JvmMetadataVersion jvmMetadataVersion;
@@ -51,15 +50,15 @@ public final class BinaryClassAnnotationAndConstantLoaderImpl extends AbstractBi
     private final NotFoundClasses notFoundClasses;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public BinaryClassAnnotationAndConstantLoaderImpl(@NotNull ModuleDescriptor module, @NotNull NotFoundClasses notFoundClasses, @NotNull StorageManager storageManager, @NotNull KotlinClassFinder kotlinClassFinder) {
+    public BinaryClassAnnotationAndConstantLoaderImpl(@NotNull ModuleDescriptor moduleDescriptor, @NotNull NotFoundClasses notFoundClasses, @NotNull StorageManager storageManager, @NotNull KotlinClassFinder kotlinClassFinder) {
         super(storageManager, kotlinClassFinder);
-        Intrinsics.checkNotNullParameter(module, "module");
+        Intrinsics.checkNotNullParameter(moduleDescriptor, "module");
         Intrinsics.checkNotNullParameter(notFoundClasses, "notFoundClasses");
         Intrinsics.checkNotNullParameter(storageManager, "storageManager");
         Intrinsics.checkNotNullParameter(kotlinClassFinder, "kotlinClassFinder");
-        this.module = module;
+        this.module = moduleDescriptor;
         this.notFoundClasses = notFoundClasses;
-        this.annotationDeserializer = new AnnotationDeserializer(module, notFoundClasses);
+        this.annotationDeserializer = new AnnotationDeserializer(moduleDescriptor, notFoundClasses);
         this.jvmMetadataVersion = JvmMetadataVersion.INSTANCE;
     }
 
@@ -76,75 +75,75 @@ public final class BinaryClassAnnotationAndConstantLoaderImpl extends AbstractBi
 
     @Override // kotlin.reflect.jvm.internal.impl.load.kotlin.AbstractBinaryClassAnnotationLoader, kotlin.reflect.jvm.internal.impl.serialization.deserialization.AnnotationLoader
     @NotNull
-    public AnnotationDescriptor loadAnnotation(@NotNull ProtoBuf.Annotation proto, @NotNull NameResolver nameResolver) {
-        Intrinsics.checkNotNullParameter(proto, "proto");
+    public AnnotationDescriptor loadAnnotation(@NotNull ProtoBuf.Annotation annotation, @NotNull NameResolver nameResolver) {
+        Intrinsics.checkNotNullParameter(annotation, "proto");
         Intrinsics.checkNotNullParameter(nameResolver, "nameResolver");
-        return this.annotationDeserializer.deserializeAnnotation(proto, nameResolver);
+        return this.annotationDeserializer.deserializeAnnotation(annotation, nameResolver);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // kotlin.reflect.jvm.internal.impl.load.kotlin.AbstractBinaryClassAnnotationAndConstantLoader
     @Nullable
-    public ConstantValue<?> loadConstant(@NotNull String desc, @NotNull Object initializer) {
-        Intrinsics.checkNotNullParameter(desc, "desc");
-        Intrinsics.checkNotNullParameter(initializer, "initializer");
-        if (StringsKt.contains$default((CharSequence) "ZBCS", (CharSequence) desc, false, 2, (Object) null)) {
-            int iIntValue = ((Integer) initializer).intValue();
-            int iHashCode = desc.hashCode();
+    public ConstantValue<?> loadConstant(@NotNull String str, @NotNull Object obj) {
+        Intrinsics.checkNotNullParameter(str, "desc");
+        Intrinsics.checkNotNullParameter(obj, "initializer");
+        if (StringsKt.contains$default((CharSequence) "ZBCS", (CharSequence) str, false, 2, (Object) null)) {
+            int iIntValue = ((Integer) obj).intValue();
+            int iHashCode = str.hashCode();
             if (iHashCode == 66) {
-                if (desc.equals("B")) {
-                    initializer = Byte.valueOf((byte) iIntValue);
+                if (str.equals("B")) {
+                    obj = Byte.valueOf((byte) iIntValue);
                 }
-                throw new AssertionError(desc);
+                throw new AssertionError(str);
             }
             if (iHashCode == 67) {
-                if (desc.equals("C")) {
-                    initializer = Character.valueOf((char) iIntValue);
+                if (str.equals("C")) {
+                    obj = Character.valueOf((char) iIntValue);
                 }
-                throw new AssertionError(desc);
+                throw new AssertionError(str);
             }
             if (iHashCode == 83) {
-                if (desc.equals(ExifInterface.LATITUDE_SOUTH)) {
-                    initializer = Short.valueOf((short) iIntValue);
+                if (str.equals("S")) {
+                    obj = Short.valueOf((short) iIntValue);
                 }
-                throw new AssertionError(desc);
+                throw new AssertionError(str);
             }
-            if (iHashCode == 90 && desc.equals("Z")) {
-                initializer = Boolean.valueOf(iIntValue != 0);
+            if (iHashCode == 90 && str.equals("Z")) {
+                obj = Boolean.valueOf(iIntValue != 0);
             }
-            throw new AssertionError(desc);
+            throw new AssertionError(str);
         }
-        return ConstantValueFactory.INSTANCE.createConstantValue(initializer, this.module);
+        return ConstantValueFactory.INSTANCE.createConstantValue(obj, this.module);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // kotlin.reflect.jvm.internal.impl.load.kotlin.AbstractBinaryClassAnnotationAndConstantLoader
     @Nullable
-    public ConstantValue<?> transformToUnsignedConstant(@NotNull ConstantValue<?> constant) {
+    public ConstantValue<?> transformToUnsignedConstant(@NotNull ConstantValue<?> constantValue) {
         ConstantValue<?> uLongValue;
-        Intrinsics.checkNotNullParameter(constant, "constant");
-        if (constant instanceof ByteValue) {
-            uLongValue = new UByteValue(((ByteValue) constant).getValue().byteValue());
-        } else if (constant instanceof ShortValue) {
-            uLongValue = new UShortValue(((ShortValue) constant).getValue().shortValue());
-        } else if (constant instanceof IntValue) {
-            uLongValue = new UIntValue(((IntValue) constant).getValue().intValue());
+        Intrinsics.checkNotNullParameter(constantValue, "constant");
+        if (constantValue instanceof ByteValue) {
+            uLongValue = new UByteValue(((ByteValue) constantValue).getValue().byteValue());
+        } else if (constantValue instanceof ShortValue) {
+            uLongValue = new UShortValue(((ShortValue) constantValue).getValue().shortValue());
+        } else if (constantValue instanceof IntValue) {
+            uLongValue = new UIntValue(((IntValue) constantValue).getValue().intValue());
         } else {
-            if (!(constant instanceof LongValue)) {
-                return constant;
+            if (!(constantValue instanceof LongValue)) {
+                return constantValue;
             }
-            uLongValue = new ULongValue(((LongValue) constant).getValue().longValue());
+            uLongValue = new ULongValue(((LongValue) constantValue).getValue().longValue());
         }
         return uLongValue;
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.load.kotlin.AbstractBinaryClassAnnotationLoader
     @Nullable
-    protected KotlinJvmBinaryClass.AnnotationArgumentVisitor loadAnnotation(@NotNull final ClassId annotationClassId, @NotNull final SourceElement source, @NotNull final List<AnnotationDescriptor> result) {
-        Intrinsics.checkNotNullParameter(annotationClassId, "annotationClassId");
-        Intrinsics.checkNotNullParameter(source, "source");
-        Intrinsics.checkNotNullParameter(result, "result");
-        final ClassDescriptor classDescriptorResolveClass = resolveClass(annotationClassId);
+    protected KotlinJvmBinaryClass.AnnotationArgumentVisitor loadAnnotation(@NotNull final ClassId classId, @NotNull final SourceElement sourceElement, @NotNull final List<AnnotationDescriptor> list) {
+        Intrinsics.checkNotNullParameter(classId, "annotationClassId");
+        Intrinsics.checkNotNullParameter(sourceElement, "source");
+        Intrinsics.checkNotNullParameter(list, "result");
+        final ClassDescriptor classDescriptorResolveClass = resolveClass(classId);
         return new AbstractAnnotationArgumentVisitor() { // from class: kotlin.reflect.jvm.internal.impl.load.kotlin.BinaryClassAnnotationAndConstantLoaderImpl.loadAnnotation.1
             private final HashMap arguments;
 
@@ -155,16 +154,16 @@ public final class BinaryClassAnnotationAndConstantLoaderImpl extends AbstractBi
             }
 
             @Override // kotlin.reflect.jvm.internal.impl.load.kotlin.BinaryClassAnnotationAndConstantLoaderImpl.AbstractAnnotationArgumentVisitor
-            public void visitConstantValue(Name name, ConstantValue<?> value) {
-                Intrinsics.checkNotNullParameter(value, "value");
+            public void visitConstantValue(Name name, ConstantValue<?> constantValue) {
+                Intrinsics.checkNotNullParameter(constantValue, "value");
                 if (name != null) {
-                    this.arguments.put(name, value);
+                    this.arguments.put(name, constantValue);
                 }
             }
 
             @Override // kotlin.reflect.jvm.internal.impl.load.kotlin.BinaryClassAnnotationAndConstantLoaderImpl.AbstractAnnotationArgumentVisitor
-            public void visitArrayValue(Name name, ArrayList<ConstantValue<?>> elements) {
-                Intrinsics.checkNotNullParameter(elements, "elements");
+            public void visitArrayValue(Name name, ArrayList<ConstantValue<?>> arrayList) {
+                Intrinsics.checkNotNullParameter(arrayList, "elements");
                 if (name == null) {
                     return;
                 }
@@ -172,33 +171,33 @@ public final class BinaryClassAnnotationAndConstantLoaderImpl extends AbstractBi
                 if (annotationParameterByName != null) {
                     HashMap map = this.arguments;
                     ConstantValueFactory constantValueFactory = ConstantValueFactory.INSTANCE;
-                    List<? extends ConstantValue<?>> listCompact = CollectionsKt.compact(elements);
+                    List<? extends ConstantValue<?>> listCompact = CollectionsKt.compact(arrayList);
                     KotlinType type = annotationParameterByName.getType();
                     Intrinsics.checkNotNullExpressionValue(type, "getType(...)");
                     map.put(name, constantValueFactory.createArrayValue(listCompact, type));
                     return;
                 }
-                if (BinaryClassAnnotationAndConstantLoaderImpl.this.isImplicitRepeatableContainer(annotationClassId) && Intrinsics.areEqual(name.asString(), "value")) {
-                    ArrayList arrayList = new ArrayList();
-                    for (Object obj : elements) {
+                if (BinaryClassAnnotationAndConstantLoaderImpl.this.isImplicitRepeatableContainer(classId) && Intrinsics.areEqual(name.asString(), "value")) {
+                    ArrayList arrayList2 = new ArrayList();
+                    for (Object obj : arrayList) {
                         if (obj instanceof AnnotationValue) {
-                            arrayList.add(obj);
+                            arrayList2.add(obj);
                         }
                     }
-                    List list = result;
-                    Iterator it = arrayList.iterator();
+                    List list2 = list;
+                    Iterator it = arrayList2.iterator();
                     while (it.hasNext()) {
-                        list.add(((AnnotationValue) it.next()).getValue());
+                        list2.add(((AnnotationValue) it.next()).getValue());
                     }
                 }
             }
 
             @Override // kotlin.reflect.jvm.internal.impl.load.kotlin.KotlinJvmBinaryClass.AnnotationArgumentVisitor
             public void visitEnd() {
-                if (BinaryClassAnnotationAndConstantLoaderImpl.this.isRepeatableWithImplicitContainer(annotationClassId, this.arguments) || BinaryClassAnnotationAndConstantLoaderImpl.this.isImplicitRepeatableContainer(annotationClassId)) {
+                if (BinaryClassAnnotationAndConstantLoaderImpl.this.isRepeatableWithImplicitContainer(classId, this.arguments) || BinaryClassAnnotationAndConstantLoaderImpl.this.isImplicitRepeatableContainer(classId)) {
                     return;
                 }
-                result.add(new AnnotationDescriptorImpl(classDescriptorResolveClass.getDefaultType(), this.arguments, source));
+                list.add(new AnnotationDescriptorImpl(classDescriptorResolveClass.getDefaultType(), this.arguments, sourceElement));
             }
         };
     }
@@ -218,22 +217,22 @@ public final class BinaryClassAnnotationAndConstantLoaderImpl extends AbstractBi
         }
 
         @Override // kotlin.reflect.jvm.internal.impl.load.kotlin.KotlinJvmBinaryClass.AnnotationArgumentVisitor
-        public void visitClassLiteral(@Nullable Name name, @NotNull ClassLiteralValue value) {
-            Intrinsics.checkNotNullParameter(value, "value");
-            visitConstantValue(name, new KClassValue(value));
+        public void visitClassLiteral(@Nullable Name name, @NotNull ClassLiteralValue classLiteralValue) {
+            Intrinsics.checkNotNullParameter(classLiteralValue, "value");
+            visitConstantValue(name, new KClassValue(classLiteralValue));
         }
 
         @Override // kotlin.reflect.jvm.internal.impl.load.kotlin.KotlinJvmBinaryClass.AnnotationArgumentVisitor
-        public void visitEnum(@Nullable Name name, @NotNull ClassId enumClassId, @NotNull Name enumEntryName) {
-            Intrinsics.checkNotNullParameter(enumClassId, "enumClassId");
-            Intrinsics.checkNotNullParameter(enumEntryName, "enumEntryName");
-            visitConstantValue(name, new EnumValue(enumClassId, enumEntryName));
+        public void visitEnum(@Nullable Name name, @NotNull ClassId classId, @NotNull Name name2) {
+            Intrinsics.checkNotNullParameter(classId, "enumClassId");
+            Intrinsics.checkNotNullParameter(name2, "enumEntryName");
+            visitConstantValue(name, new EnumValue(classId, name2));
         }
 
         @Override // kotlin.reflect.jvm.internal.impl.load.kotlin.KotlinJvmBinaryClass.AnnotationArgumentVisitor
         @Nullable
         public KotlinJvmBinaryClass.AnnotationArrayArgumentVisitor visitArray(@Nullable Name name) {
-            return new C7075x4262547b(BinaryClassAnnotationAndConstantLoaderImpl.this, name, this);
+            return new BinaryClassAnnotationAndConstantLoaderImpl$AbstractAnnotationArgumentVisitor$visitArray$1(BinaryClassAnnotationAndConstantLoaderImpl.this, name, this);
         }
 
         @Override // kotlin.reflect.jvm.internal.impl.load.kotlin.KotlinJvmBinaryClass.AnnotationArgumentVisitor
@@ -242,9 +241,9 @@ public final class BinaryClassAnnotationAndConstantLoaderImpl extends AbstractBi
             Intrinsics.checkNotNullParameter(classId, "classId");
             final ArrayList arrayList = new ArrayList();
             BinaryClassAnnotationAndConstantLoaderImpl binaryClassAnnotationAndConstantLoaderImpl = BinaryClassAnnotationAndConstantLoaderImpl.this;
-            SourceElement NO_SOURCE = SourceElement.NO_SOURCE;
-            Intrinsics.checkNotNullExpressionValue(NO_SOURCE, "NO_SOURCE");
-            final KotlinJvmBinaryClass.AnnotationArgumentVisitor annotationArgumentVisitorLoadAnnotation = binaryClassAnnotationAndConstantLoaderImpl.loadAnnotation(classId, NO_SOURCE, arrayList);
+            SourceElement sourceElement = SourceElement.NO_SOURCE;
+            Intrinsics.checkNotNullExpressionValue(sourceElement, "NO_SOURCE");
+            final KotlinJvmBinaryClass.AnnotationArgumentVisitor annotationArgumentVisitorLoadAnnotation = binaryClassAnnotationAndConstantLoaderImpl.loadAnnotation(classId, sourceElement, arrayList);
             Intrinsics.checkNotNull(annotationArgumentVisitorLoadAnnotation);
             return new KotlinJvmBinaryClass.AnnotationArgumentVisitor(this, name, arrayList) { // from class: kotlin.reflect.jvm.internal.impl.load.kotlin.BinaryClassAnnotationAndConstantLoaderImpl$AbstractAnnotationArgumentVisitor$visitAnnotation$1
                 private final /* synthetic */ KotlinJvmBinaryClass.AnnotationArgumentVisitor $$delegate_0;
@@ -269,16 +268,16 @@ public final class BinaryClassAnnotationAndConstantLoaderImpl extends AbstractBi
                 }
 
                 @Override // kotlin.reflect.jvm.internal.impl.load.kotlin.KotlinJvmBinaryClass.AnnotationArgumentVisitor
-                public void visitClassLiteral(Name name2, ClassLiteralValue value) {
-                    Intrinsics.checkNotNullParameter(value, "value");
-                    this.$$delegate_0.visitClassLiteral(name2, value);
+                public void visitClassLiteral(Name name2, ClassLiteralValue classLiteralValue) {
+                    Intrinsics.checkNotNullParameter(classLiteralValue, "value");
+                    this.$$delegate_0.visitClassLiteral(name2, classLiteralValue);
                 }
 
                 @Override // kotlin.reflect.jvm.internal.impl.load.kotlin.KotlinJvmBinaryClass.AnnotationArgumentVisitor
-                public void visitEnum(Name name2, ClassId enumClassId, Name enumEntryName) {
-                    Intrinsics.checkNotNullParameter(enumClassId, "enumClassId");
-                    Intrinsics.checkNotNullParameter(enumEntryName, "enumEntryName");
-                    this.$$delegate_0.visitEnum(name2, enumClassId, enumEntryName);
+                public void visitEnum(Name name2, ClassId classId2, Name name3) {
+                    Intrinsics.checkNotNullParameter(classId2, "enumClassId");
+                    Intrinsics.checkNotNullParameter(name3, "enumEntryName");
+                    this.$$delegate_0.visitEnum(name2, classId2, name3);
                 }
 
                 {
@@ -291,7 +290,7 @@ public final class BinaryClassAnnotationAndConstantLoaderImpl extends AbstractBi
                 @Override // kotlin.reflect.jvm.internal.impl.load.kotlin.KotlinJvmBinaryClass.AnnotationArgumentVisitor
                 public void visitEnd() {
                     this.$visitor.visitEnd();
-                    this.this$0.visitConstantValue(this.$name, new AnnotationValue((AnnotationDescriptor) kotlin.collections.CollectionsKt.single((List) this.$list)));
+                    this.this$0.visitConstantValue(this.$name, new AnnotationValue((AnnotationDescriptor) kotlin.collections.CollectionsKt.single(this.$list)));
                 }
             };
         }

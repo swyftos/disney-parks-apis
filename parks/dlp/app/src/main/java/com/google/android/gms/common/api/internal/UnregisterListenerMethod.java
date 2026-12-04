@@ -7,7 +7,7 @@ import com.google.android.gms.common.api.Api;
 import com.google.android.gms.common.api.Api.AnyClient;
 import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @KeepForSdk
 public abstract class UnregisterListenerMethod<A extends Api.AnyClient, L> {
     private final ListenerHolder.ListenerKey zaa;
@@ -24,5 +24,5 @@ public abstract class UnregisterListenerMethod<A extends Api.AnyClient, L> {
     }
 
     @KeepForSdk
-    protected abstract void unregisterListener(@NonNull A a2, @NonNull TaskCompletionSource<Boolean> taskCompletionSource) throws RemoteException;
+    protected abstract void unregisterListener(@NonNull A a, @NonNull TaskCompletionSource<Boolean> taskCompletionSource) throws RemoteException;
 }

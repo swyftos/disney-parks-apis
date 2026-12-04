@@ -1,9 +1,5 @@
 package io.cucumber.cucumberexpressions;
 
-import androidx.constraintlayout.core.motion.utils.TypedValues;
-import com.facebook.hermes.intl.Constants;
-import com.microsoft.appcenter.ingestion.models.properties.DoubleTypedProperty;
-import com.microsoft.appcenter.ingestion.models.properties.LongTypedProperty;
 import java.text.Collator;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -12,11 +8,12 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import org.picocontainer.Characteristics;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class GeneratedExpression {
     private static final Collator ENGLISH_COLLATOR = Collator.getInstance(Locale.ENGLISH);
-    private static final String[] JAVA_KEYWORDS = {"abstract", "assert", "boolean", "break", "byte", Constants.SENSITIVITY_CASE, "catch", "char", "class", "const", "continue", "default", "do", DoubleTypedProperty.TYPE, "else", "extends", "false", "final", "finally", TypedValues.Custom.S_FLOAT, "for", "goto", "if", "implements", "import", "instanceof", "int", "interface", LongTypedProperty.TYPE, "native", "new", "null", "package", "private", "protected", "public", "return", "short", "static", "strictfp", "super", "switch", "synchronized", "this", "throw", "throws", "transient", "true", "try", "void", "volatile", "while"};
+    private static final String[] JAVA_KEYWORDS = {"abstract", "assert", "boolean", "break", "byte", "case", "catch", "char", "class", "const", "continue", "default", "do", "double", "else", "extends", Characteristics.FALSE, "final", "finally", "float", "for", "goto", "if", "implements", "import", "instanceof", "int", "interface", "long", "native", "new", "null", "package", "private", "protected", "public", "return", "short", "static", "strictfp", "super", "switch", "synchronized", "this", "throw", "throws", "transient", Characteristics.TRUE, "try", "void", "volatile", "while"};
     private final String expressionTemplate;
     private final List parameterTypes;
 

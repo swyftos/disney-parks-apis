@@ -8,11 +8,11 @@ import kotlin.reflect.jvm.internal.impl.types.TypeSubstitution;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface ClassDescriptor extends ClassOrPackageFragmentDescriptor, ClassifierDescriptorWithTypeParameters {
     @Nullable
     /* JADX INFO: renamed from: getCompanionObjectDescriptor */
-    ClassDescriptor mo5732getCompanionObjectDescriptor();
+    ClassDescriptor mo16getCompanionObjectDescriptor();
 
     @NotNull
     Collection<ClassConstructorDescriptor> getConstructors();
@@ -61,7 +61,7 @@ public interface ClassDescriptor extends ClassOrPackageFragmentDescriptor, Class
 
     @Nullable
     /* JADX INFO: renamed from: getUnsubstitutedPrimaryConstructor */
-    ClassConstructorDescriptor mo5733getUnsubstitutedPrimaryConstructor();
+    ClassConstructorDescriptor mo17getUnsubstitutedPrimaryConstructor();
 
     @Nullable
     ValueClassRepresentation<SimpleType> getValueClassRepresentation();

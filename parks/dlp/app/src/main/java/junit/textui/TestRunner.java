@@ -8,7 +8,7 @@ import junit.framework.TestSuite;
 import junit.runner.BaseTestRunner;
 import junit.runner.Version;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class TestRunner extends BaseTestRunner {
     public static final int EXCEPTION_EXIT = 2;
     public static final int FAILURE_EXIT = 1;
@@ -110,7 +110,7 @@ public class TestRunner extends BaseTestRunner {
                 strSubstring = str.substring(iLastIndexOf + 1);
                 strExtractClassName = strSubstring2;
             } else if (strArr[i].equals("-v")) {
-                System.err.println("JUnit " + Version.m1833id() + " by Kent Beck and Erich Gamma");
+                System.err.println("JUnit " + Version.id() + " by Kent Beck and Erich Gamma");
             } else {
                 strExtractClassName = strArr[i];
             }

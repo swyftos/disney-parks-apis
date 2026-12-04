@@ -1,14 +1,14 @@
 package io.reactivex.internal.operators.maybe;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import android.R;
+import androidx.camera.view.PreviewView$1$;
 import io.reactivex.Maybe;
 import io.reactivex.MaybeObserver;
 import io.reactivex.MaybeSource;
 import io.reactivex.disposables.Disposable;
 import java.util.concurrent.atomic.AtomicReference;
-import p000.WrappingViewGroup;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class MaybeCache<T> extends Maybe<T> implements MaybeObserver<T> {
     static final CacheDisposable[] EMPTY = new CacheDisposable[0];
     static final CacheDisposable[] TERMINATED = new CacheDisposable[0];
@@ -49,9 +49,9 @@ public final class MaybeCache<T> extends Maybe<T> implements MaybeObserver<T> {
             maybeObserver.onError(th);
             return;
         }
-        WrappingViewGroup wrappingViewGroup = (Object) this.value;
-        if (wrappingViewGroup != null) {
-            maybeObserver.onSuccess(wrappingViewGroup);
+        R.bool boolVar = (Object) this.value;
+        if (boolVar != null) {
+            maybeObserver.onSuccess(boolVar);
         } else {
             maybeObserver.onComplete();
         }
@@ -98,7 +98,7 @@ public final class MaybeCache<T> extends Maybe<T> implements MaybeObserver<T> {
             cacheDisposableArr2 = new CacheDisposable[length + 1];
             System.arraycopy(cacheDisposableArr, 0, cacheDisposableArr2, 0, length);
             cacheDisposableArr2[length] = cacheDisposable;
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.observers, cacheDisposableArr, cacheDisposableArr2));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.observers, cacheDisposableArr, cacheDisposableArr2));
         return true;
     }
 
@@ -133,7 +133,7 @@ public final class MaybeCache<T> extends Maybe<T> implements MaybeObserver<T> {
                 System.arraycopy(cacheDisposableArr, i + 1, cacheDisposableArr3, i, (length - i) - 1);
                 cacheDisposableArr2 = cacheDisposableArr3;
             }
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.observers, cacheDisposableArr, cacheDisposableArr2));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.observers, cacheDisposableArr, cacheDisposableArr2));
     }
 
     static final class CacheDisposable extends AtomicReference implements Disposable {

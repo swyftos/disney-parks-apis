@@ -2,7 +2,7 @@ package org.bouncycastle.asn1.eac;
 
 import org.bouncycastle.asn1.ASN1ApplicationSpecific;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class EACTags {
     public static final int ADDRESS = 66;
     public static final int ANSWER_TO_RESET = 81;

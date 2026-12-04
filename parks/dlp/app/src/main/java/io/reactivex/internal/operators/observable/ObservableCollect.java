@@ -10,7 +10,7 @@ import io.reactivex.internal.functions.ObjectHelper;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.Callable;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class ObservableCollect<T, U> extends AbstractObservableWithUpstream {
     final BiConsumer collector;
     final Callable initialSupplier;
@@ -34,15 +34,13 @@ public final class ObservableCollect<T, U> extends AbstractObservableWithUpstrea
         final BiConsumer collector;
         boolean done;
         final Observer downstream;
-
-        /* JADX INFO: renamed from: u */
-        final Object f3882u;
+        final Object u;
         Disposable upstream;
 
         CollectObserver(Observer observer, Object obj, BiConsumer biConsumer) {
             this.downstream = observer;
             this.collector = biConsumer;
-            this.f3882u = obj;
+            this.u = obj;
         }
 
         @Override // io.reactivex.Observer
@@ -69,7 +67,7 @@ public final class ObservableCollect<T, U> extends AbstractObservableWithUpstrea
                 return;
             }
             try {
-                this.collector.accept(this.f3882u, obj);
+                this.collector.accept(this.u, obj);
             } catch (Throwable th) {
                 this.upstream.dispose();
                 onError(th);
@@ -93,7 +91,7 @@ public final class ObservableCollect<T, U> extends AbstractObservableWithUpstrea
                 return;
             }
             this.done = true;
-            this.downstream.onNext(this.f3882u);
+            this.downstream.onNext(this.u);
             this.downstream.onComplete();
         }
     }

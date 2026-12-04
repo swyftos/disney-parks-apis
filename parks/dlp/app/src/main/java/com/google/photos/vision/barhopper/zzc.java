@@ -6,9 +6,10 @@ import com.google.android.gms.internal.mlkit_vision_barcode_bundled.zzeh;
 import com.google.android.gms.internal.mlkit_vision_barcode_bundled.zzen;
 import com.google.android.gms.internal.mlkit_vision_barcode_bundled.zzeo;
 import com.google.android.gms.internal.mlkit_vision_barcode_bundled.zzfn;
+import com.google.mlkit.vision.barcode.common.Barcode;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class zzc extends zzeh implements zzfn {
     private static final zzc zzb;
     private byte zzA = 2;
@@ -149,11 +150,11 @@ public final class zzc extends zzeh implements zzfn {
     }
 
     public final boolean zzu() {
-        return (this.zzd & 2048) != 0;
+        return (this.zzd & Barcode.FORMAT_PDF417) != 0;
     }
 
     public final boolean zzv() {
-        return (this.zzd & 128) != 0;
+        return (this.zzd & Barcode.FORMAT_ITF) != 0;
     }
 
     public final boolean zzw() {
@@ -165,7 +166,7 @@ public final class zzc extends zzeh implements zzfn {
     }
 
     public final boolean zzy() {
-        return (this.zzd & 512) != 0;
+        return (this.zzd & Barcode.FORMAT_UPC_A) != 0;
     }
 
     public final int zzz() {
@@ -176,7 +177,6 @@ public final class zzc extends zzeh implements zzfn {
         return iZza;
     }
 
-    @Override // com.google.android.gms.internal.mlkit_vision_barcode_bundled.zzeh
     protected final Object zzg(int i, Object obj, Object obj2) {
         int i2 = i - 1;
         if (i2 == 0) {

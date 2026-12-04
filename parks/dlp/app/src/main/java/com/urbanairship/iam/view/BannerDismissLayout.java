@@ -10,9 +10,6 @@ import android.view.ViewTreeObserver;
 import android.widget.FrameLayout;
 import androidx.core.view.ViewCompat;
 import androidx.customview.widget.ViewDragHelper;
-import com.dlp.BluetoothManager;
-import com.google.android.gms.common.internal.ServiceSpecificExtraArgs;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.urbanairship.UALog;
 import com.urbanairship.iam.content.Banner;
 import kotlin.Metadata;
@@ -26,8 +23,8 @@ import kotlin.math.MathKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000P\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0007\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\b\u0000\u0018\u0000 *2\u00020\u0001:\u0003*+,B#\b\u0007\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0007¢\u0006\u0002\u0010\bJ\b\u0010#\u001a\u00020$H\u0016J\u0010\u0010%\u001a\u00020&2\u0006\u0010'\u001a\u00020(H\u0016J\u0010\u0010)\u001a\u00020&2\u0006\u0010'\u001a\u00020(H\u0016R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u001c\u0010\u000b\u001a\u0004\u0018\u00010\fX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\r\u0010\u000e\"\u0004\b\u000f\u0010\u0010R\u000e\u0010\u0011\u001a\u00020\u0012X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u0014\u001a\u00020\u0015X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0016\u0010\u0017\"\u0004\b\u0018\u0010\u0019R$\u0010\u001b\u001a\u00020\u00122\u0006\u0010\u001a\u001a\u00020\u00128F@FX\u0086\u000e¢\u0006\f\u001a\u0004\b\u001c\u0010\u001d\"\u0004\b\u001e\u0010\u001fR$\u0010 \u001a\u00020\u00122\u0006\u0010\u001a\u001a\u00020\u00128F@FX\u0086\u000e¢\u0006\f\u001a\u0004\b!\u0010\u001d\"\u0004\b\"\u0010\u001f¨\u0006-"}, m1836d2 = {"Lcom/urbanairship/iam/view/BannerDismissLayout;", "Landroid/widget/FrameLayout;", "context", "Landroid/content/Context;", "attrs", "Landroid/util/AttributeSet;", "defStyleAttr", "", "(Landroid/content/Context;Landroid/util/AttributeSet;I)V", "dragHelper", "Landroidx/customview/widget/ViewDragHelper;", ServiceSpecificExtraArgs.CastExtraArgs.LISTENER, "Lcom/urbanairship/iam/view/BannerDismissLayout$Listener;", "getListener", "()Lcom/urbanairship/iam/view/BannerDismissLayout$Listener;", "setListener", "(Lcom/urbanairship/iam/view/BannerDismissLayout$Listener;)V", "minFlingVelocity", "", "overDragAmount", "placement", "Lcom/urbanairship/iam/content/Banner$Placement;", "getPlacement", "()Lcom/urbanairship/iam/content/Banner$Placement;", "setPlacement", "(Lcom/urbanairship/iam/content/Banner$Placement;)V", "value", "xFraction", "getXFraction", "()F", "setXFraction", "(F)V", "yFraction", "getYFraction", "setYFraction", "computeScroll", "", "onInterceptTouchEvent", "", "event", "Landroid/view/MotionEvent;", "onTouchEvent", "Companion", "Listener", "ViewDragCallback", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u0000P\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0007\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\b\u0000\u0018\u0000 *2\u00020\u0001:\u0003*+,B#\b\u0007\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0007¢\u0006\u0002\u0010\bJ\b\u0010#\u001a\u00020$H\u0016J\u0010\u0010%\u001a\u00020&2\u0006\u0010'\u001a\u00020(H\u0016J\u0010\u0010)\u001a\u00020&2\u0006\u0010'\u001a\u00020(H\u0016R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u001c\u0010\u000b\u001a\u0004\u0018\u00010\fX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\r\u0010\u000e\"\u0004\b\u000f\u0010\u0010R\u000e\u0010\u0011\u001a\u00020\u0012X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u0014\u001a\u00020\u0015X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0016\u0010\u0017\"\u0004\b\u0018\u0010\u0019R$\u0010\u001b\u001a\u00020\u00122\u0006\u0010\u001a\u001a\u00020\u00128F@FX\u0086\u000e¢\u0006\f\u001a\u0004\b\u001c\u0010\u001d\"\u0004\b\u001e\u0010\u001fR$\u0010 \u001a\u00020\u00122\u0006\u0010\u001a\u001a\u00020\u00128F@FX\u0086\u000e¢\u0006\f\u001a\u0004\b!\u0010\u001d\"\u0004\b\"\u0010\u001f¨\u0006-"}, d2 = {"Lcom/urbanairship/iam/view/BannerDismissLayout;", "Landroid/widget/FrameLayout;", "context", "Landroid/content/Context;", "attrs", "Landroid/util/AttributeSet;", "defStyleAttr", "", "(Landroid/content/Context;Landroid/util/AttributeSet;I)V", "dragHelper", "Landroidx/customview/widget/ViewDragHelper;", "listener", "Lcom/urbanairship/iam/view/BannerDismissLayout$Listener;", "getListener", "()Lcom/urbanairship/iam/view/BannerDismissLayout$Listener;", "setListener", "(Lcom/urbanairship/iam/view/BannerDismissLayout$Listener;)V", "minFlingVelocity", "", "overDragAmount", "placement", "Lcom/urbanairship/iam/content/Banner$Placement;", "getPlacement", "()Lcom/urbanairship/iam/content/Banner$Placement;", "setPlacement", "(Lcom/urbanairship/iam/content/Banner$Placement;)V", "value", "xFraction", "getXFraction", "()F", "setXFraction", "(F)V", "yFraction", "getYFraction", "setYFraction", "computeScroll", "", "onInterceptTouchEvent", "", "event", "Landroid/view/MotionEvent;", "onTouchEvent", "Companion", "Listener", "ViewDragCallback", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 public final class BannerDismissLayout extends FrameLayout {
     private final ViewDragHelper dragHelper;
     private Listener listener;
@@ -35,7 +32,7 @@ public final class BannerDismissLayout extends FrameLayout {
     private final int overDragAmount;
     private Banner.Placement placement;
 
-    @Metadata(m1835d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\bf\u0018\u00002\u00020\u0001J\u0010\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H&J\u0018\u0010\u0006\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0007\u001a\u00020\bH&¨\u0006\tÀ\u0006\u0003"}, m1836d2 = {"Lcom/urbanairship/iam/view/BannerDismissLayout$Listener;", "", "onDismissed", "", "view", "Landroid/view/View;", "onDragStateChanged", BluetoothManager.BLE_STATUS_PARAM, "", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\bf\u0018\u00002\u00020\u0001J\u0010\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H&J\u0018\u0010\u0006\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0007\u001a\u00020\bH&¨\u0006\tÀ\u0006\u0003"}, d2 = {"Lcom/urbanairship/iam/view/BannerDismissLayout$Listener;", "", "onDismissed", "", "view", "Landroid/view/View;", "onDragStateChanged", "state", "", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public interface Listener {
         void onDismissed(@NotNull View view);
 
@@ -86,7 +83,10 @@ public final class BannerDismissLayout extends FrameLayout {
     }
 
     public final float getYFraction() {
-        return getHeight() == 0 ? BitmapDescriptorFactory.HUE_RED : getTranslationY() / getHeight();
+        if (getHeight() == 0) {
+            return 0.0f;
+        }
+        return getTranslationY() / getHeight();
     }
 
     public final void setYFraction(final float f) {
@@ -105,7 +105,10 @@ public final class BannerDismissLayout extends FrameLayout {
     }
 
     public final float getXFraction() {
-        return getWidth() == 0 ? BitmapDescriptorFactory.HUE_RED : getTranslationX() / getWidth();
+        if (getWidth() == 0) {
+            return 0.0f;
+        }
+        return getTranslationX() / getWidth();
     }
 
     public final void setXFraction(final float f) {
@@ -169,7 +172,7 @@ public final class BannerDismissLayout extends FrameLayout {
         private int startLeft;
         private int startTop;
 
-        @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
         public /* synthetic */ class WhenMappings {
             public static final /* synthetic */ int[] $EnumSwitchMapping$0;
 
@@ -190,19 +193,16 @@ public final class BannerDismissLayout extends FrameLayout {
         public ViewDragCallback() {
         }
 
-        @Override // androidx.customview.widget.ViewDragHelper.Callback
         public boolean tryCaptureView(View view, int i) {
             Intrinsics.checkNotNullParameter(view, "view");
             return this.capturedView == null;
         }
 
-        @Override // androidx.customview.widget.ViewDragHelper.Callback
         public int clampViewPositionHorizontal(View child, int i, int i2) {
             Intrinsics.checkNotNullParameter(child, "child");
             return child.getLeft();
         }
 
-        @Override // androidx.customview.widget.ViewDragHelper.Callback
         public int clampViewPositionVertical(View child, int i, int i2) {
             Intrinsics.checkNotNullParameter(child, "child");
             int i3 = WhenMappings.$EnumSwitchMapping$0[BannerDismissLayout.this.getPlacement().ordinal()];
@@ -215,15 +215,14 @@ public final class BannerDismissLayout extends FrameLayout {
             throw new NoWhenBranchMatchedException();
         }
 
-        @Override // androidx.customview.widget.ViewDragHelper.Callback
         public void onViewCaptured(View view, int i) {
             Intrinsics.checkNotNullParameter(view, "view");
             this.capturedView = view;
             this.startTop = view.getTop();
             this.startLeft = view.getLeft();
-            this.dragPercent = BitmapDescriptorFactory.HUE_RED;
+            this.dragPercent = 0.0f;
             this.isDismissed = false;
-            UALog.e$default(null, new Function0() { // from class: com.urbanairship.iam.view.BannerDismissLayout$ViewDragCallback$onViewCaptured$1
+            UALog.e$default((Throwable) null, new Function0() { // from class: com.urbanairship.iam.view.BannerDismissLayout$ViewDragCallback$onViewCaptured$1
                 {
                     super(0);
                 }
@@ -232,10 +231,9 @@ public final class BannerDismissLayout extends FrameLayout {
                 public final String invoke() {
                     return "Start top: " + this.this$0.startTop;
                 }
-            }, 1, null);
+            }, 1, (Object) null);
         }
 
-        @Override // androidx.customview.widget.ViewDragHelper.Callback
         public void onViewPositionChanged(View view, int i, int i2, int i3, int i4) {
             Intrinsics.checkNotNullParameter(view, "view");
             int height = view.getHeight();
@@ -246,7 +244,6 @@ public final class BannerDismissLayout extends FrameLayout {
             BannerDismissLayout.this.invalidate();
         }
 
-        @Override // androidx.customview.widget.ViewDragHelper.Callback
         public void onViewDragStateChanged(int i) {
             View view = this.capturedView;
             if (view == null) {
@@ -276,7 +273,6 @@ public final class BannerDismissLayout extends FrameLayout {
             }
         }
 
-        @Override // androidx.customview.widget.ViewDragHelper.Callback
         public void onViewReleased(View view, float f, float f2) {
             int height;
             Intrinsics.checkNotNullParameter(view, "view");

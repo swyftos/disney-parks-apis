@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Properties;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class PropertiesConfigParser implements ConfigParser {
     private final Context context;
@@ -49,7 +49,7 @@ public class PropertiesConfigParser implements ConfigParser {
                     try {
                         inputStreamOpen.close();
                     } catch (IOException e) {
-                        UALog.m1742d(e, "Failed to close input stream.", new Object[0]);
+                        UALog.d(e, "Failed to close input stream.", new Object[0]);
                     }
                 }
                 return propertiesConfigParserFromProperties;
@@ -59,7 +59,7 @@ public class PropertiesConfigParser implements ConfigParser {
                     try {
                         inputStreamOpen.close();
                     } catch (IOException e2) {
-                        UALog.m1742d(e2, "Failed to close input stream.", new Object[0]);
+                        UALog.d(e2, "Failed to close input stream.", new Object[0]);
                     }
                 }
                 throw th;

@@ -3,12 +3,10 @@ package androidx.constraintlayout.core.motion;
 import androidx.camera.video.AudioStats;
 import androidx.constraintlayout.core.motion.key.MotionKeyPosition;
 import androidx.constraintlayout.core.motion.utils.Easing;
-import com.facebook.react.uimanager.ViewProps;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.Arrays;
 import java.util.HashMap;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class MotionPaths implements Comparable<MotionPaths> {
     public static final int CARTESIAN = 0;
     public static final boolean DEBUG = false;
@@ -16,7 +14,7 @@ public class MotionPaths implements Comparable<MotionPaths> {
     public static final int PERPENDICULAR = 1;
     public static final int SCREEN = 2;
     public static final String TAG = "MotionPaths";
-    static String[] names = {ViewProps.POSITION, "x", "y", "width", "height", "pathRotate"};
+    static String[] names = {"position", "x", "y", "width", "height", "pathRotate"};
     HashMap customAttributes;
     float height;
     int mAnimateCircleAngleTo;
@@ -34,12 +32,8 @@ public class MotionPaths implements Comparable<MotionPaths> {
     float position;
     float time;
     float width;
-
-    /* JADX INFO: renamed from: x */
-    float f35x;
-
-    /* JADX INFO: renamed from: y */
-    float f36y;
+    float x;
+    float y;
 
     public MotionPaths() {
         this.mDrawPath = 0;
@@ -66,31 +60,27 @@ public class MotionPaths implements Comparable<MotionPaths> {
         float f6 = motionPaths2.height;
         float f7 = motionPaths.height;
         this.position = this.time;
-        float f8 = motionPaths.f35x;
-        float f9 = motionPaths.f36y;
-        float f10 = (motionPaths2.f35x + (f4 / 2.0f)) - ((f5 / 2.0f) + f8);
-        float f11 = (motionPaths2.f36y + (f6 / 2.0f)) - (f9 + (f7 / 2.0f));
+        float f8 = motionPaths.x;
+        float f9 = motionPaths.y;
+        float f10 = (motionPaths2.x + (f4 / 2.0f)) - ((f5 / 2.0f) + f8);
+        float f11 = (motionPaths2.y + (f6 / 2.0f)) - (f9 + (f7 / 2.0f));
         float f12 = (f4 - f5) * f2;
         float f13 = f12 / 2.0f;
-        this.f35x = (int) ((f8 + (f10 * f)) - f13);
+        this.x = (int) ((f8 + (f10 * f)) - f13);
         float f14 = (f6 - f7) * f3;
         float f15 = f14 / 2.0f;
-        this.f36y = (int) ((f9 + (f11 * f)) - f15);
+        this.y = (int) ((f9 + (f11 * f)) - f15);
         this.width = (int) (f5 + f12);
         this.height = (int) (f7 + f14);
         float f16 = Float.isNaN(motionKeyPosition.mPercentX) ? f : motionKeyPosition.mPercentX;
-        boolean zIsNaN = Float.isNaN(motionKeyPosition.mAltPercentY);
-        float f17 = BitmapDescriptorFactory.HUE_RED;
-        float f18 = zIsNaN ? 0.0f : motionKeyPosition.mAltPercentY;
+        float f17 = Float.isNaN(motionKeyPosition.mAltPercentY) ? 0.0f : motionKeyPosition.mAltPercentY;
         if (!Float.isNaN(motionKeyPosition.mPercentY)) {
             f = motionKeyPosition.mPercentY;
         }
-        if (!Float.isNaN(motionKeyPosition.mAltPercentX)) {
-            f17 = motionKeyPosition.mAltPercentX;
-        }
+        float f18 = Float.isNaN(motionKeyPosition.mAltPercentX) ? 0.0f : motionKeyPosition.mAltPercentX;
         this.mMode = 0;
-        this.f35x = (int) (((motionPaths.f35x + (f16 * f10)) + (f17 * f11)) - f13);
-        this.f36y = (int) (((motionPaths.f36y + (f10 * f18)) + (f11 * f)) - f15);
+        this.x = (int) (((motionPaths.x + (f16 * f10)) + (f18 * f11)) - f13);
+        this.y = (int) (((motionPaths.y + (f10 * f17)) + (f11 * f)) - f15);
         this.mKeyFrameEasing = Easing.getInterpolator(motionKeyPosition.mTransitionEasing);
         this.mPathMotionArc = motionKeyPosition.mPathMotionArc;
     }
@@ -140,43 +130,43 @@ public class MotionPaths implements Comparable<MotionPaths> {
         int i3 = motionKeyPosition.mPositionType;
         if (i3 == 1) {
             float f9 = Float.isNaN(motionKeyPosition.mPercentX) ? f2 : motionKeyPosition.mPercentX;
-            float f10 = motionPaths2.f35x;
-            float f11 = motionPaths.f35x;
-            this.f35x = (f9 * (f10 - f11)) + f11;
+            float f10 = motionPaths2.x;
+            float f11 = motionPaths.x;
+            this.x = (f9 * (f10 - f11)) + f11;
             if (!Float.isNaN(motionKeyPosition.mPercentY)) {
                 f2 = motionKeyPosition.mPercentY;
             }
-            float f12 = motionPaths2.f36y;
-            float f13 = motionPaths.f36y;
-            this.f36y = (f2 * (f12 - f13)) + f13;
+            float f12 = motionPaths2.y;
+            float f13 = motionPaths.y;
+            this.y = (f2 * (f12 - f13)) + f13;
         } else if (i3 == 2) {
             if (Float.isNaN(motionKeyPosition.mPercentX)) {
-                float f14 = motionPaths2.f35x;
-                float f15 = motionPaths.f35x;
+                float f14 = motionPaths2.x;
+                float f15 = motionPaths.x;
                 fMin = ((f14 - f15) * f2) + f15;
             } else {
                 fMin = Math.min(f4, f3) * motionKeyPosition.mPercentX;
             }
-            this.f35x = fMin;
+            this.x = fMin;
             if (Float.isNaN(motionKeyPosition.mPercentY)) {
-                float f16 = motionPaths2.f36y;
-                float f17 = motionPaths.f36y;
+                float f16 = motionPaths2.y;
+                float f17 = motionPaths.y;
                 f = (f2 * (f16 - f17)) + f17;
             } else {
                 f = motionKeyPosition.mPercentY;
             }
-            this.f36y = f;
+            this.y = f;
         } else {
             float f18 = Float.isNaN(motionKeyPosition.mPercentX) ? f2 : motionKeyPosition.mPercentX;
-            float f19 = motionPaths2.f35x;
-            float f20 = motionPaths.f35x;
-            this.f35x = (f18 * (f19 - f20)) + f20;
+            float f19 = motionPaths2.x;
+            float f20 = motionPaths.x;
+            this.x = (f18 * (f19 - f20)) + f20;
             if (!Float.isNaN(motionKeyPosition.mPercentY)) {
                 f2 = motionKeyPosition.mPercentY;
             }
-            float f21 = motionPaths2.f36y;
-            float f22 = motionPaths.f36y;
-            this.f36y = (f2 * (f21 - f22)) + f22;
+            float f21 = motionPaths2.y;
+            float f22 = motionPaths.y;
+            this.y = (f2 * (f21 - f22)) + f22;
         }
         this.mAnimateRelativeTo = motionPaths.mAnimateRelativeTo;
         this.mKeyFrameEasing = Easing.getInterpolator(motionKeyPosition.mTransitionEasing);
@@ -184,14 +174,14 @@ public class MotionPaths implements Comparable<MotionPaths> {
     }
 
     public void setupRelative(Motion motion, MotionPaths motionPaths) {
-        double d = ((this.f35x + (this.width / 2.0f)) - motionPaths.f35x) - (motionPaths.width / 2.0f);
-        double d2 = ((this.f36y + (this.height / 2.0f)) - motionPaths.f36y) - (motionPaths.height / 2.0f);
+        double d = ((this.x + (this.width / 2.0f)) - motionPaths.x) - (motionPaths.width / 2.0f);
+        double d2 = ((this.y + (this.height / 2.0f)) - motionPaths.y) - (motionPaths.height / 2.0f);
         this.mRelativeToController = motion;
-        this.f35x = (float) Math.hypot(d2, d);
+        this.x = (float) Math.hypot(d2, d);
         if (Float.isNaN(this.mRelativeAngle)) {
-            this.f36y = (float) (Math.atan2(d2, d) + 1.5707963267948966d);
+            this.y = (float) (Math.atan2(d2, d) + 1.5707963267948966d);
         } else {
-            this.f36y = (float) Math.toRadians(this.mRelativeAngle);
+            this.y = (float) Math.toRadians(this.mRelativeAngle);
         }
     }
 
@@ -206,22 +196,22 @@ public class MotionPaths implements Comparable<MotionPaths> {
         float f6 = motionPaths2.height;
         float f7 = motionPaths.height;
         this.position = this.time;
-        float f8 = motionPaths.f35x;
-        float f9 = motionPaths.f36y;
-        float f10 = motionPaths2.f35x + (f4 / 2.0f);
-        float f11 = motionPaths2.f36y + (f6 / 2.0f);
+        float f8 = motionPaths.x;
+        float f9 = motionPaths.y;
+        float f10 = motionPaths2.x + (f4 / 2.0f);
+        float f11 = motionPaths2.y + (f6 / 2.0f);
         float f12 = (f4 - f5) * f2;
-        this.f35x = (int) ((f8 + ((f10 - ((f5 / 2.0f) + f8)) * f)) - (f12 / 2.0f));
+        this.x = (int) ((f8 + ((f10 - ((f5 / 2.0f) + f8)) * f)) - (f12 / 2.0f));
         float f13 = (f6 - f7) * f3;
-        this.f36y = (int) ((f9 + ((f11 - (f9 + (f7 / 2.0f))) * f)) - (f13 / 2.0f));
+        this.y = (int) ((f9 + ((f11 - (f9 + (f7 / 2.0f))) * f)) - (f13 / 2.0f));
         this.width = (int) (f5 + f12);
         this.height = (int) (f7 + f13);
         this.mMode = 2;
         if (!Float.isNaN(motionKeyPosition.mPercentX)) {
-            this.f35x = (int) (motionKeyPosition.mPercentX * ((int) (i - this.width)));
+            this.x = (int) (motionKeyPosition.mPercentX * ((int) (i - this.width)));
         }
         if (!Float.isNaN(motionKeyPosition.mPercentY)) {
-            this.f36y = (int) (motionKeyPosition.mPercentY * ((int) (i2 - this.height)));
+            this.y = (int) (motionKeyPosition.mPercentY * ((int) (i2 - this.height)));
         }
         this.mAnimateRelativeTo = this.mAnimateRelativeTo;
         this.mKeyFrameEasing = Easing.getInterpolator(motionKeyPosition.mTransitionEasing);
@@ -240,28 +230,28 @@ public class MotionPaths implements Comparable<MotionPaths> {
         if (!Float.isNaN(motionKeyPosition.mPercentX)) {
             f = motionKeyPosition.mPercentX;
         }
-        float f6 = motionPaths.f35x;
+        float f6 = motionPaths.x;
         float f7 = motionPaths.width;
-        float f8 = motionPaths.f36y;
+        float f8 = motionPaths.y;
         float f9 = motionPaths.height;
-        float f10 = (motionPaths2.f35x + (motionPaths2.width / 2.0f)) - ((f7 / 2.0f) + f6);
-        float f11 = (motionPaths2.f36y + (motionPaths2.height / 2.0f)) - ((f9 / 2.0f) + f8);
+        float f10 = (motionPaths2.x + (motionPaths2.width / 2.0f)) - ((f7 / 2.0f) + f6);
+        float f11 = (motionPaths2.y + (motionPaths2.height / 2.0f)) - ((f9 / 2.0f) + f8);
         float f12 = f10 * f;
         float f13 = f4 * f2;
         float f14 = f13 / 2.0f;
-        this.f35x = (int) ((f6 + f12) - f14);
+        this.x = (int) ((f6 + f12) - f14);
         float f15 = f * f11;
         float f16 = f5 * f3;
         float f17 = f16 / 2.0f;
-        this.f36y = (int) ((f8 + f15) - f17);
+        this.y = (int) ((f8 + f15) - f17);
         this.width = (int) (f7 + f13);
         this.height = (int) (f9 + f16);
-        float f18 = Float.isNaN(motionKeyPosition.mPercentY) ? BitmapDescriptorFactory.HUE_RED : motionKeyPosition.mPercentY;
+        float f18 = Float.isNaN(motionKeyPosition.mPercentY) ? 0.0f : motionKeyPosition.mPercentY;
         this.mMode = 1;
-        float f19 = (int) ((motionPaths.f35x + f12) - f14);
-        float f20 = (int) ((motionPaths.f36y + f15) - f17);
-        this.f35x = f19 + ((-f11) * f18);
-        this.f36y = f20 + (f10 * f18);
+        float f19 = (int) ((motionPaths.x + f12) - f14);
+        float f20 = (int) ((motionPaths.y + f15) - f17);
+        this.x = f19 + ((-f11) * f18);
+        this.y = f20 + (f10 * f18);
         this.mAnimateRelativeTo = this.mAnimateRelativeTo;
         this.mKeyFrameEasing = Easing.getInterpolator(motionKeyPosition.mTransitionEasing);
         this.mPathMotionArc = motionKeyPosition.mPathMotionArc;
@@ -275,8 +265,8 @@ public class MotionPaths implements Comparable<MotionPaths> {
     }
 
     void different(MotionPaths motionPaths, boolean[] zArr, String[] strArr, boolean z) {
-        boolean zDiff = diff(this.f35x, motionPaths.f35x);
-        boolean zDiff2 = diff(this.f36y, motionPaths.f36y);
+        boolean zDiff = diff(this.x, motionPaths.x);
+        boolean zDiff2 = diff(this.y, motionPaths.y);
         zArr[0] = zArr[0] | diff(this.position, motionPaths.position);
         boolean z2 = zDiff | zDiff2 | z;
         zArr[1] = zArr[1] | z2;
@@ -286,8 +276,8 @@ public class MotionPaths implements Comparable<MotionPaths> {
     }
 
     void getCenter(double d, int[] iArr, double[] dArr, float[] fArr, int i) {
-        float f = this.f35x;
-        float fCos = this.f36y;
+        float f = this.x;
+        float fCos = this.y;
         float f2 = this.width;
         float f3 = this.height;
         for (int i2 = 0; i2 < iArr.length; i2++) {
@@ -315,20 +305,20 @@ public class MotionPaths implements Comparable<MotionPaths> {
             fCos = (float) ((((double) f6) - (d2 * Math.cos(d3))) - ((double) (f3 / 2.0f)));
             f = fSin;
         }
-        fArr[i] = f + (f2 / 2.0f) + BitmapDescriptorFactory.HUE_RED;
-        fArr[i + 1] = fCos + (f3 / 2.0f) + BitmapDescriptorFactory.HUE_RED;
+        fArr[i] = f + (f2 / 2.0f) + 0.0f;
+        fArr[i + 1] = fCos + (f3 / 2.0f) + 0.0f;
     }
 
     void getCenter(double d, int[] iArr, double[] dArr, float[] fArr, double[] dArr2, float[] fArr2) {
         float f;
-        float f2 = this.f35x;
-        float f3 = this.f36y;
+        float f2 = this.x;
+        float f3 = this.y;
         float f4 = this.width;
         float f5 = this.height;
-        float f6 = BitmapDescriptorFactory.HUE_RED;
-        float f7 = BitmapDescriptorFactory.HUE_RED;
-        float f8 = BitmapDescriptorFactory.HUE_RED;
-        float f9 = BitmapDescriptorFactory.HUE_RED;
+        float f6 = 0.0f;
+        float f7 = 0.0f;
+        float f8 = 0.0f;
+        float f9 = 0.0f;
         for (int i = 0; i < iArr.length; i++) {
             float f10 = (float) dArr[i];
             float f11 = (float) dArr2[i];
@@ -373,8 +363,8 @@ public class MotionPaths implements Comparable<MotionPaths> {
         } else {
             f = 2.0f;
         }
-        fArr[0] = f2 + (f4 / f) + BitmapDescriptorFactory.HUE_RED;
-        fArr[1] = f3 + (f5 / f) + BitmapDescriptorFactory.HUE_RED;
+        fArr[0] = f2 + (f4 / f) + 0.0f;
+        fArr[1] = f3 + (f5 / f) + 0.0f;
         fArr2[0] = f12;
         fArr2[1] = fCos;
     }
@@ -382,8 +372,8 @@ public class MotionPaths implements Comparable<MotionPaths> {
     void setView(float f, MotionWidget motionWidget, int[] iArr, double[] dArr, double[] dArr2, double[] dArr3) {
         float f2;
         float f3;
-        float f4 = this.f35x;
-        float f5 = this.f36y;
+        float f4 = this.x;
+        float f5 = this.y;
         float f6 = this.width;
         float f7 = this.height;
         if (iArr.length != 0 && this.mTempValue.length <= iArr[iArr.length - 1]) {
@@ -400,10 +390,10 @@ public class MotionPaths implements Comparable<MotionPaths> {
         }
         float f8 = Float.NaN;
         int i4 = 0;
-        float f9 = BitmapDescriptorFactory.HUE_RED;
-        float f10 = BitmapDescriptorFactory.HUE_RED;
-        float f11 = BitmapDescriptorFactory.HUE_RED;
-        float f12 = BitmapDescriptorFactory.HUE_RED;
+        float f9 = 0.0f;
+        float f10 = 0.0f;
+        float f11 = 0.0f;
+        float f12 = 0.0f;
         while (true) {
             double[] dArr5 = this.mTempValue;
             if (i4 >= dArr5.length) {
@@ -478,7 +468,7 @@ public class MotionPaths implements Comparable<MotionPaths> {
         } else {
             f2 = f7;
             if (!Float.isNaN(f15)) {
-                motionWidget.setRotationZ((float) (((double) BitmapDescriptorFactory.HUE_RED) + ((double) f15) + Math.toDegrees(Math.atan2(f10 + (f12 / 2.0f), f9 + (f11 / 2.0f)))));
+                motionWidget.setRotationZ((float) (((double) 0.0f) + ((double) f15) + Math.toDegrees(Math.atan2(f10 + (f12 / 2.0f), f9 + (f11 / 2.0f)))));
             }
         }
         float f20 = f4 + 0.5f;
@@ -487,8 +477,8 @@ public class MotionPaths implements Comparable<MotionPaths> {
     }
 
     void getRect(int[] iArr, double[] dArr, float[] fArr, int i) {
-        float f = this.f35x;
-        float fCos = this.f36y;
+        float f = this.x;
+        float fCos = this.y;
         float f2 = this.width;
         float f3 = this.height;
         for (int i2 = 0; i2 < iArr.length; i2++) {
@@ -518,26 +508,18 @@ public class MotionPaths implements Comparable<MotionPaths> {
         float f6 = f3 + fCos;
         Float.isNaN(Float.NaN);
         Float.isNaN(Float.NaN);
-        float f7 = f + BitmapDescriptorFactory.HUE_RED;
-        float f8 = fCos + BitmapDescriptorFactory.HUE_RED;
-        float f9 = f5 + BitmapDescriptorFactory.HUE_RED;
-        float f10 = fCos + BitmapDescriptorFactory.HUE_RED;
-        float f11 = f5 + BitmapDescriptorFactory.HUE_RED;
-        float f12 = f6 + BitmapDescriptorFactory.HUE_RED;
-        float f13 = f + BitmapDescriptorFactory.HUE_RED;
-        float f14 = f6 + BitmapDescriptorFactory.HUE_RED;
-        fArr[i] = f7;
-        fArr[i + 1] = f8;
-        fArr[i + 2] = f9;
-        fArr[i + 3] = f10;
-        fArr[i + 4] = f11;
-        fArr[i + 5] = f12;
-        fArr[i + 6] = f13;
-        fArr[i + 7] = f14;
+        fArr[i] = f + 0.0f;
+        fArr[i + 1] = fCos + 0.0f;
+        fArr[i + 2] = f5 + 0.0f;
+        fArr[i + 3] = fCos + 0.0f;
+        fArr[i + 4] = f5 + 0.0f;
+        fArr[i + 5] = f6 + 0.0f;
+        fArr[i + 6] = f + 0.0f;
+        fArr[i + 7] = f6 + 0.0f;
     }
 
     void fillStandard(double[] dArr, int[] iArr) {
-        float[] fArr = {this.position, this.f35x, this.f36y, this.width, this.height, this.mPathRotate};
+        float[] fArr = {this.position, this.x, this.y, this.width, this.height, this.mPathRotate};
         int i = 0;
         for (int i2 : iArr) {
             if (i2 < 6) {
@@ -581,8 +563,8 @@ public class MotionPaths implements Comparable<MotionPaths> {
     }
 
     void setBounds(float f, float f2, float f3, float f4) {
-        this.f35x = f;
-        this.f36y = f2;
+        this.x = f;
+        this.y = f2;
         this.width = f3;
         this.height = f4;
     }
@@ -601,7 +583,7 @@ public class MotionPaths implements Comparable<MotionPaths> {
         this.mDrawPath = motion.mDrawPath;
         this.mAnimateCircleAngleTo = motion.mAnimateCircleAngleTo;
         this.mProgress = motionWidget.propertySet.mProgress;
-        this.mRelativeAngle = BitmapDescriptorFactory.HUE_RED;
+        this.mRelativeAngle = 0.0f;
         for (String str : motionWidget.getCustomAttributeNames()) {
             CustomVariable customAttribute = motionWidget.getCustomAttribute(str);
             if (customAttribute != null && customAttribute.isContinuous()) {

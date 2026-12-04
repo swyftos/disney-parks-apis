@@ -4,7 +4,7 @@ import java.io.FileNotFoundException;
 import java.net.MalformedURLException;
 import java.net.URL;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class LocationUtil {
     public static final String CLASSPATH_SCHEME = "classpath:";
     public static final String SCHEME_PATTERN = "^\\p{Alpha}[\\p{Alnum}+.-]*:.*$";
@@ -16,7 +16,7 @@ public class LocationUtil {
         }
         if (!str.matches(SCHEME_PATTERN)) {
             url = Loader.getResourceBySelfClassLoader(str);
-        } else if (str.startsWith("classpath:")) {
+        } else if (str.startsWith(CLASSPATH_SCHEME)) {
             String strSubstring = str.substring(10);
             if (strSubstring.startsWith("/")) {
                 strSubstring = strSubstring.substring(1);

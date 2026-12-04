@@ -4,7 +4,7 @@ import io.reactivex.Observer;
 import io.reactivex.annotations.Nullable;
 import io.reactivex.plugins.RxJavaPlugins;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class DeferredScalarDisposable<T> extends BasicIntQueueDisposable<T> {
     private static final long serialVersionUID = -5502432239815349361L;
     protected final Observer<? super T> downstream;

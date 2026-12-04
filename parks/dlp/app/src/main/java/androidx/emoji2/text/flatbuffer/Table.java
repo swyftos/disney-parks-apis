@@ -5,11 +5,9 @@ import java.nio.ByteOrder;
 import java.util.Arrays;
 import java.util.Comparator;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class Table {
-
-    /* JADX INFO: renamed from: bb */
-    protected ByteBuffer f97bb;
+    protected ByteBuffer bb;
     protected int bb_pos;
     Utf8 utf8 = Utf8.getDefault();
     private int vtable_size;
@@ -20,12 +18,12 @@ public class Table {
     }
 
     public ByteBuffer getByteBuffer() {
-        return this.f97bb;
+        return this.bb;
     }
 
     protected int __offset(int i) {
         if (i < this.vtable_size) {
-            return this.f97bb.getShort(this.vtable_start + i);
+            return this.bb.getShort(this.vtable_start + i);
         }
         return 0;
     }
@@ -36,7 +34,7 @@ public class Table {
     }
 
     protected int __indirect(int i) {
-        return i + this.f97bb.getInt(i);
+        return i + this.bb.getInt(i);
     }
 
     protected static int __indirect(int i, ByteBuffer byteBuffer) {
@@ -44,7 +42,7 @@ public class Table {
     }
 
     protected String __string(int i) {
-        return __string(i, this.f97bb, this.utf8);
+        return __string(i, this.bb, this.utf8);
     }
 
     protected static String __string(int i, ByteBuffer byteBuffer, Utf8 utf8) {
@@ -54,12 +52,12 @@ public class Table {
 
     protected int __vector_len(int i) {
         int i2 = i + this.bb_pos;
-        return this.f97bb.getInt(i2 + this.f97bb.getInt(i2));
+        return this.bb.getInt(i2 + this.bb.getInt(i2));
     }
 
     protected int __vector(int i) {
         int i2 = i + this.bb_pos;
-        return i2 + this.f97bb.getInt(i2) + 4;
+        return i2 + this.bb.getInt(i2) + 4;
     }
 
     protected ByteBuffer __vector_as_bytebuffer(int i, int i2) {
@@ -67,7 +65,7 @@ public class Table {
         if (i__offset == 0) {
             return null;
         }
-        ByteBuffer byteBufferOrder = this.f97bb.duplicate().order(ByteOrder.LITTLE_ENDIAN);
+        ByteBuffer byteBufferOrder = this.bb.duplicate().order(ByteOrder.LITTLE_ENDIAN);
         int i__vector = __vector(i__offset);
         byteBufferOrder.position(i__vector);
         byteBufferOrder.limit(i__vector + (__vector_len(i__offset) * i2));
@@ -87,7 +85,7 @@ public class Table {
     }
 
     protected Table __union(Table table, int i) {
-        return __union(table, i, this.f97bb);
+        return __union(table, i, this.bb);
     }
 
     protected static Table __union(Table table, int i, ByteBuffer byteBuffer) {
@@ -157,12 +155,12 @@ public class Table {
     }
 
     protected void __reset(int i, ByteBuffer byteBuffer) {
-        this.f97bb = byteBuffer;
+        this.bb = byteBuffer;
         if (byteBuffer != null) {
             this.bb_pos = i;
             int i2 = i - byteBuffer.getInt(i);
             this.vtable_start = i2;
-            this.vtable_size = this.f97bb.getShort(i2);
+            this.vtable_size = this.bb.getShort(i2);
             return;
         }
         this.bb_pos = 0;

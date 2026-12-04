@@ -1,6 +1,5 @@
 package kotlin.reflect.jvm.internal.impl.serialization.deserialization;
 
-import ch.qos.logback.core.CoreConstants;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.reflect.jvm.internal.impl.descriptors.SourceElement;
 import kotlin.reflect.jvm.internal.impl.metadata.ProtoBuf;
@@ -9,7 +8,7 @@ import kotlin.reflect.jvm.internal.impl.metadata.deserialization.NameResolver;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class ClassData {
     private final ProtoBuf.Class classProto;
     private final BinaryVersion metadataVersion;
@@ -53,17 +52,17 @@ public final class ClassData {
 
     @NotNull
     public String toString() {
-        return "ClassData(nameResolver=" + this.nameResolver + ", classProto=" + this.classProto + ", metadataVersion=" + this.metadataVersion + ", sourceElement=" + this.sourceElement + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+        return "ClassData(nameResolver=" + this.nameResolver + ", classProto=" + this.classProto + ", metadataVersion=" + this.metadataVersion + ", sourceElement=" + this.sourceElement + ')';
     }
 
-    public ClassData(@NotNull NameResolver nameResolver, @NotNull ProtoBuf.Class classProto, @NotNull BinaryVersion metadataVersion, @NotNull SourceElement sourceElement) {
+    public ClassData(@NotNull NameResolver nameResolver, @NotNull ProtoBuf.Class r3, @NotNull BinaryVersion binaryVersion, @NotNull SourceElement sourceElement) {
         Intrinsics.checkNotNullParameter(nameResolver, "nameResolver");
-        Intrinsics.checkNotNullParameter(classProto, "classProto");
-        Intrinsics.checkNotNullParameter(metadataVersion, "metadataVersion");
+        Intrinsics.checkNotNullParameter(r3, "classProto");
+        Intrinsics.checkNotNullParameter(binaryVersion, "metadataVersion");
         Intrinsics.checkNotNullParameter(sourceElement, "sourceElement");
         this.nameResolver = nameResolver;
-        this.classProto = classProto;
-        this.metadataVersion = metadataVersion;
+        this.classProto = r3;
+        this.metadataVersion = binaryVersion;
         this.sourceElement = sourceElement;
     }
 }

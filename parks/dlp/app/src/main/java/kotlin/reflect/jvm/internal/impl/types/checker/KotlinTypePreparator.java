@@ -6,6 +6,7 @@ import java.util.Iterator;
 import kotlin.NoWhenBranchMatchedException;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.functions.Function1;
+import kotlin.jvm.internal.CallableReference;
 import kotlin.jvm.internal.FunctionReference;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Reflection;
@@ -30,7 +31,7 @@ import kotlin.reflect.jvm.internal.impl.types.model.KotlinTypeMarker;
 import kotlin.reflect.jvm.internal.impl.types.typeUtil.TypeUtilsKt;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nKotlinTypePreparator.kt\nKotlin\n*S Kotlin\n*F\n+ 1 KotlinTypePreparator.kt\norg/jetbrains/kotlin/types/checker/KotlinTypePreparator\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 3 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n+ 4 IntersectionTypeConstructor.kt\norg/jetbrains/kotlin/types/IntersectionTypeConstructorKt\n+ 5 IntersectionTypeConstructor.kt\norg/jetbrains/kotlin/types/IntersectionTypeConstructorKt$transformComponents$1\n*L\n1#1,76:1\n1#2:77\n1557#3:78\n1628#3,3:79\n1557#3:82\n1628#3,3:83\n1557#3:92\n1628#3,2:93\n1630#3:102\n98#4,6:86\n104#4:95\n105#4,5:97\n112#4,7:103\n99#5:96\n*S KotlinDebug\n*F\n+ 1 KotlinTypePreparator.kt\norg/jetbrains/kotlin/types/checker/KotlinTypePreparator\n*L\n27#1:78\n27#1:79,3\n37#1:82\n37#1:83,3\n48#1:92\n48#1:93,2\n48#1:102\n48#1:86,6\n48#1:95\n48#1:97,5\n48#1:103,7\n48#1:96\n*E\n"})
 public abstract class KotlinTypePreparator extends AbstractTypePreparator {
     private final SimpleType transformToNewType(SimpleType simpleType) {
@@ -51,9 +52,9 @@ public abstract class KotlinTypePreparator extends AbstractTypePreparator {
             UnwrappedType unwrappedType = unwrappedTypeUnwrap;
             if (capturedTypeConstructorImpl.getNewTypeConstructor() == null) {
                 TypeProjection projection2 = capturedTypeConstructorImpl.getProjection();
-                Collection<KotlinType> collectionMo5740getSupertypes = capturedTypeConstructorImpl.mo5740getSupertypes();
-                ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(collectionMo5740getSupertypes, 10));
-                Iterator<T> it = collectionMo5740getSupertypes.iterator();
+                Collection<KotlinType> collectionMo33getSupertypes = capturedTypeConstructorImpl.mo33getSupertypes();
+                ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(collectionMo33getSupertypes, 10));
+                Iterator<T> it = collectionMo33getSupertypes.iterator();
                 while (it.hasNext()) {
                     arrayList.add(((KotlinType) it.next()).unwrap());
                 }
@@ -66,9 +67,9 @@ public abstract class KotlinTypePreparator extends AbstractTypePreparator {
         }
         boolean z = false;
         if (constructor instanceof IntegerValueTypeConstructor) {
-            Collection<KotlinType> collectionMo5740getSupertypes2 = ((IntegerValueTypeConstructor) constructor).mo5740getSupertypes();
-            ArrayList arrayList2 = new ArrayList(CollectionsKt.collectionSizeOrDefault(collectionMo5740getSupertypes2, 10));
-            Iterator<T> it2 = collectionMo5740getSupertypes2.iterator();
+            Collection<KotlinType> collectionMo33getSupertypes2 = ((IntegerValueTypeConstructor) constructor).mo33getSupertypes();
+            ArrayList arrayList2 = new ArrayList(CollectionsKt.collectionSizeOrDefault(collectionMo33getSupertypes2, 10));
+            Iterator<T> it2 = collectionMo33getSupertypes2.iterator();
             while (it2.hasNext()) {
                 KotlinType kotlinTypeMakeNullableAsSpecified = TypeUtils.makeNullableAsSpecified((KotlinType) it2.next(), simpleType.isMarkedNullable());
                 Intrinsics.checkNotNullExpressionValue(kotlinTypeMakeNullableAsSpecified, "makeNullableAsSpecified(...)");
@@ -80,9 +81,9 @@ public abstract class KotlinTypePreparator extends AbstractTypePreparator {
             return simpleType;
         }
         IntersectionTypeConstructor intersectionTypeConstructor = (IntersectionTypeConstructor) constructor;
-        Collection<KotlinType> collectionMo5740getSupertypes3 = intersectionTypeConstructor.mo5740getSupertypes();
-        ArrayList arrayList3 = new ArrayList(CollectionsKt.collectionSizeOrDefault(collectionMo5740getSupertypes3, 10));
-        Iterator<T> it3 = collectionMo5740getSupertypes3.iterator();
+        Collection<KotlinType> collectionMo33getSupertypes3 = intersectionTypeConstructor.mo33getSupertypes();
+        ArrayList arrayList3 = new ArrayList(CollectionsKt.collectionSizeOrDefault(collectionMo33getSupertypes3, 10));
+        Iterator<T> it3 = collectionMo33getSupertypes3.iterator();
         while (it3.hasNext()) {
             arrayList3.add(TypeUtilsKt.makeNullable((KotlinType) it3.next()));
             z = true;
@@ -97,15 +98,16 @@ public abstract class KotlinTypePreparator extends AbstractTypePreparator {
         return intersectionTypeConstructor.createType();
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
     @Override // kotlin.reflect.jvm.internal.impl.types.AbstractTypePreparator
     @NotNull
-    public UnwrappedType prepareType(@NotNull KotlinTypeMarker type) {
+    public UnwrappedType prepareType(@NotNull KotlinTypeMarker kotlinTypeMarker) throws NoWhenBranchMatchedException {
         UnwrappedType unwrappedTypeFlexibleType;
-        Intrinsics.checkNotNullParameter(type, "type");
-        if (!(type instanceof KotlinType)) {
+        Intrinsics.checkNotNullParameter(kotlinTypeMarker, "type");
+        if (!(kotlinTypeMarker instanceof KotlinType)) {
             throw new IllegalArgumentException("Failed requirement.");
         }
-        UnwrappedType unwrappedTypeUnwrap = ((KotlinType) type).unwrap();
+        UnwrappedType unwrappedTypeUnwrap = ((KotlinType) kotlinTypeMarker).unwrap();
         if (unwrappedTypeUnwrap instanceof SimpleType) {
             unwrappedTypeFlexibleType = transformToNewType((SimpleType) unwrappedTypeUnwrap);
         } else {
@@ -117,34 +119,30 @@ public abstract class KotlinTypePreparator extends AbstractTypePreparator {
             SimpleType simpleTypeTransformToNewType2 = transformToNewType(flexibleType.getUpperBound());
             unwrappedTypeFlexibleType = (simpleTypeTransformToNewType == flexibleType.getLowerBound() && simpleTypeTransformToNewType2 == flexibleType.getUpperBound()) ? unwrappedTypeUnwrap : KotlinTypeFactory.flexibleType(simpleTypeTransformToNewType, simpleTypeTransformToNewType2);
         }
-        return TypeWithEnhancementKt.inheritEnhancement(unwrappedTypeFlexibleType, unwrappedTypeUnwrap, new C71841(this));
+        return TypeWithEnhancementKt.inheritEnhancement(unwrappedTypeFlexibleType, unwrappedTypeUnwrap, new AnonymousClass1(this));
     }
 
-    /* JADX INFO: renamed from: kotlin.reflect.jvm.internal.impl.types.checker.KotlinTypePreparator$prepareType$1 */
-    /* synthetic */ class C71841 extends FunctionReference implements Function1 {
-        C71841(Object obj) {
+    /* JADX INFO: renamed from: kotlin.reflect.jvm.internal.impl.types.checker.KotlinTypePreparator$prepareType$1, reason: invalid class name */
+    /* synthetic */ class AnonymousClass1 extends FunctionReference implements Function1 {
+        AnonymousClass1(Object obj) {
             super(1, obj);
         }
 
-        @Override // kotlin.jvm.internal.CallableReference
         public final KDeclarationContainer getOwner() {
             return Reflection.getOrCreateKotlinClass(KotlinTypePreparator.class);
         }
 
-        @Override // kotlin.jvm.internal.CallableReference, kotlin.reflect.KCallable
         public final String getName() {
             return "prepareType";
         }
 
-        @Override // kotlin.jvm.internal.CallableReference
         public final String getSignature() {
             return "prepareType(Lorg/jetbrains/kotlin/types/model/KotlinTypeMarker;)Lorg/jetbrains/kotlin/types/UnwrappedType;";
         }
 
-        @Override // kotlin.jvm.functions.Function1
-        public final UnwrappedType invoke(KotlinTypeMarker p0) {
-            Intrinsics.checkNotNullParameter(p0, "p0");
-            return ((KotlinTypePreparator) this.receiver).prepareType(p0);
+        public final UnwrappedType invoke(KotlinTypeMarker kotlinTypeMarker) {
+            Intrinsics.checkNotNullParameter(kotlinTypeMarker, "p0");
+            return ((KotlinTypePreparator) ((CallableReference) this).receiver).prepareType(kotlinTypeMarker);
         }
     }
 

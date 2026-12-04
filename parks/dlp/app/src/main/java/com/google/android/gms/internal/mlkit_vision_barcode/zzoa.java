@@ -2,14 +2,13 @@ package com.google.android.gms.internal.mlkit_vision_barcode;
 
 import com.google.firebase.encoders.FieldDescriptor;
 import com.google.firebase.encoders.ObjectEncoder;
-import com.microsoft.appcenter.crashes.utils.ErrorLogHelper;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzoa implements ObjectEncoder {
     static final zzoa zza = new zzoa();
 
     static {
-        FieldDescriptor.Builder builder = FieldDescriptor.builder(ErrorLogHelper.DEVICE_INFO_FILE);
+        FieldDescriptor.Builder builder = FieldDescriptor.builder("deviceInfo");
         zzfa zzfaVar = new zzfa();
         zzfaVar.zza(1);
         builder.withProperty(zzfaVar.zzb()).build();
@@ -62,7 +61,6 @@ final class zzoa implements ObjectEncoder {
     private zzoa() {
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoder
     public final /* bridge */ /* synthetic */ void encode(Object obj, Object obj2) {
         throw null;
     }

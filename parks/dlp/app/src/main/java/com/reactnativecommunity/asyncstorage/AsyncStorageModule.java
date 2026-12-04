@@ -12,14 +12,13 @@ import com.facebook.react.bridge.ReactMethod;
 import com.facebook.react.bridge.ReadableArray;
 import com.facebook.react.bridge.WritableArray;
 import com.facebook.react.bridge.WritableMap;
-import com.facebook.react.common.ReactConstants;
 import com.facebook.react.common.annotations.VisibleForTesting;
 import com.facebook.react.module.annotations.ReactModule;
 import com.facebook.react.modules.common.ModuleDataCleaner;
 import java.util.HashSet;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @ReactModule(name = "RNCAsyncStorage")
 public final class AsyncStorageModule extends NativeAsyncStorageModuleSpec implements ModuleDataCleaner.Cleanable {
     private static final int MAX_SQL_KEYS = 999;
@@ -41,24 +40,21 @@ public final class AsyncStorageModule extends NativeAsyncStorageModuleSpec imple
         this.mReactDatabaseSupplier = ReactDatabaseSupplier.getInstance(reactApplicationContext);
     }
 
-    @Override // com.reactnativecommunity.asyncstorage.NativeAsyncStorageModuleSpec, com.facebook.react.bridge.NativeModule
+    @Override // com.reactnativecommunity.asyncstorage.NativeAsyncStorageModuleSpec
     public String getName() {
         return "RNCAsyncStorage";
     }
 
-    @Override // com.facebook.react.bridge.BaseJavaModule, com.facebook.react.bridge.NativeModule, com.facebook.react.turbomodule.core.interfaces.TurboModule
     public void initialize() {
-        super.initialize();
+        super/*com.facebook.react.bridge.BaseJavaModule*/.initialize();
         this.mShuttingDown = false;
     }
 
-    @Override // com.facebook.react.bridge.BaseJavaModule, com.facebook.react.bridge.NativeModule, com.facebook.react.turbomodule.core.interfaces.TurboModule
     public void invalidate() {
         this.mShuttingDown = true;
         this.mReactDatabaseSupplier.closeDatabase();
     }
 
-    @Override // com.facebook.react.modules.common.ModuleDataCleaner.Cleanable
     public void clearSensitiveData() {
         this.mReactDatabaseSupplier.clearAndCloseDatabase();
     }
@@ -67,21 +63,20 @@ public final class AsyncStorageModule extends NativeAsyncStorageModuleSpec imple
     @ReactMethod
     public void multiGet(final ReadableArray readableArray, final Callback callback) {
         if (readableArray == null) {
-            callback.invoke(AsyncStorageErrorUtil.getInvalidKeyError(null), null);
+            callback.invoke(new Object[]{AsyncStorageErrorUtil.getInvalidKeyError(null), null});
         } else {
             new GuardedAsyncTask(getReactApplicationContext()) { // from class: com.reactnativecommunity.asyncstorage.AsyncStorageModule.1
                 /* JADX INFO: Access modifiers changed from: protected */
-                @Override // com.facebook.react.bridge.GuardedAsyncTask
                 public void doInBackgroundGuarded(Void... voidArr) {
                     if (!AsyncStorageModule.this.ensureDatabase()) {
-                        callback.invoke(AsyncStorageErrorUtil.getDBError(null), null);
+                        callback.invoke(new Object[]{AsyncStorageErrorUtil.getDBError(null), null});
                         return;
                     }
                     String[] strArr = {"key", "value"};
                     HashSet<String> hashSet = new HashSet();
                     WritableArray writableArrayCreateArray = Arguments.createArray();
-                    for (int i = 0; i < readableArray.size(); i += 999) {
-                        int iMin = Math.min(readableArray.size() - i, 999);
+                    for (int i = 0; i < readableArray.size(); i += AsyncStorageModule.MAX_SQL_KEYS) {
+                        int iMin = Math.min(readableArray.size() - i, AsyncStorageModule.MAX_SQL_KEYS);
                         Cursor cursorQuery = AsyncStorageModule.this.mReactDatabaseSupplier.get().query("catalystLocalStorage", strArr, AsyncLocalStorageUtil.buildKeySelection(iMin), AsyncLocalStorageUtil.buildKeySelectionArgs(readableArray, i, iMin), null, null, null);
                         hashSet.clear();
                         try {
@@ -109,8 +104,8 @@ public final class AsyncStorageModule extends NativeAsyncStorageModuleSpec imple
                                 }
                                 hashSet.clear();
                             } catch (Exception e) {
-                                FLog.m1332w(ReactConstants.TAG, e.getMessage(), e);
-                                callback.invoke(AsyncStorageErrorUtil.getError(null, e.getMessage()), null);
+                                FLog.w("ReactNative", e.getMessage(), e);
+                                callback.invoke(new Object[]{AsyncStorageErrorUtil.getError(null, e.getMessage()), null});
                                 cursorQuery.close();
                                 return;
                             }
@@ -119,7 +114,7 @@ public final class AsyncStorageModule extends NativeAsyncStorageModuleSpec imple
                             throw th;
                         }
                     }
-                    callback.invoke(null, writableArrayCreateArray);
+                    callback.invoke(new Object[]{null, writableArrayCreateArray});
                 }
             }.executeOnExecutor(this.executor, new Void[0]);
         }
@@ -135,11 +130,10 @@ public final class AsyncStorageModule extends NativeAsyncStorageModuleSpec imple
                 /* JADX INFO: Access modifiers changed from: protected */
                 /* JADX WARN: Code duplicated, block: B:58:0x015b  */
                 /* JADX WARN: Code duplicated, block: B:59:0x0165  */
-                @Override // com.facebook.react.bridge.GuardedAsyncTask
                 public void doInBackgroundGuarded(Void... voidArr) {
                     WritableMap error = null;
                     if (!AsyncStorageModule.this.ensureDatabase()) {
-                        callback.invoke(AsyncStorageErrorUtil.getDBError(null));
+                        callback.invoke(new Object[]{AsyncStorageErrorUtil.getDBError(null)});
                         return;
                     }
                     SQLiteStatement sQLiteStatementCompileStatement = AsyncStorageModule.this.mReactDatabaseSupplier.get().compileStatement("INSERT OR REPLACE INTO catalystLocalStorage VALUES (?, ?);");
@@ -153,7 +147,7 @@ public final class AsyncStorageModule extends NativeAsyncStorageModuleSpec imple
                                         AsyncStorageModule.this.mReactDatabaseSupplier.get().endTransaction();
                                         return;
                                     } catch (Exception e) {
-                                        FLog.m1332w(ReactConstants.TAG, e.getMessage(), e);
+                                        FLog.w("ReactNative", e.getMessage(), e);
                                         if (invalidValueError == null) {
                                             AsyncStorageErrorUtil.getError(null, e.getMessage());
                                             return;
@@ -167,7 +161,7 @@ public final class AsyncStorageModule extends NativeAsyncStorageModuleSpec imple
                                         AsyncStorageModule.this.mReactDatabaseSupplier.get().endTransaction();
                                         return;
                                     } catch (Exception e2) {
-                                        FLog.m1332w(ReactConstants.TAG, e2.getMessage(), e2);
+                                        FLog.w("ReactNative", e2.getMessage(), e2);
                                         if (invalidKeyError == null) {
                                             AsyncStorageErrorUtil.getError(null, e2.getMessage());
                                             return;
@@ -181,7 +175,7 @@ public final class AsyncStorageModule extends NativeAsyncStorageModuleSpec imple
                                         AsyncStorageModule.this.mReactDatabaseSupplier.get().endTransaction();
                                         return;
                                     } catch (Exception e3) {
-                                        FLog.m1332w(ReactConstants.TAG, e3.getMessage(), e3);
+                                        FLog.w("ReactNative", e3.getMessage(), e3);
                                         if (invalidValueError2 == null) {
                                             AsyncStorageErrorUtil.getError(null, e3.getMessage());
                                             return;
@@ -198,40 +192,40 @@ public final class AsyncStorageModule extends NativeAsyncStorageModuleSpec imple
                             try {
                                 AsyncStorageModule.this.mReactDatabaseSupplier.get().endTransaction();
                             } catch (Exception e4) {
-                                FLog.m1332w(ReactConstants.TAG, e4.getMessage(), e4);
+                                FLog.w("ReactNative", e4.getMessage(), e4);
                                 error = AsyncStorageErrorUtil.getError(null, e4.getMessage());
                             }
-                        } catch (Exception e5) {
-                            FLog.m1332w(ReactConstants.TAG, e5.getMessage(), e5);
-                            WritableMap error2 = AsyncStorageErrorUtil.getError(null, e5.getMessage());
+                        } catch (Throwable th) {
                             try {
                                 AsyncStorageModule.this.mReactDatabaseSupplier.get().endTransaction();
-                            } catch (Exception e6) {
-                                FLog.m1332w(ReactConstants.TAG, e6.getMessage(), e6);
-                                if (error2 == null) {
-                                    error = AsyncStorageErrorUtil.getError(null, e6.getMessage());
-                                }
-                                if (error != null) {
-                                    callback.invoke(error);
-                                } else {
-                                    callback.invoke(new Object[0]);
-                                }
+                            } catch (Exception e5) {
+                                FLog.w("ReactNative", e5.getMessage(), e5);
+                                AsyncStorageErrorUtil.getError(null, e5.getMessage());
                             }
-                            error = error2;
+                            throw th;
                         }
-                        if (error != null) {
-                            callback.invoke(error);
-                        } else {
-                            callback.invoke(new Object[0]);
-                        }
-                    } catch (Throwable th) {
+                    } catch (Exception e6) {
+                        FLog.w("ReactNative", e6.getMessage(), e6);
+                        WritableMap error2 = AsyncStorageErrorUtil.getError(null, e6.getMessage());
                         try {
                             AsyncStorageModule.this.mReactDatabaseSupplier.get().endTransaction();
                         } catch (Exception e7) {
-                            FLog.m1332w(ReactConstants.TAG, e7.getMessage(), e7);
-                            AsyncStorageErrorUtil.getError(null, e7.getMessage());
+                            FLog.w("ReactNative", e7.getMessage(), e7);
+                            if (error2 == null) {
+                                error = AsyncStorageErrorUtil.getError(null, e7.getMessage());
+                            }
+                            if (error != null) {
+                                callback.invoke(new Object[]{error});
+                            } else {
+                                callback.invoke(new Object[0]);
+                            }
                         }
-                        throw th;
+                        error = error2;
+                    }
+                    if (error != null) {
+                        callback.invoke(new Object[]{error});
+                    } else {
+                        callback.invoke(new Object[0]);
                     }
                 }
             }.executeOnExecutor(this.executor, new Void[0]);
@@ -248,58 +242,57 @@ public final class AsyncStorageModule extends NativeAsyncStorageModuleSpec imple
                 /* JADX INFO: Access modifiers changed from: protected */
                 /* JADX WARN: Code duplicated, block: B:28:0x00bd  */
                 /* JADX WARN: Code duplicated, block: B:29:0x00c7  */
-                @Override // com.facebook.react.bridge.GuardedAsyncTask
                 public void doInBackgroundGuarded(Void... voidArr) {
                     WritableMap error = null;
                     if (!AsyncStorageModule.this.ensureDatabase()) {
-                        callback.invoke(AsyncStorageErrorUtil.getDBError(null));
+                        callback.invoke(new Object[]{AsyncStorageErrorUtil.getDBError(null)});
                         return;
                     }
                     try {
                         try {
                             AsyncStorageModule.this.mReactDatabaseSupplier.get().beginTransaction();
-                            for (int i = 0; i < readableArray.size(); i += 999) {
-                                int iMin = Math.min(readableArray.size() - i, 999);
+                            for (int i = 0; i < readableArray.size(); i += AsyncStorageModule.MAX_SQL_KEYS) {
+                                int iMin = Math.min(readableArray.size() - i, AsyncStorageModule.MAX_SQL_KEYS);
                                 AsyncStorageModule.this.mReactDatabaseSupplier.get().delete("catalystLocalStorage", AsyncLocalStorageUtil.buildKeySelection(iMin), AsyncLocalStorageUtil.buildKeySelectionArgs(readableArray, i, iMin));
                             }
                             AsyncStorageModule.this.mReactDatabaseSupplier.get().setTransactionSuccessful();
                             try {
                                 AsyncStorageModule.this.mReactDatabaseSupplier.get().endTransaction();
                             } catch (Exception e) {
-                                FLog.m1332w(ReactConstants.TAG, e.getMessage(), e);
+                                FLog.w("ReactNative", e.getMessage(), e);
                                 error = AsyncStorageErrorUtil.getError(null, e.getMessage());
                             }
-                        } catch (Throwable th) {
+                        } catch (Exception e2) {
+                            FLog.w("ReactNative", e2.getMessage(), e2);
+                            WritableMap error2 = AsyncStorageErrorUtil.getError(null, e2.getMessage());
                             try {
                                 AsyncStorageModule.this.mReactDatabaseSupplier.get().endTransaction();
-                            } catch (Exception e2) {
-                                FLog.m1332w(ReactConstants.TAG, e2.getMessage(), e2);
-                                AsyncStorageErrorUtil.getError(null, e2.getMessage());
+                            } catch (Exception e3) {
+                                FLog.w("ReactNative", e3.getMessage(), e3);
+                                if (error2 == null) {
+                                    error = AsyncStorageErrorUtil.getError(null, e3.getMessage());
+                                }
+                                if (error != null) {
+                                    callback.invoke(new Object[]{error});
+                                } else {
+                                    callback.invoke(new Object[0]);
+                                }
                             }
-                            throw th;
+                            error = error2;
                         }
-                    } catch (Exception e3) {
-                        FLog.m1332w(ReactConstants.TAG, e3.getMessage(), e3);
-                        WritableMap error2 = AsyncStorageErrorUtil.getError(null, e3.getMessage());
+                        if (error != null) {
+                            callback.invoke(new Object[]{error});
+                        } else {
+                            callback.invoke(new Object[0]);
+                        }
+                    } catch (Throwable th) {
                         try {
                             AsyncStorageModule.this.mReactDatabaseSupplier.get().endTransaction();
                         } catch (Exception e4) {
-                            FLog.m1332w(ReactConstants.TAG, e4.getMessage(), e4);
-                            if (error2 == null) {
-                                error = AsyncStorageErrorUtil.getError(null, e4.getMessage());
-                            }
-                            if (error != null) {
-                                callback.invoke(error);
-                            } else {
-                                callback.invoke(new Object[0]);
-                            }
+                            FLog.w("ReactNative", e4.getMessage(), e4);
+                            AsyncStorageErrorUtil.getError(null, e4.getMessage());
                         }
-                        error = error2;
-                    }
-                    if (error != null) {
-                        callback.invoke(error);
-                    } else {
-                        callback.invoke(new Object[0]);
+                        throw th;
                     }
                 }
             }.executeOnExecutor(this.executor, new Void[0]);
@@ -313,11 +306,10 @@ public final class AsyncStorageModule extends NativeAsyncStorageModuleSpec imple
             /* JADX INFO: Access modifiers changed from: protected */
             /* JADX WARN: Code duplicated, block: B:68:0x0173  */
             /* JADX WARN: Code duplicated, block: B:69:0x017d  */
-            @Override // com.facebook.react.bridge.GuardedAsyncTask
             public void doInBackgroundGuarded(Void... voidArr) {
                 WritableMap error = null;
                 if (!AsyncStorageModule.this.ensureDatabase()) {
-                    callback.invoke(AsyncStorageErrorUtil.getDBError(null));
+                    callback.invoke(new Object[]{AsyncStorageErrorUtil.getDBError(null)});
                     return;
                 }
                 try {
@@ -330,7 +322,7 @@ public final class AsyncStorageModule extends NativeAsyncStorageModuleSpec imple
                                     AsyncStorageModule.this.mReactDatabaseSupplier.get().endTransaction();
                                     return;
                                 } catch (Exception e) {
-                                    FLog.m1332w(ReactConstants.TAG, e.getMessage(), e);
+                                    FLog.w("ReactNative", e.getMessage(), e);
                                     if (invalidValueError == null) {
                                         AsyncStorageErrorUtil.getError(null, e.getMessage());
                                         return;
@@ -344,7 +336,7 @@ public final class AsyncStorageModule extends NativeAsyncStorageModuleSpec imple
                                     AsyncStorageModule.this.mReactDatabaseSupplier.get().endTransaction();
                                     return;
                                 } catch (Exception e2) {
-                                    FLog.m1332w(ReactConstants.TAG, e2.getMessage(), e2);
+                                    FLog.w("ReactNative", e2.getMessage(), e2);
                                     if (invalidKeyError == null) {
                                         AsyncStorageErrorUtil.getError(null, e2.getMessage());
                                         return;
@@ -358,7 +350,7 @@ public final class AsyncStorageModule extends NativeAsyncStorageModuleSpec imple
                                     AsyncStorageModule.this.mReactDatabaseSupplier.get().endTransaction();
                                     return;
                                 } catch (Exception e3) {
-                                    FLog.m1332w(ReactConstants.TAG, e3.getMessage(), e3);
+                                    FLog.w("ReactNative", e3.getMessage(), e3);
                                     if (invalidValueError2 == null) {
                                         AsyncStorageErrorUtil.getError(null, e3.getMessage());
                                         return;
@@ -372,7 +364,7 @@ public final class AsyncStorageModule extends NativeAsyncStorageModuleSpec imple
                                     AsyncStorageModule.this.mReactDatabaseSupplier.get().endTransaction();
                                     return;
                                 } catch (Exception e4) {
-                                    FLog.m1332w(ReactConstants.TAG, e4.getMessage(), e4);
+                                    FLog.w("ReactNative", e4.getMessage(), e4);
                                     if (dBError == null) {
                                         AsyncStorageErrorUtil.getError(null, e4.getMessage());
                                         return;
@@ -385,40 +377,40 @@ public final class AsyncStorageModule extends NativeAsyncStorageModuleSpec imple
                         try {
                             AsyncStorageModule.this.mReactDatabaseSupplier.get().endTransaction();
                         } catch (Exception e5) {
-                            FLog.m1332w(ReactConstants.TAG, e5.getMessage(), e5);
+                            FLog.w("ReactNative", e5.getMessage(), e5);
                             error = AsyncStorageErrorUtil.getError(null, e5.getMessage());
                         }
-                    } catch (Exception e6) {
-                        FLog.m1332w(ReactConstants.TAG, e6.getMessage(), e6);
-                        WritableMap error2 = AsyncStorageErrorUtil.getError(null, e6.getMessage());
+                    } catch (Throwable th) {
                         try {
                             AsyncStorageModule.this.mReactDatabaseSupplier.get().endTransaction();
-                        } catch (Exception e7) {
-                            FLog.m1332w(ReactConstants.TAG, e7.getMessage(), e7);
-                            if (error2 == null) {
-                                error = AsyncStorageErrorUtil.getError(null, e7.getMessage());
-                            }
-                            if (error != null) {
-                                callback.invoke(error);
-                            } else {
-                                callback.invoke(new Object[0]);
-                            }
+                        } catch (Exception e6) {
+                            FLog.w("ReactNative", e6.getMessage(), e6);
+                            AsyncStorageErrorUtil.getError(null, e6.getMessage());
                         }
-                        error = error2;
+                        throw th;
                     }
-                    if (error != null) {
-                        callback.invoke(error);
-                    } else {
-                        callback.invoke(new Object[0]);
-                    }
-                } catch (Throwable th) {
+                } catch (Exception e7) {
+                    FLog.w("ReactNative", e7.getMessage(), e7);
+                    WritableMap error2 = AsyncStorageErrorUtil.getError(null, e7.getMessage());
                     try {
                         AsyncStorageModule.this.mReactDatabaseSupplier.get().endTransaction();
                     } catch (Exception e8) {
-                        FLog.m1332w(ReactConstants.TAG, e8.getMessage(), e8);
-                        AsyncStorageErrorUtil.getError(null, e8.getMessage());
+                        FLog.w("ReactNative", e8.getMessage(), e8);
+                        if (error2 == null) {
+                            error = AsyncStorageErrorUtil.getError(null, e8.getMessage());
+                        }
+                        if (error != null) {
+                            callback.invoke(new Object[]{error});
+                        } else {
+                            callback.invoke(new Object[0]);
+                        }
                     }
-                    throw th;
+                    error = error2;
+                }
+                if (error != null) {
+                    callback.invoke(new Object[]{error});
+                } else {
+                    callback.invoke(new Object[0]);
                 }
             }
         }.executeOnExecutor(this.executor, new Void[0]);
@@ -429,18 +421,17 @@ public final class AsyncStorageModule extends NativeAsyncStorageModuleSpec imple
     public void clear(final Callback callback) {
         new GuardedAsyncTask(getReactApplicationContext()) { // from class: com.reactnativecommunity.asyncstorage.AsyncStorageModule.5
             /* JADX INFO: Access modifiers changed from: protected */
-            @Override // com.facebook.react.bridge.GuardedAsyncTask
             public void doInBackgroundGuarded(Void... voidArr) {
                 if (!AsyncStorageModule.this.mReactDatabaseSupplier.ensureDatabase()) {
-                    callback.invoke(AsyncStorageErrorUtil.getDBError(null));
+                    callback.invoke(new Object[]{AsyncStorageErrorUtil.getDBError(null)});
                     return;
                 }
                 try {
                     AsyncStorageModule.this.mReactDatabaseSupplier.clear();
                     callback.invoke(new Object[0]);
                 } catch (Exception e) {
-                    FLog.m1332w(ReactConstants.TAG, e.getMessage(), e);
-                    callback.invoke(AsyncStorageErrorUtil.getError(null, e.getMessage()));
+                    FLog.w("ReactNative", e.getMessage(), e);
+                    callback.invoke(new Object[]{AsyncStorageErrorUtil.getError(null, e.getMessage())});
                 }
             }
         }.executeOnExecutor(this.executor, new Void[0]);
@@ -451,10 +442,9 @@ public final class AsyncStorageModule extends NativeAsyncStorageModuleSpec imple
     public void getAllKeys(final Callback callback) {
         new GuardedAsyncTask(getReactApplicationContext()) { // from class: com.reactnativecommunity.asyncstorage.AsyncStorageModule.6
             /* JADX INFO: Access modifiers changed from: protected */
-            @Override // com.facebook.react.bridge.GuardedAsyncTask
             public void doInBackgroundGuarded(Void... voidArr) {
                 if (!AsyncStorageModule.this.ensureDatabase()) {
-                    callback.invoke(AsyncStorageErrorUtil.getDBError(null), null);
+                    callback.invoke(new Object[]{AsyncStorageErrorUtil.getDBError(null), null});
                     return;
                 }
                 WritableArray writableArrayCreateArray = Arguments.createArray();
@@ -467,10 +457,10 @@ public final class AsyncStorageModule extends NativeAsyncStorageModuleSpec imple
                             } while (cursorQuery.moveToNext());
                         }
                         cursorQuery.close();
-                        callback.invoke(null, writableArrayCreateArray);
+                        callback.invoke(new Object[]{null, writableArrayCreateArray});
                     } catch (Exception e) {
-                        FLog.m1332w(ReactConstants.TAG, e.getMessage(), e);
-                        callback.invoke(AsyncStorageErrorUtil.getError(null, e.getMessage()), null);
+                        FLog.w("ReactNative", e.getMessage(), e);
+                        callback.invoke(new Object[]{AsyncStorageErrorUtil.getError(null, e.getMessage()), null});
                         cursorQuery.close();
                     }
                 } catch (Throwable th) {

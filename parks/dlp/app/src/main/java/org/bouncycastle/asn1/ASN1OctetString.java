@@ -1,6 +1,5 @@
 package org.bouncycastle.asn1;
 
-import gherkin.GherkinLanguageConstants;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -8,7 +7,7 @@ import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.Strings;
 import org.bouncycastle.util.encoders.Hex;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class ASN1OctetString extends ASN1Primitive implements ASN1OctetStringParser {
     byte[] string;
 
@@ -104,6 +103,6 @@ public abstract class ASN1OctetString extends ASN1Primitive implements ASN1Octet
     }
 
     public String toString() {
-        return GherkinLanguageConstants.COMMENT_PREFIX + Strings.fromByteArray(Hex.encode(this.string));
+        return "#" + Strings.fromByteArray(Hex.encode(this.string));
     }
 }

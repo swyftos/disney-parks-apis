@@ -3,10 +3,9 @@ package com.horcrux.svg;
 import android.annotation.SuppressLint;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.view.View;
 import com.facebook.react.bridge.ReactContext;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @SuppressLint({"ViewConstructor"})
 class DefsView extends DefinitionView {
     @Override // com.horcrux.svg.DefinitionView, com.horcrux.svg.VirtualView
@@ -17,10 +16,11 @@ class DefsView extends DefinitionView {
         super(reactContext);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // com.horcrux.svg.VirtualView
     void saveDefinition() {
         for (int i = 0; i < getChildCount(); i++) {
-            View childAt = getChildAt(i);
+            Object childAt = getChildAt(i);
             if (childAt instanceof VirtualView) {
                 ((VirtualView) childAt).saveDefinition();
             }

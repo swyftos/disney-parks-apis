@@ -11,7 +11,7 @@ import androidx.annotation.RequiresApi;
 import com.google.android.material.R;
 import com.google.android.material.animation.AnimationUtils;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RequiresApi(21)
 public final class MaterialFade extends MaterialVisibility {
     private static final int DEFAULT_THEMED_INCOMING_DURATION_ATTR = R.attr.motionDurationMedium4;

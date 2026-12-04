@@ -19,8 +19,6 @@ import android.view.ViewTreeObserver;
 import androidx.core.graphics.drawable.DrawableCompat;
 import androidx.core.util.Preconditions;
 import androidx.core.view.ViewCompat;
-import com.facebook.react.uimanager.ViewProps;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.R;
 import com.google.android.material.animation.AnimationUtils;
 import com.google.android.material.animation.AnimatorSetCompat;
@@ -38,7 +36,7 @@ import com.google.android.material.shape.Shapeable;
 import java.util.ArrayList;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class FloatingActionButtonImpl {
     BorderDrawable borderDrawable;
     Drawable contentBackground;
@@ -213,9 +211,9 @@ abstract class FloatingActionButtonImpl {
         }
         RectF rectF = this.tmpRectF1;
         RectF rectF2 = this.tmpRectF2;
-        rectF.set(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
+        rectF.set(0.0f, 0.0f, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
         int i = this.maxImageSize;
-        rectF2.set(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, i, i);
+        rectF2.set(0.0f, 0.0f, i, i);
         matrix.setRectToRect(rectF, rectF2, Matrix.ScaleToFit.CENTER);
         int i2 = this.maxImageSize;
         matrix.postScale(f, f, i2 / 2.0f, i2 / 2.0f);
@@ -323,9 +321,9 @@ abstract class FloatingActionButtonImpl {
         if (shouldAnimateVisibilityChange()) {
             MotionSpec motionSpec = this.hideMotionSpec;
             if (motionSpec != null) {
-                animatorSetCreateDefaultAnimator = createAnimator(motionSpec, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED);
+                animatorSetCreateDefaultAnimator = createAnimator(motionSpec, 0.0f, 0.0f, 0.0f);
             } else {
-                animatorSetCreateDefaultAnimator = createDefaultAnimator(BitmapDescriptorFactory.HUE_RED, 0.4f, 0.4f, HIDE_ANIM_DURATION_ATTR, HIDE_ANIM_EASING_ATTR);
+                animatorSetCreateDefaultAnimator = createDefaultAnimator(0.0f, 0.4f, 0.4f, HIDE_ANIM_DURATION_ATTR, HIDE_ANIM_EASING_ATTR);
             }
             animatorSetCreateDefaultAnimator.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.floatingactionbutton.FloatingActionButtonImpl.1
                 private boolean cancelled;
@@ -387,15 +385,10 @@ abstract class FloatingActionButtonImpl {
         boolean z2 = this.showMotionSpec == null;
         if (shouldAnimateVisibilityChange()) {
             if (this.view.getVisibility() != 0) {
-                FloatingActionButton floatingActionButton = this.view;
-                float f = BitmapDescriptorFactory.HUE_RED;
-                floatingActionButton.setAlpha(BitmapDescriptorFactory.HUE_RED);
+                this.view.setAlpha(0.0f);
                 this.view.setScaleY(z2 ? 0.4f : 0.0f);
                 this.view.setScaleX(z2 ? 0.4f : 0.0f);
-                if (z2) {
-                    f = 0.4f;
-                }
-                setImageMatrixScale(f);
+                setImageMatrixScale(z2 ? 0.4f : 0.0f);
             }
             MotionSpec motionSpec = this.showMotionSpec;
             if (motionSpec != null) {
@@ -444,7 +437,7 @@ abstract class FloatingActionButtonImpl {
     private AnimatorSet createAnimator(MotionSpec motionSpec, float f, float f2, float f3) {
         ArrayList arrayList = new ArrayList();
         ObjectAnimator objectAnimatorOfFloat = ObjectAnimator.ofFloat(this.view, (Property<FloatingActionButton, Float>) View.ALPHA, f);
-        motionSpec.getTiming(ViewProps.OPACITY).apply(objectAnimatorOfFloat);
+        motionSpec.getTiming("opacity").apply(objectAnimatorOfFloat);
         arrayList.add(objectAnimatorOfFloat);
         ObjectAnimator objectAnimatorOfFloat2 = ObjectAnimator.ofFloat(this.view, (Property<FloatingActionButton, Float>) View.SCALE_X, f2);
         motionSpec.getTiming("scale").apply(objectAnimatorOfFloat2);
@@ -473,7 +466,7 @@ abstract class FloatingActionButtonImpl {
     private AnimatorSet createDefaultAnimator(final float f, final float f2, final float f3, int i, int i2) {
         AnimatorSet animatorSet = new AnimatorSet();
         ArrayList arrayList = new ArrayList();
-        ValueAnimator valueAnimatorOfFloat = ValueAnimator.ofFloat(BitmapDescriptorFactory.HUE_RED, 1.0f);
+        ValueAnimator valueAnimatorOfFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
         final float alpha = this.view.getAlpha();
         final float scaleX = this.view.getScaleX();
         final float scaleY = this.view.getScaleY();
@@ -483,7 +476,7 @@ abstract class FloatingActionButtonImpl {
             @Override // android.animation.ValueAnimator.AnimatorUpdateListener
             public void onAnimationUpdate(ValueAnimator valueAnimator) {
                 float fFloatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                FloatingActionButtonImpl.this.view.setAlpha(AnimationUtils.lerp(alpha, f, BitmapDescriptorFactory.HUE_RED, 0.2f, fFloatValue));
+                FloatingActionButtonImpl.this.view.setAlpha(AnimationUtils.lerp(alpha, f, 0.0f, 0.2f, fFloatValue));
                 FloatingActionButtonImpl.this.view.setScaleX(AnimationUtils.lerp(scaleX, f2, fFloatValue));
                 FloatingActionButtonImpl.this.view.setScaleY(AnimationUtils.lerp(scaleY, f2, fFloatValue));
                 FloatingActionButtonImpl.this.imageMatrixScale = AnimationUtils.lerp(f4, f3, fFloatValue);
@@ -546,7 +539,7 @@ abstract class FloatingActionButtonImpl {
 
     void getPadding(Rect rect) {
         int touchTargetPadding = getTouchTargetPadding();
-        float elevation = this.shadowPaddingEnabled ? getElevation() + this.pressedTranslationZ : BitmapDescriptorFactory.HUE_RED;
+        float elevation = this.shadowPaddingEnabled ? getElevation() + this.pressedTranslationZ : 0.0f;
         int iMax = Math.max(touchTargetPadding, (int) Math.ceil(elevation));
         int iMax2 = Math.max(touchTargetPadding, (int) Math.ceil(elevation * 1.5f));
         rect.set(iMax, iMax2, iMax, iMax2);
@@ -628,7 +621,7 @@ abstract class FloatingActionButtonImpl {
         valueAnimator.setDuration(100L);
         valueAnimator.addListener(shadowAnimatorImpl);
         valueAnimator.addUpdateListener(shadowAnimatorImpl);
-        valueAnimator.setFloatValues(BitmapDescriptorFactory.HUE_RED, 1.0f);
+        valueAnimator.setFloatValues(0.0f, 1.0f);
         return valueAnimator;
     }
 
@@ -646,7 +639,7 @@ abstract class FloatingActionButtonImpl {
         public void onAnimationUpdate(ValueAnimator valueAnimator) {
             if (!this.validValues) {
                 MaterialShapeDrawable materialShapeDrawable = FloatingActionButtonImpl.this.shapeDrawable;
-                this.shadowSizeStart = materialShapeDrawable == null ? BitmapDescriptorFactory.HUE_RED : materialShapeDrawable.getElevation();
+                this.shadowSizeStart = materialShapeDrawable == null ? 0.0f : materialShapeDrawable.getElevation();
                 this.shadowSizeEnd = getTargetShadowSize();
                 this.validValues = true;
             }
@@ -700,7 +693,7 @@ abstract class FloatingActionButtonImpl {
     private class DisabledElevationAnimation extends ShadowAnimatorImpl {
         @Override // com.google.android.material.floatingactionbutton.FloatingActionButtonImpl.ShadowAnimatorImpl
         protected float getTargetShadowSize() {
-            return BitmapDescriptorFactory.HUE_RED;
+            return 0.0f;
         }
 
         DisabledElevationAnimation() {

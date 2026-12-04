@@ -3,7 +3,7 @@ package androidx.test.services.events.internal;
 import android.util.Log;
 import org.junit.runner.notification.Failure;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class StackTrimmer {
     public static String getTrimmedStackTrace(Failure failure) {
         String trimmedStackTrace = Throwables.getTrimmedStackTrace(failure.getException());

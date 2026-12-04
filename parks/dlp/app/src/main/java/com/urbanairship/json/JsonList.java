@@ -9,7 +9,7 @@ import java.util.List;
 import org.json.JSONException;
 import org.json.JSONStringer;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class JsonList implements Iterable<JsonValue>, JsonSerializable {
 
     @NonNull
@@ -77,12 +77,12 @@ public class JsonList implements Iterable<JsonValue>, JsonSerializable {
             write(jSONStringer, Boolean.FALSE);
             return jSONStringer.toString();
         } catch (StringIndexOutOfBoundsException | JSONException e) {
-            UALog.m1746e(e, "JsonList - Failed to create JSON String.", new Object[0]);
+            UALog.e(e, "JsonList - Failed to create JSON String.", new Object[0]);
             return "";
         }
     }
 
-    void write(JSONStringer jSONStringer, Boolean bool) {
+    void write(JSONStringer jSONStringer, Boolean bool) throws JSONException {
         jSONStringer.array();
         Iterator<JsonValue> it = iterator();
         while (it.hasNext()) {

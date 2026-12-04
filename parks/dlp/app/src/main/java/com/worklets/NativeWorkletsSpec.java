@@ -7,7 +7,7 @@ import com.facebook.react.bridge.ReactMethod;
 import com.facebook.react.turbomodule.core.interfaces.TurboModule;
 import javax.annotation.Nonnull;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class NativeWorkletsSpec extends ReactContextBaseJavaModule implements TurboModule {
     public static final String NAME = "Worklets";
 
@@ -19,7 +19,6 @@ public abstract class NativeWorkletsSpec extends ReactContextBaseJavaModule impl
         super(reactApplicationContext);
     }
 
-    @Override // com.facebook.react.bridge.NativeModule
     @Nonnull
     public String getName() {
         return "Worklets";

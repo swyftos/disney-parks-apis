@@ -2,6 +2,7 @@ package org.bouncycastle.asn1.x509;
 
 import java.math.BigInteger;
 import java.util.Enumeration;
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
 import org.bouncycastle.asn1.ASN1EncodableVector;
 import org.bouncycastle.asn1.ASN1Integer;
 import org.bouncycastle.asn1.ASN1Object;
@@ -15,7 +16,7 @@ import org.bouncycastle.asn1.DERTaggedObject;
 import org.bouncycastle.crypto.digests.SHA1Digest;
 import org.bouncycastle.util.encoders.Hex;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class AuthorityKeyIdentifier extends ASN1Object {
     GeneralNames certissuer;
     ASN1Integer certserno;
@@ -135,6 +136,6 @@ public class AuthorityKeyIdentifier extends ASN1Object {
 
     public String toString() {
         ASN1OctetString aSN1OctetString = this.keyidentifier;
-        return "AuthorityKeyIdentifier: KeyID(" + (aSN1OctetString != null ? Hex.toHexString(aSN1OctetString.getOctets()) : "null") + ")";
+        return "AuthorityKeyIdentifier: KeyID(" + (aSN1OctetString != null ? Hex.toHexString(aSN1OctetString.getOctets()) : AbstractJsonLexerKt.NULL) + ")";
     }
 }

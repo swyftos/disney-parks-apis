@@ -11,10 +11,9 @@ import androidx.core.app.NotificationCompat;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
 import androidx.media3.exoplayer.R;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class DownloadNotificationHelper {
     private final NotificationCompat.Builder notificationBuilder;
@@ -41,7 +40,7 @@ public final class DownloadNotificationHelper {
         boolean z2;
         float percentDownloaded;
         boolean z3;
-        float f = BitmapDescriptorFactory.HUE_RED;
+        float f = 0.0f;
         boolean z4 = false;
         boolean z5 = false;
         boolean z6 = false;

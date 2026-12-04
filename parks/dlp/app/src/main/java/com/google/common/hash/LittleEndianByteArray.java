@@ -1,15 +1,15 @@
 package com.google.common.hash;
 
 import com.google.common.primitives.Longs;
+import com.google.common.primitives.UnsignedBytes;
 import java.lang.reflect.Field;
 import java.nio.ByteOrder;
 import java.security.AccessController;
 import java.security.PrivilegedActionException;
 import java.security.PrivilegedExceptionAction;
-import org.apache.commons.lang3.SystemProperties;
 import sun.misc.Unsafe;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class LittleEndianByteArray {
     private static final LittleEndianBytes byteArray;
 
@@ -40,7 +40,7 @@ abstract class LittleEndianByteArray {
     }
 
     static int load32(byte[] bArr, int i) {
-        return ((bArr[i + 3] & 255) << 24) | (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16);
+        return ((bArr[i + 3] & UnsignedBytes.MAX_VALUE) << 24) | (bArr[i] & UnsignedBytes.MAX_VALUE) | ((bArr[i + 1] & UnsignedBytes.MAX_VALUE) << 8) | ((bArr[i + 2] & UnsignedBytes.MAX_VALUE) << 16);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -74,16 +74,16 @@ abstract class LittleEndianByteArray {
             try {
                 try {
                     return Unsafe.getUnsafe();
-                } catch (SecurityException unused) {
-                    return (Unsafe) AccessController.doPrivileged(new PrivilegedExceptionAction() { // from class: com.google.common.hash.LittleEndianByteArray$UnsafeByteArray$$ExternalSyntheticLambda0
-                        @Override // java.security.PrivilegedExceptionAction
-                        public final Object run() {
-                            return LittleEndianByteArray.UnsafeByteArray.lambda$getUnsafe$0();
-                        }
-                    });
+                } catch (PrivilegedActionException e) {
+                    throw new RuntimeException("Could not initialize intrinsics", e.getCause());
                 }
-            } catch (PrivilegedActionException e) {
-                throw new RuntimeException("Could not initialize intrinsics", e.getCause());
+            } catch (SecurityException unused) {
+                return (Unsafe) AccessController.doPrivileged(new PrivilegedExceptionAction() { // from class: com.google.common.hash.LittleEndianByteArray$UnsafeByteArray$$ExternalSyntheticLambda0
+                    @Override // java.security.PrivilegedExceptionAction
+                    public final Object run() {
+                        return LittleEndianByteArray.UnsafeByteArray.lambda$getUnsafe$0();
+                    }
+                });
             }
         }
 
@@ -103,7 +103,7 @@ abstract class LittleEndianByteArray {
     static {
         LittleEndianBytes littleEndianBytes = JavaLittleEndianBytes.INSTANCE;
         try {
-            if ("amd64".equals(System.getProperty(SystemProperties.OS_ARCH))) {
+            if ("amd64".equals(System.getProperty("os.arch"))) {
                 if (ByteOrder.nativeOrder().equals(ByteOrder.LITTLE_ENDIAN)) {
                     littleEndianBytes = UnsafeByteArray.UNSAFE_LITTLE_ENDIAN;
                 } else {

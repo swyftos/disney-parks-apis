@@ -6,12 +6,10 @@ import androidx.annotation.Nullable;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class NotificationResult {
     public static final int CANCEL = 2;
-
-    /* JADX INFO: renamed from: OK */
-    public static final int f3787OK = 0;
+    public static final int OK = 0;
     public static final int RETRY = 1;
     private final Notification notification;
     private final int status;

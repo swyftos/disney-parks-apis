@@ -7,15 +7,15 @@ import kotlin.reflect.jvm.internal.impl.name.Name;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class ReflectJavaClassObjectAnnotationArgument extends ReflectJavaAnnotationArgument implements JavaClassObjectAnnotationArgument {
     private final Class klass;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ReflectJavaClassObjectAnnotationArgument(@Nullable Name name, @NotNull Class<?> klass) {
+    public ReflectJavaClassObjectAnnotationArgument(@Nullable Name name, @NotNull Class<?> cls) {
         super(name, null);
-        Intrinsics.checkNotNullParameter(klass, "klass");
-        this.klass = klass;
+        Intrinsics.checkNotNullParameter(cls, "klass");
+        this.klass = cls;
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.load.java.structure.JavaClassObjectAnnotationArgument

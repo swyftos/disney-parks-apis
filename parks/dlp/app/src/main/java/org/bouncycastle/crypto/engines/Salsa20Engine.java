@@ -12,7 +12,7 @@ import org.bouncycastle.util.Integers;
 import org.bouncycastle.util.Pack;
 import org.bouncycastle.util.Strings;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class Salsa20Engine implements SkippingStreamCipher {
     public static final int DEFAULT_ROUNDS = 20;
     private static final int[] TAU_SIGMA = Pack.littleEndianToInt(Strings.toByteArray("expand 16-byte kexpand 32-byte k"), 0, 8);
@@ -26,9 +26,7 @@ public class Salsa20Engine implements SkippingStreamCipher {
     private boolean initialised;
     private byte[] keyStream;
     protected int rounds;
-
-    /* JADX INFO: renamed from: x */
-    protected int[] f4399x;
+    protected int[] x;
 
     public Salsa20Engine() {
         this(20);
@@ -37,7 +35,7 @@ public class Salsa20Engine implements SkippingStreamCipher {
     public Salsa20Engine(int i) {
         this.index = 0;
         this.engineState = new int[16];
-        this.f4399x = new int[16];
+        this.x = new int[16];
         this.keyStream = new byte[64];
         this.initialised = false;
         if (i <= 0 || (i & 1) != 0) {
@@ -219,8 +217,8 @@ public class Salsa20Engine implements SkippingStreamCipher {
     }
 
     protected void generateKeyStream(byte[] bArr) {
-        salsaCore(this.rounds, this.engineState, this.f4399x);
-        Pack.intToLittleEndian(this.f4399x, bArr, 0);
+        salsaCore(this.rounds, this.engineState, this.x);
+        Pack.intToLittleEndian(this.x, bArr, 0);
     }
 
     @Override // org.bouncycastle.crypto.StreamCipher

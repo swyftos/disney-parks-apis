@@ -11,20 +11,19 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.drawable.DrawableCompat;
-import com.facebook.react.uimanager.ViewProps;
+import com.tagcommander.lib.p000serverside.schemas.TCEventPropertiesNames;
 import com.urbanairship.android.layout.R;
 import com.urbanairship.android.layout.util.LayoutUtils;
 import com.urbanairship.android.layout.widget.ShapeDrawableWrapper;
 import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonMap;
-import com.urbanairship.reactnative.ReactMessageView;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public abstract class Image {
     private final Type type;
 
-    /* synthetic */ Image(Type type, C48501 c48501) {
+    /* synthetic */ Image(Type type, AnonymousClass1 anonymousClass1) {
         this(type);
     }
 
@@ -32,8 +31,8 @@ public abstract class Image {
         this.type = type;
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.android.layout.property.Image$1 */
-    static /* synthetic */ class C48501 {
+    /* JADX INFO: renamed from: com.urbanairship.android.layout.property.Image$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$urbanairship$android$layout$property$Image$Type;
 
         static {
@@ -50,10 +49,11 @@ public abstract class Image {
         }
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.urbanairship.json.JsonException */
     @NonNull
     public static Image fromJson(@NonNull JsonMap jsonMap) throws JsonException {
         String strOptString = jsonMap.opt("type").optString();
-        int i = C48501.$SwitchMap$com$urbanairship$android$layout$property$Image$Type[Type.from(strOptString).ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$urbanairship$android$layout$property$Image$Type[Type.from(strOptString).ordinal()];
         if (i == 1) {
             return Url.fromJson(jsonMap);
         }
@@ -64,7 +64,7 @@ public abstract class Image {
     }
 
     public enum Type {
-        URL("url"),
+        URL(TCEventPropertiesNames.TCE_URL),
         ICON("icon");
 
         private final String value;
@@ -73,6 +73,7 @@ public abstract class Image {
             this.value = str;
         }
 
+        /* JADX INFO: Thrown type has an unknown type hierarchy: com.urbanairship.json.JsonException */
         @NonNull
         public static Type from(@NonNull String str) throws JsonException {
             for (Type type : values()) {
@@ -101,10 +102,11 @@ public abstract class Image {
             this.position = position;
         }
 
+        /* JADX INFO: Thrown type has an unknown type hierarchy: com.urbanairship.json.JsonException */
         @NonNull
         public static Url fromJson(@NonNull JsonMap jsonMap) {
             MediaFit mediaFitFrom;
-            String strOptString = jsonMap.opt("url").optString();
+            String strOptString = jsonMap.opt(TCEventPropertiesNames.TCE_URL).optString();
             String string = jsonMap.opt("media_fit").getString();
             Position positionFromJson = null;
             if (string != null) {
@@ -116,7 +118,7 @@ public abstract class Image {
             } else {
                 mediaFitFrom = null;
             }
-            JsonMap map = jsonMap.opt(ViewProps.POSITION).getMap();
+            JsonMap map = jsonMap.opt("position").getMap();
             if (map != null) {
                 try {
                     positionFromJson = Position.fromJson(map);
@@ -154,6 +156,7 @@ public abstract class Image {
             this.scale = f;
         }
 
+        /* JADX INFO: Thrown type has an unknown type hierarchy: com.urbanairship.json.JsonException */
         @NonNull
         public static Icon fromJson(@NonNull JsonMap jsonMap) throws JsonException {
             DrawableResource drawableResourceFrom = DrawableResource.from(jsonMap.opt("icon").optString());
@@ -197,7 +200,7 @@ public abstract class Image {
         }
 
         private enum DrawableResource {
-            CLOSE(ReactMessageView.EVENT_CLOSE, R.drawable.ua_layout_ic_close),
+            CLOSE("close", R.drawable.ua_layout_ic_close),
             CHECKMARK("checkmark", R.drawable.ua_layout_ic_check),
             ARROW_FORWARD("forward_arrow", R.drawable.ua_layout_ic_arrow_forward),
             ARROW_BACK("back_arrow", R.drawable.ua_layout_ic_arrow_back),
@@ -219,6 +222,7 @@ public abstract class Image {
             }
 
             /* JADX INFO: Access modifiers changed from: private */
+            /* JADX INFO: Thrown type has an unknown type hierarchy: com.urbanairship.json.JsonException */
             public static DrawableResource from(String str) throws JsonException {
                 for (DrawableResource drawableResource : values()) {
                     if (drawableResource.value.equals(str.toLowerCase(Locale.ROOT))) {

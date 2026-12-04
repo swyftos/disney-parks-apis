@@ -3,7 +3,7 @@ package org.bouncycastle.pqc.jcajce.spec;
 import java.security.spec.AlgorithmParameterSpec;
 import org.bouncycastle.pqc.math.linearalgebra.PolynomialRingGF2;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class McElieceCCA2KeyGenParameterSpec implements AlgorithmParameterSpec {
     public static final int DEFAULT_M = 11;
     public static final int DEFAULT_T = 50;
@@ -14,15 +14,9 @@ public class McElieceCCA2KeyGenParameterSpec implements AlgorithmParameterSpec {
     public static final String SHA512 = "SHA-512";
     private final String digest;
     private int fieldPoly;
-
-    /* JADX INFO: renamed from: m */
-    private final int f4921m;
-
-    /* JADX INFO: renamed from: n */
-    private final int f4922n;
-
-    /* JADX INFO: renamed from: t */
-    private final int f4923t;
+    private final int m;
+    private final int n;
+    private final int t;
 
     public McElieceCCA2KeyGenParameterSpec() {
         this(11, 50, "SHA-256");
@@ -41,7 +35,7 @@ public class McElieceCCA2KeyGenParameterSpec implements AlgorithmParameterSpec {
     }
 
     public McElieceCCA2KeyGenParameterSpec(int i, int i2, int i3, String str) {
-        this.f4921m = i;
+        this.m = i;
         if (i < 1) {
             throw new IllegalArgumentException("m must be positive");
         }
@@ -49,8 +43,8 @@ public class McElieceCCA2KeyGenParameterSpec implements AlgorithmParameterSpec {
             throw new IllegalArgumentException(" m is too large");
         }
         int i4 = 1 << i;
-        this.f4922n = i4;
-        this.f4923t = i2;
+        this.n = i4;
+        this.t = i2;
         if (i2 < 0) {
             throw new IllegalArgumentException("t must be positive");
         }
@@ -71,16 +65,16 @@ public class McElieceCCA2KeyGenParameterSpec implements AlgorithmParameterSpec {
         if (i > 32) {
             throw new IllegalArgumentException("m is too large");
         }
-        this.f4921m = i;
+        this.m = i;
         int i3 = 1 << i;
-        this.f4922n = i3;
+        this.n = i3;
         if (i2 < 0) {
             throw new IllegalArgumentException("t must be positive");
         }
         if (i2 > i3) {
             throw new IllegalArgumentException("t must be less than n = 2^m");
         }
-        this.f4923t = i2;
+        this.t = i2;
         this.fieldPoly = PolynomialRingGF2.getIrreduciblePolynomial(i);
         this.digest = str;
     }
@@ -95,9 +89,9 @@ public class McElieceCCA2KeyGenParameterSpec implements AlgorithmParameterSpec {
             i2 <<= 1;
             i3++;
         }
-        this.f4923t = (i2 >>> 1) / i3;
-        this.f4921m = i3;
-        this.f4922n = i2;
+        this.t = (i2 >>> 1) / i3;
+        this.m = i3;
+        this.n = i2;
         this.fieldPoly = PolynomialRingGF2.getIrreduciblePolynomial(i3);
         this.digest = str;
     }
@@ -111,14 +105,14 @@ public class McElieceCCA2KeyGenParameterSpec implements AlgorithmParameterSpec {
     }
 
     public int getM() {
-        return this.f4921m;
+        return this.m;
     }
 
     public int getN() {
-        return this.f4922n;
+        return this.n;
     }
 
     public int getT() {
-        return this.f4923t;
+        return this.t;
     }
 }

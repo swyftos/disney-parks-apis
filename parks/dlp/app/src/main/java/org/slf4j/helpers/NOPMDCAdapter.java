@@ -3,7 +3,7 @@ package org.slf4j.helpers;
 import java.util.Map;
 import org.slf4j.spi.MDCAdapter;
 
-/* JADX INFO: loaded from: classes7.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class NOPMDCAdapter implements MDCAdapter {
     @Override // org.slf4j.spi.MDCAdapter
     public void clear() {

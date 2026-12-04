@@ -33,7 +33,7 @@ import java.util.Map;
 import java.util.WeakHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class AirshipWebViewClient extends WebViewClient {
     private final Map authRequestCredentials;
     private boolean faviconEnabled;
@@ -167,7 +167,6 @@ public class AirshipWebViewClient extends WebViewClient {
             return false;
         }
         return this.nativeBridge.onHandleCommand(str, new WebViewJavaScriptExecutor(webView), new ActionRunRequestExtender() { // from class: com.urbanairship.webkit.AirshipWebViewClient.1
-            @Override // com.urbanairship.actions.ActionRunRequestExtender
             public ActionRunRequest extend(ActionRunRequest actionRunRequest) {
                 return AirshipWebViewClient.this.extendActionRequest(actionRunRequest, webView);
             }
@@ -188,7 +187,7 @@ public class AirshipWebViewClient extends WebViewClient {
         try {
             return new WebResourceResponse("image/png", null, new BufferedInputStream(webView.getContext().getResources().openRawResource(R.raw.ua_blank_favicon)));
         } catch (Exception e) {
-            UALog.m1746e(e, "Failed to read blank favicon with IOException.", new Object[0]);
+            UALog.e(e, "Failed to read blank favicon with IOException.", new Object[0]);
             return null;
         }
     }
@@ -205,7 +204,7 @@ public class AirshipWebViewClient extends WebViewClient {
             ((Listener) it.next()).onPageFinished(webView, str);
         }
         if (!isAllowed(str)) {
-            UALog.m1741d("%s is not an allowed URL. Airship Javascript interface will not be accessible.", str);
+            UALog.d("%s is not an allowed URL. Airship Javascript interface will not be accessible.", new Object[]{str});
             return;
         }
         this.pendingNativeBridgeLoads.put(webView, this.nativeBridge.loadJavaScriptEnvironment(webView.getContext(), extendJavascriptEnvironment(JavaScriptEnvironment.newBuilder(), webView).build(), new WebViewJavaScriptExecutor(webView)));

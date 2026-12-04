@@ -20,7 +20,7 @@ jadx.core.utils.exceptions.JadxRuntimeException: Init of enum field 'SINGLE' use
 	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:102)
  */
 /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class Tap implements Tapper {
     private static final int DOUBLE_TAP_MIN_TIMEOUT;
     public static final Tap SINGLE;

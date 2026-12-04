@@ -7,7 +7,7 @@ import com.fasterxml.jackson.databind.SerializationConfig;
 import com.fasterxml.jackson.databind.jsontype.TypeResolverBuilder;
 import java.util.Collection;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public interface TypeResolverBuilder<T extends TypeResolverBuilder<T>> {
     TypeDeserializer buildTypeDeserializer(DeserializationConfig deserializationConfig, JavaType javaType, Collection<NamedType> collection);
 
@@ -17,9 +17,9 @@ public interface TypeResolverBuilder<T extends TypeResolverBuilder<T>> {
 
     Class<?> getDefaultImpl();
 
-    T inclusion(JsonTypeInfo.EnumC3332As enumC3332As);
+    T inclusion(JsonTypeInfo.As as);
 
-    T init(JsonTypeInfo.EnumC3333Id enumC3333Id, TypeIdResolver typeIdResolver);
+    T init(JsonTypeInfo.Id id, TypeIdResolver typeIdResolver);
 
     T typeIdVisibility(boolean z);
 

@@ -4,9 +4,8 @@ import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
-import org.bouncycastle.asn1.cmc.BodyPartID;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class CompactLinkedHashMap extends CompactHashMap {
     private final boolean accessOrder;
     private transient int firstEntry;
@@ -70,11 +69,11 @@ class CompactLinkedHashMap extends CompactHashMap {
     }
 
     private void setSuccessor(int i, int i2) {
-        setLink(i, (link(i) & (-4294967296L)) | (((long) (i2 + 1)) & BodyPartID.bodyIdMax));
+        setLink(i, (link(i) & (-4294967296L)) | (((long) (i2 + 1)) & 4294967295L));
     }
 
     private void setPredecessor(int i, int i2) {
-        setLink(i, (link(i) & BodyPartID.bodyIdMax) | (((long) (i2 + 1)) << 32));
+        setLink(i, (link(i) & 4294967295L) | (((long) (i2 + 1)) << 32));
     }
 
     private void setSucceeds(int i, int i2) {

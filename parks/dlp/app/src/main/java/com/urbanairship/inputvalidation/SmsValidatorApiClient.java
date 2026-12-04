@@ -1,13 +1,7 @@
 package com.urbanairship.inputvalidation;
 
 import android.net.Uri;
-import androidx.camera.video.AudioStats;
-import ch.qos.logback.core.CoreConstants;
-import com.allegion.accesssdk.BuildConfig;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
 import com.urbanairship.UAirship;
-import com.urbanairship.actions.RateAppAction;
 import com.urbanairship.config.AirshipRuntimeConfig;
 import com.urbanairship.http.Request;
 import com.urbanairship.http.RequestAuth;
@@ -40,8 +34,8 @@ import kotlin.reflect.KClass;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0007\b\u0000\u0018\u00002\u00020\u0001:\u0002\u0016\u0017B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\u001c\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\t0\b2\u0006\u0010\n\u001a\u00020\u000bH\u0082@¢\u0006\u0002\u0010\fJ\b\u0010\r\u001a\u00020\u000eH\u0002J$\u0010\u000f\u001a\b\u0012\u0004\u0012\u00020\t0\b2\u0006\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u0011H\u0096@¢\u0006\u0002\u0010\u0013J$\u0010\u0014\u001a\b\u0012\u0004\u0012\u00020\t0\b2\u0006\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0015\u001a\u00020\u0011H\u0096@¢\u0006\u0002\u0010\u0013R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u0018"}, m1836d2 = {"Lcom/urbanairship/inputvalidation/SmsValidatorApiClient;", "Lcom/urbanairship/inputvalidation/SmsValidatorApiInterface;", "config", "Lcom/urbanairship/config/AirshipRuntimeConfig;", BuildConfig.SESSION_KEY_REFERENCE, "Lcom/urbanairship/http/SuspendingRequestSession;", "(Lcom/urbanairship/config/AirshipRuntimeConfig;Lcom/urbanairship/http/SuspendingRequestSession;)V", "performRequest", "Lcom/urbanairship/http/RequestResult;", "Lcom/urbanairship/inputvalidation/SmsValidatorApiClient$Result;", RateAppAction.BODY_KEY, "Lcom/urbanairship/json/JsonSerializable;", "(Lcom/urbanairship/json/JsonSerializable;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "requestUri", "Landroid/net/Uri;", "validateSmsWithPrefix", "msisdn", "", "prefix", "(Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "validateSmsWithSender", "sender", "Body", "Result", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0007\b\u0000\u0018\u00002\u00020\u0001:\u0002\u0016\u0017B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\u001c\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\t0\b2\u0006\u0010\n\u001a\u00020\u000bH\u0082@¢\u0006\u0002\u0010\fJ\b\u0010\r\u001a\u00020\u000eH\u0002J$\u0010\u000f\u001a\b\u0012\u0004\u0012\u00020\t0\b2\u0006\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u0011H\u0096@¢\u0006\u0002\u0010\u0013J$\u0010\u0014\u001a\b\u0012\u0004\u0012\u00020\t0\b2\u0006\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0015\u001a\u00020\u0011H\u0096@¢\u0006\u0002\u0010\u0013R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u0018"}, d2 = {"Lcom/urbanairship/inputvalidation/SmsValidatorApiClient;", "Lcom/urbanairship/inputvalidation/SmsValidatorApiInterface;", "config", "Lcom/urbanairship/config/AirshipRuntimeConfig;", "session", "Lcom/urbanairship/http/SuspendingRequestSession;", "(Lcom/urbanairship/config/AirshipRuntimeConfig;Lcom/urbanairship/http/SuspendingRequestSession;)V", "performRequest", "Lcom/urbanairship/http/RequestResult;", "Lcom/urbanairship/inputvalidation/SmsValidatorApiClient$Result;", "body", "Lcom/urbanairship/json/JsonSerializable;", "(Lcom/urbanairship/json/JsonSerializable;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "requestUri", "Landroid/net/Uri;", "validateSmsWithPrefix", "msisdn", "", "prefix", "(Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "validateSmsWithSender", "sender", "Body", "Result", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nSmsValidatorApiClient.kt\nKotlin\n*S Kotlin\n*F\n+ 1 SmsValidatorApiClient.kt\ncom/urbanairship/inputvalidation/SmsValidatorApiClient\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,128:1\n1#2:129\n*E\n"})
 public final class SmsValidatorApiClient implements SmsValidatorApiInterface {
     private final AirshipRuntimeConfig config;
@@ -82,7 +76,7 @@ public final class SmsValidatorApiClient implements SmsValidatorApiInterface {
         if (str == null) {
             throw new InvalidParameterException("Invalid platform");
         }
-        Map mapMutableMapOf = MapsKt.mutableMapOf(TuplesKt.m1842to("X-UA-Lib-Version", UAirship.getVersion()), TuplesKt.m1842to("X-UA-Device-Family", str), TuplesKt.m1842to("Content-Type", "application/json"), TuplesKt.m1842to("Accept", "application/vnd.urbanairship+json; version=3;"));
+        Map mapMutableMapOf = MapsKt.mutableMapOf(TuplesKt.to("X-UA-Lib-Version", UAirship.getVersion()), TuplesKt.to("X-UA-Device-Family", str), TuplesKt.to("Content-Type", "application/json"), TuplesKt.to("Accept", "application/vnd.urbanairship+json; version=3;"));
         return this.session.execute(new Request(requestUri(), "POST", RequestAuth.GeneratedAppToken.INSTANCE, new RequestBody.Json(jsonSerializable), MapsKt.toMap(mapMutableMapOf), false, 32, null), new ResponseParser() { // from class: com.urbanairship.inputvalidation.SmsValidatorApiClient$$ExternalSyntheticLambda0
             @Override // com.urbanairship.http.ResponseParser
             public final Object parseResponse(int i, Map map, String str2) {
@@ -136,7 +130,7 @@ public final class SmsValidatorApiClient implements SmsValidatorApiInterface {
         }
 
         public String toString() {
-            return "Body(msisdn=" + this.msisdn + ", sender=" + this.sender + ", prefix=" + this.prefix + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "Body(msisdn=" + this.msisdn + ", sender=" + this.sender + ", prefix=" + this.prefix + ')';
         }
 
         public Body(String msisdn, String str, String str2) {
@@ -150,7 +144,7 @@ public final class SmsValidatorApiClient implements SmsValidatorApiInterface {
             this(str, (i & 2) != 0 ? null : str2, (i & 4) != 0 ? null : str3);
         }
 
-        @Metadata(m1835d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0007"}, m1836d2 = {"Lcom/urbanairship/inputvalidation/SmsValidatorApiClient$Body$Companion;", "", "()V", "MSISDN", "", "PREFIX", "SENDER", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0007"}, d2 = {"Lcom/urbanairship/inputvalidation/SmsValidatorApiClient$Body$Companion;", "", "()V", "MSISDN", "", "PREFIX", "SENDER", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         public static final class Companion {
             public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
                 this();
@@ -163,13 +157,13 @@ public final class SmsValidatorApiClient implements SmsValidatorApiInterface {
         @Override // com.urbanairship.json.JsonSerializable
         /* JADX INFO: renamed from: toJsonValue */
         public JsonValue getJsonValue() {
-            JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.m1842to("msisdn", this.msisdn), TuplesKt.m1842to("sender", this.sender), TuplesKt.m1842to("prefix", this.prefix)).getJsonValue();
+            JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.to("msisdn", this.msisdn), TuplesKt.to("sender", this.sender), TuplesKt.to("prefix", this.prefix)).getJsonValue();
             Intrinsics.checkNotNullExpressionValue(jsonValue, "toJsonValue(...)");
             return jsonValue;
         }
     }
 
-    @Metadata(m1835d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b0\u0018\u0000 \u00032\u00020\u0001:\u0003\u0003\u0004\u0005B\u0007\b\u0004¢\u0006\u0002\u0010\u0002\u0082\u0001\u0002\u0006\u0007¨\u0006\b"}, m1836d2 = {"Lcom/urbanairship/inputvalidation/SmsValidatorApiClient$Result;", "", "()V", "Companion", "Invalid", "Valid", "Lcom/urbanairship/inputvalidation/SmsValidatorApiClient$Result$Invalid;", "Lcom/urbanairship/inputvalidation/SmsValidatorApiClient$Result$Valid;", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b0\u0018\u0000 \u00032\u00020\u0001:\u0003\u0003\u0004\u0005B\u0007\b\u0004¢\u0006\u0002\u0010\u0002\u0082\u0001\u0002\u0006\u0007¨\u0006\b"}, d2 = {"Lcom/urbanairship/inputvalidation/SmsValidatorApiClient$Result;", "", "()V", "Companion", "Invalid", "Valid", "Lcom/urbanairship/inputvalidation/SmsValidatorApiClient$Result$Invalid;", "Lcom/urbanairship/inputvalidation/SmsValidatorApiClient$Result$Valid;", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static abstract class Result {
 
         /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -180,7 +174,7 @@ public final class SmsValidatorApiClient implements SmsValidatorApiInterface {
             this();
         }
 
-        @Metadata(m1835d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001J\t\u0010\u000f\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0010"}, m1836d2 = {"Lcom/urbanairship/inputvalidation/SmsValidatorApiClient$Result$Valid;", "Lcom/urbanairship/inputvalidation/SmsValidatorApiClient$Result;", "address", "", "(Ljava/lang/String;)V", "getAddress", "()Ljava/lang/String;", "component1", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001J\t\u0010\u000f\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0010"}, d2 = {"Lcom/urbanairship/inputvalidation/SmsValidatorApiClient$Result$Valid;", "Lcom/urbanairship/inputvalidation/SmsValidatorApiClient$Result;", "address", "", "(Ljava/lang/String;)V", "getAddress", "()Ljava/lang/String;", "component1", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toString", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         public static final /* data */ class Valid extends Result {
             private final String address;
 
@@ -216,7 +210,7 @@ public final class SmsValidatorApiClient implements SmsValidatorApiInterface {
 
             @NotNull
             public String toString() {
-                return "Valid(address=" + this.address + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+                return "Valid(address=" + this.address + ')';
             }
 
             /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -235,7 +229,7 @@ public final class SmsValidatorApiClient implements SmsValidatorApiInterface {
         private Result() {
         }
 
-        @Metadata(m1835d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\bÆ\n\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0013\u0010\u0003\u001a\u00020\u00042\b\u0010\u0005\u001a\u0004\u0018\u00010\u0006HÖ\u0003J\t\u0010\u0007\u001a\u00020\bHÖ\u0001J\t\u0010\t\u001a\u00020\nHÖ\u0001¨\u0006\u000b"}, m1836d2 = {"Lcom/urbanairship/inputvalidation/SmsValidatorApiClient$Result$Invalid;", "Lcom/urbanairship/inputvalidation/SmsValidatorApiClient$Result;", "()V", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\bÆ\n\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0013\u0010\u0003\u001a\u00020\u00042\b\u0010\u0005\u001a\u0004\u0018\u00010\u0006HÖ\u0003J\t\u0010\u0007\u001a\u00020\bHÖ\u0001J\t\u0010\t\u001a\u00020\nHÖ\u0001¨\u0006\u000b"}, d2 = {"Lcom/urbanairship/inputvalidation/SmsValidatorApiClient$Result$Invalid;", "Lcom/urbanairship/inputvalidation/SmsValidatorApiClient$Result;", "()V", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toString", "", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         public static final /* data */ class Invalid extends Result {
 
             @NotNull
@@ -259,7 +253,7 @@ public final class SmsValidatorApiClient implements SmsValidatorApiInterface {
             }
         }
 
-        @Metadata(m1835d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tR\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\n"}, m1836d2 = {"Lcom/urbanairship/inputvalidation/SmsValidatorApiClient$Result$Companion;", "", "()V", "MSISDN", "", "VALID", "fromJson", "Lcom/urbanairship/inputvalidation/SmsValidatorApiClient$Result;", "value", "Lcom/urbanairship/json/JsonValue;", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tR\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\n"}, d2 = {"Lcom/urbanairship/inputvalidation/SmsValidatorApiClient$Result$Companion;", "", "()V", "MSISDN", "", "VALID", "fromJson", "Lcom/urbanairship/inputvalidation/SmsValidatorApiClient$Result;", "value", "Lcom/urbanairship/json/JsonValue;", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         @SourceDebugExtension({"SMAP\nSmsValidatorApiClient.kt\nKotlin\n*S Kotlin\n*F\n+ 1 SmsValidatorApiClient.kt\ncom/urbanairship/inputvalidation/SmsValidatorApiClient$Result$Companion\n+ 2 JsonExtensions.kt\ncom/urbanairship/json/JsonExtensionsKt\n*L\n1#1,128:1\n44#2,15:129\n44#2,15:144\n*S KotlinDebug\n*F\n+ 1 SmsValidatorApiClient.kt\ncom/urbanairship/inputvalidation/SmsValidatorApiClient$Result$Companion\n*L\n119#1:129,15\n120#1:144,15\n*E\n"})
         public static final class Companion {
             public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
@@ -322,7 +316,7 @@ public final class SmsValidatorApiClient implements SmsValidatorApiInterface {
                 Intrinsics.checkNotNullExpressionValue(jsonMapOptMap, "optMap(...)");
                 JsonValue jsonValue3 = jsonMapOptMap.get("valid");
                 if (jsonValue3 == null) {
-                    throw new JsonException("Missing required field: 'valid" + CoreConstants.SINGLE_QUOTE_CHAR);
+                    throw new JsonException("Missing required field: 'valid'");
                 }
                 Intrinsics.checkNotNull(jsonValue3);
                 KClass orCreateKotlinClass2 = Reflection.getOrCreateKotlinClass(Boolean.class);
@@ -344,17 +338,17 @@ public final class SmsValidatorApiClient implements SmsValidatorApiInterface {
                             boolValueOf = (Boolean) Long.valueOf(jsonValue3.getLong(0L));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(ULong.class))) {
                             str = "' for field '";
-                            boolValueOf = (Boolean) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue3.getLong(0L)));
+                            boolValueOf = (Boolean) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue3.getLong(0L)));
                         } else {
                             str = "' for field '";
                             if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                boolValueOf = (Boolean) Double.valueOf(jsonValue3.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                boolValueOf = (Boolean) Double.valueOf(jsonValue3.getDouble(0.0d));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                boolValueOf = (Boolean) Float.valueOf(jsonValue3.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                boolValueOf = (Boolean) Float.valueOf(jsonValue3.getFloat(0.0f));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                 boolValueOf = (Boolean) Integer.valueOf(jsonValue3.getInt(0));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                boolValueOf = (Boolean) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue3.getInt(0)));
+                                boolValueOf = (Boolean) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue3.getInt(0)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                 Object objOptList2 = jsonValue3.optList();
                                 if (objOptList2 == null) {
@@ -369,7 +363,7 @@ public final class SmsValidatorApiClient implements SmsValidatorApiInterface {
                                 boolValueOf = (Boolean) objOptMap2;
                             } else {
                                 if (!Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                    throw new JsonException("Invalid type '" + Boolean.class.getSimpleName() + str + "valid" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                    throw new JsonException("Invalid type '" + Boolean.class.getSimpleName() + str + "valid'");
                                 }
                                 Object jsonValue4 = jsonValue3.getJsonValue();
                                 if (jsonValue4 == null) {
@@ -383,7 +377,7 @@ public final class SmsValidatorApiClient implements SmsValidatorApiInterface {
                         }
                         jsonValue = jsonMapOptMap.get("msisdn");
                         if (jsonValue != null) {
-                            throw new JsonException("Missing required field: 'msisdn" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Missing required field: 'msisdn'");
                         }
                         Intrinsics.checkNotNull(jsonValue);
                         orCreateKotlinClass = Reflection.getOrCreateKotlinClass(String.class);
@@ -402,15 +396,15 @@ public final class SmsValidatorApiClient implements SmsValidatorApiInterface {
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                             strOptString = (String) Long.valueOf(jsonValue.getLong(0L));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                            strOptString = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue.getLong(0L)));
+                            strOptString = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue.getLong(0L)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                            strOptString = (String) Double.valueOf(jsonValue.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                            strOptString = (String) Double.valueOf(jsonValue.getDouble(0.0d));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                            strOptString = (String) Float.valueOf(jsonValue.getFloat(BitmapDescriptorFactory.HUE_RED));
+                            strOptString = (String) Float.valueOf(jsonValue.getFloat(0.0f));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
                             strOptString = (String) Integer.valueOf(jsonValue.getInt(0));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                            strOptString = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue.getInt(0)));
+                            strOptString = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue.getInt(0)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                             objOptList = jsonValue.optList();
                             if (objOptList != null) {
@@ -425,7 +419,7 @@ public final class SmsValidatorApiClient implements SmsValidatorApiInterface {
                             strOptString = (String) objOptMap;
                         } else {
                             if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "msisdn" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "msisdn'");
                             }
                             jsonValue2 = jsonValue.getJsonValue();
                             if (jsonValue2 != null) {
@@ -443,7 +437,7 @@ public final class SmsValidatorApiClient implements SmsValidatorApiInterface {
                 }
                 jsonValue = jsonMapOptMap.get("msisdn");
                 if (jsonValue != null) {
-                    throw new JsonException("Missing required field: 'msisdn" + CoreConstants.SINGLE_QUOTE_CHAR);
+                    throw new JsonException("Missing required field: 'msisdn'");
                 }
                 Intrinsics.checkNotNull(jsonValue);
                 orCreateKotlinClass = Reflection.getOrCreateKotlinClass(String.class);
@@ -462,15 +456,15 @@ public final class SmsValidatorApiClient implements SmsValidatorApiInterface {
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                     strOptString = (String) Long.valueOf(jsonValue.getLong(0L));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                    strOptString = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue.getLong(0L)));
+                    strOptString = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue.getLong(0L)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                    strOptString = (String) Double.valueOf(jsonValue.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                    strOptString = (String) Double.valueOf(jsonValue.getDouble(0.0d));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                    strOptString = (String) Float.valueOf(jsonValue.getFloat(BitmapDescriptorFactory.HUE_RED));
+                    strOptString = (String) Float.valueOf(jsonValue.getFloat(0.0f));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
                     strOptString = (String) Integer.valueOf(jsonValue.getInt(0));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                    strOptString = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue.getInt(0)));
+                    strOptString = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue.getInt(0)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                     objOptList = jsonValue.optList();
                     if (objOptList != null) {
@@ -485,7 +479,7 @@ public final class SmsValidatorApiClient implements SmsValidatorApiInterface {
                     strOptString = (String) objOptMap;
                 } else {
                     if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "msisdn" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "msisdn'");
                     }
                     jsonValue2 = jsonValue.getJsonValue();
                     if (jsonValue2 != null) {

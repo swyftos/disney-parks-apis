@@ -3,7 +3,7 @@ package com.google.common.collect;
 import com.google.common.base.Preconditions;
 import java.io.Serializable;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class NaturalOrdering extends Ordering implements Serializable {
     static final NaturalOrdering INSTANCE = new NaturalOrdering();
     private static final long serialVersionUID = 0;

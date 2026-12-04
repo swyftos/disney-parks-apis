@@ -1,7 +1,5 @@
 package kotlin.sequences;
 
-import androidx.camera.video.AudioStats;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -32,7 +30,6 @@ import kotlin.collections.SetsKt;
 import kotlin.collections.SlidingWindowKt;
 import kotlin.comparisons.ComparisonsKt;
 import kotlin.comparisons.ComparisonsKt__ComparisonsKt;
-import kotlin.comparisons.ComparisonsKt__ComparisonsKt$compareByDescending$1;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.Boxing;
@@ -50,7 +47,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 /* JADX INFO: Access modifiers changed from: package-private */
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJvmKt {
     public static <T> boolean contains(@NotNull Sequence<? extends T> sequence, T t) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
@@ -69,18 +66,17 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
                 throw new IndexOutOfBoundsException("Sequence doesn't contain element at index " + i + '.');
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public /* bridge */ /* synthetic */ Object invoke(Object obj) {
                 return invoke(((Number) obj).intValue());
             }
         });
     }
 
-    public static final <T> T elementAtOrElse(@NotNull Sequence<? extends T> sequence, int i, @NotNull Function1<? super Integer, ? extends T> defaultValue) {
+    public static final <T> T elementAtOrElse(@NotNull Sequence<? extends T> sequence, int i, @NotNull Function1<? super Integer, ? extends T> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(defaultValue, "defaultValue");
+        Intrinsics.checkNotNullParameter(function1, "defaultValue");
         if (i < 0) {
-            return defaultValue.invoke(Integer.valueOf(i));
+            return (T) function1.invoke(Integer.valueOf(i));
         }
         int i2 = 0;
         for (T t : sequence) {
@@ -90,7 +86,7 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
             }
             i2 = i3;
         }
-        return defaultValue.invoke(Integer.valueOf(i));
+        return (T) function1.invoke(Integer.valueOf(i));
     }
 
     @Nullable
@@ -119,12 +115,11 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
         return it.next();
     }
 
-    /* JADX WARN: Type inference failed for: r0v3, types: [T, java.lang.Object] */
-    public static final <T> T first(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, Boolean> predicate) {
+    public static final <T> T first(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, Boolean> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         for (T t : sequence) {
-            if (predicate.invoke(t).booleanValue()) {
+            if (((Boolean) function1.invoke(t)).booleanValue()) {
                 return t;
             }
         }
@@ -141,13 +136,12 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
         return null;
     }
 
-    /* JADX WARN: Type inference failed for: r0v3, types: [T, java.lang.Object] */
     @Nullable
-    public static final <T> T firstOrNull(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, Boolean> predicate) {
+    public static final <T> T firstOrNull(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, Boolean> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         for (T t : sequence) {
-            if (predicate.invoke(t).booleanValue()) {
+            if (((Boolean) function1.invoke(t)).booleanValue()) {
                 return t;
             }
         }
@@ -169,9 +163,9 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
         return -1;
     }
 
-    public static final <T> int indexOfFirst(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, Boolean> predicate) {
+    public static final <T> int indexOfFirst(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, Boolean> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         int i = 0;
         for (T t : sequence) {
             if (i < 0) {
@@ -180,7 +174,7 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
                 }
                 CollectionsKt.throwIndexOverflow();
             }
-            if (predicate.invoke(t).booleanValue()) {
+            if (((Boolean) function1.invoke(t)).booleanValue()) {
                 return i;
             }
             i++;
@@ -188,9 +182,9 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
         return -1;
     }
 
-    public static final <T> int indexOfLast(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, Boolean> predicate) {
+    public static final <T> int indexOfLast(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, Boolean> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         int i = -1;
         int i2 = 0;
         for (T t : sequence) {
@@ -200,7 +194,7 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
                 }
                 CollectionsKt.throwIndexOverflow();
             }
-            if (predicate.invoke(t).booleanValue()) {
+            if (((Boolean) function1.invoke(t)).booleanValue()) {
                 i = i2;
             }
             i2++;
@@ -221,13 +215,13 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
         return next;
     }
 
-    public static final <T> T last(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, Boolean> predicate) {
+    public static final <T> T last(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, Boolean> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         T t = null;
         boolean z = false;
         for (T t2 : sequence) {
-            if (predicate.invoke(t2).booleanValue()) {
+            if (((Boolean) function1.invoke(t2)).booleanValue()) {
                 z = true;
                 t = t2;
             }
@@ -269,12 +263,12 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
     }
 
     @Nullable
-    public static final <T> T lastOrNull(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, Boolean> predicate) {
+    public static final <T> T lastOrNull(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, Boolean> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         T t = null;
         for (T t2 : sequence) {
-            if (predicate.invoke(t2).booleanValue()) {
+            if (((Boolean) function1.invoke(t2)).booleanValue()) {
                 t = t2;
             }
         }
@@ -294,13 +288,13 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
         return next;
     }
 
-    public static final <T> T single(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, Boolean> predicate) {
+    public static final <T> T single(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, Boolean> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         T t = null;
         boolean z = false;
         for (T t2 : sequence) {
-            if (predicate.invoke(t2).booleanValue()) {
+            if (((Boolean) function1.invoke(t2)).booleanValue()) {
                 if (z) {
                     throw new IllegalArgumentException("Sequence contains more than one matching element.");
                 }
@@ -329,13 +323,13 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
     }
 
     @Nullable
-    public static final <T> T singleOrNull(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, Boolean> predicate) {
+    public static final <T> T singleOrNull(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, Boolean> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         boolean z = false;
         T t = null;
         for (T t2 : sequence) {
-            if (predicate.invoke(t2).booleanValue()) {
+            if (((Boolean) function1.invoke(t2)).booleanValue()) {
                 if (z) {
                     return null;
                 }
@@ -363,38 +357,37 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
     }
 
     @NotNull
-    public static <T> Sequence<T> dropWhile(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, Boolean> predicate) {
+    public static <T> Sequence<T> dropWhile(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, Boolean> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
-        return new DropWhileSequence(sequence, predicate);
+        Intrinsics.checkNotNullParameter(function1, "predicate");
+        return new DropWhileSequence(sequence, function1);
     }
 
     @NotNull
-    public static <T> Sequence<T> filter(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, Boolean> predicate) {
+    public static <T> Sequence<T> filter(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, Boolean> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
-        return new FilteringSequence(sequence, true, predicate);
+        Intrinsics.checkNotNullParameter(function1, "predicate");
+        return new FilteringSequence(sequence, true, function1);
     }
 
     @NotNull
-    public static final <T> Sequence<T> filterIndexed(@NotNull Sequence<? extends T> sequence, @NotNull final Function2<? super Integer, ? super T, Boolean> predicate) {
+    public static final <T> Sequence<T> filterIndexed(@NotNull Sequence<? extends T> sequence, @NotNull final Function2<? super Integer, ? super T, Boolean> function2) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(function2, "predicate");
         return new TransformingSequence(new FilteringSequence(new IndexingSequence(sequence), true, new Function1() { // from class: kotlin.sequences.SequencesKt___SequencesKt.filterIndexed.1
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
-            public final Boolean invoke(IndexedValue it) {
-                Intrinsics.checkNotNullParameter(it, "it");
-                return (Boolean) predicate.invoke(Integer.valueOf(it.getIndex()), it.getValue());
+            public final Boolean invoke(IndexedValue indexedValue) {
+                Intrinsics.checkNotNullParameter(indexedValue, "it");
+                return (Boolean) function2.invoke(Integer.valueOf(indexedValue.getIndex()), indexedValue.getValue());
             }
         }), new Function1() { // from class: kotlin.sequences.SequencesKt___SequencesKt.filterIndexed.2
-            @Override // kotlin.jvm.functions.Function1
-            public final Object invoke(IndexedValue it) {
-                Intrinsics.checkNotNullParameter(it, "it");
-                return it.getValue();
+            public final Object invoke(IndexedValue indexedValue) {
+                Intrinsics.checkNotNullParameter(indexedValue, "it");
+                return indexedValue.getValue();
             }
         });
     }
@@ -403,9 +396,8 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
         Intrinsics.checkNotNullParameter(sequence, "<this>");
         Intrinsics.needClassReification();
         Sequence<R> sequenceFilter = SequencesKt.filter(sequence, new Function1<Object, Boolean>() { // from class: kotlin.sequences.SequencesKt___SequencesKt.filterIsInstance.1
-            /* JADX WARN: Can't rename method to resolve collision */
-            @Override // kotlin.jvm.functions.Function1
-            public final Boolean invoke(Object obj) {
+            /* JADX INFO: renamed from: invoke, reason: merged with bridge method [inline-methods] */
+            public final Boolean m54invoke(Object obj) {
                 Intrinsics.reifiedOperationMarker(3, "R");
                 return Boolean.valueOf(Objects.nonNull(obj));
             }
@@ -414,31 +406,31 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
         return sequenceFilter;
     }
 
-    public static final /* synthetic */ <R, C extends Collection<? super R>> C filterIsInstanceTo(Sequence<?> sequence, C destination) {
+    public static final /* synthetic */ <R, C extends Collection<? super R>> C filterIsInstanceTo(Sequence<?> sequence, C c) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(destination, "destination");
+        Intrinsics.checkNotNullParameter(c, "destination");
         for (Object obj : sequence) {
             Intrinsics.reifiedOperationMarker(3, "R");
             if (obj != null) {
-                destination.add(obj);
+                c.add(obj);
             }
         }
-        return destination;
+        return c;
     }
 
     @NotNull
-    public static <T> Sequence<T> filterNot(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, Boolean> predicate) {
+    public static <T> Sequence<T> filterNot(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, Boolean> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
-        return new FilteringSequence(sequence, false, predicate);
+        Intrinsics.checkNotNullParameter(function1, "predicate");
+        return new FilteringSequence(sequence, false, function1);
     }
 
     @NotNull
     public static <T> Sequence<T> filterNotNull(@NotNull Sequence<? extends T> sequence) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
         Sequence<T> sequenceFilterNot = SequencesKt.filterNot(sequence, new Function1() { // from class: kotlin.sequences.SequencesKt___SequencesKt.filterNotNull.1
-            @Override // kotlin.jvm.functions.Function1
-            public final Boolean invoke(Object obj) {
+            /* JADX INFO: renamed from: invoke, reason: merged with bridge method [inline-methods] */
+            public final Boolean m55invoke(Object obj) {
                 return Boolean.valueOf(obj == null);
             }
         });
@@ -447,41 +439,41 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
     }
 
     @NotNull
-    public static final <C extends Collection<? super T>, T> C filterNotNullTo(@NotNull Sequence<? extends T> sequence, @NotNull C destination) {
+    public static final <C extends Collection<? super T>, T> C filterNotNullTo(@NotNull Sequence<? extends T> sequence, @NotNull C c) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(destination, "destination");
+        Intrinsics.checkNotNullParameter(c, "destination");
         for (T t : sequence) {
             if (t != null) {
-                destination.add(t);
+                c.add(t);
             }
         }
-        return destination;
+        return c;
     }
 
     @NotNull
-    public static final <T, C extends Collection<? super T>> C filterNotTo(@NotNull Sequence<? extends T> sequence, @NotNull C destination, @NotNull Function1<? super T, Boolean> predicate) {
+    public static final <T, C extends Collection<? super T>> C filterNotTo(@NotNull Sequence<? extends T> sequence, @NotNull C c, @NotNull Function1<? super T, Boolean> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(destination, "destination");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(c, "destination");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         for (T t : sequence) {
-            if (!predicate.invoke(t).booleanValue()) {
-                destination.add(t);
+            if (!((Boolean) function1.invoke(t)).booleanValue()) {
+                c.add(t);
             }
         }
-        return destination;
+        return c;
     }
 
     @NotNull
-    public static final <T, C extends Collection<? super T>> C filterTo(@NotNull Sequence<? extends T> sequence, @NotNull C destination, @NotNull Function1<? super T, Boolean> predicate) {
+    public static final <T, C extends Collection<? super T>> C filterTo(@NotNull Sequence<? extends T> sequence, @NotNull C c, @NotNull Function1<? super T, Boolean> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(destination, "destination");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(c, "destination");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         for (T t : sequence) {
-            if (predicate.invoke(t).booleanValue()) {
-                destination.add(t);
+            if (((Boolean) function1.invoke(t)).booleanValue()) {
+                c.add(t);
             }
         }
-        return destination;
+        return c;
     }
 
     @NotNull
@@ -497,10 +489,10 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
     }
 
     @NotNull
-    public static <T> Sequence<T> takeWhile(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, Boolean> predicate) {
+    public static <T> Sequence<T> takeWhile(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, Boolean> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
-        return new TakeWhileSequence(sequence, predicate);
+        Intrinsics.checkNotNullParameter(function1, "predicate");
+        return new TakeWhileSequence(sequence, function1);
     }
 
     @NotNull
@@ -517,17 +509,17 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
     }
 
     @NotNull
-    public static final <T, R extends Comparable<? super R>> Sequence<T> sortedBy(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, ? extends R> selector) {
+    public static final <T, R extends Comparable<? super R>> Sequence<T> sortedBy(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, ? extends R> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(selector, "selector");
-        return SequencesKt.sortedWith(sequence, new ComparisonsKt__ComparisonsKt.C69922(selector));
+        Intrinsics.checkNotNullParameter(function1, "selector");
+        return SequencesKt.sortedWith(sequence, new ComparisonsKt__ComparisonsKt.compareBy.2(function1));
     }
 
     @NotNull
-    public static final <T, R extends Comparable<? super R>> Sequence<T> sortedByDescending(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, ? extends R> selector) {
+    public static final <T, R extends Comparable<? super R>> Sequence<T> sortedByDescending(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, ? extends R> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(selector, "selector");
-        return SequencesKt.sortedWith(sequence, new ComparisonsKt__ComparisonsKt$compareByDescending$1(selector));
+        Intrinsics.checkNotNullParameter(function1, "selector");
+        return SequencesKt.sortedWith(sequence, new ComparisonsKt__ComparisonsKt.compareByDescending.1(function1));
     }
 
     @NotNull
@@ -550,111 +542,119 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
         };
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @NotNull
-    public static final <T, K, V> Map<K, V> associate(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, ? extends Pair<? extends K, ? extends V>> transform) {
+    public static final <T, K, V> Map<K, V> associate(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, ? extends Pair<? extends K, ? extends V>> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(transform, "transform");
+        Intrinsics.checkNotNullParameter(function1, "transform");
         LinkedHashMap linkedHashMap = new LinkedHashMap();
         Iterator<? extends T> it = sequence.iterator();
         while (it.hasNext()) {
-            Pair<? extends K, ? extends V> pairInvoke = transform.invoke(it.next());
-            linkedHashMap.put(pairInvoke.getFirst(), pairInvoke.getSecond());
+            Pair pair = (Pair) function1.invoke(it.next());
+            linkedHashMap.put(pair.getFirst(), pair.getSecond());
         }
         return linkedHashMap;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @NotNull
-    public static final <T, K> Map<K, T> associateBy(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, ? extends K> keySelector) {
+    public static final <T, K> Map<K, T> associateBy(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, ? extends K> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(keySelector, "keySelector");
+        Intrinsics.checkNotNullParameter(function1, "keySelector");
         LinkedHashMap linkedHashMap = new LinkedHashMap();
         for (T t : sequence) {
-            linkedHashMap.put(keySelector.invoke(t), t);
+            linkedHashMap.put(function1.invoke(t), t);
         }
         return linkedHashMap;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @NotNull
-    public static final <T, K, V> Map<K, V> associateBy(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, ? extends K> keySelector, @NotNull Function1<? super T, ? extends V> valueTransform) {
+    public static final <T, K, V> Map<K, V> associateBy(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, ? extends K> function1, @NotNull Function1<? super T, ? extends V> function2) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(keySelector, "keySelector");
-        Intrinsics.checkNotNullParameter(valueTransform, "valueTransform");
+        Intrinsics.checkNotNullParameter(function1, "keySelector");
+        Intrinsics.checkNotNullParameter(function2, "valueTransform");
         LinkedHashMap linkedHashMap = new LinkedHashMap();
         for (T t : sequence) {
-            linkedHashMap.put(keySelector.invoke(t), valueTransform.invoke(t));
+            linkedHashMap.put(function1.invoke(t), function2.invoke(t));
         }
         return linkedHashMap;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @NotNull
-    public static final <T, K, M extends Map<? super K, ? super T>> M associateByTo(@NotNull Sequence<? extends T> sequence, @NotNull M destination, @NotNull Function1<? super T, ? extends K> keySelector) {
+    public static final <T, K, M extends Map<? super K, ? super T>> M associateByTo(@NotNull Sequence<? extends T> sequence, @NotNull M m, @NotNull Function1<? super T, ? extends K> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(destination, "destination");
-        Intrinsics.checkNotNullParameter(keySelector, "keySelector");
+        Intrinsics.checkNotNullParameter(m, "destination");
+        Intrinsics.checkNotNullParameter(function1, "keySelector");
         for (T t : sequence) {
-            destination.put(keySelector.invoke(t), t);
+            m.put(function1.invoke(t), t);
         }
-        return destination;
+        return m;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @NotNull
-    public static final <T, K, V, M extends Map<? super K, ? super V>> M associateByTo(@NotNull Sequence<? extends T> sequence, @NotNull M destination, @NotNull Function1<? super T, ? extends K> keySelector, @NotNull Function1<? super T, ? extends V> valueTransform) {
+    public static final <T, K, V, M extends Map<? super K, ? super V>> M associateByTo(@NotNull Sequence<? extends T> sequence, @NotNull M m, @NotNull Function1<? super T, ? extends K> function1, @NotNull Function1<? super T, ? extends V> function2) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(destination, "destination");
-        Intrinsics.checkNotNullParameter(keySelector, "keySelector");
-        Intrinsics.checkNotNullParameter(valueTransform, "valueTransform");
+        Intrinsics.checkNotNullParameter(m, "destination");
+        Intrinsics.checkNotNullParameter(function1, "keySelector");
+        Intrinsics.checkNotNullParameter(function2, "valueTransform");
         for (T t : sequence) {
-            destination.put(keySelector.invoke(t), valueTransform.invoke(t));
+            m.put(function1.invoke(t), function2.invoke(t));
         }
-        return destination;
+        return m;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @NotNull
-    public static final <T, K, V, M extends Map<? super K, ? super V>> M associateTo(@NotNull Sequence<? extends T> sequence, @NotNull M destination, @NotNull Function1<? super T, ? extends Pair<? extends K, ? extends V>> transform) {
+    public static final <T, K, V, M extends Map<? super K, ? super V>> M associateTo(@NotNull Sequence<? extends T> sequence, @NotNull M m, @NotNull Function1<? super T, ? extends Pair<? extends K, ? extends V>> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(destination, "destination");
-        Intrinsics.checkNotNullParameter(transform, "transform");
+        Intrinsics.checkNotNullParameter(m, "destination");
+        Intrinsics.checkNotNullParameter(function1, "transform");
         Iterator<? extends T> it = sequence.iterator();
         while (it.hasNext()) {
-            Pair<? extends K, ? extends V> pairInvoke = transform.invoke(it.next());
-            destination.put(pairInvoke.getFirst(), pairInvoke.getSecond());
+            Pair pair = (Pair) function1.invoke(it.next());
+            m.put(pair.getFirst(), pair.getSecond());
         }
-        return destination;
+        return m;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @SinceKotlin(version = "1.3")
     @NotNull
-    public static final <K, V> Map<K, V> associateWith(@NotNull Sequence<? extends K> sequence, @NotNull Function1<? super K, ? extends V> valueSelector) {
+    public static final <K, V> Map<K, V> associateWith(@NotNull Sequence<? extends K> sequence, @NotNull Function1<? super K, ? extends V> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(valueSelector, "valueSelector");
+        Intrinsics.checkNotNullParameter(function1, "valueSelector");
         LinkedHashMap linkedHashMap = new LinkedHashMap();
         for (K k : sequence) {
-            linkedHashMap.put(k, valueSelector.invoke(k));
+            linkedHashMap.put(k, function1.invoke(k));
         }
         return linkedHashMap;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @SinceKotlin(version = "1.3")
     @NotNull
-    public static final <K, V, M extends Map<? super K, ? super V>> M associateWithTo(@NotNull Sequence<? extends K> sequence, @NotNull M destination, @NotNull Function1<? super K, ? extends V> valueSelector) {
+    public static final <K, V, M extends Map<? super K, ? super V>> M associateWithTo(@NotNull Sequence<? extends K> sequence, @NotNull M m, @NotNull Function1<? super K, ? extends V> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(destination, "destination");
-        Intrinsics.checkNotNullParameter(valueSelector, "valueSelector");
+        Intrinsics.checkNotNullParameter(m, "destination");
+        Intrinsics.checkNotNullParameter(function1, "valueSelector");
         for (K k : sequence) {
-            destination.put(k, valueSelector.invoke(k));
+            m.put(k, function1.invoke(k));
         }
-        return destination;
+        return m;
     }
 
     @NotNull
-    public static <T, C extends Collection<? super T>> C toCollection(@NotNull Sequence<? extends T> sequence, @NotNull C destination) {
+    public static <T, C extends Collection<? super T>> C toCollection(@NotNull Sequence<? extends T> sequence, @NotNull C c) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(destination, "destination");
+        Intrinsics.checkNotNullParameter(c, "destination");
         Iterator<? extends T> it = sequence.iterator();
         while (it.hasNext()) {
-            destination.add(it.next());
+            c.add(it.next());
         }
-        return destination;
+        return c;
     }
 
     @NotNull
@@ -707,18 +707,17 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
         return linkedHashSet;
     }
 
-    /* JADX INFO: renamed from: kotlin.sequences.SequencesKt___SequencesKt$flatMap$1 */
-    /* synthetic */ class C72201 extends FunctionReferenceImpl implements Function1 {
-        public static final C72201 INSTANCE = new C72201();
+    /* JADX INFO: renamed from: kotlin.sequences.SequencesKt___SequencesKt$flatMap$1, reason: invalid class name and case insensitive filesystem */
+    /* synthetic */ class C00251 extends FunctionReferenceImpl implements Function1 {
+        public static final C00251 INSTANCE = new C00251();
 
-        C72201() {
+        C00251() {
             super(1, Iterable.class, "iterator", "iterator()Ljava/util/Iterator;", 0);
         }
 
-        @Override // kotlin.jvm.functions.Function1
-        public final Iterator invoke(Iterable p0) {
-            Intrinsics.checkNotNullParameter(p0, "p0");
-            return p0.iterator();
+        public final Iterator invoke(Iterable iterable) {
+            Intrinsics.checkNotNullParameter(iterable, "p0");
+            return iterable.iterator();
         }
     }
 
@@ -726,196 +725,194 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
     @JvmName(name = "flatMapIterable")
     @NotNull
     @OverloadResolutionByLambdaReturnType
-    public static final <T, R> Sequence<R> flatMapIterable(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, ? extends Iterable<? extends R>> transform) {
+    public static final <T, R> Sequence<R> flatMapIterable(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, ? extends Iterable<? extends R>> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(transform, "transform");
-        return new FlatteningSequence(sequence, transform, C72201.INSTANCE);
+        Intrinsics.checkNotNullParameter(function1, "transform");
+        return new FlatteningSequence(sequence, function1, C00251.INSTANCE);
     }
 
-    /* JADX INFO: renamed from: kotlin.sequences.SequencesKt___SequencesKt$flatMap$2 */
-    /* synthetic */ class C72212 extends FunctionReferenceImpl implements Function1 {
-        public static final C72212 INSTANCE = new C72212();
+    /* JADX INFO: renamed from: kotlin.sequences.SequencesKt___SequencesKt$flatMap$2, reason: invalid class name and case insensitive filesystem */
+    /* synthetic */ class C00262 extends FunctionReferenceImpl implements Function1 {
+        public static final C00262 INSTANCE = new C00262();
 
-        C72212() {
+        C00262() {
             super(1, Sequence.class, "iterator", "iterator()Ljava/util/Iterator;", 0);
         }
 
-        @Override // kotlin.jvm.functions.Function1
-        public final Iterator invoke(Sequence p0) {
-            Intrinsics.checkNotNullParameter(p0, "p0");
-            return p0.iterator();
+        public final Iterator invoke(Sequence sequence) {
+            Intrinsics.checkNotNullParameter(sequence, "p0");
+            return sequence.iterator();
         }
     }
 
     @NotNull
-    public static <T, R> Sequence<R> flatMap(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, ? extends Sequence<? extends R>> transform) {
+    public static <T, R> Sequence<R> flatMap(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, ? extends Sequence<? extends R>> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(transform, "transform");
-        return new FlatteningSequence(sequence, transform, C72212.INSTANCE);
+        Intrinsics.checkNotNullParameter(function1, "transform");
+        return new FlatteningSequence(sequence, function1, C00262.INSTANCE);
     }
 
     @SinceKotlin(version = "1.4")
     @JvmName(name = "flatMapIndexedIterable")
     @NotNull
     @OverloadResolutionByLambdaReturnType
-    public static final <T, R> Sequence<R> flatMapIndexedIterable(@NotNull Sequence<? extends T> sequence, @NotNull Function2<? super Integer, ? super T, ? extends Iterable<? extends R>> transform) {
+    public static final <T, R> Sequence<R> flatMapIndexedIterable(@NotNull Sequence<? extends T> sequence, @NotNull Function2<? super Integer, ? super T, ? extends Iterable<? extends R>> function2) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(transform, "transform");
-        return SequencesKt__SequencesKt.flatMapIndexed(sequence, transform, SequencesKt___SequencesKt$flatMapIndexed$1.INSTANCE);
+        Intrinsics.checkNotNullParameter(function2, "transform");
+        return SequencesKt__SequencesKt.flatMapIndexed(sequence, function2, SequencesKt___SequencesKt$flatMapIndexed$1.INSTANCE);
     }
 
     @SinceKotlin(version = "1.4")
     @JvmName(name = "flatMapIndexedSequence")
     @NotNull
     @OverloadResolutionByLambdaReturnType
-    public static final <T, R> Sequence<R> flatMapIndexedSequence(@NotNull Sequence<? extends T> sequence, @NotNull Function2<? super Integer, ? super T, ? extends Sequence<? extends R>> transform) {
+    public static final <T, R> Sequence<R> flatMapIndexedSequence(@NotNull Sequence<? extends T> sequence, @NotNull Function2<? super Integer, ? super T, ? extends Sequence<? extends R>> function2) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(transform, "transform");
-        return SequencesKt__SequencesKt.flatMapIndexed(sequence, transform, SequencesKt___SequencesKt$flatMapIndexed$2.INSTANCE);
+        Intrinsics.checkNotNullParameter(function2, "transform");
+        return SequencesKt__SequencesKt.flatMapIndexed(sequence, function2, SequencesKt___SequencesKt$flatMapIndexed$2.INSTANCE);
     }
 
     @SinceKotlin(version = "1.4")
     @JvmName(name = "flatMapIterableTo")
     @NotNull
     @OverloadResolutionByLambdaReturnType
-    public static final <T, R, C extends Collection<? super R>> C flatMapIterableTo(@NotNull Sequence<? extends T> sequence, @NotNull C destination, @NotNull Function1<? super T, ? extends Iterable<? extends R>> transform) {
+    public static final <T, R, C extends Collection<? super R>> C flatMapIterableTo(@NotNull Sequence<? extends T> sequence, @NotNull C c, @NotNull Function1<? super T, ? extends Iterable<? extends R>> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(destination, "destination");
-        Intrinsics.checkNotNullParameter(transform, "transform");
+        Intrinsics.checkNotNullParameter(c, "destination");
+        Intrinsics.checkNotNullParameter(function1, "transform");
         Iterator<? extends T> it = sequence.iterator();
         while (it.hasNext()) {
-            CollectionsKt.addAll(destination, transform.invoke(it.next()));
+            CollectionsKt.addAll(c, (Iterable) function1.invoke(it.next()));
         }
-        return destination;
+        return c;
     }
 
     @NotNull
-    public static final <T, R, C extends Collection<? super R>> C flatMapTo(@NotNull Sequence<? extends T> sequence, @NotNull C destination, @NotNull Function1<? super T, ? extends Sequence<? extends R>> transform) {
+    public static final <T, R, C extends Collection<? super R>> C flatMapTo(@NotNull Sequence<? extends T> sequence, @NotNull C c, @NotNull Function1<? super T, ? extends Sequence<? extends R>> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(destination, "destination");
-        Intrinsics.checkNotNullParameter(transform, "transform");
+        Intrinsics.checkNotNullParameter(c, "destination");
+        Intrinsics.checkNotNullParameter(function1, "transform");
         Iterator<? extends T> it = sequence.iterator();
         while (it.hasNext()) {
-            CollectionsKt.addAll(destination, transform.invoke(it.next()));
+            CollectionsKt.addAll(c, (Sequence) function1.invoke(it.next()));
         }
-        return destination;
+        return c;
     }
 
     @NotNull
-    public static final <T, K> Map<K, List<T>> groupBy(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, ? extends K> keySelector) {
+    public static final <T, K> Map<K, List<T>> groupBy(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, ? extends K> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(keySelector, "keySelector");
+        Intrinsics.checkNotNullParameter(function1, "keySelector");
         LinkedHashMap linkedHashMap = new LinkedHashMap();
         for (T t : sequence) {
-            K kInvoke = keySelector.invoke(t);
-            Object arrayList = linkedHashMap.get(kInvoke);
+            Object objInvoke = function1.invoke(t);
+            Object arrayList = linkedHashMap.get(objInvoke);
             if (arrayList == null) {
                 arrayList = new ArrayList();
-                linkedHashMap.put(kInvoke, arrayList);
+                linkedHashMap.put(objInvoke, arrayList);
             }
             ((List) arrayList).add(t);
         }
         return linkedHashMap;
-    }
-
-    @NotNull
-    public static final <T, K, V> Map<K, List<V>> groupBy(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, ? extends K> keySelector, @NotNull Function1<? super T, ? extends V> valueTransform) {
-        Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(keySelector, "keySelector");
-        Intrinsics.checkNotNullParameter(valueTransform, "valueTransform");
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
-        for (T t : sequence) {
-            K kInvoke = keySelector.invoke(t);
-            List<V> arrayList = linkedHashMap.get(kInvoke);
-            if (arrayList == null) {
-                arrayList = new ArrayList<>();
-                linkedHashMap.put(kInvoke, arrayList);
-            }
-            arrayList.add(valueTransform.invoke(t));
-        }
-        return linkedHashMap;
-    }
-
-    @NotNull
-    public static final <T, K, M extends Map<? super K, List<T>>> M groupByTo(@NotNull Sequence<? extends T> sequence, @NotNull M destination, @NotNull Function1<? super T, ? extends K> keySelector) {
-        Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(destination, "destination");
-        Intrinsics.checkNotNullParameter(keySelector, "keySelector");
-        for (T t : sequence) {
-            K kInvoke = keySelector.invoke(t);
-            Object arrayList = destination.get(kInvoke);
-            if (arrayList == null) {
-                arrayList = new ArrayList();
-                destination.put(kInvoke, arrayList);
-            }
-            ((List) arrayList).add(t);
-        }
-        return destination;
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     @NotNull
-    public static final <T, K, V, M extends Map<? super K, List<V>>> M groupByTo(@NotNull Sequence<? extends T> sequence, @NotNull M destination, @NotNull Function1<? super T, ? extends K> keySelector, @NotNull Function1<? super T, ? extends V> valueTransform) {
+    public static final <T, K, V> Map<K, List<V>> groupBy(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, ? extends K> function1, @NotNull Function1<? super T, ? extends V> function2) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(destination, "destination");
-        Intrinsics.checkNotNullParameter(keySelector, "keySelector");
-        Intrinsics.checkNotNullParameter(valueTransform, "valueTransform");
+        Intrinsics.checkNotNullParameter(function1, "keySelector");
+        Intrinsics.checkNotNullParameter(function2, "valueTransform");
+        LinkedHashMap linkedHashMap = new LinkedHashMap();
         for (T t : sequence) {
-            K kInvoke = keySelector.invoke(t);
-            Object arrayList = destination.get(kInvoke);
+            Object objInvoke = function1.invoke(t);
+            Object arrayList = linkedHashMap.get(objInvoke);
             if (arrayList == null) {
                 arrayList = new ArrayList();
-                destination.put(kInvoke, arrayList);
+                linkedHashMap.put(objInvoke, arrayList);
             }
-            ((List) arrayList).add(valueTransform.invoke(t));
+            ((List) arrayList).add(function2.invoke(t));
         }
-        return destination;
+        return linkedHashMap;
+    }
+
+    @NotNull
+    public static final <T, K, M extends Map<? super K, List<T>>> M groupByTo(@NotNull Sequence<? extends T> sequence, @NotNull M m, @NotNull Function1<? super T, ? extends K> function1) {
+        Intrinsics.checkNotNullParameter(sequence, "<this>");
+        Intrinsics.checkNotNullParameter(m, "destination");
+        Intrinsics.checkNotNullParameter(function1, "keySelector");
+        for (T t : sequence) {
+            Object objInvoke = function1.invoke(t);
+            Object arrayList = m.get(objInvoke);
+            if (arrayList == null) {
+                arrayList = new ArrayList();
+                m.put(objInvoke, arrayList);
+            }
+            ((List) arrayList).add(t);
+        }
+        return m;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @NotNull
+    public static final <T, K, V, M extends Map<? super K, List<V>>> M groupByTo(@NotNull Sequence<? extends T> sequence, @NotNull M m, @NotNull Function1<? super T, ? extends K> function1, @NotNull Function1<? super T, ? extends V> function2) {
+        Intrinsics.checkNotNullParameter(sequence, "<this>");
+        Intrinsics.checkNotNullParameter(m, "destination");
+        Intrinsics.checkNotNullParameter(function1, "keySelector");
+        Intrinsics.checkNotNullParameter(function2, "valueTransform");
+        for (T t : sequence) {
+            Object objInvoke = function1.invoke(t);
+            Object arrayList = m.get(objInvoke);
+            if (arrayList == null) {
+                arrayList = new ArrayList();
+                m.put(objInvoke, arrayList);
+            }
+            ((List) arrayList).add(function2.invoke(t));
+        }
+        return m;
     }
 
     @SinceKotlin(version = "1.1")
     @NotNull
-    public static final <T, K> Grouping<T, K> groupingBy(@NotNull final Sequence<? extends T> sequence, @NotNull final Function1<? super T, ? extends K> keySelector) {
+    public static final <T, K> Grouping<T, K> groupingBy(@NotNull final Sequence<? extends T> sequence, @NotNull final Function1<? super T, ? extends K> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(keySelector, "keySelector");
+        Intrinsics.checkNotNullParameter(function1, "keySelector");
         return new Grouping<T, K>() { // from class: kotlin.sequences.SequencesKt___SequencesKt.groupingBy.1
-            @Override // kotlin.collections.Grouping
             public Iterator<T> sourceIterator() {
                 return sequence.iterator();
             }
 
-            @Override // kotlin.collections.Grouping
             public K keyOf(T element) {
-                return (K) keySelector.invoke(element);
+                return (K) function1.invoke(element);
             }
         };
     }
 
     @NotNull
-    public static <T, R> Sequence<R> map(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, ? extends R> transform) {
+    public static <T, R> Sequence<R> map(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, ? extends R> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(transform, "transform");
-        return new TransformingSequence(sequence, transform);
+        Intrinsics.checkNotNullParameter(function1, "transform");
+        return new TransformingSequence(sequence, function1);
     }
 
     @NotNull
-    public static final <T, R> Sequence<R> mapIndexed(@NotNull Sequence<? extends T> sequence, @NotNull Function2<? super Integer, ? super T, ? extends R> transform) {
+    public static final <T, R> Sequence<R> mapIndexed(@NotNull Sequence<? extends T> sequence, @NotNull Function2<? super Integer, ? super T, ? extends R> function2) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(transform, "transform");
-        return new TransformingIndexedSequence(sequence, transform);
+        Intrinsics.checkNotNullParameter(function2, "transform");
+        return new TransformingIndexedSequence(sequence, function2);
     }
 
     @NotNull
-    public static final <T, R> Sequence<R> mapIndexedNotNull(@NotNull Sequence<? extends T> sequence, @NotNull Function2<? super Integer, ? super T, ? extends R> transform) {
+    public static final <T, R> Sequence<R> mapIndexedNotNull(@NotNull Sequence<? extends T> sequence, @NotNull Function2<? super Integer, ? super T, ? extends R> function2) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(transform, "transform");
-        return SequencesKt.filterNotNull(new TransformingIndexedSequence(sequence, transform));
+        Intrinsics.checkNotNullParameter(function2, "transform");
+        return SequencesKt.filterNotNull(new TransformingIndexedSequence(sequence, function2));
     }
 
     @NotNull
-    public static final <T, R, C extends Collection<? super R>> C mapIndexedTo(@NotNull Sequence<? extends T> sequence, @NotNull C destination, @NotNull Function2<? super Integer, ? super T, ? extends R> transform) {
+    public static final <T, R, C extends Collection<? super R>> C mapIndexedTo(@NotNull Sequence<? extends T> sequence, @NotNull C c, @NotNull Function2<? super Integer, ? super T, ? extends R> function2) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(destination, "destination");
-        Intrinsics.checkNotNullParameter(transform, "transform");
+        Intrinsics.checkNotNullParameter(c, "destination");
+        Intrinsics.checkNotNullParameter(function2, "transform");
         int i = 0;
         for (T t : sequence) {
             int i2 = i + 1;
@@ -925,29 +922,29 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
                 }
                 CollectionsKt.throwIndexOverflow();
             }
-            destination.add(transform.invoke(Integer.valueOf(i), t));
+            c.add(function2.invoke(Integer.valueOf(i), t));
             i = i2;
         }
-        return destination;
+        return c;
     }
 
     @NotNull
-    public static <T, R> Sequence<R> mapNotNull(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, ? extends R> transform) {
+    public static <T, R> Sequence<R> mapNotNull(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, ? extends R> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(transform, "transform");
-        return SequencesKt.filterNotNull(new TransformingSequence(sequence, transform));
+        Intrinsics.checkNotNullParameter(function1, "transform");
+        return SequencesKt.filterNotNull(new TransformingSequence(sequence, function1));
     }
 
     @NotNull
-    public static final <T, R, C extends Collection<? super R>> C mapTo(@NotNull Sequence<? extends T> sequence, @NotNull C destination, @NotNull Function1<? super T, ? extends R> transform) {
+    public static final <T, R, C extends Collection<? super R>> C mapTo(@NotNull Sequence<? extends T> sequence, @NotNull C c, @NotNull Function1<? super T, ? extends R> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(destination, "destination");
-        Intrinsics.checkNotNullParameter(transform, "transform");
+        Intrinsics.checkNotNullParameter(c, "destination");
+        Intrinsics.checkNotNullParameter(function1, "transform");
         Iterator<? extends T> it = sequence.iterator();
         while (it.hasNext()) {
-            destination.add(transform.invoke(it.next()));
+            c.add(function1.invoke(it.next()));
         }
-        return destination;
+        return c;
     }
 
     @NotNull
@@ -960,7 +957,6 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
     public static final <T> Sequence<T> distinct(@NotNull Sequence<? extends T> sequence) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
         return distinctBy(sequence, new Function1() { // from class: kotlin.sequences.SequencesKt___SequencesKt.distinct.1
-            @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
                 return obj;
             }
@@ -968,10 +964,10 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
     }
 
     @NotNull
-    public static final <T, K> Sequence<T> distinctBy(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, ? extends K> selector) {
+    public static final <T, K> Sequence<T> distinctBy(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, ? extends K> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(selector, "selector");
-        return new DistinctSequence(sequence, selector);
+        Intrinsics.checkNotNullParameter(function1, "selector");
+        return new DistinctSequence(sequence, function1);
     }
 
     @NotNull
@@ -985,12 +981,12 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
         return linkedHashSet;
     }
 
-    public static final <T> boolean all(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, Boolean> predicate) {
+    public static final <T> boolean all(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, Boolean> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         Iterator<? extends T> it = sequence.iterator();
         while (it.hasNext()) {
-            if (!predicate.invoke(it.next()).booleanValue()) {
+            if (!((Boolean) function1.invoke(it.next())).booleanValue()) {
                 return false;
             }
         }
@@ -1002,12 +998,12 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
         return sequence.iterator().hasNext();
     }
 
-    public static final <T> boolean any(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, Boolean> predicate) {
+    public static final <T> boolean any(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, Boolean> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         Iterator<? extends T> it = sequence.iterator();
         while (it.hasNext()) {
-            if (predicate.invoke(it.next()).booleanValue()) {
+            if (((Boolean) function1.invoke(it.next())).booleanValue()) {
                 return true;
             }
         }
@@ -1028,13 +1024,13 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
         return i;
     }
 
-    public static final <T> int count(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, Boolean> predicate) {
+    public static final <T> int count(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, Boolean> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         Iterator<? extends T> it = sequence.iterator();
         int i = 0;
         while (it.hasNext()) {
-            if (predicate.invoke(it.next()).booleanValue() && (i = i + 1) < 0) {
+            if (((Boolean) function1.invoke(it.next())).booleanValue() && (i = i + 1) < 0) {
                 if (!PlatformImplementationsKt.apiVersionIsAtLeast(1, 3, 0)) {
                     throw new ArithmeticException("Count overflow has happened.");
                 }
@@ -1044,19 +1040,19 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
         return i;
     }
 
-    public static final <T, R> R fold(@NotNull Sequence<? extends T> sequence, R r, @NotNull Function2<? super R, ? super T, ? extends R> operation) {
+    public static final <T, R> R fold(@NotNull Sequence<? extends T> sequence, R r, @NotNull Function2<? super R, ? super T, ? extends R> function2) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(operation, "operation");
+        Intrinsics.checkNotNullParameter(function2, "operation");
         Iterator<? extends T> it = sequence.iterator();
         while (it.hasNext()) {
-            r = operation.invoke(r, it.next());
+            r = (R) function2.invoke(r, it.next());
         }
         return r;
     }
 
-    public static final <T, R> R foldIndexed(@NotNull Sequence<? extends T> sequence, R r, @NotNull Function3<? super Integer, ? super R, ? super T, ? extends R> operation) {
+    public static final <T, R> R foldIndexed(@NotNull Sequence<? extends T> sequence, R r, @NotNull Function3<? super Integer, ? super R, ? super T, ? extends R> function3) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(operation, "operation");
+        Intrinsics.checkNotNullParameter(function3, "operation");
         int i = 0;
         for (T t : sequence) {
             int i2 = i + 1;
@@ -1066,41 +1062,41 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
                 }
                 CollectionsKt.throwIndexOverflow();
             }
-            r = operation.invoke(Integer.valueOf(i), r, t);
+            r = (R) function3.invoke(Integer.valueOf(i), r, t);
             i = i2;
         }
         return r;
     }
 
-    public static final <T> void forEach(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, Unit> action) {
+    public static final <T> void forEach(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, Unit> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(action, "action");
+        Intrinsics.checkNotNullParameter(function1, "action");
         Iterator<? extends T> it = sequence.iterator();
         while (it.hasNext()) {
-            action.invoke(it.next());
+            function1.invoke(it.next());
         }
     }
 
     @NotNull
-    public static final <T, R, C extends Collection<? super R>> C mapNotNullTo(@NotNull Sequence<? extends T> sequence, @NotNull C destination, @NotNull Function1<? super T, ? extends R> transform) {
+    public static final <T, R, C extends Collection<? super R>> C mapNotNullTo(@NotNull Sequence<? extends T> sequence, @NotNull C c, @NotNull Function1<? super T, ? extends R> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(destination, "destination");
-        Intrinsics.checkNotNullParameter(transform, "transform");
+        Intrinsics.checkNotNullParameter(c, "destination");
+        Intrinsics.checkNotNullParameter(function1, "transform");
         Iterator<? extends T> it = sequence.iterator();
         while (it.hasNext()) {
-            R rInvoke = transform.invoke(it.next());
-            if (rInvoke != null) {
-                destination.add(rInvoke);
+            Object objInvoke = function1.invoke(it.next());
+            if (objInvoke != null) {
+                c.add(objInvoke);
             }
         }
-        return destination;
+        return c;
     }
 
     @NotNull
-    public static final <T, C extends Collection<? super T>> C filterIndexedTo(@NotNull Sequence<? extends T> sequence, @NotNull C destination, @NotNull Function2<? super Integer, ? super T, Boolean> predicate) {
+    public static final <T, C extends Collection<? super T>> C filterIndexedTo(@NotNull Sequence<? extends T> sequence, @NotNull C c, @NotNull Function2<? super Integer, ? super T, Boolean> function2) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(destination, "destination");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(c, "destination");
+        Intrinsics.checkNotNullParameter(function2, "predicate");
         int i = 0;
         for (T t : sequence) {
             int i2 = i + 1;
@@ -1110,17 +1106,17 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
                 }
                 CollectionsKt.throwIndexOverflow();
             }
-            if (predicate.invoke(Integer.valueOf(i), t).booleanValue()) {
-                destination.add(t);
+            if (((Boolean) function2.invoke(Integer.valueOf(i), t)).booleanValue()) {
+                c.add(t);
             }
             i = i2;
         }
-        return destination;
+        return c;
     }
 
-    public static final <T> void forEachIndexed(@NotNull Sequence<? extends T> sequence, @NotNull Function2<? super Integer, ? super T, Unit> action) {
+    public static final <T> void forEachIndexed(@NotNull Sequence<? extends T> sequence, @NotNull Function2<? super Integer, ? super T, Unit> function2) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(action, "action");
+        Intrinsics.checkNotNullParameter(function2, "action");
         int i = 0;
         for (T t : sequence) {
             int i2 = i + 1;
@@ -1130,16 +1126,16 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
                 }
                 CollectionsKt.throwIndexOverflow();
             }
-            action.invoke(Integer.valueOf(i), t);
+            function2.invoke(Integer.valueOf(i), t);
             i = i2;
         }
     }
 
     @NotNull
-    public static final <T, R, C extends Collection<? super R>> C mapIndexedNotNullTo(@NotNull Sequence<? extends T> sequence, @NotNull C destination, @NotNull Function2<? super Integer, ? super T, ? extends R> transform) {
+    public static final <T, R, C extends Collection<? super R>> C mapIndexedNotNullTo(@NotNull Sequence<? extends T> sequence, @NotNull C c, @NotNull Function2<? super Integer, ? super T, ? extends R> function2) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(destination, "destination");
-        Intrinsics.checkNotNullParameter(transform, "transform");
+        Intrinsics.checkNotNullParameter(c, "destination");
+        Intrinsics.checkNotNullParameter(function2, "transform");
         int i = 0;
         for (T t : sequence) {
             int i2 = i + 1;
@@ -1149,13 +1145,13 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
                 }
                 CollectionsKt.throwIndexOverflow();
             }
-            R rInvoke = transform.invoke(Integer.valueOf(i), t);
-            if (rInvoke != null) {
-                destination.add(rInvoke);
+            Object objInvoke = function2.invoke(Integer.valueOf(i), t);
+            if (objInvoke != null) {
+                c.add(objInvoke);
             }
             i = i2;
         }
-        return destination;
+        return c;
     }
 
     @SinceKotlin(version = "1.7")
@@ -1176,7 +1172,7 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
     @SinceKotlin(version = "1.7")
     @JvmName(name = "maxOrThrow")
     /* JADX INFO: renamed from: maxOrThrow, reason: collision with other method in class */
-    public static final float m5752maxOrThrow(@NotNull Sequence<Float> sequence) {
+    public static final float m48maxOrThrow(@NotNull Sequence<Float> sequence) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
         Iterator<Float> it = sequence.iterator();
         if (!it.hasNext()) {
@@ -1193,7 +1189,7 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
     @JvmName(name = "maxOrThrow")
     @NotNull
     /* JADX INFO: renamed from: maxOrThrow, reason: collision with other method in class */
-    public static final <T extends Comparable<? super T>> T m5753maxOrThrow(@NotNull Sequence<? extends T> sequence) {
+    public static final <T extends Comparable<? super T>> T m49maxOrThrow(@NotNull Sequence<? extends T> sequence) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
         Iterator<? extends T> it = sequence.iterator();
         if (!it.hasNext()) {
@@ -1209,16 +1205,11 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
         return next;
     }
 
-    /* JADX WARN: Type inference failed for: r0v10 */
-    /* JADX WARN: Type inference failed for: r0v11 */
-    /* JADX WARN: Type inference failed for: r0v3, types: [T, java.lang.Object] */
-    /* JADX WARN: Type inference failed for: r0v4 */
-    /* JADX WARN: Type inference failed for: r0v5, types: [T] */
     @SinceKotlin(version = "1.7")
     @JvmName(name = "maxByOrThrow")
-    public static final <T, R extends Comparable<? super R>> T maxByOrThrow(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, ? extends R> selector) {
+    public static final <T, R extends Comparable<? super R>> T maxByOrThrow(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, ? extends R> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(selector, "selector");
+        Intrinsics.checkNotNullParameter(function1, "selector");
         Iterator<? extends T> it = sequence.iterator();
         if (!it.hasNext()) {
             throw new NoSuchElementException();
@@ -1227,29 +1218,23 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
         if (!it.hasNext()) {
             return next;
         }
-        R rInvoke = selector.invoke(next);
+        Comparable comparable = (Comparable) function1.invoke(next);
         do {
             T next2 = it.next();
-            R rInvoke2 = selector.invoke(next2);
-            next = next;
-            if (rInvoke.compareTo(rInvoke2) < 0) {
-                rInvoke = rInvoke2;
+            Comparable comparable2 = (Comparable) function1.invoke(next2);
+            if (comparable.compareTo(comparable2) < 0) {
                 next = next2;
+                comparable = comparable2;
             }
         } while (it.hasNext());
-        return (T) next;
+        return next;
     }
 
-    /* JADX WARN: Type inference failed for: r0v10 */
-    /* JADX WARN: Type inference failed for: r0v11 */
-    /* JADX WARN: Type inference failed for: r0v3, types: [T, java.lang.Object] */
-    /* JADX WARN: Type inference failed for: r0v4 */
-    /* JADX WARN: Type inference failed for: r0v5, types: [T] */
     @SinceKotlin(version = "1.4")
     @Nullable
-    public static final <T, R extends Comparable<? super R>> T maxByOrNull(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, ? extends R> selector) {
+    public static final <T, R extends Comparable<? super R>> T maxByOrNull(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, ? extends R> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(selector, "selector");
+        Intrinsics.checkNotNullParameter(function1, "selector");
         Iterator<? extends T> it = sequence.iterator();
         if (!it.hasNext()) {
             return null;
@@ -1258,23 +1243,22 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
         if (!it.hasNext()) {
             return next;
         }
-        R rInvoke = selector.invoke(next);
+        Comparable comparable = (Comparable) function1.invoke(next);
         do {
             T next2 = it.next();
-            R rInvoke2 = selector.invoke(next2);
-            next = next;
-            if (rInvoke.compareTo(rInvoke2) < 0) {
-                rInvoke = rInvoke2;
+            Comparable comparable2 = (Comparable) function1.invoke(next2);
+            if (comparable.compareTo(comparable2) < 0) {
                 next = next2;
+                comparable = comparable2;
             }
         } while (it.hasNext());
-        return (T) next;
+        return next;
     }
 
     @SinceKotlin(version = "1.4")
     @Nullable
     /* JADX INFO: renamed from: maxOrNull, reason: collision with other method in class */
-    public static final Double m5750maxOrNull(@NotNull Sequence<Double> sequence) {
+    public static final Double m46maxOrNull(@NotNull Sequence<Double> sequence) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
         Iterator<Double> it = sequence.iterator();
         if (!it.hasNext()) {
@@ -1290,7 +1274,7 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
     @SinceKotlin(version = "1.4")
     @Nullable
     /* JADX INFO: renamed from: maxOrNull, reason: collision with other method in class */
-    public static final Float m5751maxOrNull(@NotNull Sequence<Float> sequence) {
+    public static final Float m47maxOrNull(@NotNull Sequence<Float> sequence) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
         Iterator<Float> it = sequence.iterator();
         if (!it.hasNext()) {
@@ -1377,7 +1361,7 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
     @SinceKotlin(version = "1.7")
     @JvmName(name = "minOrThrow")
     /* JADX INFO: renamed from: minOrThrow, reason: collision with other method in class */
-    public static final float m5756minOrThrow(@NotNull Sequence<Float> sequence) {
+    public static final float m52minOrThrow(@NotNull Sequence<Float> sequence) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
         Iterator<Float> it = sequence.iterator();
         if (!it.hasNext()) {
@@ -1394,7 +1378,7 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
     @JvmName(name = "minOrThrow")
     @NotNull
     /* JADX INFO: renamed from: minOrThrow, reason: collision with other method in class */
-    public static final <T extends Comparable<? super T>> T m5757minOrThrow(@NotNull Sequence<? extends T> sequence) {
+    public static final <T extends Comparable<? super T>> T m53minOrThrow(@NotNull Sequence<? extends T> sequence) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
         Iterator<? extends T> it = sequence.iterator();
         if (!it.hasNext()) {
@@ -1410,16 +1394,11 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
         return next;
     }
 
-    /* JADX WARN: Type inference failed for: r0v10 */
-    /* JADX WARN: Type inference failed for: r0v11 */
-    /* JADX WARN: Type inference failed for: r0v3, types: [T, java.lang.Object] */
-    /* JADX WARN: Type inference failed for: r0v4 */
-    /* JADX WARN: Type inference failed for: r0v5, types: [T] */
     @SinceKotlin(version = "1.7")
     @JvmName(name = "minByOrThrow")
-    public static final <T, R extends Comparable<? super R>> T minByOrThrow(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, ? extends R> selector) {
+    public static final <T, R extends Comparable<? super R>> T minByOrThrow(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, ? extends R> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(selector, "selector");
+        Intrinsics.checkNotNullParameter(function1, "selector");
         Iterator<? extends T> it = sequence.iterator();
         if (!it.hasNext()) {
             throw new NoSuchElementException();
@@ -1428,29 +1407,23 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
         if (!it.hasNext()) {
             return next;
         }
-        R rInvoke = selector.invoke(next);
+        Comparable comparable = (Comparable) function1.invoke(next);
         do {
             T next2 = it.next();
-            R rInvoke2 = selector.invoke(next2);
-            next = next;
-            if (rInvoke.compareTo(rInvoke2) > 0) {
-                rInvoke = rInvoke2;
+            Comparable comparable2 = (Comparable) function1.invoke(next2);
+            if (comparable.compareTo(comparable2) > 0) {
                 next = next2;
+                comparable = comparable2;
             }
         } while (it.hasNext());
-        return (T) next;
+        return next;
     }
 
-    /* JADX WARN: Type inference failed for: r0v10 */
-    /* JADX WARN: Type inference failed for: r0v11 */
-    /* JADX WARN: Type inference failed for: r0v3, types: [T, java.lang.Object] */
-    /* JADX WARN: Type inference failed for: r0v4 */
-    /* JADX WARN: Type inference failed for: r0v5, types: [T] */
     @SinceKotlin(version = "1.4")
     @Nullable
-    public static final <T, R extends Comparable<? super R>> T minByOrNull(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, ? extends R> selector) {
+    public static final <T, R extends Comparable<? super R>> T minByOrNull(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, ? extends R> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(selector, "selector");
+        Intrinsics.checkNotNullParameter(function1, "selector");
         Iterator<? extends T> it = sequence.iterator();
         if (!it.hasNext()) {
             return null;
@@ -1459,23 +1432,22 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
         if (!it.hasNext()) {
             return next;
         }
-        R rInvoke = selector.invoke(next);
+        Comparable comparable = (Comparable) function1.invoke(next);
         do {
             T next2 = it.next();
-            R rInvoke2 = selector.invoke(next2);
-            next = next;
-            if (rInvoke.compareTo(rInvoke2) > 0) {
-                rInvoke = rInvoke2;
+            Comparable comparable2 = (Comparable) function1.invoke(next2);
+            if (comparable.compareTo(comparable2) > 0) {
                 next = next2;
+                comparable = comparable2;
             }
         } while (it.hasNext());
-        return (T) next;
+        return next;
     }
 
     @SinceKotlin(version = "1.4")
     @Nullable
     /* JADX INFO: renamed from: minOrNull, reason: collision with other method in class */
-    public static final Double m5754minOrNull(@NotNull Sequence<Double> sequence) {
+    public static final Double m50minOrNull(@NotNull Sequence<Double> sequence) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
         Iterator<Double> it = sequence.iterator();
         if (!it.hasNext()) {
@@ -1491,7 +1463,7 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
     @SinceKotlin(version = "1.4")
     @Nullable
     /* JADX INFO: renamed from: minOrNull, reason: collision with other method in class */
-    public static final Float m5755minOrNull(@NotNull Sequence<Float> sequence) {
+    public static final Float m51minOrNull(@NotNull Sequence<Float> sequence) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
         Iterator<Float> it = sequence.iterator();
         if (!it.hasNext()) {
@@ -1565,12 +1537,12 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
         return !sequence.iterator().hasNext();
     }
 
-    public static final <T> boolean none(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, Boolean> predicate) {
+    public static final <T> boolean none(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, Boolean> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         Iterator<? extends T> it = sequence.iterator();
         while (it.hasNext()) {
-            if (predicate.invoke(it.next()).booleanValue()) {
+            if (((Boolean) function1.invoke(it.next())).booleanValue()) {
                 return false;
             }
         }
@@ -1579,17 +1551,17 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
 
     @SinceKotlin(version = "1.1")
     @NotNull
-    public static final <T> Sequence<T> onEach(@NotNull Sequence<? extends T> sequence, @NotNull final Function1<? super T, Unit> action) {
+    public static final <T> Sequence<T> onEach(@NotNull Sequence<? extends T> sequence, @NotNull final Function1<? super T, Unit> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(action, "action");
+        Intrinsics.checkNotNullParameter(function1, "action");
         return SequencesKt.map(sequence, new Function1() { // from class: kotlin.sequences.SequencesKt___SequencesKt.onEach.1
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
-                action.invoke(obj);
+                function1.invoke(obj);
                 return obj;
             }
         });
@@ -1597,48 +1569,48 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
 
     @SinceKotlin(version = "1.4")
     @NotNull
-    public static final <T> Sequence<T> onEachIndexed(@NotNull Sequence<? extends T> sequence, @NotNull final Function2<? super Integer, ? super T, Unit> action) {
+    public static final <T> Sequence<T> onEachIndexed(@NotNull Sequence<? extends T> sequence, @NotNull final Function2<? super Integer, ? super T, Unit> function2) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(action, "action");
+        Intrinsics.checkNotNullParameter(function2, "action");
         return mapIndexed(sequence, new Function2() { // from class: kotlin.sequences.SequencesKt___SequencesKt.onEachIndexed.1
+            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
                 super(2);
             }
 
-            @Override // kotlin.jvm.functions.Function2
             public /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
                 return invoke(((Number) obj).intValue(), obj2);
             }
 
             public final Object invoke(int i, Object obj) {
-                action.invoke(Integer.valueOf(i), obj);
+                function2.invoke(Integer.valueOf(i), obj);
                 return obj;
             }
         });
     }
 
-    public static final <S, T extends S> S reduce(@NotNull Sequence<? extends T> sequence, @NotNull Function2<? super S, ? super T, ? extends S> operation) {
+    public static final <S, T extends S> S reduce(@NotNull Sequence<? extends T> sequence, @NotNull Function2<? super S, ? super T, ? extends S> function2) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(operation, "operation");
+        Intrinsics.checkNotNullParameter(function2, "operation");
         Iterator<? extends T> it = sequence.iterator();
         if (!it.hasNext()) {
             throw new UnsupportedOperationException("Empty sequence can't be reduced.");
         }
-        S next = it.next();
+        T next = it.next();
         while (it.hasNext()) {
-            next = operation.invoke(next, it.next());
+            next = (S) function2.invoke(next, it.next());
         }
         return next;
     }
 
-    public static final <S, T extends S> S reduceIndexed(@NotNull Sequence<? extends T> sequence, @NotNull Function3<? super Integer, ? super S, ? super T, ? extends S> operation) {
+    public static final <S, T extends S> S reduceIndexed(@NotNull Sequence<? extends T> sequence, @NotNull Function3<? super Integer, ? super S, ? super T, ? extends S> function3) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(operation, "operation");
+        Intrinsics.checkNotNullParameter(function3, "operation");
         Iterator<? extends T> it = sequence.iterator();
         if (!it.hasNext()) {
             throw new UnsupportedOperationException("Empty sequence can't be reduced.");
         }
-        S next = it.next();
+        T next = it.next();
         int i = 1;
         while (it.hasNext()) {
             int i2 = i + 1;
@@ -1648,7 +1620,7 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
                 }
                 CollectionsKt.throwIndexOverflow();
             }
-            next = operation.invoke(Integer.valueOf(i), next, it.next());
+            next = (S) function3.invoke(Integer.valueOf(i), next, it.next());
             i = i2;
         }
         return next;
@@ -1656,14 +1628,14 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
 
     @SinceKotlin(version = "1.4")
     @Nullable
-    public static final <S, T extends S> S reduceIndexedOrNull(@NotNull Sequence<? extends T> sequence, @NotNull Function3<? super Integer, ? super S, ? super T, ? extends S> operation) {
+    public static final <S, T extends S> S reduceIndexedOrNull(@NotNull Sequence<? extends T> sequence, @NotNull Function3<? super Integer, ? super S, ? super T, ? extends S> function3) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(operation, "operation");
+        Intrinsics.checkNotNullParameter(function3, "operation");
         Iterator<? extends T> it = sequence.iterator();
         if (!it.hasNext()) {
             return null;
         }
-        S next = it.next();
+        T next = it.next();
         int i = 1;
         while (it.hasNext()) {
             int i2 = i + 1;
@@ -1673,7 +1645,7 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
                 }
                 CollectionsKt.throwIndexOverflow();
             }
-            next = operation.invoke(Integer.valueOf(i), next, it.next());
+            next = (S) function3.invoke(Integer.valueOf(i), next, it.next());
             i = i2;
         }
         return next;
@@ -1681,22 +1653,22 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
 
     @SinceKotlin(version = "1.4")
     @Nullable
-    public static final <S, T extends S> S reduceOrNull(@NotNull Sequence<? extends T> sequence, @NotNull Function2<? super S, ? super T, ? extends S> operation) {
+    public static final <S, T extends S> S reduceOrNull(@NotNull Sequence<? extends T> sequence, @NotNull Function2<? super S, ? super T, ? extends S> function2) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(operation, "operation");
+        Intrinsics.checkNotNullParameter(function2, "operation");
         Iterator<? extends T> it = sequence.iterator();
         if (!it.hasNext()) {
             return null;
         }
-        S next = it.next();
+        T next = it.next();
         while (it.hasNext()) {
-            next = operation.invoke(next, it.next());
+            next = (S) function2.invoke(next, it.next());
         }
         return next;
     }
 
-    /* JADX INFO: renamed from: kotlin.sequences.SequencesKt___SequencesKt$runningFold$1 */
-    static final class C72301 extends RestrictedSuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: kotlin.sequences.SequencesKt___SequencesKt$runningFold$1, reason: invalid class name and case insensitive filesystem */
+    static final class C00331 extends RestrictedSuspendLambda implements Function2 {
         final /* synthetic */ Object $initial;
         final /* synthetic */ Function2 $operation;
         final /* synthetic */ Sequence $this_runningFold;
@@ -1706,23 +1678,21 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
         int label;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C72301(Object obj, Sequence sequence, Function2 function2, Continuation continuation) {
+        C00331(Object obj, Sequence sequence, Function2 function2, Continuation continuation) {
             super(2, continuation);
             this.$initial = obj;
             this.$this_runningFold = sequence;
             this.$operation = function2;
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            C72301 c72301 = new C72301(this.$initial, this.$this_runningFold, this.$operation, continuation);
-            c72301.L$0 = obj;
-            return c72301;
+            C00331 c00331 = new C00331(this.$initial, this.$this_runningFold, this.$operation, continuation);
+            c00331.L$0 = obj;
+            return c00331;
         }
 
-        @Override // kotlin.jvm.functions.Function2
         public final Object invoke(SequenceScope sequenceScope, Continuation continuation) {
-            return ((C72301) create(sequenceScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return create(sequenceScope, continuation).invokeSuspend(Unit.INSTANCE);
         }
 
         /* JADX WARN: Code duplicated, block: B:17:0x0052  */
@@ -1734,7 +1704,6 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
             	at jadx.core.utils.ErrorsCounter.error(ErrorsCounter.java:31)
             	at jadx.core.dex.attributes.nodes.NotificationAttrNode.addError(NotificationAttrNode.java:19)
             */
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final java.lang.Object invokeSuspend(java.lang.Object r7) {
             /*
                 r6 = this;
@@ -1798,20 +1767,20 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
                 kotlin.Unit r6 = kotlin.Unit.INSTANCE
                 return r6
             */
-            throw new UnsupportedOperationException("Method not decompiled: kotlin.sequences.SequencesKt___SequencesKt.C72301.invokeSuspend(java.lang.Object):java.lang.Object");
+            throw new UnsupportedOperationException("Method not decompiled: kotlin.sequences.SequencesKt___SequencesKt.C00331.invokeSuspend(java.lang.Object):java.lang.Object");
         }
     }
 
     @SinceKotlin(version = "1.4")
     @NotNull
-    public static final <T, R> Sequence<R> runningFold(@NotNull Sequence<? extends T> sequence, R r, @NotNull Function2<? super R, ? super T, ? extends R> operation) {
+    public static final <T, R> Sequence<R> runningFold(@NotNull Sequence<? extends T> sequence, R r, @NotNull Function2<? super R, ? super T, ? extends R> function2) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(operation, "operation");
-        return SequencesKt.sequence(new C72301(r, sequence, operation, null));
+        Intrinsics.checkNotNullParameter(function2, "operation");
+        return SequencesKt.sequence(new C00331(r, sequence, function2, null));
     }
 
-    /* JADX INFO: renamed from: kotlin.sequences.SequencesKt___SequencesKt$runningFoldIndexed$1 */
-    static final class C72311 extends RestrictedSuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: kotlin.sequences.SequencesKt___SequencesKt$runningFoldIndexed$1, reason: invalid class name and case insensitive filesystem */
+    static final class C00341 extends RestrictedSuspendLambda implements Function2 {
         final /* synthetic */ Object $initial;
         final /* synthetic */ Function3 $operation;
         final /* synthetic */ Sequence $this_runningFoldIndexed;
@@ -1822,30 +1791,27 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
         int label;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C72311(Object obj, Sequence sequence, Function3 function3, Continuation continuation) {
+        C00341(Object obj, Sequence sequence, Function3 function3, Continuation continuation) {
             super(2, continuation);
             this.$initial = obj;
             this.$this_runningFoldIndexed = sequence;
             this.$operation = function3;
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            C72311 c72311 = new C72311(this.$initial, this.$this_runningFoldIndexed, this.$operation, continuation);
-            c72311.L$0 = obj;
-            return c72311;
+            C00341 c00341 = new C00341(this.$initial, this.$this_runningFoldIndexed, this.$operation, continuation);
+            c00341.L$0 = obj;
+            return c00341;
         }
 
-        @Override // kotlin.jvm.functions.Function2
         public final Object invoke(SequenceScope sequenceScope, Continuation continuation) {
-            return ((C72311) create(sequenceScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return create(sequenceScope, continuation).invokeSuspend(Unit.INSTANCE);
         }
 
         /* JADX WARN: Code duplicated, block: B:16:0x0055  */
         /* JADX WARN: Code duplicated, block: B:18:0x005f  */
         /* JADX WARN: Code duplicated, block: B:22:0x007b A[LOOP:0: B:14:0x004f->B:22:0x007b, LOOP_END] */
         /* JADX WARN: Code duplicated, block: B:25:0x007a A[SYNTHETIC] */
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             SequenceScope sequenceScope;
             Object obj2;
@@ -1931,14 +1897,14 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
 
     @SinceKotlin(version = "1.4")
     @NotNull
-    public static final <T, R> Sequence<R> runningFoldIndexed(@NotNull Sequence<? extends T> sequence, R r, @NotNull Function3<? super Integer, ? super R, ? super T, ? extends R> operation) {
+    public static final <T, R> Sequence<R> runningFoldIndexed(@NotNull Sequence<? extends T> sequence, R r, @NotNull Function3<? super Integer, ? super R, ? super T, ? extends R> function3) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(operation, "operation");
-        return SequencesKt.sequence(new C72311(r, sequence, operation, null));
+        Intrinsics.checkNotNullParameter(function3, "operation");
+        return SequencesKt.sequence(new C00341(r, sequence, function3, null));
     }
 
-    /* JADX INFO: renamed from: kotlin.sequences.SequencesKt___SequencesKt$runningReduce$1 */
-    static final class C72321 extends RestrictedSuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: kotlin.sequences.SequencesKt___SequencesKt$runningReduce$1, reason: invalid class name and case insensitive filesystem */
+    static final class C00351 extends RestrictedSuspendLambda implements Function2 {
         final /* synthetic */ Function2 $operation;
         final /* synthetic */ Sequence $this_runningReduce;
         private /* synthetic */ Object L$0;
@@ -1947,25 +1913,22 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
         int label;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C72321(Sequence sequence, Function2 function2, Continuation continuation) {
+        C00351(Sequence sequence, Function2 function2, Continuation continuation) {
             super(2, continuation);
             this.$this_runningReduce = sequence;
             this.$operation = function2;
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            C72321 c72321 = new C72321(this.$this_runningReduce, this.$operation, continuation);
-            c72321.L$0 = obj;
-            return c72321;
+            C00351 c00351 = new C00351(this.$this_runningReduce, this.$operation, continuation);
+            c00351.L$0 = obj;
+            return c00351;
         }
 
-        @Override // kotlin.jvm.functions.Function2
         public final Object invoke(SequenceScope sequenceScope, Continuation continuation) {
-            return ((C72321) create(sequenceScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return create(sequenceScope, continuation).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             SequenceScope sequenceScope;
             Object next;
@@ -2012,14 +1975,14 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
 
     @SinceKotlin(version = "1.4")
     @NotNull
-    public static final <S, T extends S> Sequence<S> runningReduce(@NotNull Sequence<? extends T> sequence, @NotNull Function2<? super S, ? super T, ? extends S> operation) {
+    public static final <S, T extends S> Sequence<S> runningReduce(@NotNull Sequence<? extends T> sequence, @NotNull Function2<? super S, ? super T, ? extends S> function2) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(operation, "operation");
-        return SequencesKt.sequence(new C72321(sequence, operation, null));
+        Intrinsics.checkNotNullParameter(function2, "operation");
+        return SequencesKt.sequence(new C00351(sequence, function2, null));
     }
 
-    /* JADX INFO: renamed from: kotlin.sequences.SequencesKt___SequencesKt$runningReduceIndexed$1 */
-    static final class C72331 extends RestrictedSuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: kotlin.sequences.SequencesKt___SequencesKt$runningReduceIndexed$1, reason: invalid class name and case insensitive filesystem */
+    static final class C00361 extends RestrictedSuspendLambda implements Function2 {
         final /* synthetic */ Function3 $operation;
         final /* synthetic */ Sequence $this_runningReduceIndexed;
         int I$0;
@@ -2029,25 +1992,22 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
         int label;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C72331(Sequence sequence, Function3 function3, Continuation continuation) {
+        C00361(Sequence sequence, Function3 function3, Continuation continuation) {
             super(2, continuation);
             this.$this_runningReduceIndexed = sequence;
             this.$operation = function3;
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            C72331 c72331 = new C72331(this.$this_runningReduceIndexed, this.$operation, continuation);
-            c72331.L$0 = obj;
-            return c72331;
+            C00361 c00361 = new C00361(this.$this_runningReduceIndexed, this.$operation, continuation);
+            c00361.L$0 = obj;
+            return c00361;
         }
 
-        @Override // kotlin.jvm.functions.Function2
         public final Object invoke(SequenceScope sequenceScope, Continuation continuation) {
-            return ((C72331) create(sequenceScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return create(sequenceScope, continuation).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             SequenceScope sequenceScope;
             Iterator it;
@@ -2112,50 +2072,50 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
 
     @SinceKotlin(version = "1.4")
     @NotNull
-    public static final <S, T extends S> Sequence<S> runningReduceIndexed(@NotNull Sequence<? extends T> sequence, @NotNull Function3<? super Integer, ? super S, ? super T, ? extends S> operation) {
+    public static final <S, T extends S> Sequence<S> runningReduceIndexed(@NotNull Sequence<? extends T> sequence, @NotNull Function3<? super Integer, ? super S, ? super T, ? extends S> function3) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(operation, "operation");
-        return SequencesKt.sequence(new C72331(sequence, operation, null));
+        Intrinsics.checkNotNullParameter(function3, "operation");
+        return SequencesKt.sequence(new C00361(sequence, function3, null));
     }
 
     @SinceKotlin(version = "1.4")
     @NotNull
-    public static final <T, R> Sequence<R> scan(@NotNull Sequence<? extends T> sequence, R r, @NotNull Function2<? super R, ? super T, ? extends R> operation) {
+    public static final <T, R> Sequence<R> scan(@NotNull Sequence<? extends T> sequence, R r, @NotNull Function2<? super R, ? super T, ? extends R> function2) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(operation, "operation");
-        return runningFold(sequence, r, operation);
+        Intrinsics.checkNotNullParameter(function2, "operation");
+        return runningFold(sequence, r, function2);
     }
 
     @SinceKotlin(version = "1.4")
     @NotNull
-    public static final <T, R> Sequence<R> scanIndexed(@NotNull Sequence<? extends T> sequence, R r, @NotNull Function3<? super Integer, ? super R, ? super T, ? extends R> operation) {
+    public static final <T, R> Sequence<R> scanIndexed(@NotNull Sequence<? extends T> sequence, R r, @NotNull Function3<? super Integer, ? super R, ? super T, ? extends R> function3) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(operation, "operation");
-        return runningFoldIndexed(sequence, r, operation);
+        Intrinsics.checkNotNullParameter(function3, "operation");
+        return runningFoldIndexed(sequence, r, function3);
     }
 
     @Deprecated(message = "Use sumOf instead.", replaceWith = @ReplaceWith(expression = "this.sumOf(selector)", imports = {}))
     @DeprecatedSinceKotlin(warningSince = "1.5")
-    public static final <T> int sumBy(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, Integer> selector) {
+    public static final <T> int sumBy(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, Integer> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(selector, "selector");
+        Intrinsics.checkNotNullParameter(function1, "selector");
         Iterator<? extends T> it = sequence.iterator();
         int iIntValue = 0;
         while (it.hasNext()) {
-            iIntValue += selector.invoke(it.next()).intValue();
+            iIntValue += ((Number) function1.invoke(it.next())).intValue();
         }
         return iIntValue;
     }
 
     @Deprecated(message = "Use sumOf instead.", replaceWith = @ReplaceWith(expression = "this.sumOf(selector)", imports = {}))
     @DeprecatedSinceKotlin(warningSince = "1.5")
-    public static final <T> double sumByDouble(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, Double> selector) {
+    public static final <T> double sumByDouble(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, Double> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(selector, "selector");
+        Intrinsics.checkNotNullParameter(function1, "selector");
         Iterator<? extends T> it = sequence.iterator();
-        double dDoubleValue = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double dDoubleValue = 0.0d;
         while (it.hasNext()) {
-            dDoubleValue += selector.invoke(it.next()).doubleValue();
+            dDoubleValue += ((Number) function1.invoke(it.next())).doubleValue();
         }
         return dDoubleValue;
     }
@@ -2168,7 +2128,6 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
                 if (obj != null) {
                     return obj;
@@ -2187,10 +2146,10 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
 
     @SinceKotlin(version = "1.2")
     @NotNull
-    public static final <T, R> Sequence<R> chunked(@NotNull Sequence<? extends T> sequence, int i, @NotNull Function1<? super List<? extends T>, ? extends R> transform) {
+    public static final <T, R> Sequence<R> chunked(@NotNull Sequence<? extends T> sequence, int i, @NotNull Function1<? super List<? extends T>, ? extends R> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(transform, "transform");
-        return windowed(sequence, i, i, true, transform);
+        Intrinsics.checkNotNullParameter(function1, "transform");
+        return windowed(sequence, i, i, true, function1);
     }
 
     @NotNull
@@ -2208,8 +2167,8 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
                         super(1);
                     }
 
-                    @Override // kotlin.jvm.functions.Function1
-                    public final Boolean invoke(Object obj2) {
+                    /* JADX INFO: renamed from: invoke, reason: merged with bridge method [inline-methods] */
+                    public final Boolean m56invoke(Object obj2) {
                         boolean z = true;
                         if (!booleanRef.element && Intrinsics.areEqual(obj2, obj)) {
                             booleanRef.element = true;
@@ -2224,22 +2183,22 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
 
     /* JADX WARN: Multi-variable type inference failed */
     @NotNull
-    public static final <T> Sequence<T> minus(@NotNull final Sequence<? extends T> sequence, @NotNull final T[] elements) {
+    public static final <T> Sequence<T> minus(@NotNull final Sequence<? extends T> sequence, @NotNull final T[] tArr) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(elements, "elements");
-        return elements.length == 0 ? sequence : new Sequence<T>() { // from class: kotlin.sequences.SequencesKt___SequencesKt.minus.2
+        Intrinsics.checkNotNullParameter(tArr, "elements");
+        return tArr.length == 0 ? sequence : new Sequence<T>() { // from class: kotlin.sequences.SequencesKt___SequencesKt.minus.2
             @Override // kotlin.sequences.Sequence
             public Iterator<T> iterator() {
                 Sequence sequence2 = sequence;
-                final Object[] objArr = elements;
+                final Object[] objArr = tArr;
                 return SequencesKt.filterNot(sequence2, new Function1() { // from class: kotlin.sequences.SequencesKt___SequencesKt$minus$2$iterator$1
                     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                     {
                         super(1);
                     }
 
-                    @Override // kotlin.jvm.functions.Function1
-                    public final Boolean invoke(Object obj) {
+                    /* JADX INFO: renamed from: invoke, reason: merged with bridge method [inline-methods] */
+                    public final Boolean m57invoke(Object obj) {
                         return Boolean.valueOf(ArraysKt.contains(objArr, obj));
                     }
                 }).iterator();
@@ -2248,13 +2207,13 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
     }
 
     @NotNull
-    public static final <T> Sequence<T> minus(@NotNull final Sequence<? extends T> sequence, @NotNull final Iterable<? extends T> elements) {
+    public static final <T> Sequence<T> minus(@NotNull final Sequence<? extends T> sequence, @NotNull final Iterable<? extends T> iterable) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(elements, "elements");
+        Intrinsics.checkNotNullParameter(iterable, "elements");
         return new Sequence<T>() { // from class: kotlin.sequences.SequencesKt___SequencesKt.minus.3
             @Override // kotlin.sequences.Sequence
             public Iterator<T> iterator() {
-                final Collection collectionConvertToListIfNotCollection = CollectionsKt.convertToListIfNotCollection(elements);
+                final Collection collectionConvertToListIfNotCollection = CollectionsKt.convertToListIfNotCollection(iterable);
                 if (collectionConvertToListIfNotCollection.isEmpty()) {
                     return sequence.iterator();
                 }
@@ -2264,8 +2223,8 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
                         super(1);
                     }
 
-                    @Override // kotlin.jvm.functions.Function1
-                    public final Boolean invoke(Object obj) {
+                    /* JADX INFO: renamed from: invoke, reason: merged with bridge method [inline-methods] */
+                    public final Boolean m58invoke(Object obj) {
                         return Boolean.valueOf(collectionConvertToListIfNotCollection.contains(obj));
                     }
                 }).iterator();
@@ -2274,13 +2233,13 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
     }
 
     @NotNull
-    public static final <T> Sequence<T> minus(@NotNull final Sequence<? extends T> sequence, @NotNull final Sequence<? extends T> elements) {
+    public static final <T> Sequence<T> minus(@NotNull final Sequence<? extends T> sequence, @NotNull final Sequence<? extends T> sequence2) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(elements, "elements");
+        Intrinsics.checkNotNullParameter(sequence2, "elements");
         return new Sequence<T>() { // from class: kotlin.sequences.SequencesKt___SequencesKt.minus.4
             @Override // kotlin.sequences.Sequence
             public Iterator<T> iterator() {
-                final List list = SequencesKt.toList(elements);
+                final List list = SequencesKt.toList(sequence2);
                 if (list.isEmpty()) {
                     return sequence.iterator();
                 }
@@ -2290,8 +2249,8 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
                         super(1);
                     }
 
-                    @Override // kotlin.jvm.functions.Function1
-                    public final Boolean invoke(Object obj) {
+                    /* JADX INFO: renamed from: invoke, reason: merged with bridge method [inline-methods] */
+                    public final Boolean m59invoke(Object obj) {
                         return Boolean.valueOf(list.contains(obj));
                     }
                 }).iterator();
@@ -2300,13 +2259,13 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
     }
 
     @NotNull
-    public static final <T> Pair<List<T>, List<T>> partition(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, Boolean> predicate) {
+    public static final <T> Pair<List<T>, List<T>> partition(@NotNull Sequence<? extends T> sequence, @NotNull Function1<? super T, Boolean> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        Intrinsics.checkNotNullParameter(function1, "predicate");
         ArrayList arrayList = new ArrayList();
         ArrayList arrayList2 = new ArrayList();
         for (T t : sequence) {
-            if (predicate.invoke(t).booleanValue()) {
+            if (((Boolean) function1.invoke(t)).booleanValue()) {
                 arrayList.add(t);
             } else {
                 arrayList2.add(t);
@@ -2322,24 +2281,24 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
     }
 
     @NotNull
-    public static final <T> Sequence<T> plus(@NotNull Sequence<? extends T> sequence, @NotNull T[] elements) {
+    public static final <T> Sequence<T> plus(@NotNull Sequence<? extends T> sequence, @NotNull T[] tArr) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(elements, "elements");
-        return SequencesKt.plus((Sequence) sequence, (Iterable) ArraysKt.asList(elements));
+        Intrinsics.checkNotNullParameter(tArr, "elements");
+        return SequencesKt.plus((Sequence) sequence, (Iterable) ArraysKt.asList(tArr));
     }
 
     @NotNull
-    public static <T> Sequence<T> plus(@NotNull Sequence<? extends T> sequence, @NotNull Iterable<? extends T> elements) {
+    public static <T> Sequence<T> plus(@NotNull Sequence<? extends T> sequence, @NotNull Iterable<? extends T> iterable) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(elements, "elements");
-        return SequencesKt__SequencesKt.flatten(SequencesKt.sequenceOf(sequence, CollectionsKt.asSequence(elements)));
+        Intrinsics.checkNotNullParameter(iterable, "elements");
+        return SequencesKt__SequencesKt.flatten(SequencesKt.sequenceOf(sequence, CollectionsKt.asSequence(iterable)));
     }
 
     @NotNull
-    public static <T> Sequence<T> plus(@NotNull Sequence<? extends T> sequence, @NotNull Sequence<? extends T> elements) {
+    public static <T> Sequence<T> plus(@NotNull Sequence<? extends T> sequence, @NotNull Sequence<? extends T> sequence2) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(elements, "elements");
-        return SequencesKt__SequencesKt.flatten(SequencesKt.sequenceOf(sequence, elements));
+        Intrinsics.checkNotNullParameter(sequence2, "elements");
+        return SequencesKt__SequencesKt.flatten(SequencesKt.sequenceOf(sequence, sequence2));
     }
 
     public static /* synthetic */ Sequence windowed$default(Sequence sequence, int i, int i2, boolean z, int i3, Object obj) {
@@ -2371,30 +2330,29 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
 
     @SinceKotlin(version = "1.2")
     @NotNull
-    public static final <T, R> Sequence<R> windowed(@NotNull Sequence<? extends T> sequence, int i, int i2, boolean z, @NotNull Function1<? super List<? extends T>, ? extends R> transform) {
+    public static final <T, R> Sequence<R> windowed(@NotNull Sequence<? extends T> sequence, int i, int i2, boolean z, @NotNull Function1<? super List<? extends T>, ? extends R> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(transform, "transform");
-        return SequencesKt.map(SlidingWindowKt.windowedSequence(sequence, i, i2, z, true), transform);
+        Intrinsics.checkNotNullParameter(function1, "transform");
+        return SequencesKt.map(SlidingWindowKt.windowedSequence(sequence, i, i2, z, true), function1);
     }
 
     @NotNull
-    public static final <T, R> Sequence<Pair<T, R>> zip(@NotNull Sequence<? extends T> sequence, @NotNull Sequence<? extends R> other) {
+    public static final <T, R> Sequence<Pair<T, R>> zip(@NotNull Sequence<? extends T> sequence, @NotNull Sequence<? extends R> sequence2) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(other, "other");
-        return new MergingSequence(sequence, other, new Function2() { // from class: kotlin.sequences.SequencesKt___SequencesKt.zip.1
-            @Override // kotlin.jvm.functions.Function2
+        Intrinsics.checkNotNullParameter(sequence2, "other");
+        return new MergingSequence(sequence, sequence2, new Function2() { // from class: kotlin.sequences.SequencesKt___SequencesKt.zip.1
             public final Pair invoke(Object obj, Object obj2) {
-                return TuplesKt.m1842to(obj, obj2);
+                return TuplesKt.to(obj, obj2);
             }
         });
     }
 
     @NotNull
-    public static final <T, R, V> Sequence<V> zip(@NotNull Sequence<? extends T> sequence, @NotNull Sequence<? extends R> other, @NotNull Function2<? super T, ? super R, ? extends V> transform) {
+    public static final <T, R, V> Sequence<V> zip(@NotNull Sequence<? extends T> sequence, @NotNull Sequence<? extends R> sequence2, @NotNull Function2<? super T, ? super R, ? extends V> function2) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(other, "other");
-        Intrinsics.checkNotNullParameter(transform, "transform");
-        return new MergingSequence(sequence, other, transform);
+        Intrinsics.checkNotNullParameter(sequence2, "other");
+        Intrinsics.checkNotNullParameter(function2, "transform");
+        return new MergingSequence(sequence, sequence2, function2);
     }
 
     @SinceKotlin(version = "1.2")
@@ -2402,15 +2360,14 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
     public static final <T> Sequence<Pair<T, T>> zipWithNext(@NotNull Sequence<? extends T> sequence) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
         return zipWithNext(sequence, new Function2() { // from class: kotlin.sequences.SequencesKt___SequencesKt.zipWithNext.1
-            @Override // kotlin.jvm.functions.Function2
             public final Pair invoke(Object obj, Object obj2) {
-                return TuplesKt.m1842to(obj, obj2);
+                return TuplesKt.to(obj, obj2);
             }
         });
     }
 
-    /* JADX INFO: renamed from: kotlin.sequences.SequencesKt___SequencesKt$zipWithNext$2 */
-    static final class C72382 extends RestrictedSuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: kotlin.sequences.SequencesKt___SequencesKt$zipWithNext$2, reason: invalid class name and case insensitive filesystem */
+    static final class C00412 extends RestrictedSuspendLambda implements Function2 {
         final /* synthetic */ Sequence $this_zipWithNext;
         final /* synthetic */ Function2 $transform;
         private /* synthetic */ Object L$0;
@@ -2419,22 +2376,20 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
         int label;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C72382(Sequence sequence, Function2 function2, Continuation continuation) {
+        C00412(Sequence sequence, Function2 function2, Continuation continuation) {
             super(2, continuation);
             this.$this_zipWithNext = sequence;
             this.$transform = function2;
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            C72382 c72382 = new C72382(this.$this_zipWithNext, this.$transform, continuation);
-            c72382.L$0 = obj;
-            return c72382;
+            C00412 c00412 = new C00412(this.$this_zipWithNext, this.$transform, continuation);
+            c00412.L$0 = obj;
+            return c00412;
         }
 
-        @Override // kotlin.jvm.functions.Function2
         public final Object invoke(SequenceScope sequenceScope, Continuation continuation) {
-            return ((C72382) create(sequenceScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return create(sequenceScope, continuation).invokeSuspend(Unit.INSTANCE);
         }
 
         /* JADX WARN: Code duplicated, block: B:16:0x0045  */
@@ -2446,7 +2401,6 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
             	at jadx.core.utils.ErrorsCounter.error(ErrorsCounter.java:31)
             	at jadx.core.dex.attributes.nodes.NotificationAttrNode.addError(NotificationAttrNode.java:19)
             */
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final java.lang.Object invokeSuspend(java.lang.Object r7) {
             /*
                 r6 = this;
@@ -2501,43 +2455,43 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
                 kotlin.Unit r6 = kotlin.Unit.INSTANCE
                 return r6
             */
-            throw new UnsupportedOperationException("Method not decompiled: kotlin.sequences.SequencesKt___SequencesKt.C72382.invokeSuspend(java.lang.Object):java.lang.Object");
+            throw new UnsupportedOperationException("Method not decompiled: kotlin.sequences.SequencesKt___SequencesKt.C00412.invokeSuspend(java.lang.Object):java.lang.Object");
         }
     }
 
     @SinceKotlin(version = "1.2")
     @NotNull
-    public static final <T, R> Sequence<R> zipWithNext(@NotNull Sequence<? extends T> sequence, @NotNull Function2<? super T, ? super T, ? extends R> transform) {
+    public static final <T, R> Sequence<R> zipWithNext(@NotNull Sequence<? extends T> sequence, @NotNull Function2<? super T, ? super T, ? extends R> function2) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(transform, "transform");
-        return SequencesKt.sequence(new C72382(sequence, transform, null));
+        Intrinsics.checkNotNullParameter(function2, "transform");
+        return SequencesKt.sequence(new C00412(sequence, function2, null));
     }
 
     @NotNull
-    public static final <T, A extends Appendable> A joinTo(@NotNull Sequence<? extends T> sequence, @NotNull A buffer, @NotNull CharSequence separator, @NotNull CharSequence prefix, @NotNull CharSequence postfix, int i, @NotNull CharSequence truncated, @Nullable Function1<? super T, ? extends CharSequence> function1) throws IOException {
+    public static final <T, A extends Appendable> A joinTo(@NotNull Sequence<? extends T> sequence, @NotNull A a, @NotNull CharSequence charSequence, @NotNull CharSequence charSequence2, @NotNull CharSequence charSequence3, int i, @NotNull CharSequence charSequence4, @Nullable Function1<? super T, ? extends CharSequence> function1) throws IOException {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(buffer, "buffer");
-        Intrinsics.checkNotNullParameter(separator, "separator");
-        Intrinsics.checkNotNullParameter(prefix, "prefix");
-        Intrinsics.checkNotNullParameter(postfix, "postfix");
-        Intrinsics.checkNotNullParameter(truncated, "truncated");
-        buffer.append(prefix);
+        Intrinsics.checkNotNullParameter(a, "buffer");
+        Intrinsics.checkNotNullParameter(charSequence, "separator");
+        Intrinsics.checkNotNullParameter(charSequence2, "prefix");
+        Intrinsics.checkNotNullParameter(charSequence3, "postfix");
+        Intrinsics.checkNotNullParameter(charSequence4, "truncated");
+        a.append(charSequence2);
         int i2 = 0;
         for (T t : sequence) {
             i2++;
             if (i2 > 1) {
-                buffer.append(separator);
+                a.append(charSequence);
             }
             if (i >= 0 && i2 > i) {
                 break;
             }
-            StringsKt.appendElement(buffer, t, function1);
+            StringsKt.appendElement(a, t, function1);
         }
         if (i >= 0 && i2 > i) {
-            buffer.append(truncated);
+            a.append(charSequence4);
         }
-        buffer.append(postfix);
-        return buffer;
+        a.append(charSequence3);
+        return a;
     }
 
     public static /* synthetic */ String joinToString$default(Sequence sequence, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, int i, CharSequence charSequence4, Function1 function1, int i2, Object obj) {
@@ -2561,13 +2515,13 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
     }
 
     @NotNull
-    public static final <T> String joinToString(@NotNull Sequence<? extends T> sequence, @NotNull CharSequence separator, @NotNull CharSequence prefix, @NotNull CharSequence postfix, int i, @NotNull CharSequence truncated, @Nullable Function1<? super T, ? extends CharSequence> function1) {
+    public static final <T> String joinToString(@NotNull Sequence<? extends T> sequence, @NotNull CharSequence charSequence, @NotNull CharSequence charSequence2, @NotNull CharSequence charSequence3, int i, @NotNull CharSequence charSequence4, @Nullable Function1<? super T, ? extends CharSequence> function1) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
-        Intrinsics.checkNotNullParameter(separator, "separator");
-        Intrinsics.checkNotNullParameter(prefix, "prefix");
-        Intrinsics.checkNotNullParameter(postfix, "postfix");
-        Intrinsics.checkNotNullParameter(truncated, "truncated");
-        String string = ((StringBuilder) joinTo(sequence, new StringBuilder(), separator, prefix, postfix, i, truncated, function1)).toString();
+        Intrinsics.checkNotNullParameter(charSequence, "separator");
+        Intrinsics.checkNotNullParameter(charSequence2, "prefix");
+        Intrinsics.checkNotNullParameter(charSequence3, "postfix");
+        Intrinsics.checkNotNullParameter(charSequence4, "truncated");
+        String string = ((StringBuilder) joinTo(sequence, new StringBuilder(), charSequence, charSequence2, charSequence3, i, charSequence4, function1)).toString();
         Intrinsics.checkNotNullExpressionValue(string, "toString(...)");
         return string;
     }
@@ -2582,7 +2536,7 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
     public static final double averageOfByte(@NotNull Sequence<Byte> sequence) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
         Iterator<Byte> it = sequence.iterator();
-        double dByteValue = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double dByteValue = 0.0d;
         int i = 0;
         while (it.hasNext()) {
             dByteValue += (double) it.next().byteValue();
@@ -2601,7 +2555,7 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
     public static final double averageOfShort(@NotNull Sequence<Short> sequence) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
         Iterator<Short> it = sequence.iterator();
-        double dShortValue = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double dShortValue = 0.0d;
         int i = 0;
         while (it.hasNext()) {
             dShortValue += (double) it.next().shortValue();
@@ -2620,7 +2574,7 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
     public static final double averageOfInt(@NotNull Sequence<Integer> sequence) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
         Iterator<Integer> it = sequence.iterator();
-        double dIntValue = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double dIntValue = 0.0d;
         int i = 0;
         while (it.hasNext()) {
             dIntValue += (double) it.next().intValue();
@@ -2639,7 +2593,7 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
     public static final double averageOfLong(@NotNull Sequence<Long> sequence) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
         Iterator<Long> it = sequence.iterator();
-        double dLongValue = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double dLongValue = 0.0d;
         int i = 0;
         while (it.hasNext()) {
             dLongValue += it.next().longValue();
@@ -2658,7 +2612,7 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
     public static final double averageOfFloat(@NotNull Sequence<Float> sequence) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
         Iterator<Float> it = sequence.iterator();
-        double dFloatValue = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double dFloatValue = 0.0d;
         int i = 0;
         while (it.hasNext()) {
             dFloatValue += (double) it.next().floatValue();
@@ -2677,7 +2631,7 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
     public static final double averageOfDouble(@NotNull Sequence<Double> sequence) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
         Iterator<Double> it = sequence.iterator();
-        double dDoubleValue = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double dDoubleValue = 0.0d;
         int i = 0;
         while (it.hasNext()) {
             dDoubleValue += it.next().doubleValue();
@@ -2740,7 +2694,7 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
     public static final float sumOfFloat(@NotNull Sequence<Float> sequence) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
         Iterator<Float> it = sequence.iterator();
-        float fFloatValue = BitmapDescriptorFactory.HUE_RED;
+        float fFloatValue = 0.0f;
         while (it.hasNext()) {
             fFloatValue += it.next().floatValue();
         }
@@ -2751,7 +2705,7 @@ public abstract class SequencesKt___SequencesKt extends SequencesKt___SequencesJ
     public static final double sumOfDouble(@NotNull Sequence<Double> sequence) {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
         Iterator<Double> it = sequence.iterator();
-        double dDoubleValue = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double dDoubleValue = 0.0d;
         while (it.hasNext()) {
             dDoubleValue += it.next().doubleValue();
         }

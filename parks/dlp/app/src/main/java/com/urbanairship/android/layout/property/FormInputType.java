@@ -4,7 +4,7 @@ import androidx.annotation.NonNull;
 import com.urbanairship.json.JsonException;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public enum FormInputType {
     EMAIL("email", 33),
     NUMBER("number", 2),
@@ -20,6 +20,7 @@ public enum FormInputType {
         this.typeMask = i;
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.urbanairship.json.JsonException */
     @NonNull
     public static FormInputType from(@NonNull String str) throws JsonException {
         for (FormInputType formInputType : values()) {

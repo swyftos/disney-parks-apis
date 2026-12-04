@@ -6,7 +6,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class TtmlSubtitle implements Subtitle {
     private final long[] eventTimesUs;
     private final Map globalStyles;
@@ -42,7 +42,8 @@ final class TtmlSubtitle implements Subtitle {
     }
 
     @Override // androidx.media3.extractor.text.Subtitle
-    public List getCues(long j) {
+    /* JADX INFO: renamed from: getCues */
+    public List mo440getCues(long j) {
         return this.root.getCues(j, this.globalStyles, this.regionMap, this.imageMap);
     }
 }

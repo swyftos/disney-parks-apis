@@ -15,11 +15,10 @@ import androidx.annotation.RestrictTo;
 import androidx.appcompat.R;
 import androidx.camera.video.AudioStats;
 import androidx.core.graphics.drawable.DrawableCompat;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class DrawerArrowDrawable extends Drawable {
     public static final int ARROW_DIRECTION_END = 3;
     public static final int ARROW_DIRECTION_LEFT = 0;
@@ -65,13 +64,13 @@ public class DrawerArrowDrawable extends Drawable {
         paint.setAntiAlias(true);
         TypedArray typedArrayObtainStyledAttributes = context.getTheme().obtainStyledAttributes(null, R.styleable.DrawerArrowToggle, R.attr.drawerArrowStyle, R.style.Base_Widget_AppCompat_DrawerArrowToggle);
         setColor(typedArrayObtainStyledAttributes.getColor(R.styleable.DrawerArrowToggle_color, 0));
-        setBarThickness(typedArrayObtainStyledAttributes.getDimension(R.styleable.DrawerArrowToggle_thickness, BitmapDescriptorFactory.HUE_RED));
+        setBarThickness(typedArrayObtainStyledAttributes.getDimension(R.styleable.DrawerArrowToggle_thickness, 0.0f));
         setSpinEnabled(typedArrayObtainStyledAttributes.getBoolean(R.styleable.DrawerArrowToggle_spinBars, true));
-        setGapSize(Math.round(typedArrayObtainStyledAttributes.getDimension(R.styleable.DrawerArrowToggle_gapBetweenBars, BitmapDescriptorFactory.HUE_RED)));
+        setGapSize(Math.round(typedArrayObtainStyledAttributes.getDimension(R.styleable.DrawerArrowToggle_gapBetweenBars, 0.0f)));
         this.mSize = typedArrayObtainStyledAttributes.getDimensionPixelSize(R.styleable.DrawerArrowToggle_drawableSize, 0);
-        this.mBarLength = Math.round(typedArrayObtainStyledAttributes.getDimension(R.styleable.DrawerArrowToggle_barLength, BitmapDescriptorFactory.HUE_RED));
-        this.mArrowHeadLength = Math.round(typedArrayObtainStyledAttributes.getDimension(R.styleable.DrawerArrowToggle_arrowHeadLength, BitmapDescriptorFactory.HUE_RED));
-        this.mArrowShaftLength = typedArrayObtainStyledAttributes.getDimension(R.styleable.DrawerArrowToggle_arrowShaftLength, BitmapDescriptorFactory.HUE_RED);
+        this.mBarLength = Math.round(typedArrayObtainStyledAttributes.getDimension(R.styleable.DrawerArrowToggle_barLength, 0.0f));
+        this.mArrowHeadLength = Math.round(typedArrayObtainStyledAttributes.getDimension(R.styleable.DrawerArrowToggle_arrowHeadLength, 0.0f));
+        this.mArrowShaftLength = typedArrayObtainStyledAttributes.getDimension(R.styleable.DrawerArrowToggle_arrowShaftLength, 0.0f);
         typedArrayObtainStyledAttributes.recycle();
     }
 
@@ -183,8 +182,8 @@ public class DrawerArrowDrawable extends Drawable {
         float f = this.mArrowHeadLength;
         float fLerp = lerp(this.mBarLength, (float) Math.sqrt(f * f * 2.0f), this.mProgress);
         float fLerp2 = lerp(this.mBarLength, this.mArrowShaftLength, this.mProgress);
-        float fRound = Math.round(lerp(BitmapDescriptorFactory.HUE_RED, this.mMaxCutForBarSize, this.mProgress));
-        float fLerp3 = lerp(BitmapDescriptorFactory.HUE_RED, ARROW_HEAD_ANGLE, this.mProgress);
+        float fRound = Math.round(lerp(0.0f, this.mMaxCutForBarSize, this.mProgress));
+        float fLerp3 = lerp(0.0f, ARROW_HEAD_ANGLE, this.mProgress);
         float fLerp4 = lerp(z ? 0.0f : -180.0f, z ? 180.0f : 0.0f, this.mProgress);
         double d = fLerp;
         double d2 = fLerp3;
@@ -194,8 +193,8 @@ public class DrawerArrowDrawable extends Drawable {
         this.mPath.rewind();
         float fLerp5 = lerp(this.mBarGap + this.mPaint.getStrokeWidth(), -this.mMaxCutForBarSize, this.mProgress);
         float f2 = (-fLerp2) / 2.0f;
-        this.mPath.moveTo(f2 + fRound, BitmapDescriptorFactory.HUE_RED);
-        this.mPath.rLineTo(fLerp2 - (fRound * 2.0f), BitmapDescriptorFactory.HUE_RED);
+        this.mPath.moveTo(f2 + fRound, 0.0f);
+        this.mPath.rLineTo(fLerp2 - (fRound * 2.0f), 0.0f);
         this.mPath.moveTo(f2, fLerp5);
         this.mPath.rLineTo(fRound2, fRound3);
         this.mPath.moveTo(f2, -fLerp5);
@@ -239,12 +238,12 @@ public class DrawerArrowDrawable extends Drawable {
         return this.mSize;
     }
 
-    @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d)
+    @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 1.0d)
     public float getProgress() {
         return this.mProgress;
     }
 
-    public void setProgress(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d) float f) {
+    public void setProgress(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 1.0d) float f) {
         if (this.mProgress != f) {
             this.mProgress = f;
             invalidateSelf();

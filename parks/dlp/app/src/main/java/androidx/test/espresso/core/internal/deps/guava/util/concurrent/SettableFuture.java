@@ -1,6 +1,6 @@
 package androidx.test.espresso.core.internal.deps.guava.util.concurrent;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class SettableFuture<V> extends AbstractFuture.TrustedFuture<V> {
     private SettableFuture() {
     }

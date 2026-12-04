@@ -5,10 +5,11 @@ import android.content.ServiceConnection;
 import android.os.Handler;
 import android.os.Looper;
 import com.google.android.gms.common.stats.ConnectionTracker;
+import com.google.android.gms.location.DeviceOrientationRequest;
 import java.util.HashMap;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzs extends GmsClientSupervisor {
     private final HashMap zzb = new HashMap();
     private final Context zzc;
@@ -25,7 +26,7 @@ final class zzs extends GmsClientSupervisor {
         this.zzc = context.getApplicationContext();
         this.zzd = new com.google.android.gms.internal.common.zzi(looper, zzrVar);
         this.zzf = ConnectionTracker.getInstance();
-        this.zzg = 5000L;
+        this.zzg = DeviceOrientationRequest.OUTPUT_PERIOD_FAST;
         this.zzh = 300000L;
         this.zzi = executor;
     }

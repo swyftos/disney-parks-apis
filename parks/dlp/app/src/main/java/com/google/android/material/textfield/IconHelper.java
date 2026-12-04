@@ -11,21 +11,24 @@ import com.appdynamics.eumagent.runtime.InstrumentationCallbacks;
 import com.google.android.material.internal.CheckableImageButton;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class IconHelper {
     static void setCompatRippleBackgroundIfNeeded(CheckableImageButton checkableImageButton) {
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     static void setIconOnClickListener(CheckableImageButton checkableImageButton, View.OnClickListener onClickListener, View.OnLongClickListener onLongClickListener) {
         InstrumentationCallbacks.setOnClickListenerCalled(checkableImageButton, onClickListener);
         setIconClickable(checkableImageButton, onLongClickListener);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     static void setIconOnLongClickListener(CheckableImageButton checkableImageButton, View.OnLongClickListener onLongClickListener) {
         checkableImageButton.setOnLongClickListener(onLongClickListener);
         setIconClickable(checkableImageButton, onLongClickListener);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private static void setIconClickable(CheckableImageButton checkableImageButton, View.OnLongClickListener onLongClickListener) {
         boolean zHasOnClickListeners = ViewCompat.hasOnClickListeners(checkableImageButton);
         boolean z = onLongClickListener != null;
@@ -37,6 +40,7 @@ abstract class IconHelper {
         ViewCompat.setImportantForAccessibility(checkableImageButton, z2 ? 1 : 2);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     static void applyIconTint(TextInputLayout textInputLayout, CheckableImageButton checkableImageButton, ColorStateList colorStateList, PorterDuff.Mode mode) {
         Drawable drawable = checkableImageButton.getDrawable();
         if (drawable != null) {
@@ -55,6 +59,7 @@ abstract class IconHelper {
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     static void refreshIconDrawableState(TextInputLayout textInputLayout, CheckableImageButton checkableImageButton, ColorStateList colorStateList) {
         Drawable drawable = checkableImageButton.getDrawable();
         if (checkableImageButton.getDrawable() == null || colorStateList == null || !colorStateList.isStateful()) {
@@ -66,6 +71,7 @@ abstract class IconHelper {
         checkableImageButton.setImageDrawable(drawableMutate);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private static int[] mergeIconState(TextInputLayout textInputLayout, CheckableImageButton checkableImageButton) {
         int[] drawableState = textInputLayout.getDrawableState();
         int[] drawableState2 = checkableImageButton.getDrawableState();
@@ -75,11 +81,13 @@ abstract class IconHelper {
         return iArrCopyOf;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     static void setIconMinSize(CheckableImageButton checkableImageButton, int i) {
         checkableImageButton.setMinimumWidth(i);
         checkableImageButton.setMinimumHeight(i);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     static void setIconScaleType(CheckableImageButton checkableImageButton, ImageView.ScaleType scaleType) {
         checkableImageButton.setScaleType(scaleType);
     }

@@ -17,7 +17,6 @@ import com.facebook.react.bridge.UiThreadUtil;
 import com.facebook.react.uimanager.UIManagerHelper;
 import com.facebook.react.uimanager.events.Event;
 import com.facebook.react.uimanager.events.EventDispatcher;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.swmansion.rnscreens.events.HeaderBackButtonClickedEvent;
 import com.swmansion.rnscreens.events.ScreenAppearEvent;
 import com.swmansion.rnscreens.events.ScreenDisappearEvent;
@@ -26,7 +25,7 @@ import com.swmansion.rnscreens.events.ScreenTransitionProgressEvent;
 import com.swmansion.rnscreens.events.ScreenWillAppearEvent;
 import com.swmansion.rnscreens.events.ScreenWillDisappearEvent;
 import com.swmansion.rnscreens.ext.ViewExtKt;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
+import com.tagcommander.lib.p000serverside.schemas.TCEventPropertiesNames;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -40,8 +39,8 @@ import kotlin.jvm.internal.SourceDebugExtension;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes4.dex */
-@Metadata(m1835d1 = {"\u0000h\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0007\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0017\b\u0016\u0018\u0000 E2\u00020\u00012\u00020\u0002:\u0003CDEB\t\b\u0016¢\u0006\u0004\b\u0003\u0010\u0004B\u0011\b\u0017\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0003\u0010\u0007J\b\u0010\u001c\u001a\u00020\u001dH\u0016J&\u0010\u001e\u001a\u0004\u0018\u00010\u001f2\u0006\u0010 \u001a\u00020!2\b\u0010\"\u001a\u0004\u0018\u00010#2\b\u0010$\u001a\u0004\u0018\u00010%H\u0016J\b\u0010&\u001a\u00020\u001dH\u0016J\b\u0010'\u001a\u00020\u001dH\u0002J\b\u0010(\u001a\u00020\u0016H\u0016J\n\u0010)\u001a\u0004\u0018\u00010*H\u0016J\n\u0010+\u001a\u0004\u0018\u00010,H\u0016J\u0010\u0010-\u001a\u00020\u00162\u0006\u0010.\u001a\u00020/H\u0016J\u0010\u00100\u001a\u00020\u001d2\u0006\u0010.\u001a\u00020/H\u0016J\b\u00101\u001a\u00020\u001dH\u0002J\b\u00102\u001a\u00020\u001dH\u0002J\b\u00103\u001a\u00020\u001dH\u0002J\b\u00104\u001a\u00020\u001dH\u0002J\u0018\u00105\u001a\u00020\u001d2\u0006\u0010.\u001a\u00020/2\u0006\u00106\u001a\u00020\u0002H\u0016J\u0010\u00107\u001a\u00020\u001d2\u0006\u0010.\u001a\u00020/H\u0016J\b\u00108\u001a\u00020\u001dH\u0016J\u0018\u00109\u001a\u00020\u001d2\u0006\u0010:\u001a\u00020\u00182\u0006\u0010;\u001a\u00020\u0016H\u0016J\u0010\u0010<\u001a\u00020\u001d2\u0006\u0010\"\u001a\u00020\u0012H\u0016J\u0010\u0010=\u001a\u00020\u001d2\u0006\u0010\"\u001a\u00020\u0012H\u0016J\b\u0010>\u001a\u00020\u001dH\u0016J\b\u0010?\u001a\u00020\u001dH\u0016J\u0010\u0010@\u001a\u00020\u001d2\u0006\u0010A\u001a\u00020\u0016H\u0002J\b\u0010B\u001a\u00020\u001dH\u0016R\u0014\u0010\b\u001a\u00020\u00018VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\t\u0010\nR \u0010\u000b\u001a\u00020\u0006X\u0096.¢\u0006\u0014\n\u0000\u0012\u0004\b\f\u0010\u0004\u001a\u0004\b\r\u0010\u000e\"\u0004\b\u000f\u0010\u0007R\u001a\u0010\u0010\u001a\b\u0012\u0004\u0012\u00020\u00120\u0011X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014R\u000e\u0010\u0015\u001a\u00020\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001b\u001a\u00020\u0016X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006F"}, m1836d2 = {"Lcom/swmansion/rnscreens/ScreenFragment;", "Landroidx/fragment/app/Fragment;", "Lcom/swmansion/rnscreens/ScreenFragmentWrapper;", "<init>", "()V", "screenView", "Lcom/swmansion/rnscreens/Screen;", "(Lcom/swmansion/rnscreens/Screen;)V", "fragment", "getFragment", "()Landroidx/fragment/app/Fragment;", TCEventPropertiesNames.TCD_SCREEN, "getScreen$annotations", "getScreen", "()Lcom/swmansion/rnscreens/Screen;", "setScreen", "childScreenContainers", "", "Lcom/swmansion/rnscreens/ScreenContainer;", "getChildScreenContainers", "()Ljava/util/List;", "shouldUpdateOnResume", "", "transitionProgress", "", "canDispatchWillAppear", "canDispatchAppear", "isTransitioning", "onResume", "", "onCreateView", "Landroid/view/View;", "inflater", "Landroid/view/LayoutInflater;", "container", "Landroid/view/ViewGroup;", "savedInstanceState", "Landroid/os/Bundle;", "onContainerUpdate", "updateWindowTraits", "isTranslucent", "tryGetActivity", "Landroid/app/Activity;", "tryGetContext", "Lcom/facebook/react/bridge/ReactContext;", "canDispatchLifecycleEvent", "event", "Lcom/swmansion/rnscreens/ScreenFragment$ScreenLifecycleEvent;", "updateLastEventDispatched", "dispatchOnWillAppear", "dispatchOnAppear", "dispatchOnWillDisappear", "dispatchOnDisappear", "dispatchLifecycleEvent", "fragmentWrapper", "dispatchLifecycleEventInChildContainers", "dispatchHeaderBackButtonClickedEvent", "dispatchTransitionProgressEvent", "alpha", "closing", "addChildScreenContainer", "removeChildScreenContainer", "onViewAnimationStart", "onViewAnimationEnd", "dispatchViewAnimationEvent", "animationEnd", "onDestroy", "ScreenLifecycleEvent", "ScreensFrameLayout", "Companion", "react-native-screens_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
+@Metadata(d1 = {"\u0000h\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0007\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0017\b\u0016\u0018\u0000 E2\u00020\u00012\u00020\u0002:\u0003CDEB\t\b\u0016¢\u0006\u0004\b\u0003\u0010\u0004B\u0011\b\u0017\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0003\u0010\u0007J\b\u0010\u001c\u001a\u00020\u001dH\u0016J&\u0010\u001e\u001a\u0004\u0018\u00010\u001f2\u0006\u0010 \u001a\u00020!2\b\u0010\"\u001a\u0004\u0018\u00010#2\b\u0010$\u001a\u0004\u0018\u00010%H\u0016J\b\u0010&\u001a\u00020\u001dH\u0016J\b\u0010'\u001a\u00020\u001dH\u0002J\b\u0010(\u001a\u00020\u0016H\u0016J\n\u0010)\u001a\u0004\u0018\u00010*H\u0016J\n\u0010+\u001a\u0004\u0018\u00010,H\u0016J\u0010\u0010-\u001a\u00020\u00162\u0006\u0010.\u001a\u00020/H\u0016J\u0010\u00100\u001a\u00020\u001d2\u0006\u0010.\u001a\u00020/H\u0016J\b\u00101\u001a\u00020\u001dH\u0002J\b\u00102\u001a\u00020\u001dH\u0002J\b\u00103\u001a\u00020\u001dH\u0002J\b\u00104\u001a\u00020\u001dH\u0002J\u0018\u00105\u001a\u00020\u001d2\u0006\u0010.\u001a\u00020/2\u0006\u00106\u001a\u00020\u0002H\u0016J\u0010\u00107\u001a\u00020\u001d2\u0006\u0010.\u001a\u00020/H\u0016J\b\u00108\u001a\u00020\u001dH\u0016J\u0018\u00109\u001a\u00020\u001d2\u0006\u0010:\u001a\u00020\u00182\u0006\u0010;\u001a\u00020\u0016H\u0016J\u0010\u0010<\u001a\u00020\u001d2\u0006\u0010\"\u001a\u00020\u0012H\u0016J\u0010\u0010=\u001a\u00020\u001d2\u0006\u0010\"\u001a\u00020\u0012H\u0016J\b\u0010>\u001a\u00020\u001dH\u0016J\b\u0010?\u001a\u00020\u001dH\u0016J\u0010\u0010@\u001a\u00020\u001d2\u0006\u0010A\u001a\u00020\u0016H\u0002J\b\u0010B\u001a\u00020\u001dH\u0016R\u0014\u0010\b\u001a\u00020\u00018VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\t\u0010\nR \u0010\u000b\u001a\u00020\u0006X\u0096.¢\u0006\u0014\n\u0000\u0012\u0004\b\f\u0010\u0004\u001a\u0004\b\r\u0010\u000e\"\u0004\b\u000f\u0010\u0007R\u001a\u0010\u0010\u001a\b\u0012\u0004\u0012\u00020\u00120\u0011X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014R\u000e\u0010\u0015\u001a\u00020\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001b\u001a\u00020\u0016X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006F"}, d2 = {"Lcom/swmansion/rnscreens/ScreenFragment;", "Landroidx/fragment/app/Fragment;", "Lcom/swmansion/rnscreens/ScreenFragmentWrapper;", "<init>", "()V", "screenView", "Lcom/swmansion/rnscreens/Screen;", "(Lcom/swmansion/rnscreens/Screen;)V", "fragment", "getFragment", "()Landroidx/fragment/app/Fragment;", TCEventPropertiesNames.TCD_SCREEN, "getScreen$annotations", "getScreen", "()Lcom/swmansion/rnscreens/Screen;", "setScreen", "childScreenContainers", "", "Lcom/swmansion/rnscreens/ScreenContainer;", "getChildScreenContainers", "()Ljava/util/List;", "shouldUpdateOnResume", "", "transitionProgress", "", "canDispatchWillAppear", "canDispatchAppear", "isTransitioning", "onResume", "", "onCreateView", "Landroid/view/View;", "inflater", "Landroid/view/LayoutInflater;", "container", "Landroid/view/ViewGroup;", "savedInstanceState", "Landroid/os/Bundle;", "onContainerUpdate", "updateWindowTraits", "isTranslucent", "tryGetActivity", "Landroid/app/Activity;", "tryGetContext", "Lcom/facebook/react/bridge/ReactContext;", "canDispatchLifecycleEvent", "event", "Lcom/swmansion/rnscreens/ScreenFragment$ScreenLifecycleEvent;", "updateLastEventDispatched", "dispatchOnWillAppear", "dispatchOnAppear", "dispatchOnWillDisappear", "dispatchOnDisappear", "dispatchLifecycleEvent", "fragmentWrapper", "dispatchLifecycleEventInChildContainers", "dispatchHeaderBackButtonClickedEvent", "dispatchTransitionProgressEvent", "alpha", "closing", "addChildScreenContainer", "removeChildScreenContainer", "onViewAnimationStart", "onViewAnimationEnd", "dispatchViewAnimationEvent", "animationEnd", "onDestroy", "ScreenLifecycleEvent", "ScreensFrameLayout", "Companion", "react-native-screens_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nScreenFragment.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ScreenFragment.kt\ncom/swmansion/rnscreens/ScreenFragment\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 3 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,353:1\n1#2:354\n774#3:355\n865#3,2:356\n1863#3,2:358\n*S KotlinDebug\n*F\n+ 1 ScreenFragment.kt\ncom/swmansion/rnscreens/ScreenFragment\n*L\n233#1:355\n233#1:356,2\n233#1:358,2\n*E\n"})
 public class ScreenFragment extends Fragment implements ScreenFragmentWrapper {
 
@@ -61,7 +60,7 @@ public class ScreenFragment extends Fragment implements ScreenFragmentWrapper {
     private boolean shouldUpdateOnResume;
     private float transitionProgress;
 
-    @Metadata(m1835d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\u0007\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003j\u0002\b\u0004j\u0002\b\u0005j\u0002\b\u0006j\u0002\b\u0007¨\u0006\b"}, m1836d2 = {"Lcom/swmansion/rnscreens/ScreenFragment$ScreenLifecycleEvent;", "", "<init>", "(Ljava/lang/String;I)V", "DID_APPEAR", "WILL_APPEAR", "DID_DISAPPEAR", "WILL_DISAPPEAR", "react-native-screens_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\u0007\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003j\u0002\b\u0004j\u0002\b\u0005j\u0002\b\u0006j\u0002\b\u0007¨\u0006\b"}, d2 = {"Lcom/swmansion/rnscreens/ScreenFragment$ScreenLifecycleEvent;", "", "<init>", "(Ljava/lang/String;I)V", "DID_APPEAR", "WILL_APPEAR", "DID_DISAPPEAR", "WILL_DISAPPEAR", "react-native-screens_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
     public enum ScreenLifecycleEvent {
         DID_APPEAR,
         WILL_APPEAR,
@@ -76,7 +75,7 @@ public class ScreenFragment extends Fragment implements ScreenFragmentWrapper {
         }
     }
 
-    @Metadata(m1837k = 3, m1838mv = {2, 0, 0}, m1840xi = 48)
+    @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
     public /* synthetic */ class WhenMappings {
         public static final /* synthetic */ int[] $EnumSwitchMapping$0;
 
@@ -116,23 +115,17 @@ public class ScreenFragment extends Fragment implements ScreenFragmentWrapper {
         return false;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.fragment.app.Fragment
-    public void onPause() {
+    protected void onPause() {
         InstrumentationCallbacks.onPauseCalled(this);
         super.onPause();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.fragment.app.Fragment
-    public void onStart() {
+    protected void onStart() {
         InstrumentationCallbacks.onStartCalled(this);
         super.onStart();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.fragment.app.Fragment
-    public void onStop() {
+    protected void onStop() {
         InstrumentationCallbacks.onStopCalled(this);
         super.onStop();
     }
@@ -169,16 +162,15 @@ public class ScreenFragment extends Fragment implements ScreenFragmentWrapper {
     }
 
     @SuppressLint({"ValidFragment"})
-    public ScreenFragment(@NotNull Screen screenView) {
-        Intrinsics.checkNotNullParameter(screenView, "screenView");
+    public ScreenFragment(@NotNull Screen screen) {
+        Intrinsics.checkNotNullParameter(screen, "screenView");
         this.childScreenContainers = new ArrayList();
         this.transitionProgress = -1.0f;
         this.canDispatchWillAppear = true;
         this.canDispatchAppear = true;
-        setScreen(screenView);
+        setScreen(screen);
     }
 
-    @Override // androidx.fragment.app.Fragment
     public void onResume() {
         InstrumentationCallbacks.onResumeCalled(this);
         super.onResume();
@@ -188,7 +180,6 @@ public class ScreenFragment extends Fragment implements ScreenFragmentWrapper {
         }
     }
 
-    @Override // androidx.fragment.app.Fragment
     @Nullable
     public View onCreateView(@NotNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         Intrinsics.checkNotNullParameter(inflater, "inflater");
@@ -202,12 +193,12 @@ public class ScreenFragment extends Fragment implements ScreenFragmentWrapper {
         return screensFrameLayout;
     }
 
-    @Metadata(m1835d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\b\u0002\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\b\u0010\u0006\u001a\u00020\u0007H\u0016¨\u0006\b"}, m1836d2 = {"Lcom/swmansion/rnscreens/ScreenFragment$ScreensFrameLayout;", "Landroid/widget/FrameLayout;", "context", "Landroid/content/Context;", "<init>", "(Landroid/content/Context;)V", "clearFocus", "", "react-native-screens_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\b\u0002\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\b\u0010\u0006\u001a\u00020\u0007H\u0016¨\u0006\b"}, d2 = {"Lcom/swmansion/rnscreens/ScreenFragment$ScreensFrameLayout;", "Landroid/widget/FrameLayout;", TCEventPropertiesNames.TCE_CONTEXT, "Landroid/content/Context;", "<init>", "(Landroid/content/Context;)V", "clearFocus", "", "react-native-screens_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
     private static final class ScreensFrameLayout extends FrameLayout {
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public ScreensFrameLayout(@NotNull Context context) {
             super(context);
-            Intrinsics.checkNotNullParameter(context, "context");
+            Intrinsics.checkNotNullParameter(context, TCEventPropertiesNames.TCE_CONTEXT);
         }
 
         @Override // android.view.ViewGroup, android.view.View
@@ -224,7 +215,7 @@ public class ScreenFragment extends Fragment implements ScreenFragmentWrapper {
     }
 
     private final void updateWindowTraits() {
-        FragmentActivity activity = getActivity();
+        Activity activity = getActivity();
         if (activity == null) {
             this.shouldUpdateOnResume = true;
         } else {
@@ -241,9 +232,9 @@ public class ScreenFragment extends Fragment implements ScreenFragmentWrapper {
         if (activity2 != null) {
             return activity2;
         }
-        Context context = getScreen().getContext();
+        ReactContext context = getScreen().getContext();
         if (context instanceof ReactContext) {
-            ReactContext reactContext = (ReactContext) context;
+            ReactContext reactContext = context;
             if (reactContext.getCurrentActivity() != null) {
                 return reactContext.getCurrentActivity();
             }
@@ -260,30 +251,31 @@ public class ScreenFragment extends Fragment implements ScreenFragmentWrapper {
     @Nullable
     public ReactContext tryGetContext() {
         if (getContext() instanceof ReactContext) {
-            Context context = getContext();
+            ReactContext context = getContext();
             Intrinsics.checkNotNull(context, "null cannot be cast to non-null type com.facebook.react.bridge.ReactContext");
-            return (ReactContext) context;
+            return context;
         }
         if (getScreen().getContext() instanceof ReactContext) {
-            Context context2 = getScreen().getContext();
+            ReactContext context2 = getScreen().getContext();
             Intrinsics.checkNotNull(context2, "null cannot be cast to non-null type com.facebook.react.bridge.ReactContext");
-            return (ReactContext) context2;
+            return context2;
         }
         for (ViewParent container = getScreen().getContainer(); container != null; container = container.getParent()) {
             if (container instanceof Screen) {
                 Screen screen = (Screen) container;
                 if (screen.getContext() instanceof ReactContext) {
-                    Context context3 = screen.getContext();
+                    ReactContext context3 = screen.getContext();
                     Intrinsics.checkNotNull(context3, "null cannot be cast to non-null type com.facebook.react.bridge.ReactContext");
-                    return (ReactContext) context3;
+                    return context3;
                 }
             }
         }
         return null;
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
     @Override // com.swmansion.rnscreens.ScreenEventDispatcher
-    public boolean canDispatchLifecycleEvent(@NotNull ScreenLifecycleEvent event) {
+    public boolean canDispatchLifecycleEvent(@NotNull ScreenLifecycleEvent event) throws NoWhenBranchMatchedException {
         Intrinsics.checkNotNullParameter(event, "event");
         int i = WhenMappings.$EnumSwitchMapping$0[event.ordinal()];
         if (i == 1) {
@@ -305,8 +297,9 @@ public class ScreenFragment extends Fragment implements ScreenFragmentWrapper {
         return false;
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
     @Override // com.swmansion.rnscreens.ScreenEventDispatcher
-    public void updateLastEventDispatched(@NotNull ScreenLifecycleEvent event) {
+    public void updateLastEventDispatched(@NotNull ScreenLifecycleEvent event) throws NoWhenBranchMatchedException {
         Intrinsics.checkNotNullParameter(event, "event");
         int i = WhenMappings.$EnumSwitchMapping$0[event.ordinal()];
         if (i == 1) {
@@ -325,29 +318,34 @@ public class ScreenFragment extends Fragment implements ScreenFragmentWrapper {
         }
     }
 
-    private final void dispatchOnWillAppear() {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
+    private final void dispatchOnWillAppear() throws NoWhenBranchMatchedException {
         dispatchLifecycleEvent(ScreenLifecycleEvent.WILL_APPEAR, this);
-        dispatchTransitionProgressEvent(BitmapDescriptorFactory.HUE_RED, false);
+        dispatchTransitionProgressEvent(0.0f, false);
     }
 
-    private final void dispatchOnAppear() {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
+    private final void dispatchOnAppear() throws NoWhenBranchMatchedException {
         dispatchLifecycleEvent(ScreenLifecycleEvent.DID_APPEAR, this);
         dispatchTransitionProgressEvent(1.0f, false);
     }
 
-    private final void dispatchOnWillDisappear() {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
+    private final void dispatchOnWillDisappear() throws NoWhenBranchMatchedException {
         dispatchLifecycleEvent(ScreenLifecycleEvent.WILL_DISAPPEAR, this);
-        dispatchTransitionProgressEvent(BitmapDescriptorFactory.HUE_RED, true);
+        dispatchTransitionProgressEvent(0.0f, true);
     }
 
-    private final void dispatchOnDisappear() {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
+    private final void dispatchOnDisappear() throws NoWhenBranchMatchedException {
         dispatchLifecycleEvent(ScreenLifecycleEvent.DID_DISAPPEAR, this);
         dispatchTransitionProgressEvent(1.0f, true);
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
     @Override // com.swmansion.rnscreens.ScreenEventDispatcher
-    public void dispatchLifecycleEvent(@NotNull ScreenLifecycleEvent event, @NotNull ScreenFragmentWrapper fragmentWrapper) {
-        Event<?> screenWillAppearEvent;
+    public void dispatchLifecycleEvent(@NotNull ScreenLifecycleEvent event, @NotNull ScreenFragmentWrapper fragmentWrapper) throws NoWhenBranchMatchedException {
+        Event screenWillAppearEvent;
         Intrinsics.checkNotNullParameter(event, "event");
         Intrinsics.checkNotNullParameter(fragmentWrapper, "fragmentWrapper");
         Fragment fragment = fragmentWrapper.getFragment();
@@ -370,9 +368,9 @@ public class ScreenFragment extends Fragment implements ScreenFragmentWrapper {
                     }
                     screenWillAppearEvent = new ScreenDisappearEvent(surfaceId, screen.getId());
                 }
-                Context context = getScreen().getContext();
+                ReactContext context = getScreen().getContext();
                 Intrinsics.checkNotNull(context, "null cannot be cast to non-null type com.facebook.react.bridge.ReactContext");
-                EventDispatcher eventDispatcherForReactTag = UIManagerHelper.getEventDispatcherForReactTag((ReactContext) context, getScreen().getId());
+                EventDispatcher eventDispatcherForReactTag = UIManagerHelper.getEventDispatcherForReactTag(context, getScreen().getId());
                 if (eventDispatcherForReactTag != null) {
                     eventDispatcherForReactTag.dispatchEvent(screenWillAppearEvent);
                 }
@@ -381,8 +379,9 @@ public class ScreenFragment extends Fragment implements ScreenFragmentWrapper {
         }
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
     @Override // com.swmansion.rnscreens.ScreenEventDispatcher
-    public void dispatchLifecycleEventInChildContainers(@NotNull ScreenLifecycleEvent event) {
+    public void dispatchLifecycleEventInChildContainers(@NotNull ScreenLifecycleEvent event) throws NoWhenBranchMatchedException {
         ScreenFragmentWrapper fragmentWrapper;
         Intrinsics.checkNotNullParameter(event, "event");
         List<ScreenContainer> childScreenContainers = getChildScreenContainers();
@@ -403,9 +402,9 @@ public class ScreenFragment extends Fragment implements ScreenFragmentWrapper {
 
     @Override // com.swmansion.rnscreens.ScreenEventDispatcher
     public void dispatchHeaderBackButtonClickedEvent() {
-        Context context = getScreen().getContext();
+        ReactContext context = getScreen().getContext();
         Intrinsics.checkNotNull(context, "null cannot be cast to non-null type com.facebook.react.bridge.ReactContext");
-        ReactContext reactContext = (ReactContext) context;
+        ReactContext reactContext = context;
         int surfaceId = UIManagerHelper.getSurfaceId(reactContext);
         EventDispatcher eventDispatcherForReactTag = UIManagerHelper.getEventDispatcherForReactTag(reactContext, getScreen().getId());
         if (eventDispatcherForReactTag != null) {
@@ -418,15 +417,15 @@ public class ScreenFragment extends Fragment implements ScreenFragmentWrapper {
         if (!(this instanceof ScreenStackFragment) || this.transitionProgress == alpha) {
             return;
         }
-        float fMax = Math.max(BitmapDescriptorFactory.HUE_RED, Math.min(1.0f, alpha));
+        float fMax = Math.max(0.0f, Math.min(1.0f, alpha));
         this.transitionProgress = fMax;
         short coalescingKey = INSTANCE.getCoalescingKey(fMax);
         ScreenStackFragment screenStackFragment = (ScreenStackFragment) this;
         ScreenContainer container = screenStackFragment.getScreen().getContainer();
         boolean goingForward = container instanceof ScreenStack ? ((ScreenStack) container).getGoingForward() : false;
-        Context context = screenStackFragment.getScreen().getContext();
+        ReactContext context = screenStackFragment.getScreen().getContext();
         Intrinsics.checkNotNull(context, "null cannot be cast to non-null type com.facebook.react.bridge.ReactContext");
-        ReactContext reactContext = (ReactContext) context;
+        ReactContext reactContext = context;
         EventDispatcher eventDispatcherForReactTag = UIManagerHelper.getEventDispatcherForReactTag(reactContext, screenStackFragment.getScreen().getId());
         if (eventDispatcherForReactTag != null) {
             eventDispatcherForReactTag.dispatchEvent(new ScreenTransitionProgressEvent(UIManagerHelper.getSurfaceId(reactContext), screenStackFragment.getScreen().getId(), this.transitionProgress, closing, goingForward, coalescingKey));
@@ -445,24 +444,28 @@ public class ScreenFragment extends Fragment implements ScreenFragmentWrapper {
         getChildScreenContainers().remove(container);
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
     @Override // com.swmansion.rnscreens.ScreenFragmentWrapper
-    public void onViewAnimationStart() {
+    public void onViewAnimationStart() throws NoWhenBranchMatchedException {
         dispatchViewAnimationEvent(false);
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
     @Override // com.swmansion.rnscreens.ScreenFragmentWrapper
-    public void onViewAnimationEnd() {
+    public void onViewAnimationEnd() throws NoWhenBranchMatchedException {
         dispatchViewAnimationEvent(true);
     }
 
-    private final void dispatchViewAnimationEvent(final boolean animationEnd) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
+    private final void dispatchViewAnimationEvent(final boolean animationEnd) throws NoWhenBranchMatchedException {
         this.isTransitioning = !animationEnd;
         Fragment parentFragment = getParentFragment();
         if (parentFragment == null || ((parentFragment instanceof ScreenFragment) && !((ScreenFragment) parentFragment).isTransitioning)) {
             if (isResumed()) {
                 UiThreadUtil.runOnUiThread(new Runnable() { // from class: com.swmansion.rnscreens.ScreenFragment$$ExternalSyntheticLambda0
+                    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
                     @Override // java.lang.Runnable
-                    public final void run() {
+                    public final void run() throws NoWhenBranchMatchedException {
                         ScreenFragment.dispatchViewAnimationEvent$lambda$8(animationEnd, this);
                     }
                 });
@@ -475,7 +478,8 @@ public class ScreenFragment extends Fragment implements ScreenFragmentWrapper {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void dispatchViewAnimationEvent$lambda$8(boolean z, ScreenFragment screenFragment) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
+    public static final void dispatchViewAnimationEvent$lambda$8(boolean z, ScreenFragment screenFragment) throws NoWhenBranchMatchedException {
         if (z) {
             screenFragment.dispatchOnAppear();
         } else {
@@ -483,15 +487,14 @@ public class ScreenFragment extends Fragment implements ScreenFragmentWrapper {
         }
     }
 
-    @Override // androidx.fragment.app.Fragment
     public void onDestroy() {
         super.onDestroy();
         ScreenContainer container = getScreen().getContainer();
         if (container == null || !container.hasScreen(getScreen().getFragmentWrapper())) {
-            Context context = getScreen().getContext();
+            ReactContext context = getScreen().getContext();
             if (context instanceof ReactContext) {
                 int surfaceId = UIManagerHelper.getSurfaceId(context);
-                EventDispatcher eventDispatcherForReactTag = UIManagerHelper.getEventDispatcherForReactTag((ReactContext) context, getScreen().getId());
+                EventDispatcher eventDispatcherForReactTag = UIManagerHelper.getEventDispatcherForReactTag(context, getScreen().getId());
                 if (eventDispatcherForReactTag != null) {
                     eventDispatcherForReactTag.dispatchEvent(new ScreenDismissedEvent(surfaceId, getScreen().getId()));
                 }
@@ -500,7 +503,7 @@ public class ScreenFragment extends Fragment implements ScreenFragmentWrapper {
         getChildScreenContainers().clear();
     }
 
-    @Metadata(m1835d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\n\n\u0000\n\u0002\u0010\u0007\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tR\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000¨\u0006\n"}, m1836d2 = {"Lcom/swmansion/rnscreens/ScreenFragment$Companion;", "", "<init>", "()V", "TAG", "", "getCoalescingKey", "", "progress", "", "react-native-screens_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\n\n\u0000\n\u0002\u0010\u0007\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tR\u000e\u0010\u0004\u001a\u00020\u0005X\u0086T¢\u0006\u0002\n\u0000¨\u0006\n"}, d2 = {"Lcom/swmansion/rnscreens/ScreenFragment$Companion;", "", "<init>", "()V", "TAG", "", "getCoalescingKey", "", "progress", "", "react-native-screens_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
@@ -508,7 +511,7 @@ public class ScreenFragment extends Fragment implements ScreenFragmentWrapper {
 
         public final short getCoalescingKey(float progress) {
             int i;
-            if (progress == BitmapDescriptorFactory.HUE_RED) {
+            if (progress == 0.0f) {
                 i = 1;
             } else {
                 i = progress == 1.0f ? 2 : 3;

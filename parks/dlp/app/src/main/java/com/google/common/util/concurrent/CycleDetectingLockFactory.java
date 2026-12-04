@@ -1,6 +1,5 @@
 package com.google.common.util.concurrent;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import com.google.common.annotations.GwtIncompatible;
 import com.google.common.annotations.J2ktIncompatible;
 import com.google.common.base.MoreObjects;
@@ -25,7 +24,7 @@ import java.util.concurrent.locks.ReentrantLock;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
 import java.util.logging.Level;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @J2ktIncompatible
 @GwtIncompatible
 public class CycleDetectingLockFactory {
@@ -134,7 +133,7 @@ public class CycleDetectingLockFactory {
     }
 
     private static String getLockName(Enum r2) {
-        return r2.getDeclaringClass().getSimpleName() + InstructionFileId.DOT + r2.name();
+        return r2.getDeclaringClass().getSimpleName() + "." + r2.name();
     }
 
     public static final class WithExplicitOrdering<E extends Enum<E>> extends CycleDetectingLockFactory {
@@ -178,7 +177,7 @@ public class CycleDetectingLockFactory {
 
     private static class ExampleStackTrace extends IllegalStateException {
         static final StackTraceElement[] EMPTY_STACK_TRACE = new StackTraceElement[0];
-        static final ImmutableSet EXCLUDED_CLASS_NAMES = ImmutableSet.m1566of(CycleDetectingLockFactory.class.getName(), ExampleStackTrace.class.getName(), LockGraphNode.class.getName());
+        static final ImmutableSet EXCLUDED_CLASS_NAMES = ImmutableSet.of(CycleDetectingLockFactory.class.getName(), ExampleStackTrace.class.getName(), LockGraphNode.class.getName());
 
         ExampleStackTrace(LockGraphNode lockGraphNode, LockGraphNode lockGraphNode2) {
             super(lockGraphNode.getLockName() + " -> " + lockGraphNode2.getLockName());

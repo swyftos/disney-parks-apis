@@ -1,5 +1,6 @@
 package androidx.media3.extractor.png;
 
+import androidx.media3.common.MimeTypes;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.extractor.Extractor;
 import androidx.media3.extractor.ExtractorInput;
@@ -8,10 +9,10 @@ import androidx.media3.extractor.PositionHolder;
 import androidx.media3.extractor.SingleSampleExtractor;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class PngExtractor implements Extractor {
-    private final SingleSampleExtractor imageExtractor = new SingleSampleExtractor(35152, 2, "image/png");
+    private final SingleSampleExtractor imageExtractor = new SingleSampleExtractor(35152, 2, MimeTypes.IMAGE_PNG);
 
     @Override // androidx.media3.extractor.Extractor
     public void release() {

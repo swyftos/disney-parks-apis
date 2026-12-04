@@ -1,6 +1,5 @@
 package com.contentsquare.android.error.analysis.network;
 
-import androidx.core.app.NotificationCompat;
 import com.contentsquare.android.core.features.logging.Logger;
 import com.contentsquare.android.error.analysis.ErrorAnalysis;
 import java.io.IOException;
@@ -12,8 +11,8 @@ import okhttp3.Callback;
 import okhttp3.Response;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes2.dex */
-@Metadata(m1835d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÆ\u0002\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0018\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\nH\u0007J\u0010\u0010\u000b\u001a\u00020\f2\u0006\u0010\u0007\u001a\u00020\bH\u0007R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\r"}, m1836d2 = {"Lcom/contentsquare/android/error/analysis/network/ErrorAnalysisOkHttpClient;", "", "()V", "logger", "Lcom/contentsquare/android/core/features/logging/Logger;", "enqueue", "", NotificationCompat.CATEGORY_CALL, "Lokhttp3/Call;", "callback", "Lokhttp3/Callback;", "execute", "Lokhttp3/Response;", "error-analysis_release"}, m1837k = 1, m1838mv = {1, 8, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÆ\u0002\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0018\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\nH\u0007J\u0010\u0010\u000b\u001a\u00020\f2\u0006\u0010\u0007\u001a\u00020\bH\u0007R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\r"}, d2 = {"Lcom/contentsquare/android/error/analysis/network/ErrorAnalysisOkHttpClient;", "", "()V", "logger", "Lcom/contentsquare/android/core/features/logging/Logger;", "enqueue", "", "call", "Lokhttp3/Call;", "callback", "Lokhttp3/Callback;", "execute", "Lokhttp3/Response;", "error-analysis_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
 public final class ErrorAnalysisOkHttpClient {
 
     @NotNull
@@ -50,7 +49,7 @@ public final class ErrorAnalysisOkHttpClient {
             ErrorAnalysisOkHttpClientKt.sendNetworkMetric(companion.getInstance(), responseExecute, jCurrentTimeMillis, System.currentTimeMillis());
             return responseExecute;
         } catch (IOException e) {
-            logger.m828d(e, "Exception received");
+            logger.d(e, "Exception received");
             throw e;
         }
     }

@@ -6,7 +6,7 @@ import kotlin.coroutines.jvm.internal.RestrictedSuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlin.sequences.SequenceScope;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class MutableScatterSet$MutableSetWrapper$iterator$1$iterator$1 extends RestrictedSuspendLambda implements Function2 {
     int I$0;
     int I$1;
@@ -28,16 +28,14 @@ final class MutableScatterSet$MutableSetWrapper$iterator$1$iterator$1 extends Re
         this.this$1 = mutableScatterSet$MutableSetWrapper$iterator$1;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Continuation create(Object obj, Continuation continuation) {
         MutableScatterSet$MutableSetWrapper$iterator$1$iterator$1 mutableScatterSet$MutableSetWrapper$iterator$1$iterator$1 = new MutableScatterSet$MutableSetWrapper$iterator$1$iterator$1(this.this$0, this.this$1, continuation);
         mutableScatterSet$MutableSetWrapper$iterator$1$iterator$1.L$0 = obj;
         return mutableScatterSet$MutableSetWrapper$iterator$1$iterator$1;
     }
 
-    @Override // kotlin.jvm.functions.Function2
     public final Object invoke(SequenceScope sequenceScope, Continuation continuation) {
-        return ((MutableScatterSet$MutableSetWrapper$iterator$1$iterator$1) create(sequenceScope, continuation)).invokeSuspend(Unit.INSTANCE);
+        return create(sequenceScope, continuation).invokeSuspend(Unit.INSTANCE);
     }
 
     /* JADX WARN: Code duplicated, block: B:13:0x0059  */
@@ -54,7 +52,6 @@ final class MutableScatterSet$MutableSetWrapper$iterator$1$iterator$1 extends Re
         	at jadx.core.utils.ErrorsCounter.error(ErrorsCounter.java:31)
         	at jadx.core.dex.attributes.nodes.NotificationAttrNode.addError(NotificationAttrNode.java:19)
         */
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final java.lang.Object invokeSuspend(java.lang.Object r23) {
         /*
             r22 = this;

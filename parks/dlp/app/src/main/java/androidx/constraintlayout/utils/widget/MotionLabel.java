@@ -28,10 +28,8 @@ import androidx.constraintlayout.motion.widget.Debug;
 import androidx.constraintlayout.motion.widget.FloatLayout;
 import androidx.constraintlayout.widget.R;
 import androidx.core.view.GravityCompat;
-import ch.qos.logback.core.net.SyslogConstants;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class MotionLabel extends View implements FloatLayout {
     static String TAG = "MotionLabel";
     private boolean mAutoSize;
@@ -89,11 +87,11 @@ public class MotionLabel extends View implements FloatLayout {
         this.mTextFillColor = 65535;
         this.mTextOutlineColor = 65535;
         this.mUseOutline = false;
-        this.mRoundPercent = BitmapDescriptorFactory.HUE_RED;
+        this.mRoundPercent = 0.0f;
         this.mRound = Float.NaN;
         this.mTextSize = 48.0f;
         this.mBaseTextSize = Float.NaN;
-        this.mTextOutlineThickness = BitmapDescriptorFactory.HUE_RED;
+        this.mTextOutlineThickness = 0.0f;
         this.mText = "Hello World";
         this.mNotBuilt = true;
         this.mTextBounds = new Rect();
@@ -106,8 +104,8 @@ public class MotionLabel extends View implements FloatLayout {
         this.mAutoSize = false;
         this.mTextureHeight = Float.NaN;
         this.mTextureWidth = Float.NaN;
-        this.mTextPanX = BitmapDescriptorFactory.HUE_RED;
-        this.mTextPanY = BitmapDescriptorFactory.HUE_RED;
+        this.mTextPanX = 0.0f;
+        this.mTextPanY = 0.0f;
         this.paintCache = new Paint();
         this.mTextureEffect = 0;
         this.mBackgroundPanX = Float.NaN;
@@ -124,11 +122,11 @@ public class MotionLabel extends View implements FloatLayout {
         this.mTextFillColor = 65535;
         this.mTextOutlineColor = 65535;
         this.mUseOutline = false;
-        this.mRoundPercent = BitmapDescriptorFactory.HUE_RED;
+        this.mRoundPercent = 0.0f;
         this.mRound = Float.NaN;
         this.mTextSize = 48.0f;
         this.mBaseTextSize = Float.NaN;
-        this.mTextOutlineThickness = BitmapDescriptorFactory.HUE_RED;
+        this.mTextOutlineThickness = 0.0f;
         this.mText = "Hello World";
         this.mNotBuilt = true;
         this.mTextBounds = new Rect();
@@ -141,8 +139,8 @@ public class MotionLabel extends View implements FloatLayout {
         this.mAutoSize = false;
         this.mTextureHeight = Float.NaN;
         this.mTextureWidth = Float.NaN;
-        this.mTextPanX = BitmapDescriptorFactory.HUE_RED;
-        this.mTextPanY = BitmapDescriptorFactory.HUE_RED;
+        this.mTextPanX = 0.0f;
+        this.mTextPanY = 0.0f;
         this.paintCache = new Paint();
         this.mTextureEffect = 0;
         this.mBackgroundPanX = Float.NaN;
@@ -159,11 +157,11 @@ public class MotionLabel extends View implements FloatLayout {
         this.mTextFillColor = 65535;
         this.mTextOutlineColor = 65535;
         this.mUseOutline = false;
-        this.mRoundPercent = BitmapDescriptorFactory.HUE_RED;
+        this.mRoundPercent = 0.0f;
         this.mRound = Float.NaN;
         this.mTextSize = 48.0f;
         this.mBaseTextSize = Float.NaN;
-        this.mTextOutlineThickness = BitmapDescriptorFactory.HUE_RED;
+        this.mTextOutlineThickness = 0.0f;
         this.mText = "Hello World";
         this.mNotBuilt = true;
         this.mTextBounds = new Rect();
@@ -176,8 +174,8 @@ public class MotionLabel extends View implements FloatLayout {
         this.mAutoSize = false;
         this.mTextureHeight = Float.NaN;
         this.mTextureWidth = Float.NaN;
-        this.mTextPanX = BitmapDescriptorFactory.HUE_RED;
-        this.mTextPanY = BitmapDescriptorFactory.HUE_RED;
+        this.mTextPanX = 0.0f;
+        this.mTextPanY = 0.0f;
         this.paintCache = new Paint();
         this.mTextureEffect = 0;
         this.mBackgroundPanX = Float.NaN;
@@ -311,27 +309,27 @@ public class MotionLabel extends View implements FloatLayout {
         if ((i & GravityCompat.RELATIVE_HORIZONTAL_GRAVITY_MASK) == 0) {
             i |= GravityCompat.START;
         }
-        if ((i & SyslogConstants.LOG_ALERT) == 0) {
+        if ((i & 112) == 0) {
             i |= 48;
         }
         if (i != this.mGravity) {
             invalidate();
         }
         this.mGravity = i;
-        int i2 = i & SyslogConstants.LOG_ALERT;
+        int i2 = i & 112;
         if (i2 == 48) {
             this.mTextPanY = -1.0f;
         } else if (i2 == 80) {
             this.mTextPanY = 1.0f;
         } else {
-            this.mTextPanY = BitmapDescriptorFactory.HUE_RED;
+            this.mTextPanY = 0.0f;
         }
         int i3 = i & GravityCompat.RELATIVE_HORIZONTAL_GRAVITY_MASK;
         if (i3 != 3) {
             if (i3 != 5) {
                 if (i3 != 8388611) {
                     if (i3 != 8388613) {
-                        this.mTextPanX = BitmapDescriptorFactory.HUE_RED;
+                        this.mTextPanX = 0.0f;
                         return;
                     }
                 }
@@ -392,7 +390,7 @@ public class MotionLabel extends View implements FloatLayout {
             String str = this.mText;
             int length = str.length();
             this.mPaint.getTextBounds(str, 0, length, this.mTextBounds);
-            this.mPaint.getTextPath(str, 0, length, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, this.mPath);
+            this.mPaint.getTextPath(str, 0, length, 0.0f, 0.0f, this.mPath);
             if (f != 1.0f) {
                 Log.v(TAG, Debug.getLoc() + " scale " + f);
                 Matrix matrix = new Matrix();
@@ -598,7 +596,6 @@ public class MotionLabel extends View implements FloatLayout {
         } else if (i == 3) {
             typefaceCreate = Typeface.MONOSPACE;
         }
-        float f = BitmapDescriptorFactory.HUE_RED;
         if (i2 > 0) {
             if (typefaceCreate == null) {
                 typefaceCreate2 = Typeface.defaultFromStyle(i2);
@@ -608,15 +605,11 @@ public class MotionLabel extends View implements FloatLayout {
             setTypeface(typefaceCreate2);
             int i3 = (~(typefaceCreate2 != null ? typefaceCreate2.getStyle() : 0)) & i2;
             this.mPaint.setFakeBoldText((i3 & 1) != 0);
-            TextPaint textPaint = this.mPaint;
-            if ((i3 & 2) != 0) {
-                f = -0.25f;
-            }
-            textPaint.setTextSkewX(f);
+            this.mPaint.setTextSkewX((i3 & 2) != 0 ? -0.25f : 0.0f);
             return;
         }
         this.mPaint.setFakeBoldText(false);
-        this.mPaint.setTextSkewX(BitmapDescriptorFactory.HUE_RED);
+        this.mPaint.setTextSkewX(0.0f);
         setTypeface(typefaceCreate);
     }
 
@@ -671,7 +664,7 @@ public class MotionLabel extends View implements FloatLayout {
     public void setRoundPercent(float f) {
         boolean z = this.mRoundPercent != f;
         this.mRoundPercent = f;
-        if (f != BitmapDescriptorFactory.HUE_RED) {
+        if (f != 0.0f) {
             if (this.mPath == null) {
                 this.mPath = new Path();
             }
@@ -694,7 +687,7 @@ public class MotionLabel extends View implements FloatLayout {
             int width = getWidth();
             int height = getHeight();
             float fMin = (Math.min(width, height) * this.mRoundPercent) / 2.0f;
-            this.mRect.set(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, width, height);
+            this.mRect.set(0.0f, 0.0f, width, height);
             this.mPath.reset();
             this.mPath.addRoundRect(this.mRect, fMin, fMin, Path.Direction.CW);
         } else {
@@ -716,7 +709,7 @@ public class MotionLabel extends View implements FloatLayout {
         }
         boolean z = this.mRound != f;
         this.mRound = f;
-        if (f != BitmapDescriptorFactory.HUE_RED) {
+        if (f != 0.0f) {
             if (this.mPath == null) {
                 this.mPath = new Path();
             }
@@ -734,7 +727,7 @@ public class MotionLabel extends View implements FloatLayout {
                 setOutlineProvider(viewOutlineProvider);
             }
             setClipToOutline(true);
-            this.mRect.set(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, getWidth(), getHeight());
+            this.mRect.set(0.0f, 0.0f, getWidth(), getHeight());
             this.mPath.reset();
             Path path = this.mPath;
             RectF rectF = this.mRect;
@@ -814,20 +807,16 @@ public class MotionLabel extends View implements FloatLayout {
     }
 
     private void updateShaderMatrix() {
-        boolean zIsNaN = Float.isNaN(this.mBackgroundPanX);
-        float f = BitmapDescriptorFactory.HUE_RED;
-        float f2 = zIsNaN ? 0.0f : this.mBackgroundPanX;
-        float f3 = Float.isNaN(this.mBackgroundPanY) ? 0.0f : this.mBackgroundPanY;
-        float f4 = Float.isNaN(this.mZoom) ? 1.0f : this.mZoom;
-        if (!Float.isNaN(this.mRotate)) {
-            f = this.mRotate;
-        }
+        float f = Float.isNaN(this.mBackgroundPanX) ? 0.0f : this.mBackgroundPanX;
+        float f2 = Float.isNaN(this.mBackgroundPanY) ? 0.0f : this.mBackgroundPanY;
+        float f3 = Float.isNaN(this.mZoom) ? 1.0f : this.mZoom;
+        float f4 = Float.isNaN(this.mRotate) ? 0.0f : this.mRotate;
         this.mTextShaderMatrix.reset();
         float width = this.mTextBackgroundBitmap.getWidth();
         float height = this.mTextBackgroundBitmap.getHeight();
         float f5 = Float.isNaN(this.mTextureWidth) ? this.mFloatWidth : this.mTextureWidth;
         float f6 = Float.isNaN(this.mTextureHeight) ? this.mFloatHeight : this.mTextureHeight;
-        float f7 = f4 * (width * f6 < height * f5 ? f5 / width : f6 / height);
+        float f7 = f3 * (width * f6 < height * f5 ? f5 / width : f6 / height);
         this.mTextShaderMatrix.postScale(f7, f7);
         float f8 = width * f7;
         float f9 = f5 - f8;
@@ -839,8 +828,8 @@ public class MotionLabel extends View implements FloatLayout {
         if (!Float.isNaN(this.mTextureWidth)) {
             f9 = this.mTextureWidth / 2.0f;
         }
-        this.mTextShaderMatrix.postTranslate((((f2 * f9) + f5) - f8) * 0.5f, (((f3 * f11) + f6) - f10) * 0.5f);
-        this.mTextShaderMatrix.postRotate(f, f5 / 2.0f, f6 / 2.0f);
+        this.mTextShaderMatrix.postTranslate((((f * f9) + f5) - f8) * 0.5f, (((f2 * f11) + f6) - f10) * 0.5f);
+        this.mTextShaderMatrix.postRotate(f4, f5 / 2.0f, f6 / 2.0f);
         this.mTextShader.setLocalMatrix(this.mTextShaderMatrix);
     }
 

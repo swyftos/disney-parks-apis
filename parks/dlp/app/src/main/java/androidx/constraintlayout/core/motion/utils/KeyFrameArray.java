@@ -5,13 +5,13 @@ import androidx.constraintlayout.core.motion.CustomVariable;
 import java.io.PrintStream;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class KeyFrameArray {
 
     public static class CustomArray {
         int count;
-        int[] keys = new int[101];
-        CustomAttribute[] values = new CustomAttribute[101];
+        int[] keys = new int[TypedValues.TYPE_TARGET];
+        CustomAttribute[] values = new CustomAttribute[TypedValues.TYPE_TARGET];
 
         public CustomArray() {
             clear();
@@ -90,8 +90,8 @@ public class KeyFrameArray {
 
     public static class CustomVar {
         int count;
-        int[] keys = new int[101];
-        CustomVariable[] values = new CustomVariable[101];
+        int[] keys = new int[TypedValues.TYPE_TARGET];
+        CustomVariable[] values = new CustomVariable[TypedValues.TYPE_TARGET];
 
         public CustomVar() {
             clear();
@@ -170,8 +170,8 @@ public class KeyFrameArray {
 
     static class FloatArray {
         int count;
-        int[] keys = new int[101];
-        float[][] values = new float[101][];
+        int[] keys = new int[TypedValues.TYPE_TARGET];
+        float[][] values = new float[TypedValues.TYPE_TARGET][];
 
         public FloatArray() {
             clear();

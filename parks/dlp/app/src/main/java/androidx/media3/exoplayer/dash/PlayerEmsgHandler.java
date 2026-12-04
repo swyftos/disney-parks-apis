@@ -4,7 +4,7 @@ import android.os.Handler;
 import android.os.Message;
 import androidx.annotation.Nullable;
 import androidx.exifinterface.media.ExifInterface;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.DataReader;
 import androidx.media3.common.Format;
 import androidx.media3.common.Metadata;
@@ -21,12 +21,13 @@ import androidx.media3.extractor.TrackOutput;
 import androidx.media3.extractor.metadata.MetadataInputBuffer;
 import androidx.media3.extractor.metadata.emsg.EventMessage;
 import androidx.media3.extractor.metadata.emsg.EventMessageDecoder;
+import androidx.media3.extractor.metadata.icy.IcyHeaders;
 import java.io.IOException;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.TreeMap;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class PlayerEmsgHandler implements Handler.Callback {
     private final Allocator allocator;
@@ -54,7 +55,7 @@ public final class PlayerEmsgHandler implements Handler.Callback {
 
     public void updateManifest(DashManifest dashManifest) {
         this.isWaitingForManifestRefresh = false;
-        this.expiredManifestPublishTimeUs = C0740C.TIME_UNSET;
+        this.expiredManifestPublishTimeUs = C.TIME_UNSET;
         this.manifest = dashManifest;
         removePreviouslyExpiredManifestPublishTimeValues();
     }
@@ -159,20 +160,20 @@ public final class PlayerEmsgHandler implements Handler.Callback {
         try {
             return Util.parseXsDateTime(Util.fromUtf8Bytes(eventMessage.messageData));
         } catch (ParserException unused) {
-            return C0740C.TIME_UNSET;
+            return C.TIME_UNSET;
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public static boolean isPlayerEmsgEvent(String str, String str2) {
-        return "urn:mpeg:dash:event:2012".equals(str) && ("1".equals(str2) || ExifInterface.GPS_MEASUREMENT_2D.equals(str2) || ExifInterface.GPS_MEASUREMENT_3D.equals(str2));
+        return "urn:mpeg:dash:event:2012".equals(str) && (IcyHeaders.REQUEST_HEADER_ENABLE_METADATA_VALUE.equals(str2) || ExifInterface.GPS_MEASUREMENT_2D.equals(str2) || ExifInterface.GPS_MEASUREMENT_3D.equals(str2));
     }
 
     public final class PlayerTrackEmsgHandler implements TrackOutput {
         private final SampleQueue sampleQueue;
         private final FormatHolder formatHolder = new FormatHolder();
         private final MetadataInputBuffer buffer = new MetadataInputBuffer();
-        private long maxLoadedChunkEndTimeUs = C0740C.TIME_UNSET;
+        private long maxLoadedChunkEndTimeUs = C.TIME_UNSET;
 
         PlayerTrackEmsgHandler(Allocator allocator) {
             this.sampleQueue = SampleQueue.createWithoutDrm(allocator);
@@ -205,7 +206,7 @@ public final class PlayerEmsgHandler implements Handler.Callback {
 
         public void onChunkLoadCompleted(Chunk chunk) {
             long j = this.maxLoadedChunkEndTimeUs;
-            if (j == C0740C.TIME_UNSET || chunk.endTimeUs > j) {
+            if (j == C.TIME_UNSET || chunk.endTimeUs > j) {
                 this.maxLoadedChunkEndTimeUs = chunk.endTimeUs;
             }
             PlayerEmsgHandler.this.onChunkLoadCompleted(chunk);
@@ -213,7 +214,7 @@ public final class PlayerEmsgHandler implements Handler.Callback {
 
         public boolean onChunkLoadError(Chunk chunk) {
             long j = this.maxLoadedChunkEndTimeUs;
-            return PlayerEmsgHandler.this.onChunkLoadError(j != C0740C.TIME_UNSET && j < chunk.startTimeUs);
+            return PlayerEmsgHandler.this.onChunkLoadError(j != C.TIME_UNSET && j < chunk.startTimeUs);
         }
 
         public void release() {
@@ -248,7 +249,7 @@ public final class PlayerEmsgHandler implements Handler.Callback {
 
         private void parsePlayerEmsgEvent(long j, EventMessage eventMessage) {
             long manifestPublishTimeMsInEmsg = PlayerEmsgHandler.getManifestPublishTimeMsInEmsg(eventMessage);
-            if (manifestPublishTimeMsInEmsg == C0740C.TIME_UNSET) {
+            if (manifestPublishTimeMsInEmsg == C.TIME_UNSET) {
                 return;
             }
             onManifestExpiredMessageEncountered(j, manifestPublishTimeMsInEmsg);

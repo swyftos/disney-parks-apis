@@ -18,7 +18,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class SessionCommands {
     public static final SessionCommands EMPTY = new Builder().build();
     private static final String FIELD_SESSION_COMMANDS = Util.intToStringMaxRadix(0);
@@ -32,7 +32,7 @@ public final class SessionCommands {
         }
 
         private Builder(SessionCommands sessionCommands) {
-            this.commands = new HashSet(((SessionCommands) Assertions.checkNotNull(sessionCommands)).commands);
+            this.commands = new HashSet((Collection) ((SessionCommands) Assertions.checkNotNull(sessionCommands)).commands);
         }
 
         @CanIgnoreReturnValue
@@ -138,9 +138,9 @@ public final class SessionCommands {
     public Bundle toBundle() {
         Bundle bundle = new Bundle();
         ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
-        UnmodifiableIterator<SessionCommand> it = this.commands.iterator();
+        UnmodifiableIterator it = this.commands.iterator();
         while (it.hasNext()) {
-            arrayList.add(it.next().toBundle());
+            arrayList.add(((SessionCommand) it.next()).toBundle());
         }
         bundle.putParcelableArrayList(FIELD_SESSION_COMMANDS, arrayList);
         return bundle;
@@ -150,7 +150,7 @@ public final class SessionCommands {
     public static SessionCommands fromBundle(Bundle bundle) {
         ArrayList parcelableArrayList = bundle.getParcelableArrayList(FIELD_SESSION_COMMANDS);
         if (parcelableArrayList == null) {
-            Log.m230w("SessionCommands", "Missing commands. Creating an empty SessionCommands");
+            Log.w("SessionCommands", "Missing commands. Creating an empty SessionCommands");
             return EMPTY;
         }
         Builder builder = new Builder();

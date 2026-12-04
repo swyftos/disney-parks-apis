@@ -4,7 +4,7 @@ import androidx.test.espresso.FailureHandler;
 import androidx.test.espresso.core.internal.deps.dagger.internal.Preconditions;
 import javax.inject.Provider;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class BaseLayerModule_ProvideFailureHanderFactory implements Provider<FailureHandler> {
     private final Provider implProvider;
     private final BaseLayerModule module;
@@ -22,10 +22,8 @@ public final class BaseLayerModule_ProvideFailureHanderFactory implements Provid
         return (FailureHandler) Preconditions.checkNotNullFromProvides(baseLayerModule.provideFailureHander(defaultFailureHandler));
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // javax.inject.Provider
-    /* JADX INFO: renamed from: get */
-    public FailureHandler get2() {
-        return provideFailureHander(this.module, (DefaultFailureHandler) this.implProvider.get2());
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public FailureHandler m44get() {
+        return provideFailureHander(this.module, (DefaultFailureHandler) this.implProvider.get());
     }
 }

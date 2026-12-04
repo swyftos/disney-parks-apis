@@ -9,7 +9,7 @@ import kotlin.reflect.jvm.internal.impl.descriptors.TypeParameterDescriptor;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nTypeSubstitution.kt\nKotlin\n*S Kotlin\n*F\n+ 1 TypeSubstitution.kt\norg/jetbrains/kotlin/types/IndexedParametersSubstitution\n+ 2 ArraysJVM.kt\nkotlin/collections/ArraysKt__ArraysJVMKt\n*L\n1#1,207:1\n37#2,2:208\n*S KotlinDebug\n*F\n+ 1 TypeSubstitution.kt\norg/jetbrains/kotlin/types/IndexedParametersSubstitution\n*L\n127#1:208,2\n*E\n"})
 public final class IndexedParametersSubstitution extends TypeSubstitution {
     private final boolean approximateContravariantCapturedTypes;
@@ -17,10 +17,10 @@ public final class IndexedParametersSubstitution extends TypeSubstitution {
     private final TypeParameterDescriptor[] parameters;
 
     /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public IndexedParametersSubstitution(@NotNull List<? extends TypeParameterDescriptor> parameters, @NotNull List<? extends TypeProjection> argumentsList) {
-        this((TypeParameterDescriptor[]) parameters.toArray(new TypeParameterDescriptor[0]), (TypeProjection[]) argumentsList.toArray(new TypeProjection[0]), false, 4, null);
-        Intrinsics.checkNotNullParameter(parameters, "parameters");
-        Intrinsics.checkNotNullParameter(argumentsList, "argumentsList");
+    public IndexedParametersSubstitution(@NotNull List<? extends TypeParameterDescriptor> list, @NotNull List<? extends TypeProjection> list2) {
+        this((TypeParameterDescriptor[]) list.toArray(new TypeParameterDescriptor[0]), (TypeProjection[]) list2.toArray(new TypeProjection[0]), false, 4, null);
+        Intrinsics.checkNotNullParameter(list, "parameters");
+        Intrinsics.checkNotNullParameter(list2, "argumentsList");
     }
 
     public /* synthetic */ IndexedParametersSubstitution(TypeParameterDescriptor[] typeParameterDescriptorArr, TypeProjection[] typeProjectionArr, boolean z, int i, DefaultConstructorMarker defaultConstructorMarker) {
@@ -37,14 +37,14 @@ public final class IndexedParametersSubstitution extends TypeSubstitution {
         return this.arguments;
     }
 
-    public IndexedParametersSubstitution(@NotNull TypeParameterDescriptor[] parameters, @NotNull TypeProjection[] arguments, boolean z) {
-        Intrinsics.checkNotNullParameter(parameters, "parameters");
-        Intrinsics.checkNotNullParameter(arguments, "arguments");
-        this.parameters = parameters;
-        this.arguments = arguments;
+    public IndexedParametersSubstitution(@NotNull TypeParameterDescriptor[] typeParameterDescriptorArr, @NotNull TypeProjection[] typeProjectionArr, boolean z) {
+        Intrinsics.checkNotNullParameter(typeParameterDescriptorArr, "parameters");
+        Intrinsics.checkNotNullParameter(typeProjectionArr, "arguments");
+        this.parameters = typeParameterDescriptorArr;
+        this.arguments = typeProjectionArr;
         this.approximateContravariantCapturedTypes = z;
-        int length = parameters.length;
-        int length2 = arguments.length;
+        int length = typeParameterDescriptorArr.length;
+        int length2 = typeProjectionArr.length;
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.types.TypeSubstitution
@@ -60,10 +60,10 @@ public final class IndexedParametersSubstitution extends TypeSubstitution {
     @Override // kotlin.reflect.jvm.internal.impl.types.TypeSubstitution
     @Nullable
     /* JADX INFO: renamed from: get */
-    public TypeProjection mo5744get(@NotNull KotlinType key) {
-        Intrinsics.checkNotNullParameter(key, "key");
-        ClassifierDescriptor classifierDescriptorMo5739getDeclarationDescriptor = key.getConstructor().mo5739getDeclarationDescriptor();
-        TypeParameterDescriptor typeParameterDescriptor = classifierDescriptorMo5739getDeclarationDescriptor instanceof TypeParameterDescriptor ? (TypeParameterDescriptor) classifierDescriptorMo5739getDeclarationDescriptor : null;
+    public TypeProjection mo38get(@NotNull KotlinType kotlinType) {
+        Intrinsics.checkNotNullParameter(kotlinType, "key");
+        ClassifierDescriptor classifierDescriptorMo32getDeclarationDescriptor = kotlinType.getConstructor().mo32getDeclarationDescriptor();
+        TypeParameterDescriptor typeParameterDescriptor = classifierDescriptorMo32getDeclarationDescriptor instanceof TypeParameterDescriptor ? (TypeParameterDescriptor) classifierDescriptorMo32getDeclarationDescriptor : null;
         if (typeParameterDescriptor == null) {
             return null;
         }

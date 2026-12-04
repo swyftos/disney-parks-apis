@@ -6,7 +6,7 @@ import java.net.URL;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public abstract class AbstractAppCallTemplate implements HttpClient.CallTemplate {
     @Override // com.microsoft.appcenter.http.HttpClient.CallTemplate
     public void onBeforeCalling(URL url, Map<String, String> map) {

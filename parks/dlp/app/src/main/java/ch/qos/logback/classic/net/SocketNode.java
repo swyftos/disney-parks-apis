@@ -11,7 +11,7 @@ import java.net.Socket;
 import java.net.SocketAddress;
 import java.net.SocketException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class SocketNode implements Runnable {
     boolean closed = false;
     LoggerContext context;
@@ -61,9 +61,9 @@ public class SocketNode implements Runnable {
         while (!this.closed) {
             try {
                 ILoggingEvent iLoggingEvent = (ILoggingEvent) this.hardenedLoggingEventInputStream.readObject();
-                Logger logger2 = this.context.getLogger(iLoggingEvent.getLoggerName());
-                if (logger2.isEnabledFor(iLoggingEvent.getLevel())) {
-                    logger2.callAppenders(iLoggingEvent);
+                Logger loggerM96getLogger = this.context.m96getLogger(iLoggingEvent.getLoggerName());
+                if (loggerM96getLogger.isEnabledFor(iLoggingEvent.getLevel())) {
+                    loggerM96getLogger.callAppenders(iLoggingEvent);
                 }
             } catch (EOFException unused) {
                 logger = this.logger;

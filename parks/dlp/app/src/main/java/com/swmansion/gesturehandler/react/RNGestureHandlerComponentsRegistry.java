@@ -5,7 +5,7 @@ import com.facebook.proguard.annotations.DoNotStrip;
 import com.facebook.react.fabric.ComponentFactory;
 import com.facebook.soloader.SoLoader;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @DoNotStrip
 public class RNGestureHandlerComponentsRegistry {
 

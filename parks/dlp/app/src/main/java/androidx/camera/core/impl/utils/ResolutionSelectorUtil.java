@@ -3,7 +3,7 @@ package androidx.camera.core.impl.utils;
 import androidx.annotation.Nullable;
 import androidx.camera.core.resolutionselector.ResolutionSelector;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class ResolutionSelectorUtil {
     @Nullable
     public static ResolutionSelector overrideResolutionSelectors(@Nullable ResolutionSelector resolutionSelector, @Nullable ResolutionSelector resolutionSelector2) {

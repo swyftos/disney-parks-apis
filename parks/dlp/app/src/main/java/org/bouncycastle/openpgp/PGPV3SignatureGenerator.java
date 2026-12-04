@@ -1,6 +1,5 @@
 package org.bouncycastle.openpgp;
 
-import com.google.common.base.Ascii;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
@@ -12,7 +11,7 @@ import org.bouncycastle.bcpg.SignaturePacket;
 import org.bouncycastle.openpgp.operator.PGPContentSigner;
 import org.bouncycastle.openpgp.operator.PGPContentSignerBuilder;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class PGPV3SignatureGenerator {
     private PGPContentSigner contentSigner;
     private PGPContentSignerBuilder contentSignerBuilder;
@@ -79,12 +78,12 @@ public class PGPV3SignatureGenerator {
             return;
         }
         if (b == 13) {
-            byteUpdate(Ascii.f3522CR);
+            byteUpdate((byte) 13);
             byteUpdate((byte) 10);
         } else if (b != 10) {
             byteUpdate(b);
         } else if (this.lastb != 13) {
-            byteUpdate(Ascii.f3522CR);
+            byteUpdate((byte) 13);
             byteUpdate((byte) 10);
         }
         this.lastb = b;

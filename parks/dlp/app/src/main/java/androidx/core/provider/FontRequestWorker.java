@@ -15,7 +15,7 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 abstract class FontRequestWorker {
     static final LruCache sTypefaceCache = new LruCache(16);
     private static final ExecutorService DEFAULT_EXECUTOR_SERVICE = RequestExecutor.createDefaultExecutor("fonts-androidx", 10, 10000);
@@ -27,14 +27,14 @@ abstract class FontRequestWorker {
     }
 
     static Typeface requestFontSync(final Context context, final FontRequest fontRequest, CallbackWrapper callbackWrapper, final int i, int i2) {
-        final String strCreateCacheId = createCacheId(ImageAnalysis$$ExternalSyntheticBackport2.m23m(new Object[]{fontRequest}), i);
+        final String strCreateCacheId = createCacheId(ImageAnalysis$$ExternalSyntheticBackport2.m(new Object[]{fontRequest}), i);
         Typeface typeface = (Typeface) sTypefaceCache.get(strCreateCacheId);
         if (typeface != null) {
             callbackWrapper.onTypefaceResult(new TypefaceResult(typeface));
             return typeface;
         }
         if (i2 == -1) {
-            TypefaceResult fontSync = getFontSync(strCreateCacheId, context, ImageAnalysis$$ExternalSyntheticBackport2.m23m(new Object[]{fontRequest}), i);
+            TypefaceResult fontSync = getFontSync(strCreateCacheId, context, ImageAnalysis$$ExternalSyntheticBackport2.m(new Object[]{fontRequest}), i);
             callbackWrapper.onTypefaceResult(fontSync);
             return fontSync.mTypeface;
         }
@@ -42,7 +42,7 @@ abstract class FontRequestWorker {
             TypefaceResult typefaceResult = (TypefaceResult) RequestExecutor.submit(DEFAULT_EXECUTOR_SERVICE, new Callable() { // from class: androidx.core.provider.FontRequestWorker.1
                 @Override // java.util.concurrent.Callable
                 public TypefaceResult call() {
-                    return FontRequestWorker.getFontSync(strCreateCacheId, context, ImageAnalysis$$ExternalSyntheticBackport2.m23m(new Object[]{fontRequest}), i);
+                    return FontRequestWorker.getFontSync(strCreateCacheId, context, ImageAnalysis$$ExternalSyntheticBackport2.m(new Object[]{fontRequest}), i);
                 }
             }, i2);
             callbackWrapper.onTypefaceResult(typefaceResult);

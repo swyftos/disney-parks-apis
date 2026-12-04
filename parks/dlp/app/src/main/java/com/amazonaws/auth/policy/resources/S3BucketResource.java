@@ -2,7 +2,7 @@ package com.amazonaws.auth.policy.resources;
 
 import com.amazonaws.auth.policy.Resource;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class S3BucketResource extends Resource {
     public S3BucketResource(String str) {
         super("arn:aws:s3:::" + str);

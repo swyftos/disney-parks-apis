@@ -3,7 +3,7 @@ package com.airbnb.lottie.parser;
 import com.airbnb.lottie.parser.moshi.JsonReader;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class FloatParser implements ValueParser {
     public static final FloatParser INSTANCE = new FloatParser();
 

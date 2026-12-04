@@ -1,6 +1,7 @@
 package com.facebook.soloader;
 
 import android.content.Context;
+import com.google.android.libraries.barhopper.RecognitionOptions;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
@@ -11,7 +12,7 @@ import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class ExoSoSource extends UnpackingSoSource {
     public ExoSoSource(Context context, String str) {
         super(context, str);
@@ -128,7 +129,7 @@ public final class ExoSoSource extends UnpackingSoSource {
 
         @Override // com.facebook.soloader.UnpackingSoSource.Unpacker
         public void unpack(File file) throws IOException {
-            byte[] bArr = new byte[32768];
+            byte[] bArr = new byte[RecognitionOptions.TEZ_CODE];
             for (FileDso fileDso : this.mDsos) {
                 FileInputStream fileInputStream = new FileInputStream(fileDso.backingFile);
                 try {

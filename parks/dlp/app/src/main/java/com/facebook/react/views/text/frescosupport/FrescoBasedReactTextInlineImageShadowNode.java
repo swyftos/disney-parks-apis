@@ -4,7 +4,6 @@ import android.content.Context;
 import android.net.Uri;
 import androidx.annotation.Nullable;
 import androidx.core.util.Preconditions;
-import com.ReactNativeBlobUtil.ReactNativeBlobUtilConst;
 import com.facebook.common.logging.FLog;
 import com.facebook.common.util.UriUtil;
 import com.facebook.drawee.controller.AbstractDraweeControllerBuilder;
@@ -20,7 +19,7 @@ import com.facebook.react.views.text.internal.ReactTextInlineImageShadowNode;
 import com.facebook.react.views.text.internal.span.TextInlineImageSpan;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 class FrescoBasedReactTextInlineImageShadowNode extends ReactTextInlineImageShadowNode {
 
@@ -53,7 +52,7 @@ class FrescoBasedReactTextInlineImageShadowNode extends ReactTextInlineImageShad
     @ReactProp(name = "src")
     public void setSource(@Nullable ReadableArray readableArray) {
         Uri resourceDrawableUri = null;
-        String string = (readableArray == null || readableArray.size() == 0 || readableArray.getType(0) != ReadableType.Map) ? null : ((ReadableMap) Preconditions.checkNotNull(readableArray.getMap(0))).getString(ReactNativeBlobUtilConst.DATA_ENCODE_URI);
+        String string = (readableArray == null || readableArray.size() == 0 || readableArray.getType(0) != ReadableType.Map) ? null : ((ReadableMap) Preconditions.checkNotNull(readableArray.getMap(0))).getString("uri");
         if (string != null) {
             try {
                 Uri uri = Uri.parse(string);
@@ -90,7 +89,7 @@ class FrescoBasedReactTextInlineImageShadowNode extends ReactTextInlineImageShad
         if (dynamic.getType() == ReadableType.Number) {
             this.mWidth = (float) dynamic.asDouble();
         } else {
-            FLog.m1331w(ReactConstants.TAG, "Inline images must not have percentage based width");
+            FLog.w(ReactConstants.TAG, "Inline images must not have percentage based width");
             this.mWidth = Float.NaN;
         }
     }
@@ -100,7 +99,7 @@ class FrescoBasedReactTextInlineImageShadowNode extends ReactTextInlineImageShad
         if (dynamic.getType() == ReadableType.Number) {
             this.mHeight = (float) dynamic.asDouble();
         } else {
-            FLog.m1331w(ReactConstants.TAG, "Inline images must not have percentage based height");
+            FLog.w(ReactConstants.TAG, "Inline images must not have percentage based height");
             this.mHeight = Float.NaN;
         }
     }

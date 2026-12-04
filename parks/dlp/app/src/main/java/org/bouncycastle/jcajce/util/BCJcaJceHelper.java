@@ -4,7 +4,7 @@ import java.security.Provider;
 import java.security.Security;
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class BCJcaJceHelper extends ProviderJcaJceHelper {
     private static volatile Provider bcProvider;
 
@@ -13,7 +13,7 @@ public class BCJcaJceHelper extends ProviderJcaJceHelper {
     }
 
     private static synchronized Provider getBouncyCastleProvider() {
-        Provider provider = Security.getProvider("BC");
+        Provider provider = Security.getProvider(BouncyCastleProvider.PROVIDER_NAME);
         if (provider instanceof BouncyCastleProvider) {
             return provider;
         }

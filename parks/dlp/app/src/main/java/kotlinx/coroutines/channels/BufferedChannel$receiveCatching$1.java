@@ -3,8 +3,9 @@ package kotlinx.coroutines.channels;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
+import org.bouncycastle.asn1.cmp.PKIFailureInfo;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class BufferedChannel$receiveCatching$1 extends ContinuationImpl {
     int label;
     /* synthetic */ Object result;
@@ -16,11 +17,10 @@ final class BufferedChannel$receiveCatching$1 extends ContinuationImpl {
         this.this$0 = bufferedChannel;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         this.result = obj;
-        this.label |= Integer.MIN_VALUE;
-        Object objM5930receiveCatchingJP2dKIU$suspendImpl = BufferedChannel.m5930receiveCatchingJP2dKIU$suspendImpl(this.this$0, this);
-        return objM5930receiveCatchingJP2dKIU$suspendImpl == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objM5930receiveCatchingJP2dKIU$suspendImpl : ChannelResult.m5940boximpl(objM5930receiveCatchingJP2dKIU$suspendImpl);
+        this.label |= PKIFailureInfo.systemUnavail;
+        Object objM239receiveCatchingJP2dKIU$suspendImpl = BufferedChannel.m239receiveCatchingJP2dKIU$suspendImpl(this.this$0, this);
+        return objM239receiveCatchingJP2dKIU$suspendImpl == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objM239receiveCatchingJP2dKIU$suspendImpl : ChannelResult.m249boximpl(objM239receiveCatchingJP2dKIU$suspendImpl);
     }
 }

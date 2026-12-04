@@ -8,15 +8,14 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
-import org.apache.commons.codec.digest.MessageDigestAlgorithms;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class Md5Utils {
     public static byte[] computeMD5Hash(InputStream inputStream) throws IOException {
         BufferedInputStream bufferedInputStream = new BufferedInputStream(inputStream);
         try {
             try {
-                MessageDigest messageDigest = MessageDigest.getInstance(MessageDigestAlgorithms.MD5);
+                MessageDigest messageDigest = MessageDigest.getInstance("MD5");
                 byte[] bArr = new byte[16384];
                 while (true) {
                     int i = bufferedInputStream.read(bArr, 0, 16384);
@@ -38,12 +37,12 @@ public class Md5Utils {
                     LogFactory.getLog(Md5Utils.class).debug("Unable to close input stream of hash candidate: " + e2);
                 }
                 return bArrDigest;
-            } catch (Throwable th) {
-                bufferedInputStream.close();
-                throw th;
+            } catch (NoSuchAlgorithmException e3) {
+                throw new IllegalStateException(e3);
             }
-        } catch (NoSuchAlgorithmException e3) {
-            throw new IllegalStateException(e3);
+        } catch (Throwable th) {
+            bufferedInputStream.close();
+            throw th;
         }
     }
 
@@ -53,7 +52,7 @@ public class Md5Utils {
 
     public static byte[] computeMD5Hash(byte[] bArr) {
         try {
-            return MessageDigest.getInstance(MessageDigestAlgorithms.MD5).digest(bArr);
+            return MessageDigest.getInstance("MD5").digest(bArr);
         } catch (NoSuchAlgorithmException e) {
             throw new IllegalStateException(e);
         }

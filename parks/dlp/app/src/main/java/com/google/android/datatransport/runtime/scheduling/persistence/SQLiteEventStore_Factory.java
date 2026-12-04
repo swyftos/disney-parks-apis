@@ -4,7 +4,7 @@ import com.google.android.datatransport.runtime.dagger.internal.Factory;
 import com.google.android.datatransport.runtime.time.Clock;
 import javax.inject.Provider;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class SQLiteEventStore_Factory implements Factory<SQLiteEventStore> {
     private final Provider clockProvider;
     private final Provider configProvider;
@@ -18,10 +18,9 @@ public final class SQLiteEventStore_Factory implements Factory<SQLiteEventStore>
         this.schemaManagerProvider = provider4;
     }
 
-    @Override // javax.inject.Provider
-    /* JADX INFO: renamed from: get */
-    public SQLiteEventStore get2() {
-        return newInstance((Clock) this.wallClockProvider.get2(), (Clock) this.clockProvider.get2(), this.configProvider.get2(), this.schemaManagerProvider.get2());
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public SQLiteEventStore m1781get() {
+        return newInstance((Clock) this.wallClockProvider.get(), (Clock) this.clockProvider.get(), this.configProvider.get(), this.schemaManagerProvider.get());
     }
 
     public static SQLiteEventStore_Factory create(Provider<Clock> provider, Provider<Clock> provider2, Provider<EventStoreConfig> provider3, Provider<SchemaManager> provider4) {

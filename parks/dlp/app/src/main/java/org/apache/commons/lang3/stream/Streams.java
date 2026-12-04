@@ -26,7 +26,7 @@ import org.apache.commons.lang3.function.FailableConsumer;
 import org.apache.commons.lang3.function.FailableFunction;
 import org.apache.commons.lang3.function.FailablePredicate;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class Streams {
 
     public static class ArrayCollector<E> implements Collector<E, List<E>, E[]> {
@@ -178,7 +178,7 @@ public class Streams {
     }
 
     public static <T> FailableStream<T> failableStream(Collection<T> collection) {
-        return failableStream(m1969of((Collection) collection));
+        return failableStream(of((Collection) collection));
     }
 
     public static <T> FailableStream<T> failableStream(Stream<T> stream) {
@@ -191,17 +191,17 @@ public class Streams {
 
     @SafeVarargs
     public static <T> FailableStream<T> failableStream(T... tArr) {
-        return failableStream(m1973of(tArr));
+        return failableStream(of(tArr));
     }
 
     public static <E> Stream<E> instancesOf(Class<? super E> cls, Collection<? super E> collection) {
-        return instancesOf(cls, m1969of((Collection) collection));
+        return instancesOf(cls, of((Collection) collection));
     }
 
     private static Stream instancesOf(final Class cls, Stream stream) {
-        Stream streamM1972of = m1972of(stream);
+        Stream streamOf = of(stream);
         Objects.requireNonNull(cls);
-        return streamM1972of.filter(new Predicate() { // from class: org.apache.commons.lang3.stream.Streams$$ExternalSyntheticLambda0
+        return streamOf.filter(new Predicate() { // from class: org.apache.commons.lang3.stream.Streams$$ExternalSyntheticLambda0
             @Override // java.util.function.Predicate
             public final boolean test(Object obj) {
                 return cls.isInstance(obj);
@@ -210,7 +210,7 @@ public class Streams {
     }
 
     public static <E> Stream<E> nonNull(Collection<E> collection) {
-        return m1969of((Collection) collection).filter(new ObjectUtils$$ExternalSyntheticLambda0());
+        return of((Collection) collection).filter(new ObjectUtils$$ExternalSyntheticLambda0());
     }
 
     public static <E> Stream<E> nonNull(E e) {
@@ -219,41 +219,35 @@ public class Streams {
 
     @SafeVarargs
     public static <E> Stream<E> nonNull(E... eArr) {
-        return nonNull(m1973of(eArr));
+        return nonNull(of(eArr));
     }
 
     public static <E> Stream<E> nonNull(Stream<E> stream) {
-        return m1972of(stream).filter(new ObjectUtils$$ExternalSyntheticLambda0());
+        return of(stream).filter(new ObjectUtils$$ExternalSyntheticLambda0());
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <E> Stream<E> m1969of(Collection<E> collection) {
+    public static <E> Stream<E> of(Collection<E> collection) {
         return collection == null ? Stream.empty() : collection.stream();
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <E> Stream<E> m1970of(Enumeration<E> enumeration) {
+    public static <E> Stream<E> of(Enumeration<E> enumeration) {
         return StreamSupport.stream(new EnumerationSpliterator(Long.MAX_VALUE, 16, enumeration), false);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <E> Stream<E> m1968of(Iterable<E> iterable) {
+    public static <E> Stream<E> of(Iterable<E> iterable) {
         return iterable == null ? Stream.empty() : StreamSupport.stream(iterable.spliterator(), false);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <E> Stream<E> m1971of(Iterator<E> it) {
+    public static <E> Stream<E> of(Iterator<E> it) {
         return it == null ? Stream.empty() : StreamSupport.stream(Spliterators.spliteratorUnknownSize(it, 16), false);
     }
 
-    /* JADX INFO: renamed from: of */
-    private static Stream m1972of(Stream stream) {
+    private static Stream of(Stream stream) {
         return stream == null ? Stream.empty() : stream;
     }
 
     @SafeVarargs
-    /* JADX INFO: renamed from: of */
-    public static <T> Stream<T> m1973of(T... tArr) {
+    public static <T> Stream<T> of(T... tArr) {
         return tArr == null ? Stream.empty() : Stream.of((Object[]) tArr);
     }
 

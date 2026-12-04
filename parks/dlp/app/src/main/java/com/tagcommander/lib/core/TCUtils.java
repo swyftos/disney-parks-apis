@@ -3,12 +3,11 @@ package com.tagcommander.lib.core;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.List;
-import org.apache.commons.lang3.BooleanUtils;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class TCUtils {
     public static boolean testString(String str) {
         return (str == null || str.equals("")) ? false : true;
@@ -19,7 +18,7 @@ public class TCUtils {
     }
 
     public static Boolean stringToBoolean(String str) {
-        return Boolean.valueOf(str.equalsIgnoreCase("true") || str.equalsIgnoreCase(BooleanUtils.YES) || str.equalsIgnoreCase("1"));
+        return Boolean.valueOf(str.equalsIgnoreCase("true") || str.equalsIgnoreCase("yes") || str.equalsIgnoreCase("1"));
     }
 
     public static void setBool(String str, Boolean bool, JSONObject jSONObject) throws JSONException {

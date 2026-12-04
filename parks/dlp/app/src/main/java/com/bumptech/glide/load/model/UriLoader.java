@@ -5,22 +5,23 @@ import android.content.res.AssetFileDescriptor;
 import android.net.Uri;
 import android.os.ParcelFileDescriptor;
 import androidx.annotation.NonNull;
+import ch.qos.logback.core.joran.action.Action;
 import com.bumptech.glide.load.Options;
 import com.bumptech.glide.load.data.AssetFileDescriptorLocalUriFetcher;
 import com.bumptech.glide.load.data.DataFetcher;
 import com.bumptech.glide.load.data.FileDescriptorLocalUriFetcher;
 import com.bumptech.glide.load.data.StreamLocalUriFetcher;
 import com.bumptech.glide.signature.ObjectKey;
-import com.facebook.common.util.UriUtil;
+import com.urbanairship.android.framework.proxy.proxies.LiveUpdateRequest;
 import java.io.InputStream;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class UriLoader<Data> implements ModelLoader<Uri, Data> {
-    private static final Set SCHEMES = Collections.unmodifiableSet(new HashSet(Arrays.asList("file", "content", UriUtil.QUALIFIED_RESOURCE_SCHEME)));
+    private static final Set SCHEMES = Collections.unmodifiableSet(new HashSet(Arrays.asList(Action.FILE_ATTRIBUTE, LiveUpdateRequest.CONTENT, "android.resource")));
     private final LocalUriFetcherFactory factory;
 
     public interface LocalUriFetcherFactory<Data> {

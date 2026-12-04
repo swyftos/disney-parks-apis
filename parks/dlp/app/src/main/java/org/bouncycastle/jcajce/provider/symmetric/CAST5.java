@@ -22,7 +22,7 @@ import org.bouncycastle.jcajce.provider.symmetric.util.BaseBlockCipher;
 import org.bouncycastle.jcajce.provider.symmetric.util.BaseKeyGenerator;
 import org.bouncycastle.jcajce.provider.util.AlgorithmProvider;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class CAST5 {
 
     public static class AlgParamGen extends BaseAlgorithmParameterGenerator {
@@ -49,14 +49,12 @@ public final class CAST5 {
     }
 
     public static class AlgParams extends BaseAlgorithmParameters {
-
-        /* JADX INFO: renamed from: iv */
-        private byte[] f4640iv;
+        private byte[] iv;
         private int keyLength = 128;
 
         @Override // java.security.AlgorithmParametersSpi
         protected byte[] engineGetEncoded() {
-            byte[] bArr = this.f4640iv;
+            byte[] bArr = this.iv;
             byte[] bArr2 = new byte[bArr.length];
             System.arraycopy(bArr, 0, bArr2, 0, bArr.length);
             return bArr2;
@@ -78,13 +76,13 @@ public final class CAST5 {
             if (!(algorithmParameterSpec instanceof IvParameterSpec)) {
                 throw new InvalidParameterSpecException("IvParameterSpec required to initialise a CAST5 parameters algorithm parameters object");
             }
-            this.f4640iv = ((IvParameterSpec) algorithmParameterSpec).getIV();
+            this.iv = ((IvParameterSpec) algorithmParameterSpec).getIV();
         }
 
         @Override // java.security.AlgorithmParametersSpi
         protected void engineInit(byte[] bArr) throws IOException {
             byte[] bArr2 = new byte[bArr.length];
-            this.f4640iv = bArr2;
+            this.iv = bArr2;
             System.arraycopy(bArr, 0, bArr2, 0, bArr2.length);
         }
 
@@ -93,7 +91,7 @@ public final class CAST5 {
             if (isASN1FormatString(str)) {
                 CAST5CBCParameters cAST5CBCParameters = CAST5CBCParameters.getInstance(new ASN1InputStream(bArr).readObject());
                 this.keyLength = cAST5CBCParameters.getKeyLength();
-                this.f4640iv = cAST5CBCParameters.getIV();
+                this.iv = cAST5CBCParameters.getIV();
             } else {
                 if (!str.equals("RAW")) {
                     throw new IOException("Unknown parameters format in IV parameters object");
@@ -110,7 +108,7 @@ public final class CAST5 {
         @Override // org.bouncycastle.jcajce.provider.symmetric.util.BaseAlgorithmParameters
         protected AlgorithmParameterSpec localEngineGetParameterSpec(Class cls) throws InvalidParameterSpecException {
             if (cls == IvParameterSpec.class || cls == AlgorithmParameterSpec.class) {
-                return new IvParameterSpec(this.f4640iv);
+                return new IvParameterSpec(this.iv);
             }
             throw new InvalidParameterSpecException("unknown parameter spec passed to CAST5 parameters object.");
         }

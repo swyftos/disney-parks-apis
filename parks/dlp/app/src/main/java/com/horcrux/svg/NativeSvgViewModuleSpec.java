@@ -10,7 +10,7 @@ import com.facebook.react.turbomodule.core.interfaces.TurboModule;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public abstract class NativeSvgViewModuleSpec extends ReactContextBaseJavaModule implements TurboModule {
     public static final String NAME = "RNSVGSvgViewModule";
 
@@ -22,7 +22,6 @@ public abstract class NativeSvgViewModuleSpec extends ReactContextBaseJavaModule
         super(reactApplicationContext);
     }
 
-    @Override // com.facebook.react.bridge.NativeModule
     @Nonnull
     public String getName() {
         return "RNSVGSvgViewModule";

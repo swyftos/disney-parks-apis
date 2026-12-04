@@ -1,12 +1,11 @@
 package org.bouncycastle.util;
 
-import com.google.common.base.Ascii;
 import org.bouncycastle.asn1.cmc.BodyPartID;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class Pack {
     public static int bigEndianToInt(byte[] bArr, int i) {
-        return (bArr[i + 3] & 255) | (bArr[i] << Ascii.CAN) | ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8);
+        return (bArr[i + 3] & 255) | (bArr[i] << 24) | ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8);
     }
 
     public static void bigEndianToInt(byte[] bArr, int i, int[] iArr) {
@@ -114,7 +113,7 @@ public abstract class Pack {
     }
 
     public static int littleEndianToInt(byte[] bArr, int i) {
-        return (bArr[i + 3] << Ascii.CAN) | (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16);
+        return (bArr[i + 3] << 24) | (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16);
     }
 
     public static void littleEndianToInt(byte[] bArr, int i, int[] iArr) {

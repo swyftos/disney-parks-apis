@@ -3,9 +3,13 @@ package com.google.android.gms.common.util;
 import android.os.Build;
 import androidx.annotation.ChecksSdkIntAtLeast;
 import androidx.core.os.BuildCompat;
+import com.facebook.react.uimanager.drawable.InsetBoxShadowDrawableKt;
+import com.facebook.react.uimanager.drawable.OutsetBoxShadowDrawableKt;
+import com.fasterxml.jackson.core.sym.CharsToNameCanonicalizer;
+import com.fasterxml.jackson.dataformat.cbor.CBORConstants;
 import com.google.android.gms.common.annotation.KeepForSdk;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @KeepForSdk
 public final class PlatformVersion {
     @ChecksSdkIntAtLeast(api = 11)
@@ -92,13 +96,13 @@ public final class PlatformVersion {
         return true;
     }
 
-    @ChecksSdkIntAtLeast(api = 28)
+    @ChecksSdkIntAtLeast(api = OutsetBoxShadowDrawableKt.MIN_OUTSET_BOX_SHADOW_SDK_VERSION)
     @KeepForSdk
     public static boolean isAtLeastP() {
         return true;
     }
 
-    @ChecksSdkIntAtLeast(api = 29)
+    @ChecksSdkIntAtLeast(api = InsetBoxShadowDrawableKt.MIN_INSET_BOX_SHADOW_SDK_VERSION)
     @KeepForSdk
     public static boolean isAtLeastQ() {
         return true;
@@ -110,7 +114,7 @@ public final class PlatformVersion {
         return Build.VERSION.SDK_INT >= 30;
     }
 
-    @ChecksSdkIntAtLeast(api = 31)
+    @ChecksSdkIntAtLeast(api = CBORConstants.SUFFIX_INDEFINITE)
     @KeepForSdk
     public static boolean isAtLeastS() {
         return Build.VERSION.SDK_INT >= 31;
@@ -122,13 +126,13 @@ public final class PlatformVersion {
         return Build.VERSION.SDK_INT >= 32;
     }
 
-    @ChecksSdkIntAtLeast(api = 33)
+    @ChecksSdkIntAtLeast(api = CharsToNameCanonicalizer.HASH_MULT)
     @KeepForSdk
     public static boolean isAtLeastT() {
         return Build.VERSION.SDK_INT >= 33;
     }
 
-    @ChecksSdkIntAtLeast(api = 33, codename = "UpsideDownCake")
+    @ChecksSdkIntAtLeast(api = CharsToNameCanonicalizer.HASH_MULT, codename = "UpsideDownCake")
     @KeepForSdk
     public static boolean isAtLeastU() {
         if (isAtLeastT()) {

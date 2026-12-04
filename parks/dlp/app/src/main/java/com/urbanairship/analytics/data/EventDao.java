@@ -11,7 +11,7 @@ import com.urbanairship.util.UAStringUtil;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @Dao
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public abstract class EventDao {
@@ -59,9 +59,9 @@ public abstract class EventDao {
             if (UAStringUtil.isEmpty(strOldestSessionId)) {
                 return;
             }
-            UALog.m1741d("Event database size exceeded. Deleting oldest session: %s", strOldestSessionId);
+            UALog.d("Event database size exceeded. Deleting oldest session: %s", strOldestSessionId);
             int iDeleteSession = deleteSession(strOldestSessionId);
-            UALog.m1741d("Deleted %d rows with session ID %s", Integer.valueOf(iDeleteSession), strOldestSessionId);
+            UALog.d("Deleted %d rows with session ID %s", Integer.valueOf(iDeleteSession), strOldestSessionId);
             if (iDeleteSession == 0) {
                 return;
             }

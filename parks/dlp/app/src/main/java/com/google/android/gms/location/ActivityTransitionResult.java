@@ -15,7 +15,7 @@ import com.google.android.gms.common.internal.safeparcel.SafeParcelableSerialize
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "ActivityTransitionResultCreator")
 @SafeParcelable.Reserved({1000})
 public class ActivityTransitionResult extends AbstractSafeParcelable {
@@ -25,7 +25,7 @@ public class ActivityTransitionResult extends AbstractSafeParcelable {
     private final List zza;
     private Bundle zzb;
 
-    public ActivityTransitionResult(@NonNull @SafeParcelable.Param(m1452id = 1) List<ActivityTransitionEvent> list) {
+    public ActivityTransitionResult(@NonNull @SafeParcelable.Param(id = 1) List<ActivityTransitionEvent> list) {
         this.zzb = null;
         Preconditions.checkNotNull(list, "transitionEvents list can't be null.");
         if (!list.isEmpty()) {
@@ -82,7 +82,7 @@ public class ActivityTransitionResult extends AbstractSafeParcelable {
 
     @ShowFirstParty
     @SafeParcelable.Constructor
-    public ActivityTransitionResult(@NonNull @SafeParcelable.Param(m1452id = 1) List list, @Nullable @SafeParcelable.Param(m1452id = 2) Bundle bundle) {
+    public ActivityTransitionResult(@NonNull @SafeParcelable.Param(id = 1) List list, @Nullable @SafeParcelable.Param(id = 2) Bundle bundle) {
         this(list);
         this.zzb = bundle;
     }

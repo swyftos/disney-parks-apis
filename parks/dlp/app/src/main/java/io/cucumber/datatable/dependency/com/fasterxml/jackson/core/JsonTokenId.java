@@ -1,6 +1,6 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.core;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public interface JsonTokenId {
     public static final int ID_EMBEDDED_OBJECT = 12;
     public static final int ID_END_ARRAY = 4;

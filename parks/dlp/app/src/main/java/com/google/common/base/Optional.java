@@ -7,7 +7,7 @@ import java.util.Iterator;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @DoNotMock("Use Optional.of(value) or Optional.absent()")
 @GwtCompatible(serializable = true)
 public abstract class Optional<T> implements Serializable {
@@ -23,14 +23,11 @@ public abstract class Optional<T> implements Serializable {
 
     public abstract boolean isPresent();
 
-    /* JADX INFO: renamed from: or */
-    public abstract Optional<T> mo1482or(Optional<? extends T> optional);
+    public abstract Optional<T> or(Optional<? extends T> optional);
 
-    /* JADX INFO: renamed from: or */
-    public abstract T mo1483or(Supplier<? extends T> supplier);
+    public abstract T or(Supplier<? extends T> supplier);
 
-    /* JADX INFO: renamed from: or */
-    public abstract T mo1484or(T t);
+    public abstract T or(T t);
 
     @CheckForNull
     public abstract T orNull();
@@ -43,8 +40,7 @@ public abstract class Optional<T> implements Serializable {
         return Absent.withType();
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <T> Optional<T> m1490of(T t) {
+    public static <T> Optional<T> of(T t) {
         return new Present(Preconditions.checkNotNull(t));
     }
 

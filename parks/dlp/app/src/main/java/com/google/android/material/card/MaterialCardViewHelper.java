@@ -12,10 +12,9 @@ import android.graphics.drawable.RippleDrawable;
 import android.graphics.drawable.StateListDrawable;
 import android.util.AttributeSet;
 import android.view.View;
+import androidx.cardview.widget.CardView;
 import androidx.core.graphics.drawable.DrawableCompat;
-import androidx.core.view.GravityCompat;
 import androidx.core.view.ViewCompat;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.R;
 import com.google.android.material.animation.AnimationUtils;
 import com.google.android.material.color.MaterialColors;
@@ -27,8 +26,9 @@ import com.google.android.material.shape.CutCornerTreatment;
 import com.google.android.material.shape.MaterialShapeDrawable;
 import com.google.android.material.shape.RoundedCornerTreatment;
 import com.google.android.material.shape.ShapeAppearanceModel;
+import com.google.mlkit.common.MlKitException;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class MaterialCardViewHelper {
     private final MaterialShapeDrawable bgDrawable;
     private boolean checkable;
@@ -56,8 +56,9 @@ class MaterialCardViewHelper {
     private static final Drawable CHECKED_ICON_NONE = null;
     private final Rect userContentPadding = new Rect();
     private boolean isBackgroundOverwritten = false;
-    private float checkedAnimationProgress = BitmapDescriptorFactory.HUE_RED;
+    private float checkedAnimationProgress = 0.0f;
 
+    /* JADX WARN: Multi-variable type inference failed */
     public MaterialCardViewHelper(MaterialCardView materialCardView, AttributeSet attributeSet, int i, int i2) {
         this.materialCardView = materialCardView;
         MaterialShapeDrawable materialShapeDrawable = new MaterialShapeDrawable(materialCardView.getContext(), attributeSet, i, i2);
@@ -67,16 +68,26 @@ class MaterialCardViewHelper {
         ShapeAppearanceModel.Builder builder = materialShapeDrawable.getShapeAppearanceModel().toBuilder();
         TypedArray typedArrayObtainStyledAttributes = materialCardView.getContext().obtainStyledAttributes(attributeSet, R.styleable.CardView, i, R.style.CardView);
         if (typedArrayObtainStyledAttributes.hasValue(R.styleable.CardView_cardCornerRadius)) {
-            builder.setAllCornerSizes(typedArrayObtainStyledAttributes.getDimension(R.styleable.CardView_cardCornerRadius, BitmapDescriptorFactory.HUE_RED));
+            builder.setAllCornerSizes(typedArrayObtainStyledAttributes.getDimension(R.styleable.CardView_cardCornerRadius, 0.0f));
         }
         this.foregroundContentDrawable = new MaterialShapeDrawable();
         setShapeAppearanceModel(builder.build());
         this.iconFadeAnimInterpolator = MotionUtils.resolveThemeInterpolator(materialCardView.getContext(), R.attr.motionEasingLinearInterpolator, AnimationUtils.LINEAR_INTERPOLATOR);
-        this.iconFadeInAnimDuration = MotionUtils.resolveThemeDuration(materialCardView.getContext(), R.attr.motionDurationShort2, 300);
-        this.iconFadeOutAnimDuration = MotionUtils.resolveThemeDuration(materialCardView.getContext(), R.attr.motionDurationShort1, 300);
+        this.iconFadeInAnimDuration = MotionUtils.resolveThemeDuration(materialCardView.getContext(), R.attr.motionDurationShort2, MlKitException.LOW_LIGHT_AUTO_EXPOSURE_COMPUTATION_FAILURE);
+        this.iconFadeOutAnimDuration = MotionUtils.resolveThemeDuration(materialCardView.getContext(), R.attr.motionDurationShort1, MlKitException.LOW_LIGHT_AUTO_EXPOSURE_COMPUTATION_FAILURE);
         typedArrayObtainStyledAttributes.recycle();
     }
 
+    /* JADX WARN: Type inference fix 'apply assigned field type' failed
+    java.lang.UnsupportedOperationException: ArgType.getObject(), call class: class jadx.core.dex.instructions.args.ArgType$PrimitiveArg
+    	at jadx.core.dex.instructions.args.ArgType.getObject(ArgType.java:596)
+    	at jadx.core.dex.attributes.nodes.ClassTypeVarsAttr.getTypeVarsMapFor(ClassTypeVarsAttr.java:35)
+    	at jadx.core.dex.nodes.utils.TypeUtils.replaceClassGenerics(TypeUtils.java:177)
+    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.insertExplicitUseCast(FixTypesVisitor.java:397)
+    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.tryFieldTypeWithNewCasts(FixTypesVisitor.java:359)
+    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.applyFieldType(FixTypesVisitor.java:309)
+    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.visit(FixTypesVisitor.java:94)
+     */
     void loadFromAttributes(TypedArray typedArray) {
         ColorStateList colorStateList = MaterialResources.getColorStateList(this.materialCardView.getContext(), typedArray, R.styleable.MaterialCardView_strokeColor);
         this.strokeColor = colorStateList;
@@ -191,7 +202,7 @@ class MaterialCardViewHelper {
 
     public void animateCheckedIcon(boolean z) {
         int i;
-        float f = z ? 1.0f : BitmapDescriptorFactory.HUE_RED;
+        float f = z ? 1.0f : 0.0f;
         float f2 = z ? 1.0f - this.checkedAnimationProgress : this.checkedAnimationProgress;
         ValueAnimator valueAnimator = this.iconAnimator;
         if (valueAnimator != null) {
@@ -271,7 +282,7 @@ class MaterialCardViewHelper {
     }
 
     void updateContentPadding() {
-        int iCalculateActualCornerPadding = (int) (((shouldAddCornerPaddingInsideCardBackground() || shouldAddCornerPaddingOutsideCardBackground()) ? calculateActualCornerPadding() : BitmapDescriptorFactory.HUE_RED) - getParentCardViewCalculatedCornerPadding());
+        int iCalculateActualCornerPadding = (int) (((shouldAddCornerPaddingInsideCardBackground() || shouldAddCornerPaddingOutsideCardBackground()) ? calculateActualCornerPadding() : 0.0f) - getParentCardViewCalculatedCornerPadding());
         MaterialCardView materialCardView = this.materialCardView;
         Rect rect = this.userContentPadding;
         materialCardView.setAncestorContentPadding(rect.left + iCalculateActualCornerPadding, rect.top + iCalculateActualCornerPadding, rect.right + iCalculateActualCornerPadding, rect.bottom + iCalculateActualCornerPadding);
@@ -461,11 +472,11 @@ class MaterialCardViewHelper {
     }
 
     private float calculateVerticalBackgroundPadding() {
-        return (this.materialCardView.getMaxCardElevation() * 1.5f) + (shouldAddCornerPaddingOutsideCardBackground() ? calculateActualCornerPadding() : BitmapDescriptorFactory.HUE_RED);
+        return (this.materialCardView.getMaxCardElevation() * 1.5f) + (shouldAddCornerPaddingOutsideCardBackground() ? calculateActualCornerPadding() : 0.0f);
     }
 
     private float calculateHorizontalBackgroundPadding() {
-        return this.materialCardView.getMaxCardElevation() + (shouldAddCornerPaddingOutsideCardBackground() ? calculateActualCornerPadding() : BitmapDescriptorFactory.HUE_RED);
+        return this.materialCardView.getMaxCardElevation() + (shouldAddCornerPaddingOutsideCardBackground() ? calculateActualCornerPadding() : 0.0f);
     }
 
     private boolean canClipToOutline() {
@@ -473,7 +484,10 @@ class MaterialCardViewHelper {
     }
 
     private float getParentCardViewCalculatedCornerPadding() {
-        return (this.materialCardView.getPreventCornerOverlap() && this.materialCardView.getUseCompatPadding()) ? (float) ((1.0d - COS_45) * ((double) this.materialCardView.getCardViewRadius())) : BitmapDescriptorFactory.HUE_RED;
+        if (this.materialCardView.getPreventCornerOverlap() && this.materialCardView.getUseCompatPadding()) {
+            return (float) ((1.0d - COS_45) * ((double) this.materialCardView.getCardViewRadius()));
+        }
+        return 0.0f;
     }
 
     private boolean shouldAddCornerPaddingInsideCardBackground() {
@@ -492,18 +506,21 @@ class MaterialCardViewHelper {
         if (cornerTreatment instanceof RoundedCornerTreatment) {
             return (float) ((1.0d - COS_45) * ((double) f));
         }
-        return cornerTreatment instanceof CutCornerTreatment ? f / 2.0f : BitmapDescriptorFactory.HUE_RED;
+        if (cornerTreatment instanceof CutCornerTreatment) {
+            return f / 2.0f;
+        }
+        return 0.0f;
     }
 
     private boolean shouldUseClickableForeground() {
         if (this.materialCardView.isClickable()) {
             return true;
         }
-        View view = this.materialCardView;
-        while (view.isDuplicateParentStateEnabled() && (view.getParent() instanceof View)) {
-            view = (View) view.getParent();
+        CardView cardView = this.materialCardView;
+        while (cardView.isDuplicateParentStateEnabled() && (cardView.getParent() instanceof View)) {
+            cardView = (View) cardView.getParent();
         }
-        return view.isClickable();
+        return cardView.isClickable();
     }
 
     private Drawable getClickableForeground() {
@@ -562,7 +579,7 @@ class MaterialCardViewHelper {
                 animateCheckedIcon(z);
             } else {
                 drawable.setAlpha(z ? 255 : 0);
-                this.checkedAnimationProgress = z ? 1.0f : BitmapDescriptorFactory.HUE_RED;
+                this.checkedAnimationProgress = z ? 1.0f : 0.0f;
             }
         }
     }
@@ -577,7 +594,7 @@ class MaterialCardViewHelper {
     }
 
     private boolean isCheckedIconEnd() {
-        return (this.checkedIconGravity & GravityCompat.END) == 8388613;
+        return (this.checkedIconGravity & 8388613) == 8388613;
     }
 
     private boolean isCheckedIconBottom() {

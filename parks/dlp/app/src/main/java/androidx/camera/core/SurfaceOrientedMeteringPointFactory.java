@@ -6,7 +6,7 @@ import android.util.Size;
 import androidx.annotation.NonNull;
 import androidx.annotation.RestrictTo;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class SurfaceOrientedMeteringPointFactory extends MeteringPointFactory {
     private final float mHeight;
     private final float mWidth;

@@ -11,7 +11,7 @@ import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class ExtraCroppingQuirk implements Quirk {
     private static final Map SAMSUNG_DISTORTION_MODELS_TO_API_LEVEL_MAP;
 
@@ -35,7 +35,7 @@ public class ExtraCroppingQuirk implements Quirk {
         if (!isSamsungDistortion()) {
             return null;
         }
-        int i = C02141.$SwitchMap$androidx$camera$core$impl$SurfaceConfig$ConfigType[configType.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$androidx$camera$core$impl$SurfaceConfig$ConfigType[configType.ordinal()];
         if (i == 1) {
             return new Size(1920, 1080);
         }
@@ -48,8 +48,8 @@ public class ExtraCroppingQuirk implements Quirk {
         return new Size(3264, 1836);
     }
 
-    /* JADX INFO: renamed from: androidx.camera.camera2.internal.compat.quirk.ExtraCroppingQuirk$1 */
-    static /* synthetic */ class C02141 {
+    /* JADX INFO: renamed from: androidx.camera.camera2.internal.compat.quirk.ExtraCroppingQuirk$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$androidx$camera$core$impl$SurfaceConfig$ConfigType;
 
         static {

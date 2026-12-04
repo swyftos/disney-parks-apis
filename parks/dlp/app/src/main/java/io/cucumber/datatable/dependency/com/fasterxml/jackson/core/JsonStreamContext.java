@@ -1,11 +1,9 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.core;
 
-import ch.qos.logback.classic.spi.CallerData;
-import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.p103io.CharTypes;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.io.CharTypes;
 import org.slf4j.Logger;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class JsonStreamContext {
     protected static final int TYPE_ARRAY = 1;
     protected static final int TYPE_OBJECT = 2;
@@ -61,7 +59,7 @@ public abstract class JsonStreamContext {
         if (i == 2) {
             return "OBJECT";
         }
-        return CallerData.f188NA;
+        return "?";
     }
 
     public String typeDesc() {
@@ -75,7 +73,7 @@ public abstract class JsonStreamContext {
         if (i == 2) {
             return "Object";
         }
-        return CallerData.f188NA;
+        return "?";
     }
 
     public final int getEntryCount() {
@@ -118,7 +116,7 @@ public abstract class JsonStreamContext {
     }
 
     public JsonLocation getStartLocation(Object obj) {
-        return JsonLocation.f3802NA;
+        return JsonLocation.NA;
     }
 
     public String toString() {
@@ -127,9 +125,9 @@ public abstract class JsonStreamContext {
         if (i == 0) {
             sb.append("/");
         } else if (i == 1) {
-            sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+            sb.append('[');
             sb.append(getCurrentIndex());
-            sb.append(AbstractJsonLexerKt.END_LIST);
+            sb.append(']');
         } else {
             sb.append('{');
             String currentName = getCurrentName();

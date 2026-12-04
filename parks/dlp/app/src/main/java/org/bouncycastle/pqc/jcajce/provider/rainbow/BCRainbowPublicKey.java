@@ -11,7 +11,7 @@ import org.bouncycastle.pqc.jcajce.provider.util.KeyUtil;
 import org.bouncycastle.pqc.jcajce.spec.RainbowPublicKeySpec;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class BCRainbowPublicKey implements PublicKey {
     private static final long serialVersionUID = 1;
     private short[][] coeffquadratic;

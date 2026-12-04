@@ -12,7 +12,7 @@ import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function1;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final class AdditionalAudienceCheckerResolver$resolve$3 extends SuspendLambda implements Function1 {
     final /* synthetic */ AdditionalAudienceCheckConfig $config;
     final /* synthetic */ DeviceInfoProvider $deviceInfoProvider;
@@ -31,20 +31,17 @@ final class AdditionalAudienceCheckerResolver$resolve$3 extends SuspendLambda im
         this.$deviceInfoProvider = deviceInfoProvider;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Continuation create(Continuation continuation) {
         return new AdditionalAudienceCheckerResolver$resolve$3(this.this$0, this.$url, this.$overrides, this.$config, this.$deviceInfoProvider, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function1
     public final Object invoke(Continuation continuation) {
-        return ((AdditionalAudienceCheckerResolver$resolve$3) create(continuation)).invokeSuspend(Unit.INSTANCE);
+        return create(continuation).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         JsonValue context;
-        Object objM5039doResolveBWLJW6A;
+        Object objM339doResolveBWLJW6A;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
         if (i == 0) {
@@ -57,8 +54,8 @@ final class AdditionalAudienceCheckerResolver$resolve$3 extends SuspendLambda im
             }
             DeviceInfoProvider deviceInfoProvider = this.$deviceInfoProvider;
             this.label = 1;
-            objM5039doResolveBWLJW6A = additionalAudienceCheckerResolver.m5039doResolveBWLJW6A(str, context, deviceInfoProvider, this);
-            if (objM5039doResolveBWLJW6A == coroutine_suspended) {
+            objM339doResolveBWLJW6A = additionalAudienceCheckerResolver.m339doResolveBWLJW6A(str, context, deviceInfoProvider, this);
+            if (objM339doResolveBWLJW6A == coroutine_suspended) {
                 return coroutine_suspended;
             }
         } else {
@@ -66,8 +63,8 @@ final class AdditionalAudienceCheckerResolver$resolve$3 extends SuspendLambda im
                 throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
             ResultKt.throwOnFailure(obj);
-            objM5039doResolveBWLJW6A = ((Result) obj).getValue();
+            objM339doResolveBWLJW6A = ((Result) obj).unbox-impl();
         }
-        return Result.m5276boximpl(objM5039doResolveBWLJW6A);
+        return Result.box-impl(objM339doResolveBWLJW6A);
     }
 }

@@ -3,7 +3,7 @@ package cucumber.runtime.snippets;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 class ArgumentPattern {
     private final Pattern pattern;
     private final String replacement;

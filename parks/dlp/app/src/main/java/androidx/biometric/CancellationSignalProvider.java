@@ -3,7 +3,7 @@ package androidx.biometric;
 import android.os.CancellationSignal;
 import android.util.Log;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class CancellationSignalProvider {
     private CancellationSignal mBiometricCancellationSignal;
     private androidx.core.os.CancellationSignal mFingerprintCancellationSignal;

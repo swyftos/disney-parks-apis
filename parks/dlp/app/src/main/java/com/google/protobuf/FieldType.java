@@ -14,7 +14,7 @@ jadx.core.utils.exceptions.JadxRuntimeException: Init of enum field 'DOUBLE' use
 	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:102)
  */
 /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class FieldType {
     private static final /* synthetic */ FieldType[] $VALUES;
     public static final FieldType BOOL;
@@ -72,9 +72,7 @@ public final class FieldType {
     private static final FieldType[] VALUES;
     private final Collection collection;
     private final Class elementType;
-
-    /* JADX INFO: renamed from: id */
-    private final int f3596id;
+    private final int id;
     private final JavaType javaType;
     private final boolean primitiveScalar;
 
@@ -206,27 +204,27 @@ public final class FieldType {
         FieldType[] fieldTypeArrValues = values();
         VALUES = new FieldType[fieldTypeArrValues.length];
         for (FieldType fieldType52 : fieldTypeArrValues) {
-            VALUES[fieldType52.f3596id] = fieldType52;
+            VALUES[fieldType52.id] = fieldType52;
         }
     }
 
     private FieldType(String str, int i, int i2, Collection collection, JavaType javaType) {
         int i3;
         super(str, i);
-        this.f3596id = i2;
+        this.id = i2;
         this.collection = collection;
         this.javaType = javaType;
-        int i4 = C43201.$SwitchMap$com$google$protobuf$FieldType$Collection[collection.ordinal()];
+        int i4 = AnonymousClass1.$SwitchMap$com$google$protobuf$FieldType$Collection[collection.ordinal()];
         if (i4 == 1 || i4 == 2) {
             this.elementType = javaType.getBoxedType();
         } else {
             this.elementType = null;
         }
-        this.primitiveScalar = (collection != Collection.SCALAR || (i3 = C43201.$SwitchMap$com$google$protobuf$JavaType[javaType.ordinal()]) == 1 || i3 == 2 || i3 == 3) ? false : true;
+        this.primitiveScalar = (collection != Collection.SCALAR || (i3 = AnonymousClass1.$SwitchMap$com$google$protobuf$JavaType[javaType.ordinal()]) == 1 || i3 == 2 || i3 == 3) ? false : true;
     }
 
-    /* JADX INFO: renamed from: com.google.protobuf.FieldType$1 */
-    static /* synthetic */ class C43201 {
+    /* JADX INFO: renamed from: com.google.protobuf.FieldType$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$FieldType$Collection;
         static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$JavaType;
 
@@ -262,9 +260,8 @@ public final class FieldType {
         }
     }
 
-    /* JADX INFO: renamed from: id */
-    public int m1680id() {
-        return this.f3596id;
+    public int id() {
+        return this.id;
     }
 
     public JavaType getJavaType() {

@@ -3,7 +3,7 @@ package com.airbnb.lottie.model.content;
 import androidx.annotation.Nullable;
 import androidx.core.graphics.BlendModeCompat;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public enum LBlendMode {
     NORMAL,
     MULTIPLY,
@@ -24,8 +24,8 @@ public enum LBlendMode {
     ADD,
     HARD_MIX;
 
-    /* JADX INFO: renamed from: com.airbnb.lottie.model.content.LBlendMode$1 */
-    static /* synthetic */ class C18221 {
+    /* JADX INFO: renamed from: com.airbnb.lottie.model.content.LBlendMode$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$airbnb$lottie$model$content$LBlendMode;
 
         static {
@@ -108,7 +108,7 @@ public enum LBlendMode {
 
     @Nullable
     public BlendModeCompat toNativeBlendMode() {
-        switch (C18221.$SwitchMap$com$airbnb$lottie$model$content$LBlendMode[ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$com$airbnb$lottie$model$content$LBlendMode[ordinal()]) {
             case 2:
                 return BlendModeCompat.MODULATE;
             case 3:

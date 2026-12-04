@@ -6,7 +6,7 @@ import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.FunctionReferenceImpl;
 import kotlinx.coroutines.flow.FlowCollector;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 /* synthetic */ class SafeCollectorKt$emitFun$1 extends FunctionReferenceImpl implements Function3, SuspendFunction {
     public static final SafeCollectorKt$emitFun$1 INSTANCE = new SafeCollectorKt$emitFun$1();
 
@@ -14,7 +14,6 @@ import kotlinx.coroutines.flow.FlowCollector;
         super(3, FlowCollector.class, "emit", "emit(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", 0);
     }
 
-    @Override // kotlin.jvm.functions.Function3
     public final Object invoke(FlowCollector flowCollector, Object obj, Continuation continuation) {
         return flowCollector.emit(obj, continuation);
     }

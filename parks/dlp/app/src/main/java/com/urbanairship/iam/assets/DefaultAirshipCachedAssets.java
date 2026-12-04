@@ -7,8 +7,6 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import android.util.Size;
 import androidx.annotation.VisibleForTesting;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
 import com.urbanairship.UALog;
 import com.urbanairship.UAirship;
 import com.urbanairship.json.JsonException;
@@ -34,18 +32,19 @@ import kotlin.Metadata;
 import kotlin.Pair;
 import kotlin.TuplesKt;
 import kotlin.Unit;
+import kotlin.io.CloseableKt;
+import kotlin.io.ConstantsKt;
+import kotlin.io.TextStreamsKt;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.SourceDebugExtension;
-import kotlin.p163io.CloseableKt;
-import kotlin.p163io.TextStreamsKt;
 import kotlin.text.Charsets;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000^\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010%\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u000f\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0000\u0018\u0000 /2\u00020\u0001:\u0001/B\u0015\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\u0012\u0010\r\u001a\u0004\u0018\u00010\u000e2\u0006\u0010\u000f\u001a\u00020\u000bH\u0016J\b\u0010\u0010\u001a\u00020\u0011H\u0016J\u0013\u0010\u0012\u001a\u00020\u00132\b\u0010\u0014\u001a\u0004\u0018\u00010\u0015H\u0096\u0002J\u0015\u0010\u0016\u001a\u00020\u00172\u0006\u0010\u0018\u001a\u00020\u000bH\u0000¢\u0006\u0002\b\u0019J\u0010\u0010\u001a\u001a\u00020\u000e2\u0006\u0010\u001b\u001a\u00020\u000eH\u0002J\u0010\u0010\u001c\u001a\u00020\u001d2\u0006\u0010\u000f\u001a\u00020\u000bH\u0016J\b\u0010\u001e\u001a\u00020\u0011H\u0016J\u0010\u0010\u001f\u001a\u00020\u00132\u0006\u0010\u000f\u001a\u00020\u000bH\u0016J\u0010\u0010 \u001a\u00020\u001d2\u0006\u0010!\u001a\u00020\fH\u0002J\u0010\u0010\"\u001a\u00020\u00032\u0006\u0010#\u001a\u00020\u000eH\u0002J\u0010\u0010$\u001a\u00020\f2\u0006\u0010%\u001a\u00020\u0003H\u0002J\u0010\u0010&\u001a\u00020\f2\u0006\u0010'\u001a\u00020\u001dH\u0002J\u0018\u0010(\u001a\u00020\u00172\u0006\u0010)\u001a\u00020\u00032\u0006\u0010*\u001a\u00020\fH\u0002J\u0018\u0010+\u001a\u00020\u00172\u0006\u0010,\u001a\u00020-2\u0006\u0010.\u001a\u00020\u0011H\u0016R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\t\u001a\u000e\u0012\u0004\u0012\u00020\u000b\u0012\u0004\u0012\u00020\f0\nX\u0082\u0004¢\u0006\u0002\n\u0000¨\u00060"}, m1836d2 = {"Lcom/urbanairship/iam/assets/DefaultAirshipCachedAssets;", "Lcom/urbanairship/iam/assets/AirshipCachedAssets;", "directory", "Ljava/io/File;", "fileManager", "Lcom/urbanairship/iam/assets/AssetFileManager;", "(Ljava/io/File;Lcom/urbanairship/iam/assets/AssetFileManager;)V", "lock", "Ljava/util/concurrent/locks/ReentrantLock;", "metadataCache", "", "", "Lcom/urbanairship/json/JsonValue;", "cacheUri", "Landroid/net/Uri;", "remoteUrl", "describeContents", "", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "generateAndStoreMetadata", "", "url", "generateAndStoreMetadata$urbanairship_automation_release", "getCachedAssetUrl", "remote", "getMediaSize", "Landroid/util/Size;", "hashCode", "isCached", "jsonToSize", "json", "metadataUri", "mediaUri", "readJson", "metadata", "sizeToJson", TCEventPropertiesNames.TCP_SIZE, "writeJson", "destination", "jsonValue", "writeToParcel", "parcel", "Landroid/os/Parcel;", "flags", "CREATOR", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u0000^\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010%\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u000f\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0000\u0018\u0000 /2\u00020\u0001:\u0001/B\u0015\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\u0012\u0010\r\u001a\u0004\u0018\u00010\u000e2\u0006\u0010\u000f\u001a\u00020\u000bH\u0016J\b\u0010\u0010\u001a\u00020\u0011H\u0016J\u0013\u0010\u0012\u001a\u00020\u00132\b\u0010\u0014\u001a\u0004\u0018\u00010\u0015H\u0096\u0002J\u0015\u0010\u0016\u001a\u00020\u00172\u0006\u0010\u0018\u001a\u00020\u000bH\u0000¢\u0006\u0002\b\u0019J\u0010\u0010\u001a\u001a\u00020\u000e2\u0006\u0010\u001b\u001a\u00020\u000eH\u0002J\u0010\u0010\u001c\u001a\u00020\u001d2\u0006\u0010\u000f\u001a\u00020\u000bH\u0016J\b\u0010\u001e\u001a\u00020\u0011H\u0016J\u0010\u0010\u001f\u001a\u00020\u00132\u0006\u0010\u000f\u001a\u00020\u000bH\u0016J\u0010\u0010 \u001a\u00020\u001d2\u0006\u0010!\u001a\u00020\fH\u0002J\u0010\u0010\"\u001a\u00020\u00032\u0006\u0010#\u001a\u00020\u000eH\u0002J\u0010\u0010$\u001a\u00020\f2\u0006\u0010%\u001a\u00020\u0003H\u0002J\u0010\u0010&\u001a\u00020\f2\u0006\u0010'\u001a\u00020\u001dH\u0002J\u0018\u0010(\u001a\u00020\u00172\u0006\u0010)\u001a\u00020\u00032\u0006\u0010*\u001a\u00020\fH\u0002J\u0018\u0010+\u001a\u00020\u00172\u0006\u0010,\u001a\u00020-2\u0006\u0010.\u001a\u00020\u0011H\u0016R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\t\u001a\u000e\u0012\u0004\u0012\u00020\u000b\u0012\u0004\u0012\u00020\f0\nX\u0082\u0004¢\u0006\u0002\n\u0000¨\u00060"}, d2 = {"Lcom/urbanairship/iam/assets/DefaultAirshipCachedAssets;", "Lcom/urbanairship/iam/assets/AirshipCachedAssets;", "directory", "Ljava/io/File;", "fileManager", "Lcom/urbanairship/iam/assets/AssetFileManager;", "(Ljava/io/File;Lcom/urbanairship/iam/assets/AssetFileManager;)V", "lock", "Ljava/util/concurrent/locks/ReentrantLock;", "metadataCache", "", "", "Lcom/urbanairship/json/JsonValue;", "cacheUri", "Landroid/net/Uri;", "remoteUrl", "describeContents", "", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "generateAndStoreMetadata", "", "url", "generateAndStoreMetadata$urbanairship_automation_release", "getCachedAssetUrl", "remote", "getMediaSize", "Landroid/util/Size;", "hashCode", "isCached", "jsonToSize", "json", "metadataUri", "mediaUri", "readJson", "metadata", "sizeToJson", "size", "writeJson", "destination", "jsonValue", "writeToParcel", "parcel", "Landroid/os/Parcel;", "flags", "CREATOR", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nAirshipCachedAssets.kt\nKotlin\n*S Kotlin\n*F\n+ 1 AirshipCachedAssets.kt\ncom/urbanairship/iam/assets/DefaultAirshipCachedAssets\n+ 2 Uri.kt\nandroidx/core/net/UriKt\n+ 3 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,259:1\n29#2:260\n29#2:261\n36#2:263\n1#3:262\n*S KotlinDebug\n*F\n+ 1 AirshipCachedAssets.kt\ncom/urbanairship/iam/assets/DefaultAirshipCachedAssets\n*L\n82#1:260\n93#1:261\n192#1:263\n*E\n"})
 public final class DefaultAirshipCachedAssets implements AirshipCachedAssets {
 
@@ -72,7 +71,7 @@ public final class DefaultAirshipCachedAssets implements AirshipCachedAssets {
         try {
             return getCachedAssetUrl(Uri.parse(remoteUrl));
         } catch (Exception e) {
-            UALog.m1747e(e, (Function0<String>) new Function0() { // from class: com.urbanairship.iam.assets.DefaultAirshipCachedAssets.cacheUri.1
+            UALog.e(e, new Function0() { // from class: com.urbanairship.iam.assets.DefaultAirshipCachedAssets.cacheUri.1
                 /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                 {
                     super(0);
@@ -93,7 +92,7 @@ public final class DefaultAirshipCachedAssets implements AirshipCachedAssets {
         try {
             return this.fileManager.assetItemExists(getCachedAssetUrl(Uri.parse(remoteUrl)));
         } catch (Exception e) {
-            UALog.m1747e(e, (Function0<String>) new Function0() { // from class: com.urbanairship.iam.assets.DefaultAirshipCachedAssets.isCached.1
+            UALog.e(e, new Function0() { // from class: com.urbanairship.iam.assets.DefaultAirshipCachedAssets.isCached.1
                 /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                 {
                     super(0);
@@ -168,7 +167,7 @@ public final class DefaultAirshipCachedAssets implements AirshipCachedAssets {
                             reentrantLock.unlock();
                         }
                     } catch (JsonException e) {
-                        UALog.m1747e(e, new Function0() { // from class: com.urbanairship.iam.assets.DefaultAirshipCachedAssets$generateAndStoreMetadata$json$1
+                        UALog.e(e, new Function0() { // from class: com.urbanairship.iam.assets.DefaultAirshipCachedAssets$generateAndStoreMetadata$json$1
                             @Override // kotlin.jvm.functions.Function0
                             public final String invoke() {
                                 return "Failed to generate cached asset metadata. Unable to convert size to json!";
@@ -177,7 +176,7 @@ public final class DefaultAirshipCachedAssets implements AirshipCachedAssets {
                     }
                 }
             } catch (IOException e2) {
-                UALog.m1747e(e2, (Function0<String>) new Function0() { // from class: com.urbanairship.iam.assets.DefaultAirshipCachedAssets$generateAndStoreMetadata$1
+                UALog.e(e2, new Function0() { // from class: com.urbanairship.iam.assets.DefaultAirshipCachedAssets$generateAndStoreMetadata$1
                     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                     {
                         super(0);
@@ -199,14 +198,14 @@ public final class DefaultAirshipCachedAssets implements AirshipCachedAssets {
     }
 
     private final JsonValue sizeToJson(Size size) {
-        JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.m1842to("height", Integer.valueOf(size.getHeight())), TuplesKt.m1842to("width", Integer.valueOf(size.getWidth()))).getJsonValue();
+        JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.to("height", Integer.valueOf(size.getHeight())), TuplesKt.to("width", Integer.valueOf(size.getWidth()))).getJsonValue();
         Intrinsics.checkNotNullExpressionValue(jsonValue, "toJsonValue(...)");
         return jsonValue;
     }
 
     private final void writeJson(File destination, JsonValue jsonValue) {
         try {
-            BufferedWriter bufferedWriter = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(destination), Charsets.UTF_8), 8192);
+            BufferedWriter bufferedWriter = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(destination), Charsets.UTF_8), ConstantsKt.DEFAULT_BUFFER_SIZE);
             try {
                 bufferedWriter.write(jsonValue.toString());
                 Unit unit = Unit.INSTANCE;
@@ -220,7 +219,7 @@ public final class DefaultAirshipCachedAssets implements AirshipCachedAssets {
                 }
             }
         } catch (Exception e) {
-            UALog.m1747e(e, new Function0() { // from class: com.urbanairship.iam.assets.DefaultAirshipCachedAssets.writeJson.2
+            UALog.e(e, new Function0() { // from class: com.urbanairship.iam.assets.DefaultAirshipCachedAssets.writeJson.2
                 @Override // kotlin.jvm.functions.Function0
                 public final String invoke() {
                     return "Failed to write cached asset metadata!";
@@ -237,7 +236,7 @@ public final class DefaultAirshipCachedAssets implements AirshipCachedAssets {
         }
         try {
             StringWriter stringWriter = new StringWriter();
-            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(new FileInputStream(metadata), Charsets.UTF_8), 8192);
+            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(new FileInputStream(metadata), Charsets.UTF_8), ConstantsKt.DEFAULT_BUFFER_SIZE);
             try {
                 TextStreamsKt.copyTo$default(bufferedReader, stringWriter, 0, 2, null);
                 CloseableKt.closeFinally(bufferedReader, null);
@@ -253,7 +252,7 @@ public final class DefaultAirshipCachedAssets implements AirshipCachedAssets {
                 }
             }
         } catch (JsonException e) {
-            UALog.m1747e(e, new Function0() { // from class: com.urbanairship.iam.assets.DefaultAirshipCachedAssets.readJson.3
+            UALog.e(e, new Function0() { // from class: com.urbanairship.iam.assets.DefaultAirshipCachedAssets.readJson.3
                 @Override // kotlin.jvm.functions.Function0
                 public final String invoke() {
                     return "Failed to parse cached asset metadata!";
@@ -263,7 +262,7 @@ public final class DefaultAirshipCachedAssets implements AirshipCachedAssets {
             Intrinsics.checkNotNullExpressionValue(NULL2, "NULL");
             return NULL2;
         } catch (IOException e2) {
-            UALog.m1747e(e2, new Function0() { // from class: com.urbanairship.iam.assets.DefaultAirshipCachedAssets.readJson.2
+            UALog.e(e2, new Function0() { // from class: com.urbanairship.iam.assets.DefaultAirshipCachedAssets.readJson.2
                 @Override // kotlin.jvm.functions.Function0
                 public final String invoke() {
                     return "Failed to read cached asset metadata!";
@@ -307,7 +306,7 @@ public final class DefaultAirshipCachedAssets implements AirshipCachedAssets {
             parcel.writeString(jsonValueWrap.toString());
             parcel.writeString(this.directory.getAbsolutePath());
         } catch (JsonException e) {
-            UALog.m1747e(e, new Function0() { // from class: com.urbanairship.iam.assets.DefaultAirshipCachedAssets.writeToParcel.1
+            UALog.e(e, new Function0() { // from class: com.urbanairship.iam.assets.DefaultAirshipCachedAssets.writeToParcel.1
                 @Override // kotlin.jvm.functions.Function0
                 public final String invoke() {
                     return "Failed to write cached asset metadata to parcel!";
@@ -317,15 +316,14 @@ public final class DefaultAirshipCachedAssets implements AirshipCachedAssets {
     }
 
     /* JADX INFO: renamed from: com.urbanairship.iam.assets.DefaultAirshipCachedAssets$CREATOR, reason: from kotlin metadata */
-    @Metadata(m1835d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0011\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\u0003\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0003J\u0012\u0010\t\u001a\u0004\u0018\u00010\u00022\u0006\u0010\n\u001a\u00020\u000bH\u0016J\u001d\u0010\f\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000fH\u0016¢\u0006\u0002\u0010\u0010R\u0016\u0010\u0004\u001a\u00020\u00058\u0000X\u0081T¢\u0006\b\n\u0000\u0012\u0004\b\u0006\u0010\u0003R\u000e\u0010\u0007\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0011"}, m1836d2 = {"Lcom/urbanairship/iam/assets/DefaultAirshipCachedAssets$CREATOR;", "Landroid/os/Parcelable$Creator;", "Lcom/urbanairship/iam/assets/AirshipCachedAssets;", "()V", "METADATA_EXTENSION", "", "getMETADATA_EXTENSION$urbanairship_automation_release$annotations", "METADATA_IMAGE_HEIGHT", "METADATA_IMAGE_WIDTH", "createFromParcel", "parcel", "Landroid/os/Parcel;", "newArray", "", TCEventPropertiesNames.TCP_SIZE, "", "(I)[Lcom/urbanairship/iam/assets/AirshipCachedAssets;", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0011\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\u0003\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0003J\u0012\u0010\t\u001a\u0004\u0018\u00010\u00022\u0006\u0010\n\u001a\u00020\u000bH\u0016J\u001d\u0010\f\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000fH\u0016¢\u0006\u0002\u0010\u0010R\u0016\u0010\u0004\u001a\u00020\u00058\u0000X\u0081T¢\u0006\b\n\u0000\u0012\u0004\b\u0006\u0010\u0003R\u000e\u0010\u0007\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0011"}, d2 = {"Lcom/urbanairship/iam/assets/DefaultAirshipCachedAssets$CREATOR;", "Landroid/os/Parcelable$Creator;", "Lcom/urbanairship/iam/assets/AirshipCachedAssets;", "()V", "METADATA_EXTENSION", "", "getMETADATA_EXTENSION$urbanairship_automation_release$annotations", "METADATA_IMAGE_HEIGHT", "METADATA_IMAGE_WIDTH", "createFromParcel", "parcel", "Landroid/os/Parcel;", "newArray", "", "size", "", "(I)[Lcom/urbanairship/iam/assets/AirshipCachedAssets;", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final class Companion implements Parcelable.Creator<AirshipCachedAssets> {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
         @VisibleForTesting
-        /* JADX INFO: renamed from: getMETADATA_EXTENSION$urbanairship_automation_release$annotations */
-        public static /* synthetic */ void m1769x243f94b() {
+        public static /* synthetic */ void getMETADATA_EXTENSION$urbanairship_automation_release$annotations() {
         }
 
         private Companion() {
@@ -340,7 +338,7 @@ public final class DefaultAirshipCachedAssets implements AirshipCachedAssets {
             try {
                 jsonMapJsonMapOf = JsonValue.parseString(parcel.readString()).optMap();
             } catch (JsonException e) {
-                UALog.m1747e(e, new Function0() { // from class: com.urbanairship.iam.assets.DefaultAirshipCachedAssets$CREATOR$createFromParcel$metadata$1
+                UALog.e(e, new Function0() { // from class: com.urbanairship.iam.assets.DefaultAirshipCachedAssets$CREATOR$createFromParcel$metadata$1
                     @Override // kotlin.jvm.functions.Function0
                     public final String invoke() {
                         return "Failed to restore cached asset metadata from parcel!";
@@ -356,7 +354,7 @@ public final class DefaultAirshipCachedAssets implements AirshipCachedAssets {
             File file = new File(string);
             try {
                 if (!file.exists()) {
-                    UALog.e$default(null, new Function0() { // from class: com.urbanairship.iam.assets.DefaultAirshipCachedAssets$CREATOR$createFromParcel$directory$1
+                    UALog.e$default((Throwable) null, new Function0() { // from class: com.urbanairship.iam.assets.DefaultAirshipCachedAssets$CREATOR$createFromParcel$directory$1
                         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                         {
                             super(0);
@@ -366,7 +364,7 @@ public final class DefaultAirshipCachedAssets implements AirshipCachedAssets {
                         public final String invoke() {
                             return "Failed to restore cached asset! Directory does not exist! " + string;
                         }
-                    }, 1, null);
+                    }, 1, (Object) null);
                     return null;
                 }
                 Context applicationContext = UAirship.getApplicationContext();
@@ -378,7 +376,7 @@ public final class DefaultAirshipCachedAssets implements AirshipCachedAssets {
                 map.putAll(map2);
                 return defaultAirshipCachedAssets;
             } catch (Exception e2) {
-                UALog.m1747e(e2, (Function0<String>) new Function0() { // from class: com.urbanairship.iam.assets.DefaultAirshipCachedAssets$CREATOR$createFromParcel$directory$2
+                UALog.e(e2, new Function0() { // from class: com.urbanairship.iam.assets.DefaultAirshipCachedAssets$CREATOR$createFromParcel$directory$2
                     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                     {
                         super(0);

@@ -2,18 +2,16 @@ package androidx.test.core.view;
 
 import android.view.MotionEvent;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class PointerPropertiesBuilder {
-
-    /* JADX INFO: renamed from: id */
-    private int f159id;
+    private int id;
     private int toolType;
 
     private PointerPropertiesBuilder() {
     }
 
     public PointerPropertiesBuilder setId(int i) {
-        this.f159id = i;
+        this.id = i;
         return this;
     }
 
@@ -24,7 +22,7 @@ public class PointerPropertiesBuilder {
 
     public MotionEvent.PointerProperties build() {
         MotionEvent.PointerProperties pointerProperties = new MotionEvent.PointerProperties();
-        pointerProperties.id = this.f159id;
+        pointerProperties.id = this.id;
         pointerProperties.toolType = this.toolType;
         return pointerProperties;
     }

@@ -8,21 +8,19 @@ import org.bouncycastle.crypto.StreamBlockCipher;
 import org.bouncycastle.crypto.params.ParametersWithIV;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class KCTRBlockCipher extends StreamBlockCipher {
     private int byteCount;
     private BlockCipher engine;
     private boolean initialised;
-
-    /* JADX INFO: renamed from: iv */
-    private byte[] f4502iv;
+    private byte[] iv;
     private byte[] ofbOutV;
     private byte[] ofbV;
 
     public KCTRBlockCipher(BlockCipher blockCipher) {
         super(blockCipher);
         this.engine = blockCipher;
-        this.f4502iv = new byte[blockCipher.getBlockSize()];
+        this.iv = new byte[blockCipher.getBlockSize()];
         this.ofbV = new byte[blockCipher.getBlockSize()];
         this.ofbOutV = new byte[blockCipher.getBlockSize()];
     }
@@ -87,10 +85,10 @@ public class KCTRBlockCipher extends StreamBlockCipher {
         }
         ParametersWithIV parametersWithIV = (ParametersWithIV) cipherParameters;
         byte[] iv = parametersWithIV.getIV();
-        byte[] bArr = this.f4502iv;
+        byte[] bArr = this.iv;
         int length = bArr.length - iv.length;
         Arrays.fill(bArr, (byte) 0);
-        System.arraycopy(iv, 0, this.f4502iv, length, iv.length);
+        System.arraycopy(iv, 0, this.iv, length, iv.length);
         CipherParameters parameters = parametersWithIV.getParameters();
         if (parameters != null) {
             this.engine.init(true, parameters);
@@ -113,7 +111,7 @@ public class KCTRBlockCipher extends StreamBlockCipher {
     @Override // org.bouncycastle.crypto.BlockCipher
     public void reset() {
         if (this.initialised) {
-            this.engine.processBlock(this.f4502iv, 0, this.ofbV, 0);
+            this.engine.processBlock(this.iv, 0, this.ofbV, 0);
         }
         this.engine.reset();
         this.byteCount = 0;

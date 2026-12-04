@@ -1,6 +1,5 @@
 package org.bouncycastle.crypto.digests;
 
-import androidx.core.view.MotionEventCompat;
 import java.lang.reflect.Array;
 import org.bouncycastle.crypto.BlockCipher;
 import org.bouncycastle.crypto.ExtendedDigest;
@@ -11,68 +10,44 @@ import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.Memoable;
 import org.bouncycastle.util.Pack;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class GOST3411Digest implements ExtendedDigest, Memoable {
-
-    /* JADX INFO: renamed from: C2 */
-    private static final byte[] f4179C2 = {0, -1, 0, -1, 0, -1, 0, -1, -1, 0, -1, 0, -1, 0, -1, 0, 0, -1, -1, 0, -1, 0, 0, -1, -1, 0, 0, 0, -1, -1, 0, -1};
-
-    /* JADX INFO: renamed from: C */
-    private byte[][] f4180C;
-
-    /* JADX INFO: renamed from: H */
-    private byte[] f4181H;
-
-    /* JADX INFO: renamed from: K */
-    private byte[] f4182K;
-
-    /* JADX INFO: renamed from: L */
-    private byte[] f4183L;
-
-    /* JADX INFO: renamed from: M */
-    private byte[] f4184M;
-
-    /* JADX INFO: renamed from: S */
-    byte[] f4185S;
+    private static final byte[] C2 = {0, -1, 0, -1, 0, -1, 0, -1, -1, 0, -1, 0, -1, 0, -1, 0, 0, -1, -1, 0, -1, 0, 0, -1, -1, 0, 0, 0, -1, -1, 0, -1};
+    private byte[][] C;
+    private byte[] H;
+    private byte[] K;
+    private byte[] L;
+    private byte[] M;
+    byte[] S;
     private byte[] Sum;
-
-    /* JADX INFO: renamed from: U */
-    byte[] f4186U;
-
-    /* JADX INFO: renamed from: V */
-    byte[] f4187V;
-
-    /* JADX INFO: renamed from: W */
-    byte[] f4188W;
-
-    /* JADX INFO: renamed from: a */
-    byte[] f4189a;
+    byte[] U;
+    byte[] V;
+    byte[] W;
+    byte[] a;
     private long byteCount;
     private BlockCipher cipher;
     private byte[] sBox;
-
-    /* JADX INFO: renamed from: wS */
-    short[] f4190wS;
+    short[] wS;
     short[] w_S;
     private byte[] xBuf;
     private int xBufOff;
 
     public GOST3411Digest() {
-        this.f4181H = new byte[32];
-        this.f4183L = new byte[32];
-        this.f4184M = new byte[32];
+        this.H = new byte[32];
+        this.L = new byte[32];
+        this.M = new byte[32];
         this.Sum = new byte[32];
-        this.f4180C = (byte[][]) Array.newInstance((Class<?>) Byte.TYPE, 4, 32);
+        this.C = (byte[][]) Array.newInstance((Class<?>) Byte.TYPE, 4, 32);
         this.xBuf = new byte[32];
         this.cipher = new GOST28147Engine();
-        this.f4182K = new byte[32];
-        this.f4189a = new byte[8];
-        this.f4190wS = new short[16];
+        this.K = new byte[32];
+        this.a = new byte[8];
+        this.wS = new short[16];
         this.w_S = new short[16];
-        this.f4185S = new byte[32];
-        this.f4186U = new byte[32];
-        this.f4187V = new byte[32];
-        this.f4188W = new byte[32];
+        this.S = new byte[32];
+        this.U = new byte[32];
+        this.V = new byte[32];
+        this.W = new byte[32];
         byte[] sBox = GOST28147Engine.getSBox("D-A");
         this.sBox = sBox;
         this.cipher.init(true, new ParametersWithSBox(null, sBox));
@@ -80,79 +55,76 @@ public class GOST3411Digest implements ExtendedDigest, Memoable {
     }
 
     public GOST3411Digest(GOST3411Digest gOST3411Digest) {
-        this.f4181H = new byte[32];
-        this.f4183L = new byte[32];
-        this.f4184M = new byte[32];
+        this.H = new byte[32];
+        this.L = new byte[32];
+        this.M = new byte[32];
         this.Sum = new byte[32];
-        this.f4180C = (byte[][]) Array.newInstance((Class<?>) Byte.TYPE, 4, 32);
+        this.C = (byte[][]) Array.newInstance((Class<?>) Byte.TYPE, 4, 32);
         this.xBuf = new byte[32];
         this.cipher = new GOST28147Engine();
-        this.f4182K = new byte[32];
-        this.f4189a = new byte[8];
-        this.f4190wS = new short[16];
+        this.K = new byte[32];
+        this.a = new byte[8];
+        this.wS = new short[16];
         this.w_S = new short[16];
-        this.f4185S = new byte[32];
-        this.f4186U = new byte[32];
-        this.f4187V = new byte[32];
-        this.f4188W = new byte[32];
+        this.S = new byte[32];
+        this.U = new byte[32];
+        this.V = new byte[32];
+        this.W = new byte[32];
         reset(gOST3411Digest);
     }
 
     public GOST3411Digest(byte[] bArr) {
-        this.f4181H = new byte[32];
-        this.f4183L = new byte[32];
-        this.f4184M = new byte[32];
+        this.H = new byte[32];
+        this.L = new byte[32];
+        this.M = new byte[32];
         this.Sum = new byte[32];
-        this.f4180C = (byte[][]) Array.newInstance((Class<?>) Byte.TYPE, 4, 32);
+        this.C = (byte[][]) Array.newInstance((Class<?>) Byte.TYPE, 4, 32);
         this.xBuf = new byte[32];
         this.cipher = new GOST28147Engine();
-        this.f4182K = new byte[32];
-        this.f4189a = new byte[8];
-        this.f4190wS = new short[16];
+        this.K = new byte[32];
+        this.a = new byte[8];
+        this.wS = new short[16];
         this.w_S = new short[16];
-        this.f4185S = new byte[32];
-        this.f4186U = new byte[32];
-        this.f4187V = new byte[32];
-        this.f4188W = new byte[32];
+        this.S = new byte[32];
+        this.U = new byte[32];
+        this.V = new byte[32];
+        this.W = new byte[32];
         byte[] bArrClone = Arrays.clone(bArr);
         this.sBox = bArrClone;
         this.cipher.init(true, new ParametersWithSBox(null, bArrClone));
         reset();
     }
 
-    /* JADX INFO: renamed from: A */
-    private byte[] m1999A(byte[] bArr) {
+    private byte[] A(byte[] bArr) {
         for (int i = 0; i < 8; i++) {
-            this.f4189a[i] = (byte) (bArr[i] ^ bArr[i + 8]);
+            this.a[i] = (byte) (bArr[i] ^ bArr[i + 8]);
         }
         System.arraycopy(bArr, 8, bArr, 0, 24);
-        System.arraycopy(this.f4189a, 0, bArr, 24, 8);
+        System.arraycopy(this.a, 0, bArr, 24, 8);
         return bArr;
     }
 
-    /* JADX INFO: renamed from: E */
-    private void m2000E(byte[] bArr, byte[] bArr2, int i, byte[] bArr3, int i2) {
+    private void E(byte[] bArr, byte[] bArr2, int i, byte[] bArr3, int i2) {
         this.cipher.init(true, new KeyParameter(bArr));
         this.cipher.processBlock(bArr3, i2, bArr2, i);
     }
 
-    /* JADX INFO: renamed from: P */
-    private byte[] m2001P(byte[] bArr) {
+    private byte[] P(byte[] bArr) {
         for (int i = 0; i < 8; i++) {
-            byte[] bArr2 = this.f4182K;
+            byte[] bArr2 = this.K;
             int i2 = i * 4;
             bArr2[i2] = bArr[i];
             bArr2[i2 + 1] = bArr[i + 8];
             bArr2[i2 + 2] = bArr[i + 16];
             bArr2[i2 + 3] = bArr[i + 24];
         }
-        return this.f4182K;
+        return this.K;
     }
 
     private void cpyBytesToShort(byte[] bArr, short[] sArr) {
         for (int i = 0; i < bArr.length / 2; i++) {
             int i2 = i * 2;
-            sArr[i] = (short) ((bArr[i2] & 255) | ((bArr[i2 + 1] << 8) & MotionEventCompat.ACTION_POINTER_INDEX_MASK));
+            sArr[i] = (short) ((bArr[i2] & 255) | ((bArr[i2 + 1] << 8) & 65280));
         }
     }
 
@@ -166,19 +138,18 @@ public class GOST3411Digest implements ExtendedDigest, Memoable {
     }
 
     private void finish() {
-        Pack.longToLittleEndian(this.byteCount * 8, this.f4183L, 0);
+        Pack.longToLittleEndian(this.byteCount * 8, this.L, 0);
         while (this.xBufOff != 0) {
             update((byte) 0);
         }
-        processBlock(this.f4183L, 0);
+        processBlock(this.L, 0);
         processBlock(this.Sum, 0);
     }
 
-    /* JADX INFO: renamed from: fw */
-    private void m2002fw(byte[] bArr) {
-        cpyBytesToShort(bArr, this.f4190wS);
+    private void fw(byte[] bArr) {
+        cpyBytesToShort(bArr, this.wS);
         short[] sArr = this.w_S;
-        short[] sArr2 = this.f4190wS;
+        short[] sArr2 = this.wS;
         sArr[15] = (short) (((((sArr2[0] ^ sArr2[1]) ^ sArr2[2]) ^ sArr2[3]) ^ sArr2[12]) ^ sArr2[15]);
         System.arraycopy(sArr2, 1, sArr, 0, 15);
         cpyShortToBytes(this.w_S, bArr);
@@ -207,7 +178,7 @@ public class GOST3411Digest implements ExtendedDigest, Memoable {
     @Override // org.bouncycastle.crypto.Digest
     public int doFinal(byte[] bArr, int i) {
         finish();
-        byte[] bArr2 = this.f4181H;
+        byte[] bArr2 = this.H;
         System.arraycopy(bArr2, 0, bArr, i, bArr2.length);
         reset();
         return 32;
@@ -229,42 +200,42 @@ public class GOST3411Digest implements ExtendedDigest, Memoable {
     }
 
     protected void processBlock(byte[] bArr, int i) {
-        System.arraycopy(bArr, i, this.f4184M, 0, 32);
-        System.arraycopy(this.f4181H, 0, this.f4186U, 0, 32);
-        System.arraycopy(this.f4184M, 0, this.f4187V, 0, 32);
+        System.arraycopy(bArr, i, this.M, 0, 32);
+        System.arraycopy(this.H, 0, this.U, 0, 32);
+        System.arraycopy(this.M, 0, this.V, 0, 32);
         for (int i2 = 0; i2 < 32; i2++) {
-            this.f4188W[i2] = (byte) (this.f4186U[i2] ^ this.f4187V[i2]);
+            this.W[i2] = (byte) (this.U[i2] ^ this.V[i2]);
         }
-        m2000E(m2001P(this.f4188W), this.f4185S, 0, this.f4181H, 0);
+        E(P(this.W), this.S, 0, this.H, 0);
         for (int i3 = 1; i3 < 4; i3++) {
-            byte[] bArrM1999A = m1999A(this.f4186U);
+            byte[] bArrA = A(this.U);
             for (int i4 = 0; i4 < 32; i4++) {
-                this.f4186U[i4] = (byte) (bArrM1999A[i4] ^ this.f4180C[i3][i4]);
+                this.U[i4] = (byte) (bArrA[i4] ^ this.C[i3][i4]);
             }
-            this.f4187V = m1999A(m1999A(this.f4187V));
+            this.V = A(A(this.V));
             for (int i5 = 0; i5 < 32; i5++) {
-                this.f4188W[i5] = (byte) (this.f4186U[i5] ^ this.f4187V[i5]);
+                this.W[i5] = (byte) (this.U[i5] ^ this.V[i5]);
             }
             int i6 = i3 * 8;
-            m2000E(m2001P(this.f4188W), this.f4185S, i6, this.f4181H, i6);
+            E(P(this.W), this.S, i6, this.H, i6);
         }
         for (int i7 = 0; i7 < 12; i7++) {
-            m2002fw(this.f4185S);
+            fw(this.S);
         }
         for (int i8 = 0; i8 < 32; i8++) {
-            byte[] bArr2 = this.f4185S;
-            bArr2[i8] = (byte) (bArr2[i8] ^ this.f4184M[i8]);
+            byte[] bArr2 = this.S;
+            bArr2[i8] = (byte) (bArr2[i8] ^ this.M[i8]);
         }
-        m2002fw(this.f4185S);
+        fw(this.S);
         for (int i9 = 0; i9 < 32; i9++) {
-            byte[] bArr3 = this.f4185S;
-            bArr3[i9] = (byte) (this.f4181H[i9] ^ bArr3[i9]);
+            byte[] bArr3 = this.S;
+            bArr3[i9] = (byte) (this.H[i9] ^ bArr3[i9]);
         }
         for (int i10 = 0; i10 < 61; i10++) {
-            m2002fw(this.f4185S);
+            fw(this.S);
         }
-        byte[] bArr4 = this.f4185S;
-        byte[] bArr5 = this.f4181H;
+        byte[] bArr4 = this.S;
+        byte[] bArr5 = this.H;
         System.arraycopy(bArr4, 0, bArr5, 0, bArr5.length);
     }
 
@@ -274,7 +245,7 @@ public class GOST3411Digest implements ExtendedDigest, Memoable {
         this.xBufOff = 0;
         int i = 0;
         while (true) {
-            byte[] bArr = this.f4181H;
+            byte[] bArr = this.H;
             if (i >= bArr.length) {
                 break;
             }
@@ -283,7 +254,7 @@ public class GOST3411Digest implements ExtendedDigest, Memoable {
         }
         int i2 = 0;
         while (true) {
-            byte[] bArr2 = this.f4183L;
+            byte[] bArr2 = this.L;
             if (i2 >= bArr2.length) {
                 break;
             }
@@ -292,7 +263,7 @@ public class GOST3411Digest implements ExtendedDigest, Memoable {
         }
         int i3 = 0;
         while (true) {
-            byte[] bArr3 = this.f4184M;
+            byte[] bArr3 = this.M;
             if (i3 >= bArr3.length) {
                 break;
             }
@@ -301,7 +272,7 @@ public class GOST3411Digest implements ExtendedDigest, Memoable {
         }
         int i4 = 0;
         while (true) {
-            byte[] bArr4 = this.f4180C[1];
+            byte[] bArr4 = this.C[1];
             if (i4 >= bArr4.length) {
                 break;
             }
@@ -310,7 +281,7 @@ public class GOST3411Digest implements ExtendedDigest, Memoable {
         }
         int i5 = 0;
         while (true) {
-            byte[] bArr5 = this.f4180C[3];
+            byte[] bArr5 = this.C[3];
             if (i5 >= bArr5.length) {
                 break;
             }
@@ -330,8 +301,8 @@ public class GOST3411Digest implements ExtendedDigest, Memoable {
         while (true) {
             byte[] bArr7 = this.xBuf;
             if (i7 >= bArr7.length) {
-                byte[] bArr8 = f4179C2;
-                System.arraycopy(bArr8, 0, this.f4180C[2], 0, bArr8.length);
+                byte[] bArr8 = C2;
+                System.arraycopy(bArr8, 0, this.C[2], 0, bArr8.length);
                 return;
             } else {
                 bArr7[i7] = 0;
@@ -347,20 +318,20 @@ public class GOST3411Digest implements ExtendedDigest, Memoable {
         this.sBox = bArr;
         this.cipher.init(true, new ParametersWithSBox(null, bArr));
         reset();
-        byte[] bArr2 = gOST3411Digest.f4181H;
-        System.arraycopy(bArr2, 0, this.f4181H, 0, bArr2.length);
-        byte[] bArr3 = gOST3411Digest.f4183L;
-        System.arraycopy(bArr3, 0, this.f4183L, 0, bArr3.length);
-        byte[] bArr4 = gOST3411Digest.f4184M;
-        System.arraycopy(bArr4, 0, this.f4184M, 0, bArr4.length);
+        byte[] bArr2 = gOST3411Digest.H;
+        System.arraycopy(bArr2, 0, this.H, 0, bArr2.length);
+        byte[] bArr3 = gOST3411Digest.L;
+        System.arraycopy(bArr3, 0, this.L, 0, bArr3.length);
+        byte[] bArr4 = gOST3411Digest.M;
+        System.arraycopy(bArr4, 0, this.M, 0, bArr4.length);
         byte[] bArr5 = gOST3411Digest.Sum;
         System.arraycopy(bArr5, 0, this.Sum, 0, bArr5.length);
-        byte[] bArr6 = gOST3411Digest.f4180C[1];
-        System.arraycopy(bArr6, 0, this.f4180C[1], 0, bArr6.length);
-        byte[] bArr7 = gOST3411Digest.f4180C[2];
-        System.arraycopy(bArr7, 0, this.f4180C[2], 0, bArr7.length);
-        byte[] bArr8 = gOST3411Digest.f4180C[3];
-        System.arraycopy(bArr8, 0, this.f4180C[3], 0, bArr8.length);
+        byte[] bArr6 = gOST3411Digest.C[1];
+        System.arraycopy(bArr6, 0, this.C[1], 0, bArr6.length);
+        byte[] bArr7 = gOST3411Digest.C[2];
+        System.arraycopy(bArr7, 0, this.C[2], 0, bArr7.length);
+        byte[] bArr8 = gOST3411Digest.C[3];
+        System.arraycopy(bArr8, 0, this.C[3], 0, bArr8.length);
         byte[] bArr9 = gOST3411Digest.xBuf;
         System.arraycopy(bArr9, 0, this.xBuf, 0, bArr9.length);
         this.xBufOff = gOST3411Digest.xBufOff;

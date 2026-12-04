@@ -9,7 +9,7 @@ import com.google.android.gms.common.api.Api;
 import com.google.android.gms.common.api.Api.AnyClient;
 import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @KeepForSdk
 public abstract class RegisterListenerMethod<A extends Api.AnyClient, L> {
     private final ListenerHolder zaa;
@@ -48,7 +48,7 @@ public abstract class RegisterListenerMethod<A extends Api.AnyClient, L> {
     }
 
     @KeepForSdk
-    protected abstract void registerListener(@NonNull A a2, @NonNull TaskCompletionSource<Void> taskCompletionSource) throws RemoteException;
+    protected abstract void registerListener(@NonNull A a, @NonNull TaskCompletionSource<Void> taskCompletionSource) throws RemoteException;
 
     public final int zaa() {
         return this.zad;

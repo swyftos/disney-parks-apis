@@ -24,9 +24,10 @@ import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.Executor;
+import java.util.concurrent.Future;
 import java.util.concurrent.ScheduledExecutorService;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 abstract class SynchronizedCaptureSessionBaseImpl extends SynchronizedCaptureSession.StateCallback implements SynchronizedCaptureSession, SynchronizedCaptureSession.Opener {
     CameraCaptureSessionCompat mCameraCaptureSessionCompat;
     final CaptureSessionRepository mCaptureSessionRepository;
@@ -308,7 +309,7 @@ abstract class SynchronizedCaptureSessionBaseImpl extends SynchronizedCaptureSes
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ ListenableFuture lambda$startWithDeferrableSurface$1(List list, List list2) {
-        Logger.m28d("SyncCaptureSessionBase", "[" + this + "] getSurface done with results: " + list2);
+        Logger.d("SyncCaptureSessionBase", "[" + this + "] getSurface done with results: " + list2);
         if (list2.isEmpty()) {
             return Futures.immediateFailedFuture(new IllegalArgumentException("Unable to open capture session without surfaces"));
         }
@@ -321,13 +322,13 @@ abstract class SynchronizedCaptureSessionBaseImpl extends SynchronizedCaptureSes
     @Override // androidx.camera.camera2.internal.SynchronizedCaptureSession.Opener
     public boolean stop() {
         boolean z;
-        ListenableFuture listenableFuture = null;
+        Future future = null;
         try {
             synchronized (this.mLock) {
                 try {
                     if (!this.mOpenerDisabled) {
-                        ListenableFuture listenableFuture2 = this.mStartingSurface;
-                        listenableFuture = listenableFuture2 != null ? listenableFuture2 : null;
+                        Future future2 = this.mStartingSurface;
+                        future = future2 != null ? future2 : null;
                         this.mOpenerDisabled = true;
                     }
                     z = !isCameraCaptureSessionOpen();
@@ -335,13 +336,13 @@ abstract class SynchronizedCaptureSessionBaseImpl extends SynchronizedCaptureSes
                     throw th;
                 }
             }
-            if (listenableFuture != null) {
-                listenableFuture.cancel(true);
+            if (future != null) {
+                future.cancel(true);
             }
             return z;
         } catch (Throwable th2) {
-            if (listenableFuture != null) {
-                listenableFuture.cancel(true);
+            if (future != null) {
+                future.cancel(true);
             }
             throw th2;
         }
@@ -518,7 +519,7 @@ abstract class SynchronizedCaptureSessionBaseImpl extends SynchronizedCaptureSes
             this.mCaptureSessionStateCallback.onClosed(synchronizedCaptureSession);
             return;
         }
-        Logger.m34w("SyncCaptureSessionBase", "[" + this + "] Cannot call onClosed() when the CameraCaptureSession is not correctly configured.");
+        Logger.w("SyncCaptureSessionBase", "[" + this + "] Cannot call onClosed() when the CameraCaptureSession is not correctly configured.");
     }
 
     @Override // androidx.camera.camera2.internal.SynchronizedCaptureSession.StateCallback

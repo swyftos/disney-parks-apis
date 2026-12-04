@@ -1,6 +1,6 @@
 package com.microsoft.appcenter.distribute;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class DistributeConstants {
     public static final String HANDLER_TOKEN_CHECK_PROGRESS = "DistributePlay.handler_token_check_progress";
     public static final long INVALID_DOWNLOAD_IDENTIFIER = -1;

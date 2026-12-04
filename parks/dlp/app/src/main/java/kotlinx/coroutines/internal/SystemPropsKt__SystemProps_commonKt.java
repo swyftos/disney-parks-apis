@@ -1,11 +1,9 @@
 package kotlinx.coroutines.internal;
 
-import ch.qos.logback.classic.pattern.CallerDataConverter;
-import ch.qos.logback.core.CoreConstants;
 import kotlin.text.StringsKt;
 
 /* JADX INFO: Access modifiers changed from: package-private */
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract /* synthetic */ class SystemPropsKt__SystemProps_commonKt {
     public static final boolean systemProp(String str, boolean z) {
         String strSystemProp = SystemPropsKt.systemProp(str);
@@ -44,13 +42,13 @@ public abstract /* synthetic */ class SystemPropsKt__SystemProps_commonKt {
         }
         Long longOrNull = StringsKt.toLongOrNull(strSystemProp);
         if (longOrNull == null) {
-            throw new IllegalStateException(("System property '" + str + "' has unrecognized value '" + strSystemProp + CoreConstants.SINGLE_QUOTE_CHAR).toString());
+            throw new IllegalStateException(("System property '" + str + "' has unrecognized value '" + strSystemProp + '\'').toString());
         }
         long jLongValue = longOrNull.longValue();
         if (j2 <= jLongValue && jLongValue <= j3) {
             return jLongValue;
         }
-        throw new IllegalStateException(("System property '" + str + "' should be in range " + j2 + CallerDataConverter.DEFAULT_RANGE_DELIMITER + j3 + ", but is '" + jLongValue + CoreConstants.SINGLE_QUOTE_CHAR).toString());
+        throw new IllegalStateException(("System property '" + str + "' should be in range " + j2 + ".." + j3 + ", but is '" + jLongValue + '\'').toString());
     }
 
     public static final String systemProp(String str, String str2) {

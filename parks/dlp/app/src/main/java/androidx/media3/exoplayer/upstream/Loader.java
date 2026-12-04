@@ -5,16 +5,17 @@ import android.os.Looper;
 import android.os.Message;
 import android.os.SystemClock;
 import androidx.annotation.Nullable;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.Log;
 import androidx.media3.common.util.TraceUtil;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
+import androidx.media3.exoplayer.DefaultLoadControl;
 import java.io.IOException;
 import java.util.concurrent.ExecutorService;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class Loader implements LoaderErrorThrower {
     public static final LoadErrorAction DONT_RETRY;
@@ -60,9 +61,9 @@ public final class Loader implements LoaderErrorThrower {
     }
 
     static {
-        long j = C0740C.TIME_UNSET;
-        RETRY = createRetryAction(false, C0740C.TIME_UNSET);
-        RETRY_RESET_ERROR_COUNT = createRetryAction(true, C0740C.TIME_UNSET);
+        long j = C.TIME_UNSET;
+        RETRY = createRetryAction(false, C.TIME_UNSET);
+        RETRY_RESET_ERROR_COUNT = createRetryAction(true, C.TIME_UNSET);
         DONT_RETRY = new LoadErrorAction(2, j);
         DONT_RETRY_FATAL = new LoadErrorAction(3, j);
     }
@@ -247,24 +248,24 @@ public final class Loader implements LoaderErrorThrower {
                     return;
                 }
                 obtainMessage(3, e).sendToTarget();
-            } catch (Exception e2) {
-                if (this.released) {
-                    return;
-                }
-                Log.m227e("LoadTask", "Unexpected exception loading stream", e2);
-                obtainMessage(3, new UnexpectedLoaderException(e2)).sendToTarget();
-            } catch (OutOfMemoryError e3) {
-                if (this.released) {
-                    return;
-                }
-                Log.m227e("LoadTask", "OutOfMemory error loading stream", e3);
-                obtainMessage(3, new UnexpectedLoaderException(e3)).sendToTarget();
-            } catch (Error e4) {
+            } catch (Error e2) {
                 if (!this.released) {
-                    Log.m227e("LoadTask", "Unexpected error loading stream", e4);
-                    obtainMessage(4, e4).sendToTarget();
+                    Log.e("LoadTask", "Unexpected error loading stream", e2);
+                    obtainMessage(4, e2).sendToTarget();
                 }
-                throw e4;
+                throw e2;
+            } catch (Exception e3) {
+                if (this.released) {
+                    return;
+                }
+                Log.e("LoadTask", "Unexpected exception loading stream", e3);
+                obtainMessage(3, new UnexpectedLoaderException(e3)).sendToTarget();
+            } catch (OutOfMemoryError e4) {
+                if (this.released) {
+                    return;
+                }
+                Log.e("LoadTask", "OutOfMemory error loading stream", e4);
+                obtainMessage(3, new UnexpectedLoaderException(e4)).sendToTarget();
             }
         }
 
@@ -296,7 +297,7 @@ public final class Loader implements LoaderErrorThrower {
                     callback.onLoadCompleted(this.loadable, jElapsedRealtime, j);
                     return;
                 } catch (RuntimeException e) {
-                    Log.m227e("LoadTask", "Unexpected exception handling load completed", e);
+                    Log.e("LoadTask", "Unexpected exception handling load completed", e);
                     Loader.this.fatalError = new UnexpectedLoaderException(e);
                     return;
                 }
@@ -314,7 +315,7 @@ public final class Loader implements LoaderErrorThrower {
                     if (loadErrorActionOnLoadError.type == 1) {
                         this.errorCount = 1;
                     }
-                    if (loadErrorActionOnLoadError.retryDelayMillis != C0740C.TIME_UNSET) {
+                    if (loadErrorActionOnLoadError.retryDelayMillis != C.TIME_UNSET) {
                         retryDelayMillis = loadErrorActionOnLoadError.retryDelayMillis;
                     } else {
                         retryDelayMillis = getRetryDelayMillis();
@@ -337,7 +338,7 @@ public final class Loader implements LoaderErrorThrower {
         }
 
         private long getRetryDelayMillis() {
-            return Math.min((this.errorCount - 1) * 1000, 5000);
+            return Math.min((this.errorCount - 1) * 1000, DefaultLoadControl.DEFAULT_BUFFER_FOR_PLAYBACK_AFTER_REBUFFER_MS);
         }
     }
 

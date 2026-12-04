@@ -5,7 +5,7 @@ import ch.qos.logback.core.rolling.helper.CompressionMode;
 import ch.qos.logback.core.rolling.helper.FileNamePattern;
 import ch.qos.logback.core.spi.ContextAwareBase;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class RollingPolicyBase extends ContextAwareBase implements RollingPolicy {
     protected CompressionMode compressionMode = CompressionMode.NONE;
     FileNamePattern fileNamePattern;

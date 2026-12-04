@@ -25,8 +25,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes.dex */
-public class ProcessingNode implements Node<AbstractC0238In, Void> {
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
+public class ProcessingNode implements Node<In, Void> {
     private Operation mBitmap2JpegBytes;
     private Operation mBitmapEffect;
     final Executor mBlockingExecutor;
@@ -37,7 +37,7 @@ public class ProcessingNode implements Node<AbstractC0238In, Void> {
     private Operation mImage2JpegBytes;
     final InternalImageProcessor mImageProcessor;
     private Operation mInput2Packet;
-    private AbstractC0238In mInputEdge;
+    private In mInputEdge;
     private Operation mJpegBytes2CroppedBitmap;
     private Operation mJpegBytes2Disk;
     private Operation mJpegBytes2Image;
@@ -66,15 +66,15 @@ public class ProcessingNode implements Node<AbstractC0238In, Void> {
 
     @Override // androidx.camera.core.processing.Node
     @NonNull
-    public Void transform(@NonNull AbstractC0238In abstractC0238In) {
-        this.mInputEdge = abstractC0238In;
-        abstractC0238In.getEdge().setListener(new Consumer() { // from class: androidx.camera.core.imagecapture.ProcessingNode$$ExternalSyntheticLambda0
+    public Void transform(@NonNull In in) {
+        this.mInputEdge = in;
+        in.getEdge().setListener(new Consumer() { // from class: androidx.camera.core.imagecapture.ProcessingNode$$ExternalSyntheticLambda0
             @Override // androidx.core.util.Consumer
             public final void accept(Object obj) {
                 this.f$0.lambda$transform$1((ProcessingNode.InputPacket) obj);
             }
         });
-        abstractC0238In.getPostviewEdge().setListener(new Consumer() { // from class: androidx.camera.core.imagecapture.ProcessingNode$$ExternalSyntheticLambda1
+        in.getPostviewEdge().setListener(new Consumer() { // from class: androidx.camera.core.imagecapture.ProcessingNode$$ExternalSyntheticLambda1
             @Override // androidx.core.util.Consumer
             public final void accept(Object obj) {
                 this.f$0.lambda$transform$3((ProcessingNode.InputPacket) obj);
@@ -87,7 +87,7 @@ public class ProcessingNode implements Node<AbstractC0238In, Void> {
         this.mJpegBytes2Disk = new JpegBytes2Disk();
         this.mJpegImage2Result = new JpegImage2Result();
         this.mImage2Bitmap = new Image2Bitmap();
-        if (abstractC0238In.getInputFormat() == 35 || this.mImageProcessor != null || this.mHasIncorrectJpegMetadataQuirk) {
+        if (in.getInputFormat() == 35 || this.mImageProcessor != null || this.mHasIncorrectJpegMetadataQuirk) {
             this.mJpegBytes2Image = new JpegBytes2Image();
         }
         InternalImageProcessor internalImageProcessor = this.mImageProcessor;
@@ -115,7 +115,7 @@ public class ProcessingNode implements Node<AbstractC0238In, Void> {
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$transform$3(final InputPacket inputPacket) {
         if (inputPacket.getProcessingRequest().isAborted()) {
-            Logger.m34w("ProcessingNode", "The postview image is closed due to request aborted");
+            Logger.w("ProcessingNode", "The postview image is closed due to request aborted");
             inputPacket.getImageProxy().close();
         } else {
             this.mBlockingExecutor.execute(new Runnable() { // from class: androidx.camera.core.imagecapture.ProcessingNode$$ExternalSyntheticLambda2
@@ -187,7 +187,7 @@ public class ProcessingNode implements Node<AbstractC0238In, Void> {
             });
         } catch (Exception e) {
             inputPacket.getImageProxy().close();
-            Logger.m31e("ProcessingNode", "process postview input packet failed.", e);
+            Logger.e("ProcessingNode", "process postview input packet failed.", e);
         }
     }
 
@@ -247,17 +247,17 @@ public class ProcessingNode implements Node<AbstractC0238In, Void> {
         ImageProxy imageProxy = (ImageProxy) packet.getData();
         int rotationDegrees = packet.getRotationDegrees();
         Objects.requireNonNull(outputFileOptions);
-        return dngImage2Disk.apply(DngImage2Disk.AbstractC0235In.m44of(imageProxy, rotationDegrees, outputFileOptions));
+        return dngImage2Disk.apply(DngImage2Disk.In.of(imageProxy, rotationDegrees, outputFileOptions));
     }
 
     private ImageCapture.OutputFileResults saveJpegToDisk(Packet packet, ImageCapture.OutputFileOptions outputFileOptions, int i) {
-        Packet packetCropAndMaybeApplyEffect = (Packet) this.mImage2JpegBytes.apply(Image2JpegBytes.AbstractC0236In.m45of(packet, i));
+        Packet packetCropAndMaybeApplyEffect = (Packet) this.mImage2JpegBytes.apply(Image2JpegBytes.In.of(packet, i));
         if (packetCropAndMaybeApplyEffect.hasCropping() || this.mBitmapEffect != null) {
             packetCropAndMaybeApplyEffect = cropAndMaybeApplyEffect(packetCropAndMaybeApplyEffect, i);
         }
         Operation operation = this.mJpegBytes2Disk;
         Objects.requireNonNull(outputFileOptions);
-        return (ImageCapture.OutputFileResults) operation.apply(JpegBytes2Disk.AbstractC0237In.m46of(packetCropAndMaybeApplyEffect, outputFileOptions));
+        return (ImageCapture.OutputFileResults) operation.apply(JpegBytes2Disk.In.of(packetCropAndMaybeApplyEffect, outputFileOptions));
     }
 
     ImageProxy processInMemoryCapture(InputPacket inputPacket) {
@@ -267,7 +267,7 @@ public class ProcessingNode implements Node<AbstractC0238In, Void> {
         Preconditions.checkArgument(!outputFormats.isEmpty());
         int iIntValue = ((Integer) outputFormats.get(0)).intValue();
         if ((packet.getFormat() == 35 || this.mBitmapEffect != null || this.mHasIncorrectJpegMetadataQuirk) && iIntValue == 256) {
-            Packet packetCropAndMaybeApplyEffect = (Packet) this.mImage2JpegBytes.apply(Image2JpegBytes.AbstractC0236In.m45of(packet, processingRequest.getJpegQuality()));
+            Packet packetCropAndMaybeApplyEffect = (Packet) this.mImage2JpegBytes.apply(Image2JpegBytes.In.of(packet, processingRequest.getJpegQuality()));
             if (this.mBitmapEffect != null) {
                 packetCropAndMaybeApplyEffect = cropAndMaybeApplyEffect(packetCropAndMaybeApplyEffect, processingRequest.getJpegQuality());
             }
@@ -287,7 +287,7 @@ public class ProcessingNode implements Node<AbstractC0238In, Void> {
         if (operation != null) {
             packet2 = (Packet) operation.apply(packet2);
         }
-        return (Packet) this.mBitmap2JpegBytes.apply(Bitmap2JpegBytes.AbstractC0231In.m42of(packet2, i));
+        return (Packet) this.mBitmap2JpegBytes.apply(Bitmap2JpegBytes.In.of(packet2, i));
     }
 
     private void sendError(final ProcessingRequest processingRequest, final ImageCaptureException imageCaptureException) {
@@ -307,14 +307,12 @@ public class ProcessingNode implements Node<AbstractC0238In, Void> {
         InputPacket() {
         }
 
-        /* JADX INFO: renamed from: of */
-        static InputPacket m48of(ProcessingRequest processingRequest, ImageProxy imageProxy) {
+        static InputPacket of(ProcessingRequest processingRequest, ImageProxy imageProxy) {
             return new AutoValue_ProcessingNode_InputPacket(processingRequest, imageProxy);
         }
     }
 
-    /* JADX INFO: renamed from: androidx.camera.core.imagecapture.ProcessingNode$In */
-    static abstract class AbstractC0238In {
+    static abstract class In {
         abstract Edge getEdge();
 
         abstract int getInputFormat();
@@ -323,11 +321,10 @@ public class ProcessingNode implements Node<AbstractC0238In, Void> {
 
         abstract Edge getPostviewEdge();
 
-        AbstractC0238In() {
+        In() {
         }
 
-        /* JADX INFO: renamed from: of */
-        static AbstractC0238In m47of(int i, List list) {
+        static In of(int i, List list) {
             return new AutoValue_ProcessingNode_In(new Edge(), new Edge(), i, list);
         }
     }

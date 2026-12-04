@@ -22,8 +22,9 @@ import kotlinx.coroutines.channels.SendChannel;
 import kotlinx.coroutines.flow.Flow;
 import kotlinx.coroutines.flow.FlowCollector;
 import kotlinx.coroutines.internal.ThreadContextKt;
+import org.bouncycastle.asn1.cmp.PKIFailureInfo;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class CombineKt$zipImpl$1$1 extends SuspendLambda implements Function2 {
     final /* synthetic */ Flow $flow;
     final /* synthetic */ Flow $flow2;
@@ -42,19 +43,16 @@ final class CombineKt$zipImpl$1$1 extends SuspendLambda implements Function2 {
         this.$transform = function3;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Continuation create(Object obj, Continuation continuation) {
         CombineKt$zipImpl$1$1 combineKt$zipImpl$1$1 = new CombineKt$zipImpl$1$1(this.$flow2, this.$flow, this.$this_unsafeFlow, this.$transform, continuation);
         combineKt$zipImpl$1$1.L$0 = obj;
         return combineKt$zipImpl$1$1;
     }
 
-    @Override // kotlin.jvm.functions.Function2
     public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-        return ((CombineKt$zipImpl$1$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+        return create(coroutineScope, continuation).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) throws Throwable {
         ReceiveChannel receiveChannel;
         ReceiveChannel receiveChannel2;
@@ -68,7 +66,6 @@ final class CombineKt$zipImpl$1$1 extends SuspendLambda implements Function2 {
             final CompletableJob completableJobJob$default = JobKt__JobKt.Job$default((Job) null, 1, (Object) null);
             Intrinsics.checkNotNull(receiveChannelProduce$default, "null cannot be cast to non-null type kotlinx.coroutines.channels.SendChannel<*>");
             ((SendChannel) receiveChannelProduce$default).invokeOnClose(new Function1() { // from class: kotlinx.coroutines.flow.internal.CombineKt$zipImpl$1$1.1
-                @Override // kotlin.jvm.functions.Function1
                 public /* bridge */ /* synthetic */ Object invoke(Object obj2) {
                     invoke((Throwable) obj2);
                     return Unit.INSTANCE;
@@ -85,13 +82,13 @@ final class CombineKt$zipImpl$1$1 extends SuspendLambda implements Function2 {
                 Object objThreadContextElements = ThreadContextKt.threadContextElements(coroutineContext);
                 CoroutineContext coroutineContextPlus = coroutineScope.getCoroutineContext().plus(completableJobJob$default);
                 Unit unit = Unit.INSTANCE;
-                C74372 c74372 = new C74372(this.$flow, coroutineContext, objThreadContextElements, receiveChannelProduce$default, this.$this_unsafeFlow, this.$transform, completableJobJob$default, null);
+                AnonymousClass2 anonymousClass2 = new AnonymousClass2(this.$flow, coroutineContext, objThreadContextElements, receiveChannelProduce$default, this.$this_unsafeFlow, this.$transform, completableJobJob$default, null);
                 this.L$0 = receiveChannelProduce$default;
                 this.L$1 = completableJobJob$default;
                 this.label = 1;
                 receiveChannel = receiveChannelProduce$default;
                 try {
-                    if (ChannelFlowKt.withContextUndispatched$default(coroutineContextPlus, unit, null, c74372, this, 4, null) == coroutine_suspended) {
+                    if (ChannelFlowKt.withContextUndispatched$default(coroutineContextPlus, unit, null, anonymousClass2, this, 4, null) == coroutine_suspended) {
                         return coroutine_suspended;
                     }
                     receiveChannel2 = receiveChannel;
@@ -122,22 +119,22 @@ final class CombineKt$zipImpl$1$1 extends SuspendLambda implements Function2 {
             try {
                 try {
                     ResultKt.throwOnFailure(obj);
-                } catch (Throwable th3) {
-                    th = th3;
-                    ReceiveChannel.DefaultImpls.cancel$default(receiveChannel2, (CancellationException) null, 1, (Object) null);
-                    throw th;
+                } catch (AbortFlowException e3) {
+                    e = e3;
+                    FlowExceptions_commonKt.checkOwnership(e, completableJob);
                 }
-            } catch (AbortFlowException e3) {
-                e = e3;
-                FlowExceptions_commonKt.checkOwnership(e, completableJob);
+            } catch (Throwable th3) {
+                th = th3;
+                ReceiveChannel.DefaultImpls.cancel$default(receiveChannel2, (CancellationException) null, 1, (Object) null);
+                throw th;
             }
         }
         ReceiveChannel.DefaultImpls.cancel$default(receiveChannel2, (CancellationException) null, 1, (Object) null);
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: renamed from: kotlinx.coroutines.flow.internal.CombineKt$zipImpl$1$1$2 */
-    static final class C74372 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: kotlinx.coroutines.flow.internal.CombineKt$zipImpl$1$1$2, reason: invalid class name */
+    static final class AnonymousClass2 extends SuspendLambda implements Function2 {
         final /* synthetic */ Object $cnt;
         final /* synthetic */ CompletableJob $collectJob;
         final /* synthetic */ Flow $flow;
@@ -148,7 +145,7 @@ final class CombineKt$zipImpl$1$1 extends SuspendLambda implements Function2 {
         int label;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C74372(Flow flow, CoroutineContext coroutineContext, Object obj, ReceiveChannel receiveChannel, FlowCollector flowCollector, Function3 function3, CompletableJob completableJob, Continuation continuation) {
+        AnonymousClass2(Flow flow, CoroutineContext coroutineContext, Object obj, ReceiveChannel receiveChannel, FlowCollector flowCollector, Function3 function3, CompletableJob completableJob, Continuation continuation) {
             super(2, continuation);
             this.$flow = flow;
             this.$scopeContext = coroutineContext;
@@ -159,14 +156,12 @@ final class CombineKt$zipImpl$1$1 extends SuspendLambda implements Function2 {
             this.$collectJob = completableJob;
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            return new C74372(this.$flow, this.$scopeContext, this.$cnt, this.$second, this.$this_unsafeFlow, this.$transform, this.$collectJob, continuation);
+            return new AnonymousClass2(this.$flow, this.$scopeContext, this.$cnt, this.$second, this.$this_unsafeFlow, this.$transform, this.$collectJob, continuation);
         }
 
-        @Override // kotlin.jvm.functions.Function2
         public final Object invoke(Unit unit, Continuation continuation) {
-            return ((C74372) create(unit, continuation)).invokeSuspend(Unit.INSTANCE);
+            return create(unit, continuation).invokeSuspend(Unit.INSTANCE);
         }
 
         /* JADX INFO: renamed from: kotlinx.coroutines.flow.internal.CombineKt$zipImpl$1$1$2$1, reason: invalid class name */
@@ -188,7 +183,7 @@ final class CombineKt$zipImpl$1$1 extends SuspendLambda implements Function2 {
             }
 
             /* JADX INFO: renamed from: kotlinx.coroutines.flow.internal.CombineKt$zipImpl$1$1$2$1$1, reason: invalid class name and collision with other inner class name */
-            static final class C84321 extends SuspendLambda implements Function2 {
+            static final class C00051 extends SuspendLambda implements Function2 {
                 final /* synthetic */ CompletableJob $collectJob;
                 final /* synthetic */ ReceiveChannel $second;
                 final /* synthetic */ FlowCollector $this_unsafeFlow;
@@ -198,7 +193,7 @@ final class CombineKt$zipImpl$1$1 extends SuspendLambda implements Function2 {
                 int label;
 
                 /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-                C84321(ReceiveChannel receiveChannel, FlowCollector flowCollector, Function3 function3, Object obj, CompletableJob completableJob, Continuation continuation) {
+                C00051(ReceiveChannel receiveChannel, FlowCollector flowCollector, Function3 function3, Object obj, CompletableJob completableJob, Continuation continuation) {
                     super(2, continuation);
                     this.$second = receiveChannel;
                     this.$this_unsafeFlow = flowCollector;
@@ -207,20 +202,17 @@ final class CombineKt$zipImpl$1$1 extends SuspendLambda implements Function2 {
                     this.$collectJob = completableJob;
                 }
 
-                @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
                 public final Continuation create(Object obj, Continuation continuation) {
-                    return new C84321(this.$second, this.$this_unsafeFlow, this.$transform, this.$value, this.$collectJob, continuation);
+                    return new C00051(this.$second, this.$this_unsafeFlow, this.$transform, this.$value, this.$collectJob, continuation);
                 }
 
-                @Override // kotlin.jvm.functions.Function2
                 public final Object invoke(Unit unit, Continuation continuation) {
-                    return ((C84321) create(unit, continuation)).invokeSuspend(Unit.INSTANCE);
+                    return create(unit, continuation).invokeSuspend(Unit.INSTANCE);
                 }
 
                 /* JADX WARN: Code duplicated, block: B:29:0x0070 A[RETURN] */
-                @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
                 public final Object invokeSuspend(Object obj) throws Throwable {
-                    Object objMo5932receiveCatchingJP2dKIU;
+                    Object objMo241receiveCatchingJP2dKIU;
                     FlowCollector flowCollector;
                     Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
                     int i = this.label;
@@ -228,14 +220,14 @@ final class CombineKt$zipImpl$1$1 extends SuspendLambda implements Function2 {
                         ResultKt.throwOnFailure(obj);
                         ReceiveChannel receiveChannel = this.$second;
                         this.label = 1;
-                        objMo5932receiveCatchingJP2dKIU = receiveChannel.mo5932receiveCatchingJP2dKIU(this);
-                        if (objMo5932receiveCatchingJP2dKIU == coroutine_suspended) {
+                        objMo241receiveCatchingJP2dKIU = receiveChannel.mo241receiveCatchingJP2dKIU(this);
+                        if (objMo241receiveCatchingJP2dKIU == coroutine_suspended) {
                             return coroutine_suspended;
                         }
                     } else {
                         if (i == 1) {
                             ResultKt.throwOnFailure(obj);
-                            objMo5932receiveCatchingJP2dKIU = ((ChannelResult) obj).getHolder();
+                            objMo241receiveCatchingJP2dKIU = ((ChannelResult) obj).getHolder();
                         } else if (i == 2) {
                             flowCollector = (FlowCollector) this.L$0;
                             ResultKt.throwOnFailure(obj);
@@ -253,22 +245,22 @@ final class CombineKt$zipImpl$1$1 extends SuspendLambda implements Function2 {
                         return Unit.INSTANCE;
                     }
                     CompletableJob completableJob = this.$collectJob;
-                    if (objMo5932receiveCatchingJP2dKIU instanceof ChannelResult.Failed) {
-                        Throwable thM5944exceptionOrNullimpl = ChannelResult.m5944exceptionOrNullimpl(objMo5932receiveCatchingJP2dKIU);
-                        if (thM5944exceptionOrNullimpl == null) {
+                    if (objMo241receiveCatchingJP2dKIU instanceof ChannelResult.Failed) {
+                        Throwable thM253exceptionOrNullimpl = ChannelResult.m253exceptionOrNullimpl(objMo241receiveCatchingJP2dKIU);
+                        if (thM253exceptionOrNullimpl == null) {
                             throw new AbortFlowException(completableJob);
                         }
-                        throw thM5944exceptionOrNullimpl;
+                        throw thM253exceptionOrNullimpl;
                     }
                     flowCollector = this.$this_unsafeFlow;
                     Function3 function3 = this.$transform;
                     Object obj2 = this.$value;
-                    if (objMo5932receiveCatchingJP2dKIU == NullSurrogateKt.NULL) {
-                        objMo5932receiveCatchingJP2dKIU = null;
+                    if (objMo241receiveCatchingJP2dKIU == NullSurrogateKt.NULL) {
+                        objMo241receiveCatchingJP2dKIU = null;
                     }
                     this.L$0 = flowCollector;
                     this.label = 2;
-                    obj = function3.invoke(obj2, objMo5932receiveCatchingJP2dKIU, this);
+                    obj = function3.invoke(obj2, objMo241receiveCatchingJP2dKIU, this);
                     if (obj == coroutine_suspended) {
                         return coroutine_suspended;
                     }
@@ -288,8 +280,8 @@ final class CombineKt$zipImpl$1$1 extends SuspendLambda implements Function2 {
                 if (continuation instanceof CombineKt$zipImpl$1$1$2$1$emit$1) {
                     combineKt$zipImpl$1$1$2$1$emit$1 = (CombineKt$zipImpl$1$1$2$1$emit$1) continuation;
                     int i = combineKt$zipImpl$1$1$2$1$emit$1.label;
-                    if ((i & Integer.MIN_VALUE) != 0) {
-                        combineKt$zipImpl$1$1$2$1$emit$1.label = i - Integer.MIN_VALUE;
+                    if ((i & PKIFailureInfo.systemUnavail) != 0) {
+                        combineKt$zipImpl$1$1$2$1$emit$1.label = i - PKIFailureInfo.systemUnavail;
                     } else {
                         combineKt$zipImpl$1$1$2$1$emit$1 = new CombineKt$zipImpl$1$1$2$1$emit$1(this, continuation);
                     }
@@ -304,9 +296,9 @@ final class CombineKt$zipImpl$1$1 extends SuspendLambda implements Function2 {
                     CoroutineContext coroutineContext = this.$scopeContext;
                     Unit unit = Unit.INSTANCE;
                     Object obj3 = this.$cnt;
-                    C84321 c84321 = new C84321(this.$second, this.$this_unsafeFlow, this.$transform, obj, this.$collectJob, null);
+                    C00051 c00051 = new C00051(this.$second, this.$this_unsafeFlow, this.$transform, obj, this.$collectJob, null);
                     combineKt$zipImpl$1$1$2$1$emit$1.label = 1;
-                    if (ChannelFlowKt.withContextUndispatched(coroutineContext, unit, obj3, c84321, combineKt$zipImpl$1$1$2$1$emit$1) == coroutine_suspended) {
+                    if (ChannelFlowKt.withContextUndispatched(coroutineContext, unit, obj3, c00051, combineKt$zipImpl$1$1$2$1$emit$1) == coroutine_suspended) {
                         return coroutine_suspended;
                     }
                 } else {
@@ -319,7 +311,6 @@ final class CombineKt$zipImpl$1$1 extends SuspendLambda implements Function2 {
             }
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             int i = this.label;

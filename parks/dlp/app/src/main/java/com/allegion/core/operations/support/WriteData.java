@@ -9,7 +9,7 @@ import java.net.URI;
 import java.nio.ByteBuffer;
 import java.util.Queue;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class WriteData {
     private ByteBuffer bbPack;
     protected int maxOffset;
@@ -36,12 +36,12 @@ public abstract class WriteData {
         if (uri != null && uri.isAbsolute()) {
             File file = new File(uri);
             int length = (int) file.length();
-            AlLog.m444d(".createSendList: file length: " + length + " name: " + file.getName(), new Object[0]);
+            AlLog.d(".createSendList: file length: " + length + " name: " + file.getName(), new Object[0]);
             this.isMultiPackageDataWrite = false;
             if (length > getBlockSize()) {
                 this.isMultiPackageDataWrite = true;
                 this.totalWritePackages = (int) Math.ceil(((double) length) / ((double) getBlockSize()));
-                AlLog.m444d(".createSendList: Number of packages to write: " + this.totalWritePackages, new Object[0]);
+                AlLog.d(".createSendList: Number of packages to write: " + this.totalWritePackages, new Object[0]);
             }
             this.bbPack = ByteBuffer.allocate(length);
             BufferedInputStream bufferedInputStream = new BufferedInputStream(new FileInputStream(file));
@@ -57,7 +57,7 @@ public abstract class WriteData {
                     this.bbPack.put(byteBufferAllocate.array(), 0, byteBufferAllocate.position());
                 }
                 bufferedInputStream.close();
-                AlLog.m444d(".createSendList: Stream is closed", new Object[0]);
+                AlLog.d(".createSendList: Stream is closed", new Object[0]);
                 this.writeData = this.bbPack.array();
                 return;
             } catch (Throwable th) {
@@ -86,7 +86,7 @@ public abstract class WriteData {
     }
 
     public boolean sendRemainingPackages() {
-        AlLog.m444d(".sendRemainingPackages: " + this.currentWritePackage + " of " + this.totalWritePackages, new Object[0]);
+        AlLog.d(".sendRemainingPackages: " + this.currentWritePackage + " of " + this.totalWritePackages, new Object[0]);
         return this.currentWritePackage < this.totalWritePackages;
     }
 
@@ -111,7 +111,7 @@ public abstract class WriteData {
         ByteBuffer byteBufferAllocate = ByteBuffer.allocate(4);
         byteBufferAllocate.putInt(iCrc);
         byte[] bArr = {byteBufferAllocate.get(3), byteBufferAllocate.get(2)};
-        AlLog.m444d(".getSendCRC: CRC hex: " + HexConverter.bytesToString(bArr), new Object[0]);
+        AlLog.d(".getSendCRC: CRC hex: " + HexConverter.bytesToString(bArr), new Object[0]);
         return bArr;
     }
 }

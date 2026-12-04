@@ -10,7 +10,7 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.jsontype.
 import java.io.IOException;
 import java.util.EnumSet;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class EnumSetSerializer extends AsArraySerializerBase<EnumSet<? extends Enum<?>>> {
     @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.ser.ContainerSerializer
     public EnumSetSerializer _withValueTypeSerializer(TypeSerializer typeSerializer) {

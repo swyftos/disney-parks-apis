@@ -7,7 +7,7 @@ import com.google.auto.value.AutoValue;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @AutoValue
 public abstract class ImageReaderOutputConfig implements Camera2OutputConfig {
     @Override // androidx.camera.extensions.internal.sessionprocessor.Camera2OutputConfig

@@ -9,15 +9,13 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class RNWalletPassesPackage implements ReactPackage {
-    @Override // com.facebook.react.ReactPackage
     @NonNull
     public List<ViewManager> createViewManagers(@NonNull ReactApplicationContext reactApplicationContext) {
         return Collections.emptyList();
     }
 
-    @Override // com.facebook.react.ReactPackage
     @NonNull
     public List<NativeModule> createNativeModules(@NonNull ReactApplicationContext reactApplicationContext) {
         ArrayList arrayList = new ArrayList();

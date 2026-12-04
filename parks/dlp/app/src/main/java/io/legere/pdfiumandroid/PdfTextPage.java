@@ -1,9 +1,6 @@
 package io.legere.pdfiumandroid;
 
 import android.graphics.RectF;
-import androidx.camera.video.AudioStats;
-import com.facebook.react.uimanager.ViewProps;
-import com.urbanairship.actions.ToastAction;
 import com.urbanairship.json.matchers.ArrayContainsMatcher;
 import com.urbanairship.reactnative.ReactMessageView;
 import dalvik.annotation.optimization.FastNative;
@@ -28,8 +25,8 @@ import kotlin.jvm.internal.SourceDebugExtension;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000\u0082\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0010%\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0010\f\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0006\n\u0002\b\b\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0015\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\u0018\u0000 ?2\u00020\u0001:\u0001?B3\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0012\u0010\b\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\n0\t¢\u0006\u0004\b\u000b\u0010\fJ\u0006\u0010\u0017\u001a\u00020\u0005J\u0018\u0010\u0018\u001a\u0004\u0018\u00010\u00192\u0006\u0010\u001a\u001a\u00020\u00052\u0006\u0010\u001b\u001a\u00020\u0005J\u0018\u0010\u001c\u001a\u0004\u0018\u00010\u00192\u0006\u0010\u001a\u001a\u00020\u00052\u0006\u0010\u001b\u001a\u00020\u0005J\u000e\u0010\u001d\u001a\u00020\u001e2\u0006\u0010\u001f\u001a\u00020\u0005J\u0010\u0010 \u001a\u0004\u0018\u00010!2\u0006\u0010\u001f\u001a\u00020\u0005J&\u0010\"\u001a\u00020\u00052\u0006\u0010#\u001a\u00020$2\u0006\u0010%\u001a\u00020$2\u0006\u0010&\u001a\u00020$2\u0006\u0010'\u001a\u00020$J\u0016\u0010(\u001a\u00020\u00052\u0006\u0010\u001a\u001a\u00020\u00052\u0006\u0010)\u001a\u00020\u0005J\u0010\u0010*\u001a\u0004\u0018\u00010!2\u0006\u0010+\u001a\u00020\u0005J\u0016\u0010,\u001a\n\u0012\u0004\u0012\u00020.\u0018\u00010-2\u0006\u0010/\u001a\u000200J\u0018\u00101\u001a\u0004\u0018\u00010\u00192\u0006\u00102\u001a\u00020!2\u0006\u0010\u001b\u001a\u00020\u0005J\u000e\u00103\u001a\u00020$2\u0006\u00104\u001a\u00020\u0005J&\u00105\u001a\u0004\u0018\u0001062\u0006\u00107\u001a\u00020\u00192\f\u00108\u001a\b\u0012\u0004\u0012\u00020:092\u0006\u0010\u001a\u001a\u00020\u0005J\u0006\u0010;\u001a\u00020<J\b\u0010=\u001a\u00020>H\u0016R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R\u001d\u0010\b\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\n0\t¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014R\u000e\u0010\u0015\u001a\u00020\u0016X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006@"}, m1836d2 = {"Lio/legere/pdfiumandroid/PdfTextPage;", "Ljava/io/Closeable;", "doc", "Lio/legere/pdfiumandroid/PdfDocument;", "pageIndex", "", "pagePtr", "", "pageMap", "", "Lio/legere/pdfiumandroid/PdfDocument$PageCount;", "<init>", "(Lio/legere/pdfiumandroid/PdfDocument;IJLjava/util/Map;)V", "getDoc", "()Lio/legere/pdfiumandroid/PdfDocument;", "getPageIndex", "()I", "getPagePtr", "()J", "getPageMap", "()Ljava/util/Map;", "isClosed", "", "textPageCountChars", "textPageGetTextLegacy", "", "startIndex", ToastAction.LENGTH_KEY, "textPageGetText", "textPageGetUnicode", "", ArrayContainsMatcher.INDEX_KEY, "textPageGetCharBox", "Landroid/graphics/RectF;", "textPageGetCharIndexAtPos", "x", "", "y", "xTolerance", "yTolerance", "textPageCountRects", "count", "textPageGetRect", "rectIndex", "textPageGetRectsForRanges", "", "Lio/legere/pdfiumandroid/WordRangeRect;", "wordRanges", "", "textPageGetBoundedText", "rect", "getFontSize", "charIndex", "findStart", "Lio/legere/pdfiumandroid/FindResult;", "findWhat", "flags", "", "Lio/legere/pdfiumandroid/FindFlags;", "loadWebLink", "Lio/legere/pdfiumandroid/PdfPageLink;", ReactMessageView.EVENT_CLOSE, "", "Companion", "pdfiumandroid_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u0000\u0082\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0010%\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0010\f\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0006\n\u0002\b\b\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0015\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\u0018\u0000 ?2\u00020\u0001:\u0001?B3\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0012\u0010\b\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\n0\t¢\u0006\u0004\b\u000b\u0010\fJ\u0006\u0010\u0017\u001a\u00020\u0005J\u0018\u0010\u0018\u001a\u0004\u0018\u00010\u00192\u0006\u0010\u001a\u001a\u00020\u00052\u0006\u0010\u001b\u001a\u00020\u0005J\u0018\u0010\u001c\u001a\u0004\u0018\u00010\u00192\u0006\u0010\u001a\u001a\u00020\u00052\u0006\u0010\u001b\u001a\u00020\u0005J\u000e\u0010\u001d\u001a\u00020\u001e2\u0006\u0010\u001f\u001a\u00020\u0005J\u0010\u0010 \u001a\u0004\u0018\u00010!2\u0006\u0010\u001f\u001a\u00020\u0005J&\u0010\"\u001a\u00020\u00052\u0006\u0010#\u001a\u00020$2\u0006\u0010%\u001a\u00020$2\u0006\u0010&\u001a\u00020$2\u0006\u0010'\u001a\u00020$J\u0016\u0010(\u001a\u00020\u00052\u0006\u0010\u001a\u001a\u00020\u00052\u0006\u0010)\u001a\u00020\u0005J\u0010\u0010*\u001a\u0004\u0018\u00010!2\u0006\u0010+\u001a\u00020\u0005J\u0016\u0010,\u001a\n\u0012\u0004\u0012\u00020.\u0018\u00010-2\u0006\u0010/\u001a\u000200J\u0018\u00101\u001a\u0004\u0018\u00010\u00192\u0006\u00102\u001a\u00020!2\u0006\u0010\u001b\u001a\u00020\u0005J\u000e\u00103\u001a\u00020$2\u0006\u00104\u001a\u00020\u0005J&\u00105\u001a\u0004\u0018\u0001062\u0006\u00107\u001a\u00020\u00192\f\u00108\u001a\b\u0012\u0004\u0012\u00020:092\u0006\u0010\u001a\u001a\u00020\u0005J\u0006\u0010;\u001a\u00020<J\b\u0010=\u001a\u00020>H\u0016R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R\u001d\u0010\b\u001a\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\n0\t¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014R\u000e\u0010\u0015\u001a\u00020\u0016X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006@"}, d2 = {"Lio/legere/pdfiumandroid/PdfTextPage;", "Ljava/io/Closeable;", "doc", "Lio/legere/pdfiumandroid/PdfDocument;", "pageIndex", "", "pagePtr", "", "pageMap", "", "Lio/legere/pdfiumandroid/PdfDocument$PageCount;", "<init>", "(Lio/legere/pdfiumandroid/PdfDocument;IJLjava/util/Map;)V", "getDoc", "()Lio/legere/pdfiumandroid/PdfDocument;", "getPageIndex", "()I", "getPagePtr", "()J", "getPageMap", "()Ljava/util/Map;", "isClosed", "", "textPageCountChars", "textPageGetTextLegacy", "", "startIndex", "length", "textPageGetText", "textPageGetUnicode", "", ArrayContainsMatcher.INDEX_KEY, "textPageGetCharBox", "Landroid/graphics/RectF;", "textPageGetCharIndexAtPos", "x", "", "y", "xTolerance", "yTolerance", "textPageCountRects", "count", "textPageGetRect", "rectIndex", "textPageGetRectsForRanges", "", "Lio/legere/pdfiumandroid/WordRangeRect;", "wordRanges", "", "textPageGetBoundedText", "rect", "getFontSize", "charIndex", "findStart", "Lio/legere/pdfiumandroid/FindResult;", "findWhat", "flags", "", "Lio/legere/pdfiumandroid/FindFlags;", "loadWebLink", "Lio/legere/pdfiumandroid/PdfPageLink;", ReactMessageView.EVENT_CLOSE, "", "Companion", "pdfiumandroid_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nPdfTextPage.kt\nKotlin\n*S Kotlin\n*F\n+ 1 PdfTextPage.kt\nio/legere/pdfiumandroid/PdfTextPage\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 3 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,504:1\n1#2:505\n1797#3,3:506\n*S KotlinDebug\n*F\n+ 1 PdfTextPage.kt\nio/legere/pdfiumandroid/PdfTextPage\n*L\n355#1:506,3\n*E\n"})
 public final class PdfTextPage implements Closeable {
 
@@ -172,18 +169,18 @@ public final class PdfTextPage implements Closeable {
                     Charset UTF_16LE = StandardCharsets.UTF_16LE;
                     Intrinsics.checkNotNullExpressionValue(UTF_16LE, "UTF_16LE");
                     return new String(bArr, UTF_16LE);
-                } catch (NullPointerException e) {
+                } catch (Exception e) {
                     Logger logger = Logger.INSTANCE;
                     String TAG2 = TAG;
                     Intrinsics.checkNotNullExpressionValue(TAG2, "TAG");
-                    logger.mo1819e(TAG2, e, "mContext may be null");
+                    logger.e(TAG2, e, "Exception throw from native");
                     return null;
                 }
-            } catch (Exception e2) {
+            } catch (NullPointerException e2) {
                 Logger logger2 = Logger.INSTANCE;
                 String TAG3 = TAG;
                 Intrinsics.checkNotNullExpressionValue(TAG3, "TAG");
-                logger2.mo1819e(TAG3, e2, "Exception throw from native");
+                logger2.e(TAG3, e2, "mContext may be null");
                 return null;
             }
         }
@@ -204,18 +201,18 @@ public final class PdfTextPage implements Closeable {
                     Charset UTF_16LE = StandardCharsets.UTF_16LE;
                     Intrinsics.checkNotNullExpressionValue(UTF_16LE, "UTF_16LE");
                     return new String(bArr, UTF_16LE);
-                } catch (NullPointerException e) {
+                } catch (Exception e) {
                     Logger logger = Logger.INSTANCE;
                     String TAG2 = TAG;
                     Intrinsics.checkNotNullExpressionValue(TAG2, "TAG");
-                    logger.mo1819e(TAG2, e, "mContext may be null");
+                    logger.e(TAG2, e, "Exception throw from native");
                     return null;
                 }
-            } catch (Exception e2) {
+            } catch (NullPointerException e2) {
                 Logger logger2 = Logger.INSTANCE;
                 String TAG3 = TAG;
                 Intrinsics.checkNotNullExpressionValue(TAG3, "TAG");
-                logger2.mo1819e(TAG3, e2, "Exception throw from native");
+                logger2.e(TAG3, e2, "mContext may be null");
                 return null;
             }
         }
@@ -247,19 +244,19 @@ public final class PdfTextPage implements Closeable {
                     rectF.bottom = (float) dArrNativeTextGetCharBox[2];
                     rectF.top = (float) dArrNativeTextGetCharBox[3];
                     return rectF;
-                } catch (NullPointerException e) {
+                } catch (Exception e) {
                     Logger logger = Logger.INSTANCE;
                     String TAG2 = TAG;
                     Intrinsics.checkNotNullExpressionValue(TAG2, "TAG");
-                    logger.mo1819e(TAG2, e, "mContext may be null");
+                    logger.e(TAG2, e, "Exception throw from native");
                     Unit unit = Unit.INSTANCE;
                     return null;
                 }
-            } catch (Exception e2) {
+            } catch (NullPointerException e2) {
                 Logger logger2 = Logger.INSTANCE;
                 String TAG3 = TAG;
                 Intrinsics.checkNotNullExpressionValue(TAG3, "TAG");
-                logger2.mo1819e(TAG3, e2, "Exception throw from native");
+                logger2.e(TAG3, e2, "mContext may be null");
                 Unit unit2 = Unit.INSTANCE;
                 return null;
             }
@@ -278,7 +275,7 @@ public final class PdfTextPage implements Closeable {
                 Logger logger = Logger.INSTANCE;
                 String TAG2 = TAG;
                 Intrinsics.checkNotNullExpressionValue(TAG2, "TAG");
-                logger.mo1819e(TAG2, e, "Exception throw from native");
+                logger.e(TAG2, e, "Exception throw from native");
                 Unit unit = Unit.INSTANCE;
                 return -1;
             }
@@ -297,14 +294,14 @@ public final class PdfTextPage implements Closeable {
                 Logger logger = Logger.INSTANCE;
                 String TAG2 = TAG;
                 Intrinsics.checkNotNullExpressionValue(TAG2, "TAG");
-                logger.mo1819e(TAG2, e, "mContext may be null");
+                logger.e(TAG2, e, "mContext may be null");
                 Unit unit = Unit.INSTANCE;
                 return -1;
             } catch (Exception e2) {
                 Logger logger2 = Logger.INSTANCE;
                 String TAG3 = TAG;
                 Intrinsics.checkNotNullExpressionValue(TAG3, "TAG");
-                logger2.mo1819e(TAG3, e2, "Exception throw from native");
+                logger2.e(TAG3, e2, "Exception throw from native");
                 Unit unit2 = Unit.INSTANCE;
                 return -1;
             }
@@ -327,17 +324,17 @@ public final class PdfTextPage implements Closeable {
                     rectF2.right = (float) dArrNativeTextGetRect[2];
                     rectF2.bottom = (float) dArrNativeTextGetRect[3];
                     rectF = rectF2;
-                } catch (NullPointerException e) {
+                } catch (Exception e) {
                     Logger logger = Logger.INSTANCE;
                     String TAG2 = TAG;
                     Intrinsics.checkNotNullExpressionValue(TAG2, "TAG");
-                    logger.mo1819e(TAG2, e, "mContext may be null");
+                    logger.e(TAG2, e, "Exception throw from native");
                 }
-            } catch (Exception e2) {
+            } catch (NullPointerException e2) {
                 Logger logger2 = Logger.INSTANCE;
                 String TAG3 = TAG;
                 Intrinsics.checkNotNullExpressionValue(TAG3, "TAG");
-                logger2.mo1819e(TAG3, e2, "Exception throw from native");
+                logger2.e(TAG3, e2, "mContext may be null");
             }
         }
         return rectF;
@@ -401,12 +398,12 @@ public final class PdfTextPage implements Closeable {
                     Logger logger = Logger.INSTANCE;
                     String TAG2 = TAG;
                     Intrinsics.checkNotNullExpressionValue(TAG2, "TAG");
-                    logger.mo1819e(TAG2, e, "mContext may be null");
+                    logger.e(TAG2, e, "mContext may be null");
                 } catch (Exception e2) {
                     Logger logger2 = Logger.INSTANCE;
                     String TAG3 = TAG;
                     Intrinsics.checkNotNullExpressionValue(TAG3, "TAG");
-                    logger2.mo1819e(TAG3, e2, "Exception throw from native");
+                    logger2.e(TAG3, e2, "Exception throw from native");
                 }
             } catch (Throwable th) {
                 throw th;
@@ -418,7 +415,7 @@ public final class PdfTextPage implements Closeable {
     public final double getFontSize(int charIndex) {
         double dNativeGetFontSize;
         if (ConfigKt.handleAlreadyClosed(this.isClosed || this.doc.getIsClosed())) {
-            return AudioStats.AUDIO_AMPLITUDE_NONE;
+            return 0.0d;
         }
         synchronized (PdfiumCore.INSTANCE.getLock()) {
             dNativeGetFontSize = INSTANCE.nativeGetFontSize(this.pagePtr, charIndex);
@@ -477,7 +474,7 @@ public final class PdfTextPage implements Closeable {
         }
     }
 
-    @Metadata(m1835d1 = {"\u0000P\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u0013\n\u0002\b\u0005\n\u0002\u0010\u0015\n\u0002\b\u0002\n\u0002\u0010\u0006\n\u0002\b\u0004\n\u0002\u0010\u0017\n\u0002\b\u000e\n\u0002\u0010\u0012\n\u0002\b\u0005\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0011\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000bH\u0083 J\u0011\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000bH\u0083 J\u0019\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u000e\u001a\u00020\u000b2\u0006\u0010\u0011\u001a\u00020\rH\u0083 J\u0019\u0010\u0012\u001a\u00020\u00102\u0006\u0010\u000e\u001a\u00020\u000b2\u0006\u0010\u0013\u001a\u00020\rH\u0083 J\u001b\u0010\u0014\u001a\u0004\u0018\u00010\u00102\u0006\u0010\u000e\u001a\u00020\u000b2\u0006\u0010\u0015\u001a\u00020\u0016H\u0083 J9\u0010\u0017\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000b2\u0006\u0010\u0018\u001a\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u00192\u0006\u0010\u001b\u001a\u00020\u00192\u0006\u0010\u001c\u001a\u00020\u00192\u0006\u0010\u001d\u001a\u00020\u001eH\u0083 J)\u0010\u001f\u001a\u00020\u000b2\u0006\u0010\u000e\u001a\u00020\u000b2\u0006\u0010 \u001a\u00020\u00052\u0006\u0010!\u001a\u00020\r2\u0006\u0010\"\u001a\u00020\rH\u0083 J\u0011\u0010#\u001a\u00020\u000b2\u0006\u0010\u000e\u001a\u00020\u000bH\u0083 J1\u0010$\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000b2\u0006\u0010%\u001a\u00020\u00192\u0006\u0010&\u001a\u00020\u00192\u0006\u0010'\u001a\u00020\u00192\u0006\u0010(\u001a\u00020\u0019H\u0083 J)\u0010)\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000b2\u0006\u0010\"\u001a\u00020\r2\u0006\u0010*\u001a\u00020\r2\u0006\u0010+\u001a\u00020\u001eH\u0083 J)\u0010,\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000b2\u0006\u0010\"\u001a\u00020\r2\u0006\u0010*\u001a\u00020\r2\u0006\u0010+\u001a\u00020-H\u0083 J\u0019\u0010.\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000b2\u0006\u0010\u0011\u001a\u00020\rH\u0083 J!\u0010/\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000b2\u0006\u0010\"\u001a\u00020\r2\u0006\u0010*\u001a\u00020\rH\u0083 J\u0019\u00100\u001a\u00020\u00192\u0006\u0010\n\u001a\u00020\u000b2\u0006\u00101\u001a\u00020\rH\u0083 R\u0018\u0010\u0004\u001a\n \u0006*\u0004\u0018\u00010\u00050\u0005X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u0007¨\u00062"}, m1836d2 = {"Lio/legere/pdfiumandroid/PdfTextPage$Companion;", "", "<init>", "()V", "TAG", "", "kotlin.jvm.PlatformType", "Ljava/lang/String;", "nativeCloseTextPage", "", "pagePtr", "", "nativeTextCountChars", "", "textPagePtr", "nativeTextGetCharBox", "", ArrayContainsMatcher.INDEX_KEY, "nativeTextGetRect", "rectIndex", "nativeTextGetRects", "wordRanges", "", "nativeTextGetBoundedText", ViewProps.LEFT, "", ViewProps.TOP, ViewProps.RIGHT, ViewProps.BOTTOM, "arr", "", "nativeFindStart", "findWhat", "flags", "startIndex", "nativeLoadWebLink", "nativeTextGetCharIndexAtPos", "x", "y", "xTolerance", "yTolerance", "nativeTextGetText", "count", "result", "nativeTextGetTextByteArray", "", "nativeTextGetUnicode", "nativeTextCountRects", "nativeGetFontSize", "charIndex", "pdfiumandroid_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000P\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u0013\n\u0002\b\u0005\n\u0002\u0010\u0015\n\u0002\b\u0002\n\u0002\u0010\u0006\n\u0002\b\u0004\n\u0002\u0010\u0017\n\u0002\b\u000e\n\u0002\u0010\u0012\n\u0002\b\u0005\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0011\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000bH\u0083 J\u0011\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000bH\u0083 J\u0019\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u000e\u001a\u00020\u000b2\u0006\u0010\u0011\u001a\u00020\rH\u0083 J\u0019\u0010\u0012\u001a\u00020\u00102\u0006\u0010\u000e\u001a\u00020\u000b2\u0006\u0010\u0013\u001a\u00020\rH\u0083 J\u001b\u0010\u0014\u001a\u0004\u0018\u00010\u00102\u0006\u0010\u000e\u001a\u00020\u000b2\u0006\u0010\u0015\u001a\u00020\u0016H\u0083 J9\u0010\u0017\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000b2\u0006\u0010\u0018\u001a\u00020\u00192\u0006\u0010\u001a\u001a\u00020\u00192\u0006\u0010\u001b\u001a\u00020\u00192\u0006\u0010\u001c\u001a\u00020\u00192\u0006\u0010\u001d\u001a\u00020\u001eH\u0083 J)\u0010\u001f\u001a\u00020\u000b2\u0006\u0010\u000e\u001a\u00020\u000b2\u0006\u0010 \u001a\u00020\u00052\u0006\u0010!\u001a\u00020\r2\u0006\u0010\"\u001a\u00020\rH\u0083 J\u0011\u0010#\u001a\u00020\u000b2\u0006\u0010\u000e\u001a\u00020\u000bH\u0083 J1\u0010$\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000b2\u0006\u0010%\u001a\u00020\u00192\u0006\u0010&\u001a\u00020\u00192\u0006\u0010'\u001a\u00020\u00192\u0006\u0010(\u001a\u00020\u0019H\u0083 J)\u0010)\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000b2\u0006\u0010\"\u001a\u00020\r2\u0006\u0010*\u001a\u00020\r2\u0006\u0010+\u001a\u00020\u001eH\u0083 J)\u0010,\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000b2\u0006\u0010\"\u001a\u00020\r2\u0006\u0010*\u001a\u00020\r2\u0006\u0010+\u001a\u00020-H\u0083 J\u0019\u0010.\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000b2\u0006\u0010\u0011\u001a\u00020\rH\u0083 J!\u0010/\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000b2\u0006\u0010\"\u001a\u00020\r2\u0006\u0010*\u001a\u00020\rH\u0083 J\u0019\u00100\u001a\u00020\u00192\u0006\u0010\n\u001a\u00020\u000b2\u0006\u00101\u001a\u00020\rH\u0083 R\u0018\u0010\u0004\u001a\n \u0006*\u0004\u0018\u00010\u00050\u0005X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u0007¨\u00062"}, d2 = {"Lio/legere/pdfiumandroid/PdfTextPage$Companion;", "", "<init>", "()V", "TAG", "", "kotlin.jvm.PlatformType", "Ljava/lang/String;", "nativeCloseTextPage", "", "pagePtr", "", "nativeTextCountChars", "", "textPagePtr", "nativeTextGetCharBox", "", ArrayContainsMatcher.INDEX_KEY, "nativeTextGetRect", "rectIndex", "nativeTextGetRects", "wordRanges", "", "nativeTextGetBoundedText", "left", "", "top", "right", "bottom", "arr", "", "nativeFindStart", "findWhat", "flags", "startIndex", "nativeLoadWebLink", "nativeTextGetCharIndexAtPos", "x", "y", "xTolerance", "yTolerance", "nativeTextGetText", "count", "result", "nativeTextGetTextByteArray", "", "nativeTextGetUnicode", "nativeTextCountRects", "nativeGetFontSize", "charIndex", "pdfiumandroid_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();

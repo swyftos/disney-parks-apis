@@ -11,7 +11,7 @@ import java.io.RandomAccessFile;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class TeeAudioProcessor extends androidx.media3.common.audio.BaseAudioProcessor {
     private final AudioBufferSink audioBufferSink;
@@ -87,7 +87,7 @@ public final class TeeAudioProcessor extends androidx.media3.common.audio.BaseAu
             try {
                 reset();
             } catch (IOException e) {
-                Log.m227e("WaveFileAudioBufferSink", "Error resetting", e);
+                Log.e("WaveFileAudioBufferSink", "Error resetting", e);
             }
             this.sampleRateHz = i;
             this.channelCount = i2;
@@ -100,7 +100,7 @@ public final class TeeAudioProcessor extends androidx.media3.common.audio.BaseAu
                 maybePrepareFile();
                 writeBuffer(byteBuffer);
             } catch (IOException e) {
-                Log.m227e("WaveFileAudioBufferSink", "Error writing data", e);
+                Log.e("WaveFileAudioBufferSink", "Error writing data", e);
             }
         }
 
@@ -158,7 +158,7 @@ public final class TeeAudioProcessor extends androidx.media3.common.audio.BaseAu
                 randomAccessFile.seek(40L);
                 randomAccessFile.write(this.scratchBuffer, 0, 4);
             } catch (IOException e) {
-                Log.m231w("WaveFileAudioBufferSink", "Error updating file size", e);
+                Log.w("WaveFileAudioBufferSink", "Error updating file size", e);
             }
             try {
                 randomAccessFile.close();

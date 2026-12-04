@@ -11,7 +11,7 @@ import android.content.DialogInterface;
 import android.os.Bundle;
 import com.appdynamics.eumagent.runtime.InstrumentationCallbacks;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ErrorDialogFragments {
     public static int ERROR_DIALOG_ICON;
     public static Class<?> EVENT_TYPE_ON_CLICK;
@@ -71,35 +71,26 @@ public class ErrorDialogFragments {
     }
 
     public static class Support extends androidx.fragment.app.DialogFragment implements DialogInterface.OnClickListener {
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // androidx.fragment.app.Fragment
-        public void onPause() {
+        protected void onPause() {
             InstrumentationCallbacks.onPauseCalled(this);
-            super.onPause();
+            super/*androidx.fragment.app.Fragment*/.onPause();
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // androidx.fragment.app.Fragment
-        public void onResume() {
+        protected void onResume() {
             InstrumentationCallbacks.onResumeCalled(this);
-            super.onResume();
+            super/*androidx.fragment.app.Fragment*/.onResume();
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // androidx.fragment.app.DialogFragment, androidx.fragment.app.Fragment
-        public void onStart() {
+        protected void onStart() {
             InstrumentationCallbacks.onStartCalled(this);
             super.onStart();
         }
 
-        /* JADX INFO: Access modifiers changed from: protected */
-        @Override // androidx.fragment.app.DialogFragment, androidx.fragment.app.Fragment
-        public void onStop() {
+        protected void onStop() {
             InstrumentationCallbacks.onStopCalled(this);
             super.onStop();
         }
 
-        @Override // androidx.fragment.app.DialogFragment
         public Dialog onCreateDialog(Bundle bundle) {
             return ErrorDialogFragments.createDialog(getActivity(), getArguments(), this);
         }

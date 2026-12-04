@@ -6,7 +6,7 @@ import com.google.android.datatransport.runtime.scheduling.jobscheduling.Schedul
 import com.google.android.datatransport.runtime.time.Clock;
 import javax.inject.Provider;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class SchedulingConfigModule_ConfigFactory implements Factory<SchedulerConfig> {
     private final Provider clockProvider;
 
@@ -14,10 +14,9 @@ public final class SchedulingConfigModule_ConfigFactory implements Factory<Sched
         this.clockProvider = provider;
     }
 
-    @Override // javax.inject.Provider
-    /* JADX INFO: renamed from: get */
-    public SchedulerConfig get2() {
-        return config((Clock) this.clockProvider.get2());
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public SchedulerConfig m1774get() {
+        return config((Clock) this.clockProvider.get());
     }
 
     public static SchedulingConfigModule_ConfigFactory create(Provider<Clock> provider) {

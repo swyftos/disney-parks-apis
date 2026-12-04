@@ -11,7 +11,7 @@ import com.google.common.collect.ImmutableList;
 import java.util.Arrays;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class TrackSelectionUtil {
 
@@ -62,7 +62,7 @@ public final class TrackSelectionUtil {
         List[] listArr = new List[trackSelectionArr.length];
         for (int i = 0; i < trackSelectionArr.length; i++) {
             TrackSelection trackSelection = trackSelectionArr[i];
-            listArr[i] = trackSelection != null ? ImmutableList.m1517of(trackSelection) : ImmutableList.m1516of();
+            listArr[i] = trackSelection != null ? ImmutableList.of(trackSelection) : ImmutableList.of();
         }
         return buildTracks(mappedTrackInfo, (List<? extends TrackSelection>[]) listArr);
     }

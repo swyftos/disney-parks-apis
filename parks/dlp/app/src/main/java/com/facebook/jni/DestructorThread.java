@@ -1,11 +1,11 @@
 package com.facebook.jni;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import java.lang.ref.PhantomReference;
 import java.lang.ref.ReferenceQueue;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class DestructorThread {
     private static final Thread sThread;
     private static final DestructorStack sDestructorStack = new DestructorStack();
@@ -72,7 +72,7 @@ public class DestructorThread {
             do {
                 destructor2 = this.mHead.get();
                 destructor.next = destructor2;
-            } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.mHead, destructor2, destructor));
+            } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.mHead, destructor2, destructor));
         }
 
         public void transferAllToList() {

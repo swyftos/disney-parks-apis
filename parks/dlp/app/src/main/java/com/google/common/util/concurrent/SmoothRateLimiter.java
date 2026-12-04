@@ -1,10 +1,9 @@
 package com.google.common.util.concurrent;
 
-import androidx.camera.video.AudioStats;
 import com.google.common.math.LongMath;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class SmoothRateLimiter extends RateLimiter {
     double maxPermits;
     private long nextFreeTicketMicros;
@@ -40,10 +39,10 @@ abstract class SmoothRateLimiter extends RateLimiter {
             this.maxPermits = d6;
             this.slope = (d4 - d2) / (d6 - d5);
             if (d3 == Double.POSITIVE_INFINITY) {
-                this.storedPermits = AudioStats.AUDIO_AMPLITUDE_NONE;
+                this.storedPermits = 0.0d;
                 return;
             }
-            if (d3 != AudioStats.AUDIO_AMPLITUDE_NONE) {
+            if (d3 != 0.0d) {
                 d6 = (this.storedPermits * d6) / d3;
             }
             this.storedPermits = d6;
@@ -53,7 +52,7 @@ abstract class SmoothRateLimiter extends RateLimiter {
         long storedPermitsToWaitTime(double d, double d2) {
             long jPermitsToTime;
             double d3 = d - this.thresholdPermits;
-            if (d3 > AudioStats.AUDIO_AMPLITUDE_NONE) {
+            if (d3 > 0.0d) {
                 double dMin = Math.min(d3, d2);
                 jPermitsToTime = (long) (((permitsToTime(d3) + permitsToTime(d3 - dMin)) * dMin) / 2.0d);
                 d2 -= dMin;
@@ -93,13 +92,9 @@ abstract class SmoothRateLimiter extends RateLimiter {
             this.maxPermits = d4;
             if (d3 == Double.POSITIVE_INFINITY) {
                 this.storedPermits = d4;
-                return;
+            } else {
+                this.storedPermits = d3 != 0.0d ? (this.storedPermits * d4) / d3 : 0.0d;
             }
-            double d5 = AudioStats.AUDIO_AMPLITUDE_NONE;
-            if (d3 != AudioStats.AUDIO_AMPLITUDE_NONE) {
-                d5 = (this.storedPermits * d4) / d3;
-            }
-            this.storedPermits = d5;
         }
 
         @Override // com.google.common.util.concurrent.SmoothRateLimiter

@@ -2,7 +2,7 @@ package com.amazonaws.transform;
 
 import com.amazonaws.AmazonServiceException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class AbstractErrorUnmarshaller<T> implements Unmarshaller<AmazonServiceException, T> {
     protected final Class<? extends AmazonServiceException> exceptionClass;
 

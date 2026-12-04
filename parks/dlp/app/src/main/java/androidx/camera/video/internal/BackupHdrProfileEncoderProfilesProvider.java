@@ -15,7 +15,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class BackupHdrProfileEncoderProfilesProvider implements EncoderProfilesProvider {
     private final Map mEncoderProfilesCache = new HashMap();
     private final EncoderProfilesProvider mEncoderProfilesProvider;
@@ -124,7 +124,7 @@ public class BackupHdrProfileEncoderProfilesProvider implements EncoderProfilesP
         }
         int iDoubleValue = (int) (((double) i) * new Rational(i2, i3).doubleValue());
         if (Logger.isDebugEnabled("BackupHdrProfileEncoderProfilesProvider")) {
-            Logger.m28d("BackupHdrProfileEncoderProfilesProvider", String.format("Base Bitrate(%dbps) * Bit Depth Ratio (%d / %d) = %d", Integer.valueOf(i), Integer.valueOf(i2), Integer.valueOf(i3), Integer.valueOf(iDoubleValue)));
+            Logger.d("BackupHdrProfileEncoderProfilesProvider", String.format("Base Bitrate(%dbps) * Bit Depth Ratio (%d / %d) = %d", Integer.valueOf(i), Integer.valueOf(i2), Integer.valueOf(i3), Integer.valueOf(iDoubleValue)));
         }
         return iDoubleValue;
     }

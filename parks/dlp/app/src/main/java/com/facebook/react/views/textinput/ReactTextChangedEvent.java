@@ -1,12 +1,11 @@
 package com.facebook.react.views.textinput;
 
 import androidx.annotation.Nullable;
-import androidx.constraintlayout.core.motion.utils.TypedValues;
 import com.facebook.react.bridge.Arguments;
 import com.facebook.react.bridge.WritableMap;
 import com.facebook.react.uimanager.events.Event;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class ReactTextChangedEvent extends Event<ReactTextChangedEvent> {
     public static final String EVENT_NAME = "topChange";
     private int mEventCount;
@@ -25,17 +24,16 @@ public class ReactTextChangedEvent extends Event<ReactTextChangedEvent> {
 
     @Override // com.facebook.react.uimanager.events.Event
     public String getEventName() {
-        return "topChange";
+        return EVENT_NAME;
     }
 
     @Override // com.facebook.react.uimanager.events.Event
     @Nullable
-    /* JADX INFO: renamed from: getEventData */
-    protected WritableMap getData() {
+    protected WritableMap getEventData() {
         WritableMap writableMapCreateMap = Arguments.createMap();
         writableMapCreateMap.putString("text", this.mText);
         writableMapCreateMap.putInt("eventCount", this.mEventCount);
-        writableMapCreateMap.putInt(TypedValues.AttributesType.S_TARGET, getViewTag());
+        writableMapCreateMap.putInt("target", getViewTag());
         return writableMapCreateMap;
     }
 }

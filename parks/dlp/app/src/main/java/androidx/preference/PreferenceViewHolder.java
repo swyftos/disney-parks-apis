@@ -11,7 +11,7 @@ import androidx.annotation.RestrictTo;
 import androidx.core.view.ViewCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class PreferenceViewHolder extends RecyclerView.ViewHolder {
     private final Drawable mBackground;
     private final SparseArray mCachedViews;

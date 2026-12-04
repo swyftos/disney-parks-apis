@@ -17,7 +17,7 @@ import com.facebook.react.common.annotations.VisibleForTesting;
 import com.facebook.react.module.annotations.ReactModule;
 import java.util.Calendar;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @ReactModule(name = "RNCTimePicker")
 public class TimePickerModule extends NativeModuleTimePickerSpec {
 
@@ -28,7 +28,7 @@ public class TimePickerModule extends NativeModuleTimePickerSpec {
         super(reactApplicationContext);
     }
 
-    @Override // com.reactcommunity.rndatetimepicker.NativeModuleTimePickerSpec, com.facebook.react.bridge.NativeModule
+    @Override // com.reactcommunity.rndatetimepicker.NativeModuleTimePickerSpec
     @NonNull
     public String getName() {
         return "RNCTimePicker";
@@ -87,17 +87,17 @@ public class TimePickerModule extends NativeModuleTimePickerSpec {
     @Override // com.reactcommunity.rndatetimepicker.NativeModuleTimePickerSpec
     @ReactMethod
     public void dismiss(Promise promise) {
-        Common.dismissDialog((FragmentActivity) getCurrentActivity(), "RNCTimePicker", promise);
+        Common.dismissDialog(getCurrentActivity(), "RNCTimePicker", promise);
     }
 
     @Override // com.reactcommunity.rndatetimepicker.NativeModuleTimePickerSpec
     @ReactMethod
     public void open(final ReadableMap readableMap, final Promise promise) {
-        FragmentActivity fragmentActivity = (FragmentActivity) getCurrentActivity();
-        if (fragmentActivity == null) {
+        FragmentActivity currentActivity = getCurrentActivity();
+        if (currentActivity == null) {
             promise.reject(RNConstants.ERROR_NO_ACTIVITY, "Tried to open a TimePicker dialog while not attached to an Activity");
         } else {
-            final FragmentManager supportFragmentManager = fragmentActivity.getSupportFragmentManager();
+            final FragmentManager supportFragmentManager = currentActivity.getSupportFragmentManager();
             UiThreadUtil.runOnUiThread(new Runnable() { // from class: com.reactcommunity.rndatetimepicker.TimePickerModule$$ExternalSyntheticLambda0
                 @Override // java.lang.Runnable
                 public final void run() {
@@ -109,18 +109,18 @@ public class TimePickerModule extends NativeModuleTimePickerSpec {
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$open$0(FragmentManager fragmentManager, ReadableMap readableMap, Promise promise) {
-        RNTimePickerDialogFragment rNTimePickerDialogFragment = (RNTimePickerDialogFragment) fragmentManager.findFragmentByTag("RNCTimePicker");
+        RNTimePickerDialogFragment rNTimePickerDialogFragmentFindFragmentByTag = fragmentManager.findFragmentByTag("RNCTimePicker");
         Bundle bundleCreateTimePickerArguments = Common.createTimePickerArguments(readableMap);
-        if (rNTimePickerDialogFragment != null) {
-            rNTimePickerDialogFragment.update(bundleCreateTimePickerArguments);
+        if (rNTimePickerDialogFragmentFindFragmentByTag != null) {
+            rNTimePickerDialogFragmentFindFragmentByTag.update(bundleCreateTimePickerArguments);
             return;
         }
-        RNTimePickerDialogFragment rNTimePickerDialogFragment2 = new RNTimePickerDialogFragment();
-        rNTimePickerDialogFragment2.setArguments(bundleCreateTimePickerArguments);
+        RNTimePickerDialogFragment rNTimePickerDialogFragment = new RNTimePickerDialogFragment();
+        rNTimePickerDialogFragment.setArguments(bundleCreateTimePickerArguments);
         TimePickerDialogListener timePickerDialogListener = new TimePickerDialogListener(promise, bundleCreateTimePickerArguments);
-        rNTimePickerDialogFragment2.setOnDismissListener(timePickerDialogListener);
-        rNTimePickerDialogFragment2.setOnTimeSetListener(timePickerDialogListener);
-        rNTimePickerDialogFragment2.setOnNeutralButtonActionListener(timePickerDialogListener);
-        rNTimePickerDialogFragment2.show(fragmentManager, "RNCTimePicker");
+        rNTimePickerDialogFragment.setOnDismissListener(timePickerDialogListener);
+        rNTimePickerDialogFragment.setOnTimeSetListener(timePickerDialogListener);
+        rNTimePickerDialogFragment.setOnNeutralButtonActionListener(timePickerDialogListener);
+        rNTimePickerDialogFragment.show(fragmentManager, "RNCTimePicker");
     }
 }

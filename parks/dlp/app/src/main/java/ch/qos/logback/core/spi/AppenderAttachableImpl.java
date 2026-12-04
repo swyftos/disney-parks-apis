@@ -4,7 +4,7 @@ import ch.qos.logback.core.Appender;
 import ch.qos.logback.core.util.COWArrayList;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class AppenderAttachableImpl<E> implements AppenderAttachable<E> {
     static final long START = System.currentTimeMillis();
     private final COWArrayList appenderList = new COWArrayList(new Appender[0]);

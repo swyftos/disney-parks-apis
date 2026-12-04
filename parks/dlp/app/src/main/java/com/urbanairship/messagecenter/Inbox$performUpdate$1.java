@@ -4,8 +4,9 @@ import kotlin.Result;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
+import kotlin.jvm.internal.IntCompanionObject;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class Inbox$performUpdate$1 extends ContinuationImpl {
     Object L$0;
     boolean Z$0;
@@ -22,8 +23,8 @@ final class Inbox$performUpdate$1 extends ContinuationImpl {
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         this.result = obj;
-        this.label |= Integer.MIN_VALUE;
-        Object objM5148performUpdateIoAF18A$urbanairship_message_center_release = this.this$0.m5148performUpdateIoAF18A$urbanairship_message_center_release(this);
-        return objM5148performUpdateIoAF18A$urbanairship_message_center_release == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objM5148performUpdateIoAF18A$urbanairship_message_center_release : Result.m5276boximpl(objM5148performUpdateIoAF18A$urbanairship_message_center_release);
+        this.label |= IntCompanionObject.MIN_VALUE;
+        Object objM81performUpdateIoAF18A$urbanairship_message_center_release = this.this$0.m81performUpdateIoAF18A$urbanairship_message_center_release(this);
+        return objM81performUpdateIoAF18A$urbanairship_message_center_release == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objM81performUpdateIoAF18A$urbanairship_message_center_release : Result.m215boximpl(objM81performUpdateIoAF18A$urbanairship_message_center_release);
     }
 }

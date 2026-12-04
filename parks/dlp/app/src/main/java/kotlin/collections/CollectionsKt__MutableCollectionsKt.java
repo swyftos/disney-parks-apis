@@ -15,7 +15,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 /* JADX INFO: Access modifiers changed from: package-private */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class CollectionsKt__MutableCollectionsKt extends CollectionsKt__MutableCollectionsJVMKt {
     public static <T> boolean addAll(@NotNull Collection<? super T> collection, @NotNull Iterable<? extends T> elements) {
         Intrinsics.checkNotNullParameter(collection, "<this>");
@@ -36,10 +36,10 @@ public abstract class CollectionsKt__MutableCollectionsKt extends CollectionsKt_
     public static <T> boolean addAll(@NotNull Collection<? super T> collection, @NotNull Sequence<? extends T> elements) {
         Intrinsics.checkNotNullParameter(collection, "<this>");
         Intrinsics.checkNotNullParameter(elements, "elements");
-        Iterator<? extends T> it = elements.iterator();
+        Iterator it = elements.iterator();
         boolean z = false;
         while (it.hasNext()) {
-            if (collection.add(it.next())) {
+            if (collection.add((Object) it.next())) {
                 z = true;
             }
         }

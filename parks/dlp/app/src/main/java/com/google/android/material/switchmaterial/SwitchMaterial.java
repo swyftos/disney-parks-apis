@@ -14,7 +14,7 @@ import com.google.android.material.internal.ThemeEnforcement;
 import com.google.android.material.internal.ViewUtils;
 import com.google.android.material.theme.overlay.MaterialThemeOverlay;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class SwitchMaterial extends SwitchCompat {
     private static final int DEF_STYLE_RES = R.style.Widget_MaterialComponents_CompoundButton_Switch;
     private static final int[][] ENABLED_CHECKED_STATES = {new int[]{android.R.attr.state_enabled, android.R.attr.state_checked}, new int[]{android.R.attr.state_enabled, -16842912}, new int[]{-16842910, android.R.attr.state_checked}, new int[]{-16842910, -16842912}};
@@ -32,6 +32,7 @@ public class SwitchMaterial extends SwitchCompat {
     }
 
     /* JADX WARN: Illegal instructions before constructor call */
+    /* JADX WARN: Multi-variable type inference failed */
     public SwitchMaterial(@NonNull Context context, @Nullable AttributeSet attributeSet, int i) {
         int i2 = DEF_STYLE_RES;
         super(MaterialThemeOverlay.wrap(context, attributeSet, i, i2), attributeSet, i);
@@ -42,9 +43,9 @@ public class SwitchMaterial extends SwitchCompat {
         typedArrayObtainStyledAttributes.recycle();
     }
 
-    @Override // android.widget.TextView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onAttachedToWindow() {
-        super.onAttachedToWindow();
+        super/*android.view.View*/.onAttachedToWindow();
         if (this.useMaterialThemeColors && getThumbTintList() == null) {
             setThumbTintList(getMaterialThemeColorsThumbTintList());
         }
@@ -59,8 +60,8 @@ public class SwitchMaterial extends SwitchCompat {
             setThumbTintList(getMaterialThemeColorsThumbTintList());
             setTrackTintList(getMaterialThemeColorsTrackTintList());
         } else {
-            setThumbTintList(null);
-            setTrackTintList(null);
+            setThumbTintList((ColorStateList) null);
+            setTrackTintList((ColorStateList) null);
         }
     }
 
@@ -68,6 +69,7 @@ public class SwitchMaterial extends SwitchCompat {
         return this.useMaterialThemeColors;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private ColorStateList getMaterialThemeColorsThumbTintList() {
         if (this.materialThemeColorsThumbTintList == null) {
             int color = MaterialColors.getColor(this, R.attr.colorSurface);
@@ -88,6 +90,7 @@ public class SwitchMaterial extends SwitchCompat {
         return this.materialThemeColorsThumbTintList;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private ColorStateList getMaterialThemeColorsTrackTintList() {
         if (this.materialThemeColorsTrackTintList == null) {
             int[][] iArr = ENABLED_CHECKED_STATES;

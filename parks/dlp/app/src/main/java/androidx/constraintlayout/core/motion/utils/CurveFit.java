@@ -2,7 +2,7 @@ package androidx.constraintlayout.core.motion.utils;
 
 import androidx.camera.video.AudioStats;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public abstract class CurveFit {
     public static final int CONSTANT = 2;
     public static final int LINEAR = 1;

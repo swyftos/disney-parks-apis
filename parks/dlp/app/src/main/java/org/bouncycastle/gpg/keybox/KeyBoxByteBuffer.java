@@ -5,7 +5,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 class KeyBoxByteBuffer {
     private final ByteBuffer buffer;
 
@@ -45,8 +45,7 @@ class KeyBoxByteBuffer {
         }
     }
 
-    /* JADX INFO: renamed from: bN */
-    public byte[] m2094bN(int i) {
+    public byte[] bN(int i) {
         if (i < 0) {
             throw new IllegalArgumentException("size less than 0");
         }
@@ -101,15 +100,14 @@ class KeyBoxByteBuffer {
     }
 
     public int u16() {
-        return m2095u8() | (m2095u8() << 8);
+        return u8() | (u8() << 8);
     }
 
     public long u32() {
-        return m2095u8() | (m2095u8() << 24) | (m2095u8() << 16) | (m2095u8() << 8);
+        return u8() | (u8() << 24) | (u8() << 16) | (u8() << 8);
     }
 
-    /* JADX INFO: renamed from: u8 */
-    public int m2095u8() {
+    public int u8() {
         return this.buffer.get() & 255;
     }
 }

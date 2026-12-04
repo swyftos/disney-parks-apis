@@ -6,13 +6,14 @@ import androidx.media3.extractor.AacUtil;
 import androidx.media3.extractor.Ac3Util;
 import androidx.media3.extractor.Ac4Util;
 import androidx.media3.extractor.DtsUtil;
+import androidx.media3.extractor.MpegAudioUtil;
 import androidx.media3.extractor.OpusUtil;
 import com.google.common.math.IntMath;
 import com.google.common.primitives.Ints;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.math.RoundingMode;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public class DefaultAudioTrackBufferSizeProvider implements DefaultAudioSink.AudioTrackBufferSizeProvider {
     public final int ac3BufferMultiplicationFactor;
@@ -164,9 +165,9 @@ public class DefaultAudioTrackBufferSizeProvider implements DefaultAudioSink.Aud
             case 8:
                 return DtsUtil.DTS_HD_MAX_RATE_BYTES_PER_SECOND;
             case 9:
-                return 40000;
+                return MpegAudioUtil.MAX_RATE_BYTES_PER_SECOND;
             case 10:
-                return 100000;
+                return AacUtil.AAC_LC_MAX_RATE_BYTES_PER_SECOND;
             case 11:
                 return AacUtil.AAC_HE_V1_MAX_RATE_BYTES_PER_SECOND;
             case 12:

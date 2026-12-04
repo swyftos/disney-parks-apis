@@ -1,6 +1,5 @@
 package com.appdynamics.repacked.gson.internal.bind;
 
-import androidx.camera.video.AudioStats;
 import com.appdynamics.repacked.gson.FieldNamingStrategy;
 import com.appdynamics.repacked.gson.Gson;
 import com.appdynamics.repacked.gson.JsonIOException;
@@ -22,7 +21,6 @@ import com.appdynamics.repacked.gson.reflect.TypeToken;
 import com.appdynamics.repacked.gson.stream.JsonReader;
 import com.appdynamics.repacked.gson.stream.JsonToken;
 import com.appdynamics.repacked.gson.stream.JsonWriter;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.io.IOException;
 import java.lang.reflect.AccessibleObject;
 import java.lang.reflect.Constructor;
@@ -41,7 +39,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class ReflectiveTypeAdapterFactory implements TypeAdapterFactory {
     private final ConstructorConstructor constructorConstructor;
     private final Excluder excluder;
@@ -414,8 +412,8 @@ public final class ReflectiveTypeAdapterFactory implements TypeAdapterFactory {
             map.put(Short.TYPE, (short) 0);
             map.put(Integer.TYPE, 0);
             map.put(Long.TYPE, 0L);
-            map.put(Float.TYPE, Float.valueOf(BitmapDescriptorFactory.HUE_RED));
-            map.put(Double.TYPE, Double.valueOf(AudioStats.AUDIO_AMPLITUDE_NONE));
+            map.put(Float.TYPE, Float.valueOf(0.0f));
+            map.put(Double.TYPE, Double.valueOf(0.0d));
             map.put(Character.TYPE, (char) 0);
             map.put(Boolean.TYPE, Boolean.FALSE);
             return map;

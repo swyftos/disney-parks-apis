@@ -14,7 +14,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class ReactModuleRegistryProvider extends ModuleRegistryProvider {
     private Collection mReactViewManagers;
     private Collection mSingletonModules;
@@ -61,9 +61,11 @@ public class ReactModuleRegistryProvider extends ModuleRegistryProvider {
             return collection;
         }
         this.mReactViewManagers = new HashSet();
-        for (Package r1 : getPackages()) {
-            if (r1 instanceof ReactPackage) {
-                this.mReactViewManagers.addAll(((ReactPackage) r1).createViewManagers(reactApplicationContext));
+        Iterator<Package> it = getPackages().iterator();
+        while (it.hasNext()) {
+            ReactPackage reactPackage = (Package) it.next();
+            if (reactPackage instanceof ReactPackage) {
+                this.mReactViewManagers.addAll(reactPackage.createViewManagers(reactApplicationContext));
             }
         }
         return this.mReactViewManagers;

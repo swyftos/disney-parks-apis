@@ -8,23 +8,23 @@ import kotlin.reflect.jvm.internal.impl.descriptors.ModuleDescriptor;
 import kotlin.reflect.jvm.internal.impl.types.KotlinType;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ArrayValue extends ConstantValue<List<? extends ConstantValue<?>>> {
     private final Function1 computeType;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ArrayValue(@NotNull List<? extends ConstantValue<?>> value, @NotNull Function1<? super ModuleDescriptor, ? extends KotlinType> computeType) {
-        super(value);
-        Intrinsics.checkNotNullParameter(value, "value");
-        Intrinsics.checkNotNullParameter(computeType, "computeType");
-        this.computeType = computeType;
+    public ArrayValue(@NotNull List<? extends ConstantValue<?>> list, @NotNull Function1<? super ModuleDescriptor, ? extends KotlinType> function1) {
+        super(list);
+        Intrinsics.checkNotNullParameter(list, "value");
+        Intrinsics.checkNotNullParameter(function1, "computeType");
+        this.computeType = function1;
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.resolve.constants.ConstantValue
     @NotNull
-    public KotlinType getType(@NotNull ModuleDescriptor module) {
-        Intrinsics.checkNotNullParameter(module, "module");
-        KotlinType kotlinType = (KotlinType) this.computeType.invoke(module);
+    public KotlinType getType(@NotNull ModuleDescriptor moduleDescriptor) {
+        Intrinsics.checkNotNullParameter(moduleDescriptor, "module");
+        KotlinType kotlinType = (KotlinType) this.computeType.invoke(moduleDescriptor);
         if (!KotlinBuiltIns.isArray(kotlinType) && !KotlinBuiltIns.isPrimitiveArray(kotlinType)) {
             KotlinBuiltIns.isUnsignedArrayType(kotlinType);
         }

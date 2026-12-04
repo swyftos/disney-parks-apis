@@ -2,7 +2,7 @@ package com.facebook.yoga;
 
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class YogaValue {
     public final YogaUnit unit;
     public final float value;
@@ -35,8 +35,8 @@ public class YogaValue {
         return Float.floatToIntBits(this.value) + this.unit.intValue();
     }
 
-    /* JADX INFO: renamed from: com.facebook.yoga.YogaValue$1 */
-    static /* synthetic */ class C33301 {
+    /* JADX INFO: renamed from: com.facebook.yoga.YogaValue$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$facebook$yoga$YogaUnit;
 
         static {
@@ -62,7 +62,7 @@ public class YogaValue {
     }
 
     public String toString() {
-        int i = C33301.$SwitchMap$com$facebook$yoga$YogaUnit[this.unit.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$facebook$yoga$YogaUnit[this.unit.ordinal()];
         if (i == 1) {
             return "undefined";
         }

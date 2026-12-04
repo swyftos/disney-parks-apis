@@ -13,11 +13,9 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
-import androidx.core.app.NotificationCompat;
-import androidx.core.view.accessibility.AccessibilityEventCompat;
 import com.appdynamics.eumagent.runtime.InstrumentationCallbacks;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class DefaultErrorScreen extends Activity {
     private static String TAG = "RN_ERROR_HANDLER";
     private Button quitButton;
@@ -124,8 +122,8 @@ public class DefaultErrorScreen extends Activity {
                 if (packageManager != null) {
                     Intent launchIntentForPackage = packageManager.getLaunchIntentForPackage(context.getPackageName());
                     if (launchIntentForPackage != null) {
-                        launchIntentForPackage.addFlags(AccessibilityEventCompat.TYPE_VIEW_TARGETED_BY_SCROLL);
-                        ((AlarmManager) context.getSystemService(NotificationCompat.CATEGORY_ALARM)).set(1, System.currentTimeMillis() + 100, PendingIntent.getActivity(context, 654311, launchIntentForPackage, 268435456));
+                        launchIntentForPackage.addFlags(67108864);
+                        ((AlarmManager) context.getSystemService("alarm")).set(1, System.currentTimeMillis() + 100, PendingIntent.getActivity(context, 654311, launchIntentForPackage, 268435456));
                         System.exit(0);
                         return;
                     }

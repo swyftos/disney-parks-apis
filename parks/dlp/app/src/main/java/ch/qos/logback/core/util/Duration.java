@@ -1,9 +1,10 @@
 package ch.qos.logback.core.util;
 
+import ch.qos.logback.core.CoreConstants;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class Duration {
     private static final Pattern DURATION_PATTERN = Pattern.compile("([0-9]*(.[0-9]+)?)\\s*(|milli(second)?|second(e)?|minute|hour|day)s?", 2);
     final long millis;
@@ -78,13 +79,13 @@ public class Duration {
             sb = new StringBuilder();
             sb.append(this.millis / 1000);
             str = " seconds";
-        } else if (j < 3600000) {
+        } else if (j < CoreConstants.MILLIS_IN_ONE_HOUR) {
             sb = new StringBuilder();
             sb.append(this.millis / 60000);
             str = " minutes";
         } else {
             sb = new StringBuilder();
-            sb.append(this.millis / 3600000);
+            sb.append(this.millis / CoreConstants.MILLIS_IN_ONE_HOUR);
             str = " hours";
         }
         sb.append(str);

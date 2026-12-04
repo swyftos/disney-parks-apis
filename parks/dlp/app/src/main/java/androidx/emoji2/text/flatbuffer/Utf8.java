@@ -1,10 +1,9 @@
 package androidx.emoji2.text.flatbuffer;
 
 import androidx.media3.exoplayer.analytics.AnalyticsListener;
-import com.google.common.base.Ascii;
 import java.nio.ByteBuffer;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public abstract class Utf8 {
     private static Utf8 DEFAULT;
 
@@ -27,7 +26,7 @@ public abstract class Utf8 {
 
     static class DecodeUtil {
         private static char highSurrogate(int i) {
-            return (char) ((i >>> 10) + okio.Utf8.HIGH_SURROGATE_HEADER);
+            return (char) ((i >>> 10) + 55232);
         }
 
         private static boolean isNotTrailingByte(byte b) {
@@ -51,7 +50,7 @@ public abstract class Utf8 {
         }
 
         private static int trailingByteValue(byte b) {
-            return b & okio.Utf8.REPLACEMENT_BYTE;
+            return b & 63;
         }
 
         static void handleOneByte(byte b, char[] cArr, int i) {
@@ -65,18 +64,18 @@ public abstract class Utf8 {
             if (isNotTrailingByte(b2)) {
                 throw new IllegalArgumentException("Invalid UTF-8: Illegal trailing byte in 2 bytes utf");
             }
-            cArr[i] = (char) (((b & Ascii.f3534US) << 6) | trailingByteValue(b2));
+            cArr[i] = (char) (((b & 31) << 6) | trailingByteValue(b2));
         }
 
         static void handleThreeBytes(byte b, byte b2, byte b3, char[] cArr, int i) {
             if (isNotTrailingByte(b2) || ((b == -32 && b2 < -96) || ((b == -19 && b2 >= -96) || isNotTrailingByte(b3)))) {
                 throw new IllegalArgumentException("Invalid UTF-8");
             }
-            cArr[i] = (char) (((b & Ascii.f3531SI) << 12) | (trailingByteValue(b2) << 6) | trailingByteValue(b3));
+            cArr[i] = (char) (((b & 15) << 12) | (trailingByteValue(b2) << 6) | trailingByteValue(b3));
         }
 
         static void handleFourBytes(byte b, byte b2, byte b3, byte b4, char[] cArr, int i) {
-            if (isNotTrailingByte(b2) || (((b << Ascii.f3525FS) + (b2 + 112)) >> 30) != 0 || isNotTrailingByte(b3) || isNotTrailingByte(b4)) {
+            if (isNotTrailingByte(b2) || (((b << 28) + (b2 + 112)) >> 30) != 0 || isNotTrailingByte(b3) || isNotTrailingByte(b4)) {
                 throw new IllegalArgumentException("Invalid UTF-8");
             }
             int iTrailingByteValue = ((b & 7) << 18) | (trailingByteValue(b2) << 12) | (trailingByteValue(b3) << 6) | trailingByteValue(b4);

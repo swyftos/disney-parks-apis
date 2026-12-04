@@ -1,13 +1,11 @@
 package com.appdynamics.repacked.gson.internal;
 
-import org.apache.commons.lang3.SystemProperties;
-
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class JavaVersion {
     private static final int majorJavaVersion = determineMajorJavaVersion();
 
     private static int determineMajorJavaVersion() {
-        return getMajorJavaVersion(System.getProperty(SystemProperties.JAVA_VERSION));
+        return getMajorJavaVersion(System.getProperty("java.version"));
     }
 
     static int getMajorJavaVersion(String str) {

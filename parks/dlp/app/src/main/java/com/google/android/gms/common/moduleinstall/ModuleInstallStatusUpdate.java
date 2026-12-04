@@ -12,7 +12,7 @@ import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "ModuleInstallStatusUpdateCreator")
 public class ModuleInstallStatusUpdate extends AbstractSafeParcelable {
 
@@ -58,7 +58,7 @@ public class ModuleInstallStatusUpdate extends AbstractSafeParcelable {
 
     @SafeParcelable.Constructor
     @KeepForSdk
-    public ModuleInstallStatusUpdate(@SafeParcelable.Param(m1452id = 1) int i, @SafeParcelable.Param(m1452id = 2) @InstallState int i2, @Nullable @SafeParcelable.Param(m1452id = 3) Long l, @Nullable @SafeParcelable.Param(m1452id = 4) Long l2, @SafeParcelable.Param(m1452id = 5) int i3) {
+    public ModuleInstallStatusUpdate(@SafeParcelable.Param(id = 1) int i, @SafeParcelable.Param(id = 2) @InstallState int i2, @Nullable @SafeParcelable.Param(id = 3) Long l, @Nullable @SafeParcelable.Param(id = 4) Long l2, @SafeParcelable.Param(id = 5) int i3) {
         this.zaa = i;
         this.zab = i2;
         this.zac = l;

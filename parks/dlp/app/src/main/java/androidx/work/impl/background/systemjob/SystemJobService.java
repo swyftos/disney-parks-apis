@@ -26,8 +26,8 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
-@RequiresApi(23)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@RequiresApi(WorkManagerImpl.MIN_JOB_SCHEDULER_API_LEVEL)
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class SystemJobService extends JobService implements ExecutionListener {
     private static final String TAG = Logger.tagWithPrefix("SystemJobService");

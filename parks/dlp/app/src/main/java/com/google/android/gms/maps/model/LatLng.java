@@ -10,7 +10,7 @@ import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "LatLngCreator")
 @SafeParcelable.Reserved({1})
 public final class LatLng extends AbstractSafeParcelable implements ReflectedParcelable {
@@ -19,14 +19,14 @@ public final class LatLng extends AbstractSafeParcelable implements ReflectedPar
     @KeepForSdk
     public static final Parcelable.Creator<LatLng> CREATOR = new zzn();
 
-    @SafeParcelable.Field(m1451id = 2)
+    @SafeParcelable.Field(id = 2)
     public final double latitude;
 
-    @SafeParcelable.Field(m1451id = 3)
+    @SafeParcelable.Field(id = 3)
     public final double longitude;
 
     @SafeParcelable.Constructor
-    public LatLng(@SafeParcelable.Param(m1452id = 2) double d, @SafeParcelable.Param(m1452id = 3) double d2) {
+    public LatLng(@SafeParcelable.Param(id = 2) double d, @SafeParcelable.Param(id = 3) double d2) {
         if (d2 < -180.0d || d2 >= 180.0d) {
             this.longitude = ((((d2 - 180.0d) % 360.0d) + 360.0d) % 360.0d) - 180.0d;
         } else {

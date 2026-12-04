@@ -1,5 +1,6 @@
 package gherkin.stream;
 
+import cucumber.util.Encoding;
 import gherkin.events.SourceEvent;
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -8,7 +9,7 @@ import java.io.Reader;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class SourceEvents implements Iterable<SourceEvent> {
     private final List paths;
 
@@ -29,7 +30,7 @@ public class SourceEvents implements Iterable<SourceEvent> {
             public SourceEvent next() {
                 try {
                     String str = (String) it.next();
-                    return new SourceEvent(str, SourceEvents.read(new InputStreamReader(new FileInputStream(str), "UTF-8")));
+                    return new SourceEvent(str, SourceEvents.read(new InputStreamReader(new FileInputStream(str), Encoding.DEFAULT_ENCODING)));
                 } catch (IOException e) {
                     throw new RuntimeException(e);
                 }

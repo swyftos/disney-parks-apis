@@ -7,7 +7,7 @@ import androidx.annotation.Px;
 import androidx.core.util.Preconditions;
 import androidx.recyclerview.widget.RecyclerView;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class MarginPageTransformer implements ViewPager2.PageTransformer {
     private final int mMarginPx;
 

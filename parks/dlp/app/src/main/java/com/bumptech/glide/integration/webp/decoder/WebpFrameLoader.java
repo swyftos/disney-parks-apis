@@ -26,7 +26,7 @@ import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class WebpFrameLoader {
     public static final Option<WebpFrameCacheStrategy> FRAME_CACHE_STRATEGY = Option.memory("com.bumptech.glide.integration.webp.decoder.WebpFrameLoader.CacheStrategy", WebpFrameCacheStrategy.AUTO);
     private final BitmapPool bitmapPool;
@@ -201,7 +201,7 @@ public class WebpFrameLoader {
         this.webpDecoder.advance();
         int currentFrameIndex = this.webpDecoder.getCurrentFrameIndex();
         this.next = new DelayTarget(this.handler, currentFrameIndex, jUptimeMillis);
-        this.requestBuilder.apply((BaseRequestOptions<?>) RequestOptions.signatureOf(getFrameSignature(currentFrameIndex)).skipMemoryCache(this.webpDecoder.getCacheStrategy().noCache())).mo2952load((Object) this.webpDecoder).into(this.next);
+        this.requestBuilder.apply((BaseRequestOptions<?>) RequestOptions.signatureOf(getFrameSignature(currentFrameIndex)).skipMemoryCache(this.webpDecoder.getCacheStrategy().noCache())).m253load((Object) this.webpDecoder).into(this.next);
     }
 
     private void recycleFirstFrame() {

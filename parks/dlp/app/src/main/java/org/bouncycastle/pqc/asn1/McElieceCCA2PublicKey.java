@@ -11,30 +11,24 @@ import org.bouncycastle.asn1.DERSequence;
 import org.bouncycastle.asn1.x509.AlgorithmIdentifier;
 import org.bouncycastle.pqc.math.linearalgebra.GF2Matrix;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class McElieceCCA2PublicKey extends ASN1Object {
     private final AlgorithmIdentifier digest;
-
-    /* JADX INFO: renamed from: g */
-    private final GF2Matrix f4807g;
-
-    /* JADX INFO: renamed from: n */
-    private final int f4808n;
-
-    /* JADX INFO: renamed from: t */
-    private final int f4809t;
+    private final GF2Matrix g;
+    private final int n;
+    private final int t;
 
     public McElieceCCA2PublicKey(int i, int i2, GF2Matrix gF2Matrix, AlgorithmIdentifier algorithmIdentifier) {
-        this.f4808n = i;
-        this.f4809t = i2;
-        this.f4807g = new GF2Matrix(gF2Matrix.getEncoded());
+        this.n = i;
+        this.t = i2;
+        this.g = new GF2Matrix(gF2Matrix.getEncoded());
         this.digest = algorithmIdentifier;
     }
 
     private McElieceCCA2PublicKey(ASN1Sequence aSN1Sequence) {
-        this.f4808n = ((ASN1Integer) aSN1Sequence.getObjectAt(0)).intValueExact();
-        this.f4809t = ((ASN1Integer) aSN1Sequence.getObjectAt(1)).intValueExact();
-        this.f4807g = new GF2Matrix(((ASN1OctetString) aSN1Sequence.getObjectAt(2)).getOctets());
+        this.n = ((ASN1Integer) aSN1Sequence.getObjectAt(0)).intValueExact();
+        this.t = ((ASN1Integer) aSN1Sequence.getObjectAt(1)).intValueExact();
+        this.g = new GF2Matrix(((ASN1OctetString) aSN1Sequence.getObjectAt(2)).getOctets());
         this.digest = AlgorithmIdentifier.getInstance(aSN1Sequence.getObjectAt(3));
     }
 
@@ -53,23 +47,23 @@ public class McElieceCCA2PublicKey extends ASN1Object {
     }
 
     public GF2Matrix getG() {
-        return this.f4807g;
+        return this.g;
     }
 
     public int getN() {
-        return this.f4808n;
+        return this.n;
     }
 
     public int getT() {
-        return this.f4809t;
+        return this.t;
     }
 
     @Override // org.bouncycastle.asn1.ASN1Object, org.bouncycastle.asn1.ASN1Encodable
     public ASN1Primitive toASN1Primitive() {
         ASN1EncodableVector aSN1EncodableVector = new ASN1EncodableVector();
-        aSN1EncodableVector.add(new ASN1Integer(this.f4808n));
-        aSN1EncodableVector.add(new ASN1Integer(this.f4809t));
-        aSN1EncodableVector.add(new DEROctetString(this.f4807g.getEncoded()));
+        aSN1EncodableVector.add(new ASN1Integer(this.n));
+        aSN1EncodableVector.add(new ASN1Integer(this.t));
+        aSN1EncodableVector.add(new DEROctetString(this.g.getEncoded()));
         aSN1EncodableVector.add(this.digest);
         return new DERSequence(aSN1EncodableVector);
     }

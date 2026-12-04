@@ -14,7 +14,7 @@ import java.util.Map;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class NativePermissionsModuleSpec extends ReactContextBaseJavaModule implements TurboModule {
     public static final String NAME = "RNPermissionsModule";
 
@@ -76,13 +76,11 @@ public abstract class NativePermissionsModuleSpec extends ReactContextBaseJavaMo
         super(reactApplicationContext);
     }
 
-    @Override // com.facebook.react.bridge.NativeModule
     @Nonnull
     public String getName() {
         return "RNPermissionsModule";
     }
 
-    @Override // com.facebook.react.bridge.BaseJavaModule
     @DoNotStrip
     @Nullable
     public final Map<String, Object> getConstants() {

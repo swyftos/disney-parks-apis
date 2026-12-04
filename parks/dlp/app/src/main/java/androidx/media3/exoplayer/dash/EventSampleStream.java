@@ -1,6 +1,6 @@
 package androidx.media3.exoplayer.dash;
 
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.Format;
 import androidx.media3.common.util.Util;
 import androidx.media3.decoder.DecoderInputBuffer;
@@ -9,7 +9,7 @@ import androidx.media3.exoplayer.dash.manifest.EventStream;
 import androidx.media3.exoplayer.source.SampleStream;
 import androidx.media3.extractor.metadata.emsg.EventMessageEncoder;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class EventSampleStream implements SampleStream {
     private int currentIndex;
     private EventStream eventStream;
@@ -18,7 +18,7 @@ final class EventSampleStream implements SampleStream {
     private boolean isFormatSentDownstream;
     private final Format upstreamFormat;
     private final EventMessageEncoder eventMessageEncoder = new EventMessageEncoder();
-    private long pendingSeekPositionUs = C0740C.TIME_UNSET;
+    private long pendingSeekPositionUs = C.TIME_UNSET;
 
     @Override // androidx.media3.exoplayer.source.SampleStream
     public boolean isReady() {
@@ -37,7 +37,7 @@ final class EventSampleStream implements SampleStream {
     }
 
     public String eventStreamId() {
-        return this.eventStream.m329id();
+        return this.eventStream.id();
     }
 
     public void updateEventStream(EventStream eventStream, boolean z) {
@@ -48,9 +48,9 @@ final class EventSampleStream implements SampleStream {
         long[] jArr = eventStream.presentationTimesUs;
         this.eventTimesUs = jArr;
         long j2 = this.pendingSeekPositionUs;
-        if (j2 != C0740C.TIME_UNSET) {
+        if (j2 != C.TIME_UNSET) {
             seekToUs(j2);
-        } else if (j != C0740C.TIME_UNSET) {
+        } else if (j != C.TIME_UNSET) {
             this.currentIndex = Util.binarySearchCeil(jArr, j, false, false);
         }
     }
@@ -59,7 +59,7 @@ final class EventSampleStream implements SampleStream {
         int iBinarySearchCeil = Util.binarySearchCeil(this.eventTimesUs, j, true, false);
         this.currentIndex = iBinarySearchCeil;
         if (!this.eventStreamAppendable || iBinarySearchCeil != this.eventTimesUs.length) {
-            j = C0740C.TIME_UNSET;
+            j = C.TIME_UNSET;
         }
         this.pendingSeekPositionUs = j;
     }

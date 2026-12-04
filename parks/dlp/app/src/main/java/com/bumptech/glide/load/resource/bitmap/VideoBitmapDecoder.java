@@ -5,7 +5,7 @@ import android.os.ParcelFileDescriptor;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.engine.bitmap_recycle.BitmapPool;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @Deprecated
 public class VideoBitmapDecoder extends VideoDecoder<ParcelFileDescriptor> {
     public VideoBitmapDecoder(Context context) {

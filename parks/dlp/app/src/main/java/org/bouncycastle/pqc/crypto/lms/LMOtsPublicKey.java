@@ -4,30 +4,24 @@ import java.util.Arrays;
 import org.bouncycastle.crypto.Digest;
 import org.bouncycastle.util.Encodable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 class LMOtsPublicKey implements Encodable {
-
-    /* JADX INFO: renamed from: I */
-    private final byte[] f4843I;
-
-    /* JADX INFO: renamed from: K */
-    private final byte[] f4844K;
+    private final byte[] I;
+    private final byte[] K;
     private final LMOtsParameters parameter;
-
-    /* JADX INFO: renamed from: q */
-    private final int f4845q;
+    private final int q;
 
     public LMOtsPublicKey(LMOtsParameters lMOtsParameters, byte[] bArr, int i, byte[] bArr2) {
         this.parameter = lMOtsParameters;
-        this.f4843I = bArr;
-        this.f4845q = i;
-        this.f4844K = bArr2;
+        this.I = bArr;
+        this.q = i;
+        this.K = bArr2;
     }
 
     LMSContext createOtsContext(LMSSignature lMSSignature) {
         Digest digest = DigestUtil.getDigest(this.parameter.getDigestOID());
-        LmsUtils.byteArray(this.f4843I, digest);
-        LmsUtils.u32str(this.f4845q, digest);
+        LmsUtils.byteArray(this.I, digest);
+        LmsUtils.u32str(this.q, digest);
         LmsUtils.u16str((short) -32383, digest);
         LmsUtils.byteArray(lMSSignature.getOtsSignature().getC(), digest);
         return new LMSContext(this, lMSSignature, digest);
@@ -41,26 +35,26 @@ class LMOtsPublicKey implements Encodable {
             return false;
         }
         LMOtsPublicKey lMOtsPublicKey = (LMOtsPublicKey) obj;
-        if (this.f4845q != lMOtsPublicKey.f4845q) {
+        if (this.q != lMOtsPublicKey.q) {
             return false;
         }
         LMOtsParameters lMOtsParameters = this.parameter;
         if (lMOtsParameters == null ? lMOtsPublicKey.parameter != null : !lMOtsParameters.equals(lMOtsPublicKey.parameter)) {
             return false;
         }
-        if (Arrays.equals(this.f4843I, lMOtsPublicKey.f4843I)) {
-            return Arrays.equals(this.f4844K, lMOtsPublicKey.f4844K);
+        if (Arrays.equals(this.I, lMOtsPublicKey.I)) {
+            return Arrays.equals(this.K, lMOtsPublicKey.K);
         }
         return false;
     }
 
     @Override // org.bouncycastle.util.Encodable
     public byte[] getEncoded() {
-        return Composer.compose().u32str(this.parameter.getType()).bytes(this.f4843I).u32str(this.f4845q).bytes(this.f4844K).build();
+        return Composer.compose().u32str(this.parameter.getType()).bytes(this.I).u32str(this.q).bytes(this.K).build();
     }
 
     public byte[] getI() {
-        return this.f4843I;
+        return this.I;
     }
 
     public LMOtsParameters getParameter() {
@@ -68,11 +62,11 @@ class LMOtsPublicKey implements Encodable {
     }
 
     public int getQ() {
-        return this.f4845q;
+        return this.q;
     }
 
     public int hashCode() {
         LMOtsParameters lMOtsParameters = this.parameter;
-        return ((((((lMOtsParameters != null ? lMOtsParameters.hashCode() : 0) * 31) + Arrays.hashCode(this.f4843I)) * 31) + this.f4845q) * 31) + Arrays.hashCode(this.f4844K);
+        return ((((((lMOtsParameters != null ? lMOtsParameters.hashCode() : 0) * 31) + Arrays.hashCode(this.I)) * 31) + this.q) * 31) + Arrays.hashCode(this.K);
     }
 }

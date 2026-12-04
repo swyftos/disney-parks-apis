@@ -1,7 +1,5 @@
 package org.bouncycastle.openpgp;
 
-import com.facebook.imagepipeline.common.RotationOptions;
-import com.google.common.base.Ascii;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
@@ -19,7 +17,7 @@ import org.bouncycastle.openpgp.operator.PGPContentSignerBuilder;
 import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.Strings;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class PGPSignatureGenerator {
     private PGPContentSigner contentSigner;
     private PGPContentSignerBuilder contentSignerBuilder;
@@ -141,7 +139,7 @@ public class PGPSignatureGenerator {
 
     public PGPSignature generateCertification(String str, PGPPublicKey pGPPublicKey) throws PGPException {
         updateWithPublicKey(pGPPublicKey);
-        updateWithIdData(RotationOptions.ROTATE_180, Strings.toUTF8ByteArray(str));
+        updateWithIdData(180, Strings.toUTF8ByteArray(str));
         return generate();
     }
 
@@ -214,12 +212,12 @@ public class PGPSignatureGenerator {
             return;
         }
         if (b == 13) {
-            byteUpdate(Ascii.f3522CR);
+            byteUpdate((byte) 13);
             byteUpdate((byte) 10);
         } else if (b != 10) {
             byteUpdate(b);
         } else if (this.lastb != 13) {
-            byteUpdate(Ascii.f3522CR);
+            byteUpdate((byte) 13);
             byteUpdate((byte) 10);
         }
         this.lastb = b;

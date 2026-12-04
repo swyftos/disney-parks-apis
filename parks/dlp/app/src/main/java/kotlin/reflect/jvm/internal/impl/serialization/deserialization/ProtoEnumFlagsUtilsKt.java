@@ -8,7 +8,7 @@ import kotlin.reflect.jvm.internal.impl.metadata.ProtoBuf;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class ProtoEnumFlagsUtilsKt {
 
     public /* synthetic */ class WhenMappings {
@@ -106,33 +106,33 @@ public final class ProtoEnumFlagsUtilsKt {
         Intrinsics.checkNotNullParameter(protoEnumFlags, "<this>");
         switch (visibility == null ? -1 : WhenMappings.$EnumSwitchMapping$2[visibility.ordinal()]) {
             case 1:
-                DescriptorVisibility INTERNAL = DescriptorVisibilities.INTERNAL;
-                Intrinsics.checkNotNullExpressionValue(INTERNAL, "INTERNAL");
-                return INTERNAL;
+                DescriptorVisibility descriptorVisibility = DescriptorVisibilities.INTERNAL;
+                Intrinsics.checkNotNullExpressionValue(descriptorVisibility, "INTERNAL");
+                return descriptorVisibility;
             case 2:
-                DescriptorVisibility PRIVATE = DescriptorVisibilities.PRIVATE;
-                Intrinsics.checkNotNullExpressionValue(PRIVATE, "PRIVATE");
-                return PRIVATE;
+                DescriptorVisibility descriptorVisibility2 = DescriptorVisibilities.PRIVATE;
+                Intrinsics.checkNotNullExpressionValue(descriptorVisibility2, "PRIVATE");
+                return descriptorVisibility2;
             case 3:
-                DescriptorVisibility PRIVATE_TO_THIS = DescriptorVisibilities.PRIVATE_TO_THIS;
-                Intrinsics.checkNotNullExpressionValue(PRIVATE_TO_THIS, "PRIVATE_TO_THIS");
-                return PRIVATE_TO_THIS;
+                DescriptorVisibility descriptorVisibility3 = DescriptorVisibilities.PRIVATE_TO_THIS;
+                Intrinsics.checkNotNullExpressionValue(descriptorVisibility3, "PRIVATE_TO_THIS");
+                return descriptorVisibility3;
             case 4:
-                DescriptorVisibility PROTECTED = DescriptorVisibilities.PROTECTED;
-                Intrinsics.checkNotNullExpressionValue(PROTECTED, "PROTECTED");
-                return PROTECTED;
+                DescriptorVisibility descriptorVisibility4 = DescriptorVisibilities.PROTECTED;
+                Intrinsics.checkNotNullExpressionValue(descriptorVisibility4, "PROTECTED");
+                return descriptorVisibility4;
             case 5:
-                DescriptorVisibility PUBLIC = DescriptorVisibilities.PUBLIC;
-                Intrinsics.checkNotNullExpressionValue(PUBLIC, "PUBLIC");
-                return PUBLIC;
+                DescriptorVisibility descriptorVisibility5 = DescriptorVisibilities.PUBLIC;
+                Intrinsics.checkNotNullExpressionValue(descriptorVisibility5, "PUBLIC");
+                return descriptorVisibility5;
             case 6:
-                DescriptorVisibility LOCAL = DescriptorVisibilities.LOCAL;
-                Intrinsics.checkNotNullExpressionValue(LOCAL, "LOCAL");
-                return LOCAL;
+                DescriptorVisibility descriptorVisibility6 = DescriptorVisibilities.LOCAL;
+                Intrinsics.checkNotNullExpressionValue(descriptorVisibility6, "LOCAL");
+                return descriptorVisibility6;
             default:
-                DescriptorVisibility PRIVATE2 = DescriptorVisibilities.PRIVATE;
-                Intrinsics.checkNotNullExpressionValue(PRIVATE2, "PRIVATE");
-                return PRIVATE2;
+                DescriptorVisibility descriptorVisibility7 = DescriptorVisibilities.PRIVATE;
+                Intrinsics.checkNotNullExpressionValue(descriptorVisibility7, "PRIVATE");
+                return descriptorVisibility7;
         }
     }
 }

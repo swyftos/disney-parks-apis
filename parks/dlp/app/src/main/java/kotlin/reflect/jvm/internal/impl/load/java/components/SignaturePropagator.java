@@ -1,6 +1,5 @@
 package kotlin.reflect.jvm.internal.impl.load.java.components;
 
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
 import java.util.Collections;
 import java.util.List;
 import kotlin.reflect.jvm.internal.impl.descriptors.CallableMemberDescriptor;
@@ -12,7 +11,7 @@ import kotlin.reflect.jvm.internal.impl.types.KotlinType;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface SignaturePropagator {
     public static final SignaturePropagator DO_NOTHING = new SignaturePropagator() { // from class: kotlin.reflect.jvm.internal.impl.load.java.components.SignaturePropagator.1
         private static /* synthetic */ void $$$reportNull$$$0(int i) {
@@ -37,7 +36,7 @@ public interface SignaturePropagator {
                     objArr[0] = "signatureErrors";
                     break;
                 default:
-                    objArr[0] = TCEventPropertiesNames.TCE_METHOD;
+                    objArr[0] = "method";
                     break;
             }
             objArr[1] = "kotlin/reflect/jvm/internal/impl/load/java/components/SignaturePropagator$1";

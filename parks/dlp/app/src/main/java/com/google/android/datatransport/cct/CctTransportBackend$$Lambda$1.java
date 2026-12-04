@@ -2,7 +2,7 @@ package com.google.android.datatransport.cct;
 
 import com.google.android.datatransport.runtime.retries.Function;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final /* synthetic */ class CctTransportBackend$$Lambda$1 implements Function {
     private final CctTransportBackend arg$1;
 

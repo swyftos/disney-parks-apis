@@ -5,7 +5,7 @@ import com.google.common.base.Objects;
 import com.google.common.base.Preconditions;
 import java.io.Serializable;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class ByFunctionOrdering extends Ordering implements Serializable {
     private static final long serialVersionUID = 0;
     final Function function;

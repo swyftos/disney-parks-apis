@@ -1,13 +1,12 @@
 package com.google.android.gms.internal.maps;
 
-import com.urbanairship.json.matchers.ArrayContainsMatcher;
 import java.util.Collection;
 import java.util.Iterator;
 import java.util.List;
 import java.util.ListIterator;
 import java.util.RandomAccess;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class zzbk extends zzbh implements List, RandomAccess {
     private static final zzca zza = new zzbi(zzbq.zza, 0);
     public static final /* synthetic */ int zzd = 0;
@@ -154,7 +153,7 @@ public abstract class zzbk extends zzbh implements List, RandomAccess {
     @Override // java.util.List
     /* JADX INFO: renamed from: zzh, reason: merged with bridge method [inline-methods] */
     public final zzca listIterator(int i) {
-        zzbc.zzb(i, size(), ArrayContainsMatcher.INDEX_KEY);
+        zzbc.zzb(i, size(), "index");
         return isEmpty() ? zza : new zzbi(this, i);
     }
 }

@@ -6,7 +6,7 @@ import androidx.annotation.Nullable;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class CommentFrame extends Id3Frame {
     public static final Parcelable.Creator<CommentFrame> CREATOR = new Parcelable.Creator() { // from class: androidx.media3.extractor.metadata.id3.CommentFrame.1
@@ -20,22 +20,20 @@ public final class CommentFrame extends Id3Frame {
             return new CommentFrame[i];
         }
     };
-
-    /* JADX INFO: renamed from: ID */
-    public static final String f129ID = "COMM";
+    public static final String ID = "COMM";
     public final String description;
     public final String language;
     public final String text;
 
     public CommentFrame(String str, String str2, String str3) {
-        super(f129ID);
+        super(ID);
         this.language = str;
         this.description = str2;
         this.text = str3;
     }
 
     CommentFrame(Parcel parcel) {
-        super(f129ID);
+        super(ID);
         this.language = (String) Util.castNonNull(parcel.readString());
         this.description = (String) Util.castNonNull(parcel.readString());
         this.text = (String) Util.castNonNull(parcel.readString());
@@ -63,12 +61,12 @@ public final class CommentFrame extends Id3Frame {
 
     @Override // androidx.media3.extractor.metadata.id3.Id3Frame
     public String toString() {
-        return this.f131id + ": language=" + this.language + ", description=" + this.description + ", text=" + this.text;
+        return this.id + ": language=" + this.language + ", description=" + this.description + ", text=" + this.text;
     }
 
     @Override // android.os.Parcelable
     public void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.f131id);
+        parcel.writeString(this.id);
         parcel.writeString(this.language);
         parcel.writeString(this.text);
     }

@@ -3,10 +3,10 @@ package com.contentsquare.android.core;
 import android.app.Application;
 import android.content.Context;
 import android.util.DisplayMetrics;
+import ch.qos.logback.core.CoreConstants;
 import com.contentsquare.android.core.features.config.Configuration;
 import com.contentsquare.android.core.features.preferences.PreferencesStore;
 import com.contentsquare.android.core.system.DeviceInfo;
-import com.microsoft.appcenter.crashes.utils.ErrorLogHelper;
 import kotlin.Metadata;
 import kotlin.jvm.JvmStatic;
 import kotlin.jvm.internal.DefaultConstructorMarker;
@@ -15,8 +15,8 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.annotations.VisibleForTesting;
 
-/* JADX INFO: loaded from: classes2.dex */
-@Metadata(m1835d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\u0018\u0000 \u00122\u00020\u0001:\u0001\u0012B\u000f\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004R\u001e\u0010\u0007\u001a\u00020\u00062\u0006\u0010\u0005\u001a\u00020\u0006@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u001e\u0010\u000b\u001a\u00020\n2\u0006\u0010\u0005\u001a\u00020\n@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u001e\u0010\u000f\u001a\u00020\u000e2\u0006\u0010\u0005\u001a\u00020\u000e@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011¨\u0006\u0013"}, m1836d2 = {"Lcom/contentsquare/android/core/CoreModule;", "", "context", "Landroid/content/Context;", "(Landroid/content/Context;)V", "<set-?>", "Lcom/contentsquare/android/core/features/config/Configuration;", "configuration", "getConfiguration", "()Lcom/contentsquare/android/core/features/config/Configuration;", "Lcom/contentsquare/android/core/system/DeviceInfo;", ErrorLogHelper.DEVICE_INFO_FILE, "getDeviceInfo", "()Lcom/contentsquare/android/core/system/DeviceInfo;", "Lcom/contentsquare/android/core/features/preferences/PreferencesStore;", "preferencesStore", "getPreferencesStore", "()Lcom/contentsquare/android/core/features/preferences/PreferencesStore;", "Companion", "core_release"}, m1837k = 1, m1838mv = {1, 8, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\u0018\u0000 \u00122\u00020\u0001:\u0001\u0012B\u000f\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004R\u001e\u0010\u0007\u001a\u00020\u00062\u0006\u0010\u0005\u001a\u00020\u0006@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u001e\u0010\u000b\u001a\u00020\n2\u0006\u0010\u0005\u001a\u00020\n@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u001e\u0010\u000f\u001a\u00020\u000e2\u0006\u0010\u0005\u001a\u00020\u000e@BX\u0086\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011¨\u0006\u0013"}, d2 = {"Lcom/contentsquare/android/core/CoreModule;", "", CoreConstants.CONTEXT_SCOPE_VALUE, "Landroid/content/Context;", "(Landroid/content/Context;)V", "<set-?>", "Lcom/contentsquare/android/core/features/config/Configuration;", "configuration", "getConfiguration", "()Lcom/contentsquare/android/core/features/config/Configuration;", "Lcom/contentsquare/android/core/system/DeviceInfo;", "deviceInfo", "getDeviceInfo", "()Lcom/contentsquare/android/core/system/DeviceInfo;", "Lcom/contentsquare/android/core/features/preferences/PreferencesStore;", "preferencesStore", "getPreferencesStore", "()Lcom/contentsquare/android/core/features/preferences/PreferencesStore;", "Companion", "core_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
 public final class CoreModule {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -35,7 +35,7 @@ public final class CoreModule {
     @NotNull
     private PreferencesStore preferencesStore;
 
-    @Metadata(m1835d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0010\u0010\u000b\u001a\u00020\u00042\u0006\u0010\f\u001a\u00020\rH\u0007R0\u0010\u0005\u001a\u0004\u0018\u00010\u00042\b\u0010\u0003\u001a\u0004\u0018\u00010\u00048\u0006@GX\u0087\u000e¢\u0006\u0014\n\u0000\u0012\u0004\b\u0006\u0010\u0002\u001a\u0004\b\u0007\u0010\b\"\u0004\b\t\u0010\n¨\u0006\u000e"}, m1836d2 = {"Lcom/contentsquare/android/core/CoreModule$Companion;", "", "()V", "<set-?>", "Lcom/contentsquare/android/core/CoreModule;", "instance", "getInstance$annotations", "getInstance", "()Lcom/contentsquare/android/core/CoreModule;", "setInstance", "(Lcom/contentsquare/android/core/CoreModule;)V", "safeInstance", "context", "Landroid/content/Context;", "core_release"}, m1837k = 1, m1838mv = {1, 8, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0010\u0010\u000b\u001a\u00020\u00042\u0006\u0010\f\u001a\u00020\rH\u0007R0\u0010\u0005\u001a\u0004\u0018\u00010\u00042\b\u0010\u0003\u001a\u0004\u0018\u00010\u00048\u0006@GX\u0087\u000e¢\u0006\u0014\n\u0000\u0012\u0004\b\u0006\u0010\u0002\u001a\u0004\b\u0007\u0010\b\"\u0004\b\t\u0010\n¨\u0006\u000e"}, d2 = {"Lcom/contentsquare/android/core/CoreModule$Companion;", "", "()V", "<set-?>", "Lcom/contentsquare/android/core/CoreModule;", "instance", "getInstance$annotations", "getInstance", "()Lcom/contentsquare/android/core/CoreModule;", "setInstance", "(Lcom/contentsquare/android/core/CoreModule;)V", "safeInstance", CoreConstants.CONTEXT_SCOPE_VALUE, "Landroid/content/Context;", "core_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
     public static final class Companion {
         private Companion() {
         }
@@ -54,7 +54,7 @@ public final class CoreModule {
         public final synchronized CoreModule safeInstance(Context context) {
             CoreModule companion;
             try {
-                Intrinsics.checkNotNullParameter(context, "context");
+                Intrinsics.checkNotNullParameter(context, CoreConstants.CONTEXT_SCOPE_VALUE);
                 if (getInstance() == null) {
                     setInstance(new CoreModule(context, null));
                 }

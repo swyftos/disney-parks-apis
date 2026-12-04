@@ -1,11 +1,13 @@
 package org.bouncycastle.asn1;
 
-import com.google.common.base.Ascii;
 import java.io.IOException;
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
+import org.apache.commons.lang3.StringUtils;
+import org.bouncycastle.bcpg.sig.RevocationReasonTags;
 import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.encoders.Hex;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class ASN1ApplicationSpecific extends ASN1Primitive {
     protected final boolean isConstructed;
     protected final byte[] octets;
@@ -37,7 +39,7 @@ public abstract class ASN1ApplicationSpecific extends ASN1Primitive {
         if (i == 128 || i <= 127) {
             return 2;
         }
-        int i2 = b & 127;
+        int i2 = b & AbstractJsonLexerKt.TC_INVALID;
         if (i2 <= 4) {
             return i2 + 2;
         }
@@ -46,10 +48,10 @@ public abstract class ASN1ApplicationSpecific extends ASN1Primitive {
 
     private byte[] replaceTagNumber(int i, byte[] bArr) throws IOException {
         int i2;
-        if ((bArr[0] & Ascii.f3534US) == 31) {
+        if ((bArr[0] & 31) == 31) {
             byte b = bArr[1];
             int i3 = b & 255;
-            if ((b & 127) == 0) {
+            if ((b & AbstractJsonLexerKt.TC_INVALID) == 0) {
                 throw new IOException("corrupted stream - invalid high tag number found");
             }
             i2 = 2;
@@ -104,8 +106,8 @@ public abstract class ASN1ApplicationSpecific extends ASN1Primitive {
         }
         byte[] encoded = getEncoded();
         byte[] bArrReplaceTagNumber = replaceTagNumber(i, encoded);
-        if ((encoded[0] & 32) != 0) {
-            bArrReplaceTagNumber[0] = (byte) (bArrReplaceTagNumber[0] | 32);
+        if ((encoded[0] & RevocationReasonTags.USER_NO_LONGER_VALID) != 0) {
+            bArrReplaceTagNumber[0] = (byte) (bArrReplaceTagNumber[0] | RevocationReasonTags.USER_NO_LONGER_VALID);
         }
         return ASN1Primitive.fromByteArray(bArrReplaceTagNumber);
     }
@@ -138,7 +140,7 @@ public abstract class ASN1ApplicationSpecific extends ASN1Primitive {
             hexString = " #null";
         }
         stringBuffer.append(hexString);
-        stringBuffer.append(" ");
+        stringBuffer.append(StringUtils.SPACE);
         return stringBuffer.toString();
     }
 }

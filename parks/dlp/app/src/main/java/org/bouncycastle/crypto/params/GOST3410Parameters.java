@@ -3,29 +3,23 @@ package org.bouncycastle.crypto.params;
 import java.math.BigInteger;
 import org.bouncycastle.crypto.CipherParameters;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class GOST3410Parameters implements CipherParameters {
-
-    /* JADX INFO: renamed from: a */
-    private BigInteger f4564a;
-
-    /* JADX INFO: renamed from: p */
-    private BigInteger f4565p;
-
-    /* JADX INFO: renamed from: q */
-    private BigInteger f4566q;
+    private BigInteger a;
+    private BigInteger p;
+    private BigInteger q;
     private GOST3410ValidationParameters validation;
 
     public GOST3410Parameters(BigInteger bigInteger, BigInteger bigInteger2, BigInteger bigInteger3) {
-        this.f4565p = bigInteger;
-        this.f4566q = bigInteger2;
-        this.f4564a = bigInteger3;
+        this.p = bigInteger;
+        this.q = bigInteger2;
+        this.a = bigInteger3;
     }
 
     public GOST3410Parameters(BigInteger bigInteger, BigInteger bigInteger2, BigInteger bigInteger3, GOST3410ValidationParameters gOST3410ValidationParameters) {
-        this.f4564a = bigInteger3;
-        this.f4565p = bigInteger;
-        this.f4566q = bigInteger2;
+        this.a = bigInteger3;
+        this.p = bigInteger;
+        this.q = bigInteger2;
         this.validation = gOST3410ValidationParameters;
     }
 
@@ -34,19 +28,19 @@ public class GOST3410Parameters implements CipherParameters {
             return false;
         }
         GOST3410Parameters gOST3410Parameters = (GOST3410Parameters) obj;
-        return gOST3410Parameters.getP().equals(this.f4565p) && gOST3410Parameters.getQ().equals(this.f4566q) && gOST3410Parameters.getA().equals(this.f4564a);
+        return gOST3410Parameters.getP().equals(this.p) && gOST3410Parameters.getQ().equals(this.q) && gOST3410Parameters.getA().equals(this.a);
     }
 
     public BigInteger getA() {
-        return this.f4564a;
+        return this.a;
     }
 
     public BigInteger getP() {
-        return this.f4565p;
+        return this.p;
     }
 
     public BigInteger getQ() {
-        return this.f4566q;
+        return this.q;
     }
 
     public GOST3410ValidationParameters getValidationParameters() {
@@ -54,6 +48,6 @@ public class GOST3410Parameters implements CipherParameters {
     }
 
     public int hashCode() {
-        return this.f4564a.hashCode() ^ (this.f4565p.hashCode() ^ this.f4566q.hashCode());
+        return this.a.hashCode() ^ (this.p.hashCode() ^ this.q.hashCode());
     }
 }

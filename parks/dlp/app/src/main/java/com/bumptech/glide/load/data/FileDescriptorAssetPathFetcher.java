@@ -5,7 +5,7 @@ import android.content.res.AssetManager;
 import androidx.annotation.NonNull;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class FileDescriptorAssetPathFetcher extends AssetPathFetcher<AssetFileDescriptor> {
     public FileDescriptorAssetPathFetcher(AssetManager assetManager, String str) {
         super(assetManager, str);

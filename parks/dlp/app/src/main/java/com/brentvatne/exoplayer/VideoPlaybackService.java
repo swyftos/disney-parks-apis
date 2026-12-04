@@ -5,21 +5,23 @@ import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
+import android.content.Context;
 import android.content.Intent;
+import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.IBinder;
 import androidx.core.app.NotificationCompat;
 import androidx.media3.exoplayer.ExoPlayer;
-import androidx.media3.p008ui.R;
 import androidx.media3.session.CommandButton;
 import androidx.media3.session.MediaSession;
 import androidx.media3.session.MediaSessionService;
 import androidx.media3.session.MediaStyleNotificationHelper;
 import androidx.media3.session.SessionCommand;
+import androidx.media3.ui.R;
 import com.allegion.accesssdk.BuildConfig;
-import com.amazonaws.mobileconnectors.p016s3.transferutility.TransferService;
+import com.amazonaws.mobileconnectors.s3.transferutility.TransferService;
 import com.brentvatne.common.toolbox.DebugLog;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
@@ -34,8 +36,8 @@ import okhttp3.internal.Util;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes2.dex */
-@Metadata(m1835d1 = {"\u0000n\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010%\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\b\n\u0002\b\u0004\u0018\u0000 12\u00020\u0001:\u00011B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u001c\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u00062\f\u0010\u0016\u001a\b\u0012\u0004\u0012\u00020\f0\u000bJ\u000e\u0010\u0017\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u0006J\u0012\u0010\u0018\u001a\u0004\u0018\u00010\u00072\u0006\u0010\u0019\u001a\u00020\u001aH\u0016J\u0012\u0010\u001b\u001a\u00020\u001c2\b\u0010\u001d\u001a\u0004\u0018\u00010\u001eH\u0016J\u0018\u0010\u001f\u001a\u00020\u00142\u0006\u0010 \u001a\u00020\u00072\u0006\u0010!\u001a\u00020\"H\u0016J\u0012\u0010#\u001a\u00020\u00142\b\u0010$\u001a\u0004\u0018\u00010\u001eH\u0016J\b\u0010%\u001a\u00020\u0014H\u0016J\u0010\u0010&\u001a\u00020\u00142\u0006\u0010 \u001a\u00020\u0007H\u0002J\u0010\u0010'\u001a\u00020(2\u0006\u0010 \u001a\u00020\u0007H\u0002J\u0010\u0010)\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u0006H\u0002J\b\u0010*\u001a\u00020\u0014H\u0002J\b\u0010+\u001a\u00020\u0014H\u0002J\b\u0010,\u001a\u00020(H\u0002J\"\u0010-\u001a\u00020.2\b\u0010\u001d\u001a\u0004\u0018\u00010\u001e2\u0006\u0010/\u001a\u00020.2\u0006\u00100\u001a\u00020.H\u0016R\u001a\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00070\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010\n\u001a\n\u0012\u0004\u0012\u00020\f\u0018\u00010\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0010\u001a\u00020\u00118\u0002X\u0083\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0012\u001a\u00020\u00118\u0002X\u0083\u0004¢\u0006\u0002\n\u0000¨\u00062"}, m1836d2 = {"Lcom/brentvatne/exoplayer/VideoPlaybackService;", "Landroidx/media3/session/MediaSessionService;", "<init>", "()V", "mediaSessionsList", "", "Landroidx/media3/exoplayer/ExoPlayer;", "Landroidx/media3/session/MediaSession;", "binder", "Lcom/brentvatne/exoplayer/PlaybackServiceBinder;", "sourceActivity", "Ljava/lang/Class;", "Landroid/app/Activity;", "commandSeekForward", "Landroidx/media3/session/SessionCommand;", "commandSeekBackward", "seekForwardBtn", "Landroidx/media3/session/CommandButton;", "seekBackwardBtn", "registerPlayer", "", "player", "from", "unregisterPlayer", "onGetSession", "controllerInfo", "Landroidx/media3/session/MediaSession$ControllerInfo;", "onBind", "Landroid/os/IBinder;", "intent", "Landroid/content/Intent;", "onUpdateNotification", BuildConfig.SESSION_KEY_REFERENCE, "startInForegroundRequired", "", "onTaskRemoved", "rootIntent", "onDestroy", "createSessionNotification", "buildNotification", "Landroid/app/Notification;", "hidePlayerNotification", "hideAllNotifications", "cleanup", "createPlaceholderNotification", "onStartCommand", "", "flags", "startId", "Companion", "react-native-video_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@Metadata(d1 = {"\u0000n\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010%\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\b\n\u0002\b\u0004\u0018\u0000 12\u00020\u0001:\u00011B\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\u001c\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u00062\f\u0010\u0016\u001a\b\u0012\u0004\u0012\u00020\f0\u000bJ\u000e\u0010\u0017\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u0006J\u0012\u0010\u0018\u001a\u0004\u0018\u00010\u00072\u0006\u0010\u0019\u001a\u00020\u001aH\u0016J\u0012\u0010\u001b\u001a\u00020\u001c2\b\u0010\u001d\u001a\u0004\u0018\u00010\u001eH\u0016J\u0018\u0010\u001f\u001a\u00020\u00142\u0006\u0010 \u001a\u00020\u00072\u0006\u0010!\u001a\u00020\"H\u0016J\u0012\u0010#\u001a\u00020\u00142\b\u0010$\u001a\u0004\u0018\u00010\u001eH\u0016J\b\u0010%\u001a\u00020\u0014H\u0016J\u0010\u0010&\u001a\u00020\u00142\u0006\u0010 \u001a\u00020\u0007H\u0002J\u0010\u0010'\u001a\u00020(2\u0006\u0010 \u001a\u00020\u0007H\u0002J\u0010\u0010)\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u0006H\u0002J\b\u0010*\u001a\u00020\u0014H\u0002J\b\u0010+\u001a\u00020\u0014H\u0002J\b\u0010,\u001a\u00020(H\u0002J\"\u0010-\u001a\u00020.2\b\u0010\u001d\u001a\u0004\u0018\u00010\u001e2\u0006\u0010/\u001a\u00020.2\u0006\u00100\u001a\u00020.H\u0016R\u001a\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00070\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010\n\u001a\n\u0012\u0004\u0012\u00020\f\u0018\u00010\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0010\u001a\u00020\u00118\u0002X\u0083\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0012\u001a\u00020\u00118\u0002X\u0083\u0004¢\u0006\u0002\n\u0000¨\u00062"}, d2 = {"Lcom/brentvatne/exoplayer/VideoPlaybackService;", "Landroidx/media3/session/MediaSessionService;", "<init>", "()V", "mediaSessionsList", "", "Landroidx/media3/exoplayer/ExoPlayer;", "Landroidx/media3/session/MediaSession;", "binder", "Lcom/brentvatne/exoplayer/PlaybackServiceBinder;", "sourceActivity", "Ljava/lang/Class;", "Landroid/app/Activity;", "commandSeekForward", "Landroidx/media3/session/SessionCommand;", "commandSeekBackward", "seekForwardBtn", "Landroidx/media3/session/CommandButton;", "seekBackwardBtn", "registerPlayer", "", "player", "from", "unregisterPlayer", "onGetSession", "controllerInfo", "Landroidx/media3/session/MediaSession$ControllerInfo;", "onBind", "Landroid/os/IBinder;", "intent", "Landroid/content/Intent;", "onUpdateNotification", BuildConfig.SESSION_KEY_REFERENCE, "startInForegroundRequired", "", "onTaskRemoved", "rootIntent", "onDestroy", "createSessionNotification", "buildNotification", "Landroid/app/Notification;", "hidePlayerNotification", "hideAllNotifications", "cleanup", "createPlaceholderNotification", "onStartCommand", "", "flags", "startId", "Companion", "react-native-video_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nVideoPlaybackService.kt\nKotlin\n*S Kotlin\n*F\n+ 1 VideoPlaybackService.kt\ncom/brentvatne/exoplayer/VideoPlaybackService\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 3 _Maps.kt\nkotlin/collections/MapsKt___MapsKt\n*L\n1#1,314:1\n1#2:315\n216#3,2:316\n*S KotlinDebug\n*F\n+ 1 VideoPlaybackService.kt\ncom/brentvatne/exoplayer/VideoPlaybackService\n*L\n224#1:316,2\n*E\n"})
 public final class VideoPlaybackService extends MediaSessionService {
 
@@ -53,7 +55,6 @@ public final class VideoPlaybackService extends MediaSessionService {
     private Map mediaSessionsList = new LinkedHashMap();
     private PlaybackServiceBinder binder = new PlaybackServiceBinder(this);
 
-    @Override // androidx.media3.session.MediaSessionService
     @Nullable
     public MediaSession onGetSession(@NotNull MediaSession.ControllerInfo controllerInfo) {
         Intrinsics.checkNotNullParameter(controllerInfo, "controllerInfo");
@@ -75,6 +76,7 @@ public final class VideoPlaybackService extends MediaSessionService {
         this.seekBackwardBtn = commandButtonBuild2;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public final void registerPlayer(@NotNull ExoPlayer player, @NotNull Class<Activity> from) {
         Intrinsics.checkNotNullParameter(player, "player");
         Intrinsics.checkNotNullParameter(from, "from");
@@ -82,13 +84,14 @@ public final class VideoPlaybackService extends MediaSessionService {
             return;
         }
         this.sourceActivity = from;
-        MediaSession mediaSessionBuild = new MediaSession.Builder(this, player).setId("RNVideoPlaybackService_" + player.hashCode()).setCallback((MediaSession.Callback) new VideoPlaybackCallback()).setCustomLayout(Util.immutableListOf(this.seekForwardBtn, this.seekBackwardBtn)).build();
+        MediaSession mediaSessionBuild = new MediaSession.Builder(this, player).setId("RNVideoPlaybackService_" + player.hashCode()).setCallback(new VideoPlaybackCallback()).setCustomLayout(Util.immutableListOf(new CommandButton[]{this.seekForwardBtn, this.seekBackwardBtn})).build();
         Intrinsics.checkNotNullExpressionValue(mediaSessionBuild, "build(...)");
         this.mediaSessionsList.put(player, mediaSessionBuild);
         addSession(mediaSessionBuild);
         startForeground(player.hashCode(), buildNotification(mediaSessionBuild));
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public final void unregisterPlayer(@NotNull ExoPlayer player) {
         Intrinsics.checkNotNullParameter(player, "player");
         hidePlayerNotification(player);
@@ -102,26 +105,24 @@ public final class VideoPlaybackService extends MediaSessionService {
         }
     }
 
-    @Override // androidx.media3.session.MediaSessionService, android.app.Service
     @NotNull
     public IBinder onBind(@Nullable Intent intent) {
         super.onBind(intent);
         return this.binder;
     }
 
-    @Override // androidx.media3.session.MediaSessionService
     public void onUpdateNotification(@NotNull MediaSession session, boolean startInForegroundRequired) {
-        Intrinsics.checkNotNullParameter(session, "session");
+        Intrinsics.checkNotNullParameter(session, BuildConfig.SESSION_KEY_REFERENCE);
         createSessionNotification(session);
     }
 
-    @Override // androidx.media3.session.MediaSessionService, android.app.Service
+    /* JADX WARN: Multi-variable type inference failed */
     public void onTaskRemoved(@Nullable Intent rootIntent) {
         cleanup();
         stopSelf();
     }
 
-    @Override // androidx.media3.session.MediaSessionService, android.app.Service
+    /* JADX WARN: Multi-variable type inference failed */
     public void onDestroy() {
         cleanup();
         Object systemService = getSystemService(TransferService.INTENT_KEY_NOTIFICATION);
@@ -130,6 +131,7 @@ public final class VideoPlaybackService extends MediaSessionService {
         super.onDestroy();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private final void createSessionNotification(MediaSession session) {
         Object systemService = getSystemService(TransferService.INTENT_KEY_NOTIFICATION);
         Intrinsics.checkNotNull(systemService, "null cannot be cast to non-null type android.app.NotificationManager");
@@ -142,13 +144,14 @@ public final class VideoPlaybackService extends MediaSessionService {
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private final Notification buildNotification(MediaSession session) {
         int i;
         Class cls = this.sourceActivity;
         if (cls == null) {
             cls = VideoPlaybackService.class;
         }
-        Intent intent = new Intent(this, (Class<?>) cls);
+        Intent intent = new Intent((Context) this, (Class<?>) cls);
         intent.setFlags(603979776);
         if (Build.VERSION.SDK_INT >= 33) {
             Notification notificationBuild = new NotificationCompat.Builder(this, NOTIFICATION_CHANEL_ID).setSmallIcon(androidx.media3.session.R.drawable.media3_icon_circular_play).setStyle(new MediaStyleNotificationHelper.MediaStyle(session)).setContentIntent(PendingIntent.getActivity(this, 0, intent, 201326592)).build();
@@ -156,16 +159,16 @@ public final class VideoPlaybackService extends MediaSessionService {
             return notificationBuild;
         }
         int iHashCode = session.getPlayer().hashCode();
-        Intent intent2 = new Intent(this, (Class<?>) VideoPlaybackService.class);
+        Intent intent2 = new Intent((Context) this, (Class<?>) VideoPlaybackService.class);
         intent2.putExtra("PLAYER_ID", iHashCode);
         intent2.putExtra("ACTION", Companion.COMMAND.SEEK_BACKWARD.getStringValue());
         int i2 = iHashCode * 10;
         PendingIntent service = PendingIntent.getService(this, i2, intent2, 167772160);
-        Intent intent3 = new Intent(this, (Class<?>) VideoPlaybackService.class);
+        Intent intent3 = new Intent((Context) this, (Class<?>) VideoPlaybackService.class);
         intent3.putExtra("PLAYER_ID", iHashCode);
         intent3.putExtra("ACTION", Companion.COMMAND.TOGGLE_PLAY.getStringValue());
         PendingIntent service2 = PendingIntent.getService(this, i2 + 1, intent3, 167772160);
-        Intent intent4 = new Intent(this, (Class<?>) VideoPlaybackService.class);
+        Intent intent4 = new Intent((Context) this, (Class<?>) VideoPlaybackService.class);
         intent4.putExtra("PLAYER_ID", iHashCode);
         intent4.putExtra("ACTION", Companion.COMMAND.SEEK_FORWARD.getStringValue());
         PendingIntent service3 = PendingIntent.getService(this, i2 + 2, intent4, 167772160);
@@ -175,19 +178,21 @@ public final class VideoPlaybackService extends MediaSessionService {
         } else {
             i = androidx.media3.session.R.drawable.media3_icon_play;
         }
-        NotificationCompat.Builder contentIntent = builderAddAction.addAction(i, "Toggle Play", service2).addAction(androidx.media3.session.R.drawable.media3_icon_fast_forward, "Seek Forward", service3).setStyle(new MediaStyleNotificationHelper.MediaStyle(session).setShowActionsInCompactView(0, 1, 2)).setContentTitle(session.getPlayer().getMediaMetadata().title).setContentText(session.getPlayer().getMediaMetadata().description).setContentIntent(PendingIntent.getActivity(this, 0, intent, 201326592));
+        NotificationCompat.Builder contentIntent = builderAddAction.addAction(i, "Toggle Play", service2).addAction(androidx.media3.session.R.drawable.media3_icon_fast_forward, "Seek Forward", service3).setStyle(new MediaStyleNotificationHelper.MediaStyle(session).setShowActionsInCompactView(new int[]{0, 1, 2})).setContentTitle(session.getPlayer().getMediaMetadata().title).setContentText(session.getPlayer().getMediaMetadata().description).setContentIntent(PendingIntent.getActivity(this, 0, intent, 201326592));
         Uri uri = session.getPlayer().getMediaMetadata().artworkUri;
-        Notification notificationBuild2 = contentIntent.setLargeIcon(uri != null ? session.getBitmapLoader().loadBitmap(uri).get() : null).setOngoing(true).build();
+        Notification notificationBuild2 = contentIntent.setLargeIcon(uri != null ? (Bitmap) session.getBitmapLoader().loadBitmap(uri).get() : null).setOngoing(true).build();
         Intrinsics.checkNotNull(notificationBuild2);
         return notificationBuild2;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private final void hidePlayerNotification(ExoPlayer player) {
         Object systemService = getSystemService(TransferService.INTENT_KEY_NOTIFICATION);
         Intrinsics.checkNotNull(systemService, "null cannot be cast to non-null type android.app.NotificationManager");
         ((NotificationManager) systemService).cancel(player.hashCode());
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private final void hideAllNotifications() {
         Object systemService = getSystemService(TransferService.INTENT_KEY_NOTIFICATION);
         Intrinsics.checkNotNull(systemService, "null cannot be cast to non-null type android.app.NotificationManager");
@@ -203,6 +208,7 @@ public final class VideoPlaybackService extends MediaSessionService {
         this.mediaSessionsList.clear();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private final Notification createPlaceholderNotification() {
         Object systemService = getSystemService(TransferService.INTENT_KEY_NOTIFICATION);
         Intrinsics.checkNotNull(systemService, "null cannot be cast to non-null type android.app.NotificationManager");
@@ -212,7 +218,7 @@ public final class VideoPlaybackService extends MediaSessionService {
         return notificationBuild;
     }
 
-    @Override // androidx.media3.session.MediaSessionService, android.app.Service
+    /* JADX WARN: Multi-variable type inference failed */
     public int onStartCommand(@Nullable Intent intent, int flags, int startId) {
         Object next;
         startForeground(9999, createPlaceholderNotification());
@@ -220,11 +226,11 @@ public final class VideoPlaybackService extends MediaSessionService {
             int intExtra = intent.getIntExtra("PLAYER_ID", -1);
             String stringExtra = intent.getStringExtra("ACTION");
             if (intExtra < 0) {
-                DebugLog.m733w("VideoPlaybackService", "Received Command without playerId");
+                DebugLog.w("VideoPlaybackService", "Received Command without playerId");
                 return super.onStartCommand(intent, flags, startId);
             }
             if (stringExtra == null) {
-                DebugLog.m733w("VideoPlaybackService", "Received Command without action command");
+                DebugLog.w("VideoPlaybackService", "Received Command without action command");
                 return super.onStartCommand(intent, flags, startId);
             }
             Iterator it = this.mediaSessionsList.values().iterator();
@@ -245,10 +251,10 @@ public final class VideoPlaybackService extends MediaSessionService {
         return super.onStartCommand(intent, flags, startId);
     }
 
-    @Metadata(m1835d1 = {"\u00008\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\t\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0086\u0003\u0018\u00002\u00020\u0001:\u0001\u0013B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u0007J\u0016\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\f2\u0006\u0010\u0011\u001a\u00020\u0012R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000¨\u0006\u0014"}, m1836d2 = {"Lcom/brentvatne/exoplayer/VideoPlaybackService$Companion;", "", "<init>", "()V", "SEEK_INTERVAL_MS", "", "TAG", "", "PLACEHOLDER_NOTIFICATION_ID", "", "NOTIFICATION_CHANEL_ID", "commandFromString", "Lcom/brentvatne/exoplayer/VideoPlaybackService$Companion$COMMAND;", "value", "handleCommand", "", "command", BuildConfig.SESSION_KEY_REFERENCE, "Landroidx/media3/session/MediaSession;", "COMMAND", "react-native-video_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u00008\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\t\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0086\u0003\u0018\u00002\u00020\u0001:\u0001\u0013B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u0007J\u0016\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\f2\u0006\u0010\u0011\u001a\u00020\u0012R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0007X\u0086T¢\u0006\u0002\n\u0000¨\u0006\u0014"}, d2 = {"Lcom/brentvatne/exoplayer/VideoPlaybackService$Companion;", "", "<init>", "()V", "SEEK_INTERVAL_MS", "", "TAG", "", "PLACEHOLDER_NOTIFICATION_ID", "", "NOTIFICATION_CHANEL_ID", "commandFromString", "Lcom/brentvatne/exoplayer/VideoPlaybackService$Companion$COMMAND;", "value", "handleCommand", "", "command", BuildConfig.SESSION_KEY_REFERENCE, "Landroidx/media3/session/MediaSession;", "COMMAND", "react-native-video_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
     public static final class Companion {
 
-        @Metadata(m1837k = 3, m1838mv = {2, 0, 0}, m1840xi = 48)
+        @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
         public /* synthetic */ class WhenMappings {
             public static final /* synthetic */ int[] $EnumSwitchMapping$0;
 
@@ -285,7 +291,7 @@ public final class VideoPlaybackService extends MediaSessionService {
         private Companion() {
         }
 
-        @Metadata(m1835d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u000b\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\u0011\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007j\u0002\b\bj\u0002\b\tj\u0002\b\nj\u0002\b\u000bj\u0002\b\fj\u0002\b\r¨\u0006\u000e"}, m1836d2 = {"Lcom/brentvatne/exoplayer/VideoPlaybackService$Companion$COMMAND;", "", "stringValue", "", "<init>", "(Ljava/lang/String;ILjava/lang/String;)V", "getStringValue", "()Ljava/lang/String;", "NONE", "SEEK_FORWARD", "SEEK_BACKWARD", "TOGGLE_PLAY", "PLAY", "PAUSE", "react-native-video_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u000b\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\u0011\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007j\u0002\b\bj\u0002\b\tj\u0002\b\nj\u0002\b\u000bj\u0002\b\fj\u0002\b\r¨\u0006\u000e"}, d2 = {"Lcom/brentvatne/exoplayer/VideoPlaybackService$Companion$COMMAND;", "", "stringValue", "", "<init>", "(Ljava/lang/String;ILjava/lang/String;)V", "getStringValue", "()Ljava/lang/String;", "NONE", "SEEK_FORWARD", "SEEK_BACKWARD", "TOGGLE_PLAY", "PLAY", "PAUSE", "react-native-video_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
         public enum COMMAND {
             NONE("NONE"),
             SEEK_FORWARD("COMMAND_SEEK_FORWARD"),
@@ -337,7 +343,7 @@ public final class VideoPlaybackService extends MediaSessionService {
 
         public final void handleCommand(@NotNull COMMAND command, @NotNull MediaSession session) {
             Intrinsics.checkNotNullParameter(command, "command");
-            Intrinsics.checkNotNullParameter(session, "session");
+            Intrinsics.checkNotNullParameter(session, BuildConfig.SESSION_KEY_REFERENCE);
             int i = WhenMappings.$EnumSwitchMapping$0[command.ordinal()];
             if (i == 1) {
                 session.getPlayer().seekTo(session.getPlayer().getContentPosition() - 10000);
@@ -356,7 +362,7 @@ public final class VideoPlaybackService extends MediaSessionService {
             } else if (i == 5) {
                 session.getPlayer().pause();
             } else {
-                DebugLog.m733w("VideoPlaybackService", "Received COMMAND.NONE - was there an error?");
+                DebugLog.w("VideoPlaybackService", "Received COMMAND.NONE - was there an error?");
             }
         }
     }

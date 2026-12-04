@@ -29,7 +29,7 @@ import java.util.Queue;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class MountingManager {
     private static final int MAX_STOPPED_SURFACE_IDS_LENGTH = 15;
     public static final String TAG = "MountingManager";
@@ -57,7 +57,7 @@ public class MountingManager {
     private final RootViewManager mRootViewManager = new RootViewManager();
 
     public interface MountItemExecutor {
-        @ThreadConfined(ThreadConfined.f3385UI)
+        @ThreadConfined(ThreadConfined.UI)
         @UiThread
         void executeItems(Queue<MountItem> queue);
     }
@@ -101,7 +101,7 @@ public class MountingManager {
                 num.intValue();
                 concurrentHashMap.remove(num);
                 this.mStoppedSurfaceIds.remove(num);
-                FLog.m1280d(TAG, "Removing stale SurfaceMountingManager: [%d]", num);
+                FLog.d(TAG, "Removing stale SurfaceMountingManager: [%d]", num);
             }
             this.mStoppedSurfaceIds.add(Integer.valueOf(i));
             surfaceMountingManager.stopSurface();
@@ -254,7 +254,7 @@ public class MountingManager {
     public void enqueuePendingEvent(int i, int i2, String str, boolean z, @Nullable WritableMap writableMap, int i3) {
         SurfaceMountingManager surfaceMountingManager = getSurfaceMountingManager(i, i2);
         if (surfaceMountingManager == null) {
-            FLog.m1281d(TAG, "Cannot queue event without valid surface mounting manager for tag: %d, surfaceId: %d", Integer.valueOf(i2), Integer.valueOf(i));
+            FLog.d(TAG, "Cannot queue event without valid surface mounting manager for tag: %d, surfaceId: %d", Integer.valueOf(i2), Integer.valueOf(i));
         } else {
             surfaceMountingManager.enqueuePendingEvent(i2, str, z, writableMap, i3);
         }

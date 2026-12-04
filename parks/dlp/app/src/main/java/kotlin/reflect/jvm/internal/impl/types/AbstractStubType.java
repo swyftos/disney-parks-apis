@@ -11,7 +11,7 @@ import kotlin.reflect.jvm.internal.impl.types.error.ErrorScopeKind;
 import kotlin.reflect.jvm.internal.impl.types.error.ErrorUtils;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class AbstractStubType extends SimpleType {
 
     @NotNull
@@ -32,16 +32,16 @@ public abstract class AbstractStubType extends SimpleType {
 
     @Override // kotlin.reflect.jvm.internal.impl.types.UnwrappedType
     @NotNull
-    public SimpleType replaceAttributes(@NotNull TypeAttributes newAttributes) {
-        Intrinsics.checkNotNullParameter(newAttributes, "newAttributes");
+    public SimpleType replaceAttributes(@NotNull TypeAttributes typeAttributes) {
+        Intrinsics.checkNotNullParameter(typeAttributes, "newAttributes");
         return this;
     }
 
-    public AbstractStubType(@NotNull NewTypeVariableConstructor originalTypeVariable, boolean z) {
-        Intrinsics.checkNotNullParameter(originalTypeVariable, "originalTypeVariable");
-        this.originalTypeVariable = originalTypeVariable;
+    public AbstractStubType(@NotNull NewTypeVariableConstructor newTypeVariableConstructor, boolean z) {
+        Intrinsics.checkNotNullParameter(newTypeVariableConstructor, "originalTypeVariable");
+        this.originalTypeVariable = newTypeVariableConstructor;
         this.isMarkedNullable = z;
-        this.memberScope = ErrorUtils.createErrorScope(ErrorScopeKind.STUB_TYPE_SCOPE, originalTypeVariable.toString());
+        this.memberScope = ErrorUtils.createErrorScope(ErrorScopeKind.STUB_TYPE_SCOPE, newTypeVariableConstructor.toString());
     }
 
     @NotNull

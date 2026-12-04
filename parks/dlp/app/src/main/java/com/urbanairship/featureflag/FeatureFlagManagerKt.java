@@ -1,0 +1,66 @@
+package com.urbanairship.featureflag;
+
+import kotlin.Metadata;
+import kotlin.coroutines.Continuation;
+import kotlin.coroutines.jvm.internal.ContinuationImpl;
+import kotlin.jvm.internal.IntCompanionObject;
+import kotlin.jvm.internal.SourceDebugExtension;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u0000&\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u001a4\u0010\u0000\u001a\u0004\u0018\u00010\u0001*\u00020\u00022\u0006\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\nH\u0082@¢\u0006\u0002\u0010\u000b¨\u0006\f"}, d2 = {"evaluate", "Lcom/urbanairship/featureflag/VariableResult;", "Lcom/urbanairship/featureflag/FeatureFlagVariables;", "isEligible", "", "audienceEvaluator", "Lcom/urbanairship/audience/AudienceEvaluator;", "newEvaluationDate", "", "deviceInfoProvider", "Lcom/urbanairship/audience/DeviceInfoProvider;", "(Lcom/urbanairship/featureflag/FeatureFlagVariables;ZLcom/urbanairship/audience/AudienceEvaluator;JLcom/urbanairship/audience/DeviceInfoProvider;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "urbanairship-feature-flag_release"}, k = 2, mv = {1, 9, 0}, xi = 48)
+@SourceDebugExtension({"SMAP\nFeatureFlagManager.kt\nKotlin\n*S Kotlin\n*F\n+ 1 FeatureFlagManager.kt\ncom/urbanairship/featureflag/FeatureFlagManagerKt\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,453:1\n288#2,2:454\n*S KotlinDebug\n*F\n+ 1 FeatureFlagManager.kt\ncom/urbanairship/featureflag/FeatureFlagManagerKt\n*L\n436#1:454,2\n*E\n"})
+public final class FeatureFlagManagerKt {
+
+    /* JADX INFO: renamed from: com.urbanairship.featureflag.FeatureFlagManagerKt$evaluate$1, reason: invalid class name */
+    static final class AnonymousClass1 extends ContinuationImpl {
+        long J$0;
+        Object L$0;
+        Object L$1;
+        Object L$2;
+        Object L$3;
+        int label;
+        /* synthetic */ Object result;
+
+        AnonymousClass1(Continuation continuation) {
+            super(continuation);
+        }
+
+        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+        public final Object invokeSuspend(Object obj) {
+            this.result = obj;
+            this.label |= IntCompanionObject.MIN_VALUE;
+            return FeatureFlagManagerKt.evaluate(null, false, null, 0L, null, this);
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Code duplicated, block: B:23:0x0072 A[PHI: r0 r2 r5 r7 r9
+  0x0072: PHI (r0v4 java.util.Iterator) = (r0v3 java.util.Iterator), (r0v5 java.util.Iterator) binds: [B:22:0x0063, B:34:0x00b3] A[DONT_GENERATE, DONT_INLINE]
+  0x0072: PHI (r2v2 com.urbanairship.audience.DeviceInfoProvider) = (r2v1 com.urbanairship.audience.DeviceInfoProvider), (r2v3 com.urbanairship.audience.DeviceInfoProvider) binds: [B:22:0x0063, B:34:0x00b3] A[DONT_GENERATE, DONT_INLINE]
+  0x0072: PHI (r5v1 long) = (r5v0 long), (r5v2 long) binds: [B:22:0x0063, B:34:0x00b3] A[DONT_GENERATE, DONT_INLINE]
+  0x0072: PHI (r7v1 com.urbanairship.featureflag.FeatureFlagManagerKt$evaluate$1) = 
+  (r7v0 com.urbanairship.featureflag.FeatureFlagManagerKt$evaluate$1)
+  (r7v2 com.urbanairship.featureflag.FeatureFlagManagerKt$evaluate$1)
+ binds: [B:22:0x0063, B:34:0x00b3] A[DONT_GENERATE, DONT_INLINE]
+  0x0072: PHI (r9v11 com.urbanairship.audience.AudienceEvaluator) = (r9v5 com.urbanairship.audience.AudienceEvaluator), (r9v12 com.urbanairship.audience.AudienceEvaluator) binds: [B:22:0x0063, B:34:0x00b3] A[DONT_GENERATE, DONT_INLINE]] */
+    /* JADX WARN: Code duplicated, block: B:25:0x0078  */
+    /* JADX WARN: Code duplicated, block: B:27:0x0087  */
+    /* JADX WARN: Code duplicated, block: B:28:0x008c  */
+    /* JADX WARN: Code duplicated, block: B:31:0x00ab A[RETURN] */
+    /* JADX WARN: Code duplicated, block: B:32:0x00ac  */
+    /* JADX WARN: Code duplicated, block: B:7:0x0013  */
+    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:32:0x00ac -> B:33:0x00ad). Please report as a decompilation issue!!! */
+    /*  JADX ERROR: JadxOverflowException in pass: RegionMakerVisitor
+        jadx.core.utils.exceptions.JadxOverflowException: Regions stack size limit reached
+        	at jadx.core.utils.ErrorsCounter.addError(ErrorsCounter.java:59)
+        	at jadx.core.utils.ErrorsCounter.error(ErrorsCounter.java:31)
+        	at jadx.core.dex.attributes.nodes.NotificationAttrNode.addError(NotificationAttrNode.java:19)
+        */
+    public static final java.lang.Object evaluate(com.urbanairship.featureflag.FeatureFlagVariables r9, boolean r10, com.urbanairship.audience.AudienceEvaluator r11, long r12, com.urbanairship.audience.DeviceInfoProvider r14, kotlin.coroutines.Continuation r15) {
+        /*
+            Method dump skipped, instruction units count: 211
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: com.urbanairship.featureflag.FeatureFlagManagerKt.evaluate(com.urbanairship.featureflag.FeatureFlagVariables, boolean, com.urbanairship.audience.AudienceEvaluator, long, com.urbanairship.audience.DeviceInfoProvider, kotlin.coroutines.Continuation):java.lang.Object");
+    }
+}

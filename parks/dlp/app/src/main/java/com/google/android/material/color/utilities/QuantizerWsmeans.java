@@ -1,13 +1,12 @@
 package com.google.android.material.color.utilities;
 
 import androidx.annotation.RestrictTo;
-import androidx.camera.video.AudioStats;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Random;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public final class QuantizerWsmeans {
 
@@ -196,7 +195,7 @@ public final class QuantizerWsmeans {
             while (i35 < iMin) {
                 int i36 = iArr11[i35];
                 if (i36 == 0) {
-                    dArr2[i35] = new double[]{AudioStats.AUDIO_AMPLITUDE_NONE, AudioStats.AUDIO_AMPLITUDE_NONE, AudioStats.AUDIO_AMPLITUDE_NONE};
+                    dArr2[i35] = new double[]{0.0d, 0.0d, 0.0d};
                     i4 = 1;
                 } else {
                     double d5 = i36;

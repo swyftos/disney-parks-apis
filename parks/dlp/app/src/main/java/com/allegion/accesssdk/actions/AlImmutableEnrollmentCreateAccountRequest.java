@@ -6,7 +6,7 @@ import com.allegion.accesssdk.utilities.Constants;
 import java.util.UUID;
 import javax.annotation.Nonnull;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class AlImmutableEnrollmentCreateAccountRequest implements IAlImmutableRequestCacheable<CreateAccountMAHResponse> {
     private final boolean cacheOnly;
     protected final UUID deviceId;
@@ -35,7 +35,8 @@ class AlImmutableEnrollmentCreateAccountRequest implements IAlImmutableRequestCa
     }
 
     @Override // com.allegion.accesssdk.interfaces.IAlRequestCacheable
-    public boolean getIgnoreCache() {
+    /* JADX INFO: renamed from: getIgnoreCache */
+    public boolean getShouldIgnoreCache() {
         return this.ignoreCache;
     }
 

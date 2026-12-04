@@ -6,7 +6,6 @@ import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Parcel;
 import android.os.RemoteException;
-import ch.qos.logback.core.net.SyslogConstants;
 import com.google.android.gms.dynamic.IObjectWrapper;
 import com.google.android.gms.maps.model.CameraPosition;
 import com.google.android.gms.maps.model.CircleOptions;
@@ -18,9 +17,8 @@ import com.google.android.gms.maps.model.MarkerOptions;
 import com.google.android.gms.maps.model.PolygonOptions;
 import com.google.android.gms.maps.model.PolylineOptions;
 import com.google.android.gms.maps.model.TileOverlayOptions;
-import org.bouncycastle.bcpg.PublicKeyAlgorithmTags;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class zzg extends com.google.android.gms.internal.maps.zza implements IGoogleMapDelegate {
     zzg(IBinder iBinder) {
         super(iBinder, "com.google.android.gms.maps.internal.IGoogleMapDelegate");
@@ -60,7 +58,7 @@ public final class zzg extends com.google.android.gms.internal.maps.zza implemen
     public final void addOnMapCapabilitiesChangedListener(zzal zzalVar) throws RemoteException {
         Parcel parcelZza = zza();
         com.google.android.gms.internal.maps.zzc.zzg(parcelZza, zzalVar);
-        zzc(PublicKeyAlgorithmTags.EXPERIMENTAL_11, parcelZza);
+        zzc(110, parcelZza);
     }
 
     @Override // com.google.android.gms.maps.internal.IGoogleMapDelegate
@@ -134,7 +132,7 @@ public final class zzg extends com.google.android.gms.internal.maps.zza implemen
     public final com.google.android.gms.internal.maps.zzu getFeatureLayer(FeatureLayerOptions featureLayerOptions) throws RemoteException {
         Parcel parcelZza = zza();
         com.google.android.gms.internal.maps.zzc.zze(parcelZza, featureLayerOptions);
-        Parcel parcelZzJ = zzJ(SyslogConstants.LOG_ALERT, parcelZza);
+        Parcel parcelZzJ = zzJ(112, parcelZza);
         com.google.android.gms.internal.maps.zzu zzuVarZzb = com.google.android.gms.internal.maps.zzt.zzb(parcelZzJ.readStrongBinder());
         parcelZzJ.recycle();
         return zzuVarZzb;
@@ -567,7 +565,7 @@ public final class zzg extends com.google.android.gms.internal.maps.zza implemen
     public final void setOnMyLocationClickListener(zzbd zzbdVar) throws RemoteException {
         Parcel parcelZza = zza();
         com.google.android.gms.internal.maps.zzc.zzg(parcelZza, zzbdVar);
-        zzc(PublicKeyAlgorithmTags.EXPERIMENTAL_8, parcelZza);
+        zzc(107, parcelZza);
     }
 
     @Override // com.google.android.gms.maps.internal.IGoogleMapDelegate

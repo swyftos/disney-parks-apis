@@ -4,19 +4,18 @@ import android.util.Size;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.camera.core.impl.utils.CompareSizesByArea;
-import androidx.media3.extractor.p007ts.PsExtractor;
-import com.contentsquare.android.api.Currencies;
+import androidx.media3.extractor.ts.PsExtractor;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class SizeUtil {
     public static final Size RESOLUTION_ZERO = new Size(0, 0);
-    public static final Size RESOLUTION_QVGA = new Size(Currencies.GTQ, PsExtractor.VIDEO_STREAM_MASK);
-    public static final Size RESOLUTION_VGA = new Size(640, Currencies.MUR);
-    public static final Size RESOLUTION_480P = new Size(720, Currencies.MUR);
+    public static final Size RESOLUTION_QVGA = new Size(320, PsExtractor.VIDEO_STREAM_MASK);
+    public static final Size RESOLUTION_VGA = new Size(640, 480);
+    public static final Size RESOLUTION_480P = new Size(720, 480);
     public static final Size RESOLUTION_720P = new Size(1280, 720);
     public static final Size RESOLUTION_1080P = new Size(1920, 1080);
     public static final Size RESOLUTION_1440P = new Size(1920, 1440);

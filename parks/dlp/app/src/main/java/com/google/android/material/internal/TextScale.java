@@ -12,15 +12,13 @@ import androidx.transition.Transition;
 import androidx.transition.TransitionValues;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class TextScale extends Transition {
-    @Override // androidx.transition.Transition
     public void captureStartValues(@NonNull TransitionValues transitionValues) {
         captureValues(transitionValues);
     }
 
-    @Override // androidx.transition.Transition
     public void captureEndValues(@NonNull TransitionValues transitionValues) {
         captureValues(transitionValues);
     }
@@ -32,7 +30,6 @@ public class TextScale extends Transition {
         }
     }
 
-    @Override // androidx.transition.Transition
     public Animator createAnimator(@NonNull ViewGroup viewGroup, @Nullable TransitionValues transitionValues, @Nullable TransitionValues transitionValues2) {
         if (transitionValues == null || transitionValues2 == null || !(transitionValues.view instanceof TextView)) {
             return null;
@@ -42,8 +39,8 @@ public class TextScale extends Transition {
             return null;
         }
         final TextView textView = (TextView) view;
-        Map<String, Object> map = transitionValues.values;
-        Map<String, Object> map2 = transitionValues2.values;
+        Map map = transitionValues.values;
+        Map map2 = transitionValues2.values;
         float fFloatValue = map.get("android:textscale:scale") != null ? ((Float) map.get("android:textscale:scale")).floatValue() : 1.0f;
         float fFloatValue2 = map2.get("android:textscale:scale") != null ? ((Float) map2.get("android:textscale:scale")).floatValue() : 1.0f;
         if (fFloatValue == fFloatValue2) {

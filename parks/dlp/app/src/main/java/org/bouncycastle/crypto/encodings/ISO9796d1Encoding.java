@@ -1,14 +1,14 @@
 package org.bouncycastle.crypto.encodings;
 
-import com.google.common.base.Ascii;
 import java.math.BigInteger;
+import org.bouncycastle.bcpg.sig.RevocationKeyTags;
 import org.bouncycastle.crypto.AsymmetricBlockCipher;
 import org.bouncycastle.crypto.CipherParameters;
 import org.bouncycastle.crypto.InvalidCipherTextException;
 import org.bouncycastle.crypto.params.ParametersWithRandom;
 import org.bouncycastle.crypto.params.RSAKeyParameters;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ISO9796d1Encoding implements AsymmetricBlockCipher {
     private int bitSize;
     private AsymmetricBlockCipher engine;
@@ -17,8 +17,8 @@ public class ISO9796d1Encoding implements AsymmetricBlockCipher {
     private int padBits = 0;
     private static final BigInteger SIXTEEN = BigInteger.valueOf(16);
     private static final BigInteger SIX = BigInteger.valueOf(6);
-    private static byte[] shadows = {Ascii.f3532SO, 3, 5, 8, 9, 4, 2, Ascii.f3531SI, 0, Ascii.f3522CR, Ascii.f3535VT, 6, 7, 10, Ascii.f3524FF, 1};
-    private static byte[] inverse = {8, Ascii.f3531SI, 6, 1, 5, 2, Ascii.f3535VT, Ascii.f3524FF, 3, 4, Ascii.f3522CR, 10, Ascii.f3532SO, 9, 0, 7};
+    private static byte[] shadows = {14, 3, 5, 8, 9, 4, 2, 15, 0, 13, 11, 6, 7, 10, 12, 1};
+    private static byte[] inverse = {8, 15, 6, 1, 5, 2, 11, 12, 3, 4, 13, 10, 14, 9, 0, 7};
 
     public ISO9796d1Encoding(AsymmetricBlockCipher asymmetricBlockCipher) {
         this.engine = asymmetricBlockCipher;
@@ -49,13 +49,13 @@ public class ISO9796d1Encoding implements AsymmetricBlockCipher {
             bigInteger = this.modulus.subtract(bigInteger);
         }
         byte[] bArrConvertOutputDecryptOnly = convertOutputDecryptOnly(bigInteger);
-        if ((bArrConvertOutputDecryptOnly[bArrConvertOutputDecryptOnly.length - 1] & Ascii.f3531SI) != 6) {
+        if ((bArrConvertOutputDecryptOnly[bArrConvertOutputDecryptOnly.length - 1] & 15) != 6) {
             throw new InvalidCipherTextException("invalid forcing byte in block");
         }
         bArrConvertOutputDecryptOnly[bArrConvertOutputDecryptOnly.length - 1] = (byte) (((bArrConvertOutputDecryptOnly[bArrConvertOutputDecryptOnly.length - 1] & 255) >>> 4) | (inverse[(bArrConvertOutputDecryptOnly[bArrConvertOutputDecryptOnly.length - 2] & 255) >> 4] << 4));
         byte[] bArr2 = shadows;
         byte b = bArrConvertOutputDecryptOnly[1];
-        byte b2 = (byte) (bArr2[b & Ascii.f3531SI] | (bArr2[(b & 255) >>> 4] << 4));
+        byte b2 = (byte) (bArr2[b & 15] | (bArr2[(b & 255) >>> 4] << 4));
         bArrConvertOutputDecryptOnly[0] = b2;
         int i4 = 1;
         int i5 = 0;
@@ -63,7 +63,7 @@ public class ISO9796d1Encoding implements AsymmetricBlockCipher {
         for (int length = bArrConvertOutputDecryptOnly.length - 1; length >= bArrConvertOutputDecryptOnly.length - (i3 * 2); length -= 2) {
             byte[] bArr3 = shadows;
             byte b3 = bArrConvertOutputDecryptOnly[length];
-            int i6 = bArr3[b3 & Ascii.f3531SI] | (bArr3[(b3 & 255) >>> 4] << 4);
+            int i6 = bArr3[b3 & 15] | (bArr3[(b3 & 255) >>> 4] << 4);
             int i7 = length - 1;
             byte b4 = bArrConvertOutputDecryptOnly[i7];
             if (((b4 ^ i6) & 255) != 0) {
@@ -105,7 +105,7 @@ public class ISO9796d1Encoding implements AsymmetricBlockCipher {
         for (int i10 = i4 - (i7 * 2); i10 != i4; i10 += 2) {
             byte b = bArr2[(i4 - i7) + (i10 / 2)];
             byte[] bArr3 = shadows;
-            bArr2[i10] = (byte) (bArr3[b & Ascii.f3531SI] | (bArr3[(b & 255) >>> 4] << 4));
+            bArr2[i10] = (byte) (bArr3[b & 15] | (bArr3[(b & 255) >>> 4] << 4));
             bArr2[i10 + 1] = b;
         }
         int i11 = i4 - (i2 * 2);
@@ -120,7 +120,7 @@ public class ISO9796d1Encoding implements AsymmetricBlockCipher {
             i5 = 0;
         } else {
             bArr2[0] = 0;
-            bArr2[1] = (byte) (bArr2[1] | 128);
+            bArr2[1] = (byte) (bArr2[1] | RevocationKeyTags.CLASS_DEFAULT);
         }
         return this.engine.processBlock(bArr2, i5, i4 - i5);
     }

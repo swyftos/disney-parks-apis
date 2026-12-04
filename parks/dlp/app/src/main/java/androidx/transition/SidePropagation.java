@@ -5,9 +5,8 @@ import android.view.View;
 import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class SidePropagation extends VisibilityPropagation {
     private float mPropagationSpeed = 3.0f;
     private int mSide = 80;
@@ -17,7 +16,7 @@ public class SidePropagation extends VisibilityPropagation {
     }
 
     public void setPropagationSpeed(float f) {
-        if (f == BitmapDescriptorFactory.HUE_RED) {
+        if (f == 0.0f) {
             throw new IllegalArgumentException("propagationSpeed may not be 0");
         }
         this.mPropagationSpeed = f;

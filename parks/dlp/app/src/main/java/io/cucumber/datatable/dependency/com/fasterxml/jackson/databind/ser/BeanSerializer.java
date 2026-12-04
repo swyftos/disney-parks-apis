@@ -12,7 +12,7 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.util.Name
 import java.io.IOException;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class BeanSerializer extends BeanSerializerBase {
     private static final long serialVersionUID = 29;
 

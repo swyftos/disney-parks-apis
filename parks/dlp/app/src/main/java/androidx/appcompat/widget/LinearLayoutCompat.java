@@ -18,17 +18,15 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.annotation.RestrictTo;
 import androidx.core.view.GravityCompat;
+import androidx.core.view.InputDeviceCompat;
 import androidx.core.view.ViewCompat;
-import ch.qos.logback.core.net.SyslogConstants;
-import com.facebook.react.uimanager.ViewProps;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.function.IntFunction;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class LinearLayoutCompat extends ViewGroup {
     private static final String ACCESSIBILITY_CLASS_NAME = "androidx.appcompat.widget.LinearLayoutCompat";
     public static final int HORIZONTAL = 0;
@@ -138,7 +136,7 @@ public class LinearLayoutCompat extends ViewGroup {
                         hashSet.add("middle");
                     }
                     if (i == 4) {
-                        hashSet.add(ViewProps.END);
+                        hashSet.add("end");
                     }
                     return hashSet;
                 }
@@ -363,7 +361,7 @@ public class LinearLayoutCompat extends ViewGroup {
             throw new RuntimeException("mBaselineAlignedChildIndex of LinearLayout points to a View that doesn't know how to get its baseline.");
         }
         int bottom = this.mBaselineChildTop;
-        if (this.mOrientation == 1 && (i = this.mGravity & SyslogConstants.LOG_ALERT) != 48) {
+        if (this.mOrientation == 1 && (i = this.mGravity & 112) != 48) {
             if (i == 16) {
                 bottom += ((((getBottom() - getTop()) - getPaddingTop()) - getPaddingBottom()) - this.mTotalLength) / 2;
             } else if (i == 80) {
@@ -397,7 +395,7 @@ public class LinearLayoutCompat extends ViewGroup {
     }
 
     public void setWeightSum(float f) {
-        this.mWeightSum = Math.max(BitmapDescriptorFactory.HUE_RED, f);
+        this.mWeightSum = Math.max(0.0f, f);
     }
 
     @Override // android.view.View
@@ -490,7 +488,7 @@ public class LinearLayoutCompat extends ViewGroup {
                         LayoutParams layoutParams = (LayoutParams) virtualChildAt.getLayoutParams();
                         float f2 = ((LinearLayout.LayoutParams) layoutParams).weight;
                         float f3 = f + f2;
-                        if (mode2 == 1073741824 && ((LinearLayout.LayoutParams) layoutParams).height == 0 && f2 > BitmapDescriptorFactory.HUE_RED) {
+                        if (mode2 == 1073741824 && ((LinearLayout.LayoutParams) layoutParams).height == 0 && f2 > 0.0f) {
                             int i23 = this.mTotalLength;
                             this.mTotalLength = Math.max(i23, ((LinearLayout.LayoutParams) layoutParams).topMargin + i23 + ((LinearLayout.LayoutParams) layoutParams).bottomMargin);
                             iMax3 = i18;
@@ -505,7 +503,7 @@ public class LinearLayoutCompat extends ViewGroup {
                             i14 = childrenSkipCount;
                         } else {
                             int i24 = i17;
-                            if (((LinearLayout.LayoutParams) layoutParams).height != 0 || f2 <= BitmapDescriptorFactory.HUE_RED) {
+                            if (((LinearLayout.LayoutParams) layoutParams).height != 0 || f2 <= 0.0f) {
                                 i8 = Integer.MIN_VALUE;
                             } else {
                                 ((LinearLayout.LayoutParams) layoutParams).height = -2;
@@ -520,7 +518,7 @@ public class LinearLayoutCompat extends ViewGroup {
                             i13 = virtualChildCount;
                             iMax2 = i19;
                             i14 = childrenSkipCount;
-                            measureChildBeforeLayout(virtualChildAt, childrenSkipCount, i, 0, i2, f3 == BitmapDescriptorFactory.HUE_RED ? this.mTotalLength : 0);
+                            measureChildBeforeLayout(virtualChildAt, childrenSkipCount, i, 0, i2, f3 == 0.0f ? this.mTotalLength : 0);
                             if (i25 != Integer.MIN_VALUE) {
                                 ((LinearLayout.LayoutParams) layoutParams).height = i25;
                             }
@@ -533,7 +531,7 @@ public class LinearLayoutCompat extends ViewGroup {
                         if (i15 >= 0 && i15 == i14 + 1) {
                             this.mBaselineChildTop = this.mTotalLength;
                         }
-                        if (i14 < i15 && ((LinearLayout.LayoutParams) layoutParams).weight > BitmapDescriptorFactory.HUE_RED) {
+                        if (i14 < i15 && ((LinearLayout.LayoutParams) layoutParams).weight > 0.0f) {
                             throw new RuntimeException("A child of LinearLayout with index less than mBaselineAlignedChildIndex has weight > 0, which won't work.  Either remove the weight, or don't set mBaselineAlignedChildIndex.");
                         }
                         if (mode == 1073741824 || ((LinearLayout.LayoutParams) layoutParams).width != -1) {
@@ -547,7 +545,7 @@ public class LinearLayoutCompat extends ViewGroup {
                         int iMax5 = Math.max(i10, measuredWidth);
                         int iCombineMeasuredStates2 = View.combineMeasuredStates(i9, view.getMeasuredState());
                         z6 = z6 && ((LinearLayout.LayoutParams) layoutParams).width == -1;
-                        if (((LinearLayout.LayoutParams) layoutParams).weight > BitmapDescriptorFactory.HUE_RED) {
+                        if (((LinearLayout.LayoutParams) layoutParams).weight > 0.0f) {
                             if (!z2) {
                                 i28 = measuredWidth;
                             }
@@ -608,9 +606,9 @@ public class LinearLayoutCompat extends ViewGroup {
                 this.mTotalLength = paddingTop;
                 int iResolveSizeAndState = View.resolveSizeAndState(Math.max(paddingTop, getSuggestedMinimumHeight()), i2, 0);
                 int i35 = (16777215 & iResolveSizeAndState) - this.mTotalLength;
-                if (z4 || (i35 != 0 && f > BitmapDescriptorFactory.HUE_RED)) {
+                if (z4 || (i35 != 0 && f > 0.0f)) {
                     float f4 = this.mWeightSum;
-                    if (f4 > BitmapDescriptorFactory.HUE_RED) {
+                    if (f4 > 0.0f) {
                         f = f4;
                     }
                     this.mTotalLength = 0;
@@ -625,7 +623,7 @@ public class LinearLayoutCompat extends ViewGroup {
                         } else {
                             LayoutParams layoutParams3 = (LayoutParams) virtualChildAt3.getLayoutParams();
                             float f5 = ((LinearLayout.LayoutParams) layoutParams3).weight;
-                            if (f5 > BitmapDescriptorFactory.HUE_RED) {
+                            if (f5 > 0.0f) {
                                 int i39 = (int) ((i36 * f5) / f);
                                 float f6 = f - f5;
                                 i4 = i36 - i39;
@@ -638,7 +636,7 @@ public class LinearLayoutCompat extends ViewGroup {
                                         }
                                         virtualChildAt3.measure(childMeasureSpec, View.MeasureSpec.makeMeasureSpec(i39, 1073741824));
                                     }
-                                    iCombineMeasuredStates = View.combineMeasuredStates(iCombineMeasuredStates, virtualChildAt3.getMeasuredState() & (-256));
+                                    iCombineMeasuredStates = View.combineMeasuredStates(iCombineMeasuredStates, virtualChildAt3.getMeasuredState() & InputDeviceCompat.SOURCE_ANY);
                                     f = f6;
                                 } else {
                                     i7 = 1073741824;
@@ -648,7 +646,7 @@ public class LinearLayoutCompat extends ViewGroup {
                                     measuredHeight2 = 0;
                                 }
                                 virtualChildAt3.measure(childMeasureSpec, View.MeasureSpec.makeMeasureSpec(measuredHeight2, i7));
-                                iCombineMeasuredStates = View.combineMeasuredStates(iCombineMeasuredStates, virtualChildAt3.getMeasuredState() & (-256));
+                                iCombineMeasuredStates = View.combineMeasuredStates(iCombineMeasuredStates, virtualChildAt3.getMeasuredState() & InputDeviceCompat.SOURCE_ANY);
                                 f = f6;
                             } else {
                                 i4 = i36;
@@ -702,7 +700,7 @@ public class LinearLayoutCompat extends ViewGroup {
                     if (z3 && i32 != 1073741824) {
                         for (int i43 = 0; i43 < i3; i43++) {
                             View virtualChildAt4 = getVirtualChildAt(i43);
-                            if (virtualChildAt4 != null && virtualChildAt4.getVisibility() != 8 && ((LinearLayout.LayoutParams) ((LayoutParams) virtualChildAt4.getLayoutParams())).weight > BitmapDescriptorFactory.HUE_RED) {
+                            if (virtualChildAt4 != null && virtualChildAt4.getVisibility() != 8 && ((LinearLayout.LayoutParams) ((LayoutParams) virtualChildAt4.getLayoutParams())).weight > 0.0f) {
                                 virtualChildAt4.measure(View.MeasureSpec.makeMeasureSpec(virtualChildAt4.getMeasuredWidth(), 1073741824), View.MeasureSpec.makeMeasureSpec(i30, 1073741824));
                             }
                         }
@@ -819,8 +817,8 @@ public class LinearLayoutCompat extends ViewGroup {
                     LayoutParams layoutParams = (LayoutParams) virtualChildAt.getLayoutParams();
                     float f2 = ((LinearLayout.LayoutParams) layoutParams).weight;
                     float f3 = f + f2;
-                    if (mode != i13 || ((LinearLayout.LayoutParams) layoutParams).width != 0 || f2 <= BitmapDescriptorFactory.HUE_RED) {
-                        if (((LinearLayout.LayoutParams) layoutParams).width != 0 || f2 <= BitmapDescriptorFactory.HUE_RED) {
+                    if (mode != i13 || ((LinearLayout.LayoutParams) layoutParams).width != 0 || f2 <= 0.0f) {
+                        if (((LinearLayout.LayoutParams) layoutParams).width != 0 || f2 <= 0.0f) {
                             b = -2;
                             i8 = Integer.MIN_VALUE;
                         } else {
@@ -832,7 +830,7 @@ public class LinearLayoutCompat extends ViewGroup {
                         int i14 = i8;
                         z = z5;
                         z2 = z4;
-                        measureChildBeforeLayout(virtualChildAt, i9, i, f3 == BitmapDescriptorFactory.HUE_RED ? this.mTotalLength : 0, i2, 0);
+                        measureChildBeforeLayout(virtualChildAt, i9, i, f3 == 0.0f ? this.mTotalLength : 0, i2, 0);
                         if (i14 != Integer.MIN_VALUE) {
                             ((LinearLayout.LayoutParams) layoutParams).width = i14;
                         }
@@ -884,7 +882,7 @@ public class LinearLayoutCompat extends ViewGroup {
                             if (i12 < 0) {
                                 i12 = this.mGravity;
                             }
-                            int i17 = (((i12 & SyslogConstants.LOG_ALERT) >> 4) & (-2)) >> 1;
+                            int i17 = (((i12 & 112) >> 4) & (-2)) >> 1;
                             iArr2[i17] = Math.max(iArr2[i17], baseline2);
                             iArr[i17] = Math.max(iArr[i17], measuredHeight - baseline2);
                         }
@@ -894,7 +892,7 @@ public class LinearLayoutCompat extends ViewGroup {
                         } else {
                             z9 = true;
                         }
-                        if (((LinearLayout.LayoutParams) layoutParams).weight > BitmapDescriptorFactory.HUE_RED) {
+                        if (((LinearLayout.LayoutParams) layoutParams).weight > 0.0f) {
                             if (!z3) {
                                 i11 = measuredHeight;
                             }
@@ -925,7 +923,7 @@ public class LinearLayoutCompat extends ViewGroup {
                         if (i12 < 0) {
                             i12 = this.mGravity;
                         }
-                        int i110 = (((i12 & SyslogConstants.LOG_ALERT) >> 4) & (-2)) >> 1;
+                        int i110 = (((i12 & 112) >> 4) & (-2)) >> 1;
                         iArr2[i110] = Math.max(iArr2[i110], baseline2);
                         iArr[i110] = Math.max(iArr[i110], measuredHeight - baseline2);
                     }
@@ -935,7 +933,7 @@ public class LinearLayoutCompat extends ViewGroup {
                     } else {
                         z9 = false;
                     }
-                    if (((LinearLayout.LayoutParams) layoutParams).weight > BitmapDescriptorFactory.HUE_RED) {
+                    if (((LinearLayout.LayoutParams) layoutParams).weight > 0.0f) {
                         if (!z3) {
                             i11 = measuredHeight;
                         }
@@ -1011,9 +1009,9 @@ public class LinearLayoutCompat extends ViewGroup {
         this.mTotalLength = paddingLeft;
         int iResolveSizeAndState = View.resolveSizeAndState(Math.max(paddingLeft, getSuggestedMinimumWidth()), i, 0);
         int i29 = (16777215 & iResolveSizeAndState) - this.mTotalLength;
-        if (z7 || (i29 != 0 && f > BitmapDescriptorFactory.HUE_RED)) {
+        if (z7 || (i29 != 0 && f > 0.0f)) {
             float f4 = this.mWeightSum;
-            if (f4 > BitmapDescriptorFactory.HUE_RED) {
+            if (f4 > 0.0f) {
                 f = f4;
             }
             iArr2[3] = -1;
@@ -1037,7 +1035,7 @@ public class LinearLayoutCompat extends ViewGroup {
                 } else {
                     LayoutParams layoutParams3 = (LayoutParams) virtualChildAt3.getLayoutParams();
                     float f5 = ((LinearLayout.LayoutParams) layoutParams3).weight;
-                    if (f5 > BitmapDescriptorFactory.HUE_RED) {
+                    if (f5 > 0.0f) {
                         int i32 = (int) ((i29 * f5) / f);
                         float f6 = f - f5;
                         int i33 = i29 - i32;
@@ -1050,7 +1048,7 @@ public class LinearLayoutCompat extends ViewGroup {
                                 }
                                 virtualChildAt3.measure(View.MeasureSpec.makeMeasureSpec(i32, 1073741824), childMeasureSpec);
                             }
-                            iCombineMeasuredStates = View.combineMeasuredStates(iCombineMeasuredStates, virtualChildAt3.getMeasuredState() & (-16777216));
+                            iCombineMeasuredStates = View.combineMeasuredStates(iCombineMeasuredStates, virtualChildAt3.getMeasuredState() & ViewCompat.MEASURED_STATE_MASK);
                             f = f6;
                             i4 = i33;
                         } else {
@@ -1061,7 +1059,7 @@ public class LinearLayoutCompat extends ViewGroup {
                             measuredWidth2 = 0;
                         }
                         virtualChildAt3.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth2, i7), childMeasureSpec);
-                        iCombineMeasuredStates = View.combineMeasuredStates(iCombineMeasuredStates, virtualChildAt3.getMeasuredState() & (-16777216));
+                        iCombineMeasuredStates = View.combineMeasuredStates(iCombineMeasuredStates, virtualChildAt3.getMeasuredState() & ViewCompat.MEASURED_STATE_MASK);
                         f = f6;
                         i4 = i33;
                     } else {
@@ -1089,7 +1087,7 @@ public class LinearLayoutCompat extends ViewGroup {
                             if (i6 < 0) {
                                 i6 = this.mGravity;
                             }
-                            int i36 = (((i6 & SyslogConstants.LOG_ALERT) >> 4) & (-2)) >> 1;
+                            int i36 = (((i6 & 112) >> 4) & (-2)) >> 1;
                             iArr2[i36] = Math.max(iArr2[i36], baseline);
                             iArr[i36] = Math.max(iArr[i36], measuredHeight2 - baseline);
                         }
@@ -1104,7 +1102,7 @@ public class LinearLayoutCompat extends ViewGroup {
                         if (i6 < 0) {
                             i6 = this.mGravity;
                         }
-                        int i37 = (((i6 & SyslogConstants.LOG_ALERT) >> 4) & (-2)) >> 1;
+                        int i37 = (((i6 & 112) >> 4) & (-2)) >> 1;
                         iArr2[i37] = Math.max(iArr2[i37], baseline);
                         iArr[i37] = Math.max(iArr[i37], measuredHeight2 - baseline);
                     }
@@ -1126,7 +1124,7 @@ public class LinearLayoutCompat extends ViewGroup {
             if (z10 && mode != 1073741824) {
                 for (int i39 = 0; i39 < virtualChildCount; i39++) {
                     View virtualChildAt4 = getVirtualChildAt(i39);
-                    if (virtualChildAt4 != null && virtualChildAt4.getVisibility() != 8 && ((LinearLayout.LayoutParams) ((LayoutParams) virtualChildAt4.getLayoutParams())).weight > BitmapDescriptorFactory.HUE_RED) {
+                    if (virtualChildAt4 != null && virtualChildAt4.getVisibility() != 8 && ((LinearLayout.LayoutParams) ((LayoutParams) virtualChildAt4.getLayoutParams())).weight > 0.0f) {
                         virtualChildAt4.measure(View.MeasureSpec.makeMeasureSpec(iMax2, 1073741824), View.MeasureSpec.makeMeasureSpec(virtualChildAt4.getMeasuredHeight(), 1073741824));
                     }
                 }
@@ -1185,7 +1183,7 @@ public class LinearLayoutCompat extends ViewGroup {
         int paddingRight2 = (i9 - paddingLeft) - getPaddingRight();
         int virtualChildCount = getVirtualChildCount();
         int i10 = this.mGravity;
-        int i11 = i10 & SyslogConstants.LOG_ALERT;
+        int i11 = i10 & 112;
         int i12 = i10 & GravityCompat.RELATIVE_HORIZONTAL_GRAVITY_MASK;
         if (i11 == 16) {
             paddingTop = getPaddingTop() + (((i4 - i2) - this.mTotalLength) / 2);
@@ -1275,7 +1273,7 @@ public class LinearLayoutCompat extends ViewGroup {
         int paddingBottom2 = (i9 - paddingTop) - getPaddingBottom();
         int virtualChildCount = getVirtualChildCount();
         int i10 = this.mGravity;
-        int i11 = i10 & SyslogConstants.LOG_ALERT;
+        int i11 = i10 & 112;
         boolean z2 = this.mBaselineAligned;
         int[] iArr = this.mMaxAscent;
         int[] iArr2 = this.mMaxDescent;
@@ -1315,7 +1313,7 @@ public class LinearLayoutCompat extends ViewGroup {
                         if (i7 < 0) {
                             i7 = i11;
                         }
-                        i8 = i7 & SyslogConstants.LOG_ALERT;
+                        i8 = i7 & 112;
                         i11 = i11;
                         if (i8 != 16) {
                             if (i8 != 48) {
@@ -1353,7 +1351,7 @@ public class LinearLayoutCompat extends ViewGroup {
                     if (i7 < 0) {
                         i7 = i11;
                     }
-                    i8 = i7 & SyslogConstants.LOG_ALERT;
+                    i8 = i7 & 112;
                     i11 = i11;
                     if (i8 != 16) {
                         if (i8 != 48) {
@@ -1421,7 +1419,7 @@ public class LinearLayoutCompat extends ViewGroup {
             if ((8388615 & i) == 0) {
                 i |= GravityCompat.START;
             }
-            if ((i & SyslogConstants.LOG_ALERT) == 0) {
+            if ((i & 112) == 0) {
                 i |= 48;
             }
             this.mGravity = i;
@@ -1444,9 +1442,9 @@ public class LinearLayoutCompat extends ViewGroup {
     }
 
     public void setVerticalGravity(int i) {
-        int i2 = i & SyslogConstants.LOG_ALERT;
+        int i2 = i & 112;
         int i3 = this.mGravity;
-        if ((i3 & SyslogConstants.LOG_ALERT) != i2) {
+        if ((i3 & 112) != i2) {
             this.mGravity = i2 | (i3 & (-113));
             requestLayout();
         }

@@ -18,7 +18,7 @@ import org.hamcrest.Matcher;
 import org.hamcrest.Matchers;
 import org.hamcrest.TypeSafeMatcher;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class RootMatchers {
     public static final Matcher<Root> DEFAULT = Matchers.allOf(hasWindowLayoutParams(), Matchers.allOf(Matchers.anyOf(Matchers.allOf(isDialog(), withDecorView(hasWindowFocus())), isSubwindowOfCurrentActivity()), isFocusable()));
 
@@ -27,12 +27,10 @@ public final class RootMatchers {
         public HasWindowFocus() {
         }
 
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("has window focus");
         }
 
-        @Override // org.hamcrest.TypeSafeMatcher
         public boolean matchesSafely(View view) {
             return view.hasWindowFocus();
         }
@@ -43,12 +41,10 @@ public final class RootMatchers {
         public HasWindowLayoutParams() {
         }
 
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("has window layout params");
         }
 
-        @Override // org.hamcrest.TypeSafeMatcher
         public boolean matchesSafely(Root root) {
             return root.getWindowLayoutParams().isPresent();
         }
@@ -59,12 +55,10 @@ public final class RootMatchers {
         public IsDialog() {
         }
 
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("is dialog");
         }
 
-        @Override // org.hamcrest.TypeSafeMatcher
         public boolean matchesSafely(Root root) {
             int i = root.getWindowLayoutParams().get().type;
             return i != 1 && i < 99 && root.getDecorView().getWindowToken() == root.getDecorView().getApplicationWindowToken();
@@ -76,12 +70,10 @@ public final class RootMatchers {
         public IsFocusable() {
         }
 
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("is focusable");
         }
 
-        @Override // org.hamcrest.TypeSafeMatcher
         public boolean matchesSafely(Root root) {
             return (root.getWindowLayoutParams().get().flags & 8) != 8;
         }
@@ -92,12 +84,10 @@ public final class RootMatchers {
         public IsSubwindowOfCurrentActivity() {
         }
 
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("is subwindow of current activity");
         }
 
-        @Override // org.hamcrest.TypeSafeMatcher
         public boolean matchesSafely(Root root) {
             return RootMatchers.getResumedActivityTokens().contains(root.getDecorView().getApplicationWindowToken());
         }
@@ -108,12 +98,10 @@ public final class RootMatchers {
         public IsSystemAlertWindow() {
         }
 
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("is system alert window");
         }
 
-        @Override // org.hamcrest.TypeSafeMatcher
         public boolean matchesSafely(Root root) {
             int i = root.getWindowLayoutParams().get().type;
             return i > 2000 && i < 2999 && root.getDecorView().getWindowToken() == root.getDecorView().getApplicationWindowToken();
@@ -125,12 +113,10 @@ public final class RootMatchers {
         public IsTouchable() {
         }
 
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("is touchable");
         }
 
-        @Override // org.hamcrest.TypeSafeMatcher
         public boolean matchesSafely(Root root) {
             return (root.getWindowLayoutParams().get().flags & 16) != 16;
         }
@@ -143,13 +129,11 @@ public final class RootMatchers {
             this.decorViewMatcher = matcher;
         }
 
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("with decor view ");
             this.decorViewMatcher.describeTo(description);
         }
 
-        @Override // org.hamcrest.TypeSafeMatcher
         public boolean matchesSafely(Root root) {
             return this.decorViewMatcher.matches(root.getDecorView());
         }
@@ -211,14 +195,12 @@ public final class RootMatchers {
         public IsPlatformPopup() {
         }
 
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("with decor view of type PopupWindow$PopupViewContainer");
         }
 
-        @Override // org.hamcrest.TypeSafeMatcher
         public boolean matchesSafely(Root root) {
-            return RootMatchers.withDecorView(ViewMatchers.withClassName(Matchers.m2121is("android.widget.PopupWindow$PopupDecorView"))).matches(root);
+            return RootMatchers.withDecorView(ViewMatchers.withClassName(Matchers.is("android.widget.PopupWindow$PopupDecorView"))).matches(root);
         }
     }
 }

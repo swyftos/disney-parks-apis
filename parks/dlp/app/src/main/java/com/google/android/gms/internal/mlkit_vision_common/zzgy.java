@@ -2,16 +2,15 @@ package com.google.android.gms.internal.mlkit_vision_common;
 
 import com.google.firebase.encoders.FieldDescriptor;
 import com.google.firebase.encoders.ObjectEncoder;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzgy implements ObjectEncoder {
     static final zzgy zza = new zzgy();
     private static final FieldDescriptor zzb;
     private static final FieldDescriptor zzc;
 
     static {
-        FieldDescriptor.Builder builder = FieldDescriptor.builder(TCEventPropertiesNames.TCD_LANGUAGE);
+        FieldDescriptor.Builder builder = FieldDescriptor.builder("language");
         zzae zzaeVar = new zzae();
         zzaeVar.zza(1);
         zzb = builder.withProperty(zzaeVar.zzb()).build();
@@ -24,7 +23,6 @@ final class zzgy implements ObjectEncoder {
     private zzgy() {
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoder
     public final /* bridge */ /* synthetic */ void encode(Object obj, Object obj2) {
         throw null;
     }

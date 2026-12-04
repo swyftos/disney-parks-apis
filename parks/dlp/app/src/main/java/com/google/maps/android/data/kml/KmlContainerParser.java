@@ -6,7 +6,7 @@ import java.util.HashMap;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class KmlContainerParser {
     static KmlContainer createContainer(XmlPullParser xmlPullParser) {
         return assignPropertiesToContainer(xmlPullParser);

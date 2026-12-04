@@ -1,6 +1,5 @@
 package kotlin.reflect.jvm.internal.impl.resolve.scopes;
 
-import ch.qos.logback.core.CoreConstants;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.util.ArrayList;
@@ -8,13 +7,14 @@ import java.util.Iterator;
 import java.util.List;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.JvmField;
+import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.SourceDebugExtension;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nMemberScope.kt\nKotlin\n*S Kotlin\n*F\n+ 1 MemberScope.kt\norg/jetbrains/kotlin/resolve/scopes/DescriptorKindFilter\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n+ 3 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 4 MemberScope.kt\norg/jetbrains/kotlin/resolve/scopes/DescriptorKindFilter$Companion\n+ 5 _Arrays.kt\nkotlin/collections/ArraysKt___ArraysKt\n*L\n1#1,261:1\n1863#2,2:262\n1734#2,3:264\n295#2,2:267\n1611#2,9:269\n1863#2:278\n1864#2:280\n1620#2:281\n1611#2,9:286\n1863#2:295\n1864#2:297\n1620#2:298\n774#2:303\n865#2,2:304\n1611#2,9:306\n1863#2:315\n1864#2:317\n1620#2:318\n1#3:279\n1#3:296\n1#3:316\n210#4:282\n210#4:299\n3829#5:283\n4344#5,2:284\n3829#5:300\n4344#5,2:301\n*S KotlinDebug\n*F\n+ 1 MemberScope.kt\norg/jetbrains/kotlin/resolve/scopes/DescriptorKindFilter\n*L\n98#1:262,2\n103#1:264,3\n129#1:267,2\n131#1:269,9\n131#1:278\n131#1:280\n131#1:281\n197#1:286,9\n197#1:295\n197#1:297\n197#1:298\n203#1:303\n203#1:304,2\n204#1:306,9\n204#1:315\n204#1:317\n204#1:318\n131#1:279\n197#1:296\n204#1:316\n196#1:282\n202#1:299\n196#1:283\n196#1:284,2\n202#1:300\n202#1:301,2\n*E\n"})
 public final class DescriptorKindFilter {
 
@@ -76,10 +76,10 @@ public final class DescriptorKindFilter {
     private final List excludes;
     private final int kindMask;
 
-    public DescriptorKindFilter(int i, @NotNull List<? extends DescriptorKindExclude> excludes) {
-        Intrinsics.checkNotNullParameter(excludes, "excludes");
-        this.excludes = excludes;
-        Iterator<T> it = excludes.iterator();
+    public DescriptorKindFilter(int i, @NotNull List<? extends DescriptorKindExclude> list) {
+        Intrinsics.checkNotNullParameter(list, "excludes");
+        this.excludes = list;
+        Iterator<T> it = list.iterator();
         while (it.hasNext()) {
             i &= ~((DescriptorKindExclude) it.next()).getFullyExcludedDescriptorKinds();
         }
@@ -134,9 +134,9 @@ public final class DescriptorKindFilter {
                     arrayList.add(name2);
                 }
             }
-            name = CollectionsKt.joinToString$default(arrayList, " | ", null, null, 0, null, null, 62, null);
+            name = CollectionsKt.joinToString$default(arrayList, " | ", (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, (Function1) null, 62, (Object) null);
         }
-        return "DescriptorKindFilter(" + name + ", " + this.excludes + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+        return "DescriptorKindFilter(" + name + ", " + this.excludes + ')';
     }
 
     public boolean equals(@Nullable Object obj) {
@@ -207,10 +207,10 @@ public final class DescriptorKindFilter {
             private final int mask;
             private final String name;
 
-            public MaskToName(int i, String name) {
-                Intrinsics.checkNotNullParameter(name, "name");
+            public MaskToName(int i, String str) {
+                Intrinsics.checkNotNullParameter(str, "name");
                 this.mask = i;
-                this.name = name;
+                this.name = str;
             }
 
             public final int getMask() {
@@ -226,7 +226,8 @@ public final class DescriptorKindFilter {
     static {
         Companion.MaskToName maskToName;
         Companion.MaskToName maskToName2;
-        Companion companion = new Companion(null);
+        DefaultConstructorMarker defaultConstructorMarker = null;
+        Companion companion = new Companion(defaultConstructorMarker);
         Companion = companion;
         nextMaskValue = 1;
         int iNextMask = companion.nextMask();
@@ -250,16 +251,16 @@ public final class DescriptorKindFilter {
         int i3 = iNextMask5 | iNextMask6;
         CALLABLES_MASK = i3;
         int i4 = 2;
-        ALL = new DescriptorKindFilter(iNextMask7, 0 == true ? 1 : 0, i4, 0 == true ? 1 : 0);
-        CALLABLES = new DescriptorKindFilter(i3, 0 == true ? 1 : 0, i4, 0 == true ? 1 : 0);
-        NON_SINGLETON_CLASSIFIERS = new DescriptorKindFilter(iNextMask, 0 == true ? 1 : 0, i4, 0 == true ? 1 : 0);
-        SINGLETON_CLASSIFIERS = new DescriptorKindFilter(iNextMask2, 0 == true ? 1 : 0, i4, 0 == true ? 1 : 0);
-        TYPE_ALIASES = new DescriptorKindFilter(iNextMask3, 0 == true ? 1 : 0, i4, 0 == true ? 1 : 0);
-        CLASSIFIERS = new DescriptorKindFilter(i, 0 == true ? 1 : 0, i4, 0 == true ? 1 : 0);
-        PACKAGES = new DescriptorKindFilter(iNextMask4, 0 == true ? 1 : 0, i4, 0 == true ? 1 : 0);
-        FUNCTIONS = new DescriptorKindFilter(iNextMask5, 0 == true ? 1 : 0, i4, 0 == true ? 1 : 0);
-        VARIABLES = new DescriptorKindFilter(iNextMask6, 0 == true ? 1 : 0, i4, 0 == true ? 1 : 0);
-        VALUES = new DescriptorKindFilter(i2, 0 == true ? 1 : 0, i4, 0 == true ? 1 : 0);
+        ALL = new DescriptorKindFilter(iNextMask7, defaultConstructorMarker, i4, defaultConstructorMarker);
+        CALLABLES = new DescriptorKindFilter(i3, defaultConstructorMarker, i4, defaultConstructorMarker);
+        NON_SINGLETON_CLASSIFIERS = new DescriptorKindFilter(iNextMask, defaultConstructorMarker, i4, defaultConstructorMarker);
+        SINGLETON_CLASSIFIERS = new DescriptorKindFilter(iNextMask2, defaultConstructorMarker, i4, defaultConstructorMarker);
+        TYPE_ALIASES = new DescriptorKindFilter(iNextMask3, defaultConstructorMarker, i4, defaultConstructorMarker);
+        CLASSIFIERS = new DescriptorKindFilter(i, defaultConstructorMarker, i4, defaultConstructorMarker);
+        PACKAGES = new DescriptorKindFilter(iNextMask4, defaultConstructorMarker, i4, defaultConstructorMarker);
+        FUNCTIONS = new DescriptorKindFilter(iNextMask5, defaultConstructorMarker, i4, defaultConstructorMarker);
+        VARIABLES = new DescriptorKindFilter(iNextMask6, defaultConstructorMarker, i4, defaultConstructorMarker);
+        VALUES = new DescriptorKindFilter(i2, defaultConstructorMarker, i4, defaultConstructorMarker);
         Field[] fields = DescriptorKindFilter.class.getFields();
         Intrinsics.checkNotNullExpressionValue(fields, "getFields(...)");
         ArrayList<Field> arrayList = new ArrayList();

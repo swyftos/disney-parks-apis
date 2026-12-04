@@ -24,8 +24,8 @@ import org.bouncycastle.util.encoders.Hex;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes2.dex */
-@Metadata(m1834bv = {1, 0, 3}, m1835d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0012\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0011\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\t\n\u0002\u0010\u000e\n\u0002\b\u0015\n\u0002\u0018\u0002\n\u0002\b\u0004\b\u0000\u0018\u00002\u00020\u0001B\t\b\u0016¢\u0006\u0004\b)\u0010*B)\b\u0016\u0012\u0006\u0010+\u001a\u00020\u0002\u0012\u0006\u0010\u0006\u001a\u00020\u0005\u0012\u0006\u0010-\u001a\u00020,\u0012\u0006\u0010 \u001a\u00020\u0016¢\u0006\u0004\b)\u0010.B\u0011\b\u0016\u0012\u0006\u0010\u0003\u001a\u00020\u0002¢\u0006\u0004\b)\u0010\u0015B\u0019\b\u0016\u0012\u0006\u0010\u0003\u001a\u00020\u0002\u0012\u0006\u0010\u0004\u001a\u00020\u0002¢\u0006\u0004\b)\u0010/J)\u0010\u0007\u001a\u00020\u00022\u0006\u0010\u0003\u001a\u00020\u00022\b\u0010\u0004\u001a\u0004\u0018\u00010\u00022\u0006\u0010\u0006\u001a\u00020\u0005H\u0002¢\u0006\u0004\b\u0007\u0010\bJ)\u0010\r\u001a\u00020\f2\b\u0010\u0004\u001a\u0004\u0018\u00010\u00022\u000e\u0010\u000b\u001a\n\u0012\u0004\u0012\u00020\n\u0018\u00010\tH\u0002¢\u0006\u0004\b\r\u0010\u000eJ\u0015\u0010\u000f\u001a\u00020\u00022\u0006\u0010\u0006\u001a\u00020\u0005¢\u0006\u0004\b\u000f\u0010\u0010R(\u0010\u0012\u001a\u0004\u0018\u00010\u00022\b\u0010\u0011\u001a\u0004\u0018\u00010\u00028\u0002@BX\u0082\u000e¢\u0006\f\n\u0004\b\u0012\u0010\u0013\"\u0004\b\u0014\u0010\u0015R\"\u0010\u0017\u001a\u00020\u00168\u0000@\u0000X\u0080.¢\u0006\u0012\n\u0004\b\u0017\u0010\u0018\u001a\u0004\b\u0019\u0010\u001a\"\u0004\b\u001b\u0010\u001cR\"\u0010\u0003\u001a\u00020\u00028\u0000@\u0000X\u0080.¢\u0006\u0012\n\u0004\b\u0003\u0010\u0013\u001a\u0004\b\u001d\u0010\u001e\"\u0004\b\u001f\u0010\u0015R\u0016\u0010 \u001a\u00020\u00168\u0002@\u0002X\u0082.¢\u0006\u0006\n\u0004\b \u0010\u0018R$\u0010\u0004\u001a\u0004\u0018\u00010\u00028\u0000@\u0000X\u0080\u000e¢\u0006\u0012\n\u0004\b\u0004\u0010\u0013\u001a\u0004\b!\u0010\u001e\"\u0004\b\"\u0010\u0015R\u0016\u0010\u0006\u001a\u00020\u00058\u0002@\u0002X\u0082.¢\u0006\u0006\n\u0004\b\u0006\u0010#R*\u0010\u000b\u001a\n\u0012\u0004\u0012\u00020\n\u0018\u00010\t8\u0000@\u0000X\u0080\u000e¢\u0006\u0012\n\u0004\b\u000b\u0010$\u001a\u0004\b%\u0010&\"\u0004\b'\u0010(¨\u00060"}, m1836d2 = {"Lcom/allegion/accessblecredential/communication/AlCredentialChallenge;", "Lcom/allegion/accessblecredential/communication/AlCBORMessage;", "", AlCBORMessage.NONCE, AlCBORMessage.DEVICE_AUTH_KEY, "Ljavax/crypto/SecretKey;", "sessionKey", "encryptedPayload", "([B[BLjavax/crypto/SecretKey;)[B", "", "Lcom/allegion/accessblecredential/communication/AlSignatures;", AlCBORMessage.SIGNATURES, "", "validatePinnedDevices", "([B[Lcom/allegion/accessblecredential/communication/AlSignatures;)Z", "getCbor", "(Ljavax/crypto/SecretKey;)[B", "value", AlCBORMessage.ENC_PAYLOAD, "[B", "setEncPayload", "([B)V", "", AlCBORMessage.GEN_MSG_TYPE, "Ljava/lang/String;", "getGenMsgType$AccessBleCredential_release", "()Ljava/lang/String;", "setGenMsgType$AccessBleCredential_release", "(Ljava/lang/String;)V", "getNonce$AccessBleCredential_release", "()[B", "setNonce$AccessBleCredential_release", "serialNumber", "getDevAuthKey$AccessBleCredential_release", "setDevAuthKey$AccessBleCredential_release", "Ljavax/crypto/SecretKey;", "[Lcom/allegion/accessblecredential/communication/AlSignatures;", "getSignatures$AccessBleCredential_release", "()[Lcom/allegion/accessblecredential/communication/AlSignatures;", "setSignatures$AccessBleCredential_release", "([Lcom/allegion/accessblecredential/communication/AlSignatures;)V", "<init>", "()V", "cbor", "Lcom/allegion/accessblecredential/enums/AlProtocolVersion;", "version", "([BLjavax/crypto/SecretKey;Lcom/allegion/accessblecredential/enums/AlProtocolVersion;Ljava/lang/String;)V", "([B[B)V", "AccessBleCredential_release"}, m1837k = 1, m1838mv = {1, 4, 0})
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@Metadata(bv = {1, 0, 3}, d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0012\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0011\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\t\n\u0002\u0010\u000e\n\u0002\b\u0015\n\u0002\u0018\u0002\n\u0002\b\u0004\b\u0000\u0018\u00002\u00020\u0001B\t\b\u0016¢\u0006\u0004\b)\u0010*B)\b\u0016\u0012\u0006\u0010+\u001a\u00020\u0002\u0012\u0006\u0010\u0006\u001a\u00020\u0005\u0012\u0006\u0010-\u001a\u00020,\u0012\u0006\u0010 \u001a\u00020\u0016¢\u0006\u0004\b)\u0010.B\u0011\b\u0016\u0012\u0006\u0010\u0003\u001a\u00020\u0002¢\u0006\u0004\b)\u0010\u0015B\u0019\b\u0016\u0012\u0006\u0010\u0003\u001a\u00020\u0002\u0012\u0006\u0010\u0004\u001a\u00020\u0002¢\u0006\u0004\b)\u0010/J)\u0010\u0007\u001a\u00020\u00022\u0006\u0010\u0003\u001a\u00020\u00022\b\u0010\u0004\u001a\u0004\u0018\u00010\u00022\u0006\u0010\u0006\u001a\u00020\u0005H\u0002¢\u0006\u0004\b\u0007\u0010\bJ)\u0010\r\u001a\u00020\f2\b\u0010\u0004\u001a\u0004\u0018\u00010\u00022\u000e\u0010\u000b\u001a\n\u0012\u0004\u0012\u00020\n\u0018\u00010\tH\u0002¢\u0006\u0004\b\r\u0010\u000eJ\u0015\u0010\u000f\u001a\u00020\u00022\u0006\u0010\u0006\u001a\u00020\u0005¢\u0006\u0004\b\u000f\u0010\u0010R(\u0010\u0012\u001a\u0004\u0018\u00010\u00022\b\u0010\u0011\u001a\u0004\u0018\u00010\u00028\u0002@BX\u0082\u000e¢\u0006\f\n\u0004\b\u0012\u0010\u0013\"\u0004\b\u0014\u0010\u0015R\"\u0010\u0017\u001a\u00020\u00168\u0000@\u0000X\u0080.¢\u0006\u0012\n\u0004\b\u0017\u0010\u0018\u001a\u0004\b\u0019\u0010\u001a\"\u0004\b\u001b\u0010\u001cR\"\u0010\u0003\u001a\u00020\u00028\u0000@\u0000X\u0080.¢\u0006\u0012\n\u0004\b\u0003\u0010\u0013\u001a\u0004\b\u001d\u0010\u001e\"\u0004\b\u001f\u0010\u0015R\u0016\u0010 \u001a\u00020\u00168\u0002@\u0002X\u0082.¢\u0006\u0006\n\u0004\b \u0010\u0018R$\u0010\u0004\u001a\u0004\u0018\u00010\u00028\u0000@\u0000X\u0080\u000e¢\u0006\u0012\n\u0004\b\u0004\u0010\u0013\u001a\u0004\b!\u0010\u001e\"\u0004\b\"\u0010\u0015R\u0016\u0010\u0006\u001a\u00020\u00058\u0002@\u0002X\u0082.¢\u0006\u0006\n\u0004\b\u0006\u0010#R*\u0010\u000b\u001a\n\u0012\u0004\u0012\u00020\n\u0018\u00010\t8\u0000@\u0000X\u0080\u000e¢\u0006\u0012\n\u0004\b\u000b\u0010$\u001a\u0004\b%\u0010&\"\u0004\b'\u0010(¨\u00060"}, d2 = {"Lcom/allegion/accessblecredential/communication/AlCredentialChallenge;", "Lcom/allegion/accessblecredential/communication/AlCBORMessage;", "", AlCBORMessage.NONCE, AlCBORMessage.DEVICE_AUTH_KEY, "Ljavax/crypto/SecretKey;", "sessionKey", "encryptedPayload", "([B[BLjavax/crypto/SecretKey;)[B", "", "Lcom/allegion/accessblecredential/communication/AlSignatures;", AlCBORMessage.SIGNATURES, "", "validatePinnedDevices", "([B[Lcom/allegion/accessblecredential/communication/AlSignatures;)Z", "getCbor", "(Ljavax/crypto/SecretKey;)[B", "value", AlCBORMessage.ENC_PAYLOAD, "[B", "setEncPayload", "([B)V", "", AlCBORMessage.GEN_MSG_TYPE, "Ljava/lang/String;", "getGenMsgType$AccessBleCredential_release", "()Ljava/lang/String;", "setGenMsgType$AccessBleCredential_release", "(Ljava/lang/String;)V", "getNonce$AccessBleCredential_release", "()[B", "setNonce$AccessBleCredential_release", "serialNumber", "getDevAuthKey$AccessBleCredential_release", "setDevAuthKey$AccessBleCredential_release", "Ljavax/crypto/SecretKey;", "[Lcom/allegion/accessblecredential/communication/AlSignatures;", "getSignatures$AccessBleCredential_release", "()[Lcom/allegion/accessblecredential/communication/AlSignatures;", "setSignatures$AccessBleCredential_release", "([Lcom/allegion/accessblecredential/communication/AlSignatures;)V", "<init>", "()V", "cbor", "Lcom/allegion/accessblecredential/enums/AlProtocolVersion;", "version", "([BLjavax/crypto/SecretKey;Lcom/allegion/accessblecredential/enums/AlProtocolVersion;Ljava/lang/String;)V", "([B[B)V", "AccessBleCredential_release"}, k = 1, mv = {1, 4, 0})
 public final class AlCredentialChallenge extends AlCBORMessage {
 
     @Nullable
@@ -64,11 +64,11 @@ public final class AlCredentialChallenge extends AlCBORMessage {
             cborGenerator.writeNumber(1024);
             cborGenerator.writeEndObject();
             cborGenerator.close();
-            byte[] unencryptedCBOR = byteArrayOutputStream.toByteArray();
+            byte[] byteArray = byteArrayOutputStream.toByteArray();
             try {
                 AlAes alAes = new AlAes();
-                Intrinsics.checkExpressionValueIsNotNull(unencryptedCBOR, "unencryptedCBOR");
-                return alAes.encrypt(sessionKey, unencryptedCBOR, AlPaddingType.PKCS7_PADDING, null);
+                Intrinsics.checkExpressionValueIsNotNull(byteArray, "unencryptedCBOR");
+                return alAes.encrypt(sessionKey, byteArray, AlPaddingType.PKCS7_PADDING, null);
             } catch (AlSecurityException e) {
                 throw new AlBleComponentException(e);
             }
@@ -108,7 +108,8 @@ public final class AlCredentialChallenge extends AlCBORMessage {
         this.encPayload = bArr;
     }
 
-    private final boolean validatePinnedDevices(byte[] devAuthKey, AlSignatures[] signatures) throws AlBleComponentException, AlSecurityException, AlTranslationComponentException {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.TypeCastException */
+    private final boolean validatePinnedDevices(byte[] devAuthKey, AlSignatures[] signatures) throws AlBleComponentException, AlSecurityException, AlTranslationComponentException, TypeCastException {
         if (getProtocolVersion() == AlProtocolVersion.PLATINUM_V1) {
             return true;
         }
@@ -138,7 +139,7 @@ public final class AlCredentialChallenge extends AlCBORMessage {
                         return false;
                     }
                     if (pairRetrieveDeviceBySerial != null) {
-                        return Intrinsics.areEqual(Hex.toHexString(devAuthKey), pairRetrieveDeviceBySerial.getSecond());
+                        return Intrinsics.areEqual(Hex.toHexString(devAuthKey), (String) pairRetrieveDeviceBySerial.getSecond());
                     }
                     if (alBLEConfigUtility.getDeviceStorage().retrieveDeviceByPin(devAuthKey) != null) {
                         return false;
@@ -249,50 +250,51 @@ public final class AlCredentialChallenge extends AlCBORMessage {
         this.signatures = alSignaturesArr;
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.TypeCastException */
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public AlCredentialChallenge(@NotNull byte[] cbor, @NotNull SecretKey sessionKey, @NotNull AlProtocolVersion version, @NotNull String serialNumber) throws AlBleComponentException, AlTranslationComponentException {
+    public AlCredentialChallenge(@NotNull byte[] bArr, @NotNull SecretKey secretKey, @NotNull AlProtocolVersion alProtocolVersion, @NotNull String str) throws AlBleComponentException, AlTranslationComponentException, TypeCastException {
         super(null, 1, null);
-        Intrinsics.checkParameterIsNotNull(cbor, "cbor");
-        Intrinsics.checkParameterIsNotNull(sessionKey, "sessionKey");
-        Intrinsics.checkParameterIsNotNull(version, "version");
-        Intrinsics.checkParameterIsNotNull(serialNumber, "serialNumber");
-        this.sessionKey = sessionKey;
-        this.serialNumber = serialNumber;
-        Object objFromCbor = getCborUtility().fromCbor(cbor, AlCredentialChallengeResult.class);
+        Intrinsics.checkParameterIsNotNull(bArr, "cbor");
+        Intrinsics.checkParameterIsNotNull(secretKey, "sessionKey");
+        Intrinsics.checkParameterIsNotNull(alProtocolVersion, "version");
+        Intrinsics.checkParameterIsNotNull(str, "serialNumber");
+        this.sessionKey = secretKey;
+        this.serialNumber = str;
+        Object objFromCbor = getCborUtility().fromCbor(bArr, AlCredentialChallengeResult.class);
         if (objFromCbor == null) {
             throw new TypeCastException("null cannot be cast to non-null type com.allegion.accessblecredential.communication.AlCredentialChallengeResult");
         }
         AlCredentialChallengeResult alCredentialChallengeResult = (AlCredentialChallengeResult) objFromCbor;
-        String str = alCredentialChallengeResult.genMsgType;
-        Intrinsics.checkExpressionValueIsNotNull(str, "challengeObj.genMsgType");
-        this.genMsgType = str;
+        String str2 = alCredentialChallengeResult.genMsgType;
+        Intrinsics.checkExpressionValueIsNotNull(str2, "challengeObj.genMsgType");
+        this.genMsgType = str2;
         setEncPayload(alCredentialChallengeResult.encPayload);
         this.signatures = alCredentialChallengeResult.signatures;
-        setProtocolVersion$AccessBleCredential_release(version);
+        setProtocolVersion$AccessBleCredential_release(alProtocolVersion);
         if (!validatePinnedDevices(this.devAuthKey, this.signatures)) {
             throw new AlBleComponentException("Validation failed");
         }
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public AlCredentialChallenge(@NotNull byte[] nonce) throws AlBleComponentException {
+    public AlCredentialChallenge(@NotNull byte[] bArr) throws AlBleComponentException {
         super(null, 1, null);
-        Intrinsics.checkParameterIsNotNull(nonce, "nonce");
-        if (nonce.length == 12) {
-            this.nonce = nonce;
+        Intrinsics.checkParameterIsNotNull(bArr, AlCBORMessage.NONCE);
+        if (bArr.length == 12) {
+            this.nonce = bArr;
             return;
         }
         throw new IllegalArgumentException("Null session key or invalid nonce length of should be 12.");
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public AlCredentialChallenge(@NotNull byte[] nonce, @NotNull byte[] devAuthKey) throws AlBleComponentException {
+    public AlCredentialChallenge(@NotNull byte[] bArr, @NotNull byte[] bArr2) throws AlBleComponentException {
         super(null, 1, null);
-        Intrinsics.checkParameterIsNotNull(nonce, "nonce");
-        Intrinsics.checkParameterIsNotNull(devAuthKey, "devAuthKey");
-        if (nonce.length == 12) {
-            this.nonce = nonce;
-            this.devAuthKey = devAuthKey;
+        Intrinsics.checkParameterIsNotNull(bArr, AlCBORMessage.NONCE);
+        Intrinsics.checkParameterIsNotNull(bArr2, AlCBORMessage.DEVICE_AUTH_KEY);
+        if (bArr.length == 12) {
+            this.nonce = bArr;
+            this.devAuthKey = bArr2;
             return;
         }
         throw new IllegalArgumentException("Null session key or invalid nonce length of should be 12.");

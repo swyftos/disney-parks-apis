@@ -1,13 +1,13 @@
 package org.apache.commons.lang3;
 
 import java.util.UUID;
-import kotlin.UShort;
 import net.zetetic.database.DatabaseUtils;
-import okhttp3.internal.p166ws.WebSocketProtocol;
+import okhttp3.internal.ws.WebSocketProtocol;
 import org.bouncycastle.asn1.cmc.BodyPartID;
 import org.bouncycastle.asn1.eac.EACTags;
+import org.bouncycastle.bcpg.PublicKeyAlgorithmTags;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class Conversion {
     private static final boolean[] TTTT = {true, true, true, true};
     private static final boolean[] FTTT = {false, true, true, true};
@@ -291,9 +291,9 @@ public class Conversion {
                 return (boolean[]) FFFT.clone();
             case '2':
                 return (boolean[]) FFTF.clone();
-            case '3':
+            case EACTags.TRANSACTION_DATE /* 51 */:
                 return (boolean[]) FFTT.clone();
-            case '4':
+            case EACTags.CARD_SEQUENCE_NUMBER /* 52 */:
                 return (boolean[]) FTFF.clone();
             case EACTags.SEX /* 53 */:
                 return (boolean[]) FTFT.clone();
@@ -311,9 +311,9 @@ public class Conversion {
                         return (boolean[]) TFTF.clone();
                     case EACTags.ADDRESS /* 66 */:
                         return (boolean[]) TFTT.clone();
-                    case 'C':
+                    case EACTags.CARDHOLDER_HANDWRITTEN_SIGNATURE /* 67 */:
                         return (boolean[]) TTFF.clone();
-                    case 'D':
+                    case EACTags.APPLICATION_IMAGE /* 68 */:
                         return (boolean[]) TTFT.clone();
                     case EACTags.DISPLAY_IMAGE /* 69 */:
                         return (boolean[]) TTTF.clone();
@@ -331,7 +331,7 @@ public class Conversion {
                                 return (boolean[]) TTFT.clone();
                             case 'e':
                                 return (boolean[]) TTTF.clone();
-                            case 'f':
+                            case PublicKeyAlgorithmTags.EXPERIMENTAL_3 /* 102 */:
                                 return (boolean[]) TTTT.clone();
                             default:
                                 throw new IllegalArgumentException("Cannot convert '" + c + "' to a hexadecimal digit");
@@ -348,9 +348,9 @@ public class Conversion {
                 return 8;
             case '2':
                 return 4;
-            case '3':
+            case EACTags.TRANSACTION_DATE /* 51 */:
                 return 12;
-            case '4':
+            case EACTags.CARD_SEQUENCE_NUMBER /* 52 */:
                 return 2;
             case EACTags.SEX /* 53 */:
                 return 10;
@@ -368,9 +368,9 @@ public class Conversion {
                         return 5;
                     case EACTags.ADDRESS /* 66 */:
                         return 13;
-                    case 'C':
+                    case EACTags.CARDHOLDER_HANDWRITTEN_SIGNATURE /* 67 */:
                         return 3;
-                    case 'D':
+                    case EACTags.APPLICATION_IMAGE /* 68 */:
                         return 11;
                     case EACTags.DISPLAY_IMAGE /* 69 */:
                         return 7;
@@ -388,7 +388,7 @@ public class Conversion {
                                 return 11;
                             case 'e':
                                 return 7;
-                            case 'f':
+                            case PublicKeyAlgorithmTags.EXPERIMENTAL_3 /* 102 */:
                                 return 15;
                             default:
                                 throw new IllegalArgumentException("Cannot convert '" + c + "' to a hexadecimal digit");
@@ -411,9 +411,9 @@ public class Conversion {
                 return (boolean[]) TFFF.clone();
             case '2':
                 return (boolean[]) FTFF.clone();
-            case '3':
+            case EACTags.TRANSACTION_DATE /* 51 */:
                 return (boolean[]) TTFF.clone();
-            case '4':
+            case EACTags.CARD_SEQUENCE_NUMBER /* 52 */:
                 return (boolean[]) FFTF.clone();
             case EACTags.SEX /* 53 */:
                 return (boolean[]) TFTF.clone();
@@ -431,9 +431,9 @@ public class Conversion {
                         return (boolean[]) FTFT.clone();
                     case EACTags.ADDRESS /* 66 */:
                         return (boolean[]) TTFT.clone();
-                    case 'C':
+                    case EACTags.CARDHOLDER_HANDWRITTEN_SIGNATURE /* 67 */:
                         return (boolean[]) FFTT.clone();
-                    case 'D':
+                    case EACTags.APPLICATION_IMAGE /* 68 */:
                         return (boolean[]) TFTT.clone();
                     case EACTags.DISPLAY_IMAGE /* 69 */:
                         return (boolean[]) FTTT.clone();
@@ -451,7 +451,7 @@ public class Conversion {
                                 return (boolean[]) TFTT.clone();
                             case 'e':
                                 return (boolean[]) FTTT.clone();
-                            case 'f':
+                            case PublicKeyAlgorithmTags.EXPERIMENTAL_3 /* 102 */:
                                 return (boolean[]) TTTT.clone();
                             default:
                                 throw new IllegalArgumentException("Cannot convert '" + c + "' to a hexadecimal digit");
@@ -734,7 +734,7 @@ public class Conversion {
         }
         for (int i5 = 0; i5 < i4; i5++) {
             int i6 = (i5 * 16) + i3;
-            i2 = (i2 & (~(65535 << i6))) | ((sArr[i5 + i] & UShort.MAX_VALUE) << i6);
+            i2 = (i2 & (~(65535 << i6))) | ((sArr[i5 + i] & 65535) << i6);
         }
         return i2;
     }

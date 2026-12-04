@@ -17,7 +17,7 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class WebSettingsCompat {
     public static final int ATTRIBUTION_BEHAVIOR_APP_SOURCE_AND_APP_TRIGGER = 3;
     public static final int ATTRIBUTION_BEHAVIOR_APP_SOURCE_AND_WEB_TRIGGER = 1;
@@ -61,11 +61,11 @@ public class WebSettingsCompat {
     }
 
     public static void setOffscreenPreRaster(@NonNull WebSettings webSettings, boolean z) {
-        ApiFeature.C1589M c1589m = WebViewFeatureInternal.OFF_SCREEN_PRERASTER;
-        if (c1589m.isSupportedByFramework()) {
+        ApiFeature.M m = WebViewFeatureInternal.OFF_SCREEN_PRERASTER;
+        if (m.isSupportedByFramework()) {
             ApiHelperForM.setOffscreenPreRaster(webSettings, z);
         } else {
-            if (c1589m.isSupportedByWebView()) {
+            if (m.isSupportedByWebView()) {
                 getAdapter(webSettings).setOffscreenPreRaster(z);
                 return;
             }
@@ -74,22 +74,22 @@ public class WebSettingsCompat {
     }
 
     public static boolean getOffscreenPreRaster(@NonNull WebSettings webSettings) {
-        ApiFeature.C1589M c1589m = WebViewFeatureInternal.OFF_SCREEN_PRERASTER;
-        if (c1589m.isSupportedByFramework()) {
+        ApiFeature.M m = WebViewFeatureInternal.OFF_SCREEN_PRERASTER;
+        if (m.isSupportedByFramework()) {
             return ApiHelperForM.getOffscreenPreRaster(webSettings);
         }
-        if (c1589m.isSupportedByWebView()) {
+        if (m.isSupportedByWebView()) {
             return getAdapter(webSettings).getOffscreenPreRaster();
         }
         throw WebViewFeatureInternal.getUnsupportedOperationException();
     }
 
     public static void setSafeBrowsingEnabled(@NonNull WebSettings webSettings, boolean z) {
-        ApiFeature.C1591O c1591o = WebViewFeatureInternal.SAFE_BROWSING_ENABLE;
-        if (c1591o.isSupportedByFramework()) {
+        ApiFeature.O o = WebViewFeatureInternal.SAFE_BROWSING_ENABLE;
+        if (o.isSupportedByFramework()) {
             ApiHelperForO.setSafeBrowsingEnabled(webSettings, z);
         } else {
-            if (c1591o.isSupportedByWebView()) {
+            if (o.isSupportedByWebView()) {
                 getAdapter(webSettings).setSafeBrowsingEnabled(z);
                 return;
             }
@@ -98,22 +98,22 @@ public class WebSettingsCompat {
     }
 
     public static boolean getSafeBrowsingEnabled(@NonNull WebSettings webSettings) {
-        ApiFeature.C1591O c1591o = WebViewFeatureInternal.SAFE_BROWSING_ENABLE;
-        if (c1591o.isSupportedByFramework()) {
+        ApiFeature.O o = WebViewFeatureInternal.SAFE_BROWSING_ENABLE;
+        if (o.isSupportedByFramework()) {
             return ApiHelperForO.getSafeBrowsingEnabled(webSettings);
         }
-        if (c1591o.isSupportedByWebView()) {
+        if (o.isSupportedByWebView()) {
             return getAdapter(webSettings).getSafeBrowsingEnabled();
         }
         throw WebViewFeatureInternal.getUnsupportedOperationException();
     }
 
     public static void setDisabledActionModeMenuItems(@NonNull WebSettings webSettings, int i) {
-        ApiFeature.C1590N c1590n = WebViewFeatureInternal.DISABLED_ACTION_MODE_MENU_ITEMS;
-        if (c1590n.isSupportedByFramework()) {
+        ApiFeature.N n = WebViewFeatureInternal.DISABLED_ACTION_MODE_MENU_ITEMS;
+        if (n.isSupportedByFramework()) {
             ApiHelperForN.setDisabledActionModeMenuItems(webSettings, i);
         } else {
-            if (c1590n.isSupportedByWebView()) {
+            if (n.isSupportedByWebView()) {
                 getAdapter(webSettings).setDisabledActionModeMenuItems(i);
                 return;
             }
@@ -122,11 +122,11 @@ public class WebSettingsCompat {
     }
 
     public static int getDisabledActionModeMenuItems(@NonNull WebSettings webSettings) {
-        ApiFeature.C1590N c1590n = WebViewFeatureInternal.DISABLED_ACTION_MODE_MENU_ITEMS;
-        if (c1590n.isSupportedByFramework()) {
+        ApiFeature.N n = WebViewFeatureInternal.DISABLED_ACTION_MODE_MENU_ITEMS;
+        if (n.isSupportedByFramework()) {
             return ApiHelperForN.getDisabledActionModeMenuItems(webSettings);
         }
-        if (c1590n.isSupportedByWebView()) {
+        if (n.isSupportedByWebView()) {
             return getAdapter(webSettings).getDisabledActionModeMenuItems();
         }
         throw WebViewFeatureInternal.getUnsupportedOperationException();
@@ -134,11 +134,11 @@ public class WebSettingsCompat {
 
     @Deprecated
     public static void setForceDark(@NonNull WebSettings webSettings, int i) {
-        ApiFeature.C1593Q c1593q = WebViewFeatureInternal.FORCE_DARK;
-        if (c1593q.isSupportedByFramework()) {
+        ApiFeature.Q q = WebViewFeatureInternal.FORCE_DARK;
+        if (q.isSupportedByFramework()) {
             ApiHelperForQ.setForceDark(webSettings, i);
         } else {
-            if (c1593q.isSupportedByWebView()) {
+            if (q.isSupportedByWebView()) {
                 getAdapter(webSettings).setForceDark(i);
                 return;
             }
@@ -148,11 +148,11 @@ public class WebSettingsCompat {
 
     @Deprecated
     public static int getForceDark(@NonNull WebSettings webSettings) {
-        ApiFeature.C1593Q c1593q = WebViewFeatureInternal.FORCE_DARK;
-        if (c1593q.isSupportedByFramework()) {
+        ApiFeature.Q q = WebViewFeatureInternal.FORCE_DARK;
+        if (q.isSupportedByFramework()) {
             return ApiHelperForQ.getForceDark(webSettings);
         }
-        if (c1593q.isSupportedByWebView()) {
+        if (q.isSupportedByWebView()) {
             return getAdapter(webSettings).getForceDark();
         }
         throw WebViewFeatureInternal.getUnsupportedOperationException();

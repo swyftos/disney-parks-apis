@@ -3,22 +3,22 @@ package com.facebook.drawee.backends.pipeline.info.internal;
 import androidx.annotation.VisibleForTesting;
 import com.facebook.common.time.MonotonicClock;
 import com.facebook.drawee.drawable.VisibilityCallback;
-import com.facebook.fresco.p027ui.common.BaseControllerListener2;
-import com.facebook.fresco.p027ui.common.ControllerListener2;
-import com.facebook.fresco.p027ui.common.DimensionsInfo;
-import com.facebook.fresco.p027ui.common.ImageLoadStatus;
-import com.facebook.fresco.p027ui.common.ImagePerfNotifier;
-import com.facebook.fresco.p027ui.common.ImagePerfNotifierHolder;
-import com.facebook.fresco.p027ui.common.ImagePerfState;
-import com.facebook.fresco.p027ui.common.OnDrawControllerListener;
-import com.facebook.fresco.p027ui.common.VisibilityAware;
-import com.facebook.fresco.p027ui.common.VisibilityState;
+import com.facebook.fresco.ui.common.BaseControllerListener2;
+import com.facebook.fresco.ui.common.ControllerListener2;
+import com.facebook.fresco.ui.common.DimensionsInfo;
+import com.facebook.fresco.ui.common.ImageLoadStatus;
+import com.facebook.fresco.ui.common.ImagePerfNotifier;
+import com.facebook.fresco.ui.common.ImagePerfNotifierHolder;
+import com.facebook.fresco.ui.common.ImagePerfState;
+import com.facebook.fresco.ui.common.OnDrawControllerListener;
+import com.facebook.fresco.ui.common.VisibilityAware;
+import com.facebook.fresco.ui.common.VisibilityState;
 import com.facebook.imagepipeline.image.ImageInfo;
 import com.facebook.infer.annotation.Nullsafe;
 import java.io.Closeable;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class ImagePerfStateManager extends BaseControllerListener2<ImageInfo> implements ImagePerfNotifierHolder, OnDrawControllerListener<ImageInfo>, Closeable, VisibilityAware, VisibilityCallback {
     private final MonotonicClock mClock;
@@ -43,12 +43,12 @@ public class ImagePerfStateManager extends BaseControllerListener2<ImageInfo> im
         this.mReportVisibleOnSubmitAndRelease = z;
     }
 
-    @Override // com.facebook.fresco.p027ui.common.ImagePerfNotifierHolder
+    @Override // com.facebook.fresco.ui.common.ImagePerfNotifierHolder
     public void setImagePerfNotifier(@Nullable ImagePerfNotifier imagePerfNotifier) {
         this.mLocalImagePerfNotifier = imagePerfNotifier;
     }
 
-    @Override // com.facebook.fresco.p027ui.common.BaseControllerListener2, com.facebook.fresco.p027ui.common.ControllerListener2
+    @Override // com.facebook.fresco.ui.common.BaseControllerListener2, com.facebook.fresco.ui.common.ControllerListener2
     public void onSubmit(String str, @Nullable Object obj, @Nullable ControllerListener2.Extras extras) {
         long jNow = this.mClock.now();
         ImagePerfState imagePerfState = this.mImagePerfState;
@@ -63,7 +63,7 @@ public class ImagePerfStateManager extends BaseControllerListener2<ImageInfo> im
         }
     }
 
-    @Override // com.facebook.fresco.p027ui.common.BaseControllerListener2, com.facebook.fresco.p027ui.common.ControllerListener2
+    @Override // com.facebook.fresco.ui.common.BaseControllerListener2, com.facebook.fresco.ui.common.ControllerListener2
     public void onIntermediateImageSet(String str, @Nullable ImageInfo imageInfo) {
         long jNow = this.mClock.now();
         ImagePerfState imagePerfState = this.mImagePerfState;
@@ -73,7 +73,7 @@ public class ImagePerfStateManager extends BaseControllerListener2<ImageInfo> im
         updateStatus(imagePerfState, ImageLoadStatus.INTERMEDIATE_AVAILABLE);
     }
 
-    @Override // com.facebook.fresco.p027ui.common.BaseControllerListener2, com.facebook.fresco.p027ui.common.ControllerListener2
+    @Override // com.facebook.fresco.ui.common.BaseControllerListener2, com.facebook.fresco.ui.common.ControllerListener2
     public void onFinalImageSet(String str, @Nullable ImageInfo imageInfo, @Nullable ControllerListener2.Extras extras) {
         long jNow = this.mClock.now();
         ImagePerfState imagePerfState = this.mImagePerfState;
@@ -85,7 +85,7 @@ public class ImagePerfStateManager extends BaseControllerListener2<ImageInfo> im
         updateStatus(imagePerfState, ImageLoadStatus.SUCCESS);
     }
 
-    @Override // com.facebook.fresco.p027ui.common.BaseControllerListener2, com.facebook.fresco.p027ui.common.ControllerListener2
+    @Override // com.facebook.fresco.ui.common.BaseControllerListener2, com.facebook.fresco.ui.common.ControllerListener2
     public void onFailure(String str, @Nullable Throwable th, @Nullable ControllerListener2.Extras extras) {
         long jNow = this.mClock.now();
         ImagePerfState imagePerfState = this.mImagePerfState;
@@ -97,7 +97,7 @@ public class ImagePerfStateManager extends BaseControllerListener2<ImageInfo> im
         reportViewInvisible(imagePerfState, jNow);
     }
 
-    @Override // com.facebook.fresco.p027ui.common.BaseControllerListener2, com.facebook.fresco.p027ui.common.ControllerListener2
+    @Override // com.facebook.fresco.ui.common.BaseControllerListener2, com.facebook.fresco.ui.common.ControllerListener2
     public void onRelease(String str, @Nullable ControllerListener2.Extras extras) {
         long jNow = this.mClock.now();
         ImagePerfState imagePerfState = this.mImagePerfState;
@@ -109,7 +109,7 @@ public class ImagePerfStateManager extends BaseControllerListener2<ImageInfo> im
         }
     }
 
-    @Override // com.facebook.fresco.p027ui.common.OnDrawControllerListener
+    @Override // com.facebook.fresco.ui.common.OnDrawControllerListener
     public void onImageDrawn(String str, ImageInfo imageInfo, DimensionsInfo dimensionsInfo) {
         ImagePerfState imagePerfState = this.mImagePerfState;
         imagePerfState.setControllerId(str);
@@ -155,7 +155,7 @@ public class ImagePerfStateManager extends BaseControllerListener2<ImageInfo> im
         }
     }
 
-    @Override // com.facebook.fresco.p027ui.common.BaseControllerListener2, com.facebook.fresco.p027ui.common.ControllerListener2
+    @Override // com.facebook.fresco.ui.common.BaseControllerListener2, com.facebook.fresco.ui.common.ControllerListener2
     public void onEmptyEvent(@Nullable Object obj) {
         ImagePerfState imagePerfState = this.mImagePerfState;
         ImageLoadStatus imageLoadStatus = ImageLoadStatus.EMPTY_EVENT;
@@ -167,7 +167,7 @@ public class ImagePerfStateManager extends BaseControllerListener2<ImageInfo> im
         }
     }
 
-    @Override // com.facebook.fresco.p027ui.common.VisibilityAware
+    @Override // com.facebook.fresco.ui.common.VisibilityAware
     public void reportVisible(boolean z) {
         onVisibilityChange(z);
     }

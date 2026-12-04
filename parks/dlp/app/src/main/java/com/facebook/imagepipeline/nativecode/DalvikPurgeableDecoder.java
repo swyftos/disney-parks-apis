@@ -21,7 +21,7 @@ import com.facebook.soloader.DoNotOptimize;
 import java.util.Locale;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @DoNotStrip
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public abstract class DalvikPurgeableDecoder implements PlatformDecoder {
@@ -119,7 +119,7 @@ public abstract class DalvikPurgeableDecoder implements PlatformDecoder {
                 bitmap.recycle();
                 throw new TooManyBitmapsException(String.format(Locale.US, "Attempted to pin a bitmap of size %d bytes. The current pool count is %d, the current pool size is %d bytes. The current pool max count is %d, the current pool max size is %d bytes.", Integer.valueOf(sizeInBytes), Integer.valueOf(this.mUnpooledBitmapsCounter.getCount()), Long.valueOf(this.mUnpooledBitmapsCounter.getSize()), Integer.valueOf(this.mUnpooledBitmapsCounter.getMaxCount()), Integer.valueOf(this.mUnpooledBitmapsCounter.getMaxSize())));
             }
-            return CloseableReference.m1347of(bitmap, this.mUnpooledBitmapsCounter.getReleaser());
+            return CloseableReference.of(bitmap, this.mUnpooledBitmapsCounter.getReleaser());
         } catch (Exception e) {
             bitmap.recycle();
             throw Throwables.propagate(e);

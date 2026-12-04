@@ -7,14 +7,14 @@ import ch.qos.logback.core.util.OptionHelper;
 import java.util.Iterator;
 import java.util.Stack;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class NodeToStringTransformer {
     final Node node;
     final PropertyContainer propertyContainer0;
     final PropertyContainer propertyContainer1;
 
-    /* JADX INFO: renamed from: ch.qos.logback.core.subst.NodeToStringTransformer$1 */
-    static /* synthetic */ class C17411 {
+    /* JADX INFO: renamed from: ch.qos.logback.core.subst.NodeToStringTransformer$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$ch$qos$logback$core$subst$Node$Type;
 
         static {
@@ -43,7 +43,7 @@ public class NodeToStringTransformer {
 
     private void compileNode(Node node, StringBuilder sb, Stack stack) {
         while (node != null) {
-            int i = C17411.$SwitchMap$ch$qos$logback$core$subst$Node$Type[node.type.ordinal()];
+            int i = AnonymousClass1.$SwitchMap$ch$qos$logback$core$subst$Node$Type[node.type.ordinal()];
             if (i == 1) {
                 handleLiteral(node, sb);
             } else if (i == 2) {

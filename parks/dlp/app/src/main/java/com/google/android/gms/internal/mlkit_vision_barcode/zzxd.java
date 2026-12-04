@@ -1,9 +1,6 @@
 package com.google.android.gms.internal.mlkit_vision_barcode;
 
-import androidx.media3.common.C0740C;
-import androidx.media3.exoplayer.audio.SilenceSkippingAudioProcessor;
-
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzxd extends zzxl {
     private int zza;
     private int zzb;
@@ -72,7 +69,7 @@ final class zzxd extends zzxl {
 
     @Override // com.google.android.gms.internal.mlkit_vision_barcode.zzxl
     public final zzxl zzh(long j) {
-        this.zzi = C0740C.DEFAULT_MAX_SEEK_TO_PREVIOUS_POSITION_MS;
+        this.zzi = 3000L;
         this.zzm = (short) (this.zzm | 256);
         return this;
     }
@@ -87,7 +84,7 @@ final class zzxd extends zzxl {
     @Override // com.google.android.gms.internal.mlkit_vision_barcode.zzxl
     public final zzxl zzj(float f) {
         this.zzk = 0.1f;
-        this.zzm = (short) (this.zzm | SilenceSkippingAudioProcessor.DEFAULT_SILENCE_THRESHOLD_LEVEL);
+        this.zzm = (short) (this.zzm | 1024);
         return this;
     }
 
@@ -141,7 +138,7 @@ final class zzxd extends zzxl {
         if ((this.zzm & 512) == 0) {
             sb.append(" enableZoomThreshold");
         }
-        if ((this.zzm & SilenceSkippingAudioProcessor.DEFAULT_SILENCE_THRESHOLD_LEVEL) == 0) {
+        if ((this.zzm & 1024) == 0) {
             sb.append(" zoomInThreshold");
         }
         if ((this.zzm & 2048) == 0) {

@@ -1,20 +1,20 @@
 package io.cucumber.core.model;
 
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonPointer;
 import java.io.File;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.Locale;
 import java.util.Objects;
-import org.apache.commons.lang3.SystemProperties;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class FeaturePath {
     public static URI parse(String str) {
         Objects.requireNonNull(str, "featureIdentifier may not be null");
         if (str.isEmpty()) {
             throw new IllegalArgumentException("featureIdentifier may not be empty");
         }
-        if ("classpath:".equals(str)) {
+        if (Classpath.CLASSPATH_SCHEME_PREFIX.equals(str)) {
             return rootPackage();
         }
         if (nonStandardPathSeparatorInUse(str)) {
@@ -42,7 +42,7 @@ public class FeaturePath {
     }
 
     private static boolean isWindowsOS() {
-        return normalize(System.getProperty(SystemProperties.OS_NAME)).contains("windows");
+        return normalize(System.getProperty("os.name")).contains("windows");
     }
 
     private static boolean pathContainsWindowsDrivePattern(String str) {
@@ -54,7 +54,7 @@ public class FeaturePath {
     }
 
     private static String replaceNonStandardPathSeparator(String str) {
-        return str.replace(File.separatorChar, '/');
+        return str.replace(File.separatorChar, JsonPointer.SEPARATOR);
     }
 
     private static boolean nonStandardPathSeparatorInUse(String str) {

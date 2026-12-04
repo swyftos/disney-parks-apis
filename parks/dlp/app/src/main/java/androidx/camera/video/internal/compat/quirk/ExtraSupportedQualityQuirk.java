@@ -16,11 +16,12 @@ import androidx.camera.video.internal.config.VideoConfigUtil;
 import androidx.camera.video.internal.encoder.VideoEncoderConfig;
 import androidx.camera.video.internal.encoder.VideoEncoderInfo;
 import androidx.camera.video.internal.utils.EncoderProfilesUtil;
+import androidx.media3.extractor.metadata.icy.IcyHeaders;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class ExtraSupportedQualityQuirk implements Quirk {
     static boolean load() {
         return isMotoC();
@@ -41,7 +42,7 @@ public class ExtraSupportedQualityQuirk implements Quirk {
     private Map getExtraEncoderProfilesForMotoC(CameraInfoInternal cameraInfoInternal, EncoderProfilesProvider encoderProfilesProvider, Function function) {
         EncoderProfilesProxy all;
         EncoderProfilesProxy.VideoProfileProxy firstVideoProfile;
-        if (!"1".equals(cameraInfoInternal.getCameraId()) || encoderProfilesProvider.hasProfile(4) || (firstVideoProfile = EncoderProfilesUtil.getFirstVideoProfile((all = encoderProfilesProvider.getAll(1)))) == null) {
+        if (!IcyHeaders.REQUEST_HEADER_ENABLE_METADATA_VALUE.equals(cameraInfoInternal.getCameraId()) || encoderProfilesProvider.hasProfile(4) || (firstVideoProfile = EncoderProfilesUtil.getFirstVideoProfile((all = encoderProfilesProvider.getAll(1)))) == null) {
             return null;
         }
         Range supportedBitrateRange = getSupportedBitrateRange(firstVideoProfile, function);

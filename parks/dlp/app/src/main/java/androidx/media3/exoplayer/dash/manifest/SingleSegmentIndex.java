@@ -1,9 +1,9 @@
 package androidx.media3.exoplayer.dash.manifest;
 
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.exoplayer.dash.DashSegmentIndex;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class SingleSegmentIndex implements DashSegmentIndex {
     private final RangedUri uri;
 
@@ -29,7 +29,7 @@ final class SingleSegmentIndex implements DashSegmentIndex {
 
     @Override // androidx.media3.exoplayer.dash.DashSegmentIndex
     public long getNextSegmentAvailableTimeUs(long j, long j2) {
-        return C0740C.TIME_UNSET;
+        return C.TIME_UNSET;
     }
 
     @Override // androidx.media3.exoplayer.dash.DashSegmentIndex

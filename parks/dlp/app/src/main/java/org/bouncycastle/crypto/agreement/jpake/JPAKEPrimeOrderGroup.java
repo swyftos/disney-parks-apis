@@ -1,26 +1,19 @@
 package org.bouncycastle.crypto.agreement.jpake;
 
-import com.facebook.common.callercontext.ContextChain;
 import java.math.BigInteger;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class JPAKEPrimeOrderGroup {
-
-    /* JADX INFO: renamed from: g */
-    private final BigInteger f4136g;
-
-    /* JADX INFO: renamed from: p */
-    private final BigInteger f4137p;
-
-    /* JADX INFO: renamed from: q */
-    private final BigInteger f4138q;
+    private final BigInteger g;
+    private final BigInteger p;
+    private final BigInteger q;
 
     public JPAKEPrimeOrderGroup(BigInteger bigInteger, BigInteger bigInteger2, BigInteger bigInteger3) {
         this(bigInteger, bigInteger2, bigInteger3, false);
     }
 
     JPAKEPrimeOrderGroup(BigInteger bigInteger, BigInteger bigInteger2, BigInteger bigInteger3, boolean z) {
-        JPAKEUtil.validateNotNull(bigInteger, ContextChain.TAG_PRODUCT);
+        JPAKEUtil.validateNotNull(bigInteger, "p");
         JPAKEUtil.validateNotNull(bigInteger2, "q");
         JPAKEUtil.validateNotNull(bigInteger3, "g");
         if (!z) {
@@ -41,20 +34,20 @@ public class JPAKEPrimeOrderGroup {
                 throw new IllegalArgumentException("q must be prime");
             }
         }
-        this.f4137p = bigInteger;
-        this.f4138q = bigInteger2;
-        this.f4136g = bigInteger3;
+        this.p = bigInteger;
+        this.q = bigInteger2;
+        this.g = bigInteger3;
     }
 
     public BigInteger getG() {
-        return this.f4136g;
+        return this.g;
     }
 
     public BigInteger getP() {
-        return this.f4137p;
+        return this.p;
     }
 
     public BigInteger getQ() {
-        return this.f4138q;
+        return this.q;
     }
 }

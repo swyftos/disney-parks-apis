@@ -1,9 +1,8 @@
 package com.urbanairship.android.layout.info;
 
 import androidx.annotation.RestrictTo;
-import androidx.camera.video.AudioStats;
-import ch.qos.logback.core.CoreConstants;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import com.google.maps.android.heatmaps.HeatmapTileProvider;
+import com.google.protobuf.RuntimeVersion;
 import com.urbanairship.android.layout.property.ViewType;
 import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonList;
@@ -21,8 +20,8 @@ import kotlin.jvm.internal.SourceDebugExtension;
 import kotlin.reflect.KClass;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000F\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b7\u0018\u0000 \u00032\u00020\u0001:\u0001\u0003B\u0007\b\u0004¢\u0006\u0002\u0010\u0002\u0082\u0001\u000e\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011¨\u0006\u0012"}, m1836d2 = {"Lcom/urbanairship/android/layout/info/ViewInfo;", "Lcom/urbanairship/android/layout/info/View;", "()V", "Companion", "Lcom/urbanairship/android/layout/info/BaseCheckableInfo;", "Lcom/urbanairship/android/layout/info/ButtonInfo;", "Lcom/urbanairship/android/layout/info/CheckableInfo;", "Lcom/urbanairship/android/layout/info/CustomViewInfo;", "Lcom/urbanairship/android/layout/info/EmptyInfo;", "Lcom/urbanairship/android/layout/info/IconViewInfo;", "Lcom/urbanairship/android/layout/info/LabelInfo;", "Lcom/urbanairship/android/layout/info/MediaInfo;", "Lcom/urbanairship/android/layout/info/PagerIndicatorInfo;", "Lcom/urbanairship/android/layout/info/ScoreInfo;", "Lcom/urbanairship/android/layout/info/StoryIndicatorInfo;", "Lcom/urbanairship/android/layout/info/TextInputInfo;", "Lcom/urbanairship/android/layout/info/ViewGroupInfo;", "Lcom/urbanairship/android/layout/info/WebViewInfo;", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
+@Metadata(d1 = {"\u0000F\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b7\u0018\u0000 \u00032\u00020\u0001:\u0001\u0003B\u0007\b\u0004¢\u0006\u0002\u0010\u0002\u0082\u0001\u000e\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011¨\u0006\u0012"}, d2 = {"Lcom/urbanairship/android/layout/info/ViewInfo;", "Lcom/urbanairship/android/layout/info/View;", "()V", "Companion", "Lcom/urbanairship/android/layout/info/BaseCheckableInfo;", "Lcom/urbanairship/android/layout/info/ButtonInfo;", "Lcom/urbanairship/android/layout/info/CheckableInfo;", "Lcom/urbanairship/android/layout/info/CustomViewInfo;", "Lcom/urbanairship/android/layout/info/EmptyInfo;", "Lcom/urbanairship/android/layout/info/IconViewInfo;", "Lcom/urbanairship/android/layout/info/LabelInfo;", "Lcom/urbanairship/android/layout/info/MediaInfo;", "Lcom/urbanairship/android/layout/info/PagerIndicatorInfo;", "Lcom/urbanairship/android/layout/info/ScoreInfo;", "Lcom/urbanairship/android/layout/info/StoryIndicatorInfo;", "Lcom/urbanairship/android/layout/info/TextInputInfo;", "Lcom/urbanairship/android/layout/info/ViewGroupInfo;", "Lcom/urbanairship/android/layout/info/WebViewInfo;", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public abstract class ViewInfo implements View {
 
@@ -40,12 +39,12 @@ public abstract class ViewInfo implements View {
         return INSTANCE.viewInfoFromJson(jsonMap);
     }
 
-    @Metadata(m1835d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0087\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0010\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006H\u0007¨\u0006\u0007"}, m1836d2 = {"Lcom/urbanairship/android/layout/info/ViewInfo$Companion;", "", "()V", "viewInfoFromJson", "Lcom/urbanairship/android/layout/info/ViewInfo;", "json", "Lcom/urbanairship/json/JsonMap;", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0087\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0010\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006H\u0007¨\u0006\u0007"}, d2 = {"Lcom/urbanairship/android/layout/info/ViewInfo$Companion;", "", "()V", "viewInfoFromJson", "Lcom/urbanairship/android/layout/info/ViewInfo;", "json", "Lcom/urbanairship/json/JsonMap;", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
     @SourceDebugExtension({"SMAP\nViewInfo.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ViewInfo.kt\ncom/urbanairship/android/layout/info/ViewInfo$Companion\n+ 2 JsonExtensions.kt\ncom/urbanairship/json/JsonExtensionsKt\n*L\n1#1,944:1\n44#2,15:945\n44#2,15:960\n*S KotlinDebug\n*F\n+ 1 ViewInfo.kt\ncom/urbanairship/android/layout/info/ViewInfo$Companion\n*L\n97#1:945,15\n130#1:960,15\n*E\n"})
     public static final class Companion {
 
-        @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
         public /* synthetic */ class WhenMappings {
             public static final /* synthetic */ int[] $EnumSwitchMapping$0;
 
@@ -187,6 +186,8 @@ public abstract class ViewInfo implements View {
             this();
         }
 
+        /* JADX INFO: Thrown type has an unknown type hierarchy: com.urbanairship.json.JsonException */
+        /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
         /* JADX WARN: Code duplicated, block: B:101:0x0223  */
         /* JADX WARN: Code duplicated, block: B:103:0x0229  */
         /* JADX WARN: Code duplicated, block: B:104:0x022d  */
@@ -258,20 +259,20 @@ public abstract class ViewInfo implements View {
         /* JADX WARN: Instruction removed from duplicated block: B:122:0x02d9, please report this as an issue */
         @JvmStatic
         @NotNull
-        public final ViewInfo viewInfoFromJson(@NotNull JsonMap json) throws JsonException {
+        public final ViewInfo viewInfoFromJson(@NotNull JsonMap json) throws NoWhenBranchMatchedException, JsonException {
             String str;
             String strOptString;
             StringBuilder sb;
             JsonValue jsonValue;
             KClass orCreateKotlinClass;
             String strOptString2;
-            Object jsonValue2;
-            Object objOptMap;
-            Object objOptList;
+            JsonValue jsonValue2;
+            JsonMap jsonMapOptMap;
+            JsonList jsonListOptList;
             Intrinsics.checkNotNullParameter(json, "json");
             JsonValue jsonValue3 = json.get("type");
             if (jsonValue3 == null) {
-                throw new JsonException("Missing required field: 'type" + CoreConstants.SINGLE_QUOTE_CHAR);
+                throw new JsonException("Missing required field: 'type'");
             }
             KClass orCreateKotlinClass2 = Reflection.getOrCreateKotlinClass(String.class);
             if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(String.class))) {
@@ -289,36 +290,36 @@ public abstract class ViewInfo implements View {
                     } else {
                         str = "' for field '";
                         if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                            strOptString = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue3.getLong(0L)));
+                            strOptString = (String) ULong.box-impl(ULong.constructor-impl(jsonValue3.getLong(0L)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                            strOptString = (String) Double.valueOf(jsonValue3.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                            strOptString = (String) Double.valueOf(jsonValue3.getDouble(0.0d));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                            strOptString = (String) Float.valueOf(jsonValue3.getFloat(BitmapDescriptorFactory.HUE_RED));
+                            strOptString = (String) Float.valueOf(jsonValue3.getFloat(0.0f));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class))) {
                             strOptString = (String) Integer.valueOf(jsonValue3.getInt(0));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                            strOptString = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue3.getInt(0)));
+                            strOptString = (String) UInt.box-impl(UInt.constructor-impl(jsonValue3.getInt(0)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                            Object objOptList2 = jsonValue3.optList();
-                            if (objOptList2 == null) {
+                            JsonList jsonListOptList2 = jsonValue3.optList();
+                            if (jsonListOptList2 == null) {
                                 throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                             }
-                            strOptString = (String) objOptList2;
+                            strOptString = (String) jsonListOptList2;
                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                            Object objOptMap2 = jsonValue3.optMap();
-                            if (objOptMap2 == null) {
+                            JsonMap jsonMapOptMap2 = jsonValue3.optMap();
+                            if (jsonMapOptMap2 == null) {
                                 throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                             }
-                            strOptString = (String) objOptMap2;
+                            strOptString = (String) jsonMapOptMap2;
                         } else {
                             if (!Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "type" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "type'");
                             }
-                            Object jsonValue4 = jsonValue3.toJsonValue();
+                            String jsonValue4 = jsonValue3.toJsonValue();
                             if (jsonValue4 == null) {
                                 throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                             }
-                            strOptString = (String) jsonValue4;
+                            strOptString = jsonValue4;
                         }
                     }
                     switch (WhenMappings.$EnumSwitchMapping$0[ViewType.from(strOptString).ordinal()]) {
@@ -360,7 +361,7 @@ public abstract class ViewInfo implements View {
                             return new CheckboxControllerInfo(json);
                         case 19:
                             return new CheckboxInfo(json);
-                        case 20:
+                        case HeatmapTileProvider.DEFAULT_RADIUS /* 20 */:
                             return new ToggleInfo(json);
                         case 21:
                             return new BasicToggleLayoutInfo(json);
@@ -372,7 +373,7 @@ public abstract class ViewInfo implements View {
                             return new RadioInputControllerInfo(json);
                         case 25:
                             return new RadioInputInfo(json);
-                        case 26:
+                        case RuntimeVersion.MINOR /* 26 */:
                             return new TextInputInfo(json);
                         case 27:
                             return new ScoreInfo(json);
@@ -389,7 +390,7 @@ public abstract class ViewInfo implements View {
                             sb.append("Unknown view type! '");
                             jsonValue = json.get("type");
                             if (jsonValue != null) {
-                                throw new JsonException("Missing required field: 'type" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException("Missing required field: 'type'");
                             }
                             orCreateKotlinClass = Reflection.getOrCreateKotlinClass(String.class);
                             if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(String.class))) {
@@ -407,30 +408,30 @@ public abstract class ViewInfo implements View {
                             } else if (!Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                                 strOptString2 = (String) Long.valueOf(jsonValue.getLong(0L));
                             } else if (!Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                strOptString2 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue.getLong(0L)));
+                                strOptString2 = (String) ULong.box-impl(ULong.constructor-impl(jsonValue.getLong(0L)));
                             } else if (!Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                strOptString2 = (String) Double.valueOf(jsonValue.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                strOptString2 = (String) Double.valueOf(jsonValue.getDouble(0.0d));
                             } else if (!Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                strOptString2 = (String) Float.valueOf(jsonValue.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                strOptString2 = (String) Float.valueOf(jsonValue.getFloat(0.0f));
                             } else if (!Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                 strOptString2 = (String) Integer.valueOf(jsonValue.getInt(0));
                             } else if (!Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                strOptString2 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue.getInt(0)));
+                                strOptString2 = (String) UInt.box-impl(UInt.constructor-impl(jsonValue.getInt(0)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                                objOptList = jsonValue.optList();
-                                if (objOptList == null) {
+                                jsonListOptList = jsonValue.optList();
+                                if (jsonListOptList == null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                 }
-                                strOptString2 = (String) objOptList;
+                                strOptString2 = (String) jsonListOptList;
                             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                                objOptMap = jsonValue.optMap();
-                                if (objOptMap == null) {
+                                jsonMapOptMap = jsonValue.optMap();
+                                if (jsonMapOptMap == null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                 }
-                                strOptString2 = (String) objOptMap;
+                                strOptString2 = (String) jsonMapOptMap;
                             } else {
                                 if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                    throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "type" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                    throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "type'");
                                 }
                                 jsonValue2 = jsonValue.toJsonValue();
                                 if (jsonValue2 == null) {
@@ -439,7 +440,7 @@ public abstract class ViewInfo implements View {
                                 strOptString2 = (String) jsonValue2;
                             }
                             sb.append(strOptString2);
-                            sb.append(CoreConstants.SINGLE_QUOTE_CHAR);
+                            sb.append('\'');
                             throw new JsonException(sb.toString());
                         default:
                             throw new NoWhenBranchMatchedException();
@@ -490,7 +491,7 @@ public abstract class ViewInfo implements View {
                     return new CheckboxControllerInfo(json);
                 case 19:
                     return new CheckboxInfo(json);
-                case 20:
+                case HeatmapTileProvider.DEFAULT_RADIUS /* 20 */:
                     return new ToggleInfo(json);
                 case 21:
                     return new BasicToggleLayoutInfo(json);
@@ -502,7 +503,7 @@ public abstract class ViewInfo implements View {
                     return new RadioInputControllerInfo(json);
                 case 25:
                     return new RadioInputInfo(json);
-                case 26:
+                case RuntimeVersion.MINOR /* 26 */:
                     return new TextInputInfo(json);
                 case 27:
                     return new ScoreInfo(json);
@@ -519,7 +520,7 @@ public abstract class ViewInfo implements View {
                     sb.append("Unknown view type! '");
                     jsonValue = json.get("type");
                     if (jsonValue != null) {
-                        throw new JsonException("Missing required field: 'type" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Missing required field: 'type'");
                     }
                     orCreateKotlinClass = Reflection.getOrCreateKotlinClass(String.class);
                     if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(String.class))) {
@@ -537,30 +538,30 @@ public abstract class ViewInfo implements View {
                     } else if (!Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                         strOptString2 = (String) Long.valueOf(jsonValue.getLong(0L));
                     } else if (!Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                        strOptString2 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue.getLong(0L)));
+                        strOptString2 = (String) ULong.box-impl(ULong.constructor-impl(jsonValue.getLong(0L)));
                     } else if (!Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        strOptString2 = (String) Double.valueOf(jsonValue.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        strOptString2 = (String) Double.valueOf(jsonValue.getDouble(0.0d));
                     } else if (!Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                        strOptString2 = (String) Float.valueOf(jsonValue.getFloat(BitmapDescriptorFactory.HUE_RED));
+                        strOptString2 = (String) Float.valueOf(jsonValue.getFloat(0.0f));
                     } else if (!Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
                         strOptString2 = (String) Integer.valueOf(jsonValue.getInt(0));
                     } else if (!Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                        strOptString2 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue.getInt(0)));
+                        strOptString2 = (String) UInt.box-impl(UInt.constructor-impl(jsonValue.getInt(0)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                        objOptList = jsonValue.optList();
-                        if (objOptList == null) {
+                        jsonListOptList = jsonValue.optList();
+                        if (jsonListOptList == null) {
                             throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                         }
-                        strOptString2 = (String) objOptList;
+                        strOptString2 = (String) jsonListOptList;
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                        objOptMap = jsonValue.optMap();
-                        if (objOptMap == null) {
+                        jsonMapOptMap = jsonValue.optMap();
+                        if (jsonMapOptMap == null) {
                             throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                         }
-                        strOptString2 = (String) objOptMap;
+                        strOptString2 = (String) jsonMapOptMap;
                     } else {
                         if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                            throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "type" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "type'");
                         }
                         jsonValue2 = jsonValue.toJsonValue();
                         if (jsonValue2 == null) {
@@ -569,7 +570,7 @@ public abstract class ViewInfo implements View {
                         strOptString2 = (String) jsonValue2;
                     }
                     sb.append(strOptString2);
-                    sb.append(CoreConstants.SINGLE_QUOTE_CHAR);
+                    sb.append('\'');
                     throw new JsonException(sb.toString());
                 default:
                     throw new NoWhenBranchMatchedException();

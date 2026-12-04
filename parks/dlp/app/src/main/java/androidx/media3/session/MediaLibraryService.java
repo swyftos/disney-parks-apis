@@ -20,7 +20,7 @@ import com.google.common.util.concurrent.ListenableFuture;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public abstract class MediaLibraryService extends MediaSessionService {
     public static final String SERVICE_INTERFACE = "androidx.media3.session.MediaLibraryService";
 
@@ -54,7 +54,6 @@ public abstract class MediaLibraryService extends MediaSessionService {
 
             default ListenableFuture<LibraryResult<Void>> onSubscribe(final MediaLibrarySession mediaLibrarySession, final MediaSession.ControllerInfo controllerInfo, final String str, @Nullable final LibraryParams libraryParams) {
                 return Util.transformFutureAsync(onGetItem(mediaLibrarySession, controllerInfo, str), new AsyncFunction() { // from class: androidx.media3.session.MediaLibraryService$MediaLibrarySession$Callback$$ExternalSyntheticLambda0
-                    @Override // com.google.common.util.concurrent.AsyncFunction
                     public final ListenableFuture apply(Object obj) {
                         return MediaLibraryService.MediaLibrarySession.Callback.lambda$onSubscribe$0(controllerInfo, mediaLibrarySession, str, libraryParams, (LibraryResult) obj);
                     }
@@ -163,11 +162,11 @@ public abstract class MediaLibraryService extends MediaSessionService {
             }
 
             /* JADX INFO: renamed from: build, reason: merged with bridge method [inline-methods] */
-            public MediaLibrarySession m2615build() {
+            public MediaLibrarySession m497build() {
                 if (this.bitmapLoader == null) {
                     this.bitmapLoader = new CacheBitmapLoader(new DataSourceBitmapLoader(this.context));
                 }
-                return new MediaLibrarySession(this.context, this.f143id, this.player, this.sessionActivity, this.customLayout, this.callback, this.tokenExtras, this.sessionExtras, (androidx.media3.common.util.BitmapLoader) Assertions.checkNotNull(this.bitmapLoader), this.playIfSuppressed, this.isPeriodicPositionUpdateEnabled, this.libraryErrorReplicationMode);
+                return new MediaLibrarySession(this.context, this.id, this.player, this.sessionActivity, this.customLayout, this.callback, this.tokenExtras, this.sessionExtras, (androidx.media3.common.util.BitmapLoader) Assertions.checkNotNull(this.bitmapLoader), this.playIfSuppressed, this.isPeriodicPositionUpdateEnabled, this.libraryErrorReplicationMode);
             }
         }
 

@@ -13,9 +13,8 @@ import com.fasterxml.jackson.databind.jsontype.TypeSerializer;
 import com.fasterxml.jackson.databind.util.TokenBuffer;
 import java.io.IOException;
 import java.lang.reflect.Type;
-import org.apache.commons.codec.language.p167bm.Languages;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @JacksonStdImpl
 public class TokenBufferSerializer extends StdSerializer<TokenBuffer> {
     public TokenBufferSerializer() {
@@ -36,7 +35,7 @@ public class TokenBufferSerializer extends StdSerializer<TokenBuffer> {
 
     @Override // com.fasterxml.jackson.databind.ser.std.StdSerializer, com.fasterxml.jackson.databind.jsonschema.SchemaAware
     public JsonNode getSchema(SerializerProvider serializerProvider, Type type) {
-        return createSchemaNode(Languages.ANY, true);
+        return createSchemaNode("any", true);
     }
 
     @Override // com.fasterxml.jackson.databind.ser.std.StdSerializer, com.fasterxml.jackson.databind.JsonSerializer, com.fasterxml.jackson.databind.jsonFormatVisitors.JsonFormatVisitable

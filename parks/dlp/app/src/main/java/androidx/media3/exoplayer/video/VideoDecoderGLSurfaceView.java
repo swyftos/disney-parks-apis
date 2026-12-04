@@ -11,7 +11,6 @@ import androidx.media3.common.util.GlProgram;
 import androidx.media3.common.util.GlUtil;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.decoder.VideoDecoderOutputBuffer;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.nio.Buffer;
 import java.nio.ByteBuffer;
 import java.nio.FloatBuffer;
@@ -19,7 +18,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import javax.microedition.khronos.egl.EGLConfig;
 import javax.microedition.khronos.opengles.GL10;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class VideoDecoderGLSurfaceView extends GLSurfaceView implements VideoDecoderOutputBufferRenderer {
     public static final /* synthetic */ int $r8$clinit = 0;
@@ -54,9 +53,9 @@ public final class VideoDecoderGLSurfaceView extends GLSurfaceView implements Vi
         private GlProgram program;
         private VideoDecoderOutputBuffer renderedOutputBuffer;
         private final GLSurfaceView surfaceView;
-        private static final float[] kColorConversion601 = {1.164f, 1.164f, 1.164f, BitmapDescriptorFactory.HUE_RED, -0.392f, 2.017f, 1.596f, -0.813f, BitmapDescriptorFactory.HUE_RED};
-        private static final float[] kColorConversion709 = {1.164f, 1.164f, 1.164f, BitmapDescriptorFactory.HUE_RED, -0.213f, 2.112f, 1.793f, -0.533f, BitmapDescriptorFactory.HUE_RED};
-        private static final float[] kColorConversion2020 = {1.168f, 1.168f, 1.168f, BitmapDescriptorFactory.HUE_RED, -0.188f, 2.148f, 1.683f, -0.652f, BitmapDescriptorFactory.HUE_RED};
+        private static final float[] kColorConversion601 = {1.164f, 1.164f, 1.164f, 0.0f, -0.392f, 2.017f, 1.596f, -0.813f, 0.0f};
+        private static final float[] kColorConversion709 = {1.164f, 1.164f, 1.164f, 0.0f, -0.213f, 2.112f, 1.793f, -0.533f, 0.0f};
+        private static final float[] kColorConversion2020 = {1.168f, 1.168f, 1.168f, 0.0f, -0.188f, 2.148f, 1.683f, -0.652f, 0.0f};
         private static final String[] TEXTURE_UNIFORMS = {"y_tex", "u_tex", "v_tex"};
         private static final FloatBuffer TEXTURE_VERTICES = GlUtil.createBuffer(new float[]{-1.0f, 1.0f, -1.0f, -1.0f, 1.0f, 1.0f, 1.0f, -1.0f});
         private final int[] yuvTextures = new int[3];
@@ -140,7 +139,7 @@ public final class VideoDecoderGLSurfaceView extends GLSurfaceView implements Vi
                 if (this.previousWidths[i7] != iArr2[i7] || this.previousStrides[i7] != iArr[i7]) {
                     Assertions.checkState(iArr[i7] != 0);
                     float f = iArr2[i7] / iArr[i7];
-                    this.textureCoords[i7] = GlUtil.createBuffer(new float[]{BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, 1.0f, f, BitmapDescriptorFactory.HUE_RED, f, 1.0f});
+                    this.textureCoords[i7] = GlUtil.createBuffer(new float[]{0.0f, 0.0f, 0.0f, 1.0f, f, 0.0f, f, 1.0f});
                     GLES20.glVertexAttribPointer(this.texLocations[i7], 2, 5126, false, 0, (Buffer) this.textureCoords[i7]);
                     this.previousWidths[i7] = iArr2[i7];
                     this.previousStrides[i7] = iArr[i7];

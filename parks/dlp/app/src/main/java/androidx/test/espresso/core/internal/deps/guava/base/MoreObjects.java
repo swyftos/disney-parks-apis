@@ -1,8 +1,9 @@
 package androidx.test.espresso.core.internal.deps.guava.base;
 
+import ch.qos.logback.core.CoreConstants;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class MoreObjects {
 
     public static final class ToStringHelper {
@@ -52,7 +53,7 @@ public final class MoreObjects {
             boolean z = this.omitNullValues;
             StringBuilder sb = new StringBuilder(32);
             sb.append(this.className);
-            sb.append('{');
+            sb.append(CoreConstants.CURLY_LEFT);
             String str = "";
             for (ValueHolder valueHolder = this.holderHead.next; valueHolder != null; valueHolder = valueHolder.next) {
                 Object obj = valueHolder.value;
@@ -72,7 +73,7 @@ public final class MoreObjects {
                     str = ", ";
                 }
             }
-            sb.append('}');
+            sb.append(CoreConstants.CURLY_RIGHT);
             return sb.toString();
         }
 

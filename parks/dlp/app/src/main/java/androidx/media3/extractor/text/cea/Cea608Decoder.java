@@ -7,36 +7,31 @@ import android.text.style.ForegroundColorSpan;
 import android.text.style.StyleSpan;
 import android.text.style.UnderlineSpan;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AppCompatDelegate;
+import androidx.constraintlayout.core.motion.utils.TypedValues;
 import androidx.core.internal.view.SupportMenu;
-import androidx.media3.common.C0740C;
+import androidx.core.location.LocationRequestCompat;
+import androidx.core.view.InputDeviceCompat;
+import androidx.core.view.MotionEventCompat;
+import androidx.media3.common.C;
 import androidx.media3.common.MimeTypes;
 import androidx.media3.common.text.Cue;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.Log;
 import androidx.media3.common.util.ParsableByteArray;
 import androidx.media3.common.util.UnstableApi;
-import androidx.media3.extractor.p007ts.PsExtractor;
+import androidx.media3.extractor.metadata.dvbsi.AppInfoTableDecoder;
 import androidx.media3.extractor.text.Subtitle;
 import androidx.media3.extractor.text.SubtitleDecoderException;
 import androidx.media3.extractor.text.SubtitleInputBuffer;
 import androidx.media3.extractor.text.SubtitleOutputBuffer;
-import androidx.recyclerview.widget.ItemTouchHelper;
-import ch.qos.logback.core.net.SyslogConstants;
-import com.contentsquare.android.api.Currencies;
-import com.facebook.imageutils.JfifUtil;
-import com.fasterxml.jackson.dataformat.cbor.CBORConstants;
-import com.google.common.base.Ascii;
-import com.google.mlkit.common.MlKitException;
-import com.microsoft.appcenter.crashes.utils.ErrorLogHelper;
+import androidx.media3.extractor.ts.PsExtractor;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import okhttp3.internal.p166ws.WebSocketProtocol;
-import org.bouncycastle.bcpg.PublicKeyAlgorithmTags;
-import org.bouncycastle.math.Primes;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class Cea608Decoder extends CeaDecoder {
     public static final long MIN_DATA_CHANNEL_TIMEOUT_MS = 16000;
@@ -56,11 +51,11 @@ public final class Cea608Decoder extends CeaDecoder {
     private final long validDataChannelTimeoutUs;
     private static final int[] ROW_INDICES = {11, 1, 3, 12, 14, 5, 7, 9};
     private static final int[] COLUMN_INDICES = {0, 4, 8, 12, 16, 20, 24, 28};
-    private static final int[] STYLE_COLORS = {-1, -16711936, -16776961, -16711681, SupportMenu.CATEGORY_MASK, -256, -65281};
-    private static final int[] BASIC_CHARACTER_SET = {32, 33, 34, 35, 36, 37, 38, 39, 40, 41, JfifUtil.MARKER_APP1, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 233, 93, 237, 243, ItemTouchHelper.Callback.DEFAULT_SWIPE_ANIMATION_DURATION, 97, 98, 99, 100, 101, 102, PublicKeyAlgorithmTags.EXPERIMENTAL_4, 104, 105, PublicKeyAlgorithmTags.EXPERIMENTAL_7, PublicKeyAlgorithmTags.EXPERIMENTAL_8, 108, 109, PublicKeyAlgorithmTags.EXPERIMENTAL_11, 111, SyslogConstants.LOG_ALERT, 113, 114, 115, 116, 117, 118, 119, SyslogConstants.LOG_CLOCK, 121, 122, 231, 247, 209, 241, 9632};
-    private static final int[] SPECIAL_CHARACTER_SET = {Currencies.KMF, SyslogConstants.LOG_LOCAL6, PsExtractor.PRIVATE_STREAM_1, Currencies.HRK, 8482, 162, 163, 9834, 224, 32, Currencies.ERN, 226, 234, Currencies.FKP, 244, 251};
-    private static final int[] SPECIAL_ES_FR_CHARACTER_SET = {193, MlKitException.CODE_SCANNER_CANCELLED, Primes.SMALL_FACTOR_LIMIT, JfifUtil.MARKER_SOS, 220, 252, 8216, 161, 42, 39, 8212, 169, 8480, 8226, 8220, 8221, 192, 194, 199, 200, MlKitException.CODE_SCANNER_CAMERA_PERMISSION_NOT_GRANTED, 203, 235, MlKitException.CODE_SCANNER_PIPELINE_INFERENCE_ERROR, MlKitException.CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD, 239, 212, JfifUtil.MARKER_EOI, 249, 219, 171, 187};
-    private static final int[] SPECIAL_PT_DE_CHARACTER_SET = {195, 227, MlKitException.CODE_SCANNER_PIPELINE_INITIALIZATION_ERROR, MlKitException.CODE_SCANNER_TASK_IN_PROGRESS, 236, 210, Currencies.FJD, 213, 245, 123, ErrorLogHelper.MAX_PROPERTY_ITEM_LENGTH, 92, 94, 95, Currencies.CAD, WebSocketProtocol.PAYLOAD_SHORT, 196, 228, Currencies.DOP, 246, 223, 165, 164, 9474, 197, 229, JfifUtil.MARKER_SOI, 248, 9484, 9488, 9492, 9496};
+    private static final int[] STYLE_COLORS = {-1, -16711936, -16776961, -16711681, SupportMenu.CATEGORY_MASK, InputDeviceCompat.SOURCE_ANY, -65281};
+    private static final int[] BASIC_CHARACTER_SET = {32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 225, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 233, 93, 237, 243, 250, 97, 98, 99, 100, TypedValues.TYPE_TARGET, LocationRequestCompat.QUALITY_BALANCED_POWER_ACCURACY, 103, LocationRequestCompat.QUALITY_LOW_POWER, 105, 106, 107, AppCompatDelegate.FEATURE_SUPPORT_ACTION_BAR, AppCompatDelegate.FEATURE_SUPPORT_ACTION_BAR_OVERLAY, 110, 111, 112, 113, 114, 115, AppInfoTableDecoder.APPLICATION_INFORMATION_TABLE_ID, 117, 118, 119, 120, 121, 122, 231, 247, 209, 241, 9632};
+    private static final int[] SPECIAL_CHARACTER_SET = {174, 176, PsExtractor.PRIVATE_STREAM_1, 191, 8482, 162, 163, 9834, 224, 32, 232, 226, 234, 238, 244, 251};
+    private static final int[] SPECIAL_ES_FR_CHARACTER_SET = {193, 201, 211, 218, 220, 252, 8216, 161, 42, 39, 8212, 169, 8480, 8226, 8220, 8221, PsExtractor.AUDIO_STREAM, 194, 199, 200, 202, 203, 235, 206, 207, 239, 212, 217, 249, 219, 171, 187};
+    private static final int[] SPECIAL_PT_DE_CHARACTER_SET = {195, 227, 205, 204, 236, 210, 242, 213, 245, 123, 125, 92, 94, 95, 124, 126, 196, 228, 214, 246, 223, 165, 164, 9474, 197, 229, 216, 248, 9484, 9488, 9492, 9496};
     private static final boolean[] ODD_PARITY_BYTE_TABLE = {false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false, false, true, true, false, true, false, false, true, false, true, true, false, true, false, false, true, true, false, false, true, false, true, true, false};
     private final ParsableByteArray ccData = new ParsableByteArray();
     private final ArrayList cueBuilders = new ArrayList();
@@ -76,7 +71,7 @@ public final class Cea608Decoder extends CeaDecoder {
     }
 
     private static boolean isExtendedWestEuropeanChar(byte b, byte b2) {
-        return (b & CBORConstants.BYTE_NULL) == 18 && (b2 & 224) == 32;
+        return (b & 246) == 18 && (b2 & 224) == 32;
     }
 
     private static boolean isMidrowCtrlCode(byte b, byte b2) {
@@ -84,7 +79,7 @@ public final class Cea608Decoder extends CeaDecoder {
     }
 
     private static boolean isMiscCode(byte b, byte b2) {
-        return (b & CBORConstants.BYTE_NULL) == 20 && (b2 & 240) == 32;
+        return (b & 246) == 20 && (b2 & 240) == 32;
     }
 
     private static boolean isPreambleAddressCode(byte b, byte b2) {
@@ -96,7 +91,7 @@ public final class Cea608Decoder extends CeaDecoder {
     }
 
     private static boolean isServiceSwitchCommand(byte b) {
-        return (b & CBORConstants.BYTE_NULL) == 20;
+        return (b & 246) == 20;
     }
 
     private static boolean isSpecialNorthAmericanChar(byte b, byte b2) {
@@ -132,11 +127,11 @@ public final class Cea608Decoder extends CeaDecoder {
     }
 
     public Cea608Decoder(String str, int i, long j) {
-        if (j != C0740C.TIME_UNSET) {
+        if (j != C.TIME_UNSET) {
             Assertions.checkArgument(j >= MIN_DATA_CHANNEL_TIMEOUT_MS);
             this.validDataChannelTimeoutUs = j * 1000;
         } else {
-            this.validDataChannelTimeoutUs = C0740C.TIME_UNSET;
+            this.validDataChannelTimeoutUs = C.TIME_UNSET;
         }
         this.packetLength = MimeTypes.APPLICATION_MP4CEA608.equals(str) ? 2 : 3;
         if (i == 1) {
@@ -152,14 +147,14 @@ public final class Cea608Decoder extends CeaDecoder {
             this.selectedChannel = 1;
             this.selectedField = 1;
         } else {
-            Log.m230w("Cea608Decoder", "Invalid channel. Defaulting to CC1.");
+            Log.w("Cea608Decoder", "Invalid channel. Defaulting to CC1.");
             this.selectedChannel = 0;
             this.selectedField = 0;
         }
         setCaptionMode(0);
         resetCueBuilders();
         this.isInCaptionService = true;
-        this.lastCueUpdateUs = C0740C.TIME_UNSET;
+        this.lastCueUpdateUs = C.TIME_UNSET;
     }
 
     @Override // androidx.media3.decoder.Decoder
@@ -181,7 +176,7 @@ public final class Cea608Decoder extends CeaDecoder {
         this.repeatableControlCc2 = (byte) 0;
         this.currentChannel = 0;
         this.isInCaptionService = true;
-        this.lastCueUpdateUs = C0740C.TIME_UNSET;
+        this.lastCueUpdateUs = C.TIME_UNSET;
     }
 
     /* JADX WARN: Can't rename method to resolve collision */
@@ -197,7 +192,7 @@ public final class Cea608Decoder extends CeaDecoder {
             return null;
         }
         this.cues = Collections.emptyList();
-        this.lastCueUpdateUs = C0740C.TIME_UNSET;
+        this.lastCueUpdateUs = C.TIME_UNSET;
         availableOutputBuffer.setContent(getPositionUs(), createSubtitle(), Long.MAX_VALUE);
         return availableOutputBuffer;
     }
@@ -332,7 +327,7 @@ public final class Cea608Decoder extends CeaDecoder {
             }
             this.currentCueBuilder.row = i;
         }
-        boolean z = (b2 & Ascii.DLE) == 16;
+        boolean z = (b2 & 16) == 16;
         boolean z2 = (b2 & 1) == 1;
         int i2 = (b2 >> 1) & 7;
         this.currentCueBuilder.setStyle(z ? 8 : i2, z2);
@@ -348,7 +343,7 @@ public final class Cea608Decoder extends CeaDecoder {
         }
         if (b != 41) {
             switch (b) {
-                case 37:
+                case MotionEventCompat.AXIS_GENERIC_6 /* 37 */:
                     setCaptionMode(1);
                     setCaptionRowCount(2);
                     break;
@@ -356,7 +351,7 @@ public final class Cea608Decoder extends CeaDecoder {
                     setCaptionMode(1);
                     setCaptionRowCount(3);
                     break;
-                case 39:
+                case MotionEventCompat.AXIS_GENERIC_8 /* 39 */:
                     setCaptionMode(1);
                     setCaptionRowCount(4);
                     break;
@@ -365,7 +360,7 @@ public final class Cea608Decoder extends CeaDecoder {
                     if (i != 0) {
                         if (b != 33) {
                             switch (b) {
-                                case 44:
+                                case MotionEventCompat.AXIS_GENERIC_13 /* 44 */:
                                     this.cues = Collections.emptyList();
                                     int i2 = this.captionMode;
                                     if (i2 == 1 || i2 == 3) {
@@ -378,10 +373,10 @@ public final class Cea608Decoder extends CeaDecoder {
                                         break;
                                     }
                                     break;
-                                case 46:
+                                case MotionEventCompat.AXIS_GENERIC_15 /* 46 */:
                                     resetCueBuilders();
                                     break;
-                                case 47:
+                                case MotionEventCompat.AXIS_GENERIC_16 /* 47 */:
                                     this.cues = getDisplayCues();
                                     resetCueBuilders();
                                     break;
@@ -459,14 +454,14 @@ public final class Cea608Decoder extends CeaDecoder {
         if (isServiceSwitchCommand(b)) {
             if (b2 != 32 && b2 != 47) {
                 switch (b2) {
-                    case 37:
+                    case MotionEventCompat.AXIS_GENERIC_6 /* 37 */:
                     case 38:
-                    case 39:
+                    case MotionEventCompat.AXIS_GENERIC_8 /* 39 */:
                         break;
                     default:
                         switch (b2) {
                             case 42:
-                            case 43:
+                            case MotionEventCompat.AXIS_GENERIC_12 /* 43 */:
                                 this.isInCaptionService = false;
                                 break;
                         }
@@ -481,7 +476,7 @@ public final class Cea608Decoder extends CeaDecoder {
     }
 
     private static char getSpecialNorthAmericanChar(byte b) {
-        return (char) SPECIAL_CHARACTER_SET[b & Ascii.f3531SI];
+        return (char) SPECIAL_CHARACTER_SET[b & 15];
     }
 
     private static char getExtendedWestEuropeanChar(byte b, byte b2) {
@@ -492,11 +487,11 @@ public final class Cea608Decoder extends CeaDecoder {
     }
 
     private static char getExtendedEsFrChar(byte b) {
-        return (char) SPECIAL_ES_FR_CHARACTER_SET[b & Ascii.f3534US];
+        return (char) SPECIAL_ES_FR_CHARACTER_SET[b & 31];
     }
 
     private static char getExtendedPtDeChar(byte b) {
-        return (char) SPECIAL_PT_DE_CHARACTER_SET[b & Ascii.f3534US];
+        return (char) SPECIAL_PT_DE_CHARACTER_SET[b & 31];
     }
 
     private static final class CueBuilder {
@@ -693,6 +688,6 @@ public final class Cea608Decoder extends CeaDecoder {
     }
 
     private boolean shouldClearStuckCaptions() {
-        return (this.validDataChannelTimeoutUs == C0740C.TIME_UNSET || this.lastCueUpdateUs == C0740C.TIME_UNSET || getPositionUs() - this.lastCueUpdateUs < this.validDataChannelTimeoutUs) ? false : true;
+        return (this.validDataChannelTimeoutUs == C.TIME_UNSET || this.lastCueUpdateUs == C.TIME_UNSET || getPositionUs() - this.lastCueUpdateUs < this.validDataChannelTimeoutUs) ? false : true;
     }
 }

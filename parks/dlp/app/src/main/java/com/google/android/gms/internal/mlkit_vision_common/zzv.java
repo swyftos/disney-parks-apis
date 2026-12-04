@@ -1,9 +1,8 @@
 package com.google.android.gms.internal.mlkit_vision_common;
 
-import com.urbanairship.json.matchers.ArrayContainsMatcher;
 import java.util.AbstractMap;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzv extends zzp {
     final /* synthetic */ zzw zza;
 
@@ -13,7 +12,7 @@ final class zzv extends zzp {
 
     @Override // java.util.List
     public final /* bridge */ /* synthetic */ Object get(int i) {
-        zzf.zza(i, this.zza.zzc, ArrayContainsMatcher.INDEX_KEY);
+        zzf.zza(i, this.zza.zzc, "index");
         zzw zzwVar = this.zza;
         int i2 = i + i;
         Object obj = zzwVar.zzb[i2];

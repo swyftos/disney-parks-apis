@@ -1,6 +1,5 @@
 package org.bouncycastle.pkcs.jcajce;
 
-import com.amazonaws.services.p017s3.internal.crypto.JceEncryptionConstants;
 import java.io.OutputStream;
 import java.security.Provider;
 import java.security.SecureRandom;
@@ -10,9 +9,9 @@ import javax.crypto.spec.PBEKeySpec;
 import javax.crypto.spec.SecretKeySpec;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.asn1.ASN1Primitive;
+import org.bouncycastle.asn1.bc.BCObjectIdentifiers;
 import org.bouncycastle.asn1.misc.MiscObjectIdentifiers;
 import org.bouncycastle.asn1.misc.ScryptParams;
-import org.bouncycastle.asn1.p169bc.BCObjectIdentifiers;
 import org.bouncycastle.asn1.pkcs.EncryptionScheme;
 import org.bouncycastle.asn1.pkcs.KeyDerivationFunc;
 import org.bouncycastle.asn1.pkcs.PBES2Parameters;
@@ -24,7 +23,7 @@ import org.bouncycastle.crypto.util.PBKDF2Config;
 import org.bouncycastle.crypto.util.PBKDFConfig;
 import org.bouncycastle.crypto.util.ScryptConfig;
 import org.bouncycastle.jcajce.PKCS12KeyWithParameters;
-import org.bouncycastle.jcajce.p179io.CipherOutputStream;
+import org.bouncycastle.jcajce.io.CipherOutputStream;
 import org.bouncycastle.jcajce.spec.ScryptKeySpec;
 import org.bouncycastle.jcajce.util.DefaultJcaJceHelper;
 import org.bouncycastle.jcajce.util.JcaJceHelper;
@@ -38,7 +37,7 @@ import org.bouncycastle.operator.OperatorCreationException;
 import org.bouncycastle.operator.OutputEncryptor;
 import org.bouncycastle.operator.SecretKeySizeProvider;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class JcePKCSPBEOutputEncryptorBuilder {
     private ASN1ObjectIdentifier algorithm;
     private AlgorithmNameFinder algorithmNameFinder;
@@ -106,11 +105,11 @@ public class JcePKCSPBEOutputEncryptorBuilder {
 
     /* JADX INFO: Access modifiers changed from: private */
     public boolean isPKCS12(ASN1ObjectIdentifier aSN1ObjectIdentifier) {
-        return aSN1ObjectIdentifier.m1988on(PKCSObjectIdentifiers.pkcs_12PbeIds) || aSN1ObjectIdentifier.m1988on(BCObjectIdentifiers.bc_pbe_sha1_pkcs12) || aSN1ObjectIdentifier.m1988on(BCObjectIdentifiers.bc_pbe_sha256_pkcs12);
+        return aSN1ObjectIdentifier.on(PKCSObjectIdentifiers.pkcs_12PbeIds) || aSN1ObjectIdentifier.on(BCObjectIdentifiers.bc_pbe_sha1_pkcs12) || aSN1ObjectIdentifier.on(BCObjectIdentifiers.bc_pbe_sha256_pkcs12);
     }
 
     private SecretKey simplifyPbeKey(SecretKey secretKey) {
-        return (!this.algorithmNameFinder.hasAlgorithmName(this.keyEncAlgorithm) || this.algorithmNameFinder.getAlgorithmName(this.keyEncAlgorithm).indexOf(JceEncryptionConstants.SYMMETRIC_KEY_ALGORITHM) < 0) ? secretKey : new SecretKeySpec(secretKey.getEncoded(), JceEncryptionConstants.SYMMETRIC_KEY_ALGORITHM);
+        return (!this.algorithmNameFinder.hasAlgorithmName(this.keyEncAlgorithm) || this.algorithmNameFinder.getAlgorithmName(this.keyEncAlgorithm).indexOf("AES") < 0) ? secretKey : new SecretKeySpec(secretKey.getEncoded(), "AES");
     }
 
     public OutputEncryptor build(final char[] cArr) throws OperatorCreationException {

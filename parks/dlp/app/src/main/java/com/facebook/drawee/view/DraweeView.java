@@ -17,7 +17,7 @@ import com.facebook.imagepipeline.systrace.FrescoSystrace;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Deprecated
 public class DraweeView<DH extends DraweeHierarchy> extends ImageView {
     private static boolean sGlobalLegacyVisibilityHandlingEnabled = false;

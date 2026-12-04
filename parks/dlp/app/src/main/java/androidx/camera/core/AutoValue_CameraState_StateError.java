@@ -1,6 +1,6 @@
 package androidx.camera.core;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class AutoValue_CameraState_StateError extends CameraState.StateError {
     private final Throwable cause;
     private final int code;

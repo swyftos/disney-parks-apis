@@ -1,6 +1,6 @@
 package androidx.media3.extractor.mp3;
 
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.DataReader;
 import androidx.media3.common.Format;
 import androidx.media3.common.Metadata;
@@ -34,7 +34,7 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.math.RoundingMode;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class Mp3Extractor implements Extractor {
     public static final int FLAG_DISABLE_ID3_METADATA = 8;
@@ -103,7 +103,7 @@ public final class Mp3Extractor implements Extractor {
     }
 
     public Mp3Extractor(int i) {
-        this(i, C0740C.TIME_UNSET);
+        this(i, C.TIME_UNSET);
     }
 
     public Mp3Extractor(int i, long j) {
@@ -112,7 +112,7 @@ public final class Mp3Extractor implements Extractor {
         this.scratch = new ParsableByteArray(10);
         this.synchronizedHeader = new MpegAudioUtil.Header();
         this.gaplessInfoHolder = new GaplessInfoHolder();
-        this.basisTimeUs = C0740C.TIME_UNSET;
+        this.basisTimeUs = C.TIME_UNSET;
         this.id3Peeker = new Id3Peeker();
         DiscardingTrackOutput discardingTrackOutput = new DiscardingTrackOutput();
         this.skippingTrackOutput = discardingTrackOutput;
@@ -136,7 +136,7 @@ public final class Mp3Extractor implements Extractor {
     @Override // androidx.media3.extractor.Extractor
     public void seek(long j, long j2) {
         this.synchronizedHeaderData = 0;
-        this.basisTimeUs = C0740C.TIME_UNSET;
+        this.basisTimeUs = C.TIME_UNSET;
         this.samplesRead = 0L;
         this.sampleBytesRemaining = 0;
         this.seekTimeUs = j2;
@@ -208,9 +208,9 @@ public final class Mp3Extractor implements Extractor {
                 return 0;
             }
             this.synchronizedHeader.setForHeaderData(i);
-            if (this.basisTimeUs == C0740C.TIME_UNSET) {
+            if (this.basisTimeUs == C.TIME_UNSET) {
                 this.basisTimeUs = this.seeker.getTimeUs(extractorInput.getPosition());
-                if (this.forcedFirstSampleTimestampUs != C0740C.TIME_UNSET) {
+                if (this.forcedFirstSampleTimestampUs != C.TIME_UNSET) {
                     this.basisTimeUs += this.forcedFirstSampleTimestampUs - this.seeker.getTimeUs(0L);
                 }
             }
@@ -396,7 +396,7 @@ public final class Mp3Extractor implements Extractor {
         }
         long position = extractorInput.getPosition();
         if (extractorInput.getLength() != -1 && xingFrame.dataSize != -1 && extractorInput.getLength() != xingFrame.dataSize + position) {
-            Log.m228i("Mp3Extractor", "Data size mismatch between stream (" + extractorInput.getLength() + ") and Xing frame (" + (xingFrame.dataSize + position) + "), using Xing value.");
+            Log.i("Mp3Extractor", "Data size mismatch between stream (" + extractorInput.getLength() + ") and Xing frame (" + (xingFrame.dataSize + position) + "), using Xing value.");
         }
         extractorInput.skipFully(this.synchronizedHeader.frameSize);
         if (seekFrameHeader == 1483304551) {
@@ -416,7 +416,7 @@ public final class Mp3Extractor implements Extractor {
         long j3;
         long j4;
         long jComputeDurationUs = xingFrame.computeDurationUs();
-        if (jComputeDurationUs == C0740C.TIME_UNSET) {
+        if (jComputeDurationUs == C.TIME_UNSET) {
             return null;
         }
         long j5 = xingFrame.dataSize;
@@ -472,18 +472,18 @@ public final class Mp3Extractor implements Extractor {
 
     private static long getId3TlenUs(Metadata metadata) {
         if (metadata == null) {
-            return C0740C.TIME_UNSET;
+            return C.TIME_UNSET;
         }
         int length = metadata.length();
         for (int i = 0; i < length; i++) {
             Metadata.Entry entry = metadata.get(i);
             if (entry instanceof TextInformationFrame) {
                 TextInformationFrame textInformationFrame = (TextInformationFrame) entry;
-                if (textInformationFrame.f131id.equals("TLEN")) {
-                    return Util.msToUs(Long.parseLong(textInformationFrame.values.get(0)));
+                if (textInformationFrame.id.equals("TLEN")) {
+                    return Util.msToUs(Long.parseLong((String) textInformationFrame.values.get(0)));
                 }
             }
         }
-        return C0740C.TIME_UNSET;
+        return C.TIME_UNSET;
     }
 }

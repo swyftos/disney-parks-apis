@@ -1,6 +1,5 @@
 package gherkin.deps.com.google.gson.internal.bind;
 
-import com.amazonaws.util.DateUtils;
 import gherkin.deps.com.google.gson.Gson;
 import gherkin.deps.com.google.gson.JsonSyntaxException;
 import gherkin.deps.com.google.gson.TypeAdapter;
@@ -17,7 +16,7 @@ import java.util.Date;
 import java.util.Locale;
 import java.util.TimeZone;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class DateTypeAdapter extends TypeAdapter<Date> {
     public static final TypeAdapterFactory FACTORY = new TypeAdapterFactory() { // from class: gherkin.deps.com.google.gson.internal.bind.DateTypeAdapter.1
         @Override // gherkin.deps.com.google.gson.TypeAdapterFactory
@@ -33,7 +32,7 @@ public final class DateTypeAdapter extends TypeAdapter<Date> {
     private final DateFormat iso8601Format = buildIso8601Format();
 
     private static DateFormat buildIso8601Format() {
-        SimpleDateFormat simpleDateFormat = new SimpleDateFormat(DateUtils.ALTERNATE_ISO8601_DATE_PATTERN, Locale.US);
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US);
         simpleDateFormat.setTimeZone(TimeZone.getTimeZone("UTC"));
         return simpleDateFormat;
     }
@@ -52,13 +51,13 @@ public final class DateTypeAdapter extends TypeAdapter<Date> {
             try {
                 try {
                 } catch (ParseException unused) {
-                    return this.enUsFormat.parse(str);
+                    return this.iso8601Format.parse(str);
                 }
             } catch (ParseException e) {
                 throw new JsonSyntaxException(str, e);
             }
         } catch (ParseException unused2) {
-            return this.iso8601Format.parse(str);
+            return this.enUsFormat.parse(str);
         }
         return this.localFormat.parse(str);
     }

@@ -1,12 +1,12 @@
 package com.fasterxml.jackson.core.sym;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import com.fasterxml.jackson.core.JsonFactory;
 import com.fasterxml.jackson.core.util.InternCache;
 import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class ByteQuadsCanonicalizer {
     private int _count;
     private final boolean _failOnDoS;
@@ -102,7 +102,7 @@ public final class ByteQuadsCanonicalizer {
         if (i > 6000) {
             tableInfo = TableInfo.createInitial(64);
         }
-        PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this._tableInfo, tableInfo2, tableInfo);
+        PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this._tableInfo, tableInfo2, tableInfo);
     }
 
     public int size() {

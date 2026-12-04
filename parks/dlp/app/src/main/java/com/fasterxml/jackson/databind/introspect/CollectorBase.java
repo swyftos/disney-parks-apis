@@ -6,7 +6,7 @@ import java.lang.annotation.Annotation;
 import java.lang.annotation.Retention;
 import java.lang.annotation.Target;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 abstract class CollectorBase {
     protected final AnnotationIntrospector _intr;
     protected static final AnnotationMap[] NO_ANNOTATION_MAPS = new AnnotationMap[0];

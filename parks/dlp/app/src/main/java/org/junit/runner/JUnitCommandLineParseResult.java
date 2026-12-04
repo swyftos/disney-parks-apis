@@ -6,7 +6,7 @@ import java.util.List;
 import org.junit.internal.Classes;
 import org.junit.runners.model.InitializationError;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 class JUnitCommandLineParseResult {
     private final List filterSpecs = new ArrayList();
     private final List classes = new ArrayList();

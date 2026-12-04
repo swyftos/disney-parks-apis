@@ -3,15 +3,15 @@ package com.appdynamics.eumagent.runtime;
 import android.os.SystemClock;
 import android.webkit.JavascriptInterface;
 import com.appdynamics.eumagent.runtime.logging.ADLog;
-import com.appdynamics.eumagent.runtime.p192private.C2063am;
-import com.appdynamics.eumagent.runtime.p192private.C2080bc;
-import com.appdynamics.eumagent.runtime.p192private.C2123cs;
-import com.appdynamics.eumagent.runtime.p192private.C2138q;
+import com.appdynamics.eumagent.runtime.p000private.am;
+import com.appdynamics.eumagent.runtime.p000private.bc;
+import com.appdynamics.eumagent.runtime.p000private.cs;
+import com.appdynamics.eumagent.runtime.p000private.q;
 import com.appdynamics.repacked.gson.stream.JsonReader;
 import java.io.StringReader;
 import java.net.URL;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @DontObfuscate
 public class JSAgentCallback {
     private static final String APPD_JSAGENT = "AppDynamics.JSAgent";
@@ -33,12 +33,12 @@ public class JSAgentCallback {
     public void postMessage(String str) {
         try {
             ADLog.logVerbose("Callback from JS Agent:".concat(String.valueOf(str)));
-            Instrumentation instrumentation = Instrumentation.f405h;
+            Instrumentation instrumentation = Instrumentation.h;
             if (instrumentation == null) {
                 return;
             }
-            C2063am c2063am = Instrumentation.f398a;
-            C2138q c2138q = instrumentation.f415l;
+            am amVar = Instrumentation.a;
+            q qVar = instrumentation.l;
             JsonReader jsonReader = new JsonReader(new StringReader(str));
             int i = 1;
             jsonReader.setLenient(true);
@@ -83,9 +83,9 @@ public class JSAgentCallback {
                             }
                         }
                         jsonReader.endObject();
-                        if (iNextLong == 0 || iNextLong == i || (iNextLong == 2 ? !(!c2138q.f903b.jsAgentInjectionEnabled || !c2138q.f902a.f910e.booleanValue() || !c2138q.f903b.jsAgentAjaxEnabled || !c2138q.f902a.f911f.booleanValue()) : iNextLong == 3)) {
+                        if (iNextLong == 0 || iNextLong == i || (iNextLong == 2 ? !(!qVar.b.jsAgentInjectionEnabled || !qVar.a.e.booleanValue() || !qVar.b.jsAgentAjaxEnabled || !qVar.a.f.booleanValue()) : iNextLong == 3)) {
                             long j = jNextLong + jNextLong2;
-                            c2063am.m562a(new C2080bc(new URL(strNextString), new C2123cs(SystemClock.uptimeMillis() - (System.currentTimeMillis() - jNextLong), jNextLong), new C2123cs(SystemClock.uptimeMillis() - (System.currentTimeMillis() - j), j), iNextLong2, null, null, -1L, -1L, APPD_JSAGENT, null));
+                            amVar.a(new bc(new URL(strNextString), new cs(SystemClock.uptimeMillis() - (System.currentTimeMillis() - jNextLong), jNextLong), new cs(SystemClock.uptimeMillis() - (System.currentTimeMillis() - j), j), iNextLong2, null, null, -1L, -1L, APPD_JSAGENT, null));
                         }
                         i2 = iNextLong2;
                         str2 = strNextString;

@@ -1,16 +1,14 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.util;
 
-import com.disney.p026id.android.tracker.OneIDTracker;
+import gherkin.GherkinLanguageConstants;
 import java.text.ParseException;
 import java.text.ParsePosition;
 import java.util.Date;
 import java.util.GregorianCalendar;
 import java.util.Locale;
 import java.util.TimeZone;
-import org.apache.commons.lang3.time.TimeZones;
-import org.bouncycastle.pqc.math.linearalgebra.Matrix;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @Deprecated
 public class ISO8601Utils {
     protected static final int DEF_8601_LEN = 29;
@@ -39,10 +37,10 @@ public class ISO8601Utils {
         }
         int offset = timeZone.getOffset(gregorianCalendar.getTimeInMillis());
         if (offset != 0) {
-            int i = offset / OneIDTracker.CONTEXT_TIMEOUT_MILLI_SEC;
+            int i = offset / 60000;
             sb.append(String.format("%c%02d:%02d", Character.valueOf(offset < 0 ? '-' : '+'), Integer.valueOf(Math.abs(i / 60)), Integer.valueOf(Math.abs(i % 60))));
         } else {
-            sb.append(Matrix.MATRIX_TYPE_ZERO);
+            sb.append('Z');
         }
         return sb.toString();
     }
@@ -143,10 +141,10 @@ public class ISO8601Utils {
                 if ("+0000".equals(strSubstring) || "+00:00".equals(strSubstring)) {
                     timeZone = TIMEZONE_Z;
                 } else {
-                    String str3 = TimeZones.GMT_ID + strSubstring;
+                    String str3 = "GMT" + strSubstring;
                     TimeZone timeZone2 = TimeZone.getTimeZone(str3);
                     String id = timeZone2.getID();
-                    if (!id.equals(str3) && !id.replace(":", "").equals(str3)) {
+                    if (!id.equals(str3) && !id.replace(GherkinLanguageConstants.TITLE_KEYWORD_SEPARATOR, "").equals(str3)) {
                         throw new IndexOutOfBoundsException("Mismatching time zone indicator: " + str3 + " given, resolves to " + timeZone2.getID());
                     }
                     timeZone = timeZone2;

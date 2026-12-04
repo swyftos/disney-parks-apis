@@ -28,12 +28,12 @@ import androidx.core.app.NavUtils;
 import androidx.core.app.TaskStackBuilder;
 import androidx.core.os.LocaleListCompat;
 import androidx.fragment.app.FragmentActivity;
-import androidx.lifecycle.ViewTreeLifecycleOwner;
-import androidx.lifecycle.ViewTreeViewModelStoreOwner;
 import androidx.savedstate.SavedStateRegistry;
+import androidx.savedstate.ViewTreeLifecycleOwner;
 import androidx.savedstate.ViewTreeSavedStateRegistryOwner;
+import androidx.savedstate.ViewTreeViewModelStoreOwner;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class AppCompatActivity extends FragmentActivity implements AppCompatCallback, TaskStackBuilder.SupportParentable, ActionBarDrawerToggle.DelegateProvider {
     private static final String DELEGATE_TAG = "androidx:appcompat";
     private AppCompatDelegate mDelegate;
@@ -100,7 +100,6 @@ public class AppCompatActivity extends FragmentActivity implements AppCompatCall
 
     private void initDelegate() {
         getSavedStateRegistry().registerSavedStateProvider(DELEGATE_TAG, new SavedStateRegistry.SavedStateProvider() { // from class: androidx.appcompat.app.AppCompatActivity.1
-            @Override // androidx.savedstate.SavedStateRegistry.SavedStateProvider
             public Bundle saveState() {
                 Bundle bundle = new Bundle();
                 AppCompatActivity.this.getDelegate().onSaveInstanceState(bundle);

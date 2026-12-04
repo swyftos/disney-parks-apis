@@ -2,44 +2,38 @@ package org.bouncycastle.jce.spec;
 
 import java.math.BigInteger;
 import java.security.spec.AlgorithmParameterSpec;
-import org.bouncycastle.math.p183ec.ECCurve;
-import org.bouncycastle.math.p183ec.ECPoint;
+import org.bouncycastle.math.ec.ECCurve;
+import org.bouncycastle.math.ec.ECPoint;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ECParameterSpec implements AlgorithmParameterSpec {
-
-    /* JADX INFO: renamed from: G */
-    private ECPoint f4668G;
+    private ECPoint G;
     private ECCurve curve;
-
-    /* JADX INFO: renamed from: h */
-    private BigInteger f4669h;
-
-    /* JADX INFO: renamed from: n */
-    private BigInteger f4670n;
+    private BigInteger h;
+    private BigInteger n;
     private byte[] seed;
 
     public ECParameterSpec(ECCurve eCCurve, ECPoint eCPoint, BigInteger bigInteger) {
         this.curve = eCCurve;
-        this.f4668G = eCPoint.normalize();
-        this.f4670n = bigInteger;
-        this.f4669h = BigInteger.valueOf(1L);
+        this.G = eCPoint.normalize();
+        this.n = bigInteger;
+        this.h = BigInteger.valueOf(1L);
         this.seed = null;
     }
 
     public ECParameterSpec(ECCurve eCCurve, ECPoint eCPoint, BigInteger bigInteger, BigInteger bigInteger2) {
         this.curve = eCCurve;
-        this.f4668G = eCPoint.normalize();
-        this.f4670n = bigInteger;
-        this.f4669h = bigInteger2;
+        this.G = eCPoint.normalize();
+        this.n = bigInteger;
+        this.h = bigInteger2;
         this.seed = null;
     }
 
     public ECParameterSpec(ECCurve eCCurve, ECPoint eCPoint, BigInteger bigInteger, BigInteger bigInteger2, byte[] bArr) {
         this.curve = eCCurve;
-        this.f4668G = eCPoint.normalize();
-        this.f4670n = bigInteger;
-        this.f4669h = bigInteger2;
+        this.G = eCPoint.normalize();
+        this.n = bigInteger;
+        this.h = bigInteger2;
         this.seed = bArr;
     }
 
@@ -56,15 +50,15 @@ public class ECParameterSpec implements AlgorithmParameterSpec {
     }
 
     public ECPoint getG() {
-        return this.f4668G;
+        return this.G;
     }
 
     public BigInteger getH() {
-        return this.f4669h;
+        return this.h;
     }
 
     public BigInteger getN() {
-        return this.f4670n;
+        return this.n;
     }
 
     public byte[] getSeed() {

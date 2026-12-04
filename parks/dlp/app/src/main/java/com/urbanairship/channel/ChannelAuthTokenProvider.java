@@ -16,12 +16,13 @@ import kotlin.coroutines.Continuation;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.IntCompanionObject;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000J\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\b\u0007\u0018\u00002\u00020\u0001B\u001f\b\u0010\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u000e\u0010\u0004\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u0005¢\u0006\u0002\u0010\u0007B)\b\u0000\u0012\u0006\u0010\b\u001a\u00020\t\u0012\b\b\u0002\u0010\n\u001a\u00020\u000b\u0012\u000e\u0010\u0004\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u0005¢\u0006\u0002\u0010\fJ\u0016\u0010\u0012\u001a\u00020\u00132\u0006\u0010\u0014\u001a\u00020\u0006H\u0096@¢\u0006\u0002\u0010\u0015J$\u0010\u0016\u001a\b\u0012\u0004\u0012\u00020\u00060\u00172\u0006\u0010\u0018\u001a\u00020\u0006H\u0096@ø\u0001\u0000ø\u0001\u0001¢\u0006\u0004\b\u0019\u0010\u0015J\u0012\u0010\u001a\u001a\u0004\u0018\u00010\u00062\u0006\u0010\u001b\u001a\u00020\u0006H\u0002R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\r\u001a\b\u0012\u0004\u0012\u00020\u000f0\u000eX\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010\u0004\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000\u0082\u0002\u000b\n\u0002\b!\n\u0005\b¡\u001e0\u0001¨\u0006\u001c"}, m1836d2 = {"Lcom/urbanairship/channel/ChannelAuthTokenProvider;", "Lcom/urbanairship/http/AuthTokenProvider;", "runtimeConfig", "Lcom/urbanairship/config/AirshipRuntimeConfig;", "channelIDProvider", "Lkotlin/Function0;", "", "(Lcom/urbanairship/config/AirshipRuntimeConfig;Lkotlin/jvm/functions/Function0;)V", "apiClient", "Lcom/urbanairship/channel/ChannelAuthApiClient;", "clock", "Lcom/urbanairship/util/Clock;", "(Lcom/urbanairship/channel/ChannelAuthApiClient;Lcom/urbanairship/util/Clock;Lkotlin/jvm/functions/Function0;)V", "cachedAuth", "Lcom/urbanairship/util/CachedValue;", "Lcom/urbanairship/http/AuthToken;", "queue", "Lcom/urbanairship/util/SerialQueue;", "expireToken", "", "token", "(Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "fetchToken", "Lkotlin/Result;", "identifier", "fetchToken-gIAlu-s", "getCachedToken", "channelId", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u0000J\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\b\u0007\u0018\u00002\u00020\u0001B\u001f\b\u0010\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u000e\u0010\u0004\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u0005¢\u0006\u0002\u0010\u0007B)\b\u0000\u0012\u0006\u0010\b\u001a\u00020\t\u0012\b\b\u0002\u0010\n\u001a\u00020\u000b\u0012\u000e\u0010\u0004\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u0005¢\u0006\u0002\u0010\fJ\u0016\u0010\u0012\u001a\u00020\u00132\u0006\u0010\u0014\u001a\u00020\u0006H\u0096@¢\u0006\u0002\u0010\u0015J$\u0010\u0016\u001a\b\u0012\u0004\u0012\u00020\u00060\u00172\u0006\u0010\u0018\u001a\u00020\u0006H\u0096@ø\u0001\u0000ø\u0001\u0001¢\u0006\u0004\b\u0019\u0010\u0015J\u0012\u0010\u001a\u001a\u0004\u0018\u00010\u00062\u0006\u0010\u001b\u001a\u00020\u0006H\u0002R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\r\u001a\b\u0012\u0004\u0012\u00020\u000f0\u000eX\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010\u0004\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000\u0082\u0002\u000b\n\u0002\b!\n\u0005\b¡\u001e0\u0001¨\u0006\u001c"}, d2 = {"Lcom/urbanairship/channel/ChannelAuthTokenProvider;", "Lcom/urbanairship/http/AuthTokenProvider;", "runtimeConfig", "Lcom/urbanairship/config/AirshipRuntimeConfig;", "channelIDProvider", "Lkotlin/Function0;", "", "(Lcom/urbanairship/config/AirshipRuntimeConfig;Lkotlin/jvm/functions/Function0;)V", "apiClient", "Lcom/urbanairship/channel/ChannelAuthApiClient;", "clock", "Lcom/urbanairship/util/Clock;", "(Lcom/urbanairship/channel/ChannelAuthApiClient;Lcom/urbanairship/util/Clock;Lkotlin/jvm/functions/Function0;)V", "cachedAuth", "Lcom/urbanairship/util/CachedValue;", "Lcom/urbanairship/http/AuthToken;", "queue", "Lcom/urbanairship/util/SerialQueue;", "expireToken", "", "token", "(Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "fetchToken", "Lkotlin/Result;", "identifier", "fetchToken-gIAlu-s", "getCachedToken", "channelId", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public final class ChannelAuthTokenProvider implements AuthTokenProvider {
     private final ChannelAuthApiClient apiClient;
@@ -51,12 +52,13 @@ public final class ChannelAuthTokenProvider implements AuthTokenProvider {
     }
 
     /* JADX WARN: Illegal instructions before constructor call */
+    /* JADX WARN: Multi-variable type inference failed */
     public ChannelAuthTokenProvider(@NotNull AirshipRuntimeConfig runtimeConfig, @NotNull Function0<String> channelIDProvider) {
         Intrinsics.checkNotNullParameter(runtimeConfig, "runtimeConfig");
         Intrinsics.checkNotNullParameter(channelIDProvider, "channelIDProvider");
         DefaultConstructorMarker defaultConstructorMarker = null;
-        byte b = 0 == true ? 1 : 0;
-        this(new ChannelAuthApiClient(runtimeConfig, null, null, 6, defaultConstructorMarker), b, channelIDProvider, 2, defaultConstructorMarker);
+        Object[] objArr = 0 == true ? 1 : 0;
+        this(new ChannelAuthApiClient(runtimeConfig, null, null, 6, defaultConstructorMarker), objArr, channelIDProvider, 2, defaultConstructorMarker);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -72,13 +74,13 @@ public final class ChannelAuthTokenProvider implements AuthTokenProvider {
     @Override // com.urbanairship.http.AuthTokenProvider
     @Nullable
     /* JADX INFO: renamed from: fetchToken-gIAlu-s, reason: not valid java name */
-    public Object mo5075fetchTokengIAlus(@NotNull String str, @NotNull Continuation<? super Result<String>> continuation) {
+    public Object mo6fetchTokengIAlus(@NotNull String str, @NotNull Continuation<? super Result<String>> continuation) {
         ChannelAuthTokenProvider$fetchToken$1 channelAuthTokenProvider$fetchToken$1;
         if (continuation instanceof ChannelAuthTokenProvider$fetchToken$1) {
             channelAuthTokenProvider$fetchToken$1 = (ChannelAuthTokenProvider$fetchToken$1) continuation;
             int i = channelAuthTokenProvider$fetchToken$1.label;
-            if ((i & Integer.MIN_VALUE) != 0) {
-                channelAuthTokenProvider$fetchToken$1.label = i - Integer.MIN_VALUE;
+            if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                channelAuthTokenProvider$fetchToken$1.label = i - IntCompanionObject.MIN_VALUE;
             } else {
                 channelAuthTokenProvider$fetchToken$1 = new ChannelAuthTokenProvider$fetchToken$1(this, continuation);
             }
@@ -110,7 +112,6 @@ public final class ChannelAuthTokenProvider implements AuthTokenProvider {
     @Nullable
     public Object expireToken(@NotNull final String str, @NotNull Continuation<? super Unit> continuation) {
         this.cachedAuth.expireIf(new Predicate() { // from class: com.urbanairship.channel.ChannelAuthTokenProvider$$ExternalSyntheticLambda0
-            @Override // androidx.core.util.Predicate
             public final boolean test(Object obj) {
                 return ChannelAuthTokenProvider.expireToken$lambda$0(str, (AuthToken) obj);
             }

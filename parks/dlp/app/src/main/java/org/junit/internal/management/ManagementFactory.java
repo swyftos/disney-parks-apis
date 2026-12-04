@@ -3,7 +3,7 @@ package org.junit.internal.management;
 import java.lang.reflect.InvocationTargetException;
 import org.junit.internal.Classes;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class ManagementFactory {
 
     private static final class FactoryHolder {

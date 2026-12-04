@@ -5,7 +5,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import javax.inject.Provider;
 import org.hamcrest.Matcher;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class ViewInteractionModule_ProvideRootMatcherFactory implements Provider<AtomicReference<Matcher<Root>>> {
     private final ViewInteractionModule module;
 
@@ -21,9 +21,7 @@ public final class ViewInteractionModule_ProvideRootMatcherFactory implements Pr
         return (AtomicReference) Preconditions.checkNotNullFromProvides(viewInteractionModule.provideRootMatcher());
     }
 
-    @Override // javax.inject.Provider
-    /* JADX INFO: renamed from: get, reason: avoid collision after fix types in other method */
-    public AtomicReference<Matcher<Root>> get2() {
+    public AtomicReference<Matcher<Root>> get() {
         return provideRootMatcher(this.module);
     }
 }

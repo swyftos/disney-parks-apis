@@ -22,7 +22,7 @@ import com.google.android.material.internal.ThemeEnforcement;
 import com.google.android.material.internal.ViewUtils;
 import com.google.android.material.theme.overlay.MaterialThemeOverlay;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class MaterialSwitch extends SwitchCompat {
     private static final int DEF_STYLE_RES = R.style.Widget_Material3_CompoundButton_MaterialSwitch;
     private static final int[] STATE_SET_WITH_ICON = {R.attr.state_with_icon};
@@ -49,6 +49,7 @@ public class MaterialSwitch extends SwitchCompat {
     }
 
     /* JADX WARN: Illegal instructions before constructor call */
+    /* JADX WARN: Multi-variable type inference failed */
     public MaterialSwitch(@NonNull Context context, @Nullable AttributeSet attributeSet, int i) {
         int i2 = DEF_STYLE_RES;
         super(MaterialThemeOverlay.wrap(context, attributeSet, i, i2), attributeSet, i);
@@ -56,10 +57,10 @@ public class MaterialSwitch extends SwitchCompat {
         Context context2 = getContext();
         this.thumbDrawable = super.getThumbDrawable();
         this.thumbTintList = super.getThumbTintList();
-        super.setThumbTintList(null);
+        super.setThumbTintList((ColorStateList) null);
         this.trackDrawable = super.getTrackDrawable();
         this.trackTintList = super.getTrackTintList();
-        super.setTrackTintList(null);
+        super.setTrackTintList((ColorStateList) null);
         TintTypedArray tintTypedArrayObtainTintedStyledAttributes = ThemeEnforcement.obtainTintedStyledAttributes(context2, attributeSet, R.styleable.MaterialSwitch, i, i2, new int[0]);
         this.thumbIconDrawable = tintTypedArrayObtainTintedStyledAttributes.getDrawable(R.styleable.MaterialSwitch_thumbIcon);
         this.thumbIconSize = tintTypedArrayObtainTintedStyledAttributes.getDimensionPixelSize(R.styleable.MaterialSwitch_thumbIconSize, -1);
@@ -76,13 +77,12 @@ public class MaterialSwitch extends SwitchCompat {
         refreshTrackDrawable();
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void invalidate() {
         updateDrawableTints();
-        super.invalidate();
+        super/*android.view.View*/.invalidate();
     }
 
-    @Override // androidx.appcompat.widget.SwitchCompat, android.widget.CompoundButton, android.widget.TextView, android.view.View
     protected int[] onCreateDrawableState(int i) {
         int[] iArrOnCreateDrawableState = super.onCreateDrawableState(i + 1);
         if (this.thumbIconDrawable != null) {
@@ -93,36 +93,32 @@ public class MaterialSwitch extends SwitchCompat {
         return iArrOnCreateDrawableState;
     }
 
-    @Override // androidx.appcompat.widget.SwitchCompat
     public void setThumbDrawable(@Nullable Drawable drawable) {
         this.thumbDrawable = drawable;
         refreshThumbDrawable();
     }
 
-    @Override // androidx.appcompat.widget.SwitchCompat
     @Nullable
     public Drawable getThumbDrawable() {
         return this.thumbDrawable;
     }
 
-    @Override // androidx.appcompat.widget.SwitchCompat
     public void setThumbTintList(@Nullable ColorStateList colorStateList) {
         this.thumbTintList = colorStateList;
         refreshThumbDrawable();
     }
 
-    @Override // androidx.appcompat.widget.SwitchCompat
     @Nullable
     public ColorStateList getThumbTintList() {
         return this.thumbTintList;
     }
 
-    @Override // androidx.appcompat.widget.SwitchCompat
     public void setThumbTintMode(@Nullable PorterDuff.Mode mode) {
         super.setThumbTintMode(mode);
         refreshThumbDrawable();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setThumbIconResource(@DrawableRes int i) {
         setThumbIconDrawable(AppCompatResources.getDrawable(getContext(), i));
     }
@@ -169,36 +165,32 @@ public class MaterialSwitch extends SwitchCompat {
         return this.thumbIconTintMode;
     }
 
-    @Override // androidx.appcompat.widget.SwitchCompat
     public void setTrackDrawable(@Nullable Drawable drawable) {
         this.trackDrawable = drawable;
         refreshTrackDrawable();
     }
 
-    @Override // androidx.appcompat.widget.SwitchCompat
     @Nullable
     public Drawable getTrackDrawable() {
         return this.trackDrawable;
     }
 
-    @Override // androidx.appcompat.widget.SwitchCompat
     public void setTrackTintList(@Nullable ColorStateList colorStateList) {
         this.trackTintList = colorStateList;
         refreshTrackDrawable();
     }
 
-    @Override // androidx.appcompat.widget.SwitchCompat
     @Nullable
     public ColorStateList getTrackTintList() {
         return this.trackTintList;
     }
 
-    @Override // androidx.appcompat.widget.SwitchCompat
     public void setTrackTintMode(@Nullable PorterDuff.Mode mode) {
         super.setTrackTintMode(mode);
         refreshTrackDrawable();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setTrackDecorationResource(@DrawableRes int i) {
         setTrackDecorationDrawable(AppCompatResources.getDrawable(getContext(), i));
     }
@@ -233,6 +225,7 @@ public class MaterialSwitch extends SwitchCompat {
         return this.trackDecorationTintMode;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void refreshThumbDrawable() {
         this.thumbDrawable = DrawableUtils.createTintableDrawableIfNeeded(this.thumbDrawable, this.thumbTintList, getThumbTintMode());
         this.thumbIconDrawable = DrawableUtils.createTintableDrawableIfNeeded(this.thumbIconDrawable, this.thumbIconTintList, this.thumbIconTintMode);

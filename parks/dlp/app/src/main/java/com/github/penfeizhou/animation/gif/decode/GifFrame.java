@@ -6,11 +6,11 @@ import android.graphics.Paint;
 import android.graphics.Rect;
 import androidx.annotation.Nullable;
 import com.github.penfeizhou.animation.decode.Frame;
-import com.github.penfeizhou.animation.gif.p031io.GifReader;
-import com.github.penfeizhou.animation.gif.p031io.GifWriter;
+import com.github.penfeizhou.animation.gif.io.GifReader;
+import com.github.penfeizhou.animation.gif.io.GifWriter;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class GifFrame extends Frame<GifReader, GifWriter> {
     private static final int DEFAULT_DELAY = 10;
     private static final ThreadLocal<byte[]> sDataBlock;

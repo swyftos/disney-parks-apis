@@ -10,7 +10,7 @@ import okio.ForwardingSource;
 import okio.Okio;
 import okio.Source;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class ProgressResponseBody extends ResponseBody {
 
     @Nullable
@@ -24,38 +24,31 @@ public class ProgressResponseBody extends ResponseBody {
         this.mProgressListener = progressListener;
     }
 
-    @Override // okhttp3.ResponseBody
-    /* JADX INFO: renamed from: contentType */
-    public MediaType get$contentType() {
-        return this.mResponseBody.get$contentType();
+    public MediaType contentType() {
+        return this.mResponseBody.contentType();
     }
 
-    @Override // okhttp3.ResponseBody
-    /* JADX INFO: renamed from: contentLength */
-    public long getContentLength() {
-        return this.mResponseBody.getContentLength();
+    public long contentLength() {
+        return this.mResponseBody.contentLength();
     }
 
     public long totalBytesRead() {
         return this.mTotalBytesRead;
     }
 
-    @Override // okhttp3.ResponseBody
-    /* JADX INFO: renamed from: source */
-    public BufferedSource getSource() {
+    public BufferedSource source() {
         if (this.mBufferedSource == null) {
-            this.mBufferedSource = Okio.buffer(source(this.mResponseBody.getSource()));
+            this.mBufferedSource = Okio.buffer(source(this.mResponseBody.source()));
         }
         return this.mBufferedSource;
     }
 
     private Source source(Source source) {
         return new ForwardingSource(source) { // from class: com.facebook.react.modules.network.ProgressResponseBody.1
-            @Override // okio.ForwardingSource, okio.Source
             public long read(Buffer buffer, long j) throws IOException {
                 long j2 = super.read(buffer, j);
                 ProgressResponseBody.this.mTotalBytesRead += j2 != -1 ? j2 : 0L;
-                ProgressResponseBody.this.mProgressListener.onProgress(ProgressResponseBody.this.mTotalBytesRead, ProgressResponseBody.this.mResponseBody.getContentLength(), j2 == -1);
+                ProgressResponseBody.this.mProgressListener.onProgress(ProgressResponseBody.this.mTotalBytesRead, ProgressResponseBody.this.mResponseBody.contentLength(), j2 == -1);
                 return j2;
             }
         };

@@ -5,16 +5,12 @@ import java.io.DataInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import org.bouncycastle.util.Arrays;
-import org.bouncycastle.util.p190io.Streams;
+import org.bouncycastle.util.io.Streams;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class LMSPublicKeyParameters extends LMSKeyParameters implements LMSContextBasedVerifier {
-
-    /* JADX INFO: renamed from: I */
-    private final byte[] f4852I;
-
-    /* JADX INFO: renamed from: T1 */
-    private final byte[] f4853T1;
+    private final byte[] I;
+    private final byte[] T1;
     private final LMOtsParameters lmOtsType;
     private final LMSigParameters parameterSet;
 
@@ -22,8 +18,8 @@ public class LMSPublicKeyParameters extends LMSKeyParameters implements LMSConte
         super(false);
         this.parameterSet = lMSigParameters;
         this.lmOtsType = lMOtsParameters;
-        this.f4852I = Arrays.clone(bArr2);
-        this.f4853T1 = Arrays.clone(bArr);
+        this.I = Arrays.clone(bArr2);
+        this.T1 = Arrays.clone(bArr);
     }
 
     public static LMSPublicKeyParameters getInstance(Object obj) throws Throwable {
@@ -74,8 +70,8 @@ public class LMSPublicKeyParameters extends LMSKeyParameters implements LMSConte
             return false;
         }
         LMSPublicKeyParameters lMSPublicKeyParameters = (LMSPublicKeyParameters) obj;
-        if (this.parameterSet.equals(lMSPublicKeyParameters.parameterSet) && this.lmOtsType.equals(lMSPublicKeyParameters.lmOtsType) && Arrays.areEqual(this.f4852I, lMSPublicKeyParameters.f4852I)) {
-            return Arrays.areEqual(this.f4853T1, lMSPublicKeyParameters.f4853T1);
+        if (this.parameterSet.equals(lMSPublicKeyParameters.parameterSet) && this.lmOtsType.equals(lMSPublicKeyParameters.lmOtsType) && Arrays.areEqual(this.I, lMSPublicKeyParameters.I)) {
+            return Arrays.areEqual(this.T1, lMSPublicKeyParameters.T1);
         }
         return false;
     }
@@ -92,7 +88,7 @@ public class LMSPublicKeyParameters extends LMSKeyParameters implements LMSConte
     LMSContext generateOtsContext(LMSSignature lMSSignature) {
         int type = getOtsParameters().getType();
         if (lMSSignature.getOtsSignature().getType().getType() == type) {
-            return new LMOtsPublicKey(LMOtsParameters.getParametersForType(type), this.f4852I, lMSSignature.getQ(), null).createOtsContext(lMSSignature);
+            return new LMOtsPublicKey(LMOtsParameters.getParametersForType(type), this.I, lMSSignature.getQ(), null).createOtsContext(lMSSignature);
         }
         throw new IllegalArgumentException("ots type from lsm signature does not match ots signature type from embedded ots signature");
     }
@@ -103,7 +99,7 @@ public class LMSPublicKeyParameters extends LMSKeyParameters implements LMSConte
     }
 
     public byte[] getI() {
-        return Arrays.clone(this.f4852I);
+        return Arrays.clone(this.I);
     }
 
     public LMSParameters getLMSParameters() {
@@ -119,19 +115,19 @@ public class LMSPublicKeyParameters extends LMSKeyParameters implements LMSConte
     }
 
     public byte[] getT1() {
-        return Arrays.clone(this.f4853T1);
+        return Arrays.clone(this.T1);
     }
 
     public int hashCode() {
-        return (((((this.parameterSet.hashCode() * 31) + this.lmOtsType.hashCode()) * 31) + Arrays.hashCode(this.f4852I)) * 31) + Arrays.hashCode(this.f4853T1);
+        return (((((this.parameterSet.hashCode() * 31) + this.lmOtsType.hashCode()) * 31) + Arrays.hashCode(this.I)) * 31) + Arrays.hashCode(this.T1);
     }
 
     boolean matchesT1(byte[] bArr) {
-        return Arrays.constantTimeAreEqual(this.f4853T1, bArr);
+        return Arrays.constantTimeAreEqual(this.T1, bArr);
     }
 
     byte[] toByteArray() {
-        return Composer.compose().u32str(this.parameterSet.getType()).u32str(this.lmOtsType.getType()).bytes(this.f4852I).bytes(this.f4853T1).build();
+        return Composer.compose().u32str(this.parameterSet.getType()).u32str(this.lmOtsType.getType()).bytes(this.I).bytes(this.T1).build();
     }
 
     @Override // org.bouncycastle.pqc.crypto.lms.LMSContextBasedVerifier

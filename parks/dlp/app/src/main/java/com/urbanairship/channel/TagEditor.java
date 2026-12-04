@@ -5,7 +5,7 @@ import androidx.annotation.RestrictTo;
 import java.util.HashSet;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class TagEditor {
     private boolean clear = false;
     private final Set tagsToAdd = new HashSet();

@@ -35,11 +35,9 @@ import androidx.annotation.RestrictTo;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.appcompat.widget.AppCompatButton;
 import androidx.core.graphics.drawable.DrawableCompat;
-import androidx.core.view.GravityCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.widget.TextViewCompat;
 import androidx.customview.view.AbsSavedState;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.internal.ThemeEnforcement;
 import com.google.android.material.internal.ViewUtils;
 import com.google.android.material.resources.MaterialResources;
@@ -52,7 +50,7 @@ import java.lang.annotation.RetentionPolicy;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class MaterialButton extends AppCompatButton implements Checkable, Shapeable {
     private static final int[] CHECKABLE_STATE_SET = {R.attr.state_checkable};
     private static final int[] CHECKED_STATE_SET = {R.attr.state_checked};
@@ -120,6 +118,7 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
     }
 
     /* JADX WARN: Illegal instructions before constructor call */
+    /* JADX WARN: Multi-variable type inference failed */
     public MaterialButton(@NonNull Context context, @Nullable AttributeSet attributeSet, int i) {
         int i2 = DEF_STYLE_RES;
         super(MaterialThemeOverlay.wrap(context, attributeSet, i, i2), attributeSet, i);
@@ -154,7 +153,7 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         this.accessibilityClassName = str;
     }
 
-    @Override // androidx.appcompat.widget.AppCompatButton, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void onInitializeAccessibilityNodeInfo(@NonNull AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setClassName(getA11yClassName());
@@ -163,33 +162,32 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         accessibilityNodeInfo.setClickable(isClickable());
     }
 
-    @Override // androidx.appcompat.widget.AppCompatButton, android.view.View
     public void onInitializeAccessibilityEvent(@NonNull AccessibilityEvent accessibilityEvent) {
         super.onInitializeAccessibilityEvent(accessibilityEvent);
         accessibilityEvent.setClassName(getA11yClassName());
         accessibilityEvent.setChecked(isChecked());
     }
 
-    @Override // android.widget.TextView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r1v0, types: [android.os.Parcelable, com.google.android.material.button.MaterialButton$SavedState] */
     @NonNull
     public Parcelable onSaveInstanceState() {
-        SavedState savedState = new SavedState(super.onSaveInstanceState());
+        ?? savedState = new SavedState(super/*android.view.View*/.onSaveInstanceState());
         savedState.checked = this.checked;
         return savedState;
     }
 
-    @Override // android.widget.TextView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void onRestoreInstanceState(@Nullable Parcelable parcelable) {
         if (!(parcelable instanceof SavedState)) {
-            super.onRestoreInstanceState(parcelable);
+            super/*android.view.View*/.onRestoreInstanceState(parcelable);
             return;
         }
         SavedState savedState = (SavedState) parcelable;
-        super.onRestoreInstanceState(savedState.getSuperState());
+        super/*android.view.View*/.onRestoreInstanceState(savedState.getSuperState());
         setChecked(savedState.checked);
     }
 
-    @Override // androidx.appcompat.widget.AppCompatButton, androidx.core.view.TintableBackgroundView
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
     public void setSupportBackgroundTintList(@Nullable ColorStateList colorStateList) {
         if (isUsingOriginalBackground()) {
@@ -199,7 +197,6 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         }
     }
 
-    @Override // androidx.appcompat.widget.AppCompatButton, androidx.core.view.TintableBackgroundView
     @Nullable
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
     public ColorStateList getSupportBackgroundTintList() {
@@ -209,7 +206,6 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         return super.getSupportBackgroundTintList();
     }
 
-    @Override // androidx.appcompat.widget.AppCompatButton, androidx.core.view.TintableBackgroundView
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
     public void setSupportBackgroundTintMode(@Nullable PorterDuff.Mode mode) {
         if (isUsingOriginalBackground()) {
@@ -219,7 +215,6 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         }
     }
 
-    @Override // androidx.appcompat.widget.AppCompatButton, androidx.core.view.TintableBackgroundView
     @Nullable
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
     public PorterDuff.Mode getSupportBackgroundTintMode() {
@@ -229,48 +224,43 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         return super.getSupportBackgroundTintMode();
     }
 
-    @Override // android.view.View
     public void setBackgroundTintList(@Nullable ColorStateList colorStateList) {
         setSupportBackgroundTintList(colorStateList);
     }
 
-    @Override // android.view.View
     @Nullable
     public ColorStateList getBackgroundTintList() {
         return getSupportBackgroundTintList();
     }
 
-    @Override // android.view.View
     public void setBackgroundTintMode(@Nullable PorterDuff.Mode mode) {
         setSupportBackgroundTintMode(mode);
     }
 
-    @Override // android.view.View
     @Nullable
     public PorterDuff.Mode getBackgroundTintMode() {
         return getSupportBackgroundTintMode();
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void setBackgroundColor(@ColorInt int i) {
         if (isUsingOriginalBackground()) {
             this.materialButtonHelper.setBackgroundColor(i);
         } else {
-            super.setBackgroundColor(i);
+            super/*android.view.View*/.setBackgroundColor(i);
         }
     }
 
-    @Override // android.view.View
     public void setBackground(@NonNull Drawable drawable) {
         setBackgroundDrawable(drawable);
     }
 
-    @Override // androidx.appcompat.widget.AppCompatButton, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void setBackgroundResource(@DrawableRes int i) {
         setBackgroundDrawable(i != 0 ? AppCompatResources.getDrawable(getContext(), i) : null);
     }
 
-    @Override // androidx.appcompat.widget.AppCompatButton, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void setBackgroundDrawable(@NonNull Drawable drawable) {
         if (isUsingOriginalBackground()) {
             if (drawable != getBackground()) {
@@ -285,38 +275,38 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         super.setBackgroundDrawable(drawable);
     }
 
-    @Override // androidx.appcompat.widget.AppCompatButton, android.widget.TextView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         updateIconPosition(getMeasuredWidth(), getMeasuredHeight());
     }
 
-    @Override // androidx.appcompat.widget.AppCompatButton, android.widget.TextView
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         super.onTextChanged(charSequence, i, i2, i3);
         updateIconPosition(getMeasuredWidth(), getMeasuredHeight());
     }
 
-    @Override // android.widget.TextView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onAttachedToWindow() {
-        super.onAttachedToWindow();
+        super/*android.view.View*/.onAttachedToWindow();
         if (isUsingOriginalBackground()) {
             MaterialShapeUtils.setParentAbsoluteElevation(this, this.materialButtonHelper.getMaterialShapeDrawable());
         }
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     @RequiresApi(21)
     public void setElevation(float f) {
-        super.setElevation(f);
+        super/*android.view.View*/.setElevation(f);
         if (isUsingOriginalBackground()) {
             this.materialButtonHelper.getMaterialShapeDrawable().setElevation(f);
         }
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void refreshDrawableState() {
-        super.refreshDrawableState();
+        super/*android.view.View*/.refreshDrawableState();
         if (this.icon != null) {
             if (this.icon.setState(getDrawableState())) {
                 invalidate();
@@ -324,15 +314,16 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         }
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     @RequiresApi(17)
     public void setTextAlignment(int i) {
-        super.setTextAlignment(i);
+        super/*android.view.View*/.setTextAlignment(i);
         updateIconPosition(getMeasuredWidth(), getMeasuredHeight());
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private Layout.Alignment getGravityTextAlignment() {
-        int gravity = getGravity() & GravityCompat.RELATIVE_HORIZONTAL_GRAVITY_MASK;
+        int gravity = getGravity() & 8388615;
         if (gravity == 1) {
             return Layout.Alignment.ALIGN_CENTER;
         }
@@ -342,6 +333,7 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         return Layout.Alignment.ALIGN_NORMAL;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private Layout.Alignment getActualTextAlignment() {
         int textAlignment = getTextAlignment();
         if (textAlignment == 1) {
@@ -356,6 +348,7 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         return Layout.Alignment.ALIGN_NORMAL;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void updateIconPosition(int i, int i2) {
         if (this.icon == null || getLayout() == null) {
             return;
@@ -406,15 +399,17 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private int getTextLayoutWidth() {
         int lineCount = getLineCount();
-        float fMax = BitmapDescriptorFactory.HUE_RED;
+        float fMax = 0.0f;
         for (int i = 0; i < lineCount; i++) {
             fMax = Math.max(fMax, getLayout().getLineWidth(i));
         }
         return (int) Math.ceil(fMax);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private int getTextHeight() {
         if (getLineCount() > 1) {
             return getLayout().getHeight();
@@ -429,6 +424,7 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         return Math.min(rect.height(), getLayout().getHeight());
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private boolean isLayoutRTL() {
         return ViewCompat.getLayoutDirection(this) == 1;
     }
@@ -437,6 +433,7 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         super.setBackgroundDrawable(drawable);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setIconPadding(@Px int i) {
         if (this.iconPadding != i) {
             this.iconPadding = i;
@@ -464,6 +461,7 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         return this.iconSize;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setIcon(@Nullable Drawable drawable) {
         if (this.icon != drawable) {
             this.icon = drawable;
@@ -472,6 +470,7 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setIconResource(@DrawableRes int i) {
         setIcon(i != 0 ? AppCompatResources.getDrawable(getContext(), i) : null);
     }
@@ -487,6 +486,7 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setIconTintResource(@ColorRes int i) {
         setIconTint(AppCompatResources.getColorStateList(getContext(), i));
     }
@@ -506,6 +506,7 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         return this.iconTintMode;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void updateIcon(boolean z) {
         Drawable drawable = this.icon;
         if (drawable != null) {
@@ -544,13 +545,14 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         resetIconDrawable();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void resetIconDrawable() {
         if (isIconStart()) {
-            TextViewCompat.setCompoundDrawablesRelative(this, this.icon, null, null, null);
+            TextViewCompat.setCompoundDrawablesRelative(this, this.icon, (Drawable) null, (Drawable) null, (Drawable) null);
         } else if (isIconEnd()) {
-            TextViewCompat.setCompoundDrawablesRelative(this, null, null, this.icon, null);
+            TextViewCompat.setCompoundDrawablesRelative(this, (Drawable) null, (Drawable) null, this.icon, (Drawable) null);
         } else if (isIconTop()) {
-            TextViewCompat.setCompoundDrawablesRelative(this, null, this.icon, null, null);
+            TextViewCompat.setCompoundDrawablesRelative(this, (Drawable) null, this.icon, (Drawable) null, (Drawable) null);
         }
     }
 
@@ -575,6 +577,7 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setRippleColorResource(@ColorRes int i) {
         if (isUsingOriginalBackground()) {
             setRippleColor(AppCompatResources.getColorStateList(getContext(), i));
@@ -595,6 +598,7 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setStrokeColorResource(@ColorRes int i) {
         if (isUsingOriginalBackground()) {
             setStrokeColor(AppCompatResources.getColorStateList(getContext(), i));
@@ -614,6 +618,7 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setStrokeWidthResource(@DimenRes int i) {
         if (isUsingOriginalBackground()) {
             setStrokeWidth(getResources().getDimensionPixelSize(i));
@@ -634,6 +639,7 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setCornerRadiusResource(@DimenRes int i) {
         if (isUsingOriginalBackground()) {
             setCornerRadius(getResources().getDimensionPixelSize(i));
@@ -652,6 +658,7 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         return this.iconGravity;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setIconGravity(int i) {
         if (this.iconGravity != i) {
             this.iconGravity = i;
@@ -677,9 +684,9 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         return this.materialButtonHelper.getInsetTop();
     }
 
-    @Override // android.widget.TextView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected int[] onCreateDrawableState(int i) {
-        int[] iArrOnCreateDrawableState = super.onCreateDrawableState(i + 2);
+        int[] iArrOnCreateDrawableState = super/*android.view.View*/.onCreateDrawableState(i + 2);
         if (isCheckable()) {
             View.mergeDrawableStates(iArrOnCreateDrawableState, CHECKABLE_STATE_SET);
         }
@@ -701,6 +708,7 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         this.onCheckedChangeListeners.clear();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // android.widget.Checkable
     public void setChecked(boolean z) {
         if (isCheckable() && isEnabled() && this.checked != z) {
@@ -731,12 +739,12 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         setChecked(!this.checked);
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public boolean performClick() {
         if (this.materialButtonHelper.isToggleCheckedStateOnClick()) {
             toggle();
         }
-        return super.performClick();
+        return super/*android.view.View*/.performClick();
     }
 
     public boolean isToggleCheckedStateOnClick() {
@@ -780,13 +788,13 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
         this.onPressedChangeListenerInternal = onPressedChangeListener;
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void setPressed(boolean z) {
         OnPressedChangeListener onPressedChangeListener = this.onPressedChangeListenerInternal;
         if (onPressedChangeListener != null) {
             onPressedChangeListener.onPressedChanged(this, z);
         }
-        super.setPressed(z);
+        super/*android.view.View*/.setPressed(z);
     }
 
     private boolean isUsingOriginalBackground() {
@@ -831,7 +839,6 @@ public class MaterialButton extends AppCompatButton implements Checkable, Shapea
             readFromParcel(parcel);
         }
 
-        @Override // androidx.customview.view.AbsSavedState, android.os.Parcelable
         public void writeToParcel(Parcel parcel, int i) {
             super.writeToParcel(parcel, i);
             parcel.writeInt(this.checked ? 1 : 0);

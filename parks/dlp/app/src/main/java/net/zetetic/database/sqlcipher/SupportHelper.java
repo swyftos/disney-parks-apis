@@ -1,10 +1,10 @@
 package net.zetetic.database.sqlcipher;
 
 import androidx.annotation.Nullable;
-import androidx.sqlite.p009db.SupportSQLiteDatabase;
-import androidx.sqlite.p009db.SupportSQLiteOpenHelper;
+import androidx.sqlite.db.SupportSQLiteDatabase;
+import androidx.sqlite.db.SupportSQLiteOpenHelper;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class SupportHelper implements SupportSQLiteOpenHelper {
     private SQLiteOpenHelper openHelper;
 
@@ -41,28 +41,23 @@ public class SupportHelper implements SupportSQLiteOpenHelper {
         };
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteOpenHelper
     @Nullable
     public String getDatabaseName() {
         return this.openHelper.getDatabaseName();
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteOpenHelper
     public void setWriteAheadLoggingEnabled(boolean z) {
         this.openHelper.setWriteAheadLoggingEnabled(z);
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteOpenHelper
     public SupportSQLiteDatabase getWritableDatabase() {
         return this.openHelper.getWritableDatabase();
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteOpenHelper
     public SupportSQLiteDatabase getReadableDatabase() {
         return this.openHelper.getReadableDatabase();
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteOpenHelper, java.io.Closeable, java.lang.AutoCloseable
     public void close() {
         this.openHelper.close();
     }

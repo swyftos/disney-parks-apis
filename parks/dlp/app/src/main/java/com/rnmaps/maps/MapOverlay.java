@@ -23,7 +23,7 @@ import com.rnmaps.fabric.event.OnPressEvent;
 import java.util.Map;
 import java.util.concurrent.Executors;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class MapOverlay extends MapFeature {
     private float bearing;
     private BitmapDescriptor bitmapDescriptor;
@@ -82,32 +82,30 @@ public class MapOverlay extends MapFeature {
         }
         if (str.startsWith("http://") || str.startsWith("https://") || str.startsWith("file://") || str.startsWith("asset://") || str.startsWith("data:")) {
             this.dataSource = Fresco.getImagePipeline().fetchDecodedImage(ImageRequestBuilder.newBuilderWithSource(Uri.parse(str)).build(), this);
-            this.dataSource.subscribe(new C45951(), Executors.newSingleThreadExecutor());
+            this.dataSource.subscribe(new AnonymousClass1(), Executors.newSingleThreadExecutor());
             return;
         }
         this.bitmapDescriptor = getBitmapDescriptorByName(str);
     }
 
-    /* JADX INFO: renamed from: com.rnmaps.maps.MapOverlay$1 */
-    class C45951 extends BaseDataSubscriber {
-        @Override // com.facebook.datasource.BaseDataSubscriber
+    /* JADX INFO: renamed from: com.rnmaps.maps.MapOverlay$1, reason: invalid class name */
+    class AnonymousClass1 extends BaseDataSubscriber {
         protected void onFailureImpl(DataSource dataSource) {
         }
 
-        C45951() {
+        AnonymousClass1() {
         }
 
-        @Override // com.facebook.datasource.BaseDataSubscriber
         protected void onNewResultImpl(DataSource dataSource) {
             CloseableReference closeableReference;
             Bitmap underlyingBitmap;
             if (dataSource.isFinished() && (closeableReference = (CloseableReference) dataSource.getResult()) != null) {
                 try {
-                    CloseableImage closeableImage = (CloseableImage) closeableReference.get();
-                    if ((closeableImage instanceof CloseableBitmap) && (underlyingBitmap = ((CloseableBitmap) closeableImage).getUnderlyingBitmap()) != null) {
+                    CloseableBitmap closeableBitmap = (CloseableImage) closeableReference.get();
+                    if ((closeableBitmap instanceof CloseableBitmap) && (underlyingBitmap = closeableBitmap.getUnderlyingBitmap()) != null) {
                         MapOverlay.this.bitmapDescriptor = BitmapDescriptorFactory.fromBitmap(underlyingBitmap);
                     }
-                    CloseableReference.closeSafely((CloseableReference<?>) closeableReference);
+                    CloseableReference.closeSafely(closeableReference);
                     new Handler(Looper.getMainLooper()).post(new Runnable() { // from class: com.rnmaps.maps.MapOverlay$1$$ExternalSyntheticLambda0
                         @Override // java.lang.Runnable
                         public final void run() {
@@ -115,7 +113,7 @@ public class MapOverlay extends MapFeature {
                         }
                     });
                 } catch (Throwable th) {
-                    CloseableReference.closeSafely((CloseableReference<?>) closeableReference);
+                    CloseableReference.closeSafely(closeableReference);
                     throw th;
                 }
             }
@@ -131,6 +129,7 @@ public class MapOverlay extends MapFeature {
         return BitmapDescriptorFactory.fromResource(getDrawableResourceByName(str));
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private int getDrawableResourceByName(String str) {
         return getResources().getIdentifier(str, "drawable", getContext().getPackageName());
     }
@@ -145,7 +144,7 @@ public class MapOverlay extends MapFeature {
 
     public static Map<String, Object> getExportedCustomBubblingEventTypeConstants() {
         MapBuilder.Builder builder = MapBuilder.builder();
-        builder.put(OnPressEvent.EVENT_NAME, MapBuilder.m1373of("registrationName", OnPressEvent.EVENT_NAME));
+        builder.put(OnPressEvent.EVENT_NAME, MapBuilder.of("registrationName", OnPressEvent.EVENT_NAME));
         return builder.build();
     }
 

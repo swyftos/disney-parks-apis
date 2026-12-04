@@ -9,7 +9,7 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class SilentAudioStream implements AudioStream {
     private AudioStream.AudioStreamCallback mAudioStreamCallback;
     private final int mBytesPerFrame;
@@ -67,14 +67,14 @@ public class SilentAudioStream implements AudioStream {
         long jSizeToFrameCount = AudioUtils.sizeToFrameCount(byteBuffer.remaining(), this.mBytesPerFrame);
         int iFrameCountToSize = (int) AudioUtils.frameCountToSize(jSizeToFrameCount, this.mBytesPerFrame);
         if (iFrameCountToSize <= 0) {
-            return AudioStream.PacketInfo.m85of(0, this.mCurrentReadTimeNs);
+            return AudioStream.PacketInfo.of(0, this.mCurrentReadTimeNs);
         }
         long jFrameCountToDurationNs = this.mCurrentReadTimeNs + AudioUtils.frameCountToDurationNs(jSizeToFrameCount, this.mSampleRate);
         blockUntilSystemTimeReached(jFrameCountToDurationNs);
         writeSilenceToBuffer(byteBuffer, iFrameCountToSize);
-        AudioStream.PacketInfo packetInfoM85of = AudioStream.PacketInfo.m85of(iFrameCountToSize, this.mCurrentReadTimeNs);
+        AudioStream.PacketInfo packetInfoOf = AudioStream.PacketInfo.of(iFrameCountToSize, this.mCurrentReadTimeNs);
         this.mCurrentReadTimeNs = jFrameCountToDurationNs;
-        return packetInfoM85of;
+        return packetInfoOf;
     }
 
     private void writeSilenceToBuffer(ByteBuffer byteBuffer, int i) {
@@ -119,7 +119,7 @@ public class SilentAudioStream implements AudioStream {
             try {
                 Thread.sleep(TimeUnit.NANOSECONDS.toMillis(jCurrentSystemTimeNs));
             } catch (InterruptedException e) {
-                Logger.m35w("SilentAudioStream", "Ignore interruption", e);
+                Logger.w("SilentAudioStream", "Ignore interruption", e);
             }
         }
     }

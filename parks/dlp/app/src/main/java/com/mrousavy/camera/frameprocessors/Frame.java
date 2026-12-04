@@ -6,13 +6,12 @@ import androidx.annotation.OptIn;
 import androidx.camera.core.ExperimentalGetImage;
 import androidx.camera.core.ImageProxy;
 import com.facebook.proguard.annotations.DoNotStrip;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.mrousavy.camera.core.FrameInvalidError;
 import com.mrousavy.camera.core.HardwareBuffersNotAvailableError;
 import com.mrousavy.camera.core.types.Orientation;
 import com.mrousavy.camera.core.types.PixelFormat;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class Frame {
     private final ImageProxy imageProxy;
     private int refCount = 0;
@@ -64,7 +63,7 @@ public class Frame {
         assertIsValid();
         float[] fArr = new float[9];
         this.imageProxy.getImageInfo().getSensorToBufferTransformMatrix().getValues(fArr);
-        return fArr[0] < BitmapDescriptorFactory.HUE_RED;
+        return fArr[0] < 0.0f;
     }
 
     @DoNotStrip

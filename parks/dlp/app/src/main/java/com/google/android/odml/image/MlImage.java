@@ -8,7 +8,7 @@ import java.lang.annotation.RetentionPolicy;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class MlImage implements Closeable {
     public static final int IMAGE_FORMAT_ALPHA = 8;
     public static final int IMAGE_FORMAT_JPEG = 9;

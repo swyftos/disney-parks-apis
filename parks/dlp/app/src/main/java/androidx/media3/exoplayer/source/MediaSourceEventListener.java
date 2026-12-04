@@ -3,7 +3,7 @@ package androidx.media3.exoplayer.source;
 import android.os.Handler;
 import androidx.annotation.CheckResult;
 import androidx.annotation.Nullable;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.Format;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.UnstableApi;
@@ -11,7 +11,7 @@ import androidx.media3.common.util.Util;
 import java.io.IOException;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public interface MediaSourceEventListener {
     default void onDownstreamFormatChanged(int i, @Nullable MediaSource.MediaPeriodId mediaPeriodId, MediaLoadData mediaLoadData) {
@@ -75,7 +75,7 @@ public interface MediaSourceEventListener {
         }
 
         public void loadStarted(LoadEventInfo loadEventInfo, int i) {
-            loadStarted(loadEventInfo, i, -1, null, 0, null, C0740C.TIME_UNSET, C0740C.TIME_UNSET);
+            loadStarted(loadEventInfo, i, -1, null, 0, null, C.TIME_UNSET, C.TIME_UNSET);
         }
 
         public void loadStarted(LoadEventInfo loadEventInfo, int i, int i2, @Nullable Format format, int i3, @Nullable Object obj, long j, long j2) {
@@ -100,7 +100,7 @@ public interface MediaSourceEventListener {
         }
 
         public void loadCompleted(LoadEventInfo loadEventInfo, int i) {
-            loadCompleted(loadEventInfo, i, -1, null, 0, null, C0740C.TIME_UNSET, C0740C.TIME_UNSET);
+            loadCompleted(loadEventInfo, i, -1, null, 0, null, C.TIME_UNSET, C.TIME_UNSET);
         }
 
         public void loadCompleted(LoadEventInfo loadEventInfo, int i, int i2, @Nullable Format format, int i3, @Nullable Object obj, long j, long j2) {
@@ -125,7 +125,7 @@ public interface MediaSourceEventListener {
         }
 
         public void loadCanceled(LoadEventInfo loadEventInfo, int i) {
-            loadCanceled(loadEventInfo, i, -1, null, 0, null, C0740C.TIME_UNSET, C0740C.TIME_UNSET);
+            loadCanceled(loadEventInfo, i, -1, null, 0, null, C.TIME_UNSET, C.TIME_UNSET);
         }
 
         public void loadCanceled(LoadEventInfo loadEventInfo, int i, int i2, @Nullable Format format, int i3, @Nullable Object obj, long j, long j2) {
@@ -150,7 +150,7 @@ public interface MediaSourceEventListener {
         }
 
         public void loadError(LoadEventInfo loadEventInfo, int i, IOException iOException, boolean z) {
-            loadError(loadEventInfo, i, -1, null, 0, null, C0740C.TIME_UNSET, C0740C.TIME_UNSET, iOException, z);
+            loadError(loadEventInfo, i, -1, null, 0, null, C.TIME_UNSET, C.TIME_UNSET, iOException, z);
         }
 
         public void loadError(LoadEventInfo loadEventInfo, int i, int i2, @Nullable Format format, int i3, @Nullable Object obj, long j, long j2, IOException iOException, boolean z) {
@@ -197,7 +197,7 @@ public interface MediaSourceEventListener {
         }
 
         public void downstreamFormatChanged(int i, @Nullable Format format, int i2, @Nullable Object obj, long j) {
-            downstreamFormatChanged(new MediaLoadData(1, i, format, i2, obj, Util.usToMs(j), C0740C.TIME_UNSET));
+            downstreamFormatChanged(new MediaLoadData(1, i, format, i2, obj, Util.usToMs(j), C.TIME_UNSET));
         }
 
         public void downstreamFormatChanged(final MediaLoadData mediaLoadData) {

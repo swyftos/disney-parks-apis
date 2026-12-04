@@ -2,8 +2,9 @@ package com.urbanairship.util;
 
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
+import kotlin.jvm.internal.IntCompanionObject;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class TaskSleeper$sleep$1 extends ContinuationImpl {
     long J$0;
     long J$1;
@@ -21,7 +22,7 @@ final class TaskSleeper$sleep$1 extends ContinuationImpl {
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         this.result = obj;
-        this.label |= Integer.MIN_VALUE;
-        return TaskSleeper.m5198sleepVtjQ1oo$suspendImpl(this.this$0, 0L, this);
+        this.label |= IntCompanionObject.MIN_VALUE;
+        return TaskSleeper.m134sleepVtjQ1oo$suspendImpl(this.this$0, 0L, this);
     }
 }

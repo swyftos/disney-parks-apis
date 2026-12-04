@@ -13,7 +13,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
 import org.json.JSONObject;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class TCWaitingQueue implements TCEventManager.TCLifecycleListener, TCEventManager.TCNetworkListener, TCEventManager.TCServerSideStateListener {
     private volatile Context appContext;
     public int offlineHitMaxHitInQueue;
@@ -28,7 +28,7 @@ public class TCWaitingQueue implements TCEventManager.TCLifecycleListener, TCEve
     public TCWaitingQueue(Context context) {
         this.appContext = context.getApplicationContext();
         setQueueState(ETCWaitingQueueState.OFFLINE);
-        this.offlineHitMaxHitInQueue = 2000;
+        this.offlineHitMaxHitInQueue = TCCoreConstants.kTCQueueMaxSize;
         TCEventManager.getInstance().registerLifecycleListener(this);
         TCEventManager.getInstance().registerNetworkListener(this);
         TCEventManager.getInstance().registerServerSideStateListener(this);

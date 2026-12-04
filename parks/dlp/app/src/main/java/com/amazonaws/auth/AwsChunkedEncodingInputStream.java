@@ -1,5 +1,6 @@
 package com.amazonaws.auth;
 
+import androidx.profileinstaller.ProfileVerifier;
 import com.amazonaws.AmazonClientException;
 import com.amazonaws.internal.SdkInputStream;
 import com.amazonaws.logging.Log;
@@ -9,9 +10,8 @@ import com.amazonaws.util.StringUtils;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.Charset;
-import org.apache.commons.p168io.IOUtils;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class AwsChunkedEncodingInputStream extends SdkInputStream {
     protected static final String DEFAULT_ENCODING = "UTF-8";
     private static final byte[] FINAL_CHUNK = new byte[0];
@@ -21,9 +21,7 @@ public final class AwsChunkedEncodingInputStream extends SdkInputStream {
     private final String dateTime;
     private DecodedStreamBuffer decodedStreamBuffer;
     private final String headerSignature;
-
-    /* JADX INFO: renamed from: is */
-    private InputStream f333is;
+    private InputStream is;
     private boolean isAtStart;
     private boolean isTerminating;
     private final byte[] kSigning;
@@ -37,20 +35,20 @@ public final class AwsChunkedEncodingInputStream extends SdkInputStream {
     }
 
     public AwsChunkedEncodingInputStream(InputStream inputStream, byte[] bArr, String str, String str2, String str3, AWS4Signer aWS4Signer) {
-        this(inputStream, 262144, bArr, str, str2, str3, aWS4Signer);
+        this(inputStream, ProfileVerifier.CompilationStatus.RESULT_CODE_ERROR_UNSUPPORTED_API_VERSION, bArr, str, str2, str3, aWS4Signer);
     }
 
     public AwsChunkedEncodingInputStream(InputStream inputStream, int i, byte[] bArr, String str, String str2, String str3, AWS4Signer aWS4Signer) {
-        this.f333is = null;
+        this.is = null;
         this.isAtStart = true;
         this.isTerminating = false;
         if (inputStream instanceof AwsChunkedEncodingInputStream) {
             AwsChunkedEncodingInputStream awsChunkedEncodingInputStream = (AwsChunkedEncodingInputStream) inputStream;
             i = Math.max(awsChunkedEncodingInputStream.maxBufferSize, i);
-            this.f333is = awsChunkedEncodingInputStream.f333is;
+            this.is = awsChunkedEncodingInputStream.is;
             this.decodedStreamBuffer = awsChunkedEncodingInputStream.decodedStreamBuffer;
         } else {
-            this.f333is = inputStream;
+            this.is = inputStream;
             this.decodedStreamBuffer = null;
         }
         if (i < 131072) {
@@ -129,12 +127,12 @@ public final class AwsChunkedEncodingInputStream extends SdkInputStream {
             if (!this.isAtStart) {
                 throw new UnsupportedOperationException("Chunk-encoded stream only supports mark() at the start of the stream.");
             }
-            if (this.f333is.markSupported()) {
+            if (this.is.markSupported()) {
                 Log log2 = log;
                 if (log2.isDebugEnabled()) {
                     log2.debug("AwsChunkedEncodingInputStream marked at the start of the stream (will directly mark the wrapped stream since it's mark-supported).");
                 }
-                this.f333is.mark(Integer.MAX_VALUE);
+                this.is.mark(Integer.MAX_VALUE);
             } else {
                 Log log3 = log;
                 if (log3.isDebugEnabled()) {
@@ -153,12 +151,12 @@ public final class AwsChunkedEncodingInputStream extends SdkInputStream {
             abortIfNeeded();
             this.currentChunkIterator = null;
             this.priorChunkSignature = this.headerSignature;
-            if (this.f333is.markSupported()) {
+            if (this.is.markSupported()) {
                 Log log2 = log;
                 if (log2.isDebugEnabled()) {
                     log2.debug("AwsChunkedEncodingInputStream reset (will reset the wrapped stream because it is mark-supported).");
                 }
-                this.f333is.reset();
+                this.is.reset();
             } else {
                 Log log3 = log;
                 if (log3.isDebugEnabled()) {
@@ -192,7 +190,7 @@ public final class AwsChunkedEncodingInputStream extends SdkInputStream {
     }
 
     private boolean setUpNextChunk() throws IOException {
-        byte[] bArr = new byte[131072];
+        byte[] bArr = new byte[ProfileVerifier.CompilationStatus.RESULT_CODE_ERROR_CACHE_FILE_EXISTS_BUT_CANNOT_BE_READ];
         int i = 0;
         while (i < 131072) {
             DecodedStreamBuffer decodedStreamBuffer = this.decodedStreamBuffer;
@@ -200,7 +198,7 @@ public final class AwsChunkedEncodingInputStream extends SdkInputStream {
                 bArr[i] = this.decodedStreamBuffer.next();
                 i++;
             } else {
-                int i2 = this.f333is.read(bArr, i, 131072 - i);
+                int i2 = this.is.read(bArr, i, ProfileVerifier.CompilationStatus.RESULT_CODE_ERROR_CACHE_FILE_EXISTS_BUT_CANNOT_BE_READ - i);
                 if (i2 == -1) {
                     break;
                 }
@@ -233,12 +231,12 @@ public final class AwsChunkedEncodingInputStream extends SdkInputStream {
         sb2.append(";chunk-signature=");
         sb2.append(hex);
         sb.append(sb2.toString());
-        sb.append(IOUtils.LINE_SEPARATOR_WINDOWS);
+        sb.append("\r\n");
         try {
             String string = sb.toString();
             Charset charset = StringUtils.UTF8;
             byte[] bytes = string.getBytes(charset);
-            byte[] bytes2 = IOUtils.LINE_SEPARATOR_WINDOWS.getBytes(charset);
+            byte[] bytes2 = "\r\n".getBytes(charset);
             byte[] bArr2 = new byte[bytes.length + bArr.length + bytes2.length];
             System.arraycopy(bytes, 0, bArr2, 0, bytes.length);
             System.arraycopy(bArr, 0, bArr2, bytes.length, bArr.length);
@@ -251,6 +249,6 @@ public final class AwsChunkedEncodingInputStream extends SdkInputStream {
 
     @Override // com.amazonaws.internal.SdkInputStream
     protected InputStream getWrappedInputStream() {
-        return this.f333is;
+        return this.is;
     }
 }

@@ -3,9 +3,8 @@ package com.fasterxml.jackson.databind.type;
 import com.fasterxml.jackson.databind.JavaType;
 import java.lang.reflect.TypeVariable;
 import java.util.Map;
-import kotlin.text.Typography;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class MapLikeType extends TypeBase {
     private static final long serialVersionUID = 1;
     protected final JavaType _keyType;
@@ -115,11 +114,11 @@ public class MapLikeType extends TypeBase {
         StringBuilder sb = new StringBuilder();
         sb.append(this._class.getName());
         if (this._keyType != null) {
-            sb.append(Typography.less);
+            sb.append('<');
             sb.append(this._keyType.toCanonical());
             sb.append(',');
             sb.append(this._valueType.toCanonical());
-            sb.append(Typography.greater);
+            sb.append('>');
         }
         return sb.toString();
     }
@@ -157,7 +156,7 @@ public class MapLikeType extends TypeBase {
     @Override // com.fasterxml.jackson.databind.type.TypeBase, com.fasterxml.jackson.databind.JavaType
     public StringBuilder getGenericSignature(StringBuilder sb) {
         TypeBase._classSignature(this._class, sb, false);
-        sb.append(Typography.less);
+        sb.append('<');
         this._keyType.getGenericSignature(sb);
         this._valueType.getGenericSignature(sb);
         sb.append(">;");

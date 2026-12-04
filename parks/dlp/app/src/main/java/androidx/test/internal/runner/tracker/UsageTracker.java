@@ -1,6 +1,6 @@
 package androidx.test.internal.runner.tracker;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public interface UsageTracker {
 
     public static class NoOpUsageTracker implements UsageTracker {

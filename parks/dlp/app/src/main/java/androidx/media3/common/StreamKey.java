@@ -6,9 +6,8 @@ import android.os.Parcelable;
 import androidx.annotation.Nullable;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class StreamKey implements Comparable<StreamKey>, Parcelable {
     public final int groupIndex;
@@ -51,7 +50,7 @@ public final class StreamKey implements Comparable<StreamKey>, Parcelable {
     }
 
     public String toString() {
-        return this.periodIndex + InstructionFileId.DOT + this.groupIndex + InstructionFileId.DOT + this.streamIndex;
+        return this.periodIndex + "." + this.groupIndex + "." + this.streamIndex;
     }
 
     public boolean equals(@Nullable Object obj) {

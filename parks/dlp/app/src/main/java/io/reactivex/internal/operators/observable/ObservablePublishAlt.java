@@ -1,6 +1,6 @@
 package io.reactivex.internal.operators.observable;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import io.reactivex.ObservableSource;
 import io.reactivex.Observer;
 import io.reactivex.disposables.Disposable;
@@ -14,7 +14,7 @@ import io.reactivex.observables.ConnectableObservable;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class ObservablePublishAlt<T> extends ConnectableObservable<T> implements HasUpstreamObservableSource<T>, ResettableConnectable {
     final AtomicReference current = new AtomicReference();
     final ObservableSource source;
@@ -32,7 +32,7 @@ public final class ObservablePublishAlt<T> extends ConnectableObservable<T> impl
                 break;
             }
             PublishConnection publishConnection2 = new PublishConnection(this.current);
-            if (PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.current, publishConnection, publishConnection2)) {
+            if (PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.current, publishConnection, publishConnection2)) {
                 publishConnection = publishConnection2;
                 break;
             }
@@ -61,7 +61,7 @@ public final class ObservablePublishAlt<T> extends ConnectableObservable<T> impl
                 break;
             }
             PublishConnection publishConnection2 = new PublishConnection(this.current);
-            if (PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.current, publishConnection, publishConnection2)) {
+            if (PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.current, publishConnection, publishConnection2)) {
                 publishConnection = publishConnection2;
                 break;
             }
@@ -84,7 +84,7 @@ public final class ObservablePublishAlt<T> extends ConnectableObservable<T> impl
 
     @Override // io.reactivex.internal.disposables.ResettableConnectable
     public void resetIf(Disposable disposable) {
-        PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.current, (PublishConnection) disposable, null);
+        PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.current, (PublishConnection) disposable, (Object) null);
     }
 
     @Override // io.reactivex.internal.fuseable.HasUpstreamObservableSource
@@ -109,7 +109,7 @@ public final class ObservablePublishAlt<T> extends ConnectableObservable<T> impl
         @Override // io.reactivex.disposables.Disposable
         public void dispose() {
             getAndSet(TERMINATED);
-            PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.current, this, null);
+            PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.current, this, (Object) null);
             DisposableHelper.dispose(this.upstream);
         }
 

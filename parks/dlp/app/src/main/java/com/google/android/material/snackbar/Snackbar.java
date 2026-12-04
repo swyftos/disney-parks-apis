@@ -23,9 +23,10 @@ import androidx.annotation.StringRes;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import com.appdynamics.eumagent.runtime.InstrumentationCallbacks;
 import com.google.android.material.R;
+import com.google.common.primitives.Ints;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class Snackbar extends BaseTransientBottomBar<Snackbar> {
     private static final int[] SNACKBAR_BUTTON_STYLE_ATTR;
     private static final int[] SNACKBAR_CONTENT_STYLE_ATTRS;
@@ -173,7 +174,7 @@ public class Snackbar extends BaseTransientBottomBar<Snackbar> {
         Button actionView = getActionView();
         if (TextUtils.isEmpty(charSequence) || onClickListener == null) {
             actionView.setVisibility(8);
-            InstrumentationCallbacks.setOnClickListenerCalled(actionView, null);
+            InstrumentationCallbacks.setOnClickListenerCalled(actionView, (View.OnClickListener) null);
             this.hasAction = false;
         } else {
             this.hasAction = true;
@@ -329,7 +330,7 @@ public class Snackbar extends BaseTransientBottomBar<Snackbar> {
             for (int i3 = 0; i3 < childCount; i3++) {
                 View childAt = getChildAt(i3);
                 if (childAt.getLayoutParams().width == -1) {
-                    childAt.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, 1073741824), View.MeasureSpec.makeMeasureSpec(childAt.getMeasuredHeight(), 1073741824));
+                    childAt.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, Ints.MAX_POWER_OF_TWO), View.MeasureSpec.makeMeasureSpec(childAt.getMeasuredHeight(), Ints.MAX_POWER_OF_TWO));
                 }
             }
         }

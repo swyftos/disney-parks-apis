@@ -3,7 +3,7 @@ package com.google.firebase.installations;
 import androidx.annotation.NonNull;
 import com.google.auto.value.AutoValue;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @AutoValue
 public abstract class InstallationTokenResult {
 

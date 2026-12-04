@@ -1,25 +1,26 @@
 package com.fasterxml.jackson.core.json;
 
+import com.facebook.soloader.MinElf;
 import com.fasterxml.jackson.core.Base64Variant;
+import com.fasterxml.jackson.core.JsonFactory;
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.core.JsonStreamContext;
 import com.fasterxml.jackson.core.ObjectCodec;
 import com.fasterxml.jackson.core.PrettyPrinter;
 import com.fasterxml.jackson.core.SerializableString;
-import com.fasterxml.jackson.core.p028io.CharTypes;
-import com.fasterxml.jackson.core.p028io.CharacterEscapes;
-import com.fasterxml.jackson.core.p028io.IOContext;
-import com.fasterxml.jackson.core.p028io.NumberOutput;
-import com.google.common.base.Ascii;
+import com.fasterxml.jackson.core.io.CharTypes;
+import com.fasterxml.jackson.core.io.CharacterEscapes;
+import com.fasterxml.jackson.core.io.IOContext;
+import com.fasterxml.jackson.core.io.NumberOutput;
+import com.fasterxml.jackson.dataformat.cbor.CBORConstants;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.Reader;
 import java.io.Writer;
 import java.math.BigDecimal;
 import java.math.BigInteger;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class WriterBasedJsonGenerator extends JsonGeneratorImpl {
     protected static final char[] HEX_CHARS = CharTypes.copyHexChars();
     protected static final int SHORT_WRITE = 32;
@@ -40,7 +41,7 @@ public class WriterBasedJsonGenerator extends JsonGeneratorImpl {
 
     @Deprecated
     public WriterBasedJsonGenerator(IOContext iOContext, int i, ObjectCodec objectCodec, Writer writer) {
-        this(iOContext, i, objectCodec, writer, '\"');
+        this(iOContext, i, objectCodec, writer, JsonFactory.DEFAULT_QUOTE_CHAR);
     }
 
     public WriterBasedJsonGenerator(IOContext iOContext, int i, ObjectCodec objectCodec, Writer writer, char c) {
@@ -182,7 +183,7 @@ public class WriterBasedJsonGenerator extends JsonGeneratorImpl {
         char[] cArr = this._outputBuffer;
         int i = this._outputTail;
         this._outputTail = i + 1;
-        cArr[i] = AbstractJsonLexerKt.BEGIN_LIST;
+        cArr[i] = '[';
     }
 
     @Override // com.fasterxml.jackson.core.JsonGenerator
@@ -200,7 +201,7 @@ public class WriterBasedJsonGenerator extends JsonGeneratorImpl {
         char[] cArr = this._outputBuffer;
         int i2 = this._outputTail;
         this._outputTail = i2 + 1;
-        cArr[i2] = AbstractJsonLexerKt.BEGIN_LIST;
+        cArr[i2] = '[';
     }
 
     @Override // com.fasterxml.jackson.core.JsonGenerator
@@ -218,7 +219,7 @@ public class WriterBasedJsonGenerator extends JsonGeneratorImpl {
             char[] cArr = this._outputBuffer;
             int i = this._outputTail;
             this._outputTail = i + 1;
-            cArr[i] = AbstractJsonLexerKt.END_LIST;
+            cArr[i] = ']';
         }
         this._writeContext = this._writeContext.clearAndGetParent();
     }
@@ -1204,7 +1205,7 @@ public class WriterBasedJsonGenerator extends JsonGeneratorImpl {
         int[] iArr = this._outputEscapes;
         int i7 = this._maximumNonEscapedChar;
         if (i7 < 1) {
-            i7 = 65535;
+            i7 = MinElf.PN_XNUM;
         }
         int iMin = Math.min(iArr.length, i7 + 1);
         CharacterEscapes characterEscapes = this._characterEscapes;
@@ -1258,7 +1259,7 @@ public class WriterBasedJsonGenerator extends JsonGeneratorImpl {
         int[] iArr = this._outputEscapes;
         int i2 = this._maximumNonEscapedChar;
         if (i2 < 1) {
-            i2 = 65535;
+            i2 = MinElf.PN_XNUM;
         }
         int iMin = Math.min(iArr.length, i2 + 1);
         CharacterEscapes characterEscapes = this._characterEscapes;
@@ -1309,7 +1310,7 @@ public class WriterBasedJsonGenerator extends JsonGeneratorImpl {
         int[] iArr = this._outputEscapes;
         int i4 = this._maximumNonEscapedChar;
         if (i4 < 1) {
-            i4 = 65535;
+            i4 = MinElf.PN_XNUM;
         }
         int iMin = Math.min(iArr.length, i4 + 1);
         CharacterEscapes characterEscapes = this._characterEscapes;
@@ -1375,9 +1376,9 @@ public class WriterBasedJsonGenerator extends JsonGeneratorImpl {
                     _flushBuffer();
                 }
                 int i6 = i + 2;
-                int i7 = ((bArr[i + 1] & 255) | (bArr[i] << 8)) << 8;
+                int i7 = ((bArr[i + 1] & CBORConstants.BYTE_BREAK) | (bArr[i] << 8)) << 8;
                 i += 3;
-                iEncodeBase64Chunk = base64Variant.encodeBase64Chunk(i7 | (bArr[i6] & 255), this._outputBuffer, this._outputTail);
+                iEncodeBase64Chunk = base64Variant.encodeBase64Chunk(i7 | (bArr[i6] & CBORConstants.BYTE_BREAK), this._outputBuffer, this._outputTail);
                 this._outputTail = iEncodeBase64Chunk;
                 i5--;
             } while (i5 > 0);
@@ -1395,9 +1396,9 @@ public class WriterBasedJsonGenerator extends JsonGeneratorImpl {
                 _flushBuffer();
             }
             int i10 = i + 1;
-            int i11 = bArr[i] << Ascii.DLE;
+            int i11 = bArr[i] << 16;
             if (i9 == 2) {
-                i11 |= (bArr[i10] & 255) << 8;
+                i11 |= (bArr[i10] & CBORConstants.BYTE_BREAK) << 8;
             }
             this._outputTail = base64Variant.encodeBase64Partial(i11, i9, this._outputBuffer, this._outputTail);
         }
@@ -1426,10 +1427,10 @@ public class WriterBasedJsonGenerator extends JsonGeneratorImpl {
                 _flushBuffer();
             }
             int i7 = i6 + 2;
-            int i8 = ((bArr[i6 + 1] & 255) | (bArr[i6] << 8)) << 8;
+            int i8 = ((bArr[i6 + 1] & CBORConstants.BYTE_BREAK) | (bArr[i6] << 8)) << 8;
             i6 += 3;
             i5 -= 3;
-            int iEncodeBase64Chunk = base64Variant.encodeBase64Chunk(i8 | (bArr[i7] & 255), this._outputBuffer, this._outputTail);
+            int iEncodeBase64Chunk = base64Variant.encodeBase64Chunk(i8 | (bArr[i7] & CBORConstants.BYTE_BREAK), this._outputBuffer, this._outputTail);
             this._outputTail = iEncodeBase64Chunk;
             maxLineLength--;
             if (maxLineLength <= 0) {
@@ -1448,9 +1449,9 @@ public class WriterBasedJsonGenerator extends JsonGeneratorImpl {
         if (this._outputTail > i2) {
             _flushBuffer();
         }
-        int i10 = bArr[0] << Ascii.DLE;
+        int i10 = bArr[0] << 16;
         if (1 < i_readMore) {
-            i10 |= (bArr[1] & 255) << 8;
+            i10 |= (bArr[1] & CBORConstants.BYTE_BREAK) << 8;
         } else {
             i3 = 1;
         }
@@ -1479,10 +1480,10 @@ public class WriterBasedJsonGenerator extends JsonGeneratorImpl {
                 _flushBuffer();
             }
             int i6 = i4 + 2;
-            int i7 = ((bArr[i4 + 1] & 255) | (bArr[i4] << 8)) << 8;
+            int i7 = ((bArr[i4 + 1] & CBORConstants.BYTE_BREAK) | (bArr[i4] << 8)) << 8;
             i4 += 3;
             i5 += 3;
-            int iEncodeBase64Chunk = base64Variant.encodeBase64Chunk(i7 | (bArr[i6] & 255), this._outputBuffer, this._outputTail);
+            int iEncodeBase64Chunk = base64Variant.encodeBase64Chunk(i7 | (bArr[i6] & CBORConstants.BYTE_BREAK), this._outputBuffer, this._outputTail);
             this._outputTail = iEncodeBase64Chunk;
             maxLineLength--;
             if (maxLineLength <= 0) {
@@ -1501,9 +1502,9 @@ public class WriterBasedJsonGenerator extends JsonGeneratorImpl {
         if (this._outputTail > i) {
             _flushBuffer();
         }
-        int i9 = bArr[0] << Ascii.DLE;
+        int i9 = bArr[0] << 16;
         if (1 < i_readMore) {
-            i9 |= (bArr[1] & 255) << 8;
+            i9 |= (bArr[1] & CBORConstants.BYTE_BREAK) << 8;
         } else {
             i2 = 1;
         }

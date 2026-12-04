@@ -9,7 +9,7 @@ import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @KeepForSdk
 @SafeParcelable.Class(creator = "ConnectionTelemetryConfigurationCreator")
 public class ConnectionTelemetryConfiguration extends AbstractSafeParcelable {
@@ -25,7 +25,7 @@ public class ConnectionTelemetryConfiguration extends AbstractSafeParcelable {
     private final int[] zzf;
 
     @SafeParcelable.Constructor
-    public ConnectionTelemetryConfiguration(@NonNull @SafeParcelable.Param(m1452id = 1) RootTelemetryConfiguration rootTelemetryConfiguration, @SafeParcelable.Param(m1452id = 2) boolean z, @SafeParcelable.Param(m1452id = 3) boolean z2, @Nullable @SafeParcelable.Param(m1452id = 4) int[] iArr, @SafeParcelable.Param(m1452id = 5) int i, @Nullable @SafeParcelable.Param(m1452id = 6) int[] iArr2) {
+    public ConnectionTelemetryConfiguration(@NonNull @SafeParcelable.Param(id = 1) RootTelemetryConfiguration rootTelemetryConfiguration, @SafeParcelable.Param(id = 2) boolean z, @SafeParcelable.Param(id = 3) boolean z2, @Nullable @SafeParcelable.Param(id = 4) int[] iArr, @SafeParcelable.Param(id = 5) int i, @Nullable @SafeParcelable.Param(id = 6) int[] iArr2) {
         this.zza = rootTelemetryConfiguration;
         this.zzb = z;
         this.zzc = z2;

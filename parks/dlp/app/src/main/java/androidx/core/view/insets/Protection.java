@@ -7,9 +7,8 @@ import android.view.animation.PathInterpolator;
 import androidx.annotation.FloatRange;
 import androidx.camera.video.AudioStats;
 import androidx.core.graphics.Insets;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public abstract class Protection {
     private final Attributes mAttributes = new Attributes();
     private Object mController;
@@ -22,10 +21,10 @@ public abstract class Protection {
     private ValueAnimator mUserAlphaAnimator;
     private float mUserInsetAmount;
     private ValueAnimator mUserInsetAmountAnimator;
-    private static final Interpolator DEFAULT_INTERPOLATOR_MOVE_IN = new PathInterpolator(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, 1.0f);
-    private static final Interpolator DEFAULT_INTERPOLATOR_MOVE_OUT = new PathInterpolator(0.6f, BitmapDescriptorFactory.HUE_RED, 1.0f, 1.0f);
-    private static final Interpolator DEFAULT_INTERPOLATOR_FADE_IN = new PathInterpolator(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, 0.2f, 1.0f);
-    private static final Interpolator DEFAULT_INTERPOLATOR_FADE_OUT = new PathInterpolator(0.4f, BitmapDescriptorFactory.HUE_RED, 1.0f, 1.0f);
+    private static final Interpolator DEFAULT_INTERPOLATOR_MOVE_IN = new PathInterpolator(0.0f, 0.0f, 0.0f, 1.0f);
+    private static final Interpolator DEFAULT_INTERPOLATOR_MOVE_OUT = new PathInterpolator(0.6f, 0.0f, 1.0f, 1.0f);
+    private static final Interpolator DEFAULT_INTERPOLATOR_FADE_IN = new PathInterpolator(0.0f, 0.0f, 0.2f, 1.0f);
+    private static final Interpolator DEFAULT_INTERPOLATOR_FADE_OUT = new PathInterpolator(0.4f, 0.0f, 1.0f, 1.0f);
 
     void dispatchColorHint(int i) {
     }
@@ -72,25 +71,25 @@ public abstract class Protection {
 
     Insets updateLayout() {
         int i;
-        Insets insetsM101of = Insets.NONE;
+        Insets insetsOf = Insets.NONE;
         int i2 = this.mSide;
         if (i2 == 1) {
             i = this.mInsets.left;
             this.mAttributes.setWidth(getThickness(this.mInsetsIgnoringVisibility.left));
             if (occupiesCorners()) {
-                insetsM101of = Insets.m101of(getThickness(i), 0, 0, 0);
+                insetsOf = Insets.of(getThickness(i), 0, 0, 0);
             }
         } else if (i2 == 2) {
             i = this.mInsets.top;
             this.mAttributes.setHeight(getThickness(this.mInsetsIgnoringVisibility.top));
             if (occupiesCorners()) {
-                insetsM101of = Insets.m101of(0, getThickness(i), 0, 0);
+                insetsOf = Insets.of(0, getThickness(i), 0, 0);
             }
         } else if (i2 == 4) {
             i = this.mInsets.right;
             this.mAttributes.setWidth(getThickness(this.mInsetsIgnoringVisibility.right));
             if (occupiesCorners()) {
-                insetsM101of = Insets.m101of(0, 0, getThickness(i), 0);
+                insetsOf = Insets.of(0, 0, getThickness(i), 0);
             }
         } else if (i2 != 8) {
             i = 0;
@@ -98,17 +97,13 @@ public abstract class Protection {
             i = this.mInsets.bottom;
             this.mAttributes.setHeight(getThickness(this.mInsetsIgnoringVisibility.bottom));
             if (occupiesCorners()) {
-                insetsM101of = Insets.m101of(0, 0, 0, getThickness(i));
+                insetsOf = Insets.of(0, 0, 0, getThickness(i));
             }
         }
         setSystemVisible(i > 0);
-        float f = BitmapDescriptorFactory.HUE_RED;
         setSystemAlpha(i > 0 ? 1.0f : 0.0f);
-        if (i > 0) {
-            f = 1.0f;
-        }
-        setSystemInsetAmount(f);
-        return insetsM101of;
+        setSystemInsetAmount(i > 0 ? 1.0f : 0.0f);
+        return insetsOf;
     }
 
     Object getController() {
@@ -128,8 +123,8 @@ public abstract class Protection {
         updateAlpha();
     }
 
-    public void setAlpha(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d) float f) {
-        if (f < BitmapDescriptorFactory.HUE_RED || f > 1.0f) {
+    public void setAlpha(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 1.0d) float f) {
+        if (f < 0.0f || f > 1.0f) {
             throw new IllegalArgumentException("Alpha must in a range of [0, 1]. Got: " + f);
         }
         cancelUserAlphaAnimation();
@@ -141,7 +136,7 @@ public abstract class Protection {
         updateAlpha();
     }
 
-    @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d)
+    @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 1.0d)
     public float getAlpha() {
         return this.mUserAlpha;
     }
@@ -192,8 +187,8 @@ public abstract class Protection {
         updateInsetAmount();
     }
 
-    public void setInsetAmount(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d) float f) {
-        if (f < BitmapDescriptorFactory.HUE_RED || f > 1.0f) {
+    public void setInsetAmount(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 1.0d) float f) {
+        if (f < 0.0f || f > 1.0f) {
             throw new IllegalArgumentException("Inset amount must in a range of [0, 1]. Got: " + f);
         }
         cancelUserInsetsAmountAnimation();
@@ -280,8 +275,8 @@ public abstract class Protection {
         private Insets mMargin = Insets.NONE;
         private boolean mVisible = false;
         private Drawable mDrawable = null;
-        private float mTranslationX = BitmapDescriptorFactory.HUE_RED;
-        private float mTranslationY = BitmapDescriptorFactory.HUE_RED;
+        private float mTranslationX = 0.0f;
+        private float mTranslationY = 0.0f;
         private float mAlpha = 1.0f;
 
         interface Callback {

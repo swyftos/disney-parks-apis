@@ -14,18 +14,18 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.jsontype.
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.util.TokenBuffer;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class AsPropertyTypeDeserializer extends AsArrayTypeDeserializer {
     private static final long serialVersionUID = 1;
-    protected final JsonTypeInfo.EnumC6683As _inclusion;
+    protected final JsonTypeInfo.As _inclusion;
 
     public AsPropertyTypeDeserializer(JavaType javaType, TypeIdResolver typeIdResolver, String str, boolean z, JavaType javaType2) {
-        this(javaType, typeIdResolver, str, z, javaType2, JsonTypeInfo.EnumC6683As.PROPERTY);
+        this(javaType, typeIdResolver, str, z, javaType2, JsonTypeInfo.As.PROPERTY);
     }
 
-    public AsPropertyTypeDeserializer(JavaType javaType, TypeIdResolver typeIdResolver, String str, boolean z, JavaType javaType2, JsonTypeInfo.EnumC6683As enumC6683As) {
+    public AsPropertyTypeDeserializer(JavaType javaType, TypeIdResolver typeIdResolver, String str, boolean z, JavaType javaType2, JsonTypeInfo.As as) {
         super(javaType, typeIdResolver, str, z, javaType2);
-        this._inclusion = enumC6683As;
+        this._inclusion = as;
     }
 
     public AsPropertyTypeDeserializer(AsPropertyTypeDeserializer asPropertyTypeDeserializer, BeanProperty beanProperty) {
@@ -39,7 +39,7 @@ public class AsPropertyTypeDeserializer extends AsArrayTypeDeserializer {
     }
 
     @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.jsontype.impl.AsArrayTypeDeserializer, io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.jsontype.impl.TypeDeserializerBase, io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.jsontype.TypeDeserializer
-    public JsonTypeInfo.EnumC6683As getTypeInclusion() {
+    public JsonTypeInfo.As getTypeInclusion() {
         return this._inclusion;
     }
 

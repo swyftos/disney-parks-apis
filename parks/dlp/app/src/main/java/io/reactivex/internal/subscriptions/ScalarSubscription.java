@@ -5,7 +5,7 @@ import io.reactivex.internal.fuseable.QueueSubscription;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.reactivestreams.Subscriber;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class ScalarSubscription<T> extends AtomicInteger implements QueueSubscription<T> {
     private static final long serialVersionUID = -3830916580126663321L;
     final Subscriber subscriber;

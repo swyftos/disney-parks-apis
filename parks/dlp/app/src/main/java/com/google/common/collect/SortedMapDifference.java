@@ -3,7 +3,7 @@ package com.google.common.collect;
 import com.google.common.annotations.GwtCompatible;
 import java.util.SortedMap;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible
 public interface SortedMapDifference<K, V> extends MapDifference<K, V> {
     @Override // com.google.common.collect.MapDifference

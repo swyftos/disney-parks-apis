@@ -1,6 +1,5 @@
 package org.bouncycastle.crypto.digests;
 
-import com.google.common.primitives.Longs;
 import java.util.Enumeration;
 import java.util.Hashtable;
 import java.util.Vector;
@@ -12,7 +11,7 @@ import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.Integers;
 import org.bouncycastle.util.Memoable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class SkeinEngine implements Memoable {
     private static final Hashtable INITIAL_STATES = new Hashtable();
     public static final int SKEIN_1024 = 1024;
@@ -190,7 +189,7 @@ public class SkeinEngine implements Memoable {
         }
 
         public boolean isFirst() {
-            return (this.tweak[1] & Longs.MAX_POWER_OF_TWO) != 0;
+            return (this.tweak[1] & 4611686018427387904L) != 0;
         }
 
         public void reset() {
@@ -218,7 +217,7 @@ public class SkeinEngine implements Memoable {
         public void setFirst(boolean z) {
             long[] jArr = this.tweak;
             if (z) {
-                jArr[1] = jArr[1] | Longs.MAX_POWER_OF_TWO;
+                jArr[1] = jArr[1] | 4611686018427387904L;
             } else {
                 jArr[1] = jArr[1] & (-4611686018427387905L);
             }

@@ -8,9 +8,8 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
-import kotlinx.coroutines.internal.LockFreeTaskQueueCore;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzci extends AbstractMap implements Serializable {
     private static final Object zzd = new Object();
     transient int[] zza;
@@ -149,7 +148,7 @@ final class zzci extends AbstractMap implements Serializable {
         zzo();
         Map mapZzl = zzl();
         if (mapZzl != null) {
-            this.zzf = zzdw.zza(size(), 3, LockFreeTaskQueueCore.MAX_CAPACITY_MASK);
+            this.zzf = zzdw.zza(size(), 3, 1073741823);
             mapZzl.clear();
             this.zze = null;
             this.zzg = 0;
@@ -313,7 +312,7 @@ final class zzci extends AbstractMap implements Serializable {
             zzcj.zze(obj5, i4, i3);
         }
         int length = zzA().length;
-        if (i3 > length && (iMin = Math.min(LockFreeTaskQueueCore.MAX_CAPACITY_MASK, (Math.max(1, length >>> 1) + length) | 1)) != length) {
+        if (i3 > length && (iMin = Math.min(1073741823, (Math.max(1, length >>> 1) + length) | 1)) != length) {
             this.zza = Arrays.copyOf(zzA(), iMin);
             this.zzb = Arrays.copyOf(zzB(), iMin);
             this.zzc = Arrays.copyOf(zzC(), iMin);
@@ -381,7 +380,7 @@ final class zzci extends AbstractMap implements Serializable {
     }
 
     final void zzp(int i) {
-        this.zzf = zzdw.zza(i, 1, LockFreeTaskQueueCore.MAX_CAPACITY_MASK);
+        this.zzf = zzdw.zza(i, 1, 1073741823);
     }
 
     final void zzq(int i, int i2) {

@@ -10,7 +10,7 @@ import org.bouncycastle.openpgp.PGPKeyPair;
 import org.bouncycastle.openpgp.PGPPrivateKey;
 import org.bouncycastle.openpgp.PGPPublicKey;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class JcaPGPKeyPair extends PGPKeyPair {
     public JcaPGPKeyPair(int i, KeyPair keyPair, Date date) throws PGPException {
         PGPPublicKey publicKey = getPublicKey(i, keyPair.getPublic(), date);

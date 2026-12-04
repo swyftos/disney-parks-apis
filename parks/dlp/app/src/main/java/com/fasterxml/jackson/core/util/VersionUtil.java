@@ -1,5 +1,6 @@
 package com.fasterxml.jackson.core.util;
 
+import com.disney.id.android.localdata.EncryptedSharedPreferences;
 import com.fasterxml.jackson.core.Version;
 import com.fasterxml.jackson.core.Versioned;
 import java.io.Closeable;
@@ -8,7 +9,7 @@ import java.io.InputStream;
 import java.util.Properties;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class VersionUtil {
     private static final Pattern V_SEP = Pattern.compile("[-_./;:]");
 
@@ -47,7 +48,7 @@ public class VersionUtil {
             try {
                 Properties properties = new Properties();
                 properties.load(resourceAsStream);
-                return parseVersion(properties.getProperty("version"), properties.getProperty("groupId"), properties.getProperty("artifactId"));
+                return parseVersion(properties.getProperty(EncryptedSharedPreferences.STORAGE_VERSION_KEY), properties.getProperty("groupId"), properties.getProperty("artifactId"));
             } catch (IOException unused) {
             } finally {
                 _close(resourceAsStream);

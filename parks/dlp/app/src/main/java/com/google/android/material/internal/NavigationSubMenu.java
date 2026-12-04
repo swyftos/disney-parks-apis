@@ -2,20 +2,18 @@ package com.google.android.material.internal;
 
 import android.content.Context;
 import androidx.annotation.RestrictTo;
-import androidx.appcompat.view.menu.MenuBuilder;
 import androidx.appcompat.view.menu.MenuItemImpl;
 import androidx.appcompat.view.menu.SubMenuBuilder;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class NavigationSubMenu extends SubMenuBuilder {
     public NavigationSubMenu(Context context, NavigationMenu navigationMenu, MenuItemImpl menuItemImpl) {
         super(context, navigationMenu, menuItemImpl);
     }
 
-    @Override // androidx.appcompat.view.menu.MenuBuilder
     public void onItemsChanged(boolean z) {
-        super.onItemsChanged(z);
-        ((MenuBuilder) getParentMenu()).onItemsChanged(z);
+        super/*androidx.appcompat.view.menu.MenuBuilder*/.onItemsChanged(z);
+        getParentMenu().onItemsChanged(z);
     }
 }

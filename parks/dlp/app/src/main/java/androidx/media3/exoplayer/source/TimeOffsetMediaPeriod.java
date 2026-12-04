@@ -1,6 +1,6 @@
 package androidx.media3.exoplayer.source;
 
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.decoder.DecoderInputBuffer;
 import androidx.media3.exoplayer.FormatHolder;
@@ -10,7 +10,7 @@ import androidx.media3.exoplayer.trackselection.ExoTrackSelection;
 import java.io.IOException;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class TimeOffsetMediaPeriod implements MediaPeriod, MediaPeriod.Callback {
     private MediaPeriod.Callback callback;
     private final MediaPeriod mediaPeriod;
@@ -85,7 +85,7 @@ final class TimeOffsetMediaPeriod implements MediaPeriod, MediaPeriod.Callback {
     @Override // androidx.media3.exoplayer.source.MediaPeriod
     public long readDiscontinuity() {
         long discontinuity = this.mediaPeriod.readDiscontinuity();
-        return discontinuity == C0740C.TIME_UNSET ? C0740C.TIME_UNSET : this.timeOffsetUs + discontinuity;
+        return discontinuity == C.TIME_UNSET ? C.TIME_UNSET : this.timeOffsetUs + discontinuity;
     }
 
     @Override // androidx.media3.exoplayer.source.MediaPeriod

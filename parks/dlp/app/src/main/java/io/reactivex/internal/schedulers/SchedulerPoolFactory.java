@@ -1,6 +1,6 @@
 package io.reactivex.internal.schedulers;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import io.reactivex.functions.Function;
 import java.util.ArrayList;
 import java.util.Map;
@@ -11,8 +11,9 @@ import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
+import org.picocontainer.Characteristics;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class SchedulerPoolFactory {
     public static final boolean PURGE_ENABLED;
     public static final int PURGE_PERIOD_SECONDS;
@@ -42,7 +43,7 @@ public final class SchedulerPoolFactory {
                 return;
             }
             ScheduledExecutorService scheduledExecutorServiceNewScheduledThreadPool = Executors.newScheduledThreadPool(1, new RxThreadFactory("RxSchedulerPurge"));
-            if (PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(atomicReference, scheduledExecutorService, scheduledExecutorServiceNewScheduledThreadPool)) {
+            if (PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(atomicReference, scheduledExecutorService, scheduledExecutorServiceNewScheduledThreadPool)) {
                 ScheduledTask scheduledTask = new ScheduledTask();
                 int i = PURGE_PERIOD_SECONDS;
                 scheduledExecutorServiceNewScheduledThreadPool.scheduleAtFixedRate(scheduledTask, i, i, TimeUnit.SECONDS);
@@ -78,7 +79,7 @@ public final class SchedulerPoolFactory {
         }
         try {
             String str2 = (String) function.apply(str);
-            return str2 == null ? z2 : "true".equals(str2);
+            return str2 == null ? z2 : Characteristics.TRUE.equals(str2);
         } catch (Throwable unused) {
             return z2;
         }

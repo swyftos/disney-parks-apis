@@ -6,7 +6,7 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.Serialize
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.jsonFormatVisitors.JsonObjectFormatVisitor;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.node.ObjectNode;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @Deprecated
 public interface BeanPropertyFilter {
     void depositSchemaProperty(BeanPropertyWriter beanPropertyWriter, JsonObjectFormatVisitor jsonObjectFormatVisitor, SerializerProvider serializerProvider) throws JsonMappingException;

@@ -1,10 +1,9 @@
 package org.bouncycastle.tsp;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import org.bouncycastle.asn1.ASN1Integer;
 import org.bouncycastle.asn1.tsp.Accuracy;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class GenTimeAccuracy {
     private Accuracy accuracy;
 
@@ -50,6 +49,6 @@ public class GenTimeAccuracy {
     }
 
     public String toString() {
-        return getSeconds() + InstructionFileId.DOT + format(getMillis()) + format(getMicros());
+        return getSeconds() + "." + format(getMillis()) + format(getMicros());
     }
 }

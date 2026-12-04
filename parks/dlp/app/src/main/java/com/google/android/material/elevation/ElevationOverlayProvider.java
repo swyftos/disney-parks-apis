@@ -6,13 +6,12 @@ import android.view.View;
 import androidx.annotation.ColorInt;
 import androidx.annotation.NonNull;
 import androidx.core.graphics.ColorUtils;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.R;
 import com.google.android.material.color.MaterialColors;
 import com.google.android.material.internal.ViewUtils;
 import com.google.android.material.resources.MaterialAttributes;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ElevationOverlayProvider {
     private static final int OVERLAY_ACCENT_COLOR_ALPHA = (int) Math.round(5.1000000000000005d);
     private final int colorSurface;
@@ -64,7 +63,7 @@ public class ElevationOverlayProvider {
         float fCalculateOverlayAlphaFraction = calculateOverlayAlphaFraction(f);
         int iAlpha = Color.alpha(i);
         int iLayer = MaterialColors.layer(ColorUtils.setAlphaComponent(i, 255), this.elevationOverlayColor, fCalculateOverlayAlphaFraction);
-        if (fCalculateOverlayAlphaFraction > BitmapDescriptorFactory.HUE_RED && (i2 = this.elevationOverlayAccentColor) != 0) {
+        if (fCalculateOverlayAlphaFraction > 0.0f && (i2 = this.elevationOverlayAccentColor) != 0) {
             iLayer = MaterialColors.layer(iLayer, ColorUtils.setAlphaComponent(i2, OVERLAY_ACCENT_COLOR_ALPHA));
         }
         return ColorUtils.setAlphaComponent(iLayer, iAlpha);
@@ -76,7 +75,10 @@ public class ElevationOverlayProvider {
 
     public float calculateOverlayAlphaFraction(float f) {
         float f2 = this.displayDensity;
-        return (f2 <= BitmapDescriptorFactory.HUE_RED || f <= BitmapDescriptorFactory.HUE_RED) ? BitmapDescriptorFactory.HUE_RED : Math.min(((((float) Math.log1p(f / f2)) * 4.5f) + 2.0f) / 100.0f, 1.0f);
+        if (f2 <= 0.0f || f <= 0.0f) {
+            return 0.0f;
+        }
+        return Math.min(((((float) Math.log1p(f / f2)) * 4.5f) + 2.0f) / 100.0f, 1.0f);
     }
 
     public boolean isThemeElevationOverlayEnabled() {

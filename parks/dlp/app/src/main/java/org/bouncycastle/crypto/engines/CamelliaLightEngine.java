@@ -1,9 +1,9 @@
 package org.bouncycastle.crypto.engines;
 
-import com.fasterxml.jackson.dataformat.cbor.CBORConstants;
-import com.google.common.base.Ascii;
-import kotlin.p163io.encoding.Base64;
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
 import okio.Utf8;
+import org.bouncycastle.bcpg.sig.RevocationKeyTags;
+import org.bouncycastle.bcpg.sig.RevocationReasonTags;
 import org.bouncycastle.crypto.BlockCipher;
 import org.bouncycastle.crypto.CipherParameters;
 import org.bouncycastle.crypto.DataLengthException;
@@ -11,19 +11,15 @@ import org.bouncycastle.crypto.OutputLengthException;
 import org.bouncycastle.crypto.params.KeyParameter;
 import org.bouncycastle.crypto.signers.PSSSigner;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class CamelliaLightEngine implements BlockCipher {
     private boolean _keyis128;
     private boolean initialized;
     private static final int[] SIGMA = {-1600231809, 1003262091, -1233459112, 1286239154, -957401297, -380665154, 1426019237, -237801700, 283453434, -563598051, -1336506174, -1276722691};
-    private static final byte[] SBOX1 = {112, CBORConstants.BYTE_ARRAY_2_ELEMENTS, 44, -20, -77, 39, -64, -27, -28, -123, 87, 53, -22, Ascii.f3524FF, -82, 65, 35, -17, 107, -109, 69, Ascii.f3523EM, -91, 33, -19, Ascii.f3532SO, 79, 78, Ascii.f3526GS, 101, -110, -67, -122, -72, -81, -113, 124, -21, Ascii.f3534US, -50, 62, 48, -36, 95, 94, CBORConstants.BYTE_TAG_BIGFLOAT, Ascii.f3535VT, Ascii.SUB, -90, -31, 57, -54, -43, 71, 93, Base64.padSymbol, -39, 1, 90, -42, 81, 86, 108, 77, -117, Ascii.f3522CR, -102, 102, -5, -52, -80, 45, 116, Ascii.DC2, 43, 32, -16, -79, -124, -103, -33, 76, -53, CBORConstants.BYTE_TAG_BIGNUM_POS, 52, 126, 118, 5, 109, -73, -87, 49, -47, Ascii.ETB, 4, -41, Ascii.DC4, 88, 58, 97, -34, Ascii.ESC, 17, Ascii.f3525FS, 50, Ascii.f3531SI, -100, Ascii.SYN, 83, Ascii.CAN, -14, 34, -2, 68, -49, -78, CBORConstants.BYTE_TAG_BIGNUM_NEG, -75, 122, -111, 36, 8, -24, -88, CBORConstants.BYTE_EMPTY_STRING, -4, 105, 80, -86, -48, -96, 125, -95, -119, 98, -105, 84, 91, Ascii.f3530RS, -107, -32, -1, 100, -46, Ascii.DLE, CBORConstants.BYTE_TAG_DECIMAL_FRACTION, 0, 72, -93, -9, 117, -37, -118, 3, -26, -38, 9, Utf8.REPLACEMENT_BYTE, -35, -108, -121, 92, -125, 2, -51, 74, -112, 51, 115, 103, -10, -13, -99, 127, -65, -30, 82, -101, -40, 38, -56, 55, -58, 59, -127, -106, 111, 75, 19, -66, 99, 46, -23, CBORConstants.BYTE_STRING_2BYTE_LEN, -89, -116, CBORConstants.BYTE_ARRAY_INDEFINITE, 110, PSSSigner.TRAILER_IMPLICIT, -114, 41, CBORConstants.BYTE_TRUE, -7, -74, 47, -3, -76, 89, CBORConstants.BYTE_STRING_1BYTE_LEN, -104, 6, 106, -25, 70, 113, -70, -44, 37, -85, 66, -120, -94, -115, -6, 114, 7, -71, 85, -8, -18, -84, 10, 54, 73, 42, 104, 60, 56, -15, -92, 64, 40, -45, 123, -69, -55, 67, -63, Ascii.NAK, -29, -83, CBORConstants.BYTE_FALSE, 119, -57, -128, -98};
+    private static final byte[] SBOX1 = {112, -126, 44, -20, -77, 39, -64, -27, -28, -123, 87, 53, -22, 12, -82, 65, 35, -17, 107, -109, 69, 25, -91, 33, -19, 14, 79, 78, 29, 101, -110, -67, -122, -72, -81, -113, 124, -21, 31, -50, 62, 48, -36, 95, 94, -59, 11, 26, -90, -31, 57, -54, -43, 71, 93, 61, -39, 1, 90, -42, 81, 86, 108, 77, -117, 13, -102, 102, -5, -52, -80, 45, 116, 18, 43, RevocationReasonTags.USER_NO_LONGER_VALID, -16, -79, -124, -103, -33, 76, -53, -62, 52, 126, 118, 5, 109, -73, -87, 49, -47, 23, 4, -41, 20, 88, 58, 97, -34, 27, 17, 28, 50, 15, -100, 22, 83, 24, -14, 34, -2, 68, -49, -78, -61, -75, 122, -111, 36, 8, -24, -88, 96, -4, 105, 80, -86, -48, -96, 125, -95, -119, 98, -105, 84, 91, 30, -107, -32, -1, 100, -46, 16, -60, 0, 72, -93, -9, 117, -37, -118, 3, -26, -38, 9, Utf8.REPLACEMENT_BYTE, -35, -108, -121, 92, -125, 2, -51, 74, -112, 51, 115, 103, -10, -13, -99, AbstractJsonLexerKt.TC_INVALID, -65, -30, 82, -101, -40, 38, -56, 55, -58, 59, -127, -106, 111, 75, 19, -66, 99, 46, -23, 121, -89, -116, -97, 110, PSSSigner.TRAILER_IMPLICIT, -114, 41, -11, -7, -74, 47, -3, -76, 89, 120, -104, 6, 106, -25, 70, 113, -70, -44, 37, -85, 66, -120, -94, -115, -6, 114, 7, -71, 85, -8, -18, -84, 10, 54, 73, 42, 104, 60, 56, -15, -92, RevocationKeyTags.CLASS_SENSITIVE, 40, -45, 123, -69, -55, 67, -63, 21, -29, -83, -12, 119, -57, RevocationKeyTags.CLASS_DEFAULT, -98};
     private int[] subkey = new int[96];
-
-    /* JADX INFO: renamed from: kw */
-    private int[] f4347kw = new int[8];
-
-    /* JADX INFO: renamed from: ke */
-    private int[] f4346ke = new int[12];
+    private int[] kw = new int[8];
+    private int[] ke = new int[12];
     private int[] state = new int[4];
 
     private int bytes2int(byte[] bArr, int i) {
@@ -125,22 +121,22 @@ public class CamelliaLightEngine implements BlockCipher {
         for (int i3 = 0; i3 < 4; i3++) {
             this.state[i3] = bytes2int(bArr, (i3 * 4) + i);
             int[] iArr = this.state;
-            iArr[i3] = iArr[i3] ^ this.f4347kw[i3];
+            iArr[i3] = iArr[i3] ^ this.kw[i3];
         }
         camelliaF2(this.state, this.subkey, 0);
         camelliaF2(this.state, this.subkey, 4);
         camelliaF2(this.state, this.subkey, 8);
-        camelliaFLs(this.state, this.f4346ke, 0);
+        camelliaFLs(this.state, this.ke, 0);
         camelliaF2(this.state, this.subkey, 12);
         camelliaF2(this.state, this.subkey, 16);
         camelliaF2(this.state, this.subkey, 20);
-        camelliaFLs(this.state, this.f4346ke, 4);
+        camelliaFLs(this.state, this.ke, 4);
         camelliaF2(this.state, this.subkey, 24);
         camelliaF2(this.state, this.subkey, 28);
         camelliaF2(this.state, this.subkey, 32);
         int[] iArr2 = this.state;
         int i4 = iArr2[2];
-        int[] iArr3 = this.f4347kw;
+        int[] iArr3 = this.kw;
         int i5 = iArr3[4] ^ i4;
         iArr2[2] = i5;
         iArr2[3] = iArr2[3] ^ iArr3[5];
@@ -157,26 +153,26 @@ public class CamelliaLightEngine implements BlockCipher {
         for (int i3 = 0; i3 < 4; i3++) {
             this.state[i3] = bytes2int(bArr, (i3 * 4) + i);
             int[] iArr = this.state;
-            iArr[i3] = iArr[i3] ^ this.f4347kw[i3];
+            iArr[i3] = iArr[i3] ^ this.kw[i3];
         }
         camelliaF2(this.state, this.subkey, 0);
         camelliaF2(this.state, this.subkey, 4);
         camelliaF2(this.state, this.subkey, 8);
-        camelliaFLs(this.state, this.f4346ke, 0);
+        camelliaFLs(this.state, this.ke, 0);
         camelliaF2(this.state, this.subkey, 12);
         camelliaF2(this.state, this.subkey, 16);
         camelliaF2(this.state, this.subkey, 20);
-        camelliaFLs(this.state, this.f4346ke, 4);
+        camelliaFLs(this.state, this.ke, 4);
         camelliaF2(this.state, this.subkey, 24);
         camelliaF2(this.state, this.subkey, 28);
         camelliaF2(this.state, this.subkey, 32);
-        camelliaFLs(this.state, this.f4346ke, 8);
+        camelliaFLs(this.state, this.ke, 8);
         camelliaF2(this.state, this.subkey, 36);
         camelliaF2(this.state, this.subkey, 40);
         camelliaF2(this.state, this.subkey, 44);
         int[] iArr2 = this.state;
         int i4 = iArr2[2];
-        int[] iArr3 = this.f4347kw;
+        int[] iArr3 = this.kw;
         int i5 = i4 ^ iArr3[4];
         iArr2[2] = i5;
         iArr2[3] = iArr2[3] ^ iArr3[5];
@@ -293,7 +289,7 @@ public class CamelliaLightEngine implements BlockCipher {
         }
         camelliaF2(iArr2, SIGMA, 4);
         if (this._keyis128) {
-            int[] iArr5 = this.f4347kw;
+            int[] iArr5 = this.kw;
             if (z) {
                 iArr5[0] = iArr[0];
                 iArr5[1] = iArr[1];
@@ -305,7 +301,7 @@ public class CamelliaLightEngine implements BlockCipher {
                 int[] iArr6 = this.subkey;
                 iArr6[18] = iArr4[2];
                 iArr6[19] = iArr4[3];
-                roldq(17, iArr, 0, this.f4346ke, 4);
+                roldq(17, iArr, 0, this.ke, 4);
                 roldq(17, iArr, 0, this.subkey, 24);
                 roldq(17, iArr, 0, this.subkey, 32);
                 int[] iArr7 = this.subkey;
@@ -314,14 +310,14 @@ public class CamelliaLightEngine implements BlockCipher {
                 iArr7[2] = iArr2[2];
                 iArr7[3] = iArr2[3];
                 roldq(15, iArr2, 0, iArr7, 8);
-                roldq(15, iArr2, 0, this.f4346ke, 0);
+                roldq(15, iArr2, 0, this.ke, 0);
                 roldq(15, iArr2, 0, iArr4, 0);
                 int[] iArr8 = this.subkey;
                 iArr8[16] = iArr4[0];
                 iArr8[17] = iArr4[1];
                 roldq(15, iArr2, 0, iArr8, 20);
                 roldqo32(34, iArr2, 0, this.subkey, 28);
-                roldq(17, iArr2, 0, this.f4347kw, 4);
+                roldq(17, iArr2, 0, this.kw, 4);
                 return;
             }
             iArr5[4] = iArr[0];
@@ -334,7 +330,7 @@ public class CamelliaLightEngine implements BlockCipher {
             int[] iArr9 = this.subkey;
             iArr9[16] = iArr4[0];
             iArr9[17] = iArr4[1];
-            decroldq(17, iArr, 0, this.f4346ke, 0);
+            decroldq(17, iArr, 0, this.ke, 0);
             decroldq(17, iArr, 0, this.subkey, 8);
             decroldq(17, iArr, 0, this.subkey, 0);
             int[] iArr10 = this.subkey;
@@ -343,37 +339,37 @@ public class CamelliaLightEngine implements BlockCipher {
             iArr10[32] = iArr2[2];
             iArr10[33] = iArr2[3];
             decroldq(15, iArr2, 0, iArr10, 24);
-            decroldq(15, iArr2, 0, this.f4346ke, 4);
+            decroldq(15, iArr2, 0, this.ke, 4);
             decroldq(15, iArr2, 0, iArr4, 0);
             int[] iArr11 = this.subkey;
             iArr11[18] = iArr4[2];
             iArr11[19] = iArr4[3];
             decroldq(15, iArr2, 0, iArr11, 12);
             decroldqo32(34, iArr2, 0, this.subkey, 4);
-            roldq(17, iArr2, 0, this.f4347kw, 0);
+            roldq(17, iArr2, 0, this.kw, 0);
             return;
         }
         for (int i3 = 0; i3 < 4; i3++) {
             iArr3[i3] = iArr2[i3] ^ iArr[i3 + 4];
         }
         camelliaF2(iArr3, SIGMA, 8);
-        int[] iArr12 = this.f4347kw;
+        int[] iArr12 = this.kw;
         if (z) {
             iArr12[0] = iArr[0];
             iArr12[1] = iArr[1];
             iArr12[2] = iArr[2];
             iArr12[3] = iArr[3];
             roldqo32(45, iArr, 0, this.subkey, 16);
-            roldq(15, iArr, 0, this.f4346ke, 4);
+            roldq(15, iArr, 0, this.ke, 4);
             roldq(17, iArr, 0, this.subkey, 32);
             roldqo32(34, iArr, 0, this.subkey, 44);
             roldq(15, iArr, 4, this.subkey, 4);
-            roldq(15, iArr, 4, this.f4346ke, 0);
+            roldq(15, iArr, 4, this.ke, 0);
             roldq(30, iArr, 4, this.subkey, 24);
             roldqo32(34, iArr, 4, this.subkey, 36);
             roldq(15, iArr2, 0, this.subkey, 8);
             roldq(30, iArr2, 0, this.subkey, 20);
-            int[] iArr13 = this.f4346ke;
+            int[] iArr13 = this.ke;
             iArr13[8] = iArr2[1];
             iArr13[9] = iArr2[2];
             iArr13[10] = iArr2[3];
@@ -386,7 +382,7 @@ public class CamelliaLightEngine implements BlockCipher {
             iArr14[3] = iArr3[3];
             roldq(30, iArr3, 0, iArr14, 12);
             roldq(30, iArr3, 0, this.subkey, 28);
-            roldqo32(51, iArr3, 0, this.f4347kw, 4);
+            roldqo32(51, iArr3, 0, this.kw, 4);
             return;
         }
         iArr12[4] = iArr[0];
@@ -394,16 +390,16 @@ public class CamelliaLightEngine implements BlockCipher {
         iArr12[6] = iArr[2];
         iArr12[7] = iArr[3];
         decroldqo32(45, iArr, 0, this.subkey, 28);
-        decroldq(15, iArr, 0, this.f4346ke, 4);
+        decroldq(15, iArr, 0, this.ke, 4);
         decroldq(17, iArr, 0, this.subkey, 12);
         decroldqo32(34, iArr, 0, this.subkey, 0);
         decroldq(15, iArr, 4, this.subkey, 40);
-        decroldq(15, iArr, 4, this.f4346ke, 8);
+        decroldq(15, iArr, 4, this.ke, 8);
         decroldq(30, iArr, 4, this.subkey, 20);
         decroldqo32(34, iArr, 4, this.subkey, 8);
         decroldq(15, iArr2, 0, this.subkey, 36);
         decroldq(30, iArr2, 0, this.subkey, 24);
-        int[] iArr15 = this.f4346ke;
+        int[] iArr15 = this.ke;
         iArr15[2] = iArr2[1];
         iArr15[3] = iArr2[2];
         iArr15[0] = iArr2[3];
@@ -416,7 +412,7 @@ public class CamelliaLightEngine implements BlockCipher {
         iArr16[45] = iArr3[3];
         decroldq(30, iArr3, 0, iArr16, 32);
         decroldq(30, iArr3, 0, this.subkey, 16);
-        roldqo32(51, iArr3, 0, this.f4347kw, 0);
+        roldqo32(51, iArr3, 0, this.kw, 0);
     }
 
     @Override // org.bouncycastle.crypto.BlockCipher

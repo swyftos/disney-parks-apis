@@ -1,12 +1,13 @@
 package org.bouncycastle.pqc.crypto.sphincs;
 
+import org.bouncycastle.asn1.cmp.PKIFailureInfo;
 import org.bouncycastle.crypto.CipherParameters;
 import org.bouncycastle.crypto.Digest;
 import org.bouncycastle.crypto.params.ParametersWithRandom;
 import org.bouncycastle.pqc.crypto.MessageSigner;
 import org.bouncycastle.util.Pack;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class SPHINCS256Signer implements MessageSigner {
     private final HashFunctions hashFunctions;
     private byte[] keyData;
@@ -23,7 +24,7 @@ public class SPHINCS256Signer implements MessageSigner {
 
     static void compute_authpath_wots(HashFunctions hashFunctions, byte[] bArr, byte[] bArr2, int i, Tree.leafaddr leafaddrVar, byte[] bArr3, byte[] bArr4, int i2) {
         Tree.leafaddr leafaddrVar2 = new Tree.leafaddr(leafaddrVar);
-        byte[] bArr5 = new byte[2048];
+        byte[] bArr5 = new byte[PKIFailureInfo.wrongIntegrity];
         byte[] bArr6 = new byte[1024];
         byte[] bArr7 = new byte[68608];
         leafaddrVar2.subleaf = 0L;

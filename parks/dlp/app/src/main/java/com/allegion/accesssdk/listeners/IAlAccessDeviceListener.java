@@ -2,7 +2,7 @@ package com.allegion.accesssdk.listeners;
 
 import com.allegion.accesssdk.models.AlAccessResponse;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public interface IAlAccessDeviceListener {
     void onPayloadError(Throwable th);
 

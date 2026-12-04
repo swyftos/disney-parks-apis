@@ -1,9 +1,9 @@
 package com.fasterxml.jackson.core;
 
-import com.fasterxml.jackson.core.p028io.CharacterEscapes;
-import com.fasterxml.jackson.core.p028io.SerializedString;
+import com.fasterxml.jackson.core.io.CharacterEscapes;
+import com.fasterxml.jackson.core.io.SerializedString;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class JsonpCharacterEscapes extends CharacterEscapes {
     private static final int[] asciiEscapes = CharacterEscapes.standardAsciiEscapesForJSON();
     private static final SerializedString escapeFor2028 = new SerializedString("\\u2028");
@@ -15,7 +15,7 @@ public class JsonpCharacterEscapes extends CharacterEscapes {
         return sInstance;
     }
 
-    @Override // com.fasterxml.jackson.core.p028io.CharacterEscapes
+    @Override // com.fasterxml.jackson.core.io.CharacterEscapes
     public SerializableString getEscapeSequence(int i) {
         if (i == 8232) {
             return escapeFor2028;
@@ -26,7 +26,7 @@ public class JsonpCharacterEscapes extends CharacterEscapes {
         return escapeFor2029;
     }
 
-    @Override // com.fasterxml.jackson.core.p028io.CharacterEscapes
+    @Override // com.fasterxml.jackson.core.io.CharacterEscapes
     public int[] getEscapeCodesForAscii() {
         return asciiEscapes;
     }

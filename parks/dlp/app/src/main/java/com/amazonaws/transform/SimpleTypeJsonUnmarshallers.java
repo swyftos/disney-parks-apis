@@ -11,7 +11,7 @@ import java.text.ParseException;
 import java.util.Date;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class SimpleTypeJsonUnmarshallers {
 
     public static class StringJsonUnmarshaller implements Unmarshaller<String, JsonUnmarshallerContext> {
@@ -205,7 +205,7 @@ public class SimpleTypeJsonUnmarshallers {
                 return null;
             }
             try {
-                int i = C20301.$SwitchMap$com$amazonaws$transform$TimestampFormat[this.format.ordinal()];
+                int i = AnonymousClass1.$SwitchMap$com$amazonaws$transform$TimestampFormat[this.format.ordinal()];
                 if (i == 1) {
                     return DateUtils.parseISO8601Date(strNextString);
                 }
@@ -234,8 +234,8 @@ public class SimpleTypeJsonUnmarshallers {
         }
     }
 
-    /* JADX INFO: renamed from: com.amazonaws.transform.SimpleTypeJsonUnmarshallers$1 */
-    static /* synthetic */ class C20301 {
+    /* JADX INFO: renamed from: com.amazonaws.transform.SimpleTypeJsonUnmarshallers$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$amazonaws$transform$TimestampFormat;
 
         static {

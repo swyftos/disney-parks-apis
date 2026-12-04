@@ -8,7 +8,7 @@ import androidx.camera.core.ImageCaptureException;
 import com.google.auto.value.AutoValue;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public interface TakePictureManager {
 
     public interface Provider {
@@ -52,8 +52,7 @@ public interface TakePictureManager {
 
         abstract int getRequestId();
 
-        /* JADX INFO: renamed from: of */
-        static CaptureError m49of(int i, ImageCaptureException imageCaptureException) {
+        static CaptureError of(int i, ImageCaptureException imageCaptureException) {
             return new AutoValue_TakePictureManager_CaptureError(i, imageCaptureException);
         }
     }

@@ -4,14 +4,14 @@ import com.facebook.common.internal.ImmutableList;
 import com.facebook.common.internal.Preconditions;
 import com.facebook.common.internal.Supplier;
 import com.facebook.common.internal.Suppliers;
-import com.facebook.fresco.p027ui.common.ImagePerfDataListener;
+import com.facebook.fresco.ui.common.ImagePerfDataListener;
 import com.facebook.imagepipeline.drawable.DrawableFactory;
 import com.facebook.infer.annotation.Nullsafe;
 import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class DraweeConfig {
     private final ImmutableList mCustomDrawableFactories;
@@ -20,14 +20,14 @@ public class DraweeConfig {
     private final PipelineDraweeControllerFactory mPipelineDraweeControllerFactory;
 
     private DraweeConfig(Builder builder) {
-        Supplier supplierM1270of;
+        Supplier supplierOf;
         this.mCustomDrawableFactories = builder.mCustomDrawableFactories != null ? ImmutableList.copyOf(builder.mCustomDrawableFactories) : null;
         if (builder.mDebugOverlayEnabledSupplier != null) {
-            supplierM1270of = builder.mDebugOverlayEnabledSupplier;
+            supplierOf = builder.mDebugOverlayEnabledSupplier;
         } else {
-            supplierM1270of = Suppliers.m1270of(Boolean.FALSE);
+            supplierOf = Suppliers.of(Boolean.FALSE);
         }
-        this.mDebugOverlayEnabledSupplier = supplierM1270of;
+        this.mDebugOverlayEnabledSupplier = supplierOf;
         this.mPipelineDraweeControllerFactory = builder.mPipelineDraweeControllerFactory;
         this.mImagePerfDataListener = builder.mImagePerfDataListener;
     }
@@ -70,7 +70,7 @@ public class DraweeConfig {
         }
 
         public Builder setDrawDebugOverlay(boolean z) {
-            return setDebugOverlayEnabledSupplier(Suppliers.m1270of(Boolean.valueOf(z)));
+            return setDebugOverlayEnabledSupplier(Suppliers.of(Boolean.valueOf(z)));
         }
 
         public Builder setDebugOverlayEnabledSupplier(Supplier<Boolean> supplier) {

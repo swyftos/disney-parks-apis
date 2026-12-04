@@ -8,7 +8,7 @@ import java.util.List;
 import org.junit.runner.Result;
 import org.junit.runner.notification.Failure;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class ParcelableResult implements Parcelable {
     public static final Parcelable.Creator<ParcelableResult> CREATOR = new Parcelable.Creator<ParcelableResult>() { // from class: androidx.test.orchestrator.junit.ParcelableResult.1
         /* JADX WARN: Can't rename method to resolve collision */
@@ -36,9 +36,9 @@ public final class ParcelableResult implements Parcelable {
 
     public ParcelableResult(Result result) {
         this.failures = new ArrayList();
-        Iterator<Failure> it = result.getFailures().iterator();
+        Iterator it = result.getFailures().iterator();
         while (it.hasNext()) {
-            this.failures.add(new ParcelableFailure(it.next()));
+            this.failures.add(new ParcelableFailure((Failure) it.next()));
         }
     }
 

@@ -3,7 +3,7 @@ package org.bouncycastle.i18n;
 import java.io.UnsupportedEncodingException;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class LocaleString extends LocalizedMessage {
     public LocaleString(String str, String str2) {
         super(str, str2);

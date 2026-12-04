@@ -15,13 +15,11 @@ import kotlin.collections.unsigned.UArraysKt;
 import kotlin.jvm.JvmName;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.RangesKt;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: Access modifiers changed from: package-private */
-/* JADX INFO: loaded from: classes4.dex */
-public abstract class ArraysKt__ArraysKt extends ArraysKt__ArraysJVMKt {
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+abstract class ArraysKt__ArraysKt extends ArraysKt__ArraysJVMKt {
     @NotNull
     public static final <T> List<T> flatten(@NotNull T[][] tArr) {
         Intrinsics.checkNotNullParameter(tArr, "<this>");
@@ -45,7 +43,7 @@ public abstract class ArraysKt__ArraysKt extends ArraysKt__ArraysJVMKt {
             arrayList.add(pair.getFirst());
             arrayList2.add(pair.getSecond());
         }
-        return TuplesKt.m1842to(arrayList, arrayList2);
+        return TuplesKt.to(arrayList, arrayList2);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -104,19 +102,19 @@ public abstract class ArraysKt__ArraysKt extends ArraysKt__ArraysJVMKt {
                         return false;
                     }
                 } else if ((objArr instanceof UByteArray) && (objArr2 instanceof UByteArray)) {
-                    if (!UArraysKt.m5461contentEqualskV0jMPg(((UByteArray) objArr).getStorage(), ((UByteArray) objArr2).getStorage())) {
+                    if (!UArraysKt.m400contentEqualskV0jMPg(((UByteArray) objArr).getStorage(), ((UByteArray) objArr2).getStorage())) {
                         return false;
                     }
                 } else if ((objArr instanceof UShortArray) && (objArr2 instanceof UShortArray)) {
-                    if (!UArraysKt.m5459contentEqualsFGO6Aew(((UShortArray) objArr).getStorage(), ((UShortArray) objArr2).getStorage())) {
+                    if (!UArraysKt.m398contentEqualsFGO6Aew(((UShortArray) objArr).getStorage(), ((UShortArray) objArr2).getStorage())) {
                         return false;
                     }
                 } else if ((objArr instanceof UIntArray) && (objArr2 instanceof UIntArray)) {
-                    if (!UArraysKt.m5460contentEqualsKJPZfPQ(((UIntArray) objArr).getStorage(), ((UIntArray) objArr2).getStorage())) {
+                    if (!UArraysKt.m399contentEqualsKJPZfPQ(((UIntArray) objArr).getStorage(), ((UIntArray) objArr2).getStorage())) {
                         return false;
                     }
                 } else if ((objArr instanceof ULongArray) && (objArr2 instanceof ULongArray)) {
-                    if (!UArraysKt.m5462contentEqualslec5QzE(((ULongArray) objArr).getStorage(), ((ULongArray) objArr2).getStorage())) {
+                    if (!UArraysKt.m401contentEqualslec5QzE(((ULongArray) objArr).getStorage(), ((ULongArray) objArr2).getStorage())) {
                         return false;
                     }
                 } else if (!Intrinsics.areEqual(objArr, objArr2)) {
@@ -148,7 +146,7 @@ public abstract class ArraysKt__ArraysKt extends ArraysKt__ArraysJVMKt {
             return;
         }
         list.add(objArr);
-        sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+        sb.append('[');
         int length = objArr.length;
         for (int i = 0; i < length; i++) {
             if (i != 0) {
@@ -192,18 +190,18 @@ public abstract class ArraysKt__ArraysKt extends ArraysKt__ArraysJVMKt {
                 Intrinsics.checkNotNullExpressionValue(string8, "toString(...)");
                 sb.append(string8);
             } else if (obj instanceof UByteArray) {
-                sb.append(UArraysKt.m5467contentToString2csIQuQ(((UByteArray) obj).getStorage()));
+                sb.append(UArraysKt.m406contentToString2csIQuQ(((UByteArray) obj).getStorage()));
             } else if (obj instanceof UShortArray) {
-                sb.append(UArraysKt.m5469contentToStringd6D3K8(((UShortArray) obj).getStorage()));
+                sb.append(UArraysKt.m408contentToStringd6D3K8(((UShortArray) obj).getStorage()));
             } else if (obj instanceof UIntArray) {
-                sb.append(UArraysKt.m5468contentToStringXUkPCBk(((UIntArray) obj).getStorage()));
+                sb.append(UArraysKt.m407contentToStringXUkPCBk(((UIntArray) obj).getStorage()));
             } else if (obj instanceof ULongArray) {
-                sb.append(UArraysKt.m5470contentToStringuLth9ew(((ULongArray) obj).getStorage()));
+                sb.append(UArraysKt.m409contentToStringuLth9ew(((ULongArray) obj).getStorage()));
             } else {
                 sb.append(obj.toString());
             }
         }
-        sb.append(AbstractJsonLexerKt.END_LIST);
+        sb.append(']');
         list.remove(CollectionsKt.getLastIndex(list));
     }
 }

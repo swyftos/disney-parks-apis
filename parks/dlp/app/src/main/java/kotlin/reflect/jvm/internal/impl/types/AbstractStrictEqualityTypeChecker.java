@@ -8,7 +8,7 @@ import kotlin.reflect.jvm.internal.impl.types.model.TypeArgumentMarker;
 import kotlin.reflect.jvm.internal.impl.types.model.TypeSystemContext;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class AbstractStrictEqualityTypeChecker {
 
     @NotNull
@@ -17,11 +17,11 @@ public final class AbstractStrictEqualityTypeChecker {
     private AbstractStrictEqualityTypeChecker() {
     }
 
-    public final boolean strictEqualTypes(@NotNull TypeSystemContext context, @NotNull KotlinTypeMarker a2, @NotNull KotlinTypeMarker b) {
-        Intrinsics.checkNotNullParameter(context, "context");
-        Intrinsics.checkNotNullParameter(a2, "a");
-        Intrinsics.checkNotNullParameter(b, "b");
-        return strictEqualTypesInternal(context, a2, b);
+    public final boolean strictEqualTypes(@NotNull TypeSystemContext typeSystemContext, @NotNull KotlinTypeMarker kotlinTypeMarker, @NotNull KotlinTypeMarker kotlinTypeMarker2) {
+        Intrinsics.checkNotNullParameter(typeSystemContext, "context");
+        Intrinsics.checkNotNullParameter(kotlinTypeMarker, "a");
+        Intrinsics.checkNotNullParameter(kotlinTypeMarker2, "b");
+        return strictEqualTypesInternal(typeSystemContext, kotlinTypeMarker, kotlinTypeMarker2);
     }
 
     private final boolean strictEqualTypesInternal(TypeSystemContext typeSystemContext, KotlinTypeMarker kotlinTypeMarker, KotlinTypeMarker kotlinTypeMarker2) {

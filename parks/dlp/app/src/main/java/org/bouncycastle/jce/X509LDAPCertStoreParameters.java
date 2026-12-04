@@ -4,7 +4,7 @@ import java.security.cert.CertStoreParameters;
 import java.security.cert.LDAPCertStoreParameters;
 import org.bouncycastle.x509.X509StoreParameters;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class X509LDAPCertStoreParameters implements X509StoreParameters, CertStoreParameters {
     private String aACertificateAttribute;
     private String aACertificateSubjectAttributeName;

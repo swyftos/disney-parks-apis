@@ -5,7 +5,7 @@ import androidx.annotation.Nullable;
 import androidx.camera.core.impl.Quirk;
 import androidx.media3.common.MimeTypes;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class CodecStuckOnFlushQuirk implements Quirk {
     static boolean load() {
         return isNokia1();

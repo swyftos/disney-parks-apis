@@ -3,7 +3,7 @@ package org.bouncycastle.pqc.crypto.xmss;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.crypto.Digest;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class WOTSPlusParameters {
     private final int digestSize;
     private final int len;

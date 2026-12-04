@@ -1,14 +1,14 @@
 package io.reactivex.internal.subscribers;
 
-import androidx.media3.common.C0740C;
 import io.reactivex.FlowableSubscriber;
 import io.reactivex.internal.subscriptions.SubscriptionHelper;
 import io.reactivex.internal.util.BackpressureHelper;
 import java.util.concurrent.atomic.AtomicLong;
+import kotlin.jvm.internal.LongCompanionObject;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class SinglePostCompleteSubscriber<T, R> extends AtomicLong implements FlowableSubscriber<T>, Subscription {
     private static final long serialVersionUID = 7917814472626990048L;
     protected final Subscriber<? super R> downstream;
@@ -42,8 +42,8 @@ public abstract class SinglePostCompleteSubscriber<T, R> extends AtomicLong impl
                 onDrop(r);
                 return;
             }
-            if ((j2 & Long.MAX_VALUE) != 0) {
-                lazySet(C0740C.TIME_UNSET);
+            if ((j2 & LongCompanionObject.MAX_VALUE) != 0) {
+                lazySet(-9223372036854775807L);
                 this.downstream.onNext(r);
                 this.downstream.onComplete();
                 return;
@@ -65,7 +65,7 @@ public abstract class SinglePostCompleteSubscriber<T, R> extends AtomicLong impl
             do {
                 j2 = get();
                 if ((j2 & Long.MIN_VALUE) != 0) {
-                    if (compareAndSet(Long.MIN_VALUE, C0740C.TIME_UNSET)) {
+                    if (compareAndSet(Long.MIN_VALUE, -9223372036854775807L)) {
                         this.downstream.onNext(this.value);
                         this.downstream.onComplete();
                         return;

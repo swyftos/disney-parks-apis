@@ -6,7 +6,7 @@ import java.util.Comparator;
 import java.util.Locale;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class Result {
     public static final Comparator<Result> SEVERITY = new Comparator() { // from class: cucumber.api.Result.1
         @Override // java.util.Comparator
@@ -72,8 +72,7 @@ public final class Result {
         return this.error;
     }
 
-    /* JADX INFO: renamed from: is */
-    public boolean m1796is(Type type) {
+    public boolean is(Type type) {
         return this.status == type;
     }
 
@@ -82,11 +81,11 @@ public final class Result {
     }
 
     private boolean hasAlwaysOkStatus() {
-        return m1796is(Type.PASSED) || m1796is(Type.SKIPPED);
+        return is(Type.PASSED) || is(Type.SKIPPED);
     }
 
     private boolean hasOkWhenNotStrictStatus() {
-        return m1796is(Type.UNDEFINED) || m1796is(Type.PENDING);
+        return is(Type.UNDEFINED) || is(Type.PENDING);
     }
 
     private String getErrorMessage(Throwable th) {

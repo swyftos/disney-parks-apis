@@ -1,11 +1,12 @@
 package org.hamcrest.core;
 
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
 import org.hamcrest.BaseMatcher;
 import org.hamcrest.Description;
 import org.hamcrest.Factory;
 import org.hamcrest.Matcher;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class IsNull<T> extends BaseMatcher<T> {
     @Override // org.hamcrest.Matcher
     public boolean matches(Object obj) {
@@ -14,7 +15,7 @@ public class IsNull<T> extends BaseMatcher<T> {
 
     @Override // org.hamcrest.SelfDescribing
     public void describeTo(Description description) {
-        description.appendText("null");
+        description.appendText(AbstractJsonLexerKt.NULL);
     }
 
     @Factory

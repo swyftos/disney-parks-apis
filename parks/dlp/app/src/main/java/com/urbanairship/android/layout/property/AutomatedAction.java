@@ -1,18 +1,15 @@
 package com.urbanairship.android.layout.property;
 
-import androidx.camera.video.AudioStats;
-import ch.qos.logback.core.CoreConstants;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
+import com.google.firebase.messaging.Constants;
+import com.tagcommander.lib.p000serverside.ETCPaymentMethod;
 import com.urbanairship.android.layout.info.Identifiable;
 import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonList;
 import com.urbanairship.json.JsonMap;
-import com.urbanairship.json.JsonSerializable;
 import com.urbanairship.json.JsonValue;
-import com.urbanairship.json.matchers.ExactValueMatcher;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import kotlin.Metadata;
@@ -28,8 +25,8 @@ import kotlin.reflect.KClass;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010$\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0013\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0004\b\u0080\b\u0018\u0000 $2\u00020\u0001:\u0001$BM\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005\u0012\u0016\b\u0002\u0010\u0006\u001a\u0010\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\b\u0018\u00010\u0007\u0012\u0010\b\u0002\u0010\t\u001a\n\u0012\u0004\u0012\u00020\u000b\u0018\u00010\n\u0012\n\b\u0002\u0010\f\u001a\u0004\u0018\u00010\b¢\u0006\u0002\u0010\rJ\t\u0010\u0018\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0019\u001a\u00020\u0005HÆ\u0003J\u0017\u0010\u001a\u001a\u0010\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\b\u0018\u00010\u0007HÆ\u0003J\u0011\u0010\u001b\u001a\n\u0012\u0004\u0012\u00020\u000b\u0018\u00010\nHÆ\u0003J\u000b\u0010\u001c\u001a\u0004\u0018\u00010\bHÆ\u0003JS\u0010\u001d\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\u0016\b\u0002\u0010\u0006\u001a\u0010\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\b\u0018\u00010\u00072\u0010\b\u0002\u0010\t\u001a\n\u0012\u0004\u0012\u00020\u000b\u0018\u00010\n2\n\b\u0002\u0010\f\u001a\u0004\u0018\u00010\bHÆ\u0001J\u0013\u0010\u001e\u001a\u00020\u001f2\b\u0010 \u001a\u0004\u0018\u00010!HÖ\u0003J\t\u0010\"\u001a\u00020\u0005HÖ\u0001J\t\u0010#\u001a\u00020\u0003HÖ\u0001R\u001f\u0010\u0006\u001a\u0010\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\b\u0018\u00010\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u0019\u0010\t\u001a\n\u0012\u0004\u0012\u00020\u000b\u0018\u00010\n¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0013R\u0014\u0010\u0002\u001a\u00020\u0003X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0015R\u0013\u0010\f\u001a\u0004\u0018\u00010\b¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0017¨\u0006%"}, m1836d2 = {"Lcom/urbanairship/android/layout/property/AutomatedAction;", "Lcom/urbanairship/android/layout/info/Identifiable;", "identifier", "", "delay", "", "actions", "", "Lcom/urbanairship/json/JsonValue;", "behaviors", "", "Lcom/urbanairship/android/layout/property/ButtonClickBehaviorType;", "reportingMetadata", "(Ljava/lang/String;ILjava/util/Map;Ljava/util/List;Lcom/urbanairship/json/JsonValue;)V", "getActions", "()Ljava/util/Map;", "getBehaviors", "()Ljava/util/List;", "getDelay", "()I", "getIdentifier", "()Ljava/lang/String;", "getReportingMetadata", "()Lcom/urbanairship/json/JsonValue;", "component1", "component2", "component3", "component4", "component5", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "toString", "Companion", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
+@Metadata(d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010$\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0013\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0004\b\u0080\b\u0018\u0000 $2\u00020\u0001:\u0001$BM\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005\u0012\u0016\b\u0002\u0010\u0006\u001a\u0010\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\b\u0018\u00010\u0007\u0012\u0010\b\u0002\u0010\t\u001a\n\u0012\u0004\u0012\u00020\u000b\u0018\u00010\n\u0012\n\b\u0002\u0010\f\u001a\u0004\u0018\u00010\b¢\u0006\u0002\u0010\rJ\t\u0010\u0018\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0019\u001a\u00020\u0005HÆ\u0003J\u0017\u0010\u001a\u001a\u0010\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\b\u0018\u00010\u0007HÆ\u0003J\u0011\u0010\u001b\u001a\n\u0012\u0004\u0012\u00020\u000b\u0018\u00010\nHÆ\u0003J\u000b\u0010\u001c\u001a\u0004\u0018\u00010\bHÆ\u0003JS\u0010\u001d\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\u0016\b\u0002\u0010\u0006\u001a\u0010\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\b\u0018\u00010\u00072\u0010\b\u0002\u0010\t\u001a\n\u0012\u0004\u0012\u00020\u000b\u0018\u00010\n2\n\b\u0002\u0010\f\u001a\u0004\u0018\u00010\bHÆ\u0001J\u0013\u0010\u001e\u001a\u00020\u001f2\b\u0010 \u001a\u0004\u0018\u00010!HÖ\u0003J\t\u0010\"\u001a\u00020\u0005HÖ\u0001J\t\u0010#\u001a\u00020\u0003HÖ\u0001R\u001f\u0010\u0006\u001a\u0010\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\b\u0018\u00010\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u0019\u0010\t\u001a\n\u0012\u0004\u0012\u00020\u000b\u0018\u00010\n¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0013R\u0014\u0010\u0002\u001a\u00020\u0003X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0015R\u0013\u0010\f\u001a\u0004\u0018\u00010\b¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0017¨\u0006%"}, d2 = {"Lcom/urbanairship/android/layout/property/AutomatedAction;", "Lcom/urbanairship/android/layout/info/Identifiable;", "identifier", "", "delay", "", "actions", "", "Lcom/urbanairship/json/JsonValue;", "behaviors", "", "Lcom/urbanairship/android/layout/property/ButtonClickBehaviorType;", "reportingMetadata", "(Ljava/lang/String;ILjava/util/Map;Ljava/util/List;Lcom/urbanairship/json/JsonValue;)V", "getActions", "()Ljava/util/Map;", "getBehaviors", "()Ljava/util/List;", "getDelay", "()I", "getIdentifier", "()Ljava/lang/String;", "getReportingMetadata", "()Lcom/urbanairship/json/JsonValue;", "component1", "component2", "component3", "component4", "component5", "copy", "equals", "", ETCPaymentMethod.OTHER, "", "hashCode", "toString", "Companion", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 public final /* data */ class AutomatedAction implements Identifiable {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -120,12 +117,12 @@ public final /* data */ class AutomatedAction implements Identifiable {
 
     @NotNull
     public String toString() {
-        return "AutomatedAction(identifier=" + this.identifier + ", delay=" + this.delay + ", actions=" + this.actions + ", behaviors=" + this.behaviors + ", reportingMetadata=" + this.reportingMetadata + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+        return "AutomatedAction(identifier=" + this.identifier + ", delay=" + this.delay + ", actions=" + this.actions + ", behaviors=" + this.behaviors + ", reportingMetadata=" + this.reportingMetadata + ')';
     }
 
-    public AutomatedAction(@NotNull String identifier, int i, @Nullable Map<String, ? extends JsonValue> map, @Nullable List<? extends ButtonClickBehaviorType> list, @Nullable JsonValue jsonValue) {
-        Intrinsics.checkNotNullParameter(identifier, "identifier");
-        this.identifier = identifier;
+    public AutomatedAction(@NotNull String str, int i, @Nullable Map<String, ? extends JsonValue> map, @Nullable List<? extends ButtonClickBehaviorType> list, @Nullable JsonValue jsonValue) {
+        Intrinsics.checkNotNullParameter(str, "identifier");
+        this.identifier = str;
         this.delay = i;
         this.actions = map;
         this.behaviors = list;
@@ -161,7 +158,7 @@ public final /* data */ class AutomatedAction implements Identifiable {
         return this.reportingMetadata;
     }
 
-    @Metadata(m1835d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006J\u0014\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\u00040\b2\u0006\u0010\u0005\u001a\u00020\t¨\u0006\n"}, m1836d2 = {"Lcom/urbanairship/android/layout/property/AutomatedAction$Companion;", "", "()V", "from", "Lcom/urbanairship/android/layout/property/AutomatedAction;", "json", "Lcom/urbanairship/json/JsonMap;", "fromList", "", "Lcom/urbanairship/json/JsonList;", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006J\u0014\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\u00040\b2\u0006\u0010\u0005\u001a\u00020\t¨\u0006\n"}, d2 = {"Lcom/urbanairship/android/layout/property/AutomatedAction$Companion;", "", "()V", Constants.MessagePayloadKeys.FROM, "Lcom/urbanairship/android/layout/property/AutomatedAction;", "json", "Lcom/urbanairship/json/JsonMap;", "fromList", "", "Lcom/urbanairship/json/JsonList;", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     @SourceDebugExtension({"SMAP\nAutomatedAction.kt\nKotlin\n*S Kotlin\n*F\n+ 1 AutomatedAction.kt\ncom/urbanairship/android/layout/property/AutomatedAction$Companion\n+ 2 JsonExtensions.kt\ncom/urbanairship/json/JsonExtensionsKt\n+ 3 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,53:1\n44#2,15:54\n79#2,16:69\n79#2,16:85\n79#2,16:101\n79#2,16:117\n1549#3:133\n1620#3,3:134\n1045#3:137\n*S KotlinDebug\n*F\n+ 1 AutomatedAction.kt\ncom/urbanairship/android/layout/property/AutomatedAction$Companion\n*L\n19#1:54,15\n20#1:69,16\n21#1:85,16\n22#1:101,16\n25#1:117,16\n29#1:133\n29#1:134,3\n29#1:137\n*E\n"})
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
@@ -171,6 +168,7 @@ public final /* data */ class AutomatedAction implements Identifiable {
         private Companion() {
         }
 
+        /* JADX INFO: Thrown type has an unknown type hierarchy: com.urbanairship.json.JsonException */
         @NotNull
         public final AutomatedAction from(@NotNull JsonMap json) throws JsonException {
             String strOptString;
@@ -182,7 +180,7 @@ public final /* data */ class AutomatedAction implements Identifiable {
             Intrinsics.checkNotNullParameter(json, "json");
             JsonValue jsonValue3 = json.get("identifier");
             if (jsonValue3 == null) {
-                throw new JsonException("Missing required field: 'identifier" + CoreConstants.SINGLE_QUOTE_CHAR);
+                throw new JsonException("Missing required field: 'identifier'");
             }
             KClass orCreateKotlinClass = Reflection.getOrCreateKotlinClass(String.class);
             if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(String.class))) {
@@ -200,36 +198,36 @@ public final /* data */ class AutomatedAction implements Identifiable {
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                 strOptString = (String) Long.valueOf(jsonValue3.getLong(0L));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                strOptString = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue3.getLong(0L)));
+                strOptString = (String) ULong.box-impl(ULong.constructor-impl(jsonValue3.getLong(0L)));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                strOptString = (String) Double.valueOf(jsonValue3.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                strOptString = (String) Double.valueOf(jsonValue3.getDouble(0.0d));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                strOptString = (String) Float.valueOf(jsonValue3.getFloat(BitmapDescriptorFactory.HUE_RED));
+                strOptString = (String) Float.valueOf(jsonValue3.getFloat(0.0f));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
                 strOptString = (String) Integer.valueOf(jsonValue3.getInt(0));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                strOptString = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue3.getInt(0)));
+                strOptString = (String) UInt.box-impl(UInt.constructor-impl(jsonValue3.getInt(0)));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                Object objOptList = jsonValue3.optList();
-                if (objOptList == null) {
+                JsonList jsonListOptList2 = jsonValue3.optList();
+                if (jsonListOptList2 == null) {
                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                 }
-                strOptString = (String) objOptList;
+                strOptString = (String) jsonListOptList2;
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                Object objOptMap = jsonValue3.optMap();
-                if (objOptMap == null) {
+                JsonMap jsonMapOptMap2 = jsonValue3.optMap();
+                if (jsonMapOptMap2 == null) {
                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                 }
-                strOptString = (String) objOptMap;
+                strOptString = (String) jsonMapOptMap2;
             } else {
                 if (!Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                    throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'identifier" + CoreConstants.SINGLE_QUOTE_CHAR);
+                    throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'identifier'");
                 }
-                Object jsonValue4 = jsonValue3.getJsonValue();
+                String jsonValue4 = jsonValue3.toJsonValue();
                 if (jsonValue4 == null) {
                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                 }
-                strOptString = (String) jsonValue4;
+                strOptString = jsonValue4;
             }
             String str = strOptString;
             JsonValue jsonValue5 = json.get("delay");
@@ -254,36 +252,36 @@ public final /* data */ class AutomatedAction implements Identifiable {
                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                     numValueOf = (Integer) Long.valueOf(jsonValue5.getLong(0L));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                    numValueOf = (Integer) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue5.getLong(0L)));
+                    numValueOf = (Integer) ULong.box-impl(ULong.constructor-impl(jsonValue5.getLong(0L)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                    numValueOf = (Integer) Double.valueOf(jsonValue5.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                    numValueOf = (Integer) Double.valueOf(jsonValue5.getDouble(0.0d));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                    numValueOf = (Integer) Float.valueOf(jsonValue5.getFloat(BitmapDescriptorFactory.HUE_RED));
+                    numValueOf = (Integer) Float.valueOf(jsonValue5.getFloat(0.0f));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class)) || Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.TYPE))) {
                     numValueOf = Integer.valueOf(jsonValue5.getInt(0));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                    numValueOf = (Integer) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue5.getInt(0)));
+                    numValueOf = (Integer) UInt.box-impl(UInt.constructor-impl(jsonValue5.getInt(0)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                    Object objOptList2 = jsonValue5.optList();
-                    if (objOptList2 == null) {
+                    JsonList jsonListOptList3 = jsonValue5.optList();
+                    if (jsonListOptList3 == null) {
                         throw new NullPointerException("null cannot be cast to non-null type kotlin.Int");
                     }
-                    numValueOf = (Integer) objOptList2;
+                    numValueOf = (Integer) jsonListOptList3;
                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                    Object objOptMap2 = jsonValue5.optMap();
-                    if (objOptMap2 == null) {
+                    JsonMap jsonMapOptMap3 = jsonValue5.optMap();
+                    if (jsonMapOptMap3 == null) {
                         throw new NullPointerException("null cannot be cast to non-null type kotlin.Int");
                     }
-                    numValueOf = (Integer) objOptMap2;
+                    numValueOf = (Integer) jsonMapOptMap3;
                 } else {
                     if (!Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                        throw new JsonException("Invalid type '" + Integer.class.getSimpleName() + "' for field 'delay" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Invalid type '" + Integer.class.getSimpleName() + "' for field 'delay'");
                     }
-                    Object jsonValue6 = jsonValue5.getJsonValue();
+                    Integer jsonValue6 = jsonValue5.toJsonValue();
                     if (jsonValue6 == null) {
                         throw new NullPointerException("null cannot be cast to non-null type kotlin.Int");
                     }
-                    numValueOf = (Integer) jsonValue6;
+                    numValueOf = jsonValue6;
                 }
             }
             int iIntValue = numValueOf != null ? numValueOf.intValue() : 0;
@@ -293,37 +291,37 @@ public final /* data */ class AutomatedAction implements Identifiable {
             } else {
                 KClass orCreateKotlinClass3 = Reflection.getOrCreateKotlinClass(JsonMap.class);
                 if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(String.class))) {
-                    Object objOptString3 = jsonValue7.optString();
-                    if (objOptString3 == null) {
+                    String strOptString2 = jsonValue7.optString();
+                    if (strOptString2 == null) {
                         throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonMap");
                     }
-                    jsonMapOptMap = (JsonMap) objOptString3;
+                    jsonMapOptMap = (JsonMap) strOptString2;
                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
-                    Object objOptString4 = jsonValue7.optString();
-                    if (objOptString4 == null) {
+                    String strOptString3 = jsonValue7.optString();
+                    if (strOptString3 == null) {
                         throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonMap");
                     }
-                    jsonMapOptMap = (JsonMap) objOptString4;
+                    jsonMapOptMap = (JsonMap) strOptString3;
                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
                     jsonMapOptMap = (JsonMap) Boolean.valueOf(jsonValue7.getBoolean(false));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                     jsonMapOptMap = (JsonMap) Long.valueOf(jsonValue7.getLong(0L));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                    jsonMapOptMap = (JsonMap) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue7.getLong(0L)));
+                    jsonMapOptMap = (JsonMap) ULong.box-impl(ULong.constructor-impl(jsonValue7.getLong(0L)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                    jsonMapOptMap = (JsonMap) Double.valueOf(jsonValue7.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                    jsonMapOptMap = (JsonMap) Double.valueOf(jsonValue7.getDouble(0.0d));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                    jsonMapOptMap = (JsonMap) Float.valueOf(jsonValue7.getFloat(BitmapDescriptorFactory.HUE_RED));
+                    jsonMapOptMap = (JsonMap) Float.valueOf(jsonValue7.getFloat(0.0f));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.class)) || Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.TYPE))) {
                     jsonMapOptMap = (JsonMap) Integer.valueOf(jsonValue7.getInt(0));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                    jsonMapOptMap = (JsonMap) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue7.getInt(0)));
+                    jsonMapOptMap = (JsonMap) UInt.box-impl(UInt.constructor-impl(jsonValue7.getInt(0)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                    JsonSerializable jsonSerializableOptList = jsonValue7.optList();
-                    if (jsonSerializableOptList == null) {
+                    JsonList jsonListOptList4 = jsonValue7.optList();
+                    if (jsonListOptList4 == null) {
                         throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonMap");
                     }
-                    jsonMapOptMap = (JsonMap) jsonSerializableOptList;
+                    jsonMapOptMap = (JsonMap) jsonListOptList4;
                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
                     jsonMapOptMap = jsonValue7.optMap();
                     if (jsonMapOptMap == null) {
@@ -331,67 +329,67 @@ public final /* data */ class AutomatedAction implements Identifiable {
                     }
                 } else {
                     if (!Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                        throw new JsonException("Invalid type '" + JsonMap.class.getSimpleName() + "' for field 'actions" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Invalid type '" + JsonMap.class.getSimpleName() + "' for field 'actions'");
                     }
-                    JsonSerializable jsonValue8 = jsonValue7.getJsonValue();
+                    JsonMap jsonValue8 = jsonValue7.toJsonValue();
                     if (jsonValue8 == null) {
                         throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonMap");
                     }
-                    jsonMapOptMap = (JsonMap) jsonValue8;
+                    jsonMapOptMap = jsonValue8;
                 }
             }
-            Map<String, JsonValue> map = jsonMapOptMap != null ? jsonMapOptMap.getMap() : null;
+            Map map = jsonMapOptMap != null ? jsonMapOptMap.getMap() : null;
             JsonValue jsonValue9 = json.get("behaviors");
             if (jsonValue9 == null) {
                 jsonListOptList = null;
             } else {
                 KClass orCreateKotlinClass4 = Reflection.getOrCreateKotlinClass(JsonList.class);
                 if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(String.class))) {
-                    Object objOptString5 = jsonValue9.optString();
-                    if (objOptString5 == null) {
+                    String strOptString4 = jsonValue9.optString();
+                    if (strOptString4 == null) {
                         throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonList");
                     }
-                    jsonListOptList = (JsonList) objOptString5;
+                    jsonListOptList = (JsonList) strOptString4;
                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
-                    Object objOptString6 = jsonValue9.optString();
-                    if (objOptString6 == null) {
+                    String strOptString5 = jsonValue9.optString();
+                    if (strOptString5 == null) {
                         throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonList");
                     }
-                    jsonListOptList = (JsonList) objOptString6;
+                    jsonListOptList = (JsonList) strOptString5;
                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
                     jsonListOptList = (JsonList) Boolean.valueOf(jsonValue9.getBoolean(false));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                     jsonListOptList = (JsonList) Long.valueOf(jsonValue9.getLong(0L));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                    jsonListOptList = (JsonList) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue9.getLong(0L)));
+                    jsonListOptList = (JsonList) ULong.box-impl(ULong.constructor-impl(jsonValue9.getLong(0L)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                    jsonListOptList = (JsonList) Double.valueOf(jsonValue9.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                    jsonListOptList = (JsonList) Double.valueOf(jsonValue9.getDouble(0.0d));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                    jsonListOptList = (JsonList) Float.valueOf(jsonValue9.getFloat(BitmapDescriptorFactory.HUE_RED));
+                    jsonListOptList = (JsonList) Float.valueOf(jsonValue9.getFloat(0.0f));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.class)) || Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.TYPE))) {
                     jsonListOptList = (JsonList) Integer.valueOf(jsonValue9.getInt(0));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                    jsonListOptList = (JsonList) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue9.getInt(0)));
+                    jsonListOptList = (JsonList) UInt.box-impl(UInt.constructor-impl(jsonValue9.getInt(0)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                     jsonListOptList = jsonValue9.optList();
                     if (jsonListOptList == null) {
                         throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonList");
                     }
                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                    JsonSerializable jsonSerializableOptMap = jsonValue9.optMap();
-                    if (jsonSerializableOptMap == null) {
+                    JsonMap jsonMapOptMap4 = jsonValue9.optMap();
+                    if (jsonMapOptMap4 == null) {
                         throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonList");
                     }
-                    jsonListOptList = (JsonList) jsonSerializableOptMap;
+                    jsonListOptList = (JsonList) jsonMapOptMap4;
                 } else {
                     if (!Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                        throw new JsonException("Invalid type '" + JsonList.class.getSimpleName() + "' for field 'behaviors" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Invalid type '" + JsonList.class.getSimpleName() + "' for field 'behaviors'");
                     }
-                    JsonSerializable jsonValue10 = jsonValue9.getJsonValue();
+                    JsonList jsonValue10 = jsonValue9.toJsonValue();
                     if (jsonValue10 == null) {
                         throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonList");
                     }
-                    jsonListOptList = (JsonList) jsonValue10;
+                    jsonListOptList = jsonValue10;
                 }
             }
             List<ButtonClickBehaviorType> listFromList = jsonListOptList != null ? ButtonClickBehaviorType.INSTANCE.fromList(jsonListOptList) : null;
@@ -401,48 +399,48 @@ public final /* data */ class AutomatedAction implements Identifiable {
             } else {
                 KClass orCreateKotlinClass5 = Reflection.getOrCreateKotlinClass(JsonValue.class);
                 if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(String.class))) {
-                    Object objOptString7 = jsonValue11.optString();
-                    if (objOptString7 == null) {
+                    String strOptString6 = jsonValue11.optString();
+                    if (strOptString6 == null) {
                         throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonValue");
                     }
-                    jsonValue = (JsonValue) objOptString7;
+                    jsonValue = (JsonValue) strOptString6;
                 } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
-                    Object objOptString8 = jsonValue11.optString();
-                    if (objOptString8 == null) {
+                    String strOptString7 = jsonValue11.optString();
+                    if (strOptString7 == null) {
                         throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonValue");
                     }
-                    jsonValue = (JsonValue) objOptString8;
+                    jsonValue = (JsonValue) strOptString7;
                 } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
                     jsonValue = (JsonValue) Boolean.valueOf(jsonValue11.getBoolean(false));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                     jsonValue = (JsonValue) Long.valueOf(jsonValue11.getLong(0L));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                    jsonValue = (JsonValue) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue11.getLong(0L)));
+                    jsonValue = (JsonValue) ULong.box-impl(ULong.constructor-impl(jsonValue11.getLong(0L)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                    jsonValue = (JsonValue) Double.valueOf(jsonValue11.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                    jsonValue = (JsonValue) Double.valueOf(jsonValue11.getDouble(0.0d));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                    jsonValue = (JsonValue) Float.valueOf(jsonValue11.getFloat(BitmapDescriptorFactory.HUE_RED));
+                    jsonValue = (JsonValue) Float.valueOf(jsonValue11.getFloat(0.0f));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Integer.class)) || Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Integer.TYPE))) {
                     jsonValue = (JsonValue) Integer.valueOf(jsonValue11.getInt(0));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                    jsonValue = (JsonValue) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue11.getInt(0)));
+                    jsonValue = (JsonValue) UInt.box-impl(UInt.constructor-impl(jsonValue11.getInt(0)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                    JsonSerializable jsonSerializableOptList2 = jsonValue11.optList();
-                    if (jsonSerializableOptList2 == null) {
+                    JsonList jsonListOptList5 = jsonValue11.optList();
+                    if (jsonListOptList5 == null) {
                         throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonValue");
                     }
-                    jsonValue = (JsonValue) jsonSerializableOptList2;
+                    jsonValue = (JsonValue) jsonListOptList5;
                 } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                    JsonSerializable jsonSerializableOptMap2 = jsonValue11.optMap();
-                    if (jsonSerializableOptMap2 == null) {
+                    JsonMap jsonMapOptMap5 = jsonValue11.optMap();
+                    if (jsonMapOptMap5 == null) {
                         throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonValue");
                     }
-                    jsonValue = (JsonValue) jsonSerializableOptMap2;
+                    jsonValue = (JsonValue) jsonMapOptMap5;
                 } else {
                     if (!Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                        throw new JsonException("Invalid type '" + JsonValue.class.getSimpleName() + "' for field 'reporting_metadata" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Invalid type '" + JsonValue.class.getSimpleName() + "' for field 'reporting_metadata'");
                     }
-                    jsonValue = jsonValue11.getJsonValue();
+                    jsonValue = jsonValue11.toJsonValue();
                     if (jsonValue == null) {
                         throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonValue");
                     }
@@ -456,7 +454,9 @@ public final /* data */ class AutomatedAction implements Identifiable {
         public final List<AutomatedAction> fromList(@NotNull JsonList json) {
             Intrinsics.checkNotNullParameter(json, "json");
             ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(json, 10));
-            for (JsonValue jsonValue : json) {
+            Iterator it = json.iterator();
+            while (it.hasNext()) {
+                JsonValue jsonValue = (JsonValue) it.next();
                 Companion companion = AutomatedAction.INSTANCE;
                 JsonMap jsonMapOptMap = jsonValue.optMap();
                 Intrinsics.checkNotNullExpressionValue(jsonMapOptMap, "optMap(...)");

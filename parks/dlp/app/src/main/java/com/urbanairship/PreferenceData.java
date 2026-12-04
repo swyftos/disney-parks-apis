@@ -6,10 +6,9 @@ import androidx.room.ColumnInfo;
 import androidx.room.Entity;
 import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
-import com.urbanairship.preferencecenter.PreferenceCenter;
 
-/* JADX INFO: loaded from: classes4.dex */
-@Entity(tableName = PreferenceCenter.DEEP_LINK_HOST)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
+@Entity(tableName = "preferences")
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class PreferenceData {
 

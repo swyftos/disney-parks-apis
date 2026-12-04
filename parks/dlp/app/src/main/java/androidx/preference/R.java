@@ -1,6 +1,6 @@
 package androidx.preference;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class R {
 
     public static final class attr {
@@ -9,63 +9,63 @@ public final class R {
         public static int allowDividerAfterLastItem = 0x7f04003a;
         public static int allowDividerBelow = 0x7f04003b;
         public static int checkBoxPreferenceStyle = 0x7f0400d5;
-        public static int defaultValue = 0x7f0401a5;
-        public static int dependency = 0x7f0401a9;
-        public static int dialogIcon = 0x7f0401ac;
-        public static int dialogLayout = 0x7f0401ad;
-        public static int dialogMessage = 0x7f0401ae;
-        public static int dialogPreferenceStyle = 0x7f0401af;
-        public static int dialogTitle = 0x7f0401b2;
-        public static int disableDependentsState = 0x7f0401b3;
-        public static int dropdownPreferenceStyle = 0x7f0401d0;
-        public static int editTextPreferenceStyle = 0x7f0401d5;
-        public static int enableCopying = 0x7f0401dc;
-        public static int enabled = 0x7f0401de;
-        public static int entries = 0x7f0401ea;
-        public static int entryValues = 0x7f0401eb;
-        public static int fragment = 0x7f040250;
-        public static int icon = 0x7f040270;
-        public static int iconSpaceReserved = 0x7f040275;
-        public static int initialExpandedChildrenCount = 0x7f04028e;
-        public static int isPreferenceVisible = 0x7f040295;
-        public static int key = 0x7f0402b5;
-        public static int layout = 0x7f0402c4;
-        public static int maxHeight = 0x7f040378;
-        public static int maxWidth = 0x7f04037f;
-        public static int min = 0x7f04038b;
-        public static int negativeButtonText = 0x7f0403cd;
-        public static int order = 0x7f0403dc;
-        public static int orderingFromXml = 0x7f0403dd;
-        public static int persistent = 0x7f0403fa;
-        public static int positiveButtonText = 0x7f04040c;
-        public static int preferenceCategoryStyle = 0x7f04040d;
-        public static int preferenceCategoryTitleTextAppearance = 0x7f04040e;
-        public static int preferenceCategoryTitleTextColor = 0x7f04040f;
-        public static int preferenceFragmentCompatStyle = 0x7f040410;
-        public static int preferenceFragmentListStyle = 0x7f040411;
-        public static int preferenceFragmentStyle = 0x7f040412;
-        public static int preferenceInformationStyle = 0x7f040413;
-        public static int preferenceScreenStyle = 0x7f040414;
-        public static int preferenceStyle = 0x7f040415;
-        public static int preferenceTheme = 0x7f040416;
-        public static int seekBarIncrement = 0x7f04046a;
-        public static int seekBarPreferenceStyle = 0x7f04046b;
-        public static int selectable = 0x7f04046d;
-        public static int selectableItemBackground = 0x7f04046e;
-        public static int shouldDisableView = 0x7f04047f;
-        public static int showSeekBarValue = 0x7f040488;
-        public static int singleLineTitle = 0x7f0404a0;
-        public static int summary = 0x7f0404de;
-        public static int summaryOff = 0x7f0404df;
-        public static int summaryOn = 0x7f0404e0;
-        public static int switchPreferenceCompatStyle = 0x7f0404e6;
-        public static int switchPreferenceStyle = 0x7f0404e7;
-        public static int switchTextOff = 0x7f0404ea;
-        public static int switchTextOn = 0x7f0404eb;
-        public static int title = 0x7f04056c;
-        public static int updatesContinuously = 0x7f0405ac;
-        public static int useSimpleSummaryProvider = 0x7f0405b6;
-        public static int widgetLayout = 0x7f0405cd;
+        public static int defaultValue = 0x7f0401a4;
+        public static int dependency = 0x7f0401a8;
+        public static int dialogIcon = 0x7f0401ab;
+        public static int dialogLayout = 0x7f0401ac;
+        public static int dialogMessage = 0x7f0401ad;
+        public static int dialogPreferenceStyle = 0x7f0401ae;
+        public static int dialogTitle = 0x7f0401b1;
+        public static int disableDependentsState = 0x7f0401b2;
+        public static int dropdownPreferenceStyle = 0x7f0401cf;
+        public static int editTextPreferenceStyle = 0x7f0401d4;
+        public static int enableCopying = 0x7f0401db;
+        public static int enabled = 0x7f0401dd;
+        public static int entries = 0x7f0401e9;
+        public static int entryValues = 0x7f0401ea;
+        public static int fragment = 0x7f04024f;
+        public static int icon = 0x7f04026f;
+        public static int iconSpaceReserved = 0x7f040274;
+        public static int initialExpandedChildrenCount = 0x7f04028d;
+        public static int isPreferenceVisible = 0x7f040294;
+        public static int key = 0x7f0402b4;
+        public static int layout = 0x7f0402c3;
+        public static int maxHeight = 0x7f040377;
+        public static int maxWidth = 0x7f04037e;
+        public static int min = 0x7f04038a;
+        public static int negativeButtonText = 0x7f0403cc;
+        public static int order = 0x7f0403db;
+        public static int orderingFromXml = 0x7f0403dc;
+        public static int persistent = 0x7f0403f9;
+        public static int positiveButtonText = 0x7f04040b;
+        public static int preferenceCategoryStyle = 0x7f04040c;
+        public static int preferenceCategoryTitleTextAppearance = 0x7f04040d;
+        public static int preferenceCategoryTitleTextColor = 0x7f04040e;
+        public static int preferenceFragmentCompatStyle = 0x7f04040f;
+        public static int preferenceFragmentListStyle = 0x7f040410;
+        public static int preferenceFragmentStyle = 0x7f040411;
+        public static int preferenceInformationStyle = 0x7f040412;
+        public static int preferenceScreenStyle = 0x7f040413;
+        public static int preferenceStyle = 0x7f040414;
+        public static int preferenceTheme = 0x7f040415;
+        public static int seekBarIncrement = 0x7f040469;
+        public static int seekBarPreferenceStyle = 0x7f04046a;
+        public static int selectable = 0x7f04046c;
+        public static int selectableItemBackground = 0x7f04046d;
+        public static int shouldDisableView = 0x7f04047e;
+        public static int showSeekBarValue = 0x7f040487;
+        public static int singleLineTitle = 0x7f04049f;
+        public static int summary = 0x7f0404dd;
+        public static int summaryOff = 0x7f0404de;
+        public static int summaryOn = 0x7f0404df;
+        public static int switchPreferenceCompatStyle = 0x7f0404e4;
+        public static int switchPreferenceStyle = 0x7f0404e5;
+        public static int switchTextOff = 0x7f0404e8;
+        public static int switchTextOn = 0x7f0404e9;
+        public static int title = 0x7f04056a;
+        public static int updatesContinuously = 0x7f0405aa;
+        public static int useSimpleSummaryProvider = 0x7f0405b4;
+        public static int widgetLayout = 0x7f0405cb;
     }
 
     public static final class bool {
@@ -92,15 +92,15 @@ public final class R {
     }
 
     public static final class id {
-        public static int icon_frame = 0x7f0a019e;
-        public static int preferences_detail = 0x7f0a024e;
-        public static int preferences_header = 0x7f0a024f;
-        public static int preferences_sliding_pane_layout = 0x7f0a0250;
-        public static int recycler_view = 0x7f0a025b;
-        public static int seekbar = 0x7f0a028a;
-        public static int seekbar_value = 0x7f0a028b;
-        public static int spinner = 0x7f0a02a7;
-        public static int switchWidget = 0x7f0a02c0;
+        public static int icon_frame = 0x7f0a019d;
+        public static int preferences_detail = 0x7f0a024d;
+        public static int preferences_header = 0x7f0a024e;
+        public static int preferences_sliding_pane_layout = 0x7f0a024f;
+        public static int recycler_view = 0x7f0a025a;
+        public static int seekbar = 0x7f0a0289;
+        public static int seekbar_value = 0x7f0a028a;
+        public static int spinner = 0x7f0a02a6;
+        public static int switchWidget = 0x7f0a02bf;
     }
 
     public static final class integer {
@@ -300,20 +300,20 @@ public final class R {
         public static int SwitchPreference_summaryOn = 0x00000007;
         public static int SwitchPreference_switchTextOff = 0x00000008;
         public static int SwitchPreference_switchTextOn = 0x00000009;
-        public static int[] BackgroundStyle = {android.R.attr.selectableItemBackground, 2130969710};
-        public static int[] CheckBoxPreference = {android.R.attr.summaryOn, android.R.attr.summaryOff, android.R.attr.disableDependentsState, 2130969011, 2130969823, 2130969824};
-        public static int[] DialogPreference = {android.R.attr.dialogTitle, android.R.attr.dialogMessage, android.R.attr.dialogIcon, android.R.attr.positiveButtonText, android.R.attr.negativeButtonText, android.R.attr.dialogLayout, 2130969004, 2130969005, 2130969006, 2130969010, 2130969549, 2130969612};
-        public static int[] EditTextPreference = {2130970038};
-        public static int[] ListPreference = {android.R.attr.entries, android.R.attr.entryValues, 2130969066, 2130969067, 2130970038};
-        public static int[] MultiSelectListPreference = {android.R.attr.entries, android.R.attr.entryValues, 2130969066, 2130969067};
-        public static int[] Preference = {android.R.attr.icon, android.R.attr.persistent, android.R.attr.enabled, android.R.attr.layout, android.R.attr.title, android.R.attr.selectable, android.R.attr.key, android.R.attr.summary, android.R.attr.order, android.R.attr.widgetLayout, android.R.attr.dependency, android.R.attr.defaultValue, android.R.attr.shouldDisableView, android.R.attr.fragment, android.R.attr.singleLineTitle, android.R.attr.iconSpaceReserved, 2130968633, 2130968635, 2130968997, 2130969001, 2130969052, 2130969054, 2130969168, 2130969200, 2130969205, 2130969237, 2130969269, 2130969284, 2130969564, 2130969594, 2130969709, 2130969727, 2130969760, 2130969822, 2130969964, 2130970061};
+        public static int[] BackgroundStyle = {android.R.attr.selectableItemBackground, 2130969709};
+        public static int[] CheckBoxPreference = {android.R.attr.summaryOn, android.R.attr.summaryOff, android.R.attr.disableDependentsState, 2130969010, 2130969822, 2130969823};
+        public static int[] DialogPreference = {android.R.attr.dialogTitle, android.R.attr.dialogMessage, android.R.attr.dialogIcon, android.R.attr.positiveButtonText, android.R.attr.negativeButtonText, android.R.attr.dialogLayout, 2130969003, 2130969004, 2130969005, 2130969009, 2130969548, 2130969611};
+        public static int[] EditTextPreference = {2130970036};
+        public static int[] ListPreference = {android.R.attr.entries, android.R.attr.entryValues, 2130969065, 2130969066, 2130970036};
+        public static int[] MultiSelectListPreference = {android.R.attr.entries, android.R.attr.entryValues, 2130969065, 2130969066};
+        public static int[] Preference = {android.R.attr.icon, android.R.attr.persistent, android.R.attr.enabled, android.R.attr.layout, android.R.attr.title, android.R.attr.selectable, android.R.attr.key, android.R.attr.summary, android.R.attr.order, android.R.attr.widgetLayout, android.R.attr.dependency, android.R.attr.defaultValue, android.R.attr.shouldDisableView, android.R.attr.fragment, android.R.attr.singleLineTitle, android.R.attr.iconSpaceReserved, 2130968633, 2130968635, 2130968996, 2130969000, 2130969051, 2130969053, 2130969167, 2130969199, 2130969204, 2130969236, 2130969268, 2130969283, 2130969563, 2130969593, 2130969708, 2130969726, 2130969759, 2130969821, 2130969962, 2130970059};
         public static int[] PreferenceFragment = {android.R.attr.layout, android.R.attr.divider, android.R.attr.dividerHeight, 2130968634};
         public static int[] PreferenceFragmentCompat = {android.R.attr.layout, android.R.attr.divider, android.R.attr.dividerHeight, 2130968634};
-        public static int[] PreferenceGroup = {android.R.attr.orderingFromXml, 2130969230, 2130969565};
-        public static int[] PreferenceImageView = {android.R.attr.maxWidth, android.R.attr.maxHeight, 2130969464, 2130969471};
-        public static int[] PreferenceTheme = {2130968789, 2130969007, 2130969040, 2130969045, 2130969613, 2130969614, 2130969615, 2130969616, 2130969617, 2130969618, 2130969619, 2130969620, 2130969621, 2130969622, 2130969707, 2130969830, 2130969831};
-        public static int[] SeekBarPreference = {android.R.attr.layout, android.R.attr.max, 2130968624, 2130969483, 2130969706, 2130969736, 2130970028};
-        public static int[] SwitchPreference = {android.R.attr.summaryOn, android.R.attr.summaryOff, android.R.attr.disableDependentsState, android.R.attr.switchTextOn, android.R.attr.switchTextOff, 2130969011, 2130969823, 2130969824, 2130969834, 2130969835};
-        public static int[] SwitchPreferenceCompat = {android.R.attr.summaryOn, android.R.attr.summaryOff, android.R.attr.disableDependentsState, android.R.attr.switchTextOn, android.R.attr.switchTextOff, 2130969011, 2130969823, 2130969824, 2130969834, 2130969835};
+        public static int[] PreferenceGroup = {android.R.attr.orderingFromXml, 2130969229, 2130969564};
+        public static int[] PreferenceImageView = {android.R.attr.maxWidth, android.R.attr.maxHeight, 2130969463, 2130969470};
+        public static int[] PreferenceTheme = {2130968789, 2130969006, 2130969039, 2130969044, 2130969612, 2130969613, 2130969614, 2130969615, 2130969616, 2130969617, 2130969618, 2130969619, 2130969620, 2130969621, 2130969706, 2130969828, 2130969829};
+        public static int[] SeekBarPreference = {android.R.attr.layout, android.R.attr.max, 2130968624, 2130969482, 2130969705, 2130969735, 2130970026};
+        public static int[] SwitchPreference = {android.R.attr.summaryOn, android.R.attr.summaryOff, android.R.attr.disableDependentsState, android.R.attr.switchTextOn, android.R.attr.switchTextOff, 2130969010, 2130969822, 2130969823, 2130969832, 2130969833};
+        public static int[] SwitchPreferenceCompat = {android.R.attr.summaryOn, android.R.attr.summaryOff, android.R.attr.disableDependentsState, android.R.attr.switchTextOn, android.R.attr.switchTextOff, 2130969010, 2130969822, 2130969823, 2130969832, 2130969833};
     }
 }

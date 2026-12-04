@@ -7,9 +7,9 @@ import android.os.Bundle;
 import android.os.Process;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.media3.exoplayer.dash.offline.DashDownloader$$ExternalSyntheticLambda0;
+import androidx.media3.exoplayer.dash.offline.DashDownloader$;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ProfileInstallReceiver extends BroadcastReceiver {
 
     @NonNull
@@ -32,7 +32,7 @@ public class ProfileInstallReceiver extends BroadcastReceiver {
         }
         String action = intent.getAction();
         if (ACTION_INSTALL_PROFILE.equals(action)) {
-            ProfileInstaller.writeProfile(context, new DashDownloader$$ExternalSyntheticLambda0(), new ResultDiagnostics(), true);
+            ProfileInstaller.writeProfile(context, new DashDownloader$.ExternalSyntheticLambda0(), new ResultDiagnostics(), true);
             return;
         }
         if (ACTION_SKIP_FILE.equals(action)) {
@@ -40,11 +40,11 @@ public class ProfileInstallReceiver extends BroadcastReceiver {
             if (extras2 != null) {
                 String string = extras2.getString("EXTRA_SKIP_FILE_OPERATION");
                 if ("WRITE_SKIP_FILE".equals(string)) {
-                    ProfileInstaller.writeSkipFile(context, new DashDownloader$$ExternalSyntheticLambda0(), new ResultDiagnostics());
+                    ProfileInstaller.writeSkipFile(context, new DashDownloader$.ExternalSyntheticLambda0(), new ResultDiagnostics());
                     return;
                 } else {
                     if ("DELETE_SKIP_FILE".equals(string)) {
-                        ProfileInstaller.deleteSkipFile(context, new DashDownloader$$ExternalSyntheticLambda0(), new ResultDiagnostics());
+                        ProfileInstaller.deleteSkipFile(context, new DashDownloader$.ExternalSyntheticLambda0(), new ResultDiagnostics());
                         return;
                     }
                     return;
@@ -63,19 +63,13 @@ public class ProfileInstallReceiver extends BroadcastReceiver {
         ResultDiagnostics resultDiagnostics = new ResultDiagnostics();
         if ("DROP_SHADER_CACHE".equals(string2)) {
             BenchmarkOperation.dropShaderCache(context, resultDiagnostics);
-        } else if ("SAVE_PROFILE".equals(string2)) {
-            saveProfile(extras.getInt("EXTRA_PID", Process.myPid()), resultDiagnostics);
         } else {
             resultDiagnostics.onResultReceived(16, null);
         }
     }
 
     static void saveProfile(ProfileInstaller.DiagnosticsCallback diagnosticsCallback) {
-        saveProfile(Process.myPid(), diagnosticsCallback);
-    }
-
-    static void saveProfile(int i, ProfileInstaller.DiagnosticsCallback diagnosticsCallback) {
-        Process.sendSignal(i, 10);
+        Process.sendSignal(Process.myPid(), 10);
         diagnosticsCallback.onResultReceived(12, null);
     }
 

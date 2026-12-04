@@ -5,13 +5,13 @@ import java.util.concurrent.atomic.AtomicReference;
 import kotlin.Unit;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class DelegatingImageCapturedCallback extends ImageCapture.OnImageCapturedCallback {
     private final AtomicReference _delegate;
 
-    public DelegatingImageCapturedCallback(ImageCapture.OnImageCapturedCallback delegate) {
-        Intrinsics.checkNotNullParameter(delegate, "delegate");
-        this._delegate = new AtomicReference(delegate);
+    public DelegatingImageCapturedCallback(ImageCapture.OnImageCapturedCallback onImageCapturedCallback) {
+        Intrinsics.checkNotNullParameter(onImageCapturedCallback, "delegate");
+        this._delegate = new AtomicReference(onImageCapturedCallback);
     }
 
     private final ImageCapture.OnImageCapturedCallback getDelegate() {
@@ -64,11 +64,11 @@ final class DelegatingImageCapturedCallback extends ImageCapture.OnImageCaptured
     }
 
     @Override // androidx.camera.core.ImageCapture.OnImageCapturedCallback
-    public void onError(ImageCaptureException exception) {
-        Intrinsics.checkNotNullParameter(exception, "exception");
+    public void onError(ImageCaptureException imageCaptureException) {
+        Intrinsics.checkNotNullParameter(imageCaptureException, "exception");
         ImageCapture.OnImageCapturedCallback delegate = getDelegate();
         if (delegate != null) {
-            delegate.onError(exception);
+            delegate.onError(imageCaptureException);
         }
     }
 }

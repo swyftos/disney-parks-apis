@@ -11,7 +11,7 @@ import com.urbanairship.json.JsonMap;
 import com.urbanairship.json.JsonValue;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @Entity(indices = {@Index(unique = true, value = {"scheduleId"})}, tableName = "schedules")
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class ScheduleEntity {
@@ -31,9 +31,8 @@ public class ScheduleEntity {
     @Nullable
     public String group;
 
-    /* JADX INFO: renamed from: id */
     @PrimaryKey(autoGenerate = true)
-    public int f3748id;
+    public int id;
     public long interval;
     public int limit;
 
@@ -62,6 +61,6 @@ public class ScheduleEntity {
 
     @NonNull
     public String toString() {
-        return "ScheduleEntity{id=" + this.f3748id + ", scheduleId='" + this.scheduleId + CoreConstants.SINGLE_QUOTE_CHAR + ", group='" + this.group + CoreConstants.SINGLE_QUOTE_CHAR + ", metadata=" + this.metadata + ", limit=" + this.limit + ", priority=" + this.priority + ", triggeredTime=" + this.triggeredTime + ", scheduleStart=" + this.scheduleStart + ", scheduleEnd=" + this.scheduleEnd + ", editGracePeriod=" + this.editGracePeriod + ", interval=" + this.interval + ", scheduleType='" + this.scheduleType + CoreConstants.SINGLE_QUOTE_CHAR + ", data=" + this.data + ", count=" + this.count + ", executionState=" + this.executionState + ", executionStateChangeDate=" + this.executionStateChangeDate + ", triggerContext=" + this.triggerContext + ", appState=" + this.appState + ", screens=" + this.screens + ", seconds=" + this.seconds + ", regionId='" + this.regionId + CoreConstants.SINGLE_QUOTE_CHAR + ", audience=" + this.audience + ", campaigns=" + this.campaigns + ", reportingContext=" + this.reportingContext + ", frequencyConstraintIds=" + this.frequencyConstraintIds + ", messageType=" + this.messageType + ", bypassHoldoutGroups=" + this.bypassHoldoutGroups + ", newUserEvaluationDate=" + this.newUserEvaluationDate + ", productId=" + this.productId + '}';
+        return "ScheduleEntity{id=" + this.id + ", scheduleId='" + this.scheduleId + CoreConstants.SINGLE_QUOTE_CHAR + ", group='" + this.group + CoreConstants.SINGLE_QUOTE_CHAR + ", metadata=" + this.metadata + ", limit=" + this.limit + ", priority=" + this.priority + ", triggeredTime=" + this.triggeredTime + ", scheduleStart=" + this.scheduleStart + ", scheduleEnd=" + this.scheduleEnd + ", editGracePeriod=" + this.editGracePeriod + ", interval=" + this.interval + ", scheduleType='" + this.scheduleType + CoreConstants.SINGLE_QUOTE_CHAR + ", data=" + this.data + ", count=" + this.count + ", executionState=" + this.executionState + ", executionStateChangeDate=" + this.executionStateChangeDate + ", triggerContext=" + this.triggerContext + ", appState=" + this.appState + ", screens=" + this.screens + ", seconds=" + this.seconds + ", regionId='" + this.regionId + CoreConstants.SINGLE_QUOTE_CHAR + ", audience=" + this.audience + ", campaigns=" + this.campaigns + ", reportingContext=" + this.reportingContext + ", frequencyConstraintIds=" + this.frequencyConstraintIds + ", messageType=" + this.messageType + ", bypassHoldoutGroups=" + this.bypassHoldoutGroups + ", newUserEvaluationDate=" + this.newUserEvaluationDate + ", productId=" + this.productId + CoreConstants.CURLY_RIGHT;
     }
 }

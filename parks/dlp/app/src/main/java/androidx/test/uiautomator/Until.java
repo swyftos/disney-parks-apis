@@ -4,7 +4,7 @@ import android.view.accessibility.AccessibilityEvent;
 import java.util.List;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class Until {
     public static SearchCondition<Boolean> gone(final BySelector bySelector) {
         return new SearchCondition<Boolean>() { // from class: androidx.test.uiautomator.Until.1
@@ -253,7 +253,7 @@ public class Until {
             @Override // androidx.test.uiautomator.EventCondition, androidx.test.uiautomator.Condition
             public Boolean apply(AccessibilityEvent accessibilityEvent) {
                 if (accessibilityEvent.getFromIndex() != -1 && accessibilityEvent.getToIndex() != -1 && accessibilityEvent.getItemCount() != -1) {
-                    int i = C151519.$SwitchMap$android$support$test$uiautomator$Direction[this.mDirection.ordinal()];
+                    int i = AnonymousClass19.$SwitchMap$android$support$test$uiautomator$Direction[this.mDirection.ordinal()];
                     if (i == 1) {
                         this.mResult = Boolean.valueOf(accessibilityEvent.getFromIndex() == 0);
                     } else if (i == 2) {
@@ -267,7 +267,7 @@ public class Until {
                         this.mResult = Boolean.valueOf(accessibilityEvent.getToIndex() == accessibilityEvent.getItemCount() - 1);
                     }
                 } else if (accessibilityEvent.getScrollX() != -1 && accessibilityEvent.getScrollY() != -1) {
-                    int i2 = C151519.$SwitchMap$android$support$test$uiautomator$Direction[this.mDirection.ordinal()];
+                    int i2 = AnonymousClass19.$SwitchMap$android$support$test$uiautomator$Direction[this.mDirection.ordinal()];
                     if (i2 == 1) {
                         this.mResult = Boolean.valueOf(accessibilityEvent.getScrollY() == 0);
                     } else if (i2 == 2) {
@@ -293,8 +293,8 @@ public class Until {
         };
     }
 
-    /* JADX INFO: renamed from: androidx.test.uiautomator.Until$19 */
-    static /* synthetic */ class C151519 {
+    /* JADX INFO: renamed from: androidx.test.uiautomator.Until$19, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass19 {
         static final /* synthetic */ int[] $SwitchMap$android$support$test$uiautomator$Direction;
 
         static {

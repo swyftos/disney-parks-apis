@@ -5,7 +5,7 @@ import androidx.test.espresso.core.internal.deps.guava.base.Preconditions;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class IdlingPolicy {
     private final boolean disableOnTimeout;
     private final ResponseAction errorHandler;
@@ -13,8 +13,8 @@ public final class IdlingPolicy {
     private final boolean timeoutIfDebuggerAttached;
     private final TimeUnit unit;
 
-    /* JADX INFO: renamed from: androidx.test.espresso.IdlingPolicy$1 */
-    static /* synthetic */ class C12831 {
+    /* JADX INFO: renamed from: androidx.test.espresso.IdlingPolicy$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$androidx$test$espresso$IdlingPolicy$ResponseAction;
 
         static {
@@ -67,7 +67,7 @@ public final class IdlingPolicy {
     }
 
     public void handleTimeout(List<String> list, String str) {
-        int i = C12831.$SwitchMap$androidx$test$espresso$IdlingPolicy$ResponseAction[this.errorHandler.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$androidx$test$espresso$IdlingPolicy$ResponseAction[this.errorHandler.ordinal()];
         if (i == 1) {
             throw AppNotIdleException.create(list, str);
         }
@@ -150,12 +150,12 @@ public final class IdlingPolicy {
             this.errorHandler = idlingPolicy.errorHandler;
         }
 
-        /* synthetic */ Builder(IdlingPolicy idlingPolicy, C12831 c12831) {
+        /* synthetic */ Builder(IdlingPolicy idlingPolicy, AnonymousClass1 anonymousClass1) {
             this(idlingPolicy);
         }
     }
 
-    /* synthetic */ IdlingPolicy(Builder builder, C12831 c12831) {
+    /* synthetic */ IdlingPolicy(Builder builder, AnonymousClass1 anonymousClass1) {
         this(builder);
     }
 }

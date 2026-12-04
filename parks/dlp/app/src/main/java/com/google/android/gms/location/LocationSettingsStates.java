@@ -10,7 +10,7 @@ import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelableSerializer;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "LocationSettingsStatesCreator")
 @SafeParcelable.Reserved({1000})
 public final class LocationSettingsStates extends AbstractSafeParcelable {
@@ -25,7 +25,7 @@ public final class LocationSettingsStates extends AbstractSafeParcelable {
     private final boolean zzf;
 
     @SafeParcelable.Constructor
-    public LocationSettingsStates(@SafeParcelable.Param(m1452id = 1) boolean z, @SafeParcelable.Param(m1452id = 2) boolean z2, @SafeParcelable.Param(m1452id = 3) boolean z3, @SafeParcelable.Param(m1452id = 4) boolean z4, @SafeParcelable.Param(m1452id = 5) boolean z5, @SafeParcelable.Param(m1452id = 6) boolean z6) {
+    public LocationSettingsStates(@SafeParcelable.Param(id = 1) boolean z, @SafeParcelable.Param(id = 2) boolean z2, @SafeParcelable.Param(id = 3) boolean z3, @SafeParcelable.Param(id = 4) boolean z4, @SafeParcelable.Param(id = 5) boolean z5, @SafeParcelable.Param(id = 6) boolean z6) {
         this.zza = z;
         this.zzb = z2;
         this.zzc = z3;

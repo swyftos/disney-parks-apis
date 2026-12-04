@@ -1,17 +1,17 @@
 package androidx.profileinstaller;
 
+import com.contentsquare.android.api.Currencies;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
-import java.nio.channels.FileLock;
 import java.nio.charset.StandardCharsets;
 import java.util.zip.DataFormatException;
 import java.util.zip.Deflater;
 import java.util.zip.DeflaterOutputStream;
 import java.util.zip.Inflater;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 abstract class Encoding {
     static int utf8Length(String str) {
         return str.getBytes(StandardCharsets.UTF_8).length;
@@ -148,11 +148,8 @@ abstract class Encoding {
         }
     }
 
-    static void writeAll(InputStream inputStream, OutputStream outputStream, FileLock fileLock) throws IOException {
-        if (fileLock == null || !fileLock.isValid()) {
-            throw new IOException("Unable to acquire a lock on the underlying file channel.");
-        }
-        byte[] bArr = new byte[512];
+    static void writeAll(InputStream inputStream, OutputStream outputStream) throws IOException {
+        byte[] bArr = new byte[Currencies.OMR];
         while (true) {
             int i = inputStream.read(bArr);
             if (i <= 0) {

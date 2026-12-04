@@ -5,29 +5,29 @@ import kotlin.reflect.jvm.internal.impl.descriptors.annotations.Annotations;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class DelegatedTypeSubstitution extends TypeSubstitution {
     private final TypeSubstitution substitution;
 
-    public DelegatedTypeSubstitution(@NotNull TypeSubstitution substitution) {
-        Intrinsics.checkNotNullParameter(substitution, "substitution");
-        this.substitution = substitution;
+    public DelegatedTypeSubstitution(@NotNull TypeSubstitution typeSubstitution) {
+        Intrinsics.checkNotNullParameter(typeSubstitution, "substitution");
+        this.substitution = typeSubstitution;
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.types.TypeSubstitution
     @Nullable
     /* JADX INFO: renamed from: get */
-    public TypeProjection mo5744get(@NotNull KotlinType key) {
-        Intrinsics.checkNotNullParameter(key, "key");
-        return this.substitution.mo5744get(key);
+    public TypeProjection mo38get(@NotNull KotlinType kotlinType) {
+        Intrinsics.checkNotNullParameter(kotlinType, "key");
+        return this.substitution.mo38get(kotlinType);
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.types.TypeSubstitution
     @NotNull
-    public KotlinType prepareTopLevelType(@NotNull KotlinType topLevelType, @NotNull Variance position) {
-        Intrinsics.checkNotNullParameter(topLevelType, "topLevelType");
-        Intrinsics.checkNotNullParameter(position, "position");
-        return this.substitution.prepareTopLevelType(topLevelType, position);
+    public KotlinType prepareTopLevelType(@NotNull KotlinType kotlinType, @NotNull Variance variance) {
+        Intrinsics.checkNotNullParameter(kotlinType, "topLevelType");
+        Intrinsics.checkNotNullParameter(variance, "position");
+        return this.substitution.prepareTopLevelType(kotlinType, variance);
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.types.TypeSubstitution

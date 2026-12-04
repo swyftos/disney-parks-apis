@@ -5,7 +5,7 @@ import androidx.annotation.RestrictTo;
 import androidx.room.TypeConverter;
 import com.urbanairship.UALog;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class JsonTypeConverters {
     @Nullable
@@ -17,7 +17,7 @@ public class JsonTypeConverters {
         try {
             return JsonValue.parseString(str);
         } catch (JsonException e) {
-            UALog.m1746e(e, "Unable to parse json value: " + str, new Object[0]);
+            UALog.e(e, "Unable to parse json value: " + str, new Object[0]);
             return null;
         }
     }
@@ -40,7 +40,7 @@ public class JsonTypeConverters {
         try {
             return JsonValue.parseString(str).optMap();
         } catch (JsonException e) {
-            UALog.m1746e(e, "Unable to parse json value: " + str, new Object[0]);
+            UALog.e(e, "Unable to parse json value: " + str, new Object[0]);
             return null;
         }
     }
@@ -72,7 +72,7 @@ public class JsonTypeConverters {
         try {
             return JsonPredicate.parse(JsonValue.parseString(str));
         } catch (JsonException e) {
-            UALog.m1746e(e, "Unable to parse trigger context: " + str, new Object[0]);
+            UALog.e(e, "Unable to parse trigger context: " + str, new Object[0]);
             return null;
         }
     }

@@ -5,7 +5,7 @@ import androidx.media3.extractor.text.Subtitle;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class CeaSubtitle implements Subtitle {
     private final List cues;
 
@@ -30,7 +30,8 @@ final class CeaSubtitle implements Subtitle {
     }
 
     @Override // androidx.media3.extractor.text.Subtitle
-    public List getCues(long j) {
+    /* JADX INFO: renamed from: getCues */
+    public List mo440getCues(long j) {
         return j >= 0 ? this.cues : Collections.emptyList();
     }
 }

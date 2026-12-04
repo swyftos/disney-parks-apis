@@ -1,17 +1,18 @@
 package com.fasterxml.jackson.core.json;
 
-import androidx.media3.extractor.p007ts.PsExtractor;
+import com.facebook.soloader.MinElf;
 import com.fasterxml.jackson.core.Base64Variant;
+import com.fasterxml.jackson.core.JsonFactory;
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.core.JsonStreamContext;
 import com.fasterxml.jackson.core.ObjectCodec;
 import com.fasterxml.jackson.core.PrettyPrinter;
 import com.fasterxml.jackson.core.SerializableString;
-import com.fasterxml.jackson.core.p028io.CharTypes;
-import com.fasterxml.jackson.core.p028io.CharacterEscapes;
-import com.fasterxml.jackson.core.p028io.IOContext;
-import com.fasterxml.jackson.core.p028io.NumberOutput;
-import com.google.common.base.Ascii;
+import com.fasterxml.jackson.core.io.CharTypes;
+import com.fasterxml.jackson.core.io.CharacterEscapes;
+import com.fasterxml.jackson.core.io.IOContext;
+import com.fasterxml.jackson.core.io.NumberOutput;
+import com.fasterxml.jackson.dataformat.cbor.CBORConstants;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -19,7 +20,7 @@ import java.io.Reader;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class UTF8JsonGenerator extends JsonGeneratorImpl {
     protected boolean _bufferRecyclable;
     protected char[] _charBuffer;
@@ -77,12 +78,12 @@ public class UTF8JsonGenerator extends JsonGeneratorImpl {
 
     @Deprecated
     public UTF8JsonGenerator(IOContext iOContext, int i, ObjectCodec objectCodec, OutputStream outputStream) {
-        this(iOContext, i, objectCodec, outputStream, '\"');
+        this(iOContext, i, objectCodec, outputStream, JsonFactory.DEFAULT_QUOTE_CHAR);
     }
 
     @Deprecated
     public UTF8JsonGenerator(IOContext iOContext, int i, ObjectCodec objectCodec, OutputStream outputStream, byte[] bArr, int i2, boolean z) {
-        this(iOContext, i, objectCodec, outputStream, '\"', bArr, i2, z);
+        this(iOContext, i, objectCodec, outputStream, JsonFactory.DEFAULT_QUOTE_CHAR, bArr, i2, z);
     }
 
     @Override // com.fasterxml.jackson.core.JsonGenerator
@@ -1364,7 +1365,7 @@ public class UTF8JsonGenerator extends JsonGeneratorImpl {
         int[] iArr = this._outputEscapes;
         int i3 = this._maximumNonEscapedChar;
         if (i3 <= 0) {
-            i3 = 65535;
+            i3 = MinElf.PN_XNUM;
         }
         CharacterEscapes characterEscapes = this._characterEscapes;
         while (i < i2) {
@@ -1417,7 +1418,7 @@ public class UTF8JsonGenerator extends JsonGeneratorImpl {
         int[] iArr = this._outputEscapes;
         int i3 = this._maximumNonEscapedChar;
         if (i3 <= 0) {
-            i3 = 65535;
+            i3 = MinElf.PN_XNUM;
         }
         CharacterEscapes characterEscapes = this._characterEscapes;
         while (i < i2) {
@@ -1563,9 +1564,9 @@ public class UTF8JsonGenerator extends JsonGeneratorImpl {
                     _flushBuffer();
                 }
                 int i6 = i + 2;
-                int i7 = ((bArr[i + 1] & 255) | (bArr[i] << 8)) << 8;
+                int i7 = ((bArr[i + 1] & CBORConstants.BYTE_BREAK) | (bArr[i] << 8)) << 8;
                 i += 3;
-                iEncodeBase64Chunk = base64Variant.encodeBase64Chunk(i7 | (bArr[i6] & 255), this._outputBuffer, this._outputTail);
+                iEncodeBase64Chunk = base64Variant.encodeBase64Chunk(i7 | (bArr[i6] & CBORConstants.BYTE_BREAK), this._outputBuffer, this._outputTail);
                 this._outputTail = iEncodeBase64Chunk;
                 i5--;
             } while (i5 > 0);
@@ -1583,9 +1584,9 @@ public class UTF8JsonGenerator extends JsonGeneratorImpl {
                 _flushBuffer();
             }
             int i10 = i + 1;
-            int i11 = bArr[i] << Ascii.DLE;
+            int i11 = bArr[i] << 16;
             if (i9 == 2) {
-                i11 |= (bArr[i10] & 255) << 8;
+                i11 |= (bArr[i10] & CBORConstants.BYTE_BREAK) << 8;
             }
             this._outputTail = base64Variant.encodeBase64Partial(i11, i9, this._outputBuffer, this._outputTail);
         }
@@ -1614,10 +1615,10 @@ public class UTF8JsonGenerator extends JsonGeneratorImpl {
                 _flushBuffer();
             }
             int i7 = i6 + 2;
-            int i8 = ((bArr[i6 + 1] & 255) | (bArr[i6] << 8)) << 8;
+            int i8 = ((bArr[i6 + 1] & CBORConstants.BYTE_BREAK) | (bArr[i6] << 8)) << 8;
             i6 += 3;
             i5 -= 3;
-            int iEncodeBase64Chunk = base64Variant.encodeBase64Chunk(i8 | (bArr[i7] & 255), this._outputBuffer, this._outputTail);
+            int iEncodeBase64Chunk = base64Variant.encodeBase64Chunk(i8 | (bArr[i7] & CBORConstants.BYTE_BREAK), this._outputBuffer, this._outputTail);
             this._outputTail = iEncodeBase64Chunk;
             maxLineLength--;
             if (maxLineLength <= 0) {
@@ -1636,9 +1637,9 @@ public class UTF8JsonGenerator extends JsonGeneratorImpl {
         if (this._outputTail > i2) {
             _flushBuffer();
         }
-        int i10 = bArr[0] << Ascii.DLE;
+        int i10 = bArr[0] << 16;
         if (1 < i_readMore) {
-            i10 |= (bArr[1] & 255) << 8;
+            i10 |= (bArr[1] & CBORConstants.BYTE_BREAK) << 8;
         } else {
             i3 = 1;
         }
@@ -1667,10 +1668,10 @@ public class UTF8JsonGenerator extends JsonGeneratorImpl {
                 _flushBuffer();
             }
             int i6 = i4 + 2;
-            int i7 = ((bArr[i4 + 1] & 255) | (bArr[i4] << 8)) << 8;
+            int i7 = ((bArr[i4 + 1] & CBORConstants.BYTE_BREAK) | (bArr[i4] << 8)) << 8;
             i4 += 3;
             i5 += 3;
-            int iEncodeBase64Chunk = base64Variant.encodeBase64Chunk(i7 | (bArr[i6] & 255), this._outputBuffer, this._outputTail);
+            int iEncodeBase64Chunk = base64Variant.encodeBase64Chunk(i7 | (bArr[i6] & CBORConstants.BYTE_BREAK), this._outputBuffer, this._outputTail);
             this._outputTail = iEncodeBase64Chunk;
             maxLineLength--;
             if (maxLineLength <= 0) {
@@ -1689,9 +1690,9 @@ public class UTF8JsonGenerator extends JsonGeneratorImpl {
         if (this._outputTail > i) {
             _flushBuffer();
         }
-        int i9 = bArr[0] << Ascii.DLE;
+        int i9 = bArr[0] << 16;
         if (1 < i_readMore) {
-            i9 |= (bArr[1] & 255) << 8;
+            i9 |= (bArr[1] & CBORConstants.BYTE_BREAK) << 8;
         } else {
             i2 = 1;
         }
@@ -1752,7 +1753,7 @@ public class UTF8JsonGenerator extends JsonGeneratorImpl {
         int i3 = this._outputTail;
         int i4 = i3 + 1;
         this._outputTail = i4;
-        bArr[i3] = (byte) ((i_decodeSurrogate >> 18) | PsExtractor.VIDEO_STREAM_MASK);
+        bArr[i3] = (byte) ((i_decodeSurrogate >> 18) | 240);
         int i5 = i3 + 2;
         this._outputTail = i5;
         bArr[i4] = (byte) (((i_decodeSurrogate >> 12) & 63) | 128);

@@ -6,12 +6,10 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.TreeSet;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class CachedContent {
     private final TreeSet cachedSpans;
-
-    /* JADX INFO: renamed from: id */
-    public final int f109id;
+    public final int id;
     public final String key;
     private final ArrayList lockedRanges;
     private DefaultContentMetadata metadata;
@@ -21,7 +19,7 @@ final class CachedContent {
     }
 
     public CachedContent(int i, String str, DefaultContentMetadata defaultContentMetadata) {
-        this.f109id = i;
+        this.id = i;
         this.key = str;
         this.metadata = defaultContentMetadata;
         this.cachedSpans = new TreeSet();
@@ -123,11 +121,11 @@ final class CachedContent {
         Assertions.checkState(this.cachedSpans.remove(simpleCacheSpan));
         File file = (File) Assertions.checkNotNull(simpleCacheSpan.file);
         if (z) {
-            File cacheFile = SimpleCacheSpan.getCacheFile((File) Assertions.checkNotNull(file.getParentFile()), this.f109id, simpleCacheSpan.position, j);
+            File cacheFile = SimpleCacheSpan.getCacheFile((File) Assertions.checkNotNull(file.getParentFile()), this.id, simpleCacheSpan.position, j);
             if (file.renameTo(cacheFile)) {
                 file = cacheFile;
             } else {
-                Log.m230w("CachedContent", "Failed to rename " + file + " to " + cacheFile);
+                Log.w("CachedContent", "Failed to rename " + file + " to " + cacheFile);
             }
         }
         SimpleCacheSpan simpleCacheSpanCopyWithFileAndLastTouchTimestamp = simpleCacheSpan.copyWithFileAndLastTouchTimestamp(file, j);
@@ -152,7 +150,7 @@ final class CachedContent {
     }
 
     public int hashCode() {
-        return (((this.f109id * 31) + this.key.hashCode()) * 31) + this.metadata.hashCode();
+        return (((this.id * 31) + this.key.hashCode()) * 31) + this.metadata.hashCode();
     }
 
     public boolean equals(Object obj) {
@@ -163,7 +161,7 @@ final class CachedContent {
             return false;
         }
         CachedContent cachedContent = (CachedContent) obj;
-        return this.f109id == cachedContent.f109id && this.key.equals(cachedContent.key) && this.cachedSpans.equals(cachedContent.cachedSpans) && this.metadata.equals(cachedContent.metadata);
+        return this.id == cachedContent.id && this.key.equals(cachedContent.key) && this.cachedSpans.equals(cachedContent.cachedSpans) && this.metadata.equals(cachedContent.metadata);
     }
 
     private static final class Range {

@@ -19,7 +19,7 @@ import kotlin.reflect.jvm.internal.impl.utils.CollectionsKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class DescriptorVisibilities {
     public static final ReceiverValue ALWAYS_SUITABLE_RECEIVER;
     public static final DescriptorVisibility DEFAULT_VISIBILITY;
@@ -468,7 +468,7 @@ public class DescriptorVisibilities {
             }
         };
         UNKNOWN = delegatedDescriptorVisibility9;
-        INVISIBLE_FROM_OTHER_MODULES = Collections.unmodifiableSet(SetsKt.setOf((Object[]) new DescriptorVisibility[]{delegatedDescriptorVisibility, delegatedDescriptorVisibility2, delegatedDescriptorVisibility4, delegatedDescriptorVisibility6}));
+        INVISIBLE_FROM_OTHER_MODULES = Collections.unmodifiableSet(SetsKt.setOf(new DescriptorVisibility[]{delegatedDescriptorVisibility, delegatedDescriptorVisibility2, delegatedDescriptorVisibility4, delegatedDescriptorVisibility6}));
         HashMap mapNewHashMapWithExpectedSize = CollectionsKt.newHashMapWithExpectedSize(4);
         mapNewHashMapWithExpectedSize.put(delegatedDescriptorVisibility2, 0);
         mapNewHashMapWithExpectedSize.put(delegatedDescriptorVisibility, 0);

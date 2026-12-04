@@ -2,7 +2,7 @@ package ch.qos.logback.classic.html;
 
 import ch.qos.logback.core.html.CssBuilder;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class UrlCssBuilder implements CssBuilder {
     String url = "http://logback.qos.ch/css/classic.css";
 

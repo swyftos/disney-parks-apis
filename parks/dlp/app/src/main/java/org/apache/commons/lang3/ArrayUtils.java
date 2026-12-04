@@ -17,6 +17,7 @@ import java.util.function.IntFunction;
 import java.util.function.IntPredicate;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
@@ -26,7 +27,7 @@ import org.apache.commons.lang3.function.FailableIntFunction;
 import org.apache.commons.lang3.mutable.MutableInt;
 import org.apache.commons.lang3.stream.IntStreams;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ArrayUtils {
     public static final int INDEX_NOT_FOUND = -1;
     public static int SOFT_MAX_ARRAY_LENGTH = 2147483639;
@@ -492,7 +493,7 @@ public class ArrayUtils {
     }
 
     public static boolean containsAny(final int[] iArr, int... iArr2) {
-        return IntStreams.m1967of(iArr2).anyMatch(new IntPredicate() { // from class: org.apache.commons.lang3.ArrayUtils$$ExternalSyntheticLambda9
+        return IntStreams.of(iArr2).anyMatch(new IntPredicate() { // from class: org.apache.commons.lang3.ArrayUtils$$ExternalSyntheticLambda9
             @Override // java.util.function.IntPredicate
             public final boolean test(int i) {
                 return ArrayUtils.contains(iArr, i);
@@ -501,7 +502,7 @@ public class ArrayUtils {
     }
 
     public static boolean containsAny(final Object[] objArr, Object... objArr2) {
-        return org.apache.commons.lang3.stream.Streams.m1973of(objArr2).anyMatch(new Predicate() { // from class: org.apache.commons.lang3.ArrayUtils$$ExternalSyntheticLambda0
+        return org.apache.commons.lang3.stream.Streams.of(objArr2).anyMatch(new Predicate() { // from class: org.apache.commons.lang3.ArrayUtils$$ExternalSyntheticLambda0
             @Override // java.util.function.Predicate
             public final boolean test(Object obj) {
                 return ArrayUtils.contains(objArr, obj);
@@ -3451,8 +3452,8 @@ public class ArrayUtils {
         }
         char[] cArr = new char[chArr.length];
         for (int i = 0; i < chArr.length; i++) {
-            Character ch2 = chArr[i];
-            cArr[i] = ch2 == null ? c : ch2.charValue();
+            Character ch = chArr[i];
+            cArr[i] = ch == null ? c : ch.charValue();
         }
         return cArr;
     }
@@ -3640,7 +3641,7 @@ public class ArrayUtils {
     }
 
     public static String[] toStringArray(Object[] objArr) {
-        return toStringArray(objArr, "null");
+        return toStringArray(objArr, AbstractJsonLexerKt.NULL);
     }
 
     public static String[] toStringArray(Object[] objArr, final String str) {

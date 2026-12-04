@@ -12,10 +12,11 @@ import io.reactivex.parallel.ParallelFlowable;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
+import kotlin.jvm.internal.LongCompanionObject;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class ParallelRunOn<T> extends ParallelFlowable<T> {
     final int prefetch;
     final Scheduler scheduler;
@@ -235,7 +236,7 @@ public final class ParallelRunOn<T> extends ParallelFlowable<T> {
                         }
                     }
                 }
-                if (j2 != 0 && j != Long.MAX_VALUE) {
+                if (j2 != 0 && j != LongCompanionObject.MAX_VALUE) {
                     this.requested.addAndGet(-j2);
                 }
                 int i3 = get();
@@ -333,7 +334,7 @@ public final class ParallelRunOn<T> extends ParallelFlowable<T> {
                         }
                     }
                 }
-                if (j2 != 0 && j != Long.MAX_VALUE) {
+                if (j2 != 0 && j != LongCompanionObject.MAX_VALUE) {
                     this.requested.addAndGet(-j2);
                 }
                 int i3 = get();

@@ -8,7 +8,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.constraintlayout.widget.ConstraintLayout;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ClippableConstraintLayout extends ConstraintLayout implements Clippable {
     private final ClippableViewDelegate clippableViewDelegate;
 
@@ -29,12 +29,14 @@ public class ClippableConstraintLayout extends ConstraintLayout implements Clipp
         this.clippableViewDelegate = new ClippableViewDelegate();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // com.urbanairship.android.layout.widget.Clippable
     @MainThread
     public void setClipPathBorderRadius(@Dimension float f) {
         this.clippableViewDelegate.setClipPathBorderRadius(this, f);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // com.urbanairship.android.layout.widget.Clippable
     @MainThread
     public void setClipPathBorderRadius(float[] fArr) {

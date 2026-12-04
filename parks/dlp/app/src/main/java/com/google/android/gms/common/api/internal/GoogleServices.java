@@ -5,8 +5,6 @@ import android.content.res.Resources;
 import android.text.TextUtils;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.constraintlayout.core.motion.utils.TypedValues;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import com.google.android.gms.common.R;
 import com.google.android.gms.common.annotation.KeepForSdk;
 import com.google.android.gms.common.api.Status;
@@ -15,7 +13,7 @@ import com.google.android.gms.common.internal.StringResourceValueReader;
 import com.google.android.gms.common.internal.zzah;
 import com.google.errorprone.annotations.ResultIgnorabilityUnspecified;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @KeepForSdk
 @Deprecated
 public final class GoogleServices {
@@ -28,7 +26,7 @@ public final class GoogleServices {
 
     GoogleServices(Context context) {
         Resources resources = context.getResources();
-        int identifier = resources.getIdentifier("google_app_measurement_enable", TypedValues.Custom.S_INT, resources.getResourcePackageName(R.string.common_google_play_services_unknown_issue));
+        int identifier = resources.getIdentifier("google_app_measurement_enable", "integer", resources.getResourcePackageName(R.string.common_google_play_services_unknown_issue));
         boolean z = true;
         if (identifier != 0) {
             int integer = resources.getInteger(identifier);
@@ -63,7 +61,7 @@ public final class GoogleServices {
             try {
                 googleServices = zzb;
                 if (googleServices == null) {
-                    throw new IllegalStateException("Initialize must be called before " + str + InstructionFileId.DOT);
+                    throw new IllegalStateException("Initialize must be called before " + str + ".");
                 }
             } catch (Throwable th) {
                 throw th;

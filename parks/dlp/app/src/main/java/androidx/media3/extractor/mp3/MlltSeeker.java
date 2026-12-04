@@ -2,13 +2,13 @@ package androidx.media3.extractor.mp3;
 
 import android.util.Pair;
 import androidx.camera.video.AudioStats;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.util.Util;
 import androidx.media3.extractor.SeekMap;
 import androidx.media3.extractor.SeekPoint;
 import androidx.media3.extractor.metadata.id3.MlltFrame;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class MlltSeeker implements Seeker {
     private final long durationUs;
     private final long[] referencePositions;
@@ -16,7 +16,7 @@ final class MlltSeeker implements Seeker {
 
     @Override // androidx.media3.extractor.mp3.Seeker
     public int getAverageBitrate() {
-        return C0740C.RATE_UNSET_INT;
+        return C.RATE_UNSET_INT;
     }
 
     @Override // androidx.media3.extractor.mp3.Seeker
@@ -50,7 +50,7 @@ final class MlltSeeker implements Seeker {
     private MlltSeeker(long[] jArr, long[] jArr2, long j) {
         this.referencePositions = jArr;
         this.referenceTimesMs = jArr2;
-        this.durationUs = j == C0740C.TIME_UNSET ? Util.msToUs(jArr2[jArr2.length - 1]) : j;
+        this.durationUs = j == C.TIME_UNSET ? Util.msToUs(jArr2[jArr2.length - 1]) : j;
     }
 
     @Override // androidx.media3.extractor.SeekMap

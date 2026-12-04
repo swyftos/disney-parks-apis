@@ -2,10 +2,9 @@ package androidx.test.orchestrator.junit;
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import gherkin.GherkinLanguageConstants;
 import org.junit.runner.Description;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class ParcelableDescription implements Parcelable {
     public static final Parcelable.Creator<ParcelableDescription> CREATOR = new Parcelable.Creator<ParcelableDescription>() { // from class: androidx.test.orchestrator.junit.ParcelableDescription.1
         /* JADX WARN: Can't rename method to resolve collision */
@@ -36,7 +35,7 @@ public final class ParcelableDescription implements Parcelable {
     }
 
     public ParcelableDescription(String str) {
-        String[] strArrSplit = str.split(GherkinLanguageConstants.COMMENT_PREFIX);
+        String[] strArrSplit = str.split("#");
         if (strArrSplit.length > 0) {
             this.className = strArrSplit[0];
             this.methodName = strArrSplit.length > 1 ? strArrSplit[1] : "";

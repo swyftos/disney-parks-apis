@@ -1,7 +1,6 @@
 package com.google.android.material.color.utilities;
 
 import androidx.annotation.RestrictTo;
-import androidx.camera.video.AudioStats;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -10,7 +9,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public final class TemperatureCache {
     private final Hct input;
@@ -72,7 +71,7 @@ public final class TemperatureCache {
         double relativeTemperature = getRelativeTemperature(hct);
         ArrayList arrayList = new ArrayList();
         arrayList.add(hct);
-        double dAbs = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double dAbs = 0.0d;
         double dAbs2 = 0.0d;
         int i3 = 0;
         while (i3 < 360) {
@@ -134,7 +133,7 @@ public final class TemperatureCache {
     public double getRelativeTemperature(Hct hct) {
         double dDoubleValue = ((Double) getTempsByHct().get(getWarmest())).doubleValue() - ((Double) getTempsByHct().get(getColdest())).doubleValue();
         double dDoubleValue2 = ((Double) getTempsByHct().get(hct)).doubleValue() - ((Double) getTempsByHct().get(getColdest())).doubleValue();
-        if (dDoubleValue == AudioStats.AUDIO_AMPLITUDE_NONE) {
+        if (dDoubleValue == 0.0d) {
             return 0.5d;
         }
         return dDoubleValue2 / dDoubleValue;
@@ -155,7 +154,7 @@ public final class TemperatureCache {
             return list;
         }
         ArrayList arrayList = new ArrayList();
-        for (double d = AudioStats.AUDIO_AMPLITUDE_NONE; d <= 360.0d; d += 1.0d) {
+        for (double d = 0.0d; d <= 360.0d; d += 1.0d) {
             arrayList.add(Hct.from(d, this.input.getChroma(), this.input.getTone()));
         }
         List listUnmodifiableList = Collections.unmodifiableList(arrayList);

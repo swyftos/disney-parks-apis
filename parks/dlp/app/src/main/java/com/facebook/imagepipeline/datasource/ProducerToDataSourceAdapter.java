@@ -1,6 +1,5 @@
 package com.facebook.imagepipeline.datasource;
 
-import androidx.exifinterface.media.ExifInterface;
 import com.facebook.datasource.DataSource;
 import com.facebook.imagepipeline.listener.RequestListener2;
 import com.facebook.imagepipeline.producers.Producer;
@@ -13,9 +12,9 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @ThreadSafe
-@Metadata(m1835d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\b\u0007\u0018\u0000 \u000b*\u0004\b\u0000\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u0002:\u0001\u000bB'\b\u0002\u0012\f\u0010\u0003\u001a\b\u0012\u0004\u0012\u00028\u00000\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00020\b¢\u0006\u0004\b\t\u0010\n¨\u0006\f"}, m1836d2 = {"Lcom/facebook/imagepipeline/datasource/ProducerToDataSourceAdapter;", ExifInterface.GPS_DIRECTION_TRUE, "Lcom/facebook/imagepipeline/datasource/AbstractProducerToDataSourceAdapter;", "producer", "Lcom/facebook/imagepipeline/producers/Producer;", "settableProducerContext", "Lcom/facebook/imagepipeline/producers/SettableProducerContext;", ServiceSpecificExtraArgs.CastExtraArgs.LISTENER, "Lcom/facebook/imagepipeline/listener/RequestListener2;", "<init>", "(Lcom/facebook/imagepipeline/producers/Producer;Lcom/facebook/imagepipeline/producers/SettableProducerContext;Lcom/facebook/imagepipeline/listener/RequestListener2;)V", "Companion", "imagepipeline_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+@Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\b\u0007\u0018\u0000 \u000b*\u0004\b\u0000\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u0002:\u0001\u000bB'\b\u0002\u0012\f\u0010\u0003\u001a\b\u0012\u0004\u0012\u00028\u00000\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00020\b¢\u0006\u0004\b\t\u0010\n¨\u0006\f"}, d2 = {"Lcom/facebook/imagepipeline/datasource/ProducerToDataSourceAdapter;", "T", "Lcom/facebook/imagepipeline/datasource/AbstractProducerToDataSourceAdapter;", "producer", "Lcom/facebook/imagepipeline/producers/Producer;", "settableProducerContext", "Lcom/facebook/imagepipeline/producers/SettableProducerContext;", ServiceSpecificExtraArgs.CastExtraArgs.LISTENER, "Lcom/facebook/imagepipeline/listener/RequestListener2;", "<init>", "(Lcom/facebook/imagepipeline/producers/Producer;Lcom/facebook/imagepipeline/producers/SettableProducerContext;Lcom/facebook/imagepipeline/listener/RequestListener2;)V", "Companion", "imagepipeline_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
 public final class ProducerToDataSourceAdapter<T> extends AbstractProducerToDataSourceAdapter<T> {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -32,7 +31,7 @@ public final class ProducerToDataSourceAdapter<T> extends AbstractProducerToData
         return INSTANCE.create(producer, settableProducerContext, requestListener2);
     }
 
-    @Metadata(m1835d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J2\u0010\u0004\u001a\b\u0012\u0004\u0012\u0002H\u00060\u0005\"\u0004\b\u0001\u0010\u00062\f\u0010\u0007\u001a\b\u0012\u0004\u0012\u0002H\u00060\b2\u0006\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\fH\u0007¨\u0006\r"}, m1836d2 = {"Lcom/facebook/imagepipeline/datasource/ProducerToDataSourceAdapter$Companion;", "", "<init>", "()V", "create", "Lcom/facebook/datasource/DataSource;", ExifInterface.GPS_DIRECTION_TRUE, "producer", "Lcom/facebook/imagepipeline/producers/Producer;", "settableProducerContext", "Lcom/facebook/imagepipeline/producers/SettableProducerContext;", ServiceSpecificExtraArgs.CastExtraArgs.LISTENER, "Lcom/facebook/imagepipeline/listener/RequestListener2;", "imagepipeline_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J2\u0010\u0004\u001a\b\u0012\u0004\u0012\u0002H\u00060\u0005\"\u0004\b\u0001\u0010\u00062\f\u0010\u0007\u001a\b\u0012\u0004\u0012\u0002H\u00060\b2\u0006\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\fH\u0007¨\u0006\r"}, d2 = {"Lcom/facebook/imagepipeline/datasource/ProducerToDataSourceAdapter$Companion;", "", "<init>", "()V", "create", "Lcom/facebook/datasource/DataSource;", "T", "producer", "Lcom/facebook/imagepipeline/producers/Producer;", "settableProducerContext", "Lcom/facebook/imagepipeline/producers/SettableProducerContext;", ServiceSpecificExtraArgs.CastExtraArgs.LISTENER, "Lcom/facebook/imagepipeline/listener/RequestListener2;", "imagepipeline_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
@@ -46,7 +45,7 @@ public final class ProducerToDataSourceAdapter<T> extends AbstractProducerToData
         public final <T> DataSource<T> create(@NotNull Producer<T> producer, @NotNull SettableProducerContext settableProducerContext, @NotNull RequestListener2 listener) {
             Intrinsics.checkNotNullParameter(producer, "producer");
             Intrinsics.checkNotNullParameter(settableProducerContext, "settableProducerContext");
-            Intrinsics.checkNotNullParameter(listener, "listener");
+            Intrinsics.checkNotNullParameter(listener, ServiceSpecificExtraArgs.CastExtraArgs.LISTENER);
             return new ProducerToDataSourceAdapter(producer, settableProducerContext, listener, null);
         }
     }

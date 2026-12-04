@@ -7,13 +7,12 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.reflect.jvm.internal.impl.storage.LockBasedStorageManager;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class DefaultBuiltIns extends KotlinBuiltIns {
 
     @NotNull
     public static final Companion Companion = new Companion(null);
     private static final Lazy Instance$delegate = LazyKt.lazy(new Function0() { // from class: kotlin.reflect.jvm.internal.impl.builtins.DefaultBuiltIns$$Lambda$0
-        @Override // kotlin.jvm.functions.Function0
         public Object invoke() {
             return DefaultBuiltIns.Instance_delegate$lambda$0();
         }

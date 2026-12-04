@@ -1,8 +1,6 @@
 package org.bouncycastle.pqc.crypto.sphincs;
 
-import com.google.common.base.Ascii;
-
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 class Wots {
     Wots() {
     }
@@ -41,7 +39,7 @@ class Wots {
         int i3 = 0;
         while (i2 < 64) {
             byte b = bArr2[i2 / 2];
-            iArr[i2] = b & Ascii.f3531SI;
+            iArr[i2] = b & 15;
             int i4 = (b & 255) >>> 4;
             iArr[i2 + 1] = i4;
             i3 = i3 + (15 - iArr[i2]) + (15 - i4);
@@ -65,7 +63,7 @@ class Wots {
         int i3 = 0;
         while (i2 < 64) {
             byte b = bArr3[i2 / 2];
-            iArr[i2] = b & Ascii.f3531SI;
+            iArr[i2] = b & 15;
             int i4 = (b & 255) >>> 4;
             iArr[i2 + 1] = i4;
             i3 = i3 + (15 - iArr[i2]) + (15 - i4);

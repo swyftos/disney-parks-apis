@@ -5,9 +5,8 @@ import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import junit.framework.TestCase;
 import junit.framework.TestSuite;
-import junit.runner.BaseTestRunner;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class AndroidRunnerBuilderUtil {
     public static boolean isJUnit3Test(Class<?> cls) {
         return TestCase.class.isAssignableFrom(cls);
@@ -19,7 +18,7 @@ public class AndroidRunnerBuilderUtil {
 
     public static boolean hasSuiteMethod(Class<?> cls) {
         try {
-            cls.getMethod(BaseTestRunner.SUITE_METHODNAME, new Class[0]);
+            cls.getMethod("suite", new Class[0]);
             return true;
         } catch (NoSuchMethodException unused) {
             return false;

@@ -7,10 +7,9 @@ import androidx.camera.video.AudioStats;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.common.base.Objects;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class PercentageRating extends Rating {
     private static final String FIELD_PERCENT = Util.intToStringMaxRadix(1);
     private final float percent;
@@ -19,8 +18,8 @@ public final class PercentageRating extends Rating {
         this.percent = -1.0f;
     }
 
-    public PercentageRating(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 100.0d) float f) {
-        Assertions.checkArgument(f >= BitmapDescriptorFactory.HUE_RED && f <= 100.0f, "percent must be in the range of [0, 100]");
+    public PercentageRating(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 100.0d) float f) {
+        Assertions.checkArgument(f >= 0.0f && f <= 100.0f, "percent must be in the range of [0, 100]");
         this.percent = f;
     }
 
@@ -34,7 +33,7 @@ public final class PercentageRating extends Rating {
     }
 
     public int hashCode() {
-        return Objects.hashCode(Float.valueOf(this.percent));
+        return Objects.hashCode(new Object[]{Float.valueOf(this.percent)});
     }
 
     public boolean equals(@Nullable Object obj) {

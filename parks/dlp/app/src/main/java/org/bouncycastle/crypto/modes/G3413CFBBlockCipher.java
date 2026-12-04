@@ -7,11 +7,9 @@ import org.bouncycastle.crypto.StreamBlockCipher;
 import org.bouncycastle.crypto.params.ParametersWithIV;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class G3413CFBBlockCipher extends StreamBlockCipher {
-
-    /* JADX INFO: renamed from: R */
-    private byte[] f4485R;
+    private byte[] R;
     private byte[] R_init;
     private int blockSize;
     private int byteCount;
@@ -20,12 +18,8 @@ public class G3413CFBBlockCipher extends StreamBlockCipher {
     private byte[] gamma;
     private byte[] inBuf;
     private boolean initialized;
-
-    /* JADX INFO: renamed from: m */
-    private int f4486m;
-
-    /* JADX INFO: renamed from: s */
-    private final int f4487s;
+    private int m;
+    private final int s;
 
     public G3413CFBBlockCipher(BlockCipher blockCipher) {
         this(blockCipher, blockCipher.getBlockSize() * 8);
@@ -39,18 +33,18 @@ public class G3413CFBBlockCipher extends StreamBlockCipher {
         }
         this.blockSize = blockCipher.getBlockSize();
         this.cipher = blockCipher;
-        this.f4487s = i / 8;
+        this.s = i / 8;
         this.inBuf = new byte[getBlockSize()];
     }
 
     private void initArrays() {
-        int i = this.f4486m;
-        this.f4485R = new byte[i];
+        int i = this.m;
+        this.R = new byte[i];
         this.R_init = new byte[i];
     }
 
     private void setupDefaultParams() {
-        this.f4486m = this.blockSize * 2;
+        this.m = this.blockSize * 2;
     }
 
     @Override // org.bouncycastle.crypto.StreamBlockCipher
@@ -76,16 +70,16 @@ public class G3413CFBBlockCipher extends StreamBlockCipher {
     }
 
     byte[] createGamma() {
-        byte[] bArrMSB = GOST3413CipherUtil.MSB(this.f4485R, this.blockSize);
+        byte[] bArrMSB = GOST3413CipherUtil.MSB(this.R, this.blockSize);
         byte[] bArr = new byte[bArrMSB.length];
         this.cipher.processBlock(bArrMSB, 0, bArr, 0);
-        return GOST3413CipherUtil.MSB(bArr, this.f4487s);
+        return GOST3413CipherUtil.MSB(bArr, this.s);
     }
 
     void generateR(byte[] bArr) {
-        byte[] bArrLSB = GOST3413CipherUtil.LSB(this.f4485R, this.f4486m - this.f4487s);
-        System.arraycopy(bArrLSB, 0, this.f4485R, 0, bArrLSB.length);
-        System.arraycopy(bArr, 0, this.f4485R, bArrLSB.length, this.f4486m - bArrLSB.length);
+        byte[] bArrLSB = GOST3413CipherUtil.LSB(this.R, this.m - this.s);
+        System.arraycopy(bArrLSB, 0, this.R, 0, bArrLSB.length);
+        System.arraycopy(bArr, 0, this.R, bArrLSB.length, this.m - bArrLSB.length);
     }
 
     @Override // org.bouncycastle.crypto.BlockCipher
@@ -95,7 +89,7 @@ public class G3413CFBBlockCipher extends StreamBlockCipher {
 
     @Override // org.bouncycastle.crypto.BlockCipher
     public int getBlockSize() {
-        return this.f4487s;
+        return this.s;
     }
 
     @Override // org.bouncycastle.crypto.BlockCipher
@@ -108,11 +102,11 @@ public class G3413CFBBlockCipher extends StreamBlockCipher {
             if (iv.length < this.blockSize) {
                 throw new IllegalArgumentException("Parameter m must blockSize <= m");
             }
-            this.f4486m = iv.length;
+            this.m = iv.length;
             initArrays();
             byte[] bArrClone = Arrays.clone(iv);
             this.R_init = bArrClone;
-            System.arraycopy(bArrClone, 0, this.f4485R, 0, bArrClone.length);
+            System.arraycopy(bArrClone, 0, this.R, 0, bArrClone.length);
             if (parametersWithIV.getParameters() != null) {
                 blockCipher = this.cipher;
                 cipherParameters = parametersWithIV.getParameters();
@@ -122,7 +116,7 @@ public class G3413CFBBlockCipher extends StreamBlockCipher {
             setupDefaultParams();
             initArrays();
             byte[] bArr = this.R_init;
-            System.arraycopy(bArr, 0, this.f4485R, 0, bArr.length);
+            System.arraycopy(bArr, 0, this.R, 0, bArr.length);
             if (cipherParameters != null) {
                 blockCipher = this.cipher;
                 blockCipher.init(true, cipherParameters);
@@ -144,7 +138,7 @@ public class G3413CFBBlockCipher extends StreamBlockCipher {
         Arrays.clear(this.gamma);
         if (this.initialized) {
             byte[] bArr = this.R_init;
-            System.arraycopy(bArr, 0, this.f4485R, 0, bArr.length);
+            System.arraycopy(bArr, 0, this.R, 0, bArr.length);
             this.cipher.reset();
         }
     }

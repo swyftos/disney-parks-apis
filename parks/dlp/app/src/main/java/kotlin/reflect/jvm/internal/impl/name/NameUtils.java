@@ -5,7 +5,7 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.Regex;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class NameUtils {
 
     @NotNull
@@ -18,9 +18,9 @@ public final class NameUtils {
 
     @JvmStatic
     @NotNull
-    public static final String sanitizeAsJavaIdentifier(@NotNull String name) {
-        Intrinsics.checkNotNullParameter(name, "name");
-        return SANITIZE_AS_JAVA_INVALID_CHARACTERS.replace(name, "_");
+    public static final String sanitizeAsJavaIdentifier(@NotNull String str) {
+        Intrinsics.checkNotNullParameter(str, "name");
+        return SANITIZE_AS_JAVA_INVALID_CHARACTERS.replace(str, "_");
     }
 
     @JvmStatic

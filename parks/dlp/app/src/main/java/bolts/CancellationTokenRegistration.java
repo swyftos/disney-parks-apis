@@ -2,7 +2,7 @@ package bolts;
 
 import java.io.Closeable;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class CancellationTokenRegistration implements Closeable {
     private Runnable action;
     private boolean closed;

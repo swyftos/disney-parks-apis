@@ -8,13 +8,13 @@ import android.util.DisplayMetrics;
 import android.util.Log;
 import android.view.ViewConfiguration;
 import android.view.accessibility.AccessibilityNodeInfo;
-import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import androidx.profileinstaller.ProfileVerifier;
+import com.contentsquare.android.error.analysis.apierror.ApiErrorConstants;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class UiObject2 implements Searchable {
     private static final String TAG = "UiObject2";
     private AccessibilityNodeInfo mCachedNode;
@@ -28,7 +28,7 @@ public class UiObject2 implements Searchable {
     private int mMarginRight = 5;
     private int mMarginBottom = 5;
     private final long SCROLL_TIMEOUT = 1000;
-    private final long FLING_TIMEOUT = 5000;
+    private final long FLING_TIMEOUT = ApiErrorConstants.RESPONSE_BODY_MAX_SIZE;
     private WaitMixin mWaitMixin = new WaitMixin(this);
 
     UiObject2(UiDevice uiDevice, BySelector bySelector, AccessibilityNodeInfo accessibilityNodeInfo) {
@@ -95,7 +95,7 @@ public class UiObject2 implements Searchable {
     }
 
     public List<UiObject2> getChildren() {
-        return findObjects(C1491By.depth(1));
+        return findObjects(By.depth(1));
     }
 
     @Override // androidx.test.uiautomator.Searchable
@@ -278,7 +278,7 @@ public class UiObject2 implements Searchable {
     }
 
     public void pinchClose(float f, int i) {
-        if (f < BitmapDescriptorFactory.HUE_RED || f > 1.0f) {
+        if (f < 0.0f || f > 1.0f) {
             throw new IllegalArgumentException("Percent must be between 0.0f and 1.0f");
         }
         if (i < 0) {
@@ -292,7 +292,7 @@ public class UiObject2 implements Searchable {
     }
 
     public void pinchOpen(float f, int i) {
-        if (f < BitmapDescriptorFactory.HUE_RED || f > 1.0f) {
+        if (f < 0.0f || f > 1.0f) {
             throw new IllegalArgumentException("Percent must be between 0.0f and 1.0f");
         }
         if (i < 0) {
@@ -306,7 +306,7 @@ public class UiObject2 implements Searchable {
     }
 
     public void swipe(Direction direction, float f, int i) {
-        if (f < BitmapDescriptorFactory.HUE_RED || f > 1.0f) {
+        if (f < 0.0f || f > 1.0f) {
             throw new IllegalArgumentException("Percent must be between 0.0f and 1.0f");
         }
         if (i < 0) {
@@ -320,7 +320,7 @@ public class UiObject2 implements Searchable {
     }
 
     public boolean scroll(Direction direction, float f, int i) {
-        if (f < BitmapDescriptorFactory.HUE_RED) {
+        if (f < 0.0f) {
             throw new IllegalArgumentException("Percent must be greater than 0.0f");
         }
         if (i < 0) {
@@ -328,7 +328,7 @@ public class UiObject2 implements Searchable {
         }
         Direction directionReverse = Direction.reverse(direction);
         Rect visibleBoundsForGestures = getVisibleBoundsForGestures();
-        while (f > BitmapDescriptorFactory.HUE_RED) {
+        while (f > 0.0f) {
             if (((Boolean) this.mGestureController.performGestureAndWait(Until.scrollFinished(direction), 1000L, this.mGestures.swipeRect(visibleBoundsForGestures, directionReverse, f > 1.0f ? 1.0f : f, i).pause(250L))).booleanValue()) {
                 return false;
             }
@@ -345,7 +345,7 @@ public class UiObject2 implements Searchable {
         if (i < ViewConfiguration.get(getDevice().getInstrumentation().getContext()).getScaledMinimumFlingVelocity()) {
             throw new IllegalArgumentException("Speed is less than the minimum fling velocity");
         }
-        return !((Boolean) this.mGestureController.performGestureAndWait(Until.scrollFinished(direction), 5000L, this.mGestures.swipeRect(getVisibleBoundsForGestures(), Direction.reverse(direction), 1.0f, i))).booleanValue();
+        return !((Boolean) this.mGestureController.performGestureAndWait(Until.scrollFinished(direction), ApiErrorConstants.RESPONSE_BODY_MAX_SIZE, this.mGestures.swipeRect(getVisibleBoundsForGestures(), Direction.reverse(direction), 1.0f, i))).booleanValue();
     }
 
     public void legacySetText(String str) {
@@ -359,7 +359,7 @@ public class UiObject2 implements Searchable {
         InteractionController interactionController = getDevice().getInteractionController();
         Rect visibleBounds = getVisibleBounds();
         interactionController.longTapNoSync(visibleBounds.left + 20, visibleBounds.centerY());
-        ((UiObject2) getDevice().wait(Until.findObject(C1491By.descContains("Select all")), 50L)).click();
+        ((UiObject2) getDevice().wait(Until.findObject(By.descContains("Select all")), 50L)).click();
         SystemClock.sleep(250L);
         interactionController.sendKey(67, 0);
         interactionController.sendText(str);
@@ -372,7 +372,7 @@ public class UiObject2 implements Searchable {
         }
         if (UiDevice.API_LEVEL_ACTUAL > 19) {
             Bundle bundle = new Bundle();
-            bundle.putCharSequence(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, str);
+            bundle.putCharSequence("ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE", str);
             if (accessibilityNodeInfo.performAction(2097152, bundle)) {
                 return;
             }
@@ -387,9 +387,9 @@ public class UiObject2 implements Searchable {
             Log.w(TAG, "AccessibilityNodeInfo#performAction(ACTION_FOCUS) failed");
         }
         Bundle bundle2 = new Bundle();
-        bundle2.putInt(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_SELECTION_START_INT, 0);
-        bundle2.putInt(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_SELECTION_END_INT, str.length());
-        if (!accessibilityNodeInfo.performAction(131072, bundle2) && text != null && text.length() > 0) {
+        bundle2.putInt("ACTION_ARGUMENT_SELECTION_START_INT", 0);
+        bundle2.putInt("ACTION_ARGUMENT_SELECTION_END_INT", str.length());
+        if (!accessibilityNodeInfo.performAction(ProfileVerifier.CompilationStatus.RESULT_CODE_ERROR_CACHE_FILE_EXISTS_BUT_CANNOT_BE_READ, bundle2) && text != null && text.length() > 0) {
             Log.w(TAG, "AccessibilityNodeInfo#performAction(ACTION_SET_SELECTION) failed");
         }
         InteractionController interactionController = getDevice().getInteractionController();

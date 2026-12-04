@@ -5,9 +5,10 @@ import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.subscriptions.SubscriptionHelper;
 import io.reactivex.internal.util.EndConsumerHelper;
 import java.util.concurrent.atomic.AtomicReference;
+import kotlin.jvm.internal.LongCompanionObject;
 import org.reactivestreams.Subscription;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class DisposableSubscriber<T> implements FlowableSubscriber<T>, Disposable {
     final AtomicReference upstream = new AtomicReference();
 
@@ -19,7 +20,7 @@ public abstract class DisposableSubscriber<T> implements FlowableSubscriber<T>, 
     }
 
     protected void onStart() {
-        ((Subscription) this.upstream.get()).request(Long.MAX_VALUE);
+        ((Subscription) this.upstream.get()).request(LongCompanionObject.MAX_VALUE);
     }
 
     protected final void request(long j) {

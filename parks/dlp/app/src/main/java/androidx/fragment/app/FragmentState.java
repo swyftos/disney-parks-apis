@@ -2,9 +2,9 @@ package androidx.fragment.app;
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import androidx.lifecycle.Lifecycle;
+import androidx.savedstate.Lifecycle;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class FragmentState implements Parcelable {
     public static final Parcelable.Creator<FragmentState> CREATOR = new Parcelable.Creator() { // from class: androidx.fragment.app.FragmentState.1
         @Override // android.os.Parcelable.Creator

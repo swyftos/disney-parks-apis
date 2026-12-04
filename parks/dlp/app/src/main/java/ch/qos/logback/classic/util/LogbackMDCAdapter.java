@@ -6,7 +6,7 @@ import java.util.Map;
 import java.util.Set;
 import org.slf4j.spi.MDCAdapter;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class LogbackMDCAdapter implements MDCAdapter {
     final ThreadLocal copyOnThreadLocal = new ThreadLocal();
     final ThreadLocal lastOperation = new ThreadLocal();
@@ -32,13 +32,11 @@ public final class LogbackMDCAdapter implements MDCAdapter {
         return num == null || num.intValue() == 2;
     }
 
-    @Override // org.slf4j.spi.MDCAdapter
     public void clear() {
         this.lastOperation.set(1);
         this.copyOnThreadLocal.remove();
     }
 
-    @Override // org.slf4j.spi.MDCAdapter
     public String get(String str) {
         Map map = (Map) this.copyOnThreadLocal.get();
         if (map == null || str == null) {
@@ -47,7 +45,6 @@ public final class LogbackMDCAdapter implements MDCAdapter {
         return (String) map.get(str);
     }
 
-    @Override // org.slf4j.spi.MDCAdapter
     public Map<String, String> getCopyOfContextMap() {
         Map map = (Map) this.copyOnThreadLocal.get();
         if (map == null) {
@@ -69,7 +66,6 @@ public final class LogbackMDCAdapter implements MDCAdapter {
         return (Map) this.copyOnThreadLocal.get();
     }
 
-    @Override // org.slf4j.spi.MDCAdapter
     public void put(String str, String str2) throws IllegalArgumentException {
         if (str == null) {
             throw new IllegalArgumentException("key cannot be null");
@@ -82,7 +78,6 @@ public final class LogbackMDCAdapter implements MDCAdapter {
         }
     }
 
-    @Override // org.slf4j.spi.MDCAdapter
     public void remove(String str) {
         Map map;
         if (str == null || (map = (Map) this.copyOnThreadLocal.get()) == null) {
@@ -95,7 +90,6 @@ public final class LogbackMDCAdapter implements MDCAdapter {
         }
     }
 
-    @Override // org.slf4j.spi.MDCAdapter
     public void setContextMap(Map<String, String> map) {
         this.lastOperation.set(1);
         Map mapSynchronizedMap = Collections.synchronizedMap(new HashMap());

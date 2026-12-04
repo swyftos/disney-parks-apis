@@ -3,7 +3,7 @@ package com.facebook.imagepipeline.transcoder;
 import com.facebook.imageformat.ImageFormat;
 import com.facebook.infer.annotation.Nullsafe;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class SimpleImageTranscoderFactory implements ImageTranscoderFactory {
     private final int mMaxBitmapSize;

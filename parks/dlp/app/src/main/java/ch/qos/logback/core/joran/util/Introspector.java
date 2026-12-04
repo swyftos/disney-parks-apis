@@ -1,12 +1,11 @@
 package ch.qos.logback.core.joran.util;
 
-import com.urbanairship.channel.AttributeMutation;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class Introspector {
     public static String decapitalize(String str) {
         if (str == null || str.length() == 0) {
@@ -33,7 +32,7 @@ public class Introspector {
         for (Method method : cls.getMethods()) {
             String name = method.getName();
             boolean z = name.startsWith("get") && name.length() > 3;
-            boolean z2 = name.startsWith(AttributeMutation.ATTRIBUTE_ACTION_SET) && name.length() > 3;
+            boolean z2 = name.startsWith("set") && name.length() > 3;
             if (z || z2) {
                 String strDecapitalize = decapitalize(name.substring(3));
                 PropertyDescriptor propertyDescriptor = (PropertyDescriptor) map.get(strDecapitalize);

@@ -18,7 +18,6 @@ import android.os.MessageQueue;
 import android.os.UserHandle;
 import android.util.Log;
 import androidx.annotation.Nullable;
-import androidx.core.view.accessibility.AccessibilityEventCompat;
 import androidx.test.internal.platform.app.ActivityLifecycleTimeout;
 import androidx.test.internal.runner.InstrumentationConnection;
 import androidx.test.internal.runner.hidden.ExposedInstrumentationApi;
@@ -36,6 +35,7 @@ import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry;
 import androidx.test.runner.lifecycle.ApplicationLifecycleMonitorRegistry;
 import androidx.test.runner.lifecycle.ApplicationStage;
 import androidx.test.runner.lifecycle.Stage;
+import androidx.webkit.ProxyConfig;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -59,7 +59,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class MonitoringInstrumentation extends ExposedInstrumentationApi {
     private static final long MILLIS_TO_POLL_FOR_ACTIVITY_STOP;
     private static final long MILLIS_TO_WAIT_FOR_ACTIVITY_TO_STOP;
@@ -278,7 +278,7 @@ public class MonitoringInstrumentation extends ExposedInstrumentationApi {
         Checks.checkNotMainThread();
         long j = this.lastIdleTime.get();
         if (this.anActivityHasBeenLaunched.compareAndSet(false, true)) {
-            intent.addFlags(AccessibilityEventCompat.TYPE_VIEW_TARGETED_BY_SCROLL);
+            intent.addFlags(67108864);
         }
         Future futureSubmit = this.executorService.submit(new Callable<Activity>() { // from class: androidx.test.runner.MonitoringInstrumentation.4
             /* JADX WARN: Can't rename method to resolve collision */
@@ -625,7 +625,7 @@ public class MonitoringInstrumentation extends ExposedInstrumentationApi {
         if (targetProcessValues.isEmpty()) {
             return true;
         }
-        boolean zEquals = "*".equals(targetProcessValues.get(0));
+        boolean zEquals = ProxyConfig.MATCH_ALL_SCHEMES.equals(targetProcessValues.get(0));
         if (targetProcessValues.size() == 1 && !zEquals) {
             return true;
         }

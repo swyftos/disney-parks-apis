@@ -4,7 +4,7 @@ import android.database.Cursor;
 import com.google.android.datatransport.runtime.TransportContext;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final /* synthetic */ class SQLiteEventStore$$Lambda$15 implements SQLiteEventStore.Function {
     private final SQLiteEventStore arg$1;
     private final List arg$2;

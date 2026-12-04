@@ -1,11 +1,6 @@
 package com.urbanairship.experiment;
 
 import androidx.annotation.RestrictTo;
-import androidx.camera.video.AudioStats;
-import ch.qos.logback.core.CoreConstants;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.google.firebase.messaging.Constants;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
 import com.urbanairship.UALog;
 import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonList;
@@ -24,8 +19,8 @@ import kotlin.reflect.KClass;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\b\n\u0002\b\u000f\n\u0002\u0010\u000e\n\u0002\b\u0002\b\u0080\b\u0018\u0000 \u00162\u00020\u0001:\u0001\u0016B\u0019\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\u0002\u0010\u0006J\u0010\u0010\r\u001a\u0004\u0018\u00010\u0003HÆ\u0003¢\u0006\u0002\u0010\bJ\u0010\u0010\u000e\u001a\u0004\u0018\u00010\u0005HÆ\u0003¢\u0006\u0002\u0010\u000bJ&\u0010\u000f\u001a\u00020\u00002\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005HÆ\u0001¢\u0006\u0002\u0010\u0010J\u0013\u0010\u0011\u001a\u00020\u00032\b\u0010\u0012\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u0013\u001a\u00020\u0005HÖ\u0001J\t\u0010\u0014\u001a\u00020\u0015HÖ\u0001R\u0015\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\n\n\u0002\u0010\t\u001a\u0004\b\u0007\u0010\bR\u0015\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b\n\u0010\u000b¨\u0006\u0017"}, m1836d2 = {"Lcom/urbanairship/experiment/EvaluationOptions;", "", "disallowStaleValue", "", Constants.FirelogAnalytics.PARAM_TTL, "", "(Ljava/lang/Boolean;Ljava/lang/Integer;)V", "getDisallowStaleValue", "()Ljava/lang/Boolean;", "Ljava/lang/Boolean;", "getTtl", "()Ljava/lang/Integer;", "Ljava/lang/Integer;", "component1", "component2", "copy", "(Ljava/lang/Boolean;Ljava/lang/Integer;)Lcom/urbanairship/experiment/EvaluationOptions;", ExactValueMatcher.EQUALS_VALUE_KEY, ETCPaymentMethod.OTHER, "hashCode", "toString", "", "Companion", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\b\n\u0002\b\u000f\n\u0002\u0010\u000e\n\u0002\b\u0002\b\u0080\b\u0018\u0000 \u00162\u00020\u0001:\u0001\u0016B\u0019\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\u0002\u0010\u0006J\u0010\u0010\r\u001a\u0004\u0018\u00010\u0003HÆ\u0003¢\u0006\u0002\u0010\bJ\u0010\u0010\u000e\u001a\u0004\u0018\u00010\u0005HÆ\u0003¢\u0006\u0002\u0010\u000bJ&\u0010\u000f\u001a\u00020\u00002\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005HÆ\u0001¢\u0006\u0002\u0010\u0010J\u0013\u0010\u0011\u001a\u00020\u00032\b\u0010\u0012\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u0013\u001a\u00020\u0005HÖ\u0001J\t\u0010\u0014\u001a\u00020\u0015HÖ\u0001R\u0015\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\n\n\u0002\u0010\t\u001a\u0004\b\u0007\u0010\bR\u0015\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b\n\u0010\u000b¨\u0006\u0017"}, d2 = {"Lcom/urbanairship/experiment/EvaluationOptions;", "", "disallowStaleValue", "", "ttl", "", "(Ljava/lang/Boolean;Ljava/lang/Integer;)V", "getDisallowStaleValue", "()Ljava/lang/Boolean;", "Ljava/lang/Boolean;", "getTtl", "()Ljava/lang/Integer;", "Ljava/lang/Integer;", "component1", "component2", "copy", "(Ljava/lang/Boolean;Ljava/lang/Integer;)Lcom/urbanairship/experiment/EvaluationOptions;", ExactValueMatcher.EQUALS_VALUE_KEY, "other", "hashCode", "toString", "", "Companion", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 public final /* data */ class EvaluationOptions {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -81,7 +76,7 @@ public final /* data */ class EvaluationOptions {
 
     @NotNull
     public String toString() {
-        return "EvaluationOptions(disallowStaleValue=" + this.disallowStaleValue + ", ttl=" + this.ttl + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+        return "EvaluationOptions(disallowStaleValue=" + this.disallowStaleValue + ", ttl=" + this.ttl + ')';
     }
 
     public EvaluationOptions(@Nullable Boolean bool, @Nullable Integer num) {
@@ -99,7 +94,7 @@ public final /* data */ class EvaluationOptions {
         return this.ttl;
     }
 
-    @Metadata(m1835d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0017\u0010\u0006\u001a\u0004\u0018\u00010\u00072\u0006\u0010\b\u001a\u00020\tH\u0001¢\u0006\u0002\b\nR\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u000b"}, m1836d2 = {"Lcom/urbanairship/experiment/EvaluationOptions$Companion;", "", "()V", "KEY_DISALLOW_STALE_VALUE", "", "KEY_TTL", "fromJson", "Lcom/urbanairship/experiment/EvaluationOptions;", "json", "Lcom/urbanairship/json/JsonMap;", "fromJson$urbanairship_core_release", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0017\u0010\u0006\u001a\u0004\u0018\u00010\u00072\u0006\u0010\b\u001a\u00020\tH\u0001¢\u0006\u0002\b\nR\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u000b"}, d2 = {"Lcom/urbanairship/experiment/EvaluationOptions$Companion;", "", "()V", "KEY_DISALLOW_STALE_VALUE", "", "KEY_TTL", "fromJson", "Lcom/urbanairship/experiment/EvaluationOptions;", "json", "Lcom/urbanairship/json/JsonMap;", "fromJson$urbanairship_core_release", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     @SourceDebugExtension({"SMAP\nEvaluationOptions.kt\nKotlin\n*S Kotlin\n*F\n+ 1 EvaluationOptions.kt\ncom/urbanairship/experiment/EvaluationOptions$Companion\n+ 2 JsonExtensions.kt\ncom/urbanairship/json/JsonExtensionsKt\n*L\n1#1,38:1\n79#2,16:39\n79#2,16:55\n*S KotlinDebug\n*F\n+ 1 EvaluationOptions.kt\ncom/urbanairship/experiment/EvaluationOptions$Companion\n*L\n28#1:39,16\n29#1:55,16\n*E\n"})
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
@@ -129,27 +124,27 @@ public final /* data */ class EvaluationOptions {
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                         boolValueOf = (Boolean) Long.valueOf(jsonValue.getLong(0L));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                        boolValueOf = (Boolean) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue.getLong(0L)));
+                        boolValueOf = (Boolean) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue.getLong(0L)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        boolValueOf = (Boolean) Double.valueOf(jsonValue.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        boolValueOf = (Boolean) Double.valueOf(jsonValue.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                        boolValueOf = (Boolean) Float.valueOf(jsonValue.getFloat(BitmapDescriptorFactory.HUE_RED));
+                        boolValueOf = (Boolean) Float.valueOf(jsonValue.getFloat(0.0f));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class)) || Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.TYPE))) {
                         boolValueOf = (Boolean) Integer.valueOf(jsonValue.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                        boolValueOf = (Boolean) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue.getInt(0)));
+                        boolValueOf = (Boolean) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue.getInt(0)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                         boolValueOf = (Boolean) jsonValue.optList();
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
                         boolValueOf = (Boolean) jsonValue.optMap();
                     } else {
                         if (!Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                            throw new JsonException("Invalid type '" + Boolean.class.getSimpleName() + "' for field 'disallow_stale_value" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Invalid type '" + Boolean.class.getSimpleName() + "' for field 'disallow_stale_value'");
                         }
                         boolValueOf = (Boolean) jsonValue.getJsonValue();
                     }
                 }
-                JsonValue jsonValue2 = json.get(Constants.FirelogAnalytics.PARAM_TTL);
+                JsonValue jsonValue2 = json.get("ttl");
                 if (jsonValue2 == null) {
                     numValueOf = null;
                 } else {
@@ -162,29 +157,29 @@ public final /* data */ class EvaluationOptions {
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                         numValueOf = (Integer) Long.valueOf(jsonValue2.getLong(0L));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                        numValueOf = (Integer) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue2.getLong(0L)));
+                        numValueOf = (Integer) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue2.getLong(0L)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        numValueOf = (Integer) Double.valueOf(jsonValue2.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        numValueOf = (Integer) Double.valueOf(jsonValue2.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                        numValueOf = (Integer) Float.valueOf(jsonValue2.getFloat(BitmapDescriptorFactory.HUE_RED));
+                        numValueOf = (Integer) Float.valueOf(jsonValue2.getFloat(0.0f));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class)) || Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.TYPE))) {
                         numValueOf = Integer.valueOf(jsonValue2.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                        numValueOf = (Integer) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue2.getInt(0)));
+                        numValueOf = (Integer) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue2.getInt(0)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                         numValueOf = (Integer) jsonValue2.optList();
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
                         numValueOf = (Integer) jsonValue2.optMap();
                     } else {
                         if (!Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                            throw new JsonException("Invalid type '" + Integer.class.getSimpleName() + "' for field '" + Constants.FirelogAnalytics.PARAM_TTL + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Invalid type '" + Integer.class.getSimpleName() + "' for field 'ttl'");
                         }
                         numValueOf = (Integer) jsonValue2.getJsonValue();
                     }
                 }
                 return new EvaluationOptions(boolValueOf, numValueOf);
             } catch (JsonException unused) {
-                UALog.e$default(null, new Function0() { // from class: com.urbanairship.experiment.EvaluationOptions$Companion$fromJson$1
+                UALog.e$default((Throwable) null, new Function0() { // from class: com.urbanairship.experiment.EvaluationOptions$Companion$fromJson$1
                     {
                         super(0);
                     }
@@ -193,7 +188,7 @@ public final /* data */ class EvaluationOptions {
                     public final String invoke() {
                         return "failed to parse EvaluationOptions from json " + json;
                     }
-                }, 1, null);
+                }, 1, (Object) null);
                 return null;
             }
         }

@@ -12,7 +12,7 @@ import kotlin.reflect.jvm.internal.impl.name.Name;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface MemberScope extends ResolutionScope {
 
     @NotNull
@@ -35,10 +35,10 @@ public interface MemberScope extends ResolutionScope {
     Set<Name> getVariableNames();
 
     public static final class DefaultImpls {
-        public static void recordLookup(@NotNull MemberScope memberScope, @NotNull Name name, @NotNull LookupLocation location) {
+        public static void recordLookup(@NotNull MemberScope memberScope, @NotNull Name name, @NotNull LookupLocation lookupLocation) {
             Intrinsics.checkNotNullParameter(name, "name");
-            Intrinsics.checkNotNullParameter(location, "location");
-            ResolutionScope.DefaultImpls.recordLookup(memberScope, name, location);
+            Intrinsics.checkNotNullParameter(lookupLocation, "location");
+            ResolutionScope.DefaultImpls.recordLookup(memberScope, name, lookupLocation);
         }
     }
 
@@ -72,15 +72,14 @@ public interface MemberScope extends ResolutionScope {
     public static final class Companion {
         static final /* synthetic */ Companion $$INSTANCE = new Companion();
         private static final Function1 ALL_NAME_FILTER = new Function1() { // from class: kotlin.reflect.jvm.internal.impl.resolve.scopes.MemberScope$Companion$$Lambda$0
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
                 return Boolean.valueOf(MemberScope.Companion.ALL_NAME_FILTER$lambda$0((Name) obj));
             }
         };
 
         /* JADX INFO: Access modifiers changed from: private */
-        public static final boolean ALL_NAME_FILTER$lambda$0(Name it) {
-            Intrinsics.checkNotNullParameter(it, "it");
+        public static final boolean ALL_NAME_FILTER$lambda$0(Name name) {
+            Intrinsics.checkNotNullParameter(name, "it");
             return true;
         }
 

@@ -7,7 +7,7 @@ import androidx.media3.common.util.ParsableByteArray;
 import androidx.media3.common.util.Util;
 import com.google.common.collect.ImmutableList;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class StreamFormatChunk implements AviChunk {
     public final Format format;
 
@@ -23,7 +23,7 @@ final class StreamFormatChunk implements AviChunk {
         if (i == 1) {
             return parseWaveFormatEx(parsableByteArray);
         }
-        Log.m230w("StreamFormatChunk", "Ignoring strf box for unsupported track type: " + Util.getTrackTypeString(i));
+        Log.w("StreamFormatChunk", "Ignoring strf box for unsupported track type: " + Util.getTrackTypeString(i));
         return null;
     }
 
@@ -39,7 +39,7 @@ final class StreamFormatChunk implements AviChunk {
         int littleEndianInt3 = parsableByteArray.readLittleEndianInt();
         String mimeTypeFromCompression = getMimeTypeFromCompression(littleEndianInt3);
         if (mimeTypeFromCompression == null) {
-            Log.m230w("StreamFormatChunk", "Ignoring track with unsupported compression " + littleEndianInt3);
+            Log.w("StreamFormatChunk", "Ignoring track with unsupported compression " + littleEndianInt3);
             return null;
         }
         Format.Builder builder = new Format.Builder();
@@ -51,7 +51,7 @@ final class StreamFormatChunk implements AviChunk {
         int littleEndianUnsignedShort = parsableByteArray.readLittleEndianUnsignedShort();
         String mimeTypeFromTag = getMimeTypeFromTag(littleEndianUnsignedShort);
         if (mimeTypeFromTag == null) {
-            Log.m230w("StreamFormatChunk", "Ignoring track with unsupported format tag " + littleEndianUnsignedShort);
+            Log.w("StreamFormatChunk", "Ignoring track with unsupported format tag " + littleEndianUnsignedShort);
             return null;
         }
         int littleEndianUnsignedShort2 = parsableByteArray.readLittleEndianUnsignedShort();
@@ -67,7 +67,7 @@ final class StreamFormatChunk implements AviChunk {
             builder.setPcmEncoding(pcmEncoding);
         }
         if (MimeTypes.AUDIO_AAC.equals(mimeTypeFromTag) && littleEndianUnsignedShort3 > 0) {
-            builder.setInitializationData(ImmutableList.m1517of(bArr));
+            builder.setInitializationData(ImmutableList.of(bArr));
         }
         return new StreamFormatChunk(builder.build());
     }

@@ -19,7 +19,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class Camera2EncoderProfilesProvider implements EncoderProfilesProvider {
     private final String mCameraId;
     private final Quirks mCameraQuirks;
@@ -35,7 +35,7 @@ public class Camera2EncoderProfilesProvider implements EncoderProfilesProvider {
             i = Integer.parseInt(str);
             z = true;
         } catch (NumberFormatException unused) {
-            Logger.m34w("Camera2EncoderProfilesProvider", "Camera id is not an integer: " + str + ", unable to create Camera2EncoderProfilesProvider");
+            Logger.w("Camera2EncoderProfilesProvider", "Camera id is not an integer: " + str + ", unable to create Camera2EncoderProfilesProvider");
             z = false;
             i = -1;
         }
@@ -99,12 +99,12 @@ public class Camera2EncoderProfilesProvider implements EncoderProfilesProvider {
                 return null;
             }
             if (DeviceQuirks.get(InvalidVideoProfilesQuirk.class) != null) {
-                Logger.m28d("Camera2EncoderProfilesProvider", "EncoderProfiles contains invalid video profiles, use CamcorderProfile to create EncoderProfilesProxy.");
+                Logger.d("Camera2EncoderProfilesProvider", "EncoderProfiles contains invalid video profiles, use CamcorderProfile to create EncoderProfilesProxy.");
             } else {
                 try {
                     return EncoderProfilesProxyCompat.from(all);
                 } catch (NullPointerException e) {
-                    Logger.m35w("Camera2EncoderProfilesProvider", "Failed to create EncoderProfilesProxy, EncoderProfiles might  contain invalid video profiles. Use CamcorderProfile instead.", e);
+                    Logger.w("Camera2EncoderProfilesProvider", "Failed to create EncoderProfilesProxy, EncoderProfiles might  contain invalid video profiles. Use CamcorderProfile instead.", e);
                 }
             }
         }
@@ -116,7 +116,7 @@ public class Camera2EncoderProfilesProvider implements EncoderProfilesProvider {
         try {
             camcorderProfile = CamcorderProfile.get(this.mIntCameraId, i);
         } catch (RuntimeException e) {
-            Logger.m35w("Camera2EncoderProfilesProvider", "Unable to get CamcorderProfile by quality: " + i, e);
+            Logger.w("Camera2EncoderProfilesProvider", "Unable to get CamcorderProfile by quality: " + i, e);
             camcorderProfile = null;
         }
         if (camcorderProfile != null) {

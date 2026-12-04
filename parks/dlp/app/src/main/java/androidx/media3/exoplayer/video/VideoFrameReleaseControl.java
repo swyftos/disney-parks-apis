@@ -3,7 +3,7 @@ package androidx.media3.exoplayer.video;
 import android.content.Context;
 import android.view.Surface;
 import androidx.annotation.Nullable;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.util.Clock;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
@@ -14,7 +14,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class VideoFrameReleaseControl {
     public static final int FRAME_RELEASE_DROP = 2;
@@ -30,9 +30,9 @@ public final class VideoFrameReleaseControl {
     private long lastReleaseRealtimeUs;
     private boolean started;
     private int firstFrameState = 0;
-    private long initialPositionUs = C0740C.TIME_UNSET;
-    private long lastPresentationTimeUs = C0740C.TIME_UNSET;
-    private long joiningDeadlineMs = C0740C.TIME_UNSET;
+    private long initialPositionUs = C.TIME_UNSET;
+    private long lastPresentationTimeUs = C.TIME_UNSET;
+    private long joiningDeadlineMs = C.TIME_UNSET;
     private float playbackSpeed = 1.0f;
     private Clock clock = Clock.DEFAULT;
 
@@ -52,8 +52,8 @@ public final class VideoFrameReleaseControl {
     }
 
     public static class FrameReleaseInfo {
-        private long earlyUs = C0740C.TIME_UNSET;
-        private long releaseTimeNs = C0740C.TIME_UNSET;
+        private long earlyUs = C.TIME_UNSET;
+        private long releaseTimeNs = C.TIME_UNSET;
 
         public long getEarlyUs() {
             return this.earlyUs;
@@ -65,8 +65,8 @@ public final class VideoFrameReleaseControl {
 
         /* JADX INFO: Access modifiers changed from: private */
         public void reset() {
-            this.earlyUs = C0740C.TIME_UNSET;
-            this.releaseTimeNs = C0740C.TIME_UNSET;
+            this.earlyUs = C.TIME_UNSET;
+            this.releaseTimeNs = C.TIME_UNSET;
         }
     }
 
@@ -92,7 +92,7 @@ public final class VideoFrameReleaseControl {
 
     public void onStopped() {
         this.started = false;
-        this.joiningDeadlineMs = C0740C.TIME_UNSET;
+        this.joiningDeadlineMs = C.TIME_UNSET;
         this.frameReleaseHelper.onStopped();
     }
 
@@ -128,27 +128,27 @@ public final class VideoFrameReleaseControl {
 
     public boolean isReady(boolean z) {
         if (z && this.firstFrameState == 3) {
-            this.joiningDeadlineMs = C0740C.TIME_UNSET;
+            this.joiningDeadlineMs = C.TIME_UNSET;
             return true;
         }
-        if (this.joiningDeadlineMs == C0740C.TIME_UNSET) {
+        if (this.joiningDeadlineMs == C.TIME_UNSET) {
             return false;
         }
         if (this.clock.elapsedRealtime() < this.joiningDeadlineMs) {
             return true;
         }
-        this.joiningDeadlineMs = C0740C.TIME_UNSET;
+        this.joiningDeadlineMs = C.TIME_UNSET;
         return false;
     }
 
     public void join(boolean z) {
         this.joiningRenderNextFrameImmediately = z;
-        this.joiningDeadlineMs = this.allowedJoiningTimeMs > 0 ? this.clock.elapsedRealtime() + this.allowedJoiningTimeMs : C0740C.TIME_UNSET;
+        this.joiningDeadlineMs = this.allowedJoiningTimeMs > 0 ? this.clock.elapsedRealtime() + this.allowedJoiningTimeMs : C.TIME_UNSET;
     }
 
     public int getFrameReleaseAction(long j, long j2, long j3, long j4, boolean z, FrameReleaseInfo frameReleaseInfo) throws ExoPlaybackException {
         frameReleaseInfo.reset();
-        if (this.initialPositionUs == C0740C.TIME_UNSET) {
+        if (this.initialPositionUs == C.TIME_UNSET) {
             this.initialPositionUs = j2;
         }
         if (this.lastPresentationTimeUs != j) {
@@ -166,7 +166,7 @@ public final class VideoFrameReleaseControl {
         long jNanoTime = this.clock.nanoTime();
         frameReleaseInfo.releaseTimeNs = this.frameReleaseHelper.adjustReleaseTime((frameReleaseInfo.earlyUs * 1000) + jNanoTime);
         frameReleaseInfo.earlyUs = (frameReleaseInfo.releaseTimeNs - jNanoTime) / 1000;
-        if (this.joiningDeadlineMs != C0740C.TIME_UNSET && !this.joiningRenderNextFrameImmediately) {
+        if (this.joiningDeadlineMs != C.TIME_UNSET && !this.joiningRenderNextFrameImmediately) {
             z2 = true;
         }
         if (this.frameTimingEvaluator.shouldIgnoreFrame(frameReleaseInfo.earlyUs, j2, j3, z, z2)) {
@@ -180,10 +180,10 @@ public final class VideoFrameReleaseControl {
 
     public void reset() {
         this.frameReleaseHelper.onPositionReset();
-        this.lastPresentationTimeUs = C0740C.TIME_UNSET;
-        this.initialPositionUs = C0740C.TIME_UNSET;
+        this.lastPresentationTimeUs = C.TIME_UNSET;
+        this.initialPositionUs = C.TIME_UNSET;
         lowerFirstFrameState(1);
-        this.joiningDeadlineMs = C0740C.TIME_UNSET;
+        this.joiningDeadlineMs = C.TIME_UNSET;
     }
 
     public void setChangeFrameRateStrategy(int i) {
@@ -208,7 +208,7 @@ public final class VideoFrameReleaseControl {
     }
 
     private boolean shouldForceRelease(long j, long j2, long j3) {
-        if (this.joiningDeadlineMs != C0740C.TIME_UNSET && !this.joiningRenderNextFrameImmediately) {
+        if (this.joiningDeadlineMs != C.TIME_UNSET && !this.joiningRenderNextFrameImmediately) {
             return false;
         }
         int i = this.firstFrameState;

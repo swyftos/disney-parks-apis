@@ -8,7 +8,7 @@ import androidx.camera.core.impl.utils.SessionProcessorUtil;
 import androidx.camera.core.impl.utils.futures.Futures;
 import com.google.common.util.concurrent.ListenableFuture;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class RestrictedCameraControl extends ForwardingCameraControl {
     private final CameraControlInternal mCameraControl;
     private final SessionProcessor mSessionProcessor;

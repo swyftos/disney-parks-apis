@@ -1,7 +1,7 @@
 package androidx.media3.exoplayer.source.chunk;
 
 import androidx.annotation.Nullable;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.Format;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
@@ -11,7 +11,7 @@ import androidx.media3.datasource.DataSpec;
 import java.io.IOException;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public abstract class DataChunk extends Chunk {
     private byte[] data;
@@ -20,7 +20,7 @@ public abstract class DataChunk extends Chunk {
     protected abstract void consume(byte[] bArr, int i) throws IOException;
 
     public DataChunk(DataSource dataSource, DataSpec dataSpec, int i, Format format, int i2, @Nullable Object obj, @Nullable byte[] bArr) {
-        super(dataSource, dataSpec, i, format, i2, obj, C0740C.TIME_UNSET, C0740C.TIME_UNSET);
+        super(dataSource, dataSpec, i, format, i2, obj, C.TIME_UNSET, C.TIME_UNSET);
         this.data = bArr == null ? Util.EMPTY_BYTE_ARRAY : bArr;
     }
 

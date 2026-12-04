@@ -6,13 +6,12 @@ import android.graphics.Path;
 import android.graphics.RectF;
 import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.shadow.ShadowRenderer;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ShapePath {
     protected static final float ANGLE_LEFT = 180.0f;
     private boolean containsIncompatibleShadowOp;
@@ -44,7 +43,7 @@ public class ShapePath {
     }
 
     public ShapePath() {
-        reset(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED);
+        reset(0.0f, 0.0f);
     }
 
     public ShapePath(float f, float f2) {
@@ -52,7 +51,7 @@ public class ShapePath {
     }
 
     public void reset(float f, float f2) {
-        reset(f, f2, 270.0f, BitmapDescriptorFactory.HUE_RED);
+        reset(f, f2, 270.0f, 0.0f);
     }
 
     public void reset(float f, float f2, float f3, float f4) {
@@ -69,8 +68,8 @@ public class ShapePath {
 
     public void lineTo(float f, float f2) {
         PathLineOperation pathLineOperation = new PathLineOperation();
-        pathLineOperation.f3509x = f;
-        pathLineOperation.f3510y = f2;
+        pathLineOperation.x = f;
+        pathLineOperation.y = f2;
         this.operations.add(pathLineOperation);
         LineShadowOperation lineShadowOperation = new LineShadowOperation(pathLineOperation, getEndX(), getEndY());
         addShadowCompatOperation(lineShadowOperation, lineShadowOperation.getAngle() + 270.0f, lineShadowOperation.getAngle() + 270.0f);
@@ -84,15 +83,15 @@ public class ShapePath {
             return;
         }
         PathLineOperation pathLineOperation = new PathLineOperation();
-        pathLineOperation.f3509x = f;
-        pathLineOperation.f3510y = f2;
+        pathLineOperation.x = f;
+        pathLineOperation.y = f2;
         this.operations.add(pathLineOperation);
         PathLineOperation pathLineOperation2 = new PathLineOperation();
-        pathLineOperation2.f3509x = f3;
-        pathLineOperation2.f3510y = f4;
+        pathLineOperation2.x = f3;
+        pathLineOperation2.y = f4;
         this.operations.add(pathLineOperation2);
         InnerCornerShadowOperation innerCornerShadowOperation = new InnerCornerShadowOperation(pathLineOperation, pathLineOperation2, getEndX(), getEndY());
-        if (innerCornerShadowOperation.getSweepAngle() > BitmapDescriptorFactory.HUE_RED) {
+        if (innerCornerShadowOperation.getSweepAngle() > 0.0f) {
             lineTo(f, f2);
             lineTo(f3, f4);
         } else {
@@ -130,11 +129,11 @@ public class ShapePath {
         this.operations.add(pathArcOperation);
         ArcShadowOperation arcShadowOperation = new ArcShadowOperation(pathArcOperation);
         float f7 = f5 + f6;
-        boolean z = f6 < BitmapDescriptorFactory.HUE_RED;
+        boolean z = f6 < 0.0f;
         if (z) {
-            f5 = (f5 + 180.0f) % 360.0f;
+            f5 = (f5 + ANGLE_LEFT) % 360.0f;
         }
-        addShadowCompatOperation(arcShadowOperation, f5, z ? (180.0f + f7) % 360.0f : f7);
+        addShadowCompatOperation(arcShadowOperation, f5, z ? (ANGLE_LEFT + f7) % 360.0f : f7);
         double d = f7;
         setEndX(((f + f3) * 0.5f) + (((f3 - f) / 2.0f) * ((float) Math.cos(Math.toRadians(d)))));
         setEndY(((f2 + f4) * 0.5f) + (((f4 - f2) / 2.0f) * ((float) Math.sin(Math.toRadians(d)))));
@@ -177,7 +176,7 @@ public class ShapePath {
             return;
         }
         float currentShadowAngle = ((f - getCurrentShadowAngle()) + 360.0f) % 360.0f;
-        if (currentShadowAngle > 180.0f) {
+        if (currentShadowAngle > ANGLE_LEFT) {
             return;
         }
         PathArcOperation pathArcOperation = new PathArcOperation(getEndX(), getEndY(), getEndX(), getEndY());
@@ -262,7 +261,7 @@ public class ShapePath {
 
         @Override // com.google.android.material.shape.ShapePath.ShadowCompatOperation
         public void draw(Matrix matrix, ShadowRenderer shadowRenderer, int i, Canvas canvas) {
-            RectF rectF = new RectF(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, (float) Math.hypot(this.operation.f3510y - this.startY, this.operation.f3509x - this.startX), BitmapDescriptorFactory.HUE_RED);
+            RectF rectF = new RectF(0.0f, 0.0f, (float) Math.hypot(this.operation.y - this.startY, this.operation.x - this.startX), 0.0f);
             this.renderMatrix.set(matrix);
             this.renderMatrix.preTranslate(this.startX, this.startY);
             this.renderMatrix.preRotate(getAngle());
@@ -270,7 +269,7 @@ public class ShapePath {
         }
 
         float getAngle() {
-            return (float) Math.toDegrees(Math.atan((this.operation.f3510y - this.startY) / (this.operation.f3509x - this.startX)));
+            return (float) Math.toDegrees(Math.atan((this.operation.y - this.startY) / (this.operation.x - this.startX)));
         }
     }
 
@@ -290,49 +289,49 @@ public class ShapePath {
         @Override // com.google.android.material.shape.ShapePath.ShadowCompatOperation
         public void draw(Matrix matrix, ShadowRenderer shadowRenderer, int i, Canvas canvas) {
             float sweepAngle = getSweepAngle();
-            if (sweepAngle > BitmapDescriptorFactory.HUE_RED) {
+            if (sweepAngle > 0.0f) {
                 return;
             }
-            double dHypot = Math.hypot(this.operation1.f3509x - this.startX, this.operation1.f3510y - this.startY);
-            double dHypot2 = Math.hypot(this.operation2.f3509x - this.operation1.f3509x, this.operation2.f3510y - this.operation1.f3510y);
+            double dHypot = Math.hypot(this.operation1.x - this.startX, this.operation1.y - this.startY);
+            double dHypot2 = Math.hypot(this.operation2.x - this.operation1.x, this.operation2.y - this.operation1.y);
             float fMin = (float) Math.min(i, Math.min(dHypot, dHypot2));
             double d = fMin;
             double dTan = Math.tan(Math.toRadians((-sweepAngle) / 2.0f)) * d;
             if (dHypot > dTan) {
-                RectF rectF = new RectF(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, (float) (dHypot - dTan), BitmapDescriptorFactory.HUE_RED);
+                RectF rectF = new RectF(0.0f, 0.0f, (float) (dHypot - dTan), 0.0f);
                 this.renderMatrix.set(matrix);
                 this.renderMatrix.preTranslate(this.startX, this.startY);
                 this.renderMatrix.preRotate(getStartAngle());
                 shadowRenderer.drawEdgeShadow(canvas, this.renderMatrix, rectF, i);
             }
             float f = 2.0f * fMin;
-            RectF rectF2 = new RectF(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, f, f);
+            RectF rectF2 = new RectF(0.0f, 0.0f, f, f);
             this.renderMatrix.set(matrix);
-            this.renderMatrix.preTranslate(this.operation1.f3509x, this.operation1.f3510y);
+            this.renderMatrix.preTranslate(this.operation1.x, this.operation1.y);
             this.renderMatrix.preRotate(getStartAngle());
             this.renderMatrix.preTranslate((float) ((-dTan) - d), (-2.0f) * fMin);
             shadowRenderer.drawInnerCornerShadow(canvas, this.renderMatrix, rectF2, (int) fMin, 450.0f, sweepAngle, new float[]{(float) (d + dTan), f});
             if (dHypot2 > dTan) {
-                RectF rectF3 = new RectF(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, (float) (dHypot2 - dTan), BitmapDescriptorFactory.HUE_RED);
+                RectF rectF3 = new RectF(0.0f, 0.0f, (float) (dHypot2 - dTan), 0.0f);
                 this.renderMatrix.set(matrix);
-                this.renderMatrix.preTranslate(this.operation1.f3509x, this.operation1.f3510y);
+                this.renderMatrix.preTranslate(this.operation1.x, this.operation1.y);
                 this.renderMatrix.preRotate(getEndAngle());
-                this.renderMatrix.preTranslate((float) dTan, BitmapDescriptorFactory.HUE_RED);
+                this.renderMatrix.preTranslate((float) dTan, 0.0f);
                 shadowRenderer.drawEdgeShadow(canvas, this.renderMatrix, rectF3, i);
             }
         }
 
         float getStartAngle() {
-            return (float) Math.toDegrees(Math.atan((this.operation1.f3510y - this.startY) / (this.operation1.f3509x - this.startX)));
+            return (float) Math.toDegrees(Math.atan((this.operation1.y - this.startY) / (this.operation1.x - this.startX)));
         }
 
         float getEndAngle() {
-            return (float) Math.toDegrees(Math.atan((this.operation2.f3510y - this.operation1.f3510y) / (this.operation2.f3509x - this.operation1.f3509x)));
+            return (float) Math.toDegrees(Math.atan((this.operation2.y - this.operation1.y) / (this.operation2.x - this.operation1.x)));
         }
 
         float getSweepAngle() {
             float endAngle = ((getEndAngle() - getStartAngle()) + 360.0f) % 360.0f;
-            return endAngle <= 180.0f ? endAngle : endAngle - 360.0f;
+            return endAngle <= ShapePath.ANGLE_LEFT ? endAngle : endAngle - 360.0f;
         }
     }
 
@@ -350,19 +349,15 @@ public class ShapePath {
     }
 
     public static class PathLineOperation extends PathOperation {
-
-        /* JADX INFO: renamed from: x */
-        private float f3509x;
-
-        /* JADX INFO: renamed from: y */
-        private float f3510y;
+        private float x;
+        private float y;
 
         @Override // com.google.android.material.shape.ShapePath.PathOperation
         public void applyToPath(@NonNull Matrix matrix, @NonNull Path path) {
             Matrix matrix2 = this.matrix;
             matrix.invert(matrix2);
             path.transform(matrix2);
-            path.lineTo(this.f3509x, this.f3510y);
+            path.lineTo(this.x, this.y);
             path.transform(matrix);
         }
     }

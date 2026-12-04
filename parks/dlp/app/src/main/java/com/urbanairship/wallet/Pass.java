@@ -9,9 +9,10 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import com.urbanairship.UALog;
 import com.urbanairship.json.JsonValue;
+import com.urbanairship.preferencecenter.data.PreferenceCenterConfig;
 import com.urbanairship.util.UAStringUtil;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class Pass implements Parcelable {
 
     @NonNull
@@ -26,9 +27,7 @@ public class Pass implements Parcelable {
             return new Pass[i];
         }
     };
-
-    /* JADX INFO: renamed from: id */
-    private final String f3788id;
+    private final String id;
     private final Uri publicUri;
 
     @Override // android.os.Parcelable
@@ -38,18 +37,18 @@ public class Pass implements Parcelable {
 
     Pass(Uri uri, String str) {
         this.publicUri = uri;
-        this.f3788id = str;
+        this.id = str;
     }
 
     protected Pass(@NonNull Parcel parcel) {
         this.publicUri = (Uri) parcel.readParcelable(Uri.class.getClassLoader());
-        this.f3788id = parcel.readString();
+        this.id = parcel.readString();
     }
 
     @Override // android.os.Parcelable
     public void writeToParcel(@NonNull Parcel parcel, int i) {
         parcel.writeParcelable(this.publicUri, i);
-        parcel.writeString(this.f3788id);
+        parcel.writeString(this.id);
     }
 
     public void requestToSavePass(@NonNull Context context) {
@@ -63,16 +62,16 @@ public class Pass implements Parcelable {
 
     @Nullable
     public String getId() {
-        return this.f3788id;
+        return this.id;
     }
 
     static Pass parsePass(JsonValue jsonValue) {
-        String string = jsonValue.optMap().opt("id").getString();
+        String string = jsonValue.optMap().opt(PreferenceCenterConfig.KEY_ID).getString();
         String string2 = jsonValue.optMap().opt("publicUrl").optMap().opt("path").getString();
         if (!UAStringUtil.isEmpty(string2)) {
             return new Pass(Uri.parse(string2), string);
         }
-        UALog.m1744e("Pass - unable to parse URI from %s", jsonValue);
+        UALog.e("Pass - unable to parse URI from %s", new Object[]{jsonValue});
         return null;
     }
 }

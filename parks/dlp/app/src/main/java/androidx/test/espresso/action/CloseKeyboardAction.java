@@ -20,12 +20,13 @@ import androidx.test.espresso.util.HumanReadables;
 import androidx.test.runner.lifecycle.ActivityLifecycleMonitor;
 import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry;
 import androidx.test.runner.lifecycle.Stage;
+import com.contentsquare.android.error.analysis.apierror.ApiErrorConstants;
 import java.util.Collection;
 import java.util.concurrent.TimeoutException;
 import org.hamcrest.Matcher;
 import org.hamcrest.Matchers;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class CloseKeyboardAction implements ViewAction {
     private static final String TAG = "CloseKeyboardAction";
 
@@ -134,7 +135,7 @@ public final class CloseKeyboardAction implements ViewAction {
                 IdlingRegistry.getInstance().unregister(closeKeyboardIdlingResult);
                 return;
             }
-            closeKeyboardIdlingResult.scheduleTimeout(2000L);
+            closeKeyboardIdlingResult.scheduleTimeout(ApiErrorConstants.QUERY_PARAMS_MAX_SIZE);
             uiController.loopMainThreadUntilIdle();
             if (closeKeyboardIdlingResult.timedOut) {
                 throw new TimeoutException("Wait on operation result timed out.");

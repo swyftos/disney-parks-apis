@@ -9,15 +9,14 @@ import android.view.animation.DecelerateInterpolator;
 import android.view.animation.Interpolator;
 import android.view.animation.LinearInterpolator;
 import androidx.annotation.Nullable;
-import androidx.constraintlayout.core.motion.utils.TypedValues;
 import com.facebook.react.bridge.ReadableMap;
 import com.facebook.react.common.MapBuilder;
 import com.facebook.react.uimanager.IllegalViewOperationException;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 abstract class AbstractLayoutAnimation {
-    private static final Map<InterpolatorType, BaseInterpolator> INTERPOLATOR = MapBuilder.m1376of(InterpolatorType.LINEAR, new LinearInterpolator(), InterpolatorType.EASE_IN, new AccelerateInterpolator(), InterpolatorType.EASE_OUT, new DecelerateInterpolator(), InterpolatorType.EASE_IN_EASE_OUT, new AccelerateDecelerateInterpolator());
+    private static final Map<InterpolatorType, BaseInterpolator> INTERPOLATOR = MapBuilder.of(InterpolatorType.LINEAR, new LinearInterpolator(), InterpolatorType.EASE_IN, new AccelerateInterpolator(), InterpolatorType.EASE_OUT, new DecelerateInterpolator(), InterpolatorType.EASE_IN_EASE_OUT, new AccelerateDecelerateInterpolator());
     private static final boolean SLOWDOWN_ANIMATION_MODE = false;
 
     @Nullable
@@ -45,8 +44,8 @@ abstract class AbstractLayoutAnimation {
 
     public void initializeFromConfig(ReadableMap readableMap, int i) {
         this.mAnimatedProperty = readableMap.hasKey("property") ? AnimatedPropertyType.fromString(readableMap.getString("property")) : null;
-        if (readableMap.hasKey(TypedValues.TransitionType.S_DURATION)) {
-            i = readableMap.getInt(TypedValues.TransitionType.S_DURATION);
+        if (readableMap.hasKey("duration")) {
+            i = readableMap.getInt("duration");
         }
         this.mDurationMs = i;
         this.mDelayMs = readableMap.hasKey("delay") ? readableMap.getInt("delay") : 0;

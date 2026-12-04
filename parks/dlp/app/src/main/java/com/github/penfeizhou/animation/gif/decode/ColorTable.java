@@ -1,9 +1,10 @@
 package com.github.penfeizhou.animation.gif.decode;
 
-import com.github.penfeizhou.animation.gif.p031io.GifReader;
+import com.fasterxml.jackson.dataformat.cbor.CBORConstants;
+import com.github.penfeizhou.animation.gif.io.GifReader;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class ColorTable implements Block {
     private int[] colorTable;
 
@@ -16,9 +17,8 @@ public class ColorTable implements Block {
         for (int i = 0; i < this.colorTable.length; i++) {
             byte bPeek = gifReader.peek();
             byte bPeek2 = gifReader.peek();
-            int i2 = (bPeek2 & 255) << 8;
-            int i3 = bPeek & 255;
-            this.colorTable[i] = i3 | i2 | ((gifReader.peek() & 255) << 16) | (-16777216);
+            byte bPeek3 = gifReader.peek();
+            this.colorTable[i] = (bPeek & CBORConstants.BYTE_BREAK) | ((bPeek2 & CBORConstants.BYTE_BREAK) << 8) | ((bPeek3 & CBORConstants.BYTE_BREAK) << 16) | (-16777216);
         }
     }
 

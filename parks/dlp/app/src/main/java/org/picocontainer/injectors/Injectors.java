@@ -3,7 +3,7 @@ package org.picocontainer.injectors;
 import java.lang.annotation.Annotation;
 import org.picocontainer.InjectionFactory;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class Injectors {
     public static InjectionFactory adaptiveDI() {
         return new AdaptingInjection();

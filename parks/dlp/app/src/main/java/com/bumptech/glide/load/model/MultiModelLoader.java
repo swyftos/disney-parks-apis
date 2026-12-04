@@ -1,6 +1,7 @@
 package com.bumptech.glide.load.model;
 
 import androidx.core.util.Pools;
+import ch.qos.logback.core.CoreConstants;
 import com.bumptech.glide.Priority;
 import com.bumptech.glide.load.DataSource;
 import com.bumptech.glide.load.Key;
@@ -13,7 +14,7 @@ import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class MultiModelLoader implements ModelLoader {
     private final Pools.Pool exceptionListPool;
     private final List modelLoaders;
@@ -54,7 +55,7 @@ class MultiModelLoader implements ModelLoader {
     }
 
     public String toString() {
-        return "MultiModelLoader{modelLoaders=" + Arrays.toString(this.modelLoaders.toArray()) + '}';
+        return "MultiModelLoader{modelLoaders=" + Arrays.toString(this.modelLoaders.toArray()) + CoreConstants.CURLY_RIGHT;
     }
 
     static class MultiFetcher implements DataFetcher, DataFetcher.DataCallback {

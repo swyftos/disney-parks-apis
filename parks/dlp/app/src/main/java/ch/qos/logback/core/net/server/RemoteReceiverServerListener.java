@@ -3,7 +3,7 @@ package ch.qos.logback.core.net.server;
 import java.net.ServerSocket;
 import java.net.Socket;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class RemoteReceiverServerListener extends ServerSocketListener {
     public RemoteReceiverServerListener(ServerSocket serverSocket) {
         super(serverSocket);

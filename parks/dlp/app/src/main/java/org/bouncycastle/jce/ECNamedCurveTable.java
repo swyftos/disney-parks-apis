@@ -2,19 +2,19 @@ package org.bouncycastle.jce;
 
 import java.util.Enumeration;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
-import org.bouncycastle.asn1.p172x9.X9ECParameters;
-import org.bouncycastle.crypto.p176ec.CustomNamedCurves;
+import org.bouncycastle.asn1.x9.X9ECParameters;
+import org.bouncycastle.crypto.ec.CustomNamedCurves;
 import org.bouncycastle.jce.spec.ECNamedCurveParameterSpec;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ECNamedCurveTable {
     public static Enumeration getNames() {
-        return org.bouncycastle.asn1.p172x9.ECNamedCurveTable.getNames();
+        return org.bouncycastle.asn1.x9.ECNamedCurveTable.getNames();
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:6:0x0011, code lost:
     
-        r0 = org.bouncycastle.asn1.p172x9.ECNamedCurveTable.getByName(r8);
+        r0 = org.bouncycastle.asn1.x9.ECNamedCurveTable.getByName(r8);
      */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
@@ -28,7 +28,7 @@ public class ECNamedCurveTable {
             }
             if (byName == null && byName == null) {
                 try {
-                    byName = org.bouncycastle.asn1.p172x9.ECNamedCurveTable.getByOID(new ASN1ObjectIdentifier(str));
+                    byName = org.bouncycastle.asn1.x9.ECNamedCurveTable.getByOID(new ASN1ObjectIdentifier(str));
                 } catch (IllegalArgumentException unused2) {
                 }
             }

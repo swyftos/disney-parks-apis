@@ -38,9 +38,8 @@ import androidx.camera.extensions.internal.RequestOptionConfig;
 import androidx.camera.extensions.internal.VendorExtender;
 import androidx.camera.extensions.internal.Version;
 import androidx.core.util.Preconditions;
-import androidx.lifecycle.LiveData;
-import androidx.lifecycle.MutableLiveData;
-import com.disney.p026id.android.lightbox.WebToNativeBridgeBase;
+import androidx.savedstate.LiveData;
+import androidx.savedstate.MutableLiveData;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -50,7 +49,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class AdvancedSessionProcessor extends SessionProcessorBase {
     private final Context mContext;
     private final MutableLiveData mCurrentExtensionTypeLiveData;
@@ -166,7 +165,7 @@ public class AdvancedSessionProcessor extends SessionProcessorBase {
     }
 
     @Override // androidx.camera.extensions.CameraExtensionsControl
-    public void setExtensionStrength(@IntRange(from = 0, m4to = WebToNativeBridgeBase.CLOSE_WAIT_DURATION_MILLISECONDS) int i) {
+    public void setExtensionStrength(@IntRange(from = 0, to = 100) int i) {
         SessionProcessorImplCaptureCallbackAdapter sessionProcessorImplCaptureCallbackAdapter;
         HashMap map;
         if (!isExtensionStrengthAvailable() || Build.VERSION.SDK_INT < 34) {
@@ -229,7 +228,7 @@ public class AdvancedSessionProcessor extends SessionProcessorBase {
 
     @Override // androidx.camera.core.impl.SessionProcessor
     public int startCapture(boolean z, @NonNull TagBundle tagBundle, @NonNull SessionProcessor.CaptureCallback captureCallback) {
-        Logger.m28d("AdvancedSessionProcessor", "startCapture postviewEnabled = " + z + " mWillReceiveOnCaptureCompleted = " + this.mWillReceiveOnCaptureCompleted);
+        Logger.d("AdvancedSessionProcessor", "startCapture postviewEnabled = " + z + " mWillReceiveOnCaptureCompleted = " + this.mWillReceiveOnCaptureCompleted);
         SessionProcessorImplCaptureCallbackAdapter sessionProcessorImplCaptureCallbackAdapter = new SessionProcessorImplCaptureCallbackAdapter(captureCallback, tagBundle, this.mWillReceiveOnCaptureCompleted);
         Version version = Version.VERSION_1_4;
         if (ClientVersion.isMinimumCompatibleVersion(version) && ExtensionVersion.isMinimumCompatibleVersion(version) && this.mIsPostviewConfigured && z && this.mVendorExtender.isPostviewAvailable()) {

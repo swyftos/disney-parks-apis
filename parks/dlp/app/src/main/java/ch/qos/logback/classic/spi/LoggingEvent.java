@@ -6,13 +6,12 @@ import ch.qos.logback.classic.LoggerContext;
 import ch.qos.logback.classic.util.LogbackMDCAdapter;
 import java.util.Collections;
 import java.util.Map;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 import org.slf4j.MDC;
 import org.slf4j.Marker;
 import org.slf4j.helpers.MessageFormatter;
 import org.slf4j.spi.MDCAdapter;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class LoggingEvent implements ILoggingEvent {
     private transient Object[] argumentArray;
     private StackTraceElement[] callerDataArray;
@@ -225,6 +224,6 @@ public class LoggingEvent implements ILoggingEvent {
     }
 
     public String toString() {
-        return AbstractJsonLexerKt.BEGIN_LIST + this.level + "] " + getFormattedMessage();
+        return '[' + this.level + "] " + getFormattedMessage();
     }
 }

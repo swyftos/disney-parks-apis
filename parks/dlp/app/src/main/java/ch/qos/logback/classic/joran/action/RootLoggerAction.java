@@ -8,7 +8,7 @@ import ch.qos.logback.core.joran.spi.InterpretationContext;
 import ch.qos.logback.core.util.OptionHelper;
 import org.xml.sax.Attributes;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class RootLoggerAction extends Action {
     boolean inError = false;
     Logger root;
@@ -16,7 +16,7 @@ public class RootLoggerAction extends Action {
     @Override // ch.qos.logback.core.joran.action.Action
     public void begin(InterpretationContext interpretationContext, String str, Attributes attributes) {
         this.inError = false;
-        this.root = ((LoggerContext) this.context).getLogger(org.slf4j.Logger.ROOT_LOGGER_NAME);
+        this.root = ((LoggerContext) this.context).m96getLogger("ROOT");
         String strSubst = interpretationContext.subst(attributes.getValue("level"));
         if (!OptionHelper.isEmpty(strSubst)) {
             Level level = Level.toLevel(strSubst);

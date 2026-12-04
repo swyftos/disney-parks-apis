@@ -7,12 +7,13 @@ import android.util.Log;
 import androidx.annotation.VisibleForTesting;
 import com.facebook.common.internal.Preconditions;
 import com.facebook.infer.annotation.Nullsafe;
+import com.fasterxml.jackson.dataformat.cbor.CBORConstants;
 import java.io.Closeable;
 import java.nio.ByteBuffer;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
-@TargetApi(27)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
+@TargetApi(CBORConstants.SUFFIX_UINT64_ELEMENTS)
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class AshmemMemoryChunk implements MemoryChunk, Closeable {
     private ByteBuffer mByteBuffer;

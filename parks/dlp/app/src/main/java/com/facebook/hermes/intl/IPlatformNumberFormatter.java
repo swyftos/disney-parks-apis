@@ -2,11 +2,11 @@ package com.facebook.hermes.intl;
 
 import android.icu.text.MeasureFormat;
 import androidx.annotation.RequiresApi;
-import com.microsoft.appcenter.ingestion.models.properties.LongTypedProperty;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
+import com.facebook.react.devsupport.StackTraceHelper;
+import com.facebook.react.views.scroll.ReactScrollViewHelper;
 import java.text.AttributedCharacterIterator;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public interface IPlatformNumberFormatter {
 
     public enum RoundingType {
@@ -49,7 +49,7 @@ public interface IPlatformNumberFormatter {
 
         @Override // java.lang.Enum
         public String toString() {
-            int i = C30631.f3375x5b95aa76[ordinal()];
+            int i = AnonymousClass1.$SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$Style[ordinal()];
             if (i == 1) {
                 return "decimal";
             }
@@ -57,7 +57,7 @@ public interface IPlatformNumberFormatter {
                 return "percent";
             }
             if (i == 3) {
-                return TCEventPropertiesNames.TCE_CURRENCY;
+                return "currency";
             }
             if (i == 4) {
                 return "unit";
@@ -66,7 +66,7 @@ public interface IPlatformNumberFormatter {
         }
 
         public int getInitialNumberFormatStyle(Notation notation, CurrencySign currencySign) throws JSRangeErrorException {
-            int i = C30631.f3375x5b95aa76[ordinal()];
+            int i = AnonymousClass1.$SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$Style[ordinal()];
             if (i == 2) {
                 return 2;
             }
@@ -91,7 +91,7 @@ public interface IPlatformNumberFormatter {
 
         @Override // java.lang.Enum
         public String toString() {
-            int i = C30631.f3373xb4c7dd1d[ordinal()];
+            int i = AnonymousClass1.$SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$Notation[ordinal()];
             if (i == 1) {
                 return Constants.COLLATION_STANDARD;
             }
@@ -114,12 +114,12 @@ public interface IPlatformNumberFormatter {
 
         @Override // java.lang.Enum
         public String toString() {
-            int i = C30631.f3370xca0e38fa[ordinal()];
+            int i = AnonymousClass1.$SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$CompactDisplay[ordinal()];
             if (i == 1) {
                 return "short";
             }
             if (i == 2) {
-                return LongTypedProperty.TYPE;
+                return "long";
             }
             throw new IllegalArgumentException();
         }
@@ -133,15 +133,15 @@ public interface IPlatformNumberFormatter {
 
         @Override // java.lang.Enum
         public String toString() {
-            int i = C30631.f3374xa920794a[ordinal()];
+            int i = AnonymousClass1.$SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$SignDisplay[ordinal()];
             if (i == 1) {
                 return "auto";
             }
             if (i == 2) {
-                return "always";
+                return ReactScrollViewHelper.OVER_SCROLL_ALWAYS;
             }
             if (i == 3) {
-                return "never";
+                return ReactScrollViewHelper.OVER_SCROLL_NEVER;
             }
             if (i == 4) {
                 return "exceptZero";
@@ -157,7 +157,7 @@ public interface IPlatformNumberFormatter {
 
         @Override // java.lang.Enum
         public String toString() {
-            int i = C30631.f3376x3028ffa3[ordinal()];
+            int i = AnonymousClass1.$SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$UnitDisplay[ordinal()];
             if (i == 1) {
                 return "short";
             }
@@ -165,14 +165,14 @@ public interface IPlatformNumberFormatter {
                 return "narrow";
             }
             if (i == 3) {
-                return LongTypedProperty.TYPE;
+                return "long";
             }
             throw new IllegalArgumentException();
         }
 
         @RequiresApi(api = 24)
         public MeasureFormat.FormatWidth getFormatWidth() {
-            int i = C30631.f3376x3028ffa3[ordinal()];
+            int i = AnonymousClass1.$SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$UnitDisplay[ordinal()];
             if (i == 2) {
                 return MeasureFormat.FormatWidth.NARROW;
             }
@@ -191,7 +191,7 @@ public interface IPlatformNumberFormatter {
 
         @Override // java.lang.Enum
         public String toString() {
-            int i = C30631.f3371x4080d5f6[ordinal()];
+            int i = AnonymousClass1.$SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$CurrencyDisplay[ordinal()];
             if (i == 1) {
                 return "symbol";
             }
@@ -202,145 +202,131 @@ public interface IPlatformNumberFormatter {
                 return "code";
             }
             if (i == 4) {
-                return "name";
+                return StackTraceHelper.NAME_KEY;
             }
             throw new IllegalArgumentException();
         }
 
         public int getNameStyle() {
-            return C30631.f3371x4080d5f6[ordinal()] != 4 ? 0 : 1;
+            return AnonymousClass1.$SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$CurrencyDisplay[ordinal()] != 4 ? 0 : 1;
         }
     }
 
-    /* JADX INFO: renamed from: com.facebook.hermes.intl.IPlatformNumberFormatter$1 */
-    static /* synthetic */ class C30631 {
-
-        /* JADX INFO: renamed from: $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$CompactDisplay */
-        static final /* synthetic */ int[] f3370xca0e38fa;
-
-        /* JADX INFO: renamed from: $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$CurrencyDisplay */
-        static final /* synthetic */ int[] f3371x4080d5f6;
-
-        /* JADX INFO: renamed from: $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$CurrencySign */
-        static final /* synthetic */ int[] f3372x1c724d09;
-
-        /* JADX INFO: renamed from: $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$Notation */
-        static final /* synthetic */ int[] f3373xb4c7dd1d;
-
-        /* JADX INFO: renamed from: $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$SignDisplay */
-        static final /* synthetic */ int[] f3374xa920794a;
-
-        /* JADX INFO: renamed from: $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$Style */
-        static final /* synthetic */ int[] f3375x5b95aa76;
-
-        /* JADX INFO: renamed from: $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$UnitDisplay */
-        static final /* synthetic */ int[] f3376x3028ffa3;
+    /* JADX INFO: renamed from: com.facebook.hermes.intl.IPlatformNumberFormatter$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
+        static final /* synthetic */ int[] $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$CompactDisplay;
+        static final /* synthetic */ int[] $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$CurrencyDisplay;
+        static final /* synthetic */ int[] $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$CurrencySign;
+        static final /* synthetic */ int[] $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$Notation;
+        static final /* synthetic */ int[] $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$SignDisplay;
+        static final /* synthetic */ int[] $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$Style;
+        static final /* synthetic */ int[] $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$UnitDisplay;
 
         static {
             int[] iArr = new int[CurrencySign.values().length];
-            f3372x1c724d09 = iArr;
+            $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$CurrencySign = iArr;
             try {
                 iArr[CurrencySign.ACCOUNTING.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f3372x1c724d09[CurrencySign.STANDARD.ordinal()] = 2;
+                $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$CurrencySign[CurrencySign.STANDARD.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             int[] iArr2 = new int[CurrencyDisplay.values().length];
-            f3371x4080d5f6 = iArr2;
+            $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$CurrencyDisplay = iArr2;
             try {
                 iArr2[CurrencyDisplay.SYMBOL.ordinal()] = 1;
             } catch (NoSuchFieldError unused3) {
             }
             try {
-                f3371x4080d5f6[CurrencyDisplay.NARROWSYMBOL.ordinal()] = 2;
+                $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$CurrencyDisplay[CurrencyDisplay.NARROWSYMBOL.ordinal()] = 2;
             } catch (NoSuchFieldError unused4) {
             }
             try {
-                f3371x4080d5f6[CurrencyDisplay.CODE.ordinal()] = 3;
+                $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$CurrencyDisplay[CurrencyDisplay.CODE.ordinal()] = 3;
             } catch (NoSuchFieldError unused5) {
             }
             try {
-                f3371x4080d5f6[CurrencyDisplay.NAME.ordinal()] = 4;
+                $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$CurrencyDisplay[CurrencyDisplay.NAME.ordinal()] = 4;
             } catch (NoSuchFieldError unused6) {
             }
             int[] iArr3 = new int[UnitDisplay.values().length];
-            f3376x3028ffa3 = iArr3;
+            $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$UnitDisplay = iArr3;
             try {
                 iArr3[UnitDisplay.SHORT.ordinal()] = 1;
             } catch (NoSuchFieldError unused7) {
             }
             try {
-                f3376x3028ffa3[UnitDisplay.NARROW.ordinal()] = 2;
+                $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$UnitDisplay[UnitDisplay.NARROW.ordinal()] = 2;
             } catch (NoSuchFieldError unused8) {
             }
             try {
-                f3376x3028ffa3[UnitDisplay.LONG.ordinal()] = 3;
+                $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$UnitDisplay[UnitDisplay.LONG.ordinal()] = 3;
             } catch (NoSuchFieldError unused9) {
             }
             int[] iArr4 = new int[SignDisplay.values().length];
-            f3374xa920794a = iArr4;
+            $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$SignDisplay = iArr4;
             try {
                 iArr4[SignDisplay.AUTO.ordinal()] = 1;
             } catch (NoSuchFieldError unused10) {
             }
             try {
-                f3374xa920794a[SignDisplay.ALWAYS.ordinal()] = 2;
+                $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$SignDisplay[SignDisplay.ALWAYS.ordinal()] = 2;
             } catch (NoSuchFieldError unused11) {
             }
             try {
-                f3374xa920794a[SignDisplay.NEVER.ordinal()] = 3;
+                $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$SignDisplay[SignDisplay.NEVER.ordinal()] = 3;
             } catch (NoSuchFieldError unused12) {
             }
             try {
-                f3374xa920794a[SignDisplay.EXCEPTZERO.ordinal()] = 4;
+                $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$SignDisplay[SignDisplay.EXCEPTZERO.ordinal()] = 4;
             } catch (NoSuchFieldError unused13) {
             }
             int[] iArr5 = new int[CompactDisplay.values().length];
-            f3370xca0e38fa = iArr5;
+            $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$CompactDisplay = iArr5;
             try {
                 iArr5[CompactDisplay.SHORT.ordinal()] = 1;
             } catch (NoSuchFieldError unused14) {
             }
             try {
-                f3370xca0e38fa[CompactDisplay.LONG.ordinal()] = 2;
+                $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$CompactDisplay[CompactDisplay.LONG.ordinal()] = 2;
             } catch (NoSuchFieldError unused15) {
             }
             int[] iArr6 = new int[Notation.values().length];
-            f3373xb4c7dd1d = iArr6;
+            $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$Notation = iArr6;
             try {
                 iArr6[Notation.STANDARD.ordinal()] = 1;
             } catch (NoSuchFieldError unused16) {
             }
             try {
-                f3373xb4c7dd1d[Notation.SCIENTIFIC.ordinal()] = 2;
+                $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$Notation[Notation.SCIENTIFIC.ordinal()] = 2;
             } catch (NoSuchFieldError unused17) {
             }
             try {
-                f3373xb4c7dd1d[Notation.ENGINEERING.ordinal()] = 3;
+                $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$Notation[Notation.ENGINEERING.ordinal()] = 3;
             } catch (NoSuchFieldError unused18) {
             }
             try {
-                f3373xb4c7dd1d[Notation.COMPACT.ordinal()] = 4;
+                $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$Notation[Notation.COMPACT.ordinal()] = 4;
             } catch (NoSuchFieldError unused19) {
             }
             int[] iArr7 = new int[Style.values().length];
-            f3375x5b95aa76 = iArr7;
+            $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$Style = iArr7;
             try {
                 iArr7[Style.DECIMAL.ordinal()] = 1;
             } catch (NoSuchFieldError unused20) {
             }
             try {
-                f3375x5b95aa76[Style.PERCENT.ordinal()] = 2;
+                $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$Style[Style.PERCENT.ordinal()] = 2;
             } catch (NoSuchFieldError unused21) {
             }
             try {
-                f3375x5b95aa76[Style.CURRENCY.ordinal()] = 3;
+                $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$Style[Style.CURRENCY.ordinal()] = 3;
             } catch (NoSuchFieldError unused22) {
             }
             try {
-                f3375x5b95aa76[Style.UNIT.ordinal()] = 4;
+                $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$Style[Style.UNIT.ordinal()] = 4;
             } catch (NoSuchFieldError unused23) {
             }
         }
@@ -352,7 +338,7 @@ public interface IPlatformNumberFormatter {
 
         @Override // java.lang.Enum
         public String toString() {
-            int i = C30631.f3372x1c724d09[ordinal()];
+            int i = AnonymousClass1.$SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$CurrencySign[ordinal()];
             if (i == 1) {
                 return "accounting";
             }

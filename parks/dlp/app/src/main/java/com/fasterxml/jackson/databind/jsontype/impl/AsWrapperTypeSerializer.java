@@ -7,7 +7,7 @@ import com.fasterxml.jackson.databind.jsontype.TypeIdResolver;
 import com.fasterxml.jackson.databind.util.ClassUtil;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class AsWrapperTypeSerializer extends TypeSerializerBase {
     public AsWrapperTypeSerializer(TypeIdResolver typeIdResolver, BeanProperty beanProperty) {
         super(typeIdResolver, beanProperty);
@@ -19,8 +19,8 @@ public class AsWrapperTypeSerializer extends TypeSerializerBase {
     }
 
     @Override // com.fasterxml.jackson.databind.jsontype.impl.TypeSerializerBase, com.fasterxml.jackson.databind.jsontype.TypeSerializer
-    public JsonTypeInfo.EnumC3332As getTypeInclusion() {
-        return JsonTypeInfo.EnumC3332As.WRAPPER_OBJECT;
+    public JsonTypeInfo.As getTypeInclusion() {
+        return JsonTypeInfo.As.WRAPPER_OBJECT;
     }
 
     protected String _validTypeId(String str) {

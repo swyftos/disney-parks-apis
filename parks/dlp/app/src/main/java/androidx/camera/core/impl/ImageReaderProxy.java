@@ -7,7 +7,7 @@ import androidx.annotation.RestrictTo;
 import androidx.camera.core.ImageProxy;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public interface ImageReaderProxy {
 
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})

@@ -4,7 +4,7 @@ import io.reactivex.Scheduler;
 import io.reactivex.annotations.NonNull;
 import java.util.concurrent.ThreadFactory;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class NewThreadScheduler extends Scheduler {
     private static final RxThreadFactory THREAD_FACTORY = new RxThreadFactory("RxNewThreadScheduler", Math.max(1, Math.min(10, Integer.getInteger("rx2.newthread-priority", 5).intValue())));
     final ThreadFactory threadFactory;

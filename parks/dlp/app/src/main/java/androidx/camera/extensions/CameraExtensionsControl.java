@@ -1,10 +1,9 @@
 package androidx.camera.extensions;
 
 import androidx.annotation.IntRange;
-import com.disney.p026id.android.lightbox.WebToNativeBridgeBase;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public interface CameraExtensionsControl {
-    default void setExtensionStrength(@IntRange(from = 0, m4to = WebToNativeBridgeBase.CLOSE_WAIT_DURATION_MILLISECONDS) int i) {
+    default void setExtensionStrength(@IntRange(from = 0, to = 100) int i) {
     }
 }

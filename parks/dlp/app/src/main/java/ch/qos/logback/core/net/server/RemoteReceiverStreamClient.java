@@ -10,7 +10,7 @@ import java.net.Socket;
 import java.net.SocketException;
 import java.util.concurrent.BlockingQueue;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class RemoteReceiverStreamClient extends ContextAwareBase implements RemoteReceiverClient {
     private final String clientId;
     private final OutputStream outputStream = null;
@@ -84,8 +84,8 @@ class RemoteReceiverStreamClient extends ContextAwareBase implements RemoteRecei
                         }
                         close();
                         sb = new StringBuilder();
-                    } catch (RuntimeException e) {
-                        addError(this.clientId + e);
+                    } catch (SocketException e) {
+                        addInfo(this.clientId + e);
                         if (objectOutputStreamCreateObjectOutputStream != null) {
                             CloseUtil.closeQuietly(objectOutputStreamCreateObjectOutputStream);
                         }
@@ -100,8 +100,8 @@ class RemoteReceiverStreamClient extends ContextAwareBase implements RemoteRecei
                     close();
                     sb = new StringBuilder();
                 }
-            } catch (SocketException e3) {
-                addInfo(this.clientId + e3);
+            } catch (RuntimeException e3) {
+                addError(this.clientId + e3);
                 if (objectOutputStreamCreateObjectOutputStream != null) {
                     CloseUtil.closeQuietly(objectOutputStreamCreateObjectOutputStream);
                 }

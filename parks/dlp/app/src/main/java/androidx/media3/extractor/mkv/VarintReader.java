@@ -3,7 +3,7 @@ package androidx.media3.extractor.mkv;
 import androidx.media3.extractor.ExtractorInput;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class VarintReader {
     private static final long[] VARINT_LENGTH_MASKS = {128, 64, 32, 16, 8, 4, 2, 1};
     private int length;

@@ -9,13 +9,14 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
 import androidx.annotation.WorkerThread;
 import com.urbanairship.UALog;
+import com.urbanairship.deferred.DeferredApiClient;
 import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonValue;
 import com.urbanairship.util.DataManager;
 import java.util.HashSet;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class NotificationChannelRegistryDataManager extends DataManager {
     public NotificationChannelRegistryDataManager(@NonNull Context context, @NonNull String str, @NonNull String str2) {
@@ -24,7 +25,7 @@ public class NotificationChannelRegistryDataManager extends DataManager {
 
     @Override // com.urbanairship.util.DataManager
     protected void onCreate(@NonNull SQLiteDatabase sQLiteDatabase) {
-        UALog.m1741d("Creating database", new Object[0]);
+        UALog.d("Creating database", new Object[0]);
         sQLiteDatabase.execSQL("CREATE TABLE IF NOT EXISTS notification_channels (id INTEGER PRIMARY KEY AUTOINCREMENT,channel_id TEXT UNIQUE,data TEXT);");
     }
 
@@ -49,7 +50,7 @@ public class NotificationChannelRegistryDataManager extends DataManager {
     public boolean createChannel(@NonNull NotificationChannelCompat notificationChannelCompat) {
         SQLiteDatabase writableDatabase = getWritableDatabase();
         if (writableDatabase == null) {
-            UALog.m1744e("NotificationChannelRegistryDataManager - Unable to save notification channel.", new Object[0]);
+            UALog.e("NotificationChannelRegistryDataManager - Unable to save notification channel.", new Object[0]);
             return false;
         }
         saveChannel(notificationChannelCompat, writableDatabase);
@@ -90,7 +91,7 @@ public class NotificationChannelRegistryDataManager extends DataManager {
         if (delete("notification_channels", "channel_id = ?", new String[]{str}) != -1) {
             return true;
         }
-        UALog.m1744e("Unable to remove notification channel: %s", str);
+        UALog.e("Unable to remove notification channel: %s", new Object[]{str});
         return false;
     }
 
@@ -99,15 +100,15 @@ public class NotificationChannelRegistryDataManager extends DataManager {
         try {
             return NotificationChannelCompat.fromJson(JsonValue.parseString(string));
         } catch (JsonException unused) {
-            UALog.m1744e("Unable to parse notification channel: %s", string);
+            UALog.e("Unable to parse notification channel: %s", new Object[]{string});
             return null;
         }
     }
 
     private void saveChannel(NotificationChannelCompat notificationChannelCompat, SQLiteDatabase sQLiteDatabase) {
         ContentValues contentValues = new ContentValues();
-        contentValues.put("channel_id", notificationChannelCompat.getId());
-        contentValues.put("data", notificationChannelCompat.getJsonValue().toString());
+        contentValues.put(DeferredApiClient.KEY_CHANNEL_ID, notificationChannelCompat.getId());
+        contentValues.put("data", notificationChannelCompat.toJsonValue().toString());
         sQLiteDatabase.insertWithOnConflict("notification_channels", null, contentValues, 5);
     }
 }

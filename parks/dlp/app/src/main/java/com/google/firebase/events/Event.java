@@ -2,7 +2,7 @@ package com.google.firebase.events;
 
 import com.google.firebase.components.Preconditions;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class Event<T> {
     private final Object payload;
     private final Class type;

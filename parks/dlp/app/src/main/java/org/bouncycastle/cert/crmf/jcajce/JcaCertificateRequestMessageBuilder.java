@@ -8,7 +8,7 @@ import org.bouncycastle.asn1.x509.GeneralName;
 import org.bouncycastle.asn1.x509.SubjectPublicKeyInfo;
 import org.bouncycastle.cert.crmf.CertificateRequestMessageBuilder;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class JcaCertificateRequestMessageBuilder extends CertificateRequestMessageBuilder {
     public JcaCertificateRequestMessageBuilder(BigInteger bigInteger) {
         super(bigInteger);

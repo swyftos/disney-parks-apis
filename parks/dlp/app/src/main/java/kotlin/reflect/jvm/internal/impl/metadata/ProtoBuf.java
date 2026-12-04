@@ -1,11 +1,5 @@
 package kotlin.reflect.jvm.internal.impl.metadata;
 
-import androidx.camera.video.AudioStats;
-import androidx.media3.extractor.p007ts.TsExtractor;
-import androidx.recyclerview.widget.ItemTouchHelper;
-import ch.qos.logback.core.net.SyslogConstants;
-import com.contentsquare.android.api.Currencies;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
@@ -27,10 +21,13 @@ import kotlin.reflect.jvm.internal.impl.protobuf.MessageLiteOrBuilder;
 import kotlin.reflect.jvm.internal.impl.protobuf.Parser;
 import kotlin.reflect.jvm.internal.impl.protobuf.ProtocolStringList;
 import org.bouncycastle.apache.bzip2.BZip2Constants;
+import org.bouncycastle.asn1.cmp.PKIFailureInfo;
+import org.bouncycastle.asn1.eac.CertificateHolderAuthorization;
 import org.bouncycastle.asn1.eac.EACTags;
+import org.bouncycastle.asn1.x509.DisplayText;
 import org.bouncycastle.bcpg.PublicKeyAlgorithmTags;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class ProtoBuf {
 
     public interface AnnotationOrBuilder extends MessageLiteOrBuilder {
@@ -283,11 +280,11 @@ public final class ProtoBuf {
                                 }
                             }
                             z = true;
-                        } catch (IOException e) {
-                            throw new InvalidProtocolBufferException(e.getMessage()).setUnfinishedMessage(this);
+                        } catch (InvalidProtocolBufferException e) {
+                            throw e.setUnfinishedMessage(this);
                         }
-                    } catch (InvalidProtocolBufferException e2) {
-                        throw e2.setUnfinishedMessage(this);
+                    } catch (IOException e2) {
+                        throw new InvalidProtocolBufferException(e2.getMessage()).setUnfinishedMessage(this);
                     }
                 } catch (Throwable th) {
                     if (z2) {
@@ -416,7 +413,7 @@ public final class ProtoBuf {
 
             @Override // kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite.Builder, kotlin.reflect.jvm.internal.impl.protobuf.AbstractMessageLite.Builder
             /* JADX INFO: renamed from: clone */
-            public Builder mo5737clone() {
+            public Builder mo30clone() {
                 return create().mergeFrom(buildPartial());
             }
 
@@ -473,25 +470,25 @@ public final class ProtoBuf {
                             mergeFrom(partialFrom);
                         }
                         return this;
-                    } catch (Throwable th) {
-                        th = th;
-                        if (stringTable != null) {
-                            mergeFrom(stringTable);
+                    } catch (InvalidProtocolBufferException e) {
+                        StringTable stringTable2 = (StringTable) e.getUnfinishedMessage();
+                        try {
+                            throw e;
+                        } catch (Throwable th) {
+                            th = th;
+                            stringTable = stringTable2;
+                            if (stringTable != null) {
+                                mergeFrom(stringTable);
+                            }
+                            throw th;
                         }
-                        throw th;
                     }
-                } catch (InvalidProtocolBufferException e) {
-                    StringTable stringTable2 = (StringTable) e.getUnfinishedMessage();
-                    try {
-                        throw e;
-                    } catch (Throwable th2) {
-                        th = th2;
-                        stringTable = stringTable2;
-                        if (stringTable != null) {
-                            mergeFrom(stringTable);
-                        }
-                        throw th;
+                } catch (Throwable th2) {
+                    th = th2;
+                    if (stringTable != null) {
+                        mergeFrom(stringTable);
                     }
+                    throw th;
                 }
             }
 
@@ -568,11 +565,11 @@ public final class ProtoBuf {
                                 }
                             }
                             z = true;
-                        } catch (IOException e) {
-                            throw new InvalidProtocolBufferException(e.getMessage()).setUnfinishedMessage(this);
+                        } catch (InvalidProtocolBufferException e) {
+                            throw e.setUnfinishedMessage(this);
                         }
-                    } catch (InvalidProtocolBufferException e2) {
-                        throw e2.setUnfinishedMessage(this);
+                    } catch (IOException e2) {
+                        throw new InvalidProtocolBufferException(e2.getMessage()).setUnfinishedMessage(this);
                     }
                 } catch (Throwable th) {
                     if (z2) {
@@ -684,11 +681,11 @@ public final class ProtoBuf {
                                     }
                                 }
                                 z = true;
-                            } catch (IOException e) {
-                                throw new InvalidProtocolBufferException(e.getMessage()).setUnfinishedMessage(this);
+                            } catch (InvalidProtocolBufferException e) {
+                                throw e.setUnfinishedMessage(this);
                             }
-                        } catch (InvalidProtocolBufferException e2) {
-                            throw e2.setUnfinishedMessage(this);
+                        } catch (IOException e2) {
+                            throw new InvalidProtocolBufferException(e2.getMessage()).setUnfinishedMessage(this);
                         }
                     } catch (Throwable th) {
                         try {
@@ -875,7 +872,7 @@ public final class ProtoBuf {
 
                 @Override // kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite.Builder, kotlin.reflect.jvm.internal.impl.protobuf.AbstractMessageLite.Builder
                 /* JADX INFO: renamed from: clone */
-                public Builder mo5737clone() {
+                public Builder mo30clone() {
                     return create().mergeFrom(buildPartial());
                 }
 
@@ -944,25 +941,25 @@ public final class ProtoBuf {
                                 mergeFrom(partialFrom);
                             }
                             return this;
-                        } catch (Throwable th) {
-                            th = th;
-                            if (qualifiedName != null) {
-                                mergeFrom(qualifiedName);
+                        } catch (InvalidProtocolBufferException e) {
+                            QualifiedName qualifiedName2 = (QualifiedName) e.getUnfinishedMessage();
+                            try {
+                                throw e;
+                            } catch (Throwable th) {
+                                th = th;
+                                qualifiedName = qualifiedName2;
+                                if (qualifiedName != null) {
+                                    mergeFrom(qualifiedName);
+                                }
+                                throw th;
                             }
-                            throw th;
                         }
-                    } catch (InvalidProtocolBufferException e) {
-                        QualifiedName qualifiedName2 = (QualifiedName) e.getUnfinishedMessage();
-                        try {
-                            throw e;
-                        } catch (Throwable th2) {
-                            th = th2;
-                            qualifiedName = qualifiedName2;
-                            if (qualifiedName != null) {
-                                mergeFrom(qualifiedName);
-                            }
-                            throw th;
+                    } catch (Throwable th2) {
+                        th = th2;
+                        if (qualifiedName != null) {
+                            mergeFrom(qualifiedName);
                         }
+                        throw th;
                     }
                 }
 
@@ -1082,7 +1079,7 @@ public final class ProtoBuf {
 
             @Override // kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite.Builder, kotlin.reflect.jvm.internal.impl.protobuf.AbstractMessageLite.Builder
             /* JADX INFO: renamed from: clone */
-            public Builder mo5737clone() {
+            public Builder mo30clone() {
                 return create().mergeFrom(buildPartial());
             }
 
@@ -1149,25 +1146,25 @@ public final class ProtoBuf {
                             mergeFrom(partialFrom);
                         }
                         return this;
-                    } catch (Throwable th) {
-                        th = th;
-                        if (qualifiedNameTable != null) {
-                            mergeFrom(qualifiedNameTable);
+                    } catch (InvalidProtocolBufferException e) {
+                        QualifiedNameTable qualifiedNameTable2 = (QualifiedNameTable) e.getUnfinishedMessage();
+                        try {
+                            throw e;
+                        } catch (Throwable th) {
+                            th = th;
+                            qualifiedNameTable = qualifiedNameTable2;
+                            if (qualifiedNameTable != null) {
+                                mergeFrom(qualifiedNameTable);
+                            }
+                            throw th;
                         }
-                        throw th;
                     }
-                } catch (InvalidProtocolBufferException e) {
-                    QualifiedNameTable qualifiedNameTable2 = (QualifiedNameTable) e.getUnfinishedMessage();
-                    try {
-                        throw e;
-                    } catch (Throwable th2) {
-                        th = th2;
-                        qualifiedNameTable = qualifiedNameTable2;
-                        if (qualifiedNameTable != null) {
-                            mergeFrom(qualifiedNameTable);
-                        }
-                        throw th;
+                } catch (Throwable th2) {
+                    th = th2;
+                    if (qualifiedNameTable != null) {
+                        mergeFrom(qualifiedNameTable);
                     }
+                    throw th;
                 }
             }
 
@@ -1256,23 +1253,23 @@ public final class ProtoBuf {
                             }
                         }
                         z = true;
-                    } catch (InvalidProtocolBufferException e) {
-                        throw e.setUnfinishedMessage(this);
-                    } catch (IOException e2) {
-                        throw new InvalidProtocolBufferException(e2.getMessage()).setUnfinishedMessage(this);
+                    } catch (Throwable th) {
+                        if ((c & 2) == 2) {
+                            this.argument_ = Collections.unmodifiableList(this.argument_);
+                        }
+                        try {
+                            codedOutputStreamNewInstance.flush();
+                        } catch (IOException unused) {
+                        } finally {
+                            this.unknownFields = outputNewOutput.toByteString();
+                        }
+                        makeExtensionsImmutable();
+                        throw th;
                     }
-                } catch (Throwable th) {
-                    if ((c & 2) == 2) {
-                        this.argument_ = Collections.unmodifiableList(this.argument_);
-                    }
-                    try {
-                        codedOutputStreamNewInstance.flush();
-                    } catch (IOException unused) {
-                    } finally {
-                        this.unknownFields = outputNewOutput.toByteString();
-                    }
-                    makeExtensionsImmutable();
-                    throw th;
+                } catch (InvalidProtocolBufferException e) {
+                    throw e.setUnfinishedMessage(this);
+                } catch (IOException e2) {
+                    throw new InvalidProtocolBufferException(e2.getMessage()).setUnfinishedMessage(this);
                 }
             }
             if ((c & 2) == 2) {
@@ -1368,20 +1365,20 @@ public final class ProtoBuf {
                                 }
                             }
                             z = true;
-                        } catch (InvalidProtocolBufferException e) {
-                            throw e.setUnfinishedMessage(this);
-                        } catch (IOException e2) {
-                            throw new InvalidProtocolBufferException(e2.getMessage()).setUnfinishedMessage(this);
+                        } catch (Throwable th) {
+                            try {
+                                codedOutputStreamNewInstance.flush();
+                            } catch (IOException unused) {
+                            } finally {
+                                this.unknownFields = outputNewOutput.toByteString();
+                            }
+                            makeExtensionsImmutable();
+                            throw th;
                         }
-                    } catch (Throwable th) {
-                        try {
-                            codedOutputStreamNewInstance.flush();
-                        } catch (IOException unused) {
-                        } finally {
-                            this.unknownFields = outputNewOutput.toByteString();
-                        }
-                        makeExtensionsImmutable();
-                        throw th;
+                    } catch (InvalidProtocolBufferException e) {
+                        throw e.setUnfinishedMessage(this);
+                    } catch (IOException e2) {
+                        throw new InvalidProtocolBufferException(e2.getMessage()).setUnfinishedMessage(this);
                     }
                 }
                 try {
@@ -1518,11 +1515,11 @@ public final class ProtoBuf {
                                         }
                                         this.arrayElement_.add(codedInputStream.readMessage(PARSER, extensionRegistryLite));
                                         continue;
-                                    case 80:
+                                    case EACTags.UNIFORM_RESOURCE_LOCATOR /* 80 */:
                                         this.bitField0_ |= 512;
                                         this.flags_ = codedInputStream.readInt32();
                                         continue;
-                                    case SyslogConstants.LOG_FTP /* 88 */:
+                                    case 88:
                                         this.bitField0_ |= 256;
                                         this.arrayDimensionCount_ = codedInputStream.readInt32();
                                         continue;
@@ -1533,23 +1530,23 @@ public final class ProtoBuf {
                                         break;
                                 }
                                 z = true;
-                            } catch (InvalidProtocolBufferException e) {
-                                throw e.setUnfinishedMessage(this);
-                            } catch (IOException e2) {
-                                throw new InvalidProtocolBufferException(e2.getMessage()).setUnfinishedMessage(this);
+                            } catch (Throwable th) {
+                                if ((c & 256) == 256) {
+                                    this.arrayElement_ = Collections.unmodifiableList(this.arrayElement_);
+                                }
+                                try {
+                                    codedOutputStreamNewInstance.flush();
+                                } catch (IOException unused) {
+                                } finally {
+                                    this.unknownFields = outputNewOutput.toByteString();
+                                }
+                                makeExtensionsImmutable();
+                                throw th;
                             }
-                        } catch (Throwable th) {
-                            if ((c & 256) == 256) {
-                                this.arrayElement_ = Collections.unmodifiableList(this.arrayElement_);
-                            }
-                            try {
-                                codedOutputStreamNewInstance.flush();
-                            } catch (IOException unused) {
-                            } finally {
-                                this.unknownFields = outputNewOutput.toByteString();
-                            }
-                            makeExtensionsImmutable();
-                            throw th;
+                        } catch (InvalidProtocolBufferException e) {
+                            throw e.setUnfinishedMessage(this);
+                        } catch (IOException e2) {
+                            throw new InvalidProtocolBufferException(e2.getMessage()).setUnfinishedMessage(this);
                         }
                     }
                     if ((c & 256) == 256) {
@@ -1736,8 +1733,8 @@ public final class ProtoBuf {
                 private void initFields() {
                     this.type_ = Type.BYTE;
                     this.intValue_ = 0L;
-                    this.floatValue_ = BitmapDescriptorFactory.HUE_RED;
-                    this.doubleValue_ = AudioStats.AUDIO_AMPLITUDE_NONE;
+                    this.floatValue_ = 0.0f;
+                    this.doubleValue_ = 0.0d;
                     this.stringValue_ = 0;
                     this.classId_ = 0;
                     this.enumValueId_ = 0;
@@ -1897,7 +1894,7 @@ public final class ProtoBuf {
 
                     @Override // kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite.Builder, kotlin.reflect.jvm.internal.impl.protobuf.AbstractMessageLite.Builder
                     /* JADX INFO: renamed from: clone */
-                    public Builder mo5737clone() {
+                    public Builder mo30clone() {
                         return create().mergeFrom(buildPartial());
                     }
 
@@ -2037,25 +2034,25 @@ public final class ProtoBuf {
                                     mergeFrom(partialFrom);
                                 }
                                 return this;
-                            } catch (Throwable th) {
-                                th = th;
-                                if (value != null) {
-                                    mergeFrom(value);
+                            } catch (InvalidProtocolBufferException e) {
+                                Value value2 = (Value) e.getUnfinishedMessage();
+                                try {
+                                    throw e;
+                                } catch (Throwable th) {
+                                    th = th;
+                                    value = value2;
+                                    if (value != null) {
+                                        mergeFrom(value);
+                                    }
+                                    throw th;
                                 }
-                                throw th;
                             }
-                        } catch (InvalidProtocolBufferException e) {
-                            Value value2 = (Value) e.getUnfinishedMessage();
-                            try {
-                                throw e;
-                            } catch (Throwable th2) {
-                                th = th2;
-                                value = value2;
-                                if (value != null) {
-                                    mergeFrom(value);
-                                }
-                                throw th;
+                        } catch (Throwable th2) {
+                            th = th2;
+                            if (value != null) {
+                                mergeFrom(value);
                             }
+                            throw th;
                         }
                     }
 
@@ -2259,7 +2256,7 @@ public final class ProtoBuf {
 
                 @Override // kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite.Builder, kotlin.reflect.jvm.internal.impl.protobuf.AbstractMessageLite.Builder
                 /* JADX INFO: renamed from: clone, reason: merged with bridge method [inline-methods] */
-                public Builder mo5737clone() {
+                public Builder mo30clone() {
                     return create().mergeFrom(buildPartial());
                 }
 
@@ -2321,25 +2318,25 @@ public final class ProtoBuf {
                                 mergeFrom(partialFrom);
                             }
                             return this;
-                        } catch (Throwable th) {
-                            th = th;
-                            if (argument != null) {
-                                mergeFrom(argument);
+                        } catch (InvalidProtocolBufferException e) {
+                            Argument argument2 = (Argument) e.getUnfinishedMessage();
+                            try {
+                                throw e;
+                            } catch (Throwable th) {
+                                th = th;
+                                argument = argument2;
+                                if (argument != null) {
+                                    mergeFrom(argument);
+                                }
+                                throw th;
                             }
-                            throw th;
                         }
-                    } catch (InvalidProtocolBufferException e) {
-                        Argument argument2 = (Argument) e.getUnfinishedMessage();
-                        try {
-                            throw e;
-                        } catch (Throwable th2) {
-                            th = th2;
-                            argument = argument2;
-                            if (argument != null) {
-                                mergeFrom(argument);
-                            }
-                            throw th;
+                    } catch (Throwable th2) {
+                        th = th2;
+                        if (argument != null) {
+                            mergeFrom(argument);
                         }
+                        throw th;
                     }
                 }
 
@@ -2485,7 +2482,7 @@ public final class ProtoBuf {
 
             @Override // kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite.Builder, kotlin.reflect.jvm.internal.impl.protobuf.AbstractMessageLite.Builder
             /* JADX INFO: renamed from: clone */
-            public Builder mo5737clone() {
+            public Builder mo30clone() {
                 return create().mergeFrom(buildPartial());
             }
 
@@ -2561,25 +2558,25 @@ public final class ProtoBuf {
                             mergeFrom(partialFrom);
                         }
                         return this;
-                    } catch (Throwable th) {
-                        th = th;
-                        if (annotation != null) {
-                            mergeFrom(annotation);
+                    } catch (InvalidProtocolBufferException e) {
+                        Annotation annotation2 = (Annotation) e.getUnfinishedMessage();
+                        try {
+                            throw e;
+                        } catch (Throwable th) {
+                            th = th;
+                            annotation = annotation2;
+                            if (annotation != null) {
+                                mergeFrom(annotation);
+                            }
+                            throw th;
                         }
-                        throw th;
                     }
-                } catch (InvalidProtocolBufferException e) {
-                    Annotation annotation2 = (Annotation) e.getUnfinishedMessage();
-                    try {
-                        throw e;
-                    } catch (Throwable th2) {
-                        th = th2;
-                        annotation = annotation2;
-                        if (annotation != null) {
-                            mergeFrom(annotation);
-                        }
-                        throw th;
+                } catch (Throwable th2) {
+                    th = th2;
+                    if (annotation != null) {
+                        mergeFrom(annotation);
                     }
+                    throw th;
                 }
             }
 
@@ -2698,7 +2695,7 @@ public final class ProtoBuf {
                                     this.bitField0_ |= 2;
                                     this.flexibleTypeCapabilitiesId_ = codedInputStream.readInt32();
                                     continue;
-                                case 42:
+                                case EACTags.CURRENCY_CODE /* 42 */:
                                     builder = (this.bitField0_ & 4) == 4 ? this.flexibleUpperBound_.toBuilder() : null;
                                     Type type = (Type) codedInputStream.readMessage(PARSER, extensionRegistryLite);
                                     this.flexibleUpperBound_ = type;
@@ -2734,7 +2731,7 @@ public final class ProtoBuf {
                                     }
                                     this.bitField0_ |= 256;
                                     continue;
-                                case SyslogConstants.LOG_FTP /* 88 */:
+                                case 88:
                                     this.bitField0_ |= 512;
                                     this.outerTypeId_ = codedInputStream.readInt32();
                                     continue;
@@ -2752,8 +2749,8 @@ public final class ProtoBuf {
                                     }
                                     this.bitField0_ |= 1024;
                                     continue;
-                                case SyslogConstants.LOG_ALERT /* 112 */:
-                                    this.bitField0_ |= 2048;
+                                case 112:
+                                    this.bitField0_ |= PKIFailureInfo.wrongIntegrity;
                                     this.abbreviatedTypeId_ = codedInputStream.readInt32();
                                     continue;
                                 default:
@@ -2763,11 +2760,11 @@ public final class ProtoBuf {
                                     break;
                             }
                             z = true;
-                        } catch (IOException e) {
-                            throw new InvalidProtocolBufferException(e.getMessage()).setUnfinishedMessage(this);
+                        } catch (InvalidProtocolBufferException e) {
+                            throw e.setUnfinishedMessage(this);
                         }
-                    } catch (InvalidProtocolBufferException e2) {
-                        throw e2.setUnfinishedMessage(this);
+                    } catch (IOException e2) {
+                        throw new InvalidProtocolBufferException(e2.getMessage()).setUnfinishedMessage(this);
                     }
                 } catch (Throwable th) {
                     if (z2) {
@@ -2885,11 +2882,11 @@ public final class ProtoBuf {
                                     }
                                 }
                                 z = true;
-                            } catch (IOException e) {
-                                throw new InvalidProtocolBufferException(e.getMessage()).setUnfinishedMessage(this);
+                            } catch (InvalidProtocolBufferException e) {
+                                throw e.setUnfinishedMessage(this);
                             }
-                        } catch (InvalidProtocolBufferException e2) {
-                            throw e2.setUnfinishedMessage(this);
+                        } catch (IOException e2) {
+                            throw new InvalidProtocolBufferException(e2.getMessage()).setUnfinishedMessage(this);
                         }
                     } catch (Throwable th) {
                         try {
@@ -3080,7 +3077,7 @@ public final class ProtoBuf {
 
                 @Override // kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite.Builder, kotlin.reflect.jvm.internal.impl.protobuf.AbstractMessageLite.Builder
                 /* JADX INFO: renamed from: clone */
-                public Builder mo5737clone() {
+                public Builder mo30clone() {
                     return create().mergeFrom(buildPartial());
                 }
 
@@ -3149,25 +3146,25 @@ public final class ProtoBuf {
                                 mergeFrom(partialFrom);
                             }
                             return this;
-                        } catch (Throwable th) {
-                            th = th;
-                            if (argument != null) {
-                                mergeFrom(argument);
+                        } catch (InvalidProtocolBufferException e) {
+                            Argument argument2 = (Argument) e.getUnfinishedMessage();
+                            try {
+                                throw e;
+                            } catch (Throwable th) {
+                                th = th;
+                                argument = argument2;
+                                if (argument != null) {
+                                    mergeFrom(argument);
+                                }
+                                throw th;
                             }
-                            throw th;
                         }
-                    } catch (InvalidProtocolBufferException e) {
-                        Argument argument2 = (Argument) e.getUnfinishedMessage();
-                        try {
-                            throw e;
-                        } catch (Throwable th2) {
-                            th = th2;
-                            argument = argument2;
-                            if (argument != null) {
-                                mergeFrom(argument);
-                            }
-                            throw th;
+                    } catch (Throwable th2) {
+                        th = th2;
+                        if (argument != null) {
+                            mergeFrom(argument);
                         }
+                        throw th;
                     }
                 }
 
@@ -3305,7 +3302,7 @@ public final class ProtoBuf {
         }
 
         public boolean hasAbbreviatedTypeId() {
-            return (this.bitField0_ & 2048) == 2048;
+            return (this.bitField0_ & PKIFailureInfo.wrongIntegrity) == 2048;
         }
 
         public int getAbbreviatedTypeId() {
@@ -3415,10 +3412,10 @@ public final class ProtoBuf {
             if ((this.bitField0_ & 1024) == 1024) {
                 codedOutputStream.writeMessage(13, this.abbreviatedType_);
             }
-            if ((this.bitField0_ & 2048) == 2048) {
+            if ((this.bitField0_ & PKIFailureInfo.wrongIntegrity) == 2048) {
                 codedOutputStream.writeInt32(14, this.abbreviatedTypeId_);
             }
-            extensionWriterNewExtensionWriter.writeUntil(200, codedOutputStream);
+            extensionWriterNewExtensionWriter.writeUntil(DisplayText.DISPLAY_TEXT_MAXIMUM_SIZE, codedOutputStream);
             codedOutputStream.writeRawBytes(this.unknownFields);
         }
 
@@ -3465,7 +3462,7 @@ public final class ProtoBuf {
             if ((this.bitField0_ & 1024) == 1024) {
                 iComputeInt32Size += CodedOutputStream.computeMessageSize(13, this.abbreviatedType_);
             }
-            if ((this.bitField0_ & 2048) == 2048) {
+            if ((this.bitField0_ & PKIFailureInfo.wrongIntegrity) == 2048) {
                 iComputeInt32Size += CodedOutputStream.computeInt32Size(14, this.abbreviatedTypeId_);
             }
             int iExtensionsSerializedSize = iComputeInt32Size + extensionsSerializedSize() + this.unknownFields.size();
@@ -3522,7 +3519,7 @@ public final class ProtoBuf {
 
             @Override // kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite.ExtendableBuilder, kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite.Builder, kotlin.reflect.jvm.internal.impl.protobuf.AbstractMessageLite.Builder
             /* JADX INFO: renamed from: clone */
-            public Builder mo5737clone() {
+            public Builder mo30clone() {
                 return create().mergeFrom(buildPartial());
             }
 
@@ -3586,12 +3583,12 @@ public final class ProtoBuf {
                     i2 |= 512;
                 }
                 type.outerTypeId_ = this.outerTypeId_;
-                if ((i & 2048) == 2048) {
+                if ((i & PKIFailureInfo.wrongIntegrity) == 2048) {
                     i2 |= 1024;
                 }
                 type.abbreviatedType_ = this.abbreviatedType_;
                 if ((i & 4096) == 4096) {
-                    i2 |= 2048;
+                    i2 |= PKIFailureInfo.wrongIntegrity;
                 }
                 type.abbreviatedTypeId_ = this.abbreviatedTypeId_;
                 if ((i & 8192) == 8192) {
@@ -3687,25 +3684,25 @@ public final class ProtoBuf {
                             mergeFrom(partialFrom);
                         }
                         return this;
-                    } catch (Throwable th) {
-                        th = th;
-                        if (type != null) {
-                            mergeFrom(type);
+                    } catch (InvalidProtocolBufferException e) {
+                        Type type2 = (Type) e.getUnfinishedMessage();
+                        try {
+                            throw e;
+                        } catch (Throwable th) {
+                            th = th;
+                            type = type2;
+                            if (type != null) {
+                                mergeFrom(type);
+                            }
+                            throw th;
                         }
-                        throw th;
                     }
-                } catch (InvalidProtocolBufferException e) {
-                    Type type2 = (Type) e.getUnfinishedMessage();
-                    try {
-                        throw e;
-                    } catch (Throwable th2) {
-                        th = th2;
-                        type = type2;
-                        if (type != null) {
-                            mergeFrom(type);
-                        }
-                        throw th;
+                } catch (Throwable th2) {
+                    th = th2;
+                    if (type != null) {
+                        mergeFrom(type);
                     }
+                    throw th;
                 }
             }
 
@@ -3809,7 +3806,7 @@ public final class ProtoBuf {
             }
 
             public boolean hasAbbreviatedType() {
-                return (this.bitField0_ & 2048) == 2048;
+                return (this.bitField0_ & PKIFailureInfo.wrongIntegrity) == 2048;
             }
 
             public Type getAbbreviatedType() {
@@ -3817,12 +3814,12 @@ public final class ProtoBuf {
             }
 
             public Builder mergeAbbreviatedType(Type type) {
-                if ((this.bitField0_ & 2048) == 2048 && this.abbreviatedType_ != Type.getDefaultInstance()) {
+                if ((this.bitField0_ & PKIFailureInfo.wrongIntegrity) == 2048 && this.abbreviatedType_ != Type.getDefaultInstance()) {
                     this.abbreviatedType_ = Type.newBuilder(this.abbreviatedType_).mergeFrom(type).buildPartial();
                 } else {
                     this.abbreviatedType_ = type;
                 }
-                this.bitField0_ |= 2048;
+                this.bitField0_ |= PKIFailureInfo.wrongIntegrity;
                 return this;
             }
 
@@ -4221,7 +4218,7 @@ public final class ProtoBuf {
 
             @Override // kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite.ExtendableBuilder, kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite.Builder, kotlin.reflect.jvm.internal.impl.protobuf.AbstractMessageLite.Builder
             /* JADX INFO: renamed from: clone */
-            public Builder mo5737clone() {
+            public Builder mo30clone() {
                 return create().mergeFrom(buildPartial());
             }
 
@@ -4334,25 +4331,25 @@ public final class ProtoBuf {
                             mergeFrom(partialFrom);
                         }
                         return this;
-                    } catch (Throwable th) {
-                        th = th;
-                        if (typeParameter != null) {
-                            mergeFrom(typeParameter);
+                    } catch (InvalidProtocolBufferException e) {
+                        TypeParameter typeParameter2 = (TypeParameter) e.getUnfinishedMessage();
+                        try {
+                            throw e;
+                        } catch (Throwable th) {
+                            th = th;
+                            typeParameter = typeParameter2;
+                            if (typeParameter != null) {
+                                mergeFrom(typeParameter);
+                            }
+                            throw th;
                         }
-                        throw th;
                     }
-                } catch (InvalidProtocolBufferException e) {
-                    TypeParameter typeParameter2 = (TypeParameter) e.getUnfinishedMessage();
-                    try {
-                        throw e;
-                    } catch (Throwable th2) {
-                        th = th2;
-                        typeParameter = typeParameter2;
-                        if (typeParameter != null) {
-                            mergeFrom(typeParameter);
-                        }
-                        throw th;
+                } catch (Throwable th2) {
+                    th = th2;
+                    if (typeParameter != null) {
+                        mergeFrom(typeParameter);
                     }
+                    throw th;
                 }
             }
 
@@ -4546,7 +4543,7 @@ public final class ProtoBuf {
                                 this.bitField0_ |= 4;
                                 this.companionObjectName_ = codedInputStream.readInt32();
                                 break;
-                            case 42:
+                            case EACTags.CURRENCY_CODE /* 42 */:
                                 if ((i & 8) != 8) {
                                     this.typeParameter_ = new ArrayList();
                                     i |= 8;
@@ -4567,7 +4564,7 @@ public final class ProtoBuf {
                                 }
                                 this.nestedClassName_.add(Integer.valueOf(codedInputStream.readInt32()));
                                 break;
-                            case 58:
+                            case EACTags.DYNAMIC_INTERNAL_AUTHENTIFICATION /* 58 */:
                                 int iPushLimit2 = codedInputStream.pushLimit(codedInputStream.readRawVarint32());
                                 if ((i & 64) != 64 && codedInputStream.getBytesUntilLimit() > 0) {
                                     this.nestedClassName_ = new ArrayList();
@@ -4593,9 +4590,9 @@ public final class ProtoBuf {
                                 this.function_.add(codedInputStream.readMessage(Function.PARSER, extensionRegistryLite));
                                 break;
                             case EACTags.HISTORICAL_BYTES /* 82 */:
-                                if ((i & 2048) != 2048) {
+                                if ((i & PKIFailureInfo.wrongIntegrity) != 2048) {
                                     this.property_ = new ArrayList();
-                                    i |= 2048;
+                                    i |= PKIFailureInfo.wrongIntegrity;
                                 }
                                 this.property_.add(codedInputStream.readMessage(Property.PARSER, extensionRegistryLite));
                                 break;
@@ -4620,7 +4617,7 @@ public final class ProtoBuf {
                                 }
                                 this.sealedSubclassFqName_.add(Integer.valueOf(codedInputStream.readInt32()));
                                 break;
-                            case TsExtractor.TS_STREAM_TYPE_HDMV_DTS /* 130 */:
+                            case 130:
                                 int iPushLimit3 = codedInputStream.pushLimit(codedInputStream.readRawVarint32());
                                 if ((i & 16384) != 16384 && codedInputStream.getBytesUntilLimit() > 0) {
                                     this.sealedSubclassFqName_ = new ArrayList();
@@ -4656,14 +4653,14 @@ public final class ProtoBuf {
                                 }
                                 this.contextReceiverType_.add(codedInputStream.readMessage(Type.PARSER, extensionRegistryLite));
                                 break;
-                            case SyslogConstants.LOG_LOCAL5 /* 168 */:
+                            case 168:
                                 if ((i & 256) != 256) {
                                     this.contextReceiverTypeId_ = new ArrayList();
                                     i |= 256;
                                 }
                                 this.contextReceiverTypeId_.add(Integer.valueOf(codedInputStream.readInt32()));
                                 break;
-                            case Currencies.COP /* 170 */:
+                            case 170:
                                 int iPushLimit4 = codedInputStream.pushLimit(codedInputStream.readRawVarint32());
                                 if ((i & 256) != 256 && codedInputStream.getBytesUntilLimit() > 0) {
                                     this.contextReceiverTypeId_ = new ArrayList();
@@ -4674,18 +4671,18 @@ public final class ProtoBuf {
                                 }
                                 codedInputStream.popLimit(iPushLimit4);
                                 break;
-                            case SyslogConstants.LOG_LOCAL6 /* 176 */:
-                                if ((i & 262144) != 262144) {
+                            case 176:
+                                if ((i & PKIFailureInfo.transactionIdInUse) != 262144) {
                                     this.multiFieldValueClassUnderlyingName_ = new ArrayList();
-                                    i |= 262144;
+                                    i |= PKIFailureInfo.transactionIdInUse;
                                 }
                                 this.multiFieldValueClassUnderlyingName_.add(Integer.valueOf(codedInputStream.readInt32()));
                                 break;
                             case 178:
                                 int iPushLimit5 = codedInputStream.pushLimit(codedInputStream.readRawVarint32());
-                                if ((i & 262144) != 262144 && codedInputStream.getBytesUntilLimit() > 0) {
+                                if ((i & PKIFailureInfo.transactionIdInUse) != 262144 && codedInputStream.getBytesUntilLimit() > 0) {
                                     this.multiFieldValueClassUnderlyingName_ = new ArrayList();
-                                    i |= 262144;
+                                    i |= PKIFailureInfo.transactionIdInUse;
                                 }
                                 while (codedInputStream.getBytesUntilLimit() > 0) {
                                     this.multiFieldValueClassUnderlyingName_.add(Integer.valueOf(codedInputStream.readInt32()));
@@ -4693,31 +4690,31 @@ public final class ProtoBuf {
                                 codedInputStream.popLimit(iPushLimit5);
                                 break;
                             case 186:
-                                if ((i & 524288) != 524288) {
+                                if ((i & PKIFailureInfo.signerNotTrusted) != 524288) {
                                     this.multiFieldValueClassUnderlyingType_ = new ArrayList();
-                                    i |= 524288;
+                                    i |= PKIFailureInfo.signerNotTrusted;
                                 }
                                 this.multiFieldValueClassUnderlyingType_.add(codedInputStream.readMessage(Type.PARSER, extensionRegistryLite));
                                 break;
-                            case 192:
-                                if ((i & 1048576) != 1048576) {
+                            case CertificateHolderAuthorization.CVCA /* 192 */:
+                                if ((i & PKIFailureInfo.badCertTemplate) != 1048576) {
                                     this.multiFieldValueClassUnderlyingTypeId_ = new ArrayList();
-                                    i |= 1048576;
+                                    i |= PKIFailureInfo.badCertTemplate;
                                 }
                                 this.multiFieldValueClassUnderlyingTypeId_.add(Integer.valueOf(codedInputStream.readInt32()));
                                 break;
                             case 194:
                                 int iPushLimit6 = codedInputStream.pushLimit(codedInputStream.readRawVarint32());
-                                if ((i & 1048576) != 1048576 && codedInputStream.getBytesUntilLimit() > 0) {
+                                if ((i & PKIFailureInfo.badCertTemplate) != 1048576 && codedInputStream.getBytesUntilLimit() > 0) {
                                     this.multiFieldValueClassUnderlyingTypeId_ = new ArrayList();
-                                    i |= 1048576;
+                                    i |= PKIFailureInfo.badCertTemplate;
                                 }
                                 while (codedInputStream.getBytesUntilLimit() > 0) {
                                     this.multiFieldValueClassUnderlyingTypeId_.add(Integer.valueOf(codedInputStream.readInt32()));
                                 }
                                 codedInputStream.popLimit(iPushLimit6);
                                 break;
-                            case Currencies.FJD /* 242 */:
+                            case 242:
                                 TypeTable.Builder builder2 = (this.bitField0_ & 64) == 64 ? this.typeTable_.toBuilder() : null;
                                 TypeTable typeTable = (TypeTable) codedInputStream.readMessage(TypeTable.PARSER, extensionRegistryLite);
                                 this.typeTable_ = typeTable;
@@ -4734,7 +4731,7 @@ public final class ProtoBuf {
                                 }
                                 this.versionRequirement_.add(Integer.valueOf(codedInputStream.readInt32()));
                                 break;
-                            case ItemTouchHelper.Callback.DEFAULT_SWIPE_ANIMATION_DURATION /* 250 */:
+                            case 250:
                                 int iPushLimit7 = codedInputStream.pushLimit(codedInputStream.readRawVarint32());
                                 if ((i & 4194304) != 4194304 && codedInputStream.getBytesUntilLimit() > 0) {
                                     this.versionRequirement_ = new ArrayList();
@@ -4762,68 +4759,68 @@ public final class ProtoBuf {
                                 break;
                         }
                         z = true;
-                    } catch (InvalidProtocolBufferException e) {
-                        throw e.setUnfinishedMessage(this);
-                    } catch (IOException e2) {
-                        throw new InvalidProtocolBufferException(e2.getMessage()).setUnfinishedMessage(this);
+                    } catch (Throwable th) {
+                        if ((i & 32) == 32) {
+                            this.supertypeId_ = Collections.unmodifiableList(this.supertypeId_);
+                        }
+                        if ((i & 8) == 8) {
+                            this.typeParameter_ = Collections.unmodifiableList(this.typeParameter_);
+                        }
+                        if ((i & 16) == 16) {
+                            this.supertype_ = Collections.unmodifiableList(this.supertype_);
+                        }
+                        if ((i & 64) == 64) {
+                            this.nestedClassName_ = Collections.unmodifiableList(this.nestedClassName_);
+                        }
+                        if ((i & 512) == 512) {
+                            this.constructor_ = Collections.unmodifiableList(this.constructor_);
+                        }
+                        if ((i & 1024) == 1024) {
+                            this.function_ = Collections.unmodifiableList(this.function_);
+                        }
+                        if ((i & PKIFailureInfo.wrongIntegrity) == 2048) {
+                            this.property_ = Collections.unmodifiableList(this.property_);
+                        }
+                        if ((i & 4096) == 4096) {
+                            this.typeAlias_ = Collections.unmodifiableList(this.typeAlias_);
+                        }
+                        if ((i & 8192) == 8192) {
+                            this.enumEntry_ = Collections.unmodifiableList(this.enumEntry_);
+                        }
+                        if ((i & 16384) == 16384) {
+                            this.sealedSubclassFqName_ = Collections.unmodifiableList(this.sealedSubclassFqName_);
+                        }
+                        if ((i & 128) == 128) {
+                            this.contextReceiverType_ = Collections.unmodifiableList(this.contextReceiverType_);
+                        }
+                        if ((i & 256) == 256) {
+                            this.contextReceiverTypeId_ = Collections.unmodifiableList(this.contextReceiverTypeId_);
+                        }
+                        if ((i & PKIFailureInfo.transactionIdInUse) == 262144) {
+                            this.multiFieldValueClassUnderlyingName_ = Collections.unmodifiableList(this.multiFieldValueClassUnderlyingName_);
+                        }
+                        if ((i & PKIFailureInfo.signerNotTrusted) == 524288) {
+                            this.multiFieldValueClassUnderlyingType_ = Collections.unmodifiableList(this.multiFieldValueClassUnderlyingType_);
+                        }
+                        if ((i & PKIFailureInfo.badCertTemplate) == 1048576) {
+                            this.multiFieldValueClassUnderlyingTypeId_ = Collections.unmodifiableList(this.multiFieldValueClassUnderlyingTypeId_);
+                        }
+                        if ((i & 4194304) == 4194304) {
+                            this.versionRequirement_ = Collections.unmodifiableList(this.versionRequirement_);
+                        }
+                        try {
+                            codedOutputStreamNewInstance.flush();
+                        } catch (IOException unused) {
+                        } finally {
+                            this.unknownFields = outputNewOutput.toByteString();
+                        }
+                        makeExtensionsImmutable();
+                        throw th;
                     }
-                } catch (Throwable th) {
-                    if ((i & 32) == 32) {
-                        this.supertypeId_ = Collections.unmodifiableList(this.supertypeId_);
-                    }
-                    if ((i & 8) == 8) {
-                        this.typeParameter_ = Collections.unmodifiableList(this.typeParameter_);
-                    }
-                    if ((i & 16) == 16) {
-                        this.supertype_ = Collections.unmodifiableList(this.supertype_);
-                    }
-                    if ((i & 64) == 64) {
-                        this.nestedClassName_ = Collections.unmodifiableList(this.nestedClassName_);
-                    }
-                    if ((i & 512) == 512) {
-                        this.constructor_ = Collections.unmodifiableList(this.constructor_);
-                    }
-                    if ((i & 1024) == 1024) {
-                        this.function_ = Collections.unmodifiableList(this.function_);
-                    }
-                    if ((i & 2048) == 2048) {
-                        this.property_ = Collections.unmodifiableList(this.property_);
-                    }
-                    if ((i & 4096) == 4096) {
-                        this.typeAlias_ = Collections.unmodifiableList(this.typeAlias_);
-                    }
-                    if ((i & 8192) == 8192) {
-                        this.enumEntry_ = Collections.unmodifiableList(this.enumEntry_);
-                    }
-                    if ((i & 16384) == 16384) {
-                        this.sealedSubclassFqName_ = Collections.unmodifiableList(this.sealedSubclassFqName_);
-                    }
-                    if ((i & 128) == 128) {
-                        this.contextReceiverType_ = Collections.unmodifiableList(this.contextReceiverType_);
-                    }
-                    if ((i & 256) == 256) {
-                        this.contextReceiverTypeId_ = Collections.unmodifiableList(this.contextReceiverTypeId_);
-                    }
-                    if ((i & 262144) == 262144) {
-                        this.multiFieldValueClassUnderlyingName_ = Collections.unmodifiableList(this.multiFieldValueClassUnderlyingName_);
-                    }
-                    if ((i & 524288) == 524288) {
-                        this.multiFieldValueClassUnderlyingType_ = Collections.unmodifiableList(this.multiFieldValueClassUnderlyingType_);
-                    }
-                    if ((i & 1048576) == 1048576) {
-                        this.multiFieldValueClassUnderlyingTypeId_ = Collections.unmodifiableList(this.multiFieldValueClassUnderlyingTypeId_);
-                    }
-                    if ((i & 4194304) == 4194304) {
-                        this.versionRequirement_ = Collections.unmodifiableList(this.versionRequirement_);
-                    }
-                    try {
-                        codedOutputStreamNewInstance.flush();
-                    } catch (IOException unused) {
-                    } finally {
-                        this.unknownFields = outputNewOutput.toByteString();
-                    }
-                    makeExtensionsImmutable();
-                    throw th;
+                } catch (InvalidProtocolBufferException e) {
+                    throw e.setUnfinishedMessage(this);
+                } catch (IOException e2) {
+                    throw new InvalidProtocolBufferException(e2.getMessage()).setUnfinishedMessage(this);
                 }
             }
             if ((i & 32) == 32) {
@@ -4844,7 +4841,7 @@ public final class ProtoBuf {
             if ((i & 1024) == 1024) {
                 this.function_ = Collections.unmodifiableList(this.function_);
             }
-            if ((i & 2048) == 2048) {
+            if ((i & PKIFailureInfo.wrongIntegrity) == 2048) {
                 this.property_ = Collections.unmodifiableList(this.property_);
             }
             if ((i & 4096) == 4096) {
@@ -4862,13 +4859,13 @@ public final class ProtoBuf {
             if ((i & 256) == 256) {
                 this.contextReceiverTypeId_ = Collections.unmodifiableList(this.contextReceiverTypeId_);
             }
-            if ((i & 262144) == 262144) {
+            if ((i & PKIFailureInfo.transactionIdInUse) == 262144) {
                 this.multiFieldValueClassUnderlyingName_ = Collections.unmodifiableList(this.multiFieldValueClassUnderlyingName_);
             }
-            if ((i & 524288) == 524288) {
+            if ((i & PKIFailureInfo.signerNotTrusted) == 524288) {
                 this.multiFieldValueClassUnderlyingType_ = Collections.unmodifiableList(this.multiFieldValueClassUnderlyingType_);
             }
-            if ((i & 1048576) == 1048576) {
+            if ((i & PKIFailureInfo.badCertTemplate) == 1048576) {
                 this.multiFieldValueClassUnderlyingTypeId_ = Collections.unmodifiableList(this.multiFieldValueClassUnderlyingTypeId_);
             }
             if ((i & 4194304) == 4194304) {
@@ -5309,7 +5306,7 @@ public final class ProtoBuf {
                 codedOutputStream.writeMessage(13, (MessageLite) this.enumEntry_.get(i9));
             }
             if (getSealedSubclassFqNameList().size() > 0) {
-                codedOutputStream.writeRawVarint32(TsExtractor.TS_STREAM_TYPE_HDMV_DTS);
+                codedOutputStream.writeRawVarint32(130);
                 codedOutputStream.writeRawVarint32(this.sealedSubclassFqNameMemoizedSerializedSize);
             }
             for (int i10 = 0; i10 < this.sealedSubclassFqName_.size(); i10++) {
@@ -5328,7 +5325,7 @@ public final class ProtoBuf {
                 codedOutputStream.writeMessage(20, (MessageLite) this.contextReceiverType_.get(i11));
             }
             if (getContextReceiverTypeIdList().size() > 0) {
-                codedOutputStream.writeRawVarint32(Currencies.COP);
+                codedOutputStream.writeRawVarint32(170);
                 codedOutputStream.writeRawVarint32(this.contextReceiverTypeIdMemoizedSerializedSize);
             }
             for (int i12 = 0; i12 < this.contextReceiverTypeId_.size(); i12++) {
@@ -5546,7 +5543,7 @@ public final class ProtoBuf {
 
             @Override // kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite.ExtendableBuilder, kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite.Builder, kotlin.reflect.jvm.internal.impl.protobuf.AbstractMessageLite.Builder
             /* JADX INFO: renamed from: clone */
-            public Builder mo5737clone() {
+            public Builder mo30clone() {
                 return create().mergeFrom(buildPartial());
             }
 
@@ -5617,7 +5614,7 @@ public final class ProtoBuf {
                     this.bitField0_ &= -1025;
                 }
                 r0.function_ = this.function_;
-                if ((this.bitField0_ & 2048) == 2048) {
+                if ((this.bitField0_ & PKIFailureInfo.wrongIntegrity) == 2048) {
                     this.property_ = Collections.unmodifiableList(this.property_);
                     this.bitField0_ &= -2049;
                 }
@@ -5641,30 +5638,30 @@ public final class ProtoBuf {
                     i2 |= 8;
                 }
                 r0.inlineClassUnderlyingPropertyName_ = this.inlineClassUnderlyingPropertyName_;
-                if ((i & 65536) == 65536) {
+                if ((i & PKIFailureInfo.notAuthorized) == 65536) {
                     i2 |= 16;
                 }
                 r0.inlineClassUnderlyingType_ = this.inlineClassUnderlyingType_;
-                if ((i & 131072) == 131072) {
+                if ((i & PKIFailureInfo.unsupportedVersion) == 131072) {
                     i2 |= 32;
                 }
                 r0.inlineClassUnderlyingTypeId_ = this.inlineClassUnderlyingTypeId_;
-                if ((this.bitField0_ & 262144) == 262144) {
+                if ((this.bitField0_ & PKIFailureInfo.transactionIdInUse) == 262144) {
                     this.multiFieldValueClassUnderlyingName_ = Collections.unmodifiableList(this.multiFieldValueClassUnderlyingName_);
                     this.bitField0_ &= -262145;
                 }
                 r0.multiFieldValueClassUnderlyingName_ = this.multiFieldValueClassUnderlyingName_;
-                if ((this.bitField0_ & 524288) == 524288) {
+                if ((this.bitField0_ & PKIFailureInfo.signerNotTrusted) == 524288) {
                     this.multiFieldValueClassUnderlyingType_ = Collections.unmodifiableList(this.multiFieldValueClassUnderlyingType_);
                     this.bitField0_ &= -524289;
                 }
                 r0.multiFieldValueClassUnderlyingType_ = this.multiFieldValueClassUnderlyingType_;
-                if ((this.bitField0_ & 1048576) == 1048576) {
+                if ((this.bitField0_ & PKIFailureInfo.badCertTemplate) == 1048576) {
                     this.multiFieldValueClassUnderlyingTypeId_ = Collections.unmodifiableList(this.multiFieldValueClassUnderlyingTypeId_);
                     this.bitField0_ &= -1048577;
                 }
                 r0.multiFieldValueClassUnderlyingTypeId_ = this.multiFieldValueClassUnderlyingTypeId_;
-                if ((i & 2097152) == 2097152) {
+                if ((i & PKIFailureInfo.badSenderNonce) == 2097152) {
                     i2 |= 64;
                 }
                 r0.typeTable_ = this.typeTable_;
@@ -5926,25 +5923,25 @@ public final class ProtoBuf {
                             mergeFrom(partialFrom);
                         }
                         return this;
-                    } catch (Throwable th) {
-                        th = th;
-                        if (r0 != null) {
-                            mergeFrom(r0);
+                    } catch (InvalidProtocolBufferException e) {
+                        Class r4 = (Class) e.getUnfinishedMessage();
+                        try {
+                            throw e;
+                        } catch (Throwable th) {
+                            th = th;
+                            r0 = r4;
+                            if (r0 != null) {
+                                mergeFrom(r0);
+                            }
+                            throw th;
                         }
-                        throw th;
                     }
-                } catch (InvalidProtocolBufferException e) {
-                    Class r4 = (Class) e.getUnfinishedMessage();
-                    try {
-                        throw e;
-                    } catch (Throwable th2) {
-                        th = th2;
-                        r0 = r4;
-                        if (r0 != null) {
-                            mergeFrom(r0);
-                        }
-                        throw th;
+                } catch (Throwable th2) {
+                    th = th2;
+                    if (r0 != null) {
+                        mergeFrom(r0);
                     }
+                    throw th;
                 }
             }
 
@@ -6067,9 +6064,9 @@ public final class ProtoBuf {
             }
 
             private void ensurePropertyIsMutable() {
-                if ((this.bitField0_ & 2048) != 2048) {
+                if ((this.bitField0_ & PKIFailureInfo.wrongIntegrity) != 2048) {
                     this.property_ = new ArrayList(this.property_);
-                    this.bitField0_ |= 2048;
+                    this.bitField0_ |= PKIFailureInfo.wrongIntegrity;
                 }
             }
 
@@ -6125,7 +6122,7 @@ public final class ProtoBuf {
             }
 
             public boolean hasInlineClassUnderlyingType() {
-                return (this.bitField0_ & 65536) == 65536;
+                return (this.bitField0_ & PKIFailureInfo.notAuthorized) == 65536;
             }
 
             public Type getInlineClassUnderlyingType() {
@@ -6133,32 +6130,32 @@ public final class ProtoBuf {
             }
 
             public Builder mergeInlineClassUnderlyingType(Type type) {
-                if ((this.bitField0_ & 65536) == 65536 && this.inlineClassUnderlyingType_ != Type.getDefaultInstance()) {
+                if ((this.bitField0_ & PKIFailureInfo.notAuthorized) == 65536 && this.inlineClassUnderlyingType_ != Type.getDefaultInstance()) {
                     this.inlineClassUnderlyingType_ = Type.newBuilder(this.inlineClassUnderlyingType_).mergeFrom(type).buildPartial();
                 } else {
                     this.inlineClassUnderlyingType_ = type;
                 }
-                this.bitField0_ |= 65536;
+                this.bitField0_ |= PKIFailureInfo.notAuthorized;
                 return this;
             }
 
             public Builder setInlineClassUnderlyingTypeId(int i) {
-                this.bitField0_ |= 131072;
+                this.bitField0_ |= PKIFailureInfo.unsupportedVersion;
                 this.inlineClassUnderlyingTypeId_ = i;
                 return this;
             }
 
             private void ensureMultiFieldValueClassUnderlyingNameIsMutable() {
-                if ((this.bitField0_ & 262144) != 262144) {
+                if ((this.bitField0_ & PKIFailureInfo.transactionIdInUse) != 262144) {
                     this.multiFieldValueClassUnderlyingName_ = new ArrayList(this.multiFieldValueClassUnderlyingName_);
-                    this.bitField0_ |= 262144;
+                    this.bitField0_ |= PKIFailureInfo.transactionIdInUse;
                 }
             }
 
             private void ensureMultiFieldValueClassUnderlyingTypeIsMutable() {
-                if ((this.bitField0_ & 524288) != 524288) {
+                if ((this.bitField0_ & PKIFailureInfo.signerNotTrusted) != 524288) {
                     this.multiFieldValueClassUnderlyingType_ = new ArrayList(this.multiFieldValueClassUnderlyingType_);
-                    this.bitField0_ |= 524288;
+                    this.bitField0_ |= PKIFailureInfo.signerNotTrusted;
                 }
             }
 
@@ -6171,14 +6168,14 @@ public final class ProtoBuf {
             }
 
             private void ensureMultiFieldValueClassUnderlyingTypeIdIsMutable() {
-                if ((this.bitField0_ & 1048576) != 1048576) {
+                if ((this.bitField0_ & PKIFailureInfo.badCertTemplate) != 1048576) {
                     this.multiFieldValueClassUnderlyingTypeId_ = new ArrayList(this.multiFieldValueClassUnderlyingTypeId_);
-                    this.bitField0_ |= 1048576;
+                    this.bitField0_ |= PKIFailureInfo.badCertTemplate;
                 }
             }
 
             public boolean hasTypeTable() {
-                return (this.bitField0_ & 2097152) == 2097152;
+                return (this.bitField0_ & PKIFailureInfo.badSenderNonce) == 2097152;
             }
 
             public TypeTable getTypeTable() {
@@ -6186,12 +6183,12 @@ public final class ProtoBuf {
             }
 
             public Builder mergeTypeTable(TypeTable typeTable) {
-                if ((this.bitField0_ & 2097152) == 2097152 && this.typeTable_ != TypeTable.getDefaultInstance()) {
+                if ((this.bitField0_ & PKIFailureInfo.badSenderNonce) == 2097152 && this.typeTable_ != TypeTable.getDefaultInstance()) {
                     this.typeTable_ = TypeTable.newBuilder(this.typeTable_).mergeFrom(typeTable).buildPartial();
                 } else {
                     this.typeTable_ = typeTable;
                 }
-                this.bitField0_ |= 2097152;
+                this.bitField0_ |= PKIFailureInfo.badSenderNonce;
                 return this;
             }
 
@@ -6317,29 +6314,29 @@ public final class ProtoBuf {
                             }
                         }
                         z = true;
-                    } catch (InvalidProtocolBufferException e) {
-                        throw e.setUnfinishedMessage(this);
-                    } catch (IOException e2) {
-                        throw new InvalidProtocolBufferException(e2.getMessage()).setUnfinishedMessage(this);
+                    } catch (Throwable th) {
+                        if (((i == true ? 1 : 0) & 1) == 1) {
+                            this.function_ = Collections.unmodifiableList(this.function_);
+                        }
+                        if (((i == true ? 1 : 0) & 2) == 2) {
+                            this.property_ = Collections.unmodifiableList(this.property_);
+                        }
+                        if (((i == true ? 1 : 0) & 4) == 4) {
+                            this.typeAlias_ = Collections.unmodifiableList(this.typeAlias_);
+                        }
+                        try {
+                            codedOutputStreamNewInstance.flush();
+                        } catch (IOException unused) {
+                        } finally {
+                            this.unknownFields = outputNewOutput.toByteString();
+                        }
+                        makeExtensionsImmutable();
+                        throw th;
                     }
-                } catch (Throwable th) {
-                    if (((i == true ? 1 : 0) & 1) == 1) {
-                        this.function_ = Collections.unmodifiableList(this.function_);
-                    }
-                    if (((i == true ? 1 : 0) & 2) == 2) {
-                        this.property_ = Collections.unmodifiableList(this.property_);
-                    }
-                    if (((i == true ? 1 : 0) & 4) == 4) {
-                        this.typeAlias_ = Collections.unmodifiableList(this.typeAlias_);
-                    }
-                    try {
-                        codedOutputStreamNewInstance.flush();
-                    } catch (IOException unused) {
-                    } finally {
-                        this.unknownFields = outputNewOutput.toByteString();
-                    }
-                    makeExtensionsImmutable();
-                    throw th;
+                } catch (InvalidProtocolBufferException e) {
+                    throw e.setUnfinishedMessage(this);
+                } catch (IOException e2) {
+                    throw new InvalidProtocolBufferException(e2.getMessage()).setUnfinishedMessage(this);
                 }
             }
             if (((i == true ? 1 : 0) & 1) == 1) {
@@ -6489,7 +6486,7 @@ public final class ProtoBuf {
             if ((this.bitField0_ & 2) == 2) {
                 codedOutputStream.writeMessage(32, this.versionRequirementTable_);
             }
-            extensionWriterNewExtensionWriter.writeUntil(200, codedOutputStream);
+            extensionWriterNewExtensionWriter.writeUntil(DisplayText.DISPLAY_TEXT_MAXIMUM_SIZE, codedOutputStream);
             codedOutputStream.writeRawBytes(this.unknownFields);
         }
 
@@ -6564,7 +6561,7 @@ public final class ProtoBuf {
 
             @Override // kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite.ExtendableBuilder, kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite.Builder, kotlin.reflect.jvm.internal.impl.protobuf.AbstractMessageLite.Builder
             /* JADX INFO: renamed from: clone */
-            public Builder mo5737clone() {
+            public Builder mo30clone() {
                 return create().mergeFrom(buildPartial());
             }
 
@@ -6684,25 +6681,25 @@ public final class ProtoBuf {
                             mergeFrom(partialFrom);
                         }
                         return this;
-                    } catch (Throwable th) {
-                        th = th;
-                        if (r0 != null) {
-                            mergeFrom(r0);
+                    } catch (InvalidProtocolBufferException e) {
+                        Package r4 = (Package) e.getUnfinishedMessage();
+                        try {
+                            throw e;
+                        } catch (Throwable th) {
+                            th = th;
+                            r0 = r4;
+                            if (r0 != null) {
+                                mergeFrom(r0);
+                            }
+                            throw th;
                         }
-                        throw th;
                     }
-                } catch (InvalidProtocolBufferException e) {
-                    Package r4 = (Package) e.getUnfinishedMessage();
-                    try {
-                        throw e;
-                    } catch (Throwable th2) {
-                        th = th2;
-                        r0 = r4;
-                        if (r0 != null) {
-                            mergeFrom(r0);
-                        }
-                        throw th;
+                } catch (Throwable th2) {
+                    th = th2;
+                    if (r0 != null) {
+                        mergeFrom(r0);
                     }
+                    throw th;
                 }
             }
 
@@ -6846,23 +6843,23 @@ public final class ProtoBuf {
                             }
                         }
                         z = true;
-                    } catch (InvalidProtocolBufferException e) {
-                        throw e.setUnfinishedMessage(this);
-                    } catch (IOException e2) {
-                        throw new InvalidProtocolBufferException(e2.getMessage()).setUnfinishedMessage(this);
+                    } catch (Throwable th) {
+                        if (z2) {
+                            this.type_ = Collections.unmodifiableList(this.type_);
+                        }
+                        try {
+                            codedOutputStreamNewInstance.flush();
+                        } catch (IOException unused) {
+                        } finally {
+                            this.unknownFields = outputNewOutput.toByteString();
+                        }
+                        makeExtensionsImmutable();
+                        throw th;
                     }
-                } catch (Throwable th) {
-                    if (z2) {
-                        this.type_ = Collections.unmodifiableList(this.type_);
-                    }
-                    try {
-                        codedOutputStreamNewInstance.flush();
-                    } catch (IOException unused) {
-                    } finally {
-                        this.unknownFields = outputNewOutput.toByteString();
-                    }
-                    makeExtensionsImmutable();
-                    throw th;
+                } catch (InvalidProtocolBufferException e) {
+                    throw e.setUnfinishedMessage(this);
+                } catch (IOException e2) {
+                    throw new InvalidProtocolBufferException(e2.getMessage()).setUnfinishedMessage(this);
                 }
             }
             if (z2) {
@@ -6999,7 +6996,7 @@ public final class ProtoBuf {
 
             @Override // kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite.Builder, kotlin.reflect.jvm.internal.impl.protobuf.AbstractMessageLite.Builder
             /* JADX INFO: renamed from: clone */
-            public Builder mo5737clone() {
+            public Builder mo30clone() {
                 return create().mergeFrom(buildPartial());
             }
 
@@ -7073,25 +7070,25 @@ public final class ProtoBuf {
                             mergeFrom(partialFrom);
                         }
                         return this;
-                    } catch (Throwable th) {
-                        th = th;
-                        if (typeTable != null) {
-                            mergeFrom(typeTable);
+                    } catch (InvalidProtocolBufferException e) {
+                        TypeTable typeTable2 = (TypeTable) e.getUnfinishedMessage();
+                        try {
+                            throw e;
+                        } catch (Throwable th) {
+                            th = th;
+                            typeTable = typeTable2;
+                            if (typeTable != null) {
+                                mergeFrom(typeTable);
+                            }
+                            throw th;
                         }
-                        throw th;
                     }
-                } catch (InvalidProtocolBufferException e) {
-                    TypeTable typeTable2 = (TypeTable) e.getUnfinishedMessage();
-                    try {
-                        throw e;
-                    } catch (Throwable th2) {
-                        th = th2;
-                        typeTable = typeTable2;
-                        if (typeTable != null) {
-                            mergeFrom(typeTable);
-                        }
-                        throw th;
+                } catch (Throwable th2) {
+                    th = th2;
+                    if (typeTable != null) {
+                        mergeFrom(typeTable);
                     }
+                    throw th;
                 }
             }
 
@@ -7201,11 +7198,11 @@ public final class ProtoBuf {
                                 }
                             }
                             z = true;
-                        } catch (IOException e) {
-                            throw new InvalidProtocolBufferException(e.getMessage()).setUnfinishedMessage(this);
+                        } catch (InvalidProtocolBufferException e) {
+                            throw e.setUnfinishedMessage(this);
                         }
-                    } catch (InvalidProtocolBufferException e2) {
-                        throw e2.setUnfinishedMessage(this);
+                    } catch (IOException e2) {
+                        throw new InvalidProtocolBufferException(e2.getMessage()).setUnfinishedMessage(this);
                     }
                 } catch (Throwable th) {
                     if ((i & 2) == 2) {
@@ -7377,7 +7374,7 @@ public final class ProtoBuf {
 
             @Override // kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite.ExtendableBuilder, kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite.Builder, kotlin.reflect.jvm.internal.impl.protobuf.AbstractMessageLite.Builder
             /* JADX INFO: renamed from: clone */
-            public Builder mo5737clone() {
+            public Builder mo30clone() {
                 return create().mergeFrom(buildPartial());
             }
 
@@ -7465,25 +7462,25 @@ public final class ProtoBuf {
                             mergeFrom(partialFrom);
                         }
                         return this;
-                    } catch (Throwable th) {
-                        th = th;
-                        if (constructor != null) {
-                            mergeFrom(constructor);
+                    } catch (InvalidProtocolBufferException e) {
+                        Constructor constructor2 = (Constructor) e.getUnfinishedMessage();
+                        try {
+                            throw e;
+                        } catch (Throwable th) {
+                            th = th;
+                            constructor = constructor2;
+                            if (constructor != null) {
+                                mergeFrom(constructor);
+                            }
+                            throw th;
                         }
-                        throw th;
                     }
-                } catch (InvalidProtocolBufferException e) {
-                    Constructor constructor2 = (Constructor) e.getUnfinishedMessage();
-                    try {
-                        throw e;
-                    } catch (Throwable th2) {
-                        th = th2;
-                        constructor = constructor2;
-                        if (constructor != null) {
-                            mergeFrom(constructor);
-                        }
-                        throw th;
+                } catch (Throwable th2) {
+                    th = th2;
+                    if (constructor != null) {
+                        mergeFrom(constructor);
                     }
+                    throw th;
                 }
             }
 
@@ -7612,7 +7609,7 @@ public final class ProtoBuf {
                                 }
                                 this.typeParameter_.add(codedInputStream.readMessage(TypeParameter.PARSER, extensionRegistryLite));
                                 continue;
-                            case 42:
+                            case EACTags.CURRENCY_CODE /* 42 */:
                                 Type.Builder builder2 = (this.bitField0_ & 32) == 32 ? this.receiverType_.toBuilder() : null;
                                 Type type2 = (Type) codedInputStream.readMessage(Type.PARSER, extensionRegistryLite);
                                 this.receiverType_ = type2;
@@ -7652,7 +7649,7 @@ public final class ProtoBuf {
                                 }
                                 this.contextReceiverType_.add(codedInputStream.readMessage(Type.PARSER, extensionRegistryLite));
                                 continue;
-                            case SyslogConstants.LOG_FTP /* 88 */:
+                            case 88:
                                 int i5 = (i == true ? 1 : 0) & 512;
                                 i = i;
                                 if (i5 != 512) {
@@ -7676,7 +7673,7 @@ public final class ProtoBuf {
                                 }
                                 codedInputStream.popLimit(iPushLimit);
                                 continue;
-                            case Currencies.FJD /* 242 */:
+                            case 242:
                                 TypeTable.Builder builder3 = (this.bitField0_ & 128) == 128 ? this.typeTable_.toBuilder() : null;
                                 TypeTable typeTable = (TypeTable) codedInputStream.readMessage(TypeTable.PARSER, extensionRegistryLite);
                                 this.typeTable_ = typeTable;
@@ -7695,7 +7692,7 @@ public final class ProtoBuf {
                                 }
                                 this.versionRequirement_.add(Integer.valueOf(codedInputStream.readInt32()));
                                 continue;
-                            case ItemTouchHelper.Callback.DEFAULT_SWIPE_ANIMATION_DURATION /* 250 */:
+                            case 250:
                                 int iPushLimit2 = codedInputStream.pushLimit(codedInputStream.readRawVarint32());
                                 int i8 = (i == true ? 1 : 0) & 4096;
                                 i = i;
@@ -8147,7 +8144,7 @@ public final class ProtoBuf {
 
             @Override // kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite.ExtendableBuilder, kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite.Builder, kotlin.reflect.jvm.internal.impl.protobuf.AbstractMessageLite.Builder
             /* JADX INFO: renamed from: clone */
-            public Builder mo5737clone() {
+            public Builder mo30clone() {
                 return create().mergeFrom(buildPartial());
             }
 
@@ -8214,7 +8211,7 @@ public final class ProtoBuf {
                     this.bitField0_ &= -1025;
                 }
                 function.valueParameter_ = this.valueParameter_;
-                if ((i & 2048) == 2048) {
+                if ((i & PKIFailureInfo.wrongIntegrity) == 2048) {
                     i2 |= 128;
                 }
                 function.typeTable_ = this.typeTable_;
@@ -8356,25 +8353,25 @@ public final class ProtoBuf {
                             mergeFrom(partialFrom);
                         }
                         return this;
-                    } catch (Throwable th) {
-                        th = th;
-                        if (function != null) {
-                            mergeFrom(function);
+                    } catch (InvalidProtocolBufferException e) {
+                        Function function2 = (Function) e.getUnfinishedMessage();
+                        try {
+                            throw e;
+                        } catch (Throwable th) {
+                            th = th;
+                            function = function2;
+                            if (function != null) {
+                                mergeFrom(function);
+                            }
+                            throw th;
                         }
-                        throw th;
                     }
-                } catch (InvalidProtocolBufferException e) {
-                    Function function2 = (Function) e.getUnfinishedMessage();
-                    try {
-                        throw e;
-                    } catch (Throwable th2) {
-                        th = th2;
-                        function = function2;
-                        if (function != null) {
-                            mergeFrom(function);
-                        }
-                        throw th;
+                } catch (Throwable th2) {
+                    th = th2;
+                    if (function != null) {
+                        mergeFrom(function);
                     }
+                    throw th;
                 }
             }
 
@@ -8501,7 +8498,7 @@ public final class ProtoBuf {
             }
 
             public boolean hasTypeTable() {
-                return (this.bitField0_ & 2048) == 2048;
+                return (this.bitField0_ & PKIFailureInfo.wrongIntegrity) == 2048;
             }
 
             public TypeTable getTypeTable() {
@@ -8509,12 +8506,12 @@ public final class ProtoBuf {
             }
 
             public Builder mergeTypeTable(TypeTable typeTable) {
-                if ((this.bitField0_ & 2048) == 2048 && this.typeTable_ != TypeTable.getDefaultInstance()) {
+                if ((this.bitField0_ & PKIFailureInfo.wrongIntegrity) == 2048 && this.typeTable_ != TypeTable.getDefaultInstance()) {
                     this.typeTable_ = TypeTable.newBuilder(this.typeTable_).mergeFrom(typeTable).buildPartial();
                 } else {
                     this.typeTable_ = typeTable;
                 }
-                this.bitField0_ |= 2048;
+                this.bitField0_ |= PKIFailureInfo.wrongIntegrity;
                 return this;
             }
 
@@ -8640,7 +8637,7 @@ public final class ProtoBuf {
                                 }
                                 this.typeParameter_.add(codedInputStream.readMessage(TypeParameter.PARSER, extensionRegistryLite));
                                 continue;
-                            case 42:
+                            case EACTags.CURRENCY_CODE /* 42 */:
                                 Type.Builder builder2 = (this.bitField0_ & 32) == 32 ? this.receiverType_.toBuilder() : null;
                                 Type type2 = (Type) codedInputStream.readMessage(Type.PARSER, extensionRegistryLite);
                                 this.receiverType_ = type2;
@@ -8672,11 +8669,11 @@ public final class ProtoBuf {
                                 this.bitField0_ |= 16;
                                 this.returnTypeId_ = codedInputStream.readInt32();
                                 continue;
-                            case 80:
+                            case EACTags.UNIFORM_RESOURCE_LOCATOR /* 80 */:
                                 this.bitField0_ |= 64;
                                 this.receiverTypeId_ = codedInputStream.readInt32();
                                 continue;
-                            case SyslogConstants.LOG_FTP /* 88 */:
+                            case 88:
                                 this.bitField0_ |= 1;
                                 this.flags_ = codedInputStream.readInt32();
                                 continue;
@@ -8689,7 +8686,7 @@ public final class ProtoBuf {
                                 }
                                 this.contextReceiverType_.add(codedInputStream.readMessage(Type.PARSER, extensionRegistryLite));
                                 continue;
-                            case 104:
+                            case PublicKeyAlgorithmTags.EXPERIMENTAL_5 /* 104 */:
                                 int i4 = (i == true ? 1 : 0) & 512;
                                 i = i;
                                 if (i4 != 512) {
@@ -8722,7 +8719,7 @@ public final class ProtoBuf {
                                 }
                                 this.versionRequirement_.add(Integer.valueOf(codedInputStream.readInt32()));
                                 continue;
-                            case ItemTouchHelper.Callback.DEFAULT_SWIPE_ANIMATION_DURATION /* 250 */:
+                            case 250:
                                 int iPushLimit2 = codedInputStream.pushLimit(codedInputStream.readRawVarint32());
                                 int i7 = (i == true ? 1 : 0) & 8192;
                                 i = i;
@@ -9139,7 +9136,7 @@ public final class ProtoBuf {
 
             @Override // kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite.ExtendableBuilder, kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite.Builder, kotlin.reflect.jvm.internal.impl.protobuf.AbstractMessageLite.Builder
             /* JADX INFO: renamed from: clone */
-            public Builder mo5737clone() {
+            public Builder mo30clone() {
                 return create().mergeFrom(buildPartial());
             }
 
@@ -9205,7 +9202,7 @@ public final class ProtoBuf {
                     i2 |= 128;
                 }
                 property.setterValueParameter_ = this.setterValueParameter_;
-                if ((i & 2048) == 2048) {
+                if ((i & PKIFailureInfo.wrongIntegrity) == 2048) {
                     i2 |= 256;
                 }
                 property.getterFlags_ = this.getterFlags_;
@@ -9333,25 +9330,25 @@ public final class ProtoBuf {
                             mergeFrom(partialFrom);
                         }
                         return this;
-                    } catch (Throwable th) {
-                        th = th;
-                        if (property != null) {
-                            mergeFrom(property);
+                    } catch (InvalidProtocolBufferException e) {
+                        Property property2 = (Property) e.getUnfinishedMessage();
+                        try {
+                            throw e;
+                        } catch (Throwable th) {
+                            th = th;
+                            property = property2;
+                            if (property != null) {
+                                mergeFrom(property);
+                            }
+                            throw th;
                         }
-                        throw th;
                     }
-                } catch (InvalidProtocolBufferException e) {
-                    Property property2 = (Property) e.getUnfinishedMessage();
-                    try {
-                        throw e;
-                    } catch (Throwable th2) {
-                        th = th2;
-                        property = property2;
-                        if (property != null) {
-                            mergeFrom(property);
-                        }
-                        throw th;
+                } catch (Throwable th2) {
+                    th = th2;
+                    if (property != null) {
+                        mergeFrom(property);
                     }
+                    throw th;
                 }
             }
 
@@ -9481,7 +9478,7 @@ public final class ProtoBuf {
             }
 
             public Builder setGetterFlags(int i) {
-                this.bitField0_ |= 2048;
+                this.bitField0_ |= PKIFailureInfo.wrongIntegrity;
                 this.getterFlags_ = i;
                 return this;
             }
@@ -9593,20 +9590,20 @@ public final class ProtoBuf {
                             }
                         }
                         z = true;
-                    } catch (InvalidProtocolBufferException e) {
-                        throw e.setUnfinishedMessage(this);
-                    } catch (IOException e2) {
-                        throw new InvalidProtocolBufferException(e2.getMessage()).setUnfinishedMessage(this);
+                    } catch (Throwable th) {
+                        try {
+                            codedOutputStreamNewInstance.flush();
+                        } catch (IOException unused) {
+                        } finally {
+                            this.unknownFields = outputNewOutput.toByteString();
+                        }
+                        makeExtensionsImmutable();
+                        throw th;
                     }
-                } catch (Throwable th) {
-                    try {
-                        codedOutputStreamNewInstance.flush();
-                    } catch (IOException unused) {
-                    } finally {
-                        this.unknownFields = outputNewOutput.toByteString();
-                    }
-                    makeExtensionsImmutable();
-                    throw th;
+                } catch (InvalidProtocolBufferException e) {
+                    throw e.setUnfinishedMessage(this);
+                } catch (IOException e2) {
+                    throw new InvalidProtocolBufferException(e2.getMessage()).setUnfinishedMessage(this);
                 }
             }
             try {
@@ -9737,7 +9734,7 @@ public final class ProtoBuf {
             if ((this.bitField0_ & 32) == 32) {
                 codedOutputStream.writeInt32(6, this.varargElementTypeId_);
             }
-            extensionWriterNewExtensionWriter.writeUntil(200, codedOutputStream);
+            extensionWriterNewExtensionWriter.writeUntil(DisplayText.DISPLAY_TEXT_MAXIMUM_SIZE, codedOutputStream);
             codedOutputStream.writeRawBytes(this.unknownFields);
         }
 
@@ -9809,7 +9806,7 @@ public final class ProtoBuf {
 
             @Override // kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite.ExtendableBuilder, kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite.Builder, kotlin.reflect.jvm.internal.impl.protobuf.AbstractMessageLite.Builder
             /* JADX INFO: renamed from: clone */
-            public Builder mo5737clone() {
+            public Builder mo30clone() {
                 return create().mergeFrom(buildPartial());
             }
 
@@ -9906,25 +9903,25 @@ public final class ProtoBuf {
                             mergeFrom(partialFrom);
                         }
                         return this;
-                    } catch (Throwable th) {
-                        th = th;
-                        if (valueParameter != null) {
-                            mergeFrom(valueParameter);
+                    } catch (InvalidProtocolBufferException e) {
+                        ValueParameter valueParameter2 = (ValueParameter) e.getUnfinishedMessage();
+                        try {
+                            throw e;
+                        } catch (Throwable th) {
+                            th = th;
+                            valueParameter = valueParameter2;
+                            if (valueParameter != null) {
+                                mergeFrom(valueParameter);
+                            }
+                            throw th;
                         }
-                        throw th;
                     }
-                } catch (InvalidProtocolBufferException e) {
-                    ValueParameter valueParameter2 = (ValueParameter) e.getUnfinishedMessage();
-                    try {
-                        throw e;
-                    } catch (Throwable th2) {
-                        th = th2;
-                        valueParameter = valueParameter2;
-                        if (valueParameter != null) {
-                            mergeFrom(valueParameter);
-                        }
-                        throw th;
+                } catch (Throwable th2) {
+                    th = th2;
+                    if (valueParameter != null) {
+                        mergeFrom(valueParameter);
                     }
+                    throw th;
                 }
             }
 
@@ -10111,7 +10108,7 @@ public final class ProtoBuf {
                                 }
                                 this.versionRequirement_.add(Integer.valueOf(codedInputStream.readInt32()));
                                 continue;
-                            case ItemTouchHelper.Callback.DEFAULT_SWIPE_ANIMATION_DURATION /* 250 */:
+                            case 250:
                                 int iPushLimit = codedInputStream.pushLimit(codedInputStream.readRawVarint32());
                                 if ((i & 256) != 256 && codedInputStream.getBytesUntilLimit() > 0) {
                                     this.versionRequirement_ = new ArrayList();
@@ -10129,29 +10126,29 @@ public final class ProtoBuf {
                                 break;
                         }
                         z = true;
-                    } catch (InvalidProtocolBufferException e) {
-                        throw e.setUnfinishedMessage(this);
-                    } catch (IOException e2) {
-                        throw new InvalidProtocolBufferException(e2.getMessage()).setUnfinishedMessage(this);
+                    } catch (Throwable th) {
+                        if ((i & 4) == 4) {
+                            this.typeParameter_ = Collections.unmodifiableList(this.typeParameter_);
+                        }
+                        if ((i & 128) == 128) {
+                            this.annotation_ = Collections.unmodifiableList(this.annotation_);
+                        }
+                        if ((i & 256) == 256) {
+                            this.versionRequirement_ = Collections.unmodifiableList(this.versionRequirement_);
+                        }
+                        try {
+                            codedOutputStreamNewInstance.flush();
+                        } catch (IOException unused) {
+                        } finally {
+                            this.unknownFields = outputNewOutput.toByteString();
+                        }
+                        makeExtensionsImmutable();
+                        throw th;
                     }
-                } catch (Throwable th) {
-                    if ((i & 4) == 4) {
-                        this.typeParameter_ = Collections.unmodifiableList(this.typeParameter_);
-                    }
-                    if ((i & 128) == 128) {
-                        this.annotation_ = Collections.unmodifiableList(this.annotation_);
-                    }
-                    if ((i & 256) == 256) {
-                        this.versionRequirement_ = Collections.unmodifiableList(this.versionRequirement_);
-                    }
-                    try {
-                        codedOutputStreamNewInstance.flush();
-                    } catch (IOException unused) {
-                    } finally {
-                        this.unknownFields = outputNewOutput.toByteString();
-                    }
-                    makeExtensionsImmutable();
-                    throw th;
+                } catch (InvalidProtocolBufferException e) {
+                    throw e.setUnfinishedMessage(this);
+                } catch (IOException e2) {
+                    throw new InvalidProtocolBufferException(e2.getMessage()).setUnfinishedMessage(this);
                 }
             }
             if ((i & 4) == 4) {
@@ -10343,7 +10340,7 @@ public final class ProtoBuf {
             for (int i3 = 0; i3 < this.versionRequirement_.size(); i3++) {
                 codedOutputStream.writeInt32(31, ((Integer) this.versionRequirement_.get(i3)).intValue());
             }
-            extensionWriterNewExtensionWriter.writeUntil(200, codedOutputStream);
+            extensionWriterNewExtensionWriter.writeUntil(DisplayText.DISPLAY_TEXT_MAXIMUM_SIZE, codedOutputStream);
             codedOutputStream.writeRawBytes(this.unknownFields);
         }
 
@@ -10432,7 +10429,7 @@ public final class ProtoBuf {
 
             @Override // kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite.ExtendableBuilder, kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite.Builder, kotlin.reflect.jvm.internal.impl.protobuf.AbstractMessageLite.Builder
             /* JADX INFO: renamed from: clone */
-            public Builder mo5737clone() {
+            public Builder mo30clone() {
                 return create().mergeFrom(buildPartial());
             }
 
@@ -10584,25 +10581,25 @@ public final class ProtoBuf {
                             mergeFrom(partialFrom);
                         }
                         return this;
-                    } catch (Throwable th) {
-                        th = th;
-                        if (typeAlias != null) {
-                            mergeFrom(typeAlias);
+                    } catch (InvalidProtocolBufferException e) {
+                        TypeAlias typeAlias2 = (TypeAlias) e.getUnfinishedMessage();
+                        try {
+                            throw e;
+                        } catch (Throwable th) {
+                            th = th;
+                            typeAlias = typeAlias2;
+                            if (typeAlias != null) {
+                                mergeFrom(typeAlias);
+                            }
+                            throw th;
                         }
-                        throw th;
                     }
-                } catch (InvalidProtocolBufferException e) {
-                    TypeAlias typeAlias2 = (TypeAlias) e.getUnfinishedMessage();
-                    try {
-                        throw e;
-                    } catch (Throwable th2) {
-                        th = th2;
-                        typeAlias = typeAlias2;
-                        if (typeAlias != null) {
-                            mergeFrom(typeAlias);
-                        }
-                        throw th;
+                } catch (Throwable th2) {
+                    th = th2;
+                    if (typeAlias != null) {
+                        mergeFrom(typeAlias);
                     }
+                    throw th;
                 }
             }
 
@@ -10767,11 +10764,11 @@ public final class ProtoBuf {
                                 }
                             }
                             z = true;
-                        } catch (IOException e) {
-                            throw new InvalidProtocolBufferException(e.getMessage()).setUnfinishedMessage(this);
+                        } catch (InvalidProtocolBufferException e) {
+                            throw e.setUnfinishedMessage(this);
                         }
-                    } catch (InvalidProtocolBufferException e2) {
-                        throw e2.setUnfinishedMessage(this);
+                    } catch (IOException e2) {
+                        throw new InvalidProtocolBufferException(e2.getMessage()).setUnfinishedMessage(this);
                     }
                 } catch (Throwable th) {
                     try {
@@ -10840,7 +10837,7 @@ public final class ProtoBuf {
             if ((this.bitField0_ & 1) == 1) {
                 codedOutputStream.writeInt32(1, this.name_);
             }
-            extensionWriterNewExtensionWriter.writeUntil(200, codedOutputStream);
+            extensionWriterNewExtensionWriter.writeUntil(DisplayText.DISPLAY_TEXT_MAXIMUM_SIZE, codedOutputStream);
             codedOutputStream.writeRawBytes(this.unknownFields);
         }
 
@@ -10891,7 +10888,7 @@ public final class ProtoBuf {
 
             @Override // kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite.ExtendableBuilder, kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite.Builder, kotlin.reflect.jvm.internal.impl.protobuf.AbstractMessageLite.Builder
             /* JADX INFO: renamed from: clone */
-            public Builder mo5737clone() {
+            public Builder mo30clone() {
                 return create().mergeFrom(buildPartial());
             }
 
@@ -10946,25 +10943,25 @@ public final class ProtoBuf {
                             mergeFrom(partialFrom);
                         }
                         return this;
-                    } catch (Throwable th) {
-                        th = th;
-                        if (enumEntry != null) {
-                            mergeFrom(enumEntry);
+                    } catch (InvalidProtocolBufferException e) {
+                        EnumEntry enumEntry2 = (EnumEntry) e.getUnfinishedMessage();
+                        try {
+                            throw e;
+                        } catch (Throwable th) {
+                            th = th;
+                            enumEntry = enumEntry2;
+                            if (enumEntry != null) {
+                                mergeFrom(enumEntry);
+                            }
+                            throw th;
                         }
-                        throw th;
                     }
-                } catch (InvalidProtocolBufferException e) {
-                    EnumEntry enumEntry2 = (EnumEntry) e.getUnfinishedMessage();
-                    try {
-                        throw e;
-                    } catch (Throwable th2) {
-                        th = th2;
-                        enumEntry = enumEntry2;
-                        if (enumEntry != null) {
-                            mergeFrom(enumEntry);
-                        }
-                        throw th;
+                } catch (Throwable th2) {
+                    th = th2;
+                    if (enumEntry != null) {
+                        mergeFrom(enumEntry);
                     }
+                    throw th;
                 }
             }
 
@@ -11067,20 +11064,20 @@ public final class ProtoBuf {
                             }
                         }
                         z = true;
-                    } catch (InvalidProtocolBufferException e) {
-                        throw e.setUnfinishedMessage(this);
-                    } catch (IOException e2) {
-                        throw new InvalidProtocolBufferException(e2.getMessage()).setUnfinishedMessage(this);
+                    } catch (Throwable th) {
+                        try {
+                            codedOutputStreamNewInstance.flush();
+                        } catch (IOException unused) {
+                        } finally {
+                            this.unknownFields = outputNewOutput.toByteString();
+                        }
+                        makeExtensionsImmutable();
+                        throw th;
                     }
-                } catch (Throwable th) {
-                    try {
-                        codedOutputStreamNewInstance.flush();
-                    } catch (IOException unused) {
-                    } finally {
-                        this.unknownFields = outputNewOutput.toByteString();
-                    }
-                    makeExtensionsImmutable();
-                    throw th;
+                } catch (InvalidProtocolBufferException e) {
+                    throw e.setUnfinishedMessage(this);
+                } catch (IOException e2) {
+                    throw new InvalidProtocolBufferException(e2.getMessage()).setUnfinishedMessage(this);
                 }
             }
             try {
@@ -11342,7 +11339,7 @@ public final class ProtoBuf {
 
             @Override // kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite.Builder, kotlin.reflect.jvm.internal.impl.protobuf.AbstractMessageLite.Builder
             /* JADX INFO: renamed from: clone */
-            public Builder mo5737clone() {
+            public Builder mo30clone() {
                 return create().mergeFrom(buildPartial());
             }
 
@@ -11427,25 +11424,25 @@ public final class ProtoBuf {
                             mergeFrom(partialFrom);
                         }
                         return this;
-                    } catch (Throwable th) {
-                        th = th;
-                        if (versionRequirement != null) {
-                            mergeFrom(versionRequirement);
+                    } catch (InvalidProtocolBufferException e) {
+                        VersionRequirement versionRequirement2 = (VersionRequirement) e.getUnfinishedMessage();
+                        try {
+                            throw e;
+                        } catch (Throwable th) {
+                            th = th;
+                            versionRequirement = versionRequirement2;
+                            if (versionRequirement != null) {
+                                mergeFrom(versionRequirement);
+                            }
+                            throw th;
                         }
-                        throw th;
                     }
-                } catch (InvalidProtocolBufferException e) {
-                    VersionRequirement versionRequirement2 = (VersionRequirement) e.getUnfinishedMessage();
-                    try {
-                        throw e;
-                    } catch (Throwable th2) {
-                        th = th2;
-                        versionRequirement = versionRequirement2;
-                        if (versionRequirement != null) {
-                            mergeFrom(versionRequirement);
-                        }
-                        throw th;
+                } catch (Throwable th2) {
+                    th = th2;
+                    if (versionRequirement != null) {
+                        mergeFrom(versionRequirement);
                     }
+                    throw th;
                 }
             }
 
@@ -11550,11 +11547,11 @@ public final class ProtoBuf {
                                 }
                             }
                             z = true;
-                        } catch (IOException e) {
-                            throw new InvalidProtocolBufferException(e.getMessage()).setUnfinishedMessage(this);
+                        } catch (InvalidProtocolBufferException e) {
+                            throw e.setUnfinishedMessage(this);
                         }
-                    } catch (InvalidProtocolBufferException e2) {
-                        throw e2.setUnfinishedMessage(this);
+                    } catch (IOException e2) {
+                        throw new InvalidProtocolBufferException(e2.getMessage()).setUnfinishedMessage(this);
                     }
                 } catch (Throwable th) {
                     if (z2) {
@@ -11683,7 +11680,7 @@ public final class ProtoBuf {
 
             @Override // kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite.Builder, kotlin.reflect.jvm.internal.impl.protobuf.AbstractMessageLite.Builder
             /* JADX INFO: renamed from: clone */
-            public Builder mo5737clone() {
+            public Builder mo30clone() {
                 return create().mergeFrom(buildPartial());
             }
 
@@ -11740,25 +11737,25 @@ public final class ProtoBuf {
                             mergeFrom(partialFrom);
                         }
                         return this;
-                    } catch (Throwable th) {
-                        th = th;
-                        if (versionRequirementTable != null) {
-                            mergeFrom(versionRequirementTable);
+                    } catch (InvalidProtocolBufferException e) {
+                        VersionRequirementTable versionRequirementTable2 = (VersionRequirementTable) e.getUnfinishedMessage();
+                        try {
+                            throw e;
+                        } catch (Throwable th) {
+                            th = th;
+                            versionRequirementTable = versionRequirementTable2;
+                            if (versionRequirementTable != null) {
+                                mergeFrom(versionRequirementTable);
+                            }
+                            throw th;
                         }
-                        throw th;
                     }
-                } catch (InvalidProtocolBufferException e) {
-                    VersionRequirementTable versionRequirementTable2 = (VersionRequirementTable) e.getUnfinishedMessage();
-                    try {
-                        throw e;
-                    } catch (Throwable th2) {
-                        th = th2;
-                        versionRequirementTable = versionRequirementTable2;
-                        if (versionRequirementTable != null) {
-                            mergeFrom(versionRequirementTable);
-                        }
-                        throw th;
+                } catch (Throwable th2) {
+                    th = th2;
+                    if (versionRequirementTable != null) {
+                        mergeFrom(versionRequirementTable);
                     }
+                    throw th;
                 }
             }
 
@@ -11864,23 +11861,23 @@ public final class ProtoBuf {
                             }
                         }
                         z = true;
-                    } catch (InvalidProtocolBufferException e) {
-                        throw e.setUnfinishedMessage(this);
-                    } catch (IOException e2) {
-                        throw new InvalidProtocolBufferException(e2.getMessage()).setUnfinishedMessage(this);
+                    } catch (Throwable th) {
+                        if (((c == true ? 1 : 0) & '\b') == 8) {
+                            this.class__ = Collections.unmodifiableList(this.class__);
+                        }
+                        try {
+                            codedOutputStreamNewInstance.flush();
+                        } catch (IOException unused) {
+                        } finally {
+                            this.unknownFields = outputNewOutput.toByteString();
+                        }
+                        makeExtensionsImmutable();
+                        throw th;
                     }
-                } catch (Throwable th) {
-                    if (((c == true ? 1 : 0) & '\b') == 8) {
-                        this.class__ = Collections.unmodifiableList(this.class__);
-                    }
-                    try {
-                        codedOutputStreamNewInstance.flush();
-                    } catch (IOException unused) {
-                    } finally {
-                        this.unknownFields = outputNewOutput.toByteString();
-                    }
-                    makeExtensionsImmutable();
-                    throw th;
+                } catch (InvalidProtocolBufferException e) {
+                    throw e.setUnfinishedMessage(this);
+                } catch (IOException e2) {
+                    throw new InvalidProtocolBufferException(e2.getMessage()).setUnfinishedMessage(this);
                 }
             }
             if (((c == true ? 1 : 0) & '\b') == 8) {
@@ -11996,7 +11993,7 @@ public final class ProtoBuf {
             for (int i = 0; i < this.class__.size(); i++) {
                 codedOutputStream.writeMessage(4, (MessageLite) this.class__.get(i));
             }
-            extensionWriterNewExtensionWriter.writeUntil(200, codedOutputStream);
+            extensionWriterNewExtensionWriter.writeUntil(DisplayText.DISPLAY_TEXT_MAXIMUM_SIZE, codedOutputStream);
             codedOutputStream.writeRawBytes(this.unknownFields);
         }
 
@@ -12064,7 +12061,7 @@ public final class ProtoBuf {
 
             @Override // kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite.ExtendableBuilder, kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite.Builder, kotlin.reflect.jvm.internal.impl.protobuf.AbstractMessageLite.Builder
             /* JADX INFO: renamed from: clone */
-            public Builder mo5737clone() {
+            public Builder mo30clone() {
                 return create().mergeFrom(buildPartial());
             }
 
@@ -12159,25 +12156,25 @@ public final class ProtoBuf {
                             mergeFrom(partialFrom);
                         }
                         return this;
-                    } catch (Throwable th) {
-                        th = th;
-                        if (packageFragment != null) {
-                            mergeFrom(packageFragment);
+                    } catch (InvalidProtocolBufferException e) {
+                        PackageFragment packageFragment2 = (PackageFragment) e.getUnfinishedMessage();
+                        try {
+                            throw e;
+                        } catch (Throwable th) {
+                            th = th;
+                            packageFragment = packageFragment2;
+                            if (packageFragment != null) {
+                                mergeFrom(packageFragment);
+                            }
+                            throw th;
                         }
-                        throw th;
                     }
-                } catch (InvalidProtocolBufferException e) {
-                    PackageFragment packageFragment2 = (PackageFragment) e.getUnfinishedMessage();
-                    try {
-                        throw e;
-                    } catch (Throwable th2) {
-                        th = th2;
-                        packageFragment = packageFragment2;
-                        if (packageFragment != null) {
-                            mergeFrom(packageFragment);
-                        }
-                        throw th;
+                } catch (Throwable th2) {
+                    th = th2;
+                    if (packageFragment != null) {
+                        mergeFrom(packageFragment);
                     }
+                    throw th;
                 }
             }
 
@@ -12305,11 +12302,11 @@ public final class ProtoBuf {
                                 }
                             }
                             z = true;
-                        } catch (IOException e) {
-                            throw new InvalidProtocolBufferException(e.getMessage()).setUnfinishedMessage(this);
+                        } catch (InvalidProtocolBufferException e) {
+                            throw e.setUnfinishedMessage(this);
                         }
-                    } catch (InvalidProtocolBufferException e2) {
-                        throw e2.setUnfinishedMessage(this);
+                    } catch (IOException e2) {
+                        throw new InvalidProtocolBufferException(e2.getMessage()).setUnfinishedMessage(this);
                     }
                 } catch (Throwable th) {
                     if (z2) {
@@ -12439,7 +12436,7 @@ public final class ProtoBuf {
 
             @Override // kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite.Builder, kotlin.reflect.jvm.internal.impl.protobuf.AbstractMessageLite.Builder
             /* JADX INFO: renamed from: clone */
-            public Builder mo5737clone() {
+            public Builder mo30clone() {
                 return create().mergeFrom(buildPartial());
             }
 
@@ -12506,25 +12503,25 @@ public final class ProtoBuf {
                             mergeFrom(partialFrom);
                         }
                         return this;
-                    } catch (Throwable th) {
-                        th = th;
-                        if (contract != null) {
-                            mergeFrom(contract);
+                    } catch (InvalidProtocolBufferException e) {
+                        Contract contract2 = (Contract) e.getUnfinishedMessage();
+                        try {
+                            throw e;
+                        } catch (Throwable th) {
+                            th = th;
+                            contract = contract2;
+                            if (contract != null) {
+                                mergeFrom(contract);
+                            }
+                            throw th;
                         }
-                        throw th;
                     }
-                } catch (InvalidProtocolBufferException e) {
-                    Contract contract2 = (Contract) e.getUnfinishedMessage();
-                    try {
-                        throw e;
-                    } catch (Throwable th2) {
-                        th = th2;
-                        contract = contract2;
-                        if (contract != null) {
-                            mergeFrom(contract);
-                        }
-                        throw th;
+                } catch (Throwable th2) {
+                    th = th2;
+                    if (contract != null) {
+                        mergeFrom(contract);
                     }
+                    throw th;
                 }
             }
 
@@ -12638,23 +12635,23 @@ public final class ProtoBuf {
                             }
                         }
                         z = true;
-                    } catch (InvalidProtocolBufferException e) {
-                        throw e.setUnfinishedMessage(this);
-                    } catch (IOException e2) {
-                        throw new InvalidProtocolBufferException(e2.getMessage()).setUnfinishedMessage(this);
+                    } catch (Throwable th) {
+                        if ((c & 2) == 2) {
+                            this.effectConstructorArgument_ = Collections.unmodifiableList(this.effectConstructorArgument_);
+                        }
+                        try {
+                            codedOutputStreamNewInstance.flush();
+                        } catch (IOException unused) {
+                        } finally {
+                            this.unknownFields = outputNewOutput.toByteString();
+                        }
+                        makeExtensionsImmutable();
+                        throw th;
                     }
-                } catch (Throwable th) {
-                    if ((c & 2) == 2) {
-                        this.effectConstructorArgument_ = Collections.unmodifiableList(this.effectConstructorArgument_);
-                    }
-                    try {
-                        codedOutputStreamNewInstance.flush();
-                    } catch (IOException unused) {
-                    } finally {
-                        this.unknownFields = outputNewOutput.toByteString();
-                    }
-                    makeExtensionsImmutable();
-                    throw th;
+                } catch (InvalidProtocolBufferException e) {
+                    throw e.setUnfinishedMessage(this);
+                } catch (IOException e2) {
+                    throw new InvalidProtocolBufferException(e2.getMessage()).setUnfinishedMessage(this);
                 }
             }
             if ((c & 2) == 2) {
@@ -12892,7 +12889,7 @@ public final class ProtoBuf {
 
             @Override // kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite.Builder, kotlin.reflect.jvm.internal.impl.protobuf.AbstractMessageLite.Builder
             /* JADX INFO: renamed from: clone */
-            public Builder mo5737clone() {
+            public Builder mo30clone() {
                 return create().mergeFrom(buildPartial());
             }
 
@@ -12980,25 +12977,25 @@ public final class ProtoBuf {
                             mergeFrom(partialFrom);
                         }
                         return this;
-                    } catch (Throwable th) {
-                        th = th;
-                        if (effect != null) {
-                            mergeFrom(effect);
+                    } catch (InvalidProtocolBufferException e) {
+                        Effect effect2 = (Effect) e.getUnfinishedMessage();
+                        try {
+                            throw e;
+                        } catch (Throwable th) {
+                            th = th;
+                            effect = effect2;
+                            if (effect != null) {
+                                mergeFrom(effect);
+                            }
+                            throw th;
                         }
-                        throw th;
                     }
-                } catch (InvalidProtocolBufferException e) {
-                    Effect effect2 = (Effect) e.getUnfinishedMessage();
-                    try {
-                        throw e;
-                    } catch (Throwable th2) {
-                        th = th2;
-                        effect = effect2;
-                        if (effect != null) {
-                            mergeFrom(effect);
-                        }
-                        throw th;
+                } catch (Throwable th2) {
+                    th = th2;
+                    if (effect != null) {
+                        mergeFrom(effect);
                     }
+                    throw th;
                 }
             }
 
@@ -13152,26 +13149,26 @@ public final class ProtoBuf {
                             }
                         }
                         z = true;
-                    } catch (InvalidProtocolBufferException e) {
-                        throw e.setUnfinishedMessage(this);
-                    } catch (IOException e2) {
-                        throw new InvalidProtocolBufferException(e2.getMessage()).setUnfinishedMessage(this);
+                    } catch (Throwable th) {
+                        if ((i & 32) == 32) {
+                            this.andArgument_ = Collections.unmodifiableList(this.andArgument_);
+                        }
+                        if ((i & 64) == 64) {
+                            this.orArgument_ = Collections.unmodifiableList(this.orArgument_);
+                        }
+                        try {
+                            codedOutputStreamNewInstance.flush();
+                        } catch (IOException unused) {
+                        } finally {
+                            this.unknownFields = outputNewOutput.toByteString();
+                        }
+                        makeExtensionsImmutable();
+                        throw th;
                     }
-                } catch (Throwable th) {
-                    if ((i & 32) == 32) {
-                        this.andArgument_ = Collections.unmodifiableList(this.andArgument_);
-                    }
-                    if ((i & 64) == 64) {
-                        this.orArgument_ = Collections.unmodifiableList(this.orArgument_);
-                    }
-                    try {
-                        codedOutputStreamNewInstance.flush();
-                    } catch (IOException unused) {
-                    } finally {
-                        this.unknownFields = outputNewOutput.toByteString();
-                    }
-                    makeExtensionsImmutable();
-                    throw th;
+                } catch (InvalidProtocolBufferException e) {
+                    throw e.setUnfinishedMessage(this);
+                } catch (IOException e2) {
+                    throw new InvalidProtocolBufferException(e2.getMessage()).setUnfinishedMessage(this);
                 }
             }
             if ((i & 32) == 32) {
@@ -13430,7 +13427,7 @@ public final class ProtoBuf {
 
             @Override // kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite.Builder, kotlin.reflect.jvm.internal.impl.protobuf.AbstractMessageLite.Builder
             /* JADX INFO: renamed from: clone */
-            public Builder mo5737clone() {
+            public Builder mo30clone() {
                 return create().mergeFrom(buildPartial());
             }
 
@@ -13554,25 +13551,25 @@ public final class ProtoBuf {
                             mergeFrom(partialFrom);
                         }
                         return this;
-                    } catch (Throwable th) {
-                        th = th;
-                        if (expression != null) {
-                            mergeFrom(expression);
+                    } catch (InvalidProtocolBufferException e) {
+                        Expression expression2 = (Expression) e.getUnfinishedMessage();
+                        try {
+                            throw e;
+                        } catch (Throwable th) {
+                            th = th;
+                            expression = expression2;
+                            if (expression != null) {
+                                mergeFrom(expression);
+                            }
+                            throw th;
                         }
-                        throw th;
                     }
-                } catch (InvalidProtocolBufferException e) {
-                    Expression expression2 = (Expression) e.getUnfinishedMessage();
-                    try {
-                        throw e;
-                    } catch (Throwable th2) {
-                        th = th2;
-                        expression = expression2;
-                        if (expression != null) {
-                            mergeFrom(expression);
-                        }
-                        throw th;
+                } catch (Throwable th2) {
+                    th = th2;
+                    if (expression != null) {
+                        mergeFrom(expression);
                     }
+                    throw th;
                 }
             }
 

@@ -7,7 +7,7 @@ import com.urbanairship.json.JsonValue;
 import expo.modules.interfaces.permissions.PermissionsResponse;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public enum PermissionStatus implements JsonSerializable {
     GRANTED(PermissionsResponse.GRANTED_KEY),
     DENIED("denied"),

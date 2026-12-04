@@ -3,7 +3,7 @@ package retrofit2.converter.scalars;
 import okhttp3.ResponseBody;
 import retrofit2.Converter;
 
-/* JADX INFO: loaded from: classes7.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class ScalarResponseBodyConverters$StringResponseBodyConverter implements Converter {
     static final ScalarResponseBodyConverters$StringResponseBodyConverter INSTANCE = new ScalarResponseBodyConverters$StringResponseBodyConverter();
 

@@ -1,6 +1,5 @@
 package org.picocontainer.injectors;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import java.lang.reflect.AccessibleObject;
 import java.lang.reflect.Field;
 import java.lang.reflect.Type;
@@ -10,7 +9,7 @@ import org.picocontainer.ComponentMonitor;
 import org.picocontainer.Parameter;
 import org.picocontainer.PicoContainer;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class AbstractFieldInjector<T> extends IterativeInjector<T> {
     public AbstractFieldInjector(Object obj, Class cls, Parameter[] parameterArr, ComponentMonitor componentMonitor, boolean z) throws AbstractInjector.NotConcreteRegistrationException {
         super(obj, cls, parameterArr, componentMonitor, z);
@@ -23,7 +22,7 @@ public abstract class AbstractFieldInjector<T> extends IterativeInjector<T> {
         for (int i = 0; i < list.size(); i++) {
             Field field = (Field) list.get(i);
             sb.append(field.getType().getName());
-            sb.append(InstructionFileId.DOT);
+            sb.append(".");
             sb.append(field.getName());
         }
         throw new AbstractInjector.UnsatisfiableDependenciesException(sb.toString() + "] from " + picoContainer.toString());

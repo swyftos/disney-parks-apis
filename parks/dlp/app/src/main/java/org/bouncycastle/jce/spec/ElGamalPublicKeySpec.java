@@ -2,18 +2,16 @@ package org.bouncycastle.jce.spec;
 
 import java.math.BigInteger;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ElGamalPublicKeySpec extends ElGamalKeySpec {
-
-    /* JADX INFO: renamed from: y */
-    private BigInteger f4676y;
+    private BigInteger y;
 
     public ElGamalPublicKeySpec(BigInteger bigInteger, ElGamalParameterSpec elGamalParameterSpec) {
         super(elGamalParameterSpec);
-        this.f4676y = bigInteger;
+        this.y = bigInteger;
     }
 
     public BigInteger getY() {
-        return this.f4676y;
+        return this.y;
     }
 }

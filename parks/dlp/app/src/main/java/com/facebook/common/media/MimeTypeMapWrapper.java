@@ -6,12 +6,12 @@ import com.facebook.common.internal.ImmutableMap;
 import com.facebook.infer.annotation.Nullsafe;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class MimeTypeMapWrapper {
     private static final MimeTypeMap sMimeTypeMap = MimeTypeMap.getSingleton();
-    private static final Map sMimeTypeToExtensionMap = ImmutableMap.m1264of("image/heif", "heif", "image/heic", "heic");
-    private static final Map sExtensionToMimeTypeMap = ImmutableMap.m1264of("heif", "image/heif", "heic", "image/heic");
+    private static final Map sMimeTypeToExtensionMap = ImmutableMap.of("image/heif", "heif", "image/heic", "heic");
+    private static final Map sExtensionToMimeTypeMap = ImmutableMap.of("heif", "image/heif", "heic", "image/heic");
 
     @Nullable
     public static String getExtensionFromMimeType(String str) {

@@ -1,12 +1,12 @@
 package com.airbnb.lottie.utils;
 
 import android.util.Log;
-import com.airbnb.lottie.C1806L;
+import com.airbnb.lottie.L;
 import com.airbnb.lottie.LottieLogger;
 import java.util.HashSet;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class LogcatLogger implements LottieLogger {
     private static final Set loggedMessages = new HashSet();
 
@@ -17,8 +17,8 @@ public class LogcatLogger implements LottieLogger {
 
     @Override // com.airbnb.lottie.LottieLogger
     public void debug(String str, Throwable th) {
-        if (C1806L.DBG) {
-            Log.d(C1806L.TAG, str, th);
+        if (L.DBG) {
+            Log.d(L.TAG, str, th);
         }
     }
 
@@ -33,14 +33,14 @@ public class LogcatLogger implements LottieLogger {
         if (set.contains(str)) {
             return;
         }
-        Log.w(C1806L.TAG, str, th);
+        Log.w(L.TAG, str, th);
         set.add(str);
     }
 
     @Override // com.airbnb.lottie.LottieLogger
     public void error(String str, Throwable th) {
-        if (C1806L.DBG) {
-            Log.d(C1806L.TAG, str, th);
+        if (L.DBG) {
+            Log.d(L.TAG, str, th);
         }
     }
 }

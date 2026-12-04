@@ -4,7 +4,7 @@ import androidx.annotation.NonNull;
 import com.google.android.gms.internal.mlkit_vision_barcode_bundled.zzeh;
 import com.google.android.gms.internal.mlkit_vision_barcode_bundled.zzfn;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class BarhopperV3Options extends zzeh<BarhopperV3Options, zzk> implements zzfn {
     private static final BarhopperV3Options zzb;
     private int zzd;
@@ -37,7 +37,6 @@ public final class BarhopperV3Options extends zzeh<BarhopperV3Options, zzk> impl
         barhopperV3Options.zzd |= 2;
     }
 
-    @Override // com.google.android.gms.internal.mlkit_vision_barcode_bundled.zzeh
     @NonNull
     protected final Object zzg(int i, @NonNull Object obj, @NonNull Object obj2) {
         int i2 = i - 1;

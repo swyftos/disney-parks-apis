@@ -12,7 +12,7 @@ import com.fasterxml.jackson.databind.ser.Serializers;
 import com.fasterxml.jackson.databind.util.ClassUtil;
 import java.io.Serializable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class OptionalHandlerFactory implements Serializable {
     private static final Class CLASS_DOM_DOCUMENT;
     private static final Class CLASS_DOM_NODE;

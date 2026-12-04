@@ -3,7 +3,7 @@ package androidx.core.text;
 import android.icu.util.ULocale;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class ICUCompat {
     public static String maximizeAndGetScript(Locale locale) {
         return Api24Impl.getScript(Api24Impl.addLikelySubtags(Api24Impl.forLocale(locale)));

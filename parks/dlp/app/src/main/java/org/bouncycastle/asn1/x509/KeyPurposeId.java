@@ -1,11 +1,10 @@
 package org.bouncycastle.asn1.x509;
 
-import androidx.exifinterface.media.ExifInterface;
 import org.bouncycastle.asn1.ASN1Object;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.asn1.ASN1Primitive;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class KeyPurposeId extends ASN1Object {
     public static final KeyPurposeId anyExtendedKeyUsage;
     private static final ASN1ObjectIdentifier id_kp;
@@ -32,17 +31,15 @@ public class KeyPurposeId extends ASN1Object {
     public static final KeyPurposeId id_kp_serverAuth;
     public static final KeyPurposeId id_kp_smartcardlogon;
     public static final KeyPurposeId id_kp_timeStamping;
-
-    /* JADX INFO: renamed from: id */
-    private ASN1ObjectIdentifier f4061id;
+    private ASN1ObjectIdentifier id;
 
     static {
         ASN1ObjectIdentifier aSN1ObjectIdentifier = new ASN1ObjectIdentifier("1.3.6.1.5.5.7.3");
         id_kp = aSN1ObjectIdentifier;
         anyExtendedKeyUsage = new KeyPurposeId(Extension.extendedKeyUsage.branch("0"));
         id_kp_serverAuth = new KeyPurposeId(aSN1ObjectIdentifier.branch("1"));
-        id_kp_clientAuth = new KeyPurposeId(aSN1ObjectIdentifier.branch(ExifInterface.GPS_MEASUREMENT_2D));
-        id_kp_codeSigning = new KeyPurposeId(aSN1ObjectIdentifier.branch(ExifInterface.GPS_MEASUREMENT_3D));
+        id_kp_clientAuth = new KeyPurposeId(aSN1ObjectIdentifier.branch("2"));
+        id_kp_codeSigning = new KeyPurposeId(aSN1ObjectIdentifier.branch("3"));
         id_kp_emailProtection = new KeyPurposeId(aSN1ObjectIdentifier.branch("4"));
         id_kp_ipsecEndSystem = new KeyPurposeId(aSN1ObjectIdentifier.branch("5"));
         id_kp_ipsecTunnel = new KeyPurposeId(aSN1ObjectIdentifier.branch("6"));
@@ -70,7 +67,7 @@ public class KeyPurposeId extends ASN1Object {
     }
 
     private KeyPurposeId(ASN1ObjectIdentifier aSN1ObjectIdentifier) {
-        this.f4061id = aSN1ObjectIdentifier;
+        this.id = aSN1ObjectIdentifier;
     }
 
     public static KeyPurposeId getInstance(Object obj) {
@@ -84,19 +81,19 @@ public class KeyPurposeId extends ASN1Object {
     }
 
     public String getId() {
-        return this.f4061id.getId();
+        return this.id.getId();
     }
 
     @Override // org.bouncycastle.asn1.ASN1Object, org.bouncycastle.asn1.ASN1Encodable
     public ASN1Primitive toASN1Primitive() {
-        return this.f4061id;
+        return this.id;
     }
 
     public ASN1ObjectIdentifier toOID() {
-        return this.f4061id;
+        return this.id;
     }
 
     public String toString() {
-        return this.f4061id.toString();
+        return this.id.toString();
     }
 }

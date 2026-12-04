@@ -4,7 +4,7 @@ import android.content.ActivityNotFoundException;
 import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.bridge.ReadableMap;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class LinkedinShare extends SingleShareIntent {
     @Override // cl.json.social.ShareIntent
     protected String getDefaultWebLink() {

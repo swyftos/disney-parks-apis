@@ -3,37 +3,36 @@ package com.google.common.base;
 import com.google.common.annotations.GwtIncompatible;
 import com.google.common.annotations.J2ktIncompatible;
 import javax.annotation.CheckForNull;
-import org.apache.commons.lang3.SystemProperties;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @J2ktIncompatible
 @GwtIncompatible
 public enum StandardSystemProperty {
-    JAVA_VERSION(SystemProperties.JAVA_VERSION),
-    JAVA_VENDOR(SystemProperties.JAVA_VENDOR),
-    JAVA_VENDOR_URL(SystemProperties.JAVA_VENDOR_URL),
+    JAVA_VERSION("java.version"),
+    JAVA_VENDOR("java.vendor"),
+    JAVA_VENDOR_URL("java.vendor.url"),
     JAVA_HOME("java.home"),
-    JAVA_VM_SPECIFICATION_VERSION(SystemProperties.JAVA_VM_SPECIFICATION_VERSION),
-    JAVA_VM_SPECIFICATION_VENDOR(SystemProperties.JAVA_VM_SPECIFICATION_VENDOR),
-    JAVA_VM_SPECIFICATION_NAME(SystemProperties.JAVA_VM_SPECIFICATION_NAME),
-    JAVA_VM_VERSION(SystemProperties.JAVA_VM_VERSION),
-    JAVA_VM_VENDOR(SystemProperties.JAVA_VM_VENDOR),
-    JAVA_VM_NAME(SystemProperties.JAVA_VM_NAME),
-    JAVA_SPECIFICATION_VERSION(SystemProperties.JAVA_SPECIFICATION_VERSION),
-    JAVA_SPECIFICATION_VENDOR(SystemProperties.JAVA_SPECIFICATION_VENDOR),
-    JAVA_SPECIFICATION_NAME(SystemProperties.JAVA_SPECIFICATION_NAME),
-    JAVA_CLASS_VERSION(SystemProperties.JAVA_CLASS_VERSION),
-    JAVA_CLASS_PATH(SystemProperties.JAVA_CLASS_PATH),
-    JAVA_LIBRARY_PATH(SystemProperties.JAVA_LIBRARY_PATH),
+    JAVA_VM_SPECIFICATION_VERSION("java.vm.specification.version"),
+    JAVA_VM_SPECIFICATION_VENDOR("java.vm.specification.vendor"),
+    JAVA_VM_SPECIFICATION_NAME("java.vm.specification.name"),
+    JAVA_VM_VERSION("java.vm.version"),
+    JAVA_VM_VENDOR("java.vm.vendor"),
+    JAVA_VM_NAME("java.vm.name"),
+    JAVA_SPECIFICATION_VERSION("java.specification.version"),
+    JAVA_SPECIFICATION_VENDOR("java.specification.vendor"),
+    JAVA_SPECIFICATION_NAME("java.specification.name"),
+    JAVA_CLASS_VERSION("java.class.version"),
+    JAVA_CLASS_PATH("java.class.path"),
+    JAVA_LIBRARY_PATH("java.library.path"),
     JAVA_IO_TMPDIR("java.io.tmpdir"),
-    JAVA_COMPILER(SystemProperties.JAVA_COMPILER),
-    JAVA_EXT_DIRS(SystemProperties.JAVA_EXT_DIRS),
-    OS_NAME(SystemProperties.OS_NAME),
-    OS_ARCH(SystemProperties.OS_ARCH),
-    OS_VERSION(SystemProperties.OS_VERSION),
-    FILE_SEPARATOR(SystemProperties.FILE_SEPARATOR),
-    PATH_SEPARATOR(SystemProperties.PATH_SEPARATOR),
-    LINE_SEPARATOR(SystemProperties.LINE_SEPARATOR),
+    JAVA_COMPILER("java.compiler"),
+    JAVA_EXT_DIRS("java.ext.dirs"),
+    OS_NAME("os.name"),
+    OS_ARCH("os.arch"),
+    OS_VERSION("os.version"),
+    FILE_SEPARATOR("file.separator"),
+    PATH_SEPARATOR("path.separator"),
+    LINE_SEPARATOR("line.separator"),
     USER_NAME("user.name"),
     USER_HOME("user.home"),
     USER_DIR("user.dir");

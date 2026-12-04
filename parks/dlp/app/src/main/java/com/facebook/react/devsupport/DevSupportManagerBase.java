@@ -1,6 +1,5 @@
 package com.facebook.react.devsupport;
 
-import android.R;
 import android.app.Activity;
 import android.app.ActivityManager;
 import android.app.AlertDialog;
@@ -26,7 +25,7 @@ import androidx.core.util.Supplier;
 import com.facebook.common.logging.FLog;
 import com.facebook.fbreact.specs.NativeRedBoxSpec;
 import com.facebook.infer.annotation.Assertions;
-import com.facebook.react.C3142R;
+import com.facebook.react.R;
 import com.facebook.react.bridge.DefaultJSExceptionHandler;
 import com.facebook.react.bridge.JSBundleLoader;
 import com.facebook.react.bridge.ReactContext;
@@ -65,7 +64,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class DevSupportManagerBase implements DevSupportManager {
     private static final String EXOPACKAGE_LOCATION_FORMAT = "/data/local/tmp/exopackage/%s//secondary-dex";
     private static final int JAVA_ERROR_COOKIE = -1;
@@ -178,7 +177,6 @@ public abstract class DevSupportManagerBase implements DevSupportManager {
         this.mDevLoadingViewManager = devLoadingViewManager == null ? new DefaultDevLoadingViewImplementation(reactInstanceDevHelper) : devLoadingViewManager;
         this.mSurfaceDelegateFactory = surfaceDelegateFactory;
         this.mPausedInDebuggerOverlayManager = pausedInDebuggerOverlayManager == null ? new PausedInDebuggerOverlayDialogManager(new Supplier() { // from class: com.facebook.react.devsupport.DevSupportManagerBase$$ExternalSyntheticLambda14
-            @Override // androidx.core.util.Supplier
             public final Object get() {
                 return this.f$0.lambda$new$0();
             }
@@ -210,7 +208,7 @@ public abstract class DevSupportManagerBase implements DevSupportManager {
             sb.append(cause.getMessage());
         }
         if (exc instanceof JavascriptException) {
-            FLog.m1292e(ReactConstants.TAG, "Exception in native call from JS", exc);
+            FLog.e(ReactConstants.TAG, "Exception in native call from JS", exc);
             showNewError(exc.getMessage().toString(), new StackFrame[0], -1, ErrorType.JS);
         } else {
             showNewJavaError(sb.toString(), exc);
@@ -219,7 +217,7 @@ public abstract class DevSupportManagerBase implements DevSupportManager {
 
     @Override // com.facebook.react.devsupport.interfaces.DevSupportManager
     public void showNewJavaError(@Nullable String str, Throwable th) {
-        FLog.m1292e(ReactConstants.TAG, "Exception in native call", th);
+        FLog.e(ReactConstants.TAG, "Exception in native call", th);
         showNewError(str, StackTraceHelper.convertJavaStackTrace(th), -1, ErrorType.NATIVE);
     }
 
@@ -318,11 +316,11 @@ public abstract class DevSupportManagerBase implements DevSupportManager {
         if (this.mDevOptionsDialog == null && this.mIsDevSupportEnabled && !ActivityManager.isUserAMonkey()) {
             LinkedHashMap linkedHashMap = new LinkedHashMap();
             final HashSet hashSet = new HashSet();
-            linkedHashMap.put(this.mApplicationContext.getString(C3142R.string.catalyst_reload), new DevOptionHandler() { // from class: com.facebook.react.devsupport.DevSupportManagerBase.2
+            linkedHashMap.put(this.mApplicationContext.getString(R.string.catalyst_reload), new DevOptionHandler() { // from class: com.facebook.react.devsupport.DevSupportManagerBase.2
                 @Override // com.facebook.react.devsupport.interfaces.DevOptionHandler
                 public void onOptionSelected() {
                     if (!DevSupportManagerBase.this.mDevSettings.isJSDevModeEnabled() && DevSupportManagerBase.this.mDevSettings.isHotModuleReplacementEnabled()) {
-                        Toast.makeText(DevSupportManagerBase.this.mApplicationContext, DevSupportManagerBase.this.mApplicationContext.getString(C3142R.string.catalyst_hot_reloading_auto_disable), 1).show();
+                        Toast.makeText(DevSupportManagerBase.this.mApplicationContext, DevSupportManagerBase.this.mApplicationContext.getString(R.string.catalyst_hot_reloading_auto_disable), 1).show();
                         DevSupportManagerBase.this.mDevSettings.setHotModuleReplacementEnabled(false);
                     }
                     DevSupportManagerBase.this.handleReloadJS();
@@ -330,7 +328,7 @@ public abstract class DevSupportManagerBase implements DevSupportManager {
             });
             if (this.mDevSettings.getIsDeviceDebugEnabled()) {
                 boolean z = this.mIsPackagerConnected;
-                String string3 = this.mApplicationContext.getString(z ? C3142R.string.catalyst_debug_open : C3142R.string.catalyst_debug_open_disabled);
+                String string3 = this.mApplicationContext.getString(z ? R.string.catalyst_debug_open : R.string.catalyst_debug_open_disabled);
                 if (!z) {
                     hashSet.add(string3);
                 }
@@ -341,13 +339,13 @@ public abstract class DevSupportManagerBase implements DevSupportManager {
                     }
                 });
             }
-            linkedHashMap.put(this.mApplicationContext.getString(C3142R.string.catalyst_change_bundle_location), new DevOptionHandler() { // from class: com.facebook.react.devsupport.DevSupportManagerBase$$ExternalSyntheticLambda5
+            linkedHashMap.put(this.mApplicationContext.getString(R.string.catalyst_change_bundle_location), new DevOptionHandler() { // from class: com.facebook.react.devsupport.DevSupportManagerBase$$ExternalSyntheticLambda5
                 @Override // com.facebook.react.devsupport.interfaces.DevOptionHandler
                 public final void onOptionSelected() {
                     this.f$0.lambda$showDevOptionsDialog$3();
                 }
             });
-            linkedHashMap.put(this.mApplicationContext.getString(C3142R.string.catalyst_inspector_toggle), new DevOptionHandler() { // from class: com.facebook.react.devsupport.DevSupportManagerBase.4
+            linkedHashMap.put(this.mApplicationContext.getString(R.string.catalyst_inspector_toggle), new DevOptionHandler() { // from class: com.facebook.react.devsupport.DevSupportManagerBase.4
                 @Override // com.facebook.react.devsupport.interfaces.DevOptionHandler
                 public void onOptionSelected() {
                     DevSupportManagerBase.this.mDevSettings.setElementInspectorEnabled(!DevSupportManagerBase.this.mDevSettings.isElementInspectorEnabled());
@@ -355,9 +353,9 @@ public abstract class DevSupportManagerBase implements DevSupportManager {
                 }
             });
             if (this.mDevSettings.isHotModuleReplacementEnabled()) {
-                string = this.mApplicationContext.getString(C3142R.string.catalyst_hot_reloading_stop);
+                string = this.mApplicationContext.getString(R.string.catalyst_hot_reloading_stop);
             } else {
-                string = this.mApplicationContext.getString(C3142R.string.catalyst_hot_reloading);
+                string = this.mApplicationContext.getString(R.string.catalyst_hot_reloading);
             }
             linkedHashMap.put(string, new DevOptionHandler() { // from class: com.facebook.react.devsupport.DevSupportManagerBase$$ExternalSyntheticLambda6
                 @Override // com.facebook.react.devsupport.interfaces.DevOptionHandler
@@ -366,9 +364,9 @@ public abstract class DevSupportManagerBase implements DevSupportManager {
                 }
             });
             if (this.mDevSettings.isFpsDebugEnabled()) {
-                string2 = this.mApplicationContext.getString(C3142R.string.catalyst_perf_monitor_stop);
+                string2 = this.mApplicationContext.getString(R.string.catalyst_perf_monitor_stop);
             } else {
-                string2 = this.mApplicationContext.getString(C3142R.string.catalyst_perf_monitor);
+                string2 = this.mApplicationContext.getString(R.string.catalyst_perf_monitor);
             }
             linkedHashMap.put(string2, new DevOptionHandler() { // from class: com.facebook.react.devsupport.DevSupportManagerBase$$ExternalSyntheticLambda7
                 @Override // com.facebook.react.devsupport.interfaces.DevOptionHandler
@@ -376,7 +374,7 @@ public abstract class DevSupportManagerBase implements DevSupportManager {
                     this.f$0.lambda$showDevOptionsDialog$5();
                 }
             });
-            linkedHashMap.put(this.mApplicationContext.getString(C3142R.string.catalyst_settings), new DevOptionHandler() { // from class: com.facebook.react.devsupport.DevSupportManagerBase$$ExternalSyntheticLambda8
+            linkedHashMap.put(this.mApplicationContext.getString(R.string.catalyst_settings), new DevOptionHandler() { // from class: com.facebook.react.devsupport.DevSupportManagerBase$$ExternalSyntheticLambda8
                 @Override // com.facebook.react.devsupport.interfaces.DevOptionHandler
                 public final void onOptionSelected() {
                     this.f$0.lambda$showDevOptionsDialog$6();
@@ -388,13 +386,13 @@ public abstract class DevSupportManagerBase implements DevSupportManager {
             final DevOptionHandler[] devOptionHandlerArr = (DevOptionHandler[]) linkedHashMap.values().toArray(new DevOptionHandler[0]);
             Activity currentActivity = this.mReactInstanceDevHelper.getCurrentActivity();
             if (currentActivity == null || currentActivity.isFinishing()) {
-                FLog.m1291e(ReactConstants.TAG, "Unable to launch dev options menu because react activity isn't available");
+                FLog.e(ReactConstants.TAG, "Unable to launch dev options menu because react activity isn't available");
                 return;
             }
             LinearLayout linearLayout = new LinearLayout(currentActivity);
             linearLayout.setOrientation(1);
             TextView textView = new TextView(currentActivity);
-            textView.setText(currentActivity.getString(C3142R.string.catalyst_dev_menu_header, getUniqueTag()));
+            textView.setText(currentActivity.getString(R.string.catalyst_dev_menu_header, getUniqueTag()));
             textView.setPadding(0, 50, 0, 0);
             textView.setGravity(17);
             textView.setTextSize(16.0f);
@@ -403,13 +401,13 @@ public abstract class DevSupportManagerBase implements DevSupportManager {
             String jSExecutorDescription = getJSExecutorDescription();
             if (jSExecutorDescription != null) {
                 TextView textView2 = new TextView(currentActivity);
-                textView2.setText(currentActivity.getString(C3142R.string.catalyst_dev_menu_sub_header, jSExecutorDescription));
+                textView2.setText(currentActivity.getString(R.string.catalyst_dev_menu_sub_header, jSExecutorDescription));
                 textView2.setPadding(0, 20, 0, 0);
                 textView2.setGravity(17);
                 textView2.setTextSize(14.0f);
                 linearLayout.addView(textView2);
             }
-            AlertDialog alertDialogCreate = new AlertDialog.Builder(currentActivity).setCustomTitle(linearLayout).setAdapter(new ArrayAdapter<String>(currentActivity, R.layout.simple_list_item_1, (String[]) linkedHashMap.keySet().toArray(new String[0])) { // from class: com.facebook.react.devsupport.DevSupportManagerBase.5
+            AlertDialog alertDialogCreate = new AlertDialog.Builder(currentActivity).setCustomTitle(linearLayout).setAdapter(new ArrayAdapter<String>(currentActivity, android.R.layout.simple_list_item_1, (String[]) linkedHashMap.keySet().toArray(new String[0])) { // from class: com.facebook.react.devsupport.DevSupportManagerBase.5
                 @Override // android.widget.BaseAdapter, android.widget.ListAdapter
                 public boolean areAllItemsEnabled() {
                     return false;
@@ -450,12 +448,12 @@ public abstract class DevSupportManagerBase implements DevSupportManager {
     public /* synthetic */ void lambda$showDevOptionsDialog$3() {
         Activity currentActivity = this.mReactInstanceDevHelper.getCurrentActivity();
         if (currentActivity == null || currentActivity.isFinishing()) {
-            FLog.m1291e(ReactConstants.TAG, "Unable to launch change bundle location because react activity is not available");
+            FLog.e(ReactConstants.TAG, "Unable to launch change bundle location because react activity is not available");
             return;
         }
         final EditText editText = new EditText(currentActivity);
         editText.setHint("localhost:8081");
-        new AlertDialog.Builder(currentActivity).setTitle(this.mApplicationContext.getString(C3142R.string.catalyst_change_bundle_location)).setView(editText).setPositiveButton(R.string.ok, new DialogInterface.OnClickListener() { // from class: com.facebook.react.devsupport.DevSupportManagerBase.3
+        new AlertDialog.Builder(currentActivity).setTitle(this.mApplicationContext.getString(R.string.catalyst_change_bundle_location)).setView(editText).setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener() { // from class: com.facebook.react.devsupport.DevSupportManagerBase.3
             @Override // android.content.DialogInterface.OnClickListener
             public void onClick(DialogInterface dialogInterface, int i) {
                 DevSupportManagerBase.this.mDevSettings.getPackagerConnectionSettings().setDebugServerHost(editText.getText().toString());
@@ -480,7 +478,7 @@ public abstract class DevSupportManagerBase implements DevSupportManager {
             return;
         }
         Context context = this.mApplicationContext;
-        Toast.makeText(context, context.getString(C3142R.string.catalyst_hot_reloading_auto_enable), 1).show();
+        Toast.makeText(context, context.getString(R.string.catalyst_hot_reloading_auto_enable), 1).show();
         this.mDevSettings.setJSDevModeEnabled(true);
         handleReloadJS();
     }
@@ -490,7 +488,7 @@ public abstract class DevSupportManagerBase implements DevSupportManager {
         if (!this.mDevSettings.isFpsDebugEnabled()) {
             Activity currentActivity = this.mReactInstanceDevHelper.getCurrentActivity();
             if (currentActivity == null) {
-                FLog.m1291e(ReactConstants.TAG, "Unable to get reference to react activity");
+                FLog.e(ReactConstants.TAG, "Unable to get reference to react activity");
             } else {
                 DebugOverlayController.requestPermission(currentActivity);
             }
@@ -593,7 +591,7 @@ public abstract class DevSupportManagerBase implements DevSupportManager {
                     return !file.exists() || this.mJSBundleDownloadedFile.lastModified() > file.lastModified();
                 }
             } catch (PackageManager.NameNotFoundException unused) {
-                FLog.m1291e(ReactConstants.TAG, "DevSupport is unable to get current app info");
+                FLog.e(ReactConstants.TAG, "DevSupport is unable to get current app info");
             }
         }
         return false;
@@ -671,10 +669,10 @@ public abstract class DevSupportManagerBase implements DevSupportManager {
         try {
             URL url = new URL(str);
             int port = url.getPort() != -1 ? url.getPort() : url.getDefaultPort();
-            this.mDevLoadingViewManager.showMessage(this.mApplicationContext.getString(C3142R.string.catalyst_loading_from_url, url.getHost() + ":" + port));
+            this.mDevLoadingViewManager.showMessage(this.mApplicationContext.getString(R.string.catalyst_loading_from_url, url.getHost() + ":" + port));
             this.mDevLoadingViewVisible = true;
         } catch (MalformedURLException e) {
-            FLog.m1291e(ReactConstants.TAG, "Bundle url format is invalid. \n\n" + e.toString());
+            FLog.e(ReactConstants.TAG, "Bundle url format is invalid. \n\n" + e.toString());
         }
     }
 
@@ -684,7 +682,7 @@ public abstract class DevSupportManagerBase implements DevSupportManager {
         if (context == null) {
             return;
         }
-        this.mDevLoadingViewManager.showMessage(context.getString(C3142R.string.catalyst_debug_connecting));
+        this.mDevLoadingViewManager.showMessage(context.getString(R.string.catalyst_debug_connecting));
         this.mDevLoadingViewVisible = true;
     }
 
@@ -708,16 +706,16 @@ public abstract class DevSupportManagerBase implements DevSupportManager {
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$fetchSplitBundleAndCreateBundleLoader$9(String str, File file, CallbackWithBundleLoader callbackWithBundleLoader) {
         showSplitBundleDevLoadingView(str);
-        this.mDevServerHelper.downloadBundleFromURL(new C32246(str, file, callbackWithBundleLoader), file, str, null);
+        this.mDevServerHelper.downloadBundleFromURL(new AnonymousClass6(str, file, callbackWithBundleLoader), file, str, null);
     }
 
-    /* JADX INFO: renamed from: com.facebook.react.devsupport.DevSupportManagerBase$6 */
-    class C32246 implements DevBundleDownloadListener {
+    /* JADX INFO: renamed from: com.facebook.react.devsupport.DevSupportManagerBase$6, reason: invalid class name */
+    class AnonymousClass6 implements DevBundleDownloadListener {
         final /* synthetic */ File val$bundleFile;
         final /* synthetic */ String val$bundleUrl;
         final /* synthetic */ CallbackWithBundleLoader val$callback;
 
-        C32246(String str, File file, CallbackWithBundleLoader callbackWithBundleLoader) {
+        AnonymousClass6(String str, File file, CallbackWithBundleLoader callbackWithBundleLoader) {
             this.val$bundleUrl = str;
             this.val$bundleFile = file;
             this.val$callback = callbackWithBundleLoader;
@@ -864,7 +862,7 @@ public abstract class DevSupportManagerBase implements DevSupportManager {
                 if (DevSupportManagerBase.this.mBundleDownloadListener != null) {
                     DevSupportManagerBase.this.mBundleDownloadListener.onFailure(exc);
                 }
-                FLog.m1292e(ReactConstants.TAG, "Unable to download JS bundle", exc);
+                FLog.e(ReactConstants.TAG, "Unable to download JS bundle", exc);
                 DevSupportManagerBase.this.reportBundleLoadingFailure(exc);
                 bundleLoadCallback.onError(exc);
             }
@@ -886,7 +884,7 @@ public abstract class DevSupportManagerBase implements DevSupportManager {
         if (exc instanceof DebugServerException) {
             showNewJavaError(((DebugServerException) exc).getMessage(), exc);
         } else {
-            showNewJavaError(this.mApplicationContext.getString(C3142R.string.catalyst_reload_error), exc);
+            showNewJavaError(this.mApplicationContext.getString(R.string.catalyst_reload_error), exc);
         }
     }
 
@@ -977,7 +975,7 @@ public abstract class DevSupportManagerBase implements DevSupportManager {
             if (this.mDevLoadingViewVisible) {
                 this.mDevLoadingViewManager.showMessage("Reloading...");
             }
-            this.mDevServerHelper.openPackagerConnection(getClass().getSimpleName(), new C32268());
+            this.mDevServerHelper.openPackagerConnection(getClass().getSimpleName(), new AnonymousClass8());
             return;
         }
         DebugOverlayController debugOverlayController2 = this.mDebugOverlayController;
@@ -998,9 +996,9 @@ public abstract class DevSupportManagerBase implements DevSupportManager {
         this.mDevServerHelper.closePackagerConnection();
     }
 
-    /* JADX INFO: renamed from: com.facebook.react.devsupport.DevSupportManagerBase$8 */
-    class C32268 implements DevServerHelper.PackagerCommandListener {
-        C32268() {
+    /* JADX INFO: renamed from: com.facebook.react.devsupport.DevSupportManagerBase$8, reason: invalid class name */
+    class AnonymousClass8 implements DevServerHelper.PackagerCommandListener {
+        AnonymousClass8() {
         }
 
         @Override // com.facebook.react.devsupport.DevServerHelper.PackagerCommandListener
@@ -1090,7 +1088,7 @@ public abstract class DevSupportManagerBase implements DevSupportManager {
     @Override // com.facebook.react.devsupport.interfaces.DevSupportManager
     /* JADX INFO: renamed from: openDebugger, reason: merged with bridge method [inline-methods] */
     public void lambda$showDevOptionsDialog$2() {
-        this.mDevServerHelper.openDebugger(this.mCurrentReactContext, this.mApplicationContext.getString(C3142R.string.catalyst_open_debugger_error));
+        this.mDevServerHelper.openDebugger(this.mCurrentReactContext, this.mApplicationContext.getString(R.string.catalyst_open_debugger_error));
     }
 
     @Override // com.facebook.react.devsupport.interfaces.DevSupportManager

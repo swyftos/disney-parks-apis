@@ -4,7 +4,7 @@ import kotlin.SinceKotlin;
 import kotlin.reflect.KClass;
 import kotlin.reflect.KDeclarationContainer;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class PropertyReference1Impl extends PropertyReference1 {
     public PropertyReference1Impl(KDeclarationContainer kDeclarationContainer, String str, String str2) {
         super(CallableReference.NO_RECEIVER, ((ClassBasedDeclarationContainer) kDeclarationContainer).getJClass(), str, str2, !(kDeclarationContainer instanceof KClass) ? 1 : 0);
@@ -20,6 +20,7 @@ public class PropertyReference1Impl extends PropertyReference1 {
         super(obj, cls, str, str2, i);
     }
 
+    @Override // kotlin.reflect.KProperty1
     public Object get(Object obj) {
         return getGetter().call(obj);
     }

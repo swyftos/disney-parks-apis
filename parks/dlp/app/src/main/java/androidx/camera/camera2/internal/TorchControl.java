@@ -9,13 +9,13 @@ import androidx.camera.core.Logger;
 import androidx.camera.core.impl.utils.Threads;
 import androidx.camera.core.impl.utils.futures.Futures;
 import androidx.concurrent.futures.CallbackToFutureAdapter;
-import androidx.lifecycle.LiveData;
-import androidx.lifecycle.MutableLiveData;
+import androidx.savedstate.LiveData;
+import androidx.savedstate.MutableLiveData;
 import com.google.common.util.concurrent.ListenableFuture;
 import java.util.Objects;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class TorchControl {
     private final Camera2CameraControlImpl mCamera2CameraControlImpl;
     CallbackToFutureAdapter.Completer mEnableTorchCompleter;
@@ -73,7 +73,7 @@ final class TorchControl {
 
     ListenableFuture enableTorch(final boolean z) {
         if (!this.mHasFlashUnit) {
-            Logger.m28d("TorchControl", "Unable to enableTorch due to there is no flash unit.");
+            Logger.d("TorchControl", "Unable to enableTorch due to there is no flash unit.");
             return Futures.immediateFailedFuture(new IllegalStateException("No flash unit"));
         }
         setLiveDataValue(this.mTorchState, Integer.valueOf(z ? 1 : 0));

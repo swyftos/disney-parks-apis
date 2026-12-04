@@ -15,15 +15,15 @@ import java.util.ArrayDeque;
 import java.util.Iterator;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class JsonElementTypeAdapter extends TypeAdapter {
     static final JsonElementTypeAdapter ADAPTER = new JsonElementTypeAdapter();
 
     private JsonElementTypeAdapter() {
     }
 
-    /* JADX INFO: renamed from: com.google.gson.internal.bind.JsonElementTypeAdapter$1 */
-    static /* synthetic */ class C42381 {
+    /* JADX INFO: renamed from: com.google.gson.internal.bind.JsonElementTypeAdapter$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$google$gson$stream$JsonToken;
 
         static {
@@ -57,7 +57,7 @@ class JsonElementTypeAdapter extends TypeAdapter {
     }
 
     private JsonElement tryBeginNesting(JsonReader jsonReader, JsonToken jsonToken) throws IOException {
-        int i = C42381.$SwitchMap$com$google$gson$stream$JsonToken[jsonToken.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$google$gson$stream$JsonToken[jsonToken.ordinal()];
         if (i == 1) {
             jsonReader.beginArray();
             return new JsonArray();
@@ -70,7 +70,7 @@ class JsonElementTypeAdapter extends TypeAdapter {
     }
 
     private JsonElement readTerminal(JsonReader jsonReader, JsonToken jsonToken) throws IOException {
-        int i = C42381.$SwitchMap$com$google$gson$stream$JsonToken[jsonToken.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$google$gson$stream$JsonToken[jsonToken.ordinal()];
         if (i == 3) {
             return new JsonPrimitive(jsonReader.nextString());
         }

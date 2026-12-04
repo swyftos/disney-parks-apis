@@ -10,7 +10,7 @@ import com.urbanairship.util.UAStringUtil;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class NotificationActionButtonGroup {
     private final List actionButtons;
 
@@ -32,7 +32,7 @@ public class NotificationActionButtonGroup {
             try {
                 jsonMapOptMap = JsonValue.parseString(str).optMap();
             } catch (JsonException e) {
-                UALog.m1746e(e, "Failed to parse notification actions payload: %s", str);
+                UALog.e(e, "Failed to parse notification actions payload: %s", new Object[]{str});
                 jsonMapOptMap = null;
             }
         }

@@ -3,7 +3,7 @@ package kotlin.reflect.jvm.internal.impl.util;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class AttributeArrayOwner<K, T> extends AbstractArrayMapOwner<K, T> {
     private ArrayMap arrayMap;
 
@@ -27,13 +27,13 @@ public abstract class AttributeArrayOwner<K, T> extends AbstractArrayMapOwner<K,
 
     /* JADX WARN: Multi-variable type inference failed */
     @Override // kotlin.reflect.jvm.internal.impl.util.AbstractArrayMapOwner
-    protected final void registerComponent(@NotNull String keyQualifiedName, @NotNull T value) {
-        Intrinsics.checkNotNullParameter(keyQualifiedName, "keyQualifiedName");
-        Intrinsics.checkNotNullParameter(value, "value");
-        int id = getTypeRegistry().getId(keyQualifiedName);
+    protected final void registerComponent(@NotNull String str, @NotNull T t) {
+        Intrinsics.checkNotNullParameter(str, "keyQualifiedName");
+        Intrinsics.checkNotNullParameter(t, "value");
+        int id = getTypeRegistry().getId(str);
         int size = this.arrayMap.getSize();
         if (size == 0) {
-            this.arrayMap = new OneElementArrayMap(value, id);
+            this.arrayMap = new OneElementArrayMap(t, id);
             return;
         }
         if (size == 1) {
@@ -41,7 +41,7 @@ public abstract class AttributeArrayOwner<K, T> extends AbstractArrayMapOwner<K,
             Intrinsics.checkNotNull(arrayMap, "null cannot be cast to non-null type org.jetbrains.kotlin.util.OneElementArrayMap<T of org.jetbrains.kotlin.util.AttributeArrayOwner>");
             OneElementArrayMap oneElementArrayMap = (OneElementArrayMap) arrayMap;
             if (oneElementArrayMap.getIndex() == id) {
-                this.arrayMap = new OneElementArrayMap(value, id);
+                this.arrayMap = new OneElementArrayMap(t, id);
                 return;
             } else {
                 ArrayMapImpl arrayMapImpl = new ArrayMapImpl();
@@ -49,6 +49,6 @@ public abstract class AttributeArrayOwner<K, T> extends AbstractArrayMapOwner<K,
                 arrayMapImpl.set(oneElementArrayMap.getIndex(), oneElementArrayMap.getValue());
             }
         }
-        this.arrayMap.set(id, value);
+        this.arrayMap.set(id, t);
     }
 }

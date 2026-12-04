@@ -1,6 +1,6 @@
 package com.amazonaws.regions;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class ServiceAbbreviations {
     public static final String Autoscaling = "autoscaling";
     public static final String CloudFormation = "cloudformation";
@@ -24,9 +24,7 @@ public final class ServiceAbbreviations {
     public static final String RDS = "rds";
     public static final String RedShift = "redshift";
     public static final String Route53 = "route53";
-
-    /* JADX INFO: renamed from: S3 */
-    public static final String f363S3 = "s3";
+    public static final String S3 = "s3";
     public static final String SNS = "sns";
     public static final String SQS = "sqs";
     public static final String STS = "sts";

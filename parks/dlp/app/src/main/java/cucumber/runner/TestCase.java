@@ -3,6 +3,7 @@ package cucumber.runner;
 import cucumber.api.Result;
 import cucumber.api.event.TestCaseFinished;
 import cucumber.api.event.TestCaseStarted;
+import gherkin.GherkinLanguageConstants;
 import gherkin.events.PickleEvent;
 import gherkin.pickles.PickleLocation;
 import java.net.URI;
@@ -10,7 +11,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class TestCase implements cucumber.api.TestCase {
     private final List afterHooks;
     private final List beforeHooks;
@@ -90,7 +91,7 @@ final class TestCase implements cucumber.api.TestCase {
     }
 
     private String fileColonLine(PickleLocation pickleLocation) {
-        return URI.create(this.pickleEvent.uri).getSchemeSpecificPart() + ":" + pickleLocation.getLine();
+        return URI.create(this.pickleEvent.uri).getSchemeSpecificPart() + GherkinLanguageConstants.TITLE_KEYWORD_SEPARATOR + pickleLocation.getLine();
     }
 
     @Override // cucumber.api.TestCase

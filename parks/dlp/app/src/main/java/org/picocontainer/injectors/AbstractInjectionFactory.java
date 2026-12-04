@@ -1,5 +1,6 @@
 package org.picocontainer.injectors;
 
+import gherkin.GherkinLanguageConstants;
 import java.io.Serializable;
 import java.lang.reflect.Type;
 import org.picocontainer.ComponentAdapter;
@@ -11,7 +12,7 @@ import org.picocontainer.PicoContainer;
 import org.picocontainer.PicoVisitor;
 import org.picocontainer.lifecycle.NullLifecycleStrategy;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class AbstractInjectionFactory implements InjectionFactory, Serializable {
     @Override // org.picocontainer.ComponentFactory
     public void verify(PicoContainer picoContainer) {
@@ -81,7 +82,7 @@ public abstract class AbstractInjectionFactory implements InjectionFactory, Seri
         }
 
         public String toString() {
-            return getDescriptor() + ":" + this.delegate.toString();
+            return getDescriptor() + GherkinLanguageConstants.TITLE_KEYWORD_SEPARATOR + this.delegate.toString();
         }
 
         @Override // org.picocontainer.LifecycleStrategy

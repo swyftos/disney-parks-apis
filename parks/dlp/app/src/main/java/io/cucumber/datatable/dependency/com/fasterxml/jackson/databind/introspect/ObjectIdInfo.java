@@ -6,7 +6,7 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.annotation.SimpleO
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.PropertyName;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.util.ClassUtil;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class ObjectIdInfo {
     private static final ObjectIdInfo EMPTY = new ObjectIdInfo(PropertyName.NO_NAME, Object.class, null, false, null);
     protected final boolean _alwaysAsId;

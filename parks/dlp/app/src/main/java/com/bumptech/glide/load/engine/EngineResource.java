@@ -1,9 +1,10 @@
 package com.bumptech.glide.load.engine;
 
+import ch.qos.logback.core.CoreConstants;
 import com.bumptech.glide.load.Key;
 import com.bumptech.glide.util.Preconditions;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class EngineResource implements Resource {
     private int acquired;
     private final boolean isMemoryCacheable;
@@ -89,6 +90,6 @@ class EngineResource implements Resource {
     }
 
     public synchronized String toString() {
-        return "EngineResource{isMemoryCacheable=" + this.isMemoryCacheable + ", listener=" + this.listener + ", key=" + this.key + ", acquired=" + this.acquired + ", isRecycled=" + this.isRecycled + ", resource=" + this.resource + '}';
+        return "EngineResource{isMemoryCacheable=" + this.isMemoryCacheable + ", listener=" + this.listener + ", key=" + this.key + ", acquired=" + this.acquired + ", isRecycled=" + this.isRecycled + ", resource=" + this.resource + CoreConstants.CURLY_RIGHT;
     }
 }

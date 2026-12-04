@@ -4,7 +4,7 @@ import android.app.Activity;
 import android.content.Intent;
 import androidx.test.runner.intercepting.InterceptingActivityFactory;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class DefaultInterceptingActivityFactory implements InterceptingActivityFactory {
     @Override // androidx.test.runner.intercepting.InterceptingActivityFactory
     public boolean shouldIntercept(ClassLoader classLoader, String str, Intent intent) {

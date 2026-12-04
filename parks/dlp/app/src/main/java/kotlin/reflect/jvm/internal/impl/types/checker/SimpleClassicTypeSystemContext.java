@@ -26,7 +26,7 @@ import kotlin.reflect.jvm.internal.impl.types.model.TypeVariance;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class SimpleClassicTypeSystemContext implements ClassicTypeSystemContext {
 
     @NotNull
@@ -34,9 +34,9 @@ public final class SimpleClassicTypeSystemContext implements ClassicTypeSystemCo
 
     @Override // kotlin.reflect.jvm.internal.impl.types.model.TypeSystemContext
     @Nullable
-    public List<SimpleTypeMarker> fastCorrespondingSupertypes(SimpleTypeMarker simpleTypeMarker, TypeConstructorMarker constructor) {
+    public List<SimpleTypeMarker> fastCorrespondingSupertypes(SimpleTypeMarker simpleTypeMarker, TypeConstructorMarker typeConstructorMarker) {
         Intrinsics.checkNotNullParameter(simpleTypeMarker, "<this>");
-        Intrinsics.checkNotNullParameter(constructor, "constructor");
+        Intrinsics.checkNotNullParameter(typeConstructorMarker, "constructor");
         return null;
     }
 

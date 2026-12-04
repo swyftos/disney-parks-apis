@@ -11,7 +11,7 @@ import com.facebook.infer.annotation.PropagatesNullable;
 import java.io.Closeable;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class CloseableReferenceFactory {
     private final CloseableReference.LeakHandler mLeakHandler;
@@ -22,7 +22,7 @@ public class CloseableReferenceFactory {
             public void reportLeak(SharedReference sharedReference, Throwable th) {
                 closeableReferenceLeakTracker.trackCloseableReferenceLeak(sharedReference, th);
                 Object obj = sharedReference.get();
-                FLog.m1333w("Fresco", "Finalized without closing: %x %x (type = %s).\nStack:\n%s", Integer.valueOf(System.identityHashCode(this)), Integer.valueOf(System.identityHashCode(sharedReference)), obj != null ? obj.getClass().getName() : "<value is null>", CloseableReferenceFactory.getStackTraceString(th));
+                FLog.w("Fresco", "Finalized without closing: %x %x (type = %s).\nStack:\n%s", Integer.valueOf(System.identityHashCode(this)), Integer.valueOf(System.identityHashCode(sharedReference)), obj != null ? obj.getClass().getName() : "<value is null>", CloseableReferenceFactory.getStackTraceString(th));
             }
 
             @Override // com.facebook.common.references.CloseableReference.LeakHandler
@@ -33,11 +33,11 @@ public class CloseableReferenceFactory {
     }
 
     public <U extends Closeable> CloseableReference<U> create(@PropagatesNullable @Nullable U u) {
-        return CloseableReference.m1346of(u, this.mLeakHandler);
+        return CloseableReference.of(u, this.mLeakHandler);
     }
 
     public <T> CloseableReference<T> create(T t, ResourceReleaser<T> resourceReleaser) {
-        return CloseableReference.m1348of(t, resourceReleaser, this.mLeakHandler);
+        return CloseableReference.of(t, resourceReleaser, this.mLeakHandler);
     }
 
     /* JADX INFO: Access modifiers changed from: private */

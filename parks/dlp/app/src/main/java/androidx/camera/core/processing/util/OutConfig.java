@@ -8,7 +8,7 @@ import androidx.camera.core.processing.SurfaceEdge;
 import com.google.auto.value.AutoValue;
 import java.util.UUID;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @AutoValue
 public abstract class OutConfig {
     @NonNull
@@ -30,20 +30,17 @@ public abstract class OutConfig {
     public abstract boolean shouldRespectInputCropRect();
 
     @NonNull
-    /* JADX INFO: renamed from: of */
-    public static OutConfig m65of(@NonNull SurfaceEdge surfaceEdge) {
-        return m63of(surfaceEdge.getTargets(), surfaceEdge.getFormat(), surfaceEdge.getCropRect(), TransformUtils.getRotatedSize(surfaceEdge.getCropRect(), surfaceEdge.getRotationDegrees()), surfaceEdge.getRotationDegrees(), surfaceEdge.isMirroring());
+    public static OutConfig of(@NonNull SurfaceEdge surfaceEdge) {
+        return of(surfaceEdge.getTargets(), surfaceEdge.getFormat(), surfaceEdge.getCropRect(), TransformUtils.getRotatedSize(surfaceEdge.getCropRect(), surfaceEdge.getRotationDegrees()), surfaceEdge.getRotationDegrees(), surfaceEdge.isMirroring());
     }
 
     @NonNull
-    /* JADX INFO: renamed from: of */
-    public static OutConfig m63of(int i, int i2, @NonNull Rect rect, @NonNull Size size, int i3, boolean z) {
-        return m64of(i, i2, rect, size, i3, z, false);
+    public static OutConfig of(int i, int i2, @NonNull Rect rect, @NonNull Size size, int i3, boolean z) {
+        return of(i, i2, rect, size, i3, z, false);
     }
 
     @NonNull
-    /* JADX INFO: renamed from: of */
-    public static OutConfig m64of(int i, int i2, @NonNull Rect rect, @NonNull Size size, int i3, boolean z, boolean z2) {
+    public static OutConfig of(int i, int i2, @NonNull Rect rect, @NonNull Size size, int i3, boolean z, boolean z2) {
         return new AutoValue_OutConfig(UUID.randomUUID(), i, i2, rect, size, i3, z, z2);
     }
 }

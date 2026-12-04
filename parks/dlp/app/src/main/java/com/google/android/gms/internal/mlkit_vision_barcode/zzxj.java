@@ -1,6 +1,6 @@
 package com.google.android.gms.internal.mlkit_vision_barcode;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzxj implements zzeh {
     final /* synthetic */ zzrc zza;
     final /* synthetic */ float zzb;
@@ -18,7 +18,7 @@ final class zzxj implements zzeh {
 
     @Override // com.google.android.gms.internal.mlkit_vision_barcode.zzeh
     public final void zza(Throwable th) {
-        zzxk.zzf.m1450w("AutoZoom", "Unable to set zoom to " + this.zzd, th);
+        zzxk.zzf.w("AutoZoom", "Unable to set zoom to " + this.zzd, th);
         this.zze.zzg.set(false);
     }
 

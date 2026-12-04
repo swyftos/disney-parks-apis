@@ -1,9 +1,8 @@
 package com.google.android.material.color.utilities;
 
 import androidx.annotation.RestrictTo;
-import androidx.camera.video.AudioStats;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public final class Contrast {
     public static final double RATIO_30 = 3.0d;
@@ -25,17 +24,17 @@ public final class Contrast {
     }
 
     public static double lighter(double d, double d2) {
-        if (d >= AudioStats.AUDIO_AMPLITUDE_NONE && d <= 100.0d) {
+        if (d >= 0.0d && d <= 100.0d) {
             double dYFromLstar = ColorUtils.yFromLstar(d);
             double d3 = ((dYFromLstar + 5.0d) * d2) - 5.0d;
-            if (d3 >= AudioStats.AUDIO_AMPLITUDE_NONE && d3 <= 100.0d) {
+            if (d3 >= 0.0d && d3 <= 100.0d) {
                 double dRatioOfYs = ratioOfYs(d3, dYFromLstar);
                 double dAbs = Math.abs(dRatioOfYs - d2);
                 if (dRatioOfYs < d2 && dAbs > 0.04d) {
                     return -1.0d;
                 }
                 double dLstarFromY = ColorUtils.lstarFromY(d3) + 0.4d;
-                if (dLstarFromY >= AudioStats.AUDIO_AMPLITUDE_NONE && dLstarFromY <= 100.0d) {
+                if (dLstarFromY >= 0.0d && dLstarFromY <= 100.0d) {
                     return dLstarFromY;
                 }
             }
@@ -45,24 +44,24 @@ public final class Contrast {
 
     public static double lighterUnsafe(double d, double d2) {
         double dLighter = lighter(d, d2);
-        if (dLighter < AudioStats.AUDIO_AMPLITUDE_NONE) {
+        if (dLighter < 0.0d) {
             return 100.0d;
         }
         return dLighter;
     }
 
     public static double darker(double d, double d2) {
-        if (d >= AudioStats.AUDIO_AMPLITUDE_NONE && d <= 100.0d) {
+        if (d >= 0.0d && d <= 100.0d) {
             double dYFromLstar = ColorUtils.yFromLstar(d);
             double d3 = ((dYFromLstar + 5.0d) / d2) - 5.0d;
-            if (d3 >= AudioStats.AUDIO_AMPLITUDE_NONE && d3 <= 100.0d) {
+            if (d3 >= 0.0d && d3 <= 100.0d) {
                 double dRatioOfYs = ratioOfYs(dYFromLstar, d3);
                 double dAbs = Math.abs(dRatioOfYs - d2);
                 if (dRatioOfYs < d2 && dAbs > 0.04d) {
                     return -1.0d;
                 }
                 double dLstarFromY = ColorUtils.lstarFromY(d3) - 0.4d;
-                if (dLstarFromY >= AudioStats.AUDIO_AMPLITUDE_NONE && dLstarFromY <= 100.0d) {
+                if (dLstarFromY >= 0.0d && dLstarFromY <= 100.0d) {
                     return dLstarFromY;
                 }
             }
@@ -71,6 +70,6 @@ public final class Contrast {
     }
 
     public static double darkerUnsafe(double d, double d2) {
-        return Math.max(AudioStats.AUDIO_AMPLITUDE_NONE, darker(d, d2));
+        return Math.max(0.0d, darker(d, d2));
     }
 }

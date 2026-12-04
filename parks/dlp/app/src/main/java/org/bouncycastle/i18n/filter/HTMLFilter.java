@@ -1,6 +1,8 @@
 package org.bouncycastle.i18n.filter;
 
-/* JADX INFO: loaded from: classes6.dex */
+import org.bouncycastle.asn1.eac.EACTags;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class HTMLFilter implements Filter {
     @Override // org.bouncycastle.i18n.filter.Filter
     public String doFilter(String str) {
@@ -34,11 +36,11 @@ public class HTMLFilter implements Filter {
                         i = i2 + 1;
                         str2 = "&#37";
                         break;
-                    case '&':
+                    case EACTags.CARD_EFFECTIVE_DATE /* 38 */:
                         i = i2 + 1;
                         str2 = "&#38";
                         break;
-                    case '\'':
+                    case EACTags.INTERCHANGE_CONTROL /* 39 */:
                         i = i2 + 1;
                         str2 = "&#39";
                         break;
@@ -46,7 +48,7 @@ public class HTMLFilter implements Filter {
                         i = i2 + 1;
                         str2 = "&#40";
                         break;
-                    case ')':
+                    case EACTags.INTERCHANGE_PROFILE /* 41 */:
                         i = i2 + 1;
                         str2 = "&#41";
                         break;

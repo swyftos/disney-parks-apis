@@ -17,7 +17,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class ContentInfoCompat {
     public static final int FLAG_CONVERT_TO_PLAIN_TEXT = 1;
     public static final int SOURCE_APP = 0;
@@ -108,7 +108,7 @@ public final class ContentInfoCompat {
     public ContentInfo toContentInfo() {
         ContentInfo wrapped = this.mCompat.getWrapped();
         Objects.requireNonNull(wrapped);
-        return ContentInfoCompat$$ExternalSyntheticApiModelOutline0.m134m(wrapped);
+        return ContentInfoCompat$$ExternalSyntheticApiModelOutline0.m(wrapped);
     }
 
     public String toString() {
@@ -292,7 +292,7 @@ public final class ContentInfoCompat {
         private final ContentInfo mWrapped;
 
         Compat31Impl(ContentInfo contentInfo) {
-            this.mWrapped = ContentInfoCompat$$ExternalSyntheticApiModelOutline0.m134m(Preconditions.checkNotNull(contentInfo));
+            this.mWrapped = ContentInfoCompat$$ExternalSyntheticApiModelOutline0.m(Preconditions.checkNotNull(contentInfo));
         }
 
         @Override // androidx.core.view.ContentInfoCompat.Compat
@@ -434,12 +434,12 @@ public final class ContentInfoCompat {
         private final ContentInfo.Builder mPlatformBuilder;
 
         BuilderCompat31Impl(ClipData clipData, int i) {
-            this.mPlatformBuilder = AbstractC0484xffe8451d.m141m(clipData, i);
+            this.mPlatformBuilder = ContentInfoCompat$BuilderCompat31Impl$$ExternalSyntheticApiModelOutline6.m(clipData, i);
         }
 
         BuilderCompat31Impl(ContentInfoCompat contentInfoCompat) {
-            AbstractC0486xffe8451f.m143m();
-            this.mPlatformBuilder = AbstractC0485xffe8451e.m142m(contentInfoCompat.toContentInfo());
+            ContentInfoCompat$BuilderCompat31Impl$$ExternalSyntheticApiModelOutline8.m();
+            this.mPlatformBuilder = ContentInfoCompat$BuilderCompat31Impl$$ExternalSyntheticApiModelOutline7.m(contentInfoCompat.toContentInfo());
         }
 
         @Override // androidx.core.view.ContentInfoCompat.BuilderCompat

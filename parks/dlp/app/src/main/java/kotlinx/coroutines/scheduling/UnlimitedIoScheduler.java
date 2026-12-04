@@ -4,7 +4,7 @@ import kotlin.coroutines.CoroutineContext;
 import kotlinx.coroutines.CoroutineDispatcher;
 import kotlinx.coroutines.internal.LimitedDispatcherKt;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class UnlimitedIoScheduler extends CoroutineDispatcher {
     public static final UnlimitedIoScheduler INSTANCE = new UnlimitedIoScheduler();
 
@@ -18,7 +18,7 @@ final class UnlimitedIoScheduler extends CoroutineDispatcher {
 
     @Override // kotlinx.coroutines.CoroutineDispatcher
     /* JADX INFO: renamed from: dispatch */
-    public void mo5990dispatch(CoroutineContext coroutineContext, Runnable runnable) {
+    public void mo304dispatch(CoroutineContext coroutineContext, Runnable runnable) {
         DefaultScheduler.INSTANCE.dispatchWithContext$kotlinx_coroutines_core(runnable, true, false);
     }
 

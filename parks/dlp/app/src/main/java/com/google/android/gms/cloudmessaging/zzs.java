@@ -2,7 +2,7 @@ package com.google.android.gms.cloudmessaging;
 
 import android.os.Bundle;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzs extends zzq {
     zzs(int i, int i2, Bundle bundle) {
         super(i, 1, bundle);

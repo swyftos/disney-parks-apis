@@ -5,10 +5,10 @@ import com.airbnb.lottie.model.content.BlurEffect;
 import com.airbnb.lottie.parser.moshi.JsonReader;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 abstract class BlurEffectParser {
-    private static final JsonReader.Options BLUR_EFFECT_NAMES = JsonReader.Options.m434of("ef");
-    private static final JsonReader.Options INNER_BLUR_EFFECT_NAMES = JsonReader.Options.m434of("ty", "v");
+    private static final JsonReader.Options BLUR_EFFECT_NAMES = JsonReader.Options.of("ef");
+    private static final JsonReader.Options INNER_BLUR_EFFECT_NAMES = JsonReader.Options.of("ty", "v");
 
     static BlurEffect parse(JsonReader jsonReader, LottieComposition lottieComposition) throws IOException {
         BlurEffect blurEffect = null;

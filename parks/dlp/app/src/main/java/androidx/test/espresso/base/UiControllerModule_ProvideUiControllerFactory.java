@@ -4,7 +4,7 @@ import androidx.test.espresso.UiController;
 import androidx.test.espresso.core.internal.deps.dagger.internal.Preconditions;
 import javax.inject.Provider;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class UiControllerModule_ProvideUiControllerFactory implements Provider<UiController> {
     private final UiControllerModule module;
     private final Provider uiControllerImplProvider;
@@ -22,10 +22,8 @@ public final class UiControllerModule_ProvideUiControllerFactory implements Prov
         return (UiController) Preconditions.checkNotNullFromProvides(uiControllerModule.provideUiController((UiControllerImpl) obj));
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // javax.inject.Provider
-    /* JADX INFO: renamed from: get */
-    public UiController get2() {
-        return provideUiController(this.module, this.uiControllerImplProvider.get2());
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public UiController m61get() {
+        return provideUiController(this.module, this.uiControllerImplProvider.get());
     }
 }

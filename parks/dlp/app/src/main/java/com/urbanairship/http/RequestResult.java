@@ -3,15 +3,12 @@ package com.urbanairship.http;
 import android.net.Uri;
 import androidx.annotation.RestrictTo;
 import androidx.annotation.VisibleForTesting;
-import androidx.exifinterface.media.ExifInterface;
-import ch.qos.logback.core.CoreConstants;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
 import com.urbanairship.UALog;
-import com.urbanairship.actions.RateAppAction;
 import com.urbanairship.json.matchers.ExactValueMatcher;
 import com.urbanairship.util.Clock;
 import com.urbanairship.util.DateUtils;
 import com.urbanairship.util.UAHttpStatusUtil;
+import expo.modules.interfaces.permissions.PermissionsResponse;
 import java.text.ParseException;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
@@ -22,8 +19,8 @@ import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000X\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010$\n\u0002\b\u0002\n\u0002\u0010\u0003\n\u0002\b\t\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0012\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0087\b\u0018\u0000*\u0004\b\u0000\u0010\u00012\u00020\u0002B9\b\u0016\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\b\u0010\u0005\u001a\u0004\u0018\u00018\u0000\u0012\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007\u0012\u0014\u0010\b\u001a\u0010\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020\u0007\u0018\u00010\t¢\u0006\u0002\u0010\nB\u000f\b\u0016\u0012\u0006\u0010\u000b\u001a\u00020\f¢\u0006\u0002\u0010\rBG\u0012\n\b\u0002\u0010\u0003\u001a\u0004\u0018\u00010\u0004\u0012\n\b\u0002\u0010\u0005\u001a\u0004\u0018\u00018\u0000\u0012\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007\u0012\u0014\u0010\b\u001a\u0010\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020\u0007\u0018\u00010\t\u0012\b\u0010\u000b\u001a\u0004\u0018\u00010\f¢\u0006\u0002\u0010\u000eJ\u0010\u0010%\u001a\u0004\u0018\u00010\u0004HÆ\u0003¢\u0006\u0002\u0010 J\u0010\u0010&\u001a\u0004\u0018\u00018\u0000HÆ\u0003¢\u0006\u0002\u0010#J\u000b\u0010'\u001a\u0004\u0018\u00010\u0007HÆ\u0003J\u0017\u0010(\u001a\u0010\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020\u0007\u0018\u00010\tHÆ\u0003J\u000b\u0010)\u001a\u0004\u0018\u00010\fHÆ\u0003J\\\u0010*\u001a\b\u0012\u0004\u0012\u00028\u00000\u00002\n\b\u0002\u0010\u0003\u001a\u0004\u0018\u00010\u00042\n\b\u0002\u0010\u0005\u001a\u0004\u0018\u00018\u00002\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u00072\u0016\b\u0002\u0010\b\u001a\u0010\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020\u0007\u0018\u00010\t2\n\b\u0002\u0010\u000b\u001a\u0004\u0018\u00010\fHÆ\u0001¢\u0006\u0002\u0010+J\u0013\u0010,\u001a\u00020\u00162\b\u0010-\u001a\u0004\u0018\u00010\u0002HÖ\u0003J\u0016\u0010.\u001a\u00020/2\u0006\u00100\u001a\u0002012\u0006\u00102\u001a\u00020/J \u0010.\u001a\u00020/2\u0006\u00100\u001a\u0002012\u0006\u00102\u001a\u00020/2\u0006\u00103\u001a\u000204H\u0007J\t\u00105\u001a\u00020\u0004HÖ\u0001J*\u00106\u001a\b\u0012\u0004\u0012\u0002H70\u0000\"\u0004\b\u0001\u001072\u0016\u00108\u001a\u0012\u0012\u0006\u0012\u0004\u0018\u00018\u0000\u0012\u0006\u0012\u0004\u0018\u0001H709J\t\u0010:\u001a\u00020\u0007HÖ\u0001R\u0013\u0010\u0006\u001a\u0004\u0018\u00010\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u0013\u0010\u000b\u001a\u0004\u0018\u00010\f¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R\u001f\u0010\b\u001a\u0010\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020\u0007\u0018\u00010\t¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014R\u0011\u0010\u0015\u001a\u00020\u00168F¢\u0006\u0006\u001a\u0004\b\u0015\u0010\u0017R\u0011\u0010\u0018\u001a\u00020\u00168F¢\u0006\u0006\u001a\u0004\b\u0018\u0010\u0017R\u0011\u0010\u0019\u001a\u00020\u00168F¢\u0006\u0006\u001a\u0004\b\u0019\u0010\u0017R\u0011\u0010\u001a\u001a\u00020\u00168F¢\u0006\u0006\u001a\u0004\b\u001a\u0010\u0017R\u0013\u0010\u001b\u001a\u0004\u0018\u00010\u001c8F¢\u0006\u0006\u001a\u0004\b\u001d\u0010\u001eR\u0015\u0010\u0003\u001a\u0004\u0018\u00010\u0004¢\u0006\n\n\u0002\u0010!\u001a\u0004\b\u001f\u0010 R\u0015\u0010\u0005\u001a\u0004\u0018\u00018\u0000¢\u0006\n\n\u0002\u0010$\u001a\u0004\b\"\u0010#¨\u0006;"}, m1836d2 = {"Lcom/urbanairship/http/RequestResult;", ExifInterface.GPS_DIRECTION_TRUE, "", "status", "", "value", RateAppAction.BODY_KEY, "", "headers", "", "(ILjava/lang/Object;Ljava/lang/String;Ljava/util/Map;)V", "exception", "", "(Ljava/lang/Throwable;)V", "(Ljava/lang/Integer;Ljava/lang/Object;Ljava/lang/String;Ljava/util/Map;Ljava/lang/Throwable;)V", "getBody", "()Ljava/lang/String;", "getException", "()Ljava/lang/Throwable;", "getHeaders", "()Ljava/util/Map;", "isClientError", "", "()Z", "isServerError", "isSuccessful", "isTooManyRequestsError", "locationHeader", "Landroid/net/Uri;", "getLocationHeader", "()Landroid/net/Uri;", "getStatus", "()Ljava/lang/Integer;", "Ljava/lang/Integer;", "getValue", "()Ljava/lang/Object;", "Ljava/lang/Object;", "component1", "component2", "component3", "component4", "component5", "copy", "(Ljava/lang/Integer;Ljava/lang/Object;Ljava/lang/String;Ljava/util/Map;Ljava/lang/Throwable;)Lcom/urbanairship/http/RequestResult;", ExactValueMatcher.EQUALS_VALUE_KEY, ETCPaymentMethod.OTHER, "getRetryAfterHeader", "", "timeUnit", "Ljava/util/concurrent/TimeUnit;", "defaultValue", "clock", "Lcom/urbanairship/util/Clock;", "hashCode", "map", "R", "mapper", "Lkotlin/Function1;", "toString", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u0000X\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010$\n\u0002\b\u0002\n\u0002\u0010\u0003\n\u0002\b\t\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0012\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0087\b\u0018\u0000*\u0004\b\u0000\u0010\u00012\u00020\u0002B9\b\u0016\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\b\u0010\u0005\u001a\u0004\u0018\u00018\u0000\u0012\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007\u0012\u0014\u0010\b\u001a\u0010\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020\u0007\u0018\u00010\t¢\u0006\u0002\u0010\nB\u000f\b\u0016\u0012\u0006\u0010\u000b\u001a\u00020\f¢\u0006\u0002\u0010\rBG\u0012\n\b\u0002\u0010\u0003\u001a\u0004\u0018\u00010\u0004\u0012\n\b\u0002\u0010\u0005\u001a\u0004\u0018\u00018\u0000\u0012\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007\u0012\u0014\u0010\b\u001a\u0010\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020\u0007\u0018\u00010\t\u0012\b\u0010\u000b\u001a\u0004\u0018\u00010\f¢\u0006\u0002\u0010\u000eJ\u0010\u0010%\u001a\u0004\u0018\u00010\u0004HÆ\u0003¢\u0006\u0002\u0010 J\u0010\u0010&\u001a\u0004\u0018\u00018\u0000HÆ\u0003¢\u0006\u0002\u0010#J\u000b\u0010'\u001a\u0004\u0018\u00010\u0007HÆ\u0003J\u0017\u0010(\u001a\u0010\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020\u0007\u0018\u00010\tHÆ\u0003J\u000b\u0010)\u001a\u0004\u0018\u00010\fHÆ\u0003J\\\u0010*\u001a\b\u0012\u0004\u0012\u00028\u00000\u00002\n\b\u0002\u0010\u0003\u001a\u0004\u0018\u00010\u00042\n\b\u0002\u0010\u0005\u001a\u0004\u0018\u00018\u00002\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u00072\u0016\b\u0002\u0010\b\u001a\u0010\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020\u0007\u0018\u00010\t2\n\b\u0002\u0010\u000b\u001a\u0004\u0018\u00010\fHÆ\u0001¢\u0006\u0002\u0010+J\u0013\u0010,\u001a\u00020\u00162\b\u0010-\u001a\u0004\u0018\u00010\u0002HÖ\u0003J\u0016\u0010.\u001a\u00020/2\u0006\u00100\u001a\u0002012\u0006\u00102\u001a\u00020/J \u0010.\u001a\u00020/2\u0006\u00100\u001a\u0002012\u0006\u00102\u001a\u00020/2\u0006\u00103\u001a\u000204H\u0007J\t\u00105\u001a\u00020\u0004HÖ\u0001J*\u00106\u001a\b\u0012\u0004\u0012\u0002H70\u0000\"\u0004\b\u0001\u001072\u0016\u00108\u001a\u0012\u0012\u0006\u0012\u0004\u0018\u00018\u0000\u0012\u0006\u0012\u0004\u0018\u0001H709J\t\u0010:\u001a\u00020\u0007HÖ\u0001R\u0013\u0010\u0006\u001a\u0004\u0018\u00010\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u0013\u0010\u000b\u001a\u0004\u0018\u00010\f¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R\u001f\u0010\b\u001a\u0010\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020\u0007\u0018\u00010\t¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014R\u0011\u0010\u0015\u001a\u00020\u00168F¢\u0006\u0006\u001a\u0004\b\u0015\u0010\u0017R\u0011\u0010\u0018\u001a\u00020\u00168F¢\u0006\u0006\u001a\u0004\b\u0018\u0010\u0017R\u0011\u0010\u0019\u001a\u00020\u00168F¢\u0006\u0006\u001a\u0004\b\u0019\u0010\u0017R\u0011\u0010\u001a\u001a\u00020\u00168F¢\u0006\u0006\u001a\u0004\b\u001a\u0010\u0017R\u0013\u0010\u001b\u001a\u0004\u0018\u00010\u001c8F¢\u0006\u0006\u001a\u0004\b\u001d\u0010\u001eR\u0015\u0010\u0003\u001a\u0004\u0018\u00010\u0004¢\u0006\n\n\u0002\u0010!\u001a\u0004\b\u001f\u0010 R\u0015\u0010\u0005\u001a\u0004\u0018\u00018\u0000¢\u0006\n\n\u0002\u0010$\u001a\u0004\b\"\u0010#¨\u0006;"}, d2 = {"Lcom/urbanairship/http/RequestResult;", "T", "", PermissionsResponse.STATUS_KEY, "", "value", "body", "", "headers", "", "(ILjava/lang/Object;Ljava/lang/String;Ljava/util/Map;)V", "exception", "", "(Ljava/lang/Throwable;)V", "(Ljava/lang/Integer;Ljava/lang/Object;Ljava/lang/String;Ljava/util/Map;Ljava/lang/Throwable;)V", "getBody", "()Ljava/lang/String;", "getException", "()Ljava/lang/Throwable;", "getHeaders", "()Ljava/util/Map;", "isClientError", "", "()Z", "isServerError", "isSuccessful", "isTooManyRequestsError", "locationHeader", "Landroid/net/Uri;", "getLocationHeader", "()Landroid/net/Uri;", "getStatus", "()Ljava/lang/Integer;", "Ljava/lang/Integer;", "getValue", "()Ljava/lang/Object;", "Ljava/lang/Object;", "component1", "component2", "component3", "component4", "component5", "copy", "(Ljava/lang/Integer;Ljava/lang/Object;Ljava/lang/String;Ljava/util/Map;Ljava/lang/Throwable;)Lcom/urbanairship/http/RequestResult;", ExactValueMatcher.EQUALS_VALUE_KEY, "other", "getRetryAfterHeader", "", "timeUnit", "Ljava/util/concurrent/TimeUnit;", "defaultValue", "clock", "Lcom/urbanairship/util/Clock;", "hashCode", "map", "R", "mapper", "Lkotlin/Function1;", "toString", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public final /* data */ class RequestResult<T> {
     private final String body;
@@ -114,7 +111,7 @@ public final /* data */ class RequestResult<T> {
 
     @NotNull
     public String toString() {
-        return "RequestResult(status=" + this.status + ", value=" + this.value + ", body=" + this.body + ", headers=" + this.headers + ", exception=" + this.exception + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+        return "RequestResult(status=" + this.status + ", value=" + this.value + ", body=" + this.body + ", headers=" + this.headers + ", exception=" + this.exception + ')';
     }
 
     public RequestResult(@Nullable Integer num, @Nullable T t, @Nullable String str, @Nullable Map<String, String> map, @Nullable Throwable th) {
@@ -200,7 +197,7 @@ public final /* data */ class RequestResult<T> {
         try {
             return Uri.parse(str);
         } catch (Exception unused) {
-            UALog.m1744e("Failed to parse location header.", new Object[0]);
+            UALog.e("Failed to parse location header.", new Object[0]);
             return null;
         }
     }
@@ -214,7 +211,7 @@ public final /* data */ class RequestResult<T> {
 
     /* JADX WARN: Code restructure failed: missing block: B:4:0x000e, code lost:
     
-        r4 = (java.lang.String) r4.get(com.google.common.net.HttpHeaders.RETRY_AFTER);
+        r4 = (java.lang.String) r4.get("Retry-After");
      */
     @VisibleForTesting
     /*
@@ -229,11 +226,11 @@ public final /* data */ class RequestResult<T> {
             try {
                 try {
                     return timeUnit.convert(DateUtils.parseIso8601(str) - clock.currentTimeMillis(), TimeUnit.MILLISECONDS);
-                } catch (Exception unused) {
-                    UALog.m1744e("Invalid RetryAfter header %s", str);
+                } catch (ParseException unused) {
+                    return timeUnit.convert(Long.parseLong(str), TimeUnit.SECONDS);
                 }
-            } catch (ParseException unused2) {
-                return timeUnit.convert(Long.parseLong(str), TimeUnit.SECONDS);
+            } catch (Exception unused2) {
+                UALog.e("Invalid RetryAfter header %s", new Object[]{str});
             }
         }
         return defaultValue;

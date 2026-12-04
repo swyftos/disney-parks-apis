@@ -9,27 +9,23 @@ import kotlinx.serialization.Serializable;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @Serializable
 public final class LogXpf {
 
     @NotNull
-    public static final C2411a Companion = new C2411a();
+    public static final a Companion = new a();
 
-    /* JADX INFO: renamed from: a */
     @Nullable
-    public final String f1250a;
+    public final String a;
 
-    /* JADX INFO: renamed from: b */
     @Nullable
-    public final String f1251b;
+    public final String b;
 
-    /* JADX INFO: renamed from: c */
     @Nullable
-    public final String f1252c;
+    public final String c;
 
-    /* JADX INFO: renamed from: com.contentsquare.android.internal.core.logmonitor.processing.LogXpf$a */
-    public static final class C2411a {
+    public static final class a {
         @NotNull
         public final KSerializer<LogXpf> serializer() {
             return LogXpf$$serializer.INSTANCE;
@@ -37,33 +33,33 @@ public final class LogXpf {
     }
 
     public LogXpf() {
-        this.f1250a = null;
-        this.f1251b = null;
-        this.f1252c = null;
+        this.a = null;
+        this.b = null;
+        this.c = null;
     }
 
     @Deprecated(level = DeprecationLevel.HIDDEN, message = "This synthesized declaration should not be used directly", replaceWith = @ReplaceWith(expression = "", imports = {}))
     public LogXpf(int i, String str, String str2, @SerialName("bridge_version") String str3) {
         if ((i & 1) == 0) {
-            this.f1250a = null;
+            this.a = null;
         } else {
-            this.f1250a = str;
+            this.a = str;
         }
         if ((i & 2) == 0) {
-            this.f1251b = null;
+            this.b = null;
         } else {
-            this.f1251b = str2;
+            this.b = str2;
         }
         if ((i & 4) == 0) {
-            this.f1252c = null;
+            this.c = null;
         } else {
-            this.f1252c = str3;
+            this.c = str3;
         }
     }
 
     public LogXpf(@Nullable String str, @Nullable String str2, @Nullable String str3) {
-        this.f1250a = str;
-        this.f1251b = str2;
-        this.f1252c = str3;
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
     }
 }

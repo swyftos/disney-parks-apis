@@ -11,7 +11,7 @@ import java.util.IdentityHashMap;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class ConcatAdapterController implements NestedAdapterWrapper.Callback {
     private final ConcatAdapter mConcatAdapter;
     private final ConcatAdapter.Config.StableIdMode mStableIdMode;

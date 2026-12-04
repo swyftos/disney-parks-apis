@@ -20,6 +20,7 @@ import com.google.android.gms.common.api.UnsupportedApiCallException;
 import com.google.android.gms.common.internal.Objects;
 import com.google.android.gms.common.internal.Preconditions;
 import com.google.android.gms.common.util.ArrayUtils;
+import com.google.android.gms.location.DeviceOrientationRequest;
 import com.google.android.gms.tasks.TaskCompletionSource;
 import com.google.errorprone.annotations.ResultIgnorabilityUnspecified;
 import java.util.ArrayList;
@@ -32,7 +33,7 @@ import java.util.Map;
 import java.util.Queue;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class zabq implements GoogleApiClient.ConnectionCallbacks, GoogleApiClient.OnConnectionFailedListener, zau {
     final /* synthetic */ GoogleApiManager zaa;
     private final Api.Client zac;
@@ -63,7 +64,6 @@ public final class zabq implements GoogleApiClient.ConnectionCallbacks, GoogleAp
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private final Feature zaC(Feature[] featureArr) {
         if (featureArr != null && featureArr.length != 0) {
             Feature[] availableFeatures = this.zac.getAvailableFeatures();
@@ -163,7 +163,7 @@ public final class zabq implements GoogleApiClient.ConnectionCallbacks, GoogleAp
         this.zae.zae(i, this.zac.getLastDisconnectMessage());
         ApiKey apiKey = this.zad;
         GoogleApiManager googleApiManager = this.zaa;
-        googleApiManager.zar.sendMessageDelayed(Message.obtain(googleApiManager.zar, 9, apiKey), 5000L);
+        googleApiManager.zar.sendMessageDelayed(Message.obtain(googleApiManager.zar, 9, apiKey), DeviceOrientationRequest.OUTPUT_PERIOD_FAST);
         ApiKey apiKey2 = this.zad;
         GoogleApiManager googleApiManager2 = this.zaa;
         googleApiManager2.zar.sendMessageDelayed(Message.obtain(googleApiManager2.zar, 11, apiKey2), 120000L);
@@ -223,12 +223,12 @@ public final class zabq implements GoogleApiClient.ConnectionCallbacks, GoogleAp
             zabs zabsVar2 = (zabs) this.zak.get(iIndexOf);
             this.zaa.zar.removeMessages(15, zabsVar2);
             GoogleApiManager googleApiManager = this.zaa;
-            googleApiManager.zar.sendMessageDelayed(Message.obtain(googleApiManager.zar, 15, zabsVar2), 5000L);
+            googleApiManager.zar.sendMessageDelayed(Message.obtain(googleApiManager.zar, 15, zabsVar2), DeviceOrientationRequest.OUTPUT_PERIOD_FAST);
             return false;
         }
         this.zak.add(zabsVar);
         GoogleApiManager googleApiManager2 = this.zaa;
-        googleApiManager2.zar.sendMessageDelayed(Message.obtain(googleApiManager2.zar, 15, zabsVar), 5000L);
+        googleApiManager2.zar.sendMessageDelayed(Message.obtain(googleApiManager2.zar, 15, zabsVar), DeviceOrientationRequest.OUTPUT_PERIOD_FAST);
         GoogleApiManager googleApiManager3 = this.zaa;
         googleApiManager3.zar.sendMessageDelayed(Message.obtain(googleApiManager3.zar, 16, zabsVar), 120000L);
         ConnectionResult connectionResult = new ConnectionResult(2, null);
@@ -471,7 +471,7 @@ public final class zabq implements GoogleApiClient.ConnectionCallbacks, GoogleAp
             return;
         }
         GoogleApiManager googleApiManager2 = this.zaa;
-        googleApiManager2.zar.sendMessageDelayed(Message.obtain(googleApiManager2.zar, 9, this.zad), 5000L);
+        googleApiManager2.zar.sendMessageDelayed(Message.obtain(googleApiManager2.zar, 9, this.zad), DeviceOrientationRequest.OUTPUT_PERIOD_FAST);
     }
 
     @WorkerThread

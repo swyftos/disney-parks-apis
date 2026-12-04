@@ -15,7 +15,7 @@ import kotlin.sequences.Sequence;
 import org.jetbrains.annotations.NotNull;
 
 /* JADX INFO: Access modifiers changed from: package-private */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class MapsKt__MapsKt extends MapsKt__MapsJVMKt {
     @NotNull
     public static <K, V> Map<K, V> emptyMap() {
@@ -124,8 +124,10 @@ public abstract class MapsKt__MapsKt extends MapsKt__MapsJVMKt {
     public static final <K, V> void putAll(@NotNull Map<? super K, ? super V> map, @NotNull Sequence<? extends Pair<? extends K, ? extends V>> pairs) {
         Intrinsics.checkNotNullParameter(map, "<this>");
         Intrinsics.checkNotNullParameter(pairs, "pairs");
-        for (Pair<? extends K, ? extends V> pair : pairs) {
-            map.put(pair.component1(), pair.component2());
+        Iterator it = pairs.iterator();
+        while (it.hasNext()) {
+            Pair pair = (Pair) it.next();
+            map.put((Object) pair.component1(), (Object) pair.component2());
         }
     }
 

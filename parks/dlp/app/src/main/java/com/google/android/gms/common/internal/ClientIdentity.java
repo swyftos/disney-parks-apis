@@ -9,7 +9,7 @@ import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @KeepForSdk
 @SafeParcelable.Class(creator = "ClientIdentityCreator")
 @SafeParcelable.Reserved({1000})
@@ -21,15 +21,15 @@ public class ClientIdentity extends AbstractSafeParcelable {
 
     @Nullable
     @KeepForSdk
-    @SafeParcelable.Field(defaultValueUnchecked = "null", m1451id = 2)
+    @SafeParcelable.Field(defaultValueUnchecked = "null", id = 2)
     public final String packageName;
 
     @KeepForSdk
-    @SafeParcelable.Field(defaultValueUnchecked = "0", m1451id = 1)
+    @SafeParcelable.Field(defaultValueUnchecked = "0", id = 1)
     public final int uid;
 
     @SafeParcelable.Constructor
-    public ClientIdentity(@SafeParcelable.Param(m1452id = 1) int i, @Nullable @SafeParcelable.Param(m1452id = 2) String str) {
+    public ClientIdentity(@SafeParcelable.Param(id = 1) int i, @Nullable @SafeParcelable.Param(id = 2) String str) {
         this.uid = i;
         this.packageName = str;
     }

@@ -3,18 +3,17 @@ package com.google.android.gms.common.util;
 import android.text.TextUtils;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import ch.qos.logback.classic.net.SyslogAppender;
+import com.facebook.react.views.textinput.ReactEditTextInputConnectionWrapper;
 import com.google.android.gms.common.annotation.KeepForSdk;
 import com.google.android.gms.common.internal.Preconditions;
 import java.util.Iterator;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import org.apache.commons.lang3.StringUtils;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @KeepForSdk
 public final class JsonUtils {
     private static final Pattern zza = Pattern.compile("\\\\.");
@@ -138,14 +137,14 @@ public final class JsonUtils {
             } else if (cCharAt == 'f') {
                 matcher.appendReplacement(stringBuffer, "\f");
             } else if (cCharAt == 'n') {
-                matcher.appendReplacement(stringBuffer, "\n");
+                matcher.appendReplacement(stringBuffer, ReactEditTextInputConnectionWrapper.NEWLINE_RAW_VALUE);
             } else if (cCharAt == 'r') {
-                matcher.appendReplacement(stringBuffer, StringUtils.f3984CR);
+                matcher.appendReplacement(stringBuffer, "\r");
             } else {
                 if (cCharAt != 't') {
                     throw new IllegalStateException("Found an escaped character that should never be.");
                 }
-                matcher.appendReplacement(stringBuffer, SyslogAppender.DEFAULT_STACKTRACE_PATTERN);
+                matcher.appendReplacement(stringBuffer, "\t");
             }
         }
         if (stringBuffer == null) {

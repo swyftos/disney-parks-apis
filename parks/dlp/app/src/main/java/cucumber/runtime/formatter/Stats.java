@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class Stats implements EventListener, ColorAware, StrictAware {
     static final long ONE_MINUTE;
     static final long ONE_SECOND;
@@ -134,8 +134,8 @@ public class Stats implements EventListener, ColorAware, StrictAware {
         this.totalDuration = l.longValue() - this.startTime;
     }
 
-    /* JADX INFO: renamed from: cucumber.runtime.formatter.Stats$5 */
-    static /* synthetic */ class C60415 {
+    /* JADX INFO: renamed from: cucumber.runtime.formatter.Stats$5, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass5 {
         static final /* synthetic */ int[] $SwitchMap$cucumber$api$Result$Type;
 
         static {
@@ -165,7 +165,7 @@ public class Stats implements EventListener, ColorAware, StrictAware {
     }
 
     private void addResultToSubCount(SubCounts subCounts, Result.Type type) {
-        int i = C60415.$SwitchMap$cucumber$api$Result$Type[type.ordinal()];
+        int i = AnonymousClass5.$SwitchMap$cucumber$api$Result$Type[type.ordinal()];
         if (i == 1) {
             subCounts.failed++;
             return;
@@ -189,7 +189,7 @@ public class Stats implements EventListener, ColorAware, StrictAware {
 
     void addScenario(Result.Type type, String str) {
         addResultToSubCount(this.scenarioSubCounts, type);
-        int i = C60415.$SwitchMap$cucumber$api$Result$Type[type.ordinal()];
+        int i = AnonymousClass5.$SwitchMap$cucumber$api$Result$Type[type.ordinal()];
         if (i == 1) {
             this.failedScenarios.add(str);
             return;

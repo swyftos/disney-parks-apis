@@ -4,10 +4,9 @@ import androidx.media3.common.audio.AudioProcessor;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.nio.ByteBuffer;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class SilenceSkippingAudioProcessor extends androidx.media3.common.audio.BaseAudioProcessor {
     public static final long DEFAULT_MAX_SILENCE_TO_KEEP_DURATION_US = 2000000;
@@ -51,7 +50,7 @@ public final class SilenceSkippingAudioProcessor extends androidx.media3.common.
         this.outputSilenceFramesSinceNoise = 0;
         this.maybeSilenceBufferStartIndex = 0;
         this.maybeSilenceBufferContentsSize = 0;
-        if (f >= BitmapDescriptorFactory.HUE_RED && f <= 1.0f) {
+        if (f >= 0.0f && f <= 1.0f) {
             z = true;
         }
         Assertions.checkArgument(z);

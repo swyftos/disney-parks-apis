@@ -1,8 +1,5 @@
 package com.contentsquare.android.core.utils;
 
-import androidx.camera.video.AudioStats;
-import androidx.exifinterface.media.ExifInterface;
-import com.facebook.common.callercontext.ContextChain;
 import java.util.List;
 import kotlin.Metadata;
 import kotlin.collections.CollectionsKt;
@@ -11,8 +8,8 @@ import kotlin.jvm.internal.Reflection;
 import kotlin.jvm.internal.SourceDebugExtension;
 import kotlin.reflect.KClass;
 
-/* JADX INFO: loaded from: classes2.dex */
-@Metadata(m1835d1 = {"\u0000\u001c\n\u0002\b\u0002\n\u0002\u0010\u0004\n\u0002\u0010\u0006\n\u0002\b\u0003\n\u0002\u0010\u000f\n\u0002\u0010 \n\u0002\b\u0004\u001a\u001e\u0010\u0000\u001a\u0002H\u0001\"\n\b\u0000\u0010\u0001\u0018\u0001*\u00020\u0002*\u00020\u0003H\u0086\b¢\u0006\u0002\u0010\u0004\u001a)\u0010\u0005\u001a\u00020\u0003\"\u0014\b\u0000\u0010\u0006\u0018\u0001*\u00020\u0002*\b\u0012\u0004\u0012\u0002H\u00060\u0007*\b\u0012\u0004\u0012\u0002H\u00060\bH\u0086\b\u001a6\u0010\t\u001a\u0002H\u0006\"\u0014\b\u0000\u0010\u0006\u0018\u0001*\u00020\u0002*\b\u0012\u0004\u0012\u0002H\u00060\u0007*\b\u0012\u0004\u0012\u0002H\u00060\b2\u0006\u0010\n\u001a\u00020\u0003H\u0086\b¢\u0006\u0002\u0010\u000b¨\u0006\f"}, m1836d2 = {"convert", "R", "", "", "(D)Ljava/lang/Number;", "median", ExifInterface.GPS_DIRECTION_TRUE, "", "", "percentile", ContextChain.TAG_PRODUCT, "(Ljava/util/List;D)Ljava/lang/Number;", "core_release"}, m1837k = 2, m1838mv = {1, 8, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@Metadata(d1 = {"\u0000\u001c\n\u0002\b\u0002\n\u0002\u0010\u0004\n\u0002\u0010\u0006\n\u0002\b\u0003\n\u0002\u0010\u000f\n\u0002\u0010 \n\u0002\b\u0004\u001a\u001e\u0010\u0000\u001a\u0002H\u0001\"\n\b\u0000\u0010\u0001\u0018\u0001*\u00020\u0002*\u00020\u0003H\u0086\b¢\u0006\u0002\u0010\u0004\u001a)\u0010\u0005\u001a\u00020\u0003\"\u0014\b\u0000\u0010\u0006\u0018\u0001*\u00020\u0002*\b\u0012\u0004\u0012\u0002H\u00060\u0007*\b\u0012\u0004\u0012\u0002H\u00060\bH\u0086\b\u001a6\u0010\t\u001a\u0002H\u0006\"\u0014\b\u0000\u0010\u0006\u0018\u0001*\u00020\u0002*\b\u0012\u0004\u0012\u0002H\u00060\u0007*\b\u0012\u0004\u0012\u0002H\u00060\b2\u0006\u0010\n\u001a\u00020\u0003H\u0086\b¢\u0006\u0002\u0010\u000b¨\u0006\f"}, d2 = {"convert", "R", "", "", "(D)Ljava/lang/Number;", "median", "T", "", "", "percentile", "p", "(Ljava/util/List;D)Ljava/lang/Number;", "core_release"}, k = 2, mv = {1, 8, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nStatistics.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Statistics.kt\ncom/contentsquare/android/core/utils/StatisticsKt\n*L\n1#1,72:1\n63#1,8:73\n63#1,8:81\n*S KotlinDebug\n*F\n+ 1 Statistics.kt\ncom/contentsquare/android/core/utils/StatisticsKt\n*L\n16#1:73,8\n33#1:81,8\n*E\n"})
 public final class StatisticsKt {
     public static final /* synthetic */ <R extends Number> R convert(double d) {
@@ -48,7 +45,7 @@ public final class StatisticsKt {
         int size = list.size();
         List listSorted = CollectionsKt.sorted(list);
         if (size == 0) {
-            return AudioStats.AUDIO_AMPLITUDE_NONE;
+            return 0.0d;
         }
         if (size == 1) {
             t = list.get(0);
@@ -69,28 +66,28 @@ public final class StatisticsKt {
         T tValueOf2;
         Intrinsics.checkNotNullParameter(list, "<this>");
         if (list.isEmpty()) {
-            Intrinsics.reifiedOperationMarker(4, ExifInterface.GPS_DIRECTION_TRUE);
+            Intrinsics.reifiedOperationMarker(4, "T");
             KClass orCreateKotlinClass = Reflection.getOrCreateKotlinClass(Number.class);
             if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.TYPE))) {
-                tValueOf2 = Integer.valueOf((int) AudioStats.AUDIO_AMPLITUDE_NONE);
+                tValueOf2 = Integer.valueOf((int) 0.0d);
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
-                tValueOf2 = Long.valueOf((long) AudioStats.AUDIO_AMPLITUDE_NONE);
+                tValueOf2 = Long.valueOf((long) 0.0d);
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                tValueOf2 = Float.valueOf((float) AudioStats.AUDIO_AMPLITUDE_NONE);
+                tValueOf2 = Float.valueOf((float) 0.0d);
             } else {
                 Class cls = Double.TYPE;
                 if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(cls))) {
-                    tValueOf2 = Double.valueOf(AudioStats.AUDIO_AMPLITUDE_NONE);
+                    tValueOf2 = Double.valueOf(0.0d);
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Short.TYPE))) {
-                    tValueOf2 = Short.valueOf((short) AudioStats.AUDIO_AMPLITUDE_NONE);
+                    tValueOf2 = Short.valueOf((short) 0.0d);
                 } else {
                     if (!Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Byte.TYPE))) {
                         throw new IllegalArgumentException("Unsupported number type: " + Reflection.getOrCreateKotlinClass(cls).getSimpleName());
                     }
-                    tValueOf2 = Byte.valueOf((byte) AudioStats.AUDIO_AMPLITUDE_NONE);
+                    tValueOf2 = Byte.valueOf((byte) 0.0d);
                 }
             }
-            Intrinsics.reifiedOperationMarker(1, ExifInterface.GPS_DIRECTION_TRUE);
+            Intrinsics.reifiedOperationMarker(1, "T");
             return tValueOf2;
         }
         if (list.size() == 1) {
@@ -107,7 +104,7 @@ public final class StatisticsKt {
             if (d2 < size) {
                 double dDoubleValue = ((Number) listSorted.get(iFloor - 1)).doubleValue();
                 double dDoubleValue2 = dDoubleValue + (d3 * (((Number) listSorted.get(iFloor)).doubleValue() - dDoubleValue));
-                Intrinsics.reifiedOperationMarker(4, ExifInterface.GPS_DIRECTION_TRUE);
+                Intrinsics.reifiedOperationMarker(4, "T");
                 KClass orCreateKotlinClass2 = Reflection.getOrCreateKotlinClass(Number.class);
                 if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.TYPE))) {
                     tValueOf = Integer.valueOf((int) dDoubleValue2);
@@ -128,7 +125,7 @@ public final class StatisticsKt {
                         tValueOf = Byte.valueOf((byte) dDoubleValue2);
                     }
                 }
-                Intrinsics.reifiedOperationMarker(1, ExifInterface.GPS_DIRECTION_TRUE);
+                Intrinsics.reifiedOperationMarker(1, "T");
                 return tValueOf;
             }
             obj = listSorted.get(size - 1);

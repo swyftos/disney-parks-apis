@@ -5,9 +5,8 @@ import java.io.UnsupportedEncodingException;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Iterator;
-import org.slf4j.Marker;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class ByteString implements Iterable<Byte> {
     public static final ByteString EMPTY = new LiteralByteString(new byte[0]);
 
@@ -73,7 +72,7 @@ public abstract class ByteString implements Iterable<Byte> {
             StringBuilder sb = new StringBuilder(53);
             sb.append("ByteString would be too long: ");
             sb.append(size);
-            sb.append(Marker.ANY_NON_NULL_MARKER);
+            sb.append("+");
             sb.append(size2);
             throw new IllegalArgumentException(sb.toString());
         }

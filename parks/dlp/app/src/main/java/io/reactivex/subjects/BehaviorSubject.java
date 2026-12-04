@@ -1,6 +1,6 @@
 package io.reactivex.subjects;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import io.reactivex.Observer;
 import io.reactivex.annotations.CheckReturnValue;
 import io.reactivex.annotations.NonNull;
@@ -17,7 +17,7 @@ import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReadWriteLock;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class BehaviorSubject<T> extends Subject<T> {
     long index;
     final ReadWriteLock lock;
@@ -101,7 +101,7 @@ public final class BehaviorSubject<T> extends Subject<T> {
     @Override // io.reactivex.Observer
     public void onError(Throwable th) {
         ObjectHelper.requireNonNull(th, "onError called with null. Null values are generally not allowed in 2.x operators and sources.");
-        if (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.terminalEvent, null, th)) {
+        if (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.terminalEvent, (Object) null, th)) {
             RxJavaPlugins.onError(th);
             return;
         }
@@ -113,7 +113,7 @@ public final class BehaviorSubject<T> extends Subject<T> {
 
     @Override // io.reactivex.Observer
     public void onComplete() {
-        if (PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.terminalEvent, null, ExceptionHelper.TERMINATED)) {
+        if (PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.terminalEvent, (Object) null, ExceptionHelper.TERMINATED)) {
             Object objComplete = NotificationLite.complete();
             for (BehaviorDisposable behaviorDisposable : terminate(objComplete)) {
                 behaviorDisposable.emitNext(objComplete, this.index);
@@ -204,7 +204,7 @@ public final class BehaviorSubject<T> extends Subject<T> {
             behaviorDisposableArr2 = new BehaviorDisposable[length + 1];
             System.arraycopy(behaviorDisposableArr, 0, behaviorDisposableArr2, 0, length);
             behaviorDisposableArr2[length] = behaviorDisposable;
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.subscribers, behaviorDisposableArr, behaviorDisposableArr2));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.subscribers, behaviorDisposableArr, behaviorDisposableArr2));
         return true;
     }
 
@@ -239,7 +239,7 @@ public final class BehaviorSubject<T> extends Subject<T> {
                 System.arraycopy(behaviorDisposableArr, i + 1, behaviorDisposableArr3, i, (length - i) - 1);
                 behaviorDisposableArr2 = behaviorDisposableArr3;
             }
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.subscribers, behaviorDisposableArr, behaviorDisposableArr2));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.subscribers, behaviorDisposableArr, behaviorDisposableArr2));
     }
 
     BehaviorDisposable[] terminate(Object obj) {

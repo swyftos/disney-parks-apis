@@ -4,7 +4,7 @@ import androidx.test.espresso.core.internal.deps.dagger.internal.Preconditions;
 import androidx.test.espresso.remote.RemoteInteraction;
 import javax.inject.Provider;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class ViewInteractionModule_ProvideRemoteInteractionFactory implements Provider<RemoteInteraction> {
     private final ViewInteractionModule module;
 
@@ -20,10 +20,8 @@ public final class ViewInteractionModule_ProvideRemoteInteractionFactory impleme
         return (RemoteInteraction) Preconditions.checkNotNullFromProvides(viewInteractionModule.provideRemoteInteraction());
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // javax.inject.Provider
-    /* JADX INFO: renamed from: get */
-    public RemoteInteraction get2() {
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public RemoteInteraction m31get() {
         return provideRemoteInteraction(this.module);
     }
 }

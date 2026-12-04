@@ -7,7 +7,7 @@ import com.facebook.infer.annotation.Nullsafe;
 import com.facebook.react.uimanager.IllegalViewOperationException;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 abstract class BaseLayoutAnimation extends AbstractLayoutAnimation {
     abstract boolean isReverse();
@@ -20,29 +20,27 @@ abstract class BaseLayoutAnimation extends AbstractLayoutAnimation {
         return this.mDurationMs > 0 && this.mAnimatedProperty != null;
     }
 
-    /* JADX INFO: renamed from: com.facebook.react.uimanager.layoutanimation.BaseLayoutAnimation$1 */
-    static /* synthetic */ class C33011 {
-
-        /* JADX INFO: renamed from: $SwitchMap$com$facebook$react$uimanager$layoutanimation$AnimatedPropertyType */
-        static final /* synthetic */ int[] f3400x36728427;
+    /* JADX INFO: renamed from: com.facebook.react.uimanager.layoutanimation.BaseLayoutAnimation$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
+        static final /* synthetic */ int[] $SwitchMap$com$facebook$react$uimanager$layoutanimation$AnimatedPropertyType;
 
         static {
             int[] iArr = new int[AnimatedPropertyType.values().length];
-            f3400x36728427 = iArr;
+            $SwitchMap$com$facebook$react$uimanager$layoutanimation$AnimatedPropertyType = iArr;
             try {
                 iArr[AnimatedPropertyType.OPACITY.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f3400x36728427[AnimatedPropertyType.SCALE_XY.ordinal()] = 2;
+                $SwitchMap$com$facebook$react$uimanager$layoutanimation$AnimatedPropertyType[AnimatedPropertyType.SCALE_XY.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                f3400x36728427[AnimatedPropertyType.SCALE_X.ordinal()] = 3;
+                $SwitchMap$com$facebook$react$uimanager$layoutanimation$AnimatedPropertyType[AnimatedPropertyType.SCALE_X.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
             try {
-                f3400x36728427[AnimatedPropertyType.SCALE_Y.ordinal()] = 4;
+                $SwitchMap$com$facebook$react$uimanager$layoutanimation$AnimatedPropertyType[AnimatedPropertyType.SCALE_Y.ordinal()] = 4;
             } catch (NoSuchFieldError unused4) {
             }
         }
@@ -52,7 +50,7 @@ abstract class BaseLayoutAnimation extends AbstractLayoutAnimation {
     Animation createAnimationImpl(View view, int i, int i2, int i3, int i4) {
         AnimatedPropertyType animatedPropertyType = this.mAnimatedProperty;
         if (animatedPropertyType != null) {
-            int i5 = C33011.f3400x36728427[animatedPropertyType.ordinal()];
+            int i5 = AnonymousClass1.$SwitchMap$com$facebook$react$uimanager$layoutanimation$AnimatedPropertyType[animatedPropertyType.ordinal()];
             float alpha = BitmapDescriptorFactory.HUE_RED;
             if (i5 == 1) {
                 float alpha2 = isReverse() ? view.getAlpha() : 0.0f;

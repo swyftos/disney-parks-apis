@@ -5,7 +5,7 @@ import com.allegion.accesssdk.utilities.Constants;
 import java.util.UUID;
 import javax.annotation.Nonnull;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class AlImmutableEnrollmentRegisterDeviceRequest implements IAlImmutableRequestCacheable<RegisterDeviceMAHResponse> {
     private final boolean cacheOnly;
     private final UUID deviceId;

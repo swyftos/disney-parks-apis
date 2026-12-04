@@ -9,11 +9,12 @@ import android.os.Handler;
 import android.os.Message;
 import android.util.Log;
 import androidx.annotation.NonNull;
+import androidx.media3.datasource.DataSchemeDataSource;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class LocalBroadcastManager {
     private static LocalBroadcastManager mInstance;
     private static final Object mLock = new Object();
@@ -205,7 +206,7 @@ public final class LocalBroadcastManager {
                                 } else if (iMatch == -3) {
                                     str3 = "action";
                                 } else if (iMatch == -2) {
-                                    str3 = "data";
+                                    str3 = DataSchemeDataSource.SCHEME_DATA;
                                 } else if (iMatch == -1) {
                                     str3 = "type";
                                 } else {

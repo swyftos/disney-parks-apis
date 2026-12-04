@@ -1,15 +1,11 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.deser.std;
 
-import androidx.camera.video.AudioStats;
-import com.allegion.analytics.tracker.AlAppCenterEventTracker;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.microsoft.appcenter.ingestion.models.properties.LongTypedProperty;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.annotation.JsonFormat;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.annotation.Nulls;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonParseException;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonParser;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonToken;
-import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.p103io.NumberInput;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.io.NumberInput;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.AnnotationIntrospector;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.BeanProperty;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.DeserializationContext;
@@ -36,8 +32,10 @@ import java.io.Serializable;
 import java.util.Collection;
 import java.util.Date;
 import java.util.Map;
+import kotlin.jvm.internal.IntCompanionObject;
+import org.picocontainer.Characteristics;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class StdDeserializer<T> extends JsonDeserializer<T> implements Serializable {
     private static final long serialVersionUID = 1;
     protected final Class<?> _valueClass;
@@ -116,10 +114,10 @@ public abstract class StdDeserializer<T> extends JsonDeserializer<T> implements 
         }
         if (currentToken == JsonToken.VALUE_STRING) {
             String strTrim = jsonParser.getText().trim();
-            if ("true".equals(strTrim) || AlAppCenterEventTracker.APPCENTER_PROPERTY_SUCCESSFUL_TRUE.equals(strTrim)) {
+            if (Characteristics.TRUE.equals(strTrim) || "True".equals(strTrim)) {
                 return true;
             }
-            if ("false".equals(strTrim) || AlAppCenterEventTracker.APPCENTER_PROPERTY_SUCCESSFUL_FALSE.equals(strTrim)) {
+            if (Characteristics.FALSE.equals(strTrim) || "False".equals(strTrim)) {
                 return false;
             }
             if (_isEmptyOrTextualNull(strTrim)) {
@@ -189,7 +187,7 @@ public abstract class StdDeserializer<T> extends JsonDeserializer<T> implements 
         try {
             if (str.length() > 9) {
                 long j = Long.parseLong(str);
-                return _intOverflow(j) ? _nonNullNumber((Number) deserializationContext.handleWeirdStringValue(this._valueClass, str, "Overflow: numeric value (%s) out of range of int (%d -%d)", str, Integer.MIN_VALUE, Integer.MAX_VALUE)).intValue() : (int) j;
+                return _intOverflow(j) ? _nonNullNumber((Number) deserializationContext.handleWeirdStringValue(this._valueClass, str, "Overflow: numeric value (%s) out of range of int (%d -%d)", str, Integer.valueOf(IntCompanionObject.MIN_VALUE), Integer.valueOf(IntCompanionObject.MAX_VALUE))).intValue() : (int) j;
             }
             return NumberInput.parseInt(str);
         } catch (IllegalArgumentException unused) {
@@ -213,7 +211,7 @@ public abstract class StdDeserializer<T> extends JsonDeserializer<T> implements 
             }
             if (currentTokenId == 8) {
                 if (!deserializationContext.isEnabled(DeserializationFeature.ACCEPT_FLOAT_AS_INT)) {
-                    _failDoubleToIntCoercion(jsonParser, deserializationContext, LongTypedProperty.TYPE);
+                    _failDoubleToIntCoercion(jsonParser, deserializationContext, "long");
                 }
                 return jsonParser.getValueAsLong();
             }
@@ -246,13 +244,13 @@ public abstract class StdDeserializer<T> extends JsonDeserializer<T> implements 
         if (currentTokenId != 3) {
             if (currentTokenId == 11) {
                 _verifyNullForPrimitive(deserializationContext);
-                return BitmapDescriptorFactory.HUE_RED;
+                return 0.0f;
             }
             if (currentTokenId == 6) {
                 String strTrim = jsonParser.getText().trim();
                 if (_isEmptyOrTextualNull(strTrim)) {
                     _verifyNullForPrimitiveCoercion(deserializationContext, strTrim);
-                    return BitmapDescriptorFactory.HUE_RED;
+                    return 0.0f;
                 }
                 return _parseFloatPrimitive(deserializationContext, strTrim);
             }
@@ -296,13 +294,13 @@ public abstract class StdDeserializer<T> extends JsonDeserializer<T> implements 
         if (currentTokenId != 3) {
             if (currentTokenId == 11) {
                 _verifyNullForPrimitive(deserializationContext);
-                return AudioStats.AUDIO_AMPLITUDE_NONE;
+                return 0.0d;
             }
             if (currentTokenId == 6) {
                 String strTrim = jsonParser.getText().trim();
                 if (_isEmptyOrTextualNull(strTrim)) {
                     _verifyNullForPrimitiveCoercion(deserializationContext, strTrim);
-                    return AudioStats.AUDIO_AMPLITUDE_NONE;
+                    return 0.0d;
                 }
                 return _parseDoublePrimitive(deserializationContext, strTrim);
             }
@@ -391,7 +389,7 @@ public abstract class StdDeserializer<T> extends JsonDeserializer<T> implements 
     }
 
     protected static final double parseDouble(String str) throws NumberFormatException {
-        if ("2.2250738585072012e-308".equals(str)) {
+        if (NumberInput.NASTY_SMALL_DOUBLE.equals(str)) {
             return Double.MIN_NORMAL;
         }
         return Double.parseDouble(str);

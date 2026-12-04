@@ -5,7 +5,7 @@ import java.io.OutputStream;
 import java.net.URL;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ESTRequest {
     final byte[] data;
     final ESTClient estClient;

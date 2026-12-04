@@ -5,7 +5,7 @@ import com.google.common.annotations.J2ktIncompatible;
 import com.google.common.primitives.Ints;
 import java.io.Serializable;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class RegularImmutableMultiset extends ImmutableMultiset {
     static final RegularImmutableMultiset EMPTY = new RegularImmutableMultiset(ObjectCountHashMap.create());
     final transient ObjectCountHashMap contents;

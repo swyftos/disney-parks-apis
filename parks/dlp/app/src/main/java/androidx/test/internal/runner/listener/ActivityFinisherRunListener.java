@@ -7,7 +7,7 @@ import androidx.test.runner.MonitoringInstrumentation;
 import org.junit.runner.Description;
 import org.junit.runner.notification.RunListener;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ActivityFinisherRunListener extends RunListener {
     private final MonitoringInstrumentation.ActivityFinisher activityFinisher;
     private final Instrumentation instrumentation;
@@ -19,13 +19,11 @@ public class ActivityFinisherRunListener extends RunListener {
         this.waitForActivitiesToFinishRunnable = (Runnable) Checks.checkNotNull(runnable);
     }
 
-    @Override // org.junit.runner.notification.RunListener
     public void testStarted(Description description) throws Exception {
         this.instrumentation.runOnMainSync(this.activityFinisher);
         this.waitForActivitiesToFinishRunnable.run();
     }
 
-    @Override // org.junit.runner.notification.RunListener
     public void testFinished(Description description) throws Exception {
         InstrumentationConnection.getInstance().requestRemoteInstancesActivityCleanup();
         this.instrumentation.runOnMainSync(this.activityFinisher);

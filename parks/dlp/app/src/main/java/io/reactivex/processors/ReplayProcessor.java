@@ -1,6 +1,6 @@
 package io.reactivex.processors;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import io.reactivex.Scheduler;
 import io.reactivex.annotations.CheckReturnValue;
 import io.reactivex.annotations.NonNull;
@@ -16,10 +16,12 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
+import kotlin.jvm.internal.IntCompanionObject;
+import kotlin.jvm.internal.LongCompanionObject;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class ReplayProcessor<T> extends FlowableProcessor<T> {
     final ReplayBuffer buffer;
     boolean done;
@@ -71,7 +73,7 @@ public final class ReplayProcessor<T> extends FlowableProcessor<T> {
     @CheckReturnValue
     @NonNull
     public static <T> ReplayProcessor<T> createWithTime(long j, TimeUnit timeUnit, Scheduler scheduler) {
-        return new ReplayProcessor<>(new SizeAndTimeBoundReplayBuffer(Integer.MAX_VALUE, j, timeUnit, scheduler));
+        return new ReplayProcessor<>(new SizeAndTimeBoundReplayBuffer(IntCompanionObject.MAX_VALUE, j, timeUnit, scheduler));
     }
 
     @CheckReturnValue
@@ -100,7 +102,7 @@ public final class ReplayProcessor<T> extends FlowableProcessor<T> {
         if (this.done) {
             subscription.cancel();
         } else {
-            subscription.request(Long.MAX_VALUE);
+            subscription.request(LongCompanionObject.MAX_VALUE);
         }
     }
 
@@ -207,7 +209,7 @@ public final class ReplayProcessor<T> extends FlowableProcessor<T> {
             replaySubscriptionArr2 = new ReplaySubscription[length + 1];
             System.arraycopy(replaySubscriptionArr, 0, replaySubscriptionArr2, 0, length);
             replaySubscriptionArr2[length] = replaySubscription;
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.subscribers, replaySubscriptionArr, replaySubscriptionArr2));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.subscribers, replaySubscriptionArr, replaySubscriptionArr2));
         return true;
     }
 
@@ -242,7 +244,7 @@ public final class ReplayProcessor<T> extends FlowableProcessor<T> {
                 System.arraycopy(replaySubscriptionArr, i + 1, replaySubscriptionArr3, i, (length - i) - 1);
                 replaySubscriptionArr2 = replaySubscriptionArr3;
             }
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.subscribers, replaySubscriptionArr, replaySubscriptionArr2));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.subscribers, replaySubscriptionArr, replaySubscriptionArr2));
     }
 
     static final class ReplaySubscription extends AtomicInteger implements Subscription {

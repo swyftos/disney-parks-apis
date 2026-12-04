@@ -7,12 +7,10 @@ import androidx.media3.common.ColorInfo;
 import androidx.media3.common.Format;
 import androidx.media3.common.MimeTypes;
 import com.google.common.collect.ImmutableList;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
-import com.tagcommander.lib.p193serverside.schemas.TCVideoEventPropertiesNames;
 import java.nio.ByteBuffer;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class MediaFormatUtil {
     public static final String KEY_MAX_BIT_RATE = "max-bitrate";
@@ -34,7 +32,7 @@ public final class MediaFormatUtil {
     @SuppressLint({"InlinedApi"})
     public static Format createFormatFromMediaFormat(MediaFormat mediaFormat) {
         int i = 0;
-        Format.Builder pcmEncoding = new Format.Builder().setSampleMimeType(mediaFormat.getString("mime")).setLanguage(mediaFormat.getString(TCEventPropertiesNames.TCD_LANGUAGE)).setPeakBitrate(getInteger(mediaFormat, KEY_MAX_BIT_RATE, -1)).setAverageBitrate(getInteger(mediaFormat, TCVideoEventPropertiesNames.TCV_BITRATE, -1)).setCodecs(mediaFormat.getString("codecs-string")).setFrameRate(getFrameRate(mediaFormat, -1.0f)).setWidth(getInteger(mediaFormat, "width", -1)).setHeight(getInteger(mediaFormat, "height", -1)).setPixelWidthHeightRatio(getPixelWidthHeightRatio(mediaFormat, 1.0f)).setMaxInputSize(getInteger(mediaFormat, "max-input-size", -1)).setRotationDegrees(getInteger(mediaFormat, "rotation-degrees", 0)).setColorInfo(getColorInfo(mediaFormat, true)).setSampleRate(getInteger(mediaFormat, "sample-rate", -1)).setChannelCount(getInteger(mediaFormat, "channel-count", -1)).setPcmEncoding(getInteger(mediaFormat, "pcm-encoding", -1));
+        Format.Builder pcmEncoding = new Format.Builder().setSampleMimeType(mediaFormat.getString("mime")).setLanguage(mediaFormat.getString("language")).setPeakBitrate(getInteger(mediaFormat, KEY_MAX_BIT_RATE, -1)).setAverageBitrate(getInteger(mediaFormat, "bitrate", -1)).setCodecs(mediaFormat.getString("codecs-string")).setFrameRate(getFrameRate(mediaFormat, -1.0f)).setWidth(getInteger(mediaFormat, "width", -1)).setHeight(getInteger(mediaFormat, "height", -1)).setPixelWidthHeightRatio(getPixelWidthHeightRatio(mediaFormat, 1.0f)).setMaxInputSize(getInteger(mediaFormat, "max-input-size", -1)).setRotationDegrees(getInteger(mediaFormat, "rotation-degrees", 0)).setColorInfo(getColorInfo(mediaFormat, true)).setSampleRate(getInteger(mediaFormat, "sample-rate", -1)).setChannelCount(getInteger(mediaFormat, "channel-count", -1)).setPcmEncoding(getInteger(mediaFormat, "pcm-encoding", -1));
         ImmutableList.Builder builder = new ImmutableList.Builder();
         while (true) {
             ByteBuffer byteBuffer = mediaFormat.getByteBuffer("csd-" + i);
@@ -54,7 +52,7 @@ public final class MediaFormatUtil {
     @SuppressLint({"InlinedApi"})
     public static MediaFormat createMediaFormatFromFormat(Format format) {
         MediaFormat mediaFormat = new MediaFormat();
-        maybeSetInteger(mediaFormat, TCVideoEventPropertiesNames.TCV_BITRATE, format.bitrate);
+        maybeSetInteger(mediaFormat, "bitrate", format.bitrate);
         maybeSetInteger(mediaFormat, KEY_MAX_BIT_RATE, format.peakBitrate);
         maybeSetInteger(mediaFormat, "channel-count", format.channelCount);
         maybeSetColorInfo(mediaFormat, format.colorInfo);
@@ -65,7 +63,7 @@ public final class MediaFormatUtil {
         maybeSetInteger(mediaFormat, "height", format.height);
         setCsdBuffers(mediaFormat, format.initializationData);
         maybeSetPcmEncoding(mediaFormat, format.pcmEncoding);
-        maybeSetString(mediaFormat, TCEventPropertiesNames.TCD_LANGUAGE, format.language);
+        maybeSetString(mediaFormat, "language", format.language);
         maybeSetInteger(mediaFormat, "max-input-size", format.maxInputSize);
         maybeSetInteger(mediaFormat, "sample-rate", format.sampleRate);
         maybeSetInteger(mediaFormat, "caption-service-number", format.accessibilityChannel);

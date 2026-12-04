@@ -1,6 +1,6 @@
 package com.google.android.datatransport.runtime.scheduling.persistence;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class AutoValue_EventStoreConfig extends EventStoreConfig {
     private final int criticalSectionEnterTimeoutMs;
     private final long eventCleanUpAge;

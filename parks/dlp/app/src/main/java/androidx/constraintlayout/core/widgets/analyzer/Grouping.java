@@ -11,7 +11,7 @@ import androidx.constraintlayout.core.widgets.HelperWidget;
 import java.util.ArrayList;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class Grouping {
     public static boolean validInGroup(ConstraintWidget.DimensionBehaviour dimensionBehaviour, ConstraintWidget.DimensionBehaviour dimensionBehaviour2, ConstraintWidget.DimensionBehaviour dimensionBehaviour3, ConstraintWidget.DimensionBehaviour dimensionBehaviour4) {
         ConstraintWidget.DimensionBehaviour dimensionBehaviour5;
@@ -277,7 +277,7 @@ public class Grouping {
         int size = arrayList.size();
         for (int i2 = 0; i2 < size; i2++) {
             WidgetGroup widgetGroup = (WidgetGroup) arrayList.get(i2);
-            if (i == widgetGroup.f64id) {
+            if (i == widgetGroup.id) {
                 return widgetGroup;
             }
         }
@@ -292,7 +292,7 @@ public class Grouping {
         } else {
             i2 = constraintWidget.verticalGroup;
         }
-        if (i2 != -1 && (widgetGroup == null || i2 != widgetGroup.f64id)) {
+        if (i2 != -1 && (widgetGroup == null || i2 != widgetGroup.id)) {
             for (int i3 = 0; i3 < arrayList.size(); i3++) {
                 WidgetGroup widgetGroup2 = arrayList.get(i3);
                 if (widgetGroup2.getId() == i2) {

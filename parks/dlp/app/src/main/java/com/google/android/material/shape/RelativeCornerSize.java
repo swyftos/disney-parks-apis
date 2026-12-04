@@ -4,10 +4,9 @@ import android.graphics.RectF;
 import androidx.annotation.FloatRange;
 import androidx.annotation.NonNull;
 import androidx.annotation.RestrictTo;
-import androidx.camera.video.AudioStats;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class RelativeCornerSize implements CornerSize {
     private final float percent;
 
@@ -24,11 +23,11 @@ public final class RelativeCornerSize implements CornerSize {
         return Math.min(rectF.width(), rectF.height());
     }
 
-    public RelativeCornerSize(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d) float f) {
+    public RelativeCornerSize(@FloatRange(from = 0.0d, to = 1.0d) float f) {
         this.percent = f;
     }
 
-    @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d)
+    @FloatRange(from = 0.0d, to = 1.0d)
     public float getRelativePercent() {
         return this.percent;
     }

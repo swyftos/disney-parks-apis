@@ -19,7 +19,7 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.WeakHashMap;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class zzd extends Fragment implements LifecycleFragment {
     private static final WeakHashMap zza = new WeakHashMap();
     private final Map zzb = Collections.synchronizedMap(new ArrayMap());
@@ -57,7 +57,6 @@ public final class zzd extends Fragment implements LifecycleFragment {
         }
     }
 
-    @Override // androidx.fragment.app.Fragment
     public final void dump(String str, @Nullable FileDescriptor fileDescriptor, PrintWriter printWriter, @Nullable String[] strArr) {
         super.dump(str, fileDescriptor, printWriter, strArr);
         Iterator it = this.zzb.values().iterator();
@@ -88,7 +87,6 @@ public final class zzd extends Fragment implements LifecycleFragment {
         return this.zzc >= 2;
     }
 
-    @Override // androidx.fragment.app.Fragment
     public final void onActivityResult(int i, int i2, @Nullable Intent intent) {
         super.onActivityResult(i, i2, intent);
         Iterator it = this.zzb.values().iterator();
@@ -97,7 +95,6 @@ public final class zzd extends Fragment implements LifecycleFragment {
         }
     }
 
-    @Override // androidx.fragment.app.Fragment
     public final void onCreate(@Nullable Bundle bundle) {
         super.onCreate(bundle);
         this.zzc = 1;
@@ -107,7 +104,6 @@ public final class zzd extends Fragment implements LifecycleFragment {
         }
     }
 
-    @Override // androidx.fragment.app.Fragment
     public final void onDestroy() {
         super.onDestroy();
         this.zzc = 5;
@@ -117,14 +113,11 @@ public final class zzd extends Fragment implements LifecycleFragment {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.fragment.app.Fragment
-    public void onPause() {
+    protected void onPause() {
         InstrumentationCallbacks.onPauseCalled(this);
         super.onPause();
     }
 
-    @Override // androidx.fragment.app.Fragment
     public final void onResume() {
         InstrumentationCallbacks.onResumeCalled(this);
         super.onResume();
@@ -135,7 +128,6 @@ public final class zzd extends Fragment implements LifecycleFragment {
         }
     }
 
-    @Override // androidx.fragment.app.Fragment
     public final void onSaveInstanceState(Bundle bundle) {
         super.onSaveInstanceState(bundle);
         if (bundle == null) {
@@ -148,7 +140,6 @@ public final class zzd extends Fragment implements LifecycleFragment {
         }
     }
 
-    @Override // androidx.fragment.app.Fragment
     public final void onStart() {
         InstrumentationCallbacks.onStartCalled(this);
         super.onStart();
@@ -159,7 +150,6 @@ public final class zzd extends Fragment implements LifecycleFragment {
         }
     }
 
-    @Override // androidx.fragment.app.Fragment
     public final void onStop() {
         InstrumentationCallbacks.onStopCalled(this);
         super.onStop();

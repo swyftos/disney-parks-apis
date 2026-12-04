@@ -1,6 +1,6 @@
 package io.reactivex.subscribers;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import io.reactivex.FlowableSubscriber;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.functions.Consumer;
@@ -10,17 +10,16 @@ import io.reactivex.internal.util.ExceptionHelper;
 import io.reactivex.observers.BaseTestConsumer;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
+import kotlin.jvm.internal.LongCompanionObject;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class TestSubscriber<T> extends BaseTestConsumer<T, TestSubscriber<T>> implements FlowableSubscriber<T>, Subscription, Disposable {
     private volatile boolean cancelled;
     private final Subscriber downstream;
     private final AtomicLong missedRequested;
-
-    /* JADX INFO: renamed from: qs */
-    private QueueSubscription f3918qs;
+    private QueueSubscription qs;
     private final AtomicReference upstream;
 
     enum EmptySubscriber implements FlowableSubscriber {
@@ -59,7 +58,7 @@ public class TestSubscriber<T> extends BaseTestConsumer<T, TestSubscriber<T>> im
     }
 
     public TestSubscriber() {
-        this(EmptySubscriber.INSTANCE, Long.MAX_VALUE);
+        this(EmptySubscriber.INSTANCE, LongCompanionObject.MAX_VALUE);
     }
 
     public TestSubscriber(long j) {
@@ -67,7 +66,7 @@ public class TestSubscriber<T> extends BaseTestConsumer<T, TestSubscriber<T>> im
     }
 
     public TestSubscriber(Subscriber<? super T> subscriber) {
-        this(subscriber, Long.MAX_VALUE);
+        this(subscriber, LongCompanionObject.MAX_VALUE);
     }
 
     public TestSubscriber(Subscriber<? super T> subscriber, long j) {
@@ -86,7 +85,7 @@ public class TestSubscriber<T> extends BaseTestConsumer<T, TestSubscriber<T>> im
             this.errors.add(new NullPointerException("onSubscribe received a null Subscription"));
             return;
         }
-        if (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.upstream, null, subscription)) {
+        if (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.upstream, (Object) null, subscription)) {
             subscription.cancel();
             if (this.upstream.get() != SubscriptionHelper.CANCELLED) {
                 this.errors.add(new IllegalStateException("onSubscribe received multiple subscriptions: " + subscription));
@@ -97,7 +96,7 @@ public class TestSubscriber<T> extends BaseTestConsumer<T, TestSubscriber<T>> im
         int i = this.initialFusionMode;
         if (i != 0 && (subscription instanceof QueueSubscription)) {
             QueueSubscription queueSubscription = (QueueSubscription) subscription;
-            this.f3918qs = queueSubscription;
+            this.qs = queueSubscription;
             int iRequestFusion = queueSubscription.requestFusion(i);
             this.establishedFusionMode = iRequestFusion;
             if (iRequestFusion == 1) {
@@ -105,7 +104,7 @@ public class TestSubscriber<T> extends BaseTestConsumer<T, TestSubscriber<T>> im
                 this.lastThread = Thread.currentThread();
                 while (true) {
                     try {
-                        T tPoll = this.f3918qs.poll();
+                        T tPoll = this.qs.poll();
                         if (tPoll != null) {
                             this.values.add(tPoll);
                         } else {
@@ -146,7 +145,7 @@ public class TestSubscriber<T> extends BaseTestConsumer<T, TestSubscriber<T>> im
         }
         while (true) {
             try {
-                T tPoll = this.f3918qs.poll();
+                T tPoll = this.qs.poll();
                 if (tPoll == null) {
                     return;
                 } else {
@@ -154,7 +153,7 @@ public class TestSubscriber<T> extends BaseTestConsumer<T, TestSubscriber<T>> im
                 }
             } catch (Throwable th) {
                 this.errors.add(th);
-                this.f3918qs.cancel();
+                this.qs.cancel();
                 return;
             }
         }

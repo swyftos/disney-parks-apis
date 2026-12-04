@@ -3,7 +3,7 @@ package org.bouncycastle.est;
 import org.bouncycastle.cert.X509CertificateHolder;
 import org.bouncycastle.util.Store;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class EnrollmentResponse {
     private final long notBefore;
     private final ESTRequest requestToRetry;

@@ -1,7 +1,7 @@
 package androidx.media3.exoplayer.source.chunk;
 
 import androidx.annotation.Nullable;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.Format;
 import androidx.media3.common.MimeTypes;
 import androidx.media3.common.util.ParsableByteArray;
@@ -14,7 +14,7 @@ import androidx.media3.extractor.DefaultExtractorInput;
 import androidx.media3.extractor.TrackOutput;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public class ContainerMediaChunk extends BaseMediaChunk {
     private final int chunkCount;
@@ -58,9 +58,9 @@ public class ContainerMediaChunk extends BaseMediaChunk {
             ChunkExtractor chunkExtractor = this.chunkExtractor;
             ChunkExtractor.TrackOutputProvider trackOutputProvider = getTrackOutputProvider(output);
             long j = this.clippedStartTimeUs;
-            long j2 = j == C0740C.TIME_UNSET ? -9223372036854775807L : j - this.sampleOffsetUs;
+            long j2 = j == C.TIME_UNSET ? -9223372036854775807L : j - this.sampleOffsetUs;
             long j3 = this.clippedEndTimeUs;
-            chunkExtractor.init(trackOutputProvider, j2, j3 == C0740C.TIME_UNSET ? -9223372036854775807L : j3 - this.sampleOffsetUs);
+            chunkExtractor.init(trackOutputProvider, j2, j3 == C.TIME_UNSET ? -9223372036854775807L : j3 - this.sampleOffsetUs);
         }
         try {
             DataSpec dataSpecSubrange = this.dataSpec.subrange(this.nextLoadPosition);

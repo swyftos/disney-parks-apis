@@ -1,15 +1,10 @@
 package com.urbanairship.android.framework.proxy.proxies;
 
-import androidx.camera.video.AudioStats;
 import ch.qos.logback.core.CoreConstants;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
 import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonList;
 import com.urbanairship.json.JsonMap;
-import com.urbanairship.json.JsonSerializable;
 import com.urbanairship.json.JsonValue;
-import com.urbanairship.json.matchers.ExactValueMatcher;
 import com.urbanairship.util.DateUtils;
 import kotlin.Metadata;
 import kotlin.UInt;
@@ -22,8 +17,8 @@ import kotlin.reflect.KClass;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes4.dex */
-@Metadata(m1835d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b6\u0018\u0000 \u00032\u00020\u0001:\u0005\u0003\u0004\u0005\u0006\u0007B\u0007\b\u0004¢\u0006\u0002\u0010\u0002\u0082\u0001\u0004\b\t\n\u000b¨\u0006\f"}, m1836d2 = {"Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest;", "", "()V", "Companion", "End", "List", "Start", "Update", "Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$End;", "Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$List;", "Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$Start;", "Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$Update;", "airship-framework-proxy_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b6\u0018\u0000 \u00032\u00020\u0001:\u0005\u0003\u0004\u0005\u0006\u0007B\u0007\b\u0004¢\u0006\u0002\u0010\u0002\u0082\u0001\u0004\b\t\n\u000b¨\u0006\f"}, d2 = {"Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest;", "", "()V", "Companion", "End", "List", "Start", "Update", "Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$End;", "Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$List;", "Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$Start;", "Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$Update;", "airship-framework-proxy_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 public abstract class LiveUpdateRequest {
 
     @Deprecated
@@ -54,7 +49,7 @@ public abstract class LiveUpdateRequest {
     private LiveUpdateRequest() {
     }
 
-    @Metadata(m1835d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0011\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\b\u0086\b\u0018\u0000 \u001f2\u00020\u0001:\u0001\u001fB-\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0007\u0012\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\u0007¢\u0006\u0002\u0010\tJ\t\u0010\u0012\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0013\u001a\u00020\u0005HÆ\u0003J\u0010\u0010\u0014\u001a\u0004\u0018\u00010\u0007HÆ\u0003¢\u0006\u0002\u0010\rJ\u0010\u0010\u0015\u001a\u0004\u0018\u00010\u0007HÆ\u0003¢\u0006\u0002\u0010\rJ:\u0010\u0016\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u00072\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\u0007HÆ\u0001¢\u0006\u0002\u0010\u0017J\u0013\u0010\u0018\u001a\u00020\u00192\b\u0010\u001a\u001a\u0004\u0018\u00010\u001bHÖ\u0003J\t\u0010\u001c\u001a\u00020\u001dHÖ\u0001J\t\u0010\u001e\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0015\u0010\b\u001a\u0004\u0018\u00010\u0007¢\u0006\n\n\u0002\u0010\u000e\u001a\u0004\b\f\u0010\rR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u0015\u0010\u0006\u001a\u0004\u0018\u00010\u0007¢\u0006\n\n\u0002\u0010\u000e\u001a\u0004\b\u0011\u0010\r¨\u0006 "}, m1836d2 = {"Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$Update;", "Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest;", "name", "", "content", "Lcom/urbanairship/json/JsonMap;", "timestamp", "", LiveUpdateRequest.DISMISSAL_TIMESTAMP, "(Ljava/lang/String;Lcom/urbanairship/json/JsonMap;Ljava/lang/Long;Ljava/lang/Long;)V", "getContent", "()Lcom/urbanairship/json/JsonMap;", "getDismissalTimestamp", "()Ljava/lang/Long;", "Ljava/lang/Long;", "getName", "()Ljava/lang/String;", "getTimestamp", "component1", "component2", "component3", "component4", "copy", "(Ljava/lang/String;Lcom/urbanairship/json/JsonMap;Ljava/lang/Long;Ljava/lang/Long;)Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$Update;", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "Companion", "airship-framework-proxy_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0011\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\b\u0086\b\u0018\u0000 \u001f2\u00020\u0001:\u0001\u001fB-\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0007\u0012\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\u0007¢\u0006\u0002\u0010\tJ\t\u0010\u0012\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0013\u001a\u00020\u0005HÆ\u0003J\u0010\u0010\u0014\u001a\u0004\u0018\u00010\u0007HÆ\u0003¢\u0006\u0002\u0010\rJ\u0010\u0010\u0015\u001a\u0004\u0018\u00010\u0007HÆ\u0003¢\u0006\u0002\u0010\rJ:\u0010\u0016\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u00072\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\u0007HÆ\u0001¢\u0006\u0002\u0010\u0017J\u0013\u0010\u0018\u001a\u00020\u00192\b\u0010\u001a\u001a\u0004\u0018\u00010\u001bHÖ\u0003J\t\u0010\u001c\u001a\u00020\u001dHÖ\u0001J\t\u0010\u001e\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0015\u0010\b\u001a\u0004\u0018\u00010\u0007¢\u0006\n\n\u0002\u0010\u000e\u001a\u0004\b\f\u0010\rR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u0015\u0010\u0006\u001a\u0004\u0018\u00010\u0007¢\u0006\n\n\u0002\u0010\u000e\u001a\u0004\b\u0011\u0010\r¨\u0006 "}, d2 = {"Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$Update;", "Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest;", "name", "", LiveUpdateRequest.CONTENT, "Lcom/urbanairship/json/JsonMap;", LiveUpdateRequest.TIMESTAMP, "", LiveUpdateRequest.DISMISSAL_TIMESTAMP, "(Ljava/lang/String;Lcom/urbanairship/json/JsonMap;Ljava/lang/Long;Ljava/lang/Long;)V", "getContent", "()Lcom/urbanairship/json/JsonMap;", "getDismissalTimestamp", "()Ljava/lang/Long;", "Ljava/lang/Long;", "getName", "()Ljava/lang/String;", "getTimestamp", "component1", "component2", "component3", "component4", "copy", "(Ljava/lang/String;Lcom/urbanairship/json/JsonMap;Ljava/lang/Long;Ljava/lang/Long;)Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$Update;", "equals", "", "other", "", "hashCode", "", "toString", "Companion", "airship-framework-proxy_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class Update extends LiveUpdateRequest {
 
         /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -108,7 +103,7 @@ public abstract class LiveUpdateRequest {
         @NotNull
         public final Update copy(@NotNull String name, @NotNull JsonMap content, @Nullable Long timestamp, @Nullable Long dismissalTimestamp) {
             Intrinsics.checkNotNullParameter(name, "name");
-            Intrinsics.checkNotNullParameter(content, "content");
+            Intrinsics.checkNotNullParameter(content, LiveUpdateRequest.CONTENT);
             return new Update(name, content, timestamp, dismissalTimestamp);
         }
 
@@ -160,7 +155,7 @@ public abstract class LiveUpdateRequest {
             return this.dismissalTimestamp;
         }
 
-        @Metadata(m1835d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006¨\u0006\u0007"}, m1836d2 = {"Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$Update$Companion;", "", "()V", "fromJson", "Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$Update;", "jsonValue", "Lcom/urbanairship/json/JsonValue;", "airship-framework-proxy_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006¨\u0006\u0007"}, d2 = {"Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$Update$Companion;", "", "()V", "fromJson", "Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$Update;", "jsonValue", "Lcom/urbanairship/json/JsonValue;", "airship-framework-proxy_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         @SourceDebugExtension({"SMAP\nLiveUpdatesManagerProxy.kt\nKotlin\n*S Kotlin\n*F\n+ 1 LiveUpdatesManagerProxy.kt\ncom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$Update$Companion\n+ 2 JsonExtensions.kt\ncom/urbanairship/json/JsonExtensionsKt\n*L\n1#1,173:1\n44#2,15:174\n44#2,15:189\n79#2,16:204\n79#2,16:220\n*S KotlinDebug\n*F\n+ 1 LiveUpdatesManagerProxy.kt\ncom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$Update$Companion\n*L\n88#1:174,15\n89#1:189,15\n90#1:204,16\n93#1:220,16\n*E\n"})
         public static final class Companion {
             public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
@@ -170,6 +165,7 @@ public abstract class LiveUpdateRequest {
             private Companion() {
             }
 
+            /* JADX INFO: Thrown type has an unknown type hierarchy: com.urbanairship.json.JsonException */
             /* JADX WARN: Code duplicated, block: B:100:0x0262  */
             /* JADX WARN: Code duplicated, block: B:101:0x0265  */
             /* JADX WARN: Code duplicated, block: B:103:0x026b  */
@@ -178,81 +174,81 @@ public abstract class LiveUpdateRequest {
             /* JADX WARN: Code duplicated, block: B:110:0x0282  */
             /* JADX WARN: Code duplicated, block: B:112:0x028c  */
             /* JADX WARN: Code duplicated, block: B:114:0x0292  */
-            /* JADX WARN: Code duplicated, block: B:117:0x029c  */
-            /* JADX WARN: Code duplicated, block: B:118:0x02a1  */
-            /* JADX WARN: Code duplicated, block: B:120:0x02af  */
-            /* JADX WARN: Code duplicated, block: B:123:0x02b9  */
-            /* JADX WARN: Code duplicated, block: B:125:0x02bf  */
-            /* JADX WARN: Code duplicated, block: B:127:0x02c9  */
-            /* JADX WARN: Code duplicated, block: B:130:0x02d0  */
-            /* JADX WARN: Code duplicated, block: B:132:0x02d6  */
-            /* JADX WARN: Code duplicated, block: B:134:0x02e2  */
-            /* JADX WARN: Code duplicated, block: B:135:0x02ee  */
-            /* JADX WARN: Code duplicated, block: B:137:0x02fa  */
-            /* JADX WARN: Code duplicated, block: B:138:0x030a  */
-            /* JADX WARN: Code duplicated, block: B:140:0x0318  */
-            /* JADX WARN: Code duplicated, block: B:141:0x0328  */
-            /* JADX WARN: Code duplicated, block: B:143:0x0334  */
-            /* JADX WARN: Code duplicated, block: B:144:0x0342  */
-            /* JADX WARN: Code duplicated, block: B:146:0x034e  */
-            /* JADX WARN: Code duplicated, block: B:147:0x035b  */
-            /* JADX WARN: Code duplicated, block: B:149:0x0365 A[ADDED_TO_REGION, REMOVE] */
-            /* JADX WARN: Code duplicated, block: B:150:0x0372  */
-            /* JADX WARN: Code duplicated, block: B:155:0x0394  */
-            /* JADX WARN: Code duplicated, block: B:156:0x03a3  */
-            /* JADX WARN: Code duplicated, block: B:158:0x03ad  */
-            /* JADX WARN: Code duplicated, block: B:160:0x03b3  */
-            /* JADX WARN: Code duplicated, block: B:161:0x03b6  */
-            /* JADX WARN: Code duplicated, block: B:163:0x03bc  */
-            /* JADX WARN: Code duplicated, block: B:165:0x03c6  */
-            /* JADX WARN: Code duplicated, block: B:167:0x03cc  */
-            /* JADX WARN: Code duplicated, block: B:168:0x03cf  */
-            /* JADX WARN: Code duplicated, block: B:170:0x03d5  */
-            /* JADX WARN: Code duplicated, block: B:172:0x03df  */
-            /* JADX WARN: Code duplicated, block: B:174:0x03e5  */
-            /* JADX WARN: Code duplicated, block: B:176:0x03e9  */
-            /* JADX WARN: Code duplicated, block: B:177:0x03f2  */
-            /* JADX WARN: Code duplicated, block: B:180:0x03fb  */
-            /* JADX WARN: Code duplicated, block: B:181:0x03fe  */
-            /* JADX WARN: Code duplicated, block: B:183:0x040c  */
-            /* JADX WARN: Code duplicated, block: B:186:0x0414  */
-            /* JADX WARN: Code duplicated, block: B:188:0x041a  */
-            /* JADX WARN: Code duplicated, block: B:190:0x0424  */
-            /* JADX WARN: Code duplicated, block: B:193:0x042c  */
-            /* JADX WARN: Code duplicated, block: B:195:0x0432  */
-            /* JADX WARN: Code duplicated, block: B:197:0x043e  */
-            /* JADX WARN: Code duplicated, block: B:198:0x044b  */
-            /* JADX WARN: Code duplicated, block: B:200:0x0457  */
-            /* JADX WARN: Code duplicated, block: B:201:0x0465  */
-            /* JADX WARN: Code duplicated, block: B:203:0x0472  */
-            /* JADX WARN: Code duplicated, block: B:204:0x0482  */
-            /* JADX WARN: Code duplicated, block: B:206:0x048e  */
-            /* JADX WARN: Code duplicated, block: B:207:0x049c  */
-            /* JADX WARN: Code duplicated, block: B:209:0x04a8  */
-            /* JADX WARN: Code duplicated, block: B:210:0x04b5  */
-            /* JADX WARN: Code duplicated, block: B:212:0x04bf A[ADDED_TO_REGION, REMOVE] */
-            /* JADX WARN: Code duplicated, block: B:213:0x04cc  */
-            /* JADX WARN: Code duplicated, block: B:218:0x04ee  */
-            /* JADX WARN: Code duplicated, block: B:219:0x04fd  */
-            /* JADX WARN: Code duplicated, block: B:221:0x0507  */
-            /* JADX WARN: Code duplicated, block: B:223:0x050d  */
-            /* JADX WARN: Code duplicated, block: B:224:0x0510  */
-            /* JADX WARN: Code duplicated, block: B:226:0x0516  */
-            /* JADX WARN: Code duplicated, block: B:228:0x0520  */
-            /* JADX WARN: Code duplicated, block: B:230:0x0526  */
-            /* JADX WARN: Code duplicated, block: B:231:0x0529  */
-            /* JADX WARN: Code duplicated, block: B:233:0x052f  */
-            /* JADX WARN: Code duplicated, block: B:235:0x0539  */
-            /* JADX WARN: Code duplicated, block: B:237:0x053f  */
-            /* JADX WARN: Code duplicated, block: B:239:0x0543  */
-            /* JADX WARN: Code duplicated, block: B:240:0x054c  */
-            /* JADX WARN: Code duplicated, block: B:243:0x0553  */
-            /* JADX WARN: Code duplicated, block: B:245:0x0559  */
-            /* JADX WARN: Code duplicated, block: B:247:0x0580  */
-            /* JADX WARN: Code duplicated, block: B:249:0x0586  */
-            /* JADX WARN: Code duplicated, block: B:251:0x05ad  */
-            /* JADX WARN: Code duplicated, block: B:253:0x05b3  */
-            /* JADX WARN: Code duplicated, block: B:255:0x05d9  */
+            /* JADX WARN: Code duplicated, block: B:117:0x029d  */
+            /* JADX WARN: Code duplicated, block: B:118:0x02a2  */
+            /* JADX WARN: Code duplicated, block: B:120:0x02b0  */
+            /* JADX WARN: Code duplicated, block: B:123:0x02ba  */
+            /* JADX WARN: Code duplicated, block: B:125:0x02c0  */
+            /* JADX WARN: Code duplicated, block: B:127:0x02ca  */
+            /* JADX WARN: Code duplicated, block: B:130:0x02d1  */
+            /* JADX WARN: Code duplicated, block: B:132:0x02d7  */
+            /* JADX WARN: Code duplicated, block: B:134:0x02e3  */
+            /* JADX WARN: Code duplicated, block: B:135:0x02ef  */
+            /* JADX WARN: Code duplicated, block: B:137:0x02fb  */
+            /* JADX WARN: Code duplicated, block: B:138:0x030b  */
+            /* JADX WARN: Code duplicated, block: B:140:0x0319  */
+            /* JADX WARN: Code duplicated, block: B:141:0x0329  */
+            /* JADX WARN: Code duplicated, block: B:143:0x0335  */
+            /* JADX WARN: Code duplicated, block: B:144:0x0343  */
+            /* JADX WARN: Code duplicated, block: B:146:0x034f  */
+            /* JADX WARN: Code duplicated, block: B:147:0x035c  */
+            /* JADX WARN: Code duplicated, block: B:149:0x0366 A[ADDED_TO_REGION, REMOVE] */
+            /* JADX WARN: Code duplicated, block: B:150:0x0373  */
+            /* JADX WARN: Code duplicated, block: B:155:0x0395  */
+            /* JADX WARN: Code duplicated, block: B:156:0x03a4  */
+            /* JADX WARN: Code duplicated, block: B:158:0x03ae  */
+            /* JADX WARN: Code duplicated, block: B:160:0x03b4  */
+            /* JADX WARN: Code duplicated, block: B:161:0x03b7  */
+            /* JADX WARN: Code duplicated, block: B:163:0x03bd  */
+            /* JADX WARN: Code duplicated, block: B:165:0x03c7  */
+            /* JADX WARN: Code duplicated, block: B:167:0x03cd  */
+            /* JADX WARN: Code duplicated, block: B:168:0x03d0  */
+            /* JADX WARN: Code duplicated, block: B:170:0x03d6  */
+            /* JADX WARN: Code duplicated, block: B:172:0x03e0  */
+            /* JADX WARN: Code duplicated, block: B:174:0x03e6  */
+            /* JADX WARN: Code duplicated, block: B:176:0x03ea  */
+            /* JADX WARN: Code duplicated, block: B:177:0x03f3  */
+            /* JADX WARN: Code duplicated, block: B:180:0x03fc  */
+            /* JADX WARN: Code duplicated, block: B:181:0x03ff  */
+            /* JADX WARN: Code duplicated, block: B:183:0x040d  */
+            /* JADX WARN: Code duplicated, block: B:186:0x0415  */
+            /* JADX WARN: Code duplicated, block: B:188:0x041b  */
+            /* JADX WARN: Code duplicated, block: B:190:0x0425  */
+            /* JADX WARN: Code duplicated, block: B:193:0x042d  */
+            /* JADX WARN: Code duplicated, block: B:195:0x0433  */
+            /* JADX WARN: Code duplicated, block: B:197:0x043f  */
+            /* JADX WARN: Code duplicated, block: B:198:0x044c  */
+            /* JADX WARN: Code duplicated, block: B:200:0x0458  */
+            /* JADX WARN: Code duplicated, block: B:201:0x0466  */
+            /* JADX WARN: Code duplicated, block: B:203:0x0473  */
+            /* JADX WARN: Code duplicated, block: B:204:0x0483  */
+            /* JADX WARN: Code duplicated, block: B:206:0x048f  */
+            /* JADX WARN: Code duplicated, block: B:207:0x049d  */
+            /* JADX WARN: Code duplicated, block: B:209:0x04a9  */
+            /* JADX WARN: Code duplicated, block: B:210:0x04b6  */
+            /* JADX WARN: Code duplicated, block: B:212:0x04c0 A[ADDED_TO_REGION, REMOVE] */
+            /* JADX WARN: Code duplicated, block: B:213:0x04cd  */
+            /* JADX WARN: Code duplicated, block: B:218:0x04ef  */
+            /* JADX WARN: Code duplicated, block: B:219:0x04fe  */
+            /* JADX WARN: Code duplicated, block: B:221:0x0508  */
+            /* JADX WARN: Code duplicated, block: B:223:0x050e  */
+            /* JADX WARN: Code duplicated, block: B:224:0x0511  */
+            /* JADX WARN: Code duplicated, block: B:226:0x0517  */
+            /* JADX WARN: Code duplicated, block: B:228:0x0521  */
+            /* JADX WARN: Code duplicated, block: B:230:0x0527  */
+            /* JADX WARN: Code duplicated, block: B:231:0x052a  */
+            /* JADX WARN: Code duplicated, block: B:233:0x0530  */
+            /* JADX WARN: Code duplicated, block: B:235:0x053a  */
+            /* JADX WARN: Code duplicated, block: B:237:0x0540  */
+            /* JADX WARN: Code duplicated, block: B:239:0x0544  */
+            /* JADX WARN: Code duplicated, block: B:240:0x054d  */
+            /* JADX WARN: Code duplicated, block: B:243:0x0554  */
+            /* JADX WARN: Code duplicated, block: B:245:0x055a  */
+            /* JADX WARN: Code duplicated, block: B:247:0x0581  */
+            /* JADX WARN: Code duplicated, block: B:249:0x0587  */
+            /* JADX WARN: Code duplicated, block: B:251:0x05ae  */
+            /* JADX WARN: Code duplicated, block: B:253:0x05b4  */
+            /* JADX WARN: Code duplicated, block: B:255:0x05da  */
             /* JADX WARN: Code duplicated, block: B:60:0x0165  */
             /* JADX WARN: Code duplicated, block: B:62:0x0175  */
             /* JADX WARN: Code duplicated, block: B:64:0x017b  */
@@ -277,10 +273,10 @@ public abstract class LiveUpdateRequest {
             /* JADX WARN: Code duplicated, block: B:95:0x0243  */
             /* JADX WARN: Code duplicated, block: B:96:0x0252  */
             /* JADX WARN: Code duplicated, block: B:98:0x025c  */
-            /* JADX WARN: Instruction removed from duplicated block: B:245:0x0559, please report this as an issue */
-            /* JADX WARN: Instruction removed from duplicated block: B:249:0x0586, please report this as an issue */
-            /* JADX WARN: Instruction removed from duplicated block: B:253:0x05b3, please report this as an issue */
-            /* JADX WARN: Instruction removed from duplicated block: B:255:0x05d9, please report this as an issue */
+            /* JADX WARN: Instruction removed from duplicated block: B:245:0x055a, please report this as an issue */
+            /* JADX WARN: Instruction removed from duplicated block: B:249:0x0587, please report this as an issue */
+            /* JADX WARN: Instruction removed from duplicated block: B:253:0x05b4, please report this as an issue */
+            /* JADX WARN: Instruction removed from duplicated block: B:255:0x05da, please report this as an issue */
             @NotNull
             public final Update fromJson(@NotNull JsonValue jsonValue) throws JsonException {
                 Class cls;
@@ -288,26 +284,26 @@ public abstract class LiveUpdateRequest {
                 JsonValue jsonValue2;
                 KClass orCreateKotlinClass;
                 String str;
-                JsonSerializable jsonValue3;
+                JsonMap jsonValue3;
                 JsonMap jsonMapOptMap;
-                JsonSerializable jsonSerializableOptList;
-                Object objOptString;
+                JsonList jsonListOptList;
+                String strOptString2;
                 JsonValue jsonValue4;
                 KClass orCreateKotlinClass2;
                 String str2;
-                Object jsonValue5;
-                String strOptString2;
-                Object objOptMap;
-                Object objOptList;
+                String jsonValue5;
+                String strOptString3;
+                JsonMap jsonMapOptMap2;
+                JsonList jsonListOptList2;
                 Long lValueOf;
                 JsonValue jsonValue6;
                 KClass orCreateKotlinClass3;
-                Object jsonValue7;
-                String strOptString3;
-                Object objOptMap2;
-                Object objOptList2;
+                String jsonValue7;
+                String strOptString4;
+                JsonMap jsonMapOptMap3;
+                JsonList jsonListOptList3;
                 Long lValueOf2;
-                Object objOptString2;
+                String strOptString5;
                 Intrinsics.checkNotNullParameter(jsonValue, "jsonValue");
                 JsonMap jsonMapRequireMap = jsonValue.requireMap();
                 Intrinsics.checkNotNullExpressionValue(jsonMapRequireMap, "requireMap(...)");
@@ -331,49 +327,49 @@ public abstract class LiveUpdateRequest {
                         } else {
                             cls = ULong.class;
                             if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(cls))) {
-                                strOptString = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue8.getLong(0L)));
+                                strOptString = (String) ULong.box-impl(ULong.constructor-impl(jsonValue8.getLong(0L)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                strOptString = (String) Double.valueOf(jsonValue8.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                strOptString = (String) Double.valueOf(jsonValue8.getDouble(0.0d));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                strOptString = (String) Float.valueOf(jsonValue8.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                strOptString = (String) Float.valueOf(jsonValue8.getFloat(0.0f));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                 strOptString = (String) Integer.valueOf(jsonValue8.getInt(0));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                strOptString = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue8.getInt(0)));
+                                strOptString = (String) UInt.box-impl(UInt.constructor-impl(jsonValue8.getInt(0)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                                Object objOptList3 = jsonValue8.optList();
-                                if (objOptList3 == null) {
+                                JsonList jsonListOptList4 = jsonValue8.optList();
+                                if (jsonListOptList4 == null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                 }
-                                strOptString = (String) objOptList3;
+                                strOptString = (String) jsonListOptList4;
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                                Object objOptMap3 = jsonValue8.optMap();
-                                if (objOptMap3 == null) {
+                                JsonMap jsonMapOptMap4 = jsonValue8.optMap();
+                                if (jsonMapOptMap4 == null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                 }
-                                strOptString = (String) objOptMap3;
+                                strOptString = (String) jsonMapOptMap4;
                             } else {
                                 if (!Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
                                     throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'name" + CoreConstants.SINGLE_QUOTE_CHAR);
                                 }
-                                Object jsonValue9 = jsonValue8.getJsonValue();
+                                String jsonValue9 = jsonValue8.toJsonValue();
                                 if (jsonValue9 == null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                 }
-                                strOptString = (String) jsonValue9;
+                                strOptString = jsonValue9;
                             }
                         }
-                        jsonValue2 = jsonMapRequireMap.get("content");
+                        jsonValue2 = jsonMapRequireMap.get(LiveUpdateRequest.CONTENT);
                         if (jsonValue2 != null) {
-                            throw new JsonException("Missing required field: 'content" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Missing required field: '" + LiveUpdateRequest.CONTENT + CoreConstants.SINGLE_QUOTE_CHAR);
                         }
                         orCreateKotlinClass = Reflection.getOrCreateKotlinClass(JsonMap.class);
                         if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(String.class))) {
-                            objOptString2 = jsonValue2.optString();
-                            if (objOptString2 != null) {
+                            strOptString5 = jsonValue2.optString();
+                            if (strOptString5 != null) {
                                 throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonMap");
                             }
-                            jsonMapOptMap = (JsonMap) objOptString2;
+                            jsonMapOptMap = (JsonMap) strOptString5;
                         } else {
                             if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
                                 if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
@@ -384,21 +380,21 @@ public abstract class LiveUpdateRequest {
                                 } else {
                                     str = "' for field '";
                                     if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(cls))) {
-                                        jsonMapOptMap = (JsonMap) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue2.getLong(0L)));
+                                        jsonMapOptMap = (JsonMap) ULong.box-impl(ULong.constructor-impl(jsonValue2.getLong(0L)));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                        jsonMapOptMap = (JsonMap) Double.valueOf(jsonValue2.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                        jsonMapOptMap = (JsonMap) Double.valueOf(jsonValue2.getDouble(0.0d));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                        jsonMapOptMap = (JsonMap) Float.valueOf(jsonValue2.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                        jsonMapOptMap = (JsonMap) Float.valueOf(jsonValue2.getFloat(0.0f));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                         jsonMapOptMap = (JsonMap) Integer.valueOf(jsonValue2.getInt(0));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                        jsonMapOptMap = (JsonMap) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue2.getInt(0)));
+                                        jsonMapOptMap = (JsonMap) UInt.box-impl(UInt.constructor-impl(jsonValue2.getInt(0)));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                                        jsonSerializableOptList = jsonValue2.optList();
-                                        if (jsonSerializableOptList != null) {
+                                        jsonListOptList = jsonValue2.optList();
+                                        if (jsonListOptList != null) {
                                             throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonMap");
                                         }
-                                        jsonMapOptMap = (JsonMap) jsonSerializableOptList;
+                                        jsonMapOptMap = (JsonMap) jsonListOptList;
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
                                         jsonMapOptMap = jsonValue2.optMap();
                                         if (jsonMapOptMap == null) {
@@ -406,261 +402,261 @@ public abstract class LiveUpdateRequest {
                                         }
                                     } else {
                                         if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                            throw new JsonException("Invalid type '" + JsonMap.class.getSimpleName() + str + "content" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                            throw new JsonException("Invalid type '" + JsonMap.class.getSimpleName() + str + LiveUpdateRequest.CONTENT + CoreConstants.SINGLE_QUOTE_CHAR);
                                         }
-                                        jsonValue3 = jsonValue2.getJsonValue();
+                                        jsonValue3 = jsonValue2.toJsonValue();
                                         if (jsonValue3 != null) {
                                             throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonMap");
                                         }
-                                        jsonMapOptMap = (JsonMap) jsonValue3;
+                                        jsonMapOptMap = jsonValue3;
                                     }
                                 }
-                                jsonValue4 = jsonMapRequireMap.get("timestamp");
+                                jsonValue4 = jsonMapRequireMap.get(LiveUpdateRequest.TIMESTAMP);
                                 if (jsonValue4 == null) {
                                     str2 = "Invalid type '";
-                                    strOptString2 = null;
+                                    strOptString3 = null;
                                 } else {
                                     orCreateKotlinClass2 = Reflection.getOrCreateKotlinClass(String.class);
                                     if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(String.class))) {
-                                        strOptString2 = jsonValue4.optString();
-                                        if (strOptString2 == null) {
+                                        strOptString3 = jsonValue4.optString();
+                                        if (strOptString3 == null) {
                                             throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                         }
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
-                                        strOptString2 = jsonValue4.optString();
-                                        if (strOptString2 == null) {
+                                        strOptString3 = jsonValue4.optString();
+                                        if (strOptString3 == null) {
                                             throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                         }
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
-                                        strOptString2 = (String) Boolean.valueOf(jsonValue4.getBoolean(false));
+                                        strOptString3 = (String) Boolean.valueOf(jsonValue4.getBoolean(false));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                                         str2 = "Invalid type '";
-                                        strOptString2 = (String) Long.valueOf(jsonValue4.getLong(0L));
+                                        strOptString3 = (String) Long.valueOf(jsonValue4.getLong(0L));
                                     } else {
                                         str2 = "Invalid type '";
                                         if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(cls))) {
-                                            strOptString2 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue4.getLong(0L)));
+                                            strOptString3 = (String) ULong.box-impl(ULong.constructor-impl(jsonValue4.getLong(0L)));
                                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                            strOptString2 = (String) Double.valueOf(jsonValue4.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                            strOptString3 = (String) Double.valueOf(jsonValue4.getDouble(0.0d));
                                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                            strOptString2 = (String) Float.valueOf(jsonValue4.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                            strOptString3 = (String) Float.valueOf(jsonValue4.getFloat(0.0f));
                                         } else if (!Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class)) || Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.TYPE))) {
-                                            strOptString2 = (String) Integer.valueOf(jsonValue4.getInt(0));
+                                            strOptString3 = (String) Integer.valueOf(jsonValue4.getInt(0));
                                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                            strOptString2 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue4.getInt(0)));
+                                            strOptString3 = (String) UInt.box-impl(UInt.constructor-impl(jsonValue4.getInt(0)));
                                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                                            objOptList = jsonValue4.optList();
-                                            if (objOptList != null) {
+                                            jsonListOptList2 = jsonValue4.optList();
+                                            if (jsonListOptList2 != null) {
                                                 throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                             }
-                                            strOptString2 = (String) objOptList;
+                                            strOptString3 = (String) jsonListOptList2;
                                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                                            objOptMap = jsonValue4.optMap();
-                                            if (objOptMap != null) {
+                                            jsonMapOptMap2 = jsonValue4.optMap();
+                                            if (jsonMapOptMap2 != null) {
                                                 throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                             }
-                                            strOptString2 = (String) objOptMap;
+                                            strOptString3 = (String) jsonMapOptMap2;
                                         } else {
                                             if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                                throw new JsonException(str2 + String.class.getSimpleName() + str + "timestamp" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                                throw new JsonException(str2 + String.class.getSimpleName() + str + LiveUpdateRequest.TIMESTAMP + CoreConstants.SINGLE_QUOTE_CHAR);
                                             }
-                                            jsonValue5 = jsonValue4.getJsonValue();
+                                            jsonValue5 = jsonValue4.toJsonValue();
                                             if (jsonValue5 != null) {
                                                 throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                             }
-                                            strOptString2 = (String) jsonValue5;
+                                            strOptString3 = jsonValue5;
                                         }
                                     }
                                     str2 = "Invalid type '";
                                 }
-                                if (strOptString2 != null) {
-                                    lValueOf = Long.valueOf(DateUtils.parseIso8601(strOptString2));
+                                if (strOptString3 != null) {
+                                    lValueOf = Long.valueOf(DateUtils.parseIso8601(strOptString3));
                                 } else {
                                     lValueOf = null;
                                 }
                                 jsonValue6 = jsonMapRequireMap.get(LiveUpdateRequest.DISMISSAL_TIMESTAMP);
                                 if (jsonValue6 == null) {
-                                    strOptString3 = null;
+                                    strOptString4 = null;
                                 } else {
                                     orCreateKotlinClass3 = Reflection.getOrCreateKotlinClass(String.class);
                                     if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(String.class))) {
-                                        strOptString3 = jsonValue6.optString();
-                                        if (strOptString3 == null) {
+                                        strOptString4 = jsonValue6.optString();
+                                        if (strOptString4 == null) {
                                             throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                         }
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
-                                        strOptString3 = jsonValue6.optString();
-                                        if (strOptString3 == null) {
+                                        strOptString4 = jsonValue6.optString();
+                                        if (strOptString4 == null) {
                                             throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                         }
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
-                                        strOptString3 = (String) Boolean.valueOf(jsonValue6.getBoolean(false));
+                                        strOptString4 = (String) Boolean.valueOf(jsonValue6.getBoolean(false));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
-                                        strOptString3 = (String) Long.valueOf(jsonValue6.getLong(0L));
+                                        strOptString4 = (String) Long.valueOf(jsonValue6.getLong(0L));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(cls))) {
-                                        strOptString3 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue6.getLong(0L)));
+                                        strOptString4 = (String) ULong.box-impl(ULong.constructor-impl(jsonValue6.getLong(0L)));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                        strOptString3 = (String) Double.valueOf(jsonValue6.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                        strOptString4 = (String) Double.valueOf(jsonValue6.getDouble(0.0d));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                        strOptString3 = (String) Float.valueOf(jsonValue6.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                        strOptString4 = (String) Float.valueOf(jsonValue6.getFloat(0.0f));
                                     } else if (!Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.class)) || Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.TYPE))) {
-                                        strOptString3 = (String) Integer.valueOf(jsonValue6.getInt(0));
+                                        strOptString4 = (String) Integer.valueOf(jsonValue6.getInt(0));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                        strOptString3 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue6.getInt(0)));
+                                        strOptString4 = (String) UInt.box-impl(UInt.constructor-impl(jsonValue6.getInt(0)));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                                        objOptList2 = jsonValue6.optList();
-                                        if (objOptList2 != null) {
+                                        jsonListOptList3 = jsonValue6.optList();
+                                        if (jsonListOptList3 != null) {
                                             throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                         }
-                                        strOptString3 = (String) objOptList2;
+                                        strOptString4 = (String) jsonListOptList3;
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                                        objOptMap2 = jsonValue6.optMap();
-                                        if (objOptMap2 != null) {
+                                        jsonMapOptMap3 = jsonValue6.optMap();
+                                        if (jsonMapOptMap3 != null) {
                                             throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                         }
-                                        strOptString3 = (String) objOptMap2;
+                                        strOptString4 = (String) jsonMapOptMap3;
                                     } else {
                                         if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
                                             throw new JsonException(str2 + String.class.getSimpleName() + str + LiveUpdateRequest.DISMISSAL_TIMESTAMP + CoreConstants.SINGLE_QUOTE_CHAR);
                                         }
-                                        jsonValue7 = jsonValue6.getJsonValue();
+                                        jsonValue7 = jsonValue6.toJsonValue();
                                         if (jsonValue7 != null) {
                                             throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                         }
-                                        strOptString3 = (String) jsonValue7;
+                                        strOptString4 = jsonValue7;
                                     }
                                 }
-                                if (strOptString3 != null) {
-                                    lValueOf2 = Long.valueOf(DateUtils.parseIso8601(strOptString3));
+                                if (strOptString4 != null) {
+                                    lValueOf2 = Long.valueOf(DateUtils.parseIso8601(strOptString4));
                                 } else {
                                     lValueOf2 = null;
                                 }
                                 return new Update(strOptString, jsonMapOptMap, lValueOf, lValueOf2);
                             }
-                            objOptString = jsonValue2.optString();
-                            if (objOptString != null) {
+                            strOptString2 = jsonValue2.optString();
+                            if (strOptString2 != null) {
                                 throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonMap");
                             }
-                            jsonMapOptMap = (JsonMap) objOptString;
+                            jsonMapOptMap = (JsonMap) strOptString2;
                         }
                         str = "' for field '";
-                        jsonValue4 = jsonMapRequireMap.get("timestamp");
+                        jsonValue4 = jsonMapRequireMap.get(LiveUpdateRequest.TIMESTAMP);
                         if (jsonValue4 == null) {
                             str2 = "Invalid type '";
-                            strOptString2 = null;
+                            strOptString3 = null;
                         } else {
                             orCreateKotlinClass2 = Reflection.getOrCreateKotlinClass(String.class);
                             if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(String.class))) {
-                                strOptString2 = jsonValue4.optString();
-                                if (strOptString2 == null) {
+                                strOptString3 = jsonValue4.optString();
+                                if (strOptString3 == null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                 }
                             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
-                                strOptString2 = jsonValue4.optString();
-                                if (strOptString2 == null) {
+                                strOptString3 = jsonValue4.optString();
+                                if (strOptString3 == null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                 }
                             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
-                                strOptString2 = (String) Boolean.valueOf(jsonValue4.getBoolean(false));
+                                strOptString3 = (String) Boolean.valueOf(jsonValue4.getBoolean(false));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                                 str2 = "Invalid type '";
-                                strOptString2 = (String) Long.valueOf(jsonValue4.getLong(0L));
+                                strOptString3 = (String) Long.valueOf(jsonValue4.getLong(0L));
                             } else {
                                 str2 = "Invalid type '";
                                 if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(cls))) {
-                                    strOptString2 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue4.getLong(0L)));
+                                    strOptString3 = (String) ULong.box-impl(ULong.constructor-impl(jsonValue4.getLong(0L)));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                    strOptString2 = (String) Double.valueOf(jsonValue4.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                    strOptString3 = (String) Double.valueOf(jsonValue4.getDouble(0.0d));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                    strOptString2 = (String) Float.valueOf(jsonValue4.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                    strOptString3 = (String) Float.valueOf(jsonValue4.getFloat(0.0f));
                                 } else if (!Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class))) {
-                                    strOptString2 = (String) Integer.valueOf(jsonValue4.getInt(0));
+                                    strOptString3 = (String) Integer.valueOf(jsonValue4.getInt(0));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                    strOptString2 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue4.getInt(0)));
+                                    strOptString3 = (String) UInt.box-impl(UInt.constructor-impl(jsonValue4.getInt(0)));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                                    objOptList = jsonValue4.optList();
-                                    if (objOptList != null) {
+                                    jsonListOptList2 = jsonValue4.optList();
+                                    if (jsonListOptList2 != null) {
                                         throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                     }
-                                    strOptString2 = (String) objOptList;
+                                    strOptString3 = (String) jsonListOptList2;
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                                    objOptMap = jsonValue4.optMap();
-                                    if (objOptMap != null) {
+                                    jsonMapOptMap2 = jsonValue4.optMap();
+                                    if (jsonMapOptMap2 != null) {
                                         throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                     }
-                                    strOptString2 = (String) objOptMap;
+                                    strOptString3 = (String) jsonMapOptMap2;
                                 } else {
                                     if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                        throw new JsonException(str2 + String.class.getSimpleName() + str + "timestamp" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                        throw new JsonException(str2 + String.class.getSimpleName() + str + LiveUpdateRequest.TIMESTAMP + CoreConstants.SINGLE_QUOTE_CHAR);
                                     }
-                                    jsonValue5 = jsonValue4.getJsonValue();
+                                    jsonValue5 = jsonValue4.toJsonValue();
                                     if (jsonValue5 != null) {
                                         throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                     }
-                                    strOptString2 = (String) jsonValue5;
+                                    strOptString3 = jsonValue5;
                                 }
                             }
                             str2 = "Invalid type '";
                         }
-                        if (strOptString2 != null) {
-                            lValueOf = Long.valueOf(DateUtils.parseIso8601(strOptString2));
+                        if (strOptString3 != null) {
+                            lValueOf = Long.valueOf(DateUtils.parseIso8601(strOptString3));
                         } else {
                             lValueOf = null;
                         }
                         jsonValue6 = jsonMapRequireMap.get(LiveUpdateRequest.DISMISSAL_TIMESTAMP);
                         if (jsonValue6 == null) {
-                            strOptString3 = null;
+                            strOptString4 = null;
                         } else {
                             orCreateKotlinClass3 = Reflection.getOrCreateKotlinClass(String.class);
                             if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(String.class))) {
-                                strOptString3 = jsonValue6.optString();
-                                if (strOptString3 == null) {
+                                strOptString4 = jsonValue6.optString();
+                                if (strOptString4 == null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                 }
                             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
-                                strOptString3 = jsonValue6.optString();
-                                if (strOptString3 == null) {
+                                strOptString4 = jsonValue6.optString();
+                                if (strOptString4 == null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                 }
                             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
-                                strOptString3 = (String) Boolean.valueOf(jsonValue6.getBoolean(false));
+                                strOptString4 = (String) Boolean.valueOf(jsonValue6.getBoolean(false));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
-                                strOptString3 = (String) Long.valueOf(jsonValue6.getLong(0L));
+                                strOptString4 = (String) Long.valueOf(jsonValue6.getLong(0L));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(cls))) {
-                                strOptString3 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue6.getLong(0L)));
+                                strOptString4 = (String) ULong.box-impl(ULong.constructor-impl(jsonValue6.getLong(0L)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                strOptString3 = (String) Double.valueOf(jsonValue6.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                strOptString4 = (String) Double.valueOf(jsonValue6.getDouble(0.0d));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                strOptString3 = (String) Float.valueOf(jsonValue6.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                strOptString4 = (String) Float.valueOf(jsonValue6.getFloat(0.0f));
                             } else if (!Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.class))) {
-                                strOptString3 = (String) Integer.valueOf(jsonValue6.getInt(0));
+                                strOptString4 = (String) Integer.valueOf(jsonValue6.getInt(0));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                strOptString3 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue6.getInt(0)));
+                                strOptString4 = (String) UInt.box-impl(UInt.constructor-impl(jsonValue6.getInt(0)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                                objOptList2 = jsonValue6.optList();
-                                if (objOptList2 != null) {
+                                jsonListOptList3 = jsonValue6.optList();
+                                if (jsonListOptList3 != null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                 }
-                                strOptString3 = (String) objOptList2;
+                                strOptString4 = (String) jsonListOptList3;
                             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                                objOptMap2 = jsonValue6.optMap();
-                                if (objOptMap2 != null) {
+                                jsonMapOptMap3 = jsonValue6.optMap();
+                                if (jsonMapOptMap3 != null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                 }
-                                strOptString3 = (String) objOptMap2;
+                                strOptString4 = (String) jsonMapOptMap3;
                             } else {
                                 if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
                                     throw new JsonException(str2 + String.class.getSimpleName() + str + LiveUpdateRequest.DISMISSAL_TIMESTAMP + CoreConstants.SINGLE_QUOTE_CHAR);
                                 }
-                                jsonValue7 = jsonValue6.getJsonValue();
+                                jsonValue7 = jsonValue6.toJsonValue();
                                 if (jsonValue7 != null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                 }
-                                strOptString3 = (String) jsonValue7;
+                                strOptString4 = jsonValue7;
                             }
                         }
-                        if (strOptString3 != null) {
-                            lValueOf2 = Long.valueOf(DateUtils.parseIso8601(strOptString3));
+                        if (strOptString4 != null) {
+                            lValueOf2 = Long.valueOf(DateUtils.parseIso8601(strOptString4));
                         } else {
                             lValueOf2 = null;
                         }
@@ -672,17 +668,17 @@ public abstract class LiveUpdateRequest {
                     }
                 }
                 cls = ULong.class;
-                jsonValue2 = jsonMapRequireMap.get("content");
+                jsonValue2 = jsonMapRequireMap.get(LiveUpdateRequest.CONTENT);
                 if (jsonValue2 != null) {
-                    throw new JsonException("Missing required field: 'content" + CoreConstants.SINGLE_QUOTE_CHAR);
+                    throw new JsonException("Missing required field: '" + LiveUpdateRequest.CONTENT + CoreConstants.SINGLE_QUOTE_CHAR);
                 }
                 orCreateKotlinClass = Reflection.getOrCreateKotlinClass(JsonMap.class);
                 if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(String.class))) {
-                    objOptString2 = jsonValue2.optString();
-                    if (objOptString2 != null) {
+                    strOptString5 = jsonValue2.optString();
+                    if (strOptString5 != null) {
                         throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonMap");
                     }
-                    jsonMapOptMap = (JsonMap) objOptString2;
+                    jsonMapOptMap = (JsonMap) strOptString5;
                 } else {
                     if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
                         if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
@@ -693,21 +689,21 @@ public abstract class LiveUpdateRequest {
                         } else {
                             str = "' for field '";
                             if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(cls))) {
-                                jsonMapOptMap = (JsonMap) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue2.getLong(0L)));
+                                jsonMapOptMap = (JsonMap) ULong.box-impl(ULong.constructor-impl(jsonValue2.getLong(0L)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                jsonMapOptMap = (JsonMap) Double.valueOf(jsonValue2.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                jsonMapOptMap = (JsonMap) Double.valueOf(jsonValue2.getDouble(0.0d));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                jsonMapOptMap = (JsonMap) Float.valueOf(jsonValue2.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                jsonMapOptMap = (JsonMap) Float.valueOf(jsonValue2.getFloat(0.0f));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                 jsonMapOptMap = (JsonMap) Integer.valueOf(jsonValue2.getInt(0));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                jsonMapOptMap = (JsonMap) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue2.getInt(0)));
+                                jsonMapOptMap = (JsonMap) UInt.box-impl(UInt.constructor-impl(jsonValue2.getInt(0)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                                jsonSerializableOptList = jsonValue2.optList();
-                                if (jsonSerializableOptList != null) {
+                                jsonListOptList = jsonValue2.optList();
+                                if (jsonListOptList != null) {
                                     throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonMap");
                                 }
-                                jsonMapOptMap = (JsonMap) jsonSerializableOptList;
+                                jsonMapOptMap = (JsonMap) jsonListOptList;
                             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
                                 jsonMapOptMap = jsonValue2.optMap();
                                 if (jsonMapOptMap == null) {
@@ -715,261 +711,261 @@ public abstract class LiveUpdateRequest {
                                 }
                             } else {
                                 if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                    throw new JsonException("Invalid type '" + JsonMap.class.getSimpleName() + str + "content" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                    throw new JsonException("Invalid type '" + JsonMap.class.getSimpleName() + str + LiveUpdateRequest.CONTENT + CoreConstants.SINGLE_QUOTE_CHAR);
                                 }
-                                jsonValue3 = jsonValue2.getJsonValue();
+                                jsonValue3 = jsonValue2.toJsonValue();
                                 if (jsonValue3 != null) {
                                     throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonMap");
                                 }
-                                jsonMapOptMap = (JsonMap) jsonValue3;
+                                jsonMapOptMap = jsonValue3;
                             }
                         }
-                        jsonValue4 = jsonMapRequireMap.get("timestamp");
+                        jsonValue4 = jsonMapRequireMap.get(LiveUpdateRequest.TIMESTAMP);
                         if (jsonValue4 == null) {
                             str2 = "Invalid type '";
-                            strOptString2 = null;
+                            strOptString3 = null;
                         } else {
                             orCreateKotlinClass2 = Reflection.getOrCreateKotlinClass(String.class);
                             if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(String.class))) {
-                                strOptString2 = jsonValue4.optString();
-                                if (strOptString2 == null) {
+                                strOptString3 = jsonValue4.optString();
+                                if (strOptString3 == null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                 }
                             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
-                                strOptString2 = jsonValue4.optString();
-                                if (strOptString2 == null) {
+                                strOptString3 = jsonValue4.optString();
+                                if (strOptString3 == null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                 }
                             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
-                                strOptString2 = (String) Boolean.valueOf(jsonValue4.getBoolean(false));
+                                strOptString3 = (String) Boolean.valueOf(jsonValue4.getBoolean(false));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                                 str2 = "Invalid type '";
-                                strOptString2 = (String) Long.valueOf(jsonValue4.getLong(0L));
+                                strOptString3 = (String) Long.valueOf(jsonValue4.getLong(0L));
                             } else {
                                 str2 = "Invalid type '";
                                 if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(cls))) {
-                                    strOptString2 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue4.getLong(0L)));
+                                    strOptString3 = (String) ULong.box-impl(ULong.constructor-impl(jsonValue4.getLong(0L)));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                    strOptString2 = (String) Double.valueOf(jsonValue4.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                    strOptString3 = (String) Double.valueOf(jsonValue4.getDouble(0.0d));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                    strOptString2 = (String) Float.valueOf(jsonValue4.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                    strOptString3 = (String) Float.valueOf(jsonValue4.getFloat(0.0f));
                                 } else if (!Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class))) {
-                                    strOptString2 = (String) Integer.valueOf(jsonValue4.getInt(0));
+                                    strOptString3 = (String) Integer.valueOf(jsonValue4.getInt(0));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                    strOptString2 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue4.getInt(0)));
+                                    strOptString3 = (String) UInt.box-impl(UInt.constructor-impl(jsonValue4.getInt(0)));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                                    objOptList = jsonValue4.optList();
-                                    if (objOptList != null) {
+                                    jsonListOptList2 = jsonValue4.optList();
+                                    if (jsonListOptList2 != null) {
                                         throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                     }
-                                    strOptString2 = (String) objOptList;
+                                    strOptString3 = (String) jsonListOptList2;
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                                    objOptMap = jsonValue4.optMap();
-                                    if (objOptMap != null) {
+                                    jsonMapOptMap2 = jsonValue4.optMap();
+                                    if (jsonMapOptMap2 != null) {
                                         throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                     }
-                                    strOptString2 = (String) objOptMap;
+                                    strOptString3 = (String) jsonMapOptMap2;
                                 } else {
                                     if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                        throw new JsonException(str2 + String.class.getSimpleName() + str + "timestamp" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                        throw new JsonException(str2 + String.class.getSimpleName() + str + LiveUpdateRequest.TIMESTAMP + CoreConstants.SINGLE_QUOTE_CHAR);
                                     }
-                                    jsonValue5 = jsonValue4.getJsonValue();
+                                    jsonValue5 = jsonValue4.toJsonValue();
                                     if (jsonValue5 != null) {
                                         throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                     }
-                                    strOptString2 = (String) jsonValue5;
+                                    strOptString3 = jsonValue5;
                                 }
                             }
                             str2 = "Invalid type '";
                         }
-                        if (strOptString2 != null) {
-                            lValueOf = Long.valueOf(DateUtils.parseIso8601(strOptString2));
+                        if (strOptString3 != null) {
+                            lValueOf = Long.valueOf(DateUtils.parseIso8601(strOptString3));
                         } else {
                             lValueOf = null;
                         }
                         jsonValue6 = jsonMapRequireMap.get(LiveUpdateRequest.DISMISSAL_TIMESTAMP);
                         if (jsonValue6 == null) {
-                            strOptString3 = null;
+                            strOptString4 = null;
                         } else {
                             orCreateKotlinClass3 = Reflection.getOrCreateKotlinClass(String.class);
                             if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(String.class))) {
-                                strOptString3 = jsonValue6.optString();
-                                if (strOptString3 == null) {
+                                strOptString4 = jsonValue6.optString();
+                                if (strOptString4 == null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                 }
                             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
-                                strOptString3 = jsonValue6.optString();
-                                if (strOptString3 == null) {
+                                strOptString4 = jsonValue6.optString();
+                                if (strOptString4 == null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                 }
                             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
-                                strOptString3 = (String) Boolean.valueOf(jsonValue6.getBoolean(false));
+                                strOptString4 = (String) Boolean.valueOf(jsonValue6.getBoolean(false));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
-                                strOptString3 = (String) Long.valueOf(jsonValue6.getLong(0L));
+                                strOptString4 = (String) Long.valueOf(jsonValue6.getLong(0L));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(cls))) {
-                                strOptString3 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue6.getLong(0L)));
+                                strOptString4 = (String) ULong.box-impl(ULong.constructor-impl(jsonValue6.getLong(0L)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                strOptString3 = (String) Double.valueOf(jsonValue6.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                strOptString4 = (String) Double.valueOf(jsonValue6.getDouble(0.0d));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                strOptString3 = (String) Float.valueOf(jsonValue6.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                strOptString4 = (String) Float.valueOf(jsonValue6.getFloat(0.0f));
                             } else if (!Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.class))) {
-                                strOptString3 = (String) Integer.valueOf(jsonValue6.getInt(0));
+                                strOptString4 = (String) Integer.valueOf(jsonValue6.getInt(0));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                strOptString3 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue6.getInt(0)));
+                                strOptString4 = (String) UInt.box-impl(UInt.constructor-impl(jsonValue6.getInt(0)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                                objOptList2 = jsonValue6.optList();
-                                if (objOptList2 != null) {
+                                jsonListOptList3 = jsonValue6.optList();
+                                if (jsonListOptList3 != null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                 }
-                                strOptString3 = (String) objOptList2;
+                                strOptString4 = (String) jsonListOptList3;
                             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                                objOptMap2 = jsonValue6.optMap();
-                                if (objOptMap2 != null) {
+                                jsonMapOptMap3 = jsonValue6.optMap();
+                                if (jsonMapOptMap3 != null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                 }
-                                strOptString3 = (String) objOptMap2;
+                                strOptString4 = (String) jsonMapOptMap3;
                             } else {
                                 if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
                                     throw new JsonException(str2 + String.class.getSimpleName() + str + LiveUpdateRequest.DISMISSAL_TIMESTAMP + CoreConstants.SINGLE_QUOTE_CHAR);
                                 }
-                                jsonValue7 = jsonValue6.getJsonValue();
+                                jsonValue7 = jsonValue6.toJsonValue();
                                 if (jsonValue7 != null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                 }
-                                strOptString3 = (String) jsonValue7;
+                                strOptString4 = jsonValue7;
                             }
                         }
-                        if (strOptString3 != null) {
-                            lValueOf2 = Long.valueOf(DateUtils.parseIso8601(strOptString3));
+                        if (strOptString4 != null) {
+                            lValueOf2 = Long.valueOf(DateUtils.parseIso8601(strOptString4));
                         } else {
                             lValueOf2 = null;
                         }
                         return new Update(strOptString, jsonMapOptMap, lValueOf, lValueOf2);
                     }
-                    objOptString = jsonValue2.optString();
-                    if (objOptString != null) {
+                    strOptString2 = jsonValue2.optString();
+                    if (strOptString2 != null) {
                         throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonMap");
                     }
-                    jsonMapOptMap = (JsonMap) objOptString;
+                    jsonMapOptMap = (JsonMap) strOptString2;
                 }
                 str = "' for field '";
-                jsonValue4 = jsonMapRequireMap.get("timestamp");
+                jsonValue4 = jsonMapRequireMap.get(LiveUpdateRequest.TIMESTAMP);
                 if (jsonValue4 == null) {
                     str2 = "Invalid type '";
-                    strOptString2 = null;
+                    strOptString3 = null;
                 } else {
                     orCreateKotlinClass2 = Reflection.getOrCreateKotlinClass(String.class);
                     if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(String.class))) {
-                        strOptString2 = jsonValue4.optString();
-                        if (strOptString2 == null) {
+                        strOptString3 = jsonValue4.optString();
+                        if (strOptString3 == null) {
                             throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                         }
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
-                        strOptString2 = jsonValue4.optString();
-                        if (strOptString2 == null) {
+                        strOptString3 = jsonValue4.optString();
+                        if (strOptString3 == null) {
                             throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                         }
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
-                        strOptString2 = (String) Boolean.valueOf(jsonValue4.getBoolean(false));
+                        strOptString3 = (String) Boolean.valueOf(jsonValue4.getBoolean(false));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                         str2 = "Invalid type '";
-                        strOptString2 = (String) Long.valueOf(jsonValue4.getLong(0L));
+                        strOptString3 = (String) Long.valueOf(jsonValue4.getLong(0L));
                     } else {
                         str2 = "Invalid type '";
                         if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(cls))) {
-                            strOptString2 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue4.getLong(0L)));
+                            strOptString3 = (String) ULong.box-impl(ULong.constructor-impl(jsonValue4.getLong(0L)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                            strOptString2 = (String) Double.valueOf(jsonValue4.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                            strOptString3 = (String) Double.valueOf(jsonValue4.getDouble(0.0d));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                            strOptString2 = (String) Float.valueOf(jsonValue4.getFloat(BitmapDescriptorFactory.HUE_RED));
+                            strOptString3 = (String) Float.valueOf(jsonValue4.getFloat(0.0f));
                         } else if (!Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class))) {
-                            strOptString2 = (String) Integer.valueOf(jsonValue4.getInt(0));
+                            strOptString3 = (String) Integer.valueOf(jsonValue4.getInt(0));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                            strOptString2 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue4.getInt(0)));
+                            strOptString3 = (String) UInt.box-impl(UInt.constructor-impl(jsonValue4.getInt(0)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                            objOptList = jsonValue4.optList();
-                            if (objOptList != null) {
+                            jsonListOptList2 = jsonValue4.optList();
+                            if (jsonListOptList2 != null) {
                                 throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                             }
-                            strOptString2 = (String) objOptList;
+                            strOptString3 = (String) jsonListOptList2;
                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                            objOptMap = jsonValue4.optMap();
-                            if (objOptMap != null) {
+                            jsonMapOptMap2 = jsonValue4.optMap();
+                            if (jsonMapOptMap2 != null) {
                                 throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                             }
-                            strOptString2 = (String) objOptMap;
+                            strOptString3 = (String) jsonMapOptMap2;
                         } else {
                             if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                throw new JsonException(str2 + String.class.getSimpleName() + str + "timestamp" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException(str2 + String.class.getSimpleName() + str + LiveUpdateRequest.TIMESTAMP + CoreConstants.SINGLE_QUOTE_CHAR);
                             }
-                            jsonValue5 = jsonValue4.getJsonValue();
+                            jsonValue5 = jsonValue4.toJsonValue();
                             if (jsonValue5 != null) {
                                 throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                             }
-                            strOptString2 = (String) jsonValue5;
+                            strOptString3 = jsonValue5;
                         }
                     }
                     str2 = "Invalid type '";
                 }
-                if (strOptString2 != null) {
-                    lValueOf = Long.valueOf(DateUtils.parseIso8601(strOptString2));
+                if (strOptString3 != null) {
+                    lValueOf = Long.valueOf(DateUtils.parseIso8601(strOptString3));
                 } else {
                     lValueOf = null;
                 }
                 jsonValue6 = jsonMapRequireMap.get(LiveUpdateRequest.DISMISSAL_TIMESTAMP);
                 if (jsonValue6 == null) {
-                    strOptString3 = null;
+                    strOptString4 = null;
                 } else {
                     orCreateKotlinClass3 = Reflection.getOrCreateKotlinClass(String.class);
                     if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(String.class))) {
-                        strOptString3 = jsonValue6.optString();
-                        if (strOptString3 == null) {
+                        strOptString4 = jsonValue6.optString();
+                        if (strOptString4 == null) {
                             throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                         }
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
-                        strOptString3 = jsonValue6.optString();
-                        if (strOptString3 == null) {
+                        strOptString4 = jsonValue6.optString();
+                        if (strOptString4 == null) {
                             throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                         }
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
-                        strOptString3 = (String) Boolean.valueOf(jsonValue6.getBoolean(false));
+                        strOptString4 = (String) Boolean.valueOf(jsonValue6.getBoolean(false));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
-                        strOptString3 = (String) Long.valueOf(jsonValue6.getLong(0L));
+                        strOptString4 = (String) Long.valueOf(jsonValue6.getLong(0L));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(cls))) {
-                        strOptString3 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue6.getLong(0L)));
+                        strOptString4 = (String) ULong.box-impl(ULong.constructor-impl(jsonValue6.getLong(0L)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        strOptString3 = (String) Double.valueOf(jsonValue6.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        strOptString4 = (String) Double.valueOf(jsonValue6.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                        strOptString3 = (String) Float.valueOf(jsonValue6.getFloat(BitmapDescriptorFactory.HUE_RED));
+                        strOptString4 = (String) Float.valueOf(jsonValue6.getFloat(0.0f));
                     } else if (!Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.class))) {
-                        strOptString3 = (String) Integer.valueOf(jsonValue6.getInt(0));
+                        strOptString4 = (String) Integer.valueOf(jsonValue6.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                        strOptString3 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue6.getInt(0)));
+                        strOptString4 = (String) UInt.box-impl(UInt.constructor-impl(jsonValue6.getInt(0)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                        objOptList2 = jsonValue6.optList();
-                        if (objOptList2 != null) {
+                        jsonListOptList3 = jsonValue6.optList();
+                        if (jsonListOptList3 != null) {
                             throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                         }
-                        strOptString3 = (String) objOptList2;
+                        strOptString4 = (String) jsonListOptList3;
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                        objOptMap2 = jsonValue6.optMap();
-                        if (objOptMap2 != null) {
+                        jsonMapOptMap3 = jsonValue6.optMap();
+                        if (jsonMapOptMap3 != null) {
                             throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                         }
-                        strOptString3 = (String) objOptMap2;
+                        strOptString4 = (String) jsonMapOptMap3;
                     } else {
                         if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
                             throw new JsonException(str2 + String.class.getSimpleName() + str + LiveUpdateRequest.DISMISSAL_TIMESTAMP + CoreConstants.SINGLE_QUOTE_CHAR);
                         }
-                        jsonValue7 = jsonValue6.getJsonValue();
+                        jsonValue7 = jsonValue6.toJsonValue();
                         if (jsonValue7 != null) {
                             throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                         }
-                        strOptString3 = (String) jsonValue7;
+                        strOptString4 = jsonValue7;
                     }
                 }
-                if (strOptString3 != null) {
-                    lValueOf2 = Long.valueOf(DateUtils.parseIso8601(strOptString3));
+                if (strOptString4 != null) {
+                    lValueOf2 = Long.valueOf(DateUtils.parseIso8601(strOptString4));
                 } else {
                     lValueOf2 = null;
                 }
@@ -978,18 +974,18 @@ public abstract class LiveUpdateRequest {
         }
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        public Update(@NotNull String name, @NotNull JsonMap content, @Nullable Long l, @Nullable Long l2) {
+        public Update(@NotNull String str, @NotNull JsonMap jsonMap, @Nullable Long l, @Nullable Long l2) {
             super(null);
-            Intrinsics.checkNotNullParameter(name, "name");
-            Intrinsics.checkNotNullParameter(content, "content");
-            this.name = name;
-            this.content = content;
+            Intrinsics.checkNotNullParameter(str, "name");
+            Intrinsics.checkNotNullParameter(jsonMap, LiveUpdateRequest.CONTENT);
+            this.name = str;
+            this.content = jsonMap;
             this.timestamp = l;
             this.dismissalTimestamp = l2;
         }
     }
 
-    @Metadata(m1835d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0011\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\b\u0086\b\u0018\u0000 \u001f2\u00020\u0001:\u0001\u001fB/\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0007\u0012\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\u0007¢\u0006\u0002\u0010\tJ\t\u0010\u0012\u001a\u00020\u0003HÆ\u0003J\u000b\u0010\u0013\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\u0010\u0010\u0014\u001a\u0004\u0018\u00010\u0007HÆ\u0003¢\u0006\u0002\u0010\rJ\u0010\u0010\u0015\u001a\u0004\u0018\u00010\u0007HÆ\u0003¢\u0006\u0002\u0010\rJ<\u0010\u0016\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u00052\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u00072\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\u0007HÆ\u0001¢\u0006\u0002\u0010\u0017J\u0013\u0010\u0018\u001a\u00020\u00192\b\u0010\u001a\u001a\u0004\u0018\u00010\u001bHÖ\u0003J\t\u0010\u001c\u001a\u00020\u001dHÖ\u0001J\t\u0010\u001e\u001a\u00020\u0003HÖ\u0001R\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0015\u0010\b\u001a\u0004\u0018\u00010\u0007¢\u0006\n\n\u0002\u0010\u000e\u001a\u0004\b\f\u0010\rR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u0015\u0010\u0006\u001a\u0004\u0018\u00010\u0007¢\u0006\n\n\u0002\u0010\u000e\u001a\u0004\b\u0011\u0010\r¨\u0006 "}, m1836d2 = {"Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$End;", "Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest;", "name", "", "content", "Lcom/urbanairship/json/JsonMap;", "timestamp", "", LiveUpdateRequest.DISMISSAL_TIMESTAMP, "(Ljava/lang/String;Lcom/urbanairship/json/JsonMap;Ljava/lang/Long;Ljava/lang/Long;)V", "getContent", "()Lcom/urbanairship/json/JsonMap;", "getDismissalTimestamp", "()Ljava/lang/Long;", "Ljava/lang/Long;", "getName", "()Ljava/lang/String;", "getTimestamp", "component1", "component2", "component3", "component4", "copy", "(Ljava/lang/String;Lcom/urbanairship/json/JsonMap;Ljava/lang/Long;Ljava/lang/Long;)Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$End;", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "Companion", "airship-framework-proxy_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0011\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\b\u0086\b\u0018\u0000 \u001f2\u00020\u0001:\u0001\u001fB/\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0007\u0012\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\u0007¢\u0006\u0002\u0010\tJ\t\u0010\u0012\u001a\u00020\u0003HÆ\u0003J\u000b\u0010\u0013\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\u0010\u0010\u0014\u001a\u0004\u0018\u00010\u0007HÆ\u0003¢\u0006\u0002\u0010\rJ\u0010\u0010\u0015\u001a\u0004\u0018\u00010\u0007HÆ\u0003¢\u0006\u0002\u0010\rJ<\u0010\u0016\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u00052\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u00072\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\u0007HÆ\u0001¢\u0006\u0002\u0010\u0017J\u0013\u0010\u0018\u001a\u00020\u00192\b\u0010\u001a\u001a\u0004\u0018\u00010\u001bHÖ\u0003J\t\u0010\u001c\u001a\u00020\u001dHÖ\u0001J\t\u0010\u001e\u001a\u00020\u0003HÖ\u0001R\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0015\u0010\b\u001a\u0004\u0018\u00010\u0007¢\u0006\n\n\u0002\u0010\u000e\u001a\u0004\b\f\u0010\rR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u0015\u0010\u0006\u001a\u0004\u0018\u00010\u0007¢\u0006\n\n\u0002\u0010\u000e\u001a\u0004\b\u0011\u0010\r¨\u0006 "}, d2 = {"Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$End;", "Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest;", "name", "", LiveUpdateRequest.CONTENT, "Lcom/urbanairship/json/JsonMap;", LiveUpdateRequest.TIMESTAMP, "", LiveUpdateRequest.DISMISSAL_TIMESTAMP, "(Ljava/lang/String;Lcom/urbanairship/json/JsonMap;Ljava/lang/Long;Ljava/lang/Long;)V", "getContent", "()Lcom/urbanairship/json/JsonMap;", "getDismissalTimestamp", "()Ljava/lang/Long;", "Ljava/lang/Long;", "getName", "()Ljava/lang/String;", "getTimestamp", "component1", "component2", "component3", "component4", "copy", "(Ljava/lang/String;Lcom/urbanairship/json/JsonMap;Ljava/lang/Long;Ljava/lang/Long;)Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$End;", "equals", "", "other", "", "hashCode", "", "toString", "Companion", "airship-framework-proxy_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class End extends LiveUpdateRequest {
 
         /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -1096,7 +1092,7 @@ public abstract class LiveUpdateRequest {
             return this.dismissalTimestamp;
         }
 
-        @Metadata(m1835d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006¨\u0006\u0007"}, m1836d2 = {"Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$End$Companion;", "", "()V", "fromJson", "Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$End;", "jsonValue", "Lcom/urbanairship/json/JsonValue;", "airship-framework-proxy_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006¨\u0006\u0007"}, d2 = {"Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$End$Companion;", "", "()V", "fromJson", "Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$End;", "jsonValue", "Lcom/urbanairship/json/JsonValue;", "airship-framework-proxy_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         @SourceDebugExtension({"SMAP\nLiveUpdatesManagerProxy.kt\nKotlin\n*S Kotlin\n*F\n+ 1 LiveUpdatesManagerProxy.kt\ncom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$End$Companion\n+ 2 JsonExtensions.kt\ncom/urbanairship/json/JsonExtensionsKt\n*L\n1#1,173:1\n44#2,15:174\n79#2,16:189\n79#2,16:205\n79#2,16:221\n*S KotlinDebug\n*F\n+ 1 LiveUpdatesManagerProxy.kt\ncom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$End$Companion\n*L\n112#1:174,15\n113#1:189,16\n114#1:205,16\n117#1:221,16\n*E\n"})
         public static final class Companion {
             public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
@@ -1106,226 +1102,227 @@ public abstract class LiveUpdateRequest {
             private Companion() {
             }
 
+            /* JADX INFO: Thrown type has an unknown type hierarchy: com.urbanairship.json.JsonException */
             @NotNull
             public final End fromJson(@NotNull JsonValue jsonValue) throws JsonException {
                 String strOptString;
                 String str;
-                JsonMap jsonMapOptMap;
+                JsonMap jsonValue2;
                 String strOptString2;
                 String strOptString3;
                 Intrinsics.checkNotNullParameter(jsonValue, "jsonValue");
                 JsonMap jsonMapRequireMap = jsonValue.requireMap();
                 Intrinsics.checkNotNullExpressionValue(jsonMapRequireMap, "requireMap(...)");
-                JsonValue jsonValue2 = jsonMapRequireMap.get("name");
-                if (jsonValue2 == null) {
+                JsonValue jsonValue3 = jsonMapRequireMap.get("name");
+                if (jsonValue3 == null) {
                     throw new JsonException("Missing required field: 'name" + CoreConstants.SINGLE_QUOTE_CHAR);
                 }
                 KClass orCreateKotlinClass = Reflection.getOrCreateKotlinClass(String.class);
                 if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(String.class))) {
-                    strOptString = jsonValue2.optString();
+                    strOptString = jsonValue3.optString();
                     if (strOptString == null) {
                         throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                     }
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
-                    strOptString = jsonValue2.optString();
+                    strOptString = jsonValue3.optString();
                     if (strOptString == null) {
                         throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                     }
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
-                    strOptString = (String) Boolean.valueOf(jsonValue2.getBoolean(false));
+                    strOptString = (String) Boolean.valueOf(jsonValue3.getBoolean(false));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
-                    strOptString = (String) Long.valueOf(jsonValue2.getLong(0L));
+                    strOptString = (String) Long.valueOf(jsonValue3.getLong(0L));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                    strOptString = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue2.getLong(0L)));
+                    strOptString = (String) ULong.box-impl(ULong.constructor-impl(jsonValue3.getLong(0L)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                    strOptString = (String) Double.valueOf(jsonValue2.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                    strOptString = (String) Double.valueOf(jsonValue3.getDouble(0.0d));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                    strOptString = (String) Float.valueOf(jsonValue2.getFloat(BitmapDescriptorFactory.HUE_RED));
+                    strOptString = (String) Float.valueOf(jsonValue3.getFloat(0.0f));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
-                    strOptString = (String) Integer.valueOf(jsonValue2.getInt(0));
+                    strOptString = (String) Integer.valueOf(jsonValue3.getInt(0));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                    strOptString = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue2.getInt(0)));
+                    strOptString = (String) UInt.box-impl(UInt.constructor-impl(jsonValue3.getInt(0)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                    Object objOptList = jsonValue2.optList();
-                    if (objOptList == null) {
+                    JsonList jsonListOptList = jsonValue3.optList();
+                    if (jsonListOptList == null) {
                         throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                     }
-                    strOptString = (String) objOptList;
+                    strOptString = (String) jsonListOptList;
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                    Object objOptMap = jsonValue2.optMap();
-                    if (objOptMap == null) {
+                    JsonMap jsonMapOptMap = jsonValue3.optMap();
+                    if (jsonMapOptMap == null) {
                         throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                     }
-                    strOptString = (String) objOptMap;
+                    strOptString = (String) jsonMapOptMap;
                 } else {
                     if (!Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
                         throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'name" + CoreConstants.SINGLE_QUOTE_CHAR);
                     }
-                    Object jsonValue3 = jsonValue2.getJsonValue();
-                    if (jsonValue3 == null) {
+                    String jsonValue4 = jsonValue3.toJsonValue();
+                    if (jsonValue4 == null) {
                         throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                     }
-                    strOptString = (String) jsonValue3;
+                    strOptString = jsonValue4;
                 }
-                JsonValue jsonValue4 = jsonMapRequireMap.get("content");
-                if (jsonValue4 == null) {
+                JsonValue jsonValue5 = jsonMapRequireMap.get(LiveUpdateRequest.CONTENT);
+                if (jsonValue5 == null) {
                     str = "null cannot be cast to non-null type kotlin.String";
-                    jsonMapOptMap = null;
+                    jsonValue2 = null;
                 } else {
                     KClass orCreateKotlinClass2 = Reflection.getOrCreateKotlinClass(JsonMap.class);
                     if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(String.class)) || Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
-                        jsonMapOptMap = (JsonMap) jsonValue4.optString();
+                        jsonValue2 = (JsonMap) jsonValue5.optString();
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
-                        jsonMapOptMap = (JsonMap) Boolean.valueOf(jsonValue4.getBoolean(false));
+                        jsonValue2 = (JsonMap) Boolean.valueOf(jsonValue5.getBoolean(false));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                         str = "null cannot be cast to non-null type kotlin.String";
-                        jsonMapOptMap = (JsonMap) Long.valueOf(jsonValue4.getLong(0L));
+                        jsonValue2 = (JsonMap) Long.valueOf(jsonValue5.getLong(0L));
                     } else {
                         str = "null cannot be cast to non-null type kotlin.String";
                         if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                            jsonMapOptMap = (JsonMap) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue4.getLong(0L)));
+                            jsonValue2 = (JsonMap) ULong.box-impl(ULong.constructor-impl(jsonValue5.getLong(0L)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                            jsonMapOptMap = (JsonMap) Double.valueOf(jsonValue4.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                            jsonValue2 = (JsonMap) Double.valueOf(jsonValue5.getDouble(0.0d));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                            jsonMapOptMap = (JsonMap) Float.valueOf(jsonValue4.getFloat(BitmapDescriptorFactory.HUE_RED));
+                            jsonValue2 = (JsonMap) Float.valueOf(jsonValue5.getFloat(0.0f));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class)) || Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.TYPE))) {
-                            jsonMapOptMap = (JsonMap) Integer.valueOf(jsonValue4.getInt(0));
+                            jsonValue2 = (JsonMap) Integer.valueOf(jsonValue5.getInt(0));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                            jsonMapOptMap = (JsonMap) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue4.getInt(0)));
+                            jsonValue2 = (JsonMap) UInt.box-impl(UInt.constructor-impl(jsonValue5.getInt(0)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                            jsonMapOptMap = (JsonMap) jsonValue4.optList();
+                            jsonValue2 = (JsonMap) jsonValue5.optList();
                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                            jsonMapOptMap = jsonValue4.optMap();
+                            jsonValue2 = jsonValue5.optMap();
                         } else {
                             if (!Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                throw new JsonException("Invalid type '" + JsonMap.class.getSimpleName() + "' for field 'content" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException("Invalid type '" + JsonMap.class.getSimpleName() + "' for field '" + LiveUpdateRequest.CONTENT + CoreConstants.SINGLE_QUOTE_CHAR);
                             }
-                            jsonMapOptMap = (JsonMap) jsonValue4.getJsonValue();
+                            jsonValue2 = jsonValue5.toJsonValue();
                         }
                     }
                     str = "null cannot be cast to non-null type kotlin.String";
                 }
-                JsonValue jsonValue5 = jsonMapRequireMap.get("timestamp");
-                if (jsonValue5 == null) {
+                JsonValue jsonValue6 = jsonMapRequireMap.get(LiveUpdateRequest.TIMESTAMP);
+                if (jsonValue6 == null) {
                     strOptString2 = null;
                 } else {
                     KClass orCreateKotlinClass3 = Reflection.getOrCreateKotlinClass(String.class);
                     if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(String.class))) {
-                        strOptString2 = jsonValue5.optString();
+                        strOptString2 = jsonValue6.optString();
                         if (strOptString2 == null) {
                             throw new NullPointerException(str);
                         }
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
-                        strOptString2 = jsonValue5.optString();
+                        strOptString2 = jsonValue6.optString();
                         if (strOptString2 == null) {
                             throw new NullPointerException(str);
                         }
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
-                        strOptString2 = (String) Boolean.valueOf(jsonValue5.getBoolean(false));
+                        strOptString2 = (String) Boolean.valueOf(jsonValue6.getBoolean(false));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
-                        strOptString2 = (String) Long.valueOf(jsonValue5.getLong(0L));
+                        strOptString2 = (String) Long.valueOf(jsonValue6.getLong(0L));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                        strOptString2 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue5.getLong(0L)));
+                        strOptString2 = (String) ULong.box-impl(ULong.constructor-impl(jsonValue6.getLong(0L)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        strOptString2 = (String) Double.valueOf(jsonValue5.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        strOptString2 = (String) Double.valueOf(jsonValue6.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                        strOptString2 = (String) Float.valueOf(jsonValue5.getFloat(BitmapDescriptorFactory.HUE_RED));
+                        strOptString2 = (String) Float.valueOf(jsonValue6.getFloat(0.0f));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.class)) || Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.TYPE))) {
-                        strOptString2 = (String) Integer.valueOf(jsonValue5.getInt(0));
+                        strOptString2 = (String) Integer.valueOf(jsonValue6.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                        strOptString2 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue5.getInt(0)));
+                        strOptString2 = (String) UInt.box-impl(UInt.constructor-impl(jsonValue6.getInt(0)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                        Object objOptList2 = jsonValue5.optList();
-                        if (objOptList2 == null) {
+                        JsonList jsonListOptList2 = jsonValue6.optList();
+                        if (jsonListOptList2 == null) {
                             throw new NullPointerException(str);
                         }
-                        strOptString2 = (String) objOptList2;
+                        strOptString2 = (String) jsonListOptList2;
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                        Object objOptMap2 = jsonValue5.optMap();
-                        if (objOptMap2 == null) {
+                        JsonMap jsonMapOptMap2 = jsonValue6.optMap();
+                        if (jsonMapOptMap2 == null) {
                             throw new NullPointerException(str);
                         }
-                        strOptString2 = (String) objOptMap2;
+                        strOptString2 = (String) jsonMapOptMap2;
                     } else {
                         if (!Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                            throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'timestamp" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field '" + LiveUpdateRequest.TIMESTAMP + CoreConstants.SINGLE_QUOTE_CHAR);
                         }
-                        Object jsonValue6 = jsonValue5.getJsonValue();
-                        if (jsonValue6 == null) {
+                        String jsonValue7 = jsonValue6.toJsonValue();
+                        if (jsonValue7 == null) {
                             throw new NullPointerException(str);
                         }
-                        strOptString2 = (String) jsonValue6;
+                        strOptString2 = jsonValue7;
                     }
                 }
                 Long lValueOf = strOptString2 != null ? Long.valueOf(DateUtils.parseIso8601(strOptString2)) : null;
-                JsonValue jsonValue7 = jsonMapRequireMap.get(LiveUpdateRequest.DISMISSAL_TIMESTAMP);
-                if (jsonValue7 == null) {
+                JsonValue jsonValue8 = jsonMapRequireMap.get(LiveUpdateRequest.DISMISSAL_TIMESTAMP);
+                if (jsonValue8 == null) {
                     strOptString3 = null;
                 } else {
                     KClass orCreateKotlinClass4 = Reflection.getOrCreateKotlinClass(String.class);
                     if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(String.class))) {
-                        strOptString3 = jsonValue7.optString();
+                        strOptString3 = jsonValue8.optString();
                         if (strOptString3 == null) {
                             throw new NullPointerException(str);
                         }
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
-                        strOptString3 = jsonValue7.optString();
+                        strOptString3 = jsonValue8.optString();
                         if (strOptString3 == null) {
                             throw new NullPointerException(str);
                         }
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
-                        strOptString3 = (String) Boolean.valueOf(jsonValue7.getBoolean(false));
+                        strOptString3 = (String) Boolean.valueOf(jsonValue8.getBoolean(false));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
-                        strOptString3 = (String) Long.valueOf(jsonValue7.getLong(0L));
+                        strOptString3 = (String) Long.valueOf(jsonValue8.getLong(0L));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                        strOptString3 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue7.getLong(0L)));
+                        strOptString3 = (String) ULong.box-impl(ULong.constructor-impl(jsonValue8.getLong(0L)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        strOptString3 = (String) Double.valueOf(jsonValue7.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        strOptString3 = (String) Double.valueOf(jsonValue8.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                        strOptString3 = (String) Float.valueOf(jsonValue7.getFloat(BitmapDescriptorFactory.HUE_RED));
+                        strOptString3 = (String) Float.valueOf(jsonValue8.getFloat(0.0f));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.class)) || Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.TYPE))) {
-                        strOptString3 = (String) Integer.valueOf(jsonValue7.getInt(0));
+                        strOptString3 = (String) Integer.valueOf(jsonValue8.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                        strOptString3 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue7.getInt(0)));
+                        strOptString3 = (String) UInt.box-impl(UInt.constructor-impl(jsonValue8.getInt(0)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                        Object objOptList3 = jsonValue7.optList();
-                        if (objOptList3 == null) {
+                        JsonList jsonListOptList3 = jsonValue8.optList();
+                        if (jsonListOptList3 == null) {
                             throw new NullPointerException(str);
                         }
-                        strOptString3 = (String) objOptList3;
+                        strOptString3 = (String) jsonListOptList3;
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                        Object objOptMap3 = jsonValue7.optMap();
-                        if (objOptMap3 == null) {
+                        JsonMap jsonMapOptMap3 = jsonValue8.optMap();
+                        if (jsonMapOptMap3 == null) {
                             throw new NullPointerException(str);
                         }
-                        strOptString3 = (String) objOptMap3;
+                        strOptString3 = (String) jsonMapOptMap3;
                     } else {
                         if (!Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
                             throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field '" + LiveUpdateRequest.DISMISSAL_TIMESTAMP + CoreConstants.SINGLE_QUOTE_CHAR);
                         }
-                        Object jsonValue8 = jsonValue7.getJsonValue();
-                        if (jsonValue8 == null) {
+                        String jsonValue9 = jsonValue8.toJsonValue();
+                        if (jsonValue9 == null) {
                             throw new NullPointerException(str);
                         }
-                        strOptString3 = (String) jsonValue8;
+                        strOptString3 = jsonValue9;
                     }
                 }
-                return new End(strOptString, jsonMapOptMap, lValueOf, strOptString3 != null ? Long.valueOf(DateUtils.parseIso8601(strOptString3)) : null);
+                return new End(strOptString, jsonValue2, lValueOf, strOptString3 != null ? Long.valueOf(DateUtils.parseIso8601(strOptString3)) : null);
             }
         }
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        public End(@NotNull String name, @Nullable JsonMap jsonMap, @Nullable Long l, @Nullable Long l2) {
+        public End(@NotNull String str, @Nullable JsonMap jsonMap, @Nullable Long l, @Nullable Long l2) {
             super(null);
-            Intrinsics.checkNotNullParameter(name, "name");
-            this.name = name;
+            Intrinsics.checkNotNullParameter(str, "name");
+            this.name = str;
             this.content = jsonMap;
             this.timestamp = l;
             this.dismissalTimestamp = l2;
         }
     }
 
-    @Metadata(m1835d1 = {"\u00004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0013\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\b\u0086\b\u0018\u0000 \"2\u00020\u0001:\u0001\"B5\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\n\b\u0002\u0010\u0007\u001a\u0004\u0018\u00010\b\u0012\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\b¢\u0006\u0002\u0010\nJ\t\u0010\u0014\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0015\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0016\u001a\u00020\u0006HÆ\u0003J\u0010\u0010\u0017\u001a\u0004\u0018\u00010\bHÆ\u0003¢\u0006\u0002\u0010\u000eJ\u0010\u0010\u0018\u001a\u0004\u0018\u00010\bHÆ\u0003¢\u0006\u0002\u0010\u000eJD\u0010\u0019\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00062\n\b\u0002\u0010\u0007\u001a\u0004\u0018\u00010\b2\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\bHÆ\u0001¢\u0006\u0002\u0010\u001aJ\u0013\u0010\u001b\u001a\u00020\u001c2\b\u0010\u001d\u001a\u0004\u0018\u00010\u001eHÖ\u0003J\t\u0010\u001f\u001a\u00020 HÖ\u0001J\t\u0010!\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0015\u0010\t\u001a\u0004\u0018\u00010\b¢\u0006\n\n\u0002\u0010\u000f\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R\u0015\u0010\u0007\u001a\u0004\u0018\u00010\b¢\u0006\n\n\u0002\u0010\u000f\u001a\u0004\b\u0012\u0010\u000eR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0011¨\u0006#"}, m1836d2 = {"Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$Start;", "Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest;", "name", "", "type", "content", "Lcom/urbanairship/json/JsonMap;", "timestamp", "", LiveUpdateRequest.DISMISSAL_TIMESTAMP, "(Ljava/lang/String;Ljava/lang/String;Lcom/urbanairship/json/JsonMap;Ljava/lang/Long;Ljava/lang/Long;)V", "getContent", "()Lcom/urbanairship/json/JsonMap;", "getDismissalTimestamp", "()Ljava/lang/Long;", "Ljava/lang/Long;", "getName", "()Ljava/lang/String;", "getTimestamp", "getType", "component1", "component2", "component3", "component4", "component5", "copy", "(Ljava/lang/String;Ljava/lang/String;Lcom/urbanairship/json/JsonMap;Ljava/lang/Long;Ljava/lang/Long;)Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$Start;", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "Companion", "airship-framework-proxy_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u00004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0013\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\b\u0086\b\u0018\u0000 \"2\u00020\u0001:\u0001\"B5\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\n\b\u0002\u0010\u0007\u001a\u0004\u0018\u00010\b\u0012\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\b¢\u0006\u0002\u0010\nJ\t\u0010\u0014\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0015\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0016\u001a\u00020\u0006HÆ\u0003J\u0010\u0010\u0017\u001a\u0004\u0018\u00010\bHÆ\u0003¢\u0006\u0002\u0010\u000eJ\u0010\u0010\u0018\u001a\u0004\u0018\u00010\bHÆ\u0003¢\u0006\u0002\u0010\u000eJD\u0010\u0019\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00062\n\b\u0002\u0010\u0007\u001a\u0004\u0018\u00010\b2\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\bHÆ\u0001¢\u0006\u0002\u0010\u001aJ\u0013\u0010\u001b\u001a\u00020\u001c2\b\u0010\u001d\u001a\u0004\u0018\u00010\u001eHÖ\u0003J\t\u0010\u001f\u001a\u00020 HÖ\u0001J\t\u0010!\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0015\u0010\t\u001a\u0004\u0018\u00010\b¢\u0006\n\n\u0002\u0010\u000f\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R\u0015\u0010\u0007\u001a\u0004\u0018\u00010\b¢\u0006\n\n\u0002\u0010\u000f\u001a\u0004\b\u0012\u0010\u000eR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0011¨\u0006#"}, d2 = {"Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$Start;", "Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest;", "name", "", LiveUpdateRequest.TYPE, LiveUpdateRequest.CONTENT, "Lcom/urbanairship/json/JsonMap;", LiveUpdateRequest.TIMESTAMP, "", LiveUpdateRequest.DISMISSAL_TIMESTAMP, "(Ljava/lang/String;Ljava/lang/String;Lcom/urbanairship/json/JsonMap;Ljava/lang/Long;Ljava/lang/Long;)V", "getContent", "()Lcom/urbanairship/json/JsonMap;", "getDismissalTimestamp", "()Ljava/lang/Long;", "Ljava/lang/Long;", "getName", "()Ljava/lang/String;", "getTimestamp", "getType", "component1", "component2", "component3", "component4", "component5", "copy", "(Ljava/lang/String;Ljava/lang/String;Lcom/urbanairship/json/JsonMap;Ljava/lang/Long;Ljava/lang/Long;)Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$Start;", "equals", "", "other", "", "hashCode", "", "toString", "Companion", "airship-framework-proxy_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class Start extends LiveUpdateRequest {
 
         /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -1392,8 +1389,8 @@ public abstract class LiveUpdateRequest {
         @NotNull
         public final Start copy(@NotNull String name, @NotNull String type, @NotNull JsonMap content, @Nullable Long timestamp, @Nullable Long dismissalTimestamp) {
             Intrinsics.checkNotNullParameter(name, "name");
-            Intrinsics.checkNotNullParameter(type, "type");
-            Intrinsics.checkNotNullParameter(content, "content");
+            Intrinsics.checkNotNullParameter(type, LiveUpdateRequest.TYPE);
+            Intrinsics.checkNotNullParameter(content, LiveUpdateRequest.CONTENT);
             return new Start(name, type, content, timestamp, dismissalTimestamp);
         }
 
@@ -1450,7 +1447,7 @@ public abstract class LiveUpdateRequest {
             return this.dismissalTimestamp;
         }
 
-        @Metadata(m1835d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006¨\u0006\u0007"}, m1836d2 = {"Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$Start$Companion;", "", "()V", "fromJson", "Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$Start;", "jsonValue", "Lcom/urbanairship/json/JsonValue;", "airship-framework-proxy_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006¨\u0006\u0007"}, d2 = {"Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$Start$Companion;", "", "()V", "fromJson", "Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$Start;", "jsonValue", "Lcom/urbanairship/json/JsonValue;", "airship-framework-proxy_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         @SourceDebugExtension({"SMAP\nLiveUpdatesManagerProxy.kt\nKotlin\n*S Kotlin\n*F\n+ 1 LiveUpdatesManagerProxy.kt\ncom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$Start$Companion\n+ 2 JsonExtensions.kt\ncom/urbanairship/json/JsonExtensionsKt\n*L\n1#1,173:1\n44#2,15:174\n44#2,15:189\n44#2,15:204\n79#2,16:219\n79#2,16:235\n*S KotlinDebug\n*F\n+ 1 LiveUpdatesManagerProxy.kt\ncom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$Start$Companion\n*L\n137#1:174,15\n138#1:189,15\n139#1:204,15\n140#1:219,16\n143#1:235,16\n*E\n"})
         public static final class Companion {
             public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
@@ -1460,153 +1457,154 @@ public abstract class LiveUpdateRequest {
             private Companion() {
             }
 
-            /* JADX WARN: Code duplicated, block: B:100:0x0261  */
-            /* JADX WARN: Code duplicated, block: B:101:0x0265  */
-            /* JADX WARN: Code duplicated, block: B:103:0x026b  */
-            /* JADX WARN: Code duplicated, block: B:105:0x0275  */
-            /* JADX WARN: Code duplicated, block: B:107:0x027b  */
-            /* JADX WARN: Code duplicated, block: B:108:0x027f  */
-            /* JADX WARN: Code duplicated, block: B:110:0x0285  */
-            /* JADX WARN: Code duplicated, block: B:112:0x028f  */
-            /* JADX WARN: Code duplicated, block: B:114:0x0295  */
-            /* JADX WARN: Code duplicated, block: B:117:0x02a1  */
-            /* JADX WARN: Code duplicated, block: B:119:0x02b1  */
-            /* JADX WARN: Code duplicated, block: B:121:0x02b7  */
-            /* JADX WARN: Code duplicated, block: B:123:0x02be  */
-            /* JADX WARN: Code duplicated, block: B:125:0x02c4  */
-            /* JADX WARN: Code duplicated, block: B:127:0x02ce  */
-            /* JADX WARN: Code duplicated, block: B:129:0x02d4  */
-            /* JADX WARN: Code duplicated, block: B:130:0x02d7  */
-            /* JADX WARN: Code duplicated, block: B:132:0x02dd  */
-            /* JADX WARN: Code duplicated, block: B:134:0x02e9  */
-            /* JADX WARN: Code duplicated, block: B:135:0x02f5  */
-            /* JADX WARN: Code duplicated, block: B:137:0x0301  */
-            /* JADX WARN: Code duplicated, block: B:139:0x0312  */
-            /* JADX WARN: Code duplicated, block: B:141:0x031f  */
-            /* JADX WARN: Code duplicated, block: B:142:0x032e  */
-            /* JADX WARN: Code duplicated, block: B:144:0x033a  */
-            /* JADX WARN: Code duplicated, block: B:145:0x0347  */
-            /* JADX WARN: Code duplicated, block: B:147:0x0353  */
-            /* JADX WARN: Code duplicated, block: B:148:0x035f  */
-            /* JADX WARN: Code duplicated, block: B:150:0x0369  */
-            /* JADX WARN: Code duplicated, block: B:151:0x0375  */
-            /* JADX WARN: Code duplicated, block: B:153:0x0380  */
-            /* JADX WARN: Code duplicated, block: B:154:0x0390  */
-            /* JADX WARN: Code duplicated, block: B:156:0x039a  */
-            /* JADX WARN: Code duplicated, block: B:158:0x03a0  */
-            /* JADX WARN: Code duplicated, block: B:159:0x03a4  */
-            /* JADX WARN: Code duplicated, block: B:161:0x03aa  */
-            /* JADX WARN: Code duplicated, block: B:163:0x03b4  */
-            /* JADX WARN: Code duplicated, block: B:166:0x03bc  */
-            /* JADX WARN: Code duplicated, block: B:168:0x03c2  */
-            /* JADX WARN: Code duplicated, block: B:170:0x03cc  */
-            /* JADX WARN: Code duplicated, block: B:172:0x03d2  */
-            /* JADX WARN: Code duplicated, block: B:175:0x03de  */
-            /* JADX WARN: Code duplicated, block: B:176:0x03e1  */
-            /* JADX WARN: Code duplicated, block: B:178:0x03ef  */
-            /* JADX WARN: Code duplicated, block: B:181:0x03f7  */
-            /* JADX WARN: Code duplicated, block: B:183:0x03fd  */
-            /* JADX WARN: Code duplicated, block: B:185:0x0407  */
-            /* JADX WARN: Code duplicated, block: B:188:0x040f  */
-            /* JADX WARN: Code duplicated, block: B:190:0x0415  */
-            /* JADX WARN: Code duplicated, block: B:192:0x0421  */
-            /* JADX WARN: Code duplicated, block: B:193:0x042e  */
-            /* JADX WARN: Code duplicated, block: B:195:0x043a  */
-            /* JADX WARN: Code duplicated, block: B:196:0x0448  */
-            /* JADX WARN: Code duplicated, block: B:198:0x0454  */
-            /* JADX WARN: Code duplicated, block: B:199:0x0464  */
-            /* JADX WARN: Code duplicated, block: B:201:0x0470  */
-            /* JADX WARN: Code duplicated, block: B:202:0x047e  */
-            /* JADX WARN: Code duplicated, block: B:204:0x048a  */
-            /* JADX WARN: Code duplicated, block: B:205:0x0497  */
-            /* JADX WARN: Code duplicated, block: B:207:0x04a1 A[ADDED_TO_REGION, REMOVE] */
-            /* JADX WARN: Code duplicated, block: B:208:0x04ae  */
-            /* JADX WARN: Code duplicated, block: B:213:0x04d0  */
-            /* JADX WARN: Code duplicated, block: B:214:0x04df  */
-            /* JADX WARN: Code duplicated, block: B:216:0x04e9  */
-            /* JADX WARN: Code duplicated, block: B:218:0x04ef  */
-            /* JADX WARN: Code duplicated, block: B:219:0x04f2  */
-            /* JADX WARN: Code duplicated, block: B:221:0x04f8  */
-            /* JADX WARN: Code duplicated, block: B:223:0x0502  */
-            /* JADX WARN: Code duplicated, block: B:225:0x0508  */
-            /* JADX WARN: Code duplicated, block: B:226:0x050b  */
-            /* JADX WARN: Code duplicated, block: B:228:0x0511  */
-            /* JADX WARN: Code duplicated, block: B:230:0x051b  */
-            /* JADX WARN: Code duplicated, block: B:232:0x0521  */
-            /* JADX WARN: Code duplicated, block: B:234:0x0525  */
-            /* JADX WARN: Code duplicated, block: B:235:0x0530  */
-            /* JADX WARN: Code duplicated, block: B:238:0x053a  */
-            /* JADX WARN: Code duplicated, block: B:239:0x053d  */
-            /* JADX WARN: Code duplicated, block: B:241:0x054b  */
-            /* JADX WARN: Code duplicated, block: B:244:0x0553  */
-            /* JADX WARN: Code duplicated, block: B:246:0x0559  */
-            /* JADX WARN: Code duplicated, block: B:248:0x0563  */
-            /* JADX WARN: Code duplicated, block: B:251:0x056b  */
-            /* JADX WARN: Code duplicated, block: B:253:0x0571  */
-            /* JADX WARN: Code duplicated, block: B:255:0x057d  */
-            /* JADX WARN: Code duplicated, block: B:256:0x058a  */
-            /* JADX WARN: Code duplicated, block: B:258:0x0596  */
-            /* JADX WARN: Code duplicated, block: B:259:0x05a4  */
-            /* JADX WARN: Code duplicated, block: B:261:0x05b0  */
-            /* JADX WARN: Code duplicated, block: B:262:0x05c0  */
-            /* JADX WARN: Code duplicated, block: B:264:0x05cc  */
-            /* JADX WARN: Code duplicated, block: B:265:0x05da  */
-            /* JADX WARN: Code duplicated, block: B:267:0x05e6  */
-            /* JADX WARN: Code duplicated, block: B:268:0x05f3  */
-            /* JADX WARN: Code duplicated, block: B:270:0x05fd A[ADDED_TO_REGION, REMOVE] */
-            /* JADX WARN: Code duplicated, block: B:271:0x060a  */
-            /* JADX WARN: Code duplicated, block: B:276:0x062c  */
-            /* JADX WARN: Code duplicated, block: B:277:0x063b  */
-            /* JADX WARN: Code duplicated, block: B:279:0x0645  */
-            /* JADX WARN: Code duplicated, block: B:281:0x064b  */
-            /* JADX WARN: Code duplicated, block: B:282:0x064e  */
-            /* JADX WARN: Code duplicated, block: B:284:0x0654  */
-            /* JADX WARN: Code duplicated, block: B:286:0x065e  */
-            /* JADX WARN: Code duplicated, block: B:288:0x0664  */
-            /* JADX WARN: Code duplicated, block: B:289:0x0667  */
-            /* JADX WARN: Code duplicated, block: B:291:0x066d  */
-            /* JADX WARN: Code duplicated, block: B:293:0x0677  */
-            /* JADX WARN: Code duplicated, block: B:295:0x067d  */
-            /* JADX WARN: Code duplicated, block: B:297:0x0681  */
-            /* JADX WARN: Code duplicated, block: B:298:0x068c  */
-            /* JADX WARN: Code duplicated, block: B:301:0x0696  */
-            /* JADX WARN: Code duplicated, block: B:303:0x069c  */
-            /* JADX WARN: Code duplicated, block: B:305:0x06c0  */
-            /* JADX WARN: Code duplicated, block: B:307:0x06c6  */
-            /* JADX WARN: Code duplicated, block: B:309:0x06ea  */
-            /* JADX WARN: Code duplicated, block: B:311:0x06f0  */
-            /* JADX WARN: Code duplicated, block: B:313:0x0714  */
-            /* JADX WARN: Code duplicated, block: B:315:0x072e  */
-            /* JADX WARN: Code duplicated, block: B:317:0x0734  */
-            /* JADX WARN: Code duplicated, block: B:319:0x0759  */
-            /* JADX WARN: Code duplicated, block: B:61:0x016b  */
-            /* JADX WARN: Code duplicated, block: B:63:0x0179  */
-            /* JADX WARN: Code duplicated, block: B:66:0x0183  */
-            /* JADX WARN: Code duplicated, block: B:68:0x0189  */
-            /* JADX WARN: Code duplicated, block: B:70:0x0193  */
-            /* JADX WARN: Code duplicated, block: B:73:0x019a  */
-            /* JADX WARN: Code duplicated, block: B:75:0x01a0  */
-            /* JADX WARN: Code duplicated, block: B:77:0x01ac  */
-            /* JADX WARN: Code duplicated, block: B:78:0x01b8  */
-            /* JADX WARN: Code duplicated, block: B:80:0x01c4  */
-            /* JADX WARN: Code duplicated, block: B:81:0x01d1  */
-            /* JADX WARN: Code duplicated, block: B:83:0x01dd  */
-            /* JADX WARN: Code duplicated, block: B:84:0x01ec  */
-            /* JADX WARN: Code duplicated, block: B:86:0x01f8  */
-            /* JADX WARN: Code duplicated, block: B:87:0x0206  */
-            /* JADX WARN: Code duplicated, block: B:89:0x0212  */
-            /* JADX WARN: Code duplicated, block: B:90:0x021f  */
-            /* JADX WARN: Code duplicated, block: B:92:0x0229  */
-            /* JADX WARN: Code duplicated, block: B:93:0x0236  */
-            /* JADX WARN: Code duplicated, block: B:95:0x0241  */
-            /* JADX WARN: Code duplicated, block: B:96:0x0251  */
-            /* JADX WARN: Code duplicated, block: B:98:0x025b  */
-            /* JADX WARN: Instruction removed from duplicated block: B:303:0x069c, please report this as an issue */
-            /* JADX WARN: Instruction removed from duplicated block: B:307:0x06c6, please report this as an issue */
-            /* JADX WARN: Instruction removed from duplicated block: B:311:0x06f0, please report this as an issue */
-            /* JADX WARN: Instruction removed from duplicated block: B:313:0x0714, please report this as an issue */
-            /* JADX WARN: Instruction removed from duplicated block: B:317:0x0734, please report this as an issue */
-            /* JADX WARN: Instruction removed from duplicated block: B:319:0x0759, please report this as an issue */
+            /* JADX INFO: Thrown type has an unknown type hierarchy: com.urbanairship.json.JsonException */
+            /* JADX WARN: Code duplicated, block: B:100:0x0262  */
+            /* JADX WARN: Code duplicated, block: B:101:0x0266  */
+            /* JADX WARN: Code duplicated, block: B:103:0x026c  */
+            /* JADX WARN: Code duplicated, block: B:105:0x0276  */
+            /* JADX WARN: Code duplicated, block: B:107:0x027c  */
+            /* JADX WARN: Code duplicated, block: B:108:0x0280  */
+            /* JADX WARN: Code duplicated, block: B:110:0x0286  */
+            /* JADX WARN: Code duplicated, block: B:112:0x0290  */
+            /* JADX WARN: Code duplicated, block: B:114:0x0296  */
+            /* JADX WARN: Code duplicated, block: B:117:0x02a2  */
+            /* JADX WARN: Code duplicated, block: B:119:0x02b2  */
+            /* JADX WARN: Code duplicated, block: B:121:0x02b8  */
+            /* JADX WARN: Code duplicated, block: B:123:0x02bf  */
+            /* JADX WARN: Code duplicated, block: B:125:0x02c5  */
+            /* JADX WARN: Code duplicated, block: B:127:0x02cf  */
+            /* JADX WARN: Code duplicated, block: B:129:0x02d5  */
+            /* JADX WARN: Code duplicated, block: B:130:0x02d8  */
+            /* JADX WARN: Code duplicated, block: B:132:0x02de  */
+            /* JADX WARN: Code duplicated, block: B:134:0x02ea  */
+            /* JADX WARN: Code duplicated, block: B:135:0x02f6  */
+            /* JADX WARN: Code duplicated, block: B:137:0x0302  */
+            /* JADX WARN: Code duplicated, block: B:139:0x0313  */
+            /* JADX WARN: Code duplicated, block: B:141:0x0320  */
+            /* JADX WARN: Code duplicated, block: B:142:0x032f  */
+            /* JADX WARN: Code duplicated, block: B:144:0x033b  */
+            /* JADX WARN: Code duplicated, block: B:145:0x0348  */
+            /* JADX WARN: Code duplicated, block: B:147:0x0354  */
+            /* JADX WARN: Code duplicated, block: B:148:0x0360  */
+            /* JADX WARN: Code duplicated, block: B:150:0x036a  */
+            /* JADX WARN: Code duplicated, block: B:151:0x0376  */
+            /* JADX WARN: Code duplicated, block: B:153:0x0381  */
+            /* JADX WARN: Code duplicated, block: B:154:0x0391  */
+            /* JADX WARN: Code duplicated, block: B:156:0x039b  */
+            /* JADX WARN: Code duplicated, block: B:158:0x03a1  */
+            /* JADX WARN: Code duplicated, block: B:159:0x03a5  */
+            /* JADX WARN: Code duplicated, block: B:161:0x03ab  */
+            /* JADX WARN: Code duplicated, block: B:163:0x03b5  */
+            /* JADX WARN: Code duplicated, block: B:166:0x03bd  */
+            /* JADX WARN: Code duplicated, block: B:168:0x03c3  */
+            /* JADX WARN: Code duplicated, block: B:170:0x03cd  */
+            /* JADX WARN: Code duplicated, block: B:172:0x03d3  */
+            /* JADX WARN: Code duplicated, block: B:175:0x03e0  */
+            /* JADX WARN: Code duplicated, block: B:176:0x03e3  */
+            /* JADX WARN: Code duplicated, block: B:178:0x03f1  */
+            /* JADX WARN: Code duplicated, block: B:181:0x03f9  */
+            /* JADX WARN: Code duplicated, block: B:183:0x03ff  */
+            /* JADX WARN: Code duplicated, block: B:185:0x0409  */
+            /* JADX WARN: Code duplicated, block: B:188:0x0411  */
+            /* JADX WARN: Code duplicated, block: B:190:0x0417  */
+            /* JADX WARN: Code duplicated, block: B:192:0x0423  */
+            /* JADX WARN: Code duplicated, block: B:193:0x0430  */
+            /* JADX WARN: Code duplicated, block: B:195:0x043c  */
+            /* JADX WARN: Code duplicated, block: B:196:0x044a  */
+            /* JADX WARN: Code duplicated, block: B:198:0x0456  */
+            /* JADX WARN: Code duplicated, block: B:199:0x0466  */
+            /* JADX WARN: Code duplicated, block: B:201:0x0472  */
+            /* JADX WARN: Code duplicated, block: B:202:0x0480  */
+            /* JADX WARN: Code duplicated, block: B:204:0x048c  */
+            /* JADX WARN: Code duplicated, block: B:205:0x0499  */
+            /* JADX WARN: Code duplicated, block: B:207:0x04a3 A[ADDED_TO_REGION, REMOVE] */
+            /* JADX WARN: Code duplicated, block: B:208:0x04b0  */
+            /* JADX WARN: Code duplicated, block: B:213:0x04d2  */
+            /* JADX WARN: Code duplicated, block: B:214:0x04e1  */
+            /* JADX WARN: Code duplicated, block: B:216:0x04eb  */
+            /* JADX WARN: Code duplicated, block: B:218:0x04f1  */
+            /* JADX WARN: Code duplicated, block: B:219:0x04f4  */
+            /* JADX WARN: Code duplicated, block: B:221:0x04fa  */
+            /* JADX WARN: Code duplicated, block: B:223:0x0504  */
+            /* JADX WARN: Code duplicated, block: B:225:0x050a  */
+            /* JADX WARN: Code duplicated, block: B:226:0x050d  */
+            /* JADX WARN: Code duplicated, block: B:228:0x0513  */
+            /* JADX WARN: Code duplicated, block: B:230:0x051d  */
+            /* JADX WARN: Code duplicated, block: B:232:0x0523  */
+            /* JADX WARN: Code duplicated, block: B:234:0x0527  */
+            /* JADX WARN: Code duplicated, block: B:235:0x0532  */
+            /* JADX WARN: Code duplicated, block: B:238:0x053c  */
+            /* JADX WARN: Code duplicated, block: B:239:0x053f  */
+            /* JADX WARN: Code duplicated, block: B:241:0x054d  */
+            /* JADX WARN: Code duplicated, block: B:244:0x0555  */
+            /* JADX WARN: Code duplicated, block: B:246:0x055b  */
+            /* JADX WARN: Code duplicated, block: B:248:0x0565  */
+            /* JADX WARN: Code duplicated, block: B:251:0x056d  */
+            /* JADX WARN: Code duplicated, block: B:253:0x0573  */
+            /* JADX WARN: Code duplicated, block: B:255:0x057f  */
+            /* JADX WARN: Code duplicated, block: B:256:0x058c  */
+            /* JADX WARN: Code duplicated, block: B:258:0x0598  */
+            /* JADX WARN: Code duplicated, block: B:259:0x05a6  */
+            /* JADX WARN: Code duplicated, block: B:261:0x05b2  */
+            /* JADX WARN: Code duplicated, block: B:262:0x05c2  */
+            /* JADX WARN: Code duplicated, block: B:264:0x05ce  */
+            /* JADX WARN: Code duplicated, block: B:265:0x05dc  */
+            /* JADX WARN: Code duplicated, block: B:267:0x05e8  */
+            /* JADX WARN: Code duplicated, block: B:268:0x05f5  */
+            /* JADX WARN: Code duplicated, block: B:270:0x05ff A[ADDED_TO_REGION, REMOVE] */
+            /* JADX WARN: Code duplicated, block: B:271:0x060c  */
+            /* JADX WARN: Code duplicated, block: B:276:0x062e  */
+            /* JADX WARN: Code duplicated, block: B:277:0x063d  */
+            /* JADX WARN: Code duplicated, block: B:279:0x0647  */
+            /* JADX WARN: Code duplicated, block: B:281:0x064d  */
+            /* JADX WARN: Code duplicated, block: B:282:0x0650  */
+            /* JADX WARN: Code duplicated, block: B:284:0x0656  */
+            /* JADX WARN: Code duplicated, block: B:286:0x0660  */
+            /* JADX WARN: Code duplicated, block: B:288:0x0666  */
+            /* JADX WARN: Code duplicated, block: B:289:0x0669  */
+            /* JADX WARN: Code duplicated, block: B:291:0x066f  */
+            /* JADX WARN: Code duplicated, block: B:293:0x0679  */
+            /* JADX WARN: Code duplicated, block: B:295:0x067f  */
+            /* JADX WARN: Code duplicated, block: B:297:0x0683  */
+            /* JADX WARN: Code duplicated, block: B:298:0x068e  */
+            /* JADX WARN: Code duplicated, block: B:301:0x0698  */
+            /* JADX WARN: Code duplicated, block: B:303:0x069e  */
+            /* JADX WARN: Code duplicated, block: B:305:0x06c2  */
+            /* JADX WARN: Code duplicated, block: B:307:0x06c8  */
+            /* JADX WARN: Code duplicated, block: B:309:0x06ec  */
+            /* JADX WARN: Code duplicated, block: B:311:0x06f2  */
+            /* JADX WARN: Code duplicated, block: B:313:0x0716  */
+            /* JADX WARN: Code duplicated, block: B:315:0x0730  */
+            /* JADX WARN: Code duplicated, block: B:317:0x0736  */
+            /* JADX WARN: Code duplicated, block: B:319:0x075b  */
+            /* JADX WARN: Code duplicated, block: B:61:0x016c  */
+            /* JADX WARN: Code duplicated, block: B:63:0x017a  */
+            /* JADX WARN: Code duplicated, block: B:66:0x0184  */
+            /* JADX WARN: Code duplicated, block: B:68:0x018a  */
+            /* JADX WARN: Code duplicated, block: B:70:0x0194  */
+            /* JADX WARN: Code duplicated, block: B:73:0x019b  */
+            /* JADX WARN: Code duplicated, block: B:75:0x01a1  */
+            /* JADX WARN: Code duplicated, block: B:77:0x01ad  */
+            /* JADX WARN: Code duplicated, block: B:78:0x01b9  */
+            /* JADX WARN: Code duplicated, block: B:80:0x01c5  */
+            /* JADX WARN: Code duplicated, block: B:81:0x01d2  */
+            /* JADX WARN: Code duplicated, block: B:83:0x01de  */
+            /* JADX WARN: Code duplicated, block: B:84:0x01ed  */
+            /* JADX WARN: Code duplicated, block: B:86:0x01f9  */
+            /* JADX WARN: Code duplicated, block: B:87:0x0207  */
+            /* JADX WARN: Code duplicated, block: B:89:0x0213  */
+            /* JADX WARN: Code duplicated, block: B:90:0x0220  */
+            /* JADX WARN: Code duplicated, block: B:92:0x022a  */
+            /* JADX WARN: Code duplicated, block: B:93:0x0237  */
+            /* JADX WARN: Code duplicated, block: B:95:0x0242  */
+            /* JADX WARN: Code duplicated, block: B:96:0x0252  */
+            /* JADX WARN: Code duplicated, block: B:98:0x025c  */
+            /* JADX WARN: Instruction removed from duplicated block: B:303:0x069e, please report this as an issue */
+            /* JADX WARN: Instruction removed from duplicated block: B:307:0x06c8, please report this as an issue */
+            /* JADX WARN: Instruction removed from duplicated block: B:311:0x06f2, please report this as an issue */
+            /* JADX WARN: Instruction removed from duplicated block: B:313:0x0716, please report this as an issue */
+            /* JADX WARN: Instruction removed from duplicated block: B:317:0x0736, please report this as an issue */
+            /* JADX WARN: Instruction removed from duplicated block: B:319:0x075b, please report this as an issue */
             @NotNull
             public final Start fromJson(@NotNull JsonValue jsonValue) throws JsonException {
                 Class cls;
@@ -1615,35 +1613,35 @@ public abstract class LiveUpdateRequest {
                 String strOptString;
                 JsonValue jsonValue2;
                 KClass orCreateKotlinClass;
-                Object jsonValue3;
+                String jsonValue3;
                 String strOptString2;
-                Object objOptMap;
-                Object objOptList;
+                JsonMap jsonMapOptMap;
+                JsonList jsonListOptList;
                 String str3;
                 JsonValue jsonValue4;
                 KClass orCreateKotlinClass2;
                 String str4;
-                JsonSerializable jsonValue5;
-                JsonMap jsonMapOptMap;
-                JsonSerializable jsonSerializableOptList;
+                JsonMap jsonValue5;
+                JsonMap jsonMapOptMap2;
+                JsonList jsonListOptList2;
                 JsonMap jsonMap;
                 JsonMap jsonMap2;
-                Object objOptString;
+                String strOptString3;
                 JsonValue jsonValue6;
                 KClass orCreateKotlinClass3;
-                Object jsonValue7;
-                String strOptString3;
-                Object objOptMap2;
-                Object objOptList2;
+                String jsonValue7;
+                String strOptString4;
+                JsonMap jsonMapOptMap3;
+                JsonList jsonListOptList3;
                 Long lValueOf;
                 JsonValue jsonValue8;
                 KClass orCreateKotlinClass4;
-                Object jsonValue9;
-                String strOptString4;
-                Object objOptMap3;
-                Object objOptList3;
+                String jsonValue9;
+                String strOptString5;
+                JsonMap jsonMapOptMap4;
+                JsonList jsonListOptList4;
                 Long lValueOf2;
-                Object objOptString2;
+                String strOptString6;
                 Intrinsics.checkNotNullParameter(jsonValue, "jsonValue");
                 JsonMap jsonMapRequireMap = jsonValue.requireMap();
                 Intrinsics.checkNotNullExpressionValue(jsonMapRequireMap, "requireMap(...)");
@@ -1668,43 +1666,43 @@ public abstract class LiveUpdateRequest {
                             } else {
                                 cls = ULong.class;
                                 if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(cls))) {
-                                    str = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue10.getLong(0L)));
+                                    str = (String) ULong.box-impl(ULong.constructor-impl(jsonValue10.getLong(0L)));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                    str = (String) Double.valueOf(jsonValue10.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                    str = (String) Double.valueOf(jsonValue10.getDouble(0.0d));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                    str = (String) Float.valueOf(jsonValue10.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                    str = (String) Float.valueOf(jsonValue10.getFloat(0.0f));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                     str = (String) Integer.valueOf(jsonValue10.getInt(0));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                    str = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue10.getInt(0)));
+                                    str = (String) UInt.box-impl(UInt.constructor-impl(jsonValue10.getInt(0)));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                                    Object objOptList4 = jsonValue10.optList();
-                                    if (objOptList4 == null) {
+                                    JsonList jsonListOptList5 = jsonValue10.optList();
+                                    if (jsonListOptList5 == null) {
                                         throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                     }
-                                    str = (String) objOptList4;
+                                    str = (String) jsonListOptList5;
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                                    Object objOptMap4 = jsonValue10.optMap();
-                                    if (objOptMap4 == null) {
+                                    JsonMap jsonMapOptMap5 = jsonValue10.optMap();
+                                    if (jsonMapOptMap5 == null) {
                                         throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                     }
-                                    str = (String) objOptMap4;
+                                    str = (String) jsonMapOptMap5;
                                 } else {
                                     if (!Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
                                         throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'name" + CoreConstants.SINGLE_QUOTE_CHAR);
                                     }
-                                    Object jsonValue11 = jsonValue10.getJsonValue();
+                                    String jsonValue11 = jsonValue10.toJsonValue();
                                     if (jsonValue11 == null) {
                                         throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                     }
-                                    str = (String) jsonValue11;
+                                    str = jsonValue11;
                                 }
                             }
                             str2 = str;
                         }
-                        jsonValue2 = jsonMapRequireMap.get("type");
+                        jsonValue2 = jsonMapRequireMap.get(LiveUpdateRequest.TYPE);
                         if (jsonValue2 != null) {
-                            throw new JsonException("Missing required field: 'type" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Missing required field: '" + LiveUpdateRequest.TYPE + CoreConstants.SINGLE_QUOTE_CHAR);
                         }
                         orCreateKotlinClass = Reflection.getOrCreateKotlinClass(String.class);
                         if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(String.class))) {
@@ -1722,49 +1720,49 @@ public abstract class LiveUpdateRequest {
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                             strOptString2 = (String) Long.valueOf(jsonValue2.getLong(0L));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(cls))) {
-                            strOptString2 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue2.getLong(0L)));
+                            strOptString2 = (String) ULong.box-impl(ULong.constructor-impl(jsonValue2.getLong(0L)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                            strOptString2 = (String) Double.valueOf(jsonValue2.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                            strOptString2 = (String) Double.valueOf(jsonValue2.getDouble(0.0d));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                            strOptString2 = (String) Float.valueOf(jsonValue2.getFloat(BitmapDescriptorFactory.HUE_RED));
+                            strOptString2 = (String) Float.valueOf(jsonValue2.getFloat(0.0f));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
                             strOptString2 = (String) Integer.valueOf(jsonValue2.getInt(0));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                            strOptString2 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue2.getInt(0)));
+                            strOptString2 = (String) UInt.box-impl(UInt.constructor-impl(jsonValue2.getInt(0)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                            objOptList = jsonValue2.optList();
-                            if (objOptList != null) {
+                            jsonListOptList = jsonValue2.optList();
+                            if (jsonListOptList != null) {
                                 throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                             }
-                            strOptString2 = (String) objOptList;
+                            strOptString2 = (String) jsonListOptList;
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                            objOptMap = jsonValue2.optMap();
-                            if (objOptMap != null) {
+                            jsonMapOptMap = jsonValue2.optMap();
+                            if (jsonMapOptMap != null) {
                                 throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                             }
-                            strOptString2 = (String) objOptMap;
+                            strOptString2 = (String) jsonMapOptMap;
                         } else {
                             if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'type" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field '" + LiveUpdateRequest.TYPE + CoreConstants.SINGLE_QUOTE_CHAR);
                             }
-                            jsonValue3 = jsonValue2.getJsonValue();
+                            jsonValue3 = jsonValue2.toJsonValue();
                             if (jsonValue3 != null) {
                                 throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                             }
-                            strOptString2 = (String) jsonValue3;
+                            strOptString2 = jsonValue3;
                         }
                         str3 = strOptString2;
-                        jsonValue4 = jsonMapRequireMap.get("content");
+                        jsonValue4 = jsonMapRequireMap.get(LiveUpdateRequest.CONTENT);
                         if (jsonValue4 != null) {
-                            throw new JsonException("Missing required field: 'content" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Missing required field: '" + LiveUpdateRequest.CONTENT + CoreConstants.SINGLE_QUOTE_CHAR);
                         }
                         orCreateKotlinClass2 = Reflection.getOrCreateKotlinClass(JsonMap.class);
                         if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(String.class))) {
-                            objOptString2 = jsonValue4.optString();
-                            if (objOptString2 != null) {
+                            strOptString6 = jsonValue4.optString();
+                            if (strOptString6 != null) {
                                 throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonMap");
                             }
-                            jsonMap2 = (JsonMap) objOptString2;
+                            jsonMap2 = (JsonMap) strOptString6;
                         } else {
                             if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
                                 if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
@@ -1772,278 +1770,278 @@ public abstract class LiveUpdateRequest {
                                 } else {
                                     if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                                         str4 = "' for field '";
-                                        jsonMapOptMap = (JsonMap) Long.valueOf(jsonValue4.getLong(0L));
+                                        jsonMapOptMap2 = (JsonMap) Long.valueOf(jsonValue4.getLong(0L));
                                     } else {
                                         str4 = "' for field '";
                                         if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(cls))) {
-                                            jsonMapOptMap = (JsonMap) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue4.getLong(0L)));
+                                            jsonMapOptMap2 = (JsonMap) ULong.box-impl(ULong.constructor-impl(jsonValue4.getLong(0L)));
                                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                            jsonMapOptMap = (JsonMap) Double.valueOf(jsonValue4.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                            jsonMapOptMap2 = (JsonMap) Double.valueOf(jsonValue4.getDouble(0.0d));
                                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                            jsonMapOptMap = (JsonMap) Float.valueOf(jsonValue4.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                            jsonMapOptMap2 = (JsonMap) Float.valueOf(jsonValue4.getFloat(0.0f));
                                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class))) {
-                                            jsonMapOptMap = (JsonMap) Integer.valueOf(jsonValue4.getInt(0));
+                                            jsonMapOptMap2 = (JsonMap) Integer.valueOf(jsonValue4.getInt(0));
                                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                            jsonMapOptMap = (JsonMap) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue4.getInt(0)));
+                                            jsonMapOptMap2 = (JsonMap) UInt.box-impl(UInt.constructor-impl(jsonValue4.getInt(0)));
                                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                                            jsonSerializableOptList = jsonValue4.optList();
-                                            if (jsonSerializableOptList != null) {
+                                            jsonListOptList2 = jsonValue4.optList();
+                                            if (jsonListOptList2 != null) {
                                                 throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonMap");
                                             }
-                                            jsonMapOptMap = (JsonMap) jsonSerializableOptList;
+                                            jsonMapOptMap2 = (JsonMap) jsonListOptList2;
                                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                                            jsonMapOptMap = jsonValue4.optMap();
-                                            if (jsonMapOptMap == null) {
+                                            jsonMapOptMap2 = jsonValue4.optMap();
+                                            if (jsonMapOptMap2 == null) {
                                                 throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonMap");
                                             }
                                         } else {
                                             if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                                throw new JsonException("Invalid type '" + JsonMap.class.getSimpleName() + str4 + "content" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                                throw new JsonException("Invalid type '" + JsonMap.class.getSimpleName() + str4 + LiveUpdateRequest.CONTENT + CoreConstants.SINGLE_QUOTE_CHAR);
                                             }
-                                            jsonValue5 = jsonValue4.getJsonValue();
+                                            jsonValue5 = jsonValue4.toJsonValue();
                                             if (jsonValue5 != null) {
                                                 throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonMap");
                                             }
-                                            jsonMapOptMap = (JsonMap) jsonValue5;
+                                            jsonMapOptMap2 = jsonValue5;
                                         }
                                     }
-                                    jsonMap = jsonMapOptMap;
+                                    jsonMap = jsonMapOptMap2;
                                 }
-                                jsonValue6 = jsonMapRequireMap.get("timestamp");
+                                jsonValue6 = jsonMapRequireMap.get(LiveUpdateRequest.TIMESTAMP);
                                 if (jsonValue6 == null) {
-                                    strOptString3 = null;
+                                    strOptString4 = null;
                                 } else {
                                     orCreateKotlinClass3 = Reflection.getOrCreateKotlinClass(String.class);
                                     if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(String.class))) {
-                                        strOptString3 = jsonValue6.optString();
-                                        if (strOptString3 == null) {
+                                        strOptString4 = jsonValue6.optString();
+                                        if (strOptString4 == null) {
                                             throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                         }
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
-                                        strOptString3 = jsonValue6.optString();
-                                        if (strOptString3 == null) {
+                                        strOptString4 = jsonValue6.optString();
+                                        if (strOptString4 == null) {
                                             throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                         }
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
-                                        strOptString3 = (String) Boolean.valueOf(jsonValue6.getBoolean(false));
+                                        strOptString4 = (String) Boolean.valueOf(jsonValue6.getBoolean(false));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
-                                        strOptString3 = (String) Long.valueOf(jsonValue6.getLong(0L));
+                                        strOptString4 = (String) Long.valueOf(jsonValue6.getLong(0L));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(cls))) {
-                                        strOptString3 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue6.getLong(0L)));
+                                        strOptString4 = (String) ULong.box-impl(ULong.constructor-impl(jsonValue6.getLong(0L)));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                        strOptString3 = (String) Double.valueOf(jsonValue6.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                        strOptString4 = (String) Double.valueOf(jsonValue6.getDouble(0.0d));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                        strOptString3 = (String) Float.valueOf(jsonValue6.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                        strOptString4 = (String) Float.valueOf(jsonValue6.getFloat(0.0f));
                                     } else if (!Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.class)) || Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.TYPE))) {
-                                        strOptString3 = (String) Integer.valueOf(jsonValue6.getInt(0));
+                                        strOptString4 = (String) Integer.valueOf(jsonValue6.getInt(0));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                        strOptString3 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue6.getInt(0)));
+                                        strOptString4 = (String) UInt.box-impl(UInt.constructor-impl(jsonValue6.getInt(0)));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                                        objOptList2 = jsonValue6.optList();
-                                        if (objOptList2 != null) {
+                                        jsonListOptList3 = jsonValue6.optList();
+                                        if (jsonListOptList3 != null) {
                                             throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                         }
-                                        strOptString3 = (String) objOptList2;
+                                        strOptString4 = (String) jsonListOptList3;
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                                        objOptMap2 = jsonValue6.optMap();
-                                        if (objOptMap2 != null) {
+                                        jsonMapOptMap3 = jsonValue6.optMap();
+                                        if (jsonMapOptMap3 != null) {
                                             throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                         }
-                                        strOptString3 = (String) objOptMap2;
+                                        strOptString4 = (String) jsonMapOptMap3;
                                     } else {
                                         if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                            throw new JsonException("Invalid type '" + String.class.getSimpleName() + str4 + "timestamp" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                            throw new JsonException("Invalid type '" + String.class.getSimpleName() + str4 + LiveUpdateRequest.TIMESTAMP + CoreConstants.SINGLE_QUOTE_CHAR);
                                         }
-                                        jsonValue7 = jsonValue6.getJsonValue();
+                                        jsonValue7 = jsonValue6.toJsonValue();
                                         if (jsonValue7 != null) {
                                             throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                         }
-                                        strOptString3 = (String) jsonValue7;
+                                        strOptString4 = jsonValue7;
                                     }
                                 }
-                                if (strOptString3 != null) {
-                                    lValueOf = Long.valueOf(DateUtils.parseIso8601(strOptString3));
+                                if (strOptString4 != null) {
+                                    lValueOf = Long.valueOf(DateUtils.parseIso8601(strOptString4));
                                 } else {
                                     lValueOf = null;
                                 }
                                 jsonValue8 = jsonMapRequireMap.get(LiveUpdateRequest.DISMISSAL_TIMESTAMP);
                                 if (jsonValue8 == null) {
-                                    strOptString4 = null;
+                                    strOptString5 = null;
                                 } else {
                                     orCreateKotlinClass4 = Reflection.getOrCreateKotlinClass(String.class);
                                     if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(String.class))) {
-                                        strOptString4 = jsonValue8.optString();
-                                        if (strOptString4 == null) {
+                                        strOptString5 = jsonValue8.optString();
+                                        if (strOptString5 == null) {
                                             throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                         }
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
-                                        strOptString4 = jsonValue8.optString();
-                                        if (strOptString4 == null) {
+                                        strOptString5 = jsonValue8.optString();
+                                        if (strOptString5 == null) {
                                             throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                         }
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
-                                        strOptString4 = (String) Boolean.valueOf(jsonValue8.getBoolean(false));
+                                        strOptString5 = (String) Boolean.valueOf(jsonValue8.getBoolean(false));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
-                                        strOptString4 = (String) Long.valueOf(jsonValue8.getLong(0L));
+                                        strOptString5 = (String) Long.valueOf(jsonValue8.getLong(0L));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(cls))) {
-                                        strOptString4 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue8.getLong(0L)));
+                                        strOptString5 = (String) ULong.box-impl(ULong.constructor-impl(jsonValue8.getLong(0L)));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                        strOptString4 = (String) Double.valueOf(jsonValue8.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                        strOptString5 = (String) Double.valueOf(jsonValue8.getDouble(0.0d));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                        strOptString4 = (String) Float.valueOf(jsonValue8.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                        strOptString5 = (String) Float.valueOf(jsonValue8.getFloat(0.0f));
                                     } else if (!Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.class)) || Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.TYPE))) {
-                                        strOptString4 = (String) Integer.valueOf(jsonValue8.getInt(0));
+                                        strOptString5 = (String) Integer.valueOf(jsonValue8.getInt(0));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                        strOptString4 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue8.getInt(0)));
+                                        strOptString5 = (String) UInt.box-impl(UInt.constructor-impl(jsonValue8.getInt(0)));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                                        objOptList3 = jsonValue8.optList();
-                                        if (objOptList3 != null) {
+                                        jsonListOptList4 = jsonValue8.optList();
+                                        if (jsonListOptList4 != null) {
                                             throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                         }
-                                        strOptString4 = (String) objOptList3;
+                                        strOptString5 = (String) jsonListOptList4;
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                                        objOptMap3 = jsonValue8.optMap();
-                                        if (objOptMap3 != null) {
+                                        jsonMapOptMap4 = jsonValue8.optMap();
+                                        if (jsonMapOptMap4 != null) {
                                             throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                         }
-                                        strOptString4 = (String) objOptMap3;
+                                        strOptString5 = (String) jsonMapOptMap4;
                                     } else {
                                         if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
                                             throw new JsonException("Invalid type '" + String.class.getSimpleName() + str4 + LiveUpdateRequest.DISMISSAL_TIMESTAMP + CoreConstants.SINGLE_QUOTE_CHAR);
                                         }
-                                        jsonValue9 = jsonValue8.getJsonValue();
+                                        jsonValue9 = jsonValue8.toJsonValue();
                                         if (jsonValue9 != null) {
                                             throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                         }
-                                        strOptString4 = (String) jsonValue9;
+                                        strOptString5 = jsonValue9;
                                     }
                                 }
-                                if (strOptString4 != null) {
-                                    lValueOf2 = Long.valueOf(DateUtils.parseIso8601(strOptString4));
+                                if (strOptString5 != null) {
+                                    lValueOf2 = Long.valueOf(DateUtils.parseIso8601(strOptString5));
                                 } else {
                                     lValueOf2 = null;
                                 }
                                 return new Start(str2, str3, jsonMap, lValueOf, lValueOf2);
                             }
-                            objOptString = jsonValue4.optString();
-                            if (objOptString != null) {
+                            strOptString3 = jsonValue4.optString();
+                            if (strOptString3 != null) {
                                 throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonMap");
                             }
-                            jsonMap2 = (JsonMap) objOptString;
+                            jsonMap2 = (JsonMap) strOptString3;
                         }
                         jsonMap = jsonMap2;
                         str4 = "' for field '";
-                        jsonValue6 = jsonMapRequireMap.get("timestamp");
+                        jsonValue6 = jsonMapRequireMap.get(LiveUpdateRequest.TIMESTAMP);
                         if (jsonValue6 == null) {
-                            strOptString3 = null;
+                            strOptString4 = null;
                         } else {
                             orCreateKotlinClass3 = Reflection.getOrCreateKotlinClass(String.class);
                             if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(String.class))) {
-                                strOptString3 = jsonValue6.optString();
-                                if (strOptString3 == null) {
+                                strOptString4 = jsonValue6.optString();
+                                if (strOptString4 == null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                 }
                             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
-                                strOptString3 = jsonValue6.optString();
-                                if (strOptString3 == null) {
+                                strOptString4 = jsonValue6.optString();
+                                if (strOptString4 == null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                 }
                             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
-                                strOptString3 = (String) Boolean.valueOf(jsonValue6.getBoolean(false));
+                                strOptString4 = (String) Boolean.valueOf(jsonValue6.getBoolean(false));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
-                                strOptString3 = (String) Long.valueOf(jsonValue6.getLong(0L));
+                                strOptString4 = (String) Long.valueOf(jsonValue6.getLong(0L));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(cls))) {
-                                strOptString3 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue6.getLong(0L)));
+                                strOptString4 = (String) ULong.box-impl(ULong.constructor-impl(jsonValue6.getLong(0L)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                strOptString3 = (String) Double.valueOf(jsonValue6.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                strOptString4 = (String) Double.valueOf(jsonValue6.getDouble(0.0d));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                strOptString3 = (String) Float.valueOf(jsonValue6.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                strOptString4 = (String) Float.valueOf(jsonValue6.getFloat(0.0f));
                             } else if (!Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.class))) {
-                                strOptString3 = (String) Integer.valueOf(jsonValue6.getInt(0));
+                                strOptString4 = (String) Integer.valueOf(jsonValue6.getInt(0));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                strOptString3 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue6.getInt(0)));
+                                strOptString4 = (String) UInt.box-impl(UInt.constructor-impl(jsonValue6.getInt(0)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                                objOptList2 = jsonValue6.optList();
-                                if (objOptList2 != null) {
+                                jsonListOptList3 = jsonValue6.optList();
+                                if (jsonListOptList3 != null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                 }
-                                strOptString3 = (String) objOptList2;
+                                strOptString4 = (String) jsonListOptList3;
                             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                                objOptMap2 = jsonValue6.optMap();
-                                if (objOptMap2 != null) {
+                                jsonMapOptMap3 = jsonValue6.optMap();
+                                if (jsonMapOptMap3 != null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                 }
-                                strOptString3 = (String) objOptMap2;
+                                strOptString4 = (String) jsonMapOptMap3;
                             } else {
                                 if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                    throw new JsonException("Invalid type '" + String.class.getSimpleName() + str4 + "timestamp" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                    throw new JsonException("Invalid type '" + String.class.getSimpleName() + str4 + LiveUpdateRequest.TIMESTAMP + CoreConstants.SINGLE_QUOTE_CHAR);
                                 }
-                                jsonValue7 = jsonValue6.getJsonValue();
+                                jsonValue7 = jsonValue6.toJsonValue();
                                 if (jsonValue7 != null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                 }
-                                strOptString3 = (String) jsonValue7;
+                                strOptString4 = jsonValue7;
                             }
                         }
-                        if (strOptString3 != null) {
-                            lValueOf = Long.valueOf(DateUtils.parseIso8601(strOptString3));
+                        if (strOptString4 != null) {
+                            lValueOf = Long.valueOf(DateUtils.parseIso8601(strOptString4));
                         } else {
                             lValueOf = null;
                         }
                         jsonValue8 = jsonMapRequireMap.get(LiveUpdateRequest.DISMISSAL_TIMESTAMP);
                         if (jsonValue8 == null) {
-                            strOptString4 = null;
+                            strOptString5 = null;
                         } else {
                             orCreateKotlinClass4 = Reflection.getOrCreateKotlinClass(String.class);
                             if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(String.class))) {
-                                strOptString4 = jsonValue8.optString();
-                                if (strOptString4 == null) {
+                                strOptString5 = jsonValue8.optString();
+                                if (strOptString5 == null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                 }
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
-                                strOptString4 = jsonValue8.optString();
-                                if (strOptString4 == null) {
+                                strOptString5 = jsonValue8.optString();
+                                if (strOptString5 == null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                 }
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
-                                strOptString4 = (String) Boolean.valueOf(jsonValue8.getBoolean(false));
+                                strOptString5 = (String) Boolean.valueOf(jsonValue8.getBoolean(false));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
-                                strOptString4 = (String) Long.valueOf(jsonValue8.getLong(0L));
+                                strOptString5 = (String) Long.valueOf(jsonValue8.getLong(0L));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(cls))) {
-                                strOptString4 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue8.getLong(0L)));
+                                strOptString5 = (String) ULong.box-impl(ULong.constructor-impl(jsonValue8.getLong(0L)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                strOptString4 = (String) Double.valueOf(jsonValue8.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                strOptString5 = (String) Double.valueOf(jsonValue8.getDouble(0.0d));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                strOptString4 = (String) Float.valueOf(jsonValue8.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                strOptString5 = (String) Float.valueOf(jsonValue8.getFloat(0.0f));
                             } else if (!Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.class))) {
-                                strOptString4 = (String) Integer.valueOf(jsonValue8.getInt(0));
+                                strOptString5 = (String) Integer.valueOf(jsonValue8.getInt(0));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                strOptString4 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue8.getInt(0)));
+                                strOptString5 = (String) UInt.box-impl(UInt.constructor-impl(jsonValue8.getInt(0)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                                objOptList3 = jsonValue8.optList();
-                                if (objOptList3 != null) {
+                                jsonListOptList4 = jsonValue8.optList();
+                                if (jsonListOptList4 != null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                 }
-                                strOptString4 = (String) objOptList3;
+                                strOptString5 = (String) jsonListOptList4;
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                                objOptMap3 = jsonValue8.optMap();
-                                if (objOptMap3 != null) {
+                                jsonMapOptMap4 = jsonValue8.optMap();
+                                if (jsonMapOptMap4 != null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                 }
-                                strOptString4 = (String) objOptMap3;
+                                strOptString5 = (String) jsonMapOptMap4;
                             } else {
                                 if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
                                     throw new JsonException("Invalid type '" + String.class.getSimpleName() + str4 + LiveUpdateRequest.DISMISSAL_TIMESTAMP + CoreConstants.SINGLE_QUOTE_CHAR);
                                 }
-                                jsonValue9 = jsonValue8.getJsonValue();
+                                jsonValue9 = jsonValue8.toJsonValue();
                                 if (jsonValue9 != null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                 }
-                                strOptString4 = (String) jsonValue9;
+                                strOptString5 = jsonValue9;
                             }
                         }
-                        if (strOptString4 != null) {
-                            lValueOf2 = Long.valueOf(DateUtils.parseIso8601(strOptString4));
+                        if (strOptString5 != null) {
+                            lValueOf2 = Long.valueOf(DateUtils.parseIso8601(strOptString5));
                         } else {
                             lValueOf2 = null;
                         }
@@ -2056,9 +2054,9 @@ public abstract class LiveUpdateRequest {
                 }
                 str2 = strOptString;
                 cls = ULong.class;
-                jsonValue2 = jsonMapRequireMap.get("type");
+                jsonValue2 = jsonMapRequireMap.get(LiveUpdateRequest.TYPE);
                 if (jsonValue2 != null) {
-                    throw new JsonException("Missing required field: 'type" + CoreConstants.SINGLE_QUOTE_CHAR);
+                    throw new JsonException("Missing required field: '" + LiveUpdateRequest.TYPE + CoreConstants.SINGLE_QUOTE_CHAR);
                 }
                 orCreateKotlinClass = Reflection.getOrCreateKotlinClass(String.class);
                 if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(String.class))) {
@@ -2076,49 +2074,49 @@ public abstract class LiveUpdateRequest {
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                     strOptString2 = (String) Long.valueOf(jsonValue2.getLong(0L));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(cls))) {
-                    strOptString2 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue2.getLong(0L)));
+                    strOptString2 = (String) ULong.box-impl(ULong.constructor-impl(jsonValue2.getLong(0L)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                    strOptString2 = (String) Double.valueOf(jsonValue2.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                    strOptString2 = (String) Double.valueOf(jsonValue2.getDouble(0.0d));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                    strOptString2 = (String) Float.valueOf(jsonValue2.getFloat(BitmapDescriptorFactory.HUE_RED));
+                    strOptString2 = (String) Float.valueOf(jsonValue2.getFloat(0.0f));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
                     strOptString2 = (String) Integer.valueOf(jsonValue2.getInt(0));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                    strOptString2 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue2.getInt(0)));
+                    strOptString2 = (String) UInt.box-impl(UInt.constructor-impl(jsonValue2.getInt(0)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                    objOptList = jsonValue2.optList();
-                    if (objOptList != null) {
+                    jsonListOptList = jsonValue2.optList();
+                    if (jsonListOptList != null) {
                         throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                     }
-                    strOptString2 = (String) objOptList;
+                    strOptString2 = (String) jsonListOptList;
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                    objOptMap = jsonValue2.optMap();
-                    if (objOptMap != null) {
+                    jsonMapOptMap = jsonValue2.optMap();
+                    if (jsonMapOptMap != null) {
                         throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                     }
-                    strOptString2 = (String) objOptMap;
+                    strOptString2 = (String) jsonMapOptMap;
                 } else {
                     if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'type" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field '" + LiveUpdateRequest.TYPE + CoreConstants.SINGLE_QUOTE_CHAR);
                     }
-                    jsonValue3 = jsonValue2.getJsonValue();
+                    jsonValue3 = jsonValue2.toJsonValue();
                     if (jsonValue3 != null) {
                         throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                     }
-                    strOptString2 = (String) jsonValue3;
+                    strOptString2 = jsonValue3;
                 }
                 str3 = strOptString2;
-                jsonValue4 = jsonMapRequireMap.get("content");
+                jsonValue4 = jsonMapRequireMap.get(LiveUpdateRequest.CONTENT);
                 if (jsonValue4 != null) {
-                    throw new JsonException("Missing required field: 'content" + CoreConstants.SINGLE_QUOTE_CHAR);
+                    throw new JsonException("Missing required field: '" + LiveUpdateRequest.CONTENT + CoreConstants.SINGLE_QUOTE_CHAR);
                 }
                 orCreateKotlinClass2 = Reflection.getOrCreateKotlinClass(JsonMap.class);
                 if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(String.class))) {
-                    objOptString2 = jsonValue4.optString();
-                    if (objOptString2 != null) {
+                    strOptString6 = jsonValue4.optString();
+                    if (strOptString6 != null) {
                         throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonMap");
                     }
-                    jsonMap2 = (JsonMap) objOptString2;
+                    jsonMap2 = (JsonMap) strOptString6;
                 } else {
                     if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
                         if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
@@ -2126,278 +2124,278 @@ public abstract class LiveUpdateRequest {
                         } else {
                             if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                                 str4 = "' for field '";
-                                jsonMapOptMap = (JsonMap) Long.valueOf(jsonValue4.getLong(0L));
+                                jsonMapOptMap2 = (JsonMap) Long.valueOf(jsonValue4.getLong(0L));
                             } else {
                                 str4 = "' for field '";
                                 if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(cls))) {
-                                    jsonMapOptMap = (JsonMap) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue4.getLong(0L)));
+                                    jsonMapOptMap2 = (JsonMap) ULong.box-impl(ULong.constructor-impl(jsonValue4.getLong(0L)));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                    jsonMapOptMap = (JsonMap) Double.valueOf(jsonValue4.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                    jsonMapOptMap2 = (JsonMap) Double.valueOf(jsonValue4.getDouble(0.0d));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                    jsonMapOptMap = (JsonMap) Float.valueOf(jsonValue4.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                    jsonMapOptMap2 = (JsonMap) Float.valueOf(jsonValue4.getFloat(0.0f));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class))) {
-                                    jsonMapOptMap = (JsonMap) Integer.valueOf(jsonValue4.getInt(0));
+                                    jsonMapOptMap2 = (JsonMap) Integer.valueOf(jsonValue4.getInt(0));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                    jsonMapOptMap = (JsonMap) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue4.getInt(0)));
+                                    jsonMapOptMap2 = (JsonMap) UInt.box-impl(UInt.constructor-impl(jsonValue4.getInt(0)));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                                    jsonSerializableOptList = jsonValue4.optList();
-                                    if (jsonSerializableOptList != null) {
+                                    jsonListOptList2 = jsonValue4.optList();
+                                    if (jsonListOptList2 != null) {
                                         throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonMap");
                                     }
-                                    jsonMapOptMap = (JsonMap) jsonSerializableOptList;
+                                    jsonMapOptMap2 = (JsonMap) jsonListOptList2;
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                                    jsonMapOptMap = jsonValue4.optMap();
-                                    if (jsonMapOptMap == null) {
+                                    jsonMapOptMap2 = jsonValue4.optMap();
+                                    if (jsonMapOptMap2 == null) {
                                         throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonMap");
                                     }
                                 } else {
                                     if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                        throw new JsonException("Invalid type '" + JsonMap.class.getSimpleName() + str4 + "content" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                        throw new JsonException("Invalid type '" + JsonMap.class.getSimpleName() + str4 + LiveUpdateRequest.CONTENT + CoreConstants.SINGLE_QUOTE_CHAR);
                                     }
-                                    jsonValue5 = jsonValue4.getJsonValue();
+                                    jsonValue5 = jsonValue4.toJsonValue();
                                     if (jsonValue5 != null) {
                                         throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonMap");
                                     }
-                                    jsonMapOptMap = (JsonMap) jsonValue5;
+                                    jsonMapOptMap2 = jsonValue5;
                                 }
                             }
-                            jsonMap = jsonMapOptMap;
+                            jsonMap = jsonMapOptMap2;
                         }
-                        jsonValue6 = jsonMapRequireMap.get("timestamp");
+                        jsonValue6 = jsonMapRequireMap.get(LiveUpdateRequest.TIMESTAMP);
                         if (jsonValue6 == null) {
-                            strOptString3 = null;
+                            strOptString4 = null;
                         } else {
                             orCreateKotlinClass3 = Reflection.getOrCreateKotlinClass(String.class);
                             if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(String.class))) {
-                                strOptString3 = jsonValue6.optString();
-                                if (strOptString3 == null) {
+                                strOptString4 = jsonValue6.optString();
+                                if (strOptString4 == null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                 }
                             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
-                                strOptString3 = jsonValue6.optString();
-                                if (strOptString3 == null) {
+                                strOptString4 = jsonValue6.optString();
+                                if (strOptString4 == null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                 }
                             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
-                                strOptString3 = (String) Boolean.valueOf(jsonValue6.getBoolean(false));
+                                strOptString4 = (String) Boolean.valueOf(jsonValue6.getBoolean(false));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
-                                strOptString3 = (String) Long.valueOf(jsonValue6.getLong(0L));
+                                strOptString4 = (String) Long.valueOf(jsonValue6.getLong(0L));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(cls))) {
-                                strOptString3 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue6.getLong(0L)));
+                                strOptString4 = (String) ULong.box-impl(ULong.constructor-impl(jsonValue6.getLong(0L)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                strOptString3 = (String) Double.valueOf(jsonValue6.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                strOptString4 = (String) Double.valueOf(jsonValue6.getDouble(0.0d));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                strOptString3 = (String) Float.valueOf(jsonValue6.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                strOptString4 = (String) Float.valueOf(jsonValue6.getFloat(0.0f));
                             } else if (!Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.class))) {
-                                strOptString3 = (String) Integer.valueOf(jsonValue6.getInt(0));
+                                strOptString4 = (String) Integer.valueOf(jsonValue6.getInt(0));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                strOptString3 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue6.getInt(0)));
+                                strOptString4 = (String) UInt.box-impl(UInt.constructor-impl(jsonValue6.getInt(0)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                                objOptList2 = jsonValue6.optList();
-                                if (objOptList2 != null) {
+                                jsonListOptList3 = jsonValue6.optList();
+                                if (jsonListOptList3 != null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                 }
-                                strOptString3 = (String) objOptList2;
+                                strOptString4 = (String) jsonListOptList3;
                             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                                objOptMap2 = jsonValue6.optMap();
-                                if (objOptMap2 != null) {
+                                jsonMapOptMap3 = jsonValue6.optMap();
+                                if (jsonMapOptMap3 != null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                 }
-                                strOptString3 = (String) objOptMap2;
+                                strOptString4 = (String) jsonMapOptMap3;
                             } else {
                                 if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                    throw new JsonException("Invalid type '" + String.class.getSimpleName() + str4 + "timestamp" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                    throw new JsonException("Invalid type '" + String.class.getSimpleName() + str4 + LiveUpdateRequest.TIMESTAMP + CoreConstants.SINGLE_QUOTE_CHAR);
                                 }
-                                jsonValue7 = jsonValue6.getJsonValue();
+                                jsonValue7 = jsonValue6.toJsonValue();
                                 if (jsonValue7 != null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                 }
-                                strOptString3 = (String) jsonValue7;
+                                strOptString4 = jsonValue7;
                             }
                         }
-                        if (strOptString3 != null) {
-                            lValueOf = Long.valueOf(DateUtils.parseIso8601(strOptString3));
+                        if (strOptString4 != null) {
+                            lValueOf = Long.valueOf(DateUtils.parseIso8601(strOptString4));
                         } else {
                             lValueOf = null;
                         }
                         jsonValue8 = jsonMapRequireMap.get(LiveUpdateRequest.DISMISSAL_TIMESTAMP);
                         if (jsonValue8 == null) {
-                            strOptString4 = null;
+                            strOptString5 = null;
                         } else {
                             orCreateKotlinClass4 = Reflection.getOrCreateKotlinClass(String.class);
                             if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(String.class))) {
-                                strOptString4 = jsonValue8.optString();
-                                if (strOptString4 == null) {
+                                strOptString5 = jsonValue8.optString();
+                                if (strOptString5 == null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                 }
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
-                                strOptString4 = jsonValue8.optString();
-                                if (strOptString4 == null) {
+                                strOptString5 = jsonValue8.optString();
+                                if (strOptString5 == null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                 }
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
-                                strOptString4 = (String) Boolean.valueOf(jsonValue8.getBoolean(false));
+                                strOptString5 = (String) Boolean.valueOf(jsonValue8.getBoolean(false));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
-                                strOptString4 = (String) Long.valueOf(jsonValue8.getLong(0L));
+                                strOptString5 = (String) Long.valueOf(jsonValue8.getLong(0L));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(cls))) {
-                                strOptString4 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue8.getLong(0L)));
+                                strOptString5 = (String) ULong.box-impl(ULong.constructor-impl(jsonValue8.getLong(0L)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                strOptString4 = (String) Double.valueOf(jsonValue8.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                strOptString5 = (String) Double.valueOf(jsonValue8.getDouble(0.0d));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                strOptString4 = (String) Float.valueOf(jsonValue8.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                strOptString5 = (String) Float.valueOf(jsonValue8.getFloat(0.0f));
                             } else if (!Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.class))) {
-                                strOptString4 = (String) Integer.valueOf(jsonValue8.getInt(0));
+                                strOptString5 = (String) Integer.valueOf(jsonValue8.getInt(0));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                strOptString4 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue8.getInt(0)));
+                                strOptString5 = (String) UInt.box-impl(UInt.constructor-impl(jsonValue8.getInt(0)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                                objOptList3 = jsonValue8.optList();
-                                if (objOptList3 != null) {
+                                jsonListOptList4 = jsonValue8.optList();
+                                if (jsonListOptList4 != null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                 }
-                                strOptString4 = (String) objOptList3;
+                                strOptString5 = (String) jsonListOptList4;
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                                objOptMap3 = jsonValue8.optMap();
-                                if (objOptMap3 != null) {
+                                jsonMapOptMap4 = jsonValue8.optMap();
+                                if (jsonMapOptMap4 != null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                 }
-                                strOptString4 = (String) objOptMap3;
+                                strOptString5 = (String) jsonMapOptMap4;
                             } else {
                                 if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
                                     throw new JsonException("Invalid type '" + String.class.getSimpleName() + str4 + LiveUpdateRequest.DISMISSAL_TIMESTAMP + CoreConstants.SINGLE_QUOTE_CHAR);
                                 }
-                                jsonValue9 = jsonValue8.getJsonValue();
+                                jsonValue9 = jsonValue8.toJsonValue();
                                 if (jsonValue9 != null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                 }
-                                strOptString4 = (String) jsonValue9;
+                                strOptString5 = jsonValue9;
                             }
                         }
-                        if (strOptString4 != null) {
-                            lValueOf2 = Long.valueOf(DateUtils.parseIso8601(strOptString4));
+                        if (strOptString5 != null) {
+                            lValueOf2 = Long.valueOf(DateUtils.parseIso8601(strOptString5));
                         } else {
                             lValueOf2 = null;
                         }
                         return new Start(str2, str3, jsonMap, lValueOf, lValueOf2);
                     }
-                    objOptString = jsonValue4.optString();
-                    if (objOptString != null) {
+                    strOptString3 = jsonValue4.optString();
+                    if (strOptString3 != null) {
                         throw new NullPointerException("null cannot be cast to non-null type com.urbanairship.json.JsonMap");
                     }
-                    jsonMap2 = (JsonMap) objOptString;
+                    jsonMap2 = (JsonMap) strOptString3;
                 }
                 jsonMap = jsonMap2;
                 str4 = "' for field '";
-                jsonValue6 = jsonMapRequireMap.get("timestamp");
+                jsonValue6 = jsonMapRequireMap.get(LiveUpdateRequest.TIMESTAMP);
                 if (jsonValue6 == null) {
-                    strOptString3 = null;
+                    strOptString4 = null;
                 } else {
                     orCreateKotlinClass3 = Reflection.getOrCreateKotlinClass(String.class);
                     if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(String.class))) {
-                        strOptString3 = jsonValue6.optString();
-                        if (strOptString3 == null) {
+                        strOptString4 = jsonValue6.optString();
+                        if (strOptString4 == null) {
                             throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                         }
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
-                        strOptString3 = jsonValue6.optString();
-                        if (strOptString3 == null) {
+                        strOptString4 = jsonValue6.optString();
+                        if (strOptString4 == null) {
                             throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                         }
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
-                        strOptString3 = (String) Boolean.valueOf(jsonValue6.getBoolean(false));
+                        strOptString4 = (String) Boolean.valueOf(jsonValue6.getBoolean(false));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
-                        strOptString3 = (String) Long.valueOf(jsonValue6.getLong(0L));
+                        strOptString4 = (String) Long.valueOf(jsonValue6.getLong(0L));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(cls))) {
-                        strOptString3 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue6.getLong(0L)));
+                        strOptString4 = (String) ULong.box-impl(ULong.constructor-impl(jsonValue6.getLong(0L)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        strOptString3 = (String) Double.valueOf(jsonValue6.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        strOptString4 = (String) Double.valueOf(jsonValue6.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                        strOptString3 = (String) Float.valueOf(jsonValue6.getFloat(BitmapDescriptorFactory.HUE_RED));
+                        strOptString4 = (String) Float.valueOf(jsonValue6.getFloat(0.0f));
                     } else if (!Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.class))) {
-                        strOptString3 = (String) Integer.valueOf(jsonValue6.getInt(0));
+                        strOptString4 = (String) Integer.valueOf(jsonValue6.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                        strOptString3 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue6.getInt(0)));
+                        strOptString4 = (String) UInt.box-impl(UInt.constructor-impl(jsonValue6.getInt(0)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                        objOptList2 = jsonValue6.optList();
-                        if (objOptList2 != null) {
+                        jsonListOptList3 = jsonValue6.optList();
+                        if (jsonListOptList3 != null) {
                             throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                         }
-                        strOptString3 = (String) objOptList2;
+                        strOptString4 = (String) jsonListOptList3;
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                        objOptMap2 = jsonValue6.optMap();
-                        if (objOptMap2 != null) {
+                        jsonMapOptMap3 = jsonValue6.optMap();
+                        if (jsonMapOptMap3 != null) {
                             throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                         }
-                        strOptString3 = (String) objOptMap2;
+                        strOptString4 = (String) jsonMapOptMap3;
                     } else {
                         if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                            throw new JsonException("Invalid type '" + String.class.getSimpleName() + str4 + "timestamp" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Invalid type '" + String.class.getSimpleName() + str4 + LiveUpdateRequest.TIMESTAMP + CoreConstants.SINGLE_QUOTE_CHAR);
                         }
-                        jsonValue7 = jsonValue6.getJsonValue();
+                        jsonValue7 = jsonValue6.toJsonValue();
                         if (jsonValue7 != null) {
                             throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                         }
-                        strOptString3 = (String) jsonValue7;
+                        strOptString4 = jsonValue7;
                     }
                 }
-                if (strOptString3 != null) {
-                    lValueOf = Long.valueOf(DateUtils.parseIso8601(strOptString3));
+                if (strOptString4 != null) {
+                    lValueOf = Long.valueOf(DateUtils.parseIso8601(strOptString4));
                 } else {
                     lValueOf = null;
                 }
                 jsonValue8 = jsonMapRequireMap.get(LiveUpdateRequest.DISMISSAL_TIMESTAMP);
                 if (jsonValue8 == null) {
-                    strOptString4 = null;
+                    strOptString5 = null;
                 } else {
                     orCreateKotlinClass4 = Reflection.getOrCreateKotlinClass(String.class);
                     if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(String.class))) {
-                        strOptString4 = jsonValue8.optString();
-                        if (strOptString4 == null) {
+                        strOptString5 = jsonValue8.optString();
+                        if (strOptString5 == null) {
                             throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                         }
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
-                        strOptString4 = jsonValue8.optString();
-                        if (strOptString4 == null) {
+                        strOptString5 = jsonValue8.optString();
+                        if (strOptString5 == null) {
                             throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                         }
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
-                        strOptString4 = (String) Boolean.valueOf(jsonValue8.getBoolean(false));
+                        strOptString5 = (String) Boolean.valueOf(jsonValue8.getBoolean(false));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
-                        strOptString4 = (String) Long.valueOf(jsonValue8.getLong(0L));
+                        strOptString5 = (String) Long.valueOf(jsonValue8.getLong(0L));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(cls))) {
-                        strOptString4 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue8.getLong(0L)));
+                        strOptString5 = (String) ULong.box-impl(ULong.constructor-impl(jsonValue8.getLong(0L)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        strOptString4 = (String) Double.valueOf(jsonValue8.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        strOptString5 = (String) Double.valueOf(jsonValue8.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                        strOptString4 = (String) Float.valueOf(jsonValue8.getFloat(BitmapDescriptorFactory.HUE_RED));
+                        strOptString5 = (String) Float.valueOf(jsonValue8.getFloat(0.0f));
                     } else if (!Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.class))) {
-                        strOptString4 = (String) Integer.valueOf(jsonValue8.getInt(0));
+                        strOptString5 = (String) Integer.valueOf(jsonValue8.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                        strOptString4 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue8.getInt(0)));
+                        strOptString5 = (String) UInt.box-impl(UInt.constructor-impl(jsonValue8.getInt(0)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                        objOptList3 = jsonValue8.optList();
-                        if (objOptList3 != null) {
+                        jsonListOptList4 = jsonValue8.optList();
+                        if (jsonListOptList4 != null) {
                             throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                         }
-                        strOptString4 = (String) objOptList3;
+                        strOptString5 = (String) jsonListOptList4;
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                        objOptMap3 = jsonValue8.optMap();
-                        if (objOptMap3 != null) {
+                        jsonMapOptMap4 = jsonValue8.optMap();
+                        if (jsonMapOptMap4 != null) {
                             throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                         }
-                        strOptString4 = (String) objOptMap3;
+                        strOptString5 = (String) jsonMapOptMap4;
                     } else {
                         if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
                             throw new JsonException("Invalid type '" + String.class.getSimpleName() + str4 + LiveUpdateRequest.DISMISSAL_TIMESTAMP + CoreConstants.SINGLE_QUOTE_CHAR);
                         }
-                        jsonValue9 = jsonValue8.getJsonValue();
+                        jsonValue9 = jsonValue8.toJsonValue();
                         if (jsonValue9 != null) {
                             throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                         }
-                        strOptString4 = (String) jsonValue9;
+                        strOptString5 = jsonValue9;
                     }
                 }
-                if (strOptString4 != null) {
-                    lValueOf2 = Long.valueOf(DateUtils.parseIso8601(strOptString4));
+                if (strOptString5 != null) {
+                    lValueOf2 = Long.valueOf(DateUtils.parseIso8601(strOptString5));
                 } else {
                     lValueOf2 = null;
                 }
@@ -2406,20 +2404,20 @@ public abstract class LiveUpdateRequest {
         }
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        public Start(@NotNull String name, @NotNull String type, @NotNull JsonMap content, @Nullable Long l, @Nullable Long l2) {
+        public Start(@NotNull String str, @NotNull String str2, @NotNull JsonMap jsonMap, @Nullable Long l, @Nullable Long l2) {
             super(null);
-            Intrinsics.checkNotNullParameter(name, "name");
-            Intrinsics.checkNotNullParameter(type, "type");
-            Intrinsics.checkNotNullParameter(content, "content");
-            this.name = name;
-            this.type = type;
-            this.content = content;
+            Intrinsics.checkNotNullParameter(str, "name");
+            Intrinsics.checkNotNullParameter(str2, LiveUpdateRequest.TYPE);
+            Intrinsics.checkNotNullParameter(jsonMap, LiveUpdateRequest.CONTENT);
+            this.name = str;
+            this.type = str2;
+            this.content = jsonMap;
             this.timestamp = l;
             this.dismissalTimestamp = l2;
         }
     }
 
-    @Metadata(m1835d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\b\u0086\b\u0018\u0000 \u00102\u00020\u0001:\u0001\u0010B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001J\t\u0010\u000f\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0011"}, m1836d2 = {"Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$List;", "Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest;", "type", "", "(Ljava/lang/String;)V", "getType", "()Ljava/lang/String;", "component1", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "Companion", "airship-framework-proxy_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\b\u0086\b\u0018\u0000 \u00102\u00020\u0001:\u0001\u0010B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001J\t\u0010\u000f\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0011"}, d2 = {"Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$List;", "Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest;", LiveUpdateRequest.TYPE, "", "(Ljava/lang/String;)V", "getType", "()Ljava/lang/String;", "component1", "copy", "equals", "", "other", "", "hashCode", "", "toString", "Companion", "airship-framework-proxy_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class List extends LiveUpdateRequest {
 
         /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -2442,7 +2440,7 @@ public abstract class LiveUpdateRequest {
 
         @NotNull
         public final List copy(@NotNull String type) {
-            Intrinsics.checkNotNullParameter(type, "type");
+            Intrinsics.checkNotNullParameter(type, LiveUpdateRequest.TYPE);
             return new List(type);
         }
 
@@ -2467,7 +2465,7 @@ public abstract class LiveUpdateRequest {
             return this.type;
         }
 
-        @Metadata(m1835d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006¨\u0006\u0007"}, m1836d2 = {"Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$List$Companion;", "", "()V", "fromJson", "Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$List;", "jsonValue", "Lcom/urbanairship/json/JsonValue;", "airship-framework-proxy_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006¨\u0006\u0007"}, d2 = {"Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$List$Companion;", "", "()V", "fromJson", "Lcom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$List;", "jsonValue", "Lcom/urbanairship/json/JsonValue;", "airship-framework-proxy_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         @SourceDebugExtension({"SMAP\nLiveUpdatesManagerProxy.kt\nKotlin\n*S Kotlin\n*F\n+ 1 LiveUpdatesManagerProxy.kt\ncom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$List$Companion\n+ 2 JsonExtensions.kt\ncom/urbanairship/json/JsonExtensionsKt\n*L\n1#1,173:1\n44#2,15:174\n*S KotlinDebug\n*F\n+ 1 LiveUpdatesManagerProxy.kt\ncom/urbanairship/android/framework/proxy/proxies/LiveUpdateRequest$List$Companion\n*L\n159#1:174,15\n*E\n"})
         public static final class Companion {
             public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
@@ -2477,15 +2475,16 @@ public abstract class LiveUpdateRequest {
             private Companion() {
             }
 
+            /* JADX INFO: Thrown type has an unknown type hierarchy: com.urbanairship.json.JsonException */
             @NotNull
             public final List fromJson(@NotNull JsonValue jsonValue) throws JsonException {
                 String strOptString;
                 Intrinsics.checkNotNullParameter(jsonValue, "jsonValue");
                 JsonMap jsonMapRequireMap = jsonValue.requireMap();
                 Intrinsics.checkNotNullExpressionValue(jsonMapRequireMap, "requireMap(...)");
-                JsonValue jsonValue2 = jsonMapRequireMap.get("type");
+                JsonValue jsonValue2 = jsonMapRequireMap.get(LiveUpdateRequest.TYPE);
                 if (jsonValue2 == null) {
-                    throw new JsonException("Missing required field: 'type" + CoreConstants.SINGLE_QUOTE_CHAR);
+                    throw new JsonException("Missing required field: '" + LiveUpdateRequest.TYPE + CoreConstants.SINGLE_QUOTE_CHAR);
                 }
                 KClass orCreateKotlinClass = Reflection.getOrCreateKotlinClass(String.class);
                 if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(String.class))) {
@@ -2503,46 +2502,46 @@ public abstract class LiveUpdateRequest {
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                     strOptString = (String) Long.valueOf(jsonValue2.getLong(0L));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                    strOptString = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue2.getLong(0L)));
+                    strOptString = (String) ULong.box-impl(ULong.constructor-impl(jsonValue2.getLong(0L)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                    strOptString = (String) Double.valueOf(jsonValue2.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                    strOptString = (String) Double.valueOf(jsonValue2.getDouble(0.0d));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                    strOptString = (String) Float.valueOf(jsonValue2.getFloat(BitmapDescriptorFactory.HUE_RED));
+                    strOptString = (String) Float.valueOf(jsonValue2.getFloat(0.0f));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
                     strOptString = (String) Integer.valueOf(jsonValue2.getInt(0));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                    strOptString = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue2.getInt(0)));
+                    strOptString = (String) UInt.box-impl(UInt.constructor-impl(jsonValue2.getInt(0)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                    Object objOptList = jsonValue2.optList();
-                    if (objOptList == null) {
+                    JsonList jsonListOptList = jsonValue2.optList();
+                    if (jsonListOptList == null) {
                         throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                     }
-                    strOptString = (String) objOptList;
+                    strOptString = (String) jsonListOptList;
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                    Object objOptMap = jsonValue2.optMap();
-                    if (objOptMap == null) {
+                    JsonMap jsonMapOptMap = jsonValue2.optMap();
+                    if (jsonMapOptMap == null) {
                         throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                     }
-                    strOptString = (String) objOptMap;
+                    strOptString = (String) jsonMapOptMap;
                 } else {
                     if (!Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'type" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field '" + LiveUpdateRequest.TYPE + CoreConstants.SINGLE_QUOTE_CHAR);
                     }
-                    Object jsonValue3 = jsonValue2.getJsonValue();
+                    String jsonValue3 = jsonValue2.toJsonValue();
                     if (jsonValue3 == null) {
                         throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                     }
-                    strOptString = (String) jsonValue3;
+                    strOptString = jsonValue3;
                 }
                 return new List(strOptString);
             }
         }
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        public List(@NotNull String type) {
+        public List(@NotNull String str) {
             super(null);
-            Intrinsics.checkNotNullParameter(type, "type");
-            this.type = type;
+            Intrinsics.checkNotNullParameter(str, LiveUpdateRequest.TYPE);
+            this.type = str;
         }
     }
 

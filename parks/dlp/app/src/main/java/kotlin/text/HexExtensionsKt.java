@@ -1,14 +1,11 @@
 package kotlin.text;
 
-import com.google.common.base.Ascii;
-import com.urbanairship.json.matchers.ArrayContainsMatcher;
 import java.util.Arrays;
 import kotlin.ExperimentalStdlibApi;
 import kotlin.KotlinNothingValueException;
 import kotlin.Metadata;
 import kotlin.SinceKotlin;
 import kotlin.ULong;
-import kotlin.UShort;
 import kotlin.collections.AbstractList;
 import kotlin.collections.ArraysKt;
 import kotlin.jvm.internal.Intrinsics;
@@ -16,8 +13,8 @@ import kotlin.jvm.internal.SourceDebugExtension;
 import kotlin.ranges.RangesKt;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
-@Metadata(m1835d1 = {"\u0000n\n\u0002\u0010\u0012\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0015\n\u0002\b\t\n\u0002\u0010\u0019\n\u0002\b\u000f\n\u0002\u0010\t\n\u0002\b\u000b\n\u0002\u0010\u0005\n\u0002\b\u0011\n\u0002\u0010\n\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0012\n\u0002\u0010\u0001\n\u0002\b\n\n\u0002\u0010\u0016\n\u0002\b\u0003\u001a\u001d\u0010\u0004\u001a\u00020\u0003*\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0001H\u0007¢\u0006\u0004\b\u0004\u0010\u0005\u001a1\u0010\u0004\u001a\u00020\u0003*\u00020\u00002\b\b\u0002\u0010\u0007\u001a\u00020\u00062\b\b\u0002\u0010\b\u001a\u00020\u00062\b\b\u0002\u0010\u0002\u001a\u00020\u0001H\u0007¢\u0006\u0004\b\u0004\u0010\t\u001a3\u0010\u000e\u001a\u00020\u0003*\u00020\u00002\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u00062\u0006\u0010\u000b\u001a\u00020\n2\u0006\u0010\r\u001a\u00020\fH\u0003¢\u0006\u0004\b\u000e\u0010\u000f\u001a3\u0010\u0010\u001a\u00020\u0003*\u00020\u00002\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u00062\u0006\u0010\u000b\u001a\u00020\n2\u0006\u0010\r\u001a\u00020\fH\u0003¢\u0006\u0004\b\u0010\u0010\u000f\u001a3\u0010\u0011\u001a\u00020\u0003*\u00020\u00002\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u00062\u0006\u0010\u000b\u001a\u00020\n2\u0006\u0010\r\u001a\u00020\fH\u0003¢\u0006\u0004\b\u0011\u0010\u000f\u001a3\u0010\u0012\u001a\u00020\u0003*\u00020\u00002\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u00062\u0006\u0010\u000b\u001a\u00020\n2\u0006\u0010\r\u001a\u00020\fH\u0003¢\u0006\u0004\b\u0012\u0010\u000f\u001aC\u0010\u0019\u001a\u00020\u0006*\u00020\u00002\u0006\u0010\u0013\u001a\u00020\u00062\u0006\u0010\u0014\u001a\u00020\u00032\u0006\u0010\u0015\u001a\u00020\u00032\u0006\u0010\r\u001a\u00020\f2\u0006\u0010\u0017\u001a\u00020\u00162\u0006\u0010\u0018\u001a\u00020\u0006H\u0002¢\u0006\u0004\b\u0019\u0010\u001a\u001a3\u0010\u0019\u001a\u00020\u0006*\u00020\u00002\u0006\u0010\u0013\u001a\u00020\u00062\u0006\u0010\r\u001a\u00020\f2\u0006\u0010\u0017\u001a\u00020\u00162\u0006\u0010\u0018\u001a\u00020\u0006H\u0002¢\u0006\u0004\b\u0019\u0010\u001b\u001a/\u0010 \u001a\u00020\u00062\u0006\u0010\u001c\u001a\u00020\u00062\u0006\u0010\u001d\u001a\u00020\u00062\u0006\u0010\u001e\u001a\u00020\u00062\u0006\u0010\u001f\u001a\u00020\u0006H\u0002¢\u0006\u0004\b \u0010!\u001aG\u0010 \u001a\u00020\u00062\u0006\u0010\u001c\u001a\u00020\u00062\u0006\u0010\"\u001a\u00020\u00062\u0006\u0010#\u001a\u00020\u00062\u0006\u0010$\u001a\u00020\u00062\u0006\u0010\u001d\u001a\u00020\u00062\u0006\u0010\u001e\u001a\u00020\u00062\u0006\u0010\u001f\u001a\u00020\u0006H\u0000¢\u0006\u0004\b \u0010%\u001a\u0017\u0010(\u001a\u00020\u00062\u0006\u0010'\u001a\u00020&H\u0002¢\u0006\u0004\b(\u0010)\u001a\u001d\u0010*\u001a\u00020\u0000*\u00020\u00032\b\b\u0002\u0010\u0002\u001a\u00020\u0001H\u0007¢\u0006\u0004\b*\u0010+\u001a1\u0010*\u001a\u00020\u0000*\u00020\u00032\b\b\u0002\u0010\u0007\u001a\u00020\u00062\b\b\u0002\u0010\b\u001a\u00020\u00062\b\b\u0002\u0010\u0002\u001a\u00020\u0001H\u0003¢\u0006\u0004\b*\u0010,\u001a-\u0010-\u001a\u0004\u0018\u00010\u0000*\u00020\u00032\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u00062\u0006\u0010\u000b\u001a\u00020\nH\u0003¢\u0006\u0004\b-\u0010.\u001a-\u0010/\u001a\u0004\u0018\u00010\u0000*\u00020\u00032\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u00062\u0006\u0010\u000b\u001a\u00020\nH\u0003¢\u0006\u0004\b/\u0010.\u001a-\u00100\u001a\u0004\u0018\u00010\u0000*\u00020\u00032\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u00062\u0006\u0010\u000b\u001a\u00020\nH\u0003¢\u0006\u0004\b0\u0010.\u001a+\u00101\u001a\u00020\u0000*\u00020\u00032\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u00062\u0006\u0010\u000b\u001a\u00020\nH\u0003¢\u0006\u0004\b1\u0010.\u001a\u001b\u00103\u001a\u000202*\u00020\u00032\u0006\u0010\u0013\u001a\u00020\u0006H\u0002¢\u0006\u0004\b3\u00104\u001aG\u00106\u001a\u00020\u00062\u0006\u00105\u001a\u00020\u00062\u0006\u0010\"\u001a\u00020\u00062\u0006\u0010#\u001a\u00020\u00062\u0006\u0010$\u001a\u00020\u00062\u0006\u0010\u001d\u001a\u00020\u00062\u0006\u0010\u001e\u001a\u00020\u00062\u0006\u0010\u001f\u001a\u00020\u0006H\u0000¢\u0006\u0004\b6\u0010%\u001a'\u0010:\u001a\u00020&2\u0006\u00107\u001a\u00020&2\u0006\u00108\u001a\u00020\u00062\u0006\u00109\u001a\u00020\u0006H\u0002¢\u0006\u0004\b:\u0010;\u001a'\u0010<\u001a\u00020&2\u0006\u0010:\u001a\u00020&2\u0006\u00107\u001a\u00020&2\u0006\u00109\u001a\u00020\u0006H\u0002¢\u0006\u0004\b<\u0010=\u001a#\u0010>\u001a\u00020\u0006*\u00020\u00032\u0006\u0010\u0013\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u0006H\u0002¢\u0006\u0004\b>\u0010?\u001a\u001d\u0010\u0004\u001a\u00020\u0003*\u0002022\b\b\u0002\u0010\u0002\u001a\u00020\u0001H\u0007¢\u0006\u0004\b\u0004\u0010@\u001a\u001d\u0010A\u001a\u000202*\u00020\u00032\b\b\u0002\u0010\u0002\u001a\u00020\u0001H\u0007¢\u0006\u0004\bA\u0010B\u001a1\u0010A\u001a\u000202*\u00020\u00032\b\b\u0002\u0010\u0007\u001a\u00020\u00062\b\b\u0002\u0010\b\u001a\u00020\u00062\b\b\u0002\u0010\u0002\u001a\u00020\u0001H\u0003¢\u0006\u0004\bA\u0010C\u001a\u001d\u0010\u0004\u001a\u00020\u0003*\u00020D2\b\b\u0002\u0010\u0002\u001a\u00020\u0001H\u0007¢\u0006\u0004\b\u0004\u0010E\u001a\u001d\u0010F\u001a\u00020D*\u00020\u00032\b\b\u0002\u0010\u0002\u001a\u00020\u0001H\u0007¢\u0006\u0004\bF\u0010G\u001a1\u0010F\u001a\u00020D*\u00020\u00032\b\b\u0002\u0010\u0007\u001a\u00020\u00062\b\b\u0002\u0010\b\u001a\u00020\u00062\b\b\u0002\u0010\u0002\u001a\u00020\u0001H\u0003¢\u0006\u0004\bF\u0010H\u001a\u001d\u0010\u0004\u001a\u00020\u0003*\u00020\u00062\b\b\u0002\u0010\u0002\u001a\u00020\u0001H\u0007¢\u0006\u0004\b\u0004\u0010I\u001a\u001d\u0010J\u001a\u00020\u0006*\u00020\u00032\b\b\u0002\u0010\u0002\u001a\u00020\u0001H\u0007¢\u0006\u0004\bJ\u0010K\u001a1\u0010J\u001a\u00020\u0006*\u00020\u00032\b\b\u0002\u0010\u0007\u001a\u00020\u00062\b\b\u0002\u0010\b\u001a\u00020\u00062\b\b\u0002\u0010\u0002\u001a\u00020\u0001H\u0003¢\u0006\u0004\bJ\u0010L\u001a\u001d\u0010\u0004\u001a\u00020\u0003*\u00020&2\b\b\u0002\u0010\u0002\u001a\u00020\u0001H\u0007¢\u0006\u0004\b\u0004\u0010M\u001a\u001d\u0010N\u001a\u00020&*\u00020\u00032\b\b\u0002\u0010\u0002\u001a\u00020\u0001H\u0007¢\u0006\u0004\bN\u0010O\u001a1\u0010N\u001a\u00020&*\u00020\u00032\b\b\u0002\u0010\u0007\u001a\u00020\u00062\b\b\u0002\u0010\b\u001a\u00020\u00062\b\b\u0002\u0010\u0002\u001a\u00020\u0001H\u0001¢\u0006\u0004\bN\u0010P\u001a+\u0010U\u001a\u00020\u0003*\u00020&2\u0006\u0010R\u001a\u00020Q2\u0006\u0010S\u001a\u00020\u00032\u0006\u0010T\u001a\u00020\u0006H\u0003¢\u0006\u0004\bU\u0010V\u001a#\u0010W\u001a\u00020\u0006*\u00020\u00032\u0006\u0010\u0017\u001a\u00020\u00162\u0006\u0010\u0018\u001a\u00020\u0006H\u0002¢\u0006\u0004\bW\u0010X\u001a3\u0010Z\u001a\u00020\u0006*\u00020\u00032\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u00062\u0006\u0010\u0002\u001a\u00020\u00012\u0006\u0010Y\u001a\u00020\u0006H\u0003¢\u0006\u0004\bZ\u0010[\u001a3\u0010\\\u001a\u00020&*\u00020\u00032\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u00062\u0006\u0010\u0002\u001a\u00020\u00012\u0006\u0010Y\u001a\u00020\u0006H\u0003¢\u0006\u0004\b\\\u0010]\u001aC\u0010c\u001a\u00020b*\u00020\u00032\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u00062\u0006\u0010^\u001a\u00020\u00032\u0006\u0010_\u001a\u00020\u00032\u0006\u0010a\u001a\u00020`2\u0006\u0010Y\u001a\u00020\u0006H\u0002¢\u0006\u0004\bc\u0010d\u001a+\u0010e\u001a\u00020b*\u00020\u00032\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u00062\u0006\u0010Y\u001a\u00020\u0006H\u0002¢\u0006\u0004\be\u0010f\u001a#\u0010g\u001a\u00020b*\u00020\u00032\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u0006H\u0002¢\u0006\u0004\bg\u0010h\u001a#\u0010i\u001a\u00020\u0006*\u00020\u00032\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u0006H\u0002¢\u0006\u0004\bi\u0010?\u001a#\u0010j\u001a\u00020&*\u00020\u00032\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u0006H\u0002¢\u0006\u0004\bj\u0010k\u001a3\u0010n\u001a\u00020b*\u00020\u00032\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u00062\u0006\u0010l\u001a\u00020\u00032\u0006\u0010m\u001a\u00020\u0006H\u0002¢\u0006\u0004\bn\u0010o\u001a3\u0010r\u001a\u00020b*\u00020\u00032\u0006\u0010\u0013\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u00062\u0006\u0010p\u001a\u00020\u00032\u0006\u0010q\u001a\u00020\u0003H\u0002¢\u0006\u0004\br\u0010s\u001a3\u0010t\u001a\u00020b*\u00020\u00032\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u00062\u0006\u0010^\u001a\u00020\u00032\u0006\u0010_\u001a\u00020\u0003H\u0002¢\u0006\u0004\bt\u0010s\u001a\u001b\u0010v\u001a\u00020u*\u00020\u00032\u0006\u0010\u0013\u001a\u00020\u0006H\u0002¢\u0006\u0004\bv\u0010w\" \u0010x\u001a\u00020\f8\u0000X\u0081\u0004¢\u0006\u0012\n\u0004\bx\u0010y\u0012\u0004\b|\u0010}\u001a\u0004\bz\u0010{\"\u0014\u0010~\u001a\u00020\f8\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b~\u0010y\"\u0014\u0010\u007f\u001a\u00020\f8\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b\u007f\u0010y\"\u0018\u0010\u0081\u0001\u001a\u00030\u0080\u00018\u0002X\u0082\u0004¢\u0006\b\n\u0006\b\u0081\u0001\u0010\u0082\u0001¨\u0006\u0083\u0001"}, m1836d2 = {"", "Lkotlin/text/HexFormat;", "format", "", "toHexString", "([BLkotlin/text/HexFormat;)Ljava/lang/String;", "", "startIndex", "endIndex", "([BIILkotlin/text/HexFormat;)Ljava/lang/String;", "Lkotlin/text/HexFormat$BytesHexFormat;", "bytesFormat", "", "byteToDigits", "toHexStringNoLineAndGroupSeparator", "([BIILkotlin/text/HexFormat$BytesHexFormat;[I)Ljava/lang/String;", "toHexStringShortByteSeparatorNoPrefixAndSuffix", "toHexStringNoLineAndGroupSeparatorSlowPath", "toHexStringSlowPath", ArrayContainsMatcher.INDEX_KEY, "bytePrefix", "byteSuffix", "", "destination", "destinationOffset", "formatByteAt", "([BILjava/lang/String;Ljava/lang/String;[I[CI)I", "([BI[I[CI)I", "numberOfBytes", "byteSeparatorLength", "bytePrefixLength", "byteSuffixLength", "formattedStringLength", "(IIII)I", "bytesPerLine", "bytesPerGroup", "groupSeparatorLength", "(IIIIIII)I", "", "formatLength", "checkFormatLength", "(J)I", "hexToByteArray", "(Ljava/lang/String;Lkotlin/text/HexFormat;)[B", "(Ljava/lang/String;IILkotlin/text/HexFormat;)[B", "hexToByteArrayNoLineAndGroupSeparator", "(Ljava/lang/String;IILkotlin/text/HexFormat$BytesHexFormat;)[B", "hexToByteArrayShortByteSeparatorNoPrefixAndSuffix", "hexToByteArrayNoLineAndGroupSeparatorSlowPath", "hexToByteArraySlowPath", "", "parseByteAt", "(Ljava/lang/String;I)B", "stringLength", "parsedByteArrayMaxSize", "charsPerElement", "elementsPerSet", "elementSeparatorLength", "charsPerSet", "(JII)J", "wholeElementsPerSet", "(JJI)J", "checkNewLineAt", "(Ljava/lang/String;II)I", "(BLkotlin/text/HexFormat;)Ljava/lang/String;", "hexToByte", "(Ljava/lang/String;Lkotlin/text/HexFormat;)B", "(Ljava/lang/String;IILkotlin/text/HexFormat;)B", "", "(SLkotlin/text/HexFormat;)Ljava/lang/String;", "hexToShort", "(Ljava/lang/String;Lkotlin/text/HexFormat;)S", "(Ljava/lang/String;IILkotlin/text/HexFormat;)S", "(ILkotlin/text/HexFormat;)Ljava/lang/String;", "hexToInt", "(Ljava/lang/String;Lkotlin/text/HexFormat;)I", "(Ljava/lang/String;IILkotlin/text/HexFormat;)I", "(JLkotlin/text/HexFormat;)Ljava/lang/String;", "hexToLong", "(Ljava/lang/String;Lkotlin/text/HexFormat;)J", "(Ljava/lang/String;IILkotlin/text/HexFormat;)J", "Lkotlin/text/HexFormat$NumberHexFormat;", "numberFormat", "digits", "bits", "toHexStringImpl", "(JLkotlin/text/HexFormat$NumberHexFormat;Ljava/lang/String;I)Ljava/lang/String;", "toCharArrayIfNotEmpty", "(Ljava/lang/String;[CI)I", "typeHexLength", "hexToIntImpl", "(Ljava/lang/String;IILkotlin/text/HexFormat;I)I", "hexToLongImpl", "(Ljava/lang/String;IILkotlin/text/HexFormat;I)J", "prefix", "suffix", "", "ignoreCase", "", "checkPrefixSuffixNumberOfDigits", "(Ljava/lang/String;IILjava/lang/String;Ljava/lang/String;ZI)V", "checkNumberOfDigits", "(Ljava/lang/String;III)V", "checkZeroDigits", "(Ljava/lang/String;II)V", "parseInt", "parseLong", "(Ljava/lang/String;II)J", "specifier", "expected", "throwInvalidNumberOfDigits", "(Ljava/lang/String;IILjava/lang/String;I)V", "part", "partName", "throwNotContainedAt", "(Ljava/lang/String;IILjava/lang/String;Ljava/lang/String;)V", "throwInvalidPrefixSuffix", "", "throwInvalidDigitAt", "(Ljava/lang/String;I)Ljava/lang/Void;", "BYTE_TO_LOWER_CASE_HEX_DIGITS", "[I", "getBYTE_TO_LOWER_CASE_HEX_DIGITS", "()[I", "getBYTE_TO_LOWER_CASE_HEX_DIGITS$annotations", "()V", "BYTE_TO_UPPER_CASE_HEX_DIGITS", "HEX_DIGITS_TO_DECIMAL", "", "HEX_DIGITS_TO_LONG_DECIMAL", "[J", "kotlin-stdlib"}, m1837k = 2, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
+@Metadata(d1 = {"\u0000n\n\u0002\u0010\u0012\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0015\n\u0002\b\t\n\u0002\u0010\u0019\n\u0002\b\u000f\n\u0002\u0010\t\n\u0002\b\u000b\n\u0002\u0010\u0005\n\u0002\b\u0011\n\u0002\u0010\n\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0012\n\u0002\u0010\u0001\n\u0002\b\n\n\u0002\u0010\u0016\n\u0002\b\u0003\u001a\u001d\u0010\u0004\u001a\u00020\u0003*\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0001H\u0007¢\u0006\u0004\b\u0004\u0010\u0005\u001a1\u0010\u0004\u001a\u00020\u0003*\u00020\u00002\b\b\u0002\u0010\u0007\u001a\u00020\u00062\b\b\u0002\u0010\b\u001a\u00020\u00062\b\b\u0002\u0010\u0002\u001a\u00020\u0001H\u0007¢\u0006\u0004\b\u0004\u0010\t\u001a3\u0010\u000e\u001a\u00020\u0003*\u00020\u00002\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u00062\u0006\u0010\u000b\u001a\u00020\n2\u0006\u0010\r\u001a\u00020\fH\u0003¢\u0006\u0004\b\u000e\u0010\u000f\u001a3\u0010\u0010\u001a\u00020\u0003*\u00020\u00002\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u00062\u0006\u0010\u000b\u001a\u00020\n2\u0006\u0010\r\u001a\u00020\fH\u0003¢\u0006\u0004\b\u0010\u0010\u000f\u001a3\u0010\u0011\u001a\u00020\u0003*\u00020\u00002\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u00062\u0006\u0010\u000b\u001a\u00020\n2\u0006\u0010\r\u001a\u00020\fH\u0003¢\u0006\u0004\b\u0011\u0010\u000f\u001a3\u0010\u0012\u001a\u00020\u0003*\u00020\u00002\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u00062\u0006\u0010\u000b\u001a\u00020\n2\u0006\u0010\r\u001a\u00020\fH\u0003¢\u0006\u0004\b\u0012\u0010\u000f\u001aC\u0010\u0019\u001a\u00020\u0006*\u00020\u00002\u0006\u0010\u0013\u001a\u00020\u00062\u0006\u0010\u0014\u001a\u00020\u00032\u0006\u0010\u0015\u001a\u00020\u00032\u0006\u0010\r\u001a\u00020\f2\u0006\u0010\u0017\u001a\u00020\u00162\u0006\u0010\u0018\u001a\u00020\u0006H\u0002¢\u0006\u0004\b\u0019\u0010\u001a\u001a3\u0010\u0019\u001a\u00020\u0006*\u00020\u00002\u0006\u0010\u0013\u001a\u00020\u00062\u0006\u0010\r\u001a\u00020\f2\u0006\u0010\u0017\u001a\u00020\u00162\u0006\u0010\u0018\u001a\u00020\u0006H\u0002¢\u0006\u0004\b\u0019\u0010\u001b\u001a/\u0010 \u001a\u00020\u00062\u0006\u0010\u001c\u001a\u00020\u00062\u0006\u0010\u001d\u001a\u00020\u00062\u0006\u0010\u001e\u001a\u00020\u00062\u0006\u0010\u001f\u001a\u00020\u0006H\u0002¢\u0006\u0004\b \u0010!\u001aG\u0010 \u001a\u00020\u00062\u0006\u0010\u001c\u001a\u00020\u00062\u0006\u0010\"\u001a\u00020\u00062\u0006\u0010#\u001a\u00020\u00062\u0006\u0010$\u001a\u00020\u00062\u0006\u0010\u001d\u001a\u00020\u00062\u0006\u0010\u001e\u001a\u00020\u00062\u0006\u0010\u001f\u001a\u00020\u0006H\u0000¢\u0006\u0004\b \u0010%\u001a\u0017\u0010(\u001a\u00020\u00062\u0006\u0010'\u001a\u00020&H\u0002¢\u0006\u0004\b(\u0010)\u001a\u001d\u0010*\u001a\u00020\u0000*\u00020\u00032\b\b\u0002\u0010\u0002\u001a\u00020\u0001H\u0007¢\u0006\u0004\b*\u0010+\u001a1\u0010*\u001a\u00020\u0000*\u00020\u00032\b\b\u0002\u0010\u0007\u001a\u00020\u00062\b\b\u0002\u0010\b\u001a\u00020\u00062\b\b\u0002\u0010\u0002\u001a\u00020\u0001H\u0003¢\u0006\u0004\b*\u0010,\u001a-\u0010-\u001a\u0004\u0018\u00010\u0000*\u00020\u00032\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u00062\u0006\u0010\u000b\u001a\u00020\nH\u0003¢\u0006\u0004\b-\u0010.\u001a-\u0010/\u001a\u0004\u0018\u00010\u0000*\u00020\u00032\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u00062\u0006\u0010\u000b\u001a\u00020\nH\u0003¢\u0006\u0004\b/\u0010.\u001a-\u00100\u001a\u0004\u0018\u00010\u0000*\u00020\u00032\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u00062\u0006\u0010\u000b\u001a\u00020\nH\u0003¢\u0006\u0004\b0\u0010.\u001a+\u00101\u001a\u00020\u0000*\u00020\u00032\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u00062\u0006\u0010\u000b\u001a\u00020\nH\u0003¢\u0006\u0004\b1\u0010.\u001a\u001b\u00103\u001a\u000202*\u00020\u00032\u0006\u0010\u0013\u001a\u00020\u0006H\u0002¢\u0006\u0004\b3\u00104\u001aG\u00106\u001a\u00020\u00062\u0006\u00105\u001a\u00020\u00062\u0006\u0010\"\u001a\u00020\u00062\u0006\u0010#\u001a\u00020\u00062\u0006\u0010$\u001a\u00020\u00062\u0006\u0010\u001d\u001a\u00020\u00062\u0006\u0010\u001e\u001a\u00020\u00062\u0006\u0010\u001f\u001a\u00020\u0006H\u0000¢\u0006\u0004\b6\u0010%\u001a'\u0010:\u001a\u00020&2\u0006\u00107\u001a\u00020&2\u0006\u00108\u001a\u00020\u00062\u0006\u00109\u001a\u00020\u0006H\u0002¢\u0006\u0004\b:\u0010;\u001a'\u0010<\u001a\u00020&2\u0006\u0010:\u001a\u00020&2\u0006\u00107\u001a\u00020&2\u0006\u00109\u001a\u00020\u0006H\u0002¢\u0006\u0004\b<\u0010=\u001a#\u0010>\u001a\u00020\u0006*\u00020\u00032\u0006\u0010\u0013\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u0006H\u0002¢\u0006\u0004\b>\u0010?\u001a\u001d\u0010\u0004\u001a\u00020\u0003*\u0002022\b\b\u0002\u0010\u0002\u001a\u00020\u0001H\u0007¢\u0006\u0004\b\u0004\u0010@\u001a\u001d\u0010A\u001a\u000202*\u00020\u00032\b\b\u0002\u0010\u0002\u001a\u00020\u0001H\u0007¢\u0006\u0004\bA\u0010B\u001a1\u0010A\u001a\u000202*\u00020\u00032\b\b\u0002\u0010\u0007\u001a\u00020\u00062\b\b\u0002\u0010\b\u001a\u00020\u00062\b\b\u0002\u0010\u0002\u001a\u00020\u0001H\u0003¢\u0006\u0004\bA\u0010C\u001a\u001d\u0010\u0004\u001a\u00020\u0003*\u00020D2\b\b\u0002\u0010\u0002\u001a\u00020\u0001H\u0007¢\u0006\u0004\b\u0004\u0010E\u001a\u001d\u0010F\u001a\u00020D*\u00020\u00032\b\b\u0002\u0010\u0002\u001a\u00020\u0001H\u0007¢\u0006\u0004\bF\u0010G\u001a1\u0010F\u001a\u00020D*\u00020\u00032\b\b\u0002\u0010\u0007\u001a\u00020\u00062\b\b\u0002\u0010\b\u001a\u00020\u00062\b\b\u0002\u0010\u0002\u001a\u00020\u0001H\u0003¢\u0006\u0004\bF\u0010H\u001a\u001d\u0010\u0004\u001a\u00020\u0003*\u00020\u00062\b\b\u0002\u0010\u0002\u001a\u00020\u0001H\u0007¢\u0006\u0004\b\u0004\u0010I\u001a\u001d\u0010J\u001a\u00020\u0006*\u00020\u00032\b\b\u0002\u0010\u0002\u001a\u00020\u0001H\u0007¢\u0006\u0004\bJ\u0010K\u001a1\u0010J\u001a\u00020\u0006*\u00020\u00032\b\b\u0002\u0010\u0007\u001a\u00020\u00062\b\b\u0002\u0010\b\u001a\u00020\u00062\b\b\u0002\u0010\u0002\u001a\u00020\u0001H\u0003¢\u0006\u0004\bJ\u0010L\u001a\u001d\u0010\u0004\u001a\u00020\u0003*\u00020&2\b\b\u0002\u0010\u0002\u001a\u00020\u0001H\u0007¢\u0006\u0004\b\u0004\u0010M\u001a\u001d\u0010N\u001a\u00020&*\u00020\u00032\b\b\u0002\u0010\u0002\u001a\u00020\u0001H\u0007¢\u0006\u0004\bN\u0010O\u001a1\u0010N\u001a\u00020&*\u00020\u00032\b\b\u0002\u0010\u0007\u001a\u00020\u00062\b\b\u0002\u0010\b\u001a\u00020\u00062\b\b\u0002\u0010\u0002\u001a\u00020\u0001H\u0001¢\u0006\u0004\bN\u0010P\u001a+\u0010U\u001a\u00020\u0003*\u00020&2\u0006\u0010R\u001a\u00020Q2\u0006\u0010S\u001a\u00020\u00032\u0006\u0010T\u001a\u00020\u0006H\u0003¢\u0006\u0004\bU\u0010V\u001a#\u0010W\u001a\u00020\u0006*\u00020\u00032\u0006\u0010\u0017\u001a\u00020\u00162\u0006\u0010\u0018\u001a\u00020\u0006H\u0002¢\u0006\u0004\bW\u0010X\u001a3\u0010Z\u001a\u00020\u0006*\u00020\u00032\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u00062\u0006\u0010\u0002\u001a\u00020\u00012\u0006\u0010Y\u001a\u00020\u0006H\u0003¢\u0006\u0004\bZ\u0010[\u001a3\u0010\\\u001a\u00020&*\u00020\u00032\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u00062\u0006\u0010\u0002\u001a\u00020\u00012\u0006\u0010Y\u001a\u00020\u0006H\u0003¢\u0006\u0004\b\\\u0010]\u001aC\u0010c\u001a\u00020b*\u00020\u00032\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u00062\u0006\u0010^\u001a\u00020\u00032\u0006\u0010_\u001a\u00020\u00032\u0006\u0010a\u001a\u00020`2\u0006\u0010Y\u001a\u00020\u0006H\u0002¢\u0006\u0004\bc\u0010d\u001a+\u0010e\u001a\u00020b*\u00020\u00032\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u00062\u0006\u0010Y\u001a\u00020\u0006H\u0002¢\u0006\u0004\be\u0010f\u001a#\u0010g\u001a\u00020b*\u00020\u00032\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u0006H\u0002¢\u0006\u0004\bg\u0010h\u001a#\u0010i\u001a\u00020\u0006*\u00020\u00032\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u0006H\u0002¢\u0006\u0004\bi\u0010?\u001a#\u0010j\u001a\u00020&*\u00020\u00032\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u0006H\u0002¢\u0006\u0004\bj\u0010k\u001a3\u0010n\u001a\u00020b*\u00020\u00032\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u00062\u0006\u0010l\u001a\u00020\u00032\u0006\u0010m\u001a\u00020\u0006H\u0002¢\u0006\u0004\bn\u0010o\u001a3\u0010r\u001a\u00020b*\u00020\u00032\u0006\u0010\u0013\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u00062\u0006\u0010p\u001a\u00020\u00032\u0006\u0010q\u001a\u00020\u0003H\u0002¢\u0006\u0004\br\u0010s\u001a3\u0010t\u001a\u00020b*\u00020\u00032\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u00062\u0006\u0010^\u001a\u00020\u00032\u0006\u0010_\u001a\u00020\u0003H\u0002¢\u0006\u0004\bt\u0010s\u001a\u001b\u0010v\u001a\u00020u*\u00020\u00032\u0006\u0010\u0013\u001a\u00020\u0006H\u0002¢\u0006\u0004\bv\u0010w\" \u0010x\u001a\u00020\f8\u0000X\u0081\u0004¢\u0006\u0012\n\u0004\bx\u0010y\u0012\u0004\b|\u0010}\u001a\u0004\bz\u0010{\"\u0014\u0010~\u001a\u00020\f8\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b~\u0010y\"\u0014\u0010\u007f\u001a\u00020\f8\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b\u007f\u0010y\"\u0018\u0010\u0081\u0001\u001a\u00030\u0080\u00018\u0002X\u0082\u0004¢\u0006\b\n\u0006\b\u0081\u0001\u0010\u0082\u0001¨\u0006\u0083\u0001"}, d2 = {"", "Lkotlin/text/HexFormat;", "format", "", "toHexString", "([BLkotlin/text/HexFormat;)Ljava/lang/String;", "", "startIndex", "endIndex", "([BIILkotlin/text/HexFormat;)Ljava/lang/String;", "Lkotlin/text/HexFormat$BytesHexFormat;", "bytesFormat", "", "byteToDigits", "toHexStringNoLineAndGroupSeparator", "([BIILkotlin/text/HexFormat$BytesHexFormat;[I)Ljava/lang/String;", "toHexStringShortByteSeparatorNoPrefixAndSuffix", "toHexStringNoLineAndGroupSeparatorSlowPath", "toHexStringSlowPath", "index", "bytePrefix", "byteSuffix", "", "destination", "destinationOffset", "formatByteAt", "([BILjava/lang/String;Ljava/lang/String;[I[CI)I", "([BI[I[CI)I", "numberOfBytes", "byteSeparatorLength", "bytePrefixLength", "byteSuffixLength", "formattedStringLength", "(IIII)I", "bytesPerLine", "bytesPerGroup", "groupSeparatorLength", "(IIIIIII)I", "", "formatLength", "checkFormatLength", "(J)I", "hexToByteArray", "(Ljava/lang/String;Lkotlin/text/HexFormat;)[B", "(Ljava/lang/String;IILkotlin/text/HexFormat;)[B", "hexToByteArrayNoLineAndGroupSeparator", "(Ljava/lang/String;IILkotlin/text/HexFormat$BytesHexFormat;)[B", "hexToByteArrayShortByteSeparatorNoPrefixAndSuffix", "hexToByteArrayNoLineAndGroupSeparatorSlowPath", "hexToByteArraySlowPath", "", "parseByteAt", "(Ljava/lang/String;I)B", "stringLength", "parsedByteArrayMaxSize", "charsPerElement", "elementsPerSet", "elementSeparatorLength", "charsPerSet", "(JII)J", "wholeElementsPerSet", "(JJI)J", "checkNewLineAt", "(Ljava/lang/String;II)I", "(BLkotlin/text/HexFormat;)Ljava/lang/String;", "hexToByte", "(Ljava/lang/String;Lkotlin/text/HexFormat;)B", "(Ljava/lang/String;IILkotlin/text/HexFormat;)B", "", "(SLkotlin/text/HexFormat;)Ljava/lang/String;", "hexToShort", "(Ljava/lang/String;Lkotlin/text/HexFormat;)S", "(Ljava/lang/String;IILkotlin/text/HexFormat;)S", "(ILkotlin/text/HexFormat;)Ljava/lang/String;", "hexToInt", "(Ljava/lang/String;Lkotlin/text/HexFormat;)I", "(Ljava/lang/String;IILkotlin/text/HexFormat;)I", "(JLkotlin/text/HexFormat;)Ljava/lang/String;", "hexToLong", "(Ljava/lang/String;Lkotlin/text/HexFormat;)J", "(Ljava/lang/String;IILkotlin/text/HexFormat;)J", "Lkotlin/text/HexFormat$NumberHexFormat;", "numberFormat", "digits", "bits", "toHexStringImpl", "(JLkotlin/text/HexFormat$NumberHexFormat;Ljava/lang/String;I)Ljava/lang/String;", "toCharArrayIfNotEmpty", "(Ljava/lang/String;[CI)I", "typeHexLength", "hexToIntImpl", "(Ljava/lang/String;IILkotlin/text/HexFormat;I)I", "hexToLongImpl", "(Ljava/lang/String;IILkotlin/text/HexFormat;I)J", "prefix", "suffix", "", "ignoreCase", "", "checkPrefixSuffixNumberOfDigits", "(Ljava/lang/String;IILjava/lang/String;Ljava/lang/String;ZI)V", "checkNumberOfDigits", "(Ljava/lang/String;III)V", "checkZeroDigits", "(Ljava/lang/String;II)V", "parseInt", "parseLong", "(Ljava/lang/String;II)J", "specifier", "expected", "throwInvalidNumberOfDigits", "(Ljava/lang/String;IILjava/lang/String;I)V", "part", "partName", "throwNotContainedAt", "(Ljava/lang/String;IILjava/lang/String;Ljava/lang/String;)V", "throwInvalidPrefixSuffix", "", "throwInvalidDigitAt", "(Ljava/lang/String;I)Ljava/lang/Void;", "BYTE_TO_LOWER_CASE_HEX_DIGITS", "[I", "getBYTE_TO_LOWER_CASE_HEX_DIGITS", "()[I", "getBYTE_TO_LOWER_CASE_HEX_DIGITS$annotations", "()V", "BYTE_TO_UPPER_CASE_HEX_DIGITS", "HEX_DIGITS_TO_DECIMAL", "", "HEX_DIGITS_TO_LONG_DECIMAL", "[J", "kotlin-stdlib"}, k = 2, mv = {1, 9, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nHexExtensions.kt\nKotlin\n*S Kotlin\n*F\n+ 1 HexExtensions.kt\nkotlin/text/HexExtensionsKt\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 3 _Strings.kt\nkotlin/text/StringsKt___StringsKt\n*L\n1#1,1249:1\n1198#1,7:1251\n1198#1,7:1258\n1198#1,7:1265\n1198#1,7:1272\n1198#1,7:1279\n1198#1,7:1286\n1198#1,7:1293\n1198#1,7:1300\n1209#1,5:1307\n1209#1,5:1312\n1198#1,7:1317\n1198#1,7:1324\n1209#1,5:1331\n1218#1,5:1336\n1#2:1250\n1188#3,3:1341\n1188#3,3:1344\n1188#3,3:1347\n1188#3,3:1350\n*S KotlinDebug\n*F\n+ 1 HexExtensions.kt\nkotlin/text/HexExtensionsKt\n*L\n457#1:1251,7\n490#1:1258,7\n494#1:1265,7\n497#1:1272,7\n538#1:1279,7\n541#1:1286,7\n546#1:1293,7\n551#1:1300,7\n558#1:1307,5\n559#1:1312,5\n1153#1:1317,7\n1155#1:1324,7\n1183#1:1331,5\n1191#1:1336,5\n43#1:1341,3\n44#1:1344,3\n55#1:1347,3\n56#1:1350,3\n*E\n"})
 public final class HexExtensionsKt {
     private static final int[] BYTE_TO_LOWER_CASE_HEX_DIGITS;
@@ -88,10 +85,10 @@ public final class HexExtensionsKt {
     @SinceKotlin(version = "1.9")
     @ExperimentalStdlibApi
     @NotNull
-    public static final String toHexString(@NotNull byte[] bArr, @NotNull HexFormat format) {
+    public static final String toHexString(@NotNull byte[] bArr, @NotNull HexFormat hexFormat) {
         Intrinsics.checkNotNullParameter(bArr, "<this>");
-        Intrinsics.checkNotNullParameter(format, "format");
-        return toHexString(bArr, 0, bArr.length, format);
+        Intrinsics.checkNotNullParameter(hexFormat, "format");
+        return toHexString(bArr, 0, bArr.length, hexFormat);
     }
 
     public static /* synthetic */ String toHexString$default(byte[] bArr, HexFormat hexFormat, int i, Object obj) {
@@ -117,15 +114,15 @@ public final class HexExtensionsKt {
     @SinceKotlin(version = "1.9")
     @ExperimentalStdlibApi
     @NotNull
-    public static final String toHexString(@NotNull byte[] bArr, int i, int i2, @NotNull HexFormat format) {
+    public static final String toHexString(@NotNull byte[] bArr, int i, int i2, @NotNull HexFormat hexFormat) {
         Intrinsics.checkNotNullParameter(bArr, "<this>");
-        Intrinsics.checkNotNullParameter(format, "format");
-        AbstractList.INSTANCE.checkBoundsIndexes$kotlin_stdlib(i, i2, bArr.length);
+        Intrinsics.checkNotNullParameter(hexFormat, "format");
+        AbstractList.Companion.checkBoundsIndexes$kotlin_stdlib(i, i2, bArr.length);
         if (i == i2) {
             return "";
         }
-        int[] iArr = format.getUpperCase() ? BYTE_TO_UPPER_CASE_HEX_DIGITS : BYTE_TO_LOWER_CASE_HEX_DIGITS;
-        HexFormat.BytesHexFormat bytes = format.getBytes();
+        int[] iArr = hexFormat.getUpperCase() ? BYTE_TO_UPPER_CASE_HEX_DIGITS : BYTE_TO_LOWER_CASE_HEX_DIGITS;
+        HexFormat.BytesHexFormat bytes = hexFormat.getBytes();
         if (bytes.getNoLineAndGroupSeparator()) {
             return toHexStringNoLineAndGroupSeparator(bArr, i, i2, bytes, iArr);
         }
@@ -259,16 +256,16 @@ public final class HexExtensionsKt {
         if (0 <= j && j <= 2147483647L) {
             return (int) j;
         }
-        throw new IllegalArgumentException("The resulting string length is too big: " + ((Object) ULong.m5341toStringimpl(ULong.m5337constructorimpl(j))));
+        throw new IllegalArgumentException("The resulting string length is too big: " + ((Object) ULong.toString-impl(ULong.constructor-impl(j))));
     }
 
     @SinceKotlin(version = "1.9")
     @ExperimentalStdlibApi
     @NotNull
-    public static final byte[] hexToByteArray(@NotNull String str, @NotNull HexFormat format) {
+    public static final byte[] hexToByteArray(@NotNull String str, @NotNull HexFormat hexFormat) {
         Intrinsics.checkNotNullParameter(str, "<this>");
-        Intrinsics.checkNotNullParameter(format, "format");
-        return hexToByteArray(str, 0, str.length(), format);
+        Intrinsics.checkNotNullParameter(hexFormat, "format");
+        return hexToByteArray(str, 0, str.length(), hexFormat);
     }
 
     public static /* synthetic */ byte[] hexToByteArray$default(String str, HexFormat hexFormat, int i, Object obj) {
@@ -280,7 +277,7 @@ public final class HexExtensionsKt {
 
     private static final byte[] hexToByteArray(String str, int i, int i2, HexFormat hexFormat) {
         byte[] bArrHexToByteArrayNoLineAndGroupSeparator;
-        AbstractList.INSTANCE.checkBoundsIndexes$kotlin_stdlib(i, i2, str.length());
+        AbstractList.Companion.checkBoundsIndexes$kotlin_stdlib(i, i2, str.length());
         if (i == i2) {
             return new byte[0];
         }
@@ -643,12 +640,12 @@ public final class HexExtensionsKt {
     @SinceKotlin(version = "1.9")
     @ExperimentalStdlibApi
     @NotNull
-    public static final String toHexString(byte b, @NotNull HexFormat format) {
-        Intrinsics.checkNotNullParameter(format, "format");
-        String str = format.getUpperCase() ? "0123456789ABCDEF" : "0123456789abcdef";
-        HexFormat.NumberHexFormat number = format.getNumber();
+    public static final String toHexString(byte b, @NotNull HexFormat hexFormat) {
+        Intrinsics.checkNotNullParameter(hexFormat, "format");
+        String str = hexFormat.getUpperCase() ? "0123456789ABCDEF" : "0123456789abcdef";
+        HexFormat.NumberHexFormat number = hexFormat.getNumber();
         if (number.getIsDigitsOnlyAndNoPadding()) {
-            char[] cArr = {str.charAt((b >> 4) & 15), str.charAt(b & Ascii.f3531SI)};
+            char[] cArr = {str.charAt((b >> 4) & 15), str.charAt(b & 15)};
             if (number.getRemoveLeadingZeros()) {
                 return StringsKt__StringsJVMKt.concatToString$default(cArr, RangesKt.coerceAtMost((Integer.numberOfLeadingZeros(b & 255) - 24) >> 2, 1), 0, 2, null);
             }
@@ -659,10 +656,10 @@ public final class HexExtensionsKt {
 
     @SinceKotlin(version = "1.9")
     @ExperimentalStdlibApi
-    public static final byte hexToByte(@NotNull String str, @NotNull HexFormat format) {
+    public static final byte hexToByte(@NotNull String str, @NotNull HexFormat hexFormat) {
         Intrinsics.checkNotNullParameter(str, "<this>");
-        Intrinsics.checkNotNullParameter(format, "format");
-        return hexToByte(str, 0, str.length(), format);
+        Intrinsics.checkNotNullParameter(hexFormat, "format");
+        return hexToByte(str, 0, str.length(), hexFormat);
     }
 
     public static /* synthetic */ byte hexToByte$default(String str, HexFormat hexFormat, int i, Object obj) {
@@ -686,14 +683,14 @@ public final class HexExtensionsKt {
     @SinceKotlin(version = "1.9")
     @ExperimentalStdlibApi
     @NotNull
-    public static final String toHexString(short s, @NotNull HexFormat format) {
-        Intrinsics.checkNotNullParameter(format, "format");
-        String str = format.getUpperCase() ? "0123456789ABCDEF" : "0123456789abcdef";
-        HexFormat.NumberHexFormat number = format.getNumber();
+    public static final String toHexString(short s, @NotNull HexFormat hexFormat) {
+        Intrinsics.checkNotNullParameter(hexFormat, "format");
+        String str = hexFormat.getUpperCase() ? "0123456789ABCDEF" : "0123456789abcdef";
+        HexFormat.NumberHexFormat number = hexFormat.getNumber();
         if (number.getIsDigitsOnlyAndNoPadding()) {
             char[] cArr = {str.charAt((s >> 12) & 15), str.charAt((s >> 8) & 15), str.charAt((s >> 4) & 15), str.charAt(s & 15)};
             if (number.getRemoveLeadingZeros()) {
-                return StringsKt__StringsJVMKt.concatToString$default(cArr, RangesKt.coerceAtMost((Integer.numberOfLeadingZeros(s & UShort.MAX_VALUE) - 16) >> 2, 3), 0, 2, null);
+                return StringsKt__StringsJVMKt.concatToString$default(cArr, RangesKt.coerceAtMost((Integer.numberOfLeadingZeros(s & 65535) - 16) >> 2, 3), 0, 2, null);
             }
             return StringsKt.concatToString(cArr);
         }
@@ -702,10 +699,10 @@ public final class HexExtensionsKt {
 
     @SinceKotlin(version = "1.9")
     @ExperimentalStdlibApi
-    public static final short hexToShort(@NotNull String str, @NotNull HexFormat format) {
+    public static final short hexToShort(@NotNull String str, @NotNull HexFormat hexFormat) {
         Intrinsics.checkNotNullParameter(str, "<this>");
-        Intrinsics.checkNotNullParameter(format, "format");
-        return hexToShort(str, 0, str.length(), format);
+        Intrinsics.checkNotNullParameter(hexFormat, "format");
+        return hexToShort(str, 0, str.length(), hexFormat);
     }
 
     public static /* synthetic */ short hexToShort$default(String str, HexFormat hexFormat, int i, Object obj) {
@@ -729,10 +726,10 @@ public final class HexExtensionsKt {
     @SinceKotlin(version = "1.9")
     @ExperimentalStdlibApi
     @NotNull
-    public static final String toHexString(int i, @NotNull HexFormat format) {
-        Intrinsics.checkNotNullParameter(format, "format");
-        String str = format.getUpperCase() ? "0123456789ABCDEF" : "0123456789abcdef";
-        HexFormat.NumberHexFormat number = format.getNumber();
+    public static final String toHexString(int i, @NotNull HexFormat hexFormat) {
+        Intrinsics.checkNotNullParameter(hexFormat, "format");
+        String str = hexFormat.getUpperCase() ? "0123456789ABCDEF" : "0123456789abcdef";
+        HexFormat.NumberHexFormat number = hexFormat.getNumber();
         if (number.getIsDigitsOnlyAndNoPadding()) {
             char[] cArr = {str.charAt((i >> 28) & 15), str.charAt((i >> 24) & 15), str.charAt((i >> 20) & 15), str.charAt((i >> 16) & 15), str.charAt((i >> 12) & 15), str.charAt((i >> 8) & 15), str.charAt((i >> 4) & 15), str.charAt(i & 15)};
             if (number.getRemoveLeadingZeros()) {
@@ -745,10 +742,10 @@ public final class HexExtensionsKt {
 
     @SinceKotlin(version = "1.9")
     @ExperimentalStdlibApi
-    public static final int hexToInt(@NotNull String str, @NotNull HexFormat format) {
+    public static final int hexToInt(@NotNull String str, @NotNull HexFormat hexFormat) {
         Intrinsics.checkNotNullParameter(str, "<this>");
-        Intrinsics.checkNotNullParameter(format, "format");
-        return hexToInt(str, 0, str.length(), format);
+        Intrinsics.checkNotNullParameter(hexFormat, "format");
+        return hexToInt(str, 0, str.length(), hexFormat);
     }
 
     public static /* synthetic */ int hexToInt$default(String str, HexFormat hexFormat, int i, Object obj) {
@@ -772,10 +769,10 @@ public final class HexExtensionsKt {
     @SinceKotlin(version = "1.9")
     @ExperimentalStdlibApi
     @NotNull
-    public static final String toHexString(long j, @NotNull HexFormat format) {
-        Intrinsics.checkNotNullParameter(format, "format");
-        String str = format.getUpperCase() ? "0123456789ABCDEF" : "0123456789abcdef";
-        HexFormat.NumberHexFormat number = format.getNumber();
+    public static final String toHexString(long j, @NotNull HexFormat hexFormat) {
+        Intrinsics.checkNotNullParameter(hexFormat, "format");
+        String str = hexFormat.getUpperCase() ? "0123456789ABCDEF" : "0123456789abcdef";
+        HexFormat.NumberHexFormat number = hexFormat.getNumber();
         if (number.getIsDigitsOnlyAndNoPadding()) {
             char[] cArr = {str.charAt((int) ((j >> 60) & 15)), str.charAt((int) ((j >> 56) & 15)), str.charAt((int) ((j >> 52) & 15)), str.charAt((int) ((j >> 48) & 15)), str.charAt((int) ((j >> 44) & 15)), str.charAt((int) ((j >> 40) & 15)), str.charAt((int) ((j >> 36) & 15)), str.charAt((int) ((j >> 32) & 15)), str.charAt((int) ((j >> 28) & 15)), str.charAt((int) ((j >> 24) & 15)), str.charAt((int) ((j >> 20) & 15)), str.charAt((int) ((j >> 16) & 15)), str.charAt((int) ((j >> 12) & 15)), str.charAt((int) ((j >> 8) & 15)), str.charAt((int) ((j >> 4) & 15)), str.charAt((int) (15 & j))};
             if (number.getRemoveLeadingZeros()) {
@@ -788,10 +785,10 @@ public final class HexExtensionsKt {
 
     @SinceKotlin(version = "1.9")
     @ExperimentalStdlibApi
-    public static final long hexToLong(@NotNull String str, @NotNull HexFormat format) {
+    public static final long hexToLong(@NotNull String str, @NotNull HexFormat hexFormat) {
         Intrinsics.checkNotNullParameter(str, "<this>");
-        Intrinsics.checkNotNullParameter(format, "format");
-        return hexToLong(str, 0, str.length(), format);
+        Intrinsics.checkNotNullParameter(hexFormat, "format");
+        return hexToLong(str, 0, str.length(), hexFormat);
     }
 
     public static /* synthetic */ long hexToLong$default(String str, HexFormat hexFormat, int i, Object obj) {
@@ -815,10 +812,10 @@ public final class HexExtensionsKt {
     }
 
     @ExperimentalStdlibApi
-    public static final long hexToLong(@NotNull String str, int i, int i2, @NotNull HexFormat format) {
+    public static final long hexToLong(@NotNull String str, int i, int i2, @NotNull HexFormat hexFormat) {
         Intrinsics.checkNotNullParameter(str, "<this>");
-        Intrinsics.checkNotNullParameter(format, "format");
-        return hexToLongImpl(str, i, i2, format, 16);
+        Intrinsics.checkNotNullParameter(hexFormat, "format");
+        return hexToLongImpl(str, i, i2, hexFormat, 16);
     }
 
     private static final String toHexStringImpl(long j, HexFormat.NumberHexFormat numberHexFormat, String str, int i) {
@@ -868,7 +865,7 @@ public final class HexExtensionsKt {
     }
 
     private static final int hexToIntImpl(String str, int i, int i2, HexFormat hexFormat, int i3) {
-        AbstractList.INSTANCE.checkBoundsIndexes$kotlin_stdlib(i, i2, str.length());
+        AbstractList.Companion.checkBoundsIndexes$kotlin_stdlib(i, i2, str.length());
         HexFormat.NumberHexFormat number = hexFormat.getNumber();
         if (number.getIsDigitsOnly()) {
             checkNumberOfDigits(str, i, i2, i3);
@@ -881,7 +878,7 @@ public final class HexExtensionsKt {
     }
 
     private static final long hexToLongImpl(String str, int i, int i2, HexFormat hexFormat, int i3) {
-        AbstractList.INSTANCE.checkBoundsIndexes$kotlin_stdlib(i, i2, str.length());
+        AbstractList.Companion.checkBoundsIndexes$kotlin_stdlib(i, i2, str.length());
         HexFormat.NumberHexFormat number = hexFormat.getNumber();
         if (number.getIsDigitsOnly()) {
             checkNumberOfDigits(str, i, i2, i3);
@@ -936,7 +933,8 @@ public final class HexExtensionsKt {
         }
     }
 
-    private static final byte parseByteAt(String str, int i) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.KotlinNothingValueException */
+    private static final byte parseByteAt(String str, int i) throws KotlinNothingValueException {
         int[] iArr;
         int i2;
         int i3;
@@ -954,7 +952,8 @@ public final class HexExtensionsKt {
         throw new KotlinNothingValueException();
     }
 
-    private static final int parseInt(String str, int i, int i2) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.KotlinNothingValueException */
+    private static final int parseInt(String str, int i, int i2) throws KotlinNothingValueException {
         int i3;
         int i4 = 0;
         while (i < i2) {
@@ -970,7 +969,8 @@ public final class HexExtensionsKt {
         return i4;
     }
 
-    private static final long parseLong(String str, int i, int i2) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.KotlinNothingValueException */
+    private static final long parseLong(String str, int i, int i2) throws KotlinNothingValueException {
         long j = 0;
         while (i < i2) {
             long j2 = j << 4;

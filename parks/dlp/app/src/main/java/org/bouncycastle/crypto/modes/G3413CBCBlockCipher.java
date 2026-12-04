@@ -6,19 +6,15 @@ import org.bouncycastle.crypto.DataLengthException;
 import org.bouncycastle.crypto.params.ParametersWithIV;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class G3413CBCBlockCipher implements BlockCipher {
-
-    /* JADX INFO: renamed from: R */
-    private byte[] f4483R;
+    private byte[] R;
     private byte[] R_init;
     private int blockSize;
     private BlockCipher cipher;
     private boolean forEncryption;
     private boolean initialized = false;
-
-    /* JADX INFO: renamed from: m */
-    private int f4484m;
+    private int m;
 
     public G3413CBCBlockCipher(BlockCipher blockCipher) {
         this.blockSize = blockCipher.getBlockSize();
@@ -26,7 +22,7 @@ public class G3413CBCBlockCipher implements BlockCipher {
     }
 
     private int decrypt(byte[] bArr, int i, byte[] bArr2, int i2) {
-        byte[] bArrMSB = GOST3413CipherUtil.MSB(this.f4483R, this.blockSize);
+        byte[] bArrMSB = GOST3413CipherUtil.MSB(this.R, this.blockSize);
         byte[] bArrCopyFromInput = GOST3413CipherUtil.copyFromInput(bArr, this.blockSize, i);
         byte[] bArr3 = new byte[bArrCopyFromInput.length];
         this.cipher.processBlock(bArrCopyFromInput, 0, bArr3, 0);
@@ -39,7 +35,7 @@ public class G3413CBCBlockCipher implements BlockCipher {
     }
 
     private int encrypt(byte[] bArr, int i, byte[] bArr2, int i2) {
-        byte[] bArrSum = GOST3413CipherUtil.sum(GOST3413CipherUtil.copyFromInput(bArr, this.blockSize, i), GOST3413CipherUtil.MSB(this.f4483R, this.blockSize));
+        byte[] bArrSum = GOST3413CipherUtil.sum(GOST3413CipherUtil.copyFromInput(bArr, this.blockSize, i), GOST3413CipherUtil.MSB(this.R, this.blockSize));
         int length = bArrSum.length;
         byte[] bArr3 = new byte[length];
         this.cipher.processBlock(bArrSum, 0, bArr3, 0);
@@ -51,19 +47,19 @@ public class G3413CBCBlockCipher implements BlockCipher {
     }
 
     private void generateR(byte[] bArr) {
-        byte[] bArrLSB = GOST3413CipherUtil.LSB(this.f4483R, this.f4484m - this.blockSize);
-        System.arraycopy(bArrLSB, 0, this.f4483R, 0, bArrLSB.length);
-        System.arraycopy(bArr, 0, this.f4483R, bArrLSB.length, this.f4484m - bArrLSB.length);
+        byte[] bArrLSB = GOST3413CipherUtil.LSB(this.R, this.m - this.blockSize);
+        System.arraycopy(bArrLSB, 0, this.R, 0, bArrLSB.length);
+        System.arraycopy(bArr, 0, this.R, bArrLSB.length, this.m - bArrLSB.length);
     }
 
     private void initArrays() {
-        int i = this.f4484m;
-        this.f4483R = new byte[i];
+        int i = this.m;
+        this.R = new byte[i];
         this.R_init = new byte[i];
     }
 
     private void setupDefaultParams() {
-        this.f4484m = this.blockSize;
+        this.m = this.blockSize;
     }
 
     @Override // org.bouncycastle.crypto.BlockCipher
@@ -86,11 +82,11 @@ public class G3413CBCBlockCipher implements BlockCipher {
             if (iv.length < this.blockSize) {
                 throw new IllegalArgumentException("Parameter m must blockSize <= m");
             }
-            this.f4484m = iv.length;
+            this.m = iv.length;
             initArrays();
             byte[] bArrClone = Arrays.clone(iv);
             this.R_init = bArrClone;
-            System.arraycopy(bArrClone, 0, this.f4483R, 0, bArrClone.length);
+            System.arraycopy(bArrClone, 0, this.R, 0, bArrClone.length);
             if (parametersWithIV.getParameters() != null) {
                 blockCipher = this.cipher;
                 cipherParameters = parametersWithIV.getParameters();
@@ -100,7 +96,7 @@ public class G3413CBCBlockCipher implements BlockCipher {
             setupDefaultParams();
             initArrays();
             byte[] bArr = this.R_init;
-            System.arraycopy(bArr, 0, this.f4483R, 0, bArr.length);
+            System.arraycopy(bArr, 0, this.R, 0, bArr.length);
             if (cipherParameters != null) {
                 blockCipher = this.cipher;
                 blockCipher.init(z, cipherParameters);
@@ -118,7 +114,7 @@ public class G3413CBCBlockCipher implements BlockCipher {
     public void reset() {
         if (this.initialized) {
             byte[] bArr = this.R_init;
-            System.arraycopy(bArr, 0, this.f4483R, 0, bArr.length);
+            System.arraycopy(bArr, 0, this.R, 0, bArr.length);
             this.cipher.reset();
         }
     }

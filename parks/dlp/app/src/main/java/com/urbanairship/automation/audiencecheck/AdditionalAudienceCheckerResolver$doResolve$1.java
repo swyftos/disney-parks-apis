@@ -5,7 +5,7 @@ import kotlin.coroutines.Continuation;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final class AdditionalAudienceCheckerResolver$doResolve$1 extends ContinuationImpl {
     Object L$0;
     Object L$1;
@@ -23,11 +23,10 @@ final class AdditionalAudienceCheckerResolver$doResolve$1 extends ContinuationIm
         this.this$0 = additionalAudienceCheckerResolver;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         this.result = obj;
         this.label |= Integer.MIN_VALUE;
-        Object objM5039doResolveBWLJW6A = this.this$0.m5039doResolveBWLJW6A(null, null, null, this);
-        return objM5039doResolveBWLJW6A == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objM5039doResolveBWLJW6A : Result.m5276boximpl(objM5039doResolveBWLJW6A);
+        Object objM339doResolveBWLJW6A = this.this$0.m339doResolveBWLJW6A(null, null, null, this);
+        return objM339doResolveBWLJW6A == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objM339doResolveBWLJW6A : Result.box-impl(objM339doResolveBWLJW6A);
     }
 }

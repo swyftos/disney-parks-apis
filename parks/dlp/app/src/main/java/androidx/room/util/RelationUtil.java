@@ -3,10 +3,9 @@ package androidx.room.util;
 import androidx.annotation.RestrictTo;
 import androidx.collection.ArrayMap;
 import androidx.collection.LongSparseArray;
-import androidx.exifinterface.media.ExifInterface;
+import ch.qos.logback.core.joran.action.Action;
 import java.util.HashMap;
 import java.util.Iterator;
-import java.util.Map;
 import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.JvmName;
@@ -14,15 +13,15 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes2.dex */
-@Metadata(m1835d1 = {"\u00002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u001aR\u0010\u0000\u001a\u00020\u0001\"\b\b\u0000\u0010\u0002*\u00020\u0003\"\u0004\b\u0001\u0010\u00042\u0012\u0010\u0005\u001a\u000e\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u00040\u00062\u0006\u0010\u0007\u001a\u00020\b2\u001e\u0010\t\u001a\u001a\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u00040\u0006\u0012\u0004\u0012\u00020\u00010\n\u001ar\u0010\u000b\u001a\u00020\u0001\"\b\b\u0000\u0010\u0002*\u00020\u0003\"\u0004\b\u0001\u0010\u00042\"\u0010\u0005\u001a\u001e\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u00040\fj\u000e\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u0004`\r2\u0006\u0010\u0007\u001a\u00020\b2.\u0010\t\u001a*\u0012 \u0012\u001e\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u00040\fj\u000e\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u0004`\r\u0012\u0004\u0012\u00020\u00010\n\u001a<\u0010\u000e\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u00042\f\u0010\u0005\u001a\b\u0012\u0004\u0012\u0002H\u00040\u000f2\u0006\u0010\u0007\u001a\u00020\b2\u0018\u0010\t\u001a\u0014\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00040\u000f\u0012\u0004\u0012\u00020\u00010\n¨\u0006\u0010"}, m1836d2 = {"recursiveFetchArrayMap", "", "K", "", ExifInterface.GPS_MEASUREMENT_INTERRUPTED, "map", "Landroidx/collection/ArrayMap;", "isRelationCollection", "", "fetchBlock", "Lkotlin/Function1;", "recursiveFetchHashMap", "Ljava/util/HashMap;", "Lkotlin/collections/HashMap;", "recursiveFetchLongSparseArray", "Landroidx/collection/LongSparseArray;", "room-runtime_release"}, m1837k = 2, m1838mv = {1, 8, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@Metadata(d1 = {"\u00002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u001aR\u0010\u0000\u001a\u00020\u0001\"\b\b\u0000\u0010\u0002*\u00020\u0003\"\u0004\b\u0001\u0010\u00042\u0012\u0010\u0005\u001a\u000e\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u00040\u00062\u0006\u0010\u0007\u001a\u00020\b2\u001e\u0010\t\u001a\u001a\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u00040\u0006\u0012\u0004\u0012\u00020\u00010\n\u001ar\u0010\u000b\u001a\u00020\u0001\"\b\b\u0000\u0010\u0002*\u00020\u0003\"\u0004\b\u0001\u0010\u00042\"\u0010\u0005\u001a\u001e\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u00040\fj\u000e\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u0004`\r2\u0006\u0010\u0007\u001a\u00020\b2.\u0010\t\u001a*\u0012 \u0012\u001e\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u00040\fj\u000e\u0012\u0004\u0012\u0002H\u0002\u0012\u0004\u0012\u0002H\u0004`\r\u0012\u0004\u0012\u00020\u00010\n\u001a<\u0010\u000e\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u00042\f\u0010\u0005\u001a\b\u0012\u0004\u0012\u0002H\u00040\u000f2\u0006\u0010\u0007\u001a\u00020\b2\u0018\u0010\t\u001a\u0014\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\u00040\u000f\u0012\u0004\u0012\u00020\u00010\n¨\u0006\u0010"}, d2 = {"recursiveFetchArrayMap", "", "K", "", "V", "map", "Landroidx/collection/ArrayMap;", "isRelationCollection", "", "fetchBlock", "Lkotlin/Function1;", "recursiveFetchHashMap", "Ljava/util/HashMap;", "Lkotlin/collections/HashMap;", "recursiveFetchLongSparseArray", "Landroidx/collection/LongSparseArray;", "room-runtime_release"}, k = 2, mv = {1, 8, 0}, xi = 48)
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP_PREFIX})
 @JvmName(name = "RelationUtil")
 public final class RelationUtil {
-    public static final <K, V> void recursiveFetchHashMap(@NotNull HashMap<K, V> map, boolean z, @NotNull Function1<? super HashMap<K, V>, Unit> fetchBlock) {
+    public static final <K, V> void recursiveFetchHashMap(@NotNull HashMap<K, V> map, boolean z, @NotNull Function1<? super HashMap<K, V>, Unit> function1) {
         int i;
         Intrinsics.checkNotNullParameter(map, "map");
-        Intrinsics.checkNotNullParameter(fetchBlock, "fetchBlock");
+        Intrinsics.checkNotNullParameter(function1, "fetchBlock");
         HashMap map2 = new HashMap(999);
         Iterator<K> it = map.keySet().iterator();
         loop0: while (true) {
@@ -31,24 +30,24 @@ public final class RelationUtil {
                 if (!it.hasNext()) {
                     break loop0;
                 }
-                K key = it.next();
+                K next = it.next();
                 if (z) {
-                    Intrinsics.checkNotNullExpressionValue(key, "key");
-                    map2.put(key, map.get(key));
+                    Intrinsics.checkNotNullExpressionValue(next, Action.KEY_ATTRIBUTE);
+                    map2.put(next, map.get(next));
                 } else {
-                    Intrinsics.checkNotNullExpressionValue(key, "key");
-                    map2.put(key, null);
+                    Intrinsics.checkNotNullExpressionValue(next, Action.KEY_ATTRIBUTE);
+                    map2.put(next, null);
                 }
                 i++;
             } while (i != 999);
-            fetchBlock.invoke(map2);
+            function1.invoke(map2);
             if (!z) {
                 map.putAll(map2);
             }
             map2.clear();
         }
         if (i > 0) {
-            fetchBlock.invoke(map2);
+            function1.invoke(map2);
             if (z) {
                 return;
             }
@@ -56,69 +55,70 @@ public final class RelationUtil {
         }
     }
 
-    public static final <V> void recursiveFetchLongSparseArray(@NotNull LongSparseArray<V> map, boolean z, @NotNull Function1<? super LongSparseArray<V>, Unit> fetchBlock) {
-        Intrinsics.checkNotNullParameter(map, "map");
-        Intrinsics.checkNotNullParameter(fetchBlock, "fetchBlock");
-        LongSparseArray<? extends V> longSparseArray = new LongSparseArray<>(999);
-        int size = map.size();
+    public static final <V> void recursiveFetchLongSparseArray(@NotNull LongSparseArray<V> longSparseArray, boolean z, @NotNull Function1<? super LongSparseArray<V>, Unit> function1) {
+        Intrinsics.checkNotNullParameter(longSparseArray, "map");
+        Intrinsics.checkNotNullParameter(function1, "fetchBlock");
+        LongSparseArray longSparseArray2 = new LongSparseArray(999);
+        int size = longSparseArray.size();
         int i = 0;
         int i2 = 0;
         while (i < size) {
             if (z) {
-                longSparseArray.put(map.keyAt(i), map.valueAt(i));
+                longSparseArray2.put(longSparseArray.keyAt(i), longSparseArray.valueAt(i));
             } else {
-                longSparseArray.put(map.keyAt(i), null);
+                longSparseArray2.put(longSparseArray.keyAt(i), (Object) null);
             }
             i++;
             i2++;
             if (i2 == 999) {
-                fetchBlock.invoke(longSparseArray);
+                function1.invoke(longSparseArray2);
                 if (!z) {
-                    map.putAll(longSparseArray);
+                    longSparseArray.putAll(longSparseArray2);
                 }
-                longSparseArray.clear();
+                longSparseArray2.clear();
                 i2 = 0;
             }
         }
         if (i2 > 0) {
-            fetchBlock.invoke(longSparseArray);
+            function1.invoke(longSparseArray2);
             if (z) {
                 return;
             }
-            map.putAll(longSparseArray);
+            longSparseArray.putAll(longSparseArray2);
         }
     }
 
-    public static final <K, V> void recursiveFetchArrayMap(@NotNull ArrayMap<K, V> map, boolean z, @NotNull Function1<? super ArrayMap<K, V>, Unit> fetchBlock) {
-        Intrinsics.checkNotNullParameter(map, "map");
-        Intrinsics.checkNotNullParameter(fetchBlock, "fetchBlock");
-        ArrayMap arrayMap = new ArrayMap(999);
-        int size = map.getSize();
+    /* JADX WARN: Multi-variable type inference failed */
+    public static final <K, V> void recursiveFetchArrayMap(@NotNull ArrayMap<K, V> arrayMap, boolean z, @NotNull Function1<? super ArrayMap<K, V>, Unit> function1) {
+        Intrinsics.checkNotNullParameter(arrayMap, "map");
+        Intrinsics.checkNotNullParameter(function1, "fetchBlock");
+        ArrayMap arrayMap2 = new ArrayMap(999);
+        int size = arrayMap.size();
         int i = 0;
         int i2 = 0;
         while (i < size) {
             if (z) {
-                arrayMap.put(map.keyAt(i), map.valueAt(i));
+                arrayMap2.put(arrayMap.keyAt(i), arrayMap.valueAt(i));
             } else {
-                arrayMap.put(map.keyAt(i), null);
+                arrayMap2.put(arrayMap.keyAt(i), null);
             }
             i++;
             i2++;
             if (i2 == 999) {
-                fetchBlock.invoke(arrayMap);
+                function1.invoke(arrayMap2);
                 if (!z) {
-                    map.putAll((Map) arrayMap);
+                    arrayMap.putAll(arrayMap2);
                 }
-                arrayMap.clear();
+                arrayMap2.clear();
                 i2 = 0;
             }
         }
         if (i2 > 0) {
-            fetchBlock.invoke(arrayMap);
+            function1.invoke(arrayMap2);
             if (z) {
                 return;
             }
-            map.putAll((Map) arrayMap);
+            arrayMap.putAll(arrayMap2);
         }
     }
 }

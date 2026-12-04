@@ -6,14 +6,12 @@ import com.facebook.common.logging.FLog;
 import com.facebook.react.bridge.Dynamic;
 import com.facebook.react.bridge.ReactContext;
 import com.facebook.react.bridge.ReadableArray;
-import com.facebook.react.common.ReactConstants;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @SuppressLint({"ViewConstructor"})
 class RadialGradientView extends DefinitionView {
-    private static final float[] sRawMatrix = {1.0f, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, 1.0f, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, 1.0f};
+    private static final float[] sRawMatrix = {1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f};
     private SVGLength mCx;
     private SVGLength mCy;
     private SVGLength mFx;
@@ -83,7 +81,7 @@ class RadialGradientView extends DefinitionView {
                 }
                 this.mMatrix.setValues(fArr);
             } else if (matrixData != -1) {
-                FLog.m1331w(ReactConstants.TAG, "RNSVG: Transform matrices must be of size 6");
+                FLog.w("ReactNative", "RNSVG: Transform matrices must be of size 6");
             }
         } else {
             this.mMatrix = null;

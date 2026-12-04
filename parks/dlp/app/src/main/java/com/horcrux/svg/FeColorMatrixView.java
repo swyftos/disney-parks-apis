@@ -5,10 +5,9 @@ import android.graphics.Bitmap;
 import android.graphics.ColorMatrix;
 import com.facebook.react.bridge.ReactContext;
 import com.facebook.react.bridge.ReadableArray;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.HashMap;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @SuppressLint({"ViewConstructor"})
 class FeColorMatrixView extends FilterPrimitiveView {
     String mIn1;
@@ -38,7 +37,7 @@ class FeColorMatrixView extends FilterPrimitiveView {
     public Bitmap applyFilter(HashMap<String, Bitmap> map, Bitmap bitmap) {
         Bitmap source = FilterPrimitiveView.getSource(map, bitmap, this.mIn1);
         ColorMatrix colorMatrix = new ColorMatrix();
-        int i = C43651.$SwitchMap$com$horcrux$svg$FilterProperties$FeColorMatrixType[this.mType.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$horcrux$svg$FilterProperties$FeColorMatrixType[this.mType.ordinal()];
         if (i == 1) {
             if (this.mValues.size() < 20) {
                 return source;
@@ -64,15 +63,15 @@ class FeColorMatrixView extends FilterPrimitiveView {
             float f2 = fSin * 0.715f;
             float f3 = 0.072f - (fCos * 0.072f);
             float f4 = 0.213f - (fCos * 0.213f);
-            colorMatrix.set(new float[]{((fCos * 0.787f) + 0.213f) - (fSin * 0.213f), f - f2, f3 + (fSin * 0.928f), BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, f4 + (0.143f * fSin), (0.285f * fCos) + 0.715f + (0.14f * fSin), f3 - (0.283f * fSin), BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, f4 - (0.787f * fSin), f + f2, (fCos * 0.928f) + 0.072f + (fSin * 0.072f), BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, 1.0f, BitmapDescriptorFactory.HUE_RED});
+            colorMatrix.set(new float[]{((fCos * 0.787f) + 0.213f) - (fSin * 0.213f), f - f2, f3 + (fSin * 0.928f), 0.0f, 0.0f, f4 + (0.143f * fSin), (0.285f * fCos) + 0.715f + (0.14f * fSin), f3 - (0.283f * fSin), 0.0f, 0.0f, f4 - (0.787f * fSin), f + f2, (fCos * 0.928f) + 0.072f + (fSin * 0.072f), 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f});
         } else if (i == 4) {
-            colorMatrix.set(new float[]{BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, 0.2125f, 0.7154f, 0.0721f, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED});
+            colorMatrix.set(new float[]{0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.2125f, 0.7154f, 0.0721f, 0.0f, 0.0f});
         }
         return FilterUtils.getBitmapWithColorMatrix(colorMatrix, source);
     }
 
-    /* JADX INFO: renamed from: com.horcrux.svg.FeColorMatrixView$1 */
-    static /* synthetic */ class C43651 {
+    /* JADX INFO: renamed from: com.horcrux.svg.FeColorMatrixView$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$horcrux$svg$FilterProperties$FeColorMatrixType;
 
         static {

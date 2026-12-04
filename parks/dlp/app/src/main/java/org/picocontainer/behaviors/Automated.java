@@ -3,7 +3,7 @@ package org.picocontainer.behaviors;
 import java.io.Serializable;
 import org.picocontainer.ComponentAdapter;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class Automated<T> extends AbstractBehavior<T> implements org.picocontainer.Behavior<T>, Serializable {
     @Override // org.picocontainer.behaviors.AbstractBehavior, org.picocontainer.LifecycleStrategy
     public boolean hasLifecycle(Class<?> cls) {

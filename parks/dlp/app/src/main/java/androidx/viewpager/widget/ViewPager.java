@@ -39,8 +39,9 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.customview.view.AbsSavedState;
+import androidx.profileinstaller.ProfileVerifier;
 import ch.qos.logback.core.net.SyslogConstants;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import com.contentsquare.android.api.Currencies;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Inherited;
 import java.lang.annotation.Retention;
@@ -51,7 +52,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ViewPager extends ViewGroup {
     public static final int SCROLL_STATE_DRAGGING = 1;
     public static final int SCROLL_STATE_IDLE = 0;
@@ -228,7 +229,7 @@ public class ViewPager extends ViewGroup {
 
     void initViewPager() {
         setWillNotDraw(false);
-        setDescendantFocusability(262144);
+        setDescendantFocusability(ProfileVerifier.CompilationStatus.RESULT_CODE_ERROR_UNSUPPORTED_API_VERSION);
         setFocusable(true);
         Context context = getContext();
         this.mScroller = new Scroller(context, sInterpolator);
@@ -249,7 +250,6 @@ public class ViewPager extends ViewGroup {
         ViewCompat.setOnApplyWindowInsetsListener(this, new OnApplyWindowInsetsListener() { // from class: androidx.viewpager.widget.ViewPager.4
             private final Rect mTempRect = new Rect();
 
-            @Override // androidx.core.view.OnApplyWindowInsetsListener
             public WindowInsetsCompat onApplyWindowInsets(View view, WindowInsetsCompat windowInsetsCompat) {
                 WindowInsetsCompat windowInsetsCompatOnApplyWindowInsets = ViewCompat.onApplyWindowInsets(view, windowInsetsCompat);
                 if (windowInsetsCompatOnApplyWindowInsets.isConsumed()) {
@@ -606,7 +606,7 @@ public class ViewPager extends ViewGroup {
         } else {
             iAbs = (int) (((Math.abs(i5) / ((f * this.mAdapter.getPageWidth(this.mCurItem)) + this.mPageMargin)) + 1.0f) * 100.0f);
         }
-        int iMin = Math.min(iAbs, 600);
+        int iMin = Math.min(iAbs, Currencies.PYG);
         this.mIsScrollStarted = false;
         this.mScroller.startScroll(i4, scrollY, i5, i6, iMin);
         ViewCompat.postInvalidateOnAnimation(this);
@@ -670,7 +670,7 @@ public class ViewPager extends ViewGroup {
             for (int i4 = 0; i4 < childCount; i4++) {
                 LayoutParams layoutParams = (LayoutParams) getChildAt(i4).getLayoutParams();
                 if (!layoutParams.isDecor) {
-                    layoutParams.widthFactor = BitmapDescriptorFactory.HUE_RED;
+                    layoutParams.widthFactor = 0.0f;
                 }
             }
             setCurrentItemInternal(iMax, false, true);
@@ -833,7 +833,7 @@ public class ViewPager extends ViewGroup {
             View childAt = getChildAt(i11);
             LayoutParams layoutParams = (LayoutParams) childAt.getLayoutParams();
             layoutParams.childIndex = i11;
-            if (!layoutParams.isDecor && layoutParams.widthFactor == BitmapDescriptorFactory.HUE_RED && (itemInfoInfoForChild = infoForChild(childAt)) != null) {
+            if (!layoutParams.isDecor && layoutParams.widthFactor == 0.0f && (itemInfoInfoForChild = infoForChild(childAt)) != null) {
                 layoutParams.widthFactor = itemInfoInfoForChild.widthFactor;
                 layoutParams.position = itemInfoInfoForChild.position;
             }
@@ -877,7 +877,7 @@ public class ViewPager extends ViewGroup {
         ItemInfo itemInfo4;
         int count = this.mAdapter.getCount();
         int clientWidth = getClientWidth();
-        float f = clientWidth > 0 ? this.mPageMargin / clientWidth : BitmapDescriptorFactory.HUE_RED;
+        float f = clientWidth > 0 ? this.mPageMargin / clientWidth : 0.0f;
         if (itemInfo2 != null) {
             int i4 = itemInfo2.position;
             int i5 = itemInfo.position;
@@ -1004,7 +1004,6 @@ public class ViewPager extends ViewGroup {
             super(parcelable);
         }
 
-        @Override // androidx.customview.view.AbsSavedState, android.os.Parcelable
         public void writeToParcel(Parcel parcel, int i) {
             super.writeToParcel(parcel, i);
             parcel.writeInt(this.position);
@@ -1024,9 +1023,10 @@ public class ViewPager extends ViewGroup {
         }
     }
 
+    /* JADX WARN: Type inference failed for: r1v0, types: [android.os.Parcelable, androidx.viewpager.widget.ViewPager$SavedState] */
     @Override // android.view.View
     public Parcelable onSaveInstanceState() {
-        SavedState savedState = new SavedState(super.onSaveInstanceState());
+        ?? savedState = new SavedState(super.onSaveInstanceState());
         savedState.position = this.mCurItem;
         PagerAdapter pagerAdapter = this.mAdapter;
         if (pagerAdapter != null) {
@@ -1035,6 +1035,7 @@ public class ViewPager extends ViewGroup {
         return savedState;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // android.view.View
     public void onRestoreInstanceState(Parcelable parcelable) {
         if (!(parcelable instanceof SavedState)) {
@@ -1219,7 +1220,7 @@ public class ViewPager extends ViewGroup {
             }
         }
         ItemInfo itemInfoInfoForPosition = infoForPosition(this.mCurItem);
-        int iMin = (int) ((itemInfoInfoForPosition != null ? Math.min(itemInfoInfoForPosition.offset, this.mLastOffset) : BitmapDescriptorFactory.HUE_RED) * ((i - getPaddingLeft()) - getPaddingRight()));
+        int iMin = (int) ((itemInfoInfoForPosition != null ? Math.min(itemInfoInfoForPosition.offset, this.mLastOffset) : 0.0f) * ((i - getPaddingLeft()) - getPaddingRight()));
         if (iMin != getScrollX()) {
             completeScroll(false);
             scrollTo(iMin, getScrollY());
@@ -1380,7 +1381,7 @@ public class ViewPager extends ViewGroup {
                 return false;
             }
             this.mCalledSuper = false;
-            onPageScrolled(0, BitmapDescriptorFactory.HUE_RED, 0);
+            onPageScrolled(0, 0.0f, 0);
             if (this.mCalledSuper) {
                 return false;
             }
@@ -1559,7 +1560,7 @@ public class ViewPager extends ViewGroup {
     }
 
     private boolean isGutterDrag(float f, float f2) {
-        return (f < ((float) this.mGutterSize) && f2 > BitmapDescriptorFactory.HUE_RED) || (f > ((float) (getWidth() - this.mGutterSize)) && f2 < BitmapDescriptorFactory.HUE_RED);
+        return (f < ((float) this.mGutterSize) && f2 > 0.0f) || (f > ((float) (getWidth() - this.mGutterSize)) && f2 < 0.0f);
     }
 
     private void enableLayers(boolean z) {
@@ -1615,7 +1616,7 @@ public class ViewPager extends ViewGroup {
                 float fAbs = Math.abs(f);
                 float y2 = motionEvent.getY(iFindPointerIndex);
                 float fAbs2 = Math.abs(y2 - this.mInitialMotionY);
-                if (f != BitmapDescriptorFactory.HUE_RED && !isGutterDrag(this.mLastMotionX, f) && canScroll(this, false, (int) f, (int) x2, (int) y2)) {
+                if (f != 0.0f && !isGutterDrag(this.mLastMotionX, f) && canScroll(this, false, (int) f, (int) x2, (int) y2)) {
                     this.mLastMotionX = x2;
                     this.mLastMotionY = y2;
                     this.mIsUnableToDrag = true;
@@ -1628,7 +1629,7 @@ public class ViewPager extends ViewGroup {
                     setScrollState(1);
                     float f2 = this.mInitialMotionX;
                     float f3 = this.mTouchSlop;
-                    this.mLastMotionX = f > BitmapDescriptorFactory.HUE_RED ? f2 + f3 : f2 - f3;
+                    this.mLastMotionX = f > 0.0f ? f2 + f3 : f2 - f3;
                     this.mLastMotionY = y2;
                     setScrollingCacheEnabled(true);
                 } else if (fAbs2 > i2) {
@@ -1703,7 +1704,7 @@ public class ViewPager extends ViewGroup {
                         this.mIsBeingDragged = true;
                         requestParentDisallowInterceptTouchEvent(true);
                         float f = this.mInitialMotionX;
-                        this.mLastMotionX = x2 - f > BitmapDescriptorFactory.HUE_RED ? f + this.mTouchSlop : f - this.mTouchSlop;
+                        this.mLastMotionX = x2 - f > 0.0f ? f + this.mTouchSlop : f - this.mTouchSlop;
                         this.mLastMotionY = y2;
                         setScrollState(1);
                         setScrollingCacheEnabled(true);
@@ -1800,7 +1801,7 @@ public class ViewPager extends ViewGroup {
     private ItemInfo infoForCurrentScrollPosition() {
         int i;
         int clientWidth = getClientWidth();
-        float f = BitmapDescriptorFactory.HUE_RED;
+        float f = 0.0f;
         float scrollX = clientWidth > 0 ? getScrollX() / clientWidth : 0.0f;
         float f2 = clientWidth > 0 ? this.mPageMargin / clientWidth : 0.0f;
         int i2 = 0;
@@ -1942,8 +1943,8 @@ public class ViewPager extends ViewGroup {
         }
         this.mFakeDragging = true;
         setScrollState(1);
-        this.mLastMotionX = BitmapDescriptorFactory.HUE_RED;
-        this.mInitialMotionX = BitmapDescriptorFactory.HUE_RED;
+        this.mLastMotionX = 0.0f;
+        this.mInitialMotionX = 0.0f;
         VelocityTracker velocityTracker = this.mVelocityTracker;
         if (velocityTracker == null) {
             this.mVelocityTracker = VelocityTracker.obtain();
@@ -1951,7 +1952,7 @@ public class ViewPager extends ViewGroup {
             velocityTracker.clear();
         }
         long jUptimeMillis = SystemClock.uptimeMillis();
-        MotionEvent motionEventObtain = MotionEvent.obtain(jUptimeMillis, jUptimeMillis, 0, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, 0);
+        MotionEvent motionEventObtain = MotionEvent.obtain(jUptimeMillis, jUptimeMillis, 0, 0.0f, 0.0f, 0);
         this.mVelocityTracker.addMovement(motionEventObtain);
         motionEventObtain.recycle();
         this.mFakeDragBeginTime = jUptimeMillis;
@@ -2006,7 +2007,7 @@ public class ViewPager extends ViewGroup {
         this.mLastMotionX += scrollX - i;
         scrollTo(i, getScrollY());
         pageScrolled(i);
-        MotionEvent motionEventObtain = MotionEvent.obtain(this.mFakeDragBeginTime, SystemClock.uptimeMillis(), 2, this.mLastMotionX, BitmapDescriptorFactory.HUE_RED, 0);
+        MotionEvent motionEventObtain = MotionEvent.obtain(this.mFakeDragBeginTime, SystemClock.uptimeMillis(), 2, this.mLastMotionX, 0.0f, 0);
         this.mVelocityTracker.addMovement(motionEventObtain);
         motionEventObtain.recycle();
     }
@@ -2308,7 +2309,6 @@ public class ViewPager extends ViewGroup {
         MyAccessibilityDelegate() {
         }
 
-        @Override // androidx.core.view.AccessibilityDelegateCompat
         public void onInitializeAccessibilityEvent(View view, AccessibilityEvent accessibilityEvent) {
             PagerAdapter pagerAdapter;
             super.onInitializeAccessibilityEvent(view, accessibilityEvent);
@@ -2322,7 +2322,6 @@ public class ViewPager extends ViewGroup {
             accessibilityEvent.setToIndex(ViewPager.this.mCurItem);
         }
 
-        @Override // androidx.core.view.AccessibilityDelegateCompat
         public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
             super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfoCompat);
             accessibilityNodeInfoCompat.setClassName(ViewPager.class.getName());
@@ -2335,7 +2334,6 @@ public class ViewPager extends ViewGroup {
             }
         }
 
-        @Override // androidx.core.view.AccessibilityDelegateCompat
         public boolean performAccessibilityAction(View view, int i, Bundle bundle) {
             if (super.performAccessibilityAction(view, i, bundle)) {
                 return true;
@@ -2387,12 +2385,12 @@ public class ViewPager extends ViewGroup {
 
         public LayoutParams() {
             super(-1, -1);
-            this.widthFactor = BitmapDescriptorFactory.HUE_RED;
+            this.widthFactor = 0.0f;
         }
 
         public LayoutParams(Context context, AttributeSet attributeSet) {
             super(context, attributeSet);
-            this.widthFactor = BitmapDescriptorFactory.HUE_RED;
+            this.widthFactor = 0.0f;
             TypedArray typedArrayObtainStyledAttributes = context.obtainStyledAttributes(attributeSet, ViewPager.LAYOUT_ATTRS);
             this.gravity = typedArrayObtainStyledAttributes.getInteger(0, 48);
             typedArrayObtainStyledAttributes.recycle();

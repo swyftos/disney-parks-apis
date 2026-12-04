@@ -3,12 +3,11 @@ package com.urbanairship.analytics;
 import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.RestrictTo;
-import androidx.media3.exoplayer.offline.DownloadService;
 import com.urbanairship.json.JsonMap;
 import com.urbanairship.push.NotificationActionButtonInfo;
 import com.urbanairship.push.NotificationInfo;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class InteractiveNotificationEvent extends Event {
     private final String buttonDescription;
@@ -37,7 +36,7 @@ public class InteractiveNotificationEvent extends Event {
     @NonNull
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
     public JsonMap getEventData(@NonNull ConversionData conversionData) {
-        JsonMap.Builder builderPut = JsonMap.newBuilder().put("send_id", this.sendId).put("button_group", this.buttonGroupId).put("button_id", this.buttonId).put("button_description", this.buttonDescription).put(DownloadService.KEY_FOREGROUND, this.isForeground);
+        JsonMap.Builder builderPut = JsonMap.newBuilder().put("send_id", this.sendId).put("button_group", this.buttonGroupId).put("button_id", this.buttonId).put("button_description", this.buttonDescription).put("foreground", this.isForeground);
         Bundle bundle = this.remoteInput;
         if (bundle != null && !bundle.isEmpty()) {
             JsonMap.Builder builderNewBuilder = JsonMap.newBuilder();

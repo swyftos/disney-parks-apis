@@ -24,10 +24,10 @@ import org.hamcrest.collection.IsIterableWithSize;
 import org.hamcrest.collection.IsMapContaining;
 import org.hamcrest.core.AllOf;
 import org.hamcrest.core.AnyOf;
-import org.hamcrest.core.C7998Is;
 import org.hamcrest.core.CombinableMatcher;
 import org.hamcrest.core.DescribedAs;
 import org.hamcrest.core.Every;
+import org.hamcrest.core.Is;
 import org.hamcrest.core.IsAnything;
 import org.hamcrest.core.IsCollectionContaining;
 import org.hamcrest.core.IsEqual;
@@ -51,7 +51,7 @@ import org.hamcrest.text.StringContainsInOrder;
 import org.hamcrest.xml.HasXPath;
 import org.w3c.dom.Node;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class Matchers {
     public static <T> Matcher<T> allOf(Iterable<Matcher<? super T>> iterable) {
         return AllOf.allOf(iterable);
@@ -125,23 +125,20 @@ public class Matchers {
         return Every.everyItem(matcher);
     }
 
-    /* JADX INFO: renamed from: is */
-    public static <T> Matcher<T> m2121is(T t) {
-        return C7998Is.m2126is(t);
+    public static <T> Matcher<T> is(T t) {
+        return Is.is(t);
     }
 
-    /* JADX INFO: renamed from: is */
-    public static <T> Matcher<T> m2122is(Matcher<T> matcher) {
-        return C7998Is.m2127is((Matcher) matcher);
+    public static <T> Matcher<T> is(Matcher<T> matcher) {
+        return Is.is((Matcher) matcher);
     }
 
-    /* JADX INFO: renamed from: is */
-    public static <T> Matcher<T> m2120is(Class<T> cls) {
-        return C7998Is.m2125is((Class) cls);
+    public static <T> Matcher<T> is(Class<T> cls) {
+        return Is.is((Class) cls);
     }
 
     public static <T> Matcher<T> isA(Class<T> cls) {
-        return C7998Is.isA(cls);
+        return Is.isA(cls);
     }
 
     public static Matcher<Object> anything() {

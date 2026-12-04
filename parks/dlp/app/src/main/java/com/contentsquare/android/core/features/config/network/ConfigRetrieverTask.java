@@ -5,6 +5,7 @@ import android.text.TextUtils;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import com.allegion.accesssdk.BuildConfig;
+import com.amazonaws.services.s3.Headers;
 import com.contentsquare.android.core.features.config.Configuration;
 import com.contentsquare.android.core.features.config.model.JsonConfig;
 import com.contentsquare.android.core.features.http.HttpConnection;
@@ -15,7 +16,7 @@ import com.contentsquare.android.core.utils.UriBuilder;
 import java.util.HashMap;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @Deprecated
 public class ConfigRetrieverTask extends AsyncTask<String, Void, Void> {
     private static final int EXPONENTIAL_BACKOFF_MSEC_INIT = 1000;
@@ -62,41 +63,41 @@ public class ConfigRetrieverTask extends AsyncTask<String, Void, Void> {
             map.put(HEADER_USER_ID, this.mUserId);
         }
         if (!this.mConfiguration.getLastETag().isEmpty()) {
-            map.put("If-None-Match", this.mConfiguration.getLastETag());
+            map.put(Headers.GET_OBJECT_IF_NONE_MATCH, this.mConfiguration.getLastETag());
         }
         HttpResponse httpResponsePerformHttpGet = this.mHttpConnection.performHttpGet(str, map);
         if (httpResponsePerformHttpGet.success()) {
-            this.mLogger.m827d("Got HTTP_OK for endpoint: " + str);
+            this.mLogger.d("Got HTTP_OK for endpoint: " + str);
             String stringResponse = httpResponsePerformHttpGet.getStringResponse();
             if (!TextUtils.isEmpty(stringResponse)) {
-                List<String> list = httpResponsePerformHttpGet.getHeaders().get("ETag");
+                List<String> list = httpResponsePerformHttpGet.getHeaders().get(Headers.ETAG);
                 this.mConfiguration.setLastETag((list == null || list.isEmpty()) ? "" : list.get(0));
-                this.mLogger.m827d("Got remote config " + stringResponse);
+                this.mLogger.d("Got remote config " + stringResponse);
                 return stringResponse;
             }
         } else if (httpResponsePerformHttpGet.getStatus() == 304) {
-            this.mLogger.m827d("Got HTTP Not-Modified: current config still valid, do nothing.");
+            this.mLogger.d("Got HTTP Not-Modified: current config still valid, do nothing.");
             return null;
         }
         if (httpResponsePerformHttpGet.getStatus() == 404) {
-            this.mLogger.m829e("Got HTTP_NOT_FOUND for endpoint " + str);
-            this.mLogger.m833p("Config for package name '" + str2 + "' could not be retrieved. A Contentsquare project might not have been created for you yet. Send your package name to your Contentsquare contact.");
+            this.mLogger.e("Got HTTP_NOT_FOUND for endpoint " + str);
+            this.mLogger.p("Config for package name '" + str2 + "' could not be retrieved. A Contentsquare project might not have been created for you yet. Send your package name to your Contentsquare contact.");
         }
         if (httpResponsePerformHttpGet.getStatus() >= 400) {
-            this.mLogger.m831i("Failed to fetch config for " + str2 + ". Network error: " + httpResponsePerformHttpGet.getStatus());
+            this.mLogger.i("Failed to fetch config for " + str2 + ". Network error: " + httpResponsePerformHttpGet.getStatus());
         }
         int i2 = i - 1;
         int i3 = this.mMaxFetchTry - i2;
         if (i2 <= 0) {
             return null;
         }
-        this.mLogger.m834w("retrying the conf fetch for the " + i3 + "th time");
+        this.mLogger.w("retrying the conf fetch for the " + i3 + "th time");
         try {
             int iPow = (int) (((double) this.mExponentialBackOffMsecInit) * Math.pow(i3, 2.0d));
-            this.mLogger.m827d("sleeping " + iPow + " msec before the next retry");
+            this.mLogger.d("sleeping " + iPow + " msec before the next retry");
             Thread.sleep((long) iPow);
         } catch (InterruptedException e) {
-            this.mLogger.m830e(e, "Config fetch interrupted.");
+            this.mLogger.e(e, "Config fetch interrupted.");
         }
         return fetchConfig(str, str2, i2);
     }
@@ -115,7 +116,7 @@ public class ConfigRetrieverTask extends AsyncTask<String, Void, Void> {
         String strFetchConfig = fetchConfig(UriBuilder.buildProjectConfigUrl(str), str, this.mMaxFetchTry);
         JsonConfig.RootConfig rootConfigDecodeFromString = !TextUtils.isEmpty(strFetchConfig) ? JsonConfig.decodeFromString(strFetchConfig) : null;
         if (rootConfigDecodeFromString == null || !this.mConfiguration.hasConfigChanged(rootConfigDecodeFromString)) {
-            this.mLogger.m827d("The config fetched from CS servers is the same as the one saved in the device");
+            this.mLogger.d("The config fetched from CS servers is the same as the one saved in the device");
         } else {
             this.mConfiguration.saveToStorage(strFetchConfig);
             this.mUseCallBackDuringOnPostExecute = true;
@@ -126,7 +127,7 @@ public class ConfigRetrieverTask extends AsyncTask<String, Void, Void> {
     @Override // android.os.AsyncTask
     public void onPostExecute(Void r1) {
         if (!this.mUseCallBackDuringOnPostExecute) {
-            this.mLogger.m827d("callback not called");
+            this.mLogger.d("callback not called");
         } else {
             this.mUseCallBackDuringOnPostExecute = false;
             this.mCallback.processConfig();

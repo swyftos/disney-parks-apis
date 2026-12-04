@@ -14,7 +14,7 @@ import java.io.IOException;
 import java.io.Writer;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class Streams {
     public static JsonElement parse(JsonReader jsonReader) throws JsonParseException {
         boolean z;
@@ -31,16 +31,16 @@ public final class Streams {
                     }
                     throw new JsonSyntaxException(e);
                 }
-            } catch (MalformedJsonException e2) {
-                throw new JsonSyntaxException(e2);
-            } catch (IOException e3) {
-                throw new JsonIOException(e3);
-            } catch (NumberFormatException e4) {
-                throw new JsonSyntaxException(e4);
+            } catch (EOFException e2) {
+                e = e2;
+                z = true;
             }
-        } catch (EOFException e5) {
-            e = e5;
-            z = true;
+        } catch (MalformedJsonException e3) {
+            throw new JsonSyntaxException(e3);
+        } catch (IOException e4) {
+            throw new JsonIOException(e4);
+        } catch (NumberFormatException e5) {
+            throw new JsonSyntaxException(e5);
         }
     }
 

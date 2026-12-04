@@ -7,13 +7,14 @@ import android.graphics.Rect;
 import android.util.Log;
 import android.util.TypedValue;
 import androidx.annotation.Keep;
+import ch.qos.logback.core.net.SyslogConstants;
 import java.io.BufferedInputStream;
 import java.io.FileDescriptor;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @Keep
 public class WebpBitmapFactory {
     private static final int IN_TEMP_BUFFER_SIZE = 8192;
@@ -43,7 +44,7 @@ public class WebpBitmapFactory {
             return;
         }
         if (options.inBitmap != null) {
-            bitmap.setDensity(160);
+            bitmap.setDensity(SyslogConstants.LOG_LOCAL4);
         }
     }
 
@@ -119,7 +120,7 @@ public class WebpBitmapFactory {
     }
 
     private static InputStream wrapToMarkSupportedStream(InputStream inputStream) {
-        return !inputStream.markSupported() ? new BufferedInputStream(inputStream, 8192) : inputStream;
+        return !inputStream.markSupported() ? new BufferedInputStream(inputStream, IN_TEMP_BUFFER_SIZE) : inputStream;
     }
 
     public static Bitmap decodeByteArray(byte[] bArr, int i, int i2) {
@@ -160,11 +161,9 @@ public class WebpBitmapFactory {
                     }
                     return bitmapDecodeStream;
                 }
-            } catch (Exception e2) {
-                e = e2;
-                fileInputStream = null;
             } catch (Throwable th) {
                 th = th;
+                fileInputStream2 = fileInputStream;
                 if (fileInputStream2 != null) {
                     try {
                         fileInputStream2.close();
@@ -173,19 +172,21 @@ public class WebpBitmapFactory {
                 }
                 throw th;
             }
-            try {
-                fileInputStream.close();
-            } catch (IOException unused2) {
-            }
-            return bitmapDecodeStream;
+        } catch (Exception e2) {
+            e = e2;
+            fileInputStream = null;
         } catch (Throwable th2) {
             th = th2;
-            fileInputStream2 = fileInputStream;
             if (fileInputStream2 != null) {
                 fileInputStream2.close();
             }
             throw th;
         }
+        try {
+            fileInputStream.close();
+        } catch (IOException unused2) {
+        }
+        return bitmapDecodeStream;
     }
 
     public static Bitmap decodeResource(Resources resources, int i) {
@@ -244,7 +245,7 @@ public class WebpBitmapFactory {
         if (options.inDensity == 0 && typedValue != null) {
             int i = typedValue.density;
             if (i == 0) {
-                options.inDensity = 160;
+                options.inDensity = SyslogConstants.LOG_LOCAL4;
             } else if (i != 65535) {
                 options.inDensity = i;
             }
@@ -299,7 +300,7 @@ public class WebpBitmapFactory {
 
     private static byte[] getInTempStorageFromOptions(BitmapFactory.Options options) {
         byte[] bArr;
-        return (options == null || (bArr = options.inTempStorage) == null) ? new byte[8192] : bArr;
+        return (options == null || (bArr = options.inTempStorage) == null) ? new byte[IN_TEMP_BUFFER_SIZE] : bArr;
     }
 
     private static float getScaleFromOptions(BitmapFactory.Options options) {

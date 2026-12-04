@@ -26,11 +26,12 @@ import androidx.annotation.Px;
 import androidx.annotation.RestrictTo;
 import androidx.annotation.XmlRes;
 import androidx.core.graphics.drawable.DrawableCompat;
+import com.facebook.react.uimanager.drawable.CompositeBackgroundDrawable$;
 import java.io.IOException;
 import java.util.Arrays;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public final class DrawableUtils {
     public static final int INTRINSIC_SIZE = -1;
@@ -39,7 +40,7 @@ public final class DrawableUtils {
         if (i != 0) {
             DrawableCompat.setTint(drawable, i);
         } else {
-            DrawableCompat.setTintList(drawable, null);
+            DrawableCompat.setTintList(drawable, (ColorStateList) null);
         }
     }
 
@@ -208,7 +209,7 @@ public final class DrawableUtils {
     private static class OutlineCompatR {
         @DoNotInline
         static void setPath(@NonNull Outline outline, @NonNull Path path) {
-            outline.setPath(path);
+            CompositeBackgroundDrawable$.ExternalSyntheticApiModelOutline0.m(outline, path);
         }
     }
 

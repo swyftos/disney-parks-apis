@@ -13,7 +13,7 @@ import kotlin.reflect.jvm.internal.impl.name.Name;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class ReflectJavaPackage extends ReflectJavaElement implements JavaPackage {
     private final FqName fqName;
 
@@ -42,8 +42,8 @@ public final class ReflectJavaPackage extends ReflectJavaElement implements Java
 
     @Override // kotlin.reflect.jvm.internal.impl.load.java.structure.JavaPackage
     @NotNull
-    public Collection<JavaClass> getClasses(@NotNull Function1<? super Name, Boolean> nameFilter) {
-        Intrinsics.checkNotNullParameter(nameFilter, "nameFilter");
+    public Collection<JavaClass> getClasses(@NotNull Function1<? super Name, Boolean> function1) {
+        Intrinsics.checkNotNullParameter(function1, "nameFilter");
         return CollectionsKt.emptyList();
     }
 

@@ -11,7 +11,7 @@ import android.view.WindowManager;
 import android.widget.TextView;
 import androidx.core.util.Supplier;
 import com.appdynamics.eumagent.runtime.InstrumentationCallbacks;
-import com.facebook.react.C3142R;
+import com.facebook.react.R;
 import com.facebook.react.bridge.UiThreadUtil;
 import com.facebook.react.devsupport.interfaces.DevSupportManager;
 import com.facebook.react.devsupport.interfaces.PausedInDebuggerOverlayManager;
@@ -22,8 +22,8 @@ import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
-@Metadata(m1835d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0000\u0018\u00002\u00020\u0001B\u0017\u0012\u000e\u0010\u0002\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00040\u0003¢\u0006\u0004\b\u0005\u0010\u0006J\u0018\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000eH\u0016J\b\u0010\u000f\u001a\u00020\nH\u0016R\u0016\u0010\u0002\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00040\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0007\u001a\u0004\u0018\u00010\bX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u0010"}, m1836d2 = {"Lcom/facebook/react/devsupport/PausedInDebuggerOverlayDialogManager;", "Lcom/facebook/react/devsupport/interfaces/PausedInDebuggerOverlayManager;", "contextSupplier", "Landroidx/core/util/Supplier;", "Landroid/content/Context;", "<init>", "(Landroidx/core/util/Supplier;)V", "pausedInDebuggerDialog", "Landroid/app/Dialog;", "showPausedInDebuggerOverlay", "", "message", "", ServiceSpecificExtraArgs.CastExtraArgs.LISTENER, "Lcom/facebook/react/devsupport/interfaces/DevSupportManager$PausedInDebuggerOverlayCommandListener;", "hidePausedInDebuggerOverlay", "ReactAndroid_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
+@Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0000\u0018\u00002\u00020\u0001B\u0017\u0012\u000e\u0010\u0002\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00040\u0003¢\u0006\u0004\b\u0005\u0010\u0006J\u0018\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000eH\u0016J\b\u0010\u000f\u001a\u00020\nH\u0016R\u0016\u0010\u0002\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00040\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0007\u001a\u0004\u0018\u00010\bX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u0010"}, d2 = {"Lcom/facebook/react/devsupport/PausedInDebuggerOverlayDialogManager;", "Lcom/facebook/react/devsupport/interfaces/PausedInDebuggerOverlayManager;", "contextSupplier", "Landroidx/core/util/Supplier;", "Landroid/content/Context;", "<init>", "(Landroidx/core/util/Supplier;)V", "pausedInDebuggerDialog", "Landroid/app/Dialog;", "showPausedInDebuggerOverlay", "", StackTraceHelper.MESSAGE_KEY, "", ServiceSpecificExtraArgs.CastExtraArgs.LISTENER, "Lcom/facebook/react/devsupport/interfaces/DevSupportManager$PausedInDebuggerOverlayCommandListener;", "hidePausedInDebuggerOverlay", "ReactAndroid_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
 public final class PausedInDebuggerOverlayDialogManager implements PausedInDebuggerOverlayManager {
 
     @NotNull
@@ -32,15 +32,15 @@ public final class PausedInDebuggerOverlayDialogManager implements PausedInDebug
     @Nullable
     private Dialog pausedInDebuggerDialog;
 
-    public PausedInDebuggerOverlayDialogManager(@NotNull Supplier<Context> contextSupplier) {
-        Intrinsics.checkNotNullParameter(contextSupplier, "contextSupplier");
-        this.contextSupplier = contextSupplier;
+    public PausedInDebuggerOverlayDialogManager(@NotNull Supplier<Context> supplier) {
+        Intrinsics.checkNotNullParameter(supplier, "contextSupplier");
+        this.contextSupplier = supplier;
     }
 
     @Override // com.facebook.react.devsupport.interfaces.PausedInDebuggerOverlayManager
     public void showPausedInDebuggerOverlay(@NotNull final String message, @NotNull final DevSupportManager.PausedInDebuggerOverlayCommandListener listener) {
-        Intrinsics.checkNotNullParameter(message, "message");
-        Intrinsics.checkNotNullParameter(listener, "listener");
+        Intrinsics.checkNotNullParameter(message, StackTraceHelper.MESSAGE_KEY);
+        Intrinsics.checkNotNullParameter(listener, ServiceSpecificExtraArgs.CastExtraArgs.LISTENER);
         UiThreadUtil.runOnUiThread(new Runnable() { // from class: com.facebook.react.devsupport.PausedInDebuggerOverlayDialogManager$$ExternalSyntheticLambda1
             @Override // java.lang.Runnable
             public final void run() {
@@ -55,20 +55,20 @@ public final class PausedInDebuggerOverlayDialogManager implements PausedInDebug
         if (dialog != null) {
             dialog.dismiss();
         }
-        Context context = pausedInDebuggerOverlayDialogManager.contextSupplier.get();
+        Context context = (Context) pausedInDebuggerOverlayDialogManager.contextSupplier.get();
         if (context == null) {
             return;
         }
-        View viewInflate = LayoutInflater.from(context).inflate(C3142R.layout.paused_in_debugger_view, (ViewGroup) null);
+        View viewInflate = LayoutInflater.from(context).inflate(R.layout.paused_in_debugger_view, (ViewGroup) null);
         Intrinsics.checkNotNullExpressionValue(viewInflate, "inflate(...)");
-        InstrumentationCallbacks.setOnClickListenerCalled(viewInflate.findViewById(C3142R.id.button), new View.OnClickListener() { // from class: com.facebook.react.devsupport.PausedInDebuggerOverlayDialogManager$$ExternalSyntheticLambda0
+        InstrumentationCallbacks.setOnClickListenerCalled(viewInflate.findViewById(R.id.button), new View.OnClickListener() { // from class: com.facebook.react.devsupport.PausedInDebuggerOverlayDialogManager$$ExternalSyntheticLambda0
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
                 pausedInDebuggerOverlayCommandListener.onResume();
             }
         });
-        ((TextView) viewInflate.findViewById(C3142R.id.button_text)).setText(str);
-        Dialog dialog2 = new Dialog(context, C3142R.style.NoAnimationDialog);
+        ((TextView) viewInflate.findViewById(R.id.button_text)).setText(str);
+        Dialog dialog2 = new Dialog(context, R.style.NoAnimationDialog);
         dialog2.setContentView(viewInflate);
         dialog2.setCancelable(false);
         pausedInDebuggerOverlayDialogManager.pausedInDebuggerDialog = dialog2;
@@ -82,7 +82,7 @@ public final class PausedInDebuggerOverlayDialogManager implements PausedInDebug
             window.setGravity(48);
             window.setElevation(BitmapDescriptorFactory.HUE_RED);
             window.setBackgroundDrawable(new ColorDrawable(0));
-            window.setBackgroundDrawableResource(C3142R.drawable.paused_in_debugger_background);
+            window.setBackgroundDrawableResource(R.drawable.paused_in_debugger_background);
         }
         Dialog dialog3 = pausedInDebuggerOverlayDialogManager.pausedInDebuggerDialog;
         if (dialog3 != null) {

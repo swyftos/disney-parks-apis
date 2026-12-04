@@ -6,7 +6,7 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.reflect.jvm.internal.impl.load.java.structure.JavaField;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class ReflectJavaField extends ReflectJavaMember implements JavaField {
     private final Field member;
 
@@ -15,9 +15,9 @@ public final class ReflectJavaField extends ReflectJavaMember implements JavaFie
         return false;
     }
 
-    public ReflectJavaField(@NotNull Field member) {
-        Intrinsics.checkNotNullParameter(member, "member");
-        this.member = member;
+    public ReflectJavaField(@NotNull Field field) {
+        Intrinsics.checkNotNullParameter(field, "member");
+        this.member = field;
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.descriptors.runtime.structure.ReflectJavaMember

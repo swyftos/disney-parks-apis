@@ -14,7 +14,7 @@ import androidx.test.espresso.util.HumanReadables;
 import org.hamcrest.Matcher;
 import org.hamcrest.Matchers;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class ScrollToAction implements ViewAction {
     private static final String TAG = "ScrollToAction";
 

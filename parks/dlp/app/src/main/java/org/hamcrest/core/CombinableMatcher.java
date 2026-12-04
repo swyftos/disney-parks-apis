@@ -6,7 +6,7 @@ import org.hamcrest.Factory;
 import org.hamcrest.Matcher;
 import org.hamcrest.TypeSafeDiagnosingMatcher;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class CombinableMatcher<T> extends TypeSafeDiagnosingMatcher<T> {
     private final Matcher matcher;
 
@@ -32,8 +32,7 @@ public class CombinableMatcher<T> extends TypeSafeDiagnosingMatcher<T> {
         return new CombinableMatcher<>(new AllOf(templatedListWith(matcher)));
     }
 
-    /* JADX INFO: renamed from: or */
-    public CombinableMatcher<T> m2123or(Matcher<? super T> matcher) {
+    public CombinableMatcher<T> or(Matcher<? super T> matcher) {
         return new CombinableMatcher<>(new AnyOf(templatedListWith(matcher)));
     }
 
@@ -73,9 +72,8 @@ public class CombinableMatcher<T> extends TypeSafeDiagnosingMatcher<T> {
             this.first = matcher;
         }
 
-        /* JADX INFO: renamed from: or */
-        public CombinableMatcher<X> m2124or(Matcher<? super X> matcher) {
-            return new CombinableMatcher(this.first).m2123or(matcher);
+        public CombinableMatcher<X> or(Matcher<? super X> matcher) {
+            return new CombinableMatcher(this.first).or(matcher);
         }
     }
 }

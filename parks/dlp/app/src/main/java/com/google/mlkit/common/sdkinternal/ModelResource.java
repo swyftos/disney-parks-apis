@@ -17,7 +17,7 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @KeepForSdk
 public abstract class ModelResource {
 
@@ -144,7 +144,7 @@ public abstract class ModelResource {
             this.zzb.set(false);
         }
         zzrr.zza();
-        taskCompletionSource.setResult(null);
+        taskCompletionSource.setResult((Object) null);
     }
 
     @KeepForSdk

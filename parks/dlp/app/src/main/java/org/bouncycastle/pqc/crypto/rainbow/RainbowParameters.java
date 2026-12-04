@@ -2,29 +2,27 @@ package org.bouncycastle.pqc.crypto.rainbow;
 
 import org.bouncycastle.crypto.CipherParameters;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class RainbowParameters implements CipherParameters {
     private final int[] DEFAULT_VI;
-
-    /* JADX INFO: renamed from: vi */
-    private int[] f4908vi;
+    private int[] vi;
 
     public RainbowParameters() {
         int[] iArr = {6, 12, 17, 22, 33};
         this.DEFAULT_VI = iArr;
-        this.f4908vi = iArr;
+        this.vi = iArr;
     }
 
     public RainbowParameters(int[] iArr) {
         this.DEFAULT_VI = new int[]{6, 12, 17, 22, 33};
-        this.f4908vi = iArr;
+        this.vi = iArr;
         checkParams();
     }
 
     private void checkParams() {
         int[] iArr;
         int i;
-        int[] iArr2 = this.f4908vi;
+        int[] iArr2 = this.vi;
         if (iArr2 == null) {
             throw new IllegalArgumentException("no layers defined.");
         }
@@ -33,7 +31,7 @@ public class RainbowParameters implements CipherParameters {
         }
         int i2 = 0;
         do {
-            iArr = this.f4908vi;
+            iArr = this.vi;
             if (i2 >= iArr.length - 1) {
                 return;
             }
@@ -44,15 +42,15 @@ public class RainbowParameters implements CipherParameters {
     }
 
     public int getDocLength() {
-        int[] iArr = this.f4908vi;
+        int[] iArr = this.vi;
         return iArr[iArr.length - 1] - iArr[0];
     }
 
     public int getNumOfLayers() {
-        return this.f4908vi.length - 1;
+        return this.vi.length - 1;
     }
 
     public int[] getVi() {
-        return this.f4908vi;
+        return this.vi;
     }
 }

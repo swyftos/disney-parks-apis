@@ -1,16 +1,15 @@
 package com.mrousavy.camera.core.types;
 
 import android.util.Size;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
-import com.urbanairship.json.matchers.ExactValueMatcher;
+import com.tagcommander.lib.p000serverside.ETCPaymentMethod;
+import com.tagcommander.lib.p000serverside.schemas.TCEventPropertiesNames;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes4.dex */
-@Metadata(m1835d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B\u001f\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007¢\u0006\u0004\b\b\u0010\tJ\t\u0010\u0010\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0011\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0012\u001a\u00020\u0007HÆ\u0003J'\u0010\u0013\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u0007HÆ\u0001J\u0013\u0010\u0014\u001a\u00020\u00152\b\u0010\u0016\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u0017\u001a\u00020\u0018HÖ\u0001J\t\u0010\u0019\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000f¨\u0006\u001a"}, m1836d2 = {"Lcom/mrousavy/camera/core/types/Video;", "", "path", "", "durationMs", "", TCEventPropertiesNames.TCP_SIZE, "Landroid/util/Size;", "<init>", "(Ljava/lang/String;JLandroid/util/Size;)V", "getPath", "()Ljava/lang/String;", "getDurationMs", "()J", "getSize", "()Landroid/util/Size;", "component1", "component2", "component3", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "hashCode", "", "toString", "react-native-vision-camera_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
+@Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B\u001f\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007¢\u0006\u0004\b\b\u0010\tJ\t\u0010\u0010\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0011\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0012\u001a\u00020\u0007HÆ\u0003J'\u0010\u0013\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u0007HÆ\u0001J\u0013\u0010\u0014\u001a\u00020\u00152\b\u0010\u0016\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u0017\u001a\u00020\u0018HÖ\u0001J\t\u0010\u0019\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000f¨\u0006\u001a"}, d2 = {"Lcom/mrousavy/camera/core/types/Video;", "", TCEventPropertiesNames.TCE_PATH, "", "durationMs", "", TCEventPropertiesNames.TCP_SIZE, "Landroid/util/Size;", "<init>", "(Ljava/lang/String;JLandroid/util/Size;)V", "getPath", "()Ljava/lang/String;", "getDurationMs", "()J", "getSize", "()Landroid/util/Size;", "component1", "component2", "component3", "copy", "equals", "", ETCPaymentMethod.OTHER, "hashCode", "", "toString", "react-native-vision-camera_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
 public final /* data */ class Video {
     private final long durationMs;
     private final String path;
@@ -48,8 +47,8 @@ public final /* data */ class Video {
 
     @NotNull
     public final Video copy(@NotNull String path, long durationMs, @NotNull Size size) {
-        Intrinsics.checkNotNullParameter(path, "path");
-        Intrinsics.checkNotNullParameter(size, "size");
+        Intrinsics.checkNotNullParameter(path, TCEventPropertiesNames.TCE_PATH);
+        Intrinsics.checkNotNullParameter(size, TCEventPropertiesNames.TCP_SIZE);
         return new Video(path, durationMs, size);
     }
 
@@ -73,10 +72,10 @@ public final /* data */ class Video {
         return "Video(path=" + this.path + ", durationMs=" + this.durationMs + ", size=" + this.size + ")";
     }
 
-    public Video(@NotNull String path, long j, @NotNull Size size) {
-        Intrinsics.checkNotNullParameter(path, "path");
-        Intrinsics.checkNotNullParameter(size, "size");
-        this.path = path;
+    public Video(@NotNull String str, long j, @NotNull Size size) {
+        Intrinsics.checkNotNullParameter(str, TCEventPropertiesNames.TCE_PATH);
+        Intrinsics.checkNotNullParameter(size, TCEventPropertiesNames.TCP_SIZE);
+        this.path = str;
         this.durationMs = j;
         this.size = size;
     }

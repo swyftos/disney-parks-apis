@@ -6,7 +6,7 @@ import android.graphics.Outline;
 import android.graphics.Rect;
 import android.view.Gravity;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class RoundedBitmapDrawable21 extends RoundedBitmapDrawable {
     protected RoundedBitmapDrawable21(Resources resources, Bitmap bitmap) {
         super(resources, bitmap);

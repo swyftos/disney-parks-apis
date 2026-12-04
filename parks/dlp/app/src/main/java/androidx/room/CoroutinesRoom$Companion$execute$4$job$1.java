@@ -11,7 +11,7 @@ import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CancellableContinuation;
 import kotlinx.coroutines.CoroutineScope;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final class CoroutinesRoom$Companion$execute$4$job$1 extends SuspendLambda implements Function2 {
     final /* synthetic */ Callable $callable;
     final /* synthetic */ CancellableContinuation $continuation;
@@ -24,17 +24,14 @@ final class CoroutinesRoom$Companion$execute$4$job$1 extends SuspendLambda imple
         this.$continuation = cancellableContinuation;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Continuation create(Object obj, Continuation continuation) {
         return new CoroutinesRoom$Companion$execute$4$job$1(this.$callable, this.$continuation, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
     public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-        return ((CoroutinesRoom$Companion$execute$4$job$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+        return create(coroutineScope, continuation).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         IntrinsicsKt.getCOROUTINE_SUSPENDED();
         if (this.label != 0) {
@@ -42,11 +39,11 @@ final class CoroutinesRoom$Companion$execute$4$job$1 extends SuspendLambda imple
         }
         ResultKt.throwOnFailure(obj);
         try {
-            this.$continuation.resumeWith(Result.m5277constructorimpl(this.$callable.call()));
+            this.$continuation.resumeWith(Result.constructor-impl(this.$callable.call()));
         } catch (Throwable th) {
             CancellableContinuation cancellableContinuation = this.$continuation;
-            Result.Companion companion = Result.INSTANCE;
-            cancellableContinuation.resumeWith(Result.m5277constructorimpl(ResultKt.createFailure(th)));
+            Result.Companion companion = Result.Companion;
+            cancellableContinuation.resumeWith(Result.constructor-impl(ResultKt.createFailure(th)));
         }
         return Unit.INSTANCE;
     }

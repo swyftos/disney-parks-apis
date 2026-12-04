@@ -2,7 +2,7 @@ package com.google.android.material.color;
 
 import androidx.annotation.ColorInt;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class ColorRoles {
     private final int accent;
     private final int accentContainer;

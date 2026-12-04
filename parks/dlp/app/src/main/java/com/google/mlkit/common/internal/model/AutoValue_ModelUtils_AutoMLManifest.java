@@ -1,6 +1,6 @@
 package com.google.mlkit.common.internal.model;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class AutoValue_ModelUtils_AutoMLManifest extends ModelUtils.AutoMLManifest {
     private final String zza;
     private final String zzb;

@@ -1,8 +1,6 @@
 package org.bouncycastle.math.raw;
 
-import androidx.core.view.MotionEventCompat;
-
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class Interleave {
     public static int expand16to32(int i) {
         int i2 = i & 65535;
@@ -13,7 +11,7 @@ public class Interleave {
     }
 
     public static long expand32to64(int i) {
-        int iBitPermuteStep = Bits.bitPermuteStep(Bits.bitPermuteStep(Bits.bitPermuteStep(Bits.bitPermuteStep(i, MotionEventCompat.ACTION_POINTER_INDEX_MASK, 8), 15728880, 4), 202116108, 2), 572662306, 1);
+        int iBitPermuteStep = Bits.bitPermuteStep(Bits.bitPermuteStep(Bits.bitPermuteStep(Bits.bitPermuteStep(i, 65280, 8), 15728880, 4), 202116108, 2), 572662306, 1);
         return ((((long) (iBitPermuteStep >>> 1)) & 1431655765) << 32) | (1431655765 & ((long) iBitPermuteStep));
     }
 
@@ -44,7 +42,7 @@ public class Interleave {
     }
 
     public static int shuffle(int i) {
-        return Bits.bitPermuteStep(Bits.bitPermuteStep(Bits.bitPermuteStep(Bits.bitPermuteStep(i, MotionEventCompat.ACTION_POINTER_INDEX_MASK, 8), 15728880, 4), 202116108, 2), 572662306, 1);
+        return Bits.bitPermuteStep(Bits.bitPermuteStep(Bits.bitPermuteStep(Bits.bitPermuteStep(i, 65280, 8), 15728880, 4), 202116108, 2), 572662306, 1);
     }
 
     public static long shuffle(long j) {
@@ -52,7 +50,7 @@ public class Interleave {
     }
 
     public static int shuffle2(int i) {
-        return Bits.bitPermuteStep(Bits.bitPermuteStep(Bits.bitPermuteStep(Bits.bitPermuteStep(i, 11141290, 7), 52428, 14), 15728880, 4), MotionEventCompat.ACTION_POINTER_INDEX_MASK, 8);
+        return Bits.bitPermuteStep(Bits.bitPermuteStep(Bits.bitPermuteStep(Bits.bitPermuteStep(i, 11141290, 7), 52428, 14), 15728880, 4), 65280, 8);
     }
 
     public static long shuffle2(long j) {
@@ -64,7 +62,7 @@ public class Interleave {
     }
 
     public static int unshuffle(int i) {
-        return Bits.bitPermuteStep(Bits.bitPermuteStep(Bits.bitPermuteStep(Bits.bitPermuteStep(i, 572662306, 1), 202116108, 2), 15728880, 4), MotionEventCompat.ACTION_POINTER_INDEX_MASK, 8);
+        return Bits.bitPermuteStep(Bits.bitPermuteStep(Bits.bitPermuteStep(Bits.bitPermuteStep(i, 572662306, 1), 202116108, 2), 15728880, 4), 65280, 8);
     }
 
     public static long unshuffle(long j) {
@@ -72,7 +70,7 @@ public class Interleave {
     }
 
     public static int unshuffle2(int i) {
-        return Bits.bitPermuteStep(Bits.bitPermuteStep(Bits.bitPermuteStep(Bits.bitPermuteStep(i, MotionEventCompat.ACTION_POINTER_INDEX_MASK, 8), 15728880, 4), 52428, 14), 11141290, 7);
+        return Bits.bitPermuteStep(Bits.bitPermuteStep(Bits.bitPermuteStep(Bits.bitPermuteStep(i, 65280, 8), 15728880, 4), 52428, 14), 11141290, 7);
     }
 
     public static long unshuffle2(long j) {

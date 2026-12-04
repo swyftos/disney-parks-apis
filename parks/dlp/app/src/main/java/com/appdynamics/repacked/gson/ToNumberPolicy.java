@@ -6,7 +6,7 @@ import com.appdynamics.repacked.gson.stream.MalformedJsonException;
 import java.io.IOException;
 import java.math.BigDecimal;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public enum ToNumberPolicy implements ToNumberStrategy {
     DOUBLE { // from class: com.appdynamics.repacked.gson.ToNumberPolicy.1
         @Override // com.appdynamics.repacked.gson.ToNumberStrategy
@@ -27,17 +27,17 @@ public enum ToNumberPolicy implements ToNumberStrategy {
             try {
                 try {
                     return Long.valueOf(Long.parseLong(strNextString));
-                } catch (NumberFormatException e) {
-                    throw new JsonParseException("Cannot parse " + strNextString + "; at path " + jsonReader.getPreviousPath(), e);
-                }
-            } catch (NumberFormatException unused) {
-                Double dValueOf = Double.valueOf(strNextString);
-                if (dValueOf.isInfinite() || dValueOf.isNaN()) {
-                    if (!jsonReader.isLenient()) {
-                        throw new MalformedJsonException("JSON forbids NaN and infinities: " + dValueOf + "; at path " + jsonReader.getPreviousPath());
+                } catch (NumberFormatException unused) {
+                    Double dValueOf = Double.valueOf(strNextString);
+                    if (dValueOf.isInfinite() || dValueOf.isNaN()) {
+                        if (!jsonReader.isLenient()) {
+                            throw new MalformedJsonException("JSON forbids NaN and infinities: " + dValueOf + "; at path " + jsonReader.getPreviousPath());
+                        }
                     }
+                    return dValueOf;
                 }
-                return dValueOf;
+            } catch (NumberFormatException e) {
+                throw new JsonParseException("Cannot parse " + strNextString + "; at path " + jsonReader.getPreviousPath(), e);
             }
         }
     },

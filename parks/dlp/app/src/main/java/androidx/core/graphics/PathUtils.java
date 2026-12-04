@@ -8,7 +8,7 @@ import androidx.camera.video.AudioStats;
 import java.util.ArrayList;
 import java.util.Collection;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class PathUtils {
     @RequiresApi(26)
     public static Collection<PathSegment> flatten(Path path) {

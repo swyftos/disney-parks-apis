@@ -5,7 +5,7 @@ import android.util.Size;
 import androidx.camera.core.DynamicRange;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class AutoValue_AttachedSurfaceInfo extends AttachedSurfaceInfo {
     private final List captureTypes;
     private final DynamicRange dynamicRange;

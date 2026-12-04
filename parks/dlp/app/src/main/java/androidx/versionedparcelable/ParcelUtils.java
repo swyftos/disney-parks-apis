@@ -5,14 +5,13 @@ import android.os.Parcelable;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
-import androidx.media3.exoplayer.upstream.CmcdData;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ParcelUtils {
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP_PREFIX})
     public static Parcelable toParcelable(VersionedParcelable versionedParcelable) {
@@ -44,7 +43,7 @@ public class ParcelUtils {
             return;
         }
         Bundle bundle2 = new Bundle();
-        bundle2.putParcelable(CmcdData.Factory.OBJECT_TYPE_AUDIO_ONLY, toParcelable(versionedParcelable));
+        bundle2.putParcelable("a", toParcelable(versionedParcelable));
         bundle.putParcelable(str, bundle2);
     }
 
@@ -56,7 +55,7 @@ public class ParcelUtils {
                 return null;
             }
             bundle2.setClassLoader(ParcelUtils.class.getClassLoader());
-            return (T) fromParcelable(bundle2.getParcelable(CmcdData.Factory.OBJECT_TYPE_AUDIO_ONLY));
+            return (T) fromParcelable(bundle2.getParcelable("a"));
         } catch (RuntimeException unused) {
             return null;
         }
@@ -69,7 +68,7 @@ public class ParcelUtils {
         while (it.hasNext()) {
             arrayList.add(toParcelable(it.next()));
         }
-        bundle2.putParcelableArrayList(CmcdData.Factory.OBJECT_TYPE_AUDIO_ONLY, arrayList);
+        bundle2.putParcelableArrayList("a", arrayList);
         bundle.putParcelable(str, bundle2);
     }
 
@@ -79,7 +78,7 @@ public class ParcelUtils {
         try {
             Bundle bundle2 = (Bundle) bundle.getParcelable(str);
             bundle2.setClassLoader(ParcelUtils.class.getClassLoader());
-            Iterator it = bundle2.getParcelableArrayList(CmcdData.Factory.OBJECT_TYPE_AUDIO_ONLY).iterator();
+            Iterator it = bundle2.getParcelableArrayList("a").iterator();
             while (it.hasNext()) {
                 arrayList.add(fromParcelable((Parcelable) it.next()));
             }

@@ -16,7 +16,7 @@ import com.airbnb.lottie.value.ScaleXY;
 import java.io.IOException;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class AnimatableValueParser {
     public static AnimatableFloatValue parseFloat(JsonReader jsonReader, LottieComposition lottieComposition) throws IOException {
         return parseFloat(jsonReader, lottieComposition, true);

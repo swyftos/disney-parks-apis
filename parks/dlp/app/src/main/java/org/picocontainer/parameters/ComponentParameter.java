@@ -10,7 +10,7 @@ import org.picocontainer.PicoContainer;
 import org.picocontainer.PicoVisitor;
 import org.picocontainer.injectors.AbstractInjector;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class ComponentParameter extends BasicComponentParameter {
     private final Parameter collectionParameter;
     public static final ComponentParameter DEFAULT = new ComponentParameter();

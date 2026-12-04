@@ -12,19 +12,19 @@ import com.google.auto.value.AutoValue;
 import java.io.ByteArrayOutputStream;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
-public class Bitmap2JpegBytes implements Operation<AbstractC0231In, Packet<byte[]>> {
+public class Bitmap2JpegBytes implements Operation<In, Packet<byte[]>> {
     @Override // androidx.camera.core.processing.Operation
     @NonNull
-    public Packet<byte[]> apply(@NonNull AbstractC0231In abstractC0231In) throws ImageCaptureException {
-        Packet packet = abstractC0231In.getPacket();
+    public Packet<byte[]> apply(@NonNull In in) throws ImageCaptureException {
+        Packet packet = in.getPacket();
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        ((Bitmap) packet.getData()).compress(Bitmap.CompressFormat.JPEG, abstractC0231In.getJpegQuality(), byteArrayOutputStream);
+        ((Bitmap) packet.getData()).compress(Bitmap.CompressFormat.JPEG, in.getJpegQuality(), byteArrayOutputStream);
         byte[] byteArray = byteArrayOutputStream.toByteArray();
         Exif exif = packet.getExif();
         Objects.requireNonNull(exif);
-        return Packet.m59of(byteArray, exif, getOutputFormat((Bitmap) packet.getData()), packet.getSize(), packet.getCropRect(), packet.getRotationDegrees(), packet.getSensorToBufferTransform(), packet.getCameraCaptureResult());
+        return Packet.of(byteArray, exif, getOutputFormat((Bitmap) packet.getData()), packet.getSize(), packet.getCropRect(), packet.getRotationDegrees(), packet.getSensorToBufferTransform(), packet.getCameraCaptureResult());
     }
 
     private static int getOutputFormat(Bitmap bitmap) {
@@ -37,17 +37,15 @@ public class Bitmap2JpegBytes implements Operation<AbstractC0231In, Packet<byte[
         }
     }
 
-    /* JADX INFO: renamed from: androidx.camera.core.imagecapture.Bitmap2JpegBytes$In */
     @AutoValue
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
-    public static abstract class AbstractC0231In {
+    public static abstract class In {
         abstract int getJpegQuality();
 
         abstract Packet getPacket();
 
         @NonNull
-        /* JADX INFO: renamed from: of */
-        public static AbstractC0231In m42of(@NonNull Packet<Bitmap> packet, int i) {
+        public static In of(@NonNull Packet<Bitmap> packet, int i) {
             return new AutoValue_Bitmap2JpegBytes_In(packet, i);
         }
     }

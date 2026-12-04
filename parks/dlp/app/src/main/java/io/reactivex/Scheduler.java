@@ -13,7 +13,7 @@ import io.reactivex.plugins.RxJavaPlugins;
 import io.reactivex.schedulers.SchedulerRunnableIntrospection;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class Scheduler {
     static final long CLOCK_DRIFT_TOLERANCE_NANOSECONDS = TimeUnit.MINUTES.toNanos(Long.getLong("rx2.scheduler.drift-tolerance", 15).longValue());
 
@@ -93,14 +93,12 @@ public abstract class Scheduler {
             final Runnable decoratedRun;
             long lastNowNanoseconds;
             final long periodInNanoseconds;
-
-            /* JADX INFO: renamed from: sd */
-            final SequentialDisposable f3832sd;
+            final SequentialDisposable sd;
             long startInNanoseconds;
 
             PeriodicTask(long j, Runnable runnable, long j2, SequentialDisposable sequentialDisposable, long j3) {
                 this.decoratedRun = runnable;
-                this.f3832sd = sequentialDisposable;
+                this.sd = sequentialDisposable;
                 this.periodInNanoseconds = j3;
                 this.lastNowNanoseconds = j2;
                 this.startInNanoseconds = j;
@@ -111,7 +109,7 @@ public abstract class Scheduler {
             public void run() {
                 long j;
                 this.decoratedRun.run();
-                if (this.f3832sd.isDisposed()) {
+                if (this.sd.isDisposed()) {
                     return;
                 }
                 Worker worker = Worker.this;
@@ -144,7 +142,7 @@ public abstract class Scheduler {
                     j = j12;
                 }
                 this.lastNowNanoseconds = jNow;
-                this.f3832sd.replace(Worker.this.schedule(this, j - jNow, timeUnit));
+                this.sd.replace(Worker.this.schedule(this, j - jNow, timeUnit));
             }
 
             @Override // io.reactivex.schedulers.SchedulerRunnableIntrospection
@@ -198,13 +196,11 @@ public abstract class Scheduler {
     static final class DisposeTask implements Disposable, Runnable, SchedulerRunnableIntrospection {
         final Runnable decoratedRun;
         Thread runner;
-
-        /* JADX INFO: renamed from: w */
-        final Worker f3831w;
+        final Worker w;
 
         DisposeTask(Runnable runnable, Worker worker) {
             this.decoratedRun = runnable;
-            this.f3831w = worker;
+            this.w = worker;
         }
 
         @Override // java.lang.Runnable
@@ -221,18 +217,18 @@ public abstract class Scheduler {
         @Override // io.reactivex.disposables.Disposable
         public void dispose() {
             if (this.runner == Thread.currentThread()) {
-                Worker worker = this.f3831w;
+                Worker worker = this.w;
                 if (worker instanceof NewThreadWorker) {
                     ((NewThreadWorker) worker).shutdown();
                     return;
                 }
             }
-            this.f3831w.dispose();
+            this.w.dispose();
         }
 
         @Override // io.reactivex.disposables.Disposable
         public boolean isDisposed() {
-            return this.f3831w.isDisposed();
+            return this.w.isDisposed();
         }
 
         @Override // io.reactivex.schedulers.SchedulerRunnableIntrospection

@@ -7,8 +7,8 @@ import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes4.dex */
-@Metadata(m1835d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0004\n\u0002\u0010\u0007\n\u0002\u0018\u0002\n\u0002\b\u0016\u0018\u00002\u00020\u0001B?\u0012\u001a\u0010\u0002\u001a\u0016\u0012\u0006\u0012\u0004\u0018\u00010\u0004\u0012\u0006\u0012\u0004\u0018\u00010\u00050\u0003j\u0002`\u0006\u0012\u001a\u0010\u0007\u001a\u0016\u0012\u0006\u0012\u0004\u0018\u00010\u0004\u0012\u0006\u0012\u0004\u0018\u00010\u00050\u0003j\u0002`\u0006¢\u0006\u0004\b\b\u0010\tJ\u0014\u0010\u0015\u001a\u0004\u0018\u00010\u00042\b\u0010\u0016\u001a\u0004\u0018\u00010\u0004H\u0002J\u0014\u0010\u0017\u001a\u0004\u0018\u00010\u00042\b\u0010\u0018\u001a\u0004\u0018\u00010\u0004H\u0002J+\u0010\u0019\u001a\u0004\u0018\u00010\u00052\u0006\u0010\u001a\u001a\u00020\u00052\b\u0010\u0016\u001a\u0004\u0018\u00010\u00042\b\u0010\u0018\u001a\u0004\u0018\u00010\u0004H\u0016¢\u0006\u0002\u0010\u001bR%\u0010\u0002\u001a\u0016\u0012\u0006\u0012\u0004\u0018\u00010\u0004\u0012\u0006\u0012\u0004\u0018\u00010\u00050\u0003j\u0002`\u0006¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR%\u0010\u0007\u001a\u0016\u0012\u0006\u0012\u0004\u0018\u00010\u0004\u0012\u0006\u0012\u0004\u0018\u00010\u00050\u0003j\u0002`\u0006¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\u000bR\u001c\u0010\r\u001a\u0004\u0018\u00010\u0004X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u000e\u0010\u000f\"\u0004\b\u0010\u0010\u0011R\u001c\u0010\u0012\u001a\u0004\u0018\u00010\u0004X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0013\u0010\u000f\"\u0004\b\u0014\u0010\u0011¨\u0006\u001c"}, m1836d2 = {"Lcom/swmansion/rnscreens/transition/ExternalBoundaryValuesEvaluator;", "Landroid/animation/FloatEvaluator;", "startValueProvider", "Lkotlin/Function1;", "", "", "Lcom/swmansion/rnscreens/transition/BoundaryValueProviderFn;", "endValueProvider", "<init>", "(Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)V", "getStartValueProvider", "()Lkotlin/jvm/functions/Function1;", "getEndValueProvider", "startValueCache", "getStartValueCache", "()Ljava/lang/Number;", "setStartValueCache", "(Ljava/lang/Number;)V", "endValueCache", "getEndValueCache", "setEndValueCache", "getStartValue", "startValue", "getEndValue", "endValue", "evaluate", "fraction", "(FLjava/lang/Number;Ljava/lang/Number;)Ljava/lang/Float;", "react-native-screens_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
+@Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0004\n\u0002\u0010\u0007\n\u0002\u0018\u0002\n\u0002\b\u0016\u0018\u00002\u00020\u0001B?\u0012\u001a\u0010\u0002\u001a\u0016\u0012\u0006\u0012\u0004\u0018\u00010\u0004\u0012\u0006\u0012\u0004\u0018\u00010\u00050\u0003j\u0002`\u0006\u0012\u001a\u0010\u0007\u001a\u0016\u0012\u0006\u0012\u0004\u0018\u00010\u0004\u0012\u0006\u0012\u0004\u0018\u00010\u00050\u0003j\u0002`\u0006¢\u0006\u0004\b\b\u0010\tJ\u0014\u0010\u0015\u001a\u0004\u0018\u00010\u00042\b\u0010\u0016\u001a\u0004\u0018\u00010\u0004H\u0002J\u0014\u0010\u0017\u001a\u0004\u0018\u00010\u00042\b\u0010\u0018\u001a\u0004\u0018\u00010\u0004H\u0002J+\u0010\u0019\u001a\u0004\u0018\u00010\u00052\u0006\u0010\u001a\u001a\u00020\u00052\b\u0010\u0016\u001a\u0004\u0018\u00010\u00042\b\u0010\u0018\u001a\u0004\u0018\u00010\u0004H\u0016¢\u0006\u0002\u0010\u001bR%\u0010\u0002\u001a\u0016\u0012\u0006\u0012\u0004\u0018\u00010\u0004\u0012\u0006\u0012\u0004\u0018\u00010\u00050\u0003j\u0002`\u0006¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR%\u0010\u0007\u001a\u0016\u0012\u0006\u0012\u0004\u0018\u00010\u0004\u0012\u0006\u0012\u0004\u0018\u00010\u00050\u0003j\u0002`\u0006¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\u000bR\u001c\u0010\r\u001a\u0004\u0018\u00010\u0004X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u000e\u0010\u000f\"\u0004\b\u0010\u0010\u0011R\u001c\u0010\u0012\u001a\u0004\u0018\u00010\u0004X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0013\u0010\u000f\"\u0004\b\u0014\u0010\u0011¨\u0006\u001c"}, d2 = {"Lcom/swmansion/rnscreens/transition/ExternalBoundaryValuesEvaluator;", "Landroid/animation/FloatEvaluator;", "startValueProvider", "Lkotlin/Function1;", "", "", "Lcom/swmansion/rnscreens/transition/BoundaryValueProviderFn;", "endValueProvider", "<init>", "(Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)V", "getStartValueProvider", "()Lkotlin/jvm/functions/Function1;", "getEndValueProvider", "startValueCache", "getStartValueCache", "()Ljava/lang/Number;", "setStartValueCache", "(Ljava/lang/Number;)V", "endValueCache", "getEndValueCache", "setEndValueCache", "getStartValue", "startValue", "getEndValue", "endValue", "evaluate", "fraction", "(FLjava/lang/Number;Ljava/lang/Number;)Ljava/lang/Float;", "react-native-screens_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
 public final class ExternalBoundaryValuesEvaluator extends FloatEvaluator {
 
     @Nullable
@@ -34,11 +34,11 @@ public final class ExternalBoundaryValuesEvaluator extends FloatEvaluator {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public ExternalBoundaryValuesEvaluator(@NotNull Function1<? super Number, Float> startValueProvider, @NotNull Function1<? super Number, Float> endValueProvider) {
-        Intrinsics.checkNotNullParameter(startValueProvider, "startValueProvider");
-        Intrinsics.checkNotNullParameter(endValueProvider, "endValueProvider");
-        this.startValueProvider = startValueProvider;
-        this.endValueProvider = endValueProvider;
+    public ExternalBoundaryValuesEvaluator(@NotNull Function1<? super Number, Float> function1, @NotNull Function1<? super Number, Float> function2) {
+        Intrinsics.checkNotNullParameter(function1, "startValueProvider");
+        Intrinsics.checkNotNullParameter(function2, "endValueProvider");
+        this.startValueProvider = function1;
+        this.endValueProvider = function2;
     }
 
     @Nullable
@@ -61,14 +61,14 @@ public final class ExternalBoundaryValuesEvaluator extends FloatEvaluator {
 
     private final Number getStartValue(Number startValue) {
         if (this.startValueCache == null) {
-            this.startValueCache = this.startValueProvider.invoke(startValue);
+            this.startValueCache = (Number) this.startValueProvider.invoke(startValue);
         }
         return this.startValueCache;
     }
 
     private final Number getEndValue(Number endValue) {
         if (this.endValueCache == null) {
-            this.endValueCache = this.endValueProvider.invoke(endValue);
+            this.endValueCache = (Number) this.endValueProvider.invoke(endValue);
         }
         return this.endValueCache;
     }

@@ -11,7 +11,7 @@ import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class TransitionManager {
     private static Transition sDefaultTransition = new AutoTransition();
     private static ThreadLocal sRunningTransitions = new ThreadLocal();
@@ -57,13 +57,13 @@ public class TransitionManager {
             return;
         }
         sPendingTransitions.add(sceneRoot);
-        Transition transitionMo2723clone = transition.mo2723clone();
+        Transition transitionMo63clone = transition.mo63clone();
         if (currentScene != null && currentScene.isCreatedFromLayoutResource()) {
-            transitionMo2723clone.setCanRemoveViews(true);
+            transitionMo63clone.setCanRemoveViews(true);
         }
-        sceneChangeSetup(sceneRoot, transitionMo2723clone);
+        sceneChangeSetup(sceneRoot, transitionMo63clone);
         scene.enter();
-        sceneChangeRunTransition(sceneRoot, transitionMo2723clone);
+        sceneChangeRunTransition(sceneRoot, transitionMo63clone);
     }
 
     static ArrayMap getRunningTransitions() {
@@ -174,8 +174,7 @@ public class TransitionManager {
         changeScene(scene, getTransition(scene));
     }
 
-    /* JADX INFO: renamed from: go */
-    public static void m400go(@NonNull Scene scene) {
+    public static void go(@NonNull Scene scene) {
         changeScene(scene, sDefaultTransition);
     }
 
@@ -197,9 +196,9 @@ public class TransitionManager {
             return null;
         }
         sPendingTransitions.add(sceneRoot);
-        Transition transitionMo2723clone = transition.mo2723clone();
+        Transition transitionMo63clone = transition.mo63clone();
         TransitionSet transitionSet = new TransitionSet();
-        transitionSet.addTransition(transitionMo2723clone);
+        transitionSet.addTransition(transitionMo63clone);
         if (currentScene != null && currentScene.isCreatedFromLayoutResource()) {
             transitionSet.setCanRemoveViews(true);
         }
@@ -209,8 +208,7 @@ public class TransitionManager {
         return transitionSet.createSeekController();
     }
 
-    /* JADX INFO: renamed from: go */
-    public static void m401go(@NonNull Scene scene, @Nullable Transition transition) {
+    public static void go(@NonNull Scene scene, @Nullable Transition transition) {
         changeScene(scene, transition);
     }
 
@@ -226,10 +224,10 @@ public class TransitionManager {
         if (transition == null) {
             transition = sDefaultTransition;
         }
-        Transition transitionMo2723clone = transition.mo2723clone();
-        sceneChangeSetup(viewGroup, transitionMo2723clone);
+        Transition transitionMo63clone = transition.mo63clone();
+        sceneChangeSetup(viewGroup, transitionMo63clone);
         Scene.setCurrentScene(viewGroup, null);
-        sceneChangeRunTransition(viewGroup, transitionMo2723clone);
+        sceneChangeRunTransition(viewGroup, transitionMo63clone);
     }
 
     @Nullable
@@ -241,9 +239,9 @@ public class TransitionManager {
             throw new IllegalArgumentException("The Transition must support seeking.");
         }
         sPendingTransitions.add(viewGroup);
-        Transition transitionMo2723clone = transition.mo2723clone();
+        Transition transitionMo63clone = transition.mo63clone();
         TransitionSet transitionSet = new TransitionSet();
-        transitionSet.addTransition(transitionMo2723clone);
+        transitionSet.addTransition(transitionMo63clone);
         sceneChangeSetup(viewGroup, transitionSet);
         Scene.setCurrentScene(viewGroup, null);
         sceneChangeRunTransition(viewGroup, transitionSet);

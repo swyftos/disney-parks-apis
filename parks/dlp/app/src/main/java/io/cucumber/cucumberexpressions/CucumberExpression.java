@@ -1,6 +1,7 @@
 package io.cucumber.cucumberexpressions;
 
 import gherkin.GherkinLanguageConstants;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonPointer;
 import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -8,7 +9,7 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class CucumberExpression implements Expression {
     private final ParameterTypeRegistry parameterTypeRegistry;
     private final List parameterTypes = new ArrayList();
@@ -33,7 +34,7 @@ public class CucumberExpression implements Expression {
         Matcher matcher = ALTERNATIVE_NON_WHITESPACE_TEXT_REGEXP.matcher(str);
         StringBuffer stringBuffer = new StringBuffer();
         while (matcher.find()) {
-            String strReplaceAll = matcher.group(0).replace('/', '|').replaceAll("\\\\\\|", "/");
+            String strReplaceAll = matcher.group(0).replace(JsonPointer.SEPARATOR, '|').replaceAll("\\\\\\|", "/");
             if (strReplaceAll.contains(GherkinLanguageConstants.TABLE_CELL_SEPARATOR)) {
                 for (String str2 : strReplaceAll.split("\\|")) {
                     checkNotParameterType(str2, "Parameter types cannot be alternative: ");

@@ -9,20 +9,19 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RequiresApi(21)
 public final class Hold extends Visibility {
     @Override // android.transition.Visibility
     @NonNull
     public Animator onAppear(@NonNull ViewGroup viewGroup, @NonNull View view, @Nullable TransitionValues transitionValues, @Nullable TransitionValues transitionValues2) {
-        return ValueAnimator.ofFloat(BitmapDescriptorFactory.HUE_RED);
+        return ValueAnimator.ofFloat(0.0f);
     }
 
     @Override // android.transition.Visibility
     @NonNull
     public Animator onDisappear(@NonNull ViewGroup viewGroup, @NonNull View view, @Nullable TransitionValues transitionValues, @Nullable TransitionValues transitionValues2) {
-        return ValueAnimator.ofFloat(BitmapDescriptorFactory.HUE_RED);
+        return ValueAnimator.ofFloat(0.0f);
     }
 }

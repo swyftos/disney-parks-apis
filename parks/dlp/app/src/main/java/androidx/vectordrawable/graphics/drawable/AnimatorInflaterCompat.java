@@ -20,18 +20,15 @@ import android.util.Xml;
 import android.view.InflateException;
 import androidx.annotation.AnimatorRes;
 import androidx.annotation.RestrictTo;
-import androidx.constraintlayout.core.motion.utils.TypedValues;
 import androidx.core.content.res.TypedArrayUtils;
 import androidx.core.graphics.PathParser;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.urbanairship.channel.AttributeMutation;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Iterator;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP_PREFIX})
 public class AnimatorInflaterCompat {
     private static boolean isColorType(int i) {
@@ -57,12 +54,12 @@ public class AnimatorInflaterCompat {
                         animation.close();
                     }
                     return animatorCreateAnimatorFromXml;
-                } catch (XmlPullParserException e) {
+                } catch (IOException e) {
                     Resources.NotFoundException notFoundException = new Resources.NotFoundException("Can't load animation resource ID #0x" + Integer.toHexString(i));
                     notFoundException.initCause(e);
                     throw notFoundException;
                 }
-            } catch (IOException e2) {
+            } catch (XmlPullParserException e2) {
                 Resources.NotFoundException notFoundException2 = new Resources.NotFoundException("Can't load animation resource ID #0x" + Integer.toHexString(i));
                 notFoundException2.initCause(e2);
                 throw notFoundException2;
@@ -145,15 +142,15 @@ public class AnimatorInflaterCompat {
         if (z3) {
             if (z) {
                 if (i4 == 5) {
-                    dimension2 = typedArray.getDimension(i2, BitmapDescriptorFactory.HUE_RED);
+                    dimension2 = typedArray.getDimension(i2, 0.0f);
                 } else {
-                    dimension2 = typedArray.getFloat(i2, BitmapDescriptorFactory.HUE_RED);
+                    dimension2 = typedArray.getFloat(i2, 0.0f);
                 }
                 if (z2) {
                     if (i5 == 5) {
-                        dimension3 = typedArray.getDimension(i3, BitmapDescriptorFactory.HUE_RED);
+                        dimension3 = typedArray.getDimension(i3, 0.0f);
                     } else {
-                        dimension3 = typedArray.getFloat(i3, BitmapDescriptorFactory.HUE_RED);
+                        dimension3 = typedArray.getFloat(i3, 0.0f);
                     }
                     propertyValuesHolderOfFloat = PropertyValuesHolder.ofFloat(str, dimension2, dimension3);
                 } else {
@@ -161,16 +158,16 @@ public class AnimatorInflaterCompat {
                 }
             } else {
                 if (i5 == 5) {
-                    dimension = typedArray.getDimension(i3, BitmapDescriptorFactory.HUE_RED);
+                    dimension = typedArray.getDimension(i3, 0.0f);
                 } else {
-                    dimension = typedArray.getFloat(i3, BitmapDescriptorFactory.HUE_RED);
+                    dimension = typedArray.getFloat(i3, 0.0f);
                 }
                 propertyValuesHolderOfFloat = PropertyValuesHolder.ofFloat(str, dimension);
             }
             propertyValuesHolderOfInt = propertyValuesHolderOfFloat;
         } else if (z) {
             if (i4 == 5) {
-                color2 = (int) typedArray.getDimension(i2, BitmapDescriptorFactory.HUE_RED);
+                color2 = (int) typedArray.getDimension(i2, 0.0f);
             } else if (isColorType(i4)) {
                 color2 = typedArray.getColor(i2, 0);
             } else {
@@ -178,7 +175,7 @@ public class AnimatorInflaterCompat {
             }
             if (z2) {
                 if (i5 == 5) {
-                    color3 = (int) typedArray.getDimension(i3, BitmapDescriptorFactory.HUE_RED);
+                    color3 = (int) typedArray.getDimension(i3, 0.0f);
                 } else if (isColorType(i5)) {
                     color3 = typedArray.getColor(i3, 0);
                 } else {
@@ -190,7 +187,7 @@ public class AnimatorInflaterCompat {
             }
         } else if (z2) {
             if (i5 == 5) {
-                color = (int) typedArray.getDimension(i3, BitmapDescriptorFactory.HUE_RED);
+                color = (int) typedArray.getDimension(i3, 0.0f);
             } else if (isColorType(i5)) {
                 color = typedArray.getColor(i3, 0);
             } else {
@@ -206,7 +203,7 @@ public class AnimatorInflaterCompat {
     }
 
     private static void parseAnimatorFromTypeArray(ValueAnimator valueAnimator, TypedArray typedArray, TypedArray typedArray2, float f, XmlPullParser xmlPullParser) {
-        long namedInt = TypedArrayUtils.getNamedInt(typedArray, xmlPullParser, TypedValues.TransitionType.S_DURATION, 1, 300);
+        long namedInt = TypedArrayUtils.getNamedInt(typedArray, xmlPullParser, "duration", 1, 300);
         long namedInt2 = TypedArrayUtils.getNamedInt(typedArray, xmlPullParser, "startOffset", 2, 0);
         int namedInt3 = TypedArrayUtils.getNamedInt(typedArray, xmlPullParser, "valueType", 7, 4);
         if (TypedArrayUtils.hasAttribute(xmlPullParser, "valueFrom") && TypedArrayUtils.hasAttribute(xmlPullParser, "valueTo")) {
@@ -248,8 +245,8 @@ public class AnimatorInflaterCompat {
         char c = 0;
         PathMeasure pathMeasure = new PathMeasure(path, false);
         ArrayList arrayList = new ArrayList();
-        float f2 = BitmapDescriptorFactory.HUE_RED;
-        arrayList.add(Float.valueOf(BitmapDescriptorFactory.HUE_RED));
+        float f2 = 0.0f;
+        arrayList.add(Float.valueOf(0.0f));
         float length = 0.0f;
         do {
             length += pathMeasure.getLength();
@@ -312,7 +309,7 @@ public class AnimatorInflaterCompat {
                 } else {
                     if (name.equals("animator")) {
                         animatorLoadAnimator = loadAnimator(context, resources, theme, attributeSet, null, f, xmlPullParser);
-                    } else if (name.equals(AttributeMutation.ATTRIBUTE_ACTION_SET)) {
+                    } else if (name.equals("set")) {
                         AnimatorSet animatorSet2 = new AnimatorSet();
                         TypedArray typedArrayObtainAttributes = TypedArrayUtils.obtainAttributes(resources, theme, attributeSet, AndroidResources.STYLEABLE_ANIMATOR_SET);
                         createAnimatorFromXml(context, resources, theme, xmlPullParser, attributeSet, animatorSet2, TypedArrayUtils.getNamedInt(typedArrayObtainAttributes, xmlPullParser, "ordering", 0, 0), f);
@@ -443,7 +440,7 @@ public class AnimatorInflaterCompat {
             Keyframe keyframe2 = (Keyframe) arrayList.get(size - 1);
             float fraction = keyframe2.getFraction();
             if (fraction < 1.0f) {
-                if (fraction < BitmapDescriptorFactory.HUE_RED) {
+                if (fraction < 0.0f) {
                     keyframe2.setFraction(1.0f);
                 } else {
                     arrayList.add(arrayList.size(), createNewKeyframe(keyframe2, 1.0f));
@@ -451,11 +448,11 @@ public class AnimatorInflaterCompat {
                 }
             }
             float fraction2 = keyframe.getFraction();
-            if (fraction2 != BitmapDescriptorFactory.HUE_RED) {
-                if (fraction2 < BitmapDescriptorFactory.HUE_RED) {
-                    keyframe.setFraction(BitmapDescriptorFactory.HUE_RED);
+            if (fraction2 != 0.0f) {
+                if (fraction2 < 0.0f) {
+                    keyframe.setFraction(0.0f);
                 } else {
-                    arrayList.add(0, createNewKeyframe(keyframe, BitmapDescriptorFactory.HUE_RED));
+                    arrayList.add(0, createNewKeyframe(keyframe, 0.0f));
                     size++;
                 }
             }
@@ -463,16 +460,16 @@ public class AnimatorInflaterCompat {
             arrayList.toArray(keyframeArr);
             for (int i2 = 0; i2 < size; i2++) {
                 Keyframe keyframe3 = keyframeArr[i2];
-                if (keyframe3.getFraction() < BitmapDescriptorFactory.HUE_RED) {
+                if (keyframe3.getFraction() < 0.0f) {
                     if (i2 == 0) {
-                        keyframe3.setFraction(BitmapDescriptorFactory.HUE_RED);
+                        keyframe3.setFraction(0.0f);
                     } else {
                         int i3 = size - 1;
                         if (i2 == i3) {
                             keyframe3.setFraction(1.0f);
                         } else {
                             int i4 = i2;
-                            for (int i5 = i2 + 1; i5 < i3 && keyframeArr[i5].getFraction() < BitmapDescriptorFactory.HUE_RED; i5++) {
+                            for (int i5 = i2 + 1; i5 < i3 && keyframeArr[i5].getFraction() < 0.0f; i5++) {
                                 i4 = i5;
                             }
                             distributeKeyframes(keyframeArr, keyframeArr[i4 + 1].getFraction() - keyframeArr[i2 - 1].getFraction(), i2, i4);
@@ -517,7 +514,7 @@ public class AnimatorInflaterCompat {
         }
         if (z) {
             if (i == 0) {
-                keyframeOfInt = Keyframe.ofFloat(namedFloat, TypedArrayUtils.getNamedFloat(typedArrayObtainAttributes, xmlPullParser, "value", 0, BitmapDescriptorFactory.HUE_RED));
+                keyframeOfInt = Keyframe.ofFloat(namedFloat, TypedArrayUtils.getNamedFloat(typedArrayObtainAttributes, xmlPullParser, "value", 0, 0.0f));
             } else {
                 keyframeOfInt = (i == 1 || i == 3) ? Keyframe.ofInt(namedFloat, TypedArrayUtils.getNamedInt(typedArrayObtainAttributes, xmlPullParser, "value", 0, 0)) : null;
             }

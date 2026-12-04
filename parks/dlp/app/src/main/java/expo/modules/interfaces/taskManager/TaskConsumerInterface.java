@@ -5,7 +5,7 @@ import android.app.job.JobService;
 import android.content.Intent;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public interface TaskConsumerInterface {
     boolean canReceiveCustomBroadcast(String str);
 

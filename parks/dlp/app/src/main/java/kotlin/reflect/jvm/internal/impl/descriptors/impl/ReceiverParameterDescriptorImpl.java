@@ -7,7 +7,7 @@ import kotlin.reflect.jvm.internal.impl.name.SpecialNames;
 import kotlin.reflect.jvm.internal.impl.resolve.scopes.receivers.ReceiverValue;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ReceiverParameterDescriptorImpl extends AbstractReceiverParameterDescriptor {
     private final DeclarationDescriptor containingDeclaration;
     private ReceiverValue value;

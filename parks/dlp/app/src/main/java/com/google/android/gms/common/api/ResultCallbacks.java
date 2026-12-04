@@ -5,7 +5,7 @@ import androidx.annotation.NonNull;
 import com.google.android.gms.common.annotation.KeepForSdk;
 import com.google.android.gms.common.api.Result;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class ResultCallbacks<R extends Result> implements ResultCallback<R> {
     public abstract void onFailure(@NonNull Status status);
 

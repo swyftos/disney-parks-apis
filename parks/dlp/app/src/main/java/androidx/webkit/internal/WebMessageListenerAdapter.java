@@ -5,12 +5,13 @@ import android.webkit.WebView;
 import androidx.annotation.NonNull;
 import androidx.webkit.WebMessageCompat;
 import androidx.webkit.WebViewCompat;
+import androidx.webkit.WebViewFeature;
 import java.lang.reflect.InvocationHandler;
 import org.chromium.support_lib_boundary.WebMessageBoundaryInterface;
 import org.chromium.support_lib_boundary.WebMessageListenerBoundaryInterface;
 import org.chromium.support_lib_boundary.util.BoundaryInterfaceReflectionUtil;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class WebMessageListenerAdapter implements WebMessageListenerBoundaryInterface {
     private WebViewCompat.WebMessageListener mWebMessageListener;
 
@@ -18,7 +19,6 @@ public class WebMessageListenerAdapter implements WebMessageListenerBoundaryInte
         this.mWebMessageListener = webMessageListener;
     }
 
-    @Override // org.chromium.support_lib_boundary.WebMessageListenerBoundaryInterface
     public void onPostMessage(@NonNull WebView webView, @NonNull InvocationHandler invocationHandler, @NonNull Uri uri, boolean z, @NonNull InvocationHandler invocationHandler2) {
         WebMessageCompat webMessageCompatWebMessageCompatFromBoundaryInterface = WebMessageAdapter.webMessageCompatFromBoundaryInterface((WebMessageBoundaryInterface) BoundaryInterfaceReflectionUtil.castToSuppLibClass(WebMessageBoundaryInterface.class, invocationHandler));
         if (webMessageCompatWebMessageCompatFromBoundaryInterface != null) {
@@ -26,9 +26,8 @@ public class WebMessageListenerAdapter implements WebMessageListenerBoundaryInte
         }
     }
 
-    @Override // org.chromium.support_lib_boundary.FeatureFlagHolderBoundaryInterface
     @NonNull
     public String[] getSupportedFeatures() {
-        return new String[]{"WEB_MESSAGE_LISTENER", "WEB_MESSAGE_ARRAY_BUFFER"};
+        return new String[]{WebViewFeature.WEB_MESSAGE_LISTENER, WebViewFeature.WEB_MESSAGE_ARRAY_BUFFER};
     }
 }

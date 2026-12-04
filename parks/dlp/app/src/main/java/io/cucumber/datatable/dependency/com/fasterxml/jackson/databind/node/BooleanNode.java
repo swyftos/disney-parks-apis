@@ -1,12 +1,12 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.node;
 
-import androidx.camera.video.AudioStats;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonGenerator;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonToken;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.SerializerProvider;
 import java.io.IOException;
+import org.picocontainer.Characteristics;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class BooleanNode extends ValueNode {
     private final boolean _value;
     public static final BooleanNode TRUE = new BooleanNode(true);
@@ -45,7 +45,7 @@ public class BooleanNode extends ValueNode {
 
     @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.JsonNode
     public String asText() {
-        return this._value ? "true" : "false";
+        return this._value ? Characteristics.TRUE : Characteristics.FALSE;
     }
 
     @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.JsonNode
@@ -70,10 +70,7 @@ public class BooleanNode extends ValueNode {
 
     @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.JsonNode
     public double asDouble(double d) {
-        if (this._value) {
-            return 1.0d;
-        }
-        return AudioStats.AUDIO_AMPLITUDE_NONE;
+        return this._value ? 1.0d : 0.0d;
     }
 
     @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.node.BaseJsonNode, io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.JsonSerializable

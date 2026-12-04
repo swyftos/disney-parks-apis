@@ -17,7 +17,7 @@ import kotlin.reflect.jvm.internal.impl.metadata.jvm.deserialization.JvmMetadata
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nKotlinClassHeader.kt\nKotlin\n*S Kotlin\n*F\n+ 1 KotlinClassHeader.kt\norg/jetbrains/kotlin/load/kotlin/header/KotlinClassHeader\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,75:1\n1#2:76\n*E\n"})
 public final class KotlinClassHeader {
     private final String[] data;
@@ -34,11 +34,11 @@ public final class KotlinClassHeader {
         return (i & i2) != 0;
     }
 
-    public KotlinClassHeader(@NotNull Kind kind, @NotNull JvmMetadataVersion metadataVersion, @Nullable String[] strArr, @Nullable String[] strArr2, @Nullable String[] strArr3, @Nullable String str, int i, @Nullable String str2, @Nullable byte[] bArr) {
+    public KotlinClassHeader(@NotNull Kind kind, @NotNull JvmMetadataVersion jvmMetadataVersion, @Nullable String[] strArr, @Nullable String[] strArr2, @Nullable String[] strArr3, @Nullable String str, int i, @Nullable String str2, @Nullable byte[] bArr) {
         Intrinsics.checkNotNullParameter(kind, "kind");
-        Intrinsics.checkNotNullParameter(metadataVersion, "metadataVersion");
+        Intrinsics.checkNotNullParameter(jvmMetadataVersion, "metadataVersion");
         this.kind = kind;
-        this.metadataVersion = metadataVersion;
+        this.metadataVersion = jvmMetadataVersion;
         this.data = strArr;
         this.incompatibleData = strArr2;
         this.strings = strArr3;
@@ -83,9 +83,7 @@ public final class KotlinClassHeader {
         MULTIFILE_CLASS_PART(5);
 
         private static final Map entryById;
-
-        /* JADX INFO: renamed from: id */
-        private final int f3939id;
+        private final int id;
         private static final /* synthetic */ EnumEntries $ENTRIES = EnumEntriesKt.enumEntries(values());
 
         @NotNull
@@ -98,14 +96,14 @@ public final class KotlinClassHeader {
         }
 
         Kind(int i) {
-            this.f3939id = i;
+            this.id = i;
         }
 
         static {
             Kind[] kindArrValues = values();
             LinkedHashMap linkedHashMap = new LinkedHashMap(RangesKt.coerceAtLeast(MapsKt.mapCapacity(kindArrValues.length), 16));
             for (Kind kind : kindArrValues) {
-                linkedHashMap.put(Integer.valueOf(kind.f3939id), kind);
+                linkedHashMap.put(Integer.valueOf(kind.id), kind);
             }
             entryById = linkedHashMap;
         }

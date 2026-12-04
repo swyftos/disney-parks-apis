@@ -2,15 +2,13 @@ package io.cucumber.datatable.dependency.com.fasterxml.jackson.core.type;
 
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonToken;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class WritableTypeId {
     public String asProperty;
     public Object extra;
     public Object forValue;
     public Class<?> forValueType;
-
-    /* JADX INFO: renamed from: id */
-    public Object f3820id;
+    public Object id;
     public Inclusion include;
     public JsonToken valueShape;
     public boolean wrapperWritten;
@@ -41,7 +39,7 @@ public class WritableTypeId {
 
     public WritableTypeId(Object obj, JsonToken jsonToken, Object obj2) {
         this.forValue = obj;
-        this.f3820id = obj2;
+        this.id = obj2;
         this.valueShape = jsonToken;
     }
 }

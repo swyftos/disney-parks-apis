@@ -15,7 +15,7 @@ import org.bouncycastle.jcajce.interfaces.EdDSAPublicKey;
 import org.bouncycastle.jcajce.spec.EdDSAParameterSpec;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class BCEdDSAPublicKey implements EdDSAPublicKey {
     static final long serialVersionUID = 1;
     transient AsymmetricKeyParameter eddsaPublicKey;

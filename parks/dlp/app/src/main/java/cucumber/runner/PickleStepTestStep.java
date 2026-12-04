@@ -1,11 +1,12 @@
 package cucumber.runner;
 
 import cucumber.runtime.DefinitionArgument;
+import gherkin.GherkinLanguageConstants;
 import gherkin.pickles.PickleStep;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 class PickleStepTestStep extends TestStep implements cucumber.api.PickleStepTestStep {
     private final List afterStepHookSteps;
     private final List beforeStepHookSteps;
@@ -52,7 +53,7 @@ class PickleStepTestStep extends TestStep implements cucumber.api.PickleStepTest
 
     @Override // cucumber.api.PickleStepTestStep
     public String getStepLocation() {
-        return this.uri + ":" + Integer.toString(getStepLine());
+        return this.uri + GherkinLanguageConstants.TITLE_KEYWORD_SEPARATOR + Integer.toString(getStepLine());
     }
 
     @Override // cucumber.api.PickleStepTestStep

@@ -1,12 +1,10 @@
 package com.allegion.accesshub.api;
 
-import androidx.media3.exoplayer.upstream.CmcdData;
 import com.allegion.accesshub.enums.Header;
 import com.allegion.accesshub.exceptions.AlMAHException;
 import com.allegion.accesshub.interfaces.IAlConfig;
 import com.allegion.alsecurity.AlEcc;
 import com.allegion.alsecurity.exceptions.AlSecurityException;
-import com.urbanairship.actions.RateAppAction;
 import java.nio.charset.Charset;
 import java.security.PrivateKey;
 import java.text.SimpleDateFormat;
@@ -24,12 +22,12 @@ import org.bouncycastle.util.encoders.Hex;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes2.dex */
-@Metadata(m1834bv = {1, 0, 3}, m1835d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010\u0011\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0006\bÀ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0010\u0010\u0011J\u001f\u0010\u0007\u001a\u00020\u00062\u0006\u0010\u0003\u001a\u00020\u00022\u0006\u0010\u0005\u001a\u00020\u0004H\u0002¢\u0006\u0004\b\u0007\u0010\bJ5\u0010\u000e\u001a\u00020\u00062\u0006\u0010\u0003\u001a\u00020\u00022\f\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\n0\t2\b\u0010\r\u001a\u0004\u0018\u00010\f2\u0006\u0010\u0005\u001a\u00020\u0004¢\u0006\u0004\b\u000e\u0010\u000f¨\u0006\u0012"}, m1836d2 = {"Lcom/allegion/accesshub/api/AlMAHHeaderBuilder;", "", "Lokhttp3/Request$Builder;", "builder", "Lcom/allegion/accesshub/interfaces/IAlConfig;", "config", "", CmcdData.Factory.OBJECT_TYPE_AUDIO_ONLY, "(Lokhttp3/Request$Builder;Lcom/allegion/accesshub/interfaces/IAlConfig;)V", "", "Lcom/allegion/accesshub/enums/Header;", "headers", "", RateAppAction.BODY_KEY, "headerBuilder", "(Lokhttp3/Request$Builder;[Lcom/allegion/accesshub/enums/Header;Ljava/lang/String;Lcom/allegion/accesshub/interfaces/IAlConfig;)V", "<init>", "()V", "AccessHub_prodRelease"}, m1837k = 1, m1838mv = {1, 4, 0})
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@Metadata(bv = {1, 0, 3}, d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010\u0011\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0006\bÀ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0010\u0010\u0011J\u001f\u0010\u0007\u001a\u00020\u00062\u0006\u0010\u0003\u001a\u00020\u00022\u0006\u0010\u0005\u001a\u00020\u0004H\u0002¢\u0006\u0004\b\u0007\u0010\bJ5\u0010\u000e\u001a\u00020\u00062\u0006\u0010\u0003\u001a\u00020\u00022\f\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\n0\t2\b\u0010\r\u001a\u0004\u0018\u00010\f2\u0006\u0010\u0005\u001a\u00020\u0004¢\u0006\u0004\b\u000e\u0010\u000f¨\u0006\u0012"}, d2 = {"Lcom/allegion/accesshub/api/AlMAHHeaderBuilder;", "", "Lokhttp3/Request$Builder;", "builder", "Lcom/allegion/accesshub/interfaces/IAlConfig;", "config", "", "a", "(Lokhttp3/Request$Builder;Lcom/allegion/accesshub/interfaces/IAlConfig;)V", "", "Lcom/allegion/accesshub/enums/Header;", "headers", "", "body", "headerBuilder", "(Lokhttp3/Request$Builder;[Lcom/allegion/accesshub/enums/Header;Ljava/lang/String;Lcom/allegion/accesshub/interfaces/IAlConfig;)V", "<init>", "()V", "AccessHub_prodRelease"}, k = 1, mv = {1, 4, 0})
 public final class AlMAHHeaderBuilder {
     public static final AlMAHHeaderBuilder INSTANCE = new AlMAHHeaderBuilder();
 
-    @Metadata(m1834bv = {1, 0, 3}, m1835d1 = {}, m1836d2 = {}, m1837k = 3, m1838mv = {1, 4, 0})
+    @Metadata(bv = {1, 0, 3}, d1 = {}, d2 = {}, k = 3, mv = {1, 4, 0})
     public final /* synthetic */ class WhenMappings {
         public static final /* synthetic */ int[] $EnumSwitchMapping$0;
 
@@ -42,15 +40,15 @@ public final class AlMAHHeaderBuilder {
     private AlMAHHeaderBuilder() {
     }
 
-    /* JADX INFO: renamed from: a */
-    private final void m438a(Request.Builder builder, IAlConfig config) {
+    private final void a(Request.Builder builder, IAlConfig config) {
         String value = Header.SUBSCRIPTION_KEY.getValue();
         String string = config.getSubscriptionKey().toString();
         Intrinsics.checkExpressionValueIsNotNull(string, "config.subscriptionKey.toString()");
         builder.addHeader(value, StringsKt.replace$default(string, "-", "", false, 4, (Object) null));
     }
 
-    public final void headerBuilder(@NotNull Request.Builder builder, @NotNull Header[] headers, @Nullable String body, @NotNull IAlConfig config) throws AlMAHException {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.TypeCastException */
+    public final void headerBuilder(@NotNull Request.Builder builder, @NotNull Header[] headers, @Nullable String body, @NotNull IAlConfig config) throws AlMAHException, TypeCastException {
         Intrinsics.checkParameterIsNotNull(builder, "builder");
         Intrinsics.checkParameterIsNotNull(headers, "headers");
         Intrinsics.checkParameterIsNotNull(config, "config");
@@ -60,7 +58,7 @@ public final class AlMAHHeaderBuilder {
             if (iOrdinal == 0) {
                 builder.addHeader(Header.CONTENT_TYPE_JSON.getValue(), "application/json");
             } else if (iOrdinal == 1) {
-                m438a(builder, config);
+                a(builder, config);
             } else if (iOrdinal == 2) {
                 Objects.requireNonNull(body, "Body is null and required for device signature header");
                 Intrinsics.checkExpressionValueIsNotNull(body, "Objects.requireNonNull<S…er\"\n                    )");

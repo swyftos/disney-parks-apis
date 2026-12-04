@@ -18,7 +18,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 abstract class Camera2CaptureRequestBuilder {
     private static List getConfiguredSurfaces(List list, Map map) {
         ArrayList arrayList = new ArrayList();
@@ -46,7 +46,7 @@ abstract class Camera2CaptureRequestBuilder {
             try {
                 builder.set(key, captureRequestOptionsBuild.retrieveOption(option));
             } catch (IllegalArgumentException unused) {
-                Logger.m30e("Camera2CaptureRequestBuilder", "CaptureRequest.Key is not supported: " + key);
+                Logger.e("Camera2CaptureRequestBuilder", "CaptureRequest.Key is not supported: " + key);
             }
         }
     }
@@ -79,10 +79,10 @@ abstract class Camera2CaptureRequestBuilder {
         }
         CameraCaptureResult cameraCaptureResult = captureConfig.getCameraCaptureResult();
         if (captureConfig.getTemplateType() == 5 && cameraCaptureResult != null && (cameraCaptureResult.getCaptureResult() instanceof TotalCaptureResult)) {
-            Logger.m28d("Camera2CaptureRequestBuilder", "createReprocessCaptureRequest");
+            Logger.d("Camera2CaptureRequestBuilder", "createReprocessCaptureRequest");
             builderCreateCaptureRequest = Api23Impl.createReprocessCaptureRequest(cameraDevice, (TotalCaptureResult) cameraCaptureResult.getCaptureResult());
         } else {
-            Logger.m28d("Camera2CaptureRequestBuilder", "createCaptureRequest");
+            Logger.d("Camera2CaptureRequestBuilder", "createCaptureRequest");
             if (captureConfig.getTemplateType() == 5) {
                 builderCreateCaptureRequest = cameraDevice.createCaptureRequest(z ? 1 : 2);
             } else {
@@ -115,7 +115,7 @@ abstract class Camera2CaptureRequestBuilder {
         if (cameraDevice == null) {
             return null;
         }
-        Logger.m28d("Camera2CaptureRequestBuilder", "template type = " + captureConfig.getTemplateType());
+        Logger.d("Camera2CaptureRequestBuilder", "template type = " + captureConfig.getTemplateType());
         CaptureRequest.Builder builderCreateCaptureRequest = cameraDevice.createCaptureRequest(captureConfig.getTemplateType());
         applyTemplateParamsOverrideWorkaround(builderCreateCaptureRequest, captureConfig.getTemplateType(), templateParamsOverride);
         applyAeFpsRange(captureConfig, builderCreateCaptureRequest);

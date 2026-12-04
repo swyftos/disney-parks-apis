@@ -14,7 +14,7 @@ import androidx.camera.core.internal.utils.ImageUtil;
 import androidx.core.util.Preconditions;
 import com.google.auto.value.AutoValue;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @AutoValue
 public abstract class Packet<T> {
     @NonNull
@@ -44,20 +44,17 @@ public abstract class Packet<T> {
     }
 
     @NonNull
-    /* JADX INFO: renamed from: of */
-    public static Packet<Bitmap> m56of(@NonNull Bitmap bitmap, @NonNull Exif exif, @NonNull Rect rect, int i, @NonNull Matrix matrix, @NonNull CameraCaptureResult cameraCaptureResult) {
+    public static Packet<Bitmap> of(@NonNull Bitmap bitmap, @NonNull Exif exif, @NonNull Rect rect, int i, @NonNull Matrix matrix, @NonNull CameraCaptureResult cameraCaptureResult) {
         return new AutoValue_Packet(bitmap, exif, 42, new Size(bitmap.getWidth(), bitmap.getHeight()), rect, i, matrix, cameraCaptureResult);
     }
 
     @NonNull
-    /* JADX INFO: renamed from: of */
-    public static Packet<ImageProxy> m57of(@NonNull ImageProxy imageProxy, @Nullable Exif exif, @NonNull Rect rect, int i, @NonNull Matrix matrix, @NonNull CameraCaptureResult cameraCaptureResult) {
-        return m58of(imageProxy, exif, new Size(imageProxy.getWidth(), imageProxy.getHeight()), rect, i, matrix, cameraCaptureResult);
+    public static Packet<ImageProxy> of(@NonNull ImageProxy imageProxy, @Nullable Exif exif, @NonNull Rect rect, int i, @NonNull Matrix matrix, @NonNull CameraCaptureResult cameraCaptureResult) {
+        return of(imageProxy, exif, new Size(imageProxy.getWidth(), imageProxy.getHeight()), rect, i, matrix, cameraCaptureResult);
     }
 
     @NonNull
-    /* JADX INFO: renamed from: of */
-    public static Packet<ImageProxy> m58of(@NonNull ImageProxy imageProxy, @Nullable Exif exif, @NonNull Size size, @NonNull Rect rect, int i, @NonNull Matrix matrix, @NonNull CameraCaptureResult cameraCaptureResult) {
+    public static Packet<ImageProxy> of(@NonNull ImageProxy imageProxy, @Nullable Exif exif, @NonNull Size size, @NonNull Rect rect, int i, @NonNull Matrix matrix, @NonNull CameraCaptureResult cameraCaptureResult) {
         if (ImageUtil.isJpegFormats(imageProxy.getFormat())) {
             Preconditions.checkNotNull(exif, "JPEG image must have Exif.");
         }
@@ -65,8 +62,7 @@ public abstract class Packet<T> {
     }
 
     @NonNull
-    /* JADX INFO: renamed from: of */
-    public static Packet<byte[]> m59of(@NonNull byte[] bArr, @NonNull Exif exif, int i, @NonNull Size size, @NonNull Rect rect, int i2, @NonNull Matrix matrix, @NonNull CameraCaptureResult cameraCaptureResult) {
+    public static Packet<byte[]> of(@NonNull byte[] bArr, @NonNull Exif exif, int i, @NonNull Size size, @NonNull Rect rect, int i2, @NonNull Matrix matrix, @NonNull CameraCaptureResult cameraCaptureResult) {
         return new AutoValue_Packet(bArr, exif, i, size, rect, i2, matrix, cameraCaptureResult);
     }
 }

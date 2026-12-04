@@ -6,9 +6,8 @@ import java.util.List;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: Access modifiers changed from: package-private */
-/* JADX INFO: loaded from: classes4.dex */
-public abstract class CollectionsKt__MutableCollectionsJVMKt extends CollectionsKt__IteratorsKt {
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+abstract class CollectionsKt__MutableCollectionsJVMKt extends CollectionsKt__IteratorsKt {
     public static <T extends Comparable<? super T>> void sort(@NotNull List<T> list) {
         Intrinsics.checkNotNullParameter(list, "<this>");
         if (list.size() > 1) {

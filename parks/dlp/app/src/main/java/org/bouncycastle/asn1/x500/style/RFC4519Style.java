@@ -1,8 +1,7 @@
 package org.bouncycastle.asn1.x500.style;
 
-import androidx.autofill.HintConstants;
-import androidx.media3.exoplayer.upstream.CmcdData;
 import java.util.Hashtable;
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
 import org.bouncycastle.asn1.ASN1Encodable;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.asn1.ASN1Primitive;
@@ -11,22 +10,17 @@ import org.bouncycastle.asn1.DERPrintableString;
 import org.bouncycastle.asn1.x500.RDN;
 import org.bouncycastle.asn1.x500.X500Name;
 import org.bouncycastle.asn1.x500.X500NameStyle;
+import org.bouncycastle.i18n.MessageBundle;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class RFC4519Style extends AbstractX500NameStyle {
     private static final Hashtable DefaultLookUp;
     private static final Hashtable DefaultSymbols;
     public static final X500NameStyle INSTANCE;
     public static final ASN1ObjectIdentifier businessCategory;
-
-    /* JADX INFO: renamed from: c */
-    public static final ASN1ObjectIdentifier f4048c;
-
-    /* JADX INFO: renamed from: cn */
-    public static final ASN1ObjectIdentifier f4049cn;
-
-    /* JADX INFO: renamed from: dc */
-    public static final ASN1ObjectIdentifier f4050dc;
+    public static final ASN1ObjectIdentifier c;
+    public static final ASN1ObjectIdentifier cn;
+    public static final ASN1ObjectIdentifier dc;
     public static final ASN1ObjectIdentifier description;
     public static final ASN1ObjectIdentifier destinationIndicator;
     public static final ASN1ObjectIdentifier distinguishedName;
@@ -38,17 +32,11 @@ public class RFC4519Style extends AbstractX500NameStyle {
     public static final ASN1ObjectIdentifier houseIdentifier;
     public static final ASN1ObjectIdentifier initials;
     public static final ASN1ObjectIdentifier internationalISDNNumber;
-
-    /* JADX INFO: renamed from: l */
-    public static final ASN1ObjectIdentifier f4051l;
+    public static final ASN1ObjectIdentifier l;
     public static final ASN1ObjectIdentifier member;
     public static final ASN1ObjectIdentifier name;
-
-    /* JADX INFO: renamed from: o */
-    public static final ASN1ObjectIdentifier f4052o;
-
-    /* JADX INFO: renamed from: ou */
-    public static final ASN1ObjectIdentifier f4053ou;
+    public static final ASN1ObjectIdentifier o;
+    public static final ASN1ObjectIdentifier ou;
     public static final ASN1ObjectIdentifier owner;
     public static final ASN1ObjectIdentifier physicalDeliveryOfficeName;
     public static final ASN1ObjectIdentifier postOfficeBox;
@@ -60,12 +48,8 @@ public class RFC4519Style extends AbstractX500NameStyle {
     public static final ASN1ObjectIdentifier searchGuide;
     public static final ASN1ObjectIdentifier seeAlso;
     public static final ASN1ObjectIdentifier serialNumber;
-
-    /* JADX INFO: renamed from: sn */
-    public static final ASN1ObjectIdentifier f4054sn;
-
-    /* JADX INFO: renamed from: st */
-    public static final ASN1ObjectIdentifier f4055st;
+    public static final ASN1ObjectIdentifier sn;
+    public static final ASN1ObjectIdentifier st;
     public static final ASN1ObjectIdentifier street;
     public static final ASN1ObjectIdentifier telephoneNumber;
     public static final ASN1ObjectIdentifier teletexTerminalIdentifier;
@@ -83,11 +67,11 @@ public class RFC4519Style extends AbstractX500NameStyle {
         ASN1ObjectIdentifier aSN1ObjectIdentifierIntern = new ASN1ObjectIdentifier("2.5.4.15").intern();
         businessCategory = aSN1ObjectIdentifierIntern;
         ASN1ObjectIdentifier aSN1ObjectIdentifierIntern2 = new ASN1ObjectIdentifier("2.5.4.6").intern();
-        f4048c = aSN1ObjectIdentifierIntern2;
+        c = aSN1ObjectIdentifierIntern2;
         ASN1ObjectIdentifier aSN1ObjectIdentifierIntern3 = new ASN1ObjectIdentifier("2.5.4.3").intern();
-        f4049cn = aSN1ObjectIdentifierIntern3;
+        cn = aSN1ObjectIdentifierIntern3;
         ASN1ObjectIdentifier aSN1ObjectIdentifierIntern4 = new ASN1ObjectIdentifier("0.9.2342.19200300.100.1.25").intern();
-        f4050dc = aSN1ObjectIdentifierIntern4;
+        dc = aSN1ObjectIdentifierIntern4;
         ASN1ObjectIdentifier aSN1ObjectIdentifierIntern5 = new ASN1ObjectIdentifier("2.5.4.13").intern();
         description = aSN1ObjectIdentifierIntern5;
         ASN1ObjectIdentifier aSN1ObjectIdentifierIntern6 = new ASN1ObjectIdentifier("2.5.4.27").intern();
@@ -111,15 +95,15 @@ public class RFC4519Style extends AbstractX500NameStyle {
         ASN1ObjectIdentifier aSN1ObjectIdentifierIntern15 = new ASN1ObjectIdentifier("2.5.4.25").intern();
         internationalISDNNumber = aSN1ObjectIdentifierIntern15;
         ASN1ObjectIdentifier aSN1ObjectIdentifierIntern16 = new ASN1ObjectIdentifier("2.5.4.7").intern();
-        f4051l = aSN1ObjectIdentifierIntern16;
+        l = aSN1ObjectIdentifierIntern16;
         ASN1ObjectIdentifier aSN1ObjectIdentifierIntern17 = new ASN1ObjectIdentifier("2.5.4.31").intern();
         member = aSN1ObjectIdentifierIntern17;
         ASN1ObjectIdentifier aSN1ObjectIdentifierIntern18 = new ASN1ObjectIdentifier("2.5.4.41").intern();
         name = aSN1ObjectIdentifierIntern18;
         ASN1ObjectIdentifier aSN1ObjectIdentifierIntern19 = new ASN1ObjectIdentifier("2.5.4.10").intern();
-        f4052o = aSN1ObjectIdentifierIntern19;
+        o = aSN1ObjectIdentifierIntern19;
         ASN1ObjectIdentifier aSN1ObjectIdentifierIntern20 = new ASN1ObjectIdentifier("2.5.4.11").intern();
-        f4053ou = aSN1ObjectIdentifierIntern20;
+        ou = aSN1ObjectIdentifierIntern20;
         ASN1ObjectIdentifier aSN1ObjectIdentifierIntern21 = new ASN1ObjectIdentifier("2.5.4.32").intern();
         owner = aSN1ObjectIdentifierIntern21;
         ASN1ObjectIdentifier aSN1ObjectIdentifierIntern22 = new ASN1ObjectIdentifier("2.5.4.19").intern();
@@ -143,9 +127,9 @@ public class RFC4519Style extends AbstractX500NameStyle {
         ASN1ObjectIdentifier aSN1ObjectIdentifierIntern31 = new ASN1ObjectIdentifier("2.5.4.5").intern();
         serialNumber = aSN1ObjectIdentifierIntern31;
         ASN1ObjectIdentifier aSN1ObjectIdentifierIntern32 = new ASN1ObjectIdentifier("2.5.4.4").intern();
-        f4054sn = aSN1ObjectIdentifierIntern32;
+        sn = aSN1ObjectIdentifierIntern32;
         ASN1ObjectIdentifier aSN1ObjectIdentifierIntern33 = new ASN1ObjectIdentifier("2.5.4.8").intern();
-        f4055st = aSN1ObjectIdentifierIntern33;
+        st = aSN1ObjectIdentifierIntern33;
         ASN1ObjectIdentifier aSN1ObjectIdentifierIntern34 = new ASN1ObjectIdentifier("2.5.4.9").intern();
         street = aSN1ObjectIdentifierIntern34;
         ASN1ObjectIdentifier aSN1ObjectIdentifierIntern35 = new ASN1ObjectIdentifier("2.5.4.20").intern();
@@ -185,15 +169,15 @@ public class RFC4519Style extends AbstractX500NameStyle {
         hashtable.put(aSN1ObjectIdentifierIntern13, "houseIdentifier");
         hashtable.put(aSN1ObjectIdentifierIntern14, "initials");
         hashtable.put(aSN1ObjectIdentifierIntern15, "internationalISDNNumber");
-        hashtable.put(aSN1ObjectIdentifierIntern16, CmcdData.Factory.STREAM_TYPE_LIVE);
+        hashtable.put(aSN1ObjectIdentifierIntern16, "l");
         hashtable.put(aSN1ObjectIdentifierIntern17, "member");
         hashtable.put(aSN1ObjectIdentifierIntern18, "name");
         hashtable.put(aSN1ObjectIdentifierIntern19, "o");
         hashtable.put(aSN1ObjectIdentifierIntern20, "ou");
         hashtable.put(aSN1ObjectIdentifierIntern21, "owner");
         hashtable.put(aSN1ObjectIdentifierIntern22, "physicalDeliveryOfficeName");
-        hashtable.put(aSN1ObjectIdentifierIntern23, HintConstants.AUTOFILL_HINT_POSTAL_ADDRESS);
-        hashtable.put(aSN1ObjectIdentifierIntern24, HintConstants.AUTOFILL_HINT_POSTAL_CODE);
+        hashtable.put(aSN1ObjectIdentifierIntern23, "postalAddress");
+        hashtable.put(aSN1ObjectIdentifierIntern24, "postalCode");
         hashtable.put(aSN1ObjectIdentifierIntern25, "postOfficeBox");
         hashtable.put(aSN1ObjectIdentifierIntern26, "preferredDeliveryMethod");
         hashtable.put(aSN1ObjectIdentifierIntern27, "registeredAddress");
@@ -207,7 +191,7 @@ public class RFC4519Style extends AbstractX500NameStyle {
         hashtable.put(aSN1ObjectIdentifierIntern35, "telephoneNumber");
         hashtable.put(aSN1ObjectIdentifierIntern36, "teletexTerminalIdentifier");
         hashtable.put(aSN1ObjectIdentifierIntern37, "telexNumber");
-        hashtable.put(aSN1ObjectIdentifierIntern38, "title");
+        hashtable.put(aSN1ObjectIdentifierIntern38, MessageBundle.TITLE_ENTRY);
         hashtable.put(aSN1ObjectIdentifierIntern39, "uid");
         hashtable.put(aSN1ObjectIdentifierIntern40, "uniqueMember");
         hashtable.put(aSN1ObjectIdentifierIntern41, "userPassword");
@@ -228,7 +212,7 @@ public class RFC4519Style extends AbstractX500NameStyle {
         hashtable2.put("houseidentifier", aSN1ObjectIdentifierIntern13);
         hashtable2.put("initials", aSN1ObjectIdentifierIntern14);
         hashtable2.put("internationalisdnnumber", aSN1ObjectIdentifierIntern15);
-        hashtable2.put(CmcdData.Factory.STREAM_TYPE_LIVE, aSN1ObjectIdentifierIntern16);
+        hashtable2.put("l", aSN1ObjectIdentifierIntern16);
         hashtable2.put("member", aSN1ObjectIdentifierIntern17);
         hashtable2.put("name", aSN1ObjectIdentifierIntern18);
         hashtable2.put("o", aSN1ObjectIdentifierIntern19);
@@ -250,7 +234,7 @@ public class RFC4519Style extends AbstractX500NameStyle {
         hashtable2.put("telephonenumber", aSN1ObjectIdentifierIntern35);
         hashtable2.put("teletexterminalidentifier", aSN1ObjectIdentifierIntern36);
         hashtable2.put("telexnumber", aSN1ObjectIdentifierIntern37);
-        hashtable2.put("title", aSN1ObjectIdentifierIntern38);
+        hashtable2.put(MessageBundle.TITLE_ENTRY, aSN1ObjectIdentifierIntern38);
         hashtable2.put("uid", aSN1ObjectIdentifierIntern39);
         hashtable2.put("uniquemember", aSN1ObjectIdentifierIntern40);
         hashtable2.put("userpassword", aSN1ObjectIdentifierIntern41);
@@ -269,10 +253,10 @@ public class RFC4519Style extends AbstractX500NameStyle {
 
     @Override // org.bouncycastle.asn1.x500.style.AbstractX500NameStyle
     protected ASN1Encodable encodeStringValue(ASN1ObjectIdentifier aSN1ObjectIdentifier, String str) {
-        if (aSN1ObjectIdentifier.equals((ASN1Primitive) f4050dc)) {
+        if (aSN1ObjectIdentifier.equals((ASN1Primitive) dc)) {
             return new DERIA5String(str);
         }
-        return (aSN1ObjectIdentifier.equals((ASN1Primitive) f4048c) || aSN1ObjectIdentifier.equals((ASN1Primitive) serialNumber) || aSN1ObjectIdentifier.equals((ASN1Primitive) dnQualifier) || aSN1ObjectIdentifier.equals((ASN1Primitive) telephoneNumber)) ? new DERPrintableString(str) : super.encodeStringValue(aSN1ObjectIdentifier, str);
+        return (aSN1ObjectIdentifier.equals((ASN1Primitive) c) || aSN1ObjectIdentifier.equals((ASN1Primitive) serialNumber) || aSN1ObjectIdentifier.equals((ASN1Primitive) dnQualifier) || aSN1ObjectIdentifier.equals((ASN1Primitive) telephoneNumber)) ? new DERPrintableString(str) : super.encodeStringValue(aSN1ObjectIdentifier, str);
     }
 
     @Override // org.bouncycastle.asn1.x500.X500NameStyle
@@ -305,7 +289,7 @@ public class RFC4519Style extends AbstractX500NameStyle {
             if (z) {
                 z = false;
             } else {
-                stringBuffer.append(',');
+                stringBuffer.append(AbstractJsonLexerKt.COMMA);
             }
             IETFUtils.appendRDN(stringBuffer, rDNs[length], this.defaultSymbols);
         }

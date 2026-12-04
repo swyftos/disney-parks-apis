@@ -14,8 +14,6 @@ import android.net.wifi.WifiManager;
 import android.provider.Settings;
 import android.util.Log;
 import android.view.WindowManager;
-import androidx.core.app.NotificationCompat;
-import androidx.media3.common.MimeTypes;
 import com.facebook.react.bridge.ActivityEventListener;
 import com.facebook.react.bridge.Arguments;
 import com.facebook.react.bridge.LifecycleEventListener;
@@ -26,11 +24,11 @@ import com.facebook.react.bridge.ReactMethod;
 import com.facebook.react.bridge.ReadableMap;
 import com.facebook.react.bridge.WritableMap;
 import com.facebook.react.modules.core.DeviceEventManagerModule;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
+import com.google.common.primitives.Ints;
+import com.tagcommander.lib.p000serverside.schemas.TCEventPropertiesNames;
 import com.urbanairship.actions.EnableFeatureAction;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class SystemSetting extends ReactContextBaseJavaModule implements ActivityEventListener, LifecycleEventListener {
     private static final String VOL_ALARM = "alarm";
     private static final String VOL_MUSIC = "music";
@@ -40,23 +38,16 @@ public class SystemSetting extends ReactContextBaseJavaModule implements Activit
     private static final String VOL_VOICE_CALL = "call";
     private String TAG;
     private volatile BroadcastReceiver airplaneBR;
-
-    /* JADX INFO: renamed from: am */
-    private AudioManager f3673am;
+    private AudioManager am;
     private volatile BroadcastReceiver bluetoothBR;
-
-    /* JADX INFO: renamed from: lm */
-    private LocationManager f3674lm;
+    private LocationManager lm;
     private volatile BroadcastReceiver locationBR;
     private volatile BroadcastReceiver locationModeBR;
     private ReactApplicationContext mContext;
     private VolumeBroadcastReceiver volumeBR;
     private volatile BroadcastReceiver wifiBR;
+    private WifiManager wm;
 
-    /* JADX INFO: renamed from: wm */
-    private WifiManager f3675wm;
-
-    @Override // com.facebook.react.bridge.ActivityEventListener
     public void onNewIntent(Intent intent) {
     }
 
@@ -65,9 +56,9 @@ public class SystemSetting extends ReactContextBaseJavaModule implements Activit
         this.TAG = SystemSetting.class.getSimpleName();
         this.mContext = reactApplicationContext;
         reactApplicationContext.addLifecycleEventListener(this);
-        this.f3673am = (AudioManager) this.mContext.getApplicationContext().getSystemService(MimeTypes.BASE_TYPE_AUDIO);
-        this.f3675wm = (WifiManager) this.mContext.getApplicationContext().getSystemService("wifi");
-        this.f3674lm = (LocationManager) this.mContext.getApplicationContext().getSystemService(EnableFeatureAction.FEATURE_LOCATION);
+        this.am = (AudioManager) this.mContext.getApplicationContext().getSystemService("audio");
+        this.wm = (WifiManager) this.mContext.getApplicationContext().getSystemService("wifi");
+        this.lm = (LocationManager) this.mContext.getApplicationContext().getSystemService(EnableFeatureAction.FEATURE_LOCATION);
         this.volumeBR = new VolumeBroadcastReceiver();
     }
 
@@ -100,7 +91,7 @@ public class SystemSetting extends ReactContextBaseJavaModule implements Activit
                                 if (intent.getAction().equals("android.net.wifi.WIFI_STATE_CHANGED")) {
                                     int intExtra = intent.getIntExtra("wifi_state", 0);
                                     if (intExtra == 3 || intExtra == 1) {
-                                        ((DeviceEventManagerModule.RCTDeviceEventEmitter) SystemSetting.this.mContext.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class)).emit("EventWifiChange", Boolean.valueOf(intExtra == 3));
+                                        SystemSetting.this.mContext.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class).emit("EventWifiChange", Boolean.valueOf(intExtra == 3));
                                     }
                                 }
                             }
@@ -127,7 +118,7 @@ public class SystemSetting extends ReactContextBaseJavaModule implements Activit
                                 if (intent.getAction().equals("android.bluetooth.adapter.action.STATE_CHANGED")) {
                                     int intExtra = intent.getIntExtra("android.bluetooth.adapter.extra.STATE", 0);
                                     if (intExtra == 12 || intExtra == 10) {
-                                        ((DeviceEventManagerModule.RCTDeviceEventEmitter) SystemSetting.this.mContext.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class)).emit("EventBluetoothChange", Boolean.valueOf(intExtra == 12));
+                                        SystemSetting.this.mContext.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class).emit("EventBluetoothChange", Boolean.valueOf(intExtra == 12));
                                     }
                                 }
                             }
@@ -152,7 +143,7 @@ public class SystemSetting extends ReactContextBaseJavaModule implements Activit
                             @Override // android.content.BroadcastReceiver
                             public void onReceive(Context context, Intent intent) {
                                 if (intent.getAction().equals("android.location.PROVIDERS_CHANGED")) {
-                                    ((DeviceEventManagerModule.RCTDeviceEventEmitter) SystemSetting.this.mContext.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class)).emit("EventLocationChange", Boolean.valueOf(SystemSetting.this.isLocationEnable()));
+                                    SystemSetting.this.mContext.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class).emit("EventLocationChange", Boolean.valueOf(SystemSetting.this.isLocationEnable()));
                                 }
                             }
                         };
@@ -176,7 +167,7 @@ public class SystemSetting extends ReactContextBaseJavaModule implements Activit
                             @Override // android.content.BroadcastReceiver
                             public void onReceive(Context context, Intent intent) {
                                 if (intent.getAction().equals("android.location.MODE_CHANGED")) {
-                                    ((DeviceEventManagerModule.RCTDeviceEventEmitter) SystemSetting.this.mContext.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class)).emit("EventLocationModeChange", Integer.valueOf(SystemSetting.this.getLocationMode()));
+                                    SystemSetting.this.mContext.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class).emit("EventLocationModeChange", Integer.valueOf(SystemSetting.this.getLocationMode()));
                                 }
                             }
                         };
@@ -201,14 +192,14 @@ public class SystemSetting extends ReactContextBaseJavaModule implements Activit
                             public void onReceive(Context context, Intent intent) {
                                 try {
                                     int i = Settings.System.getInt(SystemSetting.this.mContext.getContentResolver(), "airplane_mode_on");
-                                    DeviceEventManagerModule.RCTDeviceEventEmitter rCTDeviceEventEmitter = (DeviceEventManagerModule.RCTDeviceEventEmitter) SystemSetting.this.mContext.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class);
+                                    DeviceEventManagerModule.RCTDeviceEventEmitter jSModule = SystemSetting.this.mContext.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class);
                                     boolean z = true;
                                     if (i != 1) {
                                         z = false;
                                     }
-                                    rCTDeviceEventEmitter.emit("EventAirplaneChange", Boolean.valueOf(z));
+                                    jSModule.emit("EventAirplaneChange", Boolean.valueOf(z));
                                 } catch (Settings.SettingNotFoundException e) {
-                                    Log.e(SystemSetting.this.TAG, NotificationCompat.CATEGORY_ERROR, e);
+                                    Log.e(SystemSetting.this.TAG, "err", e);
                                 }
                             }
                         };
@@ -223,7 +214,6 @@ public class SystemSetting extends ReactContextBaseJavaModule implements Activit
         }
     }
 
-    @Override // com.facebook.react.bridge.NativeModule
     public String getName() {
         return SystemSetting.class.getSimpleName();
     }
@@ -241,7 +231,7 @@ public class SystemSetting extends ReactContextBaseJavaModule implements Activit
         try {
             promise.resolve(Integer.valueOf(Settings.System.getInt(this.mContext.getContentResolver(), "screen_brightness_mode")));
         } catch (Settings.SettingNotFoundException e) {
-            Log.e(this.TAG, NotificationCompat.CATEGORY_ERROR, e);
+            Log.e(this.TAG, "err", e);
             promise.reject("-1", "get screen mode fail", e);
         }
     }
@@ -275,13 +265,13 @@ public class SystemSetting extends ReactContextBaseJavaModule implements Activit
         }
         try {
             float f = currentActivity.getWindow().getAttributes().screenBrightness;
-            if (f < BitmapDescriptorFactory.HUE_RED) {
+            if (f < 0.0f) {
                 promise.resolve(Float.valueOf((Settings.System.getInt(this.mContext.getContentResolver(), "screen_brightness") * 1.0f) / 255.0f));
             } else {
                 promise.resolve(Float.valueOf(f));
             }
         } catch (Exception e) {
-            Log.e(this.TAG, NotificationCompat.CATEGORY_ERROR, e);
+            Log.e(this.TAG, "err", e);
             promise.reject("-1", "get app's brightness fail", e);
         }
     }
@@ -296,7 +286,7 @@ public class SystemSetting extends ReactContextBaseJavaModule implements Activit
         try {
             promise.resolve(Float.valueOf((Settings.System.getInt(this.mContext.getContentResolver(), "screen_brightness") * 1.0f) / 255.0f));
         } catch (Settings.SettingNotFoundException e) {
-            Log.e(this.TAG, NotificationCompat.CATEGORY_ERROR, e);
+            Log.e(this.TAG, "err", e);
             promise.reject("-1", "get brightness fail", e);
         }
     }
@@ -313,16 +303,16 @@ public class SystemSetting extends ReactContextBaseJavaModule implements Activit
             i |= 1;
         }
         try {
-            AudioManager audioManager = this.f3673am;
+            AudioManager audioManager = this.am;
             audioManager.setStreamVolume(volType, (int) (audioManager.getStreamMaxVolume(volType) * f), i);
         } catch (SecurityException e) {
-            if (f == BitmapDescriptorFactory.HUE_RED) {
+            if (f == 0.0f) {
                 Log.w(this.TAG, "setVolume(0) failed. See https://github.com/c19354837/react-native-system-setting/issues/48");
-                if (!((NotificationManager) this.mContext.getSystemService("notification")).isNotificationPolicyAccessGranted()) {
+                if (!((NotificationManager) this.mContext.getSystemService(VOL_NOTIFICATION)).isNotificationPolicyAccessGranted()) {
                     this.mContext.startActivity(new Intent("android.settings.NOTIFICATION_POLICY_ACCESS_SETTINGS"));
                 }
             }
-            Log.e(this.TAG, NotificationCompat.CATEGORY_ERROR, e);
+            Log.e(this.TAG, "err", e);
         }
         registerVolumeReceiver();
     }
@@ -344,9 +334,9 @@ public class SystemSetting extends ReactContextBaseJavaModule implements Activit
             try {
                 Settings.System.putInt(this.mContext.getContentResolver(), str, i);
             } catch (Settings.SettingNotFoundException e) {
-                Log.e(this.TAG, NotificationCompat.CATEGORY_ERROR, e);
+                Log.e(this.TAG, "err", e);
             } catch (SecurityException e2) {
-                Log.e(this.TAG, NotificationCompat.CATEGORY_ERROR, e2);
+                Log.e(this.TAG, "err", e2);
             }
         }
         promise.reject("-1", "write_settings permission is blocked by system");
@@ -357,7 +347,7 @@ public class SystemSetting extends ReactContextBaseJavaModule implements Activit
     /* JADX INFO: Access modifiers changed from: private */
     public float getNormalizationVolume(String str) {
         int volType = getVolType(str);
-        return (this.f3673am.getStreamVolume(volType) * 1.0f) / this.f3673am.getStreamMaxVolume(volType);
+        return (this.am.getStreamVolume(volType) * 1.0f) / this.am.getStreamMaxVolume(volType);
     }
 
     private int getVolType(String str) {
@@ -380,7 +370,7 @@ public class SystemSetting extends ReactContextBaseJavaModule implements Activit
 
     @ReactMethod
     public void isWifiEnabled(Promise promise) {
-        WifiManager wifiManager = this.f3675wm;
+        WifiManager wifiManager = this.wm;
         if (wifiManager != null) {
             promise.resolve(Boolean.valueOf(wifiManager.isWifiEnabled()));
         } else {
@@ -390,9 +380,9 @@ public class SystemSetting extends ReactContextBaseJavaModule implements Activit
 
     @ReactMethod
     public void switchWifiSilence() {
-        if (this.f3675wm != null) {
+        if (this.wm != null) {
             listenWifiState();
-            WifiManager wifiManager = this.f3675wm;
+            WifiManager wifiManager = this.wm;
             wifiManager.setWifiEnabled(!wifiManager.isWifiEnabled());
             return;
         }
@@ -406,7 +396,7 @@ public class SystemSetting extends ReactContextBaseJavaModule implements Activit
 
     @ReactMethod
     public void isLocationEnabled(Promise promise) {
-        if (this.f3674lm != null) {
+        if (this.lm != null) {
             promise.resolve(Boolean.valueOf(isLocationEnable()));
         } else {
             promise.reject("-1", "get location manager fail");
@@ -415,7 +405,7 @@ public class SystemSetting extends ReactContextBaseJavaModule implements Activit
 
     @ReactMethod
     public void getLocationMode(Promise promise) {
-        if (this.f3674lm != null) {
+        if (this.lm != null) {
             promise.resolve(Integer.valueOf(getLocationMode()));
         } else {
             promise.reject("-1", "get location manager fail");
@@ -424,13 +414,13 @@ public class SystemSetting extends ReactContextBaseJavaModule implements Activit
 
     /* JADX INFO: Access modifiers changed from: private */
     public int getLocationMode() {
-        boolean zIsProviderEnabled = this.f3674lm.isProviderEnabled("gps");
-        return this.f3674lm.isProviderEnabled(TCEventPropertiesNames.TCN_NETWORK) ? (zIsProviderEnabled ? 1 : 0) | 2 : zIsProviderEnabled ? 1 : 0;
+        boolean zIsProviderEnabled = this.lm.isProviderEnabled("gps");
+        return this.lm.isProviderEnabled(TCEventPropertiesNames.TCN_NETWORK) ? (zIsProviderEnabled ? 1 : 0) | 2 : zIsProviderEnabled ? 1 : 0;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public boolean isLocationEnable() {
-        return this.f3674lm.isProviderEnabled("gps") || this.f3674lm.isProviderEnabled(TCEventPropertiesNames.TCN_NETWORK);
+        return this.lm.isProviderEnabled("gps") || this.lm.isProviderEnabled(TCEventPropertiesNames.TCN_NETWORK);
     }
 
     @ReactMethod
@@ -468,23 +458,23 @@ public class SystemSetting extends ReactContextBaseJavaModule implements Activit
         switch (str) {
             case "airplane":
                 listenAirplaneState();
-                promise.resolve(null);
+                promise.resolve((Object) null);
                 break;
             case "locationMode":
                 listenLocationModeState();
-                promise.resolve(null);
+                promise.resolve((Object) null);
                 break;
             case "wifi":
                 listenWifiState();
-                promise.resolve(null);
+                promise.resolve((Object) null);
                 break;
             case "location":
                 listenLocationState();
-                promise.resolve(null);
+                promise.resolve((Object) null);
                 break;
             case "bluetooth":
                 listenBluetoothState();
-                promise.resolve(null);
+                promise.resolve((Object) null);
                 break;
             default:
                 promise.reject("-1", "unsupported listener type: " + str);
@@ -501,7 +491,7 @@ public class SystemSetting extends ReactContextBaseJavaModule implements Activit
             }
             promise.resolve(Boolean.valueOf(z));
         } catch (Settings.SettingNotFoundException e) {
-            Log.e(this.TAG, NotificationCompat.CATEGORY_ERROR, e);
+            Log.e(this.TAG, "err", e);
             promise.reject("-1", "get airplane mode fail", e);
         }
     }
@@ -524,32 +514,28 @@ public class SystemSetting extends ReactContextBaseJavaModule implements Activit
     public void openAppSystemSettings() {
         Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
         intent.addFlags(268435456);
-        intent.addFlags(1073741824);
+        intent.addFlags(Ints.MAX_POWER_OF_TWO);
         intent.setData(Uri.parse("package:" + this.mContext.getPackageName()));
         if (intent.resolveActivity(this.mContext.getPackageManager()) != null) {
             this.mContext.startActivity(intent);
         }
     }
 
-    @Override // com.facebook.react.bridge.ActivityEventListener
     public void onActivityResult(Activity activity, int i, int i2, Intent intent) {
         if (SysSettings.get(i) != SysSettings.UNKNOW) {
-            ((DeviceEventManagerModule.RCTDeviceEventEmitter) this.mContext.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class)).emit("EventEnterForeground", null);
+            this.mContext.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class).emit("EventEnterForeground", (Object) null);
             this.mContext.removeActivityEventListener(this);
         }
     }
 
-    @Override // com.facebook.react.bridge.LifecycleEventListener
     public void onHostResume() {
         registerVolumeReceiver();
     }
 
-    @Override // com.facebook.react.bridge.LifecycleEventListener
     public void onHostPause() {
         unregisterVolumeReceiver();
     }
 
-    @Override // com.facebook.react.bridge.LifecycleEventListener
     public void onHostDestroy() {
         if (this.wifiBR != null) {
             this.mContext.unregisterReceiver(this.wifiBR);
@@ -593,14 +579,14 @@ public class SystemSetting extends ReactContextBaseJavaModule implements Activit
             if (intent.getAction().equals("android.media.VOLUME_CHANGED_ACTION")) {
                 WritableMap writableMapCreateMap = Arguments.createMap();
                 writableMapCreateMap.putDouble("value", SystemSetting.this.getNormalizationVolume(SystemSetting.VOL_MUSIC));
-                writableMapCreateMap.putDouble("call", SystemSetting.this.getNormalizationVolume("call"));
+                writableMapCreateMap.putDouble(SystemSetting.VOL_VOICE_CALL, SystemSetting.this.getNormalizationVolume(SystemSetting.VOL_VOICE_CALL));
                 writableMapCreateMap.putDouble(SystemSetting.VOL_SYSTEM, SystemSetting.this.getNormalizationVolume(SystemSetting.VOL_SYSTEM));
                 writableMapCreateMap.putDouble(SystemSetting.VOL_RING, SystemSetting.this.getNormalizationVolume(SystemSetting.VOL_RING));
                 writableMapCreateMap.putDouble(SystemSetting.VOL_MUSIC, SystemSetting.this.getNormalizationVolume(SystemSetting.VOL_MUSIC));
-                writableMapCreateMap.putDouble("alarm", SystemSetting.this.getNormalizationVolume("alarm"));
-                writableMapCreateMap.putDouble("notification", SystemSetting.this.getNormalizationVolume("notification"));
+                writableMapCreateMap.putDouble(SystemSetting.VOL_ALARM, SystemSetting.this.getNormalizationVolume(SystemSetting.VOL_ALARM));
+                writableMapCreateMap.putDouble(SystemSetting.VOL_NOTIFICATION, SystemSetting.this.getNormalizationVolume(SystemSetting.VOL_NOTIFICATION));
                 try {
-                    ((DeviceEventManagerModule.RCTDeviceEventEmitter) SystemSetting.this.mContext.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class)).emit("EventVolume", writableMapCreateMap);
+                    SystemSetting.this.mContext.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class).emit("EventVolume", writableMapCreateMap);
                 } catch (RuntimeException unused) {
                 }
             }

@@ -2,7 +2,8 @@ package androidx.work.impl.utils.futures;
 
 import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
-import androidx.concurrent.futures.AbstractC0365xc40028dd;
+import androidx.concurrent.futures.AbstractResolvableFuture$SafeAtomicHelper$;
+import com.allegion.analytics.tracker.AlAppCenterEventTracker;
 import com.google.common.util.concurrent.ListenableFuture;
 import java.util.Locale;
 import java.util.concurrent.CancellationException;
@@ -17,7 +18,7 @@ import java.util.concurrent.locks.LockSupport;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public abstract class AbstractFuture<V> implements ListenableFuture<V> {
     static final AtomicHelper ATOMIC_HELPER;
@@ -170,7 +171,6 @@ public abstract class AbstractFuture<V> implements ListenableFuture<V> {
     protected AbstractFuture() {
     }
 
-    @Override // java.util.concurrent.Future
     public final V get(long j, TimeUnit timeUnit) throws ExecutionException, InterruptedException, TimeoutException {
         long nanos = timeUnit.toNanos(j);
         if (Thread.interrupted()) {
@@ -224,7 +224,7 @@ public abstract class AbstractFuture<V> implements ListenableFuture<V> {
         String string2 = timeUnit.toString();
         Locale locale = Locale.ROOT;
         String lowerCase = string2.toLowerCase(locale);
-        String str = "Waited " + j + " " + timeUnit.toString().toLowerCase(locale);
+        String str = "Waited " + j + AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER + timeUnit.toString().toLowerCase(locale);
         if (nanos + 1000 < 0) {
             String str2 = str + " (plus ";
             long j2 = -nanos;
@@ -232,11 +232,11 @@ public abstract class AbstractFuture<V> implements ListenableFuture<V> {
             long nanos2 = j2 - timeUnit.toNanos(jConvert);
             boolean z = jConvert == 0 || nanos2 > 1000;
             if (jConvert > 0) {
-                String str3 = str2 + jConvert + " " + lowerCase;
+                String str3 = str2 + jConvert + AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER + lowerCase;
                 if (z) {
                     str3 = str3 + ",";
                 }
-                str2 = str3 + " ";
+                str2 = str3 + AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER;
             }
             if (z) {
                 str2 = str2 + nanos2 + " nanoseconds ";
@@ -249,7 +249,6 @@ public abstract class AbstractFuture<V> implements ListenableFuture<V> {
         throw new TimeoutException(str + " for " + string);
     }
 
-    @Override // java.util.concurrent.Future
     public final V get() throws ExecutionException, InterruptedException {
         Object obj;
         if (Thread.interrupted()) {
@@ -294,18 +293,15 @@ public abstract class AbstractFuture<V> implements ListenableFuture<V> {
         return obj;
     }
 
-    @Override // java.util.concurrent.Future
     public final boolean isDone() {
         Object obj = this.value;
         return (!(obj instanceof SetFuture)) & (obj != null);
     }
 
-    @Override // java.util.concurrent.Future
     public final boolean isCancelled() {
         return this.value instanceof Cancellation;
     }
 
-    @Override // java.util.concurrent.Future
     public final boolean cancel(boolean z) {
         Cancellation cancellation;
         Object obj = this.value;
@@ -355,7 +351,6 @@ public abstract class AbstractFuture<V> implements ListenableFuture<V> {
         return (obj instanceof Cancellation) && ((Cancellation) obj).wasInterrupted;
     }
 
-    @Override // com.google.common.util.concurrent.ListenableFuture
     public final void addListener(Runnable runnable, Executor executor) {
         checkNotNull(runnable);
         checkNotNull(executor);
@@ -586,6 +581,7 @@ public abstract class AbstractFuture<V> implements ListenableFuture<V> {
         return "remaining delay=[" + ((ScheduledFuture) this).getDelay(TimeUnit.MILLISECONDS) + " ms]";
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void addDoneString(StringBuilder sb) {
         try {
             Object uninterruptibly = getUninterruptibly(this);
@@ -663,17 +659,17 @@ public abstract class AbstractFuture<V> implements ListenableFuture<V> {
 
         @Override // androidx.work.impl.utils.futures.AbstractFuture.AtomicHelper
         boolean casWaiters(AbstractFuture abstractFuture, Waiter waiter, Waiter waiter2) {
-            return AbstractC0365xc40028dd.m91m(this.waitersUpdater, abstractFuture, waiter, waiter2);
+            return AbstractResolvableFuture$SafeAtomicHelper$.ExternalSyntheticBackportWithForwarding0.m(this.waitersUpdater, abstractFuture, waiter, waiter2);
         }
 
         @Override // androidx.work.impl.utils.futures.AbstractFuture.AtomicHelper
         boolean casListeners(AbstractFuture abstractFuture, Listener listener, Listener listener2) {
-            return AbstractC0365xc40028dd.m91m(this.listenersUpdater, abstractFuture, listener, listener2);
+            return AbstractResolvableFuture$SafeAtomicHelper$.ExternalSyntheticBackportWithForwarding0.m(this.listenersUpdater, abstractFuture, listener, listener2);
         }
 
         @Override // androidx.work.impl.utils.futures.AbstractFuture.AtomicHelper
         boolean casValue(AbstractFuture abstractFuture, Object obj, Object obj2) {
-            return AbstractC0365xc40028dd.m91m(this.valueUpdater, abstractFuture, obj, obj2);
+            return AbstractResolvableFuture$SafeAtomicHelper$.ExternalSyntheticBackportWithForwarding0.m(this.valueUpdater, abstractFuture, obj, obj2);
         }
     }
 

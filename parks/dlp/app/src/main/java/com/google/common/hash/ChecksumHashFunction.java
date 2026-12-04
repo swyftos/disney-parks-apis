@@ -4,7 +4,7 @@ import com.google.common.base.Preconditions;
 import java.io.Serializable;
 import java.util.zip.Checksum;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class ChecksumHashFunction extends AbstractHashFunction implements Serializable {
     private static final long serialVersionUID = 0;
     private final int bits;

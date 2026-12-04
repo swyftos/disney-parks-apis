@@ -3,14 +3,13 @@ package androidx.camera.extensions.internal;
 import android.text.TextUtils;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import com.google.auto.value.AutoValue;
 import java.math.BigInteger;
 import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @AutoValue
 public abstract class Version implements Comparable<Version> {
     public static final Version VERSION_1_0 = create(1, 0, 0, "");
@@ -50,7 +49,7 @@ public abstract class Version implements Comparable<Version> {
 
     @NonNull
     public final String toString() {
-        StringBuilder sb = new StringBuilder(getMajor() + InstructionFileId.DOT + getMinor() + InstructionFileId.DOT + getPatch());
+        StringBuilder sb = new StringBuilder(getMajor() + "." + getMinor() + "." + getPatch());
         if (!TextUtils.isEmpty(getDescription())) {
             sb.append("-" + getDescription());
         }

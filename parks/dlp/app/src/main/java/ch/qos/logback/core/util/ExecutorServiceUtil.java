@@ -11,7 +11,7 @@ import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ExecutorServiceUtil {
     private static final ThreadFactory THREAD_FACTORY = new ThreadFactory() { // from class: ch.qos.logback.core.util.ExecutorServiceUtil.1
         private final ThreadFactory defaultFactory = Executors.defaultThreadFactory();

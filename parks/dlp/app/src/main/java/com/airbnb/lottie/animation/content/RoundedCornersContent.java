@@ -7,11 +7,10 @@ import com.airbnb.lottie.model.CubicCurveData;
 import com.airbnb.lottie.model.content.RoundedCorners;
 import com.airbnb.lottie.model.content.ShapeData;
 import com.airbnb.lottie.model.layer.BaseLayer;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class RoundedCornersContent implements ShapeModifierContent, BaseKeyframeAnimation.AnimationListener {
     private final LottieDrawable lottieDrawable;
     private final String name;
@@ -55,7 +54,7 @@ public class RoundedCornersContent implements ShapeModifierContent, BaseKeyframe
             return shapeData;
         }
         float fFloatValue = ((Float) this.roundedCorners.getValue()).floatValue();
-        if (fFloatValue == BitmapDescriptorFactory.HUE_RED) {
+        if (fFloatValue == 0.0f) {
             return shapeData;
         }
         ShapeData shapeData3 = getShapeData(shapeData);
@@ -151,7 +150,7 @@ public class RoundedCornersContent implements ShapeModifierContent, BaseKeyframe
             for (int i2 = 0; i2 < i; i2++) {
                 arrayList.add(new CubicCurveData());
             }
-            this.shapeData = new ShapeData(new PointF(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED), false, arrayList);
+            this.shapeData = new ShapeData(new PointF(0.0f, 0.0f), false, arrayList);
         }
         this.shapeData.setClosed(zIsClosed);
         return this.shapeData;

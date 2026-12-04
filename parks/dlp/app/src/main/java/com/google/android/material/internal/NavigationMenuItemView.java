@@ -29,8 +29,9 @@ import androidx.core.view.AccessibilityDelegateCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.widget.TextViewCompat;
+import com.google.mlkit.vision.barcode.common.Barcode;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class NavigationMenuItemView extends ForegroundLinearLayout implements MenuView.ItemView {
     private static final int[] CHECKED_STATE_SET = {R.attr.state_checked};
@@ -46,16 +47,13 @@ public class NavigationMenuItemView extends ForegroundLinearLayout implements Me
     private boolean needsEmptyIcon;
     private final CheckedTextView textView;
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
     public boolean prefersCondensedTitle() {
         return false;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
     public void setShortcut(boolean z, char c) {
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
     public boolean showsIcon() {
         return true;
     }
@@ -68,11 +66,11 @@ public class NavigationMenuItemView extends ForegroundLinearLayout implements Me
         this(context, attributeSet, 0);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public NavigationMenuItemView(@NonNull Context context, @Nullable AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
         this.isBold = true;
         AccessibilityDelegateCompat accessibilityDelegateCompat = new AccessibilityDelegateCompat() { // from class: com.google.android.material.internal.NavigationMenuItemView.1
-            @Override // androidx.core.view.AccessibilityDelegateCompat
             public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
                 super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfoCompat);
                 accessibilityNodeInfoCompat.setCheckable(NavigationMenuItemView.this.checkable);
@@ -88,7 +86,7 @@ public class NavigationMenuItemView extends ForegroundLinearLayout implements Me
         ViewCompat.setAccessibilityDelegate(checkedTextView, accessibilityDelegateCompat);
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    /* JADX WARN: Multi-variable type inference failed */
     public void initialize(@NonNull MenuItemImpl menuItemImpl, int i) {
         this.itemData = menuItemImpl;
         if (menuItemImpl.getItemId() > 0) {
@@ -123,7 +121,7 @@ public class NavigationMenuItemView extends ForegroundLinearLayout implements Me
             this.textView.setVisibility(8);
             FrameLayout frameLayout = this.actionArea;
             if (frameLayout != null) {
-                LinearLayoutCompat.LayoutParams layoutParams = (LinearLayoutCompat.LayoutParams) frameLayout.getLayoutParams();
+                LinearLayoutCompat.LayoutParams layoutParams = frameLayout.getLayoutParams();
                 ((LinearLayout.LayoutParams) layoutParams).width = -1;
                 this.actionArea.setLayoutParams(layoutParams);
                 return;
@@ -133,7 +131,7 @@ public class NavigationMenuItemView extends ForegroundLinearLayout implements Me
         this.textView.setVisibility(0);
         FrameLayout frameLayout2 = this.actionArea;
         if (frameLayout2 != null) {
-            LinearLayoutCompat.LayoutParams layoutParams2 = (LinearLayoutCompat.LayoutParams) frameLayout2.getLayoutParams();
+            LinearLayoutCompat.LayoutParams layoutParams2 = frameLayout2.getLayoutParams();
             ((LinearLayout.LayoutParams) layoutParams2).width = -2;
             this.actionArea.setLayoutParams(layoutParams2);
         }
@@ -147,6 +145,7 @@ public class NavigationMenuItemView extends ForegroundLinearLayout implements Me
         this.textView.setCompoundDrawables(null, null, null, null);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void setActionView(@Nullable View view) {
         if (view != null) {
             if (this.actionArea == null) {
@@ -160,6 +159,7 @@ public class NavigationMenuItemView extends ForegroundLinearLayout implements Me
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private StateListDrawable createDefaultBackground() {
         TypedValue typedValue = new TypedValue();
         if (!getContext().getTheme().resolveAttribute(androidx.appcompat.R.attr.colorControlHighlight, typedValue, true)) {
@@ -171,26 +171,24 @@ public class NavigationMenuItemView extends ForegroundLinearLayout implements Me
         return stateListDrawable;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
     public MenuItemImpl getItemData() {
         return this.itemData;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
     public void setTitle(CharSequence charSequence) {
         this.textView.setText(charSequence);
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    /* JADX WARN: Multi-variable type inference failed */
     public void setCheckable(boolean z) {
         refreshDrawableState();
         if (this.checkable != z) {
             this.checkable = z;
-            this.accessibilityDelegate.sendAccessibilityEvent(this.textView, 2048);
+            this.accessibilityDelegate.sendAccessibilityEvent(this.textView, Barcode.FORMAT_PDF417);
         }
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    /* JADX WARN: Multi-variable type inference failed */
     public void setChecked(boolean z) {
         refreshDrawableState();
         this.textView.setChecked(z);
@@ -198,7 +196,7 @@ public class NavigationMenuItemView extends ForegroundLinearLayout implements Me
         checkedTextView.setTypeface(checkedTextView.getTypeface(), (z && this.isBold) ? 1 : 0);
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    /* JADX WARN: Multi-variable type inference failed */
     public void setIcon(@Nullable Drawable drawable) {
         if (drawable != null) {
             if (this.hasIconTintList) {
@@ -222,16 +220,16 @@ public class NavigationMenuItemView extends ForegroundLinearLayout implements Me
             }
             drawable = this.emptyDrawable;
         }
-        TextViewCompat.setCompoundDrawablesRelative(this.textView, drawable, null, null, null);
+        TextViewCompat.setCompoundDrawablesRelative(this.textView, drawable, (Drawable) null, (Drawable) null, (Drawable) null);
     }
 
     public void setIconSize(@Dimension int i) {
         this.iconSize = i;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected int[] onCreateDrawableState(int i) {
-        int[] iArrOnCreateDrawableState = super.onCreateDrawableState(i + 1);
+        int[] iArrOnCreateDrawableState = super/*android.view.View*/.onCreateDrawableState(i + 1);
         MenuItemImpl menuItemImpl = this.itemData;
         if (menuItemImpl != null && menuItemImpl.isCheckable() && this.itemData.isChecked()) {
             View.mergeDrawableStates(iArrOnCreateDrawableState, CHECKED_STATE_SET);
@@ -260,6 +258,7 @@ public class NavigationMenuItemView extends ForegroundLinearLayout implements Me
         this.needsEmptyIcon = z;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setHorizontalPadding(int i) {
         setPadding(i, getPaddingTop(), i, getPaddingBottom());
     }

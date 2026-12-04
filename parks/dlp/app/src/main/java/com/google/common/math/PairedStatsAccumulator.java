@@ -1,21 +1,20 @@
 package com.google.common.math;
 
-import androidx.camera.video.AudioStats;
 import com.google.common.annotations.GwtIncompatible;
 import com.google.common.annotations.J2ktIncompatible;
 import com.google.common.base.Preconditions;
 import com.google.common.primitives.Doubles;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @J2ktIncompatible
 @GwtIncompatible
 public final class PairedStatsAccumulator {
     private final StatsAccumulator xStats = new StatsAccumulator();
     private final StatsAccumulator yStats = new StatsAccumulator();
-    private double sumOfProductsOfDeltas = AudioStats.AUDIO_AMPLITUDE_NONE;
+    private double sumOfProductsOfDeltas = 0.0d;
 
     private double ensurePositive(double d) {
-        if (d > AudioStats.AUDIO_AMPLITUDE_NONE) {
+        if (d > 0.0d) {
             return d;
         }
         return Double.MIN_VALUE;
@@ -77,8 +76,8 @@ public final class PairedStatsAccumulator {
         }
         double dSumOfSquaresOfDeltas = this.xStats.sumOfSquaresOfDeltas();
         double dSumOfSquaresOfDeltas2 = this.yStats.sumOfSquaresOfDeltas();
-        Preconditions.checkState(dSumOfSquaresOfDeltas > AudioStats.AUDIO_AMPLITUDE_NONE);
-        Preconditions.checkState(dSumOfSquaresOfDeltas2 > AudioStats.AUDIO_AMPLITUDE_NONE);
+        Preconditions.checkState(dSumOfSquaresOfDeltas > 0.0d);
+        Preconditions.checkState(dSumOfSquaresOfDeltas2 > 0.0d);
         return ensureInUnitRange(this.sumOfProductsOfDeltas / Math.sqrt(ensurePositive(dSumOfSquaresOfDeltas * dSumOfSquaresOfDeltas2)));
     }
 
@@ -88,11 +87,11 @@ public final class PairedStatsAccumulator {
             return LinearTransformation.forNaN();
         }
         double dSumOfSquaresOfDeltas = this.xStats.sumOfSquaresOfDeltas();
-        if (dSumOfSquaresOfDeltas <= AudioStats.AUDIO_AMPLITUDE_NONE) {
-            Preconditions.checkState(this.yStats.sumOfSquaresOfDeltas() > AudioStats.AUDIO_AMPLITUDE_NONE);
+        if (dSumOfSquaresOfDeltas <= 0.0d) {
+            Preconditions.checkState(this.yStats.sumOfSquaresOfDeltas() > 0.0d);
             return LinearTransformation.vertical(this.xStats.mean());
         }
-        if (this.yStats.sumOfSquaresOfDeltas() > AudioStats.AUDIO_AMPLITUDE_NONE) {
+        if (this.yStats.sumOfSquaresOfDeltas() > 0.0d) {
             return LinearTransformation.mapping(this.xStats.mean(), this.yStats.mean()).withSlope(this.sumOfProductsOfDeltas / dSumOfSquaresOfDeltas);
         }
         return LinearTransformation.horizontal(this.yStats.mean());

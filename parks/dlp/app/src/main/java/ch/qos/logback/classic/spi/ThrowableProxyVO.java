@@ -3,7 +3,7 @@ package ch.qos.logback.classic.spi;
 import java.io.Serializable;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ThrowableProxyVO implements IThrowableProxy, Serializable {
     private static final long serialVersionUID = -773438177285807139L;
     private IThrowableProxy cause;

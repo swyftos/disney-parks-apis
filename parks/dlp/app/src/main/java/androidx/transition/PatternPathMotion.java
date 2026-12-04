@@ -9,10 +9,9 @@ import android.util.AttributeSet;
 import androidx.annotation.NonNull;
 import androidx.core.content.res.TypedArrayUtils;
 import androidx.core.graphics.PathParser;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import org.xmlpull.v1.XmlPullParser;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class PatternPathMotion extends PathMotion {
     private Path mOriginalPatternPath;
     private final Path mPatternPath;
@@ -22,7 +21,7 @@ public class PatternPathMotion extends PathMotion {
         Path path = new Path();
         this.mPatternPath = path;
         this.mTempMatrix = new Matrix();
-        path.lineTo(1.0f, BitmapDescriptorFactory.HUE_RED);
+        path.lineTo(1.0f, 0.0f);
         this.mOriginalPatternPath = path;
     }
 
@@ -60,7 +59,7 @@ public class PatternPathMotion extends PathMotion {
         pathMeasure.getPosTan(pathMeasure.getLength(), fArr, null);
         float f = fArr[0];
         float f2 = fArr[1];
-        pathMeasure.getPosTan(BitmapDescriptorFactory.HUE_RED, fArr, null);
+        pathMeasure.getPosTan(0.0f, fArr, null);
         float f3 = fArr[0];
         float f4 = fArr[1];
         if (f3 == f && f4 == f2) {

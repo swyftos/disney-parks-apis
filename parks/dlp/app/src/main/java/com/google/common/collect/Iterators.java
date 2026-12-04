@@ -23,10 +23,8 @@ import java.util.NoSuchElementException;
 import java.util.PriorityQueue;
 import java.util.Queue;
 import javax.annotation.CheckForNull;
-import kotlin.text.Typography;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible(emulated = true)
 public final class Iterators {
     static UnmodifiableIterator emptyIterator() {
@@ -159,7 +157,7 @@ public final class Iterators {
 
     public static String toString(Iterator<?> it) {
         StringBuilder sb = new StringBuilder();
-        sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+        sb.append('[');
         boolean z = true;
         while (it.hasNext()) {
             if (!z) {
@@ -168,7 +166,7 @@ public final class Iterators {
             sb.append(it.next());
             z = false;
         }
-        sb.append(AbstractJsonLexerKt.END_LIST);
+        sb.append(']');
         return sb.toString();
     }
 
@@ -187,7 +185,7 @@ public final class Iterators {
         if (it.hasNext()) {
             sb.append(", ...");
         }
-        sb.append(Typography.greater);
+        sb.append('>');
         throw new IllegalArgumentException(sb.toString());
     }
 
@@ -421,7 +419,7 @@ public final class Iterators {
         while (it.hasNext()) {
             T next = it.next();
             if (predicate.apply(next)) {
-                return Optional.m1490of(next);
+                return Optional.of(next);
             }
         }
         return Optional.absent();

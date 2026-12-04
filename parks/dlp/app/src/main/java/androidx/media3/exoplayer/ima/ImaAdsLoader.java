@@ -9,10 +9,10 @@ import androidx.media3.datasource.DataSpec;
 import androidx.media3.exoplayer.ExoPlayer;
 import androidx.media3.exoplayer.source.ads.AdsLoader;
 import androidx.media3.exoplayer.source.ads.AdsMediaSource;
-import com.google.ads.interactivemedia.p034v3.api.ImaSdkSettings;
+import com.google.ads.interactivemedia.v3.api.ImaSdkSettings;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class ImaAdsLoader implements AdsLoader {
     private final ImaSdkSettings imaSdkSettings;
 

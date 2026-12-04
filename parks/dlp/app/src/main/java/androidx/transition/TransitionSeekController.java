@@ -3,10 +3,10 @@ package androidx.transition;
 import androidx.annotation.FloatRange;
 import androidx.annotation.IntRange;
 import androidx.annotation.NonNull;
-import androidx.camera.video.AudioStats;
 import androidx.core.util.Consumer;
+import com.brentvatne.exoplayer.ReactExoplayerView;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public interface TransitionSeekController {
     void addOnProgressChangedListener(@NonNull Consumer<TransitionSeekController> consumer);
 
@@ -16,7 +16,7 @@ public interface TransitionSeekController {
 
     void animateToStart(@NonNull Runnable runnable);
 
-    @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d)
+    @FloatRange(from = 0.0d, to = ReactExoplayerView.DEFAULT_MAX_HEAP_ALLOCATION_PERCENT)
     float getCurrentFraction();
 
     @IntRange(from = 0)
@@ -31,7 +31,7 @@ public interface TransitionSeekController {
 
     void removeOnReadyListener(@NonNull Consumer<TransitionSeekController> consumer);
 
-    void setCurrentFraction(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d) float f);
+    void setCurrentFraction(@FloatRange(from = 0.0d, to = ReactExoplayerView.DEFAULT_MAX_HEAP_ALLOCATION_PERCENT) float f);
 
     void setCurrentPlayTimeMillis(@IntRange(from = 0) long j);
 }

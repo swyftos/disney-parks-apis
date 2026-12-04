@@ -7,7 +7,7 @@ import com.google.common.base.Preconditions;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import com.google.errorprone.annotations.DoNotCall;
 import com.google.errorprone.annotations.DoNotMock;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
+import com.tagcommander.lib.p000serverside.schemas.TCEventPropertiesNames;
 import java.io.InvalidObjectException;
 import java.io.ObjectInputStream;
 import java.io.Serializable;
@@ -21,7 +21,7 @@ import java.util.Objects;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible(emulated = true)
 public abstract class ImmutableMultimap<K, V> extends BaseImmutableMultimap implements Serializable {
 
@@ -65,34 +65,28 @@ public abstract class ImmutableMultimap<K, V> extends BaseImmutableMultimap impl
         return super.toString();
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableMultimap<K, V> m1546of() {
-        return ImmutableListMultimap.m1529of();
+    public static <K, V> ImmutableMultimap<K, V> of() {
+        return ImmutableListMultimap.of();
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableMultimap<K, V> m1547of(K k, V v) {
-        return ImmutableListMultimap.m1530of((Object) k, (Object) v);
+    public static <K, V> ImmutableMultimap<K, V> of(K k, V v) {
+        return ImmutableListMultimap.of((Object) k, (Object) v);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableMultimap<K, V> m1548of(K k, V v, K k2, V v2) {
-        return ImmutableListMultimap.m1531of((Object) k, (Object) v, (Object) k2, (Object) v2);
+    public static <K, V> ImmutableMultimap<K, V> of(K k, V v, K k2, V v2) {
+        return ImmutableListMultimap.of((Object) k, (Object) v, (Object) k2, (Object) v2);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableMultimap<K, V> m1549of(K k, V v, K k2, V v2, K k3, V v3) {
-        return ImmutableListMultimap.m1532of((Object) k, (Object) v, (Object) k2, (Object) v2, (Object) k3, (Object) v3);
+    public static <K, V> ImmutableMultimap<K, V> of(K k, V v, K k2, V v2, K k3, V v3) {
+        return ImmutableListMultimap.of((Object) k, (Object) v, (Object) k2, (Object) v2, (Object) k3, (Object) v3);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableMultimap<K, V> m1550of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4) {
-        return ImmutableListMultimap.m1533of((Object) k, (Object) v, (Object) k2, (Object) v2, (Object) k3, (Object) v3, (Object) k4, (Object) v4);
+    public static <K, V> ImmutableMultimap<K, V> of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4) {
+        return ImmutableListMultimap.of((Object) k, (Object) v, (Object) k2, (Object) v2, (Object) k3, (Object) v3, (Object) k4, (Object) v4);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableMultimap<K, V> m1551of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5) {
-        return ImmutableListMultimap.m1534of((Object) k, (Object) v, (Object) k2, (Object) v2, (Object) k3, (Object) v3, (Object) k4, (Object) v4, (Object) k5, (Object) v5);
+    public static <K, V> ImmutableMultimap<K, V> of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5) {
+        return ImmutableListMultimap.of((Object) k, (Object) v, (Object) k2, (Object) v2, (Object) k3, (Object) v3, (Object) k4, (Object) v4, (Object) k5, (Object) v5);
     }
 
     public static <K, V> Builder<K, V> builder() {

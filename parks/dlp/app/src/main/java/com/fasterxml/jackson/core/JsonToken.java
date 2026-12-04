@@ -1,6 +1,6 @@
 package com.fasterxml.jackson.core;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public enum JsonToken {
     NOT_AVAILABLE(null, -1),
     START_OBJECT("{", 1),
@@ -55,8 +55,7 @@ public enum JsonToken {
         this._isScalar = z;
     }
 
-    /* JADX INFO: renamed from: id */
-    public final int m1413id() {
+    public final int id() {
         return this._id;
     }
 

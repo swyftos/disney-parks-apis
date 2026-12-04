@@ -4,17 +4,15 @@ import java.math.BigInteger;
 import org.bouncycastle.math.raw.Nat;
 import org.bouncycastle.util.Integers;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class DHPublicKeyParameters extends DHKeyParameters {
     private static final BigInteger ONE = BigInteger.valueOf(1);
     private static final BigInteger TWO = BigInteger.valueOf(2);
-
-    /* JADX INFO: renamed from: y */
-    private BigInteger f4546y;
+    private BigInteger y;
 
     public DHPublicKeyParameters(BigInteger bigInteger, DHParameters dHParameters) {
         super(false, dHParameters);
-        this.f4546y = validate(bigInteger, dHParameters);
+        this.y = validate(bigInteger, dHParameters);
     }
 
     private static int legendre(BigInteger bigInteger, BigInteger bigInteger2) {
@@ -85,15 +83,15 @@ public class DHPublicKeyParameters extends DHKeyParameters {
 
     @Override // org.bouncycastle.crypto.params.DHKeyParameters
     public boolean equals(Object obj) {
-        return (obj instanceof DHPublicKeyParameters) && ((DHPublicKeyParameters) obj).getY().equals(this.f4546y) && super.equals(obj);
+        return (obj instanceof DHPublicKeyParameters) && ((DHPublicKeyParameters) obj).getY().equals(this.y) && super.equals(obj);
     }
 
     public BigInteger getY() {
-        return this.f4546y;
+        return this.y;
     }
 
     @Override // org.bouncycastle.crypto.params.DHKeyParameters
     public int hashCode() {
-        return super.hashCode() ^ this.f4546y.hashCode();
+        return super.hashCode() ^ this.y.hashCode();
     }
 }

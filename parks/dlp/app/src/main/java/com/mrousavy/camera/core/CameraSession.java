@@ -13,13 +13,11 @@ import androidx.camera.lifecycle.ProcessCameraProvider;
 import androidx.camera.video.Recorder;
 import androidx.camera.video.Recording;
 import androidx.camera.video.VideoCapture;
-import androidx.constraintlayout.core.motion.utils.TypedValues;
 import androidx.core.content.ContextCompat;
 import androidx.lifecycle.Lifecycle;
 import androidx.lifecycle.LifecycleEventObserver;
 import androidx.lifecycle.LifecycleOwner;
 import androidx.lifecycle.LifecycleRegistry;
-import androidx.media3.common.MimeTypes;
 import com.facebook.react.bridge.UiThreadUtil;
 import com.google.common.util.concurrent.ListenableFuture;
 import com.google.firebase.messaging.Constants;
@@ -28,12 +26,12 @@ import com.mrousavy.camera.core.extensions.ListenableFuture_awaitKt;
 import com.mrousavy.camera.core.types.Orientation;
 import com.mrousavy.camera.core.types.ShutterType;
 import com.mrousavy.camera.frameprocessors.Frame;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
-import com.urbanairship.reactnative.ReactMessageView;
+import com.tagcommander.lib.p000serverside.schemas.TCEventPropertiesNames;
 import java.io.Closeable;
 import java.util.List;
 import java.util.concurrent.Executor;
 import kotlin.Metadata;
+import kotlin.NoWhenBranchMatchedException;
 import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
@@ -48,8 +46,8 @@ import kotlinx.coroutines.sync.MutexKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes4.dex */
-@Metadata(m1835d1 = {"\u0000Î\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\r\u0018\u0000 \u0086\u00012\u00020\u00012\u00020\u00022\u00020\u0003:\u0004\u0086\u0001\u0087\u0001B\u0017\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007¢\u0006\u0004\b\b\u0010\tJ\b\u0010r\u001a\u00020sH\u0016J1\u0010x\u001a\u00020s2!\u0010y\u001a\u001d\u0012\u0013\u0012\u00110\u000f¢\u0006\f\b{\u0012\b\b|\u0012\u0004\b\b(\u000e\u0012\u0004\u0012\u00020s0zH\u0087@¢\u0006\u0002\u0010}J\r\u0010~\u001a\u00020sH\u0000¢\u0006\u0002\b\u007fJ\u000f\u0010\u0080\u0001\u001a\u00020sH\u0000¢\u0006\u0003\b\u0081\u0001J\u0011\u0010\u0082\u0001\u001a\u00020s2\u0006\u0010n\u001a\u00020oH\u0016J\u0012\u0010\u0083\u0001\u001a\u00020s2\u0007\u0010\u0084\u0001\u001a\u00020oH\u0016J\t\u0010\u0085\u0001\u001a\u00020sH\u0002R\u0014\u0010\u0004\u001a\u00020\u0005X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0014\u0010\u0006\u001a\u00020\u0007X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u001c\u0010\u000e\u001a\u0004\u0018\u00010\u000fX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0010\u0010\u0011\"\u0004\b\u0012\u0010\u0013R\u001a\u0010\u0014\u001a\b\u0012\u0004\u0012\u00020\u00160\u0015X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\u0018R\u001c\u0010\u0019\u001a\u0004\u0018\u00010\u001aX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001b\u0010\u001c\"\u0004\b\u001d\u0010\u001eR\u001c\u0010\u001f\u001a\u0004\u0018\u00010 X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b!\u0010\"\"\u0004\b#\u0010$R\u001c\u0010%\u001a\u0004\u0018\u00010&X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b'\u0010(\"\u0004\b)\u0010*R\"\u0010+\u001a\n\u0012\u0004\u0012\u00020-\u0018\u00010,X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b.\u0010/\"\u0004\b0\u00101R\u001c\u00102\u001a\u0004\u0018\u000103X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b4\u00105\"\u0004\b6\u00107R\u001c\u00108\u001a\u0004\u0018\u000103X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b9\u00105\"\u0004\b:\u00107R \u0010;\u001a\b\u0012\u0004\u0012\u00020=0<X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b>\u0010?\"\u0004\b@\u0010AR\u0014\u0010B\u001a\u00020CX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\bD\u0010ER\u0014\u0010F\u001a\u00020GX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\bH\u0010IR\u001c\u0010J\u001a\u0004\u0018\u00010-X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bK\u0010L\"\u0004\bM\u0010NR\u0014\u0010O\u001a\u00020PX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\bQ\u0010RR\u001a\u0010S\u001a\u00020TX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bU\u0010V\"\u0004\bW\u0010XR\u0014\u0010Y\u001a\u00020ZX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b[\u0010\\R\u001c\u0010]\u001a\u0004\u0018\u00010^X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b_\u0010`\"\u0004\ba\u0010bR\u001a\u0010c\u001a\u00020TX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bd\u0010V\"\u0004\be\u0010XR\u0014\u0010f\u001a\u00020gX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\bh\u0010iR\u0014\u0010j\u001a\u00020kX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\bl\u0010mR\u0011\u0010n\u001a\u00020o8F¢\u0006\u0006\u001a\u0004\bp\u0010qR\u0014\u0010t\u001a\u00020u8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\bv\u0010w¨\u0006\u0088\u0001"}, m1836d2 = {"Lcom/mrousavy/camera/core/CameraSession;", "Ljava/io/Closeable;", "Landroidx/lifecycle/LifecycleOwner;", "Lcom/mrousavy/camera/core/OrientationManager$Callback;", "context", "Landroid/content/Context;", "callback", "Lcom/mrousavy/camera/core/CameraSession$Callback;", "<init>", "(Landroid/content/Context;Lcom/mrousavy/camera/core/CameraSession$Callback;)V", "getContext$react_native_vision_camera_release", "()Landroid/content/Context;", "getCallback$react_native_vision_camera_release", "()Lcom/mrousavy/camera/core/CameraSession$Callback;", "configuration", "Lcom/mrousavy/camera/core/CameraConfiguration;", "getConfiguration$react_native_vision_camera_release", "()Lcom/mrousavy/camera/core/CameraConfiguration;", "setConfiguration$react_native_vision_camera_release", "(Lcom/mrousavy/camera/core/CameraConfiguration;)V", "cameraProvider", "Lcom/google/common/util/concurrent/ListenableFuture;", "Landroidx/camera/lifecycle/ProcessCameraProvider;", "getCameraProvider$react_native_vision_camera_release", "()Lcom/google/common/util/concurrent/ListenableFuture;", "camera", "Landroidx/camera/core/Camera;", "getCamera$react_native_vision_camera_release", "()Landroidx/camera/core/Camera;", "setCamera$react_native_vision_camera_release", "(Landroidx/camera/core/Camera;)V", "previewOutput", "Landroidx/camera/core/Preview;", "getPreviewOutput$react_native_vision_camera_release", "()Landroidx/camera/core/Preview;", "setPreviewOutput$react_native_vision_camera_release", "(Landroidx/camera/core/Preview;)V", "photoOutput", "Landroidx/camera/core/ImageCapture;", "getPhotoOutput$react_native_vision_camera_release", "()Landroidx/camera/core/ImageCapture;", "setPhotoOutput$react_native_vision_camera_release", "(Landroidx/camera/core/ImageCapture;)V", "videoOutput", "Landroidx/camera/video/VideoCapture;", "Landroidx/camera/video/Recorder;", "getVideoOutput$react_native_vision_camera_release", "()Landroidx/camera/video/VideoCapture;", "setVideoOutput$react_native_vision_camera_release", "(Landroidx/camera/video/VideoCapture;)V", "frameProcessorOutput", "Landroidx/camera/core/ImageAnalysis;", "getFrameProcessorOutput$react_native_vision_camera_release", "()Landroidx/camera/core/ImageAnalysis;", "setFrameProcessorOutput$react_native_vision_camera_release", "(Landroidx/camera/core/ImageAnalysis;)V", "codeScannerOutput", "getCodeScannerOutput$react_native_vision_camera_release", "setCodeScannerOutput$react_native_vision_camera_release", "currentUseCases", "", "Landroidx/camera/core/UseCase;", "getCurrentUseCases$react_native_vision_camera_release", "()Ljava/util/List;", "setCurrentUseCases$react_native_vision_camera_release", "(Ljava/util/List;)V", "metadataProvider", "Lcom/mrousavy/camera/core/MetadataProvider;", "getMetadataProvider$react_native_vision_camera_release", "()Lcom/mrousavy/camera/core/MetadataProvider;", "orientationManager", "Lcom/mrousavy/camera/core/OrientationManager;", "getOrientationManager$react_native_vision_camera_release", "()Lcom/mrousavy/camera/core/OrientationManager;", "recorderOutput", "getRecorderOutput$react_native_vision_camera_release", "()Landroidx/camera/video/Recorder;", "setRecorderOutput$react_native_vision_camera_release", "(Landroidx/camera/video/Recorder;)V", "mutex", "Lkotlinx/coroutines/sync/Mutex;", "getMutex$react_native_vision_camera_release", "()Lkotlinx/coroutines/sync/Mutex;", "isDestroyed", "", "isDestroyed$react_native_vision_camera_release", "()Z", "setDestroyed$react_native_vision_camera_release", "(Z)V", "lifecycleRegistry", "Landroidx/lifecycle/LifecycleRegistry;", "getLifecycleRegistry$react_native_vision_camera_release", "()Landroidx/lifecycle/LifecycleRegistry;", "recording", "Landroidx/camera/video/Recording;", "getRecording$react_native_vision_camera_release", "()Landroidx/camera/video/Recording;", "setRecording$react_native_vision_camera_release", "(Landroidx/camera/video/Recording;)V", "isRecordingCanceled", "isRecordingCanceled$react_native_vision_camera_release", "setRecordingCanceled$react_native_vision_camera_release", "audioManager", "Landroid/media/AudioManager;", "getAudioManager$react_native_vision_camera_release", "()Landroid/media/AudioManager;", "mainExecutor", "Ljava/util/concurrent/Executor;", "getMainExecutor$react_native_vision_camera_release", "()Ljava/util/concurrent/Executor;", "outputOrientation", "Lcom/mrousavy/camera/core/types/Orientation;", "getOutputOrientation", "()Lcom/mrousavy/camera/core/types/Orientation;", ReactMessageView.EVENT_CLOSE, "", TCEventPropertiesNames.TCL_LIFECYCLE, "Landroidx/lifecycle/Lifecycle;", "getLifecycle", "()Landroidx/lifecycle/Lifecycle;", "configure", "lambda", "Lkotlin/Function1;", "Lkotlin/ParameterName;", "name", "(Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "checkCameraPermission", "checkCameraPermission$react_native_vision_camera_release", "checkMicrophonePermission", "checkMicrophonePermission$react_native_vision_camera_release", "onOutputOrientationChanged", "onPreviewOrientationChanged", "previewOrientation", "configureOrientation", "Companion", "Callback", "react-native-vision-camera_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
+@Metadata(d1 = {"\u0000Î\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\r\u0018\u0000 \u0086\u00012\u00020\u00012\u00020\u00022\u00020\u0003:\u0004\u0086\u0001\u0087\u0001B\u0017\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007¢\u0006\u0004\b\b\u0010\tJ\b\u0010r\u001a\u00020sH\u0016J1\u0010x\u001a\u00020s2!\u0010y\u001a\u001d\u0012\u0013\u0012\u00110\u000f¢\u0006\f\b{\u0012\b\b|\u0012\u0004\b\b(\u000e\u0012\u0004\u0012\u00020s0zH\u0087@¢\u0006\u0002\u0010}J\r\u0010~\u001a\u00020sH\u0000¢\u0006\u0002\b\u007fJ\u000f\u0010\u0080\u0001\u001a\u00020sH\u0000¢\u0006\u0003\b\u0081\u0001J\u0011\u0010\u0082\u0001\u001a\u00020s2\u0006\u0010n\u001a\u00020oH\u0016J\u0012\u0010\u0083\u0001\u001a\u00020s2\u0007\u0010\u0084\u0001\u001a\u00020oH\u0016J\t\u0010\u0085\u0001\u001a\u00020sH\u0002R\u0014\u0010\u0004\u001a\u00020\u0005X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0014\u0010\u0006\u001a\u00020\u0007X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u001c\u0010\u000e\u001a\u0004\u0018\u00010\u000fX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0010\u0010\u0011\"\u0004\b\u0012\u0010\u0013R\u001a\u0010\u0014\u001a\b\u0012\u0004\u0012\u00020\u00160\u0015X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\u0018R\u001c\u0010\u0019\u001a\u0004\u0018\u00010\u001aX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001b\u0010\u001c\"\u0004\b\u001d\u0010\u001eR\u001c\u0010\u001f\u001a\u0004\u0018\u00010 X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b!\u0010\"\"\u0004\b#\u0010$R\u001c\u0010%\u001a\u0004\u0018\u00010&X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b'\u0010(\"\u0004\b)\u0010*R\"\u0010+\u001a\n\u0012\u0004\u0012\u00020-\u0018\u00010,X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b.\u0010/\"\u0004\b0\u00101R\u001c\u00102\u001a\u0004\u0018\u000103X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b4\u00105\"\u0004\b6\u00107R\u001c\u00108\u001a\u0004\u0018\u000103X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b9\u00105\"\u0004\b:\u00107R \u0010;\u001a\b\u0012\u0004\u0012\u00020=0<X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b>\u0010?\"\u0004\b@\u0010AR\u0014\u0010B\u001a\u00020CX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\bD\u0010ER\u0014\u0010F\u001a\u00020GX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\bH\u0010IR\u001c\u0010J\u001a\u0004\u0018\u00010-X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bK\u0010L\"\u0004\bM\u0010NR\u0014\u0010O\u001a\u00020PX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\bQ\u0010RR\u001a\u0010S\u001a\u00020TX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bU\u0010V\"\u0004\bW\u0010XR\u0014\u0010Y\u001a\u00020ZX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b[\u0010\\R\u001c\u0010]\u001a\u0004\u0018\u00010^X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b_\u0010`\"\u0004\ba\u0010bR\u001a\u0010c\u001a\u00020TX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bd\u0010V\"\u0004\be\u0010XR\u0014\u0010f\u001a\u00020gX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\bh\u0010iR\u0014\u0010j\u001a\u00020kX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\bl\u0010mR\u0011\u0010n\u001a\u00020o8F¢\u0006\u0006\u001a\u0004\bp\u0010qR\u0014\u0010t\u001a\u00020u8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\bv\u0010w¨\u0006\u0088\u0001"}, d2 = {"Lcom/mrousavy/camera/core/CameraSession;", "Ljava/io/Closeable;", "Landroidx/lifecycle/LifecycleOwner;", "Lcom/mrousavy/camera/core/OrientationManager$Callback;", TCEventPropertiesNames.TCE_CONTEXT, "Landroid/content/Context;", "callback", "Lcom/mrousavy/camera/core/CameraSession$Callback;", "<init>", "(Landroid/content/Context;Lcom/mrousavy/camera/core/CameraSession$Callback;)V", "getContext$react_native_vision_camera_release", "()Landroid/content/Context;", "getCallback$react_native_vision_camera_release", "()Lcom/mrousavy/camera/core/CameraSession$Callback;", "configuration", "Lcom/mrousavy/camera/core/CameraConfiguration;", "getConfiguration$react_native_vision_camera_release", "()Lcom/mrousavy/camera/core/CameraConfiguration;", "setConfiguration$react_native_vision_camera_release", "(Lcom/mrousavy/camera/core/CameraConfiguration;)V", "cameraProvider", "Lcom/google/common/util/concurrent/ListenableFuture;", "Landroidx/camera/lifecycle/ProcessCameraProvider;", "getCameraProvider$react_native_vision_camera_release", "()Lcom/google/common/util/concurrent/ListenableFuture;", "camera", "Landroidx/camera/core/Camera;", "getCamera$react_native_vision_camera_release", "()Landroidx/camera/core/Camera;", "setCamera$react_native_vision_camera_release", "(Landroidx/camera/core/Camera;)V", "previewOutput", "Landroidx/camera/core/Preview;", "getPreviewOutput$react_native_vision_camera_release", "()Landroidx/camera/core/Preview;", "setPreviewOutput$react_native_vision_camera_release", "(Landroidx/camera/core/Preview;)V", "photoOutput", "Landroidx/camera/core/ImageCapture;", "getPhotoOutput$react_native_vision_camera_release", "()Landroidx/camera/core/ImageCapture;", "setPhotoOutput$react_native_vision_camera_release", "(Landroidx/camera/core/ImageCapture;)V", "videoOutput", "Landroidx/camera/video/VideoCapture;", "Landroidx/camera/video/Recorder;", "getVideoOutput$react_native_vision_camera_release", "()Landroidx/camera/video/VideoCapture;", "setVideoOutput$react_native_vision_camera_release", "(Landroidx/camera/video/VideoCapture;)V", "frameProcessorOutput", "Landroidx/camera/core/ImageAnalysis;", "getFrameProcessorOutput$react_native_vision_camera_release", "()Landroidx/camera/core/ImageAnalysis;", "setFrameProcessorOutput$react_native_vision_camera_release", "(Landroidx/camera/core/ImageAnalysis;)V", "codeScannerOutput", "getCodeScannerOutput$react_native_vision_camera_release", "setCodeScannerOutput$react_native_vision_camera_release", "currentUseCases", "", "Landroidx/camera/core/UseCase;", "getCurrentUseCases$react_native_vision_camera_release", "()Ljava/util/List;", "setCurrentUseCases$react_native_vision_camera_release", "(Ljava/util/List;)V", "metadataProvider", "Lcom/mrousavy/camera/core/MetadataProvider;", "getMetadataProvider$react_native_vision_camera_release", "()Lcom/mrousavy/camera/core/MetadataProvider;", "orientationManager", "Lcom/mrousavy/camera/core/OrientationManager;", "getOrientationManager$react_native_vision_camera_release", "()Lcom/mrousavy/camera/core/OrientationManager;", "recorderOutput", "getRecorderOutput$react_native_vision_camera_release", "()Landroidx/camera/video/Recorder;", "setRecorderOutput$react_native_vision_camera_release", "(Landroidx/camera/video/Recorder;)V", "mutex", "Lkotlinx/coroutines/sync/Mutex;", "getMutex$react_native_vision_camera_release", "()Lkotlinx/coroutines/sync/Mutex;", "isDestroyed", "", "isDestroyed$react_native_vision_camera_release", "()Z", "setDestroyed$react_native_vision_camera_release", "(Z)V", "lifecycleRegistry", "Landroidx/lifecycle/LifecycleRegistry;", "getLifecycleRegistry$react_native_vision_camera_release", "()Landroidx/lifecycle/LifecycleRegistry;", "recording", "Landroidx/camera/video/Recording;", "getRecording$react_native_vision_camera_release", "()Landroidx/camera/video/Recording;", "setRecording$react_native_vision_camera_release", "(Landroidx/camera/video/Recording;)V", "isRecordingCanceled", "isRecordingCanceled$react_native_vision_camera_release", "setRecordingCanceled$react_native_vision_camera_release", "audioManager", "Landroid/media/AudioManager;", "getAudioManager$react_native_vision_camera_release", "()Landroid/media/AudioManager;", "mainExecutor", "Ljava/util/concurrent/Executor;", "getMainExecutor$react_native_vision_camera_release", "()Ljava/util/concurrent/Executor;", "outputOrientation", "Lcom/mrousavy/camera/core/types/Orientation;", "getOutputOrientation", "()Lcom/mrousavy/camera/core/types/Orientation;", "close", "", TCEventPropertiesNames.TCL_LIFECYCLE, "Landroidx/lifecycle/Lifecycle;", "getLifecycle", "()Landroidx/lifecycle/Lifecycle;", "configure", "lambda", "Lkotlin/Function1;", "Lkotlin/ParameterName;", "name", "(Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "checkCameraPermission", "checkCameraPermission$react_native_vision_camera_release", "checkMicrophonePermission", "checkMicrophonePermission$react_native_vision_camera_release", "onOutputOrientationChanged", "onPreviewOrientationChanged", "previewOrientation", "configureOrientation", "Companion", "Callback", "react-native-vision-camera_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nCameraSession.kt\nKotlin\n*S Kotlin\n*F\n+ 1 CameraSession.kt\ncom/mrousavy/camera/core/CameraSession\n+ 2 runOnUiThread.kt\ncom/mrousavy/camera/core/utils/RunOnUiThreadKt\n+ 3 Mutex.kt\nkotlinx/coroutines/sync/MutexKt\n*L\n1#1,226:1\n24#2,9:227\n116#3,11:236\n*S KotlinDebug\n*F\n+ 1 CameraSession.kt\ncom/mrousavy/camera/core/CameraSession\n*L\n88#1:227,9\n115#1:236,11\n*E\n"})
 public final class CameraSession implements Closeable, LifecycleOwner, OrientationManager.Callback {
 
@@ -77,7 +75,7 @@ public final class CameraSession implements Closeable, LifecycleOwner, Orientati
     private Recording recording;
     private VideoCapture videoOutput;
 
-    @Metadata(m1835d1 = {"\u0000@\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u0003\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bf\u0018\u00002\u00020\u0001J\u0010\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H&J\u0010\u0010\u0006\u001a\u00020\u00032\u0006\u0010\u0007\u001a\u00020\bH&J\b\u0010\t\u001a\u00020\u0003H&J\b\u0010\n\u001a\u00020\u0003H&J\b\u0010\u000b\u001a\u00020\u0003H&J\u0010\u0010\f\u001a\u00020\u00032\u0006\u0010\r\u001a\u00020\u000eH&J\u0010\u0010\u000f\u001a\u00020\u00032\u0006\u0010\u0010\u001a\u00020\u0011H&J\u0010\u0010\u0012\u001a\u00020\u00032\u0006\u0010\u0013\u001a\u00020\u0011H&J\u001e\u0010\u0014\u001a\u00020\u00032\f\u0010\u0015\u001a\b\u0012\u0004\u0012\u00020\u00170\u00162\u0006\u0010\u0018\u001a\u00020\u0019H&¨\u0006\u001a"}, m1836d2 = {"Lcom/mrousavy/camera/core/CameraSession$Callback;", "", "onError", "", Constants.IPC_BUNDLE_KEY_SEND_ERROR, "", "onFrame", TypedValues.AttributesType.S_FRAME, "Lcom/mrousavy/camera/frameprocessors/Frame;", "onInitialized", "onStarted", "onStopped", "onShutter", "type", "Lcom/mrousavy/camera/core/types/ShutterType;", "onOutputOrientationChanged", "outputOrientation", "Lcom/mrousavy/camera/core/types/Orientation;", "onPreviewOrientationChanged", "previewOrientation", "onCodeScanned", "codes", "", "Lcom/google/mlkit/vision/barcode/common/Barcode;", "scannerFrame", "Lcom/mrousavy/camera/core/CodeScannerFrame;", "react-native-vision-camera_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000@\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u0003\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bf\u0018\u00002\u00020\u0001J\u0010\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H&J\u0010\u0010\u0006\u001a\u00020\u00032\u0006\u0010\u0007\u001a\u00020\bH&J\b\u0010\t\u001a\u00020\u0003H&J\b\u0010\n\u001a\u00020\u0003H&J\b\u0010\u000b\u001a\u00020\u0003H&J\u0010\u0010\f\u001a\u00020\u00032\u0006\u0010\r\u001a\u00020\u000eH&J\u0010\u0010\u000f\u001a\u00020\u00032\u0006\u0010\u0010\u001a\u00020\u0011H&J\u0010\u0010\u0012\u001a\u00020\u00032\u0006\u0010\u0013\u001a\u00020\u0011H&J\u001e\u0010\u0014\u001a\u00020\u00032\f\u0010\u0015\u001a\b\u0012\u0004\u0012\u00020\u00170\u00162\u0006\u0010\u0018\u001a\u00020\u0019H&¨\u0006\u001a"}, d2 = {"Lcom/mrousavy/camera/core/CameraSession$Callback;", "", "onError", "", Constants.IPC_BUNDLE_KEY_SEND_ERROR, "", "onFrame", "frame", "Lcom/mrousavy/camera/frameprocessors/Frame;", "onInitialized", "onStarted", "onStopped", "onShutter", "type", "Lcom/mrousavy/camera/core/types/ShutterType;", "onOutputOrientationChanged", "outputOrientation", "Lcom/mrousavy/camera/core/types/Orientation;", "onPreviewOrientationChanged", "previewOrientation", "onCodeScanned", "codes", "", "Lcom/google/mlkit/vision/barcode/common/Barcode;", "scannerFrame", "Lcom/mrousavy/camera/core/CodeScannerFrame;", "react-native-vision-camera_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
     public interface Callback {
         void onCodeScanned(@NotNull List<? extends Barcode> codes, @NotNull CodeScannerFrame scannerFrame);
 
@@ -98,8 +96,8 @@ public final class CameraSession implements Closeable, LifecycleOwner, Orientati
         void onStopped();
     }
 
-    /* JADX INFO: renamed from: com.mrousavy.camera.core.CameraSession$configure$1 */
-    static final class C45061 extends ContinuationImpl {
+    /* JADX INFO: renamed from: com.mrousavy.camera.core.CameraSession$configure$1, reason: invalid class name and case insensitive filesystem */
+    static final class C00631 extends ContinuationImpl {
         Object L$0;
         Object L$1;
         Object L$2;
@@ -107,11 +105,10 @@ public final class CameraSession implements Closeable, LifecycleOwner, Orientati
         int label;
         /* synthetic */ Object result;
 
-        C45061(Continuation continuation) {
+        C00631(Continuation continuation) {
             super(continuation);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             this.result = obj;
             this.label |= Integer.MIN_VALUE;
@@ -120,18 +117,18 @@ public final class CameraSession implements Closeable, LifecycleOwner, Orientati
     }
 
     public CameraSession(@NotNull Context context, @NotNull Callback callback) {
-        Intrinsics.checkNotNullParameter(context, "context");
+        Intrinsics.checkNotNullParameter(context, TCEventPropertiesNames.TCE_CONTEXT);
         Intrinsics.checkNotNullParameter(callback, "callback");
         this.context = context;
         this.callback = callback;
-        this.cameraProvider = ProcessCameraProvider.INSTANCE.getInstance(context);
+        this.cameraProvider = ProcessCameraProvider.Companion.getInstance(context);
         this.currentUseCases = CollectionsKt.emptyList();
         this.metadataProvider = new MetadataProvider(context);
         this.orientationManager = new OrientationManager(context, this);
-        this.mutex = MutexKt.Mutex$default(false, 1, null);
+        this.mutex = MutexKt.Mutex$default(false, 1, (Object) null);
         LifecycleRegistry lifecycleRegistry = new LifecycleRegistry(this);
         this.lifecycleRegistry = lifecycleRegistry;
-        Object systemService = context.getSystemService(MimeTypes.BASE_TYPE_AUDIO);
+        Object systemService = context.getSystemService("audio");
         Intrinsics.checkNotNull(systemService, "null cannot be cast to non-null type android.media.AudioManager");
         this.audioManager = (AudioManager) systemService;
         Executor mainExecutor = ContextCompat.getMainExecutor(context);
@@ -139,9 +136,8 @@ public final class CameraSession implements Closeable, LifecycleOwner, Orientati
         this.mainExecutor = mainExecutor;
         lifecycleRegistry.setCurrentState(Lifecycle.State.CREATED);
         getLifecycle().addObserver(new LifecycleEventObserver() { // from class: com.mrousavy.camera.core.CameraSession.1
-            @Override // androidx.lifecycle.LifecycleEventObserver
             public void onStateChanged(LifecycleOwner source, Lifecycle.Event event) {
-                Intrinsics.checkNotNullParameter(source, "source");
+                Intrinsics.checkNotNullParameter(source, Constants.ScionAnalytics.PARAM_SOURCE);
                 Intrinsics.checkNotNullParameter(event, "event");
                 Log.i(CameraSession.TAG, "Camera Lifecycle changed to " + event.getTargetState() + "!");
             }
@@ -340,7 +336,6 @@ public final class CameraSession implements Closeable, LifecycleOwner, Orientati
         }
     }
 
-    @Override // androidx.lifecycle.LifecycleOwner
     @NotNull
     public Lifecycle getLifecycle() {
         return this.lifecycleRegistry;
@@ -364,7 +359,7 @@ public final class CameraSession implements Closeable, LifecycleOwner, Orientati
     @MainThread
     @Nullable
     public final Object configure(@NotNull Function1<? super CameraConfiguration, Unit> function1, @NotNull Continuation<? super Unit> continuation) throws Throwable {
-        C45061 c45061;
+        C00631 c00631;
         Mutex mutex;
         Function1<? super CameraConfiguration, Unit> function2;
         ProcessCameraProvider processCameraProvider;
@@ -374,20 +369,20 @@ public final class CameraSession implements Closeable, LifecycleOwner, Orientati
         CameraConfiguration.Difference difference2;
         Mutex mutex2;
         CameraConfiguration cameraConfiguration;
-        if (continuation instanceof C45061) {
-            c45061 = (C45061) continuation;
-            int i = c45061.label;
+        if (continuation instanceof C00631) {
+            c00631 = (C00631) continuation;
+            int i = c00631.label;
             if ((i & Integer.MIN_VALUE) != 0) {
-                c45061.label = i - Integer.MIN_VALUE;
+                c00631.label = i - Integer.MIN_VALUE;
             } else {
-                c45061 = new C45061(continuation);
+                c00631 = new C00631(continuation);
             }
         } else {
-            c45061 = new C45061(continuation);
+            c00631 = new C00631(continuation);
         }
-        Object objAwait = c45061.result;
+        Object objAwait = c00631.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i2 = c45061.label;
+        int i2 = c00631.label;
         try {
             if (i2 == 0) {
                 ResultKt.throwOnFailure(objAwait);
@@ -397,10 +392,10 @@ public final class CameraSession implements Closeable, LifecycleOwner, Orientati
                 Log.i(TAG, "configure { ... }: Waiting for lock...");
                 ListenableFuture listenableFuture = this.cameraProvider;
                 Executor executor = this.mainExecutor;
-                c45061.L$0 = this;
-                c45061.L$1 = function1;
-                c45061.label = 1;
-                objAwait = ListenableFuture_awaitKt.await(listenableFuture, executor, c45061);
+                c00631.L$0 = this;
+                c00631.L$1 = function1;
+                c00631.label = 1;
+                objAwait = ListenableFuture_awaitKt.await(listenableFuture, executor, c00631);
                 if (objAwait == coroutine_suspended) {
                     return coroutine_suspended;
                 }
@@ -410,10 +405,10 @@ public final class CameraSession implements Closeable, LifecycleOwner, Orientati
                         if (i2 != 3) {
                             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
                         }
-                        difference2 = (CameraConfiguration.Difference) c45061.L$3;
-                        cameraConfiguration = (CameraConfiguration) c45061.L$2;
-                        mutex2 = (Mutex) c45061.L$1;
-                        cameraSession = (CameraSession) c45061.L$0;
+                        difference2 = (CameraConfiguration.Difference) c00631.L$3;
+                        cameraConfiguration = (CameraConfiguration) c00631.L$2;
+                        mutex2 = (Mutex) c00631.L$1;
+                        cameraSession = (CameraSession) c00631.L$0;
                         try {
                             ResultKt.throwOnFailure(objAwait);
                             cameraConfigurationCopyOf = cameraConfiguration;
@@ -429,7 +424,7 @@ public final class CameraSession implements Closeable, LifecycleOwner, Orientati
                             if (difference2.getLocationChanged()) {
                                 cameraSession.metadataProvider.enableLocationUpdates(cameraConfigurationCopyOf.getEnableLocation());
                             }
-                            Log.i(TAG, "configure { ... }: Completed CameraSession Configuration! (State: " + cameraSession.getLifecycle().getState() + ")");
+                            Log.i(TAG, "configure { ... }: Completed CameraSession Configuration! (State: " + cameraSession.getLifecycle().getCurrentState() + ")");
                         } catch (Throwable th) {
                             th = th;
                             try {
@@ -438,19 +433,19 @@ public final class CameraSession implements Closeable, LifecycleOwner, Orientati
                             } catch (Throwable th2) {
                                 th = th2;
                                 mutex = mutex2;
-                                mutex.unlock(null);
+                                mutex.unlock((Object) null);
                                 throw th;
                             }
                         }
                         mutex = mutex2;
                         Unit unit = Unit.INSTANCE;
-                        mutex.unlock(null);
+                        mutex.unlock((Object) null);
                         return Unit.INSTANCE;
                     }
-                    Mutex mutex3 = (Mutex) c45061.L$3;
-                    processCameraProvider = (ProcessCameraProvider) c45061.L$2;
-                    Function1<? super CameraConfiguration, Unit> function3 = (Function1) c45061.L$1;
-                    CameraSession cameraSession2 = (CameraSession) c45061.L$0;
+                    Mutex mutex3 = (Mutex) c00631.L$3;
+                    processCameraProvider = (ProcessCameraProvider) c00631.L$2;
+                    Function1<? super CameraConfiguration, Unit> function3 = (Function1) c00631.L$1;
+                    CameraSession cameraSession2 = (CameraSession) c00631.L$0;
                     ResultKt.throwOnFailure(objAwait);
                     function2 = function3;
                     mutex = mutex3;
@@ -474,12 +469,12 @@ public final class CameraSession implements Closeable, LifecycleOwner, Orientati
                                         this.configureOrientation();
                                     }
                                     if (difference.getDeviceChanged()) {
-                                        c45061.L$0 = this;
-                                        c45061.L$1 = mutex;
-                                        c45061.L$2 = cameraConfigurationCopyOf;
-                                        c45061.L$3 = difference;
-                                        c45061.label = 3;
-                                        if (CameraSession_ConfigurationKt.configureCamera(this, processCameraProvider, cameraConfigurationCopyOf, c45061) == coroutine_suspended) {
+                                        c00631.L$0 = this;
+                                        c00631.L$1 = mutex;
+                                        c00631.L$2 = cameraConfigurationCopyOf;
+                                        c00631.L$3 = difference;
+                                        c00631.label = 3;
+                                        if (CameraSession_ConfigurationKt.configureCamera(this, processCameraProvider, cameraConfigurationCopyOf, c00631) == coroutine_suspended) {
                                             return coroutine_suspended;
                                         }
                                         cameraSession = this;
@@ -504,7 +499,7 @@ public final class CameraSession implements Closeable, LifecycleOwner, Orientati
                                     if (difference2.getLocationChanged()) {
                                         cameraSession.metadataProvider.enableLocationUpdates(cameraConfigurationCopyOf.getEnableLocation());
                                     }
-                                    Log.i(TAG, "configure { ... }: Completed CameraSession Configuration! (State: " + cameraSession.getLifecycle().getState() + ")");
+                                    Log.i(TAG, "configure { ... }: Completed CameraSession Configuration! (State: " + cameraSession.getLifecycle().getCurrentState() + ")");
                                 } catch (Throwable th3) {
                                     th = th3;
                                     cameraSession = this;
@@ -516,31 +511,31 @@ public final class CameraSession implements Closeable, LifecycleOwner, Orientati
                                 mutex = mutex2;
                             }
                             Unit unit2 = Unit.INSTANCE;
-                            mutex.unlock(null);
+                            mutex.unlock((Object) null);
                             return Unit.INSTANCE;
                         } catch (CameraConfiguration.AbortThrow unused) {
                             Unit unit3 = Unit.INSTANCE;
-                            mutex.unlock(null);
+                            mutex.unlock((Object) null);
                             return unit3;
                         }
                     } catch (Throwable th4) {
                         th = th4;
-                        mutex.unlock(null);
+                        mutex.unlock((Object) null);
                         throw th;
                     }
                 }
-                function1 = (Function1) c45061.L$1;
-                this = (CameraSession) c45061.L$0;
+                function1 = (Function1) c00631.L$1;
+                this = (CameraSession) c00631.L$0;
                 ResultKt.throwOnFailure(objAwait);
             }
             ProcessCameraProvider processCameraProvider2 = (ProcessCameraProvider) objAwait;
             mutex = this.mutex;
-            c45061.L$0 = this;
-            c45061.L$1 = function1;
-            c45061.L$2 = processCameraProvider2;
-            c45061.L$3 = mutex;
-            c45061.label = 2;
-            if (mutex.lock(null, c45061) == coroutine_suspended) {
+            c00631.L$0 = this;
+            c00631.L$1 = function1;
+            c00631.L$2 = processCameraProvider2;
+            c00631.L$3 = mutex;
+            c00631.label = 2;
+            if (mutex.lock((Object) null, c00631) == coroutine_suspended) {
                 return coroutine_suspended;
             }
             function2 = function1;
@@ -561,12 +556,12 @@ public final class CameraSession implements Closeable, LifecycleOwner, Orientati
                     this.configureOrientation();
                 }
                 if (difference.getDeviceChanged()) {
-                    c45061.L$0 = this;
-                    c45061.L$1 = mutex;
-                    c45061.L$2 = cameraConfigurationCopyOf;
-                    c45061.L$3 = difference;
-                    c45061.label = 3;
-                    if (CameraSession_ConfigurationKt.configureCamera(this, processCameraProvider, cameraConfigurationCopyOf, c45061) == coroutine_suspended) {
+                    c00631.L$0 = this;
+                    c00631.L$1 = mutex;
+                    c00631.L$2 = cameraConfigurationCopyOf;
+                    c00631.L$3 = difference;
+                    c00631.label = 3;
+                    if (CameraSession_ConfigurationKt.configureCamera(this, processCameraProvider, cameraConfigurationCopyOf, c00631) == coroutine_suspended) {
                         return coroutine_suspended;
                     }
                     cameraSession = this;
@@ -591,11 +586,11 @@ public final class CameraSession implements Closeable, LifecycleOwner, Orientati
                 if (difference2.getLocationChanged()) {
                     cameraSession.metadataProvider.enableLocationUpdates(cameraConfigurationCopyOf.getEnableLocation());
                 }
-                Log.i(TAG, "configure { ... }: Completed CameraSession Configuration! (State: " + cameraSession.getLifecycle().getState() + ")");
+                Log.i(TAG, "configure { ... }: Completed CameraSession Configuration! (State: " + cameraSession.getLifecycle().getCurrentState() + ")");
                 mutex = mutex2;
             }
             Unit unit4 = Unit.INSTANCE;
-            mutex.unlock(null);
+            mutex.unlock((Object) null);
             return Unit.INSTANCE;
         } catch (Throwable th5) {
             Log.e(TAG, "Failed to get CameraProvider! Error: " + th5.getMessage(), th5);
@@ -616,23 +611,26 @@ public final class CameraSession implements Closeable, LifecycleOwner, Orientati
         }
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
     @Override // com.mrousavy.camera.core.OrientationManager.Callback
-    public void onOutputOrientationChanged(@NotNull Orientation outputOrientation) {
+    public void onOutputOrientationChanged(@NotNull Orientation outputOrientation) throws NoWhenBranchMatchedException {
         Intrinsics.checkNotNullParameter(outputOrientation, "outputOrientation");
         Log.i(TAG, "Output orientation changed! " + outputOrientation);
         configureOrientation();
         this.callback.onOutputOrientationChanged(outputOrientation);
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
     @Override // com.mrousavy.camera.core.OrientationManager.Callback
-    public void onPreviewOrientationChanged(@NotNull Orientation previewOrientation) {
+    public void onPreviewOrientationChanged(@NotNull Orientation previewOrientation) throws NoWhenBranchMatchedException {
         Intrinsics.checkNotNullParameter(previewOrientation, "previewOrientation");
         Log.i(TAG, "Preview orientation changed! " + previewOrientation);
         configureOrientation();
         this.callback.onPreviewOrientationChanged(previewOrientation);
     }
 
-    private final void configureOrientation() {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
+    private final void configureOrientation() throws NoWhenBranchMatchedException {
         int surfaceRotation = this.orientationManager.getPreviewOrientation().toSurfaceRotation();
         Preview preview = this.previewOutput;
         if (preview != null) {

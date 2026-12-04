@@ -13,15 +13,15 @@ import java.net.URLConnection;
 import java.util.List;
 import java.util.Map;
 import kotlin.Metadata;
+import kotlin.io.CloseableKt;
+import kotlin.io.TextStreamsKt;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.SourceDebugExtension;
-import kotlin.p163io.CloseableKt;
-import kotlin.p163io.TextStreamsKt;
 import kotlin.text.Charsets;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes2.dex */
-@Metadata(m1835d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0012\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0000\u0018\u00002\u00020\u0001B\u0005¢\u0006\u0002\u0010\u0002J\u0010\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006H\u0016J\u0018\u0010\u0007\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\tH\u0016J\u0010\u0010\n\u001a\u00020\u000b2\u0006\u0010\u0005\u001a\u00020\u0006H\u0007¨\u0006\f"}, m1836d2 = {"Lcom/contentsquare/android/core/features/http/HttpRequestHandlerDefault;", "Lcom/contentsquare/android/core/features/http/HttpRequestHandler;", "()V", "handleGet", "Lcom/contentsquare/android/core/features/http/HttpResponse;", "options", "Lcom/contentsquare/android/core/features/http/RequestOptions;", "handlePost", "data", "", "openConnection", "Ljava/net/HttpURLConnection;", "core_release"}, m1837k = 1, m1838mv = {1, 8, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0012\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0000\u0018\u00002\u00020\u0001B\u0005¢\u0006\u0002\u0010\u0002J\u0010\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006H\u0016J\u0018\u0010\u0007\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\tH\u0016J\u0010\u0010\n\u001a\u00020\u000b2\u0006\u0010\u0005\u001a\u00020\u0006H\u0007¨\u0006\f"}, d2 = {"Lcom/contentsquare/android/core/features/http/HttpRequestHandlerDefault;", "Lcom/contentsquare/android/core/features/http/HttpRequestHandler;", "()V", "handleGet", "Lcom/contentsquare/android/core/features/http/HttpResponse;", "options", "Lcom/contentsquare/android/core/features/http/RequestOptions;", "handlePost", "data", "", "openConnection", "Ljava/net/HttpURLConnection;", "core_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nHttpRequestHandlerDefault.kt\nKotlin\n*S Kotlin\n*F\n+ 1 HttpRequestHandlerDefault.kt\ncom/contentsquare/android/core/features/http/HttpRequestHandlerDefault\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 3 _Maps.kt\nkotlin/collections/MapsKt___MapsKt\n*L\n1#1,92:1\n1#2:93\n215#3,2:94\n*S KotlinDebug\n*F\n+ 1 HttpRequestHandlerDefault.kt\ncom/contentsquare/android/core/features/http/HttpRequestHandlerDefault\n*L\n86#1:94,2\n*E\n"})
 public final class HttpRequestHandlerDefault implements HttpRequestHandler {
     @Override // com.contentsquare.android.core.features.http.HttpRequestHandler
@@ -56,10 +56,9 @@ public final class HttpRequestHandlerDefault implements HttpRequestHandler {
                                 BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(inputStream, Charsets.UTF_8), 8192);
                                 try {
                                     String text = TextStreamsKt.readText(bufferedReader);
-                                    CloseableKt.closeFinally(bufferedReader, null);
+                                    CloseableKt.closeFinally(bufferedReader, (Throwable) null);
                                     httpResponse.setStringResponse(text);
                                     httpURLConnectionOpenConnection.disconnect();
-                                    return httpResponse;
                                 } catch (Throwable th) {
                                     try {
                                         throw th;
@@ -95,12 +94,13 @@ public final class HttpRequestHandlerDefault implements HttpRequestHandler {
                     }
                     throw th;
                 }
-            } catch (Exception e5) {
-                e = e5;
+            } catch (Throwable th4) {
+                th = th4;
             }
-        } catch (Throwable th4) {
-            th = th4;
+        } catch (Exception e5) {
+            e = e5;
         }
+        return httpResponse;
     }
 
     @Override // com.contentsquare.android.core.features.http.HttpRequestHandler
@@ -137,10 +137,9 @@ public final class HttpRequestHandlerDefault implements HttpRequestHandler {
                             BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(inputStream, Charsets.UTF_8), 8192);
                             try {
                                 String text = TextStreamsKt.readText(bufferedReader);
-                                CloseableKt.closeFinally(bufferedReader, null);
+                                CloseableKt.closeFinally(bufferedReader, (Throwable) null);
                                 httpResponse.setStringResponse(text);
                                 httpURLConnectionOpenConnection.disconnect();
-                                return httpResponse;
                             } catch (Throwable th) {
                                 try {
                                     throw th;
@@ -172,12 +171,13 @@ public final class HttpRequestHandlerDefault implements HttpRequestHandler {
                     }
                     throw th;
                 }
-            } catch (Exception e4) {
-                e = e4;
+            } catch (Throwable th4) {
+                th = th4;
             }
-        } catch (Throwable th4) {
-            th = th4;
+        } catch (Exception e4) {
+            e = e4;
         }
+        return httpResponse;
     }
 
     @VisibleForTesting

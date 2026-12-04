@@ -4,7 +4,7 @@ import android.util.SizeF;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import io.legere.pdfiumandroid.util.Size;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class PageSizeCalculator {
     private boolean fitEachPage;
     private FitPolicy fitPolicy;
@@ -51,7 +51,7 @@ public class PageSizeCalculator {
             f2 = width * f;
         }
         float height = this.fitEachPage ? this.viewSize.getHeight() : size.getHeight() * this.heightRatio;
-        int i = C33871.$SwitchMap$com$github$barteksc$pdfviewer$util$FitPolicy[this.fitPolicy.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$github$barteksc$pdfviewer$util$FitPolicy[this.fitPolicy.ordinal()];
         if (i == 1) {
             return fitHeight(size, height);
         }
@@ -61,8 +61,8 @@ public class PageSizeCalculator {
         return fitWidth(size, f2);
     }
 
-    /* JADX INFO: renamed from: com.github.barteksc.pdfviewer.util.PageSizeCalculator$1 */
-    static /* synthetic */ class C33871 {
+    /* JADX INFO: renamed from: com.github.barteksc.pdfviewer.util.PageSizeCalculator$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$github$barteksc$pdfviewer$util$FitPolicy;
 
         static {
@@ -88,7 +88,7 @@ public class PageSizeCalculator {
     }
 
     private void calculateMaxPages() {
-        int i = C33871.$SwitchMap$com$github$barteksc$pdfviewer$util$FitPolicy[this.fitPolicy.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$github$barteksc$pdfviewer$util$FitPolicy[this.fitPolicy.ordinal()];
         if (i == 1) {
             SizeF sizeFFitHeight = fitHeight(this.originalMaxHeightPageSize, this.viewSize.getHeight());
             this.optimalMaxHeightPageSize = sizeFFitHeight;

@@ -1,6 +1,5 @@
 package org.apache.commons.codec.binary;
 
-import com.google.common.base.Ascii;
 import java.nio.ByteBuffer;
 import java.nio.charset.Charset;
 import org.apache.commons.codec.BinaryDecoder;
@@ -9,7 +8,7 @@ import org.apache.commons.codec.Charsets;
 import org.apache.commons.codec.DecoderException;
 import org.apache.commons.codec.EncoderException;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class Hex implements BinaryEncoder, BinaryDecoder {
     public static final String DEFAULT_CHARSET_NAME = "UTF-8";
     private final Charset charset;
@@ -62,7 +61,7 @@ public class Hex implements BinaryEncoder, BinaryDecoder {
             int i2 = i + 1;
             cArr2[i] = cArr[(b & 240) >>> 4];
             i += 2;
-            cArr2[i2] = cArr[b & Ascii.f3531SI];
+            cArr2[i2] = cArr[b & 15];
         }
         return cArr2;
     }

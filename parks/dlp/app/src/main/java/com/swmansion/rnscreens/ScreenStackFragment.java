@@ -23,16 +23,16 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsAnimationCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
+import com.facebook.react.bridge.JSApplicationIllegalArgumentException;
 import com.facebook.react.uimanager.PixelUtil;
 import com.facebook.react.uimanager.ThemedReactContext;
 import com.facebook.react.uimanager.UIManagerHelper;
-import com.facebook.react.uimanager.ViewProps;
 import com.facebook.react.uimanager.events.EventDispatcher;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.appbar.AppBarLayout;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.shape.MaterialShapeDrawable;
 import com.google.android.material.shape.ShapeAppearanceModel;
+import com.google.common.primitives.Ints;
 import com.swmansion.rnscreens.bottomsheet.DimmingViewManager;
 import com.swmansion.rnscreens.bottomsheet.SheetDelegate;
 import com.swmansion.rnscreens.bottomsheet.SheetUtilsKt;
@@ -44,9 +44,10 @@ import com.swmansion.rnscreens.stack.views.ScreensCoordinatorLayout;
 import com.swmansion.rnscreens.transition.ExternalBoundaryValuesEvaluator;
 import com.swmansion.rnscreens.utils.DeviceUtils;
 import com.swmansion.rnscreens.utils.ViewBackgroundUtilsKt;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
+import com.tagcommander.lib.p000serverside.schemas.TCEventPropertiesNames;
 import java.util.List;
 import kotlin.Metadata;
+import kotlin.NoWhenBranchMatchedException;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
@@ -54,9 +55,9 @@ import kotlin.jvm.internal.SourceDebugExtension;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes4.dex */
-@Metadata(m1835d1 = {"\u0000¦\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0014\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\u0018\u00002\u00020\u00012\u00020\u0002B\u0011\b\u0017\u0012\u0006\u0010\u0003\u001a\u00020\u0004¢\u0006\u0004\b\u0005\u0010\u0006B\t\b\u0016¢\u0006\u0004\b\u0005\u0010\u0007J\b\u0010.\u001a\u00020\rH\u0016J\b\u0010/\u001a\u00020\u001bH\u0016J\u0010\u00100\u001a\u00020\u001b2\u0006\u0010\n\u001a\u00020\u000bH\u0016J\u0010\u00101\u001a\u00020\u001b2\u0006\u00102\u001a\u00020\rH\u0016J\u0010\u00103\u001a\u00020\u001b2\u0006\u00104\u001a\u00020\rH\u0016J\b\u00105\u001a\u00020\u001bH\u0016J\b\u00106\u001a\u00020\u001bH\u0016J\b\u00107\u001a\u00020\u001bH\u0002J\r\u00108\u001a\u00020\u001bH\u0000¢\u0006\u0002\b9J\r\u0010:\u001a\u00020\u001bH\u0000¢\u0006\u0002\b;J\u0012\u0010<\u001a\u00020\u001b2\b\u0010=\u001a\u0004\u0018\u00010>H\u0016J$\u0010?\u001a\u00020\u00102\u0006\u0010@\u001a\u00020A2\b\u0010B\u001a\u0004\u0018\u00010C2\b\u0010=\u001a\u0004\u0018\u00010>H\u0016J\u001a\u0010D\u001a\u00020\u001b2\u0006\u0010E\u001a\u00020\u00102\b\u0010=\u001a\u0004\u0018\u00010>H\u0016J\"\u0010F\u001a\u0004\u0018\u00010G2\u0006\u0010H\u001a\u00020I2\u0006\u0010J\u001a\u00020\r2\u0006\u0010K\u001a\u00020IH\u0016J\"\u0010L\u001a\u0004\u0018\u00010M2\u0006\u0010H\u001a\u00020I2\u0006\u0010J\u001a\u00020\r2\u0006\u0010K\u001a\u00020IH\u0016J\u000e\u0010N\u001a\b\u0012\u0004\u0012\u00020\u00040OH\u0002J\u0017\u0010P\u001a\u0004\u0018\u00010I2\u0006\u0010Q\u001a\u00020\u0004H\u0002¢\u0006\u0002\u0010RJ\u0010\u0010S\u001a\u00020\u001b2\u0006\u0010Q\u001a\u00020\u0004H\u0002J\b\u0010T\u001a\u00020\u001bH\u0016J\b\u0010U\u001a\u00020\u001bH\u0016J\u0010\u0010V\u001a\u00020\u001b2\u0006\u0010W\u001a\u00020XH\u0016J\u0018\u0010Y\u001a\u00020\u001b2\u0006\u0010W\u001a\u00020X2\u0006\u0010@\u001a\u00020ZH\u0016J\b\u0010[\u001a\u00020\rH\u0002J\u0010\u0010\\\u001a\u00020\u001b2\u0006\u0010W\u001a\u00020XH\u0002J\n\u0010]\u001a\u0004\u0018\u00010\u0010H\u0002J\b\u0010^\u001a\u00020\rH\u0016J\b\u0010_\u001a\u00020\u001bH\u0016J\u0012\u0010`\u001a\u00020'2\b\b\u0002\u0010a\u001a\u00020\rH\u0002J\b\u0010b\u001a\u00020)H\u0002R\u0010\u0010\b\u001a\u0004\u0018\u00010\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\n\u001a\u0004\u0018\u00010\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u000f\u001a\u0004\u0018\u00010\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R\u001c\u0010\u0011\u001a\u0004\u0018\u00010\u0012X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0013\u0010\u0014\"\u0004\b\u0015\u0010\u0016R7\u0010\u0017\u001a\u001f\u0012\u0013\u0012\u00110\u0012¢\u0006\f\b\u0019\u0012\b\b\u001a\u0012\u0004\b\b(\u0011\u0012\u0004\u0012\u00020\u001b\u0018\u00010\u0018X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001c\u0010\u001d\"\u0004\b\u001e\u0010\u001fR\u000e\u0010 \u001a\u00020!X\u0082.¢\u0006\u0002\n\u0000R\u0014\u0010\"\u001a\u00020#8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b$\u0010%R\u0010\u0010&\u001a\u0004\u0018\u00010'X\u0082\u000e¢\u0006\u0002\n\u0000R\u001c\u0010(\u001a\u0004\u0018\u00010)X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b*\u0010+\"\u0004\b,\u0010-¨\u0006c"}, m1836d2 = {"Lcom/swmansion/rnscreens/ScreenStackFragment;", "Lcom/swmansion/rnscreens/ScreenFragment;", "Lcom/swmansion/rnscreens/ScreenStackFragmentWrapper;", "screenView", "Lcom/swmansion/rnscreens/Screen;", "<init>", "(Lcom/swmansion/rnscreens/Screen;)V", "()V", "appBarLayout", "Lcom/google/android/material/appbar/AppBarLayout;", "toolbar", "Landroidx/appcompat/widget/Toolbar;", "isToolbarShadowHidden", "", "isToolbarTranslucent", "lastFocusedChild", "Landroid/view/View;", "searchView", "Lcom/swmansion/rnscreens/CustomSearchView;", "getSearchView", "()Lcom/swmansion/rnscreens/CustomSearchView;", "setSearchView", "(Lcom/swmansion/rnscreens/CustomSearchView;)V", "onSearchViewCreate", "Lkotlin/Function1;", "Lkotlin/ParameterName;", "name", "", "getOnSearchViewCreate", "()Lkotlin/jvm/functions/Function1;", "setOnSearchViewCreate", "(Lkotlin/jvm/functions/Function1;)V", "coordinatorLayout", "Lcom/swmansion/rnscreens/stack/views/ScreensCoordinatorLayout;", "screenStack", "Lcom/swmansion/rnscreens/ScreenStack;", "getScreenStack", "()Lcom/swmansion/rnscreens/ScreenStack;", "dimmingDelegate", "Lcom/swmansion/rnscreens/bottomsheet/DimmingViewManager;", "sheetDelegate", "Lcom/swmansion/rnscreens/bottomsheet/SheetDelegate;", "getSheetDelegate$react_native_screens_release", "()Lcom/swmansion/rnscreens/bottomsheet/SheetDelegate;", "setSheetDelegate$react_native_screens_release", "(Lcom/swmansion/rnscreens/bottomsheet/SheetDelegate;)V", "isTranslucent", "removeToolbar", "setToolbar", "setToolbarShadowHidden", ViewProps.HIDDEN, "setToolbarTranslucent", "translucent", "onContainerUpdate", "onViewAnimationEnd", "notifyViewAppearTransitionEnd", "dismissSelf", "dismissSelf$react_native_screens_release", "onSheetCornerRadiusChange", "onSheetCornerRadiusChange$react_native_screens_release", "onCreate", "savedInstanceState", "Landroid/os/Bundle;", "onCreateView", "inflater", "Landroid/view/LayoutInflater;", "container", "Landroid/view/ViewGroup;", "onViewCreated", "view", "onCreateAnimation", "Landroid/view/animation/Animation;", "transit", "", "enter", "nextAnim", "onCreateAnimator", "Landroid/animation/Animator;", "createBottomSheetBehaviour", "Lcom/google/android/material/bottomsheet/BottomSheetBehavior;", "resolveBackgroundColor", TCEventPropertiesNames.TCD_SCREEN, "(Lcom/swmansion/rnscreens/Screen;)Ljava/lang/Integer;", "attachShapeToScreen", "onStart", "onStop", "onPrepareOptionsMenu", "menu", "Landroid/view/Menu;", "onCreateOptionsMenu", "Landroid/view/MenuInflater;", "shouldShowSearchBar", "updateToolbarMenu", "findLastFocusedChild", "canNavigateBack", "dismissFromContainer", "requireDimmingDelegate", "forceCreation", "requireSheetDelegate", "react-native-screens_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
-@SourceDebugExtension({"SMAP\nScreenStackFragment.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ScreenStackFragment.kt\ncom/swmansion/rnscreens/ScreenStackFragment\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,491:1\n1#2:492\n*E\n"})
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
+@Metadata(d1 = {"\u0000¦\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0014\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\u0018\u00002\u00020\u00012\u00020\u0002B\u0011\b\u0017\u0012\u0006\u0010\u0003\u001a\u00020\u0004¢\u0006\u0004\b\u0005\u0010\u0006B\t\b\u0016¢\u0006\u0004\b\u0005\u0010\u0007J\b\u0010.\u001a\u00020\rH\u0016J\b\u0010/\u001a\u00020\u001bH\u0016J\u0010\u00100\u001a\u00020\u001b2\u0006\u0010\n\u001a\u00020\u000bH\u0016J\u0010\u00101\u001a\u00020\u001b2\u0006\u00102\u001a\u00020\rH\u0016J\u0010\u00103\u001a\u00020\u001b2\u0006\u00104\u001a\u00020\rH\u0016J\b\u00105\u001a\u00020\u001bH\u0016J\b\u00106\u001a\u00020\u001bH\u0016J\b\u00107\u001a\u00020\u001bH\u0002J\r\u00108\u001a\u00020\u001bH\u0000¢\u0006\u0002\b9J\r\u0010:\u001a\u00020\u001bH\u0000¢\u0006\u0002\b;J\u0012\u0010<\u001a\u00020\u001b2\b\u0010=\u001a\u0004\u0018\u00010>H\u0016J$\u0010?\u001a\u00020\u00102\u0006\u0010@\u001a\u00020A2\b\u0010B\u001a\u0004\u0018\u00010C2\b\u0010=\u001a\u0004\u0018\u00010>H\u0016J\u001a\u0010D\u001a\u00020\u001b2\u0006\u0010E\u001a\u00020\u00102\b\u0010=\u001a\u0004\u0018\u00010>H\u0016J\"\u0010F\u001a\u0004\u0018\u00010G2\u0006\u0010H\u001a\u00020I2\u0006\u0010J\u001a\u00020\r2\u0006\u0010K\u001a\u00020IH\u0016J\"\u0010L\u001a\u0004\u0018\u00010M2\u0006\u0010H\u001a\u00020I2\u0006\u0010J\u001a\u00020\r2\u0006\u0010K\u001a\u00020IH\u0016J\u000e\u0010N\u001a\b\u0012\u0004\u0012\u00020\u00040OH\u0002J\u0017\u0010P\u001a\u0004\u0018\u00010I2\u0006\u0010Q\u001a\u00020\u0004H\u0002¢\u0006\u0002\u0010RJ\u0010\u0010S\u001a\u00020\u001b2\u0006\u0010Q\u001a\u00020\u0004H\u0002J\b\u0010T\u001a\u00020\u001bH\u0016J\b\u0010U\u001a\u00020\u001bH\u0016J\u0010\u0010V\u001a\u00020\u001b2\u0006\u0010W\u001a\u00020XH\u0016J\u0018\u0010Y\u001a\u00020\u001b2\u0006\u0010W\u001a\u00020X2\u0006\u0010@\u001a\u00020ZH\u0016J\b\u0010[\u001a\u00020\rH\u0002J\u0010\u0010\\\u001a\u00020\u001b2\u0006\u0010W\u001a\u00020XH\u0002J\n\u0010]\u001a\u0004\u0018\u00010\u0010H\u0002J\b\u0010^\u001a\u00020\rH\u0016J\b\u0010_\u001a\u00020\u001bH\u0016J\u0012\u0010`\u001a\u00020'2\b\b\u0002\u0010a\u001a\u00020\rH\u0002J\b\u0010b\u001a\u00020)H\u0002R\u0010\u0010\b\u001a\u0004\u0018\u00010\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\n\u001a\u0004\u0018\u00010\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u000f\u001a\u0004\u0018\u00010\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R\u001c\u0010\u0011\u001a\u0004\u0018\u00010\u0012X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0013\u0010\u0014\"\u0004\b\u0015\u0010\u0016R7\u0010\u0017\u001a\u001f\u0012\u0013\u0012\u00110\u0012¢\u0006\f\b\u0019\u0012\b\b\u001a\u0012\u0004\b\b(\u0011\u0012\u0004\u0012\u00020\u001b\u0018\u00010\u0018X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001c\u0010\u001d\"\u0004\b\u001e\u0010\u001fR\u000e\u0010 \u001a\u00020!X\u0082.¢\u0006\u0002\n\u0000R\u0014\u0010\"\u001a\u00020#8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b$\u0010%R\u0010\u0010&\u001a\u0004\u0018\u00010'X\u0082\u000e¢\u0006\u0002\n\u0000R\u001c\u0010(\u001a\u0004\u0018\u00010)X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b*\u0010+\"\u0004\b,\u0010-¨\u0006c"}, d2 = {"Lcom/swmansion/rnscreens/ScreenStackFragment;", "Lcom/swmansion/rnscreens/ScreenFragment;", "Lcom/swmansion/rnscreens/ScreenStackFragmentWrapper;", "screenView", "Lcom/swmansion/rnscreens/Screen;", "<init>", "(Lcom/swmansion/rnscreens/Screen;)V", "()V", "appBarLayout", "Lcom/google/android/material/appbar/AppBarLayout;", "toolbar", "Landroidx/appcompat/widget/Toolbar;", "isToolbarShadowHidden", "", "isToolbarTranslucent", "lastFocusedChild", "Landroid/view/View;", "searchView", "Lcom/swmansion/rnscreens/CustomSearchView;", "getSearchView", "()Lcom/swmansion/rnscreens/CustomSearchView;", "setSearchView", "(Lcom/swmansion/rnscreens/CustomSearchView;)V", "onSearchViewCreate", "Lkotlin/Function1;", "Lkotlin/ParameterName;", "name", "", "getOnSearchViewCreate", "()Lkotlin/jvm/functions/Function1;", "setOnSearchViewCreate", "(Lkotlin/jvm/functions/Function1;)V", "coordinatorLayout", "Lcom/swmansion/rnscreens/stack/views/ScreensCoordinatorLayout;", "screenStack", "Lcom/swmansion/rnscreens/ScreenStack;", "getScreenStack", "()Lcom/swmansion/rnscreens/ScreenStack;", "dimmingDelegate", "Lcom/swmansion/rnscreens/bottomsheet/DimmingViewManager;", "sheetDelegate", "Lcom/swmansion/rnscreens/bottomsheet/SheetDelegate;", "getSheetDelegate$react_native_screens_release", "()Lcom/swmansion/rnscreens/bottomsheet/SheetDelegate;", "setSheetDelegate$react_native_screens_release", "(Lcom/swmansion/rnscreens/bottomsheet/SheetDelegate;)V", "isTranslucent", "removeToolbar", "setToolbar", "setToolbarShadowHidden", "hidden", "setToolbarTranslucent", "translucent", "onContainerUpdate", "onViewAnimationEnd", "notifyViewAppearTransitionEnd", "dismissSelf", "dismissSelf$react_native_screens_release", "onSheetCornerRadiusChange", "onSheetCornerRadiusChange$react_native_screens_release", "onCreate", "savedInstanceState", "Landroid/os/Bundle;", "onCreateView", "inflater", "Landroid/view/LayoutInflater;", "container", "Landroid/view/ViewGroup;", "onViewCreated", "view", "onCreateAnimation", "Landroid/view/animation/Animation;", "transit", "", "enter", "nextAnim", "onCreateAnimator", "Landroid/animation/Animator;", "createBottomSheetBehaviour", "Lcom/google/android/material/bottomsheet/BottomSheetBehavior;", "resolveBackgroundColor", TCEventPropertiesNames.TCD_SCREEN, "(Lcom/swmansion/rnscreens/Screen;)Ljava/lang/Integer;", "attachShapeToScreen", "onStart", "onStop", "onPrepareOptionsMenu", "menu", "Landroid/view/Menu;", "onCreateOptionsMenu", "Landroid/view/MenuInflater;", "shouldShowSearchBar", "updateToolbarMenu", "findLastFocusedChild", "canNavigateBack", "dismissFromContainer", "requireDimmingDelegate", "forceCreation", "requireSheetDelegate", "react-native-screens_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
+@SourceDebugExtension({"SMAP\nScreenStackFragment.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ScreenStackFragment.kt\ncom/swmansion/rnscreens/ScreenStackFragment\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,492:1\n1#2:493\n*E\n"})
 public final class ScreenStackFragment extends ScreenFragment implements ScreenStackFragmentWrapper {
 
     @Nullable
@@ -83,7 +84,6 @@ public final class ScreenStackFragment extends ScreenFragment implements ScreenS
     @Nullable
     private Toolbar toolbar;
 
-    @Override // androidx.fragment.app.Fragment
     @Nullable
     public Animation onCreateAnimation(int transit, boolean enter, int nextAnim) {
         return null;
@@ -127,9 +127,9 @@ public final class ScreenStackFragment extends ScreenFragment implements ScreenS
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     @SuppressLint({"ValidFragment"})
-    public ScreenStackFragment(@NotNull Screen screenView) {
-        super(screenView);
-        Intrinsics.checkNotNullParameter(screenView, "screenView");
+    public ScreenStackFragment(@NotNull Screen screen) {
+        super(screen);
+        Intrinsics.checkNotNullParameter(screen, "screenView");
     }
 
     public ScreenStackFragment() {
@@ -169,7 +169,7 @@ public final class ScreenStackFragment extends ScreenFragment implements ScreenS
         if (this.isToolbarShadowHidden != hidden) {
             AppBarLayout appBarLayout = this.appBarLayout;
             if (appBarLayout != null) {
-                appBarLayout.setElevation(hidden ? BitmapDescriptorFactory.HUE_RED : PixelUtil.toPixelFromDIP(4.0f));
+                appBarLayout.setElevation(hidden ? 0.0f : PixelUtil.toPixelFromDIP(4.0f));
             }
             AppBarLayout appBarLayout2 = this.appBarLayout;
             if (appBarLayout2 != null) {
@@ -182,15 +182,16 @@ public final class ScreenStackFragment extends ScreenFragment implements ScreenS
     @Override // com.swmansion.rnscreens.ScreenStackFragmentWrapper
     public void setToolbarTranslucent(boolean translucent) {
         if (this.isToolbarTranslucent != translucent) {
-            ViewGroup.LayoutParams layoutParams = getScreen().getLayoutParams();
+            CoordinatorLayout.LayoutParams layoutParams = getScreen().getLayoutParams();
             Intrinsics.checkNotNull(layoutParams, "null cannot be cast to non-null type androidx.coordinatorlayout.widget.CoordinatorLayout.LayoutParams");
-            ((CoordinatorLayout.LayoutParams) layoutParams).setBehavior(translucent ? null : new AppBarLayout.ScrollingViewBehavior());
+            layoutParams.setBehavior(translucent ? null : new AppBarLayout.ScrollingViewBehavior());
             this.isToolbarTranslucent = translucent;
         }
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.facebook.react.bridge.JSApplicationIllegalArgumentException */
     @Override // com.swmansion.rnscreens.ScreenFragment, com.swmansion.rnscreens.ScreenFragmentWrapper
-    public void onContainerUpdate() {
+    public void onContainerUpdate() throws JSApplicationIllegalArgumentException {
         super.onContainerUpdate();
         ScreenStackHeaderConfig headerConfig = getScreen().getHeaderConfig();
         if (headerConfig != null) {
@@ -198,8 +199,9 @@ public final class ScreenStackFragment extends ScreenFragment implements ScreenS
         }
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
     @Override // com.swmansion.rnscreens.ScreenFragment, com.swmansion.rnscreens.ScreenFragmentWrapper
-    public void onViewAnimationEnd() {
+    public void onViewAnimationEnd() throws NoWhenBranchMatchedException {
         super.onViewAnimationEnd();
         notifyViewAppearTransitionEnd();
         getScreen().endRemovalTransition();
@@ -229,12 +231,11 @@ public final class ScreenStackFragment extends ScreenFragment implements ScreenS
         getScreen().onSheetCornerRadiusChange$react_native_screens_release();
     }
 
-    @Override // androidx.fragment.app.Fragment
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
     }
 
-    @Override // com.swmansion.rnscreens.ScreenFragment, androidx.fragment.app.Fragment
+    @Override // com.swmansion.rnscreens.ScreenFragment
     @NotNull
     public View onCreateView(@NotNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         CoordinatorLayout.Behavior scrollingViewBehavior;
@@ -254,12 +255,12 @@ public final class ScreenStackFragment extends ScreenFragment implements ScreenS
         }
         layoutParams.setBehavior(scrollingViewBehavior);
         screen.setLayoutParams(layoutParams);
-        ScreensCoordinatorLayout screensCoordinatorLayout = this.coordinatorLayout;
-        if (screensCoordinatorLayout == null) {
+        CoordinatorLayout coordinatorLayout = this.coordinatorLayout;
+        if (coordinatorLayout == null) {
             Intrinsics.throwUninitializedPropertyAccessException("coordinatorLayout");
-            screensCoordinatorLayout = null;
+            coordinatorLayout = null;
         }
-        screensCoordinatorLayout.addView(ViewExtKt.recycle(getScreen()));
+        coordinatorLayout.addView(ViewExtKt.recycle(getScreen()));
         if (!SheetUtilsKt.usesFormSheetPresentation(getScreen())) {
             Context context = getContext();
             if (context != null) {
@@ -270,14 +271,14 @@ public final class ScreenStackFragment extends ScreenFragment implements ScreenS
                 appBarLayout = null;
             }
             this.appBarLayout = appBarLayout;
-            ScreensCoordinatorLayout screensCoordinatorLayout2 = this.coordinatorLayout;
-            if (screensCoordinatorLayout2 == null) {
+            CoordinatorLayout coordinatorLayout2 = this.coordinatorLayout;
+            if (coordinatorLayout2 == null) {
                 Intrinsics.throwUninitializedPropertyAccessException("coordinatorLayout");
-                screensCoordinatorLayout2 = null;
+                coordinatorLayout2 = null;
             }
-            screensCoordinatorLayout2.addView(this.appBarLayout);
+            coordinatorLayout2.addView(this.appBarLayout);
             if (this.isToolbarShadowHidden && (appBarLayout3 = this.appBarLayout) != null) {
-                appBarLayout3.setTargetElevation(BitmapDescriptorFactory.HUE_RED);
+                appBarLayout3.setTargetElevation(0.0f);
             }
             Toolbar toolbar = this.toolbar;
             if (toolbar != null && (appBarLayout2 = this.appBarLayout) != null) {
@@ -291,35 +292,34 @@ public final class ScreenStackFragment extends ScreenFragment implements ScreenS
             SheetDelegate sheetDelegateRequireSheetDelegate = requireSheetDelegate();
             BottomSheetBehavior<Screen> sheetBehavior = getScreen().getSheetBehavior();
             Intrinsics.checkNotNull(sheetBehavior);
-            SheetDelegate.m1738xec3b14d9(sheetDelegateRequireSheetDelegate, sheetBehavior, null, 0, 6, null);
+            SheetDelegate.configureBottomSheetBehaviour$react_native_screens_release$default(sheetDelegateRequireSheetDelegate, sheetBehavior, null, 0, 6, null);
             DimmingViewManager dimmingViewManagerRequireDimmingDelegate = requireDimmingDelegate(true);
             Screen screen2 = getScreen();
-            ScreensCoordinatorLayout screensCoordinatorLayout3 = this.coordinatorLayout;
-            if (screensCoordinatorLayout3 == null) {
+            CoordinatorLayout coordinatorLayout3 = this.coordinatorLayout;
+            if (coordinatorLayout3 == null) {
                 Intrinsics.throwUninitializedPropertyAccessException("coordinatorLayout");
-                screensCoordinatorLayout3 = null;
+                coordinatorLayout3 = null;
             }
-            dimmingViewManagerRequireDimmingDelegate.onViewHierarchyCreated(screen2, screensCoordinatorLayout3);
+            dimmingViewManagerRequireDimmingDelegate.onViewHierarchyCreated(screen2, coordinatorLayout3);
             Screen screen3 = getScreen();
             BottomSheetBehavior<Screen> sheetBehavior2 = getScreen().getSheetBehavior();
             Intrinsics.checkNotNull(sheetBehavior2);
             dimmingViewManagerRequireDimmingDelegate.onBehaviourAttached(screen3, sheetBehavior2);
             ScreenContainer container2 = getScreen().getContainer();
             Intrinsics.checkNotNull(container2);
-            ScreensCoordinatorLayout screensCoordinatorLayout4 = this.coordinatorLayout;
-            if (screensCoordinatorLayout4 == null) {
+            CoordinatorLayout coordinatorLayout4 = this.coordinatorLayout;
+            if (coordinatorLayout4 == null) {
                 Intrinsics.throwUninitializedPropertyAccessException("coordinatorLayout");
-                screensCoordinatorLayout4 = null;
+                coordinatorLayout4 = null;
             }
-            screensCoordinatorLayout4.measure(View.MeasureSpec.makeMeasureSpec(container2.getWidth(), 1073741824), View.MeasureSpec.makeMeasureSpec(container2.getHeight(), 1073741824));
-            ScreensCoordinatorLayout screensCoordinatorLayout5 = this.coordinatorLayout;
-            if (screensCoordinatorLayout5 == null) {
+            coordinatorLayout4.measure(View.MeasureSpec.makeMeasureSpec(container2.getWidth(), Ints.MAX_POWER_OF_TWO), View.MeasureSpec.makeMeasureSpec(container2.getHeight(), Ints.MAX_POWER_OF_TWO));
+            CoordinatorLayout coordinatorLayout5 = this.coordinatorLayout;
+            if (coordinatorLayout5 == null) {
                 Intrinsics.throwUninitializedPropertyAccessException("coordinatorLayout");
-                screensCoordinatorLayout5 = null;
+                coordinatorLayout5 = null;
             }
-            screensCoordinatorLayout5.layout(0, 0, container2.getWidth(), container2.getHeight());
+            coordinatorLayout5.layout(0, 0, container2.getWidth(), container2.getHeight());
             ViewCompat.setWindowInsetsAnimationCallback(getScreen(), new WindowInsetsAnimationCompat.Callback() { // from class: com.swmansion.rnscreens.ScreenStackFragment.onCreateView.5
-                @Override // androidx.core.view.WindowInsetsAnimationCompat.Callback
                 public WindowInsetsCompat onProgress(WindowInsetsCompat insets, List<WindowInsetsAnimationCompat> runningAnimations) {
                     Intrinsics.checkNotNullParameter(insets, "insets");
                     Intrinsics.checkNotNullParameter(runningAnimations, "runningAnimations");
@@ -327,32 +327,35 @@ public final class ScreenStackFragment extends ScreenFragment implements ScreenS
                 }
             });
         }
-        ScreensCoordinatorLayout screensCoordinatorLayout6 = this.coordinatorLayout;
-        if (screensCoordinatorLayout6 != null) {
-            return screensCoordinatorLayout6;
+        CoordinatorLayout coordinatorLayout6 = this.coordinatorLayout;
+        if (coordinatorLayout6 != null) {
+            return coordinatorLayout6;
         }
         Intrinsics.throwUninitializedPropertyAccessException("coordinatorLayout");
         return null;
     }
 
-    @Override // androidx.fragment.app.Fragment
     public void onViewCreated(@NotNull View view, @Nullable Bundle savedInstanceState) {
         Intrinsics.checkNotNullParameter(view, "view");
         super.onViewCreated(view, savedInstanceState);
     }
 
-    @Override // androidx.fragment.app.Fragment
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r1v2, types: [android.animation.Animator, android.animation.AnimatorSet] */
+    /* JADX WARN: Type inference failed for: r2v0 */
+    /* JADX WARN: Type inference failed for: r2v1 */
+    /* JADX WARN: Type inference failed for: r2v2, types: [android.view.View] */
     @Nullable
     public Animator onCreateAnimator(int transit, boolean enter, int nextAnim) {
         ScreenAnimationDelegate.AnimationType animationType;
-        ScreensCoordinatorLayout screensCoordinatorLayout = null;
+        ?? r2 = 0;
         if (!SheetUtilsKt.usesFormSheetPresentation(getScreen())) {
             return null;
         }
-        AnimatorSet animatorSet = new AnimatorSet();
+        ?? animatorSet = new AnimatorSet();
         final DimmingViewManager dimmingViewManagerRequireDimmingDelegate$default = requireDimmingDelegate$default(this, false, 1, null);
         if (enter) {
-            ValueAnimator valueAnimatorOfFloat = ValueAnimator.ofFloat(BitmapDescriptorFactory.HUE_RED, dimmingViewManagerRequireDimmingDelegate$default.getMaxAlpha());
+            ValueAnimator valueAnimatorOfFloat = ValueAnimator.ofFloat(0.0f, dimmingViewManagerRequireDimmingDelegate$default.getMaxAlpha());
             valueAnimatorOfFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.swmansion.rnscreens.ScreenStackFragment$$ExternalSyntheticLambda0
                 @Override // android.animation.ValueAnimator.AnimatorUpdateListener
                 public final void onAnimationUpdate(ValueAnimator valueAnimator) {
@@ -360,16 +363,14 @@ public final class ScreenStackFragment extends ScreenFragment implements ScreenS
                 }
             });
             ValueAnimator valueAnimatorOfObject = ValueAnimator.ofObject(new ExternalBoundaryValuesEvaluator(new Function1() { // from class: com.swmansion.rnscreens.ScreenStackFragment$$ExternalSyntheticLambda1
-                @Override // kotlin.jvm.functions.Function1
                 public final Object invoke(Object obj) {
                     return Float.valueOf(ScreenStackFragment.onCreateAnimator$lambda$11(this.f$0, (Number) obj));
                 }
             }, new Function1() { // from class: com.swmansion.rnscreens.ScreenStackFragment$$ExternalSyntheticLambda2
-                @Override // kotlin.jvm.functions.Function1
                 public final Object invoke(Object obj) {
                     return ScreenStackFragment.onCreateAnimator$lambda$12((Number) obj);
                 }
-            }), Float.valueOf(getScreen().getHeight()), Float.valueOf(BitmapDescriptorFactory.HUE_RED));
+            }), Float.valueOf(getScreen().getHeight()), Float.valueOf(0.0f));
             valueAnimatorOfObject.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.swmansion.rnscreens.ScreenStackFragment$$ExternalSyntheticLambda3
                 @Override // android.animation.ValueAnimator.AnimatorUpdateListener
                 public final void onAnimationUpdate(ValueAnimator valueAnimator) {
@@ -381,20 +382,20 @@ public final class ScreenStackFragment extends ScreenFragment implements ScreenS
                 builderPlay.with(valueAnimatorOfFloat);
             }
         } else {
-            ValueAnimator valueAnimatorOfFloat2 = ValueAnimator.ofFloat(dimmingViewManagerRequireDimmingDelegate$default.getDimmingView().getAlpha(), BitmapDescriptorFactory.HUE_RED);
+            ValueAnimator valueAnimatorOfFloat2 = ValueAnimator.ofFloat(dimmingViewManagerRequireDimmingDelegate$default.getDimmingView().getAlpha(), 0.0f);
             valueAnimatorOfFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.swmansion.rnscreens.ScreenStackFragment$$ExternalSyntheticLambda4
                 @Override // android.animation.ValueAnimator.AnimatorUpdateListener
                 public final void onAnimationUpdate(ValueAnimator valueAnimator) {
                     ScreenStackFragment.onCreateAnimator$lambda$19$lambda$18(dimmingViewManagerRequireDimmingDelegate$default, valueAnimator);
                 }
             });
-            ScreensCoordinatorLayout screensCoordinatorLayout2 = this.coordinatorLayout;
-            if (screensCoordinatorLayout2 == null) {
+            ScreensCoordinatorLayout screensCoordinatorLayout = this.coordinatorLayout;
+            if (screensCoordinatorLayout == null) {
                 Intrinsics.throwUninitializedPropertyAccessException("coordinatorLayout");
             } else {
-                screensCoordinatorLayout = screensCoordinatorLayout2;
+                r2 = screensCoordinatorLayout;
             }
-            ValueAnimator valueAnimatorOfFloat3 = ValueAnimator.ofFloat(BitmapDescriptorFactory.HUE_RED, screensCoordinatorLayout.getBottom() - getScreen().getTop());
+            ValueAnimator valueAnimatorOfFloat3 = ValueAnimator.ofFloat(0.0f, r2.getBottom() - getScreen().getTop());
             valueAnimatorOfFloat3.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.swmansion.rnscreens.ScreenStackFragment$$ExternalSyntheticLambda5
                 @Override // android.animation.ValueAnimator.AnimatorUpdateListener
                 public final void onAnimationUpdate(ValueAnimator valueAnimator) {
@@ -414,9 +415,9 @@ public final class ScreenStackFragment extends ScreenFragment implements ScreenS
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void onCreateAnimator$lambda$10$lambda$9(DimmingViewManager dimmingViewManager, ValueAnimator anim) {
-        Intrinsics.checkNotNullParameter(anim, "anim");
-        Object animatedValue = anim.getAnimatedValue();
+    public static final void onCreateAnimator$lambda$10$lambda$9(DimmingViewManager dimmingViewManager, ValueAnimator valueAnimator) {
+        Intrinsics.checkNotNullParameter(valueAnimator, "anim");
+        Object animatedValue = valueAnimator.getAnimatedValue();
         Float f = animatedValue instanceof Float ? (Float) animatedValue : null;
         if (f != null) {
             dimmingViewManager.getDimmingView().setAlpha(f.floatValue());
@@ -430,13 +431,13 @@ public final class ScreenStackFragment extends ScreenFragment implements ScreenS
 
     /* JADX INFO: Access modifiers changed from: private */
     public static final Float onCreateAnimator$lambda$12(Number number) {
-        return Float.valueOf(BitmapDescriptorFactory.HUE_RED);
+        return Float.valueOf(0.0f);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void onCreateAnimator$lambda$15$lambda$14(ScreenStackFragment screenStackFragment, ValueAnimator anim) {
-        Intrinsics.checkNotNullParameter(anim, "anim");
-        Object animatedValue = anim.getAnimatedValue();
+    public static final void onCreateAnimator$lambda$15$lambda$14(ScreenStackFragment screenStackFragment, ValueAnimator valueAnimator) {
+        Intrinsics.checkNotNullParameter(valueAnimator, "anim");
+        Object animatedValue = valueAnimator.getAnimatedValue();
         Float f = animatedValue instanceof Float ? (Float) animatedValue : null;
         if (f != null) {
             screenStackFragment.getScreen().setTranslationY(f.floatValue());
@@ -444,9 +445,9 @@ public final class ScreenStackFragment extends ScreenFragment implements ScreenS
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void onCreateAnimator$lambda$19$lambda$18(DimmingViewManager dimmingViewManager, ValueAnimator anim) {
-        Intrinsics.checkNotNullParameter(anim, "anim");
-        Object animatedValue = anim.getAnimatedValue();
+    public static final void onCreateAnimator$lambda$19$lambda$18(DimmingViewManager dimmingViewManager, ValueAnimator valueAnimator) {
+        Intrinsics.checkNotNullParameter(valueAnimator, "anim");
+        Object animatedValue = valueAnimator.getAnimatedValue();
         Float f = animatedValue instanceof Float ? (Float) animatedValue : null;
         if (f != null) {
             dimmingViewManager.getDimmingView().setAlpha(f.floatValue());
@@ -454,9 +455,9 @@ public final class ScreenStackFragment extends ScreenFragment implements ScreenS
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void onCreateAnimator$lambda$22$lambda$21(ScreenStackFragment screenStackFragment, ValueAnimator anim) {
-        Intrinsics.checkNotNullParameter(anim, "anim");
-        Object animatedValue = anim.getAnimatedValue();
+    public static final void onCreateAnimator$lambda$22$lambda$21(ScreenStackFragment screenStackFragment, ValueAnimator valueAnimator) {
+        Intrinsics.checkNotNullParameter(valueAnimator, "anim");
+        Object animatedValue = valueAnimator.getAnimatedValue();
         Float f = animatedValue instanceof Float ? (Float) animatedValue : null;
         if (f != null) {
             screenStackFragment.getScreen().setTranslationY(f.floatValue());
@@ -490,10 +491,10 @@ public final class ScreenStackFragment extends ScreenFragment implements ScreenS
     }
 
     private final void attachShapeToScreen(Screen screen) {
-        float pixelFromDIP = PixelUtil.toPixelFromDIP(screen.getSheetCornerRadius());
+        float fMax = Math.max(PixelUtil.toPixelFromDIP(screen.getSheetCornerRadius()), 0.0f);
         ShapeAppearanceModel.Builder builder = new ShapeAppearanceModel.Builder();
-        builder.setTopLeftCorner(0, pixelFromDIP);
-        builder.setTopRightCorner(0, pixelFromDIP);
+        builder.setTopLeftCorner(0, fMax);
+        builder.setTopRightCorner(0, fMax);
         ShapeAppearanceModel shapeAppearanceModelBuild = builder.build();
         Intrinsics.checkNotNullExpressionValue(shapeAppearanceModelBuild, "build(...)");
         MaterialShapeDrawable materialShapeDrawable = new MaterialShapeDrawable(shapeAppearanceModelBuild);
@@ -502,7 +503,7 @@ public final class ScreenStackFragment extends ScreenFragment implements ScreenS
         screen.setBackground(materialShapeDrawable);
     }
 
-    @Override // com.swmansion.rnscreens.ScreenFragment, androidx.fragment.app.Fragment
+    @Override // com.swmansion.rnscreens.ScreenFragment
     public void onStart() {
         View view = this.lastFocusedChild;
         if (view != null) {
@@ -511,7 +512,7 @@ public final class ScreenStackFragment extends ScreenFragment implements ScreenS
         super.onStart();
     }
 
-    @Override // com.swmansion.rnscreens.ScreenFragment, androidx.fragment.app.Fragment
+    @Override // com.swmansion.rnscreens.ScreenFragment
     public void onStop() {
         if (DeviceUtils.INSTANCE.isPlatformAndroidTV(getContext())) {
             this.lastFocusedChild = findLastFocusedChild();
@@ -519,7 +520,6 @@ public final class ScreenStackFragment extends ScreenFragment implements ScreenS
         super.onStop();
     }
 
-    @Override // androidx.fragment.app.Fragment
     public void onPrepareOptionsMenu(@NotNull Menu menu) {
         ScreenStackHeaderConfig headerConfig;
         Intrinsics.checkNotNullParameter(menu, "menu");
@@ -529,7 +529,6 @@ public final class ScreenStackFragment extends ScreenFragment implements ScreenS
         super.onPrepareOptionsMenu(menu);
     }
 
-    @Override // androidx.fragment.app.Fragment
     public void onCreateOptionsMenu(@NotNull Menu menu, @NotNull MenuInflater inflater) {
         Intrinsics.checkNotNullParameter(menu, "menu");
         Intrinsics.checkNotNullParameter(inflater, "inflater");
@@ -564,7 +563,7 @@ public final class ScreenStackFragment extends ScreenFragment implements ScreenS
             }
             MenuItem menuItemAdd = menu.add("");
             menuItemAdd.setShowAsAction(2);
-            menuItemAdd.setActionView(this.searchView);
+            menuItemAdd.setActionView((View) this.searchView);
         }
     }
 

@@ -1,13 +1,13 @@
 package androidx.media3.exoplayer.text;
 
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.extractor.text.CuesWithTiming;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Iterables;
 import java.util.ArrayList;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class ReplacingCuesResolver implements CuesResolver {
     private final ArrayList cuesWithTimingList = new ArrayList();
 
@@ -15,10 +15,10 @@ final class ReplacingCuesResolver implements CuesResolver {
     @Override // androidx.media3.exoplayer.text.CuesResolver
     public boolean addCues(CuesWithTiming cuesWithTiming, long j) {
         boolean z;
-        Assertions.checkArgument(cuesWithTiming.startTimeUs != C0740C.TIME_UNSET);
+        Assertions.checkArgument(cuesWithTiming.startTimeUs != C.TIME_UNSET);
         if (cuesWithTiming.startTimeUs <= j) {
             long j2 = cuesWithTiming.endTimeUs;
-            if (j2 == C0740C.TIME_UNSET || j < j2) {
+            if (j2 == C.TIME_UNSET || j < j2) {
                 z = true;
             } else {
                 z = false;
@@ -43,14 +43,14 @@ final class ReplacingCuesResolver implements CuesResolver {
     public ImmutableList getCuesAtTimeUs(long j) {
         int indexOfCuesStartingAfter = getIndexOfCuesStartingAfter(j);
         if (indexOfCuesStartingAfter == 0) {
-            return ImmutableList.m1516of();
+            return ImmutableList.of();
         }
         CuesWithTiming cuesWithTiming = (CuesWithTiming) this.cuesWithTimingList.get(indexOfCuesStartingAfter - 1);
         long j2 = cuesWithTiming.endTimeUs;
-        if (j2 == C0740C.TIME_UNSET || j < j2) {
+        if (j2 == C.TIME_UNSET || j < j2) {
             return cuesWithTiming.cues;
         }
-        return ImmutableList.m1516of();
+        return ImmutableList.of();
     }
 
     @Override // androidx.media3.exoplayer.text.CuesResolver
@@ -64,7 +64,7 @@ final class ReplacingCuesResolver implements CuesResolver {
     @Override // androidx.media3.exoplayer.text.CuesResolver
     public long getPreviousCueChangeTimeUs(long j) {
         if (this.cuesWithTimingList.isEmpty() || j < ((CuesWithTiming) this.cuesWithTimingList.get(0)).startTimeUs) {
-            return C0740C.TIME_UNSET;
+            return C.TIME_UNSET;
         }
         for (int i = 1; i < this.cuesWithTimingList.size(); i++) {
             long j2 = ((CuesWithTiming) this.cuesWithTimingList.get(i)).startTimeUs;
@@ -74,12 +74,12 @@ final class ReplacingCuesResolver implements CuesResolver {
             if (j < j2) {
                 CuesWithTiming cuesWithTiming = (CuesWithTiming) this.cuesWithTimingList.get(i - 1);
                 long j3 = cuesWithTiming.endTimeUs;
-                return (j3 == C0740C.TIME_UNSET || j3 > j) ? cuesWithTiming.startTimeUs : j3;
+                return (j3 == C.TIME_UNSET || j3 > j) ? cuesWithTiming.startTimeUs : j3;
             }
         }
         CuesWithTiming cuesWithTiming2 = (CuesWithTiming) Iterables.getLast(this.cuesWithTimingList);
         long j4 = cuesWithTiming2.endTimeUs;
-        return (j4 == C0740C.TIME_UNSET || j < j4) ? cuesWithTiming2.startTimeUs : j4;
+        return (j4 == C.TIME_UNSET || j < j4) ? cuesWithTiming2.startTimeUs : j4;
     }
 
     @Override // androidx.media3.exoplayer.text.CuesResolver
@@ -94,11 +94,11 @@ final class ReplacingCuesResolver implements CuesResolver {
             CuesWithTiming cuesWithTiming = (CuesWithTiming) this.cuesWithTimingList.get(i);
             if (j < cuesWithTiming.startTimeUs) {
                 long j2 = ((CuesWithTiming) this.cuesWithTimingList.get(i - 1)).endTimeUs;
-                return (j2 == C0740C.TIME_UNSET || j2 <= j || j2 >= cuesWithTiming.startTimeUs) ? cuesWithTiming.startTimeUs : j2;
+                return (j2 == C.TIME_UNSET || j2 <= j || j2 >= cuesWithTiming.startTimeUs) ? cuesWithTiming.startTimeUs : j2;
             }
         }
         long j3 = ((CuesWithTiming) Iterables.getLast(this.cuesWithTimingList)).endTimeUs;
-        if (j3 == C0740C.TIME_UNSET || j >= j3) {
+        if (j3 == C.TIME_UNSET || j >= j3) {
             return Long.MIN_VALUE;
         }
         return j3;

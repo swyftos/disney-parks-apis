@@ -10,7 +10,7 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class JobScheduler {
     private final Executor mExecutor;
@@ -95,7 +95,7 @@ public class JobScheduler {
                 if (!shouldProcess(this.mEncodedImage, this.mStatus)) {
                     return false;
                 }
-                int i = C31143.f3384xca5c4655[this.mJobState.ordinal()];
+                int i = AnonymousClass3.$SwitchMap$com$facebook$imagepipeline$producers$JobScheduler$JobState[this.mJobState.ordinal()];
                 if (i != 1) {
                     if (i == 3) {
                         this.mJobState = JobState.RUNNING_AND_PENDING;
@@ -117,29 +117,27 @@ public class JobScheduler {
         }
     }
 
-    /* JADX INFO: renamed from: com.facebook.imagepipeline.producers.JobScheduler$3 */
-    static /* synthetic */ class C31143 {
-
-        /* JADX INFO: renamed from: $SwitchMap$com$facebook$imagepipeline$producers$JobScheduler$JobState */
-        static final /* synthetic */ int[] f3384xca5c4655;
+    /* JADX INFO: renamed from: com.facebook.imagepipeline.producers.JobScheduler$3, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass3 {
+        static final /* synthetic */ int[] $SwitchMap$com$facebook$imagepipeline$producers$JobScheduler$JobState;
 
         static {
             int[] iArr = new int[JobState.values().length];
-            f3384xca5c4655 = iArr;
+            $SwitchMap$com$facebook$imagepipeline$producers$JobScheduler$JobState = iArr;
             try {
                 iArr[JobState.IDLE.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f3384xca5c4655[JobState.QUEUED.ordinal()] = 2;
+                $SwitchMap$com$facebook$imagepipeline$producers$JobScheduler$JobState[JobState.QUEUED.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                f3384xca5c4655[JobState.RUNNING.ordinal()] = 3;
+                $SwitchMap$com$facebook$imagepipeline$producers$JobScheduler$JobState[JobState.RUNNING.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
             try {
-                f3384xca5c4655[JobState.RUNNING_AND_PENDING.ordinal()] = 4;
+                $SwitchMap$com$facebook$imagepipeline$producers$JobScheduler$JobState[JobState.RUNNING_AND_PENDING.ordinal()] = 4;
             } catch (NoSuchFieldError unused4) {
             }
         }

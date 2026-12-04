@@ -1,17 +1,13 @@
 package com.urbanairship.android.layout.reporting;
 
 import androidx.annotation.RestrictTo;
-import androidx.exifinterface.media.ExifInterface;
-import ch.qos.logback.core.CoreConstants;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
+import com.tagcommander.lib.p000serverside.ETCPaymentMethod;
 import com.urbanairship.android.layout.info.ThomasChannelRegistration;
 import com.urbanairship.android.layout.property.FormInputType;
 import com.urbanairship.json.JsonExtensionsKt;
 import com.urbanairship.json.JsonMap;
 import com.urbanairship.json.JsonSerializable;
 import com.urbanairship.json.JsonValue;
-import com.urbanairship.json.matchers.ExactValueMatcher;
-import com.urbanairship.preferencecenter.data.PreferenceCenterPayload;
 import com.urbanairship.util.Clock;
 import com.urbanairship.util.TaskSleeper;
 import java.util.List;
@@ -20,11 +16,13 @@ import java.util.Set;
 import java.util.concurrent.CancellationException;
 import kotlin.Metadata;
 import kotlin.NoWhenBranchMatchedException;
+import kotlin.Pair;
 import kotlin.TuplesKt;
 import kotlin.Unit;
 import kotlin.collections.MapsKt;
 import kotlin.comparisons.ComparisonsKt;
 import kotlin.coroutines.Continuation;
+import kotlin.coroutines.CoroutineContext;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.enums.EnumEntries;
 import kotlin.enums.EnumEntriesKt;
@@ -35,8 +33,9 @@ import kotlin.jvm.internal.SourceDebugExtension;
 import kotlin.time.Duration;
 import kotlin.time.DurationKt;
 import kotlin.time.DurationUnit;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
+import kotlinx.coroutines.CoroutineStart;
 import kotlinx.coroutines.Deferred;
 import kotlinx.coroutines.Job;
 import kotlinx.coroutines.flow.FlowKt;
@@ -46,8 +45,8 @@ import kotlinx.coroutines.flow.StateFlowKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000`\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b6\u0018\u0000 \"*\u0004\b\u0000\u0010\u00012\u00020\u0002:\u000e\u001f !\"#$%&'()*+,B\u000f\b\u0004\u0012\u0006\u0010\u0003\u001a\u00020\u0004¢\u0006\u0002\u0010\u0005J\u0017\u0010\u0017\u001a\u00020\u00182\b\b\u0002\u0010\u0019\u001a\u00020\u001aH\u0010¢\u0006\u0002\b\u001bJ\b\u0010\u001c\u001a\u0004\u0018\u00010\u001dJ\b\u0010\u001e\u001a\u00020\u000bH\u0016R\u0018\u0010\u0006\u001a\b\u0012\u0004\u0012\u00028\u00000\u0007X \u0004¢\u0006\u0006\u001a\u0004\b\b\u0010\tR\u0012\u0010\n\u001a\u00020\u000bX¦\u0004¢\u0006\u0006\u001a\u0004\b\f\u0010\rR\u0014\u0010\u000e\u001a\u0004\u0018\u00018\u0000X¦\u0004¢\u0006\u0006\u001a\u0004\b\u000f\u0010\u0010R\u001a\u0010\u0011\u001a\b\u0012\u0004\u0012\u00028\u00000\u00128@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b\u0013\u0010\u0014R\u0014\u0010\u0003\u001a\u00020\u0004X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0016\u0082\u0001\u0007-./0123¨\u00064"}, m1836d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField;", ExifInterface.GPS_DIRECTION_TRUE, "", "type", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$Type;", "(Lcom/urbanairship/android/layout/reporting/ThomasFormField$Type;)V", "fieldType", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "getFieldType$urbanairship_layout_release", "()Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "identifier", "", "getIdentifier", "()Ljava/lang/String;", "originalValue", "getOriginalValue", "()Ljava/lang/Object;", "status", "Lcom/urbanairship/android/layout/reporting/ThomasFormFieldStatus;", "getStatus$urbanairship_layout_release", "()Lcom/urbanairship/android/layout/reporting/ThomasFormFieldStatus;", "getType$urbanairship_layout_release", "()Lcom/urbanairship/android/layout/reporting/ThomasFormField$Type;", "formData", "Lcom/urbanairship/json/JsonMap;", "withState", "", "formData$urbanairship_layout_release", "jsonValue", "Lcom/urbanairship/json/JsonValue;", "toString", "AsyncValueFetcher", "BaseForm", "CheckboxController", "Companion", "FieldType", "Form", "Nps", "RadioInputController", "Result", "Score", "ScoreInputController", "TextInput", "Toggle", "Type", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$BaseForm;", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$CheckboxController;", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$RadioInputController;", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$Score;", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$ScoreInputController;", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$TextInput;", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$Toggle;", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
+@Metadata(d1 = {"\u0000`\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b6\u0018\u0000 \"*\u0004\b\u0000\u0010\u00012\u00020\u0002:\u000e\u001f !\"#$%&'()*+,B\u000f\b\u0004\u0012\u0006\u0010\u0003\u001a\u00020\u0004¢\u0006\u0002\u0010\u0005J\u0017\u0010\u0017\u001a\u00020\u00182\b\b\u0002\u0010\u0019\u001a\u00020\u001aH\u0010¢\u0006\u0002\b\u001bJ\b\u0010\u001c\u001a\u0004\u0018\u00010\u001dJ\b\u0010\u001e\u001a\u00020\u000bH\u0016R\u0018\u0010\u0006\u001a\b\u0012\u0004\u0012\u00028\u00000\u0007X \u0004¢\u0006\u0006\u001a\u0004\b\b\u0010\tR\u0012\u0010\n\u001a\u00020\u000bX¦\u0004¢\u0006\u0006\u001a\u0004\b\f\u0010\rR\u0014\u0010\u000e\u001a\u0004\u0018\u00018\u0000X¦\u0004¢\u0006\u0006\u001a\u0004\b\u000f\u0010\u0010R\u001a\u0010\u0011\u001a\b\u0012\u0004\u0012\u00028\u00000\u00128@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b\u0013\u0010\u0014R\u0014\u0010\u0003\u001a\u00020\u0004X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0016\u0082\u0001\u0007-./0123¨\u00064"}, d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField;", "T", "", "type", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$Type;", "(Lcom/urbanairship/android/layout/reporting/ThomasFormField$Type;)V", "fieldType", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "getFieldType$urbanairship_layout_release", "()Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "identifier", "", "getIdentifier", "()Ljava/lang/String;", "originalValue", "getOriginalValue", "()Ljava/lang/Object;", "status", "Lcom/urbanairship/android/layout/reporting/ThomasFormFieldStatus;", "getStatus$urbanairship_layout_release", "()Lcom/urbanairship/android/layout/reporting/ThomasFormFieldStatus;", "getType$urbanairship_layout_release", "()Lcom/urbanairship/android/layout/reporting/ThomasFormField$Type;", "formData", "Lcom/urbanairship/json/JsonMap;", "withState", "", "formData$urbanairship_layout_release", "jsonValue", "Lcom/urbanairship/json/JsonValue;", "toString", "AsyncValueFetcher", "BaseForm", "CheckboxController", "Companion", "FieldType", "Form", "Nps", "RadioInputController", "Result", "Score", "ScoreInputController", "TextInput", "Toggle", "Type", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$BaseForm;", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$CheckboxController;", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$RadioInputController;", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$Score;", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$ScoreInputController;", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$TextInput;", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$Toggle;", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nThomasFormField.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ThomasFormField.kt\ncom/urbanairship/android/layout/reporting/ThomasFormField\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,424:1\n1#2:425\n*E\n"})
 public abstract class ThomasFormField<T> {
 
@@ -79,7 +78,7 @@ public abstract class ThomasFormField<T> {
         return this.type;
     }
 
-    @Metadata(m1835d1 = {"\u0000@\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0010$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0080\b\u0018\u0000*\u0004\b\u0001\u0010\u00012\u00020\u0002B;\u0012\u0006\u0010\u0003\u001a\u00028\u0001\u0012\u0010\b\u0002\u0010\u0004\u001a\n\u0012\u0004\u0012\u00020\u0006\u0018\u00010\u0005\u0012\u001a\b\u0002\u0010\u0007\u001a\u0014\u0012\u0004\u0012\u00020\t\u0012\b\u0012\u00060\nj\u0002`\u000b\u0018\u00010\b¢\u0006\u0002\u0010\fJ\u000e\u0010\u0014\u001a\u00028\u0001HÆ\u0003¢\u0006\u0002\u0010\u0012J\u0011\u0010\u0015\u001a\n\u0012\u0004\u0012\u00020\u0006\u0018\u00010\u0005HÆ\u0003J\u001b\u0010\u0016\u001a\u0014\u0012\u0004\u0012\u00020\t\u0012\b\u0012\u00060\nj\u0002`\u000b\u0018\u00010\bHÆ\u0003JL\u0010\u0017\u001a\b\u0012\u0004\u0012\u00028\u00010\u00002\b\b\u0002\u0010\u0003\u001a\u00028\u00012\u0010\b\u0002\u0010\u0004\u001a\n\u0012\u0004\u0012\u00020\u0006\u0018\u00010\u00052\u001a\b\u0002\u0010\u0007\u001a\u0014\u0012\u0004\u0012\u00020\t\u0012\b\u0012\u00060\nj\u0002`\u000b\u0018\u00010\bHÆ\u0001¢\u0006\u0002\u0010\u0018J\u0013\u0010\u0019\u001a\u00020\u001a2\b\u0010\u001b\u001a\u0004\u0018\u00010\u0002HÖ\u0003J\t\u0010\u001c\u001a\u00020\u001dHÖ\u0001J\t\u0010\u001e\u001a\u00020\u001fHÖ\u0001R#\u0010\u0007\u001a\u0014\u0012\u0004\u0012\u00020\t\u0012\b\u0012\u00060\nj\u0002`\u000b\u0018\u00010\b¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0019\u0010\u0004\u001a\n\u0012\u0004\u0012\u00020\u0006\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u0013\u0010\u0003\u001a\u00028\u0001¢\u0006\n\n\u0002\u0010\u0013\u001a\u0004\b\u0011\u0010\u0012¨\u0006 "}, m1836d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$Result;", ExifInterface.GPS_DIRECTION_TRUE, "", "value", "channels", "", "Lcom/urbanairship/android/layout/info/ThomasChannelRegistration;", "attributes", "", "Lcom/urbanairship/android/layout/reporting/AttributeName;", "Lcom/urbanairship/json/JsonValue;", "Lcom/urbanairship/android/layout/property/AttributeValue;", "(Ljava/lang/Object;Ljava/util/List;Ljava/util/Map;)V", "getAttributes", "()Ljava/util/Map;", "getChannels", "()Ljava/util/List;", "getValue", "()Ljava/lang/Object;", "Ljava/lang/Object;", "component1", "component2", "component3", "copy", "(Ljava/lang/Object;Ljava/util/List;Ljava/util/Map;)Lcom/urbanairship/android/layout/reporting/ThomasFormField$Result;", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "hashCode", "", "toString", "", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000@\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0010$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0080\b\u0018\u0000*\u0004\b\u0001\u0010\u00012\u00020\u0002B;\u0012\u0006\u0010\u0003\u001a\u00028\u0001\u0012\u0010\b\u0002\u0010\u0004\u001a\n\u0012\u0004\u0012\u00020\u0006\u0018\u00010\u0005\u0012\u001a\b\u0002\u0010\u0007\u001a\u0014\u0012\u0004\u0012\u00020\t\u0012\b\u0012\u00060\nj\u0002`\u000b\u0018\u00010\b¢\u0006\u0002\u0010\fJ\u000e\u0010\u0014\u001a\u00028\u0001HÆ\u0003¢\u0006\u0002\u0010\u0012J\u0011\u0010\u0015\u001a\n\u0012\u0004\u0012\u00020\u0006\u0018\u00010\u0005HÆ\u0003J\u001b\u0010\u0016\u001a\u0014\u0012\u0004\u0012\u00020\t\u0012\b\u0012\u00060\nj\u0002`\u000b\u0018\u00010\bHÆ\u0003JL\u0010\u0017\u001a\b\u0012\u0004\u0012\u00028\u00010\u00002\b\b\u0002\u0010\u0003\u001a\u00028\u00012\u0010\b\u0002\u0010\u0004\u001a\n\u0012\u0004\u0012\u00020\u0006\u0018\u00010\u00052\u001a\b\u0002\u0010\u0007\u001a\u0014\u0012\u0004\u0012\u00020\t\u0012\b\u0012\u00060\nj\u0002`\u000b\u0018\u00010\bHÆ\u0001¢\u0006\u0002\u0010\u0018J\u0013\u0010\u0019\u001a\u00020\u001a2\b\u0010\u001b\u001a\u0004\u0018\u00010\u0002HÖ\u0003J\t\u0010\u001c\u001a\u00020\u001dHÖ\u0001J\t\u0010\u001e\u001a\u00020\u001fHÖ\u0001R#\u0010\u0007\u001a\u0014\u0012\u0004\u0012\u00020\t\u0012\b\u0012\u00060\nj\u0002`\u000b\u0018\u00010\b¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0019\u0010\u0004\u001a\n\u0012\u0004\u0012\u00020\u0006\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u0013\u0010\u0003\u001a\u00028\u0001¢\u0006\n\n\u0002\u0010\u0013\u001a\u0004\b\u0011\u0010\u0012¨\u0006 "}, d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$Result;", "T", "", "value", "channels", "", "Lcom/urbanairship/android/layout/info/ThomasChannelRegistration;", "attributes", "", "Lcom/urbanairship/android/layout/reporting/AttributeName;", "Lcom/urbanairship/json/JsonValue;", "Lcom/urbanairship/android/layout/property/AttributeValue;", "(Ljava/lang/Object;Ljava/util/List;Ljava/util/Map;)V", "getAttributes", "()Ljava/util/Map;", "getChannels", "()Ljava/util/List;", "getValue", "()Ljava/lang/Object;", "Ljava/lang/Object;", "component1", "component2", "component3", "copy", "(Ljava/lang/Object;Ljava/util/List;Ljava/util/Map;)Lcom/urbanairship/android/layout/reporting/ThomasFormField$Result;", "equals", "", ETCPaymentMethod.OTHER, "hashCode", "", "toString", "", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class Result<T> {
         private final Map attributes;
         private final List channels;
@@ -140,7 +139,7 @@ public abstract class ThomasFormField<T> {
 
         @NotNull
         public String toString() {
-            return "Result(value=" + this.value + ", channels=" + this.channels + ", attributes=" + this.attributes + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "Result(value=" + this.value + ", channels=" + this.channels + ", attributes=" + this.attributes + ')';
         }
 
         public Result(T t, @Nullable List<? extends ThomasChannelRegistration> list, @Nullable Map<AttributeName, ? extends JsonValue> map) {
@@ -168,13 +167,14 @@ public abstract class ThomasFormField<T> {
         }
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
     @NotNull
-    public final ThomasFormFieldStatus<T> getStatus$urbanairship_layout_release() {
+    public final ThomasFormFieldStatus<T> getStatus$urbanairship_layout_release() throws NoWhenBranchMatchedException {
         ThomasFormFieldStatus<T> status;
         FieldType<T> fieldType$urbanairship_layout_release = getFieldType$urbanairship_layout_release();
         if (fieldType$urbanairship_layout_release instanceof FieldType.Async) {
-            AsyncValueFetcher.PendingResult<T> value = ((FieldType.Async) fieldType$urbanairship_layout_release).getFetcher().getResults().getValue();
-            return (value == null || (status = value.getStatus()) == null) ? new ThomasFormFieldStatus.Pending() : status;
+            AsyncValueFetcher.PendingResult pendingResult = (AsyncValueFetcher.PendingResult) ((FieldType.Async) fieldType$urbanairship_layout_release).getFetcher().getResults().getValue();
+            return (pendingResult == null || (status = pendingResult.getStatus()) == null) ? new ThomasFormFieldStatus.Pending() : status;
         }
         if (!(fieldType$urbanairship_layout_release instanceof FieldType.Instant)) {
             throw new NoWhenBranchMatchedException();
@@ -183,9 +183,9 @@ public abstract class ThomasFormField<T> {
         return result != null ? new ThomasFormFieldStatus.Valid(result) : new ThomasFormFieldStatus.Invalid();
     }
 
-    @Metadata(m1835d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\n\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u00012\u00020\u0002B\u000f\b\u0002\u0012\u0006\u0010\u0003\u001a\u00020\u0004¢\u0006\u0002\u0010\u0005J\b\u0010\u0006\u001a\u00020\u0007H\u0016R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082\u0004¢\u0006\u0002\n\u0000j\u0002\b\bj\u0002\b\tj\u0002\b\nj\u0002\b\u000bj\u0002\b\fj\u0002\b\rj\u0002\b\u000ej\u0002\b\u000fj\u0002\b\u0010¨\u0006\u0011"}, m1836d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$Type;", "", "Lcom/urbanairship/json/JsonSerializable;", "value", "", "(Ljava/lang/String;ILjava/lang/String;)V", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "FORM", "NPS_FORM", "TOGGLE", "MULTIPLE_CHOICE", "SINGLE_CHOICE", "TEXT", "EMAIL", "SMS", "SCORE", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\n\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u00012\u00020\u0002B\u000f\b\u0002\u0012\u0006\u0010\u0003\u001a\u00020\u0004¢\u0006\u0002\u0010\u0005J\b\u0010\u0006\u001a\u00020\u0007H\u0016R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082\u0004¢\u0006\u0002\n\u0000j\u0002\b\bj\u0002\b\tj\u0002\b\nj\u0002\b\u000bj\u0002\b\fj\u0002\b\rj\u0002\b\u000ej\u0002\b\u000fj\u0002\b\u0010¨\u0006\u0011"}, d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$Type;", "", "Lcom/urbanairship/json/JsonSerializable;", "value", "", "(Ljava/lang/String;ILjava/lang/String;)V", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "FORM", "NPS_FORM", "TOGGLE", "MULTIPLE_CHOICE", "SINGLE_CHOICE", "TEXT", "EMAIL", "SMS", "SCORE", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public enum Type implements JsonSerializable {
-        FORM(PreferenceCenterPayload.KEY_FORM),
+        FORM("form"),
         NPS_FORM("nps"),
         TOGGLE("toggle"),
         MULTIPLE_CHOICE("multiple_choice"),
@@ -207,10 +207,8 @@ public abstract class ThomasFormField<T> {
             this.value = str;
         }
 
-        @Override // com.urbanairship.json.JsonSerializable
         @NotNull
-        /* JADX INFO: renamed from: toJsonValue */
-        public JsonValue getJsonValue() {
+        public JsonValue toJsonValue() {
             JsonValue jsonValueWrap = JsonValue.wrap(this.value);
             Intrinsics.checkNotNullExpressionValue(jsonValueWrap, "wrap(...)");
             return jsonValueWrap;
@@ -227,8 +225,9 @@ public abstract class ThomasFormField<T> {
         return thomasFormField.formData$urbanairship_layout_release(z);
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
     @NotNull
-    public JsonMap formData$urbanairship_layout_release(boolean withState) {
+    public JsonMap formData$urbanairship_layout_release(boolean withState) throws NoWhenBranchMatchedException {
         T originalValue;
         JsonMap.Builder builderNewBuilder = JsonMap.newBuilder();
         Intrinsics.checkNotNullExpressionValue(builderNewBuilder, "newBuilder(...)");
@@ -260,7 +259,7 @@ public abstract class ThomasFormField<T> {
         return jsonValueWrapOpt;
     }
 
-    @Metadata(m1835d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0010\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B%\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\b\u0010\u0005\u001a\u0004\u0018\u00010\u0002\u0012\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00020\u0007¢\u0006\u0002\u0010\bJ\t\u0010\u0010\u001a\u00020\u0004HÆ\u0003J\u0010\u0010\u0011\u001a\u0004\u0018\u00010\u0002HÆ\u0003¢\u0006\u0002\u0010\u000eJ\u0014\u0010\u0012\u001a\b\u0012\u0004\u0012\u00020\u00020\u0007HÀ\u0003¢\u0006\u0002\b\u0013J4\u0010\u0014\u001a\u00020\u00002\b\b\u0002\u0010\u0003\u001a\u00020\u00042\n\b\u0002\u0010\u0005\u001a\u0004\u0018\u00010\u00022\u000e\b\u0002\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00020\u0007HÆ\u0001¢\u0006\u0002\u0010\u0015J\u0013\u0010\u0016\u001a\u00020\u00022\b\u0010\u0017\u001a\u0004\u0018\u00010\u0018HÖ\u0003J\t\u0010\u0019\u001a\u00020\u001aHÖ\u0001J\t\u0010\u001b\u001a\u00020\u0004HÖ\u0001R\u001a\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00020\u0007X\u0090\u0004¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0014\u0010\u0003\u001a\u00020\u0004X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0018\u0010\u0005\u001a\u0004\u0018\u00010\u0002X\u0096\u0004¢\u0006\n\n\u0002\u0010\u000f\u001a\u0004\b\r\u0010\u000e¨\u0006\u001c"}, m1836d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$Toggle;", "Lcom/urbanairship/android/layout/reporting/ThomasFormField;", "", "identifier", "", "originalValue", "fieldType", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "(Ljava/lang/String;Ljava/lang/Boolean;Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;)V", "getFieldType$urbanairship_layout_release", "()Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "getIdentifier", "()Ljava/lang/String;", "getOriginalValue", "()Ljava/lang/Boolean;", "Ljava/lang/Boolean;", "component1", "component2", "component3", "component3$urbanairship_layout_release", "copy", "(Ljava/lang/String;Ljava/lang/Boolean;Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;)Lcom/urbanairship/android/layout/reporting/ThomasFormField$Toggle;", ExactValueMatcher.EQUALS_VALUE_KEY, ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0010\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B%\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\b\u0010\u0005\u001a\u0004\u0018\u00010\u0002\u0012\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00020\u0007¢\u0006\u0002\u0010\bJ\t\u0010\u0010\u001a\u00020\u0004HÆ\u0003J\u0010\u0010\u0011\u001a\u0004\u0018\u00010\u0002HÆ\u0003¢\u0006\u0002\u0010\u000eJ\u0014\u0010\u0012\u001a\b\u0012\u0004\u0012\u00020\u00020\u0007HÀ\u0003¢\u0006\u0002\b\u0013J4\u0010\u0014\u001a\u00020\u00002\b\b\u0002\u0010\u0003\u001a\u00020\u00042\n\b\u0002\u0010\u0005\u001a\u0004\u0018\u00010\u00022\u000e\b\u0002\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00020\u0007HÆ\u0001¢\u0006\u0002\u0010\u0015J\u0013\u0010\u0016\u001a\u00020\u00022\b\u0010\u0017\u001a\u0004\u0018\u00010\u0018HÖ\u0003J\t\u0010\u0019\u001a\u00020\u001aHÖ\u0001J\t\u0010\u001b\u001a\u00020\u0004HÖ\u0001R\u001a\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00020\u0007X\u0090\u0004¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0014\u0010\u0003\u001a\u00020\u0004X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0018\u0010\u0005\u001a\u0004\u0018\u00010\u0002X\u0096\u0004¢\u0006\n\n\u0002\u0010\u000f\u001a\u0004\b\r\u0010\u000e¨\u0006\u001c"}, d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$Toggle;", "Lcom/urbanairship/android/layout/reporting/ThomasFormField;", "", "identifier", "", "originalValue", "fieldType", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "(Ljava/lang/String;Ljava/lang/Boolean;Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;)V", "getFieldType$urbanairship_layout_release", "()Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "getIdentifier", "()Ljava/lang/String;", "getOriginalValue", "()Ljava/lang/Boolean;", "Ljava/lang/Boolean;", "component1", "component2", "component3", "component3$urbanairship_layout_release", "copy", "(Ljava/lang/String;Ljava/lang/Boolean;Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;)Lcom/urbanairship/android/layout/reporting/ThomasFormField$Toggle;", "equals", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class Toggle extends ThomasFormField<Boolean> {
         private final FieldType fieldType;
         private final String identifier;
@@ -324,7 +323,7 @@ public abstract class ThomasFormField<T> {
         @Override // com.urbanairship.android.layout.reporting.ThomasFormField
         @NotNull
         public String toString() {
-            return "Toggle(identifier=" + this.identifier + ", originalValue=" + this.originalValue + ", fieldType=" + this.fieldType + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "Toggle(identifier=" + this.identifier + ", originalValue=" + this.originalValue + ", fieldType=" + this.fieldType + ')';
         }
 
         @Override // com.urbanairship.android.layout.reporting.ThomasFormField
@@ -347,17 +346,17 @@ public abstract class ThomasFormField<T> {
         }
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        public Toggle(@NotNull String identifier, @Nullable Boolean bool, @NotNull FieldType<Boolean> fieldType) {
+        public Toggle(@NotNull String str, @Nullable Boolean bool, @NotNull FieldType<Boolean> fieldType) {
             super(Type.TOGGLE, null);
-            Intrinsics.checkNotNullParameter(identifier, "identifier");
+            Intrinsics.checkNotNullParameter(str, "identifier");
             Intrinsics.checkNotNullParameter(fieldType, "fieldType");
-            this.identifier = identifier;
+            this.identifier = str;
             this.originalValue = bool;
             this.fieldType = fieldType;
         }
     }
 
-    @Metadata(m1835d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00030\u00020\u0001B1\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u000e\u0010\u0006\u001a\n\u0012\u0004\u0012\u00020\u0003\u0018\u00010\u0002\u0012\u0012\u0010\u0007\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00030\u00020\b¢\u0006\u0002\u0010\tJ\t\u0010\u0010\u001a\u00020\u0005HÆ\u0003J\u0011\u0010\u0011\u001a\n\u0012\u0004\u0012\u00020\u0003\u0018\u00010\u0002HÆ\u0003J\u001a\u0010\u0012\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00030\u00020\bHÀ\u0003¢\u0006\u0002\b\u0013J;\u0010\u0014\u001a\u00020\u00002\b\b\u0002\u0010\u0004\u001a\u00020\u00052\u0010\b\u0002\u0010\u0006\u001a\n\u0012\u0004\u0012\u00020\u0003\u0018\u00010\u00022\u0014\b\u0002\u0010\u0007\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00030\u00020\bHÆ\u0001J\u0013\u0010\u0015\u001a\u00020\u00162\b\u0010\u0017\u001a\u0004\u0018\u00010\u0018HÖ\u0003J\t\u0010\u0019\u001a\u00020\u001aHÖ\u0001J\t\u0010\u001b\u001a\u00020\u0005HÖ\u0001R \u0010\u0007\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00030\u00020\bX\u0090\u0004¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0014\u0010\u0004\u001a\u00020\u0005X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u001c\u0010\u0006\u001a\n\u0012\u0004\u0012\u00020\u0003\u0018\u00010\u0002X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000f¨\u0006\u001c"}, m1836d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$CheckboxController;", "Lcom/urbanairship/android/layout/reporting/ThomasFormField;", "", "Lcom/urbanairship/json/JsonValue;", "identifier", "", "originalValue", "fieldType", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "(Ljava/lang/String;Ljava/util/Set;Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;)V", "getFieldType$urbanairship_layout_release", "()Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "getIdentifier", "()Ljava/lang/String;", "getOriginalValue", "()Ljava/util/Set;", "component1", "component2", "component3", "component3$urbanairship_layout_release", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00030\u00020\u0001B1\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u000e\u0010\u0006\u001a\n\u0012\u0004\u0012\u00020\u0003\u0018\u00010\u0002\u0012\u0012\u0010\u0007\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00030\u00020\b¢\u0006\u0002\u0010\tJ\t\u0010\u0010\u001a\u00020\u0005HÆ\u0003J\u0011\u0010\u0011\u001a\n\u0012\u0004\u0012\u00020\u0003\u0018\u00010\u0002HÆ\u0003J\u001a\u0010\u0012\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00030\u00020\bHÀ\u0003¢\u0006\u0002\b\u0013J;\u0010\u0014\u001a\u00020\u00002\b\b\u0002\u0010\u0004\u001a\u00020\u00052\u0010\b\u0002\u0010\u0006\u001a\n\u0012\u0004\u0012\u00020\u0003\u0018\u00010\u00022\u0014\b\u0002\u0010\u0007\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00030\u00020\bHÆ\u0001J\u0013\u0010\u0015\u001a\u00020\u00162\b\u0010\u0017\u001a\u0004\u0018\u00010\u0018HÖ\u0003J\t\u0010\u0019\u001a\u00020\u001aHÖ\u0001J\t\u0010\u001b\u001a\u00020\u0005HÖ\u0001R \u0010\u0007\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00030\u00020\bX\u0090\u0004¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0014\u0010\u0004\u001a\u00020\u0005X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u001c\u0010\u0006\u001a\n\u0012\u0004\u0012\u00020\u0003\u0018\u00010\u0002X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000f¨\u0006\u001c"}, d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$CheckboxController;", "Lcom/urbanairship/android/layout/reporting/ThomasFormField;", "", "Lcom/urbanairship/json/JsonValue;", "identifier", "", "originalValue", "fieldType", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "(Ljava/lang/String;Ljava/util/Set;Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;)V", "getFieldType$urbanairship_layout_release", "()Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "getIdentifier", "()Ljava/lang/String;", "getOriginalValue", "()Ljava/util/Set;", "component1", "component2", "component3", "component3$urbanairship_layout_release", "copy", "equals", "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class CheckboxController extends ThomasFormField<Set<? extends JsonValue>> {
         private final FieldType fieldType;
         private final String identifier;
@@ -420,7 +419,7 @@ public abstract class ThomasFormField<T> {
         @Override // com.urbanairship.android.layout.reporting.ThomasFormField
         @NotNull
         public String toString() {
-            return "CheckboxController(identifier=" + this.identifier + ", originalValue=" + this.originalValue + ", fieldType=" + this.fieldType + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "CheckboxController(identifier=" + this.identifier + ", originalValue=" + this.originalValue + ", fieldType=" + this.fieldType + ')';
         }
 
         @Override // com.urbanairship.android.layout.reporting.ThomasFormField
@@ -442,17 +441,17 @@ public abstract class ThomasFormField<T> {
         }
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        public CheckboxController(@NotNull String identifier, @Nullable Set<? extends JsonValue> set, @NotNull FieldType<Set<JsonValue>> fieldType) {
+        public CheckboxController(@NotNull String str, @Nullable Set<? extends JsonValue> set, @NotNull FieldType<Set<JsonValue>> fieldType) {
             super(Type.MULTIPLE_CHOICE, null);
-            Intrinsics.checkNotNullParameter(identifier, "identifier");
+            Intrinsics.checkNotNullParameter(str, "identifier");
             Intrinsics.checkNotNullParameter(fieldType, "fieldType");
-            this.identifier = identifier;
+            this.identifier = str;
             this.originalValue = set;
             this.fieldType = fieldType;
         }
     }
 
-    @Metadata(m1835d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B%\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\b\u0010\u0005\u001a\u0004\u0018\u00010\u0002\u0012\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00020\u0007¢\u0006\u0002\u0010\bJ\t\u0010\u000f\u001a\u00020\u0004HÆ\u0003J\u000b\u0010\u0010\u001a\u0004\u0018\u00010\u0002HÆ\u0003J\u0014\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\u00020\u0007HÀ\u0003¢\u0006\u0002\b\u0012J/\u0010\u0013\u001a\u00020\u00002\b\b\u0002\u0010\u0003\u001a\u00020\u00042\n\b\u0002\u0010\u0005\u001a\u0004\u0018\u00010\u00022\u000e\b\u0002\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00020\u0007HÆ\u0001J\u0013\u0010\u0014\u001a\u00020\u00152\b\u0010\u0016\u001a\u0004\u0018\u00010\u0017HÖ\u0003J\t\u0010\u0018\u001a\u00020\u0019HÖ\u0001J\t\u0010\u001a\u001a\u00020\u0004HÖ\u0001R\u001a\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00020\u0007X\u0090\u0004¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0014\u0010\u0003\u001a\u00020\u0004X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0016\u0010\u0005\u001a\u0004\u0018\u00010\u0002X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u001b"}, m1836d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$RadioInputController;", "Lcom/urbanairship/android/layout/reporting/ThomasFormField;", "Lcom/urbanairship/json/JsonValue;", "identifier", "", "originalValue", "fieldType", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "(Ljava/lang/String;Lcom/urbanairship/json/JsonValue;Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;)V", "getFieldType$urbanairship_layout_release", "()Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "getIdentifier", "()Ljava/lang/String;", "getOriginalValue", "()Lcom/urbanairship/json/JsonValue;", "component1", "component2", "component3", "component3$urbanairship_layout_release", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B%\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\b\u0010\u0005\u001a\u0004\u0018\u00010\u0002\u0012\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00020\u0007¢\u0006\u0002\u0010\bJ\t\u0010\u000f\u001a\u00020\u0004HÆ\u0003J\u000b\u0010\u0010\u001a\u0004\u0018\u00010\u0002HÆ\u0003J\u0014\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\u00020\u0007HÀ\u0003¢\u0006\u0002\b\u0012J/\u0010\u0013\u001a\u00020\u00002\b\b\u0002\u0010\u0003\u001a\u00020\u00042\n\b\u0002\u0010\u0005\u001a\u0004\u0018\u00010\u00022\u000e\b\u0002\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00020\u0007HÆ\u0001J\u0013\u0010\u0014\u001a\u00020\u00152\b\u0010\u0016\u001a\u0004\u0018\u00010\u0017HÖ\u0003J\t\u0010\u0018\u001a\u00020\u0019HÖ\u0001J\t\u0010\u001a\u001a\u00020\u0004HÖ\u0001R\u001a\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00020\u0007X\u0090\u0004¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0014\u0010\u0003\u001a\u00020\u0004X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0016\u0010\u0005\u001a\u0004\u0018\u00010\u0002X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u001b"}, d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$RadioInputController;", "Lcom/urbanairship/android/layout/reporting/ThomasFormField;", "Lcom/urbanairship/json/JsonValue;", "identifier", "", "originalValue", "fieldType", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "(Ljava/lang/String;Lcom/urbanairship/json/JsonValue;Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;)V", "getFieldType$urbanairship_layout_release", "()Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "getIdentifier", "()Ljava/lang/String;", "getOriginalValue", "()Lcom/urbanairship/json/JsonValue;", "component1", "component2", "component3", "component3$urbanairship_layout_release", "copy", "equals", "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class RadioInputController extends ThomasFormField<JsonValue> {
         private final FieldType fieldType;
         private final String identifier;
@@ -516,7 +515,7 @@ public abstract class ThomasFormField<T> {
         @Override // com.urbanairship.android.layout.reporting.ThomasFormField
         @NotNull
         public String toString() {
-            return "RadioInputController(identifier=" + this.identifier + ", originalValue=" + this.originalValue + ", fieldType=" + this.fieldType + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "RadioInputController(identifier=" + this.identifier + ", originalValue=" + this.originalValue + ", fieldType=" + this.fieldType + ')';
         }
 
         @Override // com.urbanairship.android.layout.reporting.ThomasFormField
@@ -539,17 +538,17 @@ public abstract class ThomasFormField<T> {
         }
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        public RadioInputController(@NotNull String identifier, @Nullable JsonValue jsonValue, @NotNull FieldType<JsonValue> fieldType) {
+        public RadioInputController(@NotNull String str, @Nullable JsonValue jsonValue, @NotNull FieldType<JsonValue> fieldType) {
             super(Type.SINGLE_CHOICE, null);
-            Intrinsics.checkNotNullParameter(identifier, "identifier");
+            Intrinsics.checkNotNullParameter(str, "identifier");
             Intrinsics.checkNotNullParameter(fieldType, "fieldType");
-            this.identifier = identifier;
+            this.identifier = str;
             this.originalValue = jsonValue;
             this.fieldType = fieldType;
         }
     }
 
-    @Metadata(m1835d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B%\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\b\u0010\u0005\u001a\u0004\u0018\u00010\u0002\u0012\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00020\u0007¢\u0006\u0002\u0010\bJ\t\u0010\u000f\u001a\u00020\u0004HÆ\u0003J\u000b\u0010\u0010\u001a\u0004\u0018\u00010\u0002HÆ\u0003J\u0014\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\u00020\u0007HÀ\u0003¢\u0006\u0002\b\u0012J/\u0010\u0013\u001a\u00020\u00002\b\b\u0002\u0010\u0003\u001a\u00020\u00042\n\b\u0002\u0010\u0005\u001a\u0004\u0018\u00010\u00022\u000e\b\u0002\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00020\u0007HÆ\u0001J\u0013\u0010\u0014\u001a\u00020\u00152\b\u0010\u0016\u001a\u0004\u0018\u00010\u0017HÖ\u0003J\t\u0010\u0018\u001a\u00020\u0019HÖ\u0001J\t\u0010\u001a\u001a\u00020\u0004HÖ\u0001R\u001a\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00020\u0007X\u0090\u0004¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0014\u0010\u0003\u001a\u00020\u0004X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0016\u0010\u0005\u001a\u0004\u0018\u00010\u0002X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u001b"}, m1836d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$ScoreInputController;", "Lcom/urbanairship/android/layout/reporting/ThomasFormField;", "Lcom/urbanairship/json/JsonValue;", "identifier", "", "originalValue", "fieldType", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "(Ljava/lang/String;Lcom/urbanairship/json/JsonValue;Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;)V", "getFieldType$urbanairship_layout_release", "()Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "getIdentifier", "()Ljava/lang/String;", "getOriginalValue", "()Lcom/urbanairship/json/JsonValue;", "component1", "component2", "component3", "component3$urbanairship_layout_release", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B%\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\b\u0010\u0005\u001a\u0004\u0018\u00010\u0002\u0012\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00020\u0007¢\u0006\u0002\u0010\bJ\t\u0010\u000f\u001a\u00020\u0004HÆ\u0003J\u000b\u0010\u0010\u001a\u0004\u0018\u00010\u0002HÆ\u0003J\u0014\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\u00020\u0007HÀ\u0003¢\u0006\u0002\b\u0012J/\u0010\u0013\u001a\u00020\u00002\b\b\u0002\u0010\u0003\u001a\u00020\u00042\n\b\u0002\u0010\u0005\u001a\u0004\u0018\u00010\u00022\u000e\b\u0002\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00020\u0007HÆ\u0001J\u0013\u0010\u0014\u001a\u00020\u00152\b\u0010\u0016\u001a\u0004\u0018\u00010\u0017HÖ\u0003J\t\u0010\u0018\u001a\u00020\u0019HÖ\u0001J\t\u0010\u001a\u001a\u00020\u0004HÖ\u0001R\u001a\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00020\u0007X\u0090\u0004¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0014\u0010\u0003\u001a\u00020\u0004X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0016\u0010\u0005\u001a\u0004\u0018\u00010\u0002X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u001b"}, d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$ScoreInputController;", "Lcom/urbanairship/android/layout/reporting/ThomasFormField;", "Lcom/urbanairship/json/JsonValue;", "identifier", "", "originalValue", "fieldType", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "(Ljava/lang/String;Lcom/urbanairship/json/JsonValue;Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;)V", "getFieldType$urbanairship_layout_release", "()Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "getIdentifier", "()Ljava/lang/String;", "getOriginalValue", "()Lcom/urbanairship/json/JsonValue;", "component1", "component2", "component3", "component3$urbanairship_layout_release", "copy", "equals", "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class ScoreInputController extends ThomasFormField<JsonValue> {
         private final FieldType fieldType;
         private final String identifier;
@@ -613,7 +612,7 @@ public abstract class ThomasFormField<T> {
         @Override // com.urbanairship.android.layout.reporting.ThomasFormField
         @NotNull
         public String toString() {
-            return "ScoreInputController(identifier=" + this.identifier + ", originalValue=" + this.originalValue + ", fieldType=" + this.fieldType + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "ScoreInputController(identifier=" + this.identifier + ", originalValue=" + this.originalValue + ", fieldType=" + this.fieldType + ')';
         }
 
         @Override // com.urbanairship.android.layout.reporting.ThomasFormField
@@ -636,24 +635,24 @@ public abstract class ThomasFormField<T> {
         }
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        public ScoreInputController(@NotNull String identifier, @Nullable JsonValue jsonValue, @NotNull FieldType<JsonValue> fieldType) {
+        public ScoreInputController(@NotNull String str, @Nullable JsonValue jsonValue, @NotNull FieldType<JsonValue> fieldType) {
             super(Type.SCORE, null);
-            Intrinsics.checkNotNullParameter(identifier, "identifier");
+            Intrinsics.checkNotNullParameter(str, "identifier");
             Intrinsics.checkNotNullParameter(fieldType, "fieldType");
-            this.identifier = identifier;
+            this.identifier = str;
             this.originalValue = jsonValue;
             this.fieldType = fieldType;
         }
     }
 
-    @Metadata(m1835d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u000f\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B-\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0002\u0012\b\u0010\u0006\u001a\u0004\u0018\u00010\u0002\u0012\f\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\u00020\b¢\u0006\u0002\u0010\tJ\t\u0010\u0011\u001a\u00020\u0004HÆ\u0003J\t\u0010\u0012\u001a\u00020\u0002HÆ\u0003J\u000b\u0010\u0013\u001a\u0004\u0018\u00010\u0002HÆ\u0003J\u0014\u0010\u0014\u001a\b\u0012\u0004\u0012\u00020\u00020\bHÀ\u0003¢\u0006\u0002\b\u0015J9\u0010\u0016\u001a\u00020\u00002\b\b\u0002\u0010\u0003\u001a\u00020\u00042\b\b\u0002\u0010\u0005\u001a\u00020\u00022\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u00022\u000e\b\u0002\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\u00020\bHÆ\u0001J\u0013\u0010\u0017\u001a\u00020\u00182\b\u0010\u0019\u001a\u0004\u0018\u00010\u001aHÖ\u0003J\t\u0010\u001b\u001a\u00020\u001cHÖ\u0001J\t\u0010\u001d\u001a\u00020\u0002HÖ\u0001R\u001a\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\u00020\bX\u0090\u0004¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0014\u0010\u0005\u001a\u00020\u0002X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0016\u0010\u0006\u001a\u0004\u0018\u00010\u0002X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\rR\u0011\u0010\u0003\u001a\u00020\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010¨\u0006\u001e"}, m1836d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$TextInput;", "Lcom/urbanairship/android/layout/reporting/ThomasFormField;", "", "textInput", "Lcom/urbanairship/android/layout/property/FormInputType;", "identifier", "originalValue", "fieldType", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "(Lcom/urbanairship/android/layout/property/FormInputType;Ljava/lang/String;Ljava/lang/String;Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;)V", "getFieldType$urbanairship_layout_release", "()Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "getIdentifier", "()Ljava/lang/String;", "getOriginalValue", "getTextInput", "()Lcom/urbanairship/android/layout/property/FormInputType;", "component1", "component2", "component3", "component4", "component4$urbanairship_layout_release", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u000f\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B-\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0002\u0012\b\u0010\u0006\u001a\u0004\u0018\u00010\u0002\u0012\f\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\u00020\b¢\u0006\u0002\u0010\tJ\t\u0010\u0011\u001a\u00020\u0004HÆ\u0003J\t\u0010\u0012\u001a\u00020\u0002HÆ\u0003J\u000b\u0010\u0013\u001a\u0004\u0018\u00010\u0002HÆ\u0003J\u0014\u0010\u0014\u001a\b\u0012\u0004\u0012\u00020\u00020\bHÀ\u0003¢\u0006\u0002\b\u0015J9\u0010\u0016\u001a\u00020\u00002\b\b\u0002\u0010\u0003\u001a\u00020\u00042\b\b\u0002\u0010\u0005\u001a\u00020\u00022\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u00022\u000e\b\u0002\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\u00020\bHÆ\u0001J\u0013\u0010\u0017\u001a\u00020\u00182\b\u0010\u0019\u001a\u0004\u0018\u00010\u001aHÖ\u0003J\t\u0010\u001b\u001a\u00020\u001cHÖ\u0001J\t\u0010\u001d\u001a\u00020\u0002HÖ\u0001R\u001a\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\u00020\bX\u0090\u0004¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0014\u0010\u0005\u001a\u00020\u0002X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0016\u0010\u0006\u001a\u0004\u0018\u00010\u0002X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\rR\u0011\u0010\u0003\u001a\u00020\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010¨\u0006\u001e"}, d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$TextInput;", "Lcom/urbanairship/android/layout/reporting/ThomasFormField;", "", "textInput", "Lcom/urbanairship/android/layout/property/FormInputType;", "identifier", "originalValue", "fieldType", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "(Lcom/urbanairship/android/layout/property/FormInputType;Ljava/lang/String;Ljava/lang/String;Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;)V", "getFieldType$urbanairship_layout_release", "()Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "getIdentifier", "()Ljava/lang/String;", "getOriginalValue", "getTextInput", "()Lcom/urbanairship/android/layout/property/FormInputType;", "component1", "component2", "component3", "component4", "component4$urbanairship_layout_release", "copy", "equals", "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class TextInput extends ThomasFormField<String> {
         private final FieldType fieldType;
         private final String identifier;
         private final String originalValue;
         private final FormInputType textInput;
 
-        @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
         public /* synthetic */ class WhenMappings {
             public static final /* synthetic */ int[] $EnumSwitchMapping$0;
 
@@ -739,7 +738,7 @@ public abstract class ThomasFormField<T> {
         @Override // com.urbanairship.android.layout.reporting.ThomasFormField
         @NotNull
         public String toString() {
-            return "TextInput(textInput=" + this.textInput + ", identifier=" + this.identifier + ", originalValue=" + this.originalValue + ", fieldType=" + this.fieldType + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "TextInput(textInput=" + this.textInput + ", identifier=" + this.identifier + ", originalValue=" + this.originalValue + ", fieldType=" + this.fieldType + ')';
         }
 
         @NotNull
@@ -766,12 +765,12 @@ public abstract class ThomasFormField<T> {
         }
 
         /* JADX WARN: Illegal instructions before constructor call */
-        public TextInput(@NotNull FormInputType textInput, @NotNull String identifier, @Nullable String str, @NotNull FieldType<String> fieldType) {
+        public TextInput(@NotNull FormInputType formInputType, @NotNull String str, @Nullable String str2, @NotNull FieldType<String> fieldType) {
             Type type;
-            Intrinsics.checkNotNullParameter(textInput, "textInput");
-            Intrinsics.checkNotNullParameter(identifier, "identifier");
+            Intrinsics.checkNotNullParameter(formInputType, "textInput");
+            Intrinsics.checkNotNullParameter(str, "identifier");
             Intrinsics.checkNotNullParameter(fieldType, "fieldType");
-            int i = WhenMappings.$EnumSwitchMapping$0[textInput.ordinal()];
+            int i = WhenMappings.$EnumSwitchMapping$0[formInputType.ordinal()];
             if (i == 1) {
                 type = Type.EMAIL;
             } else if (i == 2) {
@@ -780,14 +779,14 @@ public abstract class ThomasFormField<T> {
                 type = Type.TEXT;
             }
             super(type, null);
-            this.textInput = textInput;
-            this.identifier = identifier;
-            this.originalValue = str;
+            this.textInput = formInputType;
+            this.identifier = str;
+            this.originalValue = str2;
             this.fieldType = fieldType;
         }
     }
 
-    @Metadata(m1835d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000f\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0003\b\u0086\b\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B%\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\b\u0010\u0005\u001a\u0004\u0018\u00010\u0002\u0012\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00020\u0007¢\u0006\u0002\u0010\bJ\t\u0010\u0010\u001a\u00020\u0004HÆ\u0003J\u0010\u0010\u0011\u001a\u0004\u0018\u00010\u0002HÆ\u0003¢\u0006\u0002\u0010\u000eJ\u0014\u0010\u0012\u001a\b\u0012\u0004\u0012\u00020\u00020\u0007HÀ\u0003¢\u0006\u0002\b\u0013J4\u0010\u0014\u001a\u00020\u00002\b\b\u0002\u0010\u0003\u001a\u00020\u00042\n\b\u0002\u0010\u0005\u001a\u0004\u0018\u00010\u00022\u000e\b\u0002\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00020\u0007HÆ\u0001¢\u0006\u0002\u0010\u0015J\u0013\u0010\u0016\u001a\u00020\u00172\b\u0010\u0018\u001a\u0004\u0018\u00010\u0019HÖ\u0003J\t\u0010\u001a\u001a\u00020\u0002HÖ\u0001J\t\u0010\u001b\u001a\u00020\u0004HÖ\u0001R\u001a\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00020\u0007X\u0090\u0004¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0014\u0010\u0003\u001a\u00020\u0004X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0018\u0010\u0005\u001a\u0004\u0018\u00010\u0002X\u0096\u0004¢\u0006\n\n\u0002\u0010\u000f\u001a\u0004\b\r\u0010\u000e¨\u0006\u001c"}, m1836d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$Score;", "Lcom/urbanairship/android/layout/reporting/ThomasFormField;", "", "identifier", "", "originalValue", "fieldType", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "(Ljava/lang/String;Ljava/lang/Integer;Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;)V", "getFieldType$urbanairship_layout_release", "()Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "getIdentifier", "()Ljava/lang/String;", "getOriginalValue", "()Ljava/lang/Integer;", "Ljava/lang/Integer;", "component1", "component2", "component3", "component3$urbanairship_layout_release", "copy", "(Ljava/lang/String;Ljava/lang/Integer;Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;)Lcom/urbanairship/android/layout/reporting/ThomasFormField$Score;", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "toString", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000f\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0003\b\u0086\b\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B%\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\b\u0010\u0005\u001a\u0004\u0018\u00010\u0002\u0012\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00020\u0007¢\u0006\u0002\u0010\bJ\t\u0010\u0010\u001a\u00020\u0004HÆ\u0003J\u0010\u0010\u0011\u001a\u0004\u0018\u00010\u0002HÆ\u0003¢\u0006\u0002\u0010\u000eJ\u0014\u0010\u0012\u001a\b\u0012\u0004\u0012\u00020\u00020\u0007HÀ\u0003¢\u0006\u0002\b\u0013J4\u0010\u0014\u001a\u00020\u00002\b\b\u0002\u0010\u0003\u001a\u00020\u00042\n\b\u0002\u0010\u0005\u001a\u0004\u0018\u00010\u00022\u000e\b\u0002\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00020\u0007HÆ\u0001¢\u0006\u0002\u0010\u0015J\u0013\u0010\u0016\u001a\u00020\u00172\b\u0010\u0018\u001a\u0004\u0018\u00010\u0019HÖ\u0003J\t\u0010\u001a\u001a\u00020\u0002HÖ\u0001J\t\u0010\u001b\u001a\u00020\u0004HÖ\u0001R\u001a\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00020\u0007X\u0090\u0004¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0014\u0010\u0003\u001a\u00020\u0004X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0018\u0010\u0005\u001a\u0004\u0018\u00010\u0002X\u0096\u0004¢\u0006\n\n\u0002\u0010\u000f\u001a\u0004\b\r\u0010\u000e¨\u0006\u001c"}, d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$Score;", "Lcom/urbanairship/android/layout/reporting/ThomasFormField;", "", "identifier", "", "originalValue", "fieldType", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "(Ljava/lang/String;Ljava/lang/Integer;Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;)V", "getFieldType$urbanairship_layout_release", "()Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "getIdentifier", "()Ljava/lang/String;", "getOriginalValue", "()Ljava/lang/Integer;", "Ljava/lang/Integer;", "component1", "component2", "component3", "component3$urbanairship_layout_release", "copy", "(Ljava/lang/String;Ljava/lang/Integer;Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;)Lcom/urbanairship/android/layout/reporting/ThomasFormField$Score;", "equals", "", ETCPaymentMethod.OTHER, "", "hashCode", "toString", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class Score extends ThomasFormField<Integer> {
         private final FieldType fieldType;
         private final String identifier;
@@ -851,7 +850,7 @@ public abstract class ThomasFormField<T> {
         @Override // com.urbanairship.android.layout.reporting.ThomasFormField
         @NotNull
         public String toString() {
-            return "Score(identifier=" + this.identifier + ", originalValue=" + this.originalValue + ", fieldType=" + this.fieldType + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "Score(identifier=" + this.identifier + ", originalValue=" + this.originalValue + ", fieldType=" + this.fieldType + ')';
         }
 
         @Override // com.urbanairship.android.layout.reporting.ThomasFormField
@@ -874,17 +873,17 @@ public abstract class ThomasFormField<T> {
         }
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        public Score(@NotNull String identifier, @Nullable Integer num, @NotNull FieldType<Integer> fieldType) {
+        public Score(@NotNull String str, @Nullable Integer num, @NotNull FieldType<Integer> fieldType) {
             super(Type.SCORE, null);
-            Intrinsics.checkNotNullParameter(identifier, "identifier");
+            Intrinsics.checkNotNullParameter(str, "identifier");
             Intrinsics.checkNotNullParameter(fieldType, "fieldType");
-            this.identifier = identifier;
+            this.identifier = str;
             this.originalValue = num;
             this.fieldType = fieldType;
         }
     }
 
-    @Metadata(m1835d1 = {"\u0000D\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b6\u0018\u00002\u0012\u0012\u000e\u0012\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00010\u00020\u00012\u00020\u0003BA\b\u0004\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0010\u0010\b\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00010\u0002\u0012\u0016\u0010\t\u001a\u0012\u0012\u000e\u0012\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00010\u00020\n¢\u0006\u0002\u0010\u000bJ\u0012\u0010\u0014\u001a\u00020\u00032\b\b\u0002\u0010\u0015\u001a\u00020\u0016H\u0004J\u0015\u0010\u0017\u001a\u00020\u00182\u0006\u0010\u0015\u001a\u00020\u0016H\u0010¢\u0006\u0002\b\u0019J\b\u0010\u001a\u001a\u00020\u001bH\u0016J\u0010\u0010\u001a\u001a\u00020\u001b2\b\b\u0002\u0010\u0015\u001a\u00020\u0016R$\u0010\t\u001a\u0012\u0012\u000e\u0012\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00010\u00020\nX\u0090\u0004¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0014\u0010\u0006\u001a\u00020\u0007X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u001e\u0010\b\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00010\u0002X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R\u0014\u0010\u0012\u001a\u0004\u0018\u00010\u0007X¤\u0004¢\u0006\u0006\u001a\u0004\b\u0013\u0010\u000f\u0082\u0001\u0002\u001c\u001d¨\u0006\u001e"}, m1836d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$BaseForm;", "Lcom/urbanairship/android/layout/reporting/ThomasFormField;", "", "Lcom/urbanairship/json/JsonSerializable;", "type", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$Type;", "identifier", "", "originalValue", "fieldType", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "(Lcom/urbanairship/android/layout/reporting/ThomasFormField$Type;Ljava/lang/String;Ljava/util/Set;Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;)V", "getFieldType$urbanairship_layout_release", "()Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "getIdentifier", "()Ljava/lang/String;", "getOriginalValue", "()Ljava/util/Set;", "responseType", "getResponseType", "childrenJson", "withState", "", "formData", "Lcom/urbanairship/json/JsonMap;", "formData$urbanairship_layout_release", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$Form;", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$Nps;", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000D\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b6\u0018\u00002\u0012\u0012\u000e\u0012\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00010\u00020\u00012\u00020\u0003BA\b\u0004\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0010\u0010\b\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00010\u0002\u0012\u0016\u0010\t\u001a\u0012\u0012\u000e\u0012\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00010\u00020\n¢\u0006\u0002\u0010\u000bJ\u0012\u0010\u0014\u001a\u00020\u00032\b\b\u0002\u0010\u0015\u001a\u00020\u0016H\u0004J\u0015\u0010\u0017\u001a\u00020\u00182\u0006\u0010\u0015\u001a\u00020\u0016H\u0010¢\u0006\u0002\b\u0019J\b\u0010\u001a\u001a\u00020\u001bH\u0016J\u0010\u0010\u001a\u001a\u00020\u001b2\b\b\u0002\u0010\u0015\u001a\u00020\u0016R$\u0010\t\u001a\u0012\u0012\u000e\u0012\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00010\u00020\nX\u0090\u0004¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0014\u0010\u0006\u001a\u00020\u0007X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u001e\u0010\b\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00010\u0002X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R\u0014\u0010\u0012\u001a\u0004\u0018\u00010\u0007X¤\u0004¢\u0006\u0006\u001a\u0004\b\u0013\u0010\u000f\u0082\u0001\u0002\u001c\u001d¨\u0006\u001e"}, d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$BaseForm;", "Lcom/urbanairship/android/layout/reporting/ThomasFormField;", "", "Lcom/urbanairship/json/JsonSerializable;", "type", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$Type;", "identifier", "", "originalValue", "fieldType", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "(Lcom/urbanairship/android/layout/reporting/ThomasFormField$Type;Ljava/lang/String;Ljava/util/Set;Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;)V", "getFieldType$urbanairship_layout_release", "()Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "getIdentifier", "()Ljava/lang/String;", "getOriginalValue", "()Ljava/util/Set;", "responseType", "getResponseType", "childrenJson", "withState", "", "formData", "Lcom/urbanairship/json/JsonMap;", "formData$urbanairship_layout_release", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$Form;", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$Nps;", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static abstract class BaseForm extends ThomasFormField<Set<? extends ThomasFormField<?>>> implements JsonSerializable {
         private final FieldType fieldType;
         private final String identifier;
@@ -959,10 +958,8 @@ public abstract class ThomasFormField<T> {
             return jsonMapBuild;
         }
 
-        @Override // com.urbanairship.json.JsonSerializable
         @NotNull
-        /* JADX INFO: renamed from: toJsonValue */
-        public JsonValue getJsonValue() {
+        public JsonValue toJsonValue() {
             return toJsonValue(true);
         }
 
@@ -978,13 +975,13 @@ public abstract class ThomasFormField<T> {
 
         @NotNull
         public final JsonValue toJsonValue(boolean withState) {
-            JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.m1842to(getIdentifier(), formData$urbanairship_layout_release(withState))).getJsonValue();
+            JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(new Pair[]{TuplesKt.to(getIdentifier(), formData$urbanairship_layout_release(withState))}).toJsonValue();
             Intrinsics.checkNotNullExpressionValue(jsonValue, "toJsonValue(...)");
             return jsonValue;
         }
     }
 
-    @Metadata(m1835d1 = {"\u0000@\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u000f\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001BA\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0003\u0012\u0010\u0010\u0005\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00070\u0006\u0012\u0016\u0010\b\u001a\u0012\u0012\u000e\u0012\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00070\u00060\t¢\u0006\u0002\u0010\nJ\t\u0010\u0012\u001a\u00020\u0003HÆ\u0003J\u000b\u0010\u0013\u001a\u0004\u0018\u00010\u0003HÄ\u0003J\u0013\u0010\u0014\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00070\u0006HÆ\u0003J\u001e\u0010\u0015\u001a\u0012\u0012\u000e\u0012\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00070\u00060\tHÀ\u0003¢\u0006\u0002\b\u0016JM\u0010\u0017\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u00032\u0012\b\u0002\u0010\u0005\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00070\u00062\u0018\b\u0002\u0010\b\u001a\u0012\u0012\u000e\u0012\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00070\u00060\tHÆ\u0001J\u0013\u0010\u0018\u001a\u00020\u00192\b\u0010\u001a\u001a\u0004\u0018\u00010\u001bHÖ\u0003J\u0015\u0010\u001c\u001a\u00020\u001d2\u0006\u0010\u001e\u001a\u00020\u0019H\u0010¢\u0006\u0002\b\u001fJ\t\u0010 \u001a\u00020!HÖ\u0001J\t\u0010\"\u001a\u00020\u0003HÖ\u0001R\u001b\u0010\u0005\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00070\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR$\u0010\b\u001a\u0012\u0012\u000e\u0012\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00070\u00060\tX\u0090\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0014\u0010\u0002\u001a\u00020\u0003X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u0016\u0010\u0004\u001a\u0004\u0018\u00010\u0003X\u0094\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0010¨\u0006#"}, m1836d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$Form;", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$BaseForm;", "identifier", "", "responseType", "children", "", "Lcom/urbanairship/android/layout/reporting/ThomasFormField;", "fieldType", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "(Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;)V", "getChildren", "()Ljava/util/Set;", "getFieldType$urbanairship_layout_release", "()Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "getIdentifier", "()Ljava/lang/String;", "getResponseType", "component1", "component2", "component3", "component4", "component4$urbanairship_layout_release", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "formData", "Lcom/urbanairship/json/JsonMap;", "withState", "formData$urbanairship_layout_release", "hashCode", "", "toString", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000@\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u000f\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001BA\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0003\u0012\u0010\u0010\u0005\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00070\u0006\u0012\u0016\u0010\b\u001a\u0012\u0012\u000e\u0012\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00070\u00060\t¢\u0006\u0002\u0010\nJ\t\u0010\u0012\u001a\u00020\u0003HÆ\u0003J\u000b\u0010\u0013\u001a\u0004\u0018\u00010\u0003HÄ\u0003J\u0013\u0010\u0014\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00070\u0006HÆ\u0003J\u001e\u0010\u0015\u001a\u0012\u0012\u000e\u0012\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00070\u00060\tHÀ\u0003¢\u0006\u0002\b\u0016JM\u0010\u0017\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u00032\u0012\b\u0002\u0010\u0005\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00070\u00062\u0018\b\u0002\u0010\b\u001a\u0012\u0012\u000e\u0012\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00070\u00060\tHÆ\u0001J\u0013\u0010\u0018\u001a\u00020\u00192\b\u0010\u001a\u001a\u0004\u0018\u00010\u001bHÖ\u0003J\u0015\u0010\u001c\u001a\u00020\u001d2\u0006\u0010\u001e\u001a\u00020\u0019H\u0010¢\u0006\u0002\b\u001fJ\t\u0010 \u001a\u00020!HÖ\u0001J\t\u0010\"\u001a\u00020\u0003HÖ\u0001R\u001b\u0010\u0005\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00070\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR$\u0010\b\u001a\u0012\u0012\u000e\u0012\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00070\u00060\tX\u0090\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0014\u0010\u0002\u001a\u00020\u0003X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u0016\u0010\u0004\u001a\u0004\u0018\u00010\u0003X\u0094\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0010¨\u0006#"}, d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$Form;", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$BaseForm;", "identifier", "", "responseType", "children", "", "Lcom/urbanairship/android/layout/reporting/ThomasFormField;", "fieldType", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "(Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;)V", "getChildren", "()Ljava/util/Set;", "getFieldType$urbanairship_layout_release", "()Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "getIdentifier", "()Ljava/lang/String;", "getResponseType", "component1", "component2", "component3", "component4", "component4$urbanairship_layout_release", "copy", "equals", "", ETCPaymentMethod.OTHER, "", "formData", "Lcom/urbanairship/json/JsonMap;", "withState", "formData$urbanairship_layout_release", "hashCode", "", "toString", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class Form extends BaseForm {
         private final Set children;
         private final FieldType fieldType;
@@ -1058,7 +1055,7 @@ public abstract class ThomasFormField<T> {
         @Override // com.urbanairship.android.layout.reporting.ThomasFormField
         @NotNull
         public String toString() {
-            return "Form(identifier=" + this.identifier + ", responseType=" + this.responseType + ", children=" + this.children + ", fieldType=" + this.fieldType + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "Form(identifier=" + this.identifier + ", responseType=" + this.responseType + ", children=" + this.children + ", fieldType=" + this.fieldType + ')';
         }
 
         @Override // com.urbanairship.android.layout.reporting.ThomasFormField.BaseForm, com.urbanairship.android.layout.reporting.ThomasFormField
@@ -1085,25 +1082,25 @@ public abstract class ThomasFormField<T> {
         }
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        public Form(@NotNull String identifier, @Nullable String str, @NotNull Set<? extends ThomasFormField<?>> children, @NotNull FieldType<Set<ThomasFormField<?>>> fieldType) {
-            super(Type.FORM, identifier, children, fieldType, null);
-            Intrinsics.checkNotNullParameter(identifier, "identifier");
-            Intrinsics.checkNotNullParameter(children, "children");
+        public Form(@NotNull String str, @Nullable String str2, @NotNull Set<? extends ThomasFormField<?>> set, @NotNull FieldType<Set<ThomasFormField<?>>> fieldType) {
+            super(Type.FORM, str, set, fieldType, null);
+            Intrinsics.checkNotNullParameter(str, "identifier");
+            Intrinsics.checkNotNullParameter(set, "children");
             Intrinsics.checkNotNullParameter(fieldType, "fieldType");
-            this.identifier = identifier;
-            this.responseType = str;
-            this.children = children;
+            this.identifier = str;
+            this.responseType = str2;
+            this.children = set;
             this.fieldType = fieldType;
         }
 
         @Override // com.urbanairship.android.layout.reporting.ThomasFormField.BaseForm, com.urbanairship.android.layout.reporting.ThomasFormField
         @NotNull
         public JsonMap formData$urbanairship_layout_release(boolean withState) {
-            return JsonExtensionsKt.jsonMapOf(TuplesKt.m1842to("type", getType()), TuplesKt.m1842to("children", childrenJson(withState)), TuplesKt.m1842to("response_type", getResponseType()));
+            return JsonExtensionsKt.jsonMapOf(new Pair[]{TuplesKt.to("type", getType()), TuplesKt.to("children", childrenJson(withState)), TuplesKt.to("response_type", getResponseType())});
         }
     }
 
-    @Metadata(m1835d1 = {"\u0000@\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u0000\n\u0002\b\u000b\b\u0086\b\u0018\u00002\u00020\u0001BK\u0012\u0006\u0010\u0003\u001a\u00020\u0002\u0012\u0006\u0010\u0004\u001a\u00020\u0002\u0012\b\u0010\u0005\u001a\u0004\u0018\u00010\u0002\u0012\u0010\u0010\b\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00070\u0006\u0012\u0016\u0010\n\u001a\u0012\u0012\u000e\u0012\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00070\u00060\t¢\u0006\u0004\b\u000b\u0010\fJ\u0017\u0010\u0012\u001a\u00020\u000f2\u0006\u0010\u000e\u001a\u00020\rH\u0010¢\u0006\u0004\b\u0010\u0010\u0011J\u0010\u0010\u0013\u001a\u00020\u0002HÆ\u0003¢\u0006\u0004\b\u0013\u0010\u0014J\u0012\u0010\u0015\u001a\u0004\u0018\u00010\u0002HÄ\u0003¢\u0006\u0004\b\u0015\u0010\u0014J\u001a\u0010\u0016\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00070\u0006HÆ\u0003¢\u0006\u0004\b\u0016\u0010\u0017J \u0010\u001a\u001a\u0012\u0012\u000e\u0012\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00070\u00060\tHÀ\u0003¢\u0006\u0004\b\u0018\u0010\u0019J^\u0010\u001b\u001a\u00020\u00002\b\b\u0002\u0010\u0003\u001a\u00020\u00022\b\b\u0002\u0010\u0004\u001a\u00020\u00022\n\b\u0002\u0010\u0005\u001a\u0004\u0018\u00010\u00022\u0012\b\u0002\u0010\b\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00070\u00062\u0018\b\u0002\u0010\n\u001a\u0012\u0012\u000e\u0012\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00070\u00060\tHÆ\u0001¢\u0006\u0004\b\u001b\u0010\u001cJ\u0010\u0010\u001d\u001a\u00020\u0002HÖ\u0001¢\u0006\u0004\b\u001d\u0010\u0014J\u0010\u0010\u001f\u001a\u00020\u001eHÖ\u0001¢\u0006\u0004\b\u001f\u0010 J\u001a\u0010#\u001a\u00020\r2\b\u0010\"\u001a\u0004\u0018\u00010!HÖ\u0003¢\u0006\u0004\b#\u0010$R\u001a\u0010\u0003\u001a\u00020\u00028\u0016X\u0096\u0004¢\u0006\f\n\u0004\b\u0003\u0010%\u001a\u0004\b&\u0010\u0014R\u0014\u0010\u0004\u001a\u00020\u00028\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b\u0004\u0010%R\u001c\u0010\u0005\u001a\u0004\u0018\u00010\u00028\u0014X\u0094\u0004¢\u0006\f\n\u0004\b\u0005\u0010%\u001a\u0004\b'\u0010\u0014R!\u0010\b\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00070\u00068\u0006¢\u0006\f\n\u0004\b\b\u0010(\u001a\u0004\b)\u0010\u0017R*\u0010\n\u001a\u0012\u0012\u000e\u0012\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00070\u00060\t8\u0010X\u0090\u0004¢\u0006\f\n\u0004\b\n\u0010*\u001a\u0004\b+\u0010\u0019¨\u0006,"}, m1836d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$Nps;", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$BaseForm;", "", "identifier", "scoreId", "responseType", "", "Lcom/urbanairship/android/layout/reporting/ThomasFormField;", "children", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "fieldType", "<init>", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;)V", "", "withState", "Lcom/urbanairship/json/JsonMap;", "formData$urbanairship_layout_release", "(Z)Lcom/urbanairship/json/JsonMap;", "formData", "component1", "()Ljava/lang/String;", "component3", "component4", "()Ljava/util/Set;", "component5$urbanairship_layout_release", "()Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "component5", "copy", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;)Lcom/urbanairship/android/layout/reporting/ThomasFormField$Nps;", "toString", "", "hashCode", "()I", "", ETCPaymentMethod.OTHER, ExactValueMatcher.EQUALS_VALUE_KEY, "(Ljava/lang/Object;)Z", "Ljava/lang/String;", "getIdentifier", "getResponseType", "Ljava/util/Set;", "getChildren", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "getFieldType$urbanairship_layout_release", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000@\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u0000\n\u0002\b\u000b\b\u0086\b\u0018\u00002\u00020\u0001BK\u0012\u0006\u0010\u0003\u001a\u00020\u0002\u0012\u0006\u0010\u0004\u001a\u00020\u0002\u0012\b\u0010\u0005\u001a\u0004\u0018\u00010\u0002\u0012\u0010\u0010\b\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00070\u0006\u0012\u0016\u0010\n\u001a\u0012\u0012\u000e\u0012\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00070\u00060\t¢\u0006\u0004\b\u000b\u0010\fJ\u0017\u0010\u0012\u001a\u00020\u000f2\u0006\u0010\u000e\u001a\u00020\rH\u0010¢\u0006\u0004\b\u0010\u0010\u0011J\u0010\u0010\u0013\u001a\u00020\u0002HÆ\u0003¢\u0006\u0004\b\u0013\u0010\u0014J\u0012\u0010\u0015\u001a\u0004\u0018\u00010\u0002HÄ\u0003¢\u0006\u0004\b\u0015\u0010\u0014J\u001a\u0010\u0016\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00070\u0006HÆ\u0003¢\u0006\u0004\b\u0016\u0010\u0017J \u0010\u001a\u001a\u0012\u0012\u000e\u0012\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00070\u00060\tHÀ\u0003¢\u0006\u0004\b\u0018\u0010\u0019J^\u0010\u001b\u001a\u00020\u00002\b\b\u0002\u0010\u0003\u001a\u00020\u00022\b\b\u0002\u0010\u0004\u001a\u00020\u00022\n\b\u0002\u0010\u0005\u001a\u0004\u0018\u00010\u00022\u0012\b\u0002\u0010\b\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00070\u00062\u0018\b\u0002\u0010\n\u001a\u0012\u0012\u000e\u0012\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00070\u00060\tHÆ\u0001¢\u0006\u0004\b\u001b\u0010\u001cJ\u0010\u0010\u001d\u001a\u00020\u0002HÖ\u0001¢\u0006\u0004\b\u001d\u0010\u0014J\u0010\u0010\u001f\u001a\u00020\u001eHÖ\u0001¢\u0006\u0004\b\u001f\u0010 J\u001a\u0010#\u001a\u00020\r2\b\u0010\"\u001a\u0004\u0018\u00010!HÖ\u0003¢\u0006\u0004\b#\u0010$R\u001a\u0010\u0003\u001a\u00020\u00028\u0016X\u0096\u0004¢\u0006\f\n\u0004\b\u0003\u0010%\u001a\u0004\b&\u0010\u0014R\u0014\u0010\u0004\u001a\u00020\u00028\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b\u0004\u0010%R\u001c\u0010\u0005\u001a\u0004\u0018\u00010\u00028\u0014X\u0094\u0004¢\u0006\f\n\u0004\b\u0005\u0010%\u001a\u0004\b'\u0010\u0014R!\u0010\b\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00070\u00068\u0006¢\u0006\f\n\u0004\b\b\u0010(\u001a\u0004\b)\u0010\u0017R*\u0010\n\u001a\u0012\u0012\u000e\u0012\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030\u00070\u00060\t8\u0010X\u0090\u0004¢\u0006\f\n\u0004\b\n\u0010*\u001a\u0004\b+\u0010\u0019¨\u0006,"}, d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$Nps;", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$BaseForm;", "", "identifier", "scoreId", "responseType", "", "Lcom/urbanairship/android/layout/reporting/ThomasFormField;", "children", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "fieldType", "<init>", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;)V", "", "withState", "Lcom/urbanairship/json/JsonMap;", "formData$urbanairship_layout_release", "(Z)Lcom/urbanairship/json/JsonMap;", "formData", "component1", "()Ljava/lang/String;", "component3", "component4", "()Ljava/util/Set;", "component5$urbanairship_layout_release", "()Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "component5", "copy", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;)Lcom/urbanairship/android/layout/reporting/ThomasFormField$Nps;", "toString", "", "hashCode", "()I", "", ETCPaymentMethod.OTHER, "equals", "(Ljava/lang/Object;)Z", "Ljava/lang/String;", "getIdentifier", "getResponseType", "Ljava/util/Set;", "getChildren", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "getFieldType$urbanairship_layout_release", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class Nps extends BaseForm {
         private final Set children;
         private final FieldType fieldType;
@@ -1185,7 +1182,7 @@ public abstract class ThomasFormField<T> {
         @Override // com.urbanairship.android.layout.reporting.ThomasFormField
         @NotNull
         public String toString() {
-            return "Nps(identifier=" + this.identifier + ", scoreId=" + this.scoreId + ", responseType=" + this.responseType + ", children=" + this.children + ", fieldType=" + this.fieldType + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "Nps(identifier=" + this.identifier + ", scoreId=" + this.scoreId + ", responseType=" + this.responseType + ", children=" + this.children + ", fieldType=" + this.fieldType + ')';
         }
 
         @Override // com.urbanairship.android.layout.reporting.ThomasFormField.BaseForm, com.urbanairship.android.layout.reporting.ThomasFormField
@@ -1212,27 +1209,27 @@ public abstract class ThomasFormField<T> {
         }
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        public Nps(@NotNull String identifier, @NotNull String scoreId, @Nullable String str, @NotNull Set<? extends ThomasFormField<?>> children, @NotNull FieldType<Set<ThomasFormField<?>>> fieldType) {
-            super(Type.NPS_FORM, identifier, children, fieldType, null);
-            Intrinsics.checkNotNullParameter(identifier, "identifier");
-            Intrinsics.checkNotNullParameter(scoreId, "scoreId");
-            Intrinsics.checkNotNullParameter(children, "children");
+        public Nps(@NotNull String str, @NotNull String str2, @Nullable String str3, @NotNull Set<? extends ThomasFormField<?>> set, @NotNull FieldType<Set<ThomasFormField<?>>> fieldType) {
+            super(Type.NPS_FORM, str, set, fieldType, null);
+            Intrinsics.checkNotNullParameter(str, "identifier");
+            Intrinsics.checkNotNullParameter(str2, "scoreId");
+            Intrinsics.checkNotNullParameter(set, "children");
             Intrinsics.checkNotNullParameter(fieldType, "fieldType");
-            this.identifier = identifier;
-            this.scoreId = scoreId;
-            this.responseType = str;
-            this.children = children;
+            this.identifier = str;
+            this.scoreId = str2;
+            this.responseType = str3;
+            this.children = set;
             this.fieldType = fieldType;
         }
 
         @Override // com.urbanairship.android.layout.reporting.ThomasFormField.BaseForm, com.urbanairship.android.layout.reporting.ThomasFormField
         @NotNull
         public JsonMap formData$urbanairship_layout_release(boolean withState) {
-            return JsonExtensionsKt.jsonMapOf(TuplesKt.m1842to("type", getType()), TuplesKt.m1842to("children", childrenJson(withState)), TuplesKt.m1842to("score_id", this.scoreId), TuplesKt.m1842to("response_type", getResponseType()));
+            return JsonExtensionsKt.jsonMapOf(new Pair[]{TuplesKt.to("type", getType()), TuplesKt.to("children", childrenJson(withState)), TuplesKt.to("score_id", this.scoreId), TuplesKt.to("response_type", getResponseType())});
         }
     }
 
-    @Metadata(m1835d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0010$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0080\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J2\u0010\n\u001a\u0014\u0012\u0004\u0012\u00020\f\u0012\b\u0012\u00060\rj\u0002`\u000e\u0018\u00010\u000b2\b\u0010\u000f\u001a\u0004\u0018\u00010\f2\u000e\u0010\u0010\u001a\n\u0018\u00010\rj\u0004\u0018\u0001`\u000eR\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0011"}, m1836d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$Companion;", "", "()V", "KEY_CHILDREN", "", "KEY_RESPONSE_TYPE", "KEY_SCORE_ID", "KEY_STATUS", "KEY_TYPE", "KEY_VALUE", "makeAttributes", "", "Lcom/urbanairship/android/layout/reporting/AttributeName;", "Lcom/urbanairship/json/JsonValue;", "Lcom/urbanairship/android/layout/property/AttributeValue;", "name", "value", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0010$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0080\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J2\u0010\n\u001a\u0014\u0012\u0004\u0012\u00020\f\u0012\b\u0012\u00060\rj\u0002`\u000e\u0018\u00010\u000b2\b\u0010\u000f\u001a\u0004\u0018\u00010\f2\u000e\u0010\u0010\u001a\n\u0018\u00010\rj\u0004\u0018\u0001`\u000eR\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0011"}, d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$Companion;", "", "()V", "KEY_CHILDREN", "", "KEY_RESPONSE_TYPE", "KEY_SCORE_ID", "KEY_STATUS", "KEY_TYPE", "KEY_VALUE", "makeAttributes", "", "Lcom/urbanairship/android/layout/reporting/AttributeName;", "Lcom/urbanairship/json/JsonValue;", "Lcom/urbanairship/android/layout/property/AttributeValue;", "name", "value", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
@@ -1246,16 +1243,16 @@ public abstract class ThomasFormField<T> {
             if (name == null || value == null) {
                 return null;
             }
-            return MapsKt.mapOf(TuplesKt.m1842to(name, value));
+            return MapsKt.mapOf(TuplesKt.to(name, value));
         }
     }
 
     @NotNull
     public String toString() {
-        return String.valueOf(formData$urbanairship_layout_release$default(this, false, 1, null).getJsonValue());
+        return String.valueOf(formData$urbanairship_layout_release$default(this, false, 1, null).toJsonValue());
     }
 
-    @Metadata(m1835d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b6\u0018\u0000 \b*\u0004\b\u0001\u0010\u00012\u00020\u0002:\u0003\u0007\b\tB\u0007\b\u0004¢\u0006\u0002\u0010\u0003J\r\u0010\u0004\u001a\u00020\u0005H\u0000¢\u0006\u0002\b\u0006\u0082\u0001\u0002\n\u000b¨\u0006\f"}, m1836d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", ExifInterface.GPS_DIRECTION_TRUE, "", "()V", "cancel", "", "cancel$urbanairship_layout_release", "Async", "Companion", "Instant", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType$Async;", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType$Instant;", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b6\u0018\u0000 \b*\u0004\b\u0001\u0010\u00012\u00020\u0002:\u0003\u0007\b\tB\u0007\b\u0004¢\u0006\u0002\u0010\u0003J\r\u0010\u0004\u001a\u00020\u0005H\u0000¢\u0006\u0002\b\u0006\u0082\u0001\u0002\n\u000b¨\u0006\f"}, d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "T", "", "()V", "cancel", "", "cancel$urbanairship_layout_release", "Async", "Companion", "Instant", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType$Async;", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType$Instant;", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static abstract class FieldType<T> {
 
         /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -1266,7 +1263,7 @@ public abstract class ThomasFormField<T> {
             this();
         }
 
-        @Metadata(m1835d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0080\b\u0018\u0000*\u0004\b\u0002\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u0002B\u0015\u0012\u000e\u0010\u0003\u001a\n\u0012\u0004\u0012\u00028\u0002\u0018\u00010\u0004¢\u0006\u0002\u0010\u0005J\u0011\u0010\b\u001a\n\u0012\u0004\u0012\u00028\u0002\u0018\u00010\u0004HÆ\u0003J!\u0010\t\u001a\b\u0012\u0004\u0012\u00028\u00020\u00002\u0010\b\u0002\u0010\u0003\u001a\n\u0012\u0004\u0012\u00028\u0002\u0018\u00010\u0004HÆ\u0001J\u0013\u0010\n\u001a\u00020\u000b2\b\u0010\f\u001a\u0004\u0018\u00010\rHÖ\u0003J\t\u0010\u000e\u001a\u00020\u000fHÖ\u0001J\t\u0010\u0010\u001a\u00020\u0011HÖ\u0001R\u0019\u0010\u0003\u001a\n\u0012\u0004\u0012\u00028\u0002\u0018\u00010\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007¨\u0006\u0012"}, m1836d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType$Instant;", ExifInterface.GPS_DIRECTION_TRUE, "Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "result", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$Result;", "(Lcom/urbanairship/android/layout/reporting/ThomasFormField$Result;)V", "getResult", "()Lcom/urbanairship/android/layout/reporting/ThomasFormField$Result;", "component1", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0080\b\u0018\u0000*\u0004\b\u0002\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u0002B\u0015\u0012\u000e\u0010\u0003\u001a\n\u0012\u0004\u0012\u00028\u0002\u0018\u00010\u0004¢\u0006\u0002\u0010\u0005J\u0011\u0010\b\u001a\n\u0012\u0004\u0012\u00028\u0002\u0018\u00010\u0004HÆ\u0003J!\u0010\t\u001a\b\u0012\u0004\u0012\u00028\u00020\u00002\u0010\b\u0002\u0010\u0003\u001a\n\u0012\u0004\u0012\u00028\u0002\u0018\u00010\u0004HÆ\u0001J\u0013\u0010\n\u001a\u00020\u000b2\b\u0010\f\u001a\u0004\u0018\u00010\rHÖ\u0003J\t\u0010\u000e\u001a\u00020\u000fHÖ\u0001J\t\u0010\u0010\u001a\u00020\u0011HÖ\u0001R\u0019\u0010\u0003\u001a\n\u0012\u0004\u0012\u00028\u0002\u0018\u00010\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007¨\u0006\u0012"}, d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType$Instant;", "T", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "result", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$Result;", "(Lcom/urbanairship/android/layout/reporting/ThomasFormField$Result;)V", "getResult", "()Lcom/urbanairship/android/layout/reporting/ThomasFormField$Result;", "component1", "copy", "equals", "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         public static final /* data */ class Instant<T> extends FieldType<T> {
             private final Result result;
 
@@ -1305,7 +1302,7 @@ public abstract class ThomasFormField<T> {
 
             @NotNull
             public String toString() {
-                return "Instant(result=" + this.result + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+                return "Instant(result=" + this.result + ')';
             }
 
             public Instant(@Nullable Result<T> result) {
@@ -1322,7 +1319,7 @@ public abstract class ThomasFormField<T> {
         private FieldType() {
         }
 
-        @Metadata(m1835d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0080\b\u0018\u0000*\u0004\b\u0002\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u0002B\u0013\u0012\f\u0010\u0003\u001a\b\u0012\u0004\u0012\u00028\u00020\u0004¢\u0006\u0002\u0010\u0005J\u000f\u0010\b\u001a\b\u0012\u0004\u0012\u00028\u00020\u0004HÆ\u0003J\u001f\u0010\t\u001a\b\u0012\u0004\u0012\u00028\u00020\u00002\u000e\b\u0002\u0010\u0003\u001a\b\u0012\u0004\u0012\u00028\u00020\u0004HÆ\u0001J\u0013\u0010\n\u001a\u00020\u000b2\b\u0010\f\u001a\u0004\u0018\u00010\rHÖ\u0003J\t\u0010\u000e\u001a\u00020\u000fHÖ\u0001J\t\u0010\u0010\u001a\u00020\u0011HÖ\u0001R\u0017\u0010\u0003\u001a\b\u0012\u0004\u0012\u00028\u00020\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007¨\u0006\u0012"}, m1836d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType$Async;", ExifInterface.GPS_DIRECTION_TRUE, "Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "fetcher", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$AsyncValueFetcher;", "(Lcom/urbanairship/android/layout/reporting/ThomasFormField$AsyncValueFetcher;)V", "getFetcher", "()Lcom/urbanairship/android/layout/reporting/ThomasFormField$AsyncValueFetcher;", "component1", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0080\b\u0018\u0000*\u0004\b\u0002\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u0002B\u0013\u0012\f\u0010\u0003\u001a\b\u0012\u0004\u0012\u00028\u00020\u0004¢\u0006\u0002\u0010\u0005J\u000f\u0010\b\u001a\b\u0012\u0004\u0012\u00028\u00020\u0004HÆ\u0003J\u001f\u0010\t\u001a\b\u0012\u0004\u0012\u00028\u00020\u00002\u000e\b\u0002\u0010\u0003\u001a\b\u0012\u0004\u0012\u00028\u00020\u0004HÆ\u0001J\u0013\u0010\n\u001a\u00020\u000b2\b\u0010\f\u001a\u0004\u0018\u00010\rHÖ\u0003J\t\u0010\u000e\u001a\u00020\u000fHÖ\u0001J\t\u0010\u0010\u001a\u00020\u0011HÖ\u0001R\u0017\u0010\u0003\u001a\b\u0012\u0004\u0012\u00028\u00020\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007¨\u0006\u0012"}, d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType$Async;", "T", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "fetcher", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$AsyncValueFetcher;", "(Lcom/urbanairship/android/layout/reporting/ThomasFormField$AsyncValueFetcher;)V", "getFetcher", "()Lcom/urbanairship/android/layout/reporting/ThomasFormField$AsyncValueFetcher;", "component1", "copy", "equals", "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         public static final /* data */ class Async<T> extends FieldType<T> {
             private final AsyncValueFetcher fetcher;
 
@@ -1358,14 +1355,14 @@ public abstract class ThomasFormField<T> {
 
             @NotNull
             public String toString() {
-                return "Async(fetcher=" + this.fetcher + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+                return "Async(fetcher=" + this.fetcher + ')';
             }
 
             /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-            public Async(@NotNull AsyncValueFetcher<T> fetcher) {
+            public Async(@NotNull AsyncValueFetcher<T> asyncValueFetcher) {
                 super(null);
-                Intrinsics.checkNotNullParameter(fetcher, "fetcher");
-                this.fetcher = fetcher;
+                Intrinsics.checkNotNullParameter(asyncValueFetcher, "fetcher");
+                this.fetcher = asyncValueFetcher;
             }
 
             @NotNull
@@ -1374,7 +1371,7 @@ public abstract class ThomasFormField<T> {
             }
         }
 
-        @Metadata(m1835d1 = {"\u0000<\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0010$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0087\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002Je\u0010\u0003\u001a\b\u0012\u0004\u0012\u0002H\u00050\u0004\"\u0004\b\u0002\u0010\u00052\u0006\u0010\u0006\u001a\u0002H\u00052\u0016\b\u0002\u0010\u0007\u001a\u0010\u0012\u0004\u0012\u0002H\u0005\u0012\u0004\u0012\u00020\t\u0018\u00010\b2\u0010\b\u0002\u0010\n\u001a\n\u0012\u0004\u0012\u00020\f\u0018\u00010\u000b2\u001a\b\u0002\u0010\r\u001a\u0014\u0012\u0004\u0012\u00020\u000f\u0012\b\u0012\u00060\u0010j\u0002`\u0011\u0018\u00010\u000e¢\u0006\u0002\u0010\u0012¨\u0006\u0013"}, m1836d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType$Companion;", "", "()V", "just", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", ExifInterface.GPS_DIRECTION_TRUE, "value", "validator", "Lkotlin/Function1;", "", "channels", "", "Lcom/urbanairship/android/layout/info/ThomasChannelRegistration;", "attributes", "", "Lcom/urbanairship/android/layout/reporting/AttributeName;", "Lcom/urbanairship/json/JsonValue;", "Lcom/urbanairship/android/layout/property/AttributeValue;", "(Ljava/lang/Object;Lkotlin/jvm/functions/Function1;Ljava/util/List;Ljava/util/Map;)Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000<\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0010$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0087\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002Je\u0010\u0003\u001a\b\u0012\u0004\u0012\u0002H\u00050\u0004\"\u0004\b\u0002\u0010\u00052\u0006\u0010\u0006\u001a\u0002H\u00052\u0016\b\u0002\u0010\u0007\u001a\u0010\u0012\u0004\u0012\u0002H\u0005\u0012\u0004\u0012\u00020\t\u0018\u00010\b2\u0010\b\u0002\u0010\n\u001a\n\u0012\u0004\u0012\u00020\f\u0018\u00010\u000b2\u001a\b\u0002\u0010\r\u001a\u0014\u0012\u0004\u0012\u00020\u000f\u0012\b\u0012\u00060\u0010j\u0002`\u0011\u0018\u00010\u000e¢\u0006\u0002\u0010\u0012¨\u0006\u0013"}, d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType$Companion;", "", "()V", "just", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "T", "value", "validator", "Lkotlin/Function1;", "", "channels", "", "Lcom/urbanairship/android/layout/info/ThomasChannelRegistration;", "attributes", "", "Lcom/urbanairship/android/layout/reporting/AttributeName;", "Lcom/urbanairship/json/JsonValue;", "Lcom/urbanairship/android/layout/property/AttributeValue;", "(Ljava/lang/Object;Lkotlin/jvm/functions/Function1;Ljava/util/List;Ljava/util/Map;)Lcom/urbanairship/android/layout/reporting/ThomasFormField$FieldType;", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
         public static final class Companion {
             public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
@@ -1400,7 +1397,7 @@ public abstract class ThomasFormField<T> {
 
             @NotNull
             public final <T> FieldType<T> just(T value, @Nullable Function1<? super T, Boolean> validator, @Nullable List<? extends ThomasChannelRegistration> channels, @Nullable Map<AttributeName, ? extends JsonValue> attributes) {
-                if (validator == null || validator.invoke(value).booleanValue()) {
+                if (validator == null || ((Boolean) validator.invoke(value)).booleanValue()) {
                     return new Instant(new Result(value, channels, attributes));
                 }
                 return new Instant(null);
@@ -1416,7 +1413,7 @@ public abstract class ThomasFormField<T> {
         }
     }
 
-    @Metadata(m1835d1 = {"\u0000b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\t\b\u0000\u0018\u0000 )*\u0004\b\u0001\u0010\u00012\u00020\u0002:\u0002)*BG\u0012\"\u0010\u0003\u001a\u001e\b\u0001\u0012\u0010\u0012\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00028\u00010\u00060\u0005\u0012\u0006\u0012\u0004\u0018\u00010\u00020\u0004\u0012\b\b\u0002\u0010\u0007\u001a\u00020\b\u0012\b\b\u0002\u0010\t\u001a\u00020\n\u0012\b\b\u0002\u0010\u000b\u001a\u00020\f¢\u0006\u0002\u0010\rJ\u0006\u0010\u001c\u001a\u00020\u001dJ$\u0010\u001e\u001a\b\u0012\u0004\u0012\u00028\u00010\u00062\u0006\u0010\u001f\u001a\u00020 2\u0006\u0010!\u001a\u00020\"H\u0086@¢\u0006\u0002\u0010#J\u001c\u0010$\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00028\u00010\u00060\u00122\u0006\u0010\u001f\u001a\u00020 H\u0002J\u000e\u0010%\u001a\u00020\u001dH\u0082@¢\u0006\u0002\u0010&J\u001c\u0010'\u001a\b\u0012\u0004\u0012\u00028\u00010\u00062\f\u0010(\u001a\b\u0012\u0004\u0012\u00028\u00010\u0006H\u0002R\u001c\u0010\u000e\u001a\u0010\u0012\f\u0012\n\u0012\u0004\u0012\u00028\u0001\u0018\u00010\u00060\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R,\u0010\u0003\u001a\u001e\b\u0001\u0012\u0010\u0012\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00028\u00010\u00060\u0005\u0012\u0006\u0012\u0004\u0018\u00010\u00020\u0004X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u0010R\u001c\u0010\u0011\u001a\u0010\u0012\n\u0012\b\u0012\u0004\u0012\u00028\u00010\u0006\u0018\u00010\u0012X\u0082\u000e¢\u0006\u0002\n\u0000R\u0012\u0010\u0013\u001a\u0004\u0018\u00010\u0014X\u0082\u000e¢\u0006\u0004\n\u0002\u0010\u0015R\u0016\u0010\u0016\u001a\u0004\u0018\u00010\bX\u0082\u000eø\u0001\u0000ø\u0001\u0001¢\u0006\u0002\n\u0000R\u0016\u0010\u0007\u001a\u00020\bX\u0082\u0004ø\u0001\u0000ø\u0001\u0001¢\u0006\u0004\n\u0002\u0010\u0017R\u001f\u0010\u0018\u001a\u0010\u0012\f\u0012\n\u0012\u0004\u0012\u00028\u0001\u0018\u00010\u00060\u0019¢\u0006\b\n\u0000\u001a\u0004\b\u001a\u0010\u001bR\u000e\u0010\u000b\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000\u0082\u0002\u000b\n\u0005\b¡\u001e0\u0001\n\u0002\b!¨\u0006+"}, m1836d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$AsyncValueFetcher;", ExifInterface.GPS_DIRECTION_TRUE, "", "fetchBlock", "Lkotlin/Function1;", "Lkotlin/coroutines/Continuation;", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$AsyncValueFetcher$PendingResult;", "processDelay", "Lkotlin/time/Duration;", "clock", "Lcom/urbanairship/util/Clock;", "taskSleeper", "Lcom/urbanairship/util/TaskSleeper;", "(Lkotlin/jvm/functions/Function1;JLcom/urbanairship/util/Clock;Lcom/urbanairship/util/TaskSleeper;Lkotlin/jvm/internal/DefaultConstructorMarker;)V", "_resultsFlow", "Lkotlinx/coroutines/flow/MutableStateFlow;", "Lkotlin/jvm/functions/Function1;", "fetchJob", "Lkotlinx/coroutines/Deferred;", "lastAttemptTimestamp", "", "Ljava/lang/Long;", "nextBackOff", "J", "results", "Lkotlinx/coroutines/flow/StateFlow;", "getResults", "()Lkotlinx/coroutines/flow/StateFlow;", "cancel", "", "fetch", "scope", "Lkotlinx/coroutines/CoroutineScope;", "retryErrors", "", "(Lkotlinx/coroutines/CoroutineScope;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;", "initiateFetching", "processBackOff", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "processResult", "result", "Companion", "PendingResult", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\t\b\u0000\u0018\u0000 )*\u0004\b\u0001\u0010\u00012\u00020\u0002:\u0002)*BG\u0012\"\u0010\u0003\u001a\u001e\b\u0001\u0012\u0010\u0012\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00028\u00010\u00060\u0005\u0012\u0006\u0012\u0004\u0018\u00010\u00020\u0004\u0012\b\b\u0002\u0010\u0007\u001a\u00020\b\u0012\b\b\u0002\u0010\t\u001a\u00020\n\u0012\b\b\u0002\u0010\u000b\u001a\u00020\f¢\u0006\u0002\u0010\rJ\u0006\u0010\u001c\u001a\u00020\u001dJ$\u0010\u001e\u001a\b\u0012\u0004\u0012\u00028\u00010\u00062\u0006\u0010\u001f\u001a\u00020 2\u0006\u0010!\u001a\u00020\"H\u0086@¢\u0006\u0002\u0010#J\u001c\u0010$\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00028\u00010\u00060\u00122\u0006\u0010\u001f\u001a\u00020 H\u0002J\u000e\u0010%\u001a\u00020\u001dH\u0082@¢\u0006\u0002\u0010&J\u001c\u0010'\u001a\b\u0012\u0004\u0012\u00028\u00010\u00062\f\u0010(\u001a\b\u0012\u0004\u0012\u00028\u00010\u0006H\u0002R\u001c\u0010\u000e\u001a\u0010\u0012\f\u0012\n\u0012\u0004\u0012\u00028\u0001\u0018\u00010\u00060\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R,\u0010\u0003\u001a\u001e\b\u0001\u0012\u0010\u0012\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00028\u00010\u00060\u0005\u0012\u0006\u0012\u0004\u0018\u00010\u00020\u0004X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u0010R\u001c\u0010\u0011\u001a\u0010\u0012\n\u0012\b\u0012\u0004\u0012\u00028\u00010\u0006\u0018\u00010\u0012X\u0082\u000e¢\u0006\u0002\n\u0000R\u0012\u0010\u0013\u001a\u0004\u0018\u00010\u0014X\u0082\u000e¢\u0006\u0004\n\u0002\u0010\u0015R\u0016\u0010\u0016\u001a\u0004\u0018\u00010\bX\u0082\u000eø\u0001\u0000ø\u0001\u0001¢\u0006\u0002\n\u0000R\u0016\u0010\u0007\u001a\u00020\bX\u0082\u0004ø\u0001\u0000ø\u0001\u0001¢\u0006\u0004\n\u0002\u0010\u0017R\u001f\u0010\u0018\u001a\u0010\u0012\f\u0012\n\u0012\u0004\u0012\u00028\u0001\u0018\u00010\u00060\u0019¢\u0006\b\n\u0000\u001a\u0004\b\u001a\u0010\u001bR\u000e\u0010\u000b\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000\u0082\u0002\u000b\n\u0005\b¡\u001e0\u0001\n\u0002\b!¨\u0006+"}, d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$AsyncValueFetcher;", "T", "", "fetchBlock", "Lkotlin/Function1;", "Lkotlin/coroutines/Continuation;", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$AsyncValueFetcher$PendingResult;", "processDelay", "Lkotlin/time/Duration;", "clock", "Lcom/urbanairship/util/Clock;", "taskSleeper", "Lcom/urbanairship/util/TaskSleeper;", "(Lkotlin/jvm/functions/Function1;JLcom/urbanairship/util/Clock;Lcom/urbanairship/util/TaskSleeper;Lkotlin/jvm/internal/DefaultConstructorMarker;)V", "_resultsFlow", "Lkotlinx/coroutines/flow/MutableStateFlow;", "Lkotlin/jvm/functions/Function1;", "fetchJob", "Lkotlinx/coroutines/Deferred;", "lastAttemptTimestamp", "", "Ljava/lang/Long;", "nextBackOff", "J", "results", "Lkotlinx/coroutines/flow/StateFlow;", "getResults", "()Lkotlinx/coroutines/flow/StateFlow;", "cancel", "", "fetch", "scope", "Lkotlinx/coroutines/CoroutineScope;", "retryErrors", "", "(Lkotlinx/coroutines/CoroutineScope;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;", "initiateFetching", "processBackOff", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "processResult", "result", "Companion", "PendingResult", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     @SourceDebugExtension({"SMAP\nThomasFormField.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ThomasFormField.kt\ncom/urbanairship/android/layout/reporting/ThomasFormField$AsyncValueFetcher\n+ 2 StateFlow.kt\nkotlinx/coroutines/flow/StateFlowKt\n+ 3 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,424:1\n226#2,5:425\n1#3:430\n*S KotlinDebug\n*F\n+ 1 ThomasFormField.kt\ncom/urbanairship/android/layout/reporting/ThomasFormField$AsyncValueFetcher\n*L\n331#1:425,5\n*E\n"})
     public static final class AsyncValueFetcher<T> {
 
@@ -1439,31 +1436,31 @@ public abstract class ThomasFormField<T> {
             this(function1, j, clock, taskSleeper);
         }
 
-        private AsyncValueFetcher(Function1 fetchBlock, long j, Clock clock, TaskSleeper taskSleeper) {
-            Intrinsics.checkNotNullParameter(fetchBlock, "fetchBlock");
+        private AsyncValueFetcher(Function1 function1, long j, Clock clock, TaskSleeper taskSleeper) {
+            Intrinsics.checkNotNullParameter(function1, "fetchBlock");
             Intrinsics.checkNotNullParameter(clock, "clock");
             Intrinsics.checkNotNullParameter(taskSleeper, "taskSleeper");
-            this.fetchBlock = fetchBlock;
+            this.fetchBlock = function1;
             this.processDelay = j;
             this.clock = clock;
             this.taskSleeper = taskSleeper;
-            MutableStateFlow MutableStateFlow = StateFlowKt.MutableStateFlow(null);
+            MutableStateFlow MutableStateFlow = StateFlowKt.MutableStateFlow((Object) null);
             this._resultsFlow = MutableStateFlow;
             this.results = FlowKt.asStateFlow(MutableStateFlow);
         }
 
         /* JADX WARN: Illegal instructions before constructor call */
-        public /* synthetic */ AsyncValueFetcher(Function1 function1, long j, Clock DEFAULT_CLOCK, TaskSleeper taskSleeper, int i, DefaultConstructorMarker defaultConstructorMarker) {
+        public /* synthetic */ AsyncValueFetcher(Function1 function1, long j, Clock clock, TaskSleeper taskSleeper, int i, DefaultConstructorMarker defaultConstructorMarker) {
             if ((i & 2) != 0) {
-                Duration.Companion companion = Duration.INSTANCE;
+                Duration.Companion companion = Duration.Companion;
                 j = DurationKt.toDuration(1, DurationUnit.SECONDS);
             }
             long j2 = j;
             if ((i & 4) != 0) {
-                DEFAULT_CLOCK = Clock.DEFAULT_CLOCK;
-                Intrinsics.checkNotNullExpressionValue(DEFAULT_CLOCK, "DEFAULT_CLOCK");
+                clock = Clock.DEFAULT_CLOCK;
+                Intrinsics.checkNotNullExpressionValue(clock, "DEFAULT_CLOCK");
             }
-            this(function1, j2, DEFAULT_CLOCK, (i & 8) != 0 ? TaskSleeper.INSTANCE.getDefault() : taskSleeper, null);
+            this(function1, j2, clock, (i & 8) != 0 ? TaskSleeper.Companion.getDefault() : taskSleeper, null);
         }
 
         @NotNull
@@ -1471,7 +1468,7 @@ public abstract class ThomasFormField<T> {
             return this.results;
         }
 
-        @Metadata(m1835d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002R\u0019\u0010\u0003\u001a\u00020\u0004ø\u0001\u0000ø\u0001\u0001¢\u0006\n\n\u0002\u0010\u0007\u001a\u0004\b\u0005\u0010\u0006R\u0019\u0010\b\u001a\u00020\u0004ø\u0001\u0000ø\u0001\u0001¢\u0006\n\n\u0002\u0010\u0007\u001a\u0004\b\t\u0010\u0006\u0082\u0002\u000b\n\u0005\b¡\u001e0\u0001\n\u0002\b!¨\u0006\n"}, m1836d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$AsyncValueFetcher$Companion;", "", "()V", "INITIAL_BACK_OFF", "Lkotlin/time/Duration;", "getINITIAL_BACK_OFF-UwyO8pc", "()J", "J", "MAX_BACK_OFF", "getMAX_BACK_OFF-UwyO8pc", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002R\u0019\u0010\u0003\u001a\u00020\u0004ø\u0001\u0000ø\u0001\u0001¢\u0006\n\n\u0002\u0010\u0007\u001a\u0004\b\u0005\u0010\u0006R\u0019\u0010\b\u001a\u00020\u0004ø\u0001\u0000ø\u0001\u0001¢\u0006\n\n\u0002\u0010\u0007\u001a\u0004\b\t\u0010\u0006\u0082\u0002\u000b\n\u0005\b¡\u001e0\u0001\n\u0002\b!¨\u0006\n"}, d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$AsyncValueFetcher$Companion;", "", "()V", "INITIAL_BACK_OFF", "Lkotlin/time/Duration;", "getINITIAL_BACK_OFF-UwyO8pc", "()J", "J", "MAX_BACK_OFF", "getMAX_BACK_OFF-UwyO8pc", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         public static final class Companion {
             public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
                 this();
@@ -1481,18 +1478,18 @@ public abstract class ThomasFormField<T> {
             }
 
             /* JADX INFO: renamed from: getINITIAL_BACK_OFF-UwyO8pc, reason: not valid java name */
-            public final long m4979getINITIAL_BACK_OFFUwyO8pc() {
+            public final long m612getINITIAL_BACK_OFFUwyO8pc() {
                 return AsyncValueFetcher.INITIAL_BACK_OFF;
             }
 
             /* JADX INFO: renamed from: getMAX_BACK_OFF-UwyO8pc, reason: not valid java name */
-            public final long m4980getMAX_BACK_OFFUwyO8pc() {
+            public final long m613getMAX_BACK_OFFUwyO8pc() {
                 return AsyncValueFetcher.MAX_BACK_OFF;
             }
         }
 
         static {
-            Duration.Companion companion = Duration.INSTANCE;
+            Duration.Companion companion = Duration.Companion;
             DurationUnit durationUnit = DurationUnit.SECONDS;
             INITIAL_BACK_OFF = DurationKt.toDuration(3, durationUnit);
             MAX_BACK_OFF = DurationKt.toDuration(15, durationUnit);
@@ -1510,7 +1507,7 @@ public abstract class ThomasFormField<T> {
             }
             Deferred deferred2 = this.fetchJob;
             if (deferred2 != null) {
-                Job.DefaultImpls.cancel$default((Job) deferred2, (CancellationException) null, 1, (Object) null);
+                Job.DefaultImpls.cancel$default(deferred2, (CancellationException) null, 1, (Object) null);
             }
             return initiateFetching(coroutineScope).await(continuation);
         }
@@ -1518,7 +1515,7 @@ public abstract class ThomasFormField<T> {
         public final void cancel() {
             Deferred deferred = this.fetchJob;
             if (deferred != null) {
-                Job.DefaultImpls.cancel$default((Job) deferred, (CancellationException) null, 1, (Object) null);
+                Job.DefaultImpls.cancel$default(deferred, (CancellationException) null, 1, (Object) null);
             }
         }
 
@@ -1527,7 +1524,7 @@ public abstract class ThomasFormField<T> {
             if (deferred != null && deferred.isActive()) {
                 return deferred;
             }
-            Deferred deferredAsync$default = BuildersKt__Builders_commonKt.async$default(scope, null, null, new ThomasFormField$AsyncValueFetcher$initiateFetching$job$1(this._resultsFlow.getValue() == null, this, null), 3, null);
+            Deferred deferredAsync$default = BuildersKt.async$default(scope, (CoroutineContext) null, (CoroutineStart) null, new ThomasFormField$AsyncValueFetcher$initiateFetching$job$1(this._resultsFlow.getValue() == null, this, null), 3, (Object) null);
             this.fetchJob = deferredAsync$default;
             return deferredAsync$default;
         }
@@ -1538,48 +1535,47 @@ public abstract class ThomasFormField<T> {
             if (duration == null) {
                 return Unit.INSTANCE;
             }
-            long rawValue = duration.getRawValue();
+            long j = duration.unbox-impl();
             Long l = this.lastAttemptTimestamp;
             if (l == null) {
                 return Unit.INSTANCE;
             }
             long jLongValue = l.longValue();
-            Duration.Companion companion = Duration.INSTANCE;
-            long jM5806minusLRDsOJo = Duration.m5806minusLRDsOJo(rawValue, DurationKt.toDuration(this.clock.currentTimeMillis() - jLongValue, DurationUnit.MILLISECONDS));
-            if (Duration.m5805isPositiveimpl(jM5806minusLRDsOJo)) {
-                Object objM5200sleepVtjQ1oo = this.taskSleeper.m5200sleepVtjQ1oo(jM5806minusLRDsOJo, continuation);
-                return objM5200sleepVtjQ1oo == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objM5200sleepVtjQ1oo : Unit.INSTANCE;
+            Duration.Companion companion = Duration.Companion;
+            long j2 = Duration.minus-LRDsOJo(j, DurationKt.toDuration(this.clock.currentTimeMillis() - jLongValue, DurationUnit.MILLISECONDS));
+            if (Duration.isPositive-impl(j2)) {
+                Object obj = this.taskSleeper.sleep-VtjQ1oo(j2, continuation);
+                return obj == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? obj : Unit.INSTANCE;
             }
             return Unit.INSTANCE;
         }
 
         /* JADX INFO: Access modifiers changed from: private */
-        /* JADX WARN: Multi-variable type inference failed */
         public final PendingResult processResult(PendingResult result) {
             Object value;
-            Duration durationM5770boximpl;
+            Duration duration;
             MutableStateFlow mutableStateFlow = this._resultsFlow;
             do {
                 value = mutableStateFlow.getValue();
             } while (!mutableStateFlow.compareAndSet(value, result));
             this.lastAttemptTimestamp = Long.valueOf(this.clock.currentTimeMillis());
             if (result.isError()) {
-                Duration duration = this.nextBackOff;
-                durationM5770boximpl = Duration.m5770boximpl(duration != null ? ((Duration) ComparisonsKt.minOf(Duration.m5770boximpl(Duration.m5809timesUwyO8pc(duration.getRawValue(), 2)), Duration.m5770boximpl(MAX_BACK_OFF))).getRawValue() : INITIAL_BACK_OFF);
+                Duration duration2 = this.nextBackOff;
+                duration = Duration.box-impl(duration2 != null ? ComparisonsKt.minOf(Duration.box-impl(Duration.times-UwyO8pc(duration2.unbox-impl(), 2)), Duration.box-impl(MAX_BACK_OFF)).unbox-impl() : INITIAL_BACK_OFF);
             } else {
-                durationM5770boximpl = null;
+                duration = null;
             }
-            this.nextBackOff = durationM5770boximpl;
+            this.nextBackOff = duration;
             return result;
         }
 
-        @Metadata(m1835d1 = {"\u00004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b6\u0018\u0000*\u0004\b\u0002\u0010\u00012\u00020\u0002:\u0003\u0010\u0011\u0012B\u0007\b\u0004¢\u0006\u0002\u0010\u0003R\u0011\u0010\u0004\u001a\u00020\u00058F¢\u0006\u0006\u001a\u0004\b\u0004\u0010\u0006R\u0011\u0010\u0007\u001a\u00020\u00058F¢\u0006\u0006\u001a\u0004\b\u0007\u0010\u0006R\u0017\u0010\b\u001a\b\u0012\u0004\u0012\u00028\u00020\t8F¢\u0006\u0006\u001a\u0004\b\n\u0010\u000bR\u0019\u0010\f\u001a\n\u0012\u0004\u0012\u00028\u0002\u0018\u00010\r8F¢\u0006\u0006\u001a\u0004\b\u000e\u0010\u000f\u0082\u0001\u0003\u0013\u0014\u0015¨\u0006\u0016"}, m1836d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$AsyncValueFetcher$PendingResult;", ExifInterface.GPS_DIRECTION_TRUE, "", "()V", "isError", "", "()Z", "isInvalid", "status", "Lcom/urbanairship/android/layout/reporting/ThomasFormFieldStatus;", "getStatus", "()Lcom/urbanairship/android/layout/reporting/ThomasFormFieldStatus;", "value", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$Result;", "getValue", "()Lcom/urbanairship/android/layout/reporting/ThomasFormField$Result;", "Error", "Invalid", "Valid", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$AsyncValueFetcher$PendingResult$Error;", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$AsyncValueFetcher$PendingResult$Invalid;", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$AsyncValueFetcher$PendingResult$Valid;", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u00004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b6\u0018\u0000*\u0004\b\u0002\u0010\u00012\u00020\u0002:\u0003\u0010\u0011\u0012B\u0007\b\u0004¢\u0006\u0002\u0010\u0003R\u0011\u0010\u0004\u001a\u00020\u00058F¢\u0006\u0006\u001a\u0004\b\u0004\u0010\u0006R\u0011\u0010\u0007\u001a\u00020\u00058F¢\u0006\u0006\u001a\u0004\b\u0007\u0010\u0006R\u0017\u0010\b\u001a\b\u0012\u0004\u0012\u00028\u00020\t8F¢\u0006\u0006\u001a\u0004\b\n\u0010\u000bR\u0019\u0010\f\u001a\n\u0012\u0004\u0012\u00028\u0002\u0018\u00010\r8F¢\u0006\u0006\u001a\u0004\b\u000e\u0010\u000f\u0082\u0001\u0003\u0013\u0014\u0015¨\u0006\u0016"}, d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$AsyncValueFetcher$PendingResult;", "T", "", "()V", "isError", "", "()Z", "isInvalid", "status", "Lcom/urbanairship/android/layout/reporting/ThomasFormFieldStatus;", "getStatus", "()Lcom/urbanairship/android/layout/reporting/ThomasFormFieldStatus;", "value", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$Result;", "getValue", "()Lcom/urbanairship/android/layout/reporting/ThomasFormField$Result;", "Error", "Invalid", "Valid", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$AsyncValueFetcher$PendingResult$Error;", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$AsyncValueFetcher$PendingResult$Invalid;", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$AsyncValueFetcher$PendingResult$Valid;", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         public static abstract class PendingResult<T> {
             public /* synthetic */ PendingResult(DefaultConstructorMarker defaultConstructorMarker) {
                 this();
             }
 
-            @Metadata(m1835d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u0000*\u0004\b\u0003\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u0002B\u0013\u0012\f\u0010\u0003\u001a\b\u0012\u0004\u0012\u00028\u00030\u0004¢\u0006\u0002\u0010\u0005J\u000f\u0010\b\u001a\b\u0012\u0004\u0012\u00028\u00030\u0004HÆ\u0003J\u001f\u0010\t\u001a\b\u0012\u0004\u0012\u00028\u00030\u00002\u000e\b\u0002\u0010\u0003\u001a\b\u0012\u0004\u0012\u00028\u00030\u0004HÆ\u0001J\u0013\u0010\n\u001a\u00020\u000b2\b\u0010\f\u001a\u0004\u0018\u00010\rHÖ\u0003J\t\u0010\u000e\u001a\u00020\u000fHÖ\u0001J\t\u0010\u0010\u001a\u00020\u0011HÖ\u0001R\u0017\u0010\u0003\u001a\b\u0012\u0004\u0012\u00028\u00030\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007¨\u0006\u0012"}, m1836d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$AsyncValueFetcher$PendingResult$Valid;", ExifInterface.GPS_DIRECTION_TRUE, "Lcom/urbanairship/android/layout/reporting/ThomasFormField$AsyncValueFetcher$PendingResult;", "result", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$Result;", "(Lcom/urbanairship/android/layout/reporting/ThomasFormField$Result;)V", "getResult", "()Lcom/urbanairship/android/layout/reporting/ThomasFormField$Result;", "component1", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+            @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u0000*\u0004\b\u0003\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u0002B\u0013\u0012\f\u0010\u0003\u001a\b\u0012\u0004\u0012\u00028\u00030\u0004¢\u0006\u0002\u0010\u0005J\u000f\u0010\b\u001a\b\u0012\u0004\u0012\u00028\u00030\u0004HÆ\u0003J\u001f\u0010\t\u001a\b\u0012\u0004\u0012\u00028\u00030\u00002\u000e\b\u0002\u0010\u0003\u001a\b\u0012\u0004\u0012\u00028\u00030\u0004HÆ\u0001J\u0013\u0010\n\u001a\u00020\u000b2\b\u0010\f\u001a\u0004\u0018\u00010\rHÖ\u0003J\t\u0010\u000e\u001a\u00020\u000fHÖ\u0001J\t\u0010\u0010\u001a\u00020\u0011HÖ\u0001R\u0017\u0010\u0003\u001a\b\u0012\u0004\u0012\u00028\u00030\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007¨\u0006\u0012"}, d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$AsyncValueFetcher$PendingResult$Valid;", "T", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$AsyncValueFetcher$PendingResult;", "result", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$Result;", "(Lcom/urbanairship/android/layout/reporting/ThomasFormField$Result;)V", "getResult", "()Lcom/urbanairship/android/layout/reporting/ThomasFormField$Result;", "component1", "copy", "equals", "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
             public static final /* data */ class Valid<T> extends PendingResult<T> {
                 private final Result result;
 
@@ -1615,7 +1611,7 @@ public abstract class ThomasFormField<T> {
 
                 @NotNull
                 public String toString() {
-                    return "Valid(result=" + this.result + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+                    return "Valid(result=" + this.result + ')';
                 }
 
                 /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -1634,14 +1630,14 @@ public abstract class ThomasFormField<T> {
             private PendingResult() {
             }
 
-            @Metadata(m1835d1 = {"\u0000\u000e\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0018\u0000*\u0004\b\u0003\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u0002B\u0005¢\u0006\u0002\u0010\u0003¨\u0006\u0004"}, m1836d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$AsyncValueFetcher$PendingResult$Invalid;", ExifInterface.GPS_DIRECTION_TRUE, "Lcom/urbanairship/android/layout/reporting/ThomasFormField$AsyncValueFetcher$PendingResult;", "()V", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+            @Metadata(d1 = {"\u0000\u000e\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0018\u0000*\u0004\b\u0003\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u0002B\u0005¢\u0006\u0002\u0010\u0003¨\u0006\u0004"}, d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$AsyncValueFetcher$PendingResult$Invalid;", "T", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$AsyncValueFetcher$PendingResult;", "()V", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
             public static final class Invalid<T> extends PendingResult<T> {
                 public Invalid() {
                     super(null);
                 }
             }
 
-            @Metadata(m1835d1 = {"\u0000\u000e\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0018\u0000*\u0004\b\u0003\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u0002B\u0005¢\u0006\u0002\u0010\u0003¨\u0006\u0004"}, m1836d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$AsyncValueFetcher$PendingResult$Error;", ExifInterface.GPS_DIRECTION_TRUE, "Lcom/urbanairship/android/layout/reporting/ThomasFormField$AsyncValueFetcher$PendingResult;", "()V", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+            @Metadata(d1 = {"\u0000\u000e\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0018\u0000*\u0004\b\u0003\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u0002B\u0005¢\u0006\u0002\u0010\u0003¨\u0006\u0004"}, d2 = {"Lcom/urbanairship/android/layout/reporting/ThomasFormField$AsyncValueFetcher$PendingResult$Error;", "T", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$AsyncValueFetcher$PendingResult;", "()V", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
             public static final class Error<T> extends PendingResult<T> {
                 public Error() {
                     super(null);
@@ -1656,8 +1652,9 @@ public abstract class ThomasFormField<T> {
                 return this instanceof Invalid;
             }
 
+            /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
             @NotNull
-            public final ThomasFormFieldStatus<T> getStatus() {
+            public final ThomasFormFieldStatus<T> getStatus() throws NoWhenBranchMatchedException {
                 if (this instanceof Error) {
                     return new ThomasFormFieldStatus.Error();
                 }

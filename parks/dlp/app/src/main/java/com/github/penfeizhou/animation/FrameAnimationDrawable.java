@@ -24,7 +24,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class FrameAnimationDrawable<Decoder extends FrameSeqDecoder<?, ?>> extends Drawable implements Animatable2Compat, FrameSeqDecoder.RenderListener {
     private static final String TAG = "FrameAnimationDrawable";
     private final Set animationCallbacks;
@@ -156,7 +156,6 @@ public abstract class FrameAnimationDrawable<Decoder extends FrameSeqDecoder<?, 
         return this.frameSeqDecoder.isPaused();
     }
 
-    @Override // android.graphics.drawable.Animatable
     public void start() {
         if (this.frameSeqDecoder.isRunning()) {
             this.frameSeqDecoder.stop();
@@ -177,7 +176,6 @@ public abstract class FrameAnimationDrawable<Decoder extends FrameSeqDecoder<?, 
         }
     }
 
-    @Override // android.graphics.drawable.Animatable
     public void stop() {
         innerStop();
     }
@@ -191,7 +189,6 @@ public abstract class FrameAnimationDrawable<Decoder extends FrameSeqDecoder<?, 
         }
     }
 
-    @Override // android.graphics.drawable.Animatable
     public boolean isRunning() {
         return this.frameSeqDecoder.isRunning();
     }
@@ -294,17 +291,14 @@ public abstract class FrameAnimationDrawable<Decoder extends FrameSeqDecoder<?, 
         }
     }
 
-    @Override // androidx.vectordrawable.graphics.drawable.Animatable2Compat
     public void registerAnimationCallback(@NonNull Animatable2Compat.AnimationCallback animationCallback) {
         this.animationCallbacks.add(animationCallback);
     }
 
-    @Override // androidx.vectordrawable.graphics.drawable.Animatable2Compat
     public boolean unregisterAnimationCallback(@NonNull Animatable2Compat.AnimationCallback animationCallback) {
         return this.animationCallbacks.remove(animationCallback);
     }
 
-    @Override // androidx.vectordrawable.graphics.drawable.Animatable2Compat
     public void clearAnimationCallbacks() {
         this.animationCallbacks.clear();
     }

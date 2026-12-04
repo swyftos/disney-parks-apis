@@ -16,7 +16,7 @@ import androidx.media3.decoder.CryptoInfo;
 import com.google.common.base.Supplier;
 import java.nio.ByteBuffer;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class AsynchronousMediaCodecAdapter implements MediaCodecAdapter {
     private final AsynchronousMediaCodecCallback asynchronousMediaCodecCallback;
     private final MediaCodecBufferEnqueuer bufferEnqueuer;
@@ -36,12 +36,10 @@ final class AsynchronousMediaCodecAdapter implements MediaCodecAdapter {
 
         public Factory(final int i) {
             this(new Supplier() { // from class: androidx.media3.exoplayer.mediacodec.AsynchronousMediaCodecAdapter$Factory$$ExternalSyntheticLambda0
-                @Override // com.google.common.base.Supplier
                 public final Object get() {
                     return AsynchronousMediaCodecAdapter.Factory.lambda$new$0(i);
                 }
             }, new Supplier() { // from class: androidx.media3.exoplayer.mediacodec.AsynchronousMediaCodecAdapter$Factory$$ExternalSyntheticLambda1
-                @Override // com.google.common.base.Supplier
                 public final Object get() {
                     return AsynchronousMediaCodecAdapter.Factory.lambda$new$1(i);
                 }

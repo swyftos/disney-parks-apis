@@ -5,7 +5,7 @@ import com.allegion.accesssdk.models.AlEnrollDeviceRequest;
 import com.allegion.accesssdk.models.AlEnrollDeviceResponse;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public interface IAlEnrollmentManager {
     void enrollDevice(AlEnrollDeviceRequest alEnrollDeviceRequest);
 

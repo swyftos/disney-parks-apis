@@ -6,14 +6,13 @@ import android.util.Log;
 import android.view.InputEvent;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
-import androidx.core.view.InputDeviceCompat;
 import androidx.test.espresso.InjectEventSecurityException;
 import androidx.test.espresso.core.internal.deps.guava.base.Preconditions;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final class InputManagerEventInjectionStrategy implements EventInjectionStrategy {
     private int asyncEventMode;
     private boolean initComplete;
@@ -29,7 +28,7 @@ final class InputManagerEventInjectionStrategy implements EventInjectionStrategy
     private boolean innerInjectMotionEvent(MotionEvent motionEvent, boolean z, boolean z2) throws InjectEventSecurityException {
         try {
             if ((motionEvent.getSource() & 2) == 0 && !isFromTouchpadInGlassDevice(motionEvent)) {
-                this.setSourceMotionMethod.invoke(motionEvent, Integer.valueOf(InputDeviceCompat.SOURCE_TOUCHSCREEN));
+                this.setSourceMotionMethod.invoke(motionEvent, 4098);
             }
             return ((Boolean) this.injectInputEventMethod.invoke(this.instanceInputManagerObject, motionEvent, Integer.valueOf(z2 ? this.syncEventMode : this.asyncEventMode))).booleanValue();
         } catch (IllegalAccessException e) {
@@ -55,7 +54,7 @@ final class InputManagerEventInjectionStrategy implements EventInjectionStrategy
 
     private static boolean isFromTouchpadInGlassDevice(MotionEvent motionEvent) {
         String str = Build.DEVICE;
-        return (str.contains("glass") || str.contains("Glass") || str.contains("wingman")) && (motionEvent.getSource() & InputDeviceCompat.SOURCE_TOUCHPAD) != 0;
+        return (str.contains("glass") || str.contains("Glass") || str.contains("wingman")) && (motionEvent.getSource() & 1048584) != 0;
     }
 
     void initialize() {

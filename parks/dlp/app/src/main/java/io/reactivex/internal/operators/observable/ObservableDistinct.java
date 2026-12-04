@@ -11,7 +11,7 @@ import io.reactivex.plugins.RxJavaPlugins;
 import java.util.Collection;
 import java.util.concurrent.Callable;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class ObservableDistinct<T, K> extends AbstractObservableWithUpstream {
     final Callable collectionSupplier;
     final Function keySelector;
@@ -93,7 +93,7 @@ public final class ObservableDistinct<T, K> extends AbstractObservableWithUpstre
         public Object poll() throws Exception {
             T tPoll;
             do {
-                tPoll = this.f3842qd.poll();
+                tPoll = this.qd.poll();
                 if (tPoll == null) {
                     break;
                 }

@@ -6,7 +6,7 @@ import org.bouncycastle.asn1.ASN1Primitive;
 import org.bouncycastle.cert.X509CertificateHolder;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class X509TrustedCertificateBlock {
     private final X509CertificateHolder certificateHolder;
     private final CertificateTrustBlock trustBlock;

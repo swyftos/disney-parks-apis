@@ -4,7 +4,7 @@ import android.os.Bundle;
 import androidx.collection.ArrayMap;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class Constants {
     public static final String FCM_WAKE_LOCK = "wake:com.google.firebase.messaging";
     public static final String IPC_BUNDLE_KEY_SEND_ERROR = "error";
@@ -102,9 +102,7 @@ public final class Constants {
         public static final String RESERVED_PREFIX = "google.";
         public static final String SENDER_ID = "google.c.sender.id";
         public static final String SENT_TIME = "google.sent_time";
-
-        /* JADX INFO: renamed from: TO */
-        public static final String f3574TO = "google.to";
+        public static final String TO = "google.to";
         public static final String TTL = "google.ttl";
 
         public static ArrayMap<String, String> extractDeveloperDefinedPayload(Bundle bundle) {
@@ -113,7 +111,7 @@ public final class Constants {
                 Object obj = bundle.get(str);
                 if (obj instanceof String) {
                     String str2 = (String) obj;
-                    if (!str.startsWith(RESERVED_PREFIX) && !str.startsWith(MessageNotificationKeys.RESERVED_PREFIX) && !str.equals("from") && !str.equals(MESSAGE_TYPE) && !str.equals(COLLAPSE_KEY)) {
+                    if (!str.startsWith(RESERVED_PREFIX) && !str.startsWith(MessageNotificationKeys.RESERVED_PREFIX) && !str.equals(FROM) && !str.equals(MESSAGE_TYPE) && !str.equals(COLLAPSE_KEY)) {
                         arrayMap.put(str, str2);
                     }
                 }

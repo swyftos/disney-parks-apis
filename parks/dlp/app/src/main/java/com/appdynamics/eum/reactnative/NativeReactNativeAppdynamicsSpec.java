@@ -16,7 +16,7 @@ import java.util.Map;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class NativeReactNativeAppdynamicsSpec extends ReactContextBaseJavaModule implements TurboModule {
     public static final String NAME = "ReactNativeAppdynamics";
 
@@ -202,13 +202,11 @@ public abstract class NativeReactNativeAppdynamicsSpec extends ReactContextBaseJ
         super(reactApplicationContext);
     }
 
-    @Override // com.facebook.react.bridge.NativeModule
     @Nonnull
     public String getName() {
         return "ReactNativeAppdynamics";
     }
 
-    @Override // com.facebook.react.bridge.BaseJavaModule
     @DoNotStrip
     @Nullable
     public final Map<String, Object> getConstants() {

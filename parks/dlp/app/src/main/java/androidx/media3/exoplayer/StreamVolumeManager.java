@@ -11,7 +11,7 @@ import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.Log;
 import androidx.media3.common.util.Util;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class StreamVolumeManager {
     private final Context applicationContext;
     private final AudioManager audioManager;
@@ -48,7 +48,7 @@ final class StreamVolumeManager {
             applicationContext.registerReceiver(volumeChangeReceiver, new IntentFilter("android.media.VOLUME_CHANGED_ACTION"));
             this.receiver = volumeChangeReceiver;
         } catch (RuntimeException e) {
-            Log.m231w("StreamVolumeManager", "Error registering stream volume receiver", e);
+            Log.w("StreamVolumeManager", "Error registering stream volume receiver", e);
         }
     }
 
@@ -119,7 +119,7 @@ final class StreamVolumeManager {
             try {
                 this.applicationContext.unregisterReceiver(volumeChangeReceiver);
             } catch (RuntimeException e) {
-                Log.m231w("StreamVolumeManager", "Error unregistering stream volume receiver", e);
+                Log.w("StreamVolumeManager", "Error unregistering stream volume receiver", e);
             }
             this.receiver = null;
         }
@@ -141,7 +141,7 @@ final class StreamVolumeManager {
         try {
             return audioManager.getStreamVolume(i);
         } catch (RuntimeException e) {
-            Log.m231w("StreamVolumeManager", "Could not retrieve stream volume for stream type " + i, e);
+            Log.w("StreamVolumeManager", "Could not retrieve stream volume for stream type " + i, e);
             return audioManager.getStreamMaxVolume(i);
         }
     }

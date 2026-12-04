@@ -1,11 +1,9 @@
 package net.zetetic.database;
 
 import android.database.CursorIndexOutOfBoundsException;
-import androidx.camera.video.AudioStats;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.ArrayList;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class MatrixCursor extends AbstractCursor {
     private final int columnCount;
     private final String[] columnNames;
@@ -190,7 +188,7 @@ public class MatrixCursor extends AbstractCursor {
     public float getFloat(int i) {
         Object obj = get(i);
         if (obj == null) {
-            return BitmapDescriptorFactory.HUE_RED;
+            return 0.0f;
         }
         return obj instanceof Number ? ((Number) obj).floatValue() : Float.parseFloat(obj.toString());
     }
@@ -199,7 +197,7 @@ public class MatrixCursor extends AbstractCursor {
     public double getDouble(int i) {
         Object obj = get(i);
         if (obj == null) {
-            return AudioStats.AUDIO_AMPLITUDE_NONE;
+            return 0.0d;
         }
         return obj instanceof Number ? ((Number) obj).doubleValue() : Double.parseDouble(obj.toString());
     }

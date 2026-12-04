@@ -1,5 +1,6 @@
 package org.hamcrest.xml;
 
+import com.allegion.analytics.tracker.AlAppCenterEventTracker;
 import javax.xml.namespace.NamespaceContext;
 import javax.xml.namespace.QName;
 import javax.xml.xpath.XPath;
@@ -15,7 +16,7 @@ import org.hamcrest.TypeSafeDiagnosingMatcher;
 import org.hamcrest.core.IsAnything;
 import org.w3c.dom.Node;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class HasXPath extends TypeSafeDiagnosingMatcher<Node> {
     public static final NamespaceContext NO_NAMESPACE_CONTEXT = null;
     private final XPathExpression compiledXPath;
@@ -40,16 +41,14 @@ public class HasXPath extends TypeSafeDiagnosingMatcher<Node> {
         this.evaluationMode = qName;
     }
 
-    @Override // org.hamcrest.TypeSafeDiagnosingMatcher
     public boolean matchesSafely(Node node, Description description) {
         return evaluated(node, description).and(NODE_EXISTS).matching(this.valueMatcher);
     }
 
-    @Override // org.hamcrest.SelfDescribing
     public void describeTo(Description description) {
         description.appendText("an XML document with XPath ").appendText(this.xpathString);
         if (this.valueMatcher != null) {
-            description.appendText(" ").appendDescriptionOf(this.valueMatcher);
+            description.appendText(AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER).appendDescriptionOf(this.valueMatcher);
         }
     }
 
@@ -64,7 +63,6 @@ public class HasXPath extends TypeSafeDiagnosingMatcher<Node> {
 
     private static Condition.Step nodeExists() {
         return new Condition.Step() { // from class: org.hamcrest.xml.HasXPath.1
-            @Override // org.hamcrest.Condition.Step
             public Condition apply(Object obj, Description description) {
                 if (obj == null) {
                     description.appendText("xpath returned no results.");

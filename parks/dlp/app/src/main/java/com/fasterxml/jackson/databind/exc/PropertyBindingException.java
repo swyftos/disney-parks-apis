@@ -1,12 +1,13 @@
 package com.fasterxml.jackson.databind.exc;
 
+import com.fasterxml.jackson.core.JsonFactory;
 import com.fasterxml.jackson.core.JsonLocation;
 import com.fasterxml.jackson.core.JsonParser;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class PropertyBindingException extends MismatchedInputException {
     protected transient String _propertiesAsString;
     protected final Collection<Object> _propertyIds;
@@ -36,16 +37,16 @@ public abstract class PropertyBindingException extends MismatchedInputException 
         if (size == 1) {
             sb.append(" (one known property: \"");
             sb.append(String.valueOf(this._propertyIds.iterator().next()));
-            sb.append('\"');
+            sb.append(JsonFactory.DEFAULT_QUOTE_CHAR);
         } else {
             sb.append(" (");
             sb.append(size);
             sb.append(" known properties: ");
             Iterator<Object> it = this._propertyIds.iterator();
             while (it.hasNext()) {
-                sb.append('\"');
+                sb.append(JsonFactory.DEFAULT_QUOTE_CHAR);
                 sb.append(String.valueOf(it.next()));
-                sb.append('\"');
+                sb.append(JsonFactory.DEFAULT_QUOTE_CHAR);
                 if (sb.length() > 1000) {
                     sb.append(" [truncated]");
                     break;

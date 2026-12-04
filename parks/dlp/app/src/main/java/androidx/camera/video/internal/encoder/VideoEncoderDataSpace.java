@@ -3,7 +3,7 @@ package androidx.camera.video.internal.encoder;
 import androidx.annotation.NonNull;
 import com.google.auto.value.AutoValue;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @AutoValue
 public abstract class VideoEncoderDataSpace {
     public static final int VIDEO_COLOR_RANGE_UNSPECIFIED = 0;

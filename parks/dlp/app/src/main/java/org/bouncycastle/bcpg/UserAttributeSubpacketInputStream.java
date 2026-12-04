@@ -3,16 +3,15 @@ package org.bouncycastle.bcpg;
 import java.io.EOFException;
 import java.io.IOException;
 import java.io.InputStream;
+import org.bouncycastle.asn1.eac.CertificateHolderAuthorization;
 import org.bouncycastle.bcpg.attr.ImageAttribute;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class UserAttributeSubpacketInputStream extends InputStream implements UserAttributeSubpacketTags {
-
-    /* JADX INFO: renamed from: in */
-    InputStream f4115in;
+    InputStream in;
 
     public UserAttributeSubpacketInputStream(InputStream inputStream) {
-        this.f4115in = inputStream;
+        this.in = inputStream;
     }
 
     private void readFully(byte[] bArr, int i, int i2) throws IOException {
@@ -26,7 +25,7 @@ public class UserAttributeSubpacketInputStream extends InputStream implements Us
             i2--;
         }
         while (i2 > 0) {
-            int i4 = this.f4115in.read(bArr, i, i2);
+            int i4 = this.in.read(bArr, i, i2);
             if (i4 < 0) {
                 throw new EOFException();
             }
@@ -37,12 +36,12 @@ public class UserAttributeSubpacketInputStream extends InputStream implements Us
 
     @Override // java.io.InputStream
     public int available() throws IOException {
-        return this.f4115in.available();
+        return this.in.available();
     }
 
     @Override // java.io.InputStream
     public int read() throws IOException {
-        return this.f4115in.read();
+        return this.in.read();
     }
 
     public UserAttributeSubpacket readPacket() throws IOException {
@@ -54,16 +53,16 @@ public class UserAttributeSubpacketInputStream extends InputStream implements Us
         if (i < 192) {
             z = false;
         } else if (i <= 223) {
-            i = ((i - 192) << 8) + this.f4115in.read() + 192;
+            i = ((i - 192) << 8) + this.in.read() + CertificateHolderAuthorization.CVCA;
             z = false;
         } else {
             if (i != 255) {
                 throw new IOException("unrecognised length reading user attribute sub packet");
             }
-            i = (this.f4115in.read() << 24) | (this.f4115in.read() << 16) | (this.f4115in.read() << 8) | this.f4115in.read();
+            i = (this.in.read() << 24) | (this.in.read() << 16) | (this.in.read() << 8) | this.in.read();
             z = true;
         }
-        int i2 = this.f4115in.read();
+        int i2 = this.in.read();
         if (i2 < 0) {
             throw new EOFException("unexpected EOF reading user attribute sub packet");
         }

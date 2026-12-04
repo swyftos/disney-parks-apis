@@ -1,6 +1,5 @@
 package com.google.maps.android.data.kml;
 
-import com.amazonaws.util.DateUtils;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.LatLngBounds;
 import com.google.maps.android.data.Geometry;
@@ -15,7 +14,7 @@ import java.util.TimeZone;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class KmlFeatureParser {
 
     private static class LatLngAlt {
@@ -195,7 +194,7 @@ abstract class KmlFeatureParser {
     }
 
     private static KmlTrack createTrack(XmlPullParser xmlPullParser) throws XmlPullParserException, IOException {
-        SimpleDateFormat simpleDateFormat = new SimpleDateFormat(DateUtils.ALTERNATE_ISO8601_DATE_PATTERN, Locale.getDefault());
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.getDefault());
         simpleDateFormat.setTimeZone(TimeZone.getTimeZone("UTC"));
         ArrayList arrayList = new ArrayList();
         ArrayList arrayList2 = new ArrayList();

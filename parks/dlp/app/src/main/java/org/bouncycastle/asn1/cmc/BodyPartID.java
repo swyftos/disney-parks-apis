@@ -5,18 +5,16 @@ import org.bouncycastle.asn1.ASN1Integer;
 import org.bouncycastle.asn1.ASN1Object;
 import org.bouncycastle.asn1.ASN1Primitive;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class BodyPartID extends ASN1Object {
     public static final long bodyIdMax = 4294967295L;
-
-    /* JADX INFO: renamed from: id */
-    private final long f4003id;
+    private final long id;
 
     public BodyPartID(long j) {
         if (j < 0 || j > bodyIdMax) {
             throw new IllegalArgumentException("id out of range");
         }
-        this.f4003id = j;
+        this.id = j;
     }
 
     private BodyPartID(ASN1Integer aSN1Integer) {
@@ -41,11 +39,11 @@ public class BodyPartID extends ASN1Object {
     }
 
     public long getID() {
-        return this.f4003id;
+        return this.id;
     }
 
     @Override // org.bouncycastle.asn1.ASN1Object, org.bouncycastle.asn1.ASN1Encodable
     public ASN1Primitive toASN1Primitive() {
-        return new ASN1Integer(this.f4003id);
+        return new ASN1Integer(this.id);
     }
 }

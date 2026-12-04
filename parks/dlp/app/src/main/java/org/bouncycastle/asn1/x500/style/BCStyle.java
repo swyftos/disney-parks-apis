@@ -1,9 +1,7 @@
 package org.bouncycastle.asn1.x500.style;
 
-import androidx.exifinterface.media.ExifInterface;
-import androidx.media3.exoplayer.upstream.CmcdData;
-import com.facebook.react.uimanager.ViewProps;
 import java.util.Hashtable;
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
 import org.bouncycastle.asn1.ASN1Encodable;
 import org.bouncycastle.asn1.ASN1GeneralizedTime;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
@@ -16,64 +14,44 @@ import org.bouncycastle.asn1.x500.X500Name;
 import org.bouncycastle.asn1.x500.X500NameStyle;
 import org.bouncycastle.asn1.x509.X509ObjectIdentifiers;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class BCStyle extends AbstractX500NameStyle {
     public static final ASN1ObjectIdentifier BUSINESS_CATEGORY;
-
-    /* JADX INFO: renamed from: C */
-    public static final ASN1ObjectIdentifier f4038C;
-
-    /* JADX INFO: renamed from: CN */
-    public static final ASN1ObjectIdentifier f4039CN;
+    public static final ASN1ObjectIdentifier C;
+    public static final ASN1ObjectIdentifier CN;
     public static final ASN1ObjectIdentifier COUNTRY_OF_CITIZENSHIP;
     public static final ASN1ObjectIdentifier COUNTRY_OF_RESIDENCE;
     public static final ASN1ObjectIdentifier DATE_OF_BIRTH;
-
-    /* JADX INFO: renamed from: DC */
-    public static final ASN1ObjectIdentifier f4040DC;
+    public static final ASN1ObjectIdentifier DC;
     public static final ASN1ObjectIdentifier DESCRIPTION;
     public static final ASN1ObjectIdentifier DMD_NAME;
     public static final ASN1ObjectIdentifier DN_QUALIFIER;
     private static final Hashtable DefaultLookUp;
     private static final Hashtable DefaultSymbols;
-
-    /* JADX INFO: renamed from: E */
-    public static final ASN1ObjectIdentifier f4041E;
+    public static final ASN1ObjectIdentifier E;
     public static final ASN1ObjectIdentifier EmailAddress;
     public static final ASN1ObjectIdentifier GENDER;
     public static final ASN1ObjectIdentifier GENERATION;
     public static final ASN1ObjectIdentifier GIVENNAME;
     public static final ASN1ObjectIdentifier INITIALS;
     public static final X500NameStyle INSTANCE;
-
-    /* JADX INFO: renamed from: L */
-    public static final ASN1ObjectIdentifier f4042L;
+    public static final ASN1ObjectIdentifier L;
     public static final ASN1ObjectIdentifier NAME;
     public static final ASN1ObjectIdentifier NAME_AT_BIRTH;
-
-    /* JADX INFO: renamed from: O */
-    public static final ASN1ObjectIdentifier f4043O;
+    public static final ASN1ObjectIdentifier O;
     public static final ASN1ObjectIdentifier ORGANIZATION_IDENTIFIER;
-
-    /* JADX INFO: renamed from: OU */
-    public static final ASN1ObjectIdentifier f4044OU;
+    public static final ASN1ObjectIdentifier OU;
     public static final ASN1ObjectIdentifier PLACE_OF_BIRTH;
     public static final ASN1ObjectIdentifier POSTAL_ADDRESS;
     public static final ASN1ObjectIdentifier POSTAL_CODE;
     public static final ASN1ObjectIdentifier PSEUDONYM;
     public static final ASN1ObjectIdentifier ROLE;
     public static final ASN1ObjectIdentifier SERIALNUMBER;
-
-    /* JADX INFO: renamed from: SN */
-    public static final ASN1ObjectIdentifier f4045SN;
-
-    /* JADX INFO: renamed from: ST */
-    public static final ASN1ObjectIdentifier f4046ST;
+    public static final ASN1ObjectIdentifier SN;
+    public static final ASN1ObjectIdentifier ST;
     public static final ASN1ObjectIdentifier STREET;
     public static final ASN1ObjectIdentifier SURNAME;
-
-    /* JADX INFO: renamed from: T */
-    public static final ASN1ObjectIdentifier f4047T;
+    public static final ASN1ObjectIdentifier T;
     public static final ASN1ObjectIdentifier TELEPHONE_NUMBER;
     public static final ASN1ObjectIdentifier UID;
     public static final ASN1ObjectIdentifier UNIQUE_IDENTIFIER;
@@ -84,24 +62,24 @@ public class BCStyle extends AbstractX500NameStyle {
 
     static {
         ASN1ObjectIdentifier aSN1ObjectIdentifierIntern = new ASN1ObjectIdentifier("2.5.4.6").intern();
-        f4038C = aSN1ObjectIdentifierIntern;
+        C = aSN1ObjectIdentifierIntern;
         ASN1ObjectIdentifier aSN1ObjectIdentifierIntern2 = new ASN1ObjectIdentifier("2.5.4.10").intern();
-        f4043O = aSN1ObjectIdentifierIntern2;
+        O = aSN1ObjectIdentifierIntern2;
         ASN1ObjectIdentifier aSN1ObjectIdentifierIntern3 = new ASN1ObjectIdentifier("2.5.4.11").intern();
-        f4044OU = aSN1ObjectIdentifierIntern3;
+        OU = aSN1ObjectIdentifierIntern3;
         ASN1ObjectIdentifier aSN1ObjectIdentifierIntern4 = new ASN1ObjectIdentifier("2.5.4.12").intern();
-        f4047T = aSN1ObjectIdentifierIntern4;
+        T = aSN1ObjectIdentifierIntern4;
         ASN1ObjectIdentifier aSN1ObjectIdentifierIntern5 = new ASN1ObjectIdentifier("2.5.4.3").intern();
-        f4039CN = aSN1ObjectIdentifierIntern5;
-        f4045SN = new ASN1ObjectIdentifier("2.5.4.5").intern();
+        CN = aSN1ObjectIdentifierIntern5;
+        SN = new ASN1ObjectIdentifier("2.5.4.5").intern();
         ASN1ObjectIdentifier aSN1ObjectIdentifierIntern6 = new ASN1ObjectIdentifier("2.5.4.9").intern();
         STREET = aSN1ObjectIdentifierIntern6;
         ASN1ObjectIdentifier aSN1ObjectIdentifierIntern7 = new ASN1ObjectIdentifier("2.5.4.5").intern();
         SERIALNUMBER = aSN1ObjectIdentifierIntern7;
         ASN1ObjectIdentifier aSN1ObjectIdentifierIntern8 = new ASN1ObjectIdentifier("2.5.4.7").intern();
-        f4042L = aSN1ObjectIdentifierIntern8;
+        L = aSN1ObjectIdentifierIntern8;
         ASN1ObjectIdentifier aSN1ObjectIdentifierIntern9 = new ASN1ObjectIdentifier("2.5.4.8").intern();
-        f4046ST = aSN1ObjectIdentifierIntern9;
+        ST = aSN1ObjectIdentifierIntern9;
         ASN1ObjectIdentifier aSN1ObjectIdentifierIntern10 = new ASN1ObjectIdentifier("2.5.4.4").intern();
         SURNAME = aSN1ObjectIdentifierIntern10;
         ASN1ObjectIdentifier aSN1ObjectIdentifierIntern11 = new ASN1ObjectIdentifier("2.5.4.42").intern();
@@ -151,9 +129,9 @@ public class BCStyle extends AbstractX500NameStyle {
         UnstructuredName = aSN1ObjectIdentifier5;
         ASN1ObjectIdentifier aSN1ObjectIdentifier6 = PKCSObjectIdentifiers.pkcs_9_at_unstructuredAddress;
         UnstructuredAddress = aSN1ObjectIdentifier6;
-        f4041E = aSN1ObjectIdentifier4;
+        E = aSN1ObjectIdentifier4;
         ASN1ObjectIdentifier aSN1ObjectIdentifier7 = new ASN1ObjectIdentifier("0.9.2342.19200300.100.1.25");
-        f4040DC = aSN1ObjectIdentifier7;
+        DC = aSN1ObjectIdentifier7;
         ASN1ObjectIdentifier aSN1ObjectIdentifier8 = new ASN1ObjectIdentifier("0.9.2342.19200300.100.1.1");
         UID = aSN1ObjectIdentifier8;
         Hashtable hashtable = new Hashtable();
@@ -162,13 +140,13 @@ public class BCStyle extends AbstractX500NameStyle {
         DefaultLookUp = hashtable2;
         hashtable.put(aSN1ObjectIdentifierIntern, "C");
         hashtable.put(aSN1ObjectIdentifierIntern2, "O");
-        hashtable.put(aSN1ObjectIdentifierIntern4, ExifInterface.GPS_DIRECTION_TRUE);
+        hashtable.put(aSN1ObjectIdentifierIntern4, "T");
         hashtable.put(aSN1ObjectIdentifierIntern3, "OU");
         hashtable.put(aSN1ObjectIdentifierIntern5, "CN");
         hashtable.put(aSN1ObjectIdentifierIntern8, "L");
         hashtable.put(aSN1ObjectIdentifierIntern9, "ST");
         hashtable.put(aSN1ObjectIdentifierIntern7, "SERIALNUMBER");
-        hashtable.put(aSN1ObjectIdentifier4, ExifInterface.LONGITUDE_EAST);
+        hashtable.put(aSN1ObjectIdentifier4, "E");
         hashtable.put(aSN1ObjectIdentifier7, "DC");
         hashtable.put(aSN1ObjectIdentifier8, "UID");
         hashtable.put(aSN1ObjectIdentifierIntern6, "STREET");
@@ -200,7 +178,7 @@ public class BCStyle extends AbstractX500NameStyle {
         hashtable2.put("t", aSN1ObjectIdentifierIntern4);
         hashtable2.put("ou", aSN1ObjectIdentifierIntern3);
         hashtable2.put("cn", aSN1ObjectIdentifierIntern5);
-        hashtable2.put(CmcdData.Factory.STREAM_TYPE_LIVE, aSN1ObjectIdentifierIntern8);
+        hashtable2.put("l", aSN1ObjectIdentifierIntern8);
         hashtable2.put("st", aSN1ObjectIdentifierIntern9);
         hashtable2.put("sn", aSN1ObjectIdentifierIntern10);
         hashtable2.put("serialnumber", aSN1ObjectIdentifierIntern7);
@@ -214,7 +192,7 @@ public class BCStyle extends AbstractX500NameStyle {
         hashtable2.put("initials", aSN1ObjectIdentifierIntern12);
         hashtable2.put("generation", aSN1ObjectIdentifierIntern13);
         hashtable2.put("description", aSN1ObjectIdentifierIntern15);
-        hashtable2.put(ViewProps.ROLE, aSN1ObjectIdentifierIntern20);
+        hashtable2.put("role", aSN1ObjectIdentifierIntern20);
         hashtable2.put("unstructuredaddress", aSN1ObjectIdentifier6);
         hashtable2.put("unstructuredname", aSN1ObjectIdentifier5);
         hashtable2.put("uniqueidentifier", aSN1ObjectIdentifierIntern14);
@@ -245,13 +223,13 @@ public class BCStyle extends AbstractX500NameStyle {
 
     @Override // org.bouncycastle.asn1.x500.style.AbstractX500NameStyle
     protected ASN1Encodable encodeStringValue(ASN1ObjectIdentifier aSN1ObjectIdentifier, String str) {
-        if (aSN1ObjectIdentifier.equals((ASN1Primitive) EmailAddress) || aSN1ObjectIdentifier.equals((ASN1Primitive) f4040DC)) {
+        if (aSN1ObjectIdentifier.equals((ASN1Primitive) EmailAddress) || aSN1ObjectIdentifier.equals((ASN1Primitive) DC)) {
             return new DERIA5String(str);
         }
         if (aSN1ObjectIdentifier.equals((ASN1Primitive) DATE_OF_BIRTH)) {
             return new ASN1GeneralizedTime(str);
         }
-        return (aSN1ObjectIdentifier.equals((ASN1Primitive) f4038C) || aSN1ObjectIdentifier.equals((ASN1Primitive) f4045SN) || aSN1ObjectIdentifier.equals((ASN1Primitive) DN_QUALIFIER) || aSN1ObjectIdentifier.equals((ASN1Primitive) TELEPHONE_NUMBER)) ? new DERPrintableString(str) : super.encodeStringValue(aSN1ObjectIdentifier, str);
+        return (aSN1ObjectIdentifier.equals((ASN1Primitive) C) || aSN1ObjectIdentifier.equals((ASN1Primitive) SN) || aSN1ObjectIdentifier.equals((ASN1Primitive) DN_QUALIFIER) || aSN1ObjectIdentifier.equals((ASN1Primitive) TELEPHONE_NUMBER)) ? new DERPrintableString(str) : super.encodeStringValue(aSN1ObjectIdentifier, str);
     }
 
     @Override // org.bouncycastle.asn1.x500.X500NameStyle
@@ -277,7 +255,7 @@ public class BCStyle extends AbstractX500NameStyle {
             if (z) {
                 z = false;
             } else {
-                stringBuffer.append(',');
+                stringBuffer.append(AbstractJsonLexerKt.COMMA);
             }
             IETFUtils.appendRDN(stringBuffer, rdn, this.defaultSymbols);
         }

@@ -8,7 +8,6 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
 import androidx.annotation.WorkerThread;
 import androidx.annotation.XmlRes;
-import com.amazonaws.mobileconnectors.p016s3.transferutility.TransferService;
 import com.urbanairship.AirshipConfigOptions;
 import com.urbanairship.AirshipExecutors;
 import com.urbanairship.PendingResult;
@@ -17,7 +16,7 @@ import com.urbanairship.UALog;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class NotificationChannelRegistry {
     private final Context context;
     private final NotificationChannelRegistryDataManager dataManager;
@@ -33,7 +32,7 @@ public class NotificationChannelRegistry {
         this.context = context;
         this.dataManager = notificationChannelRegistryDataManager;
         this.executor = executor;
-        this.notificationManager = (NotificationManager) context.getSystemService(TransferService.INTENT_KEY_NOTIFICATION);
+        this.notificationManager = (NotificationManager) context.getSystemService("notification");
     }
 
     @NonNull
@@ -66,13 +65,13 @@ public class NotificationChannelRegistry {
     @WorkerThread
     public NotificationChannelCompat getNotificationChannelSync(@NonNull String str) {
         try {
-            return getNotificationChannel(str).get();
+            return (NotificationChannelCompat) getNotificationChannel(str).get();
         } catch (InterruptedException e) {
-            UALog.m1746e(e, "Failed to get notification channel.", new Object[0]);
+            UALog.e(e, "Failed to get notification channel.", new Object[0]);
             Thread.currentThread().interrupt();
             return null;
         } catch (ExecutionException e2) {
-            UALog.m1746e(e2, "Failed to get notification channel.", new Object[0]);
+            UALog.e(e2, "Failed to get notification channel.", new Object[0]);
             return null;
         }
     }

@@ -6,7 +6,7 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.annotation.JsonInc
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.annotation.JsonSetter;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.Base64Variant;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.SerializableString;
-import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.p103io.SerializedString;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.io.SerializedString;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.type.TypeReference;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.AnnotationIntrospector;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.BeanDescription;
@@ -30,7 +30,7 @@ import java.text.DateFormat;
 import java.util.Locale;
 import java.util.TimeZone;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class MapperConfig<T extends MapperConfig<T>> implements ClassIntrospector.MixInResolver, Serializable {
     private static final long serialVersionUID = 2;
     protected final BaseSettings _base;

@@ -7,7 +7,7 @@ import android.widget.FrameLayout;
 import androidx.annotation.DoNotInline;
 import java.util.ArrayList;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @SuppressLint({"ViewConstructor"})
 class GhostViewHolder extends FrameLayout {
     private boolean mAttached;

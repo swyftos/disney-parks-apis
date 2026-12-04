@@ -1,15 +1,13 @@
 package androidx.test.espresso.core.internal.deps.guava.base;
 
-import com.urbanairship.json.matchers.ArrayContainsMatcher;
-
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class Preconditions {
     public static int checkElementIndex(int i, int i2) {
-        return checkElementIndex(i, i2, ArrayContainsMatcher.INDEX_KEY);
+        return checkElementIndex(i, i2, "index");
     }
 
     public static int checkPositionIndex(int i, int i2) {
-        return checkPositionIndex(i, i2, ArrayContainsMatcher.INDEX_KEY);
+        return checkPositionIndex(i, i2, "index");
     }
 
     private static String badElementIndex(int i, int i2, String str) {

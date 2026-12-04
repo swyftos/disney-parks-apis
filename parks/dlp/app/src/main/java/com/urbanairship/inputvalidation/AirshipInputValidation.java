@@ -1,24 +1,24 @@
 package com.urbanairship.inputvalidation;
 
 import androidx.annotation.RestrictTo;
-import ch.qos.logback.core.CoreConstants;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
 import com.urbanairship.channel.SmsValidationHandler;
 import com.urbanairship.json.matchers.ExactValueMatcher;
+import com.urbanairship.util.Attributes;
 import kotlin.Metadata;
 import kotlin.NoWhenBranchMatchedException;
 import kotlin.coroutines.Continuation;
 import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.IntCompanionObject;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.flow.StateFlow;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0005\u0018\u00002\u00020\u0001:\u0004\u0002\u0003\u0004\u0005¨\u0006\u0006"}, m1836d2 = {"Lcom/urbanairship/inputvalidation/AirshipInputValidation;", "", "Override", "Request", "Result", "Validator", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0005\u0018\u00002\u00020\u0001:\u0004\u0002\u0003\u0004\u0005¨\u0006\u0006"}, d2 = {"Lcom/urbanairship/inputvalidation/AirshipInputValidation;", "", "Override", "Request", "Result", "Validator", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 public final class AirshipInputValidation {
 
-    @Metadata(m1835d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\bg\u0018\u00002\u00020\u0001J\u0012\u0010\u0007\u001a\u00020\b2\b\u0010\t\u001a\u0004\u0018\u00010\u0004H&J\u0016\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\rH¦@¢\u0006\u0002\u0010\u000eR\u001a\u0010\u0002\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00040\u0003X¦\u0004¢\u0006\u0006\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u000fÀ\u0006\u0003"}, m1836d2 = {"Lcom/urbanairship/inputvalidation/AirshipInputValidation$Validator;", "", "legacySmsDelegate", "Lkotlinx/coroutines/flow/StateFlow;", "Lcom/urbanairship/channel/SmsValidationHandler;", "getLegacySmsDelegate", "()Lkotlinx/coroutines/flow/StateFlow;", "setLegacySmsDelegate", "", "delegate", "validate", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Result;", "request", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request;", "(Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\bg\u0018\u00002\u00020\u0001J\u0012\u0010\u0007\u001a\u00020\b2\b\u0010\t\u001a\u0004\u0018\u00010\u0004H&J\u0016\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\rH¦@¢\u0006\u0002\u0010\u000eR\u001a\u0010\u0002\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00040\u0003X¦\u0004¢\u0006\u0006\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u000fÀ\u0006\u0003"}, d2 = {"Lcom/urbanairship/inputvalidation/AirshipInputValidation$Validator;", "", "legacySmsDelegate", "Lkotlinx/coroutines/flow/StateFlow;", "Lcom/urbanairship/channel/SmsValidationHandler;", "getLegacySmsDelegate", "()Lkotlinx/coroutines/flow/StateFlow;", "setLegacySmsDelegate", "", "delegate", "validate", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Result;", "request", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request;", "(Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
     public interface Validator {
         @NotNull
@@ -30,7 +30,7 @@ public final class AirshipInputValidation {
         Object validate(@NotNull Request request, @NotNull Continuation<? super Result> continuation);
     }
 
-    @Metadata(m1835d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b6\u0018\u00002\u00020\u0001:\u0002\n\u000bB\u0007\b\u0004¢\u0006\u0002\u0010\u0002J\u0013\u0010\u0003\u001a\u00020\u00042\b\u0010\u0005\u001a\u0004\u0018\u00010\u0001H\u0096\u0002J\b\u0010\u0006\u001a\u00020\u0007H\u0016J\b\u0010\b\u001a\u00020\tH\u0016\u0082\u0001\u0002\f\r¨\u0006\u000e"}, m1836d2 = {"Lcom/urbanairship/inputvalidation/AirshipInputValidation$Result;", "", "()V", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "hashCode", "", "toString", "", "Invalid", "Valid", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Result$Invalid;", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Result$Valid;", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b6\u0018\u00002\u00020\u0001:\u0002\n\u000bB\u0007\b\u0004¢\u0006\u0002\u0010\u0002J\u0013\u0010\u0003\u001a\u00020\u00042\b\u0010\u0005\u001a\u0004\u0018\u00010\u0001H\u0096\u0002J\b\u0010\u0006\u001a\u00020\u0007H\u0016J\b\u0010\b\u001a\u00020\tH\u0016\u0082\u0001\u0002\f\r¨\u0006\u000e"}, d2 = {"Lcom/urbanairship/inputvalidation/AirshipInputValidation$Result;", "", "()V", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "hashCode", "", "toString", "", "Invalid", "Valid", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Result$Invalid;", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Result$Valid;", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static abstract class Result {
         public /* synthetic */ Result(DefaultConstructorMarker defaultConstructorMarker) {
             this();
@@ -39,7 +39,7 @@ public final class AirshipInputValidation {
         private Result() {
         }
 
-        @Metadata(m1835d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0004\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0007"}, m1836d2 = {"Lcom/urbanairship/inputvalidation/AirshipInputValidation$Result$Valid;", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Result;", "address", "", "(Ljava/lang/String;)V", "getAddress", "()Ljava/lang/String;", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0004\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0007"}, d2 = {"Lcom/urbanairship/inputvalidation/AirshipInputValidation$Result$Valid;", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Result;", "address", "", "(Ljava/lang/String;)V", "getAddress", "()Ljava/lang/String;", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         public static final class Valid extends Result {
             private final String address;
 
@@ -56,7 +56,7 @@ public final class AirshipInputValidation {
             }
         }
 
-        @Metadata(m1835d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\bÆ\n\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0013\u0010\u0003\u001a\u00020\u00042\b\u0010\u0005\u001a\u0004\u0018\u00010\u0006HÖ\u0003J\t\u0010\u0007\u001a\u00020\bHÖ\u0001J\t\u0010\t\u001a\u00020\nHÖ\u0001¨\u0006\u000b"}, m1836d2 = {"Lcom/urbanairship/inputvalidation/AirshipInputValidation$Result$Invalid;", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Result;", "()V", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\bÆ\n\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0013\u0010\u0003\u001a\u00020\u00042\b\u0010\u0005\u001a\u0004\u0018\u00010\u0006HÖ\u0003J\t\u0010\u0007\u001a\u00020\bHÖ\u0001J\t\u0010\t\u001a\u00020\nHÖ\u0001¨\u0006\u000b"}, d2 = {"Lcom/urbanairship/inputvalidation/AirshipInputValidation$Result$Invalid;", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Result;", "()V", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toString", "", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         public static final /* data */ class Invalid extends Result {
 
             @NotNull
@@ -92,9 +92,9 @@ public final class AirshipInputValidation {
                 if (!(this instanceof Valid)) {
                     throw new NoWhenBranchMatchedException();
                 }
-                str = "Valid(address = " + ((Valid) this).getAddress() + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+                str = "Valid(address = " + ((Valid) this).getAddress() + ')';
             }
-            return "Result(" + str + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "Result(" + str + ')';
         }
 
         public boolean equals(@Nullable Object other) {
@@ -126,7 +126,7 @@ public final class AirshipInputValidation {
         }
     }
 
-    @Metadata(m1835d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b6\u0018\u00002\u00020\u0001:\u0002\u0003\u0004B\u0007\b\u0004¢\u0006\u0002\u0010\u0002\u0082\u0001\u0002\u0005\u0006¨\u0006\u0007"}, m1836d2 = {"Lcom/urbanairship/inputvalidation/AirshipInputValidation$Override;", "", "()V", "Replace", "UseDefault", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Override$Replace;", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Override$UseDefault;", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b6\u0018\u00002\u00020\u0001:\u0002\u0003\u0004B\u0007\b\u0004¢\u0006\u0002\u0010\u0002\u0082\u0001\u0002\u0005\u0006¨\u0006\u0007"}, d2 = {"Lcom/urbanairship/inputvalidation/AirshipInputValidation$Override;", "", "()V", "Replace", "UseDefault", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Override$Replace;", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Override$UseDefault;", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static abstract class Override {
         public /* synthetic */ Override(DefaultConstructorMarker defaultConstructorMarker) {
             this();
@@ -135,7 +135,7 @@ public final class AirshipInputValidation {
         private Override() {
         }
 
-        @Metadata(m1835d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0007"}, m1836d2 = {"Lcom/urbanairship/inputvalidation/AirshipInputValidation$Override$Replace;", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Override;", "result", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Result;", "(Lcom/urbanairship/inputvalidation/AirshipInputValidation$Result;)V", "getResult", "()Lcom/urbanairship/inputvalidation/AirshipInputValidation$Result;", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0007"}, d2 = {"Lcom/urbanairship/inputvalidation/AirshipInputValidation$Override$Replace;", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Override;", "result", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Result;", "(Lcom/urbanairship/inputvalidation/AirshipInputValidation$Result;)V", "getResult", "()Lcom/urbanairship/inputvalidation/AirshipInputValidation$Result;", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         public static final class Replace extends Override {
             private final Result result;
 
@@ -152,7 +152,7 @@ public final class AirshipInputValidation {
             }
         }
 
-        @Metadata(m1835d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\bÆ\n\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0013\u0010\u0003\u001a\u00020\u00042\b\u0010\u0005\u001a\u0004\u0018\u00010\u0006HÖ\u0003J\t\u0010\u0007\u001a\u00020\bHÖ\u0001J\t\u0010\t\u001a\u00020\nHÖ\u0001¨\u0006\u000b"}, m1836d2 = {"Lcom/urbanairship/inputvalidation/AirshipInputValidation$Override$UseDefault;", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Override;", "()V", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\bÆ\n\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0013\u0010\u0003\u001a\u00020\u00042\b\u0010\u0005\u001a\u0004\u0018\u00010\u0006HÖ\u0003J\t\u0010\u0007\u001a\u00020\bHÖ\u0001J\t\u0010\t\u001a\u00020\nHÖ\u0001¨\u0006\u000b"}, d2 = {"Lcom/urbanairship/inputvalidation/AirshipInputValidation$Override$UseDefault;", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Override;", "()V", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toString", "", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         public static final /* data */ class UseDefault extends Override {
 
             @NotNull
@@ -177,7 +177,7 @@ public final class AirshipInputValidation {
         }
     }
 
-    @Metadata(m1835d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b7\u0018\u00002\u00020\u0001:\u0004\u0005\u0006\u0007\bB\u0007\b\u0004¢\u0006\u0002\u0010\u0002J\b\u0010\u0003\u001a\u00020\u0004H\u0016\u0082\u0001\u0002\t\n¨\u0006\u000b"}, m1836d2 = {"Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request;", "", "()V", "toString", "", "Email", "Sms", "ValidateEmail", "ValidateSms", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$ValidateEmail;", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$ValidateSms;", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b7\u0018\u00002\u00020\u0001:\u0004\u0005\u0006\u0007\bB\u0007\b\u0004¢\u0006\u0002\u0010\u0002J\b\u0010\u0003\u001a\u00020\u0004H\u0016\u0082\u0001\u0002\t\n¨\u0006\u000b"}, d2 = {"Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request;", "", "()V", "toString", "", "Email", "Sms", "ValidateEmail", "ValidateSms", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$ValidateEmail;", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$ValidateSms;", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
     public static abstract class Request {
         public /* synthetic */ Request(DefaultConstructorMarker defaultConstructorMarker) {
@@ -187,7 +187,7 @@ public final class AirshipInputValidation {
         private Request() {
         }
 
-        @Metadata(m1835d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0007"}, m1836d2 = {"Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$ValidateEmail;", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request;", "email", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Email;", "(Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Email;)V", "getEmail", "()Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Email;", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0007"}, d2 = {"Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$ValidateEmail;", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request;", Attributes.EMAIL, "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Email;", "(Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Email;)V", "getEmail", "()Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Email;", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         public static final class ValidateEmail extends Request {
             private final Email email;
 
@@ -204,7 +204,7 @@ public final class AirshipInputValidation {
             }
         }
 
-        @Metadata(m1835d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0007"}, m1836d2 = {"Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$ValidateSms;", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request;", "sms", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Sms;", "(Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Sms;)V", "getSms", "()Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Sms;", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0007"}, d2 = {"Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$ValidateSms;", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request;", "sms", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Sms;", "(Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Sms;)V", "getSms", "()Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Sms;", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         public static final class ValidateSms extends Request {
             private final Sms sms;
 
@@ -221,7 +221,7 @@ public final class AirshipInputValidation {
             }
         }
 
-        @Metadata(m1835d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0004\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0007"}, m1836d2 = {"Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Email;", "", "rawInput", "", "(Ljava/lang/String;)V", "getRawInput", "()Ljava/lang/String;", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0004\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0007"}, d2 = {"Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Email;", "", "rawInput", "", "(Ljava/lang/String;)V", "getRawInput", "()Ljava/lang/String;", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         public static final class Email {
             private final String rawInput;
 
@@ -236,7 +236,7 @@ public final class AirshipInputValidation {
             }
         }
 
-        @Metadata(m1835d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\n\u0018\u00002\u00020\u0001:\u0002\u000f\u0010B!\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0007¢\u0006\u0002\u0010\bR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0013\u0010\u0006\u001a\u0004\u0018\u00010\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u0011"}, m1836d2 = {"Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Sms;", "", "rawInput", "", "validationOptions", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Sms$ValidationOptions;", "validationHints", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Sms$ValidationHints;", "(Ljava/lang/String;Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Sms$ValidationOptions;Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Sms$ValidationHints;)V", "getRawInput", "()Ljava/lang/String;", "getValidationHints", "()Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Sms$ValidationHints;", "getValidationOptions", "()Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Sms$ValidationOptions;", "ValidationHints", "ValidationOptions", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\n\u0018\u00002\u00020\u0001:\u0002\u000f\u0010B!\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0007¢\u0006\u0002\u0010\bR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0013\u0010\u0006\u001a\u0004\u0018\u00010\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u0011"}, d2 = {"Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Sms;", "", "rawInput", "", "validationOptions", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Sms$ValidationOptions;", "validationHints", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Sms$ValidationHints;", "(Ljava/lang/String;Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Sms$ValidationOptions;Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Sms$ValidationHints;)V", "getRawInput", "()Ljava/lang/String;", "getValidationHints", "()Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Sms$ValidationHints;", "getValidationOptions", "()Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Sms$ValidationOptions;", "ValidationHints", "ValidationOptions", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         public static final class Sms {
             private final String rawInput;
             private final ValidationHints validationHints;
@@ -269,13 +269,13 @@ public final class AirshipInputValidation {
                 return this.validationHints;
             }
 
-            @Metadata(m1835d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b6\u0018\u00002\u00020\u0001:\u0002\u0005\u0006B\u0007\b\u0004¢\u0006\u0002\u0010\u0002J\b\u0010\u0003\u001a\u00020\u0004H\u0016\u0082\u0001\u0002\u0007\b¨\u0006\t"}, m1836d2 = {"Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Sms$ValidationOptions;", "", "()V", "toString", "", "Prefix", "Sender", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Sms$ValidationOptions$Prefix;", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Sms$ValidationOptions$Sender;", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+            @Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b6\u0018\u00002\u00020\u0001:\u0002\u0005\u0006B\u0007\b\u0004¢\u0006\u0002\u0010\u0002J\b\u0010\u0003\u001a\u00020\u0004H\u0016\u0082\u0001\u0002\u0007\b¨\u0006\t"}, d2 = {"Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Sms$ValidationOptions;", "", "()V", "toString", "", "Prefix", "Sender", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Sms$ValidationOptions$Prefix;", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Sms$ValidationOptions$Sender;", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
             public static abstract class ValidationOptions {
                 public /* synthetic */ ValidationOptions(DefaultConstructorMarker defaultConstructorMarker) {
                     this();
                 }
 
-                @Metadata(m1835d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0006\u0018\u00002\u00020\u0001B\u0019\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0003¢\u0006\u0002\u0010\u0005R\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\u0007¨\u0006\t"}, m1836d2 = {"Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Sms$ValidationOptions$Sender;", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Sms$ValidationOptions;", "senderId", "", "prefix", "(Ljava/lang/String;Ljava/lang/String;)V", "getPrefix", "()Ljava/lang/String;", "getSenderId", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+                @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0006\u0018\u00002\u00020\u0001B\u0019\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0003¢\u0006\u0002\u0010\u0005R\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\u0007¨\u0006\t"}, d2 = {"Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Sms$ValidationOptions$Sender;", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Sms$ValidationOptions;", "senderId", "", "prefix", "(Ljava/lang/String;Ljava/lang/String;)V", "getPrefix", "()Ljava/lang/String;", "getSenderId", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
                 public static final class Sender extends ValidationOptions {
                     private final String prefix;
                     private final String senderId;
@@ -306,7 +306,7 @@ public final class AirshipInputValidation {
                 private ValidationOptions() {
                 }
 
-                @Metadata(m1835d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0004\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0007"}, m1836d2 = {"Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Sms$ValidationOptions$Prefix;", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Sms$ValidationOptions;", "prefix", "", "(Ljava/lang/String;)V", "getPrefix", "()Ljava/lang/String;", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+                @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0004\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0007"}, d2 = {"Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Sms$ValidationOptions$Prefix;", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Sms$ValidationOptions;", "prefix", "", "(Ljava/lang/String;)V", "getPrefix", "()Ljava/lang/String;", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
                 public static final class Prefix extends ValidationOptions {
                     private final String prefix;
 
@@ -340,11 +340,11 @@ public final class AirshipInputValidation {
                         sb.append(sender.getPrefix());
                         string = sb.toString();
                     }
-                    return "ValidationOptions(" + string + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+                    return "ValidationOptions(" + string + ')';
                 }
             }
 
-            @Metadata(m1835d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0007\u0018\u00002\u00020\u0001B\u001f\b\u0016\u0012\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0003¢\u0006\u0002\u0010\u0005B\u0019\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0003¢\u0006\u0002\u0010\u0006R\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\b¨\u0006\n"}, m1836d2 = {"Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Sms$ValidationHints;", "", "minDigits", "", "maxDigits", "(Ljava/lang/Integer;Ljava/lang/Integer;)V", "(II)V", "getMaxDigits", "()I", "getMinDigits", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+            @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0007\u0018\u00002\u00020\u0001B\u001f\b\u0016\u0012\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0003¢\u0006\u0002\u0010\u0005B\u0019\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0003¢\u0006\u0002\u0010\u0006R\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\b¨\u0006\n"}, d2 = {"Lcom/urbanairship/inputvalidation/AirshipInputValidation$Request$Sms$ValidationHints;", "", "minDigits", "", "maxDigits", "(Ljava/lang/Integer;Ljava/lang/Integer;)V", "(II)V", "getMaxDigits", "()I", "getMinDigits", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
             public static final class ValidationHints {
                 private final int maxDigits;
                 private final int minDigits;
@@ -361,7 +361,7 @@ public final class AirshipInputValidation {
                 }
 
                 public /* synthetic */ ValidationHints(int i, int i2, int i3, DefaultConstructorMarker defaultConstructorMarker) {
-                    this((i3 & 1) != 0 ? 0 : i, (i3 & 2) != 0 ? Integer.MAX_VALUE : i2);
+                    this((i3 & 1) != 0 ? 0 : i, (i3 & 2) != 0 ? IntCompanionObject.MAX_VALUE : i2);
                 }
 
                 public final int getMinDigits() {
@@ -377,7 +377,7 @@ public final class AirshipInputValidation {
                 }
 
                 public ValidationHints(@Nullable Integer num, @Nullable Integer num2) {
-                    this(num != null ? num.intValue() : 0, num2 != null ? num2.intValue() : Integer.MAX_VALUE);
+                    this(num != null ? num.intValue() : 0, num2 != null ? num2.intValue() : IntCompanionObject.MAX_VALUE);
                 }
             }
         }
@@ -399,7 +399,7 @@ public final class AirshipInputValidation {
                 sb.append(validateSms.getSms().getValidationOptions());
                 string = sb.toString();
             }
-            return "Request(" + string + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "Request(" + string + ')';
         }
     }
 }

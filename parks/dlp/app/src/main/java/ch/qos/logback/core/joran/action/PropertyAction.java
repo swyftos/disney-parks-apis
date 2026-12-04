@@ -12,7 +12,7 @@ import java.net.URL;
 import java.util.Properties;
 import org.xml.sax.Attributes;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class PropertyAction extends Action {
     static String INVALID_ATTRIBUTES = "In <property> element, either the \"file\" attribute alone, or the \"resource\" element alone, or both the \"name\" and \"value\" attributes must be set.";
 
@@ -29,9 +29,9 @@ public class PropertyAction extends Action {
         }
         String value = attributes.getValue("name");
         String value2 = attributes.getValue("value");
-        ActionUtil.Scope scopeStringToScope = ActionUtil.stringToScope(attributes.getValue("scope"));
+        ActionUtil.Scope scopeStringToScope = ActionUtil.stringToScope(attributes.getValue(Action.SCOPE_ATTRIBUTE));
         if (checkFileAttributeSanity(attributes)) {
-            strSubst = interpretationContext.subst(attributes.getValue("file"));
+            strSubst = interpretationContext.subst(attributes.getValue(Action.FILE_ATTRIBUTE));
             try {
                 loadAndSetProperties(interpretationContext, new FileInputStream(strSubst), scopeStringToScope);
                 return;
@@ -83,15 +83,15 @@ public class PropertyAction extends Action {
     }
 
     boolean checkFileAttributeSanity(Attributes attributes) {
-        return !OptionHelper.isEmpty(attributes.getValue("file")) && OptionHelper.isEmpty(attributes.getValue("name")) && OptionHelper.isEmpty(attributes.getValue("value")) && OptionHelper.isEmpty(attributes.getValue("resource"));
+        return !OptionHelper.isEmpty(attributes.getValue(Action.FILE_ATTRIBUTE)) && OptionHelper.isEmpty(attributes.getValue("name")) && OptionHelper.isEmpty(attributes.getValue("value")) && OptionHelper.isEmpty(attributes.getValue("resource"));
     }
 
     boolean checkResourceAttributeSanity(Attributes attributes) {
-        return !OptionHelper.isEmpty(attributes.getValue("resource")) && OptionHelper.isEmpty(attributes.getValue("name")) && OptionHelper.isEmpty(attributes.getValue("value")) && OptionHelper.isEmpty(attributes.getValue("file"));
+        return !OptionHelper.isEmpty(attributes.getValue("resource")) && OptionHelper.isEmpty(attributes.getValue("name")) && OptionHelper.isEmpty(attributes.getValue("value")) && OptionHelper.isEmpty(attributes.getValue(Action.FILE_ATTRIBUTE));
     }
 
     boolean checkValueNameAttributesSanity(Attributes attributes) {
-        return !OptionHelper.isEmpty(attributes.getValue("name")) && !OptionHelper.isEmpty(attributes.getValue("value")) && OptionHelper.isEmpty(attributes.getValue("file")) && OptionHelper.isEmpty(attributes.getValue("resource"));
+        return !OptionHelper.isEmpty(attributes.getValue("name")) && !OptionHelper.isEmpty(attributes.getValue("value")) && OptionHelper.isEmpty(attributes.getValue(Action.FILE_ATTRIBUTE)) && OptionHelper.isEmpty(attributes.getValue("resource"));
     }
 
     @Override // ch.qos.logback.core.joran.action.Action

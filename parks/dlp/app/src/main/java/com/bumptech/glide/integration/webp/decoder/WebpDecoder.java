@@ -13,11 +13,10 @@ import com.bumptech.glide.gifdecoder.GifHeader;
 import com.bumptech.glide.integration.webp.WebpFrame;
 import com.bumptech.glide.integration.webp.WebpFrameInfo;
 import com.bumptech.glide.integration.webp.WebpImage;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class WebpDecoder implements GifDecoder {
     private int downsampledHeight;
     private int downsampledWidth;
@@ -195,7 +194,7 @@ public class WebpDecoder implements GifDecoder {
                 Log.d("WebpDecoder", "hit frame bitmap from memory cache, frameNumber=" + currentFrameIndex);
             }
             bitmap.setDensity(canvas.getDensity());
-            canvas.drawBitmap(bitmap, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, (Paint) null);
+            canvas.drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
             return bitmapObtain;
         }
         int iPrepareCanvasWithBlending = !isKeyFrame(currentFrameIndex) ? prepareCanvasWithBlending(currentFrameIndex - 1, canvas) : currentFrameIndex;
@@ -263,7 +262,7 @@ public class WebpDecoder implements GifDecoder {
         bitmapObtain.setDensity(bitmap.getDensity());
         Canvas canvas = new Canvas(bitmapObtain);
         canvas.drawColor(0, PorterDuff.Mode.SRC);
-        canvas.drawBitmap(bitmap, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, (Paint) null);
+        canvas.drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
         this.mFrameBitmapCache.put(Integer.valueOf(i), bitmapObtain);
     }
 
@@ -308,7 +307,7 @@ public class WebpDecoder implements GifDecoder {
             Bitmap bitmap = (Bitmap) this.mFrameBitmapCache.get(Integer.valueOf(i));
             if (bitmap != null && !bitmap.isRecycled()) {
                 bitmap.setDensity(canvas.getDensity());
-                canvas.drawBitmap(bitmap, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, (Paint) null);
+                canvas.drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
                 if (webpFrameInfo.disposeBackgroundColor) {
                     disposeToBackground(canvas, webpFrameInfo);
                 }

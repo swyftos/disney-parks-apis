@@ -4,6 +4,7 @@ import ch.qos.logback.classic.Level;
 import ch.qos.logback.classic.Logger;
 import ch.qos.logback.classic.LoggerContext;
 import ch.qos.logback.classic.joran.JoranConfigurator;
+import ch.qos.logback.core.CoreConstants;
 import ch.qos.logback.core.android.AndroidContextUtil;
 import ch.qos.logback.core.joran.GenericConfigurator;
 import ch.qos.logback.core.joran.event.SaxEvent;
@@ -15,10 +16,9 @@ import ch.qos.logback.core.spi.FilterReply;
 import ch.qos.logback.core.status.StatusUtil;
 import java.net.URL;
 import java.util.List;
-import okhttp3.internal.p166ws.WebSocketProtocol;
 import org.slf4j.Marker;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ReconfigureOnChangeFilter extends TurboFilter {
     public static final long DEFAULT_REFRESH_PERIOD = 60000;
     ConfigurationWatchList configurationWatchList;
@@ -91,7 +91,7 @@ public class ReconfigureOnChangeFilter extends TurboFilter {
         long j2;
         long j3 = j - this.lastMaskCheck;
         this.lastMaskCheck = j;
-        if (j3 < 100 && this.mask < WebSocketProtocol.PAYLOAD_SHORT_MAX) {
+        if (j3 < 100 && this.mask < 65535) {
             j2 = (this.mask << 1) | 1;
         } else if (j3 <= 800) {
             return;
@@ -173,7 +173,7 @@ public class ReconfigureOnChangeFilter extends TurboFilter {
     }
 
     public String toString() {
-        return "ReconfigureOnChangeFilter{invocationCounter=" + this.invocationCounter + '}';
+        return "ReconfigureOnChangeFilter{invocationCounter=" + this.invocationCounter + CoreConstants.CURLY_RIGHT;
     }
 
     void updateNextCheck(long j) {

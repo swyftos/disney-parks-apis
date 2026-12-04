@@ -3,7 +3,7 @@ package androidx.core.telephony;
 import android.telephony.SubscriptionManager;
 import androidx.annotation.RequiresApi;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @RequiresApi(22)
 public class SubscriptionManagerCompat {
     public static int getSlotIndex(int i) {

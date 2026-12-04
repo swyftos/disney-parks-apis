@@ -12,6 +12,7 @@ import com.facebook.common.memory.PooledByteBufferFactory;
 import com.facebook.common.util.UriUtil;
 import com.facebook.imagepipeline.common.ResizeOptions;
 import com.facebook.imagepipeline.image.EncodedImage;
+import com.facebook.imagepipeline.memory.BitmapCounterConfig;
 import com.facebook.imagepipeline.request.ImageRequest;
 import com.facebook.imageutils.JfifUtil;
 import com.facebook.infer.annotation.Nullsafe;
@@ -21,7 +22,7 @@ import java.io.IOException;
 import java.util.concurrent.Executor;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class LocalContentUriThumbnailFetchProducer extends LocalFetchProducer implements ThumbnailProducer<EncodedImage> {
     public static final String PRODUCER_NAME = "LocalContentUriThumbnailFetchProducer";
@@ -29,7 +30,7 @@ public class LocalContentUriThumbnailFetchProducer extends LocalFetchProducer im
     private static final Class TAG = LocalContentUriThumbnailFetchProducer.class;
     private static final String[] PROJECTION = {"_id", "_data"};
     private static final String[] THUMBNAIL_PROJECTION = {"_data"};
-    private static final Rect MINI_THUMBNAIL_DIMENSIONS = new Rect(0, 0, 512, 384);
+    private static final Rect MINI_THUMBNAIL_DIMENSIONS = new Rect(0, 0, 512, BitmapCounterConfig.DEFAULT_MAX_BITMAP_COUNT);
     private static final Rect MICRO_THUMBNAIL_DIMENSIONS = new Rect(0, 0, 96, 96);
 
     public LocalContentUriThumbnailFetchProducer(Executor executor, PooledByteBufferFactory pooledByteBufferFactory, ContentResolver contentResolver) {
@@ -119,9 +120,9 @@ public class LocalContentUriThumbnailFetchProducer extends LocalFetchProducer im
             return 0;
         }
         try {
-            return JfifUtil.getAutoRotateAngleFromOrientation(new ExifInterface(str).getAttributeInt(androidx.exifinterface.media.ExifInterface.TAG_ORIENTATION, 1));
+            return JfifUtil.getAutoRotateAngleFromOrientation(new ExifInterface(str).getAttributeInt("Orientation", 1));
         } catch (IOException e) {
-            FLog.m1290e((Class<?>) TAG, e, "Unable to retrieve thumbnail rotation for %s", str);
+            FLog.e((Class<?>) TAG, e, "Unable to retrieve thumbnail rotation for %s", str);
             return 0;
         }
     }

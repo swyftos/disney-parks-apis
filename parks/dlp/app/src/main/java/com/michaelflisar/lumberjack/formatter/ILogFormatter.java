@@ -3,7 +3,7 @@ package com.michaelflisar.lumberjack.formatter;
 import java.util.Collection;
 import java.util.HashMap;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public interface ILogFormatter {
     String combineTagAndGroup(String str, String str2);
 

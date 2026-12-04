@@ -7,7 +7,7 @@ import androidx.annotation.Nullable;
 import java.util.Map;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class TagBundle {
     private static final TagBundle EMPTY_TAGBUNDLE = new TagBundle(new ArrayMap());
     protected final Map<String, Object> mTagMap;

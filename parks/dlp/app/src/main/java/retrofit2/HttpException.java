@@ -3,7 +3,7 @@ package retrofit2;
 import java.util.Objects;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes7.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class HttpException extends RuntimeException {
     private final int code;
     private final String message;

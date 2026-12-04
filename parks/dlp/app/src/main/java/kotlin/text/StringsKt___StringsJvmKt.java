@@ -10,7 +10,7 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 abstract class StringsKt___StringsJvmKt extends StringsKt__StringsKt {
     @NotNull
     public static final SortedSet<Character> toSortedSet(@NotNull CharSequence charSequence) {
@@ -50,9 +50,9 @@ abstract class StringsKt___StringsJvmKt extends StringsKt__StringsKt {
 
     @Deprecated(message = "Use maxByOrNull instead.", replaceWith = @ReplaceWith(expression = "this.maxByOrNull(selector)", imports = {}))
     @DeprecatedSinceKotlin(errorSince = "1.5", hiddenSince = "1.6", warningSince = "1.4")
-    public static final /* synthetic */ <R extends Comparable<? super R>> Character maxBy(CharSequence charSequence, Function1<? super Character, ? extends R> selector) {
+    public static final /* synthetic */ <R extends Comparable<? super R>> Character maxBy(CharSequence charSequence, Function1<? super Character, ? extends R> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(selector, "selector");
+        Intrinsics.checkNotNullParameter(function1, "selector");
         if (charSequence.length() == 0) {
             return null;
         }
@@ -61,15 +61,15 @@ abstract class StringsKt___StringsJvmKt extends StringsKt__StringsKt {
         if (lastIndex == 0) {
             return Character.valueOf(cCharAt);
         }
-        R rInvoke = selector.invoke(Character.valueOf(cCharAt));
+        Comparable comparable = (Comparable) function1.invoke(Character.valueOf(cCharAt));
         int i = 1;
         if (1 <= lastIndex) {
             while (true) {
                 char cCharAt2 = charSequence.charAt(i);
-                R rInvoke2 = selector.invoke(Character.valueOf(cCharAt2));
-                if (rInvoke.compareTo(rInvoke2) < 0) {
+                Comparable comparable2 = (Comparable) function1.invoke(Character.valueOf(cCharAt2));
+                if (comparable.compareTo(comparable2) < 0) {
                     cCharAt = cCharAt2;
-                    rInvoke = rInvoke2;
+                    comparable = comparable2;
                 }
                 if (i == lastIndex) {
                     break;
@@ -82,9 +82,9 @@ abstract class StringsKt___StringsJvmKt extends StringsKt__StringsKt {
 
     @Deprecated(message = "Use minByOrNull instead.", replaceWith = @ReplaceWith(expression = "this.minByOrNull(selector)", imports = {}))
     @DeprecatedSinceKotlin(errorSince = "1.5", hiddenSince = "1.6", warningSince = "1.4")
-    public static final /* synthetic */ <R extends Comparable<? super R>> Character minBy(CharSequence charSequence, Function1<? super Character, ? extends R> selector) {
+    public static final /* synthetic */ <R extends Comparable<? super R>> Character minBy(CharSequence charSequence, Function1<? super Character, ? extends R> function1) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(selector, "selector");
+        Intrinsics.checkNotNullParameter(function1, "selector");
         if (charSequence.length() == 0) {
             return null;
         }
@@ -93,15 +93,15 @@ abstract class StringsKt___StringsJvmKt extends StringsKt__StringsKt {
         if (lastIndex == 0) {
             return Character.valueOf(cCharAt);
         }
-        R rInvoke = selector.invoke(Character.valueOf(cCharAt));
+        Comparable comparable = (Comparable) function1.invoke(Character.valueOf(cCharAt));
         int i = 1;
         if (1 <= lastIndex) {
             while (true) {
                 char cCharAt2 = charSequence.charAt(i);
-                R rInvoke2 = selector.invoke(Character.valueOf(cCharAt2));
-                if (rInvoke.compareTo(rInvoke2) > 0) {
+                Comparable comparable2 = (Comparable) function1.invoke(Character.valueOf(cCharAt2));
+                if (comparable.compareTo(comparable2) > 0) {
                     cCharAt = cCharAt2;
-                    rInvoke = rInvoke2;
+                    comparable = comparable2;
                 }
                 if (i == lastIndex) {
                     break;

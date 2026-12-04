@@ -3,9 +3,8 @@ package androidx.test.internal.events.client;
 import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import org.bouncycastle.bcpg.PublicKeyAlgorithmTags;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class TestEventClientArgs {
 
     @Nullable
@@ -127,7 +126,7 @@ public final class TestEventClientArgs {
                         } else if (this.testDiscoveryRequested || this.testRunEventsRequested) {
                             i = 1;
                         } else {
-                            StringBuilder sb2 = new StringBuilder(String.valueOf(str3).length() + PublicKeyAlgorithmTags.EXPERIMENTAL_4);
+                            StringBuilder sb2 = new StringBuilder(String.valueOf(str3).length() + 103);
                             sb2.append("Orchestrator service [");
                             sb2.append(str3);
                             sb2.append("] argument given, but neither test discovery nor run event services was requested");

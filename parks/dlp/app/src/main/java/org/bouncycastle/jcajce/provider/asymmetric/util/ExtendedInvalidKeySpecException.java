@@ -2,7 +2,7 @@ package org.bouncycastle.jcajce.provider.asymmetric.util;
 
 import java.security.spec.InvalidKeySpecException;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ExtendedInvalidKeySpecException extends InvalidKeySpecException {
     private Throwable cause;
 

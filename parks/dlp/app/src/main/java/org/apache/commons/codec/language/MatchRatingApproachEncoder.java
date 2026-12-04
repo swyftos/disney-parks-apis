@@ -1,11 +1,11 @@
 package org.apache.commons.codec.language;
 
-import androidx.exifinterface.media.ExifInterface;
 import java.util.Locale;
 import org.apache.commons.codec.EncoderException;
 import org.apache.commons.codec.StringEncoder;
+import org.apache.commons.lang3.StringUtils;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class MatchRatingApproachEncoder implements StringEncoder {
     private static final String[] DOUBLE_CONSONANT = {"BB", "CC", "DD", "FF", "GG", "HH", "JJ", "KK", "LL", "MM", "NN", "PP", "QQ", "RR", "SS", "TT", "VV", "WW", "XX", "YY", "ZZ"};
 
@@ -41,7 +41,7 @@ public class MatchRatingApproachEncoder implements StringEncoder {
 
     @Override // org.apache.commons.codec.StringEncoder
     public final String encode(String str) {
-        if (str == null || "".equalsIgnoreCase(str) || " ".equalsIgnoreCase(str) || str.length() == 1) {
+        if (str == null || "".equalsIgnoreCase(str) || StringUtils.SPACE.equalsIgnoreCase(str) || str.length() == 1) {
             return "";
         }
         return getFirst3Last3(removeDoubleConsonants(removeVowels(cleanName(str))));
@@ -56,7 +56,7 @@ public class MatchRatingApproachEncoder implements StringEncoder {
     }
 
     public boolean isEncodeEquals(String str, String str2) {
-        if (str == null || "".equalsIgnoreCase(str) || " ".equalsIgnoreCase(str) || str2 == null || "".equalsIgnoreCase(str2) || " ".equalsIgnoreCase(str2) || str.length() == 1 || str2.length() == 1) {
+        if (str == null || "".equalsIgnoreCase(str) || StringUtils.SPACE.equalsIgnoreCase(str) || str2 == null || "".equalsIgnoreCase(str2) || StringUtils.SPACE.equalsIgnoreCase(str2) || str.length() == 1 || str2.length() == 1) {
             return false;
         }
         if (str.equalsIgnoreCase(str2)) {
@@ -77,7 +77,7 @@ public class MatchRatingApproachEncoder implements StringEncoder {
     }
 
     boolean isVowel(String str) {
-        return str.equalsIgnoreCase(ExifInterface.LONGITUDE_EAST) || str.equalsIgnoreCase(ExifInterface.GPS_MEASUREMENT_IN_PROGRESS) || str.equalsIgnoreCase("O") || str.equalsIgnoreCase("I") || str.equalsIgnoreCase("U");
+        return str.equalsIgnoreCase("E") || str.equalsIgnoreCase("A") || str.equalsIgnoreCase("O") || str.equalsIgnoreCase("I") || str.equalsIgnoreCase("U");
     }
 
     int leftToRightThenRightToLeftProcessing(String str, String str2) {
@@ -142,7 +142,7 @@ public class MatchRatingApproachEncoder implements StringEncoder {
 
     String removeVowels(String str) {
         String strSubstring = str.substring(0, 1);
-        String strReplaceAll = str.replaceAll(ExifInterface.GPS_MEASUREMENT_IN_PROGRESS, "").replaceAll(ExifInterface.LONGITUDE_EAST, "").replaceAll("I", "").replaceAll("O", "").replaceAll("U", "").replaceAll("\\s{2,}\\b", " ");
+        String strReplaceAll = str.replaceAll("A", "").replaceAll("E", "").replaceAll("I", "").replaceAll("O", "").replaceAll("U", "").replaceAll("\\s{2,}\\b", StringUtils.SPACE);
         if (!isVowel(strSubstring)) {
             return strReplaceAll;
         }

@@ -3,30 +3,28 @@ package androidx.test.services.events.discovery;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final class TestDiscoveryEventFactory implements Parcelable.Creator<TestDiscoveryEvent> {
     TestDiscoveryEventFactory() {
     }
 
-    /* JADX INFO: renamed from: androidx.test.services.events.discovery.TestDiscoveryEventFactory$1 */
-    static /* synthetic */ class C14831 {
-
-        /* JADX INFO: renamed from: $SwitchMap$androidx$test$services$events$discovery$TestDiscoveryEvent$EventType */
-        static final /* synthetic */ int[] f168x9458f1dc;
+    /* JADX INFO: renamed from: androidx.test.services.events.discovery.TestDiscoveryEventFactory$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
+        static final /* synthetic */ int[] $SwitchMap$androidx$test$services$events$discovery$TestDiscoveryEvent$EventType;
 
         static {
             int[] iArr = new int[TestDiscoveryEvent.EventType.values().length];
-            f168x9458f1dc = iArr;
+            $SwitchMap$androidx$test$services$events$discovery$TestDiscoveryEvent$EventType = iArr;
             try {
                 iArr[TestDiscoveryEvent.EventType.STARTED.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f168x9458f1dc[TestDiscoveryEvent.EventType.TEST_FOUND.ordinal()] = 2;
+                $SwitchMap$androidx$test$services$events$discovery$TestDiscoveryEvent$EventType[TestDiscoveryEvent.EventType.TEST_FOUND.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                f168x9458f1dc[TestDiscoveryEvent.EventType.FINISHED.ordinal()] = 3;
+                $SwitchMap$androidx$test$services$events$discovery$TestDiscoveryEvent$EventType[TestDiscoveryEvent.EventType.FINISHED.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
         }
@@ -36,7 +34,7 @@ final class TestDiscoveryEventFactory implements Parcelable.Creator<TestDiscover
     @Override // android.os.Parcelable.Creator
     public TestDiscoveryEvent createFromParcel(Parcel parcel) {
         TestDiscoveryEvent.EventType eventTypeValueOf = TestDiscoveryEvent.EventType.valueOf(parcel.readString());
-        int i = C14831.f168x9458f1dc[eventTypeValueOf.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$androidx$test$services$events$discovery$TestDiscoveryEvent$EventType[eventTypeValueOf.ordinal()];
         if (i == 1) {
             return new TestDiscoveryStartedEvent();
         }

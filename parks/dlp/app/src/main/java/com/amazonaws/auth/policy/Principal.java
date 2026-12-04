@@ -1,34 +1,34 @@
 package com.amazonaws.auth.policy;
 
-/* JADX INFO: loaded from: classes2.dex */
-public class Principal {
+import androidx.webkit.ProxyConfig;
 
-    /* JADX INFO: renamed from: id */
-    private final String f337id;
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+public class Principal {
+    private final String id;
     private final String provider;
-    public static final Principal AllUsers = new Principal("AWS", "*");
-    public static final Principal AllServices = new Principal("Service", "*");
-    public static final Principal AllWebProviders = new Principal("Federated", "*");
-    public static final Principal All = new Principal("*", "*");
+    public static final Principal AllUsers = new Principal("AWS", ProxyConfig.MATCH_ALL_SCHEMES);
+    public static final Principal AllServices = new Principal("Service", ProxyConfig.MATCH_ALL_SCHEMES);
+    public static final Principal AllWebProviders = new Principal("Federated", ProxyConfig.MATCH_ALL_SCHEMES);
+    public static final Principal All = new Principal(ProxyConfig.MATCH_ALL_SCHEMES, ProxyConfig.MATCH_ALL_SCHEMES);
 
     public Principal(Services services) {
         if (services == null) {
             throw new IllegalArgumentException("Null AWS service name specified");
         }
-        this.f337id = services.getServiceId();
+        this.id = services.getServiceId();
         this.provider = "Service";
     }
 
     public Principal(String str, String str2) {
         this.provider = str;
-        this.f337id = "AWS".equals(str) ? str2.replaceAll("-", "") : str2;
+        this.id = "AWS".equals(str) ? str2.replaceAll("-", "") : str2;
     }
 
     public Principal(String str) {
         if (str == null) {
             throw new IllegalArgumentException("Null AWS account ID specified");
         }
-        this.f337id = str.replaceAll("-", "");
+        this.id = str.replaceAll("-", "");
         this.provider = "AWS";
     }
 
@@ -36,7 +36,7 @@ public class Principal {
         if (webIdentityProviders == null) {
             throw new IllegalArgumentException("Null web identity provider specified");
         }
-        this.f337id = webIdentityProviders.getWebIdentityProvider();
+        this.id = webIdentityProviders.getWebIdentityProvider();
         this.provider = "Federated";
     }
 
@@ -45,7 +45,7 @@ public class Principal {
     }
 
     public String getId() {
-        return this.f337id;
+        return this.id;
     }
 
     public enum Services {
@@ -54,7 +54,7 @@ public class Principal {
         AmazonEC2("ec2.amazonaws.com"),
         AWSOpsWorks("opsworks.amazonaws.com"),
         AWSCloudHSM("cloudhsm.amazonaws.com"),
-        AllServices("*");
+        AllServices(ProxyConfig.MATCH_ALL_SCHEMES);
 
         private String serviceId;
 
@@ -83,7 +83,7 @@ public class Principal {
         Facebook("graph.facebook.com"),
         Google("accounts.google.com"),
         Amazon("www.amazon.com"),
-        AllProviders("*");
+        AllProviders(ProxyConfig.MATCH_ALL_SCHEMES);
 
         private String webIdentityProvider;
 
@@ -109,7 +109,7 @@ public class Principal {
     }
 
     public int hashCode() {
-        return ((this.provider.hashCode() + 31) * 31) + this.f337id.hashCode();
+        return ((this.provider.hashCode() + 31) * 31) + this.id.hashCode();
     }
 
     public boolean equals(Object obj) {

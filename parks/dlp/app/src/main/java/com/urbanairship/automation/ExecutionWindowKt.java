@@ -1,6 +1,5 @@
 package com.urbanairship.automation;
 
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
 import java.util.Calendar;
 import java.util.Date;
 import kotlin.Metadata;
@@ -10,8 +9,8 @@ import kotlin.time.Duration;
 import kotlin.time.DurationKt;
 import kotlin.time.DurationUnit;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000 \n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\b\u001a\u0014\u0010\u0000\u001a\u00020\u0001*\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\u0002\u001a\u0014\u0010\u0004\u001a\u00020\u0001*\u00020\u00012\u0006\u0010\u0005\u001a\u00020\u0006H\u0002\u001a\f\u0010\u0007\u001a\u00020\u0001*\u00020\u0001H\u0002\u001a\u0019\u0010\b\u001a\u00020\t*\u00020\u00062\u0006\u0010\n\u001a\u00020\u0006H\u0002¢\u0006\u0002\u0010\u000b\u001a/\u0010\f\u001a\u0004\u0018\u00010\u0001*\u00020\u00012\u0006\u0010\u0005\u001a\u00020\u00062\n\b\u0002\u0010\r\u001a\u0004\u0018\u00010\u00032\u0006\u0010\u000e\u001a\u00020\u0003H\u0002¢\u0006\u0002\u0010\u000f\u001a\u0014\u0010\u0010\u001a\u00020\u0001*\u00020\u00012\u0006\u0010\u0005\u001a\u00020\u0006H\u0002¨\u0006\u0011"}, m1836d2 = {"addingSeconds", "Ljava/util/Calendar;", "seconds", "", "copyForDate", "date", "Ljava/util/Date;", "distantFuture", "durationSince", "Lkotlin/time/Duration;", ETCPaymentMethod.OTHER, "(Ljava/util/Date;Ljava/util/Date;)J", "nextMatching", "month", "day", "(Ljava/util/Calendar;Ljava/util/Date;Ljava/lang/Integer;I)Ljava/util/Calendar;", "startOfDay", "urbanairship-automation_release"}, m1837k = 2, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
+@Metadata(d1 = {"\u0000 \n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\b\u001a\u0014\u0010\u0000\u001a\u00020\u0001*\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\u0002\u001a\u0014\u0010\u0004\u001a\u00020\u0001*\u00020\u00012\u0006\u0010\u0005\u001a\u00020\u0006H\u0002\u001a\f\u0010\u0007\u001a\u00020\u0001*\u00020\u0001H\u0002\u001a\u0019\u0010\b\u001a\u00020\t*\u00020\u00062\u0006\u0010\n\u001a\u00020\u0006H\u0002¢\u0006\u0002\u0010\u000b\u001a/\u0010\f\u001a\u0004\u0018\u00010\u0001*\u00020\u00012\u0006\u0010\u0005\u001a\u00020\u00062\n\b\u0002\u0010\r\u001a\u0004\u0018\u00010\u00032\u0006\u0010\u000e\u001a\u00020\u0003H\u0002¢\u0006\u0002\u0010\u000f\u001a\u0014\u0010\u0010\u001a\u00020\u0001*\u00020\u00012\u0006\u0010\u0005\u001a\u00020\u0006H\u0002¨\u0006\u0011"}, d2 = {"addingSeconds", "Ljava/util/Calendar;", "seconds", "", "copyForDate", "date", "Ljava/util/Date;", "distantFuture", "durationSince", "Lkotlin/time/Duration;", "other", "(Ljava/util/Date;Ljava/util/Date;)J", "nextMatching", "month", "day", "(Ljava/util/Calendar;Ljava/util/Date;Ljava/lang/Integer;I)Ljava/util/Calendar;", "startOfDay", "urbanairship-automation_release"}, k = 2, mv = {1, 9, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nExecutionWindow.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ExecutionWindow.kt\ncom/urbanairship/automation/ExecutionWindowKt\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,891:1\n1#2:892\n*E\n"})
 public final class ExecutionWindowKt {
     /* JADX INFO: Access modifiers changed from: private */
@@ -96,7 +95,7 @@ public final class ExecutionWindowKt {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static final long durationSince(Date date, Date date2) {
-        Duration.Companion companion = Duration.INSTANCE;
+        Duration.Companion companion = Duration.Companion;
         return DurationKt.toDuration(date.getTime() - date2.getTime(), DurationUnit.MILLISECONDS);
     }
 }

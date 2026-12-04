@@ -1,7 +1,6 @@
 package kotlin.reflect.jvm.internal.impl.types;
 
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
@@ -11,13 +10,12 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.SourceDebugExtension;
 import kotlin.jvm.internal.markers.KMappedMarker;
-import kotlin.reflect.KClass;
 import kotlin.reflect.jvm.internal.impl.util.ArrayMap;
 import kotlin.reflect.jvm.internal.impl.util.AttributeArrayOwner;
 import kotlin.reflect.jvm.internal.impl.util.TypeRegistry;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nTypeAttributes.kt\nKotlin\n*S Kotlin\n*F\n+ 1 TypeAttributes.kt\norg/jetbrains/kotlin/types/TypeAttributes\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,133:1\n105#1,9:134\n105#1,9:143\n105#1,9:152\n774#2:161\n865#2,2:162\n*S KotlinDebug\n*F\n+ 1 TypeAttributes.kt\norg/jetbrains/kotlin/types/TypeAttributes\n*L\n74#1:134,9\n78#1:143,9\n82#1:152,9\n99#1:161\n99#1:162,2\n*E\n"})
 public final class TypeAttributes extends AttributeArrayOwner<TypeAttribute<?>, TypeAttribute<?>> implements Iterable<TypeAttribute<?>>, KMappedMarker {
 
@@ -47,24 +45,24 @@ public final class TypeAttributes extends AttributeArrayOwner<TypeAttribute<?>, 
         }
 
         @Override // kotlin.reflect.jvm.internal.impl.util.TypeRegistry
-        public int customComputeIfAbsent(@NotNull ConcurrentHashMap<String, Integer> concurrentHashMap, @NotNull String key, @NotNull Function1<? super String, Integer> compute) {
+        public int customComputeIfAbsent(@NotNull ConcurrentHashMap<String, Integer> concurrentHashMap, @NotNull String str, @NotNull Function1<? super String, Integer> function1) {
             int iIntValue;
             Intrinsics.checkNotNullParameter(concurrentHashMap, "<this>");
-            Intrinsics.checkNotNullParameter(key, "key");
-            Intrinsics.checkNotNullParameter(compute, "compute");
-            Integer num = concurrentHashMap.get(key);
+            Intrinsics.checkNotNullParameter(str, "key");
+            Intrinsics.checkNotNullParameter(function1, "compute");
+            Integer num = concurrentHashMap.get(str);
             if (num != null) {
                 return num.intValue();
             }
             synchronized (concurrentHashMap) {
                 try {
-                    Integer num2 = concurrentHashMap.get(key);
+                    Integer num2 = concurrentHashMap.get(str);
                     if (num2 != null) {
                         iIntValue = num2.intValue();
                     } else {
-                        Integer numInvoke = compute.invoke(key);
-                        concurrentHashMap.putIfAbsent(key, Integer.valueOf(numInvoke.intValue()));
-                        iIntValue = numInvoke.intValue();
+                        Object objInvoke = function1.invoke(str);
+                        concurrentHashMap.putIfAbsent(str, Integer.valueOf(((Number) objInvoke).intValue()));
+                        iIntValue = ((Number) objInvoke).intValue();
                     }
                 } catch (Throwable th) {
                     throw th;
@@ -79,12 +77,12 @@ public final class TypeAttributes extends AttributeArrayOwner<TypeAttribute<?>, 
         }
 
         @NotNull
-        public final TypeAttributes create(@NotNull List<? extends TypeAttribute<?>> attributes) {
-            Intrinsics.checkNotNullParameter(attributes, "attributes");
-            if (attributes.isEmpty()) {
+        public final TypeAttributes create(@NotNull List<? extends TypeAttribute<?>> list) {
+            Intrinsics.checkNotNullParameter(list, "attributes");
+            if (list.isEmpty()) {
                 return getEmpty();
             }
-            return new TypeAttributes(attributes, null);
+            return new TypeAttributes(list, null);
         }
     }
 
@@ -92,34 +90,34 @@ public final class TypeAttributes extends AttributeArrayOwner<TypeAttribute<?>, 
         this(CollectionsKt.listOf(typeAttribute));
     }
 
-    public final boolean contains(@NotNull TypeAttribute<?> attribute) {
-        Intrinsics.checkNotNullParameter(attribute, "attribute");
-        return getArrayMap().get(Companion.getId((KClass) attribute.getKey())) != null;
+    public final boolean contains(@NotNull TypeAttribute<?> typeAttribute) {
+        Intrinsics.checkNotNullParameter(typeAttribute, "attribute");
+        return getArrayMap().get(Companion.getId(typeAttribute.getKey())) != null;
     }
 
     @NotNull
-    public final TypeAttributes plus(@NotNull TypeAttribute<?> attribute) {
-        Intrinsics.checkNotNullParameter(attribute, "attribute");
-        if (contains(attribute)) {
+    public final TypeAttributes plus(@NotNull TypeAttribute<?> typeAttribute) {
+        Intrinsics.checkNotNullParameter(typeAttribute, "attribute");
+        if (contains(typeAttribute)) {
             return this;
         }
         if (isEmpty()) {
-            return new TypeAttributes(attribute);
+            return new TypeAttributes(typeAttribute);
         }
-        return Companion.create(CollectionsKt.plus((Collection<? extends TypeAttribute<?>>) CollectionsKt.toList(this), attribute));
+        return Companion.create(CollectionsKt.plus(CollectionsKt.toList(this), typeAttribute));
     }
 
     @NotNull
-    public final TypeAttributes remove(@NotNull TypeAttribute<?> attribute) {
-        Intrinsics.checkNotNullParameter(attribute, "attribute");
+    public final TypeAttributes remove(@NotNull TypeAttribute<?> typeAttribute) {
+        Intrinsics.checkNotNullParameter(typeAttribute, "attribute");
         if (isEmpty()) {
             return this;
         }
         ArrayMap<TypeAttribute<?>> arrayMap = getArrayMap();
         ArrayList arrayList = new ArrayList();
-        for (TypeAttribute<?> typeAttribute : arrayMap) {
-            if (!Intrinsics.areEqual(typeAttribute, attribute)) {
-                arrayList.add(typeAttribute);
+        for (TypeAttribute<?> typeAttribute2 : arrayMap) {
+            if (!Intrinsics.areEqual(typeAttribute2, typeAttribute)) {
+                arrayList.add(typeAttribute2);
             }
         }
         return arrayList.size() == getArrayMap().getSize() ? this : Companion.create(arrayList);
@@ -132,10 +130,10 @@ public final class TypeAttributes extends AttributeArrayOwner<TypeAttribute<?>, 
     }
 
     @NotNull
-    public final TypeAttributes intersect(@NotNull TypeAttributes other) {
+    public final TypeAttributes intersect(@NotNull TypeAttributes typeAttributes) {
         TypeAttribute typeAttributeIntersect;
-        Intrinsics.checkNotNullParameter(other, "other");
-        if (isEmpty() && other.isEmpty()) {
+        Intrinsics.checkNotNullParameter(typeAttributes, "other");
+        if (isEmpty() && typeAttributes.isEmpty()) {
             return this;
         }
         ArrayList arrayList = new ArrayList();
@@ -143,7 +141,7 @@ public final class TypeAttributes extends AttributeArrayOwner<TypeAttribute<?>, 
         while (it.hasNext()) {
             int iIntValue = ((Number) it.next()).intValue();
             TypeAttribute<?> typeAttribute = getArrayMap().get(iIntValue);
-            TypeAttribute<?> typeAttribute2 = other.getArrayMap().get(iIntValue);
+            TypeAttribute<?> typeAttribute2 = typeAttributes.getArrayMap().get(iIntValue);
             if (typeAttribute == null) {
                 typeAttributeIntersect = typeAttribute2 != null ? typeAttribute2.intersect(typeAttribute) : null;
             } else {
@@ -155,10 +153,10 @@ public final class TypeAttributes extends AttributeArrayOwner<TypeAttribute<?>, 
     }
 
     @NotNull
-    public final TypeAttributes add(@NotNull TypeAttributes other) {
+    public final TypeAttributes add(@NotNull TypeAttributes typeAttributes) {
         TypeAttribute typeAttributeAdd;
-        Intrinsics.checkNotNullParameter(other, "other");
-        if (isEmpty() && other.isEmpty()) {
+        Intrinsics.checkNotNullParameter(typeAttributes, "other");
+        if (isEmpty() && typeAttributes.isEmpty()) {
             return this;
         }
         ArrayList arrayList = new ArrayList();
@@ -166,7 +164,7 @@ public final class TypeAttributes extends AttributeArrayOwner<TypeAttribute<?>, 
         while (it.hasNext()) {
             int iIntValue = ((Number) it.next()).intValue();
             TypeAttribute<?> typeAttribute = getArrayMap().get(iIntValue);
-            TypeAttribute<?> typeAttribute2 = other.getArrayMap().get(iIntValue);
+            TypeAttribute<?> typeAttribute2 = typeAttributes.getArrayMap().get(iIntValue);
             if (typeAttribute == null) {
                 typeAttributeAdd = typeAttribute2 != null ? typeAttribute2.add(typeAttribute) : null;
             } else {

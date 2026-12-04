@@ -7,7 +7,7 @@ import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "EmailParcelCreator")
 public final class zzar extends AbstractSafeParcelable {
     public static final Parcelable.Creator<zzar> CREATOR = new zzbk();
@@ -17,7 +17,7 @@ public final class zzar extends AbstractSafeParcelable {
     private final String zzd;
 
     @SafeParcelable.Constructor
-    public zzar(@SafeParcelable.Param(m1452id = 1) int i, @Nullable @SafeParcelable.Param(m1452id = 2) String str, @Nullable @SafeParcelable.Param(m1452id = 3) String str2, @Nullable @SafeParcelable.Param(m1452id = 4) String str3) {
+    public zzar(@SafeParcelable.Param(id = 1) int i, @Nullable @SafeParcelable.Param(id = 2) String str, @Nullable @SafeParcelable.Param(id = 3) String str2, @Nullable @SafeParcelable.Param(id = 4) String str3) {
         this.zza = i;
         this.zzb = str;
         this.zzc = str2;

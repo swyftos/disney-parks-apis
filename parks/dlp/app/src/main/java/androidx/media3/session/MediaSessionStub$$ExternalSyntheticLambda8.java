@@ -1,6 +1,6 @@
 package androidx.media3.session;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final /* synthetic */ class MediaSessionStub$$ExternalSyntheticLambda8 implements MediaSessionStub.MediaItemsWithStartPositionPlayerTask {
     @Override // androidx.media3.session.MediaSessionStub.MediaItemsWithStartPositionPlayerTask
     public final void run(PlayerWrapper playerWrapper, MediaSession.MediaItemsWithStartPosition mediaItemsWithStartPosition) {

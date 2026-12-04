@@ -4,8 +4,9 @@ import java.net.URL;
 import java.net.URLClassLoader;
 import java.util.Arrays;
 import java.util.Objects;
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ClassLoaderUtils {
     private static final URL[] EMPTY_URL_ARRAY = new URL[0];
 
@@ -30,7 +31,7 @@ public class ClassLoaderUtils {
 
     public static String toString(URLClassLoader uRLClassLoader) {
         if (uRLClassLoader == null) {
-            return "null";
+            return AbstractJsonLexerKt.NULL;
         }
         return uRLClassLoader + Arrays.toString(uRLClassLoader.getURLs());
     }

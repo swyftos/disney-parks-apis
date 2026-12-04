@@ -4,7 +4,7 @@ import android.content.UriMatcher;
 import android.net.Uri;
 import androidx.core.util.Predicate;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class UriMatcherCompat {
     public static Predicate<Uri> asPredicate(final UriMatcher uriMatcher) {
         return new Predicate() { // from class: androidx.core.content.UriMatcherCompat$$ExternalSyntheticLambda0

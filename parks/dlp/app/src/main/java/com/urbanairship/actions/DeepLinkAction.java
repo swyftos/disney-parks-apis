@@ -6,11 +6,10 @@ import androidx.annotation.NonNull;
 import com.urbanairship.UALog;
 import com.urbanairship.UAirship;
 import com.urbanairship.base.Supplier;
-import com.urbanairship.push.PushManager;
 import com.urbanairship.push.PushMessage;
 import com.urbanairship.util.Checks;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class DeepLinkAction extends Action {
 
     @NonNull
@@ -27,8 +26,8 @@ public class DeepLinkAction extends Action {
 
     public DeepLinkAction() {
         this(new Supplier() { // from class: com.urbanairship.actions.DeepLinkAction.1
-            @Override // com.urbanairship.base.Supplier
-            public UAirship get() {
+            /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+            public UAirship m544get() {
                 return UAirship.shared();
             }
         });
@@ -45,12 +44,12 @@ public class DeepLinkAction extends Action {
         UAirship uAirship = (UAirship) this.airshipSupplier.get();
         Checks.checkNotNull(string, "Missing feature.");
         Checks.checkNotNull(uAirship, "Missing airship.");
-        UALog.m1748i("Deep linking: %s", string);
+        UALog.i("Deep linking: %s", string);
         if (!uAirship.deepLink(string)) {
             Intent intent = new Intent("android.intent.action.VIEW", Uri.parse(string)).addFlags(268435456).setPackage(UAirship.getPackageName());
-            PushMessage pushMessage = (PushMessage) actionArguments.getMetadata().getParcelable(ActionArguments.PUSH_MESSAGE_METADATA);
-            if (pushMessage != null) {
-                intent.putExtra(PushManager.EXTRA_PUSH_MESSAGE_BUNDLE, pushMessage.getPushBundle());
+            PushMessage parcelable = actionArguments.getMetadata().getParcelable(ActionArguments.PUSH_MESSAGE_METADATA);
+            if (parcelable != null) {
+                intent.putExtra("com.urbanairship.push.EXTRA_PUSH_MESSAGE_BUNDLE", parcelable.getPushBundle());
             }
             UAirship.getApplicationContext().startActivity(intent);
         }

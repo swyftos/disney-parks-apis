@@ -4,7 +4,7 @@ import com.facebook.common.logging.FLog;
 import com.facebook.proguard.annotations.DoNotStrip;
 import java.lang.reflect.Method;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @DoNotStrip
 public class ReactCxxErrorHandler {
     private static Method mHandleErrorFunc;
@@ -22,7 +22,7 @@ public class ReactCxxErrorHandler {
             try {
                 mHandleErrorFunc.invoke(mObject, new Exception(str));
             } catch (Exception e) {
-                FLog.m1292e("ReactCxxErrorHandler", "Failed to invoke error handler function", e);
+                FLog.e("ReactCxxErrorHandler", "Failed to invoke error handler function", e);
             }
         }
     }

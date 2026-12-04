@@ -24,7 +24,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class MeteringRepeatingSession {
     private DeferrableSurface mDeferrableSurface;
     private final Size mMeteringRepeatingSize;
@@ -42,7 +42,7 @@ class MeteringRepeatingSession {
         this.mSurfaceResetCallback = surfaceResetCallback;
         Size properPreviewSize = getProperPreviewSize(cameraCharacteristicsCompat, displayInfoManager);
         this.mMeteringRepeatingSize = properPreviewSize;
-        Logger.m28d("MeteringRepeating", "MeteringSession SurfaceTexture size: " + properPreviewSize);
+        Logger.d("MeteringRepeating", "MeteringSession SurfaceTexture size: " + properPreviewSize);
         this.mSessionConfig = createSessionConfig();
     }
 
@@ -108,7 +108,7 @@ class MeteringRepeatingSession {
     }
 
     void clear() {
-        Logger.m28d("MeteringRepeating", "MeteringRepeating clear!");
+        Logger.d("MeteringRepeating", "MeteringRepeating clear!");
         DeferrableSurface deferrableSurface = this.mDeferrableSurface;
         if (deferrableSurface != null) {
             deferrableSurface.close();
@@ -146,7 +146,7 @@ class MeteringRepeatingSession {
     private Size getProperPreviewSize(CameraCharacteristicsCompat cameraCharacteristicsCompat, DisplayInfoManager displayInfoManager) {
         Size[] outputSizes = cameraCharacteristicsCompat.getStreamConfigurationMapCompat().getOutputSizes(34);
         if (outputSizes == null) {
-            Logger.m30e("MeteringRepeating", "Can not get output size list.");
+            Logger.e("MeteringRepeating", "Can not get output size list.");
             return new Size(0, 0);
         }
         Size[] supportedSizes = this.mSupportedRepeatingSurfaceSize.getSupportedSizes(outputSizes);

@@ -2,7 +2,7 @@ package com.bumptech.glide.request.transition;
 
 import com.bumptech.glide.load.DataSource;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ViewPropertyAnimationFactory<R> implements TransitionFactory<R> {
     private ViewPropertyTransition animation;
     private final ViewPropertyTransition.Animator animator;

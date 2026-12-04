@@ -13,7 +13,7 @@ import androidx.annotation.MainThread;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
-import androidx.core.content.p005pm.PackageInfoCompat;
+import androidx.core.content.pm.PackageInfoCompat;
 import com.urbanairship.actions.ActionRegistry;
 import com.urbanairship.actions.DeepLinkListener;
 import com.urbanairship.analytics.AirshipEventFeed;
@@ -57,7 +57,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class UAirship {
 
     @NonNull
@@ -220,7 +220,7 @@ public class UAirship {
             throw new IllegalArgumentException("Application argument must not be null");
         }
         if (Looper.myLooper() == null || Looper.getMainLooper() != Looper.myLooper()) {
-            UALog.m1744e("takeOff() must be called on the main thread!", new Object[0]);
+            UALog.e("takeOff() must be called on the main thread!", new Object[0]);
         }
         isMainProcess = ProcessUtils.isMainProcess(application2);
         AirshipAppBootstrap.init(application2);
@@ -230,12 +230,12 @@ public class UAirship {
                 sb.append("\n\tat ");
                 sb.append(stackTraceElement.toString());
             }
-            UALog.m1741d("Takeoff stack trace: %s", sb.toString());
+            UALog.d("Takeoff stack trace: %s", sb.toString());
         }
         synchronized (airshipLock) {
             try {
                 if (!isFlying && !isTakingOff) {
-                    UALog.m1748i("Airship taking off!", new Object[0]);
+                    UALog.i("Airship taking off!", new Object[0]);
                     isTakingOff = true;
                     application = application2;
                     AirshipExecutors.threadPoolExecutor().execute(new Runnable() { // from class: com.urbanairship.UAirship.2
@@ -246,7 +246,7 @@ public class UAirship {
                     });
                     return;
                 }
-                UALog.m1744e("You can only call takeOff() once.", new Object[0]);
+                UALog.e("You can only call takeOff() once.", new Object[0]);
             } catch (Throwable th) {
                 throw th;
             }
@@ -262,17 +262,17 @@ public class UAirship {
         UALog.setLogLevel(airshipConfigOptions.logLevel);
         UALog.setLogPrivacyLevel(airshipConfigOptions.logPrivacyLevel);
         UALog.setTag(getAppName() + " - " + UALog.DEFAULT_TAG);
-        UALog.m1748i("Airship taking off!", new Object[0]);
-        UALog.m1748i("Airship log level: %s", Integer.valueOf(airshipConfigOptions.logLevel));
-        UALog.m1748i("UA Version: %s / App key = %s Production = %s", getVersion(), airshipConfigOptions.appKey, Boolean.valueOf(airshipConfigOptions.inProduction));
-        UALog.m1751v(BuildConfig.SDK_VERSION, new Object[0]);
+        UALog.i("Airship taking off!", new Object[0]);
+        UALog.i("Airship log level: %s", Integer.valueOf(airshipConfigOptions.logLevel));
+        UALog.i("UA Version: %s / App key = %s Production = %s", getVersion(), airshipConfigOptions.appKey, Boolean.valueOf(airshipConfigOptions.inProduction));
+        UALog.v(BuildConfig.SDK_VERSION, new Object[0]);
         sharedAirship = new UAirship(airshipConfigOptions);
         synchronized (airshipLock) {
             try {
                 isFlying = true;
                 isTakingOff = false;
                 sharedAirship.init();
-                UALog.m1748i("Airship ready!", new Object[0]);
+                UALog.i("Airship ready!", new Object[0]);
                 if (onReadyCallback != null) {
                     onReadyCallback.onAirshipReady(sharedAirship);
                 }
@@ -348,7 +348,7 @@ public class UAirship {
         try {
             return getPackageManager().getPackageInfo(getPackageName(), 0);
         } catch (PackageManager.NameNotFoundException e) {
-            UALog.m1756w(e, "UAirship - Unable to get package info.", new Object[0]);
+            UALog.w(e, "UAirship - Unable to get package info.", new Object[0]);
             return null;
         }
     }
@@ -433,7 +433,7 @@ public class UAirship {
         AudienceOverridesProvider audienceOverridesProvider = new AudienceOverridesProvider();
         DeferredPlatformProvider deferredPlatformProvider = new DeferredPlatformProvider(application, this.preferenceDataStore, this.privacyManager, supplierLazyLoader);
         DefaultRequestSession defaultRequestSession = new DefaultRequestSession(this.airshipConfigOptions, deferredPlatformProvider);
-        this.runtimeConfig = new AirshipRuntimeConfig((Provider<AirshipConfigOptions>) new Provider() { // from class: com.urbanairship.UAirship$$ExternalSyntheticLambda0
+        this.runtimeConfig = new AirshipRuntimeConfig(new Provider() { // from class: com.urbanairship.UAirship$$ExternalSyntheticLambda0
             @Override // com.urbanairship.Provider
             public final Object get() {
                 return this.f$0.lambda$init$0();
@@ -626,7 +626,7 @@ public class UAirship {
     @MainThread
     public boolean deepLink(@NonNull String str) {
         Uri uri = Uri.parse(str);
-        if ("uairship".equals(uri.getScheme())) {
+        if (EXTRA_AIRSHIP_DEEP_LINK_SCHEME.equals(uri.getScheme())) {
             if (handleAirshipDeeplink(uri, getApplicationContext())) {
                 return true;
             }
@@ -640,7 +640,7 @@ public class UAirship {
             if (deepLinkListener != null && deepLinkListener.onDeepLink(str)) {
                 return true;
             }
-            UALog.m1741d("Airship deep link not handled: %s", str);
+            UALog.d("Airship deep link not handled: %s", str);
             return true;
         }
         DeepLinkListener deepLinkListener2 = getDeepLinkListener();

@@ -1,6 +1,5 @@
 package kotlin.reflect.jvm.internal.impl.load.java;
 
-import com.urbanairship.channel.AttributeMutation;
 import java.util.List;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.internal.Intrinsics;
@@ -11,26 +10,26 @@ import kotlin.text.StringsKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\npropertiesConventionUtil.kt\nKotlin\n*S Kotlin\n*F\n+ 1 propertiesConventionUtil.kt\norg/jetbrains/kotlin/load/java/PropertiesConventionUtilKt\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,102:1\n774#2:103\n865#2,2:104\n*S KotlinDebug\n*F\n+ 1 propertiesConventionUtil.kt\norg/jetbrains/kotlin/load/java/PropertiesConventionUtilKt\n*L\n90#1:103\n90#1:104,2\n*E\n"})
 public final class PropertiesConventionUtilKt {
     @Nullable
-    public static final Name propertyNameByGetMethodName(@NotNull Name methodName) {
-        Intrinsics.checkNotNullParameter(methodName, "methodName");
-        Name namePropertyNameFromAccessorMethodName$default = propertyNameFromAccessorMethodName$default(methodName, "get", false, null, 12, null);
-        return namePropertyNameFromAccessorMethodName$default == null ? propertyNameFromAccessorMethodName$default(methodName, "is", false, null, 8, null) : namePropertyNameFromAccessorMethodName$default;
+    public static final Name propertyNameByGetMethodName(@NotNull Name name) {
+        Intrinsics.checkNotNullParameter(name, "methodName");
+        Name namePropertyNameFromAccessorMethodName$default = propertyNameFromAccessorMethodName$default(name, "get", false, null, 12, null);
+        return namePropertyNameFromAccessorMethodName$default == null ? propertyNameFromAccessorMethodName$default(name, "is", false, null, 8, null) : namePropertyNameFromAccessorMethodName$default;
     }
 
     @Nullable
-    public static final Name propertyNameBySetMethodName(@NotNull Name methodName, boolean z) {
-        Intrinsics.checkNotNullParameter(methodName, "methodName");
-        return propertyNameFromAccessorMethodName$default(methodName, AttributeMutation.ATTRIBUTE_ACTION_SET, false, z ? "is" : null, 4, null);
+    public static final Name propertyNameBySetMethodName(@NotNull Name name, boolean z) {
+        Intrinsics.checkNotNullParameter(name, "methodName");
+        return propertyNameFromAccessorMethodName$default(name, "set", false, z ? "is" : null, 4, null);
     }
 
     @NotNull
-    public static final List<Name> propertyNamesBySetMethodName(@NotNull Name methodName) {
-        Intrinsics.checkNotNullParameter(methodName, "methodName");
-        return CollectionsKt.listOfNotNull((Object[]) new Name[]{propertyNameBySetMethodName(methodName, false), propertyNameBySetMethodName(methodName, true)});
+    public static final List<Name> propertyNamesBySetMethodName(@NotNull Name name) {
+        Intrinsics.checkNotNullParameter(name, "methodName");
+        return CollectionsKt.listOfNotNull(new Name[]{propertyNameBySetMethodName(name, false), propertyNameBySetMethodName(name, true)});
     }
 
     static /* synthetic */ Name propertyNameFromAccessorMethodName$default(Name name, String str, boolean z, String str2, int i, Object obj) {

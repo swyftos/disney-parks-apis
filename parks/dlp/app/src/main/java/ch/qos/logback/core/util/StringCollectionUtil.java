@@ -6,7 +6,7 @@ import java.util.Collection;
 import java.util.Iterator;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class StringCollectionUtil {
     public static void removeMatching(Collection<String> collection, Collection<String> collection2) {
         ArrayList arrayList = new ArrayList(collection.size());

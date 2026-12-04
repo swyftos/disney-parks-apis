@@ -5,25 +5,23 @@ import com.google.common.base.Ascii;
 import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Iterables;
 import com.google.common.collect.Sets;
-import com.urbanairship.actions.PromptPermissionAction;
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.regex.Pattern;
-import org.apache.commons.lang3.concurrent.AbstractCircuitBreaker;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class TextEmphasis {
     public final int markFill;
     public final int markShape;
     public final int position;
     private static final Pattern WHITESPACE_PATTERN = Pattern.compile("\\s+");
-    private static final ImmutableSet SINGLE_STYLE_VALUES = ImmutableSet.m1565of("auto", "none");
-    private static final ImmutableSet MARK_SHAPE_VALUES = ImmutableSet.m1566of("dot", "sesame", "circle");
-    private static final ImmutableSet MARK_FILL_VALUES = ImmutableSet.m1565of("filled", AbstractCircuitBreaker.PROPERTY_NAME);
-    private static final ImmutableSet POSITION_VALUES = ImmutableSet.m1566of(PromptPermissionAction.AFTER_PERMISSION_STATUS_RESULT_KEY, PromptPermissionAction.BEFORE_PERMISSION_STATUS_RESULT_KEY, "outside");
+    private static final ImmutableSet SINGLE_STYLE_VALUES = ImmutableSet.of("auto", "none");
+    private static final ImmutableSet MARK_SHAPE_VALUES = ImmutableSet.of("dot", "sesame", "circle");
+    private static final ImmutableSet MARK_FILL_VALUES = ImmutableSet.of("filled", "open");
+    private static final ImmutableSet POSITION_VALUES = ImmutableSet.of("after", "before", "outside");
 
     @Target({ElementType.TYPE_USE})
     @Documented
@@ -72,7 +70,7 @@ final class TextEmphasis {
         int i4 = -1;
         if (iHashCode2 != -1392885889) {
             if (iHashCode2 != -1106037339) {
-                if (iHashCode2 == 92734940 && str2.equals(PromptPermissionAction.AFTER_PERMISSION_STATUS_RESULT_KEY)) {
+                if (iHashCode2 == 92734940 && str2.equals("after")) {
                     b = 0;
                 } else {
                     b = -1;
@@ -82,7 +80,7 @@ final class TextEmphasis {
             } else {
                 b = -1;
             }
-        } else if (str2.equals(PromptPermissionAction.BEFORE_PERMISSION_STATUS_RESULT_KEY)) {
+        } else if (str2.equals("before")) {
             b = 2;
         } else {
             b = -1;
@@ -113,7 +111,7 @@ final class TextEmphasis {
         if (iHashCode4 == -1274499742) {
             str4.equals("filled");
         } else {
-            if (iHashCode4 == 3417674 && str4.equals(AbstractCircuitBreaker.PROPERTY_NAME)) {
+            if (iHashCode4 == 3417674 && str4.equals("open")) {
                 i2 = 2;
             }
             str = (String) Iterables.getFirst(setViewIntersection3, "circle");

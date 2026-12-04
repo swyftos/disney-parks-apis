@@ -1,6 +1,5 @@
 package com.facebook.react.uimanager;
 
-import androidx.camera.video.AudioStats;
 import com.facebook.common.logging.FLog;
 import com.facebook.react.bridge.ReadableArray;
 import com.facebook.react.bridge.ReadableMap;
@@ -8,7 +7,7 @@ import com.facebook.react.bridge.ReadableType;
 import com.facebook.react.common.ReactConstants;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class TransformHelper {
     private static ThreadLocal<double[]> sHelperMatrix = new ThreadLocal<double[]>() { // from class: com.facebook.react.uimanager.TransformHelper.1
         /* JADX INFO: Access modifiers changed from: protected */
@@ -98,9 +97,9 @@ public class TransformHelper {
                         double d = map.getDouble(strNextKey);
                         MatrixMathHelper.applyScaleX(dArr2, d);
                         MatrixMathHelper.applyScaleY(dArr2, d);
-                    } else if ("scaleX".equals(strNextKey)) {
+                    } else if (ViewProps.SCALE_X.equals(strNextKey)) {
                         MatrixMathHelper.applyScaleX(dArr2, map.getDouble(strNextKey));
-                    } else if ("scaleY".equals(strNextKey)) {
+                    } else if (ViewProps.SCALE_Y.equals(strNextKey)) {
                         MatrixMathHelper.applyScaleY(dArr2, map.getDouble(strNextKey));
                     } else {
                         int i9 = size;
@@ -122,7 +121,7 @@ public class TransformHelper {
                             double d2 = translateValue4;
                             i3 = i9;
                             i2 = 16;
-                            MatrixMathHelper.applyTranslate3D(dArr2, translateValue3, d2, array2.size() > 2 ? array2.getDouble(2) : AudioStats.AUDIO_AMPLITUDE_NONE);
+                            MatrixMathHelper.applyTranslate3D(dArr2, translateValue3, d2, array2.size() > 2 ? array2.getDouble(2) : 0.0d);
                         } else {
                             i = i7;
                             i3 = i9;
@@ -133,20 +132,20 @@ public class TransformHelper {
                                 } else {
                                     translateValue2 = map.getDouble(strNextKey);
                                 }
-                                MatrixMathHelper.applyTranslate2D(dArr2, translateValue2, AudioStats.AUDIO_AMPLITUDE_NONE);
+                                MatrixMathHelper.applyTranslate2D(dArr2, translateValue2, 0.0d);
                             } else if (ViewProps.TRANSLATE_Y.equals(strNextKey)) {
                                 if (map.getType(strNextKey) == ReadableType.String && z) {
                                     translateValue = parseTranslateValue(map.getString(strNextKey), f2);
                                 } else {
                                     translateValue = map.getDouble(strNextKey);
                                 }
-                                MatrixMathHelper.applyTranslate2D(dArr2, AudioStats.AUDIO_AMPLITUDE_NONE, translateValue);
+                                MatrixMathHelper.applyTranslate2D(dArr2, 0.0d, translateValue);
                             } else if ("skewX".equals(strNextKey)) {
                                 MatrixMathHelper.applySkewX(dArr2, convertToRadians(map, strNextKey));
                             } else if ("skewY".equals(strNextKey)) {
                                 MatrixMathHelper.applySkewY(dArr2, convertToRadians(map, strNextKey));
                             } else {
-                                FLog.m1331w(ReactConstants.TAG, "Unsupported transform type: " + strNextKey);
+                                FLog.w(ReactConstants.TAG, "Unsupported transform type: " + strNextKey);
                             }
                         }
                     }
@@ -180,8 +179,8 @@ public class TransformHelper {
             }
             return Double.parseDouble(str);
         } catch (NumberFormatException unused) {
-            FLog.m1331w(ReactConstants.TAG, "Invalid translate value: " + str);
-            return AudioStats.AUDIO_AMPLITUDE_NONE;
+            FLog.w(ReactConstants.TAG, "Invalid translate value: " + str);
+            return 0.0d;
         }
     }
 
@@ -200,7 +199,7 @@ public class TransformHelper {
         fArr[2] = 0.0f;
         int i = 0;
         while (i < readableArray.size() && i < 3) {
-            int i2 = C32822.$SwitchMap$com$facebook$react$bridge$ReadableType[readableArray.getType(i).ordinal()];
+            int i2 = AnonymousClass2.$SwitchMap$com$facebook$react$bridge$ReadableType[readableArray.getType(i).ordinal()];
             if (i2 == 1) {
                 fArr[i] = (float) readableArray.getDouble(i);
             } else if (i2 == 2 && z) {
@@ -214,8 +213,8 @@ public class TransformHelper {
         return new float[]{(-f3) + fArr[0], (-f4) + fArr[1], fArr[2]};
     }
 
-    /* JADX INFO: renamed from: com.facebook.react.uimanager.TransformHelper$2 */
-    static /* synthetic */ class C32822 {
+    /* JADX INFO: renamed from: com.facebook.react.uimanager.TransformHelper$2, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass2 {
         static final /* synthetic */ int[] $SwitchMap$com$facebook$react$bridge$ReadableType;
 
         static {

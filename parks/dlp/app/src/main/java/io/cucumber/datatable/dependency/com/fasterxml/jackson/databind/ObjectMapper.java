@@ -19,8 +19,8 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.PrettyPrinter
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.TreeNode;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.Version;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.Versioned;
-import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.p103io.CharacterEscapes;
-import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.p103io.SegmentedStringWriter;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.io.CharacterEscapes;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.io.SegmentedStringWriter;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.type.ResolvedType;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.type.TypeReference;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.util.ByteArrayBuilder;
@@ -102,7 +102,7 @@ import java.util.TimeZone;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class ObjectMapper extends ObjectCodec implements Versioned, Serializable {
     protected static final AnnotationIntrospector DEFAULT_ANNOTATION_INTROSPECTOR;
     protected static final BaseSettings DEFAULT_BASE;
@@ -162,7 +162,7 @@ public class ObjectMapper extends ObjectCodec implements Versioned, Serializable
             if (javaType.isPrimitive()) {
                 return false;
             }
-            int i = C66893.f3821x3ef634e7[this._appliesFor.ordinal()];
+            int i = AnonymousClass3.$SwitchMap$com$fasterxml$jackson$databind$ObjectMapper$DefaultTyping[this._appliesFor.ordinal()];
             if (i == 1) {
                 while (javaType.isArrayType()) {
                     javaType = javaType.getContentType();
@@ -186,25 +186,23 @@ public class ObjectMapper extends ObjectCodec implements Versioned, Serializable
         }
     }
 
-    /* JADX INFO: renamed from: io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.ObjectMapper$3 */
-    static /* synthetic */ class C66893 {
-
-        /* JADX INFO: renamed from: $SwitchMap$com$fasterxml$jackson$databind$ObjectMapper$DefaultTyping */
-        static final /* synthetic */ int[] f3821x3ef634e7;
+    /* JADX INFO: renamed from: io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.ObjectMapper$3, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass3 {
+        static final /* synthetic */ int[] $SwitchMap$com$fasterxml$jackson$databind$ObjectMapper$DefaultTyping;
 
         static {
             int[] iArr = new int[DefaultTyping.values().length];
-            f3821x3ef634e7 = iArr;
+            $SwitchMap$com$fasterxml$jackson$databind$ObjectMapper$DefaultTyping = iArr;
             try {
                 iArr[DefaultTyping.NON_CONCRETE_AND_ARRAYS.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f3821x3ef634e7[DefaultTyping.OBJECT_AND_NON_CONCRETE.ordinal()] = 2;
+                $SwitchMap$com$fasterxml$jackson$databind$ObjectMapper$DefaultTyping[DefaultTyping.OBJECT_AND_NON_CONCRETE.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                f3821x3ef634e7[DefaultTyping.NON_FINAL.ordinal()] = 3;
+                $SwitchMap$com$fasterxml$jackson$databind$ObjectMapper$DefaultTyping[DefaultTyping.NON_FINAL.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
         }
@@ -721,18 +719,18 @@ public class ObjectMapper extends ObjectCodec implements Versioned, Serializable
     }
 
     public ObjectMapper enableDefaultTyping(DefaultTyping defaultTyping) {
-        return enableDefaultTyping(defaultTyping, JsonTypeInfo.EnumC6683As.WRAPPER_ARRAY);
+        return enableDefaultTyping(defaultTyping, JsonTypeInfo.As.WRAPPER_ARRAY);
     }
 
-    public ObjectMapper enableDefaultTyping(DefaultTyping defaultTyping, JsonTypeInfo.EnumC6683As enumC6683As) {
-        if (enumC6683As == JsonTypeInfo.EnumC6683As.EXTERNAL_PROPERTY) {
-            throw new IllegalArgumentException("Cannot use includeAs of " + enumC6683As);
+    public ObjectMapper enableDefaultTyping(DefaultTyping defaultTyping, JsonTypeInfo.As as) {
+        if (as == JsonTypeInfo.As.EXTERNAL_PROPERTY) {
+            throw new IllegalArgumentException("Cannot use includeAs of " + as);
         }
-        return setDefaultTyping(new DefaultTypeResolverBuilder(defaultTyping).init(JsonTypeInfo.EnumC6684Id.CLASS, (TypeIdResolver) null).inclusion(enumC6683As));
+        return setDefaultTyping(new DefaultTypeResolverBuilder(defaultTyping).init(JsonTypeInfo.Id.CLASS, (TypeIdResolver) null).inclusion(as));
     }
 
     public ObjectMapper enableDefaultTypingAsProperty(DefaultTyping defaultTyping, String str) {
-        return setDefaultTyping(new DefaultTypeResolverBuilder(defaultTyping).init(JsonTypeInfo.EnumC6684Id.CLASS, (TypeIdResolver) null).inclusion(JsonTypeInfo.EnumC6683As.PROPERTY).typeProperty(str));
+        return setDefaultTyping(new DefaultTypeResolverBuilder(defaultTyping).init(JsonTypeInfo.Id.CLASS, (TypeIdResolver) null).inclusion(JsonTypeInfo.As.PROPERTY).typeProperty(str));
     }
 
     public ObjectMapper disableDefaultTyping() {

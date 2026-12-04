@@ -2,7 +2,7 @@ package com.google.firebase.iid;
 
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final /* synthetic */ class FcmBroadcastProcessor$$Lambda$0 implements Executor {
     static final Executor $instance = new FcmBroadcastProcessor$$Lambda$0();
 

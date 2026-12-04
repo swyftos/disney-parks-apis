@@ -60,7 +60,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.WeakHashMap;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @SuppressLint({"PrivateConstructorForUtilityClass"})
 public class ViewCompat {
     public static final int ACCESSIBILITY_LIVE_REGION_ASSERTIVE = 2;
@@ -691,7 +691,7 @@ public class ViewCompat {
 
     @ReplaceWith(expression = "view.setAlpha(value)")
     @Deprecated
-    public static void setAlpha(View view, @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d) float f) {
+    public static void setAlpha(View view, @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 1.0d) float f) {
         view.setAlpha(f);
     }
 

@@ -1,8 +1,6 @@
 package com.amazonaws.util;
 
-import com.google.common.base.Ascii;
-
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 abstract class AbstractBase32Codec {
     private final byte[] alpahbets;
 
@@ -54,13 +52,12 @@ abstract class AbstractBase32Codec {
         bArr2[i2 + 2] = bArr3[(b2 >>> 1) & 31];
         byte b3 = bArr[i + 2];
         bArr2[i2 + 3] = bArr3[((b2 & 1) << 4) | ((b3 >>> 4) & 15)];
-        int i3 = (b3 & Ascii.f3531SI) << 1;
         byte b4 = bArr[i + 3];
-        bArr2[i2 + 4] = bArr3[i3 | ((b4 >>> 7) & 1)];
+        bArr2[i2 + 4] = bArr3[((b3 & 15) << 1) | ((b4 >>> 7) & 1)];
         bArr2[i2 + 5] = bArr3[(b4 >>> 2) & 31];
         byte b5 = bArr[i + 4];
         bArr2[i2 + 6] = bArr3[((b5 >>> 5) & 7) | ((b4 & 3) << 3)];
-        bArr2[i2 + 7] = bArr3[b5 & Ascii.f3534US];
+        bArr2[i2 + 7] = bArr3[b5 & 31];
     }
 
     private final void encode4bytes(byte[] bArr, int i, byte[] bArr2, int i2) {
@@ -72,12 +69,11 @@ abstract class AbstractBase32Codec {
         bArr2[i2 + 2] = bArr3[(b2 >>> 1) & 31];
         byte b3 = bArr[i + 2];
         bArr2[i2 + 3] = bArr3[((b2 & 1) << 4) | ((b3 >>> 4) & 15)];
-        int i3 = (b3 & Ascii.f3531SI) << 1;
         byte b4 = bArr[i + 3];
-        bArr2[i2 + 4] = bArr3[((b4 >>> 7) & 1) | i3];
+        bArr2[i2 + 4] = bArr3[((b4 >>> 7) & 1) | ((b3 & 15) << 1)];
         bArr2[i2 + 5] = bArr3[(b4 >>> 2) & 31];
         bArr2[i2 + 6] = bArr3[(b4 & 3) << 3];
-        bArr2[i2 + 7] = kotlin.p163io.encoding.Base64.padSymbol;
+        bArr2[i2 + 7] = 61;
     }
 
     private final void encode3bytes(byte[] bArr, int i, byte[] bArr2, int i2) {
@@ -91,10 +87,10 @@ abstract class AbstractBase32Codec {
         byte b3 = bArr[i + 2];
         bArr2[i2 + 3] = bArr3[((b3 >>> 4) & 15) | ((b2 & 1) << 4)];
         int i4 = i2 + 5;
-        bArr2[i3] = bArr3[(b3 & Ascii.f3531SI) << 1];
+        bArr2[i3] = bArr3[(b3 & 15) << 1];
         int i5 = 0;
         while (i5 < 3) {
-            bArr2[i4] = kotlin.p163io.encoding.Base64.padSymbol;
+            bArr2[i4] = 61;
             i5++;
             i4++;
         }
@@ -113,7 +109,7 @@ abstract class AbstractBase32Codec {
         bArr2[i4] = bArr3[(b2 & 1) << 4];
         int i6 = 0;
         while (i6 < 4) {
-            bArr2[i5] = kotlin.p163io.encoding.Base64.padSymbol;
+            bArr2[i5] = 61;
             i6++;
             i5++;
         }
@@ -128,7 +124,7 @@ abstract class AbstractBase32Codec {
         bArr2[i3] = bArr3[(b & 7) << 2];
         int i5 = 0;
         while (i5 < 6) {
-            bArr2[i4] = kotlin.p163io.encoding.Base64.padSymbol;
+            bArr2[i4] = 61;
             i5++;
             i4++;
         }

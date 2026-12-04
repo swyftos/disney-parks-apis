@@ -4,24 +4,16 @@ import android.annotation.SuppressLint;
 import com.facebook.react.bridge.Dynamic;
 import com.facebook.react.bridge.ReactContext;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @SuppressLint({"ViewConstructor"})
 class MaskView extends GroupView {
-
-    /* JADX INFO: renamed from: mH */
-    SVGLength f3628mH;
+    SVGLength mH;
     private Brush.BrushUnits mMaskContentUnits;
     MaskType mMaskType;
     private Brush.BrushUnits mMaskUnits;
-
-    /* JADX INFO: renamed from: mW */
-    SVGLength f3629mW;
-
-    /* JADX INFO: renamed from: mX */
-    SVGLength f3630mX;
-
-    /* JADX INFO: renamed from: mY */
-    SVGLength f3631mY;
+    SVGLength mW;
+    SVGLength mX;
+    SVGLength mY;
 
     enum MaskType {
         LUMINANCE,
@@ -33,22 +25,22 @@ class MaskView extends GroupView {
     }
 
     public void setX(Dynamic dynamic) {
-        this.f3630mX = SVGLength.from(dynamic);
+        this.mX = SVGLength.from(dynamic);
         invalidate();
     }
 
     public void setY(Dynamic dynamic) {
-        this.f3631mY = SVGLength.from(dynamic);
+        this.mY = SVGLength.from(dynamic);
         invalidate();
     }
 
     public void setWidth(Dynamic dynamic) {
-        this.f3629mW = SVGLength.from(dynamic);
+        this.mW = SVGLength.from(dynamic);
         invalidate();
     }
 
     public void setHeight(Dynamic dynamic) {
-        this.f3628mH = SVGLength.from(dynamic);
+        this.mH = SVGLength.from(dynamic);
         invalidate();
     }
 

@@ -11,6 +11,7 @@ import cucumber.api.event.TestRunFinished;
 import cucumber.api.event.TestSourceRead;
 import cucumber.api.formatter.NiceAppendable;
 import cucumber.runtime.CucumberException;
+import cucumber.util.Encoding;
 import gherkin.deps.com.google.gson.Gson;
 import gherkin.deps.com.google.gson.GsonBuilder;
 import gherkin.pickles.PickleTag;
@@ -27,7 +28,7 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.TreeMap;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class TimelineFormatter implements ConcurrentEventListener {
     private static final String[] TEXT_ASSETS = {"/io/cucumber/formatter/timeline/index.html", "/io/cucumber/formatter/timeline/formatter.js", "/io/cucumber/formatter/timeline/report.css", "/io/cucumber/formatter/timeline/jquery-3.4.1.min.js", "/io/cucumber/formatter/timeline/vis.min.css", "/io/cucumber/formatter/timeline/vis.min.js", "/io/cucumber/formatter/timeline/vis.override.css", "/io/cucumber/formatter/timeline/chosen.jquery.min.js", "/io/cucumber/formatter/timeline/chosen.min.css", "/io/cucumber/formatter/timeline/chosen.override.css", "/io/cucumber/formatter/timeline/chosen-sprite.png"};
     private final Map allGroups;
@@ -141,7 +142,7 @@ public class TimelineFormatter implements ConcurrentEventListener {
             throw new CucumberException("Failed to create dir: " + url.getPath());
         }
         try {
-            return new NiceAppendable(new OutputStreamWriter(new URLOutputStream(new URL(url, str)), "UTF-8"));
+            return new NiceAppendable(new OutputStreamWriter(new URLOutputStream(new URL(url, str)), Encoding.DEFAULT_ENCODING));
         } catch (IOException e) {
             throw new CucumberException(e);
         }
@@ -173,11 +174,11 @@ public class TimelineFormatter implements ConcurrentEventListener {
                     closeQuietly(fileOutputStream);
                     throw th;
                 }
-            } catch (Throwable th2) {
-                th = th2;
+            } catch (IOException e2) {
+                e = e2;
             }
-        } catch (IOException e2) {
-            e = e2;
+        } catch (Throwable th2) {
+            th = th2;
         }
     }
 
@@ -201,16 +202,14 @@ public class TimelineFormatter implements ConcurrentEventListener {
         final String content = "";
         long endTime;
         final String feature;
-
-        /* JADX INFO: renamed from: id */
-        final String f3791id;
+        final String id;
         final String scenario;
         final long startTime;
         final String tags;
         final long threadId;
 
         TestData(TestCaseStarted testCaseStarted, Long l) {
-            this.f3791id = TimelineFormatter.this.getId(testCaseStarted);
+            this.id = TimelineFormatter.this.getId(testCaseStarted);
             TestCase testCase = testCaseStarted.getTestCase();
             this.feature = TimelineFormatter.this.testSources.getFeatureName(testCase.getUri());
             this.scenario = testCase.getName();
@@ -237,12 +236,10 @@ public class TimelineFormatter implements ConcurrentEventListener {
 
     class GroupData {
         final String content;
-
-        /* JADX INFO: renamed from: id */
-        final long f3790id;
+        final long id;
 
         GroupData(Thread thread) {
-            this.f3790id = thread.getId();
+            this.id = thread.getId();
             this.content = thread.toString();
         }
     }

@@ -9,7 +9,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
 import java.util.logging.Level;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class AggregateFuture extends AggregateFutureState {
     private static final LazyLogger logger = new LazyLogger(AggregateFuture.class);
     private final boolean allMustSucceed;

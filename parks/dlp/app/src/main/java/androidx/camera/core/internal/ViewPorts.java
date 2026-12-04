@@ -11,11 +11,10 @@ import androidx.camera.core.UseCase;
 import androidx.camera.core.impl.StreamSpec;
 import androidx.camera.core.internal.utils.ImageUtil;
 import androidx.core.util.Preconditions;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class ViewPorts {
     private static float flipX(float f, float f2) {
         return (f2 + f2) - f;
@@ -30,14 +29,14 @@ public class ViewPorts {
     }
 
     @NonNull
-    public static Map<UseCase, Rect> calculateViewPortRects(@NonNull Rect rect, boolean z, @NonNull Rational rational, @IntRange(from = 0, m4to = 359) int i, int i2, int i3, @NonNull Map<UseCase, StreamSpec> map) {
+    public static Map<UseCase, Rect> calculateViewPortRects(@NonNull Rect rect, boolean z, @NonNull Rational rational, @IntRange(from = 0, to = 359) int i, int i2, int i3, @NonNull Map<UseCase, StreamSpec> map) {
         Preconditions.checkArgument(rect.width() > 0 && rect.height() > 0, "Cannot compute viewport crop rects zero sized sensor rect.");
         RectF rectF = new RectF(rect);
         HashMap map2 = new HashMap();
         RectF rectF2 = new RectF(rect);
         for (Map.Entry<UseCase, StreamSpec> entry : map.entrySet()) {
             Matrix matrix = new Matrix();
-            RectF rectF3 = new RectF(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, entry.getValue().getResolution().getWidth(), entry.getValue().getResolution().getHeight());
+            RectF rectF3 = new RectF(0.0f, 0.0f, entry.getValue().getResolution().getWidth(), entry.getValue().getResolution().getHeight());
             matrix.setRectToRect(rectF3, rectF, Matrix.ScaleToFit.CENTER);
             map2.put(entry.getKey(), matrix);
             RectF rectF4 = new RectF();
@@ -60,12 +59,12 @@ public class ViewPorts {
 
     @NonNull
     @SuppressLint({"SwitchIntDef"})
-    public static RectF getScaledRect(@NonNull RectF rectF, @NonNull Rational rational, int i, boolean z, int i2, @IntRange(from = 0, m4to = 359) int i3) {
+    public static RectF getScaledRect(@NonNull RectF rectF, @NonNull Rational rational, int i, boolean z, int i2, @IntRange(from = 0, to = 359) int i3) {
         if (i == 3) {
             return rectF;
         }
         Matrix matrix = new Matrix();
-        RectF rectF2 = new RectF(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, rational.getNumerator(), rational.getDenominator());
+        RectF rectF2 = new RectF(0.0f, 0.0f, rational.getNumerator(), rational.getDenominator());
         if (i == 0) {
             matrix.setRectToRect(rectF2, rectF, Matrix.ScaleToFit.START);
         } else if (i == 1) {

@@ -1,9 +1,8 @@
 package kotlin.reflect.jvm.internal.impl.types.checker;
 
-import androidx.media3.exoplayer.upstream.CmcdData;
 import kotlin.reflect.jvm.internal.impl.types.TypeConstructor;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 class TypeCheckerProcedureCallbacksImpl implements TypeCheckingProcedureCallbacks {
     private static /* synthetic */ void $$$reportNull$$$0(int i) {
         Object[] objArr = new Object[3];
@@ -18,7 +17,7 @@ class TypeCheckerProcedureCallbacksImpl implements TypeCheckingProcedureCallback
                 break;
             case 3:
             default:
-                objArr[0] = CmcdData.Factory.OBJECT_TYPE_AUDIO_ONLY;
+                objArr[0] = "a";
                 break;
             case 5:
             case 10:

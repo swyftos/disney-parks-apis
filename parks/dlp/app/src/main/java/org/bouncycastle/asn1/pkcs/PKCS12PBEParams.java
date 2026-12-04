@@ -10,20 +10,18 @@ import org.bouncycastle.asn1.ASN1Sequence;
 import org.bouncycastle.asn1.DEROctetString;
 import org.bouncycastle.asn1.DERSequence;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class PKCS12PBEParams extends ASN1Object {
     ASN1Integer iterations;
-
-    /* JADX INFO: renamed from: iv */
-    ASN1OctetString f4027iv;
+    ASN1OctetString iv;
 
     private PKCS12PBEParams(ASN1Sequence aSN1Sequence) {
-        this.f4027iv = (ASN1OctetString) aSN1Sequence.getObjectAt(0);
+        this.iv = (ASN1OctetString) aSN1Sequence.getObjectAt(0);
         this.iterations = ASN1Integer.getInstance(aSN1Sequence.getObjectAt(1));
     }
 
     public PKCS12PBEParams(byte[] bArr, int i) {
-        this.f4027iv = new DEROctetString(bArr);
+        this.iv = new DEROctetString(bArr);
         this.iterations = new ASN1Integer(i);
     }
 
@@ -38,7 +36,7 @@ public class PKCS12PBEParams extends ASN1Object {
     }
 
     public byte[] getIV() {
-        return this.f4027iv.getOctets();
+        return this.iv.getOctets();
     }
 
     public BigInteger getIterations() {
@@ -48,7 +46,7 @@ public class PKCS12PBEParams extends ASN1Object {
     @Override // org.bouncycastle.asn1.ASN1Object, org.bouncycastle.asn1.ASN1Encodable
     public ASN1Primitive toASN1Primitive() {
         ASN1EncodableVector aSN1EncodableVector = new ASN1EncodableVector(2);
-        aSN1EncodableVector.add(this.f4027iv);
+        aSN1EncodableVector.add(this.iv);
         aSN1EncodableVector.add(this.iterations);
         return new DERSequence(aSN1EncodableVector);
     }

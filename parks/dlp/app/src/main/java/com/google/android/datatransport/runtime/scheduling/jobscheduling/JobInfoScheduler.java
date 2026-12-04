@@ -11,12 +11,11 @@ import com.google.android.datatransport.runtime.TransportContext;
 import com.google.android.datatransport.runtime.logging.Logging;
 import com.google.android.datatransport.runtime.scheduling.persistence.EventStore;
 import com.google.android.datatransport.runtime.util.PriorityMapping;
-import com.google.firebase.messaging.Constants;
 import java.nio.ByteBuffer;
 import java.nio.charset.Charset;
 import java.util.zip.Adler32;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @RequiresApi(api = 21)
 public class JobInfoScheduler implements WorkScheduler {
     private final SchedulerConfig config;
@@ -61,7 +60,7 @@ public class JobInfoScheduler implements WorkScheduler {
         JobScheduler jobScheduler = (JobScheduler) this.context.getSystemService("jobscheduler");
         int jobId = getJobId(transportContext);
         if (!z && isJobServiceOn(jobScheduler, jobId, i)) {
-            Logging.m1431d("JobInfoScheduler", "Upload for context %s is already scheduled. Returning...", transportContext);
+            Logging.d("JobInfoScheduler", "Upload for context %s is already scheduled. Returning...", transportContext);
             return;
         }
         long nextCallTime = this.eventStore.getNextCallTime(transportContext);
@@ -69,12 +68,12 @@ public class JobInfoScheduler implements WorkScheduler {
         PersistableBundle persistableBundle = new PersistableBundle();
         persistableBundle.putInt("attemptNumber", i);
         persistableBundle.putString("backendName", transportContext.getBackendName());
-        persistableBundle.putInt(Constants.FirelogAnalytics.PARAM_PRIORITY, PriorityMapping.toInt(transportContext.getPriority()));
+        persistableBundle.putInt("priority", PriorityMapping.toInt(transportContext.getPriority()));
         if (transportContext.getExtras() != null) {
             persistableBundle.putString("extras", Base64.encodeToString(transportContext.getExtras(), 0));
         }
         builderConfigureJob.setExtras(persistableBundle);
-        Logging.m1433d("JobInfoScheduler", "Scheduling upload for context %s with jobId=%d in %dms(Backend next call timestamp %d). Attempt %d", transportContext, Integer.valueOf(jobId), Long.valueOf(this.config.getScheduleDelay(transportContext.getPriority(), nextCallTime, i)), Long.valueOf(nextCallTime), Integer.valueOf(i));
+        Logging.d("JobInfoScheduler", "Scheduling upload for context %s with jobId=%d in %dms(Backend next call timestamp %d). Attempt %d", transportContext, Integer.valueOf(jobId), Long.valueOf(this.config.getScheduleDelay(transportContext.getPriority(), nextCallTime, i)), Long.valueOf(nextCallTime), Integer.valueOf(i));
         jobScheduler.schedule(builderConfigureJob.build());
     }
 }

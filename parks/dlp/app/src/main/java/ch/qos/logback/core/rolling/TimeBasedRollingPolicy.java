@@ -8,14 +8,13 @@ import ch.qos.logback.core.rolling.helper.FileFilterUtil;
 import ch.qos.logback.core.rolling.helper.FileNamePattern;
 import ch.qos.logback.core.rolling.helper.RenameUtil;
 import ch.qos.logback.core.util.FileSize;
-import com.facebook.cache.disk.DefaultDiskStorage;
 import java.io.File;
 import java.util.Date;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class TimeBasedRollingPolicy<E> extends RollingPolicyBase implements TriggeringPolicy<E> {
     private ArchiveRemover archiveRemover;
     Future cleanUpFuture;
@@ -87,7 +86,7 @@ public class TimeBasedRollingPolicy<E> extends RollingPolicyBase implements Trig
 
     Future renameRawAndAsyncCompress(String str, String str2) throws Throwable {
         String parentsRawFileProperty = getParentsRawFileProperty();
-        String str3 = str + System.nanoTime() + DefaultDiskStorage.FileType.TEMP;
+        String str3 = str + System.nanoTime() + ".tmp";
         this.renameUtil.rename(parentsRawFileProperty, str3);
         return this.compressor.asyncCompress(str3, str, str2);
     }

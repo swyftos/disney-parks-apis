@@ -29,7 +29,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class UIViewOperationQueue {
     public static final int DEFAULT_MIN_TIME_LEFT_IN_FRAME_FOR_NONBATCHED_OPERATION_MS = 8;
     private static final String TAG = "UIViewOperationQueue";
@@ -130,18 +130,14 @@ public class UIViewOperationQueue {
         private final YogaDirection mLayoutDirection;
         private final int mParentTag;
         private final int mWidth;
-
-        /* JADX INFO: renamed from: mX */
-        private final int f3396mX;
-
-        /* JADX INFO: renamed from: mY */
-        private final int f3397mY;
+        private final int mX;
+        private final int mY;
 
         public UpdateLayoutOperation(int i, int i2, int i3, int i4, int i5, int i6, YogaDirection yogaDirection) {
             super(i2);
             this.mParentTag = i;
-            this.f3396mX = i3;
-            this.f3397mY = i4;
+            this.mX = i3;
+            this.mY = i4;
             this.mWidth = i5;
             this.mHeight = i6;
             this.mLayoutDirection = yogaDirection;
@@ -151,7 +147,7 @@ public class UIViewOperationQueue {
         @Override // com.facebook.react.uimanager.UIViewOperationQueue.UIOperation
         public void execute() {
             Systrace.endAsyncFlow(0L, "updateLayout", this.mTag);
-            UIViewOperationQueue.this.mNativeViewHierarchyManager.updateLayout(this.mParentTag, this.mTag, this.f3396mX, this.f3397mY, this.mWidth, this.mHeight, this.mLayoutDirection);
+            UIViewOperationQueue.this.mNativeViewHierarchyManager.updateLayout(this.mParentTag, this.mTag, this.mX, this.mY, this.mWidth, this.mHeight, this.mLayoutDirection);
         }
     }
 
@@ -634,31 +630,26 @@ public class UIViewOperationQueue {
 
     /* JADX WARN: Bottom block not found for handler: all -> 0x00ba */
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r2v1 */
     /* JADX WARN: Type inference failed for: r2v11 */
     /* JADX WARN: Type inference failed for: r2v12 */
     /* JADX WARN: Type inference failed for: r2v13 */
-    /* JADX WARN: Type inference failed for: r2v2, types: [long] */
     /* JADX WARN: Type inference failed for: r2v3 */
-    /* JADX WARN: Type inference failed for: r2v4 */
     /* JADX WARN: Type inference failed for: r2v6 */
-    /* JADX WARN: Type inference failed for: r2v8 */
     /* JADX WARN: Type inference failed for: r2v9 */
-    /* JADX WARN: Type inference failed for: r5v0, types: [java.util.ArrayDeque] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public void dispatchViewUpdates(final int i, final long j, final long j2) throws Throwable {
-        ?? r2;
+        long j3;
         final ArrayList<DispatchCommandViewOperation> arrayList;
         final ArrayList<UIOperation> arrayList2;
-        final ?? r5;
+        final ArrayDeque arrayDeque;
         SystraceMessage.beginSection(0L, "UIViewOperationQueue.dispatchViewUpdates").arg("batchId", i).flush();
         try {
             final long jUptimeMillis = SystemClock.uptimeMillis();
             final long jCurrentThreadTimeMillis = SystemClock.currentThreadTimeMillis();
-            r2 = 0;
-            r2 = 0;
+            j3 = 0;
+            j3 = 0;
             if (this.mViewCommandOperations.isEmpty()) {
                 arrayList = null;
             } else {
@@ -677,19 +668,19 @@ public class UIViewOperationQueue {
                 try {
                     try {
                         if (!this.mNonBatchedOperations.isEmpty()) {
-                            ArrayDeque<UIOperation> arrayDeque = this.mNonBatchedOperations;
+                            ArrayDeque<UIOperation> arrayDeque2 = this.mNonBatchedOperations;
                             this.mNonBatchedOperations = new ArrayDeque<>();
-                            r2 = arrayDeque;
+                            j3 = arrayDeque2;
                         }
-                        r5 = r2;
+                        arrayDeque = j3;
                     } catch (Throwable th) {
                         th = th;
+                        while (true) {
+                            throw th;
+                        }
                     }
                 } catch (Throwable th2) {
                     th = th2;
-                    while (true) {
-                        throw th;
-                    }
                 }
             }
             NotThreadSafeViewHierarchyUpdateDebugListener notThreadSafeViewHierarchyUpdateDebugListener = this.mViewHierarchyUpdateDebugListener;
@@ -721,9 +712,9 @@ public class UIViewOperationQueue {
                                         }
                                     }
                                 }
-                                ArrayDeque arrayDeque2 = r5;
-                                if (arrayDeque2 != null) {
-                                    Iterator it = arrayDeque2.iterator();
+                                ArrayDeque arrayDeque3 = arrayDeque;
+                                if (arrayDeque3 != null) {
+                                    Iterator it = arrayDeque3.iterator();
                                     while (it.hasNext()) {
                                         ((UIOperation) it.next()).execute();
                                     }
@@ -764,8 +755,8 @@ public class UIViewOperationQueue {
                         }
                     }
                 };
-                r2 = 0;
-                r2 = 0;
+                j3 = 0;
+                j3 = 0;
                 SystraceMessage.beginSection(0L, "acquiring mDispatchRunnablesLock").arg("batchId", i).flush();
                 synchronized (this.mDispatchRunnablesLock) {
                     Systrace.endSection(0L);
@@ -782,13 +773,13 @@ public class UIViewOperationQueue {
                 Systrace.endSection(0L);
             } catch (Throwable th3) {
                 th = th3;
-                r2 = 0;
-                Systrace.endSection(r2);
+                j3 = 0;
+                Systrace.endSection(j3);
                 throw th;
             }
         } catch (Throwable th4) {
             th = th4;
-            r2 = 0;
+            j3 = 0;
         }
     }
 
@@ -806,7 +797,7 @@ public class UIViewOperationQueue {
     /* JADX INFO: Access modifiers changed from: private */
     public void flushPendingBatches() {
         if (this.mIsInIllegalUIState) {
-            FLog.m1331w(ReactConstants.TAG, "Not flushing pending UI operations because of previously thrown Exception");
+            FLog.w(ReactConstants.TAG, "Not flushing pending UI operations because of previously thrown Exception");
             return;
         }
         synchronized (this.mDispatchRunnablesLock) {
@@ -843,7 +834,7 @@ public class UIViewOperationQueue {
         @Override // com.facebook.react.uimanager.GuardedFrameCallback
         public void doFrameGuarded(long j) {
             if (UIViewOperationQueue.this.mIsInIllegalUIState) {
-                FLog.m1331w(ReactConstants.TAG, "Not flushing pending UI operations because of previously thrown Exception");
+                FLog.w(ReactConstants.TAG, "Not flushing pending UI operations because of previously thrown Exception");
                 return;
             }
             Systrace.beginSection(0L, "dispatchNonBatchedUIOperations");

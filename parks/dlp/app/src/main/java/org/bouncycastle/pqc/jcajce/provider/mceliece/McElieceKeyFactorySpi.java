@@ -1,6 +1,5 @@
 package org.bouncycastle.pqc.jcajce.provider.mceliece;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import java.io.IOException;
 import java.security.InvalidKeyException;
 import java.security.Key;
@@ -21,14 +20,14 @@ import org.bouncycastle.pqc.asn1.PQCObjectIdentifiers;
 import org.bouncycastle.pqc.crypto.mceliece.McEliecePrivateKeyParameters;
 import org.bouncycastle.pqc.crypto.mceliece.McEliecePublicKeyParameters;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class McElieceKeyFactorySpi extends KeyFactorySpi implements AsymmetricKeyInfoConverter {
     public static final String OID = "1.3.6.1.4.1.8301.3.1.3.4.1";
 
     @Override // java.security.KeyFactorySpi
     protected PrivateKey engineGeneratePrivate(KeySpec keySpec) throws InvalidKeySpecException {
         if (!(keySpec instanceof PKCS8EncodedKeySpec)) {
-            throw new InvalidKeySpecException("Unsupported key specification: " + keySpec.getClass() + InstructionFileId.DOT);
+            throw new InvalidKeySpecException("Unsupported key specification: " + keySpec.getClass() + ".");
         }
         try {
             PrivateKeyInfo privateKeyInfo = PrivateKeyInfo.getInstance(ASN1Primitive.fromByteArray(((PKCS8EncodedKeySpec) keySpec).getEncoded()));
@@ -49,7 +48,7 @@ public class McElieceKeyFactorySpi extends KeyFactorySpi implements AsymmetricKe
     @Override // java.security.KeyFactorySpi
     protected PublicKey engineGeneratePublic(KeySpec keySpec) throws InvalidKeySpecException {
         if (!(keySpec instanceof X509EncodedKeySpec)) {
-            throw new InvalidKeySpecException("Unsupported key specification: " + keySpec.getClass() + InstructionFileId.DOT);
+            throw new InvalidKeySpecException("Unsupported key specification: " + keySpec.getClass() + ".");
         }
         try {
             SubjectPublicKeyInfo subjectPublicKeyInfo = SubjectPublicKeyInfo.getInstance(ASN1Primitive.fromByteArray(((X509EncodedKeySpec) keySpec).getEncoded()));
@@ -96,13 +95,13 @@ public class McElieceKeyFactorySpi extends KeyFactorySpi implements AsymmetricKe
             }
         } else {
             if (!(key instanceof BCMcEliecePublicKey)) {
-                throw new InvalidKeySpecException("Unsupported key type: " + key.getClass() + InstructionFileId.DOT);
+                throw new InvalidKeySpecException("Unsupported key type: " + key.getClass() + ".");
             }
             if (X509EncodedKeySpec.class.isAssignableFrom(cls)) {
                 return new X509EncodedKeySpec(key.getEncoded());
             }
         }
-        throw new InvalidKeySpecException("Unknown key specification: " + cls + InstructionFileId.DOT);
+        throw new InvalidKeySpecException("Unknown key specification: " + cls + ".");
     }
 
     public Key translateKey(Key key) throws InvalidKeyException {

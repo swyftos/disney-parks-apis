@@ -14,9 +14,7 @@ import androidx.core.view.ViewGroupKt;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityViewCommand;
-import com.disney.p026id.android.tracker.OneIDTrackerEvent;
-import com.facebook.react.uimanager.ViewProps;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
+import com.tagcommander.lib.p000serverside.schemas.TCEventPropertiesNames;
 import com.urbanairship.android.layout.environment.ViewEnvironment;
 import com.urbanairship.android.layout.gestures.PagerGestureDetector;
 import com.urbanairship.android.layout.gestures.PagerGestureEvent;
@@ -38,8 +36,8 @@ import kotlin.jvm.internal.SourceDebugExtension;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000\u0091\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0007\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003*\u0001\u0019\b\u0000\u0018\u00002\u00020\u00012\u00020\u00022\u00020\u0003:\u0002:;B\u001d\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t¢\u0006\u0002\u0010\nJ\u0018\u0010#\u001a\u00020$2\u0006\u0010%\u001a\u00020&2\u0006\u0010'\u001a\u00020(H\u0002J\b\u0010)\u001a\u00020*H\u0014J\b\u0010+\u001a\u00020*H\u0014J\u0010\u0010,\u001a\u00020-2\u0006\u0010.\u001a\u00020$H\u0016J\u0018\u0010/\u001a\u00020-2\u0006\u00100\u001a\u00020&2\u0006\u0010.\u001a\u000201H\u0016J*\u00102\u001a\u00020*2\u000e\u00103\u001a\n\u0012\u0004\u0012\u000205\u0018\u0001042\u0012\u00106\u001a\u000e\u0012\u0004\u0012\u000205\u0012\u0004\u0012\u00020*07J\u0014\u00108\u001a\u00020-*\u00020$2\u0006\u0010!\u001a\u000209H\u0002R\u0010\u0010\u000b\u001a\u0004\u0018\u00010\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\r\u001a\u0004\u0018\u00010\u000eX\u0082\u000e¢\u0006\u0002\n\u0000R(\u0010\u0011\u001a\u0004\u0018\u00010\u00102\b\u0010\u000f\u001a\u0004\u0018\u00010\u0010@FX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0012\u0010\u0013\"\u0004\b\u0014\u0010\u0015R\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0017R\u0010\u0010\u0018\u001a\u00020\u0019X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u001aR\u001c\u0010\u001b\u001a\u0004\u0018\u00010\u001cX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001d\u0010\u001e\"\u0004\b\u001f\u0010 R\u000e\u0010!\u001a\u00020\"X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006<"}, m1836d2 = {"Lcom/urbanairship/android/layout/view/PagerView;", "Landroid/widget/FrameLayout;", "Lcom/urbanairship/android/layout/view/BaseView;", "Landroid/view/KeyEvent$Callback;", "context", "Landroid/content/Context;", TCEventPropertiesNames.TCD_MODEL, "Lcom/urbanairship/android/layout/model/PagerModel;", "viewEnvironment", "Lcom/urbanairship/android/layout/environment/ViewEnvironment;", "(Landroid/content/Context;Lcom/urbanairship/android/layout/model/PagerModel;Lcom/urbanairship/android/layout/environment/ViewEnvironment;)V", "accessibilityListener", "Landroid/view/accessibility/AccessibilityManager$TouchExplorationStateChangeListener;", "gestureDetector", "Lcom/urbanairship/android/layout/gestures/PagerGestureDetector;", "value", "Lcom/urbanairship/android/layout/view/PagerView$OnPagerGestureListener;", "gestureListener", "getGestureListener", "()Lcom/urbanairship/android/layout/view/PagerView$OnPagerGestureListener;", "setGestureListener", "(Lcom/urbanairship/android/layout/view/PagerView$OnPagerGestureListener;)V", "getModel", "()Lcom/urbanairship/android/layout/model/PagerModel;", "modelListener", "com/urbanairship/android/layout/view/PagerView$modelListener$1", "Lcom/urbanairship/android/layout/view/PagerView$modelListener$1;", "scrollListener", "Lcom/urbanairship/android/layout/view/PagerView$OnScrollListener;", "getScrollListener", "()Lcom/urbanairship/android/layout/view/PagerView$OnScrollListener;", "setScrollListener", "(Lcom/urbanairship/android/layout/view/PagerView$OnScrollListener;)V", "view", "Lcom/urbanairship/android/layout/widget/PagerRecyclerView;", "generateMotionEvent", "Landroid/view/MotionEvent;", "action", "", "xCoordinate", "", "onAttachedToWindow", "", "onDetachedFromWindow", "onInterceptTouchEvent", "", "event", "onKeyDown", "keyCode", "Landroid/view/KeyEvent;", "setAccessibilityActions", "actions", "", "Lcom/urbanairship/android/layout/info/AccessibilityAction;", "onActionPerformed", "Lkotlin/Function1;", "isWithinClickableDescendantOf", "Landroid/view/View;", "OnPagerGestureListener", "OnScrollListener", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
+@Metadata(d1 = {"\u0000\u0091\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0007\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003*\u0001\u0019\b\u0000\u0018\u00002\u00020\u00012\u00020\u00022\u00020\u0003:\u0002:;B\u001d\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t¢\u0006\u0002\u0010\nJ\u0018\u0010#\u001a\u00020$2\u0006\u0010%\u001a\u00020&2\u0006\u0010'\u001a\u00020(H\u0002J\b\u0010)\u001a\u00020*H\u0014J\b\u0010+\u001a\u00020*H\u0014J\u0010\u0010,\u001a\u00020-2\u0006\u0010.\u001a\u00020$H\u0016J\u0018\u0010/\u001a\u00020-2\u0006\u00100\u001a\u00020&2\u0006\u0010.\u001a\u000201H\u0016J*\u00102\u001a\u00020*2\u000e\u00103\u001a\n\u0012\u0004\u0012\u000205\u0018\u0001042\u0012\u00106\u001a\u000e\u0012\u0004\u0012\u000205\u0012\u0004\u0012\u00020*07J\u0014\u00108\u001a\u00020-*\u00020$2\u0006\u0010!\u001a\u000209H\u0002R\u0010\u0010\u000b\u001a\u0004\u0018\u00010\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\r\u001a\u0004\u0018\u00010\u000eX\u0082\u000e¢\u0006\u0002\n\u0000R(\u0010\u0011\u001a\u0004\u0018\u00010\u00102\b\u0010\u000f\u001a\u0004\u0018\u00010\u0010@FX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0012\u0010\u0013\"\u0004\b\u0014\u0010\u0015R\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0017R\u0010\u0010\u0018\u001a\u00020\u0019X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u001aR\u001c\u0010\u001b\u001a\u0004\u0018\u00010\u001cX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001d\u0010\u001e\"\u0004\b\u001f\u0010 R\u000e\u0010!\u001a\u00020\"X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006<"}, d2 = {"Lcom/urbanairship/android/layout/view/PagerView;", "Landroid/widget/FrameLayout;", "Lcom/urbanairship/android/layout/view/BaseView;", "Landroid/view/KeyEvent$Callback;", TCEventPropertiesNames.TCE_CONTEXT, "Landroid/content/Context;", TCEventPropertiesNames.TCD_MODEL, "Lcom/urbanairship/android/layout/model/PagerModel;", "viewEnvironment", "Lcom/urbanairship/android/layout/environment/ViewEnvironment;", "(Landroid/content/Context;Lcom/urbanairship/android/layout/model/PagerModel;Lcom/urbanairship/android/layout/environment/ViewEnvironment;)V", "accessibilityListener", "Landroid/view/accessibility/AccessibilityManager$TouchExplorationStateChangeListener;", "gestureDetector", "Lcom/urbanairship/android/layout/gestures/PagerGestureDetector;", "value", "Lcom/urbanairship/android/layout/view/PagerView$OnPagerGestureListener;", "gestureListener", "getGestureListener", "()Lcom/urbanairship/android/layout/view/PagerView$OnPagerGestureListener;", "setGestureListener", "(Lcom/urbanairship/android/layout/view/PagerView$OnPagerGestureListener;)V", "getModel", "()Lcom/urbanairship/android/layout/model/PagerModel;", "modelListener", "com/urbanairship/android/layout/view/PagerView$modelListener$1", "Lcom/urbanairship/android/layout/view/PagerView$modelListener$1;", "scrollListener", "Lcom/urbanairship/android/layout/view/PagerView$OnScrollListener;", "getScrollListener", "()Lcom/urbanairship/android/layout/view/PagerView$OnScrollListener;", "setScrollListener", "(Lcom/urbanairship/android/layout/view/PagerView$OnScrollListener;)V", "view", "Lcom/urbanairship/android/layout/widget/PagerRecyclerView;", "generateMotionEvent", "Landroid/view/MotionEvent;", "action", "", "xCoordinate", "", "onAttachedToWindow", "", "onDetachedFromWindow", "onInterceptTouchEvent", "", "event", "onKeyDown", "keyCode", "Landroid/view/KeyEvent;", "setAccessibilityActions", "actions", "", "Lcom/urbanairship/android/layout/info/AccessibilityAction;", "onActionPerformed", "Lkotlin/Function1;", "isWithinClickableDescendantOf", "Landroid/view/View;", "OnPagerGestureListener", "OnScrollListener", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nPagerView.kt\nKotlin\n*S Kotlin\n*F\n+ 1 PagerView.kt\ncom/urbanairship/android/layout/view/PagerView\n+ 2 _Sequences.kt\nkotlin/sequences/SequencesKt___SequencesKt\n*L\n1#1,217:1\n179#2,2:218\n*S KotlinDebug\n*F\n+ 1 PagerView.kt\ncom/urbanairship/android/layout/view/PagerView\n*L\n182#1:218,2\n*E\n"})
 public final class PagerView extends FrameLayout implements BaseView, KeyEvent.Callback {
     private AccessibilityManager.TouchExplorationStateChangeListener accessibilityListener;
@@ -50,12 +48,12 @@ public final class PagerView extends FrameLayout implements BaseView, KeyEvent.C
     private OnScrollListener scrollListener;
     private final PagerRecyclerView view;
 
-    @Metadata(m1835d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bf\u0018\u00002\u00020\u0001J\u0010\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H&¨\u0006\u0006À\u0006\u0003"}, m1836d2 = {"Lcom/urbanairship/android/layout/view/PagerView$OnPagerGestureListener;", "", "onGesture", "", "event", "Lcom/urbanairship/android/layout/gestures/PagerGestureEvent;", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bf\u0018\u00002\u00020\u0001J\u0010\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H&¨\u0006\u0006À\u0006\u0003"}, d2 = {"Lcom/urbanairship/android/layout/view/PagerView$OnPagerGestureListener;", "", "onGesture", "", "event", "Lcom/urbanairship/android/layout/gestures/PagerGestureEvent;", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public interface OnPagerGestureListener {
         void onGesture(@NotNull PagerGestureEvent event);
     }
 
-    @Metadata(m1835d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000b\n\u0000\bæ\u0080\u0001\u0018\u00002\u00020\u0001J\u0018\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007H&¨\u0006\bÀ\u0006\u0003"}, m1836d2 = {"Lcom/urbanairship/android/layout/view/PagerView$OnScrollListener;", "", "onScrollTo", "", ViewProps.POSITION, "", "isInternalScroll", "", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000b\n\u0000\bæ\u0080\u0001\u0018\u00002\u00020\u0001J\u0018\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007H&¨\u0006\bÀ\u0006\u0003"}, d2 = {"Lcom/urbanairship/android/layout/view/PagerView$OnScrollListener;", "", "onScrollTo", "", "position", "", "isInternalScroll", "", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public interface OnScrollListener {
         void onScrollTo(int position, boolean isInternalScroll);
     }
@@ -66,14 +64,16 @@ public final class PagerView extends FrameLayout implements BaseView, KeyEvent.C
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v3, types: [android.view.View, com.urbanairship.android.layout.widget.PagerRecyclerView] */
     /* JADX WARN: Type inference failed for: r2v1, types: [com.urbanairship.android.layout.model.BaseModel$Listener, com.urbanairship.android.layout.view.PagerView$modelListener$1] */
-    public PagerView(@NotNull Context context, @NotNull PagerModel model, @NotNull ViewEnvironment viewEnvironment) {
+    public PagerView(@NotNull Context context, @NotNull PagerModel pagerModel, @NotNull ViewEnvironment viewEnvironment) {
         super(context);
-        Intrinsics.checkNotNullParameter(context, "context");
-        Intrinsics.checkNotNullParameter(model, "model");
+        Intrinsics.checkNotNullParameter(context, TCEventPropertiesNames.TCE_CONTEXT);
+        Intrinsics.checkNotNullParameter(pagerModel, TCEventPropertiesNames.TCD_MODEL);
         Intrinsics.checkNotNullParameter(viewEnvironment, "viewEnvironment");
-        this.model = model;
-        PagerRecyclerView pagerRecyclerView = new PagerRecyclerView(context, model, viewEnvironment);
+        this.model = pagerModel;
+        ?? pagerRecyclerView = new PagerRecyclerView(context, pagerModel, viewEnvironment);
         this.view = pagerRecyclerView;
         ?? r2 = new PagerModel.Listener() { // from class: com.urbanairship.android.layout.view.PagerView$modelListener$1
             @Override // com.urbanairship.android.layout.model.PagerModel.Listener
@@ -107,8 +107,8 @@ public final class PagerView extends FrameLayout implements BaseView, KeyEvent.C
         this.modelListener = r2;
         setFocusable(true);
         setFocusedByDefault(true);
-        addView(pagerRecyclerView, -1, -1);
-        model.setListener$urbanairship_layout_release(r2);
+        addView((View) pagerRecyclerView, -1, -1);
+        pagerModel.setListener$urbanairship_layout_release(r2);
         pagerRecyclerView.setPagerScrollListener(new OnScrollListener() { // from class: com.urbanairship.android.layout.view.PagerView$$ExternalSyntheticLambda1
             @Override // com.urbanairship.android.layout.view.PagerView.OnScrollListener
             public final void onScrollTo(int i, boolean z) {
@@ -116,22 +116,21 @@ public final class PagerView extends FrameLayout implements BaseView, KeyEvent.C
             }
         });
         ViewCompat.setOnApplyWindowInsetsListener(this, new OnApplyWindowInsetsListener() { // from class: com.urbanairship.android.layout.view.PagerView$$ExternalSyntheticLambda2
-            @Override // androidx.core.view.OnApplyWindowInsetsListener
             public final WindowInsetsCompat onApplyWindowInsets(View view, WindowInsetsCompat windowInsetsCompat) {
                 return PagerView._init_$lambda$1(this.f$0, view, windowInsetsCompat);
             }
         });
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.android.layout.view.PagerView$setAccessibilityActions$1 */
-    @Metadata(m1835d1 = {"\u0000\u001d\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000*\u0001\u0000\b\n\u0018\u00002\u00020\u0001J\u0018\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007H\u0016¨\u0006\b"}, m1836d2 = {"com/urbanairship/android/layout/view/PagerView$setAccessibilityActions$1", "Landroidx/core/view/AccessibilityDelegateCompat;", "onInitializeAccessibilityNodeInfo", "", "host", "Landroid/view/View;", OneIDTrackerEvent.EVENT_PARAM_ERROR_INFO, "Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    /* JADX INFO: renamed from: com.urbanairship.android.layout.view.PagerView$setAccessibilityActions$1, reason: invalid class name and case insensitive filesystem */
+    @Metadata(d1 = {"\u0000\u001d\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000*\u0001\u0000\b\n\u0018\u00002\u00020\u0001J\u0018\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007H\u0016¨\u0006\b"}, d2 = {"com/urbanairship/android/layout/view/PagerView$setAccessibilityActions$1", "Landroidx/core/view/AccessibilityDelegateCompat;", "onInitializeAccessibilityNodeInfo", "", "host", "Landroid/view/View;", "info", "Landroidx/core/view/accessibility/AccessibilityNodeInfoCompat;", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     @SourceDebugExtension({"SMAP\nPagerView.kt\nKotlin\n*S Kotlin\n*F\n+ 1 PagerView.kt\ncom/urbanairship/android/layout/view/PagerView$setAccessibilityActions$1\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,217:1\n1855#2,2:218\n*S KotlinDebug\n*F\n+ 1 PagerView.kt\ncom/urbanairship/android/layout/view/PagerView$setAccessibilityActions$1\n*L\n54#1:218,2\n*E\n"})
-    public static final class C49201 extends AccessibilityDelegateCompat {
+    public static final class C01301 extends AccessibilityDelegateCompat {
         final /* synthetic */ List $actions;
         final /* synthetic */ Function1 $onActionPerformed;
         final /* synthetic */ PagerView this$0;
 
-        C49201(List list, PagerView pagerView, Function1 function1) {
+        C01301(List list, PagerView pagerView, Function1 function1) {
             this.$actions = list;
             this.this$0 = pagerView;
             this.$onActionPerformed = function1;
@@ -140,7 +139,6 @@ public final class PagerView extends FrameLayout implements BaseView, KeyEvent.C
         /* JADX WARN: Code duplicated, block: B:20:0x004d  */
         /* JADX WARN: Code duplicated, block: B:22:0x0053  */
         /* JADX WARN: Code duplicated, block: B:28:0x0057 A[SYNTHETIC] */
-        @Override // androidx.core.view.AccessibilityDelegateCompat
         public void onInitializeAccessibilityNodeInfo(@NotNull View host, @NotNull AccessibilityNodeInfoCompat info) {
             LocalizedContentDescription localizedContentDescription;
             String ref;
@@ -178,9 +176,8 @@ public final class PagerView extends FrameLayout implements BaseView, KeyEvent.C
                     }
                     Intrinsics.checkNotNull(fallback2);
                     ViewCompat.addAccessibilityAction(host, fallback2, new AccessibilityViewCommand() { // from class: com.urbanairship.android.layout.view.PagerView$setAccessibilityActions$1$$ExternalSyntheticLambda0
-                        @Override // androidx.core.view.accessibility.AccessibilityViewCommand
                         public final boolean perform(View view, AccessibilityViewCommand.CommandArguments commandArguments) {
-                            return PagerView.C49201.onInitializeAccessibilityNodeInfo$lambda$2$lambda$1(function1, accessibilityAction, view, commandArguments);
+                            return PagerView.C01301.onInitializeAccessibilityNodeInfo$lambda$2$lambda$1(function1, accessibilityAction, view, commandArguments);
                         }
                     });
                 }
@@ -188,18 +185,18 @@ public final class PagerView extends FrameLayout implements BaseView, KeyEvent.C
         }
 
         /* JADX INFO: Access modifiers changed from: private */
-        public static final boolean onInitializeAccessibilityNodeInfo$lambda$2$lambda$1(Function1 onActionPerformed, AccessibilityAction action, View view, AccessibilityViewCommand.CommandArguments commandArguments) {
-            Intrinsics.checkNotNullParameter(onActionPerformed, "$onActionPerformed");
-            Intrinsics.checkNotNullParameter(action, "$action");
+        public static final boolean onInitializeAccessibilityNodeInfo$lambda$2$lambda$1(Function1 function1, AccessibilityAction accessibilityAction, View view, AccessibilityViewCommand.CommandArguments commandArguments) {
+            Intrinsics.checkNotNullParameter(function1, "$onActionPerformed");
+            Intrinsics.checkNotNullParameter(accessibilityAction, "$action");
             Intrinsics.checkNotNullParameter(view, "<anonymous parameter 0>");
-            onActionPerformed.invoke(action);
+            function1.invoke(accessibilityAction);
             return true;
         }
     }
 
     public final void setAccessibilityActions(@Nullable List<AccessibilityAction> actions, @NotNull Function1<? super AccessibilityAction, Unit> onActionPerformed) {
         Intrinsics.checkNotNullParameter(onActionPerformed, "onActionPerformed");
-        ViewCompat.setAccessibilityDelegate(this, new C49201(actions, this, onActionPerformed));
+        ViewCompat.setAccessibilityDelegate(this, new C01301(actions, this, onActionPerformed));
     }
 
     @Nullable
@@ -227,17 +224,16 @@ public final class PagerView extends FrameLayout implements BaseView, KeyEvent.C
                         super(1);
                     }
 
-                    @Override // kotlin.jvm.functions.Function1
                     public /* bridge */ /* synthetic */ Object invoke(Object obj) {
                         invoke((PagerGestureEvent) obj);
                         return Unit.INSTANCE;
                     }
 
-                    public final void invoke(PagerGestureEvent it) {
-                        Intrinsics.checkNotNullParameter(it, "it");
+                    public final void invoke(PagerGestureEvent pagerGestureEvent) {
+                        Intrinsics.checkNotNullParameter(pagerGestureEvent, "it");
                         PagerView.OnPagerGestureListener gestureListener = this.this$0.getGestureListener();
                         if (gestureListener != null) {
-                            gestureListener.onGesture(it);
+                            gestureListener.onGesture(pagerGestureEvent);
                         }
                     }
                 });
@@ -249,20 +245,20 @@ public final class PagerView extends FrameLayout implements BaseView, KeyEvent.C
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void _init_$lambda$0(PagerView this$0, int i, boolean z) {
-        Intrinsics.checkNotNullParameter(this$0, "this$0");
-        OnScrollListener onScrollListener = this$0.scrollListener;
+    public static final void _init_$lambda$0(PagerView pagerView, int i, boolean z) {
+        Intrinsics.checkNotNullParameter(pagerView, "this$0");
+        OnScrollListener onScrollListener = pagerView.scrollListener;
         if (onScrollListener != null) {
             onScrollListener.onScrollTo(i, z);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final WindowInsetsCompat _init_$lambda$1(PagerView this$0, View view, WindowInsetsCompat insets) {
-        Intrinsics.checkNotNullParameter(this$0, "this$0");
+    public static final WindowInsetsCompat _init_$lambda$1(PagerView pagerView, View view, WindowInsetsCompat windowInsetsCompat) {
+        Intrinsics.checkNotNullParameter(pagerView, "this$0");
         Intrinsics.checkNotNullParameter(view, "<anonymous parameter 0>");
-        Intrinsics.checkNotNullParameter(insets, "insets");
-        return ViewCompat.dispatchApplyWindowInsets(this$0.view, insets);
+        Intrinsics.checkNotNullParameter(windowInsetsCompat, "insets");
+        return ViewCompat.dispatchApplyWindowInsets(pagerView.view, windowInsetsCompat);
     }
 
     @Override // android.view.View, android.view.KeyEvent.Callback
@@ -317,19 +313,19 @@ public final class PagerView extends FrameLayout implements BaseView, KeyEvent.C
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void onAttachedToWindow$lambda$7(PagerView this$0, boolean z) {
-        View next;
-        Intrinsics.checkNotNullParameter(this$0, "this$0");
+    public static final void onAttachedToWindow$lambda$7(PagerView pagerView, boolean z) {
+        Object next;
+        Intrinsics.checkNotNullParameter(pagerView, "this$0");
         if (z) {
-            Iterator<View> it = ViewGroupKt.getDescendants(this$0.view).iterator();
+            Iterator it = ViewGroupKt.getDescendants(pagerView.view).iterator();
             do {
                 if (!it.hasNext()) {
                     next = null;
                     break;
                 }
                 next = it.next();
-            } while (!next.isImportantForAccessibility());
-            final View view = next;
+            } while (!((View) next).isImportantForAccessibility());
+            final View view = (View) next;
             if (view != null) {
                 view.postDelayed(new Runnable() { // from class: com.urbanairship.android.layout.view.PagerView$$ExternalSyntheticLambda3
                     @Override // java.lang.Runnable
@@ -361,10 +357,9 @@ public final class PagerView extends FrameLayout implements BaseView, KeyEvent.C
 
     private final boolean isWithinClickableDescendantOf(MotionEvent motionEvent, View view) {
         return ViewExtensionsKt.findTargetDescendant(motionEvent, view, new Function1() { // from class: com.urbanairship.android.layout.view.PagerView.isWithinClickableDescendantOf.1
-            @Override // kotlin.jvm.functions.Function1
-            public final Boolean invoke(View it) {
-                Intrinsics.checkNotNullParameter(it, "it");
-                return Boolean.valueOf(it.isClickable() && ((it instanceof MediaView) || (it instanceof WebViewView)));
+            public final Boolean invoke(View view2) {
+                Intrinsics.checkNotNullParameter(view2, "it");
+                return Boolean.valueOf(view2.isClickable() && ((view2 instanceof MediaView) || (view2 instanceof WebViewView)));
             }
         }) != null;
     }

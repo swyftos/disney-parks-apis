@@ -7,7 +7,7 @@ import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class MlltFrame extends Id3Frame {
     public static final Parcelable.Creator<MlltFrame> CREATOR = new Parcelable.Creator() { // from class: androidx.media3.extractor.metadata.id3.MlltFrame.1
@@ -21,9 +21,7 @@ public final class MlltFrame extends Id3Frame {
             return new MlltFrame[i];
         }
     };
-
-    /* JADX INFO: renamed from: ID */
-    public static final String f133ID = "MLLT";
+    public static final String ID = "MLLT";
     public final int bytesBetweenReference;
     public final int[] bytesDeviations;
     public final int millisecondsBetweenReference;
@@ -36,7 +34,7 @@ public final class MlltFrame extends Id3Frame {
     }
 
     public MlltFrame(int i, int i2, int i3, int[] iArr, int[] iArr2) {
-        super(f133ID);
+        super(ID);
         this.mpegFramesBetweenReference = i;
         this.bytesBetweenReference = i2;
         this.millisecondsBetweenReference = i3;
@@ -45,7 +43,7 @@ public final class MlltFrame extends Id3Frame {
     }
 
     MlltFrame(Parcel parcel) {
-        super(f133ID);
+        super(ID);
         this.mpegFramesBetweenReference = parcel.readInt();
         this.bytesBetweenReference = parcel.readInt();
         this.millisecondsBetweenReference = parcel.readInt();

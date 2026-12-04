@@ -1,6 +1,7 @@
 package com.airbnb.lottie.parser;
 
 import android.graphics.PointF;
+import ch.qos.logback.core.rolling.helper.IntegerTokenConverter;
 import com.airbnb.lottie.model.CubicCurveData;
 import com.airbnb.lottie.model.content.ShapeData;
 import com.airbnb.lottie.parser.moshi.JsonReader;
@@ -10,10 +11,10 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ShapeDataParser implements ValueParser {
     public static final ShapeDataParser INSTANCE = new ShapeDataParser();
-    private static final JsonReader.Options NAMES = JsonReader.Options.m434of("c", "v", "i", "o");
+    private static final JsonReader.Options NAMES = JsonReader.Options.of("c", "v", IntegerTokenConverter.CONVERTER_KEY, "o");
 
     private ShapeDataParser() {
     }

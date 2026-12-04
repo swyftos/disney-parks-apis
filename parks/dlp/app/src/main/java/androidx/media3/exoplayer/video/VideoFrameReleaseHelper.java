@@ -10,14 +10,13 @@ import android.view.Display;
 import android.view.Surface;
 import androidx.annotation.DoNotInline;
 import androidx.annotation.Nullable;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.Log;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class VideoFrameReleaseHelper {
     private int changeFrameRateStrategy;
@@ -42,8 +41,8 @@ public final class VideoFrameReleaseHelper {
         DisplayHelper displayHelperMaybeBuildDisplayHelper = maybeBuildDisplayHelper(context);
         this.displayHelper = displayHelperMaybeBuildDisplayHelper;
         this.vsyncSampler = displayHelperMaybeBuildDisplayHelper != null ? VSyncSampler.getInstance() : null;
-        this.vsyncDurationNs = C0740C.TIME_UNSET;
-        this.vsyncOffsetNs = C0740C.TIME_UNSET;
+        this.vsyncDurationNs = C.TIME_UNSET;
+        this.vsyncOffsetNs = C.TIME_UNSET;
         this.formatFrameRate = -1.0f;
         this.playbackSpeed = 1.0f;
         this.changeFrameRateStrategy = 0;
@@ -132,11 +131,11 @@ public final class VideoFrameReleaseHelper {
         this.pendingLastAdjustedFrameIndex = this.frameIndex;
         this.pendingLastAdjustedReleaseTimeNs = j2;
         VSyncSampler vSyncSampler = this.vsyncSampler;
-        if (vSyncSampler == null || this.vsyncDurationNs == C0740C.TIME_UNSET) {
+        if (vSyncSampler == null || this.vsyncDurationNs == C.TIME_UNSET) {
             return j2;
         }
         long j3 = vSyncSampler.sampledVsyncTimeNs;
-        return j3 == C0740C.TIME_UNSET ? j2 : closestVsync(j2, j3, this.vsyncDurationNs) - this.vsyncOffsetNs;
+        return j3 == C.TIME_UNSET ? j2 : closestVsync(j2, j3, this.vsyncDurationNs) - this.vsyncOffsetNs;
     }
 
     private void resetAdjustment() {
@@ -181,10 +180,10 @@ public final class VideoFrameReleaseHelper {
             if (f2 != -1.0f) {
                 f = f2 * this.playbackSpeed;
             } else {
-                f = BitmapDescriptorFactory.HUE_RED;
+                f = 0.0f;
             }
         } else {
-            f = BitmapDescriptorFactory.HUE_RED;
+            f = 0.0f;
         }
         if (z || this.surfacePlaybackFrameRate != f) {
             this.surfacePlaybackFrameRate = f;
@@ -194,11 +193,11 @@ public final class VideoFrameReleaseHelper {
 
     private void clearSurfaceFrameRate() {
         Surface surface;
-        if (Util.SDK_INT < 30 || (surface = this.surface) == null || this.changeFrameRateStrategy == Integer.MIN_VALUE || this.surfacePlaybackFrameRate == BitmapDescriptorFactory.HUE_RED) {
+        if (Util.SDK_INT < 30 || (surface = this.surface) == null || this.changeFrameRateStrategy == Integer.MIN_VALUE || this.surfacePlaybackFrameRate == 0.0f) {
             return;
         }
-        this.surfacePlaybackFrameRate = BitmapDescriptorFactory.HUE_RED;
-        Api30.setSurfaceFrameRate(surface, BitmapDescriptorFactory.HUE_RED);
+        this.surfacePlaybackFrameRate = 0.0f;
+        Api30.setSurfaceFrameRate(surface, 0.0f);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -208,9 +207,9 @@ public final class VideoFrameReleaseHelper {
             this.vsyncDurationNs = refreshRate;
             this.vsyncOffsetNs = (refreshRate * 80) / 100;
         } else {
-            Log.m230w("VideoFrameReleaseHelper", "Unable to query display refresh rate");
-            this.vsyncDurationNs = C0740C.TIME_UNSET;
-            this.vsyncOffsetNs = C0740C.TIME_UNSET;
+            Log.w("VideoFrameReleaseHelper", "Unable to query display refresh rate");
+            this.vsyncDurationNs = C.TIME_UNSET;
+            this.vsyncOffsetNs = C.TIME_UNSET;
         }
     }
 
@@ -238,9 +237,9 @@ public final class VideoFrameReleaseHelper {
         @DoNotInline
         public static void setSurfaceFrameRate(Surface surface, float f) {
             try {
-                surface.setFrameRate(f, f == BitmapDescriptorFactory.HUE_RED ? 0 : 1);
+                surface.setFrameRate(f, f == 0.0f ? 0 : 1);
             } catch (IllegalStateException e) {
-                Log.m227e("VideoFrameReleaseHelper", "Failed to call Surface.setFrameRate", e);
+                Log.e("VideoFrameReleaseHelper", "Failed to call Surface.setFrameRate", e);
             }
         }
     }
@@ -287,7 +286,7 @@ public final class VideoFrameReleaseHelper {
         private final HandlerThread choreographerOwnerThread;
         private final Handler handler;
         private int observerCount;
-        public volatile long sampledVsyncTimeNs = C0740C.TIME_UNSET;
+        public volatile long sampledVsyncTimeNs = C.TIME_UNSET;
 
         public static VSyncSampler getInstance() {
             return INSTANCE;
@@ -338,7 +337,7 @@ public final class VideoFrameReleaseHelper {
             try {
                 this.choreographer = Choreographer.getInstance();
             } catch (RuntimeException e) {
-                Log.m231w("VideoFrameReleaseHelper", "Vsync sampling disabled due to platform error", e);
+                Log.w("VideoFrameReleaseHelper", "Vsync sampling disabled due to platform error", e);
             }
         }
 
@@ -360,7 +359,7 @@ public final class VideoFrameReleaseHelper {
                 this.observerCount = i;
                 if (i == 0) {
                     choreographer.removeFrameCallback(this);
-                    this.sampledVsyncTimeNs = C0740C.TIME_UNSET;
+                    this.sampledVsyncTimeNs = C.TIME_UNSET;
                 }
             }
         }

@@ -8,17 +8,16 @@ import android.os.Build;
 import android.text.format.DateFormat;
 import androidx.annotation.RequiresApi;
 import androidx.annotation.RestrictTo;
-import com.urbanairship.AirshipConfigOptions;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @RequiresApi(21)
 public final class LocalePreferences {
-    private static final String[] WEATHER_FAHRENHEIT_COUNTRIES = {"BS", "BZ", "KY", "PR", "PW", AirshipConfigOptions.SITE_US};
+    private static final String[] WEATHER_FAHRENHEIT_COUNTRIES = {"BS", "BZ", "KY", "PR", "PW", "US"};
 
     public static class CalendarType {
         public static final String CHINESE = "chinese";
@@ -212,7 +211,7 @@ public final class LocalePreferences {
         }
 
         private static String getHourCycleType(android.icu.text.DateFormat.HourCycle hourCycle) {
-            int i = C04571.$SwitchMap$android$icu$text$DateFormat$HourCycle[hourCycle.ordinal()];
+            int i = AnonymousClass1.$SwitchMap$android$icu$text$DateFormat$HourCycle[hourCycle.ordinal()];
             if (i == 1) {
                 return HourCycle.H11;
             }
@@ -229,8 +228,8 @@ public final class LocalePreferences {
         }
     }
 
-    /* JADX INFO: renamed from: androidx.core.text.util.LocalePreferences$1 */
-    static /* synthetic */ class C04571 {
+    /* JADX INFO: renamed from: androidx.core.text.util.LocalePreferences$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$android$icu$text$DateFormat$HourCycle;
 
         static {

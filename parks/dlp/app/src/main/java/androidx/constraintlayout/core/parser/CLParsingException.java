@@ -1,6 +1,8 @@
 package androidx.constraintlayout.core.parser;
 
-/* JADX INFO: loaded from: classes.dex */
+import androidx.core.os.EnvironmentCompat;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class CLParsingException extends Exception {
     private final String mElementClass;
     private final int mLineNumber;
@@ -12,7 +14,7 @@ public class CLParsingException extends Exception {
             this.mElementClass = cLElement.getStrClass();
             this.mLineNumber = cLElement.getLine();
         } else {
-            this.mElementClass = "unknown";
+            this.mElementClass = EnvironmentCompat.MEDIA_UNKNOWN;
             this.mLineNumber = 0;
         }
     }

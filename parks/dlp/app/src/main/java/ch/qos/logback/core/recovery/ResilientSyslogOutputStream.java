@@ -5,7 +5,7 @@ import java.io.OutputStream;
 import java.net.SocketException;
 import java.net.UnknownHostException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ResilientSyslogOutputStream extends ResilientOutputStreamBase {
     int port;
     String syslogHost;
@@ -13,7 +13,7 @@ public class ResilientSyslogOutputStream extends ResilientOutputStreamBase {
     public ResilientSyslogOutputStream(String str, int i) throws SocketException, UnknownHostException {
         this.syslogHost = str;
         this.port = i;
-        this.f195os = new SyslogOutputStream(str, i);
+        this.os = new SyslogOutputStream(str, i);
         this.presumedClean = true;
     }
 

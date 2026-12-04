@@ -2,10 +2,9 @@ package androidx.media3.common.audio;
 
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.nio.ByteBuffer;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class AudioMixingUtil {
     private static float int16SampleToFloatPcm(short s) {
@@ -71,6 +70,6 @@ public final class AudioMixingUtil {
     }
 
     private static float floatSampleToInt16Pcm(float f) {
-        return Util.constrainValue(f * (f < BitmapDescriptorFactory.HUE_RED ? 32768 : 32767), -32768.0f, 32767.0f);
+        return Util.constrainValue(f * (f < 0.0f ? 32768 : 32767), -32768.0f, 32767.0f);
     }
 }

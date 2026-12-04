@@ -11,7 +11,7 @@ import com.google.common.base.Charsets;
 import java.io.IOException;
 import java.net.URLDecoder;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class DataSchemeDataSource extends BaseDataSource {
     public static final String SCHEME_DATA = "data";
@@ -30,7 +30,7 @@ public final class DataSchemeDataSource extends BaseDataSource {
         this.dataSpec = dataSpec;
         Uri uriNormalizeScheme = dataSpec.uri.normalizeScheme();
         String scheme = uriNormalizeScheme.getScheme();
-        Assertions.checkArgument("data".equals(scheme), "Unsupported scheme: " + scheme);
+        Assertions.checkArgument(SCHEME_DATA.equals(scheme), "Unsupported scheme: " + scheme);
         String[] strArrSplit = Util.split(uriNormalizeScheme.getSchemeSpecificPart(), ",");
         if (strArrSplit.length != 2) {
             throw ParserException.createForMalformedDataOfUnknownType("Unexpected URI format: " + uriNormalizeScheme, null);

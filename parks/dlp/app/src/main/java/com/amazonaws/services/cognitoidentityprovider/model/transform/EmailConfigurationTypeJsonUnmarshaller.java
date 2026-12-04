@@ -5,10 +5,9 @@ import com.amazonaws.transform.JsonUnmarshallerContext;
 import com.amazonaws.transform.SimpleTypeJsonUnmarshallers;
 import com.amazonaws.transform.Unmarshaller;
 import com.amazonaws.util.json.AwsJsonReader;
-import com.google.common.net.HttpHeaders;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class EmailConfigurationTypeJsonUnmarshaller implements Unmarshaller<EmailConfigurationType, JsonUnmarshallerContext> {
     private static EmailConfigurationTypeJsonUnmarshaller instance;
 
@@ -32,7 +31,7 @@ class EmailConfigurationTypeJsonUnmarshaller implements Unmarshaller<EmailConfig
                 emailConfigurationType.setReplyToEmailAddress(SimpleTypeJsonUnmarshallers.StringJsonUnmarshaller.getInstance().unmarshall(jsonUnmarshallerContext));
             } else if (strNextName.equals("EmailSendingAccount")) {
                 emailConfigurationType.setEmailSendingAccount(SimpleTypeJsonUnmarshallers.StringJsonUnmarshaller.getInstance().unmarshall(jsonUnmarshallerContext));
-            } else if (strNextName.equals(HttpHeaders.FROM)) {
+            } else if (strNextName.equals("From")) {
                 emailConfigurationType.setFrom(SimpleTypeJsonUnmarshallers.StringJsonUnmarshaller.getInstance().unmarshall(jsonUnmarshallerContext));
             } else if (strNextName.equals("ConfigurationSet")) {
                 emailConfigurationType.setConfigurationSet(SimpleTypeJsonUnmarshallers.StringJsonUnmarshaller.getInstance().unmarshall(jsonUnmarshallerContext));

@@ -1,6 +1,6 @@
 package cucumber.runtime;
 
-import cucumber.runtime.p101io.ResourceLoader;
+import cucumber.runtime.io.ResourceLoader;
 import io.cucumber.core.api.TypeRegistryConfigurer;
 import io.cucumber.core.options.RunnerOptions;
 import io.cucumber.stepexpression.TypeRegistry;
@@ -9,7 +9,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class BackendModuleBackendSupplier implements BackendSupplier {
     private static final List backendPackages = Collections.singletonList(URI.create("classpath:cucumber/runtime"));
     private final ClassFinder classFinder;

@@ -14,7 +14,7 @@ import java.io.StringWriter;
 import java.nio.ByteBuffer;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class SignRequestMarshaller implements Marshaller<Request<SignRequest>, SignRequest> {
     @Override // com.amazonaws.transform.Marshaller
     public Request<SignRequest> marshall(SignRequest signRequest) {

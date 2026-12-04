@@ -40,7 +40,7 @@ import java.util.Map;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class RNCWebView extends WebView implements LifecycleEventListener {
     protected static final String JAVASCRIPT_INTERFACE = "ReactNativeWebView";
 
@@ -78,11 +78,9 @@ public class RNCWebView extends WebView implements LifecycleEventListener {
     protected ProgressChangedFilter progressChangedFilter;
     protected boolean sendContentSizeChangeEvents;
 
-    @Override // com.facebook.react.bridge.LifecycleEventListener
     public void onHostPause() {
     }
 
-    @Override // com.facebook.react.bridge.LifecycleEventListener
     public void onHostResume() {
     }
 
@@ -96,7 +94,7 @@ public class RNCWebView extends WebView implements LifecycleEventListener {
         this.hasScrollEvent = false;
         this.nestedScrollEnabled = false;
         this.injectedJavaScriptObject = null;
-        this.mMessagingJSModule = (RNCWebViewMessagingModule) ((ThemedReactContext) getContext()).getReactApplicationContext().getJSModule(RNCWebViewMessagingModule.class);
+        this.mMessagingJSModule = (RNCWebViewMessagingModule) getContext().getReactApplicationContext().getJSModule(RNCWebViewMessagingModule.class);
         this.progressChangedFilter = new ProgressChangedFilter();
     }
 
@@ -120,7 +118,6 @@ public class RNCWebView extends WebView implements LifecycleEventListener {
         this.nestedScrollEnabled = z;
     }
 
-    @Override // com.facebook.react.bridge.LifecycleEventListener
     public void onHostDestroy() {
         cleanupCallbacksAndDestroy();
     }
@@ -251,12 +248,11 @@ public class RNCWebView extends WebView implements LifecycleEventListener {
         if (WebViewFeature.isFeatureSupported("WEB_MESSAGE_LISTENER")) {
             if (this.bridgeListener == null) {
                 this.bridgeListener = new WebViewCompat.WebMessageListener() { // from class: com.reactnativecommunity.webview.RNCWebView.2
-                    @Override // androidx.webkit.WebViewCompat.WebMessageListener
                     public void onPostMessage(@NonNull WebView webView, @NonNull WebMessageCompat webMessageCompat, @NonNull Uri uri, boolean z, @NonNull JavaScriptReplyProxy javaScriptReplyProxy) {
                         RNCWebView.this.onMessage(webMessageCompat.getData(), uri.toString());
                     }
                 };
-                WebViewCompat.addWebMessageListener(rNCWebView, JAVASCRIPT_INTERFACE, RNCWebView$$ExternalSyntheticBackport1.m1737m(new Object[]{"*"}), this.bridgeListener);
+                WebViewCompat.addWebMessageListener(rNCWebView, JAVASCRIPT_INTERFACE, RNCWebView$$ExternalSyntheticBackport1.m(new Object[]{"*"}), this.bridgeListener);
             }
         } else if (this.fallbackBridge == null) {
             RNCWebViewBridge rNCWebViewBridge = new RNCWebViewBridge(rNCWebView);
@@ -352,14 +348,14 @@ public class RNCWebView extends WebView implements LifecycleEventListener {
     }
 
     protected void dispatchDirectMessage(WritableMap writableMap) {
-        WritableNativeMap writableNativeMap = new WritableNativeMap();
+        WritableMap writableNativeMap = new WritableNativeMap();
         writableNativeMap.putMap("nativeEvent", writableMap);
         writableNativeMap.putString("messagingModuleName", this.messagingModuleName);
         this.mMessagingJSModule.onMessage(writableNativeMap);
     }
 
     protected boolean dispatchDirectShouldStartLoadWithRequest(WritableMap writableMap) {
-        WritableNativeMap writableNativeMap = new WritableNativeMap();
+        WritableMap writableNativeMap = new WritableNativeMap();
         writableNativeMap.putMap("nativeEvent", writableMap);
         writableNativeMap.putString("messagingModuleName", this.messagingModuleName);
         this.mMessagingJSModule.onShouldStartLoadWithRequest(writableNativeMap);
@@ -398,7 +394,7 @@ public class RNCWebView extends WebView implements LifecycleEventListener {
     }
 
     public ThemedReactContext getThemedReactContext() {
-        return (ThemedReactContext) getContext();
+        return getContext();
     }
 
     public ReactApplicationContext getReactApplicationContext() {
@@ -419,7 +415,7 @@ public class RNCWebView extends WebView implements LifecycleEventListener {
                 RNCWebView rNCWebView = this.mWebView;
                 rNCWebView.onMessage(str, rNCWebView.getUrl());
             } else {
-                FLog.m1331w(this.TAG, "ReactNativeWebView.postMessage method was called but messaging is disabled. Pass an onMessage handler to the WebView.");
+                FLog.w(this.TAG, "ReactNativeWebView.postMessage method was called but messaging is disabled. Pass an onMessage handler to the WebView.");
             }
         }
     }

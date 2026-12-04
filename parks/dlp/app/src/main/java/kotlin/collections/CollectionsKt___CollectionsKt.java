@@ -1,7 +1,6 @@
 package kotlin.collections;
 
-import androidx.camera.video.AudioStats;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import android.R;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -43,10 +42,9 @@ import kotlin.sequences.SequencesKt;
 import kotlin.text.StringsKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import p000.WrappingViewGroup;
 
 /* JADX INFO: Access modifiers changed from: package-private */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class CollectionsKt___CollectionsKt extends CollectionsKt___CollectionsJvmKt {
     public static <T> boolean contains(@NotNull Iterable<? extends T> iterable, T t) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
@@ -897,7 +895,7 @@ public abstract class CollectionsKt___CollectionsKt extends CollectionsKt___Coll
         Intrinsics.checkNotNullParameter(list, "<this>");
         Intrinsics.checkNotNullParameter(selector, "selector");
         if (list.size() > 1) {
-            CollectionsKt.sortWith(list, new ComparisonsKt__ComparisonsKt.C69922(selector));
+            CollectionsKt.sortWith(list, new ComparisonsKt__ComparisonsKt.AnonymousClass2(selector));
         }
     }
 
@@ -935,7 +933,7 @@ public abstract class CollectionsKt___CollectionsKt extends CollectionsKt___Coll
     public static final <T, R extends Comparable<? super R>> List<T> sortedBy(@NotNull Iterable<? extends T> iterable, @NotNull Function1<? super T, ? extends R> selector) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         Intrinsics.checkNotNullParameter(selector, "selector");
-        return CollectionsKt.sortedWith(iterable, new ComparisonsKt__ComparisonsKt.C69922(selector));
+        return CollectionsKt.sortedWith(iterable, new ComparisonsKt__ComparisonsKt.AnonymousClass2(selector));
     }
 
     @NotNull
@@ -1795,7 +1793,7 @@ public abstract class CollectionsKt___CollectionsKt extends CollectionsKt___Coll
     @SinceKotlin(version = "1.7")
     @JvmName(name = "maxOrThrow")
     /* JADX INFO: renamed from: maxOrThrow, reason: collision with other method in class */
-    public static final float m5396maxOrThrow(@NotNull Iterable<Float> iterable) {
+    public static final float m335maxOrThrow(@NotNull Iterable<Float> iterable) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         Iterator<Float> it = iterable.iterator();
         if (!it.hasNext()) {
@@ -1812,7 +1810,7 @@ public abstract class CollectionsKt___CollectionsKt extends CollectionsKt___Coll
     @JvmName(name = "maxOrThrow")
     @NotNull
     /* JADX INFO: renamed from: maxOrThrow, reason: collision with other method in class */
-    public static final <T extends Comparable<? super T>> T m5397maxOrThrow(@NotNull Iterable<? extends T> iterable) {
+    public static final <T extends Comparable<? super T>> T m336maxOrThrow(@NotNull Iterable<? extends T> iterable) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         Iterator<? extends T> it = iterable.iterator();
         if (!it.hasNext()) {
@@ -1893,7 +1891,7 @@ public abstract class CollectionsKt___CollectionsKt extends CollectionsKt___Coll
     @SinceKotlin(version = "1.4")
     @Nullable
     /* JADX INFO: renamed from: maxOrNull, reason: collision with other method in class */
-    public static final Double m5394maxOrNull(@NotNull Iterable<Double> iterable) {
+    public static final Double m333maxOrNull(@NotNull Iterable<Double> iterable) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         Iterator<Double> it = iterable.iterator();
         if (!it.hasNext()) {
@@ -1909,7 +1907,7 @@ public abstract class CollectionsKt___CollectionsKt extends CollectionsKt___Coll
     @SinceKotlin(version = "1.4")
     @Nullable
     /* JADX INFO: renamed from: maxOrNull, reason: collision with other method in class */
-    public static Float m5395maxOrNull(@NotNull Iterable<Float> iterable) {
+    public static Float m334maxOrNull(@NotNull Iterable<Float> iterable) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         Iterator<Float> it = iterable.iterator();
         if (!it.hasNext()) {
@@ -1996,7 +1994,7 @@ public abstract class CollectionsKt___CollectionsKt extends CollectionsKt___Coll
     @SinceKotlin(version = "1.7")
     @JvmName(name = "minOrThrow")
     /* JADX INFO: renamed from: minOrThrow, reason: collision with other method in class */
-    public static final float m5400minOrThrow(@NotNull Iterable<Float> iterable) {
+    public static final float m339minOrThrow(@NotNull Iterable<Float> iterable) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         Iterator<Float> it = iterable.iterator();
         if (!it.hasNext()) {
@@ -2013,7 +2011,7 @@ public abstract class CollectionsKt___CollectionsKt extends CollectionsKt___Coll
     @JvmName(name = "minOrThrow")
     @NotNull
     /* JADX INFO: renamed from: minOrThrow, reason: collision with other method in class */
-    public static final <T extends Comparable<? super T>> T m5401minOrThrow(@NotNull Iterable<? extends T> iterable) {
+    public static final <T extends Comparable<? super T>> T m340minOrThrow(@NotNull Iterable<? extends T> iterable) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         Iterator<? extends T> it = iterable.iterator();
         if (!it.hasNext()) {
@@ -2094,7 +2092,7 @@ public abstract class CollectionsKt___CollectionsKt extends CollectionsKt___Coll
     @SinceKotlin(version = "1.4")
     @Nullable
     /* JADX INFO: renamed from: minOrNull, reason: collision with other method in class */
-    public static final Double m5398minOrNull(@NotNull Iterable<Double> iterable) {
+    public static final Double m337minOrNull(@NotNull Iterable<Double> iterable) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         Iterator<Double> it = iterable.iterator();
         if (!it.hasNext()) {
@@ -2110,7 +2108,7 @@ public abstract class CollectionsKt___CollectionsKt extends CollectionsKt___Coll
     @SinceKotlin(version = "1.4")
     @Nullable
     /* JADX INFO: renamed from: minOrNull, reason: collision with other method in class */
-    public static Float m5399minOrNull(@NotNull Iterable<Float> iterable) {
+    public static Float m338minOrNull(@NotNull Iterable<Float> iterable) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         Iterator<Float> it = iterable.iterator();
         if (!it.hasNext()) {
@@ -2488,7 +2486,7 @@ public abstract class CollectionsKt___CollectionsKt extends CollectionsKt___Coll
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         Intrinsics.checkNotNullParameter(selector, "selector");
         Iterator<? extends T> it = iterable.iterator();
-        double dDoubleValue = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double dDoubleValue = 0.0d;
         while (it.hasNext()) {
             dDoubleValue += selector.invoke(it.next()).doubleValue();
         }
@@ -2807,7 +2805,7 @@ public abstract class CollectionsKt___CollectionsKt extends CollectionsKt___Coll
             if (i >= length) {
                 break;
             }
-            arrayList.add(TuplesKt.m1842to(t, other[i]));
+            arrayList.add(TuplesKt.to(t, other[i]));
             i++;
         }
         return arrayList;
@@ -2840,7 +2838,7 @@ public abstract class CollectionsKt___CollectionsKt extends CollectionsKt___Coll
         Iterator<? extends R> it2 = other.iterator();
         ArrayList arrayList = new ArrayList(Math.min(CollectionsKt.collectionSizeOrDefault(iterable, 10), CollectionsKt.collectionSizeOrDefault(other, 10)));
         while (it.hasNext() && it2.hasNext()) {
-            arrayList.add(TuplesKt.m1842to(it.next(), it2.next()));
+            arrayList.add(TuplesKt.to(it.next(), it2.next()));
         }
         return arrayList;
     }
@@ -2871,7 +2869,7 @@ public abstract class CollectionsKt___CollectionsKt extends CollectionsKt___Coll
         T next = it.next();
         while (it.hasNext()) {
             T next2 = it.next();
-            arrayList.add(TuplesKt.m1842to(next, next2));
+            arrayList.add(TuplesKt.to(next, next2));
             next = next2;
         }
         return arrayList;
@@ -2887,7 +2885,7 @@ public abstract class CollectionsKt___CollectionsKt extends CollectionsKt___Coll
             return CollectionsKt.emptyList();
         }
         ArrayList arrayList = new ArrayList();
-        WrappingViewGroup next = it.next();
+        R.color next = it.next();
         while (it.hasNext()) {
             T next2 = it.next();
             arrayList.add(transform.invoke(next, next2));
@@ -2959,7 +2957,6 @@ public abstract class CollectionsKt___CollectionsKt extends CollectionsKt___Coll
     public static <T> Sequence<T> asSequence(@NotNull final Iterable<? extends T> iterable) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         return new Sequence<T>() { // from class: kotlin.collections.CollectionsKt___CollectionsKt$asSequence$$inlined$Sequence$1
-            @Override // kotlin.sequences.Sequence
             public Iterator<T> iterator() {
                 return iterable.iterator();
             }
@@ -2970,7 +2967,7 @@ public abstract class CollectionsKt___CollectionsKt extends CollectionsKt___Coll
     public static final double averageOfByte(@NotNull Iterable<Byte> iterable) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         Iterator<Byte> it = iterable.iterator();
-        double dByteValue = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double dByteValue = 0.0d;
         int i = 0;
         while (it.hasNext()) {
             dByteValue += (double) it.next().byteValue();
@@ -2989,7 +2986,7 @@ public abstract class CollectionsKt___CollectionsKt extends CollectionsKt___Coll
     public static final double averageOfShort(@NotNull Iterable<Short> iterable) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         Iterator<Short> it = iterable.iterator();
-        double dShortValue = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double dShortValue = 0.0d;
         int i = 0;
         while (it.hasNext()) {
             dShortValue += (double) it.next().shortValue();
@@ -3008,7 +3005,7 @@ public abstract class CollectionsKt___CollectionsKt extends CollectionsKt___Coll
     public static final double averageOfInt(@NotNull Iterable<Integer> iterable) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         Iterator<Integer> it = iterable.iterator();
-        double dIntValue = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double dIntValue = 0.0d;
         int i = 0;
         while (it.hasNext()) {
             dIntValue += (double) it.next().intValue();
@@ -3027,7 +3024,7 @@ public abstract class CollectionsKt___CollectionsKt extends CollectionsKt___Coll
     public static double averageOfLong(@NotNull Iterable<Long> iterable) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         Iterator<Long> it = iterable.iterator();
-        double dLongValue = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double dLongValue = 0.0d;
         int i = 0;
         while (it.hasNext()) {
             dLongValue += it.next().longValue();
@@ -3046,7 +3043,7 @@ public abstract class CollectionsKt___CollectionsKt extends CollectionsKt___Coll
     public static double averageOfFloat(@NotNull Iterable<Float> iterable) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         Iterator<Float> it = iterable.iterator();
-        double dFloatValue = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double dFloatValue = 0.0d;
         int i = 0;
         while (it.hasNext()) {
             dFloatValue += (double) it.next().floatValue();
@@ -3065,7 +3062,7 @@ public abstract class CollectionsKt___CollectionsKt extends CollectionsKt___Coll
     public static final double averageOfDouble(@NotNull Iterable<Double> iterable) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         Iterator<Double> it = iterable.iterator();
-        double dDoubleValue = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double dDoubleValue = 0.0d;
         int i = 0;
         while (it.hasNext()) {
             dDoubleValue += it.next().doubleValue();
@@ -3128,7 +3125,7 @@ public abstract class CollectionsKt___CollectionsKt extends CollectionsKt___Coll
     public static final float sumOfFloat(@NotNull Iterable<Float> iterable) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         Iterator<Float> it = iterable.iterator();
-        float fFloatValue = BitmapDescriptorFactory.HUE_RED;
+        float fFloatValue = 0.0f;
         while (it.hasNext()) {
             fFloatValue += it.next().floatValue();
         }
@@ -3139,7 +3136,7 @@ public abstract class CollectionsKt___CollectionsKt extends CollectionsKt___Coll
     public static final double sumOfDouble(@NotNull Iterable<Double> iterable) {
         Intrinsics.checkNotNullParameter(iterable, "<this>");
         Iterator<Double> it = iterable.iterator();
-        double dDoubleValue = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double dDoubleValue = 0.0d;
         while (it.hasNext()) {
             dDoubleValue += it.next().doubleValue();
         }

@@ -34,7 +34,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.FutureTask;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @Beta
 public class InstrumentationConnection {
     public static final String BROADCAST_FILTER = "androidx.test.runner.InstrumentationConnection.event";
@@ -112,19 +112,19 @@ public class InstrumentationConnection {
                     Log.w("InstrConnection", sb.toString());
                 }
                 incomingHandler = this.incomingHandler;
-            } catch (InterruptedException e) {
-                String strValueOf2 = String.valueOf(uuidRandomUUID);
-                StringBuilder sb2 = new StringBuilder(strValueOf2.length() + 61);
-                sb2.append("Interrupted while waiting for response from message with id: ");
-                sb2.append(strValueOf2);
-                Log.e("InstrConnection", sb2.toString(), e);
-                incomingHandler = this.incomingHandler;
+            } catch (Throwable th) {
+                this.incomingHandler.disassociateLatch(uuidRandomUUID);
+                throw th;
             }
-            incomingHandler.disassociateLatch(uuidRandomUUID);
-        } catch (Throwable th) {
-            this.incomingHandler.disassociateLatch(uuidRandomUUID);
-            throw th;
+        } catch (InterruptedException e) {
+            String strValueOf2 = String.valueOf(uuidRandomUUID);
+            StringBuilder sb2 = new StringBuilder(strValueOf2.length() + 61);
+            sb2.append("Interrupted while waiting for response from message with id: ");
+            sb2.append(strValueOf2);
+            Log.e("InstrConnection", sb2.toString(), e);
+            incomingHandler = this.incomingHandler;
         }
+        incomingHandler.disassociateLatch(uuidRandomUUID);
     }
 
     public synchronized void registerClient(String str, Messenger messenger) {

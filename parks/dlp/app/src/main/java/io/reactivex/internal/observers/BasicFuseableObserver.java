@@ -7,13 +7,11 @@ import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.internal.fuseable.QueueDisposable;
 import io.reactivex.plugins.RxJavaPlugins;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class BasicFuseableObserver<T, R> implements Observer<T>, QueueDisposable<R> {
     protected boolean done;
     protected final Observer<? super R> downstream;
-
-    /* JADX INFO: renamed from: qd */
-    protected QueueDisposable<T> f3842qd;
+    protected QueueDisposable<T> qd;
     protected int sourceMode;
     protected Disposable upstream;
 
@@ -33,7 +31,7 @@ public abstract class BasicFuseableObserver<T, R> implements Observer<T>, QueueD
         if (DisposableHelper.validate(this.upstream, disposable)) {
             this.upstream = disposable;
             if (disposable instanceof QueueDisposable) {
-                this.f3842qd = (QueueDisposable) disposable;
+                this.qd = (QueueDisposable) disposable;
             }
             if (beforeDownstream()) {
                 this.downstream.onSubscribe(this);
@@ -68,7 +66,7 @@ public abstract class BasicFuseableObserver<T, R> implements Observer<T>, QueueD
     }
 
     protected final int transitiveBoundaryFusion(int i) {
-        QueueDisposable<T> queueDisposable = this.f3842qd;
+        QueueDisposable<T> queueDisposable = this.qd;
         if (queueDisposable == null || (i & 4) != 0) {
             return 0;
         }
@@ -91,12 +89,12 @@ public abstract class BasicFuseableObserver<T, R> implements Observer<T>, QueueD
 
     @Override // io.reactivex.internal.fuseable.SimpleQueue
     public boolean isEmpty() {
-        return this.f3842qd.isEmpty();
+        return this.qd.isEmpty();
     }
 
     @Override // io.reactivex.internal.fuseable.SimpleQueue
     public void clear() {
-        this.f3842qd.clear();
+        this.qd.clear();
     }
 
     @Override // io.reactivex.internal.fuseable.SimpleQueue

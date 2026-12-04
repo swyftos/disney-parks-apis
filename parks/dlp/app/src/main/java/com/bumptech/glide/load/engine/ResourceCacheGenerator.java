@@ -7,12 +7,10 @@ import com.bumptech.glide.load.model.ModelLoader;
 import java.io.File;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class ResourceCacheGenerator implements DataFetcherGenerator, DataFetcher.DataCallback {
     private File cacheFile;
-
-    /* JADX INFO: renamed from: cb */
-    private final DataFetcherGenerator.FetcherReadyCallback f1026cb;
+    private final DataFetcherGenerator.FetcherReadyCallback cb;
     private ResourceCacheKey currentKey;
     private final DecodeHelper helper;
     private volatile ModelLoader.LoadData loadData;
@@ -24,7 +22,7 @@ class ResourceCacheGenerator implements DataFetcherGenerator, DataFetcher.DataCa
 
     ResourceCacheGenerator(DecodeHelper decodeHelper, DataFetcherGenerator.FetcherReadyCallback fetcherReadyCallback) {
         this.helper = decodeHelper;
-        this.f1026cb = fetcherReadyCallback;
+        this.cb = fetcherReadyCallback;
     }
 
     /* JADX WARN: Type inference incomplete: some casts might be missing */
@@ -40,7 +38,7 @@ class ResourceCacheGenerator implements DataFetcherGenerator, DataFetcher.DataCa
     public boolean startNext() {
         /*
             Method dump skipped, instruction units count: 324
-            To view this dump change 'Code comments level' option to 'DEBUG'
+            To view this dump add '--comments-level debug' option
         */
         throw new UnsupportedOperationException("Method not decompiled: com.bumptech.glide.load.engine.ResourceCacheGenerator.startNext():boolean");
     }
@@ -69,7 +67,7 @@ class ResourceCacheGenerator implements DataFetcherGenerator, DataFetcher.DataCa
      */
     @Override // com.bumptech.glide.load.data.DataFetcher.DataCallback
     public void onDataReady(Object obj) {
-        this.f1026cb.onDataFetcherReady(this.sourceKey, obj, this.loadData.fetcher, DataSource.RESOURCE_DISK_CACHE, this.currentKey);
+        this.cb.onDataFetcherReady(this.sourceKey, obj, this.loadData.fetcher, DataSource.RESOURCE_DISK_CACHE, this.currentKey);
     }
 
     /* JADX WARN: Type inference fix 'apply assigned field type' failed
@@ -84,6 +82,6 @@ class ResourceCacheGenerator implements DataFetcherGenerator, DataFetcher.DataCa
      */
     @Override // com.bumptech.glide.load.data.DataFetcher.DataCallback
     public void onLoadFailed(Exception exc) {
-        this.f1026cb.onDataFetcherFailed(this.currentKey, exc, this.loadData.fetcher, DataSource.RESOURCE_DISK_CACHE);
+        this.cb.onDataFetcherFailed(this.currentKey, exc, this.loadData.fetcher, DataSource.RESOURCE_DISK_CACHE);
     }
 }

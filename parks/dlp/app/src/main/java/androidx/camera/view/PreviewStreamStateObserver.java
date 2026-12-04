@@ -14,13 +14,13 @@ import androidx.camera.core.impl.utils.futures.FutureCallback;
 import androidx.camera.core.impl.utils.futures.FutureChain;
 import androidx.camera.core.impl.utils.futures.Futures;
 import androidx.concurrent.futures.CallbackToFutureAdapter;
-import androidx.lifecycle.MutableLiveData;
+import androidx.savedstate.MutableLiveData;
 import com.google.common.util.concurrent.ListenableFuture;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class PreviewStreamStateObserver implements Observable.Observer {
     private final CameraInfoInternal mCameraInfoInternal;
     ListenableFuture mFlowFuture;
@@ -128,7 +128,7 @@ final class PreviewStreamStateObserver implements Observable.Observer {
                     return;
                 }
                 this.mPreviewStreamState = streamState;
-                Logger.m28d("StreamStateObserver", "Update Preview stream state to " + streamState);
+                Logger.d("StreamStateObserver", "Update Preview stream state to " + streamState);
                 this.mPreviewStreamStateLiveData.postValue(streamState);
             } catch (Throwable th) {
                 throw th;

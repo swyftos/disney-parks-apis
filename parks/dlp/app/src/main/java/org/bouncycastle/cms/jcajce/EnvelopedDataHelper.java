@@ -1,6 +1,5 @@
 package org.bouncycastle.cms.jcajce;
 
-import com.amazonaws.services.p017s3.internal.crypto.JceEncryptionConstants;
 import java.security.AlgorithmParameterGenerator;
 import java.security.AlgorithmParameters;
 import java.security.GeneralSecurityException;
@@ -50,7 +49,7 @@ import org.bouncycastle.operator.SymmetricKeyUnwrapper;
 import org.bouncycastle.operator.jcajce.JceAsymmetricKeyUnwrapper;
 import org.bouncycastle.operator.jcajce.JceKTSKeyUnwrapper;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class EnvelopedDataHelper {
     protected static final Map BASE_CIPHER_NAMES;
     protected static final Map CIPHER_ALG_NAMES;
@@ -79,11 +78,11 @@ public class EnvelopedDataHelper {
         ASN1ObjectIdentifier aSN1ObjectIdentifier2 = CMSAlgorithm.DES_EDE3_CBC;
         map.put(aSN1ObjectIdentifier2, "DESEDE");
         ASN1ObjectIdentifier aSN1ObjectIdentifier3 = CMSAlgorithm.AES128_CBC;
-        map.put(aSN1ObjectIdentifier3, JceEncryptionConstants.SYMMETRIC_KEY_ALGORITHM);
+        map.put(aSN1ObjectIdentifier3, "AES");
         ASN1ObjectIdentifier aSN1ObjectIdentifier4 = CMSAlgorithm.AES192_CBC;
-        map.put(aSN1ObjectIdentifier4, JceEncryptionConstants.SYMMETRIC_KEY_ALGORITHM);
+        map.put(aSN1ObjectIdentifier4, "AES");
         ASN1ObjectIdentifier aSN1ObjectIdentifier5 = CMSAlgorithm.AES256_CBC;
-        map.put(aSN1ObjectIdentifier5, JceEncryptionConstants.SYMMETRIC_KEY_ALGORITHM);
+        map.put(aSN1ObjectIdentifier5, "AES");
         ASN1ObjectIdentifier aSN1ObjectIdentifier6 = CMSAlgorithm.RC2_CBC;
         map.put(aSN1ObjectIdentifier6, "RC2");
         ASN1ObjectIdentifier aSN1ObjectIdentifier7 = CMSAlgorithm.CAST5_CBC;
@@ -102,9 +101,9 @@ public class EnvelopedDataHelper {
         map2.put(aSN1ObjectIdentifier, "DES/CBC/PKCS5Padding");
         map2.put(aSN1ObjectIdentifier6, "RC2/CBC/PKCS5Padding");
         map2.put(aSN1ObjectIdentifier2, "DESEDE/CBC/PKCS5Padding");
-        map2.put(aSN1ObjectIdentifier3, JceEncryptionConstants.SYMMETRIC_CIPHER_METHOD);
-        map2.put(aSN1ObjectIdentifier4, JceEncryptionConstants.SYMMETRIC_CIPHER_METHOD);
-        map2.put(aSN1ObjectIdentifier5, JceEncryptionConstants.SYMMETRIC_CIPHER_METHOD);
+        map2.put(aSN1ObjectIdentifier3, "AES/CBC/PKCS5Padding");
+        map2.put(aSN1ObjectIdentifier4, "AES/CBC/PKCS5Padding");
+        map2.put(aSN1ObjectIdentifier5, "AES/CBC/PKCS5Padding");
         map2.put(PKCSObjectIdentifiers.rsaEncryption, "RSA/ECB/PKCS1Padding");
         map2.put(aSN1ObjectIdentifier7, "CAST5/CBC/PKCS5Padding");
         map2.put(aSN1ObjectIdentifier8, "Camellia/CBC/PKCS5Padding");

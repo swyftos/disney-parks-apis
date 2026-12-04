@@ -6,7 +6,7 @@ import java.io.Writer;
 import java.util.Date;
 import java.util.Stack;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class XMLWriter {
     private Stack elementStack;
     private boolean rootElement;

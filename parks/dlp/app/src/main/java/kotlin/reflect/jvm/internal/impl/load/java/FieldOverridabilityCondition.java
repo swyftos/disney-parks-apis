@@ -9,18 +9,18 @@ import kotlin.reflect.jvm.internal.impl.resolve.ExternalOverridabilityCondition;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class FieldOverridabilityCondition implements ExternalOverridabilityCondition {
     @Override // kotlin.reflect.jvm.internal.impl.resolve.ExternalOverridabilityCondition
     @NotNull
-    public ExternalOverridabilityCondition.Result isOverridable(@NotNull CallableDescriptor superDescriptor, @NotNull CallableDescriptor subDescriptor, @Nullable ClassDescriptor classDescriptor) {
-        Intrinsics.checkNotNullParameter(superDescriptor, "superDescriptor");
-        Intrinsics.checkNotNullParameter(subDescriptor, "subDescriptor");
-        if (!(subDescriptor instanceof PropertyDescriptor) || !(superDescriptor instanceof PropertyDescriptor)) {
+    public ExternalOverridabilityCondition.Result isOverridable(@NotNull CallableDescriptor callableDescriptor, @NotNull CallableDescriptor callableDescriptor2, @Nullable ClassDescriptor classDescriptor) {
+        Intrinsics.checkNotNullParameter(callableDescriptor, "superDescriptor");
+        Intrinsics.checkNotNullParameter(callableDescriptor2, "subDescriptor");
+        if (!(callableDescriptor2 instanceof PropertyDescriptor) || !(callableDescriptor instanceof PropertyDescriptor)) {
             return ExternalOverridabilityCondition.Result.UNKNOWN;
         }
-        PropertyDescriptor propertyDescriptor = (PropertyDescriptor) subDescriptor;
-        PropertyDescriptor propertyDescriptor2 = (PropertyDescriptor) superDescriptor;
+        PropertyDescriptor propertyDescriptor = (PropertyDescriptor) callableDescriptor2;
+        PropertyDescriptor propertyDescriptor2 = (PropertyDescriptor) callableDescriptor;
         if (!Intrinsics.areEqual(propertyDescriptor.getName(), propertyDescriptor2.getName())) {
             return ExternalOverridabilityCondition.Result.UNKNOWN;
         }

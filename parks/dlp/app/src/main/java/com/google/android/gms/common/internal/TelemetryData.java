@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @KeepForSdk
 @SafeParcelable.Class(creator = "TelemetryDataCreator")
 public class TelemetryData extends AbstractSafeParcelable {
@@ -22,7 +22,7 @@ public class TelemetryData extends AbstractSafeParcelable {
     private List zab;
 
     @SafeParcelable.Constructor
-    public TelemetryData(@SafeParcelable.Param(m1452id = 1) int i, @SafeParcelable.Param(m1452id = 2) @Nullable List list) {
+    public TelemetryData(@SafeParcelable.Param(id = 1) int i, @SafeParcelable.Param(id = 2) @Nullable List list) {
         this.zaa = i;
         this.zab = list;
     }

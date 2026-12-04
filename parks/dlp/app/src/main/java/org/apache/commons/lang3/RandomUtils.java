@@ -1,7 +1,5 @@
 package org.apache.commons.lang3;
 
-import androidx.camera.video.AudioStats;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 import java.util.Random;
@@ -9,7 +7,7 @@ import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Supplier;
 import org.apache.commons.lang3.exception.UncheckedException;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class RandomUtils {
     private static RandomUtils INSECURE = new RandomUtils(new Supplier() { // from class: org.apache.commons.lang3.RandomUtils$$ExternalSyntheticLambda0
         @Override // java.util.function.Supplier
@@ -146,22 +144,22 @@ public class RandomUtils {
     }
 
     public double randomDouble() {
-        return randomDouble(AudioStats.AUDIO_AMPLITUDE_NONE, Double.MAX_VALUE);
+        return randomDouble(0.0d, Double.MAX_VALUE);
     }
 
     public double randomDouble(double d, double d2) {
         Validate.isTrue(d2 >= d, "Start value must be smaller or equal to end value.", new Object[0]);
-        Validate.isTrue(d >= AudioStats.AUDIO_AMPLITUDE_NONE, "Both range values must be non-negative.", new Object[0]);
+        Validate.isTrue(d >= 0.0d, "Both range values must be non-negative.", new Object[0]);
         return d == d2 ? d : d + ((d2 - d) * random().nextDouble());
     }
 
     public float randomFloat() {
-        return randomFloat(BitmapDescriptorFactory.HUE_RED, Float.MAX_VALUE);
+        return randomFloat(0.0f, Float.MAX_VALUE);
     }
 
     public float randomFloat(float f, float f2) {
         Validate.isTrue(f2 >= f, "Start value must be smaller or equal to end value.", new Object[0]);
-        Validate.isTrue(f >= BitmapDescriptorFactory.HUE_RED, "Both range values must be non-negative.", new Object[0]);
+        Validate.isTrue(f >= 0.0f, "Both range values must be non-negative.", new Object[0]);
         return f == f2 ? f : f + ((f2 - f) * random().nextFloat());
     }
 

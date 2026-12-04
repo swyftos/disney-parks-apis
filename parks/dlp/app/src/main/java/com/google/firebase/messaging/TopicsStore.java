@@ -5,7 +5,7 @@ import android.content.SharedPreferences;
 import java.lang.ref.WeakReference;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class TopicsStore {
     private static WeakReference topicsStoreWeakReference;
     private final SharedPreferences sharedPreferences;

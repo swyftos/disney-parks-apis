@@ -7,7 +7,7 @@ import kotlin.reflect.jvm.internal.impl.descriptors.annotations.Annotations;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class DisjointKeysUnionTypeSubstitution extends TypeSubstitution {
 
     @NotNull
@@ -40,13 +40,13 @@ public final class DisjointKeysUnionTypeSubstitution extends TypeSubstitution {
 
         @JvmStatic
         @NotNull
-        public final TypeSubstitution create(@NotNull TypeSubstitution first, @NotNull TypeSubstitution second) {
-            Intrinsics.checkNotNullParameter(first, "first");
-            Intrinsics.checkNotNullParameter(second, "second");
-            if (first.isEmpty()) {
-                return second;
+        public final TypeSubstitution create(@NotNull TypeSubstitution typeSubstitution, @NotNull TypeSubstitution typeSubstitution2) {
+            Intrinsics.checkNotNullParameter(typeSubstitution, "first");
+            Intrinsics.checkNotNullParameter(typeSubstitution2, "second");
+            if (typeSubstitution.isEmpty()) {
+                return typeSubstitution2;
             }
-            return second.isEmpty() ? first : new DisjointKeysUnionTypeSubstitution(first, second, null);
+            return typeSubstitution2.isEmpty() ? typeSubstitution : new DisjointKeysUnionTypeSubstitution(typeSubstitution, typeSubstitution2, null);
         }
     }
 
@@ -58,18 +58,18 @@ public final class DisjointKeysUnionTypeSubstitution extends TypeSubstitution {
     @Override // kotlin.reflect.jvm.internal.impl.types.TypeSubstitution
     @Nullable
     /* JADX INFO: renamed from: get */
-    public TypeProjection mo5744get(@NotNull KotlinType key) {
-        Intrinsics.checkNotNullParameter(key, "key");
-        TypeProjection typeProjectionMo5744get = this.first.mo5744get(key);
-        return typeProjectionMo5744get == null ? this.second.mo5744get(key) : typeProjectionMo5744get;
+    public TypeProjection mo38get(@NotNull KotlinType kotlinType) {
+        Intrinsics.checkNotNullParameter(kotlinType, "key");
+        TypeProjection typeProjectionMo38get = this.first.mo38get(kotlinType);
+        return typeProjectionMo38get == null ? this.second.mo38get(kotlinType) : typeProjectionMo38get;
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.types.TypeSubstitution
     @NotNull
-    public KotlinType prepareTopLevelType(@NotNull KotlinType topLevelType, @NotNull Variance position) {
-        Intrinsics.checkNotNullParameter(topLevelType, "topLevelType");
-        Intrinsics.checkNotNullParameter(position, "position");
-        return this.second.prepareTopLevelType(this.first.prepareTopLevelType(topLevelType, position), position);
+    public KotlinType prepareTopLevelType(@NotNull KotlinType kotlinType, @NotNull Variance variance) {
+        Intrinsics.checkNotNullParameter(kotlinType, "topLevelType");
+        Intrinsics.checkNotNullParameter(variance, "position");
+        return this.second.prepareTopLevelType(this.first.prepareTopLevelType(kotlinType, variance), variance);
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.types.TypeSubstitution

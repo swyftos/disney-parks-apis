@@ -10,7 +10,7 @@ import java.io.StringReader;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class JsonStreamParser implements Iterator<JsonElement> {
     private final Object lock;
     private final JsonReader parser;
@@ -49,11 +49,11 @@ public final class JsonStreamParser implements Iterator<JsonElement> {
                 try {
                     try {
                         z = this.parser.peek() != JsonToken.END_DOCUMENT;
-                    } catch (MalformedJsonException e) {
-                        throw new JsonSyntaxException(e);
+                    } catch (IOException e) {
+                        throw new JsonIOException(e);
                     }
-                } catch (IOException e2) {
-                    throw new JsonIOException(e2);
+                } catch (MalformedJsonException e2) {
+                    throw new JsonSyntaxException(e2);
                 }
             } catch (Throwable th) {
                 throw th;

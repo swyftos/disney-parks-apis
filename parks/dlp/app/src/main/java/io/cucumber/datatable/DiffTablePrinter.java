@@ -3,7 +3,7 @@ package io.cucumber.datatable;
 import java.io.IOException;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 class DiffTablePrinter extends TablePrinter {
     private final List diffTypes;
 
@@ -11,8 +11,8 @@ class DiffTablePrinter extends TablePrinter {
         this.diffTypes = list;
     }
 
-    /* JADX INFO: renamed from: io.cucumber.datatable.DiffTablePrinter$1 */
-    static /* synthetic */ class C66811 {
+    /* JADX INFO: renamed from: io.cucumber.datatable.DiffTablePrinter$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$io$cucumber$datatable$DiffType;
 
         static {
@@ -35,7 +35,7 @@ class DiffTablePrinter extends TablePrinter {
 
     @Override // io.cucumber.datatable.TablePrinter
     protected void printStartIndent(Appendable appendable, int i) throws IOException {
-        int i2 = C66811.$SwitchMap$io$cucumber$datatable$DiffType[((DiffType) this.diffTypes.get(i)).ordinal()];
+        int i2 = AnonymousClass1.$SwitchMap$io$cucumber$datatable$DiffType[((DiffType) this.diffTypes.get(i)).ordinal()];
         if (i2 == 1) {
             appendable.append("      ");
         } else if (i2 == 2) {

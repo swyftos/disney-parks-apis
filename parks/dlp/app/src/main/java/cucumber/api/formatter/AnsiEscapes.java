@@ -1,9 +1,6 @@
 package cucumber.api.formatter;
 
-import androidx.exifinterface.media.ExifInterface;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class AnsiEscapes {
     private final String value;
     public static AnsiEscapes RESET = color(0);
@@ -23,9 +20,8 @@ public class AnsiEscapes {
         return new AnsiEscapes(String.valueOf(i) + "m");
     }
 
-    /* JADX INFO: renamed from: up */
-    public static AnsiEscapes m1797up(int i) {
-        return new AnsiEscapes(String.valueOf(i) + ExifInterface.GPS_MEASUREMENT_IN_PROGRESS);
+    public static AnsiEscapes up(int i) {
+        return new AnsiEscapes(String.valueOf(i) + "A");
     }
 
     private AnsiEscapes(String str) {
@@ -33,12 +29,12 @@ public class AnsiEscapes {
     }
 
     public void appendTo(NiceAppendable niceAppendable) {
-        niceAppendable.append((char) 27).append(AbstractJsonLexerKt.BEGIN_LIST).append((CharSequence) this.value);
+        niceAppendable.append((char) 27).append('[').append((CharSequence) this.value);
     }
 
     public void appendTo(StringBuilder sb) {
         sb.append((char) 27);
-        sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+        sb.append('[');
         sb.append(this.value);
     }
 

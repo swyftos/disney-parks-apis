@@ -10,14 +10,10 @@ import android.graphics.RadialGradient;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Shader;
-import androidx.camera.video.AudioStats;
-import androidx.core.view.ViewCompat;
 import com.facebook.common.logging.FLog;
 import com.facebook.react.bridge.ReadableArray;
-import com.facebook.react.common.ReactConstants;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class Brush {
     private ReadableArray mColors;
     private Matrix mMatrix;
@@ -58,7 +54,7 @@ class Brush {
             int i3 = i2 * 2;
             fArr[i2] = (float) readableArray.getDouble(i3);
             int i4 = readableArray.getInt(i3 + 1);
-            iArr[i2] = (i4 & ViewCompat.MEASURED_SIZE_MASK) | (Math.round((i4 >>> 24) * f) << 24);
+            iArr[i2] = (i4 & 16777215) | (Math.round((i4 >>> 24) * f) << 24);
         }
     }
 
@@ -86,14 +82,14 @@ class Brush {
             f = rectF.left;
             f2 = rectF.top;
         } else {
-            f = BitmapDescriptorFactory.HUE_RED;
+            f = 0.0f;
             f2 = 0.0f;
         }
         return new RectF(f, f2, fWidth + f, fHeight + f2);
     }
 
     private double getVal(SVGLength sVGLength, double d, float f, float f2) {
-        return PropHelper.fromRelative(sVGLength, d, AudioStats.AUDIO_AMPLITUDE_NONE, (this.mUseObjectBoundingBox && sVGLength.unit == SVGLength.UnitType.NUMBER) ? d : f, f2);
+        return PropHelper.fromRelative(sVGLength, d, 0.0d, (this.mUseObjectBoundingBox && sVGLength.unit == SVGLength.UnitType.NUMBER) ? d : f, f2);
     }
 
     void setupPaint(Paint paint, RectF rectF, float f, float f2) {
@@ -121,7 +117,7 @@ class Brush {
             Bitmap bitmapCreateBitmap = Bitmap.createBitmap((int) val3, (int) val4, Bitmap.Config.ARGB_8888);
             Canvas canvas = new Canvas(bitmapCreateBitmap);
             RectF viewBox = this.mPattern.getViewBox();
-            if (viewBox != null && viewBox.width() > BitmapDescriptorFactory.HUE_RED && viewBox.height() > BitmapDescriptorFactory.HUE_RED) {
+            if (viewBox != null && viewBox.width() > 0.0f && viewBox.height() > 0.0f) {
                 RectF rectF2 = new RectF((float) val, (float) val2, (float) val3, (float) val4);
                 PatternView patternView = this.mPattern;
                 canvas.concat(ViewBox.getTransform(viewBox, rectF2, patternView.mAlign, patternView.mMeetOrSlice));
@@ -143,7 +139,7 @@ class Brush {
         }
         int size = this.mColors.size();
         if (size == 0) {
-            FLog.m1331w(ReactConstants.TAG, "Gradient contains no stops");
+            FLog.w("ReactNative", "Gradient contains no stops");
             return;
         }
         int i = size / 2;
@@ -153,7 +149,7 @@ class Brush {
         if (i == 1) {
             int[] iArr4 = {iArr3[0], iArr3[0]};
             float[] fArr4 = {fArr3[0], fArr3[0]};
-            FLog.m1331w(ReactConstants.TAG, "Gradient contains only one stop");
+            FLog.w("ReactNative", "Gradient contains only one stop");
             iArr = iArr4;
             fArr = fArr4;
         } else {
@@ -183,7 +179,7 @@ class Brush {
             double val6 = getVal(this.mPoints[2], d8, f, textSize);
             double d9 = fHeight;
             double val7 = getVal(this.mPoints[3], d9, f, textSize);
-            if (val6 <= AudioStats.AUDIO_AMPLITUDE_NONE || val7 <= AudioStats.AUDIO_AMPLITUDE_NONE) {
+            if (val6 <= 0.0d || val7 <= 0.0d) {
                 fArr2 = new float[]{fArr5[0], fArr5[fArr5.length - 1]};
                 iArr2 = new int[]{iArr5[iArr5.length - 1], iArr5[iArr5.length - 1]};
                 val7 = d9;

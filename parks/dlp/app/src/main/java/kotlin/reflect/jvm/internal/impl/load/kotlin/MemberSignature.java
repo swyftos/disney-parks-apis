@@ -1,6 +1,5 @@
 package kotlin.reflect.jvm.internal.impl.load.kotlin;
 
-import ch.qos.logback.core.CoreConstants;
 import kotlin.NoWhenBranchMatchedException;
 import kotlin.jvm.JvmStatic;
 import kotlin.jvm.internal.DefaultConstructorMarker;
@@ -11,7 +10,7 @@ import kotlin.reflect.jvm.internal.impl.metadata.jvm.deserialization.JvmMemberSi
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class MemberSignature {
 
     @NotNull
@@ -35,7 +34,7 @@ public final class MemberSignature {
 
     @NotNull
     public String toString() {
-        return "MemberSignature(signature=" + this.signature + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+        return "MemberSignature(signature=" + this.signature + ')';
     }
 
     public static final class Companion {
@@ -48,48 +47,49 @@ public final class MemberSignature {
 
         @JvmStatic
         @NotNull
-        public final MemberSignature fromMethod(@NotNull NameResolver nameResolver, @NotNull JvmProtoBuf.JvmMethodSignature signature) {
+        public final MemberSignature fromMethod(@NotNull NameResolver nameResolver, @NotNull JvmProtoBuf.JvmMethodSignature jvmMethodSignature) {
             Intrinsics.checkNotNullParameter(nameResolver, "nameResolver");
-            Intrinsics.checkNotNullParameter(signature, "signature");
-            return fromMethodNameAndDesc(nameResolver.getString(signature.getName()), nameResolver.getString(signature.getDesc()));
+            Intrinsics.checkNotNullParameter(jvmMethodSignature, "signature");
+            return fromMethodNameAndDesc(nameResolver.getString(jvmMethodSignature.getName()), nameResolver.getString(jvmMethodSignature.getDesc()));
         }
 
         @JvmStatic
         @NotNull
-        public final MemberSignature fromMethodNameAndDesc(@NotNull String name, @NotNull String desc) {
-            Intrinsics.checkNotNullParameter(name, "name");
-            Intrinsics.checkNotNullParameter(desc, "desc");
-            return new MemberSignature(name + desc, null);
+        public final MemberSignature fromMethodNameAndDesc(@NotNull String str, @NotNull String str2) {
+            Intrinsics.checkNotNullParameter(str, "name");
+            Intrinsics.checkNotNullParameter(str2, "desc");
+            return new MemberSignature(str + str2, null);
         }
 
         @JvmStatic
         @NotNull
-        public final MemberSignature fromFieldNameAndDesc(@NotNull String name, @NotNull String desc) {
-            Intrinsics.checkNotNullParameter(name, "name");
-            Intrinsics.checkNotNullParameter(desc, "desc");
-            return new MemberSignature(name + '#' + desc, null);
+        public final MemberSignature fromFieldNameAndDesc(@NotNull String str, @NotNull String str2) {
+            Intrinsics.checkNotNullParameter(str, "name");
+            Intrinsics.checkNotNullParameter(str2, "desc");
+            return new MemberSignature(str + '#' + str2, null);
         }
 
+        /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
         @JvmStatic
         @NotNull
-        public final MemberSignature fromJvmMemberSignature(@NotNull JvmMemberSignature signature) {
-            Intrinsics.checkNotNullParameter(signature, "signature");
-            if (signature instanceof JvmMemberSignature.Method) {
-                JvmMemberSignature.Method method = (JvmMemberSignature.Method) signature;
+        public final MemberSignature fromJvmMemberSignature(@NotNull JvmMemberSignature jvmMemberSignature) throws NoWhenBranchMatchedException {
+            Intrinsics.checkNotNullParameter(jvmMemberSignature, "signature");
+            if (jvmMemberSignature instanceof JvmMemberSignature.Method) {
+                JvmMemberSignature.Method method = (JvmMemberSignature.Method) jvmMemberSignature;
                 return fromMethodNameAndDesc(method.getName(), method.getDesc());
             }
-            if (!(signature instanceof JvmMemberSignature.Field)) {
+            if (!(jvmMemberSignature instanceof JvmMemberSignature.Field)) {
                 throw new NoWhenBranchMatchedException();
             }
-            JvmMemberSignature.Field field = (JvmMemberSignature.Field) signature;
+            JvmMemberSignature.Field field = (JvmMemberSignature.Field) jvmMemberSignature;
             return fromFieldNameAndDesc(field.getName(), field.getDesc());
         }
 
         @JvmStatic
         @NotNull
-        public final MemberSignature fromMethodSignatureAndParameterIndex(@NotNull MemberSignature signature, int i) {
-            Intrinsics.checkNotNullParameter(signature, "signature");
-            return new MemberSignature(signature.getSignature() + '@' + i, null);
+        public final MemberSignature fromMethodSignatureAndParameterIndex(@NotNull MemberSignature memberSignature, int i) {
+            Intrinsics.checkNotNullParameter(memberSignature, "signature");
+            return new MemberSignature(memberSignature.getSignature() + '@' + i, null);
         }
     }
 

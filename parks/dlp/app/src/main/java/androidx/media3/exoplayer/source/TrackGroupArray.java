@@ -11,9 +11,8 @@ import com.google.common.base.Function;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Lists;
 import java.util.ArrayList;
-import java.util.Collection;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class TrackGroupArray {
     public static final TrackGroupArray EMPTY = new TrackGroupArray(new TrackGroup[0]);
@@ -28,7 +27,6 @@ public final class TrackGroupArray {
         verifyCorrectness();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public TrackGroup get(int i) {
         return (TrackGroup) this.trackGroups.get(i);
     }
@@ -51,8 +49,7 @@ public final class TrackGroupArray {
     }
 
     public ImmutableList<Integer> getTrackTypes() {
-        return ImmutableList.copyOf((Collection) Lists.transform(this.trackGroups, new Function() { // from class: androidx.media3.exoplayer.source.TrackGroupArray$$ExternalSyntheticLambda0
-            @Override // com.google.common.base.Function
+        return ImmutableList.copyOf(Lists.transform(this.trackGroups, new Function() { // from class: androidx.media3.exoplayer.source.TrackGroupArray$$ExternalSyntheticLambda0
             public final Object apply(Object obj) {
                 return TrackGroupArray.lambda$getTrackTypes$0((TrackGroup) obj);
             }
@@ -80,7 +77,6 @@ public final class TrackGroupArray {
     public Bundle toBundle() {
         Bundle bundle = new Bundle();
         bundle.putParcelableArrayList(FIELD_TRACK_GROUPS, BundleCollectionUtil.toBundleArrayList(this.trackGroups, new Function() { // from class: androidx.media3.exoplayer.source.TrackGroupArray$$ExternalSyntheticLambda1
-            @Override // com.google.common.base.Function
             public final Object apply(Object obj) {
                 return ((TrackGroup) obj).toBundle();
             }
@@ -94,21 +90,19 @@ public final class TrackGroupArray {
             return new TrackGroupArray(new TrackGroup[0]);
         }
         return new TrackGroupArray((TrackGroup[]) BundleCollectionUtil.fromBundleList(new Function() { // from class: androidx.media3.exoplayer.source.TrackGroupArray$$ExternalSyntheticLambda2
-            @Override // com.google.common.base.Function
             public final Object apply(Object obj) {
                 return TrackGroup.fromBundle((Bundle) obj);
             }
         }, parcelableArrayList).toArray(new TrackGroup[0]));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private void verifyCorrectness() {
         int i = 0;
         while (i < this.trackGroups.size()) {
             int i2 = i + 1;
             for (int i3 = i2; i3 < this.trackGroups.size(); i3++) {
                 if (((TrackGroup) this.trackGroups.get(i)).equals(this.trackGroups.get(i3))) {
-                    Log.m227e("TrackGroupArray", "", new IllegalArgumentException("Multiple identical TrackGroups added to one TrackGroupArray."));
+                    Log.e("TrackGroupArray", "", new IllegalArgumentException("Multiple identical TrackGroups added to one TrackGroupArray."));
                 }
             }
             i = i2;

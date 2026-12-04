@@ -6,21 +6,20 @@ import kotlin.collections.AbstractIterator;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class DistinctIterator extends AbstractIterator {
     private final Function1 keySelector;
     private final HashSet observed;
     private final Iterator source;
 
-    public DistinctIterator(Iterator source, Function1 keySelector) {
-        Intrinsics.checkNotNullParameter(source, "source");
-        Intrinsics.checkNotNullParameter(keySelector, "keySelector");
-        this.source = source;
-        this.keySelector = keySelector;
+    public DistinctIterator(Iterator it, Function1 function1) {
+        Intrinsics.checkNotNullParameter(it, "source");
+        Intrinsics.checkNotNullParameter(function1, "keySelector");
+        this.source = it;
+        this.keySelector = function1;
         this.observed = new HashSet();
     }
 
-    @Override // kotlin.collections.AbstractIterator
     protected void computeNext() {
         while (this.source.hasNext()) {
             Object next = this.source.next();

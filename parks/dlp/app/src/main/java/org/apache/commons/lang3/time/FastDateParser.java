@@ -1,7 +1,5 @@
 package org.apache.commons.lang3.time;
 
-import androidx.media3.extractor.p007ts.TsExtractor;
-import ch.qos.logback.core.net.SyslogConstants;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.Serializable;
@@ -34,7 +32,7 @@ import org.apache.commons.lang3.CharUtils;
 import org.apache.commons.lang3.LocaleUtils;
 import org.bouncycastle.asn1.eac.EACTags;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class FastDateParser implements DateParser, Serializable {
     private static final long serialVersionUID = 3;
     private final int century;
@@ -540,9 +538,9 @@ public class FastDateParser implements DateParser, Serializable {
             } else {
                 switch (cCharAt) {
                     case '(':
-                    case ')':
-                    case '*':
-                    case '+':
+                    case EACTags.INTERCHANGE_PROFILE /* 41 */:
+                    case EACTags.CURRENCY_CODE /* 42 */:
+                    case EACTags.DATE_OF_BIRTH /* 43 */:
                         sb.append('\\');
                         break;
                 }
@@ -653,13 +651,13 @@ public class FastDateParser implements DateParser, Serializable {
         if (c != 'y') {
             if (c != 'z') {
                 switch (c) {
-                    case 'D':
+                    case EACTags.APPLICATION_IMAGE /* 68 */:
                         return DAY_OF_YEAR_STRATEGY;
                     case EACTags.DISPLAY_IMAGE /* 69 */:
                         return getLocaleSpecificStrategy(7, calendar);
                     case 'F':
                         return DAY_OF_WEEK_IN_MONTH_STRATEGY;
-                    case 'G':
+                    case EACTags.MESSAGE_REFERENCE /* 71 */:
                         return getLocaleSpecificStrategy(0, calendar);
                     case 'H':
                         return HOUR_OF_DAY_STRATEGY;
@@ -674,9 +672,9 @@ public class FastDateParser implements DateParser, Serializable {
                                 switch (c) {
                                     case 'W':
                                         return WEEK_OF_MONTH_STRATEGY;
-                                    case SyslogConstants.LOG_FTP /* 88 */:
+                                    case 'X':
                                         return ISO8601TimeZoneStrategy.getStrategy(i);
-                                    case TsExtractor.TS_STREAM_TYPE_DVBSUBS /* 89 */:
+                                    case 'Y':
                                         break;
                                     case 'Z':
                                         if (i == 2) {

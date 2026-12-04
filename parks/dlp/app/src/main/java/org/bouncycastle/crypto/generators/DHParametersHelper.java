@@ -2,10 +2,10 @@ package org.bouncycastle.crypto.generators;
 
 import java.math.BigInteger;
 import java.security.SecureRandom;
-import org.bouncycastle.math.p183ec.WNafUtil;
+import org.bouncycastle.math.ec.WNafUtil;
 import org.bouncycastle.util.BigIntegers;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 abstract class DHParametersHelper {
     private static final BigInteger ONE = BigInteger.valueOf(1);
     private static final BigInteger TWO = BigInteger.valueOf(2);

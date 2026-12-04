@@ -16,7 +16,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class MetadataImageReader implements ImageReaderProxy, ForwardingImageProxy.OnImageCloseListener {
     private final List mAcquiredImageProxies;
@@ -233,7 +233,7 @@ public class MetadataImageReader implements ImageReaderProxy, ForwardingImagePro
                     onImageAvailableListener = this.mListener;
                     executor = this.mExecutor;
                 } else {
-                    Logger.m28d("TAG", "Maximum image number reached.");
+                    Logger.d("TAG", "Maximum image number reached.");
                     settableImageProxy.close();
                     onImageAvailableListener = null;
                     executor = null;
@@ -296,7 +296,7 @@ public class MetadataImageReader implements ImageReaderProxy, ForwardingImagePro
                 }
                 int size = this.mPendingImages.size() + this.mMatchedImageProxies.size();
                 if (size >= imageReaderProxy.getMaxImages()) {
-                    Logger.m28d("MetadataImageReader", "Skip to acquire the next image because the acquired image count has reached the max images count.");
+                    Logger.d("MetadataImageReader", "Skip to acquire the next image because the acquired image count has reached the max images count.");
                     return;
                 }
                 do {
@@ -309,7 +309,7 @@ public class MetadataImageReader implements ImageReaderProxy, ForwardingImagePro
                             matchImages();
                         }
                     } catch (IllegalStateException e) {
-                        Logger.m29d("MetadataImageReader", "Failed to acquire next image.", e);
+                        Logger.d("MetadataImageReader", "Failed to acquire next image.", e);
                         imageProxyAcquireNextImage = null;
                     }
                     if (imageProxyAcquireNextImage == null || this.mUnAcquiredAvailableImageCount <= 0) {

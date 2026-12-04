@@ -17,13 +17,13 @@ import java.util.Map;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @Beta
 public abstract class AbstractNetwork<N, E> implements Network<N, E> {
 
-    /* JADX INFO: renamed from: com.google.common.graph.AbstractNetwork$1 */
-    class C40091 extends AbstractGraph {
-        C40091() {
+    /* JADX INFO: renamed from: com.google.common.graph.AbstractNetwork$1, reason: invalid class name */
+    class AnonymousClass1 extends AbstractGraph {
+        AnonymousClass1() {
         }
 
         @Override // com.google.common.graph.BaseGraph, com.google.common.graph.Graph
@@ -36,12 +36,12 @@ public abstract class AbstractNetwork<N, E> implements Network<N, E> {
             if (AbstractNetwork.this.allowsParallelEdges()) {
                 return super.edges();
             }
-            return new AnonymousClass1();
+            return new C00131();
         }
 
-        /* JADX INFO: renamed from: com.google.common.graph.AbstractNetwork$1$1, reason: invalid class name */
-        class AnonymousClass1 extends AbstractSet {
-            AnonymousClass1() {
+        /* JADX INFO: renamed from: com.google.common.graph.AbstractNetwork$1$1, reason: invalid class name and collision with other inner class name */
+        class C00131 extends AbstractSet {
+            C00131() {
             }
 
             @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
@@ -70,7 +70,7 @@ public abstract class AbstractNetwork<N, E> implements Network<N, E> {
                     return false;
                 }
                 EndpointPair<?> endpointPair = (EndpointPair) obj;
-                return C40091.this.isOrderingCompatible(endpointPair) && C40091.this.nodes().contains(endpointPair.nodeU()) && C40091.this.successors(endpointPair.nodeU()).contains(endpointPair.nodeV());
+                return AnonymousClass1.this.isOrderingCompatible(endpointPair) && AnonymousClass1.this.nodes().contains(endpointPair.nodeU()) && AnonymousClass1.this.successors(endpointPair.nodeU()).contains(endpointPair.nodeV());
             }
         }
 
@@ -112,7 +112,7 @@ public abstract class AbstractNetwork<N, E> implements Network<N, E> {
 
     @Override // com.google.common.graph.Network
     public Graph<N> asGraph() {
-        return new C40091();
+        return new AnonymousClass1();
     }
 
     @Override // com.google.common.graph.Network
@@ -136,7 +136,7 @@ public abstract class AbstractNetwork<N, E> implements Network<N, E> {
     @Override // com.google.common.graph.Network
     public Set<E> adjacentEdges(E e) {
         EndpointPair<N> endpointPairIncidentNodes = incidentNodes(e);
-        return (Set<E>) edgeInvalidatableSet(Sets.difference(Sets.union(incidentEdges(endpointPairIncidentNodes.nodeU()), incidentEdges(endpointPairIncidentNodes.nodeV())), ImmutableSet.m1564of((Object) e)), e);
+        return (Set<E>) edgeInvalidatableSet(Sets.difference(Sets.union(incidentEdges(endpointPairIncidentNodes.nodeU()), incidentEdges(endpointPairIncidentNodes.nodeV())), ImmutableSet.of((Object) e)), e);
     }
 
     @Override // com.google.common.graph.Network
@@ -236,7 +236,7 @@ public abstract class AbstractNetwork<N, E> implements Network<N, E> {
     }
 
     protected final <T> Set<T> edgeInvalidatableSet(Set<T> set, final E e) {
-        return InvalidatableSet.m1632of((Set) set, new Supplier() { // from class: com.google.common.graph.AbstractNetwork$$ExternalSyntheticLambda4
+        return InvalidatableSet.of((Set) set, new Supplier() { // from class: com.google.common.graph.AbstractNetwork$$ExternalSyntheticLambda4
             @Override // com.google.common.base.Supplier
             public final Object get() {
                 return this.f$0.lambda$edgeInvalidatableSet$0(e);
@@ -260,7 +260,7 @@ public abstract class AbstractNetwork<N, E> implements Network<N, E> {
     }
 
     protected final <T> Set<T> nodeInvalidatableSet(Set<T> set, final N n) {
-        return InvalidatableSet.m1632of((Set) set, new Supplier() { // from class: com.google.common.graph.AbstractNetwork$$ExternalSyntheticLambda0
+        return InvalidatableSet.of((Set) set, new Supplier() { // from class: com.google.common.graph.AbstractNetwork$$ExternalSyntheticLambda0
             @Override // com.google.common.base.Supplier
             public final Object get() {
                 return this.f$0.lambda$nodeInvalidatableSet$2(n);
@@ -284,7 +284,7 @@ public abstract class AbstractNetwork<N, E> implements Network<N, E> {
     }
 
     protected final <T> Set<T> nodePairInvalidatableSet(Set<T> set, final N n, final N n2) {
-        return InvalidatableSet.m1632of((Set) set, new Supplier() { // from class: com.google.common.graph.AbstractNetwork$$ExternalSyntheticLambda2
+        return InvalidatableSet.of((Set) set, new Supplier() { // from class: com.google.common.graph.AbstractNetwork$$ExternalSyntheticLambda2
             @Override // com.google.common.base.Supplier
             public final Object get() {
                 return this.f$0.lambda$nodePairInvalidatableSet$4(n, n2);

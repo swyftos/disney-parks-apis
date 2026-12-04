@@ -1,6 +1,6 @@
 package com.amazonaws.metrics;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class SimpleMetricType implements MetricType {
     @Override // com.amazonaws.metrics.MetricType
     public abstract String name();

@@ -4,7 +4,7 @@ import io.reactivex.annotations.Nullable;
 import io.reactivex.internal.fuseable.SimplePlainQueue;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class MpscLinkedQueue<T> implements SimplePlainQueue<T> {
     private final AtomicReference producerNode = new AtomicReference();
     private final AtomicReference consumerNode = new AtomicReference();

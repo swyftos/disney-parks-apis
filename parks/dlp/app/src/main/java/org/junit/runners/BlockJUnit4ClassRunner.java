@@ -32,7 +32,7 @@ import org.junit.runners.model.TestClass;
 import org.junit.validator.PublicClassValidator;
 import org.junit.validator.TestClassValidator;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class BlockJUnit4ClassRunner extends ParentRunner<FrameworkMethod> {
     private final ConcurrentMap methodDescriptions;
     private static TestClassValidator PUBLIC_CLASS_VALIDATOR = new PublicClassValidator();
@@ -268,9 +268,9 @@ public class BlockJUnit4ClassRunner extends ParentRunner<FrameworkMethod> {
         @Override // org.junit.runners.model.MemberValueConsumer
         public void accept(FrameworkMember frameworkMember, Object obj) {
             RuleContainer ruleContainer;
-            Rule rule = (Rule) frameworkMember.getAnnotation(Rule.class);
-            if (rule != null && (ruleContainer = (RuleContainer) BlockJUnit4ClassRunner.CURRENT_RULE_CONTAINER.get()) != null) {
-                ruleContainer.setOrder(obj, rule.order());
+            Rule annotation = frameworkMember.getAnnotation(Rule.class);
+            if (annotation != null && (ruleContainer = (RuleContainer) BlockJUnit4ClassRunner.CURRENT_RULE_CONTAINER.get()) != null) {
+                ruleContainer.setOrder(obj, annotation.order());
             }
             this.result.add(obj);
         }

@@ -4,7 +4,7 @@ import java.util.concurrent.AbstractExecutorService;
 import java.util.concurrent.Callable;
 import java.util.concurrent.RunnableFuture;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class AbstractListeningExecutorService extends AbstractExecutorService implements ListeningExecutorService {
     @Override // java.util.concurrent.AbstractExecutorService
     protected final <T> RunnableFuture<T> newTaskFor(Runnable runnable, T t) {

@@ -10,7 +10,7 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.jsontype.
 import java.io.IOException;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class ValueNode extends BaseJsonNode {
     @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.node.BaseJsonNode, io.cucumber.datatable.dependency.com.fasterxml.jackson.core.TreeNode
     public abstract JsonToken asToken();

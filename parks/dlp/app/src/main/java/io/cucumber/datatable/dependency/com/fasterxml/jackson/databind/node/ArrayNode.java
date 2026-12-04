@@ -16,9 +16,8 @@ import java.util.Collection;
 import java.util.Comparator;
 import java.util.Iterator;
 import java.util.List;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class ArrayNode extends ContainerNode<ArrayNode> {
     private final List _children;
 
@@ -501,7 +500,7 @@ public class ArrayNode extends ContainerNode<ArrayNode> {
     @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.JsonNode
     public String toString() {
         StringBuilder sb = new StringBuilder((size() << 4) + 16);
-        sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+        sb.append('[');
         int size = this._children.size();
         for (int i = 0; i < size; i++) {
             if (i > 0) {
@@ -509,7 +508,7 @@ public class ArrayNode extends ContainerNode<ArrayNode> {
             }
             sb.append(((JsonNode) this._children.get(i)).toString());
         }
-        sb.append(AbstractJsonLexerKt.END_LIST);
+        sb.append(']');
         return sb.toString();
     }
 

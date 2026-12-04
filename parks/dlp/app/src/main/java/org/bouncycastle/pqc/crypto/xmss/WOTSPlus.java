@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class WOTSPlus {
     private final KeyedHashFunctions khf;
     private final WOTSPlusParameters params;
@@ -51,7 +51,7 @@ final class WOTSPlus {
         for (int i4 = 0; i4 < treeDigestSize; i4++) {
             bArr2[i4] = (byte) (bArrChain[i4] ^ bArrPRF2[i4]);
         }
-        return this.khf.m2111F(bArrPRF, bArr2);
+        return this.khf.F(bArrPRF, bArr2);
     }
 
     private List convertToBaseW(byte[] bArr, int i, int i2) {

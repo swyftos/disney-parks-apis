@@ -15,7 +15,7 @@ import java.util.concurrent.LinkedBlockingQueue;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class FlowableBlockingSubscribe {
     public static <T> void subscribe(Publisher<? extends T> publisher, Subscriber<? super T> subscriber) {
         LinkedBlockingQueue linkedBlockingQueue = new LinkedBlockingQueue();

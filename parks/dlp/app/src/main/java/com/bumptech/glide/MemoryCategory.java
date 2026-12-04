@@ -1,6 +1,6 @@
 package com.bumptech.glide;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public enum MemoryCategory {
     LOW(0.5f),
     NORMAL(1.0f),

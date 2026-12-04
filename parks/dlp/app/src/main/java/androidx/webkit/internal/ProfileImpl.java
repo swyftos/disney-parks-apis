@@ -8,7 +8,7 @@ import androidx.annotation.NonNull;
 import androidx.webkit.Profile;
 import org.chromium.support_lib_boundary.ProfileBoundaryInterface;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ProfileImpl implements Profile {
     private final ProfileBoundaryInterface mProfileImpl;
 

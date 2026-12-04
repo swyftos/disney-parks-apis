@@ -1,6 +1,6 @@
 package io.reactivex.processors;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import io.reactivex.annotations.CheckReturnValue;
 import io.reactivex.annotations.NonNull;
 import io.reactivex.annotations.Nullable;
@@ -18,10 +18,11 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReadWriteLock;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
+import kotlin.jvm.internal.LongCompanionObject;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class BehaviorProcessor<T> extends FlowableProcessor<T> {
     long index;
     final ReadWriteLock lock;
@@ -88,7 +89,7 @@ public final class BehaviorProcessor<T> extends FlowableProcessor<T> {
         if (this.terminalEvent.get() != null) {
             subscription.cancel();
         } else {
-            subscription.request(Long.MAX_VALUE);
+            subscription.request(LongCompanionObject.MAX_VALUE);
         }
     }
 
@@ -108,7 +109,7 @@ public final class BehaviorProcessor<T> extends FlowableProcessor<T> {
     @Override // org.reactivestreams.Subscriber
     public void onError(Throwable th) {
         ObjectHelper.requireNonNull(th, "onError called with null. Null values are generally not allowed in 2.x operators and sources.");
-        if (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.terminalEvent, null, th)) {
+        if (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.terminalEvent, (Object) null, th)) {
             RxJavaPlugins.onError(th);
             return;
         }
@@ -120,7 +121,7 @@ public final class BehaviorProcessor<T> extends FlowableProcessor<T> {
 
     @Override // org.reactivestreams.Subscriber
     public void onComplete() {
-        if (PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.terminalEvent, null, ExceptionHelper.TERMINATED)) {
+        if (PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.terminalEvent, (Object) null, ExceptionHelper.TERMINATED)) {
             Object objComplete = NotificationLite.complete();
             for (BehaviorSubscription behaviorSubscription : terminate(objComplete)) {
                 behaviorSubscription.emitNext(objComplete, this.index);
@@ -230,7 +231,7 @@ public final class BehaviorProcessor<T> extends FlowableProcessor<T> {
             behaviorSubscriptionArr2 = new BehaviorSubscription[length + 1];
             System.arraycopy(behaviorSubscriptionArr, 0, behaviorSubscriptionArr2, 0, length);
             behaviorSubscriptionArr2[length] = behaviorSubscription;
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.subscribers, behaviorSubscriptionArr, behaviorSubscriptionArr2));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.subscribers, behaviorSubscriptionArr, behaviorSubscriptionArr2));
         return true;
     }
 
@@ -265,7 +266,7 @@ public final class BehaviorProcessor<T> extends FlowableProcessor<T> {
                 System.arraycopy(behaviorSubscriptionArr, i + 1, behaviorSubscriptionArr3, i, (length - i) - 1);
                 behaviorSubscriptionArr2 = behaviorSubscriptionArr3;
             }
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.subscribers, behaviorSubscriptionArr, behaviorSubscriptionArr2));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.subscribers, behaviorSubscriptionArr, behaviorSubscriptionArr2));
     }
 
     BehaviorSubscription[] terminate(Object obj) {
@@ -396,7 +397,7 @@ public final class BehaviorProcessor<T> extends FlowableProcessor<T> {
             long j = get();
             if (j != 0) {
                 this.downstream.onNext(NotificationLite.getValue(obj));
-                if (j == Long.MAX_VALUE) {
+                if (j == LongCompanionObject.MAX_VALUE) {
                     return false;
                 }
                 decrementAndGet();

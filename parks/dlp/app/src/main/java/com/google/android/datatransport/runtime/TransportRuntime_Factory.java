@@ -7,7 +7,7 @@ import com.google.android.datatransport.runtime.scheduling.jobscheduling.WorkIni
 import com.google.android.datatransport.runtime.time.Clock;
 import javax.inject.Provider;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class TransportRuntime_Factory implements Factory<TransportRuntime> {
     private final Provider eventClockProvider;
     private final Provider initializerProvider;
@@ -23,10 +23,9 @@ public final class TransportRuntime_Factory implements Factory<TransportRuntime>
         this.initializerProvider = provider5;
     }
 
-    @Override // javax.inject.Provider
-    /* JADX INFO: renamed from: get */
-    public TransportRuntime get2() {
-        return newInstance((Clock) this.eventClockProvider.get2(), (Clock) this.uptimeClockProvider.get2(), (Scheduler) this.schedulerProvider.get2(), (Uploader) this.uploaderProvider.get2(), (WorkInitializer) this.initializerProvider.get2());
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public TransportRuntime m1767get() {
+        return newInstance((Clock) this.eventClockProvider.get(), (Clock) this.uptimeClockProvider.get(), (Scheduler) this.schedulerProvider.get(), (Uploader) this.uploaderProvider.get(), (WorkInitializer) this.initializerProvider.get());
     }
 
     public static TransportRuntime_Factory create(Provider<Clock> provider, Provider<Clock> provider2, Provider<Scheduler> provider3, Provider<Uploader> provider4, Provider<WorkInitializer> provider5) {

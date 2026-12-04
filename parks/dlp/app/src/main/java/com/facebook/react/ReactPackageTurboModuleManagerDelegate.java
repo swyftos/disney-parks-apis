@@ -19,7 +19,7 @@ import java.util.List;
 import java.util.Map;
 import javax.inject.Provider;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class ReactPackageTurboModuleManagerDelegate extends TurboModuleManagerDelegate {
     private final List<ModuleProvider> mModuleProviders;
     private final Map<ModuleProvider, Map<String, ReactModuleInfo>> mPackageModuleInfos;
@@ -112,7 +112,7 @@ public abstract class ReactPackageTurboModuleManagerDelegate extends TurboModule
     public static /* synthetic */ NativeModule lambda$initialize$1(Map map, String str) {
         Provider provider = (Provider) map.get(str);
         if (provider != null) {
-            return (NativeModule) provider.get2();
+            return (NativeModule) provider.get();
         }
         return null;
     }

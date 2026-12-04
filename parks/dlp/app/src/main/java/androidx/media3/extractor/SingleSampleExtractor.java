@@ -1,6 +1,6 @@
 package androidx.media3.extractor;
 
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.DataReader;
 import androidx.media3.common.Format;
 import androidx.media3.common.util.Assertions;
@@ -8,7 +8,7 @@ import androidx.media3.common.util.ParsableByteArray;
 import androidx.media3.common.util.UnstableApi;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class SingleSampleExtractor implements Extractor {
     public static final int IMAGE_TRACK_ID = 1024;
@@ -81,7 +81,7 @@ public final class SingleSampleExtractor implements Extractor {
         this.trackOutput = trackOutputTrack;
         trackOutputTrack.format(new Format.Builder().setSampleMimeType(str).build());
         this.extractorOutput.endTracks();
-        this.extractorOutput.seekMap(new SingleSampleSeekMap(C0740C.TIME_UNSET));
+        this.extractorOutput.seekMap(new SingleSampleSeekMap(C.TIME_UNSET));
         this.state = 1;
     }
 }

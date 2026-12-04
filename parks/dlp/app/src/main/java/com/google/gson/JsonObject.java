@@ -5,7 +5,7 @@ import com.google.gson.internal.LinkedTreeMap;
 import java.util.Map;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class JsonObject extends JsonElement {
     private final LinkedTreeMap members = new LinkedTreeMap(false);
 
@@ -43,8 +43,8 @@ public final class JsonObject extends JsonElement {
         add(str, bool == null ? JsonNull.INSTANCE : new JsonPrimitive(bool));
     }
 
-    public void addProperty(String str, Character ch2) {
-        add(str, ch2 == null ? JsonNull.INSTANCE : new JsonPrimitive(ch2));
+    public void addProperty(String str, Character ch) {
+        add(str, ch == null ? JsonNull.INSTANCE : new JsonPrimitive(ch));
     }
 
     public Set<Map.Entry<String, JsonElement>> entrySet() {

@@ -8,7 +8,7 @@ import androidx.annotation.RestrictTo;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @RequiresApi(api = 30)
 @RestrictTo({RestrictTo.Scope.LIBRARY})
 public final class VersionUtils {

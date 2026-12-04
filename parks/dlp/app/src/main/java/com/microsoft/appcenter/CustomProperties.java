@@ -1,12 +1,13 @@
 package com.microsoft.appcenter;
 
+import com.google.mlkit.vision.barcode.common.Barcode;
 import com.microsoft.appcenter.utils.AppCenterLog;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class CustomProperties {
     private static final Pattern KEY_PATTERN = Pattern.compile("^[a-zA-Z][a-zA-Z0-9]*$");
     private final Map mProperties = new HashMap();
@@ -72,7 +73,7 @@ public class CustomProperties {
             return false;
         }
         if (str.length() > 128) {
-            AppCenterLog.error("AppCenter", "Custom property \"" + str + "\" length cannot be longer than 128 characters.");
+            AppCenterLog.error("AppCenter", "Custom property \"" + str + "\" length cannot be longer than " + Barcode.FORMAT_ITF + " characters.");
             return false;
         }
         if (!this.mProperties.containsKey(str)) {
@@ -90,7 +91,7 @@ public class CustomProperties {
         if (str2.length() <= 128) {
             return true;
         }
-        AppCenterLog.error("AppCenter", "Custom property \"" + str + "\" value length cannot be longer than 128 characters.");
+        AppCenterLog.error("AppCenter", "Custom property \"" + str + "\" value length cannot be longer than " + Barcode.FORMAT_ITF + " characters.");
         return false;
     }
 

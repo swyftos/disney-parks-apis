@@ -2,7 +2,7 @@ package androidx.media3.exoplayer;
 
 import android.os.Looper;
 import androidx.annotation.Nullable;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.IllegalSeekPositionException;
 import androidx.media3.common.Timeline;
 import androidx.media3.common.util.Assertions;
@@ -11,7 +11,7 @@ import androidx.media3.common.util.UnstableApi;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.util.concurrent.TimeoutException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class PlayerMessage {
     private final Clock clock;
@@ -26,7 +26,7 @@ public final class PlayerMessage {
     private final Target target;
     private final Timeline timeline;
     private int type;
-    private long positionMs = C0740C.TIME_UNSET;
+    private long positionMs = C.TIME_UNSET;
     private boolean deleteAfterDelivery = true;
 
     public interface Sender {
@@ -102,7 +102,7 @@ public final class PlayerMessage {
     @CanIgnoreReturnValue
     public PlayerMessage setPosition(int i, long j) {
         Assertions.checkState(!this.isSent);
-        Assertions.checkArgument(j != C0740C.TIME_UNSET);
+        Assertions.checkArgument(j != C.TIME_UNSET);
         if (i < 0 || (!this.timeline.isEmpty() && i >= this.timeline.getWindowCount())) {
             throw new IllegalSeekPositionException(this.timeline, i, j);
         }
@@ -129,7 +129,7 @@ public final class PlayerMessage {
     @CanIgnoreReturnValue
     public PlayerMessage send() {
         Assertions.checkState(!this.isSent);
-        if (this.positionMs == C0740C.TIME_UNSET) {
+        if (this.positionMs == C.TIME_UNSET) {
             Assertions.checkArgument(this.deleteAfterDelivery);
         }
         this.isSent = true;

@@ -1,5 +1,6 @@
 package org.bouncycastle.jcajce.provider.digest;
 
+import org.bouncycastle.asn1.eac.CertificateHolderAuthorization;
 import org.bouncycastle.asn1.iana.IANAObjectIdentifiers;
 import org.bouncycastle.crypto.CipherKeyGenerator;
 import org.bouncycastle.crypto.digests.TigerDigest;
@@ -9,7 +10,7 @@ import org.bouncycastle.jcajce.provider.symmetric.util.BaseKeyGenerator;
 import org.bouncycastle.jcajce.provider.symmetric.util.BaseMac;
 import org.bouncycastle.jcajce.provider.symmetric.util.PBESecretKeyFactory;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class Tiger {
 
     public static class Digest extends BCMessageDigest implements Cloneable {
@@ -33,7 +34,7 @@ public class Tiger {
 
     public static class KeyGenerator extends BaseKeyGenerator {
         public KeyGenerator() {
-            super("HMACTIGER", 192, new CipherKeyGenerator());
+            super("HMACTIGER", CertificateHolderAuthorization.CVCA, new CipherKeyGenerator());
         }
     }
 
@@ -56,13 +57,13 @@ public class Tiger {
 
     public static class PBEWithHashMac extends BaseMac {
         public PBEWithHashMac() {
-            super(new HMac(new TigerDigest()), 2, 3, 192);
+            super(new HMac(new TigerDigest()), 2, 3, CertificateHolderAuthorization.CVCA);
         }
     }
 
     public static class PBEWithMacKeyFactory extends PBESecretKeyFactory {
         public PBEWithMacKeyFactory() {
-            super("PBEwithHmacTiger", null, false, 2, 3, 192, 0);
+            super("PBEwithHmacTiger", null, false, 2, 3, CertificateHolderAuthorization.CVCA, 0);
         }
     }
 

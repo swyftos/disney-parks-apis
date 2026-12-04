@@ -15,7 +15,7 @@ import kotlin.reflect.jvm.internal.impl.descriptors.TypeParameterDescriptor;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class TypeAliasExpansion {
 
     @NotNull
@@ -47,20 +47,20 @@ public final class TypeAliasExpansion {
     }
 
     @Nullable
-    public final TypeProjection getReplacement(@NotNull TypeConstructor constructor) {
-        Intrinsics.checkNotNullParameter(constructor, "constructor");
-        ClassifierDescriptor classifierDescriptorMo5739getDeclarationDescriptor = constructor.mo5739getDeclarationDescriptor();
-        if (classifierDescriptorMo5739getDeclarationDescriptor instanceof TypeParameterDescriptor) {
-            return (TypeProjection) this.mapping.get(classifierDescriptorMo5739getDeclarationDescriptor);
+    public final TypeProjection getReplacement(@NotNull TypeConstructor typeConstructor) {
+        Intrinsics.checkNotNullParameter(typeConstructor, "constructor");
+        ClassifierDescriptor classifierDescriptorMo32getDeclarationDescriptor = typeConstructor.mo32getDeclarationDescriptor();
+        if (classifierDescriptorMo32getDeclarationDescriptor instanceof TypeParameterDescriptor) {
+            return (TypeProjection) this.mapping.get(classifierDescriptorMo32getDeclarationDescriptor);
         }
         return null;
     }
 
-    public final boolean isRecursion(@NotNull TypeAliasDescriptor descriptor) {
-        Intrinsics.checkNotNullParameter(descriptor, "descriptor");
-        if (!Intrinsics.areEqual(this.descriptor, descriptor)) {
+    public final boolean isRecursion(@NotNull TypeAliasDescriptor typeAliasDescriptor) {
+        Intrinsics.checkNotNullParameter(typeAliasDescriptor, "descriptor");
+        if (!Intrinsics.areEqual(this.descriptor, typeAliasDescriptor)) {
             TypeAliasExpansion typeAliasExpansion = this.parent;
-            if (!(typeAliasExpansion != null ? typeAliasExpansion.isRecursion(descriptor) : false)) {
+            if (!(typeAliasExpansion != null ? typeAliasExpansion.isRecursion(typeAliasDescriptor) : false)) {
                 return false;
             }
         }
@@ -77,9 +77,9 @@ public final class TypeAliasExpansion {
         }
 
         @NotNull
-        public final TypeAliasExpansion create(@Nullable TypeAliasExpansion typeAliasExpansion, @NotNull TypeAliasDescriptor typeAliasDescriptor, @NotNull List<? extends TypeProjection> arguments) {
+        public final TypeAliasExpansion create(@Nullable TypeAliasExpansion typeAliasExpansion, @NotNull TypeAliasDescriptor typeAliasDescriptor, @NotNull List<? extends TypeProjection> list) {
             Intrinsics.checkNotNullParameter(typeAliasDescriptor, "typeAliasDescriptor");
-            Intrinsics.checkNotNullParameter(arguments, "arguments");
+            Intrinsics.checkNotNullParameter(list, "arguments");
             List<TypeParameterDescriptor> parameters = typeAliasDescriptor.getTypeConstructor().getParameters();
             Intrinsics.checkNotNullExpressionValue(parameters, "getParameters(...)");
             ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(parameters, 10));
@@ -87,7 +87,7 @@ public final class TypeAliasExpansion {
             while (it.hasNext()) {
                 arrayList.add(((TypeParameterDescriptor) it.next()).getOriginal());
             }
-            return new TypeAliasExpansion(typeAliasExpansion, typeAliasDescriptor, arguments, MapsKt.toMap(CollectionsKt.zip(arrayList, arguments)), null);
+            return new TypeAliasExpansion(typeAliasExpansion, typeAliasDescriptor, list, MapsKt.toMap(CollectionsKt.zip(arrayList, list)), null);
         }
     }
 }

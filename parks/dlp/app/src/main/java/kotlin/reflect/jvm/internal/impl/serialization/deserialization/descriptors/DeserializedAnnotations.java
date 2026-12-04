@@ -16,21 +16,21 @@ import kotlin.reflect.jvm.internal.impl.storage.StorageManager;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class DeserializedAnnotations implements Annotations {
     static final /* synthetic */ KProperty[] $$delegatedProperties = {Reflection.property1(new PropertyReference1Impl(Reflection.getOrCreateKotlinClass(DeserializedAnnotations.class), "annotations", "getAnnotations()Ljava/util/List;"))};
     private final NotNullLazyValue annotations$delegate;
 
-    public DeserializedAnnotations(@NotNull StorageManager storageManager, @NotNull Function0<? extends List<? extends AnnotationDescriptor>> compute) {
+    public DeserializedAnnotations(@NotNull StorageManager storageManager, @NotNull Function0<? extends List<? extends AnnotationDescriptor>> function0) {
         Intrinsics.checkNotNullParameter(storageManager, "storageManager");
-        Intrinsics.checkNotNullParameter(compute, "compute");
-        this.annotations$delegate = storageManager.createLazyValue(compute);
+        Intrinsics.checkNotNullParameter(function0, "compute");
+        this.annotations$delegate = storageManager.createLazyValue(function0);
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.descriptors.annotations.Annotations
     @Nullable
     /* JADX INFO: renamed from: findAnnotation */
-    public AnnotationDescriptor mo5734findAnnotation(@NotNull FqName fqName) {
+    public AnnotationDescriptor mo18findAnnotation(@NotNull FqName fqName) {
         return Annotations.DefaultImpls.findAnnotation(this, fqName);
     }
 

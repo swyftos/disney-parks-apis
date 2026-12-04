@@ -1,9 +1,6 @@
 package org.picocontainer.classname;
 
-import androidx.constraintlayout.core.motion.utils.TypedValues;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
-import com.microsoft.appcenter.ingestion.models.properties.DoubleTypedProperty;
-import com.microsoft.appcenter.ingestion.models.properties.LongTypedProperty;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonPointer;
 import java.io.File;
 import java.io.IOException;
 import java.lang.annotation.Annotation;
@@ -41,8 +38,9 @@ import org.picocontainer.behaviors.Caching;
 import org.picocontainer.containers.AbstractDelegatingMutablePicoContainer;
 import org.picocontainer.lifecycle.LifecycleState;
 import org.picocontainer.security.CustomPermissionsURLClassLoader;
+import org.slf4j.Marker;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class DefaultClassLoadingPicoContainer extends AbstractDelegatingMutablePicoContainer implements ClassLoadingPicoContainer, ComponentMonitorStrategy {
     private static final transient Map primitiveNameToBoxedName;
     private final transient List classPathElements;
@@ -61,9 +59,9 @@ public class DefaultClassLoadingPicoContainer extends AbstractDelegatingMutableP
         map.put("int", Integer.class.getName());
         map.put("byte", Byte.class.getName());
         map.put("short", Short.class.getName());
-        map.put(LongTypedProperty.TYPE, Long.class.getName());
-        map.put(TypedValues.Custom.S_FLOAT, Float.class.getName());
-        map.put(DoubleTypedProperty.TYPE, Double.class.getName());
+        map.put("long", Long.class.getName());
+        map.put("float", Float.class.getName());
+        map.put("double", Double.class.getName());
         map.put("boolean", Boolean.class.getName());
     }
 
@@ -175,7 +173,7 @@ public class DefaultClassLoadingPicoContainer extends AbstractDelegatingMutableP
         if (component != null) {
             return component;
         }
-        if (obj.toString().startsWith("*")) {
+        if (obj.toString().startsWith(Marker.ANY_MARKER)) {
             String strSubstring = obj.toString().substring(1);
             Iterator<ComponentAdapter<?>> it = getComponentAdapters().iterator();
             while (it.hasNext()) {
@@ -355,8 +353,7 @@ public class DefaultClassLoadingPicoContainer extends AbstractDelegatingMutableP
     }
 
     @Override // org.picocontainer.containers.AbstractDelegatingMutablePicoContainer, org.picocontainer.MutablePicoContainer
-    /* JADX INFO: renamed from: as */
-    public MutablePicoContainer mo2129as(Properties... propertiesArr) {
+    public MutablePicoContainer as(Properties... propertiesArr) {
         return new AsPropertiesPicoContainer(propertiesArr);
     }
 
@@ -376,7 +373,7 @@ public class DefaultClassLoadingPicoContainer extends AbstractDelegatingMutableP
         }
 
         public AsPropertiesPicoContainer(Properties... propertiesArr) {
-            this.delegate = DefaultClassLoadingPicoContainer.this.getDelegate().mo2129as(propertiesArr);
+            this.delegate = DefaultClassLoadingPicoContainer.this.getDelegate().as(propertiesArr);
         }
 
         @Override // org.picocontainer.classname.ClassLoadingPicoContainer
@@ -454,8 +451,7 @@ public class DefaultClassLoadingPicoContainer extends AbstractDelegatingMutableP
         }
 
         @Override // org.picocontainer.MutablePicoContainer
-        /* JADX INFO: renamed from: as */
-        public MutablePicoContainer mo2129as(Properties... propertiesArr) {
+        public MutablePicoContainer as(Properties... propertiesArr) {
             return DefaultClassLoadingPicoContainer.this.new AsPropertiesPicoContainer(propertiesArr);
         }
 
@@ -552,7 +548,7 @@ public class DefaultClassLoadingPicoContainer extends AbstractDelegatingMutableP
 
     public int visit(ClassName className, String str, boolean z, ClassVisitor classVisitor) {
         Class clsLoadClass = loadClass(className);
-        String strReplace = clsLoadClass.getPackage().getName().replace(InstructionFileId.DOT, "/");
+        String strReplace = clsLoadClass.getPackage().getName().replace(".", "/");
         CodeSource codeSource = clsLoadClass.getProtectionDomain().getCodeSource();
         if (codeSource == null) {
             throw new PicoCompositionException("no codesource for " + ((Object) className));
@@ -578,7 +574,7 @@ public class DefaultClassLoadingPicoContainer extends AbstractDelegatingMutableP
                         System.out.println();
                     }
                     if (strSubstring.split("/").length == 1 || z) {
-                        iVisit = visit(str, pattern, classVisitor, iVisit, name.replace("/", InstructionFileId.DOT), null);
+                        iVisit = visit(str, pattern, classVisitor, iVisit, name.replace("/", "."), null);
                     }
                 }
             }
@@ -596,7 +592,7 @@ public class DefaultClassLoadingPicoContainer extends AbstractDelegatingMutableP
         int iVisit = 0;
         for (File file2 : fileArrListFiles) {
             if (!file2.isDirectory()) {
-                iVisit = visit(str, pattern, classVisitor, iVisit, file2.getName(), file2.getAbsolutePath().replace(File.separatorChar, '/'));
+                iVisit = visit(str, pattern, classVisitor, iVisit, file2.getName(), file2.getAbsolutePath().replace(File.separatorChar, JsonPointer.SEPARATOR));
             } else if (z) {
                 iVisit += visit(file2, str, pattern, z, classVisitor);
             }
@@ -611,7 +607,7 @@ public class DefaultClassLoadingPicoContainer extends AbstractDelegatingMutableP
         }
         if (str3 != null) {
             String strSubstring2 = str3.substring(str3.indexOf(str));
-            strSubstring = strSubstring2.substring(0, strSubstring2.indexOf(".class")).replace('/', '.');
+            strSubstring = strSubstring2.substring(0, strSubstring2.indexOf(".class")).replace(JsonPointer.SEPARATOR, '.');
         } else {
             strSubstring = str2.substring(0, str2.indexOf(".class"));
         }

@@ -7,7 +7,7 @@ import com.facebook.react.bridge.ReactMethod;
 import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class RNGetRandomValuesModule extends ReactContextBaseJavaModule {
     private final ReactApplicationContext reactContext;
 
@@ -16,7 +16,6 @@ public class RNGetRandomValuesModule extends ReactContextBaseJavaModule {
         this.reactContext = reactApplicationContext;
     }
 
-    @Override // com.facebook.react.bridge.NativeModule
     public String getName() {
         return "RNGetRandomValues";
     }

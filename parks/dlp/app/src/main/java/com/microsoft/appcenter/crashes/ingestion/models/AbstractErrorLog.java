@@ -9,27 +9,25 @@ import org.json.JSONException;
 import org.json.JSONObject;
 import org.json.JSONStringer;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public abstract class AbstractErrorLog extends AbstractLog {
     private Date appLaunchTimestamp;
     private String architecture;
     private Long errorThreadId;
     private String errorThreadName;
     private Boolean fatal;
-
-    /* JADX INFO: renamed from: id */
-    private UUID f3659id;
+    private UUID id;
     private Integer parentProcessId;
     private String parentProcessName;
     private Integer processId;
     private String processName;
 
     public UUID getId() {
-        return this.f3659id;
+        return this.id;
     }
 
     public void setId(UUID uuid) {
-        this.f3659id = uuid;
+        this.id = uuid;
     }
 
     public Integer getProcessId() {
@@ -143,8 +141,8 @@ public abstract class AbstractErrorLog extends AbstractLog {
             return false;
         }
         AbstractErrorLog abstractErrorLog = (AbstractErrorLog) obj;
-        UUID uuid = this.f3659id;
-        if (uuid == null ? abstractErrorLog.f3659id != null : !uuid.equals(abstractErrorLog.f3659id)) {
+        UUID uuid = this.id;
+        if (uuid == null ? abstractErrorLog.id != null : !uuid.equals(abstractErrorLog.id)) {
             return false;
         }
         Integer num = this.processId;
@@ -189,7 +187,7 @@ public abstract class AbstractErrorLog extends AbstractLog {
     @Override // com.microsoft.appcenter.ingestion.models.AbstractLog
     public int hashCode() {
         int iHashCode = super.hashCode() * 31;
-        UUID uuid = this.f3659id;
+        UUID uuid = this.id;
         int iHashCode2 = (iHashCode + (uuid != null ? uuid.hashCode() : 0)) * 31;
         Integer num = this.processId;
         int iHashCode3 = (iHashCode2 + (num != null ? num.hashCode() : 0)) * 31;

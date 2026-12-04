@@ -8,25 +8,18 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.annotation.RestrictTo;
-import androidx.core.view.GravityCompat;
 import com.google.android.material.R;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RequiresApi(21)
 public final class MaterialSharedAxis extends MaterialVisibility {
     private static final int DEFAULT_THEMED_DURATION_ATTR = R.attr.motionDurationLong1;
     private static final int DEFAULT_THEMED_EASING_ATTR = R.attr.motionEasingEmphasizedInterpolator;
-
-    /* JADX INFO: renamed from: X */
-    public static final int f3518X = 0;
-
-    /* JADX INFO: renamed from: Y */
-    public static final int f3519Y = 1;
-
-    /* JADX INFO: renamed from: Z */
-    public static final int f3520Z = 2;
+    public static final int X = 0;
+    public static final int Y = 1;
+    public static final int Z = 2;
     private final int axis;
     private final boolean forward;
 
@@ -93,7 +86,7 @@ public final class MaterialSharedAxis extends MaterialVisibility {
 
     private static VisibilityAnimatorProvider createPrimaryAnimatorProvider(int i, boolean z) {
         if (i == 0) {
-            return new SlideDistanceProvider(z ? GravityCompat.END : GravityCompat.START);
+            return new SlideDistanceProvider(z ? 8388613 : 8388611);
         }
         if (i == 1) {
             return new SlideDistanceProvider(z ? 80 : 48);

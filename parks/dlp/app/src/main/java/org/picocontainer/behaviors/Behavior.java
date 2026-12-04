@@ -3,7 +3,7 @@ package org.picocontainer.behaviors;
 import org.picocontainer.ComponentAdapter;
 import org.picocontainer.ObjectReference;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class Behavior {
     public static final org.picocontainer.Behavior cached(ComponentAdapter componentAdapter) {
         return new Cached(componentAdapter);

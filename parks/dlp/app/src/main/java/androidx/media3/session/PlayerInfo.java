@@ -7,7 +7,7 @@ import androidx.annotation.FloatRange;
 import androidx.annotation.Nullable;
 import androidx.camera.video.AudioStats;
 import androidx.media3.common.AudioAttributes;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.DeviceInfo;
 import androidx.media3.common.MediaItem;
 import androidx.media3.common.MediaMetadata;
@@ -25,7 +25,7 @@ import androidx.media3.common.util.Util;
 import com.google.common.base.Objects;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class PlayerInfo {
     public static final PlayerInfo DEFAULT;
     private static final String FIELD_AUDIO_ATTRIBUTES;
@@ -132,7 +132,7 @@ class PlayerInfo {
         }
 
         public int hashCode() {
-            return Objects.hashCode(Boolean.valueOf(this.isTimelineExcluded), Boolean.valueOf(this.areCurrentTracksExcluded));
+            return Objects.hashCode(new Object[]{Boolean.valueOf(this.isTimelineExcluded), Boolean.valueOf(this.areCurrentTracksExcluded)});
         }
     }
 
@@ -282,7 +282,7 @@ class PlayerInfo {
         }
 
         @CanIgnoreReturnValue
-        public Builder setVolume(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d) float f) {
+        public Builder setVolume(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 1.0d) float f) {
             this.volume = f;
             return this;
         }
@@ -402,7 +402,7 @@ class PlayerInfo {
         VideoSize videoSize = VideoSize.UNKNOWN;
         Timeline timeline = Timeline.EMPTY;
         MediaMetadata mediaMetadata = MediaMetadata.EMPTY;
-        DEFAULT = new PlayerInfo(null, 0, sessionPositionInfo, positionInfo, positionInfo, 0, playbackParameters, 0, false, videoSize, timeline, 0, mediaMetadata, 1.0f, AudioAttributes.DEFAULT, CueGroup.EMPTY_TIME_ZERO, DeviceInfo.UNKNOWN, 0, false, false, 1, 0, 1, false, false, mediaMetadata, 5000L, 15000L, C0740C.DEFAULT_MAX_SEEK_TO_PREVIOUS_POSITION_MS, Tracks.EMPTY, TrackSelectionParameters.DEFAULT_WITHOUT_CONTEXT);
+        DEFAULT = new PlayerInfo(null, 0, sessionPositionInfo, positionInfo, positionInfo, 0, playbackParameters, 0, false, videoSize, timeline, 0, mediaMetadata, 1.0f, AudioAttributes.DEFAULT, CueGroup.EMPTY_TIME_ZERO, DeviceInfo.UNKNOWN, 0, false, false, 1, 0, 1, false, false, mediaMetadata, 5000L, C.DEFAULT_SEEK_FORWARD_INCREMENT_MS, C.DEFAULT_MAX_SEEK_TO_PREVIOUS_POSITION_MS, Tracks.EMPTY, TrackSelectionParameters.DEFAULT_WITHOUT_CONTEXT);
         FIELD_PLAYBACK_PARAMETERS = Util.intToStringMaxRadix(1);
         FIELD_REPEAT_MODE = Util.intToStringMaxRadix(2);
         FIELD_SHUFFLE_MODE_ENABLED = Util.intToStringMaxRadix(3);
@@ -730,12 +730,12 @@ class PlayerInfo {
         if (j2 != j) {
             bundle.putLong(FIELD_SEEK_BACK_INCREMENT_MS, j2);
         }
-        long j3 = i < 6 ? 0L : 15000L;
+        long j3 = i < 6 ? 0L : C.DEFAULT_SEEK_FORWARD_INCREMENT_MS;
         long j4 = this.seekForwardIncrementMs;
         if (j4 != j3) {
             bundle.putLong(FIELD_SEEK_FORWARD_INCREMENT_MS, j4);
         }
-        long j5 = i >= 6 ? C0740C.DEFAULT_MAX_SEEK_TO_PREVIOUS_POSITION_MS : 0L;
+        long j5 = i >= 6 ? C.DEFAULT_MAX_SEEK_TO_PREVIOUS_POSITION_MS : 0L;
         long j6 = this.maxSeekToPreviousPositionMs;
         if (j6 != j5) {
             bundle.putLong(FIELD_MAX_SEEK_TO_PREVIOUS_POSITION_MS, j6);
@@ -836,8 +836,8 @@ class PlayerInfo {
         }
         MediaMetadata mediaMetadata2 = mediaMetadataFromBundle2;
         long j = bundle.getLong(FIELD_SEEK_BACK_INCREMENT_MS, i < 4 ? 0L : 5000L);
-        long j2 = bundle.getLong(FIELD_SEEK_FORWARD_INCREMENT_MS, i < 4 ? 0L : 15000L);
-        long j3 = bundle.getLong(FIELD_MAX_SEEK_TO_PREVIOUS_POSITION_MS, i >= 4 ? C0740C.DEFAULT_MAX_SEEK_TO_PREVIOUS_POSITION_MS : 0L);
+        long j2 = bundle.getLong(FIELD_SEEK_FORWARD_INCREMENT_MS, i < 4 ? 0L : C.DEFAULT_SEEK_FORWARD_INCREMENT_MS);
+        long j3 = bundle.getLong(FIELD_MAX_SEEK_TO_PREVIOUS_POSITION_MS, i >= 4 ? C.DEFAULT_MAX_SEEK_TO_PREVIOUS_POSITION_MS : 0L);
         Bundle bundle14 = bundle.getBundle(FIELD_CURRENT_TRACKS);
         Tracks tracksFromBundle = bundle14 == null ? Tracks.EMPTY : Tracks.fromBundle(bundle14);
         Bundle bundle15 = bundle.getBundle(FIELD_TRACK_SELECTION_PARAMETERS);

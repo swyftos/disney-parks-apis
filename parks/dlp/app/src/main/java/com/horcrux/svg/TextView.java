@@ -5,15 +5,14 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.Region;
-import android.view.View;
 import android.view.ViewParent;
-import androidx.camera.video.AudioStats;
 import com.facebook.react.bridge.Dynamic;
 import com.facebook.react.bridge.ReactContext;
+import com.facebook.react.touch.ReactHitSlopView;
 import java.util.ArrayList;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @SuppressLint({"ViewConstructor"})
 class TextView extends GroupView {
     double cachedAdvance;
@@ -47,7 +46,7 @@ class TextView extends GroupView {
         this.cachedAdvance = Double.NaN;
     }
 
-    @Override // com.horcrux.svg.VirtualView, android.view.View
+    @Override // com.horcrux.svg.VirtualView
     public void invalidate() {
         if (this.mPath == null) {
             return;
@@ -159,6 +158,7 @@ class TextView extends GroupView {
         return getPath(canvas, paint);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     TextProperties.AlignmentBaseline getAlignmentBaseline() {
         TextProperties.AlignmentBaseline alignmentBaseline;
         if (this.mAlignmentBaseline == null) {
@@ -175,6 +175,7 @@ class TextView extends GroupView {
         return this.mAlignmentBaseline;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     String getBaselineShift() {
         String str;
         if (this.mBaselineShift == null) {
@@ -204,23 +205,33 @@ class TextView extends GroupView {
         getTextRootGlyphContext().pushContext(((this instanceof TextPathView) || (this instanceof TSpanView)) ? false : true, this, this.mFont, this.mPositionX, this.mPositionY, this.mDeltaX, this.mDeltaY, this.mRotate);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r5v0, types: [android.view.View, com.horcrux.svg.GroupView, com.horcrux.svg.TextView] */
+    /* JADX WARN: Type inference failed for: r5v1, types: [com.horcrux.svg.TextView] */
+    /* JADX WARN: Type inference failed for: r5v4 */
+    /* JADX WARN: Type inference failed for: r5v5 */
     TextView getTextAnchorRoot() {
         ArrayList<FontData> arrayList = getTextRootGlyphContext().mFontContext;
-        ViewParent parent = getParent();
-        for (int size = arrayList.size() - 1; size >= 0 && (parent instanceof TextView) && arrayList.get(size).textAnchor != TextProperties.TextAnchor.start && this.mPositionX == null; size--) {
-            this = (TextView) parent;
-            parent = this.getParent();
+        ReactHitSlopView parent = getParent();
+        int size = arrayList.size() - 1;
+        ?? r5 = this;
+        while (size >= 0 && (parent instanceof TextView) && arrayList.get(size).textAnchor != TextProperties.TextAnchor.start && r5.mPositionX == null) {
+            ReactHitSlopView reactHitSlopView = (TextView) parent;
+            parent = reactHitSlopView.getParent();
+            size--;
+            r5 = reactHitSlopView;
         }
-        return this;
+        return r5;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     double getSubtreeTextChunksTotalAdvance(Paint paint) {
         if (!Double.isNaN(this.cachedAdvance)) {
             return this.cachedAdvance;
         }
-        double subtreeTextChunksTotalAdvance = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double subtreeTextChunksTotalAdvance = 0.0d;
         for (int i = 0; i < getChildCount(); i++) {
-            View childAt = getChildAt(i);
+            Object childAt = getChildAt(i);
             if (childAt instanceof TextView) {
                 subtreeTextChunksTotalAdvance += ((TextView) childAt).getSubtreeTextChunksTotalAdvance(paint);
             }
@@ -229,12 +240,19 @@ class TextView extends GroupView {
         return subtreeTextChunksTotalAdvance;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r2v0, types: [android.view.View, com.horcrux.svg.TextView] */
+    /* JADX WARN: Type inference failed for: r2v1, types: [com.horcrux.svg.TextView] */
+    /* JADX WARN: Type inference failed for: r2v4 */
+    /* JADX WARN: Type inference failed for: r2v5 */
     TextView getTextContainer() {
-        ViewParent parent = getParent();
+        ReactHitSlopView parent = getParent();
+        ?? r2 = this;
         while (parent instanceof TextView) {
-            this = (TextView) parent;
-            parent = this.getParent();
+            ReactHitSlopView reactHitSlopView = (TextView) parent;
+            parent = reactHitSlopView.getParent();
+            r2 = reactHitSlopView;
         }
-        return this;
+        return r2;
     }
 }

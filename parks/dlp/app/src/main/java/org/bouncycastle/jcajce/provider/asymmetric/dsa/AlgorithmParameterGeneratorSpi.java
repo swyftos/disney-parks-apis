@@ -6,6 +6,7 @@ import java.security.InvalidParameterException;
 import java.security.SecureRandom;
 import java.security.spec.AlgorithmParameterSpec;
 import java.security.spec.DSAParameterSpec;
+import org.bouncycastle.asn1.cmp.PKIFailureInfo;
 import org.bouncycastle.crypto.CryptoServicesRegistrar;
 import org.bouncycastle.crypto.digests.SHA256Digest;
 import org.bouncycastle.crypto.generators.DSAParametersGenerator;
@@ -14,11 +15,11 @@ import org.bouncycastle.crypto.params.DSAParameters;
 import org.bouncycastle.jcajce.provider.asymmetric.util.BaseAlgorithmParameterGeneratorSpi;
 import org.bouncycastle.jcajce.provider.asymmetric.util.PrimeCertaintyCalculator;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class AlgorithmParameterGeneratorSpi extends BaseAlgorithmParameterGeneratorSpi {
     protected DSAParameterGenerationParameters params;
     protected SecureRandom random;
-    protected int strength = 2048;
+    protected int strength = PKIFailureInfo.wrongIntegrity;
 
     @Override // java.security.AlgorithmParameterGeneratorSpi
     protected AlgorithmParameters engineGenerateParameters() {

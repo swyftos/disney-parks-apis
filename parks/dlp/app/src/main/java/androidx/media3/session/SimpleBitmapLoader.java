@@ -9,7 +9,7 @@ import androidx.media3.common.util.Util;
 import com.appdynamics.eumagent.runtime.InstrumentationCallbacks;
 import com.google.common.base.Supplier;
 import com.google.common.base.Suppliers;
-import com.google.common.p036io.ByteStreams;
+import com.google.common.io.ByteStreams;
 import com.google.common.util.concurrent.ListenableFuture;
 import com.google.common.util.concurrent.ListeningExecutorService;
 import com.google.common.util.concurrent.MoreExecutors;
@@ -22,12 +22,11 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 @Deprecated
 public final class SimpleBitmapLoader implements androidx.media3.common.util.BitmapLoader {
     private static final Supplier DEFAULT_EXECUTOR_SERVICE = Suppliers.memoize(new Supplier() { // from class: androidx.media3.session.SimpleBitmapLoader$$ExternalSyntheticLambda1
-        @Override // com.google.common.base.Supplier
         public final Object get() {
             return SimpleBitmapLoader.lambda$static$0();
         }

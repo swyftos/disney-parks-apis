@@ -21,14 +21,13 @@ import com.bumptech.glide.load.resource.bitmap.TransformationUtils;
 import com.bumptech.glide.util.LogTime;
 import com.bumptech.glide.util.Preconditions;
 import com.bumptech.glide.util.Util;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.util.List;
 import java.util.Queue;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class WebpDownsampler {
     private final BitmapPool bitmapPool;
     private final ArrayPool byteArrayPool;
@@ -178,7 +177,7 @@ public final class WebpDownsampler {
         } else {
             scaleFactor = downsampleStrategy.getScaleFactor(i2, i3, i4, i5);
         }
-        if (scaleFactor <= BitmapDescriptorFactory.HUE_RED) {
+        if (scaleFactor <= 0.0f) {
             throw new IllegalArgumentException("Cannot scale with factor: " + scaleFactor + " from: " + downsampleStrategy + ", source: [" + i2 + "x" + i3 + "], target: [" + i4 + "x" + i5 + "]");
         }
         DownsampleStrategy.SampleSizeRounding sampleSizeRounding = downsampleStrategy.getSampleSizeRounding(i2, i3, i4, i5);
@@ -227,7 +226,7 @@ public final class WebpDownsampler {
         }
         double scaleFactor2 = downsampleStrategy.getScaleFactor(iFloor, iFloor2, i4, i5);
         options.inTargetDensity = adjustTargetDensityForError(scaleFactor2);
-        options.inDensity = 1000000000;
+        options.inDensity = com.airbnb.lottie.utils.Utils.SECOND_IN_NANOS;
         if (isScaling(options)) {
             options.inScaled = true;
         } else {

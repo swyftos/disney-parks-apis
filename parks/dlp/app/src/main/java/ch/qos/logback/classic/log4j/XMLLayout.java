@@ -5,12 +5,10 @@ import ch.qos.logback.classic.spi.IThrowableProxy;
 import ch.qos.logback.classic.spi.StackTraceElementProxy;
 import ch.qos.logback.core.LayoutBase;
 import ch.qos.logback.core.helpers.Transform;
-import coil3.content.UtilsKt;
 import java.util.Map;
 import java.util.Set;
-import org.apache.commons.p168io.IOUtils;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class XMLLayout extends LayoutBase<ILoggingEvent> {
     private StringBuilder buf = new StringBuilder(256);
     private boolean locationInfo = false;
@@ -45,7 +43,7 @@ public class XMLLayout extends LayoutBase<ILoggingEvent> {
             for (StackTraceElementProxy stackTraceElementProxy : stackTraceElementProxyArray) {
                 this.buf.append('\t');
                 this.buf.append(stackTraceElementProxy.toString());
-                this.buf.append(IOUtils.LINE_SEPARATOR_WINDOWS);
+                this.buf.append("\r\n");
             }
             this.buf.append("]]></log4j:throwable>\r\n");
         }
@@ -79,7 +77,7 @@ public class XMLLayout extends LayoutBase<ILoggingEvent> {
 
     @Override // ch.qos.logback.core.LayoutBase, ch.qos.logback.core.Layout
     public String getContentType() {
-        return UtilsKt.MIME_TYPE_XML;
+        return "text/xml";
     }
 
     public boolean getLocationInfo() {

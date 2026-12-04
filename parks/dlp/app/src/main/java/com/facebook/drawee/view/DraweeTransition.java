@@ -16,7 +16,7 @@ import com.facebook.infer.annotation.Nullsafe;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @TargetApi(19)
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class DraweeTransition extends Transition {

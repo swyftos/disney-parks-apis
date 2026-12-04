@@ -1,16 +1,15 @@
 package androidx.media3.exoplayer;
 
 import android.os.SystemClock;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.MediaItem;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.common.primitives.Longs;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class DefaultLivePlaybackSpeedControl implements LivePlaybackSpeedControl {
     public static final float DEFAULT_FALLBACK_MAX_PLAYBACK_SPEED = 1.03f;
@@ -55,7 +54,7 @@ public final class DefaultLivePlaybackSpeedControl implements LivePlaybackSpeedC
 
         @CanIgnoreReturnValue
         public Builder setFallbackMinPlaybackSpeed(float f) {
-            Assertions.checkArgument(BitmapDescriptorFactory.HUE_RED < f && f <= 1.0f);
+            Assertions.checkArgument(0.0f < f && f <= 1.0f);
             this.fallbackMinPlaybackSpeed = f;
             return this;
         }
@@ -76,7 +75,7 @@ public final class DefaultLivePlaybackSpeedControl implements LivePlaybackSpeedC
 
         @CanIgnoreReturnValue
         public Builder setProportionalControlFactor(float f) {
-            Assertions.checkArgument(f > BitmapDescriptorFactory.HUE_RED);
+            Assertions.checkArgument(f > 0.0f);
             this.proportionalControlFactorUs = f / 1000000.0f;
             return this;
         }
@@ -97,7 +96,7 @@ public final class DefaultLivePlaybackSpeedControl implements LivePlaybackSpeedC
 
         @CanIgnoreReturnValue
         public Builder setMinPossibleLiveOffsetSmoothingFactor(float f) {
-            Assertions.checkArgument(f >= BitmapDescriptorFactory.HUE_RED && f < 1.0f);
+            Assertions.checkArgument(f >= 0.0f && f < 1.0f);
             this.minPossibleLiveOffsetSmoothingFactor = f;
             return this;
         }
@@ -115,18 +114,18 @@ public final class DefaultLivePlaybackSpeedControl implements LivePlaybackSpeedC
         this.maxLiveOffsetErrorUsForUnitSpeed = j2;
         this.targetLiveOffsetRebufferDeltaUs = j3;
         this.minPossibleLiveOffsetSmoothingFactor = f4;
-        this.mediaConfigurationTargetLiveOffsetUs = C0740C.TIME_UNSET;
-        this.targetLiveOffsetOverrideUs = C0740C.TIME_UNSET;
-        this.minTargetLiveOffsetUs = C0740C.TIME_UNSET;
-        this.maxTargetLiveOffsetUs = C0740C.TIME_UNSET;
+        this.mediaConfigurationTargetLiveOffsetUs = C.TIME_UNSET;
+        this.targetLiveOffsetOverrideUs = C.TIME_UNSET;
+        this.minTargetLiveOffsetUs = C.TIME_UNSET;
+        this.maxTargetLiveOffsetUs = C.TIME_UNSET;
         this.minPlaybackSpeed = f;
         this.maxPlaybackSpeed = f2;
         this.adjustedPlaybackSpeed = 1.0f;
-        this.lastPlaybackSpeedUpdateMs = C0740C.TIME_UNSET;
-        this.idealTargetLiveOffsetUs = C0740C.TIME_UNSET;
-        this.currentTargetLiveOffsetUs = C0740C.TIME_UNSET;
-        this.smoothedMinPossibleLiveOffsetUs = C0740C.TIME_UNSET;
-        this.smoothedMinPossibleLiveOffsetDeviationUs = C0740C.TIME_UNSET;
+        this.lastPlaybackSpeedUpdateMs = C.TIME_UNSET;
+        this.idealTargetLiveOffsetUs = C.TIME_UNSET;
+        this.currentTargetLiveOffsetUs = C.TIME_UNSET;
+        this.smoothedMinPossibleLiveOffsetUs = C.TIME_UNSET;
+        this.smoothedMinPossibleLiveOffsetDeviationUs = C.TIME_UNSET;
     }
 
     @Override // androidx.media3.exoplayer.LivePlaybackSpeedControl
@@ -145,7 +144,7 @@ public final class DefaultLivePlaybackSpeedControl implements LivePlaybackSpeedC
         }
         this.maxPlaybackSpeed = f2;
         if (f == 1.0f && f2 == 1.0f) {
-            this.mediaConfigurationTargetLiveOffsetUs = C0740C.TIME_UNSET;
+            this.mediaConfigurationTargetLiveOffsetUs = C.TIME_UNSET;
         }
         maybeResetTargetLiveOffsetUs();
     }
@@ -159,25 +158,25 @@ public final class DefaultLivePlaybackSpeedControl implements LivePlaybackSpeedC
     @Override // androidx.media3.exoplayer.LivePlaybackSpeedControl
     public void notifyRebuffer() {
         long j = this.currentTargetLiveOffsetUs;
-        if (j == C0740C.TIME_UNSET) {
+        if (j == C.TIME_UNSET) {
             return;
         }
         long j2 = j + this.targetLiveOffsetRebufferDeltaUs;
         this.currentTargetLiveOffsetUs = j2;
         long j3 = this.maxTargetLiveOffsetUs;
-        if (j3 != C0740C.TIME_UNSET && j2 > j3) {
+        if (j3 != C.TIME_UNSET && j2 > j3) {
             this.currentTargetLiveOffsetUs = j3;
         }
-        this.lastPlaybackSpeedUpdateMs = C0740C.TIME_UNSET;
+        this.lastPlaybackSpeedUpdateMs = C.TIME_UNSET;
     }
 
     @Override // androidx.media3.exoplayer.LivePlaybackSpeedControl
     public float getAdjustedPlaybackSpeed(long j, long j2) {
-        if (this.mediaConfigurationTargetLiveOffsetUs == C0740C.TIME_UNSET) {
+        if (this.mediaConfigurationTargetLiveOffsetUs == C.TIME_UNSET) {
             return 1.0f;
         }
         updateSmoothedMinPossibleLiveOffsetUs(j, j2);
-        if (this.lastPlaybackSpeedUpdateMs != C0740C.TIME_UNSET && SystemClock.elapsedRealtime() - this.lastPlaybackSpeedUpdateMs < this.minUpdateIntervalMs) {
+        if (this.lastPlaybackSpeedUpdateMs != C.TIME_UNSET && SystemClock.elapsedRealtime() - this.lastPlaybackSpeedUpdateMs < this.minUpdateIntervalMs) {
             return this.adjustedPlaybackSpeed;
         }
         this.lastPlaybackSpeedUpdateMs = SystemClock.elapsedRealtime();
@@ -199,15 +198,15 @@ public final class DefaultLivePlaybackSpeedControl implements LivePlaybackSpeedC
     private void maybeResetTargetLiveOffsetUs() {
         long j;
         long j2 = this.mediaConfigurationTargetLiveOffsetUs;
-        if (j2 != C0740C.TIME_UNSET) {
+        if (j2 != C.TIME_UNSET) {
             j = this.targetLiveOffsetOverrideUs;
-            if (j == C0740C.TIME_UNSET) {
+            if (j == C.TIME_UNSET) {
                 long j3 = this.minTargetLiveOffsetUs;
-                if (j3 != C0740C.TIME_UNSET && j2 < j3) {
+                if (j3 != C.TIME_UNSET && j2 < j3) {
                     j2 = j3;
                 }
                 j = this.maxTargetLiveOffsetUs;
-                if (j == C0740C.TIME_UNSET || j2 <= j) {
+                if (j == C.TIME_UNSET || j2 <= j) {
                     j = j2;
                 }
             }
@@ -219,15 +218,15 @@ public final class DefaultLivePlaybackSpeedControl implements LivePlaybackSpeedC
         }
         this.idealTargetLiveOffsetUs = j;
         this.currentTargetLiveOffsetUs = j;
-        this.smoothedMinPossibleLiveOffsetUs = C0740C.TIME_UNSET;
-        this.smoothedMinPossibleLiveOffsetDeviationUs = C0740C.TIME_UNSET;
-        this.lastPlaybackSpeedUpdateMs = C0740C.TIME_UNSET;
+        this.smoothedMinPossibleLiveOffsetUs = C.TIME_UNSET;
+        this.smoothedMinPossibleLiveOffsetDeviationUs = C.TIME_UNSET;
+        this.lastPlaybackSpeedUpdateMs = C.TIME_UNSET;
     }
 
     private void updateSmoothedMinPossibleLiveOffsetUs(long j, long j2) {
         long j3 = j - j2;
         long j4 = this.smoothedMinPossibleLiveOffsetUs;
-        if (j4 == C0740C.TIME_UNSET) {
+        if (j4 == C.TIME_UNSET) {
             this.smoothedMinPossibleLiveOffsetUs = j3;
             this.smoothedMinPossibleLiveOffsetDeviationUs = 0L;
         } else {
@@ -241,13 +240,13 @@ public final class DefaultLivePlaybackSpeedControl implements LivePlaybackSpeedC
         long j2 = this.smoothedMinPossibleLiveOffsetUs + (this.smoothedMinPossibleLiveOffsetDeviationUs * 3);
         if (this.currentTargetLiveOffsetUs > j2) {
             float fMsToUs = Util.msToUs(this.minUpdateIntervalMs);
-            this.currentTargetLiveOffsetUs = Longs.max(j2, this.idealTargetLiveOffsetUs, this.currentTargetLiveOffsetUs - (((long) ((this.adjustedPlaybackSpeed - 1.0f) * fMsToUs)) + ((long) ((this.maxPlaybackSpeed - 1.0f) * fMsToUs))));
+            this.currentTargetLiveOffsetUs = Longs.max(new long[]{j2, this.idealTargetLiveOffsetUs, this.currentTargetLiveOffsetUs - (((long) ((this.adjustedPlaybackSpeed - 1.0f) * fMsToUs)) + ((long) ((this.maxPlaybackSpeed - 1.0f) * fMsToUs)))});
             return;
         }
-        long jConstrainValue = Util.constrainValue(j - ((long) (Math.max(BitmapDescriptorFactory.HUE_RED, this.adjustedPlaybackSpeed - 1.0f) / this.proportionalControlFactor)), this.currentTargetLiveOffsetUs, j2);
+        long jConstrainValue = Util.constrainValue(j - ((long) (Math.max(0.0f, this.adjustedPlaybackSpeed - 1.0f) / this.proportionalControlFactor)), this.currentTargetLiveOffsetUs, j2);
         this.currentTargetLiveOffsetUs = jConstrainValue;
         long j3 = this.maxTargetLiveOffsetUs;
-        if (j3 == C0740C.TIME_UNSET || jConstrainValue <= j3) {
+        if (j3 == C.TIME_UNSET || jConstrainValue <= j3) {
             return;
         }
         this.currentTargetLiveOffsetUs = j3;

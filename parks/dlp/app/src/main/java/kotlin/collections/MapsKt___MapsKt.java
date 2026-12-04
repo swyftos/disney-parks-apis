@@ -1,5 +1,6 @@
 package kotlin.collections;
 
+import android.R;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Iterator;
@@ -16,10 +17,9 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.sequences.Sequence;
 import org.jetbrains.annotations.NotNull;
-import p000.WrappingViewGroup;
 
 /* JADX INFO: Access modifiers changed from: package-private */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class MapsKt___MapsKt extends MapsKt___MapsJvmKt {
     @NotNull
     public static <K, V> List<Pair<K, V>> toList(@NotNull Map<? extends K, ? extends V> map) {
@@ -253,12 +253,12 @@ public abstract class MapsKt___MapsKt extends MapsKt___MapsJvmKt {
         Iterator<T> it = m.entrySet().iterator();
         int i = 0;
         while (it.hasNext()) {
-            WrappingViewGroup wrappingViewGroup = (Object) it.next();
+            R.color colorVar = (Object) it.next();
             int i2 = i + 1;
             if (i < 0) {
                 CollectionsKt.throwIndexOverflow();
             }
-            action.invoke(Integer.valueOf(i), wrappingViewGroup);
+            action.invoke(Integer.valueOf(i), colorVar);
             i = i2;
         }
         return m;

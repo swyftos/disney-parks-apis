@@ -9,14 +9,14 @@ import androidx.camera.core.impl.utils.TransformUtils;
 import androidx.camera.view.TransformExperimental;
 import androidx.core.util.Preconditions;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @TransformExperimental
 public final class CoordinateTransform {
     private final Matrix mMatrix;
 
     public CoordinateTransform(@NonNull OutputTransform outputTransform, @NonNull OutputTransform outputTransform2) {
         if (!TransformUtils.isAspectRatioMatchingWithRoundingError(outputTransform.getViewPortSize(), outputTransform2.getViewPortSize())) {
-            Logger.m34w("CoordinateTransform", String.format("The source viewport (%s) does not match the target viewport (%s). Please make sure they are associated with the same Viewport.", outputTransform.getViewPortSize(), outputTransform2.getViewPortSize()));
+            Logger.w("CoordinateTransform", String.format("The source viewport (%s) does not match the target viewport (%s). Please make sure they are associated with the same Viewport.", outputTransform.getViewPortSize(), outputTransform2.getViewPortSize()));
         }
         Matrix matrix = new Matrix();
         this.mMatrix = matrix;

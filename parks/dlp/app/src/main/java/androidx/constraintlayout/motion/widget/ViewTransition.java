@@ -20,14 +20,13 @@ import androidx.constraintlayout.widget.ConstraintAttribute;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.constraintlayout.widget.ConstraintSet;
 import androidx.constraintlayout.widget.R;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Iterator;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class ViewTransition {
     public static final String CONSTRAINT_OVERRIDE = "ConstraintOverride";
     public static final String CUSTOM_ATTRIBUTE = "CustomAttribute";
@@ -347,14 +346,14 @@ public class ViewTransition {
             this.mLastRender = jNanoTime;
             float f = this.mPosition - (((float) (j * 1.0E-6d)) * this.mDpositionDt);
             this.mPosition = f;
-            if (f < BitmapDescriptorFactory.HUE_RED) {
-                this.mPosition = BitmapDescriptorFactory.HUE_RED;
+            if (f < 0.0f) {
+                this.mPosition = 0.0f;
             }
             Interpolator interpolator = this.mInterpolator;
             float interpolation = interpolator == null ? this.mPosition : interpolator.getInterpolation(this.mPosition);
             MotionController motionController = this.mMC;
             boolean zInterpolate = motionController.interpolate(motionController.mView, interpolation, jNanoTime, this.mCache);
-            if (this.mPosition <= BitmapDescriptorFactory.HUE_RED) {
+            if (this.mPosition <= 0.0f) {
                 if (this.mSetsTag != -1) {
                     this.mMC.getView().setTag(this.mSetsTag, Long.valueOf(System.nanoTime()));
                 }
@@ -363,7 +362,7 @@ public class ViewTransition {
                 }
                 this.mVtController.removeAnimation(this);
             }
-            if (this.mPosition > BitmapDescriptorFactory.HUE_RED || zInterpolate) {
+            if (this.mPosition > 0.0f || zInterpolate) {
                 this.mVtController.invalidate();
             }
         }
@@ -494,7 +493,7 @@ public class ViewTransition {
             KeyFrames keyFrames2 = new KeyFrames();
             Iterator<Key> it = keyFramesForView.iterator();
             while (it.hasNext()) {
-                keyFrames2.addKey(it.next().mo2366clone().setViewId(id));
+                keyFrames2.addKey(it.next().mo219clone().setViewId(id));
             }
             transition.addKeyFrame(keyFrames2);
         }

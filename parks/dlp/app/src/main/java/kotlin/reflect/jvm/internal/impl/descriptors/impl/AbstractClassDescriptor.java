@@ -25,7 +25,7 @@ import kotlin.reflect.jvm.internal.impl.types.TypeUtils;
 import kotlin.reflect.jvm.internal.impl.types.checker.KotlinTypeRefiner;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class AbstractClassDescriptor extends ModuleAwareClassDescriptor {
     protected final NotNullLazyValue<SimpleType> defaultType;
     private final Name name;
@@ -144,15 +144,13 @@ public abstract class AbstractClassDescriptor extends ModuleAwareClassDescriptor
         }
         this.name = name;
         this.defaultType = storageManager.createLazyValue(new Function0() { // from class: kotlin.reflect.jvm.internal.impl.descriptors.impl.AbstractClassDescriptor.1
-            @Override // kotlin.jvm.functions.Function0
             public SimpleType invoke() {
                 AbstractClassDescriptor abstractClassDescriptor = AbstractClassDescriptor.this;
                 return TypeUtils.makeUnsubstitutedType(abstractClassDescriptor, abstractClassDescriptor.getUnsubstitutedMemberScope(), (Function1<KotlinTypeRefiner, SimpleType>) new Function1() { // from class: kotlin.reflect.jvm.internal.impl.descriptors.impl.AbstractClassDescriptor.1.1
-                    @Override // kotlin.jvm.functions.Function1
                     public SimpleType invoke(KotlinTypeRefiner kotlinTypeRefiner) {
                         ClassifierDescriptor classifierDescriptorRefineDescriptor = kotlinTypeRefiner.refineDescriptor(AbstractClassDescriptor.this);
                         if (classifierDescriptorRefineDescriptor == null) {
-                            return AbstractClassDescriptor.this.defaultType.invoke();
+                            return (SimpleType) AbstractClassDescriptor.this.defaultType.invoke();
                         }
                         if (classifierDescriptorRefineDescriptor instanceof TypeAliasDescriptor) {
                             return KotlinTypeFactory.computeExpandedType((TypeAliasDescriptor) classifierDescriptorRefineDescriptor, TypeUtils.getDefaultTypeProjections(classifierDescriptorRefineDescriptor.getTypeConstructor().getParameters()));
@@ -166,13 +164,11 @@ public abstract class AbstractClassDescriptor extends ModuleAwareClassDescriptor
             }
         });
         this.unsubstitutedInnerClassesScope = storageManager.createLazyValue(new Function0() { // from class: kotlin.reflect.jvm.internal.impl.descriptors.impl.AbstractClassDescriptor.2
-            @Override // kotlin.jvm.functions.Function0
             public MemberScope invoke() {
                 return new InnerClassesScopeWrapper(AbstractClassDescriptor.this.getUnsubstitutedMemberScope());
             }
         });
         this.thisAsReceiverParameter = storageManager.createLazyValue(new Function0() { // from class: kotlin.reflect.jvm.internal.impl.descriptors.impl.AbstractClassDescriptor.3
-            @Override // kotlin.jvm.functions.Function0
             public ReceiverParameterDescriptor invoke() {
                 return new LazyClassReceiverParameterDescriptor(AbstractClassDescriptor.this);
             }
@@ -273,11 +269,11 @@ public abstract class AbstractClassDescriptor extends ModuleAwareClassDescriptor
     @Override // kotlin.reflect.jvm.internal.impl.descriptors.ClassDescriptor, kotlin.reflect.jvm.internal.impl.descriptors.ClassifierDescriptor
     @NotNull
     public SimpleType getDefaultType() {
-        SimpleType simpleTypeInvoke = this.defaultType.invoke();
-        if (simpleTypeInvoke == null) {
+        SimpleType simpleType = (SimpleType) this.defaultType.invoke();
+        if (simpleType == null) {
             $$$reportNull$$$0(20);
         }
-        return simpleTypeInvoke;
+        return simpleType;
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.descriptors.DeclarationDescriptor

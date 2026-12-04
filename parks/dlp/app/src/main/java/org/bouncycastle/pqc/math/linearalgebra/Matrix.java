@@ -1,6 +1,6 @@
 package org.bouncycastle.pqc.math.linearalgebra;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class Matrix {
     public static final char MATRIX_TYPE_RANDOM_LT = 'L';
     public static final char MATRIX_TYPE_RANDOM_REGULAR = 'R';

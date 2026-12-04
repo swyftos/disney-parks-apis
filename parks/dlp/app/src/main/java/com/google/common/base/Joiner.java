@@ -9,18 +9,16 @@ import java.util.Iterator;
 import java.util.Map;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible
 public class Joiner {
     private final String separator;
 
-    /* JADX INFO: renamed from: on */
-    public static Joiner m1489on(String str) {
+    public static Joiner on(String str) {
         return new Joiner(str);
     }
 
-    /* JADX INFO: renamed from: on */
-    public static Joiner m1488on(char c) {
+    public static Joiner on(char c) {
         return new Joiner(String.valueOf(c));
     }
 
@@ -33,31 +31,31 @@ public class Joiner {
     }
 
     @CanIgnoreReturnValue
-    public <A extends Appendable> A appendTo(A a2, Iterable<? extends Object> iterable) throws IOException {
-        return (A) appendTo(a2, iterable.iterator());
+    public <A extends Appendable> A appendTo(A a, Iterable<? extends Object> iterable) throws IOException {
+        return (A) appendTo(a, iterable.iterator());
     }
 
     @CanIgnoreReturnValue
-    public <A extends Appendable> A appendTo(A a2, Iterator<? extends Object> it) throws IOException {
-        Preconditions.checkNotNull(a2);
+    public <A extends Appendable> A appendTo(A a, Iterator<? extends Object> it) throws IOException {
+        Preconditions.checkNotNull(a);
         if (it.hasNext()) {
-            a2.append(toString(it.next()));
+            a.append(toString(it.next()));
             while (it.hasNext()) {
-                a2.append(this.separator);
-                a2.append(toString(it.next()));
+                a.append(this.separator);
+                a.append(toString(it.next()));
             }
         }
-        return a2;
+        return a;
     }
 
     @CanIgnoreReturnValue
-    public final <A extends Appendable> A appendTo(A a2, Object[] objArr) throws IOException {
-        return (A) appendTo(a2, Arrays.asList(objArr));
+    public final <A extends Appendable> A appendTo(A a, Object[] objArr) throws IOException {
+        return (A) appendTo(a, Arrays.asList(objArr));
     }
 
     @CanIgnoreReturnValue
-    public final <A extends Appendable> A appendTo(A a2, @CheckForNull Object obj, @CheckForNull Object obj2, Object... objArr) throws IOException {
-        return (A) appendTo(a2, iterable(obj, obj2, objArr));
+    public final <A extends Appendable> A appendTo(A a, @CheckForNull Object obj, @CheckForNull Object obj2, Object... objArr) throws IOException {
+        return (A) appendTo(a, iterable(obj, obj2, objArr));
     }
 
     @CanIgnoreReturnValue
@@ -174,8 +172,8 @@ public class Joiner {
         }
 
         @CanIgnoreReturnValue
-        public <A extends Appendable> A appendTo(A a2, Map<?, ?> map) throws IOException {
-            return (A) appendTo(a2, map.entrySet());
+        public <A extends Appendable> A appendTo(A a, Map<?, ?> map) throws IOException {
+            return (A) appendTo(a, map.entrySet());
         }
 
         @CanIgnoreReturnValue
@@ -184,27 +182,27 @@ public class Joiner {
         }
 
         @CanIgnoreReturnValue
-        public <A extends Appendable> A appendTo(A a2, Iterable<? extends Map.Entry<?, ?>> iterable) throws IOException {
-            return (A) appendTo(a2, iterable.iterator());
+        public <A extends Appendable> A appendTo(A a, Iterable<? extends Map.Entry<?, ?>> iterable) throws IOException {
+            return (A) appendTo(a, iterable.iterator());
         }
 
         @CanIgnoreReturnValue
-        public <A extends Appendable> A appendTo(A a2, Iterator<? extends Map.Entry<?, ?>> it) throws IOException {
-            Preconditions.checkNotNull(a2);
+        public <A extends Appendable> A appendTo(A a, Iterator<? extends Map.Entry<?, ?>> it) throws IOException {
+            Preconditions.checkNotNull(a);
             if (it.hasNext()) {
                 Map.Entry<?, ?> next = it.next();
-                a2.append(this.joiner.toString(next.getKey()));
-                a2.append(this.keyValueSeparator);
-                a2.append(this.joiner.toString(next.getValue()));
+                a.append(this.joiner.toString(next.getKey()));
+                a.append(this.keyValueSeparator);
+                a.append(this.joiner.toString(next.getValue()));
                 while (it.hasNext()) {
-                    a2.append(this.joiner.separator);
+                    a.append(this.joiner.separator);
                     Map.Entry<?, ?> next2 = it.next();
-                    a2.append(this.joiner.toString(next2.getKey()));
-                    a2.append(this.keyValueSeparator);
-                    a2.append(this.joiner.toString(next2.getValue()));
+                    a.append(this.joiner.toString(next2.getKey()));
+                    a.append(this.keyValueSeparator);
+                    a.append(this.joiner.toString(next2.getValue()));
                 }
             }
-            return a2;
+            return a;
         }
 
         @CanIgnoreReturnValue

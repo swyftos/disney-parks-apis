@@ -16,6 +16,7 @@ import androidx.work.impl.model.WorkGenerationalId;
 import androidx.work.impl.model.WorkSpec;
 import androidx.work.impl.utils.WakeLocks;
 import androidx.work.impl.utils.taskexecutor.TaskExecutor;
+import com.allegion.analytics.tracker.AlAppCenterEventTracker;
 import com.google.common.util.concurrent.ListenableFuture;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -27,7 +28,7 @@ import java.util.Set;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutionException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class Processor implements ForegroundProcessor {
     private static final String TAG = Logger.tagWithPrefix("Processor");
@@ -113,7 +114,6 @@ public class Processor implements ForegroundProcessor {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Multi-variable type inference failed */
     public /* synthetic */ void lambda$startWork$1(ListenableFuture listenableFuture, WorkerWrapper workerWrapper) {
         boolean zBooleanValue;
         try {
@@ -231,7 +231,7 @@ public class Processor implements ForegroundProcessor {
                 if (getWorkerWrapperUnsafe(workSpecId) == workerWrapper) {
                     cleanUpWorkerUnsafe(workSpecId);
                 }
-                Logger.get().debug(TAG, getClass().getSimpleName() + " " + workSpecId + " executed; reschedule = " + z);
+                Logger.get().debug(TAG, getClass().getSimpleName() + AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER + workSpecId + " executed; reschedule = " + z);
                 Iterator it = this.mOuterListeners.iterator();
                 while (it.hasNext()) {
                     ((ExecutionListener) it.next()).onExecuted(workGenerationalId, z);

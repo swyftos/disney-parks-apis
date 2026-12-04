@@ -4,7 +4,7 @@ import java.io.DataInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class S2K extends BCPGObject {
     public static final int GNU_DUMMY_S2K = 101;
     public static final int GNU_PROTECTION_MODE_DIVERT_TO_CARD = 2;
@@ -14,9 +14,7 @@ public class S2K extends BCPGObject {
     public static final int SIMPLE = 0;
     int algorithm;
     int itCount;
-
-    /* JADX INFO: renamed from: iv */
-    byte[] f4112iv;
+    byte[] iv;
     int protectionMode;
     int type;
 
@@ -32,14 +30,14 @@ public class S2K extends BCPGObject {
         this.protectionMode = -1;
         this.type = 1;
         this.algorithm = i;
-        this.f4112iv = bArr;
+        this.iv = bArr;
     }
 
     public S2K(int i, byte[] bArr, int i2) {
         this.protectionMode = -1;
         this.type = 3;
         this.algorithm = i;
-        this.f4112iv = bArr;
+        this.iv = bArr;
         this.itCount = i2;
     }
 
@@ -59,7 +57,7 @@ public class S2K extends BCPGObject {
         }
         if (i != 0) {
             byte[] bArr = new byte[8];
-            this.f4112iv = bArr;
+            this.iv = bArr;
             dataInputStream.readFully(bArr, 0, bArr.length);
             if (this.type == 3) {
                 this.itCount = dataInputStream.read();
@@ -75,7 +73,7 @@ public class S2K extends BCPGObject {
         int i2 = this.type;
         if (i2 != 101) {
             if (i2 != 0) {
-                bCPGOutputStream.write(this.f4112iv);
+                bCPGOutputStream.write(this.iv);
             }
             if (this.type != 3) {
                 return;
@@ -96,7 +94,7 @@ public class S2K extends BCPGObject {
     }
 
     public byte[] getIV() {
-        return this.f4112iv;
+        return this.iv;
     }
 
     public long getIterationCount() {

@@ -19,7 +19,7 @@ import kotlin.reflect.jvm.internal.impl.resolve.scopes.MemberScopeImpl;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class SubpackagesScope extends MemberScopeImpl {
     private final FqName fqName;
     private final ModuleDescriptor moduleDescriptor;
@@ -49,22 +49,22 @@ public class SubpackagesScope extends MemberScopeImpl {
 
     @Override // kotlin.reflect.jvm.internal.impl.resolve.scopes.MemberScopeImpl, kotlin.reflect.jvm.internal.impl.resolve.scopes.ResolutionScope
     @NotNull
-    public Collection<DeclarationDescriptor> getContributedDescriptors(@NotNull DescriptorKindFilter kindFilter, @NotNull Function1<? super Name, Boolean> nameFilter) {
-        Intrinsics.checkNotNullParameter(kindFilter, "kindFilter");
-        Intrinsics.checkNotNullParameter(nameFilter, "nameFilter");
-        if (!kindFilter.acceptsKinds(DescriptorKindFilter.Companion.getPACKAGES_MASK())) {
+    public Collection<DeclarationDescriptor> getContributedDescriptors(@NotNull DescriptorKindFilter descriptorKindFilter, @NotNull Function1<? super Name, Boolean> function1) {
+        Intrinsics.checkNotNullParameter(descriptorKindFilter, "kindFilter");
+        Intrinsics.checkNotNullParameter(function1, "nameFilter");
+        if (!descriptorKindFilter.acceptsKinds(DescriptorKindFilter.Companion.getPACKAGES_MASK())) {
             return CollectionsKt.emptyList();
         }
-        if (this.fqName.isRoot() && kindFilter.getExcludes().contains(DescriptorKindExclude.TopLevelPackages.INSTANCE)) {
+        if (this.fqName.isRoot() && descriptorKindFilter.getExcludes().contains(DescriptorKindExclude.TopLevelPackages.INSTANCE)) {
             return CollectionsKt.emptyList();
         }
-        Collection<FqName> subPackagesOf = this.moduleDescriptor.getSubPackagesOf(this.fqName, nameFilter);
+        Collection<FqName> subPackagesOf = this.moduleDescriptor.getSubPackagesOf(this.fqName, function1);
         ArrayList arrayList = new ArrayList(subPackagesOf.size());
         Iterator<FqName> it = subPackagesOf.iterator();
         while (it.hasNext()) {
             Name nameShortName = it.next().shortName();
             Intrinsics.checkNotNullExpressionValue(nameShortName, "shortName(...)");
-            if (nameFilter.invoke(nameShortName).booleanValue()) {
+            if (((Boolean) function1.invoke(nameShortName)).booleanValue()) {
                 kotlin.reflect.jvm.internal.impl.utils.CollectionsKt.addIfNotNull(arrayList, getPackage(nameShortName));
             }
         }

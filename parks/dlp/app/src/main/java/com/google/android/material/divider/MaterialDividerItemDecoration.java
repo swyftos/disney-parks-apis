@@ -22,7 +22,7 @@ import com.google.android.material.internal.ThemeEnforcement;
 import com.google.android.material.internal.ViewUtils;
 import com.google.android.material.resources.MaterialResources;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class MaterialDividerItemDecoration extends RecyclerView.ItemDecoration {
     private static final int DEF_STYLE_RES = R.style.Widget_MaterialComponents_MaterialDivider;
     public static final int HORIZONTAL = 0;
@@ -136,7 +136,6 @@ public class MaterialDividerItemDecoration extends RecyclerView.ItemDecoration {
         return this.lastItemDecorated;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.ItemDecoration
     public void onDraw(@NonNull Canvas canvas, @NonNull RecyclerView recyclerView, @NonNull RecyclerView.State state) {
         if (recyclerView.getLayoutManager() == null) {
             return;
@@ -215,7 +214,6 @@ public class MaterialDividerItemDecoration extends RecyclerView.ItemDecoration {
         canvas.restore();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.ItemDecoration
     public void getItemOffsets(@NonNull Rect rect, @NonNull View view, @NonNull RecyclerView recyclerView, @NonNull RecyclerView.State state) {
         rect.set(0, 0, 0, 0);
         if (shouldDrawDivider(recyclerView, view)) {
@@ -231,10 +229,10 @@ public class MaterialDividerItemDecoration extends RecyclerView.ItemDecoration {
 
     private boolean shouldDrawDivider(RecyclerView recyclerView, View view) {
         int childAdapterPosition = recyclerView.getChildAdapterPosition(view);
-        RecyclerView.Adapter adapter = recyclerView.getAdapter();
+        RecyclerView.Adapter<?> adapter = recyclerView.getAdapter();
         boolean z = adapter != null && childAdapterPosition == adapter.getItemCount() - 1;
         if (childAdapterPosition != -1) {
-            return (!z || this.lastItemDecorated) && shouldDrawDivider(childAdapterPosition, (RecyclerView.Adapter<?>) adapter);
+            return (!z || this.lastItemDecorated) && shouldDrawDivider(childAdapterPosition, adapter);
         }
         return false;
     }

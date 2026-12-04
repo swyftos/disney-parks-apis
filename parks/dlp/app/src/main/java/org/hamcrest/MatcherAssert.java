@@ -1,6 +1,6 @@
 package org.hamcrest;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class MatcherAssert {
     public static <T> void assertThat(T t, Matcher<? super T> matcher) {
         assertThat("", t, matcher);

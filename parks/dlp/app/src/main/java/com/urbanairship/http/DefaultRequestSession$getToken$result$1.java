@@ -9,7 +9,7 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class DefaultRequestSession$getToken$result$1 extends SuspendLambda implements Function2 {
     final /* synthetic */ String $identifier;
     final /* synthetic */ AuthTokenProvider $provider;
@@ -34,7 +34,7 @@ final class DefaultRequestSession$getToken$result$1 extends SuspendLambda implem
 
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
-        Object objMo5075fetchTokengIAlus;
+        Object objMo6fetchTokengIAlus;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
         if (i == 0) {
@@ -42,8 +42,8 @@ final class DefaultRequestSession$getToken$result$1 extends SuspendLambda implem
             AuthTokenProvider authTokenProvider = this.$provider;
             String str = this.$identifier;
             this.label = 1;
-            objMo5075fetchTokengIAlus = authTokenProvider.mo5075fetchTokengIAlus(str, this);
-            if (objMo5075fetchTokengIAlus == coroutine_suspended) {
+            objMo6fetchTokengIAlus = authTokenProvider.mo6fetchTokengIAlus(str, this);
+            if (objMo6fetchTokengIAlus == coroutine_suspended) {
                 return coroutine_suspended;
             }
         } else {
@@ -51,8 +51,8 @@ final class DefaultRequestSession$getToken$result$1 extends SuspendLambda implem
                 throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
             ResultKt.throwOnFailure(obj);
-            objMo5075fetchTokengIAlus = ((Result) obj).getValue();
+            objMo6fetchTokengIAlus = ((Result) obj).getValue();
         }
-        return Result.m5276boximpl(objMo5075fetchTokengIAlus);
+        return Result.m215boximpl(objMo6fetchTokengIAlus);
     }
 }

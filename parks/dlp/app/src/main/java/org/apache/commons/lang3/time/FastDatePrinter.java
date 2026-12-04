@@ -1,9 +1,5 @@
 package org.apache.commons.lang3.time;
 
-import androidx.media3.extractor.p007ts.TsExtractor;
-import ch.qos.logback.core.CoreConstants;
-import ch.qos.logback.core.net.SyslogConstants;
-import com.disney.p026id.android.tracker.OneIDTracker;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.Serializable;
@@ -18,13 +14,15 @@ import java.util.TimeZone;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 import java.util.function.Function;
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
+import org.apache.commons.codec.language.Soundex;
 import org.apache.commons.lang3.CharUtils;
 import org.apache.commons.lang3.ClassUtils;
 import org.apache.commons.lang3.LocaleUtils;
 import org.apache.commons.lang3.exception.ExceptionUtils;
 import org.bouncycastle.asn1.eac.EACTags;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class FastDatePrinter implements DatePrinter, Serializable {
     public static final int FULL = 0;
     public static final int LONG = 1;
@@ -122,7 +120,7 @@ public class FastDatePrinter implements DatePrinter, Serializable {
                 return;
             }
             if (i < 0) {
-                appendable.append('-');
+                appendable.append(Soundex.SILENT_MARKER);
                 i = -i;
             } else {
                 appendable.append('+');
@@ -134,9 +132,9 @@ public class FastDatePrinter implements DatePrinter, Serializable {
                 return;
             }
             if (i3 == 6) {
-                appendable.append(':');
+                appendable.append(AbstractJsonLexerKt.COLON);
             }
-            FastDatePrinter.appendDigits(appendable, (i / OneIDTracker.CONTEXT_TIMEOUT_MILLI_SEC) - (i2 * 60));
+            FastDatePrinter.appendDigits(appendable, (i / 60000) - (i2 * 60));
         }
 
         @Override // org.apache.commons.lang3.time.FastDatePrinter.Rule
@@ -296,7 +294,7 @@ public class FastDatePrinter implements DatePrinter, Serializable {
         public void appendTo(Appendable appendable, Calendar calendar) throws IOException {
             int i = calendar.get(15) + calendar.get(16);
             if (i < 0) {
-                appendable.append('-');
+                appendable.append(Soundex.SILENT_MARKER);
                 i = -i;
             } else {
                 appendable.append('+');
@@ -304,9 +302,9 @@ public class FastDatePrinter implements DatePrinter, Serializable {
             int i2 = i / 3600000;
             FastDatePrinter.appendDigits(appendable, i2);
             if (this.colon) {
-                appendable.append(':');
+                appendable.append(AbstractJsonLexerKt.COLON);
             }
-            FastDatePrinter.appendDigits(appendable, (i / OneIDTracker.CONTEXT_TIMEOUT_MILLI_SEC) - (i2 * 60));
+            FastDatePrinter.appendDigits(appendable, (i / 60000) - (i2 * 60));
         }
     }
 
@@ -823,7 +821,7 @@ public class FastDatePrinter implements DatePrinter, Serializable {
                     }
                 } else if (cCharAt != 'z') {
                     switch (cCharAt) {
-                        case 'D':
+                        case EACTags.APPLICATION_IMAGE /* 68 */:
                             textField = selectNumberRule(6, length2);
                             break;
                         case EACTags.DISPLAY_IMAGE /* 69 */:
@@ -832,7 +830,7 @@ public class FastDatePrinter implements DatePrinter, Serializable {
                         case 'F':
                             textField = selectNumberRule(8, length2);
                             break;
-                        case 'G':
+                        case EACTags.MESSAGE_REFERENCE /* 71 */:
                             textField = new TextField(0, eras);
                             i = 0;
                             break;
@@ -873,10 +871,10 @@ public class FastDatePrinter implements DatePrinter, Serializable {
                                         case 'W':
                                             textField = selectNumberRule(4, length2);
                                             break;
-                                        case SyslogConstants.LOG_FTP /* 88 */:
+                                        case 'X':
                                             textField = Iso8601_Rule.getRule(length2);
                                             break;
-                                        case TsExtractor.TS_STREAM_TYPE_DVBSUBS /* 89 */:
+                                        case 'Y':
                                             if (length2 == 2) {
                                                 numberRuleSelectNumberRule = TwoDigitYearField.INSTANCE;
                                             } else {
@@ -942,7 +940,7 @@ public class FastDatePrinter implements DatePrinter, Serializable {
                 i = i2;
             }
         } else {
-            sb.append(CoreConstants.SINGLE_QUOTE_CHAR);
+            sb.append('\'');
             boolean z = false;
             while (i < length) {
                 char cCharAt2 = str.charAt(i);

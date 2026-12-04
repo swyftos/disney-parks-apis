@@ -25,7 +25,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.regex.Pattern;
-import org.bouncycastle.bcpg.PublicKeyAlgorithmTags;
 import org.junit.runner.Description;
 import org.junit.runner.Request;
 import org.junit.runner.Runner;
@@ -36,7 +35,7 @@ import org.junit.runners.Suite;
 import org.junit.runners.model.InitializationError;
 import org.junit.runners.model.RunnerBuilder;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class TestRequestBuilder {
     private static final String[] DEFAULT_EXCLUDED_PACKAGES = {"junit", "org.junit", "org.hamcrest", "org.mockito", "androidx.test.internal.runner.junit3", "org.jacoco", "net.bytebuddy"};
     private final Bundle argsBundle;
@@ -93,11 +92,10 @@ public class TestRequestBuilder {
 
         @Override // androidx.test.internal.runner.filters.ParentFilter
         protected boolean evaluateTest(Description description) {
-            Class<?> testClass = description.getTestClass();
+            Class testClass = description.getTestClass();
             return description.getAnnotation(this.annotationClass) != null || (testClass != null && testClass.isAnnotationPresent(this.annotationClass));
         }
 
-        @Override // org.junit.runner.manipulation.Filter
         public String describe() {
             return String.format("annotation %s", this.annotationClass.getName());
         }
@@ -110,7 +108,6 @@ public class TestRequestBuilder {
             this.testSize = testSize;
         }
 
-        @Override // org.junit.runner.manipulation.Filter
         public String describe() {
             return "";
         }
@@ -123,9 +120,9 @@ public class TestRequestBuilder {
             if (!this.testSize.testClassIsAnnotatedWithTestSize(description)) {
                 return false;
             }
-            Iterator<Annotation> it = description.getAnnotations().iterator();
+            Iterator it = description.getAnnotations().iterator();
             while (it.hasNext()) {
-                if (TestSize.isAnyTestSize(it.next().annotationType())) {
+                if (TestSize.isAnyTestSize(((Annotation) it.next()).annotationType())) {
                     return false;
                 }
             }
@@ -142,11 +139,10 @@ public class TestRequestBuilder {
 
         @Override // androidx.test.internal.runner.filters.ParentFilter
         protected boolean evaluateTest(Description description) {
-            Class<?> testClass = description.getTestClass();
+            Class testClass = description.getTestClass();
             return (testClass == null || !testClass.isAnnotationPresent(this.annotationClass)) && description.getAnnotation(this.annotationClass) == null;
         }
 
-        @Override // org.junit.runner.manipulation.Filter
         public String describe() {
             return String.format("not annotation %s", this.annotationClass.getName());
         }
@@ -158,7 +154,7 @@ public class TestRequestBuilder {
                 return new ExtendedSuite(list);
             } catch (InitializationError unused) {
                 String name = Suite.class.getName();
-                StringBuilder sb = new StringBuilder(name.length() + PublicKeyAlgorithmTags.EXPERIMENTAL_8);
+                StringBuilder sb = new StringBuilder(name.length() + 107);
                 sb.append("Internal Error: ");
                 sb.append(name);
                 sb.append("(Class<?>, List<Runner>) should never throw an InitializationError when passed a null Class");
@@ -167,7 +163,7 @@ public class TestRequestBuilder {
         }
 
         ExtendedSuite(List list) {
-            super((Class<?>) null, (List<Runner>) list);
+            super((Class) null, list);
         }
     }
 
@@ -189,14 +185,13 @@ public class TestRequestBuilder {
             if (sdkSuppress != null) {
                 return sdkSuppress;
             }
-            Class<?> testClass = description.getTestClass();
+            Class testClass = description.getTestClass();
             if (testClass != null) {
                 return (SdkSuppress) testClass.getAnnotation(SdkSuppress.class);
             }
             return null;
         }
 
-        @Override // org.junit.runner.manipulation.Filter
         public String describe() {
             return String.format("skip tests annotated with SdkSuppress if necessary", new Object[0]);
         }
@@ -219,7 +214,7 @@ public class TestRequestBuilder {
             return !this.emulatorHardwareNames.contains(TestRequestBuilder.this.getDeviceHardware());
         }
 
-        @Override // androidx.test.internal.runner.TestRequestBuilder.AnnotationExclusionFilter, org.junit.runner.manipulation.Filter
+        @Override // androidx.test.internal.runner.TestRequestBuilder.AnnotationExclusionFilter
         public String describe() {
             return String.format("skip tests annotated with RequiresDevice if necessary", new Object[0]);
         }
@@ -234,12 +229,10 @@ public class TestRequestBuilder {
             this.shardIndex = i2;
         }
 
-        @Override // org.junit.runner.manipulation.Filter
         public boolean shouldRun(Description description) {
             return !description.isTest() || Math.abs(description.hashCode()) % this.numShards == this.shardIndex;
         }
 
-        @Override // org.junit.runner.manipulation.Filter
         public String describe() {
             return String.format("Shard %s of %s shards", Integer.valueOf(this.shardIndex), Integer.valueOf(this.numShards));
         }
@@ -254,7 +247,6 @@ public class TestRequestBuilder {
             this.filter = filter;
         }
 
-        @Override // org.junit.runner.Request
         public Runner getRunner() {
             try {
                 Runner runner = this.request.getRunner();
@@ -267,14 +259,12 @@ public class TestRequestBuilder {
     }
 
     private static class BlankRunner extends Runner {
-        @Override // org.junit.runner.Runner
         public void run(RunNotifier runNotifier) {
         }
 
         private BlankRunner() {
         }
 
-        @Override // org.junit.runner.Runner, org.junit.runner.Describable
         public Description getDescription() {
             return Description.createSuiteDescription("no tests found", new Annotation[0]);
         }
@@ -299,7 +289,6 @@ public class TestRequestBuilder {
             return true;
         }
 
-        @Override // org.junit.runner.manipulation.Filter
         public String describe() {
             return "Class and method filter";
         }
@@ -332,7 +321,6 @@ public class TestRequestBuilder {
             this.className = str;
         }
 
-        @Override // org.junit.runner.manipulation.Filter
         public String describe() {
             String str = this.className;
             StringBuilder sb = new StringBuilder(String.valueOf(str).length() + 24);

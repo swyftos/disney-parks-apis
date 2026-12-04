@@ -13,7 +13,7 @@ import androidx.fragment.app.Fragment;
 import com.appdynamics.eumagent.runtime.InstrumentationCallbacks;
 import com.google.android.gms.common.internal.Preconditions;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class SupportStreetViewPanoramaFragment extends Fragment {
     private final zzaz zza = new zzaz(this);
 
@@ -28,7 +28,6 @@ public class SupportStreetViewPanoramaFragment extends Fragment {
         this.zza.zzb(onStreetViewPanoramaReadyCallback);
     }
 
-    @Override // androidx.fragment.app.Fragment
     public void onActivityCreated(@Nullable Bundle bundle) {
         ClassLoader classLoader = SupportStreetViewPanoramaFragment.class.getClassLoader();
         if (bundle != null && classLoader != null) {
@@ -37,37 +36,31 @@ public class SupportStreetViewPanoramaFragment extends Fragment {
         super.onActivityCreated(bundle);
     }
 
-    @Override // androidx.fragment.app.Fragment
     public void onAttach(@NonNull Activity activity) {
         super.onAttach(activity);
         zzaz.zza(this.zza, activity);
     }
 
-    @Override // androidx.fragment.app.Fragment
     public void onCreate(@Nullable Bundle bundle) {
         super.onCreate(bundle);
         this.zza.onCreate(bundle);
     }
 
-    @Override // androidx.fragment.app.Fragment
     @NonNull
     public View onCreateView(@NonNull LayoutInflater layoutInflater, @Nullable ViewGroup viewGroup, @Nullable Bundle bundle) {
         return this.zza.onCreateView(layoutInflater, viewGroup, bundle);
     }
 
-    @Override // androidx.fragment.app.Fragment
     public void onDestroy() {
         this.zza.onDestroy();
         super.onDestroy();
     }
 
-    @Override // androidx.fragment.app.Fragment
     public void onDestroyView() {
         this.zza.onDestroyView();
         super.onDestroyView();
     }
 
-    @Override // androidx.fragment.app.Fragment
     public void onInflate(@NonNull Activity activity, @NonNull AttributeSet attributeSet, @Nullable Bundle bundle) {
         StrictMode.ThreadPolicy threadPolicy = StrictMode.getThreadPolicy();
         StrictMode.setThreadPolicy(new StrictMode.ThreadPolicy.Builder(threadPolicy).permitAll().build());
@@ -80,27 +73,23 @@ public class SupportStreetViewPanoramaFragment extends Fragment {
         }
     }
 
-    @Override // androidx.fragment.app.Fragment, android.content.ComponentCallbacks
     public void onLowMemory() {
         this.zza.onLowMemory();
         super.onLowMemory();
     }
 
-    @Override // androidx.fragment.app.Fragment
     public void onPause() {
         InstrumentationCallbacks.onPauseCalled(this);
         this.zza.onPause();
         super.onPause();
     }
 
-    @Override // androidx.fragment.app.Fragment
     public void onResume() {
         InstrumentationCallbacks.onResumeCalled(this);
         super.onResume();
         this.zza.onResume();
     }
 
-    @Override // androidx.fragment.app.Fragment
     public void onSaveInstanceState(@NonNull Bundle bundle) {
         ClassLoader classLoader = SupportStreetViewPanoramaFragment.class.getClassLoader();
         if (bundle != null && classLoader != null) {
@@ -110,21 +99,18 @@ public class SupportStreetViewPanoramaFragment extends Fragment {
         this.zza.onSaveInstanceState(bundle);
     }
 
-    @Override // androidx.fragment.app.Fragment
     public void onStart() {
         InstrumentationCallbacks.onStartCalled(this);
         super.onStart();
         this.zza.onStart();
     }
 
-    @Override // androidx.fragment.app.Fragment
     public void onStop() {
         InstrumentationCallbacks.onStopCalled(this);
         this.zza.onStop();
         super.onStop();
     }
 
-    @Override // androidx.fragment.app.Fragment
     public void setArguments(@Nullable Bundle bundle) {
         super.setArguments(bundle);
     }

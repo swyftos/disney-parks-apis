@@ -1,6 +1,5 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.deser.impl;
 
-import ch.qos.logback.core.CoreConstants;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonParser;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonProcessingException;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.DeserializationContext;
@@ -23,9 +22,8 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class BeanPropertyMap implements Iterable<SettableBeanProperty>, Serializable {
     private static final long serialVersionUID = 2;
     private final Map _aliasDefs;
@@ -422,12 +420,12 @@ public class BeanPropertyMap implements Iterable<SettableBeanProperty>, Serializ
                 sb.append(", ");
             }
             sb.append(settableBeanProperty.getName());
-            sb.append(CoreConstants.LEFT_PARENTHESIS_CHAR);
+            sb.append('(');
             sb.append(settableBeanProperty.getType());
-            sb.append(CoreConstants.RIGHT_PARENTHESIS_CHAR);
+            sb.append(')');
             i = i2;
         }
-        sb.append(AbstractJsonLexerKt.END_LIST);
+        sb.append(']');
         if (!this._aliasDefs.isEmpty()) {
             sb.append("(aliases: ");
             sb.append(this._aliasDefs);

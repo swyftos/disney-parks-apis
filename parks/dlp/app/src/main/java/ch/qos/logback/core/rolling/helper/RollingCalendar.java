@@ -12,18 +12,17 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.TimeZone;
 import java.util.regex.Pattern;
-import org.apache.commons.lang3.time.TimeZones;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class RollingCalendar extends GregorianCalendar {
-    static final TimeZone GMT_TIMEZONE = TimeZone.getTimeZone(TimeZones.GMT_ID);
+    static final TimeZone GMT_TIMEZONE = TimeZone.getTimeZone("GMT");
     private static final HashMap PATTERN_LETTER_TO_PERIODICITY;
     private static final long serialVersionUID = -5937537740925066161L;
     private String datePattern;
     private PeriodicityType periodicityType;
 
-    /* JADX INFO: renamed from: ch.qos.logback.core.rolling.helper.RollingCalendar$1 */
-    static /* synthetic */ class C17351 {
+    /* JADX INFO: renamed from: ch.qos.logback.core.rolling.helper.RollingCalendar$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$ch$qos$logback$core$rolling$helper$PeriodicityType;
 
         static {
@@ -143,7 +142,7 @@ public class RollingCalendar extends GregorianCalendar {
         int i2;
         setTime(date);
         roundDownTime(this, this.datePattern);
-        switch (C17351.$SwitchMap$ch$qos$logback$core$rolling$helper$PeriodicityType[this.periodicityType.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$ch$qos$logback$core$rolling$helper$PeriodicityType[this.periodicityType.ordinal()]) {
             case 1:
                 i2 = 11;
                 break;
@@ -183,7 +182,7 @@ public class RollingCalendar extends GregorianCalendar {
     }
 
     public boolean isCollisionFree() {
-        int i = C17351.$SwitchMap$ch$qos$logback$core$rolling$helper$PeriodicityType[this.periodicityType.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$ch$qos$logback$core$rolling$helper$PeriodicityType[this.periodicityType.ordinal()];
         if (i == 1) {
             return !collision(43200000L);
         }
@@ -205,7 +204,7 @@ public class RollingCalendar extends GregorianCalendar {
 
     public void printPeriodicity(ContextAwareBase contextAwareBase) {
         String str;
-        switch (C17351.$SwitchMap$ch$qos$logback$core$rolling$helper$PeriodicityType[this.periodicityType.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$ch$qos$logback$core$rolling$helper$PeriodicityType[this.periodicityType.ordinal()]) {
             case 1:
                 str = "Roll-over at the top of every hour.";
                 break;

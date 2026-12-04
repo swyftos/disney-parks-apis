@@ -1,10 +1,6 @@
 package kotlinx.coroutines.debug.internal;
 
-import androidx.exifinterface.media.ExifInterface;
-import com.contentsquare.android.core.system.DeviceInfo;
-import com.google.common.util.concurrent.AbstractC4178xa7a47114;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
-import com.urbanairship.channel.AttributeMutation;
+import com.google.common.util.concurrent.Striped$SmallLazyStriped$;
 import java.lang.ref.Reference;
 import java.lang.ref.ReferenceQueue;
 import java.util.Iterator;
@@ -29,8 +25,8 @@ import kotlin.ranges.RangesKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
-@Metadata(m1835d1 = {"\u0000V\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\t\n\u0002\u0010#\n\u0002\b\u0003\n\u0002\u0010'\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0004\b\u0000\u0018\u0000*\b\b\u0000\u0010\u0001*\u00020\u0002*\b\b\u0001\u0010\u0003*\u00020\u00022\u000e\u0012\u0004\u0012\u0002H\u0001\u0012\u0004\u0012\u0002H\u00030\u0004:\u0003)*+B\u0011\u0012\b\b\u0002\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0007\u0010\bJ\b\u0010\u0013\u001a\u00020\u0014H\u0002J\u0018\u0010\u0015\u001a\u0004\u0018\u00018\u00012\u0006\u0010\u0016\u001a\u00028\u0000H\u0096\u0002¢\u0006\u0002\u0010\u0017J\u001f\u0010\u0018\u001a\u0004\u0018\u00018\u00012\u0006\u0010\u0016\u001a\u00028\u00002\u0006\u0010\u0019\u001a\u00028\u0001H\u0016¢\u0006\u0002\u0010\u001aJ\u0017\u0010\u001b\u001a\u0004\u0018\u00018\u00012\u0006\u0010\u0016\u001a\u00028\u0000H\u0016¢\u0006\u0002\u0010\u0017J!\u0010\u001c\u001a\u0004\u0018\u00018\u00012\u0006\u0010\u0016\u001a\u00028\u00002\b\u0010\u0019\u001a\u0004\u0018\u00018\u0001H\u0002¢\u0006\u0002\u0010\u001aJ\b\u0010$\u001a\u00020\u0014H\u0016J\u0006\u0010%\u001a\u00020\u0014J\u0014\u0010&\u001a\u00020\u00142\n\u0010'\u001a\u0006\u0012\u0002\b\u00030(H\u0002R\t\u0010\t\u001a\u00020\nX\u0082\u0004R\u001f\u0010\u000b\u001a\u0018\u0012\u0014\u0012\u00120\rR\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u00000\fX\u0082\u0004R\u0016\u0010\u0005\u001a\n\u0012\u0004\u0012\u00028\u0000\u0018\u00010\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u000f\u001a\u00020\u00108VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0011\u0010\u0012R\u001a\u0010\u001d\u001a\b\u0012\u0004\u0012\u00028\u00000\u001e8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u001f\u0010 R&\u0010!\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\"0\u001e8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b#\u0010 ¨\u0006,"}, m1836d2 = {"Lkotlinx/coroutines/debug/internal/ConcurrentWeakMap;", "K", "", ExifInterface.GPS_MEASUREMENT_INTERRUPTED, "Lkotlin/collections/AbstractMutableMap;", "weakRefQueue", "", "<init>", "(Z)V", "_size", "Lkotlinx/atomicfu/AtomicInt;", "core", "Lkotlinx/atomicfu/AtomicRef;", "Lkotlinx/coroutines/debug/internal/ConcurrentWeakMap$Core;", "Ljava/lang/ref/ReferenceQueue;", TCEventPropertiesNames.TCP_SIZE, "", "getSize", "()I", "decrementSize", "", "get", "key", "(Ljava/lang/Object;)Ljava/lang/Object;", "put", "value", "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", AttributeMutation.ATTRIBUTE_ACTION_REMOVE, "putSynchronized", "keys", "", "getKeys", "()Ljava/util/Set;", "entries", "", "getEntries", "clear", "runWeakRefQueueCleaningLoopUntilInterrupted", "cleanWeakRef", DeviceInfo.WIDTH, "Lkotlinx/coroutines/debug/internal/HashedWeakRef;", "Core", "Entry", "KeyValueSet", "kotlinx-coroutines-core"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
+@Metadata(d1 = {"\u0000V\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\t\n\u0002\u0010#\n\u0002\b\u0003\n\u0002\u0010'\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0004\b\u0000\u0018\u0000*\b\b\u0000\u0010\u0001*\u00020\u0002*\b\b\u0001\u0010\u0003*\u00020\u00022\u000e\u0012\u0004\u0012\u0002H\u0001\u0012\u0004\u0012\u0002H\u00030\u0004:\u0003)*+B\u0011\u0012\b\b\u0002\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0007\u0010\bJ\b\u0010\u0013\u001a\u00020\u0014H\u0002J\u0018\u0010\u0015\u001a\u0004\u0018\u00018\u00012\u0006\u0010\u0016\u001a\u00028\u0000H\u0096\u0002¢\u0006\u0002\u0010\u0017J\u001f\u0010\u0018\u001a\u0004\u0018\u00018\u00012\u0006\u0010\u0016\u001a\u00028\u00002\u0006\u0010\u0019\u001a\u00028\u0001H\u0016¢\u0006\u0002\u0010\u001aJ\u0017\u0010\u001b\u001a\u0004\u0018\u00018\u00012\u0006\u0010\u0016\u001a\u00028\u0000H\u0016¢\u0006\u0002\u0010\u0017J!\u0010\u001c\u001a\u0004\u0018\u00018\u00012\u0006\u0010\u0016\u001a\u00028\u00002\b\u0010\u0019\u001a\u0004\u0018\u00018\u0001H\u0002¢\u0006\u0002\u0010\u001aJ\b\u0010$\u001a\u00020\u0014H\u0016J\u0006\u0010%\u001a\u00020\u0014J\u0014\u0010&\u001a\u00020\u00142\n\u0010'\u001a\u0006\u0012\u0002\b\u00030(H\u0002R\t\u0010\t\u001a\u00020\nX\u0082\u0004R\u001f\u0010\u000b\u001a\u0018\u0012\u0014\u0012\u00120\rR\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\u00000\fX\u0082\u0004R\u0016\u0010\u0005\u001a\n\u0012\u0004\u0012\u00028\u0000\u0018\u00010\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u000f\u001a\u00020\u00108VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0011\u0010\u0012R\u001a\u0010\u001d\u001a\b\u0012\u0004\u0012\u00028\u00000\u001e8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u001f\u0010 R&\u0010!\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00028\u0000\u0012\u0004\u0012\u00028\u00010\"0\u001e8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b#\u0010 ¨\u0006,"}, d2 = {"Lkotlinx/coroutines/debug/internal/ConcurrentWeakMap;", "K", "", "V", "Lkotlin/collections/AbstractMutableMap;", "weakRefQueue", "", "<init>", "(Z)V", "_size", "Lkotlinx/atomicfu/AtomicInt;", "core", "Lkotlinx/atomicfu/AtomicRef;", "Lkotlinx/coroutines/debug/internal/ConcurrentWeakMap$Core;", "Ljava/lang/ref/ReferenceQueue;", "size", "", "getSize", "()I", "decrementSize", "", "get", "key", "(Ljava/lang/Object;)Ljava/lang/Object;", "put", "value", "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", "remove", "putSynchronized", "keys", "", "getKeys", "()Ljava/util/Set;", "entries", "", "getEntries", "clear", "runWeakRefQueueCleaningLoopUntilInterrupted", "cleanWeakRef", "w", "Lkotlinx/coroutines/debug/internal/HashedWeakRef;", "Core", "Entry", "KeyValueSet", "kotlinx-coroutines-core"}, k = 1, mv = {2, 0, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nConcurrentWeakMap.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ConcurrentWeakMap.kt\nkotlinx/coroutines/debug/internal/ConcurrentWeakMap\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,280:1\n1#2:281\n*E\n"})
 public final class ConcurrentWeakMap<K, V> extends AbstractMutableMap<K, V> {
     private static final /* synthetic */ AtomicIntegerFieldUpdater _size$volatile$FU = AtomicIntegerFieldUpdater.newUpdater(ConcurrentWeakMap.class, "_size$volatile");
@@ -62,7 +58,6 @@ public final class ConcurrentWeakMap<K, V> extends AbstractMutableMap<K, V> {
         this.weakRefQueue = z ? new ReferenceQueue() : null;
     }
 
-    @Override // kotlin.collections.AbstractMutableMap
     public int getSize() {
         return _size$volatile$FU.get(this);
     }
@@ -72,7 +67,6 @@ public final class ConcurrentWeakMap<K, V> extends AbstractMutableMap<K, V> {
         _size$volatile$FU.decrementAndGet(this);
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
     @Nullable
     public V get(@Nullable Object key) {
         if (key == null) {
@@ -81,7 +75,6 @@ public final class ConcurrentWeakMap<K, V> extends AbstractMutableMap<K, V> {
         return (V) ((Core) core$volatile$FU.get(this)).getImpl(key);
     }
 
-    @Override // kotlin.collections.AbstractMutableMap, java.util.AbstractMap, java.util.Map
     @Nullable
     public V put(@NotNull K key, @NotNull V value) {
         V v = (V) Core.putImpl$default((Core) core$volatile$FU.get(this), key, value, null, 4, null);
@@ -94,7 +87,6 @@ public final class ConcurrentWeakMap<K, V> extends AbstractMutableMap<K, V> {
         return v;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
     @Nullable
     public V remove(@Nullable Object key) {
         if (key == null) {
@@ -123,11 +115,9 @@ public final class ConcurrentWeakMap<K, V> extends AbstractMutableMap<K, V> {
         return objPutImpl$default;
     }
 
-    @Override // kotlin.collections.AbstractMutableMap
     @NotNull
     public Set<K> getKeys() {
-        return new KeyValueSet(new Function2() { // from class: kotlinx.coroutines.debug.internal.ConcurrentWeakMap$$ExternalSyntheticLambda0
-            @Override // kotlin.jvm.functions.Function2
+        return (Set<K>) new KeyValueSet(new Function2() { // from class: kotlinx.coroutines.debug.internal.ConcurrentWeakMap$$ExternalSyntheticLambda0
             public final Object invoke(Object obj, Object obj2) {
                 return ConcurrentWeakMap._get_keys_$lambda$0(obj, obj2);
             }
@@ -139,20 +129,17 @@ public final class ConcurrentWeakMap<K, V> extends AbstractMutableMap<K, V> {
         return new Entry(obj, obj2);
     }
 
-    @Override // kotlin.collections.AbstractMutableMap
     @NotNull
     public Set<Map.Entry<K, V>> getEntries() {
-        return new KeyValueSet(new Function2() { // from class: kotlinx.coroutines.debug.internal.ConcurrentWeakMap$$ExternalSyntheticLambda1
-            @Override // kotlin.jvm.functions.Function2
+        return (Set<Map.Entry<K, V>>) new KeyValueSet(new Function2() { // from class: kotlinx.coroutines.debug.internal.ConcurrentWeakMap$$ExternalSyntheticLambda1
             public final Object invoke(Object obj, Object obj2) {
                 return ConcurrentWeakMap._get_entries_$lambda$1(obj, obj2);
             }
         });
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
     public void clear() {
-        Iterator<K> it = keySet().iterator();
+        Iterator it = keySet().iterator();
         while (it.hasNext()) {
             remove(it.next());
         }
@@ -238,7 +225,7 @@ public final class ConcurrentWeakMap<K, V> extends AbstractMutableMap<K, V> {
                 if (obj == null || (obj instanceof Marked)) {
                     return;
                 }
-            } while (!AbstractC4178xa7a47114.m1672m(getValues(), i, obj, null));
+            } while (!Striped$SmallLazyStriped$.ExternalSyntheticBackportWithForwarding0.m(getValues(), i, obj, (Object) null));
             ConcurrentWeakMap.this.decrementSize();
         }
 
@@ -286,7 +273,7 @@ public final class ConcurrentWeakMap<K, V> extends AbstractMutableMap<K, V> {
                     if (hashedWeakRef == null) {
                         hashedWeakRef = new HashedWeakRef(obj, ConcurrentWeakMap.this.weakRefQueue);
                     }
-                    if (AbstractC4178xa7a47114.m1672m(getKeys(), iIndex, null, hashedWeakRef)) {
+                    if (Striped$SmallLazyStriped$.ExternalSyntheticBackportWithForwarding0.m(getKeys(), iIndex, (Object) null, hashedWeakRef)) {
                         break;
                     }
                 } else {
@@ -298,7 +285,7 @@ public final class ConcurrentWeakMap<K, V> extends AbstractMutableMap<K, V> {
                 if (obj3 instanceof Marked) {
                     return ConcurrentWeakMapKt.REHASH;
                 }
-            } while (!AbstractC4178xa7a47114.m1672m(getValues(), iIndex, obj3, obj2));
+            } while (!Striped$SmallLazyStriped$.ExternalSyntheticBackportWithForwarding0.m(getValues(), iIndex, obj3, obj2));
             return obj3;
         }
 
@@ -319,7 +306,7 @@ public final class ConcurrentWeakMap<K, V> extends AbstractMutableMap<K, V> {
                             obj = ((Marked) obj).ref;
                             break;
                         }
-                    } while (!AbstractC4178xa7a47114.m1672m(getValues(), i2, obj, ConcurrentWeakMapKt.mark(obj)));
+                    } while (!Striped$SmallLazyStriped$.ExternalSyntheticBackportWithForwarding0.m(getValues(), i2, obj, ConcurrentWeakMapKt.mark(obj)));
                     if (obj2 == null || obj == null || core.putImpl(obj2, obj, hashedWeakRef) != ConcurrentWeakMapKt.REHASH) {
                     }
                 }
@@ -410,8 +397,9 @@ public final class ConcurrentWeakMap<K, V> extends AbstractMutableMap<K, V> {
                 return objInvoke;
             }
 
+            /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.KotlinNothingValueException */
             @Override // java.util.Iterator
-            public Void remove() {
+            public Void remove() throws KotlinNothingValueException {
                 ConcurrentWeakMapKt.noImpl();
                 throw new KotlinNothingValueException();
             }
@@ -437,8 +425,9 @@ public final class ConcurrentWeakMap<K, V> extends AbstractMutableMap<K, V> {
             return this.value;
         }
 
+        /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.KotlinNothingValueException */
         @Override // java.util.Map.Entry
-        public Object setValue(Object obj) {
+        public Object setValue(Object obj) throws KotlinNothingValueException {
             ConcurrentWeakMapKt.noImpl();
             throw new KotlinNothingValueException();
         }
@@ -451,18 +440,16 @@ public final class ConcurrentWeakMap<K, V> extends AbstractMutableMap<K, V> {
             this.factory = function2;
         }
 
-        @Override // kotlin.collections.AbstractMutableSet
         public int getSize() {
             return ConcurrentWeakMap.this.size();
         }
 
-        @Override // kotlin.collections.AbstractMutableSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
-        public boolean add(Object obj) {
+        /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.KotlinNothingValueException */
+        public boolean add(Object obj) throws KotlinNothingValueException {
             ConcurrentWeakMapKt.noImpl();
             throw new KotlinNothingValueException();
         }
 
-        @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
         public Iterator iterator() {
             return ((Core) ConcurrentWeakMap.getCore$volatile$FU().get(ConcurrentWeakMap.this)).keyValueIterator(this.factory);
         }

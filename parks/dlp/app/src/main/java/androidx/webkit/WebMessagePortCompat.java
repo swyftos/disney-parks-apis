@@ -6,9 +6,10 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.annotation.RestrictTo;
+import androidx.work.impl.WorkManagerImpl;
 import java.lang.reflect.InvocationHandler;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class WebMessagePortCompat {
 
     public static abstract class WebMessageCallbackCompat {
@@ -19,7 +20,7 @@ public abstract class WebMessagePortCompat {
     public abstract void close();
 
     @NonNull
-    @RequiresApi(23)
+    @RequiresApi(WorkManagerImpl.MIN_JOB_SCHEDULER_API_LEVEL)
     @RestrictTo({RestrictTo.Scope.LIBRARY})
     public abstract WebMessagePort getFrameworkPort();
 

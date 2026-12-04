@@ -10,6 +10,7 @@ import com.facebook.react.common.ReactConstants;
 import com.facebook.react.uimanager.events.EventDispatcher;
 import com.facebook.react.uimanager.events.PointerEvent;
 import com.facebook.react.uimanager.events.PointerEventHelper;
+import com.facebook.soloader.MinElf;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -20,7 +21,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class JSPointerDispatcher {
     private static final float ONMOVE_EPSILON = 0.1f;
     private static final String TAG = "PointerEvents";
@@ -111,7 +112,7 @@ public class JSPointerDispatcher {
     }
 
     private short getCoalescingKey() {
-        return (short) (this.mCoalescingKey & 65535);
+        return (short) (this.mCoalescingKey & MinElf.PN_XNUM);
     }
 
     private void onDown(int i, PointerEvent.PointerEventState pointerEventState, MotionEvent motionEvent, EventDispatcher eventDispatcher) {
@@ -214,7 +215,7 @@ public class JSPointerDispatcher {
             case 4:
             case 8:
             default:
-                FLog.m1331w(ReactConstants.TAG, "Motion Event was ignored. Action=" + actionMasked + " Target=" + viewId);
+                FLog.w(ReactConstants.TAG, "Motion Event was ignored. Action=" + actionMasked + " Target=" + viewId);
                 return;
             case 7:
                 float[] fArr2 = pointerEventStateCreateEventState.getEventCoordinatesByPointerId().get(Integer.valueOf(pointerId));
@@ -277,7 +278,7 @@ public class JSPointerDispatcher {
     }
 
     private static boolean qualifiedMove(float[] fArr, float[] fArr2) {
-        return Math.abs(fArr2[0] - fArr[0]) > 0.1f || Math.abs(fArr2[1] - fArr[1]) > 0.1f;
+        return Math.abs(fArr2[0] - fArr[0]) > ONMOVE_EPSILON || Math.abs(fArr2[1] - fArr[1]) > ONMOVE_EPSILON;
     }
 
     private void handleHitStateDivergence(int i, PointerEvent.PointerEventState pointerEventState, MotionEvent motionEvent, EventDispatcher eventDispatcher) {
@@ -391,6 +392,6 @@ public class JSPointerDispatcher {
         while (it.hasNext()) {
             sb.append(String.format("%d, ", Integer.valueOf(it.next().getViewId())));
         }
-        FLog.m1279d(TAG, sb.toString());
+        FLog.d(TAG, sb.toString());
     }
 }

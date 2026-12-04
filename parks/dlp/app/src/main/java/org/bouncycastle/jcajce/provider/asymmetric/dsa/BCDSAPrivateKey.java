@@ -12,46 +12,44 @@ import java.util.Enumeration;
 import org.bouncycastle.asn1.ASN1Encodable;
 import org.bouncycastle.asn1.ASN1Integer;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
-import org.bouncycastle.asn1.p172x9.X9ObjectIdentifiers;
 import org.bouncycastle.asn1.pkcs.PrivateKeyInfo;
 import org.bouncycastle.asn1.x509.AlgorithmIdentifier;
 import org.bouncycastle.asn1.x509.DSAParameter;
+import org.bouncycastle.asn1.x9.X9ObjectIdentifiers;
 import org.bouncycastle.crypto.params.DSAPrivateKeyParameters;
 import org.bouncycastle.jcajce.provider.asymmetric.util.KeyUtil;
 import org.bouncycastle.jcajce.provider.asymmetric.util.PKCS12BagAttributeCarrierImpl;
 import org.bouncycastle.jce.interfaces.PKCS12BagAttributeCarrier;
 import org.bouncycastle.util.Strings;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class BCDSAPrivateKey implements DSAPrivateKey, PKCS12BagAttributeCarrier {
     private static final long serialVersionUID = -4677259546958385734L;
     private transient PKCS12BagAttributeCarrierImpl attrCarrier = new PKCS12BagAttributeCarrierImpl();
     private transient DSAParams dsaSpec;
-
-    /* JADX INFO: renamed from: x */
-    private BigInteger f4625x;
+    private BigInteger x;
 
     protected BCDSAPrivateKey() {
     }
 
     BCDSAPrivateKey(DSAPrivateKey dSAPrivateKey) {
-        this.f4625x = dSAPrivateKey.getX();
+        this.x = dSAPrivateKey.getX();
         this.dsaSpec = dSAPrivateKey.getParams();
     }
 
     BCDSAPrivateKey(DSAPrivateKeySpec dSAPrivateKeySpec) {
-        this.f4625x = dSAPrivateKeySpec.getX();
+        this.x = dSAPrivateKeySpec.getX();
         this.dsaSpec = new DSAParameterSpec(dSAPrivateKeySpec.getP(), dSAPrivateKeySpec.getQ(), dSAPrivateKeySpec.getG());
     }
 
     public BCDSAPrivateKey(PrivateKeyInfo privateKeyInfo) throws IOException {
         DSAParameter dSAParameter = DSAParameter.getInstance(privateKeyInfo.getPrivateKeyAlgorithm().getParameters());
-        this.f4625x = ((ASN1Integer) privateKeyInfo.parsePrivateKey()).getValue();
+        this.x = ((ASN1Integer) privateKeyInfo.parsePrivateKey()).getValue();
         this.dsaSpec = new DSAParameterSpec(dSAParameter.getP(), dSAParameter.getQ(), dSAParameter.getG());
     }
 
     BCDSAPrivateKey(DSAPrivateKeyParameters dSAPrivateKeyParameters) {
-        this.f4625x = dSAPrivateKeyParameters.getX();
+        this.x = dSAPrivateKeyParameters.getX();
         this.dsaSpec = new DSAParameterSpec(dSAPrivateKeyParameters.getParameters().getP(), dSAPrivateKeyParameters.getParameters().getQ(), dSAPrivateKeyParameters.getParameters().getG());
     }
 
@@ -108,7 +106,7 @@ public class BCDSAPrivateKey implements DSAPrivateKey, PKCS12BagAttributeCarrier
 
     @Override // java.security.interfaces.DSAPrivateKey
     public BigInteger getX() {
-        return this.f4625x;
+        return this.x;
     }
 
     public int hashCode() {
@@ -123,7 +121,7 @@ public class BCDSAPrivateKey implements DSAPrivateKey, PKCS12BagAttributeCarrier
     public String toString() {
         StringBuffer stringBuffer = new StringBuffer();
         String strLineSeparator = Strings.lineSeparator();
-        BigInteger bigIntegerModPow = getParams().getG().modPow(this.f4625x, getParams().getP());
+        BigInteger bigIntegerModPow = getParams().getG().modPow(this.x, getParams().getP());
         stringBuffer.append("DSA Private Key [");
         stringBuffer.append(DSAUtil.generateKeyFingerprint(bigIntegerModPow, getParams()));
         stringBuffer.append("]");

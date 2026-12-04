@@ -8,7 +8,7 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class GifHeaderParser {
     private final byte[] block = new byte[256];
     private int blockSize = 0;
@@ -139,10 +139,10 @@ public class GifHeaderParser {
     }
 
     private void readBitmap() {
-        this.header.currentFrame.f1008ix = readShort();
-        this.header.currentFrame.f1009iy = readShort();
-        this.header.currentFrame.f1007iw = readShort();
-        this.header.currentFrame.f1006ih = readShort();
+        this.header.currentFrame.ix = readShort();
+        this.header.currentFrame.iy = readShort();
+        this.header.currentFrame.iw = readShort();
+        this.header.currentFrame.ih = readShort();
         int i = read();
         boolean z = (i & 128) != 0;
         int iPow = (int) Math.pow(2.0d, (i & 7) + 1);

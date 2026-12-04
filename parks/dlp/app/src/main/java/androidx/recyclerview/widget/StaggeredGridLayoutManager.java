@@ -12,13 +12,13 @@ import android.view.ViewGroup;
 import android.view.accessibility.AccessibilityEvent;
 import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import ch.qos.logback.core.CoreConstants;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.BitSet;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager implements RecyclerView.SmoothScroller.ScrollVectorProvider {
 
     @Deprecated
@@ -462,7 +462,7 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
             return;
         }
         int childCount = getChildCount();
-        float fMax = BitmapDescriptorFactory.HUE_RED;
+        float fMax = 0.0f;
         for (int i = 0; i < childCount; i++) {
             View childAt = getChildAt(i);
             float decoratedMeasurement = this.mSecondaryOrientation.getDecoratedMeasurement(childAt);
@@ -1543,9 +1543,9 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
         }
         if (this.mOrientation == 0) {
             pointF.x = iCalculateScrollDirectionForPosition;
-            pointF.y = BitmapDescriptorFactory.HUE_RED;
+            pointF.y = 0.0f;
         } else {
-            pointF.x = BitmapDescriptorFactory.HUE_RED;
+            pointF.x = 0.0f;
             pointF.y = iCalculateScrollDirectionForPosition;
         }
         return pointF;
@@ -2458,7 +2458,7 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
             }
 
             public String toString() {
-                return "FullSpanItem{mPosition=" + this.mPosition + ", mGapDir=" + this.mGapDir + ", mHasUnwantedGapAfter=" + this.mHasUnwantedGapAfter + ", mGapPerSpan=" + Arrays.toString(this.mGapPerSpan) + '}';
+                return "FullSpanItem{mPosition=" + this.mPosition + ", mGapDir=" + this.mGapDir + ", mHasUnwantedGapAfter=" + this.mHasUnwantedGapAfter + ", mGapPerSpan=" + Arrays.toString(this.mGapPerSpan) + CoreConstants.CURLY_RIGHT;
             }
         }
     }

@@ -1,7 +1,5 @@
 package org.bouncycastle.openpgp;
 
-import com.facebook.imagepipeline.common.RotationOptions;
-import com.google.common.base.Ascii;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
@@ -22,7 +20,7 @@ import org.bouncycastle.openpgp.operator.PGPContentVerifierBuilderProvider;
 import org.bouncycastle.util.BigIntegers;
 import org.bouncycastle.util.Strings;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class PGPSignature {
     public static final int BINARY_DOCUMENT = 0;
     public static final int CANONICAL_TEXT_DOCUMENT = 1;
@@ -238,12 +236,12 @@ public class PGPSignature {
             return;
         }
         if (b == 13) {
-            byteUpdate(Ascii.f3522CR);
+            byteUpdate((byte) 13);
             byteUpdate((byte) 10);
         } else if (b != 10) {
             byteUpdate(b);
         } else if (this.lastb != 13) {
-            byteUpdate(Ascii.f3522CR);
+            byteUpdate((byte) 13);
             byteUpdate((byte) 10);
         }
         this.lastb = b;
@@ -280,7 +278,7 @@ public class PGPSignature {
             throw new PGPException("PGPSignature not initialised - call init().");
         }
         updateWithPublicKey(pGPPublicKey);
-        updateWithIdData(RotationOptions.ROTATE_180, Strings.toUTF8ByteArray(str));
+        updateWithIdData(180, Strings.toUTF8ByteArray(str));
         addTrailer();
         return this.verifier.verify(getSignature());
     }
@@ -331,7 +329,7 @@ public class PGPSignature {
             throw new PGPException("PGPSignature not initialised - call init().");
         }
         updateWithPublicKey(pGPPublicKey);
-        updateWithIdData(RotationOptions.ROTATE_180, bArr);
+        updateWithIdData(180, bArr);
         addTrailer();
         return this.verifier.verify(getSignature());
     }

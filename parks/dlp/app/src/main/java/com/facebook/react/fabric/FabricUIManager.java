@@ -68,6 +68,7 @@ import com.facebook.react.uimanager.events.RCTEventEmitter;
 import com.facebook.react.uimanager.events.RCTModernEventEmitter;
 import com.facebook.react.uimanager.events.SynchronousEventReceiver;
 import com.facebook.react.views.text.TextLayoutManager;
+import com.google.android.gms.dynamite.descriptors.com.google.mlkit.dynamite.barcode.ModuleDescriptor;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -78,7 +79,7 @@ import java.util.Queue;
 import java.util.Set;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @DoNotStripAny
 @SuppressLint({"MissingNativeLoadLibrary"})
 public class FabricUIManager implements UIManager, LifecycleEventListener, UIBlockViewResolver, SynchronousEventReceiver {
@@ -99,7 +100,7 @@ public class FabricUIManager implements UIManager, LifecycleEventListener, UIBlo
     public DevToolsReactPerfLogger mDevToolsReactPerfLogger;
 
     @NonNull
-    @ThreadConfined(ThreadConfined.f3385UI)
+    @ThreadConfined(ThreadConfined.UI)
     private final DispatchUIFrameCallback mDispatchUIFrameCallback;
 
     @NonNull
@@ -127,7 +128,7 @@ public class FabricUIManager implements UIManager, LifecycleEventListener, UIBlo
     private List<Integer> mSurfaceIdsWithPendingMountNotification = new ArrayList();
 
     @NonNull
-    @ThreadConfined(ThreadConfined.f3385UI)
+    @ThreadConfined(ThreadConfined.UI)
     private final Set<SynchronousEvent> mSynchronousEvents = new HashSet();
     private volatile boolean mDestroyed = false;
     private boolean mDriveCxxAnimations = false;
@@ -136,7 +137,7 @@ public class FabricUIManager implements UIManager, LifecycleEventListener, UIBlo
     private long mLayoutTime = 0;
     private long mFinishTransactionTime = 0;
     private long mFinishTransactionCPPTime = 0;
-    private int mCurrentSynchronousCommitNumber = 10000;
+    private int mCurrentSynchronousCommitNumber = ModuleDescriptor.MODULE_VERSION;
 
     @Override // com.facebook.react.bridge.LifecycleEventListener
     public void onHostDestroy() {
@@ -167,7 +168,7 @@ public class FabricUIManager implements UIManager, LifecycleEventListener, UIBlo
         longStreamingStats4.add(transactionEndDuration);
         LongStreamingStats longStreamingStats5 = DevToolsReactPerfLogger.mStreamingBatchExecutionStats;
         longStreamingStats5.add(batchExecutionDuration);
-        FLog.m1309i(TAG, "Statistics of Fabric commit #%d:\n - Total commit time: %d ms. Avg: %.2f. Median: %.2f ms. Max: %d ms.\n - Layout time: %d ms. Avg: %.2f. Median: %.2f ms. Max: %d ms.\n - Diffing time: %d ms. Avg: %.2f. Median: %.2f ms. Max: %d ms.\n - FinishTransaction (Diffing + JNI serialization): %d ms. Avg: %.2f. Median: %.2f ms. Max: %d ms.\n - Mounting: %d ms. Avg: %.2f. Median: %.2f ms. Max: %d ms.\n", Long.valueOf(fabricCommitPoint.getCommitNumber()), Long.valueOf(commitDuration), Double.valueOf(longStreamingStats.getAverage()), Double.valueOf(longStreamingStats.getMedian()), Long.valueOf(longStreamingStats.getMax()), Long.valueOf(layoutDuration), Double.valueOf(longStreamingStats2.getAverage()), Double.valueOf(longStreamingStats2.getMedian()), Long.valueOf(longStreamingStats2.getMax()), Long.valueOf(diffDuration), Double.valueOf(longStreamingStats3.getAverage()), Double.valueOf(longStreamingStats3.getMedian()), Long.valueOf(longStreamingStats3.getMax()), Long.valueOf(transactionEndDuration), Double.valueOf(longStreamingStats4.getAverage()), Double.valueOf(longStreamingStats4.getMedian()), Long.valueOf(longStreamingStats4.getMax()), Long.valueOf(batchExecutionDuration), Double.valueOf(longStreamingStats5.getAverage()), Double.valueOf(longStreamingStats5.getMedian()), Long.valueOf(longStreamingStats5.getMax()));
+        FLog.i(TAG, "Statistics of Fabric commit #%d:\n - Total commit time: %d ms. Avg: %.2f. Median: %.2f ms. Max: %d ms.\n - Layout time: %d ms. Avg: %.2f. Median: %.2f ms. Max: %d ms.\n - Diffing time: %d ms. Avg: %.2f. Median: %.2f ms. Max: %d ms.\n - FinishTransaction (Diffing + JNI serialization): %d ms. Avg: %.2f. Median: %.2f ms. Max: %d ms.\n - Mounting: %d ms. Avg: %.2f. Median: %.2f ms. Max: %d ms.\n", Long.valueOf(fabricCommitPoint.getCommitNumber()), Long.valueOf(commitDuration), Double.valueOf(longStreamingStats.getAverage()), Double.valueOf(longStreamingStats.getMedian()), Long.valueOf(longStreamingStats.getMax()), Long.valueOf(layoutDuration), Double.valueOf(longStreamingStats2.getAverage()), Double.valueOf(longStreamingStats2.getMedian()), Long.valueOf(longStreamingStats2.getMax()), Long.valueOf(diffDuration), Double.valueOf(longStreamingStats3.getAverage()), Double.valueOf(longStreamingStats3.getMedian()), Long.valueOf(longStreamingStats3.getMax()), Long.valueOf(transactionEndDuration), Double.valueOf(longStreamingStats4.getAverage()), Double.valueOf(longStreamingStats4.getMedian()), Long.valueOf(longStreamingStats4.getMax()), Long.valueOf(batchExecutionDuration), Double.valueOf(longStreamingStats5.getAverage()), Double.valueOf(longStreamingStats5.getMedian()), Long.valueOf(longStreamingStats5.getMax()));
     }
 
     public FabricUIManager(@NonNull ReactApplicationContext reactApplicationContext, @NonNull ViewManagerRegistry viewManagerRegistry, @NonNull BatchEventDispatchedListener batchEventDispatchedListener) {
@@ -192,7 +193,7 @@ public class FabricUIManager implements UIManager, LifecycleEventListener, UIBlo
 
     /* JADX WARN: Multi-variable type inference failed */
     @Override // com.facebook.react.bridge.UIManager
-    @ThreadConfined(ThreadConfined.f3385UI)
+    @ThreadConfined(ThreadConfined.UI)
     @UiThread
     @Deprecated
     public <T extends View> int addRootView(T t, WritableMap writableMap) {
@@ -203,7 +204,7 @@ public class FabricUIManager implements UIManager, LifecycleEventListener, UIBlo
         this.mMountingManager.startSurface(rootViewTag, new ThemedReactContext(this.mReactApplicationContext, t.getContext(), reactRoot.getSurfaceID(), rootViewTag), t);
         String jSModuleName = reactRoot.getJSModuleName();
         if (ReactNativeFeatureFlags.enableFabricLogs()) {
-            FLog.m1281d(str, "Starting surface for module: %s and reactTag: %d", jSModuleName, Integer.valueOf(rootViewTag));
+            FLog.d(str, "Starting surface for module: %s and reactTag: %d", jSModuleName, Integer.valueOf(rootViewTag));
         }
         this.mBinding.startSurface(rootViewTag, jSModuleName, (NativeMap) writableMap);
         return rootViewTag;
@@ -218,7 +219,7 @@ public class FabricUIManager implements UIManager, LifecycleEventListener, UIBlo
         Context context = t.getContext();
         ThemedReactContext themedReactContext = new ThemedReactContext(this.mReactApplicationContext, context, str, rootViewTag);
         if (ReactNativeFeatureFlags.enableFabricLogs()) {
-            FLog.m1281d(TAG, "Starting surface for module: %s and reactTag: %d", str, Integer.valueOf(rootViewTag));
+            FLog.d(TAG, "Starting surface for module: %s and reactTag: %d", str, Integer.valueOf(rootViewTag));
         }
         this.mMountingManager.startSurface(rootViewTag, themedReactContext, t);
         Point viewportOffset = UiThreadUtil.isOnUiThread() ? RootViewUtil.getViewportOffset(t) : new Point(0, 0);
@@ -284,7 +285,7 @@ public class FabricUIManager implements UIManager, LifecycleEventListener, UIBlo
     @ThreadConfined(ThreadConfined.ANY)
     public void invalidate() {
         String str = TAG;
-        FLog.m1303i(str, "FabricUIManager.invalidate");
+        FLog.i(str, "FabricUIManager.invalidate");
         DevToolsReactPerfLogger devToolsReactPerfLogger = this.mDevToolsReactPerfLogger;
         if (devToolsReactPerfLogger != null) {
             devToolsReactPerfLogger.removeDevToolsReactPerfLoggerListener(FABRIC_PERF_LOGGER);
@@ -402,7 +403,7 @@ public class FabricUIManager implements UIManager, LifecycleEventListener, UIBlo
         SurfaceMountingManager surfaceManager = this.mMountingManager.getSurfaceManager(i);
         ThemedReactContext context = surfaceManager != null ? surfaceManager.getContext() : null;
         if (context == null) {
-            FLog.m1333w(TAG, "Couldn't get context for surfaceId %d in getThemeData", Integer.valueOf(i));
+            FLog.w(TAG, "Couldn't get context for surfaceId %d in getThemeData", Integer.valueOf(i));
             return false;
         }
         float[] defaultTextInputPadding = UIManagerHelper.getDefaultTextInputPadding(context);
@@ -424,7 +425,7 @@ public class FabricUIManager implements UIManager, LifecycleEventListener, UIBlo
     }
 
     @Override // com.facebook.react.bridge.UIManager
-    @ThreadConfined(ThreadConfined.f3385UI)
+    @ThreadConfined(ThreadConfined.UI)
     @UiThread
     public void synchronouslyUpdateViewOnUIThread(final int i, @NonNull final ReadableMap readableMap) {
         UiThreadUtil.assertOnUiThread();
@@ -456,7 +457,7 @@ public class FabricUIManager implements UIManager, LifecycleEventListener, UIBlo
         }
         ReactMarker.logFabricMarker(ReactMarkerConstants.FABRIC_UPDATE_UI_MAIN_THREAD_START, null, i2);
         if (ReactNativeFeatureFlags.enableFabricLogs()) {
-            FLog.m1281d(TAG, "SynchronouslyUpdateViewOnUIThread for tag %d: %s", Integer.valueOf(i), IS_DEVELOPMENT_ENVIRONMENT ? readableMap.toHashMap().toString() : "<hidden>");
+            FLog.d(TAG, "SynchronouslyUpdateViewOnUIThread for tag %d: %s", Integer.valueOf(i), IS_DEVELOPMENT_ENVIRONMENT ? readableMap.toHashMap().toString() : "<hidden>");
         }
         mountItem.execute(this.mMountingManager);
         ReactMarker.logFabricMarker(ReactMarkerConstants.FABRIC_UPDATE_UI_MAIN_THREAD_END, null, i2);
@@ -544,13 +545,13 @@ public class FabricUIManager implements UIManager, LifecycleEventListener, UIBlo
     }
 
     @Override // com.facebook.react.bridge.UIManager
-    @ThreadConfined(ThreadConfined.f3385UI)
+    @ThreadConfined(ThreadConfined.UI)
     @UiThread
     public void updateRootLayoutSpecs(int i, int i2, int i3, int i4, int i5) {
         boolean z;
         boolean zDoLeftAndRightSwapInRTL;
         if (ReactNativeFeatureFlags.enableFabricLogs()) {
-            FLog.m1280d(TAG, "Updating Root Layout Specs for [%d]", Integer.valueOf(i));
+            FLog.d(TAG, "Updating Root Layout Specs for [%d]", Integer.valueOf(i));
         }
         SurfaceMountingManager surfaceManager = this.mMountingManager.getSurfaceManager(i);
         if (surfaceManager == null) {
@@ -596,10 +597,10 @@ public class FabricUIManager implements UIManager, LifecycleEventListener, UIBlo
     @Override // com.facebook.react.uimanager.events.SynchronousEventReceiver
     public void receiveEvent(int i, int i2, @NonNull String str, boolean z, @Nullable WritableMap writableMap, int i3, boolean z2) {
         if (ReactBuildConfig.DEBUG && i == -1) {
-            FLog.m1281d(TAG, "Emitted event without surfaceId: [%d] %s", Integer.valueOf(i2), str);
+            FLog.d(TAG, "Emitted event without surfaceId: [%d] %s", Integer.valueOf(i2), str);
         }
         if (this.mDestroyed) {
-            FLog.m1291e(TAG, "Attempted to receiveEvent after destruction");
+            FLog.e(TAG, "Attempted to receiveEvent after destruction");
             return;
         }
         EventEmitterWrapper eventEmitter = this.mMountingManager.getEventEmitter(i, i2);
@@ -608,7 +609,7 @@ public class FabricUIManager implements UIManager, LifecycleEventListener, UIBlo
                 this.mMountingManager.enqueuePendingEvent(i, i2, str, z, writableMap, i3);
                 return;
             }
-            FLog.m1303i(TAG, "Unable to invoke event: " + str + " for reactTag: " + i2);
+            FLog.i(TAG, "Unable to invoke event: " + str + " for reactTag: " + i2);
             return;
         }
         if (z2) {
@@ -710,7 +711,7 @@ public class FabricUIManager implements UIManager, LifecycleEventListener, UIBlo
                     surfaceManager.setJSResponder(i2, i3, z);
                     return;
                 }
-                FLog.m1291e(FabricUIManager.TAG, "setJSResponder skipped, surface no longer available [" + i + "]");
+                FLog.e(FabricUIManager.TAG, "setJSResponder skipped, surface no longer available [" + i + "]");
             }
 
             @Override // com.facebook.react.fabric.mounting.mountitems.MountItem
@@ -788,7 +789,7 @@ public class FabricUIManager implements UIManager, LifecycleEventListener, UIBlo
         }
 
         @Override // com.facebook.react.fabric.mounting.MountItemDispatcher.ItemDispatchListener
-        @ThreadConfined(ThreadConfined.f3385UI)
+        @ThreadConfined(ThreadConfined.UI)
         @UiThread
         public void willMountItems(@Nullable List<MountItem> list) {
             Iterator it = FabricUIManager.this.mListeners.iterator();
@@ -798,7 +799,7 @@ public class FabricUIManager implements UIManager, LifecycleEventListener, UIBlo
         }
 
         @Override // com.facebook.react.fabric.mounting.MountItemDispatcher.ItemDispatchListener
-        @ThreadConfined(ThreadConfined.f3385UI)
+        @ThreadConfined(ThreadConfined.UI)
         @UiThread
         public void didMountItems(@Nullable List<MountItem> list) {
             Iterator it = FabricUIManager.this.mListeners.iterator();
@@ -855,10 +856,10 @@ public class FabricUIManager implements UIManager, LifecycleEventListener, UIBlo
     private class DispatchUIFrameCallback extends GuardedFrameCallback {
         private volatile boolean mIsMountingEnabled;
 
-        @ThreadConfined(ThreadConfined.f3385UI)
+        @ThreadConfined(ThreadConfined.UI)
         private boolean mIsScheduled;
 
-        @ThreadConfined(ThreadConfined.f3385UI)
+        @ThreadConfined(ThreadConfined.UI)
         private boolean mShouldSchedule;
 
         private DispatchUIFrameCallback(ReactContext reactContext) {
@@ -868,7 +869,7 @@ public class FabricUIManager implements UIManager, LifecycleEventListener, UIBlo
             this.mIsScheduled = false;
         }
 
-        @ThreadConfined(ThreadConfined.f3385UI)
+        @ThreadConfined(ThreadConfined.UI)
         @UiThread
         private void schedule() {
             if (this.mIsScheduled || !this.mShouldSchedule) {
@@ -878,14 +879,14 @@ public class FabricUIManager implements UIManager, LifecycleEventListener, UIBlo
             ReactChoreographer.getInstance().postFrameCallback(ReactChoreographer.CallbackType.DISPATCH_UI, this);
         }
 
-        @ThreadConfined(ThreadConfined.f3385UI)
+        @ThreadConfined(ThreadConfined.UI)
         @UiThread
         void resume() {
             this.mShouldSchedule = true;
             schedule();
         }
 
-        @ThreadConfined(ThreadConfined.f3385UI)
+        @ThreadConfined(ThreadConfined.UI)
         @UiThread
         void pause() {
             ReactChoreographer.getInstance().removeFrameCallback(ReactChoreographer.CallbackType.DISPATCH_UI, this);
@@ -894,16 +895,16 @@ public class FabricUIManager implements UIManager, LifecycleEventListener, UIBlo
         }
 
         @Override // com.facebook.react.uimanager.GuardedFrameCallback
-        @ThreadConfined(ThreadConfined.f3385UI)
+        @ThreadConfined(ThreadConfined.UI)
         @UiThread
         public void doFrameGuarded(long j) {
             this.mIsScheduled = false;
             if (!this.mIsMountingEnabled) {
-                FLog.m1331w(FabricUIManager.TAG, "Not flushing pending UI operations: exception was previously thrown");
+                FLog.w(FabricUIManager.TAG, "Not flushing pending UI operations: exception was previously thrown");
                 return;
             }
             if (FabricUIManager.this.mDestroyed) {
-                FLog.m1331w(FabricUIManager.TAG, "Not flushing pending UI operations: FabricUIManager is destroyed");
+                FLog.w(FabricUIManager.TAG, "Not flushing pending UI operations: FabricUIManager is destroyed");
                 return;
             }
             if (FabricUIManager.this.mDriveCxxAnimations && FabricUIManager.this.mBinding != null) {
@@ -919,7 +920,7 @@ public class FabricUIManager implements UIManager, LifecycleEventListener, UIBlo
                     schedule();
                     FabricUIManager.this.mSynchronousEvents.clear();
                 } catch (Exception e) {
-                    FLog.m1292e(FabricUIManager.TAG, "Exception thrown when executing UIFrameGuarded", e);
+                    FLog.e(FabricUIManager.TAG, "Exception thrown when executing UIFrameGuarded", e);
                     this.mIsMountingEnabled = false;
                     throw new RuntimeException("Exception thrown when executing UIFrameGuarded", e);
                 }

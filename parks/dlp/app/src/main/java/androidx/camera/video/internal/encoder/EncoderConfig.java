@@ -4,7 +4,7 @@ import android.media.MediaFormat;
 import androidx.annotation.NonNull;
 import androidx.camera.core.impl.Timebase;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public interface EncoderConfig {
     public static final int CODEC_PROFILE_NONE = -1;
 

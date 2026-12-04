@@ -8,7 +8,7 @@ import java.io.IOException;
 import java.util.Collection;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class ManagedReferenceProperty extends SettableBeanProperty.Delegating {
     private static final long serialVersionUID = 1;
     protected final SettableBeanProperty _backProperty;

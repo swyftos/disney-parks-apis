@@ -29,10 +29,6 @@ import android.view.inputmethod.InputMethodInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.webkit.WebSettings;
 import androidx.annotation.Nullable;
-import androidx.autofill.HintConstants;
-import androidx.camera.video.AudioStats;
-import androidx.media3.common.MimeTypes;
-import com.disney.p026id.android.Guest;
 import com.facebook.react.bridge.Arguments;
 import com.facebook.react.bridge.Promise;
 import com.facebook.react.bridge.ReactApplicationContext;
@@ -47,7 +43,7 @@ import com.facebook.react.modules.core.DeviceEventManagerModule;
 import com.google.android.gms.common.GoogleApiAvailability;
 import com.learnium.RNDeviceInfo.resolver.DeviceIdResolver;
 import com.learnium.RNDeviceInfo.resolver.DeviceTypeResolver;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
+import com.tagcommander.lib.p000serverside.schemas.TCEventPropertiesNames;
 import com.urbanairship.actions.EnableFeatureAction;
 import java.math.BigInteger;
 import java.net.InetAddress;
@@ -60,9 +56,8 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import javax.annotation.Nonnull;
-import org.apache.commons.lang3.SystemProperties;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @ReactModule(name = RNDeviceModule.NAME)
 public class RNDeviceModule extends ReactContextBaseJavaModule {
     private static String BATTERY_LEVEL = "batteryLevel";
@@ -100,7 +95,6 @@ public class RNDeviceModule extends ReactContextBaseJavaModule {
         this.inputMethodManager = (InputMethodManager) reactApplicationContext.getSystemService("input_method");
     }
 
-    @Override // com.facebook.react.bridge.BaseJavaModule, com.facebook.react.bridge.NativeModule, com.facebook.react.turbomodule.core.interfaces.TurboModule
     public void initialize() {
         IntentFilter intentFilter = new IntentFilter();
         intentFilter.addAction("android.intent.action.BATTERY_CHANGED");
@@ -178,12 +172,10 @@ public class RNDeviceModule extends ReactContextBaseJavaModule {
         registerReceiver(getReactApplicationContext(), this.headphoneBluetoothConnectionReceiver, intentFilter);
     }
 
-    @Override // com.facebook.react.bridge.NativeModule
     public void onCatalystInstanceDestroy() {
         invalidate();
     }
 
-    @Override // com.facebook.react.bridge.BaseJavaModule, com.facebook.react.bridge.NativeModule, com.facebook.react.turbomodule.core.interfaces.TurboModule
     public void invalidate() {
         getReactApplicationContext().unregisterReceiver(this.receiver);
         getReactApplicationContext().unregisterReceiver(this.headphoneConnectionReceiver);
@@ -191,7 +183,6 @@ public class RNDeviceModule extends ReactContextBaseJavaModule {
         getReactApplicationContext().unregisterReceiver(this.headphoneBluetoothConnectionReceiver);
     }
 
-    @Override // com.facebook.react.bridge.NativeModule
     @Nonnull
     public String getName() {
         return NAME;
@@ -215,7 +206,6 @@ public class RNDeviceModule extends ReactContextBaseJavaModule {
         return Boolean.valueOf(((ActivityManager) getReactApplicationContext().getSystemService("activity")).isLowRamDevice());
     }
 
-    @Override // com.facebook.react.bridge.BaseJavaModule
     public Map<String, Object> getConstants() {
         String str;
         String string;
@@ -367,7 +357,7 @@ public class RNDeviceModule extends ReactContextBaseJavaModule {
 
     @ReactMethod(isBlockingSynchronousMethod = true)
     public String getCarrierSync() {
-        TelephonyManager telephonyManager = (TelephonyManager) getReactApplicationContext().getSystemService(HintConstants.AUTOFILL_HINT_PHONE);
+        TelephonyManager telephonyManager = (TelephonyManager) getReactApplicationContext().getSystemService("phone");
         if (telephonyManager != null) {
             return telephonyManager.getNetworkOperatorName();
         }
@@ -497,7 +487,10 @@ public class RNDeviceModule extends ReactContextBaseJavaModule {
     @ReactMethod(isBlockingSynchronousMethod = true)
     public double getBatteryLevelSync() {
         WritableMap powerStateFromIntent = getPowerStateFromIntent(getReactApplicationContext().registerReceiver(null, new IntentFilter("android.intent.action.BATTERY_CHANGED")));
-        return powerStateFromIntent == null ? AudioStats.AUDIO_AMPLITUDE_NONE : powerStateFromIntent.getDouble(BATTERY_LEVEL);
+        if (powerStateFromIntent == null) {
+            return 0.0d;
+        }
+        return powerStateFromIntent.getDouble(BATTERY_LEVEL);
     }
 
     @ReactMethod
@@ -594,7 +587,7 @@ public class RNDeviceModule extends ReactContextBaseJavaModule {
 
     @ReactMethod(isBlockingSynchronousMethod = true)
     public boolean isHeadphonesConnectedSync() {
-        AudioManager audioManager = (AudioManager) getReactApplicationContext().getSystemService(MimeTypes.BASE_TYPE_AUDIO);
+        AudioManager audioManager = (AudioManager) getReactApplicationContext().getSystemService("audio");
         return audioManager.isWiredHeadsetOn() || audioManager.isBluetoothA2dpOn();
     }
 
@@ -605,7 +598,7 @@ public class RNDeviceModule extends ReactContextBaseJavaModule {
 
     @ReactMethod(isBlockingSynchronousMethod = true)
     public boolean isWiredHeadphonesConnectedSync() {
-        return ((AudioManager) getReactApplicationContext().getSystemService(MimeTypes.BASE_TYPE_AUDIO)).isWiredHeadsetOn();
+        return ((AudioManager) getReactApplicationContext().getSystemService("audio")).isWiredHeadsetOn();
     }
 
     @ReactMethod
@@ -615,7 +608,7 @@ public class RNDeviceModule extends ReactContextBaseJavaModule {
 
     @ReactMethod(isBlockingSynchronousMethod = true)
     public boolean isBluetoothHeadphonesConnectedSync() {
-        return ((AudioManager) getReactApplicationContext().getSystemService(MimeTypes.BASE_TYPE_AUDIO)).isBluetoothA2dpOn();
+        return ((AudioManager) getReactApplicationContext().getSystemService("audio")).isBluetoothA2dpOn();
     }
 
     @ReactMethod
@@ -975,7 +968,7 @@ public class RNDeviceModule extends ReactContextBaseJavaModule {
         try {
             return WebSettings.getDefaultUserAgent(getReactApplicationContext());
         } catch (RuntimeException unused) {
-            return System.getProperty(SystemProperties.HTTP_AGENT);
+            return System.getProperty("http.agent");
         }
     }
 
@@ -1044,7 +1037,7 @@ public class RNDeviceModule extends ReactContextBaseJavaModule {
         } else if (intExtra4 != 5) {
             str = "unknown";
         } else {
-            str = Guest.PAYLOAD_FULL;
+            str = "full";
         }
         boolean zIsPowerSaveMode = ((PowerManager) getReactApplicationContext().getSystemService("power")).isPowerSaveMode();
         WritableMap writableMapCreateMap = Arguments.createMap();
@@ -1056,7 +1049,7 @@ public class RNDeviceModule extends ReactContextBaseJavaModule {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void sendEvent(ReactContext reactContext, String str, @Nullable Object obj) {
-        ((DeviceEventManagerModule.RCTDeviceEventEmitter) reactContext.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class)).emit(str, obj);
+        reactContext.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class).emit(str, obj);
     }
 
     @ReactMethod(isBlockingSynchronousMethod = true)

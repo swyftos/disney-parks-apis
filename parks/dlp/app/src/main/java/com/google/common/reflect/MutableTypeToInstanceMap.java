@@ -14,14 +14,14 @@ import java.util.Map;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class MutableTypeToInstanceMap<B> extends ForwardingMap<TypeToken<? extends B>, B> implements TypeToInstanceMap<B> {
     private final Map backingMap = Maps.newHashMap();
 
     @Override // com.google.common.reflect.TypeToInstanceMap
     @CheckForNull
     public <T extends B> T getInstance(Class<T> cls) {
-        return (T) trustedGet(TypeToken.m1670of((Class) cls));
+        return (T) trustedGet(TypeToken.of((Class) cls));
     }
 
     @Override // com.google.common.reflect.TypeToInstanceMap
@@ -34,7 +34,7 @@ public final class MutableTypeToInstanceMap<B> extends ForwardingMap<TypeToken<?
     @CanIgnoreReturnValue
     @CheckForNull
     public <T extends B> T putInstance(Class<T> cls, T t) {
-        return (T) trustedPut(TypeToken.m1670of((Class) cls), t);
+        return (T) trustedPut(TypeToken.of((Class) cls), t);
     }
 
     @Override // com.google.common.reflect.TypeToInstanceMap
@@ -84,7 +84,7 @@ public final class MutableTypeToInstanceMap<B> extends ForwardingMap<TypeToken<?
         private final Map.Entry delegate;
 
         /* JADX INFO: renamed from: $r8$lambda$PXRRP_NYxQ7IKAyO13H8YX2p-q0, reason: not valid java name */
-        public static /* synthetic */ UnmodifiableEntry m4621$r8$lambda$PXRRP_NYxQ7IKAyO13H8YX2pq0(Map.Entry entry) {
+        public static /* synthetic */ UnmodifiableEntry m134$r8$lambda$PXRRP_NYxQ7IKAyO13H8YX2pq0(Map.Entry entry) {
             return new UnmodifiableEntry(entry);
         }
 
@@ -118,7 +118,7 @@ public final class MutableTypeToInstanceMap<B> extends ForwardingMap<TypeToken<?
             return Iterators.transform(it, new Function() { // from class: com.google.common.reflect.MutableTypeToInstanceMap$UnmodifiableEntry$$ExternalSyntheticLambda0
                 @Override // com.google.common.base.Function
                 public final Object apply(Object obj) {
-                    return MutableTypeToInstanceMap.UnmodifiableEntry.m4621$r8$lambda$PXRRP_NYxQ7IKAyO13H8YX2pq0((Map.Entry) obj);
+                    return MutableTypeToInstanceMap.UnmodifiableEntry.m134$r8$lambda$PXRRP_NYxQ7IKAyO13H8YX2pq0((Map.Entry) obj);
                 }
             });
         }

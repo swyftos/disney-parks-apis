@@ -1,6 +1,6 @@
 package ch.qos.logback.core.recovery;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class RecoveryCoordinator {
     static long BACKOFF_COEFFICIENT_MAX = 327680;
     public static final long BACKOFF_COEFFICIENT_MIN = 20;

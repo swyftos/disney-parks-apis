@@ -18,7 +18,7 @@ import java.util.concurrent.CopyOnWriteArraySet;
 import javax.annotation.Nullable;
 import javax.annotation.concurrent.ThreadSafe;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @ThreadSafe
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public abstract class MultiplexProducer<K, T extends Closeable> implements Producer<T> {

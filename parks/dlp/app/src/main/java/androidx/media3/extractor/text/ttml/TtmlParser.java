@@ -1,8 +1,10 @@
 package androidx.media3.extractor.text.ttml;
 
 import android.text.Layout;
+import androidx.appcompat.app.AppCompatDelegate;
 import androidx.camera.video.AudioStats;
-import androidx.media3.common.C0740C;
+import androidx.core.location.LocationRequestCompat;
+import androidx.media3.common.C;
 import androidx.media3.common.MimeTypes;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.ColorParser;
@@ -11,20 +13,16 @@ import androidx.media3.common.util.Log;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
 import androidx.media3.common.util.XmlPullParserUtil;
+import androidx.media3.datasource.DataSchemeDataSource;
 import androidx.media3.exoplayer.upstream.CmcdConfiguration;
+import androidx.media3.exoplayer.upstream.CmcdData;
+import androidx.media3.extractor.metadata.dvbsi.AppInfoTableDecoder;
 import androidx.media3.extractor.text.CuesWithTiming;
 import androidx.media3.extractor.text.LegacySubtitleUtil;
 import androidx.media3.extractor.text.Subtitle;
 import androidx.media3.extractor.text.SubtitleDecoderException;
 import androidx.media3.extractor.text.SubtitleParser;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
-import com.facebook.common.callercontext.ContextChain;
-import com.facebook.react.uimanager.ViewProps;
 import com.google.common.base.Ascii;
-import com.urbanairship.AirshipConfigOptions;
-import com.urbanairship.actions.PromptPermissionAction;
-import com.urbanairship.actions.RateAppAction;
-import gherkin.GherkinLanguageConstants;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.util.ArrayDeque;
@@ -36,7 +34,7 @@ import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
 import org.xmlpull.v1.XmlPullParserFactory;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class TtmlParser implements SubtitleParser {
     public static final int CUE_REPLACEMENT_BEHAVIOR = 1;
@@ -112,13 +110,13 @@ public final class TtmlParser implements SubtitleParser {
                                         ttmlNode.addChild(node);
                                     }
                                 } catch (SubtitleDecoderException e) {
-                                    Log.m231w("TtmlParser", "Suppressing parser error", e);
+                                    Log.w("TtmlParser", "Suppressing parser error", e);
                                     i3++;
                                 }
                             }
                             frameAndTickRates = frameAndTickRate;
                         } else {
-                            Log.m228i("TtmlParser", "Ignoring unsupported tag: " + xmlPullParserNewPullParser.getName());
+                            Log.i("TtmlParser", "Ignoring unsupported tag: " + xmlPullParserNewPullParser.getName());
                             i3++;
                             frameAndTickRates = frameAndTickRate2;
                         }
@@ -180,7 +178,7 @@ public final class TtmlParser implements SubtitleParser {
         }
         Matcher matcher = CELL_RESOLUTION.matcher(attributeValue);
         if (!matcher.matches()) {
-            Log.m230w("TtmlParser", "Ignoring malformed cell resolution: " + attributeValue);
+            Log.w("TtmlParser", "Ignoring malformed cell resolution: " + attributeValue);
             return i;
         }
         boolean z = true;
@@ -193,7 +191,7 @@ public final class TtmlParser implements SubtitleParser {
             Assertions.checkArgument(z, "Invalid cell resolution " + i2 + " " + i3);
             return i3;
         } catch (NumberFormatException unused) {
-            Log.m230w("TtmlParser", "Ignoring malformed cell resolution: " + attributeValue);
+            Log.w("TtmlParser", "Ignoring malformed cell resolution: " + attributeValue);
             return i;
         }
     }
@@ -205,13 +203,13 @@ public final class TtmlParser implements SubtitleParser {
         }
         Matcher matcher = PIXEL_COORDINATES.matcher(attributeValue);
         if (!matcher.matches()) {
-            Log.m230w("TtmlParser", "Ignoring non-pixel tts extent: " + attributeValue);
+            Log.w("TtmlParser", "Ignoring non-pixel tts extent: " + attributeValue);
             return null;
         }
         try {
             return new TtsExtent(Integer.parseInt((String) Assertions.checkNotNull(matcher.group(1))), Integer.parseInt((String) Assertions.checkNotNull(matcher.group(2))));
         } catch (NumberFormatException unused) {
-            Log.m230w("TtmlParser", "Ignoring malformed tts extent: " + attributeValue);
+            Log.w("TtmlParser", "Ignoring malformed tts extent: " + attributeValue);
             return null;
         }
     }
@@ -234,7 +232,7 @@ public final class TtmlParser implements SubtitleParser {
             } else if (XmlPullParserUtil.isStartTag(xmlPullParser, "region")) {
                 TtmlRegion regionAttributes = parseRegionAttributes(xmlPullParser, i, ttsExtent);
                 if (regionAttributes != null) {
-                    map2.put(regionAttributes.f140id, regionAttributes);
+                    map2.put(regionAttributes.id, regionAttributes);
                 }
             } else if (XmlPullParserUtil.isStartTag(xmlPullParser, "metadata")) {
                 parseMetadata(xmlPullParser, map3);
@@ -270,7 +268,7 @@ public final class TtmlParser implements SubtitleParser {
         }
         String attributeValue2 = XmlPullParserUtil.getAttributeValue(xmlPullParser, "origin");
         if (attributeValue2 == null) {
-            Log.m230w("TtmlParser", "Ignoring region without an origin");
+            Log.w("TtmlParser", "Ignoring region without an origin");
             return null;
         }
         Pattern pattern = PERCENTAGE_COORDINATES;
@@ -283,16 +281,16 @@ public final class TtmlParser implements SubtitleParser {
                 f = Float.parseFloat((String) Assertions.checkNotNull(matcher.group(2))) / 100.0f;
                 f2 = f5;
             } catch (NumberFormatException unused) {
-                Log.m230w("TtmlParser", "Ignoring region with malformed origin: " + attributeValue2);
+                Log.w("TtmlParser", "Ignoring region with malformed origin: " + attributeValue2);
                 return null;
             }
         } else {
             if (!matcher2.matches()) {
-                Log.m230w("TtmlParser", "Ignoring region with unsupported origin: " + attributeValue2);
+                Log.w("TtmlParser", "Ignoring region with unsupported origin: " + attributeValue2);
                 return null;
             }
             if (ttsExtent == null) {
-                Log.m230w("TtmlParser", "Ignoring region with missing tts:extent: " + attributeValue2);
+                Log.w("TtmlParser", "Ignoring region with missing tts:extent: " + attributeValue2);
                 return null;
             }
             try {
@@ -301,13 +299,13 @@ public final class TtmlParser implements SubtitleParser {
                 f2 = i5 / ttsExtent.width;
                 f = i6 / ttsExtent.height;
             } catch (NumberFormatException unused2) {
-                Log.m230w("TtmlParser", "Ignoring region with malformed origin: " + attributeValue2);
+                Log.w("TtmlParser", "Ignoring region with malformed origin: " + attributeValue2);
                 return null;
             }
         }
         String attributeValue3 = XmlPullParserUtil.getAttributeValue(xmlPullParser, "extent");
         if (attributeValue3 == null) {
-            Log.m230w("TtmlParser", "Ignoring region without an extent");
+            Log.w("TtmlParser", "Ignoring region without an extent");
             return null;
         }
         Matcher matcher3 = pattern.matcher(attributeValue3);
@@ -317,16 +315,16 @@ public final class TtmlParser implements SubtitleParser {
                 f3 = Float.parseFloat((String) Assertions.checkNotNull(matcher3.group(1))) / 100.0f;
                 f4 = Float.parseFloat((String) Assertions.checkNotNull(matcher3.group(2))) / 100.0f;
             } catch (NumberFormatException unused3) {
-                Log.m230w("TtmlParser", "Ignoring region with malformed extent: " + attributeValue2);
+                Log.w("TtmlParser", "Ignoring region with malformed extent: " + attributeValue2);
                 return null;
             }
         } else {
             if (!matcher4.matches()) {
-                Log.m230w("TtmlParser", "Ignoring region with unsupported extent: " + attributeValue2);
+                Log.w("TtmlParser", "Ignoring region with unsupported extent: " + attributeValue2);
                 return null;
             }
             if (ttsExtent == null) {
-                Log.m230w("TtmlParser", "Ignoring region with missing tts:extent: " + attributeValue2);
+                Log.w("TtmlParser", "Ignoring region with missing tts:extent: " + attributeValue2);
                 return null;
             }
             try {
@@ -335,7 +333,7 @@ public final class TtmlParser implements SubtitleParser {
                 f3 = i7 / ttsExtent.width;
                 f4 = i8 / ttsExtent.height;
             } catch (NumberFormatException unused4) {
-                Log.m230w("TtmlParser", "Ignoring region with malformed extent: " + attributeValue2);
+                Log.w("TtmlParser", "Ignoring region with malformed extent: " + attributeValue2);
                 return null;
             }
         }
@@ -346,7 +344,7 @@ public final class TtmlParser implements SubtitleParser {
             if (lowerCase.equals("center")) {
                 f += f4 / 2.0f;
                 i2 = 1;
-            } else if (lowerCase.equals(PromptPermissionAction.AFTER_PERMISSION_STATUS_RESULT_KEY)) {
+            } else if (lowerCase.equals("after")) {
                 f += f4;
                 i2 = 2;
             } else {
@@ -400,75 +398,23 @@ public final class TtmlParser implements SubtitleParser {
         return strTrim.isEmpty() ? new String[0] : Util.split(strTrim, "\\s+");
     }
 
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
     private static TtmlStyle parseStyleAttributes(XmlPullParser xmlPullParser, TtmlStyle ttmlStyle) {
-        byte b;
         int attributeCount = xmlPullParser.getAttributeCount();
         for (int i = 0; i < attributeCount; i++) {
             String attributeValue = xmlPullParser.getAttributeValue(i);
             String attributeName = xmlPullParser.getAttributeName(i);
             attributeName.hashCode();
-            switch (attributeName.hashCode()) {
-                case -1550943582:
-                    b = attributeName.equals(ViewProps.FONT_STYLE) ? (byte) 0 : (byte) -1;
-                    break;
-                case -1224696685:
-                    b = attributeName.equals(ViewProps.FONT_FAMILY) ? (byte) 1 : (byte) -1;
-                    break;
-                case -1065511464:
-                    b = attributeName.equals(ViewProps.TEXT_ALIGN) ? (byte) 2 : (byte) -1;
-                    break;
-                case -879295043:
-                    b = attributeName.equals("textDecoration") ? (byte) 3 : (byte) -1;
-                    break;
-                case -734428249:
-                    b = attributeName.equals(ViewProps.FONT_WEIGHT) ? (byte) 4 : (byte) -1;
-                    break;
-                case 3355:
-                    b = attributeName.equals("id") ? (byte) 5 : (byte) -1;
-                    break;
-                case 3511770:
-                    b = attributeName.equals("ruby") ? (byte) 6 : (byte) -1;
-                    break;
-                case 94842723:
-                    b = attributeName.equals("color") ? (byte) 7 : (byte) -1;
-                    break;
-                case 109403361:
-                    b = attributeName.equals("shear") ? (byte) 8 : (byte) -1;
-                    break;
-                case 110138194:
-                    b = attributeName.equals("textCombine") ? (byte) 9 : (byte) -1;
-                    break;
-                case 365601008:
-                    b = attributeName.equals(ViewProps.FONT_SIZE) ? (byte) 10 : (byte) -1;
-                    break;
-                case 921125321:
-                    b = attributeName.equals("textEmphasis") ? Ascii.f3535VT : (byte) -1;
-                    break;
-                case 1115953443:
-                    b = attributeName.equals("rubyPosition") ? Ascii.f3524FF : (byte) -1;
-                    break;
-                case 1287124693:
-                    b = attributeName.equals(ViewProps.BACKGROUND_COLOR) ? Ascii.f3522CR : (byte) -1;
-                    break;
-                case 1754920356:
-                    b = attributeName.equals("multiRowAlign") ? Ascii.f3532SO : (byte) -1;
-                    break;
-                default:
-                    b = -1;
-                    break;
-            }
-            switch (b) {
-                case 0:
+            switch (attributeName) {
+                case "fontStyle":
                     ttmlStyle = createIfNull(ttmlStyle).setItalic("italic".equalsIgnoreCase(attributeValue));
                     break;
-                case 1:
+                case "fontFamily":
                     ttmlStyle = createIfNull(ttmlStyle).setFontFamily(attributeValue);
                     break;
-                case 2:
+                case "textAlign":
                     ttmlStyle = createIfNull(ttmlStyle).setTextAlign(parseAlignment(attributeValue));
                     break;
-                case 3:
+                case "textDecoration":
                     String lowerCase = Ascii.toLowerCase(attributeValue);
                     lowerCase.hashCode();
                     switch (lowerCase) {
@@ -486,15 +432,18 @@ public final class TtmlParser implements SubtitleParser {
                             break;
                     }
                     break;
-                case 4:
+                case "fontWeight":
                     ttmlStyle = createIfNull(ttmlStyle).setBold("bold".equalsIgnoreCase(attributeValue));
                     break;
-                case 5:
-                    if ("style".equals(xmlPullParser.getName())) {
+                case "id":
+                    if (!"style".equals(xmlPullParser.getName())) {
+                        break;
+                    } else {
                         ttmlStyle = createIfNull(ttmlStyle).setId(attributeValue);
+                        break;
                     }
                     break;
-                case 6:
+                case "ruby":
                     String lowerCase2 = Ascii.toLowerCase(attributeValue);
                     lowerCase2.hashCode();
                     switch (lowerCase2) {
@@ -514,55 +463,69 @@ public final class TtmlParser implements SubtitleParser {
                             break;
                     }
                     break;
-                case 7:
+                case "color":
                     ttmlStyle = createIfNull(ttmlStyle);
                     try {
                         ttmlStyle.setFontColor(ColorParser.parseTtmlColor(attributeValue));
+                        break;
                     } catch (IllegalArgumentException unused) {
-                        Log.m230w("TtmlParser", "Failed parsing color value: " + attributeValue);
+                        Log.w("TtmlParser", "Failed parsing color value: " + attributeValue);
+                        break;
                     }
                     break;
-                case 8:
+                case "shear":
                     ttmlStyle = createIfNull(ttmlStyle).setShearPercentage(parseShear(attributeValue));
                     break;
-                case 9:
+                case "textCombine":
                     String lowerCase3 = Ascii.toLowerCase(attributeValue);
                     lowerCase3.hashCode();
-                    if (lowerCase3.equals(AirshipConfigOptions.FEATURE_ALL)) {
+                    if (!lowerCase3.equals("all")) {
+                        if (lowerCase3.equals("none")) {
+                            ttmlStyle = createIfNull(ttmlStyle).setTextCombine(false);
+                        }
+                        break;
+                    } else {
                         ttmlStyle = createIfNull(ttmlStyle).setTextCombine(true);
-                    } else if (lowerCase3.equals("none")) {
-                        ttmlStyle = createIfNull(ttmlStyle).setTextCombine(false);
+                        break;
                     }
                     break;
-                case 10:
+                case "fontSize":
                     try {
                         ttmlStyle = createIfNull(ttmlStyle);
                         parseFontSize(attributeValue, ttmlStyle);
+                        break;
                     } catch (SubtitleDecoderException unused2) {
-                        Log.m230w("TtmlParser", "Failed parsing fontSize value: " + attributeValue);
+                        Log.w("TtmlParser", "Failed parsing fontSize value: " + attributeValue);
+                        break;
                     }
                     break;
-                case 11:
+                case "textEmphasis":
                     ttmlStyle = createIfNull(ttmlStyle).setTextEmphasis(TextEmphasis.parse(attributeValue));
                     break;
-                case 12:
+                case "rubyPosition":
                     String lowerCase4 = Ascii.toLowerCase(attributeValue);
                     lowerCase4.hashCode();
-                    if (lowerCase4.equals(PromptPermissionAction.BEFORE_PERMISSION_STATUS_RESULT_KEY)) {
+                    if (!lowerCase4.equals("before")) {
+                        if (lowerCase4.equals("after")) {
+                            ttmlStyle = createIfNull(ttmlStyle).setRubyPosition(2);
+                        }
+                        break;
+                    } else {
                         ttmlStyle = createIfNull(ttmlStyle).setRubyPosition(1);
-                    } else if (lowerCase4.equals(PromptPermissionAction.AFTER_PERMISSION_STATUS_RESULT_KEY)) {
-                        ttmlStyle = createIfNull(ttmlStyle).setRubyPosition(2);
+                        break;
                     }
                     break;
-                case 13:
+                case "backgroundColor":
                     ttmlStyle = createIfNull(ttmlStyle);
                     try {
                         ttmlStyle.setBackgroundColor(ColorParser.parseTtmlColor(attributeValue));
+                        break;
                     } catch (IllegalArgumentException unused3) {
-                        Log.m230w("TtmlParser", "Failed parsing background value: " + attributeValue);
+                        Log.w("TtmlParser", "Failed parsing background value: " + attributeValue);
+                        break;
                     }
                     break;
-                case 14:
+                case "multiRowAlign":
                     ttmlStyle = createIfNull(ttmlStyle).setMultiRowAlign(parseAlignment(attributeValue));
                     break;
             }
@@ -601,9 +564,9 @@ public final class TtmlParser implements SubtitleParser {
         TtmlStyle styleAttributes = parseStyleAttributes(xmlPullParser, null);
         String strSubstring = null;
         String str = "";
-        long timeExpression = C0740C.TIME_UNSET;
-        long timeExpression2 = C0740C.TIME_UNSET;
-        long timeExpression3 = C0740C.TIME_UNSET;
+        long timeExpression = C.TIME_UNSET;
+        long timeExpression2 = C.TIME_UNSET;
+        long timeExpression3 = C.TIME_UNSET;
         String[] strArr = null;
         for (int i = 0; i < attributeCount; i++) {
             String attributeName = xmlPullParser.getAttributeName(i);
@@ -632,7 +595,7 @@ public final class TtmlParser implements SubtitleParser {
                     }
                     break;
                 case "backgroundImage":
-                    if (attributeValue.startsWith(GherkinLanguageConstants.COMMENT_PREFIX)) {
+                    if (attributeValue.startsWith("#")) {
                         strSubstring = attributeValue.substring(1);
                         break;
                     }
@@ -641,17 +604,17 @@ public final class TtmlParser implements SubtitleParser {
         }
         if (ttmlNode != null) {
             long j3 = ttmlNode.startTimeUs;
-            j = C0740C.TIME_UNSET;
-            if (j3 != C0740C.TIME_UNSET) {
-                if (timeExpression != C0740C.TIME_UNSET) {
+            j = C.TIME_UNSET;
+            if (j3 != C.TIME_UNSET) {
+                if (timeExpression != C.TIME_UNSET) {
                     timeExpression += j3;
                 }
-                if (timeExpression2 != C0740C.TIME_UNSET) {
+                if (timeExpression2 != C.TIME_UNSET) {
                     timeExpression2 += j3;
                 }
             }
         } else {
-            j = C0740C.TIME_UNSET;
+            j = C.TIME_UNSET;
         }
         long j4 = timeExpression;
         if (timeExpression2 != j) {
@@ -672,7 +635,7 @@ public final class TtmlParser implements SubtitleParser {
     }
 
     private static boolean isSupportedTag(String str) {
-        return str.equals("tt") || str.equals("head") || str.equals(RateAppAction.BODY_KEY) || str.equals("div") || str.equals(ContextChain.TAG_PRODUCT) || str.equals("span") || str.equals(CmcdConfiguration.KEY_BITRATE) || str.equals("style") || str.equals("styling") || str.equals("layout") || str.equals("region") || str.equals("metadata") || str.equals(MimeTypes.BASE_TYPE_IMAGE) || str.equals("data") || str.equals("information");
+        return str.equals("tt") || str.equals("head") || str.equals("body") || str.equals("div") || str.equals("p") || str.equals("span") || str.equals(CmcdConfiguration.KEY_BITRATE) || str.equals("style") || str.equals("styling") || str.equals("layout") || str.equals("region") || str.equals("metadata") || str.equals(MimeTypes.BASE_TYPE_IMAGE) || str.equals(DataSchemeDataSource.SCHEME_DATA) || str.equals("information");
     }
 
     private static void parseFontSize(String str, TtmlStyle ttmlStyle) throws SubtitleDecoderException {
@@ -682,9 +645,9 @@ public final class TtmlParser implements SubtitleParser {
             matcher = FONT_SIZE.matcher(str);
         } else if (strArrSplit.length == 2) {
             matcher = FONT_SIZE.matcher(strArrSplit[1]);
-            Log.m230w("TtmlParser", "Multiple values in fontSize attribute. Picking the second value for vertical font size and ignoring the first.");
+            Log.w("TtmlParser", "Multiple values in fontSize attribute. Picking the second value for vertical font size and ignoring the first.");
         } else {
-            throw new SubtitleDecoderException("Invalid number of entries for fontSize: " + strArrSplit.length + InstructionFileId.DOT);
+            throw new SubtitleDecoderException("Invalid number of entries for fontSize: " + strArrSplit.length + ".");
         }
         if (matcher.matches()) {
             String str2 = (String) Assertions.checkNotNull(matcher.group(3));
@@ -711,13 +674,13 @@ public final class TtmlParser implements SubtitleParser {
     private static float parseShear(String str) {
         Matcher matcher = SIGNED_PERCENTAGE.matcher(str);
         if (!matcher.matches()) {
-            Log.m230w("TtmlParser", "Invalid value for shear: " + str);
+            Log.w("TtmlParser", "Invalid value for shear: " + str);
             return Float.MAX_VALUE;
         }
         try {
             return Math.min(100.0f, Math.max(-100.0f, Float.parseFloat((String) Assertions.checkNotNull(matcher.group(1)))));
         } catch (NumberFormatException e) {
-            Log.m231w("TtmlParser", "Failed to parse shear: " + str, e);
+            Log.w("TtmlParser", "Failed to parse shear: " + str, e);
             return Float.MAX_VALUE;
         }
     }
@@ -746,16 +709,16 @@ public final class TtmlParser implements SubtitleParser {
             String str2 = (String) Assertions.checkNotNull(matcher2.group(2));
             str2.hashCode();
             switch (str2.hashCode()) {
-                case 102:
+                case LocationRequestCompat.QUALITY_BALANCED_POWER_ACCURACY /* 102 */:
                     b = !str2.equals("f") ? (byte) -1 : (byte) 0;
                     break;
-                case 104:
-                    b = !str2.equals("h") ? (byte) -1 : (byte) 1;
+                case LocationRequestCompat.QUALITY_LOW_POWER /* 104 */:
+                    b = !str2.equals(CmcdData.Factory.STREAMING_FORMAT_HLS) ? (byte) -1 : (byte) 1;
                     break;
-                case 109:
+                case AppCompatDelegate.FEATURE_SUPPORT_ACTION_BAR_OVERLAY /* 109 */:
                     b = !str2.equals("m") ? (byte) -1 : (byte) 2;
                     break;
-                case 116:
+                case AppInfoTableDecoder.APPLICATION_INFORMATION_TABLE_ID /* 116 */:
                     b = !str2.equals("t") ? (byte) -1 : (byte) 3;
                     break;
                 case 3494:

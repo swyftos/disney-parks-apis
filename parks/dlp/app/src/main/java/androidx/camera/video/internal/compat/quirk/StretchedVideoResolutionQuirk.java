@@ -4,9 +4,8 @@ import android.os.Build;
 import android.util.Size;
 import androidx.annotation.Nullable;
 import androidx.camera.core.impl.Quirk;
-import com.contentsquare.android.api.Currencies;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class StretchedVideoResolutionQuirk implements Quirk {
     static boolean load() {
         return isMotoE5Play();
@@ -19,10 +18,10 @@ public class StretchedVideoResolutionQuirk implements Quirk {
     @Nullable
     public Size getAlternativeResolution(int i) {
         if (i == 4) {
-            return new Size(640, Currencies.MUR);
+            return new Size(640, 480);
         }
         if (i == 5) {
-            return new Size(Currencies.XDR, 720);
+            return new Size(960, 720);
         }
         if (i != 6) {
             return null;

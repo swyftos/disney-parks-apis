@@ -1,6 +1,5 @@
 package org.bouncycastle.jcajce.provider.drbg;
 
-import androidx.webkit.Profile;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
@@ -27,7 +26,7 @@ import org.bouncycastle.util.Pack;
 import org.bouncycastle.util.Properties;
 import org.bouncycastle.util.Strings;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class DRBG {
     private static final String PREFIX = "org.bouncycastle.jcajce.provider.drbg.DRBG";
     private static final String[][] initialEntropySourceNames = {new String[]{"sun.security.provider.Sun", "sun.security.provider.SecureRandom"}, new String[]{"org.apache.harmony.security.provider.crypto.CryptoProvider", "org.apache.harmony.security.provider.crypto.SHA1PRNG_SecureRandomImpl"}, new String[]{"com.android.org.conscrypt.OpenSSLProvider", "com.android.org.conscrypt.OpenSSLRandom"}, new String[]{"org.conscrypt.OpenSSLProvider", "org.conscrypt.OpenSSLRandom"}};
@@ -360,7 +359,7 @@ public class DRBG {
     }
 
     private static byte[] generateDefaultPersonalizationString(byte[] bArr) {
-        return Arrays.concatenate(Strings.toByteArray(Profile.DEFAULT_PROFILE_NAME), bArr, Pack.longToBigEndian(Thread.currentThread().getId()), Pack.longToBigEndian(System.currentTimeMillis()));
+        return Arrays.concatenate(Strings.toByteArray("Default"), bArr, Pack.longToBigEndian(Thread.currentThread().getId()), Pack.longToBigEndian(System.currentTimeMillis()));
     }
 
     private static byte[] generateNonceIVPersonalizationString(byte[] bArr) {

@@ -5,7 +5,7 @@ import com.urbanairship.android.layout.property.PresentationType;
 import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonMap;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public abstract class BasePresentation {
     private final PresentationType type;
 
@@ -13,25 +13,23 @@ public abstract class BasePresentation {
         this.type = presentationType;
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.android.layout.BasePresentation$1 */
-    static /* synthetic */ class C47051 {
-
-        /* JADX INFO: renamed from: $SwitchMap$com$urbanairship$android$layout$property$PresentationType */
-        static final /* synthetic */ int[] f3726x91f25e0b;
+    /* JADX INFO: renamed from: com.urbanairship.android.layout.BasePresentation$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
+        static final /* synthetic */ int[] $SwitchMap$com$urbanairship$android$layout$property$PresentationType;
 
         static {
             int[] iArr = new int[PresentationType.values().length];
-            f3726x91f25e0b = iArr;
+            $SwitchMap$com$urbanairship$android$layout$property$PresentationType = iArr;
             try {
                 iArr[PresentationType.BANNER.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f3726x91f25e0b[PresentationType.MODAL.ordinal()] = 2;
+                $SwitchMap$com$urbanairship$android$layout$property$PresentationType[PresentationType.MODAL.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                f3726x91f25e0b[PresentationType.EMBEDDED.ordinal()] = 3;
+                $SwitchMap$com$urbanairship$android$layout$property$PresentationType[PresentationType.EMBEDDED.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
         }
@@ -40,7 +38,7 @@ public abstract class BasePresentation {
     @NonNull
     public static BasePresentation fromJson(@NonNull JsonMap jsonMap) throws JsonException {
         String strOptString = jsonMap.opt("type").optString();
-        int i = C47051.f3726x91f25e0b[PresentationType.from(strOptString).ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$urbanairship$android$layout$property$PresentationType[PresentationType.from(strOptString).ordinal()];
         if (i == 1) {
             return BannerPresentation.fromJson(jsonMap);
         }

@@ -1,6 +1,6 @@
 package org.hamcrest;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class DiagnosingMatcher<T> extends BaseMatcher<T> {
     protected abstract boolean matches(Object obj, Description description);
 

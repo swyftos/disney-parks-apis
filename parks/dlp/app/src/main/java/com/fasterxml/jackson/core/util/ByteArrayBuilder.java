@@ -1,9 +1,10 @@
 package com.fasterxml.jackson.core.util;
 
+import com.fasterxml.jackson.core.JsonLocation;
 import java.io.OutputStream;
 import java.util.LinkedList;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class ByteArrayBuilder extends OutputStream {
     public static final byte[] NO_BYTES = new byte[0];
     private final BufferRecycler _bufferRecycler;
@@ -25,7 +26,7 @@ public final class ByteArrayBuilder extends OutputStream {
     }
 
     public ByteArrayBuilder(BufferRecycler bufferRecycler) {
-        this(bufferRecycler, 500);
+        this(bufferRecycler, JsonLocation.MAX_CONTENT_SNIPPET);
     }
 
     public ByteArrayBuilder(int i) {

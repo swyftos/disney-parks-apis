@@ -9,7 +9,7 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.ser.std.S
 import java.io.IOException;
 import java.nio.file.Path;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class NioPathSerializer extends StdScalarSerializer<Path> {
     private static final long serialVersionUID = 1;
 

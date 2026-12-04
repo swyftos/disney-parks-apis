@@ -8,6 +8,7 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
+import android.opengl.GLSurfaceView;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
@@ -18,7 +19,7 @@ import androidx.annotation.Nullable;
 import com.facebook.common.logging.FLog;
 import com.facebook.infer.annotation.Assertions;
 import com.facebook.infer.annotation.Nullsafe;
-import com.facebook.react.C3142R;
+import com.facebook.react.R;
 import com.facebook.react.bridge.ReactNoCrashSoftException;
 import com.facebook.react.bridge.ReactSoftExceptionLogger;
 import com.facebook.react.bridge.UiThreadUtil;
@@ -50,9 +51,9 @@ import com.facebook.react.uimanager.style.Overflow;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.HashSet;
 import java.util.Set;
-import p000.WrappingViewGroup;
+import kotlin.NoWhenBranchMatchedException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class ReactViewGroup extends ViewGroup implements ReactInterceptingViewGroup, ReactClippingViewGroup, ReactPointerEventsView, ReactHitSlopView, ReactZIndexedViewGroup, ReactOverflowViewWithInset {
     private static final int ARRAY_CAPACITY_INCREMENT = 12;
@@ -187,7 +188,7 @@ public class ReactViewGroup extends ViewGroup implements ReactInterceptingViewGr
         try {
             super.dispatchProvideStructure(viewStructure);
         } catch (NullPointerException e) {
-            FLog.m1292e(ReactConstants.TAG, "NullPointerException when executing dispatchProvideStructure", e);
+            FLog.e(ReactConstants.TAG, "NullPointerException when executing dispatchProvideStructure", e);
         }
     }
 
@@ -253,17 +254,20 @@ public class ReactViewGroup extends ViewGroup implements ReactInterceptingViewGr
         BackgroundStyleApplicator.setBorderColor(this, LogicalEdge.values()[i], num);
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
     @Deprecated(forRemoval = true, since = "0.75.0")
-    public void setBorderRadius(float f) {
+    public void setBorderRadius(float f) throws NoWhenBranchMatchedException {
         setBorderRadius(f, BorderRadiusProp.BORDER_RADIUS.ordinal());
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
     @Deprecated(forRemoval = true, since = "0.75.0")
-    public void setBorderRadius(float f, int i) {
+    public void setBorderRadius(float f, int i) throws NoWhenBranchMatchedException {
         BackgroundStyleApplicator.setBorderRadius(this, BorderRadiusProp.values()[i], Float.isNaN(f) ? null : new LengthPercentage(f, LengthPercentageType.POINT));
     }
 
-    public void setBorderRadius(BorderRadiusProp borderRadiusProp, @Nullable LengthPercentage lengthPercentage) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
+    public void setBorderRadius(BorderRadiusProp borderRadiusProp, @Nullable LengthPercentage lengthPercentage) throws NoWhenBranchMatchedException {
         BackgroundStyleApplicator.setBorderRadius(this, borderRadiusProp, lengthPercentage);
     }
 
@@ -374,24 +378,24 @@ public class ReactViewGroup extends ViewGroup implements ReactInterceptingViewGr
     /* JADX WARN: Multi-variable type inference failed */
     private void updateSubviewClipStatus(Rect rect, int i, int i2) {
         UiThreadUtil.assertOnUiThread();
-        WrappingViewGroup wrappingViewGroup = ((View[]) Assertions.assertNotNull(this.mAllChildren))[i];
-        boolean zIntersects = rect.intersects(wrappingViewGroup.getLeft(), wrappingViewGroup.getTop(), wrappingViewGroup.getRight(), wrappingViewGroup.getBottom());
-        Animation animation = wrappingViewGroup.getAnimation();
+        GLSurfaceView gLSurfaceView = ((View[]) Assertions.assertNotNull(this.mAllChildren))[i];
+        boolean zIntersects = rect.intersects(gLSurfaceView.getLeft(), gLSurfaceView.getTop(), gLSurfaceView.getRight(), gLSurfaceView.getBottom());
+        Animation animation = gLSurfaceView.getAnimation();
         boolean z = (animation == null || animation.hasEnded()) ? false : true;
-        if (!zIntersects && !isViewClipped(wrappingViewGroup, Integer.valueOf(i)) && !z) {
-            setViewClipped(wrappingViewGroup, true);
-            removeViewInLayout(wrappingViewGroup);
-        } else if (zIntersects && isViewClipped(wrappingViewGroup, Integer.valueOf(i))) {
+        if (!zIntersects && !isViewClipped(gLSurfaceView, Integer.valueOf(i)) && !z) {
+            setViewClipped(gLSurfaceView, true);
+            removeViewInLayout(gLSurfaceView);
+        } else if (zIntersects && isViewClipped(gLSurfaceView, Integer.valueOf(i))) {
             int i3 = i - i2;
             Assertions.assertCondition(i3 >= 0);
-            setViewClipped(wrappingViewGroup, false);
-            addViewInLayout(wrappingViewGroup, i3, sDefaultLayoutParam, true);
+            setViewClipped(gLSurfaceView, false);
+            addViewInLayout(gLSurfaceView, i3, sDefaultLayoutParam, true);
             invalidate();
         } else if (!zIntersects) {
             return;
         }
-        if (wrappingViewGroup instanceof ReactClippingViewGroup) {
-            ReactClippingViewGroup reactClippingViewGroup = (ReactClippingViewGroup) wrappingViewGroup;
+        if (gLSurfaceView instanceof ReactClippingViewGroup) {
+            ReactClippingViewGroup reactClippingViewGroup = (ReactClippingViewGroup) gLSurfaceView;
             if (reactClippingViewGroup.getRemoveClippedSubviews()) {
                 reactClippingViewGroup.updateClippingRect();
             }
@@ -474,13 +478,13 @@ public class ReactViewGroup extends ViewGroup implements ReactInterceptingViewGr
 
     private void checkViewClippingTag(View view, Boolean bool) {
         if (this.mInSubviewClippingLoop) {
-            Object tag = view.getTag(C3142R.id.view_clipped);
+            Object tag = view.getTag(R.id.view_clipped);
             if (!bool.equals(tag)) {
                 ReactSoftExceptionLogger.logSoftException(ReactSoftExceptionLogger.Categories.RVG_ON_VIEW_REMOVED, new ReactNoCrashSoftException("View clipping tag mismatch: tag=" + tag + " expected=" + bool));
             }
         }
         if (this.mRemoveClippedSubviews) {
-            view.setTag(C3142R.id.view_clipped, bool);
+            view.setTag(R.id.view_clipped, bool);
         }
     }
 
@@ -595,7 +599,7 @@ public class ReactViewGroup extends ViewGroup implements ReactInterceptingViewGr
     }
 
     private boolean isViewClipped(View view, @Nullable Integer num) {
-        Object tag = view.getTag(C3142R.id.view_clipped);
+        Object tag = view.getTag(R.id.view_clipped);
         if (tag != null) {
             return ((Boolean) tag).booleanValue();
         }
@@ -621,7 +625,7 @@ public class ReactViewGroup extends ViewGroup implements ReactInterceptingViewGr
     }
 
     private static void setViewClipped(View view, boolean z) {
-        view.setTag(C3142R.id.view_clipped, Boolean.valueOf(z));
+        view.setTag(R.id.view_clipped, Boolean.valueOf(z));
     }
 
     private int indexOfChildInAllChildren(View view) {
@@ -710,8 +714,8 @@ public class ReactViewGroup extends ViewGroup implements ReactInterceptingViewGr
         invalidate();
     }
 
-    /* JADX INFO: renamed from: com.facebook.react.views.view.ReactViewGroup$2 */
-    static /* synthetic */ class C33242 {
+    /* JADX INFO: renamed from: com.facebook.react.views.view.ReactViewGroup$2, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass2 {
         static final /* synthetic */ int[] $SwitchMap$com$facebook$react$uimanager$style$Overflow;
 
         static {
@@ -735,7 +739,7 @@ public class ReactViewGroup extends ViewGroup implements ReactInterceptingViewGr
     @Override // com.facebook.react.uimanager.ReactOverflowView
     @Nullable
     public String getOverflow() {
-        int i = C33242.$SwitchMap$com$facebook$react$uimanager$style$Overflow[this.mOverflow.ordinal()];
+        int i = AnonymousClass2.$SwitchMap$com$facebook$react$uimanager$style$Overflow[this.mOverflow.ordinal()];
         if (i == 1) {
             return ViewProps.HIDDEN;
         }
@@ -782,7 +786,7 @@ public class ReactViewGroup extends ViewGroup implements ReactInterceptingViewGr
 
     @Override // android.view.ViewGroup, android.view.View
     protected void dispatchDraw(Canvas canvas) {
-        if (this.mOverflow != Overflow.VISIBLE || getTag(C3142R.id.filter) != null) {
+        if (this.mOverflow != Overflow.VISIBLE || getTag(R.id.filter) != null) {
             BackgroundStyleApplicator.clipToPaddingBox(this, canvas);
         }
         super.dispatchDraw(canvas);
@@ -796,7 +800,7 @@ public class ReactViewGroup extends ViewGroup implements ReactInterceptingViewGr
             CanvasUtil.enableZ(canvas, true);
         }
         if (ViewUtil.getUIManagerType(this) == 2 && BlendModeHelper.needsIsolatedLayer(this)) {
-            blendMode = (BlendMode) view.getTag(C3142R.id.mix_blend_mode);
+            blendMode = (BlendMode) view.getTag(R.id.mix_blend_mode);
             if (blendMode != null) {
                 Paint paint = new Paint();
                 paint.setBlendMode(blendMode);

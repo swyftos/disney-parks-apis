@@ -20,7 +20,6 @@ import androidx.camera.video.AudioStats;
 import androidx.core.R;
 import androidx.core.graphics.Insets;
 import androidx.interpolator.view.animation.FastOutLinearInInterpolator;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.ArrayList;
@@ -29,7 +28,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class WindowInsetsAnimationCompat {
     private Impl mImpl;
 
@@ -52,7 +51,7 @@ public final class WindowInsetsAnimationCompat {
         return this.mImpl.getTypeMask();
     }
 
-    @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d)
+    @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 1.0d)
     public float getFraction() {
         return this.mImpl.getFraction();
     }
@@ -69,16 +68,16 @@ public final class WindowInsetsAnimationCompat {
         return this.mImpl.getDurationMillis();
     }
 
-    public void setFraction(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d) float f) {
+    public void setFraction(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 1.0d) float f) {
         this.mImpl.setFraction(f);
     }
 
-    @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d)
+    @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 1.0d)
     public float getAlpha() {
         return this.mImpl.getAlpha();
     }
 
-    public void setAlpha(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d) float f) {
+    public void setAlpha(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 1.0d) float f) {
         this.mImpl.setAlpha(f);
     }
 
@@ -218,7 +217,7 @@ public final class WindowInsetsAnimationCompat {
     }
 
     private static class Impl21 extends Impl {
-        private static final Interpolator SHOW_IME_INTERPOLATOR = new PathInterpolator(BitmapDescriptorFactory.HUE_RED, 1.1f, BitmapDescriptorFactory.HUE_RED, 1.0f);
+        private static final Interpolator SHOW_IME_INTERPOLATOR = new PathInterpolator(0.0f, 1.1f, 0.0f, 1.0f);
         private static final Interpolator HIDE_IME_INTERPOLATOR = new FastOutLinearInInterpolator();
         private static final Interpolator SHOW_SYSTEM_BAR_INTERPOLATOR = new DecelerateInterpolator(1.5f);
         private static final Interpolator HIDE_SYSTEM_BAR_INTERPOLATOR = new AccelerateInterpolator(1.5f);
@@ -242,7 +241,7 @@ public final class WindowInsetsAnimationCompat {
         static BoundsCompat computeAnimationBounds(WindowInsetsCompat windowInsetsCompat, WindowInsetsCompat windowInsetsCompat2, int i) {
             Insets insets = windowInsetsCompat.getInsets(i);
             Insets insets2 = windowInsetsCompat2.getInsets(i);
-            return new BoundsCompat(Insets.m101of(Math.min(insets.left, insets2.left), Math.min(insets.top, insets2.top), Math.min(insets.right, insets2.right), Math.min(insets.bottom, insets2.bottom)), Insets.m101of(Math.max(insets.left, insets2.left), Math.max(insets.top, insets2.top), Math.max(insets.right, insets2.right), Math.max(insets.bottom, insets2.bottom)));
+            return new BoundsCompat(Insets.of(Math.min(insets.left, insets2.left), Math.min(insets.top, insets2.top), Math.min(insets.right, insets2.right), Math.min(insets.bottom, insets2.bottom)), Insets.of(Math.max(insets.left, insets2.left), Math.max(insets.top, insets2.top), Math.max(insets.right, insets2.right), Math.max(insets.bottom, insets2.bottom)));
         }
 
         static void buildAnimationMask(WindowInsetsCompat windowInsetsCompat, WindowInsetsCompat windowInsetsCompat2, int[] iArr, int[] iArr2) {
@@ -333,8 +332,8 @@ public final class WindowInsetsAnimationCompat {
                 }
                 final WindowInsetsCompat windowInsetsCompat2 = this.mLastInsets;
                 final WindowInsetsAnimationCompat windowInsetsAnimationCompat = new WindowInsetsAnimationCompat(i3, Impl21.createInsetInterpolator(i, i2), (WindowInsetsCompat.Type.ime() & i3) != 0 ? 160L : 250L);
-                windowInsetsAnimationCompat.setFraction(BitmapDescriptorFactory.HUE_RED);
-                final ValueAnimator duration = ValueAnimator.ofFloat(BitmapDescriptorFactory.HUE_RED, 1.0f).setDuration(windowInsetsAnimationCompat.getDurationMillis());
+                windowInsetsAnimationCompat.setFraction(0.0f);
+                final ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(windowInsetsAnimationCompat.getDurationMillis());
                 final BoundsCompat boundsCompatComputeAnimationBounds = Impl21.computeAnimationBounds(windowInsetsCompat, windowInsetsCompat2, i3);
                 Impl21.dispatchOnPrepare(view, windowInsetsAnimationCompat, windowInsetsCompat, false);
                 duration.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: androidx.core.view.WindowInsetsAnimationCompat.Impl21.Impl21OnApplyWindowInsetsListener.1
@@ -450,7 +449,7 @@ public final class WindowInsetsAnimationCompat {
         }
 
         Impl30(int i, Interpolator interpolator, long j) {
-            this(AbstractC0520x7721ea9a.m162m(i, interpolator, j));
+            this(WindowInsetsAnimationCompat$Impl30$$ExternalSyntheticApiModelOutline11.m(i, interpolator, j));
         }
 
         @Override // androidx.core.view.WindowInsetsAnimationCompat.Impl
@@ -533,9 +532,9 @@ public final class WindowInsetsAnimationCompat {
                     arrayList.clear();
                 }
                 for (int size = list.size() - 1; size >= 0; size--) {
-                    WindowInsetsAnimation windowInsetsAnimationM173m = AbstractC0531x30864cc7.m173m(list.get(size));
-                    WindowInsetsAnimationCompat windowInsetsAnimationCompat = getWindowInsetsAnimationCompat(windowInsetsAnimationM173m);
-                    windowInsetsAnimationCompat.setFraction(windowInsetsAnimationM173m.getFraction());
+                    WindowInsetsAnimation windowInsetsAnimationM = WindowInsetsAnimationCompat$Impl30$ProxyCallback$$ExternalSyntheticApiModelOutline0.m(list.get(size));
+                    WindowInsetsAnimationCompat windowInsetsAnimationCompat = getWindowInsetsAnimationCompat(windowInsetsAnimationM);
+                    windowInsetsAnimationCompat.setFraction(windowInsetsAnimationM.getFraction());
                     this.mTmpRunningAnimations.add(windowInsetsAnimationCompat);
                 }
                 return this.mCompat.onProgress(WindowInsetsCompat.toWindowInsetsCompat(windowInsets), this.mRORunningAnimations).toWindowInsets();
@@ -552,8 +551,8 @@ public final class WindowInsetsAnimationCompat {
         }
 
         public static WindowInsetsAnimation.Bounds createPlatformBounds(BoundsCompat boundsCompat) {
-            AbstractC0522x7721ea9c.m164m();
-            return AbstractC0521x7721ea9b.m163m(boundsCompat.getLowerBound().toPlatformInsets(), boundsCompat.getUpperBound().toPlatformInsets());
+            WindowInsetsAnimationCompat$Impl30$$ExternalSyntheticApiModelOutline13.m();
+            return WindowInsetsAnimationCompat$Impl30$$ExternalSyntheticApiModelOutline12.m(boundsCompat.getLowerBound().toPlatformInsets(), boundsCompat.getUpperBound().toPlatformInsets());
         }
 
         public static Insets getLowerBounds(WindowInsetsAnimation.Bounds bounds) {

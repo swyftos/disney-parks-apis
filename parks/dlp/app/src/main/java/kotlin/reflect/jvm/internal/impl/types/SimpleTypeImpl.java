@@ -8,7 +8,7 @@ import kotlin.reflect.jvm.internal.impl.types.checker.KotlinTypeRefiner;
 import kotlin.reflect.jvm.internal.impl.types.error.ErrorScope;
 import kotlin.reflect.jvm.internal.impl.types.error.ThrowingScope;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class SimpleTypeImpl extends SimpleType {
     private final List arguments;
     private final TypeConstructor constructor;
@@ -36,16 +36,16 @@ final class SimpleTypeImpl extends SimpleType {
         return this.memberScope;
     }
 
-    public SimpleTypeImpl(TypeConstructor constructor, List arguments, boolean z, MemberScope memberScope, Function1 refinedTypeFactory) {
-        Intrinsics.checkNotNullParameter(constructor, "constructor");
-        Intrinsics.checkNotNullParameter(arguments, "arguments");
+    public SimpleTypeImpl(TypeConstructor typeConstructor, List list, boolean z, MemberScope memberScope, Function1 function1) {
+        Intrinsics.checkNotNullParameter(typeConstructor, "constructor");
+        Intrinsics.checkNotNullParameter(list, "arguments");
         Intrinsics.checkNotNullParameter(memberScope, "memberScope");
-        Intrinsics.checkNotNullParameter(refinedTypeFactory, "refinedTypeFactory");
-        this.constructor = constructor;
-        this.arguments = arguments;
+        Intrinsics.checkNotNullParameter(function1, "refinedTypeFactory");
+        this.constructor = typeConstructor;
+        this.arguments = list;
         this.isMarkedNullable = z;
         this.memberScope = memberScope;
-        this.refinedTypeFactory = refinedTypeFactory;
+        this.refinedTypeFactory = function1;
         if (!(getMemberScope() instanceof ErrorScope) || (getMemberScope() instanceof ThrowingScope)) {
             return;
         }
@@ -58,9 +58,9 @@ final class SimpleTypeImpl extends SimpleType {
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.types.UnwrappedType
-    public SimpleType replaceAttributes(TypeAttributes newAttributes) {
-        Intrinsics.checkNotNullParameter(newAttributes, "newAttributes");
-        return newAttributes.isEmpty() ? this : new SimpleTypeWithAttributes(this, newAttributes);
+    public SimpleType replaceAttributes(TypeAttributes typeAttributes) {
+        Intrinsics.checkNotNullParameter(typeAttributes, "newAttributes");
+        return typeAttributes.isEmpty() ? this : new SimpleTypeWithAttributes(this, typeAttributes);
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.types.UnwrappedType

@@ -23,7 +23,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP_PREFIX})
 public class TypefaceCompatUtil {
     public static File getTempFile(Context context) {
@@ -150,11 +150,11 @@ public class TypefaceCompatUtil {
                     StrictMode.setThreadPolicy(threadPolicyAllowThreadDiskWrites);
                     throw th;
                 }
-            } catch (Throwable th2) {
-                th = th2;
+            } catch (IOException e2) {
+                e = e2;
             }
-        } catch (IOException e2) {
-            e = e2;
+        } catch (Throwable th2) {
+            th = th2;
         }
     }
 

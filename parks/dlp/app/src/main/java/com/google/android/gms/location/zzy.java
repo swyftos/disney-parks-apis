@@ -6,8 +6,8 @@ import android.os.IInterface;
 import android.os.Parcel;
 import android.os.RemoteException;
 
-/* JADX INFO: loaded from: classes3.dex */
-public abstract class zzy extends com.google.android.gms.internal.identity.zzb implements zzz {
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
+public abstract class zzy extends com.google.android.gms.libs.identity.zzb implements zzz {
     public zzy() {
         super("com.google.android.gms.location.ILocationListener");
     }
@@ -17,11 +17,11 @@ public abstract class zzy extends com.google.android.gms.internal.identity.zzb i
         return iInterfaceQueryLocalInterface instanceof zzz ? (zzz) iInterfaceQueryLocalInterface : new zzx(iBinder);
     }
 
-    @Override // com.google.android.gms.internal.identity.zzb
+    @Override // com.google.android.gms.libs.identity.zzb
     protected final boolean zza(int i, Parcel parcel, Parcel parcel2, int i2) throws RemoteException {
         if (i == 1) {
-            Location location = (Location) com.google.android.gms.internal.identity.zzc.zza(parcel, Location.CREATOR);
-            com.google.android.gms.internal.identity.zzc.zzd(parcel);
+            Location location = (Location) com.google.android.gms.libs.identity.zzc.zza(parcel, Location.CREATOR);
+            com.google.android.gms.libs.identity.zzc.zzd(parcel);
             zzd(location);
         } else {
             if (i != 2) {

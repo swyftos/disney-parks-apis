@@ -2,7 +2,7 @@ package com.bumptech.glide.request;
 
 import androidx.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ThumbnailRequestCoordinator implements RequestCoordinator, Request {
     private volatile Request full;
     private RequestCoordinator.RequestState fullState;

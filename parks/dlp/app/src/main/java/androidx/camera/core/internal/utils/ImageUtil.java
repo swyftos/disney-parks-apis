@@ -18,13 +18,11 @@ import androidx.camera.core.Logger;
 import androidx.camera.core.impl.utils.ExifData;
 import androidx.camera.core.impl.utils.ExifOutputStream;
 import androidx.core.util.Preconditions;
-import com.disney.p026id.android.lightbox.WebToNativeBridgeBase;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class ImageUtil {
     public static final int DEFAULT_RGBA_PIXEL_STRIDE = 4;
 
@@ -84,7 +82,7 @@ public final class ImageUtil {
 
     @NonNull
     public static float[] sizeToVertexes(@NonNull Size size) {
-        return new float[]{BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, size.getWidth(), BitmapDescriptorFactory.HUE_RED, size.getWidth(), size.getHeight(), BitmapDescriptorFactory.HUE_RED, size.getHeight()};
+        return new float[]{0.0f, 0.0f, size.getWidth(), 0.0f, size.getWidth(), size.getHeight(), 0.0f, size.getHeight()};
     }
 
     public static float min(float f, float f2, float f3, float f4) {
@@ -92,7 +90,7 @@ public final class ImageUtil {
     }
 
     @NonNull
-    public static Rational getRotatedAspectRatio(@IntRange(from = 0, m4to = 359) int i, @NonNull Rational rational) {
+    public static Rational getRotatedAspectRatio(@IntRange(from = 0, to = 359) int i, @NonNull Rational rational) {
         if (i == 90 || i == 270) {
             return inverseRational(rational);
         }
@@ -112,7 +110,7 @@ public final class ImageUtil {
     }
 
     @NonNull
-    public static byte[] jpegImageToJpegByteArray(@NonNull ImageProxy imageProxy, @NonNull Rect rect, @IntRange(from = 1, m4to = WebToNativeBridgeBase.CLOSE_WAIT_DURATION_MILLISECONDS) int i) throws CodecFailedException {
+    public static byte[] jpegImageToJpegByteArray(@NonNull ImageProxy imageProxy, @NonNull Rect rect, @IntRange(from = 1, to = 100) int i) throws CodecFailedException {
         if (!isJpegFormats(imageProxy.getFormat())) {
             throw new IllegalArgumentException("Incorrect image format of the input image proxy: " + imageProxy.getFormat());
         }
@@ -120,7 +118,7 @@ public final class ImageUtil {
     }
 
     @NonNull
-    public static byte[] yuvImageToJpegByteArray(@NonNull ImageProxy imageProxy, @Nullable Rect rect, @IntRange(from = 1, m4to = WebToNativeBridgeBase.CLOSE_WAIT_DURATION_MILLISECONDS) int i, int i2) throws CodecFailedException {
+    public static byte[] yuvImageToJpegByteArray(@NonNull ImageProxy imageProxy, @Nullable Rect rect, @IntRange(from = 1, to = 100) int i, int i2) throws CodecFailedException {
         if (imageProxy.getFormat() != 35) {
             throw new IllegalArgumentException("Incorrect image format of the input image proxy: " + imageProxy.getFormat());
         }
@@ -202,18 +200,18 @@ public final class ImageUtil {
     }
 
     public static boolean isAspectRatioValid(@Nullable Rational rational) {
-        return (rational == null || rational.floatValue() <= BitmapDescriptorFactory.HUE_RED || rational.isNaN()) ? false : true;
+        return (rational == null || rational.floatValue() <= 0.0f || rational.isNaN()) ? false : true;
     }
 
     public static boolean isAspectRatioValid(@NonNull Size size, @Nullable Rational rational) {
-        return rational != null && rational.floatValue() > BitmapDescriptorFactory.HUE_RED && isCropAspectRatioHasEffect(size, rational) && !rational.isNaN();
+        return rational != null && rational.floatValue() > 0.0f && isCropAspectRatioHasEffect(size, rational) && !rational.isNaN();
     }
 
     @Nullable
     public static Rect computeCropRectFromAspectRatio(@NonNull Size size, @NonNull Rational rational) {
         int i;
         if (!isAspectRatioValid(rational)) {
-            Logger.m34w("ImageUtil", "Invalid view ratio.");
+            Logger.w("ImageUtil", "Invalid view ratio.");
             return null;
         }
         int width = size.getWidth();

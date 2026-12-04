@@ -17,12 +17,11 @@ import androidx.core.view.accessibility.AccessibilityEventCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityNodeProviderCompat;
 import androidx.core.view.accessibility.AccessibilityRecordCompat;
-import androidx.media3.extractor.p007ts.TsExtractor;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import androidx.media3.extractor.ts.TsExtractor;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public abstract class ExploreByTouchHelper extends AccessibilityDelegateCompat {
     private static final String DEFAULT_CLASS_NAME = "android.view.View";
     public static final int HOST_ID = -1;
@@ -462,7 +461,7 @@ public abstract class ExploreByTouchHelper extends AccessibilityDelegateCompat {
         Object parent = this.mHost.getParent();
         while (parent instanceof View) {
             View view = (View) parent;
-            if (view.getAlpha() <= BitmapDescriptorFactory.HUE_RED || view.getVisibility() != 0) {
+            if (view.getAlpha() <= 0.0f || view.getVisibility() != 0) {
                 return false;
             }
             parent = view.getParent();

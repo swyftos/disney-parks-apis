@@ -3,12 +3,13 @@ package com.google.common.hash;
 import com.google.common.base.Ascii;
 import com.google.common.base.Preconditions;
 import com.google.common.primitives.Ints;
+import com.google.common.primitives.UnsignedBytes;
 import com.google.common.primitives.UnsignedInts;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.io.Serializable;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public abstract class HashCode {
     private static final char[] hexDigits = "0123456789abcdef".toCharArray();
 
@@ -175,7 +176,7 @@ public abstract class HashCode {
             byte[] bArr = this.bytes;
             Preconditions.checkState(bArr.length >= 4, "HashCode#asInt() requires >= 4 bytes (it only has %s bytes).", bArr.length);
             byte[] bArr2 = this.bytes;
-            return ((bArr2[3] & 255) << 24) | (bArr2[0] & 255) | ((bArr2[1] & 255) << 8) | ((bArr2[2] & 255) << 16);
+            return ((bArr2[3] & UnsignedBytes.MAX_VALUE) << 24) | (bArr2[0] & UnsignedBytes.MAX_VALUE) | ((bArr2[1] & UnsignedBytes.MAX_VALUE) << 8) | ((bArr2[2] & UnsignedBytes.MAX_VALUE) << 16);
         }
 
         @Override // com.google.common.hash.HashCode
@@ -187,7 +188,7 @@ public abstract class HashCode {
 
         @Override // com.google.common.hash.HashCode
         public long padToLong() {
-            long j = this.bytes[0] & 255;
+            long j = this.bytes[0] & UnsignedBytes.MAX_VALUE;
             for (int i = 1; i < Math.min(this.bytes.length, 8); i++) {
                 j |= (((long) this.bytes[i]) & 255) << (i * 8);
             }
@@ -255,9 +256,9 @@ public abstract class HashCode {
             return asInt();
         }
         byte[] bytesInternal = getBytesInternal();
-        int i = bytesInternal[0] & 255;
+        int i = bytesInternal[0] & UnsignedBytes.MAX_VALUE;
         for (int i2 = 1; i2 < bytesInternal.length; i2++) {
-            i |= (bytesInternal[i2] & 255) << (i2 * 8);
+            i |= (bytesInternal[i2] & UnsignedBytes.MAX_VALUE) << (i2 * 8);
         }
         return i;
     }
@@ -268,7 +269,7 @@ public abstract class HashCode {
         for (byte b : bytesInternal) {
             char[] cArr = hexDigits;
             sb.append(cArr[(b >> 4) & 15]);
-            sb.append(cArr[b & Ascii.f3531SI]);
+            sb.append(cArr[b & Ascii.SI]);
         }
         return sb.toString();
     }

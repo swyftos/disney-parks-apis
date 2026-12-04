@@ -1,16 +1,16 @@
 package com.github.penfeizhou.animation.apng.decode;
 
 import android.content.Context;
-import com.github.penfeizhou.animation.apng.p029io.APNGReader;
-import com.github.penfeizhou.animation.p032io.Reader;
-import com.github.penfeizhou.animation.p032io.StreamReader;
+import com.github.penfeizhou.animation.apng.io.APNGReader;
+import com.github.penfeizhou.animation.io.Reader;
+import com.github.penfeizhou.animation.io.StreamReader;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class APNGParser {
 
     static class FormatException extends IOException {
@@ -148,17 +148,17 @@ public class APNGParser {
         int iPosition = aPNGReader.position();
         int i = aPNGReader.readInt();
         int fourCC = aPNGReader.readFourCC();
-        if (fourCC == ACTLChunk.f3432ID) {
+        if (fourCC == ACTLChunk.ID) {
             chunk = new ACTLChunk();
-        } else if (fourCC == FCTLChunk.f3433ID) {
+        } else if (fourCC == FCTLChunk.ID) {
             chunk = new FCTLChunk();
-        } else if (fourCC == FDATChunk.f3434ID) {
+        } else if (fourCC == FDATChunk.ID) {
             chunk = new FDATChunk();
-        } else if (fourCC == IDATChunk.f3435ID) {
+        } else if (fourCC == IDATChunk.ID) {
             chunk = new IDATChunk();
-        } else if (fourCC == IENDChunk.f3436ID) {
+        } else if (fourCC == IENDChunk.ID) {
             chunk = new IENDChunk();
-        } else if (fourCC == IHDRChunk.f3437ID) {
+        } else if (fourCC == IHDRChunk.ID) {
             chunk = new IHDRChunk();
         } else {
             chunk = new Chunk();

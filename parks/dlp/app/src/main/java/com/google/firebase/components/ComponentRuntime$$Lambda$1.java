@@ -2,7 +2,7 @@ package com.google.firebase.components;
 
 import com.google.firebase.inject.Provider;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final /* synthetic */ class ComponentRuntime$$Lambda$1 implements Provider {
     private final ComponentRuntime arg$1;
     private final Component arg$2;

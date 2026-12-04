@@ -11,7 +11,6 @@ import androidx.media3.common.PlaybackException;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
-import com.facebook.common.util.UriUtil;
 import java.io.EOFException;
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -19,7 +18,7 @@ import java.io.InputStream;
 import java.nio.channels.FileChannel;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class RawResourceDataSource extends BaseDataSource {
 
@@ -128,7 +127,7 @@ public final class RawResourceDataSource extends BaseDataSource {
             } else {
                 throw new RawResourceDataSourceException("rawresource:// URI must have exactly one path element, found " + pathSegments.size());
             }
-        } else if (TextUtils.equals(UriUtil.QUALIFIED_RESOURCE_SCHEME, uriNormalizeScheme.getScheme())) {
+        } else if (TextUtils.equals("android.resource", uriNormalizeScheme.getScheme())) {
             String strSubstring = (String) Assertions.checkNotNull(uriNormalizeScheme.getPath());
             if (strSubstring.startsWith("/")) {
                 strSubstring = strSubstring.substring(1);
@@ -156,7 +155,7 @@ public final class RawResourceDataSource extends BaseDataSource {
                 }
             }
         } else {
-            throw new RawResourceDataSourceException("Unsupported URI scheme (" + uriNormalizeScheme.getScheme() + "). Only " + UriUtil.QUALIFIED_RESOURCE_SCHEME + " is supported.", null, 1004);
+            throw new RawResourceDataSourceException("Unsupported URI scheme (" + uriNormalizeScheme.getScheme() + "). Only android.resource is supported.", null, 1004);
         }
         try {
             AssetFileDescriptor assetFileDescriptorOpenRawResourceFd = resourcesForApplication.openRawResourceFd(identifier);

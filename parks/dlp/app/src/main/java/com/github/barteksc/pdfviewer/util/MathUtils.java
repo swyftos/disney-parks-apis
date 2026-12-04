@@ -1,6 +1,6 @@
 package com.github.barteksc.pdfviewer.util;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class MathUtils {
     public static int ceil(float f) {
         return ((int) (((double) f) + 16384.999999999996d)) - 16384;

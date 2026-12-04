@@ -13,7 +13,7 @@ import java.util.AbstractSet;
 import java.util.Iterator;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class AbstractBaseGraph implements BaseGraph {
     AbstractBaseGraph() {
     }
@@ -33,7 +33,7 @@ abstract class AbstractBaseGraph implements BaseGraph {
         return new AbstractSet() { // from class: com.google.common.graph.AbstractBaseGraph.1
             @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
             public UnmodifiableIterator iterator() {
-                return EndpointPairIterator.m1631of(AbstractBaseGraph.this);
+                return EndpointPairIterator.of(AbstractBaseGraph.this);
             }
 
             @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
@@ -66,12 +66,12 @@ abstract class AbstractBaseGraph implements BaseGraph {
     public Set incidentEdges(Object obj) {
         Preconditions.checkNotNull(obj);
         Preconditions.checkArgument(nodes().contains(obj), "Node %s is not an element of this graph.", obj);
-        return nodeInvalidatableSet(new C40072(this, this, obj), obj);
+        return nodeInvalidatableSet(new AnonymousClass2(this, this, obj), obj);
     }
 
-    /* JADX INFO: renamed from: com.google.common.graph.AbstractBaseGraph$2 */
-    class C40072 extends IncidentEdgeSet {
-        C40072(AbstractBaseGraph abstractBaseGraph, BaseGraph baseGraph, Object obj) {
+    /* JADX INFO: renamed from: com.google.common.graph.AbstractBaseGraph$2, reason: invalid class name */
+    class AnonymousClass2 extends IncidentEdgeSet {
+        AnonymousClass2(AbstractBaseGraph abstractBaseGraph, BaseGraph baseGraph, Object obj) {
             super(baseGraph, obj);
         }
 
@@ -83,7 +83,7 @@ abstract class AbstractBaseGraph implements BaseGraph {
                     public final Object apply(Object obj) {
                         return this.f$0.lambda$iterator$0(obj);
                     }
-                }), Iterators.transform(Sets.difference(this.graph.successors(this.node), ImmutableSet.m1564of(this.node)).iterator(), new Function() { // from class: com.google.common.graph.AbstractBaseGraph$2$$ExternalSyntheticLambda1
+                }), Iterators.transform(Sets.difference(this.graph.successors(this.node), ImmutableSet.of(this.node)).iterator(), new Function() { // from class: com.google.common.graph.AbstractBaseGraph$2$$ExternalSyntheticLambda1
                     @Override // com.google.common.base.Function
                     public final Object apply(Object obj) {
                         return this.f$0.lambda$iterator$1(obj);
@@ -160,7 +160,7 @@ abstract class AbstractBaseGraph implements BaseGraph {
     }
 
     protected final <T> Set<T> nodeInvalidatableSet(Set<T> set, final Object obj) {
-        return InvalidatableSet.m1632of((Set) set, new Supplier() { // from class: com.google.common.graph.AbstractBaseGraph$$ExternalSyntheticLambda2
+        return InvalidatableSet.of((Set) set, new Supplier() { // from class: com.google.common.graph.AbstractBaseGraph$$ExternalSyntheticLambda2
             @Override // com.google.common.base.Supplier
             public final Object get() {
                 return this.f$0.lambda$nodeInvalidatableSet$0(obj);
@@ -184,7 +184,7 @@ abstract class AbstractBaseGraph implements BaseGraph {
     }
 
     protected final <T> Set<T> nodePairInvalidatableSet(Set<T> set, final Object obj, final Object obj2) {
-        return InvalidatableSet.m1632of((Set) set, new Supplier() { // from class: com.google.common.graph.AbstractBaseGraph$$ExternalSyntheticLambda0
+        return InvalidatableSet.of((Set) set, new Supplier() { // from class: com.google.common.graph.AbstractBaseGraph$$ExternalSyntheticLambda0
             @Override // com.google.common.base.Supplier
             public final Object get() {
                 return this.f$0.lambda$nodePairInvalidatableSet$2(obj, obj2);

@@ -9,7 +9,7 @@ import java.security.KeyStoreException;
 import java.security.NoSuchAlgorithmException;
 import java.security.NoSuchProviderException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class KeyStoreFactoryBean {
     private String location;
     private String password;
@@ -39,15 +39,15 @@ public class KeyStoreFactoryBean {
                         }
                     }
                     return keyStoreNewKeyStore;
-                } catch (NoSuchAlgorithmException unused) {
-                    throw new NoSuchAlgorithmException("no such keystore type: " + getType());
-                } catch (Exception e2) {
-                    throw new KeyStoreException(getLocation() + ": " + e2.getMessage(), e2);
+                } catch (FileNotFoundException unused) {
+                    throw new KeyStoreException(getLocation() + ": file not found");
+                } catch (NoSuchProviderException unused2) {
+                    throw new NoSuchProviderException("no such keystore provider: " + getProvider());
                 }
-            } catch (FileNotFoundException unused2) {
-                throw new KeyStoreException(getLocation() + ": file not found");
-            } catch (NoSuchProviderException unused3) {
-                throw new NoSuchProviderException("no such keystore provider: " + getProvider());
+            } catch (NoSuchAlgorithmException unused3) {
+                throw new NoSuchAlgorithmException("no such keystore type: " + getType());
+            } catch (Exception e2) {
+                throw new KeyStoreException(getLocation() + ": " + e2.getMessage(), e2);
             }
         } catch (Throwable th) {
             if (inputStreamOpenStream != null) {

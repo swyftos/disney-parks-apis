@@ -18,7 +18,7 @@ import java.util.Map;
 import java.util.Set;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public abstract class BasePool<V> implements Pool<V> {
     private final Class TAG;
@@ -96,7 +96,7 @@ public abstract class BasePool<V> implements Pool<V> {
                     this.mPoolStatsTracker.onValueReuse(sizeInBytes);
                     logStats();
                     if (FLog.isLoggable(2)) {
-                        FLog.m1313v((Class<?>) this.TAG, "get (reuse) (object, size) = (%x, %s)", Integer.valueOf(System.identityHashCode(value)), Integer.valueOf(bucketedSizeForValue));
+                        FLog.v((Class<?>) this.TAG, "get (reuse) (object, size) = (%x, %s)", Integer.valueOf(System.identityHashCode(value)), Integer.valueOf(bucketedSizeForValue));
                     }
                     return value;
                 }
@@ -132,7 +132,7 @@ public abstract class BasePool<V> implements Pool<V> {
                         this.mPoolStatsTracker.onAlloc(sizeInBytes2);
                         logStats();
                         if (FLog.isLoggable(2)) {
-                            FLog.m1313v((Class<?>) this.TAG, "get (alloc) (object, size) = (%x, %s)", Integer.valueOf(System.identityHashCode(vAlloc)), Integer.valueOf(bucketedSize));
+                            FLog.v((Class<?>) this.TAG, "get (alloc) (object, size) = (%x, %s)", Integer.valueOf(System.identityHashCode(vAlloc)), Integer.valueOf(bucketedSize));
                         }
                     } catch (Throwable th3) {
                         throw th3;
@@ -154,7 +154,7 @@ public abstract class BasePool<V> implements Pool<V> {
             try {
                 Bucket bucketIfPresent = getBucketIfPresent(bucketedSizeForValue);
                 if (!this.mInUseValues.remove(v)) {
-                    FLog.m1289e((Class<?>) this.TAG, "release (free, value unrecognized) (object, size) = (%x, %s)", Integer.valueOf(System.identityHashCode(v)), Integer.valueOf(bucketedSizeForValue));
+                    FLog.e((Class<?>) this.TAG, "release (free, value unrecognized) (object, size) = (%x, %s)", Integer.valueOf(System.identityHashCode(v)), Integer.valueOf(bucketedSizeForValue));
                     free(v);
                     this.mPoolStatsTracker.onFree(sizeInBytes);
                 } else if (bucketIfPresent == null || bucketIfPresent.isMaxLengthExceeded() || isMaxSizeSoftCapExceeded() || !isReusable(v)) {
@@ -162,7 +162,7 @@ public abstract class BasePool<V> implements Pool<V> {
                         bucketIfPresent.decrementInUseCount();
                     }
                     if (FLog.isLoggable(2)) {
-                        FLog.m1313v((Class<?>) this.TAG, "release (free) (object, size) = (%x, %s)", Integer.valueOf(System.identityHashCode(v)), Integer.valueOf(bucketedSizeForValue));
+                        FLog.v((Class<?>) this.TAG, "release (free) (object, size) = (%x, %s)", Integer.valueOf(System.identityHashCode(v)), Integer.valueOf(bucketedSizeForValue));
                     }
                     free(v);
                     this.mUsed.decrement(sizeInBytes);
@@ -173,7 +173,7 @@ public abstract class BasePool<V> implements Pool<V> {
                     this.mUsed.decrement(sizeInBytes);
                     this.mPoolStatsTracker.onValueRelease(sizeInBytes);
                     if (FLog.isLoggable(2)) {
-                        FLog.m1313v((Class<?>) this.TAG, "release (reuse) (object, size) = (%x, %s)", Integer.valueOf(System.identityHashCode(v)), Integer.valueOf(bucketedSizeForValue));
+                        FLog.v((Class<?>) this.TAG, "release (reuse) (object, size) = (%x, %s)", Integer.valueOf(System.identityHashCode(v)), Integer.valueOf(bucketedSizeForValue));
                     }
                 }
                 logStats();
@@ -314,7 +314,7 @@ public abstract class BasePool<V> implements Pool<V> {
                 return;
             }
             if (FLog.isLoggable(2)) {
-                FLog.m1314v((Class<?>) this.TAG, "trimToSize: TargetSize = %d; Initial Size = %d; Bytes to free = %d", Integer.valueOf(i), Integer.valueOf(this.mUsed.mNumBytes + this.mFree.mNumBytes), Integer.valueOf(iMin));
+                FLog.v((Class<?>) this.TAG, "trimToSize: TargetSize = %d; Initial Size = %d; Bytes to free = %d", Integer.valueOf(i), Integer.valueOf(this.mUsed.mNumBytes + this.mFree.mNumBytes), Integer.valueOf(iMin));
             }
             logStats();
             for (int i4 = 0; i4 < this.mBuckets.size() && iMin > 0; i4++) {
@@ -332,7 +332,7 @@ public abstract class BasePool<V> implements Pool<V> {
             }
             logStats();
             if (FLog.isLoggable(2)) {
-                FLog.m1313v((Class<?>) this.TAG, "trimToSize: TargetSize = %d; Final Size = %d", Integer.valueOf(i), Integer.valueOf(this.mUsed.mNumBytes + this.mFree.mNumBytes));
+                FLog.v((Class<?>) this.TAG, "trimToSize: TargetSize = %d; Final Size = %d", Integer.valueOf(i), Integer.valueOf(this.mUsed.mNumBytes + this.mFree.mNumBytes));
             }
         } catch (Throwable th) {
             throw th;
@@ -348,7 +348,7 @@ public abstract class BasePool<V> implements Pool<V> {
             Bucket bucket = (Bucket) this.mBuckets.get(i);
             if (bucket == null && this.mAllowNewBuckets) {
                 if (FLog.isLoggable(2)) {
-                    FLog.m1312v((Class<?>) this.TAG, "creating new bucket %s", Integer.valueOf(i));
+                    FLog.v((Class<?>) this.TAG, "creating new bucket %s", Integer.valueOf(i));
                 }
                 Bucket bucketNewBucket = newBucket(i);
                 this.mBuckets.put(i, bucketNewBucket);
@@ -397,7 +397,7 @@ public abstract class BasePool<V> implements Pool<V> {
 
     private void logStats() {
         if (FLog.isLoggable(2)) {
-            FLog.m1315v((Class<?>) this.TAG, "Used = (%d, %d); Free = (%d, %d)", Integer.valueOf(this.mUsed.mCount), Integer.valueOf(this.mUsed.mNumBytes), Integer.valueOf(this.mFree.mCount), Integer.valueOf(this.mFree.mNumBytes));
+            FLog.v((Class<?>) this.TAG, "Used = (%d, %d); Free = (%d, %d)", Integer.valueOf(this.mUsed.mCount), Integer.valueOf(this.mUsed.mNumBytes), Integer.valueOf(this.mFree.mCount), Integer.valueOf(this.mFree.mNumBytes));
         }
     }
 

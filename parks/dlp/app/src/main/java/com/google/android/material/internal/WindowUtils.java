@@ -8,8 +8,9 @@ import android.view.Display;
 import android.view.WindowManager;
 import androidx.annotation.NonNull;
 import androidx.annotation.RestrictTo;
+import androidx.window.layout.ActivityCompatHelperApi30$;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class WindowUtils {
     @NonNull
@@ -23,7 +24,7 @@ public class WindowUtils {
 
     private static class Api30Impl {
         static Rect getCurrentWindowBounds(WindowManager windowManager) {
-            return windowManager.getCurrentWindowMetrics().getBounds();
+            return ActivityCompatHelperApi30$.ExternalSyntheticApiModelOutline1.m(ActivityCompatHelperApi30$.ExternalSyntheticApiModelOutline2.m(windowManager));
         }
     }
 

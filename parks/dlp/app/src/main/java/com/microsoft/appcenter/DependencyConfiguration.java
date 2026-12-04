@@ -2,7 +2,7 @@ package com.microsoft.appcenter;
 
 import com.microsoft.appcenter.http.HttpClient;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class DependencyConfiguration {
     private static HttpClient sHttpClient;
 

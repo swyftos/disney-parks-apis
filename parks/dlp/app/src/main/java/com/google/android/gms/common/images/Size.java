@@ -2,9 +2,8 @@ package com.google.android.gms.common.images;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import ch.qos.logback.core.net.SyslogConstants;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class Size {
     private final int zaa;
     private final int zab;
@@ -59,7 +58,7 @@ public final class Size {
         }
         int iIndexOf = str.indexOf(42);
         if (iIndexOf < 0) {
-            iIndexOf = str.indexOf(SyslogConstants.LOG_CLOCK);
+            iIndexOf = str.indexOf(120);
         }
         if (iIndexOf < 0) {
             throw zaa(str);

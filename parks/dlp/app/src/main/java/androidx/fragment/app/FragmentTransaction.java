@@ -13,12 +13,12 @@ import androidx.annotation.StringRes;
 import androidx.annotation.StyleRes;
 import androidx.core.view.ViewCompat;
 import androidx.fragment.app.strictmode.FragmentStrictMode;
-import androidx.lifecycle.Lifecycle;
+import androidx.savedstate.Lifecycle;
 import java.lang.reflect.Modifier;
 import java.util.ArrayList;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public abstract class FragmentTransaction {
     public static final int TRANSIT_ENTER_MASK = 4096;
     public static final int TRANSIT_EXIT_MASK = 8192;
@@ -65,8 +65,7 @@ public abstract class FragmentTransaction {
         return this;
     }
 
-    /* JADX INFO: renamed from: androidx.fragment.app.FragmentTransaction$Op */
-    static final class C0653Op {
+    static final class Op {
         int mCmd;
         Lifecycle.State mCurrentMaxState;
         int mEnterAnim;
@@ -77,10 +76,10 @@ public abstract class FragmentTransaction {
         int mPopEnterAnim;
         int mPopExitAnim;
 
-        C0653Op() {
+        Op() {
         }
 
-        C0653Op(int i, Fragment fragment) {
+        Op(int i, Fragment fragment) {
             this.mCmd = i;
             this.mFragment = fragment;
             this.mFromExpandedOp = false;
@@ -89,7 +88,7 @@ public abstract class FragmentTransaction {
             this.mCurrentMaxState = state;
         }
 
-        C0653Op(int i, Fragment fragment, boolean z) {
+        Op(int i, Fragment fragment, boolean z) {
             this.mCmd = i;
             this.mFragment = fragment;
             this.mFromExpandedOp = z;
@@ -98,7 +97,7 @@ public abstract class FragmentTransaction {
             this.mCurrentMaxState = state;
         }
 
-        C0653Op(int i, Fragment fragment, Lifecycle.State state) {
+        Op(int i, Fragment fragment, Lifecycle.State state) {
             this.mCmd = i;
             this.mFragment = fragment;
             this.mFromExpandedOp = false;
@@ -106,16 +105,16 @@ public abstract class FragmentTransaction {
             this.mCurrentMaxState = state;
         }
 
-        C0653Op(C0653Op c0653Op) {
-            this.mCmd = c0653Op.mCmd;
-            this.mFragment = c0653Op.mFragment;
-            this.mFromExpandedOp = c0653Op.mFromExpandedOp;
-            this.mEnterAnim = c0653Op.mEnterAnim;
-            this.mExitAnim = c0653Op.mExitAnim;
-            this.mPopEnterAnim = c0653Op.mPopEnterAnim;
-            this.mPopExitAnim = c0653Op.mPopExitAnim;
-            this.mOldMaxState = c0653Op.mOldMaxState;
-            this.mCurrentMaxState = c0653Op.mCurrentMaxState;
+        Op(Op op) {
+            this.mCmd = op.mCmd;
+            this.mFragment = op.mFragment;
+            this.mFromExpandedOp = op.mFromExpandedOp;
+            this.mEnterAnim = op.mEnterAnim;
+            this.mExitAnim = op.mExitAnim;
+            this.mPopEnterAnim = op.mPopEnterAnim;
+            this.mPopExitAnim = op.mPopExitAnim;
+            this.mOldMaxState = op.mOldMaxState;
+            this.mCurrentMaxState = op.mCurrentMaxState;
         }
     }
 
@@ -140,7 +139,7 @@ public abstract class FragmentTransaction {
         this(fragmentFactory, classLoader);
         Iterator it = fragmentTransaction.mOps.iterator();
         while (it.hasNext()) {
-            this.mOps.add(new C0653Op((C0653Op) it.next()));
+            this.mOps.add(new Op((Op) it.next()));
         }
         this.mEnterAnim = fragmentTransaction.mEnterAnim;
         this.mExitAnim = fragmentTransaction.mExitAnim;
@@ -167,12 +166,12 @@ public abstract class FragmentTransaction {
         this.mReorderingAllowed = fragmentTransaction.mReorderingAllowed;
     }
 
-    void addOp(C0653Op c0653Op) {
-        this.mOps.add(c0653Op);
-        c0653Op.mEnterAnim = this.mEnterAnim;
-        c0653Op.mExitAnim = this.mExitAnim;
-        c0653Op.mPopEnterAnim = this.mPopEnterAnim;
-        c0653Op.mPopExitAnim = this.mPopExitAnim;
+    void addOp(Op op) {
+        this.mOps.add(op);
+        op.mEnterAnim = this.mEnterAnim;
+        op.mExitAnim = this.mExitAnim;
+        op.mPopEnterAnim = this.mPopEnterAnim;
+        op.mPopExitAnim = this.mPopExitAnim;
     }
 
     private Fragment createFragment(Class cls, Bundle bundle) {
@@ -259,7 +258,7 @@ public abstract class FragmentTransaction {
             fragment.mFragmentId = i;
             fragment.mContainerId = i;
         }
-        addOp(new C0653Op(i2, fragment));
+        addOp(new Op(i2, fragment));
     }
 
     @NonNull
@@ -288,43 +287,43 @@ public abstract class FragmentTransaction {
 
     @NonNull
     public FragmentTransaction remove(@NonNull Fragment fragment) {
-        addOp(new C0653Op(3, fragment));
+        addOp(new Op(3, fragment));
         return this;
     }
 
     @NonNull
     public FragmentTransaction hide(@NonNull Fragment fragment) {
-        addOp(new C0653Op(4, fragment));
+        addOp(new Op(4, fragment));
         return this;
     }
 
     @NonNull
     public FragmentTransaction show(@NonNull Fragment fragment) {
-        addOp(new C0653Op(5, fragment));
+        addOp(new Op(5, fragment));
         return this;
     }
 
     @NonNull
     public FragmentTransaction detach(@NonNull Fragment fragment) {
-        addOp(new C0653Op(6, fragment));
+        addOp(new Op(6, fragment));
         return this;
     }
 
     @NonNull
     public FragmentTransaction attach(@NonNull Fragment fragment) {
-        addOp(new C0653Op(7, fragment));
+        addOp(new Op(7, fragment));
         return this;
     }
 
     @NonNull
     public FragmentTransaction setPrimaryNavigationFragment(@Nullable Fragment fragment) {
-        addOp(new C0653Op(8, fragment));
+        addOp(new Op(8, fragment));
         return this;
     }
 
     @NonNull
     public FragmentTransaction setMaxLifecycle(@NonNull Fragment fragment, @NonNull Lifecycle.State state) {
-        addOp(new C0653Op(10, fragment, state));
+        addOp(new Op(10, fragment, state));
         return this;
     }
 

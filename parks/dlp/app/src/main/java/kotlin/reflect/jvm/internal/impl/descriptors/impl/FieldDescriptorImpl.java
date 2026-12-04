@@ -7,15 +7,15 @@ import kotlin.reflect.jvm.internal.impl.descriptors.annotations.AnnotatedImpl;
 import kotlin.reflect.jvm.internal.impl.descriptors.annotations.Annotations;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class FieldDescriptorImpl extends AnnotatedImpl implements FieldDescriptor {
     private final PropertyDescriptor correspondingProperty;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public FieldDescriptorImpl(@NotNull Annotations annotations, @NotNull PropertyDescriptor correspondingProperty) {
+    public FieldDescriptorImpl(@NotNull Annotations annotations, @NotNull PropertyDescriptor propertyDescriptor) {
         super(annotations);
         Intrinsics.checkNotNullParameter(annotations, "annotations");
-        Intrinsics.checkNotNullParameter(correspondingProperty, "correspondingProperty");
-        this.correspondingProperty = correspondingProperty;
+        Intrinsics.checkNotNullParameter(propertyDescriptor, "correspondingProperty");
+        this.correspondingProperty = propertyDescriptor;
     }
 }

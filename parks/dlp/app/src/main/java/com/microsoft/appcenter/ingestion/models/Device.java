@@ -1,13 +1,12 @@
 package com.microsoft.appcenter.ingestion.models;
 
-import com.facebook.hermes.intl.Constants;
 import com.microsoft.appcenter.ingestion.models.json.JSONUtils;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
+import com.tagcommander.lib.p000serverside.schemas.TCEventPropertiesNames;
 import org.json.JSONException;
 import org.json.JSONObject;
 import org.json.JSONStringer;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class Device extends WrapperSdk {
     private String appBuild;
     private String appNamespace;
@@ -165,7 +164,7 @@ public class Device extends WrapperSdk {
         setOsVersion(jSONObject.getString("osVersion"));
         setOsBuild(jSONObject.optString("osBuild", null));
         setOsApiLevel(JSONUtils.readInteger(jSONObject, "osApiLevel"));
-        setLocale(jSONObject.getString(Constants.LOCALE));
+        setLocale(jSONObject.getString("locale"));
         setTimeZoneOffset(Integer.valueOf(jSONObject.getInt("timeZoneOffset")));
         setScreenSize(jSONObject.getString("screenSize"));
         setAppVersion(jSONObject.getString("appVersion"));
@@ -186,7 +185,7 @@ public class Device extends WrapperSdk {
         jSONStringer.key("osVersion").value(getOsVersion());
         JSONUtils.write(jSONStringer, "osBuild", getOsBuild());
         JSONUtils.write(jSONStringer, "osApiLevel", getOsApiLevel());
-        jSONStringer.key(Constants.LOCALE).value(getLocale());
+        jSONStringer.key("locale").value(getLocale());
         jSONStringer.key("timeZoneOffset").value(getTimeZoneOffset());
         jSONStringer.key("screenSize").value(getScreenSize());
         jSONStringer.key("appVersion").value(getAppVersion());

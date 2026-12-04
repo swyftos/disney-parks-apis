@@ -13,7 +13,7 @@ import androidx.media3.common.util.Log;
 import androidx.media3.common.util.UnstableApi;
 import com.google.errorprone.annotations.InlineMe;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class PlaceholderSurface extends Surface {
     private static int secureMode;
@@ -131,7 +131,7 @@ public final class PlaceholderSurface extends Surface {
                         releaseInternal();
                     } catch (Throwable th) {
                         try {
-                            Log.m227e("PlaceholderSurface", "Failed to release placeholder surface", th);
+                            Log.e("PlaceholderSurface", "Failed to release placeholder surface", th);
                         } finally {
                             quit();
                         }
@@ -144,19 +144,19 @@ public final class PlaceholderSurface extends Surface {
                         notify();
                     }
                 } catch (GlUtil.GlException e) {
-                    Log.m227e("PlaceholderSurface", "Failed to initialize placeholder surface", e);
+                    Log.e("PlaceholderSurface", "Failed to initialize placeholder surface", e);
                     this.initException = new IllegalStateException(e);
                     synchronized (this) {
                         notify();
                     }
                 } catch (Error e2) {
-                    Log.m227e("PlaceholderSurface", "Failed to initialize placeholder surface", e2);
+                    Log.e("PlaceholderSurface", "Failed to initialize placeholder surface", e2);
                     this.initError = e2;
                     synchronized (this) {
                         notify();
                     }
                 } catch (RuntimeException e3) {
-                    Log.m227e("PlaceholderSurface", "Failed to initialize placeholder surface", e3);
+                    Log.e("PlaceholderSurface", "Failed to initialize placeholder surface", e3);
                     this.initException = e3;
                     synchronized (this) {
                         notify();

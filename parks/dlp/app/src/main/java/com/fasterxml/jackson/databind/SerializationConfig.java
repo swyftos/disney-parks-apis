@@ -20,7 +20,7 @@ import com.fasterxml.jackson.databind.util.RootNameLookup;
 import java.io.Serializable;
 import java.text.DateFormat;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class SerializationConfig extends MapperConfigBase<SerializationFeature, SerializationConfig> implements Serializable {
     protected static final PrettyPrinter DEFAULT_PRETTY_PRINTER = new DefaultPrettyPrinter();
     private static final long serialVersionUID = 1;

@@ -7,7 +7,7 @@ import androidx.media3.extractor.MpegAudioUtil;
 import androidx.media3.extractor.SeekMap;
 import androidx.media3.extractor.SeekPoint;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class VbriSeeker implements Seeker {
     private final int bitrate;
     private final long dataEndPosition;
@@ -62,7 +62,7 @@ final class VbriSeeker implements Seeker {
             j3 = j5;
         }
         if (j != -1 && j != j4) {
-            Log.m230w("VbriSeeker", "VBRI data size mismatch: " + j + ", " + j4);
+            Log.w("VbriSeeker", "VBRI data size mismatch: " + j + ", " + j4);
         }
         return new VbriSeeker(jArr, jArr2, jScaleLargeTimestamp, j4, header.bitrate);
     }

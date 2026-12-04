@@ -6,13 +6,15 @@ import com.facebook.react.bridge.ReadableArray;
 import com.facebook.react.bridge.ReadableMap;
 import com.facebook.react.uimanager.ViewManagerWithGeneratedInterface;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public interface RNSScreenManagerInterface<T extends View> extends ViewManagerWithGeneratedInterface {
     void setActivityState(T t, float f);
 
+    void setBottomScrollEdgeEffect(T t, @Nullable String str);
+
     void setCustomAnimationOnSwipe(T t, boolean z);
 
-    void setFullScreenSwipeEnabled(T t, boolean z);
+    void setFullScreenSwipeEnabled(T t, @Nullable String str);
 
     void setFullScreenSwipeShadowEnabled(T t, boolean z);
 
@@ -23,6 +25,8 @@ public interface RNSScreenManagerInterface<T extends View> extends ViewManagerWi
     void setHideKeyboardOnSwipe(T t, boolean z);
 
     void setHomeIndicatorHidden(T t, boolean z);
+
+    void setLeftScrollEdgeEffect(T t, @Nullable String str);
 
     void setNativeBackButtonDismissalEnabled(T t, boolean z);
 
@@ -35,6 +39,8 @@ public interface RNSScreenManagerInterface<T extends View> extends ViewManagerWi
     void setPreventNativeDismiss(T t, boolean z);
 
     void setReplaceAnimation(T t, @Nullable String str);
+
+    void setRightScrollEdgeEffect(T t, @Nullable String str);
 
     void setScreenId(T t, @Nullable String str);
 
@@ -69,6 +75,8 @@ public interface RNSScreenManagerInterface<T extends View> extends ViewManagerWi
     void setStatusBarTranslucent(T t, boolean z);
 
     void setSwipeDirection(T t, @Nullable String str);
+
+    void setTopScrollEdgeEffect(T t, @Nullable String str);
 
     void setTransitionDuration(T t, int i);
 }

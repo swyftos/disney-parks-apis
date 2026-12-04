@@ -1,9 +1,5 @@
 package org.bouncycastle.est;
 
-import androidx.constraintlayout.core.motion.utils.TypedValues;
-import com.ReactNativeBlobUtil.ReactNativeBlobUtilConst;
-import com.allegion.accessblecredential.communication.AlCBORMessage;
-import com.google.common.net.HttpHeaders;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.OutputStream;
@@ -14,6 +10,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
 import org.apache.commons.codec.digest.MessageDigestAlgorithms;
 import org.bouncycastle.asn1.DERNull;
 import org.bouncycastle.asn1.nist.NISTObjectIdentifiers;
@@ -29,7 +26,7 @@ import org.bouncycastle.util.Strings;
 import org.bouncycastle.util.encoders.Base64;
 import org.bouncycastle.util.encoders.Hex;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class HttpAuth implements ESTAuth {
     private static final DigestAlgorithmIdentifierFinder digestAlgorithmIdentifierFinder = new DefaultDigestAlgorithmIdentifierFinder();
     private static final Set validParts;
@@ -42,7 +39,7 @@ public class HttpAuth implements ESTAuth {
     static {
         HashSet hashSet = new HashSet();
         hashSet.add("realm");
-        hashSet.add(AlCBORMessage.NONCE);
+        hashSet.add("nonce");
         hashSet.add("opaque");
         hashSet.add("algorithm");
         hashSet.add("qop");
@@ -77,7 +74,7 @@ public class HttpAuth implements ESTAuth {
         eSTResponse.close();
         ESTRequest originalRequest = eSTResponse.getOriginalRequest();
         try {
-            Map mapSplitCSL = HttpUtil.splitCSL("Digest", eSTResponse.getHeader(HttpHeaders.WWW_AUTHENTICATE));
+            Map mapSplitCSL = HttpUtil.splitCSL("Digest", eSTResponse.getHeader("WWW-Authenticate"));
             try {
                 String path = originalRequest.getURL().toURI().getPath();
                 for (Object obj : mapSplitCSL.keySet()) {
@@ -87,7 +84,7 @@ public class HttpAuth implements ESTAuth {
                 }
                 String method = originalRequest.getMethod();
                 String str3 = (String) mapSplitCSL.get("realm");
-                String str4 = (String) mapSplitCSL.get(AlCBORMessage.NONCE);
+                String str4 = (String) mapSplitCSL.get("nonce");
                 String str5 = (String) mapSplitCSL.get("opaque");
                 String str6 = "algorithm";
                 String str7 = (String) mapSplitCSL.get("algorithm");
@@ -96,7 +93,7 @@ public class HttpAuth implements ESTAuth {
                 ArrayList arrayList = new ArrayList();
                 String str10 = this.realm;
                 if (str10 != null && !str10.equals(str3)) {
-                    throw new ESTException("Supplied realm '" + this.realm + "' does not match server realm '" + str3 + "'", null, TypedValues.CycleType.TYPE_CURVE_FIT, null);
+                    throw new ESTException("Supplied realm '" + this.realm + "' does not match server realm '" + str3 + "'", null, 401, null);
                 }
                 if (str7 == null) {
                     str7 = MessageDigestAlgorithms.MD5;
@@ -196,8 +193,8 @@ public class HttpAuth implements ESTAuth {
                         HashMap map = new HashMap();
                         map.put("username", this.username);
                         map.put("realm", str3);
-                        map.put(AlCBORMessage.NONCE, str4);
-                        map.put(ReactNativeBlobUtilConst.DATA_ENCODE_URI, path);
+                        map.put("nonce", str4);
+                        map.put("uri", path);
                         map.put("response", hexString3);
                         if (!((String) arrayList.get(0)).equals(str2)) {
                             if (((String) arrayList.get(0)).equals("auth")) {
@@ -239,7 +236,7 @@ public class HttpAuth implements ESTAuth {
                 throw new IOException("unable to process URL in request: " + e.getMessage());
             }
         } catch (Throwable th) {
-            throw new ESTException("Parsing WWW-Authentication header: " + th.getMessage(), th, eSTResponse.getStatusCode(), new ByteArrayInputStream(eSTResponse.getHeader(HttpHeaders.WWW_AUTHENTICATE).getBytes()));
+            throw new ESTException("Parsing WWW-Authentication header: " + th.getMessage(), th, eSTResponse.getStatusCode(), new ByteArrayInputStream(eSTResponse.getHeader("WWW-Authenticate").getBytes()));
         }
     }
 
@@ -281,7 +278,7 @@ public class HttpAuth implements ESTAuth {
                 if (eSTResponse.getStatusCode() != 401) {
                     return eSTResponse;
                 }
-                String header = eSTResponse.getHeader(HttpHeaders.WWW_AUTHENTICATE);
+                String header = eSTResponse.getHeader("WWW-Authenticate");
                 if (header == null) {
                     throw new ESTException("Status of 401 but no WWW-Authenticate header");
                 }
@@ -293,20 +290,20 @@ public class HttpAuth implements ESTAuth {
                     throw new ESTException("Unknown auth mode: " + lowerCase);
                 }
                 eSTResponse.close();
-                Map mapSplitCSL = HttpUtil.splitCSL("Basic", eSTResponse.getHeader(HttpHeaders.WWW_AUTHENTICATE));
+                Map mapSplitCSL = HttpUtil.splitCSL("Basic", eSTResponse.getHeader("WWW-Authenticate"));
                 if (HttpAuth.this.realm != null && !HttpAuth.this.realm.equals(mapSplitCSL.get("realm"))) {
-                    throw new ESTException("Supplied realm '" + HttpAuth.this.realm + "' does not match server realm '" + ((String) mapSplitCSL.get("realm")) + "'", null, TypedValues.CycleType.TYPE_CURVE_FIT, null);
+                    throw new ESTException("Supplied realm '" + HttpAuth.this.realm + "' does not match server realm '" + ((String) mapSplitCSL.get("realm")) + "'", null, 401, null);
                 }
                 ESTRequestBuilder eSTRequestBuilderWithHijacker = new ESTRequestBuilder(eSTRequest).withHijacker(null);
                 if (HttpAuth.this.realm != null && HttpAuth.this.realm.length() > 0) {
-                    eSTRequestBuilderWithHijacker.setHeader(HttpHeaders.WWW_AUTHENTICATE, "Basic realm=\"" + HttpAuth.this.realm + "\"");
+                    eSTRequestBuilderWithHijacker.setHeader("WWW-Authenticate", "Basic realm=\"" + HttpAuth.this.realm + "\"");
                 }
                 if (HttpAuth.this.username.contains(":")) {
                     throw new IllegalArgumentException("User must not contain a ':'");
                 }
                 char[] cArr = new char[HttpAuth.this.username.length() + 1 + HttpAuth.this.password.length];
                 System.arraycopy(HttpAuth.this.username.toCharArray(), 0, cArr, 0, HttpAuth.this.username.length());
-                cArr[HttpAuth.this.username.length()] = ':';
+                cArr[HttpAuth.this.username.length()] = AbstractJsonLexerKt.COLON;
                 System.arraycopy(HttpAuth.this.password, 0, cArr, HttpAuth.this.username.length() + 1, HttpAuth.this.password.length);
                 eSTRequestBuilderWithHijacker.setHeader("Authorization", "Basic " + Base64.toBase64String(Strings.toByteArray(cArr)));
                 ESTResponse eSTResponseDoRequest = eSTRequest.getClient().doRequest(eSTRequestBuilderWithHijacker.build());

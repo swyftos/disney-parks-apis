@@ -8,9 +8,10 @@ import io.reactivex.internal.subscriptions.SubscriptionHelper;
 import io.reactivex.internal.util.BackpressureHelper;
 import io.reactivex.internal.util.QueueDrain;
 import io.reactivex.internal.util.QueueDrainHelper;
+import kotlin.jvm.internal.LongCompanionObject;
 import org.reactivestreams.Subscriber;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class QueueDrainSubscriber<T, U, V> extends QueueDrainSubscriberPad4 implements FlowableSubscriber<T>, QueueDrain<U, V> {
     protected volatile boolean cancelled;
     protected volatile boolean done;
@@ -52,7 +53,7 @@ public abstract class QueueDrainSubscriber<T, U, V> extends QueueDrainSubscriber
         if (fastEnter()) {
             long j = this.requested.get();
             if (j != 0) {
-                if (accept(subscriber, u) && j != Long.MAX_VALUE) {
+                if (accept(subscriber, u) && j != LongCompanionObject.MAX_VALUE) {
                     produced(1L);
                 }
                 if (leave(-1) == 0) {
@@ -79,7 +80,7 @@ public abstract class QueueDrainSubscriber<T, U, V> extends QueueDrainSubscriber
             long j = this.requested.get();
             if (j != 0) {
                 if (simplePlainQueue.isEmpty()) {
-                    if (accept(subscriber, u) && j != Long.MAX_VALUE) {
+                    if (accept(subscriber, u) && j != LongCompanionObject.MAX_VALUE) {
                         produced(1L);
                     }
                     if (leave(-1) == 0) {

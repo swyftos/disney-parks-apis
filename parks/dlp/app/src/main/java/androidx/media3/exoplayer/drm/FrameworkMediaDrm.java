@@ -15,7 +15,7 @@ import android.text.TextUtils;
 import androidx.annotation.DoNotInline;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.DrmInitData;
 import androidx.media3.common.MimeTypes;
 import androidx.media3.common.util.Assertions;
@@ -25,7 +25,6 @@ import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
 import androidx.media3.exoplayer.analytics.PlayerId;
 import androidx.media3.extractor.mp4.PsshAtomUtil;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import com.google.common.base.Charsets;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
@@ -38,7 +37,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class FrameworkMediaDrm implements ExoMediaDrm {
 
     @UnstableApi
@@ -63,7 +62,7 @@ public final class FrameworkMediaDrm implements ExoMediaDrm {
         try {
             return newInstance(uuid);
         } catch (UnsupportedDrmException unused) {
-            Log.m226e("FrameworkMediaDrm", "Failed to instantiate a FrameworkMediaDrm for uuid: " + uuid + InstructionFileId.DOT);
+            Log.e("FrameworkMediaDrm", "Failed to instantiate a FrameworkMediaDrm for uuid: " + uuid + ".");
             return new DummyExoMediaDrm();
         }
     }
@@ -85,12 +84,12 @@ public final class FrameworkMediaDrm implements ExoMediaDrm {
 
     private FrameworkMediaDrm(UUID uuid) {
         Assertions.checkNotNull(uuid);
-        Assertions.checkArgument(!C0740C.COMMON_PSSH_UUID.equals(uuid), "Use C.CLEARKEY_UUID instead");
+        Assertions.checkArgument(!C.COMMON_PSSH_UUID.equals(uuid), "Use C.CLEARKEY_UUID instead");
         this.uuid = uuid;
         MediaDrm mediaDrm = new MediaDrm(adjustUuid(uuid));
         this.mediaDrm = mediaDrm;
         this.referenceCount = 1;
-        if (C0740C.WIDEVINE_UUID.equals(uuid) && needsForceWidevineL3Workaround()) {
+        if (C.WIDEVINE_UUID.equals(uuid) && needsForceWidevineL3Workaround()) {
             forceWidevineL3(mediaDrm);
         }
     }
@@ -176,7 +175,7 @@ public final class FrameworkMediaDrm implements ExoMediaDrm {
             try {
                 Api31.setLogSessionIdOnMediaDrmSession(this.mediaDrm, bArr, playerId);
             } catch (UnsupportedOperationException unused) {
-                Log.m230w("FrameworkMediaDrm", "setLogSessionId failed.");
+                Log.w("FrameworkMediaDrm", "setLogSessionId failed.");
             }
         }
     }
@@ -223,7 +222,7 @@ public final class FrameworkMediaDrm implements ExoMediaDrm {
     @Nullable
     @UnstableApi
     public byte[] provideKeyResponse(byte[] bArr, byte[] bArr2) throws DeniedByServerException, NotProvisionedException {
-        if (C0740C.CLEARKEY_UUID.equals(this.uuid)) {
+        if (C.CLEARKEY_UUID.equals(this.uuid)) {
             bArr2 = ClearKeyUtil.adjustResponseData(bArr2);
         }
         return this.mediaDrm.provideKeyResponse(bArr, bArr2);
@@ -367,19 +366,19 @@ public final class FrameworkMediaDrm implements ExoMediaDrm {
     }
 
     private boolean shouldForceAllowInsecureDecoderComponents() {
-        return Util.SDK_INT < 21 && C0740C.WIDEVINE_UUID.equals(this.uuid) && "L3".equals(getPropertyString("securityLevel"));
+        return Util.SDK_INT < 21 && C.WIDEVINE_UUID.equals(this.uuid) && "L3".equals(getPropertyString("securityLevel"));
     }
 
     private boolean isMediaDrmRequiresSecureDecoderImplemented() {
-        if (this.uuid.equals(C0740C.WIDEVINE_UUID)) {
+        if (this.uuid.equals(C.WIDEVINE_UUID)) {
             String propertyString = getPropertyString("version");
             return (propertyString.startsWith("v5.") || propertyString.startsWith("14.") || propertyString.startsWith("15.") || propertyString.startsWith("16.0")) ? false : true;
         }
-        return this.uuid.equals(C0740C.CLEARKEY_UUID);
+        return this.uuid.equals(C.CLEARKEY_UUID);
     }
 
     private static DrmInitData.SchemeData getSchemeData(UUID uuid, List list) {
-        if (!C0740C.WIDEVINE_UUID.equals(uuid)) {
+        if (!C.WIDEVINE_UUID.equals(uuid)) {
             return (DrmInitData.SchemeData) list.get(0);
         }
         if (Util.SDK_INT >= 28 && list.size() > 1) {
@@ -423,14 +422,14 @@ public final class FrameworkMediaDrm implements ExoMediaDrm {
     }
 
     private static UUID adjustUuid(UUID uuid) {
-        return (Util.SDK_INT >= 27 || !C0740C.CLEARKEY_UUID.equals(uuid)) ? uuid : C0740C.COMMON_PSSH_UUID;
+        return (Util.SDK_INT >= 27 || !C.CLEARKEY_UUID.equals(uuid)) ? uuid : C.COMMON_PSSH_UUID;
     }
 
     /* JADX WARN: Code duplicated, block: B:25:0x0058  */
     /* JADX WARN: Code duplicated, block: B:27:0x005e A[RETURN] */
     private static byte[] adjustRequestInitData(UUID uuid, byte[] bArr) {
         byte[] schemeSpecificData;
-        UUID uuid2 = C0740C.PLAYREADY_UUID;
+        UUID uuid2 = C.PLAYREADY_UUID;
         if (uuid2.equals(uuid)) {
             byte[] schemeSpecificData2 = PsshAtomUtil.parseSchemeSpecificData(bArr, uuid);
             if (schemeSpecificData2 != null) {
@@ -438,7 +437,7 @@ public final class FrameworkMediaDrm implements ExoMediaDrm {
             }
             bArr = PsshAtomUtil.buildPsshAtom(uuid2, addLaUrlAttributeIfMissing(bArr));
         }
-        if (Util.SDK_INT >= 23 || !C0740C.WIDEVINE_UUID.equals(uuid)) {
+        if (Util.SDK_INT >= 23 || !C.WIDEVINE_UUID.equals(uuid)) {
             if (uuid2.equals(uuid) && "Amazon".equals(Util.MANUFACTURER)) {
                 String str = Util.MODEL;
                 if ("AFTB".equals(str) || "AFTS".equals(str) || "AFTM".equals(str) || "AFTT".equals(str)) {
@@ -458,11 +457,11 @@ public final class FrameworkMediaDrm implements ExoMediaDrm {
     }
 
     private static String adjustRequestMimeType(UUID uuid, String str) {
-        return (Util.SDK_INT < 26 && C0740C.CLEARKEY_UUID.equals(uuid) && (MimeTypes.VIDEO_MP4.equals(str) || MimeTypes.AUDIO_MP4.equals(str))) ? C0740C.CENC_TYPE_cenc : str;
+        return (Util.SDK_INT < 26 && C.CLEARKEY_UUID.equals(uuid) && (MimeTypes.VIDEO_MP4.equals(str) || MimeTypes.AUDIO_MP4.equals(str))) ? C.CENC_TYPE_cenc : str;
     }
 
     private static byte[] adjustRequestData(UUID uuid, byte[] bArr) {
-        return C0740C.CLEARKEY_UUID.equals(uuid) ? ClearKeyUtil.adjustRequestData(bArr) : bArr;
+        return C.CLEARKEY_UUID.equals(uuid) ? ClearKeyUtil.adjustRequestData(bArr) : bArr;
     }
 
     private static void forceWidevineL3(MediaDrm mediaDrm) {
@@ -479,7 +478,7 @@ public final class FrameworkMediaDrm implements ExoMediaDrm {
         short littleEndianShort = parsableByteArray.readLittleEndianShort();
         short littleEndianShort2 = parsableByteArray.readLittleEndianShort();
         if (littleEndianShort != 1 || littleEndianShort2 != 1) {
-            Log.m228i("FrameworkMediaDrm", "Unexpected record count or type. Skipping LA_URL workaround.");
+            Log.i("FrameworkMediaDrm", "Unexpected record count or type. Skipping LA_URL workaround.");
             return bArr;
         }
         short littleEndianShort3 = parsableByteArray.readLittleEndianShort();
@@ -490,7 +489,7 @@ public final class FrameworkMediaDrm implements ExoMediaDrm {
         }
         int iIndexOf = string.indexOf("</DATA>");
         if (iIndexOf == -1) {
-            Log.m230w("FrameworkMediaDrm", "Could not find the </DATA> tag. Skipping LA_URL workaround.");
+            Log.w("FrameworkMediaDrm", "Could not find the </DATA> tag. Skipping LA_URL workaround.");
         }
         String str = string.substring(0, iIndexOf) + "<LA_URL>https://x</LA_URL>" + string.substring(iIndexOf);
         int i = littleEndianInt + 52;
@@ -516,7 +515,7 @@ public final class FrameworkMediaDrm implements ExoMediaDrm {
             if (logSessionId.equals(LogSessionId.LOG_SESSION_ID_NONE)) {
                 return;
             }
-            FrameworkMediaDrm$Api31$$ExternalSyntheticApiModelOutline1.m331m(Assertions.checkNotNull(mediaDrm.getPlaybackComponent(bArr))).setLogSessionId(logSessionId);
+            FrameworkMediaDrm$Api31$$ExternalSyntheticApiModelOutline1.m(Assertions.checkNotNull(mediaDrm.getPlaybackComponent(bArr))).setLogSessionId(logSessionId);
         }
     }
 }

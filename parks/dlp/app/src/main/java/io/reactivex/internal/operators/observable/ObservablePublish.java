@@ -1,6 +1,6 @@
 package io.reactivex.internal.operators.observable;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import io.reactivex.ObservableSource;
 import io.reactivex.Observer;
 import io.reactivex.disposables.Disposable;
@@ -14,7 +14,7 @@ import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class ObservablePublish<T> extends ConnectableObservable<T> implements HasUpstreamObservableSource<T>, ObservablePublishClassic<T> {
     final AtomicReference current;
     final ObservableSource onSubscribe;
@@ -55,7 +55,7 @@ public final class ObservablePublish<T> extends ConnectableObservable<T> impleme
                 break;
             }
             PublishObserver publishObserver2 = new PublishObserver(this.current);
-            if (PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.current, publishObserver, publishObserver2)) {
+            if (PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.current, publishObserver, publishObserver2)) {
                 publishObserver = publishObserver2;
                 break;
             }
@@ -92,7 +92,7 @@ public final class ObservablePublish<T> extends ConnectableObservable<T> impleme
             AtomicReference atomicReference = this.observers;
             InnerDisposable[] innerDisposableArr = TERMINATED;
             if (((InnerDisposable[]) atomicReference.getAndSet(innerDisposableArr)) != innerDisposableArr) {
-                PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.current, this, null);
+                PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.current, this, (Object) null);
                 DisposableHelper.dispose(this.upstream);
             }
         }
@@ -116,7 +116,7 @@ public final class ObservablePublish<T> extends ConnectableObservable<T> impleme
 
         @Override // io.reactivex.Observer
         public void onError(Throwable th) {
-            PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.current, this, null);
+            PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.current, this, (Object) null);
             InnerDisposable[] innerDisposableArr = (InnerDisposable[]) this.observers.getAndSet(TERMINATED);
             if (innerDisposableArr.length != 0) {
                 for (InnerDisposable innerDisposable : innerDisposableArr) {
@@ -129,7 +129,7 @@ public final class ObservablePublish<T> extends ConnectableObservable<T> impleme
 
         @Override // io.reactivex.Observer
         public void onComplete() {
-            PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.current, this, null);
+            PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.current, this, (Object) null);
             for (InnerDisposable innerDisposable : (InnerDisposable[]) this.observers.getAndSet(TERMINATED)) {
                 innerDisposable.child.onComplete();
             }
@@ -147,7 +147,7 @@ public final class ObservablePublish<T> extends ConnectableObservable<T> impleme
                 innerDisposableArr2 = new InnerDisposable[length + 1];
                 System.arraycopy(innerDisposableArr, 0, innerDisposableArr2, 0, length);
                 innerDisposableArr2[length] = innerDisposable;
-            } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.observers, innerDisposableArr, innerDisposableArr2));
+            } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.observers, innerDisposableArr, innerDisposableArr2));
             return true;
         }
 
@@ -182,7 +182,7 @@ public final class ObservablePublish<T> extends ConnectableObservable<T> impleme
                     System.arraycopy(innerDisposableArr, i + 1, innerDisposableArr3, i, (length - i) - 1);
                     innerDisposableArr2 = innerDisposableArr3;
                 }
-            } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.observers, innerDisposableArr, innerDisposableArr2));
+            } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.observers, innerDisposableArr, innerDisposableArr2));
         }
     }
 
@@ -231,7 +231,7 @@ public final class ObservablePublish<T> extends ConnectableObservable<T> impleme
                 PublishObserver publishObserver = (PublishObserver) this.curr.get();
                 if (publishObserver == null || publishObserver.isDisposed()) {
                     PublishObserver publishObserver2 = new PublishObserver(this.curr);
-                    if (PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.curr, publishObserver, publishObserver2)) {
+                    if (PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.curr, publishObserver, publishObserver2)) {
                         publishObserver = publishObserver2;
                     } else {
                         continue;

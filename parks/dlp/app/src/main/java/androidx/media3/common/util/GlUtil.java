@@ -14,15 +14,13 @@ import android.opengl.Matrix;
 import androidx.annotation.IntRange;
 import androidx.annotation.Nullable;
 import androidx.camera.core.processing.util.GLUtils;
-import androidx.work.Data;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.FloatBuffer;
 import java.util.Arrays;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class GlUtil {
     public static final int HOMOGENEOUS_COORDINATE_VECTOR_SIZE = 4;
@@ -40,11 +38,11 @@ public final class GlUtil {
     }
 
     public static float[] getNormalizedCoordinateBounds() {
-        return new float[]{-1.0f, -1.0f, BitmapDescriptorFactory.HUE_RED, 1.0f, 1.0f, -1.0f, BitmapDescriptorFactory.HUE_RED, 1.0f, -1.0f, 1.0f, BitmapDescriptorFactory.HUE_RED, 1.0f, 1.0f, 1.0f, BitmapDescriptorFactory.HUE_RED, 1.0f};
+        return new float[]{-1.0f, -1.0f, 0.0f, 1.0f, 1.0f, -1.0f, 0.0f, 1.0f, -1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 0.0f, 1.0f};
     }
 
     public static float[] getTextureCoordinateBounds() {
-        return new float[]{BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, 1.0f, 1.0f, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, 1.0f, BitmapDescriptorFactory.HUE_RED, 1.0f, BitmapDescriptorFactory.HUE_RED, 1.0f, 1.0f, 1.0f, BitmapDescriptorFactory.HUE_RED, 1.0f};
+        return new float[]{0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 0.0f, 1.0f};
     }
 
     public static float[] create4x4IdentityMatrix() {
@@ -121,7 +119,7 @@ public final class GlUtil {
         return createEglContext(EGL14.EGL_NO_CONTEXT, eGLDisplay, 2, EGL_CONFIG_ATTRIBUTES_RGBA_8888);
     }
 
-    public static EGLContext createEglContext(EGLContext eGLContext, EGLDisplay eGLDisplay, @IntRange(from = 2, m4to = 3) int i, int[] iArr) throws GlException {
+    public static EGLContext createEglContext(EGLContext eGLContext, EGLDisplay eGLDisplay, @IntRange(from = 2, to = 3) int i, int[] iArr) throws GlException {
         boolean z = true;
         Assertions.checkArgument(Arrays.equals(iArr, EGL_CONFIG_ATTRIBUTES_RGBA_8888) || Arrays.equals(iArr, EGL_CONFIG_ATTRIBUTES_RGBA_1010102));
         if (i != 2 && i != 3) {
@@ -262,7 +260,7 @@ public final class GlUtil {
     }
 
     public static void clearFocusedBuffers() throws GlException {
-        GLES20.glClearColor(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED);
+        GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
         GLES20.glClearDepthf(1.0f);
         GLES20.glClear(16640);
         checkGlError();
@@ -340,7 +338,7 @@ public final class GlUtil {
     public static void bindTexture(int i, int i2, int i3) throws GlException {
         GLES20.glBindTexture(i, i2);
         checkGlError();
-        GLES20.glTexParameteri(i, Data.MAX_DATA_BYTES, i3);
+        GLES20.glTexParameteri(i, 10240, i3);
         checkGlError();
         GLES20.glTexParameteri(i, 10241, i3);
         checkGlError();

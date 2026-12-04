@@ -1,6 +1,8 @@
 package androidx.camera.core.impl.utils;
 
-/* JADX INFO: loaded from: classes.dex */
+import androidx.media3.exoplayer.Renderer;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class LongRational {
     private final long mDenominator;
     private final long mNumerator;
@@ -11,7 +13,7 @@ final class LongRational {
     }
 
     LongRational(double d) {
-        this((long) (d * 10000.0d), 10000L);
+        this((long) (d * 10000.0d), Renderer.DEFAULT_DURATION_TO_PROGRESS_US);
     }
 
     long getNumerator() {

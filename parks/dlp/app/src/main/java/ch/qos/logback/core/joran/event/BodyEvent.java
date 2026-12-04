@@ -2,7 +2,7 @@ package ch.qos.logback.core.joran.event;
 
 import org.xml.sax.Locator;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class BodyEvent extends SaxEvent {
     private String text;
 

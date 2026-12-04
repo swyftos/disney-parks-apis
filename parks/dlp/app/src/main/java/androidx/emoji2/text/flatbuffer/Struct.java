@@ -2,15 +2,13 @@ package androidx.emoji2.text.flatbuffer;
 
 import java.nio.ByteBuffer;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class Struct {
-
-    /* JADX INFO: renamed from: bb */
-    protected ByteBuffer f96bb;
+    protected ByteBuffer bb;
     protected int bb_pos;
 
     protected void __reset(int i, ByteBuffer byteBuffer) {
-        this.f96bb = byteBuffer;
+        this.bb = byteBuffer;
         if (byteBuffer != null) {
             this.bb_pos = i;
         } else {

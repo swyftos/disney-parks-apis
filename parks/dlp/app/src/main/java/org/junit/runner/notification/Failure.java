@@ -4,7 +4,7 @@ import java.io.Serializable;
 import org.junit.internal.Throwables;
 import org.junit.runner.Description;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class Failure implements Serializable {
     private static final long serialVersionUID = 1;
     private final Description fDescription;

@@ -1,9 +1,8 @@
 package org.bouncycastle.asn1.x509.qualified;
 
-import androidx.exifinterface.media.ExifInterface;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface ETSIQCObjectIdentifiers {
     public static final ASN1ObjectIdentifier id_etsi_qcs_QcType;
     public static final ASN1ObjectIdentifier id_etsi_qct_eseal;
@@ -19,7 +18,7 @@ public interface ETSIQCObjectIdentifiers {
         ASN1ObjectIdentifier aSN1ObjectIdentifier = new ASN1ObjectIdentifier("0.4.0.1862.1.6");
         id_etsi_qcs_QcType = aSN1ObjectIdentifier;
         id_etsi_qct_esign = aSN1ObjectIdentifier.branch("1");
-        id_etsi_qct_eseal = aSN1ObjectIdentifier.branch(ExifInterface.GPS_MEASUREMENT_2D);
-        id_etsi_qct_web = aSN1ObjectIdentifier.branch(ExifInterface.GPS_MEASUREMENT_3D);
+        id_etsi_qct_eseal = aSN1ObjectIdentifier.branch("2");
+        id_etsi_qct_web = aSN1ObjectIdentifier.branch("3");
     }
 }

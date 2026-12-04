@@ -7,7 +7,7 @@ import com.google.android.gms.common.annotation.KeepForSdk;
 import com.google.errorprone.annotations.FormatMethod;
 import com.google.errorprone.annotations.FormatString;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @KeepForSdk
 public final class GmsLogger {
     private final String zza;
@@ -40,16 +40,14 @@ public final class GmsLogger {
     }
 
     @KeepForSdk
-    /* JADX INFO: renamed from: d */
-    public void m1441d(@NonNull String str, @NonNull String str2) {
+    public void d(@NonNull String str, @NonNull String str2) {
         if (canLog(3)) {
             Log.d(str, zza(str2));
         }
     }
 
     @KeepForSdk
-    /* JADX INFO: renamed from: e */
-    public void m1443e(@NonNull String str, @NonNull String str2) {
+    public void e(@NonNull String str, @NonNull String str2) {
         if (canLog(6)) {
             Log.e(str, zza(str2));
         }
@@ -64,8 +62,7 @@ public final class GmsLogger {
     }
 
     @KeepForSdk
-    /* JADX INFO: renamed from: i */
-    public void m1445i(@NonNull String str, @NonNull String str2) {
+    public void i(@NonNull String str, @NonNull String str2) {
         if (canLog(4)) {
             Log.i(str, zza(str2));
         }
@@ -80,16 +77,14 @@ public final class GmsLogger {
     }
 
     @KeepForSdk
-    /* JADX INFO: renamed from: v */
-    public void m1447v(@NonNull String str, @NonNull String str2) {
+    public void v(@NonNull String str, @NonNull String str2) {
         if (canLog(2)) {
             Log.v(str, zza(str2));
         }
     }
 
     @KeepForSdk
-    /* JADX INFO: renamed from: w */
-    public void m1449w(@NonNull String str, @NonNull String str2) {
+    public void w(@NonNull String str, @NonNull String str2) {
         if (canLog(5)) {
             Log.w(str, zza(str2));
         }
@@ -120,40 +115,35 @@ public final class GmsLogger {
     }
 
     @KeepForSdk
-    /* JADX INFO: renamed from: d */
-    public void m1442d(@NonNull String str, @NonNull String str2, @NonNull Throwable th) {
+    public void d(@NonNull String str, @NonNull String str2, @NonNull Throwable th) {
         if (canLog(3)) {
             Log.d(str, zza(str2), th);
         }
     }
 
     @KeepForSdk
-    /* JADX INFO: renamed from: e */
-    public void m1444e(@NonNull String str, @NonNull String str2, @NonNull Throwable th) {
+    public void e(@NonNull String str, @NonNull String str2, @NonNull Throwable th) {
         if (canLog(6)) {
             Log.e(str, zza(str2), th);
         }
     }
 
     @KeepForSdk
-    /* JADX INFO: renamed from: i */
-    public void m1446i(@NonNull String str, @NonNull String str2, @NonNull Throwable th) {
+    public void i(@NonNull String str, @NonNull String str2, @NonNull Throwable th) {
         if (canLog(4)) {
             Log.i(str, zza(str2), th);
         }
     }
 
     @KeepForSdk
-    /* JADX INFO: renamed from: v */
-    public void m1448v(@NonNull String str, @NonNull String str2, @NonNull Throwable th) {
+    public void v(@NonNull String str, @NonNull String str2, @NonNull Throwable th) {
         if (canLog(2)) {
             Log.v(str, zza(str2), th);
         }
     }
 
     @KeepForSdk
-    /* JADX INFO: renamed from: w */
-    public void m1450w(@NonNull String str, @NonNull String str2, @NonNull Throwable th) {
+    public void w(@NonNull String str, @NonNull String str2, @NonNull Throwable th) {
         if (canLog(5)) {
             Log.w(str, zza(str2), th);
         }

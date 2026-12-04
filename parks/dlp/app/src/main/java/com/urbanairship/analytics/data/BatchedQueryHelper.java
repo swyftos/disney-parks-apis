@@ -5,7 +5,7 @@ import androidx.annotation.RestrictTo;
 import androidx.core.util.Consumer;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public final class BatchedQueryHelper {
     public static <T> void runBatched(@NonNull List<T> list, @NonNull Consumer<List<T>> consumer) {

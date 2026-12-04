@@ -7,7 +7,7 @@ import ch.qos.logback.core.sift.Discriminator;
 import ch.qos.logback.core.sift.SiftingAppenderBase;
 import org.slf4j.Marker;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class SiftingAppender extends SiftingAppenderBase<ILoggingEvent> {
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // ch.qos.logback.core.sift.SiftingAppenderBase

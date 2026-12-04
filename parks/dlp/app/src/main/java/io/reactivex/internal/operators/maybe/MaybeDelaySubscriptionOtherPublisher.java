@@ -8,10 +8,11 @@ import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.internal.subscriptions.SubscriptionHelper;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicReference;
+import kotlin.jvm.internal.LongCompanionObject;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscription;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class MaybeDelaySubscriptionOtherPublisher<T, U> extends AbstractMaybeWithUpstream {
     final Publisher other;
 
@@ -40,7 +41,7 @@ public final class MaybeDelaySubscriptionOtherPublisher<T, U> extends AbstractMa
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
                 this.main.downstream.onSubscribe(this);
-                subscription.request(Long.MAX_VALUE);
+                subscription.request(LongCompanionObject.MAX_VALUE);
             }
         }
 

@@ -3,24 +3,22 @@ package androidx.test.internal.runner.listener;
 import android.util.Log;
 import androidx.annotation.VisibleForTesting;
 import androidx.test.internal.runner.TestSize;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
+import com.amazonaws.services.s3.model.InstructionFileId;
 import org.junit.runner.Description;
 import org.junit.runner.notification.Failure;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class SuiteAssignmentPrinter extends InstrumentationRunListener {
     long endTime;
     long startTime;
     boolean timingValid;
 
-    @Override // org.junit.runner.notification.RunListener
     public void testStarted(Description description) throws Exception {
         this.timingValid = true;
         this.startTime = getCurrentTimeMillis();
     }
 
     /* JADX WARN: Code duplicated, block: B:11:0x0066  */
-    @Override // org.junit.runner.notification.RunListener
     public void testFinished(Description description) throws Exception {
         long currentTimeMillis = getCurrentTimeMillis();
         this.endTime = currentTimeMillis;
@@ -47,17 +45,14 @@ public class SuiteAssignmentPrinter extends InstrumentationRunListener {
         this.startTime = -1L;
     }
 
-    @Override // org.junit.runner.notification.RunListener
     public void testFailure(Failure failure) throws Exception {
         this.timingValid = false;
     }
 
-    @Override // org.junit.runner.notification.RunListener
     public void testAssumptionFailure(Failure failure) {
         this.timingValid = false;
     }
 
-    @Override // org.junit.runner.notification.RunListener
     public void testIgnored(Description description) throws Exception {
         this.timingValid = false;
     }

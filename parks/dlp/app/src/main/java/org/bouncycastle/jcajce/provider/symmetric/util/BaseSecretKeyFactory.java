@@ -1,6 +1,5 @@
 package org.bouncycastle.jcajce.provider.symmetric.util;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import java.security.InvalidKeyException;
 import java.security.spec.InvalidKeySpecException;
 import java.security.spec.KeySpec;
@@ -9,7 +8,7 @@ import javax.crypto.SecretKeyFactorySpi;
 import javax.crypto.spec.SecretKeySpec;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class BaseSecretKeyFactory extends SecretKeyFactorySpi implements PBE {
     protected String algName;
     protected ASN1ObjectIdentifier algOid;
@@ -53,6 +52,6 @@ public class BaseSecretKeyFactory extends SecretKeyFactorySpi implements PBE {
         if (secretKey.getAlgorithm().equalsIgnoreCase(this.algName)) {
             return new SecretKeySpec(secretKey.getEncoded(), this.algName);
         }
-        throw new InvalidKeyException("Key not of type " + this.algName + InstructionFileId.DOT);
+        throw new InvalidKeyException("Key not of type " + this.algName + ".");
     }
 }

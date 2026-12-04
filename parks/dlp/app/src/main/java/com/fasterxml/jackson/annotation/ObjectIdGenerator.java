@@ -2,7 +2,7 @@ package com.fasterxml.jackson.annotation;
 
 import java.io.Serializable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class ObjectIdGenerator<T> implements Serializable {
     public abstract boolean canUseFor(ObjectIdGenerator<?> objectIdGenerator);
 

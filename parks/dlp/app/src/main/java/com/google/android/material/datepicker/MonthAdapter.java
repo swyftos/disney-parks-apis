@@ -13,7 +13,7 @@ import com.google.android.material.R;
 import java.util.Collection;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class MonthAdapter extends BaseAdapter {
     final CalendarConstraints calendarConstraints;
     CalendarStyle calendarStyle;
@@ -172,8 +172,8 @@ class MonthAdapter extends BaseAdapter {
     boolean isStartOfRange(long j) {
         Iterator<Pair<Long, Long>> it = this.dateSelector.getSelectedRanges().iterator();
         while (it.hasNext()) {
-            Long l = it.next().first;
-            if (l != null && l.longValue() == j) {
+            Object obj = it.next().first;
+            if (obj != null && ((Long) obj).longValue() == j) {
                 return true;
             }
         }
@@ -183,8 +183,8 @@ class MonthAdapter extends BaseAdapter {
     boolean isEndOfRange(long j) {
         Iterator<Pair<Long, Long>> it = this.dateSelector.getSelectedRanges().iterator();
         while (it.hasNext()) {
-            Long l = it.next().second;
-            if (l != null && l.longValue() == j) {
+            Object obj = it.next().second;
+            if (obj != null && ((Long) obj).longValue() == j) {
                 return true;
             }
         }

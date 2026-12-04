@@ -3,9 +3,8 @@ package com.google.android.material.sidesheet;
 import android.view.View;
 import android.view.ViewGroup;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class RightSheetDelegate extends SheetDelegate {
     final SideSheetBehavior sheetBehavior;
 
@@ -16,7 +15,7 @@ final class RightSheetDelegate extends SheetDelegate {
 
     @Override // com.google.android.material.sidesheet.SheetDelegate
     boolean isExpandingOutwards(float f) {
-        return f < BitmapDescriptorFactory.HUE_RED;
+        return f < 0.0f;
     }
 
     RightSheetDelegate(SideSheetBehavior sideSheetBehavior) {

@@ -6,13 +6,15 @@ import android.os.ParcelFileDescriptor;
 import android.util.Log;
 import androidx.test.InstrumentationRegistry;
 import androidx.test.internal.util.Checks;
+import androidx.work.impl.WorkManagerImpl;
+import com.allegion.analytics.tracker.AlAppCenterEventTracker;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
-/* JADX INFO: loaded from: classes2.dex */
-@TargetApi(23)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@TargetApi(WorkManagerImpl.MIN_JOB_SCHEDULER_API_LEVEL)
 class UiAutomationShellCommand extends ShellCommand {
     private final PmCommand command;
     private final String permission;
@@ -46,7 +48,7 @@ class UiAutomationShellCommand extends ShellCommand {
     }
 
     protected String commandForPermission() {
-        return this.command.get() + " " + this.targetPackage + " " + this.permission;
+        return this.command.get() + AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER + this.targetPackage + AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER + this.permission;
     }
 
     private void executePermissionCommand(String str) throws Throwable {

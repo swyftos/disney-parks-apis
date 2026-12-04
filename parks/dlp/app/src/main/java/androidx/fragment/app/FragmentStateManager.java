@@ -11,15 +11,14 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
+import androidx.core.os.EnvironmentCompat;
 import androidx.core.view.ViewCompat;
 import androidx.fragment.R;
 import androidx.fragment.app.strictmode.FragmentStrictMode;
-import androidx.lifecycle.Lifecycle;
-import androidx.lifecycle.ViewModelStoreOwner;
-import com.dlp.BluetoothManager;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import androidx.savedstate.Lifecycle;
+import androidx.savedstate.ViewModelStoreOwner;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class FragmentStateManager {
     private final FragmentLifecycleCallbacksDispatcher mDispatcher;
     private final Fragment mFragment;
@@ -36,7 +35,7 @@ class FragmentStateManager {
     FragmentStateManager(FragmentLifecycleCallbacksDispatcher fragmentLifecycleCallbacksDispatcher, FragmentStore fragmentStore, ClassLoader classLoader, FragmentFactory fragmentFactory, Bundle bundle) {
         this.mDispatcher = fragmentLifecycleCallbacksDispatcher;
         this.mFragmentStore = fragmentStore;
-        Fragment fragmentInstantiate = ((FragmentState) bundle.getParcelable(BluetoothManager.BLE_STATUS_PARAM)).instantiate(fragmentFactory, classLoader);
+        Fragment fragmentInstantiate = ((FragmentState) bundle.getParcelable("state")).instantiate(fragmentFactory, classLoader);
         this.mFragment = fragmentInstantiate;
         fragmentInstantiate.mSavedFragmentState = bundle;
         Bundle bundle2 = bundle.getBundle("arguments");
@@ -79,7 +78,7 @@ class FragmentStateManager {
             return fragment.mState;
         }
         int iMin = this.mFragmentManagerState;
-        int i = C06512.$SwitchMap$androidx$lifecycle$Lifecycle$State[fragment.mMaxState.ordinal()];
+        int i = AnonymousClass2.$SwitchMap$androidx$lifecycle$Lifecycle$State[fragment.mMaxState.ordinal()];
         if (i != 1) {
             if (i == 2) {
                 iMin = Math.min(iMin, 5);
@@ -140,8 +139,8 @@ class FragmentStateManager {
         return iMin;
     }
 
-    /* JADX INFO: renamed from: androidx.fragment.app.FragmentStateManager$2 */
-    static /* synthetic */ class C06512 {
+    /* JADX INFO: renamed from: androidx.fragment.app.FragmentStateManager$2, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass2 {
         static final /* synthetic */ int[] $SwitchMap$androidx$lifecycle$Lifecycle$State;
 
         static {
@@ -344,7 +343,7 @@ class FragmentStateManager {
             fragment.mSavedViewState = fragment.mSavedFragmentState.getSparseParcelableArray("viewState");
             Fragment fragment2 = this.mFragment;
             fragment2.mSavedViewRegistryState = fragment2.mSavedFragmentState.getBundle("viewRegistryState");
-            FragmentState fragmentState = (FragmentState) this.mFragment.mSavedFragmentState.getParcelable(BluetoothManager.BLE_STATUS_PARAM);
+            FragmentState fragmentState = (FragmentState) this.mFragment.mSavedFragmentState.getParcelable("state");
             if (fragmentState != null) {
                 Fragment fragment3 = this.mFragment;
                 fragment3.mTargetWho = fragmentState.mTargetWho;
@@ -447,7 +446,7 @@ class FragmentStateManager {
                         try {
                             resourceName = fragment2.getResources().getResourceName(this.mFragment.mContainerId);
                         } catch (Resources.NotFoundException unused) {
-                            resourceName = "unknown";
+                            resourceName = EnvironmentCompat.MEDIA_UNKNOWN;
                         }
                         throw new IllegalArgumentException("No view found for id 0x" + Integer.toHexString(this.mFragment.mContainerId) + " (" + resourceName + ") for fragment " + this.mFragment);
                     }
@@ -504,7 +503,7 @@ class FragmentStateManager {
                         Log.v(FragmentManager.TAG, "requestFocus: Saved focused view " + viewFindFocus + " for Fragment " + this.mFragment);
                     }
                 }
-                this.mFragment.mView.setAlpha(BitmapDescriptorFactory.HUE_RED);
+                this.mFragment.mView.setAlpha(0.0f);
             }
         }
         this.mFragment.mState = 2;
@@ -593,7 +592,7 @@ class FragmentStateManager {
         if (fragment.mState == -1 && (bundle = fragment.mSavedFragmentState) != null) {
             bundle2.putAll(bundle);
         }
-        bundle2.putParcelable(BluetoothManager.BLE_STATUS_PARAM, new FragmentState(this.mFragment));
+        bundle2.putParcelable("state", new FragmentState(this.mFragment));
         if (this.mFragment.mState > -1) {
             Bundle bundle3 = new Bundle();
             this.mFragment.performSaveInstanceState(bundle3);

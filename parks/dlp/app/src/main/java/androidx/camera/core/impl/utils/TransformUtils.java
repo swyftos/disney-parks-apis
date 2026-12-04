@@ -7,11 +7,9 @@ import android.util.Size;
 import android.util.SizeF;
 import androidx.annotation.NonNull;
 import androidx.core.util.Preconditions;
-import com.contentsquare.android.api.Currencies;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class TransformUtils {
     public static final RectF NORMALIZED_RECT = new RectF(-1.0f, -1.0f, 1.0f, 1.0f);
 
@@ -68,13 +66,13 @@ public class TransformUtils {
     @NonNull
     public static RectF rotateRect(@NonNull RectF rectF, int i) {
         Preconditions.checkArgument(i % 90 == 0, "Invalid rotation degrees: " + i);
-        return is90or270(within360(i)) ? new RectF(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, rectF.height(), rectF.width()) : rectF;
+        return is90or270(within360(i)) ? new RectF(0.0f, 0.0f, rectF.height(), rectF.width()) : rectF;
     }
 
     public static boolean isMirrored(@NonNull Matrix matrix) {
-        float[] fArr = {BitmapDescriptorFactory.HUE_RED, 1.0f, 1.0f, BitmapDescriptorFactory.HUE_RED};
+        float[] fArr = {0.0f, 1.0f, 1.0f, 0.0f};
         matrix.mapVectors(fArr);
-        return calculateSignedAngle(fArr[0], fArr[1], fArr[2], fArr[3]) > BitmapDescriptorFactory.HUE_RED;
+        return calculateSignedAngle(fArr[0], fArr[1], fArr[2], fArr[3]) > 0.0f;
     }
 
     public static float calculateSignedAngle(float f, float f2, float f3, float f4) {
@@ -90,7 +88,7 @@ public class TransformUtils {
     }
 
     public static int within360(int i) {
-        return ((i % Currencies.IDR) + Currencies.IDR) % Currencies.IDR;
+        return ((i % 360) + 360) % 360;
     }
 
     @NonNull
@@ -118,7 +116,7 @@ public class TransformUtils {
 
     @NonNull
     public static float[] sizeToVertices(@NonNull Size size) {
-        return new float[]{BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, size.getWidth(), BitmapDescriptorFactory.HUE_RED, size.getWidth(), size.getHeight(), BitmapDescriptorFactory.HUE_RED, size.getHeight()};
+        return new float[]{0.0f, 0.0f, size.getWidth(), 0.0f, size.getWidth(), size.getHeight(), 0.0f, size.getHeight()};
     }
 
     @NonNull
@@ -198,7 +196,7 @@ public class TransformUtils {
         Matrix matrix = new Matrix();
         float f = i2;
         float f2 = i3;
-        RectF rectF = new RectF(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, f, f2);
+        RectF rectF = new RectF(0.0f, 0.0f, f, f2);
         RectF rectF2 = NORMALIZED_RECT;
         Matrix.ScaleToFit scaleToFit = Matrix.ScaleToFit.FILL;
         matrix.setRectToRect(rectF, rectF2, scaleToFit);
@@ -215,20 +213,20 @@ public class TransformUtils {
             case 5:
                 matrix.postScale(-1.0f, 1.0f);
                 matrix.postRotate(270.0f);
-                rectF = new RectF(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, f2, f);
+                rectF = new RectF(0.0f, 0.0f, f2, f);
                 break;
             case 6:
                 matrix.postRotate(90.0f);
-                rectF = new RectF(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, f2, f);
+                rectF = new RectF(0.0f, 0.0f, f2, f);
                 break;
             case 7:
                 matrix.postScale(-1.0f, 1.0f);
                 matrix.postRotate(90.0f);
-                rectF = new RectF(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, f2, f);
+                rectF = new RectF(0.0f, 0.0f, f2, f);
                 break;
             case 8:
                 matrix.postRotate(270.0f);
-                rectF = new RectF(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, f2, f);
+                rectF = new RectF(0.0f, 0.0f, f2, f);
                 break;
         }
         Matrix matrix2 = new Matrix();

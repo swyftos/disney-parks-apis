@@ -3,7 +3,7 @@ package androidx.media3.exoplayer.source.preload;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Pair;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.MediaItem;
 import androidx.media3.common.Timeline;
 import androidx.media3.common.util.Assertions;
@@ -26,7 +26,7 @@ import androidx.media3.exoplayer.upstream.CmcdConfiguration;
 import androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class PreloadMediaSource extends WrappingMediaSource {
     private final Allocator allocator;
@@ -117,7 +117,7 @@ public final class PreloadMediaSource extends WrappingMediaSource {
         this.rendererCapabilities = rendererCapabilitiesArr;
         this.allocator = allocator;
         this.preloadHandler = Util.createHandler(looper, null);
-        this.startPositionUs = C0740C.TIME_UNSET;
+        this.startPositionUs = C.TIME_UNSET;
     }
 
     public void preload(final long j) {
@@ -272,7 +272,7 @@ public final class PreloadMediaSource extends WrappingMediaSource {
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$releasePreloadMediaSource$3() {
         this.preloadCalled = false;
-        this.startPositionUs = C0740C.TIME_UNSET;
+        this.startPositionUs = C.TIME_UNSET;
         this.onSourcePreparedNotified = false;
         Pair pair = this.preloadingMediaPeriodAndKey;
         if (pair != null) {
@@ -313,7 +313,7 @@ public final class PreloadMediaSource extends WrappingMediaSource {
             try {
                 trackSelectorResultSelectTracks = PreloadMediaSource.this.trackSelector.selectTracks(PreloadMediaSource.this.rendererCapabilities, preloadMediaPeriod.getTrackGroups(), ((MediaPeriodKey) ((Pair) Assertions.checkNotNull(PreloadMediaSource.this.preloadingMediaPeriodAndKey)).second).mediaPeriodId, (Timeline) Assertions.checkNotNull(PreloadMediaSource.this.timeline));
             } catch (ExoPlaybackException e) {
-                Log.m227e("PreloadMediaSource", "Failed to select tracks", e);
+                Log.e("PreloadMediaSource", "Failed to select tracks", e);
                 trackSelectorResultSelectTracks = null;
             }
             if (trackSelectorResultSelectTracks != null) {

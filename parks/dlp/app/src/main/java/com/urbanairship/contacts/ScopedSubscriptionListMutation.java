@@ -4,7 +4,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
 import androidx.core.util.ObjectsCompat;
-import ch.qos.logback.core.CoreConstants;
 import com.urbanairship.UALog;
 import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonList;
@@ -12,6 +11,8 @@ import com.urbanairship.json.JsonMap;
 import com.urbanairship.json.JsonSerializable;
 import com.urbanairship.json.JsonValue;
 import com.urbanairship.util.DateUtils;
+import expo.modules.interfaces.permissions.PermissionsResponse;
+import gherkin.GherkinLanguageConstants;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
@@ -20,7 +21,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class ScopedSubscriptionListMutation implements JsonSerializable {
     public static final String ACTION_SUBSCRIBE = "subscribe";
@@ -53,7 +54,7 @@ public class ScopedSubscriptionListMutation implements JsonSerializable {
         String string = jsonMapOptMap.opt("action").getString();
         String string2 = jsonMapOptMap.opt("list_id").getString();
         String string3 = jsonMapOptMap.opt("timestamp").getString();
-        Scope scopeFromJson = Scope.fromJson(jsonMapOptMap.opt("scope"));
+        Scope scopeFromJson = Scope.fromJson(jsonMapOptMap.opt(PermissionsResponse.SCOPE_KEY));
         if (string == null || string2 == null) {
             throw new JsonException("Invalid subscription list mutation: " + jsonMapOptMap);
         }
@@ -68,7 +69,7 @@ public class ScopedSubscriptionListMutation implements JsonSerializable {
             try {
                 arrayList.add(fromJsonValue(it.next()));
             } catch (JsonException e) {
-                UALog.m1746e(e, "Invalid subscription list mutation!", new Object[0]);
+                UALog.e(e, "Invalid subscription list mutation!", new Object[0]);
             }
         }
         return arrayList;
@@ -76,9 +77,8 @@ public class ScopedSubscriptionListMutation implements JsonSerializable {
 
     @Override // com.urbanairship.json.JsonSerializable
     @NonNull
-    /* JADX INFO: renamed from: toJsonValue */
-    public JsonValue getJsonValue() {
-        return JsonMap.newBuilder().put("action", this.action).put("list_id", this.listId).put("scope", this.scope).put("timestamp", this.timestamp).build().getJsonValue();
+    public JsonValue toJsonValue() {
+        return JsonMap.newBuilder().put("action", this.action).put("list_id", this.listId).put(PermissionsResponse.SCOPE_KEY, this.scope).put("timestamp", this.timestamp).build().toJsonValue();
     }
 
     @NonNull
@@ -113,11 +113,11 @@ public class ScopedSubscriptionListMutation implements JsonSerializable {
     }
 
     public int hashCode() {
-        return ObjectsCompat.hash(this.action, this.listId, this.timestamp, this.scope);
+        return ObjectsCompat.hash(new Object[]{this.action, this.listId, this.timestamp, this.scope});
     }
 
     public String toString() {
-        return "ScopedSubscriptionListMutation{action='" + this.action + CoreConstants.SINGLE_QUOTE_CHAR + ", listId='" + this.listId + CoreConstants.SINGLE_QUOTE_CHAR + ", scope=" + this.scope + ", timestamp='" + this.timestamp + CoreConstants.SINGLE_QUOTE_CHAR + '}';
+        return "ScopedSubscriptionListMutation{action='" + this.action + "', listId='" + this.listId + "', scope=" + this.scope + ", timestamp='" + this.timestamp + "'}";
     }
 
     public static List<ScopedSubscriptionListMutation> collapseMutations(List<ScopedSubscriptionListMutation> list) {
@@ -126,7 +126,7 @@ public class ScopedSubscriptionListMutation implements JsonSerializable {
         Collections.reverse(arrayList2);
         HashSet hashSet = new HashSet();
         for (ScopedSubscriptionListMutation scopedSubscriptionListMutation : arrayList2) {
-            String str = scopedSubscriptionListMutation.getScope() + ":" + scopedSubscriptionListMutation.getListId();
+            String str = scopedSubscriptionListMutation.getScope() + GherkinLanguageConstants.TITLE_KEYWORD_SEPARATOR + scopedSubscriptionListMutation.getListId();
             if (!hashSet.contains(str)) {
                 arrayList.add(0, scopedSubscriptionListMutation);
                 hashSet.add(str);

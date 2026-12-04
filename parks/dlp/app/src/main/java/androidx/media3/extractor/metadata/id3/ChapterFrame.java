@@ -7,7 +7,7 @@ import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class ChapterFrame extends Id3Frame {
     public static final Parcelable.Creator<ChapterFrame> CREATOR = new Parcelable.Creator() { // from class: androidx.media3.extractor.metadata.id3.ChapterFrame.1
@@ -21,9 +21,7 @@ public final class ChapterFrame extends Id3Frame {
             return new ChapterFrame[i];
         }
     };
-
-    /* JADX INFO: renamed from: ID */
-    public static final String f127ID = "CHAP";
+    public static final String ID = "CHAP";
     public final String chapterId;
     public final long endOffset;
     public final int endTimeMs;
@@ -37,7 +35,7 @@ public final class ChapterFrame extends Id3Frame {
     }
 
     public ChapterFrame(String str, int i, int i2, long j, long j2, Id3Frame[] id3FrameArr) {
-        super(f127ID);
+        super(ID);
         this.chapterId = str;
         this.startTimeMs = i;
         this.endTimeMs = i2;
@@ -47,7 +45,7 @@ public final class ChapterFrame extends Id3Frame {
     }
 
     ChapterFrame(Parcel parcel) {
-        super(f127ID);
+        super(ID);
         this.chapterId = (String) Util.castNonNull(parcel.readString());
         this.startTimeMs = parcel.readInt();
         this.endTimeMs = parcel.readInt();

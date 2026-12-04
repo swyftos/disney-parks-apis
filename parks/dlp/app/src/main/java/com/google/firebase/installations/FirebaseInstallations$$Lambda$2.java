@@ -1,6 +1,6 @@
 package com.google.firebase.installations;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final /* synthetic */ class FirebaseInstallations$$Lambda$2 implements Runnable {
     private final FirebaseInstallations arg$1;
     private final boolean arg$2;

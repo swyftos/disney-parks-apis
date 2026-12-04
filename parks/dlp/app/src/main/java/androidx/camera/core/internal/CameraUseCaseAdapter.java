@@ -49,7 +49,6 @@ import androidx.camera.core.processing.TargetUtils;
 import androidx.camera.core.streamsharing.StreamSharing;
 import androidx.core.util.Consumer;
 import androidx.core.util.Preconditions;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.auto.value.AutoValue;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -64,7 +63,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class CameraUseCaseAdapter implements Camera {
     private final RestrictedCameraControl mAdapterCameraControl;
     private final RestrictedCameraInfo mAdapterCameraInfo;
@@ -582,7 +581,7 @@ public final class CameraUseCaseAdapter implements Camera {
         arrayList.removeAll(collection);
         List effectsOnUseCases2 = setEffectsOnUseCases(effectsOnUseCases, arrayList);
         if (effectsOnUseCases2.size() > 0) {
-            Logger.m34w("CameraUseCaseAdapter", "Unused effects: " + effectsOnUseCases2);
+            Logger.w("CameraUseCaseAdapter", "Unused effects: " + effectsOnUseCases2);
         }
     }
 
@@ -631,7 +630,7 @@ public final class CameraUseCaseAdapter implements Camera {
         Preconditions.checkArgument(rect.width() > 0 && rect.height() > 0, "Cannot compute viewport crop rects zero sized sensor rect.");
         RectF rectF = new RectF(rect);
         Matrix matrix = new Matrix();
-        matrix.setRectToRect(new RectF(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, size.getWidth(), size.getHeight()), rectF, Matrix.ScaleToFit.CENTER);
+        matrix.setRectToRect(new RectF(0.0f, 0.0f, size.getWidth(), size.getHeight()), rectF, Matrix.ScaleToFit.CENTER);
         matrix.invert(matrix);
         return matrix;
     }

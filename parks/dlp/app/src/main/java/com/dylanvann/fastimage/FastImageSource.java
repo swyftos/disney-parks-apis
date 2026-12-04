@@ -4,13 +4,12 @@ import android.content.Context;
 import android.content.res.Resources;
 import android.net.Uri;
 import android.text.TextUtils;
-import androidx.camera.video.AudioStats;
 import com.bumptech.glide.load.model.GlideUrl;
 import com.bumptech.glide.load.model.Headers;
 import com.facebook.react.views.imagehelper.ImageSource;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class FastImageSource {
     private static final String ANDROID_CONTENT_SCHEME = "content";
     private static final String ANDROID_RESOURCE_SCHEME = "android.resource";
@@ -46,7 +45,7 @@ public class FastImageSource {
     }
 
     public FastImageSource(Context context, String str, @Nullable Headers headers) {
-        this(context, str, AudioStats.AUDIO_AMPLITUDE_NONE, AudioStats.AUDIO_AMPLITUDE_NONE, headers);
+        this(context, str, 0.0d, 0.0d, headers);
     }
 
     public FastImageSource(Context context, String str, double d, double d2, @Nullable Headers headers) {

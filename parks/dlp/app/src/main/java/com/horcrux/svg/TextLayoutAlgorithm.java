@@ -4,11 +4,9 @@ import android.graphics.Path;
 import android.graphics.PathMeasure;
 import android.graphics.PointF;
 import android.view.View;
-import androidx.camera.video.AudioStats;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.ArrayList;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class TextLayoutAlgorithm {
     TextLayoutAlgorithm() {
     }
@@ -18,13 +16,9 @@ class TextLayoutAlgorithm {
         char character;
         TextView element;
         int index;
-
-        /* JADX INFO: renamed from: x */
-        double f3651x = AudioStats.AUDIO_AMPLITUDE_NONE;
-
-        /* JADX INFO: renamed from: y */
-        double f3652y = AudioStats.AUDIO_AMPLITUDE_NONE;
-        double rotate = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double x = 0.0d;
+        double y = 0.0d;
+        double rotate = 0.0d;
         boolean hidden = false;
         boolean middle = false;
         boolean resolved = false;
@@ -49,20 +43,30 @@ class TextLayoutAlgorithm {
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r10v0, types: [java.util.ArrayList, java.util.ArrayList<com.horcrux.svg.TextView>] */
+    /* JADX WARN: Type inference failed for: r12v0, types: [android.view.View] */
+    /* JADX WARN: Type inference failed for: r12v2, types: [android.view.ViewGroup, com.horcrux.svg.TSpanView, java.lang.Object] */
+    /* JADX WARN: Type inference failed for: r13v1, types: [android.view.ViewGroup] */
+    /* JADX WARN: Type inference failed for: r13v4 */
+    /* JADX WARN: Type inference failed for: r13v5 */
+    /* JADX WARN: Type inference failed for: r7v0, types: [com.horcrux.svg.TextPathView] */
+    /* JADX WARN: Type inference failed for: r8v0, types: [com.horcrux.svg.TextLayoutAlgorithm] */
     private void getSubTreeTypographicCharacterPositions(ArrayList<TextPathView> arrayList, ArrayList<TextView> arrayList2, StringBuilder sb, View view, TextPathView textPathView) {
+        ?? r13;
         int i = 0;
         if (view instanceof TSpanView) {
-            TSpanView tSpanView = (TSpanView) view;
-            String str = tSpanView.mContent;
+            ?? r12 = (TSpanView) view;
+            String str = r12.mContent;
             if (str == null) {
-                while (i < tSpanView.getChildCount()) {
-                    getSubTreeTypographicCharacterPositions(arrayList, arrayList2, sb, tSpanView.getChildAt(i), textPathView);
+                while (i < r12.getChildCount()) {
+                    getSubTreeTypographicCharacterPositions(arrayList, arrayList2, sb, r12.getChildAt(i), textPathView);
                     i++;
                 }
                 return;
             } else {
                 while (i < str.length()) {
-                    arrayList2.add(tSpanView);
+                    arrayList2.add(r12);
                     arrayList.add(textPathView);
                     i++;
                 }
@@ -71,10 +75,12 @@ class TextLayoutAlgorithm {
             }
         }
         if (view instanceof TextPathView) {
-            textPathView = (TextPathView) view;
+            r13 = textPathView;
+            r13 = (TextPathView) view;
         }
-        while (i < textPathView.getChildCount()) {
-            getSubTreeTypographicCharacterPositions(arrayList, arrayList2, sb, textPathView.getChildAt(i), textPathView);
+        r13 = textPathView;
+        while (i < r13.getChildCount()) {
+            getSubTreeTypographicCharacterPositions(arrayList, arrayList2, sb, r13.getChildAt(i), r13);
             i++;
         }
     }
@@ -90,6 +96,7 @@ class TextLayoutAlgorithm {
     /* JADX WARN: Code duplicated, block: B:80:0x01af  */
     /* JADX WARN: Code duplicated, block: B:82:0x01b4 A[LOOP:6: B:81:0x01b2->B:82:0x01b4, LOOP_END] */
     /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r10v0, types: [android.view.View, com.horcrux.svg.TextView] */
     /* JADX WARN: Type inference failed for: r1v6, types: [com.horcrux.svg.TextLayoutAlgorithm$1TextLengthResolver] */
     /* JADX WARN: Type inference failed for: r2v2 */
     /* JADX WARN: Type inference failed for: r2v3, types: [android.graphics.Canvas, android.graphics.Paint] */
@@ -98,7 +105,7 @@ class TextLayoutAlgorithm {
         int i;
         boolean z;
         int i2;
-        ArrayList<TextPathView> arrayList;
+        ArrayList arrayList;
         boolean z2;
         Object obj;
         boolean z3;
@@ -114,11 +121,11 @@ class TextLayoutAlgorithm {
         int i5;
         int i6;
         int i7 = 1;
-        TextView textView = layoutInput.text;
+        ?? r10 = layoutInput.text;
         StringBuilder sb = new StringBuilder();
-        ArrayList<TextView> arrayList2 = new ArrayList<>();
-        ArrayList<TextPathView> arrayList3 = new ArrayList<>();
-        getSubTreeTypographicCharacterPositions(arrayList3, arrayList2, sb, textView, null);
+        ArrayList arrayList2 = new ArrayList();
+        ArrayList arrayList3 = new ArrayList();
+        getSubTreeTypographicCharacterPositions(arrayList3, arrayList2, sb, r10, null);
         char[] charArray = sb.toString().toCharArray();
         int length = charArray.length;
         final CharacterInformation[] characterInformationArr = new CharacterInformation[length];
@@ -130,7 +137,7 @@ class TextLayoutAlgorithm {
         }
         PointF[] pointFArr = new PointF[length];
         for (int i9 = 0; i9 < length; i9++) {
-            pointFArr[i9] = new PointF(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED);
+            pointFArr[i9] = new PointF(0.0f, 0.0f);
         }
         int i10 = 0;
         while (i10 < length) {
@@ -138,13 +145,13 @@ class TextLayoutAlgorithm {
             characterInformation.addressable = true;
             characterInformation.middle = false;
             characterInformation.anchoredChunk = i10 == 0;
-            pointFArr[i10].set(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED);
+            pointFArr[i10].set(0.0f, 0.0f);
             i10++;
         }
         String[] strArr = new String[length];
         String[] strArr2 = new String[length];
         new C1CharacterPositioningResolver(characterInformationArr, strArr, strArr2, new String[length], new String[length]);
-        PointF pointF = new PointF(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED);
+        PointF pointF = new PointF(0.0f, 0.0f);
         for (int i11 = 0; i11 < length; i11++) {
             if (strArr[i11].equals("")) {
                 strArr[i11] = "0";
@@ -157,18 +164,19 @@ class TextLayoutAlgorithm {
             pointF.y = f;
             CharacterInformation characterInformation2 = characterInformationArr[i11];
             PointF pointF2 = pointFArr[i11];
-            characterInformation2.f3651x = pointF2.x + pointF.x;
-            characterInformation2.f3652y = pointF2.y + f;
+            characterInformation2.x = pointF2.x + pointF.x;
+            characterInformation2.y = pointF2.y + f;
         }
         new Object() { // from class: com.horcrux.svg.TextLayoutAlgorithm.1TextLengthResolver
             int global;
 
             /* JADX INFO: Access modifiers changed from: private */
-            public void resolveTextLength(TextView textView2) {
-                Class<?> cls = textView2.getClass();
-                boolean z4 = textView2.mTextLength != null;
+            /* JADX WARN: Multi-variable type inference failed */
+            public void resolveTextLength(TextView textView) {
+                Class<?> cls = textView.getClass();
+                boolean z4 = textView.mTextLength != null;
                 if (cls == TSpanView.class && z4) {
-                    TSpanView tSpanView = (TSpanView) textView2;
+                    TSpanView tSpanView = (TSpanView) textView;
                     String str = tSpanView.mContent;
                     int i12 = this.global;
                     int length2 = (str == null ? 0 : str.length()) + i12;
@@ -184,7 +192,7 @@ class TextLayoutAlgorithm {
                                 return;
                             }
                             CharacterInformation characterInformation4 = characterInformationArr2[i13];
-                            double d6 = characterInformation4.f3651x;
+                            double d6 = characterInformation4.x;
                             double d7 = characterInformation4.advance + d6;
                             dMin = Math.min(dMin, Math.min(d6, d7));
                             dMax = Math.max(dMax, Math.max(d6, d7));
@@ -194,11 +202,11 @@ class TextLayoutAlgorithm {
                     }
                     int i14 = i12;
                     if (dMin != Double.POSITIVE_INFINITY) {
-                        double d8 = textView2.mTextLength.value - (dMax - dMin);
+                        double d8 = textView.mTextLength.value - (dMax - dMin);
                         int length3 = 0;
                         int i15 = 0;
-                        for (int i16 = 0; i16 < textView2.getChildCount(); i16++) {
-                            if (((TextPathView) textView2.getChildAt(i16)).mTextLength == null) {
+                        for (int i16 = 0; i16 < textView.getChildCount(); i16++) {
+                            if (((TextPathView) textView.getChildAt(i16)).mTextLength == null) {
                                 String str2 = tSpanView.mContent;
                                 length3 += str2 == null ? 0 : str2.length();
                             } else {
@@ -207,10 +215,10 @@ class TextLayoutAlgorithm {
                             }
                         }
                         double d9 = d8 / ((double) (length3 + (i15 - 1)));
-                        double d10 = AudioStats.AUDIO_AMPLITUDE_NONE;
+                        double d10 = 0.0d;
                         for (int i17 = i14; i17 <= length2; i17++) {
                             CharacterInformation characterInformation5 = characterInformationArr[i17];
-                            characterInformation5.f3651x += d10;
+                            characterInformation5.x += d10;
                             if (!characterInformation5.middle && (!characterInformation5.resolved || characterInformation5.firstCharacterInResolvedDescendant)) {
                                 d10 += d9;
                             }
@@ -218,21 +226,21 @@ class TextLayoutAlgorithm {
                     }
                 }
             }
-        }.resolveTextLength(textView);
-        pointF.set(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED);
+        }.resolveTextLength(r10);
+        pointF.set(0.0f, 0.0f);
         int i12 = 1;
         while (i12 < length) {
             String str = strArr[i12];
             if (str != null) {
-                pointF.x = (float) (Double.parseDouble(str) - characterInformationArr[i12].f3651x);
+                pointF.x = (float) (Double.parseDouble(str) - characterInformationArr[i12].x);
             }
             String str2 = strArr2[i12];
             if (str2 != null) {
-                pointF.y = (float) (Double.parseDouble(str2) - characterInformationArr[i12].f3652y);
+                pointF.y = (float) (Double.parseDouble(str2) - characterInformationArr[i12].y);
             }
             CharacterInformation characterInformation3 = characterInformationArr[i12];
-            characterInformation3.f3651x += (double) pointF.x;
-            characterInformation3.f3652y += (double) pointF.y;
+            characterInformation3.x += (double) pointF.x;
+            characterInformation3.y += (double) pointF.y;
             if (characterInformation3.middle && characterInformation3.anchoredChunk) {
                 characterInformation3.anchoredChunk = false;
             }
@@ -258,7 +266,7 @@ class TextLayoutAlgorithm {
                 } else {
                     d2 = d6;
                 }
-                double d9 = characterInformation4.f3651x;
+                double d9 = characterInformation4.x;
                 double d10 = characterInformation4.advance + d9;
                 dMin = Math.min(dMin, Math.min(d9, d10));
                 double dMax = Math.max(d2, Math.max(d9, d10));
@@ -273,8 +281,8 @@ class TextLayoutAlgorithm {
                         d8 = dMax;
                         d7 = dMin;
                     }
-                    d5 = characterInformationArr[i14].f3651x;
-                    i5 = C44071.$SwitchMap$com$horcrux$svg$TextProperties$TextAnchor[textAnchor.ordinal()];
+                    d5 = characterInformationArr[i14].x;
+                    i5 = AnonymousClass1.$SwitchMap$com$horcrux$svg$TextProperties$TextAnchor[textAnchor.ordinal()];
                     if (i5 != i3) {
                         d5 -= d7;
                     } else if (i5 != 2) {
@@ -290,7 +298,7 @@ class TextLayoutAlgorithm {
                         i6 = i13 - 1;
                     }
                     while (i14 <= i6) {
-                        characterInformationArr[i14].f3651x += d5;
+                        characterInformationArr[i14].x += d5;
                         i14 += i3;
                         dMax = dMax;
                     }
@@ -307,8 +315,8 @@ class TextLayoutAlgorithm {
                         d8 = dMax;
                         d7 = dMin;
                     }
-                    d5 = characterInformationArr[i14].f3651x;
-                    i5 = C44071.$SwitchMap$com$horcrux$svg$TextProperties$TextAnchor[textAnchor2.ordinal()];
+                    d5 = characterInformationArr[i14].x;
+                    i5 = AnonymousClass1.$SwitchMap$com$horcrux$svg$TextProperties$TextAnchor[textAnchor2.ordinal()];
                     if (i5 != i3) {
                         d5 -= d7;
                     } else if (i5 != 2) {
@@ -324,7 +332,7 @@ class TextLayoutAlgorithm {
                         i6 = i13 - 1;
                     }
                     while (i14 <= i6) {
-                        characterInformationArr[i14].f3651x += d5;
+                        characterInformationArr[i14].x += d5;
                         i14 += i3;
                         dMax = dMax;
                     }
@@ -343,8 +351,8 @@ class TextLayoutAlgorithm {
             arrayList3 = arrayList3;
             d6 = d4;
         }
-        ArrayList<TextPathView> arrayList4 = arrayList3;
-        PointF pointF3 = new PointF(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED);
+        ArrayList arrayList4 = arrayList3;
+        PointF pointF3 = new PointF(0.0f, 0.0f);
         PathMeasure pathMeasure = new PathMeasure();
         ?? r2 = 0;
         Path path2 = null;
@@ -352,8 +360,8 @@ class TextLayoutAlgorithm {
         boolean z4 = false;
         boolean z5 = false;
         while (i15 < length) {
-            ArrayList<TextPathView> arrayList5 = arrayList4;
-            TextPathView textPathView = arrayList5.get(i15);
+            ArrayList arrayList5 = arrayList4;
+            TextPathView textPathView = (TextPathView) arrayList5.get(i15);
             if (textPathView == 0 || !characterInformationArr[i15].addressable) {
                 i = i15;
                 z = z4;
@@ -374,27 +382,27 @@ class TextLayoutAlgorithm {
                     double d12 = characterInformation6.advance;
                     path = textPath;
                     arrayList = arrayList5;
-                    double d13 = characterInformation6.f3651x;
+                    double d13 = characterInformation6.x;
                     z = z4;
                     i2 = i14;
-                    double d14 = characterInformation6.f3652y;
+                    double d14 = characterInformation6.y;
                     double d15 = characterInformation6.rotate;
                     double d16 = d13 + (d12 / 2.0d) + d11;
-                    if (!pathMeasure.isClosed() && (d16 < AudioStats.AUDIO_AMPLITUDE_NONE || d16 > length2)) {
+                    if (!pathMeasure.isClosed() && (d16 < 0.0d || d16 > length2)) {
                         characterInformationArr[i].hidden = true;
                     }
                     if (pathMeasure.isClosed()) {
                         TextProperties.TextAnchor textAnchor3 = TextProperties.TextAnchor.start;
                         TextProperties.Direction direction3 = TextProperties.Direction.ltr;
-                        double d17 = characterInformationArr[i2].f3651x;
-                        int i16 = C44071.$SwitchMap$com$horcrux$svg$TextProperties$TextAnchor[textAnchor3.ordinal()];
+                        double d17 = characterInformationArr[i2].x;
+                        int i16 = AnonymousClass1.$SwitchMap$com$horcrux$svg$TextProperties$TextAnchor[textAnchor3.ordinal()];
                         if (i16 == 1) {
                             c = 1;
-                            if (d16 < AudioStats.AUDIO_AMPLITUDE_NONE || d16 > length2) {
+                            if (d16 < 0.0d || d16 > length2) {
                                 characterInformationArr[i].hidden = true;
                             }
                         } else if (i16 != 2) {
-                            if (i16 == 3 && (d16 < (-length2) || d16 > AudioStats.AUDIO_AMPLITUDE_NONE)) {
+                            if (i16 == 3 && (d16 < (-length2) || d16 > 0.0d)) {
                                 characterInformationArr[i].hidden = true;
                                 c = 1;
                             }
@@ -431,8 +439,8 @@ class TextLayoutAlgorithm {
                     path = textPath;
                     arrayList = arrayList5;
                     CharacterInformation characterInformation7 = characterInformationArr[i - 1];
-                    characterInformation5.f3651x = characterInformation7.f3651x;
-                    characterInformation5.f3652y = characterInformation7.f3652y;
+                    characterInformation5.x = characterInformation7.x;
+                    characterInformation5.y = characterInformation7.y;
                     characterInformation5.rotate = characterInformation7.rotate;
                 }
                 path2 = path;
@@ -457,8 +465,8 @@ class TextLayoutAlgorithm {
                     if (characterInformation8.anchoredChunk) {
                         z3 = false;
                     } else {
-                        characterInformation8.f3651x += (double) pointF3.x;
-                        characterInformation8.f3652y += (double) pointF3.y;
+                        characterInformation8.x += (double) pointF3.x;
+                        characterInformation8.y += (double) pointF3.y;
                     }
                 }
             } else {
@@ -497,6 +505,7 @@ class TextLayoutAlgorithm {
             this.resolve_dy = strArr4;
         }
 
+        /* JADX WARN: Multi-variable type inference failed */
         private void resolveCharacterPositioning(TextView textView) {
             boolean z = false;
             if (textView.getClass() == TextView.class || textView.getClass() == TSpanView.class) {
@@ -559,8 +568,8 @@ class TextLayoutAlgorithm {
         }
     }
 
-    /* JADX INFO: renamed from: com.horcrux.svg.TextLayoutAlgorithm$1 */
-    static /* synthetic */ class C44071 {
+    /* JADX INFO: renamed from: com.horcrux.svg.TextLayoutAlgorithm$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$horcrux$svg$TextProperties$TextAnchor;
 
         static {

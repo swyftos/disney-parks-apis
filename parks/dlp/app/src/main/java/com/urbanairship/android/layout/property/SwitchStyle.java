@@ -4,7 +4,7 @@ import androidx.annotation.NonNull;
 import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonMap;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class SwitchStyle extends ToggleStyle {
     private final Color offColor;
     private final Color onColor;
@@ -15,6 +15,7 @@ public class SwitchStyle extends ToggleStyle {
         this.offColor = color2;
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.urbanairship.json.JsonException */
     @NonNull
     public static SwitchStyle fromJson(@NonNull JsonMap jsonMap) throws JsonException {
         JsonMap jsonMapOptMap = jsonMap.opt("toggle_colors").optMap();

@@ -6,7 +6,7 @@ import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "BarcodeScannerOptionsParcelCreator")
 public final class zzyd extends AbstractSafeParcelable {
     public static final Parcelable.Creator<zzyd> CREATOR = new zzye();
@@ -14,7 +14,7 @@ public final class zzyd extends AbstractSafeParcelable {
     private final boolean zzb;
 
     @SafeParcelable.Constructor
-    public zzyd(@SafeParcelable.Param(m1452id = 1) int i, @SafeParcelable.Param(m1452id = 2) boolean z) {
+    public zzyd(@SafeParcelable.Param(id = 1) int i, @SafeParcelable.Param(id = 2) boolean z) {
         this.zza = i;
         this.zzb = z;
     }

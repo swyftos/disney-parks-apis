@@ -7,7 +7,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class AnnotationCollector {
     protected static final Annotations NO_ANNOTATIONS = new NoAnnotations();
     protected final Object _data;
@@ -85,7 +85,7 @@ public abstract class AnnotationCollector {
 
         @Override // com.fasterxml.jackson.databind.introspect.AnnotationCollector
         public AnnotationMap asAnnotationMap() {
-            return AnnotationMap.m1420of(this._type, this._value);
+            return AnnotationMap.of(this._type, this._value);
         }
 
         @Override // com.fasterxml.jackson.databind.introspect.AnnotationCollector

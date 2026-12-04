@@ -2,7 +2,7 @@ package net.zetetic.database;
 
 import android.util.Log;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class LogcatTarget implements LogTarget {
     @Override // net.zetetic.database.LogTarget
     public boolean isLoggable(String str, int i) {

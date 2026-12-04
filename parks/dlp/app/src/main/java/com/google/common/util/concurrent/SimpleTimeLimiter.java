@@ -19,7 +19,7 @@ import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @J2ktIncompatible
 @GwtIncompatible
 public final class SimpleTimeLimiter implements TimeLimiter {
@@ -40,17 +40,17 @@ public final class SimpleTimeLimiter implements TimeLimiter {
         Preconditions.checkNotNull(timeUnit);
         checkPositiveTimeout(j);
         Preconditions.checkArgument(cls.isInterface(), "interfaceType must be an interface type");
-        return (T) newProxy(cls, new C41751(t, j, timeUnit, findInterruptibleMethods(cls)));
+        return (T) newProxy(cls, new AnonymousClass1(t, j, timeUnit, findInterruptibleMethods(cls)));
     }
 
-    /* JADX INFO: renamed from: com.google.common.util.concurrent.SimpleTimeLimiter$1 */
-    class C41751 implements InvocationHandler {
+    /* JADX INFO: renamed from: com.google.common.util.concurrent.SimpleTimeLimiter$1, reason: invalid class name */
+    class AnonymousClass1 implements InvocationHandler {
         final /* synthetic */ Set val$interruptibleMethods;
         final /* synthetic */ Object val$target;
         final /* synthetic */ long val$timeoutDuration;
         final /* synthetic */ TimeUnit val$timeoutUnit;
 
-        C41751(Object obj, long j, TimeUnit timeUnit, Set set) {
+        AnonymousClass1(Object obj, long j, TimeUnit timeUnit, Set set) {
             this.val$target = obj;
             this.val$timeoutDuration = j;
             this.val$timeoutUnit = timeUnit;
@@ -63,7 +63,7 @@ public final class SimpleTimeLimiter implements TimeLimiter {
             return SimpleTimeLimiter.this.callWithTimeout(new Callable() { // from class: com.google.common.util.concurrent.SimpleTimeLimiter$1$$ExternalSyntheticLambda0
                 @Override // java.util.concurrent.Callable
                 public final Object call() {
-                    return SimpleTimeLimiter.C41751.lambda$invoke$0(method, obj2, objArr);
+                    return SimpleTimeLimiter.AnonymousClass1.lambda$invoke$0(method, obj2, objArr);
                 }
             }, this.val$timeoutDuration, this.val$timeoutUnit, this.val$interruptibleMethods.contains(method));
         }

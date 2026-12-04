@@ -1,6 +1,6 @@
 package ch.qos.logback.core.net;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class SyslogConstants {
     public static final int ALERT_SEVERITY = 1;
     public static final int CRITICAL_SEVERITY = 2;

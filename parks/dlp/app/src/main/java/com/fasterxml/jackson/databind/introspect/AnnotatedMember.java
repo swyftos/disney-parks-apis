@@ -1,13 +1,12 @@
 package com.fasterxml.jackson.databind.introspect;
 
 import com.fasterxml.jackson.databind.util.ClassUtil;
-import gherkin.GherkinLanguageConstants;
 import java.io.Serializable;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Member;
 import java.util.Collections;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class AnnotatedMember extends Annotated implements Serializable {
     private static final long serialVersionUID = 1;
     protected final transient AnnotationMap _annotations;
@@ -34,7 +33,7 @@ public abstract class AnnotatedMember extends Annotated implements Serializable 
     }
 
     public String getFullName() {
-        return getDeclaringClass().getName() + GherkinLanguageConstants.COMMENT_PREFIX + getName();
+        return getDeclaringClass().getName() + "#" + getName();
     }
 
     @Deprecated

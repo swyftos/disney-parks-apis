@@ -4,7 +4,7 @@ import java.io.IOException;
 import okhttp3.Request;
 import okio.Timeout;
 
-/* JADX INFO: loaded from: classes7.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public interface Call<T> extends Cloneable {
     void cancel();
 

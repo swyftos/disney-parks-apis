@@ -7,7 +7,7 @@ import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class GeobFrame extends Id3Frame {
     public static final Parcelable.Creator<GeobFrame> CREATOR = new Parcelable.Creator() { // from class: androidx.media3.extractor.metadata.id3.GeobFrame.1
@@ -21,16 +21,14 @@ public final class GeobFrame extends Id3Frame {
             return new GeobFrame[i];
         }
     };
-
-    /* JADX INFO: renamed from: ID */
-    public static final String f130ID = "GEOB";
+    public static final String ID = "GEOB";
     public final byte[] data;
     public final String description;
     public final String filename;
     public final String mimeType;
 
     public GeobFrame(String str, String str2, String str3, byte[] bArr) {
-        super(f130ID);
+        super(ID);
         this.mimeType = str;
         this.filename = str2;
         this.description = str3;
@@ -38,7 +36,7 @@ public final class GeobFrame extends Id3Frame {
     }
 
     GeobFrame(Parcel parcel) {
-        super(f130ID);
+        super(ID);
         this.mimeType = (String) Util.castNonNull(parcel.readString());
         this.filename = (String) Util.castNonNull(parcel.readString());
         this.description = (String) Util.castNonNull(parcel.readString());
@@ -67,7 +65,7 @@ public final class GeobFrame extends Id3Frame {
 
     @Override // androidx.media3.extractor.metadata.id3.Id3Frame
     public String toString() {
-        return this.f131id + ": mimeType=" + this.mimeType + ", filename=" + this.filename + ", description=" + this.description;
+        return this.id + ": mimeType=" + this.mimeType + ", filename=" + this.filename + ", description=" + this.description;
     }
 
     @Override // android.os.Parcelable

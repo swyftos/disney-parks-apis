@@ -22,14 +22,14 @@ import kotlin.time.DurationUnit;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0003\bÆ\u0002\u0018\u00002\u00020\u0001:\u0002\u000b\fB\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u001c\u0010\u0004\u001a\u0004\u0018\u00010\u00012\b\u0010\u0005\u001a\u0004\u0018\u00010\u00012\b\b\u0002\u0010\u0006\u001a\u00020\u0007J&\u0010\b\u001a\u0004\u0018\u00010\u00012\b\u0010\u0005\u001a\u0004\u0018\u00010\u00012\b\b\u0002\u0010\u0006\u001a\u00020\u00072\b\b\u0002\u0010\t\u001a\u00020\n¨\u0006\r"}, m1836d2 = {"Lexpo/modules/kotlin/types/JSTypeConverter;", "", "<init>", "()V", "legacyConvertToJSValue", "value", "containerProvider", "Lexpo/modules/kotlin/types/JSTypeConverter$ContainerProvider;", "convertToJSValue", "useExperimentalConverter", "", "ContainerProvider", "DefaultContainerProvider", "expo-modules-core_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0003\bÆ\u0002\u0018\u00002\u00020\u0001:\u0002\u000b\fB\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u001c\u0010\u0004\u001a\u0004\u0018\u00010\u00012\b\u0010\u0005\u001a\u0004\u0018\u00010\u00012\b\b\u0002\u0010\u0006\u001a\u00020\u0007J&\u0010\b\u001a\u0004\u0018\u00010\u00012\b\u0010\u0005\u001a\u0004\u0018\u00010\u00012\b\b\u0002\u0010\u0006\u001a\u00020\u00072\b\b\u0002\u0010\t\u001a\u00020\n¨\u0006\r"}, d2 = {"Lexpo/modules/kotlin/types/JSTypeConverter;", "", "<init>", "()V", "legacyConvertToJSValue", "value", "containerProvider", "Lexpo/modules/kotlin/types/JSTypeConverter$ContainerProvider;", "convertToJSValue", "useExperimentalConverter", "", "ContainerProvider", "DefaultContainerProvider", "expo-modules-core_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
 public final class JSTypeConverter {
 
     @NotNull
     public static final JSTypeConverter INSTANCE = new JSTypeConverter();
 
-    @Metadata(m1835d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bf\u0018\u00002\u00020\u0001J\b\u0010\u0002\u001a\u00020\u0003H&J\b\u0010\u0004\u001a\u00020\u0005H&¨\u0006\u0006"}, m1836d2 = {"Lexpo/modules/kotlin/types/JSTypeConverter$ContainerProvider;", "", "createMap", "Lcom/facebook/react/bridge/WritableMap;", "createArray", "Lcom/facebook/react/bridge/WritableArray;", "expo-modules-core_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bf\u0018\u00002\u00020\u0001J\b\u0010\u0002\u001a\u00020\u0003H&J\b\u0010\u0004\u001a\u00020\u0005H&¨\u0006\u0006"}, d2 = {"Lexpo/modules/kotlin/types/JSTypeConverter$ContainerProvider;", "", "createMap", "Lcom/facebook/react/bridge/WritableMap;", "createArray", "Lcom/facebook/react/bridge/WritableArray;", "expo-modules-core_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
     public interface ContainerProvider {
         @NotNull
         WritableArray createArray();
@@ -41,7 +41,7 @@ public final class JSTypeConverter {
     private JSTypeConverter() {
     }
 
-    @Metadata(m1835d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÀ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\b\u0010\u0004\u001a\u00020\u0005H\u0016J\b\u0010\u0006\u001a\u00020\u0007H\u0016¨\u0006\b"}, m1836d2 = {"Lexpo/modules/kotlin/types/JSTypeConverter$DefaultContainerProvider;", "Lexpo/modules/kotlin/types/JSTypeConverter$ContainerProvider;", "<init>", "()V", "createMap", "Lcom/facebook/react/bridge/WritableMap;", "createArray", "Lcom/facebook/react/bridge/WritableArray;", "expo-modules-core_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÀ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\b\u0010\u0004\u001a\u00020\u0005H\u0016J\b\u0010\u0006\u001a\u00020\u0007H\u0016¨\u0006\b"}, d2 = {"Lexpo/modules/kotlin/types/JSTypeConverter$DefaultContainerProvider;", "Lexpo/modules/kotlin/types/JSTypeConverter$ContainerProvider;", "<init>", "()V", "createMap", "Lcom/facebook/react/bridge/WritableMap;", "createArray", "Lcom/facebook/react/bridge/WritableArray;", "expo-modules-core_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
     public static final class DefaultContainerProvider implements ContainerProvider {
 
         @NotNull
@@ -132,7 +132,7 @@ public final class JSTypeConverter {
             return Double.valueOf(((Number) value).longValue());
         }
         if (value instanceof Duration) {
-            return Double.valueOf(Duration.m5814toDoubleimpl(((Duration) value).getRawValue(), DurationUnit.SECONDS));
+            return Double.valueOf(Duration.toDouble-impl(((Duration) value).unbox-impl(), DurationUnit.SECONDS));
         }
         if (value instanceof RawTypedArrayHolder) {
             return ((RawTypedArrayHolder) value).getRawArray();
@@ -199,7 +199,7 @@ public final class JSTypeConverter {
             return Double.valueOf(((Number) value).longValue());
         }
         if (value instanceof Duration) {
-            return Double.valueOf(Duration.m5814toDoubleimpl(((Duration) value).getRawValue(), DurationUnit.SECONDS));
+            return Double.valueOf(Duration.toDouble-impl(((Duration) value).unbox-impl(), DurationUnit.SECONDS));
         }
         if (value instanceof RawTypedArrayHolder) {
             return ((RawTypedArrayHolder) value).getRawArray();

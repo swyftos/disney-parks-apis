@@ -4,7 +4,7 @@ import android.content.Context;
 import android.os.PowerManager;
 import androidx.media3.common.util.Log;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class WakeLockManager {
     private final Context applicationContext;
     private boolean enabled;
@@ -19,7 +19,7 @@ final class WakeLockManager {
         if (z && this.wakeLock == null) {
             PowerManager powerManager = (PowerManager) this.applicationContext.getSystemService("power");
             if (powerManager == null) {
-                Log.m230w("WakeLockManager", "PowerManager is null, therefore not creating the WakeLock.");
+                Log.w("WakeLockManager", "PowerManager is null, therefore not creating the WakeLock.");
                 return;
             } else {
                 PowerManager.WakeLock wakeLockNewWakeLock = powerManager.newWakeLock(1, "ExoPlayer:WakeLockManager");

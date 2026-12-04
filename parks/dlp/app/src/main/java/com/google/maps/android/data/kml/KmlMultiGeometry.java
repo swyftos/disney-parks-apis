@@ -5,7 +5,7 @@ import com.google.maps.android.data.Geometry;
 import com.google.maps.android.data.MultiGeometry;
 import java.util.ArrayList;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class KmlMultiGeometry extends MultiGeometry {
     public KmlMultiGeometry(ArrayList<Geometry> arrayList) {
         super(arrayList);

@@ -12,7 +12,7 @@ import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "SleepSegmentRequestCreator")
 @SafeParcelable.Reserved({1000})
 public class SleepSegmentRequest extends AbstractSafeParcelable {
@@ -65,7 +65,7 @@ public class SleepSegmentRequest extends AbstractSafeParcelable {
 
     @ShowFirstParty
     @SafeParcelable.Constructor
-    public SleepSegmentRequest(@Nullable @SafeParcelable.Param(m1452id = 1) List list, @SafeParcelable.Param(m1452id = 2) int i) {
+    public SleepSegmentRequest(@Nullable @SafeParcelable.Param(id = 1) List list, @SafeParcelable.Param(id = 2) int i) {
         this.zza = list;
         this.zzb = i;
     }

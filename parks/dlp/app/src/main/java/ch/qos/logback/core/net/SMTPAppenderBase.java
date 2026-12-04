@@ -1,5 +1,6 @@
 package ch.qos.logback.core.net;
 
+import androidx.work.PeriodicWorkRequest;
 import ch.qos.logback.core.AppenderBase;
 import ch.qos.logback.core.Layout;
 import ch.qos.logback.core.boolex.EvaluationException;
@@ -26,7 +27,7 @@ import javax.mail.internet.MimeBodyPart;
 import javax.mail.internet.MimeMessage;
 import javax.mail.internet.MimeMultipart;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class SMTPAppenderBase<E> extends AppenderBase<E> {
     static InternetAddress[] EMPTY_IA_ARRAY = new InternetAddress[0];
     protected CyclicBufferTracker<E> cbTracker;
@@ -40,7 +41,7 @@ public abstract class SMTPAppenderBase<E> extends AppenderBase<E> {
     protected Layout<E> subjectLayout;
     String username;
     long lastTrackerStatusPrint = 0;
-    long delayBetweenStatusMessages = 300000;
+    long delayBetweenStatusMessages = PeriodicWorkRequest.MIN_PERIODIC_FLEX_MILLIS;
     private List toPatternLayoutList = new ArrayList();
     private String subjectStr = null;
     private int smtpPort = 25;
@@ -53,19 +54,17 @@ public abstract class SMTPAppenderBase<E> extends AppenderBase<E> {
 
     class SenderRunnable implements Runnable {
         final CyclicBuffer cyclicBuffer;
-
-        /* JADX INFO: renamed from: e */
-        final Object f191e;
+        final Object e;
 
         SenderRunnable(CyclicBuffer cyclicBuffer, Object obj) {
             this.cyclicBuffer = cyclicBuffer;
-            this.f191e = obj;
+            this.e = obj;
         }
 
         /* JADX WARN: Multi-variable type inference failed */
         @Override // java.lang.Runnable
         public void run() {
-            SMTPAppenderBase.this.sendBuffer(this.cyclicBuffer, this.f191e);
+            SMTPAppenderBase.this.sendBuffer(this.cyclicBuffer, this.e);
         }
     }
 

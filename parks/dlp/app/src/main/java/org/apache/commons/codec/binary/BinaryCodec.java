@@ -5,7 +5,7 @@ import org.apache.commons.codec.BinaryEncoder;
 import org.apache.commons.codec.DecoderException;
 import org.apache.commons.codec.EncoderException;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class BinaryCodec implements BinaryDecoder, BinaryEncoder {
     private static final char[] EMPTY_CHAR_ARRAY = new char[0];
     private static final byte[] EMPTY_BYTE_ARRAY = new byte[0];

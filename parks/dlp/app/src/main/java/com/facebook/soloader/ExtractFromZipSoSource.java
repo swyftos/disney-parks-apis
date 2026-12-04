@@ -1,6 +1,7 @@
 package com.facebook.soloader;
 
 import android.content.Context;
+import com.google.android.libraries.barhopper.RecognitionOptions;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -16,7 +17,7 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class ExtractFromZipSoSource extends UnpackingSoSource {
     protected final File mZipFileName;
     protected final String mZipSearchPattern;
@@ -122,8 +123,9 @@ public class ExtractFromZipSoSource extends UnpackingSoSource {
 
         @Override // com.facebook.soloader.UnpackingSoSource.Unpacker
         public void unpack(File file) throws IOException {
-            byte[] bArr = new byte[32768];
-            for (ZipDso zipDso : getExtractableDsosFromZip()) {
+            ZipDso[] extractableDsosFromZip = getExtractableDsosFromZip();
+            byte[] bArr = new byte[RecognitionOptions.TEZ_CODE];
+            for (ZipDso zipDso : extractableDsosFromZip) {
                 InputStream inputStream = this.mZipFile.getInputStream(zipDso.backingEntry);
                 try {
                     UnpackingSoSource.InputDso inputDso = new UnpackingSoSource.InputDso(zipDso, inputStream);
@@ -165,7 +167,7 @@ public class ExtractFromZipSoSource extends UnpackingSoSource {
                         fileInputStream.close();
                         return strValueOf;
                     }
-                    LogUtil.m1412w("soloader.ExtractFromZipSoSource", "Failed to compute file hash ", e);
+                    LogUtil.w("soloader.ExtractFromZipSoSource", "Failed to compute file hash ", e);
                     return "";
                 }
             } catch (Throwable th) {
@@ -177,7 +179,7 @@ public class ExtractFromZipSoSource extends UnpackingSoSource {
                 throw th;
             }
         } catch (IOException e) {
-            LogUtil.m1412w("soloader.ExtractFromZipSoSource", "Failed to compute file hash ", e);
+            LogUtil.w("soloader.ExtractFromZipSoSource", "Failed to compute file hash ", e);
             return "";
         }
     }

@@ -1,10 +1,8 @@
 package org.bouncycastle.cms;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class CMSRuntimeException extends RuntimeException {
-
-    /* JADX INFO: renamed from: e */
-    Exception f4128e;
+    Exception e;
 
     public CMSRuntimeException(String str) {
         super(str);
@@ -12,15 +10,15 @@ public class CMSRuntimeException extends RuntimeException {
 
     public CMSRuntimeException(String str, Exception exc) {
         super(str);
-        this.f4128e = exc;
+        this.e = exc;
     }
 
     @Override // java.lang.Throwable
     public Throwable getCause() {
-        return this.f4128e;
+        return this.e;
     }
 
     public Exception getUnderlyingException() {
-        return this.f4128e;
+        return this.e;
     }
 }

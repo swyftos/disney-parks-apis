@@ -9,6 +9,7 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
+import androidx.work.impl.WorkManagerImpl;
 import java.lang.reflect.InvocationHandler;
 import org.chromium.support_lib_boundary.WebResourceRequestBoundaryInterface;
 import org.chromium.support_lib_boundary.WebSettingsBoundaryInterface;
@@ -16,7 +17,7 @@ import org.chromium.support_lib_boundary.WebViewCookieManagerBoundaryInterface;
 import org.chromium.support_lib_boundary.WebkitToCompatConverterBoundaryInterface;
 import org.chromium.support_lib_boundary.util.BoundaryInterfaceReflectionUtil;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class WebkitToCompatConverter {
     private final WebkitToCompatConverterBoundaryInterface mImpl;
 
@@ -51,7 +52,7 @@ public class WebkitToCompatConverter {
     }
 
     @NonNull
-    @RequiresApi(23)
+    @RequiresApi(WorkManagerImpl.MIN_JOB_SCHEDULER_API_LEVEL)
     public WebResourceError convertWebResourceError(@NonNull InvocationHandler invocationHandler) {
         return (WebResourceError) this.mImpl.convertWebResourceError(invocationHandler);
     }
@@ -73,7 +74,7 @@ public class WebkitToCompatConverter {
     }
 
     @NonNull
-    @RequiresApi(23)
+    @RequiresApi(WorkManagerImpl.MIN_JOB_SCHEDULER_API_LEVEL)
     public WebMessagePort convertWebMessagePort(@NonNull InvocationHandler invocationHandler) {
         return (WebMessagePort) this.mImpl.convertWebMessagePort(invocationHandler);
     }

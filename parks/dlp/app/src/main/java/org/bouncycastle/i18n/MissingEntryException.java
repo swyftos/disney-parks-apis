@@ -1,11 +1,11 @@
 package org.bouncycastle.i18n;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import java.net.URL;
 import java.net.URLClassLoader;
 import java.util.Locale;
+import org.apache.commons.lang3.StringUtils;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class MissingEntryException extends RuntimeException {
     private String debugMsg;
     protected final String key;
@@ -35,13 +35,13 @@ public class MissingEntryException extends RuntimeException {
 
     public String getDebugMsg() {
         if (this.debugMsg == null) {
-            this.debugMsg = "Can not find entry " + this.key + " in resource file " + this.resource + " for the locale " + this.locale + InstructionFileId.DOT;
+            this.debugMsg = "Can not find entry " + this.key + " in resource file " + this.resource + " for the locale " + this.locale + ".";
             ClassLoader classLoader = this.loader;
             if (classLoader instanceof URLClassLoader) {
                 URL[] uRLs = ((URLClassLoader) classLoader).getURLs();
                 this.debugMsg += " The following entries in the classpath were searched: ";
                 for (int i = 0; i != uRLs.length; i++) {
-                    this.debugMsg += uRLs[i] + " ";
+                    this.debugMsg += uRLs[i] + StringUtils.SPACE;
                 }
             }
         }

@@ -8,16 +8,16 @@ import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "BarcodeDetectorOptionsCreator")
 @SafeParcelable.Reserved({1})
 public final class zzah extends AbstractSafeParcelable {
     public static final Parcelable.Creator<zzah> CREATOR = new zzai();
 
-    @SafeParcelable.Field(m1451id = 2)
+    @SafeParcelable.Field(id = 2)
     public int zza;
 
-    @SafeParcelable.Field(m1451id = 3)
+    @SafeParcelable.Field(id = 3)
     public boolean zzb;
 
     public zzah() {
@@ -47,7 +47,7 @@ public final class zzah extends AbstractSafeParcelable {
     }
 
     @SafeParcelable.Constructor
-    public zzah(@SafeParcelable.Param(m1452id = 2) int i, @SafeParcelable.Param(m1452id = 3) boolean z) {
+    public zzah(@SafeParcelable.Param(id = 2) int i, @SafeParcelable.Param(id = 3) boolean z) {
         this.zza = i;
         this.zzb = z;
     }

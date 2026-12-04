@@ -3,44 +3,38 @@ package com.bumptech.glide.util;
 import androidx.collection.ArrayMap;
 import androidx.collection.SimpleArrayMap;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class CachedHashCodeArrayMap<K, V> extends ArrayMap<K, V> {
     private int hashCode;
 
-    @Override // androidx.collection.SimpleArrayMap, java.util.Map
     public void clear() {
         this.hashCode = 0;
-        super.clear();
+        super/*androidx.collection.SimpleArrayMap*/.clear();
     }
 
-    @Override // androidx.collection.SimpleArrayMap
     public V setValueAt(int i, V v) {
         this.hashCode = 0;
-        return (V) super.setValueAt(i, v);
+        return (V) super/*androidx.collection.SimpleArrayMap*/.setValueAt(i, v);
     }
 
-    @Override // androidx.collection.SimpleArrayMap, java.util.Map
     public V put(K k, V v) {
         this.hashCode = 0;
-        return (V) super.put(k, v);
+        return (V) super/*androidx.collection.SimpleArrayMap*/.put(k, v);
     }
 
-    @Override // androidx.collection.SimpleArrayMap
     public void putAll(SimpleArrayMap<? extends K, ? extends V> simpleArrayMap) {
         this.hashCode = 0;
-        super.putAll(simpleArrayMap);
+        super/*androidx.collection.SimpleArrayMap*/.putAll(simpleArrayMap);
     }
 
-    @Override // androidx.collection.SimpleArrayMap
     public V removeAt(int i) {
         this.hashCode = 0;
-        return (V) super.removeAt(i);
+        return (V) super/*androidx.collection.SimpleArrayMap*/.removeAt(i);
     }
 
-    @Override // androidx.collection.SimpleArrayMap, java.util.Map
     public int hashCode() {
         if (this.hashCode == 0) {
-            this.hashCode = super.hashCode();
+            this.hashCode = super/*androidx.collection.SimpleArrayMap*/.hashCode();
         }
         return this.hashCode;
     }

@@ -6,7 +6,7 @@ import java.util.List;
 import org.bouncycastle.openpgp.PGPPublicKeyRing;
 import org.bouncycastle.openpgp.operator.KeyFingerPrintCalculator;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class PublicKeyRingBlob extends KeyBlob {
     private final KeyFingerPrintCalculator fingerPrintCalculator;
 
@@ -26,7 +26,7 @@ public class PublicKeyRingBlob extends KeyBlob {
         for (int i3 = iU17 - 1; i3 >= 0; i3--) {
             arrayList.add(KeyInformation.getInstance(keyBoxByteBuffer, iU18, i));
         }
-        byte[] bArrM2094bN = keyBoxByteBuffer.m2094bN(keyBoxByteBuffer.u16());
+        byte[] bArrBN = keyBoxByteBuffer.bN(keyBoxByteBuffer.u16());
         int iU19 = keyBoxByteBuffer.u16();
         keyBoxByteBuffer.u16();
         ArrayList arrayList2 = new ArrayList();
@@ -43,8 +43,8 @@ public class PublicKeyRingBlob extends KeyBlob {
             iU110 = iU110;
         }
         int i6 = iU110;
-        int iM2095u8 = keyBoxByteBuffer.m2095u8();
-        int iM2095u9 = keyBoxByteBuffer.m2095u8();
+        int iU8 = keyBoxByteBuffer.u8();
+        int iU9 = keyBoxByteBuffer.u8();
         keyBoxByteBuffer.u16();
         long jU34 = keyBoxByteBuffer.u32();
         long jU35 = keyBoxByteBuffer.u32();
@@ -53,15 +53,15 @@ public class PublicKeyRingBlob extends KeyBlob {
         if (jU37 > keyBoxByteBuffer.remaining()) {
             throw new IllegalStateException("sizeOfReservedSpace exceeds content remaining in buffer");
         }
-        byte[] bArrM2094bN2 = keyBoxByteBuffer.m2094bN((int) jU37);
+        byte[] bArrBN2 = keyBoxByteBuffer.bN((int) jU37);
         long j2 = i;
         long j3 = jU32 + j2;
         byte[] bArrRangeOf = keyBoxByteBuffer.rangeOf((int) j3, (int) (j3 + jU33));
-        keyBoxByteBuffer.m2094bN((int) ((j - ((long) (keyBoxByteBuffer.position() - i))) - 20));
+        keyBoxByteBuffer.bN((int) ((j - ((long) (keyBoxByteBuffer.position() - i))) - 20));
         long j4 = j2 + j;
         byte[] bArrRangeOf2 = keyBoxByteBuffer.rangeOf((int) (j4 - 20), (int) j4);
         keyBoxByteBuffer.consume(bArrRangeOf2.length);
-        return new PublicKeyRingBlob(i, j, blobType, i2, iU16, iU17, arrayList, bArrM2094bN, iU19, arrayList2, i6, arrayList3, iM2095u8, iM2095u9, jU34, jU35, jU36, bArrRangeOf, bArrM2094bN2, bArrRangeOf2, keyFingerPrintCalculator);
+        return new PublicKeyRingBlob(i, j, blobType, i2, iU16, iU17, arrayList, bArrBN, iU19, arrayList2, i6, arrayList3, iU8, iU9, jU34, jU35, jU36, bArrRangeOf, bArrBN2, bArrRangeOf2, keyFingerPrintCalculator);
     }
 
     public PGPPublicKeyRing getPGPPublicKeyRing() throws IOException {

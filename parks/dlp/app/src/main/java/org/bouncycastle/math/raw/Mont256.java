@@ -2,7 +2,7 @@ package org.bouncycastle.math.raw;
 
 import org.bouncycastle.asn1.cmc.BodyPartID;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class Mont256 {
     public static int inverse32(int i) {
         int i2 = (2 - (i * i)) * i;

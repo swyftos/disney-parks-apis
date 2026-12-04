@@ -15,7 +15,7 @@ import java.io.OutputStream;
 import java.net.SocketException;
 import java.net.UnknownHostException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class SyslogAppender extends SyslogAppenderBase<ILoggingEvent> {
     public static final String DEFAULT_STACKTRACE_PATTERN = "\t";
     public static final String DEFAULT_SUFFIX_PATTERN = "[%thread] %logger %msg";

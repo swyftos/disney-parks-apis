@@ -10,9 +10,8 @@ import com.bumptech.glide.load.ResourceDecoder;
 import com.bumptech.glide.load.engine.Resource;
 import com.bumptech.glide.load.engine.bitmap_recycle.BitmapPool;
 import com.bumptech.glide.load.resource.drawable.ResourceDrawableDecoder;
-import com.facebook.common.util.UriUtil;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ResourceBitmapDecoder implements ResourceDecoder<Uri, Bitmap> {
     private final BitmapPool bitmapPool;
     private final ResourceDrawableDecoder drawableDecoder;
@@ -24,7 +23,7 @@ public class ResourceBitmapDecoder implements ResourceDecoder<Uri, Bitmap> {
 
     @Override // com.bumptech.glide.load.ResourceDecoder
     public boolean handles(@NonNull Uri uri, @NonNull Options options) {
-        return UriUtil.QUALIFIED_RESOURCE_SCHEME.equals(uri.getScheme());
+        return "android.resource".equals(uri.getScheme());
     }
 
     @Override // com.bumptech.glide.load.ResourceDecoder

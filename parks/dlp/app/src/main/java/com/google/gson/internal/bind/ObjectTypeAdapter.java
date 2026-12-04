@@ -16,7 +16,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class ObjectTypeAdapter extends TypeAdapter<Object> {
     private static final TypeAdapterFactory DOUBLE_FACTORY = newFactory(ToNumberPolicy.DOUBLE);
     private final Gson gson;
@@ -46,8 +46,8 @@ public final class ObjectTypeAdapter extends TypeAdapter<Object> {
         return newFactory(toNumberStrategy);
     }
 
-    /* JADX INFO: renamed from: com.google.gson.internal.bind.ObjectTypeAdapter$2 */
-    static /* synthetic */ class C42452 {
+    /* JADX INFO: renamed from: com.google.gson.internal.bind.ObjectTypeAdapter$2, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass2 {
         static final /* synthetic */ int[] $SwitchMap$com$google$gson$stream$JsonToken;
 
         static {
@@ -81,7 +81,7 @@ public final class ObjectTypeAdapter extends TypeAdapter<Object> {
     }
 
     private Object tryBeginNesting(JsonReader jsonReader, JsonToken jsonToken) throws IOException {
-        int i = C42452.$SwitchMap$com$google$gson$stream$JsonToken[jsonToken.ordinal()];
+        int i = AnonymousClass2.$SwitchMap$com$google$gson$stream$JsonToken[jsonToken.ordinal()];
         if (i == 1) {
             jsonReader.beginArray();
             return new ArrayList();
@@ -94,7 +94,7 @@ public final class ObjectTypeAdapter extends TypeAdapter<Object> {
     }
 
     private Object readTerminal(JsonReader jsonReader, JsonToken jsonToken) throws IOException {
-        int i = C42452.$SwitchMap$com$google$gson$stream$JsonToken[jsonToken.ordinal()];
+        int i = AnonymousClass2.$SwitchMap$com$google$gson$stream$JsonToken[jsonToken.ordinal()];
         if (i == 3) {
             return jsonReader.nextString();
         }

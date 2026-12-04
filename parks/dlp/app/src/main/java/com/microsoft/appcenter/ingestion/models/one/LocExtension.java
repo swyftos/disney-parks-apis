@@ -6,18 +6,16 @@ import org.json.JSONException;
 import org.json.JSONObject;
 import org.json.JSONStringer;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class LocExtension implements Model {
-
-    /* JADX INFO: renamed from: tz */
-    private String f3668tz;
+    private String tz;
 
     public String getTz() {
-        return this.f3668tz;
+        return this.tz;
     }
 
     public void setTz(String str) {
-        this.f3668tz = str;
+        this.tz = str;
     }
 
     @Override // com.microsoft.appcenter.ingestion.models.Model
@@ -38,15 +36,15 @@ public class LocExtension implements Model {
             return false;
         }
         LocExtension locExtension = (LocExtension) obj;
-        String str = this.f3668tz;
+        String str = this.tz;
         if (str != null) {
-            return str.equals(locExtension.f3668tz);
+            return str.equals(locExtension.tz);
         }
-        return locExtension.f3668tz == null;
+        return locExtension.tz == null;
     }
 
     public int hashCode() {
-        String str = this.f3668tz;
+        String str = this.tz;
         if (str != null) {
             return str.hashCode();
         }

@@ -7,7 +7,7 @@ import android.view.View;
 import androidx.appcompat.widget.TintTypedArray;
 import com.google.android.material.R;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class TabItem extends View {
     public final int customLayout;
     public final Drawable icon;

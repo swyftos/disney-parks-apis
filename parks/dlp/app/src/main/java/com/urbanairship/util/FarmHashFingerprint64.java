@@ -3,9 +3,10 @@ package com.urbanairship.util;
 import androidx.annotation.NonNull;
 import androidx.annotation.RestrictTo;
 import java.nio.charset.StandardCharsets;
-import org.bouncycastle.asn1.cmc.BodyPartID;
+import kotlin.KotlinVersion;
+import kotlin.UByte;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public final class FarmHashFingerprint64 {
     private static long hashLength16(long j, long j2, long j3) {
@@ -72,12 +73,12 @@ public final class FarmHashFingerprint64 {
             return hashLength16((Long.rotateRight(jLoad65, 37) * j) + jLoad64, (Long.rotateRight(jLoad64, 25) + jLoad65) * j, j);
         }
         if (i2 >= 4) {
-            return hashLength16(((long) i2) + ((load32(bArr, i) & BodyPartID.bodyIdMax) << 3), load32(bArr, (i + i2) - 4) & BodyPartID.bodyIdMax, ((long) (i2 * 2)) - 7286425919675154353L);
+            return hashLength16(((long) i2) + ((load32(bArr, i) & 4294967295L) << 3), load32(bArr, (i + i2) - 4) & 4294967295L, ((long) (i2 * 2)) - 7286425919675154353L);
         }
         if (i2 <= 0) {
             return -7286425919675154353L;
         }
-        return shiftMix((((long) ((bArr[i] & 255) + ((bArr[(i2 >> 1) + i] & 255) << 8))) * (-7286425919675154353L)) ^ (((long) (i2 + ((bArr[i + (i2 - 1)] & 255) << 2))) * (-4348849565147123417L))) * (-7286425919675154353L);
+        return shiftMix((((long) ((bArr[i] & UByte.MAX_VALUE) + ((bArr[(i2 >> 1) + i] & UByte.MAX_VALUE) << 8))) * (-7286425919675154353L)) ^ (((long) (i2 + ((bArr[i + (i2 - 1)] & KotlinVersion.MAX_COMPONENT_VALUE) << 2))) * (-4348849565147123417L))) * (-7286425919675154353L);
     }
 
     private static long hashLength17to32(byte[] bArr, int i, int i2) {

@@ -1,8 +1,6 @@
 package com.google.android.material.math;
 
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class MathUtils {
     public static final float DEFAULT_EPSILON = 1.0E-4f;
 
@@ -35,7 +33,7 @@ public final class MathUtils {
     public static float floorMod(float f, int i) {
         float f2 = i;
         int i2 = (int) (f / f2);
-        if (Math.signum(f) * f2 < BitmapDescriptorFactory.HUE_RED && i2 * i != f) {
+        if (Math.signum(f) * f2 < 0.0f && i2 * i != f) {
             i2--;
         }
         return f - (i2 * i);

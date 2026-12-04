@@ -3,7 +3,7 @@ package expo.modules.fetch;
 import kotlin.jvm.internal.Intrinsics;
 import okhttp3.Request;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class RequestHolder {
     private Request request;
 

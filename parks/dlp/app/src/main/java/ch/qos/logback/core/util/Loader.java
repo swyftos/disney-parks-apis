@@ -9,7 +9,7 @@ import java.util.Enumeration;
 import java.util.HashSet;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class Loader {
     private static boolean HAS_GET_CLASS_LOADER_PERMISSION = false;
     public static final String IGNORE_TCL_PROPERTY_NAME = "logback.ignoreTCL";

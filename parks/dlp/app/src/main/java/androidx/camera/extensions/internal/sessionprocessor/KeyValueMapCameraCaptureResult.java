@@ -9,7 +9,7 @@ import androidx.camera.core.impl.utils.ExifData;
 import java.nio.BufferUnderflowException;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class KeyValueMapCameraCaptureResult implements CameraCaptureResult {
     private final Map mKeyValues;
     private TagBundle mTagBundle;
@@ -41,7 +41,7 @@ class KeyValueMapCameraCaptureResult implements CameraCaptureResult {
                 return CameraCaptureMetaData.AfMode.ON_CONTINUOUS_AUTO;
             }
             if (iIntValue != 5) {
-                Logger.m30e("KeyValueMapCameraCaptureResult", "Undefined af mode: " + num);
+                Logger.e("KeyValueMapCameraCaptureResult", "Undefined af mode: " + num);
                 return CameraCaptureMetaData.AfMode.UNKNOWN;
             }
         }
@@ -69,7 +69,7 @@ class KeyValueMapCameraCaptureResult implements CameraCaptureResult {
             case 6:
                 return CameraCaptureMetaData.AfState.PASSIVE_NOT_FOCUSED;
             default:
-                Logger.m30e("KeyValueMapCameraCaptureResult", "Undefined af state: " + num);
+                Logger.e("KeyValueMapCameraCaptureResult", "Undefined af state: " + num);
                 return CameraCaptureMetaData.AfState.UNKNOWN;
         }
     }
@@ -95,7 +95,7 @@ class KeyValueMapCameraCaptureResult implements CameraCaptureResult {
                 return CameraCaptureMetaData.AeState.FLASH_REQUIRED;
             }
             if (iIntValue != 5) {
-                Logger.m30e("KeyValueMapCameraCaptureResult", "Undefined ae state: " + num);
+                Logger.e("KeyValueMapCameraCaptureResult", "Undefined ae state: " + num);
                 return CameraCaptureMetaData.AeState.UNKNOWN;
             }
         }
@@ -121,7 +121,7 @@ class KeyValueMapCameraCaptureResult implements CameraCaptureResult {
         if (iIntValue == 3) {
             return CameraCaptureMetaData.AwbState.LOCKED;
         }
-        Logger.m30e("KeyValueMapCameraCaptureResult", "Undefined awb state: " + num);
+        Logger.e("KeyValueMapCameraCaptureResult", "Undefined awb state: " + num);
         return CameraCaptureMetaData.AwbState.UNKNOWN;
     }
 
@@ -141,7 +141,7 @@ class KeyValueMapCameraCaptureResult implements CameraCaptureResult {
         if (iIntValue == 3 || iIntValue == 4) {
             return CameraCaptureMetaData.FlashState.FIRED;
         }
-        Logger.m30e("KeyValueMapCameraCaptureResult", "Undefined flash state: " + num);
+        Logger.e("KeyValueMapCameraCaptureResult", "Undefined flash state: " + num);
         return CameraCaptureMetaData.FlashState.UNKNOWN;
     }
 
@@ -222,7 +222,7 @@ class KeyValueMapCameraCaptureResult implements CameraCaptureResult {
                 builder.setOrientationDegrees(num.intValue());
             }
         } catch (BufferUnderflowException unused) {
-            Logger.m34w("KeyValueMapCameraCaptureResult", "Failed to get JPEG orientation.");
+            Logger.w("KeyValueMapCameraCaptureResult", "Failed to get JPEG orientation.");
         }
         Long l = (Long) this.mKeyValues.get(CaptureResult.SENSOR_EXPOSURE_TIME);
         if (l != null) {

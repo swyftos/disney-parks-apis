@@ -4,9 +4,10 @@ import androidx.media3.common.ParserException;
 import androidx.media3.common.util.ParsableByteArray;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
+import androidx.media3.extractor.ts.PsExtractor;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class FlacFrameReader {
 
@@ -62,7 +63,7 @@ public final class FlacFrameReader {
     public static int readFrameBlockSizeSamplesFromKey(ParsableByteArray parsableByteArray, int i) {
         switch (i) {
             case 1:
-                return 192;
+                return PsExtractor.AUDIO_STREAM;
             case 2:
             case 3:
             case 4:

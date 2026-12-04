@@ -17,7 +17,7 @@ import com.google.android.material.internal.ViewUtils;
 import java.util.Calendar;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class MaterialCalendarGridView extends GridView {
     private final Calendar dayCompute;
     private final boolean nestedScrollable;
@@ -35,10 +35,9 @@ final class MaterialCalendarGridView extends GridView {
         }
         this.nestedScrollable = MaterialDatePicker.isNestedScrollable(getContext());
         ViewCompat.setAccessibilityDelegate(this, new AccessibilityDelegateCompat() { // from class: com.google.android.material.datepicker.MaterialCalendarGridView.1
-            @Override // androidx.core.view.AccessibilityDelegateCompat
             public void onInitializeAccessibilityNodeInfo(View view, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
                 super.onInitializeAccessibilityNodeInfo(view, accessibilityNodeInfoCompat);
-                accessibilityNodeInfoCompat.setCollectionInfo(null);
+                accessibilityNodeInfoCompat.setCollectionInfo((Object) null);
             }
         });
     }
@@ -108,15 +107,15 @@ final class MaterialCalendarGridView extends GridView {
         Iterator<Pair<Long, Long>> it = dateSelector.getSelectedRanges().iterator();
         while (it.hasNext()) {
             Pair<Long, Long> next = it.next();
-            Long l = next.first;
-            if (l == null) {
+            Object obj = next.first;
+            if (obj == null) {
                 materialCalendarGridView = this;
             } else if (next.second != null) {
-                Long l2 = l;
-                long jLongValue = l2.longValue();
-                Long l3 = next.second;
-                long jLongValue2 = l3.longValue();
-                if (!skipMonth(item, item2, l2, l3)) {
+                Long l = (Long) obj;
+                long jLongValue = l.longValue();
+                Long l2 = (Long) next.second;
+                long jLongValue2 = l2.longValue();
+                if (!skipMonth(item, item2, l, l2)) {
                     boolean zIsLayoutRtl = ViewUtils.isLayoutRtl(this);
                     if (jLongValue < item.longValue()) {
                         if (adapter.isFirstInRow(iMax)) {
@@ -184,7 +183,7 @@ final class MaterialCalendarGridView extends GridView {
     @Override // android.widget.GridView, android.widget.AbsListView, android.view.View
     public void onMeasure(int i, int i2) {
         if (this.nestedScrollable) {
-            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ViewCompat.MEASURED_SIZE_MASK, Integer.MIN_VALUE));
+            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(16777215, Integer.MIN_VALUE));
             getLayoutParams().height = getMeasuredHeight();
             return;
         }

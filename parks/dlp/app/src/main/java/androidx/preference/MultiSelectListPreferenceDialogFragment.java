@@ -4,11 +4,12 @@ import android.app.AlertDialog;
 import android.content.DialogInterface;
 import android.os.Bundle;
 import androidx.annotation.NonNull;
+import ch.qos.logback.core.joran.action.Action;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @Deprecated
 public class MultiSelectListPreferenceDialogFragment extends PreferenceDialogFragment {
     CharSequence[] mEntries;
@@ -25,7 +26,7 @@ public class MultiSelectListPreferenceDialogFragment extends PreferenceDialogFra
     public static MultiSelectListPreferenceDialogFragment newInstance(String str) {
         MultiSelectListPreferenceDialogFragment multiSelectListPreferenceDialogFragment = new MultiSelectListPreferenceDialogFragment();
         Bundle bundle = new Bundle(1);
-        bundle.putString("key", str);
+        bundle.putString(Action.KEY_ATTRIBUTE, str);
         multiSelectListPreferenceDialogFragment.setArguments(bundle);
         return multiSelectListPreferenceDialogFragment;
     }

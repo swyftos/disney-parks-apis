@@ -19,10 +19,9 @@ import androidx.camera.core.processing.util.GLUtils;
 import androidx.camera.core.processing.util.GraphicDeviceInfo;
 import androidx.camera.core.processing.util.OutputSurface;
 import androidx.core.util.Preconditions;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @WorkerThread
 public final class DualOpenGlRenderer extends OpenGlRenderer {
     private final CompositionSettings mPrimaryCompositionSettings;
@@ -73,7 +72,7 @@ public final class DualOpenGlRenderer extends OpenGlRenderer {
             makeCurrent(outSurfaceOrThrow.getEglSurface());
             this.mCurrentSurface = surface;
         }
-        GLES20.glClearColor(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, 1.0f);
+        GLES20.glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
         GLES20.glClear(16384);
         OutputSurface outputSurface = outSurfaceOrThrow;
         renderInternal(outputSurface, surfaceOutput, surfaceTexture, this.mPrimaryCompositionSettings, this.mPrimaryExternalTextureId, true);
@@ -82,7 +81,7 @@ public final class DualOpenGlRenderer extends OpenGlRenderer {
         if (EGL14.eglSwapBuffers(this.mEglDisplay, outSurfaceOrThrow.getEglSurface())) {
             return;
         }
-        Logger.m34w("DualOpenGlRenderer", "Failed to swap buffers with EGL error: 0x" + Integer.toHexString(EGL14.eglGetError()));
+        Logger.w("DualOpenGlRenderer", "Failed to swap buffers with EGL error: 0x" + Integer.toHexString(EGL14.eglGetError()));
         removeOutputSurfaceInternal(surface, false);
     }
 
@@ -112,8 +111,8 @@ public final class DualOpenGlRenderer extends OpenGlRenderer {
         float[] fArrCreate4x4IdentityMatrix2 = GLUtils.create4x4IdentityMatrix();
         float[] fArrCreate4x4IdentityMatrix3 = GLUtils.create4x4IdentityMatrix();
         Matrix.scaleM(fArrCreate4x4IdentityMatrix, 0, size.getWidth() / size2.getWidth(), size.getHeight() / size2.getHeight(), 1.0f);
-        if (compositionSettings.getScale().first.floatValue() != BitmapDescriptorFactory.HUE_RED || compositionSettings.getScale().second.floatValue() != BitmapDescriptorFactory.HUE_RED) {
-            Matrix.translateM(fArrCreate4x4IdentityMatrix2, 0, compositionSettings.getOffset().first.floatValue() / compositionSettings.getScale().first.floatValue(), compositionSettings.getOffset().second.floatValue() / compositionSettings.getScale().second.floatValue(), BitmapDescriptorFactory.HUE_RED);
+        if (compositionSettings.getScale().first.floatValue() != 0.0f || compositionSettings.getScale().second.floatValue() != 0.0f) {
+            Matrix.translateM(fArrCreate4x4IdentityMatrix2, 0, compositionSettings.getOffset().first.floatValue() / compositionSettings.getScale().first.floatValue(), compositionSettings.getOffset().second.floatValue() / compositionSettings.getScale().second.floatValue(), 0.0f);
         }
         Matrix.multiplyMM(fArrCreate4x4IdentityMatrix3, 0, fArrCreate4x4IdentityMatrix, 0, fArrCreate4x4IdentityMatrix2, 0);
         return fArrCreate4x4IdentityMatrix3;

@@ -44,9 +44,6 @@ import androidx.core.view.OnApplyWindowInsetsListener;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.customview.view.AbsSavedState;
-import ch.qos.logback.core.net.SyslogConstants;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.reflect.Constructor;
@@ -57,7 +54,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class CoordinatorLayout extends ViewGroup implements NestedScrollingParent2, NestedScrollingParent3 {
     static final Class<?>[] CONSTRUCTOR_PARAMS;
     static final int EVENT_NESTED_SCROLL = 1;
@@ -124,7 +121,7 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
         if ((i & 7) == 0) {
             i |= GravityCompat.START;
         }
-        return (i & SyslogConstants.LOG_ALERT) == 0 ? i | 48 : i;
+        return (i & 112) == 0 ? i | 48 : i;
     }
 
     private static int resolveKeylineGravity(int i) {
@@ -325,7 +322,7 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
             if (behavior != null) {
                 if (motionEventObtain == null) {
                     long jUptimeMillis = SystemClock.uptimeMillis();
-                    motionEventObtain = MotionEvent.obtain(jUptimeMillis, jUptimeMillis, 3, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, 0);
+                    motionEventObtain = MotionEvent.obtain(jUptimeMillis, jUptimeMillis, 3, 0.0f, 0.0f, 0);
                 }
                 behavior.onInterceptTouchEvent(this, childAt, motionEventObtain);
             }
@@ -341,7 +338,7 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
             Behavior behavior = ((LayoutParams) view.getLayoutParams()).getBehavior();
             if (behavior != null) {
                 long jUptimeMillis = SystemClock.uptimeMillis();
-                MotionEvent motionEventObtain = MotionEvent.obtain(jUptimeMillis, jUptimeMillis, 3, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, 0);
+                MotionEvent motionEventObtain = MotionEvent.obtain(jUptimeMillis, jUptimeMillis, 3, 0.0f, 0.0f, 0);
                 behavior.onTouchEvent(this, this.mBehaviorTouchView, motionEventObtain);
                 motionEventObtain.recycle();
             }
@@ -505,7 +502,7 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
         if (TextUtils.isEmpty(str)) {
             return null;
         }
-        if (str.startsWith(InstructionFileId.DOT)) {
+        if (str.startsWith(".")) {
             str = context.getPackageName() + str;
         } else if (str.indexOf(46) < 0) {
             String str2 = WIDGET_PACKAGE_NAME;
@@ -852,9 +849,9 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
         int absoluteGravity = GravityCompat.getAbsoluteGravity(resolveAnchoredChildGravity(layoutParams.gravity), i);
         int absoluteGravity2 = GravityCompat.getAbsoluteGravity(resolveGravity(layoutParams.anchorGravity), i);
         int i4 = absoluteGravity & 7;
-        int i5 = absoluteGravity & SyslogConstants.LOG_ALERT;
+        int i5 = absoluteGravity & 112;
         int i6 = absoluteGravity2 & 7;
-        int i7 = absoluteGravity2 & SyslogConstants.LOG_ALERT;
+        int i7 = absoluteGravity2 & 112;
         if (i6 == 1) {
             iWidth = rect.left + (rect.width() / 2);
         } else if (i6 != 5) {
@@ -916,7 +913,7 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
         LayoutParams layoutParams = (LayoutParams) view.getLayoutParams();
         int absoluteGravity = GravityCompat.getAbsoluteGravity(resolveKeylineGravity(layoutParams.gravity), i2);
         int i4 = absoluteGravity & 7;
-        int i5 = absoluteGravity & SyslogConstants.LOG_ALERT;
+        int i5 = absoluteGravity & 112;
         int width = getWidth();
         int height = getHeight();
         int measuredWidth = view.getMeasuredWidth();
@@ -963,7 +960,7 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
         Behavior behavior = layoutParams.mBehavior;
         if (behavior != null) {
             float scrimOpacity = behavior.getScrimOpacity(this, view);
-            if (scrimOpacity > BitmapDescriptorFactory.HUE_RED) {
+            if (scrimOpacity > 0.0f) {
                 if (this.mScrimPaint == null) {
                     this.mScrimPaint = new Paint();
                 }
@@ -1002,7 +999,7 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
                 getChildRect(view, true, rectAcquireTempRect2);
                 if (layoutParams.insetEdge != 0 && !rectAcquireTempRect2.isEmpty()) {
                     int absoluteGravity = GravityCompat.getAbsoluteGravity(layoutParams.insetEdge, layoutDirection);
-                    int i5 = absoluteGravity & SyslogConstants.LOG_ALERT;
+                    int i5 = absoluteGravity & 112;
                     if (i5 == 48) {
                         rectAcquireTempRect.top = Math.max(rectAcquireTempRect.top, rectAcquireTempRect2.bottom);
                     } else if (i5 == 80) {
@@ -1544,12 +1541,12 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
 
         @ColorInt
         public int getScrimColor(@NonNull CoordinatorLayout coordinatorLayout, @NonNull V v) {
-            return -16777216;
+            return ViewCompat.MEASURED_STATE_MASK;
         }
 
-        @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d)
+        @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 1.0d)
         public float getScrimOpacity(@NonNull CoordinatorLayout coordinatorLayout, @NonNull V v) {
-            return BitmapDescriptorFactory.HUE_RED;
+            return 0.0f;
         }
 
         public boolean layoutDependsOn(@NonNull CoordinatorLayout coordinatorLayout, @NonNull V v, @NonNull View view) {
@@ -1633,7 +1630,7 @@ public class CoordinatorLayout extends ViewGroup implements NestedScrollingParen
         }
 
         public boolean blocksInteractionBelow(@NonNull CoordinatorLayout coordinatorLayout, @NonNull V v) {
-            return getScrimOpacity(coordinatorLayout, v) > BitmapDescriptorFactory.HUE_RED;
+            return getScrimOpacity(coordinatorLayout, v) > 0.0f;
         }
 
         public static void setTag(@NonNull View view, @Nullable Object obj) {

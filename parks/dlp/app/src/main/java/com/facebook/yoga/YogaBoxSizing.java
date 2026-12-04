@@ -1,6 +1,6 @@
 package com.facebook.yoga;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public enum YogaBoxSizing {
     BORDER_BOX(0),
     CONTENT_BOX(1);

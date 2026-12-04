@@ -14,7 +14,7 @@ import org.bouncycastle.asn1.BERSet;
 import org.bouncycastle.asn1.BERTaggedObject;
 import org.bouncycastle.asn1.DERTaggedObject;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class SignedData extends ASN1Object {
     private static final ASN1Integer VERSION_1 = new ASN1Integer(1);
     private static final ASN1Integer VERSION_3 = new ASN1Integer(3);

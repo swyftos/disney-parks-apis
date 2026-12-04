@@ -1,34 +1,27 @@
 package androidx.core.content.res;
 
 import androidx.camera.video.AudioStats;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class ViewingConditions {
     static final ViewingConditions DEFAULT = make(CamUtils.WHITE_POINT_D65, (float) ((((double) CamUtils.yFromLStar(50.0f)) * 63.66197723675813d) / 100.0d), 50.0f, 2.0f, false);
     private final float mAw;
-
-    /* JADX INFO: renamed from: mC */
-    private final float f85mC;
+    private final float mC;
     private final float mFl;
     private final float mFlRoot;
-
-    /* JADX INFO: renamed from: mN */
-    private final float f86mN;
+    private final float mN;
     private final float mNbb;
     private final float mNc;
     private final float mNcb;
     private final float[] mRgbD;
-
-    /* JADX INFO: renamed from: mZ */
-    private final float f87mZ;
+    private final float mZ;
 
     float getAw() {
         return this.mAw;
     }
 
     float getN() {
-        return this.f86mN;
+        return this.mN;
     }
 
     float getNbb() {
@@ -40,7 +33,7 @@ final class ViewingConditions {
     }
 
     float getC() {
-        return this.f85mC;
+        return this.mC;
     }
 
     float getNc() {
@@ -60,20 +53,20 @@ final class ViewingConditions {
     }
 
     float getZ() {
-        return this.f87mZ;
+        return this.mZ;
     }
 
     private ViewingConditions(float f, float f2, float f3, float f4, float f5, float f6, float[] fArr, float f7, float f8, float f9) {
-        this.f86mN = f;
+        this.mN = f;
         this.mAw = f2;
         this.mNbb = f3;
         this.mNcb = f4;
-        this.f85mC = f5;
+        this.mC = f5;
         this.mNc = f6;
         this.mRgbD = fArr;
         this.mFl = f7;
         this.mFlRoot = f8;
-        this.f87mZ = f9;
+        this.mZ = f9;
     }
 
     static ViewingConditions make(float[] fArr, float f, float f2, float f3, boolean z) {
@@ -96,7 +89,7 @@ final class ViewingConditions {
         if (d > 1.0d) {
             fExp = 1.0f;
         } else if (d < AudioStats.AUDIO_AMPLITUDE_NONE) {
-            fExp = BitmapDescriptorFactory.HUE_RED;
+            fExp = 0.0f;
         }
         float[] fArr6 = {(((100.0f / f9) * fExp) + 1.0f) - fExp, (((100.0f / f10) * fExp) + 1.0f) - fExp, (((100.0f / f11) * fExp) + 1.0f) - fExp};
         float f13 = 1.0f / ((5.0f * f) + 1.0f);

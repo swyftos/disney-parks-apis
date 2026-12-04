@@ -1,18 +1,16 @@
 package com.google.maps.android.data.kml;
 
 import android.graphics.Color;
-import com.facebook.react.uimanager.ViewProps;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.gms.maps.model.MarkerOptions;
 import com.google.android.gms.maps.model.PolygonOptions;
 import com.google.android.gms.maps.model.PolylineOptions;
 import com.google.maps.android.data.Style;
-import gherkin.GherkinLanguageConstants;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Random;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class KmlStyle extends Style {
     private String mIconUrl;
     private boolean mFill = true;
@@ -21,7 +19,7 @@ public class KmlStyle extends Style {
     private final HashMap mBalloonOptions = new HashMap();
     private final HashSet mStylesSet = new HashSet();
     private double mScale = 1.0d;
-    float mMarkerColor = BitmapDescriptorFactory.HUE_RED;
+    float mMarkerColor = 0.0f;
     private boolean mIconRandomColorMode = false;
     private boolean mLineRandomColorMode = false;
     private boolean mPolyRandomColorMode = false;
@@ -85,12 +83,12 @@ public class KmlStyle extends Style {
     }
 
     void setFillColor(String str) {
-        setPolygonFillColor(Color.parseColor(GherkinLanguageConstants.COMMENT_PREFIX + convertColor(str)));
+        setPolygonFillColor(Color.parseColor("#" + convertColor(str)));
         this.mStylesSet.add("fillColor");
     }
 
     void setMarkerColor(String str) {
-        float hueValue = getHueValue(Color.parseColor(GherkinLanguageConstants.COMMENT_PREFIX + convertColor(str)));
+        float hueValue = getHueValue(Color.parseColor("#" + convertColor(str)));
         this.mMarkerColor = hueValue;
         this.mMarkerOptions.icon(BitmapDescriptorFactory.defaultMarker(hueValue));
         this.mStylesSet.add("markerColor");
@@ -148,9 +146,9 @@ public class KmlStyle extends Style {
     }
 
     void setOutlineColor(String str) {
-        this.mPolylineOptions.color(Color.parseColor(GherkinLanguageConstants.COMMENT_PREFIX + convertColor(str)));
-        this.mPolygonOptions.strokeColor(Color.parseColor(GherkinLanguageConstants.COMMENT_PREFIX + convertColor(str)));
-        this.mStylesSet.add(ViewProps.OUTLINE_COLOR);
+        this.mPolylineOptions.color(Color.parseColor("#" + convertColor(str)));
+        this.mPolygonOptions.strokeColor(Color.parseColor("#" + convertColor(str)));
+        this.mStylesSet.add("outlineColor");
     }
 
     void setWidth(Float f) {
@@ -192,7 +190,7 @@ public class KmlStyle extends Style {
             polygonOptions2.strokeColor(polygonOptions.getStrokeColor());
             strokeWidth = polygonOptions.getStrokeWidth();
         } else {
-            strokeWidth = BitmapDescriptorFactory.HUE_RED;
+            strokeWidth = 0.0f;
         }
         polygonOptions2.strokeWidth(strokeWidth);
         polygonOptions2.clickable(polygonOptions.isClickable());

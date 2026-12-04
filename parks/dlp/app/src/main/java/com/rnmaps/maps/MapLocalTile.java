@@ -11,7 +11,7 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class MapLocalTile extends MapFeature {
     private String pathTemplate;
     private TileOverlay tileOverlay;
@@ -32,7 +32,6 @@ public class MapLocalTile extends MapFeature {
             this.useAssets = z;
         }
 
-        @Override // com.google.android.gms.maps.model.TileProvider
         public Tile getTile(int i, int i2, int i3) throws Throwable {
             byte[] tileImage = readTileImage(i, i2, i3);
             if (tileImage == null) {

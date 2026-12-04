@@ -17,7 +17,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class SimpleModule extends Module implements Serializable {
     private static final long serialVersionUID = 1;
     protected SimpleAbstractTypeResolver _abstractTypes;

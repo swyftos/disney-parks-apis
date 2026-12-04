@@ -1,6 +1,6 @@
 package io.reactivex.internal.operators.completable;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import io.reactivex.Completable;
 import io.reactivex.CompletableObserver;
 import io.reactivex.CompletableSource;
@@ -8,7 +8,7 @@ import io.reactivex.disposables.Disposable;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class CompletableCache extends Completable implements CompletableObserver {
     static final InnerCompletableCache[] EMPTY = new InnerCompletableCache[0];
     static final InnerCompletableCache[] TERMINATED = new InnerCompletableCache[0];
@@ -78,7 +78,7 @@ public final class CompletableCache extends Completable implements CompletableOb
             innerCompletableCacheArr2 = new InnerCompletableCache[length + 1];
             System.arraycopy(innerCompletableCacheArr, 0, innerCompletableCacheArr2, 0, length);
             innerCompletableCacheArr2[length] = innerCompletableCache;
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.observers, innerCompletableCacheArr, innerCompletableCacheArr2));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.observers, innerCompletableCacheArr, innerCompletableCacheArr2));
         return true;
     }
 
@@ -113,7 +113,7 @@ public final class CompletableCache extends Completable implements CompletableOb
                 System.arraycopy(innerCompletableCacheArr, i + 1, innerCompletableCacheArr3, i, (length - i) - 1);
                 innerCompletableCacheArr2 = innerCompletableCacheArr3;
             }
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.observers, innerCompletableCacheArr, innerCompletableCacheArr2));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.observers, innerCompletableCacheArr, innerCompletableCacheArr2));
     }
 
     final class InnerCompletableCache extends AtomicBoolean implements Disposable {

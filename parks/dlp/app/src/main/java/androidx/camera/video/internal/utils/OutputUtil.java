@@ -8,7 +8,7 @@ import androidx.annotation.Nullable;
 import androidx.camera.core.Logger;
 import java.io.File;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class OutputUtil {
     /* JADX WARN: Code duplicated, block: B:24:0x004d  */
     @Nullable
@@ -30,21 +30,21 @@ public final class OutputUtil {
                     String string = cursorQuery.getString(columnIndexOrThrow);
                     cursorQuery.close();
                     return string;
-                } catch (Throwable th) {
-                    th = th;
-                    cursor = cursorQuery;
-                    if (cursor != null) {
-                        cursor.close();
+                } catch (RuntimeException e) {
+                    e = e;
+                    Logger.e("OutputUtil", String.format("Failed in getting absolute path for Uri %s with Exception %s", uri.toString(), e.toString()));
+                    if (cursorQuery != null) {
+                        cursorQuery.close();
                     }
-                    throw th;
+                    return null;
                 }
-            } catch (RuntimeException e) {
-                e = e;
-                Logger.m30e("OutputUtil", String.format("Failed in getting absolute path for Uri %s with Exception %s", uri.toString(), e.toString()));
-                if (cursorQuery != null) {
-                    cursorQuery.close();
+            } catch (Throwable th) {
+                th = th;
+                cursor = cursorQuery;
+                if (cursor != null) {
+                    cursor.close();
                 }
-                return null;
+                throw th;
             }
         } catch (RuntimeException e2) {
             e = e2;

@@ -10,12 +10,11 @@ import android.util.SparseBooleanArray;
 import android.util.SparseIntArray;
 import android.util.SparseLongArray;
 import androidx.annotation.NonNull;
-import androidx.core.internal.view.SupportMenu;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class SafeParcelWriter {
     public static int beginObjectHeader(@NonNull Parcel parcel) {
         return zza(parcel, 20293);
@@ -758,7 +757,7 @@ public class SafeParcelWriter {
     }
 
     private static int zza(Parcel parcel, int i) {
-        parcel.writeInt(i | SupportMenu.CATEGORY_MASK);
+        parcel.writeInt(i | (-65536));
         parcel.writeInt(0);
         return parcel.dataPosition();
     }

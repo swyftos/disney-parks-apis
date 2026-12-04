@@ -14,24 +14,24 @@ import kotlin.reflect.jvm.internal.impl.name.Name;
 import kotlin.sequences.SequencesKt;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nPackageFragmentProviderImpl.kt\nKotlin\n*S Kotlin\n*F\n+ 1 PackageFragmentProviderImpl.kt\norg/jetbrains/kotlin/descriptors/PackageFragmentProviderImpl\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,42:1\n865#2,2:43\n2632#2,3:45\n774#2:48\n865#2,2:49\n*S KotlinDebug\n*F\n+ 1 PackageFragmentProviderImpl.kt\norg/jetbrains/kotlin/descriptors/PackageFragmentProviderImpl\n*L\n26#1:43,2\n30#1:45,3\n34#1:48\n34#1:49,2\n*E\n"})
 public final class PackageFragmentProviderImpl implements PackageFragmentProviderOptimized {
     private final Collection packageFragments;
 
-    public PackageFragmentProviderImpl(@NotNull Collection<? extends PackageFragmentDescriptor> packageFragments) {
-        Intrinsics.checkNotNullParameter(packageFragments, "packageFragments");
-        this.packageFragments = packageFragments;
+    public PackageFragmentProviderImpl(@NotNull Collection<? extends PackageFragmentDescriptor> collection) {
+        Intrinsics.checkNotNullParameter(collection, "packageFragments");
+        this.packageFragments = collection;
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     @Override // kotlin.reflect.jvm.internal.impl.descriptors.PackageFragmentProviderOptimized
-    public void collectPackageFragments(@NotNull FqName fqName, @NotNull Collection<PackageFragmentDescriptor> packageFragments) {
+    public void collectPackageFragments(@NotNull FqName fqName, @NotNull Collection<PackageFragmentDescriptor> collection) {
         Intrinsics.checkNotNullParameter(fqName, "fqName");
-        Intrinsics.checkNotNullParameter(packageFragments, "packageFragments");
+        Intrinsics.checkNotNullParameter(collection, "packageFragments");
         for (Object obj : this.packageFragments) {
             if (Intrinsics.areEqual(((PackageFragmentDescriptor) obj).getFqName(), fqName)) {
-                packageFragments.add(obj);
+                collection.add(obj);
             }
         }
     }
@@ -69,11 +69,10 @@ public final class PackageFragmentProviderImpl implements PackageFragmentProvide
 
     @Override // kotlin.reflect.jvm.internal.impl.descriptors.PackageFragmentProvider
     @NotNull
-    public Collection<FqName> getSubPackagesOf(@NotNull final FqName fqName, @NotNull Function1<? super Name, Boolean> nameFilter) {
+    public Collection<FqName> getSubPackagesOf(@NotNull final FqName fqName, @NotNull Function1<? super Name, Boolean> function1) {
         Intrinsics.checkNotNullParameter(fqName, "fqName");
-        Intrinsics.checkNotNullParameter(nameFilter, "nameFilter");
+        Intrinsics.checkNotNullParameter(function1, "nameFilter");
         return SequencesKt.toList(SequencesKt.filter(SequencesKt.map(CollectionsKt.asSequence(this.packageFragments), new Function1() { // from class: kotlin.reflect.jvm.internal.impl.descriptors.PackageFragmentProviderImpl$$Lambda$0
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
                 return PackageFragmentProviderImpl.getSubPackagesOf$lambda$3((PackageFragmentDescriptor) obj);
             }
@@ -84,7 +83,6 @@ public final class PackageFragmentProviderImpl implements PackageFragmentProvide
                 this.arg$0 = fqName;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
                 return Boolean.valueOf(PackageFragmentProviderImpl.getSubPackagesOf$lambda$4(this.arg$0, (FqName) obj));
             }
@@ -92,14 +90,14 @@ public final class PackageFragmentProviderImpl implements PackageFragmentProvide
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final FqName getSubPackagesOf$lambda$3(PackageFragmentDescriptor it) {
-        Intrinsics.checkNotNullParameter(it, "it");
-        return it.getFqName();
+    public static final FqName getSubPackagesOf$lambda$3(PackageFragmentDescriptor packageFragmentDescriptor) {
+        Intrinsics.checkNotNullParameter(packageFragmentDescriptor, "it");
+        return packageFragmentDescriptor.getFqName();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final boolean getSubPackagesOf$lambda$4(FqName fqName, FqName it) {
-        Intrinsics.checkNotNullParameter(it, "it");
-        return !it.isRoot() && Intrinsics.areEqual(it.parent(), fqName);
+    public static final boolean getSubPackagesOf$lambda$4(FqName fqName, FqName fqName2) {
+        Intrinsics.checkNotNullParameter(fqName2, "it");
+        return !fqName2.isRoot() && Intrinsics.areEqual(fqName2.parent(), fqName);
     }
 }

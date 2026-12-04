@@ -3,7 +3,7 @@ package androidx.camera.camera2.internal.compat;
 import android.hardware.camera2.params.StreamConfigurationMap;
 import android.util.Size;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class StreamConfigurationMapCompatApi23Impl extends StreamConfigurationMapCompatBaseImpl {
     StreamConfigurationMapCompatApi23Impl(StreamConfigurationMap streamConfigurationMap) {
         super(streamConfigurationMap);

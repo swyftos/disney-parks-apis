@@ -1,12 +1,11 @@
 package gherkin;
 
-import com.facebook.react.modules.appstate.AppStateModule;
 import com.urbanairship.json.JsonPredicate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class GherkinDialect {
     private final Map keywords;
     private String language;
@@ -35,7 +34,7 @@ public class GherkinDialect {
     }
 
     public List<String> getBackgroundKeywords() {
-        return (List) this.keywords.get(AppStateModule.APP_STATE_BACKGROUND);
+        return (List) this.keywords.get("background");
     }
 
     public List<String> getScenarioOutlineKeywords() {

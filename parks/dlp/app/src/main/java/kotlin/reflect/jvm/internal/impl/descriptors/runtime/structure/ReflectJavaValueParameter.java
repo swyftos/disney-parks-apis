@@ -10,7 +10,7 @@ import kotlin.reflect.jvm.internal.impl.name.Name;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nReflectJavaValueParameter.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ReflectJavaValueParameter.kt\norg/jetbrains/kotlin/descriptors/runtime/structure/ReflectJavaValueParameter\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,46:1\n1#2:47\n*E\n"})
 public final class ReflectJavaValueParameter extends ReflectJavaElement implements JavaValueParameter {
     private final boolean isVararg;
@@ -34,11 +34,11 @@ public final class ReflectJavaValueParameter extends ReflectJavaElement implemen
         return this.isVararg;
     }
 
-    public ReflectJavaValueParameter(@NotNull ReflectJavaType type, @NotNull Annotation[] reflectAnnotations, @Nullable String str, boolean z) {
-        Intrinsics.checkNotNullParameter(type, "type");
-        Intrinsics.checkNotNullParameter(reflectAnnotations, "reflectAnnotations");
-        this.type = type;
-        this.reflectAnnotations = reflectAnnotations;
+    public ReflectJavaValueParameter(@NotNull ReflectJavaType reflectJavaType, @NotNull Annotation[] annotationArr, @Nullable String str, boolean z) {
+        Intrinsics.checkNotNullParameter(reflectJavaType, "type");
+        Intrinsics.checkNotNullParameter(annotationArr, "reflectAnnotations");
+        this.type = reflectJavaType;
+        this.reflectAnnotations = annotationArr;
         this.reflectName = str;
         this.isVararg = z;
     }

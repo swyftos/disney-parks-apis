@@ -9,7 +9,6 @@ import android.util.Log;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityManager;
 import androidx.appcompat.widget.AppCompatSeekBar;
-import androidx.camera.video.AudioStats;
 import com.facebook.react.modules.i18nmanager.I18nUtil;
 import java.net.URL;
 import java.util.List;
@@ -19,7 +18,7 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.Executors;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ReactSlider extends AppCompatSeekBar {
     private static int DEFAULT_TOTAL_STEPS = 128;
     private boolean isSliding;
@@ -38,17 +37,18 @@ public class ReactSlider extends AppCompatSeekBar {
     private void disableStateListAnimatorIfNeeded() {
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public ReactSlider(Context context, @Nullable AttributeSet attributeSet) {
         super(context, attributeSet);
-        this.mMinValue = AudioStats.AUDIO_AMPLITUDE_NONE;
-        this.mMaxValue = AudioStats.AUDIO_AMPLITUDE_NONE;
-        this.mValue = AudioStats.AUDIO_AMPLITUDE_NONE;
+        this.mMinValue = 0.0d;
+        this.mMaxValue = 0.0d;
+        this.mValue = 0.0d;
         this.isSliding = false;
-        this.mStep = AudioStats.AUDIO_AMPLITUDE_NONE;
-        this.mStepCalculated = AudioStats.AUDIO_AMPLITUDE_NONE;
+        this.mStep = 0.0d;
+        this.mStepCalculated = 0.0d;
         this.mRealLowerLimit = -9.223372036854776E18d;
         this.mRealUpperLimit = 9.223372036854776E18d;
-        super.setLayoutDirection(I18nUtil.getInstance().isRTL(context) ? 1 : 0);
+        super/*android.view.View*/.setLayoutDirection(I18nUtil.getInstance().isRTL(context) ? 1 : 0);
         disableStateListAnimatorIfNeeded();
     }
 
@@ -113,15 +113,15 @@ public class ReactSlider extends AppCompatSeekBar {
         this.mAccessibilityIncrements = list;
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void onPopulateAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
-        super.onPopulateAccessibilityEvent(accessibilityEvent);
+        super/*android.view.View*/.onPopulateAccessibilityEvent(accessibilityEvent);
         if (accessibilityEvent.getEventType() == 32768 || (accessibilityEvent.getEventType() == 4 && isAccessibilityFocused())) {
             setupAccessibility((int) this.mValue);
         }
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void announceForAccessibility(CharSequence charSequence) {
         Context context = getContext();
         final AccessibilityManager accessibilityManager = (AccessibilityManager) context.getSystemService("accessibility");
@@ -154,6 +154,7 @@ public class ReactSlider extends AppCompatSeekBar {
         announceForAccessibility(String.format("%s %s", str, strSubstring));
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public double toRealProgress(int i) {
         if (i == getMax()) {
             return this.mMaxValue;
@@ -161,8 +162,9 @@ public class ReactSlider extends AppCompatSeekBar {
         return (((double) i) * getStepValue()) + this.mMinValue;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void updateAll() {
-        if (this.mStep == AudioStats.AUDIO_AMPLITUDE_NONE) {
+        if (this.mStep == 0.0d) {
             this.mStepCalculated = (this.mMaxValue - this.mMinValue) / ((double) DEFAULT_TOTAL_STEPS);
         }
         setMax(getTotalSteps());
@@ -195,6 +197,7 @@ public class ReactSlider extends AppCompatSeekBar {
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void updateValue() {
         double d = this.mValue;
         double d2 = this.mMinValue;
@@ -207,7 +210,7 @@ public class ReactSlider extends AppCompatSeekBar {
 
     private double getStepValue() {
         double d = this.mStep;
-        return d > AudioStats.AUDIO_AMPLITUDE_NONE ? d : this.mStepCalculated;
+        return d > 0.0d ? d : this.mStepCalculated;
     }
 
     private BitmapDrawable getBitmapDrawable(final String str) {
@@ -235,6 +238,7 @@ public class ReactSlider extends AppCompatSeekBar {
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setThumbImage(String str) {
         if (str != null) {
             setThumb(getBitmapDrawable(str));

@@ -1,10 +1,6 @@
 package com.urbanairship.channel;
 
 import androidx.annotation.RestrictTo;
-import androidx.camera.video.AudioStats;
-import ch.qos.logback.core.CoreConstants;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
 import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonExtensionsKt;
 import com.urbanairship.json.JsonList;
@@ -25,8 +21,8 @@ import kotlin.reflect.KClass;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000>\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\t\n\u0002\b\b\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b7\u0018\u0000 \u00162\u00020\u0001:\u0003\u0016\u0017\u0018B\u000f\b\u0004\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\u0013\u0010\u000e\u001a\u00020\u000f2\b\u0010\u0010\u001a\u0004\u0018\u00010\u0011H\u0096\u0002J\b\u0010\u0012\u001a\u00020\u0013H\u0016J\b\u0010\u0014\u001a\u00020\u0015H\u0016R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u0012\u0010\u0005\u001a\u00020\u0006X¤\u0004¢\u0006\u0006\u001a\u0004\b\u0007\u0010\bR\u0012\u0010\t\u001a\u00020\u0003X¤\u0004¢\u0006\u0006\u001a\u0004\b\n\u0010\u000bR\u0012\u0010\f\u001a\u00020\u0006X¤\u0004¢\u0006\u0006\u001a\u0004\b\r\u0010\b\u0082\u0001\u0002\u0019\u001a¨\u0006\u001b"}, m1836d2 = {"Lcom/urbanairship/channel/LiveUpdateMutation;", "Lcom/urbanairship/json/JsonSerializable;", "action", "", "(Ljava/lang/String;)V", "actionTime", "", "getActionTime", "()J", "name", "getName", "()Ljava/lang/String;", "startTime", "getStartTime", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "Companion", "Remove", "Set", "Lcom/urbanairship/channel/LiveUpdateMutation$Remove;", "Lcom/urbanairship/channel/LiveUpdateMutation$Set;", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u0000>\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\t\n\u0002\b\b\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b7\u0018\u0000 \u00162\u00020\u0001:\u0003\u0016\u0017\u0018B\u000f\b\u0004\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\u0013\u0010\u000e\u001a\u00020\u000f2\b\u0010\u0010\u001a\u0004\u0018\u00010\u0011H\u0096\u0002J\b\u0010\u0012\u001a\u00020\u0013H\u0016J\b\u0010\u0014\u001a\u00020\u0015H\u0016R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u0012\u0010\u0005\u001a\u00020\u0006X¤\u0004¢\u0006\u0006\u001a\u0004\b\u0007\u0010\bR\u0012\u0010\t\u001a\u00020\u0003X¤\u0004¢\u0006\u0006\u001a\u0004\b\n\u0010\u000bR\u0012\u0010\f\u001a\u00020\u0006X¤\u0004¢\u0006\u0006\u001a\u0004\b\r\u0010\b\u0082\u0001\u0002\u0019\u001a¨\u0006\u001b"}, d2 = {"Lcom/urbanairship/channel/LiveUpdateMutation;", "Lcom/urbanairship/json/JsonSerializable;", "action", "", "(Ljava/lang/String;)V", "actionTime", "", "getActionTime", "()J", "name", "getName", "()Ljava/lang/String;", "startTime", "getStartTime", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "Companion", "Remove", "Set", "Lcom/urbanairship/channel/LiveUpdateMutation$Remove;", "Lcom/urbanairship/channel/LiveUpdateMutation$Set;", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public abstract class LiveUpdateMutation implements JsonSerializable {
 
@@ -50,7 +46,7 @@ public abstract class LiveUpdateMutation implements JsonSerializable {
         this.action = str;
     }
 
-    @Metadata(m1835d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\t\n\u0002\b\b\u0018\u00002\u00020\u0001B\u001f\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0005¢\u0006\u0002\u0010\u0007R\u0014\u0010\u0006\u001a\u00020\u0005X\u0094\u0004¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0014\u0010\u0002\u001a\u00020\u0003X\u0094\u0004¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0014\u0010\u0004\u001a\u00020\u0005X\u0094\u0004¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\t¨\u0006\r"}, m1836d2 = {"Lcom/urbanairship/channel/LiveUpdateMutation$Set;", "Lcom/urbanairship/channel/LiveUpdateMutation;", "name", "", "startTime", "", "actionTime", "(Ljava/lang/String;JJ)V", "getActionTime", "()J", "getName", "()Ljava/lang/String;", "getStartTime", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\t\n\u0002\b\b\u0018\u00002\u00020\u0001B\u001f\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0005¢\u0006\u0002\u0010\u0007R\u0014\u0010\u0006\u001a\u00020\u0005X\u0094\u0004¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0014\u0010\u0002\u001a\u00020\u0003X\u0094\u0004¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0014\u0010\u0004\u001a\u00020\u0005X\u0094\u0004¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\t¨\u0006\r"}, d2 = {"Lcom/urbanairship/channel/LiveUpdateMutation$Set;", "Lcom/urbanairship/channel/LiveUpdateMutation;", "name", "", "startTime", "", "actionTime", "(Ljava/lang/String;JJ)V", "getActionTime", "()J", "getName", "()Ljava/lang/String;", "getStartTime", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final class Set extends LiveUpdateMutation {
         private final long actionTime;
         private final String name;
@@ -86,7 +82,7 @@ public abstract class LiveUpdateMutation implements JsonSerializable {
         }
     }
 
-    @Metadata(m1835d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\t\n\u0002\b\b\u0018\u00002\u00020\u0001B\u001f\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0005¢\u0006\u0002\u0010\u0007R\u0014\u0010\u0006\u001a\u00020\u0005X\u0094\u0004¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0014\u0010\u0002\u001a\u00020\u0003X\u0094\u0004¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0014\u0010\u0004\u001a\u00020\u0005X\u0094\u0004¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\t¨\u0006\r"}, m1836d2 = {"Lcom/urbanairship/channel/LiveUpdateMutation$Remove;", "Lcom/urbanairship/channel/LiveUpdateMutation;", "name", "", "startTime", "", "actionTime", "(Ljava/lang/String;JJ)V", "getActionTime", "()J", "getName", "()Ljava/lang/String;", "getStartTime", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\t\n\u0002\b\b\u0018\u00002\u00020\u0001B\u001f\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0005¢\u0006\u0002\u0010\u0007R\u0014\u0010\u0006\u001a\u00020\u0005X\u0094\u0004¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\tR\u0014\u0010\u0002\u001a\u00020\u0003X\u0094\u0004¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0014\u0010\u0004\u001a\u00020\u0005X\u0094\u0004¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\t¨\u0006\r"}, d2 = {"Lcom/urbanairship/channel/LiveUpdateMutation$Remove;", "Lcom/urbanairship/channel/LiveUpdateMutation;", "name", "", "startTime", "", "actionTime", "(Ljava/lang/String;JJ)V", "getActionTime", "()J", "getName", "()Ljava/lang/String;", "getStartTime", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final class Remove extends LiveUpdateMutation {
         private final long actionTime;
         private final String name;
@@ -126,12 +122,12 @@ public abstract class LiveUpdateMutation implements JsonSerializable {
     @NotNull
     /* JADX INFO: renamed from: toJsonValue */
     public JsonValue getJsonValue() {
-        JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.m1842to("action", this.action), TuplesKt.m1842to("name", getName()), TuplesKt.m1842to("start_ts_ms", Long.valueOf(getStartTime())), TuplesKt.m1842to("action_ts_ms", Long.valueOf(getActionTime()))).getJsonValue();
+        JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.to("action", this.action), TuplesKt.to("name", getName()), TuplesKt.to("start_ts_ms", Long.valueOf(getStartTime())), TuplesKt.to("action_ts_ms", Long.valueOf(getActionTime()))).getJsonValue();
         Intrinsics.checkNotNullExpressionValue(jsonValue, "toJsonValue(...)");
         return jsonValue;
     }
 
-    @Metadata(m1835d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0080\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\rR\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u000e"}, m1836d2 = {"Lcom/urbanairship/channel/LiveUpdateMutation$Companion;", "", "()V", "ACTION_REMOVE", "", "ACTION_SET", "KEY_ACTION", "KEY_ACTION_TS", "KEY_NAME", "KEY_START_TS", "fromJson", "Lcom/urbanairship/channel/LiveUpdateMutation;", "json", "Lcom/urbanairship/json/JsonMap;", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0080\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\rR\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u000e"}, d2 = {"Lcom/urbanairship/channel/LiveUpdateMutation$Companion;", "", "()V", "ACTION_REMOVE", "", "ACTION_SET", "KEY_ACTION", "KEY_ACTION_TS", "KEY_NAME", "KEY_START_TS", "fromJson", "Lcom/urbanairship/channel/LiveUpdateMutation;", "json", "Lcom/urbanairship/json/JsonMap;", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     @SourceDebugExtension({"SMAP\nLiveUpdateMutation.kt\nKotlin\n*S Kotlin\n*F\n+ 1 LiveUpdateMutation.kt\ncom/urbanairship/channel/LiveUpdateMutation$Companion\n+ 2 JsonExtensions.kt\ncom/urbanairship/json/JsonExtensionsKt\n*L\n1#1,90:1\n44#2,15:91\n44#2,15:106\n44#2,15:121\n44#2,15:136\n*S KotlinDebug\n*F\n+ 1 LiveUpdateMutation.kt\ncom/urbanairship/channel/LiveUpdateMutation$Companion\n*L\n77#1:91,15\n78#1:106,15\n79#1:121,15\n80#1:136,15\n*E\n"})
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
@@ -249,7 +245,7 @@ public abstract class LiveUpdateMutation implements JsonSerializable {
             Intrinsics.checkNotNullParameter(json, "json");
             JsonValue jsonValue5 = json.get("action");
             if (jsonValue5 == null) {
-                throw new JsonException("Missing required field: 'action" + CoreConstants.SINGLE_QUOTE_CHAR);
+                throw new JsonException("Missing required field: 'action'");
             }
             Intrinsics.checkNotNull(jsonValue5);
             KClass orCreateKotlinClass3 = Reflection.getOrCreateKotlinClass(String.class);
@@ -268,15 +264,15 @@ public abstract class LiveUpdateMutation implements JsonSerializable {
             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                 strOptString = (String) Long.valueOf(jsonValue5.getLong(0L));
             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                strOptString = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue5.getLong(0L)));
+                strOptString = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue5.getLong(0L)));
             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                strOptString = (String) Double.valueOf(jsonValue5.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                strOptString = (String) Double.valueOf(jsonValue5.getDouble(0.0d));
             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                strOptString = (String) Float.valueOf(jsonValue5.getFloat(BitmapDescriptorFactory.HUE_RED));
+                strOptString = (String) Float.valueOf(jsonValue5.getFloat(0.0f));
             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.class))) {
                 strOptString = (String) Integer.valueOf(jsonValue5.getInt(0));
             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                strOptString = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue5.getInt(0)));
+                strOptString = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue5.getInt(0)));
             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                 Object objOptList3 = jsonValue5.optList();
                 if (objOptList3 == null) {
@@ -291,7 +287,7 @@ public abstract class LiveUpdateMutation implements JsonSerializable {
                 strOptString = (String) objOptMap3;
             } else {
                 if (!Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                    throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'action" + CoreConstants.SINGLE_QUOTE_CHAR);
+                    throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'action'");
                 }
                 Object jsonValue6 = jsonValue5.getJsonValue();
                 if (jsonValue6 == null) {
@@ -301,7 +297,7 @@ public abstract class LiveUpdateMutation implements JsonSerializable {
             }
             JsonValue jsonValue7 = json.get("name");
             if (jsonValue7 == null) {
-                throw new JsonException("Missing required field: 'name" + CoreConstants.SINGLE_QUOTE_CHAR);
+                throw new JsonException("Missing required field: 'name'");
             }
             Intrinsics.checkNotNull(jsonValue7);
             KClass orCreateKotlinClass4 = Reflection.getOrCreateKotlinClass(String.class);
@@ -321,15 +317,15 @@ public abstract class LiveUpdateMutation implements JsonSerializable {
                         } else {
                             str = "' for field '";
                             if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                str2 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue7.getLong(0L)));
+                                str2 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue7.getLong(0L)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                str2 = (String) Double.valueOf(jsonValue7.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                str2 = (String) Double.valueOf(jsonValue7.getDouble(0.0d));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                str2 = (String) Float.valueOf(jsonValue7.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                str2 = (String) Float.valueOf(jsonValue7.getFloat(0.0f));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                 str2 = (String) Integer.valueOf(jsonValue7.getInt(0));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                str2 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue7.getInt(0)));
+                                str2 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue7.getInt(0)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                 Object objOptList4 = jsonValue7.optList();
                                 if (objOptList4 == null) {
@@ -344,7 +340,7 @@ public abstract class LiveUpdateMutation implements JsonSerializable {
                                 str2 = (String) objOptMap4;
                             } else {
                                 if (!Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                    throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "name" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                    throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "name'");
                                 }
                                 Object jsonValue8 = jsonValue7.getJsonValue();
                                 if (jsonValue8 == null) {
@@ -357,7 +353,7 @@ public abstract class LiveUpdateMutation implements JsonSerializable {
                     }
                     jsonValue = json.get("start_ts_ms");
                     if (jsonValue != null) {
-                        throw new JsonException("Missing required field: 'start_ts_ms" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Missing required field: 'start_ts_ms'");
                     }
                     Intrinsics.checkNotNull(jsonValue);
                     orCreateKotlinClass = Reflection.getOrCreateKotlinClass(Long.class);
@@ -377,15 +373,15 @@ public abstract class LiveUpdateMutation implements JsonSerializable {
                             } else {
                                 str4 = "Missing required field: '";
                                 if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                    l = (Long) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue.getLong(0L)));
+                                    l = (Long) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue.getLong(0L)));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                    l = (Long) Double.valueOf(jsonValue.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                    l = (Long) Double.valueOf(jsonValue.getDouble(0.0d));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                    l = (Long) Float.valueOf(jsonValue.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                    l = (Long) Float.valueOf(jsonValue.getFloat(0.0f));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                     lValueOf = (Long) Integer.valueOf(jsonValue.getInt(0));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                    lValueOf = (Long) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue.getInt(0)));
+                                    lValueOf = (Long) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue.getInt(0)));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                     objOptList = jsonValue.optList();
                                     if (objOptList != null) {
@@ -400,7 +396,7 @@ public abstract class LiveUpdateMutation implements JsonSerializable {
                                     lValueOf = (Long) objOptMap;
                                 } else {
                                     if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                        throw new JsonException("Invalid type '" + Long.class.getSimpleName() + str + "start_ts_ms" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                        throw new JsonException("Invalid type '" + Long.class.getSimpleName() + str + "start_ts_ms'");
                                     }
                                     jsonValue2 = jsonValue.getJsonValue();
                                     if (jsonValue2 != null) {
@@ -413,7 +409,7 @@ public abstract class LiveUpdateMutation implements JsonSerializable {
                             jLongValue = lValueOf.longValue();
                             jsonValue3 = json.get("action_ts_ms");
                             if (jsonValue3 != null) {
-                                throw new JsonException(str4 + "action_ts_ms" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException(str4 + "action_ts_ms'");
                             }
                             Intrinsics.checkNotNull(jsonValue3);
                             orCreateKotlinClass2 = Reflection.getOrCreateKotlinClass(Long.class);
@@ -434,15 +430,15 @@ public abstract class LiveUpdateMutation implements JsonSerializable {
                             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                                 lValueOf2 = Long.valueOf(jsonValue3.getLong(0L));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                lValueOf2 = (Long) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue3.getLong(0L)));
+                                lValueOf2 = (Long) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue3.getLong(0L)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                lValueOf2 = (Long) Double.valueOf(jsonValue3.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                lValueOf2 = (Long) Double.valueOf(jsonValue3.getDouble(0.0d));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                lValueOf2 = (Long) Float.valueOf(jsonValue3.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                lValueOf2 = (Long) Float.valueOf(jsonValue3.getFloat(0.0f));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                 lValueOf2 = (Long) Integer.valueOf(jsonValue3.getInt(0));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                lValueOf2 = (Long) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue3.getInt(0)));
+                                lValueOf2 = (Long) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue3.getInt(0)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                 objOptList2 = jsonValue3.optList();
                                 if (objOptList2 != null) {
@@ -457,7 +453,7 @@ public abstract class LiveUpdateMutation implements JsonSerializable {
                                 lValueOf2 = (Long) objOptMap2;
                             } else {
                                 if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                    throw new JsonException("Invalid type '" + Long.class.getSimpleName() + str + "action_ts_ms" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                    throw new JsonException("Invalid type '" + Long.class.getSimpleName() + str + "action_ts_ms'");
                                 }
                                 jsonValue4 = jsonValue3.getJsonValue();
                                 if (jsonValue4 != null) {
@@ -485,7 +481,7 @@ public abstract class LiveUpdateMutation implements JsonSerializable {
                     jLongValue = lValueOf.longValue();
                     jsonValue3 = json.get("action_ts_ms");
                     if (jsonValue3 != null) {
-                        throw new JsonException(str4 + "action_ts_ms" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException(str4 + "action_ts_ms'");
                     }
                     Intrinsics.checkNotNull(jsonValue3);
                     orCreateKotlinClass2 = Reflection.getOrCreateKotlinClass(Long.class);
@@ -506,15 +502,15 @@ public abstract class LiveUpdateMutation implements JsonSerializable {
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                         lValueOf2 = Long.valueOf(jsonValue3.getLong(0L));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                        lValueOf2 = (Long) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue3.getLong(0L)));
+                        lValueOf2 = (Long) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue3.getLong(0L)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        lValueOf2 = (Long) Double.valueOf(jsonValue3.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        lValueOf2 = (Long) Double.valueOf(jsonValue3.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                        lValueOf2 = (Long) Float.valueOf(jsonValue3.getFloat(BitmapDescriptorFactory.HUE_RED));
+                        lValueOf2 = (Long) Float.valueOf(jsonValue3.getFloat(0.0f));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class))) {
                         lValueOf2 = (Long) Integer.valueOf(jsonValue3.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                        lValueOf2 = (Long) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue3.getInt(0)));
+                        lValueOf2 = (Long) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue3.getInt(0)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                         objOptList2 = jsonValue3.optList();
                         if (objOptList2 != null) {
@@ -529,7 +525,7 @@ public abstract class LiveUpdateMutation implements JsonSerializable {
                         lValueOf2 = (Long) objOptMap2;
                     } else {
                         if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                            throw new JsonException("Invalid type '" + Long.class.getSimpleName() + str + "action_ts_ms" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Invalid type '" + Long.class.getSimpleName() + str + "action_ts_ms'");
                         }
                         jsonValue4 = jsonValue3.getJsonValue();
                         if (jsonValue4 != null) {
@@ -555,7 +551,7 @@ public abstract class LiveUpdateMutation implements JsonSerializable {
             str = "' for field '";
             jsonValue = json.get("start_ts_ms");
             if (jsonValue != null) {
-                throw new JsonException("Missing required field: 'start_ts_ms" + CoreConstants.SINGLE_QUOTE_CHAR);
+                throw new JsonException("Missing required field: 'start_ts_ms'");
             }
             Intrinsics.checkNotNull(jsonValue);
             orCreateKotlinClass = Reflection.getOrCreateKotlinClass(Long.class);
@@ -575,15 +571,15 @@ public abstract class LiveUpdateMutation implements JsonSerializable {
                     } else {
                         str4 = "Missing required field: '";
                         if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                            l = (Long) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue.getLong(0L)));
+                            l = (Long) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue.getLong(0L)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                            l = (Long) Double.valueOf(jsonValue.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                            l = (Long) Double.valueOf(jsonValue.getDouble(0.0d));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                            l = (Long) Float.valueOf(jsonValue.getFloat(BitmapDescriptorFactory.HUE_RED));
+                            l = (Long) Float.valueOf(jsonValue.getFloat(0.0f));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
                             lValueOf = (Long) Integer.valueOf(jsonValue.getInt(0));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                            lValueOf = (Long) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue.getInt(0)));
+                            lValueOf = (Long) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue.getInt(0)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                             objOptList = jsonValue.optList();
                             if (objOptList != null) {
@@ -598,7 +594,7 @@ public abstract class LiveUpdateMutation implements JsonSerializable {
                             lValueOf = (Long) objOptMap;
                         } else {
                             if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                throw new JsonException("Invalid type '" + Long.class.getSimpleName() + str + "start_ts_ms" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException("Invalid type '" + Long.class.getSimpleName() + str + "start_ts_ms'");
                             }
                             jsonValue2 = jsonValue.getJsonValue();
                             if (jsonValue2 != null) {
@@ -611,7 +607,7 @@ public abstract class LiveUpdateMutation implements JsonSerializable {
                     jLongValue = lValueOf.longValue();
                     jsonValue3 = json.get("action_ts_ms");
                     if (jsonValue3 != null) {
-                        throw new JsonException(str4 + "action_ts_ms" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException(str4 + "action_ts_ms'");
                     }
                     Intrinsics.checkNotNull(jsonValue3);
                     orCreateKotlinClass2 = Reflection.getOrCreateKotlinClass(Long.class);
@@ -632,15 +628,15 @@ public abstract class LiveUpdateMutation implements JsonSerializable {
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                         lValueOf2 = Long.valueOf(jsonValue3.getLong(0L));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                        lValueOf2 = (Long) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue3.getLong(0L)));
+                        lValueOf2 = (Long) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue3.getLong(0L)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        lValueOf2 = (Long) Double.valueOf(jsonValue3.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        lValueOf2 = (Long) Double.valueOf(jsonValue3.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                        lValueOf2 = (Long) Float.valueOf(jsonValue3.getFloat(BitmapDescriptorFactory.HUE_RED));
+                        lValueOf2 = (Long) Float.valueOf(jsonValue3.getFloat(0.0f));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class))) {
                         lValueOf2 = (Long) Integer.valueOf(jsonValue3.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                        lValueOf2 = (Long) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue3.getInt(0)));
+                        lValueOf2 = (Long) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue3.getInt(0)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                         objOptList2 = jsonValue3.optList();
                         if (objOptList2 != null) {
@@ -655,7 +651,7 @@ public abstract class LiveUpdateMutation implements JsonSerializable {
                         lValueOf2 = (Long) objOptMap2;
                     } else {
                         if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                            throw new JsonException("Invalid type '" + Long.class.getSimpleName() + str + "action_ts_ms" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Invalid type '" + Long.class.getSimpleName() + str + "action_ts_ms'");
                         }
                         jsonValue4 = jsonValue3.getJsonValue();
                         if (jsonValue4 != null) {
@@ -683,7 +679,7 @@ public abstract class LiveUpdateMutation implements JsonSerializable {
             jLongValue = lValueOf.longValue();
             jsonValue3 = json.get("action_ts_ms");
             if (jsonValue3 != null) {
-                throw new JsonException(str4 + "action_ts_ms" + CoreConstants.SINGLE_QUOTE_CHAR);
+                throw new JsonException(str4 + "action_ts_ms'");
             }
             Intrinsics.checkNotNull(jsonValue3);
             orCreateKotlinClass2 = Reflection.getOrCreateKotlinClass(Long.class);
@@ -704,15 +700,15 @@ public abstract class LiveUpdateMutation implements JsonSerializable {
             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                 lValueOf2 = Long.valueOf(jsonValue3.getLong(0L));
             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                lValueOf2 = (Long) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue3.getLong(0L)));
+                lValueOf2 = (Long) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue3.getLong(0L)));
             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                lValueOf2 = (Long) Double.valueOf(jsonValue3.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                lValueOf2 = (Long) Double.valueOf(jsonValue3.getDouble(0.0d));
             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                lValueOf2 = (Long) Float.valueOf(jsonValue3.getFloat(BitmapDescriptorFactory.HUE_RED));
+                lValueOf2 = (Long) Float.valueOf(jsonValue3.getFloat(0.0f));
             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class))) {
                 lValueOf2 = (Long) Integer.valueOf(jsonValue3.getInt(0));
             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                lValueOf2 = (Long) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue3.getInt(0)));
+                lValueOf2 = (Long) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue3.getInt(0)));
             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                 objOptList2 = jsonValue3.optList();
                 if (objOptList2 != null) {
@@ -727,7 +723,7 @@ public abstract class LiveUpdateMutation implements JsonSerializable {
                 lValueOf2 = (Long) objOptMap2;
             } else {
                 if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                    throw new JsonException("Invalid type '" + Long.class.getSimpleName() + str + "action_ts_ms" + CoreConstants.SINGLE_QUOTE_CHAR);
+                    throw new JsonException("Invalid type '" + Long.class.getSimpleName() + str + "action_ts_ms'");
                 }
                 jsonValue4 = jsonValue3.getJsonValue();
                 if (jsonValue4 != null) {

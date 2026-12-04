@@ -6,9 +6,11 @@ import com.google.common.base.CharMatcher;
 import com.google.common.base.MoreObjects;
 import com.google.common.base.Preconditions;
 import com.google.common.hash.Hashing;
-import com.google.common.p036io.ByteStreams;
+import com.google.common.io.ByteStreams;
 import com.google.common.primitives.Ints;
+import com.google.common.primitives.UnsignedBytes;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
+import com.microsoft.appcenter.Constants;
 import java.math.BigInteger;
 import java.net.Inet4Address;
 import java.net.Inet6Address;
@@ -19,14 +21,13 @@ import java.util.Arrays;
 import java.util.Locale;
 import java.util.Objects;
 import javax.annotation.CheckForNull;
-import kotlin.UShort;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @J2ktIncompatible
 @GwtIncompatible
 public final class InetAddresses {
-    private static final CharMatcher IPV4_DELIMITER_MATCHER = CharMatcher.m1486is('.');
-    private static final CharMatcher IPV6_DELIMITER_MATCHER = CharMatcher.m1486is(':');
+    private static final CharMatcher IPV4_DELIMITER_MATCHER = CharMatcher.is('.');
+    private static final CharMatcher IPV6_DELIMITER_MATCHER = CharMatcher.is(':');
     private static final Inet4Address LOOPBACK4 = (Inet4Address) forString("127.0.0.1");
     private static final Inet4Address ANY4 = (Inet4Address) forString("0.0.0.0");
 
@@ -179,7 +180,7 @@ public final class InetAddresses {
         if (bArrTextToNumericFormatV4 == null) {
             return null;
         }
-        return strSubstring + Integer.toHexString(((bArrTextToNumericFormatV4[0] & 255) << 8) | (bArrTextToNumericFormatV4[1] & 255)) + ":" + Integer.toHexString((bArrTextToNumericFormatV4[3] & 255) | ((bArrTextToNumericFormatV4[2] & 255) << 8));
+        return strSubstring + Integer.toHexString(((bArrTextToNumericFormatV4[0] & UnsignedBytes.MAX_VALUE) << 8) | (bArrTextToNumericFormatV4[1] & UnsignedBytes.MAX_VALUE)) + Constants.COMMON_SCHEMA_PREFIX_SEPARATOR + Integer.toHexString((bArrTextToNumericFormatV4[3] & UnsignedBytes.MAX_VALUE) | ((bArrTextToNumericFormatV4[2] & UnsignedBytes.MAX_VALUE) << 8));
     }
 
     private static byte parseOctet(String str, int i, int i2) {
@@ -392,7 +393,7 @@ public final class InetAddresses {
         Preconditions.checkArgument(isTeredoAddress(inet6Address), "Address '%s' is not a Teredo address.", toAddrString(inet6Address));
         byte[] address = inet6Address.getAddress();
         Inet4Address inet4Address = getInet4Address(Arrays.copyOfRange(address, 4, 8));
-        int i = ByteStreams.newDataInput(address, 8).readShort() & UShort.MAX_VALUE;
+        int i = ByteStreams.newDataInput(address, 8).readShort() & 65535;
         int i2 = 65535 & (~ByteStreams.newDataInput(address, 10).readShort());
         byte[] bArrCopyOfRange = Arrays.copyOfRange(address, 12, 16);
         for (int i3 = 0; i3 < bArrCopyOfRange.length; i3++) {

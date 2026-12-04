@@ -5,7 +5,7 @@ import com.google.maps.android.data.LineString;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class KmlLineString extends LineString {
     private final ArrayList mAltitudes;
 

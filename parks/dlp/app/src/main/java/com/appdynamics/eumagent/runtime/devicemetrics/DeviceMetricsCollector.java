@@ -7,29 +7,28 @@ import android.content.IntentFilter;
 import android.os.Environment;
 import android.os.PowerManager;
 import android.os.StatFs;
-import androidx.camera.video.AudioStats;
+import ch.qos.logback.core.util.FileSize;
 import com.appdynamics.eumagent.runtime.logging.ADLog;
-import com.appdynamics.eumagent.runtime.p192private.C2061ak;
-import com.appdynamics.eumagent.runtime.p192private.C2063am;
-import com.appdynamics.eumagent.runtime.p192private.C2138q;
-import com.disney.p026id.android.tracker.OneIDTracker;
+import com.appdynamics.eumagent.runtime.p000private.ak;
+import com.appdynamics.eumagent.runtime.p000private.am;
+import com.appdynamics.eumagent.runtime.p000private.q;
 import java.util.Timer;
 import java.util.TimerTask;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class DeviceMetricsCollector {
     private Context applicationContext;
-    private C2138q configurationManager;
+    private q configurationManager;
     private Boolean currentChargingState;
     private Integer currentCollectionFrequencyInMinutes;
     private Boolean currentPowerState;
-    private C2063am eventBus;
+    private am eventBus;
 
-    public DeviceMetricsCollector(C2138q c2138q, Context context, C2063am c2063am) {
+    public DeviceMetricsCollector(q qVar, Context context, am amVar) {
         this.applicationContext = context;
-        this.configurationManager = c2138q;
-        this.eventBus = c2063am;
-        Integer num = c2138q.f902a.f918m;
+        this.configurationManager = qVar;
+        this.eventBus = amVar;
+        Integer num = qVar.a.m;
         Integer numValueOf = Integer.valueOf(num != null ? num.intValue() : 2);
         this.currentCollectionFrequencyInMinutes = numValueOf;
         this.currentChargingState = null;
@@ -38,10 +37,10 @@ public class DeviceMetricsCollector {
         ADLog.logInfo("Device Metrics system initialized");
     }
 
-    public DeviceMetricsCollector(C2138q c2138q, Context context) {
+    public DeviceMetricsCollector(q qVar, Context context) {
         this.applicationContext = context;
-        this.configurationManager = c2138q;
-        Integer num = c2138q.f902a.f918m;
+        this.configurationManager = qVar;
+        Integer num = qVar.a.m;
         this.currentCollectionFrequencyInMinutes = Integer.valueOf(num != null ? num.intValue() : 2);
         this.currentChargingState = null;
         this.currentPowerState = null;
@@ -49,29 +48,28 @@ public class DeviceMetricsCollector {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void scheduleAndRunCollection(Integer num) {
-        new Timer().scheduleAtFixedRate(new C2049a(this, (byte) 0), 0L, num.intValue() * OneIDTracker.CONTEXT_TIMEOUT_MILLI_SEC);
+        new Timer().scheduleAtFixedRate(new a(this, (byte) 0), 0L, num.intValue() * 60000);
     }
 
-    /* JADX INFO: renamed from: com.appdynamics.eumagent.runtime.devicemetrics.DeviceMetricsCollector$a */
-    class C2049a extends TimerTask {
-        private C2049a() {
+    class a extends TimerTask {
+        private a() {
         }
 
-        /* synthetic */ C2049a(DeviceMetricsCollector deviceMetricsCollector, byte b) {
+        /* synthetic */ a(DeviceMetricsCollector deviceMetricsCollector, byte b) {
             this();
         }
 
         @Override // java.util.TimerTask, java.lang.Runnable
         public final void run() {
-            DeviceMetricsCollector.this.eventBus.m562a(DeviceMetricsCollector.this.populateDeviceMetricsEvent());
-            Integer num = DeviceMetricsCollector.this.configurationManager.f902a.f918m;
+            DeviceMetricsCollector.this.eventBus.a(DeviceMetricsCollector.this.populateDeviceMetricsEvent());
+            Integer num = DeviceMetricsCollector.this.configurationManager.a.m;
             if ((num != null ? num.intValue() : 2) != DeviceMetricsCollector.this.currentCollectionFrequencyInMinutes.intValue()) {
                 if (!cancel()) {
                     ADLog.logAgentError("Failed to reschedule device metrics resource consumption task");
                     return;
                 }
                 DeviceMetricsCollector deviceMetricsCollector = DeviceMetricsCollector.this;
-                Integer num2 = deviceMetricsCollector.configurationManager.f902a.f918m;
+                Integer num2 = deviceMetricsCollector.configurationManager.a.m;
                 deviceMetricsCollector.currentCollectionFrequencyInMinutes = Integer.valueOf(num2 != null ? num2.intValue() : 2);
                 DeviceMetricsCollector deviceMetricsCollector2 = DeviceMetricsCollector.this;
                 deviceMetricsCollector2.scheduleAndRunCollection(deviceMetricsCollector2.currentCollectionFrequencyInMinutes);
@@ -139,7 +137,7 @@ public class DeviceMetricsCollector {
         } catch (Exception e2) {
             e2.printStackTrace();
             ADLog.logAgentError("Unable to retrieve battery capacity", e2);
-            return Double.valueOf(AudioStats.AUDIO_AMPLITUDE_NONE);
+            return Double.valueOf(0.0d);
         }
     }
 
@@ -181,86 +179,86 @@ public class DeviceMetricsCollector {
     }
 
     public Boolean shouldCollectStorageDeviceSpecification() {
-        Boolean bool = this.configurationManager.f902a.f916k;
+        Boolean bool = this.configurationManager.a.k;
         return Boolean.valueOf(bool != null ? bool.booleanValue() : false);
     }
 
     public Boolean shouldCollectBatteryDeviceSpecification() {
-        Boolean bool = this.configurationManager.f902a.f917l;
+        Boolean bool = this.configurationManager.a.l;
         return Boolean.valueOf(bool != null ? bool.booleanValue() : false);
     }
 
     public Boolean shouldCollectMemoryDeviceSpecification() {
-        Boolean bool = this.configurationManager.f902a.f915j;
+        Boolean bool = this.configurationManager.a.j;
         return Boolean.valueOf(bool != null ? bool.booleanValue() : false);
     }
 
     public static long byteToMBytes(long j) {
-        return j / 1048576;
+        return j / FileSize.MB_COEFFICIENT;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public C2061ak populateDeviceMetricsEvent() {
-        C2061ak.a aVar = new C2061ak.a();
+    public ak populateDeviceMetricsEvent() {
+        ak.a aVar = new ak.a();
         Long availableDiskSpaceInMegaBytes = getAvailableDiskSpaceInMegaBytes();
         Long availableMemoryInMegaBytes = getAvailableMemoryInMegaBytes();
         Integer batteryLevel = getBatteryLevel();
         Boolean chargingState = getChargingState();
         Boolean powerMode = getPowerMode();
-        Boolean bool = this.configurationManager.f902a.f916k;
+        Boolean bool = this.configurationManager.a.k;
         if (bool != null ? bool.booleanValue() : false) {
             Long totalDiskSpaceInMegaBytes = getTotalDiskSpaceInMegaBytes();
             if (availableDiskSpaceInMegaBytes != null && totalDiskSpaceInMegaBytes != null) {
                 Double dValueOf = Double.valueOf((availableDiskSpaceInMegaBytes.doubleValue() / totalDiskSpaceInMegaBytes.doubleValue()) * 100.0d);
-                Integer num = this.configurationManager.f902a.f921p;
+                Integer num = this.configurationManager.a.p;
                 int iIntValue = num != null ? num.intValue() : 90;
                 int iIntValue2 = 100 - dValueOf.intValue();
                 Integer numValueOf = Integer.valueOf(iIntValue2);
                 if (iIntValue2 >= iIntValue && iIntValue2 >= 0 && iIntValue2 <= 100) {
-                    aVar.f527b = numValueOf;
+                    aVar.b = numValueOf;
                 }
             }
         }
-        Boolean bool2 = this.configurationManager.f902a.f915j;
+        Boolean bool2 = this.configurationManager.a.j;
         if (bool2 != null ? bool2.booleanValue() : false) {
             Long totalMemoryInMegaBytes = getTotalMemoryInMegaBytes();
             if (availableMemoryInMegaBytes != null && totalMemoryInMegaBytes != null) {
                 Double dValueOf2 = Double.valueOf((getAvailableMemoryInMegaBytes().doubleValue() / getTotalMemoryInMegaBytes().doubleValue()) * 100.0d);
-                Integer num2 = this.configurationManager.f902a.f919n;
+                Integer num2 = this.configurationManager.a.n;
                 int iIntValue3 = num2 != null ? num2.intValue() : 90;
                 int iIntValue4 = 100 - dValueOf2.intValue();
                 Integer numValueOf2 = Integer.valueOf(iIntValue4);
                 if (iIntValue4 >= iIntValue3 && iIntValue4 >= 0 && iIntValue4 <= 100) {
-                    aVar.f526a = numValueOf2;
+                    aVar.a = numValueOf2;
                 }
             }
         }
-        Boolean bool3 = this.configurationManager.f902a.f917l;
+        Boolean bool3 = this.configurationManager.a.l;
         if (bool3 != null ? bool3.booleanValue() : false) {
             if (batteryLevel != null) {
                 int iIntValue5 = batteryLevel.intValue();
-                Integer num3 = this.configurationManager.f902a.f920o;
+                Integer num3 = this.configurationManager.a.o;
                 if (iIntValue5 <= 100 - (num3 != null ? num3.intValue() : 90)) {
-                    aVar.f528c = Integer.valueOf(100 - batteryLevel.intValue());
+                    aVar.c = Integer.valueOf(100 - batteryLevel.intValue());
                 }
             }
             if (chargingState != this.currentChargingState || chargingState.booleanValue()) {
                 this.currentChargingState = chargingState;
-                aVar.f529d = chargingState;
+                aVar.d = chargingState;
             }
             if (powerMode != this.currentPowerState || powerMode.booleanValue()) {
                 this.currentPowerState = powerMode;
-                aVar.f530e = powerMode;
+                aVar.e = powerMode;
             }
         }
-        aVar.f531f = this.applicationContext;
-        C2061ak c2061ak = new C2061ak();
-        c2061ak.f520i = aVar.f526a;
-        c2061ak.f521j = aVar.f527b;
-        c2061ak.f522k = aVar.f528c;
-        c2061ak.f523l = aVar.f529d;
-        c2061ak.f524m = aVar.f530e;
-        c2061ak.f525n = aVar.f531f;
-        return c2061ak;
+        aVar.f = this.applicationContext;
+        ak akVar = new ak();
+        akVar.i = aVar.a;
+        akVar.j = aVar.b;
+        akVar.k = aVar.c;
+        akVar.l = aVar.d;
+        akVar.m = aVar.e;
+        akVar.n = aVar.f;
+        return akVar;
     }
 }

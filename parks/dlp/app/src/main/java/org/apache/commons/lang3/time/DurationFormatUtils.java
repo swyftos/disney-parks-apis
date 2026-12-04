@@ -1,7 +1,5 @@
 package org.apache.commons.lang3.time;
 
-import androidx.exifinterface.media.ExifInterface;
-import androidx.media3.exoplayer.upstream.CmcdData;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -14,7 +12,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Strings;
 import org.apache.commons.lang3.Validate;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class DurationFormatUtils {
     public static final String ISO_EXTENDED_FORMAT_PATTERN = "'P'yyyy'Y'M'M'd'DT'H'H'm'M's.SSS'S'";
 
@@ -151,7 +149,7 @@ public class DurationFormatUtils {
                         if (!z4 || !z3) {
                             sb.append(paddedValue(j5, z, count));
                         }
-                    } else if (value.equals(CmcdData.Factory.STREAMING_FORMAT_SS)) {
+                    } else if (value.equals("s")) {
                         boolean z9 = j6 == 0;
                         if (!z4 || !z9) {
                             sb.append(paddedValue(j6, z, count));
@@ -159,7 +157,7 @@ public class DurationFormatUtils {
                         z5 = z9;
                         z2 = true;
                         z7 = true;
-                    } else if (value.equals(ExifInterface.LATITUDE_SOUTH)) {
+                    } else if (value.equals("S")) {
                         sb = sb;
                         boolean z10 = j7 == 0;
                         if (z4 && z10) {
@@ -226,28 +224,28 @@ public class DurationFormatUtils {
         Validate.inclusiveBetween(0L, Long.MAX_VALUE, j, "durationMillis must not be negative");
         Token[] tokenArrLexx = lexx(str);
         if (Token.containsTokenWithValue(tokenArrLexx, "d")) {
-            long j8 = j / 86400000;
-            j2 = j - (86400000 * j8);
+            long j8 = j / DateUtils.MILLIS_PER_DAY;
+            j2 = j - (DateUtils.MILLIS_PER_DAY * j8);
             j3 = j8;
         } else {
             j2 = j;
             j3 = 0;
         }
         if (Token.containsTokenWithValue(tokenArrLexx, "H")) {
-            long j9 = j2 / 3600000;
-            j2 -= 3600000 * j9;
+            long j9 = j2 / DateUtils.MILLIS_PER_HOUR;
+            j2 -= DateUtils.MILLIS_PER_HOUR * j9;
             j4 = j9;
         } else {
             j4 = 0;
         }
         if (Token.containsTokenWithValue(tokenArrLexx, "m")) {
-            long j10 = j2 / 60000;
-            j2 -= 60000 * j10;
+            long j10 = j2 / DateUtils.MILLIS_PER_MINUTE;
+            j2 -= DateUtils.MILLIS_PER_MINUTE * j10;
             j5 = j10;
         } else {
             j5 = 0;
         }
-        if (Token.containsTokenWithValue(tokenArrLexx, CmcdData.Factory.STREAMING_FORMAT_SS)) {
+        if (Token.containsTokenWithValue(tokenArrLexx, "s")) {
             long j11 = j2 / 1000;
             j7 = j2 - (1000 * j11);
             j6 = j11;
@@ -269,8 +267,8 @@ public class DurationFormatUtils {
     public static String formatDurationWords(long j, boolean z, boolean z2) {
         String duration = formatDuration(j, "d' days 'H' hours 'm' minutes 's' seconds'");
         if (z) {
-            duration = " " + duration;
-            Strings strings = Strings.f3987CS;
+            duration = StringUtils.SPACE + duration;
+            Strings strings = Strings.CS;
             String strReplaceOnce = strings.replaceOnce(duration, " 0 days", "");
             if (strReplaceOnce.length() != duration.length()) {
                 String strReplaceOnce2 = strings.replaceOnce(strReplaceOnce, " 0 hours", "");
@@ -281,7 +279,7 @@ public class DurationFormatUtils {
             }
         }
         if (z2) {
-            Strings strings2 = Strings.f3987CS;
+            Strings strings2 = Strings.CS;
             String strReplaceOnce3 = strings2.replaceOnce(duration, " 0 seconds", "");
             if (strReplaceOnce3.length() != duration.length()) {
                 duration = strings2.replaceOnce(strReplaceOnce3, " 0 minutes", "");
@@ -295,8 +293,8 @@ public class DurationFormatUtils {
                 }
             }
         }
-        String str = " " + duration;
-        Strings strings3 = Strings.f3987CS;
+        String str = StringUtils.SPACE + duration;
+        Strings strings3 = Strings.CS;
         return strings3.replaceOnce(strings3.replaceOnce(strings3.replaceOnce(strings3.replaceOnce(str, " 1 seconds", " 1 second"), " 1 minutes", " 1 minute"), " 1 hours", " 1 hour"), " 1 days", " 1 day").trim();
     }
 
@@ -391,7 +389,7 @@ public class DurationFormatUtils {
             i2 += i3 * 60;
             i3 = 0;
         }
-        if (Token.containsTokenWithValue(tokenArrLexx, CmcdData.Factory.STREAMING_FORMAT_SS)) {
+        if (Token.containsTokenWithValue(tokenArrLexx, "s")) {
             j3 = j4;
             i = i2;
         } else {
@@ -422,7 +420,7 @@ public class DurationFormatUtils {
                     } else if (cCharAt == 'M') {
                         str2 = "M";
                     } else if (cCharAt == 'S') {
-                        str2 = ExifInterface.LATITUDE_SOUTH;
+                        str2 = "S";
                     } else if (cCharAt != '[') {
                         if (cCharAt == ']') {
                             if (!z2) {
@@ -434,7 +432,7 @@ public class DurationFormatUtils {
                         } else if (cCharAt == 'm') {
                             str2 = "m";
                         } else if (cCharAt == 's') {
-                            str2 = CmcdData.Factory.STREAMING_FORMAT_SS;
+                            str2 = "s";
                         } else if (cCharAt == 'y') {
                             str2 = "y";
                         } else {

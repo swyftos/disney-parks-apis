@@ -8,7 +8,7 @@ import androidx.annotation.Nullable;
 import androidx.annotation.UiThread;
 import androidx.annotation.WorkerThread;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class AsyncListUtil<T> {
     boolean mAllowScrollHints;
     private final ThreadUtil.BackgroundCallback mBackgroundCallback;

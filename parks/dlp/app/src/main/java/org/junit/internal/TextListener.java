@@ -1,6 +1,5 @@
 package org.junit.internal;
 
-import androidx.media3.exoplayer.upstream.CmcdData;
 import java.io.PrintStream;
 import java.text.NumberFormat;
 import java.util.Iterator;
@@ -10,7 +9,7 @@ import org.junit.runner.Result;
 import org.junit.runner.notification.Failure;
 import org.junit.runner.notification.RunListener;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class TextListener extends RunListener {
     private final PrintStream writer;
 
@@ -85,7 +84,7 @@ public class TextListener extends RunListener {
             sb.append(" (");
             sb.append(result.getRunCount());
             sb.append(" test");
-            sb.append(result.getRunCount() == 1 ? "" : CmcdData.Factory.STREAMING_FORMAT_SS);
+            sb.append(result.getRunCount() == 1 ? "" : "s");
             sb.append(")");
             writer.println(sb.toString());
         } else {

@@ -5,9 +5,8 @@ import android.content.res.TypedArray;
 import android.util.AttributeSet;
 import android.view.View;
 import android.view.ViewParent;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public abstract class VirtualLayout extends ConstraintHelper {
     private boolean mApplyElevationOnAttach;
     private boolean mApplyVisibilityOnAttach;
@@ -60,7 +59,7 @@ public abstract class VirtualLayout extends ConstraintHelper {
                         if (this.mApplyVisibilityOnAttach) {
                             viewById.setVisibility(visibility);
                         }
-                        if (this.mApplyElevationOnAttach && elevation > BitmapDescriptorFactory.HUE_RED) {
+                        if (this.mApplyElevationOnAttach && elevation > 0.0f) {
                             viewById.setTranslationZ(viewById.getTranslationZ() + elevation);
                         }
                     }

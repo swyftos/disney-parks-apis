@@ -2,12 +2,12 @@ package androidx.media3.extractor.metadata.scte35;
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.util.ParsableByteArray;
 import androidx.media3.common.util.TimestampAdjuster;
 import androidx.media3.common.util.UnstableApi;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class TimeSignalCommand extends SpliceCommand {
     public static final Parcelable.Creator<TimeSignalCommand> CREATOR = new Parcelable.Creator() { // from class: androidx.media3.extractor.metadata.scte35.TimeSignalCommand.1
@@ -36,7 +36,7 @@ public final class TimeSignalCommand extends SpliceCommand {
 
     static long parseSpliceTime(ParsableByteArray parsableByteArray, long j) {
         long unsignedByte = parsableByteArray.readUnsignedByte();
-        return (128 & unsignedByte) != 0 ? 8589934591L & ((((unsignedByte & 1) << 32) | parsableByteArray.readUnsignedInt()) + j) : C0740C.TIME_UNSET;
+        return (128 & unsignedByte) != 0 ? 8589934591L & ((((unsignedByte & 1) << 32) | parsableByteArray.readUnsignedInt()) + j) : C.TIME_UNSET;
     }
 
     @Override // androidx.media3.extractor.metadata.scte35.SpliceCommand

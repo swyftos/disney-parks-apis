@@ -19,9 +19,8 @@ import java.lang.annotation.RetentionPolicy;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
-import okhttp3.internal.p166ws.WebSocketProtocol;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @SuppressLint({"BanParcelableUsage"})
 @RestrictTo({RestrictTo.Scope.LIBRARY})
 @UnstableApi
@@ -135,7 +134,7 @@ public final class PlaybackStateCompat implements Parcelable {
 
     public static int toKeyCode(long j) {
         if (j == 4) {
-            return WebSocketProtocol.PAYLOAD_SHORT;
+            return 126;
         }
         if (j == 2) {
             return 127;
@@ -172,7 +171,7 @@ public final class PlaybackStateCompat implements Parcelable {
         this.mErrorCode = i2;
         this.mErrorMessage = charSequence;
         this.mUpdateTime = j4;
-        this.mCustomActions = list == null ? ImmutableList.m1516of() : new ArrayList(list);
+        this.mCustomActions = list == null ? ImmutableList.of() : new ArrayList(list);
         this.mActiveItemId = j5;
         this.mExtras = bundle;
     }
@@ -185,8 +184,8 @@ public final class PlaybackStateCompat implements Parcelable {
         this.mBufferedPosition = parcel.readLong();
         this.mActions = parcel.readLong();
         this.mErrorMessage = (CharSequence) TextUtils.CHAR_SEQUENCE_CREATOR.createFromParcel(parcel);
-        List listCreateTypedArrayList = parcel.createTypedArrayList(CustomAction.CREATOR);
-        this.mCustomActions = listCreateTypedArrayList == null ? ImmutableList.m1516of() : listCreateTypedArrayList;
+        ImmutableList immutableListCreateTypedArrayList = parcel.createTypedArrayList(CustomAction.CREATOR);
+        this.mCustomActions = immutableListCreateTypedArrayList == null ? ImmutableList.of() : immutableListCreateTypedArrayList;
         this.mActiveItemId = parcel.readLong();
         this.mExtras = parcel.readBundle(MediaSessionCompat.class.getClassLoader());
         this.mErrorCode = parcel.readInt();

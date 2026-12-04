@@ -9,7 +9,7 @@ import org.hamcrest.Matcher;
 import org.hamcrest.TypeSafeMatcher;
 import org.hamcrest.core.IsEqual;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class IsArrayContainingInAnyOrder<E> extends TypeSafeMatcher<E[]> {
     private final IsIterableContainingInAnyOrder iterableMatcher;
     private final Collection matchers;

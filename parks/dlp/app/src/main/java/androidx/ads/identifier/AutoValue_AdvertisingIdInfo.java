@@ -1,22 +1,20 @@
 package androidx.ads.identifier;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class AutoValue_AdvertisingIdInfo extends AdvertisingIdInfo {
-
-    /* JADX INFO: renamed from: id */
-    private final String f0id;
+    private final String id;
     private final boolean limitAdTrackingEnabled;
     private final String providerPackageName;
 
     private AutoValue_AdvertisingIdInfo(String str, String str2, boolean z) {
-        this.f0id = str;
+        this.id = str;
         this.providerPackageName = str2;
         this.limitAdTrackingEnabled = z;
     }
 
     @Override // androidx.ads.identifier.AdvertisingIdInfo
     public String getId() {
-        return this.f0id;
+        return this.id;
     }
 
     @Override // androidx.ads.identifier.AdvertisingIdInfo
@@ -30,7 +28,7 @@ final class AutoValue_AdvertisingIdInfo extends AdvertisingIdInfo {
     }
 
     public String toString() {
-        return "AdvertisingIdInfo{id=" + this.f0id + ", providerPackageName=" + this.providerPackageName + ", limitAdTrackingEnabled=" + this.limitAdTrackingEnabled + "}";
+        return "AdvertisingIdInfo{id=" + this.id + ", providerPackageName=" + this.providerPackageName + ", limitAdTrackingEnabled=" + this.limitAdTrackingEnabled + "}";
     }
 
     public boolean equals(Object obj) {
@@ -41,17 +39,15 @@ final class AutoValue_AdvertisingIdInfo extends AdvertisingIdInfo {
             return false;
         }
         AdvertisingIdInfo advertisingIdInfo = (AdvertisingIdInfo) obj;
-        return this.f0id.equals(advertisingIdInfo.getId()) && this.providerPackageName.equals(advertisingIdInfo.getProviderPackageName()) && this.limitAdTrackingEnabled == advertisingIdInfo.isLimitAdTrackingEnabled();
+        return this.id.equals(advertisingIdInfo.getId()) && this.providerPackageName.equals(advertisingIdInfo.getProviderPackageName()) && this.limitAdTrackingEnabled == advertisingIdInfo.isLimitAdTrackingEnabled();
     }
 
     public int hashCode() {
-        return (this.limitAdTrackingEnabled ? 1231 : 1237) ^ ((((this.f0id.hashCode() ^ 1000003) * 1000003) ^ this.providerPackageName.hashCode()) * 1000003);
+        return (this.limitAdTrackingEnabled ? 1231 : 1237) ^ ((((this.id.hashCode() ^ 1000003) * 1000003) ^ this.providerPackageName.hashCode()) * 1000003);
     }
 
     static final class Builder extends AdvertisingIdInfo.Builder {
-
-        /* JADX INFO: renamed from: id */
-        private String f1id;
+        private String id;
         private Boolean limitAdTrackingEnabled;
         private String providerPackageName;
 
@@ -63,7 +59,7 @@ final class AutoValue_AdvertisingIdInfo extends AdvertisingIdInfo {
             if (str == null) {
                 throw new NullPointerException("Null id");
             }
-            this.f1id = str;
+            this.id = str;
             return this;
         }
 
@@ -85,7 +81,7 @@ final class AutoValue_AdvertisingIdInfo extends AdvertisingIdInfo {
         @Override // androidx.ads.identifier.AdvertisingIdInfo.Builder
         AdvertisingIdInfo build() {
             String str = "";
-            if (this.f1id == null) {
+            if (this.id == null) {
                 str = " id";
             }
             if (this.providerPackageName == null) {
@@ -97,7 +93,7 @@ final class AutoValue_AdvertisingIdInfo extends AdvertisingIdInfo {
             if (!str.isEmpty()) {
                 throw new IllegalStateException("Missing required properties:" + str);
             }
-            return new AutoValue_AdvertisingIdInfo(this.f1id, this.providerPackageName, this.limitAdTrackingEnabled.booleanValue());
+            return new AutoValue_AdvertisingIdInfo(this.id, this.providerPackageName, this.limitAdTrackingEnabled.booleanValue());
         }
     }
 }

@@ -8,7 +8,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.RandomAccess;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class ImmutableList<E> extends ImmutableCollection<E> implements List<E>, RandomAccess {
     private static final UnmodifiableListIterator EMPTY_ITR = new Itr(RegularImmutableList.EMPTY, 0);
 
@@ -99,11 +99,10 @@ public abstract class ImmutableList<E> extends ImmutableCollection<E> implements
     }
 
     public static <E> ImmutableList<E> copyOf(E[] eArr) {
-        return eArr.length == 0 ? m387of() : construct((Object[]) eArr.clone());
+        return eArr.length == 0 ? of() : construct((Object[]) eArr.clone());
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableList<E> m387of() {
+    public static <E> ImmutableList<E> of() {
         return RegularImmutableList.EMPTY;
     }
 
@@ -187,7 +186,7 @@ public abstract class ImmutableList<E> extends ImmutableCollection<E> implements
         if (i3 == size()) {
             return this;
         }
-        return i3 == 0 ? m387of() : subListUnchecked(i, i2);
+        return i3 == 0 ? of() : subListUnchecked(i, i2);
     }
 
     ImmutableList subListUnchecked(int i, int i2) {
@@ -220,8 +219,7 @@ public abstract class ImmutableList<E> extends ImmutableCollection<E> implements
         }
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableList<E> m388of(E e) {
+    public static <E> ImmutableList<E> of(E e) {
         return construct(e);
     }
 
@@ -237,13 +235,12 @@ public abstract class ImmutableList<E> extends ImmutableCollection<E> implements
 
     static ImmutableList asImmutableList(Object[] objArr, int i) {
         if (i == 0) {
-            return m387of();
+            return of();
         }
         return new RegularImmutableList(objArr, i);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableList<E> m389of(E e, E e2, E e3, E e4) {
+    public static <E> ImmutableList<E> of(E e, E e2, E e3, E e4) {
         return construct(e, e2, e3, e4);
     }
 
@@ -256,18 +253,15 @@ public abstract class ImmutableList<E> extends ImmutableCollection<E> implements
         return new Itr(this, i);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableList<E> m390of(E e, E e2, E e3, E e4, E e5, E e6) {
+    public static <E> ImmutableList<E> of(E e, E e2, E e3, E e4, E e5, E e6) {
         return construct(e, e2, e3, e4, e5, e6);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableList<E> m391of(E e, E e2, E e3, E e4, E e5, E e6, E e7, E e8) {
+    public static <E> ImmutableList<E> of(E e, E e2, E e3, E e4, E e5, E e6, E e7, E e8) {
         return construct(e, e2, e3, e4, e5, e6, e7, e8);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableList<E> m392of(E e, E e2, E e3, E e4, E e5, E e6, E e7, E e8, E e9) {
+    public static <E> ImmutableList<E> of(E e, E e2, E e3, E e4, E e5, E e6, E e7, E e8, E e9) {
         return construct(e, e2, e3, e4, e5, e6, e7, e8, e9);
     }
 }

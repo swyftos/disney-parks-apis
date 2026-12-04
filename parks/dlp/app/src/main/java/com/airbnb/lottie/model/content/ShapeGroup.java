@@ -1,5 +1,6 @@
 package com.airbnb.lottie.model.content;
 
+import ch.qos.logback.core.CoreConstants;
 import com.airbnb.lottie.LottieComposition;
 import com.airbnb.lottie.LottieDrawable;
 import com.airbnb.lottie.animation.content.Content;
@@ -8,7 +9,7 @@ import com.airbnb.lottie.model.layer.BaseLayer;
 import java.util.Arrays;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ShapeGroup implements ContentModel {
     private final boolean hidden;
     private final List items;
@@ -38,6 +39,6 @@ public class ShapeGroup implements ContentModel {
     }
 
     public String toString() {
-        return "ShapeGroup{name='" + this.name + "' Shapes: " + Arrays.toString(this.items.toArray()) + '}';
+        return "ShapeGroup{name='" + this.name + "' Shapes: " + Arrays.toString(this.items.toArray()) + CoreConstants.CURLY_RIGHT;
     }
 }

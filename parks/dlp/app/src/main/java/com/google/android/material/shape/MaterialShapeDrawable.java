@@ -27,20 +27,19 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
 import androidx.annotation.StyleRes;
-import androidx.collection.ScatterMapKt;
 import androidx.core.graphics.drawable.TintAwareDrawable;
 import androidx.core.util.ObjectsCompat;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.R;
 import com.google.android.material.color.MaterialColors;
 import com.google.android.material.drawable.DrawableUtils;
 import com.google.android.material.elevation.ElevationOverlayProvider;
 import com.google.android.material.shadow.ShadowRenderer;
+import com.google.android.material.transformation.FabTransformationScrimBehavior;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.BitSet;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable, Shapeable {
     public static final int SHADOW_COMPAT_MODE_ALWAYS = 2;
     public static final int SHADOW_COMPAT_MODE_DEFAULT = 0;
@@ -93,7 +92,7 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
 
     @NonNull
     public static MaterialShapeDrawable createWithElevationOverlay(Context context) {
-        return createWithElevationOverlay(context, BitmapDescriptorFactory.HUE_RED);
+        return createWithElevationOverlay(context, 0.0f);
     }
 
     @NonNull
@@ -242,7 +241,7 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
         return this.drawableState.strokeColor;
     }
 
-    @Override // android.graphics.drawable.Drawable, androidx.core.graphics.drawable.TintAwareDrawable
+    @Override // android.graphics.drawable.Drawable
     public void setTintMode(@Nullable PorterDuff.Mode mode) {
         MaterialShapeDrawableState materialShapeDrawableState = this.drawableState;
         if (materialShapeDrawableState.tintMode != mode) {
@@ -252,7 +251,7 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
         }
     }
 
-    @Override // android.graphics.drawable.Drawable, androidx.core.graphics.drawable.TintAwareDrawable
+    @Override // android.graphics.drawable.Drawable
     public void setTintList(@Nullable ColorStateList colorStateList) {
         this.drawableState.tintList = colorStateList;
         updateTintFilter();
@@ -269,7 +268,7 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
         return this.drawableState.strokeTintList;
     }
 
-    @Override // android.graphics.drawable.Drawable, androidx.core.graphics.drawable.TintAwareDrawable
+    @Override // android.graphics.drawable.Drawable
     public void setTint(@ColorInt int i) {
         setTintList(ColorStateList.valueOf(i));
     }
@@ -314,7 +313,7 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
     }
 
     @Override // android.graphics.drawable.Drawable
-    public void setAlpha(@IntRange(from = 0, m4to = ScatterMapKt.Sentinel) int i) {
+    public void setAlpha(@IntRange(from = FabTransformationScrimBehavior.COLLAPSE_DELAY, to = 255) int i) {
         MaterialShapeDrawableState materialShapeDrawableState = this.drawableState;
         if (materialShapeDrawableState.alpha != i) {
             materialShapeDrawableState.alpha = i;
@@ -605,7 +604,7 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
 
     private boolean hasStroke() {
         Paint.Style style = this.drawableState.paintStyle;
-        return (style == Paint.Style.FILL_AND_STROKE || style == Paint.Style.STROKE) && this.strokePaint.getStrokeWidth() > BitmapDescriptorFactory.HUE_RED;
+        return (style == Paint.Style.FILL_AND_STROKE || style == Paint.Style.STROKE) && this.strokePaint.getStrokeWidth() > 0.0f;
     }
 
     @Override // android.graphics.drawable.Drawable
@@ -724,7 +723,7 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
 
     @Deprecated
     public void getPathForSize(int i, int i2, @NonNull Path path) {
-        calculatePathForSize(new RectF(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, i, i2), path);
+        calculatePathForSize(new RectF(0.0f, 0.0f, i, i2), path);
     }
 
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
@@ -853,7 +852,10 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
     }
 
     private float getStrokeInsetLength() {
-        return hasStroke() ? this.strokePaint.getStrokeWidth() / 2.0f : BitmapDescriptorFactory.HUE_RED;
+        if (hasStroke()) {
+            return this.strokePaint.getStrokeWidth() / 2.0f;
+        }
+        return 0.0f;
     }
 
     private RectF getBoundsInsetByStroke() {
@@ -925,9 +927,9 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
             this.scale = 1.0f;
             this.interpolation = 1.0f;
             this.alpha = 255;
-            this.parentAbsoluteElevation = BitmapDescriptorFactory.HUE_RED;
-            this.elevation = BitmapDescriptorFactory.HUE_RED;
-            this.translationZ = BitmapDescriptorFactory.HUE_RED;
+            this.parentAbsoluteElevation = 0.0f;
+            this.elevation = 0.0f;
+            this.translationZ = 0.0f;
             this.shadowCompatMode = 0;
             this.shadowCompatRadius = 0;
             this.shadowCompatOffset = 0;
@@ -948,9 +950,9 @@ public class MaterialShapeDrawable extends Drawable implements TintAwareDrawable
             this.scale = 1.0f;
             this.interpolation = 1.0f;
             this.alpha = 255;
-            this.parentAbsoluteElevation = BitmapDescriptorFactory.HUE_RED;
-            this.elevation = BitmapDescriptorFactory.HUE_RED;
-            this.translationZ = BitmapDescriptorFactory.HUE_RED;
+            this.parentAbsoluteElevation = 0.0f;
+            this.elevation = 0.0f;
+            this.translationZ = 0.0f;
             this.shadowCompatMode = 0;
             this.shadowCompatRadius = 0;
             this.shadowCompatOffset = 0;

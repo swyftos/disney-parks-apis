@@ -11,14 +11,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.RandomAccess;
 import java.util.Set;
-import org.apache.commons.codec.CharEncoding;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class Internal {
     public static final byte[] EMPTY_BYTE_ARRAY;
     public static final ByteBuffer EMPTY_BYTE_BUFFER;
     public static final CodedInputStream EMPTY_CODED_INPUT_STREAM;
-    static final Charset US_ASCII = Charset.forName(CharEncoding.US_ASCII);
+    static final Charset US_ASCII = Charset.forName("US-ASCII");
     static final Charset UTF_8 = Charset.forName("UTF-8");
     static final Charset ISO_8859_1 = Charset.forName("ISO-8859-1");
 
@@ -325,7 +324,7 @@ public final class Internal {
         public interface Converter<A, B> {
             A doBackward(B b);
 
-            B doForward(A a2);
+            B doForward(A a);
         }
 
         public static <T extends EnumLite> Converter<Integer, T> newEnumConverter(final EnumLiteMap<T> enumLiteMap, final T t) {

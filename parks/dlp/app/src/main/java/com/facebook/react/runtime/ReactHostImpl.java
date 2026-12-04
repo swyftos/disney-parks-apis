@@ -78,7 +78,7 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @DoNotStrip
 @Nullsafe(Nullsafe.Mode.LOCAL)
 @ThreadSafe
@@ -247,14 +247,14 @@ public class ReactHostImpl implements ReactHost {
     }
 
     @Override // com.facebook.react.ReactHost
-    @ThreadConfined(ThreadConfined.f3385UI)
+    @ThreadConfined(ThreadConfined.UI)
     public void onHostResume(@Nullable Activity activity, @Nullable DefaultHardwareBackBtnHandler defaultHardwareBackBtnHandler) {
         this.mDefaultHardwareBackBtnHandler = defaultHardwareBackBtnHandler;
         onHostResume(activity);
     }
 
     @Override // com.facebook.react.ReactHost
-    @ThreadConfined(ThreadConfined.f3385UI)
+    @ThreadConfined(ThreadConfined.UI)
     public void onHostResume(@Nullable Activity activity) {
         log("onHostResume(activity)");
         setCurrentActivity(activity);
@@ -264,7 +264,7 @@ public class ReactHostImpl implements ReactHost {
     }
 
     @Override // com.facebook.react.ReactHost
-    @ThreadConfined(ThreadConfined.f3385UI)
+    @ThreadConfined(ThreadConfined.UI)
     public void onHostLeaveHint(@Nullable Activity activity) {
         log("onUserLeaveHint(activity)");
         ReactContext currentReactContext = getCurrentReactContext();
@@ -274,7 +274,7 @@ public class ReactHostImpl implements ReactHost {
     }
 
     @Override // com.facebook.react.ReactHost
-    @ThreadConfined(ThreadConfined.f3385UI)
+    @ThreadConfined(ThreadConfined.UI)
     public void onHostPause(@Nullable Activity activity) {
         log("onHostPause(activity)");
         ReactContext currentReactContext = getCurrentReactContext();
@@ -290,7 +290,7 @@ public class ReactHostImpl implements ReactHost {
     }
 
     @Override // com.facebook.react.ReactHost
-    @ThreadConfined(ThreadConfined.f3385UI)
+    @ThreadConfined(ThreadConfined.UI)
     public void onHostPause() {
         log("onHostPause()");
         ReactContext currentReactContext = getCurrentReactContext();
@@ -300,7 +300,7 @@ public class ReactHostImpl implements ReactHost {
     }
 
     @Override // com.facebook.react.ReactHost
-    @ThreadConfined(ThreadConfined.f3385UI)
+    @ThreadConfined(ThreadConfined.UI)
     public void onHostDestroy() {
         log("onHostDestroy()");
         maybeEnableDevSupport(false);
@@ -308,7 +308,7 @@ public class ReactHostImpl implements ReactHost {
     }
 
     @Override // com.facebook.react.ReactHost
-    @ThreadConfined(ThreadConfined.f3385UI)
+    @ThreadConfined(ThreadConfined.UI)
     public void onHostDestroy(@Nullable Activity activity) {
         log("onHostDestroy(activity)");
         if (getCurrentActivity() == activity) {
@@ -354,7 +354,7 @@ public class ReactHostImpl implements ReactHost {
     }
 
     @Override // com.facebook.react.ReactHost
-    @ThreadConfined(ThreadConfined.f3385UI)
+    @ThreadConfined(ThreadConfined.UI)
     public boolean onBackPressed() {
         DeviceEventManagerModule deviceEventManagerModule;
         UiThreadUtil.assertOnUiThread();
@@ -630,7 +630,7 @@ public class ReactHostImpl implements ReactHost {
     }
 
     @Override // com.facebook.react.ReactHost
-    @ThreadConfined(ThreadConfined.f3385UI)
+    @ThreadConfined(ThreadConfined.UI)
     public void onActivityResult(Activity activity, int i, int i2, @Nullable Intent intent) {
         String str = "onActivityResult(activity = \"" + activity + "\", requestCode = \"" + i + "\", resultCode = \"" + i2 + "\", data = \"" + intent + "\")";
         ReactContext currentReactContext = getCurrentReactContext();
@@ -642,7 +642,7 @@ public class ReactHostImpl implements ReactHost {
     }
 
     @Override // com.facebook.react.ReactHost
-    @ThreadConfined(ThreadConfined.f3385UI)
+    @ThreadConfined(ThreadConfined.UI)
     public void onWindowFocusChange(boolean z) {
         String str = "onWindowFocusChange(hasFocus = \"" + z + "\")";
         ReactContext currentReactContext = getCurrentReactContext();
@@ -654,7 +654,7 @@ public class ReactHostImpl implements ReactHost {
     }
 
     @Override // com.facebook.react.ReactHost
-    @ThreadConfined(ThreadConfined.f3385UI)
+    @ThreadConfined(ThreadConfined.UI)
     public void onNewIntent(Intent intent) {
         DeviceEventManagerModule deviceEventManagerModule;
         String str = "onNewIntent(intent = \"" + intent + "\")";
@@ -672,7 +672,7 @@ public class ReactHostImpl implements ReactHost {
     }
 
     @Override // com.facebook.react.ReactHost
-    @ThreadConfined(ThreadConfined.f3385UI)
+    @ThreadConfined(ThreadConfined.UI)
     public void onConfigurationChanged(Context context) {
         AppearanceModule appearanceModule;
         ReactContext currentReactContext = getCurrentReactContext();
@@ -855,7 +855,7 @@ public class ReactHostImpl implements ReactHost {
         return Task.forError(task.getError());
     }
 
-    @ThreadConfined(ThreadConfined.f3385UI)
+    @ThreadConfined(ThreadConfined.UI)
     private void moveToHostDestroy(@Nullable ReactContext reactContext) {
         this.mReactLifecycleStateManager.moveToOnHostDestroy(reactContext);
         setCurrentActivity(null);
@@ -1110,7 +1110,7 @@ public class ReactHostImpl implements ReactHost {
             }, this.mBGExecutor);
         }
         if (ReactBuildConfig.DEBUG) {
-            FLog.m1279d(TAG, "Packager server access is disabled in this environment");
+            FLog.d(TAG, "Packager server access is disabled in this environment");
         }
         return Task.call(new Callable() { // from class: com.facebook.react.runtime.ReactHostImpl$$ExternalSyntheticLambda15
             @Override // java.util.concurrent.Callable
@@ -1511,7 +1511,7 @@ public class ReactHostImpl implements ReactHost {
         return this.mReactHostInspectorTarget;
     }
 
-    @ThreadConfined(ThreadConfined.f3385UI)
+    @ThreadConfined(ThreadConfined.UI)
     private void unregisterInstanceFromInspector(@Nullable ReactInstance reactInstance) {
         if (reactInstance != null) {
             if (InspectorFlags.getFuseboxEnabled()) {
@@ -1524,7 +1524,7 @@ public class ReactHostImpl implements ReactHost {
 
     @Override // com.facebook.react.ReactHost
     public void invalidate() {
-        FLog.m1279d(TAG, "ReactHostImpl.invalidate()");
+        FLog.d(TAG, "ReactHostImpl.invalidate()");
         this.mHostInvalidated = true;
         destroy("ReactHostImpl.invalidate()", null);
     }

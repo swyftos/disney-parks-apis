@@ -6,10 +6,11 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.SourceDebugExtension;
 import kotlin.text.StringsKt;
+import org.apache.commons.io.IOUtils;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nClassId.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ClassId.kt\norg/jetbrains/kotlin/name/ClassId\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 3 addToStdlib.kt\norg/jetbrains/kotlin/utils/addToStdlib/AddToStdlibKt\n*L\n1#1,141:1\n1#2:142\n226#3:143\n226#3:144\n*S KotlinDebug\n*F\n+ 1 ClassId.kt\norg/jetbrains/kotlin/name/ClassId\n*L\n37#1:143\n47#1:144\n*E\n"})
 public final class ClassId {
 
@@ -40,13 +41,13 @@ public final class ClassId {
         return (((this.packageFqName.hashCode() * 31) + this.relativeClassName.hashCode()) * 31) + Boolean.hashCode(this.isLocal);
     }
 
-    public ClassId(@NotNull FqName packageFqName, @NotNull FqName relativeClassName, boolean z) {
-        Intrinsics.checkNotNullParameter(packageFqName, "packageFqName");
-        Intrinsics.checkNotNullParameter(relativeClassName, "relativeClassName");
-        this.packageFqName = packageFqName;
-        this.relativeClassName = relativeClassName;
+    public ClassId(@NotNull FqName fqName, @NotNull FqName fqName2, boolean z) {
+        Intrinsics.checkNotNullParameter(fqName, "packageFqName");
+        Intrinsics.checkNotNullParameter(fqName2, "relativeClassName");
+        this.packageFqName = fqName;
+        this.relativeClassName = fqName2;
         this.isLocal = z;
-        relativeClassName.isRoot();
+        fqName2.isRoot();
     }
 
     @NotNull
@@ -64,12 +65,12 @@ public final class ClassId {
     }
 
     /* JADX WARN: Illegal instructions before constructor call */
-    public ClassId(@NotNull FqName packageFqName, @NotNull Name topLevelName) {
-        Intrinsics.checkNotNullParameter(packageFqName, "packageFqName");
-        Intrinsics.checkNotNullParameter(topLevelName, "topLevelName");
-        FqName fqName = FqName.topLevel(topLevelName);
-        Intrinsics.checkNotNullExpressionValue(fqName, "topLevel(...)");
-        this(packageFqName, fqName, false);
+    public ClassId(@NotNull FqName fqName, @NotNull Name name) {
+        Intrinsics.checkNotNullParameter(fqName, "packageFqName");
+        Intrinsics.checkNotNullParameter(name, "topLevelName");
+        FqName fqName2 = FqName.topLevel(name);
+        Intrinsics.checkNotNullExpressionValue(fqName2, "topLevel(...)");
+        this(fqName, fqName2, false);
     }
 
     @NotNull
@@ -113,7 +114,7 @@ public final class ClassId {
     private static final String asString$escapeSlashes(FqName fqName) {
         String strAsString = fqName.asString();
         Intrinsics.checkNotNullExpressionValue(strAsString, "asString(...)");
-        if (!StringsKt.contains$default((CharSequence) strAsString, '/', false, 2, (Object) null)) {
+        if (!StringsKt.contains$default((CharSequence) strAsString, IOUtils.DIR_SEPARATOR_UNIX, false, 2, (Object) null)) {
             return strAsString;
         }
         return '`' + strAsString + '`';
@@ -127,7 +128,7 @@ public final class ClassId {
         StringBuilder sb = new StringBuilder();
         String strAsString = this.packageFqName.asString();
         Intrinsics.checkNotNullExpressionValue(strAsString, "asString(...)");
-        sb.append(StringsKt.replace$default(strAsString, '.', '/', false, 4, (Object) null));
+        sb.append(StringsKt.replace$default(strAsString, '.', IOUtils.DIR_SEPARATOR_UNIX, false, 4, (Object) null));
         sb.append("/");
         sb.append(asString$escapeSlashes(this.relativeClassName));
         String string = sb.toString();
@@ -140,7 +141,7 @@ public final class ClassId {
         if (!this.packageFqName.isRoot()) {
             return asString();
         }
-        return '/' + asString();
+        return IOUtils.DIR_SEPARATOR_UNIX + asString();
     }
 
     public static final class Companion {
@@ -153,11 +154,11 @@ public final class ClassId {
 
         @JvmStatic
         @NotNull
-        public final ClassId topLevel(@NotNull FqName topLevelFqName) {
-            Intrinsics.checkNotNullParameter(topLevelFqName, "topLevelFqName");
-            FqName fqNameParent = topLevelFqName.parent();
+        public final ClassId topLevel(@NotNull FqName fqName) {
+            Intrinsics.checkNotNullParameter(fqName, "topLevelFqName");
+            FqName fqNameParent = fqName.parent();
             Intrinsics.checkNotNullExpressionValue(fqNameParent, "parent(...)");
-            Name nameShortName = topLevelFqName.shortName();
+            Name nameShortName = fqName.shortName();
             Intrinsics.checkNotNullExpressionValue(nameShortName, "shortName(...)");
             return new ClassId(fqNameParent, nameShortName);
         }
@@ -172,28 +173,28 @@ public final class ClassId {
         @JvmStatic
         @JvmOverloads
         @NotNull
-        public final ClassId fromString(@NotNull String string, boolean z) {
+        public final ClassId fromString(@NotNull String str, boolean z) {
             String strReplace$default;
-            String str;
-            Intrinsics.checkNotNullParameter(string, "string");
-            int iIndexOf$default = StringsKt.indexOf$default((CharSequence) string, '`', 0, false, 6, (Object) null);
+            String str2;
+            Intrinsics.checkNotNullParameter(str, "string");
+            int iIndexOf$default = StringsKt.indexOf$default((CharSequence) str, '`', 0, false, 6, (Object) null);
             if (iIndexOf$default == -1) {
-                iIndexOf$default = string.length();
+                iIndexOf$default = str.length();
             }
-            int iLastIndexOf$default = StringsKt.lastIndexOf$default((CharSequence) string, "/", iIndexOf$default, false, 4, (Object) null);
+            int iLastIndexOf$default = StringsKt.lastIndexOf$default((CharSequence) str, "/", iIndexOf$default, false, 4, (Object) null);
             if (iLastIndexOf$default == -1) {
-                strReplace$default = StringsKt.replace$default(string, "`", "", false, 4, (Object) null);
-                str = "";
+                strReplace$default = StringsKt.replace$default(str, "`", "", false, 4, (Object) null);
+                str2 = "";
             } else {
-                String strSubstring = string.substring(0, iLastIndexOf$default);
+                String strSubstring = str.substring(0, iLastIndexOf$default);
                 Intrinsics.checkNotNullExpressionValue(strSubstring, "substring(...)");
-                String strReplace$default2 = StringsKt.replace$default(strSubstring, '/', '.', false, 4, (Object) null);
-                String strSubstring2 = string.substring(iLastIndexOf$default + 1);
+                String strReplace$default2 = StringsKt.replace$default(strSubstring, IOUtils.DIR_SEPARATOR_UNIX, '.', false, 4, (Object) null);
+                String strSubstring2 = str.substring(iLastIndexOf$default + 1);
                 Intrinsics.checkNotNullExpressionValue(strSubstring2, "substring(...)");
                 strReplace$default = StringsKt.replace$default(strSubstring2, "`", "", false, 4, (Object) null);
-                str = strReplace$default2;
+                str2 = strReplace$default2;
             }
-            return new ClassId(new FqName(str), new FqName(strReplace$default), z);
+            return new ClassId(new FqName(str2), new FqName(strReplace$default), z);
         }
     }
 }

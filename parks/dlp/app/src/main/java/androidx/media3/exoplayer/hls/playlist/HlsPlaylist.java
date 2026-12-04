@@ -5,7 +5,7 @@ import androidx.media3.exoplayer.offline.FilterableManifest;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public abstract class HlsPlaylist implements FilterableManifest<HlsPlaylist> {
     public final String baseUri;

@@ -5,7 +5,7 @@ import kotlin.reflect.jvm.internal.impl.types.TypeSubstitutor;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface ReceiverParameterDescriptor extends ParameterDescriptor {
     @NotNull
     ReceiverValue getValue();

@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import kotlin.Pair;
 import kotlin.TuplesKt;
 import kotlin.collections.CollectionsKt;
 import kotlin.collections.MapsKt;
@@ -27,7 +28,7 @@ jadx.core.utils.exceptions.JadxRuntimeException: Init of enum field 'PROPERTY' u
 	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:102)
  */
 /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nKotlinTarget.kt\nKotlin\n*S Kotlin\n*F\n+ 1 KotlinTarget.kt\norg/jetbrains/kotlin/descriptors/annotations/KotlinTarget\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,140:1\n774#2:141\n865#2,2:142\n*S KotlinDebug\n*F\n+ 1 KotlinTarget.kt\norg/jetbrains/kotlin/descriptors/annotations/KotlinTarget\n*L\n81#1:141\n81#1:142,2\n*E\n"})
 public final class KotlinTarget {
     private static final /* synthetic */ EnumEntries $ENTRIES;
@@ -142,38 +143,38 @@ public final class KotlinTarget {
         }
         EnumEntries<KotlinTarget> entries = getEntries();
         ArrayList arrayList = new ArrayList();
-        for (KotlinTarget kotlinTarget2 : entries) {
-            if (kotlinTarget2.isDefault) {
-                arrayList.add(kotlinTarget2);
+        for (Object obj : entries) {
+            if (((KotlinTarget) obj).isDefault) {
+                arrayList.add(obj);
             }
         }
         DEFAULT_TARGET_SET = CollectionsKt.toSet(arrayList);
         ALL_TARGET_SET = CollectionsKt.toSet(getEntries());
-        KotlinTarget kotlinTarget3 = ANNOTATION_CLASS;
-        KotlinTarget kotlinTarget4 = CLASS;
-        ANNOTATION_CLASS_LIST = CollectionsKt.listOf((Object[]) new KotlinTarget[]{kotlinTarget3, kotlinTarget4});
-        LOCAL_CLASS_LIST = CollectionsKt.listOf((Object[]) new KotlinTarget[]{LOCAL_CLASS, kotlinTarget4});
-        CLASS_LIST = CollectionsKt.listOf((Object[]) new KotlinTarget[]{CLASS_ONLY, kotlinTarget4});
-        KotlinTarget kotlinTarget5 = COMPANION_OBJECT;
-        KotlinTarget kotlinTarget6 = OBJECT;
-        COMPANION_OBJECT_LIST = CollectionsKt.listOf((Object[]) new KotlinTarget[]{kotlinTarget5, kotlinTarget6, kotlinTarget4});
-        OBJECT_LIST = CollectionsKt.listOf((Object[]) new KotlinTarget[]{STANDALONE_OBJECT, kotlinTarget6, kotlinTarget4});
-        INTERFACE_LIST = CollectionsKt.listOf((Object[]) new KotlinTarget[]{INTERFACE, kotlinTarget4});
-        ENUM_LIST = CollectionsKt.listOf((Object[]) new KotlinTarget[]{ENUM_CLASS, kotlinTarget4});
-        KotlinTarget kotlinTarget7 = ENUM_ENTRY;
-        KotlinTarget kotlinTarget8 = PROPERTY;
-        KotlinTarget kotlinTarget9 = FIELD;
-        ENUM_ENTRY_LIST = CollectionsKt.listOf((Object[]) new KotlinTarget[]{kotlinTarget7, kotlinTarget8, kotlinTarget9});
-        KotlinTarget kotlinTarget10 = PROPERTY_SETTER;
-        PROPERTY_SETTER_LIST = CollectionsKt.listOf(kotlinTarget10);
-        KotlinTarget kotlinTarget11 = PROPERTY_GETTER;
-        PROPERTY_GETTER_LIST = CollectionsKt.listOf(kotlinTarget11);
+        KotlinTarget kotlinTarget2 = ANNOTATION_CLASS;
+        KotlinTarget kotlinTarget3 = CLASS;
+        ANNOTATION_CLASS_LIST = CollectionsKt.listOf(new KotlinTarget[]{kotlinTarget2, kotlinTarget3});
+        LOCAL_CLASS_LIST = CollectionsKt.listOf(new KotlinTarget[]{LOCAL_CLASS, kotlinTarget3});
+        CLASS_LIST = CollectionsKt.listOf(new KotlinTarget[]{CLASS_ONLY, kotlinTarget3});
+        KotlinTarget kotlinTarget4 = COMPANION_OBJECT;
+        KotlinTarget kotlinTarget5 = OBJECT;
+        COMPANION_OBJECT_LIST = CollectionsKt.listOf(new KotlinTarget[]{kotlinTarget4, kotlinTarget5, kotlinTarget3});
+        OBJECT_LIST = CollectionsKt.listOf(new KotlinTarget[]{STANDALONE_OBJECT, kotlinTarget5, kotlinTarget3});
+        INTERFACE_LIST = CollectionsKt.listOf(new KotlinTarget[]{INTERFACE, kotlinTarget3});
+        ENUM_LIST = CollectionsKt.listOf(new KotlinTarget[]{ENUM_CLASS, kotlinTarget3});
+        KotlinTarget kotlinTarget6 = ENUM_ENTRY;
+        KotlinTarget kotlinTarget7 = PROPERTY;
+        KotlinTarget kotlinTarget8 = FIELD;
+        ENUM_ENTRY_LIST = CollectionsKt.listOf(new KotlinTarget[]{kotlinTarget6, kotlinTarget7, kotlinTarget8});
+        KotlinTarget kotlinTarget9 = PROPERTY_SETTER;
+        PROPERTY_SETTER_LIST = CollectionsKt.listOf(kotlinTarget9);
+        KotlinTarget kotlinTarget10 = PROPERTY_GETTER;
+        PROPERTY_GETTER_LIST = CollectionsKt.listOf(kotlinTarget10);
         FUNCTION_LIST = CollectionsKt.listOf(FUNCTION);
-        KotlinTarget kotlinTarget12 = FILE;
-        FILE_LIST = CollectionsKt.listOf(kotlinTarget12);
+        KotlinTarget kotlinTarget11 = FILE;
+        FILE_LIST = CollectionsKt.listOf(kotlinTarget11);
         AnnotationUseSiteTarget annotationUseSiteTarget = AnnotationUseSiteTarget.CONSTRUCTOR_PARAMETER;
-        KotlinTarget kotlinTarget13 = VALUE_PARAMETER;
-        USE_SITE_MAPPING = MapsKt.mapOf(TuplesKt.m1842to(annotationUseSiteTarget, kotlinTarget13), TuplesKt.m1842to(AnnotationUseSiteTarget.FIELD, kotlinTarget9), TuplesKt.m1842to(AnnotationUseSiteTarget.PROPERTY, kotlinTarget8), TuplesKt.m1842to(AnnotationUseSiteTarget.FILE, kotlinTarget12), TuplesKt.m1842to(AnnotationUseSiteTarget.PROPERTY_GETTER, kotlinTarget11), TuplesKt.m1842to(AnnotationUseSiteTarget.PROPERTY_SETTER, kotlinTarget10), TuplesKt.m1842to(AnnotationUseSiteTarget.RECEIVER, kotlinTarget13), TuplesKt.m1842to(AnnotationUseSiteTarget.SETTER_PARAMETER, kotlinTarget13), TuplesKt.m1842to(AnnotationUseSiteTarget.PROPERTY_DELEGATE_FIELD, kotlinTarget9));
+        KotlinTarget kotlinTarget12 = VALUE_PARAMETER;
+        USE_SITE_MAPPING = MapsKt.mapOf(new Pair[]{TuplesKt.to(annotationUseSiteTarget, kotlinTarget12), TuplesKt.to(AnnotationUseSiteTarget.FIELD, kotlinTarget8), TuplesKt.to(AnnotationUseSiteTarget.PROPERTY, kotlinTarget7), TuplesKt.to(AnnotationUseSiteTarget.FILE, kotlinTarget11), TuplesKt.to(AnnotationUseSiteTarget.PROPERTY_GETTER, kotlinTarget10), TuplesKt.to(AnnotationUseSiteTarget.PROPERTY_SETTER, kotlinTarget9), TuplesKt.to(AnnotationUseSiteTarget.RECEIVER, kotlinTarget12), TuplesKt.to(AnnotationUseSiteTarget.SETTER_PARAMETER, kotlinTarget12), TuplesKt.to(AnnotationUseSiteTarget.PROPERTY_DELEGATE_FIELD, kotlinTarget8)});
     }
 
     public static final class Companion {

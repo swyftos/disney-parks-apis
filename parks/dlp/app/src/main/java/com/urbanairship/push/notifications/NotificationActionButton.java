@@ -20,21 +20,19 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.UUID;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class NotificationActionButton {
     private final String description;
     private final Bundle extras;
     private final int iconId;
-
-    /* JADX INFO: renamed from: id */
-    private final String f3786id;
+    private final String id;
     private final boolean isForegroundAction;
     private final String label;
     private final int labelId;
     private final List remoteInputs;
 
     private NotificationActionButton(Builder builder, Bundle bundle) {
-        this.f3786id = builder.buttonId;
+        this.id = builder.buttonId;
         this.labelId = builder.labelId;
         this.label = builder.label;
         this.iconId = builder.iconId;
@@ -51,7 +49,7 @@ public class NotificationActionButton {
 
     @NonNull
     public String getId() {
-        return this.f3786id;
+        return this.id;
     }
 
     @Nullable
@@ -101,7 +99,7 @@ public class NotificationActionButton {
         if (str2 == null) {
             str2 = label;
         }
-        Intent intentPutExtra = new Intent(PushManager.ACTION_NOTIFICATION_RESPONSE).addCategory(UUID.randomUUID().toString()).putExtra(PushManager.EXTRA_PUSH_MESSAGE_BUNDLE, notificationArguments.getMessage().getPushBundle()).putExtra(PushManager.EXTRA_NOTIFICATION_ID, notificationArguments.getNotificationId()).putExtra(PushManager.EXTRA_NOTIFICATION_TAG, notificationArguments.getNotificationTag()).putExtra(PushManager.EXTRA_NOTIFICATION_BUTTON_ID, this.f3786id).putExtra(PushManager.EXTRA_NOTIFICATION_BUTTON_ACTIONS_PAYLOAD, str).putExtra(PushManager.EXTRA_NOTIFICATION_BUTTON_FOREGROUND, this.isForegroundAction).putExtra(PushManager.EXTRA_NOTIFICATION_ACTION_BUTTON_DESCRIPTION, str2);
+        Intent intentPutExtra = new Intent(PushManager.ACTION_NOTIFICATION_RESPONSE).addCategory(UUID.randomUUID().toString()).putExtra(PushManager.EXTRA_PUSH_MESSAGE_BUNDLE, notificationArguments.getMessage().getPushBundle()).putExtra(PushManager.EXTRA_NOTIFICATION_ID, notificationArguments.getNotificationId()).putExtra(PushManager.EXTRA_NOTIFICATION_TAG, notificationArguments.getNotificationTag()).putExtra(PushManager.EXTRA_NOTIFICATION_BUTTON_ID, this.id).putExtra(PushManager.EXTRA_NOTIFICATION_BUTTON_ACTIONS_PAYLOAD, str).putExtra(PushManager.EXTRA_NOTIFICATION_BUTTON_FOREGROUND, this.isForegroundAction).putExtra(PushManager.EXTRA_NOTIFICATION_ACTION_BUTTON_DESCRIPTION, str2);
         int i = this.remoteInputs == null ? 0 : PendingIntentCompat.FLAG_MUTABLE;
         if (this.isForegroundAction) {
             intentPutExtra.setClass(context, NotificationProxyActivity.class);

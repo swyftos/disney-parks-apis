@@ -8,10 +8,9 @@ import androidx.camera.video.AudioStats;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.common.base.Objects;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class StarRating extends Rating {
     private static final String FIELD_MAX_STARS = Util.intToStringMaxRadix(1);
     private static final String FIELD_STAR_RATING = Util.intToStringMaxRadix(2);
@@ -27,7 +26,7 @@ public final class StarRating extends Rating {
     public StarRating(@IntRange(from = 1) int i, @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE) float f) {
         boolean z = false;
         Assertions.checkArgument(i > 0, "maxStars must be a positive integer");
-        if (f >= BitmapDescriptorFactory.HUE_RED && f <= i) {
+        if (f >= 0.0f && f <= i) {
             z = true;
         }
         Assertions.checkArgument(z, "starRating is out of range [0, maxStars]");
@@ -50,7 +49,7 @@ public final class StarRating extends Rating {
     }
 
     public int hashCode() {
-        return Objects.hashCode(Integer.valueOf(this.maxStars), Float.valueOf(this.starRating));
+        return Objects.hashCode(new Object[]{Integer.valueOf(this.maxStars), Float.valueOf(this.starRating)});
     }
 
     public boolean equals(@Nullable Object obj) {

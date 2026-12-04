@@ -5,7 +5,7 @@ import cucumber.runtime.CucumberException;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 class DefaultJavaObjectFactory implements ObjectFactory {
     private final Map instances = new HashMap();
 

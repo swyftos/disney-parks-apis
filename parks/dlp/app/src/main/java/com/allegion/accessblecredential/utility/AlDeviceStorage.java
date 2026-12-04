@@ -10,7 +10,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.LinkedHashMap;
-import java.util.List;
 import kotlin.Metadata;
 import kotlin.Pair;
 import kotlin.collections.ArraysKt;
@@ -20,17 +19,17 @@ import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes2.dex */
-@Metadata(m1834bv = {1, 0, 3}, m1835d1 = {"\u0000>\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0012\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0002\b\u0007\n\u0002\u0010\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0005\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u001e\u001a\u00020\u001d¢\u0006\u0004\b \u0010!J?\u0010\u0007\u001a*\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u00020\u00050\u0004j\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u00020\u0005`\u00062\u0006\u0010\u0003\u001a\u00020\u0002H\u0002¢\u0006\u0004\b\u0007\u0010\bJ\u0013\u0010\n\u001a\u00020\u0002*\u00020\tH\u0002¢\u0006\u0004\b\n\u0010\u000bJ\u001d\u0010\u000f\u001a\u00020\u000e2\u0006\u0010\f\u001a\u00020\u00022\u0006\u0010\r\u001a\u00020\t¢\u0006\u0004\b\u000f\u0010\u0010J%\u0010\u0011\u001a\u0012\u0012\u0004\u0012\u00020\u0002\u0012\u0006\u0012\u0004\u0018\u00010\u0002\u0018\u00010\u00052\u0006\u0010\f\u001a\u00020\u0002¢\u0006\u0004\b\u0011\u0010\u0012J%\u0010\u0014\u001a\u0012\u0012\u0004\u0012\u00020\u0002\u0012\u0006\u0012\u0004\u0018\u00010\u0002\u0018\u00010\u00052\u0006\u0010\u0013\u001a\u00020\t¢\u0006\u0004\b\u0014\u0010\u0015J\r\u0010\u0017\u001a\u00020\u0016¢\u0006\u0004\b\u0017\u0010\u0018R\u001c\u0010\u0019\u001a\u00020\u00028\u0000@\u0000X\u0080D¢\u0006\f\n\u0004\b\u0019\u0010\u001a\u001a\u0004\b\u001b\u0010\u001cR\u0016\u0010\u001e\u001a\u00020\u001d8\u0002@\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b\u001e\u0010\u001f¨\u0006\""}, m1836d2 = {"Lcom/allegion/accessblecredential/utility/AlDeviceStorage;", "", "", "value", "Ljava/util/ArrayList;", "Lkotlin/Pair;", "Lkotlin/collections/ArrayList;", "deviceListFromString", "(Ljava/lang/String;)Ljava/util/ArrayList;", "", "toHexString", "([B)Ljava/lang/String;", "serialNumber", "pinValue", "", "storeDevicePin", "(Ljava/lang/String;[B)Z", "retrieveDeviceBySerial", "(Ljava/lang/String;)Lkotlin/Pair;", "devicePin", "retrieveDeviceByPin", "([B)Lkotlin/Pair;", "", "clearAllDevicePins", "()V", "DEVICE_STORAGE_REF", "Ljava/lang/String;", "getDEVICE_STORAGE_REF$AccessBleCredential_release", "()Ljava/lang/String;", "Lcom/allegion/alsecurity/interfaces/IAlSecureStorage;", "storage", "Lcom/allegion/alsecurity/interfaces/IAlSecureStorage;", "<init>", "(Lcom/allegion/alsecurity/interfaces/IAlSecureStorage;)V", "AccessBleCredential_release"}, m1837k = 1, m1838mv = {1, 4, 0})
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@Metadata(bv = {1, 0, 3}, d1 = {"\u0000>\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0012\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0002\b\u0007\n\u0002\u0010\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0005\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u001e\u001a\u00020\u001d¢\u0006\u0004\b \u0010!J?\u0010\u0007\u001a*\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u00020\u00050\u0004j\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u00020\u0005`\u00062\u0006\u0010\u0003\u001a\u00020\u0002H\u0002¢\u0006\u0004\b\u0007\u0010\bJ\u0013\u0010\n\u001a\u00020\u0002*\u00020\tH\u0002¢\u0006\u0004\b\n\u0010\u000bJ\u001d\u0010\u000f\u001a\u00020\u000e2\u0006\u0010\f\u001a\u00020\u00022\u0006\u0010\r\u001a\u00020\t¢\u0006\u0004\b\u000f\u0010\u0010J%\u0010\u0011\u001a\u0012\u0012\u0004\u0012\u00020\u0002\u0012\u0006\u0012\u0004\u0018\u00010\u0002\u0018\u00010\u00052\u0006\u0010\f\u001a\u00020\u0002¢\u0006\u0004\b\u0011\u0010\u0012J%\u0010\u0014\u001a\u0012\u0012\u0004\u0012\u00020\u0002\u0012\u0006\u0012\u0004\u0018\u00010\u0002\u0018\u00010\u00052\u0006\u0010\u0013\u001a\u00020\t¢\u0006\u0004\b\u0014\u0010\u0015J\r\u0010\u0017\u001a\u00020\u0016¢\u0006\u0004\b\u0017\u0010\u0018R\u001c\u0010\u0019\u001a\u00020\u00028\u0000@\u0000X\u0080D¢\u0006\f\n\u0004\b\u0019\u0010\u001a\u001a\u0004\b\u001b\u0010\u001cR\u0016\u0010\u001e\u001a\u00020\u001d8\u0002@\u0002X\u0082\u0004¢\u0006\u0006\n\u0004\b\u001e\u0010\u001f¨\u0006\""}, d2 = {"Lcom/allegion/accessblecredential/utility/AlDeviceStorage;", "", "", "value", "Ljava/util/ArrayList;", "Lkotlin/Pair;", "Lkotlin/collections/ArrayList;", "deviceListFromString", "(Ljava/lang/String;)Ljava/util/ArrayList;", "", "toHexString", "([B)Ljava/lang/String;", "serialNumber", "pinValue", "", "storeDevicePin", "(Ljava/lang/String;[B)Z", "retrieveDeviceBySerial", "(Ljava/lang/String;)Lkotlin/Pair;", "devicePin", "retrieveDeviceByPin", "([B)Lkotlin/Pair;", "", "clearAllDevicePins", "()V", "DEVICE_STORAGE_REF", "Ljava/lang/String;", "getDEVICE_STORAGE_REF$AccessBleCredential_release", "()Ljava/lang/String;", "Lcom/allegion/alsecurity/interfaces/IAlSecureStorage;", "storage", "Lcom/allegion/alsecurity/interfaces/IAlSecureStorage;", "<init>", "(Lcom/allegion/alsecurity/interfaces/IAlSecureStorage;)V", "AccessBleCredential_release"}, k = 1, mv = {1, 4, 0})
 public final class AlDeviceStorage {
 
     @NotNull
     private final String DEVICE_STORAGE_REF;
     private final IAlSecureStorage storage;
 
-    public AlDeviceStorage(@NotNull IAlSecureStorage storage) {
-        Intrinsics.checkParameterIsNotNull(storage, "storage");
-        this.storage = storage;
+    public AlDeviceStorage(@NotNull IAlSecureStorage iAlSecureStorage) {
+        Intrinsics.checkParameterIsNotNull(iAlSecureStorage, "storage");
+        this.storage = iAlSecureStorage;
         this.DEVICE_STORAGE_REF = "devicePins";
     }
 
@@ -58,10 +57,9 @@ public final class AlDeviceStorage {
     }
 
     private final String toHexString(@NotNull byte[] bArr) {
-        return ArraysKt.joinToString$default(bArr, (CharSequence) "", (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, (Function1) new Function1<Byte, String>() { // from class: com.allegion.accessblecredential.utility.AlDeviceStorage.toHexString.1
-            @Override // kotlin.jvm.functions.Function1
-            public String invoke(Byte b) {
-                String str = String.format("%02x", Arrays.copyOf(new Object[]{Byte.valueOf(b.byteValue())}, 1));
+        return ArraysKt.joinToString$default(bArr, "", (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, new Function1<Byte, String>() { // from class: com.allegion.accessblecredential.utility.AlDeviceStorage.toHexString.1
+            public Object invoke(Object obj) {
+                String str = String.format("%02x", Arrays.copyOf(new Object[]{Byte.valueOf(((Number) obj).byteValue())}, 1));
                 Intrinsics.checkExpressionValueIsNotNull(str, "java.lang.String.format(this, *args)");
                 return str;
             }
@@ -89,7 +87,7 @@ public final class AlDeviceStorage {
             return null;
         }
         for (Pair<String, String> pair : arrayListDeviceListFromString) {
-            if (Intrinsics.areEqual(pair.getSecond(), toHexString(devicePin))) {
+            if (Intrinsics.areEqual((String) pair.getSecond(), toHexString(devicePin))) {
                 return pair;
             }
         }
@@ -107,7 +105,7 @@ public final class AlDeviceStorage {
             return null;
         }
         for (Pair<String, String> pair : arrayListDeviceListFromString) {
-            if (Intrinsics.areEqual(pair.getFirst(), serialNumber)) {
+            if (Intrinsics.areEqual((String) pair.getFirst(), serialNumber)) {
                 return pair;
             }
         }
@@ -119,7 +117,7 @@ public final class AlDeviceStorage {
         Intrinsics.checkParameterIsNotNull(pinValue, "pinValue");
         ArrayList<Pair<String, String>> arrayListDeviceListFromString = deviceListFromString(this.storage.contains(this.DEVICE_STORAGE_REF) ? this.storage.retrieve(this.DEVICE_STORAGE_REF) : "");
         if (arrayListDeviceListFromString.size() >= 20) {
-            arrayListDeviceListFromString.remove(CollectionsKt.first((List) arrayListDeviceListFromString));
+            arrayListDeviceListFromString.remove(CollectionsKt.first(arrayListDeviceListFromString));
         }
         arrayListDeviceListFromString.add(new Pair<>(serialNumber, toHexString(pinValue)));
         this.storage.store(this.DEVICE_STORAGE_REF, AlJson.toJson(arrayListDeviceListFromString));

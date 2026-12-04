@@ -1,6 +1,5 @@
 package junit.framework;
 
-import androidx.test.internal.runner.listener.InstrumentationResultPrinter;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -13,7 +12,7 @@ import java.util.Vector;
 import org.junit.internal.MethodSorter;
 import org.junit.internal.Throwables;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class TestSuite implements Test {
     private String fName;
     private Vector fTests;
@@ -202,6 +201,6 @@ public class TestSuite implements Test {
     }
 
     private boolean isTestMethod(Method method) {
-        return method.getParameterTypes().length == 0 && method.getName().startsWith(InstrumentationResultPrinter.REPORT_KEY_NAME_TEST) && method.getReturnType().equals(Void.TYPE);
+        return method.getParameterTypes().length == 0 && method.getName().startsWith("test") && method.getReturnType().equals(Void.TYPE);
     }
 }

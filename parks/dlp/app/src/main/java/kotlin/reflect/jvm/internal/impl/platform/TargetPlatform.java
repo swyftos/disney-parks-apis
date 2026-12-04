@@ -10,7 +10,7 @@ import kotlin.jvm.internal.markers.KMappedMarker;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class TargetPlatform implements Collection<SimplePlatform>, KMappedMarker {
     private final Set componentPlatforms;
 
@@ -29,15 +29,15 @@ public class TargetPlatform implements Collection<SimplePlatform>, KMappedMarker
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    public boolean contains(@NotNull SimplePlatform element) {
-        Intrinsics.checkNotNullParameter(element, "element");
-        return this.componentPlatforms.contains(element);
+    public boolean contains(@NotNull SimplePlatform simplePlatform) {
+        Intrinsics.checkNotNullParameter(simplePlatform, "element");
+        return this.componentPlatforms.contains(simplePlatform);
     }
 
     @Override // java.util.Collection
-    public boolean containsAll(@NotNull Collection<? extends Object> elements) {
-        Intrinsics.checkNotNullParameter(elements, "elements");
-        return this.componentPlatforms.containsAll(elements);
+    public boolean containsAll(@NotNull Collection<? extends Object> collection) {
+        Intrinsics.checkNotNullParameter(collection, "elements");
+        return this.componentPlatforms.containsAll(collection);
     }
 
     public int getSize() {
@@ -81,9 +81,9 @@ public class TargetPlatform implements Collection<SimplePlatform>, KMappedMarker
     }
 
     @Override // java.util.Collection
-    public <T> T[] toArray(T[] array) {
-        Intrinsics.checkNotNullParameter(array, "array");
-        return (T[]) CollectionToArray.toArray(this, array);
+    public <T> T[] toArray(T[] tArr) {
+        Intrinsics.checkNotNullParameter(tArr, "array");
+        return (T[]) CollectionToArray.toArray(this, tArr);
     }
 
     @Override // java.util.Collection

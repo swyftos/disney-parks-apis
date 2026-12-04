@@ -10,7 +10,6 @@ import android.graphics.Paint;
 import android.graphics.Shader;
 import android.util.Log;
 import com.google.android.gms.maps.GoogleMap;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.Tile;
 import com.google.android.gms.maps.model.TileOverlay;
@@ -22,7 +21,7 @@ import com.google.maps.android.projection.SphericalMercatorProjection;
 import java.io.ByteArrayOutputStream;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class MapGradientPolyline extends MapFeature {
     private int[] colors;
     protected final Context context;
@@ -94,7 +93,7 @@ public class MapGradientPolyline extends MapFeature {
         int iGreen = 0;
         int iBlue = 0;
         for (int i = 0; i < iArr.length; i++) {
-            float fMax = Math.max(1.0f - Math.abs(length - i), BitmapDescriptorFactory.HUE_RED);
+            float fMax = Math.max(1.0f - Math.abs(length - i), 0.0f);
             iRed += (int) (Color.red(iArr[i]) * fMax);
             iGreen += (int) (Color.green(iArr[i]) * fMax);
             iBlue += (int) (Color.blue(iArr[i]) * fMax);
@@ -140,7 +139,6 @@ public class MapGradientPolyline extends MapFeature {
             }
         }
 
-        @Override // com.google.android.gms.maps.model.TileProvider
         public Tile getTile(int i, int i2, int i3) {
             int i4 = this.tileDimension;
             Bitmap bitmapCreateBitmap = Bitmap.createBitmap(i4, i4, Bitmap.Config.ARGB_8888);
@@ -155,7 +153,7 @@ public class MapGradientPolyline extends MapFeature {
             Paint.Join join = Paint.Join.ROUND;
             paint.setStrokeJoin(join);
             paint.setFlags(1);
-            paint.setShader(new LinearGradient(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, 1.0f, BitmapDescriptorFactory.HUE_RED, this.colors, (float[]) null, Shader.TileMode.CLAMP));
+            paint.setShader(new LinearGradient(0.0f, 0.0f, 1.0f, 0.0f, this.colors, (float[]) null, Shader.TileMode.CLAMP));
             paint.getShader().setLocalMatrix(matrix);
             Paint paint2 = new Paint();
             paint2.setStyle(style);
@@ -183,14 +181,14 @@ public class MapGradientPolyline extends MapFeature {
                 mutPoint.set(this.projectedPts[0], f, i, i2, this.tileDimension);
                 paint2.setStyle(Paint.Style.FILL);
                 paint2.setColor(MapGradientPolyline.interpolateColor(this.colors, 1.0f));
-                canvas2.drawCircle((float) mutPoint.f3679x, (float) mutPoint.f3680y, paint2.getStrokeWidth() / 2.0f, paint2);
+                canvas2.drawCircle((float) mutPoint.x, (float) mutPoint.y, paint2.getStrokeWidth() / 2.0f, paint2);
                 paint2.setStyle(Paint.Style.STROKE);
                 return;
             }
             if (this.points.size() == 2) {
                 mutPoint.set(this.projectedPts[0], f, i, i2, this.tileDimension);
                 mutPoint2.set(this.projectedPts[1], f, i, i2, this.tileDimension);
-                drawLine(canvas, paint2, mutPoint, mutPoint2, BitmapDescriptorFactory.HUE_RED);
+                drawLine(canvas, paint2, mutPoint, mutPoint2, 0.0f);
                 return;
             }
             int i3 = 2;
@@ -209,7 +207,7 @@ public class MapGradientPolyline extends MapFeature {
                 Log.d("AirMapGradientPolyline", String.valueOf(f4));
                 paint2.setStyle(Paint.Style.FILL);
                 paint2.setColor(MapGradientPolyline.interpolateColor(this.colors, f4));
-                canvas2.drawCircle((float) mutPoint2.f3679x, (float) mutPoint2.f3680y, paint2.getStrokeWidth() / 2.0f, paint2);
+                canvas2.drawCircle((float) mutPoint2.x, (float) mutPoint2.y, paint2.getStrokeWidth() / 2.0f, paint2);
                 paint2.setStyle(Paint.Style.STROKE);
                 MutPoint mutPoint6 = i4 == 0 ? mutPoint : mutPoint4;
                 int i6 = i3;
@@ -230,20 +228,20 @@ public class MapGradientPolyline extends MapFeature {
                 return;
             }
             matrix.reset();
-            matrix.preRotate((float) Math.toDegrees(Math.atan2(mutPoint2.f3680y - mutPoint.f3680y, mutPoint2.f3679x - mutPoint.f3679x)), (float) mutPoint.f3679x, (float) mutPoint.f3680y);
-            matrix.preTranslate((float) mutPoint.f3679x, (float) mutPoint.f3680y);
-            float fSqrt = (float) Math.sqrt(Math.pow(mutPoint2.f3679x - mutPoint.f3679x, 2.0d) + Math.pow(mutPoint2.f3680y - mutPoint.f3680y, 2.0d));
+            matrix.preRotate((float) Math.toDegrees(Math.atan2(mutPoint2.y - mutPoint.y, mutPoint2.x - mutPoint.x)), (float) mutPoint.x, (float) mutPoint.y);
+            matrix.preTranslate((float) mutPoint.x, (float) mutPoint.y);
+            float fSqrt = (float) Math.sqrt(Math.pow(mutPoint2.x - mutPoint.x, 2.0d) + Math.pow(mutPoint2.y - mutPoint.y, 2.0d));
             matrix.preScale(fSqrt, fSqrt);
             float f3 = 1.0f / (f2 - f);
             matrix.preScale(f3, f3);
-            matrix.preTranslate(-f, BitmapDescriptorFactory.HUE_RED);
+            matrix.preTranslate(-f, 0.0f);
             paint.getShader().setLocalMatrix(matrix);
-            canvas.drawLine((float) mutPoint.f3679x, (float) mutPoint.f3680y, (float) mutPoint2.f3679x, (float) mutPoint2.f3680y, paint);
+            canvas.drawLine((float) mutPoint.x, (float) mutPoint.y, (float) mutPoint2.x, (float) mutPoint2.y, paint);
         }
 
         public void drawLine(Canvas canvas, Paint paint, MutPoint mutPoint, MutPoint mutPoint2, float f) {
             paint.setColor(MapGradientPolyline.interpolateColor(this.colors, f));
-            canvas.drawLine((float) mutPoint.f3679x, (float) mutPoint.f3680y, (float) mutPoint2.f3679x, (float) mutPoint2.f3680y, paint);
+            canvas.drawLine((float) mutPoint.x, (float) mutPoint.y, (float) mutPoint2.x, (float) mutPoint2.y, paint);
         }
     }
 
@@ -265,17 +263,13 @@ public class MapGradientPolyline extends MapFeature {
     }
 
     public static class MutPoint {
-
-        /* JADX INFO: renamed from: x */
-        public double f3679x;
-
-        /* JADX INFO: renamed from: y */
-        public double f3680y;
+        public double x;
+        public double y;
 
         public MutPoint set(Point point, float f, int i, int i2, int i3) {
             double d = f;
-            this.f3679x = (point.f3580x * d) - ((double) (i * i3));
-            this.f3680y = (point.f3581y * d) - ((double) (i2 * i3));
+            this.x = (point.x * d) - ((double) (i * i3));
+            this.y = (point.y * d) - ((double) (i2 * i3));
             return this;
         }
     }

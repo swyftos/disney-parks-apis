@@ -3,26 +3,20 @@ package org.bouncycastle.crypto.params;
 import java.math.BigInteger;
 import org.bouncycastle.crypto.CipherParameters;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ElGamalParameters implements CipherParameters {
-
-    /* JADX INFO: renamed from: g */
-    private BigInteger f4559g;
-
-    /* JADX INFO: renamed from: l */
-    private int f4560l;
-
-    /* JADX INFO: renamed from: p */
-    private BigInteger f4561p;
+    private BigInteger g;
+    private int l;
+    private BigInteger p;
 
     public ElGamalParameters(BigInteger bigInteger, BigInteger bigInteger2) {
         this(bigInteger, bigInteger2, 0);
     }
 
     public ElGamalParameters(BigInteger bigInteger, BigInteger bigInteger2, int i) {
-        this.f4559g = bigInteger2;
-        this.f4561p = bigInteger;
-        this.f4560l = i;
+        this.g = bigInteger2;
+        this.p = bigInteger;
+        this.l = i;
     }
 
     public boolean equals(Object obj) {
@@ -30,22 +24,22 @@ public class ElGamalParameters implements CipherParameters {
             return false;
         }
         ElGamalParameters elGamalParameters = (ElGamalParameters) obj;
-        return elGamalParameters.getP().equals(this.f4561p) && elGamalParameters.getG().equals(this.f4559g) && elGamalParameters.getL() == this.f4560l;
+        return elGamalParameters.getP().equals(this.p) && elGamalParameters.getG().equals(this.g) && elGamalParameters.getL() == this.l;
     }
 
     public BigInteger getG() {
-        return this.f4559g;
+        return this.g;
     }
 
     public int getL() {
-        return this.f4560l;
+        return this.l;
     }
 
     public BigInteger getP() {
-        return this.f4561p;
+        return this.p;
     }
 
     public int hashCode() {
-        return (getP().hashCode() ^ getG().hashCode()) + this.f4560l;
+        return (getP().hashCode() ^ getG().hashCode()) + this.l;
     }
 }

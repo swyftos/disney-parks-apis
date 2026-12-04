@@ -6,7 +6,7 @@ import org.bouncycastle.asn1.cryptopro.CryptoProObjectIdentifiers;
 import org.bouncycastle.asn1.cryptopro.ECGOST3410NamedCurves;
 import org.bouncycastle.asn1.rosstandart.RosstandartObjectIdentifiers;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class GOST3410ParameterSpec implements AlgorithmParameterSpec {
     private final ASN1ObjectIdentifier digestParamSet;
     private final ASN1ObjectIdentifier encryptionParamSet;

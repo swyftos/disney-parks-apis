@@ -2,7 +2,7 @@ package com.google.android.datatransport.runtime;
 
 import com.google.android.datatransport.TransportScheduleCallback;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final /* synthetic */ class TransportImpl$$Lambda$1 implements TransportScheduleCallback {
     private static final TransportImpl$$Lambda$1 instance = new TransportImpl$$Lambda$1();
 

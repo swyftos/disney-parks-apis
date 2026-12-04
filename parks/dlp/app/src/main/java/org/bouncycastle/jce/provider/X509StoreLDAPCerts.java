@@ -1,6 +1,5 @@
 package org.bouncycastle.jce.provider;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashSet;
@@ -14,7 +13,7 @@ import org.bouncycastle.x509.X509StoreParameters;
 import org.bouncycastle.x509.X509StoreSpi;
 import org.bouncycastle.x509.util.LDAPStoreHelper;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class X509StoreLDAPCerts extends X509StoreSpi {
     private LDAPStoreHelper helper;
 
@@ -67,6 +66,6 @@ public class X509StoreLDAPCerts extends X509StoreSpi {
             this.helper = new LDAPStoreHelper((X509LDAPCertStoreParameters) x509StoreParameters);
             return;
         }
-        throw new IllegalArgumentException("Initialization parameters must be an instance of " + X509LDAPCertStoreParameters.class.getName() + InstructionFileId.DOT);
+        throw new IllegalArgumentException("Initialization parameters must be an instance of " + X509LDAPCertStoreParameters.class.getName() + ".");
     }
 }

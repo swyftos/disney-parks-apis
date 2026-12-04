@@ -5,7 +5,7 @@ import org.junit.runner.Description;
 import org.junit.runner.Result;
 import org.junit.runner.notification.Failure;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class BundleJUnitUtils {
     public static Bundle getBundleFromDescription(Description description) {
         Bundle bundle = new Bundle();

@@ -2,7 +2,7 @@ package com.google.android.odml.image;
 
 import android.media.Image;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class zzi implements zzg {
     private final Image zza;
     private final ImageProperties zzb;

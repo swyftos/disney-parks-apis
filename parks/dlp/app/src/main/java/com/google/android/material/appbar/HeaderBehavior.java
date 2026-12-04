@@ -11,7 +11,7 @@ import androidx.annotation.NonNull;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.core.view.ViewCompat;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class HeaderBehavior extends ViewOffsetBehavior {
     private int activePointerId;
     private Runnable flingRunnable;
@@ -44,7 +44,6 @@ abstract class HeaderBehavior extends ViewOffsetBehavior {
         this.touchSlop = -1;
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
     public boolean onInterceptTouchEvent(@NonNull CoordinatorLayout coordinatorLayout, @NonNull View view, @NonNull MotionEvent motionEvent) {
         int iFindPointerIndex;
         if (this.touchSlop < 0) {
@@ -89,7 +88,6 @@ abstract class HeaderBehavior extends ViewOffsetBehavior {
     /* JADX WARN: Code duplicated, block: B:30:0x0085  */
     /* JADX WARN: Code duplicated, block: B:33:0x008c A[ADDED_TO_REGION] */
     /* JADX WARN: Code duplicated, block: B:37:? A[ADDED_TO_REGION, RETURN, SYNTHETIC] */
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
     public boolean onTouchEvent(@NonNull CoordinatorLayout coordinatorLayout, @NonNull View view, @NonNull MotionEvent motionEvent) {
         boolean z;
         VelocityTracker velocityTracker;

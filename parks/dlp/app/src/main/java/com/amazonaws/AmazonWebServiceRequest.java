@@ -4,7 +4,7 @@ import com.amazonaws.auth.AWSCredentials;
 import com.amazonaws.event.ProgressListener;
 import com.amazonaws.metrics.RequestMetricCollector;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class AmazonWebServiceRequest implements Cloneable {
     private AmazonWebServiceRequest cloneSource;
     private AWSCredentials credentials;
@@ -81,7 +81,7 @@ public abstract class AmazonWebServiceRequest implements Cloneable {
 
     @Override // 
     /* JADX INFO: renamed from: clone, reason: merged with bridge method [inline-methods] */
-    public AmazonWebServiceRequest mo2887clone() {
+    public AmazonWebServiceRequest mo186clone() {
         try {
             AmazonWebServiceRequest amazonWebServiceRequest = (AmazonWebServiceRequest) super.clone();
             amazonWebServiceRequest.setCloneSource(this);

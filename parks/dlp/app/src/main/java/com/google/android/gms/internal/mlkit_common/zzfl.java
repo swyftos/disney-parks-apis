@@ -2,9 +2,8 @@ package com.google.android.gms.internal.mlkit_common;
 
 import com.google.firebase.encoders.FieldDescriptor;
 import com.google.firebase.encoders.ObjectEncoder;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzfl implements ObjectEncoder {
     static final zzfl zza = new zzfl();
 
@@ -17,7 +16,7 @@ final class zzfl implements ObjectEncoder {
         zzay zzayVar2 = new zzay();
         zzayVar2.zza(2);
         builder2.withProperty(zzayVar2.zzb()).build();
-        FieldDescriptor.Builder builder3 = FieldDescriptor.builder(TCEventPropertiesNames.TCP_BRAND);
+        FieldDescriptor.Builder builder3 = FieldDescriptor.builder("brand");
         zzay zzayVar3 = new zzay();
         zzayVar3.zza(3);
         builder3.withProperty(zzayVar3.zzb()).build();
@@ -29,15 +28,15 @@ final class zzfl implements ObjectEncoder {
         zzay zzayVar5 = new zzay();
         zzayVar5.zza(5);
         builder5.withProperty(zzayVar5.zzb()).build();
-        FieldDescriptor.Builder builder6 = FieldDescriptor.builder(TCEventPropertiesNames.TCD_MANUFACTURER);
+        FieldDescriptor.Builder builder6 = FieldDescriptor.builder("manufacturer");
         zzay zzayVar6 = new zzay();
         zzayVar6.zza(6);
         builder6.withProperty(zzayVar6.zzb()).build();
-        FieldDescriptor.Builder builder7 = FieldDescriptor.builder(TCEventPropertiesNames.TCD_MODEL);
+        FieldDescriptor.Builder builder7 = FieldDescriptor.builder("model");
         zzay zzayVar7 = new zzay();
         zzayVar7.zza(7);
         builder7.withProperty(zzayVar7.zzb()).build();
-        FieldDescriptor.Builder builder8 = FieldDescriptor.builder(TCEventPropertiesNames.TCI_PRODUCT);
+        FieldDescriptor.Builder builder8 = FieldDescriptor.builder("product");
         zzay zzayVar8 = new zzay();
         zzayVar8.zza(8);
         builder8.withProperty(zzayVar8.zzb()).build();
@@ -58,7 +57,6 @@ final class zzfl implements ObjectEncoder {
     private zzfl() {
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoder
     public final /* bridge */ /* synthetic */ void encode(Object obj, Object obj2) {
         throw null;
     }

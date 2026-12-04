@@ -13,7 +13,7 @@ import com.facebook.soloader.nativeloader.SystemDelegate;
 import java.lang.reflect.InvocationTargetException;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class Fresco {
     private static final Class TAG = Fresco.class;
     private static PipelineDraweeControllerBuilderSupplier sDraweeControllerBuilderSupplier = null;
@@ -36,7 +36,7 @@ public class Fresco {
             FrescoSystrace.beginSection("Fresco#initialize");
         }
         if (sIsInitialized) {
-            FLog.m1327w((Class<?>) TAG, "Fresco has already been initialized! `Fresco.initialize(...)` should only be called 1 single time to avoid memory leaks!");
+            FLog.w((Class<?>) TAG, "Fresco has already been initialized! `Fresco.initialize(...)` should only be called 1 single time to avoid memory leaks!");
         } else {
             sIsInitialized = true;
         }

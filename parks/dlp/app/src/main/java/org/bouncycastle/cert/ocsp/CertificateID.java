@@ -16,22 +16,20 @@ import org.bouncycastle.operator.DigestCalculator;
 import org.bouncycastle.operator.DigestCalculatorProvider;
 import org.bouncycastle.operator.OperatorCreationException;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class CertificateID {
     public static final AlgorithmIdentifier HASH_SHA1 = new AlgorithmIdentifier(OIWObjectIdentifiers.idSHA1, DERNull.INSTANCE);
-
-    /* JADX INFO: renamed from: id */
-    private final CertID f4117id;
+    private final CertID id;
 
     public CertificateID(CertID certID) {
         if (certID == null) {
             throw new IllegalArgumentException("'id' cannot be null");
         }
-        this.f4117id = certID;
+        this.id = certID;
     }
 
     public CertificateID(DigestCalculator digestCalculator, X509CertificateHolder x509CertificateHolder, BigInteger bigInteger) throws OCSPException {
-        this.f4117id = createCertID(digestCalculator, x509CertificateHolder, new ASN1Integer(bigInteger));
+        this.id = createCertID(digestCalculator, x509CertificateHolder, new ASN1Integer(bigInteger));
     }
 
     private static CertID createCertID(DigestCalculator digestCalculator, X509CertificateHolder x509CertificateHolder, ASN1Integer aSN1Integer) throws OCSPException {
@@ -51,45 +49,45 @@ public class CertificateID {
     }
 
     public static CertificateID deriveCertificateID(CertificateID certificateID, BigInteger bigInteger) {
-        return new CertificateID(new CertID(certificateID.f4117id.getHashAlgorithm(), certificateID.f4117id.getIssuerNameHash(), certificateID.f4117id.getIssuerKeyHash(), new ASN1Integer(bigInteger)));
+        return new CertificateID(new CertID(certificateID.id.getHashAlgorithm(), certificateID.id.getIssuerNameHash(), certificateID.id.getIssuerKeyHash(), new ASN1Integer(bigInteger)));
     }
 
     public boolean equals(Object obj) {
         if (obj instanceof CertificateID) {
-            return this.f4117id.toASN1Primitive().equals(((CertificateID) obj).f4117id.toASN1Primitive());
+            return this.id.toASN1Primitive().equals(((CertificateID) obj).id.toASN1Primitive());
         }
         return false;
     }
 
     public ASN1ObjectIdentifier getHashAlgOID() {
-        return this.f4117id.getHashAlgorithm().getAlgorithm();
+        return this.id.getHashAlgorithm().getAlgorithm();
     }
 
     public byte[] getIssuerKeyHash() {
-        return this.f4117id.getIssuerKeyHash().getOctets();
+        return this.id.getIssuerKeyHash().getOctets();
     }
 
     public byte[] getIssuerNameHash() {
-        return this.f4117id.getIssuerNameHash().getOctets();
+        return this.id.getIssuerNameHash().getOctets();
     }
 
     public BigInteger getSerialNumber() {
-        return this.f4117id.getSerialNumber().getValue();
+        return this.id.getSerialNumber().getValue();
     }
 
     public int hashCode() {
-        return this.f4117id.toASN1Primitive().hashCode();
+        return this.id.toASN1Primitive().hashCode();
     }
 
     public boolean matchesIssuer(X509CertificateHolder x509CertificateHolder, DigestCalculatorProvider digestCalculatorProvider) throws OCSPException {
         try {
-            return createCertID(digestCalculatorProvider.get(this.f4117id.getHashAlgorithm()), x509CertificateHolder, this.f4117id.getSerialNumber()).equals(this.f4117id);
+            return createCertID(digestCalculatorProvider.get(this.id.getHashAlgorithm()), x509CertificateHolder, this.id.getSerialNumber()).equals(this.id);
         } catch (OperatorCreationException e) {
             throw new OCSPException("unable to create digest calculator: " + e.getMessage(), e);
         }
     }
 
     public CertID toASN1Primitive() {
-        return this.f4117id;
+        return this.id;
     }
 }

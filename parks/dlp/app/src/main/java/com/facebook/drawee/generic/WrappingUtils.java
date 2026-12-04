@@ -21,7 +21,7 @@ import com.facebook.imagepipeline.systrace.FrescoSystrace;
 import com.facebook.infer.annotation.Nullsafe;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class WrappingUtils {
     private static final Drawable sEmptyDrawable = new ColorDrawable(0);
@@ -155,7 +155,7 @@ public class WrappingUtils {
             applyRoundingParams(roundedColorDrawableFromColorDrawable, roundingParams);
             return roundedColorDrawableFromColorDrawable;
         }
-        FLog.m1333w("WrappingUtils", "Don't know how to round that drawable: %s", drawable);
+        FLog.w("WrappingUtils", "Don't know how to round that drawable: %s", drawable);
         return drawable;
     }
 

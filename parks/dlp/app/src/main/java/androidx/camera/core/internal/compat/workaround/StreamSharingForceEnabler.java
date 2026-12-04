@@ -7,7 +7,7 @@ import androidx.camera.core.internal.compat.quirk.ImageCaptureFailedForSpecificC
 import androidx.camera.core.internal.compat.quirk.PreviewGreenTintQuirk;
 import java.util.Collection;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class StreamSharingForceEnabler {
     private final ImageCaptureFailedForSpecificCombinationQuirk mSpecificCombinationQuirk = (ImageCaptureFailedForSpecificCombinationQuirk) DeviceQuirks.get(ImageCaptureFailedForSpecificCombinationQuirk.class);
     private final PreviewGreenTintQuirk mPreviewGreenTintQuirk = (PreviewGreenTintQuirk) DeviceQuirks.get(PreviewGreenTintQuirk.class);

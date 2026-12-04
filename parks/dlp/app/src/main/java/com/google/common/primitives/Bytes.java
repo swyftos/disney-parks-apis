@@ -1,6 +1,5 @@
 package com.google.common.primitives;
 
-import androidx.constraintlayout.core.motion.utils.TypedValues;
 import com.google.common.annotations.GwtCompatible;
 import com.google.common.base.Preconditions;
 import java.io.Serializable;
@@ -10,9 +9,8 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 import java.util.RandomAccess;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible
 public final class Bytes {
     public static int hashCode(byte b) {
@@ -45,7 +43,7 @@ public final class Bytes {
 
     public static int indexOf(byte[] bArr, byte[] bArr2) {
         Preconditions.checkNotNull(bArr, "array");
-        Preconditions.checkNotNull(bArr2, TypedValues.AttributesType.S_TARGET);
+        Preconditions.checkNotNull(bArr2, "target");
         if (bArr2.length == 0) {
             return 0;
         }
@@ -222,7 +220,7 @@ public final class Bytes {
         @Override // java.util.AbstractCollection
         public String toString() {
             StringBuilder sb = new StringBuilder(size() * 5);
-            sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+            sb.append('[');
             sb.append((int) this.array[this.start]);
             int i = this.start;
             while (true) {
@@ -231,7 +229,7 @@ public final class Bytes {
                     sb.append(", ");
                     sb.append((int) this.array[i]);
                 } else {
-                    sb.append(AbstractJsonLexerKt.END_LIST);
+                    sb.append(']');
                     return sb.toString();
                 }
             }

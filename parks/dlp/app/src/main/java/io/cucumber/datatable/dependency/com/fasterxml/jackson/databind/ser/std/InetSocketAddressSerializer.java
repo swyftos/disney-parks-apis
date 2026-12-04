@@ -1,5 +1,6 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.ser.std;
 
+import gherkin.GherkinLanguageConstants;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonGenerator;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonToken;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.type.WritableTypeId;
@@ -10,7 +11,7 @@ import java.net.Inet6Address;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class InetSocketAddressSerializer extends StdScalarSerializer<InetSocketAddress> {
     public InetSocketAddressSerializer() {
         super(InetSocketAddress.class);
@@ -34,7 +35,7 @@ public class InetSocketAddressSerializer extends StdScalarSerializer<InetSocketA
                 hostName = hostName.substring(0, iIndexOf);
             }
         }
-        jsonGenerator.writeString(hostName + ":" + inetSocketAddress.getPort());
+        jsonGenerator.writeString(hostName + GherkinLanguageConstants.TITLE_KEYWORD_SEPARATOR + inetSocketAddress.getPort());
     }
 
     @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.ser.std.StdScalarSerializer, io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.JsonSerializer

@@ -1,9 +1,6 @@
 package com.google.protobuf;
 
-import androidx.camera.video.AudioStats;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class WireFormat {
     public static final int WIRETYPE_END_GROUP = 4;
     public static final int WIRETYPE_FIXED32 = 5;
@@ -31,8 +28,8 @@ public final class WireFormat {
     public enum JavaType {
         INT(0),
         LONG(0L),
-        FLOAT(Float.valueOf(BitmapDescriptorFactory.HUE_RED)),
-        DOUBLE(Double.valueOf(AudioStats.AUDIO_AMPLITUDE_NONE)),
+        FLOAT(Float.valueOf(0.0f)),
+        DOUBLE(Double.valueOf(0.0d)),
         BOOLEAN(Boolean.FALSE),
         STRING(""),
         BYTE_STRING(ByteString.EMPTY),
@@ -83,7 +80,7 @@ public final class WireFormat {
             return true;
         }
 
-        /* synthetic */ FieldType(String str, int i, JavaType javaType, int i2, C43551 c43551) {
+        /* synthetic */ FieldType(String str, int i, JavaType javaType, int i2, AnonymousClass1 anonymousClass1) {
             this(str, i, javaType, i2);
         }
 
@@ -121,7 +118,7 @@ public final class WireFormat {
                 }
 
                 {
-                    C43551 c43551 = null;
+                    AnonymousClass1 anonymousClass1 = null;
                 }
             };
             STRING = fieldType9;
@@ -133,7 +130,7 @@ public final class WireFormat {
                 }
 
                 {
-                    C43551 c43551 = null;
+                    AnonymousClass1 anonymousClass1 = null;
                 }
             };
             GROUP = fieldType10;
@@ -145,7 +142,7 @@ public final class WireFormat {
                 }
 
                 {
-                    C43551 c43551 = null;
+                    AnonymousClass1 anonymousClass1 = null;
                 }
             };
             MESSAGE = fieldType11;
@@ -156,7 +153,7 @@ public final class WireFormat {
                 }
 
                 {
-                    C43551 c43551 = null;
+                    AnonymousClass1 anonymousClass1 = null;
                 }
             };
             BYTES = fieldType12;
@@ -212,13 +209,13 @@ public final class WireFormat {
 
         abstract Object readString(CodedInputStream codedInputStream);
 
-        /* synthetic */ Utf8Validation(C43551 c43551) {
+        /* synthetic */ Utf8Validation(AnonymousClass1 anonymousClass1) {
             this();
         }
     }
 
-    /* JADX INFO: renamed from: com.google.protobuf.WireFormat$1 */
-    static /* synthetic */ class C43551 {
+    /* JADX INFO: renamed from: com.google.protobuf.WireFormat$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$WireFormat$FieldType;
 
         static {
@@ -300,7 +297,7 @@ public final class WireFormat {
     }
 
     static Object readPrimitiveField(CodedInputStream codedInputStream, FieldType fieldType, Utf8Validation utf8Validation) {
-        switch (C43551.$SwitchMap$com$google$protobuf$WireFormat$FieldType[fieldType.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$com$google$protobuf$WireFormat$FieldType[fieldType.ordinal()]) {
             case 1:
                 return Double.valueOf(codedInputStream.readDouble());
             case 2:

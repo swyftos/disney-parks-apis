@@ -24,7 +24,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class VideoConfigUtil {
     private static final Timebase DEFAULT_TIME_BASE;
     private static final Map MIME_TO_DATA_SPACE_MAP;
@@ -79,9 +79,9 @@ public final class VideoConfigUtil {
                     if (setDynamicRangeToVideoProfileHdrFormats.contains(Integer.valueOf(next.getHdrFormat())) && setDynamicRangeToVideoProfileBitDepth.contains(Integer.valueOf(next.getBitDepth()))) {
                         String mediaType = next.getMediaType();
                         if (Objects.equals(strOutputFormatToVideoMime, mediaType)) {
-                            Logger.m28d("VideoConfigUtil", "MediaSpec video mime matches EncoderProfiles. Using EncoderProfiles to derive VIDEO settings [mime type: " + strOutputFormatToVideoMime + "]");
+                            Logger.d("VideoConfigUtil", "MediaSpec video mime matches EncoderProfiles. Using EncoderProfiles to derive VIDEO settings [mime type: " + strOutputFormatToVideoMime + "]");
                         } else if (mediaSpec.getOutputFormat() == -1) {
-                            Logger.m28d("VideoConfigUtil", "MediaSpec contains OUTPUT_FORMAT_AUTO. Using CamcorderProfile to derive VIDEO settings [mime type: " + strOutputFormatToVideoMime + ", dynamic range: " + dynamicRange + "]");
+                            Logger.d("VideoConfigUtil", "MediaSpec contains OUTPUT_FORMAT_AUTO. Using CamcorderProfile to derive VIDEO settings [mime type: " + strOutputFormatToVideoMime + ", dynamic range: " + dynamicRange + "]");
                         }
                         strOutputFormatToVideoMime = mediaType;
                     }
@@ -97,9 +97,9 @@ public final class VideoConfigUtil {
                 strOutputFormatToVideoMime = getDynamicRangeDefaultMime(dynamicRange);
             }
             if (videoValidatedEncoderProfilesProxy == null) {
-                Logger.m28d("VideoConfigUtil", "No EncoderProfiles present. May rely on fallback defaults to derive VIDEO settings [chosen mime type: " + strOutputFormatToVideoMime + ", dynamic range: " + dynamicRange + "]");
+                Logger.d("VideoConfigUtil", "No EncoderProfiles present. May rely on fallback defaults to derive VIDEO settings [chosen mime type: " + strOutputFormatToVideoMime + ", dynamic range: " + dynamicRange + "]");
             } else {
-                Logger.m28d("VideoConfigUtil", "No video EncoderProfile is compatible with requested output format and dynamic range. May rely on fallback defaults to derive VIDEO settings [chosen mime type: " + strOutputFormatToVideoMime + ", dynamic range: " + dynamicRange + "]");
+                Logger.d("VideoConfigUtil", "No video EncoderProfile is compatible with requested output format and dynamic range. May rely on fallback defaults to derive VIDEO settings [chosen mime type: " + strOutputFormatToVideoMime + ", dynamic range: " + dynamicRange + "]");
             }
         }
         VideoMimeInfo.Builder builder = VideoMimeInfo.builder(strOutputFormatToVideoMime);
@@ -151,7 +151,7 @@ public final class VideoConfigUtil {
             }
             iDoubleValue = iIntValue;
         }
-        Logger.m28d("VideoConfigUtil", str);
+        Logger.d("VideoConfigUtil", str);
         return iDoubleValue;
     }
 
@@ -162,7 +162,7 @@ public final class VideoConfigUtil {
         if (map != null && (videoEncoderDataSpace = (VideoEncoderDataSpace) map.get(Integer.valueOf(i))) != null) {
             return videoEncoderDataSpace;
         }
-        Logger.m34w("VideoConfigUtil", String.format("Unsupported mime type %s or profile level %d. Data space is unspecified.", str, Integer.valueOf(i)));
+        Logger.w("VideoConfigUtil", String.format("Unsupported mime type %s or profile level %d. Data space is unspecified.", str, Integer.valueOf(i)));
         return VideoEncoderDataSpace.ENCODER_DATA_SPACE_UNSPECIFIED;
     }
 

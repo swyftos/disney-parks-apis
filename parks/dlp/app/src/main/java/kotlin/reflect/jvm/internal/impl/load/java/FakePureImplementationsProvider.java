@@ -14,7 +14,7 @@ import kotlin.reflect.jvm.internal.impl.name.StandardClassIds;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nFakePureImplementationsProvider.kt\nKotlin\n*S Kotlin\n*F\n+ 1 FakePureImplementationsProvider.kt\norg/jetbrains/kotlin/load/java/FakePureImplementationsProvider\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n+ 3 _Arrays.kt\nkotlin/collections/ArraysKt___ArraysKt\n+ 4 _Maps.kt\nkotlin/collections/MapsKt___MapsKt\n*L\n1#1,38:1\n1293#2,4:39\n11165#3:43\n11500#3,3:44\n126#4:47\n153#4,3:48\n*S KotlinDebug\n*F\n+ 1 FakePureImplementationsProvider.kt\norg/jetbrains/kotlin/load/java/FakePureImplementationsProvider\n*L\n18#1:39,4\n36#1:43\n36#1:44,3\n32#1:47\n32#1:48,3\n*E\n"})
 public final class FakePureImplementationsProvider {
 
@@ -27,9 +27,9 @@ public final class FakePureImplementationsProvider {
     }
 
     @Nullable
-    public final FqName getPurelyImplementedInterface(@NotNull FqName classFqName) {
-        Intrinsics.checkNotNullParameter(classFqName, "classFqName");
-        return (FqName) pureImplementationsFqNames.get(classFqName);
+    public final FqName getPurelyImplementedInterface(@NotNull FqName fqName) {
+        Intrinsics.checkNotNullParameter(fqName, "classFqName");
+        return (FqName) pureImplementationsFqNames.get(fqName);
     }
 
     static {
@@ -46,7 +46,7 @@ public final class FakePureImplementationsProvider {
         fakePureImplementationsProvider.implementedWith(companion.topLevel(new FqName("java.util.function.BiFunction")), fakePureImplementationsProvider.fqNameListOf("java.util.function.BinaryOperator"));
         ArrayList arrayList = new ArrayList(linkedHashMap.size());
         for (Map.Entry entry : linkedHashMap.entrySet()) {
-            arrayList.add(TuplesKt.m1842to(((ClassId) entry.getKey()).asSingleFqName(), ((ClassId) entry.getValue()).asSingleFqName()));
+            arrayList.add(TuplesKt.to(((ClassId) entry.getKey()).asSingleFqName(), ((ClassId) entry.getValue()).asSingleFqName()));
         }
         pureImplementationsFqNames = MapsKt.toMap(arrayList);
     }

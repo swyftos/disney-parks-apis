@@ -1,6 +1,6 @@
 package com.dlp;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class R {
 
     public static final class color {
@@ -8,24 +8,12 @@ public final class R {
     }
 
     public static final class drawable {
-
-        /* JADX INFO: renamed from: __node_modules_reactnative_libraries_newappscreen_components_logo */
-        public static int f3340x952a6f46 = 0x7f080029;
-
-        /* JADX INFO: renamed from: __node_modules_reactnavigation_elements_lib_module_assets_backicon */
-        public static int f3341x41f2738a = 0x7f08002a;
-
-        /* JADX INFO: renamed from: __node_modules_reactnavigation_elements_lib_module_assets_backiconmask */
-        public static int f3342x554ca576 = 0x7f08002b;
-
-        /* JADX INFO: renamed from: __node_modules_reactnavigation_elements_lib_module_assets_clearicon */
-        public static int f3343x608abbdc = 0x7f08002c;
-
-        /* JADX INFO: renamed from: __node_modules_reactnavigation_elements_lib_module_assets_closeicon */
-        public static int f3344x8f891607 = 0x7f08002d;
-
-        /* JADX INFO: renamed from: __node_modules_reactnavigation_elements_lib_module_assets_searchicon */
-        public static int f3345xb1a5c94b = 0x7f08002e;
+        public static int __node_modules_reactnative_libraries_newappscreen_components_logo = 0x7f080029;
+        public static int __node_modules_reactnavigation_elements_lib_module_assets_backicon = 0x7f08002a;
+        public static int __node_modules_reactnavigation_elements_lib_module_assets_backiconmask = 0x7f08002b;
+        public static int __node_modules_reactnavigation_elements_lib_module_assets_clearicon = 0x7f08002c;
+        public static int __node_modules_reactnavigation_elements_lib_module_assets_closeicon = 0x7f08002d;
+        public static int __node_modules_reactnavigation_elements_lib_module_assets_searchicon = 0x7f08002e;
         public static int assets_digitalkey_ddch_images_footer = 0x7f080080;
         public static int assets_digitalkey_ddch_images_header = 0x7f080081;
         public static int assets_digitalkey_ddlh_images_bodypattern = 0x7f080082;

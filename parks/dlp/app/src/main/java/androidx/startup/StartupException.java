@@ -3,7 +3,7 @@ package androidx.startup;
 import androidx.annotation.NonNull;
 import androidx.annotation.RestrictTo;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY})
 public final class StartupException extends RuntimeException {
     public StartupException(@NonNull String str) {

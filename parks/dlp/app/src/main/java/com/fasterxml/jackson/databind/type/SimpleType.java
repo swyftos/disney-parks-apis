@@ -3,10 +3,8 @@ package com.fasterxml.jackson.databind.type;
 import com.fasterxml.jackson.databind.JavaType;
 import java.util.Collection;
 import java.util.Map;
-import kotlin.text.Typography;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class SimpleType extends TypeBase {
     private static final long serialVersionUID = 1;
 
@@ -130,7 +128,7 @@ public class SimpleType extends TypeBase {
         sb.append(this._class.getName());
         int size = this._bindings.size();
         if (size > 0) {
-            sb.append(Typography.less);
+            sb.append('<');
             for (int i = 0; i < size; i++) {
                 JavaType javaTypeContainedType = containedType(i);
                 if (i > 0) {
@@ -138,7 +136,7 @@ public class SimpleType extends TypeBase {
                 }
                 sb.append(javaTypeContainedType.toCanonical());
             }
-            sb.append(Typography.greater);
+            sb.append('>');
         }
         return sb.toString();
     }
@@ -153,11 +151,11 @@ public class SimpleType extends TypeBase {
         TypeBase._classSignature(this._class, sb, false);
         int size = this._bindings.size();
         if (size > 0) {
-            sb.append(Typography.less);
+            sb.append('<');
             for (int i = 0; i < size; i++) {
                 sb = containedType(i).getGenericSignature(sb);
             }
-            sb.append(Typography.greater);
+            sb.append('>');
         }
         sb.append(';');
         return sb;
@@ -178,7 +176,7 @@ public class SimpleType extends TypeBase {
         StringBuilder sb = new StringBuilder(40);
         sb.append("[simple type, class ");
         sb.append(buildCanonicalName());
-        sb.append(AbstractJsonLexerKt.END_LIST);
+        sb.append(']');
         return sb.toString();
     }
 

@@ -4,6 +4,7 @@ import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.Choreographer;
+import androidx.annotation.DoNotInline;
 import androidx.annotation.NonNull;
 import androidx.startup.Initializer;
 import java.util.Collections;
@@ -13,7 +14,7 @@ import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ProfileInstallerInitializer implements Initializer<Result> {
 
     public static class Result {
@@ -23,22 +24,22 @@ public class ProfileInstallerInitializer implements Initializer<Result> {
     @Override // androidx.startup.Initializer
     @NonNull
     public Result create(@NonNull Context context) {
-        final Context applicationContext = context.getApplicationContext();
-        Choreographer.getInstance().postFrameCallback(new Choreographer.FrameCallback() { // from class: androidx.profileinstaller.ProfileInstallerInitializer$$ExternalSyntheticLambda0
-            @Override // android.view.Choreographer.FrameCallback
-            public final void doFrame(long j) {
-                this.f$0.lambda$create$0(applicationContext, j);
-            }
-        });
+        delayAfterFirstFrame(context.getApplicationContext());
         return new Result();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$create$0(Context context, long j) {
-        installAfterDelay(context);
+    void delayAfterFirstFrame(final Context context) {
+        Choreographer16Impl.postFrameCallback(new Runnable() { // from class: androidx.profileinstaller.ProfileInstallerInitializer$$ExternalSyntheticLambda0
+            @Override // java.lang.Runnable
+            public final void run() {
+                this.f$0.lambda$delayAfterFirstFrame$0(context);
+            }
+        });
     }
 
-    void installAfterDelay(final Context context) {
+    /* JADX INFO: Access modifiers changed from: package-private */
+    /* JADX INFO: renamed from: installAfterDelay, reason: merged with bridge method [inline-methods] */
+    public void lambda$delayAfterFirstFrame$0(final Context context) {
         Handler28Impl.createAsync(Looper.getMainLooper()).postDelayed(new Runnable() { // from class: androidx.profileinstaller.ProfileInstallerInitializer$$ExternalSyntheticLambda1
             @Override // java.lang.Runnable
             public final void run() {
@@ -63,7 +64,21 @@ public class ProfileInstallerInitializer implements Initializer<Result> {
         });
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
+    static class Choreographer16Impl {
+        @DoNotInline
+        public static void postFrameCallback(final Runnable runnable) {
+            Choreographer.getInstance().postFrameCallback(new Choreographer.FrameCallback() { // from class: androidx.profileinstaller.ProfileInstallerInitializer$Choreographer16Impl$$ExternalSyntheticLambda0
+                @Override // android.view.Choreographer.FrameCallback
+                public final void doFrame(long j) {
+                    runnable.run();
+                }
+            });
+        }
+    }
+
     private static class Handler28Impl {
+        @DoNotInline
         public static Handler createAsync(Looper looper) {
             return Handler.createAsync(looper);
         }

@@ -2,16 +2,12 @@ package com.urbanairship.preferencecenter.data;
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import androidx.camera.video.AudioStats;
-import ch.qos.logback.core.CoreConstants;
-import com.dlp.BluetoothManager;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
 import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonList;
 import com.urbanairship.json.JsonMap;
 import com.urbanairship.json.JsonValue;
 import com.urbanairship.json.matchers.ExactValueMatcher;
+import expo.modules.interfaces.permissions.PermissionsResponse;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -31,8 +27,8 @@ import kotlinx.parcelize.Parcelize;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\b6\u0018\u0000 \u000e2\u00020\u0001:\u0003\u000e\u000f\u0010B\u000f\b\u0004\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\u0010\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\bH&J\b\u0010\t\u001a\u00020\nH\u0004J\r\u0010\u000b\u001a\u00020\fH ¢\u0006\u0002\b\rR\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000\u0082\u0001\u0001\u0011¨\u0006\u0012"}, m1836d2 = {"Lcom/urbanairship/preferencecenter/data/Condition;", "", "type", "", "(Ljava/lang/String;)V", "evaluate", "", BluetoothManager.BLE_STATUS_PARAM, "Lcom/urbanairship/preferencecenter/data/Condition$State;", "jsonMapBuilder", "Lcom/urbanairship/json/JsonMap$Builder;", "toJson", "Lcom/urbanairship/json/JsonMap;", "toJson$urbanairship_preference_center_release", "Companion", "OptInStatus", "State", "Lcom/urbanairship/preferencecenter/data/Condition$OptInStatus;", "urbanairship-preference-center_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\b6\u0018\u0000 \u000e2\u00020\u0001:\u0003\u000e\u000f\u0010B\u000f\b\u0004\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\u0010\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\bH&J\b\u0010\t\u001a\u00020\nH\u0004J\r\u0010\u000b\u001a\u00020\fH ¢\u0006\u0002\b\rR\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000\u0082\u0001\u0001\u0011¨\u0006\u0012"}, d2 = {"Lcom/urbanairship/preferencecenter/data/Condition;", "", "type", "", "(Ljava/lang/String;)V", "evaluate", "", "state", "Lcom/urbanairship/preferencecenter/data/Condition$State;", "jsonMapBuilder", "Lcom/urbanairship/json/JsonMap$Builder;", "toJson", "Lcom/urbanairship/json/JsonMap;", "toJson$urbanairship_preference_center_release", "Companion", "OptInStatus", "State", "Lcom/urbanairship/preferencecenter/data/Condition$OptInStatus;", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 public abstract class Condition {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -53,11 +49,11 @@ public abstract class Condition {
         this.type = str;
     }
 
-    @Metadata(m1835d1 = {"\u0000<\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001:\u0001\u0017B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\u0010\u0010\r\u001a\u00020\n2\u0006\u0010\u000e\u001a\u00020\u000fH\u0016J\t\u0010\u0010\u001a\u00020\u0011HÖ\u0001J\r\u0010\u0012\u001a\u00020\u0013H\u0010¢\u0006\u0002\b\u0014J\t\u0010\u0015\u001a\u00020\u0016HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0018"}, m1836d2 = {"Lcom/urbanairship/preferencecenter/data/Condition$OptInStatus;", "Lcom/urbanairship/preferencecenter/data/Condition;", "status", "Lcom/urbanairship/preferencecenter/data/Condition$OptInStatus$Status;", "(Lcom/urbanairship/preferencecenter/data/Condition$OptInStatus$Status;)V", "getStatus", "()Lcom/urbanairship/preferencecenter/data/Condition$OptInStatus$Status;", "component1", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "evaluate", BluetoothManager.BLE_STATUS_PARAM, "Lcom/urbanairship/preferencecenter/data/Condition$State;", "hashCode", "", "toJson", "Lcom/urbanairship/json/JsonMap;", "toJson$urbanairship_preference_center_release", "toString", "", "Status", "urbanairship-preference-center_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000<\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001:\u0001\u0017B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\u0010\u0010\r\u001a\u00020\n2\u0006\u0010\u000e\u001a\u00020\u000fH\u0016J\t\u0010\u0010\u001a\u00020\u0011HÖ\u0001J\r\u0010\u0012\u001a\u00020\u0013H\u0010¢\u0006\u0002\b\u0014J\t\u0010\u0015\u001a\u00020\u0016HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0018"}, d2 = {"Lcom/urbanairship/preferencecenter/data/Condition$OptInStatus;", "Lcom/urbanairship/preferencecenter/data/Condition;", PermissionsResponse.STATUS_KEY, "Lcom/urbanairship/preferencecenter/data/Condition$OptInStatus$Status;", "(Lcom/urbanairship/preferencecenter/data/Condition$OptInStatus$Status;)V", "getStatus", "()Lcom/urbanairship/preferencecenter/data/Condition$OptInStatus$Status;", "component1", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "evaluate", "state", "Lcom/urbanairship/preferencecenter/data/Condition$State;", "hashCode", "", "toJson", "Lcom/urbanairship/json/JsonMap;", "toJson$urbanairship_preference_center_release", "toString", "", "Status", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class OptInStatus extends Condition {
         private final Status status;
 
-        @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
         public /* synthetic */ class WhenMappings {
             public static final /* synthetic */ int[] $EnumSwitchMapping$0;
 
@@ -107,7 +103,7 @@ public abstract class Condition {
 
         @NotNull
         public String toString() {
-            return "OptInStatus(status=" + this.status + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "OptInStatus(status=" + this.status + ')';
         }
 
         @NotNull
@@ -122,7 +118,7 @@ public abstract class Condition {
             this.status = status;
         }
 
-        @Metadata(m1835d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0007\b\u0086\u0081\u0002\u0018\u0000 \t2\b\u0012\u0004\u0012\u00020\u00000\u0001:\u0001\tB\u000f\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006j\u0002\b\u0007j\u0002\b\b¨\u0006\n"}, m1836d2 = {"Lcom/urbanairship/preferencecenter/data/Condition$OptInStatus$Status;", "", "jsonValue", "", "(Ljava/lang/String;ILjava/lang/String;)V", "getJsonValue", "()Ljava/lang/String;", "OPT_IN", "OPT_OUT", "Companion", "urbanairship-preference-center_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0007\b\u0086\u0081\u0002\u0018\u0000 \t2\b\u0012\u0004\u0012\u00020\u00000\u0001:\u0001\tB\u000f\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006j\u0002\b\u0007j\u0002\b\b¨\u0006\n"}, d2 = {"Lcom/urbanairship/preferencecenter/data/Condition$OptInStatus$Status;", "", "jsonValue", "", "(Ljava/lang/String;ILjava/lang/String;)V", "getJsonValue", "()Ljava/lang/String;", "OPT_IN", "OPT_OUT", "Companion", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         public enum Status {
             OPT_IN("opt_in"),
             OPT_OUT("opt_out");
@@ -148,7 +144,7 @@ public abstract class Condition {
                 return this.jsonValue;
             }
 
-            @Metadata(m1835d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0015\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006H\u0000¢\u0006\u0002\b\u0007¨\u0006\b"}, m1836d2 = {"Lcom/urbanairship/preferencecenter/data/Condition$OptInStatus$Status$Companion;", "", "()V", "parse", "Lcom/urbanairship/preferencecenter/data/Condition$OptInStatus$Status;", "json", "", "parse$urbanairship_preference_center_release", "urbanairship-preference-center_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+            @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0015\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006H\u0000¢\u0006\u0002\b\u0007¨\u0006\b"}, d2 = {"Lcom/urbanairship/preferencecenter/data/Condition$OptInStatus$Status$Companion;", "", "()V", "parse", "Lcom/urbanairship/preferencecenter/data/Condition$OptInStatus$Status;", "json", "", "parse$urbanairship_preference_center_release", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
             public static final class Companion {
                 public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
                     this();
@@ -190,14 +186,14 @@ public abstract class Condition {
     }
 
     @Parcelize
-    @Metadata(m1835d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0087\b\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\t\u0010\u0006\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\u0007\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\t\u0010\b\u001a\u00020\tHÖ\u0001J\u0013\u0010\n\u001a\u00020\u00032\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\tHÖ\u0001J\t\u0010\u000e\u001a\u00020\u000fHÖ\u0001J\u0019\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u00132\u0006\u0010\u0014\u001a\u00020\tHÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0002\u0010\u0005¨\u0006\u0015"}, m1836d2 = {"Lcom/urbanairship/preferencecenter/data/Condition$State;", "Landroid/os/Parcelable;", "isOptedIn", "", "(Z)V", "()Z", "component1", "copy", "describeContents", "", ExactValueMatcher.EQUALS_VALUE_KEY, ETCPaymentMethod.OTHER, "", "hashCode", "toString", "", "writeToParcel", "", "parcel", "Landroid/os/Parcel;", "flags", "urbanairship-preference-center_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0087\b\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\t\u0010\u0006\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\u0007\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\t\u0010\b\u001a\u00020\tHÖ\u0001J\u0013\u0010\n\u001a\u00020\u00032\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\tHÖ\u0001J\t\u0010\u000e\u001a\u00020\u000fHÖ\u0001J\u0019\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u00132\u0006\u0010\u0014\u001a\u00020\tHÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0002\u0010\u0005¨\u0006\u0015"}, d2 = {"Lcom/urbanairship/preferencecenter/data/Condition$State;", "Landroid/os/Parcelable;", "isOptedIn", "", "(Z)V", "()Z", "component1", "copy", "describeContents", "", ExactValueMatcher.EQUALS_VALUE_KEY, "other", "", "hashCode", "toString", "", "writeToParcel", "", "parcel", "Landroid/os/Parcel;", "flags", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class State implements Parcelable {
 
         @NotNull
         public static final Parcelable.Creator<State> CREATOR = new Creator();
         private final boolean isOptedIn;
 
-        @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
         public static final class Creator implements Parcelable.Creator<State> {
             /* JADX WARN: Can't rename method to resolve collision */
             @Override // android.os.Parcelable.Creator
@@ -250,7 +246,7 @@ public abstract class Condition {
 
         @NotNull
         public String toString() {
-            return "State(isOptedIn=" + this.isOptedIn + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "State(isOptedIn=" + this.isOptedIn + ')';
         }
 
         @Override // android.os.Parcelable
@@ -275,7 +271,7 @@ public abstract class Condition {
         return builderPut;
     }
 
-    @Metadata(m1835d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b\u0080\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0015\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\fH\u0000¢\u0006\u0002\b\rJ!\u0010\t\u001a\f\u0012\u0004\u0012\u00020\n0\u000ej\u0002`\u000f2\b\u0010\u000b\u001a\u0004\u0018\u00010\u0010H\u0000¢\u0006\u0002\b\rR\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0011"}, m1836d2 = {"Lcom/urbanairship/preferencecenter/data/Condition$Companion;", "", "()V", "KEY_STATUS", "", "KEY_TYPE", "TYPE_EMAIL_OPT_IN", "TYPE_NOTIFICATION_OPT_IN", "TYPE_SMS_OPT_IN", "parse", "Lcom/urbanairship/preferencecenter/data/Condition;", "json", "Lcom/urbanairship/json/JsonMap;", "parse$urbanairship_preference_center_release", "", "Lcom/urbanairship/preferencecenter/data/Conditions;", "Lcom/urbanairship/json/JsonValue;", "urbanairship-preference-center_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b\u0080\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0015\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\fH\u0000¢\u0006\u0002\b\rJ!\u0010\t\u001a\f\u0012\u0004\u0012\u00020\n0\u000ej\u0002`\u000f2\b\u0010\u000b\u001a\u0004\u0018\u00010\u0010H\u0000¢\u0006\u0002\b\rR\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0011"}, d2 = {"Lcom/urbanairship/preferencecenter/data/Condition$Companion;", "", "()V", "KEY_STATUS", "", "KEY_TYPE", "TYPE_EMAIL_OPT_IN", "TYPE_NOTIFICATION_OPT_IN", "TYPE_SMS_OPT_IN", "parse", "Lcom/urbanairship/preferencecenter/data/Condition;", "json", "Lcom/urbanairship/json/JsonMap;", "parse$urbanairship_preference_center_release", "", "Lcom/urbanairship/preferencecenter/data/Conditions;", "Lcom/urbanairship/json/JsonValue;", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     @SourceDebugExtension({"SMAP\nConditions.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Conditions.kt\ncom/urbanairship/preferencecenter/data/Condition$Companion\n+ 2 JsonExtensions.kt\ncom/urbanairship/json/JsonExtensionsKt\n+ 3 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 4 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,94:1\n44#2,15:95\n44#2,15:111\n44#2,15:126\n1#3:110\n1549#4:141\n1620#4,3:142\n*S KotlinDebug\n*F\n+ 1 Conditions.kt\ncom/urbanairship/preferencecenter/data/Condition$Companion\n*L\n77#1:95,15\n80#1:111,15\n83#1:126,15\n91#1:141\n91#1:142,3\n*E\n"})
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
@@ -300,7 +296,7 @@ public abstract class Condition {
                         if (iHashCode == 1074464773 && string.equals("notification_opt_in")) {
                             JsonValue jsonValue2 = json.get("when_status");
                             if (jsonValue2 == null) {
-                                throw new JsonException("Missing required field: 'when_status" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException("Missing required field: 'when_status'");
                             }
                             KClass orCreateKotlinClass = Reflection.getOrCreateKotlinClass(String.class);
                             if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(String.class))) {
@@ -318,15 +314,15 @@ public abstract class Condition {
                             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                                 strOptString3 = (String) Long.valueOf(jsonValue2.getLong(0L));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                strOptString3 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue2.getLong(0L)));
+                                strOptString3 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue2.getLong(0L)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                strOptString3 = (String) Double.valueOf(jsonValue2.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                strOptString3 = (String) Double.valueOf(jsonValue2.getDouble(0.0d));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                strOptString3 = (String) Float.valueOf(jsonValue2.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                strOptString3 = (String) Float.valueOf(jsonValue2.getFloat(0.0f));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                 strOptString3 = (String) Integer.valueOf(jsonValue2.getInt(0));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                strOptString3 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue2.getInt(0)));
+                                strOptString3 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue2.getInt(0)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                 Object objOptList = jsonValue2.optList();
                                 if (objOptList == null) {
@@ -341,9 +337,9 @@ public abstract class Condition {
                                 strOptString3 = (String) objOptMap;
                             } else {
                                 if (!Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                    throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'when_status" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                    throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'when_status'");
                                 }
-                                Object jsonValue3 = jsonValue2.toJsonValue();
+                                Object jsonValue3 = jsonValue2.getJsonValue();
                                 if (jsonValue3 == null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                 }
@@ -354,7 +350,7 @@ public abstract class Condition {
                     } else if (string.equals("email_opt_in")) {
                         JsonValue jsonValue4 = json.get("when_status");
                         if (jsonValue4 == null) {
-                            throw new JsonException("Missing required field: 'when_status" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Missing required field: 'when_status'");
                         }
                         KClass orCreateKotlinClass2 = Reflection.getOrCreateKotlinClass(String.class);
                         if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(String.class))) {
@@ -372,15 +368,15 @@ public abstract class Condition {
                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                             strOptString2 = (String) Long.valueOf(jsonValue4.getLong(0L));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                            strOptString2 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue4.getLong(0L)));
+                            strOptString2 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue4.getLong(0L)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                            strOptString2 = (String) Double.valueOf(jsonValue4.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                            strOptString2 = (String) Double.valueOf(jsonValue4.getDouble(0.0d));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                            strOptString2 = (String) Float.valueOf(jsonValue4.getFloat(BitmapDescriptorFactory.HUE_RED));
+                            strOptString2 = (String) Float.valueOf(jsonValue4.getFloat(0.0f));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class))) {
                             strOptString2 = (String) Integer.valueOf(jsonValue4.getInt(0));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                            strOptString2 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue4.getInt(0)));
+                            strOptString2 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue4.getInt(0)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                             Object objOptList2 = jsonValue4.optList();
                             if (objOptList2 == null) {
@@ -395,9 +391,9 @@ public abstract class Condition {
                             strOptString2 = (String) objOptMap2;
                         } else {
                             if (!Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'when_status" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'when_status'");
                             }
-                            Object jsonValue5 = jsonValue4.toJsonValue();
+                            Object jsonValue5 = jsonValue4.getJsonValue();
                             if (jsonValue5 == null) {
                                 throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                             }
@@ -408,7 +404,7 @@ public abstract class Condition {
                 } else if (string.equals("sms_opt_in")) {
                     JsonValue jsonValue6 = json.get("when_status");
                     if (jsonValue6 == null) {
-                        throw new JsonException("Missing required field: 'when_status" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Missing required field: 'when_status'");
                     }
                     KClass orCreateKotlinClass3 = Reflection.getOrCreateKotlinClass(String.class);
                     if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(String.class))) {
@@ -426,15 +422,15 @@ public abstract class Condition {
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                         strOptString = (String) Long.valueOf(jsonValue6.getLong(0L));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                        strOptString = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue6.getLong(0L)));
+                        strOptString = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue6.getLong(0L)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        strOptString = (String) Double.valueOf(jsonValue6.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        strOptString = (String) Double.valueOf(jsonValue6.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                        strOptString = (String) Float.valueOf(jsonValue6.getFloat(BitmapDescriptorFactory.HUE_RED));
+                        strOptString = (String) Float.valueOf(jsonValue6.getFloat(0.0f));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.class))) {
                         strOptString = (String) Integer.valueOf(jsonValue6.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                        strOptString = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue6.getInt(0)));
+                        strOptString = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue6.getInt(0)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                         Object objOptList3 = jsonValue6.optList();
                         if (objOptList3 == null) {
@@ -449,9 +445,9 @@ public abstract class Condition {
                         strOptString = (String) objOptMap3;
                     } else {
                         if (!Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                            throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'when_status" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'when_status'");
                         }
-                        Object jsonValue7 = jsonValue6.toJsonValue();
+                        Object jsonValue7 = jsonValue6.getJsonValue();
                         if (jsonValue7 == null) {
                             throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                         }
@@ -460,7 +456,7 @@ public abstract class Condition {
                     return new OptInStatus(OptInStatus.Status.INSTANCE.parse$urbanairship_preference_center_release(strOptString));
                 }
             }
-            throw new JsonException("Unknown Condition type: '" + string + CoreConstants.SINGLE_QUOTE_CHAR);
+            throw new JsonException("Unknown Condition type: '" + string + '\'');
         }
 
         @NotNull

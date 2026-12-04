@@ -23,7 +23,7 @@ import java.util.Random;
 import java.util.Set;
 import java.util.TreeSet;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class SimpleCache implements Cache {
     private static final HashSet lockedCacheDirs = new HashSet();
@@ -57,12 +57,12 @@ public final class SimpleCache implements Cache {
                     try {
                         CacheFileMetadataIndex.delete(databaseProvider, jLoadUid);
                     } catch (DatabaseIOException unused) {
-                        Log.m230w("SimpleCache", "Failed to delete file metadata: " + jLoadUid);
+                        Log.w("SimpleCache", "Failed to delete file metadata: " + jLoadUid);
                     }
                     try {
                         CachedContentIndex.delete(databaseProvider, jLoadUid);
                     } catch (DatabaseIOException unused2) {
-                        Log.m230w("SimpleCache", "Failed to delete file metadata: " + jLoadUid);
+                        Log.w("SimpleCache", "Failed to delete file metadata: " + jLoadUid);
                     }
                 }
             }
@@ -132,16 +132,16 @@ public final class SimpleCache implements Cache {
             try {
                 this.contentIndex.store();
                 unlockFolder(this.cacheDir);
-            } catch (Throwable th) {
+            } catch (IOException e) {
+                Log.e("SimpleCache", "Storing index file failed", e);
                 unlockFolder(this.cacheDir);
-                this.released = true;
-                throw th;
             }
-        } catch (IOException e) {
-            Log.m227e("SimpleCache", "Storing index file failed", e);
+            this.released = true;
+        } catch (Throwable th) {
             unlockFolder(this.cacheDir);
+            this.released = true;
+            throw th;
         }
-        this.released = true;
     }
 
     @Override // androidx.media3.datasource.cache.Cache
@@ -256,7 +256,7 @@ public final class SimpleCache implements Cache {
         } catch (Throwable th) {
             throw th;
         }
-        return SimpleCacheSpan.getCacheFile(file, cachedContent.f109id, j, System.currentTimeMillis());
+        return SimpleCacheSpan.getCacheFile(file, cachedContent.id, j, System.currentTimeMillis());
     }
 
     @Override // androidx.media3.datasource.cache.Cache
@@ -394,7 +394,7 @@ public final class SimpleCache implements Cache {
         File[] fileArrListFiles = this.cacheDir.listFiles();
         if (fileArrListFiles == null) {
             String str = "Failed to list cache directory files: " + this.cacheDir;
-            Log.m226e("SimpleCache", str);
+            Log.e("SimpleCache", str);
             this.initializationException = new Cache.CacheException(str);
             return;
         }
@@ -405,7 +405,7 @@ public final class SimpleCache implements Cache {
                 this.uid = createUid(this.cacheDir);
             } catch (IOException e2) {
                 String str2 = "Failed to create cache UID: " + this.cacheDir;
-                Log.m227e("SimpleCache", str2, e2);
+                Log.e("SimpleCache", str2, e2);
                 this.initializationException = new Cache.CacheException(str2, e2);
                 return;
             }
@@ -425,11 +425,11 @@ public final class SimpleCache implements Cache {
             try {
                 this.contentIndex.store();
             } catch (IOException e3) {
-                Log.m227e("SimpleCache", "Storing index file failed", e3);
+                Log.e("SimpleCache", "Storing index file failed", e3);
             }
         } catch (IOException e4) {
             String str3 = "Failed to initialize cache indices: " + this.cacheDir;
-            Log.m227e("SimpleCache", str3, e4);
+            Log.e("SimpleCache", str3, e4);
             this.initializationException = new Cache.CacheException(str3, e4);
         }
     }
@@ -480,7 +480,7 @@ public final class SimpleCache implements Cache {
             try {
                 cacheFileMetadataIndex.set(name, j, jCurrentTimeMillis);
             } catch (IOException unused) {
-                Log.m230w("SimpleCache", "Failed to update index with new touch timestamp.");
+                Log.w("SimpleCache", "Failed to update index with new touch timestamp.");
             }
             z = false;
         } else {
@@ -524,7 +524,7 @@ public final class SimpleCache implements Cache {
             try {
                 this.fileIndex.remove(name);
             } catch (IOException unused) {
-                Log.m230w("SimpleCache", "Failed to remove file index entry for: " + name);
+                Log.w("SimpleCache", "Failed to remove file index entry for: " + name);
             }
         }
         this.contentIndex.maybeRemove(cachedContent.key);
@@ -585,7 +585,7 @@ public final class SimpleCache implements Cache {
                 try {
                     return parseUid(name);
                 } catch (NumberFormatException unused) {
-                    Log.m226e("SimpleCache", "Malformed UID file: " + file);
+                    Log.e("SimpleCache", "Malformed UID file: " + file);
                     file.delete();
                 }
             }
@@ -612,7 +612,7 @@ public final class SimpleCache implements Cache {
             return;
         }
         String str = "Failed to create cache directory: " + file;
-        Log.m226e("SimpleCache", str);
+        Log.e("SimpleCache", str);
         throw new Cache.CacheException(str);
     }
 

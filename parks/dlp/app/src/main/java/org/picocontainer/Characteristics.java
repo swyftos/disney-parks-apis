@@ -1,10 +1,9 @@
 package org.picocontainer;
 
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
 import java.util.Map;
 import java.util.Properties;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class Characteristics {
     public static final Properties AUTOMATIC;
     public static final Properties CACHE;
@@ -28,28 +27,28 @@ public final class Characteristics {
     public static final Properties USE_NAMES;
     public static final Properties CDI = immutable("injection", "constructor");
     public static final Properties SDI = immutable("injection", "setter");
-    public static final Properties METHOD_INJECTION = immutable("injection", TCEventPropertiesNames.TCE_METHOD);
+    public static final Properties METHOD_INJECTION = immutable("injection", "method");
 
     static {
-        Properties propertiesImmutable = immutable("cache", "false");
+        Properties propertiesImmutable = immutable("cache", FALSE);
         NO_CACHE = propertiesImmutable;
-        Properties propertiesImmutable2 = immutable("cache", "true");
+        Properties propertiesImmutable2 = immutable("cache", TRUE);
         CACHE = propertiesImmutable2;
-        SYNCHRONIZE = immutable("synchronizing", "true");
-        NO_SYNCHRONIZE = immutable("synchronizing", "false");
-        LOCK = immutable("locking", "true");
-        NO_LOCK = immutable("locking", "false");
+        SYNCHRONIZE = immutable("synchronizing", TRUE);
+        NO_SYNCHRONIZE = immutable("synchronizing", FALSE);
+        LOCK = immutable("locking", TRUE);
+        NO_LOCK = immutable("locking", FALSE);
         SINGLE = propertiesImmutable2;
         NO_SINGLE = propertiesImmutable;
-        HIDE_IMPL = immutable("hide-impl", "true");
-        NO_HIDE_IMPL = immutable("hide-impl", "false");
-        ENABLE_CIRCULAR = immutable("enable-circular", "true");
+        HIDE_IMPL = immutable("hide-impl", TRUE);
+        NO_HIDE_IMPL = immutable("hide-impl", FALSE);
+        ENABLE_CIRCULAR = immutable("enable-circular", TRUE);
         NONE = immutable("none", "");
-        PROPERTY_APPLYING = immutable("property-applying", "true");
-        NO_PROPERTY_APPLYING = immutable("property-applying", "false");
-        AUTOMATIC = immutable("automatic", "true");
-        USE_NAMES = immutable("use-parameter-names", "true");
-        EMJECTION_ENABLED = immutable("emjection_enabled", "true");
+        PROPERTY_APPLYING = immutable("property-applying", TRUE);
+        NO_PROPERTY_APPLYING = immutable("property-applying", FALSE);
+        AUTOMATIC = immutable("automatic", TRUE);
+        USE_NAMES = immutable("use-parameter-names", TRUE);
+        EMJECTION_ENABLED = immutable("emjection_enabled", TRUE);
         GUARD = immutable("guard", "guard");
     }
 

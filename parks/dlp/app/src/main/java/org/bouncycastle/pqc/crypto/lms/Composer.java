@@ -3,7 +3,7 @@ package org.bouncycastle.pqc.crypto.lms;
 import java.io.ByteArrayOutputStream;
 import org.bouncycastle.util.Encodable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class Composer {
     private final ByteArrayOutputStream bos = new ByteArrayOutputStream();
 

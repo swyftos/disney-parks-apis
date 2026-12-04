@@ -13,11 +13,11 @@ import com.facebook.react.bridge.Dynamic;
 import com.facebook.react.bridge.ReactContext;
 import com.facebook.react.bridge.ReadableMap;
 import com.facebook.react.bridge.ReadableType;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import com.urbanairship.AirshipConfigOptions;
 import java.util.ArrayList;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @SuppressLint({"ViewConstructor"})
 class GroupView extends RenderableView {
 
@@ -85,6 +85,7 @@ class GroupView extends RenderableView {
         renderMarkers(canvas, paint, f);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     void drawGroup(Canvas canvas, Paint paint, float f) {
         pushGlyphContext();
         SvgView svgView = getSvgView();
@@ -107,11 +108,11 @@ class GroupView extends RenderableView {
         }
         this.elements = new ArrayList<>();
         for (int i = 0; i < getChildCount(); i++) {
-            View childAt = getChildAt(i);
+            Object childAt = getChildAt(i);
             if (!(childAt instanceof MaskView)) {
                 if (childAt instanceof VirtualView) {
                     VirtualView virtualView = (VirtualView) childAt;
-                    if (!"none".equals(virtualView.mDisplay)) {
+                    if (!AirshipConfigOptions.FEATURE_NONE.equals(virtualView.mDisplay)) {
                         boolean z = virtualView instanceof RenderableView;
                         if (z) {
                             ((RenderableView) virtualView).mergeProperties(this);
@@ -148,7 +149,7 @@ class GroupView extends RenderableView {
             int iSave = canvas.save();
             canvas.setMatrix(null);
             this.mLayerPaint.setAlpha((int) (this.mOpacity * 255.0f));
-            canvas.drawBitmap(this.mLayerBitmap, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, this.mLayerPaint);
+            canvas.drawBitmap(this.mLayerBitmap, 0.0f, 0.0f, this.mLayerPaint);
             canvas.restoreToCount(iSave);
         }
         setClientRect(rectF);
@@ -159,6 +160,7 @@ class GroupView extends RenderableView {
         super.draw(canvas, paint, f);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // com.horcrux.svg.RenderableView, com.horcrux.svg.VirtualView
     Path getPath(Canvas canvas, Paint paint) {
         Path path = this.mPath;
@@ -167,7 +169,7 @@ class GroupView extends RenderableView {
         }
         this.mPath = new Path();
         for (int i = 0; i < getChildCount(); i++) {
-            View childAt = getChildAt(i);
+            Object childAt = getChildAt(i);
             if (!(childAt instanceof MaskView) && (childAt instanceof VirtualView)) {
                 VirtualView virtualView = (VirtualView) childAt;
                 this.mPath.addPath(virtualView.getPath(canvas, paint), virtualView.mMatrix);
@@ -176,12 +178,13 @@ class GroupView extends RenderableView {
         return this.mPath;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     Path getPath(Canvas canvas, Paint paint, Region.Op op) {
         Path path;
         Path path2 = new Path();
         Path.Op opValueOf = Path.Op.valueOf(op.name());
         for (int i = 0; i < getChildCount(); i++) {
-            View childAt = getChildAt(i);
+            Object childAt = getChildAt(i);
             if (!(childAt instanceof MaskView) && (childAt instanceof VirtualView)) {
                 VirtualView virtualView = (VirtualView) childAt;
                 Matrix matrix = virtualView.mMatrix;
@@ -197,6 +200,7 @@ class GroupView extends RenderableView {
         return path2;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // com.horcrux.svg.RenderableView, com.horcrux.svg.VirtualView
     int hitTest(float[] fArr) {
         int iReactTagForTouch;
@@ -236,23 +240,25 @@ class GroupView extends RenderableView {
         return -1;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // com.horcrux.svg.VirtualView
     void saveDefinition() {
         if (this.mName != null) {
             getSvgView().defineTemplate(this, this.mName);
         }
         for (int i = 0; i < getChildCount(); i++) {
-            View childAt = getChildAt(i);
+            Object childAt = getChildAt(i);
             if (childAt instanceof VirtualView) {
                 ((VirtualView) childAt).saveDefinition();
             }
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // com.horcrux.svg.RenderableView
     void resetProperties() {
         for (int i = 0; i < getChildCount(); i++) {
-            View childAt = getChildAt(i);
+            Object childAt = getChildAt(i);
             if (childAt instanceof RenderableView) {
                 ((RenderableView) childAt).resetProperties();
             }

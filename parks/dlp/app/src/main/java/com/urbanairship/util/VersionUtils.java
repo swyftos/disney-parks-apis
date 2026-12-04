@@ -8,18 +8,19 @@ import com.urbanairship.json.JsonMatcher;
 import com.urbanairship.json.JsonPredicate;
 import com.urbanairship.json.JsonSerializable;
 import com.urbanairship.json.ValueMatcher;
+import com.urbanairship.json.matchers.VersionMatcher;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class VersionUtils {
     @NonNull
     public static JsonSerializable createVersionObject(long j) {
-        return JsonMap.newBuilder().put(UAirship.shared().getPlatformType() == 1 ? "amazon" : "android", JsonMap.newBuilder().put("version", j).build()).build().getJsonValue();
+        return JsonMap.newBuilder().put(UAirship.shared().getPlatformType() == 1 ? "amazon" : "android", JsonMap.newBuilder().put(VersionMatcher.ALTERNATE_VERSION_KEY, j).build()).build().getJsonValue();
     }
 
     @NonNull
     public static JsonPredicate createVersionPredicate(@NonNull ValueMatcher valueMatcher) {
-        return JsonPredicate.newBuilder().addMatcher(JsonMatcher.newBuilder().setScope(UAirship.shared().getPlatformType() == 1 ? "amazon" : "android").setKey("version").setValueMatcher(valueMatcher).build()).build();
+        return JsonPredicate.newBuilder().addMatcher(JsonMatcher.newBuilder().setScope(UAirship.shared().getPlatformType() == 1 ? "amazon" : "android").setKey(VersionMatcher.ALTERNATE_VERSION_KEY).setValueMatcher(valueMatcher).build()).build();
     }
 
     public static boolean isVersionNewer(String str, String str2) {

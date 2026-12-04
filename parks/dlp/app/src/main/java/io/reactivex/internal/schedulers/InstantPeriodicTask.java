@@ -1,6 +1,6 @@
 package io.reactivex.internal.schedulers;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.functions.Functions;
 import io.reactivex.plugins.RxJavaPlugins;
@@ -10,7 +10,7 @@ import java.util.concurrent.Future;
 import java.util.concurrent.FutureTask;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class InstantPeriodicTask implements Callable, Disposable {
     static final FutureTask CANCELLED = new FutureTask(Functions.EMPTY_RUNNABLE, null);
     final ExecutorService executor;
@@ -66,7 +66,7 @@ final class InstantPeriodicTask implements Callable, Disposable {
                 future.cancel(this.runner != Thread.currentThread());
                 return;
             }
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.first, future2, future));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.first, future2, future));
     }
 
     void setRest(Future future) {
@@ -77,6 +77,6 @@ final class InstantPeriodicTask implements Callable, Disposable {
                 future.cancel(this.runner != Thread.currentThread());
                 return;
             }
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.rest, future2, future));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.rest, future2, future));
     }
 }

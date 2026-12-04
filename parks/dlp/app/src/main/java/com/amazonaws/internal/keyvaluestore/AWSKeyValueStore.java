@@ -6,7 +6,6 @@ import android.os.Build;
 import com.amazonaws.logging.Log;
 import com.amazonaws.logging.LogFactory;
 import com.amazonaws.util.Base64;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.security.Key;
 import java.security.SecureRandom;
 import java.security.spec.AlgorithmParameterSpec;
@@ -17,7 +16,7 @@ import java.util.Set;
 import javax.crypto.Cipher;
 import javax.crypto.spec.GCMParameterSpec;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class AWSKeyValueStore {
     private Map cache;
     Context context;
@@ -267,7 +266,7 @@ public class AWSKeyValueStore {
                 } else if (all.get(str) instanceof String) {
                     put(str, this.sharedPreferencesForData.getString(str, null));
                 } else if (all.get(str) instanceof Float) {
-                    put(str, String.valueOf(Float.valueOf(this.sharedPreferencesForData.getFloat(str, BitmapDescriptorFactory.HUE_RED))));
+                    put(str, String.valueOf(Float.valueOf(this.sharedPreferencesForData.getFloat(str, 0.0f))));
                 } else if (all.get(str) instanceof Boolean) {
                     put(str, String.valueOf(Boolean.valueOf(this.sharedPreferencesForData.getBoolean(str, false))));
                 } else if (all.get(str) instanceof Integer) {

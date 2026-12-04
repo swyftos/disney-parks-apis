@@ -4,9 +4,9 @@ import com.airbnb.lottie.model.content.MergePaths;
 import com.airbnb.lottie.parser.moshi.JsonReader;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 abstract class MergePathsParser {
-    private static final JsonReader.Options NAMES = JsonReader.Options.m434of("nm", "mm", "hd");
+    private static final JsonReader.Options NAMES = JsonReader.Options.of("nm", "mm", "hd");
 
     static MergePaths parse(JsonReader jsonReader) throws IOException {
         String strNextString = null;

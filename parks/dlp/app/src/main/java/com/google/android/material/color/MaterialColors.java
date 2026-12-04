@@ -12,16 +12,15 @@ import androidx.annotation.IntRange;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
-import androidx.camera.video.AudioStats;
-import androidx.collection.ScatterMapKt;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.ColorUtils;
 import com.google.android.material.R;
 import com.google.android.material.color.utilities.Blend;
 import com.google.android.material.color.utilities.Hct;
 import com.google.android.material.resources.MaterialAttributes;
+import com.google.android.material.transformation.FabTransformationScrimBehavior;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class MaterialColors {
     public static final float ALPHA_DISABLED = 0.38f;
     public static final float ALPHA_DISABLED_LOW = 0.12f;
@@ -106,12 +105,12 @@ public class MaterialColors {
     }
 
     @ColorInt
-    public static int layer(@NonNull View view, @AttrRes int i, @AttrRes int i2, @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d) float f) {
+    public static int layer(@NonNull View view, @AttrRes int i, @AttrRes int i2, @FloatRange(from = 0.0d, to = 1.0d) float f) {
         return layer(getColor(view, i), getColor(view, i2), f);
     }
 
     @ColorInt
-    public static int layer(@ColorInt int i, @ColorInt int i2, @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d) float f) {
+    public static int layer(@ColorInt int i, @ColorInt int i2, @FloatRange(from = 0.0d, to = 1.0d) float f) {
         return layer(i, ColorUtils.setAlphaComponent(i2, Math.round(Color.alpha(i2) * f)));
     }
 
@@ -121,7 +120,7 @@ public class MaterialColors {
     }
 
     @ColorInt
-    public static int compositeARGBWithAlpha(@ColorInt int i, @IntRange(from = 0, m4to = ScatterMapKt.Sentinel) int i2) {
+    public static int compositeARGBWithAlpha(@ColorInt int i, @IntRange(from = FabTransformationScrimBehavior.COLLAPSE_DELAY, to = 255) int i2) {
         return ColorUtils.setAlphaComponent(i, (Color.alpha(i) * i2) / 255);
     }
 

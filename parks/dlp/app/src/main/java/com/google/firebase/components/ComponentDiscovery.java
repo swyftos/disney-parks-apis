@@ -8,13 +8,14 @@ import android.content.pm.ServiceInfo;
 import android.os.Bundle;
 import android.util.Log;
 import com.google.firebase.inject.Provider;
+import com.google.mlkit.vision.barcode.common.Barcode;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class ComponentDiscovery<T> {
     private final Object context;
     private final RegistrarNameRetriever retriever;
@@ -110,7 +111,7 @@ public final class ComponentDiscovery<T> {
                     Log.w("ComponentDiscovery", "Context has no PackageManager.");
                     return null;
                 }
-                ServiceInfo serviceInfo = packageManager.getServiceInfo(new ComponentName(context, (Class<?>) this.discoveryService), 128);
+                ServiceInfo serviceInfo = packageManager.getServiceInfo(new ComponentName(context, (Class<?>) this.discoveryService), Barcode.FORMAT_ITF);
                 if (serviceInfo == null) {
                     Log.w("ComponentDiscovery", this.discoveryService + " has no service info.");
                     return null;

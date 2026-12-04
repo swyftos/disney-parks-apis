@@ -12,7 +12,7 @@ import androidx.appcompat.R;
 import androidx.core.view.GravityCompat;
 import androidx.core.view.ViewCompat;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP_PREFIX})
 public class ButtonBarLayout extends LinearLayout {
     private boolean mAllowStacking;
@@ -61,7 +61,7 @@ public class ButtonBarLayout extends LinearLayout {
             z = true;
         }
         super.onMeasure(iMakeMeasureSpec, i2);
-        if (this.mAllowStacking && !isStacked() && (getMeasuredWidthAndState() & (-16777216)) == 16777216) {
+        if (this.mAllowStacking && !isStacked() && (getMeasuredWidthAndState() & ViewCompat.MEASURED_STATE_MASK) == 16777216) {
             setStacked(true);
             z = true;
         }

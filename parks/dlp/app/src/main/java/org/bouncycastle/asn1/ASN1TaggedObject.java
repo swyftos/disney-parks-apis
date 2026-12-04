@@ -1,9 +1,8 @@
 package org.bouncycastle.asn1;
 
-import androidx.media3.extractor.p007ts.PsExtractor;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class ASN1TaggedObject extends ASN1Primitive implements ASN1TaggedObjectParser {
     final boolean explicit;
     final ASN1Encodable obj;
@@ -86,7 +85,7 @@ public abstract class ASN1TaggedObject extends ASN1Primitive implements ASN1Tagg
 
     @Override // org.bouncycastle.asn1.ASN1Primitive, org.bouncycastle.asn1.ASN1Object
     public int hashCode() {
-        return this.obj.toASN1Primitive().hashCode() ^ (this.tagNo ^ (this.explicit ? 15 : PsExtractor.VIDEO_STREAM_MASK));
+        return this.obj.toASN1Primitive().hashCode() ^ (this.tagNo ^ (this.explicit ? 15 : 240));
     }
 
     public boolean isExplicit() {

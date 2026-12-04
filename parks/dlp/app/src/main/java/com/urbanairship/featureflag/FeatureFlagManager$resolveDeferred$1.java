@@ -4,8 +4,9 @@ import kotlin.Result;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
+import kotlin.jvm.internal.IntCompanionObject;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class FeatureFlagManager$resolveDeferred$1 extends ContinuationImpl {
     Object L$0;
     Object L$1;
@@ -26,8 +27,8 @@ final class FeatureFlagManager$resolveDeferred$1 extends ContinuationImpl {
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         this.result = obj;
-        this.label |= Integer.MIN_VALUE;
-        Object objM5101resolveDeferredyxL6bBk = this.this$0.m5101resolveDeferredyxL6bBk(null, false, null, null, this);
-        return objM5101resolveDeferredyxL6bBk == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objM5101resolveDeferredyxL6bBk : Result.m5276boximpl(objM5101resolveDeferredyxL6bBk);
+        this.label |= IntCompanionObject.MIN_VALUE;
+        Object objM32resolveDeferredyxL6bBk = this.this$0.m32resolveDeferredyxL6bBk(null, false, null, null, this);
+        return objM32resolveDeferredyxL6bBk == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objM32resolveDeferredyxL6bBk : Result.m215boximpl(objM32resolveDeferredyxL6bBk);
     }
 }

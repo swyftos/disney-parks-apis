@@ -1,6 +1,5 @@
 package com.google.common.collect;
 
-import com.facebook.react.uimanager.ViewProps;
 import com.google.common.annotations.GwtCompatible;
 import com.google.common.base.Preconditions;
 import com.google.common.primitives.Ints;
@@ -11,7 +10,7 @@ import java.math.BigInteger;
 import java.util.NoSuchElementException;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible
 public abstract class DiscreteDomain<C extends Comparable> {
     final boolean supportsFastOffset;
@@ -121,7 +120,7 @@ public abstract class DiscreteDomain<C extends Comparable> {
             CollectPreconditions.checkNonnegative(j, "distance");
             long jLongValue = l.longValue() + j;
             if (jLongValue < 0) {
-                Preconditions.checkArgument(l.longValue() < 0, ViewProps.OVERFLOW);
+                Preconditions.checkArgument(l.longValue() < 0, "overflow");
             }
             return Long.valueOf(jLongValue);
         }

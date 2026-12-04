@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY})
 public class CapabilitiesByQuality {
     private final VideoValidatedEncoderProfilesProxy mHighestProfiles;
@@ -30,10 +30,10 @@ public class CapabilitiesByQuality {
         for (Quality quality : Quality.getSortedQualities()) {
             EncoderProfilesProxy encoderProfiles = getEncoderProfiles(quality, encoderProfilesProvider);
             if (encoderProfiles != null) {
-                Logger.m28d("CapabilitiesByQuality", "profiles = " + encoderProfiles);
+                Logger.d("CapabilitiesByQuality", "profiles = " + encoderProfiles);
                 VideoValidatedEncoderProfilesProxy validatedProfiles = toValidatedProfiles(encoderProfiles);
                 if (validatedProfiles == null) {
-                    Logger.m34w("CapabilitiesByQuality", "EncoderProfiles of quality " + quality + " has no video validated profiles.");
+                    Logger.w("CapabilitiesByQuality", "EncoderProfiles of quality " + quality + " has no video validated profiles.");
                 } else {
                     EncoderProfilesProxy.VideoProfileProxy defaultVideoProfile = validatedProfiles.getDefaultVideoProfile();
                     this.mAreaSortedSizeToQualityMap.put(new Size(defaultVideoProfile.getWidth(), defaultVideoProfile.getHeight()), quality);
@@ -42,7 +42,7 @@ public class CapabilitiesByQuality {
             }
         }
         if (this.mSupportedProfilesMap.isEmpty()) {
-            Logger.m30e("CapabilitiesByQuality", "No supported EncoderProfiles");
+            Logger.e("CapabilitiesByQuality", "No supported EncoderProfiles");
             this.mLowestProfiles = null;
             this.mHighestProfiles = null;
         } else {
@@ -77,7 +77,7 @@ public class CapabilitiesByQuality {
     @Nullable
     public VideoValidatedEncoderProfilesProxy findNearestHigherSupportedEncoderProfilesFor(@NonNull Size size) {
         Quality qualityFindNearestHigherSupportedQualityFor = findNearestHigherSupportedQualityFor(size);
-        Logger.m28d("CapabilitiesByQuality", "Using supported quality of " + qualityFindNearestHigherSupportedQualityFor + " for size " + size);
+        Logger.d("CapabilitiesByQuality", "Using supported quality of " + qualityFindNearestHigherSupportedQualityFor + " for size " + size);
         if (qualityFindNearestHigherSupportedQualityFor == Quality.NONE) {
             return null;
         }

@@ -6,7 +6,7 @@ import androidx.test.internal.util.Checks;
 import androidx.test.services.events.TestRunInfo;
 import androidx.test.services.events.TimeStamp;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class TestRunStartedEvent extends TestPlatformEvent {
     public final TestRunInfo testRun;
     public final TimeStamp timeStamp;

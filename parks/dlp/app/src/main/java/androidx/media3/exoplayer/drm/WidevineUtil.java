@@ -2,11 +2,11 @@ package androidx.media3.exoplayer.drm;
 
 import android.util.Pair;
 import androidx.annotation.Nullable;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.util.UnstableApi;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class WidevineUtil {
     public static final String PROPERTY_LICENSE_DURATION_REMAINING = "LicenseDurationRemaining";
@@ -23,13 +23,13 @@ public final class WidevineUtil {
 
     private static long getDurationRemainingSec(Map map, String str) {
         if (map == null) {
-            return C0740C.TIME_UNSET;
+            return C.TIME_UNSET;
         }
         try {
             String str2 = (String) map.get(str);
-            return str2 != null ? Long.parseLong(str2) : C0740C.TIME_UNSET;
+            return str2 != null ? Long.parseLong(str2) : C.TIME_UNSET;
         } catch (NumberFormatException unused) {
-            return C0740C.TIME_UNSET;
+            return C.TIME_UNSET;
         }
     }
 }

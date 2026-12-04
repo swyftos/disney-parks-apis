@@ -15,17 +15,17 @@ import kotlin.Unit;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes2.dex */
-@Metadata(m1835d1 = {"\u0000@\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010%\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\b\u0000\u0018\u00002\u00020\u0001:\u0001\u0015B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J&\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u00072\u0006\u0010\u0011\u001a\u00020\u00122\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00020\r0\fH\u0016J\u0016\u0010\u0014\u001a\u00020\u000f2\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00020\r0\fH\u0016R\u001c\u0010\u0005\u001a\u000e\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020\b0\u00068\u0002X\u0083\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\"\u0010\u000b\u001a\u0014\u0012\n\u0012\b\u0012\u0004\u0012\u00020\r0\f\u0012\u0004\u0012\u00020\u00070\u00068\u0002X\u0083\u0004¢\u0006\u0002\n\u0000¨\u0006\u0016"}, m1836d2 = {"Landroidx/window/layout/ExtensionWindowLayoutInfoBackend;", "Landroidx/window/layout/WindowBackend;", "component", "Landroidx/window/extensions/layout/WindowLayoutComponent;", "(Landroidx/window/extensions/layout/WindowLayoutComponent;)V", "activityToListeners", "", "Landroid/app/Activity;", "Landroidx/window/layout/ExtensionWindowLayoutInfoBackend$MulticastConsumer;", "extensionWindowBackendLock", "Ljava/util/concurrent/locks/ReentrantLock;", "listenerToActivity", "Landroidx/core/util/Consumer;", "Landroidx/window/layout/WindowLayoutInfo;", "registerLayoutChangeCallback", "", "activity", "executor", "Ljava/util/concurrent/Executor;", "callback", "unregisterLayoutChangeCallback", "MulticastConsumer", "window_release"}, m1837k = 1, m1838mv = {1, 6, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@Metadata(d1 = {"\u0000@\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010%\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\b\u0000\u0018\u00002\u00020\u0001:\u0001\u0015B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J&\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u00072\u0006\u0010\u0011\u001a\u00020\u00122\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00020\r0\fH\u0016J\u0016\u0010\u0014\u001a\u00020\u000f2\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00020\r0\fH\u0016R\u001c\u0010\u0005\u001a\u000e\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020\b0\u00068\u0002X\u0083\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\"\u0010\u000b\u001a\u0014\u0012\n\u0012\b\u0012\u0004\u0012\u00020\r0\f\u0012\u0004\u0012\u00020\u00070\u00068\u0002X\u0083\u0004¢\u0006\u0002\n\u0000¨\u0006\u0016"}, d2 = {"Landroidx/window/layout/ExtensionWindowLayoutInfoBackend;", "Landroidx/window/layout/WindowBackend;", "component", "Landroidx/window/extensions/layout/WindowLayoutComponent;", "(Landroidx/window/extensions/layout/WindowLayoutComponent;)V", "activityToListeners", "", "Landroid/app/Activity;", "Landroidx/window/layout/ExtensionWindowLayoutInfoBackend$MulticastConsumer;", "extensionWindowBackendLock", "Ljava/util/concurrent/locks/ReentrantLock;", "listenerToActivity", "Landroidx/core/util/Consumer;", "Landroidx/window/layout/WindowLayoutInfo;", "registerLayoutChangeCallback", "", "activity", "executor", "Ljava/util/concurrent/Executor;", "callback", "unregisterLayoutChangeCallback", "MulticastConsumer", "window_release"}, k = 1, mv = {1, 6, 0}, xi = 48)
 public final class ExtensionWindowLayoutInfoBackend implements WindowBackend {
     private final Map activityToListeners;
     private final WindowLayoutComponent component;
     private final ReentrantLock extensionWindowBackendLock;
     private final Map listenerToActivity;
 
-    public ExtensionWindowLayoutInfoBackend(@NotNull WindowLayoutComponent component) {
-        Intrinsics.checkNotNullParameter(component, "component");
-        this.component = component;
+    public ExtensionWindowLayoutInfoBackend(@NotNull WindowLayoutComponent windowLayoutComponent) {
+        Intrinsics.checkNotNullParameter(windowLayoutComponent, "component");
+        this.component = windowLayoutComponent;
         this.extensionWindowBackendLock = new ReentrantLock();
         this.activityToListeners = new LinkedHashMap();
         this.listenerToActivity = new LinkedHashMap();
@@ -99,12 +99,12 @@ public final class ExtensionWindowLayoutInfoBackend implements WindowBackend {
         }
 
         @Override // java.util.function.Consumer
-        public void accept(androidx.window.extensions.layout.WindowLayoutInfo value) {
-            Intrinsics.checkNotNullParameter(value, "value");
+        public void accept(androidx.window.extensions.layout.WindowLayoutInfo windowLayoutInfo) {
+            Intrinsics.checkNotNullParameter(windowLayoutInfo, "value");
             ReentrantLock reentrantLock = this.multicastConsumerLock;
             reentrantLock.lock();
             try {
-                this.lastKnownValue = ExtensionsWindowLayoutInfoAdapter.INSTANCE.translate$window_release(this.activity, value);
+                this.lastKnownValue = ExtensionsWindowLayoutInfoAdapter.INSTANCE.translate$window_release(this.activity, windowLayoutInfo);
                 Iterator it = this.registeredListeners.iterator();
                 while (it.hasNext()) {
                     ((Consumer) it.next()).accept(this.lastKnownValue);
@@ -115,27 +115,27 @@ public final class ExtensionWindowLayoutInfoBackend implements WindowBackend {
             }
         }
 
-        public final void addListener(Consumer listener) {
-            Intrinsics.checkNotNullParameter(listener, "listener");
+        public final void addListener(Consumer consumer) {
+            Intrinsics.checkNotNullParameter(consumer, "listener");
             ReentrantLock reentrantLock = this.multicastConsumerLock;
             reentrantLock.lock();
             try {
                 WindowLayoutInfo windowLayoutInfo = this.lastKnownValue;
                 if (windowLayoutInfo != null) {
-                    listener.accept(windowLayoutInfo);
+                    consumer.accept(windowLayoutInfo);
                 }
-                this.registeredListeners.add(listener);
+                this.registeredListeners.add(consumer);
             } finally {
                 reentrantLock.unlock();
             }
         }
 
-        public final void removeListener(Consumer listener) {
-            Intrinsics.checkNotNullParameter(listener, "listener");
+        public final void removeListener(Consumer consumer) {
+            Intrinsics.checkNotNullParameter(consumer, "listener");
             ReentrantLock reentrantLock = this.multicastConsumerLock;
             reentrantLock.lock();
             try {
-                this.registeredListeners.remove(listener);
+                this.registeredListeners.remove(consumer);
             } finally {
                 reentrantLock.unlock();
             }

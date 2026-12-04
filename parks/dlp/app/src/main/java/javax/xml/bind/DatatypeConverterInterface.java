@@ -6,7 +6,7 @@ import java.util.Calendar;
 import javax.xml.namespace.NamespaceContext;
 import javax.xml.namespace.QName;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public interface DatatypeConverterInterface {
     String parseAnySimpleType(String str);
 

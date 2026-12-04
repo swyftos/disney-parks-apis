@@ -2,10 +2,9 @@ package androidx.media3.exoplayer.analytics;
 
 import android.media.metrics.PlaybackStateEvent;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public abstract /* synthetic */ class MediaMetricsListener$$ExternalSyntheticApiModelOutline52 {
-    /* JADX INFO: renamed from: m */
-    public static /* synthetic */ PlaybackStateEvent.Builder m315m() {
+    public static /* synthetic */ PlaybackStateEvent.Builder m() {
         return new PlaybackStateEvent.Builder();
     }
 }

@@ -17,7 +17,7 @@ import androidx.test.services.events.platform.TestPlatformEvent;
 import androidx.test.services.events.platform.TestRunErrorEvent;
 import androidx.test.services.events.platform.TestRunFinishedEvent;
 import androidx.test.services.events.platform.TestRunStartedEvent;
-import gherkin.GherkinLanguageConstants;
+import com.amazonaws.services.s3.internal.Constants;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -32,7 +32,7 @@ import org.junit.runner.Result;
 import org.junit.runner.notification.Failure;
 import org.junit.runner.notification.RunListener;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class TestPlatformListener extends RunListener {
     private final AtomicReference currentTestCase;
     private Set finishedTestCases;
@@ -57,7 +57,6 @@ public final class TestPlatformListener extends RunListener {
         this.notificationService = (TestPlatformEventService) Checks.checkNotNull(testPlatformEventService, "notificationService cannot be null");
     }
 
-    @Override // org.junit.runner.notification.RunListener
     public void testRunStarted(Description description) throws Exception {
         TimeStamp timeStamp = getTimeStamp();
         resetListener();
@@ -75,7 +74,6 @@ public final class TestPlatformListener extends RunListener {
         }
     }
 
-    @Override // org.junit.runner.notification.RunListener
     public void testRunFinished(Result result) throws Exception {
         TimeStamp timeStamp = getTimeStamp();
         ((RunListener) this.ongoingResultListener.get()).testRunFinished(result);
@@ -105,7 +103,6 @@ public final class TestPlatformListener extends RunListener {
         }
     }
 
-    @Override // org.junit.runner.notification.RunListener
     public void testStarted(Description description) throws Exception {
         TimeStamp timeStamp = getTimeStamp();
         if (isInitError(description)) {
@@ -121,14 +118,13 @@ public final class TestPlatformListener extends RunListener {
         }
     }
 
-    @Override // org.junit.runner.notification.RunListener
     public void testFinished(Description description) throws Exception {
         testFinishedInternal(description, getTimeStamp());
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r5v3, types: [java.util.concurrent.atomic.AtomicReference] */
-    private void testFinishedInternal(Description description, TimeStamp timeStamp) throws Exception {
+    private void testFinishedInternal(Description description, TimeStamp timeStamp) {
         if (isInitError(description)) {
             return;
         }
@@ -145,7 +141,6 @@ public final class TestPlatformListener extends RunListener {
         }
     }
 
-    @Override // org.junit.runner.notification.RunListener
     public void testFailure(Failure failure) throws Exception {
         TimeStamp timeStamp = getTimeStamp();
         Description description = failure.getDescription();
@@ -160,7 +155,6 @@ public final class TestPlatformListener extends RunListener {
         }
     }
 
-    @Override // org.junit.runner.notification.RunListener
     public void testAssumptionFailure(Failure failure) {
         TimeStamp timeStamp = getTimeStamp();
         ((RunListener) this.ongoingResultListener.get()).testAssumptionFailure(failure);
@@ -174,7 +168,6 @@ public final class TestPlatformListener extends RunListener {
         }
     }
 
-    @Override // org.junit.runner.notification.RunListener
     public void testIgnored(Description description) throws Exception {
         TimeStamp timeStamp = getTimeStamp();
         ((RunListener) this.ongoingResultListener.get()).testIgnored(description);
@@ -186,7 +179,7 @@ public final class TestPlatformListener extends RunListener {
         sb.append(displayName);
         sb.append("): ");
         sb.append(className);
-        sb.append(GherkinLanguageConstants.COMMENT_PREFIX);
+        sb.append("#");
         sb.append(methodName);
         Log.i("TestPlatformListener", sb.toString());
         this.testCaseToStatus.put(description, TestStatus.Status.IGNORED);
@@ -229,8 +222,8 @@ public final class TestPlatformListener extends RunListener {
 
     private void setRunDescription(Description description) {
         this.testRunDescription = description;
-        while (this.testRunDescription.getDisplayName().equals("null") && this.testRunDescription.getChildren().size() == 1) {
-            this.testRunDescription = this.testRunDescription.getChildren().get(0);
+        while (this.testRunDescription.getDisplayName().equals(Constants.NULL_VERSION_ID) && this.testRunDescription.getChildren().size() == 1) {
+            this.testRunDescription = (Description) this.testRunDescription.getChildren().get(0);
         }
     }
 

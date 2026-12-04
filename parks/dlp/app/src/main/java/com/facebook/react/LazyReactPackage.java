@@ -16,7 +16,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Deprecated(since = "This class is deprecated, please use BaseReactPackage instead.")
 public abstract class LazyReactPackage implements ReactPackage {
     protected abstract List<ModuleSpec> getNativeModules(ReactApplicationContext reactApplicationContext);
@@ -51,7 +51,7 @@ public abstract class LazyReactPackage implements ReactPackage {
                 if (reactModuleInfo == null) {
                     ReactMarker.logMarker(ReactMarkerConstants.CREATE_MODULE_START, name);
                     try {
-                        NativeModule nativeModule = moduleSpec.getProvider().get2();
+                        NativeModule nativeModule = (NativeModule) moduleSpec.getProvider().get();
                         return new ModuleHolder(nativeModule);
                     } finally {
                         ReactMarker.logMarker(ReactMarkerConstants.CREATE_MODULE_END);
@@ -79,7 +79,7 @@ public abstract class LazyReactPackage implements ReactPackage {
             SystraceMessage.beginSection(0L, "createNativeModule").flush();
             ReactMarker.logMarker(ReactMarkerConstants.CREATE_MODULE_START, moduleSpec.getName());
             try {
-                NativeModule nativeModule = moduleSpec.getProvider().get2();
+                NativeModule nativeModule = (NativeModule) moduleSpec.getProvider().get();
                 ReactMarker.logMarker(ReactMarkerConstants.CREATE_MODULE_END);
                 SystraceMessage.endSection(0L).flush();
                 arrayList.add(nativeModule);
@@ -105,7 +105,7 @@ public abstract class LazyReactPackage implements ReactPackage {
         ArrayList arrayList = new ArrayList();
         Iterator<ModuleSpec> it = viewManagers.iterator();
         while (it.hasNext()) {
-            arrayList.add((ViewManager) it.next().getProvider().get2());
+            arrayList.add((ViewManager) it.next().getProvider().get());
         }
         return arrayList;
     }

@@ -8,11 +8,10 @@ import androidx.annotation.IntRange;
 import androidx.annotation.RequiresApi;
 import androidx.annotation.RestrictTo;
 import androidx.camera.video.AudioStats;
-import com.urbanairship.analytics.location.RegionEvent;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public abstract class GnssStatusCompat {
 
     @SuppressLint({"InlinedApi"})
@@ -58,27 +57,27 @@ public abstract class GnssStatusCompat {
     public @interface ConstellationType {
     }
 
-    @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 360.0d)
+    @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 360.0d)
     public abstract float getAzimuthDegrees(@IntRange(from = 0) int i);
 
-    @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 63.0d)
+    @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 63.0d)
     public abstract float getBasebandCn0DbHz(@IntRange(from = 0) int i);
 
     @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE)
     public abstract float getCarrierFrequencyHz(@IntRange(from = 0) int i);
 
-    @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 63.0d)
+    @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 63.0d)
     public abstract float getCn0DbHz(@IntRange(from = 0) int i);
 
     public abstract int getConstellationType(@IntRange(from = 0) int i);
 
-    @FloatRange(from = RegionEvent.MIN_LATITUDE, m3to = RegionEvent.MAX_LATITUDE)
+    @FloatRange(from = -90.0d, to = 90.0d)
     public abstract float getElevationDegrees(@IntRange(from = 0) int i);
 
     @IntRange(from = 0)
     public abstract int getSatelliteCount();
 
-    @IntRange(from = 1, m4to = 200)
+    @IntRange(from = 1, to = 200)
     public abstract int getSvid(@IntRange(from = 0) int i);
 
     public abstract boolean hasAlmanacData(@IntRange(from = 0) int i);

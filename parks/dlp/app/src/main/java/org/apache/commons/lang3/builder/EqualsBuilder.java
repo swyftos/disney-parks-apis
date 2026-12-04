@@ -11,7 +11,7 @@ import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.ClassUtils;
 import org.apache.commons.lang3.tuple.Pair;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class EqualsBuilder implements Builder<Boolean> {
     private static final ThreadLocal REGISTRY = ThreadLocal.withInitial(new EqualsBuilder$$ExternalSyntheticLambda0());
     private List bypassReflectionClasses;
@@ -22,7 +22,7 @@ public class EqualsBuilder implements Builder<Boolean> {
     private boolean testTransients;
 
     static Pair getRegisterPair(Object obj, Object obj2) {
-        return Pair.m1982of(new IDKey(obj), new IDKey(obj2));
+        return Pair.of(new IDKey(obj), new IDKey(obj2));
     }
 
     static Set getRegistry() {
@@ -32,7 +32,7 @@ public class EqualsBuilder implements Builder<Boolean> {
     static boolean isRegistered(Object obj, Object obj2) {
         Set registry = getRegistry();
         Pair registerPair = getRegisterPair(obj, obj2);
-        return registry != null && (registry.contains(registerPair) || registry.contains(Pair.m1982of((IDKey) registerPair.getRight(), (IDKey) registerPair.getLeft())));
+        return registry != null && (registry.contains(registerPair) || registry.contains(Pair.of((IDKey) registerPair.getRight(), (IDKey) registerPair.getLeft())));
     }
 
     public static boolean reflectionEquals(Object obj, Object obj2, boolean z) {

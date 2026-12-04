@@ -13,40 +13,40 @@ import com.contentsquare.android.core.utils.FileStorageUtil;
 import com.contentsquare.android.core.utils.SystemInstantiable;
 import com.contentsquare.android.core.utils.ThreadExecutor;
 import com.contentsquare.android.internal.features.srm.SrmKeysCache;
-import com.contentsquare.android.sdk.C2438A1;
-import com.contentsquare.android.sdk.C2442A5;
-import com.contentsquare.android.sdk.C2453B6;
-import com.contentsquare.android.sdk.C2478E1;
-import com.contentsquare.android.sdk.C2494F7;
-import com.contentsquare.android.sdk.C2498G1;
-import com.contentsquare.android.sdk.C2518I1;
-import com.contentsquare.android.sdk.C2536K;
-import com.contentsquare.android.sdk.C2544K7;
-import com.contentsquare.android.sdk.C2552L5;
-import com.contentsquare.android.sdk.C2563M6;
-import com.contentsquare.android.sdk.C2564M7;
-import com.contentsquare.android.sdk.C2579O2;
-import com.contentsquare.android.sdk.C2589P2;
-import com.contentsquare.android.sdk.C2598Q1;
-import com.contentsquare.android.sdk.C2622S6;
-import com.contentsquare.android.sdk.C2674Y1;
-import com.contentsquare.android.sdk.C2714c3;
-import com.contentsquare.android.sdk.C2733e2;
-import com.contentsquare.android.sdk.C2753g2;
-import com.contentsquare.android.sdk.C2780j;
-import com.contentsquare.android.sdk.C2793k2;
-import com.contentsquare.android.sdk.C2909v8;
-import com.contentsquare.android.sdk.C2926x5;
-import com.contentsquare.android.sdk.C2932y1;
-import com.contentsquare.android.sdk.C2942z1;
-import com.contentsquare.android.sdk.C2943z2;
-import com.contentsquare.android.sdk.C2947z6;
-import com.contentsquare.android.sdk.InterfaceC2735e4;
-import com.contentsquare.android.sdk.InterfaceC2903v2;
+import com.contentsquare.android.sdk.A1;
+import com.contentsquare.android.sdk.A5;
+import com.contentsquare.android.sdk.B6;
+import com.contentsquare.android.sdk.C0118c3;
+import com.contentsquare.android.sdk.C0137e2;
+import com.contentsquare.android.sdk.C0157g2;
+import com.contentsquare.android.sdk.C0184j;
+import com.contentsquare.android.sdk.C0197k2;
+import com.contentsquare.android.sdk.C0327x5;
+import com.contentsquare.android.sdk.C0332y1;
+import com.contentsquare.android.sdk.C0341z1;
+import com.contentsquare.android.sdk.C0342z2;
+import com.contentsquare.android.sdk.C0346z6;
+import com.contentsquare.android.sdk.E1;
+import com.contentsquare.android.sdk.F7;
+import com.contentsquare.android.sdk.G1;
+import com.contentsquare.android.sdk.I1;
+import com.contentsquare.android.sdk.InterfaceC0139e4;
+import com.contentsquare.android.sdk.InterfaceC0306v2;
+import com.contentsquare.android.sdk.K;
+import com.contentsquare.android.sdk.K7;
+import com.contentsquare.android.sdk.L5;
+import com.contentsquare.android.sdk.M6;
+import com.contentsquare.android.sdk.M7;
+import com.contentsquare.android.sdk.O2;
+import com.contentsquare.android.sdk.P2;
+import com.contentsquare.android.sdk.Q1;
+import com.contentsquare.android.sdk.S6;
+import com.contentsquare.android.sdk.Y1;
+import com.contentsquare.android.sdk.v8;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class CsApplicationModule {
 
     @Nullable
@@ -56,117 +56,73 @@ public class CsApplicationModule {
     @NonNull
     @VisibleForTesting
     public static Logger sLogger = new Logger("CsApplicationModule");
-
-    /* JADX INFO: renamed from: a */
-    public final Application f1290a;
-
-    /* JADX INFO: renamed from: b */
-    public final C2943z2 f1291b;
-
-    /* JADX INFO: renamed from: c */
-    public final C2552L5 f1292c;
-
-    /* JADX INFO: renamed from: d */
-    public final SystemInstantiable f1293d;
-
-    /* JADX INFO: renamed from: e */
-    public final C2909v8 f1294e;
-
-    /* JADX INFO: renamed from: f */
-    public final C2622S6 f1295f;
-
-    /* JADX INFO: renamed from: g */
-    public final ThreadExecutor f1296g;
-
-    /* JADX INFO: renamed from: h */
-    public final C2518I1 f1297h;
-
-    /* JADX INFO: renamed from: i */
-    public final ExecutorService f1298i;
-
-    /* JADX INFO: renamed from: j */
-    public final C2926x5 f1299j;
-
-    /* JADX INFO: renamed from: k */
-    public final C2544K7 f1300k;
-
-    /* JADX INFO: renamed from: l */
-    public final C2564M7 f1301l;
-
-    /* JADX INFO: renamed from: m */
-    public final C2442A5 f1302m;
-
-    /* JADX INFO: renamed from: n */
-    public final C2793k2 f1303n;
-
-    /* JADX INFO: renamed from: o */
-    public final C2478E1 f1304o;
-
-    /* JADX INFO: renamed from: p */
-    public final C2498G1 f1305p;
-
-    /* JADX INFO: renamed from: q */
-    public final C2579O2 f1306q;
-
-    /* JADX INFO: renamed from: r */
-    public final C2563M6 f1307r;
-
-    /* JADX INFO: renamed from: s */
-    public final BridgeManager f1308s;
-
-    /* JADX INFO: renamed from: t */
-    public final C2536K f1309t;
-
-    /* JADX INFO: renamed from: u */
-    public final C2753g2 f1310u;
-
-    /* JADX INFO: renamed from: v */
-    public final C2780j f1311v;
+    public final Application a;
+    public final C0342z2 b;
+    public final L5 c;
+    public final SystemInstantiable d;
+    public final v8 e;
+    public final S6 f;
+    public final ThreadExecutor g;
+    public final I1 h;
+    public final ExecutorService i;
+    public final C0327x5 j;
+    public final K7 k;
+    public final M7 l;
+    public final A5 m;
+    public final C0197k2 n;
+    public final E1 o;
+    public final G1 p;
+    public final O2 q;
+    public final M6 r;
+    public final BridgeManager s;
+    public final K t;
+    public final C0157g2 u;
+    public final C0184j v;
 
     public CsApplicationModule(@NonNull Application application) {
-        this.f1290a = application;
+        this.a = application;
         CoreModule coreModuleSafeInstance = CoreModule.safeInstance(application);
-        this.f1293d = new SystemInstantiable();
-        this.f1294e = new C2909v8();
-        this.f1295f = new C2622S6(application);
-        this.f1296g = new ThreadExecutor();
+        this.d = new SystemInstantiable();
+        this.e = new v8();
+        this.f = new S6(application);
+        this.g = new ThreadExecutor();
         ExecutorService executorServiceNewSingleThreadExecutor = Executors.newSingleThreadExecutor();
-        this.f1298i = executorServiceNewSingleThreadExecutor;
+        this.i = executorServiceNewSingleThreadExecutor;
         PreferencesStore preferencesStore = coreModuleSafeInstance.getPreferencesStore();
-        C2518I1 c2518i1 = new C2518I1(preferencesStore);
-        this.f1297h = c2518i1;
-        C2943z2 c2943z2 = new C2943z2(preferencesStore, new Logger("InSampleIntervalValidator"));
-        this.f1291b = c2943z2;
-        C2552L5 c2552l5 = new C2552L5(preferencesStore);
-        this.f1292c = c2552l5;
-        C2926x5 c2926x5 = new C2926x5(coreModuleSafeInstance.getConfiguration(), c2943z2, preferencesStore);
-        this.f1299j = c2926x5;
-        C2544K7 c2544k7 = new C2544K7(preferencesStore);
-        this.f1300k = c2544k7;
-        C2564M7 c2564m7 = new C2564M7(preferencesStore, c2544k7);
-        this.f1301l = c2564m7;
-        C2780j c2780j = new C2780j(c2926x5);
-        this.f1311v = c2780j;
-        C2442A5 c2442a5 = new C2442A5(c2552l5, c2564m7, c2780j, coreModuleSafeInstance.getConfiguration(), coreModuleSafeInstance.getDeviceInfo().getBuildInformation(), c2518i1, preferencesStore);
-        this.f1302m = c2442a5;
-        C2478E1 c2478e1 = new C2478E1(coreModuleSafeInstance.getDeviceInfo(), c2442a5, c2564m7, coreModuleSafeInstance.getConfiguration());
-        this.f1304o = c2478e1;
-        C2494F7 c2494f7 = new C2494F7(C2598Q1.f1993f);
-        C2753g2 c2753g2 = new C2753g2();
-        this.f1310u = c2753g2;
-        C2793k2 c2793k2 = new C2793k2(new C2733e2(c2494f7, application, new C2674Y1(application, c2494f7, new SystemInstantiable(), new InterfaceC2735e4() { // from class: com.contentsquare.android.internal.features.initialize.CsApplicationModule$$ExternalSyntheticLambda0
-            @Override // com.contentsquare.android.sdk.InterfaceC2735e4
+        I1 i1 = new I1(preferencesStore);
+        this.h = i1;
+        C0342z2 c0342z2 = new C0342z2(preferencesStore, new Logger("InSampleIntervalValidator"));
+        this.b = c0342z2;
+        L5 l5 = new L5(preferencesStore);
+        this.c = l5;
+        C0327x5 c0327x5 = new C0327x5(coreModuleSafeInstance.getConfiguration(), c0342z2, preferencesStore);
+        this.j = c0327x5;
+        K7 k7 = new K7(preferencesStore);
+        this.k = k7;
+        M7 m7 = new M7(preferencesStore, k7);
+        this.l = m7;
+        C0184j c0184j = new C0184j(c0327x5);
+        this.v = c0184j;
+        A5 a5 = new A5(l5, m7, c0184j, coreModuleSafeInstance.getConfiguration(), coreModuleSafeInstance.getDeviceInfo().getBuildInformation(), i1, preferencesStore);
+        this.m = a5;
+        E1 e1 = new E1(coreModuleSafeInstance.getDeviceInfo(), a5, m7, coreModuleSafeInstance.getConfiguration());
+        this.o = e1;
+        F7 f7 = new F7(Q1.f);
+        C0157g2 c0157g2 = new C0157g2();
+        this.u = c0157g2;
+        C0197k2 c0197k2 = new C0197k2(new C0137e2(f7, application, new Y1(application, f7, new SystemInstantiable(), new InterfaceC0139e4() { // from class: com.contentsquare.android.internal.features.initialize.CsApplicationModule$$ExternalSyntheticLambda0
+            @Override // com.contentsquare.android.sdk.InterfaceC0139e4
             public final Object get() {
-                return C2714c3.m1108a();
+                return C0118c3.a();
             }
-        }), c2478e1, c2780j, c2753g2), ContentsquareModule.getInstance(application).getCaptureTouchEvent());
-        this.f1303n = c2793k2;
-        c2478e1.f1543e = c2793k2;
-        this.f1305p = new C2498G1(new C2942z1(application.getApplicationContext(), c2442a5, c2564m7), c2478e1, executorServiceNewSingleThreadExecutor, c2780j, coreModuleSafeInstance.getConfiguration(), preferencesStore, new C2932y1(), new C2438A1(coreModuleSafeInstance.getConfiguration()));
-        this.f1306q = new C2579O2(new HttpConnection(), new C2589P2(application.getApplicationContext(), new FileStorageUtil()));
-        this.f1307r = new C2563M6(new C2453B6(coreModuleSafeInstance.getConfiguration()), new SrmKeysCache(new FileStorageUtil(), application.getApplicationContext().getFilesDir().getAbsolutePath()), new C2947z6(new FileStorageUtil(), application.getApplicationContext().getFilesDir().getAbsolutePath()), coreModuleSafeInstance.getConfiguration(), coreModuleSafeInstance.getDeviceInfo().getBuildInformation());
-        this.f1308s = new BridgeManager(coreModuleSafeInstance.getConfiguration(), preferencesStore);
-        this.f1309t = new C2536K();
+        }), e1, c0184j, c0157g2), ContentsquareModule.getInstance(application).getCaptureTouchEvent());
+        this.n = c0197k2;
+        e1.e = c0197k2;
+        this.p = new G1(new C0341z1(application.getApplicationContext(), a5, m7), e1, executorServiceNewSingleThreadExecutor, c0184j, coreModuleSafeInstance.getConfiguration(), preferencesStore, new C0332y1(), new A1(coreModuleSafeInstance.getConfiguration()));
+        this.q = new O2(new HttpConnection(), new P2(application.getApplicationContext(), new FileStorageUtil()));
+        this.r = new M6(new B6(coreModuleSafeInstance.getConfiguration()), new SrmKeysCache(new FileStorageUtil(), application.getApplicationContext().getFilesDir().getAbsolutePath()), new C0346z6(new FileStorageUtil(), application.getApplicationContext().getFilesDir().getAbsolutePath()), coreModuleSafeInstance.getConfiguration(), coreModuleSafeInstance.getDeviceInfo().getBuildInformation());
+        this.s = new BridgeManager(coreModuleSafeInstance.getConfiguration(), preferencesStore);
+        this.t = new K();
     }
 
     @Nullable
@@ -175,119 +131,119 @@ public class CsApplicationModule {
     }
 
     @NonNull
-    public C2780j getAnalyticsPipeline() {
-        return this.f1311v;
+    public C0184j getAnalyticsPipeline() {
+        return this.v;
     }
 
     @NonNull
     public Application getApplication() {
-        return this.f1290a;
+        return this.a;
     }
 
     @NonNull
     public BridgeManager getBridgeManager() {
-        return this.f1308s;
+        return this.s;
     }
 
     @NonNull
-    public C2478E1 getEventsBuildersFactory() {
-        return this.f1304o;
+    public E1 getEventsBuildersFactory() {
+        return this.o;
     }
 
     @NonNull
-    public C2498G1 getEventsProcessor() {
-        return this.f1305p;
+    public G1 getEventsProcessor() {
+        return this.p;
     }
 
     @NonNull
-    public C2518I1 getEventsStatusPrefsHelper() {
-        return this.f1297h;
+    public I1 getEventsStatusPrefsHelper() {
+        return this.h;
     }
 
     @NonNull
-    public C2753g2 getGestureStorage() {
-        return this.f1310u;
+    public C0157g2 getGestureStorage() {
+        return this.u;
     }
 
     @NonNull
-    public InterfaceC2903v2 getGesturesInterceptor() {
-        return this.f1303n;
+    public InterfaceC0306v2 getGesturesInterceptor() {
+        return this.n;
     }
 
     @NonNull
-    public C2943z2 getInSampleIntervalValidator() {
-        return this.f1291b;
+    public C0342z2 getInSampleIntervalValidator() {
+        return this.b;
     }
 
-    public C2579O2 getLogProcessor() {
-        return this.f1306q;
-    }
-
-    @NonNull
-    public C2926x5 getSdkManager() {
-        return this.f1299j;
+    public O2 getLogProcessor() {
+        return this.q;
     }
 
     @NonNull
-    public C2442A5 getSession() {
-        return this.f1302m;
+    public C0327x5 getSdkManager() {
+        return this.j;
     }
 
     @NonNull
-    public C2552L5 getSessionRestoreHelper() {
-        return this.f1292c;
+    public A5 getSession() {
+        return this.m;
+    }
+
+    @NonNull
+    public L5 getSessionRestoreHelper() {
+        return this.c;
     }
 
     @NonNull
     public ExecutorService getSingletonThreadExecutorService() {
-        return this.f1298i;
+        return this.i;
     }
 
     @NonNull
-    public C2563M6 getStaticResourceManager() {
-        return this.f1307r;
+    public M6 getStaticResourceManager() {
+        return this.r;
     }
 
     @NonNull
-    public C2622S6 getStorageCleaner() {
-        return this.f1295f;
+    public S6 getStorageCleaner() {
+        return this.f;
     }
 
     @NonNull
     public SystemInstantiable getSystem() {
-        return this.f1293d;
+        return this.d;
     }
 
     @NonNull
     public ThreadExecutor getThreadExecutor() {
-        return this.f1296g;
+        return this.g;
     }
 
     @NonNull
-    public C2544K7 getUserConfigurationHelper() {
-        return this.f1300k;
+    public K7 getUserConfigurationHelper() {
+        return this.k;
     }
 
     @NonNull
-    public C2564M7 getUserIdRestoreHelper() {
-        return this.f1301l;
+    public M7 getUserIdRestoreHelper() {
+        return this.l;
     }
 
     @NonNull
-    public C2909v8 getViewUtil() {
-        return this.f1294e;
+    public v8 getViewUtil() {
+        return this.e;
     }
 
     @NonNull
-    public C2536K getWebViewAssetCache() {
-        return this.f1309t;
+    public K getWebViewAssetCache() {
+        return this.t;
     }
 
     @NonNull
     public static CsApplicationModule getInstance(@NonNull Application application) {
         if (sCsApplicationModule == null) {
             sCsApplicationModule = new CsApplicationModule(application);
-            sLogger.m827d("CsApplicationModule singleton is now initialized.");
+            sLogger.d("CsApplicationModule singleton is now initialized.");
         }
         return sCsApplicationModule;
     }

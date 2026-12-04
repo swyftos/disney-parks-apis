@@ -15,7 +15,7 @@ import com.facebook.react.common.annotations.VisibleForTesting;
 import com.facebook.react.turbomodule.core.interfaces.CallInvokerHolder;
 import java.util.Collection;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @VisibleForTesting
 public class BridgeReactContext extends ReactApplicationContext {
     private static final String EARLY_JS_ACCESS_EXCEPTION_MESSAGE = "Tried to access a JS module before the React instance was fully set up. Calls to ReactContext#getJSModule should only happen once initialize() has been called on your native module.";
@@ -141,7 +141,7 @@ public class BridgeReactContext extends ReactApplicationContext {
     }
 
     @Override // com.facebook.react.bridge.ReactContext
-    @ThreadConfined(ThreadConfined.f3385UI)
+    @ThreadConfined(ThreadConfined.UI)
     public void destroy() {
         UiThreadUtil.assertOnUiThread();
         this.mDestroyed = true;
@@ -161,7 +161,7 @@ public class BridgeReactContext extends ReactApplicationContext {
             getJSExceptionHandler().handleException(exc);
             return;
         }
-        FLog.m1292e(ReactConstants.TAG, "Unable to handle Exception - catalystInstanceVariableExists: " + z + " - isCatalystInstanceAlive: " + z2 + " - hasExceptionHandler: " + z3, exc);
+        FLog.e(ReactConstants.TAG, "Unable to handle Exception - catalystInstanceVariableExists: " + z + " - isCatalystInstanceAlive: " + z2 + " - hasExceptionHandler: " + z3, exc);
         throw new IllegalStateException(exc);
     }
 

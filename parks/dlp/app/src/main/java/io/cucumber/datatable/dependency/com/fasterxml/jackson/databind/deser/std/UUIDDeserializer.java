@@ -1,6 +1,5 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.deser.std;
 
-import com.google.common.base.Ascii;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.Base64Variants;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.DeserializationContext;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.JsonMappingException;
@@ -8,8 +7,9 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.exc.Inval
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.UUID;
+import kotlin.UByte;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class UUIDDeserializer extends FromStringDeserializer<UUID> {
     static final int[] HEX_DIGITS;
     private static final long serialVersionUID = 1;
@@ -103,6 +103,6 @@ public class UUIDDeserializer extends FromStringDeserializer<UUID> {
     }
 
     private static int _int(byte[] bArr, int i) {
-        return (bArr[i + 3] & 255) | (bArr[i] << Ascii.CAN) | ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8);
+        return (bArr[i + 3] & UByte.MAX_VALUE) | (bArr[i] << 24) | ((bArr[i + 1] & UByte.MAX_VALUE) << 16) | ((bArr[i + 2] & UByte.MAX_VALUE) << 8);
     }
 }

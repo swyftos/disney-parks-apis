@@ -6,7 +6,7 @@ import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "GeoPointParcelCreator")
 public final class zzxv extends AbstractSafeParcelable {
     public static final Parcelable.Creator<zzxv> CREATOR = new zzyk();
@@ -14,7 +14,7 @@ public final class zzxv extends AbstractSafeParcelable {
     private final double zzb;
 
     @SafeParcelable.Constructor
-    public zzxv(@SafeParcelable.Param(m1452id = 1) double d, @SafeParcelable.Param(m1452id = 2) double d2) {
+    public zzxv(@SafeParcelable.Param(id = 1) double d, @SafeParcelable.Param(id = 2) double d2) {
         this.zza = d;
         this.zzb = d2;
     }

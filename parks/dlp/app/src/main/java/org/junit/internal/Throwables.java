@@ -1,7 +1,5 @@
 package org.junit.internal;
 
-import ch.qos.logback.core.CoreConstants;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -15,7 +13,7 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class Throwables {
     private static final Method getSuppressed = initGetSuppressed();
     private static final String[] TEST_FRAMEWORK_METHOD_NAME_PREFIXES = {"org.junit.runner.", "org.junit.runners.", "org.junit.experimental.runners.", "org.junit.internal.", "junit."};
@@ -101,13 +99,13 @@ public final class Throwables {
                 try {
                     line = bufferedReader.readLine();
                     if (line != null) {
-                        if (line.startsWith(CoreConstants.CAUSED_BY)) {
+                        if (line.startsWith("Caused by: ")) {
                             break;
                         }
                     }
                 } catch (IOException unused) {
                 }
-            } while (!line.trim().startsWith(CoreConstants.SUPPRESSED));
+            } while (!line.trim().startsWith("Suppressed: "));
             arrayList.add(line);
             while (true) {
                 String line2 = bufferedReader.readLine();
@@ -186,7 +184,7 @@ public final class Throwables {
         protected abstract State processLine(String str);
 
         public final State processStackTraceElement(StackTraceElement stackTraceElement) {
-            return processLine(stackTraceElement.getClassName() + InstructionFileId.DOT + stackTraceElement.getMethodName() + "()");
+            return processLine(stackTraceElement.getClassName() + "." + stackTraceElement.getMethodName() + "()");
         }
     }
 

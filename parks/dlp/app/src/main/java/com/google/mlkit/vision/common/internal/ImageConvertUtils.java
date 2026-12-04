@@ -8,17 +8,16 @@ import android.graphics.YuvImage;
 import android.media.Image;
 import android.util.Log;
 import androidx.annotation.NonNull;
-import androidx.media3.extractor.p007ts.TsExtractor;
-import ch.qos.logback.core.net.SyslogConstants;
 import com.google.android.gms.common.annotation.KeepForSdk;
 import com.google.android.gms.common.internal.Preconditions;
 import com.google.mlkit.common.MlKitException;
+import com.google.mlkit.vision.barcode.common.Barcode;
 import com.google.mlkit.vision.common.InputImage;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @KeepForSdk
 public class ImageConvertUtils {
     private static final ImageConvertUtils zza = new ImageConvertUtils();
@@ -216,14 +215,16 @@ public class ImageConvertUtils {
                 int i10 = i2 + 1;
                 int i11 = i7 & 255;
                 int i12 = i8 & 255;
-                byteBufferAllocate.put(i2, (byte) Math.min(255, (((((i11 * 66) + (i12 * TsExtractor.TS_STREAM_TYPE_AC3)) + (i9 * 25)) + 128) >> 8) + 16));
+                byteBufferAllocate.put(i2, (byte) Math.min(255, (((((i11 * 66) + (i12 * 129)) + (i9 * 25)) + Barcode.FORMAT_ITF) >> 8) + 16));
                 if (i4 % 2 == 0 && i3 % 2 == 0) {
-                    int i13 = ((((i11 * SyslogConstants.LOG_ALERT) - (i12 * 94)) - (i9 * 18)) + 128) >> 8;
-                    int i14 = (((((i11 * (-38)) - (i12 * 74)) + (i9 * SyslogConstants.LOG_ALERT)) + 128) >> 8) + 128;
-                    int i15 = i + 1;
-                    byteBufferAllocate.put(i, (byte) Math.min(255, i13 + 128));
+                    int i13 = ((((i11 * 112) - (i12 * 94)) - (i9 * 18)) + Barcode.FORMAT_ITF) >> 8;
+                    int i14 = ((((i11 * (-38)) - (i12 * 74)) + (i9 * 112)) + Barcode.FORMAT_ITF) >> 8;
+                    int i15 = i13 + Barcode.FORMAT_ITF;
+                    int i16 = i14 + Barcode.FORMAT_ITF;
+                    int i17 = i + 1;
+                    byteBufferAllocate.put(i, (byte) Math.min(255, i15));
                     i += 2;
-                    byteBufferAllocate.put(i15, (byte) Math.min(255, i14));
+                    byteBufferAllocate.put(i17, (byte) Math.min(255, i16));
                 }
                 i3++;
                 i5++;

@@ -14,7 +14,7 @@ import java.nio.file.Paths;
 import java.nio.file.spi.FileSystemProvider;
 import java.util.ServiceLoader;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class NioPathDeserializer extends StdScalarDeserializer<Path> {
     private static final boolean areWindowsFilePathsSupported;
     private static final long serialVersionUID = 1;

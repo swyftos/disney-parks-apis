@@ -4,7 +4,7 @@ import org.junit.internal.AssumptionViolatedException;
 import org.junit.runners.model.FrameworkMethod;
 import org.junit.runners.model.Statement;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @Deprecated
 public class TestWatchman implements MethodRule {
     public void failed(Throwable th, FrameworkMethod frameworkMethod) {
@@ -31,12 +31,12 @@ public class TestWatchman implements MethodRule {
                             statement.evaluate();
                             TestWatchman.this.succeeded(frameworkMethod);
                             TestWatchman.this.finished(frameworkMethod);
-                        } catch (Throwable th) {
-                            TestWatchman.this.failed(th, frameworkMethod);
-                            throw th;
+                        } catch (AssumptionViolatedException e) {
+                            throw e;
                         }
-                    } catch (AssumptionViolatedException e) {
-                        throw e;
+                    } catch (Throwable th) {
+                        TestWatchman.this.failed(th, frameworkMethod);
+                        throw th;
                     }
                 } catch (Throwable th2) {
                     TestWatchman.this.finished(frameworkMethod);

@@ -7,12 +7,11 @@ import android.util.Log;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
-import ch.qos.logback.classic.spi.CallerData;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.nio.CharBuffer;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @SuppressLint({"LogConditional"})
 public class Debug {
     public static void logStack(String str, String str2, int i) {
@@ -68,7 +67,7 @@ public class Debug {
             try {
                 return context.getResources().getResourceEntryName(i);
             } catch (Exception unused) {
-                return CallerData.f188NA + i;
+                return "?" + i;
             }
         }
         return "UNKNOWN";

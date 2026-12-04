@@ -22,7 +22,7 @@ import java.util.Set;
 import java.util.concurrent.locks.ReadWriteLock;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ClusterManager<T extends ClusterItem> implements GoogleMap.OnCameraIdleListener, GoogleMap.OnMarkerClickListener, GoogleMap.OnInfoWindowClickListener {
     private ScreenBasedAlgorithm mAlgorithm;
     private final MarkerManager.Collection mClusterMarkers;
@@ -251,11 +251,10 @@ public class ClusterManager<T extends ClusterItem> implements GoogleMap.OnCamera
         }
     }
 
-    @Override // com.google.android.gms.maps.GoogleMap.OnCameraIdleListener
     public void onCameraIdle() {
-        ClusterRenderer clusterRenderer = this.mRenderer;
-        if (clusterRenderer instanceof GoogleMap.OnCameraIdleListener) {
-            ((GoogleMap.OnCameraIdleListener) clusterRenderer).onCameraIdle();
+        GoogleMap.OnCameraIdleListener onCameraIdleListener = this.mRenderer;
+        if (onCameraIdleListener instanceof GoogleMap.OnCameraIdleListener) {
+            onCameraIdleListener.onCameraIdle();
         }
         this.mAlgorithm.onCameraChange(this.mMap.getCameraPosition());
         if (this.mAlgorithm.shouldReclusterOnMapMovement()) {
@@ -269,12 +268,10 @@ public class ClusterManager<T extends ClusterItem> implements GoogleMap.OnCamera
         }
     }
 
-    @Override // com.google.android.gms.maps.GoogleMap.OnMarkerClickListener
     public boolean onMarkerClick(@NonNull Marker marker) {
         return getMarkerManager().onMarkerClick(marker);
     }
 
-    @Override // com.google.android.gms.maps.GoogleMap.OnInfoWindowClickListener
     public void onInfoWindowClick(@NonNull Marker marker) {
         getMarkerManager().onInfoWindowClick(marker);
     }

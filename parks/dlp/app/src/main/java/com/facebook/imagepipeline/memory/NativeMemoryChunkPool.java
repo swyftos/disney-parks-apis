@@ -5,7 +5,7 @@ import com.facebook.common.memory.MemoryTrimmableRegistry;
 import com.facebook.infer.annotation.Nullsafe;
 import javax.annotation.concurrent.ThreadSafe;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @DoNotStrip
 @ThreadSafe
 @Nullsafe(Nullsafe.Mode.LOCAL)
@@ -17,8 +17,7 @@ public class NativeMemoryChunkPool extends MemoryChunkPool {
 
     /* JADX INFO: Access modifiers changed from: protected */
     @Override // com.facebook.imagepipeline.memory.MemoryChunkPool, com.facebook.imagepipeline.memory.BasePool
-    /* JADX INFO: renamed from: alloc */
-    public MemoryChunk alloc2(int i) {
+    public MemoryChunk alloc(int i) {
         return new NativeMemoryChunk(i);
     }
 }

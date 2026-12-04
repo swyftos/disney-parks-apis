@@ -15,7 +15,7 @@ import com.google.android.gms.common.internal.zag;
 import com.google.errorprone.annotations.InlineMe;
 import com.google.errorprone.annotations.ResultIgnorabilityUnspecified;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class GooglePlayServicesUtil extends GooglePlayServicesUtilLight {
 
     @NonNull
@@ -123,7 +123,7 @@ public final class GooglePlayServicesUtil extends GooglePlayServicesUtilLight {
         if (dialogZaa == null) {
             return false;
         }
-        googleApiAvailability.zad(activity, dialogZaa, "GooglePlayServicesErrorDialog", onCancelListener);
+        googleApiAvailability.zad(activity, dialogZaa, GMS_ERROR_DIALOG, onCancelListener);
         return true;
     }
 }

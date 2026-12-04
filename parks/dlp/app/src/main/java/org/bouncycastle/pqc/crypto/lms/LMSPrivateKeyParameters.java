@@ -1,6 +1,5 @@
 package org.bouncycastle.pqc.crypto.lms;
 
-import androidx.media3.extractor.p007ts.TsExtractor;
 import java.io.ByteArrayInputStream;
 import java.io.DataInputStream;
 import java.io.IOException;
@@ -10,26 +9,20 @@ import java.util.WeakHashMap;
 import org.bouncycastle.crypto.Digest;
 import org.bouncycastle.pqc.crypto.ExhaustedPrivateKeyException;
 import org.bouncycastle.util.Arrays;
-import org.bouncycastle.util.p190io.Streams;
+import org.bouncycastle.util.io.Streams;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class LMSPrivateKeyParameters extends LMSKeyParameters implements LMSContextBasedSigner {
-
-    /* JADX INFO: renamed from: T1 */
-    private static CacheKey f4849T1;
+    private static CacheKey T1;
     private static CacheKey[] internedKeys;
-
-    /* JADX INFO: renamed from: I */
-    private final byte[] f4850I;
+    private final byte[] I;
     private final byte[] masterSecret;
     private final int maxCacheR;
     private final int maxQ;
     private final LMOtsParameters otsParameters;
     private final LMSigParameters parameters;
     private LMSPublicKeyParameters publicKey;
-
-    /* JADX INFO: renamed from: q */
-    private int f4851q;
+    private int q;
     private final Map tCache;
     private final Digest tDigest;
 
@@ -51,8 +44,8 @@ public class LMSPrivateKeyParameters extends LMSKeyParameters implements LMSCont
 
     static {
         CacheKey cacheKey = new CacheKey(1);
-        f4849T1 = cacheKey;
-        CacheKey[] cacheKeyArr = new CacheKey[TsExtractor.TS_STREAM_TYPE_AC3];
+        T1 = cacheKey;
+        CacheKey[] cacheKeyArr = new CacheKey[129];
         internedKeys = cacheKeyArr;
         cacheKeyArr[1] = cacheKey;
         int i = 2;
@@ -71,8 +64,8 @@ public class LMSPrivateKeyParameters extends LMSKeyParameters implements LMSCont
         LMSigParameters lMSigParameters = lMSPrivateKeyParameters.parameters;
         this.parameters = lMSigParameters;
         this.otsParameters = lMSPrivateKeyParameters.otsParameters;
-        this.f4851q = i;
-        this.f4850I = lMSPrivateKeyParameters.f4850I;
+        this.q = i;
+        this.I = lMSPrivateKeyParameters.I;
         this.maxQ = i2;
         this.masterSecret = lMSPrivateKeyParameters.masterSecret;
         this.maxCacheR = 1 << lMSigParameters.getH();
@@ -85,8 +78,8 @@ public class LMSPrivateKeyParameters extends LMSKeyParameters implements LMSCont
         super(true);
         this.parameters = lMSigParameters;
         this.otsParameters = lMOtsParameters;
-        this.f4851q = i;
-        this.f4850I = Arrays.clone(bArr);
+        this.q = i;
+        this.I = Arrays.clone(bArr);
         this.maxQ = i2;
         this.masterSecret = Arrays.clone(bArr2);
         this.maxCacheR = 1 << (lMSigParameters.getH() + 1);
@@ -201,7 +194,7 @@ public class LMSPrivateKeyParameters extends LMSKeyParameters implements LMSCont
             return false;
         }
         LMSPrivateKeyParameters lMSPrivateKeyParameters = (LMSPrivateKeyParameters) obj;
-        if (this.f4851q != lMSPrivateKeyParameters.f4851q || this.maxQ != lMSPrivateKeyParameters.maxQ || !Arrays.areEqual(this.f4850I, lMSPrivateKeyParameters.f4850I)) {
+        if (this.q != lMSPrivateKeyParameters.q || this.maxQ != lMSPrivateKeyParameters.maxQ || !Arrays.areEqual(this.I, lMSPrivateKeyParameters.I)) {
             return false;
         }
         LMSigParameters lMSigParameters = this.parameters;
@@ -226,12 +219,12 @@ public class LMSPrivateKeyParameters extends LMSKeyParameters implements LMSCont
         LMSPrivateKeyParameters lMSPrivateKeyParameters;
         synchronized (this) {
             try {
-                int i2 = this.f4851q;
+                int i2 = this.q;
                 if (i2 + i >= this.maxQ) {
                     throw new IllegalArgumentException("usageCount exceeds usages remaining");
                 }
                 lMSPrivateKeyParameters = new LMSPrivateKeyParameters(this, i2, i2 + i);
-                this.f4851q += i;
+                this.q += i;
             } catch (Throwable th) {
                 throw th;
             }
@@ -273,11 +266,11 @@ public class LMSPrivateKeyParameters extends LMSKeyParameters implements LMSCont
         LMOtsPrivateKey lMOtsPrivateKey;
         synchronized (this) {
             try {
-                int i = this.f4851q;
+                int i = this.q;
                 if (i >= this.maxQ) {
                     throw new ExhaustedPrivateKeyException("ots private keys expired");
                 }
-                lMOtsPrivateKey = new LMOtsPrivateKey(this.otsParameters, this.f4850I, i, this.masterSecret);
+                lMOtsPrivateKey = new LMOtsPrivateKey(this.otsParameters, this.I, i, this.masterSecret);
             } catch (Throwable th) {
                 throw th;
             }
@@ -287,15 +280,15 @@ public class LMSPrivateKeyParameters extends LMSKeyParameters implements LMSCont
 
     @Override // org.bouncycastle.pqc.crypto.lms.LMSKeyParameters, org.bouncycastle.util.Encodable
     public byte[] getEncoded() throws IOException {
-        return Composer.compose().u32str(0).u32str(this.parameters.getType()).u32str(this.otsParameters.getType()).bytes(this.f4850I).u32str(this.f4851q).u32str(this.maxQ).u32str(this.masterSecret.length).bytes(this.masterSecret).build();
+        return Composer.compose().u32str(0).u32str(this.parameters.getType()).u32str(this.otsParameters.getType()).bytes(this.I).u32str(this.q).u32str(this.maxQ).u32str(this.masterSecret.length).bytes(this.masterSecret).build();
     }
 
     public byte[] getI() {
-        return Arrays.clone(this.f4850I);
+        return Arrays.clone(this.I);
     }
 
     public synchronized int getIndex() {
-        return this.f4851q;
+        return this.q;
     }
 
     public byte[] getMasterSecret() {
@@ -306,11 +299,11 @@ public class LMSPrivateKeyParameters extends LMSKeyParameters implements LMSCont
         LMOtsPrivateKey lMOtsPrivateKey;
         synchronized (this) {
             try {
-                int i = this.f4851q;
+                int i = this.q;
                 if (i >= this.maxQ) {
                     throw new ExhaustedPrivateKeyException("ots private key exhausted");
                 }
-                lMOtsPrivateKey = new LMOtsPrivateKey(this.otsParameters, this.f4850I, i, this.masterSecret);
+                lMOtsPrivateKey = new LMOtsPrivateKey(this.otsParameters, this.I, i, this.masterSecret);
                 incIndex();
             } catch (Throwable th) {
                 throw th;
@@ -328,7 +321,7 @@ public class LMSPrivateKeyParameters extends LMSKeyParameters implements LMSCont
         synchronized (this) {
             try {
                 if (this.publicKey == null) {
-                    this.publicKey = new LMSPublicKeyParameters(this.parameters, this.otsParameters, findT(f4849T1), this.f4850I);
+                    this.publicKey = new LMSPublicKeyParameters(this.parameters, this.otsParameters, findT(T1), this.I);
                 }
                 lMSPublicKeyParameters = this.publicKey;
             } catch (Throwable th) {
@@ -344,11 +337,11 @@ public class LMSPrivateKeyParameters extends LMSKeyParameters implements LMSCont
 
     @Override // org.bouncycastle.pqc.crypto.lms.LMSContextBasedSigner
     public long getUsagesRemaining() {
-        return this.maxQ - this.f4851q;
+        return this.maxQ - this.q;
     }
 
     public int hashCode() {
-        int iHashCode = ((this.f4851q * 31) + Arrays.hashCode(this.f4850I)) * 31;
+        int iHashCode = ((this.q * 31) + Arrays.hashCode(this.I)) * 31;
         LMSigParameters lMSigParameters = this.parameters;
         int iHashCode2 = (iHashCode + (lMSigParameters != null ? lMSigParameters.hashCode() : 0)) * 31;
         LMOtsParameters lMOtsParameters = this.otsParameters;
@@ -358,6 +351,6 @@ public class LMSPrivateKeyParameters extends LMSKeyParameters implements LMSCont
     }
 
     synchronized void incIndex() {
-        this.f4851q++;
+        this.q++;
     }
 }

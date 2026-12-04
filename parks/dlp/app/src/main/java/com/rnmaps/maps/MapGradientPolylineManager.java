@@ -7,12 +7,12 @@ import com.facebook.react.bridge.ReadableArray;
 import com.facebook.react.bridge.ReadableMap;
 import com.facebook.react.uimanager.ThemedReactContext;
 import com.facebook.react.uimanager.ViewGroupManager;
-import com.facebook.react.uimanager.ViewProps;
 import com.facebook.react.uimanager.annotations.ReactProp;
 import com.google.android.gms.maps.model.LatLng;
+import com.google.android.material.color.MaterialColors;
 import java.util.ArrayList;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class MapGradientPolylineManager extends ViewGroupManager<MapGradientPolyline> {
     private final DisplayMetrics metrics;
 
@@ -22,12 +22,10 @@ public class MapGradientPolylineManager extends ViewGroupManager<MapGradientPoly
         ((WindowManager) reactApplicationContext.getSystemService("window")).getDefaultDisplay().getRealMetrics(displayMetrics);
     }
 
-    @Override // com.facebook.react.uimanager.ViewManager, com.facebook.react.bridge.NativeModule
     public String getName() {
         return "AIRMapGradientPolyline";
     }
 
-    @Override // com.facebook.react.uimanager.ViewManager
     public MapGradientPolyline createViewInstance(ThemedReactContext themedReactContext) {
         return new MapGradientPolyline(themedReactContext);
     }
@@ -63,13 +61,12 @@ public class MapGradientPolylineManager extends ViewGroupManager<MapGradientPoly
         mapGradientPolyline.setStrokeColors(new int[]{0, 0});
     }
 
-    @Override // com.facebook.react.uimanager.BaseViewManager
-    @ReactProp(defaultFloat = 1.0f, name = ViewProps.Z_INDEX)
+    @ReactProp(defaultFloat = MaterialColors.ALPHA_FULL, name = "zIndex")
     public void setZIndex(MapGradientPolyline mapGradientPolyline, float f) {
         mapGradientPolyline.setZIndex(f);
     }
 
-    @ReactProp(defaultFloat = 1.0f, name = "strokeWidth")
+    @ReactProp(defaultFloat = MaterialColors.ALPHA_FULL, name = "strokeWidth")
     public void setStrokeWidth(MapGradientPolyline mapGradientPolyline, float f) {
         mapGradientPolyline.setWidth(this.metrics.density * f);
     }

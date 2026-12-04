@@ -12,7 +12,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import java.lang.ref.WeakReference;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class AbstractCursor implements Cursor {
     protected boolean mClosed;
     protected ContentResolver mContentResolver;
@@ -208,7 +208,7 @@ public abstract class AbstractCursor implements Cursor {
     public int getColumnIndex(String str) {
         int iLastIndexOf = str.lastIndexOf(46);
         if (iLastIndexOf != -1) {
-            Logger.m1917e("Cursor", "requesting column name with table name -- " + str, new Exception());
+            Logger.e("Cursor", "requesting column name with table name -- " + str, new Exception());
             str = str.substring(iLastIndexOf + 1);
         }
         String[] columnNames = getColumnNames();

@@ -11,7 +11,7 @@ import io.reactivex.internal.functions.ObjectHelper;
 import java.util.Iterator;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class CompletableConcatIterable extends Completable {
     final Iterable sources;
 
@@ -23,7 +23,7 @@ public final class CompletableConcatIterable extends Completable {
     public void subscribeActual(CompletableObserver completableObserver) {
         try {
             ConcatInnerObserver concatInnerObserver = new ConcatInnerObserver(completableObserver, (Iterator) ObjectHelper.requireNonNull(this.sources.iterator(), "The iterator returned is null"));
-            completableObserver.onSubscribe(concatInnerObserver.f3844sd);
+            completableObserver.onSubscribe(concatInnerObserver.sd);
             concatInnerObserver.next();
         } catch (Throwable th) {
             Exceptions.throwIfFatal(th);
@@ -34,9 +34,7 @@ public final class CompletableConcatIterable extends Completable {
     static final class ConcatInnerObserver extends AtomicInteger implements CompletableObserver {
         private static final long serialVersionUID = -7965400327305809232L;
         final CompletableObserver downstream;
-
-        /* JADX INFO: renamed from: sd */
-        final SequentialDisposable f3844sd = new SequentialDisposable();
+        final SequentialDisposable sd = new SequentialDisposable();
         final Iterator sources;
 
         ConcatInnerObserver(CompletableObserver completableObserver, Iterator it) {
@@ -46,7 +44,7 @@ public final class CompletableConcatIterable extends Completable {
 
         @Override // io.reactivex.CompletableObserver
         public void onSubscribe(Disposable disposable) {
-            this.f3844sd.replace(disposable);
+            this.sd.replace(disposable);
         }
 
         @Override // io.reactivex.CompletableObserver
@@ -60,9 +58,9 @@ public final class CompletableConcatIterable extends Completable {
         }
 
         void next() {
-            if (!this.f3844sd.isDisposed() && getAndIncrement() == 0) {
+            if (!this.sd.isDisposed() && getAndIncrement() == 0) {
                 Iterator it = this.sources;
-                while (!this.f3844sd.isDisposed()) {
+                while (!this.sd.isDisposed()) {
                     try {
                         if (!it.hasNext()) {
                             this.downstream.onComplete();

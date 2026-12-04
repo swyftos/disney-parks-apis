@@ -20,7 +20,7 @@ import javax.xml.datatype.Duration;
 import javax.xml.datatype.XMLGregorianCalendar;
 import javax.xml.namespace.QName;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class CoreXMLDeserializers extends Deserializers.Base {
     protected static final int TYPE_DURATION = 1;
     protected static final int TYPE_G_CALENDAR = 2;

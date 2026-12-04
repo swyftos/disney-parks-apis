@@ -8,7 +8,7 @@ import java.nio.ByteBuffer;
 import javax.annotation.Nullable;
 import javax.annotation.concurrent.ThreadSafe;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @ThreadSafe
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class MemoryPooledByteBuffer implements PooledByteBuffer {
@@ -18,7 +18,7 @@ public class MemoryPooledByteBuffer implements PooledByteBuffer {
     public MemoryPooledByteBuffer(CloseableReference<MemoryChunk> closeableReference, int i) {
         Preconditions.checkNotNull(closeableReference);
         Preconditions.checkArgument(Boolean.valueOf(i >= 0 && i <= closeableReference.get().getSize()));
-        this.mBufRef = closeableReference.mo4126clone();
+        this.mBufRef = closeableReference.mo1355clone();
         this.mSize = i;
     }
 

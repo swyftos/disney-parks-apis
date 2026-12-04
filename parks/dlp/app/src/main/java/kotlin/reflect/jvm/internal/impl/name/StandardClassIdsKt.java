@@ -12,7 +12,7 @@ import kotlin.jvm.internal.SourceDebugExtension;
 import kotlin.ranges.RangesKt;
 import org.bouncycastle.pqc.math.linearalgebra.Matrix;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nStandardClassIds.kt\nKotlin\n*S Kotlin\n*F\n+ 1 StandardClassIds.kt\norg/jetbrains/kotlin/name/StandardClassIdsKt\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,287:1\n1187#2,2:288\n1261#2,4:290\n*S KotlinDebug\n*F\n+ 1 StandardClassIds.kt\norg/jetbrains/kotlin/name/StandardClassIdsKt\n*L\n286#1:288,2\n286#1:290,4\n*E\n"})
 public final class StandardClassIdsKt {
     /* JADX INFO: Access modifiers changed from: private */
@@ -93,8 +93,8 @@ public final class StandardClassIdsKt {
         Set<Map.Entry> setEntrySet = map.entrySet();
         LinkedHashMap linkedHashMap = new LinkedHashMap(RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault(setEntrySet, 10)), 16));
         for (Map.Entry entry : setEntrySet) {
-            Pair pairM1842to = TuplesKt.m1842to(entry.getValue(), entry.getKey());
-            linkedHashMap.put(pairM1842to.getFirst(), pairM1842to.getSecond());
+            Pair pair = TuplesKt.to(entry.getValue(), entry.getKey());
+            linkedHashMap.put(pair.getFirst(), pair.getSecond());
         }
         return linkedHashMap;
     }

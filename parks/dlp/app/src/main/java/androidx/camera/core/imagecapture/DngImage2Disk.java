@@ -12,8 +12,8 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes.dex */
-public class DngImage2Disk implements Operation<AbstractC0235In, ImageCapture.OutputFileResults> {
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
+public class DngImage2Disk implements Operation<In, ImageCapture.OutputFileResults> {
     private DngCreator mDngCreator;
 
     static int computeExifOrientation(int i) {
@@ -39,10 +39,10 @@ public class DngImage2Disk implements Operation<AbstractC0235In, ImageCapture.Ou
 
     @Override // androidx.camera.core.processing.Operation
     @NonNull
-    public ImageCapture.OutputFileResults apply(@NonNull AbstractC0235In abstractC0235In) throws ImageCaptureException {
-        ImageCapture.OutputFileOptions outputFileOptions = abstractC0235In.getOutputFileOptions();
+    public ImageCapture.OutputFileResults apply(@NonNull In in) throws ImageCaptureException {
+        ImageCapture.OutputFileOptions outputFileOptions = in.getOutputFileOptions();
         File fileCreateTempFile = FileUtil.createTempFile(outputFileOptions);
-        writeImageToFile(fileCreateTempFile, abstractC0235In.getImageProxy(), abstractC0235In.getRotationDegrees());
+        writeImageToFile(fileCreateTempFile, in.getImageProxy(), in.getRotationDegrees());
         return new ImageCapture.OutputFileResults(FileUtil.moveFileToTarget(fileCreateTempFile, outputFileOptions), 32);
     }
 
@@ -76,19 +76,17 @@ public class DngImage2Disk implements Operation<AbstractC0235In, ImageCapture.Ou
         }
     }
 
-    /* JADX INFO: renamed from: androidx.camera.core.imagecapture.DngImage2Disk$In */
-    static abstract class AbstractC0235In {
+    static abstract class In {
         abstract ImageProxy getImageProxy();
 
         abstract ImageCapture.OutputFileOptions getOutputFileOptions();
 
         abstract int getRotationDegrees();
 
-        AbstractC0235In() {
+        In() {
         }
 
-        /* JADX INFO: renamed from: of */
-        static AbstractC0235In m44of(ImageProxy imageProxy, int i, ImageCapture.OutputFileOptions outputFileOptions) {
+        static In of(ImageProxy imageProxy, int i, ImageCapture.OutputFileOptions outputFileOptions) {
             return new AutoValue_DngImage2Disk_In(imageProxy, i, outputFileOptions);
         }
     }

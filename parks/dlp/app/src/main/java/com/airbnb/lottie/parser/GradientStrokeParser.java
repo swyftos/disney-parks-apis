@@ -1,6 +1,5 @@
 package com.airbnb.lottie.parser;
 
-import androidx.media3.exoplayer.upstream.CmcdData;
 import com.airbnb.lottie.LottieComposition;
 import com.airbnb.lottie.model.animatable.AnimatableFloatValue;
 import com.airbnb.lottie.model.animatable.AnimatableGradientColorValue;
@@ -12,16 +11,15 @@ import com.airbnb.lottie.model.content.ShapeStroke;
 import com.airbnb.lottie.parser.moshi.JsonReader;
 import com.airbnb.lottie.value.Keyframe;
 import com.contentsquare.android.core.system.DeviceInfo;
-import com.facebook.common.callercontext.ContextChain;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 abstract class GradientStrokeParser {
-    private static final JsonReader.Options NAMES = JsonReader.Options.m434of("nm", "g", "o", "t", CmcdData.Factory.STREAMING_FORMAT_SS, "e", DeviceInfo.WIDTH, "lc", "lj", "ml", "hd", "d");
-    private static final JsonReader.Options GRADIENT_NAMES = JsonReader.Options.m434of(ContextChain.TAG_PRODUCT, "k");
-    private static final JsonReader.Options DASH_PATTERN_NAMES = JsonReader.Options.m434of("n", "v");
+    private static final JsonReader.Options NAMES = JsonReader.Options.of("nm", "g", "o", "t", "s", "e", DeviceInfo.WIDTH, "lc", "lj", "ml", "hd", "d");
+    private static final JsonReader.Options GRADIENT_NAMES = JsonReader.Options.of("p", "k");
+    private static final JsonReader.Options DASH_PATTERN_NAMES = JsonReader.Options.of("n", "v");
 
     static GradientStroke parse(JsonReader jsonReader, LottieComposition lottieComposition) throws IOException {
         ArrayList arrayList = new ArrayList();

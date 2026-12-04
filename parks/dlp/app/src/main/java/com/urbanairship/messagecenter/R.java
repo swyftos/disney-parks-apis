@@ -1,6 +1,6 @@
 package com.urbanairship.messagecenter;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class R {
 
     public static final class animator {
@@ -13,12 +13,12 @@ public final class R {
     }
 
     public static final class attr {
-        public static int messageCenterIconsEnabled = 0x7f040384;
-        public static int messageCenterItemDividerInsetEnd = 0x7f040385;
-        public static int messageCenterItemDividerInsetStart = 0x7f040386;
-        public static int messageCenterItemDividersEnabled = 0x7f040387;
-        public static int messageCenterPlaceholderIcon = 0x7f040388;
-        public static int messageCenterToolbarTitle = 0x7f040389;
+        public static int messageCenterIconsEnabled = 0x7f040383;
+        public static int messageCenterItemDividerInsetEnd = 0x7f040384;
+        public static int messageCenterItemDividerInsetStart = 0x7f040385;
+        public static int messageCenterItemDividersEnabled = 0x7f040386;
+        public static int messageCenterPlaceholderIcon = 0x7f040387;
+        public static int messageCenterToolbarTitle = 0x7f040388;
     }
 
     public static final class color {
@@ -72,47 +72,47 @@ public final class R {
         public static int app_bar_layout = 0x7f0a0062;
         public static int checkable = 0x7f0a0096;
         public static int checkable_thumbnail_container = 0x7f0a0097;
-        public static int collapse_toolbar = 0x7f0a00a5;
-        public static int delete = 0x7f0a00ed;
-        public static int delete_all = 0x7f0a00ee;
-        public static int delete_button = 0x7f0a00ef;
-        public static int edit_bar_top_divider = 0x7f0a0112;
-        public static int edit_items_flow = 0x7f0a0113;
-        public static int edit_mode_controls = 0x7f0a0114;
-        public static int empty = 0x7f0a011d;
-        public static int empty_message = 0x7f0a011e;
-        public static int enter_edit_mode = 0x7f0a0125;
-        public static int error = 0x7f0a0126;
-        public static int error_button = 0x7f0a0127;
-        public static int error_image = 0x7f0a0128;
-        public static int error_text = 0x7f0a0129;
-        public static int flow = 0x7f0a017d;
-        public static int leave_edit_mode = 0x7f0a01b4;
-        public static int list = 0x7f0a01bd;
-        public static int list_container = 0x7f0a01bf;
-        public static int list_empty = 0x7f0a01c0;
-        public static int list_refresh = 0x7f0a01c2;
-        public static int list_vertical_divider = 0x7f0a01c3;
-        public static int loading = 0x7f0a01c4;
-        public static int mark_all_read = 0x7f0a01c9;
-        public static int mark_read_button = 0x7f0a01ca;
-        public static int message = 0x7f0a01e7;
-        public static int message_center_sliding_pane_layout = 0x7f0a01e8;
-        public static int message_item_root = 0x7f0a01e9;
-        public static int message_list_pane = 0x7f0a01ea;
-        public static int message_list_pane_container = 0x7f0a01eb;
-        public static int message_pane = 0x7f0a01ec;
-        public static int primaryText = 0x7f0a0252;
-        public static int progress = 0x7f0a0254;
-        public static int refresh = 0x7f0a025c;
-        public static int root = 0x7f0a026f;
-        public static int secondaryText = 0x7f0a0288;
-        public static int select_all_button = 0x7f0a028c;
-        public static int tertiaryText = 0x7f0a02d3;
-        public static int thumbnail = 0x7f0a02e7;
-        public static int toolbar = 0x7f0a02ed;
-        public static int unread_container = 0x7f0a0314;
-        public static int unread_indicator = 0x7f0a0315;
+        public static int collapse_toolbar = 0x7f0a00a4;
+        public static int delete = 0x7f0a00ec;
+        public static int delete_all = 0x7f0a00ed;
+        public static int delete_button = 0x7f0a00ee;
+        public static int edit_bar_top_divider = 0x7f0a0111;
+        public static int edit_items_flow = 0x7f0a0112;
+        public static int edit_mode_controls = 0x7f0a0113;
+        public static int empty = 0x7f0a011c;
+        public static int empty_message = 0x7f0a011d;
+        public static int enter_edit_mode = 0x7f0a0124;
+        public static int error = 0x7f0a0125;
+        public static int error_button = 0x7f0a0126;
+        public static int error_image = 0x7f0a0127;
+        public static int error_text = 0x7f0a0128;
+        public static int flow = 0x7f0a017c;
+        public static int leave_edit_mode = 0x7f0a01b3;
+        public static int list = 0x7f0a01bc;
+        public static int list_container = 0x7f0a01be;
+        public static int list_empty = 0x7f0a01bf;
+        public static int list_refresh = 0x7f0a01c1;
+        public static int list_vertical_divider = 0x7f0a01c2;
+        public static int loading = 0x7f0a01c3;
+        public static int mark_all_read = 0x7f0a01c8;
+        public static int mark_read_button = 0x7f0a01c9;
+        public static int message = 0x7f0a01e6;
+        public static int message_center_sliding_pane_layout = 0x7f0a01e7;
+        public static int message_item_root = 0x7f0a01e8;
+        public static int message_list_pane = 0x7f0a01e9;
+        public static int message_list_pane_container = 0x7f0a01ea;
+        public static int message_pane = 0x7f0a01eb;
+        public static int primaryText = 0x7f0a0251;
+        public static int progress = 0x7f0a0253;
+        public static int refresh = 0x7f0a025b;
+        public static int root = 0x7f0a026e;
+        public static int secondaryText = 0x7f0a0287;
+        public static int select_all_button = 0x7f0a028b;
+        public static int tertiaryText = 0x7f0a02d2;
+        public static int thumbnail = 0x7f0a02e6;
+        public static int toolbar = 0x7f0a02ec;
+        public static int unread_container = 0x7f0a0313;
+        public static int unread_indicator = 0x7f0a0314;
     }
 
     public static final class integer {
@@ -226,7 +226,7 @@ public final class R {
     }
 
     public static final class styleable {
-        public static int[] UrbanAirship_MessageCenter = {2130969476, 2130969477, 2130969478, 2130969479, 2130969480, 2130969481};
+        public static int[] UrbanAirship_MessageCenter = {2130969475, 2130969476, 2130969477, 2130969478, 2130969479, 2130969480};
         public static int UrbanAirship_MessageCenter_messageCenterIconsEnabled = 0x00000000;
         public static int UrbanAirship_MessageCenter_messageCenterItemDividerInsetEnd = 0x00000001;
         public static int UrbanAirship_MessageCenter_messageCenterItemDividerInsetStart = 0x00000002;

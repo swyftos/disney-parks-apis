@@ -11,7 +11,7 @@ import kotlin.reflect.jvm.internal.impl.types.error.ErrorTypeKind;
 import kotlin.reflect.jvm.internal.impl.types.error.ErrorUtils;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class UIntValue extends UnsignedValueConstant<Integer> {
     public UIntValue(int i) {
         super(Integer.valueOf(i));
@@ -19,10 +19,10 @@ public final class UIntValue extends UnsignedValueConstant<Integer> {
 
     @Override // kotlin.reflect.jvm.internal.impl.resolve.constants.ConstantValue
     @NotNull
-    public KotlinType getType(@NotNull ModuleDescriptor module) {
+    public KotlinType getType(@NotNull ModuleDescriptor moduleDescriptor) {
         SimpleType defaultType;
-        Intrinsics.checkNotNullParameter(module, "module");
-        ClassDescriptor classDescriptorFindClassAcrossModuleDependencies = FindClassInModuleKt.findClassAcrossModuleDependencies(module, StandardNames.FqNames.uInt);
+        Intrinsics.checkNotNullParameter(moduleDescriptor, "module");
+        ClassDescriptor classDescriptorFindClassAcrossModuleDependencies = FindClassInModuleKt.findClassAcrossModuleDependencies(moduleDescriptor, StandardNames.FqNames.uInt);
         return (classDescriptorFindClassAcrossModuleDependencies == null || (defaultType = classDescriptorFindClassAcrossModuleDependencies.getDefaultType()) == null) ? ErrorUtils.createErrorType(ErrorTypeKind.NOT_FOUND_UNSIGNED_TYPE, "UInt") : defaultType;
     }
 

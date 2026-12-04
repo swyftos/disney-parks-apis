@@ -1,19 +1,18 @@
 package org.picocontainer.lifecycle;
 
-import com.facebook.react.uimanager.ViewProps;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.HashMap;
 import java.util.Map;
 import org.picocontainer.ComponentMonitor;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class ReflectionLifecycleStrategy extends AbstractMonitoringLifecycleStrategy {
     private final transient Map methodMap;
     private final String[] methodNames;
 
     public ReflectionLifecycleStrategy(ComponentMonitor componentMonitor) {
-        this(componentMonitor, ViewProps.START, "stop", "dispose");
+        this(componentMonitor, "start", "stop", "dispose");
     }
 
     public ReflectionLifecycleStrategy(ComponentMonitor componentMonitor, String str, String str2, String str3) {

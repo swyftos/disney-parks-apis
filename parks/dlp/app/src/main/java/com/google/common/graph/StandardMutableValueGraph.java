@@ -6,7 +6,7 @@ import com.google.common.collect.UnmodifiableIterator;
 import java.util.Collection;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class StandardMutableValueGraph extends StandardValueGraph implements MutableValueGraph {
     private final ElementOrder incidentEdgeOrder;
 
@@ -131,8 +131,8 @@ final class StandardMutableValueGraph extends StandardValueGraph implements Muta
 
     private GraphConnections newConnections() {
         if (isDirected()) {
-            return DirectedGraphConnections.m1626of(this.incidentEdgeOrder);
+            return DirectedGraphConnections.of(this.incidentEdgeOrder);
         }
-        return UndirectedGraphConnections.m1633of(this.incidentEdgeOrder);
+        return UndirectedGraphConnections.of(this.incidentEdgeOrder);
     }
 }

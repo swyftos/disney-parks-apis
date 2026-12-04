@@ -3,7 +3,7 @@ package com.facebook.drawee.controller;
 import android.graphics.drawable.Animatable;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class BaseControllerListener<INFO> implements ControllerListener<INFO> {
     private static final ControllerListener NO_OP_LISTENER = new BaseControllerListener();
 

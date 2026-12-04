@@ -1,6 +1,5 @@
 package kotlin.reflect.jvm.internal.impl.descriptors.runtime.structure;
 
-import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Member;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
@@ -8,7 +7,7 @@ import java.util.List;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class Java8ParameterNamesLoader {
     public static final Java8ParameterNamesLoader INSTANCE = new Java8ParameterNamesLoader();
     private static Cache cache;
@@ -46,7 +45,7 @@ final class Java8ParameterNamesLoader {
         }
     }
 
-    public final List loadParameterNames(Member member) throws IllegalAccessException, InvocationTargetException {
+    public final List loadParameterNames(Member member) {
         Method getName;
         Intrinsics.checkNotNullParameter(member, "member");
         Cache cacheBuildCache = cache;

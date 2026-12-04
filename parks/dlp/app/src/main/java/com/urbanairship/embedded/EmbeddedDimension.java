@@ -1,8 +1,6 @@
 package com.urbanairship.embedded;
 
-import ch.qos.logback.core.CoreConstants;
-
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class EmbeddedDimension {
     private final boolean fill;
     private final int spec;
@@ -23,7 +21,7 @@ final class EmbeddedDimension {
     }
 
     public String toString() {
-        return "EmbeddedDimension(spec=" + this.spec + ", fill=" + this.fill + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+        return "EmbeddedDimension(spec=" + this.spec + ", fill=" + this.fill + ')';
     }
 
     public EmbeddedDimension(int i, boolean z) {

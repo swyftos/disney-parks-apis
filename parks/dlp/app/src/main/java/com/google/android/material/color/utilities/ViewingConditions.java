@@ -1,41 +1,28 @@
 package com.google.android.material.color.utilities;
 
 import androidx.annotation.RestrictTo;
-import androidx.camera.video.AudioStats;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public final class ViewingConditions {
     public static final ViewingConditions DEFAULT = defaultWithBackgroundLstar(50.0d);
-
-    /* JADX INFO: renamed from: aw */
-    private final double f3501aw;
-
-    /* JADX INFO: renamed from: c */
-    private final double f3502c;
-
-    /* JADX INFO: renamed from: fl */
-    private final double f3503fl;
+    private final double aw;
+    private final double c;
+    private final double fl;
     private final double flRoot;
-
-    /* JADX INFO: renamed from: n */
-    private final double f3504n;
+    private final double n;
     private final double nbb;
-
-    /* JADX INFO: renamed from: nc */
-    private final double f3505nc;
+    private final double nc;
     private final double ncb;
     private final double[] rgbD;
-
-    /* JADX INFO: renamed from: z */
-    private final double f3506z;
+    private final double z;
 
     public double getAw() {
-        return this.f3501aw;
+        return this.aw;
     }
 
     public double getN() {
-        return this.f3504n;
+        return this.n;
     }
 
     public double getNbb() {
@@ -47,11 +34,11 @@ public final class ViewingConditions {
     }
 
     double getC() {
-        return this.f3502c;
+        return this.c;
     }
 
     double getNc() {
-        return this.f3505nc;
+        return this.nc;
     }
 
     public double[] getRgbD() {
@@ -59,7 +46,7 @@ public final class ViewingConditions {
     }
 
     double getFl() {
-        return this.f3503fl;
+        return this.fl;
     }
 
     public double getFlRoot() {
@@ -67,7 +54,7 @@ public final class ViewingConditions {
     }
 
     double getZ() {
-        return this.f3506z;
+        return this.z;
     }
 
     public static ViewingConditions make(double[] dArr, double d, double d2, double d3, boolean z) {
@@ -92,7 +79,7 @@ public final class ViewingConditions {
             dLerp = MathUtils.lerp(0.525d, 0.59d, (d12 - 0.8d) * 10.0d);
         }
         double d13 = dLerp;
-        double dClampDouble = MathUtils.clampDouble(AudioStats.AUDIO_AMPLITUDE_NONE, 1.0d, z ? 1.0d : (1.0d - (Math.exp(((-d) - 42.0d) / 92.0d) * 0.2777777777777778d)) * d12);
+        double dClampDouble = MathUtils.clampDouble(0.0d, 1.0d, z ? 1.0d : (1.0d - (Math.exp(((-d) - 42.0d) / 92.0d) * 0.2777777777777778d)) * d12);
         double[] dArr6 = {(((100.0d / d9) * dClampDouble) + 1.0d) - dClampDouble, (((100.0d / d10) * dClampDouble) + 1.0d) - dClampDouble, (((100.0d / d11) * dClampDouble) + 1.0d) - dClampDouble};
         double d14 = 5.0d * d;
         double d15 = 1.0d / (d14 + 1.0d);
@@ -117,15 +104,15 @@ public final class ViewingConditions {
     }
 
     private ViewingConditions(double d, double d2, double d3, double d4, double d5, double d6, double[] dArr, double d7, double d8, double d9) {
-        this.f3504n = d;
-        this.f3501aw = d2;
+        this.n = d;
+        this.aw = d2;
         this.nbb = d3;
         this.ncb = d4;
-        this.f3502c = d5;
-        this.f3505nc = d6;
+        this.c = d5;
+        this.nc = d6;
         this.rgbD = dArr;
-        this.f3503fl = d7;
+        this.fl = d7;
         this.flRoot = d8;
-        this.f3506z = d9;
+        this.z = d9;
     }
 }

@@ -13,7 +13,7 @@ import kotlin.reflect.jvm.internal.impl.load.java.structure.JavaTypeParameterLis
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class ContextKt {
     @NotNull
     public static final LazyJavaResolverContext child(@NotNull LazyJavaResolverContext lazyJavaResolverContext, @NotNull TypeParameterResolver typeParameterResolver) {
@@ -23,17 +23,17 @@ public final class ContextKt {
     }
 
     @Nullable
-    public static final JavaTypeQualifiersByElementType computeNewDefaultTypeQualifiers(@NotNull LazyJavaResolverContext lazyJavaResolverContext, @NotNull Annotations additionalAnnotations) {
+    public static final JavaTypeQualifiersByElementType computeNewDefaultTypeQualifiers(@NotNull LazyJavaResolverContext lazyJavaResolverContext, @NotNull Annotations annotations) {
         Intrinsics.checkNotNullParameter(lazyJavaResolverContext, "<this>");
-        Intrinsics.checkNotNullParameter(additionalAnnotations, "additionalAnnotations");
-        return lazyJavaResolverContext.getComponents().getAnnotationTypeQualifierResolver().extractAndMergeDefaultQualifiers(lazyJavaResolverContext.getDefaultTypeQualifiers(), additionalAnnotations);
+        Intrinsics.checkNotNullParameter(annotations, "additionalAnnotations");
+        return lazyJavaResolverContext.getComponents().getAnnotationTypeQualifierResolver().extractAndMergeDefaultQualifiers(lazyJavaResolverContext.getDefaultTypeQualifiers(), annotations);
     }
 
     @NotNull
-    public static final LazyJavaResolverContext replaceComponents(@NotNull LazyJavaResolverContext lazyJavaResolverContext, @NotNull JavaResolverComponents components) {
+    public static final LazyJavaResolverContext replaceComponents(@NotNull LazyJavaResolverContext lazyJavaResolverContext, @NotNull JavaResolverComponents javaResolverComponents) {
         Intrinsics.checkNotNullParameter(lazyJavaResolverContext, "<this>");
-        Intrinsics.checkNotNullParameter(components, "components");
-        return new LazyJavaResolverContext(components, lazyJavaResolverContext.getTypeParameterResolver(), lazyJavaResolverContext.getDelegateForDefaultTypeQualifiers$descriptors_jvm());
+        Intrinsics.checkNotNullParameter(javaResolverComponents, "components");
+        return new LazyJavaResolverContext(javaResolverComponents, lazyJavaResolverContext.getTypeParameterResolver(), lazyJavaResolverContext.getDelegateForDefaultTypeQualifiers$descriptors_jvm());
     }
 
     private static final LazyJavaResolverContext child(LazyJavaResolverContext lazyJavaResolverContext, DeclarationDescriptor declarationDescriptor, JavaTypeParameterListOwner javaTypeParameterListOwner, int i, Lazy lazy) {
@@ -55,11 +55,11 @@ public final class ContextKt {
     }
 
     @NotNull
-    public static final LazyJavaResolverContext childForMethod(@NotNull LazyJavaResolverContext lazyJavaResolverContext, @NotNull DeclarationDescriptor containingDeclaration, @NotNull JavaTypeParameterListOwner typeParameterOwner, int i) {
+    public static final LazyJavaResolverContext childForMethod(@NotNull LazyJavaResolverContext lazyJavaResolverContext, @NotNull DeclarationDescriptor declarationDescriptor, @NotNull JavaTypeParameterListOwner javaTypeParameterListOwner, int i) {
         Intrinsics.checkNotNullParameter(lazyJavaResolverContext, "<this>");
-        Intrinsics.checkNotNullParameter(containingDeclaration, "containingDeclaration");
-        Intrinsics.checkNotNullParameter(typeParameterOwner, "typeParameterOwner");
-        return child(lazyJavaResolverContext, containingDeclaration, typeParameterOwner, i, lazyJavaResolverContext.getDelegateForDefaultTypeQualifiers$descriptors_jvm());
+        Intrinsics.checkNotNullParameter(declarationDescriptor, "containingDeclaration");
+        Intrinsics.checkNotNullParameter(javaTypeParameterListOwner, "typeParameterOwner");
+        return child(lazyJavaResolverContext, declarationDescriptor, javaTypeParameterListOwner, i, lazyJavaResolverContext.getDelegateForDefaultTypeQualifiers$descriptors_jvm());
     }
 
     public static /* synthetic */ LazyJavaResolverContext childForClassOrPackage$default(LazyJavaResolverContext lazyJavaResolverContext, ClassOrPackageFragmentDescriptor classOrPackageFragmentDescriptor, JavaTypeParameterListOwner javaTypeParameterListOwner, int i, int i2, Object obj) {
@@ -73,19 +73,18 @@ public final class ContextKt {
     }
 
     @NotNull
-    public static final LazyJavaResolverContext childForClassOrPackage(@NotNull final LazyJavaResolverContext lazyJavaResolverContext, @NotNull final ClassOrPackageFragmentDescriptor containingDeclaration, @Nullable JavaTypeParameterListOwner javaTypeParameterListOwner, int i) {
+    public static final LazyJavaResolverContext childForClassOrPackage(@NotNull final LazyJavaResolverContext lazyJavaResolverContext, @NotNull final ClassOrPackageFragmentDescriptor classOrPackageFragmentDescriptor, @Nullable JavaTypeParameterListOwner javaTypeParameterListOwner, int i) {
         Intrinsics.checkNotNullParameter(lazyJavaResolverContext, "<this>");
-        Intrinsics.checkNotNullParameter(containingDeclaration, "containingDeclaration");
-        return child(lazyJavaResolverContext, containingDeclaration, javaTypeParameterListOwner, i, LazyKt.lazy(LazyThreadSafetyMode.NONE, new Function0(lazyJavaResolverContext, containingDeclaration) { // from class: kotlin.reflect.jvm.internal.impl.load.java.lazy.ContextKt$$Lambda$0
+        Intrinsics.checkNotNullParameter(classOrPackageFragmentDescriptor, "containingDeclaration");
+        return child(lazyJavaResolverContext, classOrPackageFragmentDescriptor, javaTypeParameterListOwner, i, LazyKt.lazy(LazyThreadSafetyMode.NONE, new Function0(lazyJavaResolverContext, classOrPackageFragmentDescriptor) { // from class: kotlin.reflect.jvm.internal.impl.load.java.lazy.ContextKt$$Lambda$0
             private final LazyJavaResolverContext arg$0;
             private final ClassOrPackageFragmentDescriptor arg$1;
 
             {
                 this.arg$0 = lazyJavaResolverContext;
-                this.arg$1 = containingDeclaration;
+                this.arg$1 = classOrPackageFragmentDescriptor;
             }
 
-            @Override // kotlin.jvm.functions.Function0
             public Object invoke() {
                 return ContextKt.childForClassOrPackage$lambda$1(this.arg$0, this.arg$1);
             }
@@ -98,19 +97,18 @@ public final class ContextKt {
     }
 
     @NotNull
-    public static final LazyJavaResolverContext copyWithNewDefaultTypeQualifiers(@NotNull final LazyJavaResolverContext lazyJavaResolverContext, @NotNull final Annotations additionalAnnotations) {
+    public static final LazyJavaResolverContext copyWithNewDefaultTypeQualifiers(@NotNull final LazyJavaResolverContext lazyJavaResolverContext, @NotNull final Annotations annotations) {
         Intrinsics.checkNotNullParameter(lazyJavaResolverContext, "<this>");
-        Intrinsics.checkNotNullParameter(additionalAnnotations, "additionalAnnotations");
-        return additionalAnnotations.isEmpty() ? lazyJavaResolverContext : new LazyJavaResolverContext(lazyJavaResolverContext.getComponents(), lazyJavaResolverContext.getTypeParameterResolver(), LazyKt.lazy(LazyThreadSafetyMode.NONE, new Function0(lazyJavaResolverContext, additionalAnnotations) { // from class: kotlin.reflect.jvm.internal.impl.load.java.lazy.ContextKt$$Lambda$1
+        Intrinsics.checkNotNullParameter(annotations, "additionalAnnotations");
+        return annotations.isEmpty() ? lazyJavaResolverContext : new LazyJavaResolverContext(lazyJavaResolverContext.getComponents(), lazyJavaResolverContext.getTypeParameterResolver(), LazyKt.lazy(LazyThreadSafetyMode.NONE, new Function0(lazyJavaResolverContext, annotations) { // from class: kotlin.reflect.jvm.internal.impl.load.java.lazy.ContextKt$$Lambda$1
             private final LazyJavaResolverContext arg$0;
             private final Annotations arg$1;
 
             {
                 this.arg$0 = lazyJavaResolverContext;
-                this.arg$1 = additionalAnnotations;
+                this.arg$1 = annotations;
             }
 
-            @Override // kotlin.jvm.functions.Function0
             public Object invoke() {
                 return ContextKt.computeNewDefaultTypeQualifiers(this.arg$0, this.arg$1);
             }

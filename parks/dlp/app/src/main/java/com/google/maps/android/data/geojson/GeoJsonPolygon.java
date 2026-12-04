@@ -7,7 +7,7 @@ import com.google.maps.android.data.kml.KmlPolygon;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class GeoJsonPolygon implements DataPolygon {
     private final List mCoordinates;
 

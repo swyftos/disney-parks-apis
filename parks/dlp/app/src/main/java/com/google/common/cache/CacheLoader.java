@@ -13,7 +13,7 @@ import java.util.Map;
 import java.util.concurrent.Callable;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible(emulated = true)
 public abstract class CacheLoader<K, V> {
     public abstract V load(K k) throws Exception;
@@ -58,14 +58,14 @@ public abstract class CacheLoader<K, V> {
     public static <K, V> CacheLoader<K, V> asyncReloading(CacheLoader<K, V> cacheLoader, Executor executor) {
         Preconditions.checkNotNull(cacheLoader);
         Preconditions.checkNotNull(executor);
-        return cacheLoader.new C37801(executor);
+        return cacheLoader.new AnonymousClass1(executor);
     }
 
-    /* JADX INFO: renamed from: com.google.common.cache.CacheLoader$1 */
-    class C37801 extends CacheLoader {
+    /* JADX INFO: renamed from: com.google.common.cache.CacheLoader$1, reason: invalid class name */
+    class AnonymousClass1 extends CacheLoader {
         final /* synthetic */ Executor val$executor;
 
-        C37801(Executor executor) {
+        AnonymousClass1(Executor executor) {
             this.val$executor = executor;
         }
 
@@ -80,7 +80,7 @@ public abstract class CacheLoader<K, V> {
             ListenableFutureTask listenableFutureTaskCreate = ListenableFutureTask.create(new Callable() { // from class: com.google.common.cache.CacheLoader$1$$ExternalSyntheticLambda0
                 @Override // java.util.concurrent.Callable
                 public final Object call() {
-                    return CacheLoader.C37801.lambda$reload$0(cacheLoader, obj, obj2);
+                    return CacheLoader.AnonymousClass1.lambda$reload$0(cacheLoader, obj, obj2);
                 }
             });
             this.val$executor.execute(listenableFutureTaskCreate);

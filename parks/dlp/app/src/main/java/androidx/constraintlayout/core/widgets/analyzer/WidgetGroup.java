@@ -8,12 +8,10 @@ import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class WidgetGroup {
     static int count;
-
-    /* JADX INFO: renamed from: id */
-    int f64id;
+    int id;
     int orientation;
     ArrayList widgets = new ArrayList();
     boolean authoritative = false;
@@ -23,7 +21,7 @@ public class WidgetGroup {
     public WidgetGroup(int i) {
         int i2 = count;
         count = i2 + 1;
-        this.f64id = i2;
+        this.id = i2;
         this.orientation = i;
     }
 
@@ -32,7 +30,7 @@ public class WidgetGroup {
     }
 
     public int getId() {
-        return this.f64id;
+        return this.id;
     }
 
     public boolean add(ConstraintWidget constraintWidget) {
@@ -66,7 +64,7 @@ public class WidgetGroup {
     }
 
     public String toString() {
-        String str = getOrientationString() + " [" + this.f64id + "] <";
+        String str = getOrientationString() + " [" + this.id + "] <";
         Iterator it = this.widgets.iterator();
         while (it.hasNext()) {
             str = str + " " + ((ConstraintWidget) it.next()).getDebugName();
@@ -83,7 +81,7 @@ public class WidgetGroup {
                 constraintWidget.verticalGroup = widgetGroup.getId();
             }
         }
-        this.moveTo = widgetGroup.f64id;
+        this.moveTo = widgetGroup.id;
     }
 
     public void clear() {
@@ -167,7 +165,7 @@ public class WidgetGroup {
         if (this.moveTo != -1 && size > 0) {
             for (int i = 0; i < arrayList.size(); i++) {
                 WidgetGroup widgetGroup = arrayList.get(i);
-                if (this.moveTo == widgetGroup.f64id) {
+                if (this.moveTo == widgetGroup.id) {
                     moveTo(this.orientation, widgetGroup);
                 }
             }

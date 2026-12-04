@@ -5,7 +5,7 @@ import androidx.annotation.RestrictTo;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class WebViewMediaIntegrityApiStatusConfig {
     public static final int WEBVIEW_MEDIA_INTEGRITY_API_DISABLED = 0;
     public static final int WEBVIEW_MEDIA_INTEGRITY_API_ENABLED = 2;

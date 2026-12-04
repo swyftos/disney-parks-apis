@@ -2,7 +2,7 @@ package com.allegion.accesssdk.models;
 
 import com.allegion.accesssdk.enums.AlDeviceType;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class AlDeviceSearchRequest {
     private AlDeviceType[] deviceTypes;
     private long searchTime;

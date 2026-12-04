@@ -7,7 +7,7 @@ import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "PhoneParcelCreator")
 public final class zzxx extends AbstractSafeParcelable {
     public static final Parcelable.Creator<zzxx> CREATOR = new zzyq();
@@ -15,7 +15,7 @@ public final class zzxx extends AbstractSafeParcelable {
     private final String zzb;
 
     @SafeParcelable.Constructor
-    public zzxx(@SafeParcelable.Param(m1452id = 1) int i, @Nullable @SafeParcelable.Param(m1452id = 2) String str) {
+    public zzxx(@SafeParcelable.Param(id = 1) int i, @Nullable @SafeParcelable.Param(id = 2) String str) {
         this.zza = i;
         this.zzb = str;
     }

@@ -21,15 +21,13 @@ import androidx.constraintlayout.core.widgets.ConstraintWidgetContainer;
 import androidx.constraintlayout.core.widgets.Optimizer;
 import androidx.constraintlayout.core.widgets.analyzer.BasicMeasure;
 import androidx.core.internal.view.SupportMenu;
+import androidx.core.view.MotionEventCompat;
 import androidx.core.view.ViewCompat;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import java.io.IOException;
+import androidx.media3.container.MdtaMetadataEntry;
 import java.util.ArrayList;
 import java.util.HashMap;
-import org.bouncycastle.asn1.eac.EACTags;
-import org.xmlpull.v1.XmlPullParserException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class ConstraintLayout extends ViewGroup {
     private static final boolean DEBUG = false;
     private static final boolean DEBUG_DRAW_CONSTRAINTS = false;
@@ -106,7 +104,7 @@ public class ConstraintLayout extends ViewGroup {
         return this.mDesignIds.get(str);
     }
 
-    public ConstraintLayout(@NonNull Context context) throws XmlPullParserException, IOException {
+    public ConstraintLayout(@NonNull Context context) {
         super(context);
         this.mChildrenByIds = new SparseArray<>();
         this.mConstraintHelpers = new ArrayList<>(4);
@@ -134,7 +132,7 @@ public class ConstraintLayout extends ViewGroup {
         init(null, 0, 0);
     }
 
-    public ConstraintLayout(@NonNull Context context, @Nullable AttributeSet attributeSet) throws XmlPullParserException, IOException {
+    public ConstraintLayout(@NonNull Context context, @Nullable AttributeSet attributeSet) {
         super(context, attributeSet);
         this.mChildrenByIds = new SparseArray<>();
         this.mConstraintHelpers = new ArrayList<>(4);
@@ -162,7 +160,7 @@ public class ConstraintLayout extends ViewGroup {
         init(attributeSet, 0, 0);
     }
 
-    public ConstraintLayout(@NonNull Context context, @Nullable AttributeSet attributeSet, int i) throws XmlPullParserException, IOException {
+    public ConstraintLayout(@NonNull Context context, @Nullable AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
         this.mChildrenByIds = new SparseArray<>();
         this.mConstraintHelpers = new ArrayList<>(4);
@@ -191,7 +189,7 @@ public class ConstraintLayout extends ViewGroup {
     }
 
     @TargetApi(21)
-    public ConstraintLayout(@NonNull Context context, @Nullable AttributeSet attributeSet, int i, int i2) throws XmlPullParserException, IOException {
+    public ConstraintLayout(@NonNull Context context, @Nullable AttributeSet attributeSet, int i, int i2) {
         super(context, attributeSet, i, i2);
         this.mChildrenByIds = new SparseArray<>();
         this.mConstraintHelpers = new ArrayList<>(4);
@@ -276,7 +274,7 @@ public class ConstraintLayout extends ViewGroup {
             int i4 = this.paddingTop + this.paddingBottom;
             int i5 = this.paddingWidth;
             View view = (View) constraintWidget.getCompanionWidget();
-            int[] iArr = C04061.f75x6d00e4a2;
+            int[] iArr = AnonymousClass1.$SwitchMap$androidx$constraintlayout$core$widgets$ConstraintWidget$DimensionBehaviour;
             int i6 = iArr[dimensionBehaviour.ordinal()];
             if (i6 == 1) {
                 iMakeMeasureSpec = View.MeasureSpec.makeMeasureSpec(i2, 1073741824);
@@ -330,8 +328,8 @@ public class ConstraintLayout extends ViewGroup {
             ConstraintWidget.DimensionBehaviour dimensionBehaviour4 = ConstraintWidget.DimensionBehaviour.MATCH_PARENT;
             boolean z7 = dimensionBehaviour2 == dimensionBehaviour4 || dimensionBehaviour2 == ConstraintWidget.DimensionBehaviour.FIXED;
             boolean z8 = dimensionBehaviour == dimensionBehaviour4 || dimensionBehaviour == ConstraintWidget.DimensionBehaviour.FIXED;
-            boolean z9 = z5 && constraintWidget.mDimensionRatio > BitmapDescriptorFactory.HUE_RED;
-            boolean z10 = z6 && constraintWidget.mDimensionRatio > BitmapDescriptorFactory.HUE_RED;
+            boolean z9 = z5 && constraintWidget.mDimensionRatio > 0.0f;
+            boolean z10 = z6 && constraintWidget.mDimensionRatio > 0.0f;
             if (view == null) {
                 return;
             }
@@ -434,35 +432,33 @@ public class ConstraintLayout extends ViewGroup {
         }
     }
 
-    /* JADX INFO: renamed from: androidx.constraintlayout.widget.ConstraintLayout$1 */
-    static /* synthetic */ class C04061 {
-
-        /* JADX INFO: renamed from: $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintWidget$DimensionBehaviour */
-        static final /* synthetic */ int[] f75x6d00e4a2;
+    /* JADX INFO: renamed from: androidx.constraintlayout.widget.ConstraintLayout$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
+        static final /* synthetic */ int[] $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintWidget$DimensionBehaviour;
 
         static {
             int[] iArr = new int[ConstraintWidget.DimensionBehaviour.values().length];
-            f75x6d00e4a2 = iArr;
+            $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintWidget$DimensionBehaviour = iArr;
             try {
                 iArr[ConstraintWidget.DimensionBehaviour.FIXED.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f75x6d00e4a2[ConstraintWidget.DimensionBehaviour.WRAP_CONTENT.ordinal()] = 2;
+                $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintWidget$DimensionBehaviour[ConstraintWidget.DimensionBehaviour.WRAP_CONTENT.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                f75x6d00e4a2[ConstraintWidget.DimensionBehaviour.MATCH_PARENT.ordinal()] = 3;
+                $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintWidget$DimensionBehaviour[ConstraintWidget.DimensionBehaviour.MATCH_PARENT.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
             try {
-                f75x6d00e4a2[ConstraintWidget.DimensionBehaviour.MATCH_CONSTRAINT.ordinal()] = 4;
+                $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintWidget$DimensionBehaviour[ConstraintWidget.DimensionBehaviour.MATCH_CONSTRAINT.ordinal()] = 4;
             } catch (NoSuchFieldError unused4) {
             }
         }
     }
 
-    private void init(AttributeSet attributeSet, int i, int i2) throws XmlPullParserException, IOException {
+    private void init(AttributeSet attributeSet, int i, int i2) {
         this.mLayoutWidget.setCompanionWidget(this);
         this.mLayoutWidget.setMeasurer(this.mMeasurer);
         this.mChildrenByIds.put(getId(), this);
@@ -783,11 +779,11 @@ public class ConstraintLayout extends ViewGroup {
                     }
                 }
             }
-            if (f2 >= BitmapDescriptorFactory.HUE_RED) {
+            if (f2 >= 0.0f) {
                 constraintWidget.setHorizontalBiasPercent(f2);
             }
             float f3 = layoutParams.verticalBias;
-            if (f3 >= BitmapDescriptorFactory.HUE_RED) {
+            if (f3 >= 0.0f) {
                 constraintWidget.setVerticalBiasPercent(f3);
             }
         }
@@ -1322,7 +1318,7 @@ public class ConstraintLayout extends ViewGroup {
             this.baselineToBottom = -1;
             this.circleConstraint = -1;
             this.circleRadius = 0;
-            this.circleAngle = BitmapDescriptorFactory.HUE_RED;
+            this.circleAngle = 0.0f;
             this.startToEnd = -1;
             this.startToStart = -1;
             this.endToStart = -1;
@@ -1340,7 +1336,7 @@ public class ConstraintLayout extends ViewGroup {
             this.horizontalBias = 0.5f;
             this.verticalBias = 0.5f;
             this.dimensionRatio = null;
-            this.dimensionRatioValue = BitmapDescriptorFactory.HUE_RED;
+            this.dimensionRatioValue = 0.0f;
             this.dimensionRatioSide = 1;
             this.horizontalWeight = -1.0f;
             this.verticalWeight = -1.0f;
@@ -1534,7 +1530,7 @@ public class ConstraintLayout extends ViewGroup {
             this.baselineToBottom = -1;
             this.circleConstraint = -1;
             this.circleRadius = 0;
-            this.circleAngle = BitmapDescriptorFactory.HUE_RED;
+            this.circleAngle = 0.0f;
             this.startToEnd = -1;
             this.startToStart = -1;
             this.endToStart = -1;
@@ -1552,7 +1548,7 @@ public class ConstraintLayout extends ViewGroup {
             this.horizontalBias = 0.5f;
             this.verticalBias = 0.5f;
             this.dimensionRatio = null;
-            this.dimensionRatioValue = BitmapDescriptorFactory.HUE_RED;
+            this.dimensionRatioValue = 0.0f;
             this.dimensionRatioSide = 1;
             this.horizontalWeight = -1.0f;
             this.verticalWeight = -1.0f;
@@ -1611,7 +1607,7 @@ public class ConstraintLayout extends ViewGroup {
                     case 4:
                         float f = typedArrayObtainStyledAttributes.getFloat(index, this.circleAngle) % 360.0f;
                         this.circleAngle = f;
-                        if (f < BitmapDescriptorFactory.HUE_RED) {
+                        if (f < 0.0f) {
                             this.circleAngle = (360.0f - f) % 360.0f;
                         }
                         break;
@@ -1778,7 +1774,7 @@ public class ConstraintLayout extends ViewGroup {
                         }
                         break;
                     case 35:
-                        this.matchConstraintPercentWidth = Math.max(BitmapDescriptorFactory.HUE_RED, typedArrayObtainStyledAttributes.getFloat(index, this.matchConstraintPercentWidth));
+                        this.matchConstraintPercentWidth = Math.max(0.0f, typedArrayObtainStyledAttributes.getFloat(index, this.matchConstraintPercentWidth));
                         this.matchConstraintDefaultWidth = 2;
                         break;
                     case 36:
@@ -1790,7 +1786,7 @@ public class ConstraintLayout extends ViewGroup {
                             }
                         }
                         break;
-                    case 37:
+                    case MotionEventCompat.AXIS_GENERIC_6 /* 37 */:
                         try {
                             this.matchConstraintMaxHeight = typedArrayObtainStyledAttributes.getDimensionPixelSize(index, this.matchConstraintMaxHeight);
                         } catch (Exception unused4) {
@@ -1800,21 +1796,21 @@ public class ConstraintLayout extends ViewGroup {
                         }
                         break;
                     case 38:
-                        this.matchConstraintPercentHeight = Math.max(BitmapDescriptorFactory.HUE_RED, typedArrayObtainStyledAttributes.getFloat(index, this.matchConstraintPercentHeight));
+                        this.matchConstraintPercentHeight = Math.max(0.0f, typedArrayObtainStyledAttributes.getFloat(index, this.matchConstraintPercentHeight));
                         this.matchConstraintDefaultHeight = 2;
                         break;
                     default:
                         switch (i2) {
-                            case 44:
+                            case MotionEventCompat.AXIS_GENERIC_13 /* 44 */:
                                 ConstraintSet.parseDimensionRatioString(this, typedArrayObtainStyledAttributes.getString(index));
                                 break;
                             case 45:
                                 this.horizontalWeight = typedArrayObtainStyledAttributes.getFloat(index, this.horizontalWeight);
                                 break;
-                            case 46:
+                            case MotionEventCompat.AXIS_GENERIC_15 /* 46 */:
                                 this.verticalWeight = typedArrayObtainStyledAttributes.getFloat(index, this.verticalWeight);
                                 break;
-                            case 47:
+                            case MotionEventCompat.AXIS_GENERIC_16 /* 47 */:
                                 this.horizontalChainStyle = typedArrayObtainStyledAttributes.getInt(index, 0);
                                 break;
                             case 48:
@@ -1836,14 +1832,14 @@ public class ConstraintLayout extends ViewGroup {
                                     this.baselineToTop = typedArrayObtainStyledAttributes.getInt(index, -1);
                                 }
                                 break;
-                            case EACTags.SEX /* 53 */:
+                            case 53:
                                 int resourceId16 = typedArrayObtainStyledAttributes.getResourceId(index, this.baselineToBottom);
                                 this.baselineToBottom = resourceId16;
                                 if (resourceId16 == -1) {
                                     this.baselineToBottom = typedArrayObtainStyledAttributes.getInt(index, -1);
                                 }
                                 break;
-                            case EACTags.CURRENCY_EXPONENT /* 54 */:
+                            case 54:
                                 this.baselineMargin = typedArrayObtainStyledAttributes.getDimensionPixelSize(index, this.baselineMargin);
                                 break;
                             case 55:
@@ -1855,14 +1851,14 @@ public class ConstraintLayout extends ViewGroup {
                                         ConstraintSet.parseDimensionConstraints(this, typedArrayObtainStyledAttributes, index, 0);
                                         this.widthSet = true;
                                         break;
-                                    case EACTags.ELEMENT_LIST /* 65 */:
+                                    case 65:
                                         ConstraintSet.parseDimensionConstraints(this, typedArrayObtainStyledAttributes, index, 1);
                                         this.heightSet = true;
                                         break;
-                                    case EACTags.ADDRESS /* 66 */:
+                                    case 66:
                                         this.wrapBehaviorInParent = typedArrayObtainStyledAttributes.getInt(index, this.wrapBehaviorInParent);
                                         break;
-                                    case 67:
+                                    case MdtaMetadataEntry.TYPE_INDICATOR_INT32 /* 67 */:
                                         this.guidelineUseRtl = typedArrayObtainStyledAttributes.getBoolean(index, this.guidelineUseRtl);
                                         break;
                                 }
@@ -1938,7 +1934,7 @@ public class ConstraintLayout extends ViewGroup {
             this.baselineToBottom = -1;
             this.circleConstraint = -1;
             this.circleRadius = 0;
-            this.circleAngle = BitmapDescriptorFactory.HUE_RED;
+            this.circleAngle = 0.0f;
             this.startToEnd = -1;
             this.startToStart = -1;
             this.endToStart = -1;
@@ -1956,7 +1952,7 @@ public class ConstraintLayout extends ViewGroup {
             this.horizontalBias = 0.5f;
             this.verticalBias = 0.5f;
             this.dimensionRatio = null;
-            this.dimensionRatioValue = BitmapDescriptorFactory.HUE_RED;
+            this.dimensionRatioValue = 0.0f;
             this.dimensionRatioSide = 1;
             this.horizontalWeight = -1.0f;
             this.verticalWeight = -1.0f;
@@ -2014,7 +2010,7 @@ public class ConstraintLayout extends ViewGroup {
             this.baselineToBottom = -1;
             this.circleConstraint = -1;
             this.circleRadius = 0;
-            this.circleAngle = BitmapDescriptorFactory.HUE_RED;
+            this.circleAngle = 0.0f;
             this.startToEnd = -1;
             this.startToStart = -1;
             this.endToStart = -1;
@@ -2032,7 +2028,7 @@ public class ConstraintLayout extends ViewGroup {
             this.horizontalBias = 0.5f;
             this.verticalBias = 0.5f;
             this.dimensionRatio = null;
-            this.dimensionRatioValue = BitmapDescriptorFactory.HUE_RED;
+            this.dimensionRatioValue = 0.0f;
             this.dimensionRatioSide = 1;
             this.horizontalWeight = -1.0f;
             this.verticalWeight = -1.0f;

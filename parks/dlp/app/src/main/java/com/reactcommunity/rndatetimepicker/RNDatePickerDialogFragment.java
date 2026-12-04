@@ -14,7 +14,7 @@ import com.appdynamics.eumagent.runtime.InstrumentationCallbacks;
 import java.util.Calendar;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @SuppressLint({"ValidFragment"})
 public class RNDatePickerDialogFragment extends DialogFragment {
     private DatePickerDialog instance;
@@ -22,35 +22,26 @@ public class RNDatePickerDialogFragment extends DialogFragment {
     private DialogInterface.OnDismissListener mOnDismissListener;
     private DialogInterface.OnClickListener mOnNeutralButtonActionListener;
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.fragment.app.Fragment
-    public void onPause() {
+    protected void onPause() {
         InstrumentationCallbacks.onPauseCalled(this);
-        super.onPause();
+        super/*androidx.fragment.app.Fragment*/.onPause();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.fragment.app.Fragment
-    public void onResume() {
+    protected void onResume() {
         InstrumentationCallbacks.onResumeCalled(this);
-        super.onResume();
+        super/*androidx.fragment.app.Fragment*/.onResume();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.fragment.app.DialogFragment, androidx.fragment.app.Fragment
-    public void onStart() {
+    protected void onStart() {
         InstrumentationCallbacks.onStartCalled(this);
         super.onStart();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.fragment.app.DialogFragment, androidx.fragment.app.Fragment
-    public void onStop() {
+    protected void onStop() {
         InstrumentationCallbacks.onStopCalled(this);
         super.onStop();
     }
 
-    @Override // androidx.fragment.app.DialogFragment
     @NonNull
     public Dialog onCreateDialog(Bundle bundle) {
         DatePickerDialog datePickerDialogCreateDialog = createDialog(getArguments());
@@ -106,8 +97,8 @@ public class RNDatePickerDialogFragment extends DialogFragment {
                 }
             });
         }
-        if (bundle.containsKey("testID")) {
-            datePicker.setTag(bundle.getString("testID"));
+        if (bundle.containsKey(RNConstants.ARG_TESTID)) {
+            datePicker.setTag(bundle.getString(RNConstants.ARG_TESTID));
         }
         return dialog;
     }
@@ -123,7 +114,6 @@ public class RNDatePickerDialogFragment extends DialogFragment {
         datePicker.updateDate(calendar.get(1), calendar.get(2), calendar.get(5));
     }
 
-    @Override // androidx.fragment.app.DialogFragment, android.content.DialogInterface.OnDismissListener
     public void onDismiss(@NonNull DialogInterface dialogInterface) {
         super.onDismiss(dialogInterface);
         DialogInterface.OnDismissListener onDismissListener = this.mOnDismissListener;

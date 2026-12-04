@@ -14,7 +14,7 @@ import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class ListFuture implements ListenableFuture {
     private final boolean mAllMustSucceed;
     List mFutures;
@@ -147,12 +147,10 @@ class ListFuture implements ListenableFuture {
         }
     }
 
-    @Override // com.google.common.util.concurrent.ListenableFuture
     public void addListener(Runnable runnable, Executor executor) {
         this.mResult.addListener(runnable, executor);
     }
 
-    @Override // java.util.concurrent.Future
     public boolean cancel(boolean z) {
         List list = this.mFutures;
         if (list != null) {
@@ -164,23 +162,19 @@ class ListFuture implements ListenableFuture {
         return this.mResult.cancel(z);
     }
 
-    @Override // java.util.concurrent.Future
     public boolean isCancelled() {
         return this.mResult.isCancelled();
     }
 
-    @Override // java.util.concurrent.Future
     public boolean isDone() {
         return this.mResult.isDone();
     }
 
-    @Override // java.util.concurrent.Future
     public List get() throws InterruptedException {
         callAllGets();
         return (List) this.mResult.get();
     }
 
-    @Override // java.util.concurrent.Future
     public List get(long j, TimeUnit timeUnit) {
         return (List) this.mResult.get(j, timeUnit);
     }

@@ -8,7 +8,7 @@ import com.google.android.gms.maps.model.TileOverlayOptions;
 import java.net.MalformedURLException;
 import java.net.URL;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class MapUrlTile extends MapFeature {
     protected Context context;
     protected boolean customTileProviderNeeded;

@@ -3,7 +3,7 @@ package com.amazonaws.mobileconnectors.cognitoidentityprovider.util;
 import ch.qos.logback.core.spi.ComponentTracker;
 import com.amazonaws.mobileconnectors.cognitoidentityprovider.exceptions.CognitoParameterInvalidException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class CognitoIdentityProviderClientConfig {
     private static long refreshThreshold = 300000;
 

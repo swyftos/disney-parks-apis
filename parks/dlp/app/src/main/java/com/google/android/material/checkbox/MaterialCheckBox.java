@@ -30,8 +30,6 @@ import androidx.core.graphics.drawable.DrawableCompat;
 import androidx.core.widget.CompoundButtonCompat;
 import androidx.vectordrawable.graphics.drawable.Animatable2Compat;
 import androidx.vectordrawable.graphics.drawable.AnimatedVectorDrawableCompat;
-import com.facebook.react.views.progressbar.ReactProgressBarViewManager;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.R;
 import com.google.android.material.color.MaterialColors;
 import com.google.android.material.drawable.DrawableUtils;
@@ -44,7 +42,7 @@ import java.lang.annotation.RetentionPolicy;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class MaterialCheckBox extends AppCompatCheckBox {
     private static final int[][] CHECKBOX_STATES;
     private static final int[] ERROR_STATE_SET;
@@ -107,6 +105,7 @@ public class MaterialCheckBox extends AppCompatCheckBox {
     }
 
     /* JADX WARN: Illegal instructions before constructor call */
+    /* JADX WARN: Multi-variable type inference failed */
     public MaterialCheckBox(Context context, @Nullable AttributeSet attributeSet, int i) {
         int i2 = DEF_STYLE_RES;
         super(MaterialThemeOverlay.wrap(context, attributeSet, i, i2), attributeSet, i);
@@ -114,7 +113,6 @@ public class MaterialCheckBox extends AppCompatCheckBox {
         this.onCheckedStateChangedListeners = new LinkedHashSet();
         this.transitionToUnchecked = AnimatedVectorDrawableCompat.create(getContext(), R.drawable.mtrl_checkbox_button_checked_unchecked);
         this.transitionToUncheckedCallback = new Animatable2Compat.AnimationCallback() { // from class: com.google.android.material.checkbox.MaterialCheckBox.1
-            @Override // androidx.vectordrawable.graphics.drawable.Animatable2Compat.AnimationCallback
             public void onAnimationStart(Drawable drawable) {
                 super.onAnimationStart(drawable);
                 MaterialCheckBox materialCheckBox = MaterialCheckBox.this;
@@ -124,7 +122,6 @@ public class MaterialCheckBox extends AppCompatCheckBox {
                 }
             }
 
-            @Override // androidx.vectordrawable.graphics.drawable.Animatable2Compat.AnimationCallback
             public void onAnimationEnd(Drawable drawable) {
                 super.onAnimationEnd(drawable);
                 ColorStateList colorStateList = MaterialCheckBox.this.buttonTintList;
@@ -136,7 +133,7 @@ public class MaterialCheckBox extends AppCompatCheckBox {
         Context context2 = getContext();
         this.buttonDrawable = CompoundButtonCompat.getButtonDrawable(this);
         this.buttonTintList = getSuperButtonTintList();
-        setSupportButtonTintList(null);
+        setSupportButtonTintList((ColorStateList) null);
         TintTypedArray tintTypedArrayObtainTintedStyledAttributes = ThemeEnforcement.obtainTintedStyledAttributes(context2, attributeSet, R.styleable.MaterialCheckBox, i, i2, new int[0]);
         this.buttonIconDrawable = tintTypedArrayObtainTintedStyledAttributes.getDrawable(R.styleable.MaterialCheckBox_buttonIcon);
         if (this.buttonDrawable != null && ThemeEnforcement.isMaterial3Theme(context2) && isButtonDrawableLegacy(tintTypedArrayObtainTintedStyledAttributes)) {
@@ -160,14 +157,14 @@ public class MaterialCheckBox extends AppCompatCheckBox {
         refreshButtonDrawable();
     }
 
-    @Override // android.widget.CompoundButton, android.widget.TextView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onDraw(Canvas canvas) {
         Drawable buttonDrawable;
         if (this.centerIfNoTextEnabled && TextUtils.isEmpty(getText()) && (buttonDrawable = CompoundButtonCompat.getButtonDrawable(this)) != null) {
             int width = ((getWidth() - buttonDrawable.getIntrinsicWidth()) / 2) * (ViewUtils.isLayoutRtl(this) ? -1 : 1);
             int iSave = canvas.save();
-            canvas.translate(width, BitmapDescriptorFactory.HUE_RED);
-            super.onDraw(canvas);
+            canvas.translate(width, 0.0f);
+            super/*android.view.View*/.onDraw(canvas);
             canvas.restoreToCount(iSave);
             if (getBackground() != null) {
                 Rect bounds = buttonDrawable.getBounds();
@@ -176,20 +173,20 @@ public class MaterialCheckBox extends AppCompatCheckBox {
             }
             return;
         }
-        super.onDraw(canvas);
+        super/*android.view.View*/.onDraw(canvas);
     }
 
-    @Override // android.widget.TextView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onAttachedToWindow() {
-        super.onAttachedToWindow();
+        super/*android.view.View*/.onAttachedToWindow();
         if (this.useMaterialThemeColors && this.buttonTintList == null && this.buttonIconTintList == null) {
             setUseMaterialThemeColors(true);
         }
     }
 
-    @Override // android.widget.CompoundButton, android.widget.TextView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected int[] onCreateDrawableState(int i) {
-        int[] iArrOnCreateDrawableState = super.onCreateDrawableState(i + 2);
+        int[] iArrOnCreateDrawableState = super/*android.view.View*/.onCreateDrawableState(i + 2);
         if (getCheckedState() == 2) {
             View.mergeDrawableStates(iArrOnCreateDrawableState, INDETERMINATE_STATE_SET);
         }
@@ -201,45 +198,42 @@ public class MaterialCheckBox extends AppCompatCheckBox {
         return iArrOnCreateDrawableState;
     }
 
-    @Override // android.widget.TextView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void setEnabled(boolean z) {
-        super.setEnabled(z);
+        super/*android.view.View*/.setEnabled(z);
         updateIconTintIfNeeded();
     }
 
-    @Override // android.widget.CompoundButton, android.widget.Checkable
     public void setChecked(boolean z) {
         setCheckedState(z ? 1 : 0);
     }
 
-    @Override // android.widget.CompoundButton, android.widget.Checkable
     public boolean isChecked() {
         return this.checkedState == 1;
     }
 
-    @Override // android.widget.CompoundButton, android.widget.Checkable
     public void toggle() {
         setChecked(!isChecked());
     }
 
-    @Override // android.widget.CompoundButton
     public void setOnCheckedChangeListener(@Nullable CompoundButton.OnCheckedChangeListener onCheckedChangeListener) {
         this.onCheckedChangeListener = onCheckedChangeListener;
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void onInitializeAccessibilityNodeInfo(@Nullable AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        super/*android.view.View*/.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         if (accessibilityNodeInfo != null && isErrorShown()) {
             accessibilityNodeInfo.setText(((Object) accessibilityNodeInfo.getText()) + ", " + ((Object) this.errorAccessibilityLabel));
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setCheckedState(int i) {
         CompoundButton.OnCheckedChangeListener onCheckedChangeListener;
         if (this.checkedState != i) {
             this.checkedState = i;
-            super.setChecked(i == 1);
+            super/*android.widget.CompoundButton*/.setChecked(i == 1);
             refreshDrawableState();
             setDefaultStateDescription();
             if (this.broadcasting) {
@@ -280,6 +274,7 @@ public class MaterialCheckBox extends AppCompatCheckBox {
         this.onCheckedStateChangedListeners.clear();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setErrorShown(boolean z) {
         if (this.errorShown == z) {
             return;
@@ -296,6 +291,7 @@ public class MaterialCheckBox extends AppCompatCheckBox {
         return this.errorShown;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setErrorAccessibilityLabelResource(@StringRes int i) {
         setErrorAccessibilityLabel(i != 0 ? getResources().getText(i) : null);
     }
@@ -321,25 +317,22 @@ public class MaterialCheckBox extends AppCompatCheckBox {
         this.onErrorChangedListeners.clear();
     }
 
-    @Override // androidx.appcompat.widget.AppCompatCheckBox, android.widget.CompoundButton
+    /* JADX WARN: Multi-variable type inference failed */
     public void setButtonDrawable(@DrawableRes int i) {
         setButtonDrawable(AppCompatResources.getDrawable(getContext(), i));
     }
 
-    @Override // androidx.appcompat.widget.AppCompatCheckBox, android.widget.CompoundButton
     public void setButtonDrawable(@Nullable Drawable drawable) {
         this.buttonDrawable = drawable;
         this.usingMaterialButtonDrawable = false;
         refreshButtonDrawable();
     }
 
-    @Override // android.widget.CompoundButton
     @Nullable
     public Drawable getButtonDrawable() {
         return this.buttonDrawable;
     }
 
-    @Override // android.widget.CompoundButton
     public void setButtonTintList(@Nullable ColorStateList colorStateList) {
         if (this.buttonTintList == colorStateList) {
             return;
@@ -348,18 +341,17 @@ public class MaterialCheckBox extends AppCompatCheckBox {
         refreshButtonDrawable();
     }
 
-    @Override // android.widget.CompoundButton
     @Nullable
     public ColorStateList getButtonTintList() {
         return this.buttonTintList;
     }
 
-    @Override // android.widget.CompoundButton
     public void setButtonTintMode(@Nullable PorterDuff.Mode mode) {
         setSupportButtonTintMode(mode);
         refreshButtonDrawable();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setButtonIconDrawableResource(@DrawableRes int i) {
         setButtonIconDrawable(AppCompatResources.getDrawable(getContext(), i));
     }
@@ -400,12 +392,13 @@ public class MaterialCheckBox extends AppCompatCheckBox {
         return this.buttonIconTintMode;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setUseMaterialThemeColors(boolean z) {
         this.useMaterialThemeColors = z;
         if (z) {
             CompoundButtonCompat.setButtonTintList(this, getMaterialThemeColorsTintList());
         } else {
-            CompoundButtonCompat.setButtonTintList(this, null);
+            CompoundButtonCompat.setButtonTintList(this, (ColorStateList) null);
         }
     }
 
@@ -421,6 +414,7 @@ public class MaterialCheckBox extends AppCompatCheckBox {
         return this.centerIfNoTextEnabled;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void refreshButtonDrawable() {
         this.buttonDrawable = DrawableUtils.createTintableMutatedDrawableIfNeeded(this.buttonDrawable, this.buttonTintList, CompoundButtonCompat.getButtonTintMode(this));
         this.buttonIconDrawable = DrawableUtils.createTintableMutatedDrawableIfNeeded(this.buttonIconDrawable, this.buttonIconTintList, this.buttonIconTintMode);
@@ -461,24 +455,26 @@ public class MaterialCheckBox extends AppCompatCheckBox {
         DrawableCompat.setTintList(drawable2, colorStateList);
     }
 
-    @Override // android.widget.CompoundButton, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     @RequiresApi(30)
     public void setStateDescription(@Nullable CharSequence charSequence) {
         this.customStateDescription = charSequence;
         if (charSequence == null) {
             setDefaultStateDescription();
         } else {
-            super.setStateDescription(charSequence);
+            super/*android.widget.CheckBox*/.setStateDescription(charSequence);
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void setDefaultStateDescription() {
         if (Build.VERSION.SDK_INT < 30 || this.customStateDescription != null) {
             return;
         }
-        super.setStateDescription(getButtonStateDescription());
+        super/*android.widget.CheckBox*/.setStateDescription(getButtonStateDescription());
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @NonNull
     private String getButtonStateDescription() {
         int i = this.checkedState;
@@ -491,14 +487,15 @@ public class MaterialCheckBox extends AppCompatCheckBox {
         return getResources().getString(R.string.mtrl_checkbox_state_description_indeterminate);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Nullable
     private ColorStateList getSuperButtonTintList() {
         ColorStateList colorStateList = this.buttonTintList;
         if (colorStateList != null) {
             return colorStateList;
         }
-        if (super.getButtonTintList() != null) {
-            return super.getButtonTintList();
+        if (super/*android.widget.CompoundButton*/.getButtonTintList() != null) {
+            return super/*android.widget.CompoundButton*/.getButtonTintList();
         }
         return getSupportButtonTintList();
     }
@@ -507,6 +504,7 @@ public class MaterialCheckBox extends AppCompatCheckBox {
         return tintTypedArray.getResourceId(R.styleable.MaterialCheckBox_android_button, 0) == FRAMEWORK_BUTTON_DRAWABLE_RES_ID && tintTypedArray.getResourceId(R.styleable.MaterialCheckBox_buttonCompat, 0) == 0;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private ColorStateList getMaterialThemeColorsTintList() {
         if (this.materialThemeColorsTintList == null) {
             int[][] iArr = CHECKBOX_STATES;
@@ -525,22 +523,22 @@ public class MaterialCheckBox extends AppCompatCheckBox {
         return this.materialThemeColorsTintList;
     }
 
-    @Override // android.widget.CompoundButton, android.widget.TextView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     @Nullable
     public Parcelable onSaveInstanceState() {
-        SavedState savedState = new SavedState(super.onSaveInstanceState());
+        SavedState savedState = new SavedState(super/*android.view.View*/.onSaveInstanceState());
         savedState.checkedState = getCheckedState();
         return savedState;
     }
 
-    @Override // android.widget.CompoundButton, android.widget.TextView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void onRestoreInstanceState(@Nullable Parcelable parcelable) {
         if (!(parcelable instanceof SavedState)) {
-            super.onRestoreInstanceState(parcelable);
+            super/*android.view.View*/.onRestoreInstanceState(parcelable);
             return;
         }
         SavedState savedState = (SavedState) parcelable;
-        super.onRestoreInstanceState(savedState.getSuperState());
+        super/*android.view.View*/.onRestoreInstanceState(savedState.getSuperState());
         setCheckedState(savedState.checkedState);
     }
 
@@ -585,7 +583,7 @@ public class MaterialCheckBox extends AppCompatCheckBox {
                 return "checked";
             }
             if (i == 2) {
-                return ReactProgressBarViewManager.PROP_INDETERMINATE;
+                return "indeterminate";
             }
             return "unchecked";
         }

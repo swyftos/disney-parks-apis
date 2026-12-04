@@ -3,7 +3,7 @@ package org.bouncycastle.pqc.crypto.newhope;
 import java.security.SecureRandom;
 import org.bouncycastle.crypto.digests.SHA3Digest;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 abstract class NewHope {
     static void decodeA(short[] sArr, byte[] bArr, byte[] bArr2) {
         Poly.fromBytes(sArr, bArr2);

@@ -1,6 +1,5 @@
 package com.google.android.gms.internal.mlkit_vision_barcode;
 
-import gherkin.GherkinLanguageConstants;
 import java.lang.reflect.Field;
 import java.security.AccessController;
 import java.security.PrivilegedActionException;
@@ -21,7 +20,7 @@ import java.util.logging.Logger;
 import javax.annotation.CheckForNull;
 import sun.misc.Unsafe;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class zzdz<V> extends zzex implements zzet<V> {
     static final boolean zza;
     static final zzes zzb;
@@ -290,33 +289,33 @@ public abstract class zzdz<V> extends zzex implements zzet<V> {
             try {
                 try {
                     unsafe = Unsafe.getUnsafe();
-                } catch (SecurityException unused) {
-                    unsafe = (Unsafe) AccessController.doPrivileged(new PrivilegedExceptionAction() { // from class: com.google.android.gms.internal.mlkit_vision_barcode.zzdz.zzi.1
-                        @Override // java.security.PrivilegedExceptionAction
-                        public final /* bridge */ /* synthetic */ Object run() throws IllegalAccessException {
-                            for (Field field : Unsafe.class.getDeclaredFields()) {
-                                field.setAccessible(true);
-                                Object obj = field.get(null);
-                                if (Unsafe.class.isInstance(obj)) {
-                                    return (Unsafe) Unsafe.class.cast(obj);
-                                }
+                } catch (PrivilegedActionException e) {
+                    throw new RuntimeException("Could not initialize intrinsics", e.getCause());
+                }
+            } catch (SecurityException unused) {
+                unsafe = (Unsafe) AccessController.doPrivileged(new PrivilegedExceptionAction() { // from class: com.google.android.gms.internal.mlkit_vision_barcode.zzdz.zzi.1
+                    @Override // java.security.PrivilegedExceptionAction
+                    public final /* bridge */ /* synthetic */ Object run() throws IllegalAccessException {
+                        for (Field field : Unsafe.class.getDeclaredFields()) {
+                            field.setAccessible(true);
+                            Object obj = field.get(null);
+                            if (Unsafe.class.isInstance(obj)) {
+                                return (Unsafe) Unsafe.class.cast(obj);
                             }
-                            throw new NoSuchFieldError("the Unsafe");
                         }
-                    });
-                }
-                try {
-                    zzc = unsafe.objectFieldOffset(zzdz.class.getDeclaredField("waiters"));
-                    zzb = unsafe.objectFieldOffset(zzdz.class.getDeclaredField("listeners"));
-                    zzd = unsafe.objectFieldOffset(zzdz.class.getDeclaredField("value"));
-                    zze = unsafe.objectFieldOffset(zzj.class.getDeclaredField("thread"));
-                    zzf = unsafe.objectFieldOffset(zzj.class.getDeclaredField("next"));
-                    zza = unsafe;
-                } catch (NoSuchFieldException e) {
-                    throw new RuntimeException(e);
-                }
-            } catch (PrivilegedActionException e2) {
-                throw new RuntimeException("Could not initialize intrinsics", e2.getCause());
+                        throw new NoSuchFieldError("the Unsafe");
+                    }
+                });
+            }
+            try {
+                zzc = unsafe.objectFieldOffset(zzdz.class.getDeclaredField("waiters"));
+                zzb = unsafe.objectFieldOffset(zzdz.class.getDeclaredField("listeners"));
+                zzd = unsafe.objectFieldOffset(zzdz.class.getDeclaredField("value"));
+                zze = unsafe.objectFieldOffset(zzj.class.getDeclaredField("thread"));
+                zzf = unsafe.objectFieldOffset(zzj.class.getDeclaredField("next"));
+                zza = unsafe;
+            } catch (NoSuchFieldException e2) {
+                throw new RuntimeException(e2);
             }
         }
 
@@ -387,6 +386,7 @@ public abstract class zzdz<V> extends zzex implements zzet<V> {
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     static {
         boolean z;
         Throwable th;
@@ -399,7 +399,7 @@ public abstract class zzdz<V> extends zzex implements zzet<V> {
         }
         zza = z;
         zzb = new zzes(zzdz.class);
-        byte b = 0;
+        Object[] objArr = 0;
         try {
             zzgVar = new zzi(null);
             th2 = null;
@@ -412,7 +412,7 @@ public abstract class zzdz<V> extends zzex implements zzet<V> {
             } catch (Error | Exception e2) {
                 th = e2;
                 th2 = e;
-                zzgVar = new zzg(b == true ? 1 : 0);
+                zzgVar = new zzg(objArr == true ? 1 : 0);
             }
         }
         zzc = zzgVar;
@@ -501,7 +501,7 @@ public abstract class zzdz<V> extends zzex implements zzet<V> {
                 sb.append("this future");
             } else {
                 sb.append(objZzr.getClass().getName());
-                sb.append(GherkinLanguageConstants.TAG_PREFIX);
+                sb.append("@");
                 sb.append(Integer.toHexString(System.identityHashCode(objZzr)));
             }
             sb.append("]");

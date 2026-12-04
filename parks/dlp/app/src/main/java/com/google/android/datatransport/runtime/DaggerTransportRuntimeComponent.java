@@ -22,7 +22,7 @@ import com.google.android.datatransport.runtime.time.TimeModule_EventClockFactor
 import com.google.android.datatransport.runtime.time.TimeModule_UptimeClockFactory;
 import javax.inject.Provider;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class DaggerTransportRuntimeComponent extends TransportRuntimeComponent {
     private Provider configProvider;
     private Provider creationContextFactoryProvider;
@@ -74,12 +74,12 @@ final class DaggerTransportRuntimeComponent extends TransportRuntimeComponent {
 
     @Override // com.google.android.datatransport.runtime.TransportRuntimeComponent
     TransportRuntime getTransportRuntime() {
-        return (TransportRuntime) this.transportRuntimeProvider.get2();
+        return (TransportRuntime) this.transportRuntimeProvider.get();
     }
 
     @Override // com.google.android.datatransport.runtime.TransportRuntimeComponent
     EventStore getEventStore() {
-        return (EventStore) this.sQLiteEventStoreProvider.get2();
+        return (EventStore) this.sQLiteEventStoreProvider.get();
     }
 
     private static final class Builder implements TransportRuntimeComponent.Builder {

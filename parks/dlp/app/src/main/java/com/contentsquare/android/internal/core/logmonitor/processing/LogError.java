@@ -1,5 +1,6 @@
 package com.contentsquare.android.internal.core.logmonitor.processing;
 
+import com.urbanairship.android.framework.proxy.proxies.LiveUpdateRequest;
 import kotlin.Deprecated;
 import kotlin.DeprecationLevel;
 import kotlin.ReplaceWith;
@@ -9,23 +10,20 @@ import kotlinx.serialization.Serializable;
 import kotlinx.serialization.internal.PluginExceptionsKt;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @Serializable
 public final class LogError {
 
     @NotNull
-    public static final C2409a Companion = new C2409a();
+    public static final a Companion = new a();
 
-    /* JADX INFO: renamed from: a */
     @NotNull
-    public final String f1227a;
+    public final String a;
 
-    /* JADX INFO: renamed from: b */
     @NotNull
-    public final String f1228b;
+    public final String b;
 
-    /* JADX INFO: renamed from: com.contentsquare.android.internal.core.logmonitor.processing.LogError$a */
-    public static final class C2409a {
+    public static final class a {
         @NotNull
         public final KSerializer<LogError> serializer() {
             return LogError$$serializer.INSTANCE;
@@ -36,16 +34,16 @@ public final class LogError {
     public LogError(int i, String str, String str2) {
         if (3 != (i & 3)) {
             LogError$$serializer.INSTANCE.getClass();
-            PluginExceptionsKt.throwMissingFieldException(i, 3, LogError$$serializer.f1229a);
+            PluginExceptionsKt.throwMissingFieldException(i, 3, LogError$$serializer.a);
         }
-        this.f1227a = str;
-        this.f1228b = str2;
+        this.a = str;
+        this.b = str2;
     }
 
-    public LogError(@NotNull String type, @NotNull String content) {
-        Intrinsics.checkNotNullParameter(type, "type");
-        Intrinsics.checkNotNullParameter(content, "content");
-        this.f1227a = type;
-        this.f1228b = content;
+    public LogError(@NotNull String str, @NotNull String str2) {
+        Intrinsics.checkNotNullParameter(str, LiveUpdateRequest.TYPE);
+        Intrinsics.checkNotNullParameter(str2, LiveUpdateRequest.CONTENT);
+        this.a = str;
+        this.b = str2;
     }
 }

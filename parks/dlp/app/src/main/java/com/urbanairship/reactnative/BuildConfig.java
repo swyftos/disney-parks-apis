@@ -1,6 +1,6 @@
 package com.urbanairship.reactnative;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class BuildConfig {
     public static final String AIRSHIP_MODULE_VERSION = "24.4.0";
     public static final String BUILD_TYPE = "release";

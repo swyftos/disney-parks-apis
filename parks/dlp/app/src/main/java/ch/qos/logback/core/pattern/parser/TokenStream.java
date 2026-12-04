@@ -6,7 +6,7 @@ import ch.qos.logback.core.spi.ScanException;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class TokenStream {
     final IEscapeUtil escapeUtil;
     final String pattern;
@@ -15,33 +15,31 @@ class TokenStream {
     TokenizerState state = TokenizerState.LITERAL_STATE;
     int pointer = 0;
 
-    /* JADX INFO: renamed from: ch.qos.logback.core.pattern.parser.TokenStream$1 */
-    static /* synthetic */ class C17301 {
-
-        /* JADX INFO: renamed from: $SwitchMap$ch$qos$logback$core$pattern$parser$TokenStream$TokenizerState */
-        static final /* synthetic */ int[] f193x920259b8;
+    /* JADX INFO: renamed from: ch.qos.logback.core.pattern.parser.TokenStream$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
+        static final /* synthetic */ int[] $SwitchMap$ch$qos$logback$core$pattern$parser$TokenStream$TokenizerState;
 
         static {
             int[] iArr = new int[TokenizerState.values().length];
-            f193x920259b8 = iArr;
+            $SwitchMap$ch$qos$logback$core$pattern$parser$TokenStream$TokenizerState = iArr;
             try {
                 iArr[TokenizerState.LITERAL_STATE.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f193x920259b8[TokenizerState.FORMAT_MODIFIER_STATE.ordinal()] = 2;
+                $SwitchMap$ch$qos$logback$core$pattern$parser$TokenStream$TokenizerState[TokenizerState.FORMAT_MODIFIER_STATE.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                f193x920259b8[TokenizerState.OPTION_STATE.ordinal()] = 3;
+                $SwitchMap$ch$qos$logback$core$pattern$parser$TokenStream$TokenizerState[TokenizerState.OPTION_STATE.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
             try {
-                f193x920259b8[TokenizerState.KEYWORD_STATE.ordinal()] = 4;
+                $SwitchMap$ch$qos$logback$core$pattern$parser$TokenStream$TokenizerState[TokenizerState.KEYWORD_STATE.ordinal()] = 4;
             } catch (NoSuchFieldError unused4) {
             }
             try {
-                f193x920259b8[TokenizerState.RIGHT_PARENTHESIS_STATE.ordinal()] = 5;
+                $SwitchMap$ch$qos$logback$core$pattern$parser$TokenStream$TokenizerState[TokenizerState.RIGHT_PARENTHESIS_STATE.ordinal()] = 5;
             } catch (NoSuchFieldError unused5) {
             }
         }
@@ -185,7 +183,7 @@ class TokenStream {
             }
             char cCharAt = this.pattern.charAt(i);
             this.pointer++;
-            int i2 = C17301.f193x920259b8[this.state.ordinal()];
+            int i2 = AnonymousClass1.$SwitchMap$ch$qos$logback$core$pattern$parser$TokenStream$TokenizerState[this.state.ordinal()];
             if (i2 == 1) {
                 handleLiteralState(cCharAt, arrayList, stringBuffer);
             } else if (i2 == 2) {
@@ -198,7 +196,7 @@ class TokenStream {
                 handleRightParenthesisState(cCharAt, arrayList, stringBuffer);
             }
         }
-        int i3 = C17301.f193x920259b8[this.state.ordinal()];
+        int i3 = AnonymousClass1.$SwitchMap$ch$qos$logback$core$pattern$parser$TokenStream$TokenizerState[this.state.ordinal()];
         if (i3 == 1) {
             addValuedToken(1000, stringBuffer, arrayList);
         } else {

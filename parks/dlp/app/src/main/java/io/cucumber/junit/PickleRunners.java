@@ -2,6 +2,7 @@ package io.cucumber.junit;
 
 import cucumber.runner.Runner;
 import cucumber.runner.RunnerSupplier;
+import gherkin.GherkinLanguageConstants;
 import gherkin.events.PickleEvent;
 import gherkin.pickles.PickleLocation;
 import gherkin.pickles.PickleStep;
@@ -15,7 +16,7 @@ import org.junit.runner.Description;
 import org.junit.runner.notification.RunNotifier;
 import org.junit.runners.ParentRunner;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 abstract class PickleRunners {
 
     interface PickleRunner {
@@ -88,7 +89,7 @@ abstract class PickleRunners {
             return descriptionCreateTestDescription;
         }
 
-        @Override // org.junit.runners.ParentRunner, org.junit.runner.Runner
+        @Override // org.junit.runners.ParentRunner, org.junit.runner.Runner, io.cucumber.junit.PickleRunners.PickleRunner
         public void run(RunNotifier runNotifier) {
             Runner runner = this.runnerSupplier.get();
             JUnitReporter jUnitReporter = new JUnitReporter(runner.getBus(), this.jUnitOptions);
@@ -189,7 +190,7 @@ abstract class PickleRunners {
         }
 
         public String toString() {
-            return this.uri + ":" + this.pickleLine;
+            return this.uri + GherkinLanguageConstants.TITLE_KEYWORD_SEPARATOR + this.pickleLine;
         }
     }
 
@@ -222,7 +223,7 @@ abstract class PickleRunners {
         }
 
         public String toString() {
-            return this.uri + ":" + this.pickleLine + ":" + this.pickleStepLine;
+            return this.uri + GherkinLanguageConstants.TITLE_KEYWORD_SEPARATOR + this.pickleLine + GherkinLanguageConstants.TITLE_KEYWORD_SEPARATOR + this.pickleStepLine;
         }
     }
 }

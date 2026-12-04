@@ -1,5 +1,6 @@
 package org.picocontainer.behaviors;
 
+import gherkin.GherkinLanguageConstants;
 import java.io.Serializable;
 import java.lang.reflect.Type;
 import org.picocontainer.ComponentAdapter;
@@ -10,7 +11,7 @@ import org.picocontainer.PicoCompositionException;
 import org.picocontainer.PicoContainer;
 import org.picocontainer.PicoVisitor;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class AbstractBehavior<T> implements org.picocontainer.Behavior<T>, ComponentMonitorStrategy, LifecycleStrategy, Serializable {
     protected final ComponentAdapter<T> delegate;
 
@@ -155,6 +156,6 @@ public abstract class AbstractBehavior<T> implements org.picocontainer.Behavior<
     }
 
     public String toString() {
-        return getDescriptor() + ":" + this.delegate.toString();
+        return getDescriptor() + GherkinLanguageConstants.TITLE_KEYWORD_SEPARATOR + this.delegate.toString();
     }
 }

@@ -1,20 +1,17 @@
 package org.bouncycastle.pqc.crypto.gmss;
 
+import org.apache.commons.lang3.StringUtils;
 import org.bouncycastle.crypto.Digest;
 import org.bouncycastle.pqc.crypto.gmss.util.GMSSRandom;
 import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.encoders.Hex;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class GMSSLeaf {
     private byte[] concHashs;
     private GMSSRandom gmssRandom;
-
-    /* JADX INFO: renamed from: i */
-    private int f4823i;
-
-    /* JADX INFO: renamed from: j */
-    private int f4824j;
+    private int i;
+    private int j;
     private int keysize;
     private byte[] leaf;
     private int mdsize;
@@ -23,12 +20,10 @@ public class GMSSLeaf {
     private byte[] seed;
     private int steps;
     private int two_power_w;
-
-    /* JADX INFO: renamed from: w */
-    private int f4825w;
+    private int w;
 
     GMSSLeaf(Digest digest, int i, int i2) {
-        this.f4825w = i;
+        this.w = i;
         this.messDigestOTS = digest;
         this.gmssRandom = new GMSSRandom(digest);
         int digestSize = this.messDigestOTS.getDigestSize();
@@ -48,7 +43,7 @@ public class GMSSLeaf {
     }
 
     public GMSSLeaf(Digest digest, int i, int i2, byte[] bArr) {
-        this.f4825w = i;
+        this.w = i;
         this.messDigestOTS = digest;
         this.gmssRandom = new GMSSRandom(digest);
         int digestSize = this.messDigestOTS.getDigestSize();
@@ -69,17 +64,17 @@ public class GMSSLeaf {
     }
 
     public GMSSLeaf(Digest digest, byte[][] bArr, int[] iArr) {
-        this.f4823i = iArr[0];
-        this.f4824j = iArr[1];
+        this.i = iArr[0];
+        this.j = iArr[1];
         this.steps = iArr[2];
-        this.f4825w = iArr[3];
+        this.w = iArr[3];
         this.messDigestOTS = digest;
         this.gmssRandom = new GMSSRandom(digest);
         int digestSize = this.messDigestOTS.getDigestSize();
         this.mdsize = digestSize;
-        int iCeil = (int) Math.ceil(((double) (digestSize << 3)) / ((double) this.f4825w));
-        this.keysize = iCeil + ((int) Math.ceil(((double) getLog((iCeil << this.f4825w) + 1)) / ((double) this.f4825w)));
-        this.two_power_w = 1 << this.f4825w;
+        int iCeil = (int) Math.ceil(((double) (digestSize << 3)) / ((double) this.w));
+        this.keysize = iCeil + ((int) Math.ceil(((double) getLog((iCeil << this.w) + 1)) / ((double) this.w)));
+        this.two_power_w = 1 << this.w;
         this.privateKeyOTS = bArr[0];
         this.seed = bArr[1];
         this.concHashs = bArr[2];
@@ -93,10 +88,10 @@ public class GMSSLeaf {
         this.gmssRandom = gMSSLeaf.gmssRandom;
         this.leaf = Arrays.clone(gMSSLeaf.leaf);
         this.concHashs = Arrays.clone(gMSSLeaf.concHashs);
-        this.f4823i = gMSSLeaf.f4823i;
-        this.f4824j = gMSSLeaf.f4824j;
+        this.i = gMSSLeaf.i;
+        this.j = gMSSLeaf.j;
         this.two_power_w = gMSSLeaf.two_power_w;
-        this.f4825w = gMSSLeaf.f4825w;
+        this.w = gMSSLeaf.w;
         this.steps = gMSSLeaf.steps;
         this.seed = Arrays.clone(gMSSLeaf.seed);
         this.privateKeyOTS = Arrays.clone(gMSSLeaf.privateKeyOTS);
@@ -115,8 +110,8 @@ public class GMSSLeaf {
     private void updateLeafCalc() {
         byte[] bArr = new byte[this.messDigestOTS.getDigestSize()];
         for (int i = 0; i < this.steps + 10000; i++) {
-            int i2 = this.f4823i;
-            if (i2 == this.keysize && this.f4824j == this.two_power_w - 1) {
+            int i2 = this.i;
+            if (i2 == this.keysize && this.j == this.two_power_w - 1) {
                 Digest digest = this.messDigestOTS;
                 byte[] bArr2 = this.concHashs;
                 digest.update(bArr2, 0, bArr2.length);
@@ -125,9 +120,9 @@ public class GMSSLeaf {
                 this.messDigestOTS.doFinal(bArr3, 0);
                 return;
             }
-            if (i2 == 0 || this.f4824j == this.two_power_w - 1) {
-                this.f4823i = i2 + 1;
-                this.f4824j = 0;
+            if (i2 == 0 || this.j == this.two_power_w - 1) {
+                this.i = i2 + 1;
+                this.j = 0;
                 this.privateKeyOTS = this.gmssRandom.nextSeed(this.seed);
             } else {
                 Digest digest2 = this.messDigestOTS;
@@ -135,17 +130,17 @@ public class GMSSLeaf {
                 digest2.update(bArr4, 0, bArr4.length);
                 this.privateKeyOTS = bArr;
                 this.messDigestOTS.doFinal(bArr, 0);
-                int i3 = this.f4824j + 1;
-                this.f4824j = i3;
+                int i3 = this.j + 1;
+                this.j = i3;
                 if (i3 == this.two_power_w - 1) {
                     byte[] bArr5 = this.privateKeyOTS;
                     byte[] bArr6 = this.concHashs;
                     int i4 = this.mdsize;
-                    System.arraycopy(bArr5, 0, bArr6, (this.f4823i - 1) * i4, i4);
+                    System.arraycopy(bArr5, 0, bArr6, (this.i - 1) * i4, i4);
                 }
             }
         }
-        throw new IllegalStateException("unable to updateLeaf in steps: " + this.steps + " " + this.f4823i + " " + this.f4824j);
+        throw new IllegalStateException("unable to updateLeaf in steps: " + this.steps + StringUtils.SPACE + this.i + StringUtils.SPACE + this.j);
     }
 
     public byte[] getLeaf() {
@@ -157,12 +152,12 @@ public class GMSSLeaf {
     }
 
     public int[] getStatInt() {
-        return new int[]{this.f4823i, this.f4824j, this.steps, this.f4825w};
+        return new int[]{this.i, this.j, this.steps, this.w};
     }
 
     void initLeafCalc(byte[] bArr) {
-        this.f4823i = 0;
-        this.f4824j = 0;
+        this.i = 0;
+        this.j = 0;
         byte[] bArr2 = new byte[this.mdsize];
         System.arraycopy(bArr, 0, bArr2, 0, this.seed.length);
         this.seed = this.gmssRandom.nextSeed(bArr2);
@@ -178,16 +173,16 @@ public class GMSSLeaf {
         StringBuilder sb;
         String str = "";
         for (int i = 0; i < 4; i++) {
-            str = str + getStatInt()[i] + " ";
+            str = str + getStatInt()[i] + StringUtils.SPACE;
         }
-        String string = str + " " + this.mdsize + " " + this.keysize + " " + this.two_power_w + " ";
+        String string = str + StringUtils.SPACE + this.mdsize + StringUtils.SPACE + this.keysize + StringUtils.SPACE + this.two_power_w + StringUtils.SPACE;
         byte[][] statByte = getStatByte();
         for (int i2 = 0; i2 < 4; i2++) {
             if (statByte[i2] != null) {
                 sb = new StringBuilder();
                 sb.append(string);
                 sb.append(new String(Hex.encode(statByte[i2])));
-                sb.append(" ");
+                sb.append(StringUtils.SPACE);
             } else {
                 sb = new StringBuilder();
                 sb.append(string);

@@ -1,17 +1,15 @@
 package com.google.android.gms.internal.mlkit_vision_barcode_bundled;
 
-import com.google.firebase.messaging.Constants;
 import java.nio.ByteBuffer;
 import java.nio.charset.Charset;
-import org.apache.commons.codec.CharEncoding;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class zzep {
     static final Charset zza;
     public static final byte[] zzb;
 
     static {
-        Charset.forName(CharEncoding.US_ASCII);
+        Charset.forName("US-ASCII");
         zza = Charset.forName("UTF-8");
         Charset.forName("ISO-8859-1");
         byte[] bArr = new byte[0];
@@ -40,6 +38,6 @@ public final class zzep {
         if (obj != null) {
             return obj;
         }
-        throw new NullPointerException(Constants.FirelogAnalytics.PARAM_MESSAGE_TYPE);
+        throw new NullPointerException("messageType");
     }
 }

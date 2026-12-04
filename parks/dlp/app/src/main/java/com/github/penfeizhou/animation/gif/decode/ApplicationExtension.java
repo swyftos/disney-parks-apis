@@ -1,9 +1,10 @@
 package com.github.penfeizhou.animation.gif.decode;
 
-import com.github.penfeizhou.animation.gif.p031io.GifReader;
+import com.fasterxml.jackson.dataformat.cbor.CBORConstants;
+import com.github.penfeizhou.animation.gif.io.GifReader;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class ApplicationExtension extends ExtensionBlock {
     public String identifier;
     public int loopCount = -1;
@@ -23,7 +24,7 @@ public class ApplicationExtension extends ExtensionBlock {
         String string = sb.toString();
         this.identifier = string;
         if ("NETSCAPE2.0".equals(string)) {
-            if ((gifReader.peek() & 255) == 3 && (gifReader.peek() & 255) == 1) {
+            if ((gifReader.peek() & CBORConstants.BYTE_BREAK) == 3 && (gifReader.peek() & CBORConstants.BYTE_BREAK) == 1) {
                 this.loopCount = gifReader.readUInt16();
             }
             while (!DataSubBlock.retrieve(gifReader).isTerminal()) {

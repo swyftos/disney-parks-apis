@@ -1,6 +1,6 @@
 package com.urbanairship.automation;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class R {
 
     public static final class anim {
@@ -20,9 +20,9 @@ public final class R {
         public static int airshipInAnimation = 0x7f040032;
         public static int airshipOutAnimation = 0x7f040033;
         public static int airshipPlaceholder = 0x7f040034;
-        public static int urbanAirshipButtonLayoutResourceId = 0x7f0405ad;
-        public static int urbanAirshipSeparatedSpaceWidth = 0x7f0405b1;
-        public static int urbanAirshipStackedSpaceHeight = 0x7f0405b2;
+        public static int urbanAirshipButtonLayoutResourceId = 0x7f0405ab;
+        public static int urbanAirshipSeparatedSpaceWidth = 0x7f0405af;
+        public static int urbanAirshipStackedSpaceHeight = 0x7f0405b0;
     }
 
     public static final class bool {
@@ -41,18 +41,18 @@ public final class R {
         public static int banner_pull = 0x7f0a0071;
         public static int body = 0x7f0a0078;
         public static int buttons = 0x7f0a0086;
-        public static int content_holder = 0x7f0a00ae;
-        public static int dismiss = 0x7f0a0103;
-        public static int footer = 0x7f0a0180;
-        public static int footer_holder = 0x7f0a0181;
-        public static int heading = 0x7f0a0194;
-        public static int media = 0x7f0a01e4;
-        public static int modal = 0x7f0a01f0;
-        public static int modal_content = 0x7f0a01f1;
-        public static int progress = 0x7f0a0254;
-        public static int ua_iam_banner_content_left_image = 0x7f0a02fe;
-        public static int ua_iam_modal_header_body_media = 0x7f0a02ff;
-        public static int web_view = 0x7f0a0327;
+        public static int content_holder = 0x7f0a00ad;
+        public static int dismiss = 0x7f0a0102;
+        public static int footer = 0x7f0a017f;
+        public static int footer_holder = 0x7f0a0180;
+        public static int heading = 0x7f0a0193;
+        public static int media = 0x7f0a01e3;
+        public static int modal = 0x7f0a01ef;
+        public static int modal_content = 0x7f0a01f0;
+        public static int progress = 0x7f0a0253;
+        public static int ua_iam_banner_content_left_image = 0x7f0a02fd;
+        public static int ua_iam_modal_header_body_media = 0x7f0a02fe;
+        public static int web_view = 0x7f0a0326;
     }
 
     public static final class integer {
@@ -169,7 +169,7 @@ public final class R {
         public static int UrbanAirshipInAppButtonLayout_urbanAirshipSeparatedSpaceWidth = 0x00000001;
         public static int UrbanAirshipInAppButtonLayout_urbanAirshipStackedSpaceHeight = 0x00000002;
         public static int[] AirshipEmbeddedView = {2130968625, 2130968626, 2130968627, 2130968628};
-        public static int[] UrbanAirshipInAppButtonLayout = {2130970029, 2130970033, 2130970034};
+        public static int[] UrbanAirshipInAppButtonLayout = {2130970027, 2130970031, 2130970032};
     }
 
     public static final class xml {

@@ -1,8 +1,6 @@
 package com.urbanairship.android.framework.proxy;
 
-import androidx.camera.video.AudioStats;
 import com.urbanairship.channel.AttributeEditor;
-import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonMap;
 import com.urbanairship.json.JsonValue;
 import java.util.Date;
@@ -10,11 +8,11 @@ import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes4.dex */
-@Metadata(m1835d1 = {"\u0000\u0012\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u001a\u0014\u0010\u0000\u001a\u00020\u0001*\u00020\u00022\u0006\u0010\u0003\u001a\u00020\u0004H\u0000¨\u0006\u0005"}, m1836d2 = {"applyOperation", "", "Lcom/urbanairship/android/framework/proxy/AttributeOperation;", "editor", "Lcom/urbanairship/channel/AttributeEditor;", "airship-framework-proxy_release"}, m1837k = 2, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@Metadata(d1 = {"\u0000\u0012\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u001a\u0014\u0010\u0000\u001a\u00020\u0001*\u00020\u00022\u0006\u0010\u0003\u001a\u00020\u0004H\u0000¨\u0006\u0005"}, d2 = {"applyOperation", "", "Lcom/urbanairship/android/framework/proxy/AttributeOperation;", "editor", "Lcom/urbanairship/channel/AttributeEditor;", "airship-framework-proxy_release"}, k = 2, mv = {1, 9, 0}, xi = 48)
 public final class AttributeOperationKt {
 
-    @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
     public /* synthetic */ class WhenMappings {
         public static final /* synthetic */ int[] $EnumSwitchMapping$0;
         public static final /* synthetic */ int[] $EnumSwitchMapping$1;
@@ -51,16 +49,16 @@ public final class AttributeOperationKt {
         }
     }
 
-    public static final void applyOperation(@NotNull AttributeOperation attributeOperation, @NotNull AttributeEditor editor) throws JsonException {
+    public static final void applyOperation(@NotNull AttributeOperation attributeOperation, @NotNull AttributeEditor attributeEditor) {
         Intrinsics.checkNotNullParameter(attributeOperation, "<this>");
-        Intrinsics.checkNotNullParameter(editor, "editor");
+        Intrinsics.checkNotNullParameter(attributeEditor, "editor");
         int i = WhenMappings.$EnumSwitchMapping$1[attributeOperation.getAction().ordinal()];
         if (i == 1) {
             if (attributeOperation.getInstanceId() == null) {
-                editor.removeAttribute(attributeOperation.getAttribute());
+                attributeEditor.removeAttribute(attributeOperation.getAttribute());
                 return;
             } else {
-                editor.removeAttribute(attributeOperation.getAttribute(), attributeOperation.getInstanceId());
+                attributeEditor.removeAttribute(attributeOperation.getAttribute(), attributeOperation.getInstanceId());
                 return;
             }
         }
@@ -76,7 +74,7 @@ public final class AttributeOperationKt {
             String attribute = attributeOperation.getAttribute();
             JsonValue value = attributeOperation.getValue();
             if (value != null) {
-                editor.setAttribute(attribute, new Date(value.getLong(0L)));
+                attributeEditor.setAttribute(attribute, new Date(value.getLong(0L)));
                 return;
             }
             throw new IllegalArgumentException("Required value was null.");
@@ -87,7 +85,7 @@ public final class AttributeOperationKt {
             if (value2 != null) {
                 String strRequireString = value2.requireString();
                 Intrinsics.checkNotNullExpressionValue(strRequireString, "requireString(...)");
-                editor.setAttribute(attribute2, strRequireString);
+                attributeEditor.setAttribute(attribute2, strRequireString);
                 return;
             }
             throw new IllegalArgumentException("Required value was null.");
@@ -96,7 +94,7 @@ public final class AttributeOperationKt {
             String attribute3 = attributeOperation.getAttribute();
             JsonValue value3 = attributeOperation.getValue();
             if (value3 != null) {
-                editor.setAttribute(attribute3, value3.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                attributeEditor.setAttribute(attribute3, value3.getDouble(0.0d));
                 return;
             }
             throw new IllegalArgumentException("Required value was null.");
@@ -114,7 +112,7 @@ public final class AttributeOperationKt {
         if (value4 != null) {
             JsonMap jsonMapRequireMap = value4.requireMap();
             Intrinsics.checkNotNullExpressionValue(jsonMapRequireMap, "requireMap(...)");
-            editor.setAttribute(attribute4, instanceId, expiry, jsonMapRequireMap);
+            attributeEditor.setAttribute(attribute4, instanceId, expiry, jsonMapRequireMap);
             return;
         }
         throw new IllegalArgumentException("Required value was null.");

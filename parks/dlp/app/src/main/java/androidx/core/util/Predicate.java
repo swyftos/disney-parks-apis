@@ -3,7 +3,7 @@ package androidx.core.util;
 import android.annotation.SuppressLint;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @SuppressLint({"UnknownNullness"})
 public interface Predicate<T> {
     boolean test(T t);
@@ -42,8 +42,7 @@ public interface Predicate<T> {
     }
 
     @SuppressLint({"MissingNullability"})
-    /* JADX INFO: renamed from: or */
-    default Predicate<T> m133or(@SuppressLint({"MissingNullability"}) final Predicate<? super T> predicate) {
+    default Predicate<T> or(@SuppressLint({"MissingNullability"}) final Predicate<? super T> predicate) {
         Objects.requireNonNull(predicate);
         return new Predicate() { // from class: androidx.core.util.Predicate$$ExternalSyntheticLambda0
             @Override // androidx.core.util.Predicate

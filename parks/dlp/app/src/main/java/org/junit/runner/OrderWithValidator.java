@@ -6,7 +6,7 @@ import org.junit.FixMethodOrder;
 import org.junit.runners.model.TestClass;
 import org.junit.validator.AnnotationValidator;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class OrderWithValidator extends AnnotationValidator {
     @Override // org.junit.validator.AnnotationValidator
     public List<Exception> validateAnnotatedClass(TestClass testClass) {

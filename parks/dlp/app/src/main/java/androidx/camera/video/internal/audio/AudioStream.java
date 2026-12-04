@@ -6,7 +6,7 @@ import com.google.auto.value.AutoValue;
 import java.nio.ByteBuffer;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public interface AudioStream {
 
     public interface AudioStreamCallback {
@@ -32,8 +32,7 @@ public interface AudioStream {
         public abstract long getTimestampNs();
 
         @NonNull
-        /* JADX INFO: renamed from: of */
-        public static PacketInfo m85of(int i, long j) {
+        public static PacketInfo of(int i, long j) {
             return new AutoValue_AudioStream_PacketInfo(i, j);
         }
     }

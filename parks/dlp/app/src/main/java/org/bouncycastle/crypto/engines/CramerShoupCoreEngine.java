@@ -13,7 +13,7 @@ import org.bouncycastle.crypto.params.ParametersWithRandom;
 import org.bouncycastle.util.BigIntegers;
 import org.bouncycastle.util.Strings;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class CramerShoupCoreEngine {
     private static final BigInteger ONE = BigInteger.valueOf(1);
     private boolean forEncryption;
@@ -103,8 +103,8 @@ public class CramerShoupCoreEngine {
                 byte[] bArr2 = new byte[h.getDigestSize()];
                 h.doFinal(bArr2, 0);
                 BigInteger bigInteger = new BigInteger(1, bArr2);
-                if (cramerShoupCiphertext.f4351v.equals(cramerShoupCiphertext.f4349u1.modPow(cramerShoupPrivateKeyParameters.getX1().add(cramerShoupPrivateKeyParameters.getY1().multiply(bigInteger)), p).multiply(cramerShoupCiphertext.f4350u2.modPow(cramerShoupPrivateKeyParameters.getX2().add(cramerShoupPrivateKeyParameters.getY2().multiply(bigInteger)), p)).mod(p))) {
-                    return cramerShoupCiphertext.f4348e.multiply(cramerShoupCiphertext.f4349u1.modPow(cramerShoupPrivateKeyParameters.getZ(), p).modInverse(p)).mod(p);
+                if (cramerShoupCiphertext.v.equals(cramerShoupCiphertext.u1.modPow(cramerShoupPrivateKeyParameters.getX1().add(cramerShoupPrivateKeyParameters.getY1().multiply(bigInteger)), p).multiply(cramerShoupCiphertext.u2.modPow(cramerShoupPrivateKeyParameters.getX2().add(cramerShoupPrivateKeyParameters.getY2().multiply(bigInteger)), p)).mod(p))) {
+                    return cramerShoupCiphertext.e.multiply(cramerShoupCiphertext.u1.modPow(cramerShoupPrivateKeyParameters.getZ(), p).modInverse(p)).mod(p);
                 }
                 throw new CramerShoupCiphertextException("Sorry, that ciphertext is not correct");
             }

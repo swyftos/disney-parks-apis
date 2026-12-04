@@ -8,14 +8,12 @@ import androidx.room.Index;
 import ch.qos.logback.core.CoreConstants;
 import com.urbanairship.json.JsonPredicate;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @Entity(foreignKeys = {@ForeignKey(childColumns = {"parentScheduleId"}, entity = ScheduleEntity.class, onDelete = 5, parentColumns = {"scheduleId"})}, indices = {@Index({"parentScheduleId"})}, tableName = "triggers")
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class TriggerEntity {
     public double goal;
-
-    /* JADX INFO: renamed from: id */
-    int f3749id;
+    int id;
     public boolean isCancellation;
     public JsonPredicate jsonPredicate;
     public String parentScheduleId;
@@ -24,6 +22,6 @@ public class TriggerEntity {
 
     @Ignore
     public String toString() {
-        return "TriggerEntity{id=" + this.f3749id + ", triggerType=" + this.triggerType + ", goal=" + this.goal + ", jsonPredicate=" + this.jsonPredicate + ", isCancellation=" + this.isCancellation + ", progress=" + this.progress + ", parentScheduleId='" + this.parentScheduleId + CoreConstants.SINGLE_QUOTE_CHAR + '}';
+        return "TriggerEntity{id=" + this.id + ", triggerType=" + this.triggerType + ", goal=" + this.goal + ", jsonPredicate=" + this.jsonPredicate + ", isCancellation=" + this.isCancellation + ", progress=" + this.progress + ", parentScheduleId='" + this.parentScheduleId + CoreConstants.SINGLE_QUOTE_CHAR + CoreConstants.CURLY_RIGHT;
     }
 }

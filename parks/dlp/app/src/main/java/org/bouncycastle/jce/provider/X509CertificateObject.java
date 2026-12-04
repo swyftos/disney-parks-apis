@@ -61,19 +61,17 @@ import org.bouncycastle.util.Integers;
 import org.bouncycastle.util.Strings;
 import org.bouncycastle.util.encoders.Hex;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class X509CertificateObject extends X509Certificate implements PKCS12BagAttributeCarrier {
     private PKCS12BagAttributeCarrier attrCarrier = new PKCS12BagAttributeCarrierImpl();
     private BasicConstraints basicConstraints;
-
-    /* JADX INFO: renamed from: c */
-    private Certificate f4667c;
+    private Certificate c;
     private int hashValue;
     private boolean hashValueSet;
     private boolean[] keyUsage;
 
     public X509CertificateObject(Certificate certificate) throws CertificateParsingException {
-        this.f4667c = certificate;
+        this.c = certificate;
         try {
             byte[] extensionBytes = getExtensionBytes("2.5.29.19");
             if (extensionBytes != null) {
@@ -118,10 +116,10 @@ public class X509CertificateObject extends X509Certificate implements PKCS12BagA
     }
 
     private void checkSignature(PublicKey publicKey, Signature signature) throws SignatureException, InvalidKeyException, CertificateException {
-        if (!isAlgIdEqual(this.f4667c.getSignatureAlgorithm(), this.f4667c.getTBSCertificate().getSignature())) {
+        if (!isAlgIdEqual(this.c.getSignatureAlgorithm(), this.c.getTBSCertificate().getSignature())) {
             throw new CertificateException("signature algorithm in TBS cert not same as outer cert");
         }
-        X509SignatureUtil.setSignatureParameters(signature, this.f4667c.getSignatureAlgorithm().getParameters());
+        X509SignatureUtil.setSignatureParameters(signature, this.c.getSignatureAlgorithm().getParameters());
         signature.initVerify(publicKey);
         signature.update(getTBSCertificate());
         if (!signature.verify(getSignature())) {
@@ -188,7 +186,7 @@ public class X509CertificateObject extends X509Certificate implements PKCS12BagA
 
     private byte[] getExtensionBytes(String str) {
         Extension extension;
-        Extensions extensions = this.f4667c.getTBSCertificate().getExtensions();
+        Extensions extensions = this.c.getTBSCertificate().getExtensions();
         if (extensions == null || (extension = extensions.getExtension(new ASN1ObjectIdentifier(str))) == null) {
             return null;
         }
@@ -216,12 +214,12 @@ public class X509CertificateObject extends X509Certificate implements PKCS12BagA
     @Override // java.security.cert.X509Certificate
     public void checkValidity(Date date) throws CertificateNotYetValidException, CertificateExpiredException {
         if (date.getTime() > getNotAfter().getTime()) {
-            throw new CertificateExpiredException("certificate expired on " + this.f4667c.getEndDate().getTime());
+            throw new CertificateExpiredException("certificate expired on " + this.c.getEndDate().getTime());
         }
         if (date.getTime() >= getNotBefore().getTime()) {
             return;
         }
-        throw new CertificateNotYetValidException("certificate not valid till " + this.f4667c.getStartDate().getTime());
+        throw new CertificateNotYetValidException("certificate not valid till " + this.c.getStartDate().getTime());
     }
 
     @Override // java.security.cert.Certificate
@@ -267,7 +265,7 @@ public class X509CertificateObject extends X509Certificate implements PKCS12BagA
             return null;
         }
         HashSet hashSet = new HashSet();
-        Extensions extensions = this.f4667c.getTBSCertificate().getExtensions();
+        Extensions extensions = this.c.getTBSCertificate().getExtensions();
         if (extensions == null) {
             return null;
         }
@@ -284,7 +282,7 @@ public class X509CertificateObject extends X509Certificate implements PKCS12BagA
     @Override // java.security.cert.Certificate
     public byte[] getEncoded() throws CertificateEncodingException {
         try {
-            return this.f4667c.getEncoded(ASN1Encoding.DER);
+            return this.c.getEncoded(ASN1Encoding.DER);
         } catch (IOException e) {
             throw new CertificateEncodingException(e.toString());
         }
@@ -311,7 +309,7 @@ public class X509CertificateObject extends X509Certificate implements PKCS12BagA
     @Override // java.security.cert.X509Extension
     public byte[] getExtensionValue(String str) {
         Extension extension;
-        Extensions extensions = this.f4667c.getTBSCertificate().getExtensions();
+        Extensions extensions = this.c.getTBSCertificate().getExtensions();
         if (extensions == null || (extension = extensions.getExtension(new ASN1ObjectIdentifier(str))) == null) {
             return null;
         }
@@ -329,12 +327,12 @@ public class X509CertificateObject extends X509Certificate implements PKCS12BagA
 
     @Override // java.security.cert.X509Certificate
     public Principal getIssuerDN() {
-        return new X509Principal(this.f4667c.getIssuer());
+        return new X509Principal(this.c.getIssuer());
     }
 
     @Override // java.security.cert.X509Certificate
     public boolean[] getIssuerUniqueID() {
-        DERBitString issuerUniqueId = this.f4667c.getTBSCertificate().getIssuerUniqueId();
+        DERBitString issuerUniqueId = this.c.getTBSCertificate().getIssuerUniqueId();
         if (issuerUniqueId == null) {
             return null;
         }
@@ -350,7 +348,7 @@ public class X509CertificateObject extends X509Certificate implements PKCS12BagA
     @Override // java.security.cert.X509Certificate
     public X500Principal getIssuerX500Principal() {
         try {
-            return new X500Principal(this.f4667c.getIssuer().getEncoded());
+            return new X500Principal(this.c.getIssuer().getEncoded());
         } catch (IOException unused) {
             throw new IllegalStateException("can't encode issuer DN");
         }
@@ -367,7 +365,7 @@ public class X509CertificateObject extends X509Certificate implements PKCS12BagA
             return null;
         }
         HashSet hashSet = new HashSet();
-        Extensions extensions = this.f4667c.getTBSCertificate().getExtensions();
+        Extensions extensions = this.c.getTBSCertificate().getExtensions();
         if (extensions == null) {
             return null;
         }
@@ -383,18 +381,18 @@ public class X509CertificateObject extends X509Certificate implements PKCS12BagA
 
     @Override // java.security.cert.X509Certificate
     public Date getNotAfter() {
-        return this.f4667c.getEndDate().getDate();
+        return this.c.getEndDate().getDate();
     }
 
     @Override // java.security.cert.X509Certificate
     public Date getNotBefore() {
-        return this.f4667c.getStartDate().getDate();
+        return this.c.getStartDate().getDate();
     }
 
     @Override // java.security.cert.Certificate
     public PublicKey getPublicKey() {
         try {
-            return BouncyCastleProvider.getPublicKey(this.f4667c.getSubjectPublicKeyInfo());
+            return BouncyCastleProvider.getPublicKey(this.c.getSubjectPublicKeyInfo());
         } catch (IOException unused) {
             return null;
         }
@@ -402,12 +400,12 @@ public class X509CertificateObject extends X509Certificate implements PKCS12BagA
 
     @Override // java.security.cert.X509Certificate
     public BigInteger getSerialNumber() {
-        return this.f4667c.getSerialNumber().getValue();
+        return this.c.getSerialNumber().getValue();
     }
 
     @Override // java.security.cert.X509Certificate
     public String getSigAlgName() {
-        Provider provider = Security.getProvider("BC");
+        Provider provider = Security.getProvider(BouncyCastleProvider.PROVIDER_NAME);
         if (provider != null) {
             String property = provider.getProperty("Alg.Alias.Signature." + getSigAlgOID());
             if (property != null) {
@@ -426,14 +424,14 @@ public class X509CertificateObject extends X509Certificate implements PKCS12BagA
 
     @Override // java.security.cert.X509Certificate
     public String getSigAlgOID() {
-        return this.f4667c.getSignatureAlgorithm().getAlgorithm().getId();
+        return this.c.getSignatureAlgorithm().getAlgorithm().getId();
     }
 
     @Override // java.security.cert.X509Certificate
     public byte[] getSigAlgParams() {
-        if (this.f4667c.getSignatureAlgorithm().getParameters() != null) {
+        if (this.c.getSignatureAlgorithm().getParameters() != null) {
             try {
-                return this.f4667c.getSignatureAlgorithm().getParameters().toASN1Primitive().getEncoded(ASN1Encoding.DER);
+                return this.c.getSignatureAlgorithm().getParameters().toASN1Primitive().getEncoded(ASN1Encoding.DER);
             } catch (IOException unused) {
             }
         }
@@ -442,7 +440,7 @@ public class X509CertificateObject extends X509Certificate implements PKCS12BagA
 
     @Override // java.security.cert.X509Certificate
     public byte[] getSignature() {
-        return this.f4667c.getSignature().getOctets();
+        return this.c.getSignature().getOctets();
     }
 
     @Override // java.security.cert.X509Certificate
@@ -452,12 +450,12 @@ public class X509CertificateObject extends X509Certificate implements PKCS12BagA
 
     @Override // java.security.cert.X509Certificate
     public Principal getSubjectDN() {
-        return new X509Principal(this.f4667c.getSubject());
+        return new X509Principal(this.c.getSubject());
     }
 
     @Override // java.security.cert.X509Certificate
     public boolean[] getSubjectUniqueID() {
-        DERBitString subjectUniqueId = this.f4667c.getTBSCertificate().getSubjectUniqueId();
+        DERBitString subjectUniqueId = this.c.getTBSCertificate().getSubjectUniqueId();
         if (subjectUniqueId == null) {
             return null;
         }
@@ -473,7 +471,7 @@ public class X509CertificateObject extends X509Certificate implements PKCS12BagA
     @Override // java.security.cert.X509Certificate
     public X500Principal getSubjectX500Principal() {
         try {
-            return new X500Principal(this.f4667c.getSubject().getEncoded());
+            return new X500Principal(this.c.getSubject().getEncoded());
         } catch (IOException unused) {
             throw new IllegalStateException("can't encode issuer DN");
         }
@@ -482,7 +480,7 @@ public class X509CertificateObject extends X509Certificate implements PKCS12BagA
     @Override // java.security.cert.X509Certificate
     public byte[] getTBSCertificate() throws CertificateEncodingException {
         try {
-            return this.f4667c.getTBSCertificate().getEncoded(ASN1Encoding.DER);
+            return this.c.getTBSCertificate().getEncoded(ASN1Encoding.DER);
         } catch (IOException e) {
             throw new CertificateEncodingException(e.toString());
         }
@@ -490,13 +488,13 @@ public class X509CertificateObject extends X509Certificate implements PKCS12BagA
 
     @Override // java.security.cert.X509Certificate
     public int getVersion() {
-        return this.f4667c.getVersionNumber();
+        return this.c.getVersionNumber();
     }
 
     @Override // java.security.cert.X509Extension
     public boolean hasUnsupportedCriticalExtension() {
         Extensions extensions;
-        if (getVersion() != 3 || (extensions = this.f4667c.getTBSCertificate().getExtensions()) == null) {
+        if (getVersion() != 3 || (extensions = this.c.getTBSCertificate().getExtensions()) == null) {
             return false;
         }
         Enumeration enumerationOids = extensions.oids();
@@ -569,7 +567,7 @@ public class X509CertificateObject extends X509Certificate implements PKCS12BagA
             stringBuffer.append(strLineSeparator);
             i += 20;
         }
-        Extensions extensions = this.f4667c.getTBSCertificate().getExtensions();
+        Extensions extensions = this.c.getTBSCertificate().getExtensions();
         if (extensions != null) {
             Enumeration enumerationOids = extensions.oids();
             if (enumerationOids.hasMoreElements()) {
@@ -620,9 +618,9 @@ public class X509CertificateObject extends X509Certificate implements PKCS12BagA
     @Override // java.security.cert.Certificate
     public final void verify(PublicKey publicKey) throws SignatureException, NoSuchAlgorithmException, InvalidKeyException, CertificateException, NoSuchProviderException {
         Signature signature;
-        String signatureName = X509SignatureUtil.getSignatureName(this.f4667c.getSignatureAlgorithm());
+        String signatureName = X509SignatureUtil.getSignatureName(this.c.getSignatureAlgorithm());
         try {
-            signature = Signature.getInstance(signatureName, "BC");
+            signature = Signature.getInstance(signatureName, BouncyCastleProvider.PROVIDER_NAME);
         } catch (Exception unused) {
             signature = Signature.getInstance(signatureName);
         }
@@ -631,13 +629,13 @@ public class X509CertificateObject extends X509Certificate implements PKCS12BagA
 
     @Override // java.security.cert.Certificate
     public final void verify(PublicKey publicKey, String str) throws SignatureException, NoSuchAlgorithmException, InvalidKeyException, CertificateException, NoSuchProviderException {
-        String signatureName = X509SignatureUtil.getSignatureName(this.f4667c.getSignatureAlgorithm());
+        String signatureName = X509SignatureUtil.getSignatureName(this.c.getSignatureAlgorithm());
         checkSignature(publicKey, str != null ? Signature.getInstance(signatureName, str) : Signature.getInstance(signatureName));
     }
 
     @Override // java.security.cert.X509Certificate, java.security.cert.Certificate
     public final void verify(PublicKey publicKey, Provider provider) throws SignatureException, NoSuchAlgorithmException, InvalidKeyException, CertificateException {
-        String signatureName = X509SignatureUtil.getSignatureName(this.f4667c.getSignatureAlgorithm());
+        String signatureName = X509SignatureUtil.getSignatureName(this.c.getSignatureAlgorithm());
         checkSignature(publicKey, provider != null ? Signature.getInstance(signatureName, provider) : Signature.getInstance(signatureName));
     }
 }

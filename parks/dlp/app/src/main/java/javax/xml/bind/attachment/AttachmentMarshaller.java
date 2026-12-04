@@ -2,7 +2,7 @@ package javax.xml.bind.attachment;
 
 import javax.activation.DataHandler;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class AttachmentMarshaller {
     public abstract String addMtomAttachment(DataHandler dataHandler, String str, String str2);
 

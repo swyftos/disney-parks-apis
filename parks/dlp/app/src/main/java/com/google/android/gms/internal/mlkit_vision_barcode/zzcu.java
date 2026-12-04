@@ -1,13 +1,11 @@
 package com.google.android.gms.internal.mlkit_vision_barcode;
 
-import com.google.mlkit.common.sdkinternal.OptionalModuleUtils;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
 import java.io.Serializable;
 import java.util.Map;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class zzcu implements Map, Serializable {
     private transient zzcv zza;
     private transient zzcv zzb;
@@ -17,8 +15,8 @@ public abstract class zzcu implements Map, Serializable {
     }
 
     public static zzcu zzc(Object obj, Object obj2) {
-        zzby.zzb("optional-module-barcode", OptionalModuleUtils.BARCODE_MODULE_ID);
-        return zzdp.zzg(1, new Object[]{"optional-module-barcode", OptionalModuleUtils.BARCODE_MODULE_ID}, null);
+        zzby.zzb("optional-module-barcode", "com.google.android.gms.vision.barcode");
+        return zzdp.zzg(1, new Object[]{"optional-module-barcode", "com.google.android.gms.vision.barcode"}, null);
     }
 
     @Override // java.util.Map
@@ -102,7 +100,7 @@ public abstract class zzcu implements Map, Serializable {
 
     public final String toString() {
         int size = size();
-        zzby.zza(size, TCEventPropertiesNames.TCP_SIZE);
+        zzby.zza(size, "size");
         StringBuilder sb = new StringBuilder((int) Math.min(((long) size) * 8, 1073741824L));
         sb.append('{');
         boolean z = true;

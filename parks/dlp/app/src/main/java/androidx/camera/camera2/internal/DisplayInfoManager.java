@@ -9,16 +9,15 @@ import androidx.annotation.NonNull;
 import androidx.camera.camera2.internal.compat.workaround.DisplaySizeCorrector;
 import androidx.camera.camera2.internal.compat.workaround.MaxPreviewSize;
 import androidx.camera.core.internal.utils.SizeUtil;
-import androidx.media3.extractor.p007ts.PsExtractor;
-import com.contentsquare.android.api.Currencies;
+import androidx.media3.extractor.ts.PsExtractor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class DisplayInfoManager {
     private static volatile DisplayInfoManager sInstance;
     private final DisplayManager mDisplayManager;
     private static final Size MAX_PREVIEW_SIZE = new Size(1920, 1080);
-    private static final Size ABNORMAL_DISPLAY_SIZE_THRESHOLD = new Size(Currencies.GTQ, PsExtractor.VIDEO_STREAM_MASK);
-    private static final Size FALLBACK_DISPLAY_SIZE = new Size(640, Currencies.MUR);
+    private static final Size ABNORMAL_DISPLAY_SIZE_THRESHOLD = new Size(320, PsExtractor.VIDEO_STREAM_MASK);
+    private static final Size FALLBACK_DISPLAY_SIZE = new Size(640, 480);
     private static final Object INSTANCE_LOCK = new Object();
     private volatile Size mPreviewSize = null;
     private final MaxPreviewSize mMaxPreviewSize = new MaxPreviewSize();

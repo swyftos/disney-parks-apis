@@ -11,17 +11,15 @@ import com.urbanairship.UALog;
 import com.urbanairship.json.JsonException;
 import java.util.UUID;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class AirshipWorker extends ListenableWorker {
     public AirshipWorker(@NonNull Context context, @NonNull WorkerParameters workerParameters) {
         super(context, workerParameters);
     }
 
-    @Override // androidx.work.ListenableWorker
     @NonNull
     public ListenableFuture<ListenableWorker.Result> startWork() {
         return CallbackToFutureAdapter.getFuture(new CallbackToFutureAdapter.Resolver() { // from class: com.urbanairship.job.AirshipWorker$$ExternalSyntheticLambda0
-            @Override // androidx.concurrent.futures.CallbackToFutureAdapter.Resolver
             public final Object attachCompleter(CallbackToFutureAdapter.Completer completer) {
                 return this.f$0.lambda$startWork$1(completer);
             }
@@ -36,9 +34,8 @@ public class AirshipWorker extends ListenableWorker {
         }
         UUID id = getId();
         int runAttemptCount = getRunAttemptCount();
-        UALog.m1751v("Running job: %s, work Id: %s run attempt: %s", jobInfo, id, Integer.valueOf(runAttemptCount));
+        UALog.v("Running job: %s, work Id: %s run attempt: %s", new Object[]{jobInfo, id, Integer.valueOf(runAttemptCount)});
         JobDispatcher.shared(getApplicationContext()).onStartJob(jobInfo, runAttemptCount, new Consumer() { // from class: com.urbanairship.job.AirshipWorker$$ExternalSyntheticLambda1
-            @Override // androidx.core.util.Consumer
             public final void accept(Object obj) {
                 AirshipWorker.lambda$startWork$0(completer, (JobResult) obj);
             }
@@ -46,8 +43,8 @@ public class AirshipWorker extends ListenableWorker {
         return jobInfo;
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.job.AirshipWorker$1 */
-    static /* synthetic */ class C53891 {
+    /* JADX INFO: renamed from: com.urbanairship.job.AirshipWorker$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$urbanairship$job$JobResult;
 
         static {
@@ -70,7 +67,7 @@ public class AirshipWorker extends ListenableWorker {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ void lambda$startWork$0(CallbackToFutureAdapter.Completer completer, JobResult jobResult) {
-        int i = C53891.$SwitchMap$com$urbanairship$job$JobResult[jobResult.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$urbanairship$job$JobResult[jobResult.ordinal()];
         if (i == 1) {
             completer.set(ListenableWorker.Result.retry());
         } else {
@@ -89,7 +86,7 @@ public class AirshipWorker extends ListenableWorker {
         try {
             return WorkUtils.convertToJobInfo(getInputData());
         } catch (JsonException e) {
-            UALog.m1746e(e, "Failed to parse jobInfo.", new Object[0]);
+            UALog.e(e, "Failed to parse jobInfo.", new Object[0]);
             return null;
         }
     }

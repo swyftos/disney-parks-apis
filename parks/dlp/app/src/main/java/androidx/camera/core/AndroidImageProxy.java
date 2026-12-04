@@ -6,7 +6,7 @@ import android.media.Image;
 import androidx.camera.core.impl.TagBundle;
 import java.nio.ByteBuffer;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class AndroidImageProxy implements ImageProxy {
     private final Image mImage;
     private final ImageInfo mImageInfo;

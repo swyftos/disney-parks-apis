@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.UUID;
 import kotlinx.coroutines.flow.Flow;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @SuppressLint({"AddedAbstractMethod"})
 public abstract class WorkManager {
 

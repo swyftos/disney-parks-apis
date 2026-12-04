@@ -1,6 +1,5 @@
 package org.bouncycastle.crypto.examples;
 
-import androidx.autofill.HintConstants;
 import java.io.PrintStream;
 import java.math.BigInteger;
 import java.security.SecureRandom;
@@ -13,7 +12,7 @@ import org.bouncycastle.crypto.agreement.jpake.JPAKERound2Payload;
 import org.bouncycastle.crypto.agreement.jpake.JPAKERound3Payload;
 import org.bouncycastle.crypto.digests.SHA256Digest;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class JPAKEExample {
     private static BigInteger deriveSessionKey(BigInteger bigInteger) {
         SHA256Digest sHA256Digest = new SHA256Digest();
@@ -41,11 +40,11 @@ public class JPAKEExample {
         printStream.println(sb.toString());
         printStream.println("g^{q} mod p = " + g.modPow(q, p).toString(16));
         printStream.println("");
-        printStream.println("(Secret passwords used by Alice and Bob: \"" + HintConstants.AUTOFILL_HINT_PASSWORD + "\" and \"" + HintConstants.AUTOFILL_HINT_PASSWORD + "\")\n");
+        printStream.println("(Secret passwords used by Alice and Bob: \"password\" and \"password\")\n");
         SHA256Digest sHA256Digest = new SHA256Digest();
         SecureRandom secureRandom = new SecureRandom();
-        JPAKEParticipant jPAKEParticipant = new JPAKEParticipant("alice", HintConstants.AUTOFILL_HINT_PASSWORD.toCharArray(), jPAKEPrimeOrderGroup, sHA256Digest, secureRandom);
-        JPAKEParticipant jPAKEParticipant2 = new JPAKEParticipant("bob", HintConstants.AUTOFILL_HINT_PASSWORD.toCharArray(), jPAKEPrimeOrderGroup, sHA256Digest, secureRandom);
+        JPAKEParticipant jPAKEParticipant = new JPAKEParticipant("alice", "password".toCharArray(), jPAKEPrimeOrderGroup, sHA256Digest, secureRandom);
+        JPAKEParticipant jPAKEParticipant2 = new JPAKEParticipant("bob", "password".toCharArray(), jPAKEPrimeOrderGroup, sHA256Digest, secureRandom);
         JPAKERound1Payload jPAKERound1PayloadCreateRound1PayloadToSend = jPAKEParticipant.createRound1PayloadToSend();
         JPAKERound1Payload jPAKERound1PayloadCreateRound1PayloadToSend2 = jPAKEParticipant2.createRound1PayloadToSend();
         printStream.println("************ Round 1 **************");

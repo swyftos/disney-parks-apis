@@ -1,6 +1,6 @@
 package javax.xml.bind.annotation.adapters;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class XmlAdapter<ValueType, BoundType> {
     public abstract ValueType marshal(BoundType boundtype) throws Exception;
 

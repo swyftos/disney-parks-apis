@@ -7,12 +7,14 @@ import android.content.Context;
 import android.database.Cursor;
 import android.net.Uri;
 import androidx.lifecycle.DefaultLifecycleObserver;
+import androidx.lifecycle.Lifecycle;
 import androidx.lifecycle.LifecycleOwner;
-import androidx.lifecycle.LifecycleRegistry;
+import ch.qos.logback.core.CoreConstants;
+import com.ReactNativeBlobUtil.ReactNativeBlobUtilConst;
 import com.contentsquare.android.Contentsquare;
-import com.contentsquare.android.sdk.C2556M;
-import com.contentsquare.android.sdk.C2559M2;
-import com.contentsquare.android.sdk.C2566N;
+import com.contentsquare.android.sdk.M;
+import com.contentsquare.android.sdk.M2;
+import com.contentsquare.android.sdk.N;
 import kotlin.Lazy;
 import kotlin.LazyKt;
 import kotlin.Metadata;
@@ -22,101 +24,96 @@ import kotlin.jvm.internal.Lambda;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes2.dex */
-@Metadata(m1835d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0016\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003¨\u0006\u0004"}, m1836d2 = {"Lcom/contentsquare/android/internal/features/initialize/AutoStart;", "Landroid/content/ContentProvider;", "<init>", "()V", "library_release"}, m1837k = 1, m1838mv = {1, 8, 0})
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0016\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003¨\u0006\u0004"}, d2 = {"Lcom/contentsquare/android/internal/features/initialize/AutoStart;", "Landroid/content/ContentProvider;", "<init>", "()V", "library_release"}, k = 1, mv = {1, 8, 0})
 public class AutoStart extends ContentProvider {
 
-    /* JADX INFO: renamed from: a */
     @NotNull
-    public final Lazy f1286a = LazyKt.lazy(new C2423a());
+    public final Lazy a = LazyKt.lazy(new a());
 
-    /* JADX INFO: renamed from: b */
     @NotNull
-    public final AutoStart$lifecycleObserver$1 f1287b = new DefaultLifecycleObserver() { // from class: com.contentsquare.android.internal.features.initialize.AutoStart$lifecycleObserver$1
-        @Override // androidx.lifecycle.DefaultLifecycleObserver
-        public final void onCreate(@NotNull LifecycleOwner owner) {
-            Intrinsics.checkNotNullParameter(owner, "owner");
-            Context context = this.f1289a.getContext();
-            if (context == null || !C2556M.m980a(context)) {
+    public final AutoStart$lifecycleObserver$1 b = new DefaultLifecycleObserver() { // from class: com.contentsquare.android.internal.features.initialize.AutoStart$lifecycleObserver$1
+        public final void onCreate(@NotNull LifecycleOwner lifecycleOwner) {
+            Intrinsics.checkNotNullParameter(lifecycleOwner, "owner");
+            Context context = this.a.getContext();
+            if (context == null || !M.a(context)) {
                 return;
             }
             Contentsquare.start(context);
         }
     };
 
-    /* JADX INFO: renamed from: com.contentsquare.android.internal.features.initialize.AutoStart$a */
-    public static final class C2423a extends Lambda implements Function0<C2566N> {
-        public C2423a() {
+    public static final class a extends Lambda implements Function0<N> {
+        public a() {
             super(0);
         }
 
-        @Override // kotlin.jvm.functions.Function0
-        public final C2566N invoke() {
+        public final Object invoke() {
             Context context = AutoStart.this.getContext();
             if (context == null) {
                 return null;
             }
-            return new C2566N(context);
+            return new N(context);
         }
     }
 
     @Override // android.content.ContentProvider
     public final int delete(@NotNull Uri uri, @Nullable String str, @Nullable String[] strArr) {
-        Intrinsics.checkNotNullParameter(uri, "uri");
+        Intrinsics.checkNotNullParameter(uri, ReactNativeBlobUtilConst.DATA_ENCODE_URI);
         return 0;
     }
 
     @Override // android.content.ContentProvider
     @Nullable
     public final String getType(@NotNull Uri uri) {
-        Intrinsics.checkNotNullParameter(uri, "uri");
+        Intrinsics.checkNotNullParameter(uri, ReactNativeBlobUtilConst.DATA_ENCODE_URI);
         return null;
     }
 
     @Override // android.content.ContentProvider
     @Nullable
     public final Uri insert(@NotNull Uri uri, @Nullable ContentValues contentValues) {
-        Intrinsics.checkNotNullParameter(uri, "uri");
+        Intrinsics.checkNotNullParameter(uri, ReactNativeBlobUtilConst.DATA_ENCODE_URI);
         return null;
     }
 
     @Override // android.content.ContentProvider
     public final boolean onCreate() {
-        C2566N c2566n = (C2566N) this.f1286a.getValue();
-        if (c2566n != null) {
-            LifecycleRegistry lifecycleRegistry = c2566n.f1877b;
-            if (lifecycleRegistry == null) {
+        N n = (N) this.a.getValue();
+        if (n != null) {
+            Lifecycle lifecycle = n.b;
+            if (lifecycle == null) {
                 Intrinsics.throwUninitializedPropertyAccessException("registry");
-                lifecycleRegistry = null;
+                lifecycle = null;
             }
-            if (lifecycleRegistry != null) {
-                lifecycleRegistry.addObserver(this.f1287b);
+            if (lifecycle != null) {
+                lifecycle.addObserver(this.b);
             }
         }
         Context context = getContext();
         if (context == null) {
             return true;
         }
-        Intrinsics.checkNotNullParameter(context, "context");
-        if (C2559M2.f1855b != null) {
+        Intrinsics.checkNotNullParameter(context, CoreConstants.CONTEXT_SCOPE_VALUE);
+        if (M2.b != null) {
             return true;
         }
         Context applicationContext = context.getApplicationContext();
         Intrinsics.checkNotNull(applicationContext, "null cannot be cast to non-null type android.app.Application");
-        C2559M2.f1855b = new C2559M2((Application) applicationContext);
+        M2.b = new M2((Application) applicationContext);
         return true;
     }
 
     @Override // android.content.ContentProvider
     @Nullable
     public final Cursor query(@NotNull Uri uri, @Nullable String[] strArr, @Nullable String str, @Nullable String[] strArr2, @Nullable String str2) {
-        Intrinsics.checkNotNullParameter(uri, "uri");
+        Intrinsics.checkNotNullParameter(uri, ReactNativeBlobUtilConst.DATA_ENCODE_URI);
         return null;
     }
 
     @Override // android.content.ContentProvider
     public final int update(@NotNull Uri uri, @Nullable ContentValues contentValues, @Nullable String str, @Nullable String[] strArr) {
-        Intrinsics.checkNotNullParameter(uri, "uri");
+        Intrinsics.checkNotNullParameter(uri, ReactNativeBlobUtilConst.DATA_ENCODE_URI);
         return 0;
     }
 }

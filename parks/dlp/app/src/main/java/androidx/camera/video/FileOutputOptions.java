@@ -7,7 +7,7 @@ import androidx.annotation.Nullable;
 import androidx.core.util.Preconditions;
 import java.io.File;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class FileOutputOptions extends OutputOptions {
     private final FileOutputOptionsInternal mFileOutputOptionsInternal;
 
@@ -71,7 +71,7 @@ public final class FileOutputOptions extends OutputOptions {
 
         @NonNull
         /* JADX INFO: renamed from: build, reason: merged with bridge method [inline-methods] */
-        public FileOutputOptions m2287build() {
+        public FileOutputOptions m137build() {
             return new FileOutputOptions(this.mInternalBuilder.build());
         }
     }

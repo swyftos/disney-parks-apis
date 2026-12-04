@@ -5,7 +5,7 @@ import androidx.annotation.NonNull;
 import androidx.test.services.events.FailureInfo;
 import androidx.test.services.events.TestCaseInfo;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class TestAssumptionFailureEvent extends TestFailureEvent {
     public TestAssumptionFailureEvent(@NonNull TestCaseInfo testCaseInfo, @NonNull FailureInfo failureInfo) {
         super(testCaseInfo, failureInfo);

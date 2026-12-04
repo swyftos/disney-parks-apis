@@ -3,7 +3,7 @@ package ch.qos.logback.classic.jul;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @Deprecated
 public class JULHelper {
     public static Level asJULLevel(ch.qos.logback.classic.Level level) {
@@ -44,7 +44,7 @@ public class JULHelper {
     }
 
     public static String asJULLoggerName(String str) {
-        return org.slf4j.Logger.ROOT_LOGGER_NAME.equals(str) ? "" : str;
+        return "ROOT".equals(str) ? "" : str;
     }
 
     public static final boolean isRegularNonRootLogger(Logger logger) {

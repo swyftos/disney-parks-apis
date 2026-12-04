@@ -6,7 +6,7 @@ import io.reactivex.ObservableSource;
 import io.reactivex.Observer;
 import io.reactivex.disposables.Disposable;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class CompletableFromObservable<T> extends Completable {
     final ObservableSource observable;
 
@@ -20,31 +20,29 @@ public final class CompletableFromObservable<T> extends Completable {
     }
 
     static final class CompletableFromObservableObserver implements Observer {
-
-        /* JADX INFO: renamed from: co */
-        final CompletableObserver f3845co;
+        final CompletableObserver co;
 
         @Override // io.reactivex.Observer
         public void onNext(Object obj) {
         }
 
         CompletableFromObservableObserver(CompletableObserver completableObserver) {
-            this.f3845co = completableObserver;
+            this.co = completableObserver;
         }
 
         @Override // io.reactivex.Observer
         public void onSubscribe(Disposable disposable) {
-            this.f3845co.onSubscribe(disposable);
+            this.co.onSubscribe(disposable);
         }
 
         @Override // io.reactivex.Observer
         public void onError(Throwable th) {
-            this.f3845co.onError(th);
+            this.co.onError(th);
         }
 
         @Override // io.reactivex.Observer
         public void onComplete() {
-            this.f3845co.onComplete();
+            this.co.onComplete();
         }
     }
 }

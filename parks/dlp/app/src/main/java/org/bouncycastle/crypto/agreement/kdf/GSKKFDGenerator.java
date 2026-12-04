@@ -7,17 +7,13 @@ import org.bouncycastle.crypto.DigestDerivationFunction;
 import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.Pack;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class GSKKFDGenerator implements DigestDerivationFunction {
     private byte[] buf;
     private int counter;
     private final Digest digest;
-
-    /* JADX INFO: renamed from: r */
-    private byte[] f4144r;
-
-    /* JADX INFO: renamed from: z */
-    private byte[] f4145z;
+    private byte[] r;
+    private byte[] z;
 
     public GSKKFDGenerator(Digest digest) {
         this.digest = digest;
@@ -30,13 +26,13 @@ public class GSKKFDGenerator implements DigestDerivationFunction {
             throw new DataLengthException("output buffer too small");
         }
         Digest digest = this.digest;
-        byte[] bArr2 = this.f4145z;
+        byte[] bArr2 = this.z;
         digest.update(bArr2, 0, bArr2.length);
         int i3 = this.counter;
         this.counter = i3 + 1;
         byte[] bArrIntToBigEndian = Pack.intToBigEndian(i3);
         this.digest.update(bArrIntToBigEndian, 0, bArrIntToBigEndian.length);
-        byte[] bArr3 = this.f4144r;
+        byte[] bArr3 = this.r;
         if (bArr3 != null) {
             this.digest.update(bArr3, 0, bArr3.length);
         }
@@ -57,8 +53,8 @@ public class GSKKFDGenerator implements DigestDerivationFunction {
             throw new IllegalArgumentException("unkown parameters type");
         }
         GSKKDFParameters gSKKDFParameters = (GSKKDFParameters) derivationParameters;
-        this.f4145z = gSKKDFParameters.getZ();
+        this.z = gSKKDFParameters.getZ();
         this.counter = gSKKDFParameters.getStartCounter();
-        this.f4144r = gSKKDFParameters.getNonce();
+        this.r = gSKKDFParameters.getNonce();
     }
 }

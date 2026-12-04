@@ -3,7 +3,7 @@ package com.microsoft.appcenter.crashes;
 import com.microsoft.appcenter.crashes.ingestion.models.ErrorAttachmentLog;
 import com.microsoft.appcenter.crashes.model.ErrorReport;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public abstract class AbstractCrashesListener implements CrashesListener {
     @Override // com.microsoft.appcenter.crashes.CrashesListener
     public Iterable<ErrorAttachmentLog> getErrorAttachments(ErrorReport errorReport) {

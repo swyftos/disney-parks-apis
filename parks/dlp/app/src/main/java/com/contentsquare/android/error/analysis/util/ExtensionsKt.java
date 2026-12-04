@@ -18,8 +18,8 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.json.JSONObject;
 
-/* JADX INFO: loaded from: classes2.dex */
-@Metadata(m1835d1 = {"\u0000(\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u0012\n\u0002\u0010$\n\u0000\n\u0002\u0010 \n\u0002\b\u0002\n\u0002\u0010\u0011\n\u0002\b\u0003\u001a\f\u0010\u0002\u001a\u00020\u0003*\u00020\u0003H\u0000\u001a(\u0010\u0004\u001a\u0004\u0018\u00010\u0005*\u000e\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u00030\u00062\u000e\u0010\u0007\u001a\n\u0012\u0004\u0012\u00020\u0003\u0018\u00010\b\u001a7\u0010\t\u001a\u0010\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u0003\u0018\u00010\u0006*\u000e\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u00030\u00062\f\u0010\n\u001a\b\u0012\u0004\u0012\u00020\u00030\u000b¢\u0006\u0002\u0010\f\u001a\n\u0010\r\u001a\u00020\u0005*\u00020\u0005\"\u000e\u0010\u0000\u001a\u00020\u0001X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u000e"}, m1836d2 = {"BODY_MAX_SIZE", "", "anonymizeFields", "", "filterCustomHeaders", "", "", "validCustomHeaders", "", "filterStandardHeaders", "standardHeadersMap", "", "(Ljava/util/Map;[Ljava/lang/String;)Ljava/util/Map;", "truncateBody", "error-analysis_release"}, m1837k = 2, m1838mv = {1, 8, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@Metadata(d1 = {"\u0000(\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u0012\n\u0002\u0010$\n\u0000\n\u0002\u0010 \n\u0002\b\u0002\n\u0002\u0010\u0011\n\u0002\b\u0003\u001a\f\u0010\u0002\u001a\u00020\u0003*\u00020\u0003H\u0000\u001a(\u0010\u0004\u001a\u0004\u0018\u00010\u0005*\u000e\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u00030\u00062\u000e\u0010\u0007\u001a\n\u0012\u0004\u0012\u00020\u0003\u0018\u00010\b\u001a7\u0010\t\u001a\u0010\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u0003\u0018\u00010\u0006*\u000e\u0012\u0004\u0012\u00020\u0003\u0012\u0004\u0012\u00020\u00030\u00062\f\u0010\n\u001a\b\u0012\u0004\u0012\u00020\u00030\u000b¢\u0006\u0002\u0010\f\u001a\n\u0010\r\u001a\u00020\u0005*\u00020\u0005\"\u000e\u0010\u0000\u001a\u00020\u0001X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u000e"}, d2 = {"BODY_MAX_SIZE", "", "anonymizeFields", "", "filterCustomHeaders", "", "", "validCustomHeaders", "", "filterStandardHeaders", "standardHeadersMap", "", "(Ljava/util/Map;[Ljava/lang/String;)Ljava/util/Map;", "truncateBody", "error-analysis_release"}, k = 2, mv = {1, 8, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nExtensions.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Extensions.kt\ncom/contentsquare/android/error/analysis/util/ExtensionsKt\n+ 2 Maps.kt\nkotlin/collections/MapsKt__MapsKt\n+ 3 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 4 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,62:1\n515#2:63\n500#2,6:64\n515#2:71\n500#2,2:72\n502#2,4:77\n1#3:70\n1747#4,3:74\n*S KotlinDebug\n*F\n+ 1 Extensions.kt\ncom/contentsquare/android/error/analysis/util/ExtensionsKt\n*L\n22#1:63\n22#1:64,6\n30#1:71\n30#1:72,2\n30#1:77,4\n31#1:74,3\n*E\n"})
 public final class ExtensionsKt {
     private static final int BODY_MAX_SIZE = 1048576;
@@ -29,10 +29,9 @@ public final class ExtensionsKt {
         Intrinsics.checkNotNullParameter(str, "<this>");
         ApiErrorConstants apiErrorConstants = ApiErrorConstants.INSTANCE;
         return apiErrorConstants.getFAST_LOOKUP_EMAIL_REGEX().containsMatchIn(str) ? apiErrorConstants.getEMAIL_REGEX().replace(str, new Function1<MatchResult, CharSequence>() { // from class: com.contentsquare.android.error.analysis.util.ExtensionsKt.anonymizeFields.1
-            @Override // kotlin.jvm.functions.Function1
             @NotNull
-            public final CharSequence invoke(MatchResult it) {
-                Intrinsics.checkNotNullParameter(it, "it");
+            public final CharSequence invoke(MatchResult matchResult) {
+                Intrinsics.checkNotNullParameter(matchResult, "it");
                 return ApiErrorConstants.EMAIL_REPLACEMENT;
             }
         }) : str;
@@ -64,22 +63,21 @@ public final class ExtensionsKt {
     }
 
     @Nullable
-    public static final Map<String, String> filterStandardHeaders(Map<String, String> map, final String[] standardHeadersMap) {
+    public static final Map<String, String> filterStandardHeaders(Map<String, String> map, final String[] strArr) {
         Intrinsics.checkNotNullParameter(map, "<this>");
-        Intrinsics.checkNotNullParameter(standardHeadersMap, "standardHeadersMap");
+        Intrinsics.checkNotNullParameter(strArr, "standardHeadersMap");
         Function1<String, Boolean> function1 = new Function1<String, Boolean>() { // from class: com.contentsquare.android.error.analysis.util.ExtensionsKt$filterStandardHeaders$isStandardHeader$1
             /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
                 super(1);
             }
 
-            @Override // kotlin.jvm.functions.Function1
             @NotNull
-            public final Boolean invoke(String header) {
-                Intrinsics.checkNotNullParameter(header, "header");
+            public final Boolean invoke(String str) {
+                Intrinsics.checkNotNullParameter(str, "header");
                 boolean z = false;
-                for (String str : standardHeadersMap) {
-                    if (StringsKt.equals(str, header, true)) {
+                for (String str2 : strArr) {
+                    if (StringsKt.equals(str2, str, true)) {
                         z = true;
                         break;
                     }
@@ -89,7 +87,7 @@ public final class ExtensionsKt {
         };
         LinkedHashMap linkedHashMap = new LinkedHashMap();
         for (Map.Entry<String, String> entry : map.entrySet()) {
-            if (function1.invoke(entry.getKey()).booleanValue()) {
+            if (((Boolean) function1.invoke(entry.getKey())).booleanValue()) {
                 linkedHashMap.put(entry.getKey(), entry.getValue());
             }
         }

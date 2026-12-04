@@ -4,11 +4,11 @@ import androidx.camera.core.CameraState;
 import androidx.camera.core.Logger;
 import androidx.camera.core.impl.CameraInternal;
 import androidx.camera.core.impl.CameraStateRegistry;
-import androidx.lifecycle.LiveData;
-import androidx.lifecycle.MutableLiveData;
+import androidx.savedstate.LiveData;
+import androidx.savedstate.MutableLiveData;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class CameraStateMachine {
     private final CameraStateRegistry mCameraStateRegistry;
     private final MutableLiveData mCameraStates;
@@ -20,8 +20,8 @@ class CameraStateMachine {
         mutableLiveData.postValue(CameraState.create(CameraState.Type.CLOSED));
     }
 
-    /* JADX INFO: renamed from: androidx.camera.camera2.internal.CameraStateMachine$1 */
-    static /* synthetic */ class C02011 {
+    /* JADX INFO: renamed from: androidx.camera.camera2.internal.CameraStateMachine$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$androidx$camera$core$impl$CameraInternal$State;
 
         static {
@@ -65,7 +65,7 @@ class CameraStateMachine {
     /* JADX WARN: Multi-variable type inference failed */
     public void updateState(CameraInternal.State state, CameraState.StateError stateError) {
         CameraState cameraStateOnCameraPendingOpen;
-        switch (C02011.$SwitchMap$androidx$camera$core$impl$CameraInternal$State[state.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$androidx$camera$core$impl$CameraInternal$State[state.ordinal()]) {
             case 1:
                 cameraStateOnCameraPendingOpen = onCameraPendingOpen();
                 break;
@@ -87,11 +87,11 @@ class CameraStateMachine {
             default:
                 throw new IllegalStateException("Unknown internal camera state: " + state);
         }
-        Logger.m28d("CameraStateMachine", "New public camera state " + cameraStateOnCameraPendingOpen + " from " + state + " and " + stateError);
+        Logger.d("CameraStateMachine", "New public camera state " + cameraStateOnCameraPendingOpen + " from " + state + " and " + stateError);
         if (Objects.equals((CameraState) this.mCameraStates.getValue(), cameraStateOnCameraPendingOpen)) {
             return;
         }
-        Logger.m28d("CameraStateMachine", "Publishing new public camera state " + cameraStateOnCameraPendingOpen);
+        Logger.d("CameraStateMachine", "Publishing new public camera state " + cameraStateOnCameraPendingOpen);
         this.mCameraStates.postValue(cameraStateOnCameraPendingOpen);
     }
 

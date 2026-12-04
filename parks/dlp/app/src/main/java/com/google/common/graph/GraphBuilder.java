@@ -6,7 +6,7 @@ import com.google.common.base.Preconditions;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import com.google.errorprone.annotations.DoNotMock;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @DoNotMock
 @Beta
 public final class GraphBuilder<N> extends AbstractGraphBuilder {
@@ -42,7 +42,7 @@ public final class GraphBuilder<N> extends AbstractGraphBuilder {
 
     @CanIgnoreReturnValue
     public GraphBuilder<N> expectedNodeCount(int i) {
-        this.expectedNodeCount = Optional.m1490of(Integer.valueOf(Graphs.checkNonNegative(i)));
+        this.expectedNodeCount = Optional.of(Integer.valueOf(Graphs.checkNonNegative(i)));
         return this;
     }
 

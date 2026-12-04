@@ -1,6 +1,6 @@
 package org.bouncycastle.util.encoders;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface Translator {
     int decode(byte[] bArr, int i, int i2, byte[] bArr2, int i3);
 

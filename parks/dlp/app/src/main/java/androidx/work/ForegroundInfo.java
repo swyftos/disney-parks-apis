@@ -2,8 +2,9 @@ package androidx.work;
 
 import android.app.Notification;
 import androidx.annotation.NonNull;
+import ch.qos.logback.core.CoreConstants;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class ForegroundInfo {
     private final int mForegroundServiceType;
     private final Notification mNotification;
@@ -51,6 +52,6 @@ public final class ForegroundInfo {
     }
 
     public String toString() {
-        return "ForegroundInfo{mNotificationId=" + this.mNotificationId + ", mForegroundServiceType=" + this.mForegroundServiceType + ", mNotification=" + this.mNotification + '}';
+        return "ForegroundInfo{mNotificationId=" + this.mNotificationId + ", mForegroundServiceType=" + this.mForegroundServiceType + ", mNotification=" + this.mNotification + CoreConstants.CURLY_RIGHT;
     }
 }

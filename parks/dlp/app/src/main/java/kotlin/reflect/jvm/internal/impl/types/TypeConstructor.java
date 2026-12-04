@@ -10,21 +10,21 @@ import kotlin.reflect.jvm.internal.impl.types.model.TypeConstructorMarker;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface TypeConstructor extends TypeConstructorMarker {
     @NotNull
     KotlinBuiltIns getBuiltIns();
 
     @Nullable
     /* JADX INFO: renamed from: getDeclarationDescriptor */
-    ClassifierDescriptor mo5739getDeclarationDescriptor();
+    ClassifierDescriptor mo32getDeclarationDescriptor();
 
     @NotNull
     List<TypeParameterDescriptor> getParameters();
 
     @NotNull
     /* JADX INFO: renamed from: getSupertypes */
-    Collection<KotlinType> mo5740getSupertypes();
+    Collection<KotlinType> mo33getSupertypes();
 
     boolean isDenotable();
 

@@ -2,7 +2,7 @@ package com.amazonaws.auth.policy.conditions;
 
 import com.amazonaws.auth.policy.Condition;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class ConditionFactory {
     public static final String CURRENT_TIME_CONDITION_KEY = "aws:CurrentTime";
     public static final String EPOCH_TIME_CONDITION_KEY = "aws:EpochTime";

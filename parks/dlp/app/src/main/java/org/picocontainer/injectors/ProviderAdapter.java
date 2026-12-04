@@ -1,6 +1,5 @@
 package org.picocontainer.injectors;
 
-import androidx.media3.exoplayer.upstream.CmcdData;
 import java.lang.reflect.Method;
 import java.lang.reflect.Type;
 import java.util.Properties;
@@ -12,7 +11,7 @@ import org.picocontainer.PicoContainer;
 import org.picocontainer.PicoVisitor;
 import org.picocontainer.lifecycle.NullLifecycleStrategy;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class ProviderAdapter implements org.picocontainer.Injector, Provider, LifecycleStrategy {
     private final Class key;
     private LifecycleStrategy lifecycleStrategy;
@@ -117,7 +116,7 @@ public class ProviderAdapter implements org.picocontainer.Injector, Provider, Li
             }
         }
         if (method == null) {
-            throw newProviderMethodException(CmcdData.Factory.OBJECT_TYPE_AUDIO_ONLY);
+            throw newProviderMethodException("a");
         }
         if (method.getReturnType() != Void.TYPE) {
             return method;

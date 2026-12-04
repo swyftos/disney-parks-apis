@@ -1,10 +1,9 @@
 package androidx.constraintlayout.core;
 
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.Arrays;
 import java.util.Comparator;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class PriorityGoalRow extends ArrayRow {
     private int TABLE_SIZE;
     GoalVariableAccessor accessor;
@@ -30,7 +29,7 @@ public class PriorityGoalRow extends ArrayRow {
             if (!this.variable.inGoal) {
                 for (int i = 0; i < 9; i++) {
                     float f2 = solverVariable.goalStrengthVector[i];
-                    if (f2 != BitmapDescriptorFactory.HUE_RED) {
+                    if (f2 != 0.0f) {
                         float f3 = f2 * f;
                         if (Math.abs(f3) < 1.0E-4f) {
                             f3 = 0.0f;
@@ -61,10 +60,10 @@ public class PriorityGoalRow extends ArrayRow {
         public final boolean isNegative() {
             for (int i = 8; i >= 0; i--) {
                 float f = this.variable.goalStrengthVector[i];
-                if (f > BitmapDescriptorFactory.HUE_RED) {
+                if (f > 0.0f) {
                     return false;
                 }
-                if (f < BitmapDescriptorFactory.HUE_RED) {
+                if (f < 0.0f) {
                     return true;
                 }
             }
@@ -85,7 +84,7 @@ public class PriorityGoalRow extends ArrayRow {
         }
 
         public void reset() {
-            Arrays.fill(this.variable.goalStrengthVector, BitmapDescriptorFactory.HUE_RED);
+            Arrays.fill(this.variable.goalStrengthVector, 0.0f);
         }
 
         public String toString() {
@@ -102,7 +101,7 @@ public class PriorityGoalRow extends ArrayRow {
     @Override // androidx.constraintlayout.core.ArrayRow, androidx.constraintlayout.core.LinearSystem.Row
     public void clear() {
         this.numGoals = 0;
-        this.constantValue = BitmapDescriptorFactory.HUE_RED;
+        this.constantValue = 0.0f;
     }
 
     public PriorityGoalRow(Cache cache) {
@@ -126,7 +125,7 @@ public class PriorityGoalRow extends ArrayRow {
         int i = -1;
         for (int i2 = 0; i2 < this.numGoals; i2++) {
             SolverVariable solverVariable = this.arrayGoals[i2];
-            if (!zArr[solverVariable.f30id]) {
+            if (!zArr[solverVariable.id]) {
                 this.accessor.init(solverVariable);
                 if (i == -1) {
                     if (this.accessor.isNegative()) {
@@ -165,7 +164,7 @@ public class PriorityGoalRow extends ArrayRow {
         solverVariableArr3[i3] = solverVariable;
         int i4 = i3 + 1;
         this.numGoals = i4;
-        if (i4 > 1 && solverVariableArr3[i3].f30id > solverVariable.f30id) {
+        if (i4 > 1 && solverVariableArr3[i3].id > solverVariable.id) {
             int i5 = 0;
             while (true) {
                 i = this.numGoals;
@@ -178,7 +177,7 @@ public class PriorityGoalRow extends ArrayRow {
             Arrays.sort(this.sortArray, 0, i, new Comparator() { // from class: androidx.constraintlayout.core.PriorityGoalRow.1
                 @Override // java.util.Comparator
                 public int compare(SolverVariable solverVariable2, SolverVariable solverVariable3) {
-                    return solverVariable2.f30id - solverVariable3.f30id;
+                    return solverVariable2.id - solverVariable3.id;
                 }
             });
             for (int i6 = 0; i6 < this.numGoals; i6++) {

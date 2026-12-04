@@ -3,7 +3,7 @@ package com.google.android.gms.internal.mlkit_vision_barcode;
 import com.google.firebase.encoders.FieldDescriptor;
 import com.google.firebase.encoders.ObjectEncoder;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzjs implements ObjectEncoder {
     static final zzjs zza = new zzjs();
 
@@ -17,7 +17,6 @@ final class zzjs implements ObjectEncoder {
     private zzjs() {
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoder
     public final /* bridge */ /* synthetic */ void encode(Object obj, Object obj2) {
         throw null;
     }

@@ -10,7 +10,7 @@ import org.junit.runners.model.InitializationError;
 import org.junit.runners.model.RunnerBuilder;
 import org.junit.runners.model.RunnerScheduler;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class ParallelComputer extends Computer {
     private final boolean classes;
     private final boolean methods;
@@ -33,12 +33,10 @@ public class ParallelComputer extends Computer {
             ((ParentRunner) runner).setScheduler(new RunnerScheduler() { // from class: org.junit.experimental.ParallelComputer.1
                 private final ExecutorService fService = Executors.newCachedThreadPool();
 
-                @Override // org.junit.runners.model.RunnerScheduler
                 public void schedule(Runnable runnable) {
                     this.fService.submit(runnable);
                 }
 
-                @Override // org.junit.runners.model.RunnerScheduler
                 public void finished() {
                     try {
                         this.fService.shutdown();
@@ -52,13 +50,11 @@ public class ParallelComputer extends Computer {
         return runner;
     }
 
-    @Override // org.junit.runner.Computer
     public Runner getSuite(RunnerBuilder runnerBuilder, Class<?>[] clsArr) throws InitializationError {
         Runner suite = super.getSuite(runnerBuilder, clsArr);
         return this.classes ? parallelize(suite) : suite;
     }
 
-    @Override // org.junit.runner.Computer
     protected Runner getRunner(RunnerBuilder runnerBuilder, Class<?> cls) throws Throwable {
         Runner runner = super.getRunner(runnerBuilder, cls);
         return this.methods ? parallelize(runner) : runner;

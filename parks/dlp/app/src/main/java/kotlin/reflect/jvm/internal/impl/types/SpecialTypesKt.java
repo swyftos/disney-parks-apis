@@ -10,7 +10,7 @@ import kotlin.reflect.jvm.internal.impl.types.checker.NewCapturedType;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nSpecialTypes.kt\nKotlin\n*S Kotlin\n*F\n+ 1 SpecialTypes.kt\norg/jetbrains/kotlin/types/SpecialTypesKt\n+ 2 IntersectionTypeConstructor.kt\norg/jetbrains/kotlin/types/IntersectionTypeConstructorKt\n+ 3 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,216:1\n102#2,2:217\n104#2,6:222\n112#2,7:229\n1557#3:219\n1628#3,2:220\n1630#3:228\n*S KotlinDebug\n*F\n+ 1 SpecialTypes.kt\norg/jetbrains/kotlin/types/SpecialTypesKt\n*L\n214#1:217,2\n214#1:222,6\n214#1:229,7\n214#1:219\n214#1:220,2\n214#1:228\n*E\n"})
 public final class SpecialTypesKt {
     @Nullable
@@ -34,10 +34,10 @@ public final class SpecialTypesKt {
     }
 
     @NotNull
-    public static final SimpleType withAbbreviation(@NotNull SimpleType simpleType, @NotNull SimpleType abbreviatedType) {
+    public static final SimpleType withAbbreviation(@NotNull SimpleType simpleType, @NotNull SimpleType simpleType2) {
         Intrinsics.checkNotNullParameter(simpleType, "<this>");
-        Intrinsics.checkNotNullParameter(abbreviatedType, "abbreviatedType");
-        return KotlinTypeKt.isError(simpleType) ? simpleType : new AbbreviatedType(simpleType, abbreviatedType);
+        Intrinsics.checkNotNullParameter(simpleType2, "abbreviatedType");
+        return KotlinTypeKt.isError(simpleType) ? simpleType : new AbbreviatedType(simpleType, simpleType2);
     }
 
     public static final boolean isDefinitelyNotNullType(@NotNull KotlinType kotlinType) {
@@ -99,9 +99,9 @@ public final class SpecialTypesKt {
 
     private static final IntersectionTypeConstructor makeDefinitelyNotNullOrNotNull(IntersectionTypeConstructor intersectionTypeConstructor) {
         KotlinType kotlinType;
-        Collection<KotlinType> collectionMo5740getSupertypes = intersectionTypeConstructor.mo5740getSupertypes();
-        ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(collectionMo5740getSupertypes, 10));
-        Iterator<T> it = collectionMo5740getSupertypes.iterator();
+        Collection<KotlinType> collectionMo33getSupertypes = intersectionTypeConstructor.mo33getSupertypes();
+        ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(collectionMo33getSupertypes, 10));
+        Iterator<T> it = collectionMo33getSupertypes.iterator();
         boolean z = false;
         while (true) {
             kotlinType = null;

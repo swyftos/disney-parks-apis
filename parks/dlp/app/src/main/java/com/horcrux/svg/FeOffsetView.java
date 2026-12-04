@@ -7,10 +7,9 @@ import android.graphics.Paint;
 import android.graphics.RectF;
 import com.facebook.react.bridge.Dynamic;
 import com.facebook.react.bridge.ReactContext;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.HashMap;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @SuppressLint({"ViewConstructor"})
 class FeOffsetView extends FilterPrimitiveView {
     SVGLength mDx;
@@ -44,14 +43,14 @@ class FeOffsetView extends FilterPrimitiveView {
         SVGLength sVGLength = this.mDx;
         float fRelativeOnWidth = sVGLength != null ? (float) relativeOnWidth(sVGLength) : 0.0f;
         SVGLength sVGLength2 = this.mDy;
-        RectF rectF = new RectF(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, fRelativeOnWidth, sVGLength2 != null ? (float) relativeOnHeight(sVGLength2) : 0.0f);
+        RectF rectF = new RectF(0.0f, 0.0f, fRelativeOnWidth, sVGLength2 != null ? (float) relativeOnHeight(sVGLength2) : 0.0f);
         getSvgView().getCtm().mapRect(rectF);
         float fWidth = rectF.left;
-        if (fWidth >= BitmapDescriptorFactory.HUE_RED) {
+        if (fWidth >= 0.0f) {
             fWidth = rectF.width();
         }
         float fHeight = rectF.top;
-        if (fHeight >= BitmapDescriptorFactory.HUE_RED) {
+        if (fHeight >= 0.0f) {
             fHeight = rectF.height();
         }
         canvas.drawBitmap(source, fWidth, fHeight, (Paint) null);

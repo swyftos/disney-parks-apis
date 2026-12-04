@@ -10,13 +10,12 @@ import android.util.SparseBooleanArray;
 import android.util.SparseIntArray;
 import android.util.SparseLongArray;
 import androidx.annotation.NonNull;
-import androidx.core.internal.view.SupportMenu;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class SafeParcelReader {
 
     public static class ParseException extends RuntimeException {
@@ -740,7 +739,7 @@ public class SafeParcelReader {
     }
 
     public static int readSize(@NonNull Parcel parcel, int i) {
-        return (i & SupportMenu.CATEGORY_MASK) != -65536 ? (char) (i >> 16) : parcel.readInt();
+        return (i & (-65536)) != -65536 ? (char) (i >> 16) : parcel.readInt();
     }
 
     public static void skipUnknownField(@NonNull Parcel parcel, int i) {

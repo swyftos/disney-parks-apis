@@ -3,7 +3,7 @@ package org.bouncycastle.bcpg.sig;
 import org.bouncycastle.bcpg.SignatureSubpacket;
 import org.bouncycastle.util.Strings;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class RevocationReason extends SignatureSubpacket {
     public RevocationReason(boolean z, byte b, String str) {
         super(29, z, false, createData(b, str));

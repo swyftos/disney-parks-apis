@@ -9,7 +9,7 @@ import com.facebook.react.bridge.ReactContextBaseJavaModule;
 import com.facebook.react.bridge.ReactMethod;
 import com.facebook.react.modules.core.DeviceEventManagerModule;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class BackgroundTimerModule extends ReactContextBaseJavaModule {
     private Handler handler;
     private final LifecycleEventListener listener;
@@ -21,15 +21,12 @@ public class BackgroundTimerModule extends ReactContextBaseJavaModule {
     public BackgroundTimerModule(ReactApplicationContext reactApplicationContext) {
         super(reactApplicationContext);
         LifecycleEventListener lifecycleEventListener = new LifecycleEventListener() { // from class: com.ocetnik.timer.BackgroundTimerModule.1
-            @Override // com.facebook.react.bridge.LifecycleEventListener
             public void onHostPause() {
             }
 
-            @Override // com.facebook.react.bridge.LifecycleEventListener
             public void onHostResume() {
             }
 
-            @Override // com.facebook.react.bridge.LifecycleEventListener
             public void onHostDestroy() {
                 if (BackgroundTimerModule.this.wakeLock.isHeld()) {
                     BackgroundTimerModule.this.wakeLock.release();
@@ -44,7 +41,6 @@ public class BackgroundTimerModule extends ReactContextBaseJavaModule {
         reactApplicationContext.addLifecycleEventListener(lifecycleEventListener);
     }
 
-    @Override // com.facebook.react.bridge.NativeModule
     public String getName() {
         return "RNBackgroundTimer";
     }
@@ -79,7 +75,7 @@ public class BackgroundTimerModule extends ReactContextBaseJavaModule {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void sendEvent(ReactContext reactContext, String str) {
-        ((DeviceEventManagerModule.RCTDeviceEventEmitter) reactContext.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class)).emit(str, null);
+        reactContext.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class).emit(str, (Object) null);
     }
 
     @ReactMethod
@@ -88,7 +84,7 @@ public class BackgroundTimerModule extends ReactContextBaseJavaModule {
             @Override // java.lang.Runnable
             public void run() {
                 if (BackgroundTimerModule.this.getReactApplicationContext().hasActiveCatalystInstance()) {
-                    ((DeviceEventManagerModule.RCTDeviceEventEmitter) BackgroundTimerModule.this.getReactApplicationContext().getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class)).emit("backgroundTimer.timeout", Integer.valueOf(i));
+                    BackgroundTimerModule.this.getReactApplicationContext().getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class).emit("backgroundTimer.timeout", Integer.valueOf(i));
                 }
             }
         }, (long) d);

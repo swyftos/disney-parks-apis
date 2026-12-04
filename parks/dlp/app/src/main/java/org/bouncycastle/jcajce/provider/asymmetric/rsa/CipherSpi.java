@@ -1,6 +1,5 @@
 package org.bouncycastle.jcajce.provider.asymmetric.rsa;
 
-import androidx.exifinterface.media.ExifInterface;
 import java.io.IOException;
 import java.security.AlgorithmParameters;
 import java.security.InvalidAlgorithmParameterException;
@@ -40,7 +39,7 @@ import org.bouncycastle.jcajce.util.BCJcaJceHelper;
 import org.bouncycastle.jcajce.util.JcaJceHelper;
 import org.bouncycastle.util.Strings;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class CipherSpi extends BaseCipherSpi {
     private BaseCipherSpi.ErasableOutputStream bOut;
     private AsymmetricBlockCipher cipher;
@@ -319,7 +318,7 @@ public class CipherSpi extends BaseCipherSpi {
         if (upperCase.equals("1")) {
             this.privateKeyOnly = true;
             this.publicKeyOnly = false;
-        } else if (upperCase.equals(ExifInterface.GPS_MEASUREMENT_2D)) {
+        } else if (upperCase.equals("2")) {
             this.privateKeyOnly = false;
             this.publicKeyOnly = true;
         } else {

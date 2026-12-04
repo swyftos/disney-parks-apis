@@ -4,7 +4,6 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.camera.video.AudioStats;
 import com.google.android.gms.common.internal.Objects;
 import com.google.android.gms.common.internal.Preconditions;
 import com.google.android.gms.common.internal.ReflectedParcelable;
@@ -12,7 +11,7 @@ import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "StreetViewPanoramaCameraCreator")
 @SafeParcelable.Reserved({1})
 public class StreetViewPanoramaCamera extends AbstractSafeParcelable implements ReflectedParcelable {
@@ -20,13 +19,13 @@ public class StreetViewPanoramaCamera extends AbstractSafeParcelable implements 
     @NonNull
     public static final Parcelable.Creator<StreetViewPanoramaCamera> CREATOR = new zzx();
 
-    @SafeParcelable.Field(m1451id = 4)
+    @SafeParcelable.Field(id = 4)
     public final float bearing;
 
-    @SafeParcelable.Field(m1451id = 3)
+    @SafeParcelable.Field(id = 3)
     public final float tilt;
 
-    @SafeParcelable.Field(m1451id = 2)
+    @SafeParcelable.Field(id = 2)
     public final float zoom;
     private final StreetViewPanoramaOrientation zza;
 
@@ -78,15 +77,15 @@ public class StreetViewPanoramaCamera extends AbstractSafeParcelable implements 
     }
 
     @SafeParcelable.Constructor
-    public StreetViewPanoramaCamera(@SafeParcelable.Param(m1452id = 2) float f, @SafeParcelable.Param(m1452id = 3) float f2, @SafeParcelable.Param(m1452id = 4) float f3) {
+    public StreetViewPanoramaCamera(@SafeParcelable.Param(id = 2) float f, @SafeParcelable.Param(id = 3) float f2, @SafeParcelable.Param(id = 4) float f3) {
         boolean z = false;
         if (f2 >= -90.0f && f2 <= 90.0f) {
             z = true;
         }
         Preconditions.checkArgument(z, "Tilt needs to be between -90 and 90 inclusive: " + f2);
-        this.zoom = ((double) f) <= AudioStats.AUDIO_AMPLITUDE_NONE ? 0.0f : f;
+        this.zoom = ((double) f) <= 0.0d ? 0.0f : f;
         this.tilt = BitmapDescriptorFactory.HUE_RED + f2;
-        this.bearing = (((double) f3) <= AudioStats.AUDIO_AMPLITUDE_NONE ? (f3 % 360.0f) + 360.0f : f3) % 360.0f;
+        this.bearing = (((double) f3) <= 0.0d ? (f3 % 360.0f) + 360.0f : f3) % 360.0f;
         StreetViewPanoramaOrientation.Builder builder = new StreetViewPanoramaOrientation.Builder();
         builder.tilt(f2);
         builder.bearing(f3);

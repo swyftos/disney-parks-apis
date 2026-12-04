@@ -14,7 +14,7 @@ import com.fasterxml.jackson.databind.ser.ContainerSerializer;
 import com.fasterxml.jackson.databind.ser.ContextualSerializer;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class ArraySerializerBase<T> extends ContainerSerializer<T> implements ContextualSerializer {
     protected final BeanProperty _property;
     protected final Boolean _unwrapSingle;

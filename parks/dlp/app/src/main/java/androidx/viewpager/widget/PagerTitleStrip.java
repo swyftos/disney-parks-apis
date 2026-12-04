@@ -16,15 +16,13 @@ import androidx.annotation.ColorInt;
 import androidx.annotation.FloatRange;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.camera.video.AudioStats;
-import androidx.core.view.ViewCompat;
 import androidx.core.widget.TextViewCompat;
 import ch.qos.logback.core.net.SyslogConstants;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import com.brentvatne.exoplayer.ReactExoplayerView;
 import java.lang.ref.WeakReference;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @ViewPager.DecorView
 public class PagerTitleStrip extends ViewGroup {
     private static final int[] ATTRS = {R.attr.textAppearance, R.attr.textSize, R.attr.textColor, R.attr.gravity};
@@ -136,10 +134,10 @@ public class PagerTitleStrip extends ViewGroup {
         return this.mScaledTextSpacing;
     }
 
-    public void setNonPrimaryAlpha(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d) float f) {
+    public void setNonPrimaryAlpha(@FloatRange(from = 0.0d, to = ReactExoplayerView.DEFAULT_MAX_HEAP_ALLOCATION_PERCENT) float f) {
         int i = ((int) (f * 255.0f)) & 255;
         this.mNonPrimaryAlpha = i;
-        int i2 = (i << 24) | (this.mTextColor & ViewCompat.MEASURED_SIZE_MASK);
+        int i2 = (i << 24) | (this.mTextColor & 16777215);
         this.mPrevText.setTextColor(i2);
         this.mNextText.setTextColor(i2);
     }
@@ -147,7 +145,7 @@ public class PagerTitleStrip extends ViewGroup {
     public void setTextColor(@ColorInt int i) {
         this.mTextColor = i;
         this.mCurrText.setTextColor(i);
-        int i2 = (this.mNonPrimaryAlpha << 24) | (this.mTextColor & ViewCompat.MEASURED_SIZE_MASK);
+        int i2 = (this.mNonPrimaryAlpha << 24) | (this.mTextColor & 16777215);
         this.mPrevText.setTextColor(i2);
         this.mNextText.setTextColor(i2);
     }
@@ -339,7 +337,7 @@ public class PagerTitleStrip extends ViewGroup {
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         if (this.mPager != null) {
             float f = this.mLastKnownPositionOffset;
-            if (f < BitmapDescriptorFactory.HUE_RED) {
+            if (f < 0.0f) {
                 f = 0.0f;
             }
             updateTextPositions(this.mLastKnownCurrentPage, f, true);
@@ -375,7 +373,7 @@ public class PagerTitleStrip extends ViewGroup {
                 pagerTitleStrip.updateText(pagerTitleStrip.mPager.getCurrentItem(), PagerTitleStrip.this.mPager.getAdapter());
                 PagerTitleStrip pagerTitleStrip2 = PagerTitleStrip.this;
                 float f = pagerTitleStrip2.mLastKnownPositionOffset;
-                if (f < BitmapDescriptorFactory.HUE_RED) {
+                if (f < 0.0f) {
                     f = 0.0f;
                 }
                 pagerTitleStrip2.updateTextPositions(pagerTitleStrip2.mPager.getCurrentItem(), f, true);
@@ -398,7 +396,7 @@ public class PagerTitleStrip extends ViewGroup {
             pagerTitleStrip.updateText(pagerTitleStrip.mPager.getCurrentItem(), PagerTitleStrip.this.mPager.getAdapter());
             PagerTitleStrip pagerTitleStrip2 = PagerTitleStrip.this;
             float f = pagerTitleStrip2.mLastKnownPositionOffset;
-            if (f < BitmapDescriptorFactory.HUE_RED) {
+            if (f < 0.0f) {
                 f = 0.0f;
             }
             pagerTitleStrip2.updateTextPositions(pagerTitleStrip2.mPager.getCurrentItem(), f, true);

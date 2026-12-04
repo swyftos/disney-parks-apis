@@ -3,7 +3,7 @@ package org.bouncycastle.asn1.cmp;
 import org.bouncycastle.asn1.ASN1BitString;
 import org.bouncycastle.asn1.DERBitString;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class PKIFailureInfo extends DERBitString {
     public static final int ADD_INFO_NOT_AVAILABLE = 4194304;
     public static final int BAD_ALG = 128;

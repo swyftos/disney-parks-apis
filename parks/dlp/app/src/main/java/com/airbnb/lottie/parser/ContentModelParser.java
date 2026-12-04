@@ -4,11 +4,11 @@ import com.airbnb.lottie.LottieComposition;
 import com.airbnb.lottie.model.content.ContentModel;
 import com.airbnb.lottie.parser.moshi.JsonReader;
 import com.airbnb.lottie.utils.Logger;
-import com.google.common.base.Ascii;
+import com.contentsquare.android.core.system.DeviceInfo;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 abstract class ContentModelParser {
-    private static final JsonReader.Options NAMES = JsonReader.Options.m434of("ty", "d");
+    private static final JsonReader.Options NAMES = JsonReader.Options.of("ty", "d");
 
     static ContentModel parse(JsonReader jsonReader, LottieComposition lottieComposition) {
         ContentModel contentModel;
@@ -74,13 +74,13 @@ abstract class ContentModelParser {
                 b = !strNextString.equals("sr") ? (byte) -1 : (byte) 10;
                 break;
             case 3681:
-                b = !strNextString.equals("st") ? (byte) -1 : Ascii.f3535VT;
+                b = !strNextString.equals(DeviceInfo.BATCH_SDK_TYPE) ? (byte) -1 : (byte) 11;
                 break;
             case 3705:
-                b = !strNextString.equals("tm") ? (byte) -1 : Ascii.f3524FF;
+                b = !strNextString.equals("tm") ? (byte) -1 : (byte) 12;
                 break;
             case 3710:
-                b = !strNextString.equals("tr") ? (byte) -1 : Ascii.f3522CR;
+                b = !strNextString.equals("tr") ? (byte) -1 : (byte) 13;
                 break;
             default:
                 b = -1;

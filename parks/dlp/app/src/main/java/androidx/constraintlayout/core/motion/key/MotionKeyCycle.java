@@ -5,13 +5,11 @@ import androidx.constraintlayout.core.motion.utils.KeyCycleOscillator;
 import androidx.constraintlayout.core.motion.utils.SplineSet;
 import androidx.constraintlayout.core.motion.utils.TypedValues;
 import androidx.constraintlayout.core.motion.utils.Utils;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.google.common.base.Ascii;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class MotionKeyCycle extends MotionKey {
     public static final int KEY_TYPE = 4;
     public static final int SHAPE_BOUNCE = 6;
@@ -30,8 +28,8 @@ public class MotionKeyCycle extends MotionKey {
     private int mWaveShape = -1;
     private String mCustomWaveShape = null;
     private float mWavePeriod = Float.NaN;
-    private float mWaveOffset = BitmapDescriptorFactory.HUE_RED;
-    private float mWavePhase = BitmapDescriptorFactory.HUE_RED;
+    private float mWaveOffset = 0.0f;
+    private float mWavePhase = 0.0f;
     private float mProgress = Float.NaN;
     private float mAlpha = Float.NaN;
     private float mElevation = Float.NaN;
@@ -51,7 +49,7 @@ public class MotionKeyCycle extends MotionKey {
 
     @Override // androidx.constraintlayout.core.motion.key.MotionKey
     /* JADX INFO: renamed from: clone */
-    public MotionKey mo2362clone() {
+    public MotionKey mo215clone() {
         return null;
     }
 
@@ -191,231 +189,87 @@ public class MotionKeyCycle extends MotionKey {
         return true;
     }
 
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
     public float getValue(String str) {
         str.hashCode();
-        byte b = -1;
-        switch (str.hashCode()) {
-            case -1249320806:
-                if (str.equals("rotationX")) {
-                    b = 0;
-                }
-                break;
-            case -1249320805:
-                if (str.equals("rotationY")) {
-                    b = 1;
-                }
-                break;
-            case -1249320804:
-                if (str.equals("rotationZ")) {
-                    b = 2;
-                }
-                break;
-            case -1225497657:
-                if (str.equals("translationX")) {
-                    b = 3;
-                }
-                break;
-            case -1225497656:
-                if (str.equals("translationY")) {
-                    b = 4;
-                }
-                break;
-            case -1225497655:
-                if (str.equals("translationZ")) {
-                    b = 5;
-                }
-                break;
-            case -1019779949:
-                if (str.equals(TypedValues.CycleType.S_WAVE_OFFSET)) {
-                    b = 6;
-                }
-                break;
-            case -1001078227:
-                if (str.equals("progress")) {
-                    b = 7;
-                }
-                break;
-            case -908189618:
-                if (str.equals("scaleX")) {
-                    b = 8;
-                }
-                break;
-            case -908189617:
-                if (str.equals("scaleY")) {
-                    b = 9;
-                }
-                break;
-            case -4379043:
-                if (str.equals("elevation")) {
-                    b = 10;
-                }
-                break;
-            case 92909918:
-                if (str.equals("alpha")) {
-                    b = Ascii.f3535VT;
-                }
-                break;
-            case 106629499:
-                if (str.equals(TypedValues.CycleType.S_WAVE_PHASE)) {
-                    b = Ascii.f3524FF;
-                }
-                break;
-            case 803192288:
-                if (str.equals("pathRotate")) {
-                    b = Ascii.f3522CR;
-                }
-                break;
-        }
-        switch (b) {
-            case 0:
+        switch (str) {
+            case "rotationX":
                 return this.mRotationX;
-            case 1:
+            case "rotationY":
                 return this.mRotationY;
-            case 2:
+            case "rotationZ":
                 return this.mRotation;
-            case 3:
+            case "translationX":
                 return this.mTranslationX;
-            case 4:
+            case "translationY":
                 return this.mTranslationY;
-            case 5:
+            case "translationZ":
                 return this.mTranslationZ;
-            case 6:
+            case "offset":
                 return this.mWaveOffset;
-            case 7:
+            case "progress":
                 return this.mProgress;
-            case 8:
+            case "scaleX":
                 return this.mScaleX;
-            case 9:
+            case "scaleY":
                 return this.mScaleY;
-            case 10:
+            case "elevation":
                 return this.mElevation;
-            case 11:
+            case "alpha":
                 return this.mAlpha;
-            case 12:
+            case "phase":
                 return this.mWavePhase;
-            case 13:
+            case "pathRotate":
                 return this.mTransitionPathRotate;
             default:
                 return Float.NaN;
         }
     }
 
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
     @Override // androidx.constraintlayout.core.motion.utils.TypedValues
     public int getId(String str) {
-        byte b;
         str.hashCode();
-        switch (str.hashCode()) {
-            case -1581616630:
-                b = !str.equals(TypedValues.CycleType.S_CUSTOM_WAVE_SHAPE) ? (byte) -1 : (byte) 0;
-                break;
-            case -1310311125:
-                b = !str.equals("easing") ? (byte) -1 : (byte) 1;
-                break;
-            case -1249320806:
-                b = !str.equals("rotationX") ? (byte) -1 : (byte) 2;
-                break;
-            case -1249320805:
-                b = !str.equals("rotationY") ? (byte) -1 : (byte) 3;
-                break;
-            case -1249320804:
-                b = !str.equals("rotationZ") ? (byte) -1 : (byte) 4;
-                break;
-            case -1225497657:
-                b = !str.equals("translationX") ? (byte) -1 : (byte) 5;
-                break;
-            case -1225497656:
-                b = !str.equals("translationY") ? (byte) -1 : (byte) 6;
-                break;
-            case -1225497655:
-                b = !str.equals("translationZ") ? (byte) -1 : (byte) 7;
-                break;
-            case -1019779949:
-                b = !str.equals(TypedValues.CycleType.S_WAVE_OFFSET) ? (byte) -1 : (byte) 8;
-                break;
-            case -1001078227:
-                b = !str.equals("progress") ? (byte) -1 : (byte) 9;
-                break;
-            case -991726143:
-                b = !str.equals(TypedValues.CycleType.S_WAVE_PERIOD) ? (byte) -1 : (byte) 10;
-                break;
-            case -987906986:
-                b = !str.equals("pivotX") ? (byte) -1 : Ascii.f3535VT;
-                break;
-            case -987906985:
-                b = !str.equals("pivotY") ? (byte) -1 : Ascii.f3524FF;
-                break;
-            case -908189618:
-                b = !str.equals("scaleX") ? (byte) -1 : Ascii.f3522CR;
-                break;
-            case -908189617:
-                b = !str.equals("scaleY") ? (byte) -1 : Ascii.f3532SO;
-                break;
-            case 92909918:
-                b = !str.equals("alpha") ? (byte) -1 : Ascii.f3531SI;
-                break;
-            case 106629499:
-                b = !str.equals(TypedValues.CycleType.S_WAVE_PHASE) ? (byte) -1 : Ascii.DLE;
-                break;
-            case 579057826:
-                b = !str.equals("curveFit") ? (byte) -1 : (byte) 17;
-                break;
-            case 803192288:
-                b = !str.equals("pathRotate") ? (byte) -1 : Ascii.DC2;
-                break;
-            case 1532805160:
-                b = !str.equals("waveShape") ? (byte) -1 : (byte) 19;
-                break;
-            case 1941332754:
-                b = !str.equals("visibility") ? (byte) -1 : Ascii.DC4;
-                break;
-            default:
-                b = -1;
-                break;
-        }
-        switch (b) {
-            case 0:
-                return 422;
-            case 1:
+        switch (str) {
+            case "customWave":
+                return TypedValues.CycleType.TYPE_CUSTOM_WAVE_SHAPE;
+            case "easing":
                 return TypedValues.CycleType.TYPE_EASING;
-            case 2:
+            case "rotationX":
                 return 308;
-            case 3:
+            case "rotationY":
                 return 309;
-            case 4:
+            case "rotationZ":
                 return 310;
-            case 5:
+            case "translationX":
                 return 304;
-            case 6:
+            case "translationY":
                 return 305;
-            case 7:
+            case "translationZ":
                 return 306;
-            case 8:
+            case "offset":
                 return TypedValues.CycleType.TYPE_WAVE_OFFSET;
-            case 9:
+            case "progress":
                 return 315;
-            case 10:
+            case "period":
                 return TypedValues.CycleType.TYPE_WAVE_PERIOD;
-            case 11:
+            case "pivotX":
                 return 313;
-            case 12:
+            case "pivotY":
                 return 314;
-            case 13:
+            case "scaleX":
                 return 311;
-            case 14:
+            case "scaleY":
                 return 312;
-            case 15:
-                return 403;
-            case 16:
+            case "alpha":
+                return TypedValues.CycleType.TYPE_ALPHA;
+            case "phase":
                 return TypedValues.CycleType.TYPE_WAVE_PHASE;
-            case 17:
+            case "curveFit":
                 return TypedValues.CycleType.TYPE_CURVE_FIT;
-            case 18:
+            case "pathRotate":
                 return TypedValues.CycleType.TYPE_PATH_ROTATE;
-            case 19:
-                return 421;
-            case 20:
+            case "waveShape":
+                return TypedValues.CycleType.TYPE_WAVE_SHAPE;
+            case "visibility":
                 return TypedValues.CycleType.TYPE_VISIBILITY;
             default:
                 return -1;

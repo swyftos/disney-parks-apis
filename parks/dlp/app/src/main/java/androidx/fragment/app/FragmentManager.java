@@ -46,14 +46,13 @@ import androidx.core.view.MenuHost;
 import androidx.core.view.MenuProvider;
 import androidx.fragment.R;
 import androidx.fragment.app.strictmode.FragmentStrictMode;
-import androidx.lifecycle.Lifecycle;
-import androidx.lifecycle.LifecycleEventObserver;
-import androidx.lifecycle.LifecycleOwner;
-import androidx.lifecycle.ViewModelStore;
-import androidx.lifecycle.ViewModelStoreOwner;
+import androidx.savedstate.Lifecycle;
+import androidx.savedstate.LifecycleEventObserver;
+import androidx.savedstate.LifecycleOwner;
 import androidx.savedstate.SavedStateRegistry;
 import androidx.savedstate.SavedStateRegistryOwner;
-import com.dlp.BluetoothManager;
+import androidx.savedstate.ViewModelStore;
+import androidx.savedstate.ViewModelStoreOwner;
 import java.io.FileDescriptor;
 import java.io.PrintWriter;
 import java.util.ArrayDeque;
@@ -69,7 +68,7 @@ import java.util.Set;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public abstract class FragmentManager implements FragmentResultOwner {
     private static boolean DEBUG = false;
     public static final int POP_BACK_STACK_INCLUSIVE = 1;
@@ -507,7 +506,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
             }
             Iterator it2 = this.mTransitioningOp.mOps.iterator();
             while (it2.hasNext()) {
-                Fragment fragment = ((FragmentTransaction.C0653Op) it2.next()).mFragment;
+                Fragment fragment = ((FragmentTransaction.Op) it2.next()).mFragment;
                 if (fragment != null) {
                     fragment.mTransitioning = false;
                 }
@@ -518,7 +517,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
             }
             Iterator it4 = this.mTransitioningOp.mOps.iterator();
             while (it4.hasNext()) {
-                Fragment fragment2 = ((FragmentTransaction.C0653Op) it4.next()).mFragment;
+                Fragment fragment2 = ((FragmentTransaction.Op) it4.next()).mFragment;
                 if (fragment2 != null && fragment2.mContainer == null) {
                     createOrGetFragmentStateManager(fragment2).moveToExpectedState();
                 }
@@ -696,7 +695,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
             return;
         }
         LifecycleEventObserver lifecycleEventObserver = new LifecycleEventObserver() { // from class: androidx.fragment.app.FragmentManager.6
-            @Override // androidx.lifecycle.LifecycleEventObserver
+            @Override // androidx.savedstate.LifecycleEventObserver
             public void onStateChanged(LifecycleOwner lifecycleOwner2, Lifecycle.Event event) {
                 Bundle bundle;
                 if (event == Lifecycle.Event.ON_START && (bundle = (Bundle) FragmentManager.this.mResults.get(str)) != null) {
@@ -1343,7 +1342,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
             for (int i4 = i; i4 < i2; i4++) {
                 Iterator it = ((BackStackRecord) arrayList.get(i4)).mOps.iterator();
                 while (it.hasNext()) {
-                    Fragment fragment = ((FragmentTransaction.C0653Op) it.next()).mFragment;
+                    Fragment fragment = ((FragmentTransaction.Op) it.next()).mFragment;
                     if (fragment != null && fragment.mFragmentManager != null) {
                         this.mFragmentStore.makeActive(createOrGetFragmentStateManager(fragment));
                     }
@@ -1377,7 +1376,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
             BackStackRecord backStackRecord2 = (BackStackRecord) arrayList.get(i5);
             if (zBooleanValue) {
                 for (int size = backStackRecord2.mOps.size() - 1; size >= 0; size--) {
-                    Fragment fragment2 = ((FragmentTransaction.C0653Op) backStackRecord2.mOps.get(size)).mFragment;
+                    Fragment fragment2 = ((FragmentTransaction.Op) backStackRecord2.mOps.get(size)).mFragment;
                     if (fragment2 != null) {
                         createOrGetFragmentStateManager(fragment2).moveToExpectedState();
                     }
@@ -1385,7 +1384,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
             } else {
                 Iterator it5 = backStackRecord2.mOps.iterator();
                 while (it5.hasNext()) {
-                    Fragment fragment3 = ((FragmentTransaction.C0653Op) it5.next()).mFragment;
+                    Fragment fragment3 = ((FragmentTransaction.Op) it5.next()).mFragment;
                     if (fragment3 != null) {
                         createOrGetFragmentStateManager(fragment3).moveToExpectedState();
                     }
@@ -1417,7 +1416,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         while (i < i2) {
             Iterator it = ((BackStackRecord) arrayList.get(i)).mOps.iterator();
             while (it.hasNext()) {
-                Fragment fragment = ((FragmentTransaction.C0653Op) it.next()).mFragment;
+                Fragment fragment = ((FragmentTransaction.Op) it.next()).mFragment;
                 if (fragment != null && (viewGroup = fragment.mContainer) != null) {
                     hashSet.add(SpecialEffectsController.getOrCreateController(viewGroup, this));
                 }
@@ -1531,7 +1530,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
     Set fragmentsFromRecord(BackStackRecord backStackRecord) {
         HashSet hashSet = new HashSet();
         for (int i = 0; i < backStackRecord.mOps.size(); i++) {
-            Fragment fragment = ((FragmentTransaction.C0653Op) backStackRecord.mOps.get(i)).mFragment;
+            Fragment fragment = ((FragmentTransaction.Op) backStackRecord.mOps.get(i)).mFragment;
             if (fragment != null && backStackRecord.mAddToBackStack) {
                 hashSet.add(fragment);
             }
@@ -1555,7 +1554,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
             if (backStackRecord.mBeingSaved) {
                 Iterator it2 = backStackRecord.mOps.iterator();
                 while (it2.hasNext()) {
-                    Fragment fragment = ((FragmentTransaction.C0653Op) it2.next()).mFragment;
+                    Fragment fragment = ((FragmentTransaction.Op) it2.next()).mFragment;
                     if (fragment != null) {
                         map.put(fragment.mWho, fragment);
                     }
@@ -1592,14 +1591,14 @@ public abstract class FragmentManager implements FragmentResultOwner {
             BackStackRecord backStackRecord2 = (BackStackRecord) this.mBackStack.get(i3);
             HashSet hashSet2 = new HashSet();
             HashSet hashSet3 = new HashSet();
-            for (FragmentTransaction.C0653Op c0653Op : backStackRecord2.mOps) {
-                Fragment fragment = c0653Op.mFragment;
+            for (FragmentTransaction.Op op : backStackRecord2.mOps) {
+                Fragment fragment = op.mFragment;
                 if (fragment != null) {
-                    if (!c0653Op.mFromExpandedOp || (i = c0653Op.mCmd) == 1 || i == 2 || i == 8) {
+                    if (!op.mFromExpandedOp || (i = op.mCmd) == 1 || i == 2 || i == 8) {
                         hashSet.add(fragment);
                         hashSet2.add(fragment);
                     }
-                    int i4 = c0653Op.mCmd;
+                    int i4 = op.mCmd;
                     if (i4 == 1 || i4 == 2) {
                         hashSet3.add(fragment);
                     }
@@ -1690,7 +1689,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         this.mTransitioningOp = backStackRecord;
         Iterator it = backStackRecord.mOps.iterator();
         while (it.hasNext()) {
-            Fragment fragment = ((FragmentTransaction.C0653Op) it.next()).mFragment;
+            Fragment fragment = ((FragmentTransaction.Op) it.next()).mFragment;
             if (fragment != null) {
                 fragment.mTransitioning = true;
             }
@@ -1795,7 +1794,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
             fragmentManagerState.mBackStackStateKeys.addAll(this.mBackStackStates.keySet());
             fragmentManagerState.mBackStackStates.addAll(this.mBackStackStates.values());
             fragmentManagerState.mLaunchedFragments = new ArrayList(this.mLaunchedFragments);
-            bundle.putParcelable(BluetoothManager.BLE_STATUS_PARAM, fragmentManagerState);
+            bundle.putParcelable("state", fragmentManagerState);
             for (String str : this.mResults.keySet()) {
                 bundle.putBundle("result_" + str, (Bundle) this.mResults.get(str));
             }
@@ -1843,7 +1842,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
             }
         }
         this.mFragmentStore.restoreSaveState(map);
-        FragmentManagerState fragmentManagerState = (FragmentManagerState) bundle3.getParcelable(BluetoothManager.BLE_STATUS_PARAM);
+        FragmentManagerState fragmentManagerState = (FragmentManagerState) bundle3.getParcelable("state");
         if (fragmentManagerState == null) {
             return;
         }
@@ -1852,7 +1851,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         while (it.hasNext()) {
             Bundle savedState = this.mFragmentStore.setSavedState((String) it.next(), null);
             if (savedState != null) {
-                Fragment fragmentFindRetainedFragmentByWho = this.mNonConfig.findRetainedFragmentByWho(((FragmentState) savedState.getParcelable(BluetoothManager.BLE_STATUS_PARAM)).mWho);
+                Fragment fragmentFindRetainedFragmentByWho = this.mNonConfig.findRetainedFragmentByWho(((FragmentState) savedState.getParcelable("state")).mWho);
                 if (fragmentFindRetainedFragmentByWho != null) {
                     if (isLoggingEnabled(2)) {
                         Log.v(TAG, "restoreSaveState: re-attaching retained " + fragmentFindRetainedFragmentByWho);
@@ -1985,11 +1984,10 @@ public abstract class FragmentManager implements FragmentResultOwner {
         }
         this.mNonConfig.setIsStateSaved(isStateSaved());
         this.mFragmentStore.setNonConfig(this.mNonConfig);
-        Object obj = this.mHost;
-        if ((obj instanceof SavedStateRegistryOwner) && fragment == null) {
-            SavedStateRegistry savedStateRegistry = ((SavedStateRegistryOwner) obj).getSavedStateRegistry();
+        SavedStateRegistryOwner savedStateRegistryOwner = this.mHost;
+        if ((savedStateRegistryOwner instanceof SavedStateRegistryOwner) && fragment == null) {
+            SavedStateRegistry savedStateRegistry = savedStateRegistryOwner.getSavedStateRegistry();
             savedStateRegistry.registerSavedStateProvider("android:support:fragments", new SavedStateRegistry.SavedStateProvider() { // from class: androidx.fragment.app.FragmentManager$$ExternalSyntheticLambda4
-                @Override // androidx.savedstate.SavedStateRegistry.SavedStateProvider
                 public final Bundle saveState() {
                     return this.f$0.lambda$attachController$5();
                 }
@@ -1999,9 +1997,9 @@ public abstract class FragmentManager implements FragmentResultOwner {
                 restoreSaveStateInternal(bundleConsumeRestoredStateForKey);
             }
         }
-        Object obj2 = this.mHost;
-        if (obj2 instanceof ActivityResultRegistryOwner) {
-            ActivityResultRegistry activityResultRegistry = ((ActivityResultRegistryOwner) obj2).getActivityResultRegistry();
+        Object obj = this.mHost;
+        if (obj instanceof ActivityResultRegistryOwner) {
+            ActivityResultRegistry activityResultRegistry = ((ActivityResultRegistryOwner) obj).getActivityResultRegistry();
             if (fragment != null) {
                 str = fragment.mWho + ":";
             } else {
@@ -2069,25 +2067,25 @@ public abstract class FragmentManager implements FragmentResultOwner {
                 }
             });
         }
+        Object obj2 = this.mHost;
+        if (obj2 instanceof OnConfigurationChangedProvider) {
+            ((OnConfigurationChangedProvider) obj2).addOnConfigurationChangedListener(this.mOnConfigurationChangedListener);
+        }
         Object obj3 = this.mHost;
-        if (obj3 instanceof OnConfigurationChangedProvider) {
-            ((OnConfigurationChangedProvider) obj3).addOnConfigurationChangedListener(this.mOnConfigurationChangedListener);
+        if (obj3 instanceof OnTrimMemoryProvider) {
+            ((OnTrimMemoryProvider) obj3).addOnTrimMemoryListener(this.mOnTrimMemoryListener);
         }
         Object obj4 = this.mHost;
-        if (obj4 instanceof OnTrimMemoryProvider) {
-            ((OnTrimMemoryProvider) obj4).addOnTrimMemoryListener(this.mOnTrimMemoryListener);
+        if (obj4 instanceof OnMultiWindowModeChangedProvider) {
+            ((OnMultiWindowModeChangedProvider) obj4).addOnMultiWindowModeChangedListener(this.mOnMultiWindowModeChangedListener);
         }
         Object obj5 = this.mHost;
-        if (obj5 instanceof OnMultiWindowModeChangedProvider) {
-            ((OnMultiWindowModeChangedProvider) obj5).addOnMultiWindowModeChangedListener(this.mOnMultiWindowModeChangedListener);
+        if (obj5 instanceof OnPictureInPictureModeChangedProvider) {
+            ((OnPictureInPictureModeChangedProvider) obj5).addOnPictureInPictureModeChangedListener(this.mOnPictureInPictureModeChangedListener);
         }
         Object obj6 = this.mHost;
-        if (obj6 instanceof OnPictureInPictureModeChangedProvider) {
-            ((OnPictureInPictureModeChangedProvider) obj6).addOnPictureInPictureModeChangedListener(this.mOnPictureInPictureModeChangedListener);
-        }
-        Object obj7 = this.mHost;
-        if ((obj7 instanceof MenuHost) && fragment == null) {
-            ((MenuHost) obj7).addMenuProvider(this.mMenuProvider);
+        if ((obj6 instanceof MenuHost) && fragment == null) {
+            ((MenuHost) obj6).addMenuProvider(this.mMenuProvider);
         }
     }
 

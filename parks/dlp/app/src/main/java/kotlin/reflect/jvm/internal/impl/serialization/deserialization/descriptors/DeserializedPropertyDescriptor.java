@@ -18,7 +18,7 @@ import kotlin.reflect.jvm.internal.impl.name.Name;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class DeserializedPropertyDescriptor extends PropertyDescriptorImpl implements DeserializedCallableMemberDescriptor {
     private final DeserializedContainerSource containerSource;
     private final NameResolver nameResolver;
@@ -56,19 +56,19 @@ public final class DeserializedPropertyDescriptor extends PropertyDescriptorImpl
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public DeserializedPropertyDescriptor(@NotNull DeclarationDescriptor containingDeclaration, @Nullable PropertyDescriptor propertyDescriptor, @NotNull Annotations annotations, @NotNull Modality modality, @NotNull DescriptorVisibility visibility, boolean z, @NotNull Name name, @NotNull CallableMemberDescriptor.Kind kind, boolean z2, boolean z3, boolean z4, boolean z5, boolean z6, @NotNull ProtoBuf.Property proto, @NotNull NameResolver nameResolver, @NotNull TypeTable typeTable, @NotNull VersionRequirementTable versionRequirementTable, @Nullable DeserializedContainerSource deserializedContainerSource) {
-        super(containingDeclaration, propertyDescriptor, annotations, modality, visibility, z, name, kind, SourceElement.NO_SOURCE, z2, z3, z6, false, z4, z5);
-        Intrinsics.checkNotNullParameter(containingDeclaration, "containingDeclaration");
+    public DeserializedPropertyDescriptor(@NotNull DeclarationDescriptor declarationDescriptor, @Nullable PropertyDescriptor propertyDescriptor, @NotNull Annotations annotations, @NotNull Modality modality, @NotNull DescriptorVisibility descriptorVisibility, boolean z, @NotNull Name name, @NotNull CallableMemberDescriptor.Kind kind, boolean z2, boolean z3, boolean z4, boolean z5, boolean z6, @NotNull ProtoBuf.Property property, @NotNull NameResolver nameResolver, @NotNull TypeTable typeTable, @NotNull VersionRequirementTable versionRequirementTable, @Nullable DeserializedContainerSource deserializedContainerSource) {
+        super(declarationDescriptor, propertyDescriptor, annotations, modality, descriptorVisibility, z, name, kind, SourceElement.NO_SOURCE, z2, z3, z6, false, z4, z5);
+        Intrinsics.checkNotNullParameter(declarationDescriptor, "containingDeclaration");
         Intrinsics.checkNotNullParameter(annotations, "annotations");
         Intrinsics.checkNotNullParameter(modality, "modality");
-        Intrinsics.checkNotNullParameter(visibility, "visibility");
+        Intrinsics.checkNotNullParameter(descriptorVisibility, "visibility");
         Intrinsics.checkNotNullParameter(name, "name");
         Intrinsics.checkNotNullParameter(kind, "kind");
-        Intrinsics.checkNotNullParameter(proto, "proto");
+        Intrinsics.checkNotNullParameter(property, "proto");
         Intrinsics.checkNotNullParameter(nameResolver, "nameResolver");
         Intrinsics.checkNotNullParameter(typeTable, "typeTable");
         Intrinsics.checkNotNullParameter(versionRequirementTable, "versionRequirementTable");
-        this.proto = proto;
+        this.proto = property;
         this.nameResolver = nameResolver;
         this.typeTable = typeTable;
         this.versionRequirementTable = versionRequirementTable;
@@ -77,14 +77,14 @@ public final class DeserializedPropertyDescriptor extends PropertyDescriptorImpl
 
     @Override // kotlin.reflect.jvm.internal.impl.descriptors.impl.PropertyDescriptorImpl
     @NotNull
-    protected PropertyDescriptorImpl createSubstitutedCopy(@NotNull DeclarationDescriptor newOwner, @NotNull Modality newModality, @NotNull DescriptorVisibility newVisibility, @Nullable PropertyDescriptor propertyDescriptor, @NotNull CallableMemberDescriptor.Kind kind, @NotNull Name newName, @NotNull SourceElement source) {
-        Intrinsics.checkNotNullParameter(newOwner, "newOwner");
-        Intrinsics.checkNotNullParameter(newModality, "newModality");
-        Intrinsics.checkNotNullParameter(newVisibility, "newVisibility");
+    protected PropertyDescriptorImpl createSubstitutedCopy(@NotNull DeclarationDescriptor declarationDescriptor, @NotNull Modality modality, @NotNull DescriptorVisibility descriptorVisibility, @Nullable PropertyDescriptor propertyDescriptor, @NotNull CallableMemberDescriptor.Kind kind, @NotNull Name name, @NotNull SourceElement sourceElement) {
+        Intrinsics.checkNotNullParameter(declarationDescriptor, "newOwner");
+        Intrinsics.checkNotNullParameter(modality, "newModality");
+        Intrinsics.checkNotNullParameter(descriptorVisibility, "newVisibility");
         Intrinsics.checkNotNullParameter(kind, "kind");
-        Intrinsics.checkNotNullParameter(newName, "newName");
-        Intrinsics.checkNotNullParameter(source, "source");
-        return new DeserializedPropertyDescriptor(newOwner, propertyDescriptor, getAnnotations(), newModality, newVisibility, isVar(), newName, kind, isLateInit(), isConst(), isExternal(), isDelegated(), isExpect(), getProto(), getNameResolver(), getTypeTable(), getVersionRequirementTable(), getContainerSource());
+        Intrinsics.checkNotNullParameter(name, "newName");
+        Intrinsics.checkNotNullParameter(sourceElement, "source");
+        return new DeserializedPropertyDescriptor(declarationDescriptor, propertyDescriptor, getAnnotations(), modality, descriptorVisibility, isVar(), name, kind, isLateInit(), isConst(), isExternal(), isDelegated(), isExpect(), getProto(), getNameResolver(), getTypeTable(), getVersionRequirementTable(), getContainerSource());
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.descriptors.impl.PropertyDescriptorImpl, kotlin.reflect.jvm.internal.impl.descriptors.MemberDescriptor

@@ -5,10 +5,11 @@ import android.database.Cursor;
 import android.database.SQLException;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
+import androidx.autofill.HintConstants;
 import androidx.media3.common.util.Log;
 import androidx.media3.common.util.UnstableApi;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public class StandaloneDatabaseProvider extends SQLiteOpenHelper implements DatabaseProvider {
     public static final String DATABASE_NAME = "exoplayer_internal.db";
@@ -31,7 +32,7 @@ public class StandaloneDatabaseProvider extends SQLiteOpenHelper implements Data
     }
 
     private static void wipeDatabase(SQLiteDatabase sQLiteDatabase) {
-        Cursor cursorQuery = sQLiteDatabase.query("sqlite_master", new String[]{"type", "name"}, null, null, null, null, null);
+        Cursor cursorQuery = sQLiteDatabase.query("sqlite_master", new String[]{"type", HintConstants.AUTOFILL_HINT_NAME}, null, null, null, null, null);
         while (cursorQuery.moveToNext()) {
             try {
                 String string = cursorQuery.getString(0);
@@ -41,7 +42,7 @@ public class StandaloneDatabaseProvider extends SQLiteOpenHelper implements Data
                     try {
                         sQLiteDatabase.execSQL(str);
                     } catch (SQLException e) {
-                        Log.m227e("SADatabaseProvider", "Error executing " + str, e);
+                        Log.e("SADatabaseProvider", "Error executing " + str, e);
                     }
                 }
             } catch (Throwable th) {

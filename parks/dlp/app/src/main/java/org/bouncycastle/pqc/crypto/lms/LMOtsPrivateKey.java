@@ -2,32 +2,28 @@ package org.bouncycastle.pqc.crypto.lms;
 
 import org.bouncycastle.crypto.Digest;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 class LMOtsPrivateKey {
-
-    /* JADX INFO: renamed from: I */
-    private final byte[] f4841I;
+    private final byte[] I;
     private final byte[] masterSecret;
     private final LMOtsParameters parameter;
-
-    /* JADX INFO: renamed from: q */
-    private final int f4842q;
+    private final int q;
 
     public LMOtsPrivateKey(LMOtsParameters lMOtsParameters, byte[] bArr, int i, byte[] bArr2) {
         this.parameter = lMOtsParameters;
-        this.f4841I = bArr;
-        this.f4842q = i;
+        this.I = bArr;
+        this.q = i;
         this.masterSecret = bArr2;
     }
 
     SeedDerive getDerivationFunction() {
-        SeedDerive seedDerive = new SeedDerive(this.f4841I, this.masterSecret, DigestUtil.getDigest(this.parameter.getDigestOID()));
-        seedDerive.setQ(this.f4842q);
+        SeedDerive seedDerive = new SeedDerive(this.I, this.masterSecret, DigestUtil.getDigest(this.parameter.getDigestOID()));
+        seedDerive.setQ(this.q);
         return seedDerive;
     }
 
     public byte[] getI() {
-        return this.f4841I;
+        return this.I;
     }
 
     public LMOtsParameters getParameter() {
@@ -35,7 +31,7 @@ class LMOtsPrivateKey {
     }
 
     public int getQ() {
-        return this.f4842q;
+        return this.q;
     }
 
     LMSContext getSignatureContext(LMSigParameters lMSigParameters, byte[][] bArr) {

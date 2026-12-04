@@ -6,7 +6,7 @@ import androidx.media3.exoplayer.source.SampleQueue;
 import androidx.media3.extractor.DiscardingTrackOutput;
 import androidx.media3.extractor.TrackOutput;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class BaseMediaChunkOutput implements ChunkExtractor.TrackOutputProvider {
     private final SampleQueue[] sampleQueues;
@@ -28,7 +28,7 @@ public final class BaseMediaChunkOutput implements ChunkExtractor.TrackOutputPro
                 }
                 i3++;
             } else {
-                Log.m226e("BaseMediaChunkOutput", "Unmatched track of type: " + i2);
+                Log.e("BaseMediaChunkOutput", "Unmatched track of type: " + i2);
                 return new DiscardingTrackOutput();
             }
         }

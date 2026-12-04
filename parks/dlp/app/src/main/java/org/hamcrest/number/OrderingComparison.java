@@ -1,12 +1,13 @@
 package org.hamcrest.number;
 
 import java.lang.Comparable;
+import org.apache.commons.lang3.StringUtils;
 import org.hamcrest.Description;
 import org.hamcrest.Factory;
 import org.hamcrest.Matcher;
 import org.hamcrest.TypeSafeMatcher;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class OrderingComparison<T extends Comparable<T>> extends TypeSafeMatcher<T> {
     private static final String[] comparisonDescriptions = {"less than", "equal to", "greater than"};
     private final Comparable expected;
@@ -27,7 +28,7 @@ public class OrderingComparison<T extends Comparable<T>> extends TypeSafeMatcher
 
     @Override // org.hamcrest.TypeSafeMatcher
     public void describeMismatchSafely(T t, Description description) {
-        description.appendValue(t).appendText(" was ").appendText(asText(t.compareTo(this.expected))).appendText(" ").appendValue(this.expected);
+        description.appendValue(t).appendText(" was ").appendText(asText(t.compareTo(this.expected))).appendText(StringUtils.SPACE).appendValue(this.expected);
     }
 
     @Override // org.hamcrest.SelfDescribing
@@ -36,7 +37,7 @@ public class OrderingComparison<T extends Comparable<T>> extends TypeSafeMatcher
         if (this.minCompare != this.maxCompare) {
             description.appendText(" or ").appendText(asText(this.maxCompare));
         }
-        description.appendText(" ").appendValue(this.expected);
+        description.appendText(StringUtils.SPACE).appendValue(this.expected);
     }
 
     private static String asText(int i) {

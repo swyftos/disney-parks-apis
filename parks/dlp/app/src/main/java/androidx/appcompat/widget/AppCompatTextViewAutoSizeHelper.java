@@ -17,14 +17,13 @@ import androidx.annotation.DoNotInline;
 import androidx.annotation.NonNull;
 import androidx.appcompat.R;
 import androidx.core.view.ViewCompat;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.concurrent.ConcurrentHashMap;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class AppCompatTextViewAutoSizeHelper {
     private static final RectF TEMP_RECTF = new RectF();
     private static ConcurrentHashMap sTextViewMethodByNameCache = new ConcurrentHashMap();
@@ -239,13 +238,13 @@ class AppCompatTextViewAutoSizeHelper {
     }
 
     private void validateAndSetAutoSizeTextTypeUniformConfiguration(float f, float f2, float f3) {
-        if (f <= BitmapDescriptorFactory.HUE_RED) {
+        if (f <= 0.0f) {
             throw new IllegalArgumentException("Minimum auto-size text size (" + f + "px) is less or equal to (0px)");
         }
         if (f2 <= f) {
             throw new IllegalArgumentException("Maximum auto-size text size (" + f2 + "px) is less or equal to minimum auto-size text size (" + f + "px)");
         }
-        if (f3 <= BitmapDescriptorFactory.HUE_RED) {
+        if (f3 <= 0.0f) {
             throw new IllegalArgumentException("The auto-size step granularity (" + f3 + "px) is less or equal to (0px)");
         }
         this.mAutoSizeTextType = 1;

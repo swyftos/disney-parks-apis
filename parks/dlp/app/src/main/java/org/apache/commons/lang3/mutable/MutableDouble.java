@@ -1,6 +1,6 @@
 package org.apache.commons.lang3.mutable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class MutableDouble extends Number implements Comparable<MutableDouble>, Mutable<Number> {
     private static final long serialVersionUID = 1587163916;
     private double value;
@@ -95,7 +95,7 @@ public class MutableDouble extends Number implements Comparable<MutableDouble>, 
 
     @Override // org.apache.commons.lang3.mutable.Mutable
     @Deprecated
-    /* JADX INFO: renamed from: getValue, reason: merged with bridge method [inline-methods] */
+    /* JADX INFO: renamed from: getValue */
     public Number getValue2() {
         return Double.valueOf(this.value);
     }

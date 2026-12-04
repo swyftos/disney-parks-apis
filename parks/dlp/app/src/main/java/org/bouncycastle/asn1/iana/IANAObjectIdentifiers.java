@@ -1,9 +1,8 @@
 package org.bouncycastle.asn1.iana;
 
-import androidx.exifinterface.media.ExifInterface;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface IANAObjectIdentifiers {
     public static final ASN1ObjectIdentifier SNMPv2;
     public static final ASN1ObjectIdentifier _private;
@@ -27,8 +26,8 @@ public interface IANAObjectIdentifiers {
         ASN1ObjectIdentifier aSN1ObjectIdentifier = new ASN1ObjectIdentifier("1.3.6.1");
         internet = aSN1ObjectIdentifier;
         directory = aSN1ObjectIdentifier.branch("1");
-        mgmt = aSN1ObjectIdentifier.branch(ExifInterface.GPS_MEASUREMENT_2D);
-        experimental = aSN1ObjectIdentifier.branch(ExifInterface.GPS_MEASUREMENT_3D);
+        mgmt = aSN1ObjectIdentifier.branch("2");
+        experimental = aSN1ObjectIdentifier.branch("3");
         _private = aSN1ObjectIdentifier.branch("4");
         ASN1ObjectIdentifier aSN1ObjectIdentifierBranch = aSN1ObjectIdentifier.branch("5");
         security = aSN1ObjectIdentifierBranch;
@@ -43,8 +42,8 @@ public interface IANAObjectIdentifiers {
         ASN1ObjectIdentifier aSN1ObjectIdentifierBranch4 = aSN1ObjectIdentifierBranch3.branch("1");
         isakmpOakley = aSN1ObjectIdentifierBranch4;
         hmacMD5 = aSN1ObjectIdentifierBranch4.branch("1");
-        hmacSHA1 = aSN1ObjectIdentifierBranch4.branch(ExifInterface.GPS_MEASUREMENT_2D);
-        hmacTIGER = aSN1ObjectIdentifierBranch4.branch(ExifInterface.GPS_MEASUREMENT_3D);
+        hmacSHA1 = aSN1ObjectIdentifierBranch4.branch("2");
+        hmacTIGER = aSN1ObjectIdentifierBranch4.branch("3");
         hmacRIPEMD160 = aSN1ObjectIdentifierBranch4.branch("4");
     }
 }

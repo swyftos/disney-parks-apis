@@ -8,12 +8,13 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.WeakHashMap;
 import java.util.function.Supplier;
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
 import org.apache.commons.lang3.ClassUtils;
 import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.StringEscapeUtils;
 import org.apache.commons.lang3.Strings;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class ToStringStyle implements Serializable {
     private static final long serialVersionUID = -2587890625525655916L;
     private boolean fieldSeparatorAtEnd;
@@ -73,7 +74,7 @@ public abstract class ToStringStyle implements Serializable {
             setArrayEnd("]");
             setFieldSeparator(",");
             setFieldNameValueSeparator(":");
-            setNullText("null");
+            setNullText(AbstractJsonLexerKt.NULL);
             setSummaryObjectStartText("\"<");
             setSummaryObjectEndText(">\"");
             setSizeStartText("\"<size=");
@@ -987,7 +988,7 @@ public abstract class ToStringStyle implements Serializable {
     }
 
     protected void removeLastFieldSeparator(StringBuffer stringBuffer) {
-        if (Strings.f3987CS.endsWith(stringBuffer, getFieldSeparator())) {
+        if (Strings.CS.endsWith(stringBuffer, getFieldSeparator())) {
             stringBuffer.setLength(stringBuffer.length() - getFieldSeparator().length());
         }
     }

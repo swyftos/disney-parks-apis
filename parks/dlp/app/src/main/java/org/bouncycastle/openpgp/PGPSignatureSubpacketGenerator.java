@@ -18,6 +18,7 @@ import org.bouncycastle.bcpg.sig.PreferredAlgorithms;
 import org.bouncycastle.bcpg.sig.PrimaryUserID;
 import org.bouncycastle.bcpg.sig.Revocable;
 import org.bouncycastle.bcpg.sig.RevocationKey;
+import org.bouncycastle.bcpg.sig.RevocationKeyTags;
 import org.bouncycastle.bcpg.sig.RevocationReason;
 import org.bouncycastle.bcpg.sig.SignatureCreationTime;
 import org.bouncycastle.bcpg.sig.SignatureExpirationTime;
@@ -25,7 +26,7 @@ import org.bouncycastle.bcpg.sig.SignatureTarget;
 import org.bouncycastle.bcpg.sig.SignerUserID;
 import org.bouncycastle.bcpg.sig.TrustSignature;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class PGPSignatureSubpacketGenerator {
     List packets = new ArrayList();
 
@@ -64,7 +65,7 @@ public class PGPSignatureSubpacketGenerator {
     }
 
     public void addRevocationKey(boolean z, int i, byte[] bArr) {
-        this.packets.add(new RevocationKey(z, (byte) -128, i, bArr));
+        this.packets.add(new RevocationKey(z, RevocationKeyTags.CLASS_DEFAULT, i, bArr));
     }
 
     public void addSignerUserID(boolean z, String str) {

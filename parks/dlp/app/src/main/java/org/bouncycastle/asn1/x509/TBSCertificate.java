@@ -15,7 +15,7 @@ import org.bouncycastle.asn1.x500.X500Name;
 import org.bouncycastle.util.BigIntegers;
 import org.bouncycastle.util.Properties;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class TBSCertificate extends ASN1Object {
     Time endDate;
     Extensions extensions;

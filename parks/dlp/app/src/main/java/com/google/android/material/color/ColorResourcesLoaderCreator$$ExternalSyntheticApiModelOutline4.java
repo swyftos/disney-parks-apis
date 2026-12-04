@@ -1,8 +1,7 @@
 package com.google.android.material.color;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public abstract /* synthetic */ class ColorResourcesLoaderCreator$$ExternalSyntheticApiModelOutline4 {
-    /* JADX INFO: renamed from: m */
-    public static /* synthetic */ void m1473m() {
+    public static /* synthetic */ void m() {
     }
 }

@@ -1,6 +1,5 @@
 package com.amazonaws.services.kms.model.transform;
 
-import androidx.constraintlayout.widget.Constraints;
 import com.amazonaws.services.kms.model.GrantListEntry;
 import com.amazonaws.transform.JsonUnmarshallerContext;
 import com.amazonaws.transform.ListUnmarshaller;
@@ -9,7 +8,7 @@ import com.amazonaws.transform.Unmarshaller;
 import com.amazonaws.util.json.AwsJsonReader;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class GrantListEntryJsonUnmarshaller implements Unmarshaller<GrantListEntry, JsonUnmarshallerContext> {
     private static GrantListEntryJsonUnmarshaller instance;
 
@@ -43,7 +42,7 @@ class GrantListEntryJsonUnmarshaller implements Unmarshaller<GrantListEntry, Jso
                 grantListEntry.setIssuingAccount(SimpleTypeJsonUnmarshallers.StringJsonUnmarshaller.getInstance().unmarshall(jsonUnmarshallerContext));
             } else if (strNextName.equals("Operations")) {
                 grantListEntry.setOperations(new ListUnmarshaller(SimpleTypeJsonUnmarshallers.StringJsonUnmarshaller.getInstance()).unmarshall(jsonUnmarshallerContext));
-            } else if (strNextName.equals(Constraints.TAG)) {
+            } else if (strNextName.equals("Constraints")) {
                 grantListEntry.setConstraints(GrantConstraintsJsonUnmarshaller.getInstance().unmarshall(jsonUnmarshallerContext));
             } else {
                 reader.skipValue();

@@ -5,7 +5,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import javax.inject.Provider;
 import org.hamcrest.Matcher;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class RootViewPicker_RootResultFetcher_Factory implements Provider<RootViewPicker.RootResultFetcher> {
     private final Provider activeRootListerProvider;
     private final Provider rootMatcherRefProvider;
@@ -23,10 +23,8 @@ public final class RootViewPicker_RootResultFetcher_Factory implements Provider<
         return new RootViewPicker.RootResultFetcher(activeRootLister, atomicReference);
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // javax.inject.Provider
-    /* JADX INFO: renamed from: get */
-    public RootViewPicker.RootResultFetcher get2() {
-        return newInstance((ActiveRootLister) this.activeRootListerProvider.get2(), (AtomicReference) this.rootMatcherRefProvider.get2());
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public RootViewPicker.RootResultFetcher m57get() {
+        return newInstance((ActiveRootLister) this.activeRootListerProvider.get(), (AtomicReference) this.rootMatcherRefProvider.get());
     }
 }

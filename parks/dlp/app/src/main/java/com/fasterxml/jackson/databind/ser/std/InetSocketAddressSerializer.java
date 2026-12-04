@@ -10,7 +10,7 @@ import java.net.Inet6Address;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class InetSocketAddressSerializer extends StdScalarSerializer<InetSocketAddress> {
     public InetSocketAddressSerializer() {
         super(InetSocketAddress.class);

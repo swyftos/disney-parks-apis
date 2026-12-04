@@ -10,13 +10,13 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class SefReader {
     private final List dataReferences = new ArrayList();
     private int readerState = 0;
     private int tailLength;
-    private static final Splitter COLON_SPLITTER = Splitter.m1495on(':');
-    private static final Splitter ASTERISK_SPLITTER = Splitter.m1495on('*');
+    private static final Splitter COLON_SPLITTER = Splitter.on(':');
+    private static final Splitter ASTERISK_SPLITTER = Splitter.on('*');
 
     public void reset() {
         this.dataReferences.clear();
@@ -102,14 +102,14 @@ final class SefReader {
 
     private static SlowMotionData readSlowMotionData(ParsableByteArray parsableByteArray, int i) throws ParserException {
         ArrayList arrayList = new ArrayList();
-        List<String> listSplitToList = ASTERISK_SPLITTER.splitToList(parsableByteArray.readString(i));
+        List listSplitToList = ASTERISK_SPLITTER.splitToList(parsableByteArray.readString(i));
         for (int i2 = 0; i2 < listSplitToList.size(); i2++) {
-            List<String> listSplitToList2 = COLON_SPLITTER.splitToList(listSplitToList.get(i2));
+            List listSplitToList2 = COLON_SPLITTER.splitToList((CharSequence) listSplitToList.get(i2));
             if (listSplitToList2.size() != 3) {
                 throw ParserException.createForMalformedContainer(null, null);
             }
             try {
-                arrayList.add(new SlowMotionData.Segment(Long.parseLong(listSplitToList2.get(0)), Long.parseLong(listSplitToList2.get(1)), 1 << (Integer.parseInt(listSplitToList2.get(2)) - 1)));
+                arrayList.add(new SlowMotionData.Segment(Long.parseLong((String) listSplitToList2.get(0)), Long.parseLong((String) listSplitToList2.get(1)), 1 << (Integer.parseInt((String) listSplitToList2.get(2)) - 1)));
             } catch (NumberFormatException e) {
                 throw ParserException.createForMalformedContainer(null, e);
             }

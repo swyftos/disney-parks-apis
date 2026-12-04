@@ -10,22 +10,16 @@ import org.bouncycastle.asn1.ASN1Sequence;
 import org.bouncycastle.asn1.ASN1TaggedObject;
 import org.bouncycastle.asn1.DERSequence;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class DSAParameter extends ASN1Object {
-
-    /* JADX INFO: renamed from: g */
-    ASN1Integer f4058g;
-
-    /* JADX INFO: renamed from: p */
-    ASN1Integer f4059p;
-
-    /* JADX INFO: renamed from: q */
-    ASN1Integer f4060q;
+    ASN1Integer g;
+    ASN1Integer p;
+    ASN1Integer q;
 
     public DSAParameter(BigInteger bigInteger, BigInteger bigInteger2, BigInteger bigInteger3) {
-        this.f4059p = new ASN1Integer(bigInteger);
-        this.f4060q = new ASN1Integer(bigInteger2);
-        this.f4058g = new ASN1Integer(bigInteger3);
+        this.p = new ASN1Integer(bigInteger);
+        this.q = new ASN1Integer(bigInteger2);
+        this.g = new ASN1Integer(bigInteger3);
     }
 
     private DSAParameter(ASN1Sequence aSN1Sequence) {
@@ -33,9 +27,9 @@ public class DSAParameter extends ASN1Object {
             throw new IllegalArgumentException("Bad sequence size: " + aSN1Sequence.size());
         }
         Enumeration objects = aSN1Sequence.getObjects();
-        this.f4059p = ASN1Integer.getInstance(objects.nextElement());
-        this.f4060q = ASN1Integer.getInstance(objects.nextElement());
-        this.f4058g = ASN1Integer.getInstance(objects.nextElement());
+        this.p = ASN1Integer.getInstance(objects.nextElement());
+        this.q = ASN1Integer.getInstance(objects.nextElement());
+        this.g = ASN1Integer.getInstance(objects.nextElement());
     }
 
     public static DSAParameter getInstance(Object obj) {
@@ -53,23 +47,23 @@ public class DSAParameter extends ASN1Object {
     }
 
     public BigInteger getG() {
-        return this.f4058g.getPositiveValue();
+        return this.g.getPositiveValue();
     }
 
     public BigInteger getP() {
-        return this.f4059p.getPositiveValue();
+        return this.p.getPositiveValue();
     }
 
     public BigInteger getQ() {
-        return this.f4060q.getPositiveValue();
+        return this.q.getPositiveValue();
     }
 
     @Override // org.bouncycastle.asn1.ASN1Object, org.bouncycastle.asn1.ASN1Encodable
     public ASN1Primitive toASN1Primitive() {
         ASN1EncodableVector aSN1EncodableVector = new ASN1EncodableVector(3);
-        aSN1EncodableVector.add(this.f4059p);
-        aSN1EncodableVector.add(this.f4060q);
-        aSN1EncodableVector.add(this.f4058g);
+        aSN1EncodableVector.add(this.p);
+        aSN1EncodableVector.add(this.q);
+        aSN1EncodableVector.add(this.g);
         return new DERSequence(aSN1EncodableVector);
     }
 }

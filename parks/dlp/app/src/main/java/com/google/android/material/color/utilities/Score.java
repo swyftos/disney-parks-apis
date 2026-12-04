@@ -1,8 +1,6 @@
 package com.google.android.material.color.utilities;
 
 import androidx.annotation.RestrictTo;
-import androidx.camera.video.AudioStats;
-import com.contentsquare.android.api.Currencies;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -10,7 +8,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public final class Score {
     public static List<Integer> score(Map<Integer, Integer> map) {
@@ -27,8 +25,8 @@ public final class Score {
 
     public static List<Integer> score(Map<Integer, Integer> map, int i, int i2, boolean z) {
         ArrayList<Hct> arrayList = new ArrayList();
-        int[] iArr = new int[Currencies.IDR];
-        double d = AudioStats.AUDIO_AMPLITUDE_NONE;
+        int[] iArr = new int[360];
+        double d = 0.0d;
         for (Map.Entry<Integer, Integer> entry : map.entrySet()) {
             Hct hctFromInt = Hct.fromInt(entry.getKey().intValue());
             arrayList.add(hctFromInt);
@@ -37,7 +35,7 @@ public final class Score {
             iArr[iFloor] = iArr[iFloor] + iIntValue;
             d += (double) iIntValue;
         }
-        double[] dArr = new double[Currencies.IDR];
+        double[] dArr = new double[360];
         for (int i3 = 0; i3 < 360; i3++) {
             double d2 = ((double) iArr[i3]) / d;
             for (int i4 = i3 - 14; i4 < i3 + 16; i4++) {

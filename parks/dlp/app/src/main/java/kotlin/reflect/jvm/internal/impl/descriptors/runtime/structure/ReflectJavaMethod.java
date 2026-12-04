@@ -14,14 +14,14 @@ import kotlin.reflect.jvm.internal.impl.load.java.structure.JavaValueParameter;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nReflectJavaMethod.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ReflectJavaMethod.kt\norg/jetbrains/kotlin/descriptors/runtime/structure/ReflectJavaMethod\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 3 _Arrays.kt\nkotlin/collections/ArraysKt___ArraysKt\n*L\n1#1,37:1\n1#2:38\n11165#3:39\n11500#3,3:40\n*S KotlinDebug\n*F\n+ 1 ReflectJavaMethod.kt\norg/jetbrains/kotlin/descriptors/runtime/structure/ReflectJavaMethod\n*L\n35#1:39\n35#1:40,3\n*E\n"})
 public final class ReflectJavaMethod extends ReflectJavaMember implements JavaMethod {
     private final Method member;
 
-    public ReflectJavaMethod(@NotNull Method member) {
-        Intrinsics.checkNotNullParameter(member, "member");
-        this.member = member;
+    public ReflectJavaMethod(@NotNull Method method) {
+        Intrinsics.checkNotNullParameter(method, "member");
+        this.member = method;
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.descriptors.runtime.structure.ReflectJavaMember

@@ -1,7 +1,6 @@
 package com.swmansion.rnscreens.events;
 
 import android.animation.Animator;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.swmansion.rnscreens.ScreenStackFragmentWrapper;
 import kotlin.Metadata;
 import kotlin.NoWhenBranchMatchedException;
@@ -11,8 +10,8 @@ import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes4.dex */
-@Metadata(m1835d1 = {"\u00004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\u0018\u0000 \u00162\u00020\u0001:\u0003\u0014\u0015\u0016B!\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007¢\u0006\u0004\b\b\u0010\tJ\b\u0010\f\u001a\u00020\rH\u0002J\u0010\u0010\u000e\u001a\u00020\r2\u0006\u0010\u000f\u001a\u00020\u0010H\u0016J\u0010\u0010\u0011\u001a\u00020\r2\u0006\u0010\u000f\u001a\u00020\u0010H\u0016J\u0010\u0010\u0012\u001a\u00020\r2\u0006\u0010\u000f\u001a\u00020\u0010H\u0016J\u0010\u0010\u0013\u001a\u00020\r2\u0006\u0010\u000f\u001a\u00020\u0010H\u0016R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0004\u001a\u0004\u0018\u00010\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u0017"}, m1836d2 = {"Lcom/swmansion/rnscreens/events/ScreenAnimationDelegate;", "Landroid/animation/Animator$AnimatorListener;", "wrapper", "Lcom/swmansion/rnscreens/ScreenStackFragmentWrapper;", "eventEmitter", "Lcom/swmansion/rnscreens/events/ScreenEventEmitter;", "animationType", "Lcom/swmansion/rnscreens/events/ScreenAnimationDelegate$AnimationType;", "<init>", "(Lcom/swmansion/rnscreens/ScreenStackFragmentWrapper;Lcom/swmansion/rnscreens/events/ScreenEventEmitter;Lcom/swmansion/rnscreens/events/ScreenAnimationDelegate$AnimationType;)V", "currentState", "Lcom/swmansion/rnscreens/events/ScreenAnimationDelegate$LifecycleState;", "progressState", "", "onAnimationStart", "animation", "Landroid/animation/Animator;", "onAnimationEnd", "onAnimationCancel", "onAnimationRepeat", "AnimationType", "LifecycleState", "Companion", "react-native-screens_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
+@Metadata(d1 = {"\u00004\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\u0018\u0000 \u00162\u00020\u0001:\u0003\u0014\u0015\u0016B!\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007¢\u0006\u0004\b\b\u0010\tJ\b\u0010\f\u001a\u00020\rH\u0002J\u0010\u0010\u000e\u001a\u00020\r2\u0006\u0010\u000f\u001a\u00020\u0010H\u0016J\u0010\u0010\u0011\u001a\u00020\r2\u0006\u0010\u000f\u001a\u00020\u0010H\u0016J\u0010\u0010\u0012\u001a\u00020\r2\u0006\u0010\u000f\u001a\u00020\u0010H\u0016J\u0010\u0010\u0013\u001a\u00020\r2\u0006\u0010\u000f\u001a\u00020\u0010H\u0016R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0004\u001a\u0004\u0018\u00010\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u0017"}, d2 = {"Lcom/swmansion/rnscreens/events/ScreenAnimationDelegate;", "Landroid/animation/Animator$AnimatorListener;", "wrapper", "Lcom/swmansion/rnscreens/ScreenStackFragmentWrapper;", "eventEmitter", "Lcom/swmansion/rnscreens/events/ScreenEventEmitter;", "animationType", "Lcom/swmansion/rnscreens/events/ScreenAnimationDelegate$AnimationType;", "<init>", "(Lcom/swmansion/rnscreens/ScreenStackFragmentWrapper;Lcom/swmansion/rnscreens/events/ScreenEventEmitter;Lcom/swmansion/rnscreens/events/ScreenAnimationDelegate$AnimationType;)V", "currentState", "Lcom/swmansion/rnscreens/events/ScreenAnimationDelegate$LifecycleState;", "progressState", "", "onAnimationStart", "animation", "Landroid/animation/Animator;", "onAnimationEnd", "onAnimationCancel", "onAnimationRepeat", "AnimationType", "LifecycleState", "Companion", "react-native-screens_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
 public final class ScreenAnimationDelegate implements Animator.AnimatorListener {
 
     @NotNull
@@ -30,7 +29,7 @@ public final class ScreenAnimationDelegate implements Animator.AnimatorListener 
     @NotNull
     private final ScreenStackFragmentWrapper wrapper;
 
-    @Metadata(m1835d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\u0005\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003j\u0002\b\u0004j\u0002\b\u0005¨\u0006\u0006"}, m1836d2 = {"Lcom/swmansion/rnscreens/events/ScreenAnimationDelegate$AnimationType;", "", "<init>", "(Ljava/lang/String;I)V", "ENTER", "EXIT", "react-native-screens_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\u0005\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003j\u0002\b\u0004j\u0002\b\u0005¨\u0006\u0006"}, d2 = {"Lcom/swmansion/rnscreens/events/ScreenAnimationDelegate$AnimationType;", "", "<init>", "(Ljava/lang/String;I)V", "ENTER", "EXIT", "react-native-screens_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
     public enum AnimationType {
         ENTER,
         EXIT;
@@ -43,7 +42,7 @@ public final class ScreenAnimationDelegate implements Animator.AnimatorListener 
         }
     }
 
-    @Metadata(m1835d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\u0006\b\u0082\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003j\u0002\b\u0004j\u0002\b\u0005j\u0002\b\u0006¨\u0006\u0007"}, m1836d2 = {"Lcom/swmansion/rnscreens/events/ScreenAnimationDelegate$LifecycleState;", "", "<init>", "(Ljava/lang/String;I)V", "INITIALIZED", "START_DISPATCHED", "END_DISPATCHED", "react-native-screens_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\u0006\b\u0082\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003j\u0002\b\u0004j\u0002\b\u0005j\u0002\b\u0006¨\u0006\u0007"}, d2 = {"Lcom/swmansion/rnscreens/events/ScreenAnimationDelegate$LifecycleState;", "", "<init>", "(Ljava/lang/String;I)V", "INITIALIZED", "START_DISPATCHED", "END_DISPATCHED", "react-native-screens_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
     private enum LifecycleState {
         INITIALIZED,
         START_DISPATCHED,
@@ -57,7 +56,7 @@ public final class ScreenAnimationDelegate implements Animator.AnimatorListener 
         }
     }
 
-    @Metadata(m1837k = 3, m1838mv = {2, 0, 0}, m1840xi = 48)
+    @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
     public /* synthetic */ class WhenMappings {
         public static final /* synthetic */ int[] $EnumSwitchMapping$0;
         public static final /* synthetic */ int[] $EnumSwitchMapping$1;
@@ -100,16 +99,17 @@ public final class ScreenAnimationDelegate implements Animator.AnimatorListener 
         Intrinsics.checkNotNullParameter(animation, "animation");
     }
 
-    public ScreenAnimationDelegate(@NotNull ScreenStackFragmentWrapper wrapper, @Nullable ScreenEventEmitter screenEventEmitter, @NotNull AnimationType animationType) {
-        Intrinsics.checkNotNullParameter(wrapper, "wrapper");
+    public ScreenAnimationDelegate(@NotNull ScreenStackFragmentWrapper screenStackFragmentWrapper, @Nullable ScreenEventEmitter screenEventEmitter, @NotNull AnimationType animationType) {
+        Intrinsics.checkNotNullParameter(screenStackFragmentWrapper, "wrapper");
         Intrinsics.checkNotNullParameter(animationType, "animationType");
-        this.wrapper = wrapper;
+        this.wrapper = screenStackFragmentWrapper;
         this.eventEmitter = screenEventEmitter;
         this.animationType = animationType;
         this.currentState = LifecycleState.INITIALIZED;
     }
 
-    private final void progressState() {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
+    private final void progressState() throws NoWhenBranchMatchedException {
         LifecycleState lifecycleState;
         int i = WhenMappings.$EnumSwitchMapping$0[this.currentState.ordinal()];
         if (i == 1) {
@@ -123,8 +123,9 @@ public final class ScreenAnimationDelegate implements Animator.AnimatorListener 
         this.currentState = lifecycleState;
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
     @Override // android.animation.Animator.AnimatorListener
-    public void onAnimationStart(@NotNull Animator animation) {
+    public void onAnimationStart(@NotNull Animator animation) throws NoWhenBranchMatchedException {
         Intrinsics.checkNotNullParameter(animation, "animation");
         if (this.currentState == LifecycleState.INITIALIZED) {
             progressState();
@@ -146,13 +147,14 @@ public final class ScreenAnimationDelegate implements Animator.AnimatorListener 
             boolean z = this.animationType == AnimationType.EXIT;
             ScreenEventEmitter screenEventEmitter3 = this.eventEmitter;
             if (screenEventEmitter3 != null) {
-                screenEventEmitter3.dispatchTransitionProgress(BitmapDescriptorFactory.HUE_RED, z, z);
+                screenEventEmitter3.dispatchTransitionProgress(0.0f, z, z);
             }
         }
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
     @Override // android.animation.Animator.AnimatorListener
-    public void onAnimationEnd(@NotNull Animator animation) {
+    public void onAnimationEnd(@NotNull Animator animation) throws NoWhenBranchMatchedException {
         Intrinsics.checkNotNullParameter(animation, "animation");
         if (this.currentState == LifecycleState.START_DISPATCHED) {
             progressState();

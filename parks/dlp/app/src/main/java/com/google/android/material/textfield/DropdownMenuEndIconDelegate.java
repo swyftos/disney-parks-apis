@@ -16,12 +16,11 @@ import android.widget.Spinner;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.accessibility.AccessibilityManagerCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.R;
 import com.google.android.material.animation.AnimationUtils;
 import com.google.android.material.motion.MotionUtils;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class DropdownMenuEndIconDelegate extends EndIconDelegate {
     private static final boolean IS_LOLLIPOP = true;
     private AccessibilityManager accessibilityManager;
@@ -99,7 +98,6 @@ class DropdownMenuEndIconDelegate extends EndIconDelegate {
             }
         };
         this.touchExplorationStateChangeListener = new AccessibilityManagerCompat.TouchExplorationStateChangeListener() { // from class: com.google.android.material.textfield.DropdownMenuEndIconDelegate$$ExternalSyntheticLambda5
-            @Override // androidx.core.view.accessibility.AccessibilityManagerCompat.TouchExplorationStateChangeListener
             public final void onTouchExplorationStateChanged(boolean z) {
                 this.f$0.lambda$new$2(z);
             }
@@ -199,7 +197,7 @@ class DropdownMenuEndIconDelegate extends EndIconDelegate {
             accessibilityNodeInfoCompat.setClassName(Spinner.class.getName());
         }
         if (accessibilityNodeInfoCompat.isShowingHintText()) {
-            accessibilityNodeInfoCompat.setHintText(null);
+            accessibilityNodeInfoCompat.setHintText((CharSequence) null);
         }
     }
 
@@ -303,8 +301,8 @@ class DropdownMenuEndIconDelegate extends EndIconDelegate {
     }
 
     private void initAnimators() {
-        this.fadeInAnim = getAlphaAnimator(this.animationFadeInDuration, BitmapDescriptorFactory.HUE_RED, 1.0f);
-        ValueAnimator alphaAnimator = getAlphaAnimator(this.animationFadeOutDuration, 1.0f, BitmapDescriptorFactory.HUE_RED);
+        this.fadeInAnim = getAlphaAnimator(this.animationFadeInDuration, 0.0f, 1.0f);
+        ValueAnimator alphaAnimator = getAlphaAnimator(this.animationFadeOutDuration, 1.0f, 0.0f);
         this.fadeOutAnim = alphaAnimator;
         alphaAnimator.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.textfield.DropdownMenuEndIconDelegate.1
             @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
@@ -329,6 +327,16 @@ class DropdownMenuEndIconDelegate extends EndIconDelegate {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Type inference fix 'apply assigned field type' failed
+    java.lang.UnsupportedOperationException: ArgType.getObject(), call class: class jadx.core.dex.instructions.args.ArgType$PrimitiveArg
+    	at jadx.core.dex.instructions.args.ArgType.getObject(ArgType.java:596)
+    	at jadx.core.dex.attributes.nodes.ClassTypeVarsAttr.getTypeVarsMapFor(ClassTypeVarsAttr.java:35)
+    	at jadx.core.dex.nodes.utils.TypeUtils.replaceClassGenerics(TypeUtils.java:177)
+    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.insertExplicitUseCast(FixTypesVisitor.java:397)
+    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.tryFieldTypeWithNewCasts(FixTypesVisitor.java:359)
+    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.applyFieldType(FixTypesVisitor.java:309)
+    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.visit(FixTypesVisitor.java:94)
+     */
     public /* synthetic */ void lambda$getAlphaAnimator$6(ValueAnimator valueAnimator) {
         this.endIconView.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
     }

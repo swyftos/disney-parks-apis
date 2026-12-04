@@ -7,10 +7,11 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
 import androidx.annotation.Nullable;
+import com.facebook.common.util.UriUtil;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class zzo {
-    private static final Uri zza = new Uri.Builder().scheme("content").authority("com.google.android.gms.chimera").build();
+    private static final Uri zza = new Uri.Builder().scheme(UriUtil.LOCAL_CONTENT_SCHEME).authority("com.google.android.gms.chimera").build();
     private final String zzb;
     private final String zzc;
     private final ComponentName zzd;

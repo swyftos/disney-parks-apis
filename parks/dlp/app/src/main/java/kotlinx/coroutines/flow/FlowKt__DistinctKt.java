@@ -5,16 +5,14 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.TypeIntrinsics;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 abstract /* synthetic */ class FlowKt__DistinctKt {
     private static final Function1 defaultKeySelector = new Function1() { // from class: kotlinx.coroutines.flow.FlowKt__DistinctKt$$ExternalSyntheticLambda0
-        @Override // kotlin.jvm.functions.Function1
         public final Object invoke(Object obj) {
             return FlowKt__DistinctKt.defaultKeySelector$lambda$0$FlowKt__DistinctKt(obj);
         }
     };
     private static final Function2 defaultAreEquivalent = new Function2() { // from class: kotlinx.coroutines.flow.FlowKt__DistinctKt$$ExternalSyntheticLambda1
-        @Override // kotlin.jvm.functions.Function2
         public final Object invoke(Object obj, Object obj2) {
             return Boolean.valueOf(Intrinsics.areEqual(obj, obj2));
         }

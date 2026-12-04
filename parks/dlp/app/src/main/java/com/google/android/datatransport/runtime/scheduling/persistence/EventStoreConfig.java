@@ -1,11 +1,10 @@
 package com.google.android.datatransport.runtime.scheduling.persistence;
 
-import ch.qos.logback.core.CoreConstants;
-import ch.qos.logback.core.rolling.SizeBasedTriggeringPolicy;
+import com.google.android.gms.dynamite.descriptors.com.google.mlkit.dynamite.barcode.ModuleDescriptor;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 abstract class EventStoreConfig {
-    static final EventStoreConfig DEFAULT = builder().setMaxStorageSizeInBytes(SizeBasedTriggeringPolicy.DEFAULT_MAX_FILE_SIZE).setLoadBatchSize(200).setCriticalSectionEnterTimeoutMs(10000).setEventCleanUpAge(CoreConstants.MILLIS_IN_ONE_WEEK).setMaxBlobByteSizePerRow(81920).build();
+    static final EventStoreConfig DEFAULT = builder().setMaxStorageSizeInBytes(10485760).setLoadBatchSize(200).setCriticalSectionEnterTimeoutMs(ModuleDescriptor.MODULE_VERSION).setEventCleanUpAge(604800000).setMaxBlobByteSizePerRow(81920).build();
 
     abstract int getCriticalSectionEnterTimeoutMs();
 

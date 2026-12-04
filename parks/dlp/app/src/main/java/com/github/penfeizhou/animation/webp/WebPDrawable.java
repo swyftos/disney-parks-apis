@@ -9,7 +9,7 @@ import com.github.penfeizhou.animation.loader.Loader;
 import com.github.penfeizhou.animation.loader.ResourceStreamLoader;
 import com.github.penfeizhou.animation.webp.decode.WebPDecoder;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class WebPDrawable extends FrameAnimationDrawable<WebPDecoder> {
     public WebPDrawable(Loader loader) {
         super(loader);

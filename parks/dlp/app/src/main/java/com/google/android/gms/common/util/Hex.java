@@ -1,11 +1,11 @@
 package com.google.android.gms.common.util;
 
 import androidx.annotation.NonNull;
+import com.fasterxml.jackson.dataformat.cbor.CBORConstants;
 import com.google.android.gms.common.annotation.KeepForSdk;
 import com.google.android.gms.common.internal.ShowFirstParty;
-import com.google.common.base.Ascii;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @ShowFirstParty
 @KeepForSdk
 public class Hex {
@@ -19,9 +19,10 @@ public class Hex {
         char[] cArr = new char[length + length];
         int i = 0;
         for (byte b : bArr) {
+            int i2 = b & CBORConstants.BYTE_BREAK;
             char[] cArr2 = zzb;
-            cArr[i] = cArr2[(b & 255) >>> 4];
-            cArr[i + 1] = cArr2[b & Ascii.f3531SI];
+            cArr[i] = cArr2[i2 >>> 4];
+            cArr[i + 1] = cArr2[b & 15];
             i += 2;
         }
         return new String(cArr);
@@ -55,10 +56,10 @@ public class Hex {
     public static String bytesToStringUppercase(@NonNull byte[] bArr, boolean z) {
         int length = bArr.length;
         StringBuilder sb = new StringBuilder(length + length);
-        for (int i = 0; i < length && (!z || i != length - 1 || (bArr[i] & 255) != 0); i++) {
+        for (int i = 0; i < length && (!z || i != length - 1 || (bArr[i] & CBORConstants.BYTE_BREAK) != 0); i++) {
             char[] cArr = zza;
             sb.append(cArr[(bArr[i] & 240) >>> 4]);
-            sb.append(cArr[bArr[i] & Ascii.f3531SI]);
+            sb.append(cArr[bArr[i] & 15]);
         }
         return sb.toString();
     }

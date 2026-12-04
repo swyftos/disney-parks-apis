@@ -13,7 +13,7 @@ import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class ChainingListenableFuture extends FutureChain implements Runnable {
     private AsyncFunction mFunction;
     private ListenableFuture mInputFuture;
@@ -26,7 +26,7 @@ class ChainingListenableFuture extends FutureChain implements Runnable {
         this.mInputFuture = (ListenableFuture) Preconditions.checkNotNull(listenableFuture);
     }
 
-    @Override // androidx.camera.core.impl.utils.futures.FutureChain, java.util.concurrent.Future
+    @Override // androidx.camera.core.impl.utils.futures.FutureChain
     public Object get() throws ExecutionException, InterruptedException {
         if (!isDone()) {
             ListenableFuture listenableFuture = this.mInputFuture;
@@ -42,7 +42,7 @@ class ChainingListenableFuture extends FutureChain implements Runnable {
         return super.get();
     }
 
-    @Override // androidx.camera.core.impl.utils.futures.FutureChain, java.util.concurrent.Future
+    @Override // androidx.camera.core.impl.utils.futures.FutureChain
     public Object get(long j, TimeUnit timeUnit) throws ExecutionException, InterruptedException, TimeoutException {
         if (!isDone()) {
             TimeUnit timeUnit2 = TimeUnit.NANOSECONDS;
@@ -69,7 +69,7 @@ class ChainingListenableFuture extends FutureChain implements Runnable {
         return super.get(j, timeUnit);
     }
 
-    @Override // androidx.camera.core.impl.utils.futures.FutureChain, java.util.concurrent.Future
+    @Override // androidx.camera.core.impl.utils.futures.FutureChain
     public boolean cancel(boolean z) {
         if (!super.cancel(z)) {
             return false;
@@ -116,21 +116,21 @@ class ChainingListenableFuture extends FutureChain implements Runnable {
                                     }
                                 }, CameraXExecutors.directExecutor());
                             }
-                        } catch (CancellationException unused) {
-                            cancel(false);
-                        } catch (ExecutionException e) {
-                            setException(e.getCause());
+                        } catch (Exception e) {
+                            setException(e);
                         }
                     } catch (Error e2) {
                         setException(e2);
                     }
-                } catch (Exception e3) {
-                    setException(e3);
+                } finally {
+                    this.mFunction = null;
+                    this.mInputFuture = null;
+                    this.mOutputCreated.countDown();
                 }
-            } finally {
-                this.mFunction = null;
-                this.mInputFuture = null;
-                this.mOutputCreated.countDown();
+            } catch (CancellationException unused) {
+                cancel(false);
+            } catch (ExecutionException e3) {
+                setException(e3.getCause());
             }
         } catch (UndeclaredThrowableException e4) {
             setException(e4.getCause());

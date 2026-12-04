@@ -1,8 +1,9 @@
 package androidx.media3.extractor.mp4;
 
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.Format;
 import androidx.media3.common.Metadata;
+import androidx.media3.common.MimeTypes;
 import androidx.media3.common.util.Log;
 import androidx.media3.common.util.ParsableByteArray;
 import androidx.media3.container.MdtaMetadataEntry;
@@ -14,8 +15,9 @@ import androidx.media3.extractor.metadata.id3.Id3Util;
 import androidx.media3.extractor.metadata.id3.InternalFrame;
 import androidx.media3.extractor.metadata.id3.TextInformationFrame;
 import com.google.common.collect.ImmutableList;
+import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 abstract class MetadataUtil {
     public static void setFormatMetadata(int i, Metadata metadata, Format.Builder builder, Metadata... metadataArr) {
         Metadata metadata2 = new Metadata(new Metadata.Entry[0]);
@@ -190,7 +192,7 @@ abstract class MetadataUtil {
                     return internalAttribute;
                 }
             }
-            Log.m224d("MetadataUtil", "Skipped unknown metadata entry: " + Atom.getAtomTypeString(i));
+            Log.d("MetadataUtil", "Skipped unknown metadata entry: " + Atom.getAtomTypeString(i));
             parsableByteArray.setPosition(position);
             return null;
         } catch (Throwable th) {
@@ -222,9 +224,9 @@ abstract class MetadataUtil {
         int i2 = parsableByteArray.readInt();
         if (parsableByteArray.readInt() == 1684108385) {
             parsableByteArray.skipBytes(8);
-            return new TextInformationFrame(str, (String) null, ImmutableList.m1517of(parsableByteArray.readNullTerminatedString(i2 - 16)));
+            return new TextInformationFrame(str, (String) null, (List<String>) ImmutableList.of(parsableByteArray.readNullTerminatedString(i2 - 16)));
         }
-        Log.m230w("MetadataUtil", "Failed to parse text attribute: " + Atom.getAtomTypeString(i));
+        Log.w("MetadataUtil", "Failed to parse text attribute: " + Atom.getAtomTypeString(i));
         return null;
     }
 
@@ -233,9 +235,9 @@ abstract class MetadataUtil {
         if (parsableByteArray.readInt() == 1684108385) {
             parsableByteArray.skipBytes(8);
             String nullTerminatedString = parsableByteArray.readNullTerminatedString(i2 - 16);
-            return new CommentFrame(C0740C.LANGUAGE_UNDETERMINED, nullTerminatedString, nullTerminatedString);
+            return new CommentFrame(C.LANGUAGE_UNDETERMINED, nullTerminatedString, nullTerminatedString);
         }
-        Log.m230w("MetadataUtil", "Failed to parse comment attribute: " + Atom.getAtomTypeString(i));
+        Log.w("MetadataUtil", "Failed to parse comment attribute: " + Atom.getAtomTypeString(i));
         return null;
     }
 
@@ -246,11 +248,11 @@ abstract class MetadataUtil {
         }
         if (integerAttribute >= 0) {
             if (z) {
-                return new TextInformationFrame(str, (String) null, ImmutableList.m1517of(Integer.toString(integerAttribute)));
+                return new TextInformationFrame(str, (String) null, (List<String>) ImmutableList.of(Integer.toString(integerAttribute)));
             }
-            return new CommentFrame(C0740C.LANGUAGE_UNDETERMINED, str, Integer.toString(integerAttribute));
+            return new CommentFrame(C.LANGUAGE_UNDETERMINED, str, Integer.toString(integerAttribute));
         }
-        Log.m230w("MetadataUtil", "Failed to parse uint8 attribute: " + Atom.getAtomTypeString(i));
+        Log.w("MetadataUtil", "Failed to parse uint8 attribute: " + Atom.getAtomTypeString(i));
         return null;
     }
 
@@ -272,7 +274,7 @@ abstract class MetadataUtil {
                 return parsableByteArray.readUnsignedIntToInt();
             }
         }
-        Log.m230w("MetadataUtil", "Failed to parse data atom to int");
+        Log.w("MetadataUtil", "Failed to parse data atom to int");
         return -1;
     }
 
@@ -287,19 +289,19 @@ abstract class MetadataUtil {
                 if (unsignedShort2 > 0) {
                     str2 = str2 + "/" + unsignedShort2;
                 }
-                return new TextInformationFrame(str, (String) null, ImmutableList.m1517of(str2));
+                return new TextInformationFrame(str, (String) null, (List<String>) ImmutableList.of(str2));
             }
         }
-        Log.m230w("MetadataUtil", "Failed to parse index/count attribute: " + Atom.getAtomTypeString(i));
+        Log.w("MetadataUtil", "Failed to parse index/count attribute: " + Atom.getAtomTypeString(i));
         return null;
     }
 
     private static TextInformationFrame parseStandardGenreAttribute(ParsableByteArray parsableByteArray) {
         String strResolveV1Genre = Id3Util.resolveV1Genre(parseIntegerAttribute(parsableByteArray) - 1);
         if (strResolveV1Genre != null) {
-            return new TextInformationFrame("TCON", (String) null, ImmutableList.m1517of(strResolveV1Genre));
+            return new TextInformationFrame("TCON", (String) null, (List<String>) ImmutableList.of(strResolveV1Genre));
         }
-        Log.m230w("MetadataUtil", "Failed to parse standard genre code");
+        Log.w("MetadataUtil", "Failed to parse standard genre code");
         return null;
     }
 
@@ -307,17 +309,17 @@ abstract class MetadataUtil {
         String str;
         int i = parsableByteArray.readInt();
         if (parsableByteArray.readInt() != 1684108385) {
-            Log.m230w("MetadataUtil", "Failed to parse cover art attribute");
+            Log.w("MetadataUtil", "Failed to parse cover art attribute");
             return null;
         }
         int fullAtomFlags = Atom.parseFullAtomFlags(parsableByteArray.readInt());
         if (fullAtomFlags == 13) {
-            str = "image/jpeg";
+            str = MimeTypes.IMAGE_JPEG;
         } else {
-            str = fullAtomFlags == 14 ? "image/png" : null;
+            str = fullAtomFlags == 14 ? MimeTypes.IMAGE_PNG : null;
         }
         if (str == null) {
-            Log.m230w("MetadataUtil", "Unrecognized cover art flags: " + fullAtomFlags);
+            Log.w("MetadataUtil", "Unrecognized cover art flags: " + fullAtomFlags);
             return null;
         }
         parsableByteArray.skipBytes(4);

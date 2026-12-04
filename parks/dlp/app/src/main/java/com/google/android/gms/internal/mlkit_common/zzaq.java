@@ -1,10 +1,10 @@
 package com.google.android.gms.internal.mlkit_common;
 
-import com.urbanairship.json.matchers.ArrayContainsMatcher;
+import com.fasterxml.jackson.dataformat.cbor.CBORConstants;
 import java.util.Arrays;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzaq extends zzai {
     static final zzai zza = new zzaq(null, new Object[0], 0);
     final transient Object[] zzb;
@@ -63,7 +63,7 @@ final class zzaq extends zzai {
             zzw.zza(obj, obj2);
             return new zzaq(null, objArrCopyOf, 1);
         }
-        zzt.zzb(i2, objArrCopyOf.length >> 1, ArrayContainsMatcher.INDEX_KEY);
+        zzt.zzb(i2, objArrCopyOf.length >> 1, "index");
         int iMax = Math.max(i2, 2);
         if (iMax < 751619276) {
             iHighestOneBit = Integer.highestOneBit(iMax - 1);
@@ -104,7 +104,7 @@ final class zzaq extends zzai {
                     int iZza = zzy.zza(obj5.hashCode());
                     while (true) {
                         int i9 = iZza & i4;
-                        int i10 = bArr[i9] & 255;
+                        int i10 = bArr[i9] & CBORConstants.BYTE_BREAK;
                         if (i10 == 255) {
                             bArr[i9] = (byte) i7;
                             if (i6 < i5) {
@@ -282,7 +282,7 @@ final class zzaq extends zzai {
                     int iZza = zzy.zza(obj.hashCode());
                     while (true) {
                         int i2 = iZza & length;
-                        int i3 = bArr[i2] & 255;
+                        int i3 = bArr[i2] & CBORConstants.BYTE_BREAK;
                         if (i3 == 255) {
                             break;
                         }

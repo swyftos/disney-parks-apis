@@ -10,7 +10,7 @@ import com.urbanairship.analytics.Analytics;
 import com.urbanairship.config.AirshipRuntimeConfig;
 import com.urbanairship.modules.Module;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public interface AdIdModuleFactory extends AirshipVersionInfo {
     @NonNull

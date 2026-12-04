@@ -7,10 +7,8 @@ import androidx.test.espresso.core.internal.deps.guava.base.Predicate;
 import java.util.Collection;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
-import kotlin.text.Typography;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class Iterators {
     public static <T> boolean addAll(Collection<T> collection, Iterator<? extends T> it) {
         Preconditions.checkNotNull(collection);
@@ -67,7 +65,7 @@ public final class Iterators {
         if (it.hasNext()) {
             sb.append(", ...");
         }
-        sb.append(Typography.greater);
+        sb.append('>');
         throw new IllegalArgumentException(sb.toString());
     }
 
@@ -97,7 +95,7 @@ public final class Iterators {
 
     public static String toString(Iterator<?> it) {
         StringBuilder sb = new StringBuilder();
-        sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+        sb.append('[');
         boolean z = true;
         while (it.hasNext()) {
             if (!z) {
@@ -106,7 +104,7 @@ public final class Iterators {
             sb.append(it.next());
             z = false;
         }
-        sb.append(AbstractJsonLexerKt.END_LIST);
+        sb.append(']');
         return sb.toString();
     }
 

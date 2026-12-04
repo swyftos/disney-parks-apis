@@ -2,9 +2,15 @@ package androidx.test.uiautomator;
 
 import android.util.SparseArray;
 import android.view.accessibility.AccessibilityNodeInfo;
+import androidx.media3.ui.DefaultTimeBar;
+import androidx.work.impl.WorkDatabaseVersions;
+import androidx.work.impl.WorkManagerImpl;
+import ch.qos.logback.core.CoreConstants;
+import com.allegion.analytics.tracker.AlAppCenterEventTracker;
+import com.bumptech.glide.integration.webp.WebpHeaderParser;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class UiSelector {
     private SparseArray mSelectorAttributes;
 
@@ -375,7 +381,7 @@ public class UiSelector {
                     }
                     break;
                     break;
-                case 18:
+                case WorkDatabaseVersions.VERSION_18 /* 18 */:
                     CharSequence packageName = accessibilityNodeInfo.getPackageName();
                     if (packageName == null || !packageName.toString().contentEquals(getString(iKeyAt))) {
                         return false;
@@ -395,7 +401,7 @@ public class UiSelector {
                     }
                     break;
                     break;
-                case 26:
+                case DefaultTimeBar.DEFAULT_TOUCH_TARGET_HEIGHT_DP /* 26 */:
                     CharSequence className2 = accessibilityNodeInfo.getClassName();
                     if (className2 == null || !getPattern(iKeyAt).matcher(className2).matches()) {
                         return false;
@@ -423,7 +429,7 @@ public class UiSelector {
                     }
                     break;
                     break;
-                case 30:
+                case CoreConstants.SECONDS_TO_WAIT_FOR_COMPRESSION_JOBS /* 30 */:
                     if (accessibilityNodeInfo.isCheckable() != getBoolean(iKeyAt)) {
                         return false;
                     }
@@ -563,11 +569,11 @@ public class UiSelector {
                     sb.append("SELECTED=");
                     sb.append(this.mSelectorAttributes.valueAt(i));
                     break;
-                case 17:
+                case WorkDatabaseVersions.VERSION_17 /* 17 */:
                     sb.append("ID=");
                     sb.append(this.mSelectorAttributes.valueAt(i));
                     break;
-                case 18:
+                case WorkDatabaseVersions.VERSION_18 /* 18 */:
                     sb.append("PACKAGE NAME=");
                     sb.append(this.mSelectorAttributes.valueAt(i));
                     break;
@@ -587,7 +593,7 @@ public class UiSelector {
                         sb.append("CONTAINER[..]");
                     }
                     break;
-                case 21:
+                case WebpHeaderParser.MAX_WEBP_HEADER_SIZE /* 21 */:
                     if (z) {
                         sb.append("PATTERN=");
                         sb.append(this.mSelectorAttributes.valueAt(i));
@@ -595,7 +601,7 @@ public class UiSelector {
                         sb.append("PATTERN[..]");
                     }
                     break;
-                case 22:
+                case WorkManagerImpl.MAX_PRE_JOB_SCHEDULER_API_LEVEL /* 22 */:
                     if (z) {
                         sb.append("PARENT=");
                         sb.append(this.mSelectorAttributes.valueAt(i));
@@ -603,7 +609,7 @@ public class UiSelector {
                         sb.append("PARENT[..]");
                     }
                     break;
-                case 23:
+                case WorkManagerImpl.MIN_JOB_SCHEDULER_API_LEVEL /* 23 */:
                     sb.append("COUNT=");
                     sb.append(this.mSelectorAttributes.valueAt(i));
                     break;
@@ -615,7 +621,7 @@ public class UiSelector {
                     sb.append("TEXT_REGEX=");
                     sb.append(this.mSelectorAttributes.valueAt(i));
                     break;
-                case 26:
+                case DefaultTimeBar.DEFAULT_TOUCH_TARGET_HEIGHT_DP /* 26 */:
                     sb.append("CLASS_REGEX=");
                     sb.append(this.mSelectorAttributes.valueAt(i));
                     break;
@@ -631,7 +637,7 @@ public class UiSelector {
                     sb.append("RESOURCE_ID=");
                     sb.append(this.mSelectorAttributes.valueAt(i));
                     break;
-                case 30:
+                case CoreConstants.SECONDS_TO_WAIT_FOR_COMPRESSION_JOBS /* 30 */:
                     sb.append("CHECKABLE=");
                     sb.append(this.mSelectorAttributes.valueAt(i));
                     break;
@@ -640,7 +646,7 @@ public class UiSelector {
                     sb.append(this.mSelectorAttributes.valueAt(i));
                     break;
                 default:
-                    sb.append("UNDEFINED=" + iKeyAt + " ");
+                    sb.append("UNDEFINED=" + iKeyAt + AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER);
                     sb.append(this.mSelectorAttributes.valueAt(i));
                     break;
             }

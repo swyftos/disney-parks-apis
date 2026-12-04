@@ -11,10 +11,9 @@ import androidx.constraintlayout.motion.widget.MotionLayout;
 import androidx.constraintlayout.motion.widget.MotionScene;
 import androidx.constraintlayout.widget.ConstraintSet;
 import androidx.constraintlayout.widget.R;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.ArrayList;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class Carousel extends MotionHelper {
     public static final int TOUCH_UP_CARRY_ON = 2;
     public static final int TOUCH_UP_IMMEDIATE_STOP = 1;
@@ -70,7 +69,7 @@ public class Carousel extends MotionHelper {
         this.mUpdateRunnable = new Runnable() { // from class: androidx.constraintlayout.helper.widget.Carousel.1
             @Override // java.lang.Runnable
             public void run() {
-                Carousel.this.mMotionLayout.setProgress(BitmapDescriptorFactory.HUE_RED);
+                Carousel.this.mMotionLayout.setProgress(0.0f);
                 Carousel.this.updateItems();
                 Carousel.this.mAdapter.onNewItem(Carousel.this.mIndex);
                 float velocity = Carousel.this.mMotionLayout.getVelocity();
@@ -115,7 +114,7 @@ public class Carousel extends MotionHelper {
         this.mUpdateRunnable = new Runnable() { // from class: androidx.constraintlayout.helper.widget.Carousel.1
             @Override // java.lang.Runnable
             public void run() {
-                Carousel.this.mMotionLayout.setProgress(BitmapDescriptorFactory.HUE_RED);
+                Carousel.this.mMotionLayout.setProgress(0.0f);
                 Carousel.this.updateItems();
                 Carousel.this.mAdapter.onNewItem(Carousel.this.mIndex);
                 float velocity = Carousel.this.mMotionLayout.getVelocity();
@@ -161,7 +160,7 @@ public class Carousel extends MotionHelper {
         this.mUpdateRunnable = new Runnable() { // from class: androidx.constraintlayout.helper.widget.Carousel.1
             @Override // java.lang.Runnable
             public void run() {
-                Carousel.this.mMotionLayout.setProgress(BitmapDescriptorFactory.HUE_RED);
+                Carousel.this.mMotionLayout.setProgress(0.0f);
                 Carousel.this.updateItems();
                 Carousel.this.mAdapter.onNewItem(Carousel.this.mIndex);
                 float velocity = Carousel.this.mMotionLayout.getVelocity();

@@ -4,11 +4,10 @@ import androidx.constraintlayout.core.motion.MotionWidget;
 import androidx.constraintlayout.core.motion.utils.FloatRect;
 import androidx.constraintlayout.core.motion.utils.SplineSet;
 import androidx.constraintlayout.core.motion.utils.TypedValues;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.HashMap;
 import java.util.HashSet;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class MotionKeyPosition extends MotionKey {
     protected static final float SELECTION_SLOPE = 20.0f;
     public static final int TYPE_CARTESIAN = 0;
@@ -73,16 +72,11 @@ public class MotionKeyPosition extends MotionKey {
     private void calcCartesianPosition(float f, float f2, float f3, float f4) {
         float f5 = f3 - f;
         float f6 = f4 - f2;
-        boolean zIsNaN = Float.isNaN(this.mPercentX);
-        float f7 = BitmapDescriptorFactory.HUE_RED;
-        float f8 = zIsNaN ? 0.0f : this.mPercentX;
-        float f9 = Float.isNaN(this.mAltPercentY) ? 0.0f : this.mAltPercentY;
-        float f10 = Float.isNaN(this.mPercentY) ? 0.0f : this.mPercentY;
-        if (!Float.isNaN(this.mAltPercentX)) {
-            f7 = this.mAltPercentX;
-        }
-        this.mCalculatedPositionX = (int) (f + (f8 * f5) + (f7 * f6));
-        this.mCalculatedPositionY = (int) (f2 + (f5 * f9) + (f6 * f10));
+        float f7 = Float.isNaN(this.mPercentX) ? 0.0f : this.mPercentX;
+        float f8 = Float.isNaN(this.mAltPercentY) ? 0.0f : this.mAltPercentY;
+        float f9 = Float.isNaN(this.mPercentY) ? 0.0f : this.mPercentY;
+        this.mCalculatedPositionX = (int) (f + (f7 * f5) + ((Float.isNaN(this.mAltPercentX) ? 0.0f : this.mAltPercentX) * f6));
+        this.mCalculatedPositionY = (int) (f2 + (f5 * f8) + (f6 * f9));
     }
 
     public void positionAttributes(MotionWidget motionWidget, FloatRect floatRect, FloatRect floatRect2, float f, float f2, String[] strArr, float[] fArr) {
@@ -203,7 +197,7 @@ public class MotionKeyPosition extends MotionKey {
 
     @Override // androidx.constraintlayout.core.motion.key.MotionKey
     /* JADX INFO: renamed from: clone */
-    public MotionKey mo2362clone() {
+    public MotionKey mo215clone() {
         return new MotionKeyPosition().copy(this);
     }
 
@@ -241,7 +235,7 @@ public class MotionKeyPosition extends MotionKey {
             case TypedValues.PositionType.TYPE_PERCENT_WIDTH /* 503 */:
                 this.mPercentWidth = f;
                 return true;
-            case 504:
+            case TypedValues.PositionType.TYPE_PERCENT_HEIGHT /* 504 */:
                 this.mPercentHeight = f;
                 return true;
             case TypedValues.PositionType.TYPE_SIZE_PERCENT /* 505 */:

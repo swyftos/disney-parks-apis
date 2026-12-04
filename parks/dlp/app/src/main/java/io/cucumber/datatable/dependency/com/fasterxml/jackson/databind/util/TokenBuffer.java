@@ -1,6 +1,5 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.util;
 
-import ch.qos.logback.core.CoreConstants;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.Base64Variant;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonGenerationException;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonGenerator;
@@ -26,9 +25,8 @@ import java.io.OutputStream;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.TreeMap;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class TokenBuffer extends JsonGenerator {
     protected static final int DEFAULT_GENERATOR_FEATURES = JsonGenerator.Feature.collectDefaults();
     protected int _appendAt;
@@ -185,7 +183,7 @@ public class TokenBuffer extends JsonGenerator {
                     jsonGenerator.writeTypeId(objFindTypeId);
                 }
             }
-            switch (C67251.$SwitchMap$com$fasterxml$jackson$core$JsonToken[jsonTokenType.ordinal()]) {
+            switch (AnonymousClass1.$SwitchMap$com$fasterxml$jackson$core$JsonToken[jsonTokenType.ordinal()]) {
                 case 1:
                     jsonGenerator.writeStartObject();
                     break;
@@ -271,7 +269,7 @@ public class TokenBuffer extends JsonGenerator {
 
     public TokenBuffer deserialize(JsonParser jsonParser, DeserializationContext deserializationContext) throws IOException {
         JsonToken jsonTokenNextToken;
-        if (jsonParser.getCurrentTokenId() != JsonToken.FIELD_NAME.m1809id()) {
+        if (jsonParser.getCurrentTokenId() != JsonToken.FIELD_NAME.id()) {
             copyCurrentStructure(jsonParser);
             return this;
         }
@@ -309,9 +307,9 @@ public class TokenBuffer extends JsonGenerator {
                     }
                     sb.append(jsonTokenNextToken.toString());
                     if (jsonTokenNextToken == JsonToken.FIELD_NAME) {
-                        sb.append(CoreConstants.LEFT_PARENTHESIS_CHAR);
+                        sb.append('(');
                         sb.append(jsonParserAsParser.getCurrentName());
-                        sb.append(CoreConstants.RIGHT_PARENTHESIS_CHAR);
+                        sb.append(')');
                     }
                 }
                 i++;
@@ -324,7 +322,7 @@ public class TokenBuffer extends JsonGenerator {
             sb.append(i - 100);
             sb.append(" entries)");
         }
-        sb.append(AbstractJsonLexerKt.END_LIST);
+        sb.append(']');
         return sb.toString();
     }
 
@@ -333,13 +331,13 @@ public class TokenBuffer extends JsonGenerator {
         if (objFindObjectId != null) {
             sb.append("[objectId=");
             sb.append(String.valueOf(objFindObjectId));
-            sb.append(AbstractJsonLexerKt.END_LIST);
+            sb.append(']');
         }
         Object objFindTypeId = this._last.findTypeId(this._appendAt - 1);
         if (objFindTypeId != null) {
             sb.append("[typeId=");
             sb.append(String.valueOf(objFindTypeId));
-            sb.append(AbstractJsonLexerKt.END_LIST);
+            sb.append(']');
         }
     }
 
@@ -669,7 +667,7 @@ public class TokenBuffer extends JsonGenerator {
         if (this._mayHaveNativeIds) {
             _checkNativeIds(jsonParser);
         }
-        switch (C67251.$SwitchMap$com$fasterxml$jackson$core$JsonToken[jsonParser.getCurrentToken().ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$com$fasterxml$jackson$core$JsonToken[jsonParser.getCurrentToken().ordinal()]) {
             case 1:
                 writeStartObject();
                 return;
@@ -694,7 +692,7 @@ public class TokenBuffer extends JsonGenerator {
                     return;
                 }
             case 7:
-                int i = C67251.$SwitchMap$com$fasterxml$jackson$core$JsonParser$NumberType[jsonParser.getNumberType().ordinal()];
+                int i = AnonymousClass1.$SwitchMap$com$fasterxml$jackson$core$JsonParser$NumberType[jsonParser.getNumberType().ordinal()];
                 if (i == 1) {
                     writeNumber(jsonParser.getIntValue());
                     return;
@@ -710,7 +708,7 @@ public class TokenBuffer extends JsonGenerator {
                     writeNumber(jsonParser.getDecimalValue());
                     return;
                 }
-                int i2 = C67251.$SwitchMap$com$fasterxml$jackson$core$JsonParser$NumberType[jsonParser.getNumberType().ordinal()];
+                int i2 = AnonymousClass1.$SwitchMap$com$fasterxml$jackson$core$JsonParser$NumberType[jsonParser.getNumberType().ordinal()];
                 if (i2 == 3) {
                     writeNumber(jsonParser.getDecimalValue());
                     return;
@@ -738,8 +736,8 @@ public class TokenBuffer extends JsonGenerator {
         }
     }
 
-    /* JADX INFO: renamed from: io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.util.TokenBuffer$1 */
-    static /* synthetic */ class C67251 {
+    /* JADX INFO: renamed from: io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.util.TokenBuffer$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$fasterxml$jackson$core$JsonParser$NumberType;
         static final /* synthetic */ int[] $SwitchMap$com$fasterxml$jackson$core$JsonToken;
 
@@ -832,7 +830,7 @@ public class TokenBuffer extends JsonGenerator {
         if (this._mayHaveNativeIds) {
             _checkNativeIds(jsonParser);
         }
-        int i = C67251.$SwitchMap$com$fasterxml$jackson$core$JsonToken[currentToken.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$fasterxml$jackson$core$JsonToken[currentToken.ordinal()];
         if (i == 1) {
             writeStartObject();
             while (jsonParser.nextToken() != JsonToken.END_OBJECT) {
@@ -1088,7 +1086,7 @@ public class TokenBuffer extends JsonGenerator {
         @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonParser
         public JsonLocation getCurrentLocation() {
             JsonLocation jsonLocation = this._location;
-            return jsonLocation == null ? JsonLocation.f3802NA : jsonLocation;
+            return jsonLocation == null ? JsonLocation.NA : jsonLocation;
         }
 
         @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.core.base.ParserMinimalBase, io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonParser
@@ -1129,7 +1127,7 @@ public class TokenBuffer extends JsonGenerator {
             if (jsonToken == null) {
                 return null;
             }
-            int i = C67251.$SwitchMap$com$fasterxml$jackson$core$JsonToken[jsonToken.ordinal()];
+            int i = AnonymousClass1.$SwitchMap$com$fasterxml$jackson$core$JsonToken[jsonToken.ordinal()];
             if (i == 7 || i == 8) {
                 return ClassUtil.nullOrToString(_currentObject());
             }
@@ -1189,7 +1187,7 @@ public class TokenBuffer extends JsonGenerator {
             if (numberValue instanceof BigDecimal) {
                 return (BigDecimal) numberValue;
             }
-            int i = C67251.$SwitchMap$com$fasterxml$jackson$core$JsonParser$NumberType[getNumberType().ordinal()];
+            int i = AnonymousClass1.$SwitchMap$com$fasterxml$jackson$core$JsonParser$NumberType[getNumberType().ordinal()];
             if (i != 1) {
                 if (i == 2) {
                     return new BigDecimal((BigInteger) numberValue);

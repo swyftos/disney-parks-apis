@@ -9,24 +9,22 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 import org.bouncycastle.util.Arrays;
-import org.bouncycastle.util.p190io.Streams;
+import org.bouncycastle.util.io.Streams;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class HSSPrivateKeyParameters extends LMSKeyParameters implements LMSContextBasedSigner {
     private long index;
     private final long indexLimit;
     private final boolean isShard;
     private List keys;
-
-    /* JADX INFO: renamed from: l */
-    private final int f4835l;
+    private final int l;
     private HSSPublicKeyParameters publicKey;
     private List sig;
 
     public HSSPrivateKeyParameters(int i, List<LMSPrivateKeyParameters> list, List<LMSSignature> list2, long j, long j2) {
         super(true);
         this.index = 0L;
-        this.f4835l = i;
+        this.l = i;
         this.keys = Collections.unmodifiableList(list);
         this.sig = Collections.unmodifiableList(list2);
         this.index = j;
@@ -38,7 +36,7 @@ public class HSSPrivateKeyParameters extends LMSKeyParameters implements LMSCont
     private HSSPrivateKeyParameters(int i, List list, List list2, long j, long j2, boolean z) {
         super(true);
         this.index = 0L;
-        this.f4835l = i;
+        this.l = i;
         this.keys = Collections.unmodifiableList(list);
         this.sig = Collections.unmodifiableList(list2);
         this.index = j;
@@ -121,7 +119,7 @@ public class HSSPrivateKeyParameters extends LMSKeyParameters implements LMSCont
             return false;
         }
         HSSPrivateKeyParameters hSSPrivateKeyParameters = (HSSPrivateKeyParameters) obj;
-        if (this.f4835l == hSSPrivateKeyParameters.f4835l && this.isShard == hSSPrivateKeyParameters.isShard && this.indexLimit == hSSPrivateKeyParameters.indexLimit && this.index == hSSPrivateKeyParameters.index && this.keys.equals(hSSPrivateKeyParameters.keys)) {
+        if (this.l == hSSPrivateKeyParameters.l && this.isShard == hSSPrivateKeyParameters.isShard && this.indexLimit == hSSPrivateKeyParameters.indexLimit && this.index == hSSPrivateKeyParameters.index && this.keys.equals(hSSPrivateKeyParameters.keys)) {
             return this.sig.equals(hSSPrivateKeyParameters.sig);
         }
         return false;
@@ -137,7 +135,7 @@ public class HSSPrivateKeyParameters extends LMSKeyParameters implements LMSCont
                 }
                 long j2 = this.index;
                 this.index = j + j2;
-                hSSPrivateKeyParametersMakeCopy = makeCopy(new HSSPrivateKeyParameters(this.f4835l, new ArrayList(getKeys()), new ArrayList(getSig()), j2, j2 + j, true));
+                hSSPrivateKeyParametersMakeCopy = makeCopy(new HSSPrivateKeyParameters(this.l, new ArrayList(getKeys()), new ArrayList(getSig()), j2, j2 + j, true));
                 resetKeyToIndex();
             } catch (Throwable th) {
                 throw th;
@@ -186,7 +184,7 @@ public class HSSPrivateKeyParameters extends LMSKeyParameters implements LMSCont
     public synchronized byte[] getEncoded() throws IOException {
         Composer composerBool;
         try {
-            composerBool = Composer.compose().u32str(0).u32str(this.f4835l).u64str(this.index).u64str(this.indexLimit).bool(this.isShard);
+            composerBool = Composer.compose().u32str(0).u32str(this.l).u64str(this.index).u64str(this.indexLimit).bool(this.isShard);
             Iterator it = this.keys.iterator();
             while (it.hasNext()) {
                 composerBool.bytes((LMSPrivateKeyParameters) it.next());
@@ -214,7 +212,7 @@ public class HSSPrivateKeyParameters extends LMSKeyParameters implements LMSCont
     }
 
     public int getL() {
-        return this.f4835l;
+        return this.l;
     }
 
     public synchronized LMSParameters[] getLMSParameters() {
@@ -229,7 +227,7 @@ public class HSSPrivateKeyParameters extends LMSKeyParameters implements LMSCont
     }
 
     public synchronized HSSPublicKeyParameters getPublicKey() {
-        return new HSSPublicKeyParameters(this.f4835l, getRootKey().getPublicKey());
+        return new HSSPublicKeyParameters(this.l, getRootKey().getPublicKey());
     }
 
     LMSPrivateKeyParameters getRootKey() {
@@ -246,7 +244,7 @@ public class HSSPrivateKeyParameters extends LMSKeyParameters implements LMSCont
     }
 
     public int hashCode() {
-        int iHashCode = ((((((this.f4835l * 31) + (this.isShard ? 1 : 0)) * 31) + this.keys.hashCode()) * 31) + this.sig.hashCode()) * 31;
+        int iHashCode = ((((((this.l * 31) + (this.isShard ? 1 : 0)) * 31) + this.keys.hashCode()) * 31) + this.sig.hashCode()) * 31;
         long j = this.indexLimit;
         int i = (iHashCode + ((int) (j ^ (j >>> 32)))) * 31;
         long j2 = this.index;

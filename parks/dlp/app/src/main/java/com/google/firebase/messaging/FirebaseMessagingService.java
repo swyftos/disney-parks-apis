@@ -6,13 +6,12 @@ import android.text.TextUtils;
 import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.annotation.WorkerThread;
-import com.google.android.gms.cloudmessaging.CloudMessagingReceiver;
 import com.google.firebase.iid.ServiceStarter;
 import java.util.ArrayDeque;
 import java.util.Queue;
 import java.util.concurrent.ExecutorService;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class FirebaseMessagingService extends EnhancedIntentService {
     public static final String ACTION_DIRECT_BOOT_REMOTE_INTENT = "com.google.firebase.messaging.RECEIVE_DIRECT_BOOT";
     private static final Queue recentlyReceivedMessageIds = new ArrayDeque(10);
@@ -44,7 +43,7 @@ public class FirebaseMessagingService extends EnhancedIntentService {
 
     @Override // com.google.firebase.messaging.EnhancedIntentService
     public boolean handleIntentOnMainThread(Intent intent) {
-        if (!CloudMessagingReceiver.IntentActionKeys.NOTIFICATION_OPEN.equals(intent.getAction())) {
+        if (!"com.google.firebase.messaging.NOTIFICATION_OPEN".equals(intent.getAction())) {
             return false;
         }
         handleNotificationOpen(intent);
@@ -64,7 +63,7 @@ public class FirebaseMessagingService extends EnhancedIntentService {
             handleMessageIntent(intent);
             return;
         }
-        if (CloudMessagingReceiver.IntentActionKeys.NOTIFICATION_DISMISS.equals(action)) {
+        if ("com.google.firebase.messaging.NOTIFICATION_DISMISS".equals(action)) {
             if (MessagingAnalytics.shouldUploadScionMetrics(intent)) {
                 MessagingAnalytics.logNotificationDismiss(intent);
             }
@@ -157,6 +156,6 @@ public class FirebaseMessagingService extends EnhancedIntentService {
 
     private String getMessageId(Intent intent) {
         String stringExtra = intent.getStringExtra(Constants.MessagePayloadKeys.MSGID);
-        return stringExtra == null ? intent.getStringExtra("message_id") : stringExtra;
+        return stringExtra == null ? intent.getStringExtra(Constants.MessagePayloadKeys.MSGID_SERVER) : stringExtra;
     }
 }

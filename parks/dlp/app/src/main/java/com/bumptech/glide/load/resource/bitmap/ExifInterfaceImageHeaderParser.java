@@ -10,7 +10,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @RequiresApi(27)
 public final class ExifInterfaceImageHeaderParser implements ImageHeaderParser {
     @Override // com.bumptech.glide.load.ImageHeaderParser
@@ -27,7 +27,7 @@ public final class ExifInterfaceImageHeaderParser implements ImageHeaderParser {
 
     @Override // com.bumptech.glide.load.ImageHeaderParser
     public int getOrientation(@NonNull InputStream inputStream, @NonNull ArrayPool arrayPool) throws IOException {
-        int attributeInt = new ExifInterface(inputStream).getAttributeInt(ExifInterface.TAG_ORIENTATION, 1);
+        int attributeInt = new ExifInterface(inputStream).getAttributeInt("Orientation", 1);
         if (attributeInt == 0) {
             return -1;
         }

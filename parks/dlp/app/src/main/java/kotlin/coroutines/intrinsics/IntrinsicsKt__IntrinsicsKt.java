@@ -4,7 +4,7 @@ import kotlin.SinceKotlin;
 import org.jetbrains.annotations.NotNull;
 
 /* JADX INFO: Access modifiers changed from: package-private */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class IntrinsicsKt__IntrinsicsKt extends IntrinsicsKt__IntrinsicsJvmKt {
     @SinceKotlin(version = "1.3")
     public static /* synthetic */ void getCOROUTINE_SUSPENDED$annotations() {

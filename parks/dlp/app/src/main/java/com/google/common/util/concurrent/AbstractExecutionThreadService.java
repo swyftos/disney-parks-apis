@@ -9,12 +9,12 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.logging.Level;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @J2ktIncompatible
 @GwtIncompatible
 public abstract class AbstractExecutionThreadService implements Service {
     private static final LazyLogger logger = new LazyLogger(AbstractExecutionThreadService.class);
-    private final Service delegate = new C41131();
+    private final Service delegate = new AnonymousClass1();
 
     protected abstract void run() throws Exception;
 
@@ -27,9 +27,9 @@ public abstract class AbstractExecutionThreadService implements Service {
     protected void triggerShutdown() {
     }
 
-    /* JADX INFO: renamed from: com.google.common.util.concurrent.AbstractExecutionThreadService$1 */
-    class C41131 extends AbstractService {
-        C41131() {
+    /* JADX INFO: renamed from: com.google.common.util.concurrent.AbstractExecutionThreadService$1, reason: invalid class name */
+    class AnonymousClass1 extends AbstractService {
+        AnonymousClass1() {
         }
 
         /* JADX INFO: Access modifiers changed from: private */

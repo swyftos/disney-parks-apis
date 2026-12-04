@@ -2,7 +2,7 @@ package ch.qos.logback.core.subst;
 
 import ch.qos.logback.core.CoreConstants;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class Token {
     String payload;
     Type type;
@@ -51,6 +51,6 @@ public class Token {
         if (this.payload != null) {
             str = str + ", payload='" + this.payload + CoreConstants.SINGLE_QUOTE_CHAR;
         }
-        return str + '}';
+        return str + CoreConstants.CURLY_RIGHT;
     }
 }

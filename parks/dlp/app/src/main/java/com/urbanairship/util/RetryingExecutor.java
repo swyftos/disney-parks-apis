@@ -12,7 +12,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class RetryingExecutor implements Executor {
     private static final Result CANCEL_RESULT;
@@ -36,9 +36,9 @@ public class RetryingExecutor implements Executor {
 
     static {
         long j = -1;
-        RunnableC58811 runnableC58811 = null;
-        FINISHED_RESULT = new Result(Status.FINISHED, j, runnableC58811);
-        CANCEL_RESULT = new Result(Status.CANCEL, j, runnableC58811);
+        AnonymousClass1 anonymousClass1 = null;
+        FINISHED_RESULT = new Result(Status.FINISHED, j, anonymousClass1);
+        CANCEL_RESULT = new Result(Status.CANCEL, j, anonymousClass1);
     }
 
     public RetryingExecutor(@NonNull Handler handler, @NonNull Executor executor) {
@@ -90,12 +90,12 @@ public class RetryingExecutor implements Executor {
         execute(new ChainedOperations(Arrays.asList(operationArr)));
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.util.RetryingExecutor$1 */
-    class RunnableC58811 implements Runnable {
+    /* JADX INFO: renamed from: com.urbanairship.util.RetryingExecutor$1, reason: invalid class name */
+    class AnonymousClass1 implements Runnable {
         final /* synthetic */ long val$nextBackOff;
         final /* synthetic */ Operation val$operation;
 
-        RunnableC58811(Operation operation, long j) {
+        AnonymousClass1(Operation operation, long j) {
             this.val$operation = operation;
             this.val$nextBackOff = j;
         }
@@ -134,7 +134,7 @@ public class RetryingExecutor implements Executor {
     }
 
     public void execute(@NonNull Operation operation, long j) {
-        this.executor.execute(new RunnableC58811(operation, j));
+        this.executor.execute(new AnonymousClass1(operation, j));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -191,7 +191,7 @@ public class RetryingExecutor implements Executor {
         private final long nextBackOff;
         private final Status status;
 
-        /* synthetic */ Result(Status status, long j, RunnableC58811 runnableC58811) {
+        /* synthetic */ Result(Status status, long j, AnonymousClass1 anonymousClass1) {
             this(status, j);
         }
 

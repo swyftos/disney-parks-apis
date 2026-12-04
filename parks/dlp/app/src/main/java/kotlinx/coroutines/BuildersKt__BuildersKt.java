@@ -6,7 +6,7 @@ import kotlin.coroutines.EmptyCoroutineContext;
 import kotlin.jvm.functions.Function2;
 
 /* JADX INFO: Access modifiers changed from: package-private */
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract /* synthetic */ class BuildersKt__BuildersKt {
     public static /* synthetic */ Object runBlocking$default(CoroutineContext coroutineContext, Function2 function2, int i, Object obj) {
         if ((i & 1) != 0) {
@@ -20,7 +20,7 @@ public abstract /* synthetic */ class BuildersKt__BuildersKt {
         EventLoop eventLoopCurrentOrNull$kotlinx_coroutines_core;
         CoroutineContext coroutineContextNewCoroutineContext;
         Thread threadCurrentThread = Thread.currentThread();
-        ContinuationInterceptor continuationInterceptor = (ContinuationInterceptor) coroutineContext.get(ContinuationInterceptor.INSTANCE);
+        ContinuationInterceptor continuationInterceptor = coroutineContext.get(ContinuationInterceptor.Key);
         if (continuationInterceptor == null) {
             eventLoopCurrentOrNull$kotlinx_coroutines_core = ThreadLocalEventLoop.INSTANCE.getEventLoop$kotlinx_coroutines_core();
             coroutineContextNewCoroutineContext = CoroutineContextKt.newCoroutineContext(GlobalScope.INSTANCE, coroutineContext.plus(eventLoopCurrentOrNull$kotlinx_coroutines_core));

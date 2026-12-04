@@ -11,7 +11,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @AutoValue
 public abstract class AudioStats {
     public static final double AUDIO_AMPLITUDE_NONE = 0.0d;
@@ -38,8 +38,7 @@ public abstract class AudioStats {
     AudioStats() {
     }
 
-    /* JADX INFO: renamed from: of */
-    static AudioStats m73of(int i, Throwable th, double d) {
+    static AudioStats of(int i, Throwable th, double d) {
         return new AutoValue_AudioStats(i, d, th);
     }
 

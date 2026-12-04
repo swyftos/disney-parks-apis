@@ -1,7 +1,9 @@
 package com.bumptech.glide.disklrucache;
 
 import android.os.StrictMode;
-import com.facebook.cache.disk.DefaultDiskStorage;
+import ch.qos.logback.core.CoreConstants;
+import com.allegion.analytics.tracker.AlAppCenterEventTracker;
+import com.contentsquare.android.error.analysis.crash.CrashDataUploader;
 import java.io.BufferedWriter;
 import java.io.Closeable;
 import java.io.EOFException;
@@ -25,7 +27,7 @@ import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class DiskLruCache implements Closeable {
     private final int appVersion;
     private final File directory;
@@ -64,9 +66,9 @@ public final class DiskLruCache implements Closeable {
     private DiskLruCache(File file, int i, int i2, long j) {
         this.directory = file;
         this.appVersion = i;
-        this.journalFile = new File(file, coil3.disk.DiskLruCache.JOURNAL_FILE);
-        this.journalFileTmp = new File(file, coil3.disk.DiskLruCache.JOURNAL_FILE_TMP);
-        this.journalFileBackup = new File(file, coil3.disk.DiskLruCache.JOURNAL_FILE_BACKUP);
+        this.journalFile = new File(file, "journal");
+        this.journalFileTmp = new File(file, "journal.tmp");
+        this.journalFileBackup = new File(file, "journal.bkp");
         this.valueCount = i2;
         this.maxSize = j;
     }
@@ -78,9 +80,9 @@ public final class DiskLruCache implements Closeable {
         if (i2 <= 0) {
             throw new IllegalArgumentException("valueCount <= 0");
         }
-        File file2 = new File(file, coil3.disk.DiskLruCache.JOURNAL_FILE_BACKUP);
+        File file2 = new File(file, "journal.bkp");
         if (file2.exists()) {
-            File file3 = new File(file, coil3.disk.DiskLruCache.JOURNAL_FILE);
+            File file3 = new File(file, "journal");
             if (file3.exists()) {
                 file2.delete();
             } else {
@@ -112,7 +114,7 @@ public final class DiskLruCache implements Closeable {
             String line3 = strictLineReader.readLine();
             String line4 = strictLineReader.readLine();
             String line5 = strictLineReader.readLine();
-            if (!coil3.disk.DiskLruCache.MAGIC.equals(line) || !"1".equals(line2) || !Integer.toString(this.appVersion).equals(line3) || !Integer.toString(this.valueCount).equals(line4) || !"".equals(line5)) {
+            if (!"libcore.io.DiskLruCache".equals(line) || !CrashDataUploader.CRASH_EVENT_PROTOBUF_VERSION.equals(line2) || !Integer.toString(this.appVersion).equals(line3) || !Integer.toString(this.valueCount).equals(line4) || !"".equals(line5)) {
                 throw new IOException("unexpected journal header: [" + line + ", " + line2 + ", " + line4 + ", " + line5 + "]");
             }
             int i = 0;
@@ -160,7 +162,7 @@ public final class DiskLruCache implements Closeable {
             this.lruEntries.put(strSubstring, entry);
         }
         if (iIndexOf2 != -1 && iIndexOf == 5 && str.startsWith("CLEAN")) {
-            String[] strArrSplit = str.substring(iIndexOf2 + 1).split(" ");
+            String[] strArrSplit = str.substring(iIndexOf2 + 1).split(AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER);
             entry.readable = true;
             entry.currentEditor = null;
             entry.setLengths(strArrSplit);
@@ -207,9 +209,9 @@ public final class DiskLruCache implements Closeable {
             }
             BufferedWriter bufferedWriter = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(this.journalFileTmp), Util.US_ASCII));
             try {
-                bufferedWriter.write(coil3.disk.DiskLruCache.MAGIC);
+                bufferedWriter.write("libcore.io.DiskLruCache");
                 bufferedWriter.write("\n");
-                bufferedWriter.write("1");
+                bufferedWriter.write(CrashDataUploader.CRASH_EVENT_PROTOBUF_VERSION);
                 bufferedWriter.write("\n");
                 bufferedWriter.write(Integer.toString(this.appVersion));
                 bufferedWriter.write("\n");
@@ -627,12 +629,12 @@ public final class DiskLruCache implements Closeable {
             this.cleanFiles = new File[DiskLruCache.this.valueCount];
             this.dirtyFiles = new File[DiskLruCache.this.valueCount];
             StringBuilder sb = new StringBuilder(str);
-            sb.append('.');
+            sb.append(CoreConstants.DOT);
             int length = sb.length();
             for (int i = 0; i < DiskLruCache.this.valueCount; i++) {
                 sb.append(i);
                 this.cleanFiles[i] = new File(DiskLruCache.this.directory, sb.toString());
-                sb.append(DefaultDiskStorage.FileType.TEMP);
+                sb.append(".tmp");
                 this.dirtyFiles[i] = new File(DiskLruCache.this.directory, sb.toString());
                 sb.setLength(length);
             }

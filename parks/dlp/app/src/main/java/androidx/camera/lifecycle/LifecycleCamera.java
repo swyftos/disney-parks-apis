@@ -10,16 +10,16 @@ import androidx.camera.core.CameraInfo;
 import androidx.camera.core.UseCase;
 import androidx.camera.core.impl.CameraConfig;
 import androidx.camera.core.internal.CameraUseCaseAdapter;
-import androidx.lifecycle.Lifecycle;
-import androidx.lifecycle.LifecycleObserver;
-import androidx.lifecycle.LifecycleOwner;
-import androidx.lifecycle.OnLifecycleEvent;
+import androidx.savedstate.Lifecycle;
+import androidx.savedstate.LifecycleObserver;
+import androidx.savedstate.LifecycleOwner;
+import androidx.savedstate.OnLifecycleEvent;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @SuppressLint({"UsesNonDefaultVisibleForTesting"})
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 @VisibleForTesting(otherwise = 3)

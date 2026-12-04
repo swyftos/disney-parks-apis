@@ -9,7 +9,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class WindowInsetsApplier implements OnApplyWindowInsetsListener {
     private WindowInsetsApplier() {
     }
@@ -23,7 +23,6 @@ public final class WindowInsetsApplier implements OnApplyWindowInsetsListener {
         return true;
     }
 
-    @Override // androidx.core.view.OnApplyWindowInsetsListener
     @NonNull
     public WindowInsetsCompat onApplyWindowInsets(@NonNull View view, @NonNull WindowInsetsCompat windowInsetsCompat) {
         ViewPager2 viewPager2 = (ViewPager2) view;

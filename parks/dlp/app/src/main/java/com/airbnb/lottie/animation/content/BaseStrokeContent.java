@@ -10,7 +10,7 @@ import android.graphics.PathMeasure;
 import android.graphics.RectF;
 import androidx.annotation.CallSuper;
 import androidx.annotation.Nullable;
-import com.airbnb.lottie.C1806L;
+import com.airbnb.lottie.L;
 import com.airbnb.lottie.LottieDrawable;
 import com.airbnb.lottie.LottieProperty;
 import com.airbnb.lottie.animation.LPaint;
@@ -27,11 +27,10 @@ import com.airbnb.lottie.model.layer.BaseLayer;
 import com.airbnb.lottie.utils.MiscUtils;
 import com.airbnb.lottie.utils.Utils;
 import com.airbnb.lottie.value.LottieValueCallback;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class BaseStrokeContent implements BaseKeyframeAnimation.AnimationListener, KeyPathElementContent, DrawingContent {
     private BaseKeyframeAnimation blurAnimation;
     float blurMaskFilterRadius;
@@ -45,9 +44,7 @@ public abstract class BaseStrokeContent implements BaseKeyframeAnimation.Animati
     private final BaseKeyframeAnimation opacityAnimation;
     final Paint paint;
     private final BaseKeyframeAnimation widthAnimation;
-
-    /* JADX INFO: renamed from: pm */
-    private final PathMeasure f207pm = new PathMeasure();
+    private final PathMeasure pm = new PathMeasure();
     private final Path path = new Path();
     private final Path trimPathPath = new Path();
     private final RectF rect = new RectF();
@@ -56,7 +53,7 @@ public abstract class BaseStrokeContent implements BaseKeyframeAnimation.Animati
     BaseStrokeContent(LottieDrawable lottieDrawable, BaseLayer baseLayer, Paint.Cap cap, Paint.Join join, float f, AnimatableIntegerValue animatableIntegerValue, AnimatableFloatValue animatableFloatValue, List list, AnimatableFloatValue animatableFloatValue2) {
         LPaint lPaint = new LPaint(1);
         this.paint = lPaint;
-        this.blurMaskFilterRadius = BitmapDescriptorFactory.HUE_RED;
+        this.blurMaskFilterRadius = 0.0f;
         this.lottieDrawable = lottieDrawable;
         this.layer = baseLayer;
         lPaint.setStyle(Paint.Style.STROKE);
@@ -159,12 +156,12 @@ public abstract class BaseStrokeContent implements BaseKeyframeAnimation.Animati
 
     @Override // com.airbnb.lottie.animation.content.DrawingContent
     public void draw(Canvas canvas, Matrix matrix, int i) {
-        if (C1806L.isTraceEnabled()) {
-            C1806L.beginSection("StrokeContent#draw");
+        if (L.isTraceEnabled()) {
+            L.beginSection("StrokeContent#draw");
         }
         if (Utils.hasZeroScaleAxis(matrix)) {
-            if (C1806L.isTraceEnabled()) {
-                C1806L.endSection("StrokeContent#draw");
+            if (L.isTraceEnabled()) {
+                L.endSection("StrokeContent#draw");
                 return;
             }
             return;
@@ -172,9 +169,9 @@ public abstract class BaseStrokeContent implements BaseKeyframeAnimation.Animati
         int intValue = (int) ((((i / 255.0f) * ((IntegerKeyframeAnimation) this.opacityAnimation).getIntValue()) / 100.0f) * 255.0f);
         this.paint.setAlpha(MiscUtils.clamp(intValue, 0, 255));
         this.paint.setStrokeWidth(((FloatKeyframeAnimation) this.widthAnimation).getFloatValue());
-        if (this.paint.getStrokeWidth() <= BitmapDescriptorFactory.HUE_RED) {
-            if (C1806L.isTraceEnabled()) {
-                C1806L.endSection("StrokeContent#draw");
+        if (this.paint.getStrokeWidth() <= 0.0f) {
+            if (L.isTraceEnabled()) {
+                L.endSection("StrokeContent#draw");
                 return;
             }
             return;
@@ -187,7 +184,7 @@ public abstract class BaseStrokeContent implements BaseKeyframeAnimation.Animati
         BaseKeyframeAnimation baseKeyframeAnimation2 = this.blurAnimation;
         if (baseKeyframeAnimation2 != null) {
             float fFloatValue = ((Float) baseKeyframeAnimation2.getValue()).floatValue();
-            if (fFloatValue == BitmapDescriptorFactory.HUE_RED) {
+            if (fFloatValue == 0.0f) {
                 this.paint.setMaskFilter(null);
             } else if (fFloatValue != this.blurMaskFilterRadius) {
                 this.paint.setMaskFilter(this.layer.getBlurMaskFilter(fFloatValue));
@@ -205,38 +202,38 @@ public abstract class BaseStrokeContent implements BaseKeyframeAnimation.Animati
             if (pathGroup.trimPath != null) {
                 applyTrimPath(canvas, pathGroup);
             } else {
-                if (C1806L.isTraceEnabled()) {
-                    C1806L.beginSection("StrokeContent#buildPath");
+                if (L.isTraceEnabled()) {
+                    L.beginSection("StrokeContent#buildPath");
                 }
                 this.path.reset();
                 for (int size = pathGroup.paths.size() - 1; size >= 0; size--) {
                     this.path.addPath(((PathContent) pathGroup.paths.get(size)).getPath());
                 }
-                if (C1806L.isTraceEnabled()) {
-                    C1806L.endSection("StrokeContent#buildPath");
-                    C1806L.beginSection("StrokeContent#drawPath");
+                if (L.isTraceEnabled()) {
+                    L.endSection("StrokeContent#buildPath");
+                    L.beginSection("StrokeContent#drawPath");
                 }
                 canvas.drawPath(this.path, this.paint);
-                if (C1806L.isTraceEnabled()) {
-                    C1806L.endSection("StrokeContent#drawPath");
+                if (L.isTraceEnabled()) {
+                    L.endSection("StrokeContent#drawPath");
                 }
             }
         }
         canvas.restore();
-        if (C1806L.isTraceEnabled()) {
-            C1806L.endSection("StrokeContent#draw");
+        if (L.isTraceEnabled()) {
+            L.endSection("StrokeContent#draw");
         }
     }
 
     /* JADX WARN: Code duplicated, block: B:39:0x0123  */
     private void applyTrimPath(Canvas canvas, PathGroup pathGroup) {
         float f;
-        if (C1806L.isTraceEnabled()) {
-            C1806L.beginSection("StrokeContent#applyTrimPath");
+        if (L.isTraceEnabled()) {
+            L.beginSection("StrokeContent#applyTrimPath");
         }
         if (pathGroup.trimPath == null) {
-            if (C1806L.isTraceEnabled()) {
-                C1806L.endSection("StrokeContent#applyTrimPath");
+            if (L.isTraceEnabled()) {
+                L.endSection("StrokeContent#applyTrimPath");
                 return;
             }
             return;
@@ -250,16 +247,16 @@ public abstract class BaseStrokeContent implements BaseKeyframeAnimation.Animati
         float fFloatValue3 = pathGroup.trimPath.getOffset().getValue().floatValue() / 360.0f;
         if (fFloatValue < 0.01f && fFloatValue2 > 0.99f) {
             canvas.drawPath(this.path, this.paint);
-            if (C1806L.isTraceEnabled()) {
-                C1806L.endSection("StrokeContent#applyTrimPath");
+            if (L.isTraceEnabled()) {
+                L.endSection("StrokeContent#applyTrimPath");
                 return;
             }
             return;
         }
-        this.f207pm.setPath(this.path, false);
-        float length = this.f207pm.getLength();
-        while (this.f207pm.nextContour()) {
-            length += this.f207pm.getLength();
+        this.pm.setPath(this.path, false);
+        float length = this.pm.getLength();
+        while (this.pm.nextContour()) {
+            length += this.pm.getLength();
         }
         float f2 = fFloatValue3 * length;
         float f3 = (fFloatValue * length) + f2;
@@ -267,8 +264,8 @@ public abstract class BaseStrokeContent implements BaseKeyframeAnimation.Animati
         float f4 = 0.0f;
         for (int size2 = pathGroup.paths.size() - 1; size2 >= 0; size2--) {
             this.trimPathPath.set(((PathContent) pathGroup.paths.get(size2)).getPath());
-            this.f207pm.setPath(this.trimPathPath, false);
-            float length2 = this.f207pm.getLength();
+            this.pm.setPath(this.trimPathPath, false);
+            float length2 = this.pm.getLength();
             if (fMin > length) {
                 float f5 = fMin - length;
                 if (f5 >= f4 + length2 || f4 >= f5) {
@@ -277,12 +274,12 @@ public abstract class BaseStrokeContent implements BaseKeyframeAnimation.Animati
                         if (f <= fMin && f3 < f4) {
                             canvas.drawPath(this.trimPathPath, this.paint);
                         } else {
-                            Utils.applyTrimPathIfNeeded(this.trimPathPath, f3 < f4 ? 0.0f : (f3 - f4) / length2, fMin > f ? 1.0f : (fMin - f4) / length2, BitmapDescriptorFactory.HUE_RED);
+                            Utils.applyTrimPathIfNeeded(this.trimPathPath, f3 < f4 ? 0.0f : (f3 - f4) / length2, fMin > f ? 1.0f : (fMin - f4) / length2, 0.0f);
                             canvas.drawPath(this.trimPathPath, this.paint);
                         }
                     }
                 } else {
-                    Utils.applyTrimPathIfNeeded(this.trimPathPath, f3 > length ? (f3 - length) / length2 : 0.0f, Math.min(f5 / length2, 1.0f), BitmapDescriptorFactory.HUE_RED);
+                    Utils.applyTrimPathIfNeeded(this.trimPathPath, f3 > length ? (f3 - length) / length2 : 0.0f, Math.min(f5 / length2, 1.0f), 0.0f);
                     canvas.drawPath(this.trimPathPath, this.paint);
                 }
             } else {
@@ -292,15 +289,15 @@ public abstract class BaseStrokeContent implements BaseKeyframeAnimation.Animati
             }
             f4 += length2;
         }
-        if (C1806L.isTraceEnabled()) {
-            C1806L.endSection("StrokeContent#applyTrimPath");
+        if (L.isTraceEnabled()) {
+            L.endSection("StrokeContent#applyTrimPath");
         }
     }
 
     @Override // com.airbnb.lottie.animation.content.DrawingContent
     public void getBounds(RectF rectF, Matrix matrix, boolean z) {
-        if (C1806L.isTraceEnabled()) {
-            C1806L.beginSection("StrokeContent#getBounds");
+        if (L.isTraceEnabled()) {
+            L.beginSection("StrokeContent#getBounds");
         }
         this.path.reset();
         for (int i = 0; i < this.pathGroups.size(); i++) {
@@ -316,18 +313,18 @@ public abstract class BaseStrokeContent implements BaseKeyframeAnimation.Animati
         rectF2.set(rectF2.left - f, rectF2.top - f, rectF2.right + f, rectF2.bottom + f);
         rectF.set(this.rect);
         rectF.set(rectF.left - 1.0f, rectF.top - 1.0f, rectF.right + 1.0f, rectF.bottom + 1.0f);
-        if (C1806L.isTraceEnabled()) {
-            C1806L.endSection("StrokeContent#getBounds");
+        if (L.isTraceEnabled()) {
+            L.endSection("StrokeContent#getBounds");
         }
     }
 
     private void applyDashPatternIfNeeded() {
-        if (C1806L.isTraceEnabled()) {
-            C1806L.beginSection("StrokeContent#applyDashPattern");
+        if (L.isTraceEnabled()) {
+            L.beginSection("StrokeContent#applyDashPattern");
         }
         if (this.dashPatternAnimations.isEmpty()) {
-            if (C1806L.isTraceEnabled()) {
-                C1806L.endSection("StrokeContent#applyDashPattern");
+            if (L.isTraceEnabled()) {
+                L.endSection("StrokeContent#applyDashPattern");
                 return;
             }
             return;
@@ -347,9 +344,9 @@ public abstract class BaseStrokeContent implements BaseKeyframeAnimation.Animati
             }
         }
         BaseKeyframeAnimation baseKeyframeAnimation = this.dashPatternOffsetAnimation;
-        this.paint.setPathEffect(new DashPathEffect(this.dashPatternValues, baseKeyframeAnimation == null ? BitmapDescriptorFactory.HUE_RED : ((Float) baseKeyframeAnimation.getValue()).floatValue()));
-        if (C1806L.isTraceEnabled()) {
-            C1806L.endSection("StrokeContent#applyDashPattern");
+        this.paint.setPathEffect(new DashPathEffect(this.dashPatternValues, baseKeyframeAnimation == null ? 0.0f : ((Float) baseKeyframeAnimation.getValue()).floatValue()));
+        if (L.isTraceEnabled()) {
+            L.endSection("StrokeContent#applyDashPattern");
         }
     }
 

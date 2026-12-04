@@ -9,7 +9,7 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.channels.ChannelResult;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class FlowKt__DelayKt$timeoutInternal$1$1$1 extends SuspendLambda implements Function2 {
     final /* synthetic */ FlowCollector $downStream;
     /* synthetic */ Object L$0;
@@ -21,32 +21,29 @@ final class FlowKt__DelayKt$timeoutInternal$1$1$1 extends SuspendLambda implemen
         this.$downStream = flowCollector;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Continuation create(Object obj, Continuation continuation) {
         FlowKt__DelayKt$timeoutInternal$1$1$1 flowKt__DelayKt$timeoutInternal$1$1$1 = new FlowKt__DelayKt$timeoutInternal$1$1$1(this.$downStream, continuation);
         flowKt__DelayKt$timeoutInternal$1$1$1.L$0 = obj;
         return flowKt__DelayKt$timeoutInternal$1$1$1;
     }
 
-    @Override // kotlin.jvm.functions.Function2
     public /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return m5972invokeWpGqRn0(((ChannelResult) obj).getHolder(), (Continuation) obj2);
+        return m281invokeWpGqRn0(((ChannelResult) obj).getHolder(), (Continuation) obj2);
     }
 
     /* JADX INFO: renamed from: invoke-WpGqRn0, reason: not valid java name */
-    public final Object m5972invokeWpGqRn0(Object obj, Continuation continuation) {
-        return ((FlowKt__DelayKt$timeoutInternal$1$1$1) create(ChannelResult.m5940boximpl(obj), continuation)).invokeSuspend(Unit.INSTANCE);
+    public final Object m281invokeWpGqRn0(Object obj, Continuation continuation) {
+        return create(ChannelResult.m249boximpl(obj), continuation).invokeSuspend(Unit.INSTANCE);
     }
 
     /* JADX WARN: Code duplicated, block: B:17:0x003b  */
     /* JADX WARN: Code duplicated, block: B:19:0x0041  */
     /* JADX WARN: Code duplicated, block: B:21:0x0047  */
     /* JADX WARN: Code duplicated, block: B:22:0x0048  */
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) throws Throwable {
         Object holder;
         Object obj2;
-        Throwable thM5944exceptionOrNullimpl;
+        Throwable thM253exceptionOrNullimpl;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
         if (i == 0) {
@@ -64,9 +61,9 @@ final class FlowKt__DelayKt$timeoutInternal$1$1$1 extends SuspendLambda implemen
             if (holder instanceof ChannelResult.Closed) {
                 return Boxing.boxBoolean(true);
             }
-            thM5944exceptionOrNullimpl = ChannelResult.m5944exceptionOrNullimpl(holder);
-            if (thM5944exceptionOrNullimpl == null) {
-                throw thM5944exceptionOrNullimpl;
+            thM253exceptionOrNullimpl = ChannelResult.m253exceptionOrNullimpl(holder);
+            if (thM253exceptionOrNullimpl == null) {
+                throw thM253exceptionOrNullimpl;
             }
             return Boxing.boxBoolean(false);
         }
@@ -79,9 +76,9 @@ final class FlowKt__DelayKt$timeoutInternal$1$1$1 extends SuspendLambda implemen
         if (holder instanceof ChannelResult.Closed) {
             return Boxing.boxBoolean(true);
         }
-        thM5944exceptionOrNullimpl = ChannelResult.m5944exceptionOrNullimpl(holder);
-        if (thM5944exceptionOrNullimpl == null) {
-            throw thM5944exceptionOrNullimpl;
+        thM253exceptionOrNullimpl = ChannelResult.m253exceptionOrNullimpl(holder);
+        if (thM253exceptionOrNullimpl == null) {
+            throw thM253exceptionOrNullimpl;
         }
         return Boxing.boxBoolean(false);
     }

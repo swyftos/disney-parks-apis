@@ -2,7 +2,7 @@ package io.reactivex.exceptions;
 
 import io.reactivex.annotations.NonNull;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class OnErrorNotImplementedException extends RuntimeException {
     private static final long serialVersionUID = -6298857009889503852L;
 

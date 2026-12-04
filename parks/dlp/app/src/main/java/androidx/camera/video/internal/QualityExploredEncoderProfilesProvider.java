@@ -28,7 +28,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.TreeMap;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class QualityExploredEncoderProfilesProvider implements EncoderProfilesProvider {
     private final EncoderProfilesProvider mBaseEncoderProfilesProvider;
     private final Set mCameraSupportedResolutions;

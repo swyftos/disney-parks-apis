@@ -1,11 +1,12 @@
 package org.hamcrest.core;
 
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
 import org.hamcrest.Description;
 import org.hamcrest.DiagnosingMatcher;
 import org.hamcrest.Factory;
 import org.hamcrest.Matcher;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class IsInstanceOf extends DiagnosingMatcher<Object> {
     private final Class expectedClass;
     private final Class matchableClass;
@@ -43,7 +44,7 @@ public class IsInstanceOf extends DiagnosingMatcher<Object> {
     @Override // org.hamcrest.DiagnosingMatcher
     protected boolean matches(Object obj, Description description) {
         if (obj == null) {
-            description.appendText("null");
+            description.appendText(AbstractJsonLexerKt.NULL);
             return false;
         }
         if (this.matchableClass.isInstance(obj)) {

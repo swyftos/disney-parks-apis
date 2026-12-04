@@ -1,8 +1,5 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.core.json;
 
-import androidx.media3.exoplayer.analytics.AnalyticsListener;
-import androidx.media3.extractor.p007ts.PsExtractor;
-import com.microsoft.appcenter.crashes.utils.ErrorLogHelper;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.Base64Variant;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonLocation;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonParseException;
@@ -10,22 +7,22 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonParser;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonToken;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.ObjectCodec;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.SerializableString;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.base.GeneratorBase;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.base.ParserBase;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.base.ParserMinimalBase;
-import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.p103io.CharTypes;
-import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.p103io.IOContext;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.io.CharTypes;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.io.IOContext;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.sym.ByteQuadsCanonicalizer;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.util.ByteArrayBuilder;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.Writer;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-import okio.Utf8;
-import org.apache.commons.lang3.CharUtils;
-import org.bouncycastle.asn1.eac.EACTags;
+import kotlin.KotlinVersion;
+import kotlin.UByte;
+import org.picocontainer.Characteristics;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class UTF8StreamJsonParser extends ParserBase {
     protected boolean _bufferRecyclable;
     protected byte[] _inputBuffer;
@@ -244,11 +241,11 @@ public class UTF8StreamJsonParser extends ParserBase {
         if (jsonToken == null) {
             return null;
         }
-        int iM1809id = jsonToken.m1809id();
-        if (iM1809id == 5) {
+        int iId = jsonToken.id();
+        if (iId == 5) {
             return this._parsingContext.getCurrentName();
         }
-        if (iM1809id == 6 || iM1809id == 7 || iM1809id == 8) {
+        if (iId == 6 || iId == 7 || iId == 8) {
             return this._textBuffer.contentsAsString();
         }
         return jsonToken.asString();
@@ -260,8 +257,8 @@ public class UTF8StreamJsonParser extends ParserBase {
         if (jsonToken == null) {
             return null;
         }
-        int iM1809id = jsonToken.m1809id();
-        if (iM1809id == 5) {
+        int iId = jsonToken.id();
+        if (iId == 5) {
             if (!this._nameCopied) {
                 String currentName = this._parsingContext.getCurrentName();
                 int length = currentName.length();
@@ -276,8 +273,8 @@ public class UTF8StreamJsonParser extends ParserBase {
             }
             return this._nameCopyBuffer;
         }
-        if (iM1809id != 6) {
-            if (iM1809id != 7 && iM1809id != 8) {
+        if (iId != 6) {
+            if (iId != 7 && iId != 8) {
                 return this._currToken.asCharArray();
             }
         } else if (this._tokenIncomplete) {
@@ -293,12 +290,12 @@ public class UTF8StreamJsonParser extends ParserBase {
         if (jsonToken == null) {
             return 0;
         }
-        int iM1809id = jsonToken.m1809id();
-        if (iM1809id == 5) {
+        int iId = jsonToken.id();
+        if (iId == 5) {
             return this._parsingContext.getCurrentName().length();
         }
-        if (iM1809id != 6) {
-            if (iM1809id != 7 && iM1809id != 8) {
+        if (iId != 6) {
+            if (iId != 7 && iId != 8) {
                 return this._currToken.asCharArray().length;
             }
         } else if (this._tokenIncomplete) {
@@ -319,9 +316,9 @@ public class UTF8StreamJsonParser extends ParserBase {
     public int getTextOffset() throws IOException {
         JsonToken jsonToken = this._currToken;
         if (jsonToken != null) {
-            int iM1809id = jsonToken.m1809id();
-            if (iM1809id != 6) {
-                if (iM1809id != 7) {
+            int iId = jsonToken.id();
+            if (iId != 6) {
+                if (iId != 7) {
                 }
             } else if (this._tokenIncomplete) {
                 this._tokenIncomplete = false;
@@ -414,7 +411,7 @@ public class UTF8StreamJsonParser extends ParserBase {
             byte[] bArr2 = this._inputBuffer;
             int i11 = this._inputPtr;
             this._inputPtr = i11 + 1;
-            int i12 = bArr2[i11] & 255;
+            int i12 = bArr2[i11] & UByte.MAX_VALUE;
             if (i12 > 32) {
                 int iDecodeBase64Char4 = base64Variant.decodeBase64Char(i12);
                 if (iDecodeBase64Char4 < 0) {
@@ -434,7 +431,7 @@ public class UTF8StreamJsonParser extends ParserBase {
                         byte[] bArr3 = this._inputBuffer;
                         int i13 = this._inputPtr;
                         this._inputPtr = i13 + 1;
-                        i2 = bArr3[i13] & 255;
+                        i2 = bArr3[i13] & UByte.MAX_VALUE;
                         iDecodeBase64Char = base64Variant.decodeBase64Char(i2);
                         if (iDecodeBase64Char < 0) {
                             iDecodeBase64Char = _decodeBase64Escape(base64Variant, i2, 1);
@@ -446,7 +443,7 @@ public class UTF8StreamJsonParser extends ParserBase {
                         byte[] bArr4 = this._inputBuffer;
                         int i14 = this._inputPtr;
                         this._inputPtr = i14 + 1;
-                        i4 = bArr4[i14] & 255;
+                        i4 = bArr4[i14] & UByte.MAX_VALUE;
                         iDecodeBase64Char2 = base64Variant.decodeBase64Char(i4);
                         if (iDecodeBase64Char2 >= 0) {
                             if (iDecodeBase64Char2 != -2) {
@@ -469,7 +466,7 @@ public class UTF8StreamJsonParser extends ParserBase {
                                 byte[] bArr5 = this._inputBuffer;
                                 int i16 = this._inputPtr;
                                 this._inputPtr = i16 + 1;
-                                i7 = bArr5[i16] & 255;
+                                i7 = bArr5[i16] & UByte.MAX_VALUE;
                                 if (base64Variant.usesPaddingChar(i7)) {
                                 }
                                 bArr[i9] = (byte) (i3 >> 4);
@@ -483,7 +480,7 @@ public class UTF8StreamJsonParser extends ParserBase {
                         byte[] bArr6 = this._inputBuffer;
                         int i17 = this._inputPtr;
                         this._inputPtr = i17 + 1;
-                        i6 = bArr6[i17] & 255;
+                        i6 = bArr6[i17] & UByte.MAX_VALUE;
                         iDecodeBase64Char3 = base64Variant.decodeBase64Char(i6);
                         if (iDecodeBase64Char3 < 0) {
                             if (iDecodeBase64Char3 != -2) {
@@ -534,7 +531,7 @@ public class UTF8StreamJsonParser extends ParserBase {
                     byte[] bArr7 = this._inputBuffer;
                     int i110 = this._inputPtr;
                     this._inputPtr = i110 + 1;
-                    i2 = bArr7[i110] & 255;
+                    i2 = bArr7[i110] & UByte.MAX_VALUE;
                     iDecodeBase64Char = base64Variant.decodeBase64Char(i2);
                     if (iDecodeBase64Char < 0) {
                         iDecodeBase64Char = _decodeBase64Escape(base64Variant, i2, 1);
@@ -546,7 +543,7 @@ public class UTF8StreamJsonParser extends ParserBase {
                     byte[] bArr8 = this._inputBuffer;
                     int i111 = this._inputPtr;
                     this._inputPtr = i111 + 1;
-                    i4 = bArr8[i111] & 255;
+                    i4 = bArr8[i111] & UByte.MAX_VALUE;
                     iDecodeBase64Char2 = base64Variant.decodeBase64Char(i4);
                     if (iDecodeBase64Char2 >= 0) {
                         if (iDecodeBase64Char2 != -2) {
@@ -569,7 +566,7 @@ public class UTF8StreamJsonParser extends ParserBase {
                             byte[] bArr9 = this._inputBuffer;
                             int i113 = this._inputPtr;
                             this._inputPtr = i113 + 1;
-                            i7 = bArr9[i113] & 255;
+                            i7 = bArr9[i113] & UByte.MAX_VALUE;
                             if (base64Variant.usesPaddingChar(i7) && _decodeBase64Escape(base64Variant, i7, i8) != -2) {
                                 throw reportInvalidBase64Char(base64Variant, i7, i8, "expected padding character '" + base64Variant.getPaddingChar() + "'");
                             }
@@ -584,7 +581,7 @@ public class UTF8StreamJsonParser extends ParserBase {
                     byte[] bArr10 = this._inputBuffer;
                     int i114 = this._inputPtr;
                     this._inputPtr = i114 + 1;
-                    i6 = bArr10[i114] & 255;
+                    i6 = bArr10[i114] & UByte.MAX_VALUE;
                     iDecodeBase64Char3 = base64Variant.decodeBase64Char(i6);
                     if (iDecodeBase64Char3 < 0) {
                         if (iDecodeBase64Char3 != -2) {
@@ -710,8 +707,8 @@ public class UTF8StreamJsonParser extends ParserBase {
                 case 50:
                 case 51:
                 case 52:
-                case EACTags.SEX /* 53 */:
-                case EACTags.CURRENCY_EXPONENT /* 54 */:
+                case 53:
+                case 54:
                 case 55:
                 case 56:
                 case 57:
@@ -776,8 +773,8 @@ public class UTF8StreamJsonParser extends ParserBase {
             case 50:
             case 51:
             case 52:
-            case EACTags.SEX /* 53 */:
-            case EACTags.CURRENCY_EXPONENT /* 54 */:
+            case 53:
+            case 54:
             case 55:
             case 56:
             case 57:
@@ -954,8 +951,8 @@ public class UTF8StreamJsonParser extends ParserBase {
                 case 50:
                 case 51:
                 case 52:
-                case EACTags.SEX /* 53 */:
-                case EACTags.CURRENCY_EXPONENT /* 54 */:
+                case 53:
+                case 54:
                 case 55:
                 case 56:
                 case 57:
@@ -1064,8 +1061,8 @@ public class UTF8StreamJsonParser extends ParserBase {
                 case 50:
                 case 51:
                 case 52:
-                case EACTags.SEX /* 53 */:
-                case EACTags.CURRENCY_EXPONENT /* 54 */:
+                case 53:
+                case 54:
                 case 55:
                 case 56:
                 case 57:
@@ -1113,8 +1110,8 @@ public class UTF8StreamJsonParser extends ParserBase {
                 case 50:
                 case 51:
                 case 52:
-                case EACTags.SEX /* 53 */:
-                case EACTags.CURRENCY_EXPONENT /* 54 */:
+                case 53:
+                case 54:
                 case 55:
                 case 56:
                 case 57:
@@ -1242,7 +1239,7 @@ public class UTF8StreamJsonParser extends ParserBase {
             }
             byte[] bArr = this._inputBuffer;
             this._inputPtr = i4 + 1;
-            int i5 = bArr[i4] & 255;
+            int i5 = bArr[i4] & UByte.MAX_VALUE;
             if (i5 < 48 || i5 > 57) {
                 if (i5 == 46 || i5 == 101 || i5 == 69) {
                     return _parseFloat(cArrEmptyAndGetCurrentSegment, i2, i5, false, i3);
@@ -1269,7 +1266,7 @@ public class UTF8StreamJsonParser extends ParserBase {
         byte[] bArr = this._inputBuffer;
         int i = this._inputPtr;
         this._inputPtr = i + 1;
-        int i_verifyNoLeadingZeroes = bArr[i] & 255;
+        int i_verifyNoLeadingZeroes = bArr[i] & UByte.MAX_VALUE;
         if (i_verifyNoLeadingZeroes <= 48) {
             if (i_verifyNoLeadingZeroes != 48) {
                 return _handleInvalidNumberStart(i_verifyNoLeadingZeroes, true);
@@ -1289,7 +1286,7 @@ public class UTF8StreamJsonParser extends ParserBase {
             }
             byte[] bArr2 = this._inputBuffer;
             this._inputPtr = i4 + 1;
-            int i5 = bArr2[i4] & 255;
+            int i5 = bArr2[i4] & UByte.MAX_VALUE;
             if (i5 < 48 || i5 > 57) {
                 if (i5 == 46 || i5 == 101 || i5 == 69) {
                     return _parseFloat(cArrEmptyAndGetCurrentSegment, i2, i5, true, i3);
@@ -1319,7 +1316,7 @@ public class UTF8StreamJsonParser extends ParserBase {
             byte[] bArr = this._inputBuffer;
             int i5 = this._inputPtr;
             this._inputPtr = i5 + 1;
-            int i6 = bArr[i5] & 255;
+            int i6 = bArr[i5] & UByte.MAX_VALUE;
             if (i6 > 57 || i6 < 48) {
                 if (i6 == 46 || i6 == 101 || i6 == 69) {
                     return _parseFloat(cArrFinishCurrentSegment, i3, i6, z, i4);
@@ -1327,7 +1324,7 @@ public class UTF8StreamJsonParser extends ParserBase {
                 this._inputPtr = i5;
                 this._textBuffer.setCurrentLength(i3);
                 if (this._parsingContext.inRoot()) {
-                    _verifyRootSpace(this._inputBuffer[this._inputPtr] & 255);
+                    _verifyRootSpace(this._inputBuffer[this._inputPtr] & UByte.MAX_VALUE);
                 }
                 return resetInt(z, i4);
             }
@@ -1343,7 +1340,7 @@ public class UTF8StreamJsonParser extends ParserBase {
 
     private final int _verifyNoLeadingZeroes() throws JsonParseException {
         int i;
-        if ((this._inputPtr >= this._inputEnd && !_loadMore()) || (i = this._inputBuffer[this._inputPtr] & 255) < 48 || i > 57) {
+        if ((this._inputPtr >= this._inputEnd && !_loadMore()) || (i = this._inputBuffer[this._inputPtr] & UByte.MAX_VALUE) < 48 || i > 57) {
             return 48;
         }
         if (!isEnabled(JsonParser.Feature.ALLOW_NUMERIC_LEADING_ZEROS)) {
@@ -1357,7 +1354,7 @@ public class UTF8StreamJsonParser extends ParserBase {
                 }
                 byte[] bArr = this._inputBuffer;
                 int i2 = this._inputPtr;
-                i = bArr[i2] & 255;
+                i = bArr[i2] & UByte.MAX_VALUE;
                 if (i < 48 || i > 57) {
                     return 48;
                 }
@@ -1387,7 +1384,7 @@ public class UTF8StreamJsonParser extends ParserBase {
                 byte[] bArr = this._inputBuffer;
                 int i6 = this._inputPtr;
                 this._inputPtr = i6 + 1;
-                i2 = bArr[i6] & 255;
+                i2 = bArr[i6] & UByte.MAX_VALUE;
                 if (i2 < 48 || i2 > 57) {
                     z2 = false;
                     break;
@@ -1420,7 +1417,7 @@ public class UTF8StreamJsonParser extends ParserBase {
             byte[] bArr2 = this._inputBuffer;
             int i8 = this._inputPtr;
             this._inputPtr = i8 + 1;
-            int i9 = bArr2[i8] & 255;
+            int i9 = bArr2[i8] & UByte.MAX_VALUE;
             if (i9 == 45 || i9 == 43) {
                 if (i7 >= cArr.length) {
                     cArr = this._textBuffer.finishCurrentSegment();
@@ -1434,7 +1431,7 @@ public class UTF8StreamJsonParser extends ParserBase {
                 byte[] bArr3 = this._inputBuffer;
                 int i11 = this._inputPtr;
                 this._inputPtr = i11 + 1;
-                i9 = bArr3[i11] & 255;
+                i9 = bArr3[i11] & UByte.MAX_VALUE;
                 i7 = i10;
             }
             i2 = i9;
@@ -1457,7 +1454,7 @@ public class UTF8StreamJsonParser extends ParserBase {
                     byte[] bArr4 = this._inputBuffer;
                     int i14 = this._inputPtr;
                     this._inputPtr = i14 + 1;
-                    i2 = bArr4[i14] & 255;
+                    i2 = bArr4[i14] & UByte.MAX_VALUE;
                     i7 = i13;
                 } else {
                     i5 = i12;
@@ -1506,7 +1503,7 @@ public class UTF8StreamJsonParser extends ParserBase {
         int[] iArr = _icLatin1;
         int i3 = i2 + 1;
         this._inputPtr = i3;
-        int i4 = bArr[i2] & 255;
+        int i4 = bArr[i2] & UByte.MAX_VALUE;
         if (iArr[i4] != 0) {
             if (i4 == 34) {
                 return "";
@@ -1515,7 +1512,7 @@ public class UTF8StreamJsonParser extends ParserBase {
         }
         int i5 = i2 + 2;
         this._inputPtr = i5;
-        int i6 = bArr[i3] & 255;
+        int i6 = bArr[i3] & UByte.MAX_VALUE;
         if (iArr[i6] != 0) {
             if (i6 == 34) {
                 return findName(i4, 1);
@@ -1525,7 +1522,7 @@ public class UTF8StreamJsonParser extends ParserBase {
         int i7 = i6 | (i4 << 8);
         int i8 = i2 + 3;
         this._inputPtr = i8;
-        int i9 = bArr[i5] & 255;
+        int i9 = bArr[i5] & UByte.MAX_VALUE;
         if (iArr[i9] != 0) {
             if (i9 == 34) {
                 return findName(i7, 2);
@@ -1535,7 +1532,7 @@ public class UTF8StreamJsonParser extends ParserBase {
         int i10 = (i7 << 8) | i9;
         int i11 = i2 + 4;
         this._inputPtr = i11;
-        int i12 = bArr[i8] & 255;
+        int i12 = bArr[i8] & UByte.MAX_VALUE;
         if (iArr[i12] != 0) {
             if (i12 == 34) {
                 return findName(i10, 3);
@@ -1544,7 +1541,7 @@ public class UTF8StreamJsonParser extends ParserBase {
         }
         int i13 = (i10 << 8) | i12;
         this._inputPtr = i2 + 5;
-        int i14 = bArr[i11] & 255;
+        int i14 = bArr[i11] & UByte.MAX_VALUE;
         if (iArr[i14] == 0) {
             this._quad1 = i13;
             return parseMediumName(i14);
@@ -1561,7 +1558,7 @@ public class UTF8StreamJsonParser extends ParserBase {
         int i2 = this._inputPtr;
         int i3 = i2 + 1;
         this._inputPtr = i3;
-        int i4 = bArr[i2] & 255;
+        int i4 = bArr[i2] & UByte.MAX_VALUE;
         if (iArr[i4] != 0) {
             if (i4 == 34) {
                 return findName(this._quad1, i, 1);
@@ -1571,7 +1568,7 @@ public class UTF8StreamJsonParser extends ParserBase {
         int i5 = (i << 8) | i4;
         int i6 = i2 + 2;
         this._inputPtr = i6;
-        int i7 = bArr[i3] & 255;
+        int i7 = bArr[i3] & UByte.MAX_VALUE;
         if (iArr[i7] != 0) {
             if (i7 == 34) {
                 return findName(this._quad1, i5, 2);
@@ -1581,7 +1578,7 @@ public class UTF8StreamJsonParser extends ParserBase {
         int i8 = (i5 << 8) | i7;
         int i9 = i2 + 3;
         this._inputPtr = i9;
-        int i10 = bArr[i6] & 255;
+        int i10 = bArr[i6] & UByte.MAX_VALUE;
         if (iArr[i10] != 0) {
             if (i10 == 34) {
                 return findName(this._quad1, i8, 3);
@@ -1590,7 +1587,7 @@ public class UTF8StreamJsonParser extends ParserBase {
         }
         int i11 = (i8 << 8) | i10;
         this._inputPtr = i2 + 4;
-        int i12 = bArr[i9] & 255;
+        int i12 = bArr[i9] & UByte.MAX_VALUE;
         if (iArr[i12] == 0) {
             return parseMediumName2(i12, i11);
         }
@@ -1606,7 +1603,7 @@ public class UTF8StreamJsonParser extends ParserBase {
         int i3 = this._inputPtr;
         int i4 = i3 + 1;
         this._inputPtr = i4;
-        int i5 = bArr[i3] & 255;
+        int i5 = bArr[i3] & UByte.MAX_VALUE;
         if (iArr[i5] != 0) {
             if (i5 == 34) {
                 return findName(this._quad1, i2, i, 1);
@@ -1616,7 +1613,7 @@ public class UTF8StreamJsonParser extends ParserBase {
         int i6 = (i << 8) | i5;
         int i7 = i3 + 2;
         this._inputPtr = i7;
-        int i8 = bArr[i4] & 255;
+        int i8 = bArr[i4] & UByte.MAX_VALUE;
         if (iArr[i8] != 0) {
             if (i8 == 34) {
                 return findName(this._quad1, i2, i6, 2);
@@ -1626,7 +1623,7 @@ public class UTF8StreamJsonParser extends ParserBase {
         int i9 = (i6 << 8) | i8;
         int i10 = i3 + 3;
         this._inputPtr = i10;
-        int i11 = bArr[i7] & 255;
+        int i11 = bArr[i7] & UByte.MAX_VALUE;
         if (iArr[i11] != 0) {
             if (i11 == 34) {
                 return findName(this._quad1, i2, i9, 3);
@@ -1635,7 +1632,7 @@ public class UTF8StreamJsonParser extends ParserBase {
         }
         int i12 = (i9 << 8) | i11;
         this._inputPtr = i3 + 4;
-        int i13 = bArr[i10] & 255;
+        int i13 = bArr[i10] & UByte.MAX_VALUE;
         if (iArr[i13] == 0) {
             return parseLongName(i13, i2, i12);
         }
@@ -1659,7 +1656,7 @@ public class UTF8StreamJsonParser extends ParserBase {
             if (i6 + 4 <= this._inputEnd) {
                 int i7 = i6 + 1;
                 this._inputPtr = i7;
-                int i8 = bArr[i6] & 255;
+                int i8 = bArr[i6] & UByte.MAX_VALUE;
                 if (iArr2[i8] != 0) {
                     if (i8 == 34) {
                         return findName(this._quadBuffer, i5, i4, 1);
@@ -1669,7 +1666,7 @@ public class UTF8StreamJsonParser extends ParserBase {
                 int i9 = (i4 << 8) | i8;
                 int i10 = i6 + 2;
                 this._inputPtr = i10;
-                int i11 = bArr[i7] & 255;
+                int i11 = bArr[i7] & UByte.MAX_VALUE;
                 if (iArr2[i11] != 0) {
                     if (i11 == 34) {
                         return findName(this._quadBuffer, i5, i9, 2);
@@ -1679,7 +1676,7 @@ public class UTF8StreamJsonParser extends ParserBase {
                 int i12 = (i9 << 8) | i11;
                 int i13 = i6 + 3;
                 this._inputPtr = i13;
-                int i14 = bArr[i10] & 255;
+                int i14 = bArr[i10] & UByte.MAX_VALUE;
                 if (iArr2[i14] != 0) {
                     if (i14 == 34) {
                         return findName(this._quadBuffer, i5, i12, 3);
@@ -1688,7 +1685,7 @@ public class UTF8StreamJsonParser extends ParserBase {
                 }
                 int i15 = (i12 << 8) | i14;
                 this._inputPtr = i6 + 4;
-                int i16 = bArr[i13] & 255;
+                int i16 = bArr[i13] & UByte.MAX_VALUE;
                 if (iArr2[i16] != 0) {
                     if (i16 == 34) {
                         return findName(this._quadBuffer, i5, i15, 4);
@@ -1715,7 +1712,7 @@ public class UTF8StreamJsonParser extends ParserBase {
         byte[] bArr = this._inputBuffer;
         int i = this._inputPtr;
         this._inputPtr = i + 1;
-        int i2 = bArr[i] & 255;
+        int i2 = bArr[i] & UByte.MAX_VALUE;
         if (i2 == 34) {
             return "";
         }
@@ -1805,7 +1802,7 @@ public class UTF8StreamJsonParser extends ParserBase {
             byte[] bArr = this._inputBuffer;
             int i8 = this._inputPtr;
             this._inputPtr = i8 + 1;
-            i3 = bArr[i8] & 255;
+            i3 = bArr[i8] & UByte.MAX_VALUE;
         }
         if (i4 > 0) {
             if (i >= iArr.length) {
@@ -1853,7 +1850,7 @@ public class UTF8StreamJsonParser extends ParserBase {
             }
             byte[] bArr = this._inputBuffer;
             int i5 = this._inputPtr;
-            i = bArr[i5] & 255;
+            i = bArr[i5] & UByte.MAX_VALUE;
             if (inputCodeUtf8JsNames[i] != 0) {
                 break;
             }
@@ -1878,7 +1875,7 @@ public class UTF8StreamJsonParser extends ParserBase {
         byte[] bArr = this._inputBuffer;
         int i = this._inputPtr;
         this._inputPtr = i + 1;
-        int i_decodeEscaped = bArr[i] & 255;
+        int i_decodeEscaped = bArr[i] & UByte.MAX_VALUE;
         if (i_decodeEscaped == 39) {
             return "";
         }
@@ -1946,7 +1943,7 @@ public class UTF8StreamJsonParser extends ParserBase {
             byte[] bArr2 = this._inputBuffer;
             int i7 = this._inputPtr;
             this._inputPtr = i7 + 1;
-            i_decodeEscaped = bArr2[i7] & 255;
+            i_decodeEscaped = bArr2[i7] & UByte.MAX_VALUE;
         }
         if (i2 > 0) {
             if (i3 >= iArrGrowArrayBy.length) {
@@ -2042,13 +2039,13 @@ public class UTF8StreamJsonParser extends ParserBase {
         int i15 = 0;
         while (i14 < i12) {
             int i16 = iArr[i14 >> 2] >> ((3 - (i14 & 3)) << 3);
-            int i17 = i16 & 255;
+            int i17 = i16 & KotlinVersion.MAX_COMPONENT_VALUE;
             int i18 = i14 + 1;
             if (i17 > 127) {
                 if ((i16 & 224) == 192) {
                     i4 = i16 & 31;
                 } else {
-                    if ((i16 & PsExtractor.VIDEO_STREAM_MASK) == 224) {
+                    if ((i16 & 240) == 224) {
                         i4 = i16 & 15;
                         i5 = 2;
                     } else if ((i16 & 248) == 240) {
@@ -2078,7 +2075,7 @@ public class UTF8StreamJsonParser extends ParserBase {
                             i11 = iArr[i18 >> 2] >> ((3 - (i18 & 3)) << 3);
                             i18 = i14 + 4;
                             if ((i11 & 192) != 128) {
-                                _reportInvalidOther(i11 & 255);
+                                _reportInvalidOther(i11 & KotlinVersion.MAX_COMPONENT_VALUE);
                             }
                             i7 = (i10 << 6) | (i11 & 63);
                             i17 = i7;
@@ -2096,8 +2093,8 @@ public class UTF8StreamJsonParser extends ParserBase {
                         if (i15 >= cArrEmptyAndGetCurrentSegment.length) {
                             cArrEmptyAndGetCurrentSegment = this._textBuffer.expandCurrentSegment();
                         }
-                        cArrEmptyAndGetCurrentSegment[i15] = (char) ((i19 >> 10) + 55296);
-                        i17 = (i19 & AnalyticsListener.EVENT_DRM_KEYS_LOADED) | 56320;
+                        cArrEmptyAndGetCurrentSegment[i15] = (char) ((i19 >> 10) + GeneratorBase.SURR1_FIRST);
+                        i17 = (i19 & 1023) | GeneratorBase.SURR2_FIRST;
                         i15++;
                     }
                 }
@@ -2122,7 +2119,7 @@ public class UTF8StreamJsonParser extends ParserBase {
                         i11 = iArr[i18 >> 2] >> ((3 - (i18 & 3)) << 3);
                         i18 = i14 + 4;
                         if ((i11 & 192) != 128) {
-                            _reportInvalidOther(i11 & 255);
+                            _reportInvalidOther(i11 & KotlinVersion.MAX_COMPONENT_VALUE);
                         }
                         i7 = (i10 << 6) | (i11 & 63);
                         i17 = i7;
@@ -2140,8 +2137,8 @@ public class UTF8StreamJsonParser extends ParserBase {
                     if (i15 >= cArrEmptyAndGetCurrentSegment.length) {
                         cArrEmptyAndGetCurrentSegment = this._textBuffer.expandCurrentSegment();
                     }
-                    cArrEmptyAndGetCurrentSegment[i15] = (char) ((i110 >> 10) + 55296);
-                    i17 = (i110 & AnalyticsListener.EVENT_DRM_KEYS_LOADED) | 56320;
+                    cArrEmptyAndGetCurrentSegment[i15] = (char) ((i110 >> 10) + GeneratorBase.SURR1_FIRST);
+                    i17 = (i110 & 1023) | GeneratorBase.SURR2_FIRST;
                     i15++;
                 }
             }
@@ -2179,7 +2176,7 @@ public class UTF8StreamJsonParser extends ParserBase {
         byte[] bArr = this._inputBuffer;
         int i2 = 0;
         while (i < iMin) {
-            int i3 = bArr[i] & 255;
+            int i3 = bArr[i] & UByte.MAX_VALUE;
             if (iArr[i3] != 0) {
                 if (i3 != 34) {
                     break;
@@ -2208,7 +2205,7 @@ public class UTF8StreamJsonParser extends ParserBase {
         byte[] bArr = this._inputBuffer;
         int i2 = 0;
         while (i < iMin) {
-            int i3 = bArr[i] & 255;
+            int i3 = bArr[i] & UByte.MAX_VALUE;
             if (iArr[i3] != 0) {
                 if (i3 != 34) {
                     break;
@@ -2243,7 +2240,7 @@ public class UTF8StreamJsonParser extends ParserBase {
             while (true) {
                 if (i2 < iMin) {
                     int i4 = i2 + 1;
-                    int i_decodeEscaped = bArr[i2] & 255;
+                    int i_decodeEscaped = bArr[i2] & UByte.MAX_VALUE;
                     int i5 = iArr[i_decodeEscaped];
                     if (i5 != 0) {
                         this._inputPtr = i4;
@@ -2257,14 +2254,14 @@ public class UTF8StreamJsonParser extends ParserBase {
                             } else if (i5 == 4) {
                                 int i_decodeUtf8_4 = _decodeUtf8_4(i_decodeEscaped);
                                 int i6 = i + 1;
-                                cArr[i] = (char) ((i_decodeUtf8_4 >> 10) | 55296);
+                                cArr[i] = (char) ((i_decodeUtf8_4 >> 10) | GeneratorBase.SURR1_FIRST);
                                 if (i6 >= cArr.length) {
                                     cArr = this._textBuffer.finishCurrentSegment();
                                     i = 0;
                                 } else {
                                     i = i6;
                                 }
-                                i_decodeEscaped = (i_decodeUtf8_4 & AnalyticsListener.EVENT_DRM_KEYS_LOADED) | 56320;
+                                i_decodeEscaped = (i_decodeUtf8_4 & 1023) | GeneratorBase.SURR2_FIRST;
                             } else if (i_decodeEscaped < 32) {
                                 _throwUnquotedSpace(i_decodeEscaped, "string value");
                             } else {
@@ -2308,7 +2305,7 @@ public class UTF8StreamJsonParser extends ParserBase {
             while (true) {
                 if (i < i2) {
                     int i3 = i + 1;
-                    int i4 = bArr[i] & 255;
+                    int i4 = bArr[i] & UByte.MAX_VALUE;
                     int i5 = iArr[i4];
                     if (i5 != 0) {
                         this._inputPtr = i3;
@@ -2401,7 +2398,7 @@ public class UTF8StreamJsonParser extends ParserBase {
                 byte[] bArr = this._inputBuffer;
                 int i2 = this._inputPtr;
                 this._inputPtr = i2 + 1;
-                return _handleInvalidNumberStart(bArr[i2] & 255, false);
+                return _handleInvalidNumberStart(bArr[i2] & UByte.MAX_VALUE, false);
             }
         }
         if (Character.isJavaIdentifierStart(i)) {
@@ -2436,7 +2433,7 @@ public class UTF8StreamJsonParser extends ParserBase {
                 }
                 int i4 = i3 + 1;
                 this._inputPtr = i4;
-                int i_decodeEscaped = bArr[i3] & 255;
+                int i_decodeEscaped = bArr[i3] & UByte.MAX_VALUE;
                 if (i_decodeEscaped == 39 || iArr[i_decodeEscaped] != 0) {
                     if (i_decodeEscaped != 39) {
                         int i5 = iArr[i_decodeEscaped];
@@ -2448,14 +2445,14 @@ public class UTF8StreamJsonParser extends ParserBase {
                             if (i5 == 4) {
                                 int i_decodeUtf8_4 = _decodeUtf8_4(i_decodeEscaped);
                                 int i6 = i + 1;
-                                cArrEmptyAndGetCurrentSegment[i] = (char) ((i_decodeUtf8_4 >> 10) | 55296);
+                                cArrEmptyAndGetCurrentSegment[i] = (char) ((i_decodeUtf8_4 >> 10) | GeneratorBase.SURR1_FIRST);
                                 if (i6 >= cArrEmptyAndGetCurrentSegment.length) {
                                     cArrEmptyAndGetCurrentSegment = this._textBuffer.finishCurrentSegment();
                                     i = 0;
                                 } else {
                                     i = i6;
                                 }
-                                i_decodeEscaped = 56320 | (i_decodeUtf8_4 & AnalyticsListener.EVENT_DRM_KEYS_LOADED);
+                                i_decodeEscaped = 56320 | (i_decodeUtf8_4 & 1023);
                             } else {
                                 if (i_decodeEscaped < 32) {
                                     _throwUnquotedSpace(i_decodeEscaped, "string value");
@@ -2522,14 +2519,14 @@ public class UTF8StreamJsonParser extends ParserBase {
                 int i4 = i2 + 2;
                 if (bArr[i3] == 117) {
                     int i5 = i2 + 3;
-                    if (bArr[i4] == 101 && ((i = bArr[i5] & 255) < 48 || i == 93 || i == 125)) {
+                    if (bArr[i4] == 101 && ((i = bArr[i5] & UByte.MAX_VALUE) < 48 || i == 93 || i == 125)) {
                         this._inputPtr = i5;
                         return;
                     }
                 }
             }
         }
-        _matchToken2("true", 1);
+        _matchToken2(Characteristics.TRUE, 1);
     }
 
     protected final void _matchFalse() throws IOException {
@@ -2544,7 +2541,7 @@ public class UTF8StreamJsonParser extends ParserBase {
                     int i5 = i2 + 3;
                     if (bArr[i4] == 115) {
                         int i6 = i2 + 4;
-                        if (bArr[i5] == 101 && ((i = bArr[i6] & 255) < 48 || i == 93 || i == 125)) {
+                        if (bArr[i5] == 101 && ((i = bArr[i6] & UByte.MAX_VALUE) < 48 || i == 93 || i == 125)) {
                             this._inputPtr = i6;
                             return;
                         }
@@ -2552,7 +2549,7 @@ public class UTF8StreamJsonParser extends ParserBase {
                 }
             }
         }
-        _matchToken2("false", 1);
+        _matchToken2(Characteristics.FALSE, 1);
     }
 
     protected final void _matchNull() throws IOException {
@@ -2565,7 +2562,7 @@ public class UTF8StreamJsonParser extends ParserBase {
                 int i4 = i2 + 2;
                 if (bArr[i3] == 108) {
                     int i5 = i2 + 3;
-                    if (bArr[i4] == 108 && ((i = bArr[i5] & 255) < 48 || i == 93 || i == 125)) {
+                    if (bArr[i4] == 108 && ((i = bArr[i5] & UByte.MAX_VALUE) < 48 || i == 93 || i == 125)) {
                         this._inputPtr = i5;
                         return;
                     }
@@ -2590,7 +2587,7 @@ public class UTF8StreamJsonParser extends ParserBase {
             this._inputPtr = i2;
             i++;
         } while (i < length);
-        int i3 = this._inputBuffer[i2] & 255;
+        int i3 = this._inputBuffer[i2] & UByte.MAX_VALUE;
         if (i3 < 48 || i3 == 93 || i3 == 125) {
             return;
         }
@@ -2609,7 +2606,7 @@ public class UTF8StreamJsonParser extends ParserBase {
             this._inputPtr = i2;
             i++;
         } while (i < length);
-        if ((i2 < this._inputEnd || _loadMore()) && (i3 = this._inputBuffer[this._inputPtr] & 255) >= 48 && i3 != 93 && i3 != 125) {
+        if ((i2 < this._inputEnd || _loadMore()) && (i3 = this._inputBuffer[this._inputPtr] & UByte.MAX_VALUE) >= 48 && i3 != 93 && i3 != 125) {
             _checkMatchEnd(str, i, i3);
         }
     }
@@ -2627,7 +2624,7 @@ public class UTF8StreamJsonParser extends ParserBase {
                 byte[] bArr = this._inputBuffer;
                 int i2 = i + 1;
                 this._inputPtr = i2;
-                int i3 = bArr[i] & 255;
+                int i3 = bArr[i] & UByte.MAX_VALUE;
                 if (i3 > 32) {
                     if (i3 != 47 && i3 != 35) {
                         return i3;
@@ -2658,7 +2655,7 @@ public class UTF8StreamJsonParser extends ParserBase {
                 int i = this._inputPtr;
                 int i2 = i + 1;
                 this._inputPtr = i2;
-                int i3 = bArr[i] & 255;
+                int i3 = bArr[i] & UByte.MAX_VALUE;
                 if (i3 > 32) {
                     if (i3 == 47) {
                         _skipComment();
@@ -2689,7 +2686,7 @@ public class UTF8StreamJsonParser extends ParserBase {
         int i = this._inputPtr;
         int i2 = i + 1;
         this._inputPtr = i2;
-        int i3 = bArr[i] & 255;
+        int i3 = bArr[i] & UByte.MAX_VALUE;
         if (i3 > 32) {
             if (i3 != 47 && i3 != 35) {
                 return i3;
@@ -2713,7 +2710,7 @@ public class UTF8StreamJsonParser extends ParserBase {
                 byte[] bArr2 = this._inputBuffer;
                 int i5 = i4 + 1;
                 this._inputPtr = i5;
-                int i6 = bArr2[i4] & 255;
+                int i6 = bArr2[i4] & UByte.MAX_VALUE;
                 if (i6 > 32) {
                     if (i6 != 47 && i6 != 35) {
                         return i6;
@@ -2744,7 +2741,7 @@ public class UTF8StreamJsonParser extends ParserBase {
                 int i = this._inputPtr;
                 int i2 = i + 1;
                 this._inputPtr = i2;
-                int i3 = bArr[i] & 255;
+                int i3 = bArr[i] & UByte.MAX_VALUE;
                 if (i3 > 32) {
                     if (i3 == 47) {
                         _skipComment();
@@ -2840,7 +2837,7 @@ public class UTF8StreamJsonParser extends ParserBase {
                 int i = this._inputPtr;
                 int i2 = i + 1;
                 this._inputPtr = i2;
-                int i3 = bArr[i] & 255;
+                int i3 = bArr[i] & UByte.MAX_VALUE;
                 if (i3 > 32) {
                     if (i3 == 47) {
                         _skipComment();
@@ -2880,7 +2877,7 @@ public class UTF8StreamJsonParser extends ParserBase {
         byte[] bArr = this._inputBuffer;
         int i = this._inputPtr;
         this._inputPtr = i + 1;
-        int i2 = bArr[i] & 255;
+        int i2 = bArr[i] & UByte.MAX_VALUE;
         if (i2 == 47) {
             _skipLine();
         } else if (i2 == 42) {
@@ -2900,7 +2897,7 @@ public class UTF8StreamJsonParser extends ParserBase {
             int i = this._inputPtr;
             int i2 = i + 1;
             this._inputPtr = i2;
-            int i3 = bArr[i] & 255;
+            int i3 = bArr[i] & UByte.MAX_VALUE;
             int i4 = inputCodeComment[i3];
             if (i4 != 0) {
                 if (i4 == 2) {
@@ -2950,7 +2947,7 @@ public class UTF8StreamJsonParser extends ParserBase {
             int i = this._inputPtr;
             int i2 = i + 1;
             this._inputPtr = i2;
-            int i3 = bArr[i] & 255;
+            int i3 = bArr[i] & UByte.MAX_VALUE;
             int i4 = inputCodeComment[i3];
             if (i4 != 0) {
                 if (i4 == 2) {
@@ -2995,7 +2992,7 @@ public class UTF8StreamJsonParser extends ParserBase {
             return '\n';
         }
         if (b == 114) {
-            return CharUtils.f3982CR;
+            return '\r';
         }
         if (b == 116) {
             return '\t';
@@ -3035,23 +3032,23 @@ public class UTF8StreamJsonParser extends ParserBase {
         int iNextByte2;
         int i3;
         int iNextByte3;
-        int i4 = i & 255;
+        int i4 = i & KotlinVersion.MAX_COMPONENT_VALUE;
         if (i4 <= 127) {
             return i4;
         }
         if ((i & 224) != 192) {
-            if ((i & PsExtractor.VIDEO_STREAM_MASK) == 224) {
+            if ((i & 240) == 224) {
                 i4 = i & 15;
                 c = 2;
             } else if ((i & 248) == 240) {
                 i4 = i & 7;
                 c = 3;
             } else {
-                _reportInvalidInitial(i & 255);
+                _reportInvalidInitial(i & KotlinVersion.MAX_COMPONENT_VALUE);
             }
             iNextByte = nextByte();
             if ((iNextByte & 192) != 128) {
-                _reportInvalidOther(iNextByte & 255);
+                _reportInvalidOther(iNextByte & KotlinVersion.MAX_COMPONENT_VALUE);
             }
             i2 = (i4 << 6) | (iNextByte & 63);
             if (c > 1) {
@@ -3059,7 +3056,7 @@ public class UTF8StreamJsonParser extends ParserBase {
             }
             iNextByte2 = nextByte();
             if ((iNextByte2 & 192) != 128) {
-                _reportInvalidOther(iNextByte2 & 255);
+                _reportInvalidOther(iNextByte2 & KotlinVersion.MAX_COMPONENT_VALUE);
             }
             i3 = (i2 << 6) | (iNextByte2 & 63);
             if (c > 2) {
@@ -3067,7 +3064,7 @@ public class UTF8StreamJsonParser extends ParserBase {
             }
             iNextByte3 = nextByte();
             if ((iNextByte3 & 192) != 128) {
-                _reportInvalidOther(iNextByte3 & 255);
+                _reportInvalidOther(iNextByte3 & KotlinVersion.MAX_COMPONENT_VALUE);
             }
             return (i3 << 6) | (iNextByte3 & 63);
         }
@@ -3075,7 +3072,7 @@ public class UTF8StreamJsonParser extends ParserBase {
         c = 1;
         iNextByte = nextByte();
         if ((iNextByte & 192) != 128) {
-            _reportInvalidOther(iNextByte & 255);
+            _reportInvalidOther(iNextByte & KotlinVersion.MAX_COMPONENT_VALUE);
         }
         i2 = (i4 << 6) | (iNextByte & 63);
         if (c > 1) {
@@ -3083,7 +3080,7 @@ public class UTF8StreamJsonParser extends ParserBase {
         }
         iNextByte2 = nextByte();
         if ((iNextByte2 & 192) != 128) {
-            _reportInvalidOther(iNextByte2 & 255);
+            _reportInvalidOther(iNextByte2 & KotlinVersion.MAX_COMPONENT_VALUE);
         }
         i3 = (i2 << 6) | (iNextByte2 & 63);
         if (c > 2) {
@@ -3091,7 +3088,7 @@ public class UTF8StreamJsonParser extends ParserBase {
         }
         iNextByte3 = nextByte();
         if ((iNextByte3 & 192) != 128) {
-            _reportInvalidOther(iNextByte3 & 255);
+            _reportInvalidOther(iNextByte3 & KotlinVersion.MAX_COMPONENT_VALUE);
         }
         return (i3 << 6) | (iNextByte3 & 63);
     }
@@ -3106,9 +3103,9 @@ public class UTF8StreamJsonParser extends ParserBase {
         this._inputPtr = i3;
         byte b = bArr[i2];
         if ((b & 192) != 128) {
-            _reportInvalidOther(b & 255, i3);
+            _reportInvalidOther(b & UByte.MAX_VALUE, i3);
         }
-        return ((i & 31) << 6) | (b & Utf8.REPLACEMENT_BYTE);
+        return ((i & 31) << 6) | (b & 63);
     }
 
     private final int _decodeUtf8_3(int i) throws IOException {
@@ -3122,9 +3119,9 @@ public class UTF8StreamJsonParser extends ParserBase {
         this._inputPtr = i4;
         byte b = bArr[i3];
         if ((b & 192) != 128) {
-            _reportInvalidOther(b & 255, i4);
+            _reportInvalidOther(b & UByte.MAX_VALUE, i4);
         }
-        int i5 = (i2 << 6) | (b & Utf8.REPLACEMENT_BYTE);
+        int i5 = (i2 << 6) | (b & 63);
         if (this._inputPtr >= this._inputEnd) {
             _loadMoreGuaranteed();
         }
@@ -3134,9 +3131,9 @@ public class UTF8StreamJsonParser extends ParserBase {
         this._inputPtr = i7;
         byte b2 = bArr2[i6];
         if ((b2 & 192) != 128) {
-            _reportInvalidOther(b2 & 255, i7);
+            _reportInvalidOther(b2 & UByte.MAX_VALUE, i7);
         }
-        return (i5 << 6) | (b2 & Utf8.REPLACEMENT_BYTE);
+        return (i5 << 6) | (b2 & 63);
     }
 
     private final int _decodeUtf8_3fast(int i) throws JsonParseException {
@@ -3147,18 +3144,18 @@ public class UTF8StreamJsonParser extends ParserBase {
         this._inputPtr = i4;
         byte b = bArr[i3];
         if ((b & 192) != 128) {
-            _reportInvalidOther(b & 255, i4);
+            _reportInvalidOther(b & UByte.MAX_VALUE, i4);
         }
-        int i5 = (i2 << 6) | (b & Utf8.REPLACEMENT_BYTE);
+        int i5 = (i2 << 6) | (b & 63);
         byte[] bArr2 = this._inputBuffer;
         int i6 = this._inputPtr;
         int i7 = i6 + 1;
         this._inputPtr = i7;
         byte b2 = bArr2[i6];
         if ((b2 & 192) != 128) {
-            _reportInvalidOther(b2 & 255, i7);
+            _reportInvalidOther(b2 & UByte.MAX_VALUE, i7);
         }
-        return (i5 << 6) | (b2 & Utf8.REPLACEMENT_BYTE);
+        return (i5 << 6) | (b2 & 63);
     }
 
     private final int _decodeUtf8_4(int i) throws IOException {
@@ -3171,9 +3168,9 @@ public class UTF8StreamJsonParser extends ParserBase {
         this._inputPtr = i3;
         byte b = bArr[i2];
         if ((b & 192) != 128) {
-            _reportInvalidOther(b & 255, i3);
+            _reportInvalidOther(b & UByte.MAX_VALUE, i3);
         }
-        int i4 = ((i & 7) << 6) | (b & Utf8.REPLACEMENT_BYTE);
+        int i4 = ((i & 7) << 6) | (b & 63);
         if (this._inputPtr >= this._inputEnd) {
             _loadMoreGuaranteed();
         }
@@ -3183,9 +3180,9 @@ public class UTF8StreamJsonParser extends ParserBase {
         this._inputPtr = i6;
         byte b2 = bArr2[i5];
         if ((b2 & 192) != 128) {
-            _reportInvalidOther(b2 & 255, i6);
+            _reportInvalidOther(b2 & UByte.MAX_VALUE, i6);
         }
-        int i7 = (i4 << 6) | (b2 & Utf8.REPLACEMENT_BYTE);
+        int i7 = (i4 << 6) | (b2 & 63);
         if (this._inputPtr >= this._inputEnd) {
             _loadMoreGuaranteed();
         }
@@ -3195,9 +3192,9 @@ public class UTF8StreamJsonParser extends ParserBase {
         this._inputPtr = i9;
         byte b3 = bArr3[i8];
         if ((b3 & 192) != 128) {
-            _reportInvalidOther(b3 & 255, i9);
+            _reportInvalidOther(b3 & UByte.MAX_VALUE, i9);
         }
-        return ((i7 << 6) | (b3 & Utf8.REPLACEMENT_BYTE)) - 65536;
+        return ((i7 << 6) | (b3 & 63)) - 65536;
     }
 
     private final void _skipUtf8_2() throws IOException {
@@ -3210,7 +3207,7 @@ public class UTF8StreamJsonParser extends ParserBase {
         this._inputPtr = i2;
         byte b = bArr[i];
         if ((b & 192) != 128) {
-            _reportInvalidOther(b & 255, i2);
+            _reportInvalidOther(b & UByte.MAX_VALUE, i2);
         }
     }
 
@@ -3224,7 +3221,7 @@ public class UTF8StreamJsonParser extends ParserBase {
         this._inputPtr = i2;
         byte b = bArr[i];
         if ((b & 192) != 128) {
-            _reportInvalidOther(b & 255, i2);
+            _reportInvalidOther(b & UByte.MAX_VALUE, i2);
         }
         if (this._inputPtr >= this._inputEnd) {
             _loadMoreGuaranteed();
@@ -3235,7 +3232,7 @@ public class UTF8StreamJsonParser extends ParserBase {
         this._inputPtr = i4;
         byte b2 = bArr2[i3];
         if ((b2 & 192) != 128) {
-            _reportInvalidOther(b2 & 255, i4);
+            _reportInvalidOther(b2 & UByte.MAX_VALUE, i4);
         }
     }
 
@@ -3249,7 +3246,7 @@ public class UTF8StreamJsonParser extends ParserBase {
         this._inputPtr = i3;
         byte b = bArr[i2];
         if ((b & 192) != 128) {
-            _reportInvalidOther(b & 255, i3);
+            _reportInvalidOther(b & UByte.MAX_VALUE, i3);
         }
         if (this._inputPtr >= this._inputEnd) {
             _loadMoreGuaranteed();
@@ -3260,7 +3257,7 @@ public class UTF8StreamJsonParser extends ParserBase {
         this._inputPtr = i5;
         byte b2 = bArr2[i4];
         if ((b2 & 192) != 128) {
-            _reportInvalidOther(b2 & 255, i5);
+            _reportInvalidOther(b2 & UByte.MAX_VALUE, i5);
         }
         if (this._inputPtr >= this._inputEnd) {
             _loadMoreGuaranteed();
@@ -3271,7 +3268,7 @@ public class UTF8StreamJsonParser extends ParserBase {
         this._inputPtr = i7;
         byte b3 = bArr3[i6];
         if ((b3 & 192) != 128) {
-            _reportInvalidOther(b3 & 255, i7);
+            _reportInvalidOther(b3 & UByte.MAX_VALUE, i7);
         }
     }
 
@@ -3294,7 +3291,7 @@ public class UTF8StreamJsonParser extends ParserBase {
         byte[] bArr = this._inputBuffer;
         int i = this._inputPtr;
         this._inputPtr = i + 1;
-        return bArr[i] & 255;
+        return bArr[i] & UByte.MAX_VALUE;
     }
 
     protected void _reportInvalidToken(String str, int i) throws IOException {
@@ -3353,7 +3350,7 @@ public class UTF8StreamJsonParser extends ParserBase {
             byte[] bArr = this._inputBuffer;
             int i = this._inputPtr;
             this._inputPtr = i + 1;
-            int i2 = bArr[i] & 255;
+            int i2 = bArr[i] & UByte.MAX_VALUE;
             if (i2 > 32) {
                 int iDecodeBase64Char = base64Variant.decodeBase64Char(i2);
                 if (iDecodeBase64Char < 0) {
@@ -3371,7 +3368,7 @@ public class UTF8StreamJsonParser extends ParserBase {
                 byte[] bArr2 = this._inputBuffer;
                 int i3 = this._inputPtr;
                 this._inputPtr = i3 + 1;
-                int i4 = bArr2[i3] & 255;
+                int i4 = bArr2[i3] & UByte.MAX_VALUE;
                 int iDecodeBase64Char2 = base64Variant.decodeBase64Char(i4);
                 if (iDecodeBase64Char2 < 0) {
                     iDecodeBase64Char2 = _decodeBase64Escape(base64Variant, i4, 1);
@@ -3383,7 +3380,7 @@ public class UTF8StreamJsonParser extends ParserBase {
                 byte[] bArr3 = this._inputBuffer;
                 int i6 = this._inputPtr;
                 this._inputPtr = i6 + 1;
-                int i7 = bArr3[i6] & 255;
+                int i7 = bArr3[i6] & UByte.MAX_VALUE;
                 int iDecodeBase64Char3 = base64Variant.decodeBase64Char(i7);
                 if (iDecodeBase64Char3 < 0) {
                     if (iDecodeBase64Char3 != -2) {
@@ -3404,7 +3401,7 @@ public class UTF8StreamJsonParser extends ParserBase {
                         byte[] bArr4 = this._inputBuffer;
                         int i8 = this._inputPtr;
                         this._inputPtr = i8 + 1;
-                        int i9 = bArr4[i8] & 255;
+                        int i9 = bArr4[i8] & UByte.MAX_VALUE;
                         if (!base64Variant.usesPaddingChar(i9) && _decodeBase64Escape(base64Variant, i9, 3) != -2) {
                             throw reportInvalidBase64Char(base64Variant, i9, 3, "expected padding character '" + base64Variant.getPaddingChar() + "'");
                         }
@@ -3418,7 +3415,7 @@ public class UTF8StreamJsonParser extends ParserBase {
                 byte[] bArr5 = this._inputBuffer;
                 int i11 = this._inputPtr;
                 this._inputPtr = i11 + 1;
-                int i12 = bArr5[i11] & 255;
+                int i12 = bArr5[i11] & UByte.MAX_VALUE;
                 int iDecodeBase64Char4 = base64Variant.decodeBase64Char(i12);
                 if (iDecodeBase64Char4 < 0) {
                     if (iDecodeBase64Char4 != -2) {
@@ -3492,7 +3489,7 @@ public class UTF8StreamJsonParser extends ParserBase {
     private final void _closeObjectScope() throws JsonParseException {
         _updateLocation();
         if (!this._parsingContext.inObject()) {
-            _reportMismatchedEndMarker(ErrorLogHelper.MAX_PROPERTY_ITEM_LENGTH, AbstractJsonLexerKt.END_LIST);
+            _reportMismatchedEndMarker(125, ']');
         }
         this._parsingContext = this._parsingContext.clearAndGetParent();
     }

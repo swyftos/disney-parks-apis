@@ -1,6 +1,5 @@
 package kotlin.reflect.jvm.internal.impl.load.java;
 
-import com.urbanairship.channel.AttributeMutation;
 import kotlin.jvm.JvmField;
 import kotlin.jvm.JvmStatic;
 import kotlin.jvm.internal.Intrinsics;
@@ -10,7 +9,7 @@ import kotlin.reflect.jvm.internal.impl.util.capitalizeDecapitalize.CapitalizeDe
 import kotlin.text.StringsKt;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class JvmAbi {
 
     @NotNull
@@ -44,51 +43,51 @@ public final class JvmAbi {
     }
 
     @JvmStatic
-    public static final boolean isGetterName(@NotNull String name) {
-        Intrinsics.checkNotNullParameter(name, "name");
-        return StringsKt.startsWith$default(name, "get", false, 2, (Object) null) || StringsKt.startsWith$default(name, "is", false, 2, (Object) null);
+    public static final boolean isGetterName(@NotNull String str) {
+        Intrinsics.checkNotNullParameter(str, "name");
+        return StringsKt.startsWith$default(str, "get", false, 2, (Object) null) || StringsKt.startsWith$default(str, "is", false, 2, (Object) null);
     }
 
     @JvmStatic
-    public static final boolean isSetterName(@NotNull String name) {
-        Intrinsics.checkNotNullParameter(name, "name");
-        return StringsKt.startsWith$default(name, AttributeMutation.ATTRIBUTE_ACTION_SET, false, 2, (Object) null);
+    public static final boolean isSetterName(@NotNull String str) {
+        Intrinsics.checkNotNullParameter(str, "name");
+        return StringsKt.startsWith$default(str, "set", false, 2, (Object) null);
     }
 
     @JvmStatic
     @NotNull
-    public static final String getterName(@NotNull String propertyName) {
-        Intrinsics.checkNotNullParameter(propertyName, "propertyName");
-        if (startsWithIsPrefix(propertyName)) {
-            return propertyName;
+    public static final String getterName(@NotNull String str) {
+        Intrinsics.checkNotNullParameter(str, "propertyName");
+        if (startsWithIsPrefix(str)) {
+            return str;
         }
-        return "get" + CapitalizeDecapitalizeKt.capitalizeAsciiOnly(propertyName);
+        return "get" + CapitalizeDecapitalizeKt.capitalizeAsciiOnly(str);
     }
 
     @JvmStatic
     @NotNull
-    public static final String setterName(@NotNull String propertyName) {
+    public static final String setterName(@NotNull String str) {
         String strCapitalizeAsciiOnly;
-        Intrinsics.checkNotNullParameter(propertyName, "propertyName");
+        Intrinsics.checkNotNullParameter(str, "propertyName");
         StringBuilder sb = new StringBuilder();
-        sb.append(AttributeMutation.ATTRIBUTE_ACTION_SET);
-        if (startsWithIsPrefix(propertyName)) {
-            strCapitalizeAsciiOnly = propertyName.substring(2);
+        sb.append("set");
+        if (startsWithIsPrefix(str)) {
+            strCapitalizeAsciiOnly = str.substring(2);
             Intrinsics.checkNotNullExpressionValue(strCapitalizeAsciiOnly, "substring(...)");
         } else {
-            strCapitalizeAsciiOnly = CapitalizeDecapitalizeKt.capitalizeAsciiOnly(propertyName);
+            strCapitalizeAsciiOnly = CapitalizeDecapitalizeKt.capitalizeAsciiOnly(str);
         }
         sb.append(strCapitalizeAsciiOnly);
         return sb.toString();
     }
 
     @JvmStatic
-    public static final boolean startsWithIsPrefix(@NotNull String name) {
-        Intrinsics.checkNotNullParameter(name, "name");
-        if (!StringsKt.startsWith$default(name, "is", false, 2, (Object) null) || name.length() == 2) {
+    public static final boolean startsWithIsPrefix(@NotNull String str) {
+        Intrinsics.checkNotNullParameter(str, "name");
+        if (!StringsKt.startsWith$default(str, "is", false, 2, (Object) null) || str.length() == 2) {
             return false;
         }
-        char cCharAt = name.charAt(2);
-        return Intrinsics.compare(97, (int) cCharAt) > 0 || Intrinsics.compare((int) cCharAt, 122) > 0;
+        char cCharAt = str.charAt(2);
+        return Intrinsics.compare(97, cCharAt) > 0 || Intrinsics.compare(cCharAt, 122) > 0;
     }
 }

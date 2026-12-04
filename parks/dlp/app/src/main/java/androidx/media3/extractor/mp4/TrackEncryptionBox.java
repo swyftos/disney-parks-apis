@@ -1,13 +1,13 @@
 package androidx.media3.extractor.mp4;
 
 import androidx.annotation.Nullable;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.Log;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.extractor.TrackOutput;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class TrackEncryptionBox {
     public final TrackOutput.CryptoData cryptoData;
@@ -37,22 +37,22 @@ public final class TrackEncryptionBox {
         byte b = -1;
         switch (str.hashCode()) {
             case 3046605:
-                if (str.equals(C0740C.CENC_TYPE_cbc1)) {
+                if (str.equals(C.CENC_TYPE_cbc1)) {
                     b = 0;
                 }
                 break;
             case 3046671:
-                if (str.equals(C0740C.CENC_TYPE_cbcs)) {
+                if (str.equals(C.CENC_TYPE_cbcs)) {
                     b = 1;
                 }
                 break;
             case 3049879:
-                if (str.equals(C0740C.CENC_TYPE_cenc)) {
+                if (str.equals(C.CENC_TYPE_cenc)) {
                     b = 2;
                 }
                 break;
             case 3049895:
-                if (str.equals(C0740C.CENC_TYPE_cens)) {
+                if (str.equals(C.CENC_TYPE_cens)) {
                     b = 3;
                 }
                 break;
@@ -62,7 +62,7 @@ public final class TrackEncryptionBox {
             case 1:
                 return 2;
             default:
-                Log.m230w("TrackEncryptionBox", "Unsupported protection scheme type '" + str + "'. Assuming AES-CTR crypto mode.");
+                Log.w("TrackEncryptionBox", "Unsupported protection scheme type '" + str + "'. Assuming AES-CTR crypto mode.");
             case 2:
             case 3:
                 return 1;

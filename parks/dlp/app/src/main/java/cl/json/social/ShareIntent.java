@@ -14,17 +14,19 @@ import android.content.pm.ResolveInfo;
 import android.net.Uri;
 import android.os.Parcelable;
 import android.text.TextUtils;
-import androidx.core.app.NotificationCompat;
+import androidx.webkit.internal.AssetHelper;
 import cl.json.RNShareImpl;
 import cl.json.ShareFile;
 import cl.json.ShareFiles;
-import com.disney.p026id.android.tracker.OneIDTrackerEvent;
+import com.allegion.analytics.tracker.AlAppCenterEventTracker;
+import com.amazonaws.regions.ServiceAbbreviations;
+import com.amazonaws.services.s3.internal.Constants;
 import com.facebook.react.bridge.Arguments;
 import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.bridge.ReadableArray;
 import com.facebook.react.bridge.ReadableMap;
 import com.facebook.react.bridge.WritableMap;
-import com.google.firebase.messaging.Constants;
+import com.urbanairship.android.framework.proxy.proxies.LiveUpdateRequest;
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
 import java.util.ArrayList;
@@ -33,7 +35,7 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class ShareIntent {
     protected ShareFile backgroundAsset;
     protected String chooserTitle = "Share";
@@ -56,7 +58,7 @@ public abstract class ShareIntent {
     public ShareIntent(ReactApplicationContext reactApplicationContext) {
         this.reactContext = reactApplicationContext;
         setIntent(new Intent("android.intent.action.SEND"));
-        getIntent().setType("text/plain");
+        getIntent().setType(AssetHelper.DEFAULT_MIME_TYPE);
     }
 
     public Intent excludeChooserIntent(Intent intent, ReadableMap readableMap) {
@@ -69,7 +71,7 @@ public abstract class ShareIntent {
             for (ResolveInfo resolveInfo : listQueryIntentActivities) {
                 if (resolveInfo.activityInfo != null && !readableMap.getArray("excludedActivityTypes").toString().contains(resolveInfo.activityInfo.packageName)) {
                     HashMap map = new HashMap();
-                    map.put(Constants.FirelogAnalytics.PARAM_PACKAGE_NAME, resolveInfo.activityInfo.packageName);
+                    map.put("packageName", resolveInfo.activityInfo.packageName);
                     map.put("className", resolveInfo.activityInfo.name);
                     map.put("simpleName", String.valueOf(resolveInfo.activityInfo.loadLabel(this.reactContext.getPackageManager())));
                     arrayList2.add(map);
@@ -84,8 +86,8 @@ public abstract class ShareIntent {
                 });
                 for (HashMap map2 : arrayList2) {
                     Intent intent3 = (Intent) intent.clone();
-                    intent3.setPackage((String) map2.get(Constants.FirelogAnalytics.PARAM_PACKAGE_NAME));
-                    intent3.setClassName((String) map2.get(Constants.FirelogAnalytics.PARAM_PACKAGE_NAME), (String) map2.get("className"));
+                    intent3.setPackage((String) map2.get("packageName"));
+                    intent3.setClassName((String) map2.get("packageName"), (String) map2.get("className"));
                     arrayList.add(intent3);
                 }
                 Intent intentCreateChooser = Intent.createChooser((Intent) arrayList.remove(arrayList.size() - 1), "share");
@@ -104,14 +106,14 @@ public abstract class ShareIntent {
         if (hasValidKey("subject", readableMap)) {
             getIntent().putExtra("android.intent.extra.SUBJECT", readableMap.getString("subject"));
         }
-        if (hasValidKey("email", readableMap)) {
-            getIntent().putExtra("android.intent.extra.EMAIL", new String[]{readableMap.getString("email")});
+        if (hasValidKey(ServiceAbbreviations.Email, readableMap)) {
+            getIntent().putExtra("android.intent.extra.EMAIL", new String[]{readableMap.getString(ServiceAbbreviations.Email)});
         }
         if (hasValidKey("title", readableMap)) {
             this.chooserTitle = readableMap.getString("title");
         }
         String string = hasValidKey("message", readableMap) ? readableMap.getString("message") : "";
-        String string2 = hasValidKey(NotificationCompat.CATEGORY_SOCIAL, readableMap) ? readableMap.getString(NotificationCompat.CATEGORY_SOCIAL) : "";
+        String string2 = hasValidKey("social", readableMap) ? readableMap.getString("social") : "";
         if (string2.equals("sms")) {
             String string3 = readableMap.getString("recipient");
             if (!string3.isEmpty()) {
@@ -147,10 +149,10 @@ public abstract class ShareIntent {
                 getIntent().putExtra("android.intent.extra.TEXT", readableMap.getArray("urls").getString(0));
                 return;
             }
-            getIntent().putExtra("android.intent.extra.TEXT", string + " " + readableMap.getArray("urls").getString(0));
+            getIntent().putExtra("android.intent.extra.TEXT", string + AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER + readableMap.getArray("urls").getString(0));
             return;
         }
-        if (hasValidKey("url", readableMap)) {
+        if (hasValidKey(Constants.URL_ENCODING, readableMap)) {
             ShareFile fileShare = getFileShare(readableMap);
             this.fileShare = fileShare;
             if (fileShare.isFile()) {
@@ -167,10 +169,10 @@ public abstract class ShareIntent {
                 return;
             }
             if (TextUtils.isEmpty(string)) {
-                getIntent().putExtra("android.intent.extra.TEXT", readableMap.getString("url"));
+                getIntent().putExtra("android.intent.extra.TEXT", readableMap.getString(Constants.URL_ENCODING));
                 return;
             }
-            getIntent().putExtra("android.intent.extra.TEXT", string + " " + readableMap.getString("url"));
+            getIntent().putExtra("android.intent.extra.TEXT", string + AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER + readableMap.getString(Constants.URL_ENCODING));
             return;
         }
         if (TextUtils.isEmpty(string)) {
@@ -186,10 +188,10 @@ public abstract class ShareIntent {
             boolValueOf = Boolean.valueOf(readableMap.getBoolean("useInternalStorage"));
         }
         Boolean bool = boolValueOf;
-        if (hasValidKey("type", readableMap)) {
-            return new ShareFile(readableMap.getString("url"), readableMap.getString("type"), string, bool, this.reactContext);
+        if (hasValidKey(LiveUpdateRequest.TYPE, readableMap)) {
+            return new ShareFile(readableMap.getString(Constants.URL_ENCODING), readableMap.getString(LiveUpdateRequest.TYPE), string, bool, this.reactContext);
         }
-        return new ShareFile(readableMap.getString("url"), string, bool, this.reactContext);
+        return new ShareFile(readableMap.getString(Constants.URL_ENCODING), string, bool, this.reactContext);
     }
 
     protected ShareFiles getFileShares(ReadableMap readableMap) {
@@ -205,8 +207,8 @@ public abstract class ShareIntent {
             boolValueOf = Boolean.valueOf(readableMap.getBoolean("useInternalStorage"));
         }
         Boolean bool = boolValueOf;
-        if (hasValidKey("type", readableMap)) {
-            return new ShareFiles(readableMap.getArray("urls"), arrayList, readableMap.getString("type"), bool, this.reactContext);
+        if (hasValidKey(LiveUpdateRequest.TYPE, readableMap)) {
+            return new ShareFiles(readableMap.getArray("urls"), arrayList, readableMap.getString(LiveUpdateRequest.TYPE), bool, this.reactContext);
         }
         return new ShareFiles(readableMap.getArray("urls"), arrayList, bool, this.reactContext);
     }
@@ -251,7 +253,7 @@ public abstract class ShareIntent {
             sharingSenderIntent = null;
         }
         intentCreateChooser.addFlags(1073741824);
-        if (hasValidKey("showAppsToView", this.options) && hasValidKey("url", this.options)) {
+        if (hasValidKey("showAppsToView", this.options) && hasValidKey(Constants.URL_ENCODING, this.options)) {
             Intent intent = new Intent("android.intent.action.VIEW");
             intent.setType(this.fileShare.getType());
             intentCreateChooser.putExtra("android.intent.extra.INITIAL_INTENTS", getIntentsToViewFile(intent, this.fileShare.getURI()));
@@ -264,7 +266,7 @@ public abstract class ShareIntent {
         }
         if (sharingSenderIntent == null) {
             WritableMap writableMapCreateMap = Arguments.createMap();
-            writableMapCreateMap.putBoolean(OneIDTrackerEvent.EVENT_PARAM_SUCCESS, true);
+            writableMapCreateMap.putBoolean("success", true);
             writableMapCreateMap.putString("message", "OK");
             TargetChosenReceiver.callbackResolve(writableMapCreateMap);
         }

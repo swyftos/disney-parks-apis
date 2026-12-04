@@ -5,7 +5,7 @@ import com.facebook.common.logging.FLog;
 import com.facebook.common.references.CloseableReference;
 import com.facebook.common.references.ResourceReleaser;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 class DefaultCloseableStaticBitmap extends BaseCloseableStaticBitmap {
     protected DefaultCloseableStaticBitmap(CloseableReference closeableReference, QualityInfo qualityInfo, int i, int i2) {
         super(closeableReference, qualityInfo, i, i2);
@@ -19,7 +19,7 @@ class DefaultCloseableStaticBitmap extends BaseCloseableStaticBitmap {
         if (getClosed()) {
             return;
         }
-        FLog.m1333w("DefaultCloseableStaticBitmap", "finalize: %s %x still open.", getClass().getSimpleName(), Integer.valueOf(System.identityHashCode(this)));
+        FLog.w("DefaultCloseableStaticBitmap", "finalize: %s %x still open.", getClass().getSimpleName(), Integer.valueOf(System.identityHashCode(this)));
         try {
             close();
         } finally {

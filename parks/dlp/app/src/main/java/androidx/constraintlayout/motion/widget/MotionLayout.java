@@ -46,14 +46,14 @@ import androidx.constraintlayout.widget.R;
 import androidx.constraintlayout.widget.StateSet;
 import androidx.core.internal.view.SupportMenu;
 import androidx.core.view.NestedScrollingParent3;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import androidx.core.view.ViewCompat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class MotionLayout extends ConstraintLayout implements NestedScrollingParent3 {
     public static final int DEBUG_SHOW_NONE = 0;
     public static final int DEBUG_SHOW_PATH = 2;
@@ -189,12 +189,12 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
     }
 
     private static boolean willJump(float f, float f2, float f3) {
-        if (f > BitmapDescriptorFactory.HUE_RED) {
+        if (f > 0.0f) {
             float f4 = f / f3;
             return f2 + ((f * f4) - (((f3 * f4) * f4) / 2.0f)) > 1.0f;
         }
         float f5 = (-f) / f3;
-        return f2 + ((f * f5) + (((f3 * f5) * f5) / 2.0f)) < BitmapDescriptorFactory.HUE_RED;
+        return f2 + ((f * f5) + (((f3 * f5) * f5) / 2.0f)) < 0.0f;
     }
 
     @Override // android.view.ViewGroup, android.view.ViewParent, androidx.core.view.NestedScrollingParent
@@ -218,7 +218,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
     public MotionLayout(@NonNull Context context) {
         super(context);
         this.mProgressInterpolator = null;
-        this.mLastVelocity = BitmapDescriptorFactory.HUE_RED;
+        this.mLastVelocity = 0.0f;
         this.mBeginState = -1;
         this.mCurrentState = -1;
         this.mEndState = -1;
@@ -228,9 +228,9 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         this.mFrameArrayList = new HashMap();
         this.mAnimationStartTime = 0L;
         this.mTransitionDuration = 1.0f;
-        this.mTransitionPosition = BitmapDescriptorFactory.HUE_RED;
-        this.mTransitionLastPosition = BitmapDescriptorFactory.HUE_RED;
-        this.mTransitionGoalPosition = BitmapDescriptorFactory.HUE_RED;
+        this.mTransitionPosition = 0.0f;
+        this.mTransitionLastPosition = 0.0f;
+        this.mTransitionGoalPosition = 0.0f;
         this.mInTransition = false;
         this.mIndirectTransition = false;
         this.mDebugPath = 0;
@@ -246,9 +246,9 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         this.mTransitionListeners = null;
         this.mFrames = 0;
         this.mLastDrawTime = -1L;
-        this.mLastFps = BitmapDescriptorFactory.HUE_RED;
+        this.mLastFps = 0.0f;
         this.mListenerState = 0;
-        this.mListenerPosition = BitmapDescriptorFactory.HUE_RED;
+        this.mListenerPosition = 0.0f;
         this.mIsAnimating = false;
         this.mMeasureDuringTransition = false;
         this.mKeyCache = new KeyCache();
@@ -274,7 +274,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
     public MotionLayout(@NonNull Context context, @Nullable AttributeSet attributeSet) {
         super(context, attributeSet);
         this.mProgressInterpolator = null;
-        this.mLastVelocity = BitmapDescriptorFactory.HUE_RED;
+        this.mLastVelocity = 0.0f;
         this.mBeginState = -1;
         this.mCurrentState = -1;
         this.mEndState = -1;
@@ -284,9 +284,9 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         this.mFrameArrayList = new HashMap();
         this.mAnimationStartTime = 0L;
         this.mTransitionDuration = 1.0f;
-        this.mTransitionPosition = BitmapDescriptorFactory.HUE_RED;
-        this.mTransitionLastPosition = BitmapDescriptorFactory.HUE_RED;
-        this.mTransitionGoalPosition = BitmapDescriptorFactory.HUE_RED;
+        this.mTransitionPosition = 0.0f;
+        this.mTransitionLastPosition = 0.0f;
+        this.mTransitionGoalPosition = 0.0f;
         this.mInTransition = false;
         this.mIndirectTransition = false;
         this.mDebugPath = 0;
@@ -302,9 +302,9 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         this.mTransitionListeners = null;
         this.mFrames = 0;
         this.mLastDrawTime = -1L;
-        this.mLastFps = BitmapDescriptorFactory.HUE_RED;
+        this.mLastFps = 0.0f;
         this.mListenerState = 0;
-        this.mListenerPosition = BitmapDescriptorFactory.HUE_RED;
+        this.mListenerPosition = 0.0f;
         this.mIsAnimating = false;
         this.mMeasureDuringTransition = false;
         this.mKeyCache = new KeyCache();
@@ -330,7 +330,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
     public MotionLayout(@NonNull Context context, @Nullable AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
         this.mProgressInterpolator = null;
-        this.mLastVelocity = BitmapDescriptorFactory.HUE_RED;
+        this.mLastVelocity = 0.0f;
         this.mBeginState = -1;
         this.mCurrentState = -1;
         this.mEndState = -1;
@@ -340,9 +340,9 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         this.mFrameArrayList = new HashMap();
         this.mAnimationStartTime = 0L;
         this.mTransitionDuration = 1.0f;
-        this.mTransitionPosition = BitmapDescriptorFactory.HUE_RED;
-        this.mTransitionLastPosition = BitmapDescriptorFactory.HUE_RED;
-        this.mTransitionGoalPosition = BitmapDescriptorFactory.HUE_RED;
+        this.mTransitionPosition = 0.0f;
+        this.mTransitionLastPosition = 0.0f;
+        this.mTransitionGoalPosition = 0.0f;
         this.mInTransition = false;
         this.mIndirectTransition = false;
         this.mDebugPath = 0;
@@ -358,9 +358,9 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         this.mTransitionListeners = null;
         this.mFrames = 0;
         this.mLastDrawTime = -1L;
-        this.mLastFps = BitmapDescriptorFactory.HUE_RED;
+        this.mLastFps = 0.0f;
         this.mListenerState = 0;
-        this.mListenerPosition = BitmapDescriptorFactory.HUE_RED;
+        this.mListenerPosition = 0.0f;
         this.mIsAnimating = false;
         this.mMeasureDuringTransition = false;
         this.mKeyCache = new KeyCache();
@@ -420,7 +420,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         if (transitionState3 == transitionState4 && transitionState == transitionState4) {
             fireTransitionChange();
         }
-        int i = C03915.f69xabc7e4ac[transitionState3.ordinal()];
+        int i = AnonymousClass5.$SwitchMap$androidx$constraintlayout$motion$widget$MotionLayout$TransitionState[transitionState3.ordinal()];
         if (i != 1 && i != 2) {
             if (i == 3 && transitionState == transitionState2) {
                 fireTransitionCompleted();
@@ -436,46 +436,42 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         }
     }
 
-    /* JADX INFO: renamed from: androidx.constraintlayout.motion.widget.MotionLayout$5 */
-    static /* synthetic */ class C03915 {
-
-        /* JADX INFO: renamed from: $SwitchMap$androidx$constraintlayout$motion$widget$MotionLayout$TransitionState */
-        static final /* synthetic */ int[] f69xabc7e4ac;
+    /* JADX INFO: renamed from: androidx.constraintlayout.motion.widget.MotionLayout$5, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass5 {
+        static final /* synthetic */ int[] $SwitchMap$androidx$constraintlayout$motion$widget$MotionLayout$TransitionState;
 
         static {
             int[] iArr = new int[TransitionState.values().length];
-            f69xabc7e4ac = iArr;
+            $SwitchMap$androidx$constraintlayout$motion$widget$MotionLayout$TransitionState = iArr;
             try {
                 iArr[TransitionState.UNDEFINED.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f69xabc7e4ac[TransitionState.SETUP.ordinal()] = 2;
+                $SwitchMap$androidx$constraintlayout$motion$widget$MotionLayout$TransitionState[TransitionState.SETUP.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                f69xabc7e4ac[TransitionState.MOVING.ordinal()] = 3;
+                $SwitchMap$androidx$constraintlayout$motion$widget$MotionLayout$TransitionState[TransitionState.MOVING.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
             try {
-                f69xabc7e4ac[TransitionState.FINISHED.ordinal()] = 4;
+                $SwitchMap$androidx$constraintlayout$motion$widget$MotionLayout$TransitionState[TransitionState.FINISHED.ordinal()] = 4;
             } catch (NoSuchFieldError unused4) {
             }
         }
     }
 
     private static class MyTracker implements MotionTracker {
-
-        /* JADX INFO: renamed from: me */
-        private static MyTracker f70me = new MyTracker();
+        private static MyTracker me = new MyTracker();
         VelocityTracker tracker;
 
         private MyTracker() {
         }
 
         public static MyTracker obtain() {
-            f70me.tracker = VelocityTracker.obtain();
-            return f70me;
+            me.tracker = VelocityTracker.obtain();
+            return me;
         }
 
         @Override // androidx.constraintlayout.motion.widget.MotionLayout.MotionTracker
@@ -522,24 +518,36 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         @Override // androidx.constraintlayout.motion.widget.MotionLayout.MotionTracker
         public float getXVelocity() {
             VelocityTracker velocityTracker = this.tracker;
-            return velocityTracker != null ? velocityTracker.getXVelocity() : BitmapDescriptorFactory.HUE_RED;
+            if (velocityTracker != null) {
+                return velocityTracker.getXVelocity();
+            }
+            return 0.0f;
         }
 
         @Override // androidx.constraintlayout.motion.widget.MotionLayout.MotionTracker
         public float getYVelocity() {
             VelocityTracker velocityTracker = this.tracker;
-            return velocityTracker != null ? velocityTracker.getYVelocity() : BitmapDescriptorFactory.HUE_RED;
+            if (velocityTracker != null) {
+                return velocityTracker.getYVelocity();
+            }
+            return 0.0f;
         }
 
         @Override // androidx.constraintlayout.motion.widget.MotionLayout.MotionTracker
         public float getXVelocity(int i) {
             VelocityTracker velocityTracker = this.tracker;
-            return velocityTracker != null ? velocityTracker.getXVelocity(i) : BitmapDescriptorFactory.HUE_RED;
+            if (velocityTracker != null) {
+                return velocityTracker.getXVelocity(i);
+            }
+            return 0.0f;
         }
 
         @Override // androidx.constraintlayout.motion.widget.MotionLayout.MotionTracker
         public float getYVelocity(int i) {
-            return this.tracker != null ? getYVelocity(i) : BitmapDescriptorFactory.HUE_RED;
+            if (this.tracker != null) {
+                return getYVelocity(i);
+            }
+            return 0.0f;
         }
     }
 
@@ -571,7 +579,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
             motionScene.setTransition(i, i2);
             this.mModel.initFrom(this.mLayoutWidget, this.mScene.getConstraintSet(i), this.mScene.getConstraintSet(i2));
             rebuildScene();
-            this.mTransitionLastPosition = BitmapDescriptorFactory.HUE_RED;
+            this.mTransitionLastPosition = 0.0f;
             transitionToStart();
         }
     }
@@ -591,9 +599,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
                 return;
             }
             int i2 = this.mCurrentState;
-            int i3 = this.mBeginState;
-            float f2 = BitmapDescriptorFactory.HUE_RED;
-            if (i2 == i3) {
+            if (i2 == this.mBeginState) {
                 f = 0.0f;
             } else {
                 f = i2 == this.mEndState ? 1.0f : Float.NaN;
@@ -602,7 +608,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
             this.mModel.initFrom(this.mLayoutWidget, this.mScene.getConstraintSet(this.mBeginState), this.mScene.getConstraintSet(this.mEndState));
             rebuildScene();
             if (this.mTransitionLastPosition != f) {
-                if (f == BitmapDescriptorFactory.HUE_RED) {
+                if (f == 0.0f) {
                     endTrigger(true);
                     this.mScene.getConstraintSet(this.mBeginState).applyTo(this);
                 } else if (f == 1.0f) {
@@ -610,10 +616,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
                     this.mScene.getConstraintSet(this.mEndState).applyTo(this);
                 }
             }
-            if (!Float.isNaN(f)) {
-                f2 = f;
-            }
-            this.mTransitionLastPosition = f2;
+            this.mTransitionLastPosition = Float.isNaN(f) ? 0.0f : f;
             if (Float.isNaN(f)) {
                 Log.v("MotionLayout", Debug.getLocation() + " transitionToStart ");
                 transitionToStart();
@@ -631,9 +634,9 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
             this.mTransitionPosition = 1.0f;
             this.mTransitionGoalPosition = 1.0f;
         } else {
-            this.mTransitionLastPosition = BitmapDescriptorFactory.HUE_RED;
-            this.mTransitionPosition = BitmapDescriptorFactory.HUE_RED;
-            this.mTransitionGoalPosition = BitmapDescriptorFactory.HUE_RED;
+            this.mTransitionLastPosition = 0.0f;
+            this.mTransitionPosition = 0.0f;
+            this.mTransitionGoalPosition = 0.0f;
         }
         this.mTransitionLastTime = transition.isTransitionFlag(1) ? -1L : getNanoTime();
         int startId = this.mScene.getStartId();
@@ -765,20 +768,13 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         setProgress(f);
         setState(TransitionState.MOVING);
         this.mLastVelocity = f2;
-        float f3 = BitmapDescriptorFactory.HUE_RED;
-        if (f2 != BitmapDescriptorFactory.HUE_RED) {
-            if (f2 > BitmapDescriptorFactory.HUE_RED) {
-                f3 = 1.0f;
-            }
-            animateTo(f3);
+        if (f2 != 0.0f) {
+            animateTo(f2 > 0.0f ? 1.0f : 0.0f);
         } else {
-            if (f == BitmapDescriptorFactory.HUE_RED || f == 1.0f) {
+            if (f == 0.0f || f == 1.0f) {
                 return;
             }
-            if (f > 0.5f) {
-                f3 = 1.0f;
-            }
-            animateTo(f3);
+            animateTo(f > 0.5f ? 1.0f : 0.0f);
         }
     }
 
@@ -883,7 +879,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
     }
 
     public void setProgress(float f) {
-        if (f < BitmapDescriptorFactory.HUE_RED || f > 1.0f) {
+        if (f < 0.0f || f > 1.0f) {
             Log.w("MotionLayout", "Warning! Progress is defined for values between 0.0 and 1.0 inclusive");
         }
         if (!isAttachedToWindow()) {
@@ -893,16 +889,16 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
             this.mStateCache.setProgress(f);
             return;
         }
-        if (f <= BitmapDescriptorFactory.HUE_RED) {
+        if (f <= 0.0f) {
             if (this.mTransitionLastPosition == 1.0f && this.mCurrentState == this.mEndState) {
                 setState(TransitionState.MOVING);
             }
             this.mCurrentState = this.mBeginState;
-            if (this.mTransitionLastPosition == BitmapDescriptorFactory.HUE_RED) {
+            if (this.mTransitionLastPosition == 0.0f) {
                 setState(TransitionState.FINISHED);
             }
         } else if (f >= 1.0f) {
-            if (this.mTransitionLastPosition == BitmapDescriptorFactory.HUE_RED && this.mCurrentState == this.mBeginState) {
+            if (this.mTransitionLastPosition == 0.0f && this.mCurrentState == this.mBeginState) {
                 setState(TransitionState.MOVING);
             }
             this.mCurrentState = this.mEndState;
@@ -994,7 +990,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
             }
         }
         float staggered = this.mScene.getStaggered();
-        if (staggered != BitmapDescriptorFactory.HUE_RED) {
+        if (staggered != 0.0f) {
             boolean z = ((double) staggered) < AudioStats.AUDIO_AMPLITUDE_NONE;
             float fAbs = Math.abs(staggered);
             float fMax = -3.4028235E38f;
@@ -1096,7 +1092,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
             this.mInterpolator = this.mDecelerateLogic;
         } else {
             this.mStopLogic.config(this.mTransitionLastPosition, f, f2, this.mTransitionDuration, this.mScene.getMaxAcceleration(), this.mScene.getMaxVelocity());
-            this.mLastVelocity = BitmapDescriptorFactory.HUE_RED;
+            this.mLastVelocity = 0.0f;
             int i4 = this.mCurrentState;
             this.mTransitionGoalPosition = f;
             this.mCurrentState = i4;
@@ -1128,8 +1124,8 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
 
     class DecelerateInterpolator extends MotionInterpolator {
         float maxA;
-        float initalV = BitmapDescriptorFactory.HUE_RED;
-        float currentP = BitmapDescriptorFactory.HUE_RED;
+        float initalV = 0.0f;
+        float currentP = 0.0f;
 
         DecelerateInterpolator() {
         }
@@ -1145,7 +1141,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
             float f2;
             float f3;
             float f4 = this.initalV;
-            if (f4 > BitmapDescriptorFactory.HUE_RED) {
+            if (f4 > 0.0f) {
                 float f5 = this.maxA;
                 if (f4 / f5 < f) {
                     f = f4 / f5;
@@ -1211,7 +1207,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
     }
 
     public void transitionToStart() {
-        animateTo(BitmapDescriptorFactory.HUE_RED);
+        animateTo(0.0f);
     }
 
     public void transitionToEnd() {
@@ -1272,8 +1268,8 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         this.mEndState = i;
         this.mScene.setTransition(-1, i);
         this.mModel.initFrom(this.mLayoutWidget, null, this.mScene.getConstraintSet(this.mEndState));
-        this.mTransitionPosition = BitmapDescriptorFactory.HUE_RED;
-        this.mTransitionLastPosition = BitmapDescriptorFactory.HUE_RED;
+        this.mTransitionPosition = 0.0f;
+        this.mTransitionLastPosition = 0.0f;
         invalidate();
         transitionToEnd(new Runnable() { // from class: androidx.constraintlayout.motion.widget.MotionLayout.2
             @Override // java.lang.Runnable
@@ -1295,7 +1291,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
             this.mCurrentState = i;
         }
         if (this.mBeginState == i) {
-            setProgress(BitmapDescriptorFactory.HUE_RED);
+            setProgress(0.0f);
         } else if (this.mEndState == i) {
             setProgress(1.0f);
         } else {
@@ -1315,7 +1311,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
             return;
         }
         if (this.mBeginState == i) {
-            animateTo(BitmapDescriptorFactory.HUE_RED);
+            animateTo(0.0f);
             if (i4 > 0) {
                 this.mTransitionDuration = i4 / 1000.0f;
                 return;
@@ -1334,7 +1330,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         if (i5 != -1) {
             setTransition(i5, i);
             animateTo(1.0f);
-            this.mTransitionLastPosition = BitmapDescriptorFactory.HUE_RED;
+            this.mTransitionLastPosition = 0.0f;
             transitionToEnd();
             if (i4 > 0) {
                 this.mTransitionDuration = i4 / 1000.0f;
@@ -1344,8 +1340,8 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         }
         this.mTemporalInterpolator = false;
         this.mTransitionGoalPosition = 1.0f;
-        this.mTransitionPosition = BitmapDescriptorFactory.HUE_RED;
-        this.mTransitionLastPosition = BitmapDescriptorFactory.HUE_RED;
+        this.mTransitionPosition = 0.0f;
+        this.mTransitionLastPosition = 0.0f;
         this.mTransitionLastTime = getNanoTime();
         this.mAnimationStartTime = getNanoTime();
         this.mTransitionInstantly = false;
@@ -1402,7 +1398,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
             }
         }
         float staggered = this.mScene.getStaggered();
-        if (staggered != BitmapDescriptorFactory.HUE_RED) {
+        if (staggered != 0.0f) {
             float fMin = Float.MAX_VALUE;
             float fMax = -3.4028235E38f;
             for (int i10 = 0; i10 < childCount; i10++) {
@@ -1419,8 +1415,8 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
                 motionController5.mStaggerOffset = staggered - ((((finalX + finalY2) - fMin) * staggered) / (fMax - fMin));
             }
         }
-        this.mTransitionPosition = BitmapDescriptorFactory.HUE_RED;
-        this.mTransitionLastPosition = BitmapDescriptorFactory.HUE_RED;
+        this.mTransitionPosition = 0.0f;
+        this.mTransitionLastPosition = 0.0f;
         this.mInTransition = true;
         invalidate();
     }
@@ -1864,9 +1860,9 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
     @Override // androidx.core.view.NestedScrollingParent2
     public void onNestedScrollAccepted(@NonNull View view, @NonNull View view2, int i, int i2) {
         this.mScrollTargetTime = getNanoTime();
-        this.mScrollTargetDT = BitmapDescriptorFactory.HUE_RED;
-        this.mScrollTargetDX = BitmapDescriptorFactory.HUE_RED;
-        this.mScrollTargetDY = BitmapDescriptorFactory.HUE_RED;
+        this.mScrollTargetDT = 0.0f;
+        this.mScrollTargetDX = 0.0f;
+        this.mScrollTargetDY = 0.0f;
     }
 
     @Override // androidx.core.view.NestedScrollingParent2
@@ -1874,7 +1870,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         MotionScene motionScene = this.mScene;
         if (motionScene != null) {
             float f = this.mScrollTargetDT;
-            if (f == BitmapDescriptorFactory.HUE_RED) {
+            if (f == 0.0f) {
                 return;
             }
             motionScene.processScrollUp(this.mScrollTargetDX / f, this.mScrollTargetDY / f);
@@ -1907,14 +1903,14 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
                     i4 = i2;
                 }
                 float f = this.mTransitionPosition;
-                if ((f == 1.0f || f == BitmapDescriptorFactory.HUE_RED) && view.canScrollVertically(i4)) {
+                if ((f == 1.0f || f == 0.0f) && view.canScrollVertically(i4)) {
                     return;
                 }
             }
             if (transition.getTouchResponse() != null && (transition.getTouchResponse().getFlags() & 1) != 0) {
                 float progressDirection = motionScene.getProgressDirection(i, i2);
                 float f2 = this.mTransitionLastPosition;
-                if ((f2 <= BitmapDescriptorFactory.HUE_RED && progressDirection < BitmapDescriptorFactory.HUE_RED) || (f2 >= 1.0f && progressDirection > BitmapDescriptorFactory.HUE_RED)) {
+                if ((f2 <= 0.0f && progressDirection < 0.0f) || (f2 >= 1.0f && progressDirection > 0.0f)) {
                     view.setNestedScrollingEnabled(false);
                     view.post(new Runnable(this) { // from class: androidx.constraintlayout.motion.widget.MotionLayout.3
                         @Override // java.lang.Runnable
@@ -1999,7 +1995,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
             Paint paint6 = new Paint();
             this.mFillPaint = paint6;
             paint6.setAntiAlias(true);
-            DashPathEffect dashPathEffect = new DashPathEffect(new float[]{4.0f, 8.0f}, BitmapDescriptorFactory.HUE_RED);
+            DashPathEffect dashPathEffect = new DashPathEffect(new float[]{4.0f, 8.0f}, 0.0f);
             this.mDashPathEffect = dashPathEffect;
             this.mPaintGraph.setPathEffect(dashPathEffect);
             this.mKeyFramePoints = new float[100];
@@ -2106,12 +2102,12 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
                     if (i == 4) {
                         int i6 = this.mPathMode[i5];
                         if (i6 == 1) {
-                            drawPathRelativeTicks(canvas, f - BitmapDescriptorFactory.HUE_RED, f2 - BitmapDescriptorFactory.HUE_RED);
+                            drawPathRelativeTicks(canvas, f - 0.0f, f2 - 0.0f);
                         } else if (i6 == 0) {
-                            drawPathCartesianTicks(canvas, f - BitmapDescriptorFactory.HUE_RED, f2 - BitmapDescriptorFactory.HUE_RED);
+                            drawPathCartesianTicks(canvas, f - 0.0f, f2 - 0.0f);
                         } else {
                             if (i6 == 2) {
-                                drawPathScreenTicks(canvas, f - BitmapDescriptorFactory.HUE_RED, f2 - BitmapDescriptorFactory.HUE_RED, width, height);
+                                drawPathScreenTicks(canvas, f - 0.0f, f2 - 0.0f, width, height);
                             }
                             canvas.drawPath(this.mPath, this.mFillPaint);
                         }
@@ -2121,13 +2117,13 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
                         f = f;
                     }
                     if (i == 2) {
-                        drawPathRelativeTicks(canvas, f - BitmapDescriptorFactory.HUE_RED, f2 - BitmapDescriptorFactory.HUE_RED);
+                        drawPathRelativeTicks(canvas, f - 0.0f, f2 - 0.0f);
                     }
                     if (i == 3) {
-                        drawPathCartesianTicks(canvas, f - BitmapDescriptorFactory.HUE_RED, f2 - BitmapDescriptorFactory.HUE_RED);
+                        drawPathCartesianTicks(canvas, f - 0.0f, f2 - 0.0f);
                     }
                     if (i == 6) {
-                        drawPathScreenTicks(canvas, f - BitmapDescriptorFactory.HUE_RED, f2 - BitmapDescriptorFactory.HUE_RED, width, height);
+                        drawPathScreenTicks(canvas, f - 0.0f, f2 - 0.0f, width, height);
                     }
                     canvas.drawPath(this.mPath, this.mFillPaint);
                 }
@@ -2224,12 +2220,12 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         private void drawPathScreenTicks(Canvas canvas, float f, float f2, int i, int i2) {
             String str = "" + (((int) (((double) (((f - (i / 2)) * 100.0f) / (MotionLayout.this.getWidth() - i))) + 0.5d)) / 100.0f);
             getTextBounds(str, this.mTextPaint);
-            canvas.drawText(str, ((f / 2.0f) - (this.mBounds.width() / 2)) + BitmapDescriptorFactory.HUE_RED, f2 - 20.0f, this.mTextPaint);
-            canvas.drawLine(f, f2, Math.min(BitmapDescriptorFactory.HUE_RED, 1.0f), f2, this.mPaintGraph);
+            canvas.drawText(str, ((f / 2.0f) - (this.mBounds.width() / 2)) + 0.0f, f2 - 20.0f, this.mTextPaint);
+            canvas.drawLine(f, f2, Math.min(0.0f, 1.0f), f2, this.mPaintGraph);
             String str2 = "" + (((int) (((double) (((f2 - (i2 / 2)) * 100.0f) / (MotionLayout.this.getHeight() - i2))) + 0.5d)) / 100.0f);
             getTextBounds(str2, this.mTextPaint);
-            canvas.drawText(str2, f + 5.0f, BitmapDescriptorFactory.HUE_RED - ((f2 / 2.0f) - (this.mBounds.height() / 2)), this.mTextPaint);
-            canvas.drawLine(f, f2, f, Math.max(BitmapDescriptorFactory.HUE_RED, 1.0f), this.mPaintGraph);
+            canvas.drawText(str2, f + 5.0f, 0.0f - ((f2 / 2.0f) - (this.mBounds.height() / 2)), this.mTextPaint);
+            canvas.drawLine(f, f2, f, Math.max(0.0f, 1.0f), this.mPaintGraph);
         }
 
         private void drawRectangle(Canvas canvas, MotionController motionController) {
@@ -2305,7 +2301,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
             int i = this.mCurrentState;
             sb.append(i == -1 ? "undefined" : Debug.getState(this, i));
             String string = sb.toString();
-            paint.setColor(-16777216);
+            paint.setColor(ViewCompat.MEASURED_STATE_MASK);
             canvas.drawText(string, 11.0f, getHeight() - 29, paint);
             paint.setColor(-7864184);
             canvas.drawText(string, 10.0f, getHeight() - 30, paint);
@@ -2334,7 +2330,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         if (this.mTransitionInstantly) {
             interpolation = this.mTransitionGoalPosition;
         }
-        if ((fSignum <= BitmapDescriptorFactory.HUE_RED || interpolation < this.mTransitionGoalPosition) && (fSignum > BitmapDescriptorFactory.HUE_RED || interpolation > this.mTransitionGoalPosition)) {
+        if ((fSignum <= 0.0f || interpolation < this.mTransitionGoalPosition) && (fSignum > 0.0f || interpolation > this.mTransitionGoalPosition)) {
             z = false;
         } else {
             interpolation = this.mTransitionGoalPosition;
@@ -2347,7 +2343,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
                 interpolation = interpolator.getInterpolation(interpolation);
             }
         }
-        if ((fSignum > BitmapDescriptorFactory.HUE_RED && interpolation >= this.mTransitionGoalPosition) || (fSignum <= BitmapDescriptorFactory.HUE_RED && interpolation <= this.mTransitionGoalPosition)) {
+        if ((fSignum > 0.0f && interpolation >= this.mTransitionGoalPosition) || (fSignum <= 0.0f && interpolation <= this.mTransitionGoalPosition)) {
             interpolation = this.mTransitionGoalPosition;
         }
         this.mPostInterpolationPosition = interpolation;
@@ -2413,7 +2409,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
             this.mTransitionLastTime = getNanoTime();
         }
         float f = this.mTransitionLastPosition;
-        if (f > BitmapDescriptorFactory.HUE_RED && f < 1.0f) {
+        if (f > 0.0f && f < 1.0f) {
             this.mCurrentState = -1;
         }
         boolean z4 = false;
@@ -2426,7 +2422,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
             if (this.mTransitionInstantly) {
                 f3 = this.mTransitionGoalPosition;
             }
-            if ((fSignum <= BitmapDescriptorFactory.HUE_RED || f3 < this.mTransitionGoalPosition) && (fSignum > BitmapDescriptorFactory.HUE_RED || f3 > this.mTransitionGoalPosition)) {
+            if ((fSignum <= 0.0f || f3 < this.mTransitionGoalPosition) && (fSignum > 0.0f || f3 > this.mTransitionGoalPosition)) {
                 z2 = false;
             } else {
                 f3 = this.mTransitionGoalPosition;
@@ -2455,15 +2451,15 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
                         if (Math.abs(velocity) * this.mTransitionDuration <= 1.0E-5f && c == 2) {
                             this.mInTransition = false;
                         }
-                        if (velocity > BitmapDescriptorFactory.HUE_RED && interpolation2 >= 1.0f) {
+                        if (velocity > 0.0f && interpolation2 >= 1.0f) {
                             this.mTransitionLastPosition = 1.0f;
                             this.mInTransition = false;
                             interpolation2 = 1.0f;
                         }
-                        if (velocity >= BitmapDescriptorFactory.HUE_RED || interpolation2 > BitmapDescriptorFactory.HUE_RED) {
+                        if (velocity >= 0.0f || interpolation2 > 0.0f) {
                             f3 = interpolation2;
                         } else {
-                            this.mTransitionLastPosition = BitmapDescriptorFactory.HUE_RED;
+                            this.mTransitionLastPosition = 0.0f;
                             this.mInTransition = false;
                             f3 = 0.0f;
                         }
@@ -2484,11 +2480,11 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
                     setState(TransitionState.MOVING);
                 }
                 if (c != 1) {
-                    if ((fSignum <= BitmapDescriptorFactory.HUE_RED && f3 >= this.mTransitionGoalPosition) || (fSignum <= BitmapDescriptorFactory.HUE_RED && f3 <= this.mTransitionGoalPosition)) {
+                    if ((fSignum <= 0.0f && f3 >= this.mTransitionGoalPosition) || (fSignum <= 0.0f && f3 <= this.mTransitionGoalPosition)) {
                         f3 = this.mTransitionGoalPosition;
                         this.mInTransition = false;
                     }
-                    if (f3 < 1.0f || f3 <= BitmapDescriptorFactory.HUE_RED) {
+                    if (f3 < 1.0f || f3 <= 0.0f) {
                         this.mInTransition = false;
                         setState(TransitionState.FINISHED);
                     }
@@ -2516,7 +2512,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
                         this.mKeepAnimating = motionController.interpolate(childAt, interpolation, nanoTime, this.mKeyCache) | this.mKeepAnimating;
                     }
                 }
-                boolean z5 = (fSignum <= BitmapDescriptorFactory.HUE_RED && f3 >= this.mTransitionGoalPosition) || (fSignum <= BitmapDescriptorFactory.HUE_RED && f3 <= this.mTransitionGoalPosition);
+                boolean z5 = (fSignum <= 0.0f && f3 >= this.mTransitionGoalPosition) || (fSignum <= 0.0f && f3 <= this.mTransitionGoalPosition);
                 if (!this.mKeepAnimating && !this.mInTransition && z5) {
                     setState(TransitionState.FINISHED);
                 }
@@ -2524,7 +2520,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
                     requestLayout();
                 }
                 this.mKeepAnimating = (!z5) | this.mKeepAnimating;
-                if (f3 <= BitmapDescriptorFactory.HUE_RED && (i4 = this.mBeginState) != -1 && this.mCurrentState != i4) {
+                if (f3 <= 0.0f && (i4 = this.mBeginState) != -1 && this.mCurrentState != i4) {
                     this.mCurrentState = i4;
                     this.mScene.getConstraintSet(i4).applyCustomAttributes(this);
                     setState(TransitionState.FINISHED);
@@ -2542,10 +2538,10 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
                 }
                 if (!this.mKeepAnimating || this.mInTransition) {
                     invalidate();
-                } else if ((fSignum > BitmapDescriptorFactory.HUE_RED && f3 == 1.0f) || (fSignum < BitmapDescriptorFactory.HUE_RED && f3 == BitmapDescriptorFactory.HUE_RED)) {
+                } else if ((fSignum > 0.0f && f3 == 1.0f) || (fSignum < 0.0f && f3 == 0.0f)) {
                     setState(TransitionState.FINISHED);
                 }
-                if (!this.mKeepAnimating && !this.mInTransition && ((fSignum > BitmapDescriptorFactory.HUE_RED && f3 == 1.0f) || (fSignum < BitmapDescriptorFactory.HUE_RED && f3 == BitmapDescriptorFactory.HUE_RED))) {
+                if (!this.mKeepAnimating && !this.mInTransition && ((fSignum > 0.0f && f3 == 1.0f) || (fSignum < 0.0f && f3 == 0.0f))) {
                     onNewStateAttachHandlers();
                 }
             } else {
@@ -2556,7 +2552,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
                 setState(TransitionState.MOVING);
             }
             if (c != 1) {
-                if (fSignum <= BitmapDescriptorFactory.HUE_RED) {
+                if (fSignum <= 0.0f) {
                     f3 = this.mTransitionGoalPosition;
                     this.mInTransition = false;
                 } else {
@@ -2594,7 +2590,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
                     this.mKeepAnimating = motionController.interpolate(childAt, interpolation, nanoTime, this.mKeyCache) | this.mKeepAnimating;
                 }
             }
-            if (fSignum <= BitmapDescriptorFactory.HUE_RED) {
+            if (fSignum <= 0.0f) {
             }
             if (!this.mKeepAnimating) {
                 setState(TransitionState.FINISHED);
@@ -2603,7 +2599,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
                 requestLayout();
             }
             this.mKeepAnimating = (!z5) | this.mKeepAnimating;
-            if (f3 <= BitmapDescriptorFactory.HUE_RED) {
+            if (f3 <= 0.0f) {
                 this.mCurrentState = i4;
                 this.mScene.getConstraintSet(i4).applyCustomAttributes(this);
                 setState(TransitionState.FINISHED);
@@ -2635,7 +2631,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
             z3 = i5 == i6 ? z4 : true;
             this.mCurrentState = i6;
         } else {
-            if (f4 <= BitmapDescriptorFactory.HUE_RED) {
+            if (f4 <= 0.0f) {
                 int i7 = this.mCurrentState;
                 int i8 = this.mBeginState;
                 z3 = i7 == i8 ? z4 : true;
@@ -2697,7 +2693,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
                 } else if (index == R.styleable.MotionLayout_currentState) {
                     this.mCurrentState = typedArrayObtainStyledAttributes.getResourceId(index, -1);
                 } else if (index == R.styleable.MotionLayout_motionProgress) {
-                    this.mTransitionGoalPosition = typedArrayObtainStyledAttributes.getFloat(index, BitmapDescriptorFactory.HUE_RED);
+                    this.mTransitionGoalPosition = typedArrayObtainStyledAttributes.getFloat(index, 0.0f);
                     this.mInTransition = true;
                 } else if (index == R.styleable.MotionLayout_applyMotionScene) {
                     z = typedArrayObtainStyledAttributes.getBoolean(index, z);

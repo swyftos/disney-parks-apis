@@ -15,13 +15,13 @@ import androidx.media3.extractor.Extractor;
 import androidx.media3.extractor.ExtractorInput;
 import androidx.media3.extractor.mp3.Mp3Extractor;
 import androidx.media3.extractor.mp4.FragmentedMp4Extractor;
-import androidx.media3.extractor.p007ts.Ac3Extractor;
-import androidx.media3.extractor.p007ts.Ac4Extractor;
-import androidx.media3.extractor.p007ts.AdtsExtractor;
-import androidx.media3.extractor.p007ts.DefaultTsPayloadReaderFactory;
-import androidx.media3.extractor.p007ts.TsExtractor;
 import androidx.media3.extractor.text.DefaultSubtitleParserFactory;
 import androidx.media3.extractor.text.SubtitleParser;
+import androidx.media3.extractor.ts.Ac3Extractor;
+import androidx.media3.extractor.ts.Ac4Extractor;
+import androidx.media3.extractor.ts.AdtsExtractor;
+import androidx.media3.extractor.ts.DefaultTsPayloadReaderFactory;
+import androidx.media3.extractor.ts.TsExtractor;
 import com.google.common.collect.ImmutableList;
 import com.google.common.primitives.Ints;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
@@ -32,7 +32,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class DefaultHlsExtractorFactory implements HlsExtractorFactory {
     private static final int[] DEFAULT_EXTRACTOR_ORDER = {8, 13, 11, 2, 0, 1, 7};
@@ -185,7 +185,7 @@ public final class DefaultHlsExtractorFactory implements HlsExtractorFactory {
         SubtitleParser.Factory factory2 = factory;
         int i2 = i;
         if (list == null) {
-            list = ImmutableList.m1516of();
+            list = ImmutableList.of();
         }
         return new FragmentedMp4Extractor(factory2, i2, timestampAdjuster, null, list, null);
     }

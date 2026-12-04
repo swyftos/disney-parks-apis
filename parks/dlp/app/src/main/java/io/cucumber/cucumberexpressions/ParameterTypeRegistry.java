@@ -1,8 +1,5 @@
 package io.cucumber.cucumberexpressions;
 
-import androidx.constraintlayout.core.motion.utils.TypedValues;
-import com.microsoft.appcenter.ingestion.models.properties.DoubleTypedProperty;
-import com.microsoft.appcenter.ingestion.models.properties.LongTypedProperty;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.Arrays;
@@ -16,7 +13,7 @@ import java.util.SortedSet;
 import java.util.TreeSet;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class ParameterTypeRegistry {
     private ParameterByTypeTransformer defaultParameterTransformer;
     private final ParameterByTypeTransformer internalParameterTransformer;
@@ -69,19 +66,19 @@ public class ParameterTypeRegistry {
                 return (Integer) ParameterTypeRegistry.this.internalParameterTransformer.transform(str, Integer.class);
             }
         }, true, true));
-        defineParameterType(new ParameterType<>(LongTypedProperty.TYPE, (List<String>) list, Long.class, new Transformer() { // from class: io.cucumber.cucumberexpressions.ParameterTypeRegistry.6
+        defineParameterType(new ParameterType<>("long", (List<String>) list, Long.class, new Transformer() { // from class: io.cucumber.cucumberexpressions.ParameterTypeRegistry.6
             @Override // io.cucumber.cucumberexpressions.Transformer
             public Long transform(String str) {
                 return (Long) ParameterTypeRegistry.this.internalParameterTransformer.transform(str, Long.class);
             }
         }, false, false));
-        defineParameterType(new ParameterType<>(TypedValues.Custom.S_FLOAT, (List<String>) list2, Float.class, new Transformer() { // from class: io.cucumber.cucumberexpressions.ParameterTypeRegistry.7
+        defineParameterType(new ParameterType<>("float", (List<String>) list2, Float.class, new Transformer() { // from class: io.cucumber.cucumberexpressions.ParameterTypeRegistry.7
             @Override // io.cucumber.cucumberexpressions.Transformer
             public Float transform(String str) {
                 return (Float) ParameterTypeRegistry.this.internalParameterTransformer.transform(str, Float.class);
             }
         }, false, false));
-        defineParameterType(new ParameterType<>(DoubleTypedProperty.TYPE, (List<String>) list2, Double.class, new Transformer() { // from class: io.cucumber.cucumberexpressions.ParameterTypeRegistry.8
+        defineParameterType(new ParameterType<>("double", (List<String>) list2, Double.class, new Transformer() { // from class: io.cucumber.cucumberexpressions.ParameterTypeRegistry.8
             @Override // io.cucumber.cucumberexpressions.Transformer
             public Double transform(String str) {
                 return (Double) ParameterTypeRegistry.this.internalParameterTransformer.transform(str, Double.class);

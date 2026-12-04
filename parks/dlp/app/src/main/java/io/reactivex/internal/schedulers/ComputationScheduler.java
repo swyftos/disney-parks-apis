@@ -1,6 +1,6 @@
 package io.reactivex.internal.schedulers;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import io.reactivex.Scheduler;
 import io.reactivex.annotations.NonNull;
 import io.reactivex.disposables.CompositeDisposable;
@@ -12,7 +12,7 @@ import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class ComputationScheduler extends Scheduler implements SchedulerMultiWorkerSupport {
     static final int MAX_THREADS = cap(Runtime.getRuntime().availableProcessors(), Integer.getInteger("rx2.computation-threads", 0).intValue());
     static final FixedSchedulerPool NONE;
@@ -39,9 +39,7 @@ public final class ComputationScheduler extends Scheduler implements SchedulerMu
     static final class FixedSchedulerPool implements SchedulerMultiWorkerSupport {
         final int cores;
         final PoolWorker[] eventLoops;
-
-        /* JADX INFO: renamed from: n */
-        long f3911n;
+        long n;
 
         FixedSchedulerPool(int i, ThreadFactory threadFactory) {
             this.cores = i;
@@ -57,8 +55,8 @@ public final class ComputationScheduler extends Scheduler implements SchedulerMu
                 return ComputationScheduler.SHUTDOWN_WORKER;
             }
             PoolWorker[] poolWorkerArr = this.eventLoops;
-            long j = this.f3911n;
-            this.f3911n = 1 + j;
+            long j = this.n;
+            this.n = 1 + j;
             return poolWorkerArr[(int) (j % ((long) i))];
         }
 
@@ -77,7 +75,7 @@ public final class ComputationScheduler extends Scheduler implements SchedulerMu
                 }
                 return;
             }
-            int i4 = ((int) this.f3911n) % i2;
+            int i4 = ((int) this.n) % i2;
             for (int i5 = 0; i5 < i; i5++) {
                 workerCallback.onWorker(i5, new EventLoopWorker(this.eventLoops[i4]));
                 i4++;
@@ -85,7 +83,7 @@ public final class ComputationScheduler extends Scheduler implements SchedulerMu
                     i4 = 0;
                 }
             }
-            this.f3911n = i4;
+            this.n = i4;
         }
     }
 
@@ -126,7 +124,7 @@ public final class ComputationScheduler extends Scheduler implements SchedulerMu
     @Override // io.reactivex.Scheduler
     public void start() {
         FixedSchedulerPool fixedSchedulerPool = new FixedSchedulerPool(MAX_THREADS, this.threadFactory);
-        if (PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.pool, NONE, fixedSchedulerPool)) {
+        if (PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.pool, NONE, fixedSchedulerPool)) {
             return;
         }
         fixedSchedulerPool.shutdown();
@@ -142,7 +140,7 @@ public final class ComputationScheduler extends Scheduler implements SchedulerMu
             if (fixedSchedulerPool == fixedSchedulerPool2) {
                 return;
             }
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.pool, fixedSchedulerPool, fixedSchedulerPool2));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.pool, fixedSchedulerPool, fixedSchedulerPool2));
         fixedSchedulerPool.shutdown();
     }
 

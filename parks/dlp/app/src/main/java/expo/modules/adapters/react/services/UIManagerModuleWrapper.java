@@ -29,7 +29,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.WeakHashMap;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class UIManagerModuleWrapper implements ActivityProvider, InternalModule, JavaScriptContextProvider, UIManager {
     private ReactContext mReactContext;
     private Map mLifecycleListenersMap = new WeakHashMap();
@@ -49,20 +49,18 @@ public class UIManagerModuleWrapper implements ActivityProvider, InternalModule,
     }
 
     private void addToUIManager(UIBlockInterface uIBlockInterface) {
-        FabricUIManager fabricUIManager = (FabricUIManager) UIManagerHelper.getUIManager(getContext(), 2);
-        Objects.requireNonNull(fabricUIManager);
-        fabricUIManager.addUIBlock(uIBlockInterface);
+        FabricUIManager uIManager = UIManagerHelper.getUIManager(getContext(), 2);
+        Objects.requireNonNull(uIManager);
+        uIManager.addUIBlock(uIBlockInterface);
     }
 
     @Override // expo.modules.core.interfaces.services.UIManager
     public <T> void addUIBlock(final int i, final UIManager.UIBlock<T> uIBlock, final Class<T> cls) {
         addToUIManager(new UIBlockInterface() { // from class: expo.modules.adapters.react.services.UIManagerModuleWrapper.1
-            @Override // com.facebook.react.uimanager.UIBlock
             public void execute(NativeViewHierarchyManager nativeViewHierarchyManager) {
                 executeImpl(nativeViewHierarchyManager, null);
             }
 
-            @Override // com.facebook.react.fabric.interop.UIBlock
             public void execute(UIBlockViewResolver uIBlockViewResolver) {
                 executeImpl(null, uIBlockViewResolver);
             }
@@ -89,12 +87,10 @@ public class UIManagerModuleWrapper implements ActivityProvider, InternalModule,
     @Override // expo.modules.core.interfaces.services.UIManager
     public void addUIBlock(final UIManager.GroupUIBlock groupUIBlock) {
         addToUIManager(new UIBlockInterface() { // from class: expo.modules.adapters.react.services.UIManagerModuleWrapper.2
-            @Override // com.facebook.react.uimanager.UIBlock
             public void execute(NativeViewHierarchyManager nativeViewHierarchyManager) {
                 executeImpl(nativeViewHierarchyManager, null);
             }
 
-            @Override // com.facebook.react.fabric.interop.UIBlock
             public void execute(UIBlockViewResolver uIBlockViewResolver) {
                 executeImpl(null, uIBlockViewResolver);
             }
@@ -159,7 +155,6 @@ public class UIManagerModuleWrapper implements ActivityProvider, InternalModule,
     public void registerLifecycleEventListener(LifecycleEventListener lifecycleEventListener) {
         final WeakReference weakReference = new WeakReference(lifecycleEventListener);
         this.mLifecycleListenersMap.put(lifecycleEventListener, new com.facebook.react.bridge.LifecycleEventListener() { // from class: expo.modules.adapters.react.services.UIManagerModuleWrapper.3
-            @Override // com.facebook.react.bridge.LifecycleEventListener
             public void onHostResume() {
                 LifecycleEventListener lifecycleEventListener2 = (LifecycleEventListener) weakReference.get();
                 if (lifecycleEventListener2 != null) {
@@ -167,7 +162,6 @@ public class UIManagerModuleWrapper implements ActivityProvider, InternalModule,
                 }
             }
 
-            @Override // com.facebook.react.bridge.LifecycleEventListener
             public void onHostPause() {
                 LifecycleEventListener lifecycleEventListener2 = (LifecycleEventListener) weakReference.get();
                 if (lifecycleEventListener2 != null) {
@@ -175,7 +169,6 @@ public class UIManagerModuleWrapper implements ActivityProvider, InternalModule,
                 }
             }
 
-            @Override // com.facebook.react.bridge.LifecycleEventListener
             public void onHostDestroy() {
                 LifecycleEventListener lifecycleEventListener2 = (LifecycleEventListener) weakReference.get();
                 if (lifecycleEventListener2 != null) {
@@ -209,7 +202,6 @@ public class UIManagerModuleWrapper implements ActivityProvider, InternalModule,
     public void registerActivityEventListener(ActivityEventListener activityEventListener) {
         final WeakReference weakReference = new WeakReference(activityEventListener);
         this.mActivityEventListenersMap.put(activityEventListener, new com.facebook.react.bridge.ActivityEventListener() { // from class: expo.modules.adapters.react.services.UIManagerModuleWrapper.4
-            @Override // com.facebook.react.bridge.ActivityEventListener
             public void onActivityResult(Activity activity, int i, int i2, Intent intent) {
                 ActivityEventListener activityEventListener2 = (ActivityEventListener) weakReference.get();
                 if (activityEventListener2 != null) {
@@ -217,7 +209,6 @@ public class UIManagerModuleWrapper implements ActivityProvider, InternalModule,
                 }
             }
 
-            @Override // com.facebook.react.bridge.ActivityEventListener
             public void onNewIntent(Intent intent) {
                 ActivityEventListener activityEventListener2 = (ActivityEventListener) weakReference.get();
                 if (activityEventListener2 != null) {
@@ -242,7 +233,7 @@ public class UIManagerModuleWrapper implements ActivityProvider, InternalModule,
     @Override // expo.modules.core.interfaces.JavaScriptContextProvider
     @OptIn(markerClass = {FrameworkAPI.class})
     public CallInvokerHolderImpl getJSCallInvokerHolder() {
-        return (CallInvokerHolderImpl) this.mReactContext.getCatalystInstance().getJSCallInvokerHolder();
+        return this.mReactContext.getCatalystInstance().getJSCallInvokerHolder();
     }
 
     @Override // expo.modules.core.interfaces.ActivityProvider

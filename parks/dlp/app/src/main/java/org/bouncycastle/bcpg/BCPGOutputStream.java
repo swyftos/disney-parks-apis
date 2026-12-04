@@ -1,13 +1,14 @@
 package org.bouncycastle.bcpg;
 
-import androidx.media3.extractor.p007ts.TsExtractor;
 import java.io.IOException;
 import java.io.OutputStream;
-import okhttp3.internal.p166ws.WebSocketProtocol;
+import okhttp3.internal.ws.WebSocketProtocol;
 import org.bouncycastle.asn1.cmc.BodyPartID;
+import org.bouncycastle.asn1.cmp.PKIFailureInfo;
+import org.bouncycastle.asn1.eac.CertificateHolderAuthorization;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class BCPGOutputStream extends OutputStream implements PacketTags, CompressionAlgorithmTags {
     OutputStream out;
     private byte[] partialBuffer;
@@ -36,8 +37,8 @@ public class BCPGOutputStream extends OutputStream implements PacketTags, Compre
             return;
         }
         writeHeader(i, false, true, 0L);
-        this.partialBufferLength = 65536;
-        this.partialBuffer = new byte[65536];
+        this.partialBufferLength = PKIFailureInfo.notAuthorized;
+        this.partialBuffer = new byte[PKIFailureInfo.notAuthorized];
         this.partialPower = 16;
         this.partialOffset = 0;
     }
@@ -79,7 +80,7 @@ public class BCPGOutputStream extends OutputStream implements PacketTags, Compre
             this.partialBuffer = null;
         }
         if (!z) {
-            write(i | 192);
+            write(i | CertificateHolderAuthorization.CVCA);
             if (z2) {
                 this.partialOffset = 0;
                 return;
@@ -97,9 +98,9 @@ public class BCPGOutputStream extends OutputStream implements PacketTags, Compre
                 write(i5);
             } else {
                 if (j <= WebSocketProtocol.PAYLOAD_SHORT_MAX) {
-                    i2 = i4 | TsExtractor.TS_STREAM_TYPE_AC3;
+                    i2 = i4 | 129;
                 } else {
-                    write(i4 | TsExtractor.TS_STREAM_TYPE_HDMV_DTS);
+                    write(i4 | 130);
                     write((byte) (j >> 24));
                     i2 = (byte) (j >> 16);
                 }
@@ -208,7 +209,7 @@ public class BCPGOutputStream extends OutputStream implements PacketTags, Compre
         bCPGObject.encode(this);
     }
 
-    void writePacket(int i, byte[] bArr, boolean z) throws IOException {
+    void writePacket(int i, byte[] bArr, boolean z) {
         writeHeader(i, z, false, bArr.length);
         write(bArr);
     }

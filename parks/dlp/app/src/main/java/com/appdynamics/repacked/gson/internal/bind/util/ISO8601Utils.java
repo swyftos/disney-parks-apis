@@ -1,16 +1,14 @@
 package com.appdynamics.repacked.gson.internal.bind.util;
 
-import com.disney.p026id.android.tracker.OneIDTracker;
+import ch.qos.logback.core.CoreConstants;
 import java.text.ParseException;
 import java.text.ParsePosition;
 import java.util.Date;
 import java.util.GregorianCalendar;
 import java.util.Locale;
 import java.util.TimeZone;
-import org.apache.commons.lang3.time.TimeZones;
-import org.bouncycastle.pqc.math.linearalgebra.Matrix;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ISO8601Utils {
     private static final TimeZone TIMEZONE_UTC = TimeZone.getTimeZone("UTC");
 
@@ -27,31 +25,35 @@ public class ISO8601Utils {
         gregorianCalendar.setTime(date);
         StringBuilder sb = new StringBuilder(19 + (z ? 4 : 0) + (timeZone.getRawOffset() == 0 ? 1 : 6));
         padInt(sb, gregorianCalendar.get(1), 4);
-        sb.append('-');
+        char c = CoreConstants.DASH_CHAR;
+        sb.append(CoreConstants.DASH_CHAR);
         padInt(sb, gregorianCalendar.get(2) + 1, 2);
-        sb.append('-');
+        sb.append(CoreConstants.DASH_CHAR);
         padInt(sb, gregorianCalendar.get(5), 2);
         sb.append('T');
         padInt(sb, gregorianCalendar.get(11), 2);
-        sb.append(':');
+        sb.append(CoreConstants.COLON_CHAR);
         padInt(sb, gregorianCalendar.get(12), 2);
-        sb.append(':');
+        sb.append(CoreConstants.COLON_CHAR);
         padInt(sb, gregorianCalendar.get(13), 2);
         if (z) {
-            sb.append('.');
+            sb.append(CoreConstants.DOT);
             padInt(sb, gregorianCalendar.get(14), 3);
         }
         int offset = timeZone.getOffset(gregorianCalendar.getTimeInMillis());
         if (offset != 0) {
-            int i = offset / OneIDTracker.CONTEXT_TIMEOUT_MILLI_SEC;
+            int i = offset / 60000;
             int iAbs = Math.abs(i / 60);
             int iAbs2 = Math.abs(i % 60);
-            sb.append(offset >= 0 ? '+' : '-');
+            if (offset >= 0) {
+                c = '+';
+            }
+            sb.append(c);
             padInt(sb, iAbs, 2);
-            sb.append(':');
+            sb.append(CoreConstants.COLON_CHAR);
             padInt(sb, iAbs2, 2);
         } else {
-            sb.append(Matrix.MATRIX_TYPE_ZERO);
+            sb.append('Z');
         }
         return sb.toString();
     }
@@ -69,12 +71,12 @@ public class ISO8601Utils {
             int index = parsePosition.getIndex();
             int i5 = index + 4;
             int i6 = parseInt(str, index, i5);
-            if (checkOffset(str, i5, '-')) {
+            if (checkOffset(str, i5, CoreConstants.DASH_CHAR)) {
                 i5 = index + 5;
             }
             int i7 = i5 + 2;
             int i8 = parseInt(str, i5, i7);
-            if (checkOffset(str, i7, '-')) {
+            if (checkOffset(str, i7, CoreConstants.DASH_CHAR)) {
                 i7 = i5 + 3;
             }
             int i9 = i7 + 2;
@@ -89,12 +91,12 @@ public class ISO8601Utils {
             if (zCheckOffset) {
                 int i11 = i7 + 5;
                 int i12 = parseInt(str, i7 + 3, i11);
-                if (checkOffset(str, i11, ':')) {
+                if (checkOffset(str, i11, CoreConstants.COLON_CHAR)) {
                     i11 = i7 + 6;
                 }
                 int i13 = i11 + 2;
                 int i14 = parseInt(str, i11, i13);
-                if (checkOffset(str, i13, ':')) {
+                if (checkOffset(str, i13, CoreConstants.COLON_CHAR)) {
                     i13 = i11 + 3;
                 }
                 if (str.length() <= i13 || (cCharAt = str.charAt(i13)) == 'Z' || cCharAt == '+' || cCharAt == '-') {
@@ -109,7 +111,7 @@ public class ISO8601Utils {
                     if (i4 > 59 && i4 < 63) {
                         i4 = 59;
                     }
-                    if (checkOffset(str, i15, '.')) {
+                    if (checkOffset(str, i15, CoreConstants.DOT)) {
                         int i16 = i13 + 3;
                         int iIndexOfNonDigit = indexOfNonDigit(str, i13 + 4);
                         int iMin = Math.min(iIndexOfNonDigit, i13 + 6);
@@ -156,7 +158,7 @@ public class ISO8601Utils {
                 if ("+0000".equals(strSubstring) || "+00:00".equals(strSubstring)) {
                     timeZone = TIMEZONE_UTC;
                 } else {
-                    String str3 = TimeZones.GMT_ID + strSubstring;
+                    String str3 = "GMT" + strSubstring;
                     TimeZone timeZone2 = TimeZone.getTimeZone(str3);
                     String id = timeZone2.getID();
                     if (!id.equals(str3) && !id.replace(":", "").equals(str3)) {
@@ -180,7 +182,7 @@ public class ISO8601Utils {
             if (str == null) {
                 str2 = null;
             } else {
-                str2 = '\"' + str + '\"';
+                str2 = CoreConstants.DOUBLE_QUOTE_CHAR + str + CoreConstants.DOUBLE_QUOTE_CHAR;
             }
             String message = e.getMessage();
             if (message == null || message.isEmpty()) {

@@ -3,7 +3,7 @@ package com.bumptech.glide.integration.webp.decoder;
 import com.bumptech.glide.load.engine.Initializable;
 import com.bumptech.glide.load.resource.drawable.DrawableResource;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class WebpDrawableResource extends DrawableResource<WebpDrawable> implements Initializable {
     public WebpDrawableResource(WebpDrawable webpDrawable) {
         super(webpDrawable);

@@ -1,30 +1,30 @@
 package com.google.firebase.installations.interop;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class R {
 
     public static final class attr {
         public static int alpha = 0x7f04003d;
         public static int coordinatorLayoutStyle = 0x7f040179;
-        public static int font = 0x7f040240;
-        public static int fontProviderAuthority = 0x7f040242;
-        public static int fontProviderCerts = 0x7f040243;
-        public static int fontProviderFetchStrategy = 0x7f040245;
-        public static int fontProviderFetchTimeout = 0x7f040246;
-        public static int fontProviderPackage = 0x7f040247;
-        public static int fontProviderQuery = 0x7f040248;
-        public static int fontStyle = 0x7f04024a;
-        public static int fontVariationSettings = 0x7f04024b;
-        public static int fontWeight = 0x7f04024c;
-        public static int keylines = 0x7f0402b8;
-        public static int layout_anchor = 0x7f0402c8;
-        public static int layout_anchorGravity = 0x7f0402c9;
-        public static int layout_behavior = 0x7f0402ca;
-        public static int layout_dodgeInsetEdges = 0x7f0402fb;
-        public static int layout_insetEdge = 0x7f040305;
-        public static int layout_keyline = 0x7f040306;
-        public static int statusBarBackground = 0x7f0404c8;
-        public static int ttcIndex = 0x7f0405a0;
+        public static int font = 0x7f04023f;
+        public static int fontProviderAuthority = 0x7f040241;
+        public static int fontProviderCerts = 0x7f040242;
+        public static int fontProviderFetchStrategy = 0x7f040244;
+        public static int fontProviderFetchTimeout = 0x7f040245;
+        public static int fontProviderPackage = 0x7f040246;
+        public static int fontProviderQuery = 0x7f040247;
+        public static int fontStyle = 0x7f040249;
+        public static int fontVariationSettings = 0x7f04024a;
+        public static int fontWeight = 0x7f04024b;
+        public static int keylines = 0x7f0402b7;
+        public static int layout_anchor = 0x7f0402c7;
+        public static int layout_anchorGravity = 0x7f0402c8;
+        public static int layout_behavior = 0x7f0402c9;
+        public static int layout_dodgeInsetEdges = 0x7f0402fa;
+        public static int layout_insetEdge = 0x7f040304;
+        public static int layout_keyline = 0x7f040305;
+        public static int statusBarBackground = 0x7f0404c7;
+        public static int ttcIndex = 0x7f04059e;
     }
 
     public static final class color {
@@ -84,32 +84,32 @@ public final class R {
         public static int blocking = 0x7f0a0077;
         public static int bottom = 0x7f0a0079;
         public static int chronometer = 0x7f0a009a;
-        public static int end = 0x7f0a0120;
-        public static int forever = 0x7f0a0183;
-        public static int icon = 0x7f0a019c;
-        public static int icon_group = 0x7f0a019f;
-        public static int info = 0x7f0a01a8;
-        public static int italic = 0x7f0a01ad;
-        public static int left = 0x7f0a01b5;
-        public static int line1 = 0x7f0a01b9;
-        public static int line3 = 0x7f0a01ba;
-        public static int none = 0x7f0a021e;
-        public static int normal = 0x7f0a021f;
-        public static int notification_background = 0x7f0a0221;
-        public static int notification_main_column = 0x7f0a0222;
-        public static int notification_main_column_container = 0x7f0a0223;
-        public static int right = 0x7f0a0261;
-        public static int right_icon = 0x7f0a0263;
-        public static int right_side = 0x7f0a0264;
-        public static int start = 0x7f0a02b2;
-        public static int tag_transition_group = 0x7f0a02cd;
-        public static int tag_unhandled_key_event_manager = 0x7f0a02ce;
-        public static int tag_unhandled_key_listeners = 0x7f0a02cf;
-        public static int text = 0x7f0a02d4;
-        public static int text2 = 0x7f0a02d5;
-        public static int time = 0x7f0a02e8;
-        public static int title = 0x7f0a02e9;
-        public static int top = 0x7f0a02ee;
+        public static int end = 0x7f0a011f;
+        public static int forever = 0x7f0a0182;
+        public static int icon = 0x7f0a019b;
+        public static int icon_group = 0x7f0a019e;
+        public static int info = 0x7f0a01a7;
+        public static int italic = 0x7f0a01ac;
+        public static int left = 0x7f0a01b4;
+        public static int line1 = 0x7f0a01b8;
+        public static int line3 = 0x7f0a01b9;
+        public static int none = 0x7f0a021d;
+        public static int normal = 0x7f0a021e;
+        public static int notification_background = 0x7f0a0220;
+        public static int notification_main_column = 0x7f0a0221;
+        public static int notification_main_column_container = 0x7f0a0222;
+        public static int right = 0x7f0a0260;
+        public static int right_icon = 0x7f0a0262;
+        public static int right_side = 0x7f0a0263;
+        public static int start = 0x7f0a02b1;
+        public static int tag_transition_group = 0x7f0a02cc;
+        public static int tag_unhandled_key_event_manager = 0x7f0a02cd;
+        public static int tag_unhandled_key_listeners = 0x7f0a02ce;
+        public static int text = 0x7f0a02d3;
+        public static int text2 = 0x7f0a02d4;
+        public static int time = 0x7f0a02e7;
+        public static int title = 0x7f0a02e8;
+        public static int top = 0x7f0a02ed;
     }
 
     public static final class integer {
@@ -189,11 +189,11 @@ public final class R {
         public static int GradientColor_android_startY = 0x00000009;
         public static int GradientColor_android_tileMode = 0x00000006;
         public static int GradientColor_android_type = 0x00000002;
-        public static int[] ColorStateListItem = {android.R.attr.color, android.R.attr.alpha, android.R.attr.lStar, 2130968637, 2130969273};
-        public static int[] CoordinatorLayout = {2130969272, 2130969800};
-        public static int[] CoordinatorLayout_Layout = {android.R.attr.layout_gravity, 2130969288, 2130969289, 2130969290, 2130969339, 2130969349, 2130969350};
-        public static int[] FontFamily = {2130969154, 2130969155, 2130969156, 2130969157, 2130969158, 2130969159, 2130969160, 2130969161};
-        public static int[] FontFamilyFont = {android.R.attr.font, android.R.attr.fontWeight, android.R.attr.fontStyle, android.R.attr.ttcIndex, android.R.attr.fontVariationSettings, 2130969152, 2130969162, 2130969163, 2130969164, 2130970016};
+        public static int[] ColorStateListItem = {android.R.attr.color, android.R.attr.alpha, android.R.attr.lStar, 2130968637, 2130969272};
+        public static int[] CoordinatorLayout = {2130969271, 2130969799};
+        public static int[] CoordinatorLayout_Layout = {android.R.attr.layout_gravity, 2130969287, 2130969288, 2130969289, 2130969338, 2130969348, 2130969349};
+        public static int[] FontFamily = {2130969153, 2130969154, 2130969155, 2130969156, 2130969157, 2130969158, 2130969159, 2130969160};
+        public static int[] FontFamilyFont = {android.R.attr.font, android.R.attr.fontWeight, android.R.attr.fontStyle, android.R.attr.ttcIndex, android.R.attr.fontVariationSettings, 2130969151, 2130969161, 2130969162, 2130969163, 2130970014};
         public static int[] GradientColor = {android.R.attr.startColor, android.R.attr.endColor, android.R.attr.type, android.R.attr.centerX, android.R.attr.centerY, android.R.attr.gradientRadius, android.R.attr.tileMode, android.R.attr.centerColor, android.R.attr.startX, android.R.attr.startY, android.R.attr.endX, android.R.attr.endY};
         public static int[] GradientColorItem = {android.R.attr.color, android.R.attr.offset};
     }

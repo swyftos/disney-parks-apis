@@ -1,6 +1,5 @@
 package com.fasterxml.jackson.databind.util;
 
-import ch.qos.logback.core.CoreConstants;
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.core.JsonpCharacterEscapes;
 import com.fasterxml.jackson.databind.BeanProperty;
@@ -10,7 +9,7 @@ import com.fasterxml.jackson.databind.SerializerProvider;
 import com.fasterxml.jackson.databind.jsontype.TypeSerializer;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class JSONPObject implements JsonSerializable {
     protected final String _function;
     protected final JavaType _serializationType;
@@ -34,7 +33,7 @@ public class JSONPObject implements JsonSerializable {
     @Override // com.fasterxml.jackson.databind.JsonSerializable
     public void serialize(JsonGenerator jsonGenerator, SerializerProvider serializerProvider) throws IOException {
         jsonGenerator.writeRaw(this._function);
-        jsonGenerator.writeRaw(CoreConstants.LEFT_PARENTHESIS_CHAR);
+        jsonGenerator.writeRaw('(');
         if (this._value == null) {
             serializerProvider.defaultSerializeNull(jsonGenerator);
         } else {
@@ -59,7 +58,7 @@ public class JSONPObject implements JsonSerializable {
                 throw th;
             }
         }
-        jsonGenerator.writeRaw(CoreConstants.RIGHT_PARENTHESIS_CHAR);
+        jsonGenerator.writeRaw(')');
     }
 
     public String getFunction() {

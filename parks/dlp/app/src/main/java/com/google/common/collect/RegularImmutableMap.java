@@ -3,13 +3,13 @@ package com.google.common.collect;
 import com.google.common.annotations.GwtIncompatible;
 import com.google.common.annotations.J2ktIncompatible;
 import com.google.common.base.Preconditions;
+import com.google.common.primitives.UnsignedBytes;
 import java.util.AbstractMap;
 import java.util.Arrays;
 import java.util.Map;
 import java.util.Objects;
-import kotlin.UShort;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class RegularImmutableMap extends ImmutableMap {
     static final ImmutableMap EMPTY = new RegularImmutableMap(null, new Object[0], 0);
 
@@ -85,7 +85,7 @@ final class RegularImmutableMap extends ImmutableMap {
                 int iSmear = Hashing.smear(obj3.hashCode());
                 while (true) {
                     int i10 = iSmear & i4;
-                    int i11 = bArr[i10] & 255;
+                    int i11 = bArr[i10] & UnsignedBytes.MAX_VALUE;
                     if (i11 == 255) {
                         bArr[i10] = (byte) i9;
                         if (i6 < i7) {
@@ -123,7 +123,7 @@ final class RegularImmutableMap extends ImmutableMap {
                 int iSmear2 = Hashing.smear(obj6.hashCode());
                 while (true) {
                     int i17 = iSmear2 & i4;
-                    int i18 = sArr[i17] & UShort.MAX_VALUE;
+                    int i18 = sArr[i17] & 65535;
                     if (i18 == 65535) {
                         sArr[i17] = (short) i16;
                         if (i13 < i14) {
@@ -239,7 +239,7 @@ final class RegularImmutableMap extends ImmutableMap {
             int iSmear = Hashing.smear(obj2.hashCode());
             while (true) {
                 int i3 = iSmear & length;
-                int i4 = bArr[i3] & 255;
+                int i4 = bArr[i3] & UnsignedBytes.MAX_VALUE;
                 if (i4 == 255) {
                     return null;
                 }
@@ -254,7 +254,7 @@ final class RegularImmutableMap extends ImmutableMap {
             int iSmear2 = Hashing.smear(obj2.hashCode());
             while (true) {
                 int i5 = iSmear2 & length2;
-                int i6 = sArr[i5] & UShort.MAX_VALUE;
+                int i6 = sArr[i5] & 65535;
                 if (i6 == 65535) {
                     return null;
                 }

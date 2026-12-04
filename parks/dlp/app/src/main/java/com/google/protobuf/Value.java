@@ -1,11 +1,10 @@
 package com.google.protobuf;
 
-import androidx.camera.video.AudioStats;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class Value extends GeneratedMessageLite<Value, Builder> implements ValueOrBuilder {
     public static final int BOOL_VALUE_FIELD_NUMBER = 4;
     private static final Value DEFAULT_INSTANCE;
@@ -127,7 +126,10 @@ public final class Value extends GeneratedMessageLite<Value, Builder> implements
 
     @Override // com.google.protobuf.ValueOrBuilder
     public double getNumberValue() {
-        return this.kindCase_ == 2 ? ((Double) this.kind_).doubleValue() : AudioStats.AUDIO_AMPLITUDE_NONE;
+        if (this.kindCase_ == 2) {
+            return ((Double) this.kind_).doubleValue();
+        }
+        return 0.0d;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -352,7 +354,7 @@ public final class Value extends GeneratedMessageLite<Value, Builder> implements
     }
 
     public static final class Builder extends GeneratedMessageLite.Builder<Value, Builder> implements ValueOrBuilder {
-        /* synthetic */ Builder(C43541 c43541) {
+        /* synthetic */ Builder(AnonymousClass1 anonymousClass1) {
             this();
         }
 
@@ -550,41 +552,39 @@ public final class Value extends GeneratedMessageLite<Value, Builder> implements
         }
     }
 
-    /* JADX INFO: renamed from: com.google.protobuf.Value$1 */
-    static /* synthetic */ class C43541 {
-
-        /* JADX INFO: renamed from: $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke */
-        static final /* synthetic */ int[] f3611xa1df5c61;
+    /* JADX INFO: renamed from: com.google.protobuf.Value$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
+        static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke;
 
         static {
             int[] iArr = new int[GeneratedMessageLite.MethodToInvoke.values().length];
-            f3611xa1df5c61 = iArr;
+            $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke = iArr;
             try {
                 iArr[GeneratedMessageLite.MethodToInvoke.NEW_MUTABLE_INSTANCE.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f3611xa1df5c61[GeneratedMessageLite.MethodToInvoke.NEW_BUILDER.ordinal()] = 2;
+                $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[GeneratedMessageLite.MethodToInvoke.NEW_BUILDER.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                f3611xa1df5c61[GeneratedMessageLite.MethodToInvoke.BUILD_MESSAGE_INFO.ordinal()] = 3;
+                $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[GeneratedMessageLite.MethodToInvoke.BUILD_MESSAGE_INFO.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
             try {
-                f3611xa1df5c61[GeneratedMessageLite.MethodToInvoke.GET_DEFAULT_INSTANCE.ordinal()] = 4;
+                $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[GeneratedMessageLite.MethodToInvoke.GET_DEFAULT_INSTANCE.ordinal()] = 4;
             } catch (NoSuchFieldError unused4) {
             }
             try {
-                f3611xa1df5c61[GeneratedMessageLite.MethodToInvoke.GET_PARSER.ordinal()] = 5;
+                $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[GeneratedMessageLite.MethodToInvoke.GET_PARSER.ordinal()] = 5;
             } catch (NoSuchFieldError unused5) {
             }
             try {
-                f3611xa1df5c61[GeneratedMessageLite.MethodToInvoke.GET_MEMOIZED_IS_INITIALIZED.ordinal()] = 6;
+                $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[GeneratedMessageLite.MethodToInvoke.GET_MEMOIZED_IS_INITIALIZED.ordinal()] = 6;
             } catch (NoSuchFieldError unused6) {
             }
             try {
-                f3611xa1df5c61[GeneratedMessageLite.MethodToInvoke.SET_MEMOIZED_IS_INITIALIZED.ordinal()] = 7;
+                $SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[GeneratedMessageLite.MethodToInvoke.SET_MEMOIZED_IS_INITIALIZED.ordinal()] = 7;
             } catch (NoSuchFieldError unused7) {
             }
         }
@@ -592,13 +592,13 @@ public final class Value extends GeneratedMessageLite<Value, Builder> implements
 
     @Override // com.google.protobuf.GeneratedMessageLite
     protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke methodToInvoke, Object obj, Object obj2) {
-        int i = C43541.f3611xa1df5c61[methodToInvoke.ordinal()];
-        C43541 c43541 = null;
+        int i = AnonymousClass1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[methodToInvoke.ordinal()];
+        AnonymousClass1 anonymousClass1 = null;
         switch (i) {
             case 1:
                 return new Value();
             case 2:
-                return new Builder(c43541);
+                return new Builder(anonymousClass1);
             case 3:
                 return GeneratedMessageLite.newMessageInfo(DEFAULT_INSTANCE, "\u0000\u0006\u0001\u0000\u0001\u0006\u0006\u0000\u0000\u0000\u0001?\u0000\u00023\u0000\u0003Ȼ\u0000\u0004:\u0000\u0005<\u0000\u0006<\u0000", new Object[]{"kind_", "kindCase_", Struct.class, ListValue.class});
             case 4:

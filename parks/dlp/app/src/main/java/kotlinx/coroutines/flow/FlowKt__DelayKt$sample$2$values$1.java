@@ -8,8 +8,9 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.channels.ProducerScope;
 import kotlinx.coroutines.flow.internal.NullSurrogateKt;
+import org.bouncycastle.asn1.cmp.PKIFailureInfo;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class FlowKt__DelayKt$sample$2$values$1 extends SuspendLambda implements Function2 {
     final /* synthetic */ Flow $this_sample;
     private /* synthetic */ Object L$0;
@@ -21,23 +22,21 @@ final class FlowKt__DelayKt$sample$2$values$1 extends SuspendLambda implements F
         this.$this_sample = flow;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Continuation create(Object obj, Continuation continuation) {
         FlowKt__DelayKt$sample$2$values$1 flowKt__DelayKt$sample$2$values$1 = new FlowKt__DelayKt$sample$2$values$1(this.$this_sample, continuation);
         flowKt__DelayKt$sample$2$values$1.L$0 = obj;
         return flowKt__DelayKt$sample$2$values$1;
     }
 
-    @Override // kotlin.jvm.functions.Function2
     public final Object invoke(ProducerScope producerScope, Continuation continuation) {
-        return ((FlowKt__DelayKt$sample$2$values$1) create(producerScope, continuation)).invokeSuspend(Unit.INSTANCE);
+        return create(producerScope, continuation).invokeSuspend(Unit.INSTANCE);
     }
 
-    /* JADX INFO: renamed from: kotlinx.coroutines.flow.FlowKt__DelayKt$sample$2$values$1$1 */
-    static final class C73501 implements FlowCollector {
+    /* JADX INFO: renamed from: kotlinx.coroutines.flow.FlowKt__DelayKt$sample$2$values$1$1, reason: invalid class name */
+    static final class AnonymousClass1 implements FlowCollector {
         final /* synthetic */ ProducerScope $$this$produce;
 
-        C73501(ProducerScope producerScope) {
+        AnonymousClass1(ProducerScope producerScope) {
             this.$$this$produce = producerScope;
         }
 
@@ -48,8 +47,8 @@ final class FlowKt__DelayKt$sample$2$values$1 extends SuspendLambda implements F
             if (continuation instanceof FlowKt__DelayKt$sample$2$values$1$1$emit$1) {
                 flowKt__DelayKt$sample$2$values$1$1$emit$1 = (FlowKt__DelayKt$sample$2$values$1$1$emit$1) continuation;
                 int i = flowKt__DelayKt$sample$2$values$1$1$emit$1.label;
-                if ((i & Integer.MIN_VALUE) != 0) {
-                    flowKt__DelayKt$sample$2$values$1$1$emit$1.label = i - Integer.MIN_VALUE;
+                if ((i & PKIFailureInfo.systemUnavail) != 0) {
+                    flowKt__DelayKt$sample$2$values$1$1$emit$1.label = i - PKIFailureInfo.systemUnavail;
                 } else {
                     flowKt__DelayKt$sample$2$values$1$1$emit$1 = new FlowKt__DelayKt$sample$2$values$1$1$emit$1(this, continuation);
                 }
@@ -79,7 +78,6 @@ final class FlowKt__DelayKt$sample$2$values$1 extends SuspendLambda implements F
         }
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
@@ -87,9 +85,9 @@ final class FlowKt__DelayKt$sample$2$values$1 extends SuspendLambda implements F
             ResultKt.throwOnFailure(obj);
             ProducerScope producerScope = (ProducerScope) this.L$0;
             Flow flow = this.$this_sample;
-            C73501 c73501 = new C73501(producerScope);
+            AnonymousClass1 anonymousClass1 = new AnonymousClass1(producerScope);
             this.label = 1;
-            if (flow.collect(c73501, this) == coroutine_suspended) {
+            if (flow.collect(anonymousClass1, this) == coroutine_suspended) {
                 return coroutine_suspended;
             }
         } else {

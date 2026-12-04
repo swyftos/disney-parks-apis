@@ -1,11 +1,12 @@
 package ch.qos.logback.core.rolling.helper;
 
+import ch.qos.logback.core.CoreConstants;
 import java.io.File;
 import java.io.FilenameFilter;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class FileFilterUtil {
     public static String afterLastSlash(String str) {
         int iLastIndexOf = str.lastIndexOf(47);
@@ -46,6 +47,6 @@ public class FileFilterUtil {
     }
 
     public static String slashify(String str) {
-        return str.replace('\\', '/');
+        return str.replace(CoreConstants.ESCAPE_CHAR, '/');
     }
 }

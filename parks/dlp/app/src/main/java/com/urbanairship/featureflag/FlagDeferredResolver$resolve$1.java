@@ -4,8 +4,9 @@ import kotlin.Result;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
+import kotlin.jvm.internal.IntCompanionObject;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class FlagDeferredResolver$resolve$1 extends ContinuationImpl {
     int label;
     /* synthetic */ Object result;
@@ -20,8 +21,8 @@ final class FlagDeferredResolver$resolve$1 extends ContinuationImpl {
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         this.result = obj;
-        this.label |= Integer.MIN_VALUE;
-        Object objM5111resolve0E7RQCE = this.this$0.m5111resolve0E7RQCE(null, null, this);
-        return objM5111resolve0E7RQCE == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objM5111resolve0E7RQCE : Result.m5276boximpl(objM5111resolve0E7RQCE);
+        this.label |= IntCompanionObject.MIN_VALUE;
+        Object objM42resolve0E7RQCE = this.this$0.m42resolve0E7RQCE(null, null, this);
+        return objM42resolve0E7RQCE == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objM42resolve0E7RQCE : Result.m215boximpl(objM42resolve0E7RQCE);
     }
 }

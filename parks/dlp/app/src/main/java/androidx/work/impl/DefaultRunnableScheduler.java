@@ -7,7 +7,7 @@ import androidx.annotation.RestrictTo;
 import androidx.core.os.HandlerCompat;
 import androidx.work.RunnableScheduler;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class DefaultRunnableScheduler implements RunnableScheduler {
     private final Handler mHandler = HandlerCompat.createAsync(Looper.getMainLooper());

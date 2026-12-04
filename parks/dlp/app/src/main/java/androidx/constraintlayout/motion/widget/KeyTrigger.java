@@ -12,15 +12,12 @@ import androidx.constraintlayout.core.motion.utils.TypedValues;
 import androidx.constraintlayout.motion.utils.ViewSpline;
 import androidx.constraintlayout.widget.ConstraintAttribute;
 import androidx.constraintlayout.widget.R;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.google.common.base.Ascii;
 import java.lang.reflect.Method;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class KeyTrigger extends Key {
     public static final String CROSS = "CROSS";
     public static final int KEY_TYPE = 5;
@@ -94,108 +91,44 @@ public class KeyTrigger extends Key {
         Loader.read(this, context.obtainStyledAttributes(attributeSet, R.styleable.KeyTrigger), context);
     }
 
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
     @Override // androidx.constraintlayout.motion.widget.Key
     public void setValue(String str, Object obj) {
         str.hashCode();
-        byte b = -1;
-        switch (str.hashCode()) {
-            case -1594793529:
-                if (str.equals("positiveCross")) {
-                    b = 0;
-                }
-                break;
-            case -966421266:
-                if (str.equals("viewTransitionOnPositiveCross")) {
-                    b = 1;
-                }
-                break;
-            case -786670827:
-                if (str.equals("triggerCollisionId")) {
-                    b = 2;
-                }
-                break;
-            case -648752941:
-                if (str.equals("triggerID")) {
-                    b = 3;
-                }
-                break;
-            case -638126837:
-                if (str.equals("negativeCross")) {
-                    b = 4;
-                }
-                break;
-            case -76025313:
-                if (str.equals("triggerCollisionView")) {
-                    b = 5;
-                }
-                break;
-            case -9754574:
-                if (str.equals("viewTransitionOnNegativeCross")) {
-                    b = 6;
-                }
-                break;
-            case 64397344:
-                if (str.equals("CROSS")) {
-                    b = 7;
-                }
-                break;
-            case 364489912:
-                if (str.equals("triggerSlack")) {
-                    b = 8;
-                }
-                break;
-            case 1301930599:
-                if (str.equals("viewTransitionOnCross")) {
-                    b = 9;
-                }
-                break;
-            case 1401391082:
-                if (str.equals("postLayout")) {
-                    b = 10;
-                }
-                break;
-            case 1535404999:
-                if (str.equals("triggerReceiver")) {
-                    b = Ascii.f3535VT;
-                }
-                break;
-        }
-        switch (b) {
-            case 0:
+        switch (str) {
+            case "positiveCross":
                 this.mPositiveCross = obj.toString();
                 break;
-            case 1:
+            case "viewTransitionOnPositiveCross":
                 this.mViewTransitionOnPositiveCross = toInt(obj);
                 break;
-            case 2:
+            case "triggerCollisionId":
                 this.mTriggerCollisionId = toInt(obj);
                 break;
-            case 3:
+            case "triggerID":
                 this.mTriggerID = toInt(obj);
                 break;
-            case 4:
+            case "negativeCross":
                 this.mNegativeCross = obj.toString();
                 break;
-            case 5:
+            case "triggerCollisionView":
                 this.mTriggerCollisionView = (View) obj;
                 break;
-            case 6:
+            case "viewTransitionOnNegativeCross":
                 this.mViewTransitionOnNegativeCross = toInt(obj);
                 break;
-            case 7:
+            case "CROSS":
                 this.mCross = obj.toString();
                 break;
-            case 8:
+            case "triggerSlack":
                 this.mTriggerSlack = toFloat(obj);
                 break;
-            case 9:
+            case "viewTransitionOnCross":
                 this.mViewTransitionOnCross = toInt(obj);
                 break;
-            case 10:
+            case "postLayout":
                 this.mPostLayout = toBoolean(obj);
                 break;
-            case 11:
+            case "triggerReceiver":
                 this.mTriggerReceiver = toInt(obj);
                 break;
         }
@@ -270,21 +203,21 @@ public class KeyTrigger extends Key {
         } else {
             if (this.mFireCrossReset) {
                 float f6 = this.mFireThreshold;
-                if ((f - f6) * (this.mFireLastPos - f6) < BitmapDescriptorFactory.HUE_RED) {
+                if ((f - f6) * (this.mFireLastPos - f6) < 0.0f) {
                     this.mFireCrossReset = false;
                     z = true;
                 }
                 if (this.mFireNegativeReset) {
                     f4 = this.mFireThreshold;
                     f5 = f - f4;
-                    if ((this.mFireLastPos - f4) * f5 >= BitmapDescriptorFactory.HUE_RED && f5 < BitmapDescriptorFactory.HUE_RED) {
+                    if ((this.mFireLastPos - f4) * f5 >= 0.0f && f5 < 0.0f) {
                         this.mFireNegativeReset = false;
                         z2 = true;
                     }
                     if (this.mFirePositiveReset) {
                         f2 = this.mFireThreshold;
                         f3 = f - f2;
-                        if ((this.mFireLastPos - f2) * f3 < BitmapDescriptorFactory.HUE_RED || f3 <= BitmapDescriptorFactory.HUE_RED) {
+                        if ((this.mFireLastPos - f2) * f3 < 0.0f || f3 <= 0.0f) {
                             z5 = false;
                         } else {
                             this.mFirePositiveReset = false;
@@ -304,7 +237,7 @@ public class KeyTrigger extends Key {
                 if (this.mFirePositiveReset) {
                     f2 = this.mFireThreshold;
                     f3 = f - f2;
-                    if ((this.mFireLastPos - f2) * f3 < BitmapDescriptorFactory.HUE_RED) {
+                    if ((this.mFireLastPos - f2) * f3 < 0.0f) {
                         z5 = false;
                     } else {
                         z5 = false;
@@ -324,12 +257,12 @@ public class KeyTrigger extends Key {
             if (this.mFireNegativeReset) {
                 f4 = this.mFireThreshold;
                 f5 = f - f4;
-                if ((this.mFireLastPos - f4) * f5 >= BitmapDescriptorFactory.HUE_RED) {
+                if ((this.mFireLastPos - f4) * f5 >= 0.0f) {
                 }
                 if (this.mFirePositiveReset) {
                     f2 = this.mFireThreshold;
                     f3 = f - f2;
-                    if ((this.mFireLastPos - f2) * f3 < BitmapDescriptorFactory.HUE_RED) {
+                    if ((this.mFireLastPos - f2) * f3 < 0.0f) {
                         z5 = false;
                     } else {
                         z5 = false;
@@ -349,7 +282,7 @@ public class KeyTrigger extends Key {
             if (this.mFirePositiveReset) {
                 f2 = this.mFireThreshold;
                 f3 = f - f2;
-                if ((this.mFireLastPos - f2) * f3 < BitmapDescriptorFactory.HUE_RED) {
+                if ((this.mFireLastPos - f2) * f3 < 0.0f) {
                     z5 = false;
                 } else {
                     z5 = false;
@@ -402,7 +335,7 @@ public class KeyTrigger extends Key {
         if (str == null) {
             return;
         }
-        if (str.startsWith(InstructionFileId.DOT)) {
+        if (str.startsWith(".")) {
             fireCustom(str, view);
             return;
         }
@@ -560,7 +493,7 @@ public class KeyTrigger extends Key {
 
     @Override // androidx.constraintlayout.motion.widget.Key
     /* JADX INFO: renamed from: clone */
-    public Key mo2366clone() {
+    public Key mo219clone() {
         return new KeyTrigger().copy(this);
     }
 }

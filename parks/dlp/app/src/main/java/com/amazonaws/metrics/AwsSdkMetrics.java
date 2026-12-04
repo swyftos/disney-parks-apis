@@ -15,7 +15,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public enum AwsSdkMetrics {
     ;
 
@@ -39,9 +39,7 @@ public enum AwsSdkMetrics {
     private static volatile String hostMetricName;
     private static volatile String jvmMetricName;
     private static volatile boolean machineMetricsExcluded;
-
-    /* JADX INFO: renamed from: mc */
-    private static volatile MetricCollector f340mc;
+    private static volatile MetricCollector mc;
     private static volatile String metricNameSpace;
     private static volatile Integer metricQueueSize;
     private static volatile boolean perHostMetricsIncluded;
@@ -113,29 +111,29 @@ public enum AwsSdkMetrics {
     }
 
     public static <T extends RequestMetricCollector> T getRequestMetricCollector() {
-        if (f340mc == null && isDefaultMetricsEnabled()) {
+        if (mc == null && isDefaultMetricsEnabled()) {
             enableDefaultMetrics();
         }
-        return f340mc == null ? (T) RequestMetricCollector.NONE : (T) f340mc.getRequestMetricCollector();
+        return mc == null ? (T) RequestMetricCollector.NONE : (T) mc.getRequestMetricCollector();
     }
 
     public static <T extends ServiceMetricCollector> T getServiceMetricCollector() {
-        if (f340mc == null && isDefaultMetricsEnabled()) {
+        if (mc == null && isDefaultMetricsEnabled()) {
             enableDefaultMetrics();
         }
-        return f340mc == null ? (T) ServiceMetricCollector.NONE : (T) f340mc.getServiceMetricCollector();
+        return mc == null ? (T) ServiceMetricCollector.NONE : (T) mc.getServiceMetricCollector();
     }
 
     public static <T extends MetricCollector> T getMetricCollector() {
-        if (f340mc == null && isDefaultMetricsEnabled()) {
+        if (mc == null && isDefaultMetricsEnabled()) {
             enableDefaultMetrics();
         }
-        return f340mc == null ? (T) MetricCollector.NONE : (T) f340mc;
+        return mc == null ? (T) MetricCollector.NONE : (T) mc;
     }
 
     public static synchronized void setMetricCollector(MetricCollector metricCollector) {
-        MetricCollector metricCollector2 = f340mc;
-        f340mc = metricCollector;
+        MetricCollector metricCollector2 = mc;
+        mc = metricCollector;
         if (metricCollector2 != null) {
             metricCollector2.stop();
         }
@@ -162,7 +160,7 @@ public enum AwsSdkMetrics {
     }
 
     public static boolean isMetricsEnabled() {
-        MetricCollector metricCollector = f340mc;
+        MetricCollector metricCollector = mc;
         return metricCollector != null && metricCollector.isEnabled();
     }
 
@@ -184,7 +182,7 @@ public enum AwsSdkMetrics {
 
     public static synchronized boolean enableDefaultMetrics() {
         try {
-            if (f340mc == null || !f340mc.isEnabled()) {
+            if (mc == null || !mc.isEnabled()) {
                 if (dirtyEnabling) {
                     throw new IllegalStateException("Reentrancy is not allowed");
                 }

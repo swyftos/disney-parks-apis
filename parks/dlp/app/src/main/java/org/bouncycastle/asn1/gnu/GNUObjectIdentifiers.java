@@ -2,7 +2,7 @@ package org.bouncycastle.asn1.gnu;
 
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface GNUObjectIdentifiers {
     public static final ASN1ObjectIdentifier Ed25519;
     public static final ASN1ObjectIdentifier ellipticCurve;

@@ -4,7 +4,6 @@ import android.app.Activity;
 import android.content.Context;
 import androidx.annotation.NonNull;
 import androidx.annotation.VisibleForTesting;
-import androidx.media3.common.C0740C;
 import com.microsoft.appcenter.AbstractAppCenterService;
 import com.microsoft.appcenter.AppCenter;
 import com.microsoft.appcenter.Flags;
@@ -36,7 +35,7 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class Analytics extends AbstractAppCenterService {
     public static final String LOG_TAG = "AppCenterAnalytics";
     private static Analytics sInstance;
@@ -62,7 +61,7 @@ public class Analytics extends AbstractAppCenterService {
         HashMap map = new HashMap();
         this.mFactories = map;
         map.put(StartSessionLog.TYPE, new StartSessionLogFactory());
-        map.put("page", new PageLogFactory());
+        map.put(PageLog.TYPE, new PageLogFactory());
         map.put("event", new EventLogFactory());
         map.put(CommonSchemaEventLog.TYPE, new CommonSchemaEventLogFactory());
         this.mTransmissionTargets = new HashMap();
@@ -310,7 +309,7 @@ public class Analytics extends AbstractAppCenterService {
     protected synchronized void applyEnabledState(boolean z) {
         try {
             if (z) {
-                this.mChannel.addGroup("group_analytics_critical", getTriggerCount(), C0740C.DEFAULT_MAX_SEEK_TO_PREVIOUS_POSITION_MS, getTriggerMaxParallelRequests(), null, getChannelListener());
+                this.mChannel.addGroup("group_analytics_critical", getTriggerCount(), 3000L, getTriggerMaxParallelRequests(), null, getChannelListener());
                 startAppLevelFeatures();
             } else {
                 this.mChannel.removeGroup("group_analytics_critical");

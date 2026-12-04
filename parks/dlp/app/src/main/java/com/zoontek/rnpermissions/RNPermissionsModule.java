@@ -1,7 +1,6 @@
 package com.zoontek.rnpermissions;
 
 import android.Manifest;
-import android.content.ComponentCallbacks2;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
@@ -25,7 +24,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @ReactModule(name = "RNPermissionsModule")
 public class RNPermissionsModule extends NativePermissionsModuleSpec implements PermissionListener {
     private static final String ERROR_INVALID_ACTIVITY = "E_INVALID_ACTIVITY";
@@ -47,7 +46,7 @@ public class RNPermissionsModule extends NativePermissionsModuleSpec implements 
         this.mCallbacks = new SparseArray<>();
     }
 
-    @Override // com.zoontek.rnpermissions.NativePermissionsModuleSpec, com.facebook.react.bridge.NativeModule
+    @Override // com.zoontek.rnpermissions.NativePermissionsModuleSpec
     public String getName() {
         return "RNPermissionsModule";
     }
@@ -196,7 +195,7 @@ public class RNPermissionsModule extends NativePermissionsModuleSpec implements 
         boolean zAreNotificationsEnabled = NotificationManagerCompat.from(getReactApplicationContext()).areNotificationsEnabled();
         WritableMap writableMapCreateMap = Arguments.createMap();
         WritableMap writableMapCreateMap2 = Arguments.createMap();
-        writableMapCreateMap.putString("status", zAreNotificationsEnabled ? PermissionsResponse.GRANTED_KEY : "blocked");
+        writableMapCreateMap.putString(PermissionsResponse.STATUS_KEY, zAreNotificationsEnabled ? PermissionsResponse.GRANTED_KEY : "blocked");
         writableMapCreateMap.putMap("settings", writableMapCreateMap2);
         promise.resolve(writableMapCreateMap);
     }
@@ -258,7 +257,6 @@ public class RNPermissionsModule extends NativePermissionsModuleSpec implements 
         try {
             PermissionAwareActivity permissionAwareActivity = getPermissionAwareActivity();
             this.mCallbacks.put(this.mRequestCode, new Callback() { // from class: com.zoontek.rnpermissions.RNPermissionsModule.1
-                @Override // com.facebook.react.bridge.Callback
                 public void invoke(Object... objArr) {
                     int[] iArr = (int[]) objArr[0];
                     if (iArr.length > 0 && iArr[0] == 0) {
@@ -322,7 +320,6 @@ public class RNPermissionsModule extends NativePermissionsModuleSpec implements 
         try {
             PermissionAwareActivity permissionAwareActivity = getPermissionAwareActivity();
             this.mCallbacks.put(this.mRequestCode, new Callback() { // from class: com.zoontek.rnpermissions.RNPermissionsModule.2
-                @Override // com.facebook.react.bridge.Callback
                 public void invoke(Object... objArr) {
                     int[] iArr = (int[]) objArr[0];
                     PermissionAwareActivity permissionAwareActivity2 = (PermissionAwareActivity) objArr[1];
@@ -381,29 +378,28 @@ public class RNPermissionsModule extends NativePermissionsModuleSpec implements 
         promise.reject("Permissions:openLimitedPhotoLibraryPicker", "openLimitedPhotoLibraryPicker is not supported on Android");
     }
 
-    @Override // com.facebook.react.modules.core.PermissionListener
     public boolean onRequestPermissionsResult(int i, String[] strArr, int[] iArr) {
         try {
-            this.mCallbacks.get(i).invoke(iArr, getPermissionAwareActivity());
+            this.mCallbacks.get(i).invoke(new Object[]{iArr, getPermissionAwareActivity()});
             this.mCallbacks.remove(i);
             return this.mCallbacks.size() == 0;
         } catch (IllegalStateException e) {
-            FLog.m1294e("PermissionsModule", e, "Unexpected invocation of `onRequestPermissionsResult` with invalid current activity", new Object[0]);
+            FLog.e("PermissionsModule", e, "Unexpected invocation of `onRequestPermissionsResult` with invalid current activity", new Object[0]);
             return false;
         } catch (NullPointerException e2) {
-            FLog.m1294e("PermissionsModule", e2, "Unexpected invocation of `onRequestPermissionsResult` with invalid request code", new Object[0]);
+            FLog.e("PermissionsModule", e2, "Unexpected invocation of `onRequestPermissionsResult` with invalid request code", new Object[0]);
             return false;
         }
     }
 
     private PermissionAwareActivity getPermissionAwareActivity() {
-        ComponentCallbacks2 currentActivity = getCurrentActivity();
+        PermissionAwareActivity currentActivity = getCurrentActivity();
         if (currentActivity == null) {
             throw new IllegalStateException("Tried to use permissions API while not attached to an Activity.");
         }
         if (!(currentActivity instanceof PermissionAwareActivity)) {
             throw new IllegalStateException("Tried to use permissions API but the host Activity doesn't implement PermissionAwareActivity.");
         }
-        return (PermissionAwareActivity) currentActivity;
+        return currentActivity;
     }
 }

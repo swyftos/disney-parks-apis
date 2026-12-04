@@ -3,7 +3,7 @@ package androidx.test.runner.lifecycle;
 import android.app.Activity;
 import java.util.Collection;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public interface ActivityLifecycleMonitor {
     void addLifecycleCallback(ActivityLifecycleCallback activityLifecycleCallback);
 

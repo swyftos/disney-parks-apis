@@ -2,6 +2,7 @@ package com.bumptech.glide.load.resource.bitmap;
 
 import android.util.Log;
 import androidx.annotation.NonNull;
+import androidx.work.WorkInfo;
 import com.bumptech.glide.load.ImageHeaderParser;
 import com.bumptech.glide.load.engine.bitmap_recycle.ArrayPool;
 import com.bumptech.glide.util.Preconditions;
@@ -11,7 +12,7 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.charset.Charset;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class DefaultImageHeaderParser implements ImageHeaderParser {
     static final byte[] JPEG_EXIF_SEGMENT_PREAMBLE_BYTES = "Exif\u0000\u0000".getBytes(Charset.forName("UTF-8"));
     private static final int[] BYTES_PER_FORMAT = {0, 1, 1, 2, 4, 8, 1, 1, 2, 4, 8, 4, 8};
@@ -73,7 +74,7 @@ public final class DefaultImageHeaderParser implements ImageHeaderParser {
                 return ImageHeaderParser.ImageType.UNKNOWN;
             }
             int uInt17 = (reader.getUInt16() << 16) | reader.getUInt16();
-            if ((uInt17 & (-256)) != 1448097792) {
+            if ((uInt17 & WorkInfo.STOP_REASON_NOT_STOPPED) != 1448097792) {
                 return ImageHeaderParser.ImageType.UNKNOWN;
             }
             int i = uInt17 & 255;
@@ -376,17 +377,15 @@ public final class DefaultImageHeaderParser implements ImageHeaderParser {
     }
 
     private static final class StreamReader implements Reader {
-
-        /* JADX INFO: renamed from: is */
-        private final InputStream f1028is;
+        private final InputStream is;
 
         StreamReader(InputStream inputStream) {
-            this.f1028is = inputStream;
+            this.is = inputStream;
         }
 
         @Override // com.bumptech.glide.load.resource.bitmap.DefaultImageHeaderParser.Reader
         public short getUInt8() throws IOException {
-            int i = this.f1028is.read();
+            int i = this.is.read();
             if (i != -1) {
                 return (short) i;
             }
@@ -402,7 +401,7 @@ public final class DefaultImageHeaderParser implements ImageHeaderParser {
         public int read(byte[] bArr, int i) throws Reader.EndOfFileException {
             int i2 = 0;
             int i3 = 0;
-            while (i2 < i && (i3 = this.f1028is.read(bArr, i2, i - i2)) != -1) {
+            while (i2 < i && (i3 = this.is.read(bArr, i2, i - i2)) != -1) {
                 i2 += i3;
             }
             if (i2 == 0 && i3 == -1) {
@@ -418,9 +417,9 @@ public final class DefaultImageHeaderParser implements ImageHeaderParser {
             }
             long j2 = j;
             while (j2 > 0) {
-                long jSkip = this.f1028is.skip(j2);
+                long jSkip = this.is.skip(j2);
                 if (jSkip <= 0) {
-                    if (this.f1028is.read() == -1) {
+                    if (this.is.read() == -1) {
                         break;
                     }
                     jSkip = 1;

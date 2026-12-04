@@ -4,10 +4,9 @@ import android.util.Pair;
 import android.view.View;
 import android.view.ViewGroup;
 import androidx.constraintlayout.widget.ConstraintSet;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.HashMap;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class DesignTool {
     static final HashMap allAttributes;
     static final HashMap allMargins;
@@ -185,7 +184,7 @@ public class DesignTool {
         this.mLastStartStateId = iLookUpConstraintId;
         if (iLookUpConstraintId != 0) {
             if (iLookUpConstraintId == this.mMotionLayout.getStartState()) {
-                this.mMotionLayout.setProgress(BitmapDescriptorFactory.HUE_RED);
+                this.mMotionLayout.setProgress(0.0f);
             } else if (iLookUpConstraintId == this.mMotionLayout.getEndState()) {
                 this.mMotionLayout.setProgress(1.0f);
             } else {
@@ -283,7 +282,10 @@ public class DesignTool {
 
     public float getKeyFramePosition(Object obj, int i, float f, float f2) {
         MotionController motionController;
-        return ((obj instanceof View) && (motionController = (MotionController) this.mMotionLayout.mFrameArrayList.get((View) obj)) != null) ? motionController.getKeyFrameParameter(i, f, f2) : BitmapDescriptorFactory.HUE_RED;
+        if ((obj instanceof View) && (motionController = (MotionController) this.mMotionLayout.mFrameArrayList.get((View) obj)) != null) {
+            return motionController.getKeyFrameParameter(i, f, f2);
+        }
+        return 0.0f;
     }
 
     public void setKeyFrame(Object obj, int i, String str, Object obj2) {
@@ -292,7 +294,7 @@ public class DesignTool {
             motionScene.setKeyframe((View) obj, i, str, obj2);
             MotionLayout motionLayout = this.mMotionLayout;
             motionLayout.mTransitionGoalPosition = i / 100.0f;
-            motionLayout.mTransitionLastPosition = BitmapDescriptorFactory.HUE_RED;
+            motionLayout.mTransitionLastPosition = 0.0f;
             motionLayout.rebuildScene();
             this.mMotionLayout.evaluate(true);
         }

@@ -4,15 +4,14 @@ import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.RenderEffect;
 import android.graphics.RenderNode;
 import android.graphics.Shader;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import com.facebook.react.uimanager.FilterHelper$;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @RequiresApi(31)
 public class RenderEffectBlur implements BlurAlgorithm {
     private Context context;
@@ -43,9 +42,9 @@ public class RenderEffectBlur implements BlurAlgorithm {
             this.width = width;
             this.node.setPosition(0, 0, width, this.height);
         }
-        this.node.beginRecording().drawBitmap(bitmap, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, (Paint) null);
+        this.node.beginRecording().drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
         this.node.endRecording();
-        this.node.setRenderEffect(RenderEffect.createBlurEffect(f, f, Shader.TileMode.MIRROR));
+        this.node.setRenderEffect(FilterHelper$.ExternalSyntheticApiModelOutline3.m(f, f, Shader.TileMode.MIRROR));
         return bitmap;
     }
 

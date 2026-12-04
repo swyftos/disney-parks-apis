@@ -18,7 +18,7 @@ import com.google.common.util.concurrent.ListenableFuture;
 import java.util.Objects;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class VideoEncoderSession {
     private final Executor mExecutor;
     private final Executor mSequentialExecutor;
@@ -52,7 +52,7 @@ final class VideoEncoderSession {
         if (this.mVideoEncoderState.ordinal() == 0) {
             this.mVideoEncoderState = VideoEncoderState.INITIALIZING;
             this.mSurfaceRequest = surfaceRequest;
-            Logger.m28d("VideoEncoderSession", "Create VideoEncoderSession: " + this);
+            Logger.d("VideoEncoderSession", "Create VideoEncoderSession: " + this);
             this.mReleasedFuture = CallbackToFutureAdapter.getFuture(new CallbackToFutureAdapter.Resolver() { // from class: androidx.camera.video.VideoEncoderSession$$ExternalSyntheticLambda1
                 @Override // androidx.concurrent.futures.CallbackToFutureAdapter.Resolver
                 public final Object attachCompleter(CallbackToFutureAdapter.Completer completer) {
@@ -78,7 +78,7 @@ final class VideoEncoderSession {
 
                 @Override // androidx.camera.core.impl.utils.futures.FutureCallback
                 public void onFailure(Throwable th) {
-                    Logger.m35w("VideoEncoderSession", "VideoEncoder configuration failed.", th);
+                    Logger.w("VideoEncoderSession", "VideoEncoder configuration failed.", th);
                     VideoEncoderSession.this.terminateNow();
                 }
             }, this.mSequentialExecutor);
@@ -141,7 +141,7 @@ final class VideoEncoderSession {
         }
         if (iOrdinal != 1 && iOrdinal != 2 && iOrdinal != 3) {
             if (iOrdinal == 4) {
-                Logger.m28d("VideoEncoderSession", "terminateNow in " + this.mVideoEncoderState + ", No-op");
+                Logger.d("VideoEncoderSession", "terminateNow in " + this.mVideoEncoderState + ", No-op");
                 return;
             }
             throw new IllegalStateException("State " + this.mVideoEncoderState + " is not handled");
@@ -150,7 +150,7 @@ final class VideoEncoderSession {
         this.mReadyToReleaseCompleter.set(this.mVideoEncoder);
         this.mSurfaceRequest = null;
         if (this.mVideoEncoder != null) {
-            Logger.m28d("VideoEncoderSession", "VideoEncoder is releasing: " + this.mVideoEncoder);
+            Logger.d("VideoEncoderSession", "VideoEncoder is releasing: " + this.mVideoEncoder);
             this.mVideoEncoder.release();
             this.mVideoEncoder.getReleasedFuture().addListener(new Runnable() { // from class: androidx.camera.video.VideoEncoderSession$$ExternalSyntheticLambda0
                 @Override // java.lang.Runnable
@@ -161,7 +161,7 @@ final class VideoEncoderSession {
             this.mVideoEncoder = null;
             return;
         }
-        Logger.m34w("VideoEncoderSession", "There's no VideoEncoder to release! Finish release completer.");
+        Logger.w("VideoEncoderSession", "There's no VideoEncoder to release! Finish release completer.");
         this.mReleasedCompleter.set(null);
     }
 
@@ -188,12 +188,12 @@ final class VideoEncoderSession {
             return;
         }
         if (iOrdinal == 2 || iOrdinal == 3) {
-            Logger.m28d("VideoEncoderSession", "closeInternal in " + this.mVideoEncoderState + " state");
+            Logger.d("VideoEncoderSession", "closeInternal in " + this.mVideoEncoderState + " state");
             this.mVideoEncoderState = VideoEncoderState.PENDING_RELEASE;
             return;
         }
         if (iOrdinal == 4) {
-            Logger.m28d("VideoEncoderSession", "closeInternal in RELEASED state, No-op");
+            Logger.d("VideoEncoderSession", "closeInternal in RELEASED state, No-op");
             return;
         }
         throw new IllegalStateException("State " + this.mVideoEncoderState + " is not handled");
@@ -221,7 +221,7 @@ final class VideoEncoderSession {
                 });
             }
         } catch (InvalidConfigException e) {
-            Logger.m31e("VideoEncoderSession", "Unable to initialize video encoder.", e);
+            Logger.e("VideoEncoderSession", "Unable to initialize video encoder.", e);
             completer.setException(e);
         }
     }
@@ -233,13 +233,13 @@ final class VideoEncoderSession {
         if (iOrdinal != 0) {
             if (iOrdinal == 1) {
                 if (surfaceRequest.isServiced()) {
-                    Logger.m28d("VideoEncoderSession", "Not provide surface, " + Objects.toString(surfaceRequest, "EMPTY") + " is already serviced.");
+                    Logger.d("VideoEncoderSession", "Not provide surface, " + Objects.toString(surfaceRequest, "EMPTY") + " is already serviced.");
                     completer.set(null);
                     closeInternal();
                     return;
                 }
                 this.mActiveSurface = surface;
-                Logger.m28d("VideoEncoderSession", "provide surface: " + surface);
+                Logger.d("VideoEncoderSession", "provide surface: " + surface);
                 surfaceRequest.provideSurface(surface, this.mSequentialExecutor, new Consumer() { // from class: androidx.camera.video.VideoEncoderSession$$ExternalSyntheticLambda5
                     @Override // androidx.core.util.Consumer
                     public final void accept(Object obj) {
@@ -260,7 +260,7 @@ final class VideoEncoderSession {
                             }
                         });
                     }
-                    Logger.m34w("VideoEncoderSession", "Surface is updated in READY state: " + surface);
+                    Logger.w("VideoEncoderSession", "Surface is updated in READY state: " + surface);
                     return;
                 }
                 if (iOrdinal != 4) {
@@ -268,7 +268,7 @@ final class VideoEncoderSession {
                 }
             }
         }
-        Logger.m28d("VideoEncoderSession", "Not provide surface in " + this.mVideoEncoderState);
+        Logger.d("VideoEncoderSession", "Not provide surface in " + this.mVideoEncoderState);
         completer.set(null);
     }
 
@@ -279,7 +279,7 @@ final class VideoEncoderSession {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void onSurfaceRequestComplete(SurfaceRequest.Result result) {
-        Logger.m28d("VideoEncoderSession", "Surface can be closed: " + result.getSurface().hashCode());
+        Logger.d("VideoEncoderSession", "Surface can be closed: " + result.getSurface().hashCode());
         Surface surface = result.getSurface();
         if (surface == this.mActiveSurface) {
             this.mActiveSurface = null;

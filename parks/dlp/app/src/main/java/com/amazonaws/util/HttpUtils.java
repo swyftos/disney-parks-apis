@@ -1,10 +1,11 @@
 package com.amazonaws.util;
 
+import androidx.webkit.ProxyConfig;
 import com.amazonaws.ClientConfiguration;
 import com.amazonaws.Request;
+import com.amazonaws.http.HttpHeader;
 import com.amazonaws.http.HttpMethodName;
 import com.appdynamics.eumagent.runtime.InstrumentationCallbacks;
-import gherkin.GherkinLanguageConstants;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UnsupportedEncodingException;
@@ -15,19 +16,18 @@ import java.net.URLEncoder;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import org.slf4j.Marker;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class HttpUtils {
     private static final Pattern DECODED_CHARACTERS_PATTERN;
-    private static final Pattern ENCODED_CHARACTERS_PATTERN = Pattern.compile(Pattern.quote(Marker.ANY_NON_NULL_MARKER) + GherkinLanguageConstants.TABLE_CELL_SEPARATOR + Pattern.quote("*") + GherkinLanguageConstants.TABLE_CELL_SEPARATOR + Pattern.quote("%7E") + GherkinLanguageConstants.TABLE_CELL_SEPARATOR + Pattern.quote("%2F"));
+    private static final Pattern ENCODED_CHARACTERS_PATTERN = Pattern.compile(Pattern.quote("+") + "|" + Pattern.quote(ProxyConfig.MATCH_ALL_SCHEMES) + "|" + Pattern.quote("%7E") + "|" + Pattern.quote("%2F"));
 
     static {
         StringBuilder sb = new StringBuilder();
         sb.append(Pattern.quote("%2A"));
-        sb.append(GherkinLanguageConstants.TABLE_CELL_SEPARATOR);
+        sb.append("|");
         sb.append(Pattern.quote("%2B"));
-        sb.append(GherkinLanguageConstants.TABLE_CELL_SEPARATOR);
+        sb.append("|");
         DECODED_CHARACTERS_PATTERN = Pattern.compile(sb.toString());
     }
 
@@ -41,9 +41,9 @@ public class HttpUtils {
             StringBuffer stringBuffer = new StringBuffer(strEncode.length());
             while (matcher.find()) {
                 String strGroup = matcher.group(0);
-                if (Marker.ANY_NON_NULL_MARKER.equals(strGroup)) {
+                if ("+".equals(strGroup)) {
                     strGroup = "%20";
-                } else if ("*".equals(strGroup)) {
+                } else if (ProxyConfig.MATCH_ALL_SCHEMES.equals(strGroup)) {
                     strGroup = "%2A";
                 } else if ("%7E".equals(strGroup)) {
                     strGroup = "~";
@@ -76,10 +76,10 @@ public class HttpUtils {
         if (port <= 0) {
             return false;
         }
-        if ("http".equals(strLowerCase) && port == 80) {
+        if (ProxyConfig.MATCH_HTTP.equals(strLowerCase) && port == 80) {
             return false;
         }
-        return ("https".equals(strLowerCase) && port == 443) ? false : true;
+        return (ProxyConfig.MATCH_HTTPS.equals(strLowerCase) && port == 443) ? false : true;
     }
 
     public static boolean usePayloadForQueryParameters(Request<?> request) {
@@ -146,7 +146,7 @@ public class HttpUtils {
         HttpURLConnection httpURLConnection = (HttpURLConnection) uri.toURL().openConnection();
         httpURLConnection.setConnectTimeout(getConnectionTimeout(clientConfiguration));
         httpURLConnection.setReadTimeout(getSocketTimeout(clientConfiguration));
-        httpURLConnection.addRequestProperty("User-Agent", getUserAgent(clientConfiguration));
+        httpURLConnection.addRequestProperty(HttpHeader.USER_AGENT, getUserAgent(clientConfiguration));
         InstrumentationCallbacks.requestAboutToBeSent(httpURLConnection);
         try {
             int responseCode = httpURLConnection.getResponseCode();

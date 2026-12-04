@@ -16,7 +16,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.math.BigDecimal;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class GeneratorBase extends JsonGenerator {
     protected static final int DERIVED_FEATURES_MASK = (JsonGenerator.Feature.WRITE_NUMBERS_AS_STRINGS.getMask() | JsonGenerator.Feature.ESCAPE_NON_ASCII.getMask()) | JsonGenerator.Feature.STRICT_DUPLICATE_DETECTION.getMask();
     protected static final int MAX_BIG_DECIMAL_SCALE = 9999;
@@ -291,6 +291,6 @@ public abstract class GeneratorBase extends JsonGenerator {
         if (i2 < 56320 || i2 > 57343) {
             _reportError("Incomplete surrogate pair: first char 0x" + Integer.toHexString(i) + ", second 0x" + Integer.toHexString(i2));
         }
-        return ((i - 55296) << 10) + 65536 + (i2 - 56320);
+        return ((i - SURR1_FIRST) << 10) + 65536 + (i2 - SURR2_FIRST);
     }
 }

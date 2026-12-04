@@ -1,19 +1,18 @@
 package org.bouncycastle.crypto.engines;
 
-import androidx.core.view.MotionEventCompat;
 import org.bouncycastle.crypto.BlockCipher;
 import org.bouncycastle.crypto.CipherParameters;
 import org.bouncycastle.crypto.DataLengthException;
 import org.bouncycastle.crypto.OutputLengthException;
 import org.bouncycastle.crypto.params.KeyParameter;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class IDEAEngine implements BlockCipher {
     protected static final int BLOCK_SIZE = 8;
     private int[] workingKey = null;
 
     private int bytesToWord(byte[] bArr, int i) {
-        return ((bArr[i] << 8) & MotionEventCompat.ACTION_POINTER_INDEX_MASK) + (bArr[i + 1] & 255);
+        return ((bArr[i] << 8) & 65280) + (bArr[i + 1] & 255);
     }
 
     private int[] expandKey(byte[] bArr) {

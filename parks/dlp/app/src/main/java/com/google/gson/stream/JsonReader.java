@@ -1,26 +1,20 @@
 package com.google.gson.stream;
 
-import ch.qos.logback.core.CoreConstants;
-import ch.qos.logback.core.joran.action.ActionConst;
 import com.google.gson.Strictness;
 import com.google.gson.internal.JsonReaderInternalAccess;
 import com.google.gson.internal.TroubleshootingGuide;
 import com.google.gson.internal.bind.JsonTreeReader;
+import com.google.maps.android.BuildConfig;
 import java.io.Closeable;
 import java.io.EOFException;
 import java.io.IOException;
 import java.io.Reader;
 import java.util.Arrays;
 import java.util.Objects;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-import okio.internal.Buffer;
-import org.apache.commons.lang3.CharUtils;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class JsonReader implements Closeable {
-
-    /* JADX INFO: renamed from: in */
-    private final Reader f3575in;
+    private final Reader in;
     private int[] pathIndices;
     private String[] pathNames;
     private long peekedLong;
@@ -44,7 +38,7 @@ public class JsonReader implements Closeable {
         this.pathNames = new String[32];
         this.pathIndices = new int[32];
         Objects.requireNonNull(reader, "in == null");
-        this.f3575in = reader;
+        this.in = reader;
     }
 
     @Deprecated
@@ -342,8 +336,8 @@ public class JsonReader implements Closeable {
             if (c != 'n' && c != 'N') {
                 return 0;
             }
-            str = "null";
-            str2 = ActionConst.NULL;
+            str = BuildConfig.TRAVIS;
+            str2 = "NULL";
             i = 7;
         }
         boolean z = this.strictness != Strictness.STRICT;
@@ -446,7 +440,7 @@ public class JsonReader implements Closeable {
                                     return 0;
                                 }
                                 long j2 = (10 * j) - ((long) (c - '0'));
-                                z2 &= j > Buffer.OVERFLOW_ZONE || (j == Buffer.OVERFLOW_ZONE && j2 < j);
+                                z2 &= j > -922337203685477580L || (j == -922337203685477580L && j2 < j);
                                 j = j2;
                             } else if (c3 == 3) {
                                 i3 = 0;
@@ -534,7 +528,7 @@ public class JsonReader implements Closeable {
         if (iDoPeek == 14) {
             strNextQuotedValue = nextUnquotedValue();
         } else if (iDoPeek == 12) {
-            strNextQuotedValue = nextQuotedValue(CoreConstants.SINGLE_QUOTE_CHAR);
+            strNextQuotedValue = nextQuotedValue('\'');
         } else if (iDoPeek == 13) {
             strNextQuotedValue = nextQuotedValue('\"');
         } else {
@@ -554,7 +548,7 @@ public class JsonReader implements Closeable {
         if (iDoPeek == 10) {
             str = nextUnquotedValue();
         } else if (iDoPeek == 8) {
-            str = nextQuotedValue(CoreConstants.SINGLE_QUOTE_CHAR);
+            str = nextQuotedValue('\'');
         } else if (iDoPeek == 9) {
             str = nextQuotedValue('\"');
         } else if (iDoPeek == 11) {
@@ -609,7 +603,7 @@ public class JsonReader implements Closeable {
             iArr[i] = iArr[i] + 1;
             return;
         }
-        throw unexpectedTokenError("null");
+        throw unexpectedTokenError(BuildConfig.TRAVIS);
     }
 
     public double nextDouble() throws IOException {
@@ -628,7 +622,7 @@ public class JsonReader implements Closeable {
             this.peekedString = new String(this.buffer, this.pos, this.peekedNumberLength);
             this.pos += this.peekedNumberLength;
         } else if (iDoPeek == 8 || iDoPeek == 9) {
-            this.peekedString = nextQuotedValue(iDoPeek == 8 ? CoreConstants.SINGLE_QUOTE_CHAR : '\"');
+            this.peekedString = nextQuotedValue(iDoPeek == 8 ? '\'' : '\"');
         } else if (iDoPeek == 10) {
             this.peekedString = nextUnquotedValue();
         } else if (iDoPeek != 11) {
@@ -666,7 +660,7 @@ public class JsonReader implements Closeable {
             if (iDoPeek == 10) {
                 this.peekedString = nextUnquotedValue();
             } else {
-                this.peekedString = nextQuotedValue(iDoPeek == 8 ? CoreConstants.SINGLE_QUOTE_CHAR : '\"');
+                this.peekedString = nextQuotedValue(iDoPeek == 8 ? '\'' : '\"');
             }
             try {
                 long j = Long.parseLong(this.peekedString);
@@ -903,7 +897,7 @@ public class JsonReader implements Closeable {
             if (iDoPeek == 10) {
                 this.peekedString = nextUnquotedValue();
             } else {
-                this.peekedString = nextQuotedValue(iDoPeek == 8 ? CoreConstants.SINGLE_QUOTE_CHAR : '\"');
+                this.peekedString = nextQuotedValue(iDoPeek == 8 ? '\'' : '\"');
             }
             try {
                 int i3 = Integer.parseInt(this.peekedString);
@@ -936,7 +930,7 @@ public class JsonReader implements Closeable {
         this.peeked = 0;
         this.stack[0] = 8;
         this.stackSize = 1;
-        this.f3575in.close();
+        this.in.close();
     }
 
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
@@ -980,7 +974,7 @@ public class JsonReader implements Closeable {
                     this.peeked = 0;
                     break;
                 case 8:
-                    skipQuotedValue(CoreConstants.SINGLE_QUOTE_CHAR);
+                    skipQuotedValue('\'');
                     this.peeked = 0;
                     break;
                 case 9:
@@ -992,7 +986,7 @@ public class JsonReader implements Closeable {
                     this.peeked = 0;
                     break;
                 case 12:
-                    skipQuotedValue(CoreConstants.SINGLE_QUOTE_CHAR);
+                    skipQuotedValue('\'');
                     if (i == 0) {
                         this.pathNames[this.stackSize - 1] = "<skipped>";
                     }
@@ -1061,7 +1055,7 @@ public class JsonReader implements Closeable {
         }
         this.pos = 0;
         do {
-            Reader reader = this.f3575in;
+            Reader reader = this.in;
             int i8 = this.limit;
             int i9 = reader.read(cArr, i8, cArr.length - i8);
             if (i9 == -1) {
@@ -1213,9 +1207,9 @@ public class JsonReader implements Closeable {
                         if (z && i4 > 0 && i == i2 - 1) {
                             i4--;
                         }
-                        sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+                        sb.append('[');
                         sb.append(i4);
-                        sb.append(AbstractJsonLexerKt.END_LIST);
+                        sb.append(']');
                         break;
                     case 3:
                     case 4:
@@ -1272,7 +1266,7 @@ public class JsonReader implements Closeable {
                             return '\n';
                         }
                         if (c == 'r') {
-                            return CharUtils.f3982CR;
+                            return '\r';
                         }
                         if (c == 't') {
                             return '\t';

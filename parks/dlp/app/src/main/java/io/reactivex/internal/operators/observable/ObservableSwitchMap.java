@@ -1,6 +1,6 @@
 package io.reactivex.internal.operators.observable;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import io.reactivex.ObservableSource;
 import io.reactivex.Observer;
 import io.reactivex.disposables.Disposable;
@@ -16,7 +16,7 @@ import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class ObservableSwitchMap<T, R> extends AbstractObservableWithUpstream {
     final int bufferSize;
     final boolean delayErrors;
@@ -89,7 +89,7 @@ public final class ObservableSwitchMap<T, R> extends AbstractObservableWithUpstr
                     if (switchMapInnerObserver == CANCELLED) {
                         return;
                     }
-                } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.active, switchMapInnerObserver, switchMapInnerObserver3));
+                } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.active, switchMapInnerObserver, switchMapInnerObserver3));
                 observableSource.subscribe(switchMapInnerObserver3);
             } catch (Throwable th) {
                 Exceptions.throwIfFatal(th);
@@ -186,13 +186,13 @@ public final class ObservableSwitchMap<T, R> extends AbstractObservableWithUpstr
                         boolean zIsEmpty = simpleQueue.isEmpty();
                         if (z) {
                             if (zIsEmpty) {
-                                PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(atomicReference, switchMapInnerObserver, null);
+                                PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(atomicReference, switchMapInnerObserver, (Object) null);
                             }
                         } else if (this.errors.get() != null) {
                             observer.onError(this.errors.terminate());
                             return;
                         } else if (zIsEmpty) {
-                            PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(atomicReference, switchMapInnerObserver, null);
+                            PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(atomicReference, switchMapInnerObserver, (Object) null);
                         }
                     }
                     boolean z3 = false;
@@ -208,7 +208,7 @@ public final class ObservableSwitchMap<T, R> extends AbstractObservableWithUpstr
                             } catch (Throwable th2) {
                                 Exceptions.throwIfFatal(th2);
                                 this.errors.addThrowable(th2);
-                                PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(atomicReference, switchMapInnerObserver, null);
+                                PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(atomicReference, switchMapInnerObserver, (Object) null);
                                 if (!z) {
                                     disposeInner();
                                     this.upstream.dispose();
@@ -221,7 +221,7 @@ public final class ObservableSwitchMap<T, R> extends AbstractObservableWithUpstr
                             }
                             boolean z5 = objPoll == null;
                             if (z4 && z5) {
-                                PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(atomicReference, switchMapInnerObserver, null);
+                                PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(atomicReference, switchMapInnerObserver, (Object) null);
                             } else if (!z5) {
                                 observer.onNext(objPoll);
                             }

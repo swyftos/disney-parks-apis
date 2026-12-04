@@ -1,6 +1,5 @@
 package org.bouncycastle.mime;
 
-import ch.qos.logback.classic.net.SyslogAppender;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -11,10 +10,11 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
+import org.apache.commons.lang3.StringUtils;
 import org.bouncycastle.util.Iterable;
 import org.bouncycastle.util.Strings;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class Headers implements Iterable<String> {
     private String boundary;
     private final String contentTransferEncoding;
@@ -24,12 +24,11 @@ public class Headers implements Iterable<String> {
     private final List headersAsPresented;
     private boolean multipart;
 
-    /* JADX INFO: renamed from: org.bouncycastle.mime.Headers$KV */
-    private class C7879KV {
+    private class KV {
         public final String key;
         public final String value;
 
-        public C7879KV(String str, String str2) {
+        public KV(String str, String str2) {
             this.key = str;
             this.value = str2;
         }
@@ -45,7 +44,7 @@ public class Headers implements Iterable<String> {
         this.headersAsPresented = list;
         String str2 = "";
         for (String str3 : list) {
-            if (str3.startsWith(" ") || str3.startsWith(SyslogAppender.DEFAULT_STACKTRACE_PATTERN)) {
+            if (str3.startsWith(StringUtils.SPACE) || str3.startsWith("\t")) {
                 str2 = str2 + str3.trim();
             } else {
                 if (str2.length() != 0) {
@@ -108,13 +107,13 @@ public class Headers implements Iterable<String> {
     private void put(String str, String str2) {
         synchronized (this) {
             try {
-                C7879KV c7879kv = new C7879KV(str, str2);
+                KV kv = new KV(str, str2);
                 List arrayList = (List) this.headers.get(str);
                 if (arrayList == null) {
                     arrayList = new ArrayList();
                     this.headers.put(str, arrayList);
                 }
-                arrayList.add(c7879kv);
+                arrayList.add(kv);
             } catch (Throwable th) {
                 throw th;
             }
@@ -163,7 +162,7 @@ public class Headers implements Iterable<String> {
                 }
                 String[] strArr = new String[list.size()];
                 for (int i = 0; i < list.size(); i++) {
-                    strArr[i] = ((C7879KV) list.get(i)).value;
+                    strArr[i] = ((KV) list.get(i)).value;
                 }
                 return strArr;
             } catch (Throwable th) {

@@ -2,9 +2,8 @@ package com.google.android.gms.internal.common;
 
 import java.io.IOException;
 import java.util.Iterator;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzv implements Iterable {
     final /* synthetic */ CharSequence zza;
     final /* synthetic */ zzx zzb;
@@ -21,7 +20,7 @@ final class zzv implements Iterable {
 
     public final String toString() {
         StringBuilder sb = new StringBuilder();
-        sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+        sb.append('[');
         Iterator it = iterator();
         try {
             if (it.hasNext()) {
@@ -31,7 +30,7 @@ final class zzv implements Iterable {
                     sb.append(zzq.zza(it.next(), ", "));
                 }
             }
-            sb.append(AbstractJsonLexerKt.END_LIST);
+            sb.append(']');
             return sb.toString();
         } catch (IOException e) {
             throw new AssertionError(e);

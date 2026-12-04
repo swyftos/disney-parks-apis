@@ -1,12 +1,11 @@
 package org.bouncycastle.mime.encoding;
 
-import com.google.common.base.Ascii;
 import java.io.FilterOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 import org.bouncycastle.util.encoders.Base64Encoder;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class Base64OutputStream extends FilterOutputStream {
     private static final Base64Encoder ENCODER = new Base64Encoder();
     private final byte[] inBuf;
@@ -19,7 +18,7 @@ public class Base64OutputStream extends FilterOutputStream {
         byte[] bArr = new byte[74];
         this.outBuf = bArr;
         this.inPos = 0;
-        bArr[72] = Ascii.f3522CR;
+        bArr[72] = 13;
         bArr[73] = 10;
     }
 
@@ -35,7 +34,7 @@ public class Base64OutputStream extends FilterOutputStream {
             int iEncode = ENCODER.encode(this.inBuf, 0, i, this.outBuf, 0);
             this.inPos = 0;
             byte[] bArr = this.outBuf;
-            bArr[iEncode] = Ascii.f3522CR;
+            bArr[iEncode] = 13;
             bArr[iEncode + 1] = 10;
             ((FilterOutputStream) this).out.write(bArr, 0, iEncode + 2);
         }

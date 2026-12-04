@@ -23,8 +23,8 @@ import org.bouncycastle.asn1.DERBitString;
 import org.bouncycastle.asn1.x509.SubjectPublicKeyInfo;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes2.dex */
-@Metadata(m1834bv = {1, 0, 3}, m1835d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0012\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0002\b\u0002\u0018\u0000 \u001a2\u00020\u0001:\u0001\u001aB\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004R\u000e\u0010\u0005\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u000b\u001a\u00020\u0003X\u0080.¢\u0006\u000e\n\u0000\u001a\u0004\b\f\u0010\r\"\u0004\b\u000e\u0010\u0004R\u001a\u0010\u000f\u001a\u00020\u0003X\u0080.¢\u0006\u000e\n\u0000\u001a\u0004\b\u0010\u0010\r\"\u0004\b\u0011\u0010\u0004R\"\u0010\u0013\u001a\u0004\u0018\u00010\u00032\b\u0010\u0012\u001a\u0004\u0018\u00010\u0003@BX\u0082\u000e¢\u0006\b\n\u0000\"\u0004\b\u0014\u0010\u0004R\u0014\u0010\u0015\u001a\u00020\u0003X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\rR\u000e\u0010\u0017\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0019X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u001b"}, m1836d2 = {"Lcom/allegion/accessnfccredential/communication/AlNFCPayload;", "Ljava/io/Serializable;", "rawPayload", "", "([B)V", "algorithmName", "cborUtility", "Lcom/allegion/altranslation/AlCborUtility;", "cloudPartyName", "cloudPublicKey", "Ljava/security/interfaces/ECPublicKey;", "credential", "getCredential$AccessNFCCredential_release", "()[B", "setCredential$AccessNFCCredential_release", "credentialCMAC", "getCredentialCMAC$AccessNFCCredential_release", "setCredentialCMAC$AccessNFCCredential_release", "value", AlCBORMessage.ENC_PAYLOAD, "setEncPayload", "payload", "getPayload$AccessNFCCredential_release", "sdkPartyName", "sessionKey", "Ljavax/crypto/SecretKey;", "Companion", "AccessNFCCredential_release"}, m1837k = 1, m1838mv = {1, 1, 15})
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@Metadata(bv = {1, 0, 3}, d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0012\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0002\b\u0002\u0018\u0000 \u001a2\u00020\u0001:\u0001\u001aB\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004R\u000e\u0010\u0005\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u000b\u001a\u00020\u0003X\u0080.¢\u0006\u000e\n\u0000\u001a\u0004\b\f\u0010\r\"\u0004\b\u000e\u0010\u0004R\u001a\u0010\u000f\u001a\u00020\u0003X\u0080.¢\u0006\u000e\n\u0000\u001a\u0004\b\u0010\u0010\r\"\u0004\b\u0011\u0010\u0004R\"\u0010\u0013\u001a\u0004\u0018\u00010\u00032\b\u0010\u0012\u001a\u0004\u0018\u00010\u0003@BX\u0082\u000e¢\u0006\b\n\u0000\"\u0004\b\u0014\u0010\u0004R\u0014\u0010\u0015\u001a\u00020\u0003X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\rR\u000e\u0010\u0017\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0019X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u001b"}, d2 = {"Lcom/allegion/accessnfccredential/communication/AlNFCPayload;", "Ljava/io/Serializable;", "rawPayload", "", "([B)V", "algorithmName", "cborUtility", "Lcom/allegion/altranslation/AlCborUtility;", "cloudPartyName", "cloudPublicKey", "Ljava/security/interfaces/ECPublicKey;", "credential", "getCredential$AccessNFCCredential_release", "()[B", "setCredential$AccessNFCCredential_release", "credentialCMAC", "getCredentialCMAC$AccessNFCCredential_release", "setCredentialCMAC$AccessNFCCredential_release", "value", AlCBORMessage.ENC_PAYLOAD, "setEncPayload", "payload", "getPayload$AccessNFCCredential_release", "sdkPartyName", "sessionKey", "Ljavax/crypto/SecretKey;", "Companion", "AccessNFCCredential_release"}, k = 1, mv = {1, 1, 15})
 public final class AlNFCPayload implements Serializable {
 
     @NotNull
@@ -46,8 +46,9 @@ public final class AlNFCPayload implements Serializable {
     private final byte[] sdkPartyName;
     private final SecretKey sessionKey;
 
-    public AlNFCPayload(@NotNull byte[] rawPayload) throws AlNFCComponentException, AlSecurityException {
-        Intrinsics.checkParameterIsNotNull(rawPayload, "rawPayload");
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.TypeCastException */
+    public AlNFCPayload(@NotNull byte[] bArr) throws AlNFCComponentException, AlSecurityException, TypeCastException {
+        Intrinsics.checkParameterIsNotNull(bArr, "rawPayload");
         Charset charset = Charsets.UTF_8;
         byte[] bytes = "aes128-cbc".getBytes(charset);
         Intrinsics.checkExpressionValueIsNotNull(bytes, "(this as java.lang.String).getBytes(charset)");
@@ -60,9 +61,9 @@ public final class AlNFCPayload implements Serializable {
         byte[] bytes3 = "MobileApp".getBytes(charset);
         Intrinsics.checkExpressionValueIsNotNull(bytes3, "(this as java.lang.String).getBytes(charset)");
         this.sdkPartyName = bytes3;
-        this.payload = rawPayload;
+        this.payload = bArr;
         try {
-            Object objFromCbor = alCborUtility.fromCbor(rawPayload, AlNFCPayloadMap.class);
+            Object objFromCbor = alCborUtility.fromCbor(bArr, AlNFCPayloadMap.class);
             if (objFromCbor == null) {
                 throw new TypeCastException("null cannot be cast to non-null type com.allegion.accessnfccredential.communication.AlNFCPayloadMap");
             }
@@ -74,7 +75,7 @@ public final class AlNFCPayload implements Serializable {
                 Intrinsics.checkExpressionValueIsNotNull(subjectPublicKeyInfo, "SubjectPublicKeyInfo.get…e(cloudPublicKey.encoded)");
                 DERBitString publicKeyData = subjectPublicKeyInfo.getPublicKeyData();
                 Intrinsics.checkExpressionValueIsNotNull(publicKeyData, "SubjectPublicKeyInfo.get…ey.encoded).publicKeyData");
-                byte[] cloudPublicKeyByteArray = publicKeyData.getBytes();
+                byte[] bytes4 = publicKeyData.getBytes();
                 AlNFCConfigUtility alNFCConfigUtility = AlNFCConfigUtility.INSTANCE;
                 PublicKey publicKey = alNFCConfigUtility.getDeviceKey().getPublic();
                 Intrinsics.checkExpressionValueIsNotNull(publicKey, "AlNFCConfigUtility.deviceKey.public");
@@ -82,15 +83,15 @@ public final class AlNFCPayload implements Serializable {
                 Intrinsics.checkExpressionValueIsNotNull(subjectPublicKeyInfo2, "SubjectPublicKeyInfo.get…deviceKey.public.encoded)");
                 DERBitString publicKeyData2 = subjectPublicKeyInfo2.getPublicKeyData();
                 Intrinsics.checkExpressionValueIsNotNull(publicKeyData2, "SubjectPublicKeyInfo.get…ic.encoded).publicKeyData");
-                byte[] devicePublicKeyByteArray = publicKeyData2.getBytes();
+                byte[] bytes5 = publicKeyData2.getBytes();
                 AlEcc alEcc = new AlEcc();
                 PrivateKey privateKey = alNFCConfigUtility.getDeviceKey().getPrivate();
                 Intrinsics.checkExpressionValueIsNotNull(privateKey, "AlNFCConfigUtility.deviceKey.private");
                 byte[] bArrPlus = ArraysKt.plus(ArraysKt.plus(bytes2, bytes3), bytes);
-                Intrinsics.checkExpressionValueIsNotNull(cloudPublicKeyByteArray, "cloudPublicKeyByteArray");
-                byte[] bArrPlus2 = ArraysKt.plus(bArrPlus, cloudPublicKeyByteArray);
-                Intrinsics.checkExpressionValueIsNotNull(devicePublicKeyByteArray, "devicePublicKeyByteArray");
-                this.sessionKey = alEcc.generateAesKeyFromEcdh(eCPublicKeyEncodeEccPublicKey, privateKey, ArraysKt.plus(bArrPlus2, devicePublicKeyByteArray));
+                Intrinsics.checkExpressionValueIsNotNull(bytes4, "cloudPublicKeyByteArray");
+                byte[] bArrPlus2 = ArraysKt.plus(bArrPlus, bytes4);
+                Intrinsics.checkExpressionValueIsNotNull(bytes5, "devicePublicKeyByteArray");
+                this.sessionKey = alEcc.generateAesKeyFromEcdh(eCPublicKeyEncodeEccPublicKey, privateKey, ArraysKt.plus(bArrPlus2, bytes5));
                 setEncPayload(alNFCPayloadMap.getEncPayload());
                 return;
             }
@@ -100,7 +101,8 @@ public final class AlNFCPayload implements Serializable {
         }
     }
 
-    private final void setEncPayload(byte[] bArr) throws AlNFCComponentException {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.TypeCastException */
+    private final void setEncPayload(byte[] bArr) throws AlNFCComponentException, TypeCastException {
         byte[] bArrDecrypt;
         if (bArr != null) {
             try {

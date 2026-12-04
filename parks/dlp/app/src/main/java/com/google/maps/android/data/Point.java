@@ -3,7 +3,7 @@ package com.google.maps.android.data;
 import androidx.annotation.NonNull;
 import com.google.android.gms.maps.model.LatLng;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class Point implements Geometry {
     private final LatLng mCoordinates;
 

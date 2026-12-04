@@ -6,7 +6,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.constraintlayout.widget.ConstraintSet;
 import androidx.core.graphics.Insets;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.urbanairship.android.layout.property.ConstrainedSize;
 import com.urbanairship.android.layout.property.HorizontalPosition;
 import com.urbanairship.android.layout.property.Margin;
@@ -14,7 +13,7 @@ import com.urbanairship.android.layout.property.Position;
 import com.urbanairship.android.layout.property.Size;
 import com.urbanairship.android.layout.property.VerticalPosition;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class ConstraintSetBuilder {
 
     @NonNull
@@ -170,7 +169,7 @@ public final class ConstraintSetBuilder {
                 ConstrainedSize constrainedSize = (ConstrainedSize) size;
                 ConstrainedSize.ConstrainedDimension minWidth = constrainedSize.getMinWidth();
                 if (minWidth != null) {
-                    int i3 = C48741.f3731x1524574e[minWidth.getType().ordinal()];
+                    int i3 = AnonymousClass1.$SwitchMap$com$urbanairship$android$layout$property$ConstrainedSize$ConstrainedDimensionType[minWidth.getType().ordinal()];
                     if (i3 == 1) {
                         this.constraints.constrainMinWidth(i, (int) (minWidth.getFloat() * ResourceUtils.getWindowWidthPixels(this.context, z)));
                     } else if (i3 == 2) {
@@ -179,7 +178,7 @@ public final class ConstraintSetBuilder {
                 }
                 ConstrainedSize.ConstrainedDimension maxWidth = constrainedSize.getMaxWidth();
                 if (maxWidth != null) {
-                    int i4 = C48741.f3731x1524574e[maxWidth.getType().ordinal()];
+                    int i4 = AnonymousClass1.$SwitchMap$com$urbanairship$android$layout$property$ConstrainedSize$ConstrainedDimensionType[maxWidth.getType().ordinal()];
                     if (i4 == 1) {
                         this.constraints.constrainMaxWidth(i, (int) (maxWidth.getFloat() * ResourceUtils.getWindowWidthPixels(this.context, z)));
                     } else if (i4 == 2) {
@@ -188,7 +187,7 @@ public final class ConstraintSetBuilder {
                 }
             }
             Size.Dimension width = size.getWidth();
-            int i5 = C48741.f3733x7247d114[width.getType().ordinal()];
+            int i5 = AnonymousClass1.$SwitchMap$com$urbanairship$android$layout$property$Size$DimensionType[width.getType().ordinal()];
             if (i5 == 1) {
                 this.constraints.constrainWidth(i, i2);
             } else if (i5 != 2) {
@@ -221,7 +220,7 @@ public final class ConstraintSetBuilder {
                 ConstrainedSize constrainedSize = (ConstrainedSize) size;
                 ConstrainedSize.ConstrainedDimension minHeight = constrainedSize.getMinHeight();
                 if (minHeight != null) {
-                    int i3 = C48741.f3731x1524574e[minHeight.getType().ordinal()];
+                    int i3 = AnonymousClass1.$SwitchMap$com$urbanairship$android$layout$property$ConstrainedSize$ConstrainedDimensionType[minHeight.getType().ordinal()];
                     if (i3 == 1) {
                         this.constraints.constrainMinHeight(i, (int) (minHeight.getFloat() * ResourceUtils.getWindowHeightPixels(this.context, z)));
                     } else if (i3 == 2) {
@@ -230,7 +229,7 @@ public final class ConstraintSetBuilder {
                 }
                 ConstrainedSize.ConstrainedDimension maxHeight = constrainedSize.getMaxHeight();
                 if (maxHeight != null) {
-                    int i4 = C48741.f3731x1524574e[maxHeight.getType().ordinal()];
+                    int i4 = AnonymousClass1.$SwitchMap$com$urbanairship$android$layout$property$ConstrainedSize$ConstrainedDimensionType[maxHeight.getType().ordinal()];
                     if (i4 == 1) {
                         this.constraints.constrainMaxHeight(i, (int) (maxHeight.getFloat() * ResourceUtils.getWindowHeightPixels(this.context, z)));
                     } else if (i4 == 2) {
@@ -239,7 +238,7 @@ public final class ConstraintSetBuilder {
                 }
             }
             Size.Dimension height = size.getHeight();
-            int i5 = C48741.f3733x7247d114[height.getType().ordinal()];
+            int i5 = AnonymousClass1.$SwitchMap$com$urbanairship$android$layout$property$Size$DimensionType[height.getType().ordinal()];
             if (i5 == 1) {
                 this.constraints.constrainHeight(i, i2);
             } else if (i5 != 2) {
@@ -271,17 +270,17 @@ public final class ConstraintSetBuilder {
     public ConstraintSetBuilder position(@Nullable Position position, @IdRes int i) {
         if (position != null) {
             constrainWithinParent(i);
-            int i2 = C48741.f3732x7ea2d444[position.getHorizontal().ordinal()];
+            int i2 = AnonymousClass1.$SwitchMap$com$urbanairship$android$layout$property$HorizontalPosition[position.getHorizontal().ordinal()];
             if (i2 == 1) {
-                this.constraints.setHorizontalBias(i, BitmapDescriptorFactory.HUE_RED);
+                this.constraints.setHorizontalBias(i, 0.0f);
             } else if (i2 == 2) {
                 this.constraints.setHorizontalBias(i, 1.0f);
             } else if (i2 == 3) {
                 this.constraints.setHorizontalBias(i, 0.5f);
             }
-            int i3 = C48741.f3734x50c60756[position.getVertical().ordinal()];
+            int i3 = AnonymousClass1.$SwitchMap$com$urbanairship$android$layout$property$VerticalPosition[position.getVertical().ordinal()];
             if (i3 == 1) {
-                this.constraints.setVerticalBias(i, BitmapDescriptorFactory.HUE_RED);
+                this.constraints.setVerticalBias(i, 0.0f);
             } else if (i3 == 2) {
                 this.constraints.setVerticalBias(i, 1.0f);
             } else if (i3 == 3) {
@@ -291,72 +290,64 @@ public final class ConstraintSetBuilder {
         return this;
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.android.layout.util.ConstraintSetBuilder$1 */
-    static /* synthetic */ class C48741 {
-
-        /* JADX INFO: renamed from: $SwitchMap$com$urbanairship$android$layout$property$ConstrainedSize$ConstrainedDimensionType */
-        static final /* synthetic */ int[] f3731x1524574e;
-
-        /* JADX INFO: renamed from: $SwitchMap$com$urbanairship$android$layout$property$HorizontalPosition */
-        static final /* synthetic */ int[] f3732x7ea2d444;
-
-        /* JADX INFO: renamed from: $SwitchMap$com$urbanairship$android$layout$property$Size$DimensionType */
-        static final /* synthetic */ int[] f3733x7247d114;
-
-        /* JADX INFO: renamed from: $SwitchMap$com$urbanairship$android$layout$property$VerticalPosition */
-        static final /* synthetic */ int[] f3734x50c60756;
+    /* JADX INFO: renamed from: com.urbanairship.android.layout.util.ConstraintSetBuilder$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
+        static final /* synthetic */ int[] $SwitchMap$com$urbanairship$android$layout$property$ConstrainedSize$ConstrainedDimensionType;
+        static final /* synthetic */ int[] $SwitchMap$com$urbanairship$android$layout$property$HorizontalPosition;
+        static final /* synthetic */ int[] $SwitchMap$com$urbanairship$android$layout$property$Size$DimensionType;
+        static final /* synthetic */ int[] $SwitchMap$com$urbanairship$android$layout$property$VerticalPosition;
 
         static {
             int[] iArr = new int[VerticalPosition.values().length];
-            f3734x50c60756 = iArr;
+            $SwitchMap$com$urbanairship$android$layout$property$VerticalPosition = iArr;
             try {
                 iArr[VerticalPosition.TOP.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f3734x50c60756[VerticalPosition.BOTTOM.ordinal()] = 2;
+                $SwitchMap$com$urbanairship$android$layout$property$VerticalPosition[VerticalPosition.BOTTOM.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                f3734x50c60756[VerticalPosition.CENTER.ordinal()] = 3;
+                $SwitchMap$com$urbanairship$android$layout$property$VerticalPosition[VerticalPosition.CENTER.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
             int[] iArr2 = new int[HorizontalPosition.values().length];
-            f3732x7ea2d444 = iArr2;
+            $SwitchMap$com$urbanairship$android$layout$property$HorizontalPosition = iArr2;
             try {
                 iArr2[HorizontalPosition.START.ordinal()] = 1;
             } catch (NoSuchFieldError unused4) {
             }
             try {
-                f3732x7ea2d444[HorizontalPosition.END.ordinal()] = 2;
+                $SwitchMap$com$urbanairship$android$layout$property$HorizontalPosition[HorizontalPosition.END.ordinal()] = 2;
             } catch (NoSuchFieldError unused5) {
             }
             try {
-                f3732x7ea2d444[HorizontalPosition.CENTER.ordinal()] = 3;
+                $SwitchMap$com$urbanairship$android$layout$property$HorizontalPosition[HorizontalPosition.CENTER.ordinal()] = 3;
             } catch (NoSuchFieldError unused6) {
             }
             int[] iArr3 = new int[Size.DimensionType.values().length];
-            f3733x7247d114 = iArr3;
+            $SwitchMap$com$urbanairship$android$layout$property$Size$DimensionType = iArr3;
             try {
                 iArr3[Size.DimensionType.AUTO.ordinal()] = 1;
             } catch (NoSuchFieldError unused7) {
             }
             try {
-                f3733x7247d114[Size.DimensionType.PERCENT.ordinal()] = 2;
+                $SwitchMap$com$urbanairship$android$layout$property$Size$DimensionType[Size.DimensionType.PERCENT.ordinal()] = 2;
             } catch (NoSuchFieldError unused8) {
             }
             try {
-                f3733x7247d114[Size.DimensionType.ABSOLUTE.ordinal()] = 3;
+                $SwitchMap$com$urbanairship$android$layout$property$Size$DimensionType[Size.DimensionType.ABSOLUTE.ordinal()] = 3;
             } catch (NoSuchFieldError unused9) {
             }
             int[] iArr4 = new int[ConstrainedSize.ConstrainedDimensionType.values().length];
-            f3731x1524574e = iArr4;
+            $SwitchMap$com$urbanairship$android$layout$property$ConstrainedSize$ConstrainedDimensionType = iArr4;
             try {
                 iArr4[ConstrainedSize.ConstrainedDimensionType.PERCENT.ordinal()] = 1;
             } catch (NoSuchFieldError unused10) {
             }
             try {
-                f3731x1524574e[ConstrainedSize.ConstrainedDimensionType.ABSOLUTE.ordinal()] = 2;
+                $SwitchMap$com$urbanairship$android$layout$property$ConstrainedSize$ConstrainedDimensionType[ConstrainedSize.ConstrainedDimensionType.ABSOLUTE.ordinal()] = 2;
             } catch (NoSuchFieldError unused11) {
             }
         }

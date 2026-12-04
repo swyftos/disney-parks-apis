@@ -1,15 +1,15 @@
 package com.mrousavy.camera.core;
 
 import com.mrousavy.camera.core.types.Orientation;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
-import com.urbanairship.json.matchers.ExactValueMatcher;
+import com.tagcommander.lib.p000serverside.ETCPaymentMethod;
+import com.tagcommander.lib.p000serverside.schemas.TCEventPropertiesNames;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes4.dex */
-@Metadata(m1835d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0015\b\u0086\b\u0018\u00002\u00020\u0001B/\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0005\u0012\u0006\u0010\u0007\u001a\u00020\b\u0012\u0006\u0010\t\u001a\u00020\n¢\u0006\u0004\b\u000b\u0010\fJ\t\u0010\u0015\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0016\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0017\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0018\u001a\u00020\bHÆ\u0003J\t\u0010\u0019\u001a\u00020\nHÆ\u0003J;\u0010\u001a\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00052\b\b\u0002\u0010\u0007\u001a\u00020\b2\b\b\u0002\u0010\t\u001a\u00020\nHÆ\u0001J\u0013\u0010\u001b\u001a\u00020\n2\b\u0010\u001c\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u001d\u001a\u00020\u0005HÖ\u0001J\t\u0010\u001e\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u0011\u0010\u0006\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0010R\u0011\u0010\u0007\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0013R\u0011\u0010\t\u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\u0014¨\u0006\u001f"}, m1836d2 = {"Lcom/mrousavy/camera/core/Photo;", "", "path", "", "width", "", "height", "orientation", "Lcom/mrousavy/camera/core/types/Orientation;", "isMirrored", "", "<init>", "(Ljava/lang/String;IILcom/mrousavy/camera/core/types/Orientation;Z)V", "getPath", "()Ljava/lang/String;", "getWidth", "()I", "getHeight", "getOrientation", "()Lcom/mrousavy/camera/core/types/Orientation;", "()Z", "component1", "component2", "component3", "component4", "component5", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, ETCPaymentMethod.OTHER, "hashCode", "toString", "react-native-vision-camera_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
+@Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0015\b\u0086\b\u0018\u00002\u00020\u0001B/\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0005\u0012\u0006\u0010\u0007\u001a\u00020\b\u0012\u0006\u0010\t\u001a\u00020\n¢\u0006\u0004\b\u000b\u0010\fJ\t\u0010\u0015\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0016\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0017\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0018\u001a\u00020\bHÆ\u0003J\t\u0010\u0019\u001a\u00020\nHÆ\u0003J;\u0010\u001a\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00052\b\b\u0002\u0010\u0007\u001a\u00020\b2\b\b\u0002\u0010\t\u001a\u00020\nHÆ\u0001J\u0013\u0010\u001b\u001a\u00020\n2\b\u0010\u001c\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u001d\u001a\u00020\u0005HÖ\u0001J\t\u0010\u001e\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u0011\u0010\u0006\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0010R\u0011\u0010\u0007\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0013R\u0011\u0010\t\u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\u0014¨\u0006\u001f"}, d2 = {"Lcom/mrousavy/camera/core/Photo;", "", TCEventPropertiesNames.TCE_PATH, "", "width", "", "height", "orientation", "Lcom/mrousavy/camera/core/types/Orientation;", "isMirrored", "", "<init>", "(Ljava/lang/String;IILcom/mrousavy/camera/core/types/Orientation;Z)V", "getPath", "()Ljava/lang/String;", "getWidth", "()I", "getHeight", "getOrientation", "()Lcom/mrousavy/camera/core/types/Orientation;", "()Z", "component1", "component2", "component3", "component4", "component5", "copy", "equals", ETCPaymentMethod.OTHER, "hashCode", "toString", "react-native-vision-camera_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
 public final /* data */ class Photo {
     private final int height;
     private final boolean isMirrored;
@@ -68,7 +68,7 @@ public final /* data */ class Photo {
 
     @NotNull
     public final Photo copy(@NotNull String path, int width, int height, @NotNull Orientation orientation, boolean isMirrored) {
-        Intrinsics.checkNotNullParameter(path, "path");
+        Intrinsics.checkNotNullParameter(path, TCEventPropertiesNames.TCE_PATH);
         Intrinsics.checkNotNullParameter(orientation, "orientation");
         return new Photo(path, width, height, orientation, isMirrored);
     }
@@ -93,10 +93,10 @@ public final /* data */ class Photo {
         return "Photo(path=" + this.path + ", width=" + this.width + ", height=" + this.height + ", orientation=" + this.orientation + ", isMirrored=" + this.isMirrored + ")";
     }
 
-    public Photo(@NotNull String path, int i, int i2, @NotNull Orientation orientation, boolean z) {
-        Intrinsics.checkNotNullParameter(path, "path");
+    public Photo(@NotNull String str, int i, int i2, @NotNull Orientation orientation, boolean z) {
+        Intrinsics.checkNotNullParameter(str, TCEventPropertiesNames.TCE_PATH);
         Intrinsics.checkNotNullParameter(orientation, "orientation");
-        this.path = path;
+        this.path = str;
         this.width = i;
         this.height = i2;
         this.orientation = orientation;

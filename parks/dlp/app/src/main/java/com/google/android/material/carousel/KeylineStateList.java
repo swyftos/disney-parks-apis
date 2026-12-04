@@ -1,7 +1,6 @@
 package com.google.android.material.carousel;
 
 import androidx.core.math.MathUtils;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.animation.AnimationUtils;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -9,7 +8,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class KeylineStateList {
     private final KeylineState defaultState;
     private final float endShiftRange;
@@ -68,11 +67,11 @@ class KeylineStateList {
             f5 -= f7;
         }
         if (f < f4) {
-            fLerp = AnimationUtils.lerp(1.0f, BitmapDescriptorFactory.HUE_RED, f2, f4, f);
+            fLerp = AnimationUtils.lerp(1.0f, 0.0f, f2, f4, f);
             list = this.startStateSteps;
             fArr = this.startStateStepsInterpolationPoints;
         } else if (f > f5) {
-            fLerp = AnimationUtils.lerp(BitmapDescriptorFactory.HUE_RED, 1.0f, f5, f3, f);
+            fLerp = AnimationUtils.lerp(0.0f, 1.0f, f5, f3, f);
             list = this.endStateSteps;
             fArr = this.endStateStepsInterpolationPoints;
         } else {
@@ -96,12 +95,12 @@ class KeylineStateList {
         while (i < size) {
             float f3 = fArr[i];
             if (f <= f3) {
-                return new float[]{AnimationUtils.lerp(BitmapDescriptorFactory.HUE_RED, 1.0f, f2, f3, f), i - 1, i};
+                return new float[]{AnimationUtils.lerp(0.0f, 1.0f, f2, f3, f), i - 1, i};
             }
             i++;
             f2 = f3;
         }
-        return new float[]{BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED};
+        return new float[]{0.0f, 0.0f, 0.0f};
     }
 
     private KeylineState closestStateStepFromInterpolation(List list, float f, float[] fArr) {
@@ -133,7 +132,7 @@ class KeylineStateList {
     }
 
     private static boolean isFirstFocalItemAtLeftOfContainer(KeylineState keylineState) {
-        return keylineState.getFirstFocalKeyline().locOffset - (keylineState.getFirstFocalKeyline().maskedItemSize / 2.0f) >= BitmapDescriptorFactory.HUE_RED && keylineState.getFirstFocalKeyline() == keylineState.getFirstNonAnchorKeyline();
+        return keylineState.getFirstFocalKeyline().locOffset - (keylineState.getFirstFocalKeyline().maskedItemSize / 2.0f) >= 0.0f && keylineState.getFirstFocalKeyline() == keylineState.getFirstNonAnchorKeyline();
     }
 
     private static boolean isLastFocalItemVisibleAtRightOfContainer(Carousel carousel, KeylineState keylineState) {
@@ -175,14 +174,14 @@ class KeylineStateList {
         float containerWidth = carousel.isHorizontal() ? carousel.getContainerWidth() : carousel.getContainerHeight();
         int i = 1;
         if (isFirstFocalItemAtLeftOfContainer(keylineState) || iFindFirstNonAnchorKeylineIndex == -1) {
-            if (f2 > BitmapDescriptorFactory.HUE_RED) {
+            if (f2 > 0.0f) {
                 arrayList.add(shiftKeylineStateForPadding(keylineState, f2, containerWidth, true, f));
             }
             return arrayList;
         }
         int firstFocalKeylineIndex = keylineState.getFirstFocalKeylineIndex() - iFindFirstNonAnchorKeylineIndex;
         float f3 = keylineState.getFirstKeyline().locOffset - (keylineState.getFirstKeyline().maskedItemSize / 2.0f);
-        if (firstFocalKeylineIndex <= 0 && keylineState.getFirstFocalKeyline().cutoff > BitmapDescriptorFactory.HUE_RED) {
+        if (firstFocalKeylineIndex <= 0 && keylineState.getFirstFocalKeyline().cutoff > 0.0f) {
             arrayList.add(shiftKeylinesAndCreateKeylineState(keylineState, f3 + keylineState.getFirstFocalKeyline().cutoff, containerWidth));
             return arrayList;
         }
@@ -197,7 +196,7 @@ class KeylineStateList {
             int iFindFirstIndexAfterLastFocalKeylineWithMask = i4 >= 0 ? findFirstIndexAfterLastFocalKeylineWithMask(keylineState2, ((KeylineState.Keyline) keylineState.getKeylines().get(i4)).mask) - i : size;
             int i5 = i2;
             KeylineState keylineStateMoveKeylineAndCreateKeylineState = moveKeylineAndCreateKeylineState(keylineState2, iFindFirstNonAnchorKeylineIndex, iFindFirstIndexAfterLastFocalKeylineWithMask, f3 + f5, (keylineState.getFirstFocalKeylineIndex() - i2) - 1, (keylineState.getLastFocalKeylineIndex() - i2) - 1, containerWidth);
-            if (i5 == firstFocalKeylineIndex - 1 && f2 > BitmapDescriptorFactory.HUE_RED) {
+            if (i5 == firstFocalKeylineIndex - 1 && f2 > 0.0f) {
                 keylineStateMoveKeylineAndCreateKeylineState = shiftKeylineStateForPadding(keylineStateMoveKeylineAndCreateKeylineState, f2, containerWidth, true, f);
             }
             arrayList.add(keylineStateMoveKeylineAndCreateKeylineState);
@@ -214,14 +213,14 @@ class KeylineStateList {
         int iFindLastNonAnchorKeylineIndex = findLastNonAnchorKeylineIndex(keylineState);
         float containerWidth = carousel.isHorizontal() ? carousel.getContainerWidth() : carousel.getContainerHeight();
         if (isLastFocalItemVisibleAtRightOfContainer(carousel, keylineState) || iFindLastNonAnchorKeylineIndex == -1) {
-            if (f2 > BitmapDescriptorFactory.HUE_RED) {
+            if (f2 > 0.0f) {
                 arrayList.add(shiftKeylineStateForPadding(keylineState, f2, containerWidth, false, f));
             }
             return arrayList;
         }
         int lastFocalKeylineIndex = iFindLastNonAnchorKeylineIndex - keylineState.getLastFocalKeylineIndex();
         float f3 = keylineState.getFirstKeyline().locOffset - (keylineState.getFirstKeyline().maskedItemSize / 2.0f);
-        if (lastFocalKeylineIndex <= 0 && keylineState.getLastFocalKeyline().cutoff > BitmapDescriptorFactory.HUE_RED) {
+        if (lastFocalKeylineIndex <= 0 && keylineState.getLastFocalKeyline().cutoff > 0.0f) {
             arrayList.add(shiftKeylinesAndCreateKeylineState(keylineState, f3 - keylineState.getLastFocalKeyline().cutoff, containerWidth));
             return arrayList;
         }
@@ -234,7 +233,7 @@ class KeylineStateList {
             int i3 = i2 + 1;
             int i4 = i;
             KeylineState keylineStateMoveKeylineAndCreateKeylineState = moveKeylineAndCreateKeylineState(keylineState2, iFindLastNonAnchorKeylineIndex, i3 < keylineState.getKeylines().size() ? findLastIndexBeforeFirstFocalKeylineWithMask(keylineState2, ((KeylineState.Keyline) keylineState.getKeylines().get(i3)).mask) + 1 : 0, f3 - f5, keylineState.getFirstFocalKeylineIndex() + i + 1, keylineState.getLastFocalKeylineIndex() + i + 1, containerWidth);
-            if (i4 == lastFocalKeylineIndex - 1 && f2 > BitmapDescriptorFactory.HUE_RED) {
+            if (i4 == lastFocalKeylineIndex - 1 && f2 > 0.0f) {
                 keylineStateMoveKeylineAndCreateKeylineState = shiftKeylineStateForPadding(keylineStateMoveKeylineAndCreateKeylineState, f2, containerWidth, false, f);
             }
             arrayList.add(keylineStateMoveKeylineAndCreateKeylineState);

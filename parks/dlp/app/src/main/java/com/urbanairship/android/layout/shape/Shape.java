@@ -10,7 +10,6 @@ import android.util.StateSet;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.urbanairship.android.layout.property.Border;
 import com.urbanairship.android.layout.property.Color;
 import com.urbanairship.android.layout.property.Image;
@@ -22,7 +21,7 @@ import com.urbanairship.json.JsonMap;
 import java.util.List;
 import kotlin.jvm.functions.Function1;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class Shape {
     private static final int[] CHECKED_STATE_SET = {R.attr.state_checked};
@@ -105,7 +104,6 @@ public class Shape {
         Border border3 = this.border;
         if (border3 != null) {
             float[] fArrRadii = border3.radii(new Function1() { // from class: com.urbanairship.android.layout.shape.Shape$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
                 public final Object invoke(Object obj) {
                     return Shape.lambda$getDrawable$0(context, (Integer) obj);
                 }
@@ -114,7 +112,7 @@ public class Shape {
                 gradientDrawable.setCornerRadii(fArrRadii);
             }
         } else {
-            gradientDrawable.setCornerRadius(BitmapDescriptorFactory.HUE_RED);
+            gradientDrawable.setCornerRadius(0.0f);
         }
         return new ShapeDrawableWrapper(gradientDrawable, this.aspectRatio, this.scale, null);
     }

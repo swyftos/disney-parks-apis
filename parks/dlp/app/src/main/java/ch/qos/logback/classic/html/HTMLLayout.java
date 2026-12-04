@@ -11,7 +11,7 @@ import ch.qos.logback.core.pattern.Converter;
 import java.util.Locale;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class HTMLLayout extends HTMLLayoutBase<ILoggingEvent> {
     IThrowableRenderer throwableRenderer;
 

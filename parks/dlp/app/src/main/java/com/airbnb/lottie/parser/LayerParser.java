@@ -2,7 +2,8 @@ package com.airbnb.lottie.parser;
 
 import android.graphics.Color;
 import android.graphics.Rect;
-import androidx.media3.exoplayer.upstream.CmcdData;
+import androidx.work.impl.WorkDatabaseVersions;
+import androidx.work.impl.WorkManagerImpl;
 import com.airbnb.lottie.LottieComposition;
 import com.airbnb.lottie.model.animatable.AnimatableFloatValue;
 import com.airbnb.lottie.model.animatable.AnimatableTextFrame;
@@ -15,21 +16,21 @@ import com.airbnb.lottie.model.layer.Layer;
 import com.airbnb.lottie.parser.moshi.JsonReader;
 import com.airbnb.lottie.utils.Utils;
 import com.airbnb.lottie.value.Keyframe;
+import com.bumptech.glide.integration.webp.WebpHeaderParser;
 import com.contentsquare.android.core.system.DeviceInfo;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class LayerParser {
-    private static final JsonReader.Options NAMES = JsonReader.Options.m434of("nm", "ind", "refId", "ty", "parent", "sw", "sh", "sc", "ks", "tt", "masksProperties", "shapes", "t", "ef", "sr", "st", DeviceInfo.WIDTH, "h", "ip", "op", "tm", "cl", "hd", "ao", "bm");
-    private static final JsonReader.Options TEXT_NAMES = JsonReader.Options.m434of("d", CmcdData.Factory.OBJECT_TYPE_AUDIO_ONLY);
-    private static final JsonReader.Options EFFECTS_NAMES = JsonReader.Options.m434of("ty", "nm");
+    private static final JsonReader.Options NAMES = JsonReader.Options.of("nm", "ind", "refId", "ty", "parent", "sw", "sh", "sc", "ks", "tt", "masksProperties", "shapes", "t", "ef", "sr", DeviceInfo.BATCH_SDK_TYPE, DeviceInfo.WIDTH, DeviceInfo.HEIGHT, "ip", "op", "tm", "cl", "hd", "ao", "bm");
+    private static final JsonReader.Options TEXT_NAMES = JsonReader.Options.of("d", "a");
+    private static final JsonReader.Options EFFECTS_NAMES = JsonReader.Options.of("ty", "nm");
 
     public static Layer parse(LottieComposition lottieComposition) {
         Rect bounds = lottieComposition.getBounds();
-        return new Layer(Collections.emptyList(), lottieComposition, "__container", -1L, Layer.LayerType.PRE_COMP, -1L, null, Collections.emptyList(), new AnimatableTransform(), 0, 0, 0, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, bounds.width(), bounds.height(), null, null, Collections.emptyList(), Layer.MatteType.NONE, null, false, null, null, LBlendMode.NORMAL);
+        return new Layer(Collections.emptyList(), lottieComposition, "__container", -1L, Layer.LayerType.PRE_COMP, -1L, null, Collections.emptyList(), new AnimatableTransform(), 0, 0, 0, 0.0f, 0.0f, bounds.width(), bounds.height(), null, null, Collections.emptyList(), Layer.MatteType.NONE, null, false, null, null, LBlendMode.NORMAL);
     }
 
     public static Layer parse(JsonReader jsonReader, LottieComposition lottieComposition) throws IOException {
@@ -39,7 +40,7 @@ public class LayerParser {
         ArrayList arrayList = new ArrayList();
         ArrayList arrayList2 = new ArrayList();
         jsonReader.beginObject();
-        Float fValueOf = Float.valueOf(BitmapDescriptorFactory.HUE_RED);
+        Float fValueOf = Float.valueOf(0.0f);
         Float fValueOf2 = Float.valueOf(1.0f);
         Layer.MatteType matteType2 = matteType;
         LBlendMode lBlendMode2 = lBlendMode;
@@ -105,7 +106,7 @@ public class LayerParser {
                         lottieComposition.addWarning("Unsupported matte type: " + iNextInt4);
                     } else {
                         matteType2 = Layer.MatteType.values()[iNextInt4];
-                        int i = C18311.$SwitchMap$com$airbnb$lottie$model$layer$Layer$MatteType[matteType2.ordinal()];
+                        int i = AnonymousClass1.$SwitchMap$com$airbnb$lottie$model$layer$Layer$MatteType[matteType2.ordinal()];
                         if (i == 1) {
                             lottieComposition.addWarning("Unsupported matte type: Luma");
                         } else if (i == 2) {
@@ -189,10 +190,10 @@ public class LayerParser {
                 case 16:
                     fNextDouble3 = (float) (jsonReader.nextDouble() * ((double) Utils.dpScale()));
                     break;
-                case 17:
+                case WorkDatabaseVersions.VERSION_17 /* 17 */:
                     fNextDouble4 = (float) (jsonReader.nextDouble() * ((double) Utils.dpScale()));
                     break;
-                case 18:
+                case WorkDatabaseVersions.VERSION_18 /* 18 */:
                     fNextDouble = (float) jsonReader.nextDouble();
                     break;
                 case 19:
@@ -201,13 +202,13 @@ public class LayerParser {
                 case 20:
                     animatableFloatValue = AnimatableValueParser.parseFloat(jsonReader, lottieComposition, false);
                     break;
-                case 21:
+                case WebpHeaderParser.MAX_WEBP_HEADER_SIZE /* 21 */:
                     strNextString3 = jsonReader.nextString();
                     break;
-                case 22:
+                case WorkManagerImpl.MAX_PRE_JOB_SCHEDULER_API_LEVEL /* 22 */:
                     zNextBoolean = jsonReader.nextBoolean();
                     break;
-                case 23:
+                case WorkManagerImpl.MIN_JOB_SCHEDULER_API_LEVEL /* 23 */:
                     z = jsonReader.nextInt() == 1;
                     break;
                 case 24:
@@ -227,9 +228,9 @@ public class LayerParser {
         }
         jsonReader.endObject();
         ArrayList arrayList4 = new ArrayList();
-        if (fNextDouble > BitmapDescriptorFactory.HUE_RED) {
-            arrayList4.add(new Keyframe(lottieComposition, fValueOf, fValueOf, null, BitmapDescriptorFactory.HUE_RED, Float.valueOf(fNextDouble)));
-            f = BitmapDescriptorFactory.HUE_RED;
+        if (fNextDouble > 0.0f) {
+            arrayList4.add(new Keyframe(lottieComposition, fValueOf, fValueOf, null, 0.0f, Float.valueOf(fNextDouble)));
+            f = 0.0f;
         } else {
             f = 0.0f;
         }
@@ -250,8 +251,8 @@ public class LayerParser {
         return new Layer(arrayList2, lottieComposition, strNextString2, jNextInt, layerType, jNextInt2, strNextString, arrayList, animatableTransform, iNextInt, iNextInt2, color, fNextDouble5, fNextDouble2, fNextDouble3, fNextDouble4, documentData, animatableTextProperties, arrayList4, matteType2, animatableFloatValue, zNextBoolean, blurEffect, dropShadowEffect, lBlendMode2);
     }
 
-    /* JADX INFO: renamed from: com.airbnb.lottie.parser.LayerParser$1 */
-    static /* synthetic */ class C18311 {
+    /* JADX INFO: renamed from: com.airbnb.lottie.parser.LayerParser$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$airbnb$lottie$model$layer$Layer$MatteType;
 
         static {

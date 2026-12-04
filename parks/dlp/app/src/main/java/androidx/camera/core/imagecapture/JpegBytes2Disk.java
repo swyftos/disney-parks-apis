@@ -14,14 +14,14 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
-public class JpegBytes2Disk implements Operation<AbstractC0237In, ImageCapture.OutputFileResults> {
+public class JpegBytes2Disk implements Operation<In, ImageCapture.OutputFileResults> {
     @Override // androidx.camera.core.processing.Operation
     @NonNull
-    public ImageCapture.OutputFileResults apply(@NonNull AbstractC0237In abstractC0237In) throws ImageCaptureException {
-        Packet packet = abstractC0237In.getPacket();
-        ImageCapture.OutputFileOptions outputFileOptions = abstractC0237In.getOutputFileOptions();
+    public ImageCapture.OutputFileResults apply(@NonNull In in) throws ImageCaptureException {
+        Packet packet = in.getPacket();
+        ImageCapture.OutputFileOptions outputFileOptions = in.getOutputFileOptions();
         File fileCreateTempFile = FileUtil.createTempFile(outputFileOptions);
         writeBytesToFile(fileCreateTempFile, (byte[]) packet.getData());
         Exif exif = packet.getExif();
@@ -49,17 +49,15 @@ public class JpegBytes2Disk implements Operation<AbstractC0237In, ImageCapture.O
         }
     }
 
-    /* JADX INFO: renamed from: androidx.camera.core.imagecapture.JpegBytes2Disk$In */
     @AutoValue
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
-    public static abstract class AbstractC0237In {
+    public static abstract class In {
         abstract ImageCapture.OutputFileOptions getOutputFileOptions();
 
         abstract Packet getPacket();
 
         @NonNull
-        /* JADX INFO: renamed from: of */
-        public static AbstractC0237In m46of(@NonNull Packet<byte[]> packet, @NonNull ImageCapture.OutputFileOptions outputFileOptions) {
+        public static In of(@NonNull Packet<byte[]> packet, @NonNull ImageCapture.OutputFileOptions outputFileOptions) {
             return new AutoValue_JpegBytes2Disk_In(packet, outputFileOptions);
         }
     }

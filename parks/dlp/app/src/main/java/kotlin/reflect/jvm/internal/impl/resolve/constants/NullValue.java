@@ -5,7 +5,7 @@ import kotlin.reflect.jvm.internal.impl.descriptors.ModuleDescriptor;
 import kotlin.reflect.jvm.internal.impl.types.SimpleType;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class NullValue extends ConstantValue<Void> {
     public NullValue() {
         super(null);
@@ -13,9 +13,9 @@ public final class NullValue extends ConstantValue<Void> {
 
     @Override // kotlin.reflect.jvm.internal.impl.resolve.constants.ConstantValue
     @NotNull
-    public SimpleType getType(@NotNull ModuleDescriptor module) {
-        Intrinsics.checkNotNullParameter(module, "module");
-        SimpleType nullableNothingType = module.getBuiltIns().getNullableNothingType();
+    public SimpleType getType(@NotNull ModuleDescriptor moduleDescriptor) {
+        Intrinsics.checkNotNullParameter(moduleDescriptor, "module");
+        SimpleType nullableNothingType = moduleDescriptor.getBuiltIns().getNullableNothingType();
         Intrinsics.checkNotNullExpressionValue(nullableNothingType, "getNullableNothingType(...)");
         return nullableNothingType;
     }

@@ -4,7 +4,6 @@ import android.content.Context;
 import android.os.Handler;
 import androidx.annotation.NonNull;
 import androidx.annotation.WorkerThread;
-import androidx.media3.common.C0740C;
 import com.microsoft.appcenter.CancellationException;
 import com.microsoft.appcenter.http.HttpClient;
 import com.microsoft.appcenter.http.HttpResponse;
@@ -37,7 +36,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class DefaultChannel implements Channel {
     private final Handler mAppCenterHandler;
     private String mAppSecret;
@@ -326,7 +325,7 @@ public class DefaultChannel implements Channel {
                 DefaultChannel.this.mAppCenterHandler.post(new Runnable() { // from class: com.microsoft.appcenter.channel.DefaultChannel.1.1
                     @Override // java.lang.Runnable
                     public void run() {
-                        C44721 c44721 = C44721.this;
+                        AnonymousClass1 anonymousClass1 = AnonymousClass1.this;
                         DefaultChannel.this.handleSendingSuccess(groupState, str);
                     }
                 });
@@ -337,7 +336,7 @@ public class DefaultChannel implements Channel {
                 DefaultChannel.this.mAppCenterHandler.post(new Runnable() { // from class: com.microsoft.appcenter.channel.DefaultChannel.1.2
                     @Override // java.lang.Runnable
                     public void run() {
-                        C44721 c44721 = C44721.this;
+                        AnonymousClass1 anonymousClass1 = AnonymousClass1.this;
                         DefaultChannel.this.handleSendingFailure(groupState, str, exc);
                     }
                 });
@@ -500,7 +499,7 @@ public class DefaultChannel implements Channel {
     }
 
     private Long resolveTriggerInterval(GroupState groupState) {
-        if (groupState.mBatchTimeInterval > C0740C.DEFAULT_MAX_SEEK_TO_PREVIOUS_POSITION_MS) {
+        if (groupState.mBatchTimeInterval > 3000) {
             return resolveCustomTriggerInterval(groupState);
         }
         return resolveDefaultTriggerInterval(groupState);

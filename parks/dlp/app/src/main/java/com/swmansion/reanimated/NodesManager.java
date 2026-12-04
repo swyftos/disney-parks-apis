@@ -31,7 +31,6 @@ import com.facebook.react.uimanager.events.RCTEventEmitter;
 import com.swmansion.reanimated.layoutReanimation.AnimationsManager;
 import com.swmansion.reanimated.nativeProxy.NoopEventHandler;
 import com.swmansion.worklets.WorkletsModule;
-import gherkin.GherkinLanguageConstants;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedList;
@@ -44,7 +43,7 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.atomic.AtomicBoolean;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class NodesManager implements EventDispatcherListener {
     static final /* synthetic */ boolean $assertionsDisabled = false;
     private ReaCompatibility compatibility;
@@ -89,7 +88,6 @@ public class NodesManager implements EventDispatcherListener {
     public void dispatchCommand(final int i, final String str, final ReadableArray readableArray) {
         ReactContext reactContext = this.mContext;
         reactContext.runOnNativeModulesQueueThread(new GuardedRunnable(reactContext.getExceptionHandler()) { // from class: com.swmansion.reanimated.NodesManager.1
-            @Override // com.facebook.react.bridge.GuardedRunnable
             public void runGuarded() {
                 NodesManager.this.mUIManager.dispatchCommand(i, str, readableArray);
             }
@@ -155,20 +153,18 @@ public class NodesManager implements EventDispatcherListener {
     public NodesManager(ReactContext reactContext, WorkletsModule workletsModule) {
         this.mContext = reactContext;
         this.mWorkletsModule = workletsModule;
-        final UIManager uIManager = UIManagerHelper.getUIManager(reactContext, 2);
+        final UIManagerModule uIManager = UIManagerHelper.getUIManager(reactContext, 2);
         this.mUIManager = uIManager;
-        this.mUIImplementation = uIManager instanceof UIManagerModule ? ((UIManagerModule) uIManager).getUIImplementation() : null;
+        this.mUIImplementation = uIManager instanceof UIManagerModule ? uIManager.getUIImplementation() : null;
         Objects.requireNonNull(uIManager);
         this.mCustomEventNamesResolver = new UIManagerModule.CustomEventNamesResolver() { // from class: com.swmansion.reanimated.NodesManager$$ExternalSyntheticLambda0
-            @Override // com.facebook.react.uimanager.UIManagerModule.CustomEventNamesResolver
             public final String resolveCustomEventName(String str) {
                 return uIManager.resolveCustomDirectEventName(str);
             }
         };
-        this.mEventEmitter = (DeviceEventManagerModule.RCTDeviceEventEmitter) reactContext.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class);
+        this.mEventEmitter = reactContext.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class);
         this.mReactChoreographer = ReactChoreographer.getInstance();
         this.mChoreographerCallback = new GuardedFrameCallback(reactContext) { // from class: com.swmansion.reanimated.NodesManager.2
-            @Override // com.facebook.react.uimanager.GuardedFrameCallback
             protected void doFrameGuarded(long j) {
                 NodesManager.this.onAnimationFrame(j);
             }
@@ -263,7 +259,6 @@ public class NodesManager implements EventDispatcherListener {
         startUpdatingOnAnimationFrame();
     }
 
-    @Override // com.facebook.react.uimanager.events.EventDispatcherListener
     public void onEventDispatch(Event event) {
         if (this.mNativeProxy == null) {
             return;
@@ -367,7 +362,7 @@ public class NodesManager implements EventDispatcherListener {
                     Drawable background = viewResolveView.getBackground();
                     try {
                         String str2 = String.format("%08x", Integer.valueOf(((Integer) background.getClass().getMethod("getColor", new Class[0]).invoke(background, new Object[0])).intValue()));
-                        return GherkinLanguageConstants.COMMENT_PREFIX + str2.substring(2, 8) + str2.substring(0, 2);
+                        return "#" + str2.substring(2, 8) + str2.substring(0, 2);
                     } catch (Exception unused) {
                         return "Unable to resolve background color";
                     }
@@ -388,7 +383,7 @@ public class NodesManager implements EventDispatcherListener {
     private static WritableArray copyReadableArray(ReadableArray readableArray) {
         WritableArray writableArrayCreateArray = Arguments.createArray();
         for (int i = 0; i < readableArray.size(); i++) {
-            switch (C46154.$SwitchMap$com$facebook$react$bridge$ReadableType[readableArray.getType(i).ordinal()]) {
+            switch (AnonymousClass4.$SwitchMap$com$facebook$react$bridge$ReadableType[readableArray.getType(i).ordinal()]) {
                 case 1:
                     writableArrayCreateArray.pushBoolean(readableArray.getBoolean(i));
                     break;
@@ -414,8 +409,8 @@ public class NodesManager implements EventDispatcherListener {
         return writableArrayCreateArray;
     }
 
-    /* JADX INFO: renamed from: com.swmansion.reanimated.NodesManager$4 */
-    static /* synthetic */ class C46154 {
+    /* JADX INFO: renamed from: com.swmansion.reanimated.NodesManager$4, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass4 {
         static final /* synthetic */ int[] $SwitchMap$com$facebook$react$bridge$ReadableType;
 
         static {

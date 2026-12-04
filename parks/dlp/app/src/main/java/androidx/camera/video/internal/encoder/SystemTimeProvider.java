@@ -3,7 +3,7 @@ package androidx.camera.video.internal.encoder;
 import android.os.SystemClock;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class SystemTimeProvider implements TimeProvider {
     @Override // androidx.camera.video.internal.encoder.TimeProvider
     public long uptimeUs() {

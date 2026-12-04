@@ -14,9 +14,8 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.FilenameFilter;
 import java.io.IOException;
-import org.apache.commons.lang3.SystemProperties;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class FileManager {
     private static Context sContext;
 
@@ -34,7 +33,7 @@ public class FileManager {
         try {
             BufferedReader bufferedReader = new BufferedReader(new FileReader(file));
             try {
-                String property = System.getProperty(SystemProperties.LINE_SEPARATOR);
+                String property = System.getProperty("line.separator");
                 StringBuilder sb = new StringBuilder();
                 String line = bufferedReader.readLine();
                 if (line != null) {

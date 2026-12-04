@@ -16,14 +16,15 @@ import com.facebook.imagepipeline.image.CloseableStaticBitmap;
 import com.facebook.imagepipeline.image.ImmutableQualityInfo;
 import com.facebook.imagepipeline.request.ImageRequest;
 import com.facebook.infer.annotation.Nullsafe;
+import com.facebook.react.uimanager.drawable.InsetBoxShadowDrawableKt;
 import com.google.android.gms.common.internal.ImagesContract;
 import java.io.File;
 import java.io.IOException;
 import java.util.Map;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes3.dex */
-@RequiresApi(29)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
+@RequiresApi(InsetBoxShadowDrawableKt.MIN_INSET_BOX_SHADOW_SDK_VERSION)
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class LocalThumbnailBitmapSdk29Producer implements Producer<CloseableReference<CloseableImage>> {
     public static final String PRODUCER_NAME = "LocalThumbnailBitmapSdk29Producer";
@@ -81,10 +82,10 @@ public class LocalThumbnailBitmapSdk29Producer implements Producer<CloseableRefe
                 if (bitmapLoadThumbnail == null) {
                     return null;
                 }
-                CloseableStaticBitmap closeableStaticBitmapM1361of = CloseableStaticBitmap.m1361of(bitmapLoadThumbnail, SimpleBitmapReleaser.getInstance(), ImmutableQualityInfo.FULL_QUALITY, 0);
+                CloseableStaticBitmap closeableStaticBitmapOf = CloseableStaticBitmap.of(bitmapLoadThumbnail, SimpleBitmapReleaser.getInstance(), ImmutableQualityInfo.FULL_QUALITY, 0);
                 producerContext.putExtra("image_format", "thumbnail");
-                closeableStaticBitmapM1361of.putExtras(producerContext.getExtras());
-                return CloseableReference.m1345of(closeableStaticBitmapM1361of);
+                closeableStaticBitmapOf.putExtras(producerContext.getExtras());
+                return CloseableReference.of(closeableStaticBitmapOf);
             }
 
             @Override // com.facebook.imagepipeline.producers.StatefulProducerRunnable, com.facebook.common.executors.StatefulRunnable
@@ -96,7 +97,7 @@ public class LocalThumbnailBitmapSdk29Producer implements Producer<CloseableRefe
             /* JADX INFO: Access modifiers changed from: protected */
             @Override // com.facebook.imagepipeline.producers.StatefulProducerRunnable
             public Map getExtraMapOnSuccess(CloseableReference closeableReference) {
-                return ImmutableMap.m1263of("createdThumbnail", String.valueOf(closeableReference != null));
+                return ImmutableMap.of("createdThumbnail", String.valueOf(closeableReference != null));
             }
 
             /* JADX INFO: Access modifiers changed from: protected */

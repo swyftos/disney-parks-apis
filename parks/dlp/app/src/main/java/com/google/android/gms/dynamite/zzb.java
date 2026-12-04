@@ -4,7 +4,7 @@ import android.os.Looper;
 import android.util.Log;
 import androidx.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class zzb {
     private static ClassLoader zza;
     private static Thread zzb;
@@ -86,12 +86,12 @@ public final class zzb {
                                         e = e4;
                                     }
                                 }
-                            } catch (Throwable th) {
-                                throw th;
+                            } catch (SecurityException e5) {
+                                e = e5;
+                                thread = null;
                             }
-                        } catch (SecurityException e5) {
-                            e = e5;
-                            thread = null;
+                        } catch (Throwable th) {
+                            throw th;
                         }
                     }
                     thread2 = thread;

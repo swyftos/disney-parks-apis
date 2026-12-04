@@ -2,7 +2,7 @@ package com.github.penfeizhou.animation.glide;
 
 import com.bumptech.glide.load.Option;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class AnimationDecoderOption {
     public static final Option<Boolean> DISABLE_ANIMATION_APNG_DECODER;
     public static final Option<Boolean> DISABLE_ANIMATION_AVIF_DECODER;

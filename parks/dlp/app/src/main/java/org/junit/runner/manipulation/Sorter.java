@@ -7,7 +7,7 @@ import java.util.Comparator;
 import java.util.List;
 import org.junit.runner.Description;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class Sorter extends Ordering implements Comparator<Description> {
     public static final Sorter NULL = new Sorter(new Comparator() { // from class: org.junit.runner.manipulation.Sorter.1
         @Override // java.util.Comparator

@@ -5,7 +5,7 @@ import androidx.test.espresso.core.internal.deps.guava.base.Optional;
 import androidx.test.espresso.core.internal.deps.guava.base.Supplier;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class EspressoOptional<T> {
     private final Optional delegate;
 
@@ -21,9 +21,8 @@ public final class EspressoOptional<T> {
         return new EspressoOptional<>(Optional.fromNullable(t));
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <T> EspressoOptional<T> m396of(T t) {
-        return new EspressoOptional<>(Optional.m385of(t));
+    public static <T> EspressoOptional<T> of(T t) {
+        return new EspressoOptional<>(Optional.of(t));
     }
 
     public static <T> Iterable<T> presentInstances(Iterable<? extends Optional<? extends T>> iterable) {
@@ -53,9 +52,8 @@ public final class EspressoOptional<T> {
         return this.delegate.isPresent();
     }
 
-    /* JADX INFO: renamed from: or */
-    public Optional<T> m397or(Optional<? extends T> optional) {
-        return this.delegate.mo381or((Optional) optional);
+    public Optional<T> or(Optional<? extends T> optional) {
+        return this.delegate.or((Optional) optional);
     }
 
     public T orNull() {
@@ -70,13 +68,11 @@ public final class EspressoOptional<T> {
         return this.delegate.transform(function);
     }
 
-    /* JADX INFO: renamed from: or */
-    public T m398or(Supplier<? extends T> supplier) {
-        return (T) this.delegate.mo382or((Supplier) supplier);
+    public T or(Supplier<? extends T> supplier) {
+        return (T) this.delegate.or((Supplier) supplier);
     }
 
-    /* JADX INFO: renamed from: or */
-    public T m399or(T t) {
-        return (T) this.delegate.mo383or(t);
+    public T or(T t) {
+        return (T) this.delegate.or(t);
     }
 }

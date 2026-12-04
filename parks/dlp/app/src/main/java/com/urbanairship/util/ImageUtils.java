@@ -15,7 +15,7 @@ import java.io.IOException;
 import java.net.URISyntaxException;
 import java.net.URL;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class ImageUtils {
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -87,7 +87,7 @@ public final class ImageUtils {
             }
         });
         if (bitmap != null) {
-            UALog.m1741d("Fetched image from: %s. Original image size: %dx%d. Requested image size: %dx%d. Bitmap size: %dx%d.", url, Integer.valueOf(i), Integer.valueOf(i2), Integer.valueOf(i), Integer.valueOf(i2), Integer.valueOf(bitmap.getWidth()), Integer.valueOf(bitmap.getHeight()));
+            UALog.d("Fetched image from: %s. Original image size: %dx%d. Requested image size: %dx%d. Bitmap size: %dx%d.", new Object[]{url, Integer.valueOf(i), Integer.valueOf(i2), Integer.valueOf(i), Integer.valueOf(i2), Integer.valueOf(bitmap.getWidth()), Integer.valueOf(bitmap.getHeight())});
         }
         return bitmap;
     }
@@ -149,7 +149,7 @@ public final class ImageUtils {
     /* JADX WARN: Multi-variable type inference failed */
     private static Object fetchImage(Context context, URL url, ImageProcessor imageProcessor) throws Throwable {
         File fileCreateTempFile;
-        UALog.m1751v("Fetching image from: %s", url);
+        UALog.v("Fetching image from: %s", new Object[]{url});
         boolean z = false;
         File file = 0;
         try {
@@ -161,23 +161,23 @@ public final class ImageUtils {
                     z = true;
                     try {
                         if (!FileUtils.downloadFile(url, fileCreateTempFile).isSuccess) {
-                            UALog.m1751v("Failed to fetch image from: %s", url);
+                            UALog.v("Failed to fetch image from: %s", new Object[]{url});
                             if (fileCreateTempFile != null) {
                                 if (fileCreateTempFile.delete()) {
-                                    UALog.m1751v("Deleted temp file: %s", fileCreateTempFile);
+                                    UALog.v("Deleted temp file: %s", new Object[]{fileCreateTempFile});
                                 } else {
-                                    UALog.m1751v("Failed to delete temp file: %s", fileCreateTempFile);
+                                    UALog.v("Failed to delete temp file: %s", new Object[]{fileCreateTempFile});
                                 }
                             }
                             return null;
                         }
                     } catch (URISyntaxException unused) {
-                        UALog.m1744e("ImageUtils - Invalid URL: %s ", url);
+                        UALog.e("ImageUtils - Invalid URL: %s ", new Object[]{url});
                         if (z && fileCreateTempFile != null) {
                             if (fileCreateTempFile.delete()) {
-                                UALog.m1751v("Deleted temp file: %s", fileCreateTempFile);
+                                UALog.v("Deleted temp file: %s", new Object[]{fileCreateTempFile});
                             } else {
-                                UALog.m1751v("Failed to delete temp file: %s", fileCreateTempFile);
+                                UALog.v("Failed to delete temp file: %s", new Object[]{fileCreateTempFile});
                             }
                         }
                         return null;
@@ -186,33 +186,33 @@ public final class ImageUtils {
                 Object objOnProcessFile = imageProcessor.onProcessFile(fileCreateTempFile);
                 if (z && fileCreateTempFile != null) {
                     if (fileCreateTempFile.delete()) {
-                        UALog.m1751v("Deleted temp file: %s", fileCreateTempFile);
+                        UALog.v("Deleted temp file: %s", new Object[]{fileCreateTempFile});
                     } else {
-                        UALog.m1751v("Failed to delete temp file: %s", fileCreateTempFile);
+                        UALog.v("Failed to delete temp file: %s", new Object[]{fileCreateTempFile});
                     }
                 }
                 return objOnProcessFile;
-            } catch (URISyntaxException unused2) {
-                fileCreateTempFile = null;
             } catch (Throwable th) {
+                file = context;
                 th = th;
-                if (0 != 0) {
+                if (0 != 0 && file != 0) {
                     if (file.delete()) {
-                        UALog.m1751v("Deleted temp file: %s", file);
+                        UALog.v("Deleted temp file: %s", new Object[]{file});
                     } else {
-                        UALog.m1751v("Failed to delete temp file: %s", file);
+                        UALog.v("Failed to delete temp file: %s", new Object[]{file});
                     }
                 }
                 throw th;
             }
+        } catch (URISyntaxException unused2) {
+            fileCreateTempFile = null;
         } catch (Throwable th2) {
-            file = context;
             th = th2;
-            if (0 != 0 && file != 0) {
+            if (0 != 0) {
                 if (file.delete()) {
-                    UALog.m1751v("Deleted temp file: %s", file);
+                    UALog.v("Deleted temp file: %s", new Object[]{file});
                 } else {
-                    UALog.m1751v("Failed to delete temp file: %s", file);
+                    UALog.v("Failed to delete temp file: %s", new Object[]{file});
                 }
             }
             throw th;
@@ -240,7 +240,7 @@ public final class ImageUtils {
         }
 
         public int hashCode() {
-            return ObjectsCompat.hash(Integer.valueOf(this.width), Integer.valueOf(this.height));
+            return ObjectsCompat.hash(new Object[]{Integer.valueOf(this.width), Integer.valueOf(this.height)});
         }
     }
 }

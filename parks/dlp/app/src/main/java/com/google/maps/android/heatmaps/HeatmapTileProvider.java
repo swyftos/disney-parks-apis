@@ -2,22 +2,22 @@ package com.google.maps.android.heatmaps;
 
 import android.graphics.Bitmap;
 import android.graphics.Color;
-import androidx.camera.video.AudioStats;
 import androidx.collection.LongSparseArray;
-import com.facebook.imageutils.JfifUtil;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.Tile;
 import com.google.android.gms.maps.model.TileProvider;
 import com.google.maps.android.geometry.Bounds;
 import com.google.maps.android.geometry.Point;
 import com.google.maps.android.quadtree.PointQuadTree;
+import com.google.mlkit.common.MlKitException;
+import com.google.mlkit.vision.barcode.common.Barcode;
 import java.io.ByteArrayOutputStream;
 import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class HeatmapTileProvider implements TileProvider {
     public static final Gradient DEFAULT_GRADIENT;
     private static final int[] DEFAULT_GRADIENT_COLORS;
@@ -36,7 +36,7 @@ public class HeatmapTileProvider implements TileProvider {
     private PointQuadTree mTree;
 
     static {
-        int[] iArr = {Color.rgb(102, JfifUtil.MARKER_APP1, 0), Color.rgb(255, 0, 0)};
+        int[] iArr = {Color.rgb(MlKitException.MODEL_HASH_MISMATCH, 225, 0), Color.rgb(255, 0, 0)};
         DEFAULT_GRADIENT_COLORS = iArr;
         float[] fArr = {0.2f, 1.0f};
         DEFAULT_GRADIENT_START_POINTS = fArr;
@@ -48,7 +48,7 @@ public class HeatmapTileProvider implements TileProvider {
         private int radius = 20;
         private Gradient gradient = HeatmapTileProvider.DEFAULT_GRADIENT;
         private double opacity = 0.7d;
-        private double intensity = AudioStats.AUDIO_AMPLITUDE_NONE;
+        private double intensity = 0.0d;
 
         public Builder data(Collection<LatLng> collection) {
             return weightedData(HeatmapTileProvider.wrapData(collection));
@@ -77,7 +77,7 @@ public class HeatmapTileProvider implements TileProvider {
 
         public Builder opacity(double d) {
             this.opacity = d;
-            if (d < AudioStats.AUDIO_AMPLITUDE_NONE || d > 1.0d) {
+            if (d < 0.0d || d > 1.0d) {
                 throw new IllegalArgumentException("Opacity must be in range [0, 1]");
             }
             return this;
@@ -143,7 +143,6 @@ public class HeatmapTileProvider implements TileProvider {
     /* JADX WARN: Code duplicated, block: B:18:0x00b6  */
     /* JADX WARN: Code duplicated, block: B:21:0x00d9 A[LOOP:0: B:19:0x00d3->B:21:0x00d9, LOOP_END] */
     /* JADX WARN: Code duplicated, block: B:25:0x0104 A[LOOP:1: B:23:0x00fe->B:25:0x0104, LOOP_END] */
-    @Override // com.google.android.gms.maps.model.TileProvider
     public Tile getTile(int i, int i2, int i3) {
         double d;
         double d2;
@@ -154,19 +153,19 @@ public class HeatmapTileProvider implements TileProvider {
         double dPow = 1.0d / Math.pow(2.0d, i3);
         int i4 = this.mRadius;
         double d3 = (((double) i4) * dPow) / 512.0d;
-        double d4 = ((2.0d * d3) + dPow) / ((double) ((i4 * 2) + 512));
+        double d4 = ((2.0d * d3) + dPow) / ((double) ((i4 * 2) + Barcode.FORMAT_UPC_A));
         double d5 = (((double) i) * dPow) - d3;
         double d6 = (((double) (i + 1)) * dPow) + d3;
         double d7 = (((double) i2) * dPow) - d3;
         double d8 = (((double) (i2 + 1)) * dPow) + d3;
         Collection<WeightedLatLng> arrayList = new ArrayList();
-        if (d5 < AudioStats.AUDIO_AMPLITUDE_NONE) {
+        if (d5 < 0.0d) {
             arrayList = this.mTree.search(new Bounds(d5 + 1.0d, 1.0d, d7, d8));
             d = -1.0d;
         } else {
             d = 1.0d;
             if (d6 > 1.0d) {
-                arrayList = this.mTree.search(new Bounds(AudioStats.AUDIO_AMPLITUDE_NONE, d6 - 1.0d, d7, d8));
+                arrayList = this.mTree.search(new Bounds(0.0d, d6 - 1.0d, d7, d8));
             } else {
                 d2 = 0.0d;
             }
@@ -180,18 +179,18 @@ public class HeatmapTileProvider implements TileProvider {
                 return TileProvider.NO_TILE;
             }
             int i5 = this.mRadius;
-            dArr = (double[][]) Array.newInstance((Class<?>) Double.TYPE, (i5 * 2) + 512, (i5 * 2) + 512);
+            dArr = (double[][]) Array.newInstance((Class<?>) Double.TYPE, (i5 * 2) + Barcode.FORMAT_UPC_A, (i5 * 2) + Barcode.FORMAT_UPC_A);
             for (WeightedLatLng weightedLatLng : collectionSearch) {
                 Point point = weightedLatLng.getPoint();
-                int i6 = (int) ((point.f3580x - d5) / d4);
-                int i7 = (int) ((point.f3581y - d7) / d4);
+                int i6 = (int) ((point.x - d5) / d4);
+                int i7 = (int) ((point.y - d7) / d4);
                 double[] dArr2 = dArr[i6];
                 dArr2[i7] = dArr2[i7] + weightedLatLng.getIntensity();
             }
             for (WeightedLatLng weightedLatLng2 : arrayList) {
                 Point point2 = weightedLatLng2.getPoint();
-                int i8 = (int) (((point2.f3580x + d2) - d5) / d4);
-                int i9 = (int) ((point2.f3581y - d7) / d4);
+                int i8 = (int) (((point2.x + d2) - d5) / d4);
+                int i9 = (int) ((point2.y - d7) / d4);
                 double[] dArr3 = dArr[i8];
                 dArr3[i9] = dArr3[i9] + weightedLatLng2.getIntensity();
             }
@@ -208,18 +207,18 @@ public class HeatmapTileProvider implements TileProvider {
             return TileProvider.NO_TILE;
         }
         int i10 = this.mRadius;
-        dArr = (double[][]) Array.newInstance((Class<?>) Double.TYPE, (i10 * 2) + 512, (i10 * 2) + 512);
+        dArr = (double[][]) Array.newInstance((Class<?>) Double.TYPE, (i10 * 2) + Barcode.FORMAT_UPC_A, (i10 * 2) + Barcode.FORMAT_UPC_A);
         while (r1.hasNext()) {
             Point point3 = weightedLatLng.getPoint();
-            int i11 = (int) ((point3.f3580x - d5) / d4);
-            int i12 = (int) ((point3.f3581y - d7) / d4);
+            int i11 = (int) ((point3.x - d5) / d4);
+            int i12 = (int) ((point3.y - d7) / d4);
             double[] dArr4 = dArr[i11];
             dArr4[i12] = dArr4[i12] + weightedLatLng.getIntensity();
         }
         while (r1.hasNext()) {
             Point point4 = weightedLatLng2.getPoint();
-            int i13 = (int) (((point4.f3580x + d2) - d5) / d4);
-            int i14 = (int) ((point4.f3581y - d7) / d4);
+            int i13 = (int) (((point4.x + d2) - d5) / d4);
+            int i14 = (int) ((point4.y - d7) / d4);
             double[] dArr5 = dArr[i13];
             dArr5[i14] = dArr5[i14] + weightedLatLng2.getIntensity();
         }
@@ -250,7 +249,7 @@ public class HeatmapTileProvider implements TileProvider {
     private double[] getMaxIntensities(int i) {
         int i2;
         double[] dArr = new double[22];
-        if (this.mCustomMaxIntensity != AudioStats.AUDIO_AMPLITUDE_NONE) {
+        if (this.mCustomMaxIntensity != 0.0d) {
             for (int i3 = 0; i3 < 22; i3++) {
                 dArr[i3] = this.mCustomMaxIntensity;
             }
@@ -278,22 +277,22 @@ public class HeatmapTileProvider implements TileProvider {
     private static Tile convertBitmap(Bitmap bitmap) {
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         bitmap.compress(Bitmap.CompressFormat.PNG, 100, byteArrayOutputStream);
-        return new Tile(512, 512, byteArrayOutputStream.toByteArray());
+        return new Tile(Barcode.FORMAT_UPC_A, Barcode.FORMAT_UPC_A, byteArrayOutputStream.toByteArray());
     }
 
     static Bounds getBounds(Collection collection) {
         Iterator it = collection.iterator();
         WeightedLatLng weightedLatLng = (WeightedLatLng) it.next();
-        double d = weightedLatLng.getPoint().f3580x;
-        double d2 = weightedLatLng.getPoint().f3580x;
+        double d = weightedLatLng.getPoint().x;
+        double d2 = weightedLatLng.getPoint().x;
         double d3 = d;
         double d4 = d2;
-        double d5 = weightedLatLng.getPoint().f3581y;
-        double d6 = weightedLatLng.getPoint().f3581y;
+        double d5 = weightedLatLng.getPoint().y;
+        double d6 = weightedLatLng.getPoint().y;
         while (it.hasNext()) {
             WeightedLatLng weightedLatLng2 = (WeightedLatLng) it.next();
-            double d7 = weightedLatLng2.getPoint().f3580x;
-            double d8 = weightedLatLng2.getPoint().f3581y;
+            double d7 = weightedLatLng2.getPoint().x;
+            double d8 = weightedLatLng2.getPoint().y;
             if (d7 < d3) {
                 d3 = d7;
             }
@@ -329,7 +328,7 @@ public class HeatmapTileProvider implements TileProvider {
         double[][] dArr3 = (double[][]) Array.newInstance((Class<?>) Double.TYPE, length, length);
         int i6 = 0;
         while (true) {
-            double d = AudioStats.AUDIO_AMPLITUDE_NONE;
+            double d = 0.0d;
             if (i6 >= length) {
                 break;
             }
@@ -349,7 +348,7 @@ public class HeatmapTileProvider implements TileProvider {
                     }
                 }
                 i7++;
-                d = AudioStats.AUDIO_AMPLITUDE_NONE;
+                d = 0.0d;
             }
             i6++;
             i5 = 0;
@@ -361,7 +360,7 @@ public class HeatmapTileProvider implements TileProvider {
             int i14 = i12;
             while (i14 < length) {
                 double d3 = dArr3[i13][i14];
-                if (d3 != AudioStats.AUDIO_AMPLITUDE_NONE) {
+                if (d3 != 0.0d) {
                     int i15 = i14 + iFloor;
                     if (i3 < i15) {
                         i15 = i3;
@@ -394,7 +393,7 @@ public class HeatmapTileProvider implements TileProvider {
                 double d2 = dArr[i3][i2];
                 int i4 = (i2 * length2) + i3;
                 int i5 = (int) (d2 * length);
-                if (d2 != AudioStats.AUDIO_AMPLITUDE_NONE) {
+                if (d2 != 0.0d) {
                     if (i5 < iArr.length) {
                         iArr2[i4] = iArr[i5];
                     } else {
@@ -422,11 +421,11 @@ public class HeatmapTileProvider implements TileProvider {
         double d6 = ((double) ((int) (((double) (i2 / (i * 2))) + 0.5d))) / d4;
         LongSparseArray longSparseArray = new LongSparseArray();
         Iterator it = collection.iterator();
-        double d7 = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double d7 = 0.0d;
         while (it.hasNext()) {
             WeightedLatLng weightedLatLng = (WeightedLatLng) it.next();
-            double d8 = weightedLatLng.getPoint().f3580x;
-            int i3 = (int) ((weightedLatLng.getPoint().f3581y - d3) * d6);
+            double d8 = weightedLatLng.getPoint().x;
+            int i3 = (int) ((weightedLatLng.getPoint().y - d3) * d6);
             long j = (int) ((d8 - d) * d6);
             LongSparseArray longSparseArray2 = (LongSparseArray) longSparseArray.get(j);
             if (longSparseArray2 == null) {
@@ -436,7 +435,7 @@ public class HeatmapTileProvider implements TileProvider {
             long j2 = i3;
             Double dValueOf = (Double) longSparseArray2.get(j2);
             if (dValueOf == null) {
-                dValueOf = Double.valueOf(AudioStats.AUDIO_AMPLITUDE_NONE);
+                dValueOf = Double.valueOf(0.0d);
             }
             double dDoubleValue = dValueOf.doubleValue() + weightedLatLng.getIntensity();
             longSparseArray2.put(j2, Double.valueOf(dDoubleValue));

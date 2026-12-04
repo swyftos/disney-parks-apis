@@ -49,13 +49,11 @@ import androidx.appcompat.view.CollapsibleActionView;
 import androidx.core.view.ViewCompat;
 import androidx.cursoradapter.widget.CursorAdapter;
 import androidx.customview.view.AbsSavedState;
+import androidx.media3.extractor.ts.PsExtractor;
 import com.appdynamics.eumagent.runtime.InstrumentationCallbacks;
-import com.facebook.react.uimanager.ViewProps;
-import com.google.android.gms.actions.SearchIntents;
-import com.urbanairship.util.PendingIntentCompat;
 import java.util.WeakHashMap;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class SearchView extends LinearLayoutCompat implements CollapsibleActionView {
     static final boolean DBG = false;
     private static final String IME_OPTION_NO_MICROPHONE = "nm";
@@ -143,7 +141,7 @@ public class SearchView extends LinearLayoutCompat implements CollapsibleActionV
         @Override // android.view.inspector.InspectionCompanion
         public void mapProperties(@NonNull PropertyMapper propertyMapper) {
             this.mImeOptionsId = propertyMapper.mapInt("imeOptions", R.attr.imeOptions);
-            this.mMaxWidthId = propertyMapper.mapInt(ViewProps.MAX_WIDTH, R.attr.maxWidth);
+            this.mMaxWidthId = propertyMapper.mapInt("maxWidth", R.attr.maxWidth);
             this.mIconifiedByDefaultId = propertyMapper.mapBoolean("iconifiedByDefault", androidx.appcompat.R.attr.iconifiedByDefault);
             this.mQueryHintId = propertyMapper.mapObject("queryHint", androidx.appcompat.R.attr.queryHint);
             this.mPropertiesMapped = true;
@@ -877,7 +875,7 @@ public class SearchView extends LinearLayoutCompat implements CollapsibleActionV
         this.mExpandedInActionView = true;
         int imeOptions = this.mSearchSrcTextView.getImeOptions();
         this.mCollapsedImeOptions = imeOptions;
-        this.mSearchSrcTextView.setImeOptions(imeOptions | PendingIntentCompat.FLAG_MUTABLE);
+        this.mSearchSrcTextView.setImeOptions(imeOptions | 33554432);
         this.mSearchSrcTextView.setText("");
         setIconified(false);
     }
@@ -1035,7 +1033,7 @@ public class SearchView extends LinearLayoutCompat implements CollapsibleActionV
         }
         intent.putExtra("user_query", this.mUserQuery);
         if (str3 != null) {
-            intent.putExtra(SearchIntents.EXTRA_QUERY, str3);
+            intent.putExtra("query", str3);
         }
         if (str2 != null) {
             intent.putExtra("intent_extra_data_key", str2);
@@ -1309,10 +1307,13 @@ public class SearchView extends LinearLayoutCompat implements CollapsibleActionV
             if (i >= 960 && i2 >= 720 && configuration.orientation == 2) {
                 return 256;
             }
-            if (i < 600) {
-                return (i < 640 || i2 < 480) ? 160 : 192;
+            if (i >= 600) {
+                return PsExtractor.AUDIO_STREAM;
             }
-            return 192;
+            if (i < 640 || i2 < 480) {
+                return 160;
+            }
+            return PsExtractor.AUDIO_STREAM;
         }
 
         @Override // androidx.appcompat.widget.AppCompatAutoCompleteTextView, android.widget.TextView, android.view.View

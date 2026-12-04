@@ -2,9 +2,8 @@ package com.facebook.react.uimanager.events;
 
 import android.view.MotionEvent;
 import androidx.annotation.Nullable;
-import androidx.camera.video.AudioStats;
-import androidx.constraintlayout.core.motion.utils.TypedValues;
 import androidx.core.util.Pools;
+import com.disney.id.android.tracker.OneIDTrackerEvent;
 import com.facebook.infer.annotation.Assertions;
 import com.facebook.react.bridge.Arguments;
 import com.facebook.react.bridge.ReactSoftExceptionLogger;
@@ -19,13 +18,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class PointerEvent extends Event<PointerEvent> {
     private static final Pools.SynchronizedPool<PointerEvent> EVENTS_POOL = new Pools.SynchronizedPool<>(6);
     private static final int POINTER_EVENTS_POOL_SIZE = 6;
     private static final String TAG = "PointerEvent";
     private static final short UNSET_COALESCING_KEY = -1;
-    private short mCoalescingKey = -1;
+    private short mCoalescingKey = UNSET_COALESCING_KEY;
 
     @Nullable
     private Event.EventAnimationDriverMatchSpec mEventAnimationDriverMatchSpec;
@@ -41,21 +40,21 @@ public class PointerEvent extends Event<PointerEvent> {
     private List<WritableMap> mPointersEventData;
 
     public static PointerEvent obtain(String str, int i, PointerEventState pointerEventState, MotionEvent motionEvent) {
-        PointerEvent pointerEventAcquire = EVENTS_POOL.acquire();
-        if (pointerEventAcquire == null) {
-            pointerEventAcquire = new PointerEvent();
+        PointerEvent pointerEvent = (PointerEvent) EVENTS_POOL.acquire();
+        if (pointerEvent == null) {
+            pointerEvent = new PointerEvent();
         }
-        pointerEventAcquire.init(str, i, pointerEventState, (MotionEvent) Assertions.assertNotNull(motionEvent), (short) 0);
-        return pointerEventAcquire;
+        pointerEvent.init(str, i, pointerEventState, (MotionEvent) Assertions.assertNotNull(motionEvent), (short) 0);
+        return pointerEvent;
     }
 
     public static PointerEvent obtain(String str, int i, PointerEventState pointerEventState, MotionEvent motionEvent, short s) {
-        PointerEvent pointerEventAcquire = EVENTS_POOL.acquire();
-        if (pointerEventAcquire == null) {
-            pointerEventAcquire = new PointerEvent();
+        PointerEvent pointerEvent = (PointerEvent) EVENTS_POOL.acquire();
+        if (pointerEvent == null) {
+            pointerEvent = new PointerEvent();
         }
-        pointerEventAcquire.init(str, i, pointerEventState, (MotionEvent) Assertions.assertNotNull(motionEvent), s);
-        return pointerEventAcquire;
+        pointerEvent.init(str, i, pointerEventState, (MotionEvent) Assertions.assertNotNull(motionEvent), s);
+        return pointerEvent;
     }
 
     private void init(String str, int i, PointerEventState pointerEventState, MotionEvent motionEvent, short s) {
@@ -179,11 +178,11 @@ public class PointerEvent extends Event<PointerEvent> {
         float[] fArr3 = this.mEventState.getOffsetByPointerId().get(Integer.valueOf(pointerId));
         writableMapCreateMap.putDouble("offsetX", PixelUtil.toDIPFromPixel(fArr3[0]));
         writableMapCreateMap.putDouble("offsetY", PixelUtil.toDIPFromPixel(fArr3[1]));
-        writableMapCreateMap.putInt(TypedValues.AttributesType.S_TARGET, getViewTag());
-        writableMapCreateMap.putDouble("timestamp", getTimestampMs());
+        writableMapCreateMap.putInt("target", getViewTag());
+        writableMapCreateMap.putDouble(OneIDTrackerEvent.EVENT_PARAM_TIMESTAMP, getTimestampMs());
         writableMapCreateMap.putInt("detail", 0);
-        writableMapCreateMap.putDouble("tiltX", AudioStats.AUDIO_AMPLITUDE_NONE);
-        writableMapCreateMap.putDouble("tiltY", AudioStats.AUDIO_AMPLITUDE_NONE);
+        writableMapCreateMap.putDouble("tiltX", 0.0d);
+        writableMapCreateMap.putDouble("tiltY", 0.0d);
         writableMapCreateMap.putInt("twist", 0);
         if (w3CPointerType.equals(PointerEventHelper.POINTER_TYPE_MOUSE) || isClickEvent()) {
             writableMapCreateMap.putDouble("width", 1.0d);
@@ -197,7 +196,7 @@ public class PointerEvent extends Event<PointerEvent> {
         writableMapCreateMap.putInt("button", PointerEventHelper.getButtonChange(w3CPointerType, this.mEventState.getLastButtonState(), buttonState));
         writableMapCreateMap.putInt("buttons", PointerEventHelper.getButtons(this.mEventName, w3CPointerType, buttonState));
         writableMapCreateMap.putDouble("pressure", isClickEvent() ? 0.0d : PointerEventHelper.getPressure(writableMapCreateMap.getInt("buttons"), this.mEventName));
-        writableMapCreateMap.putDouble("tangentialPressure", AudioStats.AUDIO_AMPLITUDE_NONE);
+        writableMapCreateMap.putDouble("tangentialPressure", 0.0d);
         addModifierKeyData(writableMapCreateMap, this.mMotionEvent.getMetaState());
         return writableMapCreateMap;
     }

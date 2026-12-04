@@ -1,6 +1,5 @@
 package org.bouncycastle.crypto.generators;
 
-import ch.qos.logback.core.net.SyslogConstants;
 import org.bouncycastle.asn1.cmc.BodyPartID;
 import org.bouncycastle.crypto.Digest;
 import org.bouncycastle.crypto.digests.Blake2bDigest;
@@ -9,7 +8,7 @@ import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.Longs;
 import org.bouncycastle.util.Pack;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class Argon2BytesGenerator {
     private static final byte[] ZERO_BYTES = new byte[4];
     private int laneLength;
@@ -18,24 +17,22 @@ public class Argon2BytesGenerator {
     private int segmentLength;
 
     private static class Block {
-
-        /* JADX INFO: renamed from: v */
-        private final long[] f4422v;
+        private final long[] v;
 
         private Block() {
-            this.f4422v = new long[128];
+            this.v = new long[128];
         }
 
         /* JADX INFO: Access modifiers changed from: private */
         public void copyBlock(Block block) {
-            System.arraycopy(block.f4422v, 0, this.f4422v, 0, 128);
+            System.arraycopy(block.v, 0, this.v, 0, 128);
         }
 
         /* JADX INFO: Access modifiers changed from: private */
         public void xor(Block block, Block block2) {
-            long[] jArr = this.f4422v;
-            long[] jArr2 = block.f4422v;
-            long[] jArr3 = block2.f4422v;
+            long[] jArr = this.v;
+            long[] jArr2 = block.v;
+            long[] jArr3 = block2.v;
             for (int i = 0; i < 128; i++) {
                 jArr[i] = jArr2[i] ^ jArr3[i];
             }
@@ -43,8 +40,8 @@ public class Argon2BytesGenerator {
 
         /* JADX INFO: Access modifiers changed from: private */
         public void xorWith(Block block) {
-            long[] jArr = this.f4422v;
-            long[] jArr2 = block.f4422v;
+            long[] jArr = this.v;
+            long[] jArr2 = block.v;
             for (int i = 0; i < 128; i++) {
                 jArr[i] = jArr[i] ^ jArr2[i];
             }
@@ -52,16 +49,16 @@ public class Argon2BytesGenerator {
 
         /* JADX INFO: Access modifiers changed from: private */
         public void xorWith(Block block, Block block2) {
-            long[] jArr = this.f4422v;
-            long[] jArr2 = block.f4422v;
-            long[] jArr3 = block2.f4422v;
+            long[] jArr = this.v;
+            long[] jArr2 = block.v;
+            long[] jArr3 = block2.v;
             for (int i = 0; i < 128; i++) {
                 jArr[i] = jArr[i] ^ (jArr2[i] ^ jArr3[i]);
             }
         }
 
         public Block clear() {
-            Arrays.fill(this.f4422v, 0L);
+            Arrays.fill(this.v, 0L);
             return this;
         }
 
@@ -69,30 +66,26 @@ public class Argon2BytesGenerator {
             if (bArr.length < 1024) {
                 throw new IllegalArgumentException("input shorter than blocksize");
             }
-            Pack.littleEndianToLong(bArr, 0, this.f4422v);
+            Pack.littleEndianToLong(bArr, 0, this.v);
         }
 
         void toBytes(byte[] bArr) {
             if (bArr.length < 1024) {
                 throw new IllegalArgumentException("output shorter than blocksize");
             }
-            Pack.longToLittleEndian(this.f4422v, bArr, 0);
+            Pack.longToLittleEndian(this.v, bArr, 0);
         }
     }
 
     private static class FillBlock {
-
-        /* JADX INFO: renamed from: R */
-        Block f4423R;
-
-        /* JADX INFO: renamed from: Z */
-        Block f4424Z;
+        Block R;
+        Block Z;
         Block addressBlock;
         Block inputBlock;
 
         private FillBlock() {
-            this.f4423R = new Block();
-            this.f4424Z = new Block();
+            this.R = new Block();
+            this.Z = new Block();
             this.addressBlock = new Block();
             this.inputBlock = new Block();
         }
@@ -100,35 +93,35 @@ public class Argon2BytesGenerator {
         private void applyBlake() {
             for (int i = 0; i < 8; i++) {
                 int i2 = i * 16;
-                Argon2BytesGenerator.roundFunction(this.f4424Z, i2, i2 + 1, i2 + 2, i2 + 3, i2 + 4, i2 + 5, i2 + 6, i2 + 7, i2 + 8, i2 + 9, i2 + 10, i2 + 11, i2 + 12, i2 + 13, i2 + 14, i2 + 15);
+                Argon2BytesGenerator.roundFunction(this.Z, i2, i2 + 1, i2 + 2, i2 + 3, i2 + 4, i2 + 5, i2 + 6, i2 + 7, i2 + 8, i2 + 9, i2 + 10, i2 + 11, i2 + 12, i2 + 13, i2 + 14, i2 + 15);
             }
             for (int i3 = 0; i3 < 8; i3++) {
                 int i4 = i3 * 2;
-                Argon2BytesGenerator.roundFunction(this.f4424Z, i4, i4 + 1, i4 + 16, i4 + 17, i4 + 32, i4 + 33, i4 + 48, i4 + 49, i4 + 64, i4 + 65, i4 + 80, i4 + 81, i4 + 96, i4 + 97, i4 + SyslogConstants.LOG_ALERT, i4 + 113);
+                Argon2BytesGenerator.roundFunction(this.Z, i4, i4 + 1, i4 + 16, i4 + 17, i4 + 32, i4 + 33, i4 + 48, i4 + 49, i4 + 64, i4 + 65, i4 + 80, i4 + 81, i4 + 96, i4 + 97, i4 + 112, i4 + 113);
             }
         }
 
         /* JADX INFO: Access modifiers changed from: private */
         public void fillBlock(Block block, Block block2) {
-            this.f4424Z.copyBlock(block);
+            this.Z.copyBlock(block);
             applyBlake();
-            block2.xor(block, this.f4424Z);
+            block2.xor(block, this.Z);
         }
 
         /* JADX INFO: Access modifiers changed from: private */
         public void fillBlock(Block block, Block block2, Block block3) {
-            this.f4423R.xor(block, block2);
-            this.f4424Z.copyBlock(this.f4423R);
+            this.R.xor(block, block2);
+            this.Z.copyBlock(this.R);
             applyBlake();
-            block3.xor(this.f4423R, this.f4424Z);
+            block3.xor(this.R, this.Z);
         }
 
         /* JADX INFO: Access modifiers changed from: private */
         public void fillBlockWithXor(Block block, Block block2, Block block3) {
-            this.f4423R.xor(block, block2);
-            this.f4424Z.copyBlock(this.f4423R);
+            this.R.xor(block, block2);
+            this.Z.copyBlock(this.R);
             applyBlake();
-            block3.xorWith(this.f4423R, this.f4424Z);
+            block3.xorWith(this.R, this.Z);
         }
     }
 
@@ -141,8 +134,7 @@ public class Argon2BytesGenerator {
         }
     }
 
-    /* JADX INFO: renamed from: F */
-    private static void m2088F(long[] jArr, int i, int i2, int i3, int i4) {
+    private static void F(long[] jArr, int i, int i2, int i3, int i4) {
         quarterRound(jArr, i, i2, i4, 32);
         quarterRound(jArr, i3, i4, i2, 24);
         quarterRound(jArr, i, i2, i4, 16);
@@ -256,13 +248,13 @@ public class Argon2BytesGenerator {
 
     private long getPseudoRandom(FillBlock fillBlock, int i, Block block, Block block2, int i2, boolean z) {
         if (!z) {
-            return this.memory[i2].f4422v[0];
+            return this.memory[i2].v[0];
         }
         int i3 = i % 128;
         if (i3 == 0) {
             nextAddresses(fillBlock, block2, block);
         }
-        return block.f4422v[i3];
+        return block.v[i3];
     }
 
     private int getRefColumn(Position position, int i, long j, boolean z) {
@@ -333,12 +325,12 @@ public class Argon2BytesGenerator {
     }
 
     private void initAddressBlocks(FillBlock fillBlock, Position position, Block block, Block block2) {
-        block.f4422v[0] = intToLong(position.pass);
-        block.f4422v[1] = intToLong(position.lane);
-        block.f4422v[2] = intToLong(position.slice);
-        block.f4422v[3] = intToLong(this.memory.length);
-        block.f4422v[4] = intToLong(this.parameters.getIterations());
-        block.f4422v[5] = intToLong(this.parameters.getType());
+        block.v[0] = intToLong(position.pass);
+        block.v[1] = intToLong(position.lane);
+        block.v[2] = intToLong(position.slice);
+        block.v[3] = intToLong(this.memory.length);
+        block.v[4] = intToLong(this.parameters.getIterations());
+        block.v[5] = intToLong(this.parameters.getType());
         if (position.pass == 0 && position.slice == 0) {
             nextAddresses(fillBlock, block, block2);
         }
@@ -386,7 +378,7 @@ public class Argon2BytesGenerator {
     }
 
     private void nextAddresses(FillBlock fillBlock, Block block, Block block2) {
-        long[] jArr = block.f4422v;
+        long[] jArr = block.v;
         jArr[6] = jArr[6] + 1;
         fillBlock.fillBlock(block, block2);
         fillBlock.fillBlock(block2, block2);
@@ -422,15 +414,15 @@ public class Argon2BytesGenerator {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static void roundFunction(Block block, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, int i11, int i12, int i13, int i14, int i15, int i16) {
-        long[] jArr = block.f4422v;
-        m2088F(jArr, i, i5, i9, i13);
-        m2088F(jArr, i2, i6, i10, i14);
-        m2088F(jArr, i3, i7, i11, i15);
-        m2088F(jArr, i4, i8, i12, i16);
-        m2088F(jArr, i, i6, i11, i16);
-        m2088F(jArr, i2, i7, i12, i13);
-        m2088F(jArr, i3, i8, i9, i14);
-        m2088F(jArr, i4, i5, i10, i15);
+        long[] jArr = block.v;
+        F(jArr, i, i5, i9, i13);
+        F(jArr, i2, i6, i10, i14);
+        F(jArr, i3, i7, i11, i15);
+        F(jArr, i4, i8, i12, i16);
+        F(jArr, i, i6, i11, i16);
+        F(jArr, i2, i7, i12, i13);
+        F(jArr, i3, i8, i9, i14);
+        F(jArr, i4, i5, i10, i15);
     }
 
     public int generateBytes(byte[] bArr, byte[] bArr2) {

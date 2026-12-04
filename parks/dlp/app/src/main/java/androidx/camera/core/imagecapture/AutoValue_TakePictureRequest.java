@@ -6,7 +6,7 @@ import androidx.camera.core.ImageCapture;
 import java.util.List;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class AutoValue_TakePictureRequest extends TakePictureRequest {
     private final Executor appExecutor;
     private final int captureMode;

@@ -1,9 +1,8 @@
 package ch.qos.logback.classic.spi;
 
 import ch.qos.logback.core.CoreConstants;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ThrowableProxyUtil {
     public static final int REGULAR_EXCEPTION_INDENT = 1;
     public static final int SUPPRESSED_EXCEPTION_INDENT = 1;
@@ -101,9 +100,9 @@ public class ThrowableProxyUtil {
         }
         sb.append(!classPackagingData.isExact() ? " ~[" : " [");
         sb.append(classPackagingData.getCodeLocation());
-        sb.append(':');
+        sb.append(CoreConstants.COLON_CHAR);
         sb.append(classPackagingData.getVersion());
-        sb.append(AbstractJsonLexerKt.END_LIST);
+        sb.append(']');
     }
 
     public static void subjoinSTEP(StringBuilder sb, StackTraceElementProxy stackTraceElementProxy) {

@@ -1,6 +1,6 @@
 package org.junit.experimental.theories;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class PotentialAssignment {
     public abstract String getDescription() throws CouldNotGenerateValueException;
 

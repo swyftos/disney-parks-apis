@@ -1,6 +1,5 @@
 package com.facebook.imagepipeline.datasource;
 
-import androidx.exifinterface.media.ExifInterface;
 import com.facebook.common.internal.Preconditions;
 import com.facebook.datasource.AbstractDataSource;
 import com.facebook.imagepipeline.listener.RequestListener2;
@@ -12,7 +11,6 @@ import com.facebook.imagepipeline.producers.SettableProducerContext;
 import com.facebook.imagepipeline.request.HasImageRequest;
 import com.facebook.imagepipeline.request.ImageRequest;
 import com.facebook.imagepipeline.systrace.FrescoSystrace;
-import com.urbanairship.reactnative.ReactMessageView;
 import java.util.Map;
 import javax.annotation.concurrent.ThreadSafe;
 import kotlin.Metadata;
@@ -22,9 +20,9 @@ import kotlin.jvm.internal.SourceDebugExtension;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @ThreadSafe
-@Metadata(m1835d1 = {"\u0000f\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010$\n\u0002\u0010\u000e\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u0003\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\b'\u0018\u0000*\u0004\b\u0000\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u00022\u00020\u0003B'\b\u0004\u0012\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00028\u00000\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t¢\u0006\u0004\b\n\u0010\u000bJ\u000e\u0010\u0010\u001a\b\u0012\u0004\u0012\u00028\u00000\u0011H\u0002J'\u0010\u0012\u001a\u00020\u00132\b\u0010\u0014\u001a\u0004\u0018\u00018\u00002\u0006\u0010\u0015\u001a\u00020\u00162\u0006\u0010\u0017\u001a\u00020\u0018H\u0014¢\u0006\u0002\u0010\u0019J\u001e\u0010\u001a\u001a\u0010\u0012\u0004\u0012\u00020\u001c\u0012\u0006\u0012\u0004\u0018\u00010\u001d0\u001b2\u0006\u0010\u0017\u001a\u00020\u0018H\u0004J\u0010\u0010\u001e\u001a\u00020\u00132\u0006\u0010\u001f\u001a\u00020 H\u0002J\b\u0010!\u001a\u00020\u0013H\u0002J\b\u0010&\u001a\u00020'H\u0016R\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0011\u0010\b\u001a\u00020\t¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u0016\u0010\"\u001a\u0004\u0018\u00010#8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b$\u0010%¨\u0006("}, m1836d2 = {"Lcom/facebook/imagepipeline/datasource/AbstractProducerToDataSourceAdapter;", ExifInterface.GPS_DIRECTION_TRUE, "Lcom/facebook/datasource/AbstractDataSource;", "Lcom/facebook/imagepipeline/request/HasImageRequest;", "producer", "Lcom/facebook/imagepipeline/producers/Producer;", "settableProducerContext", "Lcom/facebook/imagepipeline/producers/SettableProducerContext;", "requestListener", "Lcom/facebook/imagepipeline/listener/RequestListener2;", "<init>", "(Lcom/facebook/imagepipeline/producers/Producer;Lcom/facebook/imagepipeline/producers/SettableProducerContext;Lcom/facebook/imagepipeline/listener/RequestListener2;)V", "getSettableProducerContext", "()Lcom/facebook/imagepipeline/producers/SettableProducerContext;", "getRequestListener", "()Lcom/facebook/imagepipeline/listener/RequestListener2;", "createConsumer", "Lcom/facebook/imagepipeline/producers/Consumer;", "onNewResultImpl", "", "result", "status", "", "producerContext", "Lcom/facebook/imagepipeline/producers/ProducerContext;", "(Ljava/lang/Object;ILcom/facebook/imagepipeline/producers/ProducerContext;)V", "getExtras", "", "", "", "onFailureImpl", "throwable", "", "onCancellationImpl", "imageRequest", "Lcom/facebook/imagepipeline/request/ImageRequest;", "getImageRequest", "()Lcom/facebook/imagepipeline/request/ImageRequest;", ReactMessageView.EVENT_CLOSE, "", "imagepipeline_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+@Metadata(d1 = {"\u0000f\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010$\n\u0002\u0010\u000e\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u0003\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\b'\u0018\u0000*\u0004\b\u0000\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u00022\u00020\u0003B'\b\u0004\u0012\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00028\u00000\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t¢\u0006\u0004\b\n\u0010\u000bJ\u000e\u0010\u0010\u001a\b\u0012\u0004\u0012\u00028\u00000\u0011H\u0002J'\u0010\u0012\u001a\u00020\u00132\b\u0010\u0014\u001a\u0004\u0018\u00018\u00002\u0006\u0010\u0015\u001a\u00020\u00162\u0006\u0010\u0017\u001a\u00020\u0018H\u0014¢\u0006\u0002\u0010\u0019J\u001e\u0010\u001a\u001a\u0010\u0012\u0004\u0012\u00020\u001c\u0012\u0006\u0012\u0004\u0018\u00010\u001d0\u001b2\u0006\u0010\u0017\u001a\u00020\u0018H\u0004J\u0010\u0010\u001e\u001a\u00020\u00132\u0006\u0010\u001f\u001a\u00020 H\u0002J\b\u0010!\u001a\u00020\u0013H\u0002J\b\u0010&\u001a\u00020'H\u0016R\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0011\u0010\b\u001a\u00020\t¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u0016\u0010\"\u001a\u0004\u0018\u00010#8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b$\u0010%¨\u0006("}, d2 = {"Lcom/facebook/imagepipeline/datasource/AbstractProducerToDataSourceAdapter;", "T", "Lcom/facebook/datasource/AbstractDataSource;", "Lcom/facebook/imagepipeline/request/HasImageRequest;", "producer", "Lcom/facebook/imagepipeline/producers/Producer;", "settableProducerContext", "Lcom/facebook/imagepipeline/producers/SettableProducerContext;", "requestListener", "Lcom/facebook/imagepipeline/listener/RequestListener2;", "<init>", "(Lcom/facebook/imagepipeline/producers/Producer;Lcom/facebook/imagepipeline/producers/SettableProducerContext;Lcom/facebook/imagepipeline/listener/RequestListener2;)V", "getSettableProducerContext", "()Lcom/facebook/imagepipeline/producers/SettableProducerContext;", "getRequestListener", "()Lcom/facebook/imagepipeline/listener/RequestListener2;", "createConsumer", "Lcom/facebook/imagepipeline/producers/Consumer;", "onNewResultImpl", "", "result", "status", "", "producerContext", "Lcom/facebook/imagepipeline/producers/ProducerContext;", "(Ljava/lang/Object;ILcom/facebook/imagepipeline/producers/ProducerContext;)V", "getExtras", "", "", "", "onFailureImpl", "throwable", "", "onCancellationImpl", "imageRequest", "Lcom/facebook/imagepipeline/request/ImageRequest;", "getImageRequest", "()Lcom/facebook/imagepipeline/request/ImageRequest;", "close", "", "imagepipeline_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nAbstractProducerToDataSourceAdapter.kt\nKotlin\n*S Kotlin\n*F\n+ 1 AbstractProducerToDataSourceAdapter.kt\ncom/facebook/imagepipeline/datasource/AbstractProducerToDataSourceAdapter\n+ 2 FrescoSystrace.kt\ncom/facebook/imagepipeline/systrace/FrescoSystrace\n*L\n1#1,106:1\n40#2,2:107\n40#2,9:109\n40#2,9:118\n44#2,3:127\n40#2,9:130\n40#2,9:139\n48#2:148\n*S KotlinDebug\n*F\n+ 1 AbstractProducerToDataSourceAdapter.kt\ncom/facebook/imagepipeline/datasource/AbstractProducerToDataSourceAdapter\n*L\n95#1:107,2\n97#1:109,9\n100#1:118,9\n95#1:127,3\n97#1:130,9\n100#1:139,9\n95#1:148\n*E\n"})
 public abstract class AbstractProducerToDataSourceAdapter<T> extends AbstractDataSource<T> implements HasImageRequest {
     private final RequestListener2 requestListener;
@@ -40,18 +38,18 @@ public abstract class AbstractProducerToDataSourceAdapter<T> extends AbstractDat
         return this.requestListener;
     }
 
-    protected AbstractProducerToDataSourceAdapter(@NotNull Producer<T> producer, @NotNull SettableProducerContext settableProducerContext, @NotNull RequestListener2 requestListener) {
+    protected AbstractProducerToDataSourceAdapter(@NotNull Producer<T> producer, @NotNull SettableProducerContext settableProducerContext, @NotNull RequestListener2 requestListener2) {
         Intrinsics.checkNotNullParameter(producer, "producer");
         Intrinsics.checkNotNullParameter(settableProducerContext, "settableProducerContext");
-        Intrinsics.checkNotNullParameter(requestListener, "requestListener");
+        Intrinsics.checkNotNullParameter(requestListener2, "requestListener");
         this.settableProducerContext = settableProducerContext;
-        this.requestListener = requestListener;
+        this.requestListener = requestListener2;
         if (!FrescoSystrace.isTracing()) {
             setExtras(settableProducerContext.getExtras());
             if (FrescoSystrace.isTracing()) {
                 FrescoSystrace.beginSection("AbstractProducerToDataSourceAdapter()->onRequestStart");
                 try {
-                    requestListener.onRequestStart(settableProducerContext);
+                    requestListener2.onRequestStart(settableProducerContext);
                     Unit unit = Unit.INSTANCE;
                     FrescoSystrace.endSection();
                 } catch (Throwable th) {
@@ -59,7 +57,7 @@ public abstract class AbstractProducerToDataSourceAdapter<T> extends AbstractDat
                     throw th;
                 }
             } else {
-                requestListener.onRequestStart(settableProducerContext);
+                requestListener2.onRequestStart(settableProducerContext);
             }
             if (!FrescoSystrace.isTracing()) {
                 producer.produceResults(createConsumer(), settableProducerContext);
@@ -80,7 +78,7 @@ public abstract class AbstractProducerToDataSourceAdapter<T> extends AbstractDat
             if (FrescoSystrace.isTracing()) {
                 FrescoSystrace.beginSection("AbstractProducerToDataSourceAdapter()->onRequestStart");
                 try {
-                    requestListener.onRequestStart(settableProducerContext);
+                    requestListener2.onRequestStart(settableProducerContext);
                     Unit unit3 = Unit.INSTANCE;
                     FrescoSystrace.endSection();
                 } catch (Throwable th2) {
@@ -88,7 +86,7 @@ public abstract class AbstractProducerToDataSourceAdapter<T> extends AbstractDat
                     throw th2;
                 }
             } else {
-                requestListener.onRequestStart(settableProducerContext);
+                requestListener2.onRequestStart(settableProducerContext);
             }
             if (FrescoSystrace.isTracing()) {
                 FrescoSystrace.beginSection("AbstractProducerToDataSourceAdapter()->produceResult");

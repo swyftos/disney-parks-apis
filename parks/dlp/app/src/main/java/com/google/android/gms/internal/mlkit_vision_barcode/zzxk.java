@@ -19,7 +19,7 @@ import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class zzxk {
     private static final GmsLogger zzf = new GmsLogger("AutoZoom");
     final zzxm zza;
@@ -70,7 +70,7 @@ public final class zzxk {
             try {
                 if (zzxkVar.zze == 2 && !zzxkVar.zzg.get() && (scheduledFuture = zzxkVar.zzc) != null && !scheduledFuture.isCancelled()) {
                     if (zzxkVar.zzn > 1.0f && zzxkVar.zza() >= zzxkVar.zza.zzi()) {
-                        zzf.m1445i("AutoZoom", "Reset zoom = 1");
+                        zzf.i("AutoZoom", "Reset zoom = 1");
                         zzxkVar.zzl(1.0f, zzrc.SCANNER_AUTO_ZOOM_AUTO_RESET, null);
                     }
                 }
@@ -187,7 +187,7 @@ public final class zzxk {
                     Float fValueOf4 = Float.valueOf(zzxnVar.zzd());
                     Float fValueOf5 = Float.valueOf(BitmapDescriptorFactory.HUE_RED);
                     Integer numValueOf = Integer.valueOf(i);
-                    gmsLogger.m1445i("AutoZoom", String.format(locale, "Process PredictedArea: [%.2f, %.2f, %.2f, %.2f, %.2f], frameIndex = %d", fValueOf, fValueOf2, fValueOf3, fValueOf4, fValueOf5, numValueOf));
+                    gmsLogger.i("AutoZoom", String.format(locale, "Process PredictedArea: [%.2f, %.2f, %.2f, %.2f, %.2f], frameIndex = %d", fValueOf, fValueOf2, fValueOf3, fValueOf4, fValueOf5, numValueOf));
                     this.zzb.zzt(numValueOf, zzxnVar);
                     Set setZzw = this.zzb.zzw();
                     if (setZzw.size() - 1 > this.zza.zzh()) {
@@ -199,7 +199,7 @@ public final class zzxk {
                                 i2 = iIntValue;
                             }
                         }
-                        zzf.m1445i("AutoZoom", "Removing recent frameIndex = " + i2);
+                        zzf.i("AutoZoom", "Removing recent frameIndex = " + i2);
                         this.zzb.zzf(Integer.valueOf(i2));
                     }
                     HashSet hashSet = new HashSet();
@@ -234,14 +234,14 @@ public final class zzxk {
                                         float f3 = this.zzn;
                                         float f4 = (fZzp - f3) / f3;
                                         if (f4 > this.zza.zze() || f4 < (-this.zza.zzf())) {
-                                            zzf.m1445i("AutoZoom", "Going to set zoom = " + fZzp);
+                                            zzf.i("AutoZoom", "Going to set zoom = " + fZzp);
                                             zzl(fZzp, zzrc.SCANNER_AUTO_ZOOM_AUTO_ZOOM, zzxnVar);
                                         } else {
-                                            zzf.m1445i("AutoZoom", "Auto zoom to " + fZzp + " is filtered by threshold");
+                                            zzf.i("AutoZoom", "Auto zoom to " + fZzp + " is filtered by threshold");
                                             this.zzp = this.zzj.zza();
                                         }
                                     } else {
-                                        zzf.m1445i("AutoZoom", "Going to set zoom = " + fZzp);
+                                        zzf.i("AutoZoom", "Going to set zoom = " + fZzp);
                                         zzl(fZzp, zzrc.SCANNER_AUTO_ZOOM_AUTO_ZOOM, zzxnVar);
                                     }
                                 }

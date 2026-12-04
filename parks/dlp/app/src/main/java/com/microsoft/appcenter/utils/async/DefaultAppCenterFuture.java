@@ -7,7 +7,7 @@ import java.util.LinkedList;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class DefaultAppCenterFuture<T> implements AppCenterFuture<T> {
     private Collection mConsumers;
     private final CountDownLatch mLatch = new CountDownLatch(1);

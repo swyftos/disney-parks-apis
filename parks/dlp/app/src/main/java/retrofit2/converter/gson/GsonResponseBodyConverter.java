@@ -8,7 +8,7 @@ import com.google.gson.stream.JsonToken;
 import okhttp3.ResponseBody;
 import retrofit2.Converter;
 
-/* JADX INFO: loaded from: classes7.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class GsonResponseBodyConverter implements Converter {
     private final TypeAdapter adapter;
     private final Gson gson;

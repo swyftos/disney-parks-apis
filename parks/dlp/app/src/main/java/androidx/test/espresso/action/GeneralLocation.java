@@ -3,7 +3,7 @@ package androidx.test.espresso.action;
 import android.graphics.Rect;
 import android.view.View;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public enum GeneralLocation implements CoordinatesProvider {
     TOP_LEFT { // from class: androidx.test.espresso.action.GeneralLocation.1
         @Override // androidx.test.espresso.action.CoordinatesProvider

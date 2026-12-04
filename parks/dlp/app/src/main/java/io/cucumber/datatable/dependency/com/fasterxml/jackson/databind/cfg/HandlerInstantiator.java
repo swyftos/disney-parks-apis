@@ -16,7 +16,7 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.jsontype.
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.ser.VirtualBeanPropertyWriter;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.util.Converter;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class HandlerInstantiator {
     public Converter<?, ?> converterInstance(MapperConfig<?> mapperConfig, Annotated annotated, Class<?> cls) {
         return null;

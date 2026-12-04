@@ -17,9 +17,8 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicInteger;
-import okhttp3.internal.p166ws.WebSocketProtocol;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class EventDispatcherImpl implements EventDispatcher, LifecycleEventListener {
     private static final Comparator<Event> EVENT_COMPARATOR = new Comparator<Event>() { // from class: com.facebook.react.uimanager.events.EventDispatcherImpl.1
@@ -59,7 +58,7 @@ public class EventDispatcherImpl implements EventDispatcher, LifecycleEventListe
     private volatile boolean mHasDispatchScheduled = false;
 
     private static long getEventCookie(int i, short s, short s2) {
-        return ((((long) s) & WebSocketProtocol.PAYLOAD_SHORT_MAX) << 32) | ((long) i) | ((((long) s2) & WebSocketProtocol.PAYLOAD_SHORT_MAX) << 48);
+        return ((((long) s) & 65535) << 32) | ((long) i) | ((((long) s2) & 65535) << 48);
     }
 
     public EventDispatcherImpl(ReactApplicationContext reactApplicationContext) {

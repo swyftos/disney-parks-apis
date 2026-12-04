@@ -25,7 +25,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 /* JADX INFO: Access modifiers changed from: package-private */
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class StringsKt__StringsJVMKt extends StringsKt__StringNumberConversionsKt {
     public static /* synthetic */ boolean equals$default(String str, String str2, boolean z, int i, Object obj) {
         if ((i & 2) != 0) {
@@ -80,30 +80,30 @@ public abstract class StringsKt__StringsJVMKt extends StringsKt__StringNumberCon
     }
 
     @NotNull
-    public static final String replace(@NotNull String str, @NotNull String oldValue, @NotNull String newValue, boolean z) {
+    public static final String replace(@NotNull String str, @NotNull String str2, @NotNull String str3, boolean z) {
         Intrinsics.checkNotNullParameter(str, "<this>");
-        Intrinsics.checkNotNullParameter(oldValue, "oldValue");
-        Intrinsics.checkNotNullParameter(newValue, "newValue");
+        Intrinsics.checkNotNullParameter(str2, "oldValue");
+        Intrinsics.checkNotNullParameter(str3, "newValue");
         int i = 0;
-        int iIndexOf = StringsKt__StringsKt.indexOf(str, oldValue, 0, z);
+        int iIndexOf = StringsKt__StringsKt.indexOf(str, str2, 0, z);
         if (iIndexOf < 0) {
             return str;
         }
-        int length = oldValue.length();
+        int length = str2.length();
         int iCoerceAtLeast = RangesKt.coerceAtLeast(length, 1);
-        int length2 = (str.length() - length) + newValue.length();
+        int length2 = (str.length() - length) + str3.length();
         if (length2 < 0) {
             throw new OutOfMemoryError();
         }
         StringBuilder sb = new StringBuilder(length2);
         do {
             sb.append((CharSequence) str, i, iIndexOf);
-            sb.append(newValue);
+            sb.append(str3);
             i = iIndexOf + length;
             if (iIndexOf >= str.length()) {
                 break;
             }
-            iIndexOf = StringsKt__StringsKt.indexOf(str, oldValue, iIndexOf + iCoerceAtLeast, z);
+            iIndexOf = StringsKt__StringsKt.indexOf(str, str2, iIndexOf + iCoerceAtLeast, z);
         } while (iIndexOf > 0);
         sb.append((CharSequence) str, i, str.length());
         String string = sb.toString();
@@ -133,12 +133,12 @@ public abstract class StringsKt__StringsJVMKt extends StringsKt__StringNumberCon
     }
 
     @NotNull
-    public static final String replaceFirst(@NotNull String str, @NotNull String oldValue, @NotNull String newValue, boolean z) {
+    public static final String replaceFirst(@NotNull String str, @NotNull String str2, @NotNull String str3, boolean z) {
         Intrinsics.checkNotNullParameter(str, "<this>");
-        Intrinsics.checkNotNullParameter(oldValue, "oldValue");
-        Intrinsics.checkNotNullParameter(newValue, "newValue");
-        int iIndexOf$default = StringsKt.indexOf$default(str, oldValue, 0, z, 2, (Object) null);
-        return iIndexOf$default < 0 ? str : StringsKt.replaceRange(str, iIndexOf$default, oldValue.length() + iIndexOf$default, newValue).toString();
+        Intrinsics.checkNotNullParameter(str2, "oldValue");
+        Intrinsics.checkNotNullParameter(str3, "newValue");
+        int iIndexOf$default = StringsKt.indexOf$default(str, str2, 0, z, 2, (Object) null);
+        return iIndexOf$default < 0 ? str : StringsKt.replaceRange(str, iIndexOf$default, str2.length() + iIndexOf$default, str3).toString();
     }
 
     @SinceKotlin(version = "1.4")
@@ -162,7 +162,7 @@ public abstract class StringsKt__StringsJVMKt extends StringsKt__StringNumberCon
     @NotNull
     public static String concatToString(@NotNull char[] cArr, int i, int i2) {
         Intrinsics.checkNotNullParameter(cArr, "<this>");
-        AbstractList.INSTANCE.checkBoundsIndexes$kotlin_stdlib(i, i2, cArr.length);
+        AbstractList.Companion.checkBoundsIndexes$kotlin_stdlib(i, i2, cArr.length);
         return new String(cArr, i, i2 - i);
     }
 
@@ -180,7 +180,7 @@ public abstract class StringsKt__StringsJVMKt extends StringsKt__StringNumberCon
     @NotNull
     public static final char[] toCharArray(@NotNull String str, int i, int i2) {
         Intrinsics.checkNotNullParameter(str, "<this>");
-        AbstractList.INSTANCE.checkBoundsIndexes$kotlin_stdlib(i, i2, str.length());
+        AbstractList.Companion.checkBoundsIndexes$kotlin_stdlib(i, i2, str.length());
         char[] cArr = new char[i2 - i];
         str.getChars(i, i2, cArr, 0);
         return cArr;
@@ -210,7 +210,7 @@ public abstract class StringsKt__StringsJVMKt extends StringsKt__StringNumberCon
     @NotNull
     public static final String decodeToString(@NotNull byte[] bArr, int i, int i2, boolean z) {
         Intrinsics.checkNotNullParameter(bArr, "<this>");
-        AbstractList.INSTANCE.checkBoundsIndexes$kotlin_stdlib(i, i2, bArr.length);
+        AbstractList.Companion.checkBoundsIndexes$kotlin_stdlib(i, i2, bArr.length);
         if (!z) {
             return new String(bArr, i, i2 - i, Charsets.UTF_8);
         }
@@ -247,7 +247,7 @@ public abstract class StringsKt__StringsJVMKt extends StringsKt__StringNumberCon
     @NotNull
     public static final byte[] encodeToByteArray(@NotNull String str, int i, int i2, boolean z) throws CharacterCodingException {
         Intrinsics.checkNotNullParameter(str, "<this>");
-        AbstractList.INSTANCE.checkBoundsIndexes$kotlin_stdlib(i, i2, str.length());
+        AbstractList.Companion.checkBoundsIndexes$kotlin_stdlib(i, i2, str.length());
         if (!z) {
             String strSubstring = str.substring(i, i2);
             Intrinsics.checkNotNullExpressionValue(strSubstring, "substring(...)");
@@ -283,14 +283,14 @@ public abstract class StringsKt__StringsJVMKt extends StringsKt__StringNumberCon
     }
 
     @NotNull
-    public static final List<String> split(@NotNull CharSequence charSequence, @NotNull Pattern regex, int i) {
+    public static final List<String> split(@NotNull CharSequence charSequence, @NotNull Pattern pattern, int i) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(regex, "regex");
+        Intrinsics.checkNotNullParameter(pattern, "regex");
         StringsKt__StringsKt.requireNonNegativeLimit(i);
         if (i == 0) {
             i = -1;
         }
-        String[] strArrSplit = regex.split(charSequence, i);
+        String[] strArrSplit = pattern.split(charSequence, i);
         Intrinsics.checkNotNullExpressionValue(strArrSplit, "split(...)");
         return ArraysKt.asList(strArrSplit);
     }
@@ -302,13 +302,13 @@ public abstract class StringsKt__StringsJVMKt extends StringsKt__StringNumberCon
         return StringsKt.startsWith(str, str2, z);
     }
 
-    public static boolean startsWith(@NotNull String str, @NotNull String prefix, boolean z) {
+    public static boolean startsWith(@NotNull String str, @NotNull String str2, boolean z) {
         Intrinsics.checkNotNullParameter(str, "<this>");
-        Intrinsics.checkNotNullParameter(prefix, "prefix");
+        Intrinsics.checkNotNullParameter(str2, "prefix");
         if (!z) {
-            return str.startsWith(prefix);
+            return str.startsWith(str2);
         }
-        return StringsKt.regionMatches(str, 0, prefix, 0, prefix.length(), z);
+        return StringsKt.regionMatches(str, 0, str2, 0, str2.length(), z);
     }
 
     public static /* synthetic */ boolean startsWith$default(String str, String str2, int i, boolean z, int i2, Object obj) {
@@ -318,13 +318,13 @@ public abstract class StringsKt__StringsJVMKt extends StringsKt__StringNumberCon
         return StringsKt.startsWith(str, str2, i, z);
     }
 
-    public static boolean startsWith(@NotNull String str, @NotNull String prefix, int i, boolean z) {
+    public static boolean startsWith(@NotNull String str, @NotNull String str2, int i, boolean z) {
         Intrinsics.checkNotNullParameter(str, "<this>");
-        Intrinsics.checkNotNullParameter(prefix, "prefix");
+        Intrinsics.checkNotNullParameter(str2, "prefix");
         if (!z) {
-            return str.startsWith(prefix, i);
+            return str.startsWith(str2, i);
         }
-        return StringsKt.regionMatches(str, i, prefix, 0, prefix.length(), z);
+        return StringsKt.regionMatches(str, i, str2, 0, str2.length(), z);
     }
 
     public static /* synthetic */ boolean endsWith$default(String str, String str2, boolean z, int i, Object obj) {
@@ -334,13 +334,13 @@ public abstract class StringsKt__StringsJVMKt extends StringsKt__StringNumberCon
         return StringsKt.endsWith(str, str2, z);
     }
 
-    public static boolean endsWith(@NotNull String str, @NotNull String suffix, boolean z) {
+    public static boolean endsWith(@NotNull String str, @NotNull String str2, boolean z) {
         Intrinsics.checkNotNullParameter(str, "<this>");
-        Intrinsics.checkNotNullParameter(suffix, "suffix");
+        Intrinsics.checkNotNullParameter(str2, "suffix");
         if (!z) {
-            return str.endsWith(suffix);
+            return str.endsWith(str2);
         }
-        return StringsKt.regionMatches(str, str.length() - suffix.length(), suffix, 0, suffix.length(), true);
+        return StringsKt.regionMatches(str, str.length() - str2.length(), str2, 0, str2.length(), true);
     }
 
     public static /* synthetic */ int compareTo$default(String str, String str2, boolean z, int i, Object obj) {
@@ -350,13 +350,13 @@ public abstract class StringsKt__StringsJVMKt extends StringsKt__StringNumberCon
         return compareTo(str, str2, z);
     }
 
-    public static final int compareTo(@NotNull String str, @NotNull String other, boolean z) {
+    public static final int compareTo(@NotNull String str, @NotNull String str2, boolean z) {
         Intrinsics.checkNotNullParameter(str, "<this>");
-        Intrinsics.checkNotNullParameter(other, "other");
+        Intrinsics.checkNotNullParameter(str2, "other");
         if (z) {
-            return str.compareToIgnoreCase(other);
+            return str.compareToIgnoreCase(str2);
         }
-        return str.compareTo(other);
+        return str.compareTo(str2);
     }
 
     @SinceKotlin(version = "1.5")
@@ -382,13 +382,13 @@ public abstract class StringsKt__StringsJVMKt extends StringsKt__StringNumberCon
         return regionMatches(charSequence, i, charSequence2, i2, i3, z);
     }
 
-    public static final boolean regionMatches(@NotNull CharSequence charSequence, int i, @NotNull CharSequence other, int i2, int i3, boolean z) {
+    public static final boolean regionMatches(@NotNull CharSequence charSequence, int i, @NotNull CharSequence charSequence2, int i2, int i3, boolean z) {
         Intrinsics.checkNotNullParameter(charSequence, "<this>");
-        Intrinsics.checkNotNullParameter(other, "other");
-        if ((charSequence instanceof String) && (other instanceof String)) {
-            return StringsKt.regionMatches((String) charSequence, i, (String) other, i2, i3, z);
+        Intrinsics.checkNotNullParameter(charSequence2, "other");
+        if ((charSequence instanceof String) && (charSequence2 instanceof String)) {
+            return StringsKt.regionMatches((String) charSequence, i, (String) charSequence2, i2, i3, z);
         }
-        return StringsKt__StringsKt.regionMatchesImpl(charSequence, i, other, i2, i3, z);
+        return StringsKt__StringsKt.regionMatchesImpl(charSequence, i, charSequence2, i2, i3, z);
     }
 
     public static /* synthetic */ boolean regionMatches$default(String str, int i, String str2, int i2, int i3, boolean z, int i4, Object obj) {
@@ -398,13 +398,13 @@ public abstract class StringsKt__StringsJVMKt extends StringsKt__StringNumberCon
         return StringsKt.regionMatches(str, i, str2, i2, i3, z);
     }
 
-    public static boolean regionMatches(@NotNull String str, int i, @NotNull String other, int i2, int i3, boolean z) {
+    public static boolean regionMatches(@NotNull String str, int i, @NotNull String str2, int i2, int i3, boolean z) {
         Intrinsics.checkNotNullParameter(str, "<this>");
-        Intrinsics.checkNotNullParameter(other, "other");
+        Intrinsics.checkNotNullParameter(str2, "other");
         if (!z) {
-            return str.regionMatches(i, other, i2, i3);
+            return str.regionMatches(i, str2, i2, i3);
         }
-        return str.regionMatches(z, i, other, i2, i3);
+        return str.regionMatches(z, i, str2, i2, i3);
     }
 
     @Deprecated(message = "Use replaceFirstChar instead.", replaceWith = @ReplaceWith(expression = "replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString() }", imports = {"java.util.Locale"}))
@@ -540,8 +540,8 @@ public abstract class StringsKt__StringsJVMKt extends StringsKt__StringNumberCon
     @NotNull
     public static Comparator<String> getCASE_INSENSITIVE_ORDER(@NotNull StringCompanionObject stringCompanionObject) {
         Intrinsics.checkNotNullParameter(stringCompanionObject, "<this>");
-        Comparator<String> CASE_INSENSITIVE_ORDER = String.CASE_INSENSITIVE_ORDER;
-        Intrinsics.checkNotNullExpressionValue(CASE_INSENSITIVE_ORDER, "CASE_INSENSITIVE_ORDER");
-        return CASE_INSENSITIVE_ORDER;
+        Comparator<String> comparator = String.CASE_INSENSITIVE_ORDER;
+        Intrinsics.checkNotNullExpressionValue(comparator, "CASE_INSENSITIVE_ORDER");
+        return comparator;
     }
 }

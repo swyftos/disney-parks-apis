@@ -2,7 +2,7 @@ package com.amazonaws.util;
 
 import com.amazonaws.logging.Log;
 import com.amazonaws.logging.LogFactory;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
+import com.amazonaws.services.s3.model.InstructionFileId;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -20,7 +20,7 @@ import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 import org.xml.sax.SAXException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class XpathUtils {
     private static Log log = LogFactory.getLog(XpathUtils.class);
     private static DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();

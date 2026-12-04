@@ -2,7 +2,7 @@ package gherkin.deps.com.google.gson;
 
 import java.lang.reflect.Field;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public enum FieldNamingPolicy implements FieldNamingStrategy {
     IDENTITY { // from class: gherkin.deps.com.google.gson.FieldNamingPolicy.1
         @Override // gherkin.deps.com.google.gson.FieldNamingStrategy

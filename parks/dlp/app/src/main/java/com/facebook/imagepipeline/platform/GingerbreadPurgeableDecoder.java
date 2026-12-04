@@ -21,7 +21,7 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.lang.reflect.Method;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @DoNotStrip
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class GingerbreadPurgeableDecoder extends DalvikPurgeableDecoder {
@@ -133,11 +133,11 @@ public class GingerbreadPurgeableDecoder extends DalvikPurgeableDecoder {
                     }
                     throw th;
                 }
-            } catch (Throwable th2) {
-                th = th2;
+            } catch (IOException e2) {
+                e = e2;
             }
-        } catch (IOException e2) {
-            e = e2;
+        } catch (Throwable th2) {
+            th = th2;
         }
     }
 }

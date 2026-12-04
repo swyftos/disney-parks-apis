@@ -8,7 +8,7 @@ import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function3;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class AutoRefreshingDataProvider$updates$2$2$1 extends SuspendLambda implements Function3 {
     /* synthetic */ Object L$0;
     /* synthetic */ Object L$1;
@@ -28,7 +28,7 @@ final class AutoRefreshingDataProvider$updates$2$2$1 extends SuspendLambda imple
 
     public final Object invoke(Object obj, Object obj2, Continuation continuation) {
         AutoRefreshingDataProvider$updates$2$2$1 autoRefreshingDataProvider$updates$2$2$1 = new AutoRefreshingDataProvider$updates$2$2$1(this.this$0, continuation);
-        autoRefreshingDataProvider$updates$2$2$1.L$0 = Result.m5276boximpl(obj);
+        autoRefreshingDataProvider$updates$2$2$1.L$0 = Result.m215boximpl(obj);
         autoRefreshingDataProvider$updates$2$2$1.L$1 = obj2;
         return autoRefreshingDataProvider$updates$2$2$1.invokeSuspend(Unit.INSTANCE);
     }
@@ -43,10 +43,10 @@ final class AutoRefreshingDataProvider$updates$2$2$1 extends SuspendLambda imple
         Object value = ((Result) this.L$0).getValue();
         Object obj2 = this.L$1;
         AutoRefreshingDataProvider autoRefreshingDataProvider = this.this$0;
-        Throwable thM5280exceptionOrNullimpl = Result.m5280exceptionOrNullimpl(value);
-        if (thM5280exceptionOrNullimpl == null) {
-            return Result.m5276boximpl(Result.m5277constructorimpl(autoRefreshingDataProvider.onApplyOverrides(value, obj2)));
+        Throwable thM219exceptionOrNullimpl = Result.m219exceptionOrNullimpl(value);
+        if (thM219exceptionOrNullimpl == null) {
+            return Result.m215boximpl(Result.m216constructorimpl(autoRefreshingDataProvider.onApplyOverrides(value, obj2)));
         }
-        return Result.m5276boximpl(Result.m5277constructorimpl(ResultKt.createFailure(thM5280exceptionOrNullimpl)));
+        return Result.m215boximpl(Result.m216constructorimpl(ResultKt.createFailure(thM219exceptionOrNullimpl)));
     }
 }

@@ -1,6 +1,5 @@
 package org.apache.commons.lang3.concurrent;
 
-import androidx.camera.video.AudioStats;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
@@ -8,7 +7,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.function.Supplier;
 import org.apache.commons.lang3.Validate;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class TimedSemaphore {
     public static final int NO_LIMIT = 0;
     private int acquireCount;
@@ -125,7 +124,7 @@ public class TimedSemaphore {
     public synchronized double getAverageCallsPerPeriod() {
         long j;
         j = this.periodCount;
-        return j == 0 ? AudioStats.AUDIO_AMPLITUDE_NONE : this.totalAcquireCount / j;
+        return j == 0 ? 0.0d : this.totalAcquireCount / j;
     }
 
     protected ScheduledExecutorService getExecutorService() {

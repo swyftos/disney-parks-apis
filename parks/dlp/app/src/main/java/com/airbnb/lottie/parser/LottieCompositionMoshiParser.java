@@ -13,20 +13,18 @@ import com.airbnb.lottie.parser.moshi.JsonReader;
 import com.airbnb.lottie.utils.Logger;
 import com.airbnb.lottie.utils.Utils;
 import com.contentsquare.android.core.system.DeviceInfo;
-import com.facebook.common.callercontext.ContextChain;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class LottieCompositionMoshiParser {
-    private static final JsonReader.Options NAMES = JsonReader.Options.m434of(DeviceInfo.WIDTH, "h", "ip", "op", "fr", "v", "layers", "assets", "fonts", "chars", "markers");
-    static JsonReader.Options ASSETS_NAMES = JsonReader.Options.m434of("id", "layers", DeviceInfo.WIDTH, "h", ContextChain.TAG_PRODUCT, "u");
-    private static final JsonReader.Options FONT_NAMES = JsonReader.Options.m434of("list");
-    private static final JsonReader.Options MARKER_NAMES = JsonReader.Options.m434of("cm", "tm", "dr");
+    private static final JsonReader.Options NAMES = JsonReader.Options.of(DeviceInfo.WIDTH, DeviceInfo.HEIGHT, "ip", "op", "fr", "v", "layers", "assets", "fonts", "chars", "markers");
+    static JsonReader.Options ASSETS_NAMES = JsonReader.Options.of("id", "layers", DeviceInfo.WIDTH, DeviceInfo.HEIGHT, "p", "u");
+    private static final JsonReader.Options FONT_NAMES = JsonReader.Options.of("list");
+    private static final JsonReader.Options MARKER_NAMES = JsonReader.Options.of("cm", "tm", "dr");
 
     public static LottieComposition parse(JsonReader jsonReader) throws IOException {
         float fDpScale = Utils.dpScale();
@@ -190,7 +188,7 @@ public class LottieCompositionMoshiParser {
         jsonReader.beginArray();
         while (jsonReader.hasNext()) {
             jsonReader.beginObject();
-            float fNextDouble = BitmapDescriptorFactory.HUE_RED;
+            float fNextDouble = 0.0f;
             String strNextString = null;
             float fNextDouble2 = 0.0f;
             while (jsonReader.hasNext()) {

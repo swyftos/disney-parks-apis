@@ -8,7 +8,7 @@ import androidx.media3.common.util.Util;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class WebvttParserUtil {
     private static final Pattern COMMENT = Pattern.compile("^NOTE([ \t].*)?$");

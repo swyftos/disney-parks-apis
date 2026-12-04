@@ -1,11 +1,9 @@
 package org.bouncycastle.pqc.crypto.newhope;
 
-import kotlin.UShort;
-
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 abstract class Reduce {
     static short barrett(short s) {
-        int i = s & UShort.MAX_VALUE;
+        int i = s & 65535;
         return (short) (i - (((i * 5) >>> 16) * 12289));
     }
 

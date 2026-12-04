@@ -9,25 +9,17 @@ import android.view.View;
 import androidx.annotation.NonNull;
 import com.facebook.react.bridge.Dynamic;
 import com.facebook.react.bridge.ReactContext;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import com.urbanairship.AirshipConfigOptions;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @SuppressLint({"ViewConstructor"})
 class ForeignObjectView extends GroupView {
     Canvas fake;
     Bitmap fakeBitmap;
-
-    /* JADX INFO: renamed from: mH */
-    SVGLength f3618mH;
-
-    /* JADX INFO: renamed from: mW */
-    SVGLength f3619mW;
-
-    /* JADX INFO: renamed from: mX */
-    SVGLength f3620mX;
-
-    /* JADX INFO: renamed from: mY */
-    SVGLength f3621mY;
+    SVGLength mH;
+    SVGLength mW;
+    SVGLength mX;
+    SVGLength mY;
 
     public ForeignObjectView(ReactContext reactContext) {
         super(reactContext);
@@ -37,41 +29,42 @@ class ForeignObjectView extends GroupView {
 
     @Override // com.horcrux.svg.GroupView, com.horcrux.svg.RenderableView, com.horcrux.svg.VirtualView
     void draw(Canvas canvas, Paint paint, float f) {
-        float fRelativeOnWidth = (float) relativeOnWidth(this.f3620mX);
-        float fRelativeOnHeight = (float) relativeOnHeight(this.f3621mY);
-        float fRelativeOnWidth2 = (float) relativeOnWidth(this.f3619mW);
-        float fRelativeOnHeight2 = (float) relativeOnHeight(this.f3618mH);
+        float fRelativeOnWidth = (float) relativeOnWidth(this.mX);
+        float fRelativeOnHeight = (float) relativeOnHeight(this.mY);
+        float fRelativeOnWidth2 = (float) relativeOnWidth(this.mW);
+        float fRelativeOnHeight2 = (float) relativeOnHeight(this.mH);
         canvas.translate(fRelativeOnWidth, fRelativeOnHeight);
-        canvas.clipRect(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, fRelativeOnWidth2, fRelativeOnHeight2);
+        canvas.clipRect(0.0f, 0.0f, fRelativeOnWidth2, fRelativeOnHeight2);
         super.draw(canvas, paint, f);
     }
 
-    @Override // android.view.ViewGroup, android.view.ViewParent
+    /* JADX WARN: Multi-variable type inference failed */
     public void onDescendantInvalidated(@NonNull View view, @NonNull View view2) {
-        super.onDescendantInvalidated(view, view2);
+        super/*android.view.ViewGroup*/.onDescendantInvalidated(view, view2);
         invalidate();
     }
 
     public void setX(Dynamic dynamic) {
-        this.f3620mX = SVGLength.from(dynamic);
+        this.mX = SVGLength.from(dynamic);
         invalidate();
     }
 
     public void setY(Dynamic dynamic) {
-        this.f3621mY = SVGLength.from(dynamic);
+        this.mY = SVGLength.from(dynamic);
         invalidate();
     }
 
     public void setWidth(Dynamic dynamic) {
-        this.f3619mW = SVGLength.from(dynamic);
+        this.mW = SVGLength.from(dynamic);
         invalidate();
     }
 
     public void setHeight(Dynamic dynamic) {
-        this.f3618mH = SVGLength.from(dynamic);
+        this.mH = SVGLength.from(dynamic);
         invalidate();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // com.horcrux.svg.GroupView
     void drawGroup(Canvas canvas, Paint paint, float f) {
         pushGlyphContext();
@@ -82,7 +75,7 @@ class ForeignObjectView extends GroupView {
             if (!(childAt instanceof MaskView)) {
                 if (childAt instanceof VirtualView) {
                     VirtualView virtualView = (VirtualView) childAt;
-                    if (!"none".equals(virtualView.mDisplay)) {
+                    if (!AirshipConfigOptions.FEATURE_NONE.equals(virtualView.mDisplay)) {
                         boolean z = virtualView instanceof RenderableView;
                         if (z) {
                             ((RenderableView) virtualView).mergeProperties(this);
@@ -116,12 +109,10 @@ class ForeignObjectView extends GroupView {
         popGlyphContext();
     }
 
-    @Override // com.facebook.react.views.view.ReactViewGroup, android.view.ViewGroup, android.view.View
     protected void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(this.fake);
     }
 
-    @Override // com.facebook.react.views.view.ReactViewGroup, android.view.ViewGroup
     protected boolean drawChild(Canvas canvas, View view, long j) {
         return super.drawChild(this.fake, view, j);
     }

@@ -1,6 +1,5 @@
 package com.facebook.fbreact.specs;
 
-import androidx.exifinterface.media.ExifInterface;
 import com.facebook.proguard.annotations.DoNotStrip;
 import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.bridge.ReactContextBaseJavaModule;
@@ -13,7 +12,7 @@ import java.util.Map;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class NativePlatformConstantsAndroidSpec extends ReactContextBaseJavaModule implements TurboModule {
     public static final String NAME = "PlatformConstants";
 
@@ -39,7 +38,7 @@ public abstract class NativePlatformConstantsAndroidSpec extends ReactContextBas
     public final Map<String, Object> getConstants() {
         Map<String, Object> typedExportedConstants = getTypedExportedConstants();
         if (ReactBuildConfig.DEBUG || ReactBuildConfig.IS_INTERNAL_BUILD) {
-            HashSet hashSet = new HashSet(Arrays.asList("Brand", "Fingerprint", "Manufacturer", ExifInterface.TAG_MODEL, "Release", "Serial", "Version", "isTesting", "reactNativeVersion", "uiMode"));
+            HashSet hashSet = new HashSet(Arrays.asList("Brand", "Fingerprint", "Manufacturer", "Model", "Release", "Serial", "Version", "isTesting", "reactNativeVersion", "uiMode"));
             HashSet hashSet2 = new HashSet(Arrays.asList("ServerHost", "isDisableAnimations"));
             HashSet hashSet3 = new HashSet(typedExportedConstants.keySet());
             hashSet3.removeAll(hashSet);

@@ -5,9 +5,9 @@ import android.content.res.Resources;
 import android.content.res.TypedArray;
 import android.content.res.XmlResourceParser;
 import android.util.Xml;
-import androidx.media3.exoplayer.offline.DownloadService;
 import com.urbanairship.R;
 import com.urbanairship.UALog;
+import com.urbanairship.preferencecenter.data.PreferenceCenterConfig;
 import com.urbanairship.push.notifications.NotificationActionButton;
 import com.urbanairship.push.notifications.NotificationActionButtonGroup;
 import com.urbanairship.util.UAStringUtil;
@@ -16,13 +16,13 @@ import java.util.HashMap;
 import java.util.Map;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 abstract class ActionButtonGroupsParser {
     public static Map fromXml(Context context, int i) {
         try {
             return parseGroups(context, context.getResources().getXml(i));
         } catch (Resources.NotFoundException | IOException | NullPointerException | XmlPullParserException e) {
-            UALog.m1746e(e, "Failed to parse NotificationActionButtonGroups.", new Object[0]);
+            UALog.e(e, "Failed to parse NotificationActionButtonGroups.", new Object[0]);
             return new HashMap();
         }
     }
@@ -35,21 +35,21 @@ abstract class ActionButtonGroupsParser {
             int eventType = xmlResourceParser.getEventType();
             String name = xmlResourceParser.getName();
             if (eventType == 2 && "UrbanAirshipActionButtonGroup".equals(name)) {
-                String attributeValue = xmlResourceParser.getAttributeValue(null, "id");
+                String attributeValue = xmlResourceParser.getAttributeValue(null, PreferenceCenterConfig.KEY_ID);
                 if (UAStringUtil.isEmpty(attributeValue)) {
-                    UALog.m1744e("%s missing id.", "UrbanAirshipActionButtonGroup");
+                    UALog.e("%s missing id.", new Object[]{"UrbanAirshipActionButtonGroup"});
                 } else {
                     builderNewBuilder = NotificationActionButtonGroup.newBuilder();
                     str = attributeValue;
                 }
             } else if (!UAStringUtil.isEmpty(str)) {
                 if (eventType == 2 && "UrbanAirshipActionButton".equals(name)) {
-                    String attributeValue2 = xmlResourceParser.getAttributeValue(null, "id");
+                    String attributeValue2 = xmlResourceParser.getAttributeValue(null, PreferenceCenterConfig.KEY_ID);
                     if (UAStringUtil.isEmpty(attributeValue2)) {
-                        UALog.m1744e("%s missing id.", "UrbanAirshipActionButton");
+                        UALog.e("%s missing id.", new Object[]{"UrbanAirshipActionButton"});
                     } else {
                         TypedArray typedArrayObtainStyledAttributes = context.obtainStyledAttributes(Xml.asAttributeSet(xmlResourceParser), R.styleable.UrbanAirshipActionButton);
-                        NotificationActionButton.Builder description = NotificationActionButton.newBuilder(attributeValue2).setPerformsInForeground(xmlResourceParser.getAttributeBooleanValue(null, DownloadService.KEY_FOREGROUND, true)).setIcon(typedArrayObtainStyledAttributes.getResourceId(R.styleable.UrbanAirshipActionButton_android_icon, 0)).setDescription(xmlResourceParser.getAttributeValue(null, "description"));
+                        NotificationActionButton.Builder description = NotificationActionButton.newBuilder(attributeValue2).setPerformsInForeground(xmlResourceParser.getAttributeBooleanValue(null, "foreground", true)).setIcon(typedArrayObtainStyledAttributes.getResourceId(R.styleable.UrbanAirshipActionButton_android_icon, 0)).setDescription(xmlResourceParser.getAttributeValue(null, "description"));
                         int resourceId = typedArrayObtainStyledAttributes.getResourceId(R.styleable.UrbanAirshipActionButton_android_label, 0);
                         if (resourceId != 0) {
                             description.setLabel(resourceId);
@@ -62,7 +62,7 @@ abstract class ActionButtonGroupsParser {
                 } else if (eventType == 3 && "UrbanAirshipActionButtonGroup".equals(name)) {
                     NotificationActionButtonGroup notificationActionButtonGroupBuild = builderNewBuilder.build();
                     if (notificationActionButtonGroupBuild.getNotificationActionButtons().isEmpty()) {
-                        UALog.m1744e("%s %s missing action buttons.", "UrbanAirshipActionButtonGroup", str);
+                        UALog.e("%s %s missing action buttons.", new Object[]{"UrbanAirshipActionButtonGroup", str});
                     } else {
                         map.put(str, notificationActionButtonGroupBuild);
                     }

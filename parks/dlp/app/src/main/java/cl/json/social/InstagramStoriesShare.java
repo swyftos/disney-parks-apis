@@ -6,9 +6,8 @@ import android.content.Intent;
 import cl.json.ShareFile;
 import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.bridge.ReadableMap;
-import com.facebook.react.modules.appstate.AppStateModule;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class InstagramStoriesShare extends SingleShareIntent {
     @Override // cl.json.social.ShareIntent
     protected String getDefaultWebLink() {
@@ -82,13 +81,13 @@ public class InstagramStoriesShare extends SingleShareIntent {
                     string2 = readableMap.getString("backgroundVideo");
                     str = "video/*";
                 }
-                ShareFile shareFile = new ShareFile(string2, str, AppStateModule.APP_STATE_BACKGROUND, boolValueOf, this.reactContext);
+                ShareFile shareFile = new ShareFile(string2, str, "background", boolValueOf, this.reactContext);
                 this.intent.setDataAndType(shareFile.getURI(), shareFile.getType());
                 this.intent.setFlags(1);
             }
             str = "image/jpeg";
             string2 = string;
-            ShareFile shareFile2 = new ShareFile(string2, str, AppStateModule.APP_STATE_BACKGROUND, boolValueOf, this.reactContext);
+            ShareFile shareFile2 = new ShareFile(string2, str, "background", boolValueOf, this.reactContext);
             this.intent.setDataAndType(shareFile2.getURI(), shareFile2.getType());
             this.intent.setFlags(1);
         }

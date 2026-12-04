@@ -6,9 +6,9 @@ import com.airbnb.lottie.model.content.ShapePath;
 import com.airbnb.lottie.parser.moshi.JsonReader;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 abstract class ShapePathParser {
-    static JsonReader.Options NAMES = JsonReader.Options.m434of("nm", "ind", "ks", "hd");
+    static JsonReader.Options NAMES = JsonReader.Options.of("nm", "ind", "ks", "hd");
 
     static ShapePath parse(JsonReader jsonReader, LottieComposition lottieComposition) throws IOException {
         String strNextString = null;

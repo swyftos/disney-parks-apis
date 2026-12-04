@@ -8,7 +8,7 @@ import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "ModuleInstallResponseCreator")
 public class ModuleInstallResponse extends AbstractSafeParcelable {
 
@@ -43,7 +43,7 @@ public class ModuleInstallResponse extends AbstractSafeParcelable {
     }
 
     @SafeParcelable.Constructor
-    public ModuleInstallResponse(@SafeParcelable.Param(m1452id = 1) int i, @SafeParcelable.Param(m1452id = 2) boolean z) {
+    public ModuleInstallResponse(@SafeParcelable.Param(id = 1) int i, @SafeParcelable.Param(id = 2) boolean z) {
         this.zaa = i;
         this.zab = z;
     }

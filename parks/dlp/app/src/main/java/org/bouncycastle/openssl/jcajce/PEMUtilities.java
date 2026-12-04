@@ -1,6 +1,5 @@
 package org.bouncycastle.openssl.jcajce;
 
-import com.amazonaws.services.p017s3.internal.crypto.JceEncryptionConstants;
 import java.security.GeneralSecurityException;
 import java.security.NoSuchAlgorithmException;
 import java.security.spec.AlgorithmParameterSpec;
@@ -17,6 +16,7 @@ import javax.crypto.spec.SecretKeySpec;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.asn1.ASN1Primitive;
 import org.bouncycastle.asn1.cryptopro.CryptoProObjectIdentifiers;
+import org.bouncycastle.asn1.eac.CertificateHolderAuthorization;
 import org.bouncycastle.asn1.nist.NISTObjectIdentifiers;
 import org.bouncycastle.asn1.pkcs.PKCSObjectIdentifiers;
 import org.bouncycastle.asn1.x509.AlgorithmIdentifier;
@@ -25,7 +25,7 @@ import org.bouncycastle.openssl.EncryptionException;
 import org.bouncycastle.openssl.PEMException;
 import org.bouncycastle.util.Integers;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 abstract class PEMUtilities {
     private static final Map KEYSIZES;
     private static final Set PKCS5_SCHEME_1;
@@ -59,14 +59,14 @@ abstract class PEMUtilities {
         hashSet2.add(aSN1ObjectIdentifier3);
         ASN1ObjectIdentifier aSN1ObjectIdentifier4 = NISTObjectIdentifiers.id_aes256_CBC;
         hashSet2.add(aSN1ObjectIdentifier4);
-        map.put(aSN1ObjectIdentifier.getId(), Integers.valueOf(192));
+        map.put(aSN1ObjectIdentifier.getId(), Integers.valueOf(CertificateHolderAuthorization.CVCA));
         map.put(aSN1ObjectIdentifier2.getId(), Integers.valueOf(128));
-        map.put(aSN1ObjectIdentifier3.getId(), Integers.valueOf(192));
+        map.put(aSN1ObjectIdentifier3.getId(), Integers.valueOf(CertificateHolderAuthorization.CVCA));
         map.put(aSN1ObjectIdentifier4.getId(), Integers.valueOf(256));
         map.put(PKCSObjectIdentifiers.pbeWithSHAAnd128BitRC4.getId(), Integers.valueOf(128));
         map.put(PKCSObjectIdentifiers.pbeWithSHAAnd40BitRC4, Integers.valueOf(40));
         map.put(PKCSObjectIdentifiers.pbeWithSHAAnd2_KeyTripleDES_CBC, Integers.valueOf(128));
-        map.put(PKCSObjectIdentifiers.pbeWithSHAAnd3_KeyTripleDES_CBC, Integers.valueOf(192));
+        map.put(PKCSObjectIdentifiers.pbeWithSHAAnd3_KeyTripleDES_CBC, Integers.valueOf(CertificateHolderAuthorization.CVCA));
         map.put(PKCSObjectIdentifiers.pbeWithSHAAnd128BitRC2_CBC, Integers.valueOf(128));
         map.put(PKCSObjectIdentifiers.pbeWithSHAAnd40BitRC2_CBC, Integers.valueOf(40));
         ASN1ObjectIdentifier aSN1ObjectIdentifier5 = PKCSObjectIdentifiers.id_hmacWithSHA1;
@@ -162,7 +162,7 @@ abstract class PEMUtilities {
                 }
                 if (!str.startsWith("AES-128-")) {
                     if (str.startsWith("AES-192-")) {
-                        i2 = 192;
+                        i2 = CertificateHolderAuthorization.CVCA;
                     } else {
                         if (!str.startsWith("AES-256-")) {
                             throw new EncryptionException("unknown AES encryption with private key");
@@ -170,8 +170,8 @@ abstract class PEMUtilities {
                         i2 = 256;
                     }
                 }
-                str6 = JceEncryptionConstants.SYMMETRIC_KEY_ALGORITHM;
-                key = getKey(jcaJceHelper, cArr, JceEncryptionConstants.SYMMETRIC_KEY_ALGORITHM, i2 / 8, bArr3);
+                str6 = "AES";
+                key = getKey(jcaJceHelper, cArr, "AES", i2 / 8, bArr3);
             }
         }
         try {

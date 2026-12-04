@@ -1,6 +1,6 @@
 package androidx.media3.extractor.avi;
 
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.Format;
 import androidx.media3.common.MimeTypes;
 import androidx.media3.common.ParserException;
@@ -26,7 +26,7 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.ArrayList;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class AviExtractor implements Extractor {
     public static final int FLAG_EMIT_RAW_SUBTITLE_DATA = 1;
@@ -87,7 +87,7 @@ public final class AviExtractor implements Extractor {
         this.moviStart = -1L;
         this.moviEnd = -1L;
         this.hdrlSize = -1;
-        this.durationUs = C0740C.TIME_UNSET;
+        this.durationUs = C.TIME_UNSET;
     }
 
     @Override // androidx.media3.extractor.Extractor
@@ -359,11 +359,11 @@ public final class AviExtractor implements Extractor {
         AviStreamHeaderChunk aviStreamHeaderChunk = (AviStreamHeaderChunk) listChunk.getChild(AviStreamHeaderChunk.class);
         StreamFormatChunk streamFormatChunk = (StreamFormatChunk) listChunk.getChild(StreamFormatChunk.class);
         if (aviStreamHeaderChunk == null) {
-            Log.m230w("AviExtractor", "Missing Stream Header");
+            Log.w("AviExtractor", "Missing Stream Header");
             return null;
         }
         if (streamFormatChunk == null) {
-            Log.m230w("AviExtractor", "Missing Stream Format");
+            Log.w("AviExtractor", "Missing Stream Format");
             return null;
         }
         long durationUs = aviStreamHeaderChunk.getDurationUs();

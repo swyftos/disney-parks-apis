@@ -1,6 +1,6 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.core.sym;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class Name {
     protected final int _hashCode;
     protected final String _name;

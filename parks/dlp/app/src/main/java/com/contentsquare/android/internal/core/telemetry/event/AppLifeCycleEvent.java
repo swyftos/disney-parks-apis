@@ -1,5 +1,6 @@
 package com.contentsquare.android.internal.core.telemetry.event;
 
+import ch.qos.logback.core.joran.action.Action;
 import kotlin.Deprecated;
 import kotlin.DeprecationLevel;
 import kotlin.ReplaceWith;
@@ -11,22 +12,18 @@ import org.jetbrains.annotations.NotNull;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @Serializable
-public final class AppLifeCycleEvent implements InterfaceC2421a {
+public final class AppLifeCycleEvent implements com.contentsquare.android.internal.core.telemetry.event.a {
 
     @NotNull
-    public static final C2418a Companion = new C2418a();
+    public static final a Companion = new a();
 
-    /* JADX INFO: renamed from: a */
     @NotNull
-    public final String f1267a;
+    public final String a;
+    public final long b;
 
-    /* JADX INFO: renamed from: b */
-    public final long f1268b;
-
-    /* JADX INFO: renamed from: com.contentsquare.android.internal.core.telemetry.event.AppLifeCycleEvent$a */
-    public static final class C2418a {
+    public static final class a {
         @NotNull
         public final KSerializer<AppLifeCycleEvent> serializer() {
             return AppLifeCycleEvent$$serializer.INSTANCE;
@@ -37,36 +34,34 @@ public final class AppLifeCycleEvent implements InterfaceC2421a {
     public AppLifeCycleEvent(int i, String str, long j) {
         if (3 != (i & 3)) {
             AppLifeCycleEvent$$serializer.INSTANCE.getClass();
-            PluginExceptionsKt.throwMissingFieldException(i, 3, AppLifeCycleEvent$$serializer.f1269a);
+            PluginExceptionsKt.throwMissingFieldException(i, 3, AppLifeCycleEvent$$serializer.a);
         }
-        this.f1267a = str;
-        this.f1268b = j;
+        this.a = str;
+        this.b = j;
     }
 
-    @Override // com.contentsquare.android.internal.core.telemetry.event.InterfaceC2421a
-    /* JADX INFO: renamed from: a */
-    public final void mo840a(@NotNull JSONObject jsonObject) throws JSONException {
-        Intrinsics.checkNotNullParameter(jsonObject, "jsonObject");
-        jsonObject.put(this.f1267a, this.f1268b);
+    @Override // com.contentsquare.android.internal.core.telemetry.event.a
+    public final void a(@NotNull JSONObject jSONObject) throws JSONException {
+        Intrinsics.checkNotNullParameter(jSONObject, "jsonObject");
+        jSONObject.put(this.a, this.b);
     }
 
-    @Override // com.contentsquare.android.internal.core.telemetry.event.InterfaceC2421a
+    @Override // com.contentsquare.android.internal.core.telemetry.event.a
     @NotNull
     public final String getKey() {
-        return this.f1267a;
+        return this.a;
     }
 
-    public AppLifeCycleEvent(@NotNull String key, long j) {
-        Intrinsics.checkNotNullParameter(key, "key");
-        this.f1267a = key;
-        this.f1268b = j;
+    public AppLifeCycleEvent(@NotNull String str, long j) {
+        Intrinsics.checkNotNullParameter(str, Action.KEY_ATTRIBUTE);
+        this.a = str;
+        this.b = j;
     }
 
-    @Override // com.contentsquare.android.internal.core.telemetry.event.InterfaceC2421a
+    @Override // com.contentsquare.android.internal.core.telemetry.event.a
     @NotNull
-    /* JADX INFO: renamed from: a */
-    public final InterfaceC2421a mo839a(@NotNull InterfaceC2421a other) {
-        Intrinsics.checkNotNullParameter(other, "other");
-        return other instanceof AppLifeCycleEvent ? new AppLifeCycleEvent(this.f1267a, this.f1268b + ((AppLifeCycleEvent) other).f1268b) : this;
+    public final com.contentsquare.android.internal.core.telemetry.event.a a(@NotNull com.contentsquare.android.internal.core.telemetry.event.a aVar) {
+        Intrinsics.checkNotNullParameter(aVar, "other");
+        return aVar instanceof AppLifeCycleEvent ? new AppLifeCycleEvent(this.a, this.b + ((AppLifeCycleEvent) aVar).b) : this;
     }
 }

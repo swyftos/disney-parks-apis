@@ -1,6 +1,6 @@
 package io.reactivex.internal.operators.observable;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import io.reactivex.ObservableSource;
 import io.reactivex.Observer;
 import io.reactivex.disposables.Disposable;
@@ -14,7 +14,7 @@ import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class ObservableDebounce<T, U> extends AbstractObservableWithUpstream {
     final Function debounceSelector;
 
@@ -63,7 +63,7 @@ public final class ObservableDebounce<T, U> extends AbstractObservableWithUpstre
             try {
                 ObservableSource observableSource = (ObservableSource) ObjectHelper.requireNonNull(this.debounceSelector.apply(obj), "The ObservableSource supplied is null");
                 DebounceInnerObserver debounceInnerObserver = new DebounceInnerObserver(this, j, obj);
-                if (PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.debouncer, disposable, debounceInnerObserver)) {
+                if (PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.debouncer, disposable, debounceInnerObserver)) {
                     observableSource.subscribe(debounceInnerObserver);
                 }
             } catch (Throwable th) {

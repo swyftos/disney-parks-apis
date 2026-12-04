@@ -1,10 +1,9 @@
 package androidx.emoji2.text.flatbuffer;
 
-import androidx.media3.extractor.p007ts.PsExtractor;
-import com.contentsquare.android.api.Currencies;
+import androidx.media3.extractor.ts.PsExtractor;
 import java.nio.ByteBuffer;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class Utf8Safe extends Utf8 {
     private static int computeEncodedLength(CharSequence charSequence) {
         int length = charSequence.length();
@@ -217,7 +216,7 @@ public final class Utf8Safe extends Utf8 {
             } else if (cCharAt2 < 2048) {
                 int i2 = iPosition + 1;
                 try {
-                    byteBuffer.put(iPosition, (byte) ((cCharAt2 >>> 6) | 192));
+                    byteBuffer.put(iPosition, (byte) ((cCharAt2 >>> 6) | PsExtractor.AUDIO_STREAM));
                     byteBuffer.put(i2, (byte) ((cCharAt2 & '?') | 128));
                     iPosition = i2;
                 } catch (IndexOutOfBoundsException unused2) {
@@ -292,7 +291,7 @@ public final class Utf8Safe extends Utf8 {
                 i7++;
             } else if (cCharAt2 < 2048 && i7 <= i5 - 2) {
                 int i8 = i7 + 1;
-                bArr[i7] = (byte) ((cCharAt2 >>> 6) | Currencies.XDR);
+                bArr[i7] = (byte) ((cCharAt2 >>> 6) | 960);
                 i7 += 2;
                 bArr[i8] = (byte) ((cCharAt2 & '?') | 128);
             } else {
@@ -321,7 +320,7 @@ public final class Utf8Safe extends Utf8 {
                     }
                     throw new ArrayIndexOutOfBoundsException("Failed writing " + cCharAt2 + " at index " + i7);
                 }
-                bArr[i7] = (byte) ((cCharAt2 >>> '\f') | Currencies.MUR);
+                bArr[i7] = (byte) ((cCharAt2 >>> '\f') | 480);
                 int i11 = i7 + 2;
                 bArr[i7 + 1] = (byte) (((cCharAt2 >>> 6) & 63) | 128);
                 i7 += 3;

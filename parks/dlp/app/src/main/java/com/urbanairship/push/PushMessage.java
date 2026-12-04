@@ -13,7 +13,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
 import androidx.annotation.VisibleForTesting;
-import com.urbanairship.BuildConfig;
 import com.urbanairship.UALog;
 import com.urbanairship.actions.ActionValue;
 import com.urbanairship.json.JsonException;
@@ -27,7 +26,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class PushMessage implements Parcelable, JsonSerializable {
 
     @NonNull
@@ -164,13 +163,13 @@ public class PushMessage implements Parcelable, JsonSerializable {
     boolean isExpired() {
         String str = (String) this.data.get(EXTRA_EXPIRATION);
         if (!UAStringUtil.isEmpty(str)) {
-            UALog.m1751v("Notification expiration time is \"%s\"", str);
+            UALog.v("Notification expiration time is \"%s\"", new Object[]{str});
             try {
                 if (Long.parseLong(str) * 1000 < System.currentTimeMillis()) {
                     return true;
                 }
             } catch (NumberFormatException e) {
-                UALog.m1742d(e, "Ignoring malformed expiration time.", new Object[0]);
+                UALog.d(e, "Ignoring malformed expiration time.", new Object[0]);
             }
         }
         return false;
@@ -194,7 +193,7 @@ public class PushMessage implements Parcelable, JsonSerializable {
     public boolean containsAirshipKeys() {
         Iterator it = this.data.keySet().iterator();
         while (it.hasNext()) {
-            if (((String) it.next()).startsWith(BuildConfig.LIBRARY_PACKAGE_NAME)) {
+            if (((String) it.next()).startsWith("com.urbanairship")) {
                 return true;
             }
         }
@@ -265,7 +264,7 @@ public class PushMessage implements Parcelable, JsonSerializable {
             }
             return map;
         } catch (JsonException unused) {
-            UALog.m1744e("Unable to parse action payload: %s", str);
+            UALog.e("Unable to parse action payload: %s", new Object[]{str});
             return map;
         }
     }
@@ -347,7 +346,7 @@ public class PushMessage implements Parcelable, JsonSerializable {
             if (identifier != 0) {
                 this.sound = Uri.parse("android.resource://" + context.getPackageName() + "/" + identifier);
             } else if (!"default".equals(str)) {
-                UALog.m1754w("PushMessage - unable to find notification sound with name: %s", str);
+                UALog.w("PushMessage - unable to find notification sound with name: %s", new Object[]{str});
             }
         }
         return this.sound;
@@ -359,7 +358,7 @@ public class PushMessage implements Parcelable, JsonSerializable {
             try {
                 return Color.parseColor(str);
             } catch (IllegalArgumentException unused) {
-                UALog.m1754w("Unrecognized icon color string: %s. Using default color: %s", str, Integer.valueOf(i));
+                UALog.w("Unrecognized icon color string: %s. Using default color: %s", new Object[]{str, Integer.valueOf(i)});
             }
         }
         return i;
@@ -373,7 +372,7 @@ public class PushMessage implements Parcelable, JsonSerializable {
             if (identifier != 0) {
                 return identifier;
             }
-            UALog.m1754w("PushMessage - unable to find icon drawable with name: %s. Using default icon: %s", str, Integer.valueOf(i));
+            UALog.w("PushMessage - unable to find icon drawable with name: %s. Using default icon: %s", new Object[]{str, Integer.valueOf(i)});
         }
         return i;
     }
@@ -434,7 +433,7 @@ public class PushMessage implements Parcelable, JsonSerializable {
             }
             return new PushMessage(bundleExtra);
         } catch (BadParcelableException e) {
-            UALog.m1746e(e, "Failed to parse push message from intent.", new Object[0]);
+            UALog.e(e, "Failed to parse push message from intent.", new Object[0]);
             return null;
         }
     }

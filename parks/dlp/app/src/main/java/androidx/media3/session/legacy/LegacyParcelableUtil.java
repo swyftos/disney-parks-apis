@@ -5,11 +5,10 @@ import android.os.Parcelable;
 import androidx.annotation.RestrictTo;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
-import com.amazonaws.internal.ListWithAutoConstructFlag;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY})
 @UnstableApi
 public final class LegacyParcelableUtil {
@@ -28,15 +27,16 @@ public final class LegacyParcelableUtil {
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public static <T extends Parcelable, U extends Parcelable> ArrayList<T> convertList(List<U> list, Parcelable.Creator<T> creator) {
         if (list == null) {
             return null;
         }
-        ListWithAutoConstructFlag listWithAutoConstructFlag = (ArrayList<T>) new ArrayList();
+        ArrayList<T> arrayList = (ArrayList<T>) new ArrayList();
         for (int i = 0; i < list.size(); i++) {
-            listWithAutoConstructFlag.add(convert(list.get(i), creator));
+            arrayList.add(convert(list.get(i), creator));
         }
-        return listWithAutoConstructFlag;
+        return arrayList;
     }
 
     private static Object maybeApplyMediaDescriptionParcelableBugWorkaround(Object obj) {

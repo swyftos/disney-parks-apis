@@ -5,24 +5,20 @@ import java.io.DataInputStream;
 import java.io.InputStream;
 import java.util.Arrays;
 import org.bouncycastle.util.Encodable;
-import org.bouncycastle.util.p190io.Streams;
+import org.bouncycastle.util.io.Streams;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 class LMSSignature implements Encodable {
     private final LMOtsSignature otsSignature;
     private final LMSigParameters parameter;
-
-    /* JADX INFO: renamed from: q */
-    private final int f4854q;
-
-    /* JADX INFO: renamed from: y */
-    private final byte[][] f4855y;
+    private final int q;
+    private final byte[][] y;
 
     public LMSSignature(int i, LMOtsSignature lMOtsSignature, LMSigParameters lMSigParameters, byte[][] bArr) {
-        this.f4854q = i;
+        this.q = i;
         this.otsSignature = lMOtsSignature;
         this.parameter = lMSigParameters;
-        this.f4855y = bArr;
+        this.y = bArr;
     }
 
     public static LMSSignature getInstance(Object obj) throws Throwable {
@@ -77,7 +73,7 @@ class LMSSignature implements Encodable {
             return false;
         }
         LMSSignature lMSSignature = (LMSSignature) obj;
-        if (this.f4854q != lMSSignature.f4854q) {
+        if (this.q != lMSSignature.q) {
             return false;
         }
         LMOtsSignature lMOtsSignature = this.otsSignature;
@@ -86,14 +82,14 @@ class LMSSignature implements Encodable {
         }
         LMSigParameters lMSigParameters = this.parameter;
         if (lMSigParameters == null ? lMSSignature.parameter == null : lMSigParameters.equals(lMSSignature.parameter)) {
-            return Arrays.deepEquals(this.f4855y, lMSSignature.f4855y);
+            return Arrays.deepEquals(this.y, lMSSignature.y);
         }
         return false;
     }
 
     @Override // org.bouncycastle.util.Encodable
     public byte[] getEncoded() {
-        return Composer.compose().u32str(this.f4854q).bytes(this.otsSignature.getEncoded()).u32str(this.parameter.getType()).bytes(this.f4855y).build();
+        return Composer.compose().u32str(this.q).bytes(this.otsSignature.getEncoded()).u32str(this.parameter.getType()).bytes(this.y).build();
     }
 
     public LMOtsSignature getOtsSignature() {
@@ -105,18 +101,18 @@ class LMSSignature implements Encodable {
     }
 
     public int getQ() {
-        return this.f4854q;
+        return this.q;
     }
 
     public byte[][] getY() {
-        return this.f4855y;
+        return this.y;
     }
 
     public int hashCode() {
-        int i = this.f4854q * 31;
+        int i = this.q * 31;
         LMOtsSignature lMOtsSignature = this.otsSignature;
         int iHashCode = (i + (lMOtsSignature != null ? lMOtsSignature.hashCode() : 0)) * 31;
         LMSigParameters lMSigParameters = this.parameter;
-        return ((iHashCode + (lMSigParameters != null ? lMSigParameters.hashCode() : 0)) * 31) + Arrays.deepHashCode(this.f4855y);
+        return ((iHashCode + (lMSigParameters != null ? lMSigParameters.hashCode() : 0)) * 31) + Arrays.deepHashCode(this.y);
     }
 }

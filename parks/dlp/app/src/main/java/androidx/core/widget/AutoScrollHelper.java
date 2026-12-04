@@ -9,9 +9,8 @@ import android.view.animation.AccelerateInterpolator;
 import android.view.animation.AnimationUtils;
 import android.view.animation.Interpolator;
 import androidx.core.view.ViewCompat;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public abstract class AutoScrollHelper implements View.OnTouchListener {
     private static final int DEFAULT_ACTIVATION_DELAY = ViewConfiguration.getTapTimeout();
     public static final int EDGE_TYPE_INSIDE = 0;
@@ -32,10 +31,10 @@ public abstract class AutoScrollHelper implements View.OnTouchListener {
     final View mTarget;
     final ClampedScroller mScroller = new ClampedScroller();
     private final Interpolator mEdgeInterpolator = new AccelerateInterpolator();
-    private float[] mRelativeEdges = {BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED};
+    private float[] mRelativeEdges = {0.0f, 0.0f};
     private float[] mMaximumEdges = {Float.MAX_VALUE, Float.MAX_VALUE};
-    private float[] mRelativeVelocity = {BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED};
-    private float[] mMinimumVelocity = {BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED};
+    private float[] mRelativeVelocity = {0.0f, 0.0f};
+    private float[] mMinimumVelocity = {0.0f, 0.0f};
     private float[] mMaximumVelocity = {Float.MAX_VALUE, Float.MAX_VALUE};
 
     static float constrain(float f, float f2, float f3) {
@@ -210,14 +209,14 @@ public abstract class AutoScrollHelper implements View.OnTouchListener {
 
     private float computeTargetVelocity(int i, float f, float f2, float f3) {
         float edgeValue = getEdgeValue(this.mRelativeEdges[i], f2, this.mMaximumEdges[i], f);
-        if (edgeValue == BitmapDescriptorFactory.HUE_RED) {
-            return BitmapDescriptorFactory.HUE_RED;
+        if (edgeValue == 0.0f) {
+            return 0.0f;
         }
         float f4 = this.mRelativeVelocity[i];
         float f5 = this.mMinimumVelocity[i];
         float f6 = this.mMaximumVelocity[i];
         float f7 = f4 * f3;
-        if (edgeValue > BitmapDescriptorFactory.HUE_RED) {
+        if (edgeValue > 0.0f) {
             return constrain(edgeValue * f7, f5, f6);
         }
         return -constrain((-edgeValue) * f7, f5, f6);
@@ -225,13 +224,13 @@ public abstract class AutoScrollHelper implements View.OnTouchListener {
 
     private float getEdgeValue(float f, float f2, float f3, float f4) {
         float interpolation;
-        float fConstrain = constrain(f * f2, BitmapDescriptorFactory.HUE_RED, f3);
+        float fConstrain = constrain(f * f2, 0.0f, f3);
         float fConstrainEdgeValue = constrainEdgeValue(f2 - f4, fConstrain) - constrainEdgeValue(f4, fConstrain);
-        if (fConstrainEdgeValue < BitmapDescriptorFactory.HUE_RED) {
+        if (fConstrainEdgeValue < 0.0f) {
             interpolation = -this.mEdgeInterpolator.getInterpolation(-fConstrainEdgeValue);
         } else {
-            if (fConstrainEdgeValue <= BitmapDescriptorFactory.HUE_RED) {
-                return BitmapDescriptorFactory.HUE_RED;
+            if (fConstrainEdgeValue <= 0.0f) {
+                return 0.0f;
             }
             interpolation = this.mEdgeInterpolator.getInterpolation(fConstrainEdgeValue);
         }
@@ -239,28 +238,28 @@ public abstract class AutoScrollHelper implements View.OnTouchListener {
     }
 
     private float constrainEdgeValue(float f, float f2) {
-        if (f2 == BitmapDescriptorFactory.HUE_RED) {
-            return BitmapDescriptorFactory.HUE_RED;
+        if (f2 == 0.0f) {
+            return 0.0f;
         }
         int i = this.mEdgeType;
         if (i == 0 || i == 1) {
             if (f < f2) {
-                if (f >= BitmapDescriptorFactory.HUE_RED) {
+                if (f >= 0.0f) {
                     return 1.0f - (f / f2);
                 }
                 if (this.mAnimating && i == 1) {
                     return 1.0f;
                 }
             }
-        } else if (i == 2 && f < BitmapDescriptorFactory.HUE_RED) {
+        } else if (i == 2 && f < 0.0f) {
             return f / (-f2);
         }
-        return BitmapDescriptorFactory.HUE_RED;
+        return 0.0f;
     }
 
     void cancelTargetTouch() {
         long jUptimeMillis = SystemClock.uptimeMillis();
-        MotionEvent motionEventObtain = MotionEvent.obtain(jUptimeMillis, jUptimeMillis, 3, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, 0);
+        MotionEvent motionEventObtain = MotionEvent.obtain(jUptimeMillis, jUptimeMillis, 3, 0.0f, 0.0f, 0);
         this.mTarget.onTouchEvent(motionEventObtain);
         motionEventObtain.recycle();
     }
@@ -346,14 +345,14 @@ public abstract class AutoScrollHelper implements View.OnTouchListener {
         private float getValueAt(long j) {
             long j2 = this.mStartTime;
             if (j < j2) {
-                return BitmapDescriptorFactory.HUE_RED;
+                return 0.0f;
             }
             long j3 = this.mStopTime;
             if (j3 < 0 || j < j3) {
-                return AutoScrollHelper.constrain((j - j2) / this.mRampUpDuration, BitmapDescriptorFactory.HUE_RED, 1.0f) * 0.5f;
+                return AutoScrollHelper.constrain((j - j2) / this.mRampUpDuration, 0.0f, 1.0f) * 0.5f;
             }
             float f = this.mStopValue;
-            return (1.0f - f) + (f * AutoScrollHelper.constrain((j - j3) / this.mEffectiveRampDown, BitmapDescriptorFactory.HUE_RED, 1.0f));
+            return (1.0f - f) + (f * AutoScrollHelper.constrain((j - j3) / this.mEffectiveRampDown, 0.0f, 1.0f));
         }
 
         public void computeScrollDelta() {

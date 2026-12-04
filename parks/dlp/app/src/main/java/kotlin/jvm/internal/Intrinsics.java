@@ -1,12 +1,12 @@
 package kotlin.jvm.internal;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonPointer;
 import java.util.Arrays;
 import kotlin.KotlinNullPointerException;
 import kotlin.SinceKotlin;
 import kotlin.UninitializedPropertyAccessException;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class Intrinsics {
 
     @SinceKotlin(version = "1.4")
@@ -111,7 +111,7 @@ public class Intrinsics {
         if (obj != null) {
             return;
         }
-        throw ((IllegalStateException) sanitizeStackTrace(new IllegalStateException("Method specified as non-null returned null: " + str + InstructionFileId.DOT + str2)));
+        throw ((IllegalStateException) sanitizeStackTrace(new IllegalStateException("Method specified as non-null returned null: " + str + "." + str2)));
     }
 
     public static void checkReturnedValueIsNotNull(Object obj, String str) {
@@ -124,7 +124,7 @@ public class Intrinsics {
         if (obj != null) {
             return;
         }
-        throw ((IllegalStateException) sanitizeStackTrace(new IllegalStateException("Field specified as non-null is null: " + str + InstructionFileId.DOT + str2)));
+        throw ((IllegalStateException) sanitizeStackTrace(new IllegalStateException("Field specified as non-null is null: " + str + "." + str2)));
     }
 
     public static void checkFieldIsNotNull(Object obj, String str) {
@@ -164,7 +164,7 @@ public class Intrinsics {
             i++;
         }
         StackTraceElement stackTraceElement = stackTrace[i];
-        return "Parameter specified as non-null is null: method " + stackTraceElement.getClassName() + InstructionFileId.DOT + stackTraceElement.getMethodName() + ", parameter " + str;
+        return "Parameter specified as non-null is null: method " + stackTraceElement.getClassName() + "." + stackTraceElement.getMethodName() + ", parameter " + str;
     }
 
     public static boolean areEqual(Object obj, Object obj2) {
@@ -243,7 +243,7 @@ public class Intrinsics {
     }
 
     public static void checkHasClass(String str) throws ClassNotFoundException {
-        String strReplace = str.replace('/', '.');
+        String strReplace = str.replace(JsonPointer.SEPARATOR, '.');
         try {
             Class.forName(strReplace);
         } catch (ClassNotFoundException e) {
@@ -252,7 +252,7 @@ public class Intrinsics {
     }
 
     public static void checkHasClass(String str, String str2) throws ClassNotFoundException {
-        String strReplace = str.replace('/', '.');
+        String strReplace = str.replace(JsonPointer.SEPARATOR, '.');
         try {
             Class.forName(strReplace);
         } catch (ClassNotFoundException e) {

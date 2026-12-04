@@ -1,15 +1,14 @@
 package com.airbnb.lottie.parser;
 
 import android.graphics.PointF;
-import androidx.media3.exoplayer.upstream.CmcdData;
 import com.airbnb.lottie.model.DocumentData;
 import com.airbnb.lottie.parser.moshi.JsonReader;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class DocumentDataParser implements ValueParser {
     public static final DocumentDataParser INSTANCE = new DocumentDataParser();
-    private static final JsonReader.Options NAMES = JsonReader.Options.m434of("t", "f", CmcdData.Factory.STREAMING_FORMAT_SS, "j", "tr", "lh", "ls", "fc", "sc", "sw", "of", "ps", "sz");
+    private static final JsonReader.Options NAMES = JsonReader.Options.of("t", "f", "s", "j", "tr", "lh", "ls", "fc", "sc", "sw", "of", "ps", "sz");
 
     private DocumentDataParser() {
     }

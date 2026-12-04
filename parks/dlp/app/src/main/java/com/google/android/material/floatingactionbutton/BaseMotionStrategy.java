@@ -8,15 +8,13 @@ import android.graphics.Color;
 import android.util.Property;
 import android.view.View;
 import androidx.core.util.Preconditions;
-import com.facebook.react.uimanager.ViewProps;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.animation.AnimationUtils;
 import com.google.android.material.animation.AnimatorSetCompat;
 import com.google.android.material.animation.MotionSpec;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class BaseMotionStrategy implements MotionStrategy {
     private final Context context;
     private MotionSpec defaultMotionSpec;
@@ -25,6 +23,7 @@ abstract class BaseMotionStrategy implements MotionStrategy {
     private MotionSpec motionSpec;
     private final AnimatorTracker tracker;
 
+    /* JADX WARN: Multi-variable type inference failed */
     BaseMotionStrategy(ExtendedFloatingActionButton extendedFloatingActionButton, AnimatorTracker animatorTracker) {
         this.fab = extendedFloatingActionButton;
         this.context = extendedFloatingActionButton.getContext();
@@ -89,8 +88,8 @@ abstract class BaseMotionStrategy implements MotionStrategy {
 
     AnimatorSet createAnimator(MotionSpec motionSpec) {
         ArrayList arrayList = new ArrayList();
-        if (motionSpec.hasPropertyValues(ViewProps.OPACITY)) {
-            arrayList.add(motionSpec.getAnimator(ViewProps.OPACITY, this.fab, View.ALPHA));
+        if (motionSpec.hasPropertyValues("opacity")) {
+            arrayList.add(motionSpec.getAnimator("opacity", this.fab, View.ALPHA));
         }
         if (motionSpec.hasPropertyValues("scale")) {
             arrayList.add(motionSpec.getAnimator("scale", this.fab, View.SCALE_Y));
@@ -102,23 +101,25 @@ abstract class BaseMotionStrategy implements MotionStrategy {
         if (motionSpec.hasPropertyValues("height")) {
             arrayList.add(motionSpec.getAnimator("height", this.fab, ExtendedFloatingActionButton.HEIGHT));
         }
-        if (motionSpec.hasPropertyValues(ViewProps.PADDING_START)) {
-            arrayList.add(motionSpec.getAnimator(ViewProps.PADDING_START, this.fab, ExtendedFloatingActionButton.PADDING_START));
+        if (motionSpec.hasPropertyValues("paddingStart")) {
+            arrayList.add(motionSpec.getAnimator("paddingStart", this.fab, ExtendedFloatingActionButton.PADDING_START));
         }
-        if (motionSpec.hasPropertyValues(ViewProps.PADDING_END)) {
-            arrayList.add(motionSpec.getAnimator(ViewProps.PADDING_END, this.fab, ExtendedFloatingActionButton.PADDING_END));
+        if (motionSpec.hasPropertyValues("paddingEnd")) {
+            arrayList.add(motionSpec.getAnimator("paddingEnd", this.fab, ExtendedFloatingActionButton.PADDING_END));
         }
         if (motionSpec.hasPropertyValues("labelOpacity")) {
             arrayList.add(motionSpec.getAnimator("labelOpacity", this.fab, new Property(Float.class, "LABEL_OPACITY_PROPERTY") { // from class: com.google.android.material.floatingactionbutton.BaseMotionStrategy.1
+                /* JADX WARN: Multi-variable type inference failed */
                 @Override // android.util.Property
                 public Float get(ExtendedFloatingActionButton extendedFloatingActionButton) {
-                    return Float.valueOf(AnimationUtils.lerp(BitmapDescriptorFactory.HUE_RED, 1.0f, (Color.alpha(extendedFloatingActionButton.getCurrentTextColor()) / 255.0f) / Color.alpha(extendedFloatingActionButton.originalTextCsl.getColorForState(extendedFloatingActionButton.getDrawableState(), BaseMotionStrategy.this.fab.originalTextCsl.getDefaultColor()))));
+                    return Float.valueOf(AnimationUtils.lerp(0.0f, 1.0f, (Color.alpha(extendedFloatingActionButton.getCurrentTextColor()) / 255.0f) / Color.alpha(extendedFloatingActionButton.originalTextCsl.getColorForState(extendedFloatingActionButton.getDrawableState(), BaseMotionStrategy.this.fab.originalTextCsl.getDefaultColor()))));
                 }
 
+                /* JADX WARN: Multi-variable type inference failed */
                 @Override // android.util.Property
                 public void set(ExtendedFloatingActionButton extendedFloatingActionButton, Float f) {
                     int colorForState = extendedFloatingActionButton.originalTextCsl.getColorForState(extendedFloatingActionButton.getDrawableState(), BaseMotionStrategy.this.fab.originalTextCsl.getDefaultColor());
-                    ColorStateList colorStateListValueOf = ColorStateList.valueOf(Color.argb((int) (AnimationUtils.lerp(BitmapDescriptorFactory.HUE_RED, Color.alpha(colorForState) / 255.0f, f.floatValue()) * 255.0f), Color.red(colorForState), Color.green(colorForState), Color.blue(colorForState)));
+                    ColorStateList colorStateListValueOf = ColorStateList.valueOf(Color.argb((int) (AnimationUtils.lerp(0.0f, Color.alpha(colorForState) / 255.0f, f.floatValue()) * 255.0f), Color.red(colorForState), Color.green(colorForState), Color.blue(colorForState)));
                     if (f.floatValue() == 1.0f) {
                         extendedFloatingActionButton.silentlyUpdateTextColor(extendedFloatingActionButton.originalTextCsl);
                     } else {

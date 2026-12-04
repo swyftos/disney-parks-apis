@@ -1,13 +1,15 @@
 package com.google.firebase.iid;
 
 import com.google.android.gms.common.util.concurrent.NamedThreadFactory;
+import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class FirebaseIidExecutors {
     private static final Executor DIRECT_EXECUTOR = FirebaseIidExecutors$$Lambda$0.$instance;
 
@@ -16,6 +18,6 @@ abstract class FirebaseIidExecutors {
     }
 
     static ExecutorService newCachedSingleThreadExecutor() {
-        return new ThreadPoolExecutor(0, 1, 30L, TimeUnit.SECONDS, new LinkedBlockingQueue(), new NamedThreadFactory("firebase-iid-executor"));
+        return new ThreadPoolExecutor(0, 1, 30L, TimeUnit.SECONDS, (BlockingQueue<Runnable>) new LinkedBlockingQueue(), (ThreadFactory) new NamedThreadFactory("firebase-iid-executor"));
     }
 }

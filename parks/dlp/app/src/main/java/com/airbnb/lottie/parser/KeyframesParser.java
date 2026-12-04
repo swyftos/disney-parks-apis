@@ -8,9 +8,9 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 abstract class KeyframesParser {
-    static JsonReader.Options NAMES = JsonReader.Options.m434of("k");
+    static JsonReader.Options NAMES = JsonReader.Options.of("k");
 
     static List parse(JsonReader jsonReader, LottieComposition lottieComposition, float f, ValueParser valueParser, boolean z) throws IOException {
         ArrayList arrayList = new ArrayList();

@@ -1,11 +1,9 @@
 package org.bouncycastle.asn1;
 
-import com.google.common.base.Ascii;
-import gherkin.GherkinLanguageConstants;
 import java.io.IOException;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class DERUniversalString extends ASN1Primitive implements ASN1String {
     private static final char[] table = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'};
     private final byte[] string;
@@ -57,13 +55,13 @@ public class DERUniversalString extends ASN1Primitive implements ASN1String {
 
     @Override // org.bouncycastle.asn1.ASN1String
     public String getString() {
-        StringBuffer stringBuffer = new StringBuffer(GherkinLanguageConstants.COMMENT_PREFIX);
+        StringBuffer stringBuffer = new StringBuffer("#");
         try {
             byte[] encoded = getEncoded();
             for (int i = 0; i != encoded.length; i++) {
                 char[] cArr = table;
                 stringBuffer.append(cArr[(encoded[i] >>> 4) & 15]);
-                stringBuffer.append(cArr[encoded[i] & Ascii.f3531SI]);
+                stringBuffer.append(cArr[encoded[i] & 15]);
             }
             return stringBuffer.toString();
         } catch (IOException unused) {

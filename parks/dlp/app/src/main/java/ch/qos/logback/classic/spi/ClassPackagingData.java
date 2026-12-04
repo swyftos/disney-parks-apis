@@ -2,7 +2,7 @@ package ch.qos.logback.classic.spi;
 
 import java.io.Serializable;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ClassPackagingData implements Serializable {
     private static final long serialVersionUID = -804643281218337001L;
     final String codeLocation;

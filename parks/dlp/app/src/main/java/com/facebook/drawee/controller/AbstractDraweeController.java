@@ -6,7 +6,6 @@ import android.graphics.drawable.Animatable;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.view.MotionEvent;
-import com.contentsquare.android.core.utils.UriBuilder;
 import com.facebook.common.internal.ImmutableMap;
 import com.facebook.common.internal.Objects;
 import com.facebook.common.internal.Preconditions;
@@ -22,10 +21,10 @@ import com.facebook.drawee.interfaces.DraweeController;
 import com.facebook.drawee.interfaces.DraweeHierarchy;
 import com.facebook.drawee.interfaces.SettableDraweeHierarchy;
 import com.facebook.fresco.middleware.MiddlewareUtils;
-import com.facebook.fresco.p027ui.common.ControllerListener2;
-import com.facebook.fresco.p027ui.common.ForwardingControllerListener2;
-import com.facebook.fresco.p027ui.common.LegacyOnFadeListener;
-import com.facebook.fresco.p027ui.common.OnFadeListener;
+import com.facebook.fresco.ui.common.ControllerListener2;
+import com.facebook.fresco.ui.common.ForwardingControllerListener2;
+import com.facebook.fresco.ui.common.LegacyOnFadeListener;
+import com.facebook.fresco.ui.common.OnFadeListener;
 import com.facebook.imagepipeline.systrace.FrescoSystrace;
 import com.facebook.infer.annotation.Nullsafe;
 import com.facebook.infer.annotation.ReturnsOwnership;
@@ -35,12 +34,12 @@ import java.util.concurrent.Executor;
 import javax.annotation.Nullable;
 import javax.annotation.concurrent.NotThreadSafe;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @NotThreadSafe
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public abstract class AbstractDraweeController<T, INFO> implements DraweeController, DeferredReleaser.Releasable, GestureDetector.ClickListener {
-    private static final Map COMPONENT_EXTRAS = ImmutableMap.m1263of("component_tag", "drawee");
-    private static final Map SHORTCUT_EXTRAS = ImmutableMap.m1264of("origin", "memory_bitmap", "origin_sub", "shortcut");
+    private static final Map COMPONENT_EXTRAS = ImmutableMap.of("component_tag", "drawee");
+    private static final Map SHORTCUT_EXTRAS = ImmutableMap.of("origin", "memory_bitmap", "origin_sub", "shortcut");
     private static final Class TAG = AbstractDraweeController.class;
     private Object mCallerContext;
     private String mContentDescription;
@@ -168,7 +167,7 @@ public abstract class AbstractDraweeController<T, INFO> implements DraweeControl
             }
             this.mControllerOverlay = null;
             if (FLog.isLoggable(2)) {
-                FLog.m1314v((Class<?>) TAG, "controller %x %s -> %s: initialize", Integer.valueOf(System.identityHashCode(this)), this.mId, str);
+                FLog.v((Class<?>) TAG, "controller %x %s -> %s: initialize", Integer.valueOf(System.identityHashCode(this)), this.mId, str);
             }
             this.mId = str;
             this.mCallerContext = obj;
@@ -350,7 +349,7 @@ public abstract class AbstractDraweeController<T, INFO> implements DraweeControl
     @Override // com.facebook.drawee.interfaces.DraweeController
     public void setHierarchy(@Nullable DraweeHierarchy draweeHierarchy) {
         if (FLog.isLoggable(2)) {
-            FLog.m1314v((Class<?>) TAG, "controller %x %s: setHierarchy: %s", Integer.valueOf(System.identityHashCode(this)), this.mId, draweeHierarchy);
+            FLog.v((Class<?>) TAG, "controller %x %s: setHierarchy: %s", Integer.valueOf(System.identityHashCode(this)), this.mId, draweeHierarchy);
         }
         this.mEventTracker.recordEvent(draweeHierarchy != null ? DraweeEventTracker.Event.ON_SET_HIERARCHY : DraweeEventTracker.Event.ON_CLEAR_HIERARCHY);
         if (this.mIsRequestSubmitted) {
@@ -377,11 +376,11 @@ public abstract class AbstractDraweeController<T, INFO> implements DraweeControl
         SettableDraweeHierarchy settableDraweeHierarchy = this.mSettableDraweeHierarchy;
         if (settableDraweeHierarchy instanceof GenericDraweeHierarchy) {
             ((GenericDraweeHierarchy) settableDraweeHierarchy).setOnFadeListener(new OnFadeListener() { // from class: com.facebook.drawee.controller.AbstractDraweeController.1
-                @Override // com.facebook.fresco.p027ui.common.OnFadeListener
+                @Override // com.facebook.fresco.ui.common.OnFadeListener
                 public void onShownImmediately() {
                 }
 
-                @Override // com.facebook.fresco.p027ui.common.OnFadeListener
+                @Override // com.facebook.fresco.ui.common.OnFadeListener
                 public void onFadeFinished() {
                     AbstractDraweeController abstractDraweeController = AbstractDraweeController.this;
                     LegacyOnFadeListener legacyOnFadeListener = abstractDraweeController.mLegacyOnFadeListener;
@@ -390,7 +389,7 @@ public abstract class AbstractDraweeController<T, INFO> implements DraweeControl
                     }
                 }
 
-                @Override // com.facebook.fresco.p027ui.common.OnFadeListener
+                @Override // com.facebook.fresco.ui.common.OnFadeListener
                 public void onFadeStarted() {
                     AbstractDraweeController abstractDraweeController = AbstractDraweeController.this;
                     LegacyOnFadeListener legacyOnFadeListener = abstractDraweeController.mLegacyOnFadeListener;
@@ -421,7 +420,7 @@ public abstract class AbstractDraweeController<T, INFO> implements DraweeControl
             FrescoSystrace.beginSection("AbstractDraweeController#onAttach");
         }
         if (FLog.isLoggable(2)) {
-            FLog.m1314v((Class<?>) TAG, "controller %x %s: onAttach: %s", Integer.valueOf(System.identityHashCode(this)), this.mId, this.mIsRequestSubmitted ? "request already submitted" : "request needs submit");
+            FLog.v((Class<?>) TAG, "controller %x %s: onAttach: %s", Integer.valueOf(System.identityHashCode(this)), this.mId, this.mIsRequestSubmitted ? "request already submitted" : "request needs submit");
         }
         this.mEventTracker.recordEvent(DraweeEventTracker.Event.ON_ATTACH_CONTROLLER);
         Preconditions.checkNotNull(this.mSettableDraweeHierarchy);
@@ -441,7 +440,7 @@ public abstract class AbstractDraweeController<T, INFO> implements DraweeControl
             FrescoSystrace.beginSection("AbstractDraweeController#onDetach");
         }
         if (FLog.isLoggable(2)) {
-            FLog.m1313v((Class<?>) TAG, "controller %x %s: onDetach", Integer.valueOf(System.identityHashCode(this)), this.mId);
+            FLog.v((Class<?>) TAG, "controller %x %s: onDetach", Integer.valueOf(System.identityHashCode(this)), this.mId);
         }
         this.mEventTracker.recordEvent(DraweeEventTracker.Event.ON_DETACH_CONTROLLER);
         this.mIsAttached = false;
@@ -467,7 +466,7 @@ public abstract class AbstractDraweeController<T, INFO> implements DraweeControl
     @Override // com.facebook.drawee.interfaces.DraweeController
     public boolean onTouchEvent(MotionEvent motionEvent) {
         if (FLog.isLoggable(2)) {
-            FLog.m1314v((Class<?>) TAG, "controller %x %s: onTouchEvent %s", Integer.valueOf(System.identityHashCode(this)), this.mId, motionEvent);
+            FLog.v((Class<?>) TAG, "controller %x %s: onTouchEvent %s", Integer.valueOf(System.identityHashCode(this)), this.mId, motionEvent);
         }
         GestureDetector gestureDetector = this.mGestureDetector;
         if (gestureDetector == null) {
@@ -492,7 +491,7 @@ public abstract class AbstractDraweeController<T, INFO> implements DraweeControl
     @Override // com.facebook.drawee.gestures.GestureDetector.ClickListener
     public boolean onClick() {
         if (FLog.isLoggable(2)) {
-            FLog.m1313v((Class<?>) TAG, "controller %x %s: onClick", Integer.valueOf(System.identityHashCode(this)), this.mId);
+            FLog.v((Class<?>) TAG, "controller %x %s: onClick", Integer.valueOf(System.identityHashCode(this)), this.mId);
         }
         if (!shouldRetryOnTap()) {
             return false;
@@ -536,7 +535,7 @@ public abstract class AbstractDraweeController<T, INFO> implements DraweeControl
         this.mDataSource = dataSource;
         reportSubmit(dataSource, null);
         if (FLog.isLoggable(2)) {
-            FLog.m1314v((Class<?>) TAG, "controller %x %s: submitRequest: dataSource: %x", Integer.valueOf(System.identityHashCode(this)), this.mId, Integer.valueOf(System.identityHashCode(this.mDataSource)));
+            FLog.v((Class<?>) TAG, "controller %x %s: submitRequest: dataSource: %x", Integer.valueOf(System.identityHashCode(this)), this.mId, Integer.valueOf(System.identityHashCode(this.mDataSource)));
         }
         final String str = this.mId;
         final boolean zHasResult = this.mDataSource.hasResult();
@@ -708,13 +707,13 @@ public abstract class AbstractDraweeController<T, INFO> implements DraweeControl
     /* JADX WARN: Multi-variable type inference failed */
     private void logMessageAndImage(String str, Object obj) {
         if (FLog.isLoggable(2)) {
-            FLog.m1317v((Class<?>) TAG, "controller %x %s: %s: image: %s %x", Integer.valueOf(System.identityHashCode(this)), this.mId, str, getImageClass(obj), Integer.valueOf(getImageHash(obj)));
+            FLog.v((Class<?>) TAG, "controller %x %s: %s: image: %s %x", Integer.valueOf(System.identityHashCode(this)), this.mId, str, getImageClass(obj), Integer.valueOf(getImageHash(obj)));
         }
     }
 
     private void logMessageAndFailure(String str, Throwable th) {
         if (FLog.isLoggable(2)) {
-            FLog.m1315v((Class<?>) TAG, "controller %x %s: %s: failure: %s", Integer.valueOf(System.identityHashCode(this)), this.mId, str, th);
+            FLog.v((Class<?>) TAG, "controller %x %s: %s: failure: %s", Integer.valueOf(System.identityHashCode(this)), this.mId, str, th);
         }
     }
 
@@ -738,7 +737,7 @@ public abstract class AbstractDraweeController<T, INFO> implements DraweeControl
 
     /* JADX WARN: Multi-variable type inference failed */
     public String toString() {
-        return Objects.toStringHelper(this).add("isAttached", this.mIsAttached).add("isRequestSubmitted", this.mIsRequestSubmitted).add("hasFetchFailed", this.mHasFetchFailed).add("fetchedImage", getImageHash(this.mFetchedImage)).add(UriBuilder.ANALYTICS_EVENT_ENDPOINT, this.mEventTracker.toString()).toString();
+        return Objects.toStringHelper(this).add("isAttached", this.mIsAttached).add("isRequestSubmitted", this.mIsRequestSubmitted).add("hasFetchFailed", this.mHasFetchFailed).add("fetchedImage", getImageHash(this.mFetchedImage)).add("events", this.mEventTracker.toString()).toString();
     }
 
     protected void reportSubmit(DataSource<T> dataSource, @Nullable INFO info) {

@@ -1,9 +1,8 @@
 package com.google.android.material.carousel;
 
 import androidx.core.math.MathUtils;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class Arrangement {
     final float cost;
     final int largeCount;
@@ -16,7 +15,7 @@ final class Arrangement {
 
     private float calculateLargeSize(float f, int i, float f2, int i2, int i3) {
         if (i <= 0) {
-            f2 = BitmapDescriptorFactory.HUE_RED;
+            f2 = 0.0f;
         }
         float f3 = i;
         float f4 = i2 / 2.0f;
@@ -46,10 +45,10 @@ final class Arrangement {
     private void fit(float f, float f2, float f3, float f4) {
         float space = f - getSpace();
         int i = this.smallCount;
-        if (i > 0 && space > BitmapDescriptorFactory.HUE_RED) {
+        if (i > 0 && space > 0.0f) {
             float f5 = this.smallSize;
             this.smallSize = f5 + Math.min(space / i, f3 - f5);
-        } else if (i > 0 && space < BitmapDescriptorFactory.HUE_RED) {
+        } else if (i > 0 && space < 0.0f) {
             float f6 = this.smallSize;
             this.smallSize = f6 + Math.max(space / i, f2 - f6);
         }
@@ -66,7 +65,7 @@ final class Arrangement {
         }
         float f9 = (f4 - fCalculateLargeSize) * this.largeCount;
         float fMin = Math.min(Math.abs(f9), f8 * 0.1f * i3);
-        if (f9 > BitmapDescriptorFactory.HUE_RED) {
+        if (f9 > 0.0f) {
             this.mediumSize -= fMin / this.mediumCount;
             this.largeSize += fMin / this.largeCount;
         } else {
@@ -109,7 +108,7 @@ final class Arrangement {
                     int i9 = length;
                     Arrangement arrangement2 = new Arrangement(i, f2, f3, f4, iArr[i5], f5, i4, f6, i2, f);
                     if (arrangement == null || arrangement2.cost < arrangement.cost) {
-                        if (arrangement2.cost == BitmapDescriptorFactory.HUE_RED) {
+                        if (arrangement2.cost == 0.0f) {
                             return arrangement2;
                         }
                         arrangement = arrangement2;

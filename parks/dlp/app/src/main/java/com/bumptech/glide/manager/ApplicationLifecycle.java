@@ -1,6 +1,6 @@
 package com.bumptech.glide.manager;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class ApplicationLifecycle implements Lifecycle {
     @Override // com.bumptech.glide.manager.Lifecycle
     public void removeListener(LifecycleListener lifecycleListener) {

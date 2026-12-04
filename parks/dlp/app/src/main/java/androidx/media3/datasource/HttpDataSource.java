@@ -21,12 +21,11 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public interface HttpDataSource extends DataSource {
 
     @UnstableApi
     public static final Predicate<String> REJECT_PAYWALL_TYPES = new Predicate() { // from class: androidx.media3.datasource.HttpDataSource$$ExternalSyntheticLambda0
-        @Override // com.google.common.base.Predicate
         public final boolean apply(Object obj) {
             return HttpDataSource.lambda$static$0((String) obj);
         }
@@ -140,7 +139,7 @@ public interface HttpDataSource extends DataSource {
         if (TextUtils.isEmpty(lowerCase)) {
             return false;
         }
-        return ((lowerCase.contains("text") && !lowerCase.contains(MimeTypes.TEXT_VTT)) || lowerCase.contains("html") || lowerCase.contains("xml")) ? false : true;
+        return ((lowerCase.contains(MimeTypes.BASE_TYPE_TEXT) && !lowerCase.contains(MimeTypes.TEXT_VTT)) || lowerCase.contains("html") || lowerCase.contains("xml")) ? false : true;
     }
 
     public static class HttpDataSourceException extends DataSourceException {

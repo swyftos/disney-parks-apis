@@ -1,9 +1,9 @@
 package androidx.test.core.app;
 
 import androidx.test.internal.platform.ServiceLoaderWrapper;
-import androidx.test.internal.platform.p012os.ControlledLooper;
+import androidx.test.internal.platform.os.ControlledLooper;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final /* synthetic */ class ActivityScenario$$Lambda$1 implements ServiceLoaderWrapper.Factory {
     static final ServiceLoaderWrapper.Factory $instance = new ActivityScenario$$Lambda$1();
 

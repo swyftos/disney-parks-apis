@@ -1,7 +1,6 @@
 package com.contentsquare.android.core.utils;
 
 import androidx.annotation.VisibleForTesting;
-import androidx.exifinterface.media.ExifInterface;
 import com.contentsquare.android.core.features.logging.Logger;
 import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.BlockingQueue;
@@ -14,8 +13,8 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes2.dex */
-@Metadata(m1835d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u0018\u0000 \u00152\u00020\u0001:\u0001\u0015B\u0015\u0012\u000e\b\u0002\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003¢\u0006\u0002\u0010\u0005J \u0010\u0010\u001a\b\u0012\u0004\u0012\u0002H\u00120\u0011\"\u0004\b\u0000\u0010\u00122\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u0002H\u00120\u0014R$\u0010\u0006\u001a\u00020\u00078\u0006@\u0006X\u0087\u000e¢\u0006\u0014\n\u0000\u0012\u0004\b\b\u0010\t\u001a\u0004\b\n\u0010\u000b\"\u0004\b\f\u0010\rR\u0019\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u00038\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000f¨\u0006\u0016"}, m1836d2 = {"Lcom/contentsquare/android/core/utils/ThreadExecutor;", "", "workQueue", "Ljava/util/concurrent/BlockingQueue;", "Ljava/lang/Runnable;", "(Ljava/util/concurrent/BlockingQueue;)V", "executor", "Ljava/util/concurrent/ThreadPoolExecutor;", "getExecutor$annotations", "()V", "getExecutor", "()Ljava/util/concurrent/ThreadPoolExecutor;", "setExecutor", "(Ljava/util/concurrent/ThreadPoolExecutor;)V", "getWorkQueue", "()Ljava/util/concurrent/BlockingQueue;", "submit", "Ljava/util/concurrent/Future;", ExifInterface.GPS_DIRECTION_TRUE, "task", "Ljava/util/concurrent/Callable;", "Companion", "core_release"}, m1837k = 1, m1838mv = {1, 8, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u0018\u0000 \u00152\u00020\u0001:\u0001\u0015B\u0015\u0012\u000e\b\u0002\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003¢\u0006\u0002\u0010\u0005J \u0010\u0010\u001a\b\u0012\u0004\u0012\u0002H\u00120\u0011\"\u0004\b\u0000\u0010\u00122\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u0002H\u00120\u0014R$\u0010\u0006\u001a\u00020\u00078\u0006@\u0006X\u0087\u000e¢\u0006\u0014\n\u0000\u0012\u0004\b\b\u0010\t\u001a\u0004\b\n\u0010\u000b\"\u0004\b\f\u0010\rR\u0019\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u00038\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000f¨\u0006\u0016"}, d2 = {"Lcom/contentsquare/android/core/utils/ThreadExecutor;", "", "workQueue", "Ljava/util/concurrent/BlockingQueue;", "Ljava/lang/Runnable;", "(Ljava/util/concurrent/BlockingQueue;)V", "executor", "Ljava/util/concurrent/ThreadPoolExecutor;", "getExecutor$annotations", "()V", "getExecutor", "()Ljava/util/concurrent/ThreadPoolExecutor;", "setExecutor", "(Ljava/util/concurrent/ThreadPoolExecutor;)V", "getWorkQueue", "()Ljava/util/concurrent/BlockingQueue;", "submit", "Ljava/util/concurrent/Future;", "T", "task", "Ljava/util/concurrent/Callable;", "Companion", "core_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
 public final class ThreadExecutor {
     private static final int BLOCKING_QUEUE_SIZE = 10;
     private static final int CORE_POOL_SIZE = 1;
@@ -34,8 +33,10 @@ public final class ThreadExecutor {
     @NotNull
     private static final Logger LOGGER = new Logger("ThreadExecutor");
 
+    /* JADX WARN: Illegal instructions before constructor call */
     public ThreadExecutor() {
-        this(null, 1, 0 == true ? 1 : 0);
+        BlockingQueue blockingQueue = null;
+        this(blockingQueue, 1, blockingQueue);
     }
 
     @VisibleForTesting
@@ -66,15 +67,15 @@ public final class ThreadExecutor {
         return futureSubmit;
     }
 
-    public ThreadExecutor(BlockingQueue<Runnable> workQueue) {
-        Intrinsics.checkNotNullParameter(workQueue, "workQueue");
-        this.workQueue = workQueue;
+    public ThreadExecutor(BlockingQueue<Runnable> blockingQueue) {
+        Intrinsics.checkNotNullParameter(blockingQueue, "workQueue");
+        this.workQueue = blockingQueue;
         Logger logger = LOGGER;
         StringBuilder sb = new StringBuilder("Building a ThreadPoolExecutor maxSize ");
         int i = AVAILABLE_PROCESSORS;
         sb.append(i);
-        logger.m827d(sb.toString());
-        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(1, i, 30L, TIME_UNIT, workQueue);
+        logger.d(sb.toString());
+        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(1, i, KEEP_ALIVE, TIME_UNIT, blockingQueue);
         this.executor = threadPoolExecutor;
         threadPoolExecutor.allowCoreThreadTimeOut(false);
     }

@@ -7,7 +7,7 @@ import kotlin.reflect.jvm.internal.impl.descriptors.annotations.AnnotationDescri
 import kotlin.reflect.jvm.internal.impl.descriptors.annotations.Annotations;
 import kotlin.reflect.jvm.internal.impl.name.FqName;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class EnhancedTypeAnnotations implements Annotations {
     private final FqName fqNameToMatch;
 
@@ -16,9 +16,9 @@ final class EnhancedTypeAnnotations implements Annotations {
         return false;
     }
 
-    public EnhancedTypeAnnotations(FqName fqNameToMatch) {
-        Intrinsics.checkNotNullParameter(fqNameToMatch, "fqNameToMatch");
-        this.fqNameToMatch = fqNameToMatch;
+    public EnhancedTypeAnnotations(FqName fqName) {
+        Intrinsics.checkNotNullParameter(fqName, "fqNameToMatch");
+        this.fqNameToMatch = fqName;
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.descriptors.annotations.Annotations
@@ -28,7 +28,7 @@ final class EnhancedTypeAnnotations implements Annotations {
 
     @Override // kotlin.reflect.jvm.internal.impl.descriptors.annotations.Annotations
     /* JADX INFO: renamed from: findAnnotation */
-    public EnhancedTypeAnnotationDescriptor mo5734findAnnotation(FqName fqName) {
+    public EnhancedTypeAnnotationDescriptor mo18findAnnotation(FqName fqName) {
         Intrinsics.checkNotNullParameter(fqName, "fqName");
         if (Intrinsics.areEqual(fqName, this.fqNameToMatch)) {
             return EnhancedTypeAnnotationDescriptor.INSTANCE;

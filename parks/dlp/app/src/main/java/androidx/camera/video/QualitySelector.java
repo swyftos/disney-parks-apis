@@ -22,7 +22,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class QualitySelector {
     private final FallbackStrategy mFallbackStrategy;
     private final List mPreferredQualityList;
@@ -99,10 +99,10 @@ public final class QualitySelector {
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
     public List<Quality> getPrioritizedQualities(@NonNull List<Quality> list) {
         if (list.isEmpty()) {
-            Logger.m34w("QualitySelector", "No supported quality on the device.");
+            Logger.w("QualitySelector", "No supported quality on the device.");
             return new ArrayList();
         }
-        Logger.m28d("QualitySelector", "supportedQualities = " + list);
+        Logger.d("QualitySelector", "supportedQualities = " + list);
         LinkedHashSet linkedHashSet = new LinkedHashSet();
         for (Quality quality : this.mPreferredQualityList) {
             if (quality == Quality.HIGHEST) {
@@ -118,7 +118,7 @@ public final class QualitySelector {
             if (list.contains(quality)) {
                 linkedHashSet.add(quality);
             } else {
-                Logger.m34w("QualitySelector", "quality is not supported and will be ignored: " + quality);
+                Logger.w("QualitySelector", "quality is not supported and will be ignored: " + quality);
             }
         }
         addByFallbackStrategy(list, linkedHashSet);
@@ -135,7 +135,7 @@ public final class QualitySelector {
         if (list.isEmpty() || set.containsAll(list)) {
             return;
         }
-        Logger.m28d("QualitySelector", "Select quality by fallbackStrategy = " + this.mFallbackStrategy);
+        Logger.d("QualitySelector", "Select quality by fallbackStrategy = " + this.mFallbackStrategy);
         FallbackStrategy fallbackStrategy = this.mFallbackStrategy;
         if (fallbackStrategy == FallbackStrategy.NONE) {
             return;
@@ -166,7 +166,7 @@ public final class QualitySelector {
                 arrayList2.add(quality2);
             }
         }
-        Logger.m28d("QualitySelector", "sizeSortedQualities = " + sortedQualities + ", fallback quality = " + fallbackQuality + ", largerQualities = " + arrayList + ", smallerQualities = " + arrayList2);
+        Logger.d("QualitySelector", "sizeSortedQualities = " + sortedQualities + ", fallback quality = " + fallbackQuality + ", largerQualities = " + arrayList + ", smallerQualities = " + arrayList2);
         int fallbackRule = ruleStrategy.getFallbackRule();
         if (fallbackRule != 0) {
             if (fallbackRule == 1) {

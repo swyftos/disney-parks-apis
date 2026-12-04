@@ -1,18 +1,18 @@
 package com.swmansion.rnscreens.utils;
 
 import androidx.fragment.app.FragmentTransaction;
-import com.swmansion.rnscreens.C4619R;
+import com.swmansion.rnscreens.R;
 import com.swmansion.rnscreens.Screen;
 import kotlin.Metadata;
 import kotlin.NoWhenBranchMatchedException;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes4.dex */
-@Metadata(m1835d1 = {"\u0000\u0018\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\u001a\u001c\u0010\u0000\u001a\u00020\u0001*\u00020\u00022\u0006\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006H\u0000¨\u0006\u0007"}, m1836d2 = {"setTweenAnimations", "", "Landroidx/fragment/app/FragmentTransaction;", "stackAnimation", "Lcom/swmansion/rnscreens/Screen$StackAnimation;", "shouldUseOpenAnimation", "", "react-native-screens_release"}, m1837k = 2, m1838mv = {2, 0, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
+@Metadata(d1 = {"\u0000\u0018\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\u001a\u001c\u0010\u0000\u001a\u00020\u0001*\u00020\u00022\u0006\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006H\u0000¨\u0006\u0007"}, d2 = {"setTweenAnimations", "", "Landroidx/fragment/app/FragmentTransaction;", "stackAnimation", "Lcom/swmansion/rnscreens/Screen$StackAnimation;", "shouldUseOpenAnimation", "", "react-native-screens_release"}, k = 2, mv = {2, 0, 0}, xi = 48)
 public final class FragmentTransactionKtKt {
 
-    @Metadata(m1837k = 3, m1838mv = {2, 0, 0}, m1840xi = 48)
+    @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
     public /* synthetic */ class WhenMappings {
         public static final /* synthetic */ int[] $EnumSwitchMapping$0;
 
@@ -64,32 +64,32 @@ public final class FragmentTransactionKtKt {
         if (z) {
             switch (WhenMappings.$EnumSwitchMapping$0[stackAnimation.ordinal()]) {
                 case 1:
-                    fragmentTransaction.setCustomAnimations(C4619R.anim.rns_default_enter_in, C4619R.anim.rns_default_enter_out);
+                    fragmentTransaction.setCustomAnimations(R.anim.rns_default_enter_in, R.anim.rns_default_enter_out);
                     return;
                 case 2:
-                    int i = C4619R.anim.rns_no_animation_20;
+                    int i = R.anim.rns_no_animation_20;
                     fragmentTransaction.setCustomAnimations(i, i);
                     return;
                 case 3:
-                    fragmentTransaction.setCustomAnimations(C4619R.anim.rns_fade_in, C4619R.anim.rns_fade_out);
+                    fragmentTransaction.setCustomAnimations(R.anim.rns_fade_in, R.anim.rns_fade_out);
                     return;
                 case 4:
-                    fragmentTransaction.setCustomAnimations(C4619R.anim.rns_slide_in_from_right, C4619R.anim.rns_slide_out_to_left);
+                    fragmentTransaction.setCustomAnimations(R.anim.rns_slide_in_from_right, R.anim.rns_slide_out_to_left);
                     return;
                 case 5:
-                    fragmentTransaction.setCustomAnimations(C4619R.anim.rns_slide_in_from_left, C4619R.anim.rns_slide_out_to_right);
+                    fragmentTransaction.setCustomAnimations(R.anim.rns_slide_in_from_left, R.anim.rns_slide_out_to_right);
                     return;
                 case 6:
-                    fragmentTransaction.setCustomAnimations(C4619R.anim.rns_slide_in_from_bottom, C4619R.anim.rns_no_animation_medium);
+                    fragmentTransaction.setCustomAnimations(R.anim.rns_slide_in_from_bottom, R.anim.rns_no_animation_medium);
                     return;
                 case 7:
-                    fragmentTransaction.setCustomAnimations(C4619R.anim.rns_fade_from_bottom, C4619R.anim.rns_no_animation_350);
+                    fragmentTransaction.setCustomAnimations(R.anim.rns_fade_from_bottom, R.anim.rns_no_animation_350);
                     return;
                 case 8:
-                    fragmentTransaction.setCustomAnimations(C4619R.anim.rns_ios_from_right_foreground_open, C4619R.anim.rns_ios_from_right_background_open);
+                    fragmentTransaction.setCustomAnimations(R.anim.rns_ios_from_right_foreground_open, R.anim.rns_ios_from_right_background_open);
                     return;
                 case 9:
-                    fragmentTransaction.setCustomAnimations(C4619R.anim.rns_ios_from_left_foreground_open, C4619R.anim.rns_ios_from_left_background_open);
+                    fragmentTransaction.setCustomAnimations(R.anim.rns_ios_from_left_foreground_open, R.anim.rns_ios_from_left_background_open);
                     return;
                 default:
                     throw new NoWhenBranchMatchedException();
@@ -97,32 +97,32 @@ public final class FragmentTransactionKtKt {
         }
         switch (WhenMappings.$EnumSwitchMapping$0[stackAnimation.ordinal()]) {
             case 1:
-                fragmentTransaction.setCustomAnimations(C4619R.anim.rns_default_exit_in, C4619R.anim.rns_default_exit_out);
+                fragmentTransaction.setCustomAnimations(R.anim.rns_default_exit_in, R.anim.rns_default_exit_out);
                 return;
             case 2:
-                int i2 = C4619R.anim.rns_no_animation_20;
+                int i2 = R.anim.rns_no_animation_20;
                 fragmentTransaction.setCustomAnimations(i2, i2);
                 return;
             case 3:
-                fragmentTransaction.setCustomAnimations(C4619R.anim.rns_fade_in, C4619R.anim.rns_fade_out);
+                fragmentTransaction.setCustomAnimations(R.anim.rns_fade_in, R.anim.rns_fade_out);
                 return;
             case 4:
-                fragmentTransaction.setCustomAnimations(C4619R.anim.rns_slide_in_from_left, C4619R.anim.rns_slide_out_to_right);
+                fragmentTransaction.setCustomAnimations(R.anim.rns_slide_in_from_left, R.anim.rns_slide_out_to_right);
                 return;
             case 5:
-                fragmentTransaction.setCustomAnimations(C4619R.anim.rns_slide_in_from_right, C4619R.anim.rns_slide_out_to_left);
+                fragmentTransaction.setCustomAnimations(R.anim.rns_slide_in_from_right, R.anim.rns_slide_out_to_left);
                 return;
             case 6:
-                fragmentTransaction.setCustomAnimations(C4619R.anim.rns_no_animation_medium, C4619R.anim.rns_slide_out_to_bottom);
+                fragmentTransaction.setCustomAnimations(R.anim.rns_no_animation_medium, R.anim.rns_slide_out_to_bottom);
                 return;
             case 7:
-                fragmentTransaction.setCustomAnimations(C4619R.anim.rns_no_animation_250, C4619R.anim.rns_fade_to_bottom);
+                fragmentTransaction.setCustomAnimations(R.anim.rns_no_animation_250, R.anim.rns_fade_to_bottom);
                 return;
             case 8:
-                fragmentTransaction.setCustomAnimations(C4619R.anim.rns_ios_from_right_background_close, C4619R.anim.rns_ios_from_right_foreground_close);
+                fragmentTransaction.setCustomAnimations(R.anim.rns_ios_from_right_background_close, R.anim.rns_ios_from_right_foreground_close);
                 return;
             case 9:
-                fragmentTransaction.setCustomAnimations(C4619R.anim.rns_ios_from_left_background_close, C4619R.anim.rns_ios_from_left_foreground_close);
+                fragmentTransaction.setCustomAnimations(R.anim.rns_ios_from_left_background_close, R.anim.rns_ios_from_left_foreground_close);
                 return;
             default:
                 throw new NoWhenBranchMatchedException();

@@ -6,7 +6,7 @@ import androidx.annotation.VisibleForTesting;
 import androidx.camera.core.Logger;
 import androidx.camera.extensions.impl.ExtensionVersionImpl;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public abstract class ExtensionVersion {
     private static volatile ExtensionVersion sExtensionVersion;
 
@@ -28,7 +28,7 @@ public abstract class ExtensionVersion {
                 try {
                     sExtensionVersion = new VendorExtenderVersioning();
                 } catch (NoClassDefFoundError unused) {
-                    Logger.m28d("ExtenderVersion", "No versioning extender found. Falling back to default.");
+                    Logger.d("ExtenderVersion", "No versioning extender found. Falling back to default.");
                     sExtensionVersion = new DefaultExtenderVersioning();
                 }
             }
@@ -69,7 +69,7 @@ public abstract class ExtensionVersion {
             if (version != null && ClientVersion.getCurrentVersion().getVersion().getMajor() == version.getMajor()) {
                 this.mRuntimeVersion = version;
             }
-            Logger.m28d("ExtenderVersion", "Selected vendor runtime: " + this.mRuntimeVersion);
+            Logger.d("ExtenderVersion", "Selected vendor runtime: " + this.mRuntimeVersion);
         }
 
         @Override // androidx.camera.extensions.internal.ExtensionVersion

@@ -7,18 +7,14 @@ import com.facebook.common.logging.FLog;
 import com.facebook.react.bridge.Dynamic;
 import com.facebook.react.bridge.ReactContext;
 import com.facebook.react.bridge.ReadableArray;
-import com.facebook.react.common.ReactConstants;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @SuppressLint({"ViewConstructor"})
 class PatternView extends GroupView {
-    private static final float[] sRawMatrix = {1.0f, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, 1.0f, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, 1.0f};
+    private static final float[] sRawMatrix = {1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f};
     String mAlign;
-
-    /* JADX INFO: renamed from: mH */
-    private SVGLength f3635mH;
+    private SVGLength mH;
     private Matrix mMatrix;
     int mMeetOrSlice;
     private float mMinX;
@@ -27,15 +23,9 @@ class PatternView extends GroupView {
     private Brush.BrushUnits mPatternUnits;
     private float mVbHeight;
     private float mVbWidth;
-
-    /* JADX INFO: renamed from: mW */
-    private SVGLength f3636mW;
-
-    /* JADX INFO: renamed from: mX */
-    private SVGLength f3637mX;
-
-    /* JADX INFO: renamed from: mY */
-    private SVGLength f3638mY;
+    private SVGLength mW;
+    private SVGLength mX;
+    private SVGLength mY;
 
     public PatternView(ReactContext reactContext) {
         super(reactContext);
@@ -43,22 +33,22 @@ class PatternView extends GroupView {
     }
 
     public void setX(Dynamic dynamic) {
-        this.f3637mX = SVGLength.from(dynamic);
+        this.mX = SVGLength.from(dynamic);
         invalidate();
     }
 
     public void setY(Dynamic dynamic) {
-        this.f3638mY = SVGLength.from(dynamic);
+        this.mY = SVGLength.from(dynamic);
         invalidate();
     }
 
     public void setWidth(Dynamic dynamic) {
-        this.f3636mW = SVGLength.from(dynamic);
+        this.mW = SVGLength.from(dynamic);
         invalidate();
     }
 
     public void setHeight(Dynamic dynamic) {
-        this.f3635mH = SVGLength.from(dynamic);
+        this.mH = SVGLength.from(dynamic);
         invalidate();
     }
 
@@ -90,7 +80,7 @@ class PatternView extends GroupView {
                 }
                 this.mMatrix.setValues(fArr);
             } else if (matrixData != -1) {
-                FLog.m1331w(ReactConstants.TAG, "RNSVG: Transform matrices must be of size 6");
+                FLog.w("ReactNative", "RNSVG: Transform matrices must be of size 6");
             }
         } else {
             this.mMatrix = null;
@@ -138,7 +128,7 @@ class PatternView extends GroupView {
     @Override // com.horcrux.svg.GroupView, com.horcrux.svg.VirtualView
     void saveDefinition() {
         if (this.mName != null) {
-            Brush brush = new Brush(Brush.BrushType.PATTERN, new SVGLength[]{this.f3637mX, this.f3638mY, this.f3636mW, this.f3635mH}, this.mPatternUnits);
+            Brush brush = new Brush(Brush.BrushType.PATTERN, new SVGLength[]{this.mX, this.mY, this.mW, this.mH}, this.mPatternUnits);
             brush.setContentUnits(this.mPatternContentUnits);
             brush.setPattern(this);
             Matrix matrix = this.mMatrix;

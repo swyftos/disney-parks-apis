@@ -1,6 +1,5 @@
 package com.google.common.util.concurrent;
 
-import com.google.android.gms.common.internal.ServiceSpecificExtraArgs;
 import com.google.common.base.Preconditions;
 import com.google.common.collect.Queues;
 import java.util.ArrayList;
@@ -11,7 +10,7 @@ import java.util.Queue;
 import java.util.concurrent.Executor;
 import java.util.logging.Level;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class ListenerCallQueue {
     private static final LazyLogger logger = new LazyLogger(ListenerCallQueue.class);
     private final List listeners = Collections.synchronizedList(new ArrayList());
@@ -24,7 +23,7 @@ final class ListenerCallQueue {
     }
 
     public void addListener(Object obj, Executor executor) {
-        Preconditions.checkNotNull(obj, ServiceSpecificExtraArgs.CastExtraArgs.LISTENER);
+        Preconditions.checkNotNull(obj, "listener");
         Preconditions.checkNotNull(executor, "executor");
         this.listeners.add(new PerListenerQueue(obj, executor));
     }

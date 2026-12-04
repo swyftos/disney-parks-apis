@@ -8,7 +8,7 @@ import com.google.android.gms.maps.model.Marker;
 import com.google.android.gms.maps.model.MarkerOptions;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class MarkerManager extends MapObjectManager implements GoogleMap.OnInfoWindowClickListener, GoogleMap.OnMarkerClickListener, GoogleMap.OnMarkerDragListener, GoogleMap.InfoWindowAdapter, GoogleMap.OnInfoWindowLongClickListener {
     @Override // com.google.maps.android.collections.MapObjectManager
     public /* bridge */ /* synthetic */ MapObjectManager.Collection getCollection(String str) {
@@ -46,7 +46,6 @@ public class MarkerManager extends MapObjectManager implements GoogleMap.OnInfoW
         return new Collection();
     }
 
-    @Override // com.google.android.gms.maps.GoogleMap.InfoWindowAdapter
     public View getInfoWindow(@NonNull Marker marker) {
         Collection collection = (Collection) this.mAllObjects.get(marker);
         if (collection == null || collection.mInfoWindowAdapter == null) {
@@ -55,7 +54,6 @@ public class MarkerManager extends MapObjectManager implements GoogleMap.OnInfoW
         return collection.mInfoWindowAdapter.getInfoWindow(marker);
     }
 
-    @Override // com.google.android.gms.maps.GoogleMap.InfoWindowAdapter
     public View getInfoContents(@NonNull Marker marker) {
         Collection collection = (Collection) this.mAllObjects.get(marker);
         if (collection == null || collection.mInfoWindowAdapter == null) {
@@ -64,7 +62,6 @@ public class MarkerManager extends MapObjectManager implements GoogleMap.OnInfoW
         return collection.mInfoWindowAdapter.getInfoContents(marker);
     }
 
-    @Override // com.google.android.gms.maps.GoogleMap.OnInfoWindowClickListener
     public void onInfoWindowClick(@NonNull Marker marker) {
         Collection collection = (Collection) this.mAllObjects.get(marker);
         if (collection == null || collection.mInfoWindowClickListener == null) {
@@ -73,7 +70,6 @@ public class MarkerManager extends MapObjectManager implements GoogleMap.OnInfoW
         collection.mInfoWindowClickListener.onInfoWindowClick(marker);
     }
 
-    @Override // com.google.android.gms.maps.GoogleMap.OnInfoWindowLongClickListener
     public void onInfoWindowLongClick(@NonNull Marker marker) {
         Collection collection = (Collection) this.mAllObjects.get(marker);
         if (collection == null || collection.mInfoWindowLongClickListener == null) {
@@ -82,7 +78,6 @@ public class MarkerManager extends MapObjectManager implements GoogleMap.OnInfoW
         collection.mInfoWindowLongClickListener.onInfoWindowLongClick(marker);
     }
 
-    @Override // com.google.android.gms.maps.GoogleMap.OnMarkerClickListener
     public boolean onMarkerClick(@NonNull Marker marker) {
         Collection collection = (Collection) this.mAllObjects.get(marker);
         if (collection == null || collection.mMarkerClickListener == null) {
@@ -91,7 +86,6 @@ public class MarkerManager extends MapObjectManager implements GoogleMap.OnInfoW
         return collection.mMarkerClickListener.onMarkerClick(marker);
     }
 
-    @Override // com.google.android.gms.maps.GoogleMap.OnMarkerDragListener
     public void onMarkerDragStart(@NonNull Marker marker) {
         Collection collection = (Collection) this.mAllObjects.get(marker);
         if (collection == null || collection.mMarkerDragListener == null) {
@@ -100,7 +94,6 @@ public class MarkerManager extends MapObjectManager implements GoogleMap.OnInfoW
         collection.mMarkerDragListener.onMarkerDragStart(marker);
     }
 
-    @Override // com.google.android.gms.maps.GoogleMap.OnMarkerDragListener
     public void onMarkerDrag(@NonNull Marker marker) {
         Collection collection = (Collection) this.mAllObjects.get(marker);
         if (collection == null || collection.mMarkerDragListener == null) {
@@ -109,7 +102,6 @@ public class MarkerManager extends MapObjectManager implements GoogleMap.OnInfoW
         collection.mMarkerDragListener.onMarkerDrag(marker);
     }
 
-    @Override // com.google.android.gms.maps.GoogleMap.OnMarkerDragListener
     public void onMarkerDragEnd(@NonNull Marker marker) {
         Collection collection = (Collection) this.mAllObjects.get(marker);
         if (collection == null || collection.mMarkerDragListener == null) {

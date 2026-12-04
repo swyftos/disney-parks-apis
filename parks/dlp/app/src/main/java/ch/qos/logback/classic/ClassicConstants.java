@@ -3,7 +3,7 @@ package ch.qos.logback.classic;
 import org.slf4j.Marker;
 import org.slf4j.MarkerFactory;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ClassicConstants {
     public static final int DEFAULT_MAX_CALLEDER_DATA_DEPTH = 8;
     public static final String FINALIZE_SESSION = "FINALIZE_SESSION";

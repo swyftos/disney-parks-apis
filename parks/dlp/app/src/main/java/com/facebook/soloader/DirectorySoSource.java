@@ -7,9 +7,8 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 import javax.annotation.Nullable;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class DirectorySoSource extends SoSource {
     public static final int ON_LD_LIBRARY_PATH = 2;
     public static final int RESOLVE_DEPENDENCIES = 1;
@@ -41,18 +40,18 @@ public class DirectorySoSource extends SoSource {
             throw new IllegalStateException("SoLoader.init() not yet called");
         }
         if (this.denyList.contains(str)) {
-            LogUtil.m1403d(SoLoader.TAG, str + " is on the denyList, skip loading from " + file.getCanonicalPath());
+            LogUtil.d(SoLoader.TAG, str + " is on the denyList, skip loading from " + file.getCanonicalPath());
             return 0;
         }
         File soFileByName = getSoFileByName(str);
         if (soFileByName == null) {
-            LogUtil.m1409v(SoLoader.TAG, str + " file not found on " + file.getCanonicalPath());
+            LogUtil.v(SoLoader.TAG, str + " file not found on " + file.getCanonicalPath());
             return 0;
         }
         String canonicalPath = soFileByName.getCanonicalPath();
-        LogUtil.m1403d(SoLoader.TAG, str + " file found at " + canonicalPath);
+        LogUtil.d(SoLoader.TAG, str + " file found at " + canonicalPath);
         if ((i & 1) != 0 && (this.flags & 2) != 0) {
-            LogUtil.m1403d(SoLoader.TAG, str + " loaded implicitly");
+            LogUtil.d(SoLoader.TAG, str + " loaded implicitly");
             return 2;
         }
         if ((this.flags & 1) != 0) {
@@ -69,7 +68,7 @@ public class DirectorySoSource extends SoSource {
                 throw th;
             }
         } else {
-            LogUtil.m1403d(SoLoader.TAG, "Not resolving dependencies for " + str);
+            LogUtil.d(SoLoader.TAG, "Not resolving dependencies for " + str);
         }
         try {
             SoLoader.sSoFileLoader.load(canonicalPath, i);
@@ -132,7 +131,7 @@ public class DirectorySoSource extends SoSource {
         try {
             collection.add(this.soDirectory.getCanonicalPath());
         } catch (IOException e) {
-            LogUtil.m1405e(SoLoader.TAG, "Failed to get canonical path for " + this.soDirectory.getName() + " due to " + e.toString() + ", falling to the absolute one");
+            LogUtil.e(SoLoader.TAG, "Failed to get canonical path for " + this.soDirectory.getName() + " due to " + e.toString() + ", falling to the absolute one");
             collection.add(this.soDirectory.getAbsolutePath());
         }
     }
@@ -150,6 +149,6 @@ public class DirectorySoSource extends SoSource {
         } catch (IOException unused) {
             name = this.soDirectory.getName();
         }
-        return getName() + "[root = " + name + " flags = " + this.flags + AbstractJsonLexerKt.END_LIST;
+        return getName() + "[root = " + name + " flags = " + this.flags + ']';
     }
 }

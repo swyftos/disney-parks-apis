@@ -5,7 +5,7 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class ImmediateFuture implements ListenableFuture {
     static final ListenableFuture NULL = new ImmediateFuture(null);
     private static final LazyLogger log = new LazyLogger(ImmediateFuture.class);

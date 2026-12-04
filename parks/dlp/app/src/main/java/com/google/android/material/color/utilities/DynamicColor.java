@@ -3,12 +3,11 @@ package com.google.android.material.color.utilities;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
-import androidx.camera.video.AudioStats;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.function.Function;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public final class DynamicColor {
     public final Function<DynamicScheme, DynamicColor> background;
@@ -112,7 +111,7 @@ public final class DynamicColor {
         double d;
         double dMax;
         double dMin;
-        boolean z = dynamicScheme.contrastLevel < AudioStats.AUDIO_AMPLITUDE_NONE;
+        boolean z = dynamicScheme.contrastLevel < 0.0d;
         Function<DynamicScheme, ToneDeltaPair> function = this.toneDeltaPair;
         if (function != null) {
             ToneDeltaPair toneDeltaPairApply = function.apply(dynamicScheme);
@@ -143,17 +142,17 @@ public final class DynamicColor {
             }
             if ((dDoubleValue2 - dDoubleValue) * d2 < delta) {
                 double d3 = delta * d2;
-                dDoubleValue2 = MathUtils.clampDouble(AudioStats.AUDIO_AMPLITUDE_NONE, 100.0d, dDoubleValue + d3);
+                dDoubleValue2 = MathUtils.clampDouble(0.0d, 100.0d, dDoubleValue + d3);
                 if ((dDoubleValue2 - dDoubleValue) * d2 < delta) {
-                    dDoubleValue = MathUtils.clampDouble(AudioStats.AUDIO_AMPLITUDE_NONE, 100.0d, dDoubleValue2 - d3);
+                    dDoubleValue = MathUtils.clampDouble(0.0d, 100.0d, dDoubleValue2 - d3);
                 }
             }
             if (50.0d > dDoubleValue || dDoubleValue >= 60.0d) {
                 if (50.0d > dDoubleValue2 || dDoubleValue2 >= 60.0d) {
                     dMax = dDoubleValue2;
                 } else if (!stayTogether) {
-                    dMax = d2 > AudioStats.AUDIO_AMPLITUDE_NONE ? 60.0d : 49.0d;
-                } else if (d2 > AudioStats.AUDIO_AMPLITUDE_NONE) {
+                    dMax = d2 > 0.0d ? 60.0d : 49.0d;
+                } else if (d2 > 0.0d) {
                     dMax = Math.max(dDoubleValue2, (delta * d2) + 60.0d);
                     dDoubleValue = 60.0d;
                 } else {
@@ -161,7 +160,7 @@ public final class DynamicColor {
                     dMax = dMin;
                     dDoubleValue = 49.0d;
                 }
-            } else if (d2 > AudioStats.AUDIO_AMPLITUDE_NONE) {
+            } else if (d2 > 0.0d) {
                 dMax = Math.max(dDoubleValue2, (delta * d2) + 60.0d);
                 dDoubleValue = 60.0d;
             } else {
@@ -217,7 +216,10 @@ public final class DynamicColor {
         if (arrayList.size() == 1) {
             return ((Double) arrayList.get(0)).doubleValue();
         }
-        return dDarker == -1.0d ? AudioStats.AUDIO_AMPLITUDE_NONE : dDarker;
+        if (dDarker == -1.0d) {
+            return 0.0d;
+        }
+        return dDarker;
     }
 
     public static double foregroundTone(double d, double d2) {

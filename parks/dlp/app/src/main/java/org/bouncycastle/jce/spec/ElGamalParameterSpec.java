@@ -3,25 +3,21 @@ package org.bouncycastle.jce.spec;
 import java.math.BigInteger;
 import java.security.spec.AlgorithmParameterSpec;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ElGamalParameterSpec implements AlgorithmParameterSpec {
-
-    /* JADX INFO: renamed from: g */
-    private BigInteger f4673g;
-
-    /* JADX INFO: renamed from: p */
-    private BigInteger f4674p;
+    private BigInteger g;
+    private BigInteger p;
 
     public ElGamalParameterSpec(BigInteger bigInteger, BigInteger bigInteger2) {
-        this.f4674p = bigInteger;
-        this.f4673g = bigInteger2;
+        this.p = bigInteger;
+        this.g = bigInteger2;
     }
 
     public BigInteger getG() {
-        return this.f4673g;
+        return this.g;
     }
 
     public BigInteger getP() {
-        return this.f4674p;
+        return this.p;
     }
 }

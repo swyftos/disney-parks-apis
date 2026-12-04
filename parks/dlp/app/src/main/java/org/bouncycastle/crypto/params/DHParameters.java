@@ -4,26 +4,14 @@ import java.math.BigInteger;
 import org.bouncycastle.crypto.CipherParameters;
 import org.bouncycastle.util.Properties;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class DHParameters implements CipherParameters {
-
-    /* JADX INFO: renamed from: g */
-    private BigInteger f4539g;
-
-    /* JADX INFO: renamed from: j */
-    private BigInteger f4540j;
-
-    /* JADX INFO: renamed from: l */
-    private int f4541l;
-
-    /* JADX INFO: renamed from: m */
-    private int f4542m;
-
-    /* JADX INFO: renamed from: p */
-    private BigInteger f4543p;
-
-    /* JADX INFO: renamed from: q */
-    private BigInteger f4544q;
+    private BigInteger g;
+    private BigInteger j;
+    private int l;
+    private int m;
+    private BigInteger p;
+    private BigInteger q;
     private DHValidationParameters validation;
 
     public DHParameters(BigInteger bigInteger, BigInteger bigInteger2) {
@@ -54,12 +42,12 @@ public class DHParameters implements CipherParameters {
         if (i > bigInteger.bitLength() && !Properties.isOverrideSet("org.bouncycastle.dh.allow_unsafe_p_value")) {
             throw new IllegalArgumentException("unsafe p value so small specific l required");
         }
-        this.f4539g = bigInteger2;
-        this.f4543p = bigInteger;
-        this.f4544q = bigInteger3;
-        this.f4542m = i;
-        this.f4541l = i2;
-        this.f4540j = bigInteger4;
+        this.g = bigInteger2;
+        this.p = bigInteger;
+        this.q = bigInteger3;
+        this.m = i;
+        this.l = i2;
+        this.j = bigInteger4;
         this.validation = dHValidationParameters;
     }
 
@@ -86,31 +74,31 @@ public class DHParameters implements CipherParameters {
         } else if (dHParameters.getQ() != null) {
             return false;
         }
-        return dHParameters.getP().equals(this.f4543p) && dHParameters.getG().equals(this.f4539g);
+        return dHParameters.getP().equals(this.p) && dHParameters.getG().equals(this.g);
     }
 
     public BigInteger getG() {
-        return this.f4539g;
+        return this.g;
     }
 
     public BigInteger getJ() {
-        return this.f4540j;
+        return this.j;
     }
 
     public int getL() {
-        return this.f4541l;
+        return this.l;
     }
 
     public int getM() {
-        return this.f4542m;
+        return this.m;
     }
 
     public BigInteger getP() {
-        return this.f4543p;
+        return this.p;
     }
 
     public BigInteger getQ() {
-        return this.f4544q;
+        return this.q;
     }
 
     public DHValidationParameters getValidationParameters() {

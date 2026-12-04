@@ -5,12 +5,12 @@ import org.bouncycastle.asn1.DERTaggedObject;
 import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.Strings;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class DERMacData {
     private final byte[] macData;
 
-    /* JADX INFO: renamed from: org.bouncycastle.crypto.util.DERMacData$1 */
-    static /* synthetic */ class C77501 {
+    /* JADX INFO: renamed from: org.bouncycastle.crypto.util.DERMacData$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$org$bouncycastle$crypto$util$DERMacData$Type;
 
         static {
@@ -56,13 +56,13 @@ public final class DERMacData {
         }
 
         public DERMacData build() {
-            int i = C77501.$SwitchMap$org$bouncycastle$crypto$util$DERMacData$Type[this.type.ordinal()];
-            C77501 c77501 = null;
+            int i = AnonymousClass1.$SwitchMap$org$bouncycastle$crypto$util$DERMacData$Type[this.type.ordinal()];
+            AnonymousClass1 anonymousClass1 = null;
             if (i == 1 || i == 2) {
-                return new DERMacData(concatenate(this.type.getHeader(), DerUtil.toByteArray(this.idU), DerUtil.toByteArray(this.idV), DerUtil.toByteArray(this.ephemDataU), DerUtil.toByteArray(this.ephemDataV), this.text), c77501);
+                return new DERMacData(concatenate(this.type.getHeader(), DerUtil.toByteArray(this.idU), DerUtil.toByteArray(this.idV), DerUtil.toByteArray(this.ephemDataU), DerUtil.toByteArray(this.ephemDataV), this.text), anonymousClass1);
             }
             if (i == 3 || i == 4) {
-                return new DERMacData(concatenate(this.type.getHeader(), DerUtil.toByteArray(this.idV), DerUtil.toByteArray(this.idU), DerUtil.toByteArray(this.ephemDataV), DerUtil.toByteArray(this.ephemDataU), this.text), c77501);
+                return new DERMacData(concatenate(this.type.getHeader(), DerUtil.toByteArray(this.idV), DerUtil.toByteArray(this.idU), DerUtil.toByteArray(this.ephemDataV), DerUtil.toByteArray(this.ephemDataU), this.text), anonymousClass1);
             }
             throw new IllegalStateException("Unknown type encountered in build");
         }
@@ -94,7 +94,7 @@ public final class DERMacData {
         this.macData = bArr;
     }
 
-    /* synthetic */ DERMacData(byte[] bArr, C77501 c77501) {
+    /* synthetic */ DERMacData(byte[] bArr, AnonymousClass1 anonymousClass1) {
         this(bArr);
     }
 

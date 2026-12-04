@@ -1,7 +1,6 @@
 package com.bumptech.glide.integration.webp;
 
-import androidx.core.internal.view.SupportMenu;
-import androidx.core.view.MotionEventCompat;
+import androidx.test.rule.PortForwardingRule;
 import com.bumptech.glide.load.engine.bitmap_recycle.ArrayPool;
 import com.bumptech.glide.load.resource.bitmap.RecyclableBufferedInputStream;
 import com.bumptech.glide.util.Preconditions;
@@ -10,7 +9,7 @@ import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class WebpHeaderParser {
     public static final int MAX_WEBP_HEADER_SIZE = 21;
     public static final boolean sIsExtendedWebpSupported = isExtendedWebpSupported();
@@ -70,14 +69,14 @@ public class WebpHeaderParser {
     }
 
     private static WebpImageType getType(Reader reader) {
-        if ((((reader.getUInt16() << 16) & SupportMenu.CATEGORY_MASK) | (reader.getUInt16() & 65535)) != 1380533830) {
+        if ((((reader.getUInt16() << 16) & (-65536)) | (reader.getUInt16() & PortForwardingRule.MAX_PORT)) != 1380533830) {
             return WebpImageType.NONE_WEBP;
         }
         reader.skip(4L);
-        if ((((reader.getUInt16() << 16) & SupportMenu.CATEGORY_MASK) | (reader.getUInt16() & 65535)) != 1464156752) {
+        if ((((reader.getUInt16() << 16) & (-65536)) | (reader.getUInt16() & PortForwardingRule.MAX_PORT)) != 1464156752) {
             return WebpImageType.NONE_WEBP;
         }
-        int uInt16 = ((reader.getUInt16() << 16) & SupportMenu.CATEGORY_MASK) | (reader.getUInt16() & 65535);
+        int uInt16 = ((reader.getUInt16() << 16) & (-65536)) | (reader.getUInt16() & PortForwardingRule.MAX_PORT);
         if (uInt16 == 1448097824) {
             return WebpImageType.WEBP_SIMPLE;
         }
@@ -140,7 +139,7 @@ public class WebpHeaderParser {
 
         @Override // com.bumptech.glide.integration.webp.WebpHeaderParser.Reader
         public int getUInt16() {
-            return (getByte() & 255) | ((getByte() << 8) & MotionEventCompat.ACTION_POINTER_INDEX_MASK);
+            return (getByte() & 255) | ((getByte() << 8) & 65280);
         }
 
         @Override // com.bumptech.glide.integration.webp.WebpHeaderParser.Reader
@@ -172,7 +171,7 @@ public class WebpHeaderParser {
 
         @Override // com.bumptech.glide.integration.webp.WebpHeaderParser.Reader
         public int getUInt16() {
-            return (getByte() & 255) | ((getByte() << 8) & MotionEventCompat.ACTION_POINTER_INDEX_MASK);
+            return (getByte() & 255) | ((getByte() << 8) & 65280);
         }
 
         @Override // com.bumptech.glide.integration.webp.WebpHeaderParser.Reader
@@ -193,17 +192,15 @@ public class WebpHeaderParser {
     }
 
     private static final class StreamReader implements Reader {
-
-        /* JADX INFO: renamed from: is */
-        private final InputStream f1020is;
+        private final InputStream is;
 
         StreamReader(InputStream inputStream) {
-            this.f1020is = inputStream;
+            this.is = inputStream;
         }
 
         @Override // com.bumptech.glide.integration.webp.WebpHeaderParser.Reader
         public int getUInt16() {
-            return (this.f1020is.read() & 255) | ((this.f1020is.read() << 8) & MotionEventCompat.ACTION_POINTER_INDEX_MASK);
+            return (this.is.read() & 255) | ((this.is.read() << 8) & 65280);
         }
 
         @Override // com.bumptech.glide.integration.webp.WebpHeaderParser.Reader
@@ -213,9 +210,9 @@ public class WebpHeaderParser {
             }
             long j2 = j;
             while (j2 > 0) {
-                long jSkip = this.f1020is.skip(j2);
+                long jSkip = this.is.skip(j2);
                 if (jSkip <= 0) {
-                    if (this.f1020is.read() == -1) {
+                    if (this.is.read() == -1) {
                         break;
                     }
                     jSkip = 1;
@@ -227,7 +224,7 @@ public class WebpHeaderParser {
 
         @Override // com.bumptech.glide.integration.webp.WebpHeaderParser.Reader
         public int getByte() {
-            return this.f1020is.read();
+            return this.is.read();
         }
     }
 }

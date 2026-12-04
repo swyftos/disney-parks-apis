@@ -2,7 +2,7 @@ package com.urbanairship.automation.storage;
 
 import androidx.annotation.RestrictTo;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public interface ScheduleState {
     public static final int EXECUTING = 2;

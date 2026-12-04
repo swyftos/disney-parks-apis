@@ -5,7 +5,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.RestrictTo;
 import androidx.appcompat.graphics.drawable.DrawableWrapperCompat;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class ScaledDrawableWrapper extends DrawableWrapperCompat {
     private final int height;
@@ -17,12 +17,10 @@ public class ScaledDrawableWrapper extends DrawableWrapperCompat {
         this.height = i2;
     }
 
-    @Override // androidx.appcompat.graphics.drawable.DrawableWrapperCompat, android.graphics.drawable.Drawable
     public int getIntrinsicWidth() {
         return this.width;
     }
 
-    @Override // androidx.appcompat.graphics.drawable.DrawableWrapperCompat, android.graphics.drawable.Drawable
     public int getIntrinsicHeight() {
         return this.height;
     }

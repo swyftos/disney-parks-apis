@@ -3,11 +3,10 @@ package com.google.android.material.textfield;
 import android.graphics.Canvas;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.shape.MaterialShapeDrawable;
 import com.google.android.material.shape.ShapeAppearanceModel;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class CutoutDrawable extends MaterialShapeDrawable {
     CutoutDrawableState drawableState;
 
@@ -51,7 +50,7 @@ abstract class CutoutDrawable extends MaterialShapeDrawable {
     }
 
     void removeCutout() {
-        setCutout(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED);
+        setCutout(0.0f, 0.0f, 0.0f, 0.0f);
     }
 
     private static class ImplApi18 extends CutoutDrawable {

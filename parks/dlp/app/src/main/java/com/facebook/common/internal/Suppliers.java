@@ -2,7 +2,7 @@ package com.facebook.common.internal;
 
 import com.facebook.infer.annotation.Nullsafe;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class Suppliers {
     public static final Supplier<Boolean> BOOLEAN_TRUE = new Supplier() { // from class: com.facebook.common.internal.Suppliers.2
@@ -24,8 +24,7 @@ public class Suppliers {
         }
     };
 
-    /* JADX INFO: renamed from: of */
-    public static <T> Supplier<T> m1270of(final T t) {
+    public static <T> Supplier<T> of(final T t) {
         return new Supplier() { // from class: com.facebook.common.internal.Suppliers.1
             @Override // com.facebook.common.internal.Supplier
             public Object get() {

@@ -11,12 +11,8 @@ import android.text.TextUtils;
 import android.util.EventLog;
 import android.util.Pair;
 import android.util.Printer;
-import androidx.sqlite.p009db.SupportSQLiteDatabase;
-import androidx.sqlite.p009db.SupportSQLiteQuery;
-import ch.qos.logback.classic.spi.CallerData;
-import ch.qos.logback.core.CoreConstants;
-import ch.qos.logback.core.net.SyslogConstants;
-import com.urbanairship.reactnative.ReactMessageView;
+import androidx.sqlite.db.SupportSQLiteDatabase;
+import androidx.sqlite.db.SupportSQLiteQuery;
 import java.io.File;
 import java.io.FileFilter;
 import java.nio.charset.Charset;
@@ -32,7 +28,7 @@ import net.zetetic.database.DatabaseUtils;
 import net.zetetic.database.DefaultDatabaseErrorHandler;
 import net.zetetic.database.Logger;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class SQLiteDatabase extends SQLiteClosable implements SupportSQLiteDatabase {
     public static final int CONFLICT_ABORT = 2;
     public static final int CONFLICT_FAIL = 3;
@@ -176,17 +172,14 @@ public final class SQLiteDatabase extends SQLiteClosable implements SupportSQLit
         return looperMyLooper != null && looperMyLooper == Looper.getMainLooper();
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteDatabase
     public void beginTransaction() {
         beginTransaction(null, true);
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteDatabase
     public void beginTransactionNonExclusive() {
         beginTransaction(null, false);
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteDatabase
     public void beginTransactionWithListener(final android.database.sqlite.SQLiteTransactionListener sQLiteTransactionListener) {
         beginTransaction(new SQLiteTransactionListener() { // from class: net.zetetic.database.sqlcipher.SQLiteDatabase.2
             @Override // net.zetetic.database.sqlcipher.SQLiteTransactionListener
@@ -206,7 +199,6 @@ public final class SQLiteDatabase extends SQLiteClosable implements SupportSQLit
         }, true);
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteDatabase
     public void beginTransactionWithListenerNonExclusive(final android.database.sqlite.SQLiteTransactionListener sQLiteTransactionListener) {
         beginTransactionWithListenerNonExclusive(new SQLiteTransactionListener() { // from class: net.zetetic.database.sqlcipher.SQLiteDatabase.3
             @Override // net.zetetic.database.sqlcipher.SQLiteTransactionListener
@@ -243,7 +235,6 @@ public final class SQLiteDatabase extends SQLiteClosable implements SupportSQLit
         }
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteDatabase
     public void endTransaction() {
         acquireReference();
         try {
@@ -253,7 +244,6 @@ public final class SQLiteDatabase extends SQLiteClosable implements SupportSQLit
         }
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteDatabase
     public void setTransactionSuccessful() {
         acquireReference();
         try {
@@ -263,7 +253,6 @@ public final class SQLiteDatabase extends SQLiteClosable implements SupportSQLit
         }
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteDatabase
     public boolean inTransaction() {
         acquireReference();
         try {
@@ -273,7 +262,6 @@ public final class SQLiteDatabase extends SQLiteClosable implements SupportSQLit
         }
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteDatabase
     public boolean isDbLockedByCurrentThread() {
         acquireReference();
         try {
@@ -288,12 +276,10 @@ public final class SQLiteDatabase extends SQLiteClosable implements SupportSQLit
         return yieldIfContendedHelper(false, -1L);
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteDatabase
     public boolean yieldIfContendedSafely() {
         return yieldIfContendedHelper(true, -1L);
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteDatabase
     public boolean yieldIfContendedSafely(long j) {
         return yieldIfContendedHelper(true, j);
     }
@@ -343,43 +329,43 @@ public final class SQLiteDatabase extends SQLiteClosable implements SupportSQLit
     }
 
     public static SQLiteDatabase openOrCreateDatabase(String str, CursorFactory cursorFactory) {
-        return openDatabase(str, cursorFactory, 268435456, null);
+        return openDatabase(str, cursorFactory, CREATE_IF_NECESSARY, null);
     }
 
     public static SQLiteDatabase openOrCreateDatabase(String str, CursorFactory cursorFactory, DatabaseErrorHandler databaseErrorHandler) {
-        return openDatabase(str, cursorFactory, 268435456, databaseErrorHandler);
+        return openDatabase(str, cursorFactory, CREATE_IF_NECESSARY, databaseErrorHandler);
     }
 
     public static SQLiteDatabase openOrCreateDatabase(File file, String str, CursorFactory cursorFactory, DatabaseErrorHandler databaseErrorHandler) {
-        return openDatabase(file.getAbsolutePath(), str, cursorFactory, 268435456, databaseErrorHandler, (SQLiteDatabaseHook) null);
+        return openDatabase(file.getAbsolutePath(), str, cursorFactory, CREATE_IF_NECESSARY, databaseErrorHandler, (SQLiteDatabaseHook) null);
     }
 
     public static SQLiteDatabase openOrCreateDatabase(File file, byte[] bArr, CursorFactory cursorFactory, DatabaseErrorHandler databaseErrorHandler) {
-        return openDatabase(file.getAbsolutePath(), bArr, cursorFactory, 268435456, databaseErrorHandler, (SQLiteDatabaseHook) null);
+        return openDatabase(file.getAbsolutePath(), bArr, cursorFactory, CREATE_IF_NECESSARY, databaseErrorHandler, (SQLiteDatabaseHook) null);
     }
 
     public static SQLiteDatabase openOrCreateDatabase(String str, String str2, CursorFactory cursorFactory, DatabaseErrorHandler databaseErrorHandler) {
-        return openDatabase(str, str2, cursorFactory, 268435456, databaseErrorHandler, (SQLiteDatabaseHook) null);
+        return openDatabase(str, str2, cursorFactory, CREATE_IF_NECESSARY, databaseErrorHandler, (SQLiteDatabaseHook) null);
     }
 
     public static SQLiteDatabase openOrCreateDatabase(String str, byte[] bArr, CursorFactory cursorFactory, DatabaseErrorHandler databaseErrorHandler) {
-        return openDatabase(str, bArr, cursorFactory, 268435456, databaseErrorHandler, (SQLiteDatabaseHook) null);
+        return openDatabase(str, bArr, cursorFactory, CREATE_IF_NECESSARY, databaseErrorHandler, (SQLiteDatabaseHook) null);
     }
 
     public static SQLiteDatabase openOrCreateDatabase(File file, String str, CursorFactory cursorFactory, DatabaseErrorHandler databaseErrorHandler, SQLiteDatabaseHook sQLiteDatabaseHook) {
-        return openDatabase(file.getAbsolutePath(), str, cursorFactory, 268435456, databaseErrorHandler, sQLiteDatabaseHook);
+        return openDatabase(file.getAbsolutePath(), str, cursorFactory, CREATE_IF_NECESSARY, databaseErrorHandler, sQLiteDatabaseHook);
     }
 
     public static SQLiteDatabase openOrCreateDatabase(File file, byte[] bArr, CursorFactory cursorFactory, DatabaseErrorHandler databaseErrorHandler, SQLiteDatabaseHook sQLiteDatabaseHook) {
-        return openDatabase(file.getAbsolutePath(), bArr, cursorFactory, 268435456, databaseErrorHandler, sQLiteDatabaseHook);
+        return openDatabase(file.getAbsolutePath(), bArr, cursorFactory, CREATE_IF_NECESSARY, databaseErrorHandler, sQLiteDatabaseHook);
     }
 
     public static SQLiteDatabase openOrCreateDatabase(String str, String str2, CursorFactory cursorFactory, DatabaseErrorHandler databaseErrorHandler, SQLiteDatabaseHook sQLiteDatabaseHook) {
-        return openDatabase(str, str2, cursorFactory, 268435456, databaseErrorHandler, sQLiteDatabaseHook);
+        return openDatabase(str, str2, cursorFactory, CREATE_IF_NECESSARY, databaseErrorHandler, sQLiteDatabaseHook);
     }
 
     public static SQLiteDatabase openOrCreateDatabase(String str, byte[] bArr, CursorFactory cursorFactory, DatabaseErrorHandler databaseErrorHandler, SQLiteDatabaseHook sQLiteDatabaseHook) {
-        return openDatabase(str, bArr, cursorFactory, 268435456, databaseErrorHandler, sQLiteDatabaseHook);
+        return openDatabase(str, bArr, cursorFactory, CREATE_IF_NECESSARY, databaseErrorHandler, sQLiteDatabaseHook);
     }
 
     public static boolean deleteDatabase(File file) {
@@ -435,7 +421,7 @@ public final class SQLiteDatabase extends SQLiteClosable implements SupportSQLit
                 openInner();
             }
         } catch (SQLiteException e2) {
-            Logger.m1917e("SQLiteDatabase", "Failed to open database '" + getLabel() + "'.", e2);
+            Logger.e("SQLiteDatabase", "Failed to open database '" + getLabel() + "'.", e2);
             close();
             throw e2;
         }
@@ -444,7 +430,7 @@ public final class SQLiteDatabase extends SQLiteClosable implements SupportSQLit
     private void openInner() {
         synchronized (this.mLock) {
             this.mConnectionPoolLocked = SQLiteConnectionPool.open(this.mConfigurationLocked);
-            this.mCloseGuardLocked.open(ReactMessageView.EVENT_CLOSE);
+            this.mCloseGuardLocked.open("close");
         }
         synchronized (sActiveDatabases) {
             sActiveDatabases.put(this, null);
@@ -452,7 +438,7 @@ public final class SQLiteDatabase extends SQLiteClosable implements SupportSQLit
     }
 
     public static SQLiteDatabase create(CursorFactory cursorFactory) {
-        return openDatabase(SQLiteDatabaseConfiguration.MEMORY_DB_PATH, cursorFactory, 268435456);
+        return openDatabase(SQLiteDatabaseConfiguration.MEMORY_DB_PATH, cursorFactory, CREATE_IF_NECESSARY);
     }
 
     public void addCustomFunction(String str, int i, CustomFunction customFunction) {
@@ -473,22 +459,18 @@ public final class SQLiteDatabase extends SQLiteClosable implements SupportSQLit
         }
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteDatabase
     public int getVersion() {
         return Long.valueOf(DatabaseUtils.longForQuery(this, "PRAGMA user_version;", null)).intValue();
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteDatabase
     public void setVersion(int i) {
         execSQL("PRAGMA user_version = " + i);
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteDatabase
     public long getMaximumSize() {
         return DatabaseUtils.longForQuery(this, "PRAGMA max_page_count;", null) * getPageSize();
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteDatabase
     public long setMaximumSize(long j) {
         long pageSize = getPageSize();
         long j2 = j / pageSize;
@@ -498,32 +480,26 @@ public final class SQLiteDatabase extends SQLiteClosable implements SupportSQLit
         return DatabaseUtils.longForQuery(this, "PRAGMA max_page_count = " + j2, null) * pageSize;
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteDatabase
     public long getPageSize() {
         return DatabaseUtils.longForQuery(this, "PRAGMA page_size;", null);
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteDatabase
     public void setPageSize(long j) {
         execSQL("PRAGMA page_size = " + j);
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteDatabase
     public Cursor query(String str) {
         return rawQuery(str, new Object[0]);
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteDatabase
     public Cursor query(String str, Object[] objArr) {
         return rawQuery(str, objArr);
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteDatabase
     public Cursor query(SupportSQLiteQuery supportSQLiteQuery) {
         return query(supportSQLiteQuery, (CancellationSignal) null);
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteDatabase
     public Cursor query(SupportSQLiteQuery supportSQLiteQuery, CancellationSignal cancellationSignal) {
         acquireReference();
         try {
@@ -537,12 +513,10 @@ public final class SQLiteDatabase extends SQLiteClosable implements SupportSQLit
         }
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteDatabase
     public long insert(String str, int i, ContentValues contentValues) throws SQLException {
         return insertWithOnConflict(str, null, contentValues, i);
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteDatabase
     public int delete(String str, String str2, Object[] objArr) {
         int length = objArr == null ? 0 : objArr.length;
         String[] strArr = new String[length];
@@ -552,7 +526,6 @@ public final class SQLiteDatabase extends SQLiteClosable implements SupportSQLit
         return delete(str, str2, strArr);
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteDatabase
     public int update(String str, int i, ContentValues contentValues, String str2, Object[] objArr) {
         int length = objArr == null ? 0 : objArr.length;
         String[] strArr = new String[length];
@@ -577,7 +550,6 @@ public final class SQLiteDatabase extends SQLiteClosable implements SupportSQLit
         throw new IllegalStateException("Invalid tables");
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteDatabase
     public SQLiteStatement compileStatement(String str) throws SQLException {
         acquireReference();
         try {
@@ -654,7 +626,7 @@ public final class SQLiteDatabase extends SQLiteClosable implements SupportSQLit
         try {
             return insertWithOnConflict(str, str2, contentValues, 0);
         } catch (SQLException e) {
-            Logger.m1917e("SQLiteDatabase", "Error inserting", e);
+            Logger.e("SQLiteDatabase", "Error inserting", e);
             return -1L;
         }
     }
@@ -667,7 +639,7 @@ public final class SQLiteDatabase extends SQLiteClosable implements SupportSQLit
         try {
             return insertWithOnConflict(str, str2, contentValues, 5);
         } catch (SQLException e) {
-            Logger.m1917e("SQLiteDatabase", "Error inserting", e);
+            Logger.e("SQLiteDatabase", "Error inserting", e);
             return -1L;
         }
     }
@@ -685,7 +657,7 @@ public final class SQLiteDatabase extends SQLiteClosable implements SupportSQLit
             sb.append(CONFLICT_VALUES[i]);
             sb.append(" INTO ");
             sb.append(str);
-            sb.append(CoreConstants.LEFT_PARENTHESIS_CHAR);
+            sb.append('(');
             int i2 = 0;
             int size = (contentValues == null || contentValues.size() <= 0) ? 0 : contentValues.size();
             if (size > 0) {
@@ -697,17 +669,17 @@ public final class SQLiteDatabase extends SQLiteClosable implements SupportSQLit
                     objArr[i3] = contentValues.get(str3);
                     i3++;
                 }
-                sb.append(CoreConstants.RIGHT_PARENTHESIS_CHAR);
+                sb.append(')');
                 sb.append(" VALUES (");
                 while (i2 < size) {
-                    sb.append(i2 > 0 ? ",?" : CallerData.f188NA);
+                    sb.append(i2 > 0 ? ",?" : "?");
                     i2++;
                 }
             } else {
                 sb.append(str2 + ") VALUES (NULL");
                 objArr = null;
             }
-            sb.append(CoreConstants.RIGHT_PARENTHESIS_CHAR);
+            sb.append(')');
             SQLiteStatement sQLiteStatement = new SQLiteStatement(this, sb.toString(), objArr);
             try {
                 long jExecuteInsert = sQLiteStatement.executeInsert();
@@ -763,7 +735,7 @@ public final class SQLiteDatabase extends SQLiteClosable implements SupportSQLit
         }
         acquireReference();
         try {
-            StringBuilder sb = new StringBuilder(SyslogConstants.LOG_CLOCK);
+            StringBuilder sb = new StringBuilder(120);
             sb.append("UPDATE ");
             sb.append(CONFLICT_VALUES[i]);
             sb.append(str);
@@ -804,12 +776,10 @@ public final class SQLiteDatabase extends SQLiteClosable implements SupportSQLit
         }
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteDatabase
     public void execSQL(String str) throws SQLException {
         executeSql(str, null);
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteDatabase
     public void execSQL(String str, Object[] objArr) throws SQLException {
         if (objArr == null) {
             throw new IllegalArgumentException("Empty bindArgs");
@@ -876,7 +846,6 @@ public final class SQLiteDatabase extends SQLiteClosable implements SupportSQLit
         getThreadSession().prepare(str, getThreadDefaultConnectionFlags(true), cancellationSignal, null);
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteDatabase
     public boolean isReadOnly() {
         boolean zIsReadOnlyLocked;
         synchronized (this.mLock) {
@@ -897,7 +866,6 @@ public final class SQLiteDatabase extends SQLiteClosable implements SupportSQLit
         return zIsInMemoryDb;
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteDatabase
     public boolean isOpen() {
         boolean z;
         synchronized (this.mLock) {
@@ -906,12 +874,10 @@ public final class SQLiteDatabase extends SQLiteClosable implements SupportSQLit
         return z;
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteDatabase
     public boolean needUpgrade(int i) {
         return i > getVersion();
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteDatabase
     public final String getPath() {
         String str;
         synchronized (this.mLock) {
@@ -920,7 +886,6 @@ public final class SQLiteDatabase extends SQLiteClosable implements SupportSQLit
         return str;
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteDatabase
     public void setLocale(Locale locale) {
         if (locale == null) {
             throw new IllegalArgumentException("locale must not be null.");
@@ -943,7 +908,6 @@ public final class SQLiteDatabase extends SQLiteClosable implements SupportSQLit
         }
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteDatabase
     public void setMaxSqlCacheSize(int i) {
         if (i > 100 || i < 0) {
             throw new IllegalStateException("expected value between 0 and 100");
@@ -966,7 +930,6 @@ public final class SQLiteDatabase extends SQLiteClosable implements SupportSQLit
         }
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteDatabase
     public void setForeignKeyConstraintsEnabled(boolean z) {
         synchronized (this.mLock) {
             try {
@@ -988,7 +951,6 @@ public final class SQLiteDatabase extends SQLiteClosable implements SupportSQLit
         }
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteDatabase
     public boolean enableWriteAheadLogging() {
         synchronized (this.mLock) {
             try {
@@ -1000,12 +962,12 @@ public final class SQLiteDatabase extends SQLiteClosable implements SupportSQLit
                     return false;
                 }
                 if (this.mConfigurationLocked.isInMemoryDb()) {
-                    Logger.m1918i("SQLiteDatabase", "can't enable WAL for memory databases.");
+                    Logger.i("SQLiteDatabase", "can't enable WAL for memory databases.");
                     return false;
                 }
                 if (this.mHasAttachedDbsLocked) {
                     if (Logger.isLoggable("SQLiteDatabase", 3)) {
-                        Logger.m1914d("SQLiteDatabase", "this database: " + this.mConfigurationLocked.label + " has attached databases. can't  enable WAL.");
+                        Logger.d("SQLiteDatabase", "this database: " + this.mConfigurationLocked.label + " has attached databases. can't  enable WAL.");
                     }
                     return false;
                 }
@@ -1024,7 +986,6 @@ public final class SQLiteDatabase extends SQLiteClosable implements SupportSQLit
         }
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteDatabase
     public void disableWriteAheadLogging() {
         synchronized (this.mLock) {
             try {
@@ -1047,7 +1008,6 @@ public final class SQLiteDatabase extends SQLiteClosable implements SupportSQLit
         }
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteDatabase
     public boolean isWriteAheadLoggingEnabled() {
         boolean z;
         synchronized (this.mLock) {
@@ -1107,7 +1067,6 @@ public final class SQLiteDatabase extends SQLiteClosable implements SupportSQLit
         }
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteDatabase
     public List<Pair<String, String>> getAttachedDbs() {
         ArrayList arrayList = new ArrayList();
         synchronized (this.mLock) {
@@ -1146,7 +1105,6 @@ public final class SQLiteDatabase extends SQLiteClosable implements SupportSQLit
         }
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteDatabase
     public boolean isDatabaseIntegrityOk() {
         List<Pair<String, String>> arrayList;
         acquireReference();
@@ -1163,7 +1121,7 @@ public final class SQLiteDatabase extends SQLiteClosable implements SupportSQLit
                         sQLiteStatementCompileStatement = compileStatement("PRAGMA " + ((String) pair.first) + ".integrity_check(1);");
                         String strSimpleQueryForString = sQLiteStatementCompileStatement.simpleQueryForString();
                         if (!strSimpleQueryForString.equalsIgnoreCase("ok")) {
-                            Logger.m1916e("SQLiteDatabase", "PRAGMA integrity_check on " + ((String) pair.second) + " returned: " + strSimpleQueryForString);
+                            Logger.e("SQLiteDatabase", "PRAGMA integrity_check on " + ((String) pair.second) + " returned: " + strSimpleQueryForString);
                             sQLiteStatementCompileStatement.close();
                             releaseReference();
                             return false;

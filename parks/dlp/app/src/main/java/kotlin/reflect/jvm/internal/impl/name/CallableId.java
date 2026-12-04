@@ -1,14 +1,14 @@
 package kotlin.reflect.jvm.internal.impl.name;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.SourceDebugExtension;
 import kotlin.text.StringsKt;
+import org.apache.commons.io.IOUtils;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nCallableId.kt\nKotlin\n*S Kotlin\n*F\n+ 1 CallableId.kt\norg/jetbrains/kotlin/name/CallableId\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,100:1\n1#2:101\n*E\n"})
 public final class CallableId {
 
@@ -49,10 +49,10 @@ public final class CallableId {
     }
 
     /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public CallableId(@NotNull FqName packageName, @NotNull Name callableName) {
-        this(packageName, null, callableName, null, null);
-        Intrinsics.checkNotNullParameter(packageName, "packageName");
-        Intrinsics.checkNotNullParameter(callableName, "callableName");
+    public CallableId(@NotNull FqName fqName, @NotNull Name name) {
+        this(fqName, null, name, null, null);
+        Intrinsics.checkNotNullParameter(fqName, "packageName");
+        Intrinsics.checkNotNullParameter(name, "callableName");
     }
 
     public boolean equals(@Nullable Object obj) {
@@ -79,12 +79,12 @@ public final class CallableId {
         StringBuilder sb = new StringBuilder();
         String strAsString = this.packageName.asString();
         Intrinsics.checkNotNullExpressionValue(strAsString, "asString(...)");
-        sb.append(StringsKt.replace$default(strAsString, '.', '/', false, 4, (Object) null));
+        sb.append(StringsKt.replace$default(strAsString, '.', IOUtils.DIR_SEPARATOR_UNIX, false, 4, (Object) null));
         sb.append("/");
         FqName fqName = this.className;
         if (fqName != null) {
             sb.append(fqName);
-            sb.append(InstructionFileId.DOT);
+            sb.append(".");
         }
         sb.append(this.callableName);
         String string = sb.toString();

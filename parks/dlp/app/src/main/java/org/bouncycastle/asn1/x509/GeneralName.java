@@ -1,6 +1,5 @@
 package org.bouncycastle.asn1.x509;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import java.io.IOException;
 import java.util.StringTokenizer;
 import org.bouncycastle.asn1.ASN1Choice;
@@ -17,7 +16,7 @@ import org.bouncycastle.asn1.DERTaggedObject;
 import org.bouncycastle.asn1.x500.X500Name;
 import org.bouncycastle.util.IPAddress;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class GeneralName extends ASN1Object implements ASN1Choice {
     public static final int dNSName = 2;
     public static final int directoryName = 4;
@@ -159,7 +158,7 @@ public class GeneralName extends ASN1Object implements ASN1Choice {
                 }
                 i2 = i4;
             } else {
-                StringTokenizer stringTokenizer2 = new StringTokenizer(strNextToken, InstructionFileId.DOT);
+                StringTokenizer stringTokenizer2 = new StringTokenizer(strNextToken, ".");
                 int i5 = i2 + 1;
                 iArr[i2] = (Integer.parseInt(stringTokenizer2.nextToken()) << 8) | Integer.parseInt(stringTokenizer2.nextToken());
                 i2 += 2;

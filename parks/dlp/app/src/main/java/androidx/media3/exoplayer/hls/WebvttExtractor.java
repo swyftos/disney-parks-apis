@@ -2,7 +2,7 @@ package androidx.media3.exoplayer.hls;
 
 import android.text.TextUtils;
 import androidx.annotation.Nullable;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.Format;
 import androidx.media3.common.MimeTypes;
 import androidx.media3.common.ParserException;
@@ -24,7 +24,7 @@ import java.util.Arrays;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class WebvttExtractor implements Extractor {
     private static final Pattern LOCAL_TIMESTAMP = Pattern.compile("LOCAL:([^,]+)");
@@ -71,7 +71,7 @@ public final class WebvttExtractor implements Extractor {
     @Override // androidx.media3.extractor.Extractor
     public void init(ExtractorOutput extractorOutput) {
         this.output = this.parseSubtitlesDuringExtraction ? new SubtitleTranscodingExtractorOutput(extractorOutput, this.subtitleParserFactory) : extractorOutput;
-        extractorOutput.seekMap(new SeekMap.Unseekable(C0740C.TIME_UNSET));
+        extractorOutput.seekMap(new SeekMap.Unseekable(C.TIME_UNSET));
     }
 
     @Override // androidx.media3.extractor.Extractor

@@ -2,6 +2,12 @@ package com.fasterxml.jackson.core;
 
 import com.fasterxml.jackson.core.format.InputAccessor;
 import com.fasterxml.jackson.core.format.MatchStrength;
+import com.fasterxml.jackson.core.io.CharacterEscapes;
+import com.fasterxml.jackson.core.io.IOContext;
+import com.fasterxml.jackson.core.io.InputDecorator;
+import com.fasterxml.jackson.core.io.OutputDecorator;
+import com.fasterxml.jackson.core.io.SerializedString;
+import com.fasterxml.jackson.core.io.UTF8Writer;
 import com.fasterxml.jackson.core.json.ByteSourceJsonBootstrapper;
 import com.fasterxml.jackson.core.json.PackageVersion;
 import com.fasterxml.jackson.core.json.ReaderBasedJsonParser;
@@ -9,12 +15,6 @@ import com.fasterxml.jackson.core.json.UTF8DataInputJsonParser;
 import com.fasterxml.jackson.core.json.UTF8JsonGenerator;
 import com.fasterxml.jackson.core.json.WriterBasedJsonGenerator;
 import com.fasterxml.jackson.core.json.async.NonBlockingJsonParser;
-import com.fasterxml.jackson.core.p028io.CharacterEscapes;
-import com.fasterxml.jackson.core.p028io.IOContext;
-import com.fasterxml.jackson.core.p028io.InputDecorator;
-import com.fasterxml.jackson.core.p028io.OutputDecorator;
-import com.fasterxml.jackson.core.p028io.SerializedString;
-import com.fasterxml.jackson.core.p028io.UTF8Writer;
 import com.fasterxml.jackson.core.sym.ByteQuadsCanonicalizer;
 import com.fasterxml.jackson.core.sym.CharsToNameCanonicalizer;
 import com.fasterxml.jackson.core.util.BufferRecycler;
@@ -36,7 +36,7 @@ import java.io.StringReader;
 import java.io.Writer;
 import java.net.URL;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class JsonFactory extends TokenStreamFactory implements Versioned, Serializable {
     public static final char DEFAULT_QUOTE_CHAR = '\"';
     public static final String FORMAT_NAME_JSON = "JSON";
@@ -143,7 +143,7 @@ public class JsonFactory extends TokenStreamFactory implements Versioned, Serial
         this._generatorFeatures = DEFAULT_GENERATOR_FEATURE_FLAGS;
         this._rootValueSeparator = DEFAULT_ROOT_VALUE_SEPARATOR;
         this._objectCodec = objectCodec;
-        this._quoteChar = '\"';
+        this._quoteChar = DEFAULT_QUOTE_CHAR;
     }
 
     protected JsonFactory(JsonFactory jsonFactory, ObjectCodec objectCodec) {
@@ -200,7 +200,7 @@ public class JsonFactory extends TokenStreamFactory implements Versioned, Serial
         this._characterEscapes = null;
         this._rootValueSeparator = null;
         this._maximumNonEscapedChar = 0;
-        this._quoteChar = '\"';
+        this._quoteChar = DEFAULT_QUOTE_CHAR;
     }
 
     public TSFBuilder<?, ?> rebuild() {
@@ -242,7 +242,7 @@ public class JsonFactory extends TokenStreamFactory implements Versioned, Serial
     @Override // com.fasterxml.jackson.core.TokenStreamFactory
     public String getFormatName() {
         if (getClass() == JsonFactory.class) {
-            return "JSON";
+            return FORMAT_NAME_JSON;
         }
         return null;
     }
@@ -681,6 +681,6 @@ public class JsonFactory extends TokenStreamFactory implements Versioned, Serial
     }
 
     private final boolean _isJSONFactory() {
-        return getFormatName() == "JSON";
+        return getFormatName() == FORMAT_NAME_JSON;
     }
 }

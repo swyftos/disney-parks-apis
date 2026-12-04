@@ -3,7 +3,7 @@ package kotlinx.coroutines;
 import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
 import kotlin.KotlinNothingValueException;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class ThreadState extends JobNode {
     private static final /* synthetic */ AtomicIntegerFieldUpdater _state$volatile$FU = AtomicIntegerFieldUpdater.newUpdater(ThreadState.class, "_state$volatile");
     private volatile /* synthetic */ int _state$volatile;
@@ -15,7 +15,8 @@ final class ThreadState extends JobNode {
         return true;
     }
 
-    public final void setup(Job job) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.KotlinNothingValueException */
+    public final void setup(Job job) throws KotlinNothingValueException {
         int i;
         this.cancelHandle = JobKt__JobKt.invokeOnCompletion$default(job, false, this, 1, null);
         AtomicIntegerFieldUpdater atomicIntegerFieldUpdater = _state$volatile$FU;
@@ -31,7 +32,8 @@ final class ThreadState extends JobNode {
         } while (!_state$volatile$FU.compareAndSet(this, i, 0));
     }
 
-    public final void clearInterrupt() {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.KotlinNothingValueException */
+    public final void clearInterrupt() throws KotlinNothingValueException {
         AtomicIntegerFieldUpdater atomicIntegerFieldUpdater = _state$volatile$FU;
         while (true) {
             int i = atomicIntegerFieldUpdater.get(this);
@@ -56,8 +58,9 @@ final class ThreadState extends JobNode {
         }
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.KotlinNothingValueException */
     @Override // kotlinx.coroutines.JobNode
-    public void invoke(Throwable th) {
+    public void invoke(Throwable th) throws KotlinNothingValueException {
         int i;
         AtomicIntegerFieldUpdater atomicIntegerFieldUpdater = _state$volatile$FU;
         do {

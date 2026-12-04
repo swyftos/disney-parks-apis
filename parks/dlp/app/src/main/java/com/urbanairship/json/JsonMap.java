@@ -14,7 +14,7 @@ import java.util.Set;
 import org.json.JSONException;
 import org.json.JSONStringer;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class JsonMap implements Iterable<Map.Entry<String, JsonValue>>, JsonSerializable {
 
     @NonNull
@@ -119,12 +119,12 @@ public class JsonMap implements Iterable<Map.Entry<String, JsonValue>>, JsonSeri
             write(jSONStringer, bool);
             return jSONStringer.toString();
         } catch (StringIndexOutOfBoundsException | JSONException e) {
-            UALog.m1746e(e, "JsonMap - Failed to create JSON String.", new Object[0]);
+            UALog.e(e, "JsonMap - Failed to create JSON String.", new Object[0]);
             return "";
         }
     }
 
-    void write(JSONStringer jSONStringer, Boolean bool) {
+    void write(JSONStringer jSONStringer, Boolean bool) throws JSONException {
         jSONStringer.object();
         Collection<Map.Entry> collectionEntrySet = entrySet();
         if (bool.booleanValue()) {

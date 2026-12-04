@@ -6,7 +6,7 @@ import ch.qos.logback.core.Layout;
 import ch.qos.logback.core.OutputStreamAppender;
 import java.nio.charset.Charset;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class LayoutWrappingEncoder<E> extends EncoderBase<E> {
     private Charset charset;
     Boolean immediateFlush = null;

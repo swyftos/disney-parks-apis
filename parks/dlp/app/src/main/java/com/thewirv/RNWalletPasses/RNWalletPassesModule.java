@@ -5,7 +5,6 @@ import android.net.Uri;
 import android.util.Base64;
 import androidx.annotation.NonNull;
 import androidx.core.content.FileProvider;
-import com.ReactNativeBlobUtil.ReactNativeBlobUtilConst;
 import com.facebook.react.bridge.JSApplicationCausedNativeException;
 import com.facebook.react.bridge.Promise;
 import com.facebook.react.bridge.ReactApplicationContext;
@@ -17,19 +16,17 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class RNWalletPassesModule extends ReactContextBaseJavaModule {
     public RNWalletPassesModule(ReactApplicationContext reactApplicationContext) {
         super(reactApplicationContext);
     }
 
-    @Override // com.facebook.react.bridge.NativeModule
     @NonNull
     public String getName() {
         return "RNWalletPasses";
     }
 
-    @Override // com.facebook.react.bridge.BaseJavaModule
     public Map<String, Object> getConstants() {
         HashMap map = new HashMap();
         HashMap map2 = new HashMap();
@@ -48,7 +45,7 @@ public class RNWalletPassesModule extends ReactContextBaseJavaModule {
     @ReactMethod
     public void canAddPasses(Promise promise) {
         try {
-            promise.resolve(Boolean.valueOf(intentWithContentUri(Uri.parse(ReactNativeBlobUtilConst.FILE_PREFIX_CONTENT)).resolveActivity(getReactApplicationContext().getPackageManager()) != null));
+            promise.resolve(Boolean.valueOf(intentWithContentUri(Uri.parse("content://")).resolveActivity(getReactApplicationContext().getPackageManager()) != null));
         } catch (Exception e) {
             promise.reject(new JSApplicationCausedNativeException(e.getMessage()));
         }
@@ -64,7 +61,7 @@ public class RNWalletPassesModule extends ReactContextBaseJavaModule {
             fileOutputStream.flush();
             fileOutputStream.close();
             reactApplicationContext.startActivity(intentWithContentUri(FileProvider.getUriForFile(reactApplicationContext, str2, file)));
-            promise.resolve(null);
+            promise.resolve((Object) null);
         } catch (Exception e) {
             promise.reject(new JSApplicationCausedNativeException(e.getMessage()));
         }

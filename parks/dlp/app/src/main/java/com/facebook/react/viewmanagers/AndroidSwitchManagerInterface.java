@@ -4,7 +4,7 @@ import android.view.View;
 import androidx.annotation.Nullable;
 import com.facebook.react.uimanager.ViewManagerWithGeneratedInterface;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public interface AndroidSwitchManagerInterface<T extends View> extends ViewManagerWithGeneratedInterface {
     void setDisabled(T t, boolean z);
 

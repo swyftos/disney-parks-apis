@@ -1,23 +1,19 @@
 package com.microsoft.appcenter.ingestion.models.one;
 
 import com.microsoft.appcenter.ingestion.models.Model;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
+import com.tagcommander.lib.p000serverside.schemas.TCEventPropertiesNames;
 import org.json.JSONException;
 import org.json.JSONObject;
 import org.json.JSONStringer;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class Extensions implements Model {
     private AppExtension app;
     private DeviceExtension device;
     private LocExtension loc;
     private MetadataExtension metadata;
-
-    /* JADX INFO: renamed from: net, reason: collision with root package name */
-    private NetExtension f4970net;
-
-    /* JADX INFO: renamed from: os */
-    private OsExtension f3667os;
+    private NetExtension net;
+    private OsExtension os;
     private ProtocolExtension protocol;
     private SdkExtension sdk;
     private UserExtension user;
@@ -55,11 +51,11 @@ public class Extensions implements Model {
     }
 
     public OsExtension getOs() {
-        return this.f3667os;
+        return this.os;
     }
 
     public void setOs(OsExtension osExtension) {
-        this.f3667os = osExtension;
+        this.os = osExtension;
     }
 
     public AppExtension getApp() {
@@ -71,11 +67,11 @@ public class Extensions implements Model {
     }
 
     public NetExtension getNet() {
-        return this.f4970net;
+        return this.net;
     }
 
     public void setNet(NetExtension netExtension) {
-        this.f4970net = netExtension;
+        this.net = netExtension;
     }
 
     public SdkExtension getSdk() {
@@ -111,14 +107,14 @@ public class Extensions implements Model {
             userExtension.read(jSONObject.getJSONObject(TCEventPropertiesNames.TCE_USER));
             setUser(userExtension);
         }
-        if (jSONObject.has("device")) {
+        if (jSONObject.has(TCEventPropertiesNames.TCD_DEVICE)) {
             DeviceExtension deviceExtension = new DeviceExtension();
-            deviceExtension.read(jSONObject.getJSONObject("device"));
+            deviceExtension.read(jSONObject.getJSONObject(TCEventPropertiesNames.TCD_DEVICE));
             setDevice(deviceExtension);
         }
-        if (jSONObject.has("os")) {
+        if (jSONObject.has(TCEventPropertiesNames.TCD_OS)) {
             OsExtension osExtension = new OsExtension();
-            osExtension.read(jSONObject.getJSONObject("os"));
+            osExtension.read(jSONObject.getJSONObject(TCEventPropertiesNames.TCD_OS));
             setOs(osExtension);
         }
         if (jSONObject.has(TCEventPropertiesNames.TCA_APP)) {
@@ -161,12 +157,12 @@ public class Extensions implements Model {
             jSONStringer.endObject();
         }
         if (getDevice() != null) {
-            jSONStringer.key("device").object();
+            jSONStringer.key(TCEventPropertiesNames.TCD_DEVICE).object();
             getDevice().write(jSONStringer);
             jSONStringer.endObject();
         }
         if (getOs() != null) {
-            jSONStringer.key("os").object();
+            jSONStringer.key(TCEventPropertiesNames.TCD_OS).object();
             getOs().write(jSONStringer);
             jSONStringer.endObject();
         }
@@ -216,16 +212,16 @@ public class Extensions implements Model {
         if (deviceExtension == null ? extensions.device != null : !deviceExtension.equals(extensions.device)) {
             return false;
         }
-        OsExtension osExtension = this.f3667os;
-        if (osExtension == null ? extensions.f3667os != null : !osExtension.equals(extensions.f3667os)) {
+        OsExtension osExtension = this.os;
+        if (osExtension == null ? extensions.os != null : !osExtension.equals(extensions.os)) {
             return false;
         }
         AppExtension appExtension = this.app;
         if (appExtension == null ? extensions.app != null : !appExtension.equals(extensions.app)) {
             return false;
         }
-        NetExtension netExtension = this.f4970net;
-        if (netExtension == null ? extensions.f4970net != null : !netExtension.equals(extensions.f4970net)) {
+        NetExtension netExtension = this.net;
+        if (netExtension == null ? extensions.net != null : !netExtension.equals(extensions.net)) {
             return false;
         }
         SdkExtension sdkExtension = this.sdk;
@@ -248,11 +244,11 @@ public class Extensions implements Model {
         int iHashCode3 = (iHashCode2 + (userExtension != null ? userExtension.hashCode() : 0)) * 31;
         DeviceExtension deviceExtension = this.device;
         int iHashCode4 = (iHashCode3 + (deviceExtension != null ? deviceExtension.hashCode() : 0)) * 31;
-        OsExtension osExtension = this.f3667os;
+        OsExtension osExtension = this.os;
         int iHashCode5 = (iHashCode4 + (osExtension != null ? osExtension.hashCode() : 0)) * 31;
         AppExtension appExtension = this.app;
         int iHashCode6 = (iHashCode5 + (appExtension != null ? appExtension.hashCode() : 0)) * 31;
-        NetExtension netExtension = this.f4970net;
+        NetExtension netExtension = this.net;
         int iHashCode7 = (iHashCode6 + (netExtension != null ? netExtension.hashCode() : 0)) * 31;
         SdkExtension sdkExtension = this.sdk;
         int iHashCode8 = (iHashCode7 + (sdkExtension != null ? sdkExtension.hashCode() : 0)) * 31;

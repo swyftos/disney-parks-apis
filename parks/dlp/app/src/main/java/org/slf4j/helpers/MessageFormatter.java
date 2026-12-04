@@ -2,9 +2,8 @@ package org.slf4j.helpers;
 
 import java.util.HashMap;
 import java.util.Map;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes7.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class MessageFormatter {
     public static final FormattingTuple format(String str, Object obj) {
         return arrayFormat(str, new Object[]{obj});
@@ -146,7 +145,7 @@ public final class MessageFormatter {
     }
 
     private static void objectArrayAppend(StringBuilder sb, Object[] objArr, Map map) {
-        sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+        sb.append('[');
         if (!map.containsKey(objArr)) {
             map.put(objArr, null);
             int length = objArr.length;
@@ -160,11 +159,11 @@ public final class MessageFormatter {
         } else {
             sb.append("...");
         }
-        sb.append(AbstractJsonLexerKt.END_LIST);
+        sb.append(']');
     }
 
     private static void booleanArrayAppend(StringBuilder sb, boolean[] zArr) {
-        sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+        sb.append('[');
         int length = zArr.length;
         for (int i = 0; i < length; i++) {
             sb.append(zArr[i]);
@@ -172,11 +171,11 @@ public final class MessageFormatter {
                 sb.append(", ");
             }
         }
-        sb.append(AbstractJsonLexerKt.END_LIST);
+        sb.append(']');
     }
 
     private static void byteArrayAppend(StringBuilder sb, byte[] bArr) {
-        sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+        sb.append('[');
         int length = bArr.length;
         for (int i = 0; i < length; i++) {
             sb.append((int) bArr[i]);
@@ -184,11 +183,11 @@ public final class MessageFormatter {
                 sb.append(", ");
             }
         }
-        sb.append(AbstractJsonLexerKt.END_LIST);
+        sb.append(']');
     }
 
     private static void charArrayAppend(StringBuilder sb, char[] cArr) {
-        sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+        sb.append('[');
         int length = cArr.length;
         for (int i = 0; i < length; i++) {
             sb.append(cArr[i]);
@@ -196,11 +195,11 @@ public final class MessageFormatter {
                 sb.append(", ");
             }
         }
-        sb.append(AbstractJsonLexerKt.END_LIST);
+        sb.append(']');
     }
 
     private static void shortArrayAppend(StringBuilder sb, short[] sArr) {
-        sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+        sb.append('[');
         int length = sArr.length;
         for (int i = 0; i < length; i++) {
             sb.append((int) sArr[i]);
@@ -208,11 +207,11 @@ public final class MessageFormatter {
                 sb.append(", ");
             }
         }
-        sb.append(AbstractJsonLexerKt.END_LIST);
+        sb.append(']');
     }
 
     private static void intArrayAppend(StringBuilder sb, int[] iArr) {
-        sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+        sb.append('[');
         int length = iArr.length;
         for (int i = 0; i < length; i++) {
             sb.append(iArr[i]);
@@ -220,11 +219,11 @@ public final class MessageFormatter {
                 sb.append(", ");
             }
         }
-        sb.append(AbstractJsonLexerKt.END_LIST);
+        sb.append(']');
     }
 
     private static void longArrayAppend(StringBuilder sb, long[] jArr) {
-        sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+        sb.append('[');
         int length = jArr.length;
         for (int i = 0; i < length; i++) {
             sb.append(jArr[i]);
@@ -232,11 +231,11 @@ public final class MessageFormatter {
                 sb.append(", ");
             }
         }
-        sb.append(AbstractJsonLexerKt.END_LIST);
+        sb.append(']');
     }
 
     private static void floatArrayAppend(StringBuilder sb, float[] fArr) {
-        sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+        sb.append('[');
         int length = fArr.length;
         for (int i = 0; i < length; i++) {
             sb.append(fArr[i]);
@@ -244,11 +243,11 @@ public final class MessageFormatter {
                 sb.append(", ");
             }
         }
-        sb.append(AbstractJsonLexerKt.END_LIST);
+        sb.append(']');
     }
 
     private static void doubleArrayAppend(StringBuilder sb, double[] dArr) {
-        sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+        sb.append('[');
         int length = dArr.length;
         for (int i = 0; i < length; i++) {
             sb.append(dArr[i]);
@@ -256,6 +255,6 @@ public final class MessageFormatter {
                 sb.append(", ");
             }
         }
-        sb.append(AbstractJsonLexerKt.END_LIST);
+        sb.append(']');
     }
 }

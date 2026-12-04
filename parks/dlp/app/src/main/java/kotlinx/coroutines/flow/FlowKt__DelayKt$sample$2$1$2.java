@@ -9,7 +9,7 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Ref;
 import kotlinx.coroutines.flow.internal.NullSurrogateKt;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class FlowKt__DelayKt$sample$2$1$2 extends SuspendLambda implements Function2 {
     final /* synthetic */ FlowCollector $downstream;
     final /* synthetic */ Ref.ObjectRef $lastValue;
@@ -22,17 +22,14 @@ final class FlowKt__DelayKt$sample$2$1$2 extends SuspendLambda implements Functi
         this.$downstream = flowCollector;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Continuation create(Object obj, Continuation continuation) {
         return new FlowKt__DelayKt$sample$2$1$2(this.$lastValue, this.$downstream, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
     public final Object invoke(Unit unit, Continuation continuation) {
-        return ((FlowKt__DelayKt$sample$2$1$2) create(unit, continuation)).invokeSuspend(Unit.INSTANCE);
+        return create(unit, continuation).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;

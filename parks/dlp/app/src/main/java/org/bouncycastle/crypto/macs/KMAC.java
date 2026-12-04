@@ -1,6 +1,5 @@
 package org.bouncycastle.crypto.macs;
 
-import ch.qos.logback.core.net.SyslogConstants;
 import org.bouncycastle.crypto.CipherParameters;
 import org.bouncycastle.crypto.DataLengthException;
 import org.bouncycastle.crypto.Mac;
@@ -11,7 +10,7 @@ import org.bouncycastle.crypto.params.KeyParameter;
 import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.Strings;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class KMAC implements Mac, Xof {
     private static final byte[] padding = new byte[100];
     private final int bitLength;
@@ -125,7 +124,7 @@ public class KMAC implements Mac, Xof {
         this.cshake.reset();
         byte[] bArr = this.key;
         if (bArr != null) {
-            bytePad(bArr, this.bitLength == 128 ? SyslogConstants.LOG_LOCAL5 : 136);
+            bytePad(bArr, this.bitLength == 128 ? 168 : 136);
         }
         this.firstOutput = true;
     }

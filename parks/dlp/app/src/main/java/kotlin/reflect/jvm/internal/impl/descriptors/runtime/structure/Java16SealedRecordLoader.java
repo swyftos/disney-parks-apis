@@ -5,7 +5,7 @@ import java.lang.reflect.Method;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class Java16SealedRecordLoader {
     public static final Java16SealedRecordLoader INSTANCE = new Java16SealedRecordLoader();
     private static Cache _cache;
@@ -65,45 +65,45 @@ final class Java16SealedRecordLoader {
         return cacheBuildCache;
     }
 
-    public final Boolean loadIsSealed(Class clazz) throws IllegalAccessException, InvocationTargetException {
-        Intrinsics.checkNotNullParameter(clazz, "clazz");
+    public final Boolean loadIsSealed(Class cls) throws IllegalAccessException, InvocationTargetException {
+        Intrinsics.checkNotNullParameter(cls, "clazz");
         Method methodIsSealed = initCache().isSealed();
         if (methodIsSealed == null) {
             return null;
         }
-        Object objInvoke = methodIsSealed.invoke(clazz, new Object[0]);
+        Object objInvoke = methodIsSealed.invoke(cls, new Object[0]);
         Intrinsics.checkNotNull(objInvoke, "null cannot be cast to non-null type kotlin.Boolean");
         return (Boolean) objInvoke;
     }
 
-    public final Class[] loadGetPermittedSubclasses(Class clazz) throws IllegalAccessException, InvocationTargetException {
-        Intrinsics.checkNotNullParameter(clazz, "clazz");
+    public final Class[] loadGetPermittedSubclasses(Class cls) throws IllegalAccessException, InvocationTargetException {
+        Intrinsics.checkNotNullParameter(cls, "clazz");
         Method getPermittedSubclasses = initCache().getGetPermittedSubclasses();
         if (getPermittedSubclasses == null) {
             return null;
         }
-        Object objInvoke = getPermittedSubclasses.invoke(clazz, new Object[0]);
+        Object objInvoke = getPermittedSubclasses.invoke(cls, new Object[0]);
         Intrinsics.checkNotNull(objInvoke, "null cannot be cast to non-null type kotlin.Array<java.lang.Class<*>>");
         return (Class[]) objInvoke;
     }
 
-    public final Boolean loadIsRecord(Class clazz) throws IllegalAccessException, InvocationTargetException {
-        Intrinsics.checkNotNullParameter(clazz, "clazz");
+    public final Boolean loadIsRecord(Class cls) throws IllegalAccessException, InvocationTargetException {
+        Intrinsics.checkNotNullParameter(cls, "clazz");
         Method methodIsRecord = initCache().isRecord();
         if (methodIsRecord == null) {
             return null;
         }
-        Object objInvoke = methodIsRecord.invoke(clazz, new Object[0]);
+        Object objInvoke = methodIsRecord.invoke(cls, new Object[0]);
         Intrinsics.checkNotNull(objInvoke, "null cannot be cast to non-null type kotlin.Boolean");
         return (Boolean) objInvoke;
     }
 
-    public final Object[] loadGetRecordComponents(Class clazz) {
-        Intrinsics.checkNotNullParameter(clazz, "clazz");
+    public final Object[] loadGetRecordComponents(Class cls) {
+        Intrinsics.checkNotNullParameter(cls, "clazz");
         Method getRecordComponents = initCache().getGetRecordComponents();
         if (getRecordComponents == null) {
             return null;
         }
-        return (Object[]) getRecordComponents.invoke(clazz, new Object[0]);
+        return (Object[]) getRecordComponents.invoke(cls, new Object[0]);
     }
 }

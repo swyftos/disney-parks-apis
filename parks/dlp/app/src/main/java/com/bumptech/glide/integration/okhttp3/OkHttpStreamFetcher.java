@@ -19,7 +19,7 @@ import okhttp3.Request;
 import okhttp3.Response;
 import okhttp3.ResponseBody;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class OkHttpStreamFetcher implements DataFetcher<InputStream>, Callback {
     private volatile Call call;
     private DataFetcher.DataCallback callback;
@@ -46,7 +46,6 @@ public class OkHttpStreamFetcher implements DataFetcher<InputStream>, Callback {
         this.call.enqueue(this);
     }
 
-    @Override // okhttp3.Callback
     public void onFailure(@NonNull Call call, @NonNull IOException iOException) {
         if (Log.isLoggable("OkHttpFetcher", 3)) {
             Log.d("OkHttpFetcher", "OkHttp failed to obtain result", iOException);
@@ -54,11 +53,10 @@ public class OkHttpStreamFetcher implements DataFetcher<InputStream>, Callback {
         this.callback.onLoadFailed(iOException);
     }
 
-    @Override // okhttp3.Callback
     public void onResponse(@NonNull Call call, @NonNull Response response) {
         this.responseBody = response.body();
         if (response.isSuccessful()) {
-            InputStream inputStreamObtain = ContentLengthInputStream.obtain(this.responseBody.byteStream(), ((ResponseBody) Preconditions.checkNotNull(this.responseBody)).getContentLength());
+            InputStream inputStreamObtain = ContentLengthInputStream.obtain(this.responseBody.byteStream(), ((ResponseBody) Preconditions.checkNotNull(this.responseBody)).contentLength());
             this.stream = inputStreamObtain;
             this.callback.onDataReady(inputStreamObtain);
             return;

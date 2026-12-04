@@ -3,7 +3,7 @@ package gherkin.deps.com.google.gson.internal;
 import java.io.ObjectStreamException;
 import java.math.BigDecimal;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class LazilyParsedNumber extends Number {
     private final String value;
 
@@ -17,10 +17,10 @@ public final class LazilyParsedNumber extends Number {
             try {
                 return Integer.parseInt(this.value);
             } catch (NumberFormatException unused) {
-                return new BigDecimal(this.value).intValue();
+                return (int) Long.parseLong(this.value);
             }
         } catch (NumberFormatException unused2) {
-            return (int) Long.parseLong(this.value);
+            return new BigDecimal(this.value).intValue();
         }
     }
 

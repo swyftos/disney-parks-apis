@@ -4,11 +4,13 @@ import android.view.View;
 import androidx.annotation.Nullable;
 import com.facebook.react.uimanager.ViewManagerWithGeneratedInterface;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public interface RNSBottomTabsManagerInterface<T extends View> extends ViewManagerWithGeneratedInterface {
     void setControlNavigationStateInJS(T t, boolean z);
 
     void setTabBarBackgroundColor(T t, @Nullable Integer num);
+
+    void setTabBarControllerMode(T t, @Nullable String str);
 
     void setTabBarItemActiveIndicatorColor(T t, @Nullable Integer num);
 

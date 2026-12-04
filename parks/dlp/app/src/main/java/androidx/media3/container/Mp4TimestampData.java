@@ -7,7 +7,7 @@ import androidx.media3.common.Metadata;
 import androidx.media3.common.util.UnstableApi;
 import com.google.common.primitives.Longs;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class Mp4TimestampData implements Metadata.Entry {
     public static final Parcelable.Creator<Mp4TimestampData> CREATOR = new Parcelable.Creator() { // from class: androidx.media3.container.Mp4TimestampData.1

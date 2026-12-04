@@ -1,6 +1,5 @@
 package com.fasterxml.jackson.dataformat.cbor;
 
-import androidx.media3.exoplayer.analytics.AnalyticsListener;
 import com.fasterxml.jackson.core.Base64Variant;
 import com.fasterxml.jackson.core.FormatFeature;
 import com.fasterxml.jackson.core.JsonLocation;
@@ -10,14 +9,14 @@ import com.fasterxml.jackson.core.JsonToken;
 import com.fasterxml.jackson.core.ObjectCodec;
 import com.fasterxml.jackson.core.SerializableString;
 import com.fasterxml.jackson.core.Version;
+import com.fasterxml.jackson.core.base.GeneratorBase;
 import com.fasterxml.jackson.core.base.ParserMinimalBase;
+import com.fasterxml.jackson.core.io.IOContext;
+import com.fasterxml.jackson.core.io.NumberInput;
 import com.fasterxml.jackson.core.json.DupDetector;
-import com.fasterxml.jackson.core.p028io.IOContext;
-import com.fasterxml.jackson.core.p028io.NumberInput;
 import com.fasterxml.jackson.core.sym.ByteQuadsCanonicalizer;
 import com.fasterxml.jackson.core.util.ByteArrayBuilder;
 import com.fasterxml.jackson.core.util.TextBuffer;
-import com.google.common.base.Ascii;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -26,10 +25,8 @@ import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.nio.charset.Charset;
 import java.util.Arrays;
-import okio.Utf8;
-import org.bouncycastle.asn1.cmc.BodyPartID;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class CBORParser extends ParserMinimalBase {
     static final BigDecimal BD_MAX_INT;
     static final BigDecimal BD_MAX_LONG;
@@ -332,7 +329,7 @@ public class CBORParser extends ParserMinimalBase {
         byte b = bArr[i];
         int i2 = (b >> 5) & 7;
         if (i2 == 6) {
-            this._tagValue = _decodeTag(b & Ascii.f3534US);
+            this._tagValue = _decodeTag(b & 31);
             if (this._inputPtr >= this._inputEnd && !loadMore()) {
                 return _handleCBOREOF();
             }
@@ -344,7 +341,7 @@ public class CBORParser extends ParserMinimalBase {
         } else {
             this._tagValue = -1;
         }
-        int i4 = b & Ascii.f3534US;
+        int i4 = b & 31;
         switch (i2) {
             case 0:
                 this._numTypesValid = 1;
@@ -361,7 +358,7 @@ public class CBORParser extends ParserMinimalBase {
                         if (i_decode32Bits >= 0) {
                             this._numberInt = i_decode32Bits;
                         } else {
-                            this._numberLong = ((long) i_decode32Bits) & BodyPartID.bodyIdMax;
+                            this._numberLong = ((long) i_decode32Bits) & 4294967295L;
                             this._numTypesValid = 2;
                         }
                     } else if (i5 == 3) {
@@ -393,7 +390,7 @@ public class CBORParser extends ParserMinimalBase {
                     } else if (i6 == 2) {
                         int i_decode32Bits2 = _decode32Bits();
                         if (i_decode32Bits2 < 0) {
-                            this._numberLong = (-(((long) i_decode32Bits2) & BodyPartID.bodyIdMax)) - 1;
+                            this._numberLong = (-(((long) i_decode32Bits2) & 4294967295L)) - 1;
                             this._numTypesValid = 2;
                         } else {
                             this._numberInt = (-i_decode32Bits2) - 1;
@@ -477,13 +474,13 @@ public class CBORParser extends ParserMinimalBase {
                 JsonToken jsonToken12 = JsonToken.VALUE_NUMBER_FLOAT;
                 this._currToken = jsonToken12;
                 return jsonToken12;
-            case 27:
+            case CBORConstants.SUFFIX_UINT64_ELEMENTS /* 27 */:
                 this._numberDouble = Double.longBitsToDouble(_decode64Bits());
                 this._numTypesValid = 8;
                 JsonToken jsonToken13 = JsonToken.VALUE_NUMBER_FLOAT;
                 this._currToken = jsonToken13;
                 return jsonToken13;
-            case 31:
+            case CBORConstants.SUFFIX_INDEFINITE /* 31 */:
                 if (this._parsingContext.inArray() && !this._parsingContext.hasExpectedLength()) {
                     this._parsingContext = this._parsingContext.getParent();
                     JsonToken jsonToken14 = JsonToken.END_ARRAY;
@@ -511,7 +508,7 @@ public class CBORParser extends ParserMinimalBase {
                 case 26:
                     i_decode8Bits = _decode32Bits();
                     break;
-                case 27:
+                case CBORConstants.SUFFIX_UINT64_ELEMENTS /* 27 */:
                     long j_decode64Bits = _decode64Bits();
                     if (z) {
                         j_decode64Bits = (-j_decode64Bits) - 1;
@@ -620,9 +617,9 @@ public class CBORParser extends ParserMinimalBase {
                 byte[] bArr = this._inputBuffer;
                 int i3 = i2 + 1;
                 byte b = bArr[i2];
-                if (((b >> 5) & 7) == 3 && (i = b & Ascii.f3534US) <= 24) {
+                if (((b >> 5) & 7) == 3 && (i = b & 31) <= 24) {
                     if (i == 23) {
-                        i = bArr[i3] & 255;
+                        i = bArr[i3] & CBORConstants.BYTE_BREAK;
                         i3 = i2 + 2;
                     }
                     if (i == length) {
@@ -685,7 +682,7 @@ public class CBORParser extends ParserMinimalBase {
                     this._currToken = jsonToken2;
                     return getText();
                 }
-                int i2 = b & Ascii.f3534US;
+                int i2 = b & 31;
                 if (i2 > 23) {
                     int i_decodeExplicitLength = _decodeExplicitLength(i2);
                     if (i_decodeExplicitLength < 0) {
@@ -751,7 +748,7 @@ public class CBORParser extends ParserMinimalBase {
         byte b = bArr[i];
         int i2 = (b >> 5) & 7;
         if (i2 == 6) {
-            this._tagValue = _decodeTag(b & Ascii.f3534US);
+            this._tagValue = _decodeTag(b & 31);
             if (this._inputPtr >= this._inputEnd && !loadMore()) {
                 _handleCBOREOF();
                 return null;
@@ -764,7 +761,7 @@ public class CBORParser extends ParserMinimalBase {
         } else {
             this._tagValue = -1;
         }
-        int i4 = b & Ascii.f3534US;
+        int i4 = b & 31;
         switch (i2) {
             case 0:
                 this._numTypesValid = 1;
@@ -779,7 +776,7 @@ public class CBORParser extends ParserMinimalBase {
                     } else if (i5 == 2) {
                         int i_decode32Bits = _decode32Bits();
                         if (i_decode32Bits < 0) {
-                            this._numberLong = ((long) i_decode32Bits) & BodyPartID.bodyIdMax;
+                            this._numberLong = ((long) i_decode32Bits) & 4294967295L;
                             this._numTypesValid = 2;
                         } else {
                             this._numberInt = i_decode32Bits;
@@ -812,7 +809,7 @@ public class CBORParser extends ParserMinimalBase {
                     } else if (i6 == 2) {
                         int i_decode32Bits2 = _decode32Bits();
                         if (i_decode32Bits2 < 0) {
-                            this._numberLong = (-(((long) i_decode32Bits2) & BodyPartID.bodyIdMax)) - 1;
+                            this._numberLong = (-(((long) i_decode32Bits2) & 4294967295L)) - 1;
                             this._numTypesValid = 2;
                         } else {
                             this._numberInt = (-i_decode32Bits2) - 1;
@@ -877,12 +874,12 @@ public class CBORParser extends ParserMinimalBase {
                 this._numTypesValid = 32;
                 this._currToken = JsonToken.VALUE_NUMBER_FLOAT;
                 return null;
-            case 27:
+            case CBORConstants.SUFFIX_UINT64_ELEMENTS /* 27 */:
                 this._numberDouble = Double.longBitsToDouble(_decode64Bits());
                 this._numTypesValid = 8;
                 this._currToken = JsonToken.VALUE_NUMBER_FLOAT;
                 return null;
-            case 31:
+            case CBORConstants.SUFFIX_INDEFINITE /* 31 */:
                 if (this._parsingContext.inArray() && !this._parsingContext.hasExpectedLength()) {
                     this._parsingContext = this._parsingContext.getParent();
                     this._currToken = JsonToken.END_ARRAY;
@@ -1487,25 +1484,25 @@ public class CBORParser extends ParserMinimalBase {
                 while (true) {
                     int i6 = i2 + 1;
                     byte b2 = bArr[i2];
-                    int i7 = b2 & 255;
+                    int i7 = b2 & CBORConstants.BYTE_BREAK;
                     int i8 = iArr[i7];
                     if (i8 == 0) {
                         i2 = i6;
                     } else if (i8 == 1) {
                         i2 += 2;
-                        i7 = ((b2 & Ascii.f3534US) << 6) | (bArr[i6] & Utf8.REPLACEMENT_BYTE);
+                        i7 = ((b2 & 31) << 6) | (bArr[i6] & 63);
                     } else if (i8 == 2) {
                         int i9 = i2 + 2;
                         i2 += 3;
-                        i7 = ((bArr[i6] & Utf8.REPLACEMENT_BYTE) << 6) | ((b2 & Ascii.f3531SI) << 12) | (bArr[i9] & Utf8.REPLACEMENT_BYTE);
+                        i7 = ((bArr[i6] & 63) << 6) | ((b2 & 15) << 12) | (bArr[i9] & 63);
                     } else if (i8 == 3) {
-                        int i10 = ((bArr[i6] & Utf8.REPLACEMENT_BYTE) << 12) | ((b2 & 7) << 18);
+                        int i10 = ((bArr[i6] & 63) << 12) | ((b2 & 7) << 18);
                         int i11 = i2 + 3;
-                        int i12 = i10 | ((bArr[i2 + 2] & Utf8.REPLACEMENT_BYTE) << 6);
+                        int i12 = i10 | ((bArr[i2 + 2] & 63) << 6);
                         i2 += 4;
-                        int i13 = (i12 | (bArr[i11] & Utf8.REPLACEMENT_BYTE)) - 65536;
-                        cArrEmptyAndGetCurrentSegment[i4] = (char) ((i13 >> 10) | 55296);
-                        i7 = (i13 & AnalyticsListener.EVENT_DRM_KEYS_LOADED) | 56320;
+                        int i13 = (i12 | (bArr[i11] & 63)) - 65536;
+                        cArrEmptyAndGetCurrentSegment[i4] = (char) ((i13 >> 10) | GeneratorBase.SURR1_FIRST);
+                        i7 = (i13 & 1023) | GeneratorBase.SURR2_FIRST;
                         i4++;
                     } else {
                         _reportError("Invalid byte " + Integer.toHexString(i7) + " in Unicode text block");
@@ -1554,7 +1551,7 @@ public class CBORParser extends ParserMinimalBase {
                         } else if (i6 == 3) {
                             int i_decodeUTF8_4 = _decodeUTF8_4(i_decodeUTF8_3);
                             int i7 = i5 + 1;
-                            cArrEmptyAndGetCurrentSegment[i5] = (char) ((i_decodeUTF8_4 >> 10) | 55296);
+                            cArrEmptyAndGetCurrentSegment[i5] = (char) ((i_decodeUTF8_4 >> 10) | GeneratorBase.SURR1_FIRST);
                             if (i7 >= cArrEmptyAndGetCurrentSegment.length) {
                                 cArrEmptyAndGetCurrentSegment = this._textBuffer.finishCurrentSegment();
                                 length = cArrEmptyAndGetCurrentSegment.length;
@@ -1562,8 +1559,8 @@ public class CBORParser extends ParserMinimalBase {
                             } else {
                                 i5 = i7;
                             }
-                            i3 = i_decodeUTF8_4 & AnalyticsListener.EVENT_DRM_KEYS_LOADED;
-                            i4 = 56320;
+                            i3 = i_decodeUTF8_4 & 1023;
+                            i4 = GeneratorBase.SURR2_FIRST;
                         } else {
                             _reportInvalidChar(i_decodeUTF8_3);
                         }
@@ -1633,7 +1630,7 @@ public class CBORParser extends ParserMinimalBase {
             int i7 = this._inputPtr;
             this._inputPtr = i7 + 1;
             byte b = bArr[i7];
-            int i_decodeChunkedUTF8_3 = b & 255;
+            int i_decodeChunkedUTF8_3 = b & CBORConstants.BYTE_BREAK;
             int i8 = iArr[i_decodeChunkedUTF8_3];
             if (i8 == 0 && i2 < length) {
                 i = i2 + 1;
@@ -1645,7 +1642,7 @@ public class CBORParser extends ParserMinimalBase {
                         if ((i_nextChunkedByte & 192) != 128) {
                             _reportInvalidOther(i_nextChunkedByte & 255, this._inputPtr);
                         }
-                        i_decodeChunkedUTF8_3 = (i_nextChunkedByte & 63) | ((b & Ascii.f3534US) << 6);
+                        i_decodeChunkedUTF8_3 = (i_nextChunkedByte & 63) | ((b & 31) << 6);
                     } else if (i8 == 2) {
                         i_decodeChunkedUTF8_3 = _decodeChunkedUTF8_3(i_decodeChunkedUTF8_3);
                     } else if (i8 == 3) {
@@ -1655,8 +1652,8 @@ public class CBORParser extends ParserMinimalBase {
                             length = cArrEmptyAndGetCurrentSegment.length;
                             i2 = 0;
                         }
-                        cArrEmptyAndGetCurrentSegment[i2] = (char) ((i_decodeChunkedUTF8_4 >> 10) | 55296);
-                        i_decodeChunkedUTF8_3 = (i_decodeChunkedUTF8_4 & AnalyticsListener.EVENT_DRM_KEYS_LOADED) | 56320;
+                        cArrEmptyAndGetCurrentSegment[i2] = (char) ((i_decodeChunkedUTF8_4 >> 10) | GeneratorBase.SURR1_FIRST);
+                        i_decodeChunkedUTF8_3 = (i_decodeChunkedUTF8_4 & 1023) | GeneratorBase.SURR2_FIRST;
                         i2++;
                     } else {
                         _reportInvalidChar(i_decodeChunkedUTF8_3);
@@ -1748,7 +1745,7 @@ public class CBORParser extends ParserMinimalBase {
                 int i2 = this._inputPtr;
                 this._inputPtr = i2 + 1;
                 byte b = bArr[i2];
-                int i3 = b & 255;
+                int i3 = b & CBORConstants.BYTE_BREAK;
                 if (i3 == 255) {
                     return byteArrayBuilder_getByteArrayBuilder.toByteArray();
                 }
@@ -1756,7 +1753,7 @@ public class CBORParser extends ParserMinimalBase {
                 if (i4 != 2) {
                     throw _constructError("Mismatched chunk in chunked content: expected 2 but encountered " + i4);
                 }
-                int i_decodeExplicitLength = _decodeExplicitLength(b & Ascii.f3534US);
+                int i_decodeExplicitLength = _decodeExplicitLength(b & 31);
                 if (i_decodeExplicitLength < 0) {
                     throw _constructError("Illegal chunked-length indicator within chunked-length value (type 2)");
                 }
@@ -1817,7 +1814,7 @@ public class CBORParser extends ParserMinimalBase {
             _decodeNonStringName(b);
             return JsonToken.FIELD_NAME;
         }
-        int i2 = b & Ascii.f3534US;
+        int i2 = b & 31;
         if (i2 > 23) {
             int i_decodeExplicitLength = _decodeExplicitLength(i2);
             if (i_decodeExplicitLength < 0) {
@@ -1852,7 +1849,7 @@ public class CBORParser extends ParserMinimalBase {
         int i3 = i + i2;
         int i4 = 0;
         while (true) {
-            int i5 = bArr[i2] & 255;
+            int i5 = bArr[i2] & CBORConstants.BYTE_BREAK;
             if (iArr[i5] == 0) {
                 int i6 = i4 + 1;
                 cArrEmptyAndGetCurrentSegment[i4] = (char) i5;
@@ -1865,25 +1862,25 @@ public class CBORParser extends ParserMinimalBase {
                 while (i2 < i3) {
                     int i7 = i2 + 1;
                     byte b = bArr[i2];
-                    int i8 = b & 255;
+                    int i8 = b & CBORConstants.BYTE_BREAK;
                     int i9 = iArr[i8];
                     if (i9 == 0) {
                         i2 = i7;
                     } else if (i9 == 1) {
                         i2 += 2;
-                        i8 = ((b & Ascii.f3534US) << 6) | (bArr[i7] & Utf8.REPLACEMENT_BYTE);
+                        i8 = ((b & 31) << 6) | (bArr[i7] & 63);
                     } else if (i9 == 2) {
                         int i10 = i2 + 2;
                         i2 += 3;
-                        i8 = ((bArr[i7] & Utf8.REPLACEMENT_BYTE) << 6) | ((b & Ascii.f3531SI) << 12) | (bArr[i10] & Utf8.REPLACEMENT_BYTE);
+                        i8 = ((bArr[i7] & 63) << 6) | ((b & 15) << 12) | (bArr[i10] & 63);
                     } else if (i9 == 3) {
-                        int i11 = ((bArr[i7] & Utf8.REPLACEMENT_BYTE) << 12) | ((b & 7) << 18);
+                        int i11 = ((bArr[i7] & 63) << 12) | ((b & 7) << 18);
                         int i12 = i2 + 3;
-                        int i13 = i11 | ((bArr[i2 + 2] & Utf8.REPLACEMENT_BYTE) << 6);
+                        int i13 = i11 | ((bArr[i2 + 2] & 63) << 6);
                         i2 += 4;
-                        int i14 = (i13 | (bArr[i12] & Utf8.REPLACEMENT_BYTE)) - 65536;
-                        cArrEmptyAndGetCurrentSegment[i4] = (char) ((i14 >> 10) | 55296);
-                        i8 = (i14 & AnalyticsListener.EVENT_DRM_KEYS_LOADED) | 56320;
+                        int i14 = (i13 | (bArr[i12] & 63)) - 65536;
+                        cArrEmptyAndGetCurrentSegment[i4] = (char) ((i14 >> 10) | GeneratorBase.SURR1_FIRST);
+                        i8 = (i14 & 1023) | GeneratorBase.SURR2_FIRST;
                         i4++;
                     } else {
                         _reportError("Invalid byte " + Integer.toHexString(i8) + " in Object name");
@@ -1943,13 +1940,13 @@ public class CBORParser extends ParserMinimalBase {
         if (i < 5) {
             int i2 = this._inputPtr;
             byte[] bArr = this._inputBuffer;
-            int i3 = bArr[i2] & 255;
+            int i3 = bArr[i2] & CBORConstants.BYTE_BREAK;
             if (i > 1) {
-                i3 = (bArr[i2 + 1] & 255) + (i3 << 8);
+                i3 = (bArr[i2 + 1] & CBORConstants.BYTE_BREAK) + (i3 << 8);
                 if (i > 2) {
-                    i3 = (i3 << 8) + (bArr[i2 + 2] & 255);
+                    i3 = (i3 << 8) + (bArr[i2 + 2] & CBORConstants.BYTE_BREAK);
                     if (i > 3) {
-                        i3 = (i3 << 8) + (bArr[i2 + 3] & 255);
+                        i3 = (i3 << 8) + (bArr[i2 + 3] & CBORConstants.BYTE_BREAK);
                     }
                 }
             }
@@ -1959,20 +1956,20 @@ public class CBORParser extends ParserMinimalBase {
         byte[] bArr2 = this._inputBuffer;
         int i4 = this._inputPtr;
         int i5 = i4 + 4;
-        int i6 = (((((bArr2[i4 + 1] & 255) | ((bArr2[i4] & 255) << 8)) << 8) | (bArr2[i4 + 2] & 255)) << 8) | (bArr2[i4 + 3] & 255);
+        int i6 = (((((bArr2[i4 + 1] & CBORConstants.BYTE_BREAK) | ((bArr2[i4] & CBORConstants.BYTE_BREAK) << 8)) << 8) | (bArr2[i4 + 2] & CBORConstants.BYTE_BREAK)) << 8) | (bArr2[i4 + 3] & CBORConstants.BYTE_BREAK);
         if (i < 9) {
             int i7 = i4 + 5;
-            int i8 = bArr2[i5] & 255;
+            int i8 = bArr2[i5] & CBORConstants.BYTE_BREAK;
             int i9 = i - 5;
             if (i9 > 0) {
                 int i10 = i8 << 8;
                 int i11 = i4 + 6;
-                int i12 = i10 + (bArr2[i7] & 255);
+                int i12 = i10 + (bArr2[i7] & CBORConstants.BYTE_BREAK);
                 if (i9 > 1) {
                     int i13 = i4 + 7;
-                    i8 = (i12 << 8) + (bArr2[i11] & 255);
+                    i8 = (i12 << 8) + (bArr2[i11] & CBORConstants.BYTE_BREAK);
                     if (i9 > 2) {
-                        i8 = (i8 << 8) + (bArr2[i13] & 255);
+                        i8 = (i8 << 8) + (bArr2[i13] & CBORConstants.BYTE_BREAK);
                     }
                 } else {
                     i8 = i12;
@@ -1983,20 +1980,20 @@ public class CBORParser extends ParserMinimalBase {
             return this._symbols.findName(i6, i8);
         }
         int i14 = i4 + 8;
-        int i15 = (((((bArr2[i4 + 5] & 255) | ((bArr2[i5] & 255) << 8)) << 8) | (bArr2[i4 + 6] & 255)) << 8) | (bArr2[i4 + 7] & 255);
+        int i15 = (((((bArr2[i4 + 5] & CBORConstants.BYTE_BREAK) | ((bArr2[i5] & CBORConstants.BYTE_BREAK) << 8)) << 8) | (bArr2[i4 + 6] & CBORConstants.BYTE_BREAK)) << 8) | (bArr2[i4 + 7] & CBORConstants.BYTE_BREAK);
         if (i < 13) {
             int i16 = i4 + 9;
-            int i17 = bArr2[i14] & 255;
+            int i17 = bArr2[i14] & CBORConstants.BYTE_BREAK;
             int i18 = i - 9;
             if (i18 > 0) {
                 int i19 = i17 << 8;
                 int i20 = i4 + 10;
-                int i21 = i19 + (bArr2[i16] & 255);
+                int i21 = i19 + (bArr2[i16] & CBORConstants.BYTE_BREAK);
                 if (i18 > 1) {
                     int i22 = i4 + 11;
-                    i17 = (i21 << 8) + (bArr2[i20] & 255);
+                    i17 = (i21 << 8) + (bArr2[i20] & CBORConstants.BYTE_BREAK);
                     if (i18 > 2) {
-                        i17 = (i17 << 8) + (bArr2[i22] & 255);
+                        i17 = (i17 << 8) + (bArr2[i22] & CBORConstants.BYTE_BREAK);
                     }
                 } else {
                     i17 = i21;
@@ -2028,7 +2025,7 @@ public class CBORParser extends ParserMinimalBase {
         int i9 = 2;
         while (true) {
             i4 = i7 + 4;
-            int i10 = (((((bArr[i7 + 1] & 255) | ((bArr[i7] & 255) << 8)) << 8) | (bArr[i7 + 2] & 255)) << 8) | (bArr[i7 + 3] & 255);
+            int i10 = (((((bArr[i7 + 1] & CBORConstants.BYTE_BREAK) | ((bArr[i7] & CBORConstants.BYTE_BREAK) << 8)) << 8) | (bArr[i7 + 2] & CBORConstants.BYTE_BREAK)) << 8) | (bArr[i7 + 3] & CBORConstants.BYTE_BREAK);
             iArr = this._quadBuffer;
             i5 = i9 + 1;
             iArr[i9] = i10;
@@ -2040,11 +2037,11 @@ public class CBORParser extends ParserMinimalBase {
             i9 = i5;
         }
         if (i8 > 0) {
-            int i11 = bArr[i4] & 255;
+            int i11 = bArr[i4] & CBORConstants.BYTE_BREAK;
             if (i8 > 1) {
-                i11 = (bArr[i7 + 5] & 255) + (i11 << 8);
+                i11 = (bArr[i7 + 5] & CBORConstants.BYTE_BREAK) + (i11 << 8);
                 if (i8 > 2) {
-                    i11 = (i11 << 8) + (bArr[i7 + 6] & 255);
+                    i11 = (i11 << 8) + (bArr[i7 + 6] & CBORConstants.BYTE_BREAK);
                 }
             }
             iArr[i5] = i11;
@@ -2094,7 +2091,7 @@ public class CBORParser extends ParserMinimalBase {
                     case 26:
                         _skipBytes(_decode32Bits());
                         break;
-                    case 27:
+                    case CBORConstants.SUFFIX_UINT64_ELEMENTS /* 27 */:
                         _skipBytesL(_decode64Bits());
                         break;
                     default:
@@ -2115,7 +2112,7 @@ public class CBORParser extends ParserMinimalBase {
             int i2 = this._inputPtr;
             this._inputPtr = i2 + 1;
             byte b = bArr[i2];
-            int i3 = b & 255;
+            int i3 = b & CBORConstants.BYTE_BREAK;
             if (i3 == 255) {
                 return;
             }
@@ -2123,7 +2120,7 @@ public class CBORParser extends ParserMinimalBase {
             if (i4 != i) {
                 throw _constructError("Mismatched chunk in chunked content: expected " + i + " but encountered " + i4);
             }
-            int i5 = b & Ascii.f3534US;
+            int i5 = b & 31;
             if (i5 <= 23) {
                 if (i5 > 0) {
                     _skipBytes(i5);
@@ -2139,7 +2136,7 @@ public class CBORParser extends ParserMinimalBase {
                     case 26:
                         _skipBytes(_decode32Bits());
                         break;
-                    case 27:
+                    case CBORConstants.SUFFIX_UINT64_ELEMENTS /* 27 */:
                         _skipBytesL(_decode64Bits());
                         break;
                     default:
@@ -2232,7 +2229,7 @@ public class CBORParser extends ParserMinimalBase {
         int i2 = this._inputPtr;
         this._inputPtr = i2 + 1;
         byte b = bArr[i2];
-        int i3 = b & 255;
+        int i3 = b & CBORConstants.BYTE_BREAK;
         if (i3 == 255) {
             return -1;
         }
@@ -2240,7 +2237,7 @@ public class CBORParser extends ParserMinimalBase {
         if (i4 != i) {
             throw _constructError("Mismatched chunk in chunked content: expected " + i + " but encountered " + i4 + " (byte 0x" + Integer.toHexString(i3) + ")");
         }
-        int i_decodeExplicitLength = _decodeExplicitLength(b & Ascii.f3534US);
+        int i_decodeExplicitLength = _decodeExplicitLength(b & 31);
         if (i_decodeExplicitLength >= 0) {
             return i_decodeExplicitLength;
         }
@@ -2252,7 +2249,7 @@ public class CBORParser extends ParserMinimalBase {
         int i = 65535 & i_decode16Bits;
         boolean z = (i >> 15) != 0;
         int i2 = (i >> 10) & 31;
-        int i3 = i_decode16Bits & AnalyticsListener.EVENT_DRM_KEYS_LOADED;
+        int i3 = i_decode16Bits & 1023;
         if (i2 == 0) {
             float f = (float) (MATH_POW_2_NEG14 * (((double) i3) / MATH_POW_2_10));
             return z ? -f : f;
@@ -2274,7 +2271,7 @@ public class CBORParser extends ParserMinimalBase {
         byte[] bArr = this._inputBuffer;
         int i = this._inputPtr;
         this._inputPtr = i + 1;
-        return bArr[i] & 255;
+        return bArr[i] & CBORConstants.BYTE_BREAK;
     }
 
     private final int _decode16Bits() {
@@ -2284,7 +2281,7 @@ public class CBORParser extends ParserMinimalBase {
             return _slow16();
         }
         byte[] bArr = this._inputBuffer;
-        int i3 = ((bArr[i] & 255) << 8) + (bArr[i2] & 255);
+        int i3 = ((bArr[i] & CBORConstants.BYTE_BREAK) << 8) + (bArr[i2] & CBORConstants.BYTE_BREAK);
         this._inputPtr = i + 2;
         return i3;
     }
@@ -2297,14 +2294,14 @@ public class CBORParser extends ParserMinimalBase {
         int i = this._inputPtr;
         int i2 = i + 1;
         this._inputPtr = i2;
-        int i3 = bArr[i] & 255;
+        int i3 = bArr[i] & CBORConstants.BYTE_BREAK;
         if (i2 >= this._inputEnd) {
             loadMoreGuaranteed();
         }
         byte[] bArr2 = this._inputBuffer;
         int i4 = this._inputPtr;
         this._inputPtr = i4 + 1;
-        return (i3 << 8) + (bArr2[i4] & 255);
+        return (i3 << 8) + (bArr2[i4] & CBORConstants.BYTE_BREAK);
     }
 
     private final int _decode32Bits() {
@@ -2313,8 +2310,8 @@ public class CBORParser extends ParserMinimalBase {
             return _slow32();
         }
         byte[] bArr = this._inputBuffer;
-        int i2 = (bArr[i] << Ascii.CAN) + ((bArr[i + 1] & 255) << 16) + ((bArr[i + 2] & 255) << 8);
-        int i3 = i2 + (bArr[i + 3] & 255);
+        int i2 = (bArr[i] << 24) + ((bArr[i + 1] & CBORConstants.BYTE_BREAK) << 16) + ((bArr[i + 2] & CBORConstants.BYTE_BREAK) << 8);
+        int i3 = i2 + (bArr[i + 3] & CBORConstants.BYTE_BREAK);
         this._inputPtr = i + 4;
         return i3;
     }
@@ -2335,7 +2332,7 @@ public class CBORParser extends ParserMinimalBase {
         int i3 = this._inputPtr;
         int i4 = i3 + 1;
         this._inputPtr = i4;
-        int i5 = (b << 8) + (bArr2[i3] & 255);
+        int i5 = (b << 8) + (bArr2[i3] & CBORConstants.BYTE_BREAK);
         if (i4 >= this._inputEnd) {
             loadMoreGuaranteed();
         }
@@ -2343,14 +2340,14 @@ public class CBORParser extends ParserMinimalBase {
         int i6 = this._inputPtr;
         int i7 = i6 + 1;
         this._inputPtr = i7;
-        int i8 = (i5 << 8) + (bArr3[i6] & 255);
+        int i8 = (i5 << 8) + (bArr3[i6] & CBORConstants.BYTE_BREAK);
         if (i7 >= this._inputEnd) {
             loadMoreGuaranteed();
         }
         byte[] bArr4 = this._inputBuffer;
         int i9 = this._inputPtr;
         this._inputPtr = i9 + 1;
-        return (i8 << 8) + (bArr4[i9] & 255);
+        return (i8 << 8) + (bArr4[i9] & CBORConstants.BYTE_BREAK);
     }
 
     private final long _decode64Bits() {
@@ -2359,9 +2356,9 @@ public class CBORParser extends ParserMinimalBase {
             return _slow64();
         }
         byte[] bArr = this._inputBuffer;
-        int i2 = (bArr[i] << Ascii.CAN) + ((bArr[i + 1] & 255) << 16) + ((bArr[i + 2] & 255) << 8) + (bArr[i + 3] & 255);
-        int i3 = (bArr[i + 4] << Ascii.CAN) + ((bArr[i + 5] & 255) << 16) + ((bArr[i + 6] & 255) << 8);
-        int i4 = i3 + (bArr[i + 7] & 255);
+        int i2 = (bArr[i] << 24) + ((bArr[i + 1] & CBORConstants.BYTE_BREAK) << 16) + ((bArr[i + 2] & CBORConstants.BYTE_BREAK) << 8) + (bArr[i + 3] & CBORConstants.BYTE_BREAK);
+        int i3 = (bArr[i + 4] << 24) + ((bArr[i + 5] & CBORConstants.BYTE_BREAK) << 16) + ((bArr[i + 6] & CBORConstants.BYTE_BREAK) << 8);
+        int i4 = i3 + (bArr[i + 7] & CBORConstants.BYTE_BREAK);
         this._inputPtr = i + 8;
         return _long(i2, i4);
     }

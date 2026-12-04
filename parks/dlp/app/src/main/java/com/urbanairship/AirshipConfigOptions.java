@@ -9,6 +9,9 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
 import androidx.annotation.XmlRes;
 import com.google.common.base.Ascii;
+import com.google.maps.android.heatmaps.HeatmapTileProvider;
+import com.google.mlkit.vision.common.InputImage;
+import com.google.protobuf.RuntimeVersion;
 import com.urbanairship.channel.AirshipChannelCreateOption;
 import com.urbanairship.inputvalidation.AirshipValidationOverride;
 import com.urbanairship.json.JsonValue;
@@ -27,7 +30,7 @@ import java.util.List;
 import java.util.Properties;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class AirshipConfigOptions {
 
     @NonNull
@@ -278,9 +281,9 @@ public class AirshipConfigOptions {
         }
         long j = this.backgroundReportingIntervalMS;
         if (j < 60000) {
-            UALog.m1754w("AirshipConfigOptions - The backgroundReportingIntervalMS %s may decrease battery life.", Long.valueOf(j));
+            UALog.w("AirshipConfigOptions - The backgroundReportingIntervalMS %s may decrease battery life.", Long.valueOf(j));
         } else if (j > 86400000) {
-            UALog.m1754w("AirshipConfigOptions - The backgroundReportingIntervalMS %s may provide less detailed analytic reports.", Long.valueOf(j));
+            UALog.w("AirshipConfigOptions - The backgroundReportingIntervalMS %s may provide less detailed analytic reports.", Long.valueOf(j));
         }
     }
 
@@ -410,7 +413,7 @@ public class AirshipConfigOptions {
             try {
                 tryApplyProperties(context, str);
             } catch (Exception e) {
-                UALog.m1745e(e);
+                UALog.e(e);
             }
             return this;
         }
@@ -430,7 +433,7 @@ public class AirshipConfigOptions {
             try {
                 applyConfigParser(context, PropertiesConfigParser.fromProperties(context, properties));
             } catch (Exception e) {
-                UALog.m1745e(e);
+                UALog.e(e);
             }
             return this;
         }
@@ -450,7 +453,7 @@ public class AirshipConfigOptions {
             try {
                 tryApplyConfig(context, i);
             } catch (Exception e) {
-                UALog.m1745e(e);
+                UALog.e(e);
             }
             return this;
         }
@@ -490,7 +493,7 @@ public class AirshipConfigOptions {
                         switch (name.hashCode()) {
                             case -2131444128:
                                 if (name.equals("channelCreationDelayEnabled")) {
-                                    b = Ascii.f3525FS;
+                                    b = Ascii.FS;
                                 } else {
                                     b = -1;
                                 }
@@ -525,7 +528,7 @@ public class AirshipConfigOptions {
                                 break;
                             case -1653850041:
                                 if (name.equals("whitelist")) {
-                                    b = Ascii.f3531SI;
+                                    b = Ascii.SI;
                                 } else {
                                     b = -1;
                                 }
@@ -574,7 +577,7 @@ public class AirshipConfigOptions {
                                 break;
                             case -1285301710:
                                 if (name.equals("allowedTransports")) {
-                                    b = Ascii.f3532SO;
+                                    b = Ascii.SO;
                                 } else {
                                     b = -1;
                                 }
@@ -602,7 +605,7 @@ public class AirshipConfigOptions {
                                 break;
                             case -1049518103:
                                 if (name.equals("initialConfigUrl")) {
-                                    b = Ascii.f3524FF;
+                                    b = Ascii.FF;
                                 } else {
                                     b = -1;
                                 }
@@ -630,14 +633,14 @@ public class AirshipConfigOptions {
                                 break;
                             case -361592578:
                                 if (name.equals("channelCaptureEnabled")) {
-                                    b = Ascii.f3526GS;
+                                    b = Ascii.GS;
                                 } else {
                                     b = -1;
                                 }
                                 break;
                             case -318159706:
                                 if (name.equals("gcmSender")) {
-                                    b = Ascii.f3522CR;
+                                    b = Ascii.CR;
                                 } else {
                                     b = -1;
                                 }
@@ -686,7 +689,7 @@ public class AirshipConfigOptions {
                                 break;
                             case 233293225:
                                 if (name.equals("notificationLargeIcon")) {
-                                    b = Ascii.f3534US;
+                                    b = Ascii.US;
                                 } else {
                                     b = -1;
                                 }
@@ -749,7 +752,7 @@ public class AirshipConfigOptions {
                                 break;
                             case 1345735557:
                                 if (name.equals("developmentLogPrivacyLevel")) {
-                                    b = Ascii.f3523EM;
+                                    b = Ascii.EM;
                                 } else {
                                     b = -1;
                                 }
@@ -784,7 +787,7 @@ public class AirshipConfigOptions {
                                 break;
                             case 1611189252:
                                 if (name.equals("notificationIcon")) {
-                                    b = Ascii.f3530RS;
+                                    b = Ascii.RS;
                                 } else {
                                     b = -1;
                                 }
@@ -819,7 +822,7 @@ public class AirshipConfigOptions {
                                 break;
                             case 1958619711:
                                 if (name.equals("remoteDataUrl")) {
-                                    b = Ascii.f3535VT;
+                                    b = Ascii.VT;
                                 } else {
                                     b = -1;
                                 }
@@ -874,7 +877,7 @@ public class AirshipConfigOptions {
                                 setRemoteDataUrl(configParser.getString(name, this.remoteDataUrl));
                                 break;
                             case 12:
-                                setInitialConfigUrl(configParser.getString(name, null));
+                                setInitialConfigUrl(configParser.getString(name, (String) null));
                                 break;
                             case 13:
                                 throw new IllegalArgumentException("gcmSender no longer supported. Please use fcmSender or remove it to allow the Airship SDK to pull from the google-services.json.");
@@ -882,7 +885,7 @@ public class AirshipConfigOptions {
                                 setAllowedTransports(configParser.getStringArray(name));
                                 break;
                             case 15:
-                                UALog.m1744e("Parameter whitelist is deprecated and will be removed in a future version of the SDK. Use urlAllowList instead.", new Object[0]);
+                                UALog.e("Parameter whitelist is deprecated and will be removed in a future version of the SDK. Use urlAllowList instead.", new Object[0]);
                                 setUrlAllowList(configParser.getStringArray(name));
                                 break;
                             case 16:
@@ -901,7 +904,7 @@ public class AirshipConfigOptions {
                                 }
                                 setInProduction(configParser.getBoolean(name, z));
                                 break;
-                            case 20:
+                            case HeatmapTileProvider.DEFAULT_RADIUS /* 20 */:
                                 setAnalyticsEnabled(configParser.getBoolean(name, this.analyticsEnabled));
                                 break;
                             case 21:
@@ -919,7 +922,7 @@ public class AirshipConfigOptions {
                             case 25:
                                 setDevelopmentLogPrivacyLevel(AirshipConfigOptions.parseLogPrivacyLevel(configParser.getString(name)));
                                 break;
-                            case 26:
+                            case RuntimeVersion.MINOR /* 26 */:
                                 setProductionLogPrivacyLevel(AirshipConfigOptions.parseLogPrivacyLevel(configParser.getString(name)));
                                 break;
                             case 27:
@@ -946,16 +949,16 @@ public class AirshipConfigOptions {
                             case 34:
                                 setNotificationChannel(configParser.getString(name));
                                 break;
-                            case 35:
+                            case InputImage.IMAGE_FORMAT_YUV_420_888 /* 35 */:
                             case 36:
                             case 37:
-                                UALog.m1744e("Support for Sender ID override has been removed. Configure a FirebaseApp and use fcmFirebaseAppName instead.", new Object[0]);
+                                UALog.e("Support for Sender ID override has been removed. Configure a FirebaseApp and use fcmFirebaseAppName instead.", new Object[0]);
                                 break;
                             case 38:
                                 setFcmFirebaseAppName(configParser.getString(name));
                                 break;
                             case 39:
-                                UALog.m1744e("Parameter enableUrlWhitelisting has been removed. See urlAllowListScopeJavaScriptBridge and urlAllowListScopeOpen instead.", new Object[0]);
+                                UALog.e("Parameter enableUrlWhitelisting has been removed. See urlAllowListScopeJavaScriptBridge and urlAllowListScopeOpen instead.", new Object[0]);
                                 break;
                             case 40:
                                 String string = configParser.getString(name);
@@ -1005,7 +1008,7 @@ public class AirshipConfigOptions {
                         }
                     }
                 } catch (Exception e) {
-                    UALog.m1746e(e, "Unable to set config field '%s' due to invalid configuration value.", configParser.getName(i2));
+                    UALog.e(e, "Unable to set config field '%s' due to invalid configuration value.", configParser.getName(i2));
                 }
             }
             if (this.inProduction == null) {
@@ -1017,7 +1020,7 @@ public class AirshipConfigOptions {
             try {
                 return PrivacyManager.Feature.fromJson(JsonValue.wrap(strArr));
             } catch (Exception e) {
-                UALog.m1746e(e, "Failed to parse features array " + String.join(",", strArr), new Object[0]);
+                UALog.e(e, "Failed to parse features array " + String.join(",", strArr), new Object[0]);
                 return PrivacyManager.Feature.NONE;
             }
         }
@@ -1161,7 +1164,7 @@ public class AirshipConfigOptions {
             try {
                 this.inProduction = Boolean.valueOf(!((Boolean) Class.forName(context.getPackageName() + ".BuildConfig").getField("DEBUG").get(null)).booleanValue());
             } catch (Exception unused) {
-                UALog.m1754w("AirshipConfigOptions - Unable to determine the build mode. Defaulting to debug.", new Object[0]);
+                UALog.w("AirshipConfigOptions - Unable to determine the build mode. Defaulting to debug.", new Object[0]);
                 this.inProduction = Boolean.FALSE;
             }
             return this;
@@ -1320,14 +1323,14 @@ public class AirshipConfigOptions {
             }
             String str = this.productionAppKey;
             if (str != null && str.equals(this.developmentAppKey)) {
-                UALog.m1754w("Production App Key matches Development App Key", new Object[0]);
+                UALog.w("Production App Key matches Development App Key", new Object[0]);
             }
             String str2 = this.productionAppSecret;
             if (str2 != null && str2.equals(this.developmentAppSecret)) {
-                UALog.m1754w("Production App Secret matches Development App Secret", new Object[0]);
+                UALog.w("Production App Secret matches Development App Secret", new Object[0]);
             }
             if (this.dataCollectionOptInEnabled) {
-                UALog.m1754w("dataCollectionOptInEnabled is deprecated. Use enabledFeatures instead.", new Object[0]);
+                UALog.w("dataCollectionOptInEnabled is deprecated. Use enabledFeatures instead.", new Object[0]);
                 if (this.enabledFeatures == PrivacyManager.Feature.ALL) {
                     this.enabledFeatures = PrivacyManager.Feature.NONE;
                 }

@@ -7,7 +7,7 @@ import com.airbnb.lottie.network.LottieNetworkCacheProvider;
 import com.airbnb.lottie.network.LottieNetworkFetcher;
 import java.io.File;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class LottieConfig {
     final LottieNetworkCacheProvider cacheProvider;
     final AsyncUpdates defaultAsyncUpdates;

@@ -19,7 +19,7 @@ import java.lang.reflect.Array;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "ActivityRecognitionResultCreator")
 @SafeParcelable.Reserved({1000})
 public class ActivityRecognitionResult extends AbstractSafeParcelable implements ReflectedParcelable {
@@ -203,7 +203,7 @@ public class ActivityRecognitionResult extends AbstractSafeParcelable implements
 
     @ShowFirstParty
     @SafeParcelable.Constructor
-    public ActivityRecognitionResult(@NonNull @SafeParcelable.Param(m1452id = 1) List list, @SafeParcelable.Param(m1452id = 2) long j, @SafeParcelable.Param(m1452id = 3) long j2, @SafeParcelable.Param(m1452id = 4) int i, @Nullable @SafeParcelable.Param(m1452id = 5) Bundle bundle) {
+    public ActivityRecognitionResult(@NonNull @SafeParcelable.Param(id = 1) List list, @SafeParcelable.Param(id = 2) long j, @SafeParcelable.Param(id = 3) long j2, @SafeParcelable.Param(id = 4) int i, @Nullable @SafeParcelable.Param(id = 5) Bundle bundle) {
         Preconditions.checkArgument((list == null || list.isEmpty()) ? false : true, "Must have at least 1 detected activity");
         Preconditions.checkArgument(j > 0 && j2 > 0, "Must set times");
         this.zza = list;

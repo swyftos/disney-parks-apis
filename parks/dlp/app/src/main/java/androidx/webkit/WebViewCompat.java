@@ -36,9 +36,9 @@ import java.util.Set;
 import java.util.concurrent.Executor;
 import org.chromium.support_lib_boundary.WebViewProviderBoundaryInterface;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class WebViewCompat {
-    private static final Uri WILDCARD_URI = Uri.parse("*");
+    private static final Uri WILDCARD_URI = Uri.parse(ProxyConfig.MATCH_ALL_SCHEMES);
     private static final Uri EMPTY_URI = Uri.parse("");
 
     public interface VisualStateCallback {
@@ -52,11 +52,11 @@ public class WebViewCompat {
     }
 
     public static void postVisualStateCallback(@NonNull WebView webView, long j, @NonNull VisualStateCallback visualStateCallback) {
-        ApiFeature.C1589M c1589m = WebViewFeatureInternal.VISUAL_STATE_CALLBACK;
-        if (c1589m.isSupportedByFramework()) {
+        ApiFeature.M m = WebViewFeatureInternal.VISUAL_STATE_CALLBACK;
+        if (m.isSupportedByFramework()) {
             ApiHelperForM.postVisualStateCallback(webView, j, visualStateCallback);
         } else {
-            if (c1589m.isSupportedByWebView()) {
+            if (m.isSupportedByWebView()) {
                 checkThread(webView);
                 getProvider(webView).insertVisualStateCallback(j, visualStateCallback);
                 return;
@@ -144,11 +144,11 @@ public class WebViewCompat {
 
     @NonNull
     public static WebMessagePortCompat[] createWebMessageChannel(@NonNull WebView webView) {
-        ApiFeature.C1589M c1589m = WebViewFeatureInternal.CREATE_WEB_MESSAGE_CHANNEL;
-        if (c1589m.isSupportedByFramework()) {
+        ApiFeature.M m = WebViewFeatureInternal.CREATE_WEB_MESSAGE_CHANNEL;
+        if (m.isSupportedByFramework()) {
             return WebMessagePortImpl.portsToCompat(ApiHelperForM.createWebMessageChannel(webView));
         }
-        if (c1589m.isSupportedByWebView()) {
+        if (m.isSupportedByWebView()) {
             return getProvider(webView).createWebMessageChannel();
         }
         throw WebViewFeatureInternal.getUnsupportedOperationException();
@@ -158,11 +158,11 @@ public class WebViewCompat {
         if (WILDCARD_URI.equals(uri)) {
             uri = EMPTY_URI;
         }
-        ApiFeature.C1589M c1589m = WebViewFeatureInternal.POST_WEB_MESSAGE;
-        if (c1589m.isSupportedByFramework() && webMessageCompat.getType() == 0) {
+        ApiFeature.M m = WebViewFeatureInternal.POST_WEB_MESSAGE;
+        if (m.isSupportedByFramework() && webMessageCompat.getType() == 0) {
             ApiHelperForM.postWebMessage(webView, WebMessagePortImpl.compatToFrameworkMessage(webMessageCompat), uri);
         } else {
-            if (c1589m.isSupportedByWebView() && WebMessageAdapter.isMessagePayloadTypeSupportedByWebView(webMessageCompat.getType())) {
+            if (m.isSupportedByWebView() && WebMessageAdapter.isMessagePayloadTypeSupportedByWebView(webMessageCompat.getType())) {
                 getProvider(webView).postWebMessage(webMessageCompat, uri);
                 return;
             }
@@ -196,11 +196,11 @@ public class WebViewCompat {
 
     @NonNull
     public static WebViewClient getWebViewClient(@NonNull WebView webView) {
-        ApiFeature.C1591O c1591o = WebViewFeatureInternal.GET_WEB_VIEW_CLIENT;
-        if (c1591o.isSupportedByFramework()) {
+        ApiFeature.O o = WebViewFeatureInternal.GET_WEB_VIEW_CLIENT;
+        if (o.isSupportedByFramework()) {
             return ApiHelperForO.getWebViewClient(webView);
         }
-        if (c1591o.isSupportedByWebView()) {
+        if (o.isSupportedByWebView()) {
             return getProvider(webView).getWebViewClient();
         }
         throw WebViewFeatureInternal.getUnsupportedOperationException();
@@ -208,11 +208,11 @@ public class WebViewCompat {
 
     @Nullable
     public static WebChromeClient getWebChromeClient(@NonNull WebView webView) {
-        ApiFeature.C1591O c1591o = WebViewFeatureInternal.GET_WEB_CHROME_CLIENT;
-        if (c1591o.isSupportedByFramework()) {
+        ApiFeature.O o = WebViewFeatureInternal.GET_WEB_CHROME_CLIENT;
+        if (o.isSupportedByFramework()) {
             return ApiHelperForO.getWebChromeClient(webView);
         }
-        if (c1591o.isSupportedByWebView()) {
+        if (o.isSupportedByWebView()) {
             return getProvider(webView).getWebChromeClient();
         }
         throw WebViewFeatureInternal.getUnsupportedOperationException();
@@ -220,15 +220,15 @@ public class WebViewCompat {
 
     @Nullable
     public static WebViewRenderProcess getWebViewRenderProcess(@NonNull WebView webView) {
-        ApiFeature.C1593Q c1593q = WebViewFeatureInternal.GET_WEB_VIEW_RENDERER;
-        if (c1593q.isSupportedByFramework()) {
+        ApiFeature.Q q = WebViewFeatureInternal.GET_WEB_VIEW_RENDERER;
+        if (q.isSupportedByFramework()) {
             android.webkit.WebViewRenderProcess webViewRenderProcess = ApiHelperForQ.getWebViewRenderProcess(webView);
             if (webViewRenderProcess != null) {
                 return WebViewRenderProcessImpl.forFrameworkObject(webViewRenderProcess);
             }
             return null;
         }
-        if (c1593q.isSupportedByWebView()) {
+        if (q.isSupportedByWebView()) {
             return getProvider(webView).getWebViewRenderProcess();
         }
         throw WebViewFeatureInternal.getUnsupportedOperationException();
@@ -236,11 +236,11 @@ public class WebViewCompat {
 
     @SuppressLint({"LambdaLast"})
     public static void setWebViewRenderProcessClient(@NonNull WebView webView, @NonNull Executor executor, @NonNull WebViewRenderProcessClient webViewRenderProcessClient) {
-        ApiFeature.C1593Q c1593q = WebViewFeatureInternal.WEB_VIEW_RENDERER_CLIENT_BASIC_USAGE;
-        if (c1593q.isSupportedByFramework()) {
+        ApiFeature.Q q = WebViewFeatureInternal.WEB_VIEW_RENDERER_CLIENT_BASIC_USAGE;
+        if (q.isSupportedByFramework()) {
             ApiHelperForQ.setWebViewRenderProcessClient(webView, executor, webViewRenderProcessClient);
         } else {
-            if (c1593q.isSupportedByWebView()) {
+            if (q.isSupportedByWebView()) {
                 getProvider(webView).setWebViewRenderProcessClient(executor, webViewRenderProcessClient);
                 return;
             }
@@ -249,11 +249,11 @@ public class WebViewCompat {
     }
 
     public static void setWebViewRenderProcessClient(@NonNull WebView webView, @Nullable WebViewRenderProcessClient webViewRenderProcessClient) {
-        ApiFeature.C1593Q c1593q = WebViewFeatureInternal.WEB_VIEW_RENDERER_CLIENT_BASIC_USAGE;
-        if (c1593q.isSupportedByFramework()) {
+        ApiFeature.Q q = WebViewFeatureInternal.WEB_VIEW_RENDERER_CLIENT_BASIC_USAGE;
+        if (q.isSupportedByFramework()) {
             ApiHelperForQ.setWebViewRenderProcessClient(webView, webViewRenderProcessClient);
         } else {
-            if (c1593q.isSupportedByWebView()) {
+            if (q.isSupportedByWebView()) {
                 getProvider(webView).setWebViewRenderProcessClient(null, webViewRenderProcessClient);
                 return;
             }
@@ -263,15 +263,15 @@ public class WebViewCompat {
 
     @Nullable
     public static WebViewRenderProcessClient getWebViewRenderProcessClient(@NonNull WebView webView) {
-        ApiFeature.C1593Q c1593q = WebViewFeatureInternal.WEB_VIEW_RENDERER_CLIENT_BASIC_USAGE;
-        if (c1593q.isSupportedByFramework()) {
+        ApiFeature.Q q = WebViewFeatureInternal.WEB_VIEW_RENDERER_CLIENT_BASIC_USAGE;
+        if (q.isSupportedByFramework()) {
             android.webkit.WebViewRenderProcessClient webViewRenderProcessClient = ApiHelperForQ.getWebViewRenderProcessClient(webView);
             if (webViewRenderProcessClient == null || !(webViewRenderProcessClient instanceof WebViewRenderProcessClientFrameworkAdapter)) {
                 return null;
             }
             return ((WebViewRenderProcessClientFrameworkAdapter) webViewRenderProcessClient).getFrameworkRenderProcessClient();
         }
-        if (c1593q.isSupportedByWebView()) {
+        if (q.isSupportedByWebView()) {
             return getProvider(webView).getWebViewRenderProcessClient();
         }
         throw WebViewFeatureInternal.getUnsupportedOperationException();

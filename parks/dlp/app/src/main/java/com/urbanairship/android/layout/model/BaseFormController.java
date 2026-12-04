@@ -1,8 +1,6 @@
 package com.urbanairship.android.layout.model;
 
 import android.view.View;
-import androidx.exifinterface.media.ExifInterface;
-import com.dlp.BluetoothManager;
 import com.urbanairship.UALog;
 import com.urbanairship.analytics.CustomEvent;
 import com.urbanairship.android.layout.environment.LayoutEvent;
@@ -20,11 +18,13 @@ import com.urbanairship.android.layout.reporting.ThomasFormField;
 import java.util.List;
 import kotlin.KotlinNothingValueException;
 import kotlin.Metadata;
+import kotlin.NoWhenBranchMatchedException;
 import kotlin.Pair;
 import kotlin.ResultKt;
 import kotlin.TuplesKt;
 import kotlin.Unit;
 import kotlin.coroutines.Continuation;
+import kotlin.coroutines.CoroutineContext;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.Boxing;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
@@ -34,9 +34,10 @@ import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.SourceDebugExtension;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
+import kotlinx.coroutines.CoroutineStart;
 import kotlinx.coroutines.flow.Flow;
 import kotlinx.coroutines.flow.FlowCollector;
 import kotlinx.coroutines.flow.FlowKt;
@@ -44,8 +45,8 @@ import kotlinx.coroutines.flow.StateFlow;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000^\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0005\b \u0018\u0000*\b\b\u0000\u0010\u0001*\u00020\u0002*\b\b\u0001\u0010\u0003*\u00020\u00042\u0014\u0012\u0004\u0012\u0002H\u0001\u0012\u0004\u0012\u0002H\u0003\u0012\u0004\u0012\u00020\u00060\u0005B?\u0012\u0006\u0010\u0007\u001a\u00028\u0001\u0012\u0006\u0010\b\u001a\u00020\t\u0012\b\u0010\n\u001a\u0004\u0018\u00010\t\u0012\u000e\u0010\u000b\u001a\n\u0012\u0004\u0012\u00020\r\u0018\u00010\f\u0012\u0006\u0010\u000e\u001a\u00020\u000f\u0012\u0006\u0010\u0010\u001a\u00020\u0011¢\u0006\u0002\u0010\u0012J\u0010\u0010\u0019\u001a\u00020\u001a2\u0006\u0010\u001b\u001a\u00020\u001cH&J\u0010\u0010\u001d\u001a\u00020\u001e2\u0006\u0010\u001b\u001a\u00020\u001cH\u0002J\u0010\u0010\u001f\u001a\u00020\u001e2\u0006\u0010\u001b\u001a\u00020\rH\u0002J\b\u0010 \u001a\u00020\u001eH\u0002J\b\u0010!\u001a\u00020\u001eH\u0002J\b\u0010\"\u001a\u00020\u001eH\u0002R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\u000b\u001a\n\u0012\u0004\u0012\u00020\r\u0018\u00010\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\n\u001a\u0004\u0018\u00010\tX\u0082\u0004¢\u0006\u0002\n\u0000R\"\u0010\u0015\u001a\u0012\u0012\u0002\b\u0003\u0012\u0002\b\u0003\u0012\u0002\b\u00030\u0005j\u0002`\u0016X¦\u0004¢\u0006\u0006\u001a\u0004\b\u0017\u0010\u0018¨\u0006#"}, m1836d2 = {"Lcom/urbanairship/android/layout/model/BaseFormController;", ExifInterface.GPS_DIRECTION_TRUE, "Landroid/view/View;", "I", "Lcom/urbanairship/android/layout/info/FormInfo;", "Lcom/urbanairship/android/layout/model/BaseModel;", "Lcom/urbanairship/android/layout/model/BaseModel$Listener;", "viewInfo", "formState", "Lcom/urbanairship/android/layout/environment/ThomasForm;", "parentFormState", "pagerState", "Lcom/urbanairship/android/layout/environment/SharedState;", "Lcom/urbanairship/android/layout/environment/State$Pager;", "environment", "Lcom/urbanairship/android/layout/environment/ModelEnvironment;", CustomEvent.PROPERTIES, "Lcom/urbanairship/android/layout/model/ModelProperties;", "(Lcom/urbanairship/android/layout/info/FormInfo;Lcom/urbanairship/android/layout/environment/ThomasForm;Lcom/urbanairship/android/layout/environment/ThomasForm;Lcom/urbanairship/android/layout/environment/SharedState;Lcom/urbanairship/android/layout/environment/ModelEnvironment;Lcom/urbanairship/android/layout/model/ModelProperties;)V", "isChildForm", "", "view", "Lcom/urbanairship/android/layout/model/AnyModel;", "getView", "()Lcom/urbanairship/android/layout/model/BaseModel;", "buildFormData", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$BaseForm;", BluetoothManager.BLE_STATUS_PARAM, "Lcom/urbanairship/android/layout/environment/State$Form;", "handleFormUpdate", "", "handlePagerScroll", "initChildForm", "initParentForm", "wireFormValidation", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
+@Metadata(d1 = {"\u0000^\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0005\b \u0018\u0000*\b\b\u0000\u0010\u0001*\u00020\u0002*\b\b\u0001\u0010\u0003*\u00020\u00042\u0014\u0012\u0004\u0012\u0002H\u0001\u0012\u0004\u0012\u0002H\u0003\u0012\u0004\u0012\u00020\u00060\u0005B?\u0012\u0006\u0010\u0007\u001a\u00028\u0001\u0012\u0006\u0010\b\u001a\u00020\t\u0012\b\u0010\n\u001a\u0004\u0018\u00010\t\u0012\u000e\u0010\u000b\u001a\n\u0012\u0004\u0012\u00020\r\u0018\u00010\f\u0012\u0006\u0010\u000e\u001a\u00020\u000f\u0012\u0006\u0010\u0010\u001a\u00020\u0011¢\u0006\u0002\u0010\u0012J\u0010\u0010\u0019\u001a\u00020\u001a2\u0006\u0010\u001b\u001a\u00020\u001cH&J\u0010\u0010\u001d\u001a\u00020\u001e2\u0006\u0010\u001b\u001a\u00020\u001cH\u0002J\u0010\u0010\u001f\u001a\u00020\u001e2\u0006\u0010\u001b\u001a\u00020\rH\u0002J\b\u0010 \u001a\u00020\u001eH\u0002J\b\u0010!\u001a\u00020\u001eH\u0002J\b\u0010\"\u001a\u00020\u001eH\u0002R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\u000b\u001a\n\u0012\u0004\u0012\u00020\r\u0018\u00010\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\n\u001a\u0004\u0018\u00010\tX\u0082\u0004¢\u0006\u0002\n\u0000R\"\u0010\u0015\u001a\u0012\u0012\u0002\b\u0003\u0012\u0002\b\u0003\u0012\u0002\b\u00030\u0005j\u0002`\u0016X¦\u0004¢\u0006\u0006\u001a\u0004\b\u0017\u0010\u0018¨\u0006#"}, d2 = {"Lcom/urbanairship/android/layout/model/BaseFormController;", "T", "Landroid/view/View;", "I", "Lcom/urbanairship/android/layout/info/FormInfo;", "Lcom/urbanairship/android/layout/model/BaseModel;", "Lcom/urbanairship/android/layout/model/BaseModel$Listener;", "viewInfo", "formState", "Lcom/urbanairship/android/layout/environment/ThomasForm;", "parentFormState", "pagerState", "Lcom/urbanairship/android/layout/environment/SharedState;", "Lcom/urbanairship/android/layout/environment/State$Pager;", "environment", "Lcom/urbanairship/android/layout/environment/ModelEnvironment;", CustomEvent.PROPERTIES, "Lcom/urbanairship/android/layout/model/ModelProperties;", "(Lcom/urbanairship/android/layout/info/FormInfo;Lcom/urbanairship/android/layout/environment/ThomasForm;Lcom/urbanairship/android/layout/environment/ThomasForm;Lcom/urbanairship/android/layout/environment/SharedState;Lcom/urbanairship/android/layout/environment/ModelEnvironment;Lcom/urbanairship/android/layout/model/ModelProperties;)V", "isChildForm", "", "view", "Lcom/urbanairship/android/layout/model/AnyModel;", "getView", "()Lcom/urbanairship/android/layout/model/BaseModel;", "buildFormData", "Lcom/urbanairship/android/layout/reporting/ThomasFormField$BaseForm;", "state", "Lcom/urbanairship/android/layout/environment/State$Form;", "handleFormUpdate", "", "handlePagerScroll", "initChildForm", "initParentForm", "wireFormValidation", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nBaseFormController.kt\nKotlin\n*S Kotlin\n*F\n+ 1 BaseFormController.kt\ncom/urbanairship/android/layout/model/BaseFormController\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,221:1\n1#2:222\n*E\n"})
 public abstract class BaseFormController<T extends View, I extends FormInfo> extends BaseModel<T, I, BaseModel.Listener> {
     private final ThomasForm formState;
@@ -60,67 +61,62 @@ public abstract class BaseFormController<T extends View, I extends FormInfo> ext
     public abstract BaseModel<?, ?, ?> getView();
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public BaseFormController(@NotNull I viewInfo, @NotNull ThomasForm formState, @Nullable ThomasForm thomasForm, @Nullable SharedState<State.Pager> sharedState, @NotNull ModelEnvironment environment, @NotNull ModelProperties properties) {
-        super(viewInfo, environment, properties, null, 8, null);
-        Intrinsics.checkNotNullParameter(viewInfo, "viewInfo");
-        Intrinsics.checkNotNullParameter(formState, "formState");
-        Intrinsics.checkNotNullParameter(environment, "environment");
-        Intrinsics.checkNotNullParameter(properties, "properties");
-        this.formState = formState;
-        this.parentFormState = thomasForm;
+    public BaseFormController(@NotNull I i, @NotNull ThomasForm thomasForm, @Nullable ThomasForm thomasForm2, @Nullable SharedState<State.Pager> sharedState, @NotNull ModelEnvironment modelEnvironment, @NotNull ModelProperties modelProperties) {
+        super(i, modelEnvironment, modelProperties, null, 8, null);
+        Intrinsics.checkNotNullParameter(i, "viewInfo");
+        Intrinsics.checkNotNullParameter(thomasForm, "formState");
+        Intrinsics.checkNotNullParameter(modelEnvironment, "environment");
+        Intrinsics.checkNotNullParameter(modelProperties, CustomEvent.PROPERTIES);
+        this.formState = thomasForm;
+        this.parentFormState = thomasForm2;
         this.pagerState = sharedState;
-        boolean z = viewInfo.getSubmitBehavior() == null;
+        boolean z = i.getSubmitBehavior() == null;
         this.isChildForm = z;
         if (z) {
             initChildForm();
         } else {
             initParentForm();
         }
-        List<EnableBehaviorType> formEnabled = viewInfo.getFormEnabled();
+        List<EnableBehaviorType> formEnabled = i.getFormEnabled();
         if (formEnabled != null) {
             if (EnableBehaviorTypeKt.getHasPagerBehaviors(formEnabled)) {
-                if (sharedState != null) {
-                    BuildersKt__Builders_commonKt.launch$default(getModelScope(), null, null, new BaseFormController$1$2(this, null), 3, null);
-                } else {
+                if (sharedState == null) {
                     throw new IllegalStateException("Pager state is required for Forms with pager enable behaviors!");
                 }
+                BuildersKt.launch$default(getModelScope(), (CoroutineContext) null, (CoroutineStart) null, new BaseFormController$1$2(this, null), 3, (Object) null);
             }
             if (EnableBehaviorTypeKt.getHasFormBehaviors(formEnabled)) {
-                BuildersKt__Builders_commonKt.launch$default(getModelScope(), null, null, new BaseFormController$1$3(this, null), 3, null);
+                BuildersKt.launch$default(getModelScope(), (CoroutineContext) null, (CoroutineStart) null, new BaseFormController$1$3(this, null), 3, (Object) null);
             }
         }
         wireFormValidation();
     }
 
     private final void initChildForm() {
-        if (this.parentFormState != null) {
-            BuildersKt__Builders_commonKt.launch$default(getModelScope(), null, null, new C47322(null), 3, null);
-            BuildersKt__Builders_commonKt.launch$default(getModelScope(), null, null, new C47353(null), 3, null);
-            onFormInputDisplayed(new C47364(null));
-            return;
+        if (this.parentFormState == null) {
+            throw new IllegalStateException("Child form requires parent form state!");
         }
-        throw new IllegalStateException("Child form requires parent form state!");
+        BuildersKt.launch$default(getModelScope(), (CoroutineContext) null, (CoroutineStart) null, new AnonymousClass2(null), 3, (Object) null);
+        BuildersKt.launch$default(getModelScope(), (CoroutineContext) null, (CoroutineStart) null, new AnonymousClass3(null), 3, (Object) null);
+        onFormInputDisplayed(new AnonymousClass4(null));
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.android.layout.model.BaseFormController$initChildForm$2 */
-    static final class C47322 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: com.urbanairship.android.layout.model.BaseFormController$initChildForm$2, reason: invalid class name */
+    static final class AnonymousClass2 extends SuspendLambda implements Function2 {
         int label;
 
-        C47322(Continuation continuation) {
+        AnonymousClass2(Continuation continuation) {
             super(2, continuation);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            return new C47322(continuation);
+            return new AnonymousClass2(continuation);
         }
 
-        @Override // kotlin.jvm.functions.Function2
         public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-            return ((C47322) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return create(coroutineScope, continuation).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             int i = this.label;
@@ -130,14 +126,14 @@ public abstract class BaseFormController<T extends View, I extends FormInfo> ext
                 final Flow<Object> flow = new Flow<Object>() { // from class: com.urbanairship.android.layout.model.BaseFormController$initChildForm$2$invokeSuspend$$inlined$filterIsInstance$1
 
                     /* JADX INFO: renamed from: com.urbanairship.android.layout.model.BaseFormController$initChildForm$2$invokeSuspend$$inlined$filterIsInstance$1$2, reason: invalid class name */
-                    @Metadata(m1835d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\b\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\t"}, m1836d2 = {"<anonymous>", "", ExifInterface.GPS_DIRECTION_TRUE, "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$filter$$inlined$unsafeTransform$1$2", "kotlinx/coroutines/flow/FlowKt__TransformKt$filterIsInstance$$inlined$filter$1$2"}, m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+                    @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\b\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\t"}, d2 = {"<anonymous>", "", "T", "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$filter$$inlined$unsafeTransform$1$2", "kotlinx/coroutines/flow/FlowKt__TransformKt$filterIsInstance$$inlined$filter$1$2"}, k = 3, mv = {1, 9, 0}, xi = 48)
                     @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1\n+ 2 Transform.kt\nkotlinx/coroutines/flow/FlowKt__TransformKt\n*L\n1#1,218:1\n18#2:219\n32#2:220\n19#2:221\n*E\n"})
                     public static final class AnonymousClass2<T> implements FlowCollector {
                         final /* synthetic */ FlowCollector $this_unsafeFlow;
 
                         /* JADX INFO: renamed from: com.urbanairship.android.layout.model.BaseFormController$initChildForm$2$invokeSuspend$$inlined$filterIsInstance$1$2$1, reason: invalid class name */
-                        @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
-                        @DebugMetadata(m1844c = "com.urbanairship.android.layout.model.BaseFormController$initChildForm$2$invokeSuspend$$inlined$filterIsInstance$1$2", m1845f = "BaseFormController.kt", m1846i = {}, m1847l = {219}, m1848m = "emit", m1849n = {}, m1850s = {})
+                        @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
+                        @DebugMetadata(c = "com.urbanairship.android.layout.model.BaseFormController$initChildForm$2$invokeSuspend$$inlined$filterIsInstance$1$2", f = "BaseFormController.kt", i = {}, l = {219}, m = "emit", n = {}, s = {})
                         @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1$emit$1\n*L\n1#1,218:1\n*E\n"})
                         public static final class AnonymousClass1 extends ContinuationImpl {
                             int label;
@@ -147,7 +143,6 @@ public abstract class BaseFormController<T extends View, I extends FormInfo> ext
                                 super(continuation);
                             }
 
-                            @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
                             @Nullable
                             public final Object invokeSuspend(@NotNull Object obj) {
                                 this.result = obj;
@@ -161,7 +156,6 @@ public abstract class BaseFormController<T extends View, I extends FormInfo> ext
                         }
 
                         /* JADX WARN: Code duplicated, block: B:7:0x0013  */
-                        @Override // kotlinx.coroutines.flow.FlowCollector
                         @Nullable
                         public final Object emit(Object obj, @NotNull Continuation continuation) {
                             AnonymousClass1 anonymousClass1;
@@ -198,9 +192,8 @@ public abstract class BaseFormController<T extends View, I extends FormInfo> ext
                         }
                     }
 
-                    @Override // kotlinx.coroutines.flow.Flow
                     @Nullable
-                    public Object collect(@NotNull FlowCollector<? super Object> flowCollector, @NotNull Continuation continuation) {
+                    public Object collect(@NotNull FlowCollector flowCollector, @NotNull Continuation continuation) {
                         Object objCollect = layoutEvents.collect(new AnonymousClass2(flowCollector), continuation);
                         return objCollect == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objCollect : Unit.INSTANCE;
                     }
@@ -208,16 +201,16 @@ public abstract class BaseFormController<T extends View, I extends FormInfo> ext
                 final BaseFormController baseFormController = BaseFormController.this;
                 Flow flowDistinctUntilChanged = FlowKt.distinctUntilChanged(new Flow<Pair<? extends LayoutEvent.SubmitForm, ? extends Pair<? extends ReportingEvent.FormResult, ? extends com.urbanairship.android.layout.reporting.FormInfo>>>() { // from class: com.urbanairship.android.layout.model.BaseFormController$initChildForm$2$invokeSuspend$$inlined$map$1
 
-                    /* JADX INFO: renamed from: com.urbanairship.android.layout.model.BaseFormController$initChildForm$2$invokeSuspend$$inlined$map$1$2 */
-                    @Metadata(m1835d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\b"}, m1836d2 = {"<anonymous>", "", ExifInterface.GPS_DIRECTION_TRUE, "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$map$$inlined$unsafeTransform$1$2"}, m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+                    /* JADX INFO: renamed from: com.urbanairship.android.layout.model.BaseFormController$initChildForm$2$invokeSuspend$$inlined$map$1$2, reason: invalid class name */
+                    @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\b"}, d2 = {"<anonymous>", "", "T", "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$map$$inlined$unsafeTransform$1$2"}, k = 3, mv = {1, 9, 0}, xi = 48)
                     @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1\n+ 2 Transform.kt\nkotlinx/coroutines/flow/FlowKt__TransformKt\n+ 3 BaseFormController.kt\ncom/urbanairship/android/layout/model/BaseFormController$initChildForm$2\n*L\n1#1,218:1\n50#2:219\n86#3:220\n*E\n"})
-                    public static final class C47342<T> implements FlowCollector {
+                    public static final class AnonymousClass2<T> implements FlowCollector {
                         final /* synthetic */ FlowCollector $this_unsafeFlow;
                         final /* synthetic */ BaseFormController this$0;
 
                         /* JADX INFO: renamed from: com.urbanairship.android.layout.model.BaseFormController$initChildForm$2$invokeSuspend$$inlined$map$1$2$1, reason: invalid class name */
-                        @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
-                        @DebugMetadata(m1844c = "com.urbanairship.android.layout.model.BaseFormController$initChildForm$2$invokeSuspend$$inlined$map$1$2", m1845f = "BaseFormController.kt", m1846i = {}, m1847l = {220, 219}, m1848m = "emit", m1849n = {}, m1850s = {})
+                        @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
+                        @DebugMetadata(c = "com.urbanairship.android.layout.model.BaseFormController$initChildForm$2$invokeSuspend$$inlined$map$1$2", f = "BaseFormController.kt", i = {}, l = {220, 219}, m = "emit", n = {}, s = {})
                         @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1$emit$1\n*L\n1#1,218:1\n*E\n"})
                         public static final class AnonymousClass1 extends ContinuationImpl {
                             Object L$0;
@@ -229,24 +222,23 @@ public abstract class BaseFormController<T extends View, I extends FormInfo> ext
                                 super(continuation);
                             }
 
-                            @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
                             @Nullable
                             public final Object invokeSuspend(@NotNull Object obj) {
                                 this.result = obj;
                                 this.label |= Integer.MIN_VALUE;
-                                return C47342.this.emit(null, this);
+                                return AnonymousClass2.this.emit(null, this);
                             }
                         }
 
-                        public C47342(FlowCollector flowCollector, BaseFormController baseFormController) {
+                        public AnonymousClass2(FlowCollector flowCollector, BaseFormController baseFormController) {
                             this.$this_unsafeFlow = flowCollector;
                             this.this$0 = baseFormController;
                         }
 
+                        /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
                         /* JADX WARN: Code duplicated, block: B:7:0x0013  */
-                        @Override // kotlinx.coroutines.flow.FlowCollector
                         @Nullable
-                        public final Object emit(Object obj, @NotNull Continuation continuation) throws Throwable {
+                        public final Object emit(Object obj, @NotNull Continuation continuation) throws NoWhenBranchMatchedException {
                             AnonymousClass1 anonymousClass1;
                             LayoutEvent.SubmitForm submitForm;
                             FlowCollector flowCollector;
@@ -291,33 +283,31 @@ public abstract class BaseFormController<T extends View, I extends FormInfo> ext
                             obj2 = objPrepareSubmit;
                             submitForm = submitForm2;
                             flowCollector = flowCollector2;
-                            Pair pairM1842to = TuplesKt.m1842to(submitForm, obj2);
+                            Pair pair = TuplesKt.to(submitForm, obj2);
                             anonymousClass1.L$0 = null;
                             anonymousClass1.L$1 = null;
                             anonymousClass1.label = 2;
-                            if (flowCollector.emit(pairM1842to, anonymousClass1) == coroutine_suspended) {
+                            if (flowCollector.emit(pair, anonymousClass1) == coroutine_suspended) {
                                 return coroutine_suspended;
                             }
                             return Unit.INSTANCE;
                         }
                     }
 
-                    @Override // kotlinx.coroutines.flow.Flow
                     @Nullable
-                    public Object collect(@NotNull FlowCollector<? super Pair<? extends LayoutEvent.SubmitForm, ? extends Pair<? extends ReportingEvent.FormResult, ? extends com.urbanairship.android.layout.reporting.FormInfo>>> flowCollector, @NotNull Continuation continuation) {
-                        Object objCollect = flow.collect(new C47342(flowCollector, baseFormController), continuation);
+                    public Object collect(@NotNull FlowCollector flowCollector, @NotNull Continuation continuation) {
+                        Object objCollect = flow.collect(new AnonymousClass2(flowCollector, baseFormController), continuation);
                         return objCollect == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objCollect : Unit.INSTANCE;
                     }
                 });
-                AnonymousClass2 anonymousClass2 = new FlowCollector() { // from class: com.urbanairship.android.layout.model.BaseFormController.initChildForm.2.2
-                    @Override // kotlinx.coroutines.flow.FlowCollector
+                C00252 c00252 = new FlowCollector() { // from class: com.urbanairship.android.layout.model.BaseFormController.initChildForm.2.2
                     public final Object emit(Pair pair, Continuation continuation) {
                         Object objInvoke;
                         return (((Pair) pair.component2()) == null || (objInvoke = ((LayoutEvent.SubmitForm) pair.component1()).getOnSubmitted().invoke(continuation)) != IntrinsicsKt.getCOROUTINE_SUSPENDED()) ? Unit.INSTANCE : objInvoke;
                     }
                 };
                 this.label = 1;
-                if (flowDistinctUntilChanged.collect(anonymousClass2, this) == coroutine_suspended) {
+                if (flowDistinctUntilChanged.collect(c00252, this) == coroutine_suspended) {
                     return coroutine_suspended;
                 }
             } else {
@@ -330,34 +320,31 @@ public abstract class BaseFormController<T extends View, I extends FormInfo> ext
         }
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.android.layout.model.BaseFormController$initChildForm$3 */
-    static final class C47353 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: com.urbanairship.android.layout.model.BaseFormController$initChildForm$3, reason: invalid class name */
+    static final class AnonymousClass3 extends SuspendLambda implements Function2 {
         int label;
 
-        C47353(Continuation continuation) {
+        AnonymousClass3(Continuation continuation) {
             super(2, continuation);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            return new C47353(continuation);
+            return new AnonymousClass3(continuation);
         }
 
-        @Override // kotlin.jvm.functions.Function2
         public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-            return ((C47353) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return create(coroutineScope, continuation).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
-        public final Object invokeSuspend(Object obj) {
+        /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.KotlinNothingValueException */
+        public final Object invokeSuspend(Object obj) throws KotlinNothingValueException {
             Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             int i = this.label;
             if (i == 0) {
                 ResultKt.throwOnFailure(obj);
                 StateFlow<State.Form> formUpdates = BaseFormController.this.parentFormState.getFormUpdates();
                 final BaseFormController baseFormController = BaseFormController.this;
-                FlowCollector<? super State.Form> flowCollector = new FlowCollector() { // from class: com.urbanairship.android.layout.model.BaseFormController.initChildForm.3.1
-                    @Override // kotlinx.coroutines.flow.FlowCollector
+                FlowCollector flowCollector = new FlowCollector() { // from class: com.urbanairship.android.layout.model.BaseFormController.initChildForm.3.1
                     public final Object emit(State.Form form, Continuation continuation) {
                         baseFormController.formState.updateStatus(form.getStatus().isSubmitted() ? Boxing.boxBoolean(true) : null, form.isEnabled() ? null : Boxing.boxBoolean(false));
                         return Unit.INSTANCE;
@@ -377,33 +364,30 @@ public abstract class BaseFormController<T extends View, I extends FormInfo> ext
         }
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.android.layout.model.BaseFormController$initChildForm$4 */
-    static final class C47364 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: com.urbanairship.android.layout.model.BaseFormController$initChildForm$4, reason: invalid class name */
+    static final class AnonymousClass4 extends SuspendLambda implements Function2 {
         /* synthetic */ boolean Z$0;
         int label;
 
-        C47364(Continuation continuation) {
+        AnonymousClass4(Continuation continuation) {
             super(2, continuation);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            C47364 c47364 = new C47364(continuation);
-            c47364.Z$0 = ((Boolean) obj).booleanValue();
-            return c47364;
+            AnonymousClass4 anonymousClass4 = new AnonymousClass4(continuation);
+            anonymousClass4.Z$0 = ((Boolean) obj).booleanValue();
+            return anonymousClass4;
         }
 
-        @Override // kotlin.jvm.functions.Function2
         public /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
             return invoke(((Boolean) obj).booleanValue(), (Continuation) obj2);
         }
 
         public final Object invoke(boolean z, Continuation continuation) {
-            return ((C47364) create(Boolean.valueOf(z), continuation)).invokeSuspend(Unit.INSTANCE);
+            return create(Boolean.valueOf(z), continuation).invokeSuspend(Unit.INSTANCE);
         }
 
         /* JADX WARN: Multi-variable type inference failed */
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             IntrinsicsKt.getCOROUTINE_SUSPENDED();
             if (this.label == 0) {
@@ -415,25 +399,22 @@ public abstract class BaseFormController<T extends View, I extends FormInfo> ext
         }
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.android.layout.model.BaseFormController$initParentForm$1 */
-    static final class C47371 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: com.urbanairship.android.layout.model.BaseFormController$initParentForm$1, reason: invalid class name */
+    static final class AnonymousClass1 extends SuspendLambda implements Function2 {
         int label;
 
-        C47371(Continuation continuation) {
+        AnonymousClass1(Continuation continuation) {
             super(2, continuation);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            return new C47371(continuation);
+            return new AnonymousClass1(continuation);
         }
 
-        @Override // kotlin.jvm.functions.Function2
         public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-            return ((C47371) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return create(coroutineScope, continuation).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             int i = this.label;
@@ -443,14 +424,14 @@ public abstract class BaseFormController<T extends View, I extends FormInfo> ext
                 final Flow<Object> flow = new Flow<Object>() { // from class: com.urbanairship.android.layout.model.BaseFormController$initParentForm$1$invokeSuspend$$inlined$filterIsInstance$1
 
                     /* JADX INFO: renamed from: com.urbanairship.android.layout.model.BaseFormController$initParentForm$1$invokeSuspend$$inlined$filterIsInstance$1$2, reason: invalid class name */
-                    @Metadata(m1835d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\b\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\t"}, m1836d2 = {"<anonymous>", "", ExifInterface.GPS_DIRECTION_TRUE, "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$filter$$inlined$unsafeTransform$1$2", "kotlinx/coroutines/flow/FlowKt__TransformKt$filterIsInstance$$inlined$filter$1$2"}, m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+                    @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\b\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\t"}, d2 = {"<anonymous>", "", "T", "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$filter$$inlined$unsafeTransform$1$2", "kotlinx/coroutines/flow/FlowKt__TransformKt$filterIsInstance$$inlined$filter$1$2"}, k = 3, mv = {1, 9, 0}, xi = 48)
                     @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1\n+ 2 Transform.kt\nkotlinx/coroutines/flow/FlowKt__TransformKt\n*L\n1#1,218:1\n18#2:219\n32#2:220\n19#2:221\n*E\n"})
                     public static final class AnonymousClass2<T> implements FlowCollector {
                         final /* synthetic */ FlowCollector $this_unsafeFlow;
 
                         /* JADX INFO: renamed from: com.urbanairship.android.layout.model.BaseFormController$initParentForm$1$invokeSuspend$$inlined$filterIsInstance$1$2$1, reason: invalid class name */
-                        @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
-                        @DebugMetadata(m1844c = "com.urbanairship.android.layout.model.BaseFormController$initParentForm$1$invokeSuspend$$inlined$filterIsInstance$1$2", m1845f = "BaseFormController.kt", m1846i = {}, m1847l = {219}, m1848m = "emit", m1849n = {}, m1850s = {})
+                        @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
+                        @DebugMetadata(c = "com.urbanairship.android.layout.model.BaseFormController$initParentForm$1$invokeSuspend$$inlined$filterIsInstance$1$2", f = "BaseFormController.kt", i = {}, l = {219}, m = "emit", n = {}, s = {})
                         @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1$emit$1\n*L\n1#1,218:1\n*E\n"})
                         public static final class AnonymousClass1 extends ContinuationImpl {
                             int label;
@@ -460,7 +441,6 @@ public abstract class BaseFormController<T extends View, I extends FormInfo> ext
                                 super(continuation);
                             }
 
-                            @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
                             @Nullable
                             public final Object invokeSuspend(@NotNull Object obj) {
                                 this.result = obj;
@@ -474,7 +454,6 @@ public abstract class BaseFormController<T extends View, I extends FormInfo> ext
                         }
 
                         /* JADX WARN: Code duplicated, block: B:7:0x0013  */
-                        @Override // kotlinx.coroutines.flow.FlowCollector
                         @Nullable
                         public final Object emit(Object obj, @NotNull Continuation continuation) {
                             AnonymousClass1 anonymousClass1;
@@ -511,9 +490,8 @@ public abstract class BaseFormController<T extends View, I extends FormInfo> ext
                         }
                     }
 
-                    @Override // kotlinx.coroutines.flow.Flow
                     @Nullable
-                    public Object collect(@NotNull FlowCollector<? super Object> flowCollector, @NotNull Continuation continuation) {
+                    public Object collect(@NotNull FlowCollector flowCollector, @NotNull Continuation continuation) {
                         Object objCollect = layoutEvents.collect(new AnonymousClass2(flowCollector), continuation);
                         return objCollect == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objCollect : Unit.INSTANCE;
                     }
@@ -521,16 +499,16 @@ public abstract class BaseFormController<T extends View, I extends FormInfo> ext
                 final BaseFormController baseFormController = BaseFormController.this;
                 Flow flowDistinctUntilChanged = FlowKt.distinctUntilChanged(new Flow<Pair<? extends LayoutEvent.SubmitForm, ? extends Pair<? extends ReportingEvent.FormResult, ? extends com.urbanairship.android.layout.reporting.FormInfo>>>() { // from class: com.urbanairship.android.layout.model.BaseFormController$initParentForm$1$invokeSuspend$$inlined$map$1
 
-                    /* JADX INFO: renamed from: com.urbanairship.android.layout.model.BaseFormController$initParentForm$1$invokeSuspend$$inlined$map$1$2 */
-                    @Metadata(m1835d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\b"}, m1836d2 = {"<anonymous>", "", ExifInterface.GPS_DIRECTION_TRUE, "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$map$$inlined$unsafeTransform$1$2"}, m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+                    /* JADX INFO: renamed from: com.urbanairship.android.layout.model.BaseFormController$initParentForm$1$invokeSuspend$$inlined$map$1$2, reason: invalid class name */
+                    @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\b"}, d2 = {"<anonymous>", "", "T", "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$map$$inlined$unsafeTransform$1$2"}, k = 3, mv = {1, 9, 0}, xi = 48)
                     @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1\n+ 2 Transform.kt\nkotlinx/coroutines/flow/FlowKt__TransformKt\n+ 3 BaseFormController.kt\ncom/urbanairship/android/layout/model/BaseFormController$initParentForm$1\n*L\n1#1,218:1\n50#2:219\n119#3:220\n*E\n"})
-                    public static final class C47392<T> implements FlowCollector {
+                    public static final class AnonymousClass2<T> implements FlowCollector {
                         final /* synthetic */ FlowCollector $this_unsafeFlow;
                         final /* synthetic */ BaseFormController this$0;
 
                         /* JADX INFO: renamed from: com.urbanairship.android.layout.model.BaseFormController$initParentForm$1$invokeSuspend$$inlined$map$1$2$1, reason: invalid class name */
-                        @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
-                        @DebugMetadata(m1844c = "com.urbanairship.android.layout.model.BaseFormController$initParentForm$1$invokeSuspend$$inlined$map$1$2", m1845f = "BaseFormController.kt", m1846i = {}, m1847l = {220, 219}, m1848m = "emit", m1849n = {}, m1850s = {})
+                        @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
+                        @DebugMetadata(c = "com.urbanairship.android.layout.model.BaseFormController$initParentForm$1$invokeSuspend$$inlined$map$1$2", f = "BaseFormController.kt", i = {}, l = {220, 219}, m = "emit", n = {}, s = {})
                         @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1$emit$1\n*L\n1#1,218:1\n*E\n"})
                         public static final class AnonymousClass1 extends ContinuationImpl {
                             Object L$0;
@@ -542,24 +520,23 @@ public abstract class BaseFormController<T extends View, I extends FormInfo> ext
                                 super(continuation);
                             }
 
-                            @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
                             @Nullable
                             public final Object invokeSuspend(@NotNull Object obj) {
                                 this.result = obj;
                                 this.label |= Integer.MIN_VALUE;
-                                return C47392.this.emit(null, this);
+                                return AnonymousClass2.this.emit(null, this);
                             }
                         }
 
-                        public C47392(FlowCollector flowCollector, BaseFormController baseFormController) {
+                        public AnonymousClass2(FlowCollector flowCollector, BaseFormController baseFormController) {
                             this.$this_unsafeFlow = flowCollector;
                             this.this$0 = baseFormController;
                         }
 
+                        /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
                         /* JADX WARN: Code duplicated, block: B:7:0x0013  */
-                        @Override // kotlinx.coroutines.flow.FlowCollector
                         @Nullable
-                        public final Object emit(Object obj, @NotNull Continuation continuation) throws Throwable {
+                        public final Object emit(Object obj, @NotNull Continuation continuation) throws NoWhenBranchMatchedException {
                             AnonymousClass1 anonymousClass1;
                             LayoutEvent.SubmitForm submitForm;
                             FlowCollector flowCollector;
@@ -604,27 +581,25 @@ public abstract class BaseFormController<T extends View, I extends FormInfo> ext
                             obj2 = objPrepareSubmit;
                             submitForm = submitForm2;
                             flowCollector = flowCollector2;
-                            Pair pairM1842to = TuplesKt.m1842to(submitForm, obj2);
+                            Pair pair = TuplesKt.to(submitForm, obj2);
                             anonymousClass1.L$0 = null;
                             anonymousClass1.L$1 = null;
                             anonymousClass1.label = 2;
-                            if (flowCollector.emit(pairM1842to, anonymousClass1) == coroutine_suspended) {
+                            if (flowCollector.emit(pair, anonymousClass1) == coroutine_suspended) {
                                 return coroutine_suspended;
                             }
                             return Unit.INSTANCE;
                         }
                     }
 
-                    @Override // kotlinx.coroutines.flow.Flow
                     @Nullable
-                    public Object collect(@NotNull FlowCollector<? super Pair<? extends LayoutEvent.SubmitForm, ? extends Pair<? extends ReportingEvent.FormResult, ? extends com.urbanairship.android.layout.reporting.FormInfo>>> flowCollector, @NotNull Continuation continuation) {
-                        Object objCollect = flow.collect(new C47392(flowCollector, baseFormController), continuation);
+                    public Object collect(@NotNull FlowCollector flowCollector, @NotNull Continuation continuation) {
+                        Object objCollect = flow.collect(new AnonymousClass2(flowCollector, baseFormController), continuation);
                         return objCollect == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objCollect : Unit.INSTANCE;
                     }
                 });
                 final BaseFormController baseFormController2 = BaseFormController.this;
                 FlowCollector flowCollector = new FlowCollector() { // from class: com.urbanairship.android.layout.model.BaseFormController.initParentForm.1.2
-                    @Override // kotlinx.coroutines.flow.FlowCollector
                     public final Object emit(Pair pair, Continuation continuation) {
                         LayoutEvent.SubmitForm submitForm = (LayoutEvent.SubmitForm) pair.component1();
                         Pair pair2 = (Pair) pair.component2();
@@ -657,33 +632,31 @@ public abstract class BaseFormController<T extends View, I extends FormInfo> ext
     }
 
     private final void initParentForm() {
-        BuildersKt__Builders_commonKt.launch$default(getModelScope(), null, null, new C47371(null), 3, null);
-        BuildersKt__Builders_commonKt.launch$default(getModelScope(), null, null, new C47402(null), 3, null);
+        BuildersKt.launch$default(getModelScope(), (CoroutineContext) null, (CoroutineStart) null, new AnonymousClass1(null), 3, (Object) null);
+        BuildersKt.launch$default(getModelScope(), (CoroutineContext) null, (CoroutineStart) null, new C00852(null), 3, (Object) null);
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.android.layout.model.BaseFormController$initParentForm$2 */
-    static final class C47402 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: com.urbanairship.android.layout.model.BaseFormController$initParentForm$2, reason: invalid class name and case insensitive filesystem */
+    static final class C00852 extends SuspendLambda implements Function2 {
         private /* synthetic */ Object L$0;
         int label;
 
-        C47402(Continuation continuation) {
+        C00852(Continuation continuation) {
             super(2, continuation);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            C47402 c47402 = new C47402(continuation);
-            c47402.L$0 = obj;
-            return c47402;
+            C00852 c00852 = new C00852(continuation);
+            c00852.L$0 = obj;
+            return c00852;
         }
 
-        @Override // kotlin.jvm.functions.Function2
         public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-            return ((C47402) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return create(coroutineScope, continuation).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
-        public final Object invokeSuspend(Object obj) {
+        /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.KotlinNothingValueException */
+        public final Object invokeSuspend(Object obj) throws KotlinNothingValueException {
             Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             int i = this.label;
             if (i == 0) {
@@ -691,8 +664,7 @@ public abstract class BaseFormController<T extends View, I extends FormInfo> ext
                 final CoroutineScope coroutineScope = (CoroutineScope) this.L$0;
                 StateFlow<State.Form> formUpdates = BaseFormController.this.formState.getFormUpdates();
                 final BaseFormController baseFormController = BaseFormController.this;
-                FlowCollector<? super State.Form> flowCollector = new FlowCollector() { // from class: com.urbanairship.android.layout.model.BaseFormController.initParentForm.2.1
-                    @Override // kotlinx.coroutines.flow.FlowCollector
+                FlowCollector flowCollector = new FlowCollector() { // from class: com.urbanairship.android.layout.model.BaseFormController.initParentForm.2.1
                     public final Object emit(State.Form form, Continuation continuation) {
                         if (form.isDisplayReported()) {
                             return Unit.INSTANCE;
@@ -706,9 +678,9 @@ public abstract class BaseFormController<T extends View, I extends FormInfo> ext
                             Intrinsics.checkNotNullExpressionValue(formType, "getFormType(...)");
                             baseFormController2.report(new ReportingEvent.FormDisplay(new ReportingEvent.FormDisplayData(identifier, formType, formInfoReportingContext.getFormResponseType()), LayoutState.reportingContext$default(baseFormController.getLayoutState(), formInfoReportingContext, null, null, 6, null)));
                             baseFormController.formState.displayReported();
-                            CoroutineScopeKt.cancel$default(coroutineScope, "Successfully reported form display.", null, 2, null);
+                            CoroutineScopeKt.cancel$default(coroutineScope, "Successfully reported form display.", (Throwable) null, 2, (Object) null);
                         } else {
-                            UALog.m1751v("Skipped form display reporting! No inputs are currently displayed.", new Object[0]);
+                            UALog.v("Skipped form display reporting! No inputs are currently displayed.", new Object[0]);
                         }
                         return Unit.INSTANCE;
                     }
@@ -727,25 +699,22 @@ public abstract class BaseFormController<T extends View, I extends FormInfo> ext
         }
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.android.layout.model.BaseFormController$wireFormValidation$1 */
-    static final class C47411 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: com.urbanairship.android.layout.model.BaseFormController$wireFormValidation$1, reason: invalid class name and case insensitive filesystem */
+    static final class C00861 extends SuspendLambda implements Function2 {
         int label;
 
-        C47411(Continuation continuation) {
+        C00861(Continuation continuation) {
             super(2, continuation);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            return new C47411(continuation);
+            return new C00861(continuation);
         }
 
-        @Override // kotlin.jvm.functions.Function2
         public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-            return ((C47411) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return create(coroutineScope, continuation).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             int i = this.label;
@@ -755,14 +724,14 @@ public abstract class BaseFormController<T extends View, I extends FormInfo> ext
                 Flow<Object> flow = new Flow<Object>() { // from class: com.urbanairship.android.layout.model.BaseFormController$wireFormValidation$1$invokeSuspend$$inlined$filterIsInstance$1
 
                     /* JADX INFO: renamed from: com.urbanairship.android.layout.model.BaseFormController$wireFormValidation$1$invokeSuspend$$inlined$filterIsInstance$1$2, reason: invalid class name */
-                    @Metadata(m1835d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\b\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\t"}, m1836d2 = {"<anonymous>", "", ExifInterface.GPS_DIRECTION_TRUE, "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$filter$$inlined$unsafeTransform$1$2", "kotlinx/coroutines/flow/FlowKt__TransformKt$filterIsInstance$$inlined$filter$1$2"}, m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+                    @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\b\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\t"}, d2 = {"<anonymous>", "", "T", "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$filter$$inlined$unsafeTransform$1$2", "kotlinx/coroutines/flow/FlowKt__TransformKt$filterIsInstance$$inlined$filter$1$2"}, k = 3, mv = {1, 9, 0}, xi = 48)
                     @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1\n+ 2 Transform.kt\nkotlinx/coroutines/flow/FlowKt__TransformKt\n*L\n1#1,218:1\n18#2:219\n32#2:220\n19#2:221\n*E\n"})
                     public static final class AnonymousClass2<T> implements FlowCollector {
                         final /* synthetic */ FlowCollector $this_unsafeFlow;
 
                         /* JADX INFO: renamed from: com.urbanairship.android.layout.model.BaseFormController$wireFormValidation$1$invokeSuspend$$inlined$filterIsInstance$1$2$1, reason: invalid class name */
-                        @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
-                        @DebugMetadata(m1844c = "com.urbanairship.android.layout.model.BaseFormController$wireFormValidation$1$invokeSuspend$$inlined$filterIsInstance$1$2", m1845f = "BaseFormController.kt", m1846i = {}, m1847l = {219}, m1848m = "emit", m1849n = {}, m1850s = {})
+                        @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
+                        @DebugMetadata(c = "com.urbanairship.android.layout.model.BaseFormController$wireFormValidation$1$invokeSuspend$$inlined$filterIsInstance$1$2", f = "BaseFormController.kt", i = {}, l = {219}, m = "emit", n = {}, s = {})
                         @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1$emit$1\n*L\n1#1,218:1\n*E\n"})
                         public static final class AnonymousClass1 extends ContinuationImpl {
                             int label;
@@ -772,7 +741,6 @@ public abstract class BaseFormController<T extends View, I extends FormInfo> ext
                                 super(continuation);
                             }
 
-                            @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
                             @Nullable
                             public final Object invokeSuspend(@NotNull Object obj) {
                                 this.result = obj;
@@ -786,7 +754,6 @@ public abstract class BaseFormController<T extends View, I extends FormInfo> ext
                         }
 
                         /* JADX WARN: Code duplicated, block: B:7:0x0013  */
-                        @Override // kotlinx.coroutines.flow.FlowCollector
                         @Nullable
                         public final Object emit(Object obj, @NotNull Continuation continuation) {
                             AnonymousClass1 anonymousClass1;
@@ -823,16 +790,15 @@ public abstract class BaseFormController<T extends View, I extends FormInfo> ext
                         }
                     }
 
-                    @Override // kotlinx.coroutines.flow.Flow
                     @Nullable
-                    public Object collect(@NotNull FlowCollector<? super Object> flowCollector, @NotNull Continuation continuation) {
+                    public Object collect(@NotNull FlowCollector flowCollector, @NotNull Continuation continuation) {
                         Object objCollect = layoutEvents.collect(new AnonymousClass2(flowCollector), continuation);
                         return objCollect == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objCollect : Unit.INSTANCE;
                     }
                 };
-                AnonymousClass1 anonymousClass1 = new AnonymousClass1(BaseFormController.this);
+                C00261 c00261 = new C00261(BaseFormController.this);
                 this.label = 1;
-                if (flow.collect(anonymousClass1, this) == coroutine_suspended) {
+                if (flow.collect(c00261, this) == coroutine_suspended) {
                     return coroutine_suspended;
                 }
             } else {
@@ -844,17 +810,17 @@ public abstract class BaseFormController<T extends View, I extends FormInfo> ext
             return Unit.INSTANCE;
         }
 
-        /* JADX INFO: renamed from: com.urbanairship.android.layout.model.BaseFormController$wireFormValidation$1$1, reason: invalid class name */
-        static final class AnonymousClass1 implements FlowCollector {
+        /* JADX INFO: renamed from: com.urbanairship.android.layout.model.BaseFormController$wireFormValidation$1$1, reason: invalid class name and collision with other inner class name */
+        static final class C00261 implements FlowCollector {
             final /* synthetic */ BaseFormController this$0;
 
-            AnonymousClass1(BaseFormController baseFormController) {
+            C00261(BaseFormController baseFormController) {
                 this.this$0 = baseFormController;
             }
 
+            /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
             /* JADX WARN: Code duplicated, block: B:7:0x0013  */
-            @Override // kotlinx.coroutines.flow.FlowCollector
-            public final Object emit(LayoutEvent.ValidateForm validateForm, Continuation continuation) {
+            public final Object emit(LayoutEvent.ValidateForm validateForm, Continuation continuation) throws NoWhenBranchMatchedException {
                 BaseFormController$wireFormValidation$1$1$emit$1 baseFormController$wireFormValidation$1$1$emit$1;
                 if (continuation instanceof BaseFormController$wireFormValidation$1$1$emit$1) {
                     baseFormController$wireFormValidation$1$1$emit$1 = (BaseFormController$wireFormValidation$1$1$emit$1) continuation;
@@ -872,7 +838,7 @@ public abstract class BaseFormController<T extends View, I extends FormInfo> ext
                 int i2 = baseFormController$wireFormValidation$1$1$emit$1.label;
                 if (i2 == 0) {
                     ResultKt.throwOnFailure(objValidate);
-                    if (!this.this$0.formState.getFormUpdates().getValue().getIsSubmitted()) {
+                    if (!((State.Form) this.this$0.formState.getFormUpdates().getValue()).getIsSubmitted()) {
                         ThomasForm thomasForm = this.this$0.formState;
                         baseFormController$wireFormValidation$1$1$emit$1.L$0 = validateForm;
                         baseFormController$wireFormValidation$1$1$emit$1.label = 1;
@@ -910,7 +876,7 @@ public abstract class BaseFormController<T extends View, I extends FormInfo> ext
     }
 
     private final void wireFormValidation() {
-        BuildersKt__Builders_commonKt.launch$default(getModelScope(), null, null, new C47411(null), 3, null);
+        BuildersKt.launch$default(getModelScope(), (CoroutineContext) null, (CoroutineStart) null, new C00861(null), 3, (Object) null);
     }
 
     /* JADX INFO: Access modifiers changed from: private */

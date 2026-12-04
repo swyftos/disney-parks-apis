@@ -1,6 +1,6 @@
 package androidx.media3.exoplayer.source;
 
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.Format;
 import androidx.media3.common.MimeTypes;
 import androidx.media3.common.StreamKey;
@@ -15,7 +15,7 @@ import androidx.media3.exoplayer.trackselection.ExoTrackSelection;
 import java.io.IOException;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class ClippingMediaPeriod implements MediaPeriod, MediaPeriod.Callback {
     private MediaPeriod.Callback callback;
@@ -28,7 +28,7 @@ public final class ClippingMediaPeriod implements MediaPeriod, MediaPeriod.Callb
 
     public ClippingMediaPeriod(MediaPeriod mediaPeriod, boolean z, long j, long j2) {
         this.mediaPeriod = mediaPeriod;
-        this.pendingInitialDiscontinuityPositionUs = z ? j : C0740C.TIME_UNSET;
+        this.pendingInitialDiscontinuityPositionUs = z ? j : C.TIME_UNSET;
         this.startUs = j;
         this.endUs = j2;
     }
@@ -96,10 +96,10 @@ public final class ClippingMediaPeriod implements MediaPeriod, MediaPeriod.Callb
             if (j == j3 && shouldKeepInitialDiscontinuity(j3, exoTrackSelectionArr)) {
                 j2 = jSelectTracks;
             } else {
-                j2 = C0740C.TIME_UNSET;
+                j2 = C.TIME_UNSET;
             }
         } else {
-            j2 = C0740C.TIME_UNSET;
+            j2 = C.TIME_UNSET;
         }
         this.pendingInitialDiscontinuityPositionUs = j2;
         if (jSelectTracks != j) {
@@ -139,13 +139,13 @@ public final class ClippingMediaPeriod implements MediaPeriod, MediaPeriod.Callb
     public long readDiscontinuity() {
         if (isPendingInitialDiscontinuity()) {
             long j = this.pendingInitialDiscontinuityPositionUs;
-            this.pendingInitialDiscontinuityPositionUs = C0740C.TIME_UNSET;
+            this.pendingInitialDiscontinuityPositionUs = C.TIME_UNSET;
             long discontinuity = readDiscontinuity();
-            return discontinuity != C0740C.TIME_UNSET ? discontinuity : j;
+            return discontinuity != C.TIME_UNSET ? discontinuity : j;
         }
         long discontinuity2 = this.mediaPeriod.readDiscontinuity();
-        if (discontinuity2 == C0740C.TIME_UNSET) {
-            return C0740C.TIME_UNSET;
+        if (discontinuity2 == C.TIME_UNSET) {
+            return C.TIME_UNSET;
         }
         Assertions.checkState(discontinuity2 >= this.startUs);
         long j2 = this.endUs;
@@ -168,7 +168,7 @@ public final class ClippingMediaPeriod implements MediaPeriod, MediaPeriod.Callb
     /* JADX WARN: Code duplicated, block: B:16:0x0034  */
     @Override // androidx.media3.exoplayer.source.MediaPeriod
     public long seekToUs(long j) {
-        this.pendingInitialDiscontinuityPositionUs = C0740C.TIME_UNSET;
+        this.pendingInitialDiscontinuityPositionUs = C.TIME_UNSET;
         boolean z = false;
         for (ClippingSampleStream clippingSampleStream : this.sampleStreams) {
             if (clippingSampleStream != null) {
@@ -233,7 +233,7 @@ public final class ClippingMediaPeriod implements MediaPeriod, MediaPeriod.Callb
     }
 
     boolean isPendingInitialDiscontinuity() {
-        return this.pendingInitialDiscontinuityPositionUs != C0740C.TIME_UNSET;
+        return this.pendingInitialDiscontinuityPositionUs != C.TIME_UNSET;
     }
 
     private SeekParameters clipSeekParameters(long j, SeekParameters seekParameters) {

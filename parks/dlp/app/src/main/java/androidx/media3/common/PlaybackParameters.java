@@ -8,9 +8,8 @@ import androidx.camera.video.AudioStats;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class PlaybackParameters {
     public final float pitch;
     private final int scaledUsPerMs;
@@ -24,8 +23,8 @@ public final class PlaybackParameters {
     }
 
     public PlaybackParameters(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, fromInclusive = false) float f, @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, fromInclusive = false) float f2) {
-        Assertions.checkArgument(f > BitmapDescriptorFactory.HUE_RED);
-        Assertions.checkArgument(f2 > BitmapDescriptorFactory.HUE_RED);
+        Assertions.checkArgument(f > 0.0f);
+        Assertions.checkArgument(f2 > 0.0f);
         this.speed = f;
         this.pitch = f2;
         this.scaledUsPerMs = Math.round(f * 1000.0f);

@@ -6,8 +6,9 @@ import kotlin.Unit;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.jvm.internal.Ref;
+import org.bouncycastle.asn1.cmp.PKIFailureInfo;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class FlowKt__TransformKt$chunked$2$1 implements FlowCollector {
     final /* synthetic */ Ref.ObjectRef $result;
     final /* synthetic */ int $size;
@@ -20,20 +21,14 @@ final class FlowKt__TransformKt$chunked$2$1 implements FlowCollector {
     }
 
     /* JADX WARN: Code duplicated, block: B:7:0x0013  */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r6v5, types: [java.lang.Object, java.util.ArrayList] */
-    /* JADX WARN: Type inference failed for: r6v6, types: [T, java.util.ArrayList] */
-    /* JADX WARN: Type inference failed for: r6v7 */
-    /* JADX WARN: Type inference failed for: r6v8 */
     @Override // kotlinx.coroutines.flow.FlowCollector
     public final Object emit(Object obj, Continuation continuation) {
         FlowKt__TransformKt$chunked$2$1$emit$1 flowKt__TransformKt$chunked$2$1$emit$1;
-        ?? r6;
         if (continuation instanceof FlowKt__TransformKt$chunked$2$1$emit$1) {
             flowKt__TransformKt$chunked$2$1$emit$1 = (FlowKt__TransformKt$chunked$2$1$emit$1) continuation;
             int i = flowKt__TransformKt$chunked$2$1$emit$1.label;
-            if ((i & Integer.MIN_VALUE) != 0) {
-                flowKt__TransformKt$chunked$2$1$emit$1.label = i - Integer.MIN_VALUE;
+            if ((i & PKIFailureInfo.systemUnavail) != 0) {
+                flowKt__TransformKt$chunked$2$1$emit$1.label = i - PKIFailureInfo.systemUnavail;
             } else {
                 flowKt__TransformKt$chunked$2$1$emit$1 = new FlowKt__TransformKt$chunked$2$1$emit$1(this, continuation);
             }
@@ -47,18 +42,15 @@ final class FlowKt__TransformKt$chunked$2$1 implements FlowCollector {
             ResultKt.throwOnFailure(obj2);
             ArrayList arrayList = (ArrayList) this.$result.element;
             if (arrayList == null) {
-                r6 = arrayList;
-                ?? arrayList2 = new ArrayList(this.$size);
-                this.$result.element = arrayList2;
-                r6 = arrayList2;
+                arrayList = new ArrayList(this.$size);
+                this.$result.element = arrayList;
             }
-            r6 = arrayList;
-            r6.add(obj);
-            if (r6.size() == this.$size) {
+            arrayList.add(obj);
+            if (arrayList.size() == this.$size) {
                 FlowCollector flowCollector = this.$this_flow;
                 flowKt__TransformKt$chunked$2$1$emit$1.L$0 = this;
                 flowKt__TransformKt$chunked$2$1$emit$1.label = 1;
-                if (flowCollector.emit(r6, flowKt__TransformKt$chunked$2$1$emit$1) == coroutine_suspended) {
+                if (flowCollector.emit(arrayList, flowKt__TransformKt$chunked$2$1$emit$1) == coroutine_suspended) {
                     return coroutine_suspended;
                 }
             }

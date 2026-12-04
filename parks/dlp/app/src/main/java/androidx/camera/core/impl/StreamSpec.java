@@ -7,7 +7,7 @@ import androidx.annotation.Nullable;
 import androidx.camera.core.DynamicRange;
 import com.google.auto.value.AutoValue;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @AutoValue
 public abstract class StreamSpec {
     public static final Range<Integer> FRAME_RATE_RANGE_UNSPECIFIED = new Range<>(0, 0);

@@ -3,7 +3,7 @@ package androidx.emoji2.viewsintegration;
 import android.text.Editable;
 import androidx.emoji2.text.SpannableBuilder;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class EmojiEditableFactory extends Editable.Factory {
     private static final Object INSTANCE_LOCK = new Object();
     private static volatile Editable.Factory sInstance;

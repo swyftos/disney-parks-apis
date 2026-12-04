@@ -1,16 +1,15 @@
 package com.urbanairship.permission;
 
 import androidx.annotation.NonNull;
-import com.urbanairship.actions.EnableFeatureAction;
 import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonSerializable;
 import com.urbanairship.json.JsonValue;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public enum Permission implements JsonSerializable {
     DISPLAY_NOTIFICATIONS("display_notifications"),
-    LOCATION(EnableFeatureAction.FEATURE_LOCATION);
+    LOCATION("location");
 
     private final String value;
 

@@ -41,15 +41,13 @@ import org.bouncycastle.jcajce.util.JcaJceHelper;
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class BaseWrapCipher extends CipherSpi implements PBE {
     private Class[] availableSpecs;
     protected AlgorithmParameters engineParams;
     private boolean forWrapping;
     private final JcaJceHelper helper;
-
-    /* JADX INFO: renamed from: iv */
-    private byte[] f4646iv;
+    private byte[] iv;
     private int ivSize;
     protected int pbeHash;
     protected int pbeIvSize;
@@ -187,7 +185,7 @@ public abstract class BaseWrapCipher extends CipherSpi implements PBE {
 
     @Override // javax.crypto.CipherSpi
     protected byte[] engineGetIV() {
-        return Arrays.clone(this.f4646iv);
+        return Arrays.clone(this.iv);
     }
 
     @Override // javax.crypto.CipherSpi
@@ -202,7 +200,7 @@ public abstract class BaseWrapCipher extends CipherSpi implements PBE {
 
     @Override // javax.crypto.CipherSpi
     protected AlgorithmParameters engineGetParameters() {
-        if (this.engineParams == null && this.f4646iv != null) {
+        if (this.engineParams == null && this.iv != null) {
             String algorithmName = this.wrapEngine.getAlgorithmName();
             if (algorithmName.indexOf(47) >= 0) {
                 algorithmName = algorithmName.substring(0, algorithmName.indexOf(47));
@@ -210,7 +208,7 @@ public abstract class BaseWrapCipher extends CipherSpi implements PBE {
             try {
                 AlgorithmParameters algorithmParametersCreateParametersInstance = createParametersInstance(algorithmName);
                 this.engineParams = algorithmParametersCreateParametersInstance;
-                algorithmParametersCreateParametersInstance.init(new IvParameterSpec(this.f4646iv));
+                algorithmParametersCreateParametersInstance.init(new IvParameterSpec(this.iv));
             } catch (Exception e) {
                 throw new RuntimeException(e.toString());
             }
@@ -261,7 +259,7 @@ public abstract class BaseWrapCipher extends CipherSpi implements PBE {
         }
         if (algorithmParameterSpec instanceof IvParameterSpec) {
             byte[] iv = ((IvParameterSpec) algorithmParameterSpec).getIV();
-            this.f4646iv = iv;
+            this.iv = iv;
             keyParameter = new ParametersWithIV(keyParameter, iv);
         }
         if (algorithmParameterSpec instanceof GOST28147WrapParameterSpec) {
@@ -274,9 +272,9 @@ public abstract class BaseWrapCipher extends CipherSpi implements PBE {
         }
         if ((keyParameter instanceof KeyParameter) && (i2 = this.ivSize) != 0 && (i == 3 || i == 1)) {
             byte[] bArr = new byte[i2];
-            this.f4646iv = bArr;
+            this.iv = bArr;
             secureRandom.nextBytes(bArr);
-            keyParameter = new ParametersWithIV(keyParameter, this.f4646iv);
+            keyParameter = new ParametersWithIV(keyParameter, this.iv);
         }
         if (secureRandom != null) {
             keyParameter = new ParametersWithRandom(keyParameter, secureRandom);

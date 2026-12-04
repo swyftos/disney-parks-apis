@@ -6,8 +6,6 @@ import android.os.Parcelable;
 import android.util.AttributeSet;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.camera.video.AudioStats;
-import androidx.constraintlayout.core.motion.utils.TypedValues;
 import com.google.android.gms.common.internal.Objects;
 import com.google.android.gms.common.internal.Preconditions;
 import com.google.android.gms.common.internal.ReflectedParcelable;
@@ -16,7 +14,7 @@ import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 import com.google.android.gms.maps.GoogleMapOptions;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "CameraPositionCreator")
 @SafeParcelable.Reserved({1})
 public final class CameraPosition extends AbstractSafeParcelable implements ReflectedParcelable {
@@ -24,17 +22,17 @@ public final class CameraPosition extends AbstractSafeParcelable implements Refl
     @NonNull
     public static final Parcelable.Creator<CameraPosition> CREATOR = new zza();
 
-    @SafeParcelable.Field(m1451id = 5)
+    @SafeParcelable.Field(id = 5)
     public final float bearing;
 
     @NonNull
-    @SafeParcelable.Field(m1451id = 2)
+    @SafeParcelable.Field(id = 2)
     public final LatLng target;
 
-    @SafeParcelable.Field(m1451id = 4)
+    @SafeParcelable.Field(id = 4)
     public final float tilt;
 
-    @SafeParcelable.Field(m1451id = 3)
+    @SafeParcelable.Field(id = 3)
     public final float zoom;
 
     public static final class Builder {
@@ -85,7 +83,7 @@ public final class CameraPosition extends AbstractSafeParcelable implements Refl
     }
 
     @SafeParcelable.Constructor
-    public CameraPosition(@NonNull @SafeParcelable.Param(m1452id = 2) LatLng latLng, @SafeParcelable.Param(m1452id = 3) float f, @SafeParcelable.Param(m1452id = 4) float f2, @SafeParcelable.Param(m1452id = 5) float f3) {
+    public CameraPosition(@NonNull @SafeParcelable.Param(id = 2) LatLng latLng, @SafeParcelable.Param(id = 3) float f, @SafeParcelable.Param(id = 4) float f2, @SafeParcelable.Param(id = 5) float f3) {
         Preconditions.checkNotNull(latLng, "camera target must not be null.");
         boolean z = false;
         if (f2 >= BitmapDescriptorFactory.HUE_RED && f2 <= 90.0f) {
@@ -95,7 +93,7 @@ public final class CameraPosition extends AbstractSafeParcelable implements Refl
         this.target = latLng;
         this.zoom = f;
         this.tilt = f2 + BitmapDescriptorFactory.HUE_RED;
-        this.bearing = (((double) f3) <= AudioStats.AUDIO_AMPLITUDE_NONE ? (f3 % 360.0f) + 360.0f : f3) % 360.0f;
+        this.bearing = (((double) f3) <= 0.0d ? (f3 % 360.0f) + 360.0f : f3) % 360.0f;
     }
 
     @NonNull
@@ -135,7 +133,7 @@ public final class CameraPosition extends AbstractSafeParcelable implements Refl
 
     @NonNull
     public String toString() {
-        return Objects.toStringHelper(this).add(TypedValues.AttributesType.S_TARGET, this.target).add("zoom", Float.valueOf(this.zoom)).add("tilt", Float.valueOf(this.tilt)).add("bearing", Float.valueOf(this.bearing)).toString();
+        return Objects.toStringHelper(this).add("target", this.target).add("zoom", Float.valueOf(this.zoom)).add("tilt", Float.valueOf(this.tilt)).add("bearing", Float.valueOf(this.bearing)).toString();
     }
 
     @Override // android.os.Parcelable

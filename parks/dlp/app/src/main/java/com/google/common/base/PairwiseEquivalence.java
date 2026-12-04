@@ -3,7 +3,7 @@ package com.google.common.base;
 import java.io.Serializable;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class PairwiseEquivalence extends Equivalence implements Serializable {
     private static final long serialVersionUID = 1;
     final Equivalence elementEquivalence;

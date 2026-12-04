@@ -4,7 +4,7 @@ import androidx.annotation.NonNull;
 import androidx.camera.core.ImageProcessor;
 import androidx.camera.core.ImageProxy;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class ImageProcessorRequest implements ImageProcessor.Request {
     private final ImageProxy mImageProxy;
     private final int mOutputFormat;

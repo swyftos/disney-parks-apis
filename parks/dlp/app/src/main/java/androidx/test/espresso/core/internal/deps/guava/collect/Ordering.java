@@ -3,7 +3,7 @@ package androidx.test.espresso.core.internal.deps.guava.collect;
 import androidx.test.espresso.core.internal.deps.guava.base.Function;
 import java.util.Comparator;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class Ordering<T> implements Comparator<T> {
     protected Ordering() {
     }

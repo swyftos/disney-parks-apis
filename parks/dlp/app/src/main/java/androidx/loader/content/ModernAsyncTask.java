@@ -19,7 +19,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 abstract class ModernAsyncTask {
     public static final Executor THREAD_POOL_EXECUTOR;
     private static volatile Executor sDefaultExecutor;
@@ -145,8 +145,8 @@ abstract class ModernAsyncTask {
         return this.mFuture.cancel(z);
     }
 
-    /* JADX INFO: renamed from: androidx.loader.content.ModernAsyncTask$4 */
-    static /* synthetic */ class C07144 {
+    /* JADX INFO: renamed from: androidx.loader.content.ModernAsyncTask$4, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass4 {
         static final /* synthetic */ int[] $SwitchMap$androidx$loader$content$ModernAsyncTask$Status;
 
         static {
@@ -165,7 +165,7 @@ abstract class ModernAsyncTask {
 
     public final ModernAsyncTask executeOnExecutor(Executor executor, Object... objArr) {
         if (this.mStatus != Status.PENDING) {
-            int i = C07144.$SwitchMap$androidx$loader$content$ModernAsyncTask$Status[this.mStatus.ordinal()];
+            int i = AnonymousClass4.$SwitchMap$androidx$loader$content$ModernAsyncTask$Status[this.mStatus.ordinal()];
             if (i == 1) {
                 throw new IllegalStateException("Cannot execute task: the task is already running.");
             }

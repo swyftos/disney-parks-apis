@@ -8,7 +8,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class AtomicFile {
     private final File backupName;
@@ -32,7 +32,7 @@ public final class AtomicFile {
         if (this.baseName.exists()) {
             if (!this.backupName.exists()) {
                 if (!this.baseName.renameTo(this.backupName)) {
-                    Log.m230w("AtomicFile", "Couldn't rename file " + this.baseName + " to backup file " + this.backupName);
+                    Log.w("AtomicFile", "Couldn't rename file " + this.baseName + " to backup file " + this.backupName);
                 }
             } else {
                 this.baseName.delete();
@@ -88,7 +88,7 @@ public final class AtomicFile {
             try {
                 this.fileOutputStream.getFD().sync();
             } catch (IOException e) {
-                Log.m231w("AtomicFile", "Failed to sync file descriptor:", e);
+                Log.w("AtomicFile", "Failed to sync file descriptor:", e);
             }
             this.fileOutputStream.close();
         }

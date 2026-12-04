@@ -1,7 +1,7 @@
 package androidx.media3.extractor.text.pgs;
 
 import android.graphics.Bitmap;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.text.Cue;
 import androidx.media3.common.util.Consumer;
 import androidx.media3.common.util.ParsableByteArray;
@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.zip.Inflater;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class PgsParser implements SubtitleParser {
     public static final int CUE_REPLACEMENT_BEHAVIOR = 2;
@@ -40,7 +40,7 @@ public final class PgsParser implements SubtitleParser {
                 arrayList.add(nextSection);
             }
         }
-        consumer.accept(new CuesWithTiming(arrayList, C0740C.TIME_UNSET, C0740C.TIME_UNSET));
+        consumer.accept(new CuesWithTiming(arrayList, C.TIME_UNSET, C.TIME_UNSET));
     }
 
     private void maybeInflateData(ParsableByteArray parsableByteArray) {

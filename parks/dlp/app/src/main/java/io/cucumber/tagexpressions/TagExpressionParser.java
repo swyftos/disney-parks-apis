@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class TagExpressionParser {
     private static Map ASSOC = new HashMap() { // from class: io.cucumber.tagexpressions.TagExpressionParser.1
         {
@@ -143,7 +143,7 @@ public class TagExpressionParser {
         str.hashCode();
         switch (str) {
             case "or":
-                deque.push(new C6869Or((Expression) pop(deque), (Expression) pop(deque)));
+                deque.push(new Or((Expression) pop(deque), (Expression) pop(deque)));
                 break;
             case "and":
                 deque.push(new And((Expression) pop(deque), (Expression) pop(deque)));
@@ -186,12 +186,11 @@ public class TagExpressionParser {
         }
     }
 
-    /* JADX INFO: renamed from: io.cucumber.tagexpressions.TagExpressionParser$Or */
-    private class C6869Or implements Expression {
+    private class Or implements Expression {
         private final Expression left;
         private final Expression right;
 
-        C6869Or(Expression expression, Expression expression2) {
+        Or(Expression expression, Expression expression2) {
             this.left = expression;
             this.right = expression2;
         }

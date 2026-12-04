@@ -1,11 +1,11 @@
 package com.fasterxml.jackson.core;
 
+import com.fasterxml.jackson.core.io.CharacterEscapes;
+import com.fasterxml.jackson.core.io.SerializedString;
 import com.fasterxml.jackson.core.json.JsonReadFeature;
 import com.fasterxml.jackson.core.json.JsonWriteFeature;
-import com.fasterxml.jackson.core.p028io.CharacterEscapes;
-import com.fasterxml.jackson.core.p028io.SerializedString;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class JsonFactoryBuilder extends TSFBuilder<JsonFactory, JsonFactoryBuilder> {
     protected CharacterEscapes _characterEscapes;
     protected int _maximumNonEscapedChar;
@@ -13,14 +13,14 @@ public class JsonFactoryBuilder extends TSFBuilder<JsonFactory, JsonFactoryBuild
     protected SerializableString _rootValueSeparator;
 
     public JsonFactoryBuilder() {
-        this._quoteChar = '\"';
+        this._quoteChar = JsonFactory.DEFAULT_QUOTE_CHAR;
         this._rootValueSeparator = JsonFactory.DEFAULT_ROOT_VALUE_SEPARATOR;
         this._maximumNonEscapedChar = 0;
     }
 
     public JsonFactoryBuilder(JsonFactory jsonFactory) {
         super(jsonFactory);
-        this._quoteChar = '\"';
+        this._quoteChar = JsonFactory.DEFAULT_QUOTE_CHAR;
         this._characterEscapes = jsonFactory.getCharacterEscapes();
         this._rootValueSeparator = jsonFactory._rootValueSeparator;
         this._maximumNonEscapedChar = jsonFactory._maximumNonEscapedChar;

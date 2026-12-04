@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class CaptureConfig {
     public static final String CAPTURE_CONFIG_ID_TAG_KEY = "CAPTURE_CONFIG_ID_KEY";
     public static final int DEFAULT_ID = -1;
@@ -251,7 +251,7 @@ public final class CaptureConfig {
                     ((MultiValueSet) objRetrieveOption).addAll(((MultiValueSet) objRetrieveOption2).getAllItems());
                 } else {
                     if (objRetrieveOption2 instanceof MultiValueSet) {
-                        objRetrieveOption2 = ((MultiValueSet) objRetrieveOption2).m2249clone();
+                        objRetrieveOption2 = ((MultiValueSet) objRetrieveOption2).m97clone();
                     }
                     this.mImplementationOptions.insertOption(option, config.getOptionPriority(option), objRetrieveOption2);
                 }

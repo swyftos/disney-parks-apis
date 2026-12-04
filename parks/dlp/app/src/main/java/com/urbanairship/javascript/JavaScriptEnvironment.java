@@ -17,7 +17,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class JavaScriptEnvironment {
     private final List getters;
@@ -43,7 +43,7 @@ public class JavaScriptEnvironment {
             sb.append(readNativeBridge(context));
             return sb.toString();
         } catch (IOException unused) {
-            UALog.m1744e("Failed to read native bridge.", new Object[0]);
+            UALog.e("Failed to read native bridge.", new Object[0]);
             return "";
         }
     }
@@ -65,7 +65,7 @@ public class JavaScriptEnvironment {
                 inputStreamOpenRawResource.close();
                 byteArrayOutputStream.close();
             } catch (Exception e) {
-                UALog.m1742d(e, "Failed to close streams", new Object[0]);
+                UALog.d(e, "Failed to close streams", new Object[0]);
             }
             return string;
         } catch (Throwable th) {
@@ -73,7 +73,7 @@ public class JavaScriptEnvironment {
                 inputStreamOpenRawResource.close();
                 byteArrayOutputStream.close();
             } catch (Exception e2) {
-                UALog.m1742d(e2, "Failed to close streams", new Object[0]);
+                UALog.d(e2, "Failed to close streams", new Object[0]);
             }
             throw th;
         }
@@ -98,7 +98,7 @@ public class JavaScriptEnvironment {
 
         @NonNull
         public Builder addGetter(@NonNull String str, @Nullable JsonSerializable jsonSerializable) {
-            this.getters.add(String.format(Locale.ROOT, "_UAirship.%s = function(){return %s;};", str, (jsonSerializable == null ? JsonValue.NULL : jsonSerializable.getJsonValue()).toString()));
+            this.getters.add(String.format(Locale.ROOT, "_UAirship.%s = function(){return %s;};", str, (jsonSerializable == null ? JsonValue.NULL : jsonSerializable.toJsonValue()).toString()));
             return this;
         }
 

@@ -7,9 +7,10 @@ import android.widget.AdapterView;
 import androidx.test.espresso.core.internal.deps.guava.base.Preconditions;
 import androidx.test.espresso.util.EspressoOptional;
 import androidx.test.espresso.util.HumanReadables;
+import com.amazonaws.services.s3.internal.Constants;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public interface AdapterViewProtocol {
 
     public static class AdaptedData {
@@ -67,7 +68,7 @@ public interface AdapterViewProtocol {
 
         public String toString() {
             Object data = getData();
-            String name = data == null ? "null" : data.getClass().getName();
+            String name = data == null ? Constants.NULL_VERSION_ID : data.getClass().getName();
             if (data instanceof Cursor) {
                 data = HumanReadables.describe((Cursor) data);
             }

@@ -4,8 +4,9 @@ import kotlin.Result;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
+import kotlin.jvm.internal.IntCompanionObject;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class ChannelSubscriptions$fetchSubscriptionLists$1 extends ContinuationImpl {
     Object L$0;
     Object L$1;
@@ -22,8 +23,8 @@ final class ChannelSubscriptions$fetchSubscriptionLists$1 extends ContinuationIm
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         this.result = obj;
-        this.label |= Integer.MIN_VALUE;
-        Object objM5078fetchSubscriptionListsgIAlus = this.this$0.m5078fetchSubscriptionListsgIAlus(null, this);
-        return objM5078fetchSubscriptionListsgIAlus == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objM5078fetchSubscriptionListsgIAlus : Result.m5276boximpl(objM5078fetchSubscriptionListsgIAlus);
+        this.label |= IntCompanionObject.MIN_VALUE;
+        Object objM9fetchSubscriptionListsgIAlus = this.this$0.m9fetchSubscriptionListsgIAlus(null, this);
+        return objM9fetchSubscriptionListsgIAlus == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objM9fetchSubscriptionListsgIAlus : Result.m215boximpl(objM9fetchSubscriptionListsgIAlus);
     }
 }

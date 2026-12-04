@@ -1,13 +1,13 @@
 package com.urbanairship;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class R {
 
     public static final class attr {
-        public static int mixed_content_mode = 0x7f040391;
-        public static int ua_state_highlighted = 0x7f0405a1;
-        public static int urbanAirshipMaxHeight = 0x7f0405ae;
-        public static int urbanAirshipMaxWidth = 0x7f0405af;
+        public static int mixed_content_mode = 0x7f040390;
+        public static int ua_state_highlighted = 0x7f04059f;
+        public static int urbanAirshipMaxHeight = 0x7f0405ac;
+        public static int urbanAirshipMaxWidth = 0x7f0405ad;
     }
 
     public static final class drawable {
@@ -40,8 +40,8 @@ public final class R {
 
     public static final class id {
         public static int always_allow = 0x7f0a005a;
-        public static int compatibility_mode = 0x7f0a00a6;
-        public static int never_allow = 0x7f0a021b;
+        public static int compatibility_mode = 0x7f0a00a5;
+        public static int never_allow = 0x7f0a021a;
     }
 
     public static final class layout {
@@ -163,10 +163,10 @@ public final class R {
         public static int UrbanAirshipActionButton_android_label = 0x00000000;
         public static int UrbanAirshipLayout_urbanAirshipMaxHeight = 0x00000000;
         public static int UrbanAirshipLayout_urbanAirshipMaxWidth = 0x00000001;
-        public static int[] AirshipWebView = {2130969489};
-        public static int[] States = {2130970017};
+        public static int[] AirshipWebView = {2130969488};
+        public static int[] States = {2130970015};
         public static int[] UrbanAirshipActionButton = {android.R.attr.label, android.R.attr.icon};
-        public static int[] UrbanAirshipLayout = {2130970030, 2130970031};
+        public static int[] UrbanAirshipLayout = {2130970028, 2130970029};
     }
 
     public static final class xml {

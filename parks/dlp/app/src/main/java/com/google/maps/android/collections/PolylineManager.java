@@ -6,7 +6,7 @@ import com.google.android.gms.maps.model.Polyline;
 import com.google.android.gms.maps.model.PolylineOptions;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class PolylineManager extends MapObjectManager implements GoogleMap.OnPolylineClickListener {
     @Override // com.google.maps.android.collections.MapObjectManager
     public /* bridge */ /* synthetic */ MapObjectManager.Collection getCollection(String str) {
@@ -46,7 +46,6 @@ public class PolylineManager extends MapObjectManager implements GoogleMap.OnPol
         polyline.remove();
     }
 
-    @Override // com.google.android.gms.maps.GoogleMap.OnPolylineClickListener
     public void onPolylineClick(@NonNull Polyline polyline) {
         Collection collection = (Collection) this.mAllObjects.get(polyline);
         if (collection == null || collection.mPolylineClickListener == null) {

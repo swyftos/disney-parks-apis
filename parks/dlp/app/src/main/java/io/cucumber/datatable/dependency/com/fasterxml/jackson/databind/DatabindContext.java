@@ -3,6 +3,7 @@ package io.cucumber.datatable.dependency.com.fasterxml.jackson.databind;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.annotation.JsonFormat;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.annotation.ObjectIdGenerator;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.annotation.ObjectIdResolver;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonLocation;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.cfg.HandlerInstantiator;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.cfg.MapperConfig;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.introspect.Annotated;
@@ -14,7 +15,7 @@ import java.lang.reflect.Type;
 import java.util.Locale;
 import java.util.TimeZone;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class DatabindContext {
     public abstract boolean canOverrideAccessModifiers();
 
@@ -131,7 +132,7 @@ public abstract class DatabindContext {
         if (str.length() <= 500) {
             return str;
         }
-        return str.substring(0, 500) + "]...[" + str.substring(str.length() - 500);
+        return str.substring(0, JsonLocation.MAX_CONTENT_SNIPPET) + "]...[" + str.substring(str.length() - JsonLocation.MAX_CONTENT_SNIPPET);
     }
 
     protected String _quotedString(String str) {

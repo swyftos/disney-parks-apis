@@ -10,7 +10,7 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public final class MaterialTextInputPicker<S> extends PickerFragment {
     private CalendarConstraints calendarConstraints;
@@ -27,7 +27,6 @@ public final class MaterialTextInputPicker<S> extends PickerFragment {
         return materialTextInputPicker;
     }
 
-    @Override // androidx.fragment.app.Fragment
     public void onSaveInstanceState(@NonNull Bundle bundle) {
         super.onSaveInstanceState(bundle);
         bundle.putInt("THEME_RES_ID_KEY", this.themeResId);
@@ -35,7 +34,6 @@ public final class MaterialTextInputPicker<S> extends PickerFragment {
         bundle.putParcelable("CALENDAR_CONSTRAINTS_KEY", this.calendarConstraints);
     }
 
-    @Override // androidx.fragment.app.Fragment
     public void onCreate(@Nullable Bundle bundle) {
         super.onCreate(bundle);
         if (bundle == null) {
@@ -46,7 +44,6 @@ public final class MaterialTextInputPicker<S> extends PickerFragment {
         this.calendarConstraints = (CalendarConstraints) bundle.getParcelable("CALENDAR_CONSTRAINTS_KEY");
     }
 
-    @Override // androidx.fragment.app.Fragment
     @NonNull
     public View onCreateView(@NonNull LayoutInflater layoutInflater, @Nullable ViewGroup viewGroup, @Nullable Bundle bundle) {
         return this.dateSelector.onCreateTextInputView(layoutInflater.cloneInContext(new ContextThemeWrapper(getContext(), this.themeResId)), viewGroup, bundle, this.calendarConstraints, new OnSelectionChangedListener() { // from class: com.google.android.material.datepicker.MaterialTextInputPicker.1

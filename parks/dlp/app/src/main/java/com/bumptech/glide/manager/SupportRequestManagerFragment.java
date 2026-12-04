@@ -6,7 +6,7 @@ import androidx.fragment.app.Fragment;
 import com.appdynamics.eumagent.runtime.InstrumentationCallbacks;
 import com.bumptech.glide.RequestManager;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @Deprecated
 public class SupportRequestManagerFragment extends Fragment {
     @Nullable
@@ -15,30 +15,22 @@ public class SupportRequestManagerFragment extends Fragment {
         return null;
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.fragment.app.Fragment
-    public void onPause() {
+    protected void onPause() {
         InstrumentationCallbacks.onPauseCalled(this);
         super.onPause();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.fragment.app.Fragment
-    public void onResume() {
+    protected void onResume() {
         InstrumentationCallbacks.onResumeCalled(this);
         super.onResume();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.fragment.app.Fragment
-    public void onStart() {
+    protected void onStart() {
         InstrumentationCallbacks.onStartCalled(this);
         super.onStart();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.fragment.app.Fragment
-    public void onStop() {
+    protected void onStop() {
         InstrumentationCallbacks.onStopCalled(this);
         super.onStop();
     }

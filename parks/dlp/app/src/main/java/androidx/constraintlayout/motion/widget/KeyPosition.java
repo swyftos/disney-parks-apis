@@ -12,10 +12,9 @@ import androidx.constraintlayout.core.motion.utils.Easing;
 import androidx.constraintlayout.core.motion.utils.TypedValues;
 import androidx.constraintlayout.motion.utils.ViewSpline;
 import androidx.constraintlayout.widget.R;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.HashMap;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class KeyPosition extends KeyPositionBase {
     public static final String DRAWPATH = "drawPath";
     public static final String PERCENT_HEIGHT = "percentHeight";
@@ -87,16 +86,11 @@ public class KeyPosition extends KeyPositionBase {
     private void calcCartesianPosition(float f, float f2, float f3, float f4) {
         float f5 = f3 - f;
         float f6 = f4 - f2;
-        boolean zIsNaN = Float.isNaN(this.mPercentX);
-        float f7 = BitmapDescriptorFactory.HUE_RED;
-        float f8 = zIsNaN ? 0.0f : this.mPercentX;
-        float f9 = Float.isNaN(this.mAltPercentY) ? 0.0f : this.mAltPercentY;
-        float f10 = Float.isNaN(this.mPercentY) ? 0.0f : this.mPercentY;
-        if (!Float.isNaN(this.mAltPercentX)) {
-            f7 = this.mAltPercentX;
-        }
-        this.mCalculatedPositionX = (int) (f + (f8 * f5) + (f7 * f6));
-        this.mCalculatedPositionY = (int) (f2 + (f5 * f9) + (f6 * f10));
+        float f7 = Float.isNaN(this.mPercentX) ? 0.0f : this.mPercentX;
+        float f8 = Float.isNaN(this.mAltPercentY) ? 0.0f : this.mAltPercentY;
+        float f9 = Float.isNaN(this.mPercentY) ? 0.0f : this.mPercentY;
+        this.mCalculatedPositionX = (int) (f + (f7 * f5) + ((Float.isNaN(this.mAltPercentX) ? 0.0f : this.mAltPercentX) * f6));
+        this.mCalculatedPositionY = (int) (f2 + (f5 * f8) + (f6 * f9));
     }
 
     @Override // androidx.constraintlayout.motion.widget.KeyPositionBase
@@ -338,7 +332,7 @@ public class KeyPosition extends KeyPositionBase {
 
     @Override // androidx.constraintlayout.motion.widget.Key
     /* JADX INFO: renamed from: clone */
-    public Key mo2366clone() {
+    public Key mo219clone() {
         return new KeyPosition().copy(this);
     }
 }

@@ -4,7 +4,7 @@ import android.view.View;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final class PageTransformerAdapter extends ViewPager2.OnPageChangeCallback {
     private final LinearLayoutManager mLayoutManager;
     private ViewPager2.PageTransformer mPageTransformer;

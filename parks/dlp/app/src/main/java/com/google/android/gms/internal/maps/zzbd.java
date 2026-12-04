@@ -1,11 +1,9 @@
 package com.google.android.gms.internal.maps;
 
-import gherkin.GherkinLanguageConstants;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class zzbd {
     public static String zza(String str, Object... objArr) {
         int length;
@@ -26,7 +24,7 @@ public final class zzbd {
                 try {
                     string = obj.toString();
                 } catch (Exception e) {
-                    String str2 = obj.getClass().getName() + GherkinLanguageConstants.TAG_PREFIX + Integer.toHexString(System.identityHashCode(obj));
+                    String str2 = obj.getClass().getName() + "@" + Integer.toHexString(System.identityHashCode(obj));
                     Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(str2), (Throwable) e);
                     string = "<" + str2 + " threw " + e.getClass().getName() + ">";
                 }
@@ -54,7 +52,7 @@ public final class zzbd {
                 sb.append(", ");
                 sb.append(objArr[i4]);
             }
-            sb.append(AbstractJsonLexerKt.END_LIST);
+            sb.append(']');
         }
         return sb.toString();
     }

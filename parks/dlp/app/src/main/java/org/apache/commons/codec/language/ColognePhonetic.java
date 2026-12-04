@@ -1,12 +1,11 @@
 package org.apache.commons.codec.language;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import java.util.Locale;
 import org.apache.commons.codec.EncoderException;
 import org.apache.commons.codec.StringEncoder;
 import org.bouncycastle.pqc.math.linearalgebra.Matrix;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ColognePhonetic implements StringEncoder {
     private static final char[] AEIJOUY = {'A', 'E', 'I', 'J', 'O', Matrix.MATRIX_TYPE_RANDOM_UT, 'Y'};
     private static final char[] SCZ = {'S', 'C', Matrix.MATRIX_TYPE_ZERO};
@@ -14,9 +13,7 @@ public class ColognePhonetic implements StringEncoder {
     private static final char[] GKQ = {'G', 'K', 'Q'};
     private static final char[] CKQ = {'C', 'K', 'Q'};
     private static final char[] AHKLOQRUX = {'A', 'H', 'K', Matrix.MATRIX_TYPE_RANDOM_LT, 'O', 'Q', Matrix.MATRIX_TYPE_RANDOM_REGULAR, Matrix.MATRIX_TYPE_RANDOM_UT, 'X'};
-
-    /* JADX INFO: renamed from: SZ */
-    private static final char[] f3972SZ = {'S', Matrix.MATRIX_TYPE_ZERO};
+    private static final char[] SZ = {'S', Matrix.MATRIX_TYPE_ZERO};
     private static final char[] AHOUKQX = {'A', 'H', 'O', Matrix.MATRIX_TYPE_RANDOM_UT, 'K', 'Q', 'X'};
     private static final char[] TDX = {'T', 'D', 'X'};
 
@@ -139,7 +136,7 @@ public class ColognePhonetic implements StringEncoder {
                         c = '8';
                     } else {
                         if (cRemoveNext == 'C') {
-                            if (c2 != '/' ? arrayContains(f3972SZ, c3) || !arrayContains(AHOUKQX, nextChar) : !arrayContains(AHKLOQRUX, nextChar)) {
+                            if (c2 != '/' ? arrayContains(SZ, c3) || !arrayContains(AHOUKQX, nextChar) : !arrayContains(AHKLOQRUX, nextChar)) {
                             }
                         } else if (!arrayContains(TDX, cRemoveNext)) {
                             if (cRemoveNext == 'R') {
@@ -167,7 +164,7 @@ public class ColognePhonetic implements StringEncoder {
     @Override // org.apache.commons.codec.Encoder
     public Object encode(Object obj) throws EncoderException {
         if (!(obj instanceof String)) {
-            throw new EncoderException("This method's parameter was expected to be of the type " + String.class.getName() + ". But actually it was of the type " + obj.getClass().getName() + InstructionFileId.DOT);
+            throw new EncoderException("This method's parameter was expected to be of the type " + String.class.getName() + ". But actually it was of the type " + obj.getClass().getName() + ".");
         }
         return encode((String) obj);
     }

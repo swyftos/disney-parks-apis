@@ -3,7 +3,7 @@ package com.google.photos.vision.barhopper;
 import com.google.android.gms.internal.mlkit_vision_barcode_bundled.zzeb;
 import com.google.android.gms.internal.mlkit_vision_barcode_bundled.zzfn;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class zzb extends zzeb implements zzfn {
     /* synthetic */ zzb(zza zzaVar) {
         super(zzc.zzb);
@@ -11,7 +11,7 @@ public final class zzb extends zzeb implements zzfn {
 
     public final zzb zza(int i, zzaf zzafVar) {
         zzm();
-        zzc.zzp((zzc) this.zza, i, zzafVar);
+        zzc.zzp((zzc) ((zzeb) this).zza, i, zzafVar);
         return this;
     }
 }

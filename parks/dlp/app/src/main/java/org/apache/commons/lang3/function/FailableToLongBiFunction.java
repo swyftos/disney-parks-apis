@@ -2,7 +2,7 @@ package org.apache.commons.lang3.function;
 
 import java.lang.Throwable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @FunctionalInterface
 public interface FailableToLongBiFunction<T, U, E extends Throwable> {
     public static final FailableToLongBiFunction NOP = new FailableToLongBiFunction() { // from class: org.apache.commons.lang3.function.FailableToLongBiFunction$$ExternalSyntheticLambda0

@@ -1,6 +1,6 @@
 package com.google.protobuf;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public enum Syntax implements Internal.EnumLite {
     SYNTAX_PROTO2(0),
     SYNTAX_PROTO3(1),

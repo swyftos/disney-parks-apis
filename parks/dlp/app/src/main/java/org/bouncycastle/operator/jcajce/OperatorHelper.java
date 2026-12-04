@@ -1,6 +1,5 @@
 package org.bouncycastle.operator.jcajce;
 
-import com.amazonaws.services.p017s3.internal.crypto.JceEncryptionConstants;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.security.AlgorithmParameters;
@@ -28,6 +27,7 @@ import org.bouncycastle.asn1.ASN1Sequence;
 import org.bouncycastle.asn1.DERNull;
 import org.bouncycastle.asn1.bsi.BSIObjectIdentifiers;
 import org.bouncycastle.asn1.cryptopro.CryptoProObjectIdentifiers;
+import org.bouncycastle.asn1.eac.CertificateHolderAuthorization;
 import org.bouncycastle.asn1.eac.EACObjectIdentifiers;
 import org.bouncycastle.asn1.edec.EdECObjectIdentifiers;
 import org.bouncycastle.asn1.isara.IsaraObjectIdentifiers;
@@ -35,13 +35,13 @@ import org.bouncycastle.asn1.kisa.KISAObjectIdentifiers;
 import org.bouncycastle.asn1.nist.NISTObjectIdentifiers;
 import org.bouncycastle.asn1.ntt.NTTObjectIdentifiers;
 import org.bouncycastle.asn1.oiw.OIWObjectIdentifiers;
-import org.bouncycastle.asn1.p172x9.X9ObjectIdentifiers;
 import org.bouncycastle.asn1.pkcs.PKCSObjectIdentifiers;
 import org.bouncycastle.asn1.pkcs.RSASSAPSSparams;
 import org.bouncycastle.asn1.rosstandart.RosstandartObjectIdentifiers;
 import org.bouncycastle.asn1.teletrust.TeleTrusTObjectIdentifiers;
 import org.bouncycastle.asn1.x509.AlgorithmIdentifier;
 import org.bouncycastle.asn1.x509.SubjectPublicKeyInfo;
+import org.bouncycastle.asn1.x9.X9ObjectIdentifiers;
 import org.bouncycastle.cert.X509CertificateHolder;
 import org.bouncycastle.cms.CMSException;
 import org.bouncycastle.jcajce.spec.EdDSAParameterSpec;
@@ -51,7 +51,7 @@ import org.bouncycastle.jcajce.util.MessageDigestUtils;
 import org.bouncycastle.operator.OperatorCreationException;
 import org.bouncycastle.util.Integers;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 class OperatorHelper {
     private static final Map asymmetricWrapperAlgNames;
     private static final Map oids;
@@ -150,19 +150,19 @@ class OperatorHelper {
         map3.put(aSN1ObjectIdentifier8, "SEEDWrap");
         ASN1ObjectIdentifier aSN1ObjectIdentifier9 = PKCSObjectIdentifiers.des_EDE3_CBC;
         map3.put(aSN1ObjectIdentifier9, "DESede");
-        map5.put(aSN1ObjectIdentifier, Integers.valueOf(192));
+        map5.put(aSN1ObjectIdentifier, Integers.valueOf(CertificateHolderAuthorization.CVCA));
         map5.put(aSN1ObjectIdentifier2, Integers.valueOf(128));
-        map5.put(aSN1ObjectIdentifier3, Integers.valueOf(192));
+        map5.put(aSN1ObjectIdentifier3, Integers.valueOf(CertificateHolderAuthorization.CVCA));
         map5.put(aSN1ObjectIdentifier4, Integers.valueOf(256));
         map5.put(aSN1ObjectIdentifier5, Integers.valueOf(128));
-        map5.put(aSN1ObjectIdentifier6, Integers.valueOf(192));
+        map5.put(aSN1ObjectIdentifier6, Integers.valueOf(CertificateHolderAuthorization.CVCA));
         map5.put(aSN1ObjectIdentifier7, Integers.valueOf(256));
         map5.put(aSN1ObjectIdentifier8, Integers.valueOf(128));
-        map5.put(aSN1ObjectIdentifier9, Integers.valueOf(192));
-        map4.put(NISTObjectIdentifiers.aes, JceEncryptionConstants.SYMMETRIC_KEY_ALGORITHM);
-        map4.put(NISTObjectIdentifiers.id_aes128_CBC, JceEncryptionConstants.SYMMETRIC_KEY_ALGORITHM);
-        map4.put(NISTObjectIdentifiers.id_aes192_CBC, JceEncryptionConstants.SYMMETRIC_KEY_ALGORITHM);
-        map4.put(NISTObjectIdentifiers.id_aes256_CBC, JceEncryptionConstants.SYMMETRIC_KEY_ALGORITHM);
+        map5.put(aSN1ObjectIdentifier9, Integers.valueOf(CertificateHolderAuthorization.CVCA));
+        map4.put(NISTObjectIdentifiers.aes, "AES");
+        map4.put(NISTObjectIdentifiers.id_aes128_CBC, "AES");
+        map4.put(NISTObjectIdentifiers.id_aes192_CBC, "AES");
+        map4.put(NISTObjectIdentifiers.id_aes256_CBC, "AES");
         map4.put(aSN1ObjectIdentifier9, "DESede");
         map4.put(PKCSObjectIdentifiers.RC2_CBC, "RC2");
     }

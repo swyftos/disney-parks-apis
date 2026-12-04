@@ -31,7 +31,7 @@ import kotlin.reflect.jvm.internal.impl.types.error.ErrorTypeKind;
 import kotlin.reflect.jvm.internal.impl.types.error.ErrorUtils;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class AbstractTypeParameterDescriptor extends DeclarationDescriptorNonRootImpl implements TypeParameterDescriptor {
     private final NotNullLazyValue defaultType;
     private final int index;
@@ -174,7 +174,7 @@ public abstract class AbstractTypeParameterDescriptor extends DeclarationDescrip
     }
 
     /* JADX INFO: renamed from: reportSupertypeLoopError */
-    protected abstract void mo5742reportSupertypeLoopError(@NotNull KotlinType kotlinType);
+    protected abstract void mo36reportSupertypeLoopError(@NotNull KotlinType kotlinType);
 
     @NotNull
     protected abstract List<KotlinType> resolveUpperBounds();
@@ -207,16 +207,13 @@ public abstract class AbstractTypeParameterDescriptor extends DeclarationDescrip
         this.reified = z;
         this.index = i;
         this.typeConstructor = storageManager.createLazyValue(new Function0() { // from class: kotlin.reflect.jvm.internal.impl.descriptors.impl.AbstractTypeParameterDescriptor.1
-            @Override // kotlin.jvm.functions.Function0
             public TypeConstructor invoke() {
                 return new TypeParameterTypeConstructor(AbstractTypeParameterDescriptor.this, storageManager, supertypeLoopChecker);
             }
         });
         this.defaultType = storageManager.createLazyValue(new Function0() { // from class: kotlin.reflect.jvm.internal.impl.descriptors.impl.AbstractTypeParameterDescriptor.2
-            @Override // kotlin.jvm.functions.Function0
             public SimpleType invoke() {
                 return KotlinTypeFactory.simpleTypeWithNonTrivialMemberScope(TypeAttributes.Companion.getEmpty(), AbstractTypeParameterDescriptor.this.getTypeConstructor(), Collections.emptyList(), false, new LazyScopeAdapter(new Function0() { // from class: kotlin.reflect.jvm.internal.impl.descriptors.impl.AbstractTypeParameterDescriptor.2.1
-                    @Override // kotlin.jvm.functions.Function0
                     public MemberScope invoke() {
                         return TypeIntersectionScope.create("Scope for type parameter " + name.asString(), AbstractTypeParameterDescriptor.this.getUpperBounds());
                     }
@@ -249,11 +246,11 @@ public abstract class AbstractTypeParameterDescriptor extends DeclarationDescrip
     @Override // kotlin.reflect.jvm.internal.impl.descriptors.TypeParameterDescriptor
     @NotNull
     public List<KotlinType> getUpperBounds() {
-        List<KotlinType> listMo5740getSupertypes = ((TypeParameterTypeConstructor) getTypeConstructor()).mo5740getSupertypes();
-        if (listMo5740getSupertypes == null) {
+        List<KotlinType> listMo33getSupertypes = ((TypeParameterTypeConstructor) getTypeConstructor()).mo33getSupertypes();
+        if (listMo33getSupertypes == null) {
             $$$reportNull$$$0(8);
         }
-        return listMo5740getSupertypes;
+        return listMo33getSupertypes;
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.descriptors.TypeParameterDescriptor, kotlin.reflect.jvm.internal.impl.descriptors.ClassifierDescriptor
@@ -266,7 +263,6 @@ public abstract class AbstractTypeParameterDescriptor extends DeclarationDescrip
         return typeConstructor;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @Override // kotlin.reflect.jvm.internal.impl.descriptors.ClassifierDescriptor
     @NotNull
     public SimpleType getDefaultType() {
@@ -420,7 +416,7 @@ public abstract class AbstractTypeParameterDescriptor extends DeclarationDescrip
 
         @Override // kotlin.reflect.jvm.internal.impl.types.ClassifierBasedTypeConstructor, kotlin.reflect.jvm.internal.impl.types.TypeConstructor
         /* JADX INFO: renamed from: getDeclarationDescriptor */
-        public ClassifierDescriptor mo5739getDeclarationDescriptor() {
+        public ClassifierDescriptor mo32getDeclarationDescriptor() {
             AbstractTypeParameterDescriptor abstractTypeParameterDescriptor = this.this$0;
             if (abstractTypeParameterDescriptor == null) {
                 $$$reportNull$$$0(3);
@@ -455,7 +451,7 @@ public abstract class AbstractTypeParameterDescriptor extends DeclarationDescrip
             if (kotlinType == null) {
                 $$$reportNull$$$0(6);
             }
-            this.this$0.mo5742reportSupertypeLoopError(kotlinType);
+            this.this$0.mo36reportSupertypeLoopError(kotlinType);
         }
 
         @Override // kotlin.reflect.jvm.internal.impl.types.AbstractTypeConstructor

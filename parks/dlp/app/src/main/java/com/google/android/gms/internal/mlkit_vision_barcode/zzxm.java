@@ -1,8 +1,6 @@
 package com.google.android.gms.internal.mlkit_vision_barcode;
 
-import androidx.media3.common.C0740C;
-
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class zzxm {
     public static final zzxm zza;
 
@@ -23,7 +21,7 @@ public abstract class zzxm {
         zzxdVar.zzc(0.5f);
         zzxdVar.zzb(0.8f);
         zzxdVar.zzk(1500L);
-        zzxdVar.zzh(C0740C.DEFAULT_MAX_SEEK_TO_PREVIOUS_POSITION_MS);
+        zzxdVar.zzh(3000L);
         zzxdVar.zza(true);
         zzxdVar.zzj(0.1f);
         zzxdVar.zzl(0.05f);

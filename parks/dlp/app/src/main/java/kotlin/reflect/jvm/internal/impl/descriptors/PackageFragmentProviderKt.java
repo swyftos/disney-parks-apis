@@ -7,7 +7,7 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.reflect.jvm.internal.impl.name.FqName;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class PackageFragmentProviderKt {
     @NotNull
     public static final List<PackageFragmentDescriptor> packageFragments(@NotNull PackageFragmentProvider packageFragmentProvider, @NotNull FqName fqName) {
@@ -24,14 +24,14 @@ public final class PackageFragmentProviderKt {
         return packageFragmentProvider instanceof PackageFragmentProviderOptimized ? ((PackageFragmentProviderOptimized) packageFragmentProvider).isEmpty(fqName) : packageFragments(packageFragmentProvider, fqName).isEmpty();
     }
 
-    public static final void collectPackageFragmentsOptimizedIfPossible(@NotNull PackageFragmentProvider packageFragmentProvider, @NotNull FqName fqName, @NotNull Collection<PackageFragmentDescriptor> packageFragments) {
+    public static final void collectPackageFragmentsOptimizedIfPossible(@NotNull PackageFragmentProvider packageFragmentProvider, @NotNull FqName fqName, @NotNull Collection<PackageFragmentDescriptor> collection) {
         Intrinsics.checkNotNullParameter(packageFragmentProvider, "<this>");
         Intrinsics.checkNotNullParameter(fqName, "fqName");
-        Intrinsics.checkNotNullParameter(packageFragments, "packageFragments");
+        Intrinsics.checkNotNullParameter(collection, "packageFragments");
         if (packageFragmentProvider instanceof PackageFragmentProviderOptimized) {
-            ((PackageFragmentProviderOptimized) packageFragmentProvider).collectPackageFragments(fqName, packageFragments);
+            ((PackageFragmentProviderOptimized) packageFragmentProvider).collectPackageFragments(fqName, collection);
         } else {
-            packageFragments.addAll(packageFragmentProvider.getPackageFragments(fqName));
+            collection.addAll(packageFragmentProvider.getPackageFragments(fqName));
         }
     }
 }

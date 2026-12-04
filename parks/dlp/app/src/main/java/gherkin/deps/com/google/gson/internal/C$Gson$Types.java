@@ -1,6 +1,5 @@
 package gherkin.deps.com.google.gson.internal;
 
-import ch.qos.logback.classic.spi.CallerData;
 import java.io.Serializable;
 import java.lang.reflect.Array;
 import java.lang.reflect.GenericArrayType;
@@ -15,10 +14,9 @@ import java.util.Collection;
 import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.Properties;
-import okhttp3.HttpUrl;
 
 /* JADX INFO: renamed from: gherkin.deps.com.google.gson.internal.$Gson$Types, reason: invalid class name */
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class C$Gson$Types {
     static final Type[] EMPTY_TYPE_ARRAY = new Type[0];
 
@@ -406,7 +404,7 @@ public final class C$Gson$Types {
         }
 
         public String toString() {
-            return C$Gson$Types.typeToString(this.componentType) + HttpUrl.PATH_SEGMENT_ENCODE_SET_URI;
+            return C$Gson$Types.typeToString(this.componentType) + "[]";
         }
     }
 
@@ -458,7 +456,7 @@ public final class C$Gson$Types {
                 return "? super " + C$Gson$Types.typeToString(this.lowerBound);
             }
             if (this.upperBound == Object.class) {
-                return CallerData.f188NA;
+                return "?";
             }
             return "? extends " + C$Gson$Types.typeToString(this.upperBound);
         }

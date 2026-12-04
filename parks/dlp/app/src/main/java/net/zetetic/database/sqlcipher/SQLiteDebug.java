@@ -4,7 +4,7 @@ import android.util.Printer;
 import java.util.ArrayList;
 import net.zetetic.database.Logger;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class SQLiteDebug {
     public static final boolean DEBUG_LOG_SLOW_QUERIES = false;
     public static final boolean DEBUG_SQL_LOG = Logger.isLoggable("SQLiteLog", 2);

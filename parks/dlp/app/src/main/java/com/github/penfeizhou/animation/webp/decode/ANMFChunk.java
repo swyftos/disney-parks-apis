@@ -1,13 +1,11 @@
 package com.github.penfeizhou.animation.webp.decode;
 
-import com.github.penfeizhou.animation.webp.p033io.WebPReader;
+import com.github.penfeizhou.animation.webp.io.WebPReader;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class ANMFChunk extends BaseChunk {
-
-    /* JADX INFO: renamed from: ID */
-    static final int f3441ID = BaseChunk.fourCCToInt("ANMF");
+    static final int ID = BaseChunk.fourCCToInt("ANMF");
     ALPHChunk alphChunk;
     byte flags;
     int frameDuration;

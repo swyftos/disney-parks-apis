@@ -6,7 +6,7 @@ import android.graphics.RectF;
 import com.google.android.material.shape.ShapeAppearanceModel;
 import com.google.android.material.shape.ShapeAppearancePathProvider;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class MaskEvaluator {
     private ShapeAppearanceModel currentShapeAppearanceModel;
     private final Path path = new Path();

@@ -8,14 +8,13 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import com.bumptech.glide.load.model.Model;
 import com.bumptech.glide.request.BaseRequestOptions;
-import com.google.common.base.Ascii;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Queue;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class Util {
     private static final char[] HEX_CHAR_ARRAY = "0123456789abcdef".toCharArray();
     private static final char[] SHA_256_CHARS = new char[64];
@@ -45,7 +44,7 @@ public final class Util {
             int i2 = i * 2;
             char[] cArr2 = HEX_CHAR_ARRAY;
             cArr[i2] = cArr2[(b & 255) >>> 4];
-            cArr[i2 + 1] = cArr2[b & Ascii.f3531SI];
+            cArr[i2 + 1] = cArr2[b & 15];
         }
         return new String(cArr);
     }
@@ -75,7 +74,7 @@ public final class Util {
         if (config == null) {
             config = Bitmap.Config.ARGB_8888;
         }
-        int i = C23471.$SwitchMap$android$graphics$Bitmap$Config[config.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$android$graphics$Bitmap$Config[config.ordinal()];
         if (i == 1) {
             return 1;
         }
@@ -85,8 +84,8 @@ public final class Util {
         return i != 4 ? 4 : 8;
     }
 
-    /* JADX INFO: renamed from: com.bumptech.glide.util.Util$1 */
-    static /* synthetic */ class C23471 {
+    /* JADX INFO: renamed from: com.bumptech.glide.util.Util$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$android$graphics$Bitmap$Config;
 
         static {

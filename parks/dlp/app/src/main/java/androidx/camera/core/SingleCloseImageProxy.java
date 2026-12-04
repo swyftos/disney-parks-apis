@@ -2,7 +2,7 @@ package androidx.camera.core;
 
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class SingleCloseImageProxy extends ForwardingImageProxy {
     private final AtomicBoolean mClosed;
 

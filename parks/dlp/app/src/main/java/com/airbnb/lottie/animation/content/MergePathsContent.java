@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.ListIterator;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @TargetApi(19)
 public class MergePathsContent implements PathContent, GreedyContent {
     private final MergePaths mergePaths;
@@ -48,7 +48,7 @@ public class MergePathsContent implements PathContent, GreedyContent {
         if (this.mergePaths.isHidden()) {
             return this.path;
         }
-        int i = C18171.f208x7df623d1[this.mergePaths.getMode().ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$airbnb$lottie$model$content$MergePaths$MergePathsMode[this.mergePaths.getMode().ordinal()];
         if (i == 1) {
             addPaths();
         } else if (i == 2) {
@@ -63,33 +63,31 @@ public class MergePathsContent implements PathContent, GreedyContent {
         return this.path;
     }
 
-    /* JADX INFO: renamed from: com.airbnb.lottie.animation.content.MergePathsContent$1 */
-    static /* synthetic */ class C18171 {
-
-        /* JADX INFO: renamed from: $SwitchMap$com$airbnb$lottie$model$content$MergePaths$MergePathsMode */
-        static final /* synthetic */ int[] f208x7df623d1;
+    /* JADX INFO: renamed from: com.airbnb.lottie.animation.content.MergePathsContent$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
+        static final /* synthetic */ int[] $SwitchMap$com$airbnb$lottie$model$content$MergePaths$MergePathsMode;
 
         static {
             int[] iArr = new int[MergePaths.MergePathsMode.values().length];
-            f208x7df623d1 = iArr;
+            $SwitchMap$com$airbnb$lottie$model$content$MergePaths$MergePathsMode = iArr;
             try {
                 iArr[MergePaths.MergePathsMode.MERGE.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f208x7df623d1[MergePaths.MergePathsMode.ADD.ordinal()] = 2;
+                $SwitchMap$com$airbnb$lottie$model$content$MergePaths$MergePathsMode[MergePaths.MergePathsMode.ADD.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                f208x7df623d1[MergePaths.MergePathsMode.SUBTRACT.ordinal()] = 3;
+                $SwitchMap$com$airbnb$lottie$model$content$MergePaths$MergePathsMode[MergePaths.MergePathsMode.SUBTRACT.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
             try {
-                f208x7df623d1[MergePaths.MergePathsMode.INTERSECT.ordinal()] = 4;
+                $SwitchMap$com$airbnb$lottie$model$content$MergePaths$MergePathsMode[MergePaths.MergePathsMode.INTERSECT.ordinal()] = 4;
             } catch (NoSuchFieldError unused4) {
             }
             try {
-                f208x7df623d1[MergePaths.MergePathsMode.EXCLUDE_INTERSECTIONS.ordinal()] = 5;
+                $SwitchMap$com$airbnb$lottie$model$content$MergePaths$MergePathsMode[MergePaths.MergePathsMode.EXCLUDE_INTERSECTIONS.ordinal()] = 5;
             } catch (NoSuchFieldError unused5) {
             }
         }

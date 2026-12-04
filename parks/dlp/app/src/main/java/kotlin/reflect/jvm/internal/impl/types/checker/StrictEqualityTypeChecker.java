@@ -5,7 +5,7 @@ import kotlin.reflect.jvm.internal.impl.types.AbstractStrictEqualityTypeChecker;
 import kotlin.reflect.jvm.internal.impl.types.UnwrappedType;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class StrictEqualityTypeChecker {
 
     @NotNull
@@ -14,9 +14,9 @@ public final class StrictEqualityTypeChecker {
     private StrictEqualityTypeChecker() {
     }
 
-    public final boolean strictEqualTypes(@NotNull UnwrappedType a2, @NotNull UnwrappedType b) {
-        Intrinsics.checkNotNullParameter(a2, "a");
-        Intrinsics.checkNotNullParameter(b, "b");
-        return AbstractStrictEqualityTypeChecker.INSTANCE.strictEqualTypes(SimpleClassicTypeSystemContext.INSTANCE, a2, b);
+    public final boolean strictEqualTypes(@NotNull UnwrappedType unwrappedType, @NotNull UnwrappedType unwrappedType2) {
+        Intrinsics.checkNotNullParameter(unwrappedType, "a");
+        Intrinsics.checkNotNullParameter(unwrappedType2, "b");
+        return AbstractStrictEqualityTypeChecker.INSTANCE.strictEqualTypes(SimpleClassicTypeSystemContext.INSTANCE, unwrappedType, unwrappedType2);
     }
 }

@@ -4,7 +4,6 @@ import android.os.CancellationSignal;
 import android.os.OperationCanceledException;
 import android.os.SystemClock;
 import android.util.Printer;
-import com.urbanairship.reactnative.ReactMessageView;
 import java.io.Closeable;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -15,7 +14,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.locks.LockSupport;
 import net.zetetic.database.Logger;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class SQLiteConnectionPool implements Closeable {
     public static final int CONNECTION_FLAG_INTERACTIVE = 4;
     public static final int CONNECTION_FLAG_PRIMARY_CONNECTION_AFFINITY = 2;
@@ -68,7 +67,7 @@ public final class SQLiteConnectionPool implements Closeable {
     private void open() {
         this.mAvailablePrimaryConnection = openConnectionLocked(this.mConfiguration, true);
         this.mIsOpen = true;
-        this.mCloseGuard.open(ReactMessageView.EVENT_CLOSE);
+        this.mCloseGuard.open("close");
     }
 
     @Override // java.io.Closeable, java.lang.AutoCloseable
@@ -94,7 +93,7 @@ public final class SQLiteConnectionPool implements Closeable {
                 closeAvailableConnectionsAndLogExceptionsLocked();
                 int size = this.mAcquiredConnections.size();
                 if (size != 0) {
-                    Logger.m1918i("SQLiteConnectionPool", "The connection pool for " + this.mConfiguration.label + " has been closed but there are still " + size + " connections in use.  They will be closed as they are released back to the pool.");
+                    Logger.i("SQLiteConnectionPool", "The connection pool for " + this.mConfiguration.label + " has been closed but there are still " + size + " connections in use.  They will be closed as they are released back to the pool.");
                 }
                 wakeConnectionWaitersLocked();
             } catch (Throwable th) {
@@ -187,7 +186,7 @@ public final class SQLiteConnectionPool implements Closeable {
             try {
                 sQLiteConnection.reconfigure(this.mConfiguration);
             } catch (RuntimeException e) {
-                Logger.m1917e("SQLiteConnectionPool", "Failed to reconfigure released connection, closing it: " + sQLiteConnection, e);
+                Logger.e("SQLiteConnectionPool", "Failed to reconfigure released connection, closing it: " + sQLiteConnection, e);
                 acquiredConnectionStatus = AcquiredConnectionStatus.DISCARD;
             }
         }
@@ -242,7 +241,7 @@ public final class SQLiteConnectionPool implements Closeable {
     }
 
     void onConnectionLeaked() {
-        Logger.m1922w("SQLiteConnectionPool", "A SQLiteConnection object for database '" + this.mConfiguration.label + "' was leaked!  Please fix your application to end transactions in progress properly and to close the database when it is no longer needed.");
+        Logger.w("SQLiteConnectionPool", "A SQLiteConnection object for database '" + this.mConfiguration.label + "' was leaked!  Please fix your application to end transactions in progress properly and to close the database when it is no longer needed.");
         this.mConnectionLeaked.set(true);
     }
 
@@ -279,7 +278,7 @@ public final class SQLiteConnectionPool implements Closeable {
         try {
             sQLiteConnection.close();
         } catch (RuntimeException e) {
-            Logger.m1917e("SQLiteConnectionPool", "Failed to close connection, its fate is now in the hands of the merciful GC: " + sQLiteConnection, e);
+            Logger.e("SQLiteConnectionPool", "Failed to close connection, its fate is now in the hands of the merciful GC: " + sQLiteConnection, e);
         }
     }
 
@@ -293,7 +292,7 @@ public final class SQLiteConnectionPool implements Closeable {
             try {
                 sQLiteConnection.reconfigure(this.mConfiguration);
             } catch (RuntimeException e) {
-                Logger.m1917e("SQLiteConnectionPool", "Failed to reconfigure available primary connection, closing it: " + this.mAvailablePrimaryConnection, e);
+                Logger.e("SQLiteConnectionPool", "Failed to reconfigure available primary connection, closing it: " + this.mAvailablePrimaryConnection, e);
                 closeConnectionAndLogExceptionsLocked(this.mAvailablePrimaryConnection);
                 this.mAvailablePrimaryConnection = null;
             }
@@ -305,7 +304,7 @@ public final class SQLiteConnectionPool implements Closeable {
             try {
                 sQLiteConnection2.reconfigure(this.mConfiguration);
             } catch (RuntimeException e2) {
-                Logger.m1917e("SQLiteConnectionPool", "Failed to reconfigure available non-primary connection, closing it: " + sQLiteConnection2, e2);
+                Logger.e("SQLiteConnectionPool", "Failed to reconfigure available non-primary connection, closing it: " + sQLiteConnection2, e2);
                 closeConnectionAndLogExceptionsLocked(sQLiteConnection2);
                 this.mAvailableNonPrimaryConnections.remove(i);
                 size += -1;
@@ -512,7 +511,7 @@ public final class SQLiteConnectionPool implements Closeable {
                 sb.append("\n");
             }
         }
-        Logger.m1922w("SQLiteConnectionPool", sb.toString());
+        Logger.w("SQLiteConnectionPool", sb.toString());
     }
 
     private void wakeConnectionWaitersLocked() {
@@ -615,7 +614,7 @@ public final class SQLiteConnectionPool implements Closeable {
             sQLiteConnection.setOnlyAllowReadOnlyOperations((i & 1) != 0);
             this.mAcquiredConnections.put(sQLiteConnection, AcquiredConnectionStatus.NORMAL);
         } catch (RuntimeException e) {
-            Logger.m1916e("SQLiteConnectionPool", "Failed to prepare acquired connection for session, closing it: " + sQLiteConnection + ", connectionFlags=" + i);
+            Logger.e("SQLiteConnectionPool", "Failed to prepare acquired connection for session, closing it: " + sQLiteConnection + ", connectionFlags=" + i);
             closeConnectionAndLogExceptionsLocked(sQLiteConnection);
             throw e;
         }

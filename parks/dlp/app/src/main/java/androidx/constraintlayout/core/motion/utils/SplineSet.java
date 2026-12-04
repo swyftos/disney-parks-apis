@@ -8,7 +8,7 @@ import java.lang.reflect.Array;
 import java.text.DecimalFormat;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public abstract class SplineSet {
     private int count;
     protected CurveFit mCurveFit;

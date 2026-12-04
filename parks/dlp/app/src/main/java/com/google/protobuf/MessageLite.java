@@ -4,7 +4,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public interface MessageLite extends MessageLiteOrBuilder {
 
     public interface Builder extends MessageLiteOrBuilder, Cloneable {
@@ -15,7 +15,7 @@ public interface MessageLite extends MessageLiteOrBuilder {
         Builder clear();
 
         /* JADX INFO: renamed from: clone */
-        Builder mo4747clone();
+        Builder mo260clone();
 
         boolean mergeDelimitedFrom(InputStream inputStream) throws IOException;
 

@@ -10,7 +10,7 @@ import org.bouncycastle.operator.AsymmetricKeyWrapper;
 import org.bouncycastle.operator.GenericKey;
 import org.bouncycastle.operator.OperatorException;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class KeyTransRecipientInfoGenerator implements RecipientInfoGenerator {
     private IssuerAndSerialNumber issuerAndSerial;
     private byte[] subjectKeyIdentifier;

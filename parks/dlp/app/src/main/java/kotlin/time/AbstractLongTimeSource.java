@@ -1,6 +1,5 @@
 package kotlin.time;
 
-import ch.qos.logback.core.CoreConstants;
 import kotlin.Lazy;
 import kotlin.LazyKt;
 import kotlin.Metadata;
@@ -12,9 +11,9 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.math.MathKt;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SinceKotlin(version = "1.9")
-@Metadata(m1835d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\t\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0003\b'\u0018\u00002\u00020\u0001:\u0001\u0011B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\b\u0010\r\u001a\u00020\bH\u0002J\b\u0010\u000e\u001a\u00020\u000fH\u0016J\b\u0010\u0010\u001a\u00020\bH$R\u0014\u0010\u0002\u001a\u00020\u0003X\u0084\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006R\u001b\u0010\u0007\u001a\u00020\b8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b\u000b\u0010\f\u001a\u0004\b\t\u0010\n¨\u0006\u0012"}, m1836d2 = {"Lkotlin/time/AbstractLongTimeSource;", "Lkotlin/time/TimeSource$WithComparableMarks;", "unit", "Lkotlin/time/DurationUnit;", "(Lkotlin/time/DurationUnit;)V", "getUnit", "()Lkotlin/time/DurationUnit;", "zero", "", "getZero", "()J", "zero$delegate", "Lkotlin/Lazy;", "adjustedRead", "markNow", "Lkotlin/time/ComparableTimeMark;", "read", "LongTimeMark", "kotlin-stdlib"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+@Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\t\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0003\b'\u0018\u00002\u00020\u0001:\u0001\u0011B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\b\u0010\r\u001a\u00020\bH\u0002J\b\u0010\u000e\u001a\u00020\u000fH\u0016J\b\u0010\u0010\u001a\u00020\bH$R\u0014\u0010\u0002\u001a\u00020\u0003X\u0084\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006R\u001b\u0010\u0007\u001a\u00020\b8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b\u000b\u0010\f\u001a\u0004\b\t\u0010\n¨\u0006\u0012"}, d2 = {"Lkotlin/time/AbstractLongTimeSource;", "Lkotlin/time/TimeSource$WithComparableMarks;", "unit", "Lkotlin/time/DurationUnit;", "(Lkotlin/time/DurationUnit;)V", "getUnit", "()Lkotlin/time/DurationUnit;", "zero", "", "getZero", "()J", "zero$delegate", "Lkotlin/Lazy;", "adjustedRead", "markNow", "Lkotlin/time/ComparableTimeMark;", "read", "LongTimeMark", "kotlin-stdlib"}, k = 1, mv = {1, 9, 0}, xi = 48)
 @WasExperimental(markerClass = {ExperimentalTime.class})
 public abstract class AbstractLongTimeSource implements TimeSource.WithComparableMarks {
     private final DurationUnit unit;
@@ -24,16 +23,16 @@ public abstract class AbstractLongTimeSource implements TimeSource.WithComparabl
 
     protected abstract long read();
 
-    public AbstractLongTimeSource(@NotNull DurationUnit unit) {
-        Intrinsics.checkNotNullParameter(unit, "unit");
-        this.unit = unit;
+    public AbstractLongTimeSource(@NotNull DurationUnit durationUnit) {
+        Intrinsics.checkNotNullParameter(durationUnit, "unit");
+        this.unit = durationUnit;
         this.zero = LazyKt.lazy(new Function0() { // from class: kotlin.time.AbstractLongTimeSource$zero$2
             {
                 super(0);
             }
 
-            @Override // kotlin.jvm.functions.Function0
-            public final Long invoke() {
+            /* JADX INFO: renamed from: invoke, reason: merged with bridge method [inline-methods] */
+            public final Long m75invoke() {
                 return Long.valueOf(this.this$0.read());
             }
         });
@@ -62,10 +61,10 @@ public abstract class AbstractLongTimeSource implements TimeSource.WithComparabl
             this(j, abstractLongTimeSource, j2);
         }
 
-        private LongTimeMark(long j, AbstractLongTimeSource timeSource, long j2) {
-            Intrinsics.checkNotNullParameter(timeSource, "timeSource");
+        private LongTimeMark(long j, AbstractLongTimeSource abstractLongTimeSource, long j2) {
+            Intrinsics.checkNotNullParameter(abstractLongTimeSource, "timeSource");
             this.startedAt = j;
-            this.timeSource = timeSource;
+            this.timeSource = abstractLongTimeSource;
             this.offset = j2;
         }
 
@@ -86,72 +85,72 @@ public abstract class AbstractLongTimeSource implements TimeSource.WithComparabl
 
         @Override // kotlin.time.TimeMark
         /* JADX INFO: renamed from: minus-LRDsOJo */
-        public ComparableTimeMark mo5764minusLRDsOJo(long j) {
-            return ComparableTimeMark.DefaultImpls.m5767minusLRDsOJo(this, j);
+        public ComparableTimeMark mo72minusLRDsOJo(long j) {
+            return ComparableTimeMark.DefaultImpls.m76minusLRDsOJo(this, j);
         }
 
         @Override // kotlin.time.TimeMark
         /* JADX INFO: renamed from: elapsedNow-UwyO8pc */
-        public long mo5763elapsedNowUwyO8pc() {
-            return Duration.m5806minusLRDsOJo(LongSaturatedMathKt.saturatingOriginsDiff(this.timeSource.adjustedRead(), this.startedAt, this.timeSource.getUnit()), this.offset);
+        public long mo71elapsedNowUwyO8pc() {
+            return Duration.m115minusLRDsOJo(LongSaturatedMathKt.saturatingOriginsDiff(this.timeSource.adjustedRead(), this.startedAt, this.timeSource.getUnit()), this.offset);
         }
 
         @Override // kotlin.time.TimeMark
         /* JADX INFO: renamed from: plus-LRDsOJo */
-        public ComparableTimeMark mo5766plusLRDsOJo(long j) {
+        public ComparableTimeMark mo74plusLRDsOJo(long j) {
             DurationUnit unit = this.timeSource.getUnit();
-            if (Duration.m5803isInfiniteimpl(j)) {
-                return new LongTimeMark(LongSaturatedMathKt.m5877saturatingAddNuflL3o(this.startedAt, unit, j), this.timeSource, Duration.INSTANCE.m5853getZEROUwyO8pc(), null);
+            if (Duration.m112isInfiniteimpl(j)) {
+                return new LongTimeMark(LongSaturatedMathKt.m186saturatingAddNuflL3o(this.startedAt, unit, j), this.timeSource, Duration.INSTANCE.m162getZEROUwyO8pc(), null);
             }
-            long jM5823truncateToUwyO8pc$kotlin_stdlib = Duration.m5823truncateToUwyO8pc$kotlin_stdlib(j, unit);
-            long jM5807plusLRDsOJo = Duration.m5807plusLRDsOJo(Duration.m5806minusLRDsOJo(j, jM5823truncateToUwyO8pc$kotlin_stdlib), this.offset);
-            long jM5877saturatingAddNuflL3o = LongSaturatedMathKt.m5877saturatingAddNuflL3o(this.startedAt, unit, jM5823truncateToUwyO8pc$kotlin_stdlib);
-            long jM5823truncateToUwyO8pc$kotlin_stdlib2 = Duration.m5823truncateToUwyO8pc$kotlin_stdlib(jM5807plusLRDsOJo, unit);
-            long jM5877saturatingAddNuflL3o2 = LongSaturatedMathKt.m5877saturatingAddNuflL3o(jM5877saturatingAddNuflL3o, unit, jM5823truncateToUwyO8pc$kotlin_stdlib2);
-            long jM5806minusLRDsOJo = Duration.m5806minusLRDsOJo(jM5807plusLRDsOJo, jM5823truncateToUwyO8pc$kotlin_stdlib2);
-            long jM5792getInWholeNanosecondsimpl = Duration.m5792getInWholeNanosecondsimpl(jM5806minusLRDsOJo);
-            if (jM5877saturatingAddNuflL3o2 != 0 && jM5792getInWholeNanosecondsimpl != 0 && (jM5877saturatingAddNuflL3o2 ^ jM5792getInWholeNanosecondsimpl) < 0) {
-                long duration = DurationKt.toDuration(MathKt.getSign(jM5792getInWholeNanosecondsimpl), unit);
-                jM5877saturatingAddNuflL3o2 = LongSaturatedMathKt.m5877saturatingAddNuflL3o(jM5877saturatingAddNuflL3o2, unit, duration);
-                jM5806minusLRDsOJo = Duration.m5806minusLRDsOJo(jM5806minusLRDsOJo, duration);
+            long jM132truncateToUwyO8pc$kotlin_stdlib = Duration.m132truncateToUwyO8pc$kotlin_stdlib(j, unit);
+            long jM116plusLRDsOJo = Duration.m116plusLRDsOJo(Duration.m115minusLRDsOJo(j, jM132truncateToUwyO8pc$kotlin_stdlib), this.offset);
+            long jM186saturatingAddNuflL3o = LongSaturatedMathKt.m186saturatingAddNuflL3o(this.startedAt, unit, jM132truncateToUwyO8pc$kotlin_stdlib);
+            long jM132truncateToUwyO8pc$kotlin_stdlib2 = Duration.m132truncateToUwyO8pc$kotlin_stdlib(jM116plusLRDsOJo, unit);
+            long jM186saturatingAddNuflL3o2 = LongSaturatedMathKt.m186saturatingAddNuflL3o(jM186saturatingAddNuflL3o, unit, jM132truncateToUwyO8pc$kotlin_stdlib2);
+            long jM115minusLRDsOJo = Duration.m115minusLRDsOJo(jM116plusLRDsOJo, jM132truncateToUwyO8pc$kotlin_stdlib2);
+            long jM101getInWholeNanosecondsimpl = Duration.m101getInWholeNanosecondsimpl(jM115minusLRDsOJo);
+            if (jM186saturatingAddNuflL3o2 != 0 && jM101getInWholeNanosecondsimpl != 0 && (jM186saturatingAddNuflL3o2 ^ jM101getInWholeNanosecondsimpl) < 0) {
+                long duration = DurationKt.toDuration(MathKt.getSign(jM101getInWholeNanosecondsimpl), unit);
+                jM186saturatingAddNuflL3o2 = LongSaturatedMathKt.m186saturatingAddNuflL3o(jM186saturatingAddNuflL3o2, unit, duration);
+                jM115minusLRDsOJo = Duration.m115minusLRDsOJo(jM115minusLRDsOJo, duration);
             }
-            if ((1 | (jM5877saturatingAddNuflL3o2 - 1)) == Long.MAX_VALUE) {
-                jM5806minusLRDsOJo = Duration.INSTANCE.m5853getZEROUwyO8pc();
+            if ((1 | (jM186saturatingAddNuflL3o2 - 1)) == Long.MAX_VALUE) {
+                jM115minusLRDsOJo = Duration.INSTANCE.m162getZEROUwyO8pc();
             }
-            return new LongTimeMark(jM5877saturatingAddNuflL3o2, this.timeSource, jM5806minusLRDsOJo, null);
+            return new LongTimeMark(jM186saturatingAddNuflL3o2, this.timeSource, jM115minusLRDsOJo, null);
         }
 
         @Override // kotlin.time.ComparableTimeMark
         /* JADX INFO: renamed from: minus-UwyO8pc */
-        public long mo5765minusUwyO8pc(ComparableTimeMark other) {
-            Intrinsics.checkNotNullParameter(other, "other");
-            if (other instanceof LongTimeMark) {
-                LongTimeMark longTimeMark = (LongTimeMark) other;
+        public long mo73minusUwyO8pc(ComparableTimeMark comparableTimeMark) {
+            Intrinsics.checkNotNullParameter(comparableTimeMark, "other");
+            if (comparableTimeMark instanceof LongTimeMark) {
+                LongTimeMark longTimeMark = (LongTimeMark) comparableTimeMark;
                 if (Intrinsics.areEqual(this.timeSource, longTimeMark.timeSource)) {
-                    return Duration.m5807plusLRDsOJo(LongSaturatedMathKt.saturatingOriginsDiff(this.startedAt, longTimeMark.startedAt, this.timeSource.getUnit()), Duration.m5806minusLRDsOJo(this.offset, longTimeMark.offset));
+                    return Duration.m116plusLRDsOJo(LongSaturatedMathKt.saturatingOriginsDiff(this.startedAt, longTimeMark.startedAt, this.timeSource.getUnit()), Duration.m115minusLRDsOJo(this.offset, longTimeMark.offset));
                 }
             }
-            throw new IllegalArgumentException("Subtracting or comparing time marks from different time sources is not possible: " + this + " and " + other);
+            throw new IllegalArgumentException("Subtracting or comparing time marks from different time sources is not possible: " + this + " and " + comparableTimeMark);
         }
 
         @Override // kotlin.time.ComparableTimeMark
         public boolean equals(Object obj) {
-            return (obj instanceof LongTimeMark) && Intrinsics.areEqual(this.timeSource, ((LongTimeMark) obj).timeSource) && Duration.m5777equalsimpl0(mo5765minusUwyO8pc((ComparableTimeMark) obj), Duration.INSTANCE.m5853getZEROUwyO8pc());
+            return (obj instanceof LongTimeMark) && Intrinsics.areEqual(this.timeSource, ((LongTimeMark) obj).timeSource) && Duration.m86equalsimpl0(mo73minusUwyO8pc((ComparableTimeMark) obj), Duration.INSTANCE.m162getZEROUwyO8pc());
         }
 
         @Override // kotlin.time.ComparableTimeMark
         public int hashCode() {
-            return (Duration.m5799hashCodeimpl(this.offset) * 37) + Long.hashCode(this.startedAt);
+            return (Duration.m108hashCodeimpl(this.offset) * 37) + Long.hashCode(this.startedAt);
         }
 
         public String toString() {
-            return "LongTimeMark(" + this.startedAt + DurationUnitKt__DurationUnitKt.shortName(this.timeSource.getUnit()) + " + " + ((Object) Duration.m5820toStringimpl(this.offset)) + ", " + this.timeSource + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "LongTimeMark(" + this.startedAt + DurationUnitKt__DurationUnitKt.shortName(this.timeSource.getUnit()) + " + " + ((Object) Duration.m129toStringimpl(this.offset)) + ", " + this.timeSource + ')';
         }
     }
 
     @Override // kotlin.time.TimeSource
     @NotNull
     public ComparableTimeMark markNow() {
-        return new LongTimeMark(adjustedRead(), this, Duration.INSTANCE.m5853getZEROUwyO8pc(), null);
+        return new LongTimeMark(adjustedRead(), this, Duration.INSTANCE.m162getZEROUwyO8pc(), null);
     }
 }

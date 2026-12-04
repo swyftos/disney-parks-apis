@@ -12,7 +12,7 @@ import org.bouncycastle.asn1.dvcs.TargetEtcChain;
 import org.bouncycastle.asn1.x509.Extension;
 import org.bouncycastle.cert.X509CertificateHolder;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class VPKCRequestBuilder extends DVCSRequestBuilder {
     private List chains;
 

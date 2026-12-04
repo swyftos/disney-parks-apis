@@ -6,16 +6,16 @@ import androidx.annotation.Nullable;
 import androidx.camera.core.impl.utils.executor.CameraXExecutors;
 import androidx.concurrent.futures.CallbackToFutureAdapter;
 import androidx.core.util.Preconditions;
-import androidx.lifecycle.LiveData;
-import androidx.lifecycle.MutableLiveData;
-import androidx.lifecycle.Observer;
+import androidx.savedstate.LiveData;
+import androidx.savedstate.MutableLiveData;
+import androidx.savedstate.Observer;
 import com.google.common.util.concurrent.ListenableFuture;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class LiveDataObservable<T> implements Observable<T> {
     final MutableLiveData mLiveData = new MutableLiveData();
     private final Map mObservers = new HashMap();
@@ -189,7 +189,7 @@ public final class LiveDataObservable<T> implements Observable<T> {
             this.mActive.set(false);
         }
 
-        @Override // androidx.lifecycle.Observer
+        @Override // androidx.savedstate.Observer
         public void onChanged(final Result result) {
             this.mExecutor.execute(new Runnable() { // from class: androidx.camera.core.impl.LiveDataObservable$LiveDataObserverAdapter$$ExternalSyntheticLambda0
                 @Override // java.lang.Runnable

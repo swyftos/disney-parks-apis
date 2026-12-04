@@ -6,7 +6,7 @@ import android.graphics.Path;
 import android.util.Property;
 import androidx.annotation.DoNotInline;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 abstract class PropertyValuesHolderUtils {
     static PropertyValuesHolder ofPointF(Property property, Path path) {
         return Api21Impl.ofObject(property, path);

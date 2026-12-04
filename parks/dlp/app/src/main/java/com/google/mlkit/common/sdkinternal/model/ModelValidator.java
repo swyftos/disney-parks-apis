@@ -6,7 +6,7 @@ import com.google.android.gms.common.annotation.KeepForSdk;
 import com.google.mlkit.common.model.RemoteModel;
 import java.io.File;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @KeepForSdk
 public interface ModelValidator {
 

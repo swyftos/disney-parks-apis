@@ -4,11 +4,10 @@ import androidx.annotation.Nullable;
 import androidx.media3.common.util.Log;
 import androidx.media3.common.util.ParsableByteArray;
 import androidx.media3.common.util.UnstableApi;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import java.nio.ByteBuffer;
 import java.util.UUID;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class PsshAtomUtil {
     public static byte[] buildPsshAtom(UUID uuid, @Nullable byte[] bArr) {
@@ -70,7 +69,7 @@ public final class PsshAtomUtil {
             return null;
         }
         if (!uuid.equals(psshAtom.uuid)) {
-            Log.m230w("PsshAtomUtil", "UUID mismatch. Expected: " + uuid + ", got: " + psshAtom.uuid + InstructionFileId.DOT);
+            Log.w("PsshAtomUtil", "UUID mismatch. Expected: " + uuid + ", got: " + psshAtom.uuid + ".");
             return null;
         }
         return psshAtom.schemeData;
@@ -87,17 +86,17 @@ public final class PsshAtomUtil {
         int iBytesLeft = parsableByteArray.bytesLeft();
         int i = parsableByteArray.readInt();
         if (i != iBytesLeft) {
-            Log.m230w("PsshAtomUtil", "Advertised atom size (" + i + ") does not match buffer size: " + iBytesLeft);
+            Log.w("PsshAtomUtil", "Advertised atom size (" + i + ") does not match buffer size: " + iBytesLeft);
             return null;
         }
         int i2 = parsableByteArray.readInt();
         if (i2 != 1886614376) {
-            Log.m230w("PsshAtomUtil", "Atom type is not pssh: " + i2);
+            Log.w("PsshAtomUtil", "Atom type is not pssh: " + i2);
             return null;
         }
         int fullAtomVersion = Atom.parseFullAtomVersion(parsableByteArray.readInt());
         if (fullAtomVersion > 1) {
-            Log.m230w("PsshAtomUtil", "Unsupported pssh version: " + fullAtomVersion);
+            Log.w("PsshAtomUtil", "Unsupported pssh version: " + fullAtomVersion);
             return null;
         }
         UUID uuid = new UUID(parsableByteArray.readLong(), parsableByteArray.readLong());
@@ -113,7 +112,7 @@ public final class PsshAtomUtil {
         int unsignedIntToInt2 = parsableByteArray.readUnsignedIntToInt();
         int iBytesLeft2 = parsableByteArray.bytesLeft();
         if (unsignedIntToInt2 != iBytesLeft2) {
-            Log.m230w("PsshAtomUtil", "Atom data size (" + unsignedIntToInt2 + ") does not match the bytes left: " + iBytesLeft2);
+            Log.w("PsshAtomUtil", "Atom data size (" + unsignedIntToInt2 + ") does not match the bytes left: " + iBytesLeft2);
             return null;
         }
         byte[] bArr2 = new byte[unsignedIntToInt2];

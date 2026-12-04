@@ -10,7 +10,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.FutureTask;
 import java.util.concurrent.ThreadPoolExecutor;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final class ThreadPoolExecutorExtractor {
     private final Handler mainHandler;
     private static final Callable MODERN_ASYNC_TASK_EXTRACTOR = new Callable<Optional<ThreadPoolExecutor>>() { // from class: androidx.test.espresso.base.ThreadPoolExecutorExtractor.2
@@ -18,7 +18,7 @@ final class ThreadPoolExecutorExtractor {
         /* JADX INFO: renamed from: call, reason: merged with bridge method [inline-methods] */
         public Optional<ThreadPoolExecutor> call2() {
             try {
-                return Optional.m385of((ThreadPoolExecutor) Class.forName("androidx.loader.content.ModernAsyncTask").getField("THREAD_POOL_EXECUTOR").get(null));
+                return Optional.of((ThreadPoolExecutor) Class.forName("androidx.loader.content.ModernAsyncTask").getField("THREAD_POOL_EXECUTOR").get(null));
             } catch (ClassNotFoundException unused) {
                 return Optional.absent();
             } catch (NoSuchFieldException unused2) {
@@ -40,7 +40,7 @@ final class ThreadPoolExecutorExtractor {
             try {
                 Field declaredField = ((Class) ThreadPoolExecutorExtractor.LOAD_ASYNC_TASK_CLASS.call()).getDeclaredField("sExecutor");
                 declaredField.setAccessible(true);
-                return Optional.m385of((ThreadPoolExecutor) declaredField.get(null));
+                return Optional.of((ThreadPoolExecutor) declaredField.get(null));
             } catch (ClassNotFoundException unused) {
                 return Optional.absent();
             } catch (NoSuchFieldException unused2) {
@@ -53,7 +53,7 @@ final class ThreadPoolExecutorExtractor {
         /* JADX INFO: renamed from: call, reason: merged with bridge method [inline-methods] */
         public Optional<ThreadPoolExecutor> call2() {
             try {
-                return Optional.m385of((ThreadPoolExecutor) ((Class) ThreadPoolExecutorExtractor.LOAD_ASYNC_TASK_CLASS.call()).getField("THREAD_POOL_EXECUTOR").get(null));
+                return Optional.of((ThreadPoolExecutor) ((Class) ThreadPoolExecutorExtractor.LOAD_ASYNC_TASK_CLASS.call()).getField("THREAD_POOL_EXECUTOR").get(null));
             } catch (ClassNotFoundException unused) {
                 return Optional.absent();
             } catch (NoSuchFieldException unused2) {

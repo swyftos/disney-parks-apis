@@ -1,10 +1,11 @@
 package org.bouncycastle.crypto.modes.gcm;
 
+import org.bouncycastle.bcpg.sig.RevocationKeyTags;
 import org.bouncycastle.math.raw.Interleave;
 import org.bouncycastle.util.Longs;
 import org.bouncycastle.util.Pack;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class GCMUtil {
     public static void asBytes(int[] iArr, byte[] bArr) {
         Pack.intToBigEndian(iArr, bArr, 0);
@@ -240,7 +241,7 @@ public abstract class GCMUtil {
 
     public static byte[] oneAsBytes() {
         byte[] bArr = new byte[16];
-        bArr[0] = -128;
+        bArr[0] = RevocationKeyTags.CLASS_DEFAULT;
         return bArr;
     }
 
@@ -255,7 +256,7 @@ public abstract class GCMUtil {
     }
 
     public static long[] pAsLongs() {
-        return new long[]{com.google.common.primitives.Longs.MAX_POWER_OF_TWO, 0};
+        return new long[]{4611686018427387904L, 0};
     }
 
     public static void square(long[] jArr, long[] jArr2) {

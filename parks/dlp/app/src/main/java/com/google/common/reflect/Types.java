@@ -1,6 +1,5 @@
 package com.google.common.reflect;
 
-import ch.qos.logback.classic.spi.CallerData;
 import com.google.common.base.Function;
 import com.google.common.base.Joiner;
 import com.google.common.base.Preconditions;
@@ -9,6 +8,7 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Iterables;
 import com.google.common.collect.UnmodifiableIterator;
+import com.google.maps.android.BuildConfig;
 import java.io.Serializable;
 import java.lang.reflect.AnnotatedElement;
 import java.lang.reflect.Array;
@@ -27,12 +27,10 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicReference;
-import kotlin.text.Typography;
-import okhttp3.HttpUrl;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class Types {
-    private static final Joiner COMMA_JOINER = Joiner.m1489on(", ").useForNull("null");
+    private static final Joiner COMMA_JOINER = Joiner.on(", ").useForNull(BuildConfig.TRAVIS);
 
     static final class NativeTypeVariableEquals {
         static final boolean NATIVE_TYPE_VARIABLE_ONLY = !NativeTypeVariableEquals.class.getTypeParameters()[0].equals(Types.newArtificialTypeVariable(NativeTypeVariableEquals.class, "X", new Type[0]));
@@ -90,7 +88,7 @@ abstract class Types {
         private static ClassOwnership detectJvmBehavior() {
             new C1LocalClass() { // from class: com.google.common.reflect.Types.ClassOwnership.3
             };
-            ParameterizedType parameterizedType = (ParameterizedType) C41063.class.getGenericSuperclass();
+            ParameterizedType parameterizedType = (ParameterizedType) AnonymousClass3.class.getGenericSuperclass();
             Objects.requireNonNull(parameterizedType);
             ParameterizedType parameterizedType2 = parameterizedType;
             for (ClassOwnership classOwnership : values()) {
@@ -179,7 +177,7 @@ abstract class Types {
         }
 
         public String toString() {
-            return Types.toString(this.componentType) + HttpUrl.PATH_SEGMENT_ENCODE_SET_URI;
+            return Types.toString(this.componentType) + "[]";
         }
 
         public int hashCode() {
@@ -234,7 +232,7 @@ abstract class Types {
                 }
             }
             sb.append(this.rawType.getName());
-            sb.append(Typography.less);
+            sb.append('<');
             Joiner joiner = Types.COMMA_JOINER;
             ImmutableList immutableList = this.argumentsList;
             final JavaVersion javaVersion2 = JavaVersion.CURRENT;
@@ -245,7 +243,7 @@ abstract class Types {
                     return javaVersion2.typeName((Type) obj);
                 }
             })));
-            sb.append(Typography.greater);
+            sb.append('>');
             return sb.toString();
         }
 
@@ -384,7 +382,7 @@ abstract class Types {
         }
 
         public String toString() {
-            StringBuilder sb = new StringBuilder(CallerData.f188NA);
+            StringBuilder sb = new StringBuilder("?");
             UnmodifiableIterator it = this.lowerBounds.iterator();
             while (it.hasNext()) {
                 Type type = (Type) it.next();
@@ -429,7 +427,7 @@ abstract class Types {
     	at jadx.core.utils.InsnRemover.removeSsaVar(InsnRemover.java:164)
     	at jadx.core.utils.InsnRemover.unbindResult(InsnRemover.java:129)
     	at jadx.core.utils.InsnRemover.lambda$unbindInsns$1(InsnRemover.java:101)
-    	at java.base/java.util.ArrayList.forEach(Unknown Source)
+    	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
     	at jadx.core.utils.InsnRemover.unbindInsns(InsnRemover.java:100)
     	at jadx.core.utils.InsnRemover.removeAllAndUnbind(InsnRemover.java:257)
     	at jadx.core.dex.visitors.EnumVisitor.convertToEnum(EnumVisitor.java:187)

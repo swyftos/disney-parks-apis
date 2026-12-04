@@ -1,6 +1,5 @@
 package com.google.common.util.concurrent;
 
-import androidx.camera.video.AudioStats;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.io.IOException;
 import java.io.ObjectInputStream;
@@ -8,7 +7,7 @@ import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.util.concurrent.atomic.AtomicLong;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class AtomicDouble extends Number implements Serializable {
     private static final long serialVersionUID = 0;
     private transient AtomicLong value;
@@ -18,7 +17,7 @@ public class AtomicDouble extends Number implements Serializable {
     }
 
     public AtomicDouble() {
-        this(AudioStats.AUDIO_AMPLITUDE_NONE);
+        this(0.0d);
     }
 
     public final double get() {

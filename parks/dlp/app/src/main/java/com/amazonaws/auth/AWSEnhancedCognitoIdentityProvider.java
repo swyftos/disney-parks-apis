@@ -4,7 +4,7 @@ import com.amazonaws.ClientConfiguration;
 import com.amazonaws.services.cognitoidentity.AmazonCognitoIdentity;
 import com.amazonaws.services.cognitoidentity.AmazonCognitoIdentityClient;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class AWSEnhancedCognitoIdentityProvider extends AWSAbstractCognitoIdentityProvider {
     public AWSEnhancedCognitoIdentityProvider(String str, String str2) {
         this(str, str2, new ClientConfiguration());

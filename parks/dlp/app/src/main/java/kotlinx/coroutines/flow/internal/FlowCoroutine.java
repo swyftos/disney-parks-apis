@@ -4,7 +4,7 @@ import kotlin.coroutines.Continuation;
 import kotlin.coroutines.CoroutineContext;
 import kotlinx.coroutines.internal.ScopeCoroutine;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class FlowCoroutine extends ScopeCoroutine {
     public FlowCoroutine(CoroutineContext coroutineContext, Continuation continuation) {
         super(coroutineContext, continuation);

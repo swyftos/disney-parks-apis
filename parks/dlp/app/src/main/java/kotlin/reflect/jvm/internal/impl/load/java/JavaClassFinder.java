@@ -1,6 +1,5 @@
 package kotlin.reflect.jvm.internal.impl.load.java;
 
-import ch.qos.logback.core.CoreConstants;
 import java.util.Arrays;
 import java.util.Set;
 import kotlin.jvm.internal.DefaultConstructorMarker;
@@ -12,7 +11,7 @@ import kotlin.reflect.jvm.internal.impl.name.FqName;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface JavaClassFinder {
     @Nullable
     JavaClass findClass(@NotNull Request request);
@@ -49,7 +48,7 @@ public interface JavaClassFinder {
 
         @NotNull
         public String toString() {
-            return "Request(classId=" + this.classId + ", previouslyFoundClassFileContent=" + Arrays.toString(this.previouslyFoundClassFileContent) + ", outerClass=" + this.outerClass + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "Request(classId=" + this.classId + ", previouslyFoundClassFileContent=" + Arrays.toString(this.previouslyFoundClassFileContent) + ", outerClass=" + this.outerClass + ')';
         }
 
         public Request(@NotNull ClassId classId, @Nullable byte[] bArr, @Nullable JavaClass javaClass) {

@@ -1,7 +1,7 @@
 package com.google.common.hash;
 
-import com.amazonaws.services.p017s3.internal.Constants;
 import com.google.common.base.Preconditions;
+import com.google.mlkit.vision.barcode.common.Barcode;
 import java.security.Key;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -11,14 +11,13 @@ import java.util.zip.Adler32;
 import java.util.zip.CRC32;
 import java.util.zip.Checksum;
 import javax.crypto.spec.SecretKeySpec;
-import org.apache.commons.codec.digest.MessageDigestAlgorithms;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class Hashing {
     static final int GOOD_FAST_HASH_SEED = (int) System.currentTimeMillis();
 
     private static class Md5Holder {
-        static final HashFunction MD5 = new MessageDigestHashFunction(MessageDigestAlgorithms.MD5, "Hashing.md5()");
+        static final HashFunction MD5 = new MessageDigestHashFunction("MD5", "Hashing.md5()");
     }
 
     private static class Sha1Holder {
@@ -45,7 +44,7 @@ public final class Hashing {
         if (iCheckPositiveAndMakeMultipleOf32 <= 128) {
             return Murmur3_128HashFunction.GOOD_FAST_HASH_128;
         }
-        int i2 = (iCheckPositiveAndMakeMultipleOf32 + 127) / 128;
+        int i2 = (iCheckPositiveAndMakeMultipleOf32 + 127) / Barcode.FORMAT_ITF;
         HashFunction[] hashFunctionArr = new HashFunction[i2];
         hashFunctionArr[0] = Murmur3_128HashFunction.GOOD_FAST_HASH_128;
         int i3 = GOOD_FAST_HASH_SEED;
@@ -121,11 +120,11 @@ public final class Hashing {
     }
 
     public static HashFunction hmacSha1(Key key) {
-        return new MacHashFunction(Constants.HMAC_SHA1_ALGORITHM, key, hmacToString("hmacSha1", key));
+        return new MacHashFunction("HmacSHA1", key, hmacToString("hmacSha1", key));
     }
 
     public static HashFunction hmacSha1(byte[] bArr) {
-        return hmacSha1(new SecretKeySpec((byte[]) Preconditions.checkNotNull(bArr), Constants.HMAC_SHA1_ALGORITHM));
+        return hmacSha1(new SecretKeySpec((byte[]) Preconditions.checkNotNull(bArr), "HmacSHA1"));
     }
 
     public static HashFunction hmacSha256(Key key) {

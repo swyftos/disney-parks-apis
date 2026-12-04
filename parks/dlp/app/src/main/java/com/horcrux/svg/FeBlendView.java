@@ -6,12 +6,10 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffXfermode;
-import androidx.camera.video.AudioStats;
 import com.facebook.react.bridge.ReactContext;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.HashMap;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @SuppressLint({"ViewConstructor"})
 class FeBlendView extends FilterPrimitiveView {
     String mIn1;
@@ -20,10 +18,10 @@ class FeBlendView extends FilterPrimitiveView {
 
     public FeBlendView(ReactContext reactContext) {
         super(reactContext);
-        this.mFilterSubregion.f3616mX = new SVGLength(AudioStats.AUDIO_AMPLITUDE_NONE);
-        this.mFilterSubregion.f3617mY = new SVGLength(AudioStats.AUDIO_AMPLITUDE_NONE);
-        this.mFilterSubregion.f3615mW = new SVGLength("100%");
-        this.mFilterSubregion.f3614mH = new SVGLength("100%");
+        this.mFilterSubregion.mX = new SVGLength(0.0d);
+        this.mFilterSubregion.mY = new SVGLength(0.0d);
+        this.mFilterSubregion.mW = new SVGLength("100%");
+        this.mFilterSubregion.mH = new SVGLength("100%");
     }
 
     public void setIn1(String str) {
@@ -56,8 +54,8 @@ class FeBlendView extends FilterPrimitiveView {
         Bitmap bitmapCreateBitmap = Bitmap.createBitmap(source.getWidth(), source.getHeight(), Bitmap.Config.ARGB_8888);
         Canvas canvas = new Canvas(bitmapCreateBitmap);
         Paint paint = new Paint(1);
-        canvas.drawBitmap(source, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, paint);
-        int i = C43641.$SwitchMap$com$horcrux$svg$FilterProperties$FeBlendMode[this.mMode.ordinal()];
+        canvas.drawBitmap(source, 0.0f, 0.0f, paint);
+        int i = AnonymousClass1.$SwitchMap$com$horcrux$svg$FilterProperties$FeBlendMode[this.mMode.ordinal()];
         if (i == 1 || i == 2) {
             paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OVER));
         } else if (i == 3) {
@@ -67,7 +65,7 @@ class FeBlendView extends FilterPrimitiveView {
         } else if (i == 5) {
             paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DARKEN));
         }
-        canvas.drawBitmap(source2, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, paint);
+        canvas.drawBitmap(source2, 0.0f, 0.0f, paint);
         return bitmapCreateBitmap;
     }
 
@@ -85,8 +83,8 @@ class FeBlendView extends FilterPrimitiveView {
         return new float[]{1.0f - ((1.0f - f) * (1.0f - f2)), f5, (f6 * f * (1.0f - f2)) + (f7 * f2 * (1.0f - f)) + (f6 * f * f7 * f2), (f8 * f * (1.0f - f2)) + (f9 * f2 * (1.0f - f)) + (f8 * f * f9 * f2)};
     }
 
-    /* JADX INFO: renamed from: com.horcrux.svg.FeBlendView$1 */
-    static /* synthetic */ class C43641 {
+    /* JADX INFO: renamed from: com.horcrux.svg.FeBlendView$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$horcrux$svg$FilterProperties$FeBlendMode;
 
         static {

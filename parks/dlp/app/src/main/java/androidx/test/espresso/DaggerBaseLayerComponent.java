@@ -32,11 +32,11 @@ import androidx.test.espresso.base.ViewFinderImpl_Factory;
 import androidx.test.espresso.core.internal.deps.dagger.internal.DoubleCheck;
 import androidx.test.espresso.core.internal.deps.dagger.internal.Preconditions;
 import androidx.test.espresso.core.internal.deps.guava.util.concurrent.ListeningExecutorService;
-import androidx.test.internal.platform.p012os.ControlledLooper;
+import androidx.test.internal.platform.os.ControlledLooper;
 import java.util.concurrent.Executor;
 import javax.inject.Provider;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class DaggerBaseLayerComponent implements BaseLayerComponent {
     private final BaseLayerModule baseLayerModule;
     private Provider failureHandlerHolderProvider;
@@ -119,7 +119,7 @@ public final class DaggerBaseLayerComponent implements BaseLayerComponent {
 
         @Override // androidx.test.espresso.ViewInteractionComponent
         public ViewInteraction viewInteraction() {
-            return new ViewInteraction((UiController) DaggerBaseLayerComponent.this.provideUiControllerProvider.get2(), viewFinder(), (Executor) DaggerBaseLayerComponent.this.provideMainThreadExecutorProvider.get2(), DaggerBaseLayerComponent.this.failureHandler(), ViewInteractionModule_ProvideViewMatcherFactory.provideViewMatcher(this.viewInteractionModule), ViewInteractionModule_ProvideRootMatcherFactory.provideRootMatcher(this.viewInteractionModule), ViewInteractionModule_ProvideNeedsActivityFactory.provideNeedsActivity(this.viewInteractionModule), ViewInteractionModule_ProvideRemoteInteractionFactory.provideRemoteInteraction(this.viewInteractionModule), (ListeningExecutorService) DaggerBaseLayerComponent.this.provideRemoteExecutorProvider.get2(), (ControlledLooper) DaggerBaseLayerComponent.this.provideControlledLooperProvider.get2());
+            return new ViewInteraction((UiController) DaggerBaseLayerComponent.this.provideUiControllerProvider.get(), viewFinder(), (Executor) DaggerBaseLayerComponent.this.provideMainThreadExecutorProvider.get(), DaggerBaseLayerComponent.this.failureHandler(), ViewInteractionModule_ProvideViewMatcherFactory.provideViewMatcher(this.viewInteractionModule), ViewInteractionModule_ProvideRootMatcherFactory.provideRootMatcher(this.viewInteractionModule), ViewInteractionModule_ProvideNeedsActivityFactory.provideNeedsActivity(this.viewInteractionModule), ViewInteractionModule_ProvideRemoteInteractionFactory.provideRemoteInteraction(this.viewInteractionModule), (ListeningExecutorService) DaggerBaseLayerComponent.this.provideRemoteExecutorProvider.get(), (ControlledLooper) DaggerBaseLayerComponent.this.provideControlledLooperProvider.get());
         }
     }
 
@@ -167,7 +167,7 @@ public final class DaggerBaseLayerComponent implements BaseLayerComponent {
     }
 
     private Object rootsOracle() {
-        return RootsOracle_Factory.newInstance((Looper) this.provideMainLooperProvider.get2());
+        return RootsOracle_Factory.newInstance((Looper) this.provideMainLooperProvider.get());
     }
 
     @Override // androidx.test.espresso.BaseLayerComponent
@@ -177,27 +177,27 @@ public final class DaggerBaseLayerComponent implements BaseLayerComponent {
 
     @Override // androidx.test.espresso.BaseLayerComponent
     public ControlledLooper controlledLooper() {
-        return (ControlledLooper) this.provideControlledLooperProvider.get2();
+        return (ControlledLooper) this.provideControlledLooperProvider.get();
     }
 
     @Override // androidx.test.espresso.BaseLayerComponent
     public FailureHandler failureHandler() {
-        return BaseLayerModule_ProvideFailureHandlerFactory.provideFailureHandler(this.baseLayerModule, (BaseLayerModule.FailureHandlerHolder) this.failureHandlerHolderProvider.get2());
+        return BaseLayerModule_ProvideFailureHandlerFactory.provideFailureHandler(this.baseLayerModule, (BaseLayerModule.FailureHandlerHolder) this.failureHandlerHolderProvider.get());
     }
 
     @Override // androidx.test.espresso.BaseLayerComponent
     public BaseLayerModule.FailureHandlerHolder failureHolder() {
-        return (BaseLayerModule.FailureHandlerHolder) this.failureHandlerHolderProvider.get2();
+        return (BaseLayerModule.FailureHandlerHolder) this.failureHandlerHolderProvider.get();
     }
 
     @Override // androidx.test.espresso.BaseLayerComponent
     public IdlingResourceRegistry idlingResourceRegistry() {
-        return (IdlingResourceRegistry) this.idlingResourceRegistryProvider.get2();
+        return (IdlingResourceRegistry) this.idlingResourceRegistryProvider.get();
     }
 
     @Override // androidx.test.espresso.BaseLayerComponent
     public Executor mainThreadExecutor() {
-        return (Executor) this.provideMainThreadExecutorProvider.get2();
+        return (Executor) this.provideMainThreadExecutorProvider.get();
     }
 
     @Override // androidx.test.espresso.BaseLayerComponent
@@ -208,6 +208,6 @@ public final class DaggerBaseLayerComponent implements BaseLayerComponent {
 
     @Override // androidx.test.espresso.BaseLayerComponent
     public UiController uiController() {
-        return (UiController) this.provideUiControllerProvider.get2();
+        return (UiController) this.provideUiControllerProvider.get();
     }
 }

@@ -1,14 +1,12 @@
 package org.apache.commons.lang3.builder;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class IDKey {
-
-    /* JADX INFO: renamed from: id */
-    private final int f3988id;
+    private final int id;
     private final Object value;
 
     IDKey(Object obj) {
-        this.f3988id = System.identityHashCode(obj);
+        this.id = System.identityHashCode(obj);
         this.value = obj;
     }
 
@@ -17,10 +15,10 @@ final class IDKey {
             return false;
         }
         IDKey iDKey = (IDKey) obj;
-        return this.f3988id == iDKey.f3988id && this.value == iDKey.value;
+        return this.id == iDKey.id && this.value == iDKey.value;
     }
 
     public int hashCode() {
-        return this.f3988id;
+        return this.id;
     }
 }

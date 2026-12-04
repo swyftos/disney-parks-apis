@@ -1,12 +1,13 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.core.sym;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonFactory;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.util.InternCache;
 import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicReference;
+import kotlin.io.ConstantsKt;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class ByteQuadsCanonicalizer {
     private int _count;
     private final boolean _failOnDoS;
@@ -104,7 +105,7 @@ public final class ByteQuadsCanonicalizer {
         if (i > 6000) {
             tableInfo = TableInfo.createInitial(64);
         }
-        PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this._tableInfo, tableInfo2, tableInfo);
+        PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this._tableInfo, tableInfo2, tableInfo);
     }
 
     public int size() {
@@ -713,7 +714,7 @@ public final class ByteQuadsCanonicalizer {
         int i3 = i2 + i;
         int[] iArr2 = this._hashArea;
         if (i3 > iArr2.length) {
-            this._hashArea = Arrays.copyOf(this._hashArea, this._hashArea.length + Math.max(i3 - iArr2.length, Math.min(4096, this._hashSize)));
+            this._hashArea = Arrays.copyOf(this._hashArea, this._hashArea.length + Math.max(i3 - iArr2.length, Math.min(ConstantsKt.DEFAULT_BLOCK_SIZE, this._hashSize)));
         }
         System.arraycopy(iArr, 0, this._hashArea, i2, i);
         this._longNameOffset += i;

@@ -4,12 +4,12 @@ import android.content.Context;
 import android.graphics.Typeface;
 import androidx.annotation.RequiresApi;
 import androidx.annotation.RestrictTo;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import java.lang.reflect.Array;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @RequiresApi(28)
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP_PREFIX})
 public class TypefaceCompatApi28Impl extends TypefaceCompatApi26Impl {
@@ -18,7 +18,7 @@ public class TypefaceCompatApi28Impl extends TypefaceCompatApi26Impl {
         try {
             Object objNewInstance = Array.newInstance(this.mFontFamily, 1);
             Array.set(objNewInstance, 0, obj);
-            return (Typeface) this.mCreateFromFamiliesWithDefault.invoke(null, objNewInstance, C0740C.SANS_SERIF_NAME, -1, -1);
+            return (Typeface) this.mCreateFromFamiliesWithDefault.invoke(null, objNewInstance, C.SANS_SERIF_NAME, -1, -1);
         } catch (IllegalAccessException | InvocationTargetException e) {
             throw new RuntimeException(e);
         }

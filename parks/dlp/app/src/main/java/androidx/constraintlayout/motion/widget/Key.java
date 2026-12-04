@@ -6,7 +6,7 @@ import androidx.constraintlayout.motion.utils.ViewSpline;
 import java.util.HashMap;
 import java.util.HashSet;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public abstract class Key {
     public static final String ALPHA = "alpha";
     public static final String CURVEFIT = "curveFit";
@@ -42,7 +42,7 @@ public abstract class Key {
 
     @Override // 
     /* JADX INFO: renamed from: clone, reason: merged with bridge method [inline-methods] */
-    public abstract Key mo2366clone();
+    public abstract Key mo219clone();
 
     abstract void getAttributeNames(HashSet hashSet);
 

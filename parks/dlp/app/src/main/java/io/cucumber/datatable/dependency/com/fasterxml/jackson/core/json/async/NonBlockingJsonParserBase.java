@@ -1,25 +1,23 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.core.json.async;
 
-import androidx.media3.exoplayer.analytics.AnalyticsListener;
-import androidx.media3.extractor.p007ts.PsExtractor;
-import com.microsoft.appcenter.crashes.utils.ErrorLogHelper;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.Base64Variant;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonLocation;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonParseException;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonParser;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonToken;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.ObjectCodec;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.base.GeneratorBase;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.base.ParserBase;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.io.IOContext;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.json.JsonReadContext;
-import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.p103io.IOContext;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.sym.ByteQuadsCanonicalizer;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.util.ByteArrayBuilder;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.io.Writer;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
+import kotlin.KotlinVersion;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class NonBlockingJsonParserBase extends ParserBase {
     protected static final int MAJOR_ARRAY_ELEMENT_FIRST = 5;
     protected static final int MAJOR_ARRAY_ELEMENT_NEXT = 6;
@@ -176,14 +174,14 @@ public abstract class NonBlockingJsonParserBase extends ParserBase {
     }
 
     protected final String _getText2(JsonToken jsonToken) {
-        int iM1809id;
-        if (jsonToken == null || (iM1809id = jsonToken.m1809id()) == -1) {
+        int iId;
+        if (jsonToken == null || (iId = jsonToken.id()) == -1) {
             return null;
         }
-        if (iM1809id == 5) {
+        if (iId == 5) {
             return this._parsingContext.getCurrentName();
         }
-        if (iM1809id == 6 || iM1809id == 7 || iM1809id == 8) {
+        if (iId == 6 || iId == 7 || iId == 8) {
             return this._textBuffer.contentsAsString();
         }
         return jsonToken.asString();
@@ -244,9 +242,9 @@ public abstract class NonBlockingJsonParserBase extends ParserBase {
         if (jsonToken == null) {
             return null;
         }
-        int iM1809id = jsonToken.m1809id();
-        if (iM1809id != 5) {
-            if (iM1809id == 6 || iM1809id == 7 || iM1809id == 8) {
+        int iId = jsonToken.id();
+        if (iId != 5) {
+            if (iId == 6 || iId == 7 || iId == 8) {
                 return this._textBuffer.getTextBuffer();
             }
             return this._currToken.asCharArray();
@@ -272,11 +270,11 @@ public abstract class NonBlockingJsonParserBase extends ParserBase {
         if (jsonToken == null) {
             return 0;
         }
-        int iM1809id = jsonToken.m1809id();
-        if (iM1809id == 5) {
+        int iId = jsonToken.id();
+        if (iId == 5) {
             return this._parsingContext.getCurrentName().length();
         }
-        if (iM1809id == 6 || iM1809id == 7 || iM1809id == 8) {
+        if (iId == 6 || iId == 7 || iId == 8) {
             return this._textBuffer.size();
         }
         return this._currToken.asCharArray().length;
@@ -288,8 +286,8 @@ public abstract class NonBlockingJsonParserBase extends ParserBase {
         if (jsonToken == null) {
             return 0;
         }
-        int iM1809id = jsonToken.m1809id();
-        if (iM1809id == 6 || iM1809id == 7 || iM1809id == 8) {
+        int iId = jsonToken.id();
+        if (iId == 6 || iId == 7 || iId == 8) {
             return this._textBuffer.getTextOffset();
         }
         return 0;
@@ -364,7 +362,7 @@ public abstract class NonBlockingJsonParserBase extends ParserBase {
     protected final JsonToken _closeObjectScope() throws IOException {
         int i;
         if (!this._parsingContext.inObject()) {
-            _reportMismatchedEndMarker(ErrorLogHelper.MAX_PROPERTY_ITEM_LENGTH, AbstractJsonLexerKt.END_LIST);
+            _reportMismatchedEndMarker(125, ']');
         }
         JsonReadContext parent = this._parsingContext.getParent();
         this._parsingContext = parent;
@@ -451,13 +449,13 @@ public abstract class NonBlockingJsonParserBase extends ParserBase {
         int i15 = 0;
         while (i14 < i12) {
             int i16 = iArr[i14 >> 2] >> ((3 - (i14 & 3)) << 3);
-            int i17 = i16 & 255;
+            int i17 = i16 & KotlinVersion.MAX_COMPONENT_VALUE;
             int i18 = i14 + 1;
             if (i17 > 127) {
                 if ((i16 & 224) == 192) {
-                    i4 = i16 & 31;
+                    i4 = i16 & MINOR_NUMBER_EXPONENT_MARKER;
                 } else {
-                    if ((i16 & PsExtractor.VIDEO_STREAM_MASK) == 224) {
+                    if ((i16 & 240) == 224) {
                         i4 = i16 & 15;
                         i5 = 2;
                     } else if ((i16 & 248) == 240) {
@@ -487,7 +485,7 @@ public abstract class NonBlockingJsonParserBase extends ParserBase {
                             i11 = iArr[i18 >> 2] >> ((3 - (i18 & 3)) << 3);
                             i18 = i14 + 4;
                             if ((i11 & 192) != 128) {
-                                _reportInvalidOther(i11 & 255);
+                                _reportInvalidOther(i11 & KotlinVersion.MAX_COMPONENT_VALUE);
                             }
                             i7 = (i10 << 6) | (i11 & 63);
                             i17 = i7;
@@ -505,8 +503,8 @@ public abstract class NonBlockingJsonParserBase extends ParserBase {
                         if (i15 >= cArrEmptyAndGetCurrentSegment.length) {
                             cArrEmptyAndGetCurrentSegment = this._textBuffer.expandCurrentSegment();
                         }
-                        cArrEmptyAndGetCurrentSegment[i15] = (char) ((i19 >> 10) + 55296);
-                        i17 = (i19 & AnalyticsListener.EVENT_DRM_KEYS_LOADED) | 56320;
+                        cArrEmptyAndGetCurrentSegment[i15] = (char) ((i19 >> 10) + GeneratorBase.SURR1_FIRST);
+                        i17 = (i19 & 1023) | GeneratorBase.SURR2_FIRST;
                         i15++;
                     }
                 }
@@ -531,7 +529,7 @@ public abstract class NonBlockingJsonParserBase extends ParserBase {
                         i11 = iArr[i18 >> 2] >> ((3 - (i18 & 3)) << 3);
                         i18 = i14 + 4;
                         if ((i11 & 192) != 128) {
-                            _reportInvalidOther(i11 & 255);
+                            _reportInvalidOther(i11 & KotlinVersion.MAX_COMPONENT_VALUE);
                         }
                         i7 = (i10 << 6) | (i11 & 63);
                         i17 = i7;
@@ -549,8 +547,8 @@ public abstract class NonBlockingJsonParserBase extends ParserBase {
                     if (i15 >= cArrEmptyAndGetCurrentSegment.length) {
                         cArrEmptyAndGetCurrentSegment = this._textBuffer.expandCurrentSegment();
                     }
-                    cArrEmptyAndGetCurrentSegment[i15] = (char) ((i110 >> 10) + 55296);
-                    i17 = (i110 & AnalyticsListener.EVENT_DRM_KEYS_LOADED) | 56320;
+                    cArrEmptyAndGetCurrentSegment[i15] = (char) ((i110 >> 10) + GeneratorBase.SURR1_FIRST);
+                    i17 = (i110 & 1023) | GeneratorBase.SURR2_FIRST;
                     i15++;
                 }
             }

@@ -6,7 +6,7 @@ import com.google.maps.android.data.DataPolygon;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class KmlPolygon implements DataPolygon<ArrayList<ArrayList<LatLng>>> {
     public static final String GEOMETRY_TYPE = "Polygon";
     private final List mInnerBoundaryCoordinates;

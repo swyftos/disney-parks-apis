@@ -4,7 +4,7 @@ import androidx.annotation.Nullable;
 import com.facebook.react.bridge.WritableMap;
 import com.facebook.react.uimanager.events.Event;
 
-/* JADX INFO: loaded from: classes7.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class TopChangeEvent extends Event<TopChangeEvent> {
     private WritableMap eventData;
 
@@ -13,12 +13,10 @@ public class TopChangeEvent extends Event<TopChangeEvent> {
         this.eventData = writableMap;
     }
 
-    @Override // com.facebook.react.uimanager.events.Event
     public String getEventName() {
         return "topChange";
     }
 
-    @Override // com.facebook.react.uimanager.events.Event
     @Nullable
     protected WritableMap getEventData() {
         return this.eventData;

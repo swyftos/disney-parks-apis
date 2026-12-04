@@ -4,8 +4,9 @@ import kotlin.Result;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
+import kotlin.jvm.internal.IntCompanionObject;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class ChannelAuthTokenProvider$fetchToken$1 extends ContinuationImpl {
     int label;
     /* synthetic */ Object result;
@@ -20,8 +21,8 @@ final class ChannelAuthTokenProvider$fetchToken$1 extends ContinuationImpl {
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         this.result = obj;
-        this.label |= Integer.MIN_VALUE;
-        Object objMo5075fetchTokengIAlus = this.this$0.mo5075fetchTokengIAlus(null, this);
-        return objMo5075fetchTokengIAlus == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objMo5075fetchTokengIAlus : Result.m5276boximpl(objMo5075fetchTokengIAlus);
+        this.label |= IntCompanionObject.MIN_VALUE;
+        Object objMo6fetchTokengIAlus = this.this$0.mo6fetchTokengIAlus(null, this);
+        return objMo6fetchTokengIAlus == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objMo6fetchTokengIAlus : Result.m215boximpl(objMo6fetchTokengIAlus);
     }
 }

@@ -20,7 +20,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.TreeSet;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @KeepForSdk
 @SafeParcelable.Class(creator = "ApiFeatureRequestCreator")
 public class ApiFeatureRequest extends AbstractSafeParcelable {
@@ -42,7 +42,7 @@ public class ApiFeatureRequest extends AbstractSafeParcelable {
     private final String zae;
 
     @SafeParcelable.Constructor
-    public ApiFeatureRequest(@NonNull @SafeParcelable.Param(m1452id = 1) List list, @SafeParcelable.Param(m1452id = 2) boolean z, @Nullable @SafeParcelable.Param(m1452id = 3) String str, @Nullable @SafeParcelable.Param(m1452id = 4) String str2) {
+    public ApiFeatureRequest(@NonNull @SafeParcelable.Param(id = 1) List list, @SafeParcelable.Param(id = 2) boolean z, @Nullable @SafeParcelable.Param(id = 3) String str, @Nullable @SafeParcelable.Param(id = 4) String str2) {
         Preconditions.checkNotNull(list);
         this.zab = list;
         this.zac = z;

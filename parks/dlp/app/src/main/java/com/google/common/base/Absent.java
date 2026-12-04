@@ -3,7 +3,7 @@ package com.google.common.base;
 import java.util.Collections;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class Absent extends Optional {
     static final Absent INSTANCE = new Absent();
     private static final long serialVersionUID = 0;
@@ -41,20 +41,17 @@ final class Absent extends Optional {
     }
 
     @Override // com.google.common.base.Optional
-    /* JADX INFO: renamed from: or */
-    public Object mo1484or(Object obj) {
+    public Object or(Object obj) {
         return Preconditions.checkNotNull(obj, "use Optional.orNull() instead of Optional.or(null)");
     }
 
     @Override // com.google.common.base.Optional
-    /* JADX INFO: renamed from: or */
-    public Optional mo1482or(Optional optional) {
+    public Optional or(Optional optional) {
         return (Optional) Preconditions.checkNotNull(optional);
     }
 
     @Override // com.google.common.base.Optional
-    /* JADX INFO: renamed from: or */
-    public Object mo1483or(Supplier supplier) {
+    public Object or(Supplier supplier) {
         return Preconditions.checkNotNull(supplier.get(), "use Optional.orNull() instead of a Supplier that returns null");
     }
 

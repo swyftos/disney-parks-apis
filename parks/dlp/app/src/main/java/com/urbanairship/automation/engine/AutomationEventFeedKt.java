@@ -1,6 +1,5 @@
 package com.urbanairship.automation.engine;
 
-import androidx.camera.video.AudioStats;
 import com.urbanairship.analytics.AirshipEventFeed;
 import com.urbanairship.analytics.EventType;
 import com.urbanairship.automation.EventAutomationTriggerType;
@@ -13,11 +12,11 @@ import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000\u0012\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\" \u0010\u0000\u001a\n\u0012\u0004\u0012\u00020\u0002\u0018\u00010\u0001*\u00020\u00038@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b\u0004\u0010\u0005¨\u0006\u0006"}, m1836d2 = {"toAutomationEvents", "", "Lcom/urbanairship/automation/engine/AutomationEvent$Event;", "Lcom/urbanairship/analytics/AirshipEventFeed$Event;", "getToAutomationEvents", "(Lcom/urbanairship/analytics/AirshipEventFeed$Event;)Ljava/util/List;", "urbanairship-automation_release"}, m1837k = 2, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@Metadata(d1 = {"\u0000\u0012\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\" \u0010\u0000\u001a\n\u0012\u0004\u0012\u00020\u0002\u0018\u00010\u0001*\u00020\u00038@X\u0080\u0004¢\u0006\u0006\u001a\u0004\b\u0004\u0010\u0005¨\u0006\u0006"}, d2 = {"toAutomationEvents", "", "Lcom/urbanairship/automation/engine/AutomationEvent$Event;", "Lcom/urbanairship/analytics/AirshipEventFeed$Event;", "getToAutomationEvents", "(Lcom/urbanairship/analytics/AirshipEventFeed$Event;)Ljava/util/List;", "urbanairship-automation_release"}, k = 2, mv = {1, 9, 0}, xi = 48)
 public final class AutomationEventFeedKt {
 
-    @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
     public /* synthetic */ class WhenMappings {
         public static final /* synthetic */ int[] $EnumSwitchMapping$0;
 
@@ -91,51 +90,52 @@ public final class AutomationEventFeedKt {
         }
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
     @Nullable
-    public static final List<AutomationEvent.Event> getToAutomationEvents(@NotNull AirshipEventFeed.Event event) {
+    public static final List<AutomationEvent.Event> getToAutomationEvents(@NotNull AirshipEventFeed.Event event) throws NoWhenBranchMatchedException {
         Intrinsics.checkNotNullParameter(event, "<this>");
         if (event instanceof AirshipEventFeed.Event.Screen) {
-            return CollectionsKt.listOf(new AutomationEvent.Event(EventAutomationTriggerType.SCREEN, JsonValue.wrap(((AirshipEventFeed.Event.Screen) event).getScreen()), AudioStats.AUDIO_AMPLITUDE_NONE, 4, null));
+            return CollectionsKt.listOf(new AutomationEvent.Event(EventAutomationTriggerType.SCREEN, JsonValue.wrap(((AirshipEventFeed.Event.Screen) event).getScreen()), 0.0d, 4, null));
         }
         if (event instanceof AirshipEventFeed.Event.Analytics) {
             AirshipEventFeed.Event.Analytics analytics = (AirshipEventFeed.Event.Analytics) event;
             switch (WhenMappings.$EnumSwitchMapping$0[analytics.getEventType().ordinal()]) {
                 case 1:
-                    return CollectionsKt.listOf(new AutomationEvent.Event(EventAutomationTriggerType.REGION_ENTER, analytics.getData(), AudioStats.AUDIO_AMPLITUDE_NONE, 4, null));
+                    return CollectionsKt.listOf(new AutomationEvent.Event(EventAutomationTriggerType.REGION_ENTER, analytics.getData(), 0.0d, 4, null));
                 case 2:
-                    return CollectionsKt.listOf(new AutomationEvent.Event(EventAutomationTriggerType.REGION_EXIT, analytics.getData(), AudioStats.AUDIO_AMPLITUDE_NONE, 4, null));
+                    return CollectionsKt.listOf(new AutomationEvent.Event(EventAutomationTriggerType.REGION_EXIT, analytics.getData(), 0.0d, 4, null));
                 case 3:
-                    AutomationEvent.Event event2 = new AutomationEvent.Event(EventAutomationTriggerType.CUSTOM_EVENT_COUNT, analytics.getData(), AudioStats.AUDIO_AMPLITUDE_NONE, 4, null);
+                    AutomationEvent.Event event2 = new AutomationEvent.Event(EventAutomationTriggerType.CUSTOM_EVENT_COUNT, analytics.getData(), 0.0d, 4, null);
                     EventAutomationTriggerType eventAutomationTriggerType = EventAutomationTriggerType.CUSTOM_EVENT_VALUE;
                     JsonValue data = analytics.getData();
                     Double value = analytics.getValue();
-                    return CollectionsKt.listOf((Object[]) new AutomationEvent.Event[]{event2, new AutomationEvent.Event(eventAutomationTriggerType, data, value != null ? value.doubleValue() : 1.0d)});
+                    return CollectionsKt.listOf(new AutomationEvent.Event[]{event2, new AutomationEvent.Event(eventAutomationTriggerType, data, value != null ? value.doubleValue() : 1.0d)});
                 case 4:
-                    return CollectionsKt.listOf(new AutomationEvent.Event(EventAutomationTriggerType.FEATURE_FLAG_INTERACTION, analytics.getData(), AudioStats.AUDIO_AMPLITUDE_NONE, 4, null));
+                    return CollectionsKt.listOf(new AutomationEvent.Event(EventAutomationTriggerType.FEATURE_FLAG_INTERACTION, analytics.getData(), 0.0d, 4, null));
                 case 5:
-                    return CollectionsKt.listOf(new AutomationEvent.Event(EventAutomationTriggerType.IN_APP_DISPLAY, analytics.getData(), AudioStats.AUDIO_AMPLITUDE_NONE, 4, null));
+                    return CollectionsKt.listOf(new AutomationEvent.Event(EventAutomationTriggerType.IN_APP_DISPLAY, analytics.getData(), 0.0d, 4, null));
                 case 6:
-                    return CollectionsKt.listOf(new AutomationEvent.Event(EventAutomationTriggerType.IN_APP_RESOLUTION, analytics.getData(), AudioStats.AUDIO_AMPLITUDE_NONE, 4, null));
+                    return CollectionsKt.listOf(new AutomationEvent.Event(EventAutomationTriggerType.IN_APP_RESOLUTION, analytics.getData(), 0.0d, 4, null));
                 case 7:
-                    return CollectionsKt.listOf(new AutomationEvent.Event(EventAutomationTriggerType.IN_APP_BUTTON_TAP, analytics.getData(), AudioStats.AUDIO_AMPLITUDE_NONE, 4, null));
+                    return CollectionsKt.listOf(new AutomationEvent.Event(EventAutomationTriggerType.IN_APP_BUTTON_TAP, analytics.getData(), 0.0d, 4, null));
                 case 8:
-                    return CollectionsKt.listOf(new AutomationEvent.Event(EventAutomationTriggerType.IN_APP_PERMISSION_RESULT, analytics.getData(), AudioStats.AUDIO_AMPLITUDE_NONE, 4, null));
+                    return CollectionsKt.listOf(new AutomationEvent.Event(EventAutomationTriggerType.IN_APP_PERMISSION_RESULT, analytics.getData(), 0.0d, 4, null));
                 case 9:
-                    return CollectionsKt.listOf(new AutomationEvent.Event(EventAutomationTriggerType.IN_APP_FORM_DISPLAY, analytics.getData(), AudioStats.AUDIO_AMPLITUDE_NONE, 4, null));
+                    return CollectionsKt.listOf(new AutomationEvent.Event(EventAutomationTriggerType.IN_APP_FORM_DISPLAY, analytics.getData(), 0.0d, 4, null));
                 case 10:
-                    return CollectionsKt.listOf(new AutomationEvent.Event(EventAutomationTriggerType.IN_APP_FORM_RESULT, analytics.getData(), AudioStats.AUDIO_AMPLITUDE_NONE, 4, null));
+                    return CollectionsKt.listOf(new AutomationEvent.Event(EventAutomationTriggerType.IN_APP_FORM_RESULT, analytics.getData(), 0.0d, 4, null));
                 case 11:
-                    return CollectionsKt.listOf(new AutomationEvent.Event(EventAutomationTriggerType.IN_APP_GESTURE, analytics.getData(), AudioStats.AUDIO_AMPLITUDE_NONE, 4, null));
+                    return CollectionsKt.listOf(new AutomationEvent.Event(EventAutomationTriggerType.IN_APP_GESTURE, analytics.getData(), 0.0d, 4, null));
                 case 12:
-                    return CollectionsKt.listOf(new AutomationEvent.Event(EventAutomationTriggerType.IN_APP_PAGER_COMPLETED, analytics.getData(), AudioStats.AUDIO_AMPLITUDE_NONE, 4, null));
+                    return CollectionsKt.listOf(new AutomationEvent.Event(EventAutomationTriggerType.IN_APP_PAGER_COMPLETED, analytics.getData(), 0.0d, 4, null));
                 case 13:
-                    return CollectionsKt.listOf(new AutomationEvent.Event(EventAutomationTriggerType.IN_APP_PAGER_SUMMARY, analytics.getData(), AudioStats.AUDIO_AMPLITUDE_NONE, 4, null));
+                    return CollectionsKt.listOf(new AutomationEvent.Event(EventAutomationTriggerType.IN_APP_PAGER_SUMMARY, analytics.getData(), 0.0d, 4, null));
                 case 14:
-                    return CollectionsKt.listOf(new AutomationEvent.Event(EventAutomationTriggerType.IN_APP_PAGE_SWIPE, analytics.getData(), AudioStats.AUDIO_AMPLITUDE_NONE, 4, null));
+                    return CollectionsKt.listOf(new AutomationEvent.Event(EventAutomationTriggerType.IN_APP_PAGE_SWIPE, analytics.getData(), 0.0d, 4, null));
                 case 15:
-                    return CollectionsKt.listOf(new AutomationEvent.Event(EventAutomationTriggerType.IN_APP_PAGE_VIEW, analytics.getData(), AudioStats.AUDIO_AMPLITUDE_NONE, 4, null));
+                    return CollectionsKt.listOf(new AutomationEvent.Event(EventAutomationTriggerType.IN_APP_PAGE_VIEW, analytics.getData(), 0.0d, 4, null));
                 case 16:
-                    return CollectionsKt.listOf(new AutomationEvent.Event(EventAutomationTriggerType.IN_APP_PAGE_ACTION, analytics.getData(), AudioStats.AUDIO_AMPLITUDE_NONE, 4, null));
+                    return CollectionsKt.listOf(new AutomationEvent.Event(EventAutomationTriggerType.IN_APP_PAGE_ACTION, analytics.getData(), 0.0d, 4, null));
                 default:
                     return null;
             }

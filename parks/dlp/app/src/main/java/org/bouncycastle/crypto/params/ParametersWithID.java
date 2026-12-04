@@ -2,20 +2,18 @@ package org.bouncycastle.crypto.params;
 
 import org.bouncycastle.crypto.CipherParameters;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ParametersWithID implements CipherParameters {
-
-    /* JADX INFO: renamed from: id */
-    private byte[] f4582id;
+    private byte[] id;
     private CipherParameters parameters;
 
     public ParametersWithID(CipherParameters cipherParameters, byte[] bArr) {
         this.parameters = cipherParameters;
-        this.f4582id = bArr;
+        this.id = bArr;
     }
 
     public byte[] getID() {
-        return this.f4582id;
+        return this.id;
     }
 
     public CipherParameters getParameters() {

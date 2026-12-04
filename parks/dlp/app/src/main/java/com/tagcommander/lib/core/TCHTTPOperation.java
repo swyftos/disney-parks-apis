@@ -2,6 +2,8 @@ package com.tagcommander.lib.core;
 
 import android.content.Context;
 import com.appdynamics.eumagent.runtime.InstrumentationCallbacks;
+import com.google.common.net.HttpHeaders;
+import com.microsoft.appcenter.http.DefaultHttpClient;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.IOException;
@@ -17,10 +19,9 @@ import java.util.Date;
 import java.util.TimeZone;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
 import javax.net.ssl.HttpsURLConnection;
-import org.apache.commons.lang3.time.TimeZones;
 import org.json.JSONObject;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class TCHTTPOperation {
     private final Context appContext;
     public final TCHTTPOperationInformation information;
@@ -104,7 +105,7 @@ public class TCHTTPOperation {
         try {
             httpsURLConnection.setReadTimeout(5000);
             httpsURLConnection.setConnectTimeout(5000);
-            httpsURLConnection.setRequestMethod("POST");
+            httpsURLConnection.setRequestMethod(DefaultHttpClient.METHOD_POST);
             httpsURLConnection.setDoInput(true);
             httpsURLConnection.setDoOutput(true);
             InstrumentationCallbacks.requestAboutToBeSent(httpsURLConnection);
@@ -174,15 +175,15 @@ public class TCHTTPOperation {
         try {
             httpsURLConnection.setReadTimeout(5000);
             httpsURLConnection.setConnectTimeout(5000);
-            httpsURLConnection.setRequestMethod("GET");
+            httpsURLConnection.setRequestMethod(DefaultHttpClient.METHOD_GET);
             httpsURLConnection.setDoInput(true);
             TCHTTPOperationInformation.EType eType = this.information.hitType;
             TCHTTPOperationInformation.EType eType2 = TCHTTPOperationInformation.EType.CONFIGURATION;
             if (eType == eType2) {
                 SimpleDateFormat simpleDateFormat = new SimpleDateFormat("EEE, dd MMM yyyy HH:mm:ss zzz");
-                simpleDateFormat.setTimeZone(TimeZone.getTimeZone(TimeZones.GMT_ID));
+                simpleDateFormat.setTimeZone(TimeZone.getTimeZone("GMT"));
                 String strRetrieveInfoFromSharedPreferences = TCSharedPreferences.retrieveInfoFromSharedPreferences(TCCoreConstants.kTCConfigurationFilesLastUpdated + this.information.partner, this.appContext);
-                httpsURLConnection.addRequestProperty("If-Modified-Since", simpleDateFormat.format(new Date(!strRetrieveInfoFromSharedPreferences.equals("") ? Long.parseLong(strRetrieveInfoFromSharedPreferences) : 0L)));
+                httpsURLConnection.addRequestProperty(HttpHeaders.IF_MODIFIED_SINCE, simpleDateFormat.format(new Date(!strRetrieveInfoFromSharedPreferences.equals("") ? Long.parseLong(strRetrieveInfoFromSharedPreferences) : 0L)));
             }
             InstrumentationCallbacks.requestAboutToBeSent(httpsURLConnection);
             try {
@@ -240,36 +241,34 @@ public class TCHTTPOperation {
         }
     }
 
-    /* JADX INFO: renamed from: com.tagcommander.lib.core.TCHTTPOperation$2 */
-    static /* synthetic */ class C46262 {
-
-        /* JADX INFO: renamed from: $SwitchMap$com$tagcommander$lib$core$TCHTTPOperationInformation$EType */
-        static final /* synthetic */ int[] f3701xec335a7a;
+    /* JADX INFO: renamed from: com.tagcommander.lib.core.TCHTTPOperation$2, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass2 {
+        static final /* synthetic */ int[] $SwitchMap$com$tagcommander$lib$core$TCHTTPOperationInformation$EType;
 
         static {
             int[] iArr = new int[TCHTTPOperationInformation.EType.values().length];
-            f3701xec335a7a = iArr;
+            $SwitchMap$com$tagcommander$lib$core$TCHTTPOperationInformation$EType = iArr;
             try {
                 iArr[TCHTTPOperationInformation.EType.HTTP_REQUEST.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f3701xec335a7a[TCHTTPOperationInformation.EType.CONFIGURATION.ordinal()] = 2;
+                $SwitchMap$com$tagcommander$lib$core$TCHTTPOperationInformation$EType[TCHTTPOperationInformation.EType.CONFIGURATION.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                f3701xec335a7a[TCHTTPOperationInformation.EType.VENDOR_DISCLOSURE.ordinal()] = 3;
+                $SwitchMap$com$tagcommander$lib$core$TCHTTPOperationInformation$EType[TCHTTPOperationInformation.EType.VENDOR_DISCLOSURE.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
             try {
-                f3701xec335a7a[TCHTTPOperationInformation.EType.PARTNER.ordinal()] = 4;
+                $SwitchMap$com$tagcommander$lib$core$TCHTTPOperationInformation$EType[TCHTTPOperationInformation.EType.PARTNER.ordinal()] = 4;
             } catch (NoSuchFieldError unused4) {
             }
         }
     }
 
     private void sendResponse(String str) {
-        int i = C46262.f3701xec335a7a[this.information.hitType.ordinal()];
+        int i = AnonymousClass2.$SwitchMap$com$tagcommander$lib$core$TCHTTPOperationInformation$EType[this.information.hitType.ordinal()];
         if (i == 1) {
             TCEventManager.getInstance().callOnHttpResponse(str);
             return;

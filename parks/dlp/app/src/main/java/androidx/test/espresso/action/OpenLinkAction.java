@@ -18,7 +18,7 @@ import java.util.Locale;
 import org.hamcrest.Matcher;
 import org.hamcrest.Matchers;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class OpenLinkAction implements ViewAction {
     private final Matcher linkTextMatcher;
     private final Matcher uriMatcher;

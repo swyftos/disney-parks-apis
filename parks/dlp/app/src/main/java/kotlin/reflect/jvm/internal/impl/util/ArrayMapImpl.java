@@ -10,7 +10,7 @@ import kotlin.jvm.internal.SourceDebugExtension;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nArrayMap.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ArrayMap.kt\norg/jetbrains/kotlin/util/ArrayMapImpl\n+ 2 _Arrays.kt\nkotlin/collections/ArraysKt___ArraysKt\n+ 3 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,145:1\n11345#2,11:146\n13474#2,2:157\n13476#2:160\n11356#2:161\n1#3:159\n*S KotlinDebug\n*F\n+ 1 ArrayMap.kt\norg/jetbrains/kotlin/util/ArrayMapImpl\n*L\n140#1:146,11\n140#1:157,2\n140#1:160\n140#1:161\n140#1:159\n*E\n"})
 public final class ArrayMapImpl<T> extends ArrayMap<T> {
 
@@ -58,13 +58,13 @@ public final class ArrayMapImpl<T> extends ArrayMap<T> {
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.util.ArrayMap
-    public void set(int i, @NotNull T value) {
-        Intrinsics.checkNotNullParameter(value, "value");
+    public void set(int i, @NotNull T t) {
+        Intrinsics.checkNotNullParameter(t, "value");
         ensureCapacity(i);
         if (this.data[i] == null) {
             this.size = getSize() + 1;
         }
-        this.data[i] = value;
+        this.data[i] = t;
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.util.ArrayMap
@@ -79,8 +79,6 @@ public final class ArrayMapImpl<T> extends ArrayMap<T> {
         return new AbstractIterator<T>() { // from class: kotlin.reflect.jvm.internal.impl.util.ArrayMapImpl.iterator.1
             private int index = -1;
 
-            /* JADX WARN: Multi-variable type inference failed */
-            @Override // kotlin.collections.AbstractIterator
             protected void computeNext() {
                 do {
                     int i = this.index + 1;

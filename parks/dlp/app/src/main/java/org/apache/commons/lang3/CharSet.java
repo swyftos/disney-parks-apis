@@ -10,7 +10,7 @@ import java.util.function.Consumer;
 import java.util.function.Predicate;
 import java.util.stream.Stream;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class CharSet implements Serializable {
     public static final CharSet ASCII_ALPHA;
     public static final CharSet ASCII_ALPHA_LOWER;
@@ -78,7 +78,7 @@ public class CharSet implements Serializable {
                 this.set.add(CharRange.isNot(str.charAt(i + 1)));
                 i += 2;
             } else {
-                this.set.add(CharRange.m1941is(str.charAt(i)));
+                this.set.add(CharRange.is(str.charAt(i)));
                 i++;
             }
         }

@@ -9,7 +9,6 @@ import android.view.View;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.animation.AnimationUtils;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.util.ArrayList;
@@ -18,7 +17,7 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class ExpandCollapseAnimationHelper {
     private ValueAnimator.AnimatorUpdateListener additionalUpdateListener;
@@ -132,7 +131,7 @@ public class ExpandCollapseAnimationHelper {
             valueAnimatorOfObject.addUpdateListener(animatorUpdateListener);
         }
         valueAnimatorOfObject.setDuration(this.duration);
-        valueAnimatorOfObject.setInterpolator(ReversableAnimatedValueInterpolator.m1476of(z, AnimationUtils.FAST_OUT_SLOW_IN_INTERPOLATOR));
+        valueAnimatorOfObject.setInterpolator(ReversableAnimatedValueInterpolator.of(z, AnimationUtils.FAST_OUT_SLOW_IN_INTERPOLATOR));
         return valueAnimatorOfObject;
     }
 
@@ -143,18 +142,18 @@ public class ExpandCollapseAnimationHelper {
 
     private Animator getExpandedViewChildrenAlphaAnimator(boolean z) {
         List<View> children = ViewUtils.getChildren(this.expandedView);
-        ValueAnimator valueAnimatorOfFloat = ValueAnimator.ofFloat(BitmapDescriptorFactory.HUE_RED, 1.0f);
+        ValueAnimator valueAnimatorOfFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
         valueAnimatorOfFloat.addUpdateListener(MultiViewUpdateListener.alphaListener(children));
         valueAnimatorOfFloat.setDuration(this.duration);
-        valueAnimatorOfFloat.setInterpolator(ReversableAnimatedValueInterpolator.m1476of(z, AnimationUtils.LINEAR_INTERPOLATOR));
+        valueAnimatorOfFloat.setInterpolator(ReversableAnimatedValueInterpolator.of(z, AnimationUtils.LINEAR_INTERPOLATOR));
         return valueAnimatorOfFloat;
     }
 
     private Animator getEndAnchoredViewsTranslateAnimator(boolean z) {
-        ValueAnimator valueAnimatorOfFloat = ValueAnimator.ofFloat((this.expandedView.getLeft() - this.collapsedView.getLeft()) + (this.collapsedView.getRight() - this.expandedView.getRight()), BitmapDescriptorFactory.HUE_RED);
+        ValueAnimator valueAnimatorOfFloat = ValueAnimator.ofFloat((this.expandedView.getLeft() - this.collapsedView.getLeft()) + (this.collapsedView.getRight() - this.expandedView.getRight()), 0.0f);
         valueAnimatorOfFloat.addUpdateListener(MultiViewUpdateListener.translationXListener(this.endAnchoredViews));
         valueAnimatorOfFloat.setDuration(this.duration);
-        valueAnimatorOfFloat.setInterpolator(ReversableAnimatedValueInterpolator.m1476of(z, AnimationUtils.FAST_OUT_SLOW_IN_INTERPOLATOR));
+        valueAnimatorOfFloat.setInterpolator(ReversableAnimatedValueInterpolator.of(z, AnimationUtils.FAST_OUT_SLOW_IN_INTERPOLATOR));
         return valueAnimatorOfFloat;
     }
 

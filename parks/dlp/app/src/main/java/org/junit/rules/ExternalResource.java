@@ -5,7 +5,7 @@ import org.junit.runner.Description;
 import org.junit.runners.model.MultipleFailureException;
 import org.junit.runners.model.Statement;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class ExternalResource implements TestRule {
     protected void after() {
     }
@@ -29,20 +29,20 @@ public abstract class ExternalResource implements TestRule {
                         statement.evaluate();
                         ExternalResource.this.after();
                     } catch (Throwable th) {
-                        try {
-                            arrayList.add(th);
-                            ExternalResource.this.after();
-                        } catch (Throwable th2) {
-                            try {
-                                ExternalResource.this.after();
-                            } catch (Throwable th3) {
-                                arrayList.add(th3);
-                            }
-                            throw th2;
-                        }
+                        arrayList.add(th);
                     }
-                } catch (Throwable th4) {
-                    arrayList.add(th4);
+                } catch (Throwable th2) {
+                    try {
+                        arrayList.add(th2);
+                        ExternalResource.this.after();
+                    } catch (Throwable th3) {
+                        try {
+                            ExternalResource.this.after();
+                        } catch (Throwable th4) {
+                            arrayList.add(th4);
+                        }
+                        throw th3;
+                    }
                 }
                 MultipleFailureException.assertEmpty(arrayList);
             }

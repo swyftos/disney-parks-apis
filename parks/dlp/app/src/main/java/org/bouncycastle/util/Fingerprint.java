@@ -1,10 +1,9 @@
 package org.bouncycastle.util;
 
-import com.google.common.base.Ascii;
 import org.bouncycastle.crypto.digests.SHA512tDigest;
 import org.bouncycastle.crypto.digests.SHAKEDigest;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class Fingerprint {
     private static char[] encodingTable = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
     private final byte[] fingerprint;
@@ -74,7 +73,7 @@ public class Fingerprint {
                 stringBuffer.append(":");
             }
             stringBuffer.append(encodingTable[(this.fingerprint[i] >>> 4) & 15]);
-            stringBuffer.append(encodingTable[this.fingerprint[i] & Ascii.f3531SI]);
+            stringBuffer.append(encodingTable[this.fingerprint[i] & 15]);
         }
         return stringBuffer.toString();
     }

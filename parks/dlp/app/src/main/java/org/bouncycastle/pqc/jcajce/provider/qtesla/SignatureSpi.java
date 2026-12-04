@@ -14,15 +14,14 @@ import org.bouncycastle.crypto.params.ParametersWithRandom;
 import org.bouncycastle.pqc.crypto.qtesla.QTESLASecurityCategory;
 import org.bouncycastle.pqc.crypto.qtesla.QTESLASigner;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class SignatureSpi extends Signature {
     private Digest digest;
     private SecureRandom random;
     private QTESLASigner signer;
 
-    /* JADX INFO: renamed from: org.bouncycastle.pqc.jcajce.provider.qtesla.SignatureSpi$PI */
-    public static class C7964PI extends SignatureSpi {
-        public C7964PI() {
+    public static class PI extends SignatureSpi {
+        public PI() {
             super(QTESLASecurityCategory.getName(5), new NullDigest(), new QTESLASigner());
         }
     }

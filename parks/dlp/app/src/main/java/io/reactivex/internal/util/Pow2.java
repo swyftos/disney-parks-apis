@@ -1,6 +1,6 @@
 package io.reactivex.internal.util;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class Pow2 {
     public static boolean isPowerOfTwo(int i) {
         return (i & (i + (-1))) == 0;

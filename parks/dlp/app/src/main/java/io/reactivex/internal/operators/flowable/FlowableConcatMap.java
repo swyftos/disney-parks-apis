@@ -19,7 +19,7 @@ import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class FlowableConcatMap<T, R> extends AbstractFlowableWithUpstream {
     final ErrorMode errorMode;
     final Function mapper;
@@ -40,8 +40,8 @@ public final class FlowableConcatMap<T, R> extends AbstractFlowableWithUpstream 
         this.errorMode = errorMode;
     }
 
-    /* JADX INFO: renamed from: io.reactivex.internal.operators.flowable.FlowableConcatMap$1 */
-    static /* synthetic */ class C69361 {
+    /* JADX INFO: renamed from: io.reactivex.internal.operators.flowable.FlowableConcatMap$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$io$reactivex$internal$util$ErrorMode;
 
         static {
@@ -59,7 +59,7 @@ public final class FlowableConcatMap<T, R> extends AbstractFlowableWithUpstream 
     }
 
     public static <T, R> Subscriber<T> subscribe(Subscriber<? super R> subscriber, Function<? super T, ? extends Publisher<? extends R>> function, int i, ErrorMode errorMode) {
-        int i2 = C69361.$SwitchMap$io$reactivex$internal$util$ErrorMode[errorMode.ordinal()];
+        int i2 = AnonymousClass1.$SwitchMap$io$reactivex$internal$util$ErrorMode[errorMode.ordinal()];
         if (i2 == 1) {
             return new ConcatMapDelayed(subscriber, function, i, false);
         }

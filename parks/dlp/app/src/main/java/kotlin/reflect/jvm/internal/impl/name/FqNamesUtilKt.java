@@ -10,7 +10,7 @@ import kotlin.text.StringsKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nFqNamesUtil.kt\nKotlin\n*S Kotlin\n*F\n+ 1 FqNamesUtil.kt\norg/jetbrains/kotlin/name/FqNamesUtilKt\n+ 2 Maps.kt\nkotlin/collections/MapsKt__MapsKt\n+ 3 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,86:1\n535#2:87\n520#2,6:88\n1#3:94\n*S KotlinDebug\n*F\n+ 1 FqNamesUtil.kt\norg/jetbrains/kotlin/name/FqNamesUtilKt\n*L\n73#1:87\n73#1:88,6\n*E\n"})
 public final class FqNamesUtilKt {
 
@@ -35,23 +35,23 @@ public final class FqNamesUtilKt {
         }
     }
 
-    public static final boolean isSubpackageOf(@NotNull FqName fqName, @NotNull FqName packageName) {
+    public static final boolean isSubpackageOf(@NotNull FqName fqName, @NotNull FqName fqName2) {
         Intrinsics.checkNotNullParameter(fqName, "<this>");
-        Intrinsics.checkNotNullParameter(packageName, "packageName");
-        if (Intrinsics.areEqual(fqName, packageName) || packageName.isRoot()) {
+        Intrinsics.checkNotNullParameter(fqName2, "packageName");
+        if (Intrinsics.areEqual(fqName, fqName2) || fqName2.isRoot()) {
             return true;
         }
         String strAsString = fqName.asString();
         Intrinsics.checkNotNullExpressionValue(strAsString, "asString(...)");
-        String strAsString2 = packageName.asString();
+        String strAsString2 = fqName2.asString();
         Intrinsics.checkNotNullExpressionValue(strAsString2, "asString(...)");
         return isSubpackageOf(strAsString, strAsString2);
     }
 
-    public static final boolean isChildOf(@NotNull FqName fqName, @NotNull FqName packageName) {
+    public static final boolean isChildOf(@NotNull FqName fqName, @NotNull FqName fqName2) {
         Intrinsics.checkNotNullParameter(fqName, "<this>");
-        Intrinsics.checkNotNullParameter(packageName, "packageName");
-        return Intrinsics.areEqual(parentOrNull(fqName), packageName);
+        Intrinsics.checkNotNullParameter(fqName2, "packageName");
+        return Intrinsics.areEqual(parentOrNull(fqName), fqName2);
     }
 
     private static final boolean isSubpackageOf(String str, String str2) {
@@ -59,20 +59,20 @@ public final class FqNamesUtilKt {
     }
 
     @NotNull
-    public static final FqName tail(@NotNull FqName fqName, @NotNull FqName prefix) {
+    public static final FqName tail(@NotNull FqName fqName, @NotNull FqName fqName2) {
         Intrinsics.checkNotNullParameter(fqName, "<this>");
-        Intrinsics.checkNotNullParameter(prefix, "prefix");
-        if (!isSubpackageOf(fqName, prefix) || prefix.isRoot()) {
+        Intrinsics.checkNotNullParameter(fqName2, "prefix");
+        if (!isSubpackageOf(fqName, fqName2) || fqName2.isRoot()) {
             return fqName;
         }
-        if (Intrinsics.areEqual(fqName, prefix)) {
-            FqName ROOT = FqName.ROOT;
-            Intrinsics.checkNotNullExpressionValue(ROOT, "ROOT");
-            return ROOT;
+        if (Intrinsics.areEqual(fqName, fqName2)) {
+            FqName fqName3 = FqName.ROOT;
+            Intrinsics.checkNotNullExpressionValue(fqName3, "ROOT");
+            return fqName3;
         }
         String strAsString = fqName.asString();
         Intrinsics.checkNotNullExpressionValue(strAsString, "asString(...)");
-        String strSubstring = strAsString.substring(prefix.asString().length() + 1);
+        String strSubstring = strAsString.substring(fqName2.asString().length() + 1);
         Intrinsics.checkNotNullExpressionValue(strSubstring, "substring(...)");
         return new FqName(strSubstring);
     }
@@ -86,7 +86,8 @@ public final class FqNamesUtilKt {
         return fqName.parent();
     }
 
-    public static final boolean isValidJavaFqName(@Nullable String str) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
+    public static final boolean isValidJavaFqName(@Nullable String str) throws NoWhenBranchMatchedException {
         if (str == null) {
             return false;
         }
@@ -114,12 +115,12 @@ public final class FqNamesUtilKt {
     }
 
     @Nullable
-    public static final <V> V findValueForMostSpecificFqname(@NotNull FqName fqName, @NotNull Map<FqName, ? extends V> values) {
+    public static final <V> V findValueForMostSpecificFqname(@NotNull FqName fqName, @NotNull Map<FqName, ? extends V> map) {
         Object next;
         Intrinsics.checkNotNullParameter(fqName, "<this>");
-        Intrinsics.checkNotNullParameter(values, "values");
+        Intrinsics.checkNotNullParameter(map, "values");
         LinkedHashMap linkedHashMap = new LinkedHashMap();
-        for (Map.Entry<FqName, ? extends V> entry : values.entrySet()) {
+        for (Map.Entry<FqName, ? extends V> entry : map.entrySet()) {
             FqName key = entry.getKey();
             if (Intrinsics.areEqual(fqName, key) || isChildOf(fqName, key)) {
                 linkedHashMap.put(entry.getKey(), entry.getValue());

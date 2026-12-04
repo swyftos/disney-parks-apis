@@ -7,7 +7,7 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.Serializa
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.jsontype.TypeResolverBuilder;
 import java.util.Collection;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public interface TypeResolverBuilder<T extends TypeResolverBuilder<T>> {
     TypeDeserializer buildTypeDeserializer(DeserializationConfig deserializationConfig, JavaType javaType, Collection<NamedType> collection);
 
@@ -17,9 +17,9 @@ public interface TypeResolverBuilder<T extends TypeResolverBuilder<T>> {
 
     Class<?> getDefaultImpl();
 
-    T inclusion(JsonTypeInfo.EnumC6683As enumC6683As);
+    T inclusion(JsonTypeInfo.As as);
 
-    T init(JsonTypeInfo.EnumC6684Id enumC6684Id, TypeIdResolver typeIdResolver);
+    T init(JsonTypeInfo.Id id, TypeIdResolver typeIdResolver);
 
     T typeIdVisibility(boolean z);
 

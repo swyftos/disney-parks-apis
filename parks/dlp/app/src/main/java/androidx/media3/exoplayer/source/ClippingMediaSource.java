@@ -1,6 +1,7 @@
 package androidx.media3.exoplayer.source;
 
-import androidx.media3.common.C0740C;
+import androidx.core.os.EnvironmentCompat;
+import androidx.media3.common.C;
 import androidx.media3.common.MediaItem;
 import androidx.media3.common.Timeline;
 import androidx.media3.common.util.Assertions;
@@ -15,7 +16,7 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.ArrayList;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class ClippingMediaSource extends WrappingMediaSource {
     private final boolean allowDynamicClippingUpdates;
@@ -57,7 +58,7 @@ public final class ClippingMediaSource extends WrappingMediaSource {
             if (i == 2) {
                 return "start exceeds end";
             }
-            return "unknown";
+            return EnvironmentCompat.MEDIA_UNKNOWN;
         }
     }
 
@@ -184,7 +185,7 @@ public final class ClippingMediaSource extends WrappingMediaSource {
             }
             long jMax2 = j2 == Long.MIN_VALUE ? window.durationUs : Math.max(0L, j2);
             long j3 = window.durationUs;
-            if (j3 != C0740C.TIME_UNSET) {
+            if (j3 != C.TIME_UNSET) {
                 jMax2 = jMax2 > j3 ? j3 : jMax2;
                 if (jMax > jMax2) {
                     throw new IllegalClippingException(2);
@@ -192,8 +193,8 @@ public final class ClippingMediaSource extends WrappingMediaSource {
             }
             this.startUs = jMax;
             this.endUs = jMax2;
-            this.durationUs = jMax2 == C0740C.TIME_UNSET ? -9223372036854775807L : jMax2 - jMax;
-            if (window.isDynamic && (jMax2 == C0740C.TIME_UNSET || (j3 != C0740C.TIME_UNSET && jMax2 == j3))) {
+            this.durationUs = jMax2 == C.TIME_UNSET ? -9223372036854775807L : jMax2 - jMax;
+            if (window.isDynamic && (jMax2 == C.TIME_UNSET || (j3 != C.TIME_UNSET && jMax2 == j3))) {
                 z = true;
             }
             this.isDynamic = z;
@@ -208,22 +209,22 @@ public final class ClippingMediaSource extends WrappingMediaSource {
             window.durationUs = this.durationUs;
             window.isDynamic = this.isDynamic;
             long j4 = window.defaultPositionUs;
-            if (j4 != C0740C.TIME_UNSET) {
+            if (j4 != C.TIME_UNSET) {
                 long jMax = Math.max(j4, j3);
                 window.defaultPositionUs = jMax;
                 long j5 = this.endUs;
-                if (j5 != C0740C.TIME_UNSET) {
+                if (j5 != C.TIME_UNSET) {
                     jMax = Math.min(jMax, j5);
                 }
                 window.defaultPositionUs = jMax - this.startUs;
             }
             long jUsToMs = Util.usToMs(this.startUs);
             long j6 = window.presentationStartTimeMs;
-            if (j6 != C0740C.TIME_UNSET) {
+            if (j6 != C.TIME_UNSET) {
                 window.presentationStartTimeMs = j6 + jUsToMs;
             }
             long j7 = window.windowStartTimeMs;
-            if (j7 != C0740C.TIME_UNSET) {
+            if (j7 != C.TIME_UNSET) {
                 window.windowStartTimeMs = j7 + jUsToMs;
             }
             return window;
@@ -234,7 +235,7 @@ public final class ClippingMediaSource extends WrappingMediaSource {
             this.timeline.getPeriod(0, period, z);
             long positionInWindowUs = period.getPositionInWindowUs() - this.startUs;
             long j = this.durationUs;
-            return period.set(period.f106id, period.uid, 0, j == C0740C.TIME_UNSET ? -9223372036854775807L : j - positionInWindowUs, positionInWindowUs);
+            return period.set(period.id, period.uid, 0, j == C.TIME_UNSET ? -9223372036854775807L : j - positionInWindowUs, positionInWindowUs);
         }
     }
 }

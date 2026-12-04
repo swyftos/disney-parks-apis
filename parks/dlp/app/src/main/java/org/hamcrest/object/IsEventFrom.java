@@ -6,7 +6,7 @@ import org.hamcrest.Factory;
 import org.hamcrest.Matcher;
 import org.hamcrest.TypeSafeDiagnosingMatcher;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class IsEventFrom extends TypeSafeDiagnosingMatcher<EventObject> {
     private final Class eventClass;
     private final Object source;
@@ -16,7 +16,6 @@ public class IsEventFrom extends TypeSafeDiagnosingMatcher<EventObject> {
         this.source = obj;
     }
 
-    @Override // org.hamcrest.TypeSafeDiagnosingMatcher
     public boolean matchesSafely(EventObject eventObject, Description description) {
         if (!this.eventClass.isInstance(eventObject)) {
             description.appendText("item type was " + eventObject.getClass().getName());
@@ -33,7 +32,6 @@ public class IsEventFrom extends TypeSafeDiagnosingMatcher<EventObject> {
         return eventObject.getSource() == this.source;
     }
 
-    @Override // org.hamcrest.SelfDescribing
     public void describeTo(Description description) {
         description.appendText("an event of type ").appendText(this.eventClass.getName()).appendText(" from ").appendValue(this.source);
     }

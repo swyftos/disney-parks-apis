@@ -4,7 +4,7 @@ import com.facebook.jni.HybridData;
 import com.facebook.proguard.annotations.DoNotStrip;
 import com.swmansion.reanimated.NodesManager;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @DoNotStrip
 public class AnimationFrameCallback implements NodesManager.OnAnimationFrame {
 

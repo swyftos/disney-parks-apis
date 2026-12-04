@@ -1,6 +1,6 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.ser.std;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.annotation.JsonFormat;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonGenerator;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonParser;
@@ -24,7 +24,7 @@ import java.util.Locale;
 import java.util.TimeZone;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class DateTimeSerializerBase<T> extends StdScalarSerializer<T> implements ContextualSerializer {
     protected final DateFormat _customFormat;
     protected final AtomicReference<DateFormat> _reusedCustomFormat;
@@ -146,6 +146,6 @@ public abstract class DateTimeSerializerBase<T> extends StdScalarSerializer<T> i
             andSet = (DateFormat) this._customFormat.clone();
         }
         jsonGenerator.writeString(andSet.format(date));
-        PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this._reusedCustomFormat, null, andSet);
+        PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this._reusedCustomFormat, (Object) null, andSet);
     }
 }

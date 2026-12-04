@@ -1,25 +1,26 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.core.json;
 
-import androidx.media3.extractor.p007ts.PsExtractor;
-import com.google.common.base.Ascii;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.Base64Variant;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonGenerator;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonStreamContext;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.ObjectCodec;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.PrettyPrinter;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.SerializableString;
-import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.p103io.CharTypes;
-import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.p103io.CharacterEscapes;
-import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.p103io.IOContext;
-import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.p103io.NumberOutput;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.io.CharTypes;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.io.CharacterEscapes;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.io.IOContext;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.io.NumberOutput;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.Reader;
 import java.math.BigDecimal;
 import java.math.BigInteger;
+import kotlin.KotlinVersion;
+import kotlin.UByte;
+import kotlin.jvm.internal.IntCompanionObject;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class UTF8JsonGenerator extends JsonGeneratorImpl {
     protected boolean _bufferRecyclable;
     protected char[] _charBuffer;
@@ -397,7 +398,7 @@ public class UTF8JsonGenerator extends JsonGeneratorImpl {
         if (reader == null) {
             _reportError("null reader");
         }
-        int i2 = i >= 0 ? i : Integer.MAX_VALUE;
+        int i2 = i >= 0 ? i : IntCompanionObject.MAX_VALUE;
         char[] cArr = this._charBuffer;
         if (this._outputTail + i >= this._outputEnd) {
             _flushBuffer();
@@ -1524,9 +1525,9 @@ public class UTF8JsonGenerator extends JsonGeneratorImpl {
                     _flushBuffer();
                 }
                 int i6 = i + 2;
-                int i7 = ((bArr[i + 1] & 255) | (bArr[i] << 8)) << 8;
+                int i7 = ((bArr[i + 1] & UByte.MAX_VALUE) | (bArr[i] << 8)) << 8;
                 i += 3;
-                iEncodeBase64Chunk = base64Variant.encodeBase64Chunk(i7 | (bArr[i6] & 255), this._outputBuffer, this._outputTail);
+                iEncodeBase64Chunk = base64Variant.encodeBase64Chunk(i7 | (bArr[i6] & UByte.MAX_VALUE), this._outputBuffer, this._outputTail);
                 this._outputTail = iEncodeBase64Chunk;
                 i5--;
             } while (i5 > 0);
@@ -1544,9 +1545,9 @@ public class UTF8JsonGenerator extends JsonGeneratorImpl {
                 _flushBuffer();
             }
             int i10 = i + 1;
-            int i11 = bArr[i] << Ascii.DLE;
+            int i11 = bArr[i] << 16;
             if (i9 == 2) {
-                i11 |= (bArr[i10] & 255) << 8;
+                i11 |= (bArr[i10] & UByte.MAX_VALUE) << 8;
             }
             this._outputTail = base64Variant.encodeBase64Partial(i11, i9, this._outputBuffer, this._outputTail);
         }
@@ -1575,10 +1576,10 @@ public class UTF8JsonGenerator extends JsonGeneratorImpl {
                 _flushBuffer();
             }
             int i7 = i6 + 2;
-            int i8 = ((bArr[i6 + 1] & 255) | (bArr[i6] << 8)) << 8;
+            int i8 = ((bArr[i6 + 1] & UByte.MAX_VALUE) | (bArr[i6] << 8)) << 8;
             i6 += 3;
             i5 -= 3;
-            int iEncodeBase64Chunk = base64Variant.encodeBase64Chunk(i8 | (bArr[i7] & 255), this._outputBuffer, this._outputTail);
+            int iEncodeBase64Chunk = base64Variant.encodeBase64Chunk(i8 | (bArr[i7] & UByte.MAX_VALUE), this._outputBuffer, this._outputTail);
             this._outputTail = iEncodeBase64Chunk;
             maxLineLength--;
             if (maxLineLength <= 0) {
@@ -1597,9 +1598,9 @@ public class UTF8JsonGenerator extends JsonGeneratorImpl {
         if (this._outputTail > i2) {
             _flushBuffer();
         }
-        int i10 = bArr[0] << Ascii.DLE;
+        int i10 = bArr[0] << 16;
         if (1 < i_readMore) {
-            i10 |= (bArr[1] & 255) << 8;
+            i10 |= (bArr[1] & UByte.MAX_VALUE) << 8;
         } else {
             i3 = 1;
         }
@@ -1628,10 +1629,10 @@ public class UTF8JsonGenerator extends JsonGeneratorImpl {
                 _flushBuffer();
             }
             int i6 = i4 + 2;
-            int i7 = ((bArr[i4 + 1] & 255) | (bArr[i4] << 8)) << 8;
+            int i7 = ((bArr[i4 + 1] & UByte.MAX_VALUE) | (bArr[i4] << 8)) << 8;
             i4 += 3;
             i5 += 3;
-            int iEncodeBase64Chunk = base64Variant.encodeBase64Chunk(i7 | (bArr[i6] & 255), this._outputBuffer, this._outputTail);
+            int iEncodeBase64Chunk = base64Variant.encodeBase64Chunk(i7 | (bArr[i6] & UByte.MAX_VALUE), this._outputBuffer, this._outputTail);
             this._outputTail = iEncodeBase64Chunk;
             maxLineLength--;
             if (maxLineLength <= 0) {
@@ -1650,9 +1651,9 @@ public class UTF8JsonGenerator extends JsonGeneratorImpl {
         if (this._outputTail > i) {
             _flushBuffer();
         }
-        int i9 = bArr[0] << Ascii.DLE;
+        int i9 = bArr[0] << 16;
         if (1 < i_readMore) {
-            i9 |= (bArr[1] & 255) << 8;
+            i9 |= (bArr[1] & UByte.MAX_VALUE) << 8;
         } else {
             i2 = 1;
         }
@@ -1713,7 +1714,7 @@ public class UTF8JsonGenerator extends JsonGeneratorImpl {
         int i3 = this._outputTail;
         int i4 = i3 + 1;
         this._outputTail = i4;
-        bArr[i3] = (byte) ((i_decodeSurrogate >> 18) | PsExtractor.VIDEO_STREAM_MASK);
+        bArr[i3] = (byte) ((i_decodeSurrogate >> 18) | 240);
         int i5 = i3 + 2;
         this._outputTail = i5;
         bArr[i4] = (byte) (((i_decodeSurrogate >> 12) & 63) | 128);
@@ -1762,24 +1763,25 @@ public class UTF8JsonGenerator extends JsonGeneratorImpl {
         bArr[i2 + 1] = 117;
         if (i > 255) {
             int i5 = i >> 8;
-            int i6 = i2 + 3;
-            byte[] bArr2 = HEX_CHARS;
-            bArr[i4] = bArr2[(i5 & 255) >> 4];
-            i3 = i2 + 4;
-            bArr[i6] = bArr2[i5 & 15];
-            i &= 255;
-        } else {
+            int i6 = i5 & KotlinVersion.MAX_COMPONENT_VALUE;
             int i7 = i2 + 3;
+            byte[] bArr2 = HEX_CHARS;
+            bArr[i4] = bArr2[i6 >> 4];
+            i3 = i2 + 4;
+            bArr[i7] = bArr2[i5 & 15];
+            i &= KotlinVersion.MAX_COMPONENT_VALUE;
+        } else {
+            int i8 = i2 + 3;
             bArr[i4] = 48;
             i3 = i2 + 4;
-            bArr[i7] = 48;
+            bArr[i8] = 48;
         }
-        int i8 = i3 + 1;
+        int i9 = i3 + 1;
         byte[] bArr3 = HEX_CHARS;
         bArr[i3] = bArr3[i >> 4];
-        int i9 = i3 + 2;
-        bArr[i8] = bArr3[i & 15];
-        return i9;
+        int i10 = i3 + 2;
+        bArr[i9] = bArr3[i & 15];
+        return i10;
     }
 
     protected final void _flushBuffer() throws IOException {

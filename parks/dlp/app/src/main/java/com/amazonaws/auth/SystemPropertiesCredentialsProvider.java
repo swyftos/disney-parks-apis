@@ -3,7 +3,7 @@ package com.amazonaws.auth;
 import com.amazonaws.AmazonClientException;
 import com.amazonaws.SDKGlobalConfiguration;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @Deprecated
 public class SystemPropertiesCredentialsProvider implements AWSCredentialsProvider {
     @Override // com.amazonaws.auth.AWSCredentialsProvider

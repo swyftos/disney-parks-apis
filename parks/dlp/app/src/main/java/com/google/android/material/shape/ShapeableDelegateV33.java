@@ -4,8 +4,9 @@ import android.graphics.Outline;
 import android.view.View;
 import android.view.ViewOutlineProvider;
 import androidx.annotation.DoNotInline;
+import com.facebook.react.uimanager.drawable.CompositeBackgroundDrawable$;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class ShapeableDelegateV33 extends ShapeableDelegate {
     ShapeableDelegateV33(View view) {
         initMaskOutlineProvider(view);
@@ -34,7 +35,7 @@ class ShapeableDelegateV33 extends ShapeableDelegate {
                 if (ShapeableDelegateV33.this.shapePath.isEmpty()) {
                     return;
                 }
-                outline.setPath(ShapeableDelegateV33.this.shapePath);
+                CompositeBackgroundDrawable$.ExternalSyntheticApiModelOutline0.m(outline, ShapeableDelegateV33.this.shapePath);
             }
         });
     }

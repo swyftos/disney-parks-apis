@@ -18,7 +18,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY})
 public class ToolbarUtils {
     private static final Comparator VIEW_TOP_COMPARATOR = new Comparator() { // from class: com.google.android.material.internal.ToolbarUtils.1
@@ -92,9 +92,9 @@ public class ToolbarUtils {
     @Nullable
     public static ActionMenuView getActionMenuView(@NonNull Toolbar toolbar) {
         for (int i = 0; i < toolbar.getChildCount(); i++) {
-            View childAt = toolbar.getChildAt(i);
+            ActionMenuView childAt = toolbar.getChildAt(i);
             if (childAt instanceof ActionMenuView) {
-                return (ActionMenuView) childAt;
+                return childAt;
             }
         }
         return null;
@@ -125,9 +125,9 @@ public class ToolbarUtils {
             return null;
         }
         for (int i2 = 0; i2 < actionMenuView.getChildCount(); i2++) {
-            View childAt = actionMenuView.getChildAt(i2);
+            ActionMenuItemView childAt = actionMenuView.getChildAt(i2);
             if (childAt instanceof ActionMenuItemView) {
-                ActionMenuItemView actionMenuItemView = (ActionMenuItemView) childAt;
+                ActionMenuItemView actionMenuItemView = childAt;
                 if (actionMenuItemView.getItemData().getItemId() == i) {
                     return actionMenuItemView;
                 }

@@ -10,7 +10,7 @@ import org.junit.runner.notification.Failure;
 import org.junit.runner.notification.RunListener;
 import org.junit.runner.notification.RunNotifier;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class JUnit4TestAdapterCache extends HashMap<Description, Test> {
     private static final JUnit4TestAdapterCache fInstance = new JUnit4TestAdapterCache();
     private static final long serialVersionUID = 1;

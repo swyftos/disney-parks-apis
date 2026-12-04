@@ -3,11 +3,11 @@ package org.bouncycastle.openssl;
 import java.io.IOException;
 import java.io.Writer;
 import org.bouncycastle.openssl.jcajce.JcaMiscPEMGenerator;
-import org.bouncycastle.util.p190io.pem.PemGenerationException;
-import org.bouncycastle.util.p190io.pem.PemObjectGenerator;
-import org.bouncycastle.util.p190io.pem.PemWriter;
+import org.bouncycastle.util.io.pem.PemGenerationException;
+import org.bouncycastle.util.io.pem.PemObjectGenerator;
+import org.bouncycastle.util.io.pem.PemWriter;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class PEMWriter extends PemWriter {
     public PEMWriter(Writer writer) {
         super(writer);
@@ -28,7 +28,7 @@ public class PEMWriter extends PemWriter {
         }
     }
 
-    @Override // org.bouncycastle.util.p190io.pem.PemWriter
+    @Override // org.bouncycastle.util.io.pem.PemWriter
     public void writeObject(PemObjectGenerator pemObjectGenerator) throws IOException {
         super.writeObject(pemObjectGenerator);
     }

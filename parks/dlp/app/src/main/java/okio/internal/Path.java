@@ -1,8 +1,5 @@
 package okio.internal;
 
-import ch.qos.logback.classic.pattern.CallerDataConverter;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
 import java.io.EOFException;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -18,10 +15,10 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 /* JADX INFO: renamed from: okio.internal.-Path, reason: invalid class name */
-/* JADX INFO: loaded from: classes6.dex */
-@Metadata(m1835d1 = {"\u0000J\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\f\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0010\u0000\n\u0002\b\n\n\u0002\u0010\u0005\n\u0002\b\u0014\u001a\u0016\u0010\u0001\u001a\u0004\u0018\u00010\u0000*\u00020\u0000H\u0080\b¢\u0006\u0004\b\u0001\u0010\u0002\u001a\u001a\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003*\u00020\u0000H\u0080\b¢\u0006\u0004\b\u0005\u0010\u0006\u001a\u001a\u0010\b\u001a\b\u0012\u0004\u0012\u00020\u00070\u0003*\u00020\u0000H\u0080\b¢\u0006\u0004\b\b\u0010\u0006\u001a\u0013\u0010\n\u001a\u00020\t*\u00020\u0000H\u0002¢\u0006\u0004\b\n\u0010\u000b\u001a\u0014\u0010\r\u001a\u00020\f*\u00020\u0000H\u0080\b¢\u0006\u0004\b\r\u0010\u000e\u001a\u0014\u0010\u000f\u001a\u00020\f*\u00020\u0000H\u0080\b¢\u0006\u0004\b\u000f\u0010\u000e\u001a\u0016\u0010\u0011\u001a\u0004\u0018\u00010\u0010*\u00020\u0000H\u0080\b¢\u0006\u0004\b\u0011\u0010\u0012\u001a\u0014\u0010\u0013\u001a\u00020\u0007*\u00020\u0000H\u0080\b¢\u0006\u0004\b\u0013\u0010\u0014\u001a\u0014\u0010\u0015\u001a\u00020\u0004*\u00020\u0000H\u0080\b¢\u0006\u0004\b\u0015\u0010\u0016\u001a\u0016\u0010\u0017\u001a\u0004\u0018\u00010\u0000*\u00020\u0000H\u0080\b¢\u0006\u0004\b\u0017\u0010\u0002\u001a\u0013\u0010\u0018\u001a\u00020\f*\u00020\u0000H\u0002¢\u0006\u0004\b\u0018\u0010\u000e\u001a\u0014\u0010\u0019\u001a\u00020\f*\u00020\u0000H\u0080\b¢\u0006\u0004\b\u0019\u0010\u000e\u001a$\u0010\u001c\u001a\u00020\u0000*\u00020\u00002\u0006\u0010\u001a\u001a\u00020\u00042\u0006\u0010\u001b\u001a\u00020\fH\u0080\b¢\u0006\u0004\b\u001c\u0010\u001d\u001a$\u0010\u001c\u001a\u00020\u0000*\u00020\u00002\u0006\u0010\u001a\u001a\u00020\u00072\u0006\u0010\u001b\u001a\u00020\fH\u0080\b¢\u0006\u0004\b\u001c\u0010\u001e\u001a$\u0010\u001c\u001a\u00020\u0000*\u00020\u00002\u0006\u0010\u001a\u001a\u00020\u001f2\u0006\u0010\u001b\u001a\u00020\fH\u0080\b¢\u0006\u0004\b\u001c\u0010 \u001a#\u0010\u001c\u001a\u00020\u0000*\u00020\u00002\u0006\u0010\u001a\u001a\u00020\u00002\u0006\u0010\u001b\u001a\u00020\fH\u0000¢\u0006\u0004\b\u001c\u0010!\u001a\u001c\u0010#\u001a\u00020\u0000*\u00020\u00002\u0006\u0010\"\u001a\u00020\u0000H\u0080\b¢\u0006\u0004\b#\u0010$\u001a\u0014\u0010%\u001a\u00020\u0000*\u00020\u0000H\u0080\b¢\u0006\u0004\b%\u0010\u0002\u001a\u001c\u0010&\u001a\u00020\t*\u00020\u00002\u0006\u0010\"\u001a\u00020\u0000H\u0080\b¢\u0006\u0004\b&\u0010'\u001a\u001e\u0010)\u001a\u00020\f*\u00020\u00002\b\u0010\"\u001a\u0004\u0018\u00010(H\u0080\b¢\u0006\u0004\b)\u0010*\u001a\u0014\u0010+\u001a\u00020\t*\u00020\u0000H\u0080\b¢\u0006\u0004\b+\u0010\u000b\u001a\u0014\u0010,\u001a\u00020\u0004*\u00020\u0000H\u0080\b¢\u0006\u0004\b,\u0010\u0016\u001a\u001b\u0010-\u001a\u00020\u0000*\u00020\u00042\u0006\u0010\u001b\u001a\u00020\fH\u0000¢\u0006\u0004\b-\u0010.\u001a\u001b\u0010/\u001a\u00020\u0000*\u00020\u001f2\u0006\u0010\u001b\u001a\u00020\fH\u0000¢\u0006\u0004\b/\u00100\u001a\u0013\u00101\u001a\u00020\u0007*\u00020\u0004H\u0002¢\u0006\u0004\b1\u00102\u001a\u0013\u00101\u001a\u00020\u0007*\u000203H\u0002¢\u0006\u0004\b1\u00104\u001a\u001b\u00106\u001a\u00020\f*\u00020\u001f2\u0006\u00105\u001a\u00020\u0007H\u0002¢\u0006\u0004\b6\u00107\"\u001a\u00108\u001a\u00020\u00078\u0002X\u0083\u0004¢\u0006\f\n\u0004\b8\u00109\u0012\u0004\b:\u0010;\"\u001a\u0010<\u001a\u00020\u00078\u0002X\u0083\u0004¢\u0006\f\n\u0004\b<\u00109\u0012\u0004\b=\u0010;\"\u001a\u0010>\u001a\u00020\u00078\u0002X\u0083\u0004¢\u0006\f\n\u0004\b>\u00109\u0012\u0004\b?\u0010;\"\u001a\u0010@\u001a\u00020\u00078\u0002X\u0083\u0004¢\u0006\f\n\u0004\b@\u00109\u0012\u0004\bA\u0010;\"\u001a\u0010B\u001a\u00020\u00078\u0002X\u0083\u0004¢\u0006\f\n\u0004\bB\u00109\u0012\u0004\bC\u0010;\"\u0018\u0010E\u001a\u00020\t*\u00020\u00008BX\u0082\u0004¢\u0006\u0006\u001a\u0004\bD\u0010\u000b\"\u001a\u00105\u001a\u0004\u0018\u00010\u0007*\u00020\u00008BX\u0082\u0004¢\u0006\u0006\u001a\u0004\bF\u0010\u0014¨\u0006G"}, m1836d2 = {"Lokio/Path;", "commonRoot", "(Lokio/Path;)Lokio/Path;", "", "", "commonSegments", "(Lokio/Path;)Ljava/util/List;", "Lokio/ByteString;", "commonSegmentsBytes", "", "rootLength", "(Lokio/Path;)I", "", "commonIsAbsolute", "(Lokio/Path;)Z", "commonIsRelative", "", "commonVolumeLetter", "(Lokio/Path;)Ljava/lang/Character;", "commonNameBytes", "(Lokio/Path;)Lokio/ByteString;", "commonName", "(Lokio/Path;)Ljava/lang/String;", "commonParent", "lastSegmentIsDotDot", "commonIsRoot", "child", "normalize", "commonResolve", "(Lokio/Path;Ljava/lang/String;Z)Lokio/Path;", "(Lokio/Path;Lokio/ByteString;Z)Lokio/Path;", "Lokio/Buffer;", "(Lokio/Path;Lokio/Buffer;Z)Lokio/Path;", "(Lokio/Path;Lokio/Path;Z)Lokio/Path;", ETCPaymentMethod.OTHER, "commonRelativeTo", "(Lokio/Path;Lokio/Path;)Lokio/Path;", "commonNormalized", "commonCompareTo", "(Lokio/Path;Lokio/Path;)I", "", "commonEquals", "(Lokio/Path;Ljava/lang/Object;)Z", "commonHashCode", "commonToString", "commonToPath", "(Ljava/lang/String;Z)Lokio/Path;", "toPath", "(Lokio/Buffer;Z)Lokio/Path;", "toSlash", "(Ljava/lang/String;)Lokio/ByteString;", "", "(B)Lokio/ByteString;", "slash", "startsWithVolumeLetterAndColon", "(Lokio/Buffer;Lokio/ByteString;)Z", "SLASH", "Lokio/ByteString;", "getSLASH$annotations", "()V", "BACKSLASH", "getBACKSLASH$annotations", "ANY_SLASH", "getANY_SLASH$annotations", "DOT", "getDOT$annotations", "DOT_DOT", "getDOT_DOT$annotations", "getIndexOfLastSlash", "indexOfLastSlash", "getSlash", "okio"}, m1837k = 2, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
+@Metadata(d1 = {"\u0000J\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\f\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0010\u0000\n\u0002\b\n\n\u0002\u0010\u0005\n\u0002\b\u0014\u001a\u0016\u0010\u0001\u001a\u0004\u0018\u00010\u0000*\u00020\u0000H\u0080\b¢\u0006\u0004\b\u0001\u0010\u0002\u001a\u001a\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003*\u00020\u0000H\u0080\b¢\u0006\u0004\b\u0005\u0010\u0006\u001a\u001a\u0010\b\u001a\b\u0012\u0004\u0012\u00020\u00070\u0003*\u00020\u0000H\u0080\b¢\u0006\u0004\b\b\u0010\u0006\u001a\u0013\u0010\n\u001a\u00020\t*\u00020\u0000H\u0002¢\u0006\u0004\b\n\u0010\u000b\u001a\u0014\u0010\r\u001a\u00020\f*\u00020\u0000H\u0080\b¢\u0006\u0004\b\r\u0010\u000e\u001a\u0014\u0010\u000f\u001a\u00020\f*\u00020\u0000H\u0080\b¢\u0006\u0004\b\u000f\u0010\u000e\u001a\u0016\u0010\u0011\u001a\u0004\u0018\u00010\u0010*\u00020\u0000H\u0080\b¢\u0006\u0004\b\u0011\u0010\u0012\u001a\u0014\u0010\u0013\u001a\u00020\u0007*\u00020\u0000H\u0080\b¢\u0006\u0004\b\u0013\u0010\u0014\u001a\u0014\u0010\u0015\u001a\u00020\u0004*\u00020\u0000H\u0080\b¢\u0006\u0004\b\u0015\u0010\u0016\u001a\u0016\u0010\u0017\u001a\u0004\u0018\u00010\u0000*\u00020\u0000H\u0080\b¢\u0006\u0004\b\u0017\u0010\u0002\u001a\u0013\u0010\u0018\u001a\u00020\f*\u00020\u0000H\u0002¢\u0006\u0004\b\u0018\u0010\u000e\u001a\u0014\u0010\u0019\u001a\u00020\f*\u00020\u0000H\u0080\b¢\u0006\u0004\b\u0019\u0010\u000e\u001a$\u0010\u001c\u001a\u00020\u0000*\u00020\u00002\u0006\u0010\u001a\u001a\u00020\u00042\u0006\u0010\u001b\u001a\u00020\fH\u0080\b¢\u0006\u0004\b\u001c\u0010\u001d\u001a$\u0010\u001c\u001a\u00020\u0000*\u00020\u00002\u0006\u0010\u001a\u001a\u00020\u00072\u0006\u0010\u001b\u001a\u00020\fH\u0080\b¢\u0006\u0004\b\u001c\u0010\u001e\u001a$\u0010\u001c\u001a\u00020\u0000*\u00020\u00002\u0006\u0010\u001a\u001a\u00020\u001f2\u0006\u0010\u001b\u001a\u00020\fH\u0080\b¢\u0006\u0004\b\u001c\u0010 \u001a#\u0010\u001c\u001a\u00020\u0000*\u00020\u00002\u0006\u0010\u001a\u001a\u00020\u00002\u0006\u0010\u001b\u001a\u00020\fH\u0000¢\u0006\u0004\b\u001c\u0010!\u001a\u001c\u0010#\u001a\u00020\u0000*\u00020\u00002\u0006\u0010\"\u001a\u00020\u0000H\u0080\b¢\u0006\u0004\b#\u0010$\u001a\u0014\u0010%\u001a\u00020\u0000*\u00020\u0000H\u0080\b¢\u0006\u0004\b%\u0010\u0002\u001a\u001c\u0010&\u001a\u00020\t*\u00020\u00002\u0006\u0010\"\u001a\u00020\u0000H\u0080\b¢\u0006\u0004\b&\u0010'\u001a\u001e\u0010)\u001a\u00020\f*\u00020\u00002\b\u0010\"\u001a\u0004\u0018\u00010(H\u0080\b¢\u0006\u0004\b)\u0010*\u001a\u0014\u0010+\u001a\u00020\t*\u00020\u0000H\u0080\b¢\u0006\u0004\b+\u0010\u000b\u001a\u0014\u0010,\u001a\u00020\u0004*\u00020\u0000H\u0080\b¢\u0006\u0004\b,\u0010\u0016\u001a\u001b\u0010-\u001a\u00020\u0000*\u00020\u00042\u0006\u0010\u001b\u001a\u00020\fH\u0000¢\u0006\u0004\b-\u0010.\u001a\u001b\u0010/\u001a\u00020\u0000*\u00020\u001f2\u0006\u0010\u001b\u001a\u00020\fH\u0000¢\u0006\u0004\b/\u00100\u001a\u0013\u00101\u001a\u00020\u0007*\u00020\u0004H\u0002¢\u0006\u0004\b1\u00102\u001a\u0013\u00101\u001a\u00020\u0007*\u000203H\u0002¢\u0006\u0004\b1\u00104\u001a\u001b\u00106\u001a\u00020\f*\u00020\u001f2\u0006\u00105\u001a\u00020\u0007H\u0002¢\u0006\u0004\b6\u00107\"\u001a\u00108\u001a\u00020\u00078\u0002X\u0083\u0004¢\u0006\f\n\u0004\b8\u00109\u0012\u0004\b:\u0010;\"\u001a\u0010<\u001a\u00020\u00078\u0002X\u0083\u0004¢\u0006\f\n\u0004\b<\u00109\u0012\u0004\b=\u0010;\"\u001a\u0010>\u001a\u00020\u00078\u0002X\u0083\u0004¢\u0006\f\n\u0004\b>\u00109\u0012\u0004\b?\u0010;\"\u001a\u0010@\u001a\u00020\u00078\u0002X\u0083\u0004¢\u0006\f\n\u0004\b@\u00109\u0012\u0004\bA\u0010;\"\u001a\u0010B\u001a\u00020\u00078\u0002X\u0083\u0004¢\u0006\f\n\u0004\bB\u00109\u0012\u0004\bC\u0010;\"\u0018\u0010E\u001a\u00020\t*\u00020\u00008BX\u0082\u0004¢\u0006\u0006\u001a\u0004\bD\u0010\u000b\"\u001a\u00105\u001a\u0004\u0018\u00010\u0007*\u00020\u00008BX\u0082\u0004¢\u0006\u0006\u001a\u0004\bF\u0010\u0014¨\u0006G"}, d2 = {"Lokio/Path;", "commonRoot", "(Lokio/Path;)Lokio/Path;", "", "", "commonSegments", "(Lokio/Path;)Ljava/util/List;", "Lokio/ByteString;", "commonSegmentsBytes", "", "rootLength", "(Lokio/Path;)I", "", "commonIsAbsolute", "(Lokio/Path;)Z", "commonIsRelative", "", "commonVolumeLetter", "(Lokio/Path;)Ljava/lang/Character;", "commonNameBytes", "(Lokio/Path;)Lokio/ByteString;", "commonName", "(Lokio/Path;)Ljava/lang/String;", "commonParent", "lastSegmentIsDotDot", "commonIsRoot", "child", "normalize", "commonResolve", "(Lokio/Path;Ljava/lang/String;Z)Lokio/Path;", "(Lokio/Path;Lokio/ByteString;Z)Lokio/Path;", "Lokio/Buffer;", "(Lokio/Path;Lokio/Buffer;Z)Lokio/Path;", "(Lokio/Path;Lokio/Path;Z)Lokio/Path;", "other", "commonRelativeTo", "(Lokio/Path;Lokio/Path;)Lokio/Path;", "commonNormalized", "commonCompareTo", "(Lokio/Path;Lokio/Path;)I", "", "commonEquals", "(Lokio/Path;Ljava/lang/Object;)Z", "commonHashCode", "commonToString", "commonToPath", "(Ljava/lang/String;Z)Lokio/Path;", "toPath", "(Lokio/Buffer;Z)Lokio/Path;", "toSlash", "(Ljava/lang/String;)Lokio/ByteString;", "", "(B)Lokio/ByteString;", "slash", "startsWithVolumeLetterAndColon", "(Lokio/Buffer;Lokio/ByteString;)Z", "SLASH", "Lokio/ByteString;", "getSLASH$annotations", "()V", "BACKSLASH", "getBACKSLASH$annotations", "ANY_SLASH", "getANY_SLASH$annotations", "DOT", "getDOT$annotations", "DOT_DOT", "getDOT_DOT$annotations", "getIndexOfLastSlash", "indexOfLastSlash", "getSlash", "okio"}, k = 2, mv = {1, 9, 0}, xi = 48)
 @JvmName(name = "-Path")
-@SourceDebugExtension({"SMAP\nPath.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Path.kt\nokio/internal/-Path\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,411:1\n59#1,22:412\n209#1:438\n209#1:439\n1549#2:434\n1620#2,3:435\n*S KotlinDebug\n*F\n+ 1 Path.kt\nokio/internal/-Path\n*L\n53#1:412,22\n199#1:438\n204#1:439\n53#1:434\n53#1:435,3\n*E\n"})
+@SourceDebugExtension({"SMAP\nPath.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Path.kt\nokio/internal/-Path\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,406:1\n59#1,22:407\n209#1:433\n209#1:434\n1549#2:429\n1620#2,3:430\n*S KotlinDebug\n*F\n+ 1 Path.kt\nokio/internal/-Path\n*L\n53#1:407,22\n199#1:433\n204#1:434\n53#1:429\n53#1:430,3\n*E\n"})
 public final class Path {
     private static final ByteString ANY_SLASH;
     private static final ByteString BACKSLASH;
@@ -34,8 +31,8 @@ public final class Path {
         SLASH = companion.encodeUtf8("/");
         BACKSLASH = companion.encodeUtf8("\\");
         ANY_SLASH = companion.encodeUtf8("/\\");
-        DOT = companion.encodeUtf8(InstructionFileId.DOT);
-        DOT_DOT = companion.encodeUtf8(CallerDataConverter.DEFAULT_RANGE_DELIMITER);
+        DOT = companion.encodeUtf8(".");
+        DOT_DOT = companion.encodeUtf8("..");
     }
 
     @Nullable
@@ -217,35 +214,35 @@ public final class Path {
     }
 
     @NotNull
-    public static final okio.Path commonResolve(@NotNull okio.Path path, @NotNull String child, boolean z) {
+    public static final okio.Path commonResolve(@NotNull okio.Path path, @NotNull String str, boolean z) {
         Intrinsics.checkNotNullParameter(path, "<this>");
-        Intrinsics.checkNotNullParameter(child, "child");
-        return commonResolve(path, toPath(new Buffer().writeUtf8(child), false), z);
+        Intrinsics.checkNotNullParameter(str, "child");
+        return commonResolve(path, toPath(new Buffer().writeUtf8(str), false), z);
     }
 
     @NotNull
-    public static final okio.Path commonResolve(@NotNull okio.Path path, @NotNull ByteString child, boolean z) {
+    public static final okio.Path commonResolve(@NotNull okio.Path path, @NotNull ByteString byteString, boolean z) {
         Intrinsics.checkNotNullParameter(path, "<this>");
-        Intrinsics.checkNotNullParameter(child, "child");
-        return commonResolve(path, toPath(new Buffer().write(child), false), z);
+        Intrinsics.checkNotNullParameter(byteString, "child");
+        return commonResolve(path, toPath(new Buffer().write(byteString), false), z);
     }
 
     @NotNull
-    public static final okio.Path commonResolve(@NotNull okio.Path path, @NotNull Buffer child, boolean z) {
+    public static final okio.Path commonResolve(@NotNull okio.Path path, @NotNull Buffer buffer, boolean z) {
         Intrinsics.checkNotNullParameter(path, "<this>");
-        Intrinsics.checkNotNullParameter(child, "child");
-        return commonResolve(path, toPath(child, false), z);
+        Intrinsics.checkNotNullParameter(buffer, "child");
+        return commonResolve(path, toPath(buffer, false), z);
     }
 
     @NotNull
-    public static final okio.Path commonResolve(@NotNull okio.Path path, @NotNull okio.Path child, boolean z) {
+    public static final okio.Path commonResolve(@NotNull okio.Path path, @NotNull okio.Path path2, boolean z) {
         Intrinsics.checkNotNullParameter(path, "<this>");
-        Intrinsics.checkNotNullParameter(child, "child");
-        if (child.isAbsolute() || child.volumeLetter() != null) {
-            return child;
+        Intrinsics.checkNotNullParameter(path2, "child");
+        if (path2.isAbsolute() || path2.volumeLetter() != null) {
+            return path2;
         }
         ByteString slash = getSlash(path);
-        if (slash == null && (slash = getSlash(child)) == null) {
+        if (slash == null && (slash = getSlash(path2)) == null) {
             slash = toSlash(okio.Path.DIRECTORY_SEPARATOR);
         }
         Buffer buffer = new Buffer();
@@ -253,50 +250,47 @@ public final class Path {
         if (buffer.size() > 0) {
             buffer.write(slash);
         }
-        buffer.write(child.getBytes());
+        buffer.write(path2.getBytes());
         return toPath(buffer, z);
     }
 
     @NotNull
-    public static final okio.Path commonRelativeTo(@NotNull okio.Path path, @NotNull okio.Path other) {
+    public static final okio.Path commonRelativeTo(@NotNull okio.Path path, @NotNull okio.Path path2) {
         Intrinsics.checkNotNullParameter(path, "<this>");
-        Intrinsics.checkNotNullParameter(other, "other");
-        if (!Intrinsics.areEqual(path.getRoot(), other.getRoot())) {
-            throw new IllegalArgumentException(("Paths of different roots cannot be relative to each other: " + path + " and " + other).toString());
+        Intrinsics.checkNotNullParameter(path2, "other");
+        if (!Intrinsics.areEqual(path.getRoot(), path2.getRoot())) {
+            throw new IllegalArgumentException(("Paths of different roots cannot be relative to each other: " + path + " and " + path2).toString());
         }
         List<ByteString> segmentsBytes = path.getSegmentsBytes();
-        List<ByteString> segmentsBytes2 = other.getSegmentsBytes();
+        List<ByteString> segmentsBytes2 = path2.getSegmentsBytes();
         int iMin = Math.min(segmentsBytes.size(), segmentsBytes2.size());
         int i = 0;
         while (i < iMin && Intrinsics.areEqual(segmentsBytes.get(i), segmentsBytes2.get(i))) {
             i++;
         }
-        if (i != iMin || path.getBytes().size() != other.getBytes().size()) {
-            if (segmentsBytes2.subList(i, segmentsBytes2.size()).indexOf(DOT_DOT) == -1) {
-                if (Intrinsics.areEqual(other.getBytes(), DOT)) {
-                    return path;
-                }
-                Buffer buffer = new Buffer();
-                ByteString slash = getSlash(other);
-                if (slash == null && (slash = getSlash(path)) == null) {
-                    slash = toSlash(okio.Path.DIRECTORY_SEPARATOR);
-                }
-                int size = segmentsBytes2.size();
-                for (int i2 = i; i2 < size; i2++) {
-                    buffer.write(DOT_DOT);
-                    buffer.write(slash);
-                }
-                int size2 = segmentsBytes.size();
-                while (i < size2) {
-                    buffer.write(segmentsBytes.get(i));
-                    buffer.write(slash);
-                    i++;
-                }
-                return toPath(buffer, false);
+        if (i != iMin || path.getBytes().size() != path2.getBytes().size()) {
+            if (segmentsBytes2.subList(i, segmentsBytes2.size()).indexOf(DOT_DOT) != -1) {
+                throw new IllegalArgumentException(("Impossible relative path to resolve: " + path + " and " + path2).toString());
             }
-            throw new IllegalArgumentException(("Impossible relative path to resolve: " + path + " and " + other).toString());
+            Buffer buffer = new Buffer();
+            ByteString slash = getSlash(path2);
+            if (slash == null && (slash = getSlash(path)) == null) {
+                slash = toSlash(okio.Path.DIRECTORY_SEPARATOR);
+            }
+            int size = segmentsBytes2.size();
+            for (int i2 = i; i2 < size; i2++) {
+                buffer.write(DOT_DOT);
+                buffer.write(slash);
+            }
+            int size2 = segmentsBytes.size();
+            while (i < size2) {
+                buffer.write(segmentsBytes.get(i));
+                buffer.write(slash);
+                i++;
+            }
+            return toPath(buffer, false);
         }
-        return okio.Path.Companion.get$default(okio.Path.INSTANCE, InstructionFileId.DOT, false, 1, (Object) null);
+        return okio.Path.Companion.get$default(okio.Path.INSTANCE, ".", false, 1, (Object) null);
     }
 
     @NotNull
@@ -320,10 +314,10 @@ public final class Path {
         return null;
     }
 
-    public static final int commonCompareTo(@NotNull okio.Path path, @NotNull okio.Path other) {
+    public static final int commonCompareTo(@NotNull okio.Path path, @NotNull okio.Path path2) {
         Intrinsics.checkNotNullParameter(path, "<this>");
-        Intrinsics.checkNotNullParameter(other, "other");
-        return path.getBytes().compareTo(other.getBytes());
+        Intrinsics.checkNotNullParameter(path2, "other");
+        return path.getBytes().compareTo(path2.getBytes());
     }
 
     public static final boolean commonEquals(@NotNull okio.Path path, @Nullable Object obj) {
@@ -407,7 +401,7 @@ public final class Path {
             ByteString byteString3 = DOT_DOT;
             if (Intrinsics.areEqual(byteString2, byteString3)) {
                 if (!z3 || !arrayList.isEmpty()) {
-                    if (!z || (!z3 && (arrayList.isEmpty() || Intrinsics.areEqual(CollectionsKt.last((List) arrayList), byteString3)))) {
+                    if (!z || (!z3 && (arrayList.isEmpty() || Intrinsics.areEqual(CollectionsKt.last(arrayList), byteString3)))) {
                         arrayList.add(byteString2);
                     } else if (!z2 || arrayList.size() != 1) {
                         CollectionsKt.removeLastOrNull(arrayList);

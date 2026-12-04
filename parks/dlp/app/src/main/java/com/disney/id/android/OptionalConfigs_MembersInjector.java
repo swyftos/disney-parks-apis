@@ -1,0 +1,32 @@
+package com.disney.id.android;
+
+import com.disney.id.android.logging.Logger;
+import dagger.MembersInjector;
+import dagger.internal.DaggerGenerated;
+import dagger.internal.InjectedFieldSignature;
+import dagger.internal.QualifierMetadata;
+import javax.inject.Provider;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
+@DaggerGenerated
+@QualifierMetadata
+public final class OptionalConfigs_MembersInjector implements MembersInjector<OptionalConfigs> {
+    private final Provider loggerProvider;
+
+    public OptionalConfigs_MembersInjector(Provider<Logger> provider) {
+        this.loggerProvider = provider;
+    }
+
+    public static MembersInjector<OptionalConfigs> create(Provider<Logger> provider) {
+        return new OptionalConfigs_MembersInjector(provider);
+    }
+
+    public void injectMembers(OptionalConfigs optionalConfigs) {
+        injectLogger(optionalConfigs, (Logger) this.loggerProvider.get());
+    }
+
+    @InjectedFieldSignature("com.disney.id.android.OptionalConfigs.logger")
+    public static void injectLogger(OptionalConfigs optionalConfigs, Logger logger) {
+        optionalConfigs.logger = logger;
+    }
+}

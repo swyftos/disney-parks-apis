@@ -1,9 +1,6 @@
 package kotlin.reflect.jvm.internal.impl.protobuf;
 
-import androidx.camera.video.AudioStats;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class WireFormat {
     static final int MESSAGE_SET_ITEM_TAG = makeTag(1, 3);
     static final int MESSAGE_SET_ITEM_END_TAG = makeTag(1, 4);
@@ -25,8 +22,8 @@ public final class WireFormat {
     public enum JavaType {
         INT(0),
         LONG(0L),
-        FLOAT(Float.valueOf(BitmapDescriptorFactory.HUE_RED)),
-        DOUBLE(Double.valueOf(AudioStats.AUDIO_AMPLITUDE_NONE)),
+        FLOAT(Float.valueOf(0.0f)),
+        DOUBLE(Double.valueOf(0.0d)),
         BOOLEAN(Boolean.FALSE),
         STRING(""),
         BYTE_STRING(ByteString.EMPTY),

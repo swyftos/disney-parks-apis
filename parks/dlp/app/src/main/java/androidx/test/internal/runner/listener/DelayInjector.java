@@ -4,7 +4,7 @@ import android.util.Log;
 import org.junit.runner.Description;
 import org.junit.runner.notification.RunListener;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class DelayInjector extends RunListener {
     private final int delayMsec;
 
@@ -12,12 +12,10 @@ public class DelayInjector extends RunListener {
         this.delayMsec = i;
     }
 
-    @Override // org.junit.runner.notification.RunListener
     public void testRunStarted(Description description) throws Exception {
         delay();
     }
 
-    @Override // org.junit.runner.notification.RunListener
     public void testFinished(Description description) throws Exception {
         delay();
     }

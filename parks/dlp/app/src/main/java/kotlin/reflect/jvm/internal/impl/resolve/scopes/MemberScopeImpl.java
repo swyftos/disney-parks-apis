@@ -17,7 +17,7 @@ import kotlin.reflect.jvm.internal.impl.utils.FunctionsKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nMemberScopeImpl.kt\nKotlin\n*S Kotlin\n*F\n+ 1 MemberScopeImpl.kt\norg/jetbrains/kotlin/resolve/scopes/MemberScopeImpl\n+ 2 CollectionUtil.kt\norg/jetbrains/kotlin/utils/CollectionUtilKt\n*L\n1#1,56:1\n18#2,6:57\n18#2,6:63\n*S KotlinDebug\n*F\n+ 1 MemberScopeImpl.kt\norg/jetbrains/kotlin/resolve/scopes/MemberScopeImpl\n*L\n44#1:57,6\n49#1:63,6\n*E\n"})
 public abstract class MemberScopeImpl implements MemberScope {
     @Override // kotlin.reflect.jvm.internal.impl.resolve.scopes.MemberScope
@@ -29,39 +29,39 @@ public abstract class MemberScopeImpl implements MemberScope {
     @Override // kotlin.reflect.jvm.internal.impl.resolve.scopes.ResolutionScope
     @Nullable
     /* JADX INFO: renamed from: getContributedClassifier */
-    public ClassifierDescriptor mo5741getContributedClassifier(@NotNull Name name, @NotNull LookupLocation location) {
+    public ClassifierDescriptor mo34getContributedClassifier(@NotNull Name name, @NotNull LookupLocation lookupLocation) {
         Intrinsics.checkNotNullParameter(name, "name");
-        Intrinsics.checkNotNullParameter(location, "location");
+        Intrinsics.checkNotNullParameter(lookupLocation, "location");
         return null;
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.resolve.scopes.ResolutionScope
     /* JADX INFO: renamed from: recordLookup */
-    public void mo5745recordLookup(@NotNull Name name, @NotNull LookupLocation lookupLocation) {
+    public void mo39recordLookup(@NotNull Name name, @NotNull LookupLocation lookupLocation) {
         MemberScope.DefaultImpls.recordLookup(this, name, lookupLocation);
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.resolve.scopes.MemberScope
     @NotNull
-    public Collection<? extends PropertyDescriptor> getContributedVariables(@NotNull Name name, @NotNull LookupLocation location) {
+    public Collection<? extends PropertyDescriptor> getContributedVariables(@NotNull Name name, @NotNull LookupLocation lookupLocation) {
         Intrinsics.checkNotNullParameter(name, "name");
-        Intrinsics.checkNotNullParameter(location, "location");
+        Intrinsics.checkNotNullParameter(lookupLocation, "location");
         return CollectionsKt.emptyList();
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.resolve.scopes.MemberScope, kotlin.reflect.jvm.internal.impl.resolve.scopes.ResolutionScope
     @NotNull
-    public Collection<? extends SimpleFunctionDescriptor> getContributedFunctions(@NotNull Name name, @NotNull LookupLocation location) {
+    public Collection<? extends SimpleFunctionDescriptor> getContributedFunctions(@NotNull Name name, @NotNull LookupLocation lookupLocation) {
         Intrinsics.checkNotNullParameter(name, "name");
-        Intrinsics.checkNotNullParameter(location, "location");
+        Intrinsics.checkNotNullParameter(lookupLocation, "location");
         return CollectionsKt.emptyList();
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.resolve.scopes.ResolutionScope
     @NotNull
-    public Collection<DeclarationDescriptor> getContributedDescriptors(@NotNull DescriptorKindFilter kindFilter, @NotNull Function1<? super Name, Boolean> nameFilter) {
-        Intrinsics.checkNotNullParameter(kindFilter, "kindFilter");
-        Intrinsics.checkNotNullParameter(nameFilter, "nameFilter");
+    public Collection<DeclarationDescriptor> getContributedDescriptors(@NotNull DescriptorKindFilter descriptorKindFilter, @NotNull Function1<? super Name, Boolean> function1) {
+        Intrinsics.checkNotNullParameter(descriptorKindFilter, "kindFilter");
+        Intrinsics.checkNotNullParameter(function1, "nameFilter");
         return CollectionsKt.emptyList();
     }
 

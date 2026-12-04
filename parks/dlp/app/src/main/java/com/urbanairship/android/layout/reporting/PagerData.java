@@ -1,24 +1,22 @@
 package com.urbanairship.android.layout.reporting;
 
 import androidx.annotation.RestrictTo;
-import ch.qos.logback.core.CoreConstants;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
+import com.tagcommander.lib.p000serverside.ETCPaymentMethod;
 import com.urbanairship.android.layout.event.ReportingEvent;
 import com.urbanairship.json.JsonExtensionsKt;
 import com.urbanairship.json.JsonSerializable;
 import com.urbanairship.json.JsonValue;
-import com.urbanairship.json.matchers.ArrayContainsMatcher;
-import com.urbanairship.json.matchers.ExactValueMatcher;
 import java.util.List;
 import kotlin.Metadata;
+import kotlin.Pair;
 import kotlin.TuplesKt;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0013\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0087\b\u0018\u0000 %2\u00020\u0001:\u0001%B;\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0003\u0012\u0006\u0010\u0007\u001a\u00020\u0005\u0012\f\u0010\b\u001a\b\u0012\u0004\u0012\u00020\n0\t\u0012\u0006\u0010\u000b\u001a\u00020\f¢\u0006\u0002\u0010\rJ\t\u0010\u0017\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0018\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0019\u001a\u00020\u0003HÆ\u0003J\t\u0010\u001a\u001a\u00020\u0005HÆ\u0003J\u000f\u0010\u001b\u001a\b\u0012\u0004\u0012\u00020\n0\tHÆ\u0003J\t\u0010\u001c\u001a\u00020\fHÆ\u0003JK\u0010\u001d\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00032\b\b\u0002\u0010\u0007\u001a\u00020\u00052\u000e\b\u0002\u0010\b\u001a\b\u0012\u0004\u0012\u00020\n0\t2\b\b\u0002\u0010\u000b\u001a\u00020\fHÆ\u0001J\u0013\u0010\u001e\u001a\u00020\f2\b\u0010\u001f\u001a\u0004\u0018\u00010 HÖ\u0003J\t\u0010!\u001a\u00020\u0005HÖ\u0001J\b\u0010\"\u001a\u00020#H\u0016J\t\u0010$\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0007\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u0017\u0010\b\u001a\b\u0012\u0004\u0012\u00020\n0\t¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0013R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u000fR\u0011\u0010\u000b\u001a\u00020\f¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\u0015R\u0011\u0010\u0006\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0013¨\u0006&"}, m1836d2 = {"Lcom/urbanairship/android/layout/reporting/PagerData;", "Lcom/urbanairship/json/JsonSerializable;", "identifier", "", ArrayContainsMatcher.INDEX_KEY, "", "pageId", "count", "history", "", "Lcom/urbanairship/android/layout/event/ReportingEvent$PageSummaryData$PageView;", "isCompleted", "", "(Ljava/lang/String;ILjava/lang/String;ILjava/util/List;Z)V", "getCount", "()I", "getHistory", "()Ljava/util/List;", "getIdentifier", "()Ljava/lang/String;", "getIndex", "()Z", "getPageId", "component1", "component2", "component3", "component4", "component5", "component6", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, ETCPaymentMethod.OTHER, "", "hashCode", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "toString", "Companion", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
+@Metadata(d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0013\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0087\b\u0018\u0000 %2\u00020\u0001:\u0001%B;\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0003\u0012\u0006\u0010\u0007\u001a\u00020\u0005\u0012\f\u0010\b\u001a\b\u0012\u0004\u0012\u00020\n0\t\u0012\u0006\u0010\u000b\u001a\u00020\f¢\u0006\u0002\u0010\rJ\t\u0010\u0017\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0018\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0019\u001a\u00020\u0003HÆ\u0003J\t\u0010\u001a\u001a\u00020\u0005HÆ\u0003J\u000f\u0010\u001b\u001a\b\u0012\u0004\u0012\u00020\n0\tHÆ\u0003J\t\u0010\u001c\u001a\u00020\fHÆ\u0003JK\u0010\u001d\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00032\b\b\u0002\u0010\u0007\u001a\u00020\u00052\u000e\b\u0002\u0010\b\u001a\b\u0012\u0004\u0012\u00020\n0\t2\b\b\u0002\u0010\u000b\u001a\u00020\fHÆ\u0001J\u0013\u0010\u001e\u001a\u00020\f2\b\u0010\u001f\u001a\u0004\u0018\u00010 HÖ\u0003J\t\u0010!\u001a\u00020\u0005HÖ\u0001J\b\u0010\"\u001a\u00020#H\u0016J\t\u0010$\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0007\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u0017\u0010\b\u001a\b\u0012\u0004\u0012\u00020\n0\t¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0013R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u000fR\u0011\u0010\u000b\u001a\u00020\f¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\u0015R\u0011\u0010\u0006\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0013¨\u0006&"}, d2 = {"Lcom/urbanairship/android/layout/reporting/PagerData;", "Lcom/urbanairship/json/JsonSerializable;", "identifier", "", "index", "", "pageId", "count", "history", "", "Lcom/urbanairship/android/layout/event/ReportingEvent$PageSummaryData$PageView;", "isCompleted", "", "(Ljava/lang/String;ILjava/lang/String;ILjava/util/List;Z)V", "getCount", "()I", "getHistory", "()Ljava/util/List;", "getIdentifier", "()Ljava/lang/String;", "getIndex", "()Z", "getPageId", "component1", "component2", "component3", "component4", "component5", "component6", "copy", "equals", ETCPaymentMethod.OTHER, "", "hashCode", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "toString", "Companion", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public final /* data */ class PagerData implements JsonSerializable {
     private static final Companion Companion = new Companion(null);
@@ -113,18 +111,18 @@ public final /* data */ class PagerData implements JsonSerializable {
 
     @NotNull
     public String toString() {
-        return "PagerData(identifier=" + this.identifier + ", index=" + this.index + ", pageId=" + this.pageId + ", count=" + this.count + ", history=" + this.history + ", isCompleted=" + this.isCompleted + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+        return "PagerData(identifier=" + this.identifier + ", index=" + this.index + ", pageId=" + this.pageId + ", count=" + this.count + ", history=" + this.history + ", isCompleted=" + this.isCompleted + ')';
     }
 
-    public PagerData(@NotNull String identifier, int i, @NotNull String pageId, int i2, @NotNull List<ReportingEvent.PageSummaryData.PageView> history, boolean z) {
-        Intrinsics.checkNotNullParameter(identifier, "identifier");
-        Intrinsics.checkNotNullParameter(pageId, "pageId");
-        Intrinsics.checkNotNullParameter(history, "history");
-        this.identifier = identifier;
+    public PagerData(@NotNull String str, int i, @NotNull String str2, int i2, @NotNull List<ReportingEvent.PageSummaryData.PageView> list, boolean z) {
+        Intrinsics.checkNotNullParameter(str, "identifier");
+        Intrinsics.checkNotNullParameter(str2, "pageId");
+        Intrinsics.checkNotNullParameter(list, "history");
+        this.identifier = str;
         this.index = i;
-        this.pageId = pageId;
+        this.pageId = str2;
         this.count = i2;
-        this.history = history;
+        this.history = list;
         this.isCompleted = z;
     }
 
@@ -164,11 +162,9 @@ public final /* data */ class PagerData implements JsonSerializable {
         }
     }
 
-    @Override // com.urbanairship.json.JsonSerializable
     @NotNull
-    /* JADX INFO: renamed from: toJsonValue */
-    public JsonValue getJsonValue() {
-        JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.m1842to("identifier", this.identifier), TuplesKt.m1842to(ArrayContainsMatcher.INDEX_KEY, Integer.valueOf(this.index)), TuplesKt.m1842to("page_id", this.pageId), TuplesKt.m1842to("count", Integer.valueOf(this.count)), TuplesKt.m1842to("history", this.history), TuplesKt.m1842to("is_completed", Boolean.valueOf(this.isCompleted))).getJsonValue();
+    public JsonValue toJsonValue() {
+        JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(new Pair[]{TuplesKt.to("identifier", this.identifier), TuplesKt.to("index", Integer.valueOf(this.index)), TuplesKt.to("page_id", this.pageId), TuplesKt.to("count", Integer.valueOf(this.count)), TuplesKt.to("history", this.history), TuplesKt.to("is_completed", Boolean.valueOf(this.isCompleted))}).toJsonValue();
         Intrinsics.checkNotNullExpressionValue(jsonValue, "toJsonValue(...)");
         return jsonValue;
     }

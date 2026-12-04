@@ -1,13 +1,12 @@
 package androidx.core.os;
 
-import android.p003os.OutcomeReceiver;
-import ch.qos.logback.core.CoreConstants;
+import android.os.OutcomeReceiver;
 import java.util.concurrent.atomic.AtomicBoolean;
 import kotlin.Result;
 import kotlin.ResultKt;
 import kotlin.coroutines.Continuation;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class ContinuationOutcomeReceiver extends AtomicBoolean implements OutcomeReceiver {
     private final Continuation continuation;
 
@@ -18,20 +17,20 @@ final class ContinuationOutcomeReceiver extends AtomicBoolean implements Outcome
 
     public void onResult(Object obj) {
         if (compareAndSet(false, true)) {
-            this.continuation.resumeWith(Result.m5277constructorimpl(obj));
+            this.continuation.resumeWith(Result.constructor-impl(obj));
         }
     }
 
     public void onError(Throwable th) {
         if (compareAndSet(false, true)) {
             Continuation continuation = this.continuation;
-            Result.Companion companion = Result.INSTANCE;
-            continuation.resumeWith(Result.m5277constructorimpl(ResultKt.createFailure(th)));
+            Result.Companion companion = Result.Companion;
+            continuation.resumeWith(Result.constructor-impl(ResultKt.createFailure(th)));
         }
     }
 
     @Override // java.util.concurrent.atomic.AtomicBoolean
     public String toString() {
-        return "ContinuationOutcomeReceiver(outcomeReceived = " + get() + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+        return "ContinuationOutcomeReceiver(outcomeReceived = " + get() + ')';
     }
 }

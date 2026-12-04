@@ -2,11 +2,10 @@ package androidx.constraintlayout.core;
 
 import androidx.constraintlayout.core.widgets.ConstraintAnchor;
 import androidx.constraintlayout.core.widgets.ConstraintWidget;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.Arrays;
 import java.util.HashMap;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class LinearSystem {
     public static long ARRAY_ROW_CREATION = 0;
     public static final boolean DEBUG = false;
@@ -178,7 +177,7 @@ public class LinearSystem {
                 constraintAnchor.resetSolverVariable(this.mCache);
                 solverVariable = constraintAnchor.getSolverVariable();
             }
-            int i = solverVariable.f30id;
+            int i = solverVariable.id;
             if (i == -1 || i > this.mVariablesID || this.mCache.mIndexedVariables[i] == null) {
                 if (i != -1) {
                     solverVariable.reset();
@@ -186,7 +185,7 @@ public class LinearSystem {
                 int i2 = this.mVariablesID + 1;
                 this.mVariablesID = i2;
                 this.mNumColumns++;
-                solverVariable.f30id = i2;
+                solverVariable.id = i2;
                 solverVariable.mType = SolverVariable.Type.UNRESTRICTED;
                 this.mCache.mIndexedVariables[i2] = solverVariable;
             }
@@ -229,7 +228,7 @@ public class LinearSystem {
         int i = this.mVariablesID + 1;
         this.mVariablesID = i;
         this.mNumColumns++;
-        solverVariableAcquireSolverVariable.f30id = i;
+        solverVariableAcquireSolverVariable.id = i;
         this.mCache.mIndexedVariables[i] = solverVariableAcquireSolverVariable;
         return solverVariableAcquireSolverVariable;
     }
@@ -246,7 +245,7 @@ public class LinearSystem {
         int i = this.mVariablesID + 1;
         this.mVariablesID = i;
         this.mNumColumns++;
-        solverVariableAcquireSolverVariable.f30id = i;
+        solverVariableAcquireSolverVariable.id = i;
         this.mCache.mIndexedVariables[i] = solverVariableAcquireSolverVariable;
         return solverVariableAcquireSolverVariable;
     }
@@ -267,7 +266,7 @@ public class LinearSystem {
         int i2 = this.mVariablesID + 1;
         this.mVariablesID = i2;
         this.mNumColumns++;
-        solverVariableAcquireSolverVariable.f30id = i2;
+        solverVariableAcquireSolverVariable.id = i2;
         solverVariableAcquireSolverVariable.strength = i;
         this.mCache.mIndexedVariables[i2] = solverVariableAcquireSolverVariable;
         this.mGoal.addError(solverVariableAcquireSolverVariable);
@@ -530,12 +529,12 @@ public class LinearSystem {
                 return i2;
             }
             if (row.getKey() != null) {
-                this.mAlreadyTestedCandidates[row.getKey().f30id] = true;
+                this.mAlreadyTestedCandidates[row.getKey().id] = true;
             }
             SolverVariable pivotCandidate = row.getPivotCandidate(this, this.mAlreadyTestedCandidates);
             if (pivotCandidate != null) {
                 boolean[] zArr = this.mAlreadyTestedCandidates;
-                int i3 = pivotCandidate.f30id;
+                int i3 = pivotCandidate.id;
                 if (zArr[i3]) {
                     return i2;
                 }
@@ -548,7 +547,7 @@ public class LinearSystem {
                     ArrayRow arrayRow = this.mRows[i5];
                     if (arrayRow.variable.mType != SolverVariable.Type.UNRESTRICTED && !arrayRow.isSimpleDefinition && arrayRow.hasVariable(pivotCandidate)) {
                         float f2 = arrayRow.variables.get(pivotCandidate);
-                        if (f2 < BitmapDescriptorFactory.HUE_RED) {
+                        if (f2 < 0.0f) {
                             float f3 = (-arrayRow.constantValue) / f2;
                             if (f3 < f) {
                                 i4 = i5;
@@ -579,7 +578,7 @@ public class LinearSystem {
     private int enforceBFS(Row row) {
         for (int i = 0; i < this.mNumRows; i++) {
             ArrayRow arrayRow = this.mRows[i];
-            if (arrayRow.variable.mType != SolverVariable.Type.UNRESTRICTED && arrayRow.constantValue < BitmapDescriptorFactory.HUE_RED) {
+            if (arrayRow.variable.mType != SolverVariable.Type.UNRESTRICTED && arrayRow.constantValue < 0.0f) {
                 boolean z = false;
                 int i2 = 0;
                 while (!z) {
@@ -598,7 +597,7 @@ public class LinearSystem {
                             break;
                         }
                         ArrayRow arrayRow2 = this.mRows[i3];
-                        if (arrayRow2.variable.mType != SolverVariable.Type.UNRESTRICTED && !arrayRow2.isSimpleDefinition && arrayRow2.constantValue < BitmapDescriptorFactory.HUE_RED) {
+                        if (arrayRow2.variable.mType != SolverVariable.Type.UNRESTRICTED && !arrayRow2.isSimpleDefinition && arrayRow2.constantValue < 0.0f) {
                             int i7 = 9;
                             if (SKIP_COLUMNS) {
                                 int currentSize = arrayRow2.variables.getCurrentSize();
@@ -606,13 +605,13 @@ public class LinearSystem {
                                 while (i8 < currentSize) {
                                     SolverVariable variable = arrayRow2.variables.getVariable(i8);
                                     float f2 = arrayRow2.variables.get(variable);
-                                    if (f2 > BitmapDescriptorFactory.HUE_RED) {
+                                    if (f2 > 0.0f) {
                                         int i9 = 0;
                                         while (i9 < i7) {
                                             float f3 = variable.strengthVector[i9] / f2;
                                             if ((f3 < f && i9 == i6) || i9 > i6) {
                                                 i6 = i9;
-                                                i5 = variable.f30id;
+                                                i5 = variable.id;
                                                 i4 = i3;
                                                 f = f3;
                                             }
@@ -627,7 +626,7 @@ public class LinearSystem {
                                 for (int i10 = 1; i10 < this.mNumColumns; i10++) {
                                     SolverVariable solverVariable = this.mCache.mIndexedVariables[i10];
                                     float f4 = arrayRow2.variables.get(solverVariable);
-                                    if (f4 > BitmapDescriptorFactory.HUE_RED) {
+                                    if (f4 > 0.0f) {
                                         for (int i11 = 0; i11 < 9; i11++) {
                                             float f5 = solverVariable.strengthVector[i11] / f4;
                                             if ((f5 < f && i11 == i6) || i11 > i6) {
@@ -804,7 +803,7 @@ public class LinearSystem {
                 SolverVariable solverVariable3 = this.mCache.mIndexedVariables[solverVariable.synonym];
                 return;
             } else {
-                solverVariable.setSynonym(this, solverVariable2, BitmapDescriptorFactory.HUE_RED);
+                solverVariable.setSynonym(this, solverVariable2, 0.0f);
                 return;
             }
         }
@@ -831,7 +830,7 @@ public class LinearSystem {
             solverVariable.setFinalValue(this, f);
             for (int i2 = 0; i2 < this.mVariablesID + 1; i2++) {
                 SolverVariable solverVariable2 = this.mCache.mIndexedVariables[i2];
-                if (solverVariable2 != null && solverVariable2.isSynonym && solverVariable2.synonym == solverVariable.f30id) {
+                if (solverVariable2 != null && solverVariable2.isSynonym && solverVariable2.synonym == solverVariable.id) {
                     solverVariable2.setFinalValue(this, solverVariable2.synonymDelta + f);
                 }
             }

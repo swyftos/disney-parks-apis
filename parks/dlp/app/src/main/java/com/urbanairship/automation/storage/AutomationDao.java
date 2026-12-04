@@ -10,7 +10,7 @@ import androidx.room.Transaction;
 import java.util.Collection;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @Dao
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public abstract class AutomationDao {

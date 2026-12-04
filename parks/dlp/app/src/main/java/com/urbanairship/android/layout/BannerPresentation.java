@@ -14,7 +14,7 @@ import com.urbanairship.json.JsonList;
 import com.urbanairship.json.JsonMap;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class BannerPresentation extends BasePresentation {
     private final BannerPlacement defaultPlacement;
     private final int durationMs;
@@ -27,6 +27,7 @@ public class BannerPresentation extends BasePresentation {
         this.placementSelectors = list;
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.urbanairship.json.JsonException */
     @NonNull
     public static BannerPresentation fromJson(@NonNull JsonMap jsonMap) throws JsonException {
         JsonMap jsonMapOptMap = jsonMap.opt("default_placement").optMap();

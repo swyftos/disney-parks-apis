@@ -1,6 +1,5 @@
 package com.google.protobuf;
 
-import com.urbanairship.channel.AttributeMutation;
 import java.lang.reflect.Modifier;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -10,7 +9,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class MessageLiteToString {
     private static final char[] INDENT_BUFFER;
 
@@ -58,7 +57,7 @@ abstract class MessageLiteToString {
             }
             java.lang.reflect.Method method5 = declaredMethods[i4];
             if (!Modifier.isStatic(method5.getModifiers()) && method5.getName().length() >= 3) {
-                if (method5.getName().startsWith(AttributeMutation.ATTRIBUTE_ACTION_SET)) {
+                if (method5.getName().startsWith("set")) {
                     hashSet.add(method5.getName());
                 } else if (Modifier.isPublic(method5.getModifiers()) && method5.getParameterTypes().length == 0) {
                     if (method5.getName().startsWith("has")) {
@@ -81,7 +80,7 @@ abstract class MessageLiteToString {
                     printField(sb, i, strSubstring.substring(0, strSubstring.length() - 3), GeneratedMessageLite.invokeOrDie(method3, messageLite, new Object[0]));
                 } else {
                     i3 = 3;
-                    if (hashSet.contains(AttributeMutation.ATTRIBUTE_ACTION_SET + strSubstring)) {
+                    if (hashSet.contains("set" + strSubstring)) {
                         if (strSubstring.endsWith("Bytes")) {
                             if (!treeMap.containsKey("get" + strSubstring.substring(0, strSubstring.length() - 5))) {
                                 method = (java.lang.reflect.Method) entry.getValue();

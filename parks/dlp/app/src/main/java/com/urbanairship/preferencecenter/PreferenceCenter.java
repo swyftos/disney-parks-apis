@@ -4,7 +4,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import androidx.annotation.RestrictTo;
-import com.ReactNativeBlobUtil.ReactNativeBlobUtilConst;
 import com.urbanairship.AirshipComponent;
 import com.urbanairship.AirshipDispatchers;
 import com.urbanairship.PendingResult;
@@ -18,7 +17,7 @@ import com.urbanairship.json.JsonMap;
 import com.urbanairship.json.JsonValue;
 import com.urbanairship.preferencecenter.data.PreferenceCenterConfig;
 import com.urbanairship.preferencecenter.data.PreferenceCenterPayload;
-import com.urbanairship.preferencecenter.p041ui.PreferenceCenterActivity;
+import com.urbanairship.preferencecenter.ui.PreferenceCenterActivity;
 import com.urbanairship.remotedata.RemoteData;
 import com.urbanairship.remotedata.RemoteDataPayload;
 import java.util.Iterator;
@@ -27,6 +26,7 @@ import kotlin.Metadata;
 import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.coroutines.Continuation;
+import kotlin.coroutines.CoroutineContext;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
@@ -34,18 +34,19 @@ import kotlin.jvm.JvmStatic;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.IntCompanionObject;
 import kotlin.jvm.internal.Intrinsics;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
+import kotlinx.coroutines.CoroutineStart;
 import kotlinx.coroutines.Job;
 import kotlinx.coroutines.SupervisorKt;
-import org.apache.commons.lang3.concurrent.AbstractCircuitBreaker;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000p\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\u0018\u0000 +2\u00020\u0001:\u0002+,B/\b\u0001\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t\u0012\u0006\u0010\n\u001a\u00020\u000b¢\u0006\u0002\u0010\fJ\b\u0010\u001a\u001a\u00020\u001bH\u0017J\u0018\u0010\u001c\u001a\u0004\u0018\u00010\u001d2\u0006\u0010\u001e\u001a\u00020\u001fH\u0086@¢\u0006\u0002\u0010 J\u0014\u0010!\u001a\b\u0012\u0004\u0012\u00020\u001d0\"2\u0006\u0010\u001e\u001a\u00020\u001fJ\u0018\u0010#\u001a\u0004\u0018\u00010$2\u0006\u0010\u001e\u001a\u00020\u001fH\u0087@¢\u0006\u0002\u0010 J\u0016\u0010%\u001a\b\u0012\u0004\u0012\u00020$0\"2\u0006\u0010\u001e\u001a\u00020\u001fH\u0007J\u0010\u0010&\u001a\u00020\u00102\u0006\u0010'\u001a\u00020(H\u0016J\u000e\u0010)\u001a\u00020*2\u0006\u0010\u001e\u001a\u00020\u001fR\u0014\u0010\n\u001a\u00020\u000bX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0014\u0010\u000f\u001a\u00020\u00108BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u000f\u0010\u0011R\u001c\u0010\u0012\u001a\u0004\u0018\u00010\u0013X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0014\u0010\u0015\"\u0004\b\u0016\u0010\u0017R\u000e\u0010\u0018\u001a\u00020\u0019X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006-"}, m1836d2 = {"Lcom/urbanairship/preferencecenter/PreferenceCenter;", "Lcom/urbanairship/AirshipComponent;", "context", "Landroid/content/Context;", "dataStore", "Lcom/urbanairship/PreferenceDataStore;", "privacyManager", "Lcom/urbanairship/PrivacyManager;", "remoteData", "Lcom/urbanairship/remotedata/RemoteData;", "inputValidator", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Validator;", "(Landroid/content/Context;Lcom/urbanairship/PreferenceDataStore;Lcom/urbanairship/PrivacyManager;Lcom/urbanairship/remotedata/RemoteData;Lcom/urbanairship/inputvalidation/AirshipInputValidation$Validator;)V", "getInputValidator$urbanairship_preference_center_release", "()Lcom/urbanairship/inputvalidation/AirshipInputValidation$Validator;", "isFeatureEnabled", "", "()Z", "openListener", "Lcom/urbanairship/preferencecenter/PreferenceCenter$OnOpenListener;", "getOpenListener", "()Lcom/urbanairship/preferencecenter/PreferenceCenter$OnOpenListener;", "setOpenListener", "(Lcom/urbanairship/preferencecenter/PreferenceCenter$OnOpenListener;)V", "pendingResultScope", "Lkotlinx/coroutines/CoroutineScope;", "getComponentGroup", "", "getConfig", "Lcom/urbanairship/preferencecenter/data/PreferenceCenterConfig;", "preferenceCenterId", "", "(Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "getConfigPendingResult", "Lcom/urbanairship/PendingResult;", "getJsonConfig", "Lcom/urbanairship/json/JsonValue;", "getJsonConfigPendingResult", "onAirshipDeepLink", ReactNativeBlobUtilConst.DATA_ENCODE_URI, "Landroid/net/Uri;", AbstractCircuitBreaker.PROPERTY_NAME, "", "Companion", "OnOpenListener", "urbanairship-preference-center_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u0000p\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\u0018\u0000 +2\u00020\u0001:\u0002+,B/\b\u0001\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t\u0012\u0006\u0010\n\u001a\u00020\u000b¢\u0006\u0002\u0010\fJ\b\u0010\u001a\u001a\u00020\u001bH\u0017J\u0018\u0010\u001c\u001a\u0004\u0018\u00010\u001d2\u0006\u0010\u001e\u001a\u00020\u001fH\u0086@¢\u0006\u0002\u0010 J\u0014\u0010!\u001a\b\u0012\u0004\u0012\u00020\u001d0\"2\u0006\u0010\u001e\u001a\u00020\u001fJ\u0018\u0010#\u001a\u0004\u0018\u00010$2\u0006\u0010\u001e\u001a\u00020\u001fH\u0087@¢\u0006\u0002\u0010 J\u0016\u0010%\u001a\b\u0012\u0004\u0012\u00020$0\"2\u0006\u0010\u001e\u001a\u00020\u001fH\u0007J\u0010\u0010&\u001a\u00020\u00102\u0006\u0010'\u001a\u00020(H\u0016J\u000e\u0010)\u001a\u00020*2\u0006\u0010\u001e\u001a\u00020\u001fR\u0014\u0010\n\u001a\u00020\u000bX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0014\u0010\u000f\u001a\u00020\u00108BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u000f\u0010\u0011R\u001c\u0010\u0012\u001a\u0004\u0018\u00010\u0013X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0014\u0010\u0015\"\u0004\b\u0016\u0010\u0017R\u000e\u0010\u0018\u001a\u00020\u0019X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006-"}, d2 = {"Lcom/urbanairship/preferencecenter/PreferenceCenter;", "Lcom/urbanairship/AirshipComponent;", "context", "Landroid/content/Context;", "dataStore", "Lcom/urbanairship/PreferenceDataStore;", "privacyManager", "Lcom/urbanairship/PrivacyManager;", "remoteData", "Lcom/urbanairship/remotedata/RemoteData;", "inputValidator", "Lcom/urbanairship/inputvalidation/AirshipInputValidation$Validator;", "(Landroid/content/Context;Lcom/urbanairship/PreferenceDataStore;Lcom/urbanairship/PrivacyManager;Lcom/urbanairship/remotedata/RemoteData;Lcom/urbanairship/inputvalidation/AirshipInputValidation$Validator;)V", "getInputValidator$urbanairship_preference_center_release", "()Lcom/urbanairship/inputvalidation/AirshipInputValidation$Validator;", "isFeatureEnabled", "", "()Z", "openListener", "Lcom/urbanairship/preferencecenter/PreferenceCenter$OnOpenListener;", "getOpenListener", "()Lcom/urbanairship/preferencecenter/PreferenceCenter$OnOpenListener;", "setOpenListener", "(Lcom/urbanairship/preferencecenter/PreferenceCenter$OnOpenListener;)V", "pendingResultScope", "Lkotlinx/coroutines/CoroutineScope;", "getComponentGroup", "", "getConfig", "Lcom/urbanairship/preferencecenter/data/PreferenceCenterConfig;", "preferenceCenterId", "", "(Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "getConfigPendingResult", "Lcom/urbanairship/PendingResult;", "getJsonConfig", "Lcom/urbanairship/json/JsonValue;", "getJsonConfigPendingResult", "onAirshipDeepLink", "uri", "Landroid/net/Uri;", "open", "", "Companion", "OnOpenListener", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 public final class PreferenceCenter extends AirshipComponent {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -66,42 +67,42 @@ public final class PreferenceCenter extends AirshipComponent {
     private final PrivacyManager privacyManager;
     private final RemoteData remoteData;
 
-    @Metadata(m1835d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u000e\n\u0000\bæ\u0080\u0001\u0018\u00002\u00020\u0001J\u0010\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H&¨\u0006\u0006"}, m1836d2 = {"Lcom/urbanairship/preferencecenter/PreferenceCenter$OnOpenListener;", "", "onOpenPreferenceCenter", "", "preferenceCenterId", "", "urbanairship-preference-center_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\u0016\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u000e\n\u0000\bæ\u0080\u0001\u0018\u00002\u00020\u0001J\u0010\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H&¨\u0006\u0006"}, d2 = {"Lcom/urbanairship/preferencecenter/PreferenceCenter$OnOpenListener;", "", "onOpenPreferenceCenter", "", "preferenceCenterId", "", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public interface OnOpenListener {
         boolean onOpenPreferenceCenter(@NotNull String preferenceCenterId);
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.preferencecenter.PreferenceCenter$getConfig$1 */
-    static final class C56661 extends ContinuationImpl {
+    /* JADX INFO: renamed from: com.urbanairship.preferencecenter.PreferenceCenter$getConfig$1, reason: invalid class name */
+    static final class AnonymousClass1 extends ContinuationImpl {
         int label;
         /* synthetic */ Object result;
 
-        C56661(Continuation continuation) {
+        AnonymousClass1(Continuation continuation) {
             super(continuation);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             this.result = obj;
-            this.label |= Integer.MIN_VALUE;
+            this.label |= IntCompanionObject.MIN_VALUE;
             return PreferenceCenter.this.getConfig(null, this);
         }
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.preferencecenter.PreferenceCenter$getJsonConfig$1 */
-    static final class C56691 extends ContinuationImpl {
+    /* JADX INFO: renamed from: com.urbanairship.preferencecenter.PreferenceCenter$getJsonConfig$1, reason: invalid class name and case insensitive filesystem */
+    static final class C06131 extends ContinuationImpl {
         Object L$0;
         int label;
         /* synthetic */ Object result;
 
-        C56691(Continuation continuation) {
+        C06131(Continuation continuation) {
             super(continuation);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             this.result = obj;
-            this.label |= Integer.MIN_VALUE;
+            this.label |= IntCompanionObject.MIN_VALUE;
             return PreferenceCenter.this.getJsonConfig(null, this);
         }
     }
@@ -112,7 +113,6 @@ public final class PreferenceCenter extends AirshipComponent {
         return INSTANCE.shared();
     }
 
-    @Override // com.urbanairship.AirshipComponent
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
     public int getComponentGroup() {
         return 10;
@@ -139,7 +139,7 @@ public final class PreferenceCenter extends AirshipComponent {
         this.pendingResultScope = CoroutineScopeKt.CoroutineScope(AirshipDispatchers.INSTANCE.getIO().plus(SupervisorKt.SupervisorJob$default((Job) null, 1, (Object) null)));
     }
 
-    @Metadata(m1835d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\b\u0010\u0007\u001a\u00020\bH\u0007R\u000e\u0010\u0003\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000¨\u0006\t"}, m1836d2 = {"Lcom/urbanairship/preferencecenter/PreferenceCenter$Companion;", "", "()V", "DEEP_LINK_HOST", "", "KEY_PREFERENCE_FORMS", "PAYLOAD_TYPE", "shared", "Lcom/urbanairship/preferencecenter/PreferenceCenter;", "urbanairship-preference-center_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\b\u0010\u0007\u001a\u00020\bH\u0007R\u000e\u0010\u0003\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000¨\u0006\t"}, d2 = {"Lcom/urbanairship/preferencecenter/PreferenceCenter$Companion;", "", "()V", "DEEP_LINK_HOST", "", "KEY_PREFERENCE_FORMS", "PAYLOAD_TYPE", "shared", "Lcom/urbanairship/preferencecenter/PreferenceCenter;", "urbanairship-preference-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
@@ -167,18 +167,18 @@ public final class PreferenceCenter extends AirshipComponent {
     }
 
     private final boolean isFeatureEnabled() {
-        return this.privacyManager.isEnabled(PrivacyManager.Feature.TAGS_AND_ATTRIBUTES);
+        return this.privacyManager.isEnabled(new PrivacyManager.Feature[]{PrivacyManager.Feature.TAGS_AND_ATTRIBUTES});
     }
 
     public final void open(@NotNull String preferenceCenterId) {
         Intrinsics.checkNotNullParameter(preferenceCenterId, "preferenceCenterId");
         if (!isFeatureEnabled()) {
-            UALog.m1754w("Unable to open Preference Center! FEATURE_TAGS_AND_ATTRIBUTES not enabled.", new Object[0]);
+            UALog.w("Unable to open Preference Center! FEATURE_TAGS_AND_ATTRIBUTES not enabled.", new Object[0]);
             return;
         }
         OnOpenListener onOpenListener = this.openListener;
         if (onOpenListener == null || !onOpenListener.onOpenPreferenceCenter(preferenceCenterId)) {
-            UALog.m1751v("Launching PreferenceCenterActivity with id = " + preferenceCenterId, new Object[0]);
+            UALog.v("Launching PreferenceCenterActivity with id = " + preferenceCenterId, new Object[0]);
             Intent intentPutExtra = new Intent(getContext(), (Class<?>) PreferenceCenterActivity.class).addFlags(805306368).putExtra(PreferenceCenterActivity.EXTRA_ID, preferenceCenterId);
             Intrinsics.checkNotNullExpressionValue(intentPutExtra, "putExtra(...)");
             getContext().startActivity(intentPutExtra);
@@ -188,25 +188,25 @@ public final class PreferenceCenter extends AirshipComponent {
     /* JADX WARN: Code duplicated, block: B:7:0x0013  */
     @Nullable
     public final Object getConfig(@NotNull String str, @NotNull Continuation<? super PreferenceCenterConfig> continuation) {
-        C56661 c56661;
-        if (continuation instanceof C56661) {
-            c56661 = (C56661) continuation;
-            int i = c56661.label;
-            if ((i & Integer.MIN_VALUE) != 0) {
-                c56661.label = i - Integer.MIN_VALUE;
+        AnonymousClass1 anonymousClass1;
+        if (continuation instanceof AnonymousClass1) {
+            anonymousClass1 = (AnonymousClass1) continuation;
+            int i = anonymousClass1.label;
+            if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                anonymousClass1.label = i - IntCompanionObject.MIN_VALUE;
             } else {
-                c56661 = new C56661(continuation);
+                anonymousClass1 = new AnonymousClass1(continuation);
             }
         } else {
-            c56661 = new C56661(continuation);
+            anonymousClass1 = new AnonymousClass1(continuation);
         }
-        Object jsonConfig = c56661.result;
+        Object jsonConfig = anonymousClass1.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i2 = c56661.label;
+        int i2 = anonymousClass1.label;
         if (i2 == 0) {
             ResultKt.throwOnFailure(jsonConfig);
-            c56661.label = 1;
-            jsonConfig = getJsonConfig(str, c56661);
+            anonymousClass1.label = 1;
+            jsonConfig = getJsonConfig(str, anonymousClass1);
             if (jsonConfig == coroutine_suspended) {
                 return coroutine_suspended;
             }
@@ -226,7 +226,7 @@ public final class PreferenceCenter extends AirshipComponent {
             Intrinsics.checkNotNullExpressionValue(jsonMapOptMap, "optMap(...)");
             return companion.parse$urbanairship_preference_center_release(jsonMapOptMap);
         } catch (Exception e) {
-            UALog.m1757w(e, new Function0() { // from class: com.urbanairship.preferencecenter.PreferenceCenter.getConfig.2
+            UALog.w(e, new Function0() { // from class: com.urbanairship.preferencecenter.PreferenceCenter.getConfig.2
                 @Override // kotlin.jvm.functions.Function0
                 public final String invoke() {
                     return "Failed to parse preference center config";
@@ -236,8 +236,8 @@ public final class PreferenceCenter extends AirshipComponent {
         }
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.preferencecenter.PreferenceCenter$getConfigPendingResult$1 */
-    static final class C56681 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: com.urbanairship.preferencecenter.PreferenceCenter$getConfigPendingResult$1, reason: invalid class name and case insensitive filesystem */
+    static final class C06121 extends SuspendLambda implements Function2 {
         final /* synthetic */ PendingResult $pendingResult;
         final /* synthetic */ String $preferenceCenterId;
         Object L$0;
@@ -245,7 +245,7 @@ public final class PreferenceCenter extends AirshipComponent {
         final /* synthetic */ PreferenceCenter this$0;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C56681(PendingResult pendingResult, PreferenceCenter preferenceCenter, String str, Continuation continuation) {
+        C06121(PendingResult pendingResult, PreferenceCenter preferenceCenter, String str, Continuation continuation) {
             super(2, continuation);
             this.$pendingResult = pendingResult;
             this.this$0 = preferenceCenter;
@@ -254,12 +254,12 @@ public final class PreferenceCenter extends AirshipComponent {
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            return new C56681(this.$pendingResult, this.this$0, this.$preferenceCenterId, continuation);
+            return new C06121(this.$pendingResult, this.this$0, this.$preferenceCenterId, continuation);
         }
 
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-            return ((C56681) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return ((C06121) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
@@ -296,7 +296,7 @@ public final class PreferenceCenter extends AirshipComponent {
     public final PendingResult<PreferenceCenterConfig> getConfigPendingResult(@NotNull String preferenceCenterId) {
         Intrinsics.checkNotNullParameter(preferenceCenterId, "preferenceCenterId");
         PendingResult<PreferenceCenterConfig> pendingResult = new PendingResult<>();
-        BuildersKt__Builders_commonKt.launch$default(this.pendingResultScope, null, null, new C56681(pendingResult, this, preferenceCenterId, null), 3, null);
+        BuildersKt.launch$default(this.pendingResultScope, (CoroutineContext) null, (CoroutineStart) null, new C06121(pendingResult, this, preferenceCenterId, null), 3, (Object) null);
         return pendingResult;
     }
 
@@ -304,27 +304,27 @@ public final class PreferenceCenter extends AirshipComponent {
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
     @Nullable
     public final Object getJsonConfig(@NotNull String str, @NotNull Continuation<? super JsonValue> continuation) {
-        C56691 c56691;
-        if (continuation instanceof C56691) {
-            c56691 = (C56691) continuation;
-            int i = c56691.label;
-            if ((i & Integer.MIN_VALUE) != 0) {
-                c56691.label = i - Integer.MIN_VALUE;
+        C06131 c06131;
+        if (continuation instanceof C06131) {
+            c06131 = (C06131) continuation;
+            int i = c06131.label;
+            if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                c06131.label = i - IntCompanionObject.MIN_VALUE;
             } else {
-                c56691 = new C56691(continuation);
+                c06131 = new C06131(continuation);
             }
         } else {
-            c56691 = new C56691(continuation);
+            c06131 = new C06131(continuation);
         }
-        Object objPayloads = c56691.result;
+        Object objPayloads = c06131.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i2 = c56691.label;
+        int i2 = c06131.label;
         if (i2 == 0) {
             ResultKt.throwOnFailure(objPayloads);
             RemoteData remoteData = this.remoteData;
-            c56691.L$0 = str;
-            c56691.label = 1;
-            objPayloads = remoteData.payloads("preference_forms", c56691);
+            c06131.L$0 = str;
+            c06131.label = 1;
+            objPayloads = remoteData.payloads("preference_forms", c06131);
             if (objPayloads == coroutine_suspended) {
                 return coroutine_suspended;
             }
@@ -332,7 +332,7 @@ public final class PreferenceCenter extends AirshipComponent {
             if (i2 != 1) {
                 throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
-            str = (String) c56691.L$0;
+            str = (String) c06131.L$0;
             ResultKt.throwOnFailure(objPayloads);
         }
         Iterator it = ((List) objPayloads).iterator();
@@ -343,7 +343,7 @@ public final class PreferenceCenter extends AirshipComponent {
             while (it2.hasNext()) {
                 JsonMap jsonMapOptMap = it2.next().optMap().opt(PreferenceCenterPayload.KEY_FORM).optMap();
                 Intrinsics.checkNotNullExpressionValue(jsonMapOptMap, "optMap(...)");
-                String strOptString = jsonMapOptMap.opt("id").optString();
+                String strOptString = jsonMapOptMap.opt(PreferenceCenterConfig.KEY_ID).optString();
                 Intrinsics.checkNotNullExpressionValue(strOptString, "optString(...)");
                 if (Intrinsics.areEqual(str, strOptString)) {
                     return jsonMapOptMap.getJsonValue();
@@ -353,8 +353,8 @@ public final class PreferenceCenter extends AirshipComponent {
         return null;
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.preferencecenter.PreferenceCenter$getJsonConfigPendingResult$1 */
-    static final class C56701 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: com.urbanairship.preferencecenter.PreferenceCenter$getJsonConfigPendingResult$1, reason: invalid class name and case insensitive filesystem */
+    static final class C06141 extends SuspendLambda implements Function2 {
         final /* synthetic */ PendingResult $pendingResult;
         final /* synthetic */ String $preferenceCenterId;
         Object L$0;
@@ -362,7 +362,7 @@ public final class PreferenceCenter extends AirshipComponent {
         final /* synthetic */ PreferenceCenter this$0;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C56701(PendingResult pendingResult, PreferenceCenter preferenceCenter, String str, Continuation continuation) {
+        C06141(PendingResult pendingResult, PreferenceCenter preferenceCenter, String str, Continuation continuation) {
             super(2, continuation);
             this.$pendingResult = pendingResult;
             this.this$0 = preferenceCenter;
@@ -371,12 +371,12 @@ public final class PreferenceCenter extends AirshipComponent {
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            return new C56701(this.$pendingResult, this.this$0, this.$preferenceCenterId, continuation);
+            return new C06141(this.$pendingResult, this.this$0, this.$preferenceCenterId, continuation);
         }
 
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-            return ((C56701) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return ((C06141) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
@@ -414,11 +414,10 @@ public final class PreferenceCenter extends AirshipComponent {
     public final PendingResult<JsonValue> getJsonConfigPendingResult(@NotNull String preferenceCenterId) {
         Intrinsics.checkNotNullParameter(preferenceCenterId, "preferenceCenterId");
         PendingResult<JsonValue> pendingResult = new PendingResult<>();
-        BuildersKt__Builders_commonKt.launch$default(this.pendingResultScope, null, null, new C56701(pendingResult, this, preferenceCenterId, null), 3, null);
+        BuildersKt.launch$default(this.pendingResultScope, (CoroutineContext) null, (CoroutineStart) null, new C06141(pendingResult, this, preferenceCenterId, null), 3, (Object) null);
         return pendingResult;
     }
 
-    @Override // com.urbanairship.AirshipComponent
     public boolean onAirshipDeepLink(@NotNull Uri uri) {
         Intrinsics.checkNotNullParameter(uri, "uri");
         List<String> pathSegments = uri.getPathSegments();

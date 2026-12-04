@@ -14,12 +14,12 @@ import androidx.camera.core.ZoomState;
 import androidx.camera.core.impl.utils.futures.Futures;
 import androidx.camera.core.internal.ImmutableZoomState;
 import androidx.concurrent.futures.CallbackToFutureAdapter;
-import androidx.lifecycle.LiveData;
-import androidx.lifecycle.MutableLiveData;
+import androidx.savedstate.LiveData;
+import androidx.savedstate.MutableLiveData;
 import com.google.common.util.concurrent.ListenableFuture;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class ZoomControl {
     private final Camera2CameraControlImpl mCamera2CameraControlImpl;
     private final ZoomStateImpl mCurrentZoomState;
@@ -85,7 +85,7 @@ final class ZoomControl {
         try {
             return (Range) cameraCharacteristicsCompat.get(CameraCharacteristics.CONTROL_ZOOM_RATIO_RANGE);
         } catch (AssertionError e) {
-            Logger.m35w("ZoomControl", "AssertionError, fail to get camera characteristic.", e);
+            Logger.w("ZoomControl", "AssertionError, fail to get camera characteristic.", e);
             return null;
         }
     }

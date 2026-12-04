@@ -1,13 +1,12 @@
 package kotlin.reflect.jvm.internal.impl.descriptors;
 
-import com.google.android.gms.common.internal.ImagesContract;
 import java.util.Map;
 import kotlin.collections.MapsKt;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class Visibilities {
     private static final Public DEFAULT_VISIBILITY;
 
@@ -80,7 +79,7 @@ public final class Visibilities {
         public static final Local INSTANCE = new Local();
 
         private Local() {
-            super(ImagesContract.LOCAL, false);
+            super("local", false);
         }
     }
 
@@ -127,15 +126,15 @@ public final class Visibilities {
     }
 
     @Nullable
-    public final Integer compareLocal$compiler_common(@NotNull Visibility first, @NotNull Visibility second) {
-        Intrinsics.checkNotNullParameter(first, "first");
-        Intrinsics.checkNotNullParameter(second, "second");
-        if (first == second) {
+    public final Integer compareLocal$compiler_common(@NotNull Visibility visibility, @NotNull Visibility visibility2) {
+        Intrinsics.checkNotNullParameter(visibility, "first");
+        Intrinsics.checkNotNullParameter(visibility2, "second");
+        if (visibility == visibility2) {
             return 0;
         }
         Map map = ORDERED_VISIBILITIES;
-        Integer num = (Integer) map.get(first);
-        Integer num2 = (Integer) map.get(second);
+        Integer num = (Integer) map.get(visibility);
+        Integer num2 = (Integer) map.get(visibility2);
         if (num == null || num2 == null || Intrinsics.areEqual(num, num2)) {
             return null;
         }

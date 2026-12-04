@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class ViewGroupDrawingOrderHelper {
 
@@ -44,7 +44,7 @@ public class ViewGroupDrawingOrderHelper {
     public int getChildDrawingOrder(int i, int i2) {
         int[] iArr = this.mDrawingOrderIndices;
         if (iArr != null && (i2 >= iArr.length || iArr[i2] >= i)) {
-            FLog.m1333w(ReactConstants.TAG, "getChildDrawingOrder index out of bounds! Please check any custom view manipulations you may have done. childCount = %d, index = %d", Integer.valueOf(i), Integer.valueOf(i2));
+            FLog.w(ReactConstants.TAG, "getChildDrawingOrder index out of bounds! Please check any custom view manipulations you may have done. childCount = %d, index = %d", Integer.valueOf(i), Integer.valueOf(i2));
             update();
         }
         if (this.mDrawingOrderIndices == null) {

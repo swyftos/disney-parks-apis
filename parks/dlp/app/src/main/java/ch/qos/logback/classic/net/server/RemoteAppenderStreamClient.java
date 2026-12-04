@@ -10,20 +10,16 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.net.Socket;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class RemoteAppenderStreamClient implements RemoteAppenderClient {
-
-    /* JADX INFO: renamed from: id */
-    private final String f186id;
+    private final String id;
     private final InputStream inputStream = null;
-
-    /* JADX INFO: renamed from: lc */
-    private LoggerContext f187lc;
+    private LoggerContext lc;
     private Logger logger;
     private final Socket socket;
 
     public RemoteAppenderStreamClient(String str, Socket socket) {
-        this.f186id = str;
+        this.id = str;
         this.socket = socket;
     }
 
@@ -52,13 +48,12 @@ class RemoteAppenderStreamClient implements RemoteAppenderClient {
                     hardenedObjectInputStreamCreateObjectInputStream = createObjectInputStream();
                     while (true) {
                         ILoggingEvent iLoggingEvent = (ILoggingEvent) hardenedObjectInputStreamCreateObjectInputStream.readObject();
-                        Logger logger2 = this.f187lc.getLogger(iLoggingEvent.getLoggerName());
-                        if (logger2.isEnabledFor(iLoggingEvent.getLevel())) {
-                            logger2.callAppenders(iLoggingEvent);
+                        Logger loggerM96getLogger = this.lc.m96getLogger(iLoggingEvent.getLoggerName());
+                        if (loggerM96getLogger.isEnabledFor(iLoggingEvent.getLevel())) {
+                            loggerM96getLogger.callAppenders(iLoggingEvent);
                         }
                     }
-                } catch (IOException e) {
-                    this.logger.info(this + ": " + e);
+                } catch (EOFException unused) {
                     if (hardenedObjectInputStreamCreateObjectInputStream != null) {
                         CloseUtil.closeQuietly(hardenedObjectInputStreamCreateObjectInputStream);
                     }
@@ -68,8 +63,8 @@ class RemoteAppenderStreamClient implements RemoteAppenderClient {
                     sb.append(this);
                     sb.append(": connection closed");
                     logger.info(sb.toString());
-                } catch (RuntimeException e2) {
-                    this.logger.error(this + ": " + e2);
+                } catch (ClassNotFoundException unused2) {
+                    this.logger.error(this + ": unknown event class");
                     if (hardenedObjectInputStreamCreateObjectInputStream != null) {
                         CloseUtil.closeQuietly(hardenedObjectInputStreamCreateObjectInputStream);
                     }
@@ -80,7 +75,8 @@ class RemoteAppenderStreamClient implements RemoteAppenderClient {
                     sb.append(": connection closed");
                     logger.info(sb.toString());
                 }
-            } catch (EOFException unused) {
+            } catch (IOException e) {
+                this.logger.info(this + ": " + e);
                 if (hardenedObjectInputStreamCreateObjectInputStream != null) {
                     CloseUtil.closeQuietly(hardenedObjectInputStreamCreateObjectInputStream);
                 }
@@ -90,8 +86,8 @@ class RemoteAppenderStreamClient implements RemoteAppenderClient {
                 sb.append(this);
                 sb.append(": connection closed");
                 logger.info(sb.toString());
-            } catch (ClassNotFoundException unused2) {
-                this.logger.error(this + ": unknown event class");
+            } catch (RuntimeException e2) {
+                this.logger.error(this + ": " + e2);
                 if (hardenedObjectInputStreamCreateObjectInputStream != null) {
                     CloseUtil.closeQuietly(hardenedObjectInputStreamCreateObjectInputStream);
                 }
@@ -114,11 +110,11 @@ class RemoteAppenderStreamClient implements RemoteAppenderClient {
 
     @Override // ch.qos.logback.classic.net.server.RemoteAppenderClient
     public void setLoggerContext(LoggerContext loggerContext) {
-        this.f187lc = loggerContext;
-        this.logger = loggerContext.getLogger(getClass().getPackage().getName());
+        this.lc = loggerContext;
+        this.logger = loggerContext.m96getLogger(getClass().getPackage().getName());
     }
 
     public String toString() {
-        return "client " + this.f186id;
+        return "client " + this.id;
     }
 }

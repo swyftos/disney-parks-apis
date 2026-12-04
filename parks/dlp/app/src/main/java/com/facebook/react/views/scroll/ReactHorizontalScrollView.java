@@ -22,7 +22,7 @@ import com.appdynamics.eumagent.runtime.InstrumentationCallbacks;
 import com.facebook.common.logging.FLog;
 import com.facebook.infer.annotation.Assertions;
 import com.facebook.infer.annotation.Nullsafe;
-import com.facebook.react.C3142R;
+import com.facebook.react.R;
 import com.facebook.react.animated.NativeAnimatedModule;
 import com.facebook.react.bridge.ReactContext;
 import com.facebook.react.common.ReactConstants;
@@ -46,8 +46,9 @@ import com.facebook.systrace.Systrace;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
+import kotlin.NoWhenBranchMatchedException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class ReactHorizontalScrollView extends HorizontalScrollView implements ReactClippingViewGroup, ViewGroup.OnHierarchyChangeListener, View.OnLayoutChangeListener, ReactAccessibleScrollView, ReactOverflowViewWithInset, ReactScrollViewHelper.HasScrollState, ReactScrollViewHelper.HasStateWrapper, ReactScrollViewHelper.HasFlingAnimator, ReactScrollViewHelper.HasScrollEventThrottle, ReactScrollViewHelper.HasSmoothScroll {
     private static boolean DEBUG_MODE = false;
@@ -155,7 +156,7 @@ public class ReactHorizontalScrollView extends HorizontalScrollView implements R
     @Override // android.view.View
     public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        String str = (String) getTag(C3142R.id.react_test_id);
+        String str = (String) getTag(R.id.react_test_id);
         if (str != null) {
             accessibilityNodeInfo.setViewIdResourceName(str);
         }
@@ -180,7 +181,7 @@ public class ReactHorizontalScrollView extends HorizontalScrollView implements R
                 sScrollerField = declaredField;
                 declaredField.setAccessible(true);
             } catch (NoSuchFieldException unused) {
-                FLog.m1331w(TAG, "Failed to get mScroller field for HorizontalScrollView! This app will exhibit the bounce-back scrolling bug :(");
+                FLog.w(TAG, "Failed to get mScroller field for HorizontalScrollView! This app will exhibit the bounce-back scrolling bug :(");
             }
         }
         Field field = sScrollerField;
@@ -191,7 +192,7 @@ public class ReactHorizontalScrollView extends HorizontalScrollView implements R
                 if (obj instanceof OverScroller) {
                     overScroller = (OverScroller) obj;
                 } else {
-                    FLog.m1331w(TAG, "Failed to cast mScroller field in HorizontalScrollView (probably due to OEM changes to AOSP)! This app will exhibit the bounce-back scrolling bug :(");
+                    FLog.w(TAG, "Failed to cast mScroller field in HorizontalScrollView (probably due to OEM changes to AOSP)! This app will exhibit the bounce-back scrolling bug :(");
                 }
             } catch (IllegalAccessException e) {
                 throw new RuntimeException("Failed to get mScroller from HorizontalScrollView!", e);
@@ -303,8 +304,8 @@ public class ReactHorizontalScrollView extends HorizontalScrollView implements R
         }
     }
 
-    /* JADX INFO: renamed from: com.facebook.react.views.scroll.ReactHorizontalScrollView$2 */
-    static /* synthetic */ class C33112 {
+    /* JADX INFO: renamed from: com.facebook.react.views.scroll.ReactHorizontalScrollView$2, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass2 {
         static final /* synthetic */ int[] $SwitchMap$com$facebook$react$uimanager$style$Overflow;
 
         static {
@@ -328,7 +329,7 @@ public class ReactHorizontalScrollView extends HorizontalScrollView implements R
     @Override // com.facebook.react.uimanager.ReactOverflowView
     @Nullable
     public String getOverflow() {
-        int i = C33112.$SwitchMap$com$facebook$react$uimanager$style$Overflow[this.mOverflow.ordinal()];
+        int i = AnonymousClass2.$SwitchMap$com$facebook$react$uimanager$style$Overflow[this.mOverflow.ordinal()];
         if (i == 1) {
             return ViewProps.HIDDEN;
         }
@@ -366,7 +367,7 @@ public class ReactHorizontalScrollView extends HorizontalScrollView implements R
         int size = View.MeasureSpec.getSize(i);
         int size2 = View.MeasureSpec.getSize(i2);
         if (DEBUG_MODE) {
-            FLog.m1306i(TAG, "onMeasure[%d] measured width: %d measured height: %d", Integer.valueOf(getId()), Integer.valueOf(size), Integer.valueOf(size2));
+            FLog.i(TAG, "onMeasure[%d] measured width: %d measured height: %d", Integer.valueOf(getId()), Integer.valueOf(size), Integer.valueOf(size2));
         }
         boolean z = getMeasuredHeight() != size2;
         setMeasuredDimension(size, size2);
@@ -380,12 +381,12 @@ public class ReactHorizontalScrollView extends HorizontalScrollView implements R
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         OverScroller overScroller;
         if (DEBUG_MODE) {
-            FLog.m1309i(TAG, "onLayout[%d] l %d t %d r %d b %d", Integer.valueOf(getId()), Integer.valueOf(i), Integer.valueOf(i2), Integer.valueOf(i3), Integer.valueOf(i4));
+            FLog.i(TAG, "onLayout[%d] l %d t %d r %d b %d", Integer.valueOf(getId()), Integer.valueOf(i), Integer.valueOf(i2), Integer.valueOf(i3), Integer.valueOf(i4));
         }
         int i5 = this.mScrollXAfterMeasure;
         if (i5 != NO_SCROLL_POSITION && (overScroller = this.mScroller) != null && i5 != overScroller.getFinalX() && !this.mScroller.isFinished()) {
             if (DEBUG_MODE) {
-                FLog.m1305i(TAG, "onLayout[%d] scroll hack enabled: reset to previous scrollX position of %d", Integer.valueOf(getId()), Integer.valueOf(this.mScrollXAfterMeasure));
+                FLog.i(TAG, "onLayout[%d] scroll hack enabled: reset to previous scrollX position of %d", Integer.valueOf(getId()), Integer.valueOf(this.mScrollXAfterMeasure));
             }
             OverScroller overScroller2 = this.mScroller;
             overScroller2.startScroll(this.mScrollXAfterMeasure, overScroller2.getFinalY(), 0, 0);
@@ -462,7 +463,7 @@ public class ReactHorizontalScrollView extends HorizontalScrollView implements R
     @Override // android.view.View
     protected void onScrollChanged(int i, int i2, int i3, int i4) {
         if (DEBUG_MODE) {
-            FLog.m1309i(TAG, "onScrollChanged[%d] x %d y %d oldx %d oldy %d", Integer.valueOf(getId()), Integer.valueOf(i), Integer.valueOf(i2), Integer.valueOf(i3), Integer.valueOf(i4));
+            FLog.i(TAG, "onScrollChanged[%d] x %d y %d oldx %d oldy %d", Integer.valueOf(getId()), Integer.valueOf(i), Integer.valueOf(i2), Integer.valueOf(i3), Integer.valueOf(i4));
         }
         Systrace.beginSection(0L, "ReactHorizontalScrollView.onScrollChanged");
         try {
@@ -531,7 +532,7 @@ public class ReactHorizontalScrollView extends HorizontalScrollView implements R
                 return true;
             }
         } catch (IllegalArgumentException e) {
-            FLog.m1332w(ReactConstants.TAG, "Error intercepting touch event.", e);
+            FLog.w(ReactConstants.TAG, "Error intercepting touch event.", e);
         }
         return false;
     }
@@ -620,7 +621,7 @@ public class ReactHorizontalScrollView extends HorizontalScrollView implements R
     @Override // android.widget.HorizontalScrollView
     public void fling(int i) {
         if (DEBUG_MODE) {
-            FLog.m1305i(TAG, "fling[%d] velocityX %d", Integer.valueOf(getId()), Integer.valueOf(i));
+            FLog.i(TAG, "fling[%d] velocityX %d", Integer.valueOf(getId()), Integer.valueOf(i));
         }
         if (this.mPagingEnabled) {
             flingAndSnap(i);
@@ -709,7 +710,7 @@ public class ReactHorizontalScrollView extends HorizontalScrollView implements R
     protected void onOverScrolled(int i, int i2, boolean z, boolean z2) {
         int iMax;
         if (DEBUG_MODE) {
-            FLog.m1309i(TAG, "onOverScrolled[%d] scrollX %d scrollY %d clampedX %b clampedY %b", Integer.valueOf(getId()), Integer.valueOf(i), Integer.valueOf(i2), Boolean.valueOf(z), Boolean.valueOf(z2));
+            FLog.i(TAG, "onOverScrolled[%d] scrollX %d scrollY %d clampedX %b clampedY %b", Integer.valueOf(getId()), Integer.valueOf(i), Integer.valueOf(i2), Boolean.valueOf(z), Boolean.valueOf(z2));
         }
         OverScroller overScroller = this.mScroller;
         if (overScroller != null && !overScroller.isFinished() && this.mScroller.getCurrX() != this.mScroller.getFinalX() && i >= (iMax = Math.max(computeHorizontalScrollRange() - getWidth(), 0))) {
@@ -771,7 +772,7 @@ public class ReactHorizontalScrollView extends HorizontalScrollView implements R
 
     private void handlePostTouchScrolling(int i, int i2) {
         if (DEBUG_MODE) {
-            FLog.m1306i(TAG, "handlePostTouchScrolling[%d] velocityX %d velocityY %d", Integer.valueOf(getId()), Integer.valueOf(i), Integer.valueOf(i2));
+            FLog.i(TAG, "handlePostTouchScrolling[%d] velocityX %d velocityY %d", Integer.valueOf(getId()), Integer.valueOf(i), Integer.valueOf(i2));
         }
         if (this.mPostTouchRunnable != null) {
             return;
@@ -838,7 +839,7 @@ public class ReactHorizontalScrollView extends HorizontalScrollView implements R
 
     private void smoothScrollAndSnap(int i) {
         if (DEBUG_MODE) {
-            FLog.m1305i(TAG, "smoothScrollAndSnap[%d] velocity %d", Integer.valueOf(getId()), Integer.valueOf(i));
+            FLog.i(TAG, "smoothScrollAndSnap[%d] velocity %d", Integer.valueOf(getId()), Integer.valueOf(i));
         }
         double snapInterval = getSnapInterval();
         double nextFlingStartValue = ReactScrollViewHelper.getNextFlingStartValue(this, getScrollX(), getReactScrollViewScrollState().getFinalAnimatedPositionScroll().x, i);
@@ -873,7 +874,7 @@ public class ReactHorizontalScrollView extends HorizontalScrollView implements R
         int iIntValue;
         OverScroller overScroller;
         if (DEBUG_MODE) {
-            FLog.m1305i(TAG, "smoothScrollAndSnap[%d] velocityX %d", Integer.valueOf(getId()), Integer.valueOf(i));
+            FLog.i(TAG, "smoothScrollAndSnap[%d] velocityX %d", Integer.valueOf(getId()), Integer.valueOf(i));
         }
         if (getChildCount() <= 0) {
             return;
@@ -1018,7 +1019,7 @@ public class ReactHorizontalScrollView extends HorizontalScrollView implements R
 
     private void smoothScrollToNextPage(int i) {
         if (DEBUG_MODE) {
-            FLog.m1305i(TAG, "smoothScrollToNextPage[%d] direction %d", Integer.valueOf(getId()), Integer.valueOf(i));
+            FLog.i(TAG, "smoothScrollToNextPage[%d] direction %d", Integer.valueOf(getId()), Integer.valueOf(i));
         }
         int width = getWidth();
         int scrollX = getScrollX();
@@ -1047,11 +1048,13 @@ public class ReactHorizontalScrollView extends HorizontalScrollView implements R
         BackgroundStyleApplicator.setBorderColor(this, LogicalEdge.values()[i], num);
     }
 
-    public void setBorderRadius(float f) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
+    public void setBorderRadius(float f) throws NoWhenBranchMatchedException {
         setBorderRadius(f, BorderRadiusProp.BORDER_RADIUS.ordinal());
     }
 
-    public void setBorderRadius(float f, int i) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
+    public void setBorderRadius(float f, int i) throws NoWhenBranchMatchedException {
         BackgroundStyleApplicator.setBorderRadius(this, BorderRadiusProp.values()[i], Float.isNaN(f) ? null : new LengthPercentage(PixelUtil.toDIPFromPixel(f), LengthPercentageType.POINT));
     }
 
@@ -1068,7 +1071,7 @@ public class ReactHorizontalScrollView extends HorizontalScrollView implements R
     @Override // android.widget.HorizontalScrollView, android.view.View
     public void scrollTo(int i, int i2) {
         if (DEBUG_MODE) {
-            FLog.m1306i(TAG, "scrollTo[%d] x %d y %d", Integer.valueOf(getId()), Integer.valueOf(i), Integer.valueOf(i2));
+            FLog.i(TAG, "scrollTo[%d] x %d y %d", Integer.valueOf(getId()), Integer.valueOf(i), Integer.valueOf(i2));
         }
         super.scrollTo(i, i2);
         ReactScrollViewHelper.updateFabricScrollState(this);
@@ -1088,7 +1091,7 @@ public class ReactHorizontalScrollView extends HorizontalScrollView implements R
 
     private void setPendingContentOffsets(int i, int i2) {
         if (DEBUG_MODE) {
-            FLog.m1306i(TAG, "setPendingContentOffsets[%d] x %d y %d", Integer.valueOf(getId()), Integer.valueOf(i), Integer.valueOf(i2));
+            FLog.i(TAG, "setPendingContentOffsets[%d] x %d y %d", Integer.valueOf(getId()), Integer.valueOf(i), Integer.valueOf(i2));
         }
         if (isContentReady()) {
             this.pendingContentOffsetX = -1;

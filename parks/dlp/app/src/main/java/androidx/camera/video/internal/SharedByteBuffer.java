@@ -11,7 +11,7 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class SharedByteBuffer implements Closeable {
     private final Object mCloseLock;
     private boolean mClosed;
@@ -49,7 +49,7 @@ public final class SharedByteBuffer implements Closeable {
     protected void finalize() throws Throwable {
         try {
             if (closeInternal()) {
-                Logger.m34w("SharedByteBuffer", String.format(Locale.US, "SharedByteBuffer closed by finalizer, but should have been closed manually with SharedByteBuffer.close() [%s]", toString()));
+                Logger.w("SharedByteBuffer", String.format(Locale.US, "SharedByteBuffer closed by finalizer, but should have been closed manually with SharedByteBuffer.close() [%s]", toString()));
             }
         } finally {
             super.finalize();
@@ -68,16 +68,16 @@ public final class SharedByteBuffer implements Closeable {
                     if (iDecrementAndGet < 0) {
                         throw new AssertionError("Invalid ref count. close() should never produce a ref count below 0");
                     }
-                    Logger.m28d("SharedByteBuffer", String.format(Locale.US, "Ref count decremented: %d [%s]", Integer.valueOf(iDecrementAndGet), toString()));
+                    Logger.d("SharedByteBuffer", String.format(Locale.US, "Ref count decremented: %d [%s]", Integer.valueOf(iDecrementAndGet), toString()));
                 }
                 if (iDecrementAndGet == 0) {
                     if (Logger.isDebugEnabled("SharedByteBuffer")) {
-                        Logger.m28d("SharedByteBuffer", String.format(Locale.US, "Final reference released. Running final close action. [%s]", toString()));
+                        Logger.d("SharedByteBuffer", String.format(Locale.US, "Final reference released. Running final close action. [%s]", toString()));
                     }
                     try {
                         ((Executor) Preconditions.checkNotNull((Executor) this.mFinalCloseAction.first)).execute((Runnable) Preconditions.checkNotNull((Runnable) this.mFinalCloseAction.second));
                     } catch (RejectedExecutionException e) {
-                        Logger.m31e("SharedByteBuffer", String.format(Locale.US, "Unable to execute final close action. [%s]", toString()), e);
+                        Logger.e("SharedByteBuffer", String.format(Locale.US, "Unable to execute final close action. [%s]", toString()), e);
                     }
                 }
                 return true;

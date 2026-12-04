@@ -2,77 +2,47 @@ package com.google.common.base;
 
 import com.google.common.annotations.GwtCompatible;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible
 public final class Ascii {
     public static final byte ACK = 6;
     public static final byte BEL = 7;
-
-    /* JADX INFO: renamed from: BS */
-    public static final byte f3521BS = 8;
+    public static final byte BS = 8;
     public static final byte CAN = 24;
-
-    /* JADX INFO: renamed from: CR */
-    public static final byte f3522CR = 13;
+    public static final byte CR = 13;
     public static final byte DC1 = 17;
     public static final byte DC2 = 18;
     public static final byte DC3 = 19;
     public static final byte DC4 = 20;
     public static final byte DEL = 127;
     public static final byte DLE = 16;
-
-    /* JADX INFO: renamed from: EM */
-    public static final byte f3523EM = 25;
+    public static final byte EM = 25;
     public static final byte ENQ = 5;
     public static final byte EOT = 4;
     public static final byte ESC = 27;
     public static final byte ETB = 23;
     public static final byte ETX = 3;
-
-    /* JADX INFO: renamed from: FF */
-    public static final byte f3524FF = 12;
-
-    /* JADX INFO: renamed from: FS */
-    public static final byte f3525FS = 28;
-
-    /* JADX INFO: renamed from: GS */
-    public static final byte f3526GS = 29;
-
-    /* JADX INFO: renamed from: HT */
-    public static final byte f3527HT = 9;
-
-    /* JADX INFO: renamed from: LF */
-    public static final byte f3528LF = 10;
+    public static final byte FF = 12;
+    public static final byte FS = 28;
+    public static final byte GS = 29;
+    public static final byte HT = 9;
+    public static final byte LF = 10;
     public static final char MAX = 127;
     public static final char MIN = 0;
     public static final byte NAK = 21;
-
-    /* JADX INFO: renamed from: NL */
-    public static final byte f3529NL = 10;
+    public static final byte NL = 10;
     public static final byte NUL = 0;
-
-    /* JADX INFO: renamed from: RS */
-    public static final byte f3530RS = 30;
-
-    /* JADX INFO: renamed from: SI */
-    public static final byte f3531SI = 15;
-
-    /* JADX INFO: renamed from: SO */
-    public static final byte f3532SO = 14;
+    public static final byte RS = 30;
+    public static final byte SI = 15;
+    public static final byte SO = 14;
     public static final byte SOH = 1;
-
-    /* JADX INFO: renamed from: SP */
-    public static final byte f3533SP = 32;
+    public static final byte SP = 32;
     public static final byte SPACE = 32;
     public static final byte STX = 2;
     public static final byte SUB = 26;
     public static final byte SYN = 22;
-
-    /* JADX INFO: renamed from: US */
-    public static final byte f3534US = 31;
-
-    /* JADX INFO: renamed from: VT */
-    public static final byte f3535VT = 11;
+    public static final byte US = 31;
+    public static final byte VT = 11;
     public static final byte XOFF = 19;
     public static final byte XON = 17;
 

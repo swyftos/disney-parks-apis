@@ -7,7 +7,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class IdlingRegistry {
     private static final IdlingRegistry instance = new IdlingRegistry();
     private final Set resources = Collections.synchronizedSet(new HashSet());

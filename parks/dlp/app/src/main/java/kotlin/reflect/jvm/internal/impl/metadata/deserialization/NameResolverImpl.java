@@ -1,16 +1,17 @@
 package kotlin.reflect.jvm.internal.impl.metadata.deserialization;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import java.util.LinkedList;
 import java.util.List;
 import kotlin.NoWhenBranchMatchedException;
 import kotlin.Triple;
 import kotlin.collections.CollectionsKt;
+import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.reflect.jvm.internal.impl.metadata.ProtoBuf;
+import org.apache.commons.io.IOUtils;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class NameResolverImpl implements NameResolver {
     private final ProtoBuf.QualifiedNameTable qualifiedNames;
     private final ProtoBuf.StringTable strings;
@@ -36,11 +37,11 @@ public final class NameResolverImpl implements NameResolver {
         }
     }
 
-    public NameResolverImpl(@NotNull ProtoBuf.StringTable strings, @NotNull ProtoBuf.QualifiedNameTable qualifiedNames) {
-        Intrinsics.checkNotNullParameter(strings, "strings");
-        Intrinsics.checkNotNullParameter(qualifiedNames, "qualifiedNames");
-        this.strings = strings;
-        this.qualifiedNames = qualifiedNames;
+    public NameResolverImpl(@NotNull ProtoBuf.StringTable stringTable, @NotNull ProtoBuf.QualifiedNameTable qualifiedNameTable) {
+        Intrinsics.checkNotNullParameter(stringTable, "strings");
+        Intrinsics.checkNotNullParameter(qualifiedNameTable, "qualifiedNames");
+        this.strings = stringTable;
+        this.qualifiedNames = qualifiedNameTable;
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.metadata.deserialization.NameResolver
@@ -51,16 +52,17 @@ public final class NameResolverImpl implements NameResolver {
         return string;
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
     @Override // kotlin.reflect.jvm.internal.impl.metadata.deserialization.NameResolver
     @NotNull
-    public String getQualifiedClassName(int i) {
+    public String getQualifiedClassName(int i) throws NoWhenBranchMatchedException {
         Triple tripleTraverseIds = traverseIds(i);
         List list = (List) tripleTraverseIds.component1();
-        String strJoinToString$default = CollectionsKt.joinToString$default((List) tripleTraverseIds.component2(), InstructionFileId.DOT, null, null, 0, null, null, 62, null);
+        String strJoinToString$default = CollectionsKt.joinToString$default((List) tripleTraverseIds.component2(), ".", (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, (Function1) null, 62, (Object) null);
         if (list.isEmpty()) {
             return strJoinToString$default;
         }
-        return CollectionsKt.joinToString$default(list, "/", null, null, 0, null, null, 62, null) + '/' + strJoinToString$default;
+        return CollectionsKt.joinToString$default(list, "/", (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, (Function1) null, 62, (Object) null) + IOUtils.DIR_SEPARATOR_UNIX + strJoinToString$default;
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.metadata.deserialization.NameResolver
@@ -68,7 +70,8 @@ public final class NameResolverImpl implements NameResolver {
         return ((Boolean) traverseIds(i).getThird()).booleanValue();
     }
 
-    private final Triple traverseIds(int i) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
+    private final Triple traverseIds(int i) throws NoWhenBranchMatchedException {
         LinkedList linkedList = new LinkedList();
         LinkedList linkedList2 = new LinkedList();
         boolean z = false;

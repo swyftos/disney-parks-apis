@@ -4,7 +4,7 @@ import android.app.Activity;
 import android.content.Intent;
 import androidx.test.internal.util.Checks;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class SingleActivityFactory<T extends Activity> implements InterceptingActivityFactory {
     private final Class activityClassToIntercept;
 

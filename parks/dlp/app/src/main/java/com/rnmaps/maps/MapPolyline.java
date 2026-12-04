@@ -4,7 +4,6 @@ import android.content.Context;
 import com.facebook.react.bridge.ReadableArray;
 import com.facebook.react.bridge.ReadableMap;
 import com.facebook.react.common.MapBuilder;
-import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 import com.google.android.gms.maps.model.ButtCap;
 import com.google.android.gms.maps.model.Cap;
 import com.google.android.gms.maps.model.Dash;
@@ -23,7 +22,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class MapPolyline extends MapFeature {
     private int color;
     private List coordinates;
@@ -129,7 +128,7 @@ public class MapPolyline extends MapFeature {
     }
 
     private void applyPattern() {
-        SafeParcelable dash;
+        Dot dash;
         if (this.patternValues == null) {
             return;
         }
@@ -183,7 +182,7 @@ public class MapPolyline extends MapFeature {
         Polyline polylineAddPolyline = ((PolylineManager.Collection) obj).addPolyline(getPolylineOptions());
         this.polyline = polylineAddPolyline;
         polylineAddPolyline.setClickable(this.tappable);
-        List<StyleSpan> list = this.spans;
+        List list = this.spans;
         if (list != null) {
             this.polyline.setSpans(list);
         }
@@ -197,7 +196,7 @@ public class MapPolyline extends MapFeature {
     /* JADX WARN: Code duplicated, block: B:18:0x0033  */
     public void setLineCap(String str) {
         byte b;
-        Cap roundCap;
+        ButtCap roundCap;
         int iHashCode = str.hashCode();
         if (iHashCode != -894674659) {
             if (iHashCode != 3035667) {
@@ -223,12 +222,12 @@ public class MapPolyline extends MapFeature {
         } else {
             roundCap = new ButtCap();
         }
-        setLineCap(roundCap);
+        setLineCap((Cap) roundCap);
     }
 
     public static Map<String, Object> getExportedCustomBubblingEventTypeConstants() {
         MapBuilder.Builder builder = MapBuilder.builder();
-        builder.put(OnPressEvent.EVENT_NAME, MapBuilder.m1373of("registrationName", OnPressEvent.EVENT_NAME));
+        builder.put(OnPressEvent.EVENT_NAME, MapBuilder.of("registrationName", OnPressEvent.EVENT_NAME));
         return builder.build();
     }
 

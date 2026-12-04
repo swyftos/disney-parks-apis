@@ -6,7 +6,7 @@ import android.os.CancellationSignal;
 import net.zetetic.database.CursorWindow;
 import net.zetetic.database.Logger;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class SQLiteQuery extends SQLiteProgram {
     private final CancellationSignal mCancellationSignal;
 
@@ -26,12 +26,12 @@ public final class SQLiteQuery extends SQLiteProgram {
                         cursorWindow.releaseReference();
                         releaseReference();
                         return iExecuteForCursorWindow;
-                    } catch (SQLiteException e) {
-                        Logger.m1916e("SQLiteQuery", "exception: " + e.getMessage() + "; query: " + getSql());
+                    } catch (SQLiteDatabaseCorruptException e) {
+                        onCorruption(e);
                         throw e;
                     }
-                } catch (SQLiteDatabaseCorruptException e2) {
-                    onCorruption(e2);
+                } catch (SQLiteException e2) {
+                    Logger.e("SQLiteQuery", "exception: " + e2.getMessage() + "; query: " + getSql());
                     throw e2;
                 }
             } catch (Throwable th) {

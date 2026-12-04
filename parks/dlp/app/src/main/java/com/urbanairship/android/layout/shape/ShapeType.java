@@ -5,7 +5,7 @@ import androidx.annotation.RestrictTo;
 import com.urbanairship.json.JsonException;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public enum ShapeType {
     RECTANGLE("rectangle", 0),
@@ -19,6 +19,7 @@ public enum ShapeType {
         this.drawableShape = i;
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.urbanairship.json.JsonException */
     @NonNull
     public static ShapeType from(@NonNull String str) throws JsonException {
         for (ShapeType shapeType : values()) {

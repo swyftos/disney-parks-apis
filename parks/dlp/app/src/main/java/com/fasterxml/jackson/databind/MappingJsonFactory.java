@@ -5,7 +5,7 @@ import com.fasterxml.jackson.core.format.InputAccessor;
 import com.fasterxml.jackson.core.format.MatchStrength;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class MappingJsonFactory extends JsonFactory {
     private static final long serialVersionUID = -1;
 
@@ -40,7 +40,7 @@ public class MappingJsonFactory extends JsonFactory {
 
     @Override // com.fasterxml.jackson.core.JsonFactory, com.fasterxml.jackson.core.TokenStreamFactory
     public String getFormatName() {
-        return "JSON";
+        return JsonFactory.FORMAT_NAME_JSON;
     }
 
     @Override // com.fasterxml.jackson.core.JsonFactory

@@ -1,7 +1,5 @@
 package kotlin.reflect.jvm.internal.impl.resolve.constants;
 
-import ch.qos.logback.core.CoreConstants;
-import java.util.List;
 import kotlin.NoWhenBranchMatchedException;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.internal.DefaultConstructorMarker;
@@ -30,7 +28,7 @@ import kotlin.reflect.jvm.internal.impl.types.typeUtil.TypeUtilsKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class KClassValue extends ConstantValue<Value> {
 
     @NotNull
@@ -57,14 +55,14 @@ public final class KClassValue extends ConstantValue<Value> {
 
             @NotNull
             public String toString() {
-                return "NormalClass(value=" + this.value + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+                return "NormalClass(value=" + this.value + ')';
             }
 
             /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-            public NormalClass(@NotNull ClassLiteralValue value) {
+            public NormalClass(@NotNull ClassLiteralValue classLiteralValue) {
                 super(null);
-                Intrinsics.checkNotNullParameter(value, "value");
-                this.value = value;
+                Intrinsics.checkNotNullParameter(classLiteralValue, "value");
+                this.value = classLiteralValue;
             }
 
             @NotNull
@@ -101,14 +99,14 @@ public final class KClassValue extends ConstantValue<Value> {
 
             @NotNull
             public String toString() {
-                return "LocalClass(type=" + this.type + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+                return "LocalClass(type=" + this.type + ')';
             }
 
             /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-            public LocalClass(@NotNull KotlinType type) {
+            public LocalClass(@NotNull KotlinType kotlinType) {
                 super(null);
-                Intrinsics.checkNotNullParameter(type, "type");
-                this.type = type;
+                Intrinsics.checkNotNullParameter(kotlinType, "type");
+                this.type = kotlinType;
             }
 
             @NotNull
@@ -125,9 +123,9 @@ public final class KClassValue extends ConstantValue<Value> {
     }
 
     /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public KClassValue(@NotNull ClassLiteralValue value) {
-        this(new Value.NormalClass(value));
-        Intrinsics.checkNotNullParameter(value, "value");
+    public KClassValue(@NotNull ClassLiteralValue classLiteralValue) {
+        this(new Value.NormalClass(classLiteralValue));
+        Intrinsics.checkNotNullParameter(classLiteralValue, "value");
     }
 
     /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
@@ -138,17 +136,18 @@ public final class KClassValue extends ConstantValue<Value> {
 
     @Override // kotlin.reflect.jvm.internal.impl.resolve.constants.ConstantValue
     @NotNull
-    public KotlinType getType(@NotNull ModuleDescriptor module) {
-        Intrinsics.checkNotNullParameter(module, "module");
+    public KotlinType getType(@NotNull ModuleDescriptor moduleDescriptor) {
+        Intrinsics.checkNotNullParameter(moduleDescriptor, "module");
         TypeAttributes empty = TypeAttributes.Companion.getEmpty();
-        ClassDescriptor kClass = module.getBuiltIns().getKClass();
+        ClassDescriptor kClass = moduleDescriptor.getBuiltIns().getKClass();
         Intrinsics.checkNotNullExpressionValue(kClass, "getKClass(...)");
-        return KotlinTypeFactory.simpleNotNullType(empty, kClass, CollectionsKt.listOf(new TypeProjectionImpl(getArgumentType(module))));
+        return KotlinTypeFactory.simpleNotNullType(empty, kClass, CollectionsKt.listOf(new TypeProjectionImpl(getArgumentType(moduleDescriptor))));
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
     @NotNull
-    public final KotlinType getArgumentType(@NotNull ModuleDescriptor module) {
-        Intrinsics.checkNotNullParameter(module, "module");
+    public final KotlinType getArgumentType(@NotNull ModuleDescriptor moduleDescriptor) throws NoWhenBranchMatchedException {
+        Intrinsics.checkNotNullParameter(moduleDescriptor, "module");
         Value value = getValue();
         if (value instanceof Value.LocalClass) {
             return ((Value.LocalClass) getValue()).getType();
@@ -159,7 +158,7 @@ public final class KClassValue extends ConstantValue<Value> {
         ClassLiteralValue value2 = ((Value.NormalClass) getValue()).getValue();
         ClassId classIdComponent1 = value2.component1();
         int iComponent2 = value2.component2();
-        ClassDescriptor classDescriptorFindClassAcrossModuleDependencies = FindClassInModuleKt.findClassAcrossModuleDependencies(module, classIdComponent1);
+        ClassDescriptor classDescriptorFindClassAcrossModuleDependencies = FindClassInModuleKt.findClassAcrossModuleDependencies(moduleDescriptor, classIdComponent1);
         if (classDescriptorFindClassAcrossModuleDependencies == null) {
             return ErrorUtils.createErrorType(ErrorTypeKind.UNRESOLVED_KCLASS_CONSTANT_VALUE, classIdComponent1.toString(), String.valueOf(iComponent2));
         }
@@ -167,7 +166,7 @@ public final class KClassValue extends ConstantValue<Value> {
         Intrinsics.checkNotNullExpressionValue(defaultType, "getDefaultType(...)");
         KotlinType kotlinTypeReplaceArgumentsWithStarProjections = TypeUtilsKt.replaceArgumentsWithStarProjections(defaultType);
         for (int i = 0; i < iComponent2; i++) {
-            kotlinTypeReplaceArgumentsWithStarProjections = module.getBuiltIns().getArrayType(Variance.INVARIANT, kotlinTypeReplaceArgumentsWithStarProjections);
+            kotlinTypeReplaceArgumentsWithStarProjections = moduleDescriptor.getBuiltIns().getArrayType(Variance.INVARIANT, kotlinTypeReplaceArgumentsWithStarProjections);
         }
         return kotlinTypeReplaceArgumentsWithStarProjections;
     }
@@ -181,23 +180,23 @@ public final class KClassValue extends ConstantValue<Value> {
         }
 
         @Nullable
-        public final ConstantValue<?> create(@NotNull KotlinType argumentType) {
-            Intrinsics.checkNotNullParameter(argumentType, "argumentType");
-            if (KotlinTypeKt.isError(argumentType)) {
+        public final ConstantValue<?> create(@NotNull KotlinType kotlinType) {
+            Intrinsics.checkNotNullParameter(kotlinType, "argumentType");
+            if (KotlinTypeKt.isError(kotlinType)) {
                 return null;
             }
             int i = 0;
-            KotlinType type = argumentType;
+            KotlinType type = kotlinType;
             while (KotlinBuiltIns.isArray(type)) {
-                type = ((TypeProjection) CollectionsKt.single((List) type.getArguments())).getType();
+                type = ((TypeProjection) CollectionsKt.single(type.getArguments())).getType();
                 i++;
             }
-            ClassifierDescriptor classifierDescriptorMo5739getDeclarationDescriptor = type.getConstructor().mo5739getDeclarationDescriptor();
-            if (classifierDescriptorMo5739getDeclarationDescriptor instanceof ClassDescriptor) {
-                ClassId classId = DescriptorUtilsKt.getClassId(classifierDescriptorMo5739getDeclarationDescriptor);
-                return classId == null ? new KClassValue(new Value.LocalClass(argumentType)) : new KClassValue(classId, i);
+            ClassifierDescriptor classifierDescriptorMo32getDeclarationDescriptor = type.getConstructor().mo32getDeclarationDescriptor();
+            if (classifierDescriptorMo32getDeclarationDescriptor instanceof ClassDescriptor) {
+                ClassId classId = DescriptorUtilsKt.getClassId(classifierDescriptorMo32getDeclarationDescriptor);
+                return classId == null ? new KClassValue(new Value.LocalClass(kotlinType)) : new KClassValue(classId, i);
             }
-            if (!(classifierDescriptorMo5739getDeclarationDescriptor instanceof TypeParameterDescriptor)) {
+            if (!(classifierDescriptorMo32getDeclarationDescriptor instanceof TypeParameterDescriptor)) {
                 return null;
             }
             ClassId.Companion companion = ClassId.Companion;

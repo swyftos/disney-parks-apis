@@ -4,14 +4,13 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.camera.video.AudioStats;
 import com.google.android.gms.common.internal.Objects;
 import com.google.android.gms.common.internal.Preconditions;
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "StreetViewPanoramaOrientationCreator")
 @SafeParcelable.Reserved({1})
 public class StreetViewPanoramaOrientation extends AbstractSafeParcelable {
@@ -19,10 +18,10 @@ public class StreetViewPanoramaOrientation extends AbstractSafeParcelable {
     @NonNull
     public static final Parcelable.Creator<StreetViewPanoramaOrientation> CREATOR = new zzaa();
 
-    @SafeParcelable.Field(m1451id = 3)
+    @SafeParcelable.Field(id = 3)
     public final float bearing;
 
-    @SafeParcelable.Field(m1451id = 2)
+    @SafeParcelable.Field(id = 2)
     public final float tilt;
 
     public static final class Builder {
@@ -57,14 +56,14 @@ public class StreetViewPanoramaOrientation extends AbstractSafeParcelable {
     }
 
     @SafeParcelable.Constructor
-    public StreetViewPanoramaOrientation(@SafeParcelable.Param(m1452id = 2) float f, @SafeParcelable.Param(m1452id = 3) float f2) {
+    public StreetViewPanoramaOrientation(@SafeParcelable.Param(id = 2) float f, @SafeParcelable.Param(id = 3) float f2) {
         boolean z = false;
         if (f >= -90.0f && f <= 90.0f) {
             z = true;
         }
         Preconditions.checkArgument(z, "Tilt needs to be between -90 and 90 inclusive: " + f);
         this.tilt = f + BitmapDescriptorFactory.HUE_RED;
-        this.bearing = (((double) f2) <= AudioStats.AUDIO_AMPLITUDE_NONE ? (f2 % 360.0f) + 360.0f : f2) % 360.0f;
+        this.bearing = (((double) f2) <= 0.0d ? (f2 % 360.0f) + 360.0f : f2) % 360.0f;
     }
 
     @NonNull

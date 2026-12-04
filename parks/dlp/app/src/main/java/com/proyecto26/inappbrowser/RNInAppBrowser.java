@@ -13,7 +13,6 @@ import android.text.TextUtils;
 import androidx.browser.customtabs.CustomTabsCallback;
 import androidx.browser.customtabs.CustomTabsClient;
 import androidx.browser.customtabs.CustomTabsIntent;
-import androidx.browser.customtabs.CustomTabsService;
 import androidx.browser.customtabs.CustomTabsServiceConnection;
 import androidx.browser.customtabs.CustomTabsSession;
 import androidx.core.graphics.ColorUtils;
@@ -25,6 +24,8 @@ import com.facebook.react.bridge.ReadableMap;
 import com.facebook.react.bridge.ReadableMapKeySetIterator;
 import com.facebook.react.bridge.ReadableType;
 import com.facebook.react.bridge.WritableMap;
+import com.google.common.primitives.Ints;
+import com.tagcommander.lib.p000serverside.schemas.TCEventPropertiesNames;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -32,7 +33,7 @@ import java.util.regex.Pattern;
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class RNInAppBrowser {
     private static RNInAppBrowser _inAppBrowser;
     private static final Pattern animationIdentifierPattern = Pattern.compile("^.+:.+/");
@@ -64,12 +65,12 @@ public class RNInAppBrowser {
                 } catch (Exception e) {
                     e = e;
                 }
-            } catch (Throwable unused) {
-                return numValueOf;
+            } catch (Exception e2) {
+                e = e2;
+                string = null;
             }
-        } catch (Exception e2) {
-            e = e2;
-            string = null;
+        } catch (Throwable unused) {
+            return numValueOf;
         }
         if (!(e instanceof IllegalArgumentException)) {
             return numValueOf;
@@ -79,7 +80,7 @@ public class RNInAppBrowser {
 
     public void open(Context context, ReadableMap readableMap, Promise promise, Activity activity) {
         ReadableMap map;
-        String string = readableMap.getString("url");
+        String string = readableMap.getString(TCEventPropertiesNames.TCE_URL);
         this.currentActivity = activity;
         if (this.mOpenBrowserPromise != null) {
             WritableMap writableMapCreateMap = Arguments.createMap();
@@ -120,7 +121,7 @@ public class RNInAppBrowser {
                 Bundle bundle = new Bundle();
                 while (readableMapKeySetIteratorKeySetIterator.hasNextKey()) {
                     String strNextKey = readableMapKeySetIteratorKeySetIterator.nextKey();
-                    if (C45452.$SwitchMap$com$facebook$react$bridge$ReadableType[map.getType(strNextKey).ordinal()] == 1) {
+                    if (AnonymousClass2.$SwitchMap$com$facebook$react$bridge$ReadableType[map.getType(strNextKey).ordinal()] == 1) {
                         bundle.putString(strNextKey, map.getString(strNextKey));
                     }
                 }
@@ -132,9 +133,9 @@ public class RNInAppBrowser {
         }
         if (!readableMap.hasKey("showInRecents") || !readableMap.getBoolean("showInRecents")) {
             intent.addFlags(8388608);
-            intent.addFlags(1073741824);
+            intent.addFlags(Ints.MAX_POWER_OF_TWO);
         }
-        intent.putExtra(CustomTabsIntent.EXTRA_ENABLE_URLBAR_HIDING, readableMap.hasKey("enableUrlBarHiding") && readableMap.getBoolean("enableUrlBarHiding"));
+        intent.putExtra("android.support.customtabs.extra.ENABLE_URLBAR_HIDING", readableMap.hasKey("enableUrlBarHiding") && readableMap.getBoolean("enableUrlBarHiding"));
         try {
             if (readableMap.hasKey("browserPackage")) {
                 String string2 = readableMap.getString("browserPackage");
@@ -152,7 +153,7 @@ public class RNInAppBrowser {
         if (readableMap.hasKey("showTitle")) {
             builder.setShowTitle(readableMap.getBoolean("showTitle"));
         } else {
-            intent.putExtra(CustomTabsIntent.EXTRA_TITLE_VISIBILITY_STATE, 0);
+            intent.putExtra("android.support.customtabs.extra.TITLE_VISIBILITY", 0);
         }
         if (readableMap.hasKey("includeReferrer") && readableMap.getBoolean("includeReferrer")) {
             intent.putExtra("android.intent.extra.REFERRER", Uri.parse("android-app://" + context.getApplicationContext().getPackageName()));
@@ -161,8 +162,8 @@ public class RNInAppBrowser {
         activity2.startActivity(ChromeTabsManagerActivity.createStartIntent(activity2, intent), customTabsIntentBuild.startAnimationBundle);
     }
 
-    /* JADX INFO: renamed from: com.proyecto26.inappbrowser.RNInAppBrowser$2 */
-    static /* synthetic */ class C45452 {
+    /* JADX INFO: renamed from: com.proyecto26.inappbrowser.RNInAppBrowser$2, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass2 {
         static final /* synthetic */ int[] $SwitchMap$com$facebook$react$bridge$ReadableType;
 
         static {
@@ -255,7 +256,7 @@ public class RNInAppBrowser {
     }
 
     private List getPreferredPackages(Context context) {
-        return context.getPackageManager().queryIntentServices(new Intent(CustomTabsService.ACTION_CUSTOM_TABS_CONNECTION), 0);
+        return context.getPackageManager().queryIntentServices(new Intent("android.support.customtabs.action.CustomTabsService"), 0);
     }
 
     private String getDefaultBrowser(Context context) {
@@ -267,7 +268,7 @@ public class RNInAppBrowser {
     public void onStart(Activity activity) {
         final Context applicationContext = activity.getApplicationContext();
         CustomTabsServiceConnection customTabsServiceConnection = new CustomTabsServiceConnection() { // from class: com.proyecto26.inappbrowser.RNInAppBrowser.1
-            @Override // androidx.browser.customtabs.CustomTabsServiceConnection
+            /* JADX WARN: Multi-variable type inference failed */
             public void onCustomTabsServiceConnected(ComponentName componentName, CustomTabsClient customTabsClient) {
                 RNInAppBrowser.this.customTabsClient = customTabsClient;
                 if (!RNInAppBrowser.this.customTabsClient.warmup(0L)) {
@@ -276,7 +277,6 @@ public class RNInAppBrowser {
                 applicationContext.unbindService(this);
             }
 
-            @Override // android.content.ServiceConnection
             public void onServiceDisconnected(ComponentName componentName) {
                 RNInAppBrowser.this.customTabsClient = null;
             }
@@ -308,10 +308,10 @@ public class RNInAppBrowser {
             String string = readableArray.getString(i);
             if (string != null) {
                 Bundle bundle = new Bundle();
-                bundle.putParcelable(CustomTabsService.KEY_URL, Uri.parse(string));
+                bundle.putParcelable("android.support.customtabs.otherurls.URL", Uri.parse(string));
                 arrayList.add(bundle);
             }
         }
-        customTabsSessionNewSession.mayLaunchUrl(Uri.parse(str), null, arrayList);
+        customTabsSessionNewSession.mayLaunchUrl(Uri.parse(str), (Bundle) null, arrayList);
     }
 }

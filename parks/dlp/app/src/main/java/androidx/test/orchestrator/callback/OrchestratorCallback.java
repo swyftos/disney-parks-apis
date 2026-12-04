@@ -9,7 +9,7 @@ import androidx.test.runner.internal.deps.aidl.BaseProxy;
 import androidx.test.runner.internal.deps.aidl.BaseStub;
 import androidx.test.runner.internal.deps.aidl.Codecs;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public interface OrchestratorCallback extends IInterface {
     void addTest(String str) throws RemoteException;
 

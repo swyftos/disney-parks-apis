@@ -22,7 +22,7 @@ import com.fasterxml.jackson.databind.util.RootNameLookup;
 import java.io.Serializable;
 import java.util.Collection;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class DeserializationConfig extends MapperConfigBase<DeserializationFeature, DeserializationConfig> implements Serializable {
     private static final long serialVersionUID = 2;
     protected final int _deserFeatures;

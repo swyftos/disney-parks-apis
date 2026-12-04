@@ -1,14 +1,11 @@
 package com.fasterxml.jackson.databind.type;
 
-import androidx.constraintlayout.core.motion.utils.TypedValues;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.JavaType;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.util.ArrayBuilders;
 import com.fasterxml.jackson.databind.util.ClassUtil;
 import com.fasterxml.jackson.databind.util.LRUMap;
-import com.microsoft.appcenter.ingestion.models.properties.DoubleTypedProperty;
-import com.microsoft.appcenter.ingestion.models.properties.LongTypedProperty;
 import java.io.Serializable;
 import java.lang.reflect.GenericArrayType;
 import java.lang.reflect.ParameterizedType;
@@ -30,7 +27,7 @@ import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class TypeFactory implements Serializable {
     private static final Class CLS_BOOL;
     private static final Class CLS_INT;
@@ -185,13 +182,13 @@ public class TypeFactory implements Serializable {
         if ("int".equals(str)) {
             return Integer.TYPE;
         }
-        if (LongTypedProperty.TYPE.equals(str)) {
+        if ("long".equals(str)) {
             return Long.TYPE;
         }
-        if (TypedValues.Custom.S_FLOAT.equals(str)) {
+        if ("float".equals(str)) {
             return Float.TYPE;
         }
-        if (DoubleTypedProperty.TYPE.equals(str)) {
+        if ("double".equals(str)) {
             return Double.TYPE;
         }
         if ("boolean".equals(str)) {

@@ -7,7 +7,7 @@ import kotlin.reflect.jvm.internal.impl.descriptors.annotations.Annotations;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class TypeSubstitution {
 
     @NotNull
@@ -16,8 +16,8 @@ public abstract class TypeSubstitution {
     @JvmField
     @NotNull
     public static final TypeSubstitution EMPTY = new TypeSubstitution() { // from class: kotlin.reflect.jvm.internal.impl.types.TypeSubstitution$Companion$EMPTY$1
-        public Void get(KotlinType key) {
-            Intrinsics.checkNotNullParameter(key, "key");
+        public Void get(KotlinType kotlinType) {
+            Intrinsics.checkNotNullParameter(kotlinType, "key");
             return null;
         }
 
@@ -28,7 +28,7 @@ public abstract class TypeSubstitution {
 
         @Override // kotlin.reflect.jvm.internal.impl.types.TypeSubstitution
         /* JADX INFO: renamed from: get, reason: collision with other method in class */
-        public /* bridge */ /* synthetic */ TypeProjection mo5744get(KotlinType kotlinType) {
+        public /* bridge */ /* synthetic */ TypeProjection mo38get(KotlinType kotlinType) {
             return (TypeProjection) get(kotlinType);
         }
 
@@ -53,17 +53,17 @@ public abstract class TypeSubstitution {
 
     @Nullable
     /* JADX INFO: renamed from: get */
-    public abstract TypeProjection mo5744get(@NotNull KotlinType kotlinType);
+    public abstract TypeProjection mo38get(@NotNull KotlinType kotlinType);
 
     public boolean isEmpty() {
         return false;
     }
 
     @NotNull
-    public KotlinType prepareTopLevelType(@NotNull KotlinType topLevelType, @NotNull Variance position) {
-        Intrinsics.checkNotNullParameter(topLevelType, "topLevelType");
-        Intrinsics.checkNotNullParameter(position, "position");
-        return topLevelType;
+    public KotlinType prepareTopLevelType(@NotNull KotlinType kotlinType, @NotNull Variance variance) {
+        Intrinsics.checkNotNullParameter(kotlinType, "topLevelType");
+        Intrinsics.checkNotNullParameter(variance, "position");
+        return kotlinType;
     }
 
     public static final class Companion {
@@ -97,9 +97,9 @@ public abstract class TypeSubstitution {
 
             @Override // kotlin.reflect.jvm.internal.impl.types.TypeSubstitution
             /* JADX INFO: renamed from: get */
-            public TypeProjection mo5744get(KotlinType key) {
-                Intrinsics.checkNotNullParameter(key, "key");
-                return TypeSubstitution.this.mo5744get(key);
+            public TypeProjection mo38get(KotlinType kotlinType) {
+                Intrinsics.checkNotNullParameter(kotlinType, "key");
+                return TypeSubstitution.this.mo38get(kotlinType);
             }
 
             @Override // kotlin.reflect.jvm.internal.impl.types.TypeSubstitution
@@ -109,10 +109,10 @@ public abstract class TypeSubstitution {
             }
 
             @Override // kotlin.reflect.jvm.internal.impl.types.TypeSubstitution
-            public KotlinType prepareTopLevelType(KotlinType topLevelType, Variance position) {
-                Intrinsics.checkNotNullParameter(topLevelType, "topLevelType");
-                Intrinsics.checkNotNullParameter(position, "position");
-                return TypeSubstitution.this.prepareTopLevelType(topLevelType, position);
+            public KotlinType prepareTopLevelType(KotlinType kotlinType, Variance variance) {
+                Intrinsics.checkNotNullParameter(kotlinType, "topLevelType");
+                Intrinsics.checkNotNullParameter(variance, "position");
+                return TypeSubstitution.this.prepareTopLevelType(kotlinType, variance);
             }
 
             @Override // kotlin.reflect.jvm.internal.impl.types.TypeSubstitution

@@ -1,7 +1,7 @@
 package androidx.media3.exoplayer.source.chunk;
 
 import androidx.annotation.Nullable;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.DataReader;
 import androidx.media3.common.Format;
 import androidx.media3.common.util.UnstableApi;
@@ -12,7 +12,7 @@ import androidx.media3.extractor.DefaultExtractorInput;
 import androidx.media3.extractor.TrackOutput;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class SingleSampleMediaChunk extends BaseMediaChunk {
     private boolean loadCompleted;
@@ -25,7 +25,7 @@ public final class SingleSampleMediaChunk extends BaseMediaChunk {
     }
 
     public SingleSampleMediaChunk(DataSource dataSource, DataSpec dataSpec, Format format, int i, @Nullable Object obj, long j, long j2, long j3, int i2, Format format2) {
-        super(dataSource, dataSpec, format, i, obj, j, j2, C0740C.TIME_UNSET, C0740C.TIME_UNSET, j3);
+        super(dataSource, dataSpec, format, i, obj, j, j2, C.TIME_UNSET, C.TIME_UNSET, j3);
         this.trackType = i2;
         this.sampleFormat = format2;
     }

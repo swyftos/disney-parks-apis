@@ -2,9 +2,10 @@ package androidx.media3.exoplayer.audio;
 
 import android.media.AudioTimestamp;
 import android.media.AudioTrack;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
+import androidx.media3.exoplayer.Renderer;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class AudioTimestampPoller {
     private final AudioTimestampWrapper audioTimestamp;
     private long initialTimestampPositionFrames;
@@ -78,7 +79,7 @@ final class AudioTimestampPoller {
 
     public long getTimestampSystemTimeUs() {
         AudioTimestampWrapper audioTimestampWrapper = this.audioTimestamp;
-        return audioTimestampWrapper != null ? audioTimestampWrapper.getTimestampSystemTimeUs() : C0740C.TIME_UNSET;
+        return audioTimestampWrapper != null ? audioTimestampWrapper.getTimestampSystemTimeUs() : C.TIME_UNSET;
     }
 
     public long getTimestampPositionFrames() {
@@ -102,11 +103,11 @@ final class AudioTimestampPoller {
             this.lastTimestampSampleTimeUs = 0L;
             this.initialTimestampPositionFrames = -1L;
             this.initializeSystemTimeUs = System.nanoTime() / 1000;
-            this.sampleIntervalUs = 10000L;
+            this.sampleIntervalUs = Renderer.DEFAULT_DURATION_TO_PROGRESS_US;
             return;
         }
         if (i == 1) {
-            this.sampleIntervalUs = 10000L;
+            this.sampleIntervalUs = Renderer.DEFAULT_DURATION_TO_PROGRESS_US;
             return;
         }
         if (i == 2 || i == 3) {

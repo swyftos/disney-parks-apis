@@ -1,9 +1,8 @@
 package org.bouncycastle.asn1.pkcs;
 
-import androidx.exifinterface.media.ExifInterface;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface PKCSObjectIdentifiers {
     public static final ASN1ObjectIdentifier RC2_CBC;
     public static final ASN1ObjectIdentifier bagtypes;
@@ -160,8 +159,8 @@ public interface PKCSObjectIdentifiers {
         ASN1ObjectIdentifier aSN1ObjectIdentifier = new ASN1ObjectIdentifier("1.2.840.113549.1.1");
         pkcs_1 = aSN1ObjectIdentifier;
         rsaEncryption = aSN1ObjectIdentifier.branch("1");
-        md2WithRSAEncryption = aSN1ObjectIdentifier.branch(ExifInterface.GPS_MEASUREMENT_2D);
-        md4WithRSAEncryption = aSN1ObjectIdentifier.branch(ExifInterface.GPS_MEASUREMENT_3D);
+        md2WithRSAEncryption = aSN1ObjectIdentifier.branch("2");
+        md4WithRSAEncryption = aSN1ObjectIdentifier.branch("3");
         md5WithRSAEncryption = aSN1ObjectIdentifier.branch("4");
         sha1WithRSAEncryption = aSN1ObjectIdentifier.branch("5");
         srsaOAEPEncryptionSET = aSN1ObjectIdentifier.branch("6");
@@ -182,7 +181,7 @@ public interface PKCSObjectIdentifiers {
         pkcs_5 = aSN1ObjectIdentifier3;
         pbeWithMD2AndDES_CBC = aSN1ObjectIdentifier3.branch("1");
         pbeWithMD2AndRC2_CBC = aSN1ObjectIdentifier3.branch("4");
-        pbeWithMD5AndDES_CBC = aSN1ObjectIdentifier3.branch(ExifInterface.GPS_MEASUREMENT_3D);
+        pbeWithMD5AndDES_CBC = aSN1ObjectIdentifier3.branch("3");
         pbeWithMD5AndRC2_CBC = aSN1ObjectIdentifier3.branch("6");
         pbeWithSHA1AndDES_CBC = aSN1ObjectIdentifier3.branch("10");
         pbeWithSHA1AndRC2_CBC = aSN1ObjectIdentifier3.branch("11");
@@ -191,11 +190,11 @@ public interface PKCSObjectIdentifiers {
         ASN1ObjectIdentifier aSN1ObjectIdentifier4 = new ASN1ObjectIdentifier("1.2.840.113549.3");
         encryptionAlgorithm = aSN1ObjectIdentifier4;
         des_EDE3_CBC = aSN1ObjectIdentifier4.branch("7");
-        RC2_CBC = aSN1ObjectIdentifier4.branch(ExifInterface.GPS_MEASUREMENT_2D);
+        RC2_CBC = aSN1ObjectIdentifier4.branch("2");
         rc4 = aSN1ObjectIdentifier4.branch("4");
         ASN1ObjectIdentifier aSN1ObjectIdentifier5 = new ASN1ObjectIdentifier("1.2.840.113549.2");
         digestAlgorithm = aSN1ObjectIdentifier5;
-        md2 = aSN1ObjectIdentifier5.branch(ExifInterface.GPS_MEASUREMENT_2D);
+        md2 = aSN1ObjectIdentifier5.branch("2");
         md4 = aSN1ObjectIdentifier5.branch("4");
         md5 = aSN1ObjectIdentifier5.branch("5");
         id_hmacWithSHA1 = aSN1ObjectIdentifier5.branch("7").intern();
@@ -213,8 +212,8 @@ public interface PKCSObjectIdentifiers {
         ASN1ObjectIdentifier aSN1ObjectIdentifier6 = new ASN1ObjectIdentifier("1.2.840.113549.1.9");
         pkcs_9 = aSN1ObjectIdentifier6;
         pkcs_9_at_emailAddress = aSN1ObjectIdentifier6.branch("1").intern();
-        pkcs_9_at_unstructuredName = aSN1ObjectIdentifier6.branch(ExifInterface.GPS_MEASUREMENT_2D).intern();
-        pkcs_9_at_contentType = aSN1ObjectIdentifier6.branch(ExifInterface.GPS_MEASUREMENT_3D).intern();
+        pkcs_9_at_unstructuredName = aSN1ObjectIdentifier6.branch("2").intern();
+        pkcs_9_at_contentType = aSN1ObjectIdentifier6.branch("3").intern();
         pkcs_9_at_messageDigest = aSN1ObjectIdentifier6.branch("4").intern();
         pkcs_9_at_signingTime = aSN1ObjectIdentifier6.branch("5").intern();
         pkcs_9_at_counterSignature = aSN1ObjectIdentifier6.branch("6").intern();
@@ -232,7 +231,7 @@ public interface PKCSObjectIdentifiers {
         ASN1ObjectIdentifier aSN1ObjectIdentifierBranch = aSN1ObjectIdentifier6.branch("22");
         certTypes = aSN1ObjectIdentifierBranch;
         x509Certificate = aSN1ObjectIdentifierBranch.branch("1").intern();
-        sdsiCertificate = aSN1ObjectIdentifierBranch.branch(ExifInterface.GPS_MEASUREMENT_2D).intern();
+        sdsiCertificate = aSN1ObjectIdentifierBranch.branch("2").intern();
         ASN1ObjectIdentifier aSN1ObjectIdentifierBranch2 = aSN1ObjectIdentifier6.branch("23");
         crlTypes = aSN1ObjectIdentifierBranch2;
         x509Crl = aSN1ObjectIdentifierBranch2.branch("1").intern();
@@ -242,12 +241,12 @@ public interface PKCSObjectIdentifiers {
         sMIMECapabilitiesVersions = aSN1ObjectIdentifier6.branch("15.3");
         ASN1ObjectIdentifier aSN1ObjectIdentifier7 = new ASN1ObjectIdentifier("1.2.840.113549.1.9.16.1");
         id_ct = aSN1ObjectIdentifier7;
-        id_ct_authData = aSN1ObjectIdentifier7.branch(ExifInterface.GPS_MEASUREMENT_2D);
+        id_ct_authData = aSN1ObjectIdentifier7.branch("2");
         id_ct_TSTInfo = aSN1ObjectIdentifier7.branch("4");
         id_ct_compressedData = aSN1ObjectIdentifier7.branch("9");
         id_ct_authEnvelopedData = aSN1ObjectIdentifier7.branch("23");
         id_ct_timestampedData = aSN1ObjectIdentifier7.branch("31");
-        ASN1ObjectIdentifier aSN1ObjectIdentifierBranch3 = aSN1ObjectIdentifierIntern.branch(ExifInterface.GPS_MEASUREMENT_3D);
+        ASN1ObjectIdentifier aSN1ObjectIdentifierBranch3 = aSN1ObjectIdentifierIntern.branch("3");
         id_alg = aSN1ObjectIdentifierBranch3;
         id_alg_PWRI_KEK = aSN1ObjectIdentifierBranch3.branch("9");
         id_rsa_KEM = aSN1ObjectIdentifierBranch3.branch("14");
@@ -259,8 +258,8 @@ public interface PKCSObjectIdentifiers {
         ASN1ObjectIdentifier aSN1ObjectIdentifier8 = new ASN1ObjectIdentifier("1.2.840.113549.1.9.16.6");
         id_cti = aSN1ObjectIdentifier8;
         id_cti_ets_proofOfOrigin = aSN1ObjectIdentifier8.branch("1");
-        id_cti_ets_proofOfReceipt = aSN1ObjectIdentifier8.branch(ExifInterface.GPS_MEASUREMENT_2D);
-        id_cti_ets_proofOfDelivery = aSN1ObjectIdentifier8.branch(ExifInterface.GPS_MEASUREMENT_3D);
+        id_cti_ets_proofOfReceipt = aSN1ObjectIdentifier8.branch("2");
+        id_cti_ets_proofOfDelivery = aSN1ObjectIdentifier8.branch("3");
         id_cti_ets_proofOfSender = aSN1ObjectIdentifier8.branch("4");
         id_cti_ets_proofOfApproval = aSN1ObjectIdentifier8.branch("5");
         id_cti_ets_proofOfCreation = aSN1ObjectIdentifier8.branch("6");
@@ -308,16 +307,16 @@ public interface PKCSObjectIdentifiers {
         ASN1ObjectIdentifier aSN1ObjectIdentifierBranch8 = aSN1ObjectIdentifier10.branch("10.1");
         bagtypes = aSN1ObjectIdentifierBranch8;
         keyBag = aSN1ObjectIdentifierBranch8.branch("1");
-        pkcs8ShroudedKeyBag = aSN1ObjectIdentifierBranch8.branch(ExifInterface.GPS_MEASUREMENT_2D);
-        certBag = aSN1ObjectIdentifierBranch8.branch(ExifInterface.GPS_MEASUREMENT_3D);
+        pkcs8ShroudedKeyBag = aSN1ObjectIdentifierBranch8.branch("2");
+        certBag = aSN1ObjectIdentifierBranch8.branch("3");
         crlBag = aSN1ObjectIdentifierBranch8.branch("4");
         secretBag = aSN1ObjectIdentifierBranch8.branch("5");
         safeContentsBag = aSN1ObjectIdentifierBranch8.branch("6");
         ASN1ObjectIdentifier aSN1ObjectIdentifierBranch9 = aSN1ObjectIdentifier10.branch("1");
         pkcs_12PbeIds = aSN1ObjectIdentifierBranch9;
         pbeWithSHAAnd128BitRC4 = aSN1ObjectIdentifierBranch9.branch("1");
-        pbeWithSHAAnd40BitRC4 = aSN1ObjectIdentifierBranch9.branch(ExifInterface.GPS_MEASUREMENT_2D);
-        pbeWithSHAAnd3_KeyTripleDES_CBC = aSN1ObjectIdentifierBranch9.branch(ExifInterface.GPS_MEASUREMENT_3D);
+        pbeWithSHAAnd40BitRC4 = aSN1ObjectIdentifierBranch9.branch("2");
+        pbeWithSHAAnd3_KeyTripleDES_CBC = aSN1ObjectIdentifierBranch9.branch("3");
         pbeWithSHAAnd2_KeyTripleDES_CBC = aSN1ObjectIdentifierBranch9.branch("4");
         pbeWithSHAAnd128BitRC2_CBC = aSN1ObjectIdentifierBranch9.branch("5");
         pbeWithSHAAnd40BitRC2_CBC = aSN1ObjectIdentifierBranch9.branch("6");

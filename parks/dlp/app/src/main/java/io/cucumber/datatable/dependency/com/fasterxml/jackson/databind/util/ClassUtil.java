@@ -1,7 +1,6 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.util;
 
-import androidx.camera.video.AudioStats;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import com.urbanairship.util.PlatformUtils;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonGenerator;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonProcessingException;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.DeserializationContext;
@@ -28,10 +27,8 @@ import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
-import kotlinx.serialization.json.internal.TreeJsonEncoderKt;
-import okhttp3.HttpUrl;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class ClassUtil {
     private static final Class CLS_OBJECT = Object.class;
     private static final Annotation[] NO_ANNOTATIONS = new Annotation[0];
@@ -139,7 +136,7 @@ public final class ClassUtil {
             return "enum";
         }
         if (cls.isPrimitive()) {
-            return TreeJsonEncoderKt.PRIMITIVE_TAG;
+            return "primitive";
         }
         return null;
     }
@@ -369,7 +366,7 @@ public final class ClassUtil {
 
     public static String getClassDescription(Object obj) {
         if (obj == null) {
-            return "unknown";
+            return PlatformUtils.UNKNOWN;
         }
         return nameOf(obj instanceof Class ? (Class) obj : obj.getClass());
     }
@@ -394,7 +391,7 @@ public final class ClassUtil {
         if (i > 0) {
             StringBuilder sb = new StringBuilder(simpleName);
             do {
-                sb.append(HttpUrl.PATH_SEGMENT_ENCODE_SET_URI);
+                sb.append("[]");
                 i--;
             } while (i > 0);
             simpleName = sb.toString();
@@ -438,10 +435,10 @@ public final class ClassUtil {
             return Boolean.FALSE;
         }
         if (cls == Double.TYPE) {
-            return Double.valueOf(AudioStats.AUDIO_AMPLITUDE_NONE);
+            return Double.valueOf(0.0d);
         }
         if (cls == Float.TYPE) {
-            return Float.valueOf(BitmapDescriptorFactory.HUE_RED);
+            return Float.valueOf(0.0f);
         }
         if (cls == Byte.TYPE) {
             return (byte) 0;

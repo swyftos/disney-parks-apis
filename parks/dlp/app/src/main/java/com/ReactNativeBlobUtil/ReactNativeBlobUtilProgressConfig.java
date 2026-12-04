@@ -1,8 +1,6 @@
 package com.ReactNativeBlobUtil;
 
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ReactNativeBlobUtilProgressConfig {
     private int count;
     private boolean enable;
@@ -30,7 +28,7 @@ public class ReactNativeBlobUtilProgressConfig {
     public boolean shouldReport(float f) {
         int i = this.count;
         boolean z = false;
-        boolean z2 = i <= 0 || f <= BitmapDescriptorFactory.HUE_RED || Math.floor((double) (f * ((float) i))) > ((double) this.tick);
+        boolean z2 = i <= 0 || f <= 0.0f || Math.floor((double) (f * ((float) i))) > ((double) this.tick);
         if (System.currentTimeMillis() - this.lastTick > this.interval && this.enable && z2) {
             z = true;
         }

@@ -19,13 +19,15 @@ import com.allegion.core.enums.ProtocolBlockType;
 import com.allegion.core.exception.BleException;
 import com.allegion.core.exception.BleExceptionHandler;
 import com.allegion.logging.AlLog;
+import com.amazonaws.services.s3.internal.Constants;
+import com.bumptech.glide.integration.webp.WebpHeaderParser;
 import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes2.dex */
-@TargetApi(21)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@TargetApi(WebpHeaderParser.MAX_WEBP_HEADER_SIZE)
 public abstract class BleScanner implements BluetoothAdapter.LeScanCallback {
     private static final int MAX_RSSI = 0;
     private static final int MIN_RSSI = -100;
@@ -65,7 +67,7 @@ public abstract class BleScanner implements BluetoothAdapter.LeScanCallback {
     private Runnable mStartRunnable = new Runnable() { // from class: com.allegion.core.scanning.BleScanner.3
         @Override // java.lang.Runnable
         public void run() {
-            AlLog.m444d("starting scan", new Object[0]);
+            AlLog.d("starting scan", new Object[0]);
             if (BleScanner.this.mLeScanner != null) {
                 BluetoothLeScanner bluetoothLeScanner = BleScanner.this.mLeScanner;
                 BleScanner bleScanner = BleScanner.this;
@@ -109,13 +111,13 @@ public abstract class BleScanner implements BluetoothAdapter.LeScanCallback {
             public void onBatchScanResults(List<ScanResult> list) {
                 Iterator<ScanResult> it = list.iterator();
                 while (it.hasNext()) {
-                    AlLog.m450i("ScanResult - Results : %s", it.next().toString());
+                    AlLog.i("ScanResult - Results : %s", it.next().toString());
                 }
             }
 
             @Override // android.bluetooth.le.ScanCallback
             public void onScanFailed(int i) {
-                AlLog.m447e("Scan FailedError Code: " + i, new Object[0]);
+                AlLog.e("Scan FailedError Code: " + i, new Object[0]);
             }
         };
         BluetoothAdapter bluetoothAdapter = this.mBluetoothAdapter;
@@ -136,7 +138,7 @@ public abstract class BleScanner implements BluetoothAdapter.LeScanCallback {
             }
             return;
         }
-        AlLog.m444d("Scan for locks in range: set up schedulers", new Object[0]);
+        AlLog.d("Scan for locks in range: set up schedulers", new Object[0]);
         ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = this.scheduledThread;
         if (scheduledThreadPoolExecutor == null || scheduledThreadPoolExecutor.isShutdown() || this.scheduledThread.isTerminating()) {
             ScheduledThreadPoolExecutor scheduledThreadPoolExecutor2 = new ScheduledThreadPoolExecutor(2);
@@ -167,13 +169,13 @@ public abstract class BleScanner implements BluetoothAdapter.LeScanCallback {
 
     /* JADX INFO: renamed from: stopScan, reason: merged with bridge method [inline-methods] */
     public void lambda$new$2() {
-        AlLog.m444d("stopping scan", new Object[0]);
+        AlLog.d("stopping scan", new Object[0]);
         try {
             this.mContext.unregisterReceiver(this.scanReceiver);
         } catch (IllegalArgumentException e) {
-            AlLog.m448e(e);
+            AlLog.e(e);
         }
-        AlLog.m444d("Scan for locks in range: stop scanning", new Object[0]);
+        AlLog.d("Scan for locks in range: stop scanning", new Object[0]);
         ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = this.scheduledThread;
         if (scheduledThreadPoolExecutor != null) {
             scheduledThreadPoolExecutor.shutdown();
@@ -210,22 +212,27 @@ public abstract class BleScanner implements BluetoothAdapter.LeScanCallback {
                 return;
             }
         }
-        AlLog.m447e("Bluetooth stop scan failed.", new Object[0]);
+        AlLog.e("Bluetooth stop scan failed.", new Object[0]);
     }
 
     @Override // android.bluetooth.BluetoothAdapter.LeScanCallback
     public void onLeScan(BluetoothDevice bluetoothDevice, int i, byte[] bArr) {
         Advertisement uUIDs = AdvertisementParser.parseUUIDs(bArr);
-        if ((bluetoothDevice.getName() != null || isSenseFourTwentyFiveDevice(bArr)) && i >= -100 && i < 0) {
+        if ((bluetoothDevice.getName() != null || isSenseFourTwentyFiveDevice(bArr)) && i >= MIN_RSSI && i < 0) {
             onLeScan(bluetoothDevice, i, bArr, uUIDs);
             StringBuilder sb = new StringBuilder();
             sb.append("Scan for locks in range: Adding device: ");
-            sb.append(bluetoothDevice.getName() != null ? bluetoothDevice.getName() : "null");
+            String name = bluetoothDevice.getName();
+            String address = Constants.NULL_VERSION_ID;
+            sb.append(name != null ? bluetoothDevice.getName() : Constants.NULL_VERSION_ID);
             sb.append(" UUID: ");
-            sb.append(bluetoothDevice.getAddress() != null ? bluetoothDevice.getAddress() : "null");
+            if (bluetoothDevice.getAddress() != null) {
+                address = bluetoothDevice.getAddress();
+            }
+            sb.append(address);
             sb.append(" model: ");
             sb.append(uUIDs.getDeviceType());
-            AlLog.m444d(sb.toString(), new Object[0]);
+            AlLog.d(sb.toString(), new Object[0]);
         }
     }
 

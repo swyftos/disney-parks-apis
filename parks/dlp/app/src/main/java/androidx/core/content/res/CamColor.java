@@ -6,29 +6,19 @@ import androidx.annotation.RestrictTo;
 import androidx.annotation.Size;
 import androidx.camera.video.AudioStats;
 import androidx.core.graphics.ColorUtils;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import kotlin.jvm.internal.DoubleCompanionObject;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class CamColor {
     private final float mAstar;
     private final float mBstar;
     private final float mChroma;
     private final float mHue;
-
-    /* JADX INFO: renamed from: mJ */
-    private final float f81mJ;
+    private final float mJ;
     private final float mJstar;
-
-    /* JADX INFO: renamed from: mM */
-    private final float f82mM;
-
-    /* JADX INFO: renamed from: mQ */
-    private final float f83mQ;
-
-    /* JADX INFO: renamed from: mS */
-    private final float f84mS;
+    private final float mM;
+    private final float mQ;
+    private final float mS;
 
     float getHue() {
         return this.mHue;
@@ -39,7 +29,7 @@ public class CamColor {
     }
 
     float getJ() {
-        return this.f81mJ;
+        return this.mJ;
     }
 
     float getJStar() {
@@ -57,16 +47,16 @@ public class CamColor {
     CamColor(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, float f9) {
         this.mHue = f;
         this.mChroma = f2;
-        this.f81mJ = f3;
-        this.f83mQ = f4;
-        this.f82mM = f5;
-        this.f84mS = f6;
+        this.mJ = f3;
+        this.mQ = f4;
+        this.mM = f5;
+        this.mS = f6;
         this.mJstar = f7;
         this.mAstar = f8;
         this.mBstar = f9;
     }
 
-    public static int toColor(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 360.0d) float f, @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = DoubleCompanionObject.POSITIVE_INFINITY, toInclusive = false) float f2, @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 100.0d) float f3) {
+    public static int toColor(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 360.0d) float f, @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = Double.POSITIVE_INFINITY, toInclusive = false) float f2, @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 100.0d) float f3) {
         return toColor(f, f2, f3, ViewingConditions.DEFAULT);
     }
 
@@ -112,7 +102,7 @@ public class CamColor {
         float f15 = (((fSignum * 20.0f) + f14) + (21.0f * fSignum3)) / 20.0f;
         float f16 = (((fSignum * 40.0f) + f14) + fSignum3) / 20.0f;
         float fAtan2 = (((float) Math.atan2(f13, f12)) * 180.0f) / 3.1415927f;
-        if (fAtan2 < BitmapDescriptorFactory.HUE_RED) {
+        if (fAtan2 < 0.0f) {
             fAtan2 += 360.0f;
         } else if (fAtan2 >= 360.0f) {
             fAtan2 -= 360.0f;
@@ -169,7 +159,7 @@ public class CamColor {
     }
 
     int viewed(ViewingConditions viewingConditions) {
-        float fPow = (float) Math.pow(((double) ((((double) getChroma()) == AudioStats.AUDIO_AMPLITUDE_NONE || ((double) getJ()) == AudioStats.AUDIO_AMPLITUDE_NONE) ? BitmapDescriptorFactory.HUE_RED : getChroma() / ((float) Math.sqrt(((double) getJ()) / 100.0d)))) / Math.pow(1.64d - Math.pow(0.29d, viewingConditions.getN()), 0.73d), 1.1111111111111112d);
+        float fPow = (float) Math.pow(((double) ((((double) getChroma()) == AudioStats.AUDIO_AMPLITUDE_NONE || ((double) getJ()) == AudioStats.AUDIO_AMPLITUDE_NONE) ? 0.0f : getChroma() / ((float) Math.sqrt(((double) getJ()) / 100.0d)))) / Math.pow(1.64d - Math.pow(0.29d, viewingConditions.getN()), 0.73d), 1.1111111111111112d);
         double hue = (getHue() * 3.1415927f) / 180.0f;
         float fCos = ((float) (Math.cos(2.0d + hue) + 3.8d)) * 0.25f;
         float aw = viewingConditions.getAw() * ((float) Math.pow(((double) getJ()) / 100.0d, (1.0d / ((double) viewingConditions.getC())) / ((double) viewingConditions.getZ())));
@@ -203,7 +193,7 @@ public class CamColor {
         if (f2 < 1.0d || Math.round(f3) <= AudioStats.AUDIO_AMPLITUDE_NONE || Math.round(f3) >= 100.0d) {
             return CamUtils.intFromLStar(f3);
         }
-        float fMin = f < BitmapDescriptorFactory.HUE_RED ? 0.0f : Math.min(360.0f, f);
+        float fMin = f < 0.0f ? 0.0f : Math.min(360.0f, f);
         CamColor camColor = null;
         boolean z = true;
         float f4 = 0.0f;
@@ -252,7 +242,7 @@ public class CamColor {
                     f7 = fDistance;
                 }
             }
-            if (f5 == BitmapDescriptorFactory.HUE_RED && f7 == BitmapDescriptorFactory.HUE_RED) {
+            if (f5 == 0.0f && f7 == 0.0f) {
                 break;
             }
             if (fLStarFromInt < f3) {

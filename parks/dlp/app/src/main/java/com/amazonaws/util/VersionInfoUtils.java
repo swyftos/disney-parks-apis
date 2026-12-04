@@ -1,10 +1,10 @@
 package com.amazonaws.util;
 
+import com.allegion.analytics.tracker.AlAppCenterEventTracker;
 import com.amazonaws.logging.Log;
 import com.amazonaws.logging.LogFactory;
-import org.apache.commons.lang3.SystemProperties;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class VersionInfoUtils {
     private static final Log log = LogFactory.getLog(VersionInfoUtils.class);
     private static volatile String platform = "android";
@@ -44,20 +44,20 @@ public class VersionInfoUtils {
         sb.append(StringUtils.lowerCase(getPlatform()));
         sb.append("/");
         sb.append(getVersion());
-        sb.append(" ");
-        sb.append(replaceSpaces(System.getProperty(SystemProperties.OS_NAME)));
+        sb.append(AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER);
+        sb.append(replaceSpaces(System.getProperty("os.name")));
         sb.append("/");
-        sb.append(replaceSpaces(System.getProperty(SystemProperties.OS_VERSION)));
-        sb.append(" ");
-        sb.append(replaceSpaces(System.getProperty(SystemProperties.JAVA_VM_NAME)));
+        sb.append(replaceSpaces(System.getProperty("os.version")));
+        sb.append(AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER);
+        sb.append(replaceSpaces(System.getProperty("java.vm.name")));
         sb.append("/");
-        sb.append(replaceSpaces(System.getProperty(SystemProperties.JAVA_VM_VERSION)));
+        sb.append(replaceSpaces(System.getProperty("java.vm.version")));
         sb.append("/");
-        sb.append(replaceSpaces(System.getProperty(SystemProperties.JAVA_VERSION)));
-        String property = System.getProperty(SystemProperties.USER_LANGUAGE);
-        String property2 = System.getProperty(SystemProperties.USER_REGION);
+        sb.append(replaceSpaces(System.getProperty("java.version")));
+        String property = System.getProperty("user.language");
+        String property2 = System.getProperty("user.region");
         if (property != null && property2 != null) {
-            sb.append(" ");
+            sb.append(AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER);
             sb.append(replaceSpaces(property));
             sb.append("_");
             sb.append(replaceSpaces(property2));

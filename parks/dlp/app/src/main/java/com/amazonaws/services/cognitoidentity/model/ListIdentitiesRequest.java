@@ -3,7 +3,7 @@ package com.amazonaws.services.cognitoidentity.model;
 import com.amazonaws.AmazonWebServiceRequest;
 import java.io.Serializable;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ListIdentitiesRequest extends AmazonWebServiceRequest implements Serializable {
     private Boolean hideDisabled;
     private String identityPoolId;

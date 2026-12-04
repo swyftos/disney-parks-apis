@@ -8,7 +8,7 @@ import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.observers.SerializedObserver;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class ObservableDelay<T> extends AbstractObservableWithUpstream {
     final long delay;
     final boolean delayError;
@@ -34,15 +34,13 @@ public final class ObservableDelay<T> extends AbstractObservableWithUpstream {
         final Observer downstream;
         final TimeUnit unit;
         Disposable upstream;
-
-        /* JADX INFO: renamed from: w */
-        final Scheduler.Worker f3884w;
+        final Scheduler.Worker w;
 
         DelayObserver(Observer observer, long j, TimeUnit timeUnit, Scheduler.Worker worker, boolean z) {
             this.downstream = observer;
             this.delay = j;
             this.unit = timeUnit;
-            this.f3884w = worker;
+            this.w = worker;
             this.delayError = z;
         }
 
@@ -56,43 +54,41 @@ public final class ObservableDelay<T> extends AbstractObservableWithUpstream {
 
         @Override // io.reactivex.Observer
         public void onNext(Object obj) {
-            this.f3884w.schedule(new OnNext(obj), this.delay, this.unit);
+            this.w.schedule(new OnNext(obj), this.delay, this.unit);
         }
 
         @Override // io.reactivex.Observer
         public void onError(Throwable th) {
-            this.f3884w.schedule(new OnError(th), this.delayError ? this.delay : 0L, this.unit);
+            this.w.schedule(new OnError(th), this.delayError ? this.delay : 0L, this.unit);
         }
 
         @Override // io.reactivex.Observer
         public void onComplete() {
-            this.f3884w.schedule(new OnComplete(), this.delay, this.unit);
+            this.w.schedule(new OnComplete(), this.delay, this.unit);
         }
 
         @Override // io.reactivex.disposables.Disposable
         public void dispose() {
             this.upstream.dispose();
-            this.f3884w.dispose();
+            this.w.dispose();
         }
 
         @Override // io.reactivex.disposables.Disposable
         public boolean isDisposed() {
-            return this.f3884w.isDisposed();
+            return this.w.isDisposed();
         }
 
         final class OnNext implements Runnable {
-
-            /* JADX INFO: renamed from: t */
-            private final Object f3885t;
+            private final Object t;
 
             OnNext(Object obj) {
-                this.f3885t = obj;
+                this.t = obj;
             }
 
             /* JADX WARN: Multi-variable type inference failed */
             @Override // java.lang.Runnable
             public void run() {
-                DelayObserver.this.downstream.onNext(this.f3885t);
+                DelayObserver.this.downstream.onNext(this.t);
             }
         }
 
@@ -108,7 +104,7 @@ public final class ObservableDelay<T> extends AbstractObservableWithUpstream {
                 try {
                     DelayObserver.this.downstream.onError(this.throwable);
                 } finally {
-                    DelayObserver.this.f3884w.dispose();
+                    DelayObserver.this.w.dispose();
                 }
             }
         }
@@ -122,7 +118,7 @@ public final class ObservableDelay<T> extends AbstractObservableWithUpstream {
                 try {
                     DelayObserver.this.downstream.onComplete();
                 } finally {
-                    DelayObserver.this.f3884w.dispose();
+                    DelayObserver.this.w.dispose();
                 }
             }
         }

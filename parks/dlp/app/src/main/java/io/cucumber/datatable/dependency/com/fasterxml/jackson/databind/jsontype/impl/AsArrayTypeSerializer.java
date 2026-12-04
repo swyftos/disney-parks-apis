@@ -4,7 +4,7 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.annotation.JsonTyp
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.BeanProperty;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.jsontype.TypeIdResolver;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class AsArrayTypeSerializer extends TypeSerializerBase {
     public AsArrayTypeSerializer(TypeIdResolver typeIdResolver, BeanProperty beanProperty) {
         super(typeIdResolver, beanProperty);
@@ -16,7 +16,7 @@ public class AsArrayTypeSerializer extends TypeSerializerBase {
     }
 
     @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.jsontype.impl.TypeSerializerBase, io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.jsontype.TypeSerializer
-    public JsonTypeInfo.EnumC6683As getTypeInclusion() {
-        return JsonTypeInfo.EnumC6683As.WRAPPER_ARRAY;
+    public JsonTypeInfo.As getTypeInclusion() {
+        return JsonTypeInfo.As.WRAPPER_ARRAY;
     }
 }

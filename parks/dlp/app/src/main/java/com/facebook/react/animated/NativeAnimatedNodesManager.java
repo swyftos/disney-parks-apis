@@ -22,7 +22,6 @@ import com.facebook.react.uimanager.UIManagerHelper;
 import com.facebook.react.uimanager.ViewProps;
 import com.facebook.react.uimanager.events.Event;
 import com.facebook.react.uimanager.events.EventDispatcherListener;
-import com.microsoft.appcenter.ingestion.models.CommonProperties;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -32,7 +31,7 @@ import java.util.List;
 import java.util.ListIterator;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class NativeAnimatedNodesManager implements EventDispatcherListener {
     private static final String TAG = "NativeAnimatedNodesManager";
@@ -90,7 +89,7 @@ public class NativeAnimatedNodesManager implements EventDispatcherListener {
             objectAnimatedNode = new StyleAnimatedNode(readableMap, this);
         } else if ("value".equals(string)) {
             objectAnimatedNode = new ValueAnimatedNode(readableMap);
-        } else if ("color".equals(string)) {
+        } else if (ViewProps.COLOR.equals(string)) {
             objectAnimatedNode = new ColorAnimatedNode(readableMap, this, this.mReactApplicationContext);
         } else if ("props".equals(string)) {
             objectAnimatedNode = new PropsAnimatedNode(readableMap, this);
@@ -215,7 +214,7 @@ public class NativeAnimatedNodesManager implements EventDispatcherListener {
             return;
         }
         String string = readableMap.getString("type");
-        if (CommonProperties.FRAMES.equals(string)) {
+        if ("frames".equals(string)) {
             decayAnimation = new FrameBasedAnimationDriver(readableMap);
         } else if ("spring".equals(string)) {
             decayAnimation = new SpringAnimation(readableMap);
@@ -593,7 +592,7 @@ public class NativeAnimatedNodesManager implements EventDispatcherListener {
                     ((PropsAnimatedNode) animatedNode5).updateView();
                 }
             } catch (JSApplicationCausedNativeException e) {
-                FLog.m1292e(TAG, "Native animation workaround, frame lost as result of race condition", e);
+                FLog.e(TAG, "Native animation workaround, frame lost as result of race condition", e);
             }
             if (animatedNode5 instanceof ValueAnimatedNode) {
                 ((ValueAnimatedNode) animatedNode5).onValueUpdate();
@@ -620,10 +619,10 @@ public class NativeAnimatedNodesManager implements EventDispatcherListener {
                 return;
             }
             this.mWarnedAboutGraphTraversal = true;
-            FLog.m1291e(TAG, "Detected animation cycle or disconnected graph. ");
+            FLog.e(TAG, "Detected animation cycle or disconnected graph. ");
             Iterator<AnimatedNode> it = list.iterator();
             while (it.hasNext()) {
-                FLog.m1291e(TAG, it.next().prettyPrintWithChildren());
+                FLog.e(TAG, it.next().prettyPrintWithChildren());
             }
             IllegalStateException illegalStateException = new IllegalStateException("Looks like animated nodes graph has " + (i14 > 0 ? "cycles (" + i14 + ")" : "disconnected regions") + ", there are " + i3 + " but toposort visited only " + i11);
             boolean z = this.mEventListenerInitializedForFabric;

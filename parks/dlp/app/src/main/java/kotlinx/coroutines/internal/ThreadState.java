@@ -4,13 +4,11 @@ import kotlin.coroutines.CoroutineContext;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.ThreadContextElement;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class ThreadState {
     public final CoroutineContext context;
     private final ThreadContextElement[] elements;
-
-    /* JADX INFO: renamed from: i */
-    private int f3967i;
+    private int i;
     private final Object[] values;
 
     public ThreadState(CoroutineContext coroutineContext, int i) {
@@ -21,10 +19,10 @@ final class ThreadState {
 
     public final void append(ThreadContextElement threadContextElement, Object obj) {
         Object[] objArr = this.values;
-        int i = this.f3967i;
+        int i = this.i;
         objArr[i] = obj;
         ThreadContextElement[] threadContextElementArr = this.elements;
-        this.f3967i = i + 1;
+        this.i = i + 1;
         Intrinsics.checkNotNull(threadContextElement, "null cannot be cast to non-null type kotlinx.coroutines.ThreadContextElement<kotlin.Any?>");
         threadContextElementArr[i] = threadContextElement;
     }

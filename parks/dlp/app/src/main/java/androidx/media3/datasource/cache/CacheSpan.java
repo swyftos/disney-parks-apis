@@ -1,11 +1,11 @@
 package androidx.media3.datasource.cache;
 
 import androidx.annotation.Nullable;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.util.UnstableApi;
 import java.io.File;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public class CacheSpan implements Comparable<CacheSpan> {
 
@@ -18,7 +18,7 @@ public class CacheSpan implements Comparable<CacheSpan> {
     public final long position;
 
     public CacheSpan(String str, long j, long j2) {
-        this(str, j, j2, C0740C.TIME_UNSET, null);
+        this(str, j, j2, C.TIME_UNSET, null);
     }
 
     public CacheSpan(String str, long j, long j2, long j3, @Nullable File file) {

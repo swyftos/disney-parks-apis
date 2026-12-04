@@ -4,7 +4,7 @@ import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class Visibility {
     private final boolean isPublicAPI;
     private final String name;
@@ -14,9 +14,9 @@ public abstract class Visibility {
         return this;
     }
 
-    protected Visibility(@NotNull String name, boolean z) {
-        Intrinsics.checkNotNullParameter(name, "name");
-        this.name = name;
+    protected Visibility(@NotNull String str, boolean z) {
+        Intrinsics.checkNotNullParameter(str, "name");
+        this.name = str;
         this.isPublicAPI = z;
     }
 

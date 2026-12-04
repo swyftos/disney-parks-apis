@@ -1,12 +1,11 @@
 package com.google.common.net;
 
-import ch.qos.logback.core.CoreConstants;
 import com.google.common.annotations.GwtCompatible;
 import com.google.common.base.Preconditions;
 import com.google.common.escape.UnicodeEscaper;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible
 public final class PercentEscaper extends UnicodeEscaper {
     private static final char[] PLUS_SIGN = {'+'};
@@ -80,19 +79,19 @@ public final class PercentEscaper extends UnicodeEscaper {
         }
         if (i <= 127) {
             char[] cArr = UPPER_HEX_DIGITS;
-            return new char[]{CoreConstants.PERCENT_CHAR, cArr[i >>> 4], cArr[i & 15]};
+            return new char[]{'%', cArr[i >>> 4], cArr[i & 15]};
         }
         if (i <= 2047) {
             char[] cArr2 = UPPER_HEX_DIGITS;
-            return new char[]{CoreConstants.PERCENT_CHAR, cArr2[(i >>> 10) | 12], cArr2[(i >>> 6) & 15], CoreConstants.PERCENT_CHAR, cArr2[((i >>> 4) & 3) | 8], cArr2[i & 15]};
+            return new char[]{'%', cArr2[(i >>> 10) | 12], cArr2[(i >>> 6) & 15], '%', cArr2[((i >>> 4) & 3) | 8], cArr2[i & 15]};
         }
         if (i <= 65535) {
             char[] cArr3 = UPPER_HEX_DIGITS;
-            return new char[]{CoreConstants.PERCENT_CHAR, 'E', cArr3[i >>> 12], CoreConstants.PERCENT_CHAR, cArr3[((i >>> 10) & 3) | 8], cArr3[(i >>> 6) & 15], CoreConstants.PERCENT_CHAR, cArr3[((i >>> 4) & 3) | 8], cArr3[i & 15]};
+            return new char[]{'%', 'E', cArr3[i >>> 12], '%', cArr3[((i >>> 10) & 3) | 8], cArr3[(i >>> 6) & 15], '%', cArr3[((i >>> 4) & 3) | 8], cArr3[i & 15]};
         }
         if (i <= 1114111) {
             char[] cArr4 = UPPER_HEX_DIGITS;
-            return new char[]{CoreConstants.PERCENT_CHAR, 'F', cArr4[(i >>> 18) & 7], CoreConstants.PERCENT_CHAR, cArr4[((i >>> 16) & 3) | 8], cArr4[(i >>> 12) & 15], CoreConstants.PERCENT_CHAR, cArr4[((i >>> 10) & 3) | 8], cArr4[(i >>> 6) & 15], CoreConstants.PERCENT_CHAR, cArr4[((i >>> 4) & 3) | 8], cArr4[i & 15]};
+            return new char[]{'%', 'F', cArr4[(i >>> 18) & 7], '%', cArr4[((i >>> 16) & 3) | 8], cArr4[(i >>> 12) & 15], '%', cArr4[((i >>> 10) & 3) | 8], cArr4[(i >>> 6) & 15], '%', cArr4[((i >>> 4) & 3) | 8], cArr4[i & 15]};
         }
         throw new IllegalArgumentException("Invalid unicode character value " + i);
     }

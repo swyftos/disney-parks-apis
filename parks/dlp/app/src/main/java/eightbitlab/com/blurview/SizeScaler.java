@@ -1,8 +1,6 @@
 package eightbitlab.com.blurview;
 
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class SizeScaler {
     private final float scaleFactor;
 
@@ -55,7 +53,7 @@ public class SizeScaler {
         public int hashCode() {
             int i = ((this.width * 31) + this.height) * 31;
             float f = this.scaleFactor;
-            return i + (f != BitmapDescriptorFactory.HUE_RED ? Float.floatToIntBits(f) : 0);
+            return i + (f != 0.0f ? Float.floatToIntBits(f) : 0);
         }
 
         public String toString() {

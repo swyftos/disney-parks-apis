@@ -1,10 +1,9 @@
 package com.google.android.material.carousel;
 
 import android.content.Context;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.R;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class CarouselStrategyHelper {
     static float addStart(float f, float f2, int i) {
         return i > 0 ? f + (f2 / 2.0f) : f;
@@ -36,16 +35,16 @@ abstract class CarouselStrategyHelper {
     static KeylineState createLeftAlignedKeylineState(Context context, float f, float f2, Arrangement arrangement) {
         float fMin = Math.min(getExtraSmallSize(context) + f, arrangement.largeSize);
         float f3 = fMin / 2.0f;
-        float f4 = BitmapDescriptorFactory.HUE_RED - f3;
-        float fAddStart = addStart(BitmapDescriptorFactory.HUE_RED, arrangement.largeSize, arrangement.largeCount);
-        float fUpdateCurPosition = updateCurPosition(BitmapDescriptorFactory.HUE_RED, addEnd(fAddStart, arrangement.largeSize, arrangement.largeCount), arrangement.largeSize, arrangement.largeCount);
+        float f4 = 0.0f - f3;
+        float fAddStart = addStart(0.0f, arrangement.largeSize, arrangement.largeCount);
+        float fUpdateCurPosition = updateCurPosition(0.0f, addEnd(fAddStart, arrangement.largeSize, arrangement.largeCount), arrangement.largeSize, arrangement.largeCount);
         float fAddStart2 = addStart(fUpdateCurPosition, arrangement.mediumSize, arrangement.mediumCount);
         float fAddStart3 = addStart(updateCurPosition(fUpdateCurPosition, fAddStart2, arrangement.mediumSize, arrangement.mediumCount), arrangement.smallSize, arrangement.smallCount);
         float f5 = f3 + f2;
         float childMaskPercentage = CarouselStrategy.getChildMaskPercentage(fMin, arrangement.largeSize, f);
         float childMaskPercentage2 = CarouselStrategy.getChildMaskPercentage(arrangement.smallSize, arrangement.largeSize, f);
         float childMaskPercentage3 = CarouselStrategy.getChildMaskPercentage(arrangement.mediumSize, arrangement.largeSize, f);
-        KeylineState.Builder builderAddKeylineRange = new KeylineState.Builder(arrangement.largeSize, f2).addAnchorKeyline(f4, childMaskPercentage, fMin).addKeylineRange(fAddStart, BitmapDescriptorFactory.HUE_RED, arrangement.largeSize, arrangement.largeCount, true);
+        KeylineState.Builder builderAddKeylineRange = new KeylineState.Builder(arrangement.largeSize, f2).addAnchorKeyline(f4, childMaskPercentage, fMin).addKeylineRange(fAddStart, 0.0f, arrangement.largeSize, arrangement.largeCount, true);
         if (arrangement.mediumCount > 0) {
             builderAddKeylineRange.addKeyline(fAddStart2, childMaskPercentage3, arrangement.mediumSize);
         }
@@ -61,9 +60,9 @@ abstract class CarouselStrategyHelper {
         float f3;
         float fMin = Math.min(getExtraSmallSize(context) + f, arrangement.largeSize);
         float f4 = fMin / 2.0f;
-        float f5 = BitmapDescriptorFactory.HUE_RED - f4;
-        float fAddStart = addStart(BitmapDescriptorFactory.HUE_RED, arrangement.smallSize, arrangement.smallCount);
-        float fUpdateCurPosition = updateCurPosition(BitmapDescriptorFactory.HUE_RED, addEnd(fAddStart, arrangement.smallSize, (int) Math.floor(arrangement.smallCount / 2.0f)), arrangement.smallSize, arrangement.smallCount);
+        float f5 = 0.0f - f4;
+        float fAddStart = addStart(0.0f, arrangement.smallSize, arrangement.smallCount);
+        float fUpdateCurPosition = updateCurPosition(0.0f, addEnd(fAddStart, arrangement.smallSize, (int) Math.floor(arrangement.smallCount / 2.0f)), arrangement.smallSize, arrangement.smallCount);
         float fAddStart2 = addStart(fUpdateCurPosition, arrangement.mediumSize, arrangement.mediumCount);
         float fUpdateCurPosition2 = updateCurPosition(fUpdateCurPosition, addEnd(fAddStart2, arrangement.mediumSize, (int) Math.floor(arrangement.mediumCount / 2.0f)), arrangement.mediumSize, arrangement.mediumCount);
         float fAddStart3 = addStart(fUpdateCurPosition2, arrangement.largeSize, arrangement.largeCount);
@@ -83,7 +82,7 @@ abstract class CarouselStrategyHelper {
         if (i2 > 0) {
             builderAddAnchorKeyline.addKeylineRange(fAddStart2, childMaskPercentage3, arrangement.mediumSize, (int) Math.floor(i2 / 2.0f));
         }
-        builderAddAnchorKeyline.addKeylineRange(fAddStart3, BitmapDescriptorFactory.HUE_RED, arrangement.largeSize, arrangement.largeCount, true);
+        builderAddAnchorKeyline.addKeylineRange(fAddStart3, 0.0f, arrangement.largeSize, arrangement.largeCount, true);
         int i3 = arrangement.mediumCount;
         if (i3 > 0) {
             f3 = 2.0f;

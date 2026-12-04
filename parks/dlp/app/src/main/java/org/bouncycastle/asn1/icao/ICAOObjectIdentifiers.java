@@ -1,9 +1,8 @@
 package org.bouncycastle.asn1.icao;
 
-import androidx.exifinterface.media.ExifInterface;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface ICAOObjectIdentifiers {
     public static final ASN1ObjectIdentifier id_icao;
     public static final ASN1ObjectIdentifier id_icao_aaProtocolObject;
@@ -24,8 +23,8 @@ public interface ICAOObjectIdentifiers {
         ASN1ObjectIdentifier aSN1ObjectIdentifierBranch2 = aSN1ObjectIdentifierBranch.branch("1");
         id_icao_mrtd_security = aSN1ObjectIdentifierBranch2;
         id_icao_ldsSecurityObject = aSN1ObjectIdentifierBranch2.branch("1");
-        id_icao_cscaMasterList = aSN1ObjectIdentifierBranch2.branch(ExifInterface.GPS_MEASUREMENT_2D);
-        id_icao_cscaMasterListSigningKey = aSN1ObjectIdentifierBranch2.branch(ExifInterface.GPS_MEASUREMENT_3D);
+        id_icao_cscaMasterList = aSN1ObjectIdentifierBranch2.branch("2");
+        id_icao_cscaMasterListSigningKey = aSN1ObjectIdentifierBranch2.branch("3");
         id_icao_documentTypeList = aSN1ObjectIdentifierBranch2.branch("4");
         id_icao_aaProtocolObject = aSN1ObjectIdentifierBranch2.branch("5");
         ASN1ObjectIdentifier aSN1ObjectIdentifierBranch3 = aSN1ObjectIdentifierBranch2.branch("6");

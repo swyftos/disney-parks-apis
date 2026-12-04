@@ -3,7 +3,7 @@ package org.bouncycastle.jcajce.spec;
 import java.security.spec.AlgorithmParameterSpec;
 import org.bouncycastle.asn1.edec.EdECObjectIdentifiers;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class EdDSAParameterSpec implements AlgorithmParameterSpec {
     public static final String Ed25519 = "Ed25519";
     public static final String Ed448 = "Ed448";

@@ -10,7 +10,7 @@ import com.bumptech.glide.util.Util;
 import java.nio.ByteBuffer;
 import java.security.MessageDigest;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final class ResourceCacheKey implements Key {
     private static final LruCache RESOURCE_CLASS_BYTES = new LruCache(50);
     private final ArrayPool arrayPool;
@@ -80,6 +80,6 @@ final class ResourceCacheKey implements Key {
     }
 
     public String toString() {
-        return "ResourceCacheKey{sourceKey=" + this.sourceKey + ", signature=" + this.signature + ", width=" + this.width + ", height=" + this.height + ", decodedResourceClass=" + this.decodedResourceClass + ", transformation='" + this.transformation + CoreConstants.SINGLE_QUOTE_CHAR + ", options=" + this.options + '}';
+        return "ResourceCacheKey{sourceKey=" + this.sourceKey + ", signature=" + this.signature + ", width=" + this.width + ", height=" + this.height + ", decodedResourceClass=" + this.decodedResourceClass + ", transformation='" + this.transformation + CoreConstants.SINGLE_QUOTE_CHAR + ", options=" + this.options + CoreConstants.CURLY_RIGHT;
     }
 }

@@ -3,11 +3,8 @@ package androidx.emoji2.text.flatbuffer;
 import androidx.camera.video.AudioStats;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
-import kotlin.UShort;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-import org.bouncycastle.asn1.cmc.BodyPartID;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class FlexBuffers {
     private static final ReadBuf EMPTY_BB = new ArrayReadWriteBuf(new byte[]{0}, 1);
     public static final int FBT_BLOB = 25;
@@ -45,11 +42,11 @@ public class FlexBuffers {
         }
 
         static long intToUnsignedLong(int i) {
-            return ((long) i) & BodyPartID.bodyIdMax;
+            return ((long) i) & 4294967295L;
         }
 
         static int shortToUnsignedInt(short s) {
-            return s & UShort.MAX_VALUE;
+            return s & 65535;
         }
     }
 
@@ -156,9 +153,7 @@ public class FlexBuffers {
 
     public static class Reference {
         private static final Reference NULL_REFERENCE = new Reference(FlexBuffers.EMPTY_BB, 0, 1, 0);
-
-        /* JADX INFO: renamed from: bb */
-        private ReadBuf f94bb;
+        private ReadBuf bb;
         private int byteWidth;
         private int end;
         private int parentWidth;
@@ -169,7 +164,7 @@ public class FlexBuffers {
         }
 
         Reference(ReadBuf readBuf, int i, int i2, int i3, int i4) {
-            this.f94bb = readBuf;
+            this.bb = readBuf;
             this.end = i;
             this.parentWidth = i2;
             this.byteWidth = i3;
@@ -239,27 +234,27 @@ public class FlexBuffers {
         public int asInt() {
             int i = this.type;
             if (i == 1) {
-                return FlexBuffers.readInt(this.f94bb, this.end, this.parentWidth);
+                return FlexBuffers.readInt(this.bb, this.end, this.parentWidth);
             }
             if (i == 2) {
-                return (int) FlexBuffers.readUInt(this.f94bb, this.end, this.parentWidth);
+                return (int) FlexBuffers.readUInt(this.bb, this.end, this.parentWidth);
             }
             if (i == 3) {
-                return (int) FlexBuffers.readDouble(this.f94bb, this.end, this.parentWidth);
+                return (int) FlexBuffers.readDouble(this.bb, this.end, this.parentWidth);
             }
             if (i == 5) {
                 return Integer.parseInt(asString());
             }
             if (i == 6) {
-                ReadBuf readBuf = this.f94bb;
+                ReadBuf readBuf = this.bb;
                 return FlexBuffers.readInt(readBuf, FlexBuffers.indirect(readBuf, this.end, this.parentWidth), this.byteWidth);
             }
             if (i == 7) {
-                ReadBuf readBuf2 = this.f94bb;
+                ReadBuf readBuf2 = this.bb;
                 return (int) FlexBuffers.readUInt(readBuf2, FlexBuffers.indirect(readBuf2, this.end, this.parentWidth), this.parentWidth);
             }
             if (i == 8) {
-                ReadBuf readBuf3 = this.f94bb;
+                ReadBuf readBuf3 = this.bb;
                 return (int) FlexBuffers.readDouble(readBuf3, FlexBuffers.indirect(readBuf3, this.end, this.parentWidth), this.byteWidth);
             }
             if (i == 10) {
@@ -268,54 +263,54 @@ public class FlexBuffers {
             if (i != 26) {
                 return 0;
             }
-            return FlexBuffers.readInt(this.f94bb, this.end, this.parentWidth);
+            return FlexBuffers.readInt(this.bb, this.end, this.parentWidth);
         }
 
         public long asUInt() {
             int i = this.type;
             if (i == 2) {
-                return FlexBuffers.readUInt(this.f94bb, this.end, this.parentWidth);
+                return FlexBuffers.readUInt(this.bb, this.end, this.parentWidth);
             }
             if (i == 1) {
-                return FlexBuffers.readLong(this.f94bb, this.end, this.parentWidth);
+                return FlexBuffers.readLong(this.bb, this.end, this.parentWidth);
             }
             if (i == 3) {
-                return (long) FlexBuffers.readDouble(this.f94bb, this.end, this.parentWidth);
+                return (long) FlexBuffers.readDouble(this.bb, this.end, this.parentWidth);
             }
             if (i == 10) {
                 return asVector().size();
             }
             if (i == 26) {
-                return FlexBuffers.readInt(this.f94bb, this.end, this.parentWidth);
+                return FlexBuffers.readInt(this.bb, this.end, this.parentWidth);
             }
             if (i == 5) {
                 return Long.parseLong(asString());
             }
             if (i == 6) {
-                ReadBuf readBuf = this.f94bb;
+                ReadBuf readBuf = this.bb;
                 return FlexBuffers.readLong(readBuf, FlexBuffers.indirect(readBuf, this.end, this.parentWidth), this.byteWidth);
             }
             if (i == 7) {
-                ReadBuf readBuf2 = this.f94bb;
+                ReadBuf readBuf2 = this.bb;
                 return FlexBuffers.readUInt(readBuf2, FlexBuffers.indirect(readBuf2, this.end, this.parentWidth), this.byteWidth);
             }
             if (i != 8) {
                 return 0L;
             }
-            ReadBuf readBuf3 = this.f94bb;
+            ReadBuf readBuf3 = this.bb;
             return (long) FlexBuffers.readDouble(readBuf3, FlexBuffers.indirect(readBuf3, this.end, this.parentWidth), this.parentWidth);
         }
 
         public long asLong() {
             int i = this.type;
             if (i == 1) {
-                return FlexBuffers.readLong(this.f94bb, this.end, this.parentWidth);
+                return FlexBuffers.readLong(this.bb, this.end, this.parentWidth);
             }
             if (i == 2) {
-                return FlexBuffers.readUInt(this.f94bb, this.end, this.parentWidth);
+                return FlexBuffers.readUInt(this.bb, this.end, this.parentWidth);
             }
             if (i == 3) {
-                return (long) FlexBuffers.readDouble(this.f94bb, this.end, this.parentWidth);
+                return (long) FlexBuffers.readDouble(this.bb, this.end, this.parentWidth);
             }
             if (i == 5) {
                 try {
@@ -325,15 +320,15 @@ public class FlexBuffers {
                 }
             }
             if (i == 6) {
-                ReadBuf readBuf = this.f94bb;
+                ReadBuf readBuf = this.bb;
                 return FlexBuffers.readLong(readBuf, FlexBuffers.indirect(readBuf, this.end, this.parentWidth), this.byteWidth);
             }
             if (i == 7) {
-                ReadBuf readBuf2 = this.f94bb;
+                ReadBuf readBuf2 = this.bb;
                 return FlexBuffers.readUInt(readBuf2, FlexBuffers.indirect(readBuf2, this.end, this.parentWidth), this.parentWidth);
             }
             if (i == 8) {
-                ReadBuf readBuf3 = this.f94bb;
+                ReadBuf readBuf3 = this.bb;
                 return (long) FlexBuffers.readDouble(readBuf3, FlexBuffers.indirect(readBuf3, this.end, this.parentWidth), this.byteWidth);
             }
             if (i == 10) {
@@ -342,13 +337,13 @@ public class FlexBuffers {
             if (i != 26) {
                 return 0L;
             }
-            return FlexBuffers.readInt(this.f94bb, this.end, this.parentWidth);
+            return FlexBuffers.readInt(this.bb, this.end, this.parentWidth);
         }
 
         public double asFloat() {
             int i = this.type;
             if (i == 3) {
-                return FlexBuffers.readDouble(this.f94bb, this.end, this.parentWidth);
+                return FlexBuffers.readDouble(this.bb, this.end, this.parentWidth);
             }
             if (i != 1) {
                 if (i != 2) {
@@ -356,15 +351,15 @@ public class FlexBuffers {
                         return Double.parseDouble(asString());
                     }
                     if (i == 6) {
-                        ReadBuf readBuf = this.f94bb;
+                        ReadBuf readBuf = this.bb;
                         return FlexBuffers.readInt(readBuf, FlexBuffers.indirect(readBuf, this.end, this.parentWidth), this.byteWidth);
                     }
                     if (i == 7) {
-                        ReadBuf readBuf2 = this.f94bb;
+                        ReadBuf readBuf2 = this.bb;
                         return FlexBuffers.readUInt(readBuf2, FlexBuffers.indirect(readBuf2, this.end, this.parentWidth), this.byteWidth);
                     }
                     if (i == 8) {
-                        ReadBuf readBuf3 = this.f94bb;
+                        ReadBuf readBuf3 = this.bb;
                         return FlexBuffers.readDouble(readBuf3, FlexBuffers.indirect(readBuf3, this.end, this.parentWidth), this.byteWidth);
                     }
                     if (i == 10) {
@@ -374,14 +369,14 @@ public class FlexBuffers {
                         return AudioStats.AUDIO_AMPLITUDE_NONE;
                     }
                 }
-                return FlexBuffers.readUInt(this.f94bb, this.end, this.parentWidth);
+                return FlexBuffers.readUInt(this.bb, this.end, this.parentWidth);
             }
-            return FlexBuffers.readInt(this.f94bb, this.end, this.parentWidth);
+            return FlexBuffers.readInt(this.bb, this.end, this.parentWidth);
         }
 
         public Key asKey() {
             if (isKey()) {
-                ReadBuf readBuf = this.f94bb;
+                ReadBuf readBuf = this.bb;
                 return new Key(readBuf, FlexBuffers.indirect(readBuf, this.end, this.parentWidth), this.byteWidth);
             }
             return Key.empty();
@@ -389,25 +384,25 @@ public class FlexBuffers {
 
         public String asString() {
             if (isString()) {
-                int iIndirect = FlexBuffers.indirect(this.f94bb, this.end, this.parentWidth);
-                ReadBuf readBuf = this.f94bb;
+                int iIndirect = FlexBuffers.indirect(this.bb, this.end, this.parentWidth);
+                ReadBuf readBuf = this.bb;
                 int i = this.byteWidth;
-                return this.f94bb.getString(iIndirect, (int) FlexBuffers.readUInt(readBuf, iIndirect - i, i));
+                return this.bb.getString(iIndirect, (int) FlexBuffers.readUInt(readBuf, iIndirect - i, i));
             }
             if (isKey()) {
-                int iIndirect2 = FlexBuffers.indirect(this.f94bb, this.end, this.byteWidth);
+                int iIndirect2 = FlexBuffers.indirect(this.bb, this.end, this.byteWidth);
                 int i2 = iIndirect2;
-                while (this.f94bb.get(i2) != 0) {
+                while (this.bb.get(i2) != 0) {
                     i2++;
                 }
-                return this.f94bb.getString(iIndirect2, i2 - iIndirect2);
+                return this.bb.getString(iIndirect2, i2 - iIndirect2);
             }
             return "";
         }
 
         public Map asMap() {
             if (isMap()) {
-                ReadBuf readBuf = this.f94bb;
+                ReadBuf readBuf = this.bb;
                 return new Map(readBuf, FlexBuffers.indirect(readBuf, this.end, this.parentWidth), this.byteWidth);
             }
             return Map.empty();
@@ -415,16 +410,16 @@ public class FlexBuffers {
 
         public Vector asVector() {
             if (isVector()) {
-                ReadBuf readBuf = this.f94bb;
+                ReadBuf readBuf = this.bb;
                 return new Vector(readBuf, FlexBuffers.indirect(readBuf, this.end, this.parentWidth), this.byteWidth);
             }
             int i = this.type;
             if (i == 15) {
-                ReadBuf readBuf2 = this.f94bb;
+                ReadBuf readBuf2 = this.bb;
                 return new TypedVector(readBuf2, FlexBuffers.indirect(readBuf2, this.end, this.parentWidth), this.byteWidth, 4);
             }
             if (FlexBuffers.isTypedVector(i)) {
-                ReadBuf readBuf3 = this.f94bb;
+                ReadBuf readBuf3 = this.bb;
                 return new TypedVector(readBuf3, FlexBuffers.indirect(readBuf3, this.end, this.parentWidth), this.byteWidth, FlexBuffers.toTypedVectorElementType(this.type));
             }
             return Vector.empty();
@@ -432,7 +427,7 @@ public class FlexBuffers {
 
         public Blob asBlob() {
             if (isBlob() || isString()) {
-                ReadBuf readBuf = this.f94bb;
+                ReadBuf readBuf = this.bb;
                 return new Blob(readBuf, FlexBuffers.indirect(readBuf, this.end, this.parentWidth), this.byteWidth);
             }
             return Blob.empty();
@@ -440,7 +435,7 @@ public class FlexBuffers {
 
         public boolean asBoolean() {
             if (isBoolean()) {
-                return this.f94bb.get(this.end) != 0;
+                return this.bb.get(this.end) != 0;
             }
             return asUInt() != 0;
         }
@@ -514,16 +509,14 @@ public class FlexBuffers {
     }
 
     private static abstract class Object {
-
-        /* JADX INFO: renamed from: bb */
-        ReadBuf f93bb;
+        ReadBuf bb;
         int byteWidth;
         int end;
 
         public abstract StringBuilder toString(StringBuilder sb);
 
         Object(ReadBuf readBuf, int i, int i2) {
-            this.f93bb = readBuf;
+            this.bb = readBuf;
             this.end = i;
             this.byteWidth = i2;
         }
@@ -538,7 +531,7 @@ public class FlexBuffers {
 
         Sized(ReadBuf readBuf, int i, int i2) {
             super(readBuf, i, i2);
-            this.size = FlexBuffers.readInt(this.f93bb, i - i2, i2);
+            this.size = FlexBuffers.readInt(this.bb, i - i2, i2);
         }
 
         public int size() {
@@ -563,7 +556,7 @@ public class FlexBuffers {
         }
 
         public ByteBuffer data() {
-            ByteBuffer byteBufferWrap = ByteBuffer.wrap(this.f93bb.data());
+            ByteBuffer byteBufferWrap = ByteBuffer.wrap(this.bb.data());
             byteBufferWrap.position(this.end);
             byteBufferWrap.limit(this.end + size());
             return byteBufferWrap.asReadOnlyBuffer().slice();
@@ -573,24 +566,24 @@ public class FlexBuffers {
             int size = size();
             byte[] bArr = new byte[size];
             for (int i = 0; i < size; i++) {
-                bArr[i] = this.f93bb.get(this.end + i);
+                bArr[i] = this.bb.get(this.end + i);
             }
             return bArr;
         }
 
         public byte get(int i) {
-            return this.f93bb.get(this.end + i);
+            return this.bb.get(this.end + i);
         }
 
         @Override // androidx.emoji2.text.flatbuffer.FlexBuffers.Object
         public String toString() {
-            return this.f93bb.getString(this.end, size());
+            return this.bb.getString(this.end, size());
         }
 
         @Override // androidx.emoji2.text.flatbuffer.FlexBuffers.Object
         public StringBuilder toString(StringBuilder sb) {
             sb.append('\"');
-            sb.append(this.f93bb.getString(this.end, size()));
+            sb.append(this.bb.getString(this.end, size()));
             sb.append('\"');
             return sb;
         }
@@ -616,11 +609,11 @@ public class FlexBuffers {
         @Override // androidx.emoji2.text.flatbuffer.FlexBuffers.Object
         public String toString() {
             int i = this.end;
-            while (this.f93bb.get(i) != 0) {
+            while (this.bb.get(i) != 0) {
                 i++;
             }
             int i2 = this.end;
-            return this.f93bb.getString(i2, i - i2);
+            return this.bb.getString(i2, i - i2);
         }
 
         int compareTo(byte[] bArr) {
@@ -629,7 +622,7 @@ public class FlexBuffers {
             int i = this.end;
             int i2 = 0;
             do {
-                b = this.f93bb.get(i);
+                b = this.bb.get(i);
                 b2 = bArr[i2];
                 if (b == 0) {
                     return b - b2;
@@ -683,15 +676,15 @@ public class FlexBuffers {
 
         public KeyVector keys() {
             int i = this.end - (this.byteWidth * 3);
-            ReadBuf readBuf = this.f93bb;
+            ReadBuf readBuf = this.bb;
             int iIndirect = FlexBuffers.indirect(readBuf, i, this.byteWidth);
-            ReadBuf readBuf2 = this.f93bb;
+            ReadBuf readBuf2 = this.bb;
             int i2 = this.byteWidth;
             return new KeyVector(new TypedVector(readBuf, iIndirect, FlexBuffers.readInt(readBuf2, i + i2, i2), 4));
         }
 
         public Vector values() {
-            return new Vector(this.f93bb, this.end, this.byteWidth);
+            return new Vector(this.bb, this.end, this.byteWidth);
         }
 
         @Override // androidx.emoji2.text.flatbuffer.FlexBuffers.Vector, androidx.emoji2.text.flatbuffer.FlexBuffers.Object
@@ -777,7 +770,7 @@ public class FlexBuffers {
             if (j >= size) {
                 return Reference.NULL_REFERENCE;
             }
-            return new Reference(this.f93bb, this.end + (i * this.byteWidth), this.byteWidth, Unsigned.byteToUnsignedInt(this.f93bb.get((int) (((long) this.end) + (size * ((long) this.byteWidth)) + j))));
+            return new Reference(this.bb, this.end + (i * this.byteWidth), this.byteWidth, Unsigned.byteToUnsignedInt(this.bb.get((int) (((long) this.end) + (size * ((long) this.byteWidth)) + j))));
         }
     }
 
@@ -807,7 +800,7 @@ public class FlexBuffers {
             if (i >= size()) {
                 return Reference.NULL_REFERENCE;
             }
-            return new Reference(this.f93bb, this.end + (i * this.byteWidth), this.byteWidth, 1, this.elemType);
+            return new Reference(this.bb, this.end + (i * this.byteWidth), this.byteWidth, 1, this.elemType);
         }
     }
 
@@ -825,7 +818,7 @@ public class FlexBuffers {
             TypedVector typedVector = this.vec;
             int i2 = typedVector.end + (i * typedVector.byteWidth);
             TypedVector typedVector2 = this.vec;
-            ReadBuf readBuf = typedVector2.f93bb;
+            ReadBuf readBuf = typedVector2.bb;
             return new Key(readBuf, FlexBuffers.indirect(readBuf, i2, typedVector2.byteWidth), 1);
         }
 
@@ -835,7 +828,7 @@ public class FlexBuffers {
 
         public String toString() {
             StringBuilder sb = new StringBuilder();
-            sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+            sb.append('[');
             for (int i = 0; i < this.vec.size(); i++) {
                 this.vec.get(i).toString(sb);
                 if (i != this.vec.size() - 1) {

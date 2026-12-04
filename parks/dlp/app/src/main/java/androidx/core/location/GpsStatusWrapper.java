@@ -5,7 +5,7 @@ import android.location.GpsStatus;
 import androidx.core.util.Preconditions;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class GpsStatusWrapper extends GnssStatusCompat {
     private Iterator mCachedIterator;
     private int mCachedIteratorPosition;

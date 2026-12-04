@@ -1,6 +1,6 @@
 package io.reactivex.internal.subscriptions;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import io.reactivex.exceptions.ProtocolViolationException;
 import io.reactivex.internal.functions.ObjectHelper;
 import io.reactivex.internal.util.BackpressureHelper;
@@ -9,7 +9,7 @@ import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Subscription;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public enum SubscriptionHelper implements Subscription {
     CANCELLED;
 
@@ -61,7 +61,7 @@ public enum SubscriptionHelper implements Subscription {
                 subscription.cancel();
                 return false;
             }
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(atomicReference, subscription2, subscription));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(atomicReference, subscription2, subscription));
         if (subscription2 == null) {
             return true;
         }
@@ -71,7 +71,7 @@ public enum SubscriptionHelper implements Subscription {
 
     public static boolean setOnce(AtomicReference<Subscription> atomicReference, Subscription subscription) {
         ObjectHelper.requireNonNull(subscription, "s is null");
-        if (PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(atomicReference, null, subscription)) {
+        if (PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(atomicReference, (Object) null, subscription)) {
             return true;
         }
         subscription.cancel();
@@ -93,7 +93,7 @@ public enum SubscriptionHelper implements Subscription {
                 subscription.cancel();
                 return false;
             }
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(atomicReference, subscription2, subscription));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(atomicReference, subscription2, subscription));
         return true;
     }
 

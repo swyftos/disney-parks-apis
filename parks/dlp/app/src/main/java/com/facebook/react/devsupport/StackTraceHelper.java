@@ -9,6 +9,7 @@ import com.facebook.react.bridge.ReadableType;
 import com.facebook.react.common.MapBuilder;
 import com.facebook.react.devsupport.interfaces.StackFrame;
 import com.facebook.react.interfaces.exceptionmanager.ReactJsExceptionHandler;
+import com.facebook.react.views.textinput.ReactEditTextInputConnectionWrapper;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
@@ -18,7 +19,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class StackTraceHelper {
     public static final String COLUMN_KEY = "column";
     public static final String COMPONENT_STACK_KEY = "componentStack";
@@ -97,7 +98,7 @@ public class StackTraceHelper {
 
         @Override // com.facebook.react.devsupport.interfaces.StackFrame
         public JSONObject toJSON() {
-            return new JSONObject(MapBuilder.m1377of("file", getFile(), "methodName", getMethod(), "lineNumber", Integer.valueOf(getLine()), "column", Integer.valueOf(getColumn()), "collapse", Boolean.valueOf(isCollapsed())));
+            return new JSONObject(MapBuilder.of("file", getFile(), "methodName", getMethod(), "lineNumber", Integer.valueOf(getLine()), "column", Integer.valueOf(getColumn()), "collapse", Boolean.valueOf(isCollapsed())));
         }
     }
 
@@ -132,7 +133,7 @@ public class StackTraceHelper {
     }
 
     public static StackFrame[] convertJsStackTrace(String str) {
-        String[] strArrSplit = str.split("\n");
+        String[] strArrSplit = str.split(ReactEditTextInputConnectionWrapper.NEWLINE_RAW_VALUE);
         StackFrame[] stackFrameArr = new StackFrame[strArrSplit.length];
         for (int i = 0; i < strArrSplit.length; i++) {
             Matcher matcher = STACK_FRAME_PATTERN1.matcher(strArrSplit[i]);
@@ -177,13 +178,13 @@ public class StackTraceHelper {
     public static String formatStackTrace(String str, StackFrame[] stackFrameArr) {
         StringBuilder sb = new StringBuilder();
         sb.append(str);
-        sb.append("\n");
+        sb.append(ReactEditTextInputConnectionWrapper.NEWLINE_RAW_VALUE);
         for (StackFrame stackFrame : stackFrameArr) {
             sb.append(stackFrame.getMethod());
-            sb.append("\n");
+            sb.append(ReactEditTextInputConnectionWrapper.NEWLINE_RAW_VALUE);
             sb.append("    ");
             sb.append(formatFrameSource(stackFrame));
-            sb.append("\n");
+            sb.append(ReactEditTextInputConnectionWrapper.NEWLINE_RAW_VALUE);
         }
         return sb.toString();
     }
@@ -204,17 +205,17 @@ public class StackTraceHelper {
             arrayList.add(javaOnlyMap);
         }
         JavaOnlyMap javaOnlyMap2 = new JavaOnlyMap();
-        javaOnlyMap2.putString("message", processedError.getMessage());
+        javaOnlyMap2.putString(MESSAGE_KEY, processedError.getMessage());
         if (processedError.getOriginalMessage() != null) {
             javaOnlyMap2.putString(ORIGINAL_MESSAGE_KEY, processedError.getOriginalMessage());
         }
         if (processedError.getName() != null) {
-            javaOnlyMap2.putString("name", processedError.getName());
+            javaOnlyMap2.putString(NAME_KEY, processedError.getName());
         }
         if (processedError.getComponentStack() != null) {
             javaOnlyMap2.putString(COMPONENT_STACK_KEY, processedError.getComponentStack());
         }
-        javaOnlyMap2.putArray("stack", JavaOnlyArray.from(arrayList));
+        javaOnlyMap2.putArray(STACK_KEY, JavaOnlyArray.from(arrayList));
         javaOnlyMap2.putInt("id", processedError.getId());
         javaOnlyMap2.putBoolean(IS_FATAL_KEY, processedError.isFatal());
         javaOnlyMap2.putMap("extraData", processedError.getExtraData());

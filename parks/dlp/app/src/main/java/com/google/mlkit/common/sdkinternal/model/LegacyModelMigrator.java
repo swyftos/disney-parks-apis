@@ -12,7 +12,7 @@ import com.google.mlkit.common.sdkinternal.MLTaskExecutor;
 import java.io.File;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @KeepForSdk
 public abstract class LegacyModelMigrator {
 
@@ -107,6 +107,6 @@ public abstract class LegacyModelMigrator {
             }
             deleteIfEmpty(legacyRootDir);
         }
-        this.zza.setResult(null);
+        this.zza.setResult((Object) null);
     }
 }

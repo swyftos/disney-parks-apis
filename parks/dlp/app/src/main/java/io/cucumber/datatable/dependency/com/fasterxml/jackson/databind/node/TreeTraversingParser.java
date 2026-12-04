@@ -16,7 +16,7 @@ import java.io.OutputStream;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class TreeTraversingParser extends ParserMinimalBase {
     protected boolean _closed;
     protected JsonToken _nextToken;
@@ -161,12 +161,12 @@ public class TreeTraversingParser extends ParserMinimalBase {
 
     @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonParser
     public JsonLocation getTokenLocation() {
-        return JsonLocation.f3802NA;
+        return JsonLocation.NA;
     }
 
     @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonParser
     public JsonLocation getCurrentLocation() {
-        return JsonLocation.f3802NA;
+        return JsonLocation.NA;
     }
 
     @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.core.base.ParserMinimalBase, io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonParser
@@ -175,7 +175,7 @@ public class TreeTraversingParser extends ParserMinimalBase {
         if (this._closed) {
             return null;
         }
-        int i = C67101.$SwitchMap$com$fasterxml$jackson$core$JsonToken[this._currToken.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$fasterxml$jackson$core$JsonToken[this._currToken.ordinal()];
         if (i == 1) {
             return this._nodeCursor.getCurrentName();
         }
@@ -195,8 +195,8 @@ public class TreeTraversingParser extends ParserMinimalBase {
         return jsonToken.asString();
     }
 
-    /* JADX INFO: renamed from: io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.node.TreeTraversingParser$1 */
-    static /* synthetic */ class C67101 {
+    /* JADX INFO: renamed from: io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.node.TreeTraversingParser$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$fasterxml$jackson$core$JsonToken;
 
         static {

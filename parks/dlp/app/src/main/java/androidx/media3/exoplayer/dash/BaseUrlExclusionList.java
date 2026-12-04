@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class BaseUrlExclusionList {
     private final Map excludedPriorities;
@@ -48,7 +48,7 @@ public final class BaseUrlExclusionList {
     public BaseUrl selectBaseUrl(List<BaseUrl> list) {
         List listApplyExclusions = applyExclusions(list);
         if (listApplyExclusions.size() < 2) {
-            return (BaseUrl) Iterables.getFirst(listApplyExclusions, null);
+            return (BaseUrl) Iterables.getFirst(listApplyExclusions, (Object) null);
         }
         Collections.sort(listApplyExclusions, new Comparator() { // from class: androidx.media3.exoplayer.dash.BaseUrlExclusionList$$ExternalSyntheticLambda0
             @Override // java.util.Comparator

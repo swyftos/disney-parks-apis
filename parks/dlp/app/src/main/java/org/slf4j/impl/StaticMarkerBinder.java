@@ -4,7 +4,7 @@ import org.slf4j.IMarkerFactory;
 import org.slf4j.helpers.BasicMarkerFactory;
 import org.slf4j.spi.MarkerFactoryBinder;
 
-/* JADX INFO: loaded from: classes7.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class StaticMarkerBinder implements MarkerFactoryBinder {
     public static final StaticMarkerBinder SINGLETON = new StaticMarkerBinder();
     final IMarkerFactory markerFactory = new BasicMarkerFactory();

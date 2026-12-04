@@ -1,8 +1,6 @@
 package org.apache.commons.lang3.arch;
 
-import com.facebook.soloader.MinElf;
-
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class Processor {
     private final Arch arch;
     private final Type type;
@@ -25,7 +23,7 @@ public class Processor {
 
     public enum Type {
         AARCH_64("AArch64"),
-        X86(MinElf.ISA.X86),
+        X86("x86"),
         IA_64("IA-64"),
         PPC("PPC"),
         RISC_V("RISC-V"),

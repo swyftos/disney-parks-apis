@@ -12,12 +12,11 @@ import com.facebook.imagepipeline.decoder.ProgressiveJpegConfig;
 import com.facebook.imagepipeline.image.EncodedImage;
 import com.facebook.imagepipeline.systrace.FrescoSystrace;
 import com.facebook.infer.annotation.Nullsafe;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
 import java.io.InputStream;
 import java.util.Map;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class NetworkFetchProducer implements Producer<EncodedImage> {
     public static final String INTERMEDIATE_RESULT_PRODUCER_EVENT = "intermediate_result";
@@ -111,26 +110,26 @@ public class NetworkFetchProducer implements Producer<EncodedImage> {
         ProducerListener2 listener = fetchState.getListener();
         listener.onProducerFinishWithSuccess(fetchState.getContext(), PRODUCER_NAME, extraMap);
         listener.onUltimateProducerReached(fetchState.getContext(), PRODUCER_NAME, true);
-        fetchState.getContext().putOriginExtra(TCEventPropertiesNames.TCN_NETWORK);
+        fetchState.getContext().putOriginExtra("network");
         notifyConsumer(pooledByteBufferOutputStream, fetchState.getOnNewResultStatusFlags() | 1, fetchState.getResponseBytesRange(), fetchState.getConsumer(), fetchState.getContext());
     }
 
     protected static void notifyConsumer(PooledByteBufferOutputStream pooledByteBufferOutputStream, int i, @Nullable BytesRange bytesRange, Consumer<EncodedImage> consumer, ProducerContext producerContext) throws Throwable {
-        CloseableReference closeableReferenceM1345of = CloseableReference.m1345of(pooledByteBufferOutputStream.toByteBuffer());
+        CloseableReference closeableReferenceOf = CloseableReference.of(pooledByteBufferOutputStream.toByteBuffer());
         EncodedImage encodedImage = null;
         try {
-            EncodedImage encodedImage2 = new EncodedImage((CloseableReference<PooledByteBuffer>) closeableReferenceM1345of);
+            EncodedImage encodedImage2 = new EncodedImage((CloseableReference<PooledByteBuffer>) closeableReferenceOf);
             try {
                 encodedImage2.setBytesRange(bytesRange);
                 encodedImage2.parseMetaData();
                 consumer.onNewResult(encodedImage2, i);
                 EncodedImage.closeSafely(encodedImage2);
-                CloseableReference.closeSafely((CloseableReference<?>) closeableReferenceM1345of);
+                CloseableReference.closeSafely((CloseableReference<?>) closeableReferenceOf);
             } catch (Throwable th) {
                 th = th;
                 encodedImage = encodedImage2;
                 EncodedImage.closeSafely(encodedImage);
-                CloseableReference.closeSafely((CloseableReference<?>) closeableReferenceM1345of);
+                CloseableReference.closeSafely((CloseableReference<?>) closeableReferenceOf);
                 throw th;
             }
         } catch (Throwable th2) {
@@ -142,7 +141,7 @@ public class NetworkFetchProducer implements Producer<EncodedImage> {
     public void onFailure(FetchState fetchState, Throwable th) {
         fetchState.getListener().onProducerFinishWithFailure(fetchState.getContext(), PRODUCER_NAME, th, null);
         fetchState.getListener().onUltimateProducerReached(fetchState.getContext(), PRODUCER_NAME, false);
-        fetchState.getContext().putOriginExtra(TCEventPropertiesNames.TCN_NETWORK);
+        fetchState.getContext().putOriginExtra("network");
         fetchState.getConsumer().onFailure(th);
     }
 

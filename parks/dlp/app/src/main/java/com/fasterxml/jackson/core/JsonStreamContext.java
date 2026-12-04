@@ -1,11 +1,8 @@
 package com.fasterxml.jackson.core;
 
-import ch.qos.logback.classic.spi.CallerData;
-import com.fasterxml.jackson.core.p028io.CharTypes;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-import org.slf4j.Logger;
+import com.fasterxml.jackson.core.io.CharTypes;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class JsonStreamContext {
     protected static final int TYPE_ARRAY = 1;
     protected static final int TYPE_OBJECT = 2;
@@ -53,7 +50,7 @@ public abstract class JsonStreamContext {
     public final String getTypeDesc() {
         int i = this._type;
         if (i == 0) {
-            return Logger.ROOT_LOGGER_NAME;
+            return "ROOT";
         }
         if (i == 1) {
             return "ARRAY";
@@ -61,7 +58,7 @@ public abstract class JsonStreamContext {
         if (i == 2) {
             return "OBJECT";
         }
-        return CallerData.f188NA;
+        return "?";
     }
 
     public String typeDesc() {
@@ -75,7 +72,7 @@ public abstract class JsonStreamContext {
         if (i == 2) {
             return "Object";
         }
-        return CallerData.f188NA;
+        return "?";
     }
 
     public final int getEntryCount() {
@@ -118,7 +115,7 @@ public abstract class JsonStreamContext {
     }
 
     public JsonLocation getStartLocation(Object obj) {
-        return JsonLocation.f3407NA;
+        return JsonLocation.NA;
     }
 
     public String toString() {
@@ -127,16 +124,16 @@ public abstract class JsonStreamContext {
         if (i == 0) {
             sb.append("/");
         } else if (i == 1) {
-            sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+            sb.append('[');
             sb.append(getCurrentIndex());
-            sb.append(AbstractJsonLexerKt.END_LIST);
+            sb.append(']');
         } else {
             sb.append('{');
             String currentName = getCurrentName();
             if (currentName != null) {
-                sb.append('\"');
+                sb.append(JsonFactory.DEFAULT_QUOTE_CHAR);
                 CharTypes.appendQuoted(sb, currentName);
-                sb.append('\"');
+                sb.append(JsonFactory.DEFAULT_QUOTE_CHAR);
             } else {
                 sb.append('?');
             }

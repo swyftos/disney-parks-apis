@@ -3,7 +3,6 @@ package com.facebook.drawee.view;
 import android.content.Context;
 import android.graphics.drawable.Drawable;
 import android.view.MotionEvent;
-import com.contentsquare.android.core.utils.UriBuilder;
 import com.facebook.common.internal.Objects;
 import com.facebook.common.internal.Preconditions;
 import com.facebook.common.logging.FLog;
@@ -15,7 +14,7 @@ import com.facebook.drawee.interfaces.DraweeHierarchy;
 import com.facebook.infer.annotation.Nullsafe;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class DraweeHolder<DH extends DraweeHierarchy> implements VisibilityCallback {
     private DraweeHierarchy mHierarchy;
@@ -78,7 +77,7 @@ public class DraweeHolder<DH extends DraweeHierarchy> implements VisibilityCallb
         if (this.mIsControllerAttached) {
             return;
         }
-        FLog.m1329w((Class<?>) DraweeEventTracker.class, "%x: Draw requested for a non-attached controller %x. %s", Integer.valueOf(System.identityHashCode(this)), Integer.valueOf(System.identityHashCode(this.mController)), toString());
+        FLog.w((Class<?>) DraweeEventTracker.class, "%x: Draw requested for a non-attached controller %x. %s", Integer.valueOf(System.identityHashCode(this)), Integer.valueOf(System.identityHashCode(this.mController)), toString());
         this.mIsHolderAttached = true;
         this.mIsVisible = true;
         attachOrDetachController();
@@ -193,6 +192,6 @@ public class DraweeHolder<DH extends DraweeHierarchy> implements VisibilityCallb
     }
 
     public String toString() {
-        return Objects.toStringHelper(this).add("controllerAttached", this.mIsControllerAttached).add("holderAttached", this.mIsHolderAttached).add("drawableVisible", this.mIsVisible).add(UriBuilder.ANALYTICS_EVENT_ENDPOINT, this.mEventTracker.toString()).toString();
+        return Objects.toStringHelper(this).add("controllerAttached", this.mIsControllerAttached).add("holderAttached", this.mIsHolderAttached).add("drawableVisible", this.mIsVisible).add("events", this.mEventTracker.toString()).toString();
     }
 }

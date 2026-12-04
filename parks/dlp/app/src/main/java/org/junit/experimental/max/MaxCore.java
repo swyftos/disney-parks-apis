@@ -18,7 +18,7 @@ import org.junit.runner.Runner;
 import org.junit.runners.Suite;
 import org.junit.runners.model.InitializationError;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class MaxCore {
     private final MaxHistory history;
 
@@ -64,13 +64,12 @@ public class MaxCore {
             arrayList.add(buildRunner((Description) it.next()));
         }
         return new Request() { // from class: org.junit.experimental.max.MaxCore.1
-            @Override // org.junit.runner.Request
             public Runner getRunner() {
                 try {
                     return new Suite(null, arrayList) { // from class: org.junit.experimental.max.MaxCore.1.1
                     };
                 } catch (InitializationError e) {
-                    return new ErrorReportingRunner((Class<?>) null, e);
+                    return new ErrorReportingRunner((Class) null, e);
                 }
             }
         };
@@ -81,9 +80,9 @@ public class MaxCore {
             return Suite.emptySuite();
         }
         if (description.toString().startsWith("malformed JUnit 3 test class: ")) {
-            return new JUnit38ClassRunner(new TestSuite((Class<?>) getMalformedTestClass(description)));
+            return new JUnit38ClassRunner(new TestSuite(getMalformedTestClass(description)));
         }
-        Class<?> testClass = description.getTestClass();
+        Class testClass = description.getTestClass();
         if (testClass == null) {
             throw new RuntimeException("Can't build a runner from description [" + description + "]");
         }
@@ -121,9 +120,9 @@ public class MaxCore {
             list.add(description2);
             return;
         }
-        Iterator<Description> it = description2.getChildren().iterator();
+        Iterator it = description2.getChildren().iterator();
         while (it.hasNext()) {
-            findLeaves(description2, it.next(), list);
+            findLeaves(description2, (Description) it.next(), list);
         }
     }
 }

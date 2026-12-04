@@ -2,9 +2,8 @@ package com.fasterxml.jackson.databind.type;
 
 import com.fasterxml.jackson.databind.JavaType;
 import java.lang.reflect.Array;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class ArrayType extends TypeBase {
     private static final long serialVersionUID = 1;
     protected final JavaType _componentType;
@@ -116,13 +115,13 @@ public final class ArrayType extends TypeBase {
 
     @Override // com.fasterxml.jackson.databind.type.TypeBase, com.fasterxml.jackson.databind.JavaType
     public StringBuilder getGenericSignature(StringBuilder sb) {
-        sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+        sb.append('[');
         return this._componentType.getGenericSignature(sb);
     }
 
     @Override // com.fasterxml.jackson.databind.type.TypeBase, com.fasterxml.jackson.databind.JavaType
     public StringBuilder getErasedSignature(StringBuilder sb) {
-        sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+        sb.append('[');
         return this._componentType.getErasedSignature(sb);
     }
 

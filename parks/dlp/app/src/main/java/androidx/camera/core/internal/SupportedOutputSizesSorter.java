@@ -17,7 +17,6 @@ import androidx.camera.core.resolutionselector.AspectRatioStrategy;
 import androidx.camera.core.resolutionselector.ResolutionFilter;
 import androidx.camera.core.resolutionselector.ResolutionSelector;
 import androidx.camera.core.resolutionselector.ResolutionStrategy;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -27,7 +26,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class SupportedOutputSizesSorter {
     private final CameraInfoInternal mCameraInfoInternal;
     private final Rational mFullFovRatio;
@@ -129,7 +128,7 @@ public class SupportedOutputSizesSorter {
         ArrayList arrayList = new ArrayList(sizeListByFormat);
         Collections.sort(arrayList, new CompareSizesByArea(true));
         if (arrayList.isEmpty()) {
-            Logger.m34w("SupportedOutputSizesCollector", "The retrieved supported resolutions from camera info internal is empty. Format is " + i + InstructionFileId.DOT);
+            Logger.w("SupportedOutputSizesCollector", "The retrieved supported resolutions from camera info internal is empty. Format is " + i + ".");
         }
         return arrayList;
     }
@@ -291,7 +290,7 @@ public class SupportedOutputSizesSorter {
                 }
                 return AspectRatioUtil.ASPECT_RATIO_9_16;
             }
-            Logger.m30e("SupportedOutputSizesCollector", "Undefined target aspect ratio: " + i);
+            Logger.e("SupportedOutputSizesCollector", "Undefined target aspect ratio: " + i);
         }
         return null;
     }

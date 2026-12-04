@@ -10,9 +10,9 @@ import android.renderscript.RenderScript;
 import android.renderscript.ScriptIntrinsicBlur;
 import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.deser.std.StdKeyDeserializer;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @Deprecated
 public class RenderScriptBlur implements BlurAlgorithm {
     private final ScriptIntrinsicBlur blurScript;
@@ -32,7 +32,7 @@ public class RenderScriptBlur implements BlurAlgorithm {
         return 6.0f;
     }
 
-    @RequiresApi(api = 17)
+    @RequiresApi(api = StdKeyDeserializer.TYPE_BYTE_ARRAY)
     public RenderScriptBlur(@NonNull Context context) {
         RenderScript renderScriptCreate = RenderScript.create(context);
         this.renderScript = renderScriptCreate;
@@ -44,7 +44,7 @@ public class RenderScriptBlur implements BlurAlgorithm {
     }
 
     @Override // eightbitlab.com.blurview.BlurAlgorithm
-    @RequiresApi(api = 17)
+    @RequiresApi(api = StdKeyDeserializer.TYPE_BYTE_ARRAY)
     public Bitmap blur(@NonNull Bitmap bitmap, float f) {
         Allocation allocationCreateFromBitmap = Allocation.createFromBitmap(this.renderScript, bitmap);
         if (!canReuseAllocation(bitmap)) {
@@ -82,6 +82,6 @@ public class RenderScriptBlur implements BlurAlgorithm {
 
     @Override // eightbitlab.com.blurview.BlurAlgorithm
     public void render(@NonNull Canvas canvas, @NonNull Bitmap bitmap) {
-        canvas.drawBitmap(bitmap, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, this.paint);
+        canvas.drawBitmap(bitmap, 0.0f, 0.0f, this.paint);
     }
 }

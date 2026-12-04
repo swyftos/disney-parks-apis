@@ -1,7 +1,6 @@
 package com.google.firebase.encoders.json;
 
 import androidx.annotation.NonNull;
-import com.amazonaws.util.DateUtils;
 import com.google.firebase.encoders.DataEncoder;
 import com.google.firebase.encoders.EncodingException;
 import com.google.firebase.encoders.ObjectEncoder;
@@ -21,7 +20,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.TimeZone;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class JsonDataEncoderBuilder implements EncoderConfig<JsonDataEncoderBuilder> {
     private static final ObjectEncoder DEFAULT_FALLBACK_ENCODER = JsonDataEncoderBuilder$$Lambda$1.instance;
     private static final ValueEncoder STRING_ENCODER = JsonDataEncoderBuilder$$Lambda$4.instance;
@@ -43,7 +42,7 @@ public final class JsonDataEncoderBuilder implements EncoderConfig<JsonDataEncod
         }
 
         static {
-            SimpleDateFormat simpleDateFormat = new SimpleDateFormat(DateUtils.ISO8601_DATE_PATTERN, Locale.US);
+            SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US);
             rfc339 = simpleDateFormat;
             simpleDateFormat.setTimeZone(TimeZone.getTimeZone("UTC"));
         }
@@ -52,6 +51,10 @@ public final class JsonDataEncoderBuilder implements EncoderConfig<JsonDataEncod
         public void encode(Date date, ValueEncoderContext valueEncoderContext) throws IOException {
             valueEncoderContext.add(rfc339.format(date));
         }
+    }
+
+    static /* synthetic */ void lambda$static$2(Boolean bool, ValueEncoderContext valueEncoderContext) throws IOException {
+        valueEncoderContext.add(bool.booleanValue());
     }
 
     public JsonDataEncoderBuilder() {

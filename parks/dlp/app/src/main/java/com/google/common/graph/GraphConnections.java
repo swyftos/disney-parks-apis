@@ -3,7 +3,7 @@ package com.google.common.graph;
 import java.util.Iterator;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 interface GraphConnections {
     void addPredecessor(Object obj, Object obj2);
 

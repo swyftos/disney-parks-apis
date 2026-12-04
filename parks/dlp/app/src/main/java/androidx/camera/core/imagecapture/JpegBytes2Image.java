@@ -11,7 +11,7 @@ import androidx.camera.core.processing.Operation;
 import androidx.camera.core.processing.Packet;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class JpegBytes2Image implements Operation<Packet<byte[]>, Packet<ImageProxy>> {
     @Override // androidx.camera.core.processing.Operation
     @NonNull
@@ -22,6 +22,6 @@ public class JpegBytes2Image implements Operation<Packet<byte[]>, Packet<ImagePr
         Objects.requireNonNull(imageProxyConvertJpegBytesToImage);
         Exif exif = packet.getExif();
         Objects.requireNonNull(exif);
-        return Packet.m57of(imageProxyConvertJpegBytesToImage, exif, packet.getCropRect(), packet.getRotationDegrees(), packet.getSensorToBufferTransform(), packet.getCameraCaptureResult());
+        return Packet.of(imageProxyConvertJpegBytesToImage, exif, packet.getCropRect(), packet.getRotationDegrees(), packet.getSensorToBufferTransform(), packet.getCameraCaptureResult());
     }
 }

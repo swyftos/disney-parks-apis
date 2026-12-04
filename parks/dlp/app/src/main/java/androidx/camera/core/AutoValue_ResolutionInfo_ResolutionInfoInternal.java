@@ -3,7 +3,7 @@ package androidx.camera.core;
 import android.graphics.Rect;
 import android.util.Size;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class AutoValue_ResolutionInfo_ResolutionInfoInternal extends ResolutionInfo.ResolutionInfoInternal {
     private final Rect cropRect;
     private final Size resolution;

@@ -10,7 +10,7 @@ import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.TypeIntrinsics;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class DeepRecursiveScopeImpl extends DeepRecursiveScope implements Continuation {
     private Continuation cont;
     private Function3 function;
@@ -96,7 +96,7 @@ final class DeepRecursiveScopeImpl extends DeepRecursiveScope implements Continu
             Object obj = this.result;
             Continuation continuation = this.cont;
             if (continuation != null) {
-                if (!Result.m5279equalsimpl0(DeepRecursiveKt.UNDEFINED_RESULT, obj)) {
+                if (!Result.m218equalsimpl0(DeepRecursiveKt.UNDEFINED_RESULT, obj)) {
                     this.result = DeepRecursiveKt.UNDEFINED_RESULT;
                     continuation.resumeWith(obj);
                 } else {
@@ -105,11 +105,11 @@ final class DeepRecursiveScopeImpl extends DeepRecursiveScope implements Continu
                         Object obj2 = this.value;
                         Object objWrapWithContinuationImpl = !(function3 instanceof BaseContinuationImpl) ? IntrinsicsKt.wrapWithContinuationImpl(function3, this, obj2, continuation) : ((Function3) TypeIntrinsics.beforeCheckcastToFunctionOfArity(function3, 3)).invoke(this, obj2, continuation);
                         if (objWrapWithContinuationImpl != IntrinsicsKt.getCOROUTINE_SUSPENDED()) {
-                            continuation.resumeWith(Result.m5277constructorimpl(objWrapWithContinuationImpl));
+                            continuation.resumeWith(Result.m216constructorimpl(objWrapWithContinuationImpl));
                         }
                     } catch (Throwable th) {
                         Result.Companion companion = Result.INSTANCE;
-                        continuation.resumeWith(Result.m5277constructorimpl(ResultKt.createFailure(th)));
+                        continuation.resumeWith(Result.m216constructorimpl(ResultKt.createFailure(th)));
                     }
                 }
             } else {

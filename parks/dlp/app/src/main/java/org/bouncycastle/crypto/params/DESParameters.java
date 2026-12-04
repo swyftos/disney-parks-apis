@@ -1,11 +1,9 @@
 package org.bouncycastle.crypto.params;
 
-import com.google.common.base.Ascii;
-
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class DESParameters extends KeyParameter {
     public static final int DES_KEY_LENGTH = 8;
-    private static byte[] DES_weak_keys = {1, 1, 1, 1, 1, 1, 1, 1, Ascii.f3534US, Ascii.f3534US, Ascii.f3534US, Ascii.f3534US, Ascii.f3532SO, Ascii.f3532SO, Ascii.f3532SO, Ascii.f3532SO, -32, -32, -32, -32, -15, -15, -15, -15, -2, -2, -2, -2, -2, -2, -2, -2, 1, -2, 1, -2, 1, -2, 1, -2, Ascii.f3534US, -32, Ascii.f3534US, -32, Ascii.f3532SO, -15, Ascii.f3532SO, -15, 1, -32, 1, -32, 1, -15, 1, -15, Ascii.f3534US, -2, Ascii.f3534US, -2, Ascii.f3532SO, -2, Ascii.f3532SO, -2, 1, Ascii.f3534US, 1, Ascii.f3534US, 1, Ascii.f3532SO, 1, Ascii.f3532SO, -32, -2, -32, -2, -15, -2, -15, -2, -2, 1, -2, 1, -2, 1, -2, 1, -32, Ascii.f3534US, -32, Ascii.f3534US, -15, Ascii.f3532SO, -15, Ascii.f3532SO, -32, 1, -32, 1, -15, 1, -15, 1, -2, Ascii.f3534US, -2, Ascii.f3534US, -2, Ascii.f3532SO, -2, Ascii.f3532SO, Ascii.f3534US, 1, Ascii.f3534US, 1, Ascii.f3532SO, 1, Ascii.f3532SO, 1, -2, -32, -2, -32, -2, -15, -2, -15};
+    private static byte[] DES_weak_keys = {1, 1, 1, 1, 1, 1, 1, 1, 31, 31, 31, 31, 14, 14, 14, 14, -32, -32, -32, -32, -15, -15, -15, -15, -2, -2, -2, -2, -2, -2, -2, -2, 1, -2, 1, -2, 1, -2, 1, -2, 31, -32, 31, -32, 14, -15, 14, -15, 1, -32, 1, -32, 1, -15, 1, -15, 31, -2, 31, -2, 14, -2, 14, -2, 1, 31, 1, 31, 1, 14, 1, 14, -32, -2, -32, -2, -15, -2, -15, -2, -2, 1, -2, 1, -2, 1, -2, 1, -32, 31, -32, 31, -15, 14, -15, 14, -32, 1, -32, 1, -15, 1, -15, 1, -2, 31, -2, 31, -2, 14, -2, 14, 31, 1, 31, 1, 14, 1, 14, 1, -2, -32, -2, -32, -2, -15, -2, -15};
 
     public DESParameters(byte[] bArr) {
         super(bArr);

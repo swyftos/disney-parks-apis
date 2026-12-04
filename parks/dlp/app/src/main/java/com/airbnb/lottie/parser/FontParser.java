@@ -4,9 +4,9 @@ import com.airbnb.lottie.model.Font;
 import com.airbnb.lottie.parser.moshi.JsonReader;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 abstract class FontParser {
-    private static final JsonReader.Options NAMES = JsonReader.Options.m434of("fFamily", "fName", "fStyle", "ascent");
+    private static final JsonReader.Options NAMES = JsonReader.Options.of("fFamily", "fName", "fStyle", "ascent");
 
     static Font parse(JsonReader jsonReader) throws IOException {
         jsonReader.beginObject();

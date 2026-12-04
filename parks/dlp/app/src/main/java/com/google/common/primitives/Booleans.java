@@ -1,6 +1,5 @@
 package com.google.common.primitives;
 
-import androidx.constraintlayout.core.motion.utils.TypedValues;
 import com.google.common.annotations.GwtCompatible;
 import com.google.common.base.Preconditions;
 import java.io.Serializable;
@@ -11,9 +10,8 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.RandomAccess;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible
 public final class Booleans {
     public static int compare(boolean z, boolean z2) {
@@ -84,7 +82,7 @@ public final class Booleans {
 
     public static int indexOf(boolean[] zArr, boolean[] zArr2) {
         Preconditions.checkNotNull(zArr, "array");
-        Preconditions.checkNotNull(zArr2, TypedValues.AttributesType.S_TARGET);
+        Preconditions.checkNotNull(zArr2, "target");
         if (zArr2.length == 0) {
             return 0;
         }
@@ -307,7 +305,7 @@ public final class Booleans {
                 if (i < this.end) {
                     sb.append(this.array[i] ? ", true" : ", false");
                 } else {
-                    sb.append(AbstractJsonLexerKt.END_LIST);
+                    sb.append(']');
                     return sb.toString();
                 }
             }

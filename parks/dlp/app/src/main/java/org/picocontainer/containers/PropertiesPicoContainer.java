@@ -6,7 +6,7 @@ import org.picocontainer.MutablePicoContainer;
 import org.picocontainer.Parameter;
 import org.picocontainer.PicoContainer;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class PropertiesPicoContainer extends AbstractDelegatingPicoContainer {
     public PropertiesPicoContainer(Properties properties, PicoContainer picoContainer) {
         super(new DefaultPicoContainer(picoContainer));

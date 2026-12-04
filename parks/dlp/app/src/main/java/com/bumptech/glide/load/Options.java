@@ -3,16 +3,16 @@ package com.bumptech.glide.load;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.collection.ArrayMap;
-import androidx.collection.SimpleArrayMap;
+import ch.qos.logback.core.CoreConstants;
 import com.bumptech.glide.util.CachedHashCodeArrayMap;
 import java.security.MessageDigest;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class Options implements Key {
     private final ArrayMap values = new CachedHashCodeArrayMap();
 
     public void putAll(@NonNull Options options) {
-        this.values.putAll((SimpleArrayMap) options.values);
+        this.values.putAll(options.values);
     }
 
     @NonNull
@@ -44,16 +44,15 @@ public final class Options implements Key {
         return this.values.hashCode();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @Override // com.bumptech.glide.load.Key
     public void updateDiskCacheKey(@NonNull MessageDigest messageDigest) {
-        for (int i = 0; i < this.values.getSize(); i++) {
+        for (int i = 0; i < this.values.size(); i++) {
             updateDiskCacheKey((Option) this.values.keyAt(i), this.values.valueAt(i), messageDigest);
         }
     }
 
     public String toString() {
-        return "Options{values=" + this.values + '}';
+        return "Options{values=" + this.values + CoreConstants.CURLY_RIGHT;
     }
 
     private static void updateDiskCacheKey(Option option, Object obj, MessageDigest messageDigest) {

@@ -1,6 +1,5 @@
 package org.bouncycastle.openpgp;
 
-import com.amazonaws.services.p017s3.internal.crypto.JceEncryptionConstants;
 import java.io.BufferedInputStream;
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -13,15 +12,17 @@ import java.util.Date;
 import org.apache.commons.codec.digest.MessageDigestAlgorithms;
 import org.bouncycastle.asn1.ASN1Integer;
 import org.bouncycastle.asn1.ASN1Sequence;
+import org.bouncycastle.asn1.eac.CertificateHolderAuthorization;
 import org.bouncycastle.bcpg.ArmoredInputStream;
 import org.bouncycastle.bcpg.BCPGInputStream;
 import org.bouncycastle.bcpg.HashAlgorithmTags;
 import org.bouncycastle.bcpg.MPInteger;
+import org.bouncycastle.bcpg.sig.RevocationKeyTags;
 import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.encoders.Base64;
 import org.bouncycastle.util.encoders.DecoderException;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class PGPUtil implements HashAlgorithmTags {
     private static String defProvider = "BC";
 
@@ -90,7 +91,7 @@ public class PGPUtil implements HashAlgorithmTags {
         byte[] bArr2 = new byte[8];
         System.arraycopy(bArr, 0, bArr2, 0, 8);
         try {
-            return (Base64.decode(bArr2)[0] & 128) != 0 ? new ArmoredInputStream(inputStream, false) : new ArmoredInputStream(inputStream);
+            return (Base64.decode(bArr2)[0] & RevocationKeyTags.CLASS_DEFAULT) != 0 ? new ArmoredInputStream(inputStream, false) : new ArmoredInputStream(inputStream);
         } catch (DecoderException e) {
             throw new IOException(e.getMessage());
         }
@@ -161,7 +162,7 @@ public class PGPUtil implements HashAlgorithmTags {
             case 7:
             case 8:
             case 9:
-                return JceEncryptionConstants.SYMMETRIC_KEY_ALGORITHM;
+                return "AES";
             case 10:
                 return "Twofish";
             case 11:
@@ -194,7 +195,7 @@ public class PGPUtil implements HashAlgorithmTags {
     }
 
     public static byte[] makeRandomKey(int i, SecureRandom secureRandom) throws PGPException {
-        int i2 = 192;
+        int i2 = CertificateHolderAuthorization.CVCA;
         switch (i) {
             case 1:
             case 3:

@@ -11,9 +11,8 @@ import java.text.DateFormat;
 import java.text.ParseException;
 import java.util.Date;
 import java.util.Locale;
-import kotlin.text.Typography;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class DateFormatTextWatcher extends TextWatcherAdapter {
     private final CalendarConstraints constraints;
     private final DateFormat dateFormat;
@@ -108,7 +107,7 @@ abstract class DateFormatTextWatcher extends TextWatcherAdapter {
     }
 
     private String sanitizeDateString(String str) {
-        return str.replace(' ', Typography.nbsp);
+        return str.replace(' ', (char) 160);
     }
 
     public void runValidation(View view, Runnable runnable) {

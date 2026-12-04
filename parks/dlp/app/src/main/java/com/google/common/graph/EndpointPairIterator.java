@@ -8,21 +8,20 @@ import java.util.Iterator;
 import java.util.Objects;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class EndpointPairIterator extends AbstractIterator {
     private final BaseGraph graph;
     Object node;
     private final Iterator nodeIterator;
     Iterator successorIterator;
 
-    /* JADX INFO: renamed from: of */
-    static EndpointPairIterator m1631of(BaseGraph baseGraph) {
+    static EndpointPairIterator of(BaseGraph baseGraph) {
         return baseGraph.isDirected() ? new Directed(baseGraph) : new Undirected(baseGraph);
     }
 
     private EndpointPairIterator(BaseGraph baseGraph) {
         this.node = null;
-        this.successorIterator = ImmutableSet.m1563of().iterator();
+        this.successorIterator = ImmutableSet.of().iterator();
         this.graph = baseGraph;
         this.nodeIterator = baseGraph.nodes().iterator();
     }

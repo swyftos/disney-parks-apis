@@ -6,11 +6,12 @@ import android.content.pm.PackageManager;
 import android.os.Environment;
 import ch.qos.logback.classic.LoggerContext;
 import ch.qos.logback.core.CoreConstants;
+import com.bumptech.glide.integration.webp.WebpHeaderParser;
 import java.io.File;
 import java.lang.reflect.InvocationTargetException;
 import java.util.Properties;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class AndroidContextUtil {
     private ContextWrapper context;
 
@@ -77,7 +78,7 @@ public class AndroidContextUtil {
         return null;
     }
 
-    @TargetApi(21)
+    @TargetApi(WebpHeaderParser.MAX_WEBP_HEADER_SIZE)
     public String getNoBackupFilesDirectoryPath() {
         ContextWrapper contextWrapper = this.context;
         return contextWrapper != null ? absPath(contextWrapper.getNoBackupFilesDir()) : "";

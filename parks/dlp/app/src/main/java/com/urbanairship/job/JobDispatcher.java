@@ -14,7 +14,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class JobDispatcher {
     static final long RESCHEDULE_RETRY_DELAY_MS = TimeUnit.HOURS.toMillis(1);
@@ -95,7 +95,7 @@ public class JobDispatcher {
             dispatchPending();
             this.scheduler.schedule(this.context, jobInfo, j);
         } catch (SchedulerException e) {
-            UALog.m1746e(e, "Scheduler failed to schedule jobInfo", new Object[0]);
+            UALog.e(e, "Scheduler failed to schedule jobInfo", new Object[0]);
             synchronized (this.pendingJobInfos) {
                 this.pendingJobInfos.add(new Pending(jobInfo, j));
                 schedulePending();
@@ -123,7 +123,7 @@ public class JobDispatcher {
     }
 
     protected void onStartJob(@NonNull final JobInfo jobInfo, final long j, @NonNull final Consumer<JobResult> consumer) {
-        UALog.m1751v("Running job: %s, run attempt: %s", jobInfo, Long.valueOf(j));
+        UALog.v("Running job: %s, run attempt: %s", new Object[]{jobInfo, Long.valueOf(j)});
         long rateLimitDelay = getRateLimitDelay(jobInfo);
         if (rateLimitDelay > 0) {
             consumer.accept(JobResult.FAILURE);
@@ -135,7 +135,6 @@ public class JobDispatcher {
             this.rateLimiter.track(it.next());
         }
         this.jobRunner.run(jobInfo, new Consumer() { // from class: com.urbanairship.job.JobDispatcher$$ExternalSyntheticLambda1
-            @Override // androidx.core.util.Consumer
             public final void accept(Object obj) {
                 this.f$0.lambda$onStartJob$1(jobInfo, j, consumer, (JobResult) obj);
             }
@@ -144,12 +143,12 @@ public class JobDispatcher {
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$onStartJob$1(JobInfo jobInfo, long j, Consumer consumer, JobResult jobResult) {
-        UALog.m1751v("Job finished. Job info: %s, result: %s", jobInfo, jobResult);
+        UALog.v("Job finished. Job info: %s, result: %s", new Object[]{jobInfo, jobResult});
         boolean z = jobResult == JobResult.RETRY;
         boolean z2 = j >= 5;
         boolean z3 = jobInfo.getConflictStrategy() == 1;
         if (z && z2 && !z3) {
-            UALog.m1751v("Job retry limit reached. Rescheduling for a later time. Job info: %s", jobInfo);
+            UALog.v("Job retry limit reached. Rescheduling for a later time. Job info: %s", new Object[]{jobInfo});
             dispatch(jobInfo, RESCHEDULE_RETRY_DELAY_MS);
             consumer.accept(JobResult.FAILURE);
             return;

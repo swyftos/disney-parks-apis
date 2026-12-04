@@ -2,7 +2,7 @@ package com.google.android.datatransport.runtime.dagger.internal;
 
 import javax.inject.Provider;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class SingleCheck<T> implements Provider<T> {
     private static final Object UNINITIALIZED = new Object();
     private volatile Object instance = UNINITIALIZED;
@@ -12,7 +12,6 @@ public final class SingleCheck<T> implements Provider<T> {
         this.provider = provider;
     }
 
-    @Override // javax.inject.Provider
     public T get() {
         T t = (T) this.instance;
         if (t != UNINITIALIZED) {

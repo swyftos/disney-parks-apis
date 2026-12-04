@@ -8,11 +8,12 @@ import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Supplier;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.function.FailableRunnable;
 import org.apache.commons.lang3.function.FailableSupplier;
 import org.apache.commons.lang3.tuple.ImmutablePair;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class StopWatch {
     private final String message;
     private State runningState;
@@ -345,7 +346,7 @@ public class StopWatch {
         if (string.isEmpty()) {
             return splitTime;
         }
-        return string + " " + splitTime;
+        return string + StringUtils.SPACE + splitTime;
     }
 
     public String toString() {
@@ -354,7 +355,7 @@ public class StopWatch {
         if (string.isEmpty()) {
             return time;
         }
-        return string + " " + time;
+        return string + StringUtils.SPACE + time;
     }
 
     public void unsplit() {

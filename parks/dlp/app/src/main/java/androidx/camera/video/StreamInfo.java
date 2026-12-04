@@ -12,13 +12,13 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @AutoValue
 @RestrictTo({RestrictTo.Scope.LIBRARY})
 public abstract class StreamInfo {
-    static final StreamInfo STREAM_INFO_ANY_INACTIVE = m78of(0, StreamState.INACTIVE);
+    static final StreamInfo STREAM_INFO_ANY_INACTIVE = of(0, StreamState.INACTIVE);
     static final Set NON_SURFACE_STREAM_ID = Collections.unmodifiableSet(new HashSet(Arrays.asList(0, -1)));
-    static final Observable ALWAYS_ACTIVE_OBSERVABLE = ConstantObservable.withValue(m78of(0, StreamState.ACTIVE));
+    static final Observable ALWAYS_ACTIVE_OBSERVABLE = ConstantObservable.withValue(of(0, StreamState.ACTIVE));
 
     enum StreamState {
         ACTIVE,
@@ -36,13 +36,11 @@ public abstract class StreamInfo {
     StreamInfo() {
     }
 
-    /* JADX INFO: renamed from: of */
-    static StreamInfo m78of(int i, StreamState streamState) {
+    static StreamInfo of(int i, StreamState streamState) {
         return new AutoValue_StreamInfo(i, streamState, null);
     }
 
-    /* JADX INFO: renamed from: of */
-    static StreamInfo m79of(int i, StreamState streamState, SurfaceRequest.TransformationInfo transformationInfo) {
+    static StreamInfo of(int i, StreamState streamState, SurfaceRequest.TransformationInfo transformationInfo) {
         return new AutoValue_StreamInfo(i, streamState, transformationInfo);
     }
 }

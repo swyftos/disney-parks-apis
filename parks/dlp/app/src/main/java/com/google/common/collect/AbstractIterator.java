@@ -6,7 +6,7 @@ import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.util.NoSuchElementException;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible
 public abstract class AbstractIterator<T> extends UnmodifiableIterator<T> {
     private Object next;
@@ -32,8 +32,8 @@ public abstract class AbstractIterator<T> extends UnmodifiableIterator<T> {
         return null;
     }
 
-    /* JADX INFO: renamed from: com.google.common.collect.AbstractIterator$1 */
-    static /* synthetic */ class C38081 {
+    /* JADX INFO: renamed from: com.google.common.collect.AbstractIterator$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$google$common$collect$AbstractIterator$State;
 
         static {
@@ -53,7 +53,7 @@ public abstract class AbstractIterator<T> extends UnmodifiableIterator<T> {
     @Override // java.util.Iterator
     public final boolean hasNext() {
         Preconditions.checkState(this.state != State.FAILED);
-        int i = C38081.$SwitchMap$com$google$common$collect$AbstractIterator$State[this.state.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$google$common$collect$AbstractIterator$State[this.state.ordinal()];
         if (i == 1) {
             return false;
         }

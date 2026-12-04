@@ -4,7 +4,7 @@ import com.google.firebase.events.Event;
 import com.google.firebase.events.EventHandler;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final /* synthetic */ class EventBus$$Lambda$1 implements Runnable {
     private final Map.Entry arg$1;
     private final Event arg$2;

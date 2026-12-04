@@ -5,14 +5,13 @@ import com.amazonaws.AmazonServiceException;
 import com.amazonaws.transform.JsonErrorUnmarshaller;
 import com.amazonaws.util.StringUtils;
 import com.amazonaws.util.json.JsonUtils;
-import gherkin.GherkinLanguageConstants;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class JsonErrorResponseHandler implements HttpResponseHandler<AmazonServiceException> {
     private final List unmarshallerList;
 
@@ -111,7 +110,7 @@ public class JsonErrorResponseHandler implements HttpResponseHandler<AmazonServi
                 }
             } else if (mapJsonToStringMapWithList.containsKey("__type")) {
                 String str = mapJsonToStringMapWithList.get("__type");
-                strSubstring = str.substring(str.lastIndexOf(GherkinLanguageConstants.COMMENT_PREFIX) + 1);
+                strSubstring = str.substring(str.lastIndexOf("#") + 1);
             }
             return new JsonErrorResponse(statusCode, strSubstring, mapJsonToStringMapWithList);
         }

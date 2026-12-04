@@ -2,7 +2,7 @@ package com.amazonaws.util.json;
 
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public interface AwsJsonReader {
     void beginArray() throws IOException;
 

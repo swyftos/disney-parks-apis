@@ -4,7 +4,7 @@ import android.util.Log;
 import androidx.annotation.RestrictTo;
 import java.io.Writer;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP_PREFIX})
 @Deprecated
 public class LogWriter extends Writer {

@@ -32,8 +32,9 @@ import org.bouncycastle.jcajce.provider.asymmetric.x509.CertificateFactory;
 import org.bouncycastle.jcajce.util.BCJcaJceHelper;
 import org.bouncycastle.jcajce.util.JcaJceHelper;
 import org.bouncycastle.jce.X509Principal;
+import org.bouncycastle.jce.provider.BouncyCastleProvider;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class X509V1CertificateGenerator {
     private AlgorithmIdentifier sigAlgId;
     private ASN1ObjectIdentifier sigOID;
@@ -82,7 +83,7 @@ public class X509V1CertificateGenerator {
 
     public X509Certificate generateX509Certificate(PrivateKey privateKey) throws SignatureException, SecurityException, InvalidKeyException {
         try {
-            return generateX509Certificate(privateKey, "BC", null);
+            return generateX509Certificate(privateKey, BouncyCastleProvider.PROVIDER_NAME, null);
         } catch (NoSuchProviderException unused) {
             throw new SecurityException("BC provider not installed!");
         }
@@ -108,7 +109,7 @@ public class X509V1CertificateGenerator {
 
     public X509Certificate generateX509Certificate(PrivateKey privateKey, SecureRandom secureRandom) throws SignatureException, SecurityException, InvalidKeyException {
         try {
-            return generateX509Certificate(privateKey, "BC", secureRandom);
+            return generateX509Certificate(privateKey, BouncyCastleProvider.PROVIDER_NAME, secureRandom);
         } catch (NoSuchProviderException unused) {
             throw new SecurityException("BC provider not installed!");
         }

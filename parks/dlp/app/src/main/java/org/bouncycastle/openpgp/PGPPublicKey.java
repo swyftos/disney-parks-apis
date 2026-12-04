@@ -9,8 +9,8 @@ import java.util.Collection;
 import java.util.Date;
 import java.util.Iterator;
 import java.util.List;
-import org.bouncycastle.asn1.p172x9.ECNamedCurveTable;
-import org.bouncycastle.asn1.p172x9.X9ECParameters;
+import org.bouncycastle.asn1.x9.ECNamedCurveTable;
+import org.bouncycastle.asn1.x9.X9ECParameters;
 import org.bouncycastle.bcpg.BCPGKey;
 import org.bouncycastle.bcpg.BCPGOutputStream;
 import org.bouncycastle.bcpg.ContainedPacket;
@@ -26,7 +26,7 @@ import org.bouncycastle.bcpg.UserIDPacket;
 import org.bouncycastle.openpgp.operator.KeyFingerPrintCalculator;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class PGPPublicKey implements PublicKeyAlgorithmTags {
     private static final int[] MASTER_KEY_CERTIFICATION_TYPES = {19, 18, 17, 16, 31};
     private byte[] fingerprint;

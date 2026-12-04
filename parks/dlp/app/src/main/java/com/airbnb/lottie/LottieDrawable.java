@@ -28,8 +28,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.annotation.RestrictTo;
-import androidx.camera.video.AudioStats;
-import androidx.collection.ScatterMapKt;
 import com.airbnb.lottie.animation.LPaint;
 import com.airbnb.lottie.configurations.reducemotion.ReducedMotionMode;
 import com.airbnb.lottie.manager.FontAssetManager;
@@ -46,8 +44,8 @@ import com.airbnb.lottie.utils.MiscUtils;
 import com.airbnb.lottie.value.LottieFrameInfo;
 import com.airbnb.lottie.value.LottieValueCallback;
 import com.airbnb.lottie.value.SimpleLottieValueCallback;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import com.amazonaws.services.s3.model.InstructionFileId;
+import com.brentvatne.exoplayer.ReactExoplayerView;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.ArrayList;
@@ -62,7 +60,7 @@ import java.util.concurrent.Semaphore;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class LottieDrawable extends Drawable implements Drawable.Callback, Animatable {
     public static final int INFINITE = -1;
     public static final int RESTART = 1;
@@ -333,7 +331,7 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
 
     public AsyncUpdates getAsyncUpdates() {
         AsyncUpdates asyncUpdates = this.asyncUpdates;
-        return asyncUpdates != null ? asyncUpdates : C1806L.getDefaultAsyncUpdates();
+        return asyncUpdates != null ? asyncUpdates : L.getDefaultAsyncUpdates();
     }
 
     public boolean getAsyncUpdatesEnabled() {
@@ -448,7 +446,7 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
     }
 
     @Override // android.graphics.drawable.Drawable
-    public void setAlpha(@IntRange(from = 0, m4to = ScatterMapKt.Sentinel) int i) {
+    public void setAlpha(@IntRange(from = 0, to = 255) int i) {
         this.alpha = i;
         invalidateSelf();
     }
@@ -485,8 +483,8 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
             try {
                 this.setProgressDrawLock.acquire();
             } catch (InterruptedException unused) {
-                if (C1806L.isTraceEnabled()) {
-                    C1806L.endSection("Drawable#draw");
+                if (L.isTraceEnabled()) {
+                    L.endSection("Drawable#draw");
                 }
                 if (!asyncUpdatesEnabled) {
                     return;
@@ -496,8 +494,8 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
                     return;
                 }
             } catch (Throwable th) {
-                if (C1806L.isTraceEnabled()) {
-                    C1806L.endSection("Drawable#draw");
+                if (L.isTraceEnabled()) {
+                    L.endSection("Drawable#draw");
                 }
                 if (asyncUpdatesEnabled) {
                     this.setProgressDrawLock.release();
@@ -508,8 +506,8 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
                 throw th;
             }
         }
-        if (C1806L.isTraceEnabled()) {
-            C1806L.beginSection("Drawable#draw");
+        if (L.isTraceEnabled()) {
+            L.beginSection("Drawable#draw");
         }
         if (asyncUpdatesEnabled && shouldSetProgressBeforeDrawing()) {
             setProgress(this.animator.getAnimatedValueAbsolute());
@@ -530,8 +528,8 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
             drawDirectlyToCanvas(canvas);
         }
         this.isDirty = false;
-        if (C1806L.isTraceEnabled()) {
-            C1806L.endSection("Drawable#draw");
+        if (L.isTraceEnabled()) {
+            L.endSection("Drawable#draw");
         }
         if (asyncUpdatesEnabled) {
             this.setProgressDrawLock.release();
@@ -634,7 +632,7 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
         if (markerForAnimationsDisabled != null) {
             setFrame((int) markerForAnimationsDisabled.startFrame);
         } else {
-            setFrame((int) (getSpeed() < BitmapDescriptorFactory.HUE_RED ? getMinFrame() : getMaxFrame()));
+            setFrame((int) (getSpeed() < 0.0f ? getMinFrame() : getMaxFrame()));
         }
         this.animator.endAnimation();
         if (isVisible()) {
@@ -694,7 +692,7 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
         if (animationsEnabled(getContext())) {
             return;
         }
-        setFrame((int) (getSpeed() < BitmapDescriptorFactory.HUE_RED ? getMinFrame() : getMaxFrame()));
+        setFrame((int) (getSpeed() < 0.0f ? getMinFrame() : getMaxFrame()));
         this.animator.endAnimation();
         if (isVisible()) {
             return;
@@ -770,7 +768,7 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
         return this.animator.getMaxFrame();
     }
 
-    public void setMaxProgress(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d) final float f) {
+    public void setMaxProgress(@FloatRange(from = 0.0d, to = ReactExoplayerView.DEFAULT_MAX_HEAP_ALLOCATION_PERCENT) final float f) {
         LottieComposition lottieComposition = this.composition;
         if (lottieComposition == null) {
             this.lazyCompositionTasks.add(new LazyCompositionTask() { // from class: com.airbnb.lottie.LottieDrawable$$ExternalSyntheticLambda16
@@ -879,7 +877,7 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
         if (marker2 == null) {
             throw new IllegalArgumentException("Cannot find marker with name " + str2 + InstructionFileId.DOT);
         }
-        setMinAndMaxFrame(i, (int) (marker2.startFrame + (z ? 1.0f : BitmapDescriptorFactory.HUE_RED)));
+        setMinAndMaxFrame(i, (int) (marker2.startFrame + (z ? 1.0f : 0.0f)));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -905,7 +903,7 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
         setMinAndMaxFrame(i, i2);
     }
 
-    public void setMinAndMaxProgress(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d) final float f, @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d) final float f2) {
+    public void setMinAndMaxProgress(@FloatRange(from = 0.0d, to = ReactExoplayerView.DEFAULT_MAX_HEAP_ALLOCATION_PERCENT) final float f, @FloatRange(from = 0.0d, to = ReactExoplayerView.DEFAULT_MAX_HEAP_ALLOCATION_PERCENT) final float f2) {
         LottieComposition lottieComposition = this.composition;
         if (lottieComposition == null) {
             this.lazyCompositionTasks.add(new LazyCompositionTask() { // from class: com.airbnb.lottie.LottieDrawable$$ExternalSyntheticLambda11
@@ -993,7 +991,7 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
         return (int) this.animator.getFrame();
     }
 
-    public void setProgress(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d) final float f) {
+    public void setProgress(@FloatRange(from = 0.0d, to = ReactExoplayerView.DEFAULT_MAX_HEAP_ALLOCATION_PERCENT) final float f) {
         if (this.composition == null) {
             this.lazyCompositionTasks.add(new LazyCompositionTask() { // from class: com.airbnb.lottie.LottieDrawable$$ExternalSyntheticLambda9
                 @Override // com.airbnb.lottie.LottieDrawable.LazyCompositionTask
@@ -1003,12 +1001,12 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
             });
             return;
         }
-        if (C1806L.isTraceEnabled()) {
-            C1806L.beginSection("Drawable#setProgress");
+        if (L.isTraceEnabled()) {
+            L.beginSection("Drawable#setProgress");
         }
         this.animator.setFrame(this.composition.getFrameForProgress(f));
-        if (C1806L.isTraceEnabled()) {
-            C1806L.endSection("Drawable#setProgress");
+        if (L.isTraceEnabled()) {
+            L.endSection("Drawable#setProgress");
         }
     }
 
@@ -1063,7 +1061,7 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
         if (this.ignoreSystemAnimationsDisabled) {
             return true;
         }
-        return this.systemAnimationsEnabled && C1806L.getReducedMotionOption().getCurrentReducedMotionMode(context) == ReducedMotionMode.STANDARD_MOTION;
+        return this.systemAnimationsEnabled && L.getReducedMotionOption().getCurrentReducedMotionMode(context) == ReducedMotionMode.STANDARD_MOTION;
     }
 
     @Deprecated
@@ -1139,7 +1137,7 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
         this.onVisibleAction = OnVisibleAction.NONE;
     }
 
-    @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d)
+    @FloatRange(from = 0.0d, to = ReactExoplayerView.DEFAULT_MAX_HEAP_ALLOCATION_PERCENT)
     public float getProgress() {
         return this.animator.getAnimatedValueAbsolute();
     }
@@ -1402,7 +1400,7 @@ public class LottieDrawable extends Drawable implements Drawable.Callback, Anima
         this.softwareRenderingOriginalCanvasMatrix.mapRect(this.canvasClipBoundsRectF);
         convertRect(this.canvasClipBoundsRectF, this.canvasClipBounds);
         if (this.clipToCompositionBounds) {
-            this.softwareRenderingTransformedBounds.set(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, getIntrinsicWidth(), getIntrinsicHeight());
+            this.softwareRenderingTransformedBounds.set(0.0f, 0.0f, getIntrinsicWidth(), getIntrinsicHeight());
         } else {
             compositionLayer.getBounds(this.softwareRenderingTransformedBounds, null, false);
         }

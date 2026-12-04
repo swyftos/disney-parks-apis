@@ -4,7 +4,7 @@ import java.lang.ref.WeakReference;
 import java.util.Locale;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class Platform {
     private static final PatternCompiler patternCompiler = loadPatternCompiler();
 
@@ -14,7 +14,7 @@ abstract class Platform {
 
     static Optional getEnumIfPresent(Class cls, String str) {
         WeakReference weakReference = (WeakReference) Enums.getEnumConstants(cls).get(str);
-        return weakReference == null ? Optional.absent() : Optional.m1490of((Enum) cls.cast(weakReference.get()));
+        return weakReference == null ? Optional.absent() : Optional.of((Enum) cls.cast(weakReference.get()));
     }
 
     static String formatCompact4Digits(double d) {

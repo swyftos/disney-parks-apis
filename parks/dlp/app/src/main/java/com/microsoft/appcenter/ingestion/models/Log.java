@@ -4,7 +4,7 @@ import java.util.Date;
 import java.util.Set;
 import java.util.UUID;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public interface Log extends Model {
     void addTransmissionTarget(String str);
 

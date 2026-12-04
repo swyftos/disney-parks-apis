@@ -14,7 +14,7 @@ import com.google.android.material.internal.ThemeEnforcement;
 import com.google.android.material.resources.MaterialResources;
 import com.google.android.material.theme.overlay.MaterialThemeOverlay;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class MaterialRadioButton extends AppCompatRadioButton {
     private static final int DEF_STYLE_RES = R.style.Widget_MaterialComponents_CompoundButton_RadioButton;
     private static final int[][] ENABLED_CHECKED_STATES = {new int[]{android.R.attr.state_enabled, android.R.attr.state_checked}, new int[]{android.R.attr.state_enabled, -16842912}, new int[]{-16842910, android.R.attr.state_checked}, new int[]{-16842910, -16842912}};
@@ -30,6 +30,7 @@ public class MaterialRadioButton extends AppCompatRadioButton {
     }
 
     /* JADX WARN: Illegal instructions before constructor call */
+    /* JADX WARN: Multi-variable type inference failed */
     public MaterialRadioButton(@NonNull Context context, @Nullable AttributeSet attributeSet, int i) {
         int i2 = DEF_STYLE_RES;
         super(MaterialThemeOverlay.wrap(context, attributeSet, i, i2), attributeSet, i);
@@ -42,20 +43,21 @@ public class MaterialRadioButton extends AppCompatRadioButton {
         typedArrayObtainStyledAttributes.recycle();
     }
 
-    @Override // android.widget.TextView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onAttachedToWindow() {
-        super.onAttachedToWindow();
+        super/*android.view.View*/.onAttachedToWindow();
         if (this.useMaterialThemeColors && CompoundButtonCompat.getButtonTintList(this) == null) {
             setUseMaterialThemeColors(true);
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setUseMaterialThemeColors(boolean z) {
         this.useMaterialThemeColors = z;
         if (z) {
             CompoundButtonCompat.setButtonTintList(this, getMaterialThemeColorsTintList());
         } else {
-            CompoundButtonCompat.setButtonTintList(this, null);
+            CompoundButtonCompat.setButtonTintList(this, (ColorStateList) null);
         }
     }
 
@@ -63,6 +65,7 @@ public class MaterialRadioButton extends AppCompatRadioButton {
         return this.useMaterialThemeColors;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private ColorStateList getMaterialThemeColorsTintList() {
         if (this.materialThemeColorsTintList == null) {
             int color = MaterialColors.getColor(this, R.attr.colorControlActivated);

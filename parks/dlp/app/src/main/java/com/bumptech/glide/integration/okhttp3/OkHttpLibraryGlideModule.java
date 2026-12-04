@@ -9,7 +9,7 @@ import com.bumptech.glide.load.model.GlideUrl;
 import com.bumptech.glide.module.LibraryGlideModule;
 import java.io.InputStream;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @GlideModule
 public final class OkHttpLibraryGlideModule extends LibraryGlideModule {
     @Override // com.bumptech.glide.module.LibraryGlideModule

@@ -10,7 +10,7 @@ import com.microsoft.appcenter.ingestion.models.one.PartAUtils;
 import java.util.Collection;
 import java.util.LinkedList;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class EventLogFactory extends AbstractLogFactory {
     @Override // com.microsoft.appcenter.ingestion.models.json.LogFactory
     public EventLog create() {

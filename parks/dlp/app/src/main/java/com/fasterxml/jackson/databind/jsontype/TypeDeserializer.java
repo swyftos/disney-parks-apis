@@ -8,7 +8,7 @@ import com.fasterxml.jackson.databind.DeserializationContext;
 import com.fasterxml.jackson.databind.JavaType;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class TypeDeserializer {
     public abstract Object deserializeTypedFromAny(JsonParser jsonParser, DeserializationContext deserializationContext) throws IOException;
 
@@ -26,7 +26,7 @@ public abstract class TypeDeserializer {
 
     public abstract TypeIdResolver getTypeIdResolver();
 
-    public abstract JsonTypeInfo.EnumC3332As getTypeInclusion();
+    public abstract JsonTypeInfo.As getTypeInclusion();
 
     public static Object deserializeIfNatural(JsonParser jsonParser, DeserializationContext deserializationContext, JavaType javaType) throws IOException {
         return deserializeIfNatural(jsonParser, deserializationContext, javaType.getRawClass());
@@ -37,7 +37,7 @@ public abstract class TypeDeserializer {
         if (currentToken == null) {
             return null;
         }
-        int i = C33631.$SwitchMap$com$fasterxml$jackson$core$JsonToken[currentToken.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$fasterxml$jackson$core$JsonToken[currentToken.ordinal()];
         if (i != 1) {
             if (i != 2) {
                 if (i != 3) {
@@ -60,8 +60,8 @@ public abstract class TypeDeserializer {
         return null;
     }
 
-    /* JADX INFO: renamed from: com.fasterxml.jackson.databind.jsontype.TypeDeserializer$1 */
-    static /* synthetic */ class C33631 {
+    /* JADX INFO: renamed from: com.fasterxml.jackson.databind.jsontype.TypeDeserializer$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$fasterxml$jackson$core$JsonToken;
 
         static {

@@ -2,7 +2,7 @@ package com.google.common.collect;
 
 import com.google.common.annotations.J2ktIncompatible;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class DescendingImmutableSortedMultiset extends ImmutableSortedMultiset {
     private final transient ImmutableSortedMultiset forward;
 

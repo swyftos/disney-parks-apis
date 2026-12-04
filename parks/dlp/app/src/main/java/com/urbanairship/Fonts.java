@@ -6,16 +6,15 @@ import android.graphics.Typeface;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.res.ResourcesCompat;
-import androidx.media3.common.C0740C;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class Fonts {
-    private static final String[] JELLY_BEAN_SYSTEM_FONT_FAMILIES = {C0740C.SERIF_NAME, C0740C.SANS_SERIF_NAME, "sans-serif-light", "sans-serif-condensed", "sans-serif-thin", "sans-serif-medium"};
+    private static final String[] JELLY_BEAN_SYSTEM_FONT_FAMILIES = {"serif", "sans-serif", "sans-serif-light", "sans-serif-condensed", "sans-serif-thin", "sans-serif-medium"};
     private static final String[] LOLLIPOP_SYSTEM_FONT_FAMILIES = {"sans-serif-medium", "sans-serif-black", "cursive", "casual"};
     private static final String[] MARSHMALLOW_SYSTEM_FONT_FAMILIES = {"sans-serif-smallcaps", "serif-monospace", "monospace"};
     private static Fonts instance;
@@ -65,7 +64,7 @@ public class Fonts {
                     return font;
                 }
             } catch (Resources.NotFoundException e) {
-                UALog.m1746e(e, "Unable to load font from resources: %s", str);
+                UALog.e(e, "Unable to load font from resources: %s", str);
             }
         }
         if (!isSystemFont(str)) {

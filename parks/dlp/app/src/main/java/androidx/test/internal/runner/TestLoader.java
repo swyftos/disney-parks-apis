@@ -17,7 +17,7 @@ import org.junit.runner.notification.Failure;
 import org.junit.runner.notification.RunNotifier;
 import org.junit.runners.model.RunnerBuilder;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class TestLoader {
     private final ClassLoader classLoader;
     private final RunnerBuilder runnerBuilder;
@@ -94,7 +94,6 @@ class TestLoader {
             this.runnerBuilder = runnerBuilder;
         }
 
-        @Override // org.junit.runners.model.RunnerBuilder
         public Runner runnerForClass(Class cls) {
             if (Modifier.isAbstract(cls.getModifiers())) {
                 TestLoader.logDebug(String.format("Skipping abstract class %s: not a test", cls.getName()));
@@ -114,12 +113,10 @@ class TestLoader {
             this.failure = failure;
         }
 
-        @Override // org.junit.runner.Runner, org.junit.runner.Describable
         public Description getDescription() {
             return this.description;
         }
 
-        @Override // org.junit.runner.Runner
         public void run(RunNotifier runNotifier) {
             runNotifier.fireTestStarted(this.description);
             runNotifier.fireTestFailure(this.failure);

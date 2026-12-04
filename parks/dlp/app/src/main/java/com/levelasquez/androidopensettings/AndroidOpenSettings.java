@@ -6,8 +6,9 @@ import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.bridge.ReactContext;
 import com.facebook.react.bridge.ReactContextBaseJavaModule;
 import com.facebook.react.bridge.ReactMethod;
+import com.google.common.primitives.Ints;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class AndroidOpenSettings extends ReactContextBaseJavaModule {
     private ReactContext reactContext;
 
@@ -16,7 +17,6 @@ public class AndroidOpenSettings extends ReactContextBaseJavaModule {
         this.reactContext = reactApplicationContext;
     }
 
-    @Override // com.facebook.react.bridge.NativeModule
     public String getName() {
         return "RNAndroidOpenSettings";
     }
@@ -25,7 +25,7 @@ public class AndroidOpenSettings extends ReactContextBaseJavaModule {
     public void generalSettings() {
         Intent intent = new Intent("android.settings.SETTINGS");
         intent.addFlags(268435456);
-        intent.addFlags(1073741824);
+        intent.addFlags(Ints.MAX_POWER_OF_TWO);
         if (intent.resolveActivity(this.reactContext.getPackageManager()) != null) {
             this.reactContext.startActivity(intent);
         }
@@ -35,7 +35,7 @@ public class AndroidOpenSettings extends ReactContextBaseJavaModule {
     public void homeSettings() {
         Intent intent = new Intent("android.settings.HOME_SETTINGS");
         intent.addFlags(268435456);
-        intent.addFlags(1073741824);
+        intent.addFlags(Ints.MAX_POWER_OF_TWO);
         if (intent.resolveActivity(this.reactContext.getPackageManager()) != null) {
             this.reactContext.startActivity(intent);
         }
@@ -45,7 +45,7 @@ public class AndroidOpenSettings extends ReactContextBaseJavaModule {
     public void appDetailsSettings() {
         Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
         intent.addFlags(268435456);
-        intent.addFlags(1073741824);
+        intent.addFlags(Ints.MAX_POWER_OF_TWO);
         intent.setData(Uri.parse("package:" + this.reactContext.getPackageName()));
         if (intent.resolveActivity(this.reactContext.getPackageManager()) != null) {
             this.reactContext.startActivity(intent);
@@ -56,7 +56,7 @@ public class AndroidOpenSettings extends ReactContextBaseJavaModule {
     public void wifiSettings() {
         Intent intent = new Intent("android.settings.WIFI_SETTINGS");
         intent.addFlags(268435456);
-        intent.addFlags(1073741824);
+        intent.addFlags(Ints.MAX_POWER_OF_TWO);
         if (intent.resolveActivity(this.reactContext.getPackageManager()) != null) {
             this.reactContext.startActivity(intent);
         }
@@ -66,7 +66,7 @@ public class AndroidOpenSettings extends ReactContextBaseJavaModule {
     public void locationSourceSettings() {
         Intent intent = new Intent("android.settings.LOCATION_SOURCE_SETTINGS");
         intent.addFlags(268435456);
-        intent.addFlags(1073741824);
+        intent.addFlags(Ints.MAX_POWER_OF_TWO);
         if (intent.resolveActivity(this.reactContext.getPackageManager()) != null) {
             this.reactContext.startActivity(intent);
         }
@@ -76,7 +76,7 @@ public class AndroidOpenSettings extends ReactContextBaseJavaModule {
     public void wirelessSettings() {
         Intent intent = new Intent("android.settings.WIRELESS_SETTINGS");
         intent.addFlags(268435456);
-        intent.addFlags(1073741824);
+        intent.addFlags(Ints.MAX_POWER_OF_TWO);
         if (intent.resolveActivity(this.reactContext.getPackageManager()) != null) {
             this.reactContext.startActivity(intent);
         }
@@ -86,7 +86,7 @@ public class AndroidOpenSettings extends ReactContextBaseJavaModule {
     public void airplaneModeSettings() {
         Intent intent = new Intent("android.settings.AIRPLANE_MODE_SETTINGS");
         intent.addFlags(268435456);
-        intent.addFlags(1073741824);
+        intent.addFlags(Ints.MAX_POWER_OF_TWO);
         if (intent.resolveActivity(this.reactContext.getPackageManager()) != null) {
             this.reactContext.startActivity(intent);
         }
@@ -96,7 +96,7 @@ public class AndroidOpenSettings extends ReactContextBaseJavaModule {
     public void apnSettings() {
         Intent intent = new Intent("android.settings.APN_SETTINGS");
         intent.addFlags(268435456);
-        intent.addFlags(1073741824);
+        intent.addFlags(Ints.MAX_POWER_OF_TWO);
         if (intent.resolveActivity(this.reactContext.getPackageManager()) != null) {
             this.reactContext.startActivity(intent);
         }
@@ -106,7 +106,7 @@ public class AndroidOpenSettings extends ReactContextBaseJavaModule {
     public void bluetoothSettings() {
         Intent intent = new Intent("android.settings.BLUETOOTH_SETTINGS");
         intent.addFlags(268435456);
-        intent.addFlags(1073741824);
+        intent.addFlags(Ints.MAX_POWER_OF_TWO);
         if (intent.resolveActivity(this.reactContext.getPackageManager()) != null) {
             this.reactContext.startActivity(intent);
         }
@@ -116,7 +116,7 @@ public class AndroidOpenSettings extends ReactContextBaseJavaModule {
     public void dateSettings() {
         Intent intent = new Intent("android.settings.DATE_SETTINGS");
         intent.addFlags(268435456);
-        intent.addFlags(1073741824);
+        intent.addFlags(Ints.MAX_POWER_OF_TWO);
         if (intent.resolveActivity(this.reactContext.getPackageManager()) != null) {
             this.reactContext.startActivity(intent);
         }
@@ -126,7 +126,7 @@ public class AndroidOpenSettings extends ReactContextBaseJavaModule {
     public void localeSettings() {
         Intent intent = new Intent("android.settings.LOCALE_SETTINGS");
         intent.addFlags(268435456);
-        intent.addFlags(1073741824);
+        intent.addFlags(Ints.MAX_POWER_OF_TWO);
         if (intent.resolveActivity(this.reactContext.getPackageManager()) != null) {
             this.reactContext.startActivity(intent);
         }
@@ -136,7 +136,7 @@ public class AndroidOpenSettings extends ReactContextBaseJavaModule {
     public void inputMethodSettings() {
         Intent intent = new Intent("android.settings.INPUT_METHOD_SETTINGS");
         intent.addFlags(268435456);
-        intent.addFlags(1073741824);
+        intent.addFlags(Ints.MAX_POWER_OF_TWO);
         if (intent.resolveActivity(this.reactContext.getPackageManager()) != null) {
             this.reactContext.startActivity(intent);
         }
@@ -146,7 +146,7 @@ public class AndroidOpenSettings extends ReactContextBaseJavaModule {
     public void displaySettings() {
         Intent intent = new Intent("android.settings.DISPLAY_SETTINGS");
         intent.addFlags(268435456);
-        intent.addFlags(1073741824);
+        intent.addFlags(Ints.MAX_POWER_OF_TWO);
         if (intent.resolveActivity(this.reactContext.getPackageManager()) != null) {
             this.reactContext.startActivity(intent);
         }
@@ -156,7 +156,7 @@ public class AndroidOpenSettings extends ReactContextBaseJavaModule {
     public void securitySettings() {
         Intent intent = new Intent("android.settings.SECURITY_SETTINGS");
         intent.addFlags(268435456);
-        intent.addFlags(1073741824);
+        intent.addFlags(Ints.MAX_POWER_OF_TWO);
         if (intent.resolveActivity(this.reactContext.getPackageManager()) != null) {
             this.reactContext.startActivity(intent);
         }
@@ -166,7 +166,7 @@ public class AndroidOpenSettings extends ReactContextBaseJavaModule {
     public void internalStorageSettings() {
         Intent intent = new Intent("android.settings.INTERNAL_STORAGE_SETTINGS");
         intent.addFlags(268435456);
-        intent.addFlags(1073741824);
+        intent.addFlags(Ints.MAX_POWER_OF_TWO);
         if (intent.resolveActivity(this.reactContext.getPackageManager()) != null) {
             this.reactContext.startActivity(intent);
         }
@@ -176,7 +176,7 @@ public class AndroidOpenSettings extends ReactContextBaseJavaModule {
     public void memoryCardSettings() {
         Intent intent = new Intent("android.settings.MEMORY_CARD_SETTINGS");
         intent.addFlags(268435456);
-        intent.addFlags(1073741824);
+        intent.addFlags(Ints.MAX_POWER_OF_TWO);
         if (intent.resolveActivity(this.reactContext.getPackageManager()) != null) {
             this.reactContext.startActivity(intent);
         }
@@ -186,7 +186,7 @@ public class AndroidOpenSettings extends ReactContextBaseJavaModule {
     public void accessibilitySettings() {
         Intent intent = new Intent("android.settings.ACCESSIBILITY_SETTINGS");
         intent.addFlags(268435456);
-        intent.addFlags(1073741824);
+        intent.addFlags(Ints.MAX_POWER_OF_TWO);
         if (intent.resolveActivity(this.reactContext.getPackageManager()) != null) {
             this.reactContext.startActivity(intent);
         }
@@ -196,7 +196,7 @@ public class AndroidOpenSettings extends ReactContextBaseJavaModule {
     public void applicationSettings() {
         Intent intent = new Intent("android.settings.APPLICATION_SETTINGS");
         intent.addFlags(268435456);
-        intent.addFlags(1073741824);
+        intent.addFlags(Ints.MAX_POWER_OF_TWO);
         if (intent.resolveActivity(this.reactContext.getPackageManager()) != null) {
             this.reactContext.startActivity(intent);
         }
@@ -206,7 +206,7 @@ public class AndroidOpenSettings extends ReactContextBaseJavaModule {
     public void deviceInfoSettings() {
         Intent intent = new Intent("android.settings.DEVICE_INFO_SETTINGS");
         intent.addFlags(268435456);
-        intent.addFlags(1073741824);
+        intent.addFlags(Ints.MAX_POWER_OF_TWO);
         if (intent.resolveActivity(this.reactContext.getPackageManager()) != null) {
             this.reactContext.startActivity(intent);
         }
@@ -216,7 +216,7 @@ public class AndroidOpenSettings extends ReactContextBaseJavaModule {
     public void appNotificationSettings() {
         Intent intent = new Intent("android.settings.APP_NOTIFICATION_SETTINGS");
         intent.addFlags(268435456);
-        intent.addFlags(1073741824);
+        intent.addFlags(Ints.MAX_POWER_OF_TWO);
         intent.putExtra("app_package", this.reactContext.getPackageName());
         intent.putExtra("app_uid", this.reactContext.getApplicationInfo().uid);
         intent.putExtra("android.provider.extra.APP_PACKAGE", this.reactContext.getPackageName());

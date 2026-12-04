@@ -7,7 +7,7 @@ import kotlin.reflect.jvm.internal.impl.types.KotlinType;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class ContextClassReceiver extends AbstractReceiverValue implements ImplicitContextReceiver {
     private final ClassDescriptor classDescriptor;
     private final Name customLabelName;
@@ -19,10 +19,10 @@ public final class ContextClassReceiver extends AbstractReceiverValue implements
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ContextClassReceiver(@NotNull ClassDescriptor classDescriptor, @NotNull KotlinType receiverType, @Nullable Name name, @Nullable ReceiverValue receiverValue) {
-        super(receiverType, receiverValue);
+    public ContextClassReceiver(@NotNull ClassDescriptor classDescriptor, @NotNull KotlinType kotlinType, @Nullable Name name, @Nullable ReceiverValue receiverValue) {
+        super(kotlinType, receiverValue);
         Intrinsics.checkNotNullParameter(classDescriptor, "classDescriptor");
-        Intrinsics.checkNotNullParameter(receiverType, "receiverType");
+        Intrinsics.checkNotNullParameter(kotlinType, "receiverType");
         this.classDescriptor = classDescriptor;
         this.customLabelName = name;
     }

@@ -23,7 +23,7 @@ import java.util.Set;
 import java.util.SortedMap;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @DoNotMock("Use ImmutableMap.of or another implementation")
 @GwtCompatible(emulated = true, serializable = true)
 public abstract class ImmutableMap<K, V> implements Map<K, V>, Serializable {
@@ -50,34 +50,29 @@ public abstract class ImmutableMap<K, V> implements Map<K, V>, Serializable {
 
     abstract boolean isPartialView();
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableMap<K, V> m1535of() {
+    public static <K, V> ImmutableMap<K, V> of() {
         return RegularImmutableMap.EMPTY;
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableMap<K, V> m1536of(K k, V v) {
+    public static <K, V> ImmutableMap<K, V> of(K k, V v) {
         CollectPreconditions.checkEntryNotNull(k, v);
         return RegularImmutableMap.create(1, new Object[]{k, v});
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableMap<K, V> m1537of(K k, V v, K k2, V v2) {
+    public static <K, V> ImmutableMap<K, V> of(K k, V v, K k2, V v2) {
         CollectPreconditions.checkEntryNotNull(k, v);
         CollectPreconditions.checkEntryNotNull(k2, v2);
         return RegularImmutableMap.create(2, new Object[]{k, v, k2, v2});
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableMap<K, V> m1538of(K k, V v, K k2, V v2, K k3, V v3) {
+    public static <K, V> ImmutableMap<K, V> of(K k, V v, K k2, V v2, K k3, V v3) {
         CollectPreconditions.checkEntryNotNull(k, v);
         CollectPreconditions.checkEntryNotNull(k2, v2);
         CollectPreconditions.checkEntryNotNull(k3, v3);
         return RegularImmutableMap.create(3, new Object[]{k, v, k2, v2, k3, v3});
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableMap<K, V> m1539of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4) {
+    public static <K, V> ImmutableMap<K, V> of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4) {
         CollectPreconditions.checkEntryNotNull(k, v);
         CollectPreconditions.checkEntryNotNull(k2, v2);
         CollectPreconditions.checkEntryNotNull(k3, v3);
@@ -85,8 +80,7 @@ public abstract class ImmutableMap<K, V> implements Map<K, V>, Serializable {
         return RegularImmutableMap.create(4, new Object[]{k, v, k2, v2, k3, v3, k4, v4});
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableMap<K, V> m1540of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5) {
+    public static <K, V> ImmutableMap<K, V> of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5) {
         CollectPreconditions.checkEntryNotNull(k, v);
         CollectPreconditions.checkEntryNotNull(k2, v2);
         CollectPreconditions.checkEntryNotNull(k3, v3);
@@ -95,8 +89,7 @@ public abstract class ImmutableMap<K, V> implements Map<K, V>, Serializable {
         return RegularImmutableMap.create(5, new Object[]{k, v, k2, v2, k3, v3, k4, v4, k5, v5});
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableMap<K, V> m1541of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5, K k6, V v6) {
+    public static <K, V> ImmutableMap<K, V> of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5, K k6, V v6) {
         CollectPreconditions.checkEntryNotNull(k, v);
         CollectPreconditions.checkEntryNotNull(k2, v2);
         CollectPreconditions.checkEntryNotNull(k3, v3);
@@ -106,8 +99,7 @@ public abstract class ImmutableMap<K, V> implements Map<K, V>, Serializable {
         return RegularImmutableMap.create(6, new Object[]{k, v, k2, v2, k3, v3, k4, v4, k5, v5, k6, v6});
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableMap<K, V> m1542of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5, K k6, V v6, K k7, V v7) {
+    public static <K, V> ImmutableMap<K, V> of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5, K k6, V v6, K k7, V v7) {
         CollectPreconditions.checkEntryNotNull(k, v);
         CollectPreconditions.checkEntryNotNull(k2, v2);
         CollectPreconditions.checkEntryNotNull(k3, v3);
@@ -118,8 +110,7 @@ public abstract class ImmutableMap<K, V> implements Map<K, V>, Serializable {
         return RegularImmutableMap.create(7, new Object[]{k, v, k2, v2, k3, v3, k4, v4, k5, v5, k6, v6, k7, v7});
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableMap<K, V> m1543of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5, K k6, V v6, K k7, V v7, K k8, V v8) {
+    public static <K, V> ImmutableMap<K, V> of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5, K k6, V v6, K k7, V v7, K k8, V v8) {
         CollectPreconditions.checkEntryNotNull(k, v);
         CollectPreconditions.checkEntryNotNull(k2, v2);
         CollectPreconditions.checkEntryNotNull(k3, v3);
@@ -131,8 +122,7 @@ public abstract class ImmutableMap<K, V> implements Map<K, V>, Serializable {
         return RegularImmutableMap.create(8, new Object[]{k, v, k2, v2, k3, v3, k4, v4, k5, v5, k6, v6, k7, v7, k8, v8});
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableMap<K, V> m1544of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5, K k6, V v6, K k7, V v7, K k8, V v8, K k9, V v9) {
+    public static <K, V> ImmutableMap<K, V> of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5, K k6, V v6, K k7, V v7, K k8, V v8, K k9, V v9) {
         CollectPreconditions.checkEntryNotNull(k, v);
         CollectPreconditions.checkEntryNotNull(k2, v2);
         CollectPreconditions.checkEntryNotNull(k3, v3);
@@ -145,8 +135,7 @@ public abstract class ImmutableMap<K, V> implements Map<K, V>, Serializable {
         return RegularImmutableMap.create(9, new Object[]{k, v, k2, v2, k3, v3, k4, v4, k5, v5, k6, v6, k7, v7, k8, v8, k9, v9});
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableMap<K, V> m1545of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5, K k6, V v6, K k7, V v7, K k8, V v8, K k9, V v9, K k10, V v10) {
+    public static <K, V> ImmutableMap<K, V> of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5, K k6, V v6, K k7, V v7, K k8, V v8, K k9, V v9, K k10, V v10) {
         CollectPreconditions.checkEntryNotNull(k, v);
         CollectPreconditions.checkEntryNotNull(k2, v2);
         CollectPreconditions.checkEntryNotNull(k3, v3);
@@ -553,7 +542,7 @@ public abstract class ImmutableMap<K, V> implements Map<K, V>, Serializable {
 
     public ImmutableSetMultimap<K, V> asMultimap() {
         if (isEmpty()) {
-            return ImmutableSetMultimap.m1570of();
+            return ImmutableSetMultimap.of();
         }
         ImmutableSetMultimap<K, V> immutableSetMultimap = this.multimapView;
         if (immutableSetMultimap != null) {
@@ -589,7 +578,7 @@ public abstract class ImmutableMap<K, V> implements Map<K, V>, Serializable {
             if (obj2 == null) {
                 return null;
             }
-            return ImmutableSet.m1564of(obj2);
+            return ImmutableSet.of(obj2);
         }
 
         @Override // com.google.common.collect.ImmutableMap
@@ -627,7 +616,7 @@ public abstract class ImmutableMap<K, V> implements Map<K, V>, Serializable {
 
                         @Override // com.google.common.collect.AbstractMapEntry, java.util.Map.Entry
                         public ImmutableSet getValue() {
-                            return ImmutableSet.m1564of(entry.getValue());
+                            return ImmutableSet.of(entry.getValue());
                         }
                     };
                 }

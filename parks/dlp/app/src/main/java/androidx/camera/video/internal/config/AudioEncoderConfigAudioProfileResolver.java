@@ -9,7 +9,7 @@ import androidx.camera.video.internal.audio.AudioSettings;
 import androidx.camera.video.internal.encoder.AudioEncoderConfig;
 import androidx.core.util.Supplier;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class AudioEncoderConfigAudioProfileResolver implements Supplier<AudioEncoderConfig> {
     private final int mAudioProfile;
     private final EncoderProfilesProxy.AudioProfileProxy mAudioProfileProxy;
@@ -31,7 +31,7 @@ public final class AudioEncoderConfigAudioProfileResolver implements Supplier<Au
     @Override // androidx.core.util.Supplier
     @NonNull
     public AudioEncoderConfig get() {
-        Logger.m28d("AudioEncAdPrflRslvr", "Using resolved AUDIO bitrate from AudioProfile");
+        Logger.d("AudioEncAdPrflRslvr", "Using resolved AUDIO bitrate from AudioProfile");
         return AudioEncoderConfig.builder().setMimeType(this.mMimeType).setProfile(this.mAudioProfile).setInputTimebase(this.mInputTimebase).setChannelCount(this.mAudioSettings.getChannelCount()).setSampleRate(this.mAudioSettings.getSampleRate()).setBitrate(AudioConfigUtil.scaleAndClampBitrate(this.mAudioProfileProxy.getBitrate(), this.mAudioSettings.getChannelCount(), this.mAudioProfileProxy.getChannels(), this.mAudioSettings.getSampleRate(), this.mAudioProfileProxy.getSampleRate(), this.mAudioSpec.getBitrate())).build();
     }
 }

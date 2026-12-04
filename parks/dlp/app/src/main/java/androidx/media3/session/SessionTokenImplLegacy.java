@@ -2,12 +2,13 @@ package androidx.media3.session;
 
 import android.content.ComponentName;
 import android.os.Bundle;
+import androidx.constraintlayout.core.motion.utils.TypedValues;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.Util;
 import androidx.media3.session.legacy.MediaSessionCompat;
 import com.google.common.base.Objects;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class SessionTokenImplLegacy implements SessionToken.SessionTokenImpl {
     private final ComponentName componentName;
     private final Bundle extras;
@@ -42,7 +43,7 @@ final class SessionTokenImplLegacy implements SessionToken.SessionTokenImpl {
     }
 
     public SessionTokenImplLegacy(ComponentName componentName, int i) {
-        this(null, i, 101, (ComponentName) Assertions.checkNotNull(componentName), componentName.getPackageName(), Bundle.EMPTY);
+        this(null, i, TypedValues.TYPE_TARGET, (ComponentName) Assertions.checkNotNull(componentName), componentName.getPackageName(), Bundle.EMPTY);
     }
 
     private SessionTokenImplLegacy(MediaSessionCompat.Token token, int i, int i2, ComponentName componentName, String str, Bundle bundle) {
@@ -55,7 +56,7 @@ final class SessionTokenImplLegacy implements SessionToken.SessionTokenImpl {
     }
 
     public int hashCode() {
-        return Objects.hashCode(Integer.valueOf(this.type), this.componentName, this.legacyToken);
+        return Objects.hashCode(new Object[]{Integer.valueOf(this.type), this.componentName, this.legacyToken});
     }
 
     public boolean equals(Object obj) {

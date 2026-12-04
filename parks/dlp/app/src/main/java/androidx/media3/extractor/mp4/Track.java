@@ -9,7 +9,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class Track {
     public static final int TRANSFORMATION_CEA608_CDAT = 1;
@@ -22,9 +22,7 @@ public final class Track {
     @Nullable
     public final long[] editListMediaTimes;
     public final Format format;
-
-    /* JADX INFO: renamed from: id */
-    public final int f136id;
+    public final int id;
     public final long movieTimescale;
     public final int nalUnitLengthFieldLength;
     private final TrackEncryptionBox[] sampleDescriptionEncryptionBoxes;
@@ -39,7 +37,7 @@ public final class Track {
     }
 
     public Track(int i, int i2, long j, long j2, long j3, Format format, int i3, @Nullable TrackEncryptionBox[] trackEncryptionBoxArr, int i4, @Nullable long[] jArr, @Nullable long[] jArr2) {
-        this.f136id = i;
+        this.id = i;
         this.type = i2;
         this.timescale = j;
         this.movieTimescale = j2;
@@ -62,10 +60,10 @@ public final class Track {
     }
 
     public Track copyWithFormat(Format format) {
-        return new Track(this.f136id, this.type, this.timescale, this.movieTimescale, this.durationUs, format, this.sampleTransformation, this.sampleDescriptionEncryptionBoxes, this.nalUnitLengthFieldLength, this.editListDurations, this.editListMediaTimes);
+        return new Track(this.id, this.type, this.timescale, this.movieTimescale, this.durationUs, format, this.sampleTransformation, this.sampleDescriptionEncryptionBoxes, this.nalUnitLengthFieldLength, this.editListDurations, this.editListMediaTimes);
     }
 
     public Track copyWithoutEditLists() {
-        return new Track(this.f136id, this.type, this.timescale, this.movieTimescale, this.durationUs, this.format, this.sampleTransformation, this.sampleDescriptionEncryptionBoxes, this.nalUnitLengthFieldLength, null, null);
+        return new Track(this.id, this.type, this.timescale, this.movieTimescale, this.durationUs, this.format, this.sampleTransformation, this.sampleDescriptionEncryptionBoxes, this.nalUnitLengthFieldLength, null, null);
     }
 }

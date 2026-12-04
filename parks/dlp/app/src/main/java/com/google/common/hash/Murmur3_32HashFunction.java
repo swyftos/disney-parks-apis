@@ -1,17 +1,16 @@
 package com.google.common.hash;
 
-import androidx.collection.ScatterMapKt;
 import com.google.common.base.Charsets;
 import com.google.common.base.Preconditions;
 import com.google.common.primitives.Ints;
 import com.google.common.primitives.UnsignedBytes;
+import com.google.mlkit.vision.barcode.common.Barcode;
 import java.io.Serializable;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.charset.Charset;
-import org.bouncycastle.asn1.cmc.BodyPartID;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class Murmur3_32HashFunction extends AbstractHashFunction implements Serializable {
     private static final long serialVersionUID = 0;
     private final int seed;
@@ -22,12 +21,12 @@ final class Murmur3_32HashFunction extends AbstractHashFunction implements Seria
 
     /* JADX INFO: Access modifiers changed from: private */
     public static long charToThreeUtf8Bytes(char c) {
-        return ((long) (c >>> '\f')) | 224 | ((long) ((((c >>> 6) & 63) | 128) << 8)) | ((long) (((c & '?') | 128) << 16));
+        return ((long) (c >>> '\f')) | 224 | ((long) ((((c >>> 6) & 63) | Barcode.FORMAT_ITF) << 8)) | ((long) (((c & '?') | Barcode.FORMAT_ITF) << 16));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public static long charToTwoUtf8Bytes(char c) {
-        return ((long) (c >>> 6)) | 192 | ((long) (((c & '?') | 128) << 8));
+        return ((long) (c >>> 6)) | 192 | ((long) (((c & '?') | Barcode.FORMAT_ITF) << 8));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -182,7 +181,7 @@ final class Murmur3_32HashFunction extends AbstractHashFunction implements Seria
 
     /* JADX INFO: Access modifiers changed from: private */
     public static int mixK1(int i) {
-        return Integer.rotateLeft(i * ScatterMapKt.MurmurHashC1, 15) * 461845907;
+        return Integer.rotateLeft(i * (-862048943), 15) * 461845907;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -200,28 +199,25 @@ final class Murmur3_32HashFunction extends AbstractHashFunction implements Seria
 
     private static final class Murmur3_32Hasher extends AbstractHasher {
         private long buffer;
-
-        /* JADX INFO: renamed from: h1 */
-        private int f3548h1;
+        private int h1;
         private int shift;
         private int length = 0;
         private boolean isDone = false;
 
         Murmur3_32Hasher(int i) {
-            this.f3548h1 = i;
+            this.h1 = i;
         }
 
         private void update(int i, long j) {
             long j2 = this.buffer;
-            long j3 = j & BodyPartID.bodyIdMax;
             int i2 = this.shift;
-            long j4 = (j3 << i2) | j2;
-            this.buffer = j4;
+            long j3 = ((j & 4294967295L) << i2) | j2;
+            this.buffer = j3;
             int i3 = i2 + (i * 8);
             this.shift = i3;
             this.length += i;
             if (i3 >= 32) {
-                this.f3548h1 = Murmur3_32HashFunction.mixH1(this.f3548h1, Murmur3_32HashFunction.mixK1((int) j4));
+                this.h1 = Murmur3_32HashFunction.mixH1(this.h1, Murmur3_32HashFunction.mixK1((int) j3));
                 this.buffer >>>= 32;
                 this.shift -= 32;
             }
@@ -229,7 +225,7 @@ final class Murmur3_32HashFunction extends AbstractHashFunction implements Seria
 
         @Override // com.google.common.hash.Hasher, com.google.common.hash.PrimitiveSink
         public Hasher putByte(byte b) {
-            update(1, b & 255);
+            update(1, b & UnsignedBytes.MAX_VALUE);
             return this;
         }
 
@@ -334,8 +330,8 @@ final class Murmur3_32HashFunction extends AbstractHashFunction implements Seria
         public HashCode hash() {
             Preconditions.checkState(!this.isDone);
             this.isDone = true;
-            int iMixK1 = this.f3548h1 ^ Murmur3_32HashFunction.mixK1((int) this.buffer);
-            this.f3548h1 = iMixK1;
+            int iMixK1 = this.h1 ^ Murmur3_32HashFunction.mixK1((int) this.buffer);
+            this.h1 = iMixK1;
             return Murmur3_32HashFunction.fmix(iMixK1, this.length);
         }
     }

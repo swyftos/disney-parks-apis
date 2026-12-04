@@ -15,7 +15,7 @@ import androidx.camera.video.internal.BufferProvider;
 import androidx.camera.video.internal.encoder.InputBuffer;
 import androidx.concurrent.futures.CallbackToFutureAdapter;
 import androidx.core.util.Preconditions;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import com.google.common.util.concurrent.ListenableFuture;
 import java.nio.ByteBuffer;
 import java.nio.ShortBuffer;
@@ -26,7 +26,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class AudioSource {
     private FutureCallback mAcquireBufferCallback;
     long mAmplitudeTimestamp;
@@ -79,7 +79,7 @@ public final class AudioSource {
             public final AudioStream create(AudioSettings audioSettings2, Context context2) {
                 return new AudioStreamImpl(audioSettings2, context2);
             }
-        }, C0740C.DEFAULT_MAX_SEEK_TO_PREVIOUS_POSITION_MS);
+        }, C.DEFAULT_MAX_SEEK_TO_PREVIOUS_POSITION_MS);
     }
 
     AudioSource(AudioSettings audioSettings, Executor executor, Context context, AudioStreamFactory audioStreamFactory, long j) throws AudioSourceAccessException {
@@ -196,7 +196,7 @@ public final class AudioSource {
             if (iOrdinal != 2) {
                 return;
             }
-            Logger.m34w("AudioSource", "AudioSource is released. Calling stop() is a no-op.");
+            Logger.w("AudioSource", "AudioSource is released. Calling stop() is a no-op.");
         }
     }
 
@@ -304,7 +304,7 @@ public final class AudioSource {
                 public void onNewData(BufferProvider.State state) {
                     Objects.requireNonNull(state);
                     if (AudioSource.this.mBufferProvider == bufferProvider) {
-                        Logger.m28d("AudioSource", "Receive BufferProvider state change: " + AudioSource.this.mBufferProviderState + " to " + state);
+                        Logger.d("AudioSource", "Receive BufferProvider state change: " + AudioSource.this.mBufferProviderState + " to " + state);
                         AudioSource audioSource = AudioSource.this;
                         if (audioSource.mBufferProviderState != state) {
                             audioSource.mBufferProviderState = state;
@@ -352,7 +352,7 @@ public final class AudioSource {
                         inputBuffer.setPresentationTimeUs(TimeUnit.NANOSECONDS.toMicros(packetInfo.getTimestampNs()));
                         inputBuffer.submit();
                     } else {
-                        Logger.m34w("AudioSource", "Unable to read data from AudioStream.");
+                        Logger.w("AudioSource", "Unable to read data from AudioStream.");
                         inputBuffer.cancel();
                     }
                     AudioSource.this.sendNextAudio();
@@ -363,7 +363,7 @@ public final class AudioSource {
                     if (AudioSource.this.mBufferProvider != bufferProvider) {
                         return;
                     }
-                    Logger.m28d("AudioSource", "Unable to get input buffer, the BufferProvider could be transitioning to INACTIVE state.");
+                    Logger.d("AudioSource", "Unable to get input buffer, the BufferProvider could be transitioning to INACTIVE state.");
                     if (th instanceof IllegalStateException) {
                         return;
                     }
@@ -387,11 +387,11 @@ public final class AudioSource {
         Preconditions.checkState(this.mInSilentStartState);
         try {
             this.mAudioStream.start();
-            Logger.m28d("AudioSource", "Retry start AudioStream succeed");
+            Logger.d("AudioSource", "Retry start AudioStream succeed");
             this.mSilentAudioStream.stop();
             this.mInSilentStartState = false;
         } catch (AudioStream.AudioStreamException e) {
-            Logger.m35w("AudioSource", "Retry start AudioStream failed", e);
+            Logger.w("AudioSource", "Retry start AudioStream failed", e);
             this.mLatestFailedStartTimeNs = getCurrentSystemTimeNs();
         }
     }
@@ -477,11 +477,11 @@ public final class AudioSource {
             return;
         }
         try {
-            Logger.m28d("AudioSource", "startSendingAudio");
+            Logger.d("AudioSource", "startSendingAudio");
             this.mAudioStream.start();
             this.mInSilentStartState = false;
         } catch (AudioStream.AudioStreamException e) {
-            Logger.m35w("AudioSource", "Failed to start AudioStream", e);
+            Logger.w("AudioSource", "Failed to start AudioStream", e);
             this.mInSilentStartState = true;
             this.mSilentAudioStream.start();
             this.mLatestFailedStartTimeNs = getCurrentSystemTimeNs();
@@ -494,7 +494,7 @@ public final class AudioSource {
     private void stopSendingAudio() {
         if (this.mIsSendingAudio) {
             this.mIsSendingAudio = false;
-            Logger.m28d("AudioSource", "stopSendingAudio");
+            Logger.d("AudioSource", "stopSendingAudio");
             this.mAudioStream.stop();
         }
     }
@@ -509,7 +509,7 @@ public final class AudioSource {
     }
 
     void setState(InternalState internalState) {
-        Logger.m28d("AudioSource", "Transitioning internal state: " + this.mState + " --> " + internalState);
+        Logger.d("AudioSource", "Transitioning internal state: " + this.mState + " --> " + internalState);
         this.mState = internalState;
     }
 
@@ -544,7 +544,7 @@ public final class AudioSource {
         try {
             ListenableFuture<BufferProvider.State> listenableFutureFetchData = bufferProvider.fetchData();
             if (listenableFutureFetchData.isDone()) {
-                return listenableFutureFetchData.get();
+                return (BufferProvider.State) listenableFutureFetchData.get();
             }
             return null;
         } catch (InterruptedException | ExecutionException unused) {

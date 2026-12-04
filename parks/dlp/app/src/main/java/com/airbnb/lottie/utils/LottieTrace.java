@@ -1,10 +1,9 @@
 package com.airbnb.lottie.utils;
 
 import androidx.core.os.TraceCompat;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import com.amazonaws.services.s3.model.InstructionFileId;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class LottieTrace {
     private final String[] sections = new String[5];
     private final long[] startTimeNs = new long[5];
@@ -27,7 +26,7 @@ public class LottieTrace {
         int i = this.depthPastMaxDepth;
         if (i > 0) {
             this.depthPastMaxDepth = i - 1;
-            return BitmapDescriptorFactory.HUE_RED;
+            return 0.0f;
         }
         int i2 = this.traceDepth - 1;
         this.traceDepth = i2;

@@ -6,7 +6,7 @@ import com.bumptech.glide.load.ResourceDecoder;
 import com.bumptech.glide.load.engine.Resource;
 import java.io.File;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class FileDecoder implements ResourceDecoder<File, File> {
     @Override // com.bumptech.glide.load.ResourceDecoder
     public boolean handles(@NonNull File file, @NonNull Options options) {

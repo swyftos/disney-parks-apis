@@ -14,7 +14,7 @@ import java.util.UUID;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final class AlMutableSdkConfiguration {
     private static final UUID DEFAULT_DEVICE_ID = UUID.fromString("88888888-4444-4444-4444-CCCCCCCCCCCC");
     private UUID deviceId;
@@ -38,7 +38,7 @@ final class AlMutableSdkConfiguration {
         try {
             return new AlKeyManagement(context, z);
         } catch (AlSecurityException e) {
-            AlLog.m448e(e);
+            AlLog.e(e);
             throw new AlRuntimeException(e);
         }
     }
@@ -48,7 +48,7 @@ final class AlMutableSdkConfiguration {
         try {
             return new AlSecureStorage(context);
         } catch (AlSecurityException e) {
-            AlLog.m448e(e);
+            AlLog.e(e);
             throw new AlRuntimeException(e);
         }
     }
@@ -58,7 +58,7 @@ final class AlMutableSdkConfiguration {
         if (uuid == null) {
             uuid = DEFAULT_DEVICE_ID;
         }
-        return new AlImmutableSdkConfiguration("device", BuildConfig.SESSION_KEY_REFERENCE, BuildConfig.DIVERSIFIED_KEY_REFERENCE, BuildConfig.DIVERSIFIED_KEY_INPUT_REFERENCE, uuid, getKeyManagement(), getStorage(), AlSdkEnvironment.getCurrent(), this.userConfig, (IAlAnalyticsService) AlSdkConfiguration.getServiceProvider().locateService(IAlAnalyticsService.class));
+        return new AlImmutableSdkConfiguration(BuildConfig.DEVICE_KEY_REFERENCE, BuildConfig.SESSION_KEY_REFERENCE, BuildConfig.DIVERSIFIED_KEY_REFERENCE, BuildConfig.DIVERSIFIED_KEY_INPUT_REFERENCE, uuid, getKeyManagement(), getStorage(), AlSdkEnvironment.getCurrent(), this.userConfig, (IAlAnalyticsService) AlSdkConfiguration.getServiceProvider().locateService(IAlAnalyticsService.class));
     }
 
     @Nonnull

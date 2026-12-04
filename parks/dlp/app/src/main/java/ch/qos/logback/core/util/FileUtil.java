@@ -12,7 +12,7 @@ import java.io.IOException;
 import java.net.MalformedURLException;
 import java.net.URL;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class FileUtil extends ContextAwareBase {
     public FileUtil(Context context) {
         setContext(context);
@@ -93,15 +93,15 @@ public class FileUtil extends ContextAwareBase {
                                 throw th;
                             }
                         }
-                    } catch (Throwable th2) {
-                        th = th2;
-                        bufferedInputStream2 = bufferedInputStream;
+                    } catch (IOException e3) {
+                        e = e3;
+                        String str4 = "Failed to copy [" + str + "] to [" + str2 + "]";
+                        addError(str4, e);
+                        throw new RolloverFailure(str4);
                     }
-                } catch (IOException e3) {
-                    e = e3;
-                    String str4 = "Failed to copy [" + str + "] to [" + str2 + "]";
-                    addError(str4, e);
-                    throw new RolloverFailure(str4);
+                } catch (Throwable th2) {
+                    th = th2;
+                    bufferedInputStream2 = bufferedInputStream;
                 }
             } catch (IOException e4) {
                 iOException = e4;

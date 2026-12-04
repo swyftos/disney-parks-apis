@@ -16,7 +16,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.concurrent.locks.ReentrantLock;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class AlDeviceSearchService implements IAlDeviceSearchService {
     private AlBLEController bleController;
     private ReplaySubject<AlDeviceSearchResponse> scanResults;
@@ -54,7 +54,7 @@ class AlDeviceSearchService implements IAlDeviceSearchService {
                     try {
                         replaySubject.onNext(new AlDeviceSearchResponse(new AlPlatinumDevice(credentialBLEDevice)));
                     } catch (AlDeviceException e) {
-                        AlLog.m446d(e, "Unable to create platinum device", new Object[0]);
+                        AlLog.d(e, "Unable to create platinum device", new Object[0]);
                     }
                 }
 

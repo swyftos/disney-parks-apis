@@ -1,11 +1,12 @@
 package com.google.common.hash;
 
 import com.google.common.primitives.UnsignedBytes;
+import com.google.mlkit.vision.barcode.common.Barcode;
 import java.io.Serializable;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class Murmur3_128HashFunction extends AbstractHashFunction implements Serializable {
     private static final long serialVersionUID = 0;
     private final int seed;
@@ -14,7 +15,7 @@ final class Murmur3_128HashFunction extends AbstractHashFunction implements Seri
 
     @Override // com.google.common.hash.HashFunction
     public int bits() {
-        return 128;
+        return Barcode.FORMAT_ITF;
     }
 
     Murmur3_128HashFunction(int i) {
@@ -39,12 +40,8 @@ final class Murmur3_128HashFunction extends AbstractHashFunction implements Seri
     }
 
     private static final class Murmur3_128Hasher extends AbstractStreamingHasher {
-
-        /* JADX INFO: renamed from: h1 */
-        private long f3546h1;
-
-        /* JADX INFO: renamed from: h2 */
-        private long f3547h2;
+        private long h1;
+        private long h2;
         private int length;
 
         private static long fmix64(long j) {
@@ -56,8 +53,8 @@ final class Murmur3_128HashFunction extends AbstractHashFunction implements Seri
         Murmur3_128Hasher(int i) {
             super(16);
             long j = i;
-            this.f3546h1 = j;
-            this.f3547h2 = j;
+            this.h1 = j;
+            this.h2 = j;
             this.length = 0;
         }
 
@@ -68,14 +65,14 @@ final class Murmur3_128HashFunction extends AbstractHashFunction implements Seri
         }
 
         private void bmix64(long j, long j2) {
-            long jMixK1 = mixK1(j) ^ this.f3546h1;
-            this.f3546h1 = jMixK1;
+            long jMixK1 = mixK1(j) ^ this.h1;
+            this.h1 = jMixK1;
             long jRotateLeft = Long.rotateLeft(jMixK1, 27);
-            long j3 = this.f3547h2;
-            this.f3546h1 = ((jRotateLeft + j3) * 5) + 1390208809;
+            long j3 = this.h2;
+            this.h1 = ((jRotateLeft + j3) * 5) + 1390208809;
             long jMixK2 = mixK2(j2) ^ j3;
-            this.f3547h2 = jMixK2;
-            this.f3547h2 = ((Long.rotateLeft(jMixK2, 31) + this.f3546h1) * 5) + 944331445;
+            this.h2 = jMixK2;
+            this.h2 = ((Long.rotateLeft(jMixK2, 31) + this.h1) * 5) + 944331445;
         }
 
         /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
@@ -94,23 +91,23 @@ final class Murmur3_128HashFunction extends AbstractHashFunction implements Seri
                 case 1:
                     j = 0;
                     j7 = j ^ ((long) UnsignedBytes.toInt(byteBuffer.get(0)));
-                    this.f3546h1 = mixK1(j7) ^ this.f3546h1;
-                    this.f3547h2 ^= mixK2(j8);
+                    this.h1 = mixK1(j7) ^ this.h1;
+                    this.h2 ^= mixK2(j8);
                     return;
                 case 2:
                     j2 = 0;
                     j = j2 ^ (((long) UnsignedBytes.toInt(byteBuffer.get(1))) << 8);
                     j7 = j ^ ((long) UnsignedBytes.toInt(byteBuffer.get(0)));
-                    this.f3546h1 = mixK1(j7) ^ this.f3546h1;
-                    this.f3547h2 ^= mixK2(j8);
+                    this.h1 = mixK1(j7) ^ this.h1;
+                    this.h2 ^= mixK2(j8);
                     return;
                 case 3:
                     j3 = 0;
                     j2 = (((long) UnsignedBytes.toInt(byteBuffer.get(2))) << 16) ^ j3;
                     j = j2 ^ (((long) UnsignedBytes.toInt(byteBuffer.get(1))) << 8);
                     j7 = j ^ ((long) UnsignedBytes.toInt(byteBuffer.get(0)));
-                    this.f3546h1 = mixK1(j7) ^ this.f3546h1;
-                    this.f3547h2 ^= mixK2(j8);
+                    this.h1 = mixK1(j7) ^ this.h1;
+                    this.h2 ^= mixK2(j8);
                     return;
                 case 4:
                     j4 = 0;
@@ -118,8 +115,8 @@ final class Murmur3_128HashFunction extends AbstractHashFunction implements Seri
                     j2 = (((long) UnsignedBytes.toInt(byteBuffer.get(2))) << 16) ^ j3;
                     j = j2 ^ (((long) UnsignedBytes.toInt(byteBuffer.get(1))) << 8);
                     j7 = j ^ ((long) UnsignedBytes.toInt(byteBuffer.get(0)));
-                    this.f3546h1 = mixK1(j7) ^ this.f3546h1;
-                    this.f3547h2 ^= mixK2(j8);
+                    this.h1 = mixK1(j7) ^ this.h1;
+                    this.h2 ^= mixK2(j8);
                     return;
                 case 5:
                     j5 = 0;
@@ -128,8 +125,8 @@ final class Murmur3_128HashFunction extends AbstractHashFunction implements Seri
                     j2 = (((long) UnsignedBytes.toInt(byteBuffer.get(2))) << 16) ^ j3;
                     j = j2 ^ (((long) UnsignedBytes.toInt(byteBuffer.get(1))) << 8);
                     j7 = j ^ ((long) UnsignedBytes.toInt(byteBuffer.get(0)));
-                    this.f3546h1 = mixK1(j7) ^ this.f3546h1;
-                    this.f3547h2 ^= mixK2(j8);
+                    this.h1 = mixK1(j7) ^ this.h1;
+                    this.h2 ^= mixK2(j8);
                     return;
                 case 6:
                     j6 = 0;
@@ -139,8 +136,8 @@ final class Murmur3_128HashFunction extends AbstractHashFunction implements Seri
                     j2 = (((long) UnsignedBytes.toInt(byteBuffer.get(2))) << 16) ^ j3;
                     j = j2 ^ (((long) UnsignedBytes.toInt(byteBuffer.get(1))) << 8);
                     j7 = j ^ ((long) UnsignedBytes.toInt(byteBuffer.get(0)));
-                    this.f3546h1 = mixK1(j7) ^ this.f3546h1;
-                    this.f3547h2 ^= mixK2(j8);
+                    this.h1 = mixK1(j7) ^ this.h1;
+                    this.h2 ^= mixK2(j8);
                     return;
                 case 7:
                     j6 = ((long) UnsignedBytes.toInt(byteBuffer.get(6))) << 48;
@@ -150,34 +147,34 @@ final class Murmur3_128HashFunction extends AbstractHashFunction implements Seri
                     j2 = (((long) UnsignedBytes.toInt(byteBuffer.get(2))) << 16) ^ j3;
                     j = j2 ^ (((long) UnsignedBytes.toInt(byteBuffer.get(1))) << 8);
                     j7 = j ^ ((long) UnsignedBytes.toInt(byteBuffer.get(0)));
-                    this.f3546h1 = mixK1(j7) ^ this.f3546h1;
-                    this.f3547h2 ^= mixK2(j8);
+                    this.h1 = mixK1(j7) ^ this.h1;
+                    this.h2 ^= mixK2(j8);
                     return;
                 case 8:
                     j7 = byteBuffer.getLong();
-                    this.f3546h1 = mixK1(j7) ^ this.f3546h1;
-                    this.f3547h2 ^= mixK2(j8);
+                    this.h1 = mixK1(j7) ^ this.h1;
+                    this.h2 ^= mixK2(j8);
                     return;
                 case 9:
                     j8 ^= (long) UnsignedBytes.toInt(byteBuffer.get(8));
                     j7 = byteBuffer.getLong();
-                    this.f3546h1 = mixK1(j7) ^ this.f3546h1;
-                    this.f3547h2 ^= mixK2(j8);
+                    this.h1 = mixK1(j7) ^ this.h1;
+                    this.h2 ^= mixK2(j8);
                     return;
                 case 10:
                     j8 ^= ((long) UnsignedBytes.toInt(byteBuffer.get(9))) << 8;
                     j8 ^= (long) UnsignedBytes.toInt(byteBuffer.get(8));
                     j7 = byteBuffer.getLong();
-                    this.f3546h1 = mixK1(j7) ^ this.f3546h1;
-                    this.f3547h2 ^= mixK2(j8);
+                    this.h1 = mixK1(j7) ^ this.h1;
+                    this.h2 ^= mixK2(j8);
                     return;
                 case 11:
                     j8 ^= ((long) UnsignedBytes.toInt(byteBuffer.get(10))) << 16;
                     j8 ^= ((long) UnsignedBytes.toInt(byteBuffer.get(9))) << 8;
                     j8 ^= (long) UnsignedBytes.toInt(byteBuffer.get(8));
                     j7 = byteBuffer.getLong();
-                    this.f3546h1 = mixK1(j7) ^ this.f3546h1;
-                    this.f3547h2 ^= mixK2(j8);
+                    this.h1 = mixK1(j7) ^ this.h1;
+                    this.h2 ^= mixK2(j8);
                     return;
                 case 12:
                     j8 ^= ((long) UnsignedBytes.toInt(byteBuffer.get(11))) << 24;
@@ -185,8 +182,8 @@ final class Murmur3_128HashFunction extends AbstractHashFunction implements Seri
                     j8 ^= ((long) UnsignedBytes.toInt(byteBuffer.get(9))) << 8;
                     j8 ^= (long) UnsignedBytes.toInt(byteBuffer.get(8));
                     j7 = byteBuffer.getLong();
-                    this.f3546h1 = mixK1(j7) ^ this.f3546h1;
-                    this.f3547h2 ^= mixK2(j8);
+                    this.h1 = mixK1(j7) ^ this.h1;
+                    this.h2 ^= mixK2(j8);
                     return;
                 case 13:
                     j8 ^= ((long) UnsignedBytes.toInt(byteBuffer.get(12))) << 32;
@@ -195,8 +192,8 @@ final class Murmur3_128HashFunction extends AbstractHashFunction implements Seri
                     j8 ^= ((long) UnsignedBytes.toInt(byteBuffer.get(9))) << 8;
                     j8 ^= (long) UnsignedBytes.toInt(byteBuffer.get(8));
                     j7 = byteBuffer.getLong();
-                    this.f3546h1 = mixK1(j7) ^ this.f3546h1;
-                    this.f3547h2 ^= mixK2(j8);
+                    this.h1 = mixK1(j7) ^ this.h1;
+                    this.h2 ^= mixK2(j8);
                     return;
                 case 14:
                     j8 ^= ((long) UnsignedBytes.toInt(byteBuffer.get(13))) << 40;
@@ -206,8 +203,8 @@ final class Murmur3_128HashFunction extends AbstractHashFunction implements Seri
                     j8 ^= ((long) UnsignedBytes.toInt(byteBuffer.get(9))) << 8;
                     j8 ^= (long) UnsignedBytes.toInt(byteBuffer.get(8));
                     j7 = byteBuffer.getLong();
-                    this.f3546h1 = mixK1(j7) ^ this.f3546h1;
-                    this.f3547h2 ^= mixK2(j8);
+                    this.h1 = mixK1(j7) ^ this.h1;
+                    this.h2 ^= mixK2(j8);
                     return;
                 case 15:
                     j8 = ((long) UnsignedBytes.toInt(byteBuffer.get(14))) << 48;
@@ -218,8 +215,8 @@ final class Murmur3_128HashFunction extends AbstractHashFunction implements Seri
                     j8 ^= ((long) UnsignedBytes.toInt(byteBuffer.get(9))) << 8;
                     j8 ^= (long) UnsignedBytes.toInt(byteBuffer.get(8));
                     j7 = byteBuffer.getLong();
-                    this.f3546h1 = mixK1(j7) ^ this.f3546h1;
-                    this.f3547h2 ^= mixK2(j8);
+                    this.h1 = mixK1(j7) ^ this.h1;
+                    this.h2 ^= mixK2(j8);
                     return;
                 default:
                     throw new AssertionError("Should never get here.");
@@ -228,19 +225,19 @@ final class Murmur3_128HashFunction extends AbstractHashFunction implements Seri
 
         @Override // com.google.common.hash.AbstractStreamingHasher
         protected HashCode makeHash() {
-            long j = this.f3546h1;
+            long j = this.h1;
             int i = this.length;
             long j2 = j ^ ((long) i);
-            long j3 = this.f3547h2 ^ ((long) i);
+            long j3 = this.h2 ^ ((long) i);
             long j4 = j2 + j3;
-            this.f3546h1 = j4;
-            this.f3547h2 = j3 + j4;
-            this.f3546h1 = fmix64(j4);
-            long jFmix64 = fmix64(this.f3547h2);
-            long j5 = this.f3546h1 + jFmix64;
-            this.f3546h1 = j5;
-            this.f3547h2 = jFmix64 + j5;
-            return HashCode.fromBytesNoCopy(ByteBuffer.wrap(new byte[16]).order(ByteOrder.LITTLE_ENDIAN).putLong(this.f3546h1).putLong(this.f3547h2).array());
+            this.h1 = j4;
+            this.h2 = j3 + j4;
+            this.h1 = fmix64(j4);
+            long jFmix64 = fmix64(this.h2);
+            long j5 = this.h1 + jFmix64;
+            this.h1 = j5;
+            this.h2 = jFmix64 + j5;
+            return HashCode.fromBytesNoCopy(ByteBuffer.wrap(new byte[16]).order(ByteOrder.LITTLE_ENDIAN).putLong(this.h1).putLong(this.h2).array());
         }
 
         private static long mixK1(long j) {

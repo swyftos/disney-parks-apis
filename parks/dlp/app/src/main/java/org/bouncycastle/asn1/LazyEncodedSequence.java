@@ -3,7 +3,7 @@ package org.bouncycastle.asn1;
 import java.util.Enumeration;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 class LazyEncodedSequence extends ASN1Sequence {
     private byte[] encoded;
 

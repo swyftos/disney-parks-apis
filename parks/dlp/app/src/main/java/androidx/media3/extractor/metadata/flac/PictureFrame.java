@@ -12,7 +12,7 @@ import androidx.media3.common.util.Util;
 import com.google.common.base.Charsets;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class PictureFrame implements Metadata.Entry {
     public static final Parcelable.Creator<PictureFrame> CREATOR = new Parcelable.Creator() { // from class: androidx.media3.extractor.metadata.flac.PictureFrame.1

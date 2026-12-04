@@ -1,6 +1,5 @@
 package okio;
 
-import com.google.common.base.Ascii;
 import java.util.Arrays;
 import kotlin.Metadata;
 import kotlin.jvm.JvmName;
@@ -9,8 +8,8 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 /* JADX INFO: renamed from: okio.-Base64, reason: invalid class name */
-/* JADX INFO: loaded from: classes6.dex */
-@Metadata(m1835d1 = {"\u0000\u0012\n\u0000\n\u0002\u0010\u0012\n\u0002\b\b\n\u0002\u0010\u000e\n\u0002\b\u0003\u001a\u000e\u0010\t\u001a\u0004\u0018\u00010\u0001*\u00020\nH\u0000\u001a\u0016\u0010\u000b\u001a\u00020\n*\u00020\u00012\b\b\u0002\u0010\f\u001a\u00020\u0001H\u0000\"\u001c\u0010\u0000\u001a\u00020\u00018\u0000X\u0081\u0004¢\u0006\u000e\n\u0000\u0012\u0004\b\u0002\u0010\u0003\u001a\u0004\b\u0004\u0010\u0005\"\u001c\u0010\u0006\u001a\u00020\u00018\u0000X\u0081\u0004¢\u0006\u000e\n\u0000\u0012\u0004\b\u0007\u0010\u0003\u001a\u0004\b\b\u0010\u0005¨\u0006\r"}, m1836d2 = {"BASE64", "", "getBASE64$annotations", "()V", "getBASE64", "()[B", "BASE64_URL_SAFE", "getBASE64_URL_SAFE$annotations", "getBASE64_URL_SAFE", "decodeBase64ToArray", "", "encodeBase64", "map", "okio"}, m1837k = 2, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
+@Metadata(d1 = {"\u0000\u0012\n\u0000\n\u0002\u0010\u0012\n\u0002\b\b\n\u0002\u0010\u000e\n\u0002\b\u0003\u001a\u000e\u0010\t\u001a\u0004\u0018\u00010\u0001*\u00020\nH\u0000\u001a\u0016\u0010\u000b\u001a\u00020\n*\u00020\u00012\b\b\u0002\u0010\f\u001a\u00020\u0001H\u0000\"\u001c\u0010\u0000\u001a\u00020\u00018\u0000X\u0081\u0004¢\u0006\u000e\n\u0000\u0012\u0004\b\u0002\u0010\u0003\u001a\u0004\b\u0004\u0010\u0005\"\u001c\u0010\u0006\u001a\u00020\u00018\u0000X\u0081\u0004¢\u0006\u000e\n\u0000\u0012\u0004\b\u0007\u0010\u0003\u001a\u0004\b\b\u0010\u0005¨\u0006\r"}, d2 = {"BASE64", "", "getBASE64$annotations", "()V", "getBASE64", "()[B", "BASE64_URL_SAFE", "getBASE64_URL_SAFE$annotations", "getBASE64_URL_SAFE", "decodeBase64ToArray", "", "encodeBase64", "map", "okio"}, k = 2, mv = {1, 9, 0}, xi = 48)
 @JvmName(name = "-Base64")
 public final class Base64 {
     private static final byte[] BASE64;
@@ -28,9 +27,9 @@ public final class Base64 {
     }
 
     static {
-        ByteString.Companion companion = ByteString.INSTANCE;
-        BASE64 = companion.encodeUtf8("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/").getData();
-        BASE64_URL_SAFE = companion.encodeUtf8("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_").getData();
+        ByteString.Companion companion = ByteString.Companion;
+        BASE64 = companion.encodeUtf8("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/").getData$okio();
+        BASE64_URL_SAFE = companion.encodeUtf8("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_").getData$okio();
     }
 
     @NotNull
@@ -97,7 +96,7 @@ public final class Base64 {
             return bArr;
         }
         byte[] bArrCopyOf = Arrays.copyOf(bArr, i5);
-        Intrinsics.checkNotNullExpressionValue(bArrCopyOf, "copyOf(...)");
+        Intrinsics.checkNotNullExpressionValue(bArrCopyOf, "copyOf(this, newSize)");
         return bArrCopyOf;
     }
 
@@ -109,10 +108,10 @@ public final class Base64 {
     }
 
     @NotNull
-    public static final String encodeBase64(@NotNull byte[] bArr, @NotNull byte[] map) {
+    public static final String encodeBase64(@NotNull byte[] bArr, @NotNull byte[] bArr2) {
         Intrinsics.checkNotNullParameter(bArr, "<this>");
-        Intrinsics.checkNotNullParameter(map, "map");
-        byte[] bArr2 = new byte[((bArr.length + 2) / 3) * 4];
+        Intrinsics.checkNotNullParameter(bArr2, "map");
+        byte[] bArr3 = new byte[((bArr.length + 2) / 3) * 4];
         int length = bArr.length - (bArr.length % 3);
         int i = 0;
         int i2 = 0;
@@ -122,29 +121,29 @@ public final class Base64 {
             byte b2 = bArr[i + 1];
             i += 3;
             byte b3 = bArr[i3];
-            bArr2[i2] = map[(b & 255) >> 2];
-            bArr2[i2 + 1] = map[((b & 3) << 4) | ((b2 & 255) >> 4)];
+            bArr3[i2] = bArr2[(b & 255) >> 2];
+            bArr3[i2 + 1] = bArr2[((b & 3) << 4) | ((b2 & 255) >> 4)];
             int i4 = i2 + 3;
-            bArr2[i2 + 2] = map[((b2 & Ascii.f3531SI) << 2) | ((b3 & 255) >> 6)];
+            bArr3[i2 + 2] = bArr2[((b2 & 15) << 2) | ((b3 & 255) >> 6)];
             i2 += 4;
-            bArr2[i4] = map[b3 & Utf8.REPLACEMENT_BYTE];
+            bArr3[i4] = bArr2[b3 & Utf8.REPLACEMENT_BYTE];
         }
         int length2 = bArr.length - length;
         if (length2 == 1) {
             byte b4 = bArr[i];
-            bArr2[i2] = map[(b4 & 255) >> 2];
-            bArr2[i2 + 1] = map[(b4 & 3) << 4];
-            bArr2[i2 + 2] = kotlin.p163io.encoding.Base64.padSymbol;
-            bArr2[i2 + 3] = kotlin.p163io.encoding.Base64.padSymbol;
+            bArr3[i2] = bArr2[(b4 & 255) >> 2];
+            bArr3[i2 + 1] = bArr2[(b4 & 3) << 4];
+            bArr3[i2 + 2] = 61;
+            bArr3[i2 + 3] = 61;
         } else if (length2 == 2) {
             int i5 = i + 1;
             byte b5 = bArr[i];
             byte b6 = bArr[i5];
-            bArr2[i2] = map[(b5 & 255) >> 2];
-            bArr2[i2 + 1] = map[((b5 & 3) << 4) | ((b6 & 255) >> 4)];
-            bArr2[i2 + 2] = map[(b6 & Ascii.f3531SI) << 2];
-            bArr2[i2 + 3] = kotlin.p163io.encoding.Base64.padSymbol;
+            bArr3[i2] = bArr2[(b5 & 255) >> 2];
+            bArr3[i2 + 1] = bArr2[((b5 & 3) << 4) | ((b6 & 255) >> 4)];
+            bArr3[i2 + 2] = bArr2[(b6 & 15) << 2];
+            bArr3[i2 + 3] = 61;
         }
-        return _JvmPlatformKt.toUtf8String(bArr2);
+        return _JvmPlatformKt.toUtf8String(bArr3);
     }
 }

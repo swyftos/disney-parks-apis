@@ -3,7 +3,7 @@ package dagger.internal;
 import dagger.Lazy;
 import javax.inject.Provider;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class ProviderOfLazy<T> implements Provider<Lazy<T>> {
     private final Provider provider;
 

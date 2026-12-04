@@ -7,7 +7,7 @@ import kotlinx.coroutines.Job;
 import kotlinx.coroutines.channels.BufferOverflow;
 import kotlinx.coroutines.flow.internal.FusibleFlow;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class ReadonlyStateFlow implements StateFlow, CancellableFlow, FusibleFlow {
     private final /* synthetic */ StateFlow $$delegate_0;
     private final Job job;

@@ -2,7 +2,7 @@ package kotlin.text;
 
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class SystemProperties {
     public static final SystemProperties INSTANCE = new SystemProperties();
     public static final String LINE_SEPARATOR;

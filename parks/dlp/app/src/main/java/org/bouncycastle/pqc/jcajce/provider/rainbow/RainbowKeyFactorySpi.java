@@ -1,6 +1,5 @@
 package org.bouncycastle.pqc.jcajce.provider.rainbow;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import java.io.IOException;
 import java.security.InvalidKeyException;
 import java.security.Key;
@@ -20,7 +19,7 @@ import org.bouncycastle.pqc.asn1.RainbowPublicKey;
 import org.bouncycastle.pqc.jcajce.spec.RainbowPrivateKeySpec;
 import org.bouncycastle.pqc.jcajce.spec.RainbowPublicKeySpec;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class RainbowKeyFactorySpi extends KeyFactorySpi implements AsymmetricKeyInfoConverter {
     @Override // java.security.KeyFactorySpi
     public PrivateKey engineGeneratePrivate(KeySpec keySpec) throws InvalidKeySpecException {
@@ -34,7 +33,7 @@ public class RainbowKeyFactorySpi extends KeyFactorySpi implements AsymmetricKey
                 throw new InvalidKeySpecException(e.toString());
             }
         }
-        throw new InvalidKeySpecException("Unsupported key specification: " + keySpec.getClass() + InstructionFileId.DOT);
+        throw new InvalidKeySpecException("Unsupported key specification: " + keySpec.getClass() + ".");
     }
 
     @Override // java.security.KeyFactorySpi
@@ -49,7 +48,7 @@ public class RainbowKeyFactorySpi extends KeyFactorySpi implements AsymmetricKey
                 throw new InvalidKeySpecException(e.toString());
             }
         }
-        throw new InvalidKeySpecException("Unknown key specification: " + keySpec + InstructionFileId.DOT);
+        throw new InvalidKeySpecException("Unknown key specification: " + keySpec + ".");
     }
 
     @Override // java.security.KeyFactorySpi
@@ -64,7 +63,7 @@ public class RainbowKeyFactorySpi extends KeyFactorySpi implements AsymmetricKey
             }
         } else {
             if (!(key instanceof BCRainbowPublicKey)) {
-                throw new InvalidKeySpecException("Unsupported key type: " + key.getClass() + InstructionFileId.DOT);
+                throw new InvalidKeySpecException("Unsupported key type: " + key.getClass() + ".");
             }
             if (X509EncodedKeySpec.class.isAssignableFrom(cls)) {
                 return new X509EncodedKeySpec(key.getEncoded());
@@ -74,7 +73,7 @@ public class RainbowKeyFactorySpi extends KeyFactorySpi implements AsymmetricKey
                 return new RainbowPublicKeySpec(bCRainbowPublicKey.getDocLength(), bCRainbowPublicKey.getCoeffQuadratic(), bCRainbowPublicKey.getCoeffSingular(), bCRainbowPublicKey.getCoeffScalar());
             }
         }
-        throw new InvalidKeySpecException("Unknown key specification: " + cls + InstructionFileId.DOT);
+        throw new InvalidKeySpecException("Unknown key specification: " + cls + ".");
     }
 
     @Override // java.security.KeyFactorySpi

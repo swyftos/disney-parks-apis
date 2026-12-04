@@ -18,7 +18,7 @@ import java.util.Map;
 import java.util.Objects;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class NativeModulesProxy extends ReactContextBaseJavaModule {
     private static final String EXPORTED_METHODS_KEY = "exportedMethods";
     private static final String MODULES_CONSTANTS_KEY = "modulesConstants";
@@ -48,13 +48,11 @@ public class NativeModulesProxy extends ReactContextBaseJavaModule {
         return this.mKotlinInteropModuleRegistry;
     }
 
-    @Override // com.facebook.react.bridge.NativeModule
     @NonNull
     public String getName() {
         return NAME;
     }
 
-    @Override // com.facebook.react.bridge.BaseJavaModule
     @Nullable
     public Map<String, Object> getConstants() {
         Map<String, Object> map = this.cachedConstants;
@@ -83,9 +81,8 @@ public class NativeModulesProxy extends ReactContextBaseJavaModule {
         promise.reject(UNDEFINED_METHOD_ERROR, "Method " + str2 + " of Java module " + str + " is undefined.");
     }
 
-    @Override // com.facebook.react.bridge.BaseJavaModule, com.facebook.react.bridge.NativeModule, com.facebook.react.turbomodule.core.interfaces.TurboModule
     public void invalidate() {
-        super.invalidate();
+        super/*com.facebook.react.bridge.BaseJavaModule*/.invalidate();
         this.mModuleRegistry.onDestroy();
         this.mKotlinInteropModuleRegistry.onDestroy();
     }

@@ -9,7 +9,7 @@ import com.google.android.gms.internal.mlkit_vision_barcode_bundled.zzer;
 import com.google.android.gms.internal.mlkit_vision_barcode_bundled.zzfn;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class BarhopperProto$BarhopperResponse extends zzeh<BarhopperProto$BarhopperResponse, zzh> implements zzfn {
     private static final BarhopperProto$BarhopperResponse zzb;
     private int zzd;
@@ -37,7 +37,6 @@ public final class BarhopperProto$BarhopperResponse extends zzeh<BarhopperProto$
         return this.zze;
     }
 
-    @Override // com.google.android.gms.internal.mlkit_vision_barcode_bundled.zzeh
     @NonNull
     protected final Object zzg(int i, @NonNull Object obj, @NonNull Object obj2) {
         int i2 = i - 1;

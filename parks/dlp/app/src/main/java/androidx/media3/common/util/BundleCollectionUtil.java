@@ -13,13 +13,13 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class BundleCollectionUtil {
     public static <T> ImmutableList<Bundle> toBundleList(List<T> list, Function<T, Bundle> function) {
         ImmutableList.Builder builder = ImmutableList.builder();
         for (int i = 0; i < list.size(); i++) {
-            builder.add(function.apply(list.get(i)));
+            builder.add((Bundle) function.apply(list.get(i)));
         }
         return builder.build();
     }
@@ -36,13 +36,14 @@ public final class BundleCollectionUtil {
         ArrayList<Bundle> arrayList = new ArrayList<>(collection.size());
         Iterator<T> it = collection.iterator();
         while (it.hasNext()) {
-            arrayList.add(function.apply(it.next()));
+            arrayList.add((Bundle) function.apply(it.next()));
         }
         return arrayList;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public static <T> SparseArray<T> fromBundleSparseArray(Function<Bundle, T> function, SparseArray<Bundle> sparseArray) {
-        SparseArray<T> sparseArray2 = new SparseArray<>(sparseArray.size());
+        SparseArray<T> sparseArray2 = (SparseArray<T>) new SparseArray(sparseArray.size());
         for (int i = 0; i < sparseArray.size(); i++) {
             sparseArray2.put(sparseArray.keyAt(i), function.apply(sparseArray.valueAt(i)));
         }
@@ -52,7 +53,7 @@ public final class BundleCollectionUtil {
     public static <T> SparseArray<Bundle> toBundleSparseArray(SparseArray<T> sparseArray, Function<T, Bundle> function) {
         SparseArray<Bundle> sparseArray2 = new SparseArray<>(sparseArray.size());
         for (int i = 0; i < sparseArray.size(); i++) {
-            sparseArray2.put(sparseArray.keyAt(i), function.apply(sparseArray.valueAt(i)));
+            sparseArray2.put(sparseArray.keyAt(i), (Bundle) function.apply(sparseArray.valueAt(i)));
         }
         return sparseArray2;
     }
@@ -81,9 +82,9 @@ public final class BundleCollectionUtil {
 
     public static ImmutableMap<String, String> bundleToStringImmutableMap(Bundle bundle) {
         if (bundle == Bundle.EMPTY) {
-            return ImmutableMap.m1535of();
+            return ImmutableMap.of();
         }
-        return ImmutableMap.copyOf((Map) bundleToStringHashMap(bundle));
+        return ImmutableMap.copyOf(bundleToStringHashMap(bundle));
     }
 
     public static Bundle getBundleWithDefault(Bundle bundle, String str, Bundle bundle2) {

@@ -1,6 +1,6 @@
 package com.amazonaws.event;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ProgressEvent {
     public static final int CANCELED_EVENT_CODE = 16;
     public static final int COMPLETED_EVENT_CODE = 4;

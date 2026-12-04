@@ -48,27 +48,26 @@ import androidx.core.app.ActivityOptionsCompat;
 import androidx.core.app.SharedElementCallback;
 import androidx.core.view.LayoutInflaterCompat;
 import androidx.fragment.app.strictmode.FragmentStrictMode;
-import androidx.lifecycle.HasDefaultViewModelProviderFactory;
-import androidx.lifecycle.Lifecycle;
-import androidx.lifecycle.LifecycleEventObserver;
-import androidx.lifecycle.LifecycleOwner;
-import androidx.lifecycle.LifecycleRegistry;
-import androidx.lifecycle.LiveData;
-import androidx.lifecycle.MutableLiveData;
-import androidx.lifecycle.SavedStateHandleSupport;
-import androidx.lifecycle.SavedStateViewModelFactory;
-import androidx.lifecycle.ViewModelProvider;
-import androidx.lifecycle.ViewModelStore;
-import androidx.lifecycle.ViewModelStoreOwner;
-import androidx.lifecycle.ViewTreeLifecycleOwner;
-import androidx.lifecycle.ViewTreeViewModelStoreOwner;
-import androidx.lifecycle.viewmodel.CreationExtras;
-import androidx.lifecycle.viewmodel.MutableCreationExtras;
 import androidx.loader.app.LoaderManager;
+import androidx.savedstate.HasDefaultViewModelProviderFactory;
+import androidx.savedstate.Lifecycle;
+import androidx.savedstate.LifecycleEventObserver;
+import androidx.savedstate.LifecycleOwner;
+import androidx.savedstate.LifecycleRegistry;
+import androidx.savedstate.LiveData;
+import androidx.savedstate.MutableLiveData;
 import androidx.savedstate.SavedStateRegistry;
 import androidx.savedstate.SavedStateRegistryController;
 import androidx.savedstate.SavedStateRegistryOwner;
+import androidx.savedstate.SavedStateViewModelFactory;
+import androidx.savedstate.ViewModelProvider;
+import androidx.savedstate.ViewModelStore;
+import androidx.savedstate.ViewModelStoreOwner;
+import androidx.savedstate.ViewTreeLifecycleOwner;
 import androidx.savedstate.ViewTreeSavedStateRegistryOwner;
+import androidx.savedstate.ViewTreeViewModelStoreOwner;
+import androidx.savedstate.viewmodel.CreationExtras;
+import androidx.savedstate.viewmodel.MutableCreationExtras;
 import java.io.FileDescriptor;
 import java.io.PrintWriter;
 import java.lang.reflect.InvocationTargetException;
@@ -79,7 +78,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuListener, LifecycleOwner, ViewModelStoreOwner, HasDefaultViewModelProviderFactory, SavedStateRegistryOwner, ActivityResultCaller {
     static final int ACTIVITY_CREATED = 4;
     static final int ATTACHED = 0;
@@ -242,7 +241,7 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         }
     }
 
-    @Override // androidx.lifecycle.LifecycleOwner
+    @Override // androidx.savedstate.LifecycleOwner
     @NonNull
     public Lifecycle getLifecycle() {
         return this.mLifecycleRegistry;
@@ -251,9 +250,9 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
     @NonNull
     @MainThread
     public LifecycleOwner getViewLifecycleOwner() {
-        FragmentViewLifecycleOwner fragmentViewLifecycleOwner = this.mViewLifecycleOwner;
-        if (fragmentViewLifecycleOwner != null) {
-            return fragmentViewLifecycleOwner;
+        SavedStateRegistryOwner savedStateRegistryOwner = this.mViewLifecycleOwner;
+        if (savedStateRegistryOwner != null) {
+            return savedStateRegistryOwner;
         }
         throw new IllegalStateException("Can't access the Fragment View's LifecycleOwner for " + this + " when getView() is null i.e., before onCreateView() or after onDestroyView()");
     }
@@ -263,7 +262,7 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         return this.mViewLifecycleOwnerLiveData;
     }
 
-    @Override // androidx.lifecycle.ViewModelStoreOwner
+    @Override // androidx.savedstate.ViewModelStoreOwner
     @NonNull
     public ViewModelStore getViewModelStore() {
         if (this.mFragmentManager == null) {
@@ -283,7 +282,7 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         return Math.min(state.ordinal(), this.mParentFragment.getMinimumMaxLifecycleState());
     }
 
-    @Override // androidx.lifecycle.HasDefaultViewModelProviderFactory
+    @Override // androidx.savedstate.HasDefaultViewModelProviderFactory
     @NonNull
     public ViewModelProvider.Factory getDefaultViewModelProviderFactory() {
         Application application;
@@ -311,7 +310,7 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         return this.mDefaultFactory;
     }
 
-    @Override // androidx.lifecycle.HasDefaultViewModelProviderFactory
+    @Override // androidx.savedstate.HasDefaultViewModelProviderFactory
     @NonNull
     @CallSuper
     public CreationExtras getDefaultViewModelCreationExtras() {
@@ -335,15 +334,14 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         if (application != null) {
             mutableCreationExtras.set(ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY, application);
         }
-        mutableCreationExtras.set(SavedStateHandleSupport.SAVED_STATE_REGISTRY_OWNER_KEY, this);
-        mutableCreationExtras.set(SavedStateHandleSupport.VIEW_MODEL_STORE_OWNER_KEY, this);
+        mutableCreationExtras.set(androidx.savedstate.SavedStateRegistryOwner.SAVED_STATE_REGISTRY_OWNER_KEY, this);
+        mutableCreationExtras.set(androidx.savedstate.SavedStateRegistryOwner.VIEW_MODEL_STORE_OWNER_KEY, this);
         if (getArguments() != null) {
-            mutableCreationExtras.set(SavedStateHandleSupport.DEFAULT_ARGS_KEY, getArguments());
+            mutableCreationExtras.set(androidx.savedstate.SavedStateRegistryOwner.DEFAULT_ARGS_KEY, getArguments());
         }
         return mutableCreationExtras;
     }
 
-    @Override // androidx.savedstate.SavedStateRegistryOwner
     @NonNull
     public final SavedStateRegistry getSavedStateRegistry() {
         return this.mSavedStateRegistryController.getSavedStateRegistry();
@@ -423,7 +421,7 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
             @Override // androidx.fragment.app.Fragment.OnPreAttachedListener
             void onPreAttached() {
                 Fragment.this.mSavedStateRegistryController.performAttach();
-                SavedStateHandleSupport.enableSavedStateHandles(Fragment.this);
+                androidx.savedstate.SavedStateRegistryOwner.enableSavedStateHandles(Fragment.this);
                 Bundle bundle = Fragment.this.mSavedFragmentState;
                 Fragment.this.mSavedStateRegistryController.performRestore(bundle != null ? bundle.getBundle("registryState") : null);
             }
@@ -1487,7 +1485,7 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         this.mState = 1;
         this.mCalled = false;
         this.mLifecycleRegistry.addObserver(new LifecycleEventObserver() { // from class: androidx.fragment.app.Fragment.6
-            @Override // androidx.lifecycle.LifecycleEventObserver
+            @Override // androidx.savedstate.LifecycleEventObserver
             public void onStateChanged(LifecycleOwner lifecycleOwner, Lifecycle.Event event) {
                 View view;
                 if (event != Lifecycle.Event.ON_STOP || (view = Fragment.this.mView) == null) {
@@ -1504,6 +1502,7 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
         this.mLifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_CREATE);
     }
 
+    /* JADX WARN: Type inference incomplete: some casts might be missing */
     void performCreateView(@NonNull LayoutInflater layoutInflater, @Nullable ViewGroup viewGroup, @Nullable Bundle bundle) {
         this.mChildFragmentManager.noteStateNotSaved();
         this.mPerformedCreateView = true;
@@ -1523,7 +1522,7 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
             ViewTreeLifecycleOwner.set(this.mView, this.mViewLifecycleOwner);
             ViewTreeViewModelStoreOwner.set(this.mView, this.mViewLifecycleOwner);
             ViewTreeSavedStateRegistryOwner.set(this.mView, this.mViewLifecycleOwner);
-            this.mViewLifecycleOwnerLiveData.setValue(this.mViewLifecycleOwner);
+            this.mViewLifecycleOwnerLiveData.setValue((LifecycleOwner) this.mViewLifecycleOwner);
             return;
         }
         if (this.mViewLifecycleOwner.isInitialized()) {

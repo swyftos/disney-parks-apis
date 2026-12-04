@@ -1,19 +1,19 @@
 package androidx.media3.extractor.text.webvtt;
 
 import android.text.TextUtils;
+import androidx.constraintlayout.core.motion.utils.TypedValues;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.ColorParser;
 import androidx.media3.common.util.Log;
 import androidx.media3.common.util.ParsableByteArray;
 import androidx.media3.common.util.Util;
 import com.google.common.base.Ascii;
-import com.urbanairship.AirshipConfigOptions;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class WebvttCssParser {
     private static final Pattern VOICE_NAME_PATTERN = Pattern.compile("\\[voice=\"([^\"]*)\"\\]");
     private static final Pattern FONT_SIZE_PATTERN = Pattern.compile("^((?:[0-9]*\\.)?[0-9]+)(px|em|%)$");
@@ -104,7 +104,7 @@ final class WebvttCssParser {
                     parsableByteArray.setPosition(position);
                 }
             }
-            if ("color".equals(identifier)) {
+            if (TypedValues.Custom.S_COLOR.equals(identifier)) {
                 webvttCssStyle.setFontColor(ColorParser.parseCssColor(propertyValue));
                 return;
             }
@@ -126,7 +126,7 @@ final class WebvttCssParser {
                 }
             }
             if ("text-combine-upright".equals(identifier)) {
-                if (!AirshipConfigOptions.FEATURE_ALL.equals(propertyValue) && !propertyValue.startsWith("digits")) {
+                if (!"all".equals(propertyValue) && !propertyValue.startsWith("digits")) {
                     z = false;
                 }
                 webvttCssStyle.setCombineUpright(z);
@@ -268,7 +268,7 @@ final class WebvttCssParser {
     private static void parseFontSize(String str, WebvttCssStyle webvttCssStyle) {
         Matcher matcher = FONT_SIZE_PATTERN.matcher(Ascii.toLowerCase(str));
         if (!matcher.matches()) {
-            Log.m230w("WebvttCssParser", "Invalid font-size: '" + str + "'.");
+            Log.w("WebvttCssParser", "Invalid font-size: '" + str + "'.");
             return;
         }
         String str2 = (String) Assertions.checkNotNull(matcher.group(2));

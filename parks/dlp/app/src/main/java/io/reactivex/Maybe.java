@@ -108,9 +108,11 @@ import io.reactivex.schedulers.Schedulers;
 import java.util.concurrent.Callable;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
+import kotlin.jvm.internal.IntCompanionObject;
+import kotlin.jvm.internal.LongCompanionObject;
 import org.reactivestreams.Publisher;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class Maybe<T> implements MaybeSource<T> {
     protected abstract void subscribeActual(MaybeObserver<? super T> maybeObserver);
 
@@ -372,7 +374,7 @@ public abstract class Maybe<T> implements MaybeSource<T> {
     @BackpressureSupport(BackpressureKind.FULL)
     @CheckReturnValue
     public static <T> Flowable<T> merge(Publisher<? extends MaybeSource<? extends T>> publisher) {
-        return merge(publisher, Integer.MAX_VALUE);
+        return merge(publisher, IntCompanionObject.MAX_VALUE);
     }
 
     @SchedulerSupport("none")
@@ -462,7 +464,7 @@ public abstract class Maybe<T> implements MaybeSource<T> {
     @BackpressureSupport(BackpressureKind.FULL)
     @CheckReturnValue
     public static <T> Flowable<T> mergeDelayError(Publisher<? extends MaybeSource<? extends T>> publisher) {
-        return mergeDelayError(publisher, Integer.MAX_VALUE);
+        return mergeDelayError(publisher, IntCompanionObject.MAX_VALUE);
     }
 
     @SchedulerSupport("none")
@@ -714,8 +716,7 @@ public abstract class Maybe<T> implements MaybeSource<T> {
 
     @SchedulerSupport("none")
     @CheckReturnValue
-    /* JADX INFO: renamed from: as */
-    public final <R> R m1824as(@NonNull MaybeConverter<T, ? extends R> maybeConverter) {
+    public final <R> R as(@NonNull MaybeConverter<T, ? extends R> maybeConverter) {
         return (R) ((MaybeConverter) ObjectHelper.requireNonNull(maybeConverter, "converter is null")).apply(this);
     }
 
@@ -1102,8 +1103,7 @@ public abstract class Maybe<T> implements MaybeSource<T> {
     @SchedulerSupport("none")
     @CheckReturnValue
     @NonNull
-    /* JADX INFO: renamed from: to */
-    public final <R> R m1825to(Function<? super Maybe<T>, R> function) {
+    public final <R> R to(Function<? super Maybe<T>, R> function) {
         try {
             return (R) ((Function) ObjectHelper.requireNonNull(function, "convert is null")).apply(this);
         } catch (Throwable th) {
@@ -1211,7 +1211,7 @@ public abstract class Maybe<T> implements MaybeSource<T> {
     @BackpressureSupport(BackpressureKind.FULL)
     @CheckReturnValue
     public final Flowable<T> repeat() {
-        return repeat(Long.MAX_VALUE);
+        return repeat(LongCompanionObject.MAX_VALUE);
     }
 
     @SchedulerSupport("none")
@@ -1238,7 +1238,7 @@ public abstract class Maybe<T> implements MaybeSource<T> {
     @SchedulerSupport("none")
     @CheckReturnValue
     public final Maybe<T> retry() {
-        return retry(Long.MAX_VALUE, Functions.alwaysTrue());
+        return retry(LongCompanionObject.MAX_VALUE, Functions.alwaysTrue());
     }
 
     @SchedulerSupport("none")
@@ -1262,7 +1262,7 @@ public abstract class Maybe<T> implements MaybeSource<T> {
     @SchedulerSupport("none")
     @CheckReturnValue
     public final Maybe<T> retry(Predicate<? super Throwable> predicate) {
-        return retry(Long.MAX_VALUE, predicate);
+        return retry(LongCompanionObject.MAX_VALUE, predicate);
     }
 
     @SchedulerSupport("none")
@@ -1270,7 +1270,7 @@ public abstract class Maybe<T> implements MaybeSource<T> {
     @NonNull
     public final Maybe<T> retryUntil(BooleanSupplier booleanSupplier) {
         ObjectHelper.requireNonNull(booleanSupplier, "stop is null");
-        return retry(Long.MAX_VALUE, Functions.predicateReverseFor(booleanSupplier));
+        return retry(LongCompanionObject.MAX_VALUE, Functions.predicateReverseFor(booleanSupplier));
     }
 
     @SchedulerSupport("none")

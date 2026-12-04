@@ -1,5 +1,6 @@
 package org.bouncycastle.crypto.macs;
 
+import org.bouncycastle.bcpg.sig.RevocationKeyTags;
 import org.bouncycastle.crypto.CipherParameters;
 import org.bouncycastle.crypto.DataLengthException;
 import org.bouncycastle.crypto.Mac;
@@ -8,7 +9,7 @@ import org.bouncycastle.crypto.digests.DSTU7564Digest;
 import org.bouncycastle.crypto.params.KeyParameter;
 import org.bouncycastle.util.Pack;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class DSTU7564Mac implements Mac {
     private DSTU7564Digest engine;
     private long inputLength;
@@ -27,7 +28,7 @@ public class DSTU7564Mac implements Mac {
             byteLength += this.engine.getByteLength();
         }
         byte[] bArr = new byte[byteLength];
-        bArr[0] = -128;
+        bArr[0] = RevocationKeyTags.CLASS_DEFAULT;
         Pack.longToLittleEndian(this.inputLength * 8, bArr, byteLength - 12);
         this.engine.update(bArr, 0, byteLength);
     }
@@ -39,7 +40,7 @@ public class DSTU7564Mac implements Mac {
         }
         byte[] bArr2 = new byte[length];
         System.arraycopy(bArr, 0, bArr2, 0, bArr.length);
-        bArr2[bArr.length] = -128;
+        bArr2[bArr.length] = RevocationKeyTags.CLASS_DEFAULT;
         Pack.intToLittleEndian(bArr.length * 8, bArr2, length - 12);
         return bArr2;
     }

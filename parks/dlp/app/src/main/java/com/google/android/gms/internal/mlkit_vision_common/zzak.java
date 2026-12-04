@@ -1,6 +1,6 @@
 package com.google.android.gms.internal.mlkit_vision_common;
 
-import androidx.camera.video.AudioStats;
+import com.disney.id.android.crypto.BasicCrypto;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.firebase.encoders.EncodingException;
 import com.google.firebase.encoders.FieldDescriptor;
@@ -16,7 +16,7 @@ import java.util.Collection;
 import java.util.Iterator;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzak implements ObjectEncoderContext {
     private static final Charset zza = Charset.forName("UTF-8");
     private static final FieldDescriptor zzb;
@@ -29,7 +29,7 @@ final class zzak implements ObjectEncoderContext {
     private final zzao zzi = new zzao(this);
 
     static {
-        FieldDescriptor.Builder builder = FieldDescriptor.builder("key");
+        FieldDescriptor.Builder builder = FieldDescriptor.builder(BasicCrypto.KEY_STORAGE_KEY);
         zzae zzaeVar = new zzae();
         zzaeVar.zza(1);
         zzb = builder.withProperty(zzaeVar.zzb()).build();
@@ -38,8 +38,7 @@ final class zzak implements ObjectEncoderContext {
         zzaeVar2.zza(2);
         zzc = builder2.withProperty(zzaeVar2.zzb()).build();
         zzd = new ObjectEncoder() { // from class: com.google.android.gms.internal.mlkit_vision_common.zzaj
-            @Override // com.google.firebase.encoders.ObjectEncoder
-            public final void encode(Object obj, Object obj2) throws IOException {
+            public final void encode(Object obj, Object obj2) {
                 zzak.zzg((Map.Entry) obj, (ObjectEncoderContext) obj2);
             }
         };
@@ -52,12 +51,13 @@ final class zzak implements ObjectEncoderContext {
         this.zzh = objectEncoder;
     }
 
-    static /* synthetic */ void zzg(Map.Entry entry, ObjectEncoderContext objectEncoderContext) throws IOException {
+    static /* synthetic */ void zzg(Map.Entry entry, ObjectEncoderContext objectEncoderContext) {
         objectEncoderContext.add(zzb, entry.getKey());
         objectEncoderContext.add(zzc, entry.getValue());
     }
 
-    private static int zzh(FieldDescriptor fieldDescriptor) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.google.firebase.encoders.EncodingException */
+    private static int zzh(FieldDescriptor fieldDescriptor) throws EncodingException {
         zzai zzaiVar = (zzai) fieldDescriptor.getProperty(zzai.class);
         if (zzaiVar != null) {
             return zzaiVar.zza();
@@ -93,7 +93,8 @@ final class zzak implements ObjectEncoderContext {
         }
     }
 
-    private static zzai zzj(FieldDescriptor fieldDescriptor) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.google.firebase.encoders.EncodingException */
+    private static zzai zzj(FieldDescriptor fieldDescriptor) throws EncodingException {
         zzai zzaiVar = (zzai) fieldDescriptor.getProperty(zzai.class);
         if (zzaiVar != null) {
             return zzaiVar;
@@ -112,7 +113,7 @@ final class zzak implements ObjectEncoderContext {
         return this;
     }
 
-    private final zzak zzl(ValueEncoder valueEncoder, FieldDescriptor fieldDescriptor, Object obj, boolean z) throws IOException {
+    private final zzak zzl(ValueEncoder valueEncoder, FieldDescriptor fieldDescriptor, Object obj, boolean z) {
         this.zzi.zza(fieldDescriptor, z);
         valueEncoder.encode(obj, this.zzi);
         return this;
@@ -138,25 +139,24 @@ final class zzak implements ObjectEncoderContext {
         this.zze.write(((int) j) & 127);
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoderContext
     public final ObjectEncoderContext add(FieldDescriptor fieldDescriptor, double d) throws IOException {
         zza(fieldDescriptor, d, true);
         return this;
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoderContext
-    public final ObjectEncoderContext inline(Object obj) throws IOException {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.google.firebase.encoders.EncodingException */
+    public final ObjectEncoderContext inline(Object obj) throws EncodingException {
         zzf(obj);
         return this;
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoderContext
-    public final ObjectEncoderContext nested(FieldDescriptor fieldDescriptor) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.google.firebase.encoders.EncodingException */
+    public final ObjectEncoderContext nested(FieldDescriptor fieldDescriptor) throws EncodingException {
         throw new EncodingException("nested() is not implemented for protobuf encoding.");
     }
 
     final ObjectEncoderContext zza(FieldDescriptor fieldDescriptor, double d, boolean z) throws IOException {
-        if (z && d == AudioStats.AUDIO_AMPLITUDE_NONE) {
+        if (z && d == 0.0d) {
             return this;
         }
         zzn((zzh(fieldDescriptor) << 3) | 1);
@@ -173,7 +173,8 @@ final class zzak implements ObjectEncoderContext {
         return this;
     }
 
-    final ObjectEncoderContext zzc(FieldDescriptor fieldDescriptor, Object obj, boolean z) throws IOException {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.google.firebase.encoders.EncodingException */
+    final ObjectEncoderContext zzc(FieldDescriptor fieldDescriptor, Object obj, boolean z) throws EncodingException, IOException {
         if (obj == null) {
             return this;
         }
@@ -250,7 +251,8 @@ final class zzak implements ObjectEncoderContext {
         return this;
     }
 
-    final zzak zzd(FieldDescriptor fieldDescriptor, int i, boolean z) throws IOException {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.google.firebase.encoders.EncodingException */
+    final zzak zzd(FieldDescriptor fieldDescriptor, int i, boolean z) throws EncodingException, IOException {
         if (z && i == 0) {
             return this;
         }
@@ -270,7 +272,8 @@ final class zzak implements ObjectEncoderContext {
         return this;
     }
 
-    final zzak zze(FieldDescriptor fieldDescriptor, long j, boolean z) throws IOException {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.google.firebase.encoders.EncodingException */
+    final zzak zze(FieldDescriptor fieldDescriptor, long j, boolean z) throws EncodingException, IOException {
         if (z && j == 0) {
             return this;
         }
@@ -290,7 +293,8 @@ final class zzak implements ObjectEncoderContext {
         return this;
     }
 
-    final zzak zzf(Object obj) throws IOException {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.google.firebase.encoders.EncodingException */
+    final zzak zzf(Object obj) throws EncodingException {
         if (obj == null) {
             return this;
         }
@@ -302,68 +306,65 @@ final class zzak implements ObjectEncoderContext {
         return this;
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoderContext
     public final ObjectEncoderContext add(FieldDescriptor fieldDescriptor, float f) throws IOException {
         zzb(fieldDescriptor, f, true);
         return this;
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoderContext
     public final ObjectEncoderContext nested(String str) {
-        return nested(FieldDescriptor.m1676of(str));
+        return nested(FieldDescriptor.of(str));
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoderContext
-    public final /* synthetic */ ObjectEncoderContext add(FieldDescriptor fieldDescriptor, int i) throws IOException {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.google.firebase.encoders.EncodingException */
+    public final /* synthetic */ ObjectEncoderContext add(FieldDescriptor fieldDescriptor, int i) throws EncodingException, IOException {
         zzd(fieldDescriptor, i, true);
         return this;
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoderContext
-    public final /* synthetic */ ObjectEncoderContext add(FieldDescriptor fieldDescriptor, long j) throws IOException {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.google.firebase.encoders.EncodingException */
+    public final /* synthetic */ ObjectEncoderContext add(FieldDescriptor fieldDescriptor, long j) throws EncodingException, IOException {
         zze(fieldDescriptor, j, true);
         return this;
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoderContext
-    public final ObjectEncoderContext add(FieldDescriptor fieldDescriptor, Object obj) throws IOException {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.google.firebase.encoders.EncodingException */
+    public final ObjectEncoderContext add(FieldDescriptor fieldDescriptor, Object obj) throws EncodingException, IOException {
         zzc(fieldDescriptor, obj, true);
         return this;
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoderContext
-    public final /* synthetic */ ObjectEncoderContext add(FieldDescriptor fieldDescriptor, boolean z) throws IOException {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.google.firebase.encoders.EncodingException */
+    public final /* synthetic */ ObjectEncoderContext add(FieldDescriptor fieldDescriptor, boolean z) throws EncodingException, IOException {
         zzd(fieldDescriptor, z ? 1 : 0, true);
         return this;
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoderContext
     public final ObjectEncoderContext add(String str, double d) throws IOException {
-        zza(FieldDescriptor.m1676of(str), d, true);
+        zza(FieldDescriptor.of(str), d, true);
         return this;
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoderContext
-    public final ObjectEncoderContext add(String str, int i) throws IOException {
-        zzd(FieldDescriptor.m1676of(str), i, true);
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.google.firebase.encoders.EncodingException */
+    public final ObjectEncoderContext add(String str, int i) throws EncodingException, IOException {
+        zzd(FieldDescriptor.of(str), i, true);
         return this;
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoderContext
-    public final ObjectEncoderContext add(String str, long j) throws IOException {
-        zze(FieldDescriptor.m1676of(str), j, true);
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.google.firebase.encoders.EncodingException */
+    public final ObjectEncoderContext add(String str, long j) throws EncodingException, IOException {
+        zze(FieldDescriptor.of(str), j, true);
         return this;
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoderContext
-    public final ObjectEncoderContext add(String str, Object obj) throws IOException {
-        zzc(FieldDescriptor.m1676of(str), obj, true);
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.google.firebase.encoders.EncodingException */
+    public final ObjectEncoderContext add(String str, Object obj) throws EncodingException, IOException {
+        zzc(FieldDescriptor.of(str), obj, true);
         return this;
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoderContext
-    public final ObjectEncoderContext add(String str, boolean z) throws IOException {
-        zzd(FieldDescriptor.m1676of(str), z ? 1 : 0, true);
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.google.firebase.encoders.EncodingException */
+    public final ObjectEncoderContext add(String str, boolean z) throws EncodingException, IOException {
+        zzd(FieldDescriptor.of(str), z ? 1 : 0, true);
         return this;
     }
 }

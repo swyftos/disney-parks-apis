@@ -15,9 +15,8 @@ import java.lang.annotation.RetentionPolicy;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
-import okhttp3.internal.p166ws.WebSocketProtocol;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @SuppressLint({"BanParcelableUsage"})
 public final class PlaybackStateCompat implements Parcelable {
     public static final long ACTION_FAST_FORWARD = 64;
@@ -130,7 +129,7 @@ public final class PlaybackStateCompat implements Parcelable {
 
     public static int toKeyCode(long j) {
         if (j == 4) {
-            return WebSocketProtocol.PAYLOAD_SHORT;
+            return 126;
         }
         if (j == 2) {
             return 127;

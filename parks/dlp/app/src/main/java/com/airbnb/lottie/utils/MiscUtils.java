@@ -3,14 +3,14 @@ package com.airbnb.lottie.utils;
 import android.graphics.Path;
 import android.graphics.PointF;
 import androidx.annotation.FloatRange;
-import androidx.camera.video.AudioStats;
 import com.airbnb.lottie.animation.content.KeyPathElementContent;
 import com.airbnb.lottie.model.CubicCurveData;
 import com.airbnb.lottie.model.KeyPath;
 import com.airbnb.lottie.model.content.ShapeData;
+import com.brentvatne.exoplayer.ReactExoplayerView;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class MiscUtils {
     private static final PointF pathFromDataCurrentPoint = new PointF();
 
@@ -18,15 +18,15 @@ public class MiscUtils {
         return f >= f2 && f <= f3;
     }
 
-    public static double lerp(double d, double d2, @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d) double d3) {
+    public static double lerp(double d, double d2, @FloatRange(from = 0.0d, to = ReactExoplayerView.DEFAULT_MAX_HEAP_ALLOCATION_PERCENT) double d3) {
         return d + (d3 * (d2 - d));
     }
 
-    public static float lerp(float f, float f2, @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d) float f3) {
+    public static float lerp(float f, float f2, @FloatRange(from = 0.0d, to = ReactExoplayerView.DEFAULT_MAX_HEAP_ALLOCATION_PERCENT) float f3) {
         return f + (f3 * (f2 - f));
     }
 
-    public static int lerp(int i, int i2, @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d) float f) {
+    public static int lerp(int i, int i2, @FloatRange(from = 0.0d, to = ReactExoplayerView.DEFAULT_MAX_HEAP_ALLOCATION_PERCENT) float f) {
         return (int) (i + (f * (i2 - i)));
     }
 

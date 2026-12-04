@@ -5,16 +5,14 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class Statement {
     private Effect effect;
     private List resources;
     private List principals = new ArrayList();
     private List actions = new ArrayList();
     private List conditions = new ArrayList();
-
-    /* JADX INFO: renamed from: id */
-    private String f338id = null;
+    private String id = null;
 
     public enum Effect {
         Allow,
@@ -26,11 +24,11 @@ public class Statement {
     }
 
     public String getId() {
-        return this.f338id;
+        return this.id;
     }
 
     public void setId(String str) {
-        this.f338id = str;
+        this.id = str;
     }
 
     public Statement withId(String str) {

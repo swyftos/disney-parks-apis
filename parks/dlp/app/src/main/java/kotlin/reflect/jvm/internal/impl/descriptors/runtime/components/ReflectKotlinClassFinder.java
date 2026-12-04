@@ -14,7 +14,7 @@ import kotlin.reflect.jvm.internal.impl.serialization.deserialization.builtins.B
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nReflectKotlinClassFinder.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ReflectKotlinClassFinder.kt\norg/jetbrains/kotlin/descriptors/runtime/components/ReflectKotlinClassFinder\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,65:1\n1#2:66\n*E\n"})
 public final class ReflectKotlinClassFinder implements KotlinClassFinder {
     private final BuiltInsResourceLoader builtInsResourceLoader;
@@ -26,13 +26,16 @@ public final class ReflectKotlinClassFinder implements KotlinClassFinder {
         this.builtInsResourceLoader = new BuiltInsResourceLoader();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private final KotlinClassFinder.Result findKotlinClass(String str) {
         ReflectKotlinClass reflectKotlinClassCreate;
         Class<?> clsTryLoadClass = ReflectJavaClassFinderKt.tryLoadClass(this.classLoader, str);
+        byte[] bArr = null;
+        Object[] objArr = 0;
         if (clsTryLoadClass == null || (reflectKotlinClassCreate = ReflectKotlinClass.Factory.create(clsTryLoadClass)) == null) {
             return null;
         }
-        return new KotlinClassFinder.Result.KotlinClass(reflectKotlinClassCreate, null, 2, null);
+        return new KotlinClassFinder.Result.KotlinClass(reflectKotlinClassCreate, bArr, 2, objArr == true ? 1 : 0);
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.load.kotlin.KotlinClassFinder
@@ -58,10 +61,10 @@ public final class ReflectKotlinClassFinder implements KotlinClassFinder {
 
     @Override // kotlin.reflect.jvm.internal.impl.serialization.deserialization.KotlinMetadataFinder
     @Nullable
-    public InputStream findBuiltInsData(@NotNull FqName packageFqName) {
-        Intrinsics.checkNotNullParameter(packageFqName, "packageFqName");
-        if (packageFqName.startsWith(StandardNames.BUILT_INS_PACKAGE_NAME)) {
-            return this.builtInsResourceLoader.loadResource(BuiltInSerializerProtocol.INSTANCE.getBuiltInsFilePath(packageFqName));
+    public InputStream findBuiltInsData(@NotNull FqName fqName) {
+        Intrinsics.checkNotNullParameter(fqName, "packageFqName");
+        if (fqName.startsWith(StandardNames.BUILT_INS_PACKAGE_NAME)) {
+            return this.builtInsResourceLoader.loadResource(BuiltInSerializerProtocol.INSTANCE.getBuiltInsFilePath(fqName));
         }
         return null;
     }

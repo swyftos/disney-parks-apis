@@ -7,11 +7,11 @@ import androidx.annotation.RestrictTo;
 import androidx.arch.core.util.Function;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.Transformations;
-import androidx.sqlite.p009db.SupportSQLiteDatabase;
+import androidx.sqlite.db.SupportSQLiteDatabase;
 import androidx.work.impl.WorkDatabase;
 import androidx.work.impl.model.Preference;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class PreferenceUtils {
     public static final String CREATE_PREFERENCE = "CREATE TABLE IF NOT EXISTS `Preference` (`key` TEXT NOT NULL, `long_value` INTEGER, PRIMARY KEY(`key`))";
@@ -36,7 +36,6 @@ public class PreferenceUtils {
     @NonNull
     public LiveData<Long> getLastCancelAllTimeMillisLiveData() {
         return Transformations.map(this.mWorkDatabase.preferenceDao().getObservableLongValue(KEY_LAST_CANCEL_ALL_TIME_MS), new Function() { // from class: androidx.work.impl.utils.PreferenceUtils$$ExternalSyntheticLambda0
-            @Override // androidx.arch.core.util.Function
             public final Object apply(Object obj) {
                 return PreferenceUtils.lambda$getLastCancelAllTimeMillisLiveData$0((Long) obj);
             }

@@ -10,10 +10,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
 import androidx.annotation.RestrictTo;
 import androidx.core.util.Preconditions;
-import com.facebook.react.modules.appstate.AppStateModule;
-import com.facebook.react.uimanager.ViewProps;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @RequiresApi(api = 30)
 public class ViewStyle extends BundledStyle {
     @RestrictTo({RestrictTo.Scope.LIBRARY})
@@ -28,13 +26,13 @@ public class ViewStyle extends BundledStyle {
         Icon icon;
         Drawable drawableLoadDrawable;
         if (isValid()) {
-            if (this.mBundle.containsKey(AppStateModule.APP_STATE_BACKGROUND) && (icon = (Icon) this.mBundle.getParcelable(AppStateModule.APP_STATE_BACKGROUND)) != null && (drawableLoadDrawable = icon.loadDrawable(view.getContext())) != null) {
+            if (this.mBundle.containsKey("background") && (icon = (Icon) this.mBundle.getParcelable("background")) != null && (drawableLoadDrawable = icon.loadDrawable(view.getContext())) != null) {
                 view.setBackground(drawableLoadDrawable);
             }
             if (this.mBundle.containsKey("background_color")) {
                 view.setBackgroundColor(this.mBundle.getInt("background_color"));
             }
-            if (this.mBundle.containsKey(ViewProps.PADDING) && (intArray2 = this.mBundle.getIntArray(ViewProps.PADDING)) != null && intArray2.length == 4) {
+            if (this.mBundle.containsKey("padding") && (intArray2 = this.mBundle.getIntArray("padding")) != null && intArray2.length == 4) {
                 if (view.getLayoutDirection() == 0) {
                     view.setPadding(intArray2[0], intArray2[1], intArray2[2], intArray2[3]);
                 } else {
@@ -78,7 +76,7 @@ public class ViewStyle extends BundledStyle {
         @NonNull
         public B setBackground(@NonNull Icon icon) {
             Preconditions.checkNotNull(icon, "background icon should not be null");
-            this.mBundle.putParcelable(AppStateModule.APP_STATE_BACKGROUND, icon);
+            this.mBundle.putParcelable("background", icon);
             return (B) getThis();
         }
 
@@ -90,7 +88,7 @@ public class ViewStyle extends BundledStyle {
 
         @NonNull
         public B setPadding(int i, int i2, int i3, int i4) {
-            this.mBundle.putIntArray(ViewProps.PADDING, new int[]{i, i2, i3, i4});
+            this.mBundle.putIntArray("padding", new int[]{i, i2, i3, i4});
             return (B) getThis();
         }
 

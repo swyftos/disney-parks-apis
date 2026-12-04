@@ -1,6 +1,6 @@
 package com.urbanairship.util;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public interface Attributes {
     public static final String ACCOUNT_CREATION = "account_creation";
     public static final String ADVERTISING_ID = "advertising_id";

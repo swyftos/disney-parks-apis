@@ -1,6 +1,6 @@
 package ch.qos.logback.core.net.ssl;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public interface SSL {
     public static final String DEFAULT_KEYSTORE_PASSWORD = "changeit";
     public static final String DEFAULT_KEYSTORE_TYPE = "JKS";

@@ -1,10 +1,10 @@
 package com.facebook.common.media;
 
 import androidx.annotation.NonNull;
-import androidx.media3.common.MimeTypes;
 import java.util.Locale;
 import java.util.Map;
 import kotlin.Metadata;
+import kotlin.Pair;
 import kotlin.TuplesKt;
 import kotlin.collections.MapsKt;
 import kotlin.jvm.JvmField;
@@ -14,8 +14,8 @@ import kotlin.text.StringsKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
-@Metadata(m1835d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010$\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u000b\n\u0002\b\b\bÆ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0012\u0010\u0007\u001a\u00020\b2\b\u0010\t\u001a\u0004\u0018\u00010\u0006H\u0007J\u0012\u0010\n\u001a\u00020\b2\b\u0010\t\u001a\u0004\u0018\u00010\u0006H\u0007J\u0012\u0010\u000b\u001a\u00020\b2\b\u0010\t\u001a\u0004\u0018\u00010\u0006H\u0007J\u0014\u0010\f\u001a\u0004\u0018\u00010\u00062\b\b\u0001\u0010\r\u001a\u00020\u0006H\u0007J\u0014\u0010\u000e\u001a\u0004\u0018\u00010\u00062\b\b\u0001\u0010\r\u001a\u00020\u0006H\u0002J\u0012\u0010\u000f\u001a\u00020\b2\b\b\u0001\u0010\t\u001a\u00020\u0006H\u0007R\u001c\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00060\u00058\u0006X\u0087\u0004¢\u0006\u0002\n\u0000¨\u0006\u0010"}, m1836d2 = {"Lcom/facebook/common/media/MediaUtils;", "", "<init>", "()V", "ADDITIONAL_ALLOWED_MIME_TYPES", "", "", "isPhoto", "", "mimeType", "isVideo", "isThreeD", "extractMime", "path", "extractExtension", "isNonNativeSupportedMimeType", "fbcore_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
+@Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010$\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u000b\n\u0002\b\b\bÆ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0012\u0010\u0007\u001a\u00020\b2\b\u0010\t\u001a\u0004\u0018\u00010\u0006H\u0007J\u0012\u0010\n\u001a\u00020\b2\b\u0010\t\u001a\u0004\u0018\u00010\u0006H\u0007J\u0012\u0010\u000b\u001a\u00020\b2\b\u0010\t\u001a\u0004\u0018\u00010\u0006H\u0007J\u0014\u0010\f\u001a\u0004\u0018\u00010\u00062\b\b\u0001\u0010\r\u001a\u00020\u0006H\u0007J\u0014\u0010\u000e\u001a\u0004\u0018\u00010\u00062\b\b\u0001\u0010\r\u001a\u00020\u0006H\u0002J\u0012\u0010\u000f\u001a\u00020\b2\b\b\u0001\u0010\t\u001a\u00020\u0006H\u0007R\u001c\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00060\u00058\u0006X\u0087\u0004¢\u0006\u0002\n\u0000¨\u0006\u0010"}, d2 = {"Lcom/facebook/common/media/MediaUtils;", "", "<init>", "()V", "ADDITIONAL_ALLOWED_MIME_TYPES", "", "", "isPhoto", "", "mimeType", "isVideo", "isThreeD", "extractMime", "path", "extractExtension", "isNonNativeSupportedMimeType", "fbcore_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
 public final class MediaUtils {
 
     @NotNull
@@ -23,7 +23,7 @@ public final class MediaUtils {
 
     @JvmField
     @NotNull
-    public static final Map<String, String> ADDITIONAL_ALLOWED_MIME_TYPES = MapsKt.mapOf(TuplesKt.m1842to("mkv", MimeTypes.VIDEO_MATROSKA), TuplesKt.m1842to("glb", "model/gltf-binary"));
+    public static final Map<String, String> ADDITIONAL_ALLOWED_MIME_TYPES = MapsKt.mapOf(new Pair[]{TuplesKt.to("mkv", "video/x-matroska"), TuplesKt.to("glb", "model/gltf-binary")});
 
     private MediaUtils() {
     }
@@ -57,9 +57,9 @@ public final class MediaUtils {
         if (strExtractExtension == null) {
             return null;
         }
-        Locale US = Locale.US;
-        Intrinsics.checkNotNullExpressionValue(US, "US");
-        String lowerCase = strExtractExtension.toLowerCase(US);
+        Locale locale = Locale.US;
+        Intrinsics.checkNotNullExpressionValue(locale, "US");
+        String lowerCase = strExtractExtension.toLowerCase(locale);
         Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
         if (lowerCase == null) {
             return null;
@@ -69,7 +69,7 @@ public final class MediaUtils {
     }
 
     private final String extractExtension(String path) {
-        int iLastIndexOf$default = StringsKt.lastIndexOf$default((CharSequence) path, '.', 0, false, 6, (Object) null);
+        int iLastIndexOf$default = StringsKt.lastIndexOf$default(path, '.', 0, false, 6, (Object) null);
         if (iLastIndexOf$default < 0 || iLastIndexOf$default == path.length() - 1) {
             return null;
         }

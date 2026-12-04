@@ -1,6 +1,6 @@
 package com.amazonaws.regions;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public enum Regions {
     GovCloud("us-gov-west-1"),
     US_GOV_EAST_1("us-gov-east-1"),

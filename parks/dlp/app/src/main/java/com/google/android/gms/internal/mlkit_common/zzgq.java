@@ -3,9 +3,8 @@ package com.google.android.gms.internal.mlkit_common;
 import com.google.firebase.encoders.FieldDescriptor;
 import com.google.firebase.encoders.ObjectEncoder;
 import com.google.firebase.encoders.ObjectEncoderContext;
-import java.io.IOException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzgq implements ObjectEncoder {
     static final zzgq zza = new zzgq();
     private static final FieldDescriptor zzb;
@@ -50,8 +49,7 @@ final class zzgq implements ObjectEncoder {
     private zzgq() {
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoder
-    public final /* bridge */ /* synthetic */ void encode(Object obj, Object obj2) throws IOException {
+    public final /* bridge */ /* synthetic */ void encode(Object obj, Object obj2) {
         zznc zzncVar = (zznc) obj;
         ObjectEncoderContext objectEncoderContext = (ObjectEncoderContext) obj2;
         objectEncoderContext.add(zzb, zzncVar.zzc());

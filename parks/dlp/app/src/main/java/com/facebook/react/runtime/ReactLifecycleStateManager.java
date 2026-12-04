@@ -7,7 +7,7 @@ import com.facebook.infer.annotation.ThreadConfined;
 import com.facebook.react.bridge.ReactContext;
 import com.facebook.react.common.LifecycleState;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 class ReactLifecycleStateManager {
     private final BridgelessReactStateTracker mBridgelessReactStateTracker;
@@ -21,7 +21,7 @@ class ReactLifecycleStateManager {
         return this.mState;
     }
 
-    @ThreadConfined(ThreadConfined.f3385UI)
+    @ThreadConfined(ThreadConfined.UI)
     public void resumeReactContextIfHostResumed(ReactContext reactContext, @Nullable Activity activity) {
         if (this.mState == LifecycleState.RESUMED) {
             this.mBridgelessReactStateTracker.enterState("ReactContext.onHostResume()");
@@ -29,7 +29,7 @@ class ReactLifecycleStateManager {
         }
     }
 
-    @ThreadConfined(ThreadConfined.f3385UI)
+    @ThreadConfined(ThreadConfined.UI)
     public void moveToOnHostResume(@Nullable ReactContext reactContext, @Nullable Activity activity) {
         LifecycleState lifecycleState = this.mState;
         LifecycleState lifecycleState2 = LifecycleState.RESUMED;
@@ -43,7 +43,7 @@ class ReactLifecycleStateManager {
         this.mState = lifecycleState2;
     }
 
-    @ThreadConfined(ThreadConfined.f3385UI)
+    @ThreadConfined(ThreadConfined.UI)
     public void moveToOnHostPause(@Nullable ReactContext reactContext, @Nullable Activity activity) {
         if (reactContext != null) {
             LifecycleState lifecycleState = this.mState;
@@ -60,7 +60,7 @@ class ReactLifecycleStateManager {
         this.mState = LifecycleState.BEFORE_RESUME;
     }
 
-    @ThreadConfined(ThreadConfined.f3385UI)
+    @ThreadConfined(ThreadConfined.UI)
     public void moveToOnHostDestroy(@Nullable ReactContext reactContext) {
         if (reactContext != null) {
             LifecycleState lifecycleState = this.mState;

@@ -6,9 +6,9 @@ import android.view.MotionEvent;
 import androidx.test.espresso.InjectEventSecurityException;
 import androidx.test.espresso.UiController$$CC;
 import androidx.test.internal.platform.ServiceLoaderWrapper;
-import androidx.test.platform.p013ui.UiController;
+import androidx.test.platform.ui.UiController;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class UiControllerModule {
 
     private static class EspressoUiControllerAdapter implements InterruptableUiController {
@@ -22,7 +22,7 @@ public class UiControllerModule {
         public boolean injectKeyEvent(KeyEvent keyEvent) throws InjectEventSecurityException {
             try {
                 return this.platformUiController.injectKeyEvent(keyEvent);
-            } catch (androidx.test.platform.p013ui.InjectEventSecurityException e) {
+            } catch (androidx.test.platform.ui.InjectEventSecurityException e) {
                 throw new InjectEventSecurityException(e);
             }
         }
@@ -31,7 +31,7 @@ public class UiControllerModule {
         public boolean injectMotionEvent(MotionEvent motionEvent) throws InjectEventSecurityException {
             try {
                 return this.platformUiController.injectMotionEvent(motionEvent);
-            } catch (androidx.test.platform.p013ui.InjectEventSecurityException e) {
+            } catch (androidx.test.platform.ui.InjectEventSecurityException e) {
                 throw new InjectEventSecurityException(e);
             }
         }
@@ -45,7 +45,7 @@ public class UiControllerModule {
         public boolean injectString(String str) throws InjectEventSecurityException {
             try {
                 return this.platformUiController.injectString(str);
-            } catch (androidx.test.platform.p013ui.InjectEventSecurityException e) {
+            } catch (androidx.test.platform.ui.InjectEventSecurityException e) {
                 throw new InjectEventSecurityException(e);
             }
         }

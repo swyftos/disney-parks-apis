@@ -2,7 +2,7 @@ package com.google.mlkit.vision.common;
 
 import androidx.annotation.NonNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public abstract class PointF3D {
     @NonNull
     public static PointF3D from(float f, float f2, float f3) {

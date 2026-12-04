@@ -1,6 +1,5 @@
 package kotlinx.coroutines.flow;
 
-import androidx.exifinterface.media.ExifInterface;
 import kotlin.Metadata;
 import kotlin.ResultKt;
 import kotlin.Unit;
@@ -10,31 +9,31 @@ import kotlin.coroutines.jvm.internal.ContinuationImpl;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.SourceDebugExtension;
 import kotlinx.coroutines.flow.internal.SafeCollector;
+import org.bouncycastle.asn1.cmp.PKIFailureInfo;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
-@Metadata(m1835d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0002\b\b\b\u0000\u0018\u0000*\u0004\b\u0000\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u0002BD\u0012\f\u0010\u0003\u001a\b\u0012\u0004\u0012\u00028\u00000\u0002\u0012-\u0010\u0004\u001a)\b\u0001\u0012\n\u0012\b\u0012\u0004\u0012\u00028\u00000\u0002\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00070\u0006\u0012\u0006\u0012\u0004\u0018\u00010\b0\u0005¢\u0006\u0002\b\t¢\u0006\u0004\b\n\u0010\u000bJ\u000e\u0010\r\u001a\u00020\u0007H\u0086@¢\u0006\u0002\u0010\u000eJ\u0011\u0010\u000f\u001a\u00020\u00072\u0006\u0010\u0010\u001a\u00028\u0000H\u0096AR\u0014\u0010\u0003\u001a\b\u0012\u0004\u0012\u00028\u00000\u0002X\u0082\u0004¢\u0006\u0002\n\u0000R7\u0010\u0004\u001a)\b\u0001\u0012\n\u0012\b\u0012\u0004\u0012\u00028\u00000\u0002\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00070\u0006\u0012\u0006\u0012\u0004\u0018\u00010\b0\u0005¢\u0006\u0002\b\tX\u0082\u0004¢\u0006\u0004\n\u0002\u0010\f¨\u0006\u0011"}, m1836d2 = {"Lkotlinx/coroutines/flow/SubscribedFlowCollector;", ExifInterface.GPS_DIRECTION_TRUE, "Lkotlinx/coroutines/flow/FlowCollector;", "collector", "action", "Lkotlin/Function2;", "Lkotlin/coroutines/Continuation;", "", "", "Lkotlin/ExtensionFunctionType;", "<init>", "(Lkotlinx/coroutines/flow/FlowCollector;Lkotlin/jvm/functions/Function2;)V", "Lkotlin/jvm/functions/Function2;", "onSubscription", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "emit", "value", "kotlinx-coroutines-core"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
+@Metadata(d1 = {"\u0000&\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0002\b\b\b\u0000\u0018\u0000*\u0004\b\u0000\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u0002BD\u0012\f\u0010\u0003\u001a\b\u0012\u0004\u0012\u00028\u00000\u0002\u0012-\u0010\u0004\u001a)\b\u0001\u0012\n\u0012\b\u0012\u0004\u0012\u00028\u00000\u0002\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00070\u0006\u0012\u0006\u0012\u0004\u0018\u00010\b0\u0005¢\u0006\u0002\b\t¢\u0006\u0004\b\n\u0010\u000bJ\u000e\u0010\r\u001a\u00020\u0007H\u0086@¢\u0006\u0002\u0010\u000eJ\u0011\u0010\u000f\u001a\u00020\u00072\u0006\u0010\u0010\u001a\u00028\u0000H\u0096AR\u0014\u0010\u0003\u001a\b\u0012\u0004\u0012\u00028\u00000\u0002X\u0082\u0004¢\u0006\u0002\n\u0000R7\u0010\u0004\u001a)\b\u0001\u0012\n\u0012\b\u0012\u0004\u0012\u00028\u00000\u0002\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00070\u0006\u0012\u0006\u0012\u0004\u0018\u00010\b0\u0005¢\u0006\u0002\b\tX\u0082\u0004¢\u0006\u0004\n\u0002\u0010\f¨\u0006\u0011"}, d2 = {"Lkotlinx/coroutines/flow/SubscribedFlowCollector;", "T", "Lkotlinx/coroutines/flow/FlowCollector;", "collector", "action", "Lkotlin/Function2;", "Lkotlin/coroutines/Continuation;", "", "", "Lkotlin/ExtensionFunctionType;", "<init>", "(Lkotlinx/coroutines/flow/FlowCollector;Lkotlin/jvm/functions/Function2;)V", "Lkotlin/jvm/functions/Function2;", "onSubscription", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "emit", "value", "kotlinx-coroutines-core"}, k = 1, mv = {2, 0, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nShare.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Share.kt\nkotlinx/coroutines/flow/SubscribedFlowCollector\n+ 2 CoroutineScope.kt\nkotlinx/coroutines/CoroutineScopeKt\n*L\n1#1,425:1\n326#2:426\n*S KotlinDebug\n*F\n+ 1 Share.kt\nkotlinx/coroutines/flow/SubscribedFlowCollector\n*L\n416#1:426\n*E\n"})
 public final class SubscribedFlowCollector<T> implements FlowCollector<T> {
     private final Function2 action;
     private final FlowCollector collector;
 
-    /* JADX INFO: renamed from: kotlinx.coroutines.flow.SubscribedFlowCollector$onSubscription$1 */
-    static final class C74291 extends ContinuationImpl {
+    /* JADX INFO: renamed from: kotlinx.coroutines.flow.SubscribedFlowCollector$onSubscription$1, reason: invalid class name */
+    static final class AnonymousClass1 extends ContinuationImpl {
         Object L$0;
         Object L$1;
         int label;
         /* synthetic */ Object result;
 
-        C74291(Continuation continuation) {
+        AnonymousClass1(Continuation continuation) {
             super(continuation);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             this.result = obj;
-            this.label |= Integer.MIN_VALUE;
+            this.label |= PKIFailureInfo.systemUnavail;
             return SubscribedFlowCollector.this.onSubscription(this);
         }
     }
@@ -56,34 +55,34 @@ public final class SubscribedFlowCollector<T> implements FlowCollector<T> {
     /* JADX WARN: Code duplicated, block: B:7:0x0013  */
     @Nullable
     public final Object onSubscription(@NotNull Continuation<? super Unit> continuation) throws Throwable {
-        C74291 c74291;
+        AnonymousClass1 anonymousClass1;
         Throwable th;
         SafeCollector safeCollector;
         SubscribedFlowCollector<T> subscribedFlowCollector;
         FlowCollector flowCollector;
-        if (continuation instanceof C74291) {
-            c74291 = (C74291) continuation;
-            int i = c74291.label;
-            if ((i & Integer.MIN_VALUE) != 0) {
-                c74291.label = i - Integer.MIN_VALUE;
+        if (continuation instanceof AnonymousClass1) {
+            anonymousClass1 = (AnonymousClass1) continuation;
+            int i = anonymousClass1.label;
+            if ((i & PKIFailureInfo.systemUnavail) != 0) {
+                anonymousClass1.label = i - PKIFailureInfo.systemUnavail;
             } else {
-                c74291 = new C74291(continuation);
+                anonymousClass1 = new AnonymousClass1(continuation);
             }
         } else {
-            c74291 = new C74291(continuation);
+            anonymousClass1 = new AnonymousClass1(continuation);
         }
-        Object obj = c74291.result;
+        Object obj = anonymousClass1.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i2 = c74291.label;
+        int i2 = anonymousClass1.label;
         if (i2 == 0) {
             ResultKt.throwOnFailure(obj);
-            SafeCollector safeCollector2 = new SafeCollector(this.collector, c74291.getContext());
+            SafeCollector safeCollector2 = new SafeCollector(this.collector, anonymousClass1.getContext());
             try {
                 Function2 function2 = this.action;
-                c74291.L$0 = this;
-                c74291.L$1 = safeCollector2;
-                c74291.label = 1;
-                if (function2.invoke(safeCollector2, c74291) == coroutine_suspended) {
+                anonymousClass1.L$0 = this;
+                anonymousClass1.L$1 = safeCollector2;
+                anonymousClass1.label = 1;
+                if (function2.invoke(safeCollector2, anonymousClass1) == coroutine_suspended) {
                     return coroutine_suspended;
                 }
                 subscribedFlowCollector = this;
@@ -93,10 +92,10 @@ public final class SubscribedFlowCollector<T> implements FlowCollector<T> {
                 if (flowCollector instanceof SubscribedFlowCollector) {
                     return Unit.INSTANCE;
                 }
-                c74291.L$0 = null;
-                c74291.L$1 = null;
-                c74291.label = 2;
-                if (((SubscribedFlowCollector) flowCollector).onSubscription(c74291) == coroutine_suspended) {
+                anonymousClass1.L$0 = null;
+                anonymousClass1.L$1 = null;
+                anonymousClass1.label = 2;
+                if (((SubscribedFlowCollector) flowCollector).onSubscription(anonymousClass1) == coroutine_suspended) {
                     return coroutine_suspended;
                 }
             } catch (Throwable th2) {
@@ -106,8 +105,8 @@ public final class SubscribedFlowCollector<T> implements FlowCollector<T> {
                 throw th;
             }
         } else if (i2 == 1) {
-            safeCollector = (SafeCollector) c74291.L$1;
-            subscribedFlowCollector = (SubscribedFlowCollector) c74291.L$0;
+            safeCollector = (SafeCollector) anonymousClass1.L$1;
+            subscribedFlowCollector = (SubscribedFlowCollector) anonymousClass1.L$0;
             try {
                 ResultKt.throwOnFailure(obj);
                 safeCollector.releaseIntercepted();
@@ -115,10 +114,10 @@ public final class SubscribedFlowCollector<T> implements FlowCollector<T> {
                 if (flowCollector instanceof SubscribedFlowCollector) {
                     return Unit.INSTANCE;
                 }
-                c74291.L$0 = null;
-                c74291.L$1 = null;
-                c74291.label = 2;
-                if (((SubscribedFlowCollector) flowCollector).onSubscription(c74291) == coroutine_suspended) {
+                anonymousClass1.L$0 = null;
+                anonymousClass1.L$1 = null;
+                anonymousClass1.label = 2;
+                if (((SubscribedFlowCollector) flowCollector).onSubscription(anonymousClass1) == coroutine_suspended) {
                     return coroutine_suspended;
                 }
             } catch (Throwable th3) {

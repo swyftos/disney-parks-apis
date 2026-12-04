@@ -7,7 +7,7 @@ import androidx.annotation.RestrictTo;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class ResolutionStrategy {
     public static final int FALLBACK_RULE_CLOSEST_HIGHER = 2;
     public static final int FALLBACK_RULE_CLOSEST_HIGHER_THEN_LOWER = 1;

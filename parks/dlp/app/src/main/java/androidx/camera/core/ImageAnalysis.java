@@ -36,8 +36,6 @@ import androidx.camera.core.resolutionselector.ResolutionFilter;
 import androidx.camera.core.resolutionselector.ResolutionSelector;
 import androidx.camera.core.resolutionselector.ResolutionStrategy;
 import androidx.core.util.Preconditions;
-import com.contentsquare.android.api.Currencies;
-import com.facebook.imagepipeline.common.RotationOptions;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.ArrayList;
@@ -46,7 +44,7 @@ import java.util.Objects;
 import java.util.UUID;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class ImageAnalysis extends UseCase {
     public static final int COORDINATE_SYSTEM_ORIGINAL = 0;
     public static final int COORDINATE_SYSTEM_SENSOR = 2;
@@ -129,7 +127,7 @@ public final class ImageAnalysis extends UseCase {
         if (defaultTargetResolution == null) {
             return builder.getUseCaseConfig();
         }
-        if (cameraInfoInternal.getSensorRotationDegrees(((Integer) builder.getMutableConfig().retrieveOption(ImageOutputConfig.OPTION_TARGET_ROTATION, 0)).intValue()) % RotationOptions.ROTATE_180 == 90) {
+        if (cameraInfoInternal.getSensorRotationDegrees(((Integer) builder.getMutableConfig().retrieveOption(ImageOutputConfig.OPTION_TARGET_ROTATION, 0)).intValue()) % 180 == 90) {
             defaultTargetResolution = new Size(defaultTargetResolution.getHeight(), defaultTargetResolution.getWidth());
         }
         UseCaseConfig useCaseConfig = builder.getUseCaseConfig();
@@ -248,7 +246,7 @@ public final class ImageAnalysis extends UseCase {
         this.mImageAnalysisAbstractAnalyzer.clearCache();
         SessionConfig.Builder builderCreatePipeline = createPipeline(getCameraId(), (ImageAnalysisConfig) getCurrentConfig(), (StreamSpec) Preconditions.checkNotNull(getAttachedStreamSpec()));
         this.mSessionConfigBuilder = builderCreatePipeline;
-        updateSessionConfig(ImageAnalysis$$ExternalSyntheticBackport2.m23m(new Object[]{builderCreatePipeline.build()}));
+        updateSessionConfig(ImageAnalysis$$ExternalSyntheticBackport2.m(new Object[]{builderCreatePipeline.build()}));
         notifyReset();
     }
 
@@ -324,7 +322,7 @@ public final class ImageAnalysis extends UseCase {
     }
 
     private boolean isFlipWH(CameraInternal cameraInternal) {
-        return isOutputImageRotationEnabled() && getRelativeRotation(cameraInternal) % RotationOptions.ROTATE_180 != 0;
+        return isOutputImageRotationEnabled() && getRelativeRotation(cameraInternal) % 180 != 0;
     }
 
     public int getBackpressureStrategy() {
@@ -411,7 +409,7 @@ public final class ImageAnalysis extends UseCase {
     protected StreamSpec onSuggestedStreamSpecUpdated(@NonNull StreamSpec streamSpec, @Nullable StreamSpec streamSpec2) {
         SessionConfig.Builder builderCreatePipeline = createPipeline(getCameraId(), (ImageAnalysisConfig) getCurrentConfig(), streamSpec);
         this.mSessionConfigBuilder = builderCreatePipeline;
-        updateSessionConfig(ImageAnalysis$$ExternalSyntheticBackport2.m23m(new Object[]{builderCreatePipeline.build()}));
+        updateSessionConfig(ImageAnalysis$$ExternalSyntheticBackport2.m(new Object[]{builderCreatePipeline.build()}));
         return streamSpec;
     }
 
@@ -420,7 +418,7 @@ public final class ImageAnalysis extends UseCase {
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
     protected StreamSpec onSuggestedStreamSpecImplementationOptionsUpdated(@NonNull Config config) {
         this.mSessionConfigBuilder.addImplementationOptions(config);
-        updateSessionConfig(ImageAnalysis$$ExternalSyntheticBackport2.m23m(new Object[]{this.mSessionConfigBuilder.build()}));
+        updateSessionConfig(ImageAnalysis$$ExternalSyntheticBackport2.m(new Object[]{this.mSessionConfigBuilder.build()}));
         return getAttachedStreamSpec().toBuilder().setImplementationOptions(config).build();
     }
 
@@ -439,7 +437,7 @@ public final class ImageAnalysis extends UseCase {
         private static final Size DEFAULT_TARGET_RESOLUTION;
 
         static {
-            Size size = new Size(640, Currencies.MUR);
+            Size size = new Size(640, 480);
             DEFAULT_TARGET_RESOLUTION = size;
             DynamicRange dynamicRange = DynamicRange.SDR;
             DEFAULT_DYNAMIC_RANGE = dynamicRange;

@@ -15,12 +15,12 @@ import com.google.android.gms.common.annotation.KeepForSdk;
 import com.google.android.gms.common.internal.ShowFirstParty;
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
-import com.urbanairship.push.PushMessage;
+import com.google.android.material.transformation.FabTransformationScrimBehavior;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @SafeParcelable.Class(creator = "RemoteMessageCreator")
 @SafeParcelable.Reserved({1})
 public final class RemoteMessage extends AbstractSafeParcelable {
@@ -37,7 +37,7 @@ public final class RemoteMessage extends AbstractSafeParcelable {
     }
 
     @SafeParcelable.Constructor
-    public RemoteMessage(@SafeParcelable.Param(m1452id = 2) Bundle bundle) {
+    public RemoteMessage(@SafeParcelable.Param(id = 2) Bundle bundle) {
         this.bundle = bundle;
     }
 
@@ -45,7 +45,6 @@ public final class RemoteMessage extends AbstractSafeParcelable {
         intent.putExtras(this.bundle);
     }
 
-    @Override // android.os.Parcelable
     public final void writeToParcel(@NonNull Parcel parcel, int i) {
         RemoteMessageCreator.writeToParcel(this, parcel, i);
     }
@@ -62,7 +61,7 @@ public final class RemoteMessage extends AbstractSafeParcelable {
                 String strValueOf = String.valueOf(str);
                 throw new IllegalArgumentException(strValueOf.length() != 0 ? "Invalid to: ".concat(strValueOf) : new String("Invalid to: "));
             }
-            bundle.putString(Constants.MessagePayloadKeys.f3574TO, str);
+            bundle.putString(Constants.MessagePayloadKeys.TO, str);
         }
 
         @NonNull
@@ -72,7 +71,7 @@ public final class RemoteMessage extends AbstractSafeParcelable {
                 bundle.putString((String) entry.getKey(), (String) entry.getValue());
             }
             bundle.putAll(this.bundle);
-            this.bundle.remove("from");
+            this.bundle.remove(Constants.MessagePayloadKeys.FROM);
             return new RemoteMessage(bundle);
         }
 
@@ -115,7 +114,7 @@ public final class RemoteMessage extends AbstractSafeParcelable {
         }
 
         @NonNull
-        public Builder setTtl(@IntRange(from = 0, m4to = 86400) int i) {
+        public Builder setTtl(@IntRange(from = FabTransformationScrimBehavior.COLLAPSE_DELAY, to = 86400) int i) {
             this.bundle.putString(Constants.MessagePayloadKeys.TTL, String.valueOf(i));
             return this;
         }
@@ -134,12 +133,12 @@ public final class RemoteMessage extends AbstractSafeParcelable {
 
     @Nullable
     public final String getFrom() {
-        return this.bundle.getString("from");
+        return this.bundle.getString(Constants.MessagePayloadKeys.FROM);
     }
 
     @Nullable
     public final String getTo() {
-        return this.bundle.getString(Constants.MessagePayloadKeys.f3574TO);
+        return this.bundle.getString(Constants.MessagePayloadKeys.TO);
     }
 
     @NonNull
@@ -164,7 +163,7 @@ public final class RemoteMessage extends AbstractSafeParcelable {
     @Nullable
     public final String getMessageId() {
         String string = this.bundle.getString(Constants.MessagePayloadKeys.MSGID);
-        return string == null ? this.bundle.getString("message_id") : string;
+        return string == null ? this.bundle.getString(Constants.MessagePayloadKeys.MSGID_SERVER) : string;
     }
 
     @Nullable
@@ -431,7 +430,7 @@ public final class RemoteMessage extends AbstractSafeParcelable {
     }
 
     private final int getMessagePriority(String str) {
-        if (PushMessage.PRIORITY_HIGH.equals(str)) {
+        if ("high".equals(str)) {
             return 1;
         }
         return "normal".equals(str) ? 2 : 0;

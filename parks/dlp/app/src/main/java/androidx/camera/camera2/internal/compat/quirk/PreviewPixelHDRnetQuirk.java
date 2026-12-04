@@ -6,7 +6,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class PreviewPixelHDRnetQuirk implements Quirk {
     private static final List SUPPORTED_DEVICES = Arrays.asList("sunfish", "bramble", "redfin", "barbet");
 

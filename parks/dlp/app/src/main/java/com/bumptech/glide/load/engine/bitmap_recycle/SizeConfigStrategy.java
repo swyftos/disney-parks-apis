@@ -9,9 +9,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.NavigableMap;
 import java.util.TreeMap;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @RequiresApi(19)
 public class SizeConfigStrategy implements LruPoolStrategy {
     private static final Bitmap.Config[] ALPHA_8_IN_CONFIGS;
@@ -130,7 +129,7 @@ public class SizeConfigStrategy implements LruPoolStrategy {
         sb.append(", sortedSizes=(");
         for (Map.Entry entry : this.sortedSizes.entrySet()) {
             sb.append(entry.getKey());
-            sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+            sb.append('[');
             sb.append(entry.getValue());
             sb.append("], ");
         }
@@ -204,7 +203,7 @@ public class SizeConfigStrategy implements LruPoolStrategy {
         if (Bitmap.Config.RGBA_F16.equals(config)) {
             return RGBA_F16_IN_CONFIGS;
         }
-        int i = C23061.$SwitchMap$android$graphics$Bitmap$Config[config.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$android$graphics$Bitmap$Config[config.ordinal()];
         if (i == 1) {
             return ARGB_8888_IN_CONFIGS;
         }
@@ -220,8 +219,8 @@ public class SizeConfigStrategy implements LruPoolStrategy {
         return new Bitmap.Config[]{config};
     }
 
-    /* JADX INFO: renamed from: com.bumptech.glide.load.engine.bitmap_recycle.SizeConfigStrategy$1 */
-    static /* synthetic */ class C23061 {
+    /* JADX INFO: renamed from: com.bumptech.glide.load.engine.bitmap_recycle.SizeConfigStrategy$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$android$graphics$Bitmap$Config;
 
         static {

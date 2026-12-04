@@ -4,7 +4,7 @@ import com.facebook.infer.annotation.Functional;
 import com.facebook.infer.annotation.Nullsafe;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public enum TriState {
     YES,
@@ -26,8 +26,8 @@ public enum TriState {
         return bool != null ? valueOf(bool.booleanValue()) : UNSET;
     }
 
-    /* JADX INFO: renamed from: com.facebook.common.util.TriState$1 */
-    static /* synthetic */ class C30431 {
+    /* JADX INFO: renamed from: com.facebook.common.util.TriState$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$facebook$common$util$TriState;
 
         static {
@@ -50,7 +50,7 @@ public enum TriState {
 
     @Functional
     public boolean asBoolean() {
-        int i = C30431.$SwitchMap$com$facebook$common$util$TriState[ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$facebook$common$util$TriState[ordinal()];
         if (i == 1) {
             return true;
         }
@@ -65,7 +65,7 @@ public enum TriState {
 
     @Functional
     public boolean asBoolean(boolean z) {
-        int i = C30431.$SwitchMap$com$facebook$common$util$TriState[ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$facebook$common$util$TriState[ordinal()];
         if (i == 1) {
             return true;
         }
@@ -81,7 +81,7 @@ public enum TriState {
     @Nullable
     @Functional
     public Boolean asBooleanObject() {
-        int i = C30431.$SwitchMap$com$facebook$common$util$TriState[ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$facebook$common$util$TriState[ordinal()];
         if (i == 1) {
             return Boolean.TRUE;
         }
@@ -96,7 +96,7 @@ public enum TriState {
 
     @Functional
     public int getDbValue() {
-        int i = C30431.$SwitchMap$com$facebook$common$util$TriState[ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$facebook$common$util$TriState[ordinal()];
         int i2 = 1;
         if (i != 1) {
             i2 = 2;

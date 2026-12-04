@@ -6,11 +6,12 @@ import android.os.IInterface;
 import android.os.Parcel;
 import android.os.RemoteException;
 import androidx.annotation.RestrictTo;
+import ch.qos.logback.core.CoreConstants;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY})
 public interface IMultiInstanceInvalidationService extends IInterface {
-    public static final String DESCRIPTOR = "androidx$room$IMultiInstanceInvalidationService".replace('$', '.');
+    public static final String DESCRIPTOR = "androidx$room$IMultiInstanceInvalidationService".replace(CoreConstants.DOLLAR, CoreConstants.DOT);
 
     public static class Default implements IMultiInstanceInvalidationService {
         @Override // android.os.IInterface

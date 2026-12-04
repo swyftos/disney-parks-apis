@@ -1,28 +1,29 @@
 package com.google.android.gms.internal.mlkit_vision_barcode;
 
-import com.ReactNativeBlobUtil.ReactNativeBlobUtilConst;
+import com.disney.id.android.localdata.EncryptedSharedPreferences;
+import com.disney.id.android.tracker.OneIDTrackerEvent;
+import com.facebook.react.devsupport.StackTraceHelper;
 import com.google.firebase.encoders.FieldDescriptor;
 import com.google.firebase.encoders.ObjectEncoder;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzkx implements ObjectEncoder {
     static final zzkx zza = new zzkx();
 
     static {
-        FieldDescriptor.Builder builder = FieldDescriptor.builder("name");
+        FieldDescriptor.Builder builder = FieldDescriptor.builder(StackTraceHelper.NAME_KEY);
         zzfa zzfaVar = new zzfa();
         zzfaVar.zza(1);
         builder.withProperty(zzfaVar.zzb()).build();
-        FieldDescriptor.Builder builder2 = FieldDescriptor.builder("version");
+        FieldDescriptor.Builder builder2 = FieldDescriptor.builder(EncryptedSharedPreferences.STORAGE_VERSION_KEY);
         zzfa zzfaVar2 = new zzfa();
         zzfaVar2.zza(2);
         builder2.withProperty(zzfaVar2.zzb()).build();
-        FieldDescriptor.Builder builder3 = FieldDescriptor.builder("source");
+        FieldDescriptor.Builder builder3 = FieldDescriptor.builder(OneIDTrackerEvent.EVENT_PARAM_REPORTING_SOURCE);
         zzfa zzfaVar3 = new zzfa();
         zzfaVar3.zza(3);
         builder3.withProperty(zzfaVar3.zzb()).build();
-        FieldDescriptor.Builder builder4 = FieldDescriptor.builder(ReactNativeBlobUtilConst.DATA_ENCODE_URI);
+        FieldDescriptor.Builder builder4 = FieldDescriptor.builder("uri");
         zzfa zzfaVar4 = new zzfa();
         zzfaVar4.zza(4);
         builder4.withProperty(zzfaVar4.zzb()).build();
@@ -34,7 +35,7 @@ final class zzkx implements ObjectEncoder {
         zzfa zzfaVar6 = new zzfa();
         zzfaVar6.zza(6);
         builder6.withProperty(zzfaVar6.zzb()).build();
-        FieldDescriptor.Builder builder7 = FieldDescriptor.builder(TCEventPropertiesNames.TCP_SIZE);
+        FieldDescriptor.Builder builder7 = FieldDescriptor.builder("size");
         zzfa zzfaVar7 = new zzfa();
         zzfaVar7.zza(7);
         builder7.withProperty(zzfaVar7.zzb()).build();
@@ -51,7 +52,6 @@ final class zzkx implements ObjectEncoder {
     private zzkx() {
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoder
     public final /* bridge */ /* synthetic */ void encode(Object obj, Object obj2) {
         throw null;
     }

@@ -3,7 +3,7 @@ package com.reactnativecommunity.geolocation;
 import com.facebook.react.bridge.Arguments;
 import com.facebook.react.bridge.WritableMap;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class PositionError {
     public static int ACTIVITY_NULL = 4;
     public static int PERMISSION_DENIED = 1;

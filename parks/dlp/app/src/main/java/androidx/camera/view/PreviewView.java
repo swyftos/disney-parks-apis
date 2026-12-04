@@ -43,12 +43,12 @@ import androidx.camera.view.internal.compat.quirk.SurfaceViewStretchedQuirk;
 import androidx.camera.view.transform.OutputTransform;
 import androidx.core.content.ContextCompat;
 import androidx.core.view.ViewCompat;
-import androidx.lifecycle.LiveData;
-import androidx.lifecycle.MutableLiveData;
+import androidx.savedstate.LiveData;
+import androidx.savedstate.MutableLiveData;
 import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class PreviewView extends FrameLayout {
     private static final ImplementationMode DEFAULT_IMPL_MODE = ImplementationMode.PERFORMANCE;
     final AtomicReference mActiveStreamStateObserver;
@@ -88,9 +88,9 @@ public final class PreviewView extends FrameLayout {
         attachToControllerIfReady(true);
     }
 
-    /* JADX INFO: renamed from: androidx.camera.view.PreviewView$1 */
-    class C03441 implements Preview.SurfaceProvider {
-        C03441() {
+    /* JADX INFO: renamed from: androidx.camera.view.PreviewView$1, reason: invalid class name */
+    class AnonymousClass1 implements Preview.SurfaceProvider {
+        AnonymousClass1() {
         }
 
         @Override // androidx.camera.core.Preview.SurfaceProvider
@@ -106,7 +106,7 @@ public final class PreviewView extends FrameLayout {
                 });
                 return;
             }
-            Logger.m28d("PreviewView", "Surface requested by Preview.");
+            Logger.d("PreviewView", "Surface requested by Preview.");
             final CameraInternal camera = surfaceRequest.getCamera();
             PreviewView.this.mCameraInfoInternal = camera.getCameraInfoInternal();
             PreviewView.this.mPreviewViewMeteringPointFactory.setSensorRect(camera.getCameraControlInternal().getSensorRect());
@@ -161,7 +161,7 @@ public final class PreviewView extends FrameLayout {
         public /* synthetic */ void lambda$onSurfaceRequested$1(CameraInternal cameraInternal, SurfaceRequest surfaceRequest, SurfaceRequest.TransformationInfo transformationInfo) {
             PreviewView previewView;
             PreviewViewImplementation previewViewImplementation;
-            Logger.m28d("PreviewView", "Preview transformation info updated. " + transformationInfo);
+            Logger.d("PreviewView", "Preview transformation info updated. " + transformationInfo);
             PreviewView.this.mPreviewTransform.setTransformationInfo(transformationInfo, surfaceRequest.getResolution(), cameraInternal.getCameraInfoInternal().getLensFacing() == 0);
             if (transformationInfo.getTargetRotation() == -1 || ((previewViewImplementation = (previewView = PreviewView.this).mImplementation) != null && (previewViewImplementation instanceof SurfaceViewImplementation))) {
                 PreviewView.this.mUseDisplayRotation = true;
@@ -173,7 +173,7 @@ public final class PreviewView extends FrameLayout {
 
         /* JADX INFO: Access modifiers changed from: private */
         public /* synthetic */ void lambda$onSurfaceRequested$2(PreviewStreamStateObserver previewStreamStateObserver, CameraInternal cameraInternal) {
-            if (PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(PreviewView.this.mActiveStreamStateObserver, previewStreamStateObserver, null)) {
+            if (PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m(PreviewView.this.mActiveStreamStateObserver, previewStreamStateObserver, null)) {
                 previewStreamStateObserver.updatePreviewStreamState(StreamState.IDLE);
             }
             previewStreamStateObserver.clear();
@@ -214,7 +214,7 @@ public final class PreviewView extends FrameLayout {
                 this.f$0.lambda$new$0(view, i3, i4, i5, i6, i7, i8, i9, i10);
             }
         };
-        this.mSurfaceProvider = new C03441();
+        this.mSurfaceProvider = new AnonymousClass1();
         Threads.checkMainThread();
         TypedArray typedArrayObtainStyledAttributes = context.getTheme().obtainStyledAttributes(attributeSet, R.styleable.PreviewView, i, i2);
         ViewCompat.saveAttributeDataForStyleable(this, context, R.styleable.PreviewView, attributeSet, typedArrayObtainStyledAttributes, i, i2);
@@ -544,14 +544,14 @@ public final class PreviewView extends FrameLayout {
         }
         Rect surfaceCropRect = this.mPreviewTransform.getSurfaceCropRect();
         if (surfaceToPreviewViewMatrix == null || surfaceCropRect == null) {
-            Logger.m28d("PreviewView", "Transform info is not ready");
+            Logger.d("PreviewView", "Transform info is not ready");
             return null;
         }
         surfaceToPreviewViewMatrix.preConcat(TransformUtils.getNormalizedToBuffer(surfaceCropRect));
         if (this.mImplementation instanceof TextureViewImplementation) {
             surfaceToPreviewViewMatrix.postConcat(getMatrix());
         } else if (!getMatrix().isIdentity()) {
-            Logger.m34w("PreviewView", "PreviewView needs to be in COMPATIBLE mode for the transform to work correctly.");
+            Logger.w("PreviewView", "PreviewView needs to be in COMPATIBLE mode for the transform to work correctly.");
         }
         return new OutputTransform(surfaceToPreviewViewMatrix, new Size(surfaceCropRect.width(), surfaceCropRect.height()));
     }
@@ -576,7 +576,7 @@ public final class PreviewView extends FrameLayout {
             this.mCameraController.attachPreviewSurface(getSurfaceProvider(), viewPort);
         } catch (IllegalStateException e) {
             if (z) {
-                Logger.m31e("PreviewView", e.toString(), e);
+                Logger.e("PreviewView", e.toString(), e);
                 return;
             }
             throw e;
@@ -586,7 +586,7 @@ public final class PreviewView extends FrameLayout {
     private void setScreenFlashUiInfo(ImageCapture.ScreenFlash screenFlash) {
         CameraController cameraController = this.mCameraController;
         if (cameraController == null) {
-            Logger.m28d("PreviewView", "setScreenFlashUiInfo: mCameraController is null!");
+            Logger.d("PreviewView", "setScreenFlashUiInfo: mCameraController is null!");
         } else {
             cameraController.setScreenFlashUiInfo(new ScreenFlashUiInfo(ScreenFlashUiInfo.ProviderType.PREVIEW_VIEW, screenFlash));
         }

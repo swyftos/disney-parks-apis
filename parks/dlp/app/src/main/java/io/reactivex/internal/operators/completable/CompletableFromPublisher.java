@@ -5,10 +5,11 @@ import io.reactivex.CompletableObserver;
 import io.reactivex.FlowableSubscriber;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.subscriptions.SubscriptionHelper;
+import kotlin.jvm.internal.LongCompanionObject;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscription;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class CompletableFromPublisher<T> extends Completable {
     final Publisher flowable;
 
@@ -38,7 +39,7 @@ public final class CompletableFromPublisher<T> extends Completable {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
                 this.downstream.onSubscribe(this);
-                subscription.request(Long.MAX_VALUE);
+                subscription.request(LongCompanionObject.MAX_VALUE);
             }
         }
 

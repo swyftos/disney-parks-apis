@@ -5,7 +5,7 @@ import androidx.camera.core.Logger;
 import androidx.camera.extensions.internal.compat.quirk.CrashWhenOnDisableTooSoon;
 import androidx.camera.extensions.internal.compat.quirk.DeviceQuirks;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class OnEnableDisableSessionDurationCheck {
     private final boolean mEnabledMinimumDuration;
     private long mOnEnableSessionTimeStamp;
@@ -41,12 +41,12 @@ public class OnEnableDisableSessionDurationCheck {
             }
             long j3 = 100 - j2;
             try {
-                Logger.m28d("OnEnableDisableSessionDurationCheck", "onDisableSession too soon, wait " + j3 + " ms");
+                Logger.d("OnEnableDisableSessionDurationCheck", "onDisableSession too soon, wait " + j3 + " ms");
                 Thread.sleep(j3);
                 jElapsedRealtime = SystemClock.elapsedRealtime();
                 j = this.mOnEnableSessionTimeStamp;
             } catch (InterruptedException unused) {
-                Logger.m30e("OnEnableDisableSessionDurationCheck", "sleep interrupted");
+                Logger.e("OnEnableDisableSessionDurationCheck", "sleep interrupted");
                 return;
             }
         }

@@ -20,8 +20,6 @@ import android.widget.TextView;
 import androidx.appcompat.widget.AppCompatTextView;
 import androidx.core.view.ViewCompat;
 import androidx.core.widget.TextViewCompat;
-import com.facebook.imageutils.JfifUtil;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.R;
 import com.google.android.material.animation.AnimationUtils;
 import com.google.android.material.animation.AnimatorSetCompat;
@@ -30,7 +28,7 @@ import com.google.android.material.resources.MaterialResources;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class IndicatorViewController {
     private Animator captionAnimator;
     private FrameLayout captionArea;
@@ -70,7 +68,7 @@ final class IndicatorViewController {
         this.context = context;
         this.textInputView = textInputLayout;
         this.captionTranslationYPx = context.getResources().getDimensionPixelSize(R.dimen.design_textinput_caption_translate_y);
-        this.captionTranslationYAnimationDuration = MotionUtils.resolveThemeDuration(context, R.attr.motionDurationShort4, JfifUtil.MARKER_EOI);
+        this.captionTranslationYAnimationDuration = MotionUtils.resolveThemeDuration(context, R.attr.motionDurationShort4, 217);
         this.captionFadeInAnimationDuration = MotionUtils.resolveThemeDuration(context, R.attr.motionDurationMedium4, 167);
         this.captionFadeOutAnimationDuration = MotionUtils.resolveThemeDuration(context, R.attr.motionDurationShort4, 167);
         this.captionTranslationYAnimationInterpolator = MotionUtils.resolveThemeInterpolator(context, R.attr.motionEasingEmphasizedDecelerateInterpolator, AnimationUtils.LINEAR_OUT_SLOW_IN_INTERPOLATOR);
@@ -155,7 +153,7 @@ final class IndicatorViewController {
                     }
                     TextView textView2 = captionViewFromDisplayState2;
                     if (textView2 != null) {
-                        textView2.setTranslationY(BitmapDescriptorFactory.HUE_RED);
+                        textView2.setTranslationY(0.0f);
                         captionViewFromDisplayState2.setAlpha(1.0f);
                     }
                 }
@@ -165,7 +163,7 @@ final class IndicatorViewController {
                     TextView textView = captionViewFromDisplayState2;
                     if (textView != null) {
                         textView.setVisibility(0);
-                        captionViewFromDisplayState2.setAlpha(BitmapDescriptorFactory.HUE_RED);
+                        captionViewFromDisplayState2.setAlpha(0.0f);
                     }
                 }
             });
@@ -219,7 +217,7 @@ final class IndicatorViewController {
     private ObjectAnimator createCaptionOpacityAnimator(TextView textView, boolean z) {
         int i;
         TimeInterpolator timeInterpolator;
-        ObjectAnimator objectAnimatorOfFloat = ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) View.ALPHA, z ? 1.0f : BitmapDescriptorFactory.HUE_RED);
+        ObjectAnimator objectAnimatorOfFloat = ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) View.ALPHA, z ? 1.0f : 0.0f);
         if (z) {
             i = this.captionFadeInAnimationDuration;
         } else {
@@ -236,7 +234,7 @@ final class IndicatorViewController {
     }
 
     private ObjectAnimator createCaptionTranslationYAnimator(TextView textView) {
-        ObjectAnimator objectAnimatorOfFloat = ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) View.TRANSLATION_Y, -this.captionTranslationYPx, BitmapDescriptorFactory.HUE_RED);
+        ObjectAnimator objectAnimatorOfFloat = ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) View.TRANSLATION_Y, -this.captionTranslationYPx, 0.0f);
         objectAnimatorOfFloat.setDuration(this.captionTranslationYAnimationDuration);
         objectAnimatorOfFloat.setInterpolator(this.captionTranslationYAnimationInterpolator);
         return objectAnimatorOfFloat;

@@ -19,7 +19,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class HttpUrlConnectionNetworkFetcher extends BaseNetworkFetcher<HttpUrlConnectionNetworkFetchState> {
     public static final int HTTP_DEFAULT_TIMEOUT = 30000;
@@ -139,32 +139,32 @@ public class HttpUrlConnectionNetworkFetcher extends BaseNetworkFetcher<HttpUrlC
                     if (httpURLConnectionDownloadFrom == null) {
                         return;
                     }
-                } catch (Throwable th) {
-                    th = th;
+                } catch (IOException e) {
+                    e = e;
+                    callback.onFailure(e);
                     if (inputStream != null) {
                         try {
                             inputStream.close();
                         } catch (IOException unused2) {
                         }
                     }
-                    if (httpURLConnectionDownloadFrom != null) {
-                        httpURLConnectionDownloadFrom.disconnect();
-                        throw th;
+                    if (httpURLConnectionDownloadFrom == null) {
+                        return;
                     }
-                    throw th;
                 }
-            } catch (IOException e) {
-                e = e;
-                callback.onFailure(e);
+            } catch (Throwable th) {
+                th = th;
                 if (inputStream != null) {
                     try {
                         inputStream.close();
                     } catch (IOException unused3) {
                     }
                 }
-                if (httpURLConnectionDownloadFrom == null) {
-                    return;
+                if (httpURLConnectionDownloadFrom != null) {
+                    httpURLConnectionDownloadFrom.disconnect();
+                    throw th;
                 }
+                throw th;
             }
         } catch (IOException e2) {
             e = e2;

@@ -1,19 +1,18 @@
 package org.bouncycastle.jcajce.provider.config;
 
-import com.urbanairship.AirshipConfigOptions;
 import java.security.BasicPermission;
 import java.security.Permission;
 import java.util.StringTokenizer;
 import org.bouncycastle.util.Strings;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ProviderConfigurationPermission extends BasicPermission {
     private final String actions;
     private final int permissionMask;
 
     public ProviderConfigurationPermission(String str) {
         super(str);
-        this.actions = AirshipConfigOptions.FEATURE_ALL;
+        this.actions = "all";
         this.permissionMask = 63;
     }
 
@@ -40,7 +39,7 @@ public class ProviderConfigurationPermission extends BasicPermission {
                 i |= 16;
             } else if (strNextToken.equals("additionalecparameters")) {
                 i |= 32;
-            } else if (strNextToken.equals(AirshipConfigOptions.FEATURE_ALL)) {
+            } else if (strNextToken.equals("all")) {
                 i = 63;
             }
         }

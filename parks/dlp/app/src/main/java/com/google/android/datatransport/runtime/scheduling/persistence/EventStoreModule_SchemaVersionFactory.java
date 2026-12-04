@@ -2,10 +2,10 @@ package com.google.android.datatransport.runtime.scheduling.persistence;
 
 import com.google.android.datatransport.runtime.dagger.internal.Factory;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class EventStoreModule_SchemaVersionFactory implements Factory<Integer> {
-    @Override // javax.inject.Provider
-    public Integer get() {
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public Integer m1779get() {
         return Integer.valueOf(schemaVersion());
     }
 

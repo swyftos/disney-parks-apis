@@ -3,7 +3,7 @@ package io.cucumber.datatable.dependency.difflib;
 import java.io.Serializable;
 import java.util.Comparator;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class DeltaComparator implements Comparator<Delta<?>>, Serializable {
     public static final Comparator<Delta<?>> INSTANCE = new DeltaComparator();
     private static final long serialVersionUID = 1;

@@ -2,7 +2,7 @@ package com.appdynamics.repacked.gson;
 
 import com.appdynamics.repacked.gson.internal.ReflectionAccessFilterHelper;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public interface ReflectionAccessFilter {
     public static final ReflectionAccessFilter BLOCK_INACCESSIBLE_JAVA = new ReflectionAccessFilter() { // from class: com.appdynamics.repacked.gson.ReflectionAccessFilter.1
         @Override // com.appdynamics.repacked.gson.ReflectionAccessFilter

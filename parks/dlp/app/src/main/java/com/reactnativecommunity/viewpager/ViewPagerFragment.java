@@ -9,34 +9,26 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import com.appdynamics.eumagent.runtime.InstrumentationCallbacks;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ViewPagerFragment extends Fragment {
     View view;
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.fragment.app.Fragment
-    public void onPause() {
+    protected void onPause() {
         InstrumentationCallbacks.onPauseCalled(this);
         super.onPause();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.fragment.app.Fragment
-    public void onResume() {
+    protected void onResume() {
         InstrumentationCallbacks.onResumeCalled(this);
         super.onResume();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.fragment.app.Fragment
-    public void onStart() {
+    protected void onStart() {
         InstrumentationCallbacks.onStartCalled(this);
         super.onStart();
     }
 
-    /* JADX INFO: Access modifiers changed from: protected */
-    @Override // androidx.fragment.app.Fragment
-    public void onStop() {
+    protected void onStop() {
         InstrumentationCallbacks.onStopCalled(this);
         super.onStop();
     }
@@ -48,7 +40,6 @@ public class ViewPagerFragment extends Fragment {
     public ViewPagerFragment() {
     }
 
-    @Override // androidx.fragment.app.Fragment
     @Nullable
     public View onCreateView(@NonNull LayoutInflater layoutInflater, @Nullable ViewGroup viewGroup, @Nullable Bundle bundle) {
         View view = this.view;

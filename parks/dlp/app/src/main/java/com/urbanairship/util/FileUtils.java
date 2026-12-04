@@ -14,7 +14,7 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.net.URLConnection;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class FileUtils {
     public static boolean deleteRecursively(@NonNull File file) {
         if (!file.exists()) {
@@ -51,7 +51,7 @@ public abstract class FileUtils {
         FileOutputStream fileOutputStream;
         Exception e;
         int responseCode;
-        UALog.m1751v("Downloading file from: %s to: %s", url, file.getAbsolutePath());
+        UALog.v("Downloading file from: %s to: %s", new Object[]{url, file.getAbsolutePath()});
         URLConnection uRLConnection = null;
         try {
             URLConnection uRLConnectionOpenSecureConnection = ConnectionUtils.openSecureConnection(UAirship.getApplicationContext(), url);
@@ -102,7 +102,7 @@ public abstract class FileUtils {
                         uRLConnection = uRLConnectionOpenSecureConnection;
                         try {
                             file.delete();
-                            UALog.m1746e(e, "Failed to download file from: %s", url);
+                            UALog.e(e, "Failed to download file from: %s", new Object[]{url});
                             DownloadResult downloadResult4 = new DownloadResult(false, -1);
                             endRequest(uRLConnection, inputStream, fileOutputStream);
                             return downloadResult4;
@@ -150,7 +150,7 @@ public abstract class FileUtils {
                 try {
                     closeable.close();
                 } catch (Exception e) {
-                    UALog.m1745e(e);
+                    UALog.e(e);
                 }
             }
         }
@@ -160,7 +160,7 @@ public abstract class FileUtils {
                 try {
                     InstrumentationCallbacks.getErrorStream(httpURLConnection).close();
                 } catch (Exception e2) {
-                    UALog.m1745e(e2);
+                    UALog.e(e2);
                 }
             }
             httpURLConnection.disconnect();

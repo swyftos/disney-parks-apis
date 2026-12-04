@@ -5,7 +5,7 @@ import android.graphics.PointF;
 import androidx.annotation.NonNull;
 import androidx.annotation.RestrictTo;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY})
 public class CubicCurveData {
     private final PointF controlPoint1;

@@ -4,12 +4,10 @@ import java.math.BigInteger;
 import java.security.SecureRandom;
 import org.bouncycastle.util.BigIntegers;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class RandomDSAKCalculator implements DSAKCalculator {
     private static final BigInteger ZERO = BigInteger.valueOf(0);
-
-    /* JADX INFO: renamed from: q */
-    private BigInteger f4611q;
+    private BigInteger q;
     private SecureRandom random;
 
     @Override // org.bouncycastle.crypto.signers.DSAKCalculator
@@ -19,7 +17,7 @@ public class RandomDSAKCalculator implements DSAKCalculator {
 
     @Override // org.bouncycastle.crypto.signers.DSAKCalculator
     public void init(BigInteger bigInteger, SecureRandom secureRandom) {
-        this.f4611q = bigInteger;
+        this.q = bigInteger;
         this.random = secureRandom;
     }
 
@@ -30,10 +28,10 @@ public class RandomDSAKCalculator implements DSAKCalculator {
 
     @Override // org.bouncycastle.crypto.signers.DSAKCalculator
     public BigInteger nextK() {
-        int iBitLength = this.f4611q.bitLength();
+        int iBitLength = this.q.bitLength();
         while (true) {
             BigInteger bigIntegerCreateRandomBigInteger = BigIntegers.createRandomBigInteger(iBitLength, this.random);
-            if (!bigIntegerCreateRandomBigInteger.equals(ZERO) && bigIntegerCreateRandomBigInteger.compareTo(this.f4611q) < 0) {
+            if (!bigIntegerCreateRandomBigInteger.equals(ZERO) && bigIntegerCreateRandomBigInteger.compareTo(this.q) < 0) {
                 return bigIntegerCreateRandomBigInteger;
             }
         }

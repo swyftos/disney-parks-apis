@@ -9,12 +9,11 @@ import com.google.common.base.Function;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class CueEncoder {
     public byte[] encode(List<Cue> list, long j) {
         ArrayList<Bundle> bundleArrayList = BundleCollectionUtil.toBundleArrayList(list, new Function() { // from class: androidx.media3.extractor.text.CueEncoder$$ExternalSyntheticLambda0
-            @Override // com.google.common.base.Function
             public final Object apply(Object obj) {
                 return ((Cue) obj).toSerializableBundle();
             }

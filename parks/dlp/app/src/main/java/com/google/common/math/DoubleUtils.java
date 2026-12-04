@@ -1,11 +1,9 @@
 package com.google.common.math;
 
-import androidx.camera.video.AudioStats;
-import androidx.media3.exoplayer.analytics.AnalyticsListener;
 import com.google.common.base.Preconditions;
 import java.math.BigInteger;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class DoubleUtils {
     static double nextDown(double d) {
         return -Math.nextUp(-d);
@@ -47,11 +45,11 @@ abstract class DoubleUtils {
         if ((jLongValue & 1) != 0 && ((j & 1) != 0 || bigIntegerAbs.getLowestSetBit() < i2)) {
             j2++;
         }
-        return Double.longBitsToDouble(((((long) (iBitLength + AnalyticsListener.EVENT_DRM_SESSION_ACQUIRED)) << 52) + j2) | (((long) bigInteger.signum()) & Long.MIN_VALUE));
+        return Double.longBitsToDouble(((((long) (iBitLength + 1022)) << 52) + j2) | (((long) bigInteger.signum()) & Long.MIN_VALUE));
     }
 
     static double ensureNonNegative(double d) {
         Preconditions.checkArgument(!Double.isNaN(d));
-        return Math.max(d, AudioStats.AUDIO_AMPLITUDE_NONE);
+        return Math.max(d, 0.0d);
     }
 }

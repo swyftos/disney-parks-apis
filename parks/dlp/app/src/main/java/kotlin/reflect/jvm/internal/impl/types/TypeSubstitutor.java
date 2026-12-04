@@ -18,10 +18,11 @@ import kotlin.reflect.jvm.internal.impl.types.error.ErrorUtils;
 import kotlin.reflect.jvm.internal.impl.types.typeUtil.TypeUtilsKt;
 import kotlin.reflect.jvm.internal.impl.types.typesApproximation.CapturedTypeApproximationKt;
 import kotlin.reflect.jvm.internal.impl.utils.ExceptionUtilsKt;
+import org.bouncycastle.asn1.eac.EACTags;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class TypeSubstitutor {
     public static final TypeSubstitutor EMPTY = create(TypeSubstitution.EMPTY);
     private final TypeSubstitution substitution;
@@ -46,8 +47,8 @@ public class TypeSubstitutor {
                                 default:
                                     switch (i) {
                                         case 40:
-                                        case 41:
-                                        case 42:
+                                        case EACTags.INTERCHANGE_PROFILE /* 41 */:
+                                        case EACTags.CURRENCY_CODE /* 42 */:
                                             break;
                                         default:
                                             str = "Argument for @NotNull parameter '%s' of %s.%s must not be null";
@@ -108,8 +109,8 @@ public class TypeSubstitutor {
                                 default:
                                     switch (i) {
                                         case 40:
-                                        case 41:
-                                        case 42:
+                                        case EACTags.INTERCHANGE_PROFILE /* 41 */:
+                                        case EACTags.CURRENCY_CODE /* 42 */:
                                             i2 = 2;
                                             break;
                                         default:
@@ -147,8 +148,8 @@ public class TypeSubstitutor {
             case 34:
             case 37:
             case 40:
-            case 41:
-            case 42:
+            case EACTags.INTERCHANGE_PROFILE /* 41 */:
+            case EACTags.CURRENCY_CODE /* 42 */:
                 objArr[0] = "kotlin/reflect/jvm/internal/impl/types/TypeSubstitutor";
                 break;
             case 3:
@@ -177,7 +178,7 @@ public class TypeSubstitutor {
                 break;
             case 16:
             case 17:
-            case 36:
+            case EACTags.APPLICATION_EXPIRATION_DATE /* 36 */:
                 objArr[0] = "typeProjection";
                 break;
             case 18:
@@ -194,10 +195,10 @@ public class TypeSubstitutor {
                 objArr[0] = "annotations";
                 break;
             case 35:
-            case 38:
+            case EACTags.CARD_EFFECTIVE_DATE /* 38 */:
                 objArr[0] = "typeParameterVariance";
                 break;
-            case 39:
+            case EACTags.INTERCHANGE_CONTROL /* 39 */:
                 objArr[0] = "projectionKind";
                 break;
         }
@@ -238,8 +239,8 @@ public class TypeSubstitutor {
                                 default:
                                     switch (i) {
                                         case 40:
-                                        case 41:
-                                        case 42:
+                                        case EACTags.INTERCHANGE_PROFILE /* 41 */:
+                                        case EACTags.CURRENCY_CODE /* 42 */:
                                             objArr[1] = "combine";
                                             break;
                                         default:
@@ -276,8 +277,8 @@ public class TypeSubstitutor {
             case 34:
             case 37:
             case 40:
-            case 41:
-            case 42:
+            case EACTags.INTERCHANGE_PROFILE /* 41 */:
+            case EACTags.CURRENCY_CODE /* 42 */:
                 break;
             case 3:
             case 4:
@@ -315,9 +316,9 @@ public class TypeSubstitutor {
                 objArr[2] = "filterOutUnsafeVariance";
                 break;
             case 35:
-            case 36:
-            case 38:
-            case 39:
+            case EACTags.APPLICATION_EXPIRATION_DATE /* 36 */:
+            case EACTags.CARD_EFFECTIVE_DATE /* 38 */:
+            case EACTags.INTERCHANGE_CONTROL /* 39 */:
                 objArr[2] = "combine";
                 break;
         }
@@ -348,8 +349,8 @@ public class TypeSubstitutor {
                                 default:
                                     switch (i) {
                                         case 40:
-                                        case 41:
-                                        case 42:
+                                        case EACTags.INTERCHANGE_PROFILE /* 41 */:
+                                        case EACTags.CURRENCY_CODE /* 42 */:
                                             break;
                                         default:
                                             throw new IllegalArgumentException(str2);
@@ -520,8 +521,8 @@ public class TypeSubstitutor {
             return typeProjectionUnsafeSubstitute.isStarProjection() ? typeProjectionUnsafeSubstitute : new TypeProjectionImpl(typeProjectionUnsafeSubstitute.getProjectionKind(), TypeWithEnhancementKt.wrapEnhancement(typeProjectionUnsafeSubstitute.getType().unwrap(), substitute(enhancement, typeProjection.getProjectionKind())));
         }
         if (!DynamicTypesKt.isDynamic(type) && !(type.unwrap() instanceof RawType)) {
-            TypeProjection typeProjectionMo5744get = this.substitution.mo5744get(type);
-            TypeProjection typeProjectionProjectedTypeForConflictedTypeWithUnsafeVariance = typeProjectionMo5744get != null ? projectedTypeForConflictedTypeWithUnsafeVariance(type, typeProjectionMo5744get, typeParameterDescriptor, typeProjection) : null;
+            TypeProjection typeProjectionMo38get = this.substitution.mo38get(type);
+            TypeProjection typeProjectionProjectedTypeForConflictedTypeWithUnsafeVariance = typeProjectionMo38get != null ? projectedTypeForConflictedTypeWithUnsafeVariance(type, typeProjectionMo38get, typeParameterDescriptor, typeProjection) : null;
             Variance projectionKind = typeProjection.getProjectionKind();
             if (typeProjectionProjectedTypeForConflictedTypeWithUnsafeVariance == null && FlexibleTypesKt.isFlexible(type) && !TypeCapabilitiesKt.isCustomTypeParameter(type)) {
                 FlexibleType flexibleTypeAsFlexibleType = FlexibleTypesKt.asFlexibleType(type);
@@ -534,7 +535,7 @@ public class TypeSubstitutor {
                 if (typeProjectionProjectedTypeForConflictedTypeWithUnsafeVariance != null) {
                     VarianceConflictType varianceConflictTypeConflictType = conflictType(projectionKind, typeProjectionProjectedTypeForConflictedTypeWithUnsafeVariance.getProjectionKind());
                     if (!CapturedTypeConstructorKt.isCaptured(type)) {
-                        int i3 = C71832.f3949x4790888d[varianceConflictTypeConflictType.ordinal()];
+                        int i3 = AnonymousClass2.$SwitchMap$org$jetbrains$kotlin$types$TypeSubstitutor$VarianceConflictType[varianceConflictTypeConflictType.ordinal()];
                         if (i3 == 1) {
                             throw new SubstitutionException("Out-projection in in-position");
                         }
@@ -569,25 +570,23 @@ public class TypeSubstitutor {
         return typeProjection;
     }
 
-    /* JADX INFO: renamed from: kotlin.reflect.jvm.internal.impl.types.TypeSubstitutor$2 */
-    static /* synthetic */ class C71832 {
-
-        /* JADX INFO: renamed from: $SwitchMap$org$jetbrains$kotlin$types$TypeSubstitutor$VarianceConflictType */
-        static final /* synthetic */ int[] f3949x4790888d;
+    /* JADX INFO: renamed from: kotlin.reflect.jvm.internal.impl.types.TypeSubstitutor$2, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass2 {
+        static final /* synthetic */ int[] $SwitchMap$org$jetbrains$kotlin$types$TypeSubstitutor$VarianceConflictType;
 
         static {
             int[] iArr = new int[VarianceConflictType.values().length];
-            f3949x4790888d = iArr;
+            $SwitchMap$org$jetbrains$kotlin$types$TypeSubstitutor$VarianceConflictType = iArr;
             try {
                 iArr[VarianceConflictType.OUT_IN_IN_POSITION.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f3949x4790888d[VarianceConflictType.IN_IN_OUT_POSITION.ordinal()] = 2;
+                $SwitchMap$org$jetbrains$kotlin$types$TypeSubstitutor$VarianceConflictType[VarianceConflictType.IN_IN_OUT_POSITION.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                f3949x4790888d[VarianceConflictType.NO_CONFLICT.ordinal()] = 3;
+                $SwitchMap$org$jetbrains$kotlin$types$TypeSubstitutor$VarianceConflictType[VarianceConflictType.NO_CONFLICT.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
         }
@@ -632,7 +631,6 @@ public class TypeSubstitutor {
                 throw new IllegalArgumentException(String.format("Argument for @NotNull parameter '%s' of %s.%s must not be null", "name", "kotlin/reflect/jvm/internal/impl/types/TypeSubstitutor$1", "invoke"));
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Boolean invoke(FqName fqName) {
                 if (fqName == null) {
                     $$$reportNull$$$0(0);
@@ -645,7 +643,7 @@ public class TypeSubstitutor {
     private TypeProjection substituteCompoundType(TypeProjection typeProjection, int i) {
         KotlinType type = typeProjection.getType();
         Variance projectionKind = typeProjection.getProjectionKind();
-        if (type.getConstructor().mo5739getDeclarationDescriptor() instanceof TypeParameterDescriptor) {
+        if (type.getConstructor().mo32getDeclarationDescriptor() instanceof TypeParameterDescriptor) {
             return typeProjection;
         }
         SimpleType abbreviation = SpecialTypesKt.getAbbreviation(type);
@@ -664,7 +662,7 @@ public class TypeSubstitutor {
             TypeParameterDescriptor typeParameterDescriptor = (TypeParameterDescriptor) list.get(i2);
             TypeProjection typeProjection = (TypeProjection) list2.get(i2);
             TypeProjection typeProjectionUnsafeSubstitute = unsafeSubstitute(typeProjection, typeParameterDescriptor, i + 1);
-            int i3 = C71832.f3949x4790888d[conflictType(typeParameterDescriptor.getVariance(), typeProjectionUnsafeSubstitute.getProjectionKind()).ordinal()];
+            int i3 = AnonymousClass2.$SwitchMap$org$jetbrains$kotlin$types$TypeSubstitutor$VarianceConflictType[conflictType(typeParameterDescriptor.getVariance(), typeProjectionUnsafeSubstitute.getProjectionKind()).ordinal()];
             if (i3 == 1 || i3 == 2) {
                 typeProjectionUnsafeSubstitute = TypeUtils.makeStarProjection(typeParameterDescriptor);
             } else if (i3 == 3) {

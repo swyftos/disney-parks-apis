@@ -1,9 +1,8 @@
 package com.google.android.gms.internal.mlkit_common;
 
-import com.urbanairship.json.matchers.ArrayContainsMatcher;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class zzt {
     public static int zza(int i, int i2, String str) {
         String strZza;
@@ -11,19 +10,19 @@ public final class zzt {
             return i;
         }
         if (i < 0) {
-            strZza = zzu.zza("%s (%s) must not be negative", ArrayContainsMatcher.INDEX_KEY, Integer.valueOf(i));
+            strZza = zzu.zza("%s (%s) must not be negative", "index", Integer.valueOf(i));
         } else {
             if (i2 < 0) {
                 throw new IllegalArgumentException("negative size: " + i2);
             }
-            strZza = zzu.zza("%s (%s) must be less than size (%s)", ArrayContainsMatcher.INDEX_KEY, Integer.valueOf(i), Integer.valueOf(i2));
+            strZza = zzu.zza("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
         }
         throw new IndexOutOfBoundsException(strZza);
     }
 
     public static int zzb(int i, int i2, String str) {
         if (i < 0 || i > i2) {
-            throw new IndexOutOfBoundsException(zzf(i, i2, ArrayContainsMatcher.INDEX_KEY));
+            throw new IndexOutOfBoundsException(zzf(i, i2, "index"));
         }
         return i;
     }

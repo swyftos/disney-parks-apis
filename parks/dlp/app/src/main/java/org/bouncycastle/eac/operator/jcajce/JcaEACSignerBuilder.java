@@ -20,7 +20,7 @@ import org.bouncycastle.operator.OperatorCreationException;
 import org.bouncycastle.operator.OperatorStreamException;
 import org.bouncycastle.operator.RuntimeOperatorException;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class JcaEACSignerBuilder {
     private static final Hashtable sigNames;
     private EACHelper helper = new DefaultEACHelper();
@@ -136,7 +136,7 @@ public class JcaEACSignerBuilder {
                 public byte[] getSignature() {
                     try {
                         byte[] signature2 = signatureOutputStream.getSignature();
-                        return aSN1ObjectIdentifier.m1988on(EACObjectIdentifiers.id_TA_ECDSA) ? JcaEACSignerBuilder.reencode(signature2) : signature2;
+                        return aSN1ObjectIdentifier.on(EACObjectIdentifiers.id_TA_ECDSA) ? JcaEACSignerBuilder.reencode(signature2) : signature2;
                     } catch (SignatureException e) {
                         throw new RuntimeOperatorException("exception obtaining signature: " + e.getMessage(), e);
                     }

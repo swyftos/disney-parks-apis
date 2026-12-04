@@ -17,14 +17,12 @@ import org.bouncycastle.crypto.generators.KDF2BytesGenerator;
 import org.bouncycastle.crypto.params.KDFParameters;
 import org.bouncycastle.util.Pack;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ECDHKEKGenerator implements DigestDerivationFunction {
     private ASN1ObjectIdentifier algorithm;
     private DigestDerivationFunction kdf;
     private int keySize;
-
-    /* JADX INFO: renamed from: z */
-    private byte[] f4142z;
+    private byte[] z;
 
     public ECDHKEKGenerator(Digest digest) {
         this.kdf = new KDF2BytesGenerator(digest);
@@ -39,7 +37,7 @@ public class ECDHKEKGenerator implements DigestDerivationFunction {
         aSN1EncodableVector.add(new AlgorithmIdentifier(this.algorithm, DERNull.INSTANCE));
         aSN1EncodableVector.add(new DERTaggedObject(true, 2, new DEROctetString(Pack.intToBigEndian(this.keySize))));
         try {
-            this.kdf.init(new KDFParameters(this.f4142z, new DERSequence(aSN1EncodableVector).getEncoded(ASN1Encoding.DER)));
+            this.kdf.init(new KDFParameters(this.z, new DERSequence(aSN1EncodableVector).getEncoded(ASN1Encoding.DER)));
             return this.kdf.generateBytes(bArr, i, i2);
         } catch (IOException e) {
             throw new IllegalArgumentException("unable to initialise kdf: " + e.getMessage());
@@ -56,6 +54,6 @@ public class ECDHKEKGenerator implements DigestDerivationFunction {
         DHKDFParameters dHKDFParameters = (DHKDFParameters) derivationParameters;
         this.algorithm = dHKDFParameters.getAlgorithm();
         this.keySize = dHKDFParameters.getKeySize();
-        this.f4142z = dHKDFParameters.getZ();
+        this.z = dHKDFParameters.getZ();
     }
 }

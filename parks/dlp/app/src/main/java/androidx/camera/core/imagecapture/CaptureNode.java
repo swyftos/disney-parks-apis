@@ -26,10 +26,10 @@ import androidx.core.util.Preconditions;
 import java.util.List;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class CaptureNode implements Node {
-    private AbstractC0234In mInputEdge;
-    private ProcessingNode.AbstractC0238In mOutputEdge;
+    private In mInputEdge;
+    private ProcessingNode.In mOutputEdge;
     SafeCloseImageReaderProxy mSafeCloseImageReaderForPostview;
     SafeCloseImageReaderProxy mSafeCloseImageReaderProxy;
     SafeCloseImageReaderProxy mSecondarySafeCloseImageReaderProxy;
@@ -40,31 +40,31 @@ class CaptureNode implements Node {
     }
 
     @Override // androidx.camera.core.processing.Node
-    public ProcessingNode.AbstractC0238In transform(AbstractC0234In abstractC0234In) {
+    public ProcessingNode.In transform(In in) {
         ImageReaderProxy imageReaderProxy;
         Consumer consumer;
         MetadataImageReader metadataImageReader;
         ImageReaderProxy imageReaderProxy2;
         Preconditions.checkState(this.mInputEdge == null && this.mSafeCloseImageReaderProxy == null, "CaptureNode does not support recreation yet.");
-        this.mInputEdge = abstractC0234In;
-        Size size = abstractC0234In.getSize();
-        int inputFormat = abstractC0234In.getInputFormat();
-        boolean zIsVirtualCamera = abstractC0234In.isVirtualCamera();
-        CameraCaptureCallback c02321 = new C02321();
-        boolean z = abstractC0234In.getOutputFormats().size() > 1;
+        this.mInputEdge = in;
+        Size size = in.getSize();
+        int inputFormat = in.getInputFormat();
+        boolean zIsVirtualCamera = in.isVirtualCamera();
+        CameraCaptureCallback anonymousClass1 = new AnonymousClass1();
+        boolean z = in.getOutputFormats().size() > 1;
         CameraCaptureCallback cameraCaptureCallbackCreateComboCallback = null;
-        if (!zIsVirtualCamera && abstractC0234In.getImageReaderProxyProvider() == null) {
+        if (!zIsVirtualCamera && in.getImageReaderProxyProvider() == null) {
             if (z) {
                 MetadataImageReader metadataImageReader2 = new MetadataImageReader(size.getWidth(), size.getHeight(), 256, 4);
-                CameraCaptureCallback cameraCaptureCallbackCreateComboCallback2 = CameraCaptureCallbacks.createComboCallback(c02321, metadataImageReader2.getCameraCaptureCallback());
+                CameraCaptureCallback cameraCaptureCallbackCreateComboCallback2 = CameraCaptureCallbacks.createComboCallback(anonymousClass1, metadataImageReader2.getCameraCaptureCallback());
                 metadataImageReader = new MetadataImageReader(size.getWidth(), size.getHeight(), 32, 4);
-                CameraCaptureCallback[] cameraCaptureCallbackArr = {c02321, metadataImageReader.getCameraCaptureCallback()};
-                c02321 = cameraCaptureCallbackCreateComboCallback2;
+                CameraCaptureCallback[] cameraCaptureCallbackArr = {anonymousClass1, metadataImageReader.getCameraCaptureCallback()};
+                anonymousClass1 = cameraCaptureCallbackCreateComboCallback2;
                 cameraCaptureCallbackCreateComboCallback = CameraCaptureCallbacks.createComboCallback(cameraCaptureCallbackArr);
                 imageReaderProxy2 = metadataImageReader2;
             } else {
                 MetadataImageReader metadataImageReader3 = new MetadataImageReader(size.getWidth(), size.getHeight(), inputFormat, 4);
-                c02321 = CameraCaptureCallbacks.createComboCallback(c02321, metadataImageReader3.getCameraCaptureCallback());
+                anonymousClass1 = CameraCaptureCallbacks.createComboCallback(anonymousClass1, metadataImageReader3.getCameraCaptureCallback());
                 imageReaderProxy2 = metadataImageReader3;
                 metadataImageReader = null;
             }
@@ -76,7 +76,7 @@ class CaptureNode implements Node {
             };
             imageReaderProxy = imageReaderProxy2;
         } else {
-            NoMetadataImageReader noMetadataImageReader = new NoMetadataImageReader(createImageReaderProxy(abstractC0234In.getImageReaderProxyProvider(), size.getWidth(), size.getHeight(), inputFormat));
+            NoMetadataImageReader noMetadataImageReader = new NoMetadataImageReader(createImageReaderProxy(in.getImageReaderProxyProvider(), size.getWidth(), size.getHeight(), inputFormat));
             this.mNoMetadataImageReader = noMetadataImageReader;
             imageReaderProxy = noMetadataImageReader;
             consumer = new Consumer() { // from class: androidx.camera.core.imagecapture.CaptureNode$$ExternalSyntheticLambda1
@@ -87,17 +87,17 @@ class CaptureNode implements Node {
             };
             metadataImageReader = null;
         }
-        abstractC0234In.setCameraCaptureCallback(c02321);
+        in.setCameraCaptureCallback(anonymousClass1);
         if (z && cameraCaptureCallbackCreateComboCallback != null) {
-            abstractC0234In.setSecondaryCameraCaptureCallback(cameraCaptureCallbackCreateComboCallback);
+            in.setSecondaryCameraCaptureCallback(cameraCaptureCallbackCreateComboCallback);
         }
         Surface surface = imageReaderProxy.getSurface();
         Objects.requireNonNull(surface);
-        abstractC0234In.setSurface(surface);
+        in.setSurface(surface);
         this.mSafeCloseImageReaderProxy = new SafeCloseImageReaderProxy(imageReaderProxy);
         setOnImageAvailableListener(imageReaderProxy);
-        if (abstractC0234In.getPostviewSize() != null) {
-            ImageReaderProxy imageReaderProxyCreateImageReaderProxy = createImageReaderProxy(abstractC0234In.getImageReaderProxyProvider(), abstractC0234In.getPostviewSize().getWidth(), abstractC0234In.getPostviewSize().getHeight(), abstractC0234In.getPostviewImageFormat());
+        if (in.getPostviewSize() != null) {
+            ImageReaderProxy imageReaderProxyCreateImageReaderProxy = createImageReaderProxy(in.getImageReaderProxyProvider(), in.getPostviewSize().getWidth(), in.getPostviewSize().getHeight(), in.getPostviewImageFormat());
             imageReaderProxyCreateImageReaderProxy.setOnImageAvailableListener(new ImageReaderProxy.OnImageAvailableListener() { // from class: androidx.camera.core.imagecapture.CaptureNode$$ExternalSyntheticLambda2
                 @Override // androidx.camera.core.impl.ImageReaderProxy.OnImageAvailableListener
                 public final void onImageAvailable(ImageReaderProxy imageReaderProxy3) {
@@ -105,28 +105,28 @@ class CaptureNode implements Node {
                 }
             }, CameraXExecutors.mainThreadExecutor());
             this.mSafeCloseImageReaderForPostview = new SafeCloseImageReaderProxy(imageReaderProxyCreateImageReaderProxy);
-            abstractC0234In.setPostviewSurface(imageReaderProxyCreateImageReaderProxy.getSurface(), abstractC0234In.getPostviewSize(), abstractC0234In.getPostviewImageFormat());
+            in.setPostviewSurface(imageReaderProxyCreateImageReaderProxy.getSurface(), in.getPostviewSize(), in.getPostviewImageFormat());
         }
         if (z && metadataImageReader != null) {
-            abstractC0234In.setSecondarySurface(metadataImageReader.getSurface());
+            in.setSecondarySurface(metadataImageReader.getSurface());
             this.mSecondarySafeCloseImageReaderProxy = new SafeCloseImageReaderProxy(metadataImageReader);
             setOnImageAvailableListener(metadataImageReader);
         }
-        abstractC0234In.getRequestEdge().setListener(consumer);
-        abstractC0234In.getErrorEdge().setListener(new Consumer() { // from class: androidx.camera.core.imagecapture.CaptureNode$$ExternalSyntheticLambda3
+        in.getRequestEdge().setListener(consumer);
+        in.getErrorEdge().setListener(new Consumer() { // from class: androidx.camera.core.imagecapture.CaptureNode$$ExternalSyntheticLambda3
             @Override // androidx.core.util.Consumer
             public final void accept(Object obj) {
                 this.f$0.sendCaptureError((TakePictureManager.CaptureError) obj);
             }
         });
-        ProcessingNode.AbstractC0238In abstractC0238InM47of = ProcessingNode.AbstractC0238In.m47of(abstractC0234In.getInputFormat(), abstractC0234In.getOutputFormats());
-        this.mOutputEdge = abstractC0238InM47of;
-        return abstractC0238InM47of;
+        ProcessingNode.In inOf = ProcessingNode.In.of(in.getInputFormat(), in.getOutputFormats());
+        this.mOutputEdge = inOf;
+        return inOf;
     }
 
-    /* JADX INFO: renamed from: androidx.camera.core.imagecapture.CaptureNode$1 */
-    class C02321 extends CameraCaptureCallback {
-        C02321() {
+    /* JADX INFO: renamed from: androidx.camera.core.imagecapture.CaptureNode$1, reason: invalid class name */
+    class AnonymousClass1 extends CameraCaptureCallback {
+        AnonymousClass1() {
         }
 
         @Override // androidx.camera.core.impl.CameraCaptureCallback
@@ -180,7 +180,7 @@ class CaptureNode implements Node {
                 propagatePostviewImage(imageProxyAcquireLatestImage);
             }
         } catch (IllegalStateException e) {
-            Logger.m31e("CaptureNode", "Failed to acquire latest image of postview", e);
+            Logger.e("CaptureNode", "Failed to acquire latest image of postview", e);
         }
     }
 
@@ -209,13 +209,13 @@ class CaptureNode implements Node {
             } else {
                 ProcessingRequest processingRequest = this.mCurrentRequest;
                 if (processingRequest != null) {
-                    sendCaptureError(TakePictureManager.CaptureError.m49of(processingRequest.getRequestId(), new ImageCaptureException(2, "Failed to acquire latest image", null)));
+                    sendCaptureError(TakePictureManager.CaptureError.of(processingRequest.getRequestId(), new ImageCaptureException(2, "Failed to acquire latest image", null)));
                 }
             }
         } catch (IllegalStateException e) {
             ProcessingRequest processingRequest2 = this.mCurrentRequest;
             if (processingRequest2 != null) {
-                sendCaptureError(TakePictureManager.CaptureError.m49of(processingRequest2.getRequestId(), new ImageCaptureException(2, "Failed to acquire latest image", e)));
+                sendCaptureError(TakePictureManager.CaptureError.of(processingRequest2.getRequestId(), new ImageCaptureException(2, "Failed to acquire latest image", e)));
             }
         }
     }
@@ -223,12 +223,12 @@ class CaptureNode implements Node {
     void onImageProxyAvailable(ImageProxy imageProxy) {
         Threads.checkMainThread();
         if (this.mCurrentRequest == null) {
-            Logger.m34w("CaptureNode", "Discarding ImageProxy which was inadvertently acquired: " + imageProxy);
+            Logger.w("CaptureNode", "Discarding ImageProxy which was inadvertently acquired: " + imageProxy);
             imageProxy.close();
             return;
         }
         if (((Integer) imageProxy.getImageInfo().getTagBundle().getTag(this.mCurrentRequest.getTagBundleKey())) == null) {
-            Logger.m34w("CaptureNode", "Discarding ImageProxy which was acquired for aborted request");
+            Logger.w("CaptureNode", "Discarding ImageProxy which was acquired for aborted request");
             imageProxy.close();
         } else {
             matchAndPropagateImage(imageProxy);
@@ -239,12 +239,12 @@ class CaptureNode implements Node {
         ProcessingRequest processingRequest;
         ProcessingRequest processingRequest2;
         Threads.checkMainThread();
-        ProcessingNode.AbstractC0238In abstractC0238In = this.mOutputEdge;
-        Objects.requireNonNull(abstractC0238In);
-        abstractC0238In.getEdge().accept(ProcessingNode.InputPacket.m48of(this.mCurrentRequest, imageProxy));
+        ProcessingNode.In in = this.mOutputEdge;
+        Objects.requireNonNull(in);
+        in.getEdge().accept(ProcessingNode.InputPacket.of(this.mCurrentRequest, imageProxy));
         ProcessingRequest processingRequest3 = this.mCurrentRequest;
-        AbstractC0234In abstractC0234In = this.mInputEdge;
-        boolean z = abstractC0234In != null && abstractC0234In.getOutputFormats().size() > 1;
+        In in2 = this.mInputEdge;
+        boolean z = in2 != null && in2.getOutputFormats().size() > 1;
         if (z && (processingRequest2 = this.mCurrentRequest) != null) {
             processingRequest2.getTakePictureRequest().markFormatProcessStatusInSimultaneousCapture(imageProxy.getFormat(), true);
         }
@@ -256,12 +256,12 @@ class CaptureNode implements Node {
 
     private void propagatePostviewImage(ImageProxy imageProxy) {
         if (this.mCurrentRequest == null) {
-            Logger.m34w("CaptureNode", "Postview image is closed due to request completed or aborted");
+            Logger.w("CaptureNode", "Postview image is closed due to request completed or aborted");
             imageProxy.close();
         } else {
-            ProcessingNode.AbstractC0238In abstractC0238In = this.mOutputEdge;
-            Objects.requireNonNull(abstractC0238In);
-            abstractC0238In.getPostviewEdge().accept(ProcessingNode.InputPacket.m48of(this.mCurrentRequest, imageProxy));
+            ProcessingNode.In in = this.mOutputEdge;
+            Objects.requireNonNull(in);
+            in.getPostviewEdge().accept(ProcessingNode.InputPacket.of(this.mCurrentRequest, imageProxy));
         }
     }
 
@@ -279,7 +279,7 @@ class CaptureNode implements Node {
             public void onFailure(Throwable th) {
                 Threads.checkMainThread();
                 if (processingRequest == CaptureNode.this.mCurrentRequest) {
-                    Logger.m34w("CaptureNode", "request aborted, id=" + CaptureNode.this.mCurrentRequest.getRequestId());
+                    Logger.w("CaptureNode", "request aborted, id=" + CaptureNode.this.mCurrentRequest.getRequestId());
                     if (CaptureNode.this.mNoMetadataImageReader != null) {
                         CaptureNode.this.mNoMetadataImageReader.clearProcessingRequest();
                     }
@@ -301,35 +301,35 @@ class CaptureNode implements Node {
     @Override // androidx.camera.core.processing.Node
     public void release() {
         Threads.checkMainThread();
-        AbstractC0234In abstractC0234In = this.mInputEdge;
-        Objects.requireNonNull(abstractC0234In);
+        In in = this.mInputEdge;
+        Objects.requireNonNull(in);
         SafeCloseImageReaderProxy safeCloseImageReaderProxy = this.mSafeCloseImageReaderProxy;
         Objects.requireNonNull(safeCloseImageReaderProxy);
-        releaseInputResources(abstractC0234In, safeCloseImageReaderProxy, this.mSecondarySafeCloseImageReaderProxy, this.mSafeCloseImageReaderForPostview);
+        releaseInputResources(in, safeCloseImageReaderProxy, this.mSecondarySafeCloseImageReaderProxy, this.mSafeCloseImageReaderForPostview);
     }
 
-    private void releaseInputResources(AbstractC0234In abstractC0234In, final SafeCloseImageReaderProxy safeCloseImageReaderProxy, final SafeCloseImageReaderProxy safeCloseImageReaderProxy2, final SafeCloseImageReaderProxy safeCloseImageReaderProxy3) {
-        abstractC0234In.getSurface().close();
-        abstractC0234In.getSurface().getTerminationFuture().addListener(new Runnable() { // from class: androidx.camera.core.imagecapture.CaptureNode$$ExternalSyntheticLambda4
+    private void releaseInputResources(In in, final SafeCloseImageReaderProxy safeCloseImageReaderProxy, final SafeCloseImageReaderProxy safeCloseImageReaderProxy2, final SafeCloseImageReaderProxy safeCloseImageReaderProxy3) {
+        in.getSurface().close();
+        in.getSurface().getTerminationFuture().addListener(new Runnable() { // from class: androidx.camera.core.imagecapture.CaptureNode$$ExternalSyntheticLambda4
             @Override // java.lang.Runnable
             public final void run() {
                 safeCloseImageReaderProxy.safeClose();
             }
         }, CameraXExecutors.mainThreadExecutor());
-        if (abstractC0234In.getPostviewSurface() != null) {
-            abstractC0234In.getPostviewSurface().close();
-            abstractC0234In.getPostviewSurface().getTerminationFuture().addListener(new Runnable() { // from class: androidx.camera.core.imagecapture.CaptureNode$$ExternalSyntheticLambda5
+        if (in.getPostviewSurface() != null) {
+            in.getPostviewSurface().close();
+            in.getPostviewSurface().getTerminationFuture().addListener(new Runnable() { // from class: androidx.camera.core.imagecapture.CaptureNode$$ExternalSyntheticLambda5
                 @Override // java.lang.Runnable
                 public final void run() {
                     CaptureNode.lambda$releaseInputResources$4(safeCloseImageReaderProxy3);
                 }
             }, CameraXExecutors.mainThreadExecutor());
         }
-        if (abstractC0234In.getOutputFormats().size() <= 1 || abstractC0234In.getSecondarySurface() == null) {
+        if (in.getOutputFormats().size() <= 1 || in.getSecondarySurface() == null) {
             return;
         }
-        abstractC0234In.getSecondarySurface().close();
-        abstractC0234In.getSecondarySurface().getTerminationFuture().addListener(new Runnable() { // from class: androidx.camera.core.imagecapture.CaptureNode$$ExternalSyntheticLambda6
+        in.getSecondarySurface().close();
+        in.getSecondarySurface().getTerminationFuture().addListener(new Runnable() { // from class: androidx.camera.core.imagecapture.CaptureNode$$ExternalSyntheticLambda6
             @Override // java.lang.Runnable
             public final void run() {
                 CaptureNode.lambda$releaseInputResources$5(safeCloseImageReaderProxy2);
@@ -369,8 +369,7 @@ class CaptureNode implements Node {
         this.mSafeCloseImageReaderProxy.setOnImageCloseListener(onImageCloseListener);
     }
 
-    /* JADX INFO: renamed from: androidx.camera.core.imagecapture.CaptureNode$In */
-    static abstract class AbstractC0234In {
+    static abstract class In {
         private CameraCaptureCallback mCameraCaptureCallback = new CameraCaptureCallback() { // from class: androidx.camera.core.imagecapture.CaptureNode.In.1
         };
         private DeferrableSurface mPostviewSurface = null;
@@ -396,7 +395,7 @@ class CaptureNode implements Node {
 
         abstract boolean isVirtualCamera();
 
-        AbstractC0234In() {
+        In() {
         }
 
         DeferrableSurface getSurface() {
@@ -443,8 +442,7 @@ class CaptureNode implements Node {
             this.mSecondaryCameraCaptureCallback = cameraCaptureCallback;
         }
 
-        /* JADX INFO: renamed from: of */
-        static AbstractC0234In m43of(Size size, int i, List list, boolean z, ImageReaderProxyProvider imageReaderProxyProvider, Size size2, int i2) {
+        static In of(Size size, int i, List list, boolean z, ImageReaderProxyProvider imageReaderProxyProvider, Size size2, int i2) {
             return new AutoValue_CaptureNode_In(size, i, list, z, imageReaderProxyProvider, size2, i2, new Edge(), new Edge());
         }
     }

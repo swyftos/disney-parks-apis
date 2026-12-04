@@ -1,11 +1,12 @@
 package com.bumptech.glide.signature;
 
 import androidx.annotation.NonNull;
+import ch.qos.logback.core.CoreConstants;
 import com.bumptech.glide.load.Key;
 import com.bumptech.glide.util.Preconditions;
 import java.security.MessageDigest;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class ObjectKey implements Key {
     private final Object object;
 
@@ -14,7 +15,7 @@ public final class ObjectKey implements Key {
     }
 
     public String toString() {
-        return "ObjectKey{object=" + this.object + '}';
+        return "ObjectKey{object=" + this.object + CoreConstants.CURLY_RIGHT;
     }
 
     @Override // com.bumptech.glide.load.Key

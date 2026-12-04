@@ -2,9 +2,9 @@ package org.bouncycastle.operator;
 
 import java.io.OutputStream;
 import org.bouncycastle.asn1.x509.AlgorithmIdentifier;
-import org.bouncycastle.util.p190io.BufferingOutputStream;
+import org.bouncycastle.util.io.BufferingOutputStream;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class BufferingContentSigner implements ContentSigner {
     private final ContentSigner contentSigner;
     private final OutputStream output;

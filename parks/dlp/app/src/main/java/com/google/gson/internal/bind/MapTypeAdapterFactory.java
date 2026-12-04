@@ -15,12 +15,13 @@ import com.google.gson.reflect.TypeToken;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
 import com.google.gson.stream.JsonWriter;
+import com.google.maps.android.BuildConfig;
 import java.io.IOException;
 import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class MapTypeAdapterFactory implements TypeAdapterFactory {
     final boolean complexMapKeySerialization;
     private final ConstructorConstructor constructorConstructor;
@@ -157,7 +158,7 @@ public final class MapTypeAdapterFactory implements TypeAdapterFactory {
                 throw new AssertionError();
             }
             if (jsonElement.isJsonNull()) {
-                return "null";
+                return BuildConfig.TRAVIS;
             }
             throw new AssertionError();
         }

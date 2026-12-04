@@ -12,11 +12,9 @@ import org.bouncycastle.asn1.x509.Extensions;
 import org.bouncycastle.asn1.x509.GeneralName;
 import org.bouncycastle.asn1.x509.X509Extensions;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class TBSRequest extends ASN1Object {
-
-    /* JADX INFO: renamed from: V1 */
-    private static final ASN1Integer f4021V1 = new ASN1Integer(0);
+    private static final ASN1Integer V1 = new ASN1Integer(0);
     Extensions requestExtensions;
     ASN1Sequence requestList;
     GeneralName requestorName;
@@ -30,7 +28,7 @@ public class TBSRequest extends ASN1Object {
             this.version = ASN1Integer.getInstance((ASN1TaggedObject) aSN1Sequence.getObjectAt(0), true);
             i = 1;
         } else {
-            this.version = f4021V1;
+            this.version = V1;
         }
         if (aSN1Sequence.getObjectAt(i) instanceof ASN1TaggedObject) {
             this.requestorName = GeneralName.getInstance((ASN1TaggedObject) aSN1Sequence.getObjectAt(i), true);
@@ -44,14 +42,14 @@ public class TBSRequest extends ASN1Object {
     }
 
     public TBSRequest(GeneralName generalName, ASN1Sequence aSN1Sequence, Extensions extensions) {
-        this.version = f4021V1;
+        this.version = V1;
         this.requestorName = generalName;
         this.requestList = aSN1Sequence;
         this.requestExtensions = extensions;
     }
 
     public TBSRequest(GeneralName generalName, ASN1Sequence aSN1Sequence, X509Extensions x509Extensions) {
-        this.version = f4021V1;
+        this.version = V1;
         this.requestorName = generalName;
         this.requestList = aSN1Sequence;
         this.requestExtensions = Extensions.getInstance(x509Extensions);
@@ -90,7 +88,7 @@ public class TBSRequest extends ASN1Object {
     @Override // org.bouncycastle.asn1.ASN1Object, org.bouncycastle.asn1.ASN1Encodable
     public ASN1Primitive toASN1Primitive() {
         ASN1EncodableVector aSN1EncodableVector = new ASN1EncodableVector(4);
-        if (!this.version.equals((ASN1Primitive) f4021V1) || this.versionSet) {
+        if (!this.version.equals((ASN1Primitive) V1) || this.versionSet) {
             aSN1EncodableVector.add(new DERTaggedObject(true, 0, this.version));
         }
         GeneralName generalName = this.requestorName;

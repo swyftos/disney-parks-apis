@@ -1,6 +1,6 @@
 package io.reactivex.internal.util;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.exceptions.ProtocolViolationException;
 import io.reactivex.internal.disposables.DisposableHelper;
@@ -10,7 +10,7 @@ import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicReference;
 import org.reactivestreams.Subscription;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class EndConsumerHelper {
     public static boolean validate(Disposable disposable, Disposable disposable2, Class<?> cls) {
         ObjectHelper.requireNonNull(disposable2, "next is null");
@@ -27,7 +27,7 @@ public final class EndConsumerHelper {
 
     public static boolean setOnce(AtomicReference<Disposable> atomicReference, Disposable disposable, Class<?> cls) {
         ObjectHelper.requireNonNull(disposable, "next is null");
-        if (PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(atomicReference, null, disposable)) {
+        if (PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(atomicReference, (Object) null, disposable)) {
             return true;
         }
         disposable.dispose();
@@ -53,7 +53,7 @@ public final class EndConsumerHelper {
 
     public static boolean setOnce(AtomicReference<Subscription> atomicReference, Subscription subscription, Class<?> cls) {
         ObjectHelper.requireNonNull(subscription, "next is null");
-        if (PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(atomicReference, null, subscription)) {
+        if (PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(atomicReference, (Object) null, subscription)) {
             return true;
         }
         subscription.cancel();

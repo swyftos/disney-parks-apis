@@ -4,11 +4,9 @@ import java.io.Closeable;
 import java.io.Flushable;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class NiceAppendable implements Appendable {
-
-    /* JADX INFO: renamed from: NL */
-    private static final CharSequence f3789NL = "\n";
+    private static final CharSequence NL = "\n";
     private final Appendable out;
 
     public NiceAppendable(Appendable appendable) {
@@ -49,14 +47,14 @@ public class NiceAppendable implements Appendable {
     }
 
     public NiceAppendable println() {
-        return append(f3789NL);
+        return append(NL);
     }
 
     public NiceAppendable println(CharSequence charSequence) {
         try {
             StringBuilder sb = new StringBuilder();
             sb.append(charSequence);
-            sb.append(f3789NL);
+            sb.append(NL);
             this.out.append(sb.toString());
             tryFlush();
             return this;

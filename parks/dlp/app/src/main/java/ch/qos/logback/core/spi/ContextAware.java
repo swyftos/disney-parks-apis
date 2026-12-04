@@ -3,7 +3,7 @@ package ch.qos.logback.core.spi;
 import ch.qos.logback.core.Context;
 import ch.qos.logback.core.status.Status;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public interface ContextAware {
     void addError(String str);
 

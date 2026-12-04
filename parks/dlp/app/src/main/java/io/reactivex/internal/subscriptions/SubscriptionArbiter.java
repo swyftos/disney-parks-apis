@@ -5,9 +5,10 @@ import io.reactivex.internal.util.BackpressureHelper;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
+import kotlin.jvm.internal.LongCompanionObject;
 import org.reactivestreams.Subscription;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class SubscriptionArbiter extends AtomicInteger implements Subscription {
     private static final long serialVersionUID = -2189523197179400958L;
     Subscription actual;
@@ -59,10 +60,10 @@ public class SubscriptionArbiter extends AtomicInteger implements Subscription {
         }
         if (get() == 0 && compareAndSet(0, 1)) {
             long j2 = this.requested;
-            if (j2 != Long.MAX_VALUE) {
+            if (j2 != LongCompanionObject.MAX_VALUE) {
                 long jAddCap = BackpressureHelper.addCap(j2, j);
                 this.requested = jAddCap;
-                if (jAddCap == Long.MAX_VALUE) {
+                if (jAddCap == LongCompanionObject.MAX_VALUE) {
                     this.unbounded = true;
                 }
             }
@@ -86,7 +87,7 @@ public class SubscriptionArbiter extends AtomicInteger implements Subscription {
         }
         if (get() == 0 && compareAndSet(0, 1)) {
             long j2 = this.requested;
-            if (j2 != Long.MAX_VALUE) {
+            if (j2 != LongCompanionObject.MAX_VALUE) {
                 long j3 = j2 - j;
                 if (j3 < 0) {
                     SubscriptionHelper.reportMoreProduced(j3);
@@ -147,9 +148,9 @@ public class SubscriptionArbiter extends AtomicInteger implements Subscription {
                 }
             } else {
                 long jAddCap2 = this.requested;
-                if (jAddCap2 != Long.MAX_VALUE) {
+                if (jAddCap2 != LongCompanionObject.MAX_VALUE) {
                     jAddCap2 = BackpressureHelper.addCap(jAddCap2, andSet);
-                    if (jAddCap2 != Long.MAX_VALUE) {
+                    if (jAddCap2 != LongCompanionObject.MAX_VALUE) {
                         jAddCap2 -= andSet2;
                         if (jAddCap2 < 0) {
                             SubscriptionHelper.reportMoreProduced(jAddCap2);

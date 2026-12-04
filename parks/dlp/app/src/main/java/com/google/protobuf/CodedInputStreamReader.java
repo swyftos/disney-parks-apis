@@ -4,7 +4,7 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class CodedInputStreamReader implements Reader {
     private int endGroupTag;
     private final CodedInputStream input;
@@ -1117,8 +1117,8 @@ final class CodedInputStreamReader implements Reader {
         this.input.popLimit(iPushLimit);
     }
 
-    /* JADX INFO: renamed from: com.google.protobuf.CodedInputStreamReader$1 */
-    static /* synthetic */ class C43051 {
+    /* JADX INFO: renamed from: com.google.protobuf.CodedInputStreamReader$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$WireFormat$FieldType;
 
         static {
@@ -1196,7 +1196,7 @@ final class CodedInputStreamReader implements Reader {
     }
 
     private Object readField(WireFormat.FieldType fieldType, Class cls, ExtensionRegistryLite extensionRegistryLite) {
-        switch (C43051.$SwitchMap$com$google$protobuf$WireFormat$FieldType[fieldType.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$com$google$protobuf$WireFormat$FieldType[fieldType.ordinal()]) {
             case 1:
                 return Boolean.valueOf(readBool());
             case 2:

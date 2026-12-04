@@ -3,10 +3,9 @@ package com.google.android.material.tabs;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.view.View;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.animation.AnimationUtils;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class FadeTabIndicatorInterpolator extends TabIndicatorInterpolator {
     FadeTabIndicatorInterpolator() {
     }
@@ -19,9 +18,9 @@ class FadeTabIndicatorInterpolator extends TabIndicatorInterpolator {
         }
         RectF rectFCalculateIndicatorWidthForTab = TabIndicatorInterpolator.calculateIndicatorWidthForTab(tabLayout, view);
         if (f < 0.5f) {
-            fLerp = AnimationUtils.lerp(1.0f, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, 0.5f, f);
+            fLerp = AnimationUtils.lerp(1.0f, 0.0f, 0.0f, 0.5f, f);
         } else {
-            fLerp = AnimationUtils.lerp(BitmapDescriptorFactory.HUE_RED, 1.0f, 0.5f, 1.0f, f);
+            fLerp = AnimationUtils.lerp(0.0f, 1.0f, 0.5f, 1.0f, f);
         }
         drawable.setBounds((int) rectFCalculateIndicatorWidthForTab.left, drawable.getBounds().top, (int) rectFCalculateIndicatorWidthForTab.right, drawable.getBounds().bottom);
         drawable.setAlpha((int) (fLerp * 255.0f));

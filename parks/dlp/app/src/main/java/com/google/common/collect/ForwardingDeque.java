@@ -7,7 +7,7 @@ import java.util.Deque;
 import java.util.Iterator;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @J2ktIncompatible
 @GwtIncompatible
 public abstract class ForwardingDeque<E> extends ForwardingQueue<E> implements Deque<E> {

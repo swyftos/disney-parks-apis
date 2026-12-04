@@ -6,7 +6,7 @@ import org.apache.commons.codec.BinaryEncoder;
 import org.apache.commons.codec.DecoderException;
 import org.apache.commons.codec.EncoderException;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class BaseNCodec implements BinaryEncoder, BinaryDecoder {
     protected static final int MASK_8BITS = 255;
     public static final int MIME_CHUNK_SIZE = 76;
@@ -54,11 +54,11 @@ public abstract class BaseNCodec implements BinaryEncoder, BinaryDecoder {
     }
 
     protected BaseNCodec(int i, int i2, int i3, int i4) {
-        this(i, i2, i3, i4, (byte) 61);
+        this(i, i2, i3, i4, PAD_DEFAULT);
     }
 
     protected BaseNCodec(int i, int i2, int i3, int i4, byte b) {
-        this.PAD = (byte) 61;
+        this.PAD = PAD_DEFAULT;
         this.unencodedBlockSize = i;
         this.encodedBlockSize = i2;
         this.lineLength = (i3 <= 0 || i4 <= 0) ? 0 : (i3 / i2) * i2;

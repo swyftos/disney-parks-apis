@@ -14,15 +14,13 @@ import org.bouncycastle.crypto.Digest;
 import org.bouncycastle.crypto.OutputLengthException;
 import org.bouncycastle.util.Pack;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class DHKEKGenerator implements DerivationFunction {
     private ASN1ObjectIdentifier algorithm;
     private final Digest digest;
     private int keySize;
     private byte[] partyAInfo;
-
-    /* JADX INFO: renamed from: z */
-    private byte[] f4141z;
+    private byte[] z;
 
     public DHKEKGenerator(Digest digest) {
         this.digest = digest;
@@ -49,7 +47,7 @@ public class DHKEKGenerator implements DerivationFunction {
         int i8 = 1;
         while (i7 < i5) {
             Digest digest = this.digest;
-            byte[] bArr3 = this.f4141z;
+            byte[] bArr3 = this.z;
             digest.update(bArr3, i6, bArr3.length);
             ASN1EncodableVector aSN1EncodableVector = new ASN1EncodableVector();
             ASN1EncodableVector aSN1EncodableVector2 = new ASN1EncodableVector();
@@ -96,7 +94,7 @@ public class DHKEKGenerator implements DerivationFunction {
         DHKDFParameters dHKDFParameters = (DHKDFParameters) derivationParameters;
         this.algorithm = dHKDFParameters.getAlgorithm();
         this.keySize = dHKDFParameters.getKeySize();
-        this.f4141z = dHKDFParameters.getZ();
+        this.z = dHKDFParameters.getZ();
         this.partyAInfo = dHKDFParameters.getExtraInfo();
     }
 }

@@ -7,7 +7,7 @@ import java.util.HashSet;
 import java.util.Locale;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class LowMemoryQuirk implements Quirk {
     private static final Set DEVICE_MODELS = new HashSet(Arrays.asList("SM-A520W", "MOTOG3"));
 

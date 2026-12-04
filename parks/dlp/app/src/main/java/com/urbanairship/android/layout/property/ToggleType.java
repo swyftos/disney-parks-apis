@@ -4,7 +4,7 @@ import androidx.annotation.NonNull;
 import com.urbanairship.json.JsonException;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public enum ToggleType {
     SWITCH("switch"),
     CHECKBOX("checkbox");
@@ -15,6 +15,7 @@ public enum ToggleType {
         this.value = str;
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.urbanairship.json.JsonException */
     @NonNull
     public static ToggleType from(@NonNull String str) throws JsonException {
         for (ToggleType toggleType : values()) {

@@ -2,7 +2,7 @@ package androidx.camera.video;
 
 import android.util.Range;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class AutoValue_AudioSpec extends AudioSpec {
     private final Range bitrate;
     private final int channelCount;

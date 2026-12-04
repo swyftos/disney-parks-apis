@@ -6,7 +6,7 @@ import com.google.android.datatransport.runtime.synchronization.SynchronizationG
 import java.util.concurrent.Executor;
 import javax.inject.Provider;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class WorkInitializer_Factory implements Factory<WorkInitializer> {
     private final Provider executorProvider;
     private final Provider guardProvider;
@@ -20,10 +20,9 @@ public final class WorkInitializer_Factory implements Factory<WorkInitializer> {
         this.guardProvider = provider4;
     }
 
-    @Override // javax.inject.Provider
-    /* JADX INFO: renamed from: get */
-    public WorkInitializer get2() {
-        return newInstance((Executor) this.executorProvider.get2(), (EventStore) this.storeProvider.get2(), (WorkScheduler) this.schedulerProvider.get2(), (SynchronizationGuard) this.guardProvider.get2());
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public WorkInitializer m1777get() {
+        return newInstance((Executor) this.executorProvider.get(), (EventStore) this.storeProvider.get(), (WorkScheduler) this.schedulerProvider.get(), (SynchronizationGuard) this.guardProvider.get());
     }
 
     public static WorkInitializer_Factory create(Provider<Executor> provider, Provider<EventStore> provider2, Provider<WorkScheduler> provider3, Provider<SynchronizationGuard> provider4) {

@@ -1,9 +1,10 @@
 package com.facebook.soloader;
 
 import android.content.Context;
+import com.facebook.react.views.textinput.ReactEditTextInputConnectionWrapper;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @DoNotStripAny
 public class SoLoaderDSONotFoundError extends SoLoaderULError {
     public SoLoaderDSONotFoundError(String str) {
@@ -27,7 +28,7 @@ public class SoLoaderDSONotFoundError extends SoLoaderULError {
         if (context != null) {
             sb.append("\n\tNative lib dir: ");
             sb.append(context.getApplicationInfo().nativeLibraryDir);
-            sb.append("\n");
+            sb.append(ReactEditTextInputConnectionWrapper.NEWLINE_RAW_VALUE);
         }
         return new SoLoaderDSONotFoundError(str, sb.toString());
     }

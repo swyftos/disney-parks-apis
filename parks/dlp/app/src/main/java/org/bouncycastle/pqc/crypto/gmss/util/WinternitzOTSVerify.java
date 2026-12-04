@@ -2,16 +2,14 @@ package org.bouncycastle.pqc.crypto.gmss.util;
 
 import org.bouncycastle.crypto.Digest;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class WinternitzOTSVerify {
     private int mdsize;
     private Digest messDigestOTS;
-
-    /* JADX INFO: renamed from: w */
-    private int f4833w;
+    private int w;
 
     public WinternitzOTSVerify(Digest digest, int i) {
-        this.f4833w = i;
+        this.w = i;
         this.messDigestOTS = digest;
         this.mdsize = digest.getDigestSize();
     }
@@ -44,10 +42,10 @@ public class WinternitzOTSVerify {
         winternitzOTSVerify.messDigestOTS.update(bArr, 0, bArr.length);
         winternitzOTSVerify.messDigestOTS.doFinal(bArr3, 0);
         int i6 = winternitzOTSVerify.mdsize << 3;
-        int i7 = winternitzOTSVerify.f4833w;
+        int i7 = winternitzOTSVerify.w;
         int i8 = (i6 + (i7 - 1)) / i7;
         int log = winternitzOTSVerify.getLog((i8 << i7) + 1);
-        int i9 = winternitzOTSVerify.f4833w;
+        int i9 = winternitzOTSVerify.w;
         int i10 = winternitzOTSVerify.mdsize;
         int i11 = i10 * ((((log + i9) - 1) / i9) + i8);
         if (i11 != bArr2.length) {
@@ -70,7 +68,7 @@ public class WinternitzOTSVerify {
                     int i22 = winternitzOTSVerify.mdsize;
                     int i23 = i17;
                     hashSignatureBlock(bArr2, i18 * i22, i14 - i20, bArr4, i18 * i22);
-                    bArr3[i23] = (byte) (bArr3[i23] >>> winternitzOTSVerify.f4833w);
+                    bArr3[i23] = (byte) (bArr3[i23] >>> winternitzOTSVerify.w);
                     i18++;
                     i19++;
                     i15 = i21;
@@ -81,12 +79,12 @@ public class WinternitzOTSVerify {
                 i16 = i18;
             }
             int i24 = i16;
-            int i25 = (i8 << winternitzOTSVerify.f4833w) - i15;
+            int i25 = (i8 << winternitzOTSVerify.w) - i15;
             int i26 = 0;
             while (i26 < log) {
                 int i27 = winternitzOTSVerify.mdsize;
                 hashSignatureBlock(bArr2, i24 * i27, i14 - (i25 & i14), bArr4, i24 * i27);
-                int i28 = winternitzOTSVerify.f4833w;
+                int i28 = winternitzOTSVerify.w;
                 i25 >>>= i28;
                 i24++;
                 i26 += i28;
@@ -106,7 +104,7 @@ public class WinternitzOTSVerify {
                     int i35 = i31;
                     int i36 = i5;
                     long j2 = 0;
-                    while (i36 < winternitzOTSVerify.f4833w) {
+                    while (i36 < winternitzOTSVerify.w) {
                         j2 ^= (long) ((bArr3[i35] & 255) << (i36 << 3));
                         i35++;
                         i36++;
@@ -121,7 +119,7 @@ public class WinternitzOTSVerify {
                         int i42 = this.mdsize;
                         winternitzOTSVerify = this;
                         hashSignatureBlock(bArr2, i38 * i42, i30 - i40, bArr4, i38 * i42);
-                        j2 >>>= winternitzOTSVerify.f4833w;
+                        j2 >>>= winternitzOTSVerify.w;
                         i38++;
                         i39++;
                         i30 = i30;
@@ -137,7 +135,7 @@ public class WinternitzOTSVerify {
                 }
                 int i43 = log;
                 int i44 = i30;
-                int i45 = winternitzOTSVerify.mdsize % winternitzOTSVerify.f4833w;
+                int i45 = winternitzOTSVerify.mdsize % winternitzOTSVerify.w;
                 int i46 = 0;
                 while (i46 < i45) {
                     j ^= (long) ((bArr3[i31] & 255) << (i46 << 3));
@@ -154,18 +152,18 @@ public class WinternitzOTSVerify {
                     int i51 = i32 + i50;
                     int i52 = winternitzOTSVerify.mdsize;
                     hashSignatureBlock(bArr2, i47 * i52, i44 - i50, bArr4, i47 * i52);
-                    int i53 = winternitzOTSVerify.f4833w;
+                    int i53 = winternitzOTSVerify.w;
                     j >>>= i53;
                     i47++;
                     i49 += i53;
                     i32 = i51;
                 }
-                int i54 = (i8 << winternitzOTSVerify.f4833w) - i32;
+                int i54 = (i8 << winternitzOTSVerify.w) - i32;
                 int i55 = 0;
                 while (i55 < i43) {
                     int i56 = winternitzOTSVerify.mdsize;
                     hashSignatureBlock(bArr2, i47 * i56, i44 - (i54 & i44), bArr4, i47 * i56);
-                    int i57 = winternitzOTSVerify.f4833w;
+                    int i57 = winternitzOTSVerify.w;
                     i54 >>>= i57;
                     i47++;
                     i55 += i57;
@@ -182,7 +180,7 @@ public class WinternitzOTSVerify {
                         int i63 = i60 >>> 3;
                         int i64 = i60 % 8;
                         int i65 = i58;
-                        int i66 = i60 + winternitzOTSVerify.f4833w;
+                        int i66 = i60 + winternitzOTSVerify.w;
                         int i67 = (i66 + 7) >>> 3;
                         long j3 = 0;
                         int i68 = 0;
@@ -242,7 +240,7 @@ public class WinternitzOTSVerify {
                         System.arraycopy(bArr5, 0, bArr4, i62 * i78, i78);
                         i62++;
                     }
-                    int i79 = (i74 << winternitzOTSVerify.f4833w) - i61;
+                    int i79 = (i74 << winternitzOTSVerify.w) - i61;
                     int i80 = 0;
                     while (i80 < log) {
                         int i81 = winternitzOTSVerify.mdsize;
@@ -253,7 +251,7 @@ public class WinternitzOTSVerify {
                         }
                         int i82 = winternitzOTSVerify.mdsize;
                         System.arraycopy(bArr5, 0, bArr4, i62 * i82, i82);
-                        int i83 = winternitzOTSVerify.f4833w;
+                        int i83 = winternitzOTSVerify.w;
                         i79 >>>= i83;
                         i62++;
                         i80 += i83;
@@ -282,10 +280,10 @@ public class WinternitzOTSVerify {
 
     public int getSignatureLength() {
         int digestSize = this.messDigestOTS.getDigestSize();
-        int i = this.f4833w;
+        int i = this.w;
         int i2 = ((digestSize << 3) + (i - 1)) / i;
         int log = getLog((i2 << i) + 1);
-        int i3 = this.f4833w;
+        int i3 = this.w;
         return digestSize * (i2 + (((log + i3) - 1) / i3));
     }
 }

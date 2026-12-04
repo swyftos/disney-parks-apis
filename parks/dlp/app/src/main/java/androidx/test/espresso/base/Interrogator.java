@@ -8,11 +8,12 @@ import android.os.SystemClock;
 import android.util.Log;
 import androidx.test.espresso.core.internal.deps.guava.base.Preconditions;
 import androidx.test.espresso.core.internal.deps.guava.base.Throwables;
+import com.allegion.analytics.tracker.AlAppCenterEventTracker;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 abstract class Interrogator {
     private static final ThreadLocal interrogating = new ThreadLocal<Boolean>() { // from class: androidx.test.espresso.base.Interrogator.1
         /* JADX WARN: Can't rename method to resolve collision */
@@ -157,7 +158,7 @@ abstract class Interrogator {
                         sb.append(hexString2);
                         sb.append(" while dispatching to ");
                         sb.append(name);
-                        sb.append(" ");
+                        sb.append(AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER);
                         sb.append(strValueOf);
                         sb.append(" what=");
                         sb.append(i);

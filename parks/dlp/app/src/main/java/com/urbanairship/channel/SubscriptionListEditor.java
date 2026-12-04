@@ -10,7 +10,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class SubscriptionListEditor {
     private final Clock clock;
     private final List mutations = new ArrayList();
@@ -27,7 +27,7 @@ public abstract class SubscriptionListEditor {
     public SubscriptionListEditor subscribe(@NonNull String str) {
         String strTrim = str.trim();
         if (UAStringUtil.isEmpty(strTrim)) {
-            UALog.m1744e("The subscription list ID must not be null or empty.", new Object[0]);
+            UALog.e("The subscription list ID must not be null or empty.", new Object[0]);
             return this;
         }
         this.mutations.add(SubscriptionListMutation.newSubscribeMutation(strTrim, this.clock.currentTimeMillis()));
@@ -47,7 +47,7 @@ public abstract class SubscriptionListEditor {
     public SubscriptionListEditor unsubscribe(String str) {
         String strTrim = str.trim();
         if (UAStringUtil.isEmpty(strTrim)) {
-            UALog.m1744e("The subscription list ID must not be null or empty.", new Object[0]);
+            UALog.e("The subscription list ID must not be null or empty.", new Object[0]);
             return this;
         }
         this.mutations.add(SubscriptionListMutation.newUnsubscribeMutation(strTrim, this.clock.currentTimeMillis()));

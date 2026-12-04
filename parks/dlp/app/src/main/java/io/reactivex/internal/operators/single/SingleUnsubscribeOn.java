@@ -8,7 +8,7 @@ import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.disposables.DisposableHelper;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class SingleUnsubscribeOn<T> extends Single<T> {
     final Scheduler scheduler;
     final SingleSource source;
@@ -26,9 +26,7 @@ public final class SingleUnsubscribeOn<T> extends Single<T> {
     static final class UnsubscribeOnSingleObserver extends AtomicReference implements SingleObserver, Disposable, Runnable {
         private static final long serialVersionUID = 3256698449646456986L;
         final SingleObserver downstream;
-
-        /* JADX INFO: renamed from: ds */
-        Disposable f3910ds;
+        Disposable ds;
         final Scheduler scheduler;
 
         UnsubscribeOnSingleObserver(SingleObserver singleObserver, Scheduler scheduler) {
@@ -41,14 +39,14 @@ public final class SingleUnsubscribeOn<T> extends Single<T> {
             DisposableHelper disposableHelper = DisposableHelper.DISPOSED;
             Disposable disposable = (Disposable) getAndSet(disposableHelper);
             if (disposable != disposableHelper) {
-                this.f3910ds = disposable;
+                this.ds = disposable;
                 this.scheduler.scheduleDirect(this);
             }
         }
 
         @Override // java.lang.Runnable
         public void run() {
-            this.f3910ds.dispose();
+            this.ds.dispose();
         }
 
         @Override // io.reactivex.disposables.Disposable

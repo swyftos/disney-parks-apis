@@ -5,7 +5,7 @@ import com.allegion.accesssdk.exceptions.AlObjects;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.io.Serializable;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class AlPullRightsResponse implements Serializable {
     private final AlRight[] rights;
 

@@ -17,7 +17,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Strings;
 import org.apache.commons.lang3.builder.Builder;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @Deprecated
 public class StrBuilder implements CharSequence, Appendable, Serializable, Builder<String> {
     private static final long serialVersionUID = 7628716375283629643L;
@@ -1041,7 +1041,7 @@ public class StrBuilder implements CharSequence, Appendable, Serializable, Build
     }
 
     public int indexOf(String str, int i) {
-        return Strings.f3987CS.indexOf(this, str, i);
+        return Strings.CS.indexOf(this, str, i);
     }
 
     public int indexOf(StrMatcher strMatcher) {
@@ -1210,7 +1210,7 @@ public class StrBuilder implements CharSequence, Appendable, Serializable, Build
     }
 
     public int lastIndexOf(String str, int i) {
-        return Strings.f3987CS.lastIndexOf(this, str, i);
+        return Strings.CS.lastIndexOf(this, str, i);
     }
 
     public int lastIndexOf(StrMatcher strMatcher) {

@@ -5,12 +5,11 @@ import android.util.Log;
 import androidx.annotation.RequiresApi;
 import androidx.room.util.DBUtil;
 import androidx.room.util.FileUtil;
-import androidx.sqlite.p009db.SupportSQLiteDatabase;
-import androidx.sqlite.p009db.SupportSQLiteOpenHelper;
-import androidx.sqlite.p009db.framework.FrameworkSQLiteOpenHelperFactory;
+import androidx.sqlite.db.SupportSQLiteDatabase;
+import androidx.sqlite.db.SupportSQLiteOpenHelper;
+import androidx.sqlite.db.framework.FrameworkSQLiteOpenHelperFactory;
 import androidx.sqlite.util.ProcessLock;
-import com.facebook.cache.disk.DefaultDiskStorage;
-import com.urbanairship.reactnative.ReactMessageView;
+import ch.qos.logback.core.CoreConstants;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -22,14 +21,14 @@ import java.nio.channels.ReadableByteChannel;
 import java.util.concurrent.Callable;
 import kotlin.Metadata;
 import kotlin.Unit;
+import kotlin.io.CloseableKt;
 import kotlin.jvm.internal.Intrinsics;
-import kotlin.p163io.CloseableKt;
 import kotlin.ranges.RangesKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes2.dex */
-@Metadata(m1835d1 = {"\u0000R\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u000b\b\u0000\u0018\u00002\u00020\u00012\u00020\u0002BA\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\b\u0010\u0005\u001a\u0004\u0018\u00010\u0006\u0012\b\u0010\u0007\u001a\u0004\u0018\u00010\b\u0012\u000e\u0010\t\u001a\n\u0012\u0004\u0012\u00020\u000b\u0018\u00010\n\u0012\u0006\u0010\f\u001a\u00020\r\u0012\u0006\u0010\u000e\u001a\u00020\u0001¢\u0006\u0002\u0010\u000fJ\b\u0010\u001f\u001a\u00020 H\u0016J\u0018\u0010!\u001a\u00020 2\u0006\u0010\"\u001a\u00020\b2\u0006\u0010#\u001a\u00020\u001cH\u0002J\u0010\u0010$\u001a\u00020\u00012\u0006\u0010%\u001a\u00020\bH\u0002J\u0018\u0010&\u001a\u00020 2\u0006\u0010%\u001a\u00020\b2\u0006\u0010#\u001a\u00020\u001cH\u0002J\u000e\u0010'\u001a\u00020 2\u0006\u0010\u0010\u001a\u00020\u0011J\u0010\u0010(\u001a\u00020 2\u0006\u0010)\u001a\u00020\u001cH\u0017J\u0010\u0010*\u001a\u00020 2\u0006\u0010#\u001a\u00020\u001cH\u0002R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0005\u001a\u0004\u0018\u00010\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0007\u001a\u0004\u0018\u00010\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\t\u001a\n\u0012\u0004\u0012\u00020\u000b\u0018\u00010\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082.¢\u0006\u0002\n\u0000R\u0016\u0010\u0012\u001a\u0004\u0018\u00010\u00068VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0013\u0010\u0014R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u000e\u001a\u00020\u0001X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0016R\u0014\u0010\u0017\u001a\u00020\u00188VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0019\u0010\u001aR\u000e\u0010\u001b\u001a\u00020\u001cX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u001d\u001a\u00020\u00188VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u001e\u0010\u001a¨\u0006+"}, m1836d2 = {"Landroidx/room/SQLiteCopyOpenHelper;", "Landroidx/sqlite/db/SupportSQLiteOpenHelper;", "Landroidx/room/DelegatingOpenHelper;", "context", "Landroid/content/Context;", "copyFromAssetPath", "", "copyFromFile", "Ljava/io/File;", "copyFromInputStream", "Ljava/util/concurrent/Callable;", "Ljava/io/InputStream;", "databaseVersion", "", "delegate", "(Landroid/content/Context;Ljava/lang/String;Ljava/io/File;Ljava/util/concurrent/Callable;ILandroidx/sqlite/db/SupportSQLiteOpenHelper;)V", "databaseConfiguration", "Landroidx/room/DatabaseConfiguration;", "databaseName", "getDatabaseName", "()Ljava/lang/String;", "getDelegate", "()Landroidx/sqlite/db/SupportSQLiteOpenHelper;", "readableDatabase", "Landroidx/sqlite/db/SupportSQLiteDatabase;", "getReadableDatabase", "()Landroidx/sqlite/db/SupportSQLiteDatabase;", "verified", "", "writableDatabase", "getWritableDatabase", ReactMessageView.EVENT_CLOSE, "", "copyDatabaseFile", "destinationFile", "writable", "createFrameworkOpenHelper", "databaseFile", "dispatchOnOpenPrepackagedDatabase", "setDatabaseConfiguration", "setWriteAheadLoggingEnabled", "enabled", "verifyDatabaseFile", "room-runtime_release"}, m1837k = 1, m1838mv = {1, 8, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@Metadata(d1 = {"\u0000R\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u000b\b\u0000\u0018\u00002\u00020\u00012\u00020\u0002BA\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\b\u0010\u0005\u001a\u0004\u0018\u00010\u0006\u0012\b\u0010\u0007\u001a\u0004\u0018\u00010\b\u0012\u000e\u0010\t\u001a\n\u0012\u0004\u0012\u00020\u000b\u0018\u00010\n\u0012\u0006\u0010\f\u001a\u00020\r\u0012\u0006\u0010\u000e\u001a\u00020\u0001¢\u0006\u0002\u0010\u000fJ\b\u0010\u001f\u001a\u00020 H\u0016J\u0018\u0010!\u001a\u00020 2\u0006\u0010\"\u001a\u00020\b2\u0006\u0010#\u001a\u00020\u001cH\u0002J\u0010\u0010$\u001a\u00020\u00012\u0006\u0010%\u001a\u00020\bH\u0002J\u0018\u0010&\u001a\u00020 2\u0006\u0010%\u001a\u00020\b2\u0006\u0010#\u001a\u00020\u001cH\u0002J\u000e\u0010'\u001a\u00020 2\u0006\u0010\u0010\u001a\u00020\u0011J\u0010\u0010(\u001a\u00020 2\u0006\u0010)\u001a\u00020\u001cH\u0017J\u0010\u0010*\u001a\u00020 2\u0006\u0010#\u001a\u00020\u001cH\u0002R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0005\u001a\u0004\u0018\u00010\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0007\u001a\u0004\u0018\u00010\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\t\u001a\n\u0012\u0004\u0012\u00020\u000b\u0018\u00010\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082.¢\u0006\u0002\n\u0000R\u0016\u0010\u0012\u001a\u0004\u0018\u00010\u00068VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0013\u0010\u0014R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u000e\u001a\u00020\u0001X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0016R\u0014\u0010\u0017\u001a\u00020\u00188VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0019\u0010\u001aR\u000e\u0010\u001b\u001a\u00020\u001cX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u001d\u001a\u00020\u00188VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u001e\u0010\u001a¨\u0006+"}, d2 = {"Landroidx/room/SQLiteCopyOpenHelper;", "Landroidx/sqlite/db/SupportSQLiteOpenHelper;", "Landroidx/room/DelegatingOpenHelper;", CoreConstants.CONTEXT_SCOPE_VALUE, "Landroid/content/Context;", "copyFromAssetPath", "", "copyFromFile", "Ljava/io/File;", "copyFromInputStream", "Ljava/util/concurrent/Callable;", "Ljava/io/InputStream;", "databaseVersion", "", "delegate", "(Landroid/content/Context;Ljava/lang/String;Ljava/io/File;Ljava/util/concurrent/Callable;ILandroidx/sqlite/db/SupportSQLiteOpenHelper;)V", "databaseConfiguration", "Landroidx/room/DatabaseConfiguration;", "databaseName", "getDatabaseName", "()Ljava/lang/String;", "getDelegate", "()Landroidx/sqlite/db/SupportSQLiteOpenHelper;", "readableDatabase", "Landroidx/sqlite/db/SupportSQLiteDatabase;", "getReadableDatabase", "()Landroidx/sqlite/db/SupportSQLiteDatabase;", "verified", "", "writableDatabase", "getWritableDatabase", "close", "", "copyDatabaseFile", "destinationFile", "writable", "createFrameworkOpenHelper", "databaseFile", "dispatchOnOpenPrepackagedDatabase", "setDatabaseConfiguration", "setWriteAheadLoggingEnabled", "enabled", "verifyDatabaseFile", "room-runtime_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
 public final class SQLiteCopyOpenHelper implements SupportSQLiteOpenHelper, DelegatingOpenHelper {
     private final Context context;
     private final String copyFromAssetPath;
@@ -40,15 +39,15 @@ public final class SQLiteCopyOpenHelper implements SupportSQLiteOpenHelper, Dele
     private final SupportSQLiteOpenHelper delegate;
     private boolean verified;
 
-    public SQLiteCopyOpenHelper(@NotNull Context context, @Nullable String str, @Nullable File file, @Nullable Callable<InputStream> callable, int i, @NotNull SupportSQLiteOpenHelper delegate) {
-        Intrinsics.checkNotNullParameter(context, "context");
-        Intrinsics.checkNotNullParameter(delegate, "delegate");
+    public SQLiteCopyOpenHelper(@NotNull Context context, @Nullable String str, @Nullable File file, @Nullable Callable<InputStream> callable, int i, @NotNull SupportSQLiteOpenHelper supportSQLiteOpenHelper) {
+        Intrinsics.checkNotNullParameter(context, CoreConstants.CONTEXT_SCOPE_VALUE);
+        Intrinsics.checkNotNullParameter(supportSQLiteOpenHelper, "delegate");
         this.context = context;
         this.copyFromAssetPath = str;
         this.copyFromFile = file;
         this.copyFromInputStream = callable;
         this.databaseVersion = i;
-        this.delegate = delegate;
+        this.delegate = supportSQLiteOpenHelper;
     }
 
     @Override // androidx.room.DelegatingOpenHelper
@@ -57,20 +56,20 @@ public final class SQLiteCopyOpenHelper implements SupportSQLiteOpenHelper, Dele
         return this.delegate;
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteOpenHelper
+    @Override // androidx.sqlite.db.SupportSQLiteOpenHelper
     @Nullable
     /* JADX INFO: renamed from: getDatabaseName */
     public String getName() {
         return getDelegate().getName();
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteOpenHelper
+    @Override // androidx.sqlite.db.SupportSQLiteOpenHelper
     @RequiresApi(api = 16)
     public void setWriteAheadLoggingEnabled(boolean enabled) {
         getDelegate().setWriteAheadLoggingEnabled(enabled);
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteOpenHelper
+    @Override // androidx.sqlite.db.SupportSQLiteOpenHelper
     @NotNull
     public SupportSQLiteDatabase getWritableDatabase() {
         if (!this.verified) {
@@ -80,7 +79,7 @@ public final class SQLiteCopyOpenHelper implements SupportSQLiteOpenHelper, Dele
         return getDelegate().getWritableDatabase();
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteOpenHelper
+    @Override // androidx.sqlite.db.SupportSQLiteOpenHelper
     @NotNull
     public SupportSQLiteDatabase getReadableDatabase() {
         if (!this.verified) {
@@ -90,7 +89,7 @@ public final class SQLiteCopyOpenHelper implements SupportSQLiteOpenHelper, Dele
         return getDelegate().getReadableDatabase();
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteOpenHelper, java.io.Closeable, java.lang.AutoCloseable
+    @Override // androidx.sqlite.db.SupportSQLiteOpenHelper, java.io.Closeable, java.lang.AutoCloseable
     public synchronized void close() {
         getDelegate().close();
         this.verified = false;
@@ -106,7 +105,7 @@ public final class SQLiteCopyOpenHelper implements SupportSQLiteOpenHelper, Dele
         if (name == null) {
             throw new IllegalStateException("Required value was null.");
         }
-        File databaseFile = this.context.getDatabasePath(name);
+        File databasePath = this.context.getDatabasePath(name);
         DatabaseConfiguration databaseConfiguration = this.databaseConfiguration;
         DatabaseConfiguration databaseConfiguration2 = null;
         if (databaseConfiguration == null) {
@@ -116,10 +115,10 @@ public final class SQLiteCopyOpenHelper implements SupportSQLiteOpenHelper, Dele
         ProcessLock processLock = new ProcessLock(name, this.context.getFilesDir(), databaseConfiguration.multiInstanceInvalidation);
         try {
             ProcessLock.lock$default(processLock, false, 1, null);
-            if (!databaseFile.exists()) {
+            if (!databasePath.exists()) {
                 try {
-                    Intrinsics.checkNotNullExpressionValue(databaseFile, "databaseFile");
-                    copyDatabaseFile(databaseFile, writable);
+                    Intrinsics.checkNotNullExpressionValue(databasePath, "databaseFile");
+                    copyDatabaseFile(databasePath, writable);
                     processLock.unlock();
                     return;
                 } catch (IOException e) {
@@ -127,8 +126,8 @@ public final class SQLiteCopyOpenHelper implements SupportSQLiteOpenHelper, Dele
                 }
             }
             try {
-                Intrinsics.checkNotNullExpressionValue(databaseFile, "databaseFile");
-                int version = DBUtil.readVersion(databaseFile);
+                Intrinsics.checkNotNullExpressionValue(databasePath, "databaseFile");
+                int version = DBUtil.readVersion(databasePath);
                 if (version == this.databaseVersion) {
                     processLock.unlock();
                     return;
@@ -145,7 +144,7 @@ public final class SQLiteCopyOpenHelper implements SupportSQLiteOpenHelper, Dele
                 }
                 if (this.context.deleteDatabase(name)) {
                     try {
-                        copyDatabaseFile(databaseFile, writable);
+                        copyDatabaseFile(databasePath, writable);
                     } catch (IOException e2) {
                         Log.w(Room.LOG_TAG, "Unable to copy database file.", e2);
                     }
@@ -188,21 +187,21 @@ public final class SQLiteCopyOpenHelper implements SupportSQLiteOpenHelper, Dele
                 throw new IllegalStateException("copyFromAssetPath, copyFromFile and copyFromInputStream are all null!");
             }
         }
-        File intermediateFile = File.createTempFile("room-copy-helper", DefaultDiskStorage.FileType.TEMP, this.context.getCacheDir());
-        intermediateFile.deleteOnExit();
-        FileChannel output = new FileOutputStream(intermediateFile).getChannel();
-        Intrinsics.checkNotNullExpressionValue(output, "output");
-        FileUtil.copy(readableByteChannelNewChannel, output);
+        File fileCreateTempFile = File.createTempFile("room-copy-helper", ".tmp", this.context.getCacheDir());
+        fileCreateTempFile.deleteOnExit();
+        FileChannel channel = new FileOutputStream(fileCreateTempFile).getChannel();
+        Intrinsics.checkNotNullExpressionValue(channel, "output");
+        FileUtil.copy(readableByteChannelNewChannel, channel);
         File parentFile = destinationFile.getParentFile();
         if (parentFile != null && !parentFile.exists() && !parentFile.mkdirs()) {
             throw new IOException("Failed to create directories for " + destinationFile.getAbsolutePath());
         }
-        Intrinsics.checkNotNullExpressionValue(intermediateFile, "intermediateFile");
-        dispatchOnOpenPrepackagedDatabase(intermediateFile, writable);
-        if (intermediateFile.renameTo(destinationFile)) {
+        Intrinsics.checkNotNullExpressionValue(fileCreateTempFile, "intermediateFile");
+        dispatchOnOpenPrepackagedDatabase(fileCreateTempFile, writable);
+        if (fileCreateTempFile.renameTo(destinationFile)) {
             return;
         }
-        throw new IOException("Failed to move intermediate file (" + intermediateFile.getAbsolutePath() + ") to destination (" + destinationFile.getAbsolutePath() + ").");
+        throw new IOException("Failed to move intermediate file (" + fileCreateTempFile.getAbsolutePath() + ") to destination (" + destinationFile.getAbsolutePath() + ").");
     }
 
     private final void dispatchOnOpenPrepackagedDatabase(File databaseFile, boolean writable) {
@@ -226,7 +225,7 @@ public final class SQLiteCopyOpenHelper implements SupportSQLiteOpenHelper, Dele
             Intrinsics.checkNotNull(prepackagedDatabaseCallback);
             prepackagedDatabaseCallback.onOpenPrepackagedDatabase(writableDatabase);
             Unit unit = Unit.INSTANCE;
-            CloseableKt.closeFinally(supportSQLiteOpenHelperCreateFrameworkOpenHelper, null);
+            CloseableKt.closeFinally(supportSQLiteOpenHelperCreateFrameworkOpenHelper, (Throwable) null);
         } catch (Throwable th) {
             try {
                 throw th;

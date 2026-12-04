@@ -9,15 +9,13 @@ import java.util.Collections;
 import java.util.List;
 import javax.annotation.Nonnull;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class RNCisaPackage implements ReactPackage {
-    @Override // com.facebook.react.ReactPackage
     @Nonnull
     public List<NativeModule> createNativeModules(@Nonnull ReactApplicationContext reactApplicationContext) {
         return Arrays.asList(new RNCisaModule(reactApplicationContext));
     }
 
-    @Override // com.facebook.react.ReactPackage
     @Nonnull
     public List<ViewManager> createViewManagers(@Nonnull ReactApplicationContext reactApplicationContext) {
         return Collections.emptyList();

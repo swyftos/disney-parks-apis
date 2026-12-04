@@ -16,14 +16,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public final class PreferenceDataStore {
     private static final String[] OBSOLETE_KEYS = {"com.urbanairship.TAG_GROUP_HISTORIAN_RECORDS", "com.urbanairship.push.iam.PENDING_IN_APP_MESSAGE", "com.urbanairship.push.iam.AUTO_DISPLAY_ENABLED", "com.urbanairship.push.iam.LAST_DISPLAYED_ID", "com.urbanairship.nameduser.CHANGE_TOKEN_KEY", "com.urbanairship.nameduser.LAST_UPDATED_TOKEN_KEY", "com.urbanairship.iam.tags.TAG_PREFER_LOCAL_DATA_TIME", "com.urbanairship.chat.CHAT", "com.urbanairship.user.LAST_MESSAGE_REFRESH_TIME", "com.urbanairship.push.LAST_REGISTRATION_TIME", "com.urbanairship.push.LAST_REGISTRATION_PAYLOAD", "com.urbanairship.remotedata.LAST_REFRESH_APP_VERSION", "com.urbanairship.remotedata.LAST_MODIFIED", "com.urbanairship.remotedata.LAST_REFRESH_TIME", "com.urbanairship.iam.data.last_payload_info", "com.urbanairship.iam.data.LAST_PAYLOAD_METADATA", "com.urbanairship.iam.data.contact_last_payload_info"};
     private final PreferenceDataDao dao;
-
-    /* JADX INFO: renamed from: db */
-    private final PreferenceDataDatabase f3711db;
+    private final PreferenceDataDatabase db;
     Executor executor = AirshipExecutors.newSerialExecutor();
     private final Map preferences = new HashMap();
     private final List listeners = new ArrayList();
@@ -49,7 +47,7 @@ public final class PreferenceDataStore {
     }
 
     PreferenceDataStore(PreferenceDataDatabase preferenceDataDatabase) {
-        this.f3711db = preferenceDataDatabase;
+        this.db = preferenceDataDatabase;
         this.dao = preferenceDataDatabase.getDao();
     }
 
@@ -74,7 +72,7 @@ public final class PreferenceDataStore {
             }
             finishLoad(arrayList);
         } catch (Exception e) {
-            UALog.m1746e(e, "Failed to load preferences. Retrying with fallback loading.", new Object[0]);
+            UALog.e(e, "Failed to load preferences. Retrying with fallback loading.", new Object[0]);
             fallbackLoad();
         }
     }
@@ -84,16 +82,16 @@ public final class PreferenceDataStore {
         try {
             listQueryKeys = this.dao.queryKeys();
         } catch (Exception e) {
-            UALog.m1746e(e, "Failed to load keys.", new Object[0]);
+            UALog.e(e, "Failed to load keys.", new Object[0]);
             listQueryKeys = null;
         }
         if (listQueryKeys == null || listQueryKeys.isEmpty()) {
-            UALog.m1744e("Unable to load keys, deleting preference store.", new Object[0]);
+            UALog.e("Unable to load keys, deleting preference store.", new Object[0]);
             try {
                 this.dao.deleteAll();
                 return;
             } catch (Exception e2) {
-                UALog.m1746e(e2, "Failed to delete preferences.", new Object[0]);
+                UALog.e(e2, "Failed to delete preferences.", new Object[0]);
                 return;
             }
         }
@@ -102,13 +100,13 @@ public final class PreferenceDataStore {
             try {
                 PreferenceData preferenceDataQueryValue = this.dao.queryValue(str);
                 if (preferenceDataQueryValue.value == null) {
-                    UALog.m1744e("Unable to fetch preference value. Deleting: %s", str);
+                    UALog.e("Unable to fetch preference value. Deleting: %s", str);
                     this.dao.delete(str);
                 } else {
                     arrayList.add(new Preference(preferenceDataQueryValue.getKey(), preferenceDataQueryValue.getValue()));
                 }
             } catch (Exception e3) {
-                UALog.m1746e(e3, "Failed to delete preference %s", str);
+                UALog.e(e3, "Failed to delete preference %s", str);
             }
         }
         finishLoad(arrayList);
@@ -127,7 +125,7 @@ public final class PreferenceDataStore {
 
     public void tearDown() {
         this.listeners.clear();
-        this.f3711db.close();
+        this.db.close();
     }
 
     public boolean isSet(@NonNull String str) {
@@ -174,7 +172,7 @@ public final class PreferenceDataStore {
         try {
             return JsonValue.parseString(getPreference(str).get());
         } catch (JsonException e) {
-            UALog.m1742d(e, "Unable to parse preference value: %s", str);
+            UALog.d(e, "Unable to parse preference value: %s", str);
             return JsonValue.NULL;
         }
     }
@@ -184,7 +182,7 @@ public final class PreferenceDataStore {
         try {
             return JsonValue.parseString(getPreference(str).get());
         } catch (JsonException e) {
-            UALog.m1742d(e, "Unable to parse preference value: %s", str);
+            UALog.d(e, "Unable to parse preference value: %s", str);
             return null;
         }
     }
@@ -235,7 +233,7 @@ public final class PreferenceDataStore {
         if (jsonSerializable == null) {
             remove(str);
         } else {
-            put(str, jsonSerializable.getJsonValue());
+            put(str, jsonSerializable.toJsonValue());
         }
     }
 
@@ -322,7 +320,7 @@ public final class PreferenceDataStore {
                         return false;
                     }
                     this.value = str;
-                    UALog.m1751v("Preference updated: %s", this.key);
+                    UALog.v("Preference updated: %s", this.key);
                     PreferenceDataStore.this.onPreferenceChanged(this.key);
                     return true;
                 } catch (Throwable th) {
@@ -337,14 +335,14 @@ public final class PreferenceDataStore {
                 try {
                     try {
                         if (str == null) {
-                            UALog.m1751v("Removing preference: %s", this.key);
+                            UALog.v("Removing preference: %s", this.key);
                             PreferenceDataStore.this.dao.delete(this.key);
                         } else {
-                            UALog.m1751v("Saving preference: %s value: %s", this.key, str);
+                            UALog.v("Saving preference: %s value: %s", this.key, str);
                             PreferenceDataStore.this.dao.upsert(new PreferenceData(this.key, str));
                         }
                     } catch (Exception e) {
-                        UALog.m1746e(e, "Failed to write preference %s:%s", this.key, str);
+                        UALog.e(e, "Failed to write preference %s:%s", this.key, str);
                         return false;
                     }
                 } catch (Throwable th) {

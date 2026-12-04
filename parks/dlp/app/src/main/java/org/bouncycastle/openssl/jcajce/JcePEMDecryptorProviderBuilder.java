@@ -9,7 +9,7 @@ import org.bouncycastle.openssl.PEMDecryptor;
 import org.bouncycastle.openssl.PEMDecryptorProvider;
 import org.bouncycastle.openssl.PasswordException;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class JcePEMDecryptorProviderBuilder {
     private JcaJceHelper helper = new DefaultJcaJceHelper();
 
@@ -20,7 +20,7 @@ public class JcePEMDecryptorProviderBuilder {
                 return new PEMDecryptor() { // from class: org.bouncycastle.openssl.jcajce.JcePEMDecryptorProviderBuilder.1.1
                     @Override // org.bouncycastle.openssl.PEMDecryptor
                     public byte[] decrypt(byte[] bArr, byte[] bArr2) throws PasswordException {
-                        C79071 c79071 = C79071.this;
+                        AnonymousClass1 anonymousClass1 = AnonymousClass1.this;
                         if (cArr != null) {
                             return PEMUtilities.crypt(false, JcePEMDecryptorProviderBuilder.this.helper, bArr, cArr, str, bArr2);
                         }

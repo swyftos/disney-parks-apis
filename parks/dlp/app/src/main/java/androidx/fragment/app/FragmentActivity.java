@@ -31,18 +31,18 @@ import androidx.core.content.OnTrimMemoryProvider;
 import androidx.core.util.Consumer;
 import androidx.core.view.MenuHost;
 import androidx.core.view.MenuProvider;
-import androidx.lifecycle.Lifecycle;
-import androidx.lifecycle.LifecycleOwner;
-import androidx.lifecycle.LifecycleRegistry;
-import androidx.lifecycle.ViewModelStore;
-import androidx.lifecycle.ViewModelStoreOwner;
 import androidx.loader.app.LoaderManager;
+import androidx.savedstate.Lifecycle;
+import androidx.savedstate.LifecycleOwner;
+import androidx.savedstate.LifecycleRegistry;
 import androidx.savedstate.SavedStateRegistry;
 import androidx.savedstate.SavedStateRegistryOwner;
+import androidx.savedstate.ViewModelStore;
+import androidx.savedstate.ViewModelStoreOwner;
 import java.io.FileDescriptor;
 import java.io.PrintWriter;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class FragmentActivity extends ComponentActivity implements ActivityCompat.OnRequestPermissionsResultCallback, ActivityCompat.RequestPermissionsRequestCodeValidator {
     static final String LIFECYCLE_TAG = "android:support:lifecycle";
     boolean mCreated;
@@ -79,7 +79,6 @@ public class FragmentActivity extends ComponentActivity implements ActivityCompa
 
     private void init() {
         getSavedStateRegistry().registerSavedStateProvider(LIFECYCLE_TAG, new SavedStateRegistry.SavedStateProvider() { // from class: androidx.fragment.app.FragmentActivity$$ExternalSyntheticLambda0
-            @Override // androidx.savedstate.SavedStateRegistry.SavedStateProvider
             public final Bundle saveState() {
                 return this.f$0.lambda$init$0();
             }
@@ -324,12 +323,12 @@ public class FragmentActivity extends ComponentActivity implements ActivityCompa
             super(FragmentActivity.this);
         }
 
-        @Override // androidx.lifecycle.LifecycleOwner
+        @Override // androidx.savedstate.LifecycleOwner
         public Lifecycle getLifecycle() {
             return FragmentActivity.this.mFragmentLifecycleRegistry;
         }
 
-        @Override // androidx.lifecycle.ViewModelStoreOwner
+        @Override // androidx.savedstate.ViewModelStoreOwner
         public ViewModelStore getViewModelStore() {
             return FragmentActivity.this.getViewModelStore();
         }
@@ -405,7 +404,6 @@ public class FragmentActivity extends ComponentActivity implements ActivityCompa
             return FragmentActivity.this.getActivityResultRegistry();
         }
 
-        @Override // androidx.savedstate.SavedStateRegistryOwner
         public SavedStateRegistry getSavedStateRegistry() {
             return FragmentActivity.this.getSavedStateRegistry();
         }

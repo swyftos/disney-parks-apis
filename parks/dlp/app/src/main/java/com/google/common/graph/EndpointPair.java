@@ -9,7 +9,7 @@ import com.google.errorprone.annotations.Immutable;
 import java.util.Iterator;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @Immutable(containerOf = {"N"})
 @Beta
 public abstract class EndpointPair<N> implements Iterable<N> {
@@ -39,13 +39,11 @@ public abstract class EndpointPair<N> implements Iterable<N> {
         return new Unordered(n2, n);
     }
 
-    /* JADX INFO: renamed from: of */
-    static EndpointPair m1629of(Graph graph, Object obj, Object obj2) {
+    static EndpointPair of(Graph graph, Object obj, Object obj2) {
         return graph.isDirected() ? ordered(obj, obj2) : unordered(obj, obj2);
     }
 
-    /* JADX INFO: renamed from: of */
-    static EndpointPair m1630of(Network network, Object obj, Object obj2) {
+    static EndpointPair of(Network network, Object obj, Object obj2) {
         return network.isDirected() ? ordered(obj, obj2) : unordered(obj, obj2);
     }
 

@@ -18,28 +18,26 @@ import org.bouncycastle.jce.interfaces.ElGamalPublicKey;
 import org.bouncycastle.jce.spec.ElGamalParameterSpec;
 import org.bouncycastle.jce.spec.ElGamalPublicKeySpec;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class BCElGamalPublicKey implements ElGamalPublicKey, DHPublicKey {
     static final long serialVersionUID = 8712728417091216948L;
     private transient ElGamalParameterSpec elSpec;
-
-    /* JADX INFO: renamed from: y */
-    private BigInteger f4633y;
+    private BigInteger y;
 
     BCElGamalPublicKey(DHPublicKey dHPublicKey) {
-        this.f4633y = dHPublicKey.getY();
+        this.y = dHPublicKey.getY();
         this.elSpec = new ElGamalParameterSpec(dHPublicKey.getParams().getP(), dHPublicKey.getParams().getG());
     }
 
     BCElGamalPublicKey(DHPublicKeySpec dHPublicKeySpec) {
-        this.f4633y = dHPublicKeySpec.getY();
+        this.y = dHPublicKeySpec.getY();
         this.elSpec = new ElGamalParameterSpec(dHPublicKeySpec.getP(), dHPublicKeySpec.getG());
     }
 
     BCElGamalPublicKey(SubjectPublicKeyInfo subjectPublicKeyInfo) {
         ElGamalParameter elGamalParameter = ElGamalParameter.getInstance(subjectPublicKeyInfo.getAlgorithm().getParameters());
         try {
-            this.f4633y = ((ASN1Integer) subjectPublicKeyInfo.parsePublicKey()).getValue();
+            this.y = ((ASN1Integer) subjectPublicKeyInfo.parsePublicKey()).getValue();
             this.elSpec = new ElGamalParameterSpec(elGamalParameter.getP(), elGamalParameter.getG());
         } catch (IOException unused) {
             throw new IllegalArgumentException("invalid info structure in DSA public key");
@@ -47,17 +45,17 @@ public class BCElGamalPublicKey implements ElGamalPublicKey, DHPublicKey {
     }
 
     BCElGamalPublicKey(ElGamalPublicKeyParameters elGamalPublicKeyParameters) {
-        this.f4633y = elGamalPublicKeyParameters.getY();
+        this.y = elGamalPublicKeyParameters.getY();
         this.elSpec = new ElGamalParameterSpec(elGamalPublicKeyParameters.getParameters().getP(), elGamalPublicKeyParameters.getParameters().getG());
     }
 
     BCElGamalPublicKey(ElGamalPublicKey elGamalPublicKey) {
-        this.f4633y = elGamalPublicKey.getY();
+        this.y = elGamalPublicKey.getY();
         this.elSpec = elGamalPublicKey.getParameters();
     }
 
     BCElGamalPublicKey(ElGamalPublicKeySpec elGamalPublicKeySpec) {
-        this.f4633y = elGamalPublicKeySpec.getY();
+        this.y = elGamalPublicKeySpec.getY();
         this.elSpec = new ElGamalParameterSpec(elGamalPublicKeySpec.getParams().getP(), elGamalPublicKeySpec.getParams().getG());
     }
 
@@ -88,7 +86,7 @@ public class BCElGamalPublicKey implements ElGamalPublicKey, DHPublicKey {
     @Override // java.security.Key
     public byte[] getEncoded() {
         try {
-            return new SubjectPublicKeyInfo(new AlgorithmIdentifier(OIWObjectIdentifiers.elGamalAlgorithm, new ElGamalParameter(this.elSpec.getP(), this.elSpec.getG())), new ASN1Integer(this.f4633y)).getEncoded(ASN1Encoding.DER);
+            return new SubjectPublicKeyInfo(new AlgorithmIdentifier(OIWObjectIdentifiers.elGamalAlgorithm, new ElGamalParameter(this.elSpec.getP(), this.elSpec.getG())), new ASN1Integer(this.y)).getEncoded(ASN1Encoding.DER);
         } catch (IOException unused) {
             return null;
         }
@@ -111,7 +109,7 @@ public class BCElGamalPublicKey implements ElGamalPublicKey, DHPublicKey {
 
     @Override // org.bouncycastle.jce.interfaces.ElGamalPublicKey, javax.crypto.interfaces.DHPublicKey
     public BigInteger getY() {
-        return this.f4633y;
+        return this.y;
     }
 
     public int hashCode() {

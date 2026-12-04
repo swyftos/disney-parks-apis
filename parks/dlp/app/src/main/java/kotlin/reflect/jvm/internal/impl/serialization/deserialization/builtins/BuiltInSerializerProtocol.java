@@ -10,9 +10,10 @@ import kotlin.reflect.jvm.internal.impl.protobuf.ExtensionRegistryLite;
 import kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite;
 import kotlin.reflect.jvm.internal.impl.serialization.SerializerExtensionProtocol;
 import kotlin.text.StringsKt;
+import org.apache.commons.io.IOUtils;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nBuiltInSerializerProtocol.kt\nKotlin\n*S Kotlin\n*F\n+ 1 BuiltInSerializerProtocol.kt\norg/jetbrains/kotlin/serialization/deserialization/builtins/BuiltInSerializerProtocol\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,46:1\n1#2:47\n*E\n"})
 public final class BuiltInSerializerProtocol extends SerializerExtensionProtocol {
 
@@ -24,31 +25,31 @@ public final class BuiltInSerializerProtocol extends SerializerExtensionProtocol
         ExtensionRegistryLite extensionRegistryLiteNewInstance = ExtensionRegistryLite.newInstance();
         BuiltInsProtoBuf.registerAllExtensions(extensionRegistryLiteNewInstance);
         Intrinsics.checkNotNullExpressionValue(extensionRegistryLiteNewInstance, "apply(...)");
-        GeneratedMessageLite.GeneratedExtension<ProtoBuf.Package, Integer> packageFqName = BuiltInsProtoBuf.packageFqName;
-        Intrinsics.checkNotNullExpressionValue(packageFqName, "packageFqName");
-        GeneratedMessageLite.GeneratedExtension<ProtoBuf.Constructor, List<ProtoBuf.Annotation>> constructorAnnotation = BuiltInsProtoBuf.constructorAnnotation;
-        Intrinsics.checkNotNullExpressionValue(constructorAnnotation, "constructorAnnotation");
-        GeneratedMessageLite.GeneratedExtension<ProtoBuf.Class, List<ProtoBuf.Annotation>> classAnnotation = BuiltInsProtoBuf.classAnnotation;
-        Intrinsics.checkNotNullExpressionValue(classAnnotation, "classAnnotation");
-        GeneratedMessageLite.GeneratedExtension<ProtoBuf.Function, List<ProtoBuf.Annotation>> functionAnnotation = BuiltInsProtoBuf.functionAnnotation;
-        Intrinsics.checkNotNullExpressionValue(functionAnnotation, "functionAnnotation");
-        GeneratedMessageLite.GeneratedExtension<ProtoBuf.Property, List<ProtoBuf.Annotation>> propertyAnnotation = BuiltInsProtoBuf.propertyAnnotation;
-        Intrinsics.checkNotNullExpressionValue(propertyAnnotation, "propertyAnnotation");
-        GeneratedMessageLite.GeneratedExtension<ProtoBuf.Property, List<ProtoBuf.Annotation>> propertyGetterAnnotation = BuiltInsProtoBuf.propertyGetterAnnotation;
-        Intrinsics.checkNotNullExpressionValue(propertyGetterAnnotation, "propertyGetterAnnotation");
-        GeneratedMessageLite.GeneratedExtension<ProtoBuf.Property, List<ProtoBuf.Annotation>> propertySetterAnnotation = BuiltInsProtoBuf.propertySetterAnnotation;
-        Intrinsics.checkNotNullExpressionValue(propertySetterAnnotation, "propertySetterAnnotation");
-        GeneratedMessageLite.GeneratedExtension<ProtoBuf.EnumEntry, List<ProtoBuf.Annotation>> enumEntryAnnotation = BuiltInsProtoBuf.enumEntryAnnotation;
-        Intrinsics.checkNotNullExpressionValue(enumEntryAnnotation, "enumEntryAnnotation");
-        GeneratedMessageLite.GeneratedExtension<ProtoBuf.Property, ProtoBuf.Annotation.Argument.Value> compileTimeValue = BuiltInsProtoBuf.compileTimeValue;
-        Intrinsics.checkNotNullExpressionValue(compileTimeValue, "compileTimeValue");
-        GeneratedMessageLite.GeneratedExtension<ProtoBuf.ValueParameter, List<ProtoBuf.Annotation>> parameterAnnotation = BuiltInsProtoBuf.parameterAnnotation;
-        Intrinsics.checkNotNullExpressionValue(parameterAnnotation, "parameterAnnotation");
-        GeneratedMessageLite.GeneratedExtension<ProtoBuf.Type, List<ProtoBuf.Annotation>> typeAnnotation = BuiltInsProtoBuf.typeAnnotation;
-        Intrinsics.checkNotNullExpressionValue(typeAnnotation, "typeAnnotation");
-        GeneratedMessageLite.GeneratedExtension<ProtoBuf.TypeParameter, List<ProtoBuf.Annotation>> typeParameterAnnotation = BuiltInsProtoBuf.typeParameterAnnotation;
-        Intrinsics.checkNotNullExpressionValue(typeParameterAnnotation, "typeParameterAnnotation");
-        super(extensionRegistryLiteNewInstance, packageFqName, constructorAnnotation, classAnnotation, functionAnnotation, null, propertyAnnotation, propertyGetterAnnotation, propertySetterAnnotation, null, null, null, enumEntryAnnotation, compileTimeValue, parameterAnnotation, typeAnnotation, typeParameterAnnotation);
+        GeneratedMessageLite.GeneratedExtension<ProtoBuf.Package, Integer> generatedExtension = BuiltInsProtoBuf.packageFqName;
+        Intrinsics.checkNotNullExpressionValue(generatedExtension, "packageFqName");
+        GeneratedMessageLite.GeneratedExtension<ProtoBuf.Constructor, List<ProtoBuf.Annotation>> generatedExtension2 = BuiltInsProtoBuf.constructorAnnotation;
+        Intrinsics.checkNotNullExpressionValue(generatedExtension2, "constructorAnnotation");
+        GeneratedMessageLite.GeneratedExtension<ProtoBuf.Class, List<ProtoBuf.Annotation>> generatedExtension3 = BuiltInsProtoBuf.classAnnotation;
+        Intrinsics.checkNotNullExpressionValue(generatedExtension3, "classAnnotation");
+        GeneratedMessageLite.GeneratedExtension<ProtoBuf.Function, List<ProtoBuf.Annotation>> generatedExtension4 = BuiltInsProtoBuf.functionAnnotation;
+        Intrinsics.checkNotNullExpressionValue(generatedExtension4, "functionAnnotation");
+        GeneratedMessageLite.GeneratedExtension<ProtoBuf.Property, List<ProtoBuf.Annotation>> generatedExtension5 = BuiltInsProtoBuf.propertyAnnotation;
+        Intrinsics.checkNotNullExpressionValue(generatedExtension5, "propertyAnnotation");
+        GeneratedMessageLite.GeneratedExtension<ProtoBuf.Property, List<ProtoBuf.Annotation>> generatedExtension6 = BuiltInsProtoBuf.propertyGetterAnnotation;
+        Intrinsics.checkNotNullExpressionValue(generatedExtension6, "propertyGetterAnnotation");
+        GeneratedMessageLite.GeneratedExtension<ProtoBuf.Property, List<ProtoBuf.Annotation>> generatedExtension7 = BuiltInsProtoBuf.propertySetterAnnotation;
+        Intrinsics.checkNotNullExpressionValue(generatedExtension7, "propertySetterAnnotation");
+        GeneratedMessageLite.GeneratedExtension<ProtoBuf.EnumEntry, List<ProtoBuf.Annotation>> generatedExtension8 = BuiltInsProtoBuf.enumEntryAnnotation;
+        Intrinsics.checkNotNullExpressionValue(generatedExtension8, "enumEntryAnnotation");
+        GeneratedMessageLite.GeneratedExtension<ProtoBuf.Property, ProtoBuf.Annotation.Argument.Value> generatedExtension9 = BuiltInsProtoBuf.compileTimeValue;
+        Intrinsics.checkNotNullExpressionValue(generatedExtension9, "compileTimeValue");
+        GeneratedMessageLite.GeneratedExtension<ProtoBuf.ValueParameter, List<ProtoBuf.Annotation>> generatedExtension10 = BuiltInsProtoBuf.parameterAnnotation;
+        Intrinsics.checkNotNullExpressionValue(generatedExtension10, "parameterAnnotation");
+        GeneratedMessageLite.GeneratedExtension<ProtoBuf.Type, List<ProtoBuf.Annotation>> generatedExtension11 = BuiltInsProtoBuf.typeAnnotation;
+        Intrinsics.checkNotNullExpressionValue(generatedExtension11, "typeAnnotation");
+        GeneratedMessageLite.GeneratedExtension<ProtoBuf.TypeParameter, List<ProtoBuf.Annotation>> generatedExtension12 = BuiltInsProtoBuf.typeParameterAnnotation;
+        Intrinsics.checkNotNullExpressionValue(generatedExtension12, "typeParameterAnnotation");
+        super(extensionRegistryLiteNewInstance, generatedExtension, generatedExtension2, generatedExtension3, generatedExtension4, null, generatedExtension5, generatedExtension6, generatedExtension7, null, null, null, generatedExtension8, generatedExtension9, generatedExtension10, generatedExtension11, generatedExtension12);
     }
 
     @NotNull
@@ -57,8 +58,8 @@ public final class BuiltInSerializerProtocol extends SerializerExtensionProtocol
         StringBuilder sb = new StringBuilder();
         String strAsString = fqName.asString();
         Intrinsics.checkNotNullExpressionValue(strAsString, "asString(...)");
-        sb.append(StringsKt.replace$default(strAsString, '.', '/', false, 4, (Object) null));
-        sb.append('/');
+        sb.append(StringsKt.replace$default(strAsString, '.', IOUtils.DIR_SEPARATOR_UNIX, false, 4, (Object) null));
+        sb.append(IOUtils.DIR_SEPARATOR_UNIX);
         sb.append(getBuiltInsFileName(fqName));
         return sb.toString();
     }

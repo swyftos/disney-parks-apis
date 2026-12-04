@@ -15,7 +15,7 @@ import java.util.Map;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class DiskCacheReadProducer implements Producer<EncodedImage> {
     public static final String ENCODED_IMAGE_SIZE = "encodedImageSize";
@@ -55,7 +55,6 @@ public class DiskCacheReadProducer implements Producer<EncodedImage> {
     private Continuation onFinishDiskReads(final Consumer consumer, final ProducerContext producerContext) {
         final ProducerListener2 producerListener = producerContext.getProducerListener();
         return new Continuation() { // from class: com.facebook.imagepipeline.producers.DiskCacheReadProducer.1
-            @Override // bolts.Continuation
             public Void then(Task task) {
                 if (DiskCacheReadProducer.isTaskCancelled(task)) {
                     producerListener.onProducerFinishWithCancellation(producerContext, DiskCacheReadProducer.PRODUCER_NAME, null);
@@ -105,9 +104,9 @@ public class DiskCacheReadProducer implements Producer<EncodedImage> {
             return null;
         }
         if (!z) {
-            return ImmutableMap.m1263of("cached_value_found", String.valueOf(z));
+            return ImmutableMap.of("cached_value_found", String.valueOf(z));
         }
-        return ImmutableMap.m1264of("cached_value_found", String.valueOf(z), "encodedImageSize", String.valueOf(i));
+        return ImmutableMap.of("cached_value_found", String.valueOf(z), "encodedImageSize", String.valueOf(i));
     }
 
     private void subscribeTaskForRequestCancellation(final AtomicBoolean atomicBoolean, ProducerContext producerContext) {

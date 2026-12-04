@@ -13,13 +13,10 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.res.TypedArrayUtils;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class Fade extends Visibility {
-
-    /* JADX INFO: renamed from: IN */
-    public static final int f172IN = 1;
+    public static final int IN = 1;
     public static final int OUT = 2;
 
     @Override // androidx.transition.Transition
@@ -49,7 +46,7 @@ public class Fade extends Visibility {
             if (transitionValues.view.getVisibility() == 0) {
                 fValueOf = Float.valueOf(ViewUtils.getTransitionAlpha(transitionValues.view));
             } else {
-                fValueOf = Float.valueOf(BitmapDescriptorFactory.HUE_RED);
+                fValueOf = Float.valueOf(0.0f);
             }
         }
         transitionValues.values.put("android:fade:transitionAlpha", fValueOf);
@@ -71,14 +68,14 @@ public class Fade extends Visibility {
     @Nullable
     public Animator onAppear(@NonNull ViewGroup viewGroup, @NonNull View view, @Nullable TransitionValues transitionValues, @Nullable TransitionValues transitionValues2) {
         ViewUtils.saveNonTransitionAlpha(view);
-        return createAnimation(view, getStartAlpha(transitionValues, BitmapDescriptorFactory.HUE_RED), 1.0f);
+        return createAnimation(view, getStartAlpha(transitionValues, 0.0f), 1.0f);
     }
 
     @Override // androidx.transition.Visibility
     @Nullable
     public Animator onDisappear(@NonNull ViewGroup viewGroup, @NonNull View view, @Nullable TransitionValues transitionValues, @Nullable TransitionValues transitionValues2) {
         ViewUtils.saveNonTransitionAlpha(view);
-        Animator animatorCreateAnimation = createAnimation(view, getStartAlpha(transitionValues, 1.0f), BitmapDescriptorFactory.HUE_RED);
+        Animator animatorCreateAnimation = createAnimation(view, getStartAlpha(transitionValues, 1.0f), 0.0f);
         if (animatorCreateAnimation == null) {
             ViewUtils.setTransitionAlpha(view, getStartAlpha(transitionValues2, 1.0f));
         }
@@ -146,7 +143,7 @@ public class Fade extends Visibility {
 
         @Override // androidx.transition.Transition.TransitionListener
         public void onTransitionPause(Transition transition) {
-            this.mView.setTag(R.id.transition_pause_alpha, Float.valueOf(this.mView.getVisibility() == 0 ? ViewUtils.getTransitionAlpha(this.mView) : BitmapDescriptorFactory.HUE_RED));
+            this.mView.setTag(R.id.transition_pause_alpha, Float.valueOf(this.mView.getVisibility() == 0 ? ViewUtils.getTransitionAlpha(this.mView) : 0.0f));
         }
 
         @Override // androidx.transition.Transition.TransitionListener

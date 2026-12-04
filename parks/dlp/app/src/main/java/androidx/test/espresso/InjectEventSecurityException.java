@@ -2,8 +2,8 @@ package androidx.test.espresso;
 
 import androidx.test.internal.platform.util.TestOutputEmitter;
 
-/* JADX INFO: loaded from: classes2.dex */
-public final class InjectEventSecurityException extends androidx.test.platform.p013ui.InjectEventSecurityException implements EspressoException {
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+public final class InjectEventSecurityException extends androidx.test.platform.ui.InjectEventSecurityException implements EspressoException {
     public InjectEventSecurityException(String str) {
         super(str);
         dumpThreads();

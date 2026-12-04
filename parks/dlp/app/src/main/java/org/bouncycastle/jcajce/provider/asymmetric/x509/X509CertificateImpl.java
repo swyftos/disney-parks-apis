@@ -56,7 +56,7 @@ import org.bouncycastle.asn1.x509.KeyUsage;
 import org.bouncycastle.asn1.x509.TBSCertificate;
 import org.bouncycastle.jcajce.CompositePublicKey;
 import org.bouncycastle.jcajce.interfaces.BCX509Certificate;
-import org.bouncycastle.jcajce.p179io.OutputStreamFactory;
+import org.bouncycastle.jcajce.io.OutputStreamFactory;
 import org.bouncycastle.jcajce.util.JcaJceHelper;
 import org.bouncycastle.jce.X509Principal;
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
@@ -65,20 +65,18 @@ import org.bouncycastle.util.Integers;
 import org.bouncycastle.util.Properties;
 import org.bouncycastle.util.Strings;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 abstract class X509CertificateImpl extends X509Certificate implements BCX509Certificate {
     protected BasicConstraints basicConstraints;
     protected JcaJceHelper bcHelper;
-
-    /* JADX INFO: renamed from: c */
-    protected Certificate f4638c;
+    protected Certificate c;
     protected boolean[] keyUsage;
     protected String sigAlgName;
     protected byte[] sigAlgParams;
 
     X509CertificateImpl(JcaJceHelper jcaJceHelper, Certificate certificate, BasicConstraints basicConstraints, boolean[] zArr, String str, byte[] bArr) {
         this.bcHelper = jcaJceHelper;
-        this.f4638c = certificate;
+        this.c = certificate;
         this.basicConstraints = basicConstraints;
         this.keyUsage = zArr;
         this.sigAlgName = str;
@@ -86,14 +84,14 @@ abstract class X509CertificateImpl extends X509Certificate implements BCX509Cert
     }
 
     private void checkSignature(PublicKey publicKey, Signature signature, ASN1Encodable aSN1Encodable, byte[] bArr) throws NoSuchAlgorithmException, SignatureException, InvalidKeyException, CertificateException {
-        if (!isAlgIdEqual(this.f4638c.getSignatureAlgorithm(), this.f4638c.getTBSCertificate().getSignature())) {
+        if (!isAlgIdEqual(this.c.getSignatureAlgorithm(), this.c.getTBSCertificate().getSignature())) {
             throw new CertificateException("signature algorithm in TBS cert not same as outer cert");
         }
         X509SignatureUtil.setSignatureParameters(signature, aSN1Encodable);
         signature.initVerify(publicKey);
         try {
             BufferedOutputStream bufferedOutputStream = new BufferedOutputStream(OutputStreamFactory.createStream(signature), 512);
-            this.f4638c.getTBSCertificate().encodeTo(bufferedOutputStream, ASN1Encoding.DER);
+            this.c.getTBSCertificate().encodeTo(bufferedOutputStream, ASN1Encoding.DER);
             bufferedOutputStream.close();
             if (!signature.verify(bArr)) {
                 throw new SignatureException("certificate does not verify with supplied key");
@@ -106,10 +104,10 @@ abstract class X509CertificateImpl extends X509Certificate implements BCX509Cert
     private void doVerify(PublicKey publicKey, SignatureCreator signatureCreator) throws NoSuchAlgorithmException, SignatureException, InvalidKeyException, CertificateException {
         boolean z = publicKey instanceof CompositePublicKey;
         int i = 0;
-        if (z && X509SignatureUtil.isCompositeAlgorithm(this.f4638c.getSignatureAlgorithm())) {
+        if (z && X509SignatureUtil.isCompositeAlgorithm(this.c.getSignatureAlgorithm())) {
             List<PublicKey> publicKeys = ((CompositePublicKey) publicKey).getPublicKeys();
-            ASN1Sequence aSN1Sequence = ASN1Sequence.getInstance(this.f4638c.getSignatureAlgorithm().getParameters());
-            ASN1Sequence aSN1Sequence2 = ASN1Sequence.getInstance(DERBitString.getInstance(this.f4638c.getSignature()).getBytes());
+            ASN1Sequence aSN1Sequence = ASN1Sequence.getInstance(this.c.getSignatureAlgorithm().getParameters());
+            ASN1Sequence aSN1Sequence2 = ASN1Sequence.getInstance(DERBitString.getInstance(this.c.getSignature()).getBytes());
             boolean z2 = false;
             while (i != publicKeys.size()) {
                 if (publicKeys.get(i) != null) {
@@ -132,16 +130,16 @@ abstract class X509CertificateImpl extends X509Certificate implements BCX509Cert
             }
             return;
         }
-        if (!X509SignatureUtil.isCompositeAlgorithm(this.f4638c.getSignatureAlgorithm())) {
-            Signature signatureCreateSignature = signatureCreator.createSignature(X509SignatureUtil.getSignatureName(this.f4638c.getSignatureAlgorithm()));
+        if (!X509SignatureUtil.isCompositeAlgorithm(this.c.getSignatureAlgorithm())) {
+            Signature signatureCreateSignature = signatureCreator.createSignature(X509SignatureUtil.getSignatureName(this.c.getSignatureAlgorithm()));
             if (!z) {
-                checkSignature(publicKey, signatureCreateSignature, this.f4638c.getSignatureAlgorithm().getParameters(), getSignature());
+                checkSignature(publicKey, signatureCreateSignature, this.c.getSignatureAlgorithm().getParameters(), getSignature());
                 return;
             }
             List<PublicKey> publicKeys2 = ((CompositePublicKey) publicKey).getPublicKeys();
             while (i != publicKeys2.size()) {
                 try {
-                    checkSignature(publicKeys2.get(i), signatureCreateSignature, this.f4638c.getSignatureAlgorithm().getParameters(), getSignature());
+                    checkSignature(publicKeys2.get(i), signatureCreateSignature, this.c.getSignatureAlgorithm().getParameters(), getSignature());
                     return;
                 } catch (InvalidKeyException unused) {
                     i++;
@@ -149,8 +147,8 @@ abstract class X509CertificateImpl extends X509Certificate implements BCX509Cert
             }
             throw new InvalidKeyException("no matching signature found");
         }
-        ASN1Sequence aSN1Sequence3 = ASN1Sequence.getInstance(this.f4638c.getSignatureAlgorithm().getParameters());
-        ASN1Sequence aSN1Sequence4 = ASN1Sequence.getInstance(DERBitString.getInstance(this.f4638c.getSignature()).getBytes());
+        ASN1Sequence aSN1Sequence3 = ASN1Sequence.getInstance(this.c.getSignatureAlgorithm().getParameters());
+        ASN1Sequence aSN1Sequence4 = ASN1Sequence.getInstance(DERBitString.getInstance(this.c.getSignature()).getBytes());
         boolean z3 = false;
         while (i != aSN1Sequence4.size()) {
             AlgorithmIdentifier algorithmIdentifier2 = AlgorithmIdentifier.getInstance(aSN1Sequence3.getObjectAt(i));
@@ -283,12 +281,12 @@ abstract class X509CertificateImpl extends X509Certificate implements BCX509Cert
     @Override // java.security.cert.X509Certificate
     public void checkValidity(Date date) throws CertificateNotYetValidException, CertificateExpiredException {
         if (date.getTime() > getNotAfter().getTime()) {
-            throw new CertificateExpiredException("certificate expired on " + this.f4638c.getEndDate().getTime());
+            throw new CertificateExpiredException("certificate expired on " + this.c.getEndDate().getTime());
         }
         if (date.getTime() >= getNotBefore().getTime()) {
             return;
         }
-        throw new CertificateNotYetValidException("certificate not valid till " + this.f4638c.getStartDate().getTime());
+        throw new CertificateNotYetValidException("certificate not valid till " + this.c.getStartDate().getTime());
     }
 
     @Override // java.security.cert.X509Certificate
@@ -309,7 +307,7 @@ abstract class X509CertificateImpl extends X509Certificate implements BCX509Cert
             return null;
         }
         HashSet hashSet = new HashSet();
-        Extensions extensions = this.f4638c.getTBSCertificate().getExtensions();
+        Extensions extensions = this.c.getTBSCertificate().getExtensions();
         if (extensions == null) {
             return null;
         }
@@ -326,7 +324,7 @@ abstract class X509CertificateImpl extends X509Certificate implements BCX509Cert
     @Override // java.security.cert.Certificate
     public byte[] getEncoded() throws CertificateEncodingException {
         try {
-            return this.f4638c.getEncoded(ASN1Encoding.DER);
+            return this.c.getEncoded(ASN1Encoding.DER);
         } catch (IOException e) {
             throw new CertificateEncodingException(e.toString());
         }
@@ -334,7 +332,7 @@ abstract class X509CertificateImpl extends X509Certificate implements BCX509Cert
 
     @Override // java.security.cert.X509Certificate
     public List getExtendedKeyUsage() throws CertificateParsingException {
-        byte[] extensionOctets = getExtensionOctets(this.f4638c, "2.5.29.37");
+        byte[] extensionOctets = getExtensionOctets(this.c, "2.5.29.37");
         if (extensionOctets == null) {
             return null;
         }
@@ -352,7 +350,7 @@ abstract class X509CertificateImpl extends X509Certificate implements BCX509Cert
 
     @Override // java.security.cert.X509Extension
     public byte[] getExtensionValue(String str) {
-        ASN1OctetString extensionValue = getExtensionValue(this.f4638c, str);
+        ASN1OctetString extensionValue = getExtensionValue(this.c, str);
         if (extensionValue == null) {
             return null;
         }
@@ -365,17 +363,17 @@ abstract class X509CertificateImpl extends X509Certificate implements BCX509Cert
 
     @Override // java.security.cert.X509Certificate
     public Collection getIssuerAlternativeNames() {
-        return getAlternativeNames(this.f4638c, Extension.issuerAlternativeName.getId());
+        return getAlternativeNames(this.c, Extension.issuerAlternativeName.getId());
     }
 
     @Override // java.security.cert.X509Certificate
     public Principal getIssuerDN() {
-        return new X509Principal(this.f4638c.getIssuer());
+        return new X509Principal(this.c.getIssuer());
     }
 
     @Override // java.security.cert.X509Certificate
     public boolean[] getIssuerUniqueID() {
-        DERBitString issuerUniqueId = this.f4638c.getTBSCertificate().getIssuerUniqueId();
+        DERBitString issuerUniqueId = this.c.getTBSCertificate().getIssuerUniqueId();
         if (issuerUniqueId == null) {
             return null;
         }
@@ -390,13 +388,13 @@ abstract class X509CertificateImpl extends X509Certificate implements BCX509Cert
 
     @Override // org.bouncycastle.jcajce.interfaces.BCX509Certificate
     public X500Name getIssuerX500Name() {
-        return this.f4638c.getIssuer();
+        return this.c.getIssuer();
     }
 
     @Override // java.security.cert.X509Certificate
     public X500Principal getIssuerX500Principal() {
         try {
-            return new X500Principal(this.f4638c.getIssuer().getEncoded(ASN1Encoding.DER));
+            return new X500Principal(this.c.getIssuer().getEncoded(ASN1Encoding.DER));
         } catch (IOException unused) {
             throw new IllegalStateException("can't encode issuer DN");
         }
@@ -413,7 +411,7 @@ abstract class X509CertificateImpl extends X509Certificate implements BCX509Cert
             return null;
         }
         HashSet hashSet = new HashSet();
-        Extensions extensions = this.f4638c.getTBSCertificate().getExtensions();
+        Extensions extensions = this.c.getTBSCertificate().getExtensions();
         if (extensions == null) {
             return null;
         }
@@ -429,18 +427,18 @@ abstract class X509CertificateImpl extends X509Certificate implements BCX509Cert
 
     @Override // java.security.cert.X509Certificate
     public Date getNotAfter() {
-        return this.f4638c.getEndDate().getDate();
+        return this.c.getEndDate().getDate();
     }
 
     @Override // java.security.cert.X509Certificate
     public Date getNotBefore() {
-        return this.f4638c.getStartDate().getDate();
+        return this.c.getStartDate().getDate();
     }
 
     @Override // java.security.cert.Certificate
     public PublicKey getPublicKey() {
         try {
-            return BouncyCastleProvider.getPublicKey(this.f4638c.getSubjectPublicKeyInfo());
+            return BouncyCastleProvider.getPublicKey(this.c.getSubjectPublicKeyInfo());
         } catch (IOException unused) {
             return null;
         }
@@ -448,7 +446,7 @@ abstract class X509CertificateImpl extends X509Certificate implements BCX509Cert
 
     @Override // java.security.cert.X509Certificate
     public BigInteger getSerialNumber() {
-        return this.f4638c.getSerialNumber().getValue();
+        return this.c.getSerialNumber().getValue();
     }
 
     @Override // java.security.cert.X509Certificate
@@ -458,7 +456,7 @@ abstract class X509CertificateImpl extends X509Certificate implements BCX509Cert
 
     @Override // java.security.cert.X509Certificate
     public String getSigAlgOID() {
-        return this.f4638c.getSignatureAlgorithm().getAlgorithm().getId();
+        return this.c.getSignatureAlgorithm().getAlgorithm().getId();
     }
 
     @Override // java.security.cert.X509Certificate
@@ -468,22 +466,22 @@ abstract class X509CertificateImpl extends X509Certificate implements BCX509Cert
 
     @Override // java.security.cert.X509Certificate
     public byte[] getSignature() {
-        return this.f4638c.getSignature().getOctets();
+        return this.c.getSignature().getOctets();
     }
 
     @Override // java.security.cert.X509Certificate
     public Collection getSubjectAlternativeNames() {
-        return getAlternativeNames(this.f4638c, Extension.subjectAlternativeName.getId());
+        return getAlternativeNames(this.c, Extension.subjectAlternativeName.getId());
     }
 
     @Override // java.security.cert.X509Certificate
     public Principal getSubjectDN() {
-        return new X509Principal(this.f4638c.getSubject());
+        return new X509Principal(this.c.getSubject());
     }
 
     @Override // java.security.cert.X509Certificate
     public boolean[] getSubjectUniqueID() {
-        DERBitString subjectUniqueId = this.f4638c.getTBSCertificate().getSubjectUniqueId();
+        DERBitString subjectUniqueId = this.c.getTBSCertificate().getSubjectUniqueId();
         if (subjectUniqueId == null) {
             return null;
         }
@@ -498,13 +496,13 @@ abstract class X509CertificateImpl extends X509Certificate implements BCX509Cert
 
     @Override // org.bouncycastle.jcajce.interfaces.BCX509Certificate
     public X500Name getSubjectX500Name() {
-        return this.f4638c.getSubject();
+        return this.c.getSubject();
     }
 
     @Override // java.security.cert.X509Certificate
     public X500Principal getSubjectX500Principal() {
         try {
-            return new X500Principal(this.f4638c.getSubject().getEncoded(ASN1Encoding.DER));
+            return new X500Principal(this.c.getSubject().getEncoded(ASN1Encoding.DER));
         } catch (IOException unused) {
             throw new IllegalStateException("can't encode subject DN");
         }
@@ -513,7 +511,7 @@ abstract class X509CertificateImpl extends X509Certificate implements BCX509Cert
     @Override // java.security.cert.X509Certificate
     public byte[] getTBSCertificate() throws CertificateEncodingException {
         try {
-            return this.f4638c.getTBSCertificate().getEncoded(ASN1Encoding.DER);
+            return this.c.getTBSCertificate().getEncoded(ASN1Encoding.DER);
         } catch (IOException e) {
             throw new CertificateEncodingException(e.toString());
         }
@@ -521,18 +519,18 @@ abstract class X509CertificateImpl extends X509Certificate implements BCX509Cert
 
     @Override // org.bouncycastle.jcajce.interfaces.BCX509Certificate
     public TBSCertificate getTBSCertificateNative() {
-        return this.f4638c.getTBSCertificate();
+        return this.c.getTBSCertificate();
     }
 
     @Override // java.security.cert.X509Certificate
     public int getVersion() {
-        return this.f4638c.getVersionNumber();
+        return this.c.getVersionNumber();
     }
 
     @Override // java.security.cert.X509Extension
     public boolean hasUnsupportedCriticalExtension() {
         Extensions extensions;
-        if (getVersion() != 3 || (extensions = this.f4638c.getTBSCertificate().getExtensions()) == null) {
+        if (getVersion() != 3 || (extensions = this.c.getTBSCertificate().getExtensions()) == null) {
             return false;
         }
         Enumeration enumerationOids = extensions.oids();
@@ -575,7 +573,7 @@ abstract class X509CertificateImpl extends X509Certificate implements BCX509Cert
         stringBuffer.append(getSigAlgName());
         stringBuffer.append(strLineSeparator);
         X509SignatureUtil.prettyPrintSignature(getSignature(), stringBuffer, strLineSeparator);
-        Extensions extensions = this.f4638c.getTBSCertificate().getExtensions();
+        Extensions extensions = this.c.getTBSCertificate().getExtensions();
         if (extensions != null) {
             Enumeration enumerationOids = extensions.oids();
             if (enumerationOids.hasMoreElements()) {

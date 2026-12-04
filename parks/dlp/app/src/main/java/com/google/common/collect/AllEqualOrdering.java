@@ -3,7 +3,7 @@ package com.google.common.collect;
 import java.io.Serializable;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class AllEqualOrdering extends Ordering implements Serializable {
     static final AllEqualOrdering INSTANCE = new AllEqualOrdering();
     private static final long serialVersionUID = 0;

@@ -3,7 +3,7 @@ package kotlin.jvm.internal;
 import java.util.NoSuchElementException;
 import kotlin.collections.CharIterator;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class ArrayCharIterator extends CharIterator {
     private final char[] array;
     private int index;

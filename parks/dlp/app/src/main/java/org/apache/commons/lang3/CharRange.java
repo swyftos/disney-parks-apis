@@ -3,8 +3,9 @@ package org.apache.commons.lang3;
 import java.io.Serializable;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
+import org.apache.commons.codec.language.Soundex;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class CharRange implements Iterable, Serializable {
     static final CharRange[] EMPTY_ARRAY = new CharRange[0];
     private static final long serialVersionUID = 8270183163158333422L;
@@ -85,8 +86,7 @@ final class CharRange implements Iterable, Serializable {
         }
     }
 
-    /* JADX INFO: renamed from: is */
-    public static CharRange m1941is(char c) {
+    public static CharRange is(char c) {
         return new CharRange(c, c, false);
     }
 
@@ -148,7 +148,7 @@ final class CharRange implements Iterable, Serializable {
             }
             sb.append(this.start);
             if (this.start != this.end) {
-                sb.append('-');
+                sb.append(Soundex.SILENT_MARKER);
                 sb.append(this.end);
             }
             this.iToString = sb.toString();

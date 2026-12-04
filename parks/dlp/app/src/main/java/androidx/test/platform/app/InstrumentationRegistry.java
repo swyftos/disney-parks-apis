@@ -4,7 +4,7 @@ import android.app.Instrumentation;
 import android.os.Bundle;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class InstrumentationRegistry {
     private static final AtomicReference instrumentationRef = new AtomicReference(null);
     private static final AtomicReference arguments = new AtomicReference(null);

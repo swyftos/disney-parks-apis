@@ -1,12 +1,10 @@
 package com.swmansion.gesturehandler.core;
 
 import android.view.MotionEvent;
-import androidx.camera.video.AudioStats;
 import com.facebook.react.bridge.Arguments;
 import com.facebook.react.bridge.ReadableMap;
 import com.facebook.react.bridge.WritableMap;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
-import com.urbanairship.json.matchers.ExactValueMatcher;
+import com.tagcommander.lib.p000serverside.ETCPaymentMethod;
 import kotlin.Metadata;
 import kotlin.Pair;
 import kotlin.jvm.internal.DefaultConstructorMarker;
@@ -14,8 +12,8 @@ import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes4.dex */
-@Metadata(m1835d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0006\n\u0002\b\r\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\b\u0086\b\u0018\u0000 \u001f2\u00020\u0001:\u0001\u001fB9\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0005\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0007\u001a\u00020\u0003¢\u0006\u0004\b\b\u0010\tJ\u0006\u0010\u0010\u001a\u00020\u0011J\t\u0010\u0012\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0013\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0014\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0015\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0016\u001a\u00020\u0003HÆ\u0003J;\u0010\u0017\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00032\b\b\u0002\u0010\u0006\u001a\u00020\u00032\b\b\u0002\u0010\u0007\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\u0018\u001a\u00020\u00192\b\u0010\u001a\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u001b\u001a\u00020\u001cHÖ\u0001J\t\u0010\u001d\u001a\u00020\u001eHÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\u000bR\u0011\u0010\u0005\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000bR\u0011\u0010\u0006\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000bR\u0011\u0010\u0007\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u000b¨\u0006 "}, m1836d2 = {"Lcom/swmansion/gesturehandler/core/StylusData;", "", "tiltX", "", "tiltY", "altitudeAngle", "azimuthAngle", "pressure", "<init>", "(DDDDD)V", "getTiltX", "()D", "getTiltY", "getAltitudeAngle", "getAzimuthAngle", "getPressure", "toReadableMap", "Lcom/facebook/react/bridge/ReadableMap;", "component1", "component2", "component3", "component4", "component5", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "hashCode", "", "toString", "", "Companion", "react-native-gesture-handler_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
+@Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0006\n\u0002\b\r\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\b\u0086\b\u0018\u0000 \u001f2\u00020\u0001:\u0001\u001fB9\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0005\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0007\u001a\u00020\u0003¢\u0006\u0004\b\b\u0010\tJ\u0006\u0010\u0010\u001a\u00020\u0011J\t\u0010\u0012\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0013\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0014\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0015\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0016\u001a\u00020\u0003HÆ\u0003J;\u0010\u0017\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00032\b\b\u0002\u0010\u0006\u001a\u00020\u00032\b\b\u0002\u0010\u0007\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\u0018\u001a\u00020\u00192\b\u0010\u001a\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u001b\u001a\u00020\u001cHÖ\u0001J\t\u0010\u001d\u001a\u00020\u001eHÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\u000bR\u0011\u0010\u0005\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000bR\u0011\u0010\u0006\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000bR\u0011\u0010\u0007\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u000b¨\u0006 "}, d2 = {"Lcom/swmansion/gesturehandler/core/StylusData;", "", "tiltX", "", "tiltY", "altitudeAngle", "azimuthAngle", "pressure", "<init>", "(DDDDD)V", "getTiltX", "()D", "getTiltY", "getAltitudeAngle", "getAzimuthAngle", "getPressure", "toReadableMap", "Lcom/facebook/react/bridge/ReadableMap;", "component1", "component2", "component3", "component4", "component5", "copy", "equals", "", ETCPaymentMethod.OTHER, "hashCode", "", "toString", "", "Companion", "react-native-gesture-handler_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
 public final /* data */ class StylusData {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -28,7 +26,7 @@ public final /* data */ class StylusData {
     private final double tiltY;
 
     public StylusData() {
-        this(AudioStats.AUDIO_AMPLITUDE_NONE, AudioStats.AUDIO_AMPLITUDE_NONE, AudioStats.AUDIO_AMPLITUDE_NONE, AudioStats.AUDIO_AMPLITUDE_NONE, AudioStats.AUDIO_AMPLITUDE_NONE, 31, null);
+        this(0.0d, 0.0d, 0.0d, 0.0d, 0.0d, 31, null);
     }
 
     /* JADX INFO: renamed from: component1, reason: from getter */
@@ -125,7 +123,7 @@ public final /* data */ class StylusData {
         return writableMapCreateMap;
     }
 
-    @Metadata(m1835d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\u0006\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J$\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00060\u00052\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u0006H\u0002J\u000e\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\f¨\u0006\r"}, m1836d2 = {"Lcom/swmansion/gesturehandler/core/StylusData$Companion;", "", "<init>", "()V", "spherical2tilt", "Lkotlin/Pair;", "", "altitudeAngle", "azimuthAngle", "fromEvent", "Lcom/swmansion/gesturehandler/core/StylusData;", "event", "Landroid/view/MotionEvent;", "react-native-gesture-handler_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\u0006\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J$\u0010\u0004\u001a\u000e\u0012\u0004\u0012\u00020\u0006\u0012\u0004\u0012\u00020\u00060\u00052\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u0006H\u0002J\u000e\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\f¨\u0006\r"}, d2 = {"Lcom/swmansion/gesturehandler/core/StylusData$Companion;", "", "<init>", "()V", "spherical2tilt", "Lkotlin/Pair;", "", "altitudeAngle", "azimuthAngle", "fromEvent", "Lcom/swmansion/gesturehandler/core/StylusData;", "event", "Landroid/view/MotionEvent;", "react-native-gesture-handler_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
@@ -139,36 +137,33 @@ public final /* data */ class StylusData {
             double dAtan2;
             if (altitudeAngle < 1.0E-9d) {
                 dAtan = 1.5707963267948966d;
-                double d = AudioStats.AUDIO_AMPLITUDE_NONE;
-                double d2 = (azimuthAngle < 1.0E-9d || Math.abs(azimuthAngle - 6.283185307179586d) < 1.0E-9d) ? 1.5707963267948966d : 0.0d;
-                double d3 = azimuthAngle - 1.5707963267948966d;
-                if (Math.abs(d3) < 1.0E-9d) {
-                    d = 1.5707963267948966d;
-                }
+                double d = (azimuthAngle < 1.0E-9d || Math.abs(azimuthAngle - 6.283185307179586d) < 1.0E-9d) ? 1.5707963267948966d : 0.0d;
+                double d2 = azimuthAngle - 1.5707963267948966d;
+                double d3 = Math.abs(d2) < 1.0E-9d ? 1.5707963267948966d : 0.0d;
                 double d4 = azimuthAngle - 3.141592653589793d;
                 dAtan2 = -1.5707963267948966d;
                 if (Math.abs(d4) < 1.0E-9d) {
-                    d2 = -1.5707963267948966d;
+                    d = -1.5707963267948966d;
                 }
                 double d5 = azimuthAngle - 4.71238898038469d;
                 if (Math.abs(d5) < 1.0E-9d) {
+                    d3 = -1.5707963267948966d;
+                }
+                if (azimuthAngle > 1.0E-9d && Math.abs(d2) < 1.0E-9d) {
+                    d3 = 1.5707963267948966d;
+                    d = 1.5707963267948966d;
+                }
+                if (Math.abs(d2) > 1.0E-9d && Math.abs(d4) < 1.0E-9d) {
+                    d3 = 1.5707963267948966d;
                     d = -1.5707963267948966d;
-                }
-                if (azimuthAngle > 1.0E-9d && Math.abs(d3) < 1.0E-9d) {
-                    d = 1.5707963267948966d;
-                    d2 = 1.5707963267948966d;
-                }
-                if (Math.abs(d3) > 1.0E-9d && Math.abs(d4) < 1.0E-9d) {
-                    d = 1.5707963267948966d;
-                    d2 = -1.5707963267948966d;
                 }
                 if (Math.abs(d4) > 1.0E-9d && Math.abs(d5) < 1.0E-9d) {
+                    d3 = -1.5707963267948966d;
                     d = -1.5707963267948966d;
-                    d2 = -1.5707963267948966d;
                 }
                 if (Math.abs(d5) <= 1.0E-9d || Math.abs(azimuthAngle - 6.283185307179586d) >= 1.0E-9d) {
-                    dAtan2 = d;
-                    dAtan = d2;
+                    dAtan2 = d3;
+                    dAtan = d;
                 }
             } else {
                 double dTan = Math.tan(altitudeAngle);
@@ -184,7 +179,7 @@ public final /* data */ class StylusData {
             double axisValue = 1.5707963267948966d - ((double) event.getAxisValue(25));
             double pressure = event.getPressure(0);
             double orientation = (((double) event.getOrientation(0)) + 1.5707963267948966d) % 6.283185307179586d;
-            if (orientation != AudioStats.AUDIO_AMPLITUDE_NONE && Math.signum(orientation) != Math.signum(6.283185307179586d)) {
+            if (orientation != 0.0d && Math.signum(orientation) != Math.signum(6.283185307179586d)) {
                 orientation += 6.283185307179586d;
             }
             double d = orientation;

@@ -1,13 +1,13 @@
 package androidx.media3.extractor.text;
 
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.Format;
 import androidx.media3.common.util.Consumer;
 import androidx.media3.common.util.UnstableApi;
 import com.google.common.collect.ImmutableList;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public interface SubtitleParser {
 
@@ -44,7 +44,7 @@ public interface SubtitleParser {
     }
 
     public static class OutputOptions {
-        private static final OutputOptions ALL = new OutputOptions(C0740C.TIME_UNSET, false);
+        private static final OutputOptions ALL = new OutputOptions(C.TIME_UNSET, false);
         public final boolean outputAllCues;
         public final long startTimeUs;
 

@@ -1,5 +1,6 @@
 package org.picocontainer.security;
 
+import gherkin.GherkinLanguageConstants;
 import java.net.URL;
 import java.net.URLClassLoader;
 import java.security.AccessController;
@@ -9,7 +10,7 @@ import java.security.Permissions;
 import java.security.PrivilegedAction;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class CustomPermissionsURLClassLoader extends URLClassLoader {
     private final Map permissionsMap;
 
@@ -59,7 +60,7 @@ public class CustomPermissionsURLClassLoader extends URLClassLoader {
     }
 
     public String toString() {
-        String str = CustomPermissionsURLClassLoader.class.getName() + " " + System.identityHashCode(this) + ":";
+        String str = CustomPermissionsURLClassLoader.class.getName() + " " + System.identityHashCode(this) + GherkinLanguageConstants.TITLE_KEYWORD_SEPARATOR;
         for (URL url : getURLs()) {
             str = str + "\n\t" + url.toString();
         }

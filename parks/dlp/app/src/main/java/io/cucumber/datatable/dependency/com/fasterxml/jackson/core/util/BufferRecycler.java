@@ -1,6 +1,6 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.core.util;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class BufferRecycler {
     public static final int BYTE_BASE64_CODEC_BUFFER = 3;
     public static final int BYTE_READ_IO_BUFFER = 0;

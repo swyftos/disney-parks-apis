@@ -1,13 +1,12 @@
 package com.google.maps.android;
 
-import androidx.camera.video.AudioStats;
 import com.google.android.gms.maps.model.LatLng;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Stack;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class PolyUtil {
     public static final double DEFAULT_TOLERANCE = 0.1d;
 
@@ -20,14 +19,14 @@ public class PolyUtil {
     }
 
     private static boolean intersects(double d, double d2, double d3, double d4, double d5, boolean z) {
-        if ((d5 >= AudioStats.AUDIO_AMPLITUDE_NONE && d5 >= d3) || ((d5 < AudioStats.AUDIO_AMPLITUDE_NONE && d5 < d3) || d4 <= -1.5707963267948966d || d <= -1.5707963267948966d || d2 <= -1.5707963267948966d || d >= 1.5707963267948966d || d2 >= 1.5707963267948966d || d3 <= -3.141592653589793d)) {
+        if ((d5 >= 0.0d && d5 >= d3) || ((d5 < 0.0d && d5 < d3) || d4 <= -1.5707963267948966d || d <= -1.5707963267948966d || d2 <= -1.5707963267948966d || d >= 1.5707963267948966d || d2 >= 1.5707963267948966d || d3 <= -3.141592653589793d)) {
             return false;
         }
         double d6 = (((d3 - d5) * d) + (d2 * d5)) / d3;
-        if (d >= AudioStats.AUDIO_AMPLITUDE_NONE && d2 >= AudioStats.AUDIO_AMPLITUDE_NONE && d4 < d6) {
+        if (d >= 0.0d && d2 >= 0.0d && d4 < d6) {
             return false;
         }
-        if ((d <= AudioStats.AUDIO_AMPLITUDE_NONE && d2 <= AudioStats.AUDIO_AMPLITUDE_NONE && d4 >= d6) || d4 >= 1.5707963267948966d) {
+        if ((d <= 0.0d && d2 <= 0.0d && d4 >= d6) || d4 >= 1.5707963267948966d) {
             return true;
         }
         if (z) {
@@ -58,7 +57,7 @@ public class PolyUtil {
         double d3 = radians3;
         for (LatLng latLng2 : list) {
             double dWrap = MathUtil.wrap(radians2 - radians4, -3.141592653589793d, 3.141592653589793d);
-            if (radians == d3 && dWrap == AudioStats.AUDIO_AMPLITUDE_NONE) {
+            if (radians == d3 && dWrap == 0.0d) {
                 return true;
             }
             double radians5 = Math.toRadians(latLng2.latitude);
@@ -145,10 +144,7 @@ public class PolyUtil {
                         double d5 = dArr[i5];
                         double d6 = dMercator3 - dMercator;
                         double d7 = (dWrap * dWrap) + (d6 * d6);
-                        double dClamp = AudioStats.AUDIO_AMPLITUDE_NONE;
-                        if (d7 > AudioStats.AUDIO_AMPLITUDE_NONE) {
-                            dClamp = MathUtil.clamp(((d5 * dWrap) + ((dMercator2 - dMercator) * d6)) / d7, AudioStats.AUDIO_AMPLITUDE_NONE, 1.0d);
-                        }
+                        double dClamp = d7 > 0.0d ? MathUtil.clamp(((d5 * dWrap) + ((dMercator2 - dMercator) * d6)) / d7, 0.0d, 1.0d) : 0.0d;
                         if (MathUtil.havDistance(radians, MathUtil.inverseMercator(dMercator + (dClamp * d6)), d5 - (dClamp * dWrap)) < dHav) {
                             return Math.max(0, i4 - 1);
                         }
@@ -176,7 +172,7 @@ public class PolyUtil {
         double dSin4 = Math.sin(d5 - d) + (dCos2 * d9 * MathUtil.hav(d7));
         double dSin5 = Math.sin(d3 - d) + (d9 * dCos * MathUtil.hav(d8));
         double d10 = ((dSin2 * dSin2) + (dSin4 * dSin4)) * ((dSin3 * dSin3) + (dSin5 * dSin5));
-        if (d10 <= AudioStats.AUDIO_AMPLITUDE_NONE) {
+        if (d10 <= 0.0d) {
             return 1.0d;
         }
         return ((dSin2 * dSin5) - (dSin4 * dSin3)) / Math.sqrt(d10);
@@ -204,7 +200,7 @@ public class PolyUtil {
             return true;
         }
         double d9 = 1.0d - (2.0d * dHavFromSin);
-        return MathUtil.sinSumFromHav((dHavDistance - dHavFromSin) / d9, (dHavDistance2 - dHavFromSin) / d9) > AudioStats.AUDIO_AMPLITUDE_NONE;
+        return MathUtil.sinSumFromHav((dHavDistance - dHavFromSin) / d9, (dHavDistance2 - dHavFromSin) / d9) > 0.0d;
     }
 
     public static List<LatLng> simplify(List<LatLng> list, double d) {
@@ -213,8 +209,8 @@ public class PolyUtil {
         if (size < 1) {
             throw new IllegalArgumentException("Polyline must have at least 1 point");
         }
-        double d2 = AudioStats.AUDIO_AMPLITUDE_NONE;
-        if (d <= AudioStats.AUDIO_AMPLITUDE_NONE) {
+        double d2 = 0.0d;
+        if (d <= 0.0d) {
             throw new IllegalArgumentException("Tolerance must be greater than zero");
         }
         boolean zIsClosedPolygon = isClosedPolygon(list);
@@ -249,7 +245,7 @@ public class PolyUtil {
                     stack.push(new int[]{iArr[0], i3});
                     stack.push(new int[]{i3, iArr[1]});
                 }
-                d2 = AudioStats.AUDIO_AMPLITUDE_NONE;
+                d2 = 0.0d;
             }
         }
         if (zIsClosedPolygon) {
@@ -258,7 +254,7 @@ public class PolyUtil {
         }
         ArrayList arrayList = new ArrayList();
         for (LatLng latLng2 : list) {
-            if (dArr[i] != AudioStats.AUDIO_AMPLITUDE_NONE) {
+            if (dArr[i] != 0.0d) {
                 arrayList.add(latLng2);
             }
             i++;
@@ -284,7 +280,7 @@ public class PolyUtil {
         double d = radians5 - radians3;
         double d2 = (radians6 - radians4) * dCos;
         double d3 = (((radians - radians3) * d) + (((radians2 - radians4) * dCos) * d2)) / ((d * d) + (d2 * d2));
-        if (d3 <= AudioStats.AUDIO_AMPLITUDE_NONE) {
+        if (d3 <= 0.0d) {
             return SphericalUtil.computeDistanceBetween(latLng, latLng2);
         }
         if (d3 >= 1.0d) {

@@ -1,12 +1,12 @@
 package androidx.test.espresso.base;
 
 import androidx.test.espresso.UiController;
-import androidx.test.internal.platform.p012os.ControlledLooper;
+import androidx.test.internal.platform.os.ControlledLooper;
 import androidx.test.runner.lifecycle.ActivityLifecycleMonitor;
 import java.util.concurrent.atomic.AtomicReference;
 import javax.inject.Provider;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class RootViewPicker_Factory implements Provider<RootViewPicker> {
     private final Provider activityLifecycleMonitorProvider;
     private final Provider controlledLooperProvider;
@@ -30,10 +30,8 @@ public final class RootViewPicker_Factory implements Provider<RootViewPicker> {
         return new RootViewPicker(uiController, (RootViewPicker.RootResultFetcher) obj, activityLifecycleMonitor, atomicReference, controlledLooper);
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // javax.inject.Provider
-    /* JADX INFO: renamed from: get */
-    public RootViewPicker get2() {
-        return newInstance((UiController) this.uiControllerProvider.get2(), this.rootResultFetcherProvider.get2(), (ActivityLifecycleMonitor) this.activityLifecycleMonitorProvider.get2(), (AtomicReference) this.needsActivityProvider.get2(), (ControlledLooper) this.controlledLooperProvider.get2());
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public RootViewPicker m56get() {
+        return newInstance((UiController) this.uiControllerProvider.get(), this.rootResultFetcherProvider.get(), (ActivityLifecycleMonitor) this.activityLifecycleMonitorProvider.get(), (AtomicReference) this.needsActivityProvider.get(), (ControlledLooper) this.controlledLooperProvider.get());
     }
 }

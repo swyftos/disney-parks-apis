@@ -3,9 +3,9 @@ package ch.qos.logback.classic.android;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteException;
 import android.database.sqlite.SQLiteStatement;
-import ch.qos.logback.classic.p014db.SQLBuilder;
-import ch.qos.logback.classic.p014db.names.DBNameResolver;
-import ch.qos.logback.classic.p014db.names.DefaultDBNameResolver;
+import ch.qos.logback.classic.db.SQLBuilder;
+import ch.qos.logback.classic.db.names.DBNameResolver;
+import ch.qos.logback.classic.db.names.DefaultDBNameResolver;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.classic.spi.IThrowableProxy;
 import ch.qos.logback.classic.spi.StackTraceElementProxy;
@@ -16,13 +16,10 @@ import ch.qos.logback.core.util.Duration;
 import java.io.File;
 import java.util.HashMap;
 import java.util.Map;
-import org.bouncycastle.bcpg.SecretKeyPacket;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class SQLiteAppender extends UnsynchronizedAppenderBase<ILoggingEvent> {
-
-    /* JADX INFO: renamed from: db */
-    private SQLiteDatabase f183db;
+    private SQLiteDatabase db;
     private DBNameResolver dbNameResolver;
     private String filename;
     private String insertExceptionSQL;
@@ -36,7 +33,7 @@ public class SQLiteAppender extends UnsynchronizedAppenderBase<ILoggingEvent> {
     private String asStringTruncatedTo254(Object obj) {
         String string = obj != null ? obj.toString() : null;
         if (string != null && string.length() > 254) {
-            string = string.substring(0, SecretKeyPacket.USAGE_SHA1);
+            string = string.substring(0, 254);
         }
         return string == null ? "" : string;
     }
@@ -95,7 +92,7 @@ public class SQLiteAppender extends UnsynchronizedAppenderBase<ILoggingEvent> {
 
     private void insertProperties(Map map, long j) {
         if (map.size() > 0) {
-            SQLiteStatement sQLiteStatementCompileStatement = this.f183db.compileStatement(this.insertPropertiesSQL);
+            SQLiteStatement sQLiteStatementCompileStatement = this.db.compileStatement(this.insertPropertiesSQL);
             try {
                 for (Map.Entry entry : map.entrySet()) {
                     sQLiteStatementCompileStatement.bindLong(1, j);
@@ -112,7 +109,7 @@ public class SQLiteAppender extends UnsynchronizedAppenderBase<ILoggingEvent> {
     }
 
     private void insertThrowable(IThrowableProxy iThrowableProxy, long j) {
-        SQLiteStatement sQLiteStatementCompileStatement = this.f183db.compileStatement(this.insertExceptionSQL);
+        SQLiteStatement sQLiteStatementCompileStatement = this.db.compileStatement(this.insertExceptionSQL);
         short s = 0;
         while (iThrowableProxy != null) {
             try {
@@ -187,18 +184,18 @@ public class SQLiteAppender extends UnsynchronizedAppenderBase<ILoggingEvent> {
     public void append(ILoggingEvent iLoggingEvent) {
         if (isStarted()) {
             try {
-                clearExpiredLogs(this.f183db);
-                SQLiteStatement sQLiteStatementCompileStatement = this.f183db.compileStatement(this.insertSQL);
+                clearExpiredLogs(this.db);
+                SQLiteStatement sQLiteStatementCompileStatement = this.db.compileStatement(this.insertSQL);
                 try {
-                    this.f183db.beginTransaction();
+                    this.db.beginTransaction();
                     long jSubAppend = subAppend(iLoggingEvent, sQLiteStatementCompileStatement);
                     if (jSubAppend != -1) {
                         secondarySubAppend(iLoggingEvent, jSubAppend);
-                        this.f183db.setTransactionSuccessful();
+                        this.db.setTransactionSuccessful();
                     }
                 } finally {
-                    if (this.f183db.inTransaction()) {
-                        this.f183db.endTransaction();
+                    if (this.db.inTransaction()) {
+                        this.db.endTransaction();
                     }
                     sQLiteStatementCompileStatement.close();
                 }
@@ -209,7 +206,7 @@ public class SQLiteAppender extends UnsynchronizedAppenderBase<ILoggingEvent> {
     }
 
     protected void finalize() throws Throwable {
-        this.f183db.close();
+        this.db.close();
     }
 
     public File getDatabaseFile(String str) {
@@ -275,7 +272,7 @@ public class SQLiteAppender extends UnsynchronizedAppenderBase<ILoggingEvent> {
         try {
             databaseFile.getParentFile().mkdirs();
             addInfo("db path: " + databaseFile.getAbsolutePath());
-            this.f183db = SQLiteDatabase.openOrCreateDatabase(databaseFile.getPath(), (SQLiteDatabase.CursorFactory) null);
+            this.db = SQLiteDatabase.openOrCreateDatabase(databaseFile.getPath(), (SQLiteDatabase.CursorFactory) null);
             if (this.dbNameResolver == null) {
                 this.dbNameResolver = new DefaultDBNameResolver();
             }
@@ -283,10 +280,10 @@ public class SQLiteAppender extends UnsynchronizedAppenderBase<ILoggingEvent> {
             this.insertPropertiesSQL = SQLBuilder.buildInsertPropertiesSQL(this.dbNameResolver);
             this.insertSQL = SQLBuilder.buildInsertSQL(this.dbNameResolver);
             try {
-                this.f183db.execSQL(SQLBuilder.buildCreateLoggingEventTableSQL(this.dbNameResolver));
-                this.f183db.execSQL(SQLBuilder.buildCreatePropertyTableSQL(this.dbNameResolver));
-                this.f183db.execSQL(SQLBuilder.buildCreateExceptionTableSQL(this.dbNameResolver));
-                clearExpiredLogs(this.f183db);
+                this.db.execSQL(SQLBuilder.buildCreateLoggingEventTableSQL(this.dbNameResolver));
+                this.db.execSQL(SQLBuilder.buildCreatePropertyTableSQL(this.dbNameResolver));
+                this.db.execSQL(SQLBuilder.buildCreateExceptionTableSQL(this.dbNameResolver));
+                clearExpiredLogs(this.db);
                 super.start();
                 this.started = true;
             } catch (SQLiteException e) {
@@ -302,7 +299,7 @@ public class SQLiteAppender extends UnsynchronizedAppenderBase<ILoggingEvent> {
 
     @Override // ch.qos.logback.core.UnsynchronizedAppenderBase, ch.qos.logback.core.spi.LifeCycle
     public void stop() {
-        this.f183db.close();
+        this.db.close();
         this.lastCleanupTime = 0L;
     }
 }

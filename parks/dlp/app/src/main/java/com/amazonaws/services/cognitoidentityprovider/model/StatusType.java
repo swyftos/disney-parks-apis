@@ -1,10 +1,10 @@
 package com.amazonaws.services.cognitoidentityprovider.model;
 
-import com.amazonaws.services.p017s3.model.BucketLifecycleConfiguration;
+import com.amazonaws.services.s3.model.BucketLifecycleConfiguration;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public enum StatusType {
     Enabled("Enabled"),
     Disabled(BucketLifecycleConfiguration.DISABLED);

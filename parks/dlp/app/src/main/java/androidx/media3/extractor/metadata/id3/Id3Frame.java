@@ -3,12 +3,10 @@ package androidx.media3.extractor.metadata.id3;
 import androidx.media3.common.Metadata;
 import androidx.media3.common.util.UnstableApi;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public abstract class Id3Frame implements Metadata.Entry {
-
-    /* JADX INFO: renamed from: id */
-    public final String f131id;
+    public final String id;
 
     @Override // android.os.Parcelable
     public int describeContents() {
@@ -16,10 +14,10 @@ public abstract class Id3Frame implements Metadata.Entry {
     }
 
     public Id3Frame(String str) {
-        this.f131id = str;
+        this.id = str;
     }
 
     public String toString() {
-        return this.f131id;
+        return this.id;
     }
 }

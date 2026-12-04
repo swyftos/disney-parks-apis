@@ -1,15 +1,13 @@
 package com.urbanairship.android.layout.property;
 
 import androidx.annotation.NonNull;
-import androidx.core.view.GravityCompat;
-import com.facebook.react.uimanager.ViewProps;
 import com.urbanairship.json.JsonException;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public enum TextAlignment {
-    START(ViewProps.START, GravityCompat.START),
-    END(ViewProps.END, GravityCompat.END),
+    START("start", 8388611),
+    END("end", 8388613),
     CENTER("center", 17);
 
     private final int gravity;
@@ -20,6 +18,7 @@ public enum TextAlignment {
         this.gravity = i;
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.urbanairship.json.JsonException */
     @NonNull
     public static TextAlignment from(@NonNull String str) throws JsonException {
         for (TextAlignment textAlignment : values()) {

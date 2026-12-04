@@ -2,9 +2,8 @@ package kotlin.reflect.jvm.internal.impl.protobuf;
 
 import java.util.Iterator;
 import java.util.NoSuchElementException;
-import org.slf4j.Marker;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 class BoundedByteString extends LiteralByteString {
     private final int bytesLength;
     private final int bytesOffset;
@@ -27,7 +26,7 @@ class BoundedByteString extends LiteralByteString {
             StringBuilder sb3 = new StringBuilder(48);
             sb3.append("Offset+Length too large: ");
             sb3.append(i);
-            sb3.append(Marker.ANY_NON_NULL_MARKER);
+            sb3.append("+");
             sb3.append(i2);
             throw new IllegalArgumentException(sb3.toString());
         }

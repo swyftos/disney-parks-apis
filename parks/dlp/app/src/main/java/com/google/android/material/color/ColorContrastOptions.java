@@ -4,7 +4,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.StyleRes;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ColorContrastOptions {
     private final int highContrastThemeOverlayResourceId;
     private final int mediumContrastThemeOverlayResourceId;

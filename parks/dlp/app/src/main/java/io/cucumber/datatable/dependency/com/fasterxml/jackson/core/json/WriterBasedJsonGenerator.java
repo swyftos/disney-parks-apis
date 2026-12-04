@@ -1,25 +1,26 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.core.json;
 
-import com.google.common.base.Ascii;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.Base64Variant;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonGenerator;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonStreamContext;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.ObjectCodec;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.PrettyPrinter;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.SerializableString;
-import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.p103io.CharTypes;
-import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.p103io.CharacterEscapes;
-import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.p103io.IOContext;
-import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.p103io.NumberOutput;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.io.CharTypes;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.io.CharacterEscapes;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.io.IOContext;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.io.NumberOutput;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.Reader;
 import java.io.Writer;
 import java.math.BigDecimal;
 import java.math.BigInteger;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
+import kotlin.KotlinVersion;
+import kotlin.UByte;
+import kotlin.jvm.internal.IntCompanionObject;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class WriterBasedJsonGenerator extends JsonGeneratorImpl {
     protected static final char[] HEX_CHARS = CharTypes.copyHexChars();
     protected static final int SHORT_WRITE = 32;
@@ -165,7 +166,7 @@ public class WriterBasedJsonGenerator extends JsonGeneratorImpl {
         char[] cArr = this._outputBuffer;
         int i = this._outputTail;
         this._outputTail = i + 1;
-        cArr[i] = AbstractJsonLexerKt.BEGIN_LIST;
+        cArr[i] = '[';
     }
 
     @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonGenerator
@@ -183,7 +184,7 @@ public class WriterBasedJsonGenerator extends JsonGeneratorImpl {
             char[] cArr = this._outputBuffer;
             int i = this._outputTail;
             this._outputTail = i + 1;
-            cArr[i] = AbstractJsonLexerKt.END_LIST;
+            cArr[i] = ']';
         }
         this._writeContext = this._writeContext.clearAndGetParent();
     }
@@ -333,7 +334,7 @@ public class WriterBasedJsonGenerator extends JsonGeneratorImpl {
         if (reader == null) {
             _reportError("null reader");
         }
-        int i2 = i >= 0 ? i : Integer.MAX_VALUE;
+        int i2 = i >= 0 ? i : IntCompanionObject.MAX_VALUE;
         char[] cArr_allocateCopyBuffer = _allocateCopyBuffer();
         if (this._outputTail + i >= this._outputEnd) {
             _flushBuffer();
@@ -1321,9 +1322,9 @@ public class WriterBasedJsonGenerator extends JsonGeneratorImpl {
                     _flushBuffer();
                 }
                 int i6 = i + 2;
-                int i7 = ((bArr[i + 1] & 255) | (bArr[i] << 8)) << 8;
+                int i7 = ((bArr[i + 1] & UByte.MAX_VALUE) | (bArr[i] << 8)) << 8;
                 i += 3;
-                iEncodeBase64Chunk = base64Variant.encodeBase64Chunk(i7 | (bArr[i6] & 255), this._outputBuffer, this._outputTail);
+                iEncodeBase64Chunk = base64Variant.encodeBase64Chunk(i7 | (bArr[i6] & UByte.MAX_VALUE), this._outputBuffer, this._outputTail);
                 this._outputTail = iEncodeBase64Chunk;
                 i5--;
             } while (i5 > 0);
@@ -1341,9 +1342,9 @@ public class WriterBasedJsonGenerator extends JsonGeneratorImpl {
                 _flushBuffer();
             }
             int i10 = i + 1;
-            int i11 = bArr[i] << Ascii.DLE;
+            int i11 = bArr[i] << 16;
             if (i9 == 2) {
-                i11 |= (bArr[i10] & 255) << 8;
+                i11 |= (bArr[i10] & UByte.MAX_VALUE) << 8;
             }
             this._outputTail = base64Variant.encodeBase64Partial(i11, i9, this._outputBuffer, this._outputTail);
         }
@@ -1372,10 +1373,10 @@ public class WriterBasedJsonGenerator extends JsonGeneratorImpl {
                 _flushBuffer();
             }
             int i7 = i6 + 2;
-            int i8 = ((bArr[i6 + 1] & 255) | (bArr[i6] << 8)) << 8;
+            int i8 = ((bArr[i6 + 1] & UByte.MAX_VALUE) | (bArr[i6] << 8)) << 8;
             i6 += 3;
             i5 -= 3;
-            int iEncodeBase64Chunk = base64Variant.encodeBase64Chunk(i8 | (bArr[i7] & 255), this._outputBuffer, this._outputTail);
+            int iEncodeBase64Chunk = base64Variant.encodeBase64Chunk(i8 | (bArr[i7] & UByte.MAX_VALUE), this._outputBuffer, this._outputTail);
             this._outputTail = iEncodeBase64Chunk;
             maxLineLength--;
             if (maxLineLength <= 0) {
@@ -1394,9 +1395,9 @@ public class WriterBasedJsonGenerator extends JsonGeneratorImpl {
         if (this._outputTail > i2) {
             _flushBuffer();
         }
-        int i10 = bArr[0] << Ascii.DLE;
+        int i10 = bArr[0] << 16;
         if (1 < i_readMore) {
-            i10 |= (bArr[1] & 255) << 8;
+            i10 |= (bArr[1] & UByte.MAX_VALUE) << 8;
         } else {
             i3 = 1;
         }
@@ -1425,10 +1426,10 @@ public class WriterBasedJsonGenerator extends JsonGeneratorImpl {
                 _flushBuffer();
             }
             int i6 = i4 + 2;
-            int i7 = ((bArr[i4 + 1] & 255) | (bArr[i4] << 8)) << 8;
+            int i7 = ((bArr[i4 + 1] & UByte.MAX_VALUE) | (bArr[i4] << 8)) << 8;
             i4 += 3;
             i5 += 3;
-            int iEncodeBase64Chunk = base64Variant.encodeBase64Chunk(i7 | (bArr[i6] & 255), this._outputBuffer, this._outputTail);
+            int iEncodeBase64Chunk = base64Variant.encodeBase64Chunk(i7 | (bArr[i6] & UByte.MAX_VALUE), this._outputBuffer, this._outputTail);
             this._outputTail = iEncodeBase64Chunk;
             maxLineLength--;
             if (maxLineLength <= 0) {
@@ -1447,9 +1448,9 @@ public class WriterBasedJsonGenerator extends JsonGeneratorImpl {
         if (this._outputTail > i) {
             _flushBuffer();
         }
-        int i9 = bArr[0] << Ascii.DLE;
+        int i9 = bArr[0] << 16;
         if (1 < i_readMore) {
-            i9 |= (bArr[1] & 255) << 8;
+            i9 |= (bArr[1] & UByte.MAX_VALUE) << 8;
         } else {
             i2 = 1;
         }
@@ -1525,8 +1526,9 @@ public class WriterBasedJsonGenerator extends JsonGeneratorImpl {
                 cArr2[i5 - 5] = 'u';
                 if (c > 255) {
                     int i7 = c >> '\b';
+                    int i8 = i7 & KotlinVersion.MAX_COMPONENT_VALUE;
                     char[] cArr3 = HEX_CHARS;
-                    cArr2[i5 - 4] = cArr3[(i7 & 255) >> 4];
+                    cArr2[i5 - 4] = cArr3[i8 >> 4];
                     i2 = i5 - 3;
                     cArr2[i2] = cArr3[i7 & 15];
                     c = (char) (c & 255);
@@ -1546,10 +1548,11 @@ public class WriterBasedJsonGenerator extends JsonGeneratorImpl {
             }
             this._outputHead = this._outputTail;
             if (c > 255) {
-                int i8 = c >> '\b';
+                int i9 = c >> '\b';
+                int i10 = i9 & KotlinVersion.MAX_COMPONENT_VALUE;
                 char[] cArr5 = HEX_CHARS;
-                cArr_allocateEntityBuffer2[10] = cArr5[(i8 & 255) >> 4];
-                cArr_allocateEntityBuffer2[11] = cArr5[i8 & 15];
+                cArr_allocateEntityBuffer2[10] = cArr5[i10 >> 4];
+                cArr_allocateEntityBuffer2[11] = cArr5[i9 & 15];
                 cArr_allocateEntityBuffer2[12] = cArr5[(c & 255) >> 4];
                 cArr_allocateEntityBuffer2[13] = cArr5[c & 15];
                 this._writer.write(cArr_allocateEntityBuffer2, 8, 6);
@@ -1569,13 +1572,13 @@ public class WriterBasedJsonGenerator extends JsonGeneratorImpl {
             this._currentEscape = null;
         }
         int length = value.length();
-        int i9 = this._outputTail;
-        if (i9 >= length) {
-            int i10 = i9 - length;
-            this._outputHead = i10;
-            value.getChars(0, length, this._outputBuffer, i10);
+        int i11 = this._outputTail;
+        if (i11 >= length) {
+            int i12 = i11 - length;
+            this._outputHead = i12;
+            value.getChars(0, length, this._outputBuffer, i12);
         } else {
-            this._outputHead = i9;
+            this._outputHead = i11;
             this._writer.write(value);
         }
     }
@@ -1621,17 +1624,18 @@ public class WriterBasedJsonGenerator extends JsonGeneratorImpl {
             cArr[i - 5] = 'u';
             if (c > 255) {
                 int i8 = c >> '\b';
-                int i9 = i - 3;
+                int i9 = i8 & KotlinVersion.MAX_COMPONENT_VALUE;
+                int i10 = i - 3;
                 char[] cArr2 = HEX_CHARS;
-                cArr[i7] = cArr2[(i8 & 255) >> 4];
+                cArr[i7] = cArr2[i9 >> 4];
                 i4 = i - 2;
-                cArr[i9] = cArr2[i8 & 15];
+                cArr[i10] = cArr2[i8 & 15];
                 c = (char) (c & 255);
             } else {
-                int i10 = i - 3;
+                int i11 = i - 3;
                 cArr[i7] = '0';
                 i4 = i - 2;
-                cArr[i10] = '0';
+                cArr[i11] = '0';
             }
             char[] cArr3 = HEX_CHARS;
             cArr[i4] = cArr3[c >> 4];
@@ -1644,10 +1648,11 @@ public class WriterBasedJsonGenerator extends JsonGeneratorImpl {
         }
         this._outputHead = this._outputTail;
         if (c > 255) {
-            int i11 = c >> '\b';
+            int i12 = c >> '\b';
+            int i13 = i12 & KotlinVersion.MAX_COMPONENT_VALUE;
             char[] cArr4 = HEX_CHARS;
-            cArr_allocateEntityBuffer2[10] = cArr4[(i11 & 255) >> 4];
-            cArr_allocateEntityBuffer2[11] = cArr4[i11 & 15];
+            cArr_allocateEntityBuffer2[10] = cArr4[i13 >> 4];
+            cArr_allocateEntityBuffer2[11] = cArr4[i12 & 15];
             cArr_allocateEntityBuffer2[12] = cArr4[(c & 255) >> 4];
             cArr_allocateEntityBuffer2[13] = cArr4[c & 15];
             this._writer.write(cArr_allocateEntityBuffer2, 8, 6);
@@ -1687,17 +1692,18 @@ public class WriterBasedJsonGenerator extends JsonGeneratorImpl {
             cArr2[i5 + 1] = 'u';
             if (c > 255) {
                 int i7 = c >> '\b';
-                int i8 = i5 + 3;
+                int i8 = i7 & KotlinVersion.MAX_COMPONENT_VALUE;
+                int i9 = i5 + 3;
                 char[] cArr3 = HEX_CHARS;
-                cArr2[i6] = cArr3[(i7 & 255) >> 4];
+                cArr2[i6] = cArr3[i8 >> 4];
                 i2 = i5 + 4;
-                cArr2[i8] = cArr3[i7 & 15];
+                cArr2[i9] = cArr3[i7 & 15];
                 c = (char) (c & 255);
             } else {
-                int i9 = i5 + 3;
+                int i10 = i5 + 3;
                 cArr2[i6] = '0';
                 i2 = i5 + 4;
-                cArr2[i9] = '0';
+                cArr2[i10] = '0';
             }
             char[] cArr4 = HEX_CHARS;
             cArr2[i2] = cArr4[c >> 4];

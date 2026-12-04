@@ -5,16 +5,16 @@ import com.google.android.gms.common.GooglePlayServicesNotAvailableException;
 import com.google.android.gms.common.GooglePlayServicesRepairableException;
 import com.google.android.gms.security.ProviderInstaller;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 abstract class ProviderInstallerWrapper {
     static int installIfNeeded(Context context) {
         try {
             ProviderInstaller.installIfNeeded(context);
             return 0;
-        } catch (GooglePlayServicesNotAvailableException unused) {
-            return 2;
-        } catch (GooglePlayServicesRepairableException unused2) {
+        } catch (GooglePlayServicesRepairableException unused) {
             return 1;
+        } catch (GooglePlayServicesNotAvailableException unused2) {
+            return 2;
         }
     }
 }

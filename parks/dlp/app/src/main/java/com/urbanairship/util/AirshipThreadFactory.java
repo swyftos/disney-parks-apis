@@ -8,7 +8,7 @@ import gherkin.GherkinLanguageConstants;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class AirshipThreadFactory implements ThreadFactory {
     public static final int THREAD_STATS_TAG = 11797;

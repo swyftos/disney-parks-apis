@@ -43,11 +43,10 @@ import androidx.annotation.RestrictTo;
 import androidx.annotation.StringRes;
 import androidx.annotation.StyleRes;
 import androidx.appcompat.widget.AppCompatCheckBox;
+import androidx.core.view.AccessibilityDelegateCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.customview.widget.ExploreByTouchHelper;
-import com.facebook.react.modules.appstate.AppStateModule;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.R;
 import com.google.android.material.animation.MotionSpec;
 import com.google.android.material.internal.MaterialCheckable;
@@ -62,7 +61,7 @@ import com.google.android.material.shape.Shapeable;
 import com.google.android.material.theme.overlay.MaterialThemeOverlay;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Shapeable, MaterialCheckable<Chip> {
     private CharSequence accessibilityClassName;
     private ChipDrawable chipDrawable;
@@ -97,6 +96,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
     }
 
     /* JADX WARN: Illegal instructions before constructor call */
+    /* JADX WARN: Multi-variable type inference failed */
     public Chip(Context context, AttributeSet attributeSet, int i) {
         int i2 = DEF_STYLE_RES;
         super(MaterialThemeOverlay.wrap(context, attributeSet, i, i2), attributeSet, i);
@@ -107,10 +107,11 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
             public void onFontRetrievalFailed(int i3) {
             }
 
+            /* JADX WARN: Type inference failed for: r1v1, types: [android.widget.TextView, com.google.android.material.chip.Chip] */
             @Override // com.google.android.material.resources.TextAppearanceFontCallback
             public void onFontRetrieved(Typeface typeface, boolean z) {
-                Chip chip = Chip.this;
-                chip.setText(chip.chipDrawable.shouldDrawText() ? Chip.this.chipDrawable.getText() : Chip.this.getText());
+                ?? r1 = Chip.this;
+                r1.setText(((Chip) r1).chipDrawable.shouldDrawText() ? Chip.this.chipDrawable.getText() : Chip.this.getText());
                 Chip.this.requestLayout();
                 Chip.this.invalidate();
             }
@@ -143,7 +144,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
             setMinHeight(this.minTouchTargetSize);
         }
         this.lastLayoutDirection = ViewCompat.getLayoutDirection(this);
-        super.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() { // from class: com.google.android.material.chip.Chip$$ExternalSyntheticLambda0
+        super/*android.widget.CompoundButton*/.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() { // from class: com.google.android.material.chip.Chip$$ExternalSyntheticLambda0
             @Override // android.widget.CompoundButton.OnCheckedChangeListener
             public final void onCheckedChanged(CompoundButton compoundButton, boolean z) {
                 this.f$0.lambda$new$0(compoundButton, z);
@@ -163,25 +164,25 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         }
     }
 
-    @Override // android.widget.TextView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onAttachedToWindow() {
-        super.onAttachedToWindow();
+        super/*android.view.View*/.onAttachedToWindow();
         MaterialShapeUtils.setParentAbsoluteElevation(this, this.chipDrawable);
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     @RequiresApi(21)
     public void setElevation(float f) {
-        super.setElevation(f);
+        super/*android.view.View*/.setElevation(f);
         ChipDrawable chipDrawable = this.chipDrawable;
         if (chipDrawable != null) {
             chipDrawable.setElevation(f);
         }
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void onInitializeAccessibilityNodeInfo(@NonNull AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        super/*android.view.View*/.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setClassName(getAccessibilityClassName());
         accessibilityNodeInfo.setCheckable(isCheckable());
         accessibilityNodeInfo.setClickable(isClickable());
@@ -191,16 +192,18 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void updateAccessibilityDelegate() {
         if (hasCloseIcon() && isCloseIconVisible() && this.onCloseIconClickListener != null) {
             ViewCompat.setAccessibilityDelegate(this, this.touchHelper);
             this.touchHelperEnabled = true;
         } else {
-            ViewCompat.setAccessibilityDelegate(this, null);
+            ViewCompat.setAccessibilityDelegate(this, (AccessibilityDelegateCompat) null);
             this.touchHelperEnabled = false;
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void initMinTouchTarget(Context context, AttributeSet attributeSet, int i) {
         TypedArray typedArrayObtainStyledAttributes = ThemeEnforcement.obtainStyledAttributes(context, attributeSet, R.styleable.Chip, i, DEF_STYLE_RES, new int[0]);
         this.ensureMinTouchTargetSize = typedArrayObtainStyledAttributes.getBoolean(R.styleable.Chip_ensureMinTouchTargetSize, false);
@@ -208,6 +211,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         typedArrayObtainStyledAttributes.recycle();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void updatePaddingInternal() {
         ChipDrawable chipDrawable;
         if (TextUtils.isEmpty(getText()) || (chipDrawable = this.chipDrawable) == null) {
@@ -224,10 +228,10 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         ViewCompat.setPaddingRelative(this, chipStartPadding, getPaddingTop(), chipEndPadding, getPaddingBottom());
     }
 
-    @Override // android.widget.TextView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     @TargetApi(17)
     public void onRtlPropertiesChanged(int i) {
-        super.onRtlPropertiesChanged(i);
+        super/*android.view.View*/.onRtlPropertiesChanged(i);
         if (this.lastLayoutDirection != i) {
             this.lastLayoutDirection = i;
             updatePaddingInternal();
@@ -238,7 +242,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         if (attributeSet == null) {
             return;
         }
-        if (attributeSet.getAttributeValue("http://schemas.android.com/apk/res/android", AppStateModule.APP_STATE_BACKGROUND) != null) {
+        if (attributeSet.getAttributeValue("http://schemas.android.com/apk/res/android", "background") != null) {
             Log.w("Chip", "Do not set the background; Chip manages its own background drawable.");
         }
         if (attributeSet.getAttributeValue("http://schemas.android.com/apk/res/android", "drawableLeft") != null) {
@@ -261,6 +265,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void initOutlineProvider() {
         setOutlineProvider(new ViewOutlineProvider() { // from class: com.google.android.material.chip.Chip.2
             @Override // android.view.ViewOutlineProvider
@@ -268,7 +273,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
                 if (Chip.this.chipDrawable != null) {
                     Chip.this.chipDrawable.getOutline(outline);
                 } else {
-                    outline.setAlpha(BitmapDescriptorFactory.HUE_RED);
+                    outline.setAlpha(0.0f);
                 }
             }
         });
@@ -289,6 +294,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void updateBackgroundDrawable() {
         if (RippleUtils.USE_FRAMEWORK_RIPPLE) {
             updateFrameworkRippleBackground();
@@ -312,6 +318,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         return insetDrawable == null ? this.chipDrawable : insetDrawable;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void updateFrameworkRippleBackground() {
         this.ripple = new RippleDrawable(RippleUtils.sanitizeRippleDrawableColor(this.chipDrawable.getRippleColor()), getBackgroundDrawable(), null);
         this.chipDrawable.setUseCompatRipple(false);
@@ -329,9 +336,9 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         chipDrawable.setDelegate(this);
     }
 
-    @Override // android.widget.CompoundButton, android.widget.TextView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected int[] onCreateDrawableState(int i) {
-        int[] iArrOnCreateDrawableState = super.onCreateDrawableState(i + 2);
+        int[] iArrOnCreateDrawableState = super/*android.view.View*/.onCreateDrawableState(i + 2);
         if (isChecked()) {
             View.mergeDrawableStates(iArrOnCreateDrawableState, SELECTED_STATE);
         }
@@ -341,45 +348,40 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         return iArrOnCreateDrawableState;
     }
 
-    @Override // android.widget.TextView
+    /* JADX WARN: Multi-variable type inference failed */
     public void setGravity(int i) {
         if (i != 8388627) {
             Log.w("Chip", "Chip text must be vertically center and start aligned");
         } else {
-            super.setGravity(i);
+            super/*android.widget.TextView*/.setGravity(i);
         }
     }
 
-    @Override // android.view.View
     public void setBackgroundTintList(@Nullable ColorStateList colorStateList) {
         Log.w("Chip", "Do not set the background tint list; Chip manages its own background drawable.");
     }
 
-    @Override // android.view.View
     public void setBackgroundTintMode(@Nullable PorterDuff.Mode mode) {
         Log.w("Chip", "Do not set the background tint mode; Chip manages its own background drawable.");
     }
 
-    @Override // android.view.View
     public void setBackgroundColor(int i) {
         Log.w("Chip", "Do not set the background color; Chip manages its own background drawable.");
     }
 
-    @Override // androidx.appcompat.widget.AppCompatCheckBox, android.view.View
     public void setBackgroundResource(int i) {
         Log.w("Chip", "Do not set the background resource; Chip manages its own background drawable.");
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void setBackground(Drawable drawable) {
         if (drawable != getBackgroundDrawable() && drawable != this.ripple) {
             Log.w("Chip", "Do not set the background; Chip manages its own background drawable.");
         } else {
-            super.setBackground(drawable);
+            super/*android.view.View*/.setBackground(drawable);
         }
     }
 
-    @Override // androidx.appcompat.widget.AppCompatCheckBox, android.view.View
     public void setBackgroundDrawable(Drawable drawable) {
         if (drawable != getBackgroundDrawable() && drawable != this.ripple) {
             Log.w("Chip", "Do not set the background drawable; Chip manages its own background drawable.");
@@ -388,7 +390,6 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         }
     }
 
-    @Override // androidx.appcompat.widget.AppCompatCheckBox, android.widget.TextView
     public void setCompoundDrawables(@Nullable Drawable drawable, @Nullable Drawable drawable2, @Nullable Drawable drawable3, @Nullable Drawable drawable4) {
         if (drawable != null) {
             throw new UnsupportedOperationException("Please set start drawable using R.attr#chipIcon.");
@@ -399,7 +400,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         super.setCompoundDrawables(drawable, drawable2, drawable3, drawable4);
     }
 
-    @Override // android.widget.TextView
+    /* JADX WARN: Multi-variable type inference failed */
     public void setCompoundDrawablesWithIntrinsicBounds(int i, int i2, int i3, int i4) {
         if (i != 0) {
             throw new UnsupportedOperationException("Please set start drawable using R.attr#chipIcon.");
@@ -407,10 +408,10 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         if (i3 != 0) {
             throw new UnsupportedOperationException("Please set end drawable using R.attr#closeIcon.");
         }
-        super.setCompoundDrawablesWithIntrinsicBounds(i, i2, i3, i4);
+        super/*android.widget.TextView*/.setCompoundDrawablesWithIntrinsicBounds(i, i2, i3, i4);
     }
 
-    @Override // android.widget.TextView
+    /* JADX WARN: Multi-variable type inference failed */
     public void setCompoundDrawablesWithIntrinsicBounds(@Nullable Drawable drawable, @Nullable Drawable drawable2, @Nullable Drawable drawable3, @Nullable Drawable drawable4) {
         if (drawable != null) {
             throw new UnsupportedOperationException("Please set left drawable using R.attr#chipIcon.");
@@ -418,10 +419,9 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         if (drawable3 != null) {
             throw new UnsupportedOperationException("Please set right drawable using R.attr#closeIcon.");
         }
-        super.setCompoundDrawablesWithIntrinsicBounds(drawable, drawable2, drawable3, drawable4);
+        super/*android.widget.TextView*/.setCompoundDrawablesWithIntrinsicBounds(drawable, drawable2, drawable3, drawable4);
     }
 
-    @Override // androidx.appcompat.widget.AppCompatCheckBox, android.widget.TextView
     @RequiresApi(17)
     public void setCompoundDrawablesRelative(@Nullable Drawable drawable, @Nullable Drawable drawable2, @Nullable Drawable drawable3, @Nullable Drawable drawable4) {
         if (drawable != null) {
@@ -433,7 +433,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         super.setCompoundDrawablesRelative(drawable, drawable2, drawable3, drawable4);
     }
 
-    @Override // android.widget.TextView
+    /* JADX WARN: Multi-variable type inference failed */
     public void setCompoundDrawablesRelativeWithIntrinsicBounds(int i, int i2, int i3, int i4) {
         if (i != 0) {
             throw new UnsupportedOperationException("Please set start drawable using R.attr#chipIcon.");
@@ -441,10 +441,10 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         if (i3 != 0) {
             throw new UnsupportedOperationException("Please set end drawable using R.attr#closeIcon.");
         }
-        super.setCompoundDrawablesRelativeWithIntrinsicBounds(i, i2, i3, i4);
+        super/*android.widget.TextView*/.setCompoundDrawablesRelativeWithIntrinsicBounds(i, i2, i3, i4);
     }
 
-    @Override // android.widget.TextView
+    /* JADX WARN: Multi-variable type inference failed */
     public void setCompoundDrawablesRelativeWithIntrinsicBounds(@Nullable Drawable drawable, @Nullable Drawable drawable2, @Nullable Drawable drawable3, @Nullable Drawable drawable4) {
         if (drawable != null) {
             throw new UnsupportedOperationException("Please set start drawable using R.attr#chipIcon.");
@@ -452,10 +452,9 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         if (drawable3 != null) {
             throw new UnsupportedOperationException("Please set end drawable using R.attr#closeIcon.");
         }
-        super.setCompoundDrawablesRelativeWithIntrinsicBounds(drawable, drawable2, drawable3, drawable4);
+        super/*android.widget.TextView*/.setCompoundDrawablesRelativeWithIntrinsicBounds(drawable, drawable2, drawable3, drawable4);
     }
 
-    @Override // android.widget.TextView
     @Nullable
     public TextUtils.TruncateAt getEllipsize() {
         ChipDrawable chipDrawable = this.chipDrawable;
@@ -465,7 +464,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         return null;
     }
 
-    @Override // android.widget.TextView
+    /* JADX WARN: Multi-variable type inference failed */
     public void setEllipsize(TextUtils.TruncateAt truncateAt) {
         if (this.chipDrawable == null) {
             return;
@@ -473,54 +472,55 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         if (truncateAt == TextUtils.TruncateAt.MARQUEE) {
             throw new UnsupportedOperationException("Text within a chip are not allowed to scroll.");
         }
-        super.setEllipsize(truncateAt);
+        super/*android.widget.TextView*/.setEllipsize(truncateAt);
         ChipDrawable chipDrawable = this.chipDrawable;
         if (chipDrawable != null) {
             chipDrawable.setEllipsize(truncateAt);
         }
     }
 
-    @Override // android.widget.TextView
+    /* JADX WARN: Multi-variable type inference failed */
     public void setSingleLine(boolean z) {
         if (!z) {
             throw new UnsupportedOperationException("Chip does not support multi-line text");
         }
-        super.setSingleLine(z);
+        super/*android.widget.TextView*/.setSingleLine(z);
     }
 
-    @Override // android.widget.TextView
+    /* JADX WARN: Multi-variable type inference failed */
     public void setLines(int i) {
         if (i > 1) {
             throw new UnsupportedOperationException("Chip does not support multi-line text");
         }
-        super.setLines(i);
+        super/*android.widget.TextView*/.setLines(i);
     }
 
-    @Override // android.widget.TextView
+    /* JADX WARN: Multi-variable type inference failed */
     public void setMinLines(int i) {
         if (i > 1) {
             throw new UnsupportedOperationException("Chip does not support multi-line text");
         }
-        super.setMinLines(i);
+        super/*android.widget.TextView*/.setMinLines(i);
     }
 
-    @Override // android.widget.TextView
+    /* JADX WARN: Multi-variable type inference failed */
     public void setMaxLines(int i) {
         if (i > 1) {
             throw new UnsupportedOperationException("Chip does not support multi-line text");
         }
-        super.setMaxLines(i);
+        super/*android.widget.TextView*/.setMaxLines(i);
     }
 
-    @Override // android.widget.TextView
+    /* JADX WARN: Multi-variable type inference failed */
     public void setMaxWidth(@Px int i) {
-        super.setMaxWidth(i);
+        super/*android.widget.TextView*/.setMaxWidth(i);
         ChipDrawable chipDrawable = this.chipDrawable;
         if (chipDrawable != null) {
             chipDrawable.setMaxWidth(i);
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // com.google.android.material.chip.ChipDrawable.Delegate
     public void onChipDrawableSizeChange() {
         ensureAccessibleTouchTarget(this.minTouchTargetSize);
@@ -528,17 +528,17 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         invalidateOutline();
     }
 
-    @Override // android.widget.CompoundButton, android.widget.Checkable
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // android.widget.Checkable
     public void setChecked(boolean z) {
         ChipDrawable chipDrawable = this.chipDrawable;
         if (chipDrawable == null) {
             this.deferredCheckedValue = z;
         } else if (chipDrawable.isCheckable()) {
-            super.setChecked(z);
+            super/*android.widget.CompoundButton*/.setChecked(z);
         }
     }
 
-    @Override // android.widget.CompoundButton
     public void setOnCheckedChangeListener(@Nullable CompoundButton.OnCheckedChangeListener onCheckedChangeListener) {
         this.onCheckedChangeListener = onCheckedChangeListener;
     }
@@ -548,6 +548,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         updateAccessibilityDelegate();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @CallSuper
     public boolean performCloseIconClick() {
         boolean z = false;
@@ -563,7 +564,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         return z;
     }
 
-    @Override // android.widget.TextView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     @SuppressLint({"ClickableViewAccessibility"})
     public boolean onTouchEvent(@NonNull MotionEvent motionEvent) {
         boolean z;
@@ -596,10 +597,10 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         } else {
             z = false;
         }
-        return z || super.onTouchEvent(motionEvent);
+        return z || super/*android.view.View*/.onTouchEvent(motionEvent);
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public boolean onHoverEvent(@NonNull MotionEvent motionEvent) {
         int actionMasked = motionEvent.getActionMasked();
         if (actionMasked == 7) {
@@ -607,45 +608,46 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         } else if (actionMasked == 10) {
             setCloseIconHovered(false);
         }
-        return super.onHoverEvent(motionEvent);
+        return super/*android.view.View*/.onHoverEvent(motionEvent);
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected boolean dispatchHoverEvent(@NonNull MotionEvent motionEvent) {
         if (this.touchHelperEnabled) {
-            return this.touchHelper.dispatchHoverEvent(motionEvent) || super.dispatchHoverEvent(motionEvent);
+            return this.touchHelper.dispatchHoverEvent(motionEvent) || super/*android.view.View*/.dispatchHoverEvent(motionEvent);
         }
-        return super.dispatchHoverEvent(motionEvent);
+        return super/*android.view.View*/.dispatchHoverEvent(motionEvent);
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public boolean dispatchKeyEvent(KeyEvent keyEvent) {
         if (!this.touchHelperEnabled) {
-            return super.dispatchKeyEvent(keyEvent);
+            return super/*android.view.View*/.dispatchKeyEvent(keyEvent);
         }
         if (!this.touchHelper.dispatchKeyEvent(keyEvent) || this.touchHelper.getKeyboardFocusedVirtualViewId() == Integer.MIN_VALUE) {
-            return super.dispatchKeyEvent(keyEvent);
+            return super/*android.view.View*/.dispatchKeyEvent(keyEvent);
         }
         return true;
     }
 
-    @Override // android.widget.TextView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onFocusChanged(boolean z, int i, Rect rect) {
-        super.onFocusChanged(z, i, rect);
+        super/*android.view.View*/.onFocusChanged(z, i, rect);
         if (this.touchHelperEnabled) {
             this.touchHelper.onFocusChanged(z, i, rect);
         }
     }
 
-    @Override // android.widget.TextView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void getFocusedRect(@NonNull Rect rect) {
         if (this.touchHelperEnabled && (this.touchHelper.getKeyboardFocusedVirtualViewId() == 1 || this.touchHelper.getAccessibilityFocusedVirtualViewId() == 1)) {
             rect.set(getCloseIconTouchBoundsInt());
         } else {
-            super.getFocusedRect(rect);
+            super/*android.view.View*/.getFocusedRect(rect);
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void setCloseIconPressed(boolean z) {
         if (this.closeIconPressed != z) {
             this.closeIconPressed = z;
@@ -653,6 +655,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void setCloseIconHovered(boolean z) {
         if (this.closeIconHovered != z) {
             this.closeIconHovered = z;
@@ -660,7 +663,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         }
     }
 
-    @Override // androidx.appcompat.widget.AppCompatCheckBox, android.widget.CompoundButton, android.widget.TextView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected void drawableStateChanged() {
         super.drawableStateChanged();
         ChipDrawable chipDrawable = this.chipDrawable;
@@ -737,14 +740,14 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         return this.rect;
     }
 
-    @Override // android.widget.Button, android.widget.TextView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     @Nullable
     @TargetApi(24)
     public PointerIcon onResolvePointerIcon(@NonNull MotionEvent motionEvent, int i) {
         if (getCloseIconTouchBounds().contains(motionEvent.getX(), motionEvent.getY()) && isEnabled()) {
             return PointerIcon.getSystemIcon(getContext(), 1002);
         }
-        return super.onResolvePointerIcon(motionEvent, i);
+        return super/*android.view.View*/.onResolvePointerIcon(motionEvent, i);
     }
 
     @Override // com.google.android.material.internal.MaterialCheckable
@@ -754,16 +757,15 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
     }
 
     private class ChipTouchHelper extends ExploreByTouchHelper {
+        /* JADX WARN: Multi-variable type inference failed */
         ChipTouchHelper(Chip chip) {
             super(chip);
         }
 
-        @Override // androidx.customview.widget.ExploreByTouchHelper
         protected int getVirtualViewAt(float f, float f2) {
             return (Chip.this.hasCloseIcon() && Chip.this.getCloseIconTouchBounds().contains(f, f2)) ? 1 : 0;
         }
 
-        @Override // androidx.customview.widget.ExploreByTouchHelper
         protected void getVisibleVirtualViews(List list) {
             list.add(0);
             if (Chip.this.hasCloseIcon() && Chip.this.isCloseIconVisible() && Chip.this.onCloseIconClickListener != null) {
@@ -771,7 +773,6 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
             }
         }
 
-        @Override // androidx.customview.widget.ExploreByTouchHelper
         protected void onVirtualViewKeyboardFocusChanged(int i, boolean z) {
             if (i == 1) {
                 Chip.this.closeIconFocused = z;
@@ -779,7 +780,6 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
             }
         }
 
-        @Override // androidx.customview.widget.ExploreByTouchHelper
         protected void onPopulateNodeForVirtualView(int i, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
             if (i == 1) {
                 CharSequence closeIconContentDescription = Chip.this.getCloseIconContentDescription();
@@ -798,7 +798,6 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
             accessibilityNodeInfoCompat.setBoundsInParent(Chip.EMPTY_BOUNDS);
         }
 
-        @Override // androidx.customview.widget.ExploreByTouchHelper
         protected void onPopulateNodeForHost(AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
             accessibilityNodeInfoCompat.setCheckable(Chip.this.isCheckable());
             accessibilityNodeInfoCompat.setClickable(Chip.this.isClickable());
@@ -806,7 +805,6 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
             accessibilityNodeInfoCompat.setText(Chip.this.getText());
         }
 
-        @Override // androidx.customview.widget.ExploreByTouchHelper
         protected boolean onPerformActionForVirtualView(int i, int i2, Bundle bundle) {
             if (i2 != 16) {
                 return false;
@@ -846,7 +844,10 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
 
     public float getChipMinHeight() {
         ChipDrawable chipDrawable = this.chipDrawable;
-        return chipDrawable != null ? chipDrawable.getChipMinHeight() : BitmapDescriptorFactory.HUE_RED;
+        if (chipDrawable != null) {
+            return chipDrawable.getChipMinHeight();
+        }
+        return 0.0f;
     }
 
     public void setChipMinHeightResource(@DimenRes int i) {
@@ -865,7 +866,10 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
 
     public float getChipCornerRadius() {
         ChipDrawable chipDrawable = this.chipDrawable;
-        return chipDrawable != null ? Math.max(BitmapDescriptorFactory.HUE_RED, chipDrawable.getChipCornerRadius()) : BitmapDescriptorFactory.HUE_RED;
+        if (chipDrawable != null) {
+            return Math.max(0.0f, chipDrawable.getChipCornerRadius());
+        }
+        return 0.0f;
     }
 
     @Deprecated
@@ -920,7 +924,10 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
 
     public float getChipStrokeWidth() {
         ChipDrawable chipDrawable = this.chipDrawable;
-        return chipDrawable != null ? chipDrawable.getChipStrokeWidth() : BitmapDescriptorFactory.HUE_RED;
+        if (chipDrawable != null) {
+            return chipDrawable.getChipStrokeWidth();
+        }
+        return 0.0f;
     }
 
     public void setChipStrokeWidthResource(@DimenRes int i) {
@@ -968,20 +975,21 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         updateFrameworkRippleBackground();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Deprecated
     public CharSequence getChipText() {
         return getText();
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void setLayoutDirection(int i) {
         if (this.chipDrawable == null) {
             return;
         }
-        super.setLayoutDirection(i);
+        super/*android.view.View*/.setLayoutDirection(i);
     }
 
-    @Override // android.widget.TextView
+    /* JADX WARN: Multi-variable type inference failed */
     public void setText(CharSequence charSequence, TextView.BufferType bufferType) {
         ChipDrawable chipDrawable = this.chipDrawable;
         if (chipDrawable == null) {
@@ -990,23 +998,26 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         if (charSequence == null) {
             charSequence = "";
         }
-        super.setText(chipDrawable.shouldDrawText() ? null : charSequence, bufferType);
+        super/*android.widget.TextView*/.setText(chipDrawable.shouldDrawText() ? null : charSequence, bufferType);
         ChipDrawable chipDrawable2 = this.chipDrawable;
         if (chipDrawable2 != null) {
             chipDrawable2.setText(charSequence);
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Deprecated
     public void setChipTextResource(@StringRes int i) {
         setText(getResources().getString(i));
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Deprecated
     public void setChipText(@Nullable CharSequence charSequence) {
         setText(charSequence);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setTextAppearanceResource(@StyleRes int i) {
         setTextAppearance(getContext(), i);
     }
@@ -1019,9 +1030,9 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         updateTextPaintDrawState();
     }
 
-    @Override // android.widget.TextView
+    /* JADX WARN: Multi-variable type inference failed */
     public void setTextAppearance(Context context, int i) {
-        super.setTextAppearance(context, i);
+        super/*android.widget.TextView*/.setTextAppearance(context, i);
         ChipDrawable chipDrawable = this.chipDrawable;
         if (chipDrawable != null) {
             chipDrawable.setTextAppearanceResource(i);
@@ -1029,9 +1040,9 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         updateTextPaintDrawState();
     }
 
-    @Override // android.widget.TextView
+    /* JADX WARN: Multi-variable type inference failed */
     public void setTextAppearance(int i) {
-        super.setTextAppearance(i);
+        super/*android.widget.TextView*/.setTextAppearance(i);
         ChipDrawable chipDrawable = this.chipDrawable;
         if (chipDrawable != null) {
             chipDrawable.setTextAppearanceResource(i);
@@ -1039,9 +1050,9 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         updateTextPaintDrawState();
     }
 
-    @Override // android.widget.TextView
+    /* JADX WARN: Multi-variable type inference failed */
     public void setTextSize(int i, float f) {
-        super.setTextSize(i, f);
+        super/*android.widget.TextView*/.setTextSize(i, f);
         ChipDrawable chipDrawable = this.chipDrawable;
         if (chipDrawable != null) {
             chipDrawable.setTextSize(TypedValue.applyDimension(i, f, getResources().getDisplayMetrics()));
@@ -1049,6 +1060,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         updateTextPaintDrawState();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void updateTextPaintDrawState() {
         TextPaint paint = getPaint();
         ChipDrawable chipDrawable = this.chipDrawable;
@@ -1152,7 +1164,10 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
 
     public float getChipIconSize() {
         ChipDrawable chipDrawable = this.chipDrawable;
-        return chipDrawable != null ? chipDrawable.getChipIconSize() : BitmapDescriptorFactory.HUE_RED;
+        if (chipDrawable != null) {
+            return chipDrawable.getChipIconSize();
+        }
+        return 0.0f;
     }
 
     public void setChipIconSizeResource(@DimenRes int i) {
@@ -1179,6 +1194,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         return isCloseIconVisible();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setCloseIconVisible(@BoolRes int i) {
         setCloseIconVisible(getResources().getBoolean(i));
     }
@@ -1251,7 +1267,10 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
 
     public float getCloseIconSize() {
         ChipDrawable chipDrawable = this.chipDrawable;
-        return chipDrawable != null ? chipDrawable.getCloseIconSize() : BitmapDescriptorFactory.HUE_RED;
+        if (chipDrawable != null) {
+            return chipDrawable.getCloseIconSize();
+        }
+        return 0.0f;
     }
 
     public void setCloseIconSizeResource(@DimenRes int i) {
@@ -1431,7 +1450,10 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
 
     public float getChipStartPadding() {
         ChipDrawable chipDrawable = this.chipDrawable;
-        return chipDrawable != null ? chipDrawable.getChipStartPadding() : BitmapDescriptorFactory.HUE_RED;
+        if (chipDrawable != null) {
+            return chipDrawable.getChipStartPadding();
+        }
+        return 0.0f;
     }
 
     public void setChipStartPaddingResource(@DimenRes int i) {
@@ -1450,7 +1472,10 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
 
     public float getIconStartPadding() {
         ChipDrawable chipDrawable = this.chipDrawable;
-        return chipDrawable != null ? chipDrawable.getIconStartPadding() : BitmapDescriptorFactory.HUE_RED;
+        if (chipDrawable != null) {
+            return chipDrawable.getIconStartPadding();
+        }
+        return 0.0f;
     }
 
     public void setIconStartPaddingResource(@DimenRes int i) {
@@ -1469,7 +1494,10 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
 
     public float getIconEndPadding() {
         ChipDrawable chipDrawable = this.chipDrawable;
-        return chipDrawable != null ? chipDrawable.getIconEndPadding() : BitmapDescriptorFactory.HUE_RED;
+        if (chipDrawable != null) {
+            return chipDrawable.getIconEndPadding();
+        }
+        return 0.0f;
     }
 
     public void setIconEndPaddingResource(@DimenRes int i) {
@@ -1488,7 +1516,10 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
 
     public float getTextStartPadding() {
         ChipDrawable chipDrawable = this.chipDrawable;
-        return chipDrawable != null ? chipDrawable.getTextStartPadding() : BitmapDescriptorFactory.HUE_RED;
+        if (chipDrawable != null) {
+            return chipDrawable.getTextStartPadding();
+        }
+        return 0.0f;
     }
 
     public void setTextStartPaddingResource(@DimenRes int i) {
@@ -1507,7 +1538,10 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
 
     public float getTextEndPadding() {
         ChipDrawable chipDrawable = this.chipDrawable;
-        return chipDrawable != null ? chipDrawable.getTextEndPadding() : BitmapDescriptorFactory.HUE_RED;
+        if (chipDrawable != null) {
+            return chipDrawable.getTextEndPadding();
+        }
+        return 0.0f;
     }
 
     public void setTextEndPaddingResource(@DimenRes int i) {
@@ -1526,7 +1560,10 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
 
     public float getCloseIconStartPadding() {
         ChipDrawable chipDrawable = this.chipDrawable;
-        return chipDrawable != null ? chipDrawable.getCloseIconStartPadding() : BitmapDescriptorFactory.HUE_RED;
+        if (chipDrawable != null) {
+            return chipDrawable.getCloseIconStartPadding();
+        }
+        return 0.0f;
     }
 
     public void setCloseIconStartPaddingResource(@DimenRes int i) {
@@ -1545,7 +1582,10 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
 
     public float getCloseIconEndPadding() {
         ChipDrawable chipDrawable = this.chipDrawable;
-        return chipDrawable != null ? chipDrawable.getCloseIconEndPadding() : BitmapDescriptorFactory.HUE_RED;
+        if (chipDrawable != null) {
+            return chipDrawable.getCloseIconEndPadding();
+        }
+        return 0.0f;
     }
 
     public void setCloseIconEndPaddingResource(@DimenRes int i) {
@@ -1564,7 +1604,10 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
 
     public float getChipEndPadding() {
         ChipDrawable chipDrawable = this.chipDrawable;
-        return chipDrawable != null ? chipDrawable.getChipEndPadding() : BitmapDescriptorFactory.HUE_RED;
+        if (chipDrawable != null) {
+            return chipDrawable.getChipEndPadding();
+        }
+        return 0.0f;
     }
 
     public void setChipEndPaddingResource(@DimenRes int i) {
@@ -1590,6 +1633,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         ensureAccessibleTouchTarget(this.minTouchTargetSize);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public boolean ensureAccessibleTouchTarget(@Dimension int i) {
         this.minTouchTargetSize = i;
         if (!shouldEnsureMinTouchTargetSize()) {
@@ -1635,7 +1679,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         this.accessibilityClassName = charSequence;
     }
 
-    @Override // android.widget.CheckBox, android.widget.CompoundButton, android.widget.Button, android.widget.TextView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     @NonNull
     public CharSequence getAccessibilityClassName() {
         if (!TextUtils.isEmpty(this.accessibilityClassName)) {
@@ -1648,6 +1692,7 @@ public class Chip extends AppCompatCheckBox implements ChipDrawable.Delegate, Sh
         return ((parent instanceof ChipGroup) && ((ChipGroup) parent).isSingleSelection()) ? "android.widget.RadioButton" : "android.widget.Button";
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void removeBackgroundInset() {
         if (this.insetBackgroundDrawable != null) {
             this.insetBackgroundDrawable = null;

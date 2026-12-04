@@ -8,8 +8,9 @@ import android.widget.EditText;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
+import ch.qos.logback.core.joran.action.Action;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class EditTextPreferenceDialogFragmentCompat extends PreferenceDialogFragmentCompat {
     private EditText mEditText;
     private CharSequence mText;
@@ -31,12 +32,12 @@ public class EditTextPreferenceDialogFragmentCompat extends PreferenceDialogFrag
     public static EditTextPreferenceDialogFragmentCompat newInstance(String str) {
         EditTextPreferenceDialogFragmentCompat editTextPreferenceDialogFragmentCompat = new EditTextPreferenceDialogFragmentCompat();
         Bundle bundle = new Bundle(1);
-        bundle.putString("key", str);
+        bundle.putString(Action.KEY_ATTRIBUTE, str);
         editTextPreferenceDialogFragmentCompat.setArguments(bundle);
         return editTextPreferenceDialogFragmentCompat;
     }
 
-    @Override // androidx.preference.PreferenceDialogFragmentCompat, androidx.fragment.app.DialogFragment, androidx.fragment.app.Fragment
+    @Override // androidx.preference.PreferenceDialogFragmentCompat
     public void onCreate(@Nullable Bundle bundle) {
         super.onCreate(bundle);
         if (bundle == null) {
@@ -46,7 +47,7 @@ public class EditTextPreferenceDialogFragmentCompat extends PreferenceDialogFrag
         }
     }
 
-    @Override // androidx.preference.PreferenceDialogFragmentCompat, androidx.fragment.app.DialogFragment, androidx.fragment.app.Fragment
+    @Override // androidx.preference.PreferenceDialogFragmentCompat
     public void onSaveInstanceState(@NonNull Bundle bundle) {
         super.onSaveInstanceState(bundle);
         bundle.putCharSequence("EditTextPreferenceDialogFragment.text", this.mText);

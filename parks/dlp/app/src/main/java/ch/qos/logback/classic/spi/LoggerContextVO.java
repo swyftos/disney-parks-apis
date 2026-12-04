@@ -5,7 +5,7 @@ import ch.qos.logback.core.CoreConstants;
 import java.io.Serializable;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class LoggerContextVO implements Serializable {
     private static final long serialVersionUID = 5488023392483144387L;
     final long birthTime;
@@ -65,6 +65,6 @@ public class LoggerContextVO implements Serializable {
     }
 
     public String toString() {
-        return "LoggerContextVO{name='" + this.name + CoreConstants.SINGLE_QUOTE_CHAR + ", propertyMap=" + this.propertyMap + ", birthTime=" + this.birthTime + '}';
+        return "LoggerContextVO{name='" + this.name + CoreConstants.SINGLE_QUOTE_CHAR + ", propertyMap=" + this.propertyMap + ", birthTime=" + this.birthTime + CoreConstants.CURLY_RIGHT;
     }
 }

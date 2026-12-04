@@ -7,7 +7,7 @@ import org.bouncycastle.asn1.cms.KEKIdentifier;
 import org.bouncycastle.cms.KEKRecipientInfoGenerator;
 import org.bouncycastle.operator.jcajce.JceSymmetricKeyWrapper;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class JceKEKRecipientInfoGenerator extends KEKRecipientInfoGenerator {
     public JceKEKRecipientInfoGenerator(KEKIdentifier kEKIdentifier, SecretKey secretKey) {
         super(kEKIdentifier, new JceSymmetricKeyWrapper(secretKey));

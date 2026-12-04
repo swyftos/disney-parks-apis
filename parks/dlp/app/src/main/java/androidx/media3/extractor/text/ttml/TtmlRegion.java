@@ -1,11 +1,9 @@
 package androidx.media3.extractor.text.ttml;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class TtmlRegion {
     public final float height;
-
-    /* JADX INFO: renamed from: id */
-    public final String f140id;
+    public final String id;
     public final float line;
     public final int lineAnchor;
     public final int lineType;
@@ -20,7 +18,7 @@ final class TtmlRegion {
     }
 
     public TtmlRegion(String str, float f, float f2, int i, int i2, float f3, float f4, int i3, float f5, int i4) {
-        this.f140id = str;
+        this.id = str;
         this.position = f;
         this.line = f2;
         this.lineType = i;

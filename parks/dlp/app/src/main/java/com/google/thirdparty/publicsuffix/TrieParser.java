@@ -5,9 +5,9 @@ import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Queues;
 import java.util.Deque;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class TrieParser {
-    private static final Joiner DIRECT_JOINER = Joiner.m1489on("");
+    private static final Joiner DIRECT_JOINER = Joiner.on("");
 
     static ImmutableMap parseTrie(CharSequence... charSequenceArr) {
         return parseFullString(DIRECT_JOINER.join(charSequenceArr));

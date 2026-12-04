@@ -1,14 +1,15 @@
 package org.bouncycastle.asn1;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.math.BigInteger;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
+import org.bouncycastle.bcpg.sig.RevocationKeyTags;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ASN1ObjectIdentifier extends ASN1Primitive {
     private static final ConcurrentMap pool = new ConcurrentHashMap();
     private byte[] body;
@@ -50,7 +51,7 @@ public class ASN1ObjectIdentifier extends ASN1Primitive {
         if (!isValidBranchID(str, 0)) {
             throw new IllegalArgumentException("string " + str + " not a valid OID branch");
         }
-        this.identifier = aSN1ObjectIdentifier.getId() + InstructionFileId.DOT + str;
+        this.identifier = aSN1ObjectIdentifier.getId() + "." + str;
     }
 
     ASN1ObjectIdentifier(byte[] bArr) {
@@ -64,8 +65,8 @@ public class ASN1ObjectIdentifier extends ASN1Primitive {
             byte b = bArr[i2];
             if (j <= 72057594037927808L) {
                 i = i2;
-                long j2 = j + ((long) (b & 127));
-                if ((b & 128) == 0) {
+                long j2 = j + ((long) (b & AbstractJsonLexerKt.TC_INVALID));
+                if ((b & RevocationKeyTags.CLASS_DEFAULT) == 0) {
                     if (z) {
                         if (j2 < 40) {
                             stringBuffer.append('0');
@@ -86,8 +87,8 @@ public class ASN1ObjectIdentifier extends ASN1Primitive {
                 }
             } else {
                 i = i2;
-                BigInteger bigIntegerOr = (bigIntegerShiftLeft == null ? BigInteger.valueOf(j) : bigIntegerShiftLeft).or(BigInteger.valueOf(b & 127));
-                if ((b & 128) == 0) {
+                BigInteger bigIntegerOr = (bigIntegerShiftLeft == null ? BigInteger.valueOf(j) : bigIntegerShiftLeft).or(BigInteger.valueOf(b & AbstractJsonLexerKt.TC_INVALID));
+                if ((b & RevocationKeyTags.CLASS_DEFAULT) == 0) {
                     if (z) {
                         stringBuffer.append('2');
                         bigIntegerOr = bigIntegerOr.subtract(BigInteger.valueOf(80L));
@@ -225,7 +226,7 @@ public class ASN1ObjectIdentifier extends ASN1Primitive {
             bArr[i2] = (byte) ((bigInteger.intValue() & 127) | 128);
             bigInteger = bigInteger.shiftRight(7);
         }
-        bArr[i] = (byte) (bArr[i] & 127);
+        bArr[i] = (byte) (bArr[i] & AbstractJsonLexerKt.TC_INVALID);
         byteArrayOutputStream.write(bArr, 0, iBitLength);
     }
 
@@ -280,8 +281,7 @@ public class ASN1ObjectIdentifier extends ASN1Primitive {
         return false;
     }
 
-    /* JADX INFO: renamed from: on */
-    public boolean m1988on(ASN1ObjectIdentifier aSN1ObjectIdentifier) {
+    public boolean on(ASN1ObjectIdentifier aSN1ObjectIdentifier) {
         String id = getId();
         String id2 = aSN1ObjectIdentifier.getId();
         return id.length() > id2.length() && id.charAt(id2.length()) == '.' && id.startsWith(id2);

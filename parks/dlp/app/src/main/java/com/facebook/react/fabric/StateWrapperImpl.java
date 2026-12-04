@@ -13,7 +13,7 @@ import com.facebook.react.bridge.WritableMap;
 import com.facebook.react.common.mapbuffer.ReadableMapBuffer;
 import com.facebook.react.uimanager.StateWrapper;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @DoNotStrip
 @SuppressLint({"MissingNativeLoadLibrary"})
 @Nullsafe(Nullsafe.Mode.LOCAL)
@@ -40,7 +40,7 @@ public class StateWrapperImpl extends HybridClassBase implements StateWrapper {
     @Nullable
     public ReadableMapBuffer getStateDataMapBuffer() {
         if (!isValid()) {
-            FLog.m1291e(TAG, "Race between StateWrapperImpl destruction and getState");
+            FLog.e(TAG, "Race between StateWrapperImpl destruction and getState");
             return null;
         }
         return getStateMapBufferDataImpl();
@@ -50,7 +50,7 @@ public class StateWrapperImpl extends HybridClassBase implements StateWrapper {
     @Nullable
     public ReadableNativeMap getStateData() {
         if (!isValid()) {
-            FLog.m1291e(TAG, "Race between StateWrapperImpl destruction and getState");
+            FLog.e(TAG, "Race between StateWrapperImpl destruction and getState");
             return null;
         }
         return getStateDataImpl();
@@ -60,7 +60,7 @@ public class StateWrapperImpl extends HybridClassBase implements StateWrapper {
     @Override // com.facebook.react.uimanager.StateWrapper
     public void updateState(@NonNull WritableMap writableMap) {
         if (!isValid()) {
-            FLog.m1291e(TAG, "Race between StateWrapperImpl destruction and updateState");
+            FLog.e(TAG, "Race between StateWrapperImpl destruction and updateState");
         } else {
             updateStateImpl((NativeMap) writableMap);
         }

@@ -1,10 +1,5 @@
 package kotlin.reflect.jvm.internal.impl.builtins;
 
-import androidx.media3.extractor.p007ts.TsExtractor;
-import ch.qos.logback.core.net.SyslogConstants;
-import com.contentsquare.android.api.Currencies;
-import com.facebook.imagepipeline.transcoder.JpegTranscoderUtils;
-import com.microsoft.appcenter.crashes.utils.ErrorLogHelper;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
@@ -50,14 +45,14 @@ import kotlin.reflect.jvm.internal.impl.types.TypeProjectionImpl;
 import kotlin.reflect.jvm.internal.impl.types.TypeUtils;
 import kotlin.reflect.jvm.internal.impl.types.Variance;
 import net.zetetic.database.DatabaseUtils;
-import okhttp3.internal.p166ws.WebSocketProtocol;
+import okhttp3.internal.ws.WebSocketProtocol;
 import org.bouncycastle.asn1.eac.EACTags;
 import org.bouncycastle.bcpg.PacketTags;
 import org.bouncycastle.bcpg.PublicKeyAlgorithmTags;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class KotlinBuiltIns {
     public static final Name BUILTINS_MODULE_NAME = Name.special("<built-ins module>");
     private final MemoizedFunctionToNotNull builtInClassesByName;
@@ -98,27 +93,27 @@ public abstract class KotlinBuiltIns {
             case 33:
             case 34:
             case 35:
-            case 36:
+            case EACTags.APPLICATION_EXPIRATION_DATE /* 36 */:
             case 37:
-            case 38:
-            case 39:
+            case EACTags.CARD_EFFECTIVE_DATE /* 38 */:
+            case EACTags.INTERCHANGE_CONTROL /* 39 */:
             case 40:
-            case 41:
-            case 42:
-            case 43:
-            case 44:
-            case 45:
+            case EACTags.INTERCHANGE_PROFILE /* 41 */:
+            case EACTags.CURRENCY_CODE /* 42 */:
+            case EACTags.DATE_OF_BIRTH /* 43 */:
+            case EACTags.CARDHOLDER_NATIONALITY /* 44 */:
+            case EACTags.LANGUAGE_PREFERENCES /* 45 */:
             case 46:
             case 48:
             case 49:
             case 50:
-            case 51:
-            case 52:
+            case EACTags.TRANSACTION_DATE /* 51 */:
+            case EACTags.CARD_SEQUENCE_NUMBER /* 52 */:
             case EACTags.SEX /* 53 */:
             case 55:
             case 56:
             case 57:
-            case 58:
+            case EACTags.DYNAMIC_INTERNAL_AUTHENTIFICATION /* 58 */:
             case EACTags.DYNAMIC_EXTERNAL_AUTHENTIFICATION /* 59 */:
             case 60:
             case 61:
@@ -127,15 +122,15 @@ public abstract class KotlinBuiltIns {
             case 64:
             case EACTags.ELEMENT_LIST /* 65 */:
             case EACTags.ADDRESS /* 66 */:
-            case 67:
+            case EACTags.CARDHOLDER_HANDWRITTEN_SIGNATURE /* 67 */:
             case EACTags.DISPLAY_IMAGE /* 69 */:
             case 70:
-            case 71:
+            case EACTags.MESSAGE_REFERENCE /* 71 */:
             case EACTags.DEPRECATED /* 75 */:
             case EACTags.HISTORICAL_BYTES /* 82 */:
-            case JpegTranscoderUtils.DEFAULT_JPEG_QUALITY /* 85 */:
+            case 85:
             case 87:
-            case SyslogConstants.LOG_FTP /* 88 */:
+            case 88:
                 str = "@NotNull method %s.%s must not return null";
                 break;
             case 9:
@@ -144,9 +139,9 @@ public abstract class KotlinBuiltIns {
             case 14:
             case 16:
             case 17:
-            case 47:
+            case EACTags.PIN_USAGE_POLICY /* 47 */:
             case EACTags.CURRENCY_EXPONENT /* 54 */:
-            case 68:
+            case EACTags.APPLICATION_IMAGE /* 68 */:
             case 72:
             case 73:
             case EACTags.CERTIFICATION_AUTHORITY_PUBLIC_KEY /* 74 */:
@@ -154,10 +149,10 @@ public abstract class KotlinBuiltIns {
             case EACTags.INTEGRATED_CIRCUIT_MANUFACTURER_ID /* 77 */:
             case 78:
             case 79:
-            case 80:
+            case EACTags.UNIFORM_RESOURCE_LOCATOR /* 80 */:
             case EACTags.ANSWER_TO_RESET /* 81 */:
             case 83:
-            case Currencies.BZD /* 84 */:
+            case 84:
             case 86:
             default:
                 str = "Argument for @NotNull parameter '%s' of %s.%s must not be null";
@@ -191,27 +186,27 @@ public abstract class KotlinBuiltIns {
             case 33:
             case 34:
             case 35:
-            case 36:
+            case EACTags.APPLICATION_EXPIRATION_DATE /* 36 */:
             case 37:
-            case 38:
-            case 39:
+            case EACTags.CARD_EFFECTIVE_DATE /* 38 */:
+            case EACTags.INTERCHANGE_CONTROL /* 39 */:
             case 40:
-            case 41:
-            case 42:
-            case 43:
-            case 44:
-            case 45:
+            case EACTags.INTERCHANGE_PROFILE /* 41 */:
+            case EACTags.CURRENCY_CODE /* 42 */:
+            case EACTags.DATE_OF_BIRTH /* 43 */:
+            case EACTags.CARDHOLDER_NATIONALITY /* 44 */:
+            case EACTags.LANGUAGE_PREFERENCES /* 45 */:
             case 46:
             case 48:
             case 49:
             case 50:
-            case 51:
-            case 52:
+            case EACTags.TRANSACTION_DATE /* 51 */:
+            case EACTags.CARD_SEQUENCE_NUMBER /* 52 */:
             case EACTags.SEX /* 53 */:
             case 55:
             case 56:
             case 57:
-            case 58:
+            case EACTags.DYNAMIC_INTERNAL_AUTHENTIFICATION /* 58 */:
             case EACTags.DYNAMIC_EXTERNAL_AUTHENTIFICATION /* 59 */:
             case 60:
             case 61:
@@ -220,15 +215,15 @@ public abstract class KotlinBuiltIns {
             case 64:
             case EACTags.ELEMENT_LIST /* 65 */:
             case EACTags.ADDRESS /* 66 */:
-            case 67:
+            case EACTags.CARDHOLDER_HANDWRITTEN_SIGNATURE /* 67 */:
             case EACTags.DISPLAY_IMAGE /* 69 */:
             case 70:
-            case 71:
+            case EACTags.MESSAGE_REFERENCE /* 71 */:
             case EACTags.DEPRECATED /* 75 */:
             case EACTags.HISTORICAL_BYTES /* 82 */:
-            case JpegTranscoderUtils.DEFAULT_JPEG_QUALITY /* 85 */:
+            case 85:
             case 87:
-            case SyslogConstants.LOG_FTP /* 88 */:
+            case 88:
                 i2 = 2;
                 break;
             case 9:
@@ -237,9 +232,9 @@ public abstract class KotlinBuiltIns {
             case 14:
             case 16:
             case 17:
-            case 47:
+            case EACTags.PIN_USAGE_POLICY /* 47 */:
             case EACTags.CURRENCY_EXPONENT /* 54 */:
-            case 68:
+            case EACTags.APPLICATION_IMAGE /* 68 */:
             case 72:
             case 73:
             case EACTags.CERTIFICATION_AUTHORITY_PUBLIC_KEY /* 74 */:
@@ -247,10 +242,10 @@ public abstract class KotlinBuiltIns {
             case EACTags.INTEGRATED_CIRCUIT_MANUFACTURER_ID /* 77 */:
             case 78:
             case 79:
-            case 80:
+            case EACTags.UNIFORM_RESOURCE_LOCATOR /* 80 */:
             case EACTags.ANSWER_TO_RESET /* 81 */:
             case 83:
-            case Currencies.BZD /* 84 */:
+            case 84:
             case 86:
             default:
                 i2 = 3;
@@ -292,27 +287,27 @@ public abstract class KotlinBuiltIns {
             case 33:
             case 34:
             case 35:
-            case 36:
+            case EACTags.APPLICATION_EXPIRATION_DATE /* 36 */:
             case 37:
-            case 38:
-            case 39:
+            case EACTags.CARD_EFFECTIVE_DATE /* 38 */:
+            case EACTags.INTERCHANGE_CONTROL /* 39 */:
             case 40:
-            case 41:
-            case 42:
-            case 43:
-            case 44:
-            case 45:
+            case EACTags.INTERCHANGE_PROFILE /* 41 */:
+            case EACTags.CURRENCY_CODE /* 42 */:
+            case EACTags.DATE_OF_BIRTH /* 43 */:
+            case EACTags.CARDHOLDER_NATIONALITY /* 44 */:
+            case EACTags.LANGUAGE_PREFERENCES /* 45 */:
             case 46:
             case 48:
             case 49:
             case 50:
-            case 51:
-            case 52:
+            case EACTags.TRANSACTION_DATE /* 51 */:
+            case EACTags.CARD_SEQUENCE_NUMBER /* 52 */:
             case EACTags.SEX /* 53 */:
             case 55:
             case 56:
             case 57:
-            case 58:
+            case EACTags.DYNAMIC_INTERNAL_AUTHENTIFICATION /* 58 */:
             case EACTags.DYNAMIC_EXTERNAL_AUTHENTIFICATION /* 59 */:
             case 60:
             case 61:
@@ -321,15 +316,15 @@ public abstract class KotlinBuiltIns {
             case 64:
             case EACTags.ELEMENT_LIST /* 65 */:
             case EACTags.ADDRESS /* 66 */:
-            case 67:
+            case EACTags.CARDHOLDER_HANDWRITTEN_SIGNATURE /* 67 */:
             case EACTags.DISPLAY_IMAGE /* 69 */:
             case 70:
-            case 71:
+            case EACTags.MESSAGE_REFERENCE /* 71 */:
             case EACTags.DEPRECATED /* 75 */:
             case EACTags.HISTORICAL_BYTES /* 82 */:
-            case JpegTranscoderUtils.DEFAULT_JPEG_QUALITY /* 85 */:
+            case 85:
             case 87:
-            case SyslogConstants.LOG_FTP /* 88 */:
+            case 88:
                 objArr[0] = "kotlin/reflect/jvm/internal/impl/builtins/KotlinBuiltIns";
                 break;
             case 9:
@@ -338,9 +333,9 @@ public abstract class KotlinBuiltIns {
             case 78:
             case 90:
             case 97:
-            case 104:
-            case 108:
-            case 109:
+            case PublicKeyAlgorithmTags.EXPERIMENTAL_5 /* 104 */:
+            case PublicKeyAlgorithmTags.EXPERIMENTAL_9 /* 108 */:
+            case PublicKeyAlgorithmTags.EXPERIMENTAL_10 /* 109 */:
             case 144:
             case 147:
             case 148:
@@ -355,7 +350,7 @@ public abstract class KotlinBuiltIns {
             case DatabaseUtils.STATEMENT_OTHER /* 99 */:
             case 101:
             case PublicKeyAlgorithmTags.EXPERIMENTAL_4 /* 103 */:
-            case 105:
+            case PublicKeyAlgorithmTags.EXPERIMENTAL_6 /* 105 */:
             case PublicKeyAlgorithmTags.EXPERIMENTAL_8 /* 107 */:
             case 136:
                 objArr[0] = "fqName";
@@ -366,7 +361,7 @@ public abstract class KotlinBuiltIns {
             case 16:
             case 17:
             case EACTags.CURRENCY_EXPONENT /* 54 */:
-            case TsExtractor.TS_STREAM_TYPE_DVBSUBS /* 89 */:
+            case 89:
             case 91:
             case 92:
             case 93:
@@ -378,32 +373,32 @@ public abstract class KotlinBuiltIns {
             case PublicKeyAlgorithmTags.EXPERIMENTAL_7 /* 106 */:
             case PublicKeyAlgorithmTags.EXPERIMENTAL_11 /* 110 */:
             case 111:
-            case SyslogConstants.LOG_ALERT /* 112 */:
+            case 112:
             case 114:
             case 115:
             case 116:
             case 117:
             case 118:
             case 119:
-            case SyslogConstants.LOG_CLOCK /* 120 */:
+            case 120:
             case 121:
             case 122:
             case 123:
-            case Currencies.CAD /* 124 */:
-            case ErrorLogHelper.MAX_PROPERTY_ITEM_LENGTH /* 125 */:
+            case 124:
+            case 125:
             case WebSocketProtocol.PAYLOAD_SHORT /* 126 */:
             case 127:
             case 128:
-            case TsExtractor.TS_STREAM_TYPE_AC3 /* 129 */:
-            case TsExtractor.TS_STREAM_TYPE_HDMV_DTS /* 130 */:
+            case 129:
+            case 130:
             case 131:
-            case Currencies.CVE /* 132 */:
+            case 132:
             case 133:
-            case TsExtractor.TS_STREAM_TYPE_SPLICE_INFO /* 134 */:
-            case TsExtractor.TS_STREAM_TYPE_E_AC3 /* 135 */:
+            case 134:
+            case 135:
             case 137:
-            case TsExtractor.TS_STREAM_TYPE_DTS /* 138 */:
-            case TsExtractor.TS_STREAM_TYPE_DTS_UHD /* 139 */:
+            case 138:
+            case 139:
             case 140:
             case 141:
             case 142:
@@ -416,15 +411,15 @@ public abstract class KotlinBuiltIns {
             case 153:
             case 154:
             case 155:
-            case Currencies.CNY /* 156 */:
+            case 156:
             case 157:
             case 163:
                 objArr[0] = "type";
                 break;
-            case 47:
+            case EACTags.PIN_USAGE_POLICY /* 47 */:
                 objArr[0] = "classSimpleName";
                 break;
-            case 68:
+            case EACTags.APPLICATION_IMAGE /* 68 */:
                 objArr[0] = "arrayType";
                 break;
             case 72:
@@ -440,15 +435,15 @@ public abstract class KotlinBuiltIns {
             case 83:
                 objArr[0] = "projectionType";
                 break;
-            case 80:
-            case Currencies.BZD /* 84 */:
+            case EACTags.UNIFORM_RESOURCE_LOCATOR /* 80 */:
+            case 84:
             case 86:
                 objArr[0] = "argument";
                 break;
             case EACTags.ANSWER_TO_RESET /* 81 */:
                 objArr[0] = "annotations";
                 break;
-            case 102:
+            case PublicKeyAlgorithmTags.EXPERIMENTAL_3 /* 102 */:
                 objArr[0] = "typeConstructor";
                 break;
             case 113:
@@ -486,9 +481,9 @@ public abstract class KotlinBuiltIns {
             case 14:
             case 16:
             case 17:
-            case 47:
+            case EACTags.PIN_USAGE_POLICY /* 47 */:
             case EACTags.CURRENCY_EXPONENT /* 54 */:
-            case 68:
+            case EACTags.APPLICATION_IMAGE /* 68 */:
             case 72:
             case 73:
             case EACTags.CERTIFICATION_AUTHORITY_PUBLIC_KEY /* 74 */:
@@ -496,10 +491,10 @@ public abstract class KotlinBuiltIns {
             case EACTags.INTEGRATED_CIRCUIT_MANUFACTURER_ID /* 77 */:
             case 78:
             case 79:
-            case 80:
+            case EACTags.UNIFORM_RESOURCE_LOCATOR /* 80 */:
             case EACTags.ANSWER_TO_RESET /* 81 */:
             case 83:
-            case Currencies.BZD /* 84 */:
+            case 84:
             case 86:
             default:
                 objArr[1] = "kotlin/reflect/jvm/internal/impl/builtins/KotlinBuiltIns";
@@ -567,34 +562,34 @@ public abstract class KotlinBuiltIns {
             case 35:
                 objArr[1] = "getCollection";
                 break;
-            case 36:
+            case EACTags.APPLICATION_EXPIRATION_DATE /* 36 */:
                 objArr[1] = "getMutableCollection";
                 break;
             case 37:
                 objArr[1] = "getList";
                 break;
-            case 38:
+            case EACTags.CARD_EFFECTIVE_DATE /* 38 */:
                 objArr[1] = "getMutableList";
                 break;
-            case 39:
+            case EACTags.INTERCHANGE_CONTROL /* 39 */:
                 objArr[1] = "getSet";
                 break;
             case 40:
                 objArr[1] = "getMutableSet";
                 break;
-            case 41:
+            case EACTags.INTERCHANGE_PROFILE /* 41 */:
                 objArr[1] = "getMap";
                 break;
-            case 42:
+            case EACTags.CURRENCY_CODE /* 42 */:
                 objArr[1] = "getMutableMap";
                 break;
-            case 43:
+            case EACTags.DATE_OF_BIRTH /* 43 */:
                 objArr[1] = "getMapEntry";
                 break;
-            case 44:
+            case EACTags.CARDHOLDER_NATIONALITY /* 44 */:
                 objArr[1] = "getMutableMapEntry";
                 break;
-            case 45:
+            case EACTags.LANGUAGE_PREFERENCES /* 45 */:
                 objArr[1] = "getListIterator";
                 break;
             case 46:
@@ -609,10 +604,10 @@ public abstract class KotlinBuiltIns {
             case 50:
                 objArr[1] = "getNullableNothingType";
                 break;
-            case 51:
+            case EACTags.TRANSACTION_DATE /* 51 */:
                 objArr[1] = "getAnyType";
                 break;
-            case 52:
+            case EACTags.CARD_SEQUENCE_NUMBER /* 52 */:
                 objArr[1] = "getNullableAnyType";
                 break;
             case EACTags.SEX /* 53 */:
@@ -627,7 +622,7 @@ public abstract class KotlinBuiltIns {
             case 57:
                 objArr[1] = "getByteType";
                 break;
-            case 58:
+            case EACTags.DYNAMIC_INTERNAL_AUTHENTIFICATION /* 58 */:
                 objArr[1] = "getShortType";
                 break;
             case EACTags.DYNAMIC_EXTERNAL_AUTHENTIFICATION /* 59 */:
@@ -654,25 +649,25 @@ public abstract class KotlinBuiltIns {
             case EACTags.ADDRESS /* 66 */:
                 objArr[1] = "getStringType";
                 break;
-            case 67:
+            case EACTags.CARDHOLDER_HANDWRITTEN_SIGNATURE /* 67 */:
                 objArr[1] = "getIterableType";
                 break;
             case EACTags.DISPLAY_IMAGE /* 69 */:
             case 70:
-            case 71:
+            case EACTags.MESSAGE_REFERENCE /* 71 */:
                 objArr[1] = "getArrayElementType";
                 break;
             case EACTags.DEPRECATED /* 75 */:
                 objArr[1] = "getPrimitiveArrayKotlinType";
                 break;
             case EACTags.HISTORICAL_BYTES /* 82 */:
-            case JpegTranscoderUtils.DEFAULT_JPEG_QUALITY /* 85 */:
+            case 85:
                 objArr[1] = "getArrayType";
                 break;
             case 87:
                 objArr[1] = "getEnumType";
                 break;
-            case SyslogConstants.LOG_FTP /* 88 */:
+            case 88:
                 objArr[1] = "getAnnotationType";
                 break;
         }
@@ -710,27 +705,27 @@ public abstract class KotlinBuiltIns {
             case 33:
             case 34:
             case 35:
-            case 36:
+            case EACTags.APPLICATION_EXPIRATION_DATE /* 36 */:
             case 37:
-            case 38:
-            case 39:
+            case EACTags.CARD_EFFECTIVE_DATE /* 38 */:
+            case EACTags.INTERCHANGE_CONTROL /* 39 */:
             case 40:
-            case 41:
-            case 42:
-            case 43:
-            case 44:
-            case 45:
+            case EACTags.INTERCHANGE_PROFILE /* 41 */:
+            case EACTags.CURRENCY_CODE /* 42 */:
+            case EACTags.DATE_OF_BIRTH /* 43 */:
+            case EACTags.CARDHOLDER_NATIONALITY /* 44 */:
+            case EACTags.LANGUAGE_PREFERENCES /* 45 */:
             case 46:
             case 48:
             case 49:
             case 50:
-            case 51:
-            case 52:
+            case EACTags.TRANSACTION_DATE /* 51 */:
+            case EACTags.CARD_SEQUENCE_NUMBER /* 52 */:
             case EACTags.SEX /* 53 */:
             case 55:
             case 56:
             case 57:
-            case 58:
+            case EACTags.DYNAMIC_INTERNAL_AUTHENTIFICATION /* 58 */:
             case EACTags.DYNAMIC_EXTERNAL_AUTHENTIFICATION /* 59 */:
             case 60:
             case 61:
@@ -739,15 +734,15 @@ public abstract class KotlinBuiltIns {
             case 64:
             case EACTags.ELEMENT_LIST /* 65 */:
             case EACTags.ADDRESS /* 66 */:
-            case 67:
+            case EACTags.CARDHOLDER_HANDWRITTEN_SIGNATURE /* 67 */:
             case EACTags.DISPLAY_IMAGE /* 69 */:
             case 70:
-            case 71:
+            case EACTags.MESSAGE_REFERENCE /* 71 */:
             case EACTags.DEPRECATED /* 75 */:
             case EACTags.HISTORICAL_BYTES /* 82 */:
-            case JpegTranscoderUtils.DEFAULT_JPEG_QUALITY /* 85 */:
+            case 85:
             case 87:
-            case SyslogConstants.LOG_FTP /* 88 */:
+            case 88:
                 break;
             case 9:
                 objArr[2] = "isBuiltIn";
@@ -767,13 +762,13 @@ public abstract class KotlinBuiltIns {
             case 17:
                 objArr[2] = "getPrimitiveArrayClassDescriptor";
                 break;
-            case 47:
+            case EACTags.PIN_USAGE_POLICY /* 47 */:
                 objArr[2] = "getBuiltInTypeByClassName";
                 break;
             case EACTags.CURRENCY_EXPONENT /* 54 */:
                 objArr[2] = "getPrimitiveKotlinType";
                 break;
-            case 68:
+            case EACTags.APPLICATION_IMAGE /* 68 */:
                 objArr[2] = "getArrayElementType";
                 break;
             case 72:
@@ -794,16 +789,16 @@ public abstract class KotlinBuiltIns {
                 objArr[2] = "getPrimitiveArrayType";
                 break;
             case 79:
-            case 80:
+            case EACTags.UNIFORM_RESOURCE_LOCATOR /* 80 */:
             case EACTags.ANSWER_TO_RESET /* 81 */:
             case 83:
-            case Currencies.BZD /* 84 */:
+            case 84:
                 objArr[2] = "getArrayType";
                 break;
             case 86:
                 objArr[2] = "getEnumType";
                 break;
-            case TsExtractor.TS_STREAM_TYPE_DVBSUBS /* 89 */:
+            case 89:
                 objArr[2] = "isArray";
                 break;
             case 90:
@@ -831,22 +826,22 @@ public abstract class KotlinBuiltIns {
             case 101:
                 objArr[2] = "isConstructedFromGivenClass";
                 break;
-            case 102:
+            case PublicKeyAlgorithmTags.EXPERIMENTAL_3 /* 102 */:
             case PublicKeyAlgorithmTags.EXPERIMENTAL_4 /* 103 */:
                 objArr[2] = "isTypeConstructorForGivenClass";
                 break;
-            case 104:
-            case 105:
+            case PublicKeyAlgorithmTags.EXPERIMENTAL_5 /* 104 */:
+            case PublicKeyAlgorithmTags.EXPERIMENTAL_6 /* 105 */:
                 objArr[2] = "classFqNameEquals";
                 break;
             case PublicKeyAlgorithmTags.EXPERIMENTAL_7 /* 106 */:
             case PublicKeyAlgorithmTags.EXPERIMENTAL_8 /* 107 */:
                 objArr[2] = "isNotNullConstructedFromGivenClass";
                 break;
-            case 108:
+            case PublicKeyAlgorithmTags.EXPERIMENTAL_9 /* 108 */:
                 objArr[2] = "isSpecialClassWithNoSupertypes";
                 break;
-            case 109:
+            case PublicKeyAlgorithmTags.EXPERIMENTAL_10 /* 109 */:
             case PublicKeyAlgorithmTags.EXPERIMENTAL_11 /* 110 */:
                 objArr[2] = "isAny";
                 break;
@@ -854,7 +849,7 @@ public abstract class KotlinBuiltIns {
             case 113:
                 objArr[2] = "isBoolean";
                 break;
-            case SyslogConstants.LOG_ALERT /* 112 */:
+            case 112:
                 objArr[2] = "isBooleanOrNullableBoolean";
                 break;
             case 114:
@@ -875,7 +870,7 @@ public abstract class KotlinBuiltIns {
             case 119:
                 objArr[2] = "isLong";
                 break;
-            case SyslogConstants.LOG_CLOCK /* 120 */:
+            case 120:
                 objArr[2] = "isLongOrNullableLong";
                 break;
             case 121:
@@ -887,10 +882,10 @@ public abstract class KotlinBuiltIns {
             case 123:
                 objArr[2] = "isFloatOrNullableFloat";
                 break;
-            case Currencies.CAD /* 124 */:
+            case 124:
                 objArr[2] = "isDouble";
                 break;
-            case ErrorLogHelper.MAX_PROPERTY_ITEM_LENGTH /* 125 */:
+            case 125:
                 objArr[2] = "isUByte";
                 break;
             case WebSocketProtocol.PAYLOAD_SHORT /* 126 */:
@@ -902,35 +897,35 @@ public abstract class KotlinBuiltIns {
             case 128:
                 objArr[2] = "isULong";
                 break;
-            case TsExtractor.TS_STREAM_TYPE_AC3 /* 129 */:
+            case 129:
                 objArr[2] = "isUByteArray";
                 break;
-            case TsExtractor.TS_STREAM_TYPE_HDMV_DTS /* 130 */:
+            case 130:
                 objArr[2] = "isUShortArray";
                 break;
             case 131:
                 objArr[2] = "isUIntArray";
                 break;
-            case Currencies.CVE /* 132 */:
+            case 132:
                 objArr[2] = "isULongArray";
                 break;
             case 133:
                 objArr[2] = "isUnsignedArrayType";
                 break;
-            case TsExtractor.TS_STREAM_TYPE_SPLICE_INFO /* 134 */:
+            case 134:
                 objArr[2] = "isDoubleOrNullableDouble";
                 break;
-            case TsExtractor.TS_STREAM_TYPE_E_AC3 /* 135 */:
+            case 135:
             case 136:
                 objArr[2] = "isConstructedFromGivenClassAndNotNullable";
                 break;
             case 137:
                 objArr[2] = "isNothing";
                 break;
-            case TsExtractor.TS_STREAM_TYPE_DTS /* 138 */:
+            case 138:
                 objArr[2] = "isNullableNothing";
                 break;
-            case TsExtractor.TS_STREAM_TYPE_DTS_UHD /* 139 */:
+            case 139:
                 objArr[2] = "isNothingOrNullableNothing";
                 break;
             case 140:
@@ -977,7 +972,7 @@ public abstract class KotlinBuiltIns {
             case 155:
                 objArr[2] = "isMapOrNullableMap";
                 break;
-            case Currencies.CNY /* 156 */:
+            case 156:
                 objArr[2] = "isIterableOrNullableIterable";
                 break;
             case 157:
@@ -1034,27 +1029,27 @@ public abstract class KotlinBuiltIns {
             case 33:
             case 34:
             case 35:
-            case 36:
+            case EACTags.APPLICATION_EXPIRATION_DATE /* 36 */:
             case 37:
-            case 38:
-            case 39:
+            case EACTags.CARD_EFFECTIVE_DATE /* 38 */:
+            case EACTags.INTERCHANGE_CONTROL /* 39 */:
             case 40:
-            case 41:
-            case 42:
-            case 43:
-            case 44:
-            case 45:
+            case EACTags.INTERCHANGE_PROFILE /* 41 */:
+            case EACTags.CURRENCY_CODE /* 42 */:
+            case EACTags.DATE_OF_BIRTH /* 43 */:
+            case EACTags.CARDHOLDER_NATIONALITY /* 44 */:
+            case EACTags.LANGUAGE_PREFERENCES /* 45 */:
             case 46:
             case 48:
             case 49:
             case 50:
-            case 51:
-            case 52:
+            case EACTags.TRANSACTION_DATE /* 51 */:
+            case EACTags.CARD_SEQUENCE_NUMBER /* 52 */:
             case EACTags.SEX /* 53 */:
             case 55:
             case 56:
             case 57:
-            case 58:
+            case EACTags.DYNAMIC_INTERNAL_AUTHENTIFICATION /* 58 */:
             case EACTags.DYNAMIC_EXTERNAL_AUTHENTIFICATION /* 59 */:
             case 60:
             case 61:
@@ -1063,15 +1058,15 @@ public abstract class KotlinBuiltIns {
             case 64:
             case EACTags.ELEMENT_LIST /* 65 */:
             case EACTags.ADDRESS /* 66 */:
-            case 67:
+            case EACTags.CARDHOLDER_HANDWRITTEN_SIGNATURE /* 67 */:
             case EACTags.DISPLAY_IMAGE /* 69 */:
             case 70:
-            case 71:
+            case EACTags.MESSAGE_REFERENCE /* 71 */:
             case EACTags.DEPRECATED /* 75 */:
             case EACTags.HISTORICAL_BYTES /* 82 */:
-            case JpegTranscoderUtils.DEFAULT_JPEG_QUALITY /* 85 */:
+            case 85:
             case 87:
-            case SyslogConstants.LOG_FTP /* 88 */:
+            case 88:
                 throw new IllegalStateException(str2);
             case 9:
             case 10:
@@ -1079,9 +1074,9 @@ public abstract class KotlinBuiltIns {
             case 14:
             case 16:
             case 17:
-            case 47:
+            case EACTags.PIN_USAGE_POLICY /* 47 */:
             case EACTags.CURRENCY_EXPONENT /* 54 */:
-            case 68:
+            case EACTags.APPLICATION_IMAGE /* 68 */:
             case 72:
             case 73:
             case EACTags.CERTIFICATION_AUTHORITY_PUBLIC_KEY /* 74 */:
@@ -1089,10 +1084,10 @@ public abstract class KotlinBuiltIns {
             case EACTags.INTEGRATED_CIRCUIT_MANUFACTURER_ID /* 77 */:
             case 78:
             case 79:
-            case 80:
+            case EACTags.UNIFORM_RESOURCE_LOCATOR /* 80 */:
             case EACTags.ANSWER_TO_RESET /* 81 */:
             case 83:
-            case Currencies.BZD /* 84 */:
+            case 84:
             case 86:
             default:
                 throw new IllegalArgumentException(str2);
@@ -1105,13 +1100,11 @@ public abstract class KotlinBuiltIns {
         }
         this.storageManager = storageManager;
         this.builtInPackagesImportedByDefault = storageManager.createLazyValue(new Function0() { // from class: kotlin.reflect.jvm.internal.impl.builtins.KotlinBuiltIns.1
-            @Override // kotlin.jvm.functions.Function0
             public Collection invoke() {
                 return Arrays.asList(KotlinBuiltIns.this.getBuiltInsModule().getPackage(StandardNames.BUILT_INS_PACKAGE_FQ_NAME), KotlinBuiltIns.this.getBuiltInsModule().getPackage(StandardNames.COLLECTIONS_PACKAGE_FQ_NAME), KotlinBuiltIns.this.getBuiltInsModule().getPackage(StandardNames.RANGES_PACKAGE_FQ_NAME), KotlinBuiltIns.this.getBuiltInsModule().getPackage(StandardNames.ANNOTATION_PACKAGE_FQ_NAME));
             }
         });
         this.primitives = storageManager.createLazyValue(new Function0() { // from class: kotlin.reflect.jvm.internal.impl.builtins.KotlinBuiltIns.2
-            @Override // kotlin.jvm.functions.Function0
             public Primitives invoke() {
                 EnumMap enumMap = new EnumMap(PrimitiveType.class);
                 HashMap map = new HashMap();
@@ -1127,16 +1120,15 @@ public abstract class KotlinBuiltIns {
             }
         });
         this.builtInClassesByName = storageManager.createMemoizedFunction(new Function1() { // from class: kotlin.reflect.jvm.internal.impl.builtins.KotlinBuiltIns.3
-            @Override // kotlin.jvm.functions.Function1
             public ClassDescriptor invoke(Name name) {
-                ClassifierDescriptor classifierDescriptorMo5741getContributedClassifier = KotlinBuiltIns.this.getBuiltInsPackageScope().mo5741getContributedClassifier(name, NoLookupLocation.FROM_BUILTINS);
-                if (classifierDescriptorMo5741getContributedClassifier == null) {
+                ClassifierDescriptor classifierDescriptorMo34getContributedClassifier = KotlinBuiltIns.this.getBuiltInsPackageScope().mo34getContributedClassifier(name, NoLookupLocation.FROM_BUILTINS);
+                if (classifierDescriptorMo34getContributedClassifier == null) {
                     throw new AssertionError("Built-in class " + StandardNames.BUILT_INS_PACKAGE_FQ_NAME.child(name) + " is not found");
                 }
-                if (!(classifierDescriptorMo5741getContributedClassifier instanceof ClassDescriptor)) {
-                    throw new AssertionError("Must be a class descriptor " + name + ", but was " + classifierDescriptorMo5741getContributedClassifier);
+                if (!(classifierDescriptorMo34getContributedClassifier instanceof ClassDescriptor)) {
+                    throw new AssertionError("Must be a class descriptor " + name + ", but was " + classifierDescriptorMo34getContributedClassifier);
                 }
-                return (ClassDescriptor) classifierDescriptorMo5741getContributedClassifier;
+                return (ClassDescriptor) classifierDescriptorMo34getContributedClassifier;
             }
         });
     }
@@ -1154,7 +1146,6 @@ public abstract class KotlinBuiltIns {
             $$$reportNull$$$0(1);
         }
         this.storageManager.compute(new Function0() { // from class: kotlin.reflect.jvm.internal.impl.builtins.KotlinBuiltIns.4
-            @Override // kotlin.jvm.functions.Function0
             public Void invoke() {
                 if (KotlinBuiltIns.this.builtInsModule != null) {
                     throw new AssertionError("Built-ins module is already set: " + KotlinBuiltIns.this.builtInsModule + " (attempting to reset to " + moduleDescriptorImpl + ")");
@@ -1236,7 +1227,6 @@ public abstract class KotlinBuiltIns {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @NotNull
     public ModuleDescriptorImpl getBuiltInsModule() {
         if (this.builtInsModule == null) {
@@ -1543,7 +1533,6 @@ public abstract class KotlinBuiltIns {
         return defaultType;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @NotNull
     public KotlinType getArrayElementType(@NotNull KotlinType kotlinType) {
         KotlinType elementTypeForUnsignedArray;
@@ -1582,18 +1571,17 @@ public abstract class KotlinBuiltIns {
         if (moduleDescriptor == null) {
             $$$reportNull$$$0(73);
         }
-        ClassifierDescriptor classifierDescriptorMo5739getDeclarationDescriptor = kotlinType.getConstructor().mo5739getDeclarationDescriptor();
-        if (classifierDescriptorMo5739getDeclarationDescriptor == null) {
+        ClassifierDescriptor classifierDescriptorMo32getDeclarationDescriptor = kotlinType.getConstructor().mo32getDeclarationDescriptor();
+        if (classifierDescriptorMo32getDeclarationDescriptor == null) {
             return null;
         }
         UnsignedTypes unsignedTypes = UnsignedTypes.INSTANCE;
-        if (!unsignedTypes.isShortNameOfUnsignedArray(classifierDescriptorMo5739getDeclarationDescriptor.getName()) || (classId = DescriptorUtilsKt.getClassId(classifierDescriptorMo5739getDeclarationDescriptor)) == null || (unsignedClassIdByArrayClassId = unsignedTypes.getUnsignedClassIdByArrayClassId(classId)) == null || (classDescriptorFindClassAcrossModuleDependencies = FindClassInModuleKt.findClassAcrossModuleDependencies(moduleDescriptor, unsignedClassIdByArrayClassId)) == null) {
+        if (!unsignedTypes.isShortNameOfUnsignedArray(classifierDescriptorMo32getDeclarationDescriptor.getName()) || (classId = DescriptorUtilsKt.getClassId(classifierDescriptorMo32getDeclarationDescriptor)) == null || (unsignedClassIdByArrayClassId = unsignedTypes.getUnsignedClassIdByArrayClassId(classId)) == null || (classDescriptorFindClassAcrossModuleDependencies = FindClassInModuleKt.findClassAcrossModuleDependencies(moduleDescriptor, unsignedClassIdByArrayClassId)) == null) {
             return null;
         }
         return classDescriptorFindClassAcrossModuleDependencies.getDefaultType();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @NotNull
     public SimpleType getPrimitiveArrayKotlinType(@NotNull PrimitiveType primitiveType) {
         if (primitiveType == null) {
@@ -1686,8 +1674,8 @@ public abstract class KotlinBuiltIns {
         if (kotlinType == null) {
             $$$reportNull$$$0(92);
         }
-        ClassifierDescriptor classifierDescriptorMo5739getDeclarationDescriptor = kotlinType.getConstructor().mo5739getDeclarationDescriptor();
-        return (classifierDescriptorMo5739getDeclarationDescriptor == null || getPrimitiveArrayType(classifierDescriptorMo5739getDeclarationDescriptor) == null) ? false : true;
+        ClassifierDescriptor classifierDescriptorMo32getDeclarationDescriptor = kotlinType.getConstructor().mo32getDeclarationDescriptor();
+        return (classifierDescriptorMo32getDeclarationDescriptor == null || getPrimitiveArrayType(classifierDescriptorMo32getDeclarationDescriptor) == null) ? false : true;
     }
 
     @Nullable
@@ -1695,11 +1683,11 @@ public abstract class KotlinBuiltIns {
         if (kotlinType == null) {
             $$$reportNull$$$0(93);
         }
-        ClassifierDescriptor classifierDescriptorMo5739getDeclarationDescriptor = kotlinType.getConstructor().mo5739getDeclarationDescriptor();
-        if (classifierDescriptorMo5739getDeclarationDescriptor == null) {
+        ClassifierDescriptor classifierDescriptorMo32getDeclarationDescriptor = kotlinType.getConstructor().mo32getDeclarationDescriptor();
+        if (classifierDescriptorMo32getDeclarationDescriptor == null) {
             return null;
         }
-        return getPrimitiveArrayType(classifierDescriptorMo5739getDeclarationDescriptor);
+        return getPrimitiveArrayType(classifierDescriptorMo32getDeclarationDescriptor);
     }
 
     public static boolean isPrimitiveType(@NotNull KotlinType kotlinType) {
@@ -1713,8 +1701,8 @@ public abstract class KotlinBuiltIns {
         if (kotlinType == null) {
             $$$reportNull$$$0(96);
         }
-        ClassifierDescriptor classifierDescriptorMo5739getDeclarationDescriptor = kotlinType.getConstructor().mo5739getDeclarationDescriptor();
-        return (classifierDescriptorMo5739getDeclarationDescriptor instanceof ClassDescriptor) && isPrimitiveClass((ClassDescriptor) classifierDescriptorMo5739getDeclarationDescriptor);
+        ClassifierDescriptor classifierDescriptorMo32getDeclarationDescriptor = kotlinType.getConstructor().mo32getDeclarationDescriptor();
+        return (classifierDescriptorMo32getDeclarationDescriptor instanceof ClassDescriptor) && isPrimitiveClass((ClassDescriptor) classifierDescriptorMo32getDeclarationDescriptor);
     }
 
     public static boolean isPrimitiveClass(@NotNull ClassDescriptor classDescriptor) {
@@ -1736,21 +1724,21 @@ public abstract class KotlinBuiltIns {
 
     public static boolean isTypeConstructorForGivenClass(@NotNull TypeConstructor typeConstructor, @NotNull FqNameUnsafe fqNameUnsafe) {
         if (typeConstructor == null) {
-            $$$reportNull$$$0(102);
+            $$$reportNull$$$0(PublicKeyAlgorithmTags.EXPERIMENTAL_3);
         }
         if (fqNameUnsafe == null) {
             $$$reportNull$$$0(PublicKeyAlgorithmTags.EXPERIMENTAL_4);
         }
-        ClassifierDescriptor classifierDescriptorMo5739getDeclarationDescriptor = typeConstructor.mo5739getDeclarationDescriptor();
-        return (classifierDescriptorMo5739getDeclarationDescriptor instanceof ClassDescriptor) && classFqNameEquals(classifierDescriptorMo5739getDeclarationDescriptor, fqNameUnsafe);
+        ClassifierDescriptor classifierDescriptorMo32getDeclarationDescriptor = typeConstructor.mo32getDeclarationDescriptor();
+        return (classifierDescriptorMo32getDeclarationDescriptor instanceof ClassDescriptor) && classFqNameEquals(classifierDescriptorMo32getDeclarationDescriptor, fqNameUnsafe);
     }
 
     private static boolean classFqNameEquals(ClassifierDescriptor classifierDescriptor, FqNameUnsafe fqNameUnsafe) {
         if (classifierDescriptor == null) {
-            $$$reportNull$$$0(104);
+            $$$reportNull$$$0(PublicKeyAlgorithmTags.EXPERIMENTAL_5);
         }
         if (fqNameUnsafe == null) {
-            $$$reportNull$$$0(105);
+            $$$reportNull$$$0(PublicKeyAlgorithmTags.EXPERIMENTAL_6);
         }
         return classifierDescriptor.getName().equals(fqNameUnsafe.shortName()) && fqNameUnsafe.equals(DescriptorUtils.getFqName(classifierDescriptor));
     }
@@ -1767,14 +1755,14 @@ public abstract class KotlinBuiltIns {
 
     public static boolean isSpecialClassWithNoSupertypes(@NotNull ClassDescriptor classDescriptor) {
         if (classDescriptor == null) {
-            $$$reportNull$$$0(108);
+            $$$reportNull$$$0(PublicKeyAlgorithmTags.EXPERIMENTAL_9);
         }
         return classFqNameEquals(classDescriptor, StandardNames.FqNames.any) || classFqNameEquals(classDescriptor, StandardNames.FqNames.nothing);
     }
 
     public static boolean isAny(@NotNull ClassDescriptor classDescriptor) {
         if (classDescriptor == null) {
-            $$$reportNull$$$0(109);
+            $$$reportNull$$$0(PublicKeyAlgorithmTags.EXPERIMENTAL_10);
         }
         return classFqNameEquals(classDescriptor, StandardNames.FqNames.any);
     }
@@ -1788,14 +1776,14 @@ public abstract class KotlinBuiltIns {
 
     public static boolean isUByteArray(@NotNull KotlinType kotlinType) {
         if (kotlinType == null) {
-            $$$reportNull$$$0(TsExtractor.TS_STREAM_TYPE_AC3);
+            $$$reportNull$$$0(129);
         }
         return isConstructedFromGivenClassAndNotNullable(kotlinType, StandardNames.FqNames.uByteArrayFqName.toUnsafe());
     }
 
     public static boolean isUShortArray(@NotNull KotlinType kotlinType) {
         if (kotlinType == null) {
-            $$$reportNull$$$0(TsExtractor.TS_STREAM_TYPE_HDMV_DTS);
+            $$$reportNull$$$0(130);
         }
         return isConstructedFromGivenClassAndNotNullable(kotlinType, StandardNames.FqNames.uShortArrayFqName.toUnsafe());
     }
@@ -1809,7 +1797,7 @@ public abstract class KotlinBuiltIns {
 
     public static boolean isULongArray(@NotNull KotlinType kotlinType) {
         if (kotlinType == null) {
-            $$$reportNull$$$0(Currencies.CVE);
+            $$$reportNull$$$0(132);
         }
         return isConstructedFromGivenClassAndNotNullable(kotlinType, StandardNames.FqNames.uLongArrayFqName.toUnsafe());
     }
@@ -1823,7 +1811,7 @@ public abstract class KotlinBuiltIns {
 
     private static boolean isConstructedFromGivenClassAndNotNullable(KotlinType kotlinType, FqNameUnsafe fqNameUnsafe) {
         if (kotlinType == null) {
-            $$$reportNull$$$0(TsExtractor.TS_STREAM_TYPE_E_AC3);
+            $$$reportNull$$$0(135);
         }
         if (fqNameUnsafe == null) {
             $$$reportNull$$$0(136);
@@ -1840,7 +1828,7 @@ public abstract class KotlinBuiltIns {
 
     public static boolean isNothingOrNullableNothing(@NotNull KotlinType kotlinType) {
         if (kotlinType == null) {
-            $$$reportNull$$$0(TsExtractor.TS_STREAM_TYPE_DTS_UHD);
+            $$$reportNull$$$0(139);
         }
         return isConstructedFromGivenClass(kotlinType, StandardNames.FqNames.nothing);
     }

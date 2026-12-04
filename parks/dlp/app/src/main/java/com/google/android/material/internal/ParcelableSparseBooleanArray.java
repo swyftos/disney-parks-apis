@@ -6,7 +6,7 @@ import android.util.SparseBooleanArray;
 import androidx.annotation.NonNull;
 import androidx.annotation.RestrictTo;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class ParcelableSparseBooleanArray extends SparseBooleanArray implements Parcelable {
     public static final Parcelable.Creator<ParcelableSparseBooleanArray> CREATOR = new Parcelable.Creator() { // from class: com.google.android.material.internal.ParcelableSparseBooleanArray.1

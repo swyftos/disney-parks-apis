@@ -1,6 +1,5 @@
 package org.bouncycastle.jcajce.provider.digest;
 
-import com.contentsquare.android.api.Currencies;
 import org.bouncycastle.crypto.CipherKeyGenerator;
 import org.bouncycastle.crypto.digests.RIPEMD320Digest;
 import org.bouncycastle.crypto.macs.HMac;
@@ -8,7 +7,7 @@ import org.bouncycastle.jcajce.provider.config.ConfigurableProvider;
 import org.bouncycastle.jcajce.provider.symmetric.util.BaseKeyGenerator;
 import org.bouncycastle.jcajce.provider.symmetric.util.BaseMac;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class RIPEMD320 {
 
     public static class Digest extends BCMessageDigest implements Cloneable {
@@ -32,7 +31,7 @@ public class RIPEMD320 {
 
     public static class KeyGenerator extends BaseKeyGenerator {
         public KeyGenerator() {
-            super("HMACRIPEMD320", Currencies.GTQ, new CipherKeyGenerator());
+            super("HMACRIPEMD320", 320, new CipherKeyGenerator());
         }
     }
 

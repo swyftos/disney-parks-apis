@@ -14,7 +14,7 @@ import com.urbanairship.push.PushMessage;
 import com.urbanairship.util.NotificationIdGenerator;
 import com.urbanairship.util.UAStringUtil;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class AirshipNotificationProvider implements NotificationProvider {
     public static final String DEFAULT_AIRSHIP_NOTIFICATION_ICON = "ua_default_ic_notification";
     public static final int TAG_NOTIFICATION_ID = 100;

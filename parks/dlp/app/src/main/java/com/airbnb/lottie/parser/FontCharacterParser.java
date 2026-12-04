@@ -5,16 +5,14 @@ import com.airbnb.lottie.model.FontCharacter;
 import com.airbnb.lottie.model.content.ShapeGroup;
 import com.airbnb.lottie.parser.moshi.JsonReader;
 import com.contentsquare.android.core.system.DeviceInfo;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
-import java.io.IOException;
 import java.util.ArrayList;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 abstract class FontCharacterParser {
-    private static final JsonReader.Options NAMES = JsonReader.Options.m434of("ch", TCEventPropertiesNames.TCP_SIZE, DeviceInfo.WIDTH, "style", "fFamily", "data");
-    private static final JsonReader.Options DATA_NAMES = JsonReader.Options.m434of("shapes");
+    private static final JsonReader.Options NAMES = JsonReader.Options.of("ch", "size", DeviceInfo.WIDTH, "style", "fFamily", "data");
+    private static final JsonReader.Options DATA_NAMES = JsonReader.Options.of("shapes");
 
-    static FontCharacter parse(JsonReader jsonReader, LottieComposition lottieComposition) throws IOException {
+    static FontCharacter parse(JsonReader jsonReader, LottieComposition lottieComposition) {
         ArrayList arrayList = new ArrayList();
         jsonReader.beginObject();
         double dNextDouble = 0.0d;

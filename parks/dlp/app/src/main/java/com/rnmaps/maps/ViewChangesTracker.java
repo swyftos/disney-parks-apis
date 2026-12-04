@@ -4,7 +4,7 @@ import android.os.Handler;
 import android.os.Looper;
 import java.util.LinkedList;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ViewChangesTracker {
     private static ViewChangesTracker instance;
     private final LinkedList markers = new LinkedList();

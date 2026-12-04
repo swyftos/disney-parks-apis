@@ -1,7 +1,6 @@
 package com.facebook.cache.disk;
 
 import android.content.Context;
-import ch.qos.logback.core.rolling.SizeBasedTriggeringPolicy;
 import com.facebook.cache.common.CacheErrorLogger;
 import com.facebook.cache.common.CacheEventListener;
 import com.facebook.cache.common.NoOpCacheErrorLogger;
@@ -15,7 +14,7 @@ import com.facebook.infer.annotation.Nullsafe;
 import java.io.File;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class DiskCacheConfig {
     private final String mBaseDirectoryName;
@@ -147,7 +146,7 @@ public class DiskCacheConfig {
             this.mVersion = 1;
             this.mBaseDirectoryName = "image_cache";
             this.mMaxCacheSize = 41943040L;
-            this.mMaxCacheSizeOnLowDiskSpace = SizeBasedTriggeringPolicy.DEFAULT_MAX_FILE_SIZE;
+            this.mMaxCacheSizeOnLowDiskSpace = 10485760L;
             this.mMaxCacheSizeOnVeryLowDiskSpace = 2097152L;
             this.mEntryEvictionComparatorSupplier = new DefaultEntryEvictionComparatorSupplier();
             this.mContext = context;
@@ -164,7 +163,7 @@ public class DiskCacheConfig {
         }
 
         public Builder setBaseDirectoryPath(File file) {
-            this.mBaseDirectoryPathSupplier = Suppliers.m1270of(file);
+            this.mBaseDirectoryPathSupplier = Suppliers.of(file);
             return this;
         }
 

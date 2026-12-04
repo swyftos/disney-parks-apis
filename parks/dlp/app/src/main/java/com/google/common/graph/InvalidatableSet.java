@@ -5,14 +5,13 @@ import com.google.common.base.Supplier;
 import com.google.common.collect.ForwardingSet;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class InvalidatableSet extends ForwardingSet {
     private final Set delegate;
     private final Supplier errorMessage;
     private final Supplier validator;
 
-    /* JADX INFO: renamed from: of */
-    public static final InvalidatableSet m1632of(Set set, Supplier supplier, Supplier supplier2) {
+    public static final InvalidatableSet of(Set set, Supplier supplier, Supplier supplier2) {
         return new InvalidatableSet((Set) Preconditions.checkNotNull(set), (Supplier) Preconditions.checkNotNull(supplier), (Supplier) Preconditions.checkNotNull(supplier2));
     }
 

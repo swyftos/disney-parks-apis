@@ -6,10 +6,9 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import com.facebook.react.bridge.ReactContext;
 import com.facebook.react.bridge.ReadableArray;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.HashMap;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @SuppressLint({"ViewConstructor"})
 class FeMergeView extends FilterPrimitiveView {
     private ReadableArray mNodes;
@@ -32,7 +31,7 @@ class FeMergeView extends FilterPrimitiveView {
             String string = this.mNodes.getString(i);
             Bitmap bitmap2 = string.isEmpty() ? bitmap : map.get(string);
             if (bitmap2 != null) {
-                canvas.drawBitmap(bitmap2, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, new Paint());
+                canvas.drawBitmap(bitmap2, 0.0f, 0.0f, new Paint());
             }
         }
         return bitmapCreateBitmap;

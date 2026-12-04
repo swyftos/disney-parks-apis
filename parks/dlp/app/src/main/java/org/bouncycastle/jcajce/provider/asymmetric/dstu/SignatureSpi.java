@@ -1,6 +1,5 @@
 package org.bouncycastle.jcajce.provider.asymmetric.dstu;
 
-import com.google.common.base.Ascii;
 import java.math.BigInteger;
 import java.security.AlgorithmParameters;
 import java.security.InvalidKeyException;
@@ -12,8 +11,8 @@ import java.security.spec.AlgorithmParameterSpec;
 import org.bouncycastle.asn1.ASN1OctetString;
 import org.bouncycastle.asn1.ASN1Primitive;
 import org.bouncycastle.asn1.DEROctetString;
-import org.bouncycastle.asn1.p171ua.DSTU4145Params;
 import org.bouncycastle.asn1.pkcs.PKCSObjectIdentifiers;
+import org.bouncycastle.asn1.ua.DSTU4145Params;
 import org.bouncycastle.asn1.x509.X509ObjectIdentifiers;
 import org.bouncycastle.crypto.CipherParameters;
 import org.bouncycastle.crypto.DSAExt;
@@ -25,7 +24,7 @@ import org.bouncycastle.crypto.signers.DSTU4145Signer;
 import org.bouncycastle.jcajce.provider.asymmetric.util.ECUtil;
 import org.bouncycastle.jce.interfaces.ECKey;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class SignatureSpi extends java.security.SignatureSpi implements PKCSObjectIdentifiers, X509ObjectIdentifiers {
     private Digest digest;
     private DSAExt signer = new DSTU4145Signer();
@@ -133,7 +132,7 @@ public class SignatureSpi extends java.security.SignatureSpi implements PKCSObje
         for (int i = 0; i < bArr.length; i++) {
             int i2 = i * 2;
             bArr2[i2] = (byte) ((bArr[i] >> 4) & 15);
-            bArr2[i2 + 1] = (byte) (bArr[i] & Ascii.f3531SI);
+            bArr2[i2 + 1] = (byte) (bArr[i] & 15);
         }
         return bArr2;
     }

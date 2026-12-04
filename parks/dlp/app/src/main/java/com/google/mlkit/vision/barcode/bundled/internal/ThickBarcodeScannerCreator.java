@@ -9,11 +9,10 @@ import com.google.android.gms.internal.mlkit_vision_barcode_bundled.zzba;
 import com.google.android.gms.internal.mlkit_vision_barcode_bundled.zzbn;
 import com.google.android.gms.internal.mlkit_vision_barcode_bundled.zzbp;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @KeepForSdk
 @DynamiteApi
 public class ThickBarcodeScannerCreator extends zzbp {
-    @Override // com.google.android.gms.internal.mlkit_vision_barcode_bundled.zzbq
     public zzbn newBarcodeScanner(IObjectWrapper iObjectWrapper, zzba zzbaVar) {
         return new zza((Context) ObjectWrapper.unwrap(iObjectWrapper), zzbaVar);
     }

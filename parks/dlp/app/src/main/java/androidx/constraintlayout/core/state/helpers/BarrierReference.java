@@ -6,7 +6,7 @@ import androidx.constraintlayout.core.state.State;
 import androidx.constraintlayout.core.widgets.Barrier;
 import androidx.constraintlayout.core.widgets.HelperWidget;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class BarrierReference extends HelperReference {
     private Barrier mBarrierWidget;
     private State.Direction mDirection;
@@ -43,7 +43,7 @@ public class BarrierReference extends HelperReference {
     @Override // androidx.constraintlayout.core.state.HelperReference, androidx.constraintlayout.core.state.ConstraintReference, androidx.constraintlayout.core.state.Reference
     public void apply() {
         getHelperWidget();
-        int i = C03751.$SwitchMap$androidx$constraintlayout$core$state$State$Direction[this.mDirection.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$androidx$constraintlayout$core$state$State$Direction[this.mDirection.ordinal()];
         int i2 = 3;
         if (i == 3 || i == 4) {
             i2 = 1;
@@ -56,8 +56,8 @@ public class BarrierReference extends HelperReference {
         this.mBarrierWidget.setMargin(this.mMargin);
     }
 
-    /* JADX INFO: renamed from: androidx.constraintlayout.core.state.helpers.BarrierReference$1 */
-    static /* synthetic */ class C03751 {
+    /* JADX INFO: renamed from: androidx.constraintlayout.core.state.helpers.BarrierReference$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$androidx$constraintlayout$core$state$State$Direction;
 
         static {

@@ -1,12 +1,11 @@
 package com.google.android.gms.internal.mlkit_vision_barcode;
 
-import com.disney.p026id.android.OneIDRecoveryContext;
+import com.disney.id.android.OneIDRecoveryContext;
 import com.google.firebase.encoders.FieldDescriptor;
 import com.google.firebase.encoders.ObjectEncoder;
 import com.google.firebase.encoders.ObjectEncoderContext;
-import java.io.IOException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzoe implements ObjectEncoder {
     static final zzoe zza = new zzoe();
     private static final FieldDescriptor zzb;
@@ -46,8 +45,7 @@ final class zzoe implements ObjectEncoder {
     private zzoe() {
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoder
-    public final /* bridge */ /* synthetic */ void encode(Object obj, Object obj2) throws IOException {
+    public final /* bridge */ /* synthetic */ void encode(Object obj, Object obj2) {
         zzut zzutVar = (zzut) obj;
         ObjectEncoderContext objectEncoderContext = (ObjectEncoderContext) obj2;
         objectEncoderContext.add(zzb, zzutVar.zze());

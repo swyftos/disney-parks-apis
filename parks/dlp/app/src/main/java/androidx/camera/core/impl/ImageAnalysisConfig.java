@@ -7,7 +7,7 @@ import androidx.camera.core.ImageAnalysis;
 import androidx.camera.core.ImageReaderProxyProvider;
 import androidx.camera.core.internal.ThreadConfig;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class ImageAnalysisConfig implements UseCaseConfig<ImageAnalysis>, ImageOutputConfig, ThreadConfig {
     private final OptionsBundle mConfig;
     public static final Config.Option<Integer> OPTION_BACKPRESSURE_STRATEGY = Config.Option.create("camerax.core.imageAnalysis.backpressureStrategy", ImageAnalysis.BackpressureStrategy.class);

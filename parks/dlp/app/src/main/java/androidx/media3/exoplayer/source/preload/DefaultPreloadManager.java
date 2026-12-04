@@ -1,7 +1,7 @@
 package androidx.media3.exoplayer.source.preload;
 
 import android.os.Looper;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
@@ -18,7 +18,7 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.Comparator;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class DefaultPreloadManager extends BasePreloadManager<Integer> {
     private final PreloadMediaSource.Factory preloadMediaSourceFactory;
@@ -43,7 +43,7 @@ public final class DefaultPreloadManager extends BasePreloadManager<Integer> {
         }
 
         public Status(int i) {
-            this(i, C0740C.TIME_UNSET);
+            this(i, C.TIME_UNSET);
         }
 
         @Override // androidx.media3.exoplayer.source.preload.TargetPreloadStatusControl.PreloadStatus
@@ -113,7 +113,6 @@ public final class DefaultPreloadManager extends BasePreloadManager<Integer> {
         @Override // androidx.media3.exoplayer.source.preload.PreloadMediaSource.PreloadControl
         public boolean onSourcePrepared(PreloadMediaSource preloadMediaSource) {
             return continueOrCompletePreloading(preloadMediaSource, new Predicate() { // from class: androidx.media3.exoplayer.source.preload.DefaultPreloadManager$SourcePreloadControl$$ExternalSyntheticLambda1
-                @Override // com.google.common.base.Predicate
                 public final boolean apply(Object obj) {
                     return DefaultPreloadManager.SourcePreloadControl.lambda$onSourcePrepared$0((DefaultPreloadManager.Status) obj);
                 }
@@ -128,7 +127,6 @@ public final class DefaultPreloadManager extends BasePreloadManager<Integer> {
         @Override // androidx.media3.exoplayer.source.preload.PreloadMediaSource.PreloadControl
         public boolean onTracksSelected(PreloadMediaSource preloadMediaSource) {
             return continueOrCompletePreloading(preloadMediaSource, new Predicate() { // from class: androidx.media3.exoplayer.source.preload.DefaultPreloadManager$SourcePreloadControl$$ExternalSyntheticLambda0
-                @Override // com.google.common.base.Predicate
                 public final boolean apply(Object obj) {
                     return DefaultPreloadManager.SourcePreloadControl.lambda$onTracksSelected$1((DefaultPreloadManager.Status) obj);
                 }
@@ -143,7 +141,6 @@ public final class DefaultPreloadManager extends BasePreloadManager<Integer> {
         @Override // androidx.media3.exoplayer.source.preload.PreloadMediaSource.PreloadControl
         public boolean onContinueLoadingRequested(PreloadMediaSource preloadMediaSource, final long j) {
             return continueOrCompletePreloading(preloadMediaSource, new Predicate() { // from class: androidx.media3.exoplayer.source.preload.DefaultPreloadManager$SourcePreloadControl$$ExternalSyntheticLambda2
-                @Override // com.google.common.base.Predicate
                 public final boolean apply(Object obj) {
                     return DefaultPreloadManager.SourcePreloadControl.lambda$onContinueLoadingRequested$2(j, (DefaultPreloadManager.Status) obj);
                 }

@@ -21,14 +21,10 @@ import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.BigIntegers;
 import org.bouncycastle.util.Pack;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class IESEngine {
-
-    /* JADX INFO: renamed from: IV */
-    private byte[] f4373IV;
-
-    /* JADX INFO: renamed from: V */
-    byte[] f4374V;
+    private byte[] IV;
+    byte[] V;
     BasicAgreement agree;
     BufferedBlockCipher cipher;
     boolean forEncryption;
@@ -61,18 +57,18 @@ public class IESEngine {
         byte[] bArr2;
         byte[] bArr3;
         int iProcessBytes;
-        if (i2 < this.f4374V.length + this.mac.getMacSize()) {
+        if (i2 < this.V.length + this.mac.getMacSize()) {
             throw new InvalidCipherTextException("Length of input must be greater than the MAC and V combined");
         }
         if (this.cipher == null) {
-            int length = (i2 - this.f4374V.length) - this.mac.getMacSize();
+            int length = (i2 - this.V.length) - this.mac.getMacSize();
             byte[] bArr4 = new byte[length];
             int macKeySize = this.param.getMacKeySize() / 8;
             bArr2 = new byte[macKeySize];
             int i3 = length + macKeySize;
             byte[] bArr5 = new byte[i3];
             this.kdf.generateBytes(bArr5, 0, i3);
-            if (this.f4374V.length != 0) {
+            if (this.V.length != 0) {
                 System.arraycopy(bArr5, 0, bArr2, 0, macKeySize);
                 System.arraycopy(bArr5, macKeySize, bArr4, 0, length);
             } else {
@@ -81,7 +77,7 @@ public class IESEngine {
             }
             bArr3 = new byte[length];
             for (int i4 = 0; i4 != length; i4++) {
-                bArr3[i4] = (byte) (bArr[(this.f4374V.length + i) + i4] ^ bArr4[i4]);
+                bArr3[i4] = (byte) (bArr[(this.V.length + i) + i4] ^ bArr4[i4]);
             }
             iProcessBytes = 0;
         } else {
@@ -95,30 +91,30 @@ public class IESEngine {
             System.arraycopy(bArr7, 0, bArr6, 0, cipherKeySize);
             System.arraycopy(bArr7, cipherKeySize, bArr2, 0, macKeySize2);
             CipherParameters keyParameter = new KeyParameter(bArr6);
-            byte[] bArr8 = this.f4373IV;
+            byte[] bArr8 = this.IV;
             if (bArr8 != null) {
                 keyParameter = new ParametersWithIV(keyParameter, bArr8);
             }
             this.cipher.init(false, keyParameter);
-            bArr3 = new byte[this.cipher.getOutputSize((i2 - this.f4374V.length) - this.mac.getMacSize())];
+            bArr3 = new byte[this.cipher.getOutputSize((i2 - this.V.length) - this.mac.getMacSize())];
             BufferedBlockCipher bufferedBlockCipher = this.cipher;
-            byte[] bArr9 = this.f4374V;
+            byte[] bArr9 = this.V;
             iProcessBytes = bufferedBlockCipher.processBytes(bArr, i + bArr9.length, (i2 - bArr9.length) - this.mac.getMacSize(), bArr3, 0);
         }
         byte[] encodingV = this.param.getEncodingV();
-        byte[] lengthTag = this.f4374V.length != 0 ? getLengthTag(encodingV) : null;
+        byte[] lengthTag = this.V.length != 0 ? getLengthTag(encodingV) : null;
         int i6 = i + i2;
         byte[] bArrCopyOfRange = Arrays.copyOfRange(bArr, i6 - this.mac.getMacSize(), i6);
         int length2 = bArrCopyOfRange.length;
         byte[] bArr10 = new byte[length2];
         this.mac.init(new KeyParameter(bArr2));
         Mac mac = this.mac;
-        byte[] bArr11 = this.f4374V;
+        byte[] bArr11 = this.V;
         mac.update(bArr, i + bArr11.length, (i2 - bArr11.length) - length2);
         if (encodingV != null) {
             this.mac.update(encodingV, 0, encodingV.length);
         }
-        if (this.f4374V.length != 0) {
+        if (this.V.length != 0) {
             this.mac.update(lengthTag, 0, lengthTag.length);
         }
         this.mac.doFinal(bArr10, 0);
@@ -141,7 +137,7 @@ public class IESEngine {
             int i3 = i2 + macKeySize;
             byte[] bArr5 = new byte[i3];
             this.kdf.generateBytes(bArr5, 0, i3);
-            if (this.f4374V.length != 0) {
+            if (this.V.length != 0) {
                 System.arraycopy(bArr5, 0, bArr3, 0, macKeySize);
                 System.arraycopy(bArr5, macKeySize, bArr4, 0, i2);
             } else {
@@ -162,9 +158,9 @@ public class IESEngine {
             this.kdf.generateBytes(bArr8, 0, i5);
             System.arraycopy(bArr8, 0, bArr6, 0, cipherKeySize);
             System.arraycopy(bArr8, cipherKeySize, bArr7, 0, macKeySize2);
-            if (this.f4373IV != null) {
+            if (this.IV != null) {
                 bufferedBlockCipher = this.cipher;
-                keyParameter = new ParametersWithIV(new KeyParameter(bArr6), this.f4373IV);
+                keyParameter = new ParametersWithIV(new KeyParameter(bArr6), this.IV);
             } else {
                 bufferedBlockCipher = this.cipher;
                 keyParameter = new KeyParameter(bArr6);
@@ -176,7 +172,7 @@ public class IESEngine {
             bArr3 = bArr7;
         }
         byte[] encodingV = this.param.getEncodingV();
-        byte[] lengthTag = this.f4374V.length != 0 ? getLengthTag(encodingV) : null;
+        byte[] lengthTag = this.V.length != 0 ? getLengthTag(encodingV) : null;
         int macSize = this.mac.getMacSize();
         byte[] bArr9 = new byte[macSize];
         this.mac.init(new KeyParameter(bArr3));
@@ -184,25 +180,25 @@ public class IESEngine {
         if (encodingV != null) {
             this.mac.update(encodingV, 0, encodingV.length);
         }
-        if (this.f4374V.length != 0) {
+        if (this.V.length != 0) {
             this.mac.update(lengthTag, 0, lengthTag.length);
         }
         this.mac.doFinal(bArr9, 0);
-        byte[] bArr10 = this.f4374V;
+        byte[] bArr10 = this.V;
         byte[] bArr11 = new byte[bArr10.length + i2 + macSize];
         System.arraycopy(bArr10, 0, bArr11, 0, bArr10.length);
-        System.arraycopy(bArr2, 0, bArr11, this.f4374V.length, i2);
-        System.arraycopy(bArr9, 0, bArr11, this.f4374V.length + i2, macSize);
+        System.arraycopy(bArr2, 0, bArr11, this.V.length, i2);
+        System.arraycopy(bArr9, 0, bArr11, this.V.length + i2, macSize);
         return bArr11;
     }
 
     private void extractParams(CipherParameters cipherParameters) {
         if (cipherParameters instanceof ParametersWithIV) {
             ParametersWithIV parametersWithIV = (ParametersWithIV) cipherParameters;
-            this.f4373IV = parametersWithIV.getIV();
+            this.IV = parametersWithIV.getIV();
             cipherParameters = parametersWithIV.getParameters();
         } else {
-            this.f4373IV = null;
+            this.IV = null;
         }
         this.param = (IESParameters) cipherParameters;
     }
@@ -241,7 +237,7 @@ public class IESEngine {
         this.forEncryption = z;
         this.privParam = cipherParameters;
         this.pubParam = cipherParameters2;
-        this.f4374V = new byte[0];
+        this.V = new byte[0];
         extractParams(cipherParameters3);
     }
 
@@ -251,13 +247,13 @@ public class IESEngine {
             if (ephemeralKeyPairGenerator != null) {
                 EphemeralKeyPair ephemeralKeyPairGenerate = ephemeralKeyPairGenerator.generate();
                 this.privParam = ephemeralKeyPairGenerate.getKeyPair().getPrivate();
-                this.f4374V = ephemeralKeyPairGenerate.getEncodedPublicKey();
+                this.V = ephemeralKeyPairGenerate.getEncodedPublicKey();
             }
         } else if (this.keyParser != null) {
             ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(bArr, i, i2);
             try {
                 this.pubParam = this.keyParser.readKey(byteArrayInputStream);
-                this.f4374V = Arrays.copyOfRange(bArr, i, (i2 - byteArrayInputStream.available()) + i);
+                this.V = Arrays.copyOfRange(bArr, i, (i2 - byteArrayInputStream.available()) + i);
             } catch (IOException e) {
                 throw new InvalidCipherTextException("unable to recover ephemeral public key: " + e.getMessage(), e);
             } catch (IllegalArgumentException e2) {
@@ -266,7 +262,7 @@ public class IESEngine {
         }
         this.agree.init(this.privParam);
         byte[] bArrAsUnsignedByteArray = BigIntegers.asUnsignedByteArray(this.agree.getFieldSize(), this.agree.calculateAgreement(this.pubParam));
-        byte[] bArr2 = this.f4374V;
+        byte[] bArr2 = this.V;
         if (bArr2.length != 0) {
             byte[] bArrConcatenate = Arrays.concatenate(bArr2, bArrAsUnsignedByteArray);
             Arrays.fill(bArrAsUnsignedByteArray, (byte) 0);

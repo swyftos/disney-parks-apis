@@ -1,11 +1,9 @@
 package com.facebook.common.internal;
 
 import com.facebook.infer.annotation.Nullsafe;
-import com.urbanairship.json.matchers.ArrayContainsMatcher;
 import javax.annotation.Nullable;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public final class Preconditions {
     public static void checkArgument(@Nullable Boolean bool) {
@@ -64,7 +62,7 @@ public final class Preconditions {
     }
 
     public static int checkElementIndex(int i, int i2) {
-        return checkElementIndex(i, i2, ArrayContainsMatcher.INDEX_KEY);
+        return checkElementIndex(i, i2, "index");
     }
 
     public static int checkElementIndex(int i, int i2, @Nullable String str) {
@@ -85,7 +83,7 @@ public final class Preconditions {
     }
 
     public static int checkPositionIndex(int i, int i2) {
-        return checkPositionIndex(i, i2, ArrayContainsMatcher.INDEX_KEY);
+        return checkPositionIndex(i, i2, "index");
     }
 
     public static int checkPositionIndex(int i, int i2, @Nullable String str) {
@@ -141,7 +139,7 @@ public final class Preconditions {
                 sb.append(", ");
                 sb.append(objArr[i3]);
             }
-            sb.append(AbstractJsonLexerKt.END_LIST);
+            sb.append(']');
         }
         return sb.toString();
     }

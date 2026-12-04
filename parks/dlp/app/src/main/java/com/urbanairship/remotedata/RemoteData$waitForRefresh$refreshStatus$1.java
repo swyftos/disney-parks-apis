@@ -10,7 +10,7 @@ import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.flow.FlowKt;
 import kotlinx.coroutines.flow.StateFlow;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class RemoteData$waitForRefresh$refreshStatus$1 extends SuspendLambda implements Function2 {
     final /* synthetic */ StateFlow $flow;
     final /* synthetic */ Function2 $predicate;

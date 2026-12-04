@@ -1,13 +1,14 @@
 package com.facebook.imagepipeline.producers;
 
+import com.disney.id.android.tracker.OneIDTrackerEvent;
 import java.util.Map;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
-@Metadata(m1835d1 = {"\u0000>\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0010$\n\u0002\b\u0002\n\u0002\u0010\u0003\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0002\b\u0016\u0018\u00002\u00020\u0001B\u001b\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0001¢\u0006\u0004\b\u0005\u0010\u0006J\u001a\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u0010H\u0016J$\u0010\u0011\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u00102\b\u0010\u0012\u001a\u0004\u0018\u00010\u0010H\u0016J4\u0010\u0013\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u00102\u0018\u0010\u0014\u001a\u0014\u0012\u0006\u0012\u0004\u0018\u00010\u0010\u0012\u0006\u0012\u0004\u0018\u00010\u0010\u0018\u00010\u0015H\u0016J>\u0010\u0016\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u00102\b\u0010\u0017\u001a\u0004\u0018\u00010\u00182\u0018\u0010\u0014\u001a\u0014\u0012\u0006\u0012\u0004\u0018\u00010\u0010\u0012\u0006\u0012\u0004\u0018\u00010\u0010\u0018\u00010\u0015H\u0016J4\u0010\u0019\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u00102\u0018\u0010\u0014\u001a\u0014\u0012\u0006\u0012\u0004\u0018\u00010\u0010\u0012\u0006\u0012\u0004\u0018\u00010\u0010\u0018\u00010\u0015H\u0016J\"\u0010\u001a\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u00102\u0006\u0010\u001b\u001a\u00020\u001cH\u0016J\u001a\u0010\u001d\u001a\u00020\u001c2\u0006\u0010\r\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u0010H\u0016R\u0013\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0001¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\n¨\u0006\u001e"}, m1836d2 = {"Lcom/facebook/imagepipeline/producers/InternalProducerListener;", "Lcom/facebook/imagepipeline/producers/ProducerListener2;", "producerListener", "Lcom/facebook/imagepipeline/producers/ProducerListener;", "producerListener2", "<init>", "(Lcom/facebook/imagepipeline/producers/ProducerListener;Lcom/facebook/imagepipeline/producers/ProducerListener2;)V", "getProducerListener", "()Lcom/facebook/imagepipeline/producers/ProducerListener;", "getProducerListener2", "()Lcom/facebook/imagepipeline/producers/ProducerListener2;", "onProducerStart", "", "context", "Lcom/facebook/imagepipeline/producers/ProducerContext;", "producerName", "", "onProducerEvent", "eventName", "onProducerFinishWithSuccess", "extraMap", "", "onProducerFinishWithFailure", "t", "", "onProducerFinishWithCancellation", "onUltimateProducerReached", "successful", "", "requiresExtraMap", "imagepipeline_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
+@Metadata(d1 = {"\u0000>\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0010$\n\u0002\b\u0002\n\u0002\u0010\u0003\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0002\b\u0016\u0018\u00002\u00020\u0001B\u001b\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0001¢\u0006\u0004\b\u0005\u0010\u0006J\u001a\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u0010H\u0016J$\u0010\u0011\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u00102\b\u0010\u0012\u001a\u0004\u0018\u00010\u0010H\u0016J4\u0010\u0013\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u00102\u0018\u0010\u0014\u001a\u0014\u0012\u0006\u0012\u0004\u0018\u00010\u0010\u0012\u0006\u0012\u0004\u0018\u00010\u0010\u0018\u00010\u0015H\u0016J>\u0010\u0016\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u00102\b\u0010\u0017\u001a\u0004\u0018\u00010\u00182\u0018\u0010\u0014\u001a\u0014\u0012\u0006\u0012\u0004\u0018\u00010\u0010\u0012\u0006\u0012\u0004\u0018\u00010\u0010\u0018\u00010\u0015H\u0016J4\u0010\u0019\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u00102\u0018\u0010\u0014\u001a\u0014\u0012\u0006\u0012\u0004\u0018\u00010\u0010\u0012\u0006\u0012\u0004\u0018\u00010\u0010\u0018\u00010\u0015H\u0016J\"\u0010\u001a\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u00102\u0006\u0010\u001b\u001a\u00020\u001cH\u0016J\u001a\u0010\u001d\u001a\u00020\u001c2\u0006\u0010\r\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u0010H\u0016R\u0013\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0001¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\n¨\u0006\u001e"}, d2 = {"Lcom/facebook/imagepipeline/producers/InternalProducerListener;", "Lcom/facebook/imagepipeline/producers/ProducerListener2;", "producerListener", "Lcom/facebook/imagepipeline/producers/ProducerListener;", "producerListener2", "<init>", "(Lcom/facebook/imagepipeline/producers/ProducerListener;Lcom/facebook/imagepipeline/producers/ProducerListener2;)V", "getProducerListener", "()Lcom/facebook/imagepipeline/producers/ProducerListener;", "getProducerListener2", "()Lcom/facebook/imagepipeline/producers/ProducerListener2;", "onProducerStart", "", OneIDTrackerEvent.EVENT_PARAM_REPORTING_CONTEXT, "Lcom/facebook/imagepipeline/producers/ProducerContext;", "producerName", "", "onProducerEvent", "eventName", "onProducerFinishWithSuccess", "extraMap", "", "onProducerFinishWithFailure", "t", "", "onProducerFinishWithCancellation", "onUltimateProducerReached", "successful", "", "requiresExtraMap", "imagepipeline_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
 public class InternalProducerListener implements ProducerListener2 {
     private final ProducerListener producerListener;
     private final ProducerListener2 producerListener2;
@@ -29,7 +30,7 @@ public class InternalProducerListener implements ProducerListener2 {
 
     @Override // com.facebook.imagepipeline.producers.ProducerListener2
     public void onProducerStart(@NotNull ProducerContext context, @Nullable String producerName) {
-        Intrinsics.checkNotNullParameter(context, "context");
+        Intrinsics.checkNotNullParameter(context, OneIDTrackerEvent.EVENT_PARAM_REPORTING_CONTEXT);
         ProducerListener producerListener = this.producerListener;
         if (producerListener != null) {
             producerListener.onProducerStart(context.getId(), producerName);
@@ -42,7 +43,7 @@ public class InternalProducerListener implements ProducerListener2 {
 
     @Override // com.facebook.imagepipeline.producers.ProducerListener2
     public void onProducerEvent(@NotNull ProducerContext context, @Nullable String producerName, @Nullable String eventName) {
-        Intrinsics.checkNotNullParameter(context, "context");
+        Intrinsics.checkNotNullParameter(context, OneIDTrackerEvent.EVENT_PARAM_REPORTING_CONTEXT);
         ProducerListener producerListener = this.producerListener;
         if (producerListener != null) {
             producerListener.onProducerEvent(context.getId(), producerName, eventName);
@@ -55,7 +56,7 @@ public class InternalProducerListener implements ProducerListener2 {
 
     @Override // com.facebook.imagepipeline.producers.ProducerListener2
     public void onProducerFinishWithSuccess(@NotNull ProducerContext context, @Nullable String producerName, @Nullable Map<String, String> extraMap) {
-        Intrinsics.checkNotNullParameter(context, "context");
+        Intrinsics.checkNotNullParameter(context, OneIDTrackerEvent.EVENT_PARAM_REPORTING_CONTEXT);
         ProducerListener producerListener = this.producerListener;
         if (producerListener != null) {
             producerListener.onProducerFinishWithSuccess(context.getId(), producerName, extraMap);
@@ -68,7 +69,7 @@ public class InternalProducerListener implements ProducerListener2 {
 
     @Override // com.facebook.imagepipeline.producers.ProducerListener2
     public void onProducerFinishWithFailure(@NotNull ProducerContext context, @Nullable String producerName, @Nullable Throwable t, @Nullable Map<String, String> extraMap) {
-        Intrinsics.checkNotNullParameter(context, "context");
+        Intrinsics.checkNotNullParameter(context, OneIDTrackerEvent.EVENT_PARAM_REPORTING_CONTEXT);
         ProducerListener producerListener = this.producerListener;
         if (producerListener != null) {
             producerListener.onProducerFinishWithFailure(context.getId(), producerName, t, extraMap);
@@ -81,7 +82,7 @@ public class InternalProducerListener implements ProducerListener2 {
 
     @Override // com.facebook.imagepipeline.producers.ProducerListener2
     public void onProducerFinishWithCancellation(@NotNull ProducerContext context, @Nullable String producerName, @Nullable Map<String, String> extraMap) {
-        Intrinsics.checkNotNullParameter(context, "context");
+        Intrinsics.checkNotNullParameter(context, OneIDTrackerEvent.EVENT_PARAM_REPORTING_CONTEXT);
         ProducerListener producerListener = this.producerListener;
         if (producerListener != null) {
             producerListener.onProducerFinishWithCancellation(context.getId(), producerName, extraMap);
@@ -94,7 +95,7 @@ public class InternalProducerListener implements ProducerListener2 {
 
     @Override // com.facebook.imagepipeline.producers.ProducerListener2
     public void onUltimateProducerReached(@NotNull ProducerContext context, @Nullable String producerName, boolean successful) {
-        Intrinsics.checkNotNullParameter(context, "context");
+        Intrinsics.checkNotNullParameter(context, OneIDTrackerEvent.EVENT_PARAM_REPORTING_CONTEXT);
         ProducerListener producerListener = this.producerListener;
         if (producerListener != null) {
             producerListener.onUltimateProducerReached(context.getId(), producerName, successful);
@@ -107,7 +108,7 @@ public class InternalProducerListener implements ProducerListener2 {
 
     @Override // com.facebook.imagepipeline.producers.ProducerListener2
     public boolean requiresExtraMap(@NotNull ProducerContext context, @Nullable String producerName) {
-        Intrinsics.checkNotNullParameter(context, "context");
+        Intrinsics.checkNotNullParameter(context, OneIDTrackerEvent.EVENT_PARAM_REPORTING_CONTEXT);
         ProducerListener producerListener = this.producerListener;
         Boolean boolValueOf = producerListener != null ? Boolean.valueOf(producerListener.requiresExtraMap(context.getId())) : null;
         if (!Intrinsics.areEqual(boolValueOf, Boolean.TRUE)) {

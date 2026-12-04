@@ -1,10 +1,9 @@
 package org.bouncycastle.util.encoders;
 
-import com.google.common.base.Ascii;
 import java.io.IOException;
 import java.io.OutputStream;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class HexEncoder implements Encoder {
     protected final byte[] encodingTable = {48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 97, 98, 99, 100, 101, 102};
     protected final byte[] decodingTable = new byte[128];
@@ -145,7 +144,7 @@ public class HexEncoder implements Encoder {
             byte[] bArr3 = this.encodingTable;
             bArr2[i5] = bArr3[(b & 255) >>> 4];
             i5 += 2;
-            bArr2[i7] = bArr3[b & Ascii.f3531SI];
+            bArr2[i7] = bArr3[b & 15];
             i = i6;
         }
         return i5 - i3;

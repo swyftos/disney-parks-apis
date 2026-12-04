@@ -5,7 +5,8 @@ import android.os.Parcelable;
 import android.os.SystemClock;
 import android.text.TextUtils;
 import android.util.Pair;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
+import androidx.media3.common.MediaItem;
 import androidx.media3.common.Player;
 import androidx.media3.common.util.Util;
 import androidx.media3.session.legacy.MediaBrowserServiceCompat;
@@ -13,7 +14,7 @@ import androidx.media3.session.legacy.PlaybackStateCompat;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 abstract class MediaUtils {
     public static final MediaBrowserServiceCompat.BrowserRoot defaultBrowserRoot = new MediaBrowserServiceCompat.BrowserRoot(MediaLibraryService.SERVICE_INTERFACE, null);
 
@@ -93,7 +94,7 @@ abstract class MediaUtils {
     }
 
     public static int calculateBufferedPercentage(long j, long j2) {
-        if (j == C0740C.TIME_UNSET || j2 == C0740C.TIME_UNSET) {
+        if (j == C.TIME_UNSET || j2 == C.TIME_UNSET) {
             return 0;
         }
         if (j2 == 0) {
@@ -111,7 +112,7 @@ abstract class MediaUtils {
                 if (mediaItemsWithStartPosition.mediaItems.isEmpty()) {
                     return;
                 }
-                player.setMediaItem(mediaItemsWithStartPosition.mediaItems.get(0), true);
+                player.setMediaItem((MediaItem) mediaItemsWithStartPosition.mediaItems.get(0), true);
                 return;
             }
         }
@@ -121,7 +122,7 @@ abstract class MediaUtils {
             if (mediaItemsWithStartPosition.mediaItems.isEmpty()) {
                 return;
             }
-            player.setMediaItem(mediaItemsWithStartPosition.mediaItems.get(0), mediaItemsWithStartPosition.startPositionMs);
+            player.setMediaItem((MediaItem) mediaItemsWithStartPosition.mediaItems.get(0), mediaItemsWithStartPosition.startPositionMs);
         }
     }
 
@@ -135,17 +136,17 @@ abstract class MediaUtils {
     public static long getUpdatedCurrentPositionMs(PlayerInfo playerInfo, long j, long j2, long j3) {
         boolean z = playerInfo.sessionPositionInfo.equals(SessionPositionInfo.DEFAULT) || j2 < playerInfo.sessionPositionInfo.eventTimeMs;
         if (!playerInfo.isPlaying) {
-            return (z || j == C0740C.TIME_UNSET) ? playerInfo.sessionPositionInfo.positionInfo.positionMs : j;
+            return (z || j == C.TIME_UNSET) ? playerInfo.sessionPositionInfo.positionInfo.positionMs : j;
         }
-        if (!z && j != C0740C.TIME_UNSET) {
+        if (!z && j != C.TIME_UNSET) {
             return j;
         }
-        if (j3 == C0740C.TIME_UNSET) {
+        if (j3 == C.TIME_UNSET) {
             j3 = SystemClock.elapsedRealtime() - playerInfo.sessionPositionInfo.eventTimeMs;
         }
         SessionPositionInfo sessionPositionInfo = playerInfo.sessionPositionInfo;
         long j4 = sessionPositionInfo.positionInfo.positionMs + ((long) (j3 * playerInfo.playbackParameters.speed));
         long j5 = sessionPositionInfo.durationMs;
-        return j5 != C0740C.TIME_UNSET ? Math.min(j4, j5) : j4;
+        return j5 != C.TIME_UNSET ? Math.min(j4, j5) : j4;
     }
 }

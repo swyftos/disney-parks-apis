@@ -81,7 +81,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class Recorder implements VideoOutput {
     private static final Executor AUDIO_EXECUTOR;
     static final EncoderFactory DEFAULT_ENCODER_FACTORY;
@@ -185,7 +185,7 @@ public final class Recorder implements VideoOutput {
 
     static {
         Quality quality = Quality.FHD;
-        QualitySelector qualitySelectorFromOrderedList = QualitySelector.fromOrderedList(Arrays.asList(quality, Quality.f28HD, Quality.f29SD), FallbackStrategy.higherQualityOrLowerThan(quality));
+        QualitySelector qualitySelectorFromOrderedList = QualitySelector.fromOrderedList(Arrays.asList(quality, Quality.HD, Quality.SD), FallbackStrategy.higherQualityOrLowerThan(quality));
         DEFAULT_QUALITY_SELECTOR = qualitySelectorFromOrderedList;
         VideoSpec videoSpecBuild = VideoSpec.builder().setQualitySelector(qualitySelectorFromOrderedList).setAspectRatio(-1).build();
         VIDEO_SPEC_DEFAULT = videoSpecBuild;
@@ -266,7 +266,7 @@ public final class Recorder implements VideoOutput {
         this.mSequentialExecutor = executorNewSequentialExecutor;
         this.mMediaSpec = MutableStateObservable.withInitialState(composeRecorderMediaSpec(mediaSpec));
         this.mVideoCapabilitiesSource = i;
-        this.mStreamInfo = MutableStateObservable.withInitialState(StreamInfo.m78of(this.mStreamId, internalStateToStreamState(this.mState)));
+        this.mStreamInfo = MutableStateObservable.withInitialState(StreamInfo.of(this.mStreamId, internalStateToStreamState(this.mState)));
         this.mIsRecording = MutableStateObservable.withInitialState(Boolean.FALSE);
         this.mVideoEncoderFactory = encoderFactory;
         this.mAudioEncoderFactory = encoderFactory2;
@@ -274,7 +274,7 @@ public final class Recorder implements VideoOutput {
         this.mVideoEncoderSession = new VideoEncoderSession(encoderFactory, executorNewSequentialExecutor, executor);
         j = j == -1 ? 52428800L : j;
         this.mRequiredFreeStorageBytes = j;
-        Logger.m28d("Recorder", "mRequiredFreeStorageBytes = " + StorageUtil.formatSize(j));
+        Logger.d("Recorder", "mRequiredFreeStorageBytes = " + StorageUtil.formatSize(j));
     }
 
     @Override // androidx.camera.video.VideoOutput
@@ -287,7 +287,7 @@ public final class Recorder implements VideoOutput {
     public void onSurfaceRequested(@NonNull final SurfaceRequest surfaceRequest, @NonNull final Timebase timebase) {
         synchronized (this.mLock) {
             try {
-                Logger.m28d("Recorder", "Surface is requested in state: " + this.mState + ", Current surface: " + this.mStreamId);
+                Logger.d("Recorder", "Surface is requested in state: " + this.mState + ", Current surface: " + this.mStreamId);
                 if (this.mState == State.ERROR) {
                     setState(State.CONFIGURING);
                 }
@@ -467,7 +467,7 @@ public final class Recorder implements VideoOutput {
             throw new IllegalStateException("A recording is already in progress. Previous recordings must be stopped before a new recording can be started.");
         }
         if (i != 0) {
-            Logger.m30e("Recorder", "Recording was started when the Recorder had encountered error " + e);
+            Logger.e("Recorder", "Recording was started when the Recorder had encountered error " + e);
             finalizePendingRecording(RecordingRecord.from(pendingRecording, j), i, e);
             return Recording.createFinalizedFrom(pendingRecording, j);
         }
@@ -487,7 +487,7 @@ public final class Recorder implements VideoOutput {
         synchronized (this.mLock) {
             try {
                 if (!isSameRecording(recording, this.mPendingRecordingRecord) && !isSameRecording(recording, this.mActiveRecordingRecord)) {
-                    Logger.m28d("Recorder", "pause() called on a recording that is no longer active: " + recording.getOutputOptions());
+                    Logger.d("Recorder", "pause() called on a recording that is no longer active: " + recording.getOutputOptions());
                     return;
                 }
                 int iOrdinal = this.mState.ordinal();
@@ -519,7 +519,7 @@ public final class Recorder implements VideoOutput {
         synchronized (this.mLock) {
             try {
                 if (!isSameRecording(recording, this.mPendingRecordingRecord) && !isSameRecording(recording, this.mActiveRecordingRecord)) {
-                    Logger.m28d("Recorder", "resume() called on a recording that is no longer active: " + recording.getOutputOptions());
+                    Logger.d("Recorder", "resume() called on a recording that is no longer active: " + recording.getOutputOptions());
                     return;
                 }
                 int iOrdinal = this.mState.ordinal();
@@ -550,7 +550,7 @@ public final class Recorder implements VideoOutput {
         synchronized (this.mLock) {
             try {
                 if (!isSameRecording(recording, this.mPendingRecordingRecord) && !isSameRecording(recording, this.mActiveRecordingRecord)) {
-                    Logger.m28d("Recorder", "stop() called on a recording that is no longer active: " + recording.getOutputOptions());
+                    Logger.d("Recorder", "stop() called on a recording that is no longer active: " + recording.getOutputOptions());
                     return;
                 }
                 RecordingRecord recordingRecord = null;
@@ -585,7 +585,7 @@ public final class Recorder implements VideoOutput {
                 }
                 if (recordingRecord != null) {
                     if (i == 10) {
-                        Logger.m30e("Recorder", "Recording was stopped due to recording being garbage collected before any valid data has been produced.");
+                        Logger.e("Recorder", "Recording was stopped due to recording being garbage collected before any valid data has been produced.");
                     }
                     finalizePendingRecording(recordingRecord, 8, new RuntimeException("Recording was stopped before any data could be produced.", th));
                 }
@@ -599,7 +599,7 @@ public final class Recorder implements VideoOutput {
         synchronized (this.mLock) {
             try {
                 if (!isSameRecording(recording, this.mPendingRecordingRecord) && !isSameRecording(recording, this.mActiveRecordingRecord)) {
-                    Logger.m28d("Recorder", "mute() called on a recording that is no longer active: " + recording.getOutputOptions());
+                    Logger.d("Recorder", "mute() called on a recording that is no longer active: " + recording.getOutputOptions());
                     return;
                 }
                 final RecordingRecord recordingRecord = isSameRecording(recording, this.mPendingRecordingRecord) ? this.mPendingRecordingRecord : this.mActiveRecordingRecord;
@@ -618,7 +618,7 @@ public final class Recorder implements VideoOutput {
     private void finalizePendingRecording(RecordingRecord recordingRecord, int i, Throwable th) {
         Uri uri = Uri.EMPTY;
         recordingRecord.finalizeRecording(uri);
-        recordingRecord.updateVideoRecordEvent(VideoRecordEvent.finalizeWithError(recordingRecord.getOutputOptions(), RecordingStats.m77of(0L, 0L, AudioStats.m73of(1, this.mAudioErrorCause, AudioStats.AUDIO_AMPLITUDE_NONE)), OutputResults.m74of(uri), i, th));
+        recordingRecord.updateVideoRecordEvent(VideoRecordEvent.finalizeWithError(recordingRecord.getOutputOptions(), RecordingStats.of(0L, 0L, AudioStats.of(1, this.mAudioErrorCause, AudioStats.AUDIO_AMPLITUDE_NONE)), OutputResults.of(uri), i, th));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -641,7 +641,7 @@ public final class Recorder implements VideoOutput {
         VideoOutput.SourceState sourceState2 = this.mSourceState;
         this.mSourceState = sourceState;
         if (sourceState2 != sourceState) {
-            Logger.m28d("Recorder", "Video source has transitioned to state: " + sourceState);
+            Logger.d("Recorder", "Video source has transitioned to state: " + sourceState);
             if (sourceState == VideoOutput.SourceState.INACTIVE) {
                 if (this.mActiveSurface == null) {
                     SetupVideoTask setupVideoTask = this.mSetupVideoTask;
@@ -666,7 +666,7 @@ public final class Recorder implements VideoOutput {
             notifyEncoderSourceStopped(encoder);
             return;
         }
-        Logger.m28d("Recorder", "Video source transitions to the same state: " + sourceState);
+        Logger.d("Recorder", "Video source transitions to the same state: " + sourceState);
     }
 
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
@@ -725,7 +725,7 @@ public final class Recorder implements VideoOutput {
 
     private void configureInternal(SurfaceRequest surfaceRequest, Timebase timebase, boolean z) {
         if (surfaceRequest.isServiced()) {
-            Logger.m34w("Recorder", "Ignore the SurfaceRequest since it is already served.");
+            Logger.w("Recorder", "Ignore the SurfaceRequest since it is already served.");
             return;
         }
         surfaceRequest.setTransformationInfoListener(this.mSequentialExecutor, new SurfaceRequest.TransformationInfoListener() { // from class: androidx.camera.video.Recorder$$ExternalSyntheticLambda11
@@ -738,7 +738,7 @@ public final class Recorder implements VideoOutput {
         DynamicRange dynamicRange = surfaceRequest.getDynamicRange();
         VideoCapabilities videoCapabilities = getVideoCapabilities(surfaceRequest.getCamera().getCameraInfo());
         Quality qualityFindNearestHigherSupportedQualityFor = videoCapabilities.findNearestHigherSupportedQualityFor(resolution, dynamicRange);
-        Logger.m28d("Recorder", "Using supported quality of " + qualityFindNearestHigherSupportedQualityFor + " for surface size " + resolution);
+        Logger.d("Recorder", "Using supported quality of " + qualityFindNearestHigherSupportedQualityFor + " for surface size " + resolution);
         if (qualityFindNearestHigherSupportedQualityFor != Quality.NONE) {
             VideoValidatedEncoderProfilesProxy profiles = videoCapabilities.getProfiles(qualityFindNearestHigherSupportedQualityFor, dynamicRange);
             this.mResolvedEncoderProfiles = profiles;
@@ -816,23 +816,23 @@ public final class Recorder implements VideoOutput {
                 Recorder recorder2 = Recorder.this;
                 ListenableFuture listenableFutureConfigure = videoEncoderSession.configure(surfaceRequest, timebase, (MediaSpec) recorder2.getObservableData(recorder2.mMediaSpec), Recorder.this.mResolvedEncoderProfiles);
                 Recorder.this.mVideoEncoderSession = videoEncoderSession;
-                Futures.addCallback(listenableFutureConfigure, new C03201(videoEncoderSession), Recorder.this.mSequentialExecutor);
+                Futures.addCallback(listenableFutureConfigure, new AnonymousClass1(videoEncoderSession), Recorder.this.mSequentialExecutor);
                 return;
             }
-            Logger.m34w("Recorder", "Ignore the SurfaceRequest " + surfaceRequest + " isServiced: " + surfaceRequest.isServiced() + " VideoEncoderSession: " + Recorder.this.mVideoEncoderSession + " has been configured with a persistent in-progress recording.");
+            Logger.w("Recorder", "Ignore the SurfaceRequest " + surfaceRequest + " isServiced: " + surfaceRequest.isServiced() + " VideoEncoderSession: " + Recorder.this.mVideoEncoderSession + " has been configured with a persistent in-progress recording.");
         }
 
-        /* JADX INFO: renamed from: androidx.camera.video.Recorder$SetupVideoTask$1 */
-        class C03201 implements FutureCallback {
+        /* JADX INFO: renamed from: androidx.camera.video.Recorder$SetupVideoTask$1, reason: invalid class name */
+        class AnonymousClass1 implements FutureCallback {
             final /* synthetic */ VideoEncoderSession val$videoEncoderSession;
 
-            C03201(VideoEncoderSession videoEncoderSession) {
+            AnonymousClass1(VideoEncoderSession videoEncoderSession) {
                 this.val$videoEncoderSession = videoEncoderSession;
             }
 
             @Override // androidx.camera.core.impl.utils.futures.FutureCallback
             public void onSuccess(Encoder encoder) {
-                Logger.m28d("Recorder", "VideoEncoder is created. " + encoder);
+                Logger.d("Recorder", "VideoEncoder is created. " + encoder);
                 if (encoder == null) {
                     return;
                 }
@@ -844,7 +844,7 @@ public final class Recorder implements VideoOutput {
 
             @Override // androidx.camera.core.impl.utils.futures.FutureCallback
             public void onFailure(Throwable th) {
-                Logger.m35w("Recorder", "VideoEncoder Setup error: " + th, th);
+                Logger.w("Recorder", "VideoEncoder Setup error: " + th, th);
                 if (SetupVideoTask.this.mRetryCount < SetupVideoTask.this.mMaxRetryCount) {
                     SetupVideoTask.access$408(SetupVideoTask.this);
                     SetupVideoTask.this.mRetryFuture = Recorder.scheduleTask(new Runnable() { // from class: androidx.camera.video.Recorder$SetupVideoTask$1$$ExternalSyntheticLambda0
@@ -863,7 +863,7 @@ public final class Recorder implements VideoOutput {
                 if (SetupVideoTask.this.mIsFailedRetryCanceled) {
                     return;
                 }
-                Logger.m28d("Recorder", "Retry setupVideo #" + SetupVideoTask.this.mRetryCount);
+                Logger.d("Recorder", "Retry setupVideo #" + SetupVideoTask.this.mRetryCount);
                 SetupVideoTask setupVideoTask = SetupVideoTask.this;
                 setupVideoTask.setupVideo(setupVideoTask.mSurfaceRequest, SetupVideoTask.this.mTimebase);
             }
@@ -877,7 +877,7 @@ public final class Recorder implements VideoOutput {
 
     /* JADX INFO: Access modifiers changed from: private */
     public ListenableFuture safeToCloseVideoEncoder() {
-        Logger.m28d("Recorder", "Try to safely release video encoder: " + this.mVideoEncoder);
+        Logger.d("Recorder", "Try to safely release video encoder: " + this.mVideoEncoder);
         return this.mVideoEncoderSession.signalTermination();
     }
 
@@ -899,7 +899,7 @@ public final class Recorder implements VideoOutput {
             @Override // androidx.camera.core.impl.utils.futures.FutureCallback
             public void onSuccess(Encoder encoder) {
                 Encoder encoder2;
-                Logger.m28d("Recorder", "VideoEncoder can be released: " + encoder);
+                Logger.d("Recorder", "VideoEncoder can be released: " + encoder);
                 if (encoder == null) {
                     return;
                 }
@@ -916,7 +916,7 @@ public final class Recorder implements VideoOutput {
 
             @Override // androidx.camera.core.impl.utils.futures.FutureCallback
             public void onFailure(Throwable th) {
-                Logger.m28d("Recorder", "Error in ReadyToReleaseFuture: " + th);
+                Logger.d("Recorder", "Error in ReadyToReleaseFuture: " + th);
             }
         }, this.mSequentialExecutor);
     }
@@ -1019,7 +1019,7 @@ public final class Recorder implements VideoOutput {
                         break;
                         break;
                     case ERROR:
-                        Logger.m30e("Recorder", "onConfigured() was invoked when the Recorder had encountered error");
+                        Logger.e("Recorder", "onConfigured() was invoked when the Recorder had encountered error");
                         recordingRecord = null;
                         exc = null;
                         z = false;
@@ -1094,7 +1094,7 @@ public final class Recorder implements VideoOutput {
         }
         AudioSource audioSource = setupAudioSource(recordingRecord, audioSettingsResolveAudioSettings);
         this.mAudioSource = audioSource;
-        Logger.m28d("Recorder", String.format("Set up new audio source: 0x%x", Integer.valueOf(audioSource.hashCode())));
+        Logger.d("Recorder", String.format("Set up new audio source: 0x%x", Integer.valueOf(audioSource.hashCode())));
         Encoder encoderCreateEncoder = this.mAudioEncoderFactory.createEncoder(this.mExecutor, AudioConfigUtil.resolveAudioEncoderConfig(audioMimeInfoResolveAudioMimeInfo, timebase, audioSettingsResolveAudioSettings, mediaSpec.getAudioSpec()));
         this.mAudioEncoder = encoderCreateEncoder;
         Encoder.EncoderInput input = encoderCreateEncoder.getInput();
@@ -1114,16 +1114,16 @@ public final class Recorder implements VideoOutput {
             throw new AssertionError("Cannot release null audio source.");
         }
         this.mAudioSource = null;
-        Logger.m28d("Recorder", String.format("Releasing audio source: 0x%x", Integer.valueOf(audioSource.hashCode())));
+        Logger.d("Recorder", String.format("Releasing audio source: 0x%x", Integer.valueOf(audioSource.hashCode())));
         Futures.addCallback(audioSource.release(), new FutureCallback() { // from class: androidx.camera.video.Recorder.2
             @Override // androidx.camera.core.impl.utils.futures.FutureCallback
             public void onSuccess(Void r1) {
-                Logger.m28d("Recorder", String.format("Released audio source successfully: 0x%x", Integer.valueOf(audioSource.hashCode())));
+                Logger.d("Recorder", String.format("Released audio source successfully: 0x%x", Integer.valueOf(audioSource.hashCode())));
             }
 
             @Override // androidx.camera.core.impl.utils.futures.FutureCallback
             public void onFailure(Throwable th) {
-                Logger.m28d("Recorder", String.format("An error occurred while attempting to release audio source: 0x%x", Integer.valueOf(audioSource.hashCode())));
+                Logger.d("Recorder", String.format("An error occurred while attempting to release audio source: 0x%x", Integer.valueOf(audioSource.hashCode())));
             }
         }, CameraXExecutors.directExecutor());
     }
@@ -1182,7 +1182,7 @@ public final class Recorder implements VideoOutput {
             }
             long j = this.mFileSizeLimitInBytes;
             if (j != 0 && size > j) {
-                Logger.m28d("Recorder", String.format("Initial data exceeds file size limit %d > %d", Long.valueOf(size), Long.valueOf(this.mFileSizeLimitInBytes)));
+                Logger.d("Recorder", String.format("Initial data exceeds file size limit %d > %d", Long.valueOf(size), Long.valueOf(this.mFileSizeLimitInBytes)));
                 onInProgressRecordingInternalError(recordingRecord, 2, null);
                 encodedData.close();
                 return;
@@ -1277,7 +1277,7 @@ public final class Recorder implements VideoOutput {
         OutputStorage outputStorageCreate = this.mOutputStorageFactory.create(recordingRecord.getOutputOptions());
         this.mOutputStorage = outputStorageCreate;
         long availableBytes = outputStorageCreate.getAvailableBytes();
-        Logger.m28d("Recorder", "availableBytes = " + StorageUtil.formatSize(availableBytes));
+        Logger.d("Recorder", "availableBytes = " + StorageUtil.formatSize(availableBytes));
         long j = this.mRequiredFreeStorageBytes;
         if (availableBytes < j) {
             finalizeInProgressRecording(3, new IOException(String.format("Insufficient storage space. The available storage (%d bytes) is below the required threshold of %d bytes.", Long.valueOf(availableBytes), Long.valueOf(this.mRequiredFreeStorageBytes))));
@@ -1286,13 +1286,13 @@ public final class Recorder implements VideoOutput {
         this.mAvailableBytesAboveRequired = availableBytes - j;
         if (recordingRecord.getOutputOptions().getFileSizeLimit() > 0) {
             this.mFileSizeLimitInBytes = Math.round(recordingRecord.getOutputOptions().getFileSizeLimit() * 0.95d);
-            Logger.m28d("Recorder", "File size limit in bytes: " + this.mFileSizeLimitInBytes);
+            Logger.d("Recorder", "File size limit in bytes: " + this.mFileSizeLimitInBytes);
         } else {
             this.mFileSizeLimitInBytes = 0L;
         }
         if (recordingRecord.getOutputOptions().getDurationLimitMillis() > 0) {
             this.mDurationLimitNs = TimeUnit.MILLISECONDS.toNanos(recordingRecord.getOutputOptions().getDurationLimitMillis());
-            Logger.m28d("Recorder", "Duration limit in nanoseconds: " + this.mDurationLimitNs);
+            Logger.d("Recorder", "Duration limit in nanoseconds: " + this.mDurationLimitNs);
         } else {
             this.mDurationLimitNs = 0L;
         }
@@ -1313,7 +1313,7 @@ public final class Recorder implements VideoOutput {
                 }
                 setAudioState(AudioState.ENABLED);
             } catch (AudioSourceAccessException | InvalidConfigException e) {
-                Logger.m31e("Recorder", "Unable to create audio resource with error: ", e);
+                Logger.e("Recorder", "Unable to create audio resource with error: ", e);
                 if (e instanceof InvalidConfigException) {
                     audioState = AudioState.ERROR_ENCODER;
                 } else {
@@ -1358,7 +1358,7 @@ public final class Recorder implements VideoOutput {
         Futures.addCallback(Futures.allAsList(this.mEncodingFutures), new FutureCallback() { // from class: androidx.camera.video.Recorder.6
             @Override // androidx.camera.core.impl.utils.futures.FutureCallback
             public void onSuccess(List list) {
-                Logger.m28d("Recorder", "Encodings end successfully.");
+                Logger.d("Recorder", "Encodings end successfully.");
                 Recorder recorder = Recorder.this;
                 recorder.finalizeInProgressRecording(recorder.mRecordingStopError, recorder.mRecordingStopErrorCause);
             }
@@ -1369,7 +1369,7 @@ public final class Recorder implements VideoOutput {
                 if (Recorder.this.mInProgressRecording.isPersistent()) {
                     return;
                 }
-                Logger.m28d("Recorder", "Encodings end with error: " + th);
+                Logger.d("Recorder", "Encodings end with error: " + th);
                 Recorder recorder = Recorder.this;
                 recorder.finalizeInProgressRecording(recorder.mMediaMuxer == null ? 8 : 6, th);
             }
@@ -1411,26 +1411,26 @@ public final class Recorder implements VideoOutput {
                             Recorder recorder2 = Recorder.this;
                             recorder2.mPendingFirstVideoData = encodedData;
                             if (!recorder2.isAudioEnabled() || !Recorder.this.mPendingAudioRingBuffer.isEmpty()) {
-                                Logger.m28d("Recorder", "Received video keyframe. Starting muxer...");
+                                Logger.d("Recorder", "Received video keyframe. Starting muxer...");
                                 Recorder.this.setupAndStartMediaMuxer(recordingRecord);
                                 return;
                             } else if (z) {
-                                Logger.m28d("Recorder", "Replaced cached video keyframe with newer keyframe.");
+                                Logger.d("Recorder", "Replaced cached video keyframe with newer keyframe.");
                                 return;
                             } else {
-                                Logger.m28d("Recorder", "Cached video keyframe while we wait for first audio sample before starting muxer.");
+                                Logger.d("Recorder", "Cached video keyframe while we wait for first audio sample before starting muxer.");
                                 return;
                             }
                         }
                         if (z) {
-                            Logger.m28d("Recorder", "Dropped cached keyframe since we have new video data and have not yet received audio data.");
+                            Logger.d("Recorder", "Dropped cached keyframe since we have new video data and have not yet received audio data.");
                         }
-                        Logger.m28d("Recorder", "Dropped video data since muxer has not yet started and data is not a keyframe.");
+                        Logger.d("Recorder", "Dropped video data since muxer has not yet started and data is not a keyframe.");
                         Recorder.this.mVideoEncoder.requestKeyFrame();
                         encodedData.close();
                         return;
                     }
-                    Logger.m28d("Recorder", "Drop video data since recording is stopping.");
+                    Logger.d("Recorder", "Drop video data since recording is stopping.");
                     encodedData.close();
                     return;
                 }
@@ -1475,13 +1475,13 @@ public final class Recorder implements VideoOutput {
                     recorder.mIsAudioSourceSilenced = z;
                     recorder.updateInProgressStatusEvent();
                 } else {
-                    Logger.m34w("Recorder", "Audio source silenced transitions to the same state " + z);
+                    Logger.w("Recorder", "Audio source silenced transitions to the same state " + z);
                 }
             }
 
             @Override // androidx.camera.video.internal.audio.AudioSource.AudioSourceCallback
             public void onError(Throwable th) {
-                Logger.m31e("Recorder", "Error occurred after audio source started.", th);
+                Logger.e("Recorder", "Error occurred after audio source started.", th);
                 if (th instanceof AudioSourceAccessException) {
                     consumer.accept(th);
                 }
@@ -1520,13 +1520,13 @@ public final class Recorder implements VideoOutput {
                     if (!recorder.mInProgressRecordingStopping) {
                         recorder.mPendingAudioRingBuffer.enqueue(new BufferCopiedEncodedData(encodedData));
                         if (Recorder.this.mPendingFirstVideoData != null) {
-                            Logger.m28d("Recorder", "Received audio data. Starting muxer...");
+                            Logger.d("Recorder", "Received audio data. Starting muxer...");
                             Recorder.this.setupAndStartMediaMuxer(recordingRecord);
                         } else {
-                            Logger.m28d("Recorder", "Cached audio data while we wait for video keyframe before starting muxer.");
+                            Logger.d("Recorder", "Cached audio data while we wait for video keyframe before starting muxer.");
                         }
                     } else {
-                        Logger.m28d("Recorder", "Drop audio data since recording is stopping.");
+                        Logger.d("Recorder", "Drop audio data since recording is stopping.");
                     }
                     encodedData.close();
                     return;
@@ -1579,7 +1579,7 @@ public final class Recorder implements VideoOutput {
         long size = this.mRecordingBytes + encodedData.size();
         long j = this.mFileSizeLimitInBytes;
         if (j != 0 && size > j) {
-            Logger.m28d("Recorder", String.format("Reach file size limit %d > %d", Long.valueOf(size), Long.valueOf(this.mFileSizeLimitInBytes)));
+            Logger.d("Recorder", String.format("Reach file size limit %d > %d", Long.valueOf(size), Long.valueOf(this.mFileSizeLimitInBytes)));
             onInProgressRecordingInternalError(recordingRecord, 2, null);
             return;
         }
@@ -1587,7 +1587,7 @@ public final class Recorder implements VideoOutput {
         long j2 = this.mFirstRecordingVideoDataTimeUs;
         if (j2 == Long.MAX_VALUE) {
             this.mFirstRecordingVideoDataTimeUs = presentationTimeUs;
-            Logger.m28d("Recorder", String.format("First video time: %d (%s)", Long.valueOf(presentationTimeUs), DebugUtils.readableUs(this.mFirstRecordingVideoDataTimeUs)));
+            Logger.d("Recorder", String.format("First video time: %d (%s)", Long.valueOf(presentationTimeUs), DebugUtils.readableUs(this.mFirstRecordingVideoDataTimeUs)));
             str = "Recorder";
             nanos = 0;
         } else {
@@ -1597,7 +1597,7 @@ public final class Recorder implements VideoOutput {
             long nanos2 = timeUnit.toNanos(presentationTimeUs - this.mPreviousRecordingVideoDataTimeUs) + nanos;
             long j3 = this.mDurationLimitNs;
             if (j3 != 0 && nanos2 > j3) {
-                Logger.m28d("Recorder", String.format("Video data reaches duration limit %d > %d", Long.valueOf(nanos2), Long.valueOf(this.mDurationLimitNs)));
+                Logger.d("Recorder", String.format("Video data reaches duration limit %d > %d", Long.valueOf(nanos2), Long.valueOf(this.mDurationLimitNs)));
                 onInProgressRecordingInternalError(recordingRecord, 9, null);
                 return;
             }
@@ -1611,7 +1611,7 @@ public final class Recorder implements VideoOutput {
             updateInProgressStatusEvent();
             if (size > this.mAvailableBytesAboveRequired) {
                 long availableBytes = ((OutputStorage) Preconditions.checkNotNull(this.mOutputStorage)).getAvailableBytes();
-                Logger.m28d(str, "availableBytes = " + StorageUtil.formatSize(availableBytes));
+                Logger.d(str, "availableBytes = " + StorageUtil.formatSize(availableBytes));
                 long j4 = this.mRequiredFreeStorageBytes;
                 if (availableBytes < j4) {
                     onInProgressRecordingInternalError(recordingRecord, 3, new IOException(String.format("Insufficient storage space. The available storage (%d bytes) is below the required threshold of %d bytes.", Long.valueOf(availableBytes), Long.valueOf(this.mRequiredFreeStorageBytes))));
@@ -1628,7 +1628,7 @@ public final class Recorder implements VideoOutput {
         long size = this.mRecordingBytes + encodedData.size();
         long j = this.mFileSizeLimitInBytes;
         if (j != 0 && size > j) {
-            Logger.m28d("Recorder", String.format("Reach file size limit %d > %d", Long.valueOf(size), Long.valueOf(this.mFileSizeLimitInBytes)));
+            Logger.d("Recorder", String.format("Reach file size limit %d > %d", Long.valueOf(size), Long.valueOf(this.mFileSizeLimitInBytes)));
             onInProgressRecordingInternalError(recordingRecord, 2, null);
             return;
         }
@@ -1636,7 +1636,7 @@ public final class Recorder implements VideoOutput {
         long j2 = this.mFirstRecordingAudioDataTimeUs;
         if (j2 == Long.MAX_VALUE) {
             this.mFirstRecordingAudioDataTimeUs = presentationTimeUs;
-            Logger.m28d("Recorder", String.format("First audio time: %d (%s)", Long.valueOf(presentationTimeUs), DebugUtils.readableUs(this.mFirstRecordingAudioDataTimeUs)));
+            Logger.d("Recorder", String.format("First audio time: %d (%s)", Long.valueOf(presentationTimeUs), DebugUtils.readableUs(this.mFirstRecordingAudioDataTimeUs)));
         } else {
             TimeUnit timeUnit = TimeUnit.MICROSECONDS;
             long nanos = timeUnit.toNanos(presentationTimeUs - Math.min(this.mFirstRecordingVideoDataTimeUs, j2));
@@ -1644,7 +1644,7 @@ public final class Recorder implements VideoOutput {
             long nanos2 = nanos + timeUnit.toNanos(presentationTimeUs - this.mPreviousRecordingAudioDataTimeUs);
             long j3 = this.mDurationLimitNs;
             if (j3 != 0 && nanos2 > j3) {
-                Logger.m28d("Recorder", String.format("Audio data reaches duration limit %d > %d", Long.valueOf(nanos2), Long.valueOf(this.mDurationLimitNs)));
+                Logger.d("Recorder", String.format("Audio data reaches duration limit %d > %d", Long.valueOf(nanos2), Long.valueOf(this.mDurationLimitNs)));
                 onInProgressRecordingInternalError(recordingRecord, 9, null);
                 return;
             }
@@ -1725,7 +1725,7 @@ public final class Recorder implements VideoOutput {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ void lambda$stopInternal$13(Encoder encoder) {
-        Logger.m28d("Recorder", "The source didn't become non-streaming before timeout. Waited 1000ms");
+        Logger.d("Recorder", "The source didn't become non-streaming before timeout. Waited 1000ms");
         if (DeviceQuirks.get(DeactivateEncoderSurfaceBeforeStopEncoderQuirk.class) != null) {
             notifyEncoderSourceStopped(encoder);
         }
@@ -1759,7 +1759,7 @@ public final class Recorder implements VideoOutput {
 
     private void reset() {
         if (this.mAudioEncoder != null) {
-            Logger.m28d("Recorder", "Releasing audio encoder.");
+            Logger.d("Recorder", "Releasing audio encoder.");
             this.mAudioEncoder.release();
             this.mAudioEncoder = null;
             this.mAudioOutputConfig = null;
@@ -1775,7 +1775,7 @@ public final class Recorder implements VideoOutput {
         VideoEncoderSession videoEncoderSession = this.mVideoEncoderSessionToRelease;
         if (videoEncoderSession != null) {
             Preconditions.checkState(videoEncoderSession.getVideoEncoder() == this.mVideoEncoder);
-            Logger.m28d("Recorder", "Releasing video encoder: " + this.mVideoEncoder);
+            Logger.d("Recorder", "Releasing video encoder: " + this.mVideoEncoder);
             this.mVideoEncoderSessionToRelease.terminateNow();
             this.mVideoEncoderSessionToRelease = null;
             this.mVideoEncoder = null;
@@ -1827,7 +1827,7 @@ public final class Recorder implements VideoOutput {
 
     private void resetVideo() {
         if (this.mVideoEncoder != null) {
-            Logger.m28d("Recorder", "Releasing video encoder.");
+            Logger.d("Recorder", "Releasing video encoder.");
             tryReleaseVideoEncoder();
         }
         onResetVideo();
@@ -1873,7 +1873,7 @@ public final class Recorder implements VideoOutput {
                 mediaMuxer.stop();
                 this.mMediaMuxer.release();
             } catch (IllegalStateException e) {
-                Logger.m31e("Recorder", "MediaMuxer failed to stop or release with error: " + e.getMessage(), e);
+                Logger.e("Recorder", "MediaMuxer failed to stop or release with error: " + e.getMessage(), e);
                 if (i == 0) {
                     i = ((OutputStorage) Preconditions.checkNotNull(this.mOutputStorage)).getAvailableBytes() < this.mRequiredFreeStorageBytes ? 3 : 1;
                 }
@@ -1885,12 +1885,12 @@ public final class Recorder implements VideoOutput {
         this.mInProgressRecording.finalizeRecording(this.mOutputUri);
         OutputOptions outputOptions = this.mInProgressRecording.getOutputOptions();
         RecordingStats inProgressRecordingStats = getInProgressRecordingStats();
-        OutputResults outputResultsM74of = OutputResults.m74of(this.mOutputUri);
+        OutputResults outputResultsOf = OutputResults.of(this.mOutputUri);
         RecordingRecord recordingRecord = this.mInProgressRecording;
         if (i == 0) {
-            finalizeFinalizeWithError = VideoRecordEvent.finalize(outputOptions, inProgressRecordingStats, outputResultsM74of);
+            finalizeFinalizeWithError = VideoRecordEvent.finalize(outputOptions, inProgressRecordingStats, outputResultsOf);
         } else {
-            finalizeFinalizeWithError = VideoRecordEvent.finalizeWithError(outputOptions, inProgressRecordingStats, outputResultsM74of, i, th);
+            finalizeFinalizeWithError = VideoRecordEvent.finalizeWithError(outputOptions, inProgressRecordingStats, outputResultsOf, i, th);
         }
         recordingRecord.updateVideoRecordEvent(finalizeFinalizeWithError);
         RecordingRecord recordingRecord2 = this.mInProgressRecording;
@@ -2251,7 +2251,7 @@ public final class Recorder implements VideoOutput {
     }
 
     RecordingStats getInProgressRecordingStats() {
-        return RecordingStats.m77of(this.mRecordingDurationNs, this.mRecordingBytes, AudioStats.m73of(internalAudioStateToAudioStatsState(this.mAudioState), this.mAudioErrorCause, this.mAudioAmplitude));
+        return RecordingStats.of(this.mRecordingDurationNs, this.mRecordingBytes, AudioStats.of(internalAudioStateToAudioStatsState(this.mAudioState), this.mAudioErrorCause, this.mAudioAmplitude));
     }
 
     Object getObservableData(StateObservable stateObservable) {
@@ -2270,7 +2270,7 @@ public final class Recorder implements VideoOutput {
         if (this.mState == state) {
             throw new AssertionError("Attempted to transition to state " + state + ", but Recorder is already in state " + state);
         }
-        Logger.m28d("Recorder", "Transitioning Recorder internal state: " + this.mState + " --> " + state);
+        Logger.d("Recorder", "Transitioning Recorder internal state: " + this.mState + " --> " + state);
         Set set = PENDING_STATES;
         StreamInfo.StreamState streamStateInternalStateToStreamState = null;
         if (set.contains(state)) {
@@ -2289,7 +2289,7 @@ public final class Recorder implements VideoOutput {
         if (streamStateInternalStateToStreamState == null) {
             streamStateInternalStateToStreamState = internalStateToStreamState(state);
         }
-        this.mStreamInfo.setState(StreamInfo.m79of(this.mStreamId, streamStateInternalStateToStreamState, this.mInProgressTransformationInfo));
+        this.mStreamInfo.setState(StreamInfo.of(this.mStreamId, streamStateInternalStateToStreamState, this.mInProgressTransformationInfo));
     }
 
     void setLatestSurface(Surface surface) {
@@ -2316,16 +2316,16 @@ public final class Recorder implements VideoOutput {
         if (this.mStreamId == i) {
             return;
         }
-        Logger.m28d("Recorder", "Transitioning streamId: " + this.mStreamId + " --> " + i);
+        Logger.d("Recorder", "Transitioning streamId: " + this.mStreamId + " --> " + i);
         this.mStreamId = i;
-        this.mStreamInfo.setState(StreamInfo.m79of(i, internalStateToStreamState(this.mState), this.mInProgressTransformationInfo));
+        this.mStreamInfo.setState(StreamInfo.of(i, internalStateToStreamState(this.mState), this.mInProgressTransformationInfo));
     }
 
     void setInProgressTransformationInfo(SurfaceRequest.TransformationInfo transformationInfo) {
-        Logger.m28d("Recorder", "Update stream transformation info: " + transformationInfo);
+        Logger.d("Recorder", "Update stream transformation info: " + transformationInfo);
         this.mInProgressTransformationInfo = transformationInfo;
         synchronized (this.mLock) {
-            this.mStreamInfo.setState(StreamInfo.m79of(this.mStreamId, internalStateToStreamState(this.mState), transformationInfo));
+            this.mStreamInfo.setState(StreamInfo.of(this.mStreamId, internalStateToStreamState(this.mState), transformationInfo));
         }
     }
 
@@ -2338,7 +2338,7 @@ public final class Recorder implements VideoOutput {
         }
         if (this.mNonPendingState != state) {
             this.mNonPendingState = state;
-            this.mStreamInfo.setState(StreamInfo.m79of(this.mStreamId, internalStateToStreamState(state), this.mInProgressTransformationInfo));
+            this.mStreamInfo.setState(StreamInfo.of(this.mStreamId, internalStateToStreamState(state), this.mInProgressTransformationInfo));
         }
     }
 
@@ -2350,7 +2350,7 @@ public final class Recorder implements VideoOutput {
     }
 
     void setAudioState(AudioState audioState) {
-        Logger.m28d("Recorder", "Transitioning audio state: " + this.mAudioState + " --> " + audioState);
+        Logger.d("Recorder", "Transitioning audio state: " + this.mAudioState + " --> " + audioState);
         this.mAudioState = audioState;
     }
 
@@ -2498,7 +2498,7 @@ public final class Recorder implements VideoOutput {
             if (outputOptions instanceof FileOutputOptions) {
                 File file = ((FileOutputOptions) outputOptions).getFile();
                 if (!OutputUtil.createParentFolder(file)) {
-                    Logger.m34w("Recorder", "Failed to create folder for " + file.getAbsolutePath());
+                    Logger.w("Recorder", "Failed to create folder for " + file.getAbsolutePath());
                 }
                 mediaMuxerCreateMediaMuxer = new MediaMuxer(file.getAbsolutePath(), i);
                 uriInsert = Uri.fromFile(file);
@@ -2541,7 +2541,7 @@ public final class Recorder implements VideoOutput {
             try {
                 parcelFileDescriptor.close();
             } catch (IOException e) {
-                Logger.m31e("Recorder", "Failed to close dup'd ParcelFileDescriptor", e);
+                Logger.e("Recorder", "Failed to close dup'd ParcelFileDescriptor", e);
             }
         }
 
@@ -2556,7 +2556,7 @@ public final class Recorder implements VideoOutput {
                     str = str + String.format(" [error: %s]", VideoRecordEvent.Finalize.errorToString(finalize.getError()));
                 }
             }
-            Logger.m28d("Recorder", str);
+            Logger.d("Recorder", str);
             updateRecordingState(videoRecordEvent);
             if (getCallbackExecutor() == null || getEventListener() == null) {
                 return;
@@ -2569,7 +2569,7 @@ public final class Recorder implements VideoOutput {
                     }
                 });
             } catch (RejectedExecutionException e) {
-                Logger.m31e("Recorder", "The callback executor is invalid.", e);
+                Logger.e("Recorder", "The callback executor is invalid.", e);
             }
         }
 

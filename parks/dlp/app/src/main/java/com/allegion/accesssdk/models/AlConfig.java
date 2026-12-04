@@ -5,7 +5,7 @@ import java.util.HashMap;
 import java.util.UUID;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class AlConfig {
     private Application application;
     private HashMap<String, String> pinSet;

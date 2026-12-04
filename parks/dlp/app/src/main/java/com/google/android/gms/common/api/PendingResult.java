@@ -6,7 +6,7 @@ import com.google.android.gms.common.api.Result;
 import com.google.errorprone.annotations.ResultIgnorabilityUnspecified;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class PendingResult<R extends Result> {
 
     @KeepForSdk

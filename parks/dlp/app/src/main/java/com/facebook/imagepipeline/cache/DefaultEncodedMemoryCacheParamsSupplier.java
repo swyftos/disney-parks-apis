@@ -1,10 +1,11 @@
 package com.facebook.imagepipeline.cache;
 
 import com.facebook.common.internal.Supplier;
+import com.facebook.common.util.ByteConstants;
 import com.facebook.infer.annotation.Nullsafe;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class DefaultEncodedMemoryCacheParamsSupplier implements Supplier<MemoryCacheParams> {
     private static final long PARAMS_CHECK_INTERVAL_MS = TimeUnit.MINUTES.toMillis(5);
@@ -19,7 +20,7 @@ public class DefaultEncodedMemoryCacheParamsSupplier implements Supplier<MemoryC
     private int getMaxCacheSize() {
         int iMin = (int) Math.min(Runtime.getRuntime().maxMemory(), 2147483647L);
         if (iMin < 16777216) {
-            return 1048576;
+            return ByteConstants.MB;
         }
         return iMin < 33554432 ? 2097152 : 4194304;
     }

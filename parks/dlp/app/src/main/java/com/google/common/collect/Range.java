@@ -1,6 +1,5 @@
 package com.google.common.collect;
 
-import ch.qos.logback.classic.pattern.CallerDataConverter;
 import com.google.common.annotations.GwtCompatible;
 import com.google.common.base.Preconditions;
 import com.google.common.base.Predicate;
@@ -12,7 +11,7 @@ import java.util.Iterator;
 import java.util.SortedSet;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @Immutable(containerOf = {"C"})
 @GwtCompatible
 public final class Range<C extends Comparable> extends RangeGwtSerializationDependencies implements Predicate<C>, Serializable {
@@ -60,8 +59,8 @@ public final class Range<C extends Comparable> extends RangeGwtSerializationDepe
         return create(Cut.belowAll(), Cut.aboveValue(c));
     }
 
-    /* JADX INFO: renamed from: com.google.common.collect.Range$1 */
-    static /* synthetic */ class C39331 {
+    /* JADX INFO: renamed from: com.google.common.collect.Range$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$google$common$collect$BoundType;
 
         static {
@@ -79,7 +78,7 @@ public final class Range<C extends Comparable> extends RangeGwtSerializationDepe
     }
 
     public static <C extends Comparable<?>> Range<C> upTo(C c, BoundType boundType) {
-        int i = C39331.$SwitchMap$com$google$common$collect$BoundType[boundType.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$google$common$collect$BoundType[boundType.ordinal()];
         if (i == 1) {
             return lessThan(c);
         }
@@ -98,7 +97,7 @@ public final class Range<C extends Comparable> extends RangeGwtSerializationDepe
     }
 
     public static <C extends Comparable<?>> Range<C> downTo(C c, BoundType boundType) {
-        int i = C39331.$SwitchMap$com$google$common$collect$BoundType[boundType.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$google$common$collect$BoundType[boundType.ordinal()];
         if (i == 1) {
             return greaterThan(c);
         }
@@ -285,7 +284,7 @@ public final class Range<C extends Comparable> extends RangeGwtSerializationDepe
     private static String toString(Cut cut, Cut cut2) {
         StringBuilder sb = new StringBuilder(16);
         cut.describeAsLowerBound(sb);
-        sb.append(CallerDataConverter.DEFAULT_RANGE_DELIMITER);
+        sb.append("..");
         cut2.describeAsUpperBound(sb);
         return sb.toString();
     }

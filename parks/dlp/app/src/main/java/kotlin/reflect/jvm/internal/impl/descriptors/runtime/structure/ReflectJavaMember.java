@@ -2,7 +2,6 @@ package kotlin.reflect.jvm.internal.impl.descriptors.runtime.structure;
 
 import java.lang.annotation.Annotation;
 import java.lang.reflect.AnnotatedElement;
-import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Member;
 import java.lang.reflect.Modifier;
 import java.lang.reflect.Type;
@@ -25,7 +24,7 @@ import kotlin.reflect.jvm.internal.impl.name.SpecialNames;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nReflectJavaMember.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ReflectJavaMember.kt\norg/jetbrains/kotlin/descriptors/runtime/structure/ReflectJavaMember\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,105:1\n1#2:106\n*E\n"})
 public abstract class ReflectJavaMember extends ReflectJavaElement implements ReflectJavaAnnotationOwner, ReflectJavaModifierListOwner, JavaMember {
     @NotNull
@@ -128,17 +127,17 @@ public abstract class ReflectJavaMember extends ReflectJavaElement implements Re
     }
 
     @NotNull
-    protected final List<JavaValueParameter> getValueParameters(@NotNull Type[] parameterTypes, @NotNull Annotation[][] parameterAnnotations, boolean z) throws IllegalAccessException, InvocationTargetException {
+    protected final List<JavaValueParameter> getValueParameters(@NotNull Type[] typeArr, @NotNull Annotation[][] annotationArr, boolean z) {
         String str;
-        Intrinsics.checkNotNullParameter(parameterTypes, "parameterTypes");
-        Intrinsics.checkNotNullParameter(parameterAnnotations, "parameterAnnotations");
-        ArrayList arrayList = new ArrayList(parameterTypes.length);
+        Intrinsics.checkNotNullParameter(typeArr, "parameterTypes");
+        Intrinsics.checkNotNullParameter(annotationArr, "parameterAnnotations");
+        ArrayList arrayList = new ArrayList(typeArr.length);
         List listLoadParameterNames = Java8ParameterNamesLoader.INSTANCE.loadParameterNames(getMember());
-        int size = listLoadParameterNames != null ? listLoadParameterNames.size() - parameterTypes.length : 0;
-        int length = parameterTypes.length;
+        int size = listLoadParameterNames != null ? listLoadParameterNames.size() - typeArr.length : 0;
+        int length = typeArr.length;
         int i = 0;
         while (i < length) {
-            ReflectJavaType reflectJavaTypeCreate = ReflectJavaType.Factory.create(parameterTypes[i]);
+            ReflectJavaType reflectJavaTypeCreate = ReflectJavaType.Factory.create(typeArr[i]);
             if (listLoadParameterNames != null) {
                 str = (String) CollectionsKt.getOrNull(listLoadParameterNames, i + size);
                 if (str == null) {
@@ -147,7 +146,7 @@ public abstract class ReflectJavaMember extends ReflectJavaElement implements Re
             } else {
                 str = null;
             }
-            arrayList.add(new ReflectJavaValueParameter(reflectJavaTypeCreate, parameterAnnotations[i], str, z && i == ArraysKt.getLastIndex(parameterTypes)));
+            arrayList.add(new ReflectJavaValueParameter(reflectJavaTypeCreate, annotationArr[i], str, z && i == ArraysKt.getLastIndex(typeArr)));
             i++;
         }
         return arrayList;

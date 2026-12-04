@@ -38,12 +38,11 @@ import com.google.common.util.concurrent.Futures;
 import com.google.common.util.concurrent.ListenableFuture;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import com.google.errorprone.annotations.DoNotMock;
-import java.util.Collection;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @DoNotMock
 public class MediaSession {
     private final MediaSessionImpl impl;
@@ -241,7 +240,7 @@ public class MediaSession {
             if (this.bitmapLoader == null) {
                 this.bitmapLoader = new CacheBitmapLoader(new DataSourceBitmapLoader(this.context));
             }
-            return new MediaSession(this.context, this.f143id, this.player, this.sessionActivity, this.customLayout, this.callback, this.tokenExtras, this.sessionExtras, (androidx.media3.common.util.BitmapLoader) Assertions.checkNotNull(this.bitmapLoader), this.playIfSuppressed, this.isPeriodicPositionUpdateEnabled, 0);
+            return new MediaSession(this.context, this.id, this.player, this.sessionActivity, this.customLayout, this.callback, this.tokenExtras, this.sessionExtras, (androidx.media3.common.util.BitmapLoader) Assertions.checkNotNull(this.bitmapLoader), this.playIfSuppressed, this.isPeriodicPositionUpdateEnabled, 0);
         }
     }
 
@@ -298,7 +297,7 @@ public class MediaSession {
         }
 
         public int hashCode() {
-            return Objects.hashCode(this.controllerCb, this.remoteUserInfo);
+            return Objects.hashCode(new Object[]{this.controllerCb, this.remoteUserInfo});
         }
 
         public boolean equals(@Nullable Object obj) {
@@ -463,12 +462,12 @@ public class MediaSession {
     public final ListenableFuture<SessionResult> setCustomLayout(ControllerInfo controllerInfo, List<CommandButton> list) {
         Assertions.checkNotNull(controllerInfo, "controller must not be null");
         Assertions.checkNotNull(list, "layout must not be null");
-        return this.impl.setCustomLayout(controllerInfo, ImmutableList.copyOf((Collection) list));
+        return this.impl.setCustomLayout(controllerInfo, ImmutableList.copyOf(list));
     }
 
     public final void setCustomLayout(List<CommandButton> list) {
         Assertions.checkNotNull(list, "layout must not be null");
-        this.impl.setCustomLayout(ImmutableList.copyOf((Collection) list));
+        this.impl.setCustomLayout(ImmutableList.copyOf(list));
     }
 
     public final void setAvailableCommands(ControllerInfo controllerInfo, SessionCommands sessionCommands, Player.Commands commands) {
@@ -620,7 +619,6 @@ public class MediaSession {
         @UnstableApi
         default ListenableFuture<MediaItemsWithStartPosition> onSetMediaItems(MediaSession mediaSession, ControllerInfo controllerInfo, List<MediaItem> list, final int i, final long j) {
             return Util.transformFutureAsync(onAddMediaItems(mediaSession, controllerInfo, list), new AsyncFunction() { // from class: androidx.media3.session.MediaSession$Callback$$ExternalSyntheticLambda0
-                @Override // com.google.common.util.concurrent.AsyncFunction
                 public final ListenableFuture apply(Object obj) {
                     return MediaSession.Callback.lambda$onSetMediaItems$0(i, j, (List) obj);
                 }
@@ -645,7 +643,7 @@ public class MediaSession {
         public final long startPositionMs;
 
         public MediaItemsWithStartPosition(List<MediaItem> list, int i, long j) {
-            this.mediaItems = ImmutableList.copyOf((Collection) list);
+            this.mediaItems = ImmutableList.copyOf(list);
             this.startIndex = i;
             this.startPositionMs = j;
         }
@@ -724,7 +722,7 @@ public class MediaSession {
 
             @CanIgnoreReturnValue
             public AcceptedResultBuilder setCustomLayout(@Nullable List<CommandButton> list) {
-                this.customLayout = list == null ? null : ImmutableList.copyOf((Collection) list);
+                this.customLayout = list == null ? null : ImmutableList.copyOf(list);
                 return this;
             }
 
@@ -759,7 +757,7 @@ public class MediaSession {
         }
 
         public static ConnectionResult reject() {
-            return new ConnectionResult(false, SessionCommands.EMPTY, Player.Commands.EMPTY, ImmutableList.m1516of(), Bundle.EMPTY, null);
+            return new ConnectionResult(false, SessionCommands.EMPTY, Player.Commands.EMPTY, ImmutableList.of(), Bundle.EMPTY, null);
         }
     }
 
@@ -768,9 +766,7 @@ public class MediaSession {
         Callback callback;
         final Context context;
         ImmutableList customLayout;
-
-        /* JADX INFO: renamed from: id */
-        String f143id;
+        String id;
         boolean isPeriodicPositionUpdateEnabled;
         boolean playIfSuppressed;
         final Player player;
@@ -782,12 +778,12 @@ public class MediaSession {
             this.context = (Context) Assertions.checkNotNull(context);
             this.player = (Player) Assertions.checkNotNull(player);
             Assertions.checkArgument(player.canAdvertiseSession());
-            this.f143id = "";
+            this.id = "";
             this.callback = callback;
             Bundle bundle = Bundle.EMPTY;
             this.tokenExtras = bundle;
             this.sessionExtras = bundle;
-            this.customLayout = ImmutableList.m1516of();
+            this.customLayout = ImmutableList.of();
             this.playIfSuppressed = true;
             this.isPeriodicPositionUpdateEnabled = true;
         }
@@ -801,7 +797,7 @@ public class MediaSession {
         }
 
         public BuilderBase setId(String str) {
-            this.f143id = (String) Assertions.checkNotNull(str);
+            this.id = (String) Assertions.checkNotNull(str);
             return this;
         }
 
@@ -826,7 +822,7 @@ public class MediaSession {
         }
 
         public BuilderBase setCustomLayout(List list) {
-            this.customLayout = ImmutableList.copyOf((Collection) list);
+            this.customLayout = ImmutableList.copyOf(list);
             return this;
         }
 

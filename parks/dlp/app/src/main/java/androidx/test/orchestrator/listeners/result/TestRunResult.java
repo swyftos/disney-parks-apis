@@ -7,7 +7,7 @@ import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class TestRunResult implements ITestRunListener {
     private static final String LOG_TAG = "TestRunResult";
     private Map testResults = new LinkedHashMap();
@@ -190,9 +190,9 @@ public class TestRunResult implements ITestRunListener {
                 try {
                     return Long.toString(Long.parseLong(str) + Long.parseLong(str2));
                 } catch (NumberFormatException unused) {
-                    return Double.toString(Double.parseDouble(str) + Double.parseDouble(str2));
                 }
             } catch (NumberFormatException unused2) {
+                return Double.toString(Double.parseDouble(str) + Double.parseDouble(str2));
             }
         }
         return str2;

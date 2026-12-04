@@ -13,7 +13,7 @@ import com.amazonaws.util.json.JsonUtils;
 import java.io.StringWriter;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class AdminResetUserPasswordRequestMarshaller implements Marshaller<Request<AdminResetUserPasswordRequest>, AdminResetUserPasswordRequest> {
     @Override // com.amazonaws.transform.Marshaller
     public Request<AdminResetUserPasswordRequest> marshall(AdminResetUserPasswordRequest adminResetUserPasswordRequest) {

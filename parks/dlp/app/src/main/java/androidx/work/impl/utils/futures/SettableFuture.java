@@ -4,7 +4,7 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
 import com.google.common.util.concurrent.ListenableFuture;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public final class SettableFuture<V> extends AbstractFuture<V> {
     public static <V> SettableFuture<V> create() {

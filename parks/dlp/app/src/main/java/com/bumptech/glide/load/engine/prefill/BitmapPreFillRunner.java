@@ -15,7 +15,7 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final class BitmapPreFillRunner implements Runnable {
     private static final Clock DEFAULT_CLOCK = new Clock();
     static final long MAX_BACKOFF_MS = TimeUnit.SECONDS.toMillis(1);

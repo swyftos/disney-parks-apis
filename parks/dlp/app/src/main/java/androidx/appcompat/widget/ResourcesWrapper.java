@@ -17,7 +17,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 abstract class ResourcesWrapper extends Resources {
     private final Resources mResources;
 

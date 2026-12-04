@@ -9,7 +9,7 @@ import java.util.Collections;
 import java.util.Set;
 import java.util.WeakHashMap;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final class FirstFrameWaiter implements FrameWaiter {
     volatile boolean isFirstFrameSet;
     final Set pendingActivities = Collections.newSetFromMap(new WeakHashMap());

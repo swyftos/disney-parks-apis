@@ -5,7 +5,7 @@ import androidx.annotation.NonNull;
 import com.urbanairship.json.JsonException;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public enum MediaFit {
     CENTER("center", ImageView.ScaleType.CENTER),
     CENTER_INSIDE("center_inside", ImageView.ScaleType.FIT_CENTER),
@@ -20,6 +20,7 @@ public enum MediaFit {
         this.scaleType = scaleType;
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.urbanairship.json.JsonException */
     @NonNull
     public static MediaFit from(@NonNull String str) throws JsonException {
         for (MediaFit mediaFit : values()) {

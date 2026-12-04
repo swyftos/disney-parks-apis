@@ -1,30 +1,21 @@
 package org.bouncycastle.pqc.math.linearalgebra;
 
-import androidx.camera.video.AudioStats;
-import androidx.constraintlayout.core.motion.utils.TypedValues;
-import androidx.media3.exoplayer.analytics.AnalyticsListener;
-import androidx.media3.exoplayer.trackselection.AdaptiveTrackSelection;
-import androidx.media3.extractor.p007ts.TsExtractor;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
-import com.contentsquare.android.api.Currencies;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.math.BigInteger;
 import java.security.SecureRandom;
+import okhttp3.internal.http.StatusLine;
 import org.bouncycastle.bcpg.PublicKeyAlgorithmTags;
 import org.bouncycastle.crypto.CryptoServicesRegistrar;
 import org.bouncycastle.math.Primes;
 import org.bouncycastle.util.BigIntegers;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class IntegerFunctions {
     private static final BigInteger ZERO = BigInteger.valueOf(0);
     private static final BigInteger ONE = BigInteger.valueOf(1);
     private static final BigInteger TWO = BigInteger.valueOf(2);
     private static final BigInteger FOUR = BigInteger.valueOf(4);
     private static final int[] SMALL_PRIMES = {3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41};
-
-    /* JADX INFO: renamed from: sr */
-    private static SecureRandom f4938sr = null;
+    private static SecureRandom sr = null;
     private static final int[] jacobiTable = {0, 1, 0, -1, 0, -1, 0, 1};
 
     public static BigInteger binomial(int i, int i2) {
@@ -175,7 +166,7 @@ public final class IntegerFunctions {
     public static float intRoot(int i, int i2) {
         float fFloatPow;
         float fFloatPow2 = i / i2;
-        float f = BitmapDescriptorFactory.HUE_RED;
+        float f = 0.0f;
         while (Math.abs(f - fFloatPow2) > 1.0E-4d) {
             while (true) {
                 fFloatPow = floatPow(fFloatPow2, i2);
@@ -336,7 +327,7 @@ public final class IntegerFunctions {
 
     public static double log(double d) {
         double d2 = 1.0d;
-        if (d > AudioStats.AUDIO_AMPLITUDE_NONE && d < 1.0d) {
+        if (d > 0.0d && d < 1.0d) {
             return -log(1.0d / d);
         }
         int i = 0;
@@ -516,7 +507,7 @@ public final class IntegerFunctions {
     }
 
     public static boolean passesSmallPrimeTest(BigInteger bigInteger) {
-        int[] iArr = {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, PublicKeyAlgorithmTags.EXPERIMENTAL_4, PublicKeyAlgorithmTags.EXPERIMENTAL_8, 109, 113, 127, 131, 137, TsExtractor.TS_STREAM_TYPE_DTS_UHD, 149, 151, 157, 163, 167, 173, 179, 181, Currencies.HRK, 193, 197, 199, Primes.SMALL_FACTOR_LIMIT, 223, 227, 229, 233, 239, 241, 251, 257, 263, 269, 271, 277, 281, 283, 293, 307, 311, 313, TypedValues.AttributesType.TYPE_EASING, 331, 337, 347, 349, 353, 359, 367, 373, 379, 383, 389, 397, TypedValues.CycleType.TYPE_CURVE_FIT, 409, 419, 421, 431, 433, 439, 443, 449, 457, 461, 463, 467, 479, 487, 491, 499, TypedValues.PositionType.TYPE_PERCENT_WIDTH, 509, 521, 523, 541, 547, 557, 563, 569, 571, 577, 587, 593, 599, 601, TypedValues.MotionType.TYPE_PATHMOTION_ARC, 613, 617, 619, 631, 641, Currencies.RUB, 647, 653, 659, 661, 673, 677, 683, 691, TypedValues.TransitionType.TYPE_FROM, 709, AdaptiveTrackSelection.DEFAULT_MAX_HEIGHT_TO_DISCARD, 727, 733, 739, 743, 751, 757, 761, 769, 773, 787, 797, 809, 811, 821, 823, 827, 829, 839, 853, 857, 859, 863, 877, 881, 883, 887, 907, 911, 919, Currencies.MRU, 937, Currencies.RSD, Currencies.CHE, Currencies.XPF, Currencies.ZMW, Currencies.AFN, Currencies.BAM, 983, 991, Currencies.USN, 1009, 1013, 1019, 1021, AnalyticsListener.EVENT_AUDIO_TRACK_INITIALIZED, 1033, 1039, 1049, 1051, 1061, 1063, 1069, 1087, 1091, 1093, 1097, 1103, 1109, 1117, 1123, 1129, 1151, 1153, 1163, 1171, 1181, 1187, 1193, 1201, 1213, 1217, 1223, 1229, 1231, 1237, 1249, 1259, 1277, AdaptiveTrackSelection.DEFAULT_MAX_WIDTH_TO_DISCARD, 1283, 1289, 1291, 1297, 1301, 1303, 1307, 1319, 1321, 1327, 1361, 1367, 1373, 1381, 1399, 1409, 1423, 1427, 1429, 1433, 1439, 1447, 1451, 1453, 1459, 1471, 1481, 1483, 1487, 1489, 1493, 1499};
+        int[] iArr = {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, PublicKeyAlgorithmTags.EXPERIMENTAL_4, PublicKeyAlgorithmTags.EXPERIMENTAL_8, PublicKeyAlgorithmTags.EXPERIMENTAL_10, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199, Primes.SMALL_FACTOR_LIMIT, 223, 227, 229, 233, 239, 241, 251, 257, 263, 269, 271, 277, 281, 283, 293, StatusLine.HTTP_TEMP_REDIRECT, 311, 313, 317, 331, 337, 347, 349, 353, 359, 367, 373, 379, 383, 389, 397, 401, 409, 419, StatusLine.HTTP_MISDIRECTED_REQUEST, 431, 433, 439, 443, 449, 457, 461, 463, 467, 479, 487, 491, 499, 503, 509, 521, 523, 541, 547, 557, 563, 569, 571, 577, 587, 593, 599, 601, 607, 613, 617, 619, 631, 641, 643, 647, 653, 659, 661, 673, 677, 683, 691, 701, 709, 719, 727, 733, 739, 743, 751, 757, 761, 769, 773, 787, 797, 809, 811, 821, 823, 827, 829, 839, 853, 857, 859, 863, 877, 881, 883, 887, 907, 911, 919, 929, 937, 941, 947, 953, 967, 971, 977, 983, 991, 997, 1009, 1013, 1019, 1021, 1031, 1033, 1039, 1049, 1051, 1061, 1063, 1069, 1087, 1091, 1093, 1097, 1103, 1109, 1117, 1123, 1129, 1151, 1153, 1163, 1171, 1181, 1187, 1193, 1201, 1213, 1217, 1223, 1229, 1231, 1237, 1249, 1259, 1277, 1279, 1283, 1289, 1291, 1297, 1301, 1303, 1307, 1319, 1321, 1327, 1361, 1367, 1373, 1381, 1399, 1409, 1423, 1427, 1429, 1433, 1439, 1447, 1451, 1453, 1459, 1471, 1481, 1483, 1487, 1489, 1493, 1499};
         for (int i = 0; i < 239; i++) {
             if (bigInteger.mod(BigInteger.valueOf(iArr[i])).equals(ZERO)) {
                 return false;
@@ -550,16 +541,16 @@ public final class IntegerFunctions {
     }
 
     public static BigInteger randomize(BigInteger bigInteger) {
-        if (f4938sr == null) {
-            f4938sr = CryptoServicesRegistrar.getSecureRandom();
+        if (sr == null) {
+            sr = CryptoServicesRegistrar.getSecureRandom();
         }
-        return randomize(bigInteger, f4938sr);
+        return randomize(bigInteger, sr);
     }
 
     public static BigInteger randomize(BigInteger bigInteger, SecureRandom secureRandom) {
         int iBitLength = bigInteger.bitLength();
         BigInteger bigIntegerValueOf = BigInteger.valueOf(0L);
-        if (secureRandom == null && (secureRandom = f4938sr) == null) {
+        if (secureRandom == null && (secureRandom = sr) == null) {
             secureRandom = CryptoServicesRegistrar.getSecureRandom();
         }
         for (int i = 0; i < 20; i++) {
@@ -646,7 +637,7 @@ public final class IntegerFunctions {
         int i;
         BigInteger bigIntegerAdd = ZERO;
         if (bigInteger.compareTo(bigIntegerAdd) < 0) {
-            throw new ArithmeticException("cannot extract root of negative number" + bigInteger + InstructionFileId.DOT);
+            throw new ArithmeticException("cannot extract root of negative number" + bigInteger + ".");
         }
         int iBitLength = bigInteger.bitLength();
         if ((iBitLength & 1) != 0) {

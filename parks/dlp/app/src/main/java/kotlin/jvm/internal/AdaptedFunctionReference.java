@@ -4,7 +4,7 @@ import java.io.Serializable;
 import kotlin.SinceKotlin;
 import kotlin.reflect.KDeclarationContainer;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @SinceKotlin(version = "1.4")
 public class AdaptedFunctionReference implements FunctionBase, Serializable {
     private final int arity;

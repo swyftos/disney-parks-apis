@@ -35,7 +35,6 @@ import androidx.core.util.Preconditions;
 import androidx.core.view.TintableBackgroundView;
 import androidx.core.view.ViewCompat;
 import androidx.core.widget.TintableImageSourceView;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.R;
 import com.google.android.material.animation.MotionSpec;
 import com.google.android.material.animation.TransformationCallback;
@@ -57,7 +56,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class FloatingActionButton extends VisibilityAwareImageButton implements TintableBackgroundView, TintableImageSourceView, ExpandableTransformationWidget, Shapeable, CoordinatorLayout.AttachedBehavior {
     private static final int DEF_STYLE_RES = R.style.Widget_Design_FloatingActionButton;
     public static final int NO_CUSTOM_SIZE = 0;
@@ -116,9 +115,9 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
         this.size = typedArrayObtainStyledAttributes.getInt(R.styleable.FloatingActionButton_fabSize, -1);
         this.customSize = typedArrayObtainStyledAttributes.getDimensionPixelSize(R.styleable.FloatingActionButton_fabCustomSize, 0);
         this.borderWidth = typedArrayObtainStyledAttributes.getDimensionPixelSize(R.styleable.FloatingActionButton_borderWidth, 0);
-        float dimension = typedArrayObtainStyledAttributes.getDimension(R.styleable.FloatingActionButton_elevation, BitmapDescriptorFactory.HUE_RED);
-        float dimension2 = typedArrayObtainStyledAttributes.getDimension(R.styleable.FloatingActionButton_hoveredFocusedTranslationZ, BitmapDescriptorFactory.HUE_RED);
-        float dimension3 = typedArrayObtainStyledAttributes.getDimension(R.styleable.FloatingActionButton_pressedTranslationZ, BitmapDescriptorFactory.HUE_RED);
+        float dimension = typedArrayObtainStyledAttributes.getDimension(R.styleable.FloatingActionButton_elevation, 0.0f);
+        float dimension2 = typedArrayObtainStyledAttributes.getDimension(R.styleable.FloatingActionButton_hoveredFocusedTranslationZ, 0.0f);
+        float dimension3 = typedArrayObtainStyledAttributes.getDimension(R.styleable.FloatingActionButton_pressedTranslationZ, 0.0f);
         this.compatPadding = typedArrayObtainStyledAttributes.getBoolean(R.styleable.FloatingActionButton_useCompatPadding, false);
         int dimensionPixelSize = getResources().getDimensionPixelSize(R.dimen.mtrl_fab_min_touch_target);
         setMaxImageSize(typedArrayObtainStyledAttributes.getDimensionPixelSize(R.styleable.FloatingActionButton_maxImageSize, 0));
@@ -180,7 +179,6 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
         }
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.AttachedBehavior
     @NonNull
     public CoordinatorLayout.Behavior<FloatingActionButton> getBehavior() {
         return new Behavior();
@@ -214,29 +212,24 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
         }
     }
 
-    @Override // androidx.core.view.TintableBackgroundView
     public void setSupportBackgroundTintList(@Nullable ColorStateList colorStateList) {
         setBackgroundTintList(colorStateList);
     }
 
-    @Override // androidx.core.view.TintableBackgroundView
     @Nullable
     public ColorStateList getSupportBackgroundTintList() {
         return getBackgroundTintList();
     }
 
-    @Override // androidx.core.view.TintableBackgroundView
     public void setSupportBackgroundTintMode(@Nullable PorterDuff.Mode mode) {
         setBackgroundTintMode(mode);
     }
 
-    @Override // androidx.core.view.TintableBackgroundView
     @Nullable
     public PorterDuff.Mode getSupportBackgroundTintMode() {
         return getBackgroundTintMode();
     }
 
-    @Override // androidx.core.widget.TintableImageSourceView
     public void setSupportImageTintList(@Nullable ColorStateList colorStateList) {
         if (this.imageTint != colorStateList) {
             this.imageTint = colorStateList;
@@ -244,13 +237,11 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
         }
     }
 
-    @Override // androidx.core.widget.TintableImageSourceView
     @Nullable
     public ColorStateList getSupportImageTintList() {
         return this.imageTint;
     }
 
-    @Override // androidx.core.widget.TintableImageSourceView
     public void setSupportImageTintMode(@Nullable PorterDuff.Mode mode) {
         if (this.imageMode != mode) {
             this.imageMode = mode;
@@ -258,7 +249,6 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
         }
     }
 
-    @Override // androidx.core.widget.TintableImageSourceView
     @Nullable
     public PorterDuff.Mode getSupportImageTintMode() {
         return this.imageMode;
@@ -519,17 +509,19 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
         getImpl().jumpDrawableToCurrentState();
     }
 
+    /* JADX WARN: Type inference failed for: r1v0, types: [android.os.Parcelable, com.google.android.material.stateful.ExtendableSavedState] */
     @Override // android.view.View
     protected Parcelable onSaveInstanceState() {
         Parcelable parcelableOnSaveInstanceState = super.onSaveInstanceState();
         if (parcelableOnSaveInstanceState == null) {
             parcelableOnSaveInstanceState = new Bundle();
         }
-        ExtendableSavedState extendableSavedState = new ExtendableSavedState(parcelableOnSaveInstanceState);
+        ?? extendableSavedState = new ExtendableSavedState(parcelableOnSaveInstanceState);
         extendableSavedState.extendableStates.put("expandableWidgetHelper", this.expandableWidgetHelper.onSaveInstanceState());
         return extendableSavedState;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // android.view.View
     protected void onRestoreInstanceState(Parcelable parcelable) {
         if (!(parcelable instanceof ExtendableSavedState)) {
@@ -538,7 +530,7 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
         }
         ExtendableSavedState extendableSavedState = (ExtendableSavedState) parcelable;
         super.onRestoreInstanceState(extendableSavedState.getSuperState());
-        this.expandableWidgetHelper.onRestoreInstanceState((Bundle) Preconditions.checkNotNull(extendableSavedState.extendableStates.get("expandableWidgetHelper")));
+        this.expandableWidgetHelper.onRestoreInstanceState((Bundle) Preconditions.checkNotNull((Bundle) extendableSavedState.extendableStates.get("expandableWidgetHelper")));
     }
 
     @Deprecated
@@ -598,7 +590,7 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
             return super.isAutoHideEnabled();
         }
 
-        @Override // com.google.android.material.floatingactionbutton.FloatingActionButton.BaseBehavior, androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+        @Override // com.google.android.material.floatingactionbutton.FloatingActionButton.BaseBehavior
         public /* bridge */ /* synthetic */ void onAttachedToLayoutParams(@NonNull CoordinatorLayout.LayoutParams layoutParams) {
             super.onAttachedToLayoutParams(layoutParams);
         }
@@ -656,14 +648,12 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
             return this.autoHideEnabled;
         }
 
-        @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
         public void onAttachedToLayoutParams(@NonNull CoordinatorLayout.LayoutParams layoutParams) {
             if (layoutParams.dodgeInsetEdges == 0) {
                 layoutParams.dodgeInsetEdges = 80;
             }
         }
 
-        @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
         public boolean onDependentViewChanged(CoordinatorLayout coordinatorLayout, @NonNull FloatingActionButton floatingActionButton, View view) {
             if (view instanceof AppBarLayout) {
                 updateFabVisibilityForAppBarLayout(coordinatorLayout, (AppBarLayout) view, floatingActionButton);
@@ -677,9 +667,9 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
         }
 
         private static boolean isBottomSheet(View view) {
-            ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
+            CoordinatorLayout.LayoutParams layoutParams = view.getLayoutParams();
             if (layoutParams instanceof CoordinatorLayout.LayoutParams) {
-                return ((CoordinatorLayout.LayoutParams) layoutParams).getBehavior() instanceof BottomSheetBehavior;
+                return layoutParams.getBehavior() instanceof BottomSheetBehavior;
             }
             return false;
         }
@@ -690,7 +680,7 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
         }
 
         private boolean shouldUpdateVisibility(View view, FloatingActionButton floatingActionButton) {
-            return this.autoHideEnabled && ((CoordinatorLayout.LayoutParams) floatingActionButton.getLayoutParams()).getAnchorId() == view.getId() && floatingActionButton.getUserSetVisibility() == 0;
+            return this.autoHideEnabled && floatingActionButton.getLayoutParams().getAnchorId() == view.getId() && floatingActionButton.getUserSetVisibility() == 0;
         }
 
         private boolean updateFabVisibilityForAppBarLayout(CoordinatorLayout coordinatorLayout, AppBarLayout appBarLayout, FloatingActionButton floatingActionButton) {
@@ -714,7 +704,7 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
             if (!shouldUpdateVisibility(view, floatingActionButton)) {
                 return false;
             }
-            if (view.getTop() < (floatingActionButton.getHeight() / 2) + ((ViewGroup.MarginLayoutParams) ((CoordinatorLayout.LayoutParams) floatingActionButton.getLayoutParams())).topMargin) {
+            if (view.getTop() < (floatingActionButton.getHeight() / 2) + ((ViewGroup.MarginLayoutParams) floatingActionButton.getLayoutParams()).topMargin) {
                 floatingActionButton.hide(this.internalAutoHideListener, false);
                 return true;
             }
@@ -722,12 +712,11 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
             return true;
         }
 
-        @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
         public boolean onLayoutChild(@NonNull CoordinatorLayout coordinatorLayout, @NonNull FloatingActionButton floatingActionButton, int i) {
-            List<View> dependencies = coordinatorLayout.getDependencies(floatingActionButton);
+            List dependencies = coordinatorLayout.getDependencies(floatingActionButton);
             int size = dependencies.size();
             for (int i2 = 0; i2 < size; i2++) {
-                View view = dependencies.get(i2);
+                View view = (View) dependencies.get(i2);
                 if (view instanceof AppBarLayout) {
                     if (updateFabVisibilityForAppBarLayout(coordinatorLayout, (AppBarLayout) view, floatingActionButton)) {
                         break;
@@ -743,7 +732,6 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
             return true;
         }
 
-        @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
         public boolean getInsetDodgeRect(@NonNull CoordinatorLayout coordinatorLayout, @NonNull FloatingActionButton floatingActionButton, @NonNull Rect rect) {
             Rect rect2 = floatingActionButton.shadowPadding;
             rect.set(floatingActionButton.getLeft() + rect2.left, floatingActionButton.getTop() + rect2.top, floatingActionButton.getRight() - rect2.right, floatingActionButton.getBottom() - rect2.bottom);
@@ -756,7 +744,7 @@ public class FloatingActionButton extends VisibilityAwareImageButton implements 
             if (rect == null || rect.centerX() <= 0 || rect.centerY() <= 0) {
                 return;
             }
-            CoordinatorLayout.LayoutParams layoutParams = (CoordinatorLayout.LayoutParams) floatingActionButton.getLayoutParams();
+            CoordinatorLayout.LayoutParams layoutParams = floatingActionButton.getLayoutParams();
             int i2 = 0;
             if (floatingActionButton.getRight() >= coordinatorLayout.getWidth() - ((ViewGroup.MarginLayoutParams) layoutParams).rightMargin) {
                 i = rect.right;

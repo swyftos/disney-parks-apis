@@ -3,7 +3,6 @@ package com.swmansion.reanimated.layoutReanimation;
 import android.view.View;
 import android.view.ViewGroup;
 import com.facebook.react.bridge.ReactApplicationContext;
-import com.facebook.react.bridge.ReactContext;
 import com.facebook.react.bridge.UiThreadUtil;
 import com.facebook.react.uimanager.IllegalViewOperationException;
 import com.facebook.react.uimanager.NativeViewHierarchyManager;
@@ -20,7 +19,7 @@ import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class ReaLayoutAnimator extends LayoutAnimationController {
     private final ReactApplicationContext mContext;
     private final WeakReference<NativeViewHierarchyManager> mWeakNativeViewHierarchyManager;
@@ -38,12 +37,11 @@ class ReaLayoutAnimator extends LayoutAnimationController {
             return;
         }
         this.mInitialized = true;
-        AnimationsManager animationsManager = ((ReanimatedModule) this.mContext.getNativeModule(ReanimatedModule.class)).getNodesManager().getAnimationsManager();
+        AnimationsManager animationsManager = this.mContext.getNativeModule(ReanimatedModule.class).getNodesManager().getAnimationsManager();
         this.mAnimationsManager = animationsManager;
         animationsManager.setReanimatedNativeHierarchyManager((ReanimatedNativeHierarchyManager) this.mWeakNativeViewHierarchyManager.get());
     }
 
-    @Override // com.facebook.react.uimanager.layoutanimation.LayoutAnimationController
     public boolean shouldAnimateLayout(View view) {
         if (isLayoutAnimationEnabled()) {
             return (view == null || view.getParent() == null) ? false : true;
@@ -51,7 +49,6 @@ class ReaLayoutAnimator extends LayoutAnimationController {
         return super.shouldAnimateLayout(view);
     }
 
-    @Override // com.facebook.react.uimanager.layoutanimation.LayoutAnimationController
     public void reset() {
         super.reset();
         for (View view : this.viewsToSnapshot) {
@@ -60,7 +57,6 @@ class ReaLayoutAnimator extends LayoutAnimationController {
         this.viewsToSnapshot.clear();
     }
 
-    @Override // com.facebook.react.uimanager.layoutanimation.LayoutAnimationController
     public void applyLayoutUpdate(View view, int i, int i2, int i3, int i4) {
         if (!isLayoutAnimationEnabled()) {
             super.applyLayoutUpdate(view, i, i2, i3, i4);
@@ -87,7 +83,6 @@ class ReaLayoutAnimator extends LayoutAnimationController {
         this.mAnimationsManager.onViewUpdate(view, snapshot, new Snapshot(view, this.mWeakNativeViewHierarchyManager.get()));
     }
 
-    @Override // com.facebook.react.uimanager.layoutanimation.LayoutAnimationController
     public void deleteView(View view, final LayoutAnimationListener layoutAnimationListener) {
         if (!isLayoutAnimationEnabled()) {
             super.deleteView(view, layoutAnimationListener);
@@ -101,10 +96,9 @@ class ReaLayoutAnimator extends LayoutAnimationController {
                     if (nativeViewHierarchyManager.resolveViewManager(((View) view.getParent().getParent()).getId()).getName().equals(ScreenStackViewManager.REACT_CLASS)) {
                         this.mAnimationsManager.cancelAnimationsInSubviews(view);
                         super.deleteView(view, layoutAnimationListener);
-                        EventDispatcher eventDispatcherForReactTag = UIManagerHelper.getEventDispatcherForReactTag((ReactContext) view.getContext(), view.getId());
+                        EventDispatcher eventDispatcherForReactTag = UIManagerHelper.getEventDispatcherForReactTag(view.getContext(), view.getId());
                         if (eventDispatcherForReactTag != null) {
                             eventDispatcherForReactTag.addListener(new EventDispatcherListener() { // from class: com.swmansion.reanimated.layoutReanimation.ReaLayoutAnimator$$ExternalSyntheticLambda0
-                                @Override // com.facebook.react.uimanager.events.EventDispatcherListener
                                 public final void onEventDispatch(Event event) {
                                     this.f$0.lambda$deleteView$0(event);
                                 }

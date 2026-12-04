@@ -2,10 +2,9 @@ package org.junit.internal;
 
 import java.lang.reflect.Array;
 import java.util.Arrays;
-import okhttp3.HttpUrl;
 import org.junit.Assert;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class ComparisonCriteria {
     private static final Object END_OF_ARRAY_SENTINEL = objectWithToString("end of array");
 
@@ -84,7 +83,7 @@ public abstract class ComparisonCriteria {
     private String componentTypeName(Class cls) {
         Class<?> componentType = cls.getComponentType();
         if (componentType.isArray()) {
-            return componentTypeName(componentType) + HttpUrl.PATH_SEGMENT_ENCODE_SET_URI;
+            return componentTypeName(componentType) + "[]";
         }
         return componentType.getName();
     }

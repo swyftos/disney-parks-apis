@@ -32,7 +32,7 @@ import com.google.android.material.internal.ViewUtils;
 import com.google.android.material.motion.MaterialBackOrchestrator;
 import com.google.android.material.shape.MaterialShapeDrawable;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class BottomSheetDialog extends AppCompatDialog {
 
     @Nullable
@@ -51,11 +51,13 @@ public class BottomSheetDialog extends AppCompatDialog {
     private EdgeToEdgeCallback edgeToEdgeCallback;
     private boolean edgeToEdgeEnabled;
 
+    /* JADX WARN: Multi-variable type inference failed */
     public BottomSheetDialog(@NonNull Context context) {
         this(context, 0);
         this.edgeToEdgeEnabled = getContext().getTheme().obtainStyledAttributes(new int[]{R.attr.enableEdgeToEdge}).getBoolean(0, false);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public BottomSheetDialog(@NonNull Context context, @StyleRes int i) {
         super(context, getThemeResId(context, i));
         this.cancelable = true;
@@ -76,6 +78,7 @@ public class BottomSheetDialog extends AppCompatDialog {
         this.edgeToEdgeEnabled = getContext().getTheme().obtainStyledAttributes(new int[]{R.attr.enableEdgeToEdge}).getBoolean(0, false);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     protected BottomSheetDialog(@NonNull Context context, boolean z, DialogInterface.OnCancelListener onCancelListener) {
         super(context, z, onCancelListener);
         this.cancelable = true;
@@ -97,12 +100,11 @@ public class BottomSheetDialog extends AppCompatDialog {
         this.edgeToEdgeEnabled = getContext().getTheme().obtainStyledAttributes(new int[]{R.attr.enableEdgeToEdge}).getBoolean(0, false);
     }
 
-    @Override // androidx.appcompat.app.AppCompatDialog, androidx.activity.ComponentDialog, android.app.Dialog
     public void setContentView(@LayoutRes int i) {
         super.setContentView(wrapInBottomSheet(i, null, null));
     }
 
-    @Override // androidx.appcompat.app.AppCompatDialog, androidx.activity.ComponentDialog, android.app.Dialog
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         Window window = getWindow();
@@ -113,19 +115,17 @@ public class BottomSheetDialog extends AppCompatDialog {
         }
     }
 
-    @Override // androidx.appcompat.app.AppCompatDialog, androidx.activity.ComponentDialog, android.app.Dialog
     public void setContentView(View view) {
         super.setContentView(wrapInBottomSheet(0, view, null));
     }
 
-    @Override // androidx.appcompat.app.AppCompatDialog, androidx.activity.ComponentDialog, android.app.Dialog
     public void setContentView(View view, ViewGroup.LayoutParams layoutParams) {
         super.setContentView(wrapInBottomSheet(0, view, layoutParams));
     }
 
-    @Override // android.app.Dialog
+    /* JADX WARN: Multi-variable type inference failed */
     public void setCancelable(boolean z) {
-        super.setCancelable(z);
+        super/*android.app.Dialog*/.setCancelable(z);
         if (this.cancelable != z) {
             this.cancelable = z;
             BottomSheetBehavior<FrameLayout> bottomSheetBehavior = this.behavior;
@@ -138,9 +138,8 @@ public class BottomSheetDialog extends AppCompatDialog {
         }
     }
 
-    @Override // androidx.activity.ComponentDialog, android.app.Dialog
     protected void onStart() {
-        super.onStart();
+        super/*androidx.activity.ComponentDialog*/.onStart();
         BottomSheetBehavior<FrameLayout> bottomSheetBehavior = this.behavior;
         if (bottomSheetBehavior == null || bottomSheetBehavior.getState() != 5) {
             return;
@@ -148,9 +147,9 @@ public class BottomSheetDialog extends AppCompatDialog {
         this.behavior.setState(4);
     }
 
-    @Override // android.app.Dialog, android.view.Window.Callback
+    /* JADX WARN: Multi-variable type inference failed */
     public void onAttachedToWindow() {
-        super.onAttachedToWindow();
+        super/*android.app.Dialog*/.onAttachedToWindow();
         Window window = getWindow();
         if (window != null) {
             boolean z = this.edgeToEdgeEnabled && Color.alpha(window.getNavigationBarColor()) < 255;
@@ -171,7 +170,6 @@ public class BottomSheetDialog extends AppCompatDialog {
         updateListeningForBackCallbacks();
     }
 
-    @Override // android.app.Dialog, android.view.Window.Callback
     public void onDetachedFromWindow() {
         EdgeToEdgeCallback edgeToEdgeCallback = this.edgeToEdgeCallback;
         if (edgeToEdgeCallback != null) {
@@ -183,19 +181,19 @@ public class BottomSheetDialog extends AppCompatDialog {
         }
     }
 
-    @Override // android.app.Dialog, android.content.DialogInterface
+    /* JADX WARN: Multi-variable type inference failed */
     public void cancel() {
         BottomSheetBehavior<FrameLayout> behavior = getBehavior();
         if (!this.dismissWithAnimation || behavior.getState() == 5) {
-            super.cancel();
+            super/*android.app.Dialog*/.cancel();
         } else {
             behavior.setState(5);
         }
     }
 
-    @Override // android.app.Dialog
+    /* JADX WARN: Multi-variable type inference failed */
     public void setCanceledOnTouchOutside(boolean z) {
-        super.setCanceledOnTouchOutside(z);
+        super/*android.app.Dialog*/.setCanceledOnTouchOutside(z);
         if (z && !this.cancelable) {
             this.cancelable = true;
         }
@@ -223,11 +221,12 @@ public class BottomSheetDialog extends AppCompatDialog {
         return this.edgeToEdgeEnabled;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private FrameLayout ensureContainerAndBehavior() {
         if (this.container == null) {
             FrameLayout frameLayout = (FrameLayout) View.inflate(getContext(), R.layout.design_bottom_sheet_dialog, null);
             this.container = frameLayout;
-            this.coordinator = (CoordinatorLayout) frameLayout.findViewById(R.id.coordinator);
+            this.coordinator = frameLayout.findViewById(R.id.coordinator);
             FrameLayout frameLayout2 = (FrameLayout) this.container.findViewById(R.id.design_bottom_sheet);
             this.bottomSheet = frameLayout2;
             BottomSheetBehavior<FrameLayout> bottomSheetBehaviorFrom = BottomSheetBehavior.from(frameLayout2);
@@ -239,15 +238,15 @@ public class BottomSheetDialog extends AppCompatDialog {
         return this.container;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private View wrapInBottomSheet(int i, View view, ViewGroup.LayoutParams layoutParams) {
         ensureContainerAndBehavior();
-        CoordinatorLayout coordinatorLayout = (CoordinatorLayout) this.container.findViewById(R.id.coordinator);
+        CoordinatorLayout coordinatorLayoutFindViewById = this.container.findViewById(R.id.coordinator);
         if (i != 0 && view == null) {
-            view = getLayoutInflater().inflate(i, (ViewGroup) coordinatorLayout, false);
+            view = getLayoutInflater().inflate(i, (ViewGroup) coordinatorLayoutFindViewById, false);
         }
         if (this.edgeToEdgeEnabled) {
             ViewCompat.setOnApplyWindowInsetsListener(this.bottomSheet, new OnApplyWindowInsetsListener() { // from class: com.google.android.material.bottomsheet.BottomSheetDialog.1
-                @Override // androidx.core.view.OnApplyWindowInsetsListener
                 public WindowInsetsCompat onApplyWindowInsets(View view2, WindowInsetsCompat windowInsetsCompat) {
                     if (BottomSheetDialog.this.edgeToEdgeCallback != null) {
                         BottomSheetDialog.this.behavior.removeBottomSheetCallback(BottomSheetDialog.this.edgeToEdgeCallback);
@@ -268,17 +267,17 @@ public class BottomSheetDialog extends AppCompatDialog {
         } else {
             this.bottomSheet.addView(view, layoutParams);
         }
-        InstrumentationCallbacks.setOnClickListenerCalled(coordinatorLayout.findViewById(R.id.touch_outside), new View.OnClickListener() { // from class: com.google.android.material.bottomsheet.BottomSheetDialog.2
+        InstrumentationCallbacks.setOnClickListenerCalled(coordinatorLayoutFindViewById.findViewById(R.id.touch_outside), new View.OnClickListener() { // from class: com.google.android.material.bottomsheet.BottomSheetDialog.2
+            /* JADX WARN: Type inference failed for: r2v1, types: [android.app.Dialog, com.google.android.material.bottomsheet.BottomSheetDialog] */
             @Override // android.view.View.OnClickListener
             public void onClick(View view2) {
-                BottomSheetDialog bottomSheetDialog = BottomSheetDialog.this;
-                if (bottomSheetDialog.cancelable && bottomSheetDialog.isShowing() && BottomSheetDialog.this.shouldWindowCloseOnTouchOutside()) {
+                ?? r2 = BottomSheetDialog.this;
+                if (r2.cancelable && r2.isShowing() && BottomSheetDialog.this.shouldWindowCloseOnTouchOutside()) {
                     BottomSheetDialog.this.cancel();
                 }
             }
         });
         ViewCompat.setAccessibilityDelegate(this.bottomSheet, new AccessibilityDelegateCompat() { // from class: com.google.android.material.bottomsheet.BottomSheetDialog.3
-            @Override // androidx.core.view.AccessibilityDelegateCompat
             public void onInitializeAccessibilityNodeInfo(View view2, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
                 super.onInitializeAccessibilityNodeInfo(view2, accessibilityNodeInfoCompat);
                 if (BottomSheetDialog.this.cancelable) {
@@ -289,7 +288,6 @@ public class BottomSheetDialog extends AppCompatDialog {
                 }
             }
 
-            @Override // androidx.core.view.AccessibilityDelegateCompat
             public boolean performAccessibilityAction(View view2, int i2, Bundle bundle) {
                 if (i2 == 1048576) {
                     BottomSheetDialog bottomSheetDialog = BottomSheetDialog.this;
@@ -322,6 +320,7 @@ public class BottomSheetDialog extends AppCompatDialog {
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     boolean shouldWindowCloseOnTouchOutside() {
         if (!this.canceledOnTouchOutsideSet) {
             TypedArray typedArrayObtainStyledAttributes = getContext().obtainStyledAttributes(new int[]{android.R.attr.windowCloseOnTouchOutside});

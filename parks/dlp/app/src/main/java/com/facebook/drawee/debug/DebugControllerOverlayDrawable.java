@@ -7,17 +7,17 @@ import android.graphics.Paint;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import androidx.core.internal.view.SupportMenu;
 import com.facebook.drawee.debug.listener.ImageLoadingTimeListener;
 import com.facebook.drawee.drawable.ScalingUtils;
 import com.facebook.infer.annotation.Nullsafe;
+import com.facebook.react.uimanager.ViewProps;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class DebugControllerOverlayDrawable extends Drawable implements ImageLoadingTimeListener {
     private String mControllerId;
@@ -84,7 +84,7 @@ public class DebugControllerOverlayDrawable extends Drawable implements ImageLoa
 
     public void setControllerId(@Nullable String str) {
         if (str == null) {
-            str = "none";
+            str = ViewProps.NONE;
         }
         this.mControllerId = str;
         invalidateSelf();
@@ -282,7 +282,7 @@ public class DebugControllerOverlayDrawable extends Drawable implements ImageLoa
                 return -256;
             }
         }
-        return SupportMenu.CATEGORY_MASK;
+        return -65536;
     }
 
     public void setFinalImageTimeMs(long j) {

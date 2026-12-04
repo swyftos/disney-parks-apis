@@ -1,12 +1,11 @@
 package kotlin.reflect.jvm.internal.impl.incremental.components;
 
-import ch.qos.logback.core.CoreConstants;
 import java.io.Serializable;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class Position implements Serializable {
 
     @NotNull
@@ -32,7 +31,7 @@ public final class Position implements Serializable {
 
     @NotNull
     public String toString() {
-        return "Position(line=" + this.line + ", column=" + this.column + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+        return "Position(line=" + this.line + ", column=" + this.column + ')';
     }
 
     public static final class Companion {

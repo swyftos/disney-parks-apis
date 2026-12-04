@@ -1,6 +1,5 @@
 package org.apache.commons.lang3.time;
 
-import androidx.constraintlayout.core.motion.utils.TypedValues;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
@@ -8,6 +7,7 @@ import java.time.temporal.Temporal;
 import java.time.temporal.TemporalUnit;
 import java.util.Objects;
 import java.util.concurrent.TimeUnit;
+import kotlin.time.DurationKt;
 import org.apache.commons.lang3.LongRange;
 import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -16,9 +16,9 @@ import org.apache.commons.lang3.function.FailableConsumer;
 import org.apache.commons.lang3.function.FailableRunnable;
 import org.apache.commons.lang3.math.NumberUtils;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class DurationUtils {
-    static final LongRange LONG_TO_INT_RANGE = LongRange.m1947of(NumberUtils.LONG_INT_MIN_VALUE, NumberUtils.LONG_INT_MAX_VALUE);
+    static final LongRange LONG_TO_INT_RANGE = LongRange.of(NumberUtils.LONG_INT_MIN_VALUE, NumberUtils.LONG_INT_MAX_VALUE);
 
     public static <T extends Throwable> void accept(FailableBiConsumer<Long, Integer, T> failableBiConsumer, Duration duration) throws Throwable {
         if (failableBiConsumer == null || duration == null) {
@@ -45,7 +45,7 @@ public class DurationUtils {
     }
 
     public static int getNanosOfMilli(Duration duration) {
-        return zeroIfNull(duration).getNano() % 1000000;
+        return zeroIfNull(duration).getNano() % DurationKt.NANOS_IN_MILLIS;
     }
 
     public static Duration getSeconds(String str, long j) {
@@ -62,8 +62,7 @@ public class DurationUtils {
         return instantNow;
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <E extends Throwable> Duration m1974of(final FailableConsumer<Instant, E> failableConsumer) throws Throwable {
+    public static <E extends Throwable> Duration of(final FailableConsumer<Instant, E> failableConsumer) throws Throwable {
         Objects.requireNonNull(failableConsumer);
         return since(now(new FailableConsumer() { // from class: org.apache.commons.lang3.time.DurationUtils$$ExternalSyntheticLambda1
             @Override // org.apache.commons.lang3.function.FailableConsumer
@@ -73,9 +72,8 @@ public class DurationUtils {
         }));
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <E extends Throwable> Duration m1975of(final FailableRunnable<E> failableRunnable) throws Throwable {
-        return m1974of(new FailableConsumer() { // from class: org.apache.commons.lang3.time.DurationUtils$$ExternalSyntheticLambda0
+    public static <E extends Throwable> Duration of(final FailableRunnable<E> failableRunnable) throws Throwable {
+        return of(new FailableConsumer() { // from class: org.apache.commons.lang3.time.DurationUtils$$ExternalSyntheticLambda0
             @Override // org.apache.commons.lang3.function.FailableConsumer
             public final void accept(Object obj) throws Throwable {
                 failableRunnable.run();
@@ -87,8 +85,8 @@ public class DurationUtils {
         return Duration.between(temporal, Instant.now());
     }
 
-    /* JADX INFO: renamed from: org.apache.commons.lang3.time.DurationUtils$1 */
-    static /* synthetic */ class C75671 {
+    /* JADX INFO: renamed from: org.apache.commons.lang3.time.DurationUtils$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$java$util$concurrent$TimeUnit;
 
         static {
@@ -126,7 +124,7 @@ public class DurationUtils {
     }
 
     static ChronoUnit toChronoUnit(TimeUnit timeUnit) {
-        int[] iArr = C75671.$SwitchMap$java$util$concurrent$TimeUnit;
+        int[] iArr = AnonymousClass1.$SwitchMap$java$util$concurrent$TimeUnit;
         Objects.requireNonNull(timeUnit);
         switch (iArr[timeUnit.ordinal()]) {
             case 1:
@@ -154,7 +152,7 @@ public class DurationUtils {
 
     /* JADX WARN: Multi-variable type inference failed */
     public static int toMillisInt(Duration duration) {
-        Objects.requireNonNull(duration, TypedValues.TransitionType.S_DURATION);
+        Objects.requireNonNull(duration, "duration");
         return ((Long) LONG_TO_INT_RANGE.fit(Long.valueOf(duration.toMillis()))).intValue();
     }
 

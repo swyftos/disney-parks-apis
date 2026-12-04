@@ -9,7 +9,7 @@ import java.util.Map;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible
 public abstract class ForwardingMap<K, V> extends ForwardingObject implements Map<K, V> {
     /* JADX INFO: Access modifiers changed from: protected */
@@ -19,10 +19,12 @@ public abstract class ForwardingMap<K, V> extends ForwardingObject implements Ma
     protected ForwardingMap() {
     }
 
+    @Override // java.util.Map
     public int size() {
         return delegate().size();
     }
 
+    @Override // java.util.Map
     public boolean isEmpty() {
         return delegate().isEmpty();
     }
@@ -37,6 +39,7 @@ public abstract class ForwardingMap<K, V> extends ForwardingObject implements Ma
         delegate().clear();
     }
 
+    @Override // java.util.Map
     public boolean containsKey(@CheckForNull Object obj) {
         return delegate().containsKey(obj);
     }
@@ -45,6 +48,7 @@ public abstract class ForwardingMap<K, V> extends ForwardingObject implements Ma
         return delegate().containsValue(obj);
     }
 
+    @Override // java.util.Map
     @CheckForNull
     public V get(@CheckForNull Object obj) {
         return delegate().get(obj);
@@ -72,10 +76,12 @@ public abstract class ForwardingMap<K, V> extends ForwardingObject implements Ma
         return delegate().entrySet();
     }
 
+    @Override // java.util.Map
     public boolean equals(@CheckForNull Object obj) {
         return obj == this || delegate().equals(obj);
     }
 
+    @Override // java.util.Map
     public int hashCode() {
         return delegate().hashCode();
     }

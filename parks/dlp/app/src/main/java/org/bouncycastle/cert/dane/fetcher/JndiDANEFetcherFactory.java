@@ -11,12 +11,14 @@ import javax.naming.NamingException;
 import javax.naming.directory.Attribute;
 import javax.naming.directory.DirContext;
 import javax.naming.directory.InitialDirContext;
+import org.apache.commons.lang3.BooleanUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.bouncycastle.cert.dane.DANEEntry;
 import org.bouncycastle.cert.dane.DANEEntryFetcher;
 import org.bouncycastle.cert.dane.DANEEntryFetcherFactory;
 import org.bouncycastle.cert.dane.DANEException;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class JndiDANEFetcherFactory implements DANEEntryFetcherFactory {
     private List dnsServerList = new ArrayList();
     private boolean isAuthoritative;
@@ -39,13 +41,13 @@ public class JndiDANEFetcherFactory implements DANEEntryFetcherFactory {
     public DANEEntryFetcher build(final String str) {
         final Hashtable hashtable = new Hashtable();
         hashtable.put("java.naming.factory.initial", "com.sun.jndi.dns.DnsContextFactory");
-        hashtable.put("java.naming.authoritative", this.isAuthoritative ? "true" : "false");
+        hashtable.put("java.naming.authoritative", this.isAuthoritative ? BooleanUtils.TRUE : BooleanUtils.FALSE);
         if (this.dnsServerList.size() > 0) {
             StringBuffer stringBuffer = new StringBuffer();
             Iterator it = this.dnsServerList.iterator();
             while (it.hasNext()) {
                 if (stringBuffer.length() > 0) {
-                    stringBuffer.append(" ");
+                    stringBuffer.append(StringUtils.SPACE);
                 }
                 stringBuffer.append("dns://" + it.next());
             }

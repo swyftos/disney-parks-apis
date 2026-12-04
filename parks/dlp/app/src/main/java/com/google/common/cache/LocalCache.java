@@ -1,6 +1,5 @@
 package com.google.common.cache;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import com.google.common.base.Equivalence;
 import com.google.common.base.Function;
 import com.google.common.base.Preconditions;
@@ -20,6 +19,7 @@ import com.google.common.util.concurrent.MoreExecutors;
 import com.google.common.util.concurrent.SettableFuture;
 import com.google.common.util.concurrent.UncheckedExecutionException;
 import com.google.common.util.concurrent.Uninterruptibles;
+import com.urbanairship.analytics.CustomEvent;
 import java.io.IOException;
 import java.io.InvalidObjectException;
 import java.io.ObjectInputStream;
@@ -52,7 +52,7 @@ import java.util.concurrent.locks.ReentrantLock;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class LocalCache extends AbstractMap implements ConcurrentMap {
     final int concurrencyLevel;
     final CacheLoader defaultLoader;
@@ -140,7 +140,7 @@ class LocalCache extends AbstractMap implements ConcurrentMap {
 
         @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
         public Iterator iterator() {
-            return ImmutableSet.m1563of().iterator();
+            return ImmutableSet.of().iterator();
         }
     };
 
@@ -304,7 +304,7 @@ class LocalCache extends AbstractMap implements ConcurrentMap {
 
     LocalCache(CacheBuilder cacheBuilder, CacheLoader cacheLoader) {
         Queue concurrentLinkedQueue;
-        this.concurrencyLevel = Math.min(cacheBuilder.getConcurrencyLevel(), 65536);
+        this.concurrencyLevel = Math.min(cacheBuilder.getConcurrencyLevel(), CustomEvent.MAX_TOTAL_PROPERTIES_SIZE);
         Strength keyStrength = cacheBuilder.getKeyStrength();
         this.keyStrength = keyStrength;
         this.valueStrength = cacheBuilder.getValueStrength();
@@ -328,7 +328,7 @@ class LocalCache extends AbstractMap implements ConcurrentMap {
         this.entryFactory = EntryFactory.getFactory(keyStrength, usesAccessEntries(), usesWriteEntries());
         this.globalStatsCounter = (AbstractCache.StatsCounter) cacheBuilder.getStatsCounterSupplier().get();
         this.defaultLoader = cacheLoader;
-        int iMin = Math.min(cacheBuilder.getInitialCapacity(), 1073741824);
+        int iMin = Math.min(cacheBuilder.getInitialCapacity(), Ints.MAX_POWER_OF_TWO);
         if (evictsBySize() && !customWeigher()) {
             iMin = (int) Math.min(iMin, maximumWeight);
         }
@@ -446,7 +446,7 @@ class LocalCache extends AbstractMap implements ConcurrentMap {
     	at jadx.core.utils.InsnRemover.removeSsaVar(InsnRemover.java:164)
     	at jadx.core.utils.InsnRemover.unbindResult(InsnRemover.java:129)
     	at jadx.core.utils.InsnRemover.lambda$unbindInsns$1(InsnRemover.java:101)
-    	at java.base/java.util.ArrayList.forEach(Unknown Source)
+    	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
     	at jadx.core.utils.InsnRemover.unbindInsns(InsnRemover.java:100)
     	at jadx.core.utils.InsnRemover.removeAllAndUnbind(InsnRemover.java:257)
     	at jadx.core.dex.visitors.EnumVisitor.convertToEnum(EnumVisitor.java:187)
@@ -650,8 +650,9 @@ class LocalCache extends AbstractMap implements ConcurrentMap {
         static {
         }
 
+        /* JADX WARN: Multi-variable type inference failed */
         static EntryFactory getFactory(Strength strength, boolean z, boolean z2) {
-            return factories[(((strength == Strength.WEAK ? 4 : 0) | (z ? 1 : 0)) == true ? 1 : 0) | (z2 ? 2 : 0)];
+            return factories[((strength == Strength.WEAK ? (char) 4 : (char) 0) | (z ? 1 : 0) ? 1 : 0) | (z2 ? 2 : 0)];
         }
 
         ReferenceEntry copyEntry(Segment segment, ReferenceEntry referenceEntry, ReferenceEntry referenceEntry2, Object obj) {
@@ -1717,7 +1718,7 @@ class LocalCache extends AbstractMap implements ConcurrentMap {
             try {
                 Object objWaitForValue = valueReference.waitForValue();
                 if (objWaitForValue == null) {
-                    throw new CacheLoader.InvalidCacheLoadException("CacheLoader returned null for key " + obj + InstructionFileId.DOT);
+                    throw new CacheLoader.InvalidCacheLoadException("CacheLoader returned null for key " + obj + ".");
                 }
                 recordRead(referenceEntry, this.map.ticker.read());
                 this.statsCounter.recordMisses(1);
@@ -1759,7 +1760,7 @@ class LocalCache extends AbstractMap implements ConcurrentMap {
                 uninterruptibly = Uninterruptibles.getUninterruptibly(listenableFuture);
                 try {
                     if (uninterruptibly == null) {
-                        throw new CacheLoader.InvalidCacheLoadException("CacheLoader returned null for key " + obj + InstructionFileId.DOT);
+                        throw new CacheLoader.InvalidCacheLoadException("CacheLoader returned null for key " + obj + ".");
                     }
                     this.statsCounter.recordLoadSuccess(loadingValueReference.elapsedNanos());
                     storeLoadedValue(obj, i, loadingValueReference, uninterruptibly);
@@ -3104,26 +3105,26 @@ class LocalCache extends AbstractMap implements ConcurrentMap {
                     }
                     this.globalStatsCounter.recordLoadSuccess(stopwatchCreateStarted.elapsed(TimeUnit.NANOSECONDS));
                     return mapLoadAll;
-                } catch (Error e) {
-                    throw new ExecutionError(e);
-                } catch (InterruptedException e2) {
-                    Thread.currentThread().interrupt();
-                    throw new ExecutionException(e2);
-                } catch (RuntimeException e3) {
-                    throw new UncheckedExecutionException(e3);
-                }
-            } catch (CacheLoader.UnsupportedLoadingOperationException e4) {
-                try {
-                    throw e4;
-                } catch (Throwable th) {
-                    th = th;
-                    if (!z) {
-                        this.globalStatsCounter.recordLoadException(stopwatchCreateStarted.elapsed(TimeUnit.NANOSECONDS));
+                } catch (CacheLoader.UnsupportedLoadingOperationException e) {
+                    try {
+                        throw e;
+                    } catch (Throwable th) {
+                        th = th;
+                        if (!z) {
+                            this.globalStatsCounter.recordLoadException(stopwatchCreateStarted.elapsed(TimeUnit.NANOSECONDS));
+                        }
+                        throw th;
                     }
-                    throw th;
+                } catch (Exception e2) {
+                    throw new ExecutionException(e2);
                 }
-            } catch (Exception e5) {
-                throw new ExecutionException(e5);
+            } catch (Error e3) {
+                throw new ExecutionError(e3);
+            } catch (InterruptedException e4) {
+                Thread.currentThread().interrupt();
+                throw new ExecutionException(e4);
+            } catch (RuntimeException e5) {
+                throw new UncheckedExecutionException(e5);
             }
         } catch (Throwable th2) {
             th = th2;

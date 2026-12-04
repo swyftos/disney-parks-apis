@@ -47,7 +47,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class Preview extends UseCase {
 
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
@@ -92,8 +92,8 @@ public final class Preview extends UseCase {
                     this.f$0.notifyReset();
                 }
             });
-            OutConfig outConfigM65of = OutConfig.m65of(this.mCameraEdge);
-            SurfaceEdge surfaceEdge = this.mNode.transform(SurfaceProcessorNode.AbstractC0278In.m60of(this.mCameraEdge, Collections.singletonList(outConfigM65of))).get(outConfigM65of);
+            OutConfig outConfigOf = OutConfig.of(this.mCameraEdge);
+            SurfaceEdge surfaceEdge = this.mNode.transform(SurfaceProcessorNode.In.of(this.mCameraEdge, Collections.singletonList(outConfigOf))).get(outConfigOf);
             Objects.requireNonNull(surfaceEdge);
             surfaceEdge.addOnInvalidatedListener(new Runnable() { // from class: androidx.camera.core.Preview$$ExternalSyntheticLambda3
                 @Override // java.lang.Runnable
@@ -265,7 +265,7 @@ public final class Preview extends UseCase {
     private void updateConfigAndOutput(PreviewConfig previewConfig, StreamSpec streamSpec) {
         SessionConfig.Builder builderCreatePipeline = createPipeline(previewConfig, streamSpec);
         this.mSessionConfigBuilder = builderCreatePipeline;
-        updateSessionConfig(ImageAnalysis$$ExternalSyntheticBackport2.m23m(new Object[]{builderCreatePipeline.build()}));
+        updateSessionConfig(ImageAnalysis$$ExternalSyntheticBackport2.m(new Object[]{builderCreatePipeline.build()}));
     }
 
     public int getTargetRotation() {
@@ -336,7 +336,7 @@ public final class Preview extends UseCase {
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
     protected StreamSpec onSuggestedStreamSpecImplementationOptionsUpdated(@NonNull Config config) {
         this.mSessionConfigBuilder.addImplementationOptions(config);
-        updateSessionConfig(ImageAnalysis$$ExternalSyntheticBackport2.m23m(new Object[]{this.mSessionConfigBuilder.build()}));
+        updateSessionConfig(ImageAnalysis$$ExternalSyntheticBackport2.m(new Object[]{this.mSessionConfigBuilder.build()}));
         return getAttachedStreamSpec().toBuilder().setImplementationOptions(config).build();
     }
 

@@ -5,13 +5,12 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class LongAdder extends Striped64 implements Serializable, LongAddable {
     private static final long serialVersionUID = 7249069246863182397L;
 
     @Override // com.google.common.hash.Striped64
-    /* JADX INFO: renamed from: fn */
-    final long mo1636fn(long j, long j2) {
+    final long fn(long j, long j2) {
         return j + j2;
     }
 

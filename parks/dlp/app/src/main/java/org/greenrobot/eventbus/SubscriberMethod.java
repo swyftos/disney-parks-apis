@@ -1,9 +1,8 @@
 package org.greenrobot.eventbus;
 
-import ch.qos.logback.core.CoreConstants;
 import java.lang.reflect.Method;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class SubscriberMethod {
     final Class eventType;
     final Method method;
@@ -39,7 +38,7 @@ public class SubscriberMethod {
             sb.append(this.method.getDeclaringClass().getName());
             sb.append('#');
             sb.append(this.method.getName());
-            sb.append(CoreConstants.LEFT_PARENTHESIS_CHAR);
+            sb.append('(');
             sb.append(this.eventType.getName());
             this.methodString = sb.toString();
         }

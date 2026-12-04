@@ -10,13 +10,12 @@ import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
 import android.util.Property;
 import androidx.vectordrawable.graphics.drawable.Animatable2Compat;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.animation.AnimationUtils;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class DrawableWithAnimatedVisibilityChange extends Drawable implements Animatable2Compat {
     private static final Property GROW_FRACTION = new Property(Float.class, "growFraction") { // from class: com.google.android.material.progressindicator.DrawableWithAnimatedVisibilityChange.3
         @Override // android.util.Property
@@ -57,14 +56,14 @@ abstract class DrawableWithAnimatedVisibilityChange extends Drawable implements 
 
     private void maybeInitializeAnimators() {
         if (this.showAnimator == null) {
-            ObjectAnimator objectAnimatorOfFloat = ObjectAnimator.ofFloat(this, (Property<DrawableWithAnimatedVisibilityChange, Float>) GROW_FRACTION, BitmapDescriptorFactory.HUE_RED, 1.0f);
+            ObjectAnimator objectAnimatorOfFloat = ObjectAnimator.ofFloat(this, (Property<DrawableWithAnimatedVisibilityChange, Float>) GROW_FRACTION, 0.0f, 1.0f);
             this.showAnimator = objectAnimatorOfFloat;
             objectAnimatorOfFloat.setDuration(500L);
             this.showAnimator.setInterpolator(AnimationUtils.FAST_OUT_SLOW_IN_INTERPOLATOR);
             setShowAnimator(this.showAnimator);
         }
         if (this.hideAnimator == null) {
-            ObjectAnimator objectAnimatorOfFloat2 = ObjectAnimator.ofFloat(this, (Property<DrawableWithAnimatedVisibilityChange, Float>) GROW_FRACTION, 1.0f, BitmapDescriptorFactory.HUE_RED);
+            ObjectAnimator objectAnimatorOfFloat2 = ObjectAnimator.ofFloat(this, (Property<DrawableWithAnimatedVisibilityChange, Float>) GROW_FRACTION, 1.0f, 0.0f);
             this.hideAnimator = objectAnimatorOfFloat2;
             objectAnimatorOfFloat2.setDuration(500L);
             this.hideAnimator.setInterpolator(AnimationUtils.FAST_OUT_SLOW_IN_INTERPOLATOR);
@@ -164,7 +163,7 @@ abstract class DrawableWithAnimatedVisibilityChange extends Drawable implements 
     }
 
     public boolean setVisible(boolean z, boolean z2, boolean z3) {
-        return setVisibleInternal(z, z2, z3 && this.animatorDurationScaleProvider.getSystemAnimatorDurationScale(this.context.getContentResolver()) > BitmapDescriptorFactory.HUE_RED);
+        return setVisibleInternal(z, z2, z3 && this.animatorDurationScaleProvider.getSystemAnimatorDurationScale(this.context.getContentResolver()) > 0.0f);
     }
 
     boolean setVisibleInternal(boolean z, boolean z2, boolean z3) {

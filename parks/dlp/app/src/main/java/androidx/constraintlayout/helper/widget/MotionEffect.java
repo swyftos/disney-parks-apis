@@ -14,10 +14,9 @@ import androidx.constraintlayout.motion.widget.MotionHelper;
 import androidx.constraintlayout.motion.widget.MotionLayout;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.constraintlayout.widget.R;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.HashMap;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class MotionEffect extends MotionHelper {
     public static final int AUTO = -1;
     public static final int EAST = 2;
@@ -125,15 +124,15 @@ public class MotionEffect extends MotionHelper {
     /* JADX WARN: Code duplicated, block: B:95:0x01e4  */
     /* JADX WARN: Code restructure failed: missing block: B:55:0x0185, code lost:
     
-        if (r14 == com.google.android.gms.maps.model.BitmapDescriptorFactory.HUE_RED) goto L58;
+        if (r14 == 0.0f) goto L58;
      */
     /* JADX WARN: Code restructure failed: missing block: B:66:0x0199, code lost:
     
-        if (r14 == com.google.android.gms.maps.model.BitmapDescriptorFactory.HUE_RED) goto L58;
+        if (r14 == 0.0f) goto L58;
      */
     /* JADX WARN: Code restructure failed: missing block: B:75:0x01a9, code lost:
     
-        if (r15 == com.google.android.gms.maps.model.BitmapDescriptorFactory.HUE_RED) goto L58;
+        if (r15 == 0.0f) goto L58;
      */
     @Override // androidx.constraintlayout.motion.widget.MotionHelper, androidx.constraintlayout.motion.widget.MotionHelperInterface
     /*
@@ -196,16 +195,16 @@ public class MotionEffect extends MotionHelper {
                 if (motionController != null) {
                     float finalX = motionController.getFinalX() - motionController.getStartX();
                     float finalY = motionController.getFinalY() - motionController.getStartY();
-                    if (finalY < BitmapDescriptorFactory.HUE_RED) {
+                    if (finalY < 0.0f) {
                         iArr[1] = iArr[1] + 1;
                     }
-                    if (finalY > BitmapDescriptorFactory.HUE_RED) {
+                    if (finalY > 0.0f) {
                         iArr[0] = iArr[0] + 1;
                     }
-                    if (finalX > BitmapDescriptorFactory.HUE_RED) {
+                    if (finalX > 0.0f) {
                         iArr[3] = iArr[3] + 1;
                     }
-                    if (finalX < BitmapDescriptorFactory.HUE_RED) {
+                    if (finalX < 0.0f) {
                         iArr[2] = iArr[2] + 1;
                     }
                 }
@@ -227,7 +226,7 @@ public class MotionEffect extends MotionHelper {
                 float finalX2 = motionController2.getFinalX() - motionController2.getStartX();
                 float finalY2 = motionController2.getFinalY() - motionController2.getStartY();
                 if (i2 == 0) {
-                    if (finalY2 > BitmapDescriptorFactory.HUE_RED) {
+                    if (finalY2 > 0.0f) {
                         if (this.motionEffectStrictMove) {
                         }
                     }
@@ -249,7 +248,7 @@ public class MotionEffect extends MotionHelper {
                         motionLayout.applyViewTransition(i, motionController2);
                     }
                 } else if (i2 == 1) {
-                    if (finalY2 < BitmapDescriptorFactory.HUE_RED) {
+                    if (finalY2 < 0.0f) {
                         if (this.motionEffectStrictMove) {
                         }
                     }
@@ -271,7 +270,7 @@ public class MotionEffect extends MotionHelper {
                         motionLayout.applyViewTransition(i, motionController2);
                     }
                 } else if (i2 != 2) {
-                    if (i2 != 3 || finalX2 <= BitmapDescriptorFactory.HUE_RED || (this.motionEffectStrictMove && finalY2 != BitmapDescriptorFactory.HUE_RED)) {
+                    if (i2 != 3 || finalX2 <= 0.0f || (this.motionEffectStrictMove && finalY2 != 0.0f)) {
                         i = this.viewTransitionId;
                         if (i == -1) {
                             motionController2.addKey(keyAttributes4);
@@ -291,7 +290,7 @@ public class MotionEffect extends MotionHelper {
                         }
                     }
                 } else {
-                    if (finalX2 < BitmapDescriptorFactory.HUE_RED) {
+                    if (finalX2 < 0.0f) {
                         if (this.motionEffectStrictMove) {
                         }
                     }

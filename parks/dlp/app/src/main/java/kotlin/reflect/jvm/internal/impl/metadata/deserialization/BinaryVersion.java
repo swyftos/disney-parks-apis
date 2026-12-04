@@ -1,17 +1,17 @@
 package kotlin.reflect.jvm.internal.impl.metadata.deserialization;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import java.util.ArrayList;
 import java.util.List;
 import kotlin.collections.ArraysKt;
 import kotlin.collections.CollectionsKt;
+import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.SourceDebugExtension;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nBinaryVersion.kt\nKotlin\n*S Kotlin\n*F\n+ 1 BinaryVersion.kt\norg/jetbrains/kotlin/metadata/deserialization/BinaryVersion\n+ 2 _Arrays.kt\nkotlin/collections/ArraysKt___ArraysKt\n*L\n1#1,101:1\n5343#2,7:102\n*S KotlinDebug\n*F\n+ 1 BinaryVersion.kt\norg/jetbrains/kotlin/metadata/deserialization/BinaryVersion\n*L\n73#1:102,7\n*E\n"})
 public abstract class BinaryVersion {
 
@@ -23,21 +23,21 @@ public abstract class BinaryVersion {
     private final int patch;
     private final List rest;
 
-    public BinaryVersion(@NotNull int... numbers) {
+    public BinaryVersion(@NotNull int... iArr) {
         List listEmptyList;
-        Intrinsics.checkNotNullParameter(numbers, "numbers");
-        this.numbers = numbers;
-        Integer orNull = ArraysKt.getOrNull(numbers, 0);
+        Intrinsics.checkNotNullParameter(iArr, "numbers");
+        this.numbers = iArr;
+        Integer orNull = ArraysKt.getOrNull(iArr, 0);
         this.major = orNull != null ? orNull.intValue() : -1;
-        Integer orNull2 = ArraysKt.getOrNull(numbers, 1);
+        Integer orNull2 = ArraysKt.getOrNull(iArr, 1);
         this.minor = orNull2 != null ? orNull2.intValue() : -1;
-        Integer orNull3 = ArraysKt.getOrNull(numbers, 2);
+        Integer orNull3 = ArraysKt.getOrNull(iArr, 2);
         this.patch = orNull3 != null ? orNull3.intValue() : -1;
-        if (numbers.length > 3) {
-            if (numbers.length > 1024) {
-                throw new IllegalArgumentException("BinaryVersion with length more than 1024 are not supported. Provided length " + numbers.length + '.');
+        if (iArr.length > 3) {
+            if (iArr.length > 1024) {
+                throw new IllegalArgumentException("BinaryVersion with length more than 1024 are not supported. Provided length " + iArr.length + '.');
             }
-            listEmptyList = CollectionsKt.toList(ArraysKt.asList(numbers).subList(3, numbers.length));
+            listEmptyList = CollectionsKt.toList(ArraysKt.asList(iArr).subList(3, iArr.length));
         } else {
             listEmptyList = CollectionsKt.emptyList();
         }
@@ -57,22 +57,22 @@ public abstract class BinaryVersion {
         return this.numbers;
     }
 
-    protected final boolean isCompatibleTo(@NotNull BinaryVersion ourVersion) {
-        Intrinsics.checkNotNullParameter(ourVersion, "ourVersion");
+    protected final boolean isCompatibleTo(@NotNull BinaryVersion binaryVersion) {
+        Intrinsics.checkNotNullParameter(binaryVersion, "ourVersion");
         int i = this.major;
         if (i == 0) {
-            if (ourVersion.major != 0 || this.minor != ourVersion.minor) {
+            if (binaryVersion.major != 0 || this.minor != binaryVersion.minor) {
                 return false;
             }
-        } else if (i != ourVersion.major || this.minor > ourVersion.minor) {
+        } else if (i != binaryVersion.major || this.minor > binaryVersion.minor) {
             return false;
         }
         return true;
     }
 
-    public final boolean isAtLeast(@NotNull BinaryVersion version) {
-        Intrinsics.checkNotNullParameter(version, "version");
-        return isAtLeast(version.major, version.minor, version.patch);
+    public final boolean isAtLeast(@NotNull BinaryVersion binaryVersion) {
+        Intrinsics.checkNotNullParameter(binaryVersion, "version");
+        return isAtLeast(binaryVersion.major, binaryVersion.minor, binaryVersion.patch);
     }
 
     public final boolean isAtLeast(int i, int i2, int i3) {
@@ -115,7 +115,7 @@ public abstract class BinaryVersion {
             }
             arrayList.add(Integer.valueOf(i));
         }
-        return arrayList.isEmpty() ? "unknown" : CollectionsKt.joinToString$default(arrayList, InstructionFileId.DOT, null, null, 0, null, null, 62, null);
+        return arrayList.isEmpty() ? "unknown" : CollectionsKt.joinToString$default(arrayList, ".", (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, (Function1) null, 62, (Object) null);
     }
 
     public boolean equals(@Nullable Object obj) {

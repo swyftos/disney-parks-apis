@@ -1,9 +1,9 @@
 package androidx.media3.common.util;
 
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import java.util.concurrent.TimeoutException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class TimestampAdjuster {
     public static final long MODE_NO_OFFSET = Long.MAX_VALUE;
@@ -52,7 +52,7 @@ public final class TimestampAdjuster {
         long j;
         j = this.firstSampleTimestampUs;
         if (j == Long.MAX_VALUE || j == MODE_SHARED) {
-            j = C0740C.TIME_UNSET;
+            j = C.TIME_UNSET;
         }
         return j;
     }
@@ -61,7 +61,7 @@ public final class TimestampAdjuster {
         long firstSampleTimestampUs;
         try {
             long j = this.lastUnadjustedTimestampUs;
-            if (j != C0740C.TIME_UNSET) {
+            if (j != C.TIME_UNSET) {
                 firstSampleTimestampUs = j + this.timestampOffsetUs;
             } else {
                 firstSampleTimestampUs = getFirstSampleTimestampUs();
@@ -79,16 +79,16 @@ public final class TimestampAdjuster {
     public synchronized void reset(long j) {
         this.firstSampleTimestampUs = j;
         this.timestampOffsetUs = j == Long.MAX_VALUE ? 0L : -9223372036854775807L;
-        this.lastUnadjustedTimestampUs = C0740C.TIME_UNSET;
+        this.lastUnadjustedTimestampUs = C.TIME_UNSET;
     }
 
     public synchronized long adjustTsTimestamp(long j) {
-        if (j == C0740C.TIME_UNSET) {
-            return C0740C.TIME_UNSET;
+        if (j == C.TIME_UNSET) {
+            return C.TIME_UNSET;
         }
         try {
             long j2 = this.lastUnadjustedTimestampUs;
-            if (j2 != C0740C.TIME_UNSET) {
+            if (j2 != C.TIME_UNSET) {
                 long jUsToNonWrappedPts = usToNonWrappedPts(j2);
                 long j3 = (4294967296L + jUsToNonWrappedPts) / 8589934592L;
                 long j4 = ((j3 - 1) * 8589934592L) + j;
@@ -104,12 +104,12 @@ public final class TimestampAdjuster {
     }
 
     public synchronized long adjustTsTimestampGreaterThanPreviousTimestamp(long j) {
-        if (j == C0740C.TIME_UNSET) {
-            return C0740C.TIME_UNSET;
+        if (j == C.TIME_UNSET) {
+            return C.TIME_UNSET;
         }
         try {
             long j2 = this.lastUnadjustedTimestampUs;
-            if (j2 != C0740C.TIME_UNSET) {
+            if (j2 != C.TIME_UNSET) {
                 long jUsToNonWrappedPts = usToNonWrappedPts(j2);
                 long j3 = jUsToNonWrappedPts / 8589934592L;
                 long j4 = (j3 * 8589934592L) + j;
@@ -125,8 +125,8 @@ public final class TimestampAdjuster {
     }
 
     public synchronized long adjustSampleTimestamp(long j) {
-        if (j == C0740C.TIME_UNSET) {
-            return C0740C.TIME_UNSET;
+        if (j == C.TIME_UNSET) {
+            return C.TIME_UNSET;
         }
         try {
             if (!isInitialized()) {
@@ -145,7 +145,7 @@ public final class TimestampAdjuster {
     }
 
     public synchronized boolean isInitialized() {
-        return this.timestampOffsetUs != C0740C.TIME_UNSET;
+        return this.timestampOffsetUs != C.TIME_UNSET;
     }
 
     public static long ptsToUs(long j) {

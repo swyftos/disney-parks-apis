@@ -2,7 +2,7 @@ package androidx.media3.common.audio;
 
 import java.nio.ByteBuffer;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class SynchronizedSonicAudioProcessor implements AudioProcessor {
     private final Object lock;
     private final SonicAudioProcessor sonicAudioProcessor = new SonicAudioProcessor();

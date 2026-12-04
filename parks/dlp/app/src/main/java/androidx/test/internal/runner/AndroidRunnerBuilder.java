@@ -17,7 +17,7 @@ import org.junit.internal.builders.JUnit4Builder;
 import org.junit.runner.Runner;
 import org.junit.runners.model.RunnerBuilder;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class AndroidRunnerBuilder extends AllDefaultPossibilitiesBuilder {
     private final AndroidAnnotatedBuilder androidAnnotatedBuilder;
     private final AndroidJUnit3Builder androidJUnit3Builder;
@@ -30,6 +30,10 @@ class AndroidRunnerBuilder extends AllDefaultPossibilitiesBuilder {
         this(null, androidRunnerParams, z, list);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r2v1, types: [org.junit.runners.model.RunnerBuilder] */
+    /* JADX WARN: Type inference failed for: r2v4 */
+    /* JADX WARN: Type inference failed for: r2v5 */
     AndroidRunnerBuilder(RunnerBuilder runnerBuilder, AndroidRunnerParams androidRunnerParams, boolean z, List list) {
         super(true);
         this.androidJUnit3Builder = new AndroidJUnit3Builder(androidRunnerParams, z);
@@ -80,7 +84,6 @@ class AndroidRunnerBuilder extends AllDefaultPossibilitiesBuilder {
         return arrayList;
     }
 
-    @Override // org.junit.internal.builders.AllDefaultPossibilitiesBuilder, org.junit.runners.model.RunnerBuilder
     public Runner runnerForClass(Class cls) {
         Iterator it = this.customRunnerBuilders.iterator();
         while (it.hasNext()) {
@@ -92,27 +95,22 @@ class AndroidRunnerBuilder extends AllDefaultPossibilitiesBuilder {
         return super.runnerForClass(cls);
     }
 
-    @Override // org.junit.internal.builders.AllDefaultPossibilitiesBuilder
     protected JUnit4Builder junit4Builder() {
         return this.androidJUnit4Builder;
     }
 
-    @Override // org.junit.internal.builders.AllDefaultPossibilitiesBuilder
     protected JUnit3Builder junit3Builder() {
         return this.androidJUnit3Builder;
     }
 
-    @Override // org.junit.internal.builders.AllDefaultPossibilitiesBuilder
     protected AnnotatedBuilder annotatedBuilder() {
         return this.androidAnnotatedBuilder;
     }
 
-    @Override // org.junit.internal.builders.AllDefaultPossibilitiesBuilder
     protected IgnoredBuilder ignoredBuilder() {
         return this.ignoredBuilder;
     }
 
-    @Override // org.junit.internal.builders.AllDefaultPossibilitiesBuilder
     protected RunnerBuilder suiteMethodBuilder() {
         return this.androidSuiteBuilder;
     }

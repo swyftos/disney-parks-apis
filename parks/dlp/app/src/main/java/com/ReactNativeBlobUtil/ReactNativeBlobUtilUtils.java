@@ -18,17 +18,15 @@ import javax.net.ssl.SSLSocketFactory;
 import javax.net.ssl.TrustManager;
 import javax.net.ssl.X509TrustManager;
 import okhttp3.OkHttpClient;
-import org.apache.commons.codec.CharEncoding;
-import org.apache.commons.codec.digest.MessageDigestAlgorithms;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ReactNativeBlobUtilUtils {
     public static X509TrustManager sharedTrustManager;
 
     public static String getMD5(String str) {
         try {
             try {
-                MessageDigest messageDigest = MessageDigest.getInstance(MessageDigestAlgorithms.MD5);
+                MessageDigest messageDigest = MessageDigest.getInstance("MD5");
                 messageDigest.update(str.getBytes());
                 byte[] bArrDigest = messageDigest.digest();
                 StringBuilder sb = new StringBuilder();
@@ -49,7 +47,7 @@ public class ReactNativeBlobUtilUtils {
         WritableMap writableMapCreateMap = Arguments.createMap();
         writableMapCreateMap.putString("event", "warn");
         writableMapCreateMap.putString("detail", str);
-        ((DeviceEventManagerModule.RCTDeviceEventEmitter) ReactNativeBlobUtilImpl.RCTContext.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class)).emit(ReactNativeBlobUtilConst.EVENT_MESSAGE, writableMapCreateMap);
+        ReactNativeBlobUtilImpl.RCTContext.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class).emit(ReactNativeBlobUtilConst.EVENT_MESSAGE, writableMapCreateMap);
     }
 
     public static OkHttpClient.Builder getUnsafeOkHttpClient(OkHttpClient okHttpClient) {
@@ -78,15 +76,15 @@ public class ReactNativeBlobUtilUtils {
 
     public static byte[] stringToBytes(String str, String str2) {
         if (str2.equalsIgnoreCase("ascii")) {
-            return str.getBytes(Charset.forName(CharEncoding.US_ASCII));
+            return str.getBytes(Charset.forName("US-ASCII"));
         }
-        if (str2.toLowerCase(Locale.ROOT).contains("base64")) {
+        if (str2.toLowerCase(Locale.ROOT).contains(ReactNativeBlobUtilConst.RNFB_RESPONSE_BASE64)) {
             return Base64.decode(str, 2);
         }
         if (str2.equalsIgnoreCase(ReactNativeBlobUtilConst.RNFB_RESPONSE_UTF8)) {
             return str.getBytes(Charset.forName("UTF-8"));
         }
-        return str.getBytes(Charset.forName(CharEncoding.US_ASCII));
+        return str.getBytes(Charset.forName("US-ASCII"));
     }
 
     public static String normalizePath(String str) {

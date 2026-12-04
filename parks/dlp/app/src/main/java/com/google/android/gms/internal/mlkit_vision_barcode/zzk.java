@@ -6,31 +6,31 @@ import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "CalendarEventCreator")
 @SafeParcelable.Reserved({1})
 public final class zzk extends AbstractSafeParcelable {
     public static final Parcelable.Creator<zzk> CREATOR = new zzx();
 
-    @SafeParcelable.Field(m1451id = 2)
+    @SafeParcelable.Field(id = 2)
     public String zza;
 
-    @SafeParcelable.Field(m1451id = 3)
+    @SafeParcelable.Field(id = 3)
     public String zzb;
 
-    @SafeParcelable.Field(m1451id = 4)
+    @SafeParcelable.Field(id = 4)
     public String zzc;
 
-    @SafeParcelable.Field(m1451id = 5)
+    @SafeParcelable.Field(id = 5)
     public String zzd;
 
-    @SafeParcelable.Field(m1451id = 6)
+    @SafeParcelable.Field(id = 6)
     public String zze;
 
-    @SafeParcelable.Field(m1451id = 7)
+    @SafeParcelable.Field(id = 7)
     public zzj zzf;
 
-    @SafeParcelable.Field(m1451id = 8)
+    @SafeParcelable.Field(id = 8)
     public zzj zzg;
 
     public zzk() {
@@ -50,7 +50,7 @@ public final class zzk extends AbstractSafeParcelable {
     }
 
     @SafeParcelable.Constructor
-    public zzk(@SafeParcelable.Param(m1452id = 2) String str, @SafeParcelable.Param(m1452id = 3) String str2, @SafeParcelable.Param(m1452id = 4) String str3, @SafeParcelable.Param(m1452id = 5) String str4, @SafeParcelable.Param(m1452id = 6) String str5, @SafeParcelable.Param(m1452id = 7) zzj zzjVar, @SafeParcelable.Param(m1452id = 8) zzj zzjVar2) {
+    public zzk(@SafeParcelable.Param(id = 2) String str, @SafeParcelable.Param(id = 3) String str2, @SafeParcelable.Param(id = 4) String str3, @SafeParcelable.Param(id = 5) String str4, @SafeParcelable.Param(id = 6) String str5, @SafeParcelable.Param(id = 7) zzj zzjVar, @SafeParcelable.Param(id = 8) zzj zzjVar2) {
         this.zza = str;
         this.zzb = str2;
         this.zzc = str3;

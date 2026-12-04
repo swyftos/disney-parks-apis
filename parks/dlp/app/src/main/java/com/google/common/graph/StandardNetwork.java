@@ -7,7 +7,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.TreeMap;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class StandardNetwork extends AbstractNetwork {
     private final boolean allowsParallelEdges;
     private final boolean allowsSelfLoops;
@@ -18,7 +18,7 @@ abstract class StandardNetwork extends AbstractNetwork {
     private final ElementOrder nodeOrder;
 
     StandardNetwork(NetworkBuilder networkBuilder) {
-        this(networkBuilder, networkBuilder.nodeOrder.createMap(((Integer) networkBuilder.expectedNodeCount.mo1484or(10)).intValue()), networkBuilder.edgeOrder.createMap(((Integer) networkBuilder.expectedEdgeCount.mo1484or(20)).intValue()));
+        this(networkBuilder, networkBuilder.nodeOrder.createMap(((Integer) networkBuilder.expectedNodeCount.or(10)).intValue()), networkBuilder.edgeOrder.createMap(((Integer) networkBuilder.expectedEdgeCount.or(20)).intValue()));
     }
 
     StandardNetwork(NetworkBuilder networkBuilder, Map map, Map map2) {
@@ -82,7 +82,7 @@ abstract class StandardNetwork extends AbstractNetwork {
         Object objCheckedReferenceNode = checkedReferenceNode(obj);
         NetworkConnections networkConnections = (NetworkConnections) this.nodeConnections.get(objCheckedReferenceNode);
         Objects.requireNonNull(networkConnections);
-        return EndpointPair.m1630of(this, objCheckedReferenceNode, networkConnections.adjacentNode(obj));
+        return EndpointPair.of(this, objCheckedReferenceNode, networkConnections.adjacentNode(obj));
     }
 
     @Override // com.google.common.graph.Network
@@ -94,7 +94,7 @@ abstract class StandardNetwork extends AbstractNetwork {
     public Set edgesConnecting(Object obj, Object obj2) {
         NetworkConnections networkConnectionsCheckedConnections = checkedConnections(obj);
         if (!this.allowsSelfLoops && obj == obj2) {
-            return ImmutableSet.m1563of();
+            return ImmutableSet.of();
         }
         Preconditions.checkArgument(containsNode(obj2), "Node %s is not an element of this graph.", obj2);
         return nodePairInvalidatableSet(networkConnectionsCheckedConnections.edgesConnecting(obj2), obj, obj2);

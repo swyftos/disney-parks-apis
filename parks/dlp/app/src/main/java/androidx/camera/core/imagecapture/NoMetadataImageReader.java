@@ -14,7 +14,7 @@ import androidx.camera.core.streamsharing.VirtualCameraCaptureResult;
 import androidx.core.util.Preconditions;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class NoMetadataImageReader implements ImageReaderProxy {
     private ProcessingRequest mPendingRequest;
     private final ImageReaderProxy mWrappedImageReader;

@@ -15,7 +15,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.concurrent.CountDownLatch;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class PendingIntentCompat {
 
     @Retention(RetentionPolicy.SOURCE)
@@ -99,7 +99,7 @@ public final class PendingIntentCompat {
             if (Build.VERSION.SDK_INT < 31) {
                 return i;
             }
-            i2 = com.urbanairship.util.PendingIntentCompat.FLAG_MUTABLE;
+            i2 = 33554432;
         }
         return i | i2;
     }

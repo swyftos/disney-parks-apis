@@ -1,5 +1,6 @@
 package com.swmansion.rnscreens;
 
+import android.util.Log;
 import android.view.View;
 import com.facebook.react.bridge.JSApplicationIllegalArgumentException;
 import com.facebook.react.bridge.ReadableArray;
@@ -23,10 +24,9 @@ import com.swmansion.rnscreens.events.SheetDetentChangedEvent;
 import com.swmansion.rnscreens.gamma.tabs.event.TabScreenWillAppearEvent;
 import com.swmansion.rnscreens.gamma.tabs.event.TabScreenWillDisappearEvent;
 import com.urbanairship.AirshipConfigOptions;
-import com.urbanairship.json.matchers.ArrayContainsMatcher;
 import java.util.Map;
-import kotlin.Deprecated;
 import kotlin.Metadata;
+import kotlin.Pair;
 import kotlin.TuplesKt;
 import kotlin.collections.CollectionsKt;
 import kotlin.collections.MapsKt;
@@ -38,10 +38,10 @@ import kotlin.sequences.SequencesKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes4.dex */
-@Metadata(m1835d1 = {"\u0000z\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010\u0007\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0002\b\u001e\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010%\n\u0002\b\u0003\b\u0017\u0018\u0000 U2\b\u0012\u0004\u0012\u00020\u00020\u00012\b\u0012\u0004\u0012\u00020\u00020\u0003:\u0001UB\u0007¢\u0006\u0004\b\u0004\u0010\u0005J\b\u0010\b\u001a\u00020\tH\u0016J\u0010\u0010\n\u001a\u00020\u00022\u0006\u0010\u000b\u001a\u00020\fH\u0014J\u0018\u0010\r\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\u0006\u0010\u0010\u001a\u00020\u0011H\u0016J \u0010\u0012\u001a\u00020\u000e2\u0006\u0010\u0013\u001a\u00020\u00022\u0006\u0010\u0014\u001a\u00020\u00152\u0006\u0010\u0016\u001a\u00020\u0017H\u0016J\u0018\u0010\u0018\u001a\u00020\u000e2\u0006\u0010\u0013\u001a\u00020\u00022\u0006\u0010\u0016\u001a\u00020\u0017H\u0016J\u0018\u0010\u0019\u001a\u00020\u000e2\u0006\u0010\u0013\u001a\u00020\u00022\u0006\u0010\u000f\u001a\u00020\u0015H\u0016J&\u0010\u001a\u001a\u0004\u0018\u00010\u001b2\u0006\u0010\u000f\u001a\u00020\u00022\b\u0010\u001c\u001a\u0004\u0018\u00010\u001d2\b\u0010\u001e\u001a\u0004\u0018\u00010\u001fH\u0016J\u0010\u0010 \u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u0002H\u0014J\u0018\u0010\r\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\u0006\u0010\u0010\u001a\u00020\u0017H\u0007J\u001a\u0010!\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\b\u0010\"\u001a\u0004\u0018\u00010\tH\u0017J\u001a\u0010#\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\b\u0010$\u001a\u0004\u0018\u00010\tH\u0017J\u0018\u0010%\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\u0006\u0010&\u001a\u00020'H\u0017J\u001a\u0010(\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\b\u0010$\u001a\u0004\u0018\u00010\tH\u0017J\u001a\u0010)\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\b\u0010*\u001a\u0004\u0018\u00010\tH\u0017J\u001a\u0010+\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\b\u0010,\u001a\u0004\u0018\u00010\tH\u0017J\u001f\u0010-\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\b\u0010.\u001a\u0004\u0018\u00010\u0017H\u0017¢\u0006\u0002\u0010/J\u001a\u00100\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\b\u00101\u001a\u0004\u0018\u00010\tH\u0017J\u0018\u00102\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\u0006\u00103\u001a\u00020'H\u0017J\u0018\u00104\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\u0006\u00105\u001a\u00020'H\u0017J\u001f\u00106\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\b\u00107\u001a\u0004\u0018\u00010\u0017H\u0017¢\u0006\u0002\u0010/J\u0018\u00108\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\u0006\u00109\u001a\u00020'H\u0017J\u0018\u0010:\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\u0006\u0010;\u001a\u00020'H\u0017J\u0018\u0010<\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\u0006\u0010=\u001a\u00020'H\u0017J\u001a\u0010>\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u00022\u0006\u0010?\u001a\u00020\u0017H\u0017J\u001a\u0010@\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u00022\u0006\u0010?\u001a\u00020'H\u0016J\u001a\u0010A\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u00022\u0006\u0010?\u001a\u00020'H\u0016J\u001a\u0010B\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u00022\u0006\u0010?\u001a\u00020\u0017H\u0016J\u001a\u0010C\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u00022\u0006\u0010?\u001a\u00020'H\u0016J\u001a\u0010D\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u00022\u0006\u0010?\u001a\u00020'H\u0016J\u001c\u0010E\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u00022\b\u0010?\u001a\u0004\u0018\u00010FH\u0016J\u001a\u0010G\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u00022\u0006\u0010?\u001a\u00020'H\u0016J\u001a\u0010H\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u00022\u0006\u0010?\u001a\u00020'H\u0016J\u001c\u0010I\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u00022\b\u0010?\u001a\u0004\u0018\u00010\tH\u0016J\u001a\u0010J\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\b\u0010?\u001a\u0004\u0018\u00010KH\u0017J\u0018\u0010L\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\u0006\u0010?\u001a\u00020\u0017H\u0017J\u0018\u0010M\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\u0006\u0010?\u001a\u00020'H\u0017J\u0018\u0010N\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\u0006\u0010?\u001a\u00020\u0011H\u0017J\u0018\u0010O\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\u0006\u0010?\u001a\u00020'H\u0017J\u0018\u0010P\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\u0006\u0010?\u001a\u00020\u0017H\u0017J\u001a\u0010Q\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\b\u0010?\u001a\u0004\u0018\u00010\tH\u0016J\u0014\u0010R\u001a\u000e\u0012\u0004\u0012\u00020\t\u0012\u0004\u0012\u00020\u001b0SH\u0016J\u000e\u0010T\u001a\b\u0012\u0004\u0012\u00020\u00020\u0007H\u0014R\u0014\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006V"}, m1836d2 = {"Lcom/swmansion/rnscreens/ScreenViewManager;", "Lcom/facebook/react/uimanager/ViewGroupManager;", "Lcom/swmansion/rnscreens/Screen;", "Lcom/facebook/react/viewmanagers/RNSScreenManagerInterface;", "<init>", "()V", "delegate", "Lcom/facebook/react/uimanager/ViewManagerDelegate;", "getName", "", "createViewInstance", "reactContext", "Lcom/facebook/react/uimanager/ThemedReactContext;", "setActivityState", "", "view", "activityState", "", "addView", "parent", "child", "Landroid/view/View;", ArrayContainsMatcher.INDEX_KEY, "", "removeViewAt", "removeView", "updateState", "", "props", "Lcom/facebook/react/uimanager/ReactStylesDiffMap;", "stateWrapper", "Lcom/facebook/react/uimanager/StateWrapper;", "onAfterUpdateTransaction", "setStackPresentation", "presentation", "setStackAnimation", "animation", "setGestureEnabled", "gestureEnabled", "", "setReplaceAnimation", "setScreenOrientation", "screenOrientation", "setStatusBarAnimation", "statusBarAnimation", "setStatusBarColor", "statusBarColor", "(Lcom/swmansion/rnscreens/Screen;Ljava/lang/Integer;)V", "setStatusBarStyle", "statusBarStyle", "setStatusBarTranslucent", "statusBarTranslucent", "setStatusBarHidden", "statusBarHidden", "setNavigationBarColor", "navigationBarColor", "setNavigationBarTranslucent", "navigationBarTranslucent", "setNavigationBarHidden", "navigationBarHidden", "setNativeBackButtonDismissalEnabled", "nativeBackButtonDismissalEnabled", "setSheetElevation", "value", "setFullScreenSwipeEnabled", "setFullScreenSwipeShadowEnabled", "setTransitionDuration", "setHideKeyboardOnSwipe", "setCustomAnimationOnSwipe", "setGestureResponseDistance", "Lcom/facebook/react/bridge/ReadableMap;", "setHomeIndicatorHidden", "setPreventNativeDismiss", "setSwipeDirection", "setSheetAllowedDetents", "Lcom/facebook/react/bridge/ReadableArray;", "setSheetLargestUndimmedDetent", "setSheetGrabberVisible", "setSheetCornerRadius", "setSheetExpandsWhenScrolledToEdge", "setSheetInitialDetent", "setScreenId", "getExportedCustomDirectEventTypeConstants", "", "getDelegate", "Companion", "react-native-screens_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
+@Metadata(d1 = {"\u0000z\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010\u0007\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\u000b\n\u0002\b\u001e\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010%\n\u0002\b\u0003\b\u0017\u0018\u0000 [2\b\u0012\u0004\u0012\u00020\u00020\u00012\b\u0012\u0004\u0012\u00020\u00020\u0003:\u0001[B\u0007¢\u0006\u0004\b\u0004\u0010\u0005J\b\u0010\b\u001a\u00020\tH\u0016J\u0010\u0010\n\u001a\u00020\u00022\u0006\u0010\u000b\u001a\u00020\fH\u0014J\u0018\u0010\r\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\u0006\u0010\u0010\u001a\u00020\u0011H\u0016J \u0010\u0012\u001a\u00020\u000e2\u0006\u0010\u0013\u001a\u00020\u00022\u0006\u0010\u0014\u001a\u00020\u00152\u0006\u0010\u0016\u001a\u00020\u0017H\u0016J\u0018\u0010\u0018\u001a\u00020\u000e2\u0006\u0010\u0013\u001a\u00020\u00022\u0006\u0010\u0016\u001a\u00020\u0017H\u0016J\u0018\u0010\u0019\u001a\u00020\u000e2\u0006\u0010\u0013\u001a\u00020\u00022\u0006\u0010\u000f\u001a\u00020\u0015H\u0016J&\u0010\u001a\u001a\u0004\u0018\u00010\u001b2\u0006\u0010\u000f\u001a\u00020\u00022\b\u0010\u001c\u001a\u0004\u0018\u00010\u001d2\b\u0010\u001e\u001a\u0004\u0018\u00010\u001fH\u0016J\u0010\u0010 \u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u0002H\u0014J\u0010\u0010!\u001a\u00020\u000e2\u0006\u0010\"\u001a\u00020\tH\u0002J\u0018\u0010\r\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\u0006\u0010\u0010\u001a\u00020\u0017H\u0007J\u001a\u0010#\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\b\u0010$\u001a\u0004\u0018\u00010\tH\u0017J\u001a\u0010%\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\b\u0010&\u001a\u0004\u0018\u00010\tH\u0017J\u0018\u0010'\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\u0006\u0010(\u001a\u00020)H\u0017J\u001a\u0010*\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\b\u0010&\u001a\u0004\u0018\u00010\tH\u0017J\u001a\u0010+\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\b\u0010,\u001a\u0004\u0018\u00010\tH\u0017J\u001a\u0010-\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\b\u0010.\u001a\u0004\u0018\u00010\tH\u0017J\u001f\u0010/\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\b\u00100\u001a\u0004\u0018\u00010\u0017H\u0017¢\u0006\u0002\u00101J\u001a\u00102\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\b\u00103\u001a\u0004\u0018\u00010\tH\u0017J\u0018\u00104\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\u0006\u00105\u001a\u00020)H\u0017J\u0018\u00106\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\u0006\u00107\u001a\u00020)H\u0017J\u001f\u00108\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\b\u00109\u001a\u0004\u0018\u00010\u0017H\u0017¢\u0006\u0002\u00101J\u0018\u0010:\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\u0006\u0010;\u001a\u00020)H\u0017J\u0018\u0010<\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\u0006\u0010=\u001a\u00020)H\u0017J\u0018\u0010>\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\u0006\u0010?\u001a\u00020)H\u0017J\u001a\u0010@\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u00022\u0006\u0010A\u001a\u00020\u0017H\u0017J\u001c\u0010B\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u00022\b\u0010A\u001a\u0004\u0018\u00010\tH\u0016J\u001a\u0010C\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u00022\u0006\u0010A\u001a\u00020)H\u0016J\u001a\u0010D\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u00022\u0006\u0010A\u001a\u00020\u0017H\u0016J\u001a\u0010E\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u00022\u0006\u0010A\u001a\u00020)H\u0016J\u001a\u0010F\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u00022\u0006\u0010A\u001a\u00020)H\u0016J\u001c\u0010G\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u00022\b\u0010A\u001a\u0004\u0018\u00010HH\u0016J\u001a\u0010I\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u00022\u0006\u0010A\u001a\u00020)H\u0016J\u001a\u0010J\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u00022\u0006\u0010A\u001a\u00020)H\u0016J\u001c\u0010K\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u00022\b\u0010A\u001a\u0004\u0018\u00010\tH\u0016J\u001c\u0010L\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u00022\b\u0010A\u001a\u0004\u0018\u00010\tH\u0016J\u001c\u0010M\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u00022\b\u0010A\u001a\u0004\u0018\u00010\tH\u0016J\u001c\u0010N\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u00022\b\u0010A\u001a\u0004\u0018\u00010\tH\u0016J\u001c\u0010O\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u00022\b\u0010A\u001a\u0004\u0018\u00010\tH\u0016J\u001a\u0010P\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\b\u0010A\u001a\u0004\u0018\u00010QH\u0017J\u0018\u0010R\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\u0006\u0010A\u001a\u00020\u0017H\u0017J\u0018\u0010S\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\u0006\u0010A\u001a\u00020)H\u0017J\u0018\u0010T\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\u0006\u0010A\u001a\u00020\u0011H\u0017J\u0018\u0010U\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\u0006\u0010A\u001a\u00020)H\u0017J\u0018\u0010V\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\u0006\u0010A\u001a\u00020\u0017H\u0017J\u001a\u0010W\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u00022\b\u0010A\u001a\u0004\u0018\u00010\tH\u0016J\u0014\u0010X\u001a\u000e\u0012\u0004\u0012\u00020\t\u0012\u0004\u0012\u00020\u001b0YH\u0016J\u000e\u0010Z\u001a\b\u0012\u0004\u0012\u00020\u00020\u0007H\u0014R\u0014\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\\"}, d2 = {"Lcom/swmansion/rnscreens/ScreenViewManager;", "Lcom/facebook/react/uimanager/ViewGroupManager;", "Lcom/swmansion/rnscreens/Screen;", "Lcom/facebook/react/viewmanagers/RNSScreenManagerInterface;", "<init>", "()V", "delegate", "Lcom/facebook/react/uimanager/ViewManagerDelegate;", "getName", "", "createViewInstance", "reactContext", "Lcom/facebook/react/uimanager/ThemedReactContext;", "setActivityState", "", "view", "activityState", "", "addView", "parent", "child", "Landroid/view/View;", "index", "", "removeViewAt", "removeView", "updateState", "", "props", "Lcom/facebook/react/uimanager/ReactStylesDiffMap;", "stateWrapper", "Lcom/facebook/react/uimanager/StateWrapper;", "onAfterUpdateTransaction", "logNotAvailable", "propName", "setStackPresentation", "presentation", "setStackAnimation", "animation", "setGestureEnabled", "gestureEnabled", "", "setReplaceAnimation", "setScreenOrientation", "screenOrientation", "setStatusBarAnimation", "statusBarAnimation", "setStatusBarColor", "statusBarColor", "(Lcom/swmansion/rnscreens/Screen;Ljava/lang/Integer;)V", "setStatusBarStyle", "statusBarStyle", "setStatusBarTranslucent", "statusBarTranslucent", "setStatusBarHidden", "statusBarHidden", "setNavigationBarColor", "navigationBarColor", "setNavigationBarTranslucent", "navigationBarTranslucent", "setNavigationBarHidden", "navigationBarHidden", "setNativeBackButtonDismissalEnabled", "nativeBackButtonDismissalEnabled", "setSheetElevation", "value", "setFullScreenSwipeEnabled", "setFullScreenSwipeShadowEnabled", "setTransitionDuration", "setHideKeyboardOnSwipe", "setCustomAnimationOnSwipe", "setGestureResponseDistance", "Lcom/facebook/react/bridge/ReadableMap;", "setHomeIndicatorHidden", "setPreventNativeDismiss", "setSwipeDirection", "setBottomScrollEdgeEffect", "setLeftScrollEdgeEffect", "setRightScrollEdgeEffect", "setTopScrollEdgeEffect", "setSheetAllowedDetents", "Lcom/facebook/react/bridge/ReadableArray;", "setSheetLargestUndimmedDetent", "setSheetGrabberVisible", "setSheetCornerRadius", "setSheetExpandsWhenScrolledToEdge", "setSheetInitialDetent", "setScreenId", "getExportedCustomDirectEventTypeConstants", "", "getDelegate", "Companion", "react-native-screens_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
 @ReactModule(name = ScreenViewManager.REACT_CLASS)
-@SourceDebugExtension({"SMAP\nScreenViewManager.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ScreenViewManager.kt\ncom/swmansion/rnscreens/ScreenViewManager\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,405:1\n1#2:406\n*E\n"})
+@SourceDebugExtension({"SMAP\nScreenViewManager.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ScreenViewManager.kt\ncom/swmansion/rnscreens/ScreenViewManager\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,423:1\n1#2:424\n*E\n"})
 public class ScreenViewManager extends ViewGroupManager<Screen> implements RNSScreenManagerInterface<Screen> {
 
     @NotNull
@@ -50,63 +50,63 @@ public class ScreenViewManager extends ViewGroupManager<Screen> implements RNSSc
     @NotNull
     private final ViewManagerDelegate<Screen> delegate = new RNSScreenManagerDelegate(this);
 
-    @Override // com.facebook.react.viewmanagers.RNSScreenManagerInterface
+    public void setBottomScrollEdgeEffect(@Nullable Screen view, @Nullable String value) {
+    }
+
     public void setCustomAnimationOnSwipe(@Nullable Screen view, boolean value) {
     }
 
-    @Override // com.facebook.react.viewmanagers.RNSScreenManagerInterface
-    public void setFullScreenSwipeEnabled(@Nullable Screen view, boolean value) {
+    public void setFullScreenSwipeEnabled(@Nullable Screen view, @Nullable String value) {
     }
 
-    @Override // com.facebook.react.viewmanagers.RNSScreenManagerInterface
     public void setFullScreenSwipeShadowEnabled(@Nullable Screen view, boolean value) {
     }
 
-    @Override // com.facebook.react.viewmanagers.RNSScreenManagerInterface
     public void setGestureResponseDistance(@Nullable Screen view, @Nullable ReadableMap value) {
     }
 
-    @Override // com.facebook.react.viewmanagers.RNSScreenManagerInterface
     public void setHideKeyboardOnSwipe(@Nullable Screen view, boolean value) {
     }
 
-    @Override // com.facebook.react.viewmanagers.RNSScreenManagerInterface
     public void setHomeIndicatorHidden(@Nullable Screen view, boolean value) {
     }
 
-    @Override // com.facebook.react.viewmanagers.RNSScreenManagerInterface
+    public void setLeftScrollEdgeEffect(@Nullable Screen view, @Nullable String value) {
+    }
+
     public void setPreventNativeDismiss(@Nullable Screen view, boolean value) {
     }
 
-    @Override // com.facebook.react.viewmanagers.RNSScreenManagerInterface
+    public void setRightScrollEdgeEffect(@Nullable Screen view, @Nullable String value) {
+    }
+
     public void setSwipeDirection(@Nullable Screen view, @Nullable String value) {
     }
 
-    @Override // com.facebook.react.viewmanagers.RNSScreenManagerInterface
+    public void setTopScrollEdgeEffect(@Nullable Screen view, @Nullable String value) {
+    }
+
     public void setTransitionDuration(@Nullable Screen view, int value) {
     }
 
-    @Override // com.facebook.react.uimanager.ViewManager, com.facebook.react.bridge.NativeModule
     @NotNull
     public String getName() {
         return REACT_CLASS;
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.facebook.react.uimanager.ViewManager
     @NotNull
     public Screen createViewInstance(@NotNull ThemedReactContext reactContext) {
         Intrinsics.checkNotNullParameter(reactContext, "reactContext");
         return new Screen(reactContext);
     }
 
-    @Override // com.facebook.react.viewmanagers.RNSScreenManagerInterface
     public void setActivityState(@NotNull Screen view, float activityState) {
         Intrinsics.checkNotNullParameter(view, "view");
         setActivityState(view, (int) activityState);
     }
 
-    @Override // com.facebook.react.uimanager.ViewGroupManager
+    /* JADX WARN: Multi-variable type inference failed */
     public void addView(@NotNull Screen parent, @NotNull View child, int index) {
         Intrinsics.checkNotNullParameter(parent, "parent");
         Intrinsics.checkNotNullParameter(child, "child");
@@ -118,7 +118,6 @@ public class ScreenViewManager extends ViewGroupManager<Screen> implements RNSSc
         super.addView(parent, child, index);
     }
 
-    @Override // com.facebook.react.uimanager.ViewGroupManager
     public void removeViewAt(@NotNull Screen parent, int index) {
         Intrinsics.checkNotNullParameter(parent, "parent");
         if (parent.getChildAt(index) instanceof ScreenFooter) {
@@ -127,7 +126,6 @@ public class ScreenViewManager extends ViewGroupManager<Screen> implements RNSSc
         super.removeViewAt(parent, index);
     }
 
-    @Override // com.facebook.react.uimanager.ViewGroupManager
     public void removeView(@NotNull Screen parent, @NotNull View view) {
         Intrinsics.checkNotNullParameter(parent, "parent");
         Intrinsics.checkNotNullParameter(view, "view");
@@ -137,20 +135,22 @@ public class ScreenViewManager extends ViewGroupManager<Screen> implements RNSSc
         }
     }
 
-    @Override // com.facebook.react.uimanager.ViewManager
     @Nullable
     public Object updateState(@NotNull Screen view, @Nullable ReactStylesDiffMap props, @Nullable StateWrapper stateWrapper) {
         Intrinsics.checkNotNullParameter(view, "view");
         view.setStateWrapper(stateWrapper);
-        return super.updateState(view, props, stateWrapper);
+        return super/*com.facebook.react.uimanager.ViewManager*/.updateState(view, props, stateWrapper);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.facebook.react.uimanager.BaseViewManager, com.facebook.react.uimanager.ViewManager
     public void onAfterUpdateTransaction(@NotNull Screen view) {
         Intrinsics.checkNotNullParameter(view, "view");
-        super.onAfterUpdateTransaction(view);
+        super/*com.facebook.react.uimanager.BaseViewManager*/.onAfterUpdateTransaction(view);
         view.onFinalizePropsUpdate$react_native_screens_release();
+    }
+
+    private final void logNotAvailable(String propName) {
+        Log.w("[RNScreens]", propName + " prop is not available on Android");
     }
 
     @ReactProp(name = "activityState")
@@ -171,6 +171,7 @@ public class ScreenViewManager extends ViewGroupManager<Screen> implements RNSSc
         }
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.facebook.react.bridge.JSApplicationIllegalArgumentException */
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
     /* JADX WARN: Code restructure failed: missing block: B:11:0x0020, code lost:
     
@@ -205,12 +206,11 @@ public class ScreenViewManager extends ViewGroupManager<Screen> implements RNSSc
         r1 = com.swmansion.rnscreens.Screen.StackPresentation.TRANSPARENT_MODAL;
      */
     /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
-    @Override // com.facebook.react.viewmanagers.RNSScreenManagerInterface
     @ReactProp(name = "stackPresentation")
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public void setStackPresentation(@NotNull Screen view, @Nullable String presentation) {
+    public void setStackPresentation(@NotNull Screen view, @Nullable String presentation) throws JSApplicationIllegalArgumentException {
         Screen.StackPresentation stackPresentation;
         Intrinsics.checkNotNullParameter(view, "view");
         if (presentation != null) {
@@ -246,6 +246,7 @@ public class ScreenViewManager extends ViewGroupManager<Screen> implements RNSSc
         throw new JSApplicationIllegalArgumentException("Unknown presentation type " + presentation);
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.facebook.react.bridge.JSApplicationIllegalArgumentException */
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
     /* JADX WARN: Code restructure failed: missing block: B:11:0x0022, code lost:
     
@@ -260,12 +261,11 @@ public class ScreenViewManager extends ViewGroupManager<Screen> implements RNSSc
         if (r3.equals("simple_push") != false) goto L42;
      */
     /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
-    @Override // com.facebook.react.viewmanagers.RNSScreenManagerInterface
     @ReactProp(name = "stackAnimation")
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public void setStackAnimation(@NotNull Screen view, @Nullable String animation) {
+    public void setStackAnimation(@NotNull Screen view, @Nullable String animation) throws JSApplicationIllegalArgumentException {
         Screen.StackAnimation stackAnimation;
         Intrinsics.checkNotNullParameter(view, "view");
         if (animation != null) {
@@ -299,7 +299,7 @@ public class ScreenViewManager extends ViewGroupManager<Screen> implements RNSSc
                 case 3145837:
                     break;
                 case 3387192:
-                    if (animation.equals("none")) {
+                    if (animation.equals(AirshipConfigOptions.FEATURE_NONE)) {
                         stackAnimation = Screen.StackAnimation.NONE;
                         break;
                     }
@@ -333,16 +333,15 @@ public class ScreenViewManager extends ViewGroupManager<Screen> implements RNSSc
         view.setStackAnimation(stackAnimation);
     }
 
-    @Override // com.facebook.react.viewmanagers.RNSScreenManagerInterface
     @ReactProp(defaultBoolean = true, name = "gestureEnabled")
     public void setGestureEnabled(@NotNull Screen view, boolean gestureEnabled) {
         Intrinsics.checkNotNullParameter(view, "view");
         view.setGestureEnabled(gestureEnabled);
     }
 
-    @Override // com.facebook.react.viewmanagers.RNSScreenManagerInterface
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.facebook.react.bridge.JSApplicationIllegalArgumentException */
     @ReactProp(name = "replaceAnimation")
-    public void setReplaceAnimation(@NotNull Screen view, @Nullable String animation) {
+    public void setReplaceAnimation(@NotNull Screen view, @Nullable String animation) throws JSApplicationIllegalArgumentException {
         Screen.ReplaceAnimation replaceAnimation;
         Intrinsics.checkNotNullParameter(view, "view");
         if (animation == null || Intrinsics.areEqual(animation, "pop")) {
@@ -356,81 +355,66 @@ public class ScreenViewManager extends ViewGroupManager<Screen> implements RNSSc
         view.setReplaceAnimation(replaceAnimation);
     }
 
-    @Override // com.facebook.react.viewmanagers.RNSScreenManagerInterface
     @ReactProp(name = "screenOrientation")
     public void setScreenOrientation(@NotNull Screen view, @Nullable String screenOrientation) {
         Intrinsics.checkNotNullParameter(view, "view");
         view.setScreenOrientation(screenOrientation);
     }
 
-    @Override // com.facebook.react.viewmanagers.RNSScreenManagerInterface
     @ReactProp(name = "statusBarAnimation")
     public void setStatusBarAnimation(@NotNull Screen view, @Nullable String statusBarAnimation) {
         Intrinsics.checkNotNullParameter(view, "view");
-        view.setStatusBarAnimated(Boolean.valueOf((statusBarAnimation == null || Intrinsics.areEqual("none", statusBarAnimation)) ? false : true));
+        view.setStatusBarAnimated(Boolean.valueOf((statusBarAnimation == null || Intrinsics.areEqual(AirshipConfigOptions.FEATURE_NONE, statusBarAnimation)) ? false : true));
     }
 
-    @Override // com.facebook.react.viewmanagers.RNSScreenManagerInterface
-    @Deprecated(message = "For apps targeting SDK 35 or above this prop has no effect. Since the edge-to-edge is enabled by default the color is always translucent.")
     @ReactProp(customType = "Color", name = "statusBarColor")
     public void setStatusBarColor(@NotNull Screen view, @Nullable Integer statusBarColor) {
         Intrinsics.checkNotNullParameter(view, "view");
-        view.setStatusBarColor(statusBarColor);
+        logNotAvailable("statusBarColor");
     }
 
-    @Override // com.facebook.react.viewmanagers.RNSScreenManagerInterface
     @ReactProp(name = "statusBarStyle")
     public void setStatusBarStyle(@NotNull Screen view, @Nullable String statusBarStyle) {
         Intrinsics.checkNotNullParameter(view, "view");
         view.setStatusBarStyle(statusBarStyle);
     }
 
-    @Override // com.facebook.react.viewmanagers.RNSScreenManagerInterface
-    @Deprecated(message = "For apps targeting SDK 35 or above edge-to-edge is enabled by default and will be enforced in the future.")
     @ReactProp(name = "statusBarTranslucent")
     public void setStatusBarTranslucent(@NotNull Screen view, boolean statusBarTranslucent) {
         Intrinsics.checkNotNullParameter(view, "view");
-        view.setStatusBarTranslucent(Boolean.valueOf(statusBarTranslucent));
+        logNotAvailable("statusBarTranslucent");
     }
 
-    @Override // com.facebook.react.viewmanagers.RNSScreenManagerInterface
     @ReactProp(name = "statusBarHidden")
     public void setStatusBarHidden(@NotNull Screen view, boolean statusBarHidden) {
         Intrinsics.checkNotNullParameter(view, "view");
         view.setStatusBarHidden(Boolean.valueOf(statusBarHidden));
     }
 
-    @Override // com.facebook.react.viewmanagers.RNSScreenManagerInterface
-    @Deprecated(message = "For apps targeting SDK 35 or above this prop has no effect")
     @ReactProp(customType = "Color", name = "navigationBarColor")
     public void setNavigationBarColor(@NotNull Screen view, @Nullable Integer navigationBarColor) {
         Intrinsics.checkNotNullParameter(view, "view");
-        view.setNavigationBarColor(navigationBarColor);
+        logNotAvailable("navigationBarColor");
     }
 
-    @Override // com.facebook.react.viewmanagers.RNSScreenManagerInterface
-    @Deprecated(message = "For apps targeting SDK 35 or above edge-to-edge is enabled by default")
     @ReactProp(name = "navigationBarTranslucent")
     public void setNavigationBarTranslucent(@NotNull Screen view, boolean navigationBarTranslucent) {
         Intrinsics.checkNotNullParameter(view, "view");
-        view.setNavigationBarTranslucent(Boolean.valueOf(navigationBarTranslucent));
+        logNotAvailable("navigationBarTranslucent");
     }
 
-    @Override // com.facebook.react.viewmanagers.RNSScreenManagerInterface
     @ReactProp(name = "navigationBarHidden")
     public void setNavigationBarHidden(@NotNull Screen view, boolean navigationBarHidden) {
         Intrinsics.checkNotNullParameter(view, "view");
         view.setNavigationBarHidden(Boolean.valueOf(navigationBarHidden));
     }
 
-    @Override // com.facebook.react.viewmanagers.RNSScreenManagerInterface
     @ReactProp(name = "nativeBackButtonDismissalEnabled")
     public void setNativeBackButtonDismissalEnabled(@NotNull Screen view, boolean nativeBackButtonDismissalEnabled) {
         Intrinsics.checkNotNullParameter(view, "view");
         view.setNativeBackButtonDismissalEnabled(nativeBackButtonDismissalEnabled);
     }
 
-    @Override // com.facebook.react.viewmanagers.RNSScreenManagerInterface
     @ReactProp(name = "sheetElevation")
     public void setSheetElevation(@Nullable Screen view, int value) {
         if (view != null) {
@@ -438,7 +422,6 @@ public class ScreenViewManager extends ViewGroupManager<Screen> implements RNSSc
         }
     }
 
-    @Override // com.facebook.react.viewmanagers.RNSScreenManagerInterface
     @ReactProp(name = "sheetAllowedDetents")
     public void setSheetAllowedDetents(@NotNull Screen view, @Nullable final ReadableArray value) {
         Intrinsics.checkNotNullParameter(view, "view");
@@ -446,8 +429,7 @@ public class ScreenViewManager extends ViewGroupManager<Screen> implements RNSSc
         if (value == null || value.size() == 0) {
             view.getSheetDetents().add(Double.valueOf(1.0d));
         } else {
-            SequencesKt.toCollection(SequencesKt.map(CollectionsKt.asSequence(IntProgression.INSTANCE.fromClosedRange(0, value.size() - 1, 1)), new Function1() { // from class: com.swmansion.rnscreens.ScreenViewManager$$ExternalSyntheticLambda0
-                @Override // kotlin.jvm.functions.Function1
+            SequencesKt.toCollection(SequencesKt.map(CollectionsKt.asSequence(IntProgression.Companion.fromClosedRange(0, value.size() - 1, 1)), new Function1() { // from class: com.swmansion.rnscreens.ScreenViewManager$$ExternalSyntheticLambda0
                 public final Object invoke(Object obj) {
                     return Double.valueOf(value.getDouble(((Integer) obj).intValue()));
                 }
@@ -455,7 +437,6 @@ public class ScreenViewManager extends ViewGroupManager<Screen> implements RNSSc
         }
     }
 
-    @Override // com.facebook.react.viewmanagers.RNSScreenManagerInterface
     @ReactProp(name = "sheetLargestUndimmedDetent")
     public void setSheetLargestUndimmedDetent(@NotNull Screen view, int value) {
         Intrinsics.checkNotNullParameter(view, "view");
@@ -465,35 +446,30 @@ public class ScreenViewManager extends ViewGroupManager<Screen> implements RNSSc
         view.setSheetLargestUndimmedDetentIndex(value);
     }
 
-    @Override // com.facebook.react.viewmanagers.RNSScreenManagerInterface
     @ReactProp(name = "sheetGrabberVisible")
     public void setSheetGrabberVisible(@NotNull Screen view, boolean value) {
         Intrinsics.checkNotNullParameter(view, "view");
         view.setSheetGrabberVisible(value);
     }
 
-    @Override // com.facebook.react.viewmanagers.RNSScreenManagerInterface
     @ReactProp(name = "sheetCornerRadius")
     public void setSheetCornerRadius(@NotNull Screen view, float value) {
         Intrinsics.checkNotNullParameter(view, "view");
         view.setSheetCornerRadius(value);
     }
 
-    @Override // com.facebook.react.viewmanagers.RNSScreenManagerInterface
     @ReactProp(name = "sheetExpandsWhenScrolledToEdge")
     public void setSheetExpandsWhenScrolledToEdge(@NotNull Screen view, boolean value) {
         Intrinsics.checkNotNullParameter(view, "view");
         view.setSheetExpandsWhenScrolledToEdge(value);
     }
 
-    @Override // com.facebook.react.viewmanagers.RNSScreenManagerInterface
     @ReactProp(name = "sheetInitialDetent")
     public void setSheetInitialDetent(@NotNull Screen view, int value) {
         Intrinsics.checkNotNullParameter(view, "view");
         view.setSheetInitialDetentIndex(value);
     }
 
-    @Override // com.facebook.react.viewmanagers.RNSScreenManagerInterface
     public void setScreenId(@NotNull Screen view, @Nullable String value) {
         Intrinsics.checkNotNullParameter(view, "view");
         if (value == null || value.length() == 0) {
@@ -502,13 +478,11 @@ public class ScreenViewManager extends ViewGroupManager<Screen> implements RNSSc
         view.setScreenId(value);
     }
 
-    @Override // com.facebook.react.uimanager.BaseViewManager, com.facebook.react.uimanager.ViewManager
     @NotNull
     public Map<String, Object> getExportedCustomDirectEventTypeConstants() {
-        return MapsKt.mutableMapOf(TuplesKt.m1842to(ScreenDismissedEvent.EVENT_NAME, MapsKt.hashMapOf(TuplesKt.m1842to("registrationName", "onDismissed"))), TuplesKt.m1842to("topWillAppear", MapsKt.hashMapOf(TuplesKt.m1842to("registrationName", TabScreenWillAppearEvent.EVENT_REGISTRATION_NAME))), TuplesKt.m1842to(ScreenAppearEvent.EVENT_NAME, MapsKt.hashMapOf(TuplesKt.m1842to("registrationName", "onAppear"))), TuplesKt.m1842to("topWillDisappear", MapsKt.hashMapOf(TuplesKt.m1842to("registrationName", TabScreenWillDisappearEvent.EVENT_REGISTRATION_NAME))), TuplesKt.m1842to(ScreenDisappearEvent.EVENT_NAME, MapsKt.hashMapOf(TuplesKt.m1842to("registrationName", "onDisappear"))), TuplesKt.m1842to(HeaderHeightChangeEvent.EVENT_NAME, MapsKt.hashMapOf(TuplesKt.m1842to("registrationName", "onHeaderHeightChange"))), TuplesKt.m1842to(HeaderBackButtonClickedEvent.EVENT_NAME, MapsKt.hashMapOf(TuplesKt.m1842to("registrationName", "onHeaderBackButtonClicked"))), TuplesKt.m1842to(ScreenTransitionProgressEvent.EVENT_NAME, MapsKt.hashMapOf(TuplesKt.m1842to("registrationName", "onTransitionProgress"))), TuplesKt.m1842to(SheetDetentChangedEvent.EVENT_NAME, MapsKt.hashMapOf(TuplesKt.m1842to("registrationName", "onSheetDetentChanged"))));
+        return MapsKt.mutableMapOf(new Pair[]{TuplesKt.to(ScreenDismissedEvent.EVENT_NAME, MapsKt.hashMapOf(new Pair[]{TuplesKt.to("registrationName", "onDismissed")})), TuplesKt.to("topWillAppear", MapsKt.hashMapOf(new Pair[]{TuplesKt.to("registrationName", TabScreenWillAppearEvent.EVENT_REGISTRATION_NAME)})), TuplesKt.to(ScreenAppearEvent.EVENT_NAME, MapsKt.hashMapOf(new Pair[]{TuplesKt.to("registrationName", "onAppear")})), TuplesKt.to("topWillDisappear", MapsKt.hashMapOf(new Pair[]{TuplesKt.to("registrationName", TabScreenWillDisappearEvent.EVENT_REGISTRATION_NAME)})), TuplesKt.to(ScreenDisappearEvent.EVENT_NAME, MapsKt.hashMapOf(new Pair[]{TuplesKt.to("registrationName", "onDisappear")})), TuplesKt.to(HeaderHeightChangeEvent.EVENT_NAME, MapsKt.hashMapOf(new Pair[]{TuplesKt.to("registrationName", "onHeaderHeightChange")})), TuplesKt.to(HeaderBackButtonClickedEvent.EVENT_NAME, MapsKt.hashMapOf(new Pair[]{TuplesKt.to("registrationName", "onHeaderBackButtonClicked")})), TuplesKt.to(ScreenTransitionProgressEvent.EVENT_NAME, MapsKt.hashMapOf(new Pair[]{TuplesKt.to("registrationName", "onTransitionProgress")})), TuplesKt.to(SheetDetentChangedEvent.EVENT_NAME, MapsKt.hashMapOf(new Pair[]{TuplesKt.to("registrationName", "onSheetDetentChanged")}))});
     }
 
-    @Override // com.facebook.react.uimanager.ViewManager
     @NotNull
     protected ViewManagerDelegate<Screen> getDelegate() {
         return this.delegate;

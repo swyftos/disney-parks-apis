@@ -1,6 +1,7 @@
 package expo.modules.kotlin.jni;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
+import com.urbanairship.messagecenter.MessageCenter;
+import com.urbanairship.util.PlatformUtils;
 import expo.modules.core.interfaces.DoNotStrip;
 import expo.modules.kotlin.AppContext;
 import expo.modules.kotlin.Promise;
@@ -15,8 +16,8 @@ import kotlin.jvm.internal.SourceDebugExtension;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000`\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0006\n\u0000\n\u0002\u0010\u0007\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u001e\n\u0000\n\u0002\u0010$\n\u0002\b\u0003\n\u0002\u0010\u0003\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0010\b\u0007\u0018\u00002\u00020\u0001B\u0011\b\u0001\u0012\u0006\u0010\u0003\u001a\u00020\u0002¢\u0006\u0004\b\u0004\u0010\u0005J\u0019\u0010\t\u001a\u00020\b2\b\u0010\u0007\u001a\u0004\u0018\u00010\u0006H\u0016¢\u0006\u0004\b\t\u0010\nJ\u000f\u0010\t\u001a\u00020\bH\u0016¢\u0006\u0004\b\t\u0010\u000bJ\u0017\u0010\t\u001a\u00020\b2\u0006\u0010\r\u001a\u00020\fH\u0016¢\u0006\u0004\b\t\u0010\u000eJ\u0017\u0010\t\u001a\u00020\b2\u0006\u0010\r\u001a\u00020\u000fH\u0016¢\u0006\u0004\b\t\u0010\u0010J\u0017\u0010\t\u001a\u00020\b2\u0006\u0010\r\u001a\u00020\u0011H\u0016¢\u0006\u0004\b\t\u0010\u0012J\u0017\u0010\t\u001a\u00020\b2\u0006\u0010\r\u001a\u00020\u0013H\u0016¢\u0006\u0004\b\t\u0010\u0014J\u0017\u0010\t\u001a\u00020\b2\u0006\u0010\r\u001a\u00020\u0015H\u0016¢\u0006\u0004\b\t\u0010\u0016J\u001f\u0010\t\u001a\u00020\b2\u000e\u0010\r\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u0017H\u0016¢\u0006\u0004\b\t\u0010\u0018J%\u0010\t\u001a\u00020\b2\u0014\u0010\r\u001a\u0010\u0012\u0004\u0012\u00020\u0015\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u0019H\u0016¢\u0006\u0004\b\t\u0010\u001aJ+\u0010\u001f\u001a\u00020\b2\u0006\u0010\u001b\u001a\u00020\u00152\b\u0010\u001c\u001a\u0004\u0018\u00010\u00152\b\u0010\u001e\u001a\u0004\u0018\u00010\u001dH\u0016¢\u0006\u0004\b\u001f\u0010 J+\u0010&\u001a\u00020\b2\f\u0010#\u001a\b\u0012\u0004\u0012\u00020\"0!2\u0006\u0010$\u001a\u00020\u00152\u0006\u0010%\u001a\u00020\u0015¢\u0006\u0004\b&\u0010'R\u001a\u0010\u0003\u001a\u00020\u00028\u0000X\u0081\u0004¢\u0006\f\n\u0004\b\u0003\u0010(\u001a\u0004\b)\u0010*R$\u0010+\u001a\u00020\u000f2\u0006\u0010\u0007\u001a\u00020\u000f8\u0000@BX\u0080\u000e¢\u0006\f\n\u0004\b+\u0010,\u001a\u0004\b-\u0010.R\u001e\u0010#\u001a\n\u0012\u0004\u0012\u00020\"\u0018\u00010!8\u0002@\u0002X\u0082\u000e¢\u0006\u0006\n\u0004\b#\u0010/R\u0018\u00100\u001a\u0004\u0018\u00010\u00158\u0002@\u0002X\u0082\u000e¢\u0006\u0006\n\u0004\b0\u00101¨\u00062"}, m1836d2 = {"Lexpo/modules/kotlin/jni/PromiseImpl;", "Lexpo/modules/kotlin/Promise;", "Lexpo/modules/kotlin/jni/JavaCallback;", "callback", "<init>", "(Lexpo/modules/kotlin/jni/JavaCallback;)V", "", "value", "", "resolve", "(Ljava/lang/Object;)V", "()V", "", "result", "(I)V", "", "(Z)V", "", "(D)V", "", "(F)V", "", "(Ljava/lang/String;)V", "", "(Ljava/util/Collection;)V", "", "(Ljava/util/Map;)V", "code", "message", "", "cause", "reject", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V", "Ljava/lang/ref/WeakReference;", "Lexpo/modules/kotlin/AppContext;", "appContextHolder", "moduleName", "functionName", "decorateWithDebugInformation", "(Ljava/lang/ref/WeakReference;Ljava/lang/String;Ljava/lang/String;)V", "Lexpo/modules/kotlin/jni/JavaCallback;", "getCallback$expo_modules_core_release", "()Lexpo/modules/kotlin/jni/JavaCallback;", "wasSettled", "Z", "getWasSettled$expo_modules_core_release", "()Z", "Ljava/lang/ref/WeakReference;", "fullFunctionName", "Ljava/lang/String;", "expo-modules-core_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u0000`\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0006\n\u0000\n\u0002\u0010\u0007\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u001e\n\u0000\n\u0002\u0010$\n\u0002\b\u0003\n\u0002\u0010\u0003\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0010\b\u0007\u0018\u00002\u00020\u0001B\u0011\b\u0001\u0012\u0006\u0010\u0003\u001a\u00020\u0002¢\u0006\u0004\b\u0004\u0010\u0005J\u0019\u0010\t\u001a\u00020\b2\b\u0010\u0007\u001a\u0004\u0018\u00010\u0006H\u0016¢\u0006\u0004\b\t\u0010\nJ\u000f\u0010\t\u001a\u00020\bH\u0016¢\u0006\u0004\b\t\u0010\u000bJ\u0017\u0010\t\u001a\u00020\b2\u0006\u0010\r\u001a\u00020\fH\u0016¢\u0006\u0004\b\t\u0010\u000eJ\u0017\u0010\t\u001a\u00020\b2\u0006\u0010\r\u001a\u00020\u000fH\u0016¢\u0006\u0004\b\t\u0010\u0010J\u0017\u0010\t\u001a\u00020\b2\u0006\u0010\r\u001a\u00020\u0011H\u0016¢\u0006\u0004\b\t\u0010\u0012J\u0017\u0010\t\u001a\u00020\b2\u0006\u0010\r\u001a\u00020\u0013H\u0016¢\u0006\u0004\b\t\u0010\u0014J\u0017\u0010\t\u001a\u00020\b2\u0006\u0010\r\u001a\u00020\u0015H\u0016¢\u0006\u0004\b\t\u0010\u0016J\u001f\u0010\t\u001a\u00020\b2\u000e\u0010\r\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u0017H\u0016¢\u0006\u0004\b\t\u0010\u0018J%\u0010\t\u001a\u00020\b2\u0014\u0010\r\u001a\u0010\u0012\u0004\u0012\u00020\u0015\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u0019H\u0016¢\u0006\u0004\b\t\u0010\u001aJ+\u0010\u001f\u001a\u00020\b2\u0006\u0010\u001b\u001a\u00020\u00152\b\u0010\u001c\u001a\u0004\u0018\u00010\u00152\b\u0010\u001e\u001a\u0004\u0018\u00010\u001dH\u0016¢\u0006\u0004\b\u001f\u0010 J+\u0010&\u001a\u00020\b2\f\u0010#\u001a\b\u0012\u0004\u0012\u00020\"0!2\u0006\u0010$\u001a\u00020\u00152\u0006\u0010%\u001a\u00020\u0015¢\u0006\u0004\b&\u0010'R\u001a\u0010\u0003\u001a\u00020\u00028\u0000X\u0081\u0004¢\u0006\f\n\u0004\b\u0003\u0010(\u001a\u0004\b)\u0010*R$\u0010+\u001a\u00020\u000f2\u0006\u0010\u0007\u001a\u00020\u000f8\u0000@BX\u0080\u000e¢\u0006\f\n\u0004\b+\u0010,\u001a\u0004\b-\u0010.R\u001e\u0010#\u001a\n\u0012\u0004\u0012\u00020\"\u0018\u00010!8\u0002@\u0002X\u0082\u000e¢\u0006\u0006\n\u0004\b#\u0010/R\u0018\u00100\u001a\u0004\u0018\u00010\u00158\u0002@\u0002X\u0082\u000e¢\u0006\u0006\n\u0004\b0\u00101¨\u00062"}, d2 = {"Lexpo/modules/kotlin/jni/PromiseImpl;", "Lexpo/modules/kotlin/Promise;", "Lexpo/modules/kotlin/jni/JavaCallback;", "callback", "<init>", "(Lexpo/modules/kotlin/jni/JavaCallback;)V", "", "value", "", "resolve", "(Ljava/lang/Object;)V", "()V", "", "result", "(I)V", "", "(Z)V", "", "(D)V", "", "(F)V", "", "(Ljava/lang/String;)V", "", "(Ljava/util/Collection;)V", "", "(Ljava/util/Map;)V", "code", MessageCenter.MESSAGE_DATA_SCHEME, "", "cause", "reject", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V", "Ljava/lang/ref/WeakReference;", "Lexpo/modules/kotlin/AppContext;", "appContextHolder", "moduleName", "functionName", "decorateWithDebugInformation", "(Ljava/lang/ref/WeakReference;Ljava/lang/String;Ljava/lang/String;)V", "Lexpo/modules/kotlin/jni/JavaCallback;", "getCallback$expo_modules_core_release", "()Lexpo/modules/kotlin/jni/JavaCallback;", "wasSettled", "Z", "getWasSettled$expo_modules_core_release", "()Z", "Ljava/lang/ref/WeakReference;", "fullFunctionName", "Ljava/lang/String;", "expo-modules-core_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
 @DoNotStrip
 @SourceDebugExtension({"SMAP\nPromiseImpl.kt\nKotlin\n*S Kotlin\n*F\n+ 1 PromiseImpl.kt\nexpo/modules/kotlin/jni/PromiseImpl\n*L\n1#1,90:1\n63#1,17:91\n63#1,17:108\n63#1,17:125\n63#1,17:142\n63#1,17:159\n63#1,17:176\n63#1,17:193\n63#1,17:210\n*S KotlinDebug\n*F\n+ 1 PromiseImpl.kt\nexpo/modules/kotlin/jni/PromiseImpl\n*L\n20#1:91,17\n24#1:108,17\n28#1:125,17\n32#1:142,17\n36#1:159,17\n40#1:176,17\n44#1:193,17\n57#1:210,17\n*E\n"})
 public final class PromiseImpl implements Promise {
@@ -66,20 +67,25 @@ public final class PromiseImpl implements Promise {
     public void reject(@NotNull String code, @Nullable String message, @Nullable Throwable cause) throws PromiseAlreadySettledException {
         AppContext appContext;
         Intrinsics.checkNotNullParameter(code, "code");
-        if (!this.wasSettled) {
+        boolean z = this.wasSettled;
+        String str = PlatformUtils.UNKNOWN;
+        if (!z) {
             JavaCallback javaCallback = this.callback;
             if (message == null) {
                 message = cause != null ? cause.getMessage() : null;
                 if (message == null) {
-                    message = "unknown";
+                    message = PlatformUtils.UNKNOWN;
                 }
             }
             javaCallback.invoke(code, message);
             this.wasSettled = true;
             return;
         }
-        String str = this.fullFunctionName;
-        PromiseAlreadySettledException promiseAlreadySettledException = new PromiseAlreadySettledException(str != null ? str : "unknown");
+        String str2 = this.fullFunctionName;
+        if (str2 != null) {
+            str = str2;
+        }
+        PromiseAlreadySettledException promiseAlreadySettledException = new PromiseAlreadySettledException(str);
         WeakReference weakReference = this.appContextHolder;
         if (weakReference == null || (appContext = (AppContext) weakReference.get()) == null) {
             throw promiseAlreadySettledException;
@@ -98,7 +104,7 @@ public final class PromiseImpl implements Promise {
         }
         String str = this.fullFunctionName;
         if (str == null) {
-            str = "unknown";
+            str = PlatformUtils.UNKNOWN;
         }
         PromiseAlreadySettledException promiseAlreadySettledException = new PromiseAlreadySettledException(str);
         WeakReference weakReference = this.appContextHolder;
@@ -119,7 +125,7 @@ public final class PromiseImpl implements Promise {
         }
         String str = this.fullFunctionName;
         if (str == null) {
-            str = "unknown";
+            str = PlatformUtils.UNKNOWN;
         }
         PromiseAlreadySettledException promiseAlreadySettledException = new PromiseAlreadySettledException(str);
         WeakReference weakReference = this.appContextHolder;
@@ -140,7 +146,7 @@ public final class PromiseImpl implements Promise {
         }
         String str = this.fullFunctionName;
         if (str == null) {
-            str = "unknown";
+            str = PlatformUtils.UNKNOWN;
         }
         PromiseAlreadySettledException promiseAlreadySettledException = new PromiseAlreadySettledException(str);
         WeakReference weakReference = this.appContextHolder;
@@ -161,7 +167,7 @@ public final class PromiseImpl implements Promise {
         }
         String str = this.fullFunctionName;
         if (str == null) {
-            str = "unknown";
+            str = PlatformUtils.UNKNOWN;
         }
         PromiseAlreadySettledException promiseAlreadySettledException = new PromiseAlreadySettledException(str);
         WeakReference weakReference = this.appContextHolder;
@@ -182,7 +188,7 @@ public final class PromiseImpl implements Promise {
         }
         String str = this.fullFunctionName;
         if (str == null) {
-            str = "unknown";
+            str = PlatformUtils.UNKNOWN;
         }
         PromiseAlreadySettledException promiseAlreadySettledException = new PromiseAlreadySettledException(str);
         WeakReference weakReference = this.appContextHolder;
@@ -204,7 +210,7 @@ public final class PromiseImpl implements Promise {
         }
         String str = this.fullFunctionName;
         if (str == null) {
-            str = "unknown";
+            str = PlatformUtils.UNKNOWN;
         }
         PromiseAlreadySettledException promiseAlreadySettledException = new PromiseAlreadySettledException(str);
         WeakReference weakReference = this.appContextHolder;
@@ -225,7 +231,7 @@ public final class PromiseImpl implements Promise {
         }
         String str = this.fullFunctionName;
         if (str == null) {
-            str = "unknown";
+            str = PlatformUtils.UNKNOWN;
         }
         PromiseAlreadySettledException promiseAlreadySettledException = new PromiseAlreadySettledException(str);
         WeakReference weakReference = this.appContextHolder;
@@ -241,6 +247,6 @@ public final class PromiseImpl implements Promise {
         Intrinsics.checkNotNullParameter(moduleName, "moduleName");
         Intrinsics.checkNotNullParameter(functionName, "functionName");
         this.appContextHolder = appContextHolder;
-        this.fullFunctionName = moduleName + InstructionFileId.DOT + functionName;
+        this.fullFunctionName = moduleName + "." + functionName;
     }
 }

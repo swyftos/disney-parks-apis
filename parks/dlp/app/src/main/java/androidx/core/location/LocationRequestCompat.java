@@ -10,15 +10,12 @@ import androidx.annotation.RestrictTo;
 import androidx.camera.video.AudioStats;
 import androidx.core.util.Preconditions;
 import androidx.core.util.TimeUtils;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import gherkin.GherkinLanguageConstants;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class LocationRequestCompat {
     public static final long PASSIVE_INTERVAL = Long.MAX_VALUE;
     public static final int QUALITY_BALANCED_POWER_ACCURACY = 102;
@@ -67,12 +64,12 @@ public final class LocationRequestCompat {
         return this.mDurationMillis;
     }
 
-    @IntRange(from = 1, m4to = 2147483647L)
+    @IntRange(from = 1, to = 2147483647L)
     public int getMaxUpdates() {
         return this.mMaxUpdates;
     }
 
-    @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 3.4028234663852886E38d)
+    @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 3.4028234663852886E38d)
     public float getMinUpdateDistanceMeters() {
         return this.mMinUpdateDistanceMeters;
     }
@@ -92,7 +89,7 @@ public final class LocationRequestCompat {
         if (Build.VERSION.SDK_INT >= 31) {
             return toLocationRequest();
         }
-        return LocationRequestCompat$$ExternalSyntheticApiModelOutline0.m111m(Api19Impl.toLocationRequest(this, str));
+        return LocationRequestCompat$$ExternalSyntheticApiModelOutline0.m(Api19Impl.toLocationRequest(this, str));
     }
 
     public boolean equals(Object obj) {
@@ -118,7 +115,7 @@ public final class LocationRequestCompat {
         StringBuilder sb = new StringBuilder();
         sb.append("Request[");
         if (this.mIntervalMillis != Long.MAX_VALUE) {
-            sb.append(GherkinLanguageConstants.TAG_PREFIX);
+            sb.append("@");
             TimeUtils.formatDuration(this.mIntervalMillis, sb);
             int i = this.mQuality;
             if (i == 100) {
@@ -152,7 +149,7 @@ public final class LocationRequestCompat {
             sb.append(", maxUpdateDelay=");
             TimeUtils.formatDuration(this.mMaxUpdateDelayMillis, sb);
         }
-        sb.append(AbstractJsonLexerKt.END_LIST);
+        sb.append(']');
         return sb.toString();
     }
 
@@ -167,11 +164,11 @@ public final class LocationRequestCompat {
 
         public Builder(long j) {
             setIntervalMillis(j);
-            this.mQuality = 102;
+            this.mQuality = LocationRequestCompat.QUALITY_BALANCED_POWER_ACCURACY;
             this.mDurationMillis = Long.MAX_VALUE;
             this.mMaxUpdates = Integer.MAX_VALUE;
             this.mMinUpdateIntervalMillis = -1L;
-            this.mMinUpdateDistanceMeters = BitmapDescriptorFactory.HUE_RED;
+            this.mMinUpdateDistanceMeters = 0.0f;
             this.mMaxUpdateDelayMillis = 0L;
         }
 
@@ -201,7 +198,7 @@ public final class LocationRequestCompat {
             return this;
         }
 
-        public Builder setMaxUpdates(@IntRange(from = 1, m4to = 2147483647L) int i) {
+        public Builder setMaxUpdates(@IntRange(from = 1, to = 2147483647L) int i) {
             this.mMaxUpdates = Preconditions.checkArgumentInRange(i, 1, Integer.MAX_VALUE, "maxUpdates");
             return this;
         }
@@ -216,9 +213,9 @@ public final class LocationRequestCompat {
             return this;
         }
 
-        public Builder setMinUpdateDistanceMeters(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 3.4028234663852886E38d) float f) {
+        public Builder setMinUpdateDistanceMeters(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 3.4028234663852886E38d) float f) {
             this.mMinUpdateDistanceMeters = f;
-            this.mMinUpdateDistanceMeters = Preconditions.checkArgumentInRange(f, BitmapDescriptorFactory.HUE_RED, Float.MAX_VALUE, "minUpdateDistanceMeters");
+            this.mMinUpdateDistanceMeters = Preconditions.checkArgumentInRange(f, 0.0f, Float.MAX_VALUE, "minUpdateDistanceMeters");
             return this;
         }
 

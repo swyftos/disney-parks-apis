@@ -1,9 +1,8 @@
 package com.google.common.collect;
 
 import java.util.Arrays;
-import org.bouncycastle.asn1.cmc.BodyPartID;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class ObjectCountLinkedHashMap extends ObjectCountHashMap {
     private transient int firstEntry;
     private transient int lastEntry;
@@ -69,12 +68,12 @@ class ObjectCountLinkedHashMap extends ObjectCountHashMap {
 
     private void setSuccessor(int i, int i2) {
         long[] jArr = this.links;
-        jArr[i] = (jArr[i] & (-4294967296L)) | (((long) i2) & BodyPartID.bodyIdMax);
+        jArr[i] = (jArr[i] & (-4294967296L)) | (((long) i2) & 4294967295L);
     }
 
     private void setPredecessor(int i, int i2) {
         long[] jArr = this.links;
-        jArr[i] = (jArr[i] & BodyPartID.bodyIdMax) | (((long) i2) << 32);
+        jArr[i] = (jArr[i] & 4294967295L) | (((long) i2) << 32);
     }
 
     private void setSucceeds(int i, int i2) {

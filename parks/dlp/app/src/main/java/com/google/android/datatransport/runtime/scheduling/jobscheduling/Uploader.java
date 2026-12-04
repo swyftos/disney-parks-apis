@@ -20,7 +20,7 @@ import java.util.Iterator;
 import java.util.concurrent.Executor;
 import javax.inject.Inject;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class Uploader {
     private final BackendRegistry backendRegistry;
     private final Clock clock;
@@ -81,7 +81,7 @@ public class Uploader {
         Iterable iterable = (Iterable) this.guard.runCriticalSection(Uploader$$Lambda$2.lambdaFactory$(this, transportContext));
         if (iterable.iterator().hasNext()) {
             if (transportBackend == null) {
-                Logging.m1431d("Uploader", "Unknown backend for %s, deleting event batch for it...", transportContext);
+                Logging.d("Uploader", "Unknown backend for %s, deleting event batch for it...", transportContext);
                 backendResponseSend = BackendResponse.fatalError();
             } else {
                 ArrayList arrayList = new ArrayList();

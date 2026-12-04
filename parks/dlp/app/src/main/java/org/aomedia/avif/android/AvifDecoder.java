@@ -4,7 +4,7 @@ import android.graphics.Bitmap;
 import androidx.annotation.Nullable;
 import java.nio.ByteBuffer;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class AvifDecoder {
     private boolean alphaPresent;
     private long decoder;

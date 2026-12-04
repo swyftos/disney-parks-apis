@@ -6,24 +6,23 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Rect;
 import com.fasterxml.jackson.dataformat.cbor.CBORConstants;
-import com.github.penfeizhou.animation.apng.p029io.APNGReader;
-import com.github.penfeizhou.animation.apng.p029io.APNGWriter;
+import com.github.penfeizhou.animation.apng.io.APNGReader;
+import com.github.penfeizhou.animation.apng.io.APNGWriter;
 import com.github.penfeizhou.animation.decode.Frame;
-import com.google.common.base.Ascii;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.zip.CRC32;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class APNGFrame extends Frame<APNGReader, APNGWriter> {
     public final byte blend_op;
     public final byte dispose_op;
     byte[] ihdrData;
     List imageChunks;
     List prefixChunks;
-    private static final byte[] sPNGSignatures = {-119, 80, 78, 71, Ascii.f3522CR, 10, Ascii.SUB, 10};
+    private static final byte[] sPNGSignatures = {-119, 80, 78, 71, 13, 10, 26, 10};
     private static final byte[] sPNGEndChunk = {0, 0, 0, 0, 73, 69, 78, 68, -82, 66, CBORConstants.BYTE_EMPTY_STRING, CBORConstants.BYTE_ARRAY_2_ELEMENTS};
     private static final ThreadLocal sCRC32 = new ThreadLocal();
 
@@ -77,7 +76,7 @@ public class APNGFrame extends Frame<APNGReader, APNGWriter> {
         aPNGWriter.putBytes(sPNGSignatures);
         aPNGWriter.writeInt(13);
         int iPosition = aPNGWriter.position();
-        aPNGWriter.writeFourCC(IHDRChunk.f3437ID);
+        aPNGWriter.writeFourCC(IHDRChunk.ID);
         aPNGWriter.writeInt(this.frameWidth);
         aPNGWriter.writeInt(this.frameHeight);
         aPNGWriter.putBytes(this.ihdrData);
@@ -102,7 +101,7 @@ public class APNGFrame extends Frame<APNGReader, APNGWriter> {
             } else if (chunk3 instanceof FDATChunk) {
                 aPNGWriter.writeInt(chunk3.length - 4);
                 int iPosition2 = aPNGWriter.position();
-                aPNGWriter.writeFourCC(IDATChunk.f3435ID);
+                aPNGWriter.writeFourCC(IDATChunk.ID);
                 ((APNGReader) this.reader).reset();
                 ((APNGReader) this.reader).skip(chunk3.offset + 12);
                 ((APNGReader) this.reader).read(aPNGWriter.toByteArray(), aPNGWriter.position(), chunk3.length - 4);

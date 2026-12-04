@@ -13,7 +13,6 @@ import android.transition.Transition;
 import android.util.TypedValue;
 import android.view.View;
 import androidx.core.graphics.PathParser;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.canvas.CanvasCompat;
 import com.google.android.material.motion.MotionUtils;
 import com.google.android.material.shape.AbsoluteCornerSize;
@@ -21,7 +20,7 @@ import com.google.android.material.shape.CornerSize;
 import com.google.android.material.shape.RelativeCornerSize;
 import com.google.android.material.shape.ShapeAppearanceModel;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class TransitionUtils {
     private static final RectF transformAlphaRectF = new RectF();
 
@@ -99,7 +98,7 @@ abstract class TransitionUtils {
     }
 
     private static boolean isShapeAppearanceSignificant(ShapeAppearanceModel shapeAppearanceModel, RectF rectF) {
-        return (shapeAppearanceModel.getTopLeftCornerSize().getCornerSize(rectF) == BitmapDescriptorFactory.HUE_RED && shapeAppearanceModel.getTopRightCornerSize().getCornerSize(rectF) == BitmapDescriptorFactory.HUE_RED && shapeAppearanceModel.getBottomRightCornerSize().getCornerSize(rectF) == BitmapDescriptorFactory.HUE_RED && shapeAppearanceModel.getBottomLeftCornerSize().getCornerSize(rectF) == BitmapDescriptorFactory.HUE_RED) ? false : true;
+        return (shapeAppearanceModel.getTopLeftCornerSize().getCornerSize(rectF) == 0.0f && shapeAppearanceModel.getTopRightCornerSize().getCornerSize(rectF) == 0.0f && shapeAppearanceModel.getBottomRightCornerSize().getCornerSize(rectF) == 0.0f && shapeAppearanceModel.getBottomLeftCornerSize().getCornerSize(rectF) == 0.0f) ? false : true;
     }
 
     static float lerp(float f, float f2, float f3, float f4, float f5) {
@@ -107,7 +106,7 @@ abstract class TransitionUtils {
     }
 
     static float lerp(float f, float f2, float f3, float f4, float f5, boolean z) {
-        if (z && (f5 < BitmapDescriptorFactory.HUE_RED || f5 > 1.0f)) {
+        if (z && (f5 < 0.0f || f5 > 1.0f)) {
             return lerp(f, f2, f5);
         }
         if (f5 < f3) {
@@ -136,7 +135,7 @@ abstract class TransitionUtils {
     }
 
     static Shader createColorShader(int i) {
-        return new LinearGradient(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, i, i, Shader.TileMode.CLAMP);
+        return new LinearGradient(0.0f, 0.0f, 0.0f, 0.0f, i, i, Shader.TileMode.CLAMP);
     }
 
     static View findDescendantOrAncestorById(View view, int i) {

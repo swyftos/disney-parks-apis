@@ -9,7 +9,7 @@ import java.util.concurrent.Executor;
 import kotlinx.coroutines.CoroutineDispatcher;
 import kotlinx.coroutines.ExecutorsKt;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class WorkManagerTaskExecutor implements TaskExecutor {
     private final SerialExecutorImpl mBackgroundExecutor;

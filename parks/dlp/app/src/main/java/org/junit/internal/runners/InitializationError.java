@@ -3,7 +3,7 @@ package org.junit.internal.runners;
 import java.util.Arrays;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @Deprecated
 public class InitializationError extends Exception {
     private static final long serialVersionUID = 1;

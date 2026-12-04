@@ -1,13 +1,13 @@
 package com.fasterxml.jackson.core.filter;
 
+import com.fasterxml.jackson.core.JsonFactory;
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.JsonStreamContext;
 import com.fasterxml.jackson.core.JsonToken;
 import java.io.IOException;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class TokenFilterContext extends JsonStreamContext {
     protected TokenFilterContext _child;
     protected String _currentName;
@@ -261,9 +261,9 @@ public class TokenFilterContext extends JsonStreamContext {
         int i = this._type;
         if (i != 2) {
             if (i == 1) {
-                sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+                sb.append('[');
                 sb.append(getCurrentIndex());
-                sb.append(AbstractJsonLexerKt.END_LIST);
+                sb.append(']');
                 return;
             }
             sb.append("/");
@@ -271,9 +271,9 @@ public class TokenFilterContext extends JsonStreamContext {
         }
         sb.append('{');
         if (this._currentName != null) {
-            sb.append('\"');
+            sb.append(JsonFactory.DEFAULT_QUOTE_CHAR);
             sb.append(this._currentName);
-            sb.append('\"');
+            sb.append(JsonFactory.DEFAULT_QUOTE_CHAR);
         } else {
             sb.append('?');
         }

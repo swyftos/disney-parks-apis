@@ -1,17 +1,17 @@
 package org.bouncycastle.est.jcajce;
 
-import com.disney.p026id.android.tracker.OneIDTrackerEvent;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
 import javax.net.ssl.SSLSocket;
 import javax.net.ssl.SSLSocketFactory;
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
 import org.bouncycastle.est.ESTClientSourceProvider;
 import org.bouncycastle.est.Source;
 import org.bouncycastle.util.Strings;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 class DefaultESTClientSourceProvider implements ESTClientSourceProvider {
     private final Long absoluteLimit;
     private final ChannelBindingProvider bindingProvider;
@@ -67,10 +67,10 @@ class DefaultESTClientSourceProvider implements ESTClientSourceProvider {
         if (lowerCase.contains("_des_") || lowerCase.contains("_des40_") || lowerCase.contains("_3des_")) {
             throw new IOException("EST clients must not use DES ciphers");
         }
-        if (Strings.toLowerCase(sSLSocket.getSession().getCipherSuite()).contains("null")) {
+        if (Strings.toLowerCase(sSLSocket.getSession().getCipherSuite()).contains(AbstractJsonLexerKt.NULL)) {
             throw new IOException("EST clients must not use NULL ciphers");
         }
-        if (Strings.toLowerCase(sSLSocket.getSession().getCipherSuite()).contains(OneIDTrackerEvent.EVENT_PARAM_ANON)) {
+        if (Strings.toLowerCase(sSLSocket.getSession().getCipherSuite()).contains("anon")) {
             throw new IOException("EST clients must not use anon ciphers");
         }
         if (Strings.toLowerCase(sSLSocket.getSession().getCipherSuite()).contains("export")) {

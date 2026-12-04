@@ -2,14 +2,13 @@ package com.facebook.react.bridge;
 
 import androidx.annotation.Nullable;
 import com.facebook.react.common.build.ReactBuildConfig;
-import gherkin.GherkinLanguageConstants;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
 import java.util.HashMap;
 import java.util.HashSet;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class JavaScriptModuleRegistry {
     private final HashMap<Class<? extends JavaScriptModule>, JavaScriptModule> mModuleInstances = new HashMap<>();
 
@@ -37,7 +36,7 @@ public final class JavaScriptModuleRegistry {
                 HashSet hashSet = new HashSet();
                 for (Method method : cls.getDeclaredMethods()) {
                     if (!hashSet.add(method.getName())) {
-                        throw new AssertionError("Method overloading is unsupported: " + this.mModuleInterface.getName() + GherkinLanguageConstants.COMMENT_PREFIX + method.getName());
+                        throw new AssertionError("Method overloading is unsupported: " + this.mModuleInterface.getName() + "#" + method.getName());
                     }
                 }
             }

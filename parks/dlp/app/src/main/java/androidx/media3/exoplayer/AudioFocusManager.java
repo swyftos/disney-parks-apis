@@ -15,7 +15,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class AudioFocusManager {
     private AudioAttributes audioAttributes;
     private AudioFocusRequest audioFocusRequest;
@@ -154,7 +154,7 @@ final class AudioFocusManager {
         }
         switch (audioAttributes.usage) {
             case 0:
-                Log.m230w("AudioFocusManager", "Specify a proper usage in the audio attributes for audio focus handling. Using AUDIOFOCUS_GAIN by default.");
+                Log.w("AudioFocusManager", "Specify a proper usage in the audio attributes for audio focus handling. Using AUDIOFOCUS_GAIN by default.");
                 return 1;
             case 1:
             case 14:
@@ -179,7 +179,7 @@ final class AudioFocusManager {
                 return 3;
             case 15:
             default:
-                Log.m230w("AudioFocusManager", "Unidentified audio usage: " + audioAttributes.usage);
+                Log.w("AudioFocusManager", "Unidentified audio usage: " + audioAttributes.usage);
                 return 0;
             case 16:
                 return 4;
@@ -222,7 +222,7 @@ final class AudioFocusManager {
             setAudioFocusState(2);
             executePlayerCommand(1);
         } else {
-            Log.m230w("AudioFocusManager", "Unknown focus change type: " + i);
+            Log.w("AudioFocusManager", "Unknown focus change type: " + i);
         }
     }
 

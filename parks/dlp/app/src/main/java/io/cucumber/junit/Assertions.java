@@ -4,7 +4,7 @@ import cucumber.runtime.CucumberException;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Method;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 abstract class Assertions {
     static void assertNoCucumberAnnotatedMethods(Class cls) {
         for (Method method : cls.getDeclaredMethods()) {

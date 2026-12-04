@@ -9,13 +9,13 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.IntentSender;
 import android.os.Build;
-import com.disney.p026id.android.tracker.OneIDTrackerEvent;
+import androidx.work.impl.WorkManagerImpl;
 import com.facebook.react.bridge.Arguments;
 import com.facebook.react.bridge.Promise;
 import com.facebook.react.bridge.ReactContext;
 import com.facebook.react.bridge.WritableMap;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class TargetChosenReceiver extends BroadcastReceiver {
     private static final Object LOCK = new Object();
     private static Promise callback;
@@ -30,7 +30,7 @@ public class TargetChosenReceiver extends BroadcastReceiver {
         callback = promise;
     }
 
-    @TargetApi(22)
+    @TargetApi(WorkManagerImpl.MAX_PRE_JOB_SCHEDULER_API_LEVEL)
     public static IntentSender getSharingSenderIntent(ReactContext reactContext) {
         synchronized (LOCK) {
             try {
@@ -71,7 +71,7 @@ public class TargetChosenReceiver extends BroadcastReceiver {
                 if (intent.hasExtra("receiver_token") && intent.getIntExtra("receiver_token", 0) == hashCode()) {
                     ComponentName componentName = (ComponentName) intent.getParcelableExtra("android.intent.extra.CHOSEN_COMPONENT");
                     WritableMap writableMapCreateMap = Arguments.createMap();
-                    writableMapCreateMap.putBoolean(OneIDTrackerEvent.EVENT_PARAM_SUCCESS, true);
+                    writableMapCreateMap.putBoolean("success", true);
                     if (componentName != null) {
                         writableMapCreateMap.putString("message", componentName.flattenToString());
                     } else {

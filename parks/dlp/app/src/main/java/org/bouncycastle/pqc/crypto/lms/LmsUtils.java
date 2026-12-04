@@ -2,7 +2,7 @@ package org.bouncycastle.pqc.crypto.lms;
 
 import org.bouncycastle.crypto.Digest;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 abstract class LmsUtils {
     static void byteArray(byte[] bArr, Digest digest) {
         digest.update(bArr, 0, bArr.length);

@@ -1,9 +1,11 @@
 package com.amazonaws;
 
-/* JADX INFO: loaded from: classes2.dex */
+import androidx.webkit.ProxyConfig;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public enum Protocol {
-    HTTP("http"),
-    HTTPS("https");
+    HTTP(ProxyConfig.MATCH_HTTP),
+    HTTPS(ProxyConfig.MATCH_HTTPS);
 
     private final String protocol;
 

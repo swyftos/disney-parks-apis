@@ -9,6 +9,7 @@ import androidx.annotation.NonNull;
 import androidx.test.annotation.Beta;
 import androidx.test.internal.util.Checks;
 import androidx.test.platform.app.InstrumentationRegistry;
+import com.allegion.analytics.tracker.AlAppCenterEventTracker;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
@@ -16,7 +17,7 @@ import org.junit.rules.TestRule;
 import org.junit.runner.Description;
 import org.junit.runners.model.Statement;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @Beta
 public class ServiceTestRule implements TestRule {
     private IBinder binder;
@@ -127,7 +128,7 @@ public class ServiceTestRule implements TestRule {
             StringBuilder sb = new StringBuilder(String.valueOf(strName).length() + 56 + String.valueOf(str).length());
             sb.append("Waited for ");
             sb.append(j);
-            sb.append(" ");
+            sb.append(AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER);
             sb.append(strName);
             sb.append(", but service was never ");
             sb.append(str);
@@ -147,7 +148,6 @@ public class ServiceTestRule implements TestRule {
         unbindService();
     }
 
-    @Override // org.junit.rules.TestRule
     public Statement apply(Statement statement, Description description) {
         return new ServiceStatement(statement);
     }
@@ -159,7 +159,6 @@ public class ServiceTestRule implements TestRule {
             this.base = statement;
         }
 
-        @Override // org.junit.runners.model.Statement
         public void evaluate() {
             try {
                 ServiceTestRule.this.beforeService();

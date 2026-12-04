@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.Currency;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class PlatformNumberFormatterAndroid implements IPlatformNumberFormatter {
     private DecimalFormat mDecimalFormat;
     private Format mFinalFormat;
@@ -43,7 +43,7 @@ public class PlatformNumberFormatterAndroid implements IPlatformNumberFormatter 
         if (this.mStyle == IPlatformNumberFormatter.Style.CURRENCY) {
             Currency currency = Currency.getInstance(str);
             this.mDecimalFormat.setCurrency(currency);
-            int i = C30681.f3381x4080d5f6[currencyDisplay.ordinal()];
+            int i = AnonymousClass1.$SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$CurrencyDisplay[currencyDisplay.ordinal()];
             if (i == 1) {
                 str = currency.getDisplayName(this.mLocaleObject.getLocale());
             } else if (i != 2) {
@@ -57,29 +57,27 @@ public class PlatformNumberFormatterAndroid implements IPlatformNumberFormatter 
         return this;
     }
 
-    /* JADX INFO: renamed from: com.facebook.hermes.intl.PlatformNumberFormatterAndroid$1 */
-    static /* synthetic */ class C30681 {
-
-        /* JADX INFO: renamed from: $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$CurrencyDisplay */
-        static final /* synthetic */ int[] f3381x4080d5f6;
+    /* JADX INFO: renamed from: com.facebook.hermes.intl.PlatformNumberFormatterAndroid$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
+        static final /* synthetic */ int[] $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$CurrencyDisplay;
 
         static {
             int[] iArr = new int[IPlatformNumberFormatter.CurrencyDisplay.values().length];
-            f3381x4080d5f6 = iArr;
+            $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$CurrencyDisplay = iArr;
             try {
                 iArr[IPlatformNumberFormatter.CurrencyDisplay.NAME.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f3381x4080d5f6[IPlatformNumberFormatter.CurrencyDisplay.CODE.ordinal()] = 2;
+                $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$CurrencyDisplay[IPlatformNumberFormatter.CurrencyDisplay.CODE.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                f3381x4080d5f6[IPlatformNumberFormatter.CurrencyDisplay.SYMBOL.ordinal()] = 3;
+                $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$CurrencyDisplay[IPlatformNumberFormatter.CurrencyDisplay.SYMBOL.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
             try {
-                f3381x4080d5f6[IPlatformNumberFormatter.CurrencyDisplay.NARROWSYMBOL.ordinal()] = 4;
+                $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$CurrencyDisplay[IPlatformNumberFormatter.CurrencyDisplay.NARROWSYMBOL.ordinal()] = 4;
             } catch (NoSuchFieldError unused4) {
             }
         }

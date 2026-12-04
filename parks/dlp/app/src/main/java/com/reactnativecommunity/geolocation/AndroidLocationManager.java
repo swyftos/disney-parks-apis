@@ -11,13 +11,12 @@ import com.facebook.common.logging.FLog;
 import com.facebook.react.bridge.Callback;
 import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.bridge.ReadableMap;
-import com.facebook.react.common.ReactConstants;
 import com.facebook.react.common.SystemClock;
 import com.facebook.react.modules.core.DeviceEventManagerModule;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
+import com.tagcommander.lib.p000serverside.schemas.TCEventPropertiesNames;
 import com.urbanairship.actions.EnableFeatureAction;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @SuppressLint({"MissingPermission"})
 public class AndroidLocationManager extends BaseLocationManager {
     private final LocationListener mLocationListener;
@@ -36,7 +35,7 @@ public class AndroidLocationManager extends BaseLocationManager {
 
             @Override // android.location.LocationListener
             public void onLocationChanged(Location location) {
-                ((DeviceEventManagerModule.RCTDeviceEventEmitter) AndroidLocationManager.this.mReactContext.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class)).emit("geolocationDidChange", BaseLocationManager.locationToMap(location));
+                AndroidLocationManager.this.mReactContext.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class).emit("geolocationDidChange", BaseLocationManager.locationToMap(location));
             }
 
             @Override // android.location.LocationListener
@@ -58,12 +57,12 @@ public class AndroidLocationManager extends BaseLocationManager {
         LocationManager locationManager = (LocationManager) this.mReactContext.getSystemService(EnableFeatureAction.FEATURE_LOCATION);
         String validProvider = getValidProvider(locationManager, locationOptionsFromReactMap.highAccuracy);
         if (validProvider == null) {
-            callback2.invoke(PositionError.buildError(PositionError.POSITION_UNAVAILABLE, "No location provider available."));
+            callback2.invoke(new Object[]{PositionError.buildError(PositionError.POSITION_UNAVAILABLE, "No location provider available.")});
             return;
         }
         Location lastKnownLocation = locationManager.getLastKnownLocation(validProvider);
         if (lastKnownLocation != null && SystemClock.currentTimeMillis() - lastKnownLocation.getTime() < locationOptionsFromReactMap.maximumAge) {
-            callback.invoke(BaseLocationManager.locationToMap(lastKnownLocation));
+            callback.invoke(new Object[]{BaseLocationManager.locationToMap(lastKnownLocation)});
         } else {
             new SingleUpdateRequest(locationManager, validProvider, locationOptionsFromReactMap.timeout, callback, callback2).invoke(lastKnownLocation);
         }
@@ -130,9 +129,9 @@ public class AndroidLocationManager extends BaseLocationManager {
                     synchronized (SingleUpdateRequest.this) {
                         try {
                             if (!SingleUpdateRequest.this.mTriggered) {
-                                SingleUpdateRequest.this.mError.invoke(PositionError.buildError(PositionError.TIMEOUT, "Location request timed out"));
+                                SingleUpdateRequest.this.mError.invoke(new Object[]{PositionError.buildError(PositionError.TIMEOUT, "Location request timed out")});
                                 SingleUpdateRequest.this.mLocationManager.removeUpdates(SingleUpdateRequest.this.mLocationListener);
-                                FLog.m1303i(ReactConstants.TAG, "LocationModule: Location request timed out");
+                                FLog.i("ReactNative", "LocationModule: Location request timed out");
                                 SingleUpdateRequest.this.mTriggered = true;
                             }
                         } catch (Throwable th) {
@@ -161,7 +160,7 @@ public class AndroidLocationManager extends BaseLocationManager {
                             if (!SingleUpdateRequest.this.mTriggered) {
                                 SingleUpdateRequest singleUpdateRequest = SingleUpdateRequest.this;
                                 if (singleUpdateRequest.isBetterLocation(location, singleUpdateRequest.mOldLocation)) {
-                                    SingleUpdateRequest.this.mSuccess.invoke(BaseLocationManager.locationToMap(location));
+                                    SingleUpdateRequest.this.mSuccess.invoke(new Object[]{BaseLocationManager.locationToMap(location)});
                                     SingleUpdateRequest.this.mHandler.removeCallbacks(SingleUpdateRequest.this.mTimeoutRunnable);
                                     SingleUpdateRequest.this.mTriggered = true;
                                     SingleUpdateRequest.this.mLocationManager.removeUpdates(SingleUpdateRequest.this.mLocationListener);

@@ -1,8 +1,8 @@
 package com.microsoft.appcenter.ingestion.models;
 
-import androidx.media3.exoplayer.upstream.CmcdConfiguration;
 import com.microsoft.appcenter.ingestion.models.json.JSONDateUtils;
 import com.microsoft.appcenter.ingestion.models.json.JSONUtils;
+import com.tagcommander.lib.p000serverside.schemas.TCEventPropertiesNames;
 import java.util.Collections;
 import java.util.Date;
 import java.util.LinkedHashSet;
@@ -12,7 +12,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 import org.json.JSONStringer;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public abstract class AbstractLog implements Log {
     private Device device;
     private String distributionGroupId;
@@ -96,11 +96,11 @@ public abstract class AbstractLog implements Log {
     public void write(JSONStringer jSONStringer) throws JSONException {
         JSONUtils.write(jSONStringer, "type", getType());
         jSONStringer.key("timestamp").value(JSONDateUtils.toString(getTimestamp()));
-        JSONUtils.write(jSONStringer, CmcdConfiguration.KEY_SESSION_ID, getSid());
+        JSONUtils.write(jSONStringer, "sid", getSid());
         JSONUtils.write(jSONStringer, "distributionGroupId", getDistributionGroupId());
         JSONUtils.write(jSONStringer, "userId", getUserId());
         if (getDevice() != null) {
-            jSONStringer.key("device").object();
+            jSONStringer.key(TCEventPropertiesNames.TCD_DEVICE).object();
             getDevice().write(jSONStringer);
             jSONStringer.endObject();
         }
@@ -112,14 +112,14 @@ public abstract class AbstractLog implements Log {
             throw new JSONException("Invalid type");
         }
         setTimestamp(JSONDateUtils.toDate(jSONObject.getString("timestamp")));
-        if (jSONObject.has(CmcdConfiguration.KEY_SESSION_ID)) {
-            setSid(UUID.fromString(jSONObject.getString(CmcdConfiguration.KEY_SESSION_ID)));
+        if (jSONObject.has("sid")) {
+            setSid(UUID.fromString(jSONObject.getString("sid")));
         }
         setDistributionGroupId(jSONObject.optString("distributionGroupId", null));
         setUserId(jSONObject.optString("userId", null));
-        if (jSONObject.has("device")) {
+        if (jSONObject.has(TCEventPropertiesNames.TCD_DEVICE)) {
             Device device = new Device();
-            device.read(jSONObject.getJSONObject("device"));
+            device.read(jSONObject.getJSONObject(TCEventPropertiesNames.TCD_DEVICE));
             setDevice(device);
         }
     }

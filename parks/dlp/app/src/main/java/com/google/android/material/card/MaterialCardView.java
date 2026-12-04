@@ -21,7 +21,6 @@ import androidx.annotation.FloatRange;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.content.res.AppCompatResources;
-import androidx.camera.video.AudioStats;
 import androidx.cardview.widget.CardView;
 import com.google.android.material.internal.ThemeEnforcement;
 import com.google.android.material.shape.MaterialShapeUtils;
@@ -31,7 +30,7 @@ import com.google.android.material.theme.overlay.MaterialThemeOverlay;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class MaterialCardView extends CardView implements Checkable, Shapeable {
     public static final int CHECKED_ICON_GRAVITY_BOTTOM_END = 8388693;
     public static final int CHECKED_ICON_GRAVITY_BOTTOM_START = 8388691;
@@ -64,6 +63,7 @@ public class MaterialCardView extends CardView implements Checkable, Shapeable {
     }
 
     /* JADX WARN: Illegal instructions before constructor call */
+    /* JADX WARN: Multi-variable type inference failed */
     public MaterialCardView(Context context, AttributeSet attributeSet, int i) {
         int i2 = DEF_STYLE_RES;
         super(MaterialThemeOverlay.wrap(context, attributeSet, i, i2), attributeSet, i);
@@ -79,23 +79,23 @@ public class MaterialCardView extends CardView implements Checkable, Shapeable {
         typedArrayObtainStyledAttributes.recycle();
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void onInitializeAccessibilityNodeInfo(@NonNull AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        super/*android.view.View*/.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setClassName("androidx.cardview.widget.CardView");
         accessibilityNodeInfo.setCheckable(isCheckable());
         accessibilityNodeInfo.setClickable(isClickable());
         accessibilityNodeInfo.setChecked(isChecked());
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void onInitializeAccessibilityEvent(@NonNull AccessibilityEvent accessibilityEvent) {
-        super.onInitializeAccessibilityEvent(accessibilityEvent);
+        super/*android.view.View*/.onInitializeAccessibilityEvent(accessibilityEvent);
         accessibilityEvent.setClassName("androidx.cardview.widget.CardView");
         accessibilityEvent.setChecked(isChecked());
     }
 
-    @Override // androidx.cardview.widget.CardView, android.widget.FrameLayout, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
         this.cardViewHelper.recalculateCheckedIconPosition(getMeasuredWidth(), getMeasuredHeight());
@@ -105,6 +105,7 @@ public class MaterialCardView extends CardView implements Checkable, Shapeable {
         setStrokeColor(ColorStateList.valueOf(i));
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setStrokeColor(ColorStateList colorStateList) {
         this.cardViewHelper.setStrokeColor(colorStateList);
         invalidate();
@@ -121,6 +122,7 @@ public class MaterialCardView extends CardView implements Checkable, Shapeable {
         return this.cardViewHelper.getStrokeColorStateList();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setStrokeWidth(@Dimension int i) {
         this.cardViewHelper.setStrokeWidth(i);
         invalidate();
@@ -131,13 +133,11 @@ public class MaterialCardView extends CardView implements Checkable, Shapeable {
         return this.cardViewHelper.getStrokeWidth();
     }
 
-    @Override // androidx.cardview.widget.CardView
     public void setRadius(float f) {
         super.setRadius(f);
         this.cardViewHelper.setCornerRadius(f);
     }
 
-    @Override // androidx.cardview.widget.CardView
     public float getRadius() {
         return this.cardViewHelper.getCornerRadius();
     }
@@ -146,16 +146,15 @@ public class MaterialCardView extends CardView implements Checkable, Shapeable {
         return super.getRadius();
     }
 
-    public void setProgress(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d) float f) {
+    public void setProgress(@FloatRange(from = 0.0d, to = 1.0d) float f) {
         this.cardViewHelper.setProgress(f);
     }
 
-    @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d)
+    @FloatRange(from = 0.0d, to = 1.0d)
     public float getProgress() {
         return this.cardViewHelper.getProgress();
     }
 
-    @Override // androidx.cardview.widget.CardView
     public void setContentPadding(int i, int i2, int i3, int i4) {
         this.cardViewHelper.setUserContentPadding(i, i2, i3, i4);
     }
@@ -164,37 +163,30 @@ public class MaterialCardView extends CardView implements Checkable, Shapeable {
         super.setContentPadding(i, i2, i3, i4);
     }
 
-    @Override // androidx.cardview.widget.CardView
     public int getContentPaddingLeft() {
         return this.cardViewHelper.getUserContentPadding().left;
     }
 
-    @Override // androidx.cardview.widget.CardView
     public int getContentPaddingTop() {
         return this.cardViewHelper.getUserContentPadding().top;
     }
 
-    @Override // androidx.cardview.widget.CardView
     public int getContentPaddingRight() {
         return this.cardViewHelper.getUserContentPadding().right;
     }
 
-    @Override // androidx.cardview.widget.CardView
     public int getContentPaddingBottom() {
         return this.cardViewHelper.getUserContentPadding().bottom;
     }
 
-    @Override // androidx.cardview.widget.CardView
     public void setCardBackgroundColor(@ColorInt int i) {
         this.cardViewHelper.setCardBackgroundColor(ColorStateList.valueOf(i));
     }
 
-    @Override // androidx.cardview.widget.CardView
     public void setCardBackgroundColor(@Nullable ColorStateList colorStateList) {
         this.cardViewHelper.setCardBackgroundColor(colorStateList);
     }
 
-    @Override // androidx.cardview.widget.CardView
     @NonNull
     public ColorStateList getCardBackgroundColor() {
         return this.cardViewHelper.getCardBackgroundColor();
@@ -209,66 +201,62 @@ public class MaterialCardView extends CardView implements Checkable, Shapeable {
         return this.cardViewHelper.getCardForegroundColor();
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void setClickable(boolean z) {
-        super.setClickable(z);
+        super/*android.view.View*/.setClickable(z);
         MaterialCardViewHelper materialCardViewHelper = this.cardViewHelper;
         if (materialCardViewHelper != null) {
             materialCardViewHelper.updateClickable();
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onAttachedToWindow() {
-        super.onAttachedToWindow();
+        super/*android.view.View*/.onAttachedToWindow();
         this.cardViewHelper.updateClickable();
         MaterialShapeUtils.setParentAbsoluteElevation(this, this.cardViewHelper.getBackground());
     }
 
-    @Override // androidx.cardview.widget.CardView
     public void setCardElevation(float f) {
         super.setCardElevation(f);
         this.cardViewHelper.updateElevation();
     }
 
-    @Override // androidx.cardview.widget.CardView
     public void setMaxCardElevation(float f) {
         super.setMaxCardElevation(f);
         this.cardViewHelper.updateInsets();
     }
 
-    @Override // androidx.cardview.widget.CardView
     public void setUseCompatPadding(boolean z) {
         super.setUseCompatPadding(z);
         this.cardViewHelper.updateInsets();
         this.cardViewHelper.updateContentPadding();
     }
 
-    @Override // androidx.cardview.widget.CardView
     public void setPreventCornerOverlap(boolean z) {
         super.setPreventCornerOverlap(z);
         this.cardViewHelper.updateInsets();
         this.cardViewHelper.updateContentPadding();
     }
 
-    @Override // android.view.View
     public void setBackground(Drawable drawable) {
         setBackgroundDrawable(drawable);
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void setBackgroundDrawable(Drawable drawable) {
         if (this.isParentCardViewDoneInitializing) {
             if (!this.cardViewHelper.isBackgroundOverwritten()) {
                 Log.i("MaterialCardView", "Setting a custom background is not supported.");
                 this.cardViewHelper.setBackgroundOverwritten(true);
             }
-            super.setBackgroundDrawable(drawable);
+            super/*android.view.View*/.setBackgroundDrawable(drawable);
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     void setBackgroundInternal(Drawable drawable) {
-        super.setBackgroundDrawable(drawable);
+        super/*android.view.View*/.setBackgroundDrawable(drawable);
     }
 
     @Override // android.widget.Checkable
@@ -283,6 +271,7 @@ public class MaterialCardView extends CardView implements Checkable, Shapeable {
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setDragged(boolean z) {
         if (this.dragged != z) {
             this.dragged = z;
@@ -305,6 +294,7 @@ public class MaterialCardView extends CardView implements Checkable, Shapeable {
         this.cardViewHelper.setCheckable(z);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // android.widget.Checkable
     public void toggle() {
         if (isCheckable() && isEnabled()) {
@@ -319,9 +309,9 @@ public class MaterialCardView extends CardView implements Checkable, Shapeable {
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected int[] onCreateDrawableState(int i) {
-        int[] iArrOnCreateDrawableState = super.onCreateDrawableState(i + 3);
+        int[] iArrOnCreateDrawableState = super/*android.view.View*/.onCreateDrawableState(i + 3);
         if (isCheckable()) {
             View.mergeDrawableStates(iArrOnCreateDrawableState, CHECKABLE_STATE_SET);
         }
@@ -342,6 +332,7 @@ public class MaterialCardView extends CardView implements Checkable, Shapeable {
         this.cardViewHelper.setRippleColor(colorStateList);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setRippleColorResource(@ColorRes int i) {
         this.cardViewHelper.setRippleColor(AppCompatResources.getColorStateList(getContext(), i));
     }
@@ -355,6 +346,7 @@ public class MaterialCardView extends CardView implements Checkable, Shapeable {
         return this.cardViewHelper.getCheckedIcon();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setCheckedIconResource(@DrawableRes int i) {
         this.cardViewHelper.setCheckedIcon(AppCompatResources.getDrawable(getContext(), i));
     }
@@ -381,6 +373,7 @@ public class MaterialCardView extends CardView implements Checkable, Shapeable {
         this.cardViewHelper.setCheckedIconSize(i);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setCheckedIconSizeResource(@DimenRes int i) {
         if (i != 0) {
             this.cardViewHelper.setCheckedIconSize(getResources().getDimensionPixelSize(i));
@@ -396,6 +389,7 @@ public class MaterialCardView extends CardView implements Checkable, Shapeable {
         this.cardViewHelper.setCheckedIconMargin(i);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setCheckedIconMarginResource(@DimenRes int i) {
         if (i != -1) {
             this.cardViewHelper.setCheckedIconMargin(getResources().getDimensionPixelSize(i));
@@ -409,6 +403,7 @@ public class MaterialCardView extends CardView implements Checkable, Shapeable {
         return rectF;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // com.google.android.material.shape.Shapeable
     public void setShapeAppearanceModel(@NonNull ShapeAppearanceModel shapeAppearanceModel) {
         setClipToOutline(shapeAppearanceModel.isRoundRect(getBoundsAsRectF()));

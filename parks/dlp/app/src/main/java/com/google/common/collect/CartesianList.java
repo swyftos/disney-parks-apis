@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.ListIterator;
 import java.util.RandomAccess;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class CartesianList extends AbstractList implements RandomAccess {
     private final transient ImmutableList axes;
     private final transient int[] axesSizeProduct;
@@ -22,7 +22,7 @@ final class CartesianList extends AbstractList implements RandomAccess {
         while (it.hasNext()) {
             ImmutableList immutableListCopyOf = ImmutableList.copyOf((Collection) it.next());
             if (immutableListCopyOf.isEmpty()) {
-                return ImmutableList.m1516of();
+                return ImmutableList.of();
             }
             builder.add(immutableListCopyOf);
         }

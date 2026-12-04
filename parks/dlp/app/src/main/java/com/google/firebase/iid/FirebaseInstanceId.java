@@ -18,7 +18,7 @@ import com.google.android.gms.tasks.Tasks;
 import com.google.firebase.FirebaseApp;
 import com.google.firebase.inject.Provider;
 import com.google.firebase.installations.FirebaseInstallationsApi;
-import com.google.firebase.messaging.Constants;
+import com.microsoft.appcenter.Constants;
 import java.io.IOException;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.CountDownLatch;
@@ -26,11 +26,12 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @Deprecated
 public class FirebaseInstanceId {
     public static final /* synthetic */ int $r8$clinit = 0;
@@ -115,7 +116,7 @@ public class FirebaseInstanceId {
         synchronized (FirebaseInstanceId.class) {
             try {
                 if (syncExecutor == null) {
-                    syncExecutor = new ScheduledThreadPoolExecutor(1, new NamedThreadFactory("FirebaseInstanceId"));
+                    syncExecutor = new ScheduledThreadPoolExecutor(1, (ThreadFactory) new NamedThreadFactory("FirebaseInstanceId"));
                 }
                 syncExecutor.schedule(runnable, j, TimeUnit.SECONDS);
             } catch (Throwable th) {
@@ -142,7 +143,7 @@ public class FirebaseInstanceId {
     }
 
     static boolean isValidAppIdFormat(String str) {
-        return str.contains(":");
+        return str.contains(Constants.COMMON_SCHEMA_PREFIX_SEPARATOR);
     }
 
     static boolean isValidApiKeyFormat(String str) {
@@ -171,7 +172,7 @@ public class FirebaseInstanceId {
 
     private Task getInstanceId(final String str, String str2) {
         final String strRationaliseScope = rationaliseScope(str2);
-        return Tasks.forResult(null).continueWithTask(this.fileIoExecutor, new Continuation(this, str, strRationaliseScope) { // from class: com.google.firebase.iid.FirebaseInstanceId$$Lambda$0
+        return Tasks.forResult((Object) null).continueWithTask(this.fileIoExecutor, new Continuation(this, str, strRationaliseScope) { // from class: com.google.firebase.iid.FirebaseInstanceId$$Lambda$0
             private final FirebaseInstanceId arg$1;
             private final String arg$2;
             private final String arg$3;
@@ -182,7 +183,6 @@ public class FirebaseInstanceId {
                 this.arg$3 = strRationaliseScope;
             }
 
-            @Override // com.google.android.gms.tasks.Continuation
             public final Object then(Task task) {
                 return this.arg$1.lambda$getInstanceId$2$FirebaseInstanceId(this.arg$2, this.arg$3, task);
             }
@@ -264,7 +264,6 @@ public class FirebaseInstanceId {
                 this.arg$1 = countDownLatch;
             }
 
-            @Override // com.google.android.gms.tasks.OnCompleteListener
             public final void onComplete(Task task2) {
                 this.arg$1.countDown();
             }
@@ -339,7 +338,7 @@ public class FirebaseInstanceId {
     }
 
     private static String rationaliseScope(String str) {
-        return (str.isEmpty() || str.equalsIgnoreCase("fcm") || str.equalsIgnoreCase(Constants.MessageTypes.MESSAGE)) ? "*" : str;
+        return (str.isEmpty() || str.equalsIgnoreCase(com.google.firebase.messaging.Constants.ScionAnalytics.ORIGIN_FCM) || str.equalsIgnoreCase(com.google.firebase.messaging.Constants.MessageTypes.MESSAGE)) ? "*" : str;
     }
 
     private String getSubtype() {
@@ -393,7 +392,6 @@ public class FirebaseInstanceId {
                 this.arg$4 = str;
             }
 
-            @Override // com.google.android.gms.tasks.SuccessContinuation
             public final Task then(Object obj) {
                 return this.arg$1.lambda$getInstanceId$0$FirebaseInstanceId(this.arg$2, this.arg$3, this.arg$4, (String) obj);
             }

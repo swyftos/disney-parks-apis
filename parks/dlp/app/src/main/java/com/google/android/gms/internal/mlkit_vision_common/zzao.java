@@ -5,7 +5,7 @@ import com.google.firebase.encoders.FieldDescriptor;
 import com.google.firebase.encoders.ValueEncoderContext;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzao implements ValueEncoderContext {
     private boolean zza = false;
     private boolean zzb = false;
@@ -16,15 +16,16 @@ final class zzao implements ValueEncoderContext {
         this.zzd = zzakVar;
     }
 
-    private final void zzb() {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.google.firebase.encoders.EncodingException */
+    private final void zzb() throws EncodingException {
         if (this.zza) {
             throw new EncodingException("Cannot encode a second value in the ValueEncoderContext");
         }
         this.zza = true;
     }
 
-    @Override // com.google.firebase.encoders.ValueEncoderContext
-    public final ValueEncoderContext add(double d) throws IOException {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.google.firebase.encoders.EncodingException */
+    public final ValueEncoderContext add(double d) throws EncodingException, IOException {
         zzb();
         this.zzd.zza(this.zzc, d, this.zzb);
         return this;
@@ -36,43 +37,43 @@ final class zzao implements ValueEncoderContext {
         this.zzb = z;
     }
 
-    @Override // com.google.firebase.encoders.ValueEncoderContext
-    public final ValueEncoderContext add(float f) throws IOException {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.google.firebase.encoders.EncodingException */
+    public final ValueEncoderContext add(float f) throws EncodingException, IOException {
         zzb();
         this.zzd.zzb(this.zzc, f, this.zzb);
         return this;
     }
 
-    @Override // com.google.firebase.encoders.ValueEncoderContext
-    public final ValueEncoderContext add(int i) throws IOException {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.google.firebase.encoders.EncodingException */
+    public final ValueEncoderContext add(int i) throws EncodingException, IOException {
         zzb();
         this.zzd.zzd(this.zzc, i, this.zzb);
         return this;
     }
 
-    @Override // com.google.firebase.encoders.ValueEncoderContext
-    public final ValueEncoderContext add(long j) throws IOException {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.google.firebase.encoders.EncodingException */
+    public final ValueEncoderContext add(long j) throws EncodingException, IOException {
         zzb();
         this.zzd.zze(this.zzc, j, this.zzb);
         return this;
     }
 
-    @Override // com.google.firebase.encoders.ValueEncoderContext
-    public final ValueEncoderContext add(String str) throws IOException {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.google.firebase.encoders.EncodingException */
+    public final ValueEncoderContext add(String str) throws EncodingException, IOException {
         zzb();
         this.zzd.zzc(this.zzc, str, this.zzb);
         return this;
     }
 
-    @Override // com.google.firebase.encoders.ValueEncoderContext
-    public final ValueEncoderContext add(boolean z) throws IOException {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.google.firebase.encoders.EncodingException */
+    public final ValueEncoderContext add(boolean z) throws EncodingException, IOException {
         zzb();
         this.zzd.zzd(this.zzc, z ? 1 : 0, this.zzb);
         return this;
     }
 
-    @Override // com.google.firebase.encoders.ValueEncoderContext
-    public final ValueEncoderContext add(byte[] bArr) throws IOException {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.google.firebase.encoders.EncodingException */
+    public final ValueEncoderContext add(byte[] bArr) throws EncodingException, IOException {
         zzb();
         this.zzd.zzc(this.zzc, bArr, this.zzb);
         return this;

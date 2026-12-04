@@ -1,9 +1,5 @@
 package com.urbanairship.android.layout.property;
 
-import androidx.camera.video.AudioStats;
-import ch.qos.logback.core.CoreConstants;
-import com.facebook.react.uimanager.ViewProps;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonList;
 import com.urbanairship.json.JsonMap;
@@ -19,8 +15,8 @@ import kotlin.reflect.KClass;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0006\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u000e\b\u0000\u0018\u0000 \u00122\u00020\u0001:\u0001\u0012B/\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0005\u0012\u0006\u0010\u0007\u001a\u00020\u0005\u0012\u0006\u0010\b\u001a\u00020\u0005¢\u0006\u0002\u0010\tR\u0015\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b\n\u0010\u000bR\u0011\u0010\u0006\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\b\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u000eR\u0011\u0010\u0007\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u000eR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u000e¨\u0006\u0013"}, m1836d2 = {"Lcom/urbanairship/android/layout/property/Video;", "", ViewProps.ASPECT_RATIO, "", "showControls", "", "autoplay", "muted", "loop", "(Ljava/lang/Double;ZZZZ)V", "getAspectRatio", "()Ljava/lang/Double;", "Ljava/lang/Double;", "getAutoplay", "()Z", "getLoop", "getMuted", "getShowControls", "Companion", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
+@Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0006\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u000e\b\u0000\u0018\u0000 \u00122\u00020\u0001:\u0001\u0012B/\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0005\u0012\u0006\u0010\u0007\u001a\u00020\u0005\u0012\u0006\u0010\b\u001a\u00020\u0005¢\u0006\u0002\u0010\tR\u0015\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\n\n\u0002\u0010\f\u001a\u0004\b\n\u0010\u000bR\u0011\u0010\u0006\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\b\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u000eR\u0011\u0010\u0007\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u000eR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u000e¨\u0006\u0013"}, d2 = {"Lcom/urbanairship/android/layout/property/Video;", "", "aspectRatio", "", "showControls", "", "autoplay", "muted", "loop", "(Ljava/lang/Double;ZZZZ)V", "getAspectRatio", "()Ljava/lang/Double;", "Ljava/lang/Double;", "getAutoplay", "()Z", "getLoop", "getMuted", "getShowControls", "Companion", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 public final class Video {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -61,7 +57,7 @@ public final class Video {
         return this.loop;
     }
 
-    @Metadata(m1835d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0006\u0010\u0003\u001a\u00020\u0004J\u000e\u0010\u0005\u001a\u00020\u00042\u0006\u0010\u0006\u001a\u00020\u0007¨\u0006\b"}, m1836d2 = {"Lcom/urbanairship/android/layout/property/Video$Companion;", "", "()V", "defaultVideo", "Lcom/urbanairship/android/layout/property/Video;", "fromJson", "json", "Lcom/urbanairship/json/JsonMap;", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0006\u0010\u0003\u001a\u00020\u0004J\u000e\u0010\u0005\u001a\u00020\u00042\u0006\u0010\u0006\u001a\u00020\u0007¨\u0006\b"}, d2 = {"Lcom/urbanairship/android/layout/property/Video$Companion;", "", "()V", "defaultVideo", "Lcom/urbanairship/android/layout/property/Video;", "fromJson", "json", "Lcom/urbanairship/json/JsonMap;", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     @SourceDebugExtension({"SMAP\nVideo.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Video.kt\ncom/urbanairship/android/layout/property/Video$Companion\n+ 2 JsonExtensions.kt\ncom/urbanairship/json/JsonExtensionsKt\n*L\n1#1,35:1\n79#2,16:36\n79#2,16:52\n79#2,16:68\n79#2,16:84\n79#2,16:100\n*S KotlinDebug\n*F\n+ 1 Video.kt\ncom/urbanairship/android/layout/property/Video$Companion\n*L\n16#1:36,16\n17#1:52,16\n18#1:68,16\n19#1:84,16\n20#1:100,16\n*E\n"})
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
@@ -76,6 +72,7 @@ public final class Video {
             return new Video(null, true, false, false, false);
         }
 
+        /* JADX INFO: Thrown type has an unknown type hierarchy: com.urbanairship.json.JsonException */
         @NotNull
         public final Video fromJson(@NotNull JsonMap json) throws JsonException {
             Double dValueOf;
@@ -111,36 +108,36 @@ public final class Video {
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                     dValueOf = (Double) Long.valueOf(jsonValue.getLong(0L));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                    dValueOf = (Double) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue.getLong(0L)));
+                    dValueOf = (Double) ULong.box-impl(ULong.constructor-impl(jsonValue.getLong(0L)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                    dValueOf = Double.valueOf(jsonValue.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                    dValueOf = Double.valueOf(jsonValue.getDouble(0.0d));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                    dValueOf = (Double) Float.valueOf(jsonValue.getFloat(BitmapDescriptorFactory.HUE_RED));
+                    dValueOf = (Double) Float.valueOf(jsonValue.getFloat(0.0f));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class)) || Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.TYPE))) {
                     dValueOf = (Double) Integer.valueOf(jsonValue.getInt(0));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                    dValueOf = (Double) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue.getInt(0)));
+                    dValueOf = (Double) UInt.box-impl(UInt.constructor-impl(jsonValue.getInt(0)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                    Object objOptList = jsonValue.optList();
-                    if (objOptList == null) {
+                    JsonList jsonListOptList = jsonValue.optList();
+                    if (jsonListOptList == null) {
                         throw new NullPointerException("null cannot be cast to non-null type kotlin.Double");
                     }
-                    dValueOf = (Double) objOptList;
+                    dValueOf = (Double) jsonListOptList;
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                    Object objOptMap = jsonValue.optMap();
-                    if (objOptMap == null) {
+                    JsonMap jsonMapOptMap = jsonValue.optMap();
+                    if (jsonMapOptMap == null) {
                         throw new NullPointerException("null cannot be cast to non-null type kotlin.Double");
                     }
-                    dValueOf = (Double) objOptMap;
+                    dValueOf = (Double) jsonMapOptMap;
                 } else {
                     if (!Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                        throw new JsonException("Invalid type '" + Double.class.getSimpleName() + "' for field 'aspect_ratio" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Invalid type '" + Double.class.getSimpleName() + "' for field 'aspect_ratio'");
                     }
-                    Object jsonValue2 = jsonValue.getJsonValue();
+                    Double jsonValue2 = jsonValue.toJsonValue();
                     if (jsonValue2 == null) {
                         throw new NullPointerException("null cannot be cast to non-null type kotlin.Double");
                     }
-                    dValueOf = (Double) jsonValue2;
+                    dValueOf = jsonValue2;
                 }
                 d = dValueOf;
             }
@@ -170,36 +167,36 @@ public final class Video {
                 } else {
                     str = "Invalid type '";
                     if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                        boolValueOf = (Boolean) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue3.getLong(0L)));
+                        boolValueOf = (Boolean) ULong.box-impl(ULong.constructor-impl(jsonValue3.getLong(0L)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        boolValueOf = (Boolean) Double.valueOf(jsonValue3.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        boolValueOf = (Boolean) Double.valueOf(jsonValue3.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                        boolValueOf = (Boolean) Float.valueOf(jsonValue3.getFloat(BitmapDescriptorFactory.HUE_RED));
+                        boolValueOf = (Boolean) Float.valueOf(jsonValue3.getFloat(0.0f));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class)) || Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.TYPE))) {
                         boolValueOf = (Boolean) Integer.valueOf(jsonValue3.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                        boolValueOf = (Boolean) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue3.getInt(0)));
+                        boolValueOf = (Boolean) UInt.box-impl(UInt.constructor-impl(jsonValue3.getInt(0)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                        Object objOptList2 = jsonValue3.optList();
-                        if (objOptList2 == null) {
+                        JsonList jsonListOptList2 = jsonValue3.optList();
+                        if (jsonListOptList2 == null) {
                             throw new NullPointerException("null cannot be cast to non-null type kotlin.Boolean");
                         }
-                        boolValueOf = (Boolean) objOptList2;
+                        boolValueOf = (Boolean) jsonListOptList2;
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                        Object objOptMap2 = jsonValue3.optMap();
-                        if (objOptMap2 == null) {
+                        JsonMap jsonMapOptMap2 = jsonValue3.optMap();
+                        if (jsonMapOptMap2 == null) {
                             throw new NullPointerException("null cannot be cast to non-null type kotlin.Boolean");
                         }
-                        boolValueOf = (Boolean) objOptMap2;
+                        boolValueOf = (Boolean) jsonMapOptMap2;
                     } else {
                         if (!Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                            throw new JsonException(str + Boolean.class.getSimpleName() + "' for field 'show_controls" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException(str + Boolean.class.getSimpleName() + "' for field 'show_controls'");
                         }
-                        Object jsonValue4 = jsonValue3.getJsonValue();
+                        Boolean jsonValue4 = jsonValue3.toJsonValue();
                         if (jsonValue4 == null) {
                             throw new NullPointerException("null cannot be cast to non-null type kotlin.Boolean");
                         }
-                        boolValueOf = (Boolean) jsonValue4;
+                        boolValueOf = jsonValue4;
                     }
                 }
                 str = "Invalid type '";
@@ -227,36 +224,36 @@ public final class Video {
                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                     boolValueOf2 = (Boolean) Long.valueOf(jsonValue5.getLong(0L));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                    boolValueOf2 = (Boolean) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue5.getLong(0L)));
+                    boolValueOf2 = (Boolean) ULong.box-impl(ULong.constructor-impl(jsonValue5.getLong(0L)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                    boolValueOf2 = (Boolean) Double.valueOf(jsonValue5.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                    boolValueOf2 = (Boolean) Double.valueOf(jsonValue5.getDouble(0.0d));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                    boolValueOf2 = (Boolean) Float.valueOf(jsonValue5.getFloat(BitmapDescriptorFactory.HUE_RED));
+                    boolValueOf2 = (Boolean) Float.valueOf(jsonValue5.getFloat(0.0f));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.class)) || Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.TYPE))) {
                     boolValueOf2 = (Boolean) Integer.valueOf(jsonValue5.getInt(0));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                    boolValueOf2 = (Boolean) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue5.getInt(0)));
+                    boolValueOf2 = (Boolean) UInt.box-impl(UInt.constructor-impl(jsonValue5.getInt(0)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                    Object objOptList3 = jsonValue5.optList();
-                    if (objOptList3 == null) {
+                    JsonList jsonListOptList3 = jsonValue5.optList();
+                    if (jsonListOptList3 == null) {
                         throw new NullPointerException("null cannot be cast to non-null type kotlin.Boolean");
                     }
-                    boolValueOf2 = (Boolean) objOptList3;
+                    boolValueOf2 = (Boolean) jsonListOptList3;
                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                    Object objOptMap3 = jsonValue5.optMap();
-                    if (objOptMap3 == null) {
+                    JsonMap jsonMapOptMap3 = jsonValue5.optMap();
+                    if (jsonMapOptMap3 == null) {
                         throw new NullPointerException("null cannot be cast to non-null type kotlin.Boolean");
                     }
-                    boolValueOf2 = (Boolean) objOptMap3;
+                    boolValueOf2 = (Boolean) jsonMapOptMap3;
                 } else {
                     if (!Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                        throw new JsonException(str + Boolean.class.getSimpleName() + "' for field 'autoplay" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException(str + Boolean.class.getSimpleName() + "' for field 'autoplay'");
                     }
-                    Object jsonValue6 = jsonValue5.getJsonValue();
+                    Boolean jsonValue6 = jsonValue5.toJsonValue();
                     if (jsonValue6 == null) {
                         throw new NullPointerException("null cannot be cast to non-null type kotlin.Boolean");
                     }
-                    boolValueOf2 = (Boolean) jsonValue6;
+                    boolValueOf2 = jsonValue6;
                 }
             }
             boolean zBooleanValue2 = boolValueOf2 != null ? boolValueOf2.booleanValue() : false;
@@ -282,36 +279,36 @@ public final class Video {
                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                     boolValueOf3 = (Boolean) Long.valueOf(jsonValue7.getLong(0L));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                    boolValueOf3 = (Boolean) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue7.getLong(0L)));
+                    boolValueOf3 = (Boolean) ULong.box-impl(ULong.constructor-impl(jsonValue7.getLong(0L)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                    boolValueOf3 = (Boolean) Double.valueOf(jsonValue7.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                    boolValueOf3 = (Boolean) Double.valueOf(jsonValue7.getDouble(0.0d));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                    boolValueOf3 = (Boolean) Float.valueOf(jsonValue7.getFloat(BitmapDescriptorFactory.HUE_RED));
+                    boolValueOf3 = (Boolean) Float.valueOf(jsonValue7.getFloat(0.0f));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.class)) || Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.TYPE))) {
                     boolValueOf3 = (Boolean) Integer.valueOf(jsonValue7.getInt(0));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                    boolValueOf3 = (Boolean) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue7.getInt(0)));
+                    boolValueOf3 = (Boolean) UInt.box-impl(UInt.constructor-impl(jsonValue7.getInt(0)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                    Object objOptList4 = jsonValue7.optList();
-                    if (objOptList4 == null) {
+                    JsonList jsonListOptList4 = jsonValue7.optList();
+                    if (jsonListOptList4 == null) {
                         throw new NullPointerException("null cannot be cast to non-null type kotlin.Boolean");
                     }
-                    boolValueOf3 = (Boolean) objOptList4;
+                    boolValueOf3 = (Boolean) jsonListOptList4;
                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                    Object objOptMap4 = jsonValue7.optMap();
-                    if (objOptMap4 == null) {
+                    JsonMap jsonMapOptMap4 = jsonValue7.optMap();
+                    if (jsonMapOptMap4 == null) {
                         throw new NullPointerException("null cannot be cast to non-null type kotlin.Boolean");
                     }
-                    boolValueOf3 = (Boolean) objOptMap4;
+                    boolValueOf3 = (Boolean) jsonMapOptMap4;
                 } else {
                     if (!Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                        throw new JsonException(str + Boolean.class.getSimpleName() + "' for field 'muted" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException(str + Boolean.class.getSimpleName() + "' for field 'muted'");
                     }
-                    Object jsonValue8 = jsonValue7.getJsonValue();
+                    Boolean jsonValue8 = jsonValue7.toJsonValue();
                     if (jsonValue8 == null) {
                         throw new NullPointerException("null cannot be cast to non-null type kotlin.Boolean");
                     }
-                    boolValueOf3 = (Boolean) jsonValue8;
+                    boolValueOf3 = jsonValue8;
                 }
             }
             boolean zBooleanValue3 = boolValueOf3 != null ? boolValueOf3.booleanValue() : false;
@@ -337,11 +334,11 @@ public final class Video {
                 } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                     boolValueOf4 = (Boolean) Long.valueOf(jsonValue9.getLong(0L));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                    boolValueOf4 = (Boolean) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue9.getLong(0L)));
+                    boolValueOf4 = (Boolean) ULong.box-impl(ULong.constructor-impl(jsonValue9.getLong(0L)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                    boolValueOf4 = (Boolean) Double.valueOf(jsonValue9.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                    boolValueOf4 = (Boolean) Double.valueOf(jsonValue9.getDouble(0.0d));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                    boolValueOf4 = (Boolean) Float.valueOf(jsonValue9.getFloat(BitmapDescriptorFactory.HUE_RED));
+                    boolValueOf4 = (Boolean) Float.valueOf(jsonValue9.getFloat(0.0f));
                 } else {
                     if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Integer.class))) {
                         z = false;
@@ -351,28 +348,28 @@ public final class Video {
                         if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Integer.TYPE))) {
                             bool = (Boolean) Integer.valueOf(jsonValue9.getInt(0));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                            bool = (Boolean) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue9.getInt(0)));
+                            bool = (Boolean) UInt.box-impl(UInt.constructor-impl(jsonValue9.getInt(0)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                            Object objOptList5 = jsonValue9.optList();
-                            if (objOptList5 == null) {
+                            JsonList jsonListOptList5 = jsonValue9.optList();
+                            if (jsonListOptList5 == null) {
                                 throw new NullPointerException("null cannot be cast to non-null type kotlin.Boolean");
                             }
-                            bool = (Boolean) objOptList5;
+                            bool = (Boolean) jsonListOptList5;
                         } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                            Object objOptMap5 = jsonValue9.optMap();
-                            if (objOptMap5 == null) {
+                            JsonMap jsonMapOptMap5 = jsonValue9.optMap();
+                            if (jsonMapOptMap5 == null) {
                                 throw new NullPointerException("null cannot be cast to non-null type kotlin.Boolean");
                             }
-                            bool = (Boolean) objOptMap5;
+                            bool = (Boolean) jsonMapOptMap5;
                         } else {
                             if (!Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                throw new JsonException(str + Boolean.class.getSimpleName() + "' for field 'loop" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException(str + Boolean.class.getSimpleName() + "' for field 'loop'");
                             }
-                            Object jsonValue10 = jsonValue9.getJsonValue();
+                            Boolean jsonValue10 = jsonValue9.toJsonValue();
                             if (jsonValue10 == null) {
                                 throw new NullPointerException("null cannot be cast to non-null type kotlin.Boolean");
                             }
-                            bool = (Boolean) jsonValue10;
+                            bool = jsonValue10;
                         }
                     }
                     bool2 = bool;

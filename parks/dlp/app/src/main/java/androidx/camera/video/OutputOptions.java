@@ -5,7 +5,7 @@ import androidx.annotation.IntRange;
 import androidx.annotation.Nullable;
 import androidx.core.util.Preconditions;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public abstract class OutputOptions {
     public static final int DURATION_UNLIMITED = 0;
     public static final int FILE_SIZE_UNLIMITED = 0;

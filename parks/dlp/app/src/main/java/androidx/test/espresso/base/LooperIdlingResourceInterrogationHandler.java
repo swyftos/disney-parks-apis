@@ -8,7 +8,7 @@ import androidx.test.espresso.IdlingResource;
 import java.util.Locale;
 import java.util.concurrent.ConcurrentHashMap;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class LooperIdlingResourceInterrogationHandler implements Interrogator.InterrogationHandler<Void>, IdlingResource {
     private static final ConcurrentHashMap insts = new ConcurrentHashMap();
     private final String name;
@@ -47,9 +47,7 @@ class LooperIdlingResourceInterrogationHandler implements Interrogator.Interroga
     private volatile boolean started = false;
     private volatile MessageQueue queue = null;
     private volatile boolean idle = true;
-
-    /* JADX INFO: renamed from: cb */
-    private volatile IdlingResource.ResourceCallback f163cb = null;
+    private volatile IdlingResource.ResourceCallback cb = null;
 
     private LooperIdlingResourceInterrogationHandler(String str) {
         this.name = str;
@@ -75,8 +73,8 @@ class LooperIdlingResourceInterrogationHandler implements Interrogator.Interroga
 
     private void transitionToIdle() {
         this.idle = true;
-        if (this.f163cb != null) {
-            this.f163cb.onTransitionToIdle();
+        if (this.cb != null) {
+            this.cb.onTransitionToIdle();
         }
     }
 
@@ -123,7 +121,7 @@ class LooperIdlingResourceInterrogationHandler implements Interrogator.Interroga
 
     @Override // androidx.test.espresso.IdlingResource
     public void registerIdleTransitionCallback(IdlingResource.ResourceCallback resourceCallback) {
-        this.f163cb = resourceCallback;
+        this.cb = resourceCallback;
     }
 
     @Override // androidx.test.espresso.base.Interrogator.InterrogationHandler

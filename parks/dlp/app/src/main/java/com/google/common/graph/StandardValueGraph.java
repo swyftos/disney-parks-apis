@@ -6,7 +6,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class StandardValueGraph extends AbstractValueGraph {
     private final boolean allowsSelfLoops;
     long edgeCount;
@@ -15,7 +15,7 @@ class StandardValueGraph extends AbstractValueGraph {
     private final ElementOrder nodeOrder;
 
     StandardValueGraph(AbstractGraphBuilder abstractGraphBuilder) {
-        this(abstractGraphBuilder, abstractGraphBuilder.nodeOrder.createMap(((Integer) abstractGraphBuilder.expectedNodeCount.mo1484or(10)).intValue()), 0L);
+        this(abstractGraphBuilder, abstractGraphBuilder.nodeOrder.createMap(((Integer) abstractGraphBuilder.expectedNodeCount.or(10)).intValue()), 0L);
     }
 
     StandardValueGraph(AbstractGraphBuilder abstractGraphBuilder, Map map, long j) {

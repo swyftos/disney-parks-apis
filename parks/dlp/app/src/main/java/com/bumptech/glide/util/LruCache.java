@@ -2,12 +2,11 @@ package com.bumptech.glide.util;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class LruCache<T, Y> {
     private final Map cache = new LinkedHashMap(100, 0.75f, true);
     private long currentSize;
@@ -28,7 +27,7 @@ public class LruCache<T, Y> {
 
     public synchronized void setSizeMultiplier(float f) {
         try {
-            if (f < BitmapDescriptorFactory.HUE_RED) {
+            if (f < 0.0f) {
                 throw new IllegalArgumentException("Multiplier must be >= 0");
             }
             this.maxSize = Math.round(this.initialMaxSize * f);

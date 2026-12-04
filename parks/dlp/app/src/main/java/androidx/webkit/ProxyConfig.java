@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class ProxyConfig {
     public static final String MATCH_ALL_SCHEMES = "*";
     public static final String MATCH_HTTP = "http";
@@ -55,7 +55,7 @@ public final class ProxyConfig {
 
         @RestrictTo({RestrictTo.Scope.LIBRARY})
         public ProxyRule(@NonNull String str) {
-            this("*", str);
+            this(ProxyConfig.MATCH_ALL_SCHEMES, str);
         }
 
         @NonNull
@@ -118,7 +118,7 @@ public final class ProxyConfig {
 
         @NonNull
         public Builder addDirect() {
-            return addDirect("*");
+            return addDirect(ProxyConfig.MATCH_ALL_SCHEMES);
         }
 
         @NonNull

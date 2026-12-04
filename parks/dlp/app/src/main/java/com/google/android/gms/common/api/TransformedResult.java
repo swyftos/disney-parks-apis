@@ -4,7 +4,7 @@ import androidx.annotation.NonNull;
 import com.google.android.gms.common.api.Result;
 import com.google.errorprone.annotations.ResultIgnorabilityUnspecified;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class TransformedResult<R extends Result> {
     public abstract void andFinally(@NonNull ResultCallbacks<? super R> resultCallbacks);
 

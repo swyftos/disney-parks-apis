@@ -7,7 +7,7 @@ import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ThrowableProxy implements IThrowableProxy {
     private static final Method GET_SUPPRESSED_METHOD;
     private static final StackTraceElementProxy[] NO_STACK_TRACE;

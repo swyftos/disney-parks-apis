@@ -3,7 +3,7 @@ package androidx.media3.exoplayer.drm;
 import android.net.Uri;
 import android.text.TextUtils;
 import androidx.annotation.Nullable;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
@@ -12,17 +12,15 @@ import androidx.media3.datasource.DataSourceInputStream;
 import androidx.media3.datasource.DataSpec;
 import androidx.media3.datasource.HttpDataSource;
 import androidx.media3.datasource.StatsDataSource;
-import coil3.content.UtilsKt;
-import com.amazonaws.services.p017s3.util.Mimetypes;
 import com.google.common.collect.ImmutableMap;
-import com.google.common.p036io.ByteStreams;
+import com.google.common.io.ByteStreams;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class HttpMediaDrmCallback implements MediaDrmCallback {
     private final DataSource.Factory dataSourceFactory;
@@ -78,14 +76,14 @@ public final class HttpMediaDrmCallback implements MediaDrmCallback {
         if (TextUtils.isEmpty(licenseServerUrl)) {
             DataSpec.Builder builder = new DataSpec.Builder();
             Uri uri = Uri.EMPTY;
-            throw new MediaDrmCallbackException(builder.setUri(uri).build(), uri, ImmutableMap.m1535of(), 0L, new IllegalStateException("No license URL"));
+            throw new MediaDrmCallbackException(builder.setUri(uri).build(), uri, ImmutableMap.of(), 0L, new IllegalStateException("No license URL"));
         }
         HashMap map = new HashMap();
-        UUID uuid2 = C0740C.PLAYREADY_UUID;
+        UUID uuid2 = C.PLAYREADY_UUID;
         if (uuid2.equals(uuid)) {
-            str = UtilsKt.MIME_TYPE_XML;
+            str = "text/xml";
         } else {
-            str = C0740C.CLEARKEY_UUID.equals(uuid) ? "application/json" : Mimetypes.MIMETYPE_OCTET_STREAM;
+            str = C.CLEARKEY_UUID.equals(uuid) ? "application/json" : "application/octet-stream";
         }
         map.put("Content-Type", str);
         if (uuid2.equals(uuid)) {

@@ -8,8 +8,6 @@ import androidx.camera.core.ImageProxy;
 import androidx.camera.core.Logger;
 import androidx.camera.video.AudioStats;
 import androidx.exifinterface.media.ExifInterface;
-import com.contentsquare.android.api.Currencies;
-import com.facebook.imagepipeline.common.RotationOptions;
 import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.IOException;
@@ -23,7 +21,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class Exif {
     public static final long INVALID_TIMESTAMP = -1;
     private static final String TAG = "Exif";
@@ -147,7 +145,7 @@ public final class Exif {
         switch (getOrientation()) {
             case 3:
             case 4:
-                return RotationOptions.ROTATE_180;
+                return 180;
             case 5:
                 return 270;
             case 6:
@@ -279,11 +277,11 @@ public final class Exif {
 
     public void rotate(int i) {
         if (i % 90 != 0) {
-            Logger.m34w(TAG, String.format(Locale.US, "Can only rotate in right angles (eg. 0, 90, 180, 270). %d is unsupported.", Integer.valueOf(i)));
+            Logger.w(TAG, String.format(Locale.US, "Can only rotate in right angles (eg. 0, 90, 180, 270). %d is unsupported.", Integer.valueOf(i)));
             this.mExifInterface.setAttribute(ExifInterface.TAG_ORIENTATION, String.valueOf(0));
             return;
         }
-        int i2 = i % Currencies.IDR;
+        int i2 = i % 360;
         int orientation = getOrientation();
         while (i2 < 0) {
             i2 += 90;

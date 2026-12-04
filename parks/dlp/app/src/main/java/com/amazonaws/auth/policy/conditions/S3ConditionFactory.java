@@ -1,9 +1,9 @@
 package com.amazonaws.auth.policy.conditions;
 
 import com.amazonaws.auth.policy.Condition;
-import com.amazonaws.services.p017s3.model.CannedAccessControlList;
+import com.amazonaws.services.s3.model.CannedAccessControlList;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class S3ConditionFactory {
     public static final String CANNED_ACL_CONDITION_KEY = "s3:x-amz-acl";
     public static final String COPY_SOURCE_CONDITION_KEY = "s3:x-amz-copy-source";

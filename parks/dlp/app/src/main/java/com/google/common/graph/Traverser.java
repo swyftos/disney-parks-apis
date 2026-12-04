@@ -12,7 +12,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @DoNotMock("Call forGraph or forTree, passing a lambda or a Graph with the desired edges (built with GraphBuilder)")
 @Beta
 public abstract class Traverser<N> {
@@ -66,7 +66,7 @@ public abstract class Traverser<N> {
     }
 
     public final Iterable<N> breadthFirst(N n) {
-        return breadthFirst((Iterable) ImmutableSet.m1564of(n));
+        return breadthFirst((Iterable) ImmutableSet.of(n));
     }
 
     public final Iterable<N> breadthFirst(Iterable<? extends N> iterable) {
@@ -80,7 +80,7 @@ public abstract class Traverser<N> {
     }
 
     public final Iterable<N> depthFirstPreOrder(N n) {
-        return depthFirstPreOrder((Iterable) ImmutableSet.m1564of(n));
+        return depthFirstPreOrder((Iterable) ImmutableSet.of(n));
     }
 
     public final Iterable<N> depthFirstPreOrder(Iterable<? extends N> iterable) {
@@ -94,7 +94,7 @@ public abstract class Traverser<N> {
     }
 
     public final Iterable<N> depthFirstPostOrder(N n) {
-        return depthFirstPostOrder((Iterable) ImmutableSet.m1564of(n));
+        return depthFirstPostOrder((Iterable) ImmutableSet.of(n));
     }
 
     public final Iterable<N> depthFirstPostOrder(Iterable<? extends N> iterable) {

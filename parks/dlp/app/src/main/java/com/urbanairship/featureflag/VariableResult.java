@@ -1,10 +1,9 @@
 package com.urbanairship.featureflag;
 
-import ch.qos.logback.core.CoreConstants;
 import com.urbanairship.json.JsonMap;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class VariableResult {
     private final JsonMap data;
     private final JsonMap reportingMetadata;
@@ -28,7 +27,7 @@ final class VariableResult {
     }
 
     public String toString() {
-        return "VariableResult(data=" + this.data + ", reportingMetadata=" + this.reportingMetadata + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+        return "VariableResult(data=" + this.data + ", reportingMetadata=" + this.reportingMetadata + ')';
     }
 
     public VariableResult(JsonMap jsonMap, JsonMap jsonMap2) {

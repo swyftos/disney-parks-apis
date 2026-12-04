@@ -7,7 +7,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.SwitchCompat;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public abstract class CheckableViewAdapter<V extends View> {
     protected final V view;
 
@@ -37,6 +37,7 @@ public abstract class CheckableViewAdapter<V extends View> {
     }
 
     public static class Checkbox extends CheckableViewAdapter<ShapeButton> {
+        /* JADX WARN: Multi-variable type inference failed */
         public Checkbox(@NonNull ShapeButton shapeButton) {
             super(shapeButton);
         }
@@ -58,7 +59,7 @@ public abstract class CheckableViewAdapter<V extends View> {
 
         @Override // com.urbanairship.android.layout.widget.CheckableViewAdapter
         public void setEnabled(boolean z) {
-            ((ShapeButton) this.view).setEnabled(z);
+            ((ShapeButton) ((V) this.view)).setEnabled(z);
         }
 
         @Override // com.urbanairship.android.layout.widget.CheckableViewAdapter
@@ -74,7 +75,7 @@ public abstract class CheckableViewAdapter<V extends View> {
 
         @Override // com.urbanairship.android.layout.widget.CheckableViewAdapter
         public void setOnCheckedChangeListener(@Nullable final OnCheckedChangeListener onCheckedChangeListener) {
-            ((SwitchCompat) this.view).setOnCheckedChangeListener(onCheckedChangeListener != null ? new CompoundButton.OnCheckedChangeListener() { // from class: com.urbanairship.android.layout.widget.CheckableViewAdapter$Switch$$ExternalSyntheticLambda0
+            this.view.setOnCheckedChangeListener(onCheckedChangeListener != null ? new CompoundButton.OnCheckedChangeListener() { // from class: com.urbanairship.android.layout.widget.CheckableViewAdapter$Switch$$ExternalSyntheticLambda0
                 @Override // android.widget.CompoundButton.OnCheckedChangeListener
                 public final void onCheckedChanged(CompoundButton compoundButton, boolean z) {
                     onCheckedChangeListener.onCheckedChange(compoundButton, z);
@@ -84,17 +85,17 @@ public abstract class CheckableViewAdapter<V extends View> {
 
         @Override // com.urbanairship.android.layout.widget.CheckableViewAdapter
         public void setChecked(boolean z) {
-            ((SwitchCompat) this.view).setChecked(z);
+            this.view.setChecked(z);
         }
 
         @Override // com.urbanairship.android.layout.widget.CheckableViewAdapter
         public void setEnabled(boolean z) {
-            ((SwitchCompat) this.view).setEnabled(z);
+            this.view.setEnabled(z);
         }
 
         @Override // com.urbanairship.android.layout.widget.CheckableViewAdapter
         public boolean isChecked() {
-            return ((SwitchCompat) this.view).isChecked();
+            return this.view.isChecked();
         }
     }
 }

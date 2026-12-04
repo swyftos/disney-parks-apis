@@ -8,7 +8,7 @@ import androidx.test.espresso.core.internal.deps.aidl.BaseProxy;
 import androidx.test.espresso.core.internal.deps.aidl.BaseStub;
 import androidx.test.espresso.core.internal.deps.aidl.Codecs;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public interface IInteractionExecutionStatus extends IInterface {
 
     public static abstract class Stub extends BaseStub implements IInteractionExecutionStatus {

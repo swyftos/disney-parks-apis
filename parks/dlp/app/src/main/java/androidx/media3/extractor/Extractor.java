@@ -11,7 +11,7 @@ import java.lang.annotation.Target;
 import java.util.List;
 import org.checkerframework.dataflow.qual.SideEffectFree;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public interface Extractor {
     public static final int RESULT_CONTINUE = 0;
@@ -39,7 +39,8 @@ public interface Extractor {
 
     boolean sniff(ExtractorInput extractorInput) throws IOException;
 
-    default List<SniffFailure> getSniffFailureDetails() {
-        return ImmutableList.m1516of();
+    /* JADX INFO: renamed from: getSniffFailureDetails */
+    default List<SniffFailure> mo438getSniffFailureDetails() {
+        return ImmutableList.of();
     }
 }

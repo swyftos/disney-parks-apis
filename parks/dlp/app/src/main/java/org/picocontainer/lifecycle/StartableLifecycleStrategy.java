@@ -1,6 +1,5 @@
 package org.picocontainer.lifecycle;
 
-import com.facebook.react.uimanager.ViewProps;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import org.picocontainer.ComponentMonitor;
@@ -8,7 +7,7 @@ import org.picocontainer.Disposable;
 import org.picocontainer.PicoLifecycleException;
 import org.picocontainer.Startable;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class StartableLifecycleStrategy extends AbstractMonitoringLifecycleStrategy {
     private transient Method dispose;
     private transient Method start;
@@ -42,7 +41,7 @@ public class StartableLifecycleStrategy extends AbstractMonitoringLifecycleStrat
     }
 
     protected String getStartMethodName() {
-        return ViewProps.START;
+        return "start";
     }
 
     @Override // org.picocontainer.LifecycleStrategy

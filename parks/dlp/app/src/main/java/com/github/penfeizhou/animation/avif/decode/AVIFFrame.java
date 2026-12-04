@@ -3,11 +3,11 @@ package com.github.penfeizhou.animation.avif.decode;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import com.github.penfeizhou.animation.avif.p030io.AVIFReader;
-import com.github.penfeizhou.animation.avif.p030io.AVIFWriter;
+import com.github.penfeizhou.animation.avif.io.AVIFReader;
+import com.github.penfeizhou.animation.avif.io.AVIFWriter;
 import com.github.penfeizhou.animation.decode.Frame;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class AVIFFrame extends Frame<AVIFReader, AVIFWriter> {
     public int index;
 

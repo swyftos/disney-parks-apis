@@ -1,8 +1,5 @@
 package okio;
 
-import androidx.exifinterface.media.ExifInterface;
-import ch.qos.logback.core.CoreConstants;
-import com.dlp.BluetoothManager;
 import java.io.IOException;
 import java.io.InterruptedIOException;
 import java.util.concurrent.TimeUnit;
@@ -19,19 +16,15 @@ import kotlin.jvm.internal.SourceDebugExtension;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
-@Metadata(m1835d1 = {"\u0000F\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0004\b\u0016\u0018\u0000 \u001d2\u00020\u0001:\u0002\u001d\u001eB\u0005¢\u0006\u0002\u0010\u0002J\u0012\u0010\b\u001a\u00020\t2\b\u0010\n\u001a\u0004\u0018\u00010\tH\u0001J\b\u0010\u000b\u001a\u00020\fH\u0016J\u0006\u0010\r\u001a\u00020\fJ\u0006\u0010\u000e\u001a\u00020\u000fJ\u0012\u0010\u0010\u001a\u00020\t2\b\u0010\n\u001a\u0004\u0018\u00010\tH\u0014J\u0010\u0010\u0011\u001a\u00020\u00072\u0006\u0010\u0012\u001a\u00020\u0007H\u0002J\u000e\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0013\u001a\u00020\u0014J\u000e\u0010\u0015\u001a\u00020\u00162\u0006\u0010\u0015\u001a\u00020\u0016J\b\u0010\u0017\u001a\u00020\fH\u0014J%\u0010\u0018\u001a\u0002H\u0019\"\u0004\b\u0000\u0010\u00192\f\u0010\u001a\u001a\b\u0012\u0004\u0012\u0002H\u00190\u001bH\u0086\bø\u0001\u0000¢\u0006\u0002\u0010\u001cR\u0010\u0010\u0003\u001a\u0004\u0018\u00010\u0000X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u000e¢\u0006\u0002\n\u0000\u0082\u0002\u0007\n\u0005\b\u009920\u0001¨\u0006\u001f"}, m1836d2 = {"Lokio/AsyncTimeout;", "Lokio/Timeout;", "()V", "next", BluetoothManager.BLE_STATUS_PARAM, "", "timeoutAt", "", "access$newTimeoutException", "Ljava/io/IOException;", "cause", "cancel", "", "enter", "exit", "", "newTimeoutException", "remainingNanos", "now", "sink", "Lokio/Sink;", "source", "Lokio/Source;", "timedOut", "withTimeout", ExifInterface.GPS_DIRECTION_TRUE, "block", "Lkotlin/Function0;", "(Lkotlin/jvm/functions/Function0;)Ljava/lang/Object;", "Companion", "Watchdog", "okio"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
-@SourceDebugExtension({"SMAP\nAsyncTimeout.kt\nKotlin\n*S Kotlin\n*F\n+ 1 AsyncTimeout.kt\nokio/AsyncTimeout\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,382:1\n1#2:383\n*E\n"})
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
+@Metadata(d1 = {"\u0000@\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0004\b\u0016\u0018\u0000 \u001b2\u00020\u0001:\u0002\u001b\u001cB\u0005¢\u0006\u0002\u0010\u0002J\u0012\u0010\b\u001a\u00020\t2\b\u0010\n\u001a\u0004\u0018\u00010\tH\u0001J\u0006\u0010\u000b\u001a\u00020\fJ\u0006\u0010\r\u001a\u00020\u0004J\u0012\u0010\u000e\u001a\u00020\t2\b\u0010\n\u001a\u0004\u0018\u00010\tH\u0014J\u0010\u0010\u000f\u001a\u00020\u00072\u0006\u0010\u0010\u001a\u00020\u0007H\u0002J\u000e\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0011\u001a\u00020\u0012J\u000e\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0013\u001a\u00020\u0014J\b\u0010\u0015\u001a\u00020\fH\u0014J%\u0010\u0016\u001a\u0002H\u0017\"\u0004\b\u0000\u0010\u00172\f\u0010\u0018\u001a\b\u0012\u0004\u0012\u0002H\u00170\u0019H\u0086\bø\u0001\u0000¢\u0006\u0002\u0010\u001aR\u000e\u0010\u0003\u001a\u00020\u0004X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0005\u001a\u0004\u0018\u00010\u0000X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u000e¢\u0006\u0002\n\u0000\u0082\u0002\u0007\n\u0005\b\u009920\u0001¨\u0006\u001d"}, d2 = {"Lokio/AsyncTimeout;", "Lokio/Timeout;", "()V", "inQueue", "", "next", "timeoutAt", "", "access$newTimeoutException", "Ljava/io/IOException;", "cause", "enter", "", "exit", "newTimeoutException", "remainingNanos", "now", "sink", "Lokio/Sink;", "source", "Lokio/Source;", "timedOut", "withTimeout", "T", "block", "Lkotlin/Function0;", "(Lkotlin/jvm/functions/Function0;)Ljava/lang/Object;", "Companion", "Watchdog", "okio"}, k = 1, mv = {1, 9, 0}, xi = 48)
 public class AsyncTimeout extends Timeout {
 
+    /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
     @NotNull
-    private static final Companion Companion = new Companion(null);
+    public static final Companion INSTANCE = new Companion(null);
     private static final long IDLE_TIMEOUT_MILLIS;
     private static final long IDLE_TIMEOUT_NANOS;
-    private static final int STATE_CANCELED = 3;
-    private static final int STATE_IDLE = 0;
-    private static final int STATE_IN_QUEUE = 1;
-    private static final int STATE_TIMED_OUT = 2;
     private static final int TIMEOUT_WRITE_SIZE = 65536;
 
     @NotNull
@@ -42,10 +35,10 @@ public class AsyncTimeout extends Timeout {
 
     @NotNull
     private static final ReentrantLock lock;
+    private boolean inQueue;
 
     @Nullable
     private AsyncTimeout next;
-    private int state;
     private long timeoutAt;
 
     protected void timedOut() {
@@ -55,53 +48,12 @@ public class AsyncTimeout extends Timeout {
         long timeoutNanos = getTimeoutNanos();
         boolean hasDeadline = getHasDeadline();
         if (timeoutNanos != 0 || hasDeadline) {
-            ReentrantLock reentrantLock = lock;
-            reentrantLock.lock();
-            try {
-                if (this.state != 0) {
-                    throw new IllegalStateException("Unbalanced enter/exit");
-                }
-                this.state = 1;
-                Companion.insertIntoQueue(this, timeoutNanos, hasDeadline);
-                Unit unit = Unit.INSTANCE;
-                reentrantLock.unlock();
-            } catch (Throwable th) {
-                reentrantLock.unlock();
-                throw th;
-            }
+            INSTANCE.scheduleTimeout(this, timeoutNanos, hasDeadline);
         }
     }
 
     public final boolean exit() {
-        ReentrantLock reentrantLock = lock;
-        reentrantLock.lock();
-        try {
-            int i = this.state;
-            this.state = 0;
-            if (i != 1) {
-                return i == 2;
-            }
-            Companion.removeFromQueue(this);
-            return false;
-        } finally {
-            reentrantLock.unlock();
-        }
-    }
-
-    @Override // okio.Timeout
-    public void cancel() {
-        super.cancel();
-        ReentrantLock reentrantLock = lock;
-        reentrantLock.lock();
-        try {
-            if (this.state == 1) {
-                Companion.removeFromQueue(this);
-                this.state = 3;
-            }
-            Unit unit = Unit.INSTANCE;
-        } finally {
-            reentrantLock.unlock();
-        }
+        return INSTANCE.cancelScheduledTimeout(this);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -215,7 +167,7 @@ public class AsyncTimeout extends Timeout {
 
             @NotNull
             public String toString() {
-                return "AsyncTimeout.sink(" + sink + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+                return "AsyncTimeout.sink(" + sink + ')';
             }
         };
     }
@@ -282,7 +234,7 @@ public class AsyncTimeout extends Timeout {
 
             @NotNull
             public String toString() {
-                return "AsyncTimeout.source(" + source + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+                return "AsyncTimeout.source(" + source + ')';
             }
         };
     }
@@ -292,13 +244,13 @@ public class AsyncTimeout extends Timeout {
         enter();
         try {
             try {
-                T tInvoke = block.invoke();
+                T t = (T) block.invoke();
                 InlineMarker.finallyStart(1);
                 if (exit()) {
                     throw access$newTimeoutException(null);
                 }
                 InlineMarker.finallyEnd(1);
-                return tInvoke;
+                return t;
             } catch (IOException e) {
                 if (exit()) {
                     throw access$newTimeoutException(e);
@@ -338,34 +290,35 @@ public class AsyncTimeout extends Timeout {
         public void run() {
             while (true) {
                 try {
-                    ReentrantLock lock = AsyncTimeout.Companion.getLock();
+                    Companion companion = AsyncTimeout.INSTANCE;
+                    ReentrantLock lock = companion.getLock();
                     lock.lock();
                     try {
-                        AsyncTimeout asyncTimeoutAwaitTimeout = AsyncTimeout.Companion.awaitTimeout();
-                        if (asyncTimeoutAwaitTimeout == AsyncTimeout.head) {
-                            Companion unused = AsyncTimeout.Companion;
+                        AsyncTimeout asyncTimeoutAwaitTimeout$okio = companion.awaitTimeout$okio();
+                        if (asyncTimeoutAwaitTimeout$okio == AsyncTimeout.head) {
                             AsyncTimeout.head = null;
                             lock.unlock();
                             return;
                         } else {
                             Unit unit = Unit.INSTANCE;
                             lock.unlock();
-                            if (asyncTimeoutAwaitTimeout != null) {
-                                asyncTimeoutAwaitTimeout.timedOut();
+                            if (asyncTimeoutAwaitTimeout$okio != null) {
+                                asyncTimeoutAwaitTimeout$okio.timedOut();
                             }
                         }
                     } catch (Throwable th) {
                         lock.unlock();
                         throw th;
                     }
-                } catch (InterruptedException unused2) {
-                    continue;
+                } catch (InterruptedException unused) {
                 }
             }
         }
     }
 
-    private static final class Companion {
+    @Metadata(d1 = {"\u0000@\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000f\u0010\u0012\u001a\u0004\u0018\u00010\rH\u0000¢\u0006\u0002\b\u0013J\u0010\u0010\u0014\u001a\u00020\u00152\u0006\u0010\u0016\u001a\u00020\rH\u0002J \u0010\u0017\u001a\u00020\u00182\u0006\u0010\u0016\u001a\u00020\r2\u0006\u0010\u0019\u001a\u00020\u00042\u0006\u0010\u001a\u001a\u00020\u0015H\u0002R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082T¢\u0006\u0002\n\u0000R\u0011\u0010\b\u001a\u00020\t¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0010\u0010\f\u001a\u0004\u0018\u00010\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u0011\u0010\u000e\u001a\u00020\u000f¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011¨\u0006\u001b"}, d2 = {"Lokio/AsyncTimeout$Companion;", "", "()V", "IDLE_TIMEOUT_MILLIS", "", "IDLE_TIMEOUT_NANOS", "TIMEOUT_WRITE_SIZE", "", "condition", "Ljava/util/concurrent/locks/Condition;", "getCondition", "()Ljava/util/concurrent/locks/Condition;", "head", "Lokio/AsyncTimeout;", "lock", "Ljava/util/concurrent/locks/ReentrantLock;", "getLock", "()Ljava/util/concurrent/locks/ReentrantLock;", "awaitTimeout", "awaitTimeout$okio", "cancelScheduledTimeout", "", "node", "scheduleTimeout", "", "timeoutNanos", "hasDeadline", "okio"}, k = 1, mv = {1, 9, 0}, xi = 48)
+    @SourceDebugExtension({"SMAP\nAsyncTimeout.kt\nKotlin\n*S Kotlin\n*F\n+ 1 AsyncTimeout.kt\nokio/AsyncTimeout$Companion\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,331:1\n1#2:332\n*E\n"})
+    public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
@@ -373,62 +326,89 @@ public class AsyncTimeout extends Timeout {
         private Companion() {
         }
 
+        @NotNull
         public final ReentrantLock getLock() {
             return AsyncTimeout.lock;
         }
 
+        @NotNull
         public final Condition getCondition() {
             return AsyncTimeout.condition;
         }
 
         /* JADX INFO: Access modifiers changed from: private */
-        public final void insertIntoQueue(AsyncTimeout asyncTimeout, long j, boolean z) {
-            if (AsyncTimeout.head == null) {
-                AsyncTimeout.head = new AsyncTimeout();
-                new Watchdog().start();
-            }
-            long jNanoTime = System.nanoTime();
-            if (j != 0 && z) {
-                asyncTimeout.timeoutAt = Math.min(j, asyncTimeout.deadlineNanoTime() - jNanoTime) + jNanoTime;
-            } else if (j != 0) {
-                asyncTimeout.timeoutAt = j + jNanoTime;
-            } else if (z) {
-                asyncTimeout.timeoutAt = asyncTimeout.deadlineNanoTime();
-            } else {
-                throw new AssertionError();
-            }
-            long jRemainingNanos = asyncTimeout.remainingNanos(jNanoTime);
-            AsyncTimeout asyncTimeout2 = AsyncTimeout.head;
-            Intrinsics.checkNotNull(asyncTimeout2);
-            while (asyncTimeout2.next != null) {
-                AsyncTimeout asyncTimeout3 = asyncTimeout2.next;
-                Intrinsics.checkNotNull(asyncTimeout3);
-                if (jRemainingNanos < asyncTimeout3.remainingNanos(jNanoTime)) {
-                    break;
+        public final void scheduleTimeout(AsyncTimeout node, long timeoutNanos, boolean hasDeadline) {
+            ReentrantLock lock = AsyncTimeout.INSTANCE.getLock();
+            lock.lock();
+            try {
+                if (!node.inQueue) {
+                    node.inQueue = true;
+                    if (AsyncTimeout.head == null) {
+                        AsyncTimeout.head = new AsyncTimeout();
+                        new Watchdog().start();
+                    }
+                    long jNanoTime = System.nanoTime();
+                    if (timeoutNanos != 0 && hasDeadline) {
+                        node.timeoutAt = Math.min(timeoutNanos, node.deadlineNanoTime() - jNanoTime) + jNanoTime;
+                    } else if (timeoutNanos != 0) {
+                        node.timeoutAt = timeoutNanos + jNanoTime;
+                    } else if (hasDeadline) {
+                        node.timeoutAt = node.deadlineNanoTime();
+                    } else {
+                        throw new AssertionError();
+                    }
+                    long jRemainingNanos = node.remainingNanos(jNanoTime);
+                    AsyncTimeout asyncTimeout = AsyncTimeout.head;
+                    Intrinsics.checkNotNull(asyncTimeout);
+                    while (asyncTimeout.next != null) {
+                        AsyncTimeout asyncTimeout2 = asyncTimeout.next;
+                        Intrinsics.checkNotNull(asyncTimeout2);
+                        if (jRemainingNanos < asyncTimeout2.remainingNanos(jNanoTime)) {
+                            break;
+                        }
+                        asyncTimeout = asyncTimeout.next;
+                        Intrinsics.checkNotNull(asyncTimeout);
+                    }
+                    node.next = asyncTimeout.next;
+                    asyncTimeout.next = node;
+                    if (asyncTimeout == AsyncTimeout.head) {
+                        AsyncTimeout.INSTANCE.getCondition().signal();
+                    }
+                    Unit unit = Unit.INSTANCE;
+                    lock.unlock();
+                    return;
                 }
-                asyncTimeout2 = asyncTimeout2.next;
-                Intrinsics.checkNotNull(asyncTimeout2);
-            }
-            asyncTimeout.next = asyncTimeout2.next;
-            asyncTimeout2.next = asyncTimeout;
-            if (asyncTimeout2 == AsyncTimeout.head) {
-                getCondition().signal();
+                throw new IllegalStateException("Unbalanced enter/exit");
+            } catch (Throwable th) {
+                lock.unlock();
+                throw th;
             }
         }
 
         /* JADX INFO: Access modifiers changed from: private */
-        public final void removeFromQueue(AsyncTimeout asyncTimeout) {
-            for (AsyncTimeout asyncTimeout2 = AsyncTimeout.head; asyncTimeout2 != null; asyncTimeout2 = asyncTimeout2.next) {
-                if (asyncTimeout2.next == asyncTimeout) {
-                    asyncTimeout2.next = asyncTimeout.next;
-                    asyncTimeout.next = null;
-                    return;
+        public final boolean cancelScheduledTimeout(AsyncTimeout node) {
+            ReentrantLock lock = AsyncTimeout.INSTANCE.getLock();
+            lock.lock();
+            try {
+                if (!node.inQueue) {
+                    return false;
                 }
+                node.inQueue = false;
+                for (AsyncTimeout asyncTimeout = AsyncTimeout.head; asyncTimeout != null; asyncTimeout = asyncTimeout.next) {
+                    if (asyncTimeout.next == node) {
+                        asyncTimeout.next = node.next;
+                        node.next = null;
+                        return false;
+                    }
+                }
+                return true;
+            } finally {
+                lock.unlock();
             }
-            throw new IllegalStateException("node was not found in the queue");
         }
 
-        public final AsyncTimeout awaitTimeout() throws InterruptedException {
+        @Nullable
+        public final AsyncTimeout awaitTimeout$okio() throws InterruptedException {
             AsyncTimeout asyncTimeout = AsyncTimeout.head;
             Intrinsics.checkNotNull(asyncTimeout);
             AsyncTimeout asyncTimeout2 = asyncTimeout.next;
@@ -439,7 +419,6 @@ public class AsyncTimeout extends Timeout {
                     Intrinsics.checkNotNull(asyncTimeout3);
                     asyncTimeout3.next = asyncTimeout2.next;
                     asyncTimeout2.next = null;
-                    asyncTimeout2.state = 2;
                     return asyncTimeout2;
                 }
                 getCondition().await(jRemainingNanos, TimeUnit.NANOSECONDS);

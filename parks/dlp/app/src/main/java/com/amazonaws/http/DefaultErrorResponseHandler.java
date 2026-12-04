@@ -1,5 +1,6 @@
 package com.amazonaws.http;
 
+import com.allegion.analytics.tracker.AlAppCenterEventTracker;
 import com.amazonaws.AmazonClientException;
 import com.amazonaws.AmazonServiceException;
 import com.amazonaws.logging.Log;
@@ -13,7 +14,7 @@ import java.util.List;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class DefaultErrorResponseHandler implements HttpResponseHandler<AmazonServiceException> {
     private static final Log log = LogFactory.getLog(DefaultErrorResponseHandler.class);
     private List unmarshallerList;
@@ -58,7 +59,7 @@ public class DefaultErrorResponseHandler implements HttpResponseHandler<AmazonSe
     private AmazonServiceException newAmazonServiceException(String str, HttpResponse httpResponse, Exception exc) {
         AmazonServiceException amazonServiceException = new AmazonServiceException(str, exc);
         int statusCode = httpResponse.getStatusCode();
-        amazonServiceException.setErrorCode(statusCode + " " + httpResponse.getStatusText());
+        amazonServiceException.setErrorCode(statusCode + AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER + httpResponse.getStatusText());
         amazonServiceException.setErrorType(AmazonServiceException.ErrorType.Unknown);
         amazonServiceException.setStatusCode(statusCode);
         return amazonServiceException;

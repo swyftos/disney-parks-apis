@@ -1,9 +1,9 @@
 package androidx.media3.extractor.mp3;
 
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.extractor.SeekMap;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 interface Seeker extends SeekMap {
     int getAverageBitrate();
 
@@ -14,7 +14,7 @@ interface Seeker extends SeekMap {
     public static class UnseekableSeeker extends SeekMap.Unseekable implements Seeker {
         @Override // androidx.media3.extractor.mp3.Seeker
         public int getAverageBitrate() {
-            return C0740C.RATE_UNSET_INT;
+            return C.RATE_UNSET_INT;
         }
 
         @Override // androidx.media3.extractor.mp3.Seeker
@@ -28,7 +28,7 @@ interface Seeker extends SeekMap {
         }
 
         public UnseekableSeeker() {
-            super(C0740C.TIME_UNSET);
+            super(C.TIME_UNSET);
         }
     }
 }

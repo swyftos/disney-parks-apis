@@ -1,11 +1,5 @@
 package kotlin.reflect.jvm.internal.impl.resolve;
 
-import androidx.media3.extractor.p007ts.TsExtractor;
-import ch.qos.logback.core.net.SyslogConstants;
-import com.contentsquare.android.api.Currencies;
-import com.facebook.imagepipeline.transcoder.JpegTranscoderUtils;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
-import com.urbanairship.actions.EnableFeatureAction;
 import java.util.Collection;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
@@ -45,7 +39,7 @@ import org.bouncycastle.bcpg.PacketTags;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class DescriptorUtils {
     public static final FqName JVM_NAME = new FqName("kotlin.jvm.JvmName");
 
@@ -60,13 +54,13 @@ public class DescriptorUtils {
             case 12:
             case 22:
             case 40:
-            case 42:
-            case 43:
-            case 47:
+            case EACTags.CURRENCY_CODE /* 42 */:
+            case EACTags.DATE_OF_BIRTH /* 43 */:
+            case EACTags.PIN_USAGE_POLICY /* 47 */:
             case 49:
             case 50:
-            case 51:
-            case 52:
+            case EACTags.TRANSACTION_DATE /* 51 */:
+            case EACTags.CARD_SEQUENCE_NUMBER /* 52 */:
             case EACTags.SEX /* 53 */:
             case 60:
             case PacketTags.EXPERIMENTAL_3 /* 62 */:
@@ -75,9 +69,9 @@ public class DescriptorUtils {
             case 72:
             case 76:
             case 83:
-            case Currencies.BZD /* 84 */:
+            case 84:
             case 86:
-            case TsExtractor.TS_STREAM_TYPE_DVBSUBS /* 89 */:
+            case 89:
             case 94:
             case 96:
                 str = "@NotNull method %s.%s must not return null";
@@ -94,13 +88,13 @@ public class DescriptorUtils {
             case 12:
             case 22:
             case 40:
-            case 42:
-            case 43:
-            case 47:
+            case EACTags.CURRENCY_CODE /* 42 */:
+            case EACTags.DATE_OF_BIRTH /* 43 */:
+            case EACTags.PIN_USAGE_POLICY /* 47 */:
             case 49:
             case 50:
-            case 51:
-            case 52:
+            case EACTags.TRANSACTION_DATE /* 51 */:
+            case EACTags.CARD_SEQUENCE_NUMBER /* 52 */:
             case EACTags.SEX /* 53 */:
             case 60:
             case PacketTags.EXPERIMENTAL_3 /* 62 */:
@@ -109,9 +103,9 @@ public class DescriptorUtils {
             case 72:
             case 76:
             case 83:
-            case Currencies.BZD /* 84 */:
+            case 84:
             case 86:
-            case TsExtractor.TS_STREAM_TYPE_DVBSUBS /* 89 */:
+            case 89:
             case 94:
             case 96:
                 i2 = 2;
@@ -137,9 +131,9 @@ public class DescriptorUtils {
             case 24:
             case 34:
             case 35:
-            case 36:
+            case EACTags.APPLICATION_EXPIRATION_DATE /* 36 */:
             case 57:
-            case 58:
+            case EACTags.DYNAMIC_INTERNAL_AUTHENTIFICATION /* 58 */:
             case EACTags.DYNAMIC_EXTERNAL_AUTHENTIFICATION /* 59 */:
             case 61:
             case 64:
@@ -155,13 +149,13 @@ public class DescriptorUtils {
             case 12:
             case 22:
             case 40:
-            case 42:
-            case 43:
-            case 47:
+            case EACTags.CURRENCY_CODE /* 42 */:
+            case EACTags.DATE_OF_BIRTH /* 43 */:
+            case EACTags.PIN_USAGE_POLICY /* 47 */:
             case 49:
             case 50:
-            case 51:
-            case 52:
+            case EACTags.TRANSACTION_DATE /* 51 */:
+            case EACTags.CARD_SEQUENCE_NUMBER /* 52 */:
             case EACTags.SEX /* 53 */:
             case 60:
             case PacketTags.EXPERIMENTAL_3 /* 62 */:
@@ -170,9 +164,9 @@ public class DescriptorUtils {
             case 72:
             case 76:
             case 83:
-            case Currencies.BZD /* 84 */:
+            case 84:
             case 86:
-            case TsExtractor.TS_STREAM_TYPE_DVBSUBS /* 89 */:
+            case 89:
             case 94:
             case 96:
                 objArr[0] = "kotlin/reflect/jvm/internal/impl/resolve/DescriptorUtils";
@@ -204,23 +198,23 @@ public class DescriptorUtils {
                 break;
             case 30:
             case 32:
-            case 45:
-            case 67:
+            case EACTags.LANGUAGE_PREFERENCES /* 45 */:
+            case EACTags.CARDHOLDER_HANDWRITTEN_SIGNATURE /* 67 */:
                 objArr[0] = "type";
                 break;
             case 31:
-                objArr[0] = ETCPaymentMethod.OTHER;
+                objArr[0] = "other";
                 break;
             case 37:
                 objArr[0] = "classKind";
                 break;
-            case 38:
-            case 39:
-            case 41:
-            case 44:
+            case EACTags.CARD_EFFECTIVE_DATE /* 38 */:
+            case EACTags.INTERCHANGE_CONTROL /* 39 */:
+            case EACTags.INTERCHANGE_PROFILE /* 41 */:
+            case EACTags.CARDHOLDER_NATIONALITY /* 44 */:
             case 48:
             case EACTags.CURRENCY_EXPONENT /* 54 */:
-            case 68:
+            case EACTags.APPLICATION_IMAGE /* 68 */:
             case EACTags.DISPLAY_IMAGE /* 69 */:
             case 70:
             case EACTags.INTEGRATED_CIRCUIT_MANUFACTURER_ID /* 77 */:
@@ -234,12 +228,12 @@ public class DescriptorUtils {
                 objArr[0] = "innerClassName";
                 break;
             case 56:
-                objArr[0] = EnableFeatureAction.FEATURE_LOCATION;
+                objArr[0] = "location";
                 break;
             case EACTags.ADDRESS /* 66 */:
                 objArr[0] = "variable";
                 break;
-            case 71:
+            case EACTags.MESSAGE_REFERENCE /* 71 */:
                 objArr[0] = "f";
                 break;
             case 73:
@@ -252,17 +246,17 @@ public class DescriptorUtils {
                 objArr[0] = "memberDescriptor";
                 break;
             case 79:
-            case 80:
+            case EACTags.UNIFORM_RESOURCE_LOCATOR /* 80 */:
             case EACTags.ANSWER_TO_RESET /* 81 */:
                 objArr[0] = "annotated";
                 break;
-            case JpegTranscoderUtils.DEFAULT_JPEG_QUALITY /* 85 */:
+            case 85:
             case 87:
             case 90:
             case 92:
                 objArr[0] = "scope";
                 break;
-            case SyslogConstants.LOG_FTP /* 88 */:
+            case 88:
             case 91:
             case 93:
                 objArr[0] = "name";
@@ -291,17 +285,17 @@ public class DescriptorUtils {
             case 40:
                 objArr[1] = "getSuperclassDescriptors";
                 break;
-            case 42:
-            case 43:
+            case EACTags.CURRENCY_CODE /* 42 */:
+            case EACTags.DATE_OF_BIRTH /* 43 */:
                 objArr[1] = "getSuperClassType";
                 break;
-            case 47:
+            case EACTags.PIN_USAGE_POLICY /* 47 */:
                 objArr[1] = "getClassDescriptorForTypeConstructor";
                 break;
             case 49:
             case 50:
-            case 51:
-            case 52:
+            case EACTags.TRANSACTION_DATE /* 51 */:
+            case EACTags.CARD_SEQUENCE_NUMBER /* 52 */:
             case EACTags.SEX /* 53 */:
                 objArr[1] = "getDefaultConstructorVisibility";
                 break;
@@ -322,13 +316,13 @@ public class DescriptorUtils {
                 objArr[1] = "getAllOverriddenDeclarations";
                 break;
             case 83:
-            case Currencies.BZD /* 84 */:
+            case 84:
                 objArr[1] = "getContainingSourceFile";
                 break;
             case 86:
                 objArr[1] = "getAllDescriptors";
                 break;
-            case TsExtractor.TS_STREAM_TYPE_DVBSUBS /* 89 */:
+            case 89:
                 objArr[1] = "getFunctionByName";
                 break;
             case 94:
@@ -358,13 +352,13 @@ public class DescriptorUtils {
             case 12:
             case 22:
             case 40:
-            case 42:
-            case 43:
-            case 47:
+            case EACTags.CURRENCY_CODE /* 42 */:
+            case EACTags.DATE_OF_BIRTH /* 43 */:
+            case EACTags.PIN_USAGE_POLICY /* 47 */:
             case 49:
             case 50:
-            case 51:
-            case 52:
+            case EACTags.TRANSACTION_DATE /* 51 */:
+            case EACTags.CARD_SEQUENCE_NUMBER /* 52 */:
             case EACTags.SEX /* 53 */:
             case 60:
             case PacketTags.EXPERIMENTAL_3 /* 62 */:
@@ -373,9 +367,9 @@ public class DescriptorUtils {
             case 72:
             case 76:
             case 83:
-            case Currencies.BZD /* 84 */:
+            case 84:
             case 86:
-            case TsExtractor.TS_STREAM_TYPE_DVBSUBS /* 89 */:
+            case 89:
             case 94:
             case 96:
                 break;
@@ -443,25 +437,25 @@ public class DescriptorUtils {
             case 35:
                 objArr[2] = "isAnonymousFunction";
                 break;
-            case 36:
+            case EACTags.APPLICATION_EXPIRATION_DATE /* 36 */:
                 objArr[2] = "isEnumEntry";
                 break;
             case 37:
                 objArr[2] = "isKindOf";
                 break;
-            case 38:
+            case EACTags.CARD_EFFECTIVE_DATE /* 38 */:
                 objArr[2] = "hasAbstractMembers";
                 break;
-            case 39:
+            case EACTags.INTERCHANGE_CONTROL /* 39 */:
                 objArr[2] = "getSuperclassDescriptors";
                 break;
-            case 41:
+            case EACTags.INTERCHANGE_PROFILE /* 41 */:
                 objArr[2] = "getSuperClassType";
                 break;
-            case 44:
+            case EACTags.CARDHOLDER_NATIONALITY /* 44 */:
                 objArr[2] = "getSuperClassDescriptor";
                 break;
-            case 45:
+            case EACTags.LANGUAGE_PREFERENCES /* 45 */:
                 objArr[2] = "getClassDescriptorForType";
                 break;
             case 46:
@@ -478,7 +472,7 @@ public class DescriptorUtils {
             case 57:
                 objArr[2] = "isStaticNestedClass";
                 break;
-            case 58:
+            case EACTags.DYNAMIC_INTERNAL_AUTHENTIFICATION /* 58 */:
                 objArr[2] = "isTopLevelOrInnerClass";
                 break;
             case EACTags.DYNAMIC_EXTERNAL_AUTHENTIFICATION /* 59 */:
@@ -491,10 +485,10 @@ public class DescriptorUtils {
                 objArr[2] = "unwrapFakeOverrideToAnyDeclaration";
                 break;
             case EACTags.ADDRESS /* 66 */:
-            case 67:
+            case EACTags.CARDHOLDER_HANDWRITTEN_SIGNATURE /* 67 */:
                 objArr[2] = "shouldRecordInitializerForProperty";
                 break;
-            case 68:
+            case EACTags.APPLICATION_IMAGE /* 68 */:
                 objArr[2] = "classCanHaveAbstractFakeOverride";
                 break;
             case EACTags.DISPLAY_IMAGE /* 69 */:
@@ -503,7 +497,7 @@ public class DescriptorUtils {
             case 70:
                 objArr[2] = "classCanHaveOpenMembers";
                 break;
-            case 71:
+            case EACTags.MESSAGE_REFERENCE /* 71 */:
                 objArr[2] = "getAllOverriddenDescriptors";
                 break;
             case 73:
@@ -522,7 +516,7 @@ public class DescriptorUtils {
             case 79:
                 objArr[2] = "getJvmName";
                 break;
-            case 80:
+            case EACTags.UNIFORM_RESOURCE_LOCATOR /* 80 */:
                 objArr[2] = "findJvmNameAnnotation";
                 break;
             case EACTags.ANSWER_TO_RESET /* 81 */:
@@ -531,11 +525,11 @@ public class DescriptorUtils {
             case EACTags.HISTORICAL_BYTES /* 82 */:
                 objArr[2] = "getContainingSourceFile";
                 break;
-            case JpegTranscoderUtils.DEFAULT_JPEG_QUALITY /* 85 */:
+            case 85:
                 objArr[2] = "getAllDescriptors";
                 break;
             case 87:
-            case SyslogConstants.LOG_FTP /* 88 */:
+            case 88:
                 objArr[2] = "getFunctionByName";
                 break;
             case 90:
@@ -565,13 +559,13 @@ public class DescriptorUtils {
             case 12:
             case 22:
             case 40:
-            case 42:
-            case 43:
-            case 47:
+            case EACTags.CURRENCY_CODE /* 42 */:
+            case EACTags.DATE_OF_BIRTH /* 43 */:
+            case EACTags.PIN_USAGE_POLICY /* 47 */:
             case 49:
             case 50:
-            case 51:
-            case 52:
+            case EACTags.TRANSACTION_DATE /* 51 */:
+            case EACTags.CARD_SEQUENCE_NUMBER /* 52 */:
             case EACTags.SEX /* 53 */:
             case 60:
             case PacketTags.EXPERIMENTAL_3 /* 62 */:
@@ -580,9 +574,9 @@ public class DescriptorUtils {
             case 72:
             case 76:
             case 83:
-            case Currencies.BZD /* 84 */:
+            case 84:
             case 86:
-            case TsExtractor.TS_STREAM_TYPE_DVBSUBS /* 89 */:
+            case 89:
             case 94:
             case 96:
                 throw new IllegalStateException(str2);
@@ -717,11 +711,11 @@ public class DescriptorUtils {
         if (kotlinType == null) {
             $$$reportNull$$$0(20);
         }
-        ClassifierDescriptor classifierDescriptorMo5739getDeclarationDescriptor = kotlinType.getConstructor().mo5739getDeclarationDescriptor();
-        if (classifierDescriptorMo5739getDeclarationDescriptor == null) {
+        ClassifierDescriptor classifierDescriptorMo32getDeclarationDescriptor = kotlinType.getConstructor().mo32getDeclarationDescriptor();
+        if (classifierDescriptorMo32getDeclarationDescriptor == null) {
             return null;
         }
-        return getContainingModuleOrNull(classifierDescriptorMo5739getDeclarationDescriptor);
+        return getContainingModuleOrNull(classifierDescriptorMo32getDeclarationDescriptor);
     }
 
     @NotNull
@@ -760,7 +754,7 @@ public class DescriptorUtils {
         if (classDescriptor2 == null) {
             $$$reportNull$$$0(27);
         }
-        Iterator<KotlinType> it = classDescriptor.getTypeConstructor().mo5740getSupertypes().iterator();
+        Iterator<KotlinType> it = classDescriptor.getTypeConstructor().mo33getSupertypes().iterator();
         while (it.hasNext()) {
             if (isSameClass(it.next(), classDescriptor2.getOriginal())) {
                 return true;
@@ -786,11 +780,11 @@ public class DescriptorUtils {
         if (declarationDescriptor == null) {
             $$$reportNull$$$0(31);
         }
-        ClassifierDescriptor classifierDescriptorMo5739getDeclarationDescriptor = kotlinType.getConstructor().mo5739getDeclarationDescriptor();
-        if (classifierDescriptorMo5739getDeclarationDescriptor == null) {
+        ClassifierDescriptor classifierDescriptorMo32getDeclarationDescriptor = kotlinType.getConstructor().mo32getDeclarationDescriptor();
+        if (classifierDescriptorMo32getDeclarationDescriptor == null) {
             return false;
         }
-        DeclarationDescriptor original = classifierDescriptorMo5739getDeclarationDescriptor.getOriginal();
+        DeclarationDescriptor original = classifierDescriptorMo32getDeclarationDescriptor.getOriginal();
         return (original instanceof ClassifierDescriptor) && (declarationDescriptor instanceof ClassifierDescriptor) && ((ClassifierDescriptor) declarationDescriptor).getTypeConstructor().equals(((ClassifierDescriptor) original).getTypeConstructor());
     }
 
@@ -804,7 +798,7 @@ public class DescriptorUtils {
         if (isSameClass(kotlinType, declarationDescriptor)) {
             return true;
         }
-        Iterator<KotlinType> it = kotlinType.getConstructor().mo5740getSupertypes().iterator();
+        Iterator<KotlinType> it = kotlinType.getConstructor().mo33getSupertypes().iterator();
         while (it.hasNext()) {
             if (isSubtypeOfClass(it.next(), declarationDescriptor)) {
                 return true;
@@ -867,7 +861,7 @@ public class DescriptorUtils {
         if (classDescriptor == null) {
             $$$reportNull$$$0(44);
         }
-        Iterator<KotlinType> it = classDescriptor.getTypeConstructor().mo5740getSupertypes().iterator();
+        Iterator<KotlinType> it = classDescriptor.getTypeConstructor().mo33getSupertypes().iterator();
         while (it.hasNext()) {
             ClassDescriptor classDescriptorForType = getClassDescriptorForType(it.next());
             if (classDescriptorForType.getKind() != ClassKind.INTERFACE) {
@@ -890,7 +884,7 @@ public class DescriptorUtils {
         if (typeConstructor == null) {
             $$$reportNull$$$0(46);
         }
-        ClassDescriptor classDescriptor = (ClassDescriptor) typeConstructor.mo5739getDeclarationDescriptor();
+        ClassDescriptor classDescriptor = (ClassDescriptor) typeConstructor.mo32getDeclarationDescriptor();
         if (classDescriptor == null) {
             $$$reportNull$$$0(47);
         }

@@ -14,7 +14,7 @@ import java.io.Closeable;
 import java.util.Locale;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @KeepForSdk
 public class CloseGuard implements Closeable {
 
@@ -62,7 +62,7 @@ public class CloseGuard implements Closeable {
             zzmn zzmnVar = new zzmn();
             zzmnVar.zzb(zzmm.zzb(i));
             zzmwVar.zzh(zzmnVar.zzc());
-            zzshVar.zzd(zzsk.zzf(zzmwVar), zzmv.HANDLE_LEAKED);
+            zzshVar.zzd(zzsk.zzf(zzmwVar), zzmv.zzbH);
         }
         runnable.run();
     }

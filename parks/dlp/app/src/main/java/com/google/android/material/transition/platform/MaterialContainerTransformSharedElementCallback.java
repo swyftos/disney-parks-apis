@@ -20,11 +20,12 @@ import com.google.android.material.R;
 import com.google.android.material.internal.ContextUtils;
 import com.google.android.material.shape.ShapeAppearanceModel;
 import com.google.android.material.shape.Shapeable;
+import com.google.common.primitives.Ints;
 import java.lang.ref.WeakReference;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RequiresApi(21)
 public class MaterialContainerTransformSharedElementCallback extends SharedElementCallback {
     private static WeakReference capturedSharedElement;
@@ -95,7 +96,7 @@ public class MaterialContainerTransformSharedElementCallback extends SharedEleme
             return;
         }
         View view = list2.get(0);
-        view.measure(View.MeasureSpec.makeMeasureSpec(this.returnEndBounds.width(), 1073741824), View.MeasureSpec.makeMeasureSpec(this.returnEndBounds.height(), 1073741824));
+        view.measure(View.MeasureSpec.makeMeasureSpec(this.returnEndBounds.width(), Ints.MAX_POWER_OF_TWO), View.MeasureSpec.makeMeasureSpec(this.returnEndBounds.height(), Ints.MAX_POWER_OF_TWO));
         Rect rect = this.returnEndBounds;
         view.layout(rect.left, rect.top, rect.right, rect.bottom);
     }

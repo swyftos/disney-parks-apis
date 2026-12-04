@@ -4,7 +4,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import com.facebook.proguard.annotations.DoNotStrip;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @DoNotStrip
 public class PromiseImpl implements Promise {
     private static final String ERROR_DEFAULT_CODE = "EUNSPECIFIED";
@@ -116,10 +116,10 @@ public class PromiseImpl implements Promise {
             writableNativeMap.putString("name", th.getClass().getCanonicalName());
             StackTraceElement[] stackTrace = th.getStackTrace();
             WritableNativeArray writableNativeArray = new WritableNativeArray();
-            for (int i = 0; i < stackTrace.length && i < 50; i++) {
+            for (int i = 0; i < stackTrace.length && i < ERROR_STACK_FRAME_LIMIT; i++) {
                 StackTraceElement stackTraceElement = stackTrace[i];
                 WritableNativeMap writableNativeMap2 = new WritableNativeMap();
-                writableNativeMap2.putString("class", stackTraceElement.getClassName());
+                writableNativeMap2.putString(STACK_FRAME_KEY_CLASS, stackTraceElement.getClassName());
                 writableNativeMap2.putString("file", stackTraceElement.getFileName());
                 writableNativeMap2.putInt("lineNumber", stackTraceElement.getLineNumber());
                 writableNativeMap2.putString("methodName", stackTraceElement.getMethodName());

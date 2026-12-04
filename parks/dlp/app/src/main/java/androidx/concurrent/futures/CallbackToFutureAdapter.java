@@ -7,7 +7,7 @@ import java.lang.ref.WeakReference;
 import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class CallbackToFutureAdapter {
 
     public interface Resolver<T> {
@@ -49,7 +49,6 @@ public final class CallbackToFutureAdapter {
             this.completerWeakReference = new WeakReference(completer);
         }
 
-        @Override // java.util.concurrent.Future
         public boolean cancel(boolean z) {
             Completer completer = (Completer) this.completerWeakReference.get();
             boolean zCancel = this.delegate.cancel(z);
@@ -71,27 +70,22 @@ public final class CallbackToFutureAdapter {
             return this.delegate.setException(th);
         }
 
-        @Override // java.util.concurrent.Future
         public boolean isCancelled() {
             return this.delegate.isCancelled();
         }
 
-        @Override // java.util.concurrent.Future
         public boolean isDone() {
             return this.delegate.isDone();
         }
 
-        @Override // java.util.concurrent.Future
         public Object get() {
             return this.delegate.get();
         }
 
-        @Override // java.util.concurrent.Future
         public Object get(long j, TimeUnit timeUnit) {
             return this.delegate.get(j, timeUnit);
         }
 
-        @Override // com.google.common.util.concurrent.ListenableFuture
         public void addListener(Runnable runnable, Executor executor) {
             this.delegate.addListener(runnable, executor);
         }

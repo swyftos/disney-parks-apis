@@ -5,10 +5,9 @@ import com.amazonaws.transform.JsonUnmarshallerContext;
 import com.amazonaws.transform.SimpleTypeJsonUnmarshallers;
 import com.amazonaws.transform.Unmarshaller;
 import com.amazonaws.util.json.AwsJsonReader;
-import com.google.common.net.HttpHeaders;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class NotifyConfigurationTypeJsonUnmarshaller implements Unmarshaller<NotifyConfigurationType, JsonUnmarshallerContext> {
     private static NotifyConfigurationTypeJsonUnmarshaller instance;
 
@@ -26,7 +25,7 @@ class NotifyConfigurationTypeJsonUnmarshaller implements Unmarshaller<NotifyConf
         reader.beginObject();
         while (reader.hasNext()) {
             String strNextName = reader.nextName();
-            if (strNextName.equals(HttpHeaders.FROM)) {
+            if (strNextName.equals("From")) {
                 notifyConfigurationType.setFrom(SimpleTypeJsonUnmarshallers.StringJsonUnmarshaller.getInstance().unmarshall(jsonUnmarshallerContext));
             } else if (strNextName.equals("ReplyTo")) {
                 notifyConfigurationType.setReplyTo(SimpleTypeJsonUnmarshallers.StringJsonUnmarshaller.getInstance().unmarshall(jsonUnmarshallerContext));

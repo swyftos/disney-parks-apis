@@ -1,16 +1,15 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.core.util;
 
-import com.facebook.imagepipeline.common.RotationOptions;
 import java.util.concurrent.ConcurrentHashMap;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class InternCache extends ConcurrentHashMap<String, String> {
     public static final InternCache instance = new InternCache();
     private static final long serialVersionUID = 1;
     private final Object lock;
 
     private InternCache() {
-        super(RotationOptions.ROTATE_180, 0.8f, 4);
+        super(180, 0.8f, 4);
         this.lock = new Object();
     }
 

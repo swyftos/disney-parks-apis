@@ -3,14 +3,10 @@ package org.apache.commons.lang3;
 import java.util.Objects;
 import java.util.function.IntFunction;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class CharUtils {
-
-    /* JADX INFO: renamed from: CR */
-    public static final char f3982CR = '\r';
-
-    /* JADX INFO: renamed from: LF */
-    public static final char f3983LF = '\n';
+    public static final char CR = '\r';
+    public static final char LF = '\n';
     public static final char NUL = 0;
     private static final String[] CHAR_STRING_ARRAY = (String[]) ArrayUtils.setAll(new String[128], new IntFunction() { // from class: org.apache.commons.lang3.CharUtils$$ExternalSyntheticLambda0
         @Override // java.util.function.IntFunction
@@ -69,13 +65,13 @@ public class CharUtils {
         return isAsciiNumeric(c) || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F');
     }
 
-    public static char toChar(Character ch2) {
-        Objects.requireNonNull(ch2, "ch");
-        return ch2.charValue();
+    public static char toChar(Character ch) {
+        Objects.requireNonNull(ch, "ch");
+        return ch.charValue();
     }
 
-    public static char toChar(Character ch2, char c) {
-        return ch2 != null ? ch2.charValue() : c;
+    public static char toChar(Character ch, char c) {
+        return ch != null ? ch.charValue() : c;
     }
 
     public static char toChar(String str) {
@@ -110,12 +106,12 @@ public class CharUtils {
         return isAsciiNumeric(c) ? c - '0' : i;
     }
 
-    public static int toIntValue(Character ch2) {
-        return toIntValue(toChar(ch2));
+    public static int toIntValue(Character ch) {
+        return toIntValue(toChar(ch));
     }
 
-    public static int toIntValue(Character ch2, int i) {
-        return ch2 != null ? toIntValue(ch2.charValue(), i) : i;
+    public static int toIntValue(Character ch, int i) {
+        return ch != null ? toIntValue(ch.charValue(), i) : i;
     }
 
     public static String toString(char c) {
@@ -126,9 +122,9 @@ public class CharUtils {
         return String.valueOf(c);
     }
 
-    public static String toString(Character ch2) {
-        if (ch2 != null) {
-            return toString(ch2.charValue());
+    public static String toString(Character ch) {
+        if (ch != null) {
+            return toString(ch.charValue());
         }
         return null;
     }
@@ -144,9 +140,9 @@ public class CharUtils {
         return sb.toString();
     }
 
-    public static String unicodeEscaped(Character ch2) {
-        if (ch2 != null) {
-            return unicodeEscaped(ch2.charValue());
+    public static String unicodeEscaped(Character ch) {
+        if (ch != null) {
+            return unicodeEscaped(ch.charValue());
         }
         return null;
     }

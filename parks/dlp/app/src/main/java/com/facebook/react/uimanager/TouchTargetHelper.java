@@ -17,7 +17,7 @@ import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class TouchTargetHelper {
     private static final float[] mEventCoords = new float[2];
     private static final PointF mTempPoint = new PointF();
@@ -210,7 +210,7 @@ public class TouchTargetHelper {
             return view;
         }
         if (pointerEvents != PointerEvents.AUTO) {
-            FLog.m1331w(ReactConstants.TAG, "Unknown pointer event type: " + pointerEvents.toString());
+            FLog.w(ReactConstants.TAG, "Unknown pointer event type: " + pointerEvents.toString());
         }
         if ((view instanceof ReactCompoundViewGroup) && isTouchPointInView(fArr[0], fArr[1], view) && ((ReactCompoundViewGroup) view).interceptsTouchEvent(fArr[0], fArr[1])) {
             if (list != null) {

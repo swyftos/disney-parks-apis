@@ -1,13 +1,11 @@
 package com.google.common.collect;
 
-import ch.qos.logback.core.CoreConstants;
 import com.google.common.base.Preconditions;
 import com.google.common.primitives.Booleans;
 import java.io.Serializable;
 import java.util.NoSuchElementException;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class Cut implements Comparable, Serializable {
     private static final long serialVersionUID = 0;
     final Comparable endpoint;
@@ -270,7 +268,7 @@ abstract class Cut implements Comparable, Serializable {
 
         @Override // com.google.common.collect.Cut
         Cut withLowerBoundType(BoundType boundType, DiscreteDomain discreteDomain) {
-            int i = C38301.$SwitchMap$com$google$common$collect$BoundType[boundType.ordinal()];
+            int i = AnonymousClass1.$SwitchMap$com$google$common$collect$BoundType[boundType.ordinal()];
             if (i == 1) {
                 return this;
             }
@@ -283,7 +281,7 @@ abstract class Cut implements Comparable, Serializable {
 
         @Override // com.google.common.collect.Cut
         Cut withUpperBoundType(BoundType boundType, DiscreteDomain discreteDomain) {
-            int i = C38301.$SwitchMap$com$google$common$collect$BoundType[boundType.ordinal()];
+            int i = AnonymousClass1.$SwitchMap$com$google$common$collect$BoundType[boundType.ordinal()];
             if (i == 1) {
                 Comparable comparablePrevious = discreteDomain.previous(this.endpoint);
                 return comparablePrevious == null ? Cut.aboveAll() : new AboveValue(comparablePrevious);
@@ -296,14 +294,14 @@ abstract class Cut implements Comparable, Serializable {
 
         @Override // com.google.common.collect.Cut
         void describeAsLowerBound(StringBuilder sb) {
-            sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+            sb.append('[');
             sb.append(this.endpoint);
         }
 
         @Override // com.google.common.collect.Cut
         void describeAsUpperBound(StringBuilder sb) {
             sb.append(this.endpoint);
-            sb.append(CoreConstants.RIGHT_PARENTHESIS_CHAR);
+            sb.append(')');
         }
 
         @Override // com.google.common.collect.Cut
@@ -326,8 +324,8 @@ abstract class Cut implements Comparable, Serializable {
         }
     }
 
-    /* JADX INFO: renamed from: com.google.common.collect.Cut$1 */
-    static /* synthetic */ class C38301 {
+    /* JADX INFO: renamed from: com.google.common.collect.Cut$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$google$common$collect$BoundType;
 
         static {
@@ -377,7 +375,7 @@ abstract class Cut implements Comparable, Serializable {
 
         @Override // com.google.common.collect.Cut
         Cut withLowerBoundType(BoundType boundType, DiscreteDomain discreteDomain) {
-            int i = C38301.$SwitchMap$com$google$common$collect$BoundType[boundType.ordinal()];
+            int i = AnonymousClass1.$SwitchMap$com$google$common$collect$BoundType[boundType.ordinal()];
             if (i == 1) {
                 Comparable next = discreteDomain.next(this.endpoint);
                 return next == null ? Cut.belowAll() : Cut.belowValue(next);
@@ -390,7 +388,7 @@ abstract class Cut implements Comparable, Serializable {
 
         @Override // com.google.common.collect.Cut
         Cut withUpperBoundType(BoundType boundType, DiscreteDomain discreteDomain) {
-            int i = C38301.$SwitchMap$com$google$common$collect$BoundType[boundType.ordinal()];
+            int i = AnonymousClass1.$SwitchMap$com$google$common$collect$BoundType[boundType.ordinal()];
             if (i == 1) {
                 return this;
             }
@@ -403,14 +401,14 @@ abstract class Cut implements Comparable, Serializable {
 
         @Override // com.google.common.collect.Cut
         void describeAsLowerBound(StringBuilder sb) {
-            sb.append(CoreConstants.LEFT_PARENTHESIS_CHAR);
+            sb.append('(');
             sb.append(this.endpoint);
         }
 
         @Override // com.google.common.collect.Cut
         void describeAsUpperBound(StringBuilder sb) {
             sb.append(this.endpoint);
-            sb.append(AbstractJsonLexerKt.END_LIST);
+            sb.append(']');
         }
 
         @Override // com.google.common.collect.Cut

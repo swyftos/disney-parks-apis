@@ -9,15 +9,14 @@ import ch.qos.logback.core.rolling.RollingFileAppender;
 import ch.qos.logback.core.rolling.SizeBasedTriggeringPolicy;
 import ch.qos.logback.core.rolling.TimeBasedRollingPolicy;
 import ch.qos.logback.core.util.FileSize;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import com.michaelflisar.lumberjack.filter.ILogFilter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import timber.log.BaseTree;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class FileLoggingTree extends BaseTree {
-    private static Logger mLogger = LoggerFactory.getLogger((Class<?>) FileLoggingTree.class);
+    private static Logger mLogger = LoggerFactory.getLogger(FileLoggingTree.class);
     private Handler mBackgroundHandler;
 
     public FileLoggingTree(boolean z, FileLoggingSetup fileLoggingSetup, ILogFilter iLogFilter) {
@@ -31,86 +30,71 @@ public class FileLoggingTree extends BaseTree {
         init(fileLoggingSetup);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r1v1, types: [ch.qos.logback.core.Appender, ch.qos.logback.core.FileAppender, ch.qos.logback.core.OutputStreamAppender, ch.qos.logback.core.rolling.RollingFileAppender, ch.qos.logback.core.spi.ContextAwareBase] */
-    /* JADX WARN: Type inference failed for: r3v2, types: [ch.qos.logback.core.rolling.RollingPolicyBase, ch.qos.logback.core.rolling.TimeBasedRollingPolicy, ch.qos.logback.core.spi.ContextAwareBase] */
-    /* JADX WARN: Type inference failed for: r3v3 */
-    /* JADX WARN: Type inference failed for: r3v4, types: [ch.qos.logback.core.rolling.RollingPolicyBase, ch.qos.logback.core.rolling.TimeBasedRollingPolicy, ch.qos.logback.core.spi.ContextAwareBase] */
-    /* JADX WARN: Type inference failed for: r3v5, types: [ch.qos.logback.core.rolling.FixedWindowRollingPolicy, ch.qos.logback.core.rolling.RollingPolicy, ch.qos.logback.core.rolling.RollingPolicyBase, ch.qos.logback.core.spi.ContextAwareBase] */
-    /* JADX WARN: Type inference failed for: r3v6 */
-    /* JADX WARN: Type inference failed for: r3v7 */
-    /* JADX WARN: Type inference failed for: r8v13 */
-    /* JADX WARN: Type inference failed for: r8v5 */
-    /* JADX WARN: Type inference failed for: r8v6, types: [ch.qos.logback.core.rolling.TriggeringPolicy, ch.qos.logback.core.spi.LifeCycle] */
-    /* JADX WARN: Type inference failed for: r8v8, types: [ch.qos.logback.classic.Logger] */
     private void init(FileLoggingSetup fileLoggingSetup) {
-        ?? r3;
-        ?? r8;
-        LoggerContext loggerContext = (LoggerContext) LoggerFactory.getILoggerFactory();
-        loggerContext.reset();
+        SizeBasedTriggeringPolicy timeBasedRollingPolicy;
+        SizeBasedTriggeringPolicy sizeBasedTriggeringPolicy;
+        LoggerContext iLoggerFactory = LoggerFactory.getILoggerFactory();
+        iLoggerFactory.reset();
         PatternLayoutEncoder patternLayoutEncoder = new PatternLayoutEncoder();
-        patternLayoutEncoder.setContext(loggerContext);
+        patternLayoutEncoder.setContext(iLoggerFactory);
         patternLayoutEncoder.setPattern(fileLoggingSetup.getLogPattern());
         patternLayoutEncoder.start();
-        ?? rollingFileAppender = new RollingFileAppender();
+        RollingFileAppender rollingFileAppender = new RollingFileAppender();
         rollingFileAppender.setAppend(true);
-        rollingFileAppender.setContext(loggerContext);
-        int i = C44242.$SwitchMap$com$michaelflisar$lumberjack$FileLoggingMode[fileLoggingSetup.getFileLoggingMode().ordinal()];
+        rollingFileAppender.setContext(iLoggerFactory);
+        int i = AnonymousClass2.$SwitchMap$com$michaelflisar$lumberjack$FileLoggingMode[fileLoggingSetup.getFileLoggingMode().ordinal()];
         if (i == 1 || i == 2) {
-            ?? timeBasedRollingPolicy = new TimeBasedRollingPolicy();
-            timeBasedRollingPolicy.setFileNamePattern(fileLoggingSetup.getFolderPath() + "/" + fileLoggingSetup.getFileName() + fileLoggingSetup.getFileLoggingMode().getFileNamePattern() + InstructionFileId.DOT + fileLoggingSetup.getFileExtension());
+            timeBasedRollingPolicy = new TimeBasedRollingPolicy();
+            timeBasedRollingPolicy.setFileNamePattern(fileLoggingSetup.getFolderPath() + "/" + fileLoggingSetup.getFileName() + fileLoggingSetup.getFileLoggingMode().getFileNamePattern() + "." + fileLoggingSetup.getFileExtension());
             timeBasedRollingPolicy.setMaxHistory(fileLoggingSetup.getLogFilesToKeep());
             timeBasedRollingPolicy.setCleanHistoryOnStart(true);
             timeBasedRollingPolicy.setParent(rollingFileAppender);
-            timeBasedRollingPolicy.setContext(loggerContext);
+            timeBasedRollingPolicy.setContext(iLoggerFactory);
             timeBasedRollingPolicy.setTotalSizeCap(FileSize.valueOf(fileLoggingSetup.getFileSizeLimit()));
-            r3 = timeBasedRollingPolicy;
         } else {
             if (i == 3) {
-                ?? timeBasedRollingPolicy2 = new TimeBasedRollingPolicy();
-                timeBasedRollingPolicy2.setFileNamePattern(fileLoggingSetup.getFolderPath() + "/" + fileLoggingSetup.getFileLoggingMode().getFileNamePattern() + fileLoggingSetup.getFileName() + InstructionFileId.DOT + fileLoggingSetup.getFileExtension());
-                timeBasedRollingPolicy2.setMaxHistory(fileLoggingSetup.getLogFilesToKeep());
-                timeBasedRollingPolicy2.setCleanHistoryOnStart(true);
-                timeBasedRollingPolicy2.setParent(rollingFileAppender);
-                timeBasedRollingPolicy2.setContext(loggerContext);
-                timeBasedRollingPolicy2.setTotalSizeCap(FileSize.valueOf(fileLoggingSetup.getFileSizeLimit()));
-                r3 = timeBasedRollingPolicy2;
+                timeBasedRollingPolicy = new TimeBasedRollingPolicy();
+                timeBasedRollingPolicy.setFileNamePattern(fileLoggingSetup.getFolderPath() + "/" + fileLoggingSetup.getFileLoggingMode().getFileNamePattern() + fileLoggingSetup.getFileName() + "." + fileLoggingSetup.getFileExtension());
+                timeBasedRollingPolicy.setMaxHistory(fileLoggingSetup.getLogFilesToKeep());
+                timeBasedRollingPolicy.setCleanHistoryOnStart(true);
+                timeBasedRollingPolicy.setParent(rollingFileAppender);
+                timeBasedRollingPolicy.setContext(iLoggerFactory);
+                timeBasedRollingPolicy.setTotalSizeCap(FileSize.valueOf(fileLoggingSetup.getFileSizeLimit()));
             } else if (i == 4) {
-                ?? fixedWindowRollingPolicy = new FixedWindowRollingPolicy();
-                fixedWindowRollingPolicy.setFileNamePattern(fileLoggingSetup.getFolderPath() + "/" + fileLoggingSetup.getFileName() + fileLoggingSetup.getFileLoggingMode().getFileNamePattern() + InstructionFileId.DOT + fileLoggingSetup.getFileExtension());
+                FixedWindowRollingPolicy fixedWindowRollingPolicy = new FixedWindowRollingPolicy();
+                fixedWindowRollingPolicy.setFileNamePattern(fileLoggingSetup.getFolderPath() + "/" + fileLoggingSetup.getFileName() + fileLoggingSetup.getFileLoggingMode().getFileNamePattern() + "." + fileLoggingSetup.getFileExtension());
                 fixedWindowRollingPolicy.setMinIndex(1);
                 fixedWindowRollingPolicy.setMaxIndex(fileLoggingSetup.getLogFilesToKeep());
                 fixedWindowRollingPolicy.setParent(rollingFileAppender);
-                fixedWindowRollingPolicy.setContext(loggerContext);
-                SizeBasedTriggeringPolicy sizeBasedTriggeringPolicy = new SizeBasedTriggeringPolicy();
+                fixedWindowRollingPolicy.setContext(iLoggerFactory);
+                sizeBasedTriggeringPolicy = new SizeBasedTriggeringPolicy();
                 sizeBasedTriggeringPolicy.setMaxFileSize(FileSize.valueOf(fileLoggingSetup.getFileSizeLimit()));
-                rollingFileAppender.setFile(fileLoggingSetup.getFolderPath() + "/" + fileLoggingSetup.getFileName() + InstructionFileId.DOT + fileLoggingSetup.getFileExtension());
+                rollingFileAppender.setFile(fileLoggingSetup.getFolderPath() + "/" + fileLoggingSetup.getFileName() + "." + fileLoggingSetup.getFileExtension());
                 rollingFileAppender.setRollingPolicy(fixedWindowRollingPolicy);
                 fixedWindowRollingPolicy.start();
-                r8 = sizeBasedTriggeringPolicy;
             } else {
                 throw new IllegalStateException("UnImplemented case: " + fileLoggingSetup.getFileLoggingMode());
             }
-            r8.start();
-            rollingFileAppender.setTriggeringPolicy(r8);
+            sizeBasedTriggeringPolicy.start();
+            rollingFileAppender.setTriggeringPolicy(sizeBasedTriggeringPolicy);
             rollingFileAppender.setEncoder(patternLayoutEncoder);
             rollingFileAppender.start();
-            ?? r9 = (ch.qos.logback.classic.Logger) mLogger;
-            r9.detachAndStopAllAppenders();
-            r9.addAppender(rollingFileAppender);
+            ch.qos.logback.classic.Logger logger = mLogger;
+            logger.detachAndStopAllAppenders();
+            logger.addAppender(rollingFileAppender);
         }
-        r8 = r3;
-        r8.start();
-        rollingFileAppender.setTriggeringPolicy(r8);
+        sizeBasedTriggeringPolicy = timeBasedRollingPolicy;
+        sizeBasedTriggeringPolicy.start();
+        rollingFileAppender.setTriggeringPolicy(sizeBasedTriggeringPolicy);
         rollingFileAppender.setEncoder(patternLayoutEncoder);
         rollingFileAppender.start();
-        ?? r10 = (ch.qos.logback.classic.Logger) mLogger;
-        r10.detachAndStopAllAppenders();
-        r10.addAppender(rollingFileAppender);
+        ch.qos.logback.classic.Logger logger2 = mLogger;
+        logger2.detachAndStopAllAppenders();
+        logger2.addAppender(rollingFileAppender);
     }
 
-    /* JADX INFO: renamed from: com.michaelflisar.lumberjack.FileLoggingTree$2 */
-    static /* synthetic */ class C44242 {
+    /* JADX INFO: renamed from: com.michaelflisar.lumberjack.FileLoggingTree$2, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass2 {
         static final /* synthetic */ int[] $SwitchMap$com$michaelflisar$lumberjack$FileLoggingMode;
 
         static {
@@ -135,9 +119,8 @@ public class FileLoggingTree extends BaseTree {
         }
     }
 
-    @Override // timber.log.BaseTree
     protected void doLog(final int i, String str, String str2, Throwable th) {
-        final String line = C4425L.getFormatter().formatLine(str, str2);
+        final String line = L.getFormatter().formatLine(str, str2);
         Handler handler = this.mBackgroundHandler;
         if (handler == null) {
             doRealLog(i, line);

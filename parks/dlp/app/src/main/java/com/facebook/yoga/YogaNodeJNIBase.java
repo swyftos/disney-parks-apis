@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @DoNotStrip
 public abstract class YogaNodeJNIBase extends YogaNode implements Cloneable {
 
@@ -759,8 +759,8 @@ public abstract class YogaNodeJNIBase extends YogaNode implements Cloneable {
         return fArr != null ? fArr[2] : BitmapDescriptorFactory.HUE_RED;
     }
 
-    /* JADX INFO: renamed from: com.facebook.yoga.YogaNodeJNIBase$1 */
-    static /* synthetic */ class C33291 {
+    /* JADX INFO: renamed from: com.facebook.yoga.YogaNodeJNIBase$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$facebook$yoga$YogaEdge;
 
         static {
@@ -799,7 +799,7 @@ public abstract class YogaNodeJNIBase extends YogaNode implements Cloneable {
         if (fArr == null || (((int) fArr[0]) & 1) != 1) {
             return BitmapDescriptorFactory.HUE_RED;
         }
-        switch (C33291.$SwitchMap$com$facebook$yoga$YogaEdge[yogaEdge.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$com$facebook$yoga$YogaEdge[yogaEdge.ordinal()]) {
             case 1:
                 return this.arr[6];
             case 2:
@@ -835,7 +835,7 @@ public abstract class YogaNodeJNIBase extends YogaNode implements Cloneable {
         }
         int i = (((int) f) & 1) != 1 ? 4 : 0;
         int i2 = 10 - i;
-        switch (C33291.$SwitchMap$com$facebook$yoga$YogaEdge[yogaEdge.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$com$facebook$yoga$YogaEdge[yogaEdge.ordinal()]) {
             case 1:
                 return this.arr[i2];
             case 2:
@@ -870,7 +870,7 @@ public abstract class YogaNodeJNIBase extends YogaNode implements Cloneable {
             return BitmapDescriptorFactory.HUE_RED;
         }
         int i = (14 - ((((int) f) & 1) == 1 ? 0 : 4)) - ((((int) f) & 2) != 2 ? 4 : 0);
-        switch (C33291.$SwitchMap$com$facebook$yoga$YogaEdge[yogaEdge.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$com$facebook$yoga$YogaEdge[yogaEdge.ordinal()]) {
             case 1:
                 return this.arr[i];
             case 2:

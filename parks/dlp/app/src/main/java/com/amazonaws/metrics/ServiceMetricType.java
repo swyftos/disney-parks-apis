@@ -1,6 +1,6 @@
 package com.amazonaws.metrics;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public interface ServiceMetricType extends MetricType {
     public static final String DOWNLOAD_BYTE_COUNT_NAME_SUFFIX = "DownloadByteCount";
     public static final String DOWNLOAD_THROUGHPUT_NAME_SUFFIX = "DownloadThroughput";

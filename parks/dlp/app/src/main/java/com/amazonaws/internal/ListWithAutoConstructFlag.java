@@ -3,7 +3,7 @@ package com.amazonaws.internal;
 import java.util.ArrayList;
 import java.util.Collection;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ListWithAutoConstructFlag<T> extends ArrayList<T> {
     private static final long serialVersionUID = 1;
     private boolean autoConstruct;

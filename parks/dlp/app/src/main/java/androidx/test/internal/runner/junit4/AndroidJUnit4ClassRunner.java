@@ -16,7 +16,7 @@ import org.junit.runners.model.FrameworkMethod;
 import org.junit.runners.model.InitializationError;
 import org.junit.runners.model.Statement;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class AndroidJUnit4ClassRunner extends BlockJUnit4ClassRunner {
     private final AndroidRunnerParams androidRunnerParams;
 
@@ -33,7 +33,6 @@ public class AndroidJUnit4ClassRunner extends BlockJUnit4ClassRunner {
         return new AndroidRunnerParams(InstrumentationRegistry.getInstrumentation(), InstrumentationRegistry.getArguments(), new RunnerArgs.Builder().fromBundle(InstrumentationRegistry.getInstrumentation(), InstrumentationRegistry.getArguments()).build().testTimeout, false);
     }
 
-    @Override // org.junit.runners.BlockJUnit4ClassRunner
     protected Statement methodInvoker(FrameworkMethod frameworkMethod, Object obj) {
         if (UiThreadStatement.shouldRunOnUiThread(frameworkMethod)) {
             return new UiThreadStatement(super.methodInvoker(frameworkMethod, obj), true);
@@ -41,19 +40,16 @@ public class AndroidJUnit4ClassRunner extends BlockJUnit4ClassRunner {
         return super.methodInvoker(frameworkMethod, obj);
     }
 
-    @Override // org.junit.runners.BlockJUnit4ClassRunner
     protected Statement withBefores(FrameworkMethod frameworkMethod, Object obj, Statement statement) {
-        List<FrameworkMethod> annotatedMethods = getTestClass().getAnnotatedMethods(Before.class);
+        List annotatedMethods = getTestClass().getAnnotatedMethods(Before.class);
         return annotatedMethods.isEmpty() ? statement : new RunBefores(frameworkMethod, statement, annotatedMethods, obj);
     }
 
-    @Override // org.junit.runners.BlockJUnit4ClassRunner
     protected Statement withAfters(FrameworkMethod frameworkMethod, Object obj, Statement statement) {
-        List<FrameworkMethod> annotatedMethods = getTestClass().getAnnotatedMethods(After.class);
+        List annotatedMethods = getTestClass().getAnnotatedMethods(After.class);
         return annotatedMethods.isEmpty() ? statement : new RunAfters(frameworkMethod, statement, annotatedMethods, obj);
     }
 
-    @Override // org.junit.runners.BlockJUnit4ClassRunner
     protected Statement withPotentialTimeout(FrameworkMethod frameworkMethod, Object obj, Statement statement) {
         long timeout = getTimeout((Test) frameworkMethod.getAnnotation(Test.class));
         if (timeout <= 0 && this.androidRunnerParams.getPerTestTimeout() > 0) {

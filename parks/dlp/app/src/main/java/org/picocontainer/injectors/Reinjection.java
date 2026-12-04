@@ -11,7 +11,7 @@ import org.picocontainer.Parameter;
 import org.picocontainer.PicoContainer;
 import org.picocontainer.behaviors.AbstractBehaviorFactory;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class Reinjection extends CompositeInjection {
     public Reinjection(InjectionFactory injectionFactory, final PicoContainer picoContainer) {
         super(new AbstractInjectionFactory() { // from class: org.picocontainer.injectors.Reinjection.1

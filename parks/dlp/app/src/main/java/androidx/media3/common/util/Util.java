@@ -37,9 +37,13 @@ import androidx.annotation.DoNotInline;
 import androidx.annotation.DrawableRes;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
+import androidx.appcompat.app.AppCompatDelegate;
 import androidx.autofill.HintConstants;
 import androidx.camera.video.AudioStats;
-import androidx.media3.common.C0740C;
+import androidx.constraintlayout.core.motion.utils.TypedValues;
+import androidx.core.location.LocationRequestCompat;
+import androidx.core.os.EnvironmentCompat;
+import androidx.media3.common.C;
 import androidx.media3.common.Format;
 import androidx.media3.common.MediaItem;
 import androidx.media3.common.MediaLibraryInfo;
@@ -49,21 +53,16 @@ import androidx.media3.common.PlaybackException;
 import androidx.media3.common.Player;
 import androidx.media3.common.audio.AudioProcessor;
 import androidx.media3.exoplayer.upstream.CmcdConfiguration;
-import androidx.media3.extractor.p007ts.PsExtractor;
-import androidx.media3.extractor.p007ts.TsExtractor;
-import androidx.recyclerview.widget.ItemTouchHelper;
-import ch.qos.logback.classic.spi.CallerData;
-import ch.qos.logback.core.CoreConstants;
-import ch.qos.logback.core.net.SyslogConstants;
-import com.contentsquare.android.api.Currencies;
-import com.facebook.imagepipeline.common.RotationOptions;
-import com.facebook.imageutils.JfifUtil;
+import androidx.media3.exoplayer.upstream.CmcdData;
+import androidx.media3.extractor.metadata.dvbsi.AppInfoTableDecoder;
+import androidx.media3.extractor.ts.PsExtractor;
+import androidx.media3.extractor.ts.TsExtractor;
 import com.google.common.base.Ascii;
 import com.google.common.base.Charsets;
 import com.google.common.collect.ImmutableList;
+import com.google.common.io.ByteStreams;
 import com.google.common.math.DoubleMath;
 import com.google.common.math.LongMath;
-import com.google.common.p036io.ByteStreams;
 import com.google.common.primitives.Ints;
 import com.google.common.primitives.UnsignedBytes;
 import com.google.common.util.concurrent.AsyncFunction;
@@ -71,8 +70,6 @@ import com.google.common.util.concurrent.Futures;
 import com.google.common.util.concurrent.ListenableFuture;
 import com.google.common.util.concurrent.MoreExecutors;
 import com.google.common.util.concurrent.SettableFuture;
-import com.google.mlkit.common.MlKitException;
-import com.microsoft.appcenter.crashes.utils.ErrorLogHelper;
 import java.io.ByteArrayOutputStream;
 import java.io.Closeable;
 import java.io.File;
@@ -107,17 +104,10 @@ import java.util.regex.Pattern;
 import java.util.zip.DataFormatException;
 import java.util.zip.GZIPOutputStream;
 import java.util.zip.Inflater;
-import okhttp3.internal.p166ws.WebSocketProtocol;
-import org.apache.commons.lang3.BooleanUtils;
-import org.apache.commons.lang3.time.TimeZones;
-import org.bouncycastle.asn1.cmc.BodyPartID;
-import org.bouncycastle.bcpg.PublicKeyAlgorithmTags;
-import org.bouncycastle.bcpg.SecretKeyPacket;
-import org.bouncycastle.math.Primes;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNull;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNullIf;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class Util {
     private static final int[] CRC16_BYTES_MSBF;
     private static final int[] CRC32_BYTES_MSBF;
@@ -345,7 +335,7 @@ public final class Util {
 
     @UnstableApi
     public static long msToUs(long j) {
-        return (j == C0740C.TIME_UNSET || j == Long.MIN_VALUE) ? j : j * 1000;
+        return (j == C.TIME_UNSET || j == Long.MIN_VALUE) ? j : j * 1000;
     }
 
     private static boolean shouldEscapeCharacter(char c) {
@@ -360,7 +350,7 @@ public final class Util {
 
     @UnstableApi
     public static long toUnsignedLong(int i) {
-        return ((long) i) & BodyPartID.bodyIdMax;
+        return ((long) i) & 4294967295L;
     }
 
     static {
@@ -383,7 +373,7 @@ public final class Util {
         isoLegacyTagReplacements = new String[]{"i-lux", "lb", "i-hak", "zh-hak", "i-navajo", "nv", "no-bok", "no-nob", "no-nyn", "no-nno", "zh-guoyu", "zh-cmn", "zh-hakka", "zh-hak", "zh-min-nan", "zh-nan", "zh-xiang", "zh-hsn"};
         CRC32_BYTES_MSBF = new int[]{0, 79764919, 159529838, 222504665, 319059676, 398814059, 445009330, 507990021, 638119352, 583659535, 797628118, 726387553, 890018660, 835552979, 1015980042, 944750013, 1276238704, 1221641927, 1167319070, 1095957929, 1595256236, 1540665371, 1452775106, 1381403509, 1780037320, 1859660671, 1671105958, 1733955601, 2031960084, 2111593891, 1889500026, 1952343757, -1742489888, -1662866601, -1851683442, -1788833735, -1960329156, -1880695413, -2103051438, -2040207643, -1104454824, -1159051537, -1213636554, -1284997759, -1389417084, -1444007885, -1532160278, -1603531939, -734892656, -789352409, -575645954, -646886583, -952755380, -1007220997, -827056094, -898286187, -231047128, -151282273, -71779514, -8804623, -515967244, -436212925, -390279782, -327299027, 881225847, 809987520, 1023691545, 969234094, 662832811, 591600412, 771767749, 717299826, 311336399, 374308984, 453813921, 533576470, 25881363, 88864420, 134795389, 214552010, 2023205639, 2086057648, 1897238633, 1976864222, 1804852699, 1867694188, 1645340341, 1724971778, 1587496639, 1516133128, 1461550545, 1406951526, 1302016099, 1230646740, 1142491917, 1087903418, -1398421865, -1469785312, -1524105735, -1578704818, -1079922613, -1151291908, -1239184603, -1293773166, -1968362705, -1905510760, -2094067647, -2014441994, -1716953613, -1654112188, -1876203875, -1796572374, -525066777, -462094256, -382327159, -302564546, -206542021, -143559028, -97365931, -17609246, -960696225, -1031934488, -817968335, -872425850, -709327229, -780559564, -600130067, -654598054, 1762451694, 1842216281, 1619975040, 1682949687, 2047383090, 2127137669, 1938468188, 2001449195, 1325665622, 1271206113, 1183200824, 1111960463, 1543535498, 1489069629, 1434599652, 1363369299, 622672798, 568075817, 748617968, 677256519, 907627842, 853037301, 1067152940, 995781531, 51762726, 131386257, 177728840, 240578815, 269590778, 349224269, 429104020, 491947555, -248556018, -168932423, -122852000, -60002089, -500490030, -420856475, -341238852, -278395381, -685261898, -739858943, -559578920, -630940305, -1004286614, -1058877219, -845023740, -916395085, -1119974018, -1174433591, -1262701040, -1333941337, -1371866206, -1426332139, -1481064244, -1552294533, -1690935098, -1611170447, -1833673816, -1770699233, -2009983462, -1930228819, -2119160460, -2056179517, 1569362073, 1498123566, 1409854455, 1355396672, 1317987909, 1246755826, 1192025387, 1137557660, 2072149281, 2135122070, 1912620623, 1992383480, 1753615357, 1816598090, 1627664531, 1707420964, 295390185, 358241886, 404320391, 483945776, 43990325, 106832002, 186451547, 266083308, 932423249, 861060070, 1041341759, 986742920, 613929101, 542559546, 756411363, 701822548, -978770311, -1050133554, -869589737, -924188512, -693284699, -764654318, -550540341, -605129092, -475935807, -413084042, -366743377, -287118056, -257573603, -194731862, -114850189, -35218492, -1984365303, -1921392450, -2143631769, -2063868976, -1698919467, -1635936670, -1824608069, -1744851700, -1347415887, -1418654458, -1506661409, -1561119128, -1129027987, -1200260134, -1254728445, -1309196108};
         CRC16_BYTES_MSBF = new int[]{0, 4129, 8258, 12387, 16516, 20645, 24774, 28903, 33032, 37161, 41290, 45419, 49548, 53677, 57806, 61935};
-        CRC8_BYTES_MSBF = new int[]{0, 7, 14, 9, 28, 27, 18, 21, 56, 63, 54, 49, 36, 35, 42, 45, SyslogConstants.LOG_ALERT, 119, WebSocketProtocol.PAYLOAD_SHORT, 121, 108, PublicKeyAlgorithmTags.EXPERIMENTAL_8, 98, 101, 72, 79, 70, 65, 84, 83, 90, 93, 224, 231, Currencies.FKP, 233, 252, 251, Currencies.FJD, 245, JfifUtil.MARKER_SOI, 223, Currencies.DOP, 209, 196, 195, MlKitException.CODE_SCANNER_CAMERA_PERMISSION_NOT_GRANTED, MlKitException.CODE_SCANNER_PIPELINE_INITIALIZATION_ERROR, 144, 151, 158, 153, 140, TsExtractor.TS_STREAM_TYPE_DTS_UHD, TsExtractor.TS_STREAM_TYPE_HDMV_DTS, 133, SyslogConstants.LOG_LOCAL5, 175, 166, 161, RotationOptions.ROTATE_180, 179, 186, PsExtractor.PRIVATE_STREAM_1, 199, 192, MlKitException.CODE_SCANNER_CANCELLED, MlKitException.CODE_SCANNER_PIPELINE_INFERENCE_ERROR, 219, 220, 213, 210, 255, 248, 241, 246, 227, 228, 237, 234, 183, SyslogConstants.LOG_LOCAL6, 185, 190, 171, TsExtractor.TS_STREAM_TYPE_AC4, 165, 162, 143, 136, TsExtractor.TS_STREAM_TYPE_AC3, TsExtractor.TS_STREAM_TYPE_SPLICE_INFO, 147, 148, 157, 154, 39, 32, 41, 46, 59, 60, 53, 50, 31, 24, 17, 22, 3, 4, 13, 10, 87, 80, 89, 94, 75, 76, 69, 66, 111, 104, 97, 102, 115, 116, ErrorLogHelper.MAX_PROPERTY_ITEM_LENGTH, 122, 137, 142, TsExtractor.TS_STREAM_TYPE_E_AC3, 128, 149, 146, 155, Currencies.CNY, 177, 182, Currencies.HRK, SyslogConstants.LOG_LOCAL7, 173, Currencies.COP, 163, 164, 249, SecretKeyPacket.USAGE_SHA1, 247, PsExtractor.VIDEO_STREAM_MASK, 229, 226, 235, 236, 193, 198, MlKitException.CODE_SCANNER_GOOGLE_PLAY_SERVICES_VERSION_TOO_OLD, 200, 221, JfifUtil.MARKER_SOS, Primes.SMALL_FACTOR_LIMIT, 212, 105, PublicKeyAlgorithmTags.EXPERIMENTAL_11, PublicKeyAlgorithmTags.EXPERIMENTAL_4, 96, 117, 114, 123, Currencies.CAD, 81, 86, 95, 88, 77, 74, 67, 68, 25, 30, 23, 16, 5, 2, 11, 12, 33, 38, 47, 40, 61, 58, 51, 52, 78, 73, 64, 71, 82, 85, 92, 91, 118, 113, SyslogConstants.LOG_CLOCK, 127, PublicKeyAlgorithmTags.EXPERIMENTAL_7, 109, 100, 99, 62, 57, 48, 55, 34, 37, 44, 43, 6, 1, 8, 15, 26, 29, 20, 19, Currencies.KMF, 169, 160, 167, 178, 181, 188, 187, 150, 145, 152, 159, TsExtractor.TS_STREAM_TYPE_DTS, 141, Currencies.CVE, 131, Currencies.SVC, JfifUtil.MARKER_EOI, 208, JfifUtil.MARKER_RST7, 194, 197, MlKitException.CODE_SCANNER_TASK_IN_PROGRESS, 203, Currencies.ETB, JfifUtil.MARKER_APP1, Currencies.ERN, 239, ItemTouchHelper.Callback.DEFAULT_SWIPE_ANIMATION_DURATION, 253, 244, 243};
+        CRC8_BYTES_MSBF = new int[]{0, 7, 14, 9, 28, 27, 18, 21, 56, 63, 54, 49, 36, 35, 42, 45, 112, 119, 126, 121, AppCompatDelegate.FEATURE_SUPPORT_ACTION_BAR, 107, 98, TypedValues.TYPE_TARGET, 72, 79, 70, 65, 84, 83, 90, 93, 224, 231, 238, 233, 252, 251, 242, 245, 216, 223, 214, 209, 196, 195, 202, 205, 144, 151, 158, 153, 140, TsExtractor.TS_STREAM_TYPE_DTS_UHD, TsExtractor.TS_STREAM_TYPE_HDMV_DTS, 133, 168, 175, 166, 161, 180, 179, 186, PsExtractor.PRIVATE_STREAM_1, 199, PsExtractor.AUDIO_STREAM, 201, 206, 219, 220, 213, 210, 255, 248, 241, 246, 227, 228, 237, 234, 183, 176, 185, 190, 171, TsExtractor.TS_STREAM_TYPE_AC4, 165, 162, 143, TsExtractor.TS_STREAM_TYPE_DTS_HD, TsExtractor.TS_STREAM_TYPE_AC3, TsExtractor.TS_STREAM_TYPE_SPLICE_INFO, 147, 148, 157, 154, 39, 32, 41, 46, 59, 60, 53, 50, 31, 24, 17, 22, 3, 4, 13, 10, 87, 80, 89, 94, 75, 76, 69, 66, 111, LocationRequestCompat.QUALITY_LOW_POWER, 97, LocationRequestCompat.QUALITY_BALANCED_POWER_ACCURACY, 115, AppInfoTableDecoder.APPLICATION_INFORMATION_TABLE_ID, 125, 122, 137, 142, TsExtractor.TS_STREAM_TYPE_E_AC3, 128, 149, 146, 155, 156, 177, 182, 191, 184, 173, 170, 163, 164, 249, 254, 247, PsExtractor.VIDEO_STREAM_MASK, 229, 226, 235, 236, 193, 198, 207, 200, 221, 218, 211, 212, 105, 110, 103, 96, 117, 114, 123, 124, 81, 86, 95, 88, 77, 74, 67, 68, 25, 30, 23, 16, 5, 2, 11, 12, 33, 38, 47, 40, 61, 58, 51, 52, 78, 73, 64, 71, 82, 85, 92, 91, 118, 113, 120, 127, 106, AppCompatDelegate.FEATURE_SUPPORT_ACTION_BAR_OVERLAY, 100, 99, 62, 57, 48, 55, 34, 37, 44, 43, 6, 1, 8, 15, 26, 29, 20, 19, 174, 169, 160, 167, 178, 181, TsExtractor.TS_PACKET_SIZE, 187, 150, 145, 152, 159, TsExtractor.TS_STREAM_TYPE_DTS, 141, 132, 131, 222, 217, 208, 215, 194, 197, 204, 203, 230, 225, 232, 239, 250, 253, 244, 243};
     }
 
     @UnstableApi
@@ -466,7 +456,7 @@ public final class Util {
                 }
                 ImmutableList<MediaItem.SubtitleConfiguration> immutableList = mediaItem.localConfiguration.subtitleConfigurations;
                 for (int i = 0; i < immutableList.size(); i++) {
-                    if (maybeRequestReadStoragePermission(activity, immutableList.get(i).uri)) {
+                    if (maybeRequestReadStoragePermission(activity, ((MediaItem.SubtitleConfiguration) immutableList.get(i)).uri)) {
                         return true;
                     }
                 }
@@ -537,7 +527,7 @@ public final class Util {
                     return false;
                 }
                 for (int i = 0; i < mediaItem.localConfiguration.subtitleConfigurations.size(); i++) {
-                    if (isTrafficRestricted(mediaItem.localConfiguration.subtitleConfigurations.get(i).uri)) {
+                    if (isTrafficRestricted(((MediaItem.SubtitleConfiguration) mediaItem.localConfiguration.subtitleConfigurations.get(i)).uri)) {
                         return false;
                     }
                 }
@@ -835,7 +825,7 @@ public final class Util {
             return null;
         }
         String strReplace = str.replace('_', '-');
-        if (!strReplace.isEmpty() && !strReplace.equals(C0740C.LANGUAGE_UNDETERMINED)) {
+        if (!strReplace.isEmpty() && !strReplace.equals(C.LANGUAGE_UNDETERMINED)) {
             str = strReplace;
         }
         String lowerCase = Ascii.toLowerCase(str);
@@ -848,7 +838,7 @@ public final class Util {
             lowerCase = str3 + lowerCase.substring(str2.length());
             str2 = str3;
         }
-        return (BooleanUtils.f3980NO.equals(str2) || "i".equals(str2) || "zh".equals(str2)) ? maybeReplaceLegacyLanguageTags(lowerCase) : lowerCase;
+        return ("no".equals(str2) || CmcdData.Factory.OBJECT_TYPE_INIT_SEGMENT.equals(str2) || "zh".equals(str2)) ? maybeReplaceLegacyLanguageTags(lowerCase) : lowerCase;
     }
 
     @UnstableApi
@@ -1106,7 +1096,7 @@ public final class Util {
 
     @UnstableApi
     public static long usToMs(long j) {
-        return (j == C0740C.TIME_UNSET || j == Long.MIN_VALUE) ? j : j / 1000;
+        return (j == C.TIME_UNSET || j == Long.MIN_VALUE) ? j : j / 1000;
     }
 
     @UnstableApi
@@ -1158,7 +1148,7 @@ public final class Util {
                 i *= -1;
             }
         }
-        GregorianCalendar gregorianCalendar = new GregorianCalendar(TimeZone.getTimeZone(TimeZones.GMT_ID));
+        GregorianCalendar gregorianCalendar = new GregorianCalendar(TimeZone.getTimeZone("GMT"));
         gregorianCalendar.clear();
         gregorianCalendar.set(Integer.parseInt(matcher.group(1)), Integer.parseInt(matcher.group(2)) - 1, Integer.parseInt(matcher.group(3)), Integer.parseInt(matcher.group(4)), Integer.parseInt(matcher.group(5)), Integer.parseInt(matcher.group(6)));
         if (!TextUtils.isEmpty(matcher.group(8))) {
@@ -1354,7 +1344,7 @@ public final class Util {
         StringBuilder sb = new StringBuilder(bArr.length * 2);
         for (int i = 0; i < bArr.length; i++) {
             sb.append(Character.forDigit((bArr[i] >> 4) & 15, 16));
-            sb.append(Character.forDigit(bArr[i] & Ascii.f3531SI, 16));
+            sb.append(Character.forDigit(bArr[i] & 15, 16));
         }
         return sb.toString();
     }
@@ -1365,7 +1355,7 @@ public final class Util {
         try {
             str2 = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionName;
         } catch (PackageManager.NameNotFoundException unused) {
-            str2 = CallerData.f188NA;
+            str2 = "?";
         }
         return str + "/" + str2 + " (Linux;Android " + Build.VERSION.RELEASE + ") " + MediaLibraryInfo.VERSION_SLASHY;
     }
@@ -1434,7 +1424,7 @@ public final class Util {
             case 3:
                 return 28;
             case 4:
-                return MlKitException.CODE_SCANNER_TASK_IN_PROGRESS;
+                return 204;
             case 5:
                 return 220;
             case 6:
@@ -1504,11 +1494,11 @@ public final class Util {
         lowerCase.hashCode();
         switch (lowerCase) {
             case "playready":
-                return C0740C.PLAYREADY_UUID;
+                return C.PLAYREADY_UUID;
             case "widevine":
-                return C0740C.WIDEVINE_UUID;
+                return C.WIDEVINE_UUID;
             case "clearkey":
-                return C0740C.CLEARKEY_UUID;
+                return C.CLEARKEY_UUID;
             default:
                 try {
                     return UUID.fromString(str);
@@ -1623,7 +1613,7 @@ public final class Util {
 
     @UnstableApi
     public static String getStringForTime(StringBuilder sb, Formatter formatter, long j) {
-        if (j == C0740C.TIME_UNSET) {
+        if (j == C.TIME_UNSET) {
             j = 0;
         }
         String str = j < 0 ? "-" : "";
@@ -1656,7 +1646,7 @@ public final class Util {
             int i4 = i + 1;
             char cCharAt = str.charAt(i);
             if (shouldEscapeCharacter(cCharAt)) {
-                sb.append(CoreConstants.PERCENT_CHAR);
+                sb.append('%');
                 sb.append(Integer.toHexString(cCharAt));
                 i2--;
             } else {
@@ -1917,7 +1907,7 @@ public final class Util {
                     }
                 } catch (NumberFormatException unused) {
                 }
-                Log.m226e("Util", "Invalid display size: " + systemProperty);
+                Log.e("Util", "Invalid display size: " + systemProperty);
             }
             if ("Sony".equals(MANUFACTURER) && MODEL.startsWith("BRAVIA") && context.getPackageManager().hasSystemFeature("com.sony.dtv.hardware.panel.qfhd")) {
                 return new Point(3840, 2160);
@@ -1938,7 +1928,7 @@ public final class Util {
             case -2:
                 return "none";
             case -1:
-                return "unknown";
+                return EnvironmentCompat.MEDIA_UNKNOWN;
             case 0:
                 return "default";
             case 1:
@@ -1946,7 +1936,7 @@ public final class Util {
             case 2:
                 return MimeTypes.BASE_TYPE_VIDEO;
             case 3:
-                return "text";
+                return MimeTypes.BASE_TYPE_TEXT;
             case 4:
                 return MimeTypes.BASE_TYPE_IMAGE;
             case 5:
@@ -1955,7 +1945,7 @@ public final class Util {
                 return "camera motion";
             default:
                 if (i < 10000) {
-                    return CallerData.f188NA;
+                    return "?";
                 }
                 return "custom (" + i + ")";
         }
@@ -2048,7 +2038,7 @@ public final class Util {
 
     @UnstableApi
     public static long getNowUnixTimeMs(long j) {
-        if (j == C0740C.TIME_UNSET) {
+        if (j == C.TIME_UNSET) {
             return System.currentTimeMillis();
         }
         return j + android.os.SystemClock.elapsedRealtime();
@@ -2230,7 +2220,7 @@ public final class Util {
             Class<?> cls = Class.forName("android.os.SystemProperties");
             return (String) cls.getMethod("get", String.class).invoke(cls, str);
         } catch (Exception e) {
-            Log.m227e("Util", "Failed to read system property " + str, e);
+            Log.e("Util", "Failed to read system property " + str, e);
             return null;
         }
     }
@@ -2327,7 +2317,7 @@ public final class Util {
             try {
                 service.startForeground(i, notification, i2);
             } catch (RuntimeException e) {
-                Log.m226e("Util", "The service must be declared with a foregroundServiceType that includes " + str);
+                Log.e("Util", "The service must be declared with a foregroundServiceType that includes " + str);
                 throw e;
             }
         }

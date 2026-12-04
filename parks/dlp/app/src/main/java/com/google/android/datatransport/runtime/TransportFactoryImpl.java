@@ -6,7 +6,7 @@ import com.google.android.datatransport.Transport;
 import com.google.android.datatransport.TransportFactory;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class TransportFactoryImpl implements TransportFactory {
     private final Set supportedPayloadEncodings;
     private final TransportContext transportContext;
@@ -20,7 +20,7 @@ final class TransportFactoryImpl implements TransportFactory {
 
     @Override // com.google.android.datatransport.TransportFactory
     public Transport getTransport(String str, Class cls, Transformer transformer) {
-        return getTransport(str, cls, Encoding.m1428of("proto"), transformer);
+        return getTransport(str, cls, Encoding.of("proto"), transformer);
     }
 
     @Override // com.google.android.datatransport.TransportFactory

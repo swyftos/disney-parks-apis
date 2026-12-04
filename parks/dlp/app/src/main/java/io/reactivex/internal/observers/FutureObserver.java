@@ -1,6 +1,6 @@
 package io.reactivex.internal.observers;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import io.reactivex.Observer;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.disposables.DisposableHelper;
@@ -16,7 +16,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class FutureObserver<T> extends CountDownLatch implements Observer<T>, Future<T>, Disposable {
     Throwable error;
     final AtomicReference upstream;
@@ -40,7 +40,7 @@ public final class FutureObserver<T> extends CountDownLatch implements Observer<
             if (disposable == this || disposable == (disposableHelper = DisposableHelper.DISPOSED)) {
                 return false;
             }
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.upstream, disposable, disposableHelper));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.upstream, disposable, disposableHelper));
         if (disposable != null) {
             disposable.dispose();
         }
@@ -118,7 +118,7 @@ public final class FutureObserver<T> extends CountDownLatch implements Observer<
                     RxJavaPlugins.onError(th);
                     return;
                 }
-            } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.upstream, disposable, this));
+            } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.upstream, disposable, this));
             countDown();
             return;
         }
@@ -137,7 +137,7 @@ public final class FutureObserver<T> extends CountDownLatch implements Observer<
             if (disposable == this || disposable == DisposableHelper.DISPOSED) {
                 return;
             }
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.upstream, disposable, this));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.upstream, disposable, this));
         countDown();
     }
 

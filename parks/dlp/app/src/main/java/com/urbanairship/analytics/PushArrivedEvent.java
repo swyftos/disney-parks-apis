@@ -5,14 +5,13 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
 import androidx.core.app.NotificationManagerCompat;
-import com.disney.p026id.android.tracker.OneIDTrackerEvent;
 import com.urbanairship.UAirship;
 import com.urbanairship.json.JsonMap;
 import com.urbanairship.push.PushMessage;
 import com.urbanairship.push.notifications.NotificationChannelCompat;
 import com.urbanairship.util.UAStringUtil;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class PushArrivedEvent extends Event {
     private final PushMessage message;
@@ -72,7 +71,7 @@ public class PushArrivedEvent extends Event {
     @NonNull
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
     public final JsonMap getEventData(@NonNull ConversionData conversionData) {
-        JsonMap.Builder builderPut = JsonMap.newBuilder().put("push_id", !UAStringUtil.isEmpty(this.message.getSendId()) ? this.message.getSendId() : "MISSING_SEND_ID").put("metadata", this.message.getMetadata()).put(OneIDTrackerEvent.EVENT_PARAM_CONNECTION_TYPE, getConnectionType()).put("connection_subtype", getConnectionSubType()).put("carrier", getCarrier());
+        JsonMap.Builder builderPut = JsonMap.newBuilder().put("push_id", !UAStringUtil.isEmpty(this.message.getSendId()) ? this.message.getSendId() : "MISSING_SEND_ID").put("metadata", this.message.getMetadata()).put("connection_type", getConnectionType()).put("connection_subtype", getConnectionSubType()).put("carrier", getCarrier());
         if (this.notificationChannel != null) {
             addNotificationChannelData(builderPut);
         }

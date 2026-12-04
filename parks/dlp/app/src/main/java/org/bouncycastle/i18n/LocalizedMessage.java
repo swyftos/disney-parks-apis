@@ -1,6 +1,5 @@
 package org.bouncycastle.i18n;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import java.io.UnsupportedEncodingException;
 import java.nio.charset.Charset;
 import java.text.DateFormat;
@@ -10,21 +9,21 @@ import java.util.Locale;
 import java.util.MissingResourceException;
 import java.util.ResourceBundle;
 import java.util.TimeZone;
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
+import org.apache.commons.lang3.StringUtils;
 import org.bouncycastle.i18n.filter.Filter;
 import org.bouncycastle.i18n.filter.TrustedInput;
 import org.bouncycastle.i18n.filter.UntrustedInput;
 import org.bouncycastle.i18n.filter.UntrustedUrlInput;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class LocalizedMessage {
     public static final String DEFAULT_ENCODING = "ISO-8859-1";
     protected FilteredArguments arguments;
     protected String encoding;
     protected FilteredArguments extraArgs;
     protected Filter filter;
-
-    /* JADX INFO: renamed from: id */
-    protected final String f4616id;
+    protected final String id;
     protected ClassLoader loader;
     protected final String resource;
 
@@ -74,7 +73,7 @@ public class LocalizedMessage {
             Filter filter = this.filter;
             if (filter != null) {
                 if (obj == null) {
-                    obj = "null";
+                    obj = AbstractJsonLexerKt.NULL;
                 }
                 if (i != 0) {
                     if (i == 1) {
@@ -142,7 +141,7 @@ public class LocalizedMessage {
         if (str == null || str2 == null) {
             throw null;
         }
-        this.f4616id = str2;
+        this.id = str2;
         this.resource = str;
         this.arguments = new FilteredArguments(this);
     }
@@ -155,7 +154,7 @@ public class LocalizedMessage {
         if (str == null || str2 == null) {
             throw null;
         }
-        this.f4616id = str2;
+        this.id = str2;
         this.resource = str;
         this.arguments = new FilteredArguments(this);
         if (Charset.isSupported(str3)) {
@@ -173,7 +172,7 @@ public class LocalizedMessage {
         if (str == null || str2 == null || objArr == null) {
             throw null;
         }
-        this.f4616id = str2;
+        this.id = str2;
         this.resource = str;
         this.arguments = new FilteredArguments(objArr);
         if (Charset.isSupported(str3)) {
@@ -191,7 +190,7 @@ public class LocalizedMessage {
         if (str == null || str2 == null || objArr == null) {
             throw null;
         }
-        this.f4616id = str2;
+        this.id = str2;
         this.resource = str;
         this.arguments = new FilteredArguments(objArr);
     }
@@ -208,7 +207,7 @@ public class LocalizedMessage {
     }
 
     protected String formatWithTimeZone(String str, Object[] objArr, Locale locale, TimeZone timeZone) {
-        MessageFormat messageFormat = new MessageFormat(" ");
+        MessageFormat messageFormat = new MessageFormat(StringUtils.SPACE);
         messageFormat.setLocale(locale);
         messageFormat.applyPattern(str);
         if (!timeZone.equals(TimeZone.getDefault())) {
@@ -234,9 +233,9 @@ public class LocalizedMessage {
     }
 
     public String getEntry(String str, Locale locale, TimeZone timeZone) throws MissingEntryException {
-        String str2 = this.f4616id;
+        String str2 = this.id;
         if (str != null) {
-            str2 = str2 + InstructionFileId.DOT + str;
+            str2 = str2 + "." + str;
         }
         String str3 = str2;
         try {
@@ -252,7 +251,7 @@ public class LocalizedMessage {
         } catch (UnsupportedEncodingException e) {
             throw new RuntimeException(e);
         } catch (MissingResourceException unused) {
-            String str4 = "Can't find entry " + str3 + " in resource file " + this.resource + InstructionFileId.DOT;
+            String str4 = "Can't find entry " + str3 + " in resource file " + this.resource + ".";
             String str5 = this.resource;
             ClassLoader classLoader2 = this.loader;
             throw new MissingEntryException(str4, str5, str3, locale, classLoader2 != null ? classLoader2 : getClassLoader());
@@ -272,7 +271,7 @@ public class LocalizedMessage {
     }
 
     public String getId() {
-        return this.f4616id;
+        return this.id;
     }
 
     public String getResource() {
@@ -311,7 +310,7 @@ public class LocalizedMessage {
         stringBuffer.append("Resource: \"");
         stringBuffer.append(this.resource);
         stringBuffer.append("\" Id: \"");
-        stringBuffer.append(this.f4616id);
+        stringBuffer.append(this.id);
         stringBuffer.append("\"");
         stringBuffer.append(" Arguments: ");
         stringBuffer.append(this.arguments.getArguments().length);

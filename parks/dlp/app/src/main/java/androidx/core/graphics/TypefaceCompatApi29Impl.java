@@ -12,13 +12,14 @@ import android.os.ParcelFileDescriptor;
 import android.util.Log;
 import androidx.annotation.RequiresApi;
 import androidx.annotation.RestrictTo;
+import androidx.constraintlayout.core.motion.utils.TypedValues;
 import androidx.core.content.res.FontResourcesParserCompat;
 import androidx.core.provider.FontsContractCompat;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @RequiresApi(29)
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class TypefaceCompatApi29Impl extends TypefaceCompatBaseImpl {
@@ -27,7 +28,7 @@ public class TypefaceCompatApi29Impl extends TypefaceCompatBaseImpl {
     }
 
     private Font findBaseFont(FontFamily fontFamily, int i) {
-        FontStyle fontStyle = new FontStyle((i & 1) != 0 ? 700 : 400, (i & 2) != 0 ? 1 : 0);
+        FontStyle fontStyle = new FontStyle((i & 1) != 0 ? TypedValues.TransitionType.TYPE_DURATION : 400, (i & 2) != 0 ? 1 : 0);
         Font font = fontFamily.getFont(0);
         int matchScore = getMatchScore(fontStyle, font.getStyle());
         for (int i2 = 1; i2 < fontFamily.getSize(); i2++) {

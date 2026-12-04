@@ -13,7 +13,7 @@ import java.security.cert.CertificateNotYetValidException;
 import java.security.cert.X509Extension;
 import java.util.Date;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface X509AttributeCertificate extends X509Extension {
     void checkValidity() throws CertificateNotYetValidException, CertificateExpiredException;
 

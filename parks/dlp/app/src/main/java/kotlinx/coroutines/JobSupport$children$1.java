@@ -6,7 +6,7 @@ import kotlin.coroutines.jvm.internal.RestrictedSuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlin.sequences.SequenceScope;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class JobSupport$children$1 extends RestrictedSuspendLambda implements Function2 {
     private /* synthetic */ Object L$0;
     Object L$1;
@@ -20,16 +20,14 @@ final class JobSupport$children$1 extends RestrictedSuspendLambda implements Fun
         this.this$0 = jobSupport;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Continuation create(Object obj, Continuation continuation) {
         JobSupport$children$1 jobSupport$children$1 = new JobSupport$children$1(this.this$0, continuation);
         jobSupport$children$1.L$0 = obj;
         return jobSupport$children$1;
     }
 
-    @Override // kotlin.jvm.functions.Function2
     public final Object invoke(SequenceScope sequenceScope, Continuation continuation) {
-        return ((JobSupport$children$1) create(sequenceScope, continuation)).invokeSuspend(Unit.INSTANCE);
+        return create(sequenceScope, continuation).invokeSuspend(Unit.INSTANCE);
     }
 
     /* JADX WARN: Code duplicated, block: B:22:0x0069  */
@@ -43,7 +41,6 @@ final class JobSupport$children$1 extends RestrictedSuspendLambda implements Fun
         	at jadx.core.utils.ErrorsCounter.error(ErrorsCounter.java:31)
         	at jadx.core.dex.attributes.nodes.NotificationAttrNode.addError(NotificationAttrNode.java:19)
         */
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final java.lang.Object invokeSuspend(java.lang.Object r7) {
         /*
             r6 = this;

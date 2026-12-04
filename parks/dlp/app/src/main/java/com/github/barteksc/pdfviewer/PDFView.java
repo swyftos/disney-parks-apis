@@ -18,7 +18,6 @@ import android.util.AttributeSet;
 import android.util.Log;
 import android.util.SizeF;
 import android.widget.RelativeLayout;
-import androidx.core.internal.view.SupportMenu;
 import com.github.barteksc.pdfviewer.exception.PageRenderingException;
 import com.github.barteksc.pdfviewer.link.DefaultLinkHandler;
 import com.github.barteksc.pdfviewer.link.LinkHandler;
@@ -57,7 +56,7 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class PDFView extends RelativeLayout {
     public static final float DEFAULT_MAX_SCALE = 3.0f;
     public static final float DEFAULT_MID_SCALE = 1.75f;
@@ -512,7 +511,7 @@ public class PDFView extends RelativeLayout {
         }
         canvas.drawBitmap(renderedBitmap, rect, rectF, this.paint);
         if (Constants.DEBUG_MODE) {
-            this.debugPaint.setColor(pagePart.getPage() % 2 == 0 ? SupportMenu.CATEGORY_MASK : -16776961);
+            this.debugPaint.setColor(pagePart.getPage() % 2 == 0 ? -65536 : -16776961);
             canvas.drawRect(rectF, this.debugPaint);
         }
         canvas.translate(-pageOffset, -currentScale);

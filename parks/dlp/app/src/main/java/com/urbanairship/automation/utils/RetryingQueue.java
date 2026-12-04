@@ -1,11 +1,8 @@
 package com.urbanairship.automation.utils;
 
-import androidx.exifinterface.media.ExifInterface;
 import ch.qos.logback.core.CoreConstants;
-import com.google.firebase.messaging.Constants;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
+import ch.qos.logback.core.joran.action.Action;
 import com.urbanairship.UALog;
-import com.urbanairship.json.matchers.ExactValueMatcher;
 import com.urbanairship.remoteconfig.RetryingQueueConfig;
 import com.urbanairship.util.TaskSleeper;
 import java.util.Set;
@@ -39,8 +36,8 @@ import kotlinx.coroutines.flow.StateFlowKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000j\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\b\u0000\u0018\u0000 02\u00020\u0001:\u0003012B\u001d\b\u0016\u0012\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006B7\u0012\b\b\u0002\u0010\u0007\u001a\u00020\b\u0012\b\b\u0002\u0010\t\u001a\u00020\b\u0012\b\b\u0002\u0010\n\u001a\u00020\u000b\u0012\b\b\u0002\u0010\f\u001a\u00020\u000b\u0012\b\b\u0002\u0010\r\u001a\u00020\u0005¢\u0006\u0002\u0010\u000eJ&\u0010\u0019\u001a\u00020\u00152\u0006\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u001d2\u0006\u0010\u001e\u001a\u00020\bH\u0082@¢\u0006\u0002\u0010\u001fJ*\u0010 \u001a\u00020!2\u0012\u0010\"\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00150\u00140#2\u0006\u0010$\u001a\u00020\u0015H\u0082@¢\u0006\u0002\u0010%J$\u0010&\u001a\u00020!2\u0006\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u001d2\n\b\u0002\u0010$\u001a\u0004\u0018\u00010\u0015H\u0002JP\u0010'\u001a\u0002H(\"\u0004\b\u0000\u0010(2\u0006\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u001d2\u0006\u0010\u001e\u001a\u00020\b2\"\u0010)\u001a\u001e\b\u0001\u0012\u0010\u0012\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u0002H(0,0+\u0012\u0006\u0012\u0004\u0018\u00010\u00010*H\u0082@¢\u0006\u0002\u0010-JJ\u0010.\u001a\u0002H(\"\u0004\b\u0000\u0010(2\u0006\u0010\u001c\u001a\u00020\u001d2\b\b\u0002\u0010\u001e\u001a\u00020\b2\"\u0010)\u001a\u001e\b\u0001\u0012\u0010\u0012\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u0002H(0,0+\u0012\u0006\u0012\u0004\u0018\u00010\u00010*H\u0086@¢\u0006\u0002\u0010/R\u0016\u0010\n\u001a\u00020\u000bX\u0082\u0004ø\u0001\u0000ø\u0001\u0001¢\u0006\u0004\n\u0002\u0010\u000fR\u0016\u0010\f\u001a\u00020\u000bX\u0082\u0004ø\u0001\u0000ø\u0001\u0001¢\u0006\u0004\n\u0002\u0010\u000fR\u000e\u0010\u0007\u001a\u00020\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010\u0012\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00150\u00140\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u0016\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00150\u00140\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u0017\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00150\u00140\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u0018\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00150\u00140\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000\u0082\u0002\u000b\n\u0005\b¡\u001e0\u0001\n\u0002\b!¨\u00063"}, m1836d2 = {"Lcom/urbanairship/automation/utils/RetryingQueue;", "", "config", "Lcom/urbanairship/remoteconfig/RetryingQueueConfig;", "sleeper", "Lcom/urbanairship/util/TaskSleeper;", "(Lcom/urbanairship/remoteconfig/RetryingQueueConfig;Lcom/urbanairship/util/TaskSleeper;)V", "maxConcurrentOperations", "", "maxPendingResults", "initialBackOff", "Lkotlin/time/Duration;", "maxBackOff", "taskSleeper", "(IIJJLcom/urbanairship/util/TaskSleeper;Lkotlin/jvm/internal/DefaultConstructorMarker;)V", "J", "nextTaskNumber", "Ljava/util/concurrent/atomic/AtomicLong;", "pendingResultTasks", "Lkotlinx/coroutines/flow/MutableStateFlow;", "", "Lcom/urbanairship/automation/utils/RetryingQueue$PriorityTaskId;", "pendingStartTasks", "performingTasks", "startedTasks", "awaitTaskId", "scope", "Lkotlinx/coroutines/CoroutineScope;", "name", "", Constants.FirelogAnalytics.PARAM_PRIORITY, "(Lkotlinx/coroutines/CoroutineScope;Ljava/lang/String;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;", "awaitTasksTurn", "", "tasks", "Lkotlinx/coroutines/flow/StateFlow;", "priorityTaskId", "(Lkotlinx/coroutines/flow/StateFlow;Lcom/urbanairship/automation/utils/RetryingQueue$PriorityTaskId;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "checkCancelled", "doTask", ExifInterface.GPS_DIRECTION_TRUE, "operation", "Lkotlin/Function1;", "Lkotlin/coroutines/Continuation;", "Lcom/urbanairship/automation/utils/RetryingQueue$Result;", "(Lkotlinx/coroutines/CoroutineScope;Ljava/lang/String;ILkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "run", "(Ljava/lang/String;ILkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "Companion", "PriorityTaskId", "Result", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@Metadata(d1 = {"\u0000j\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\"\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\b\u0000\u0018\u0000 02\u00020\u0001:\u0003012B\u001d\b\u0016\u0012\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006B7\u0012\b\b\u0002\u0010\u0007\u001a\u00020\b\u0012\b\b\u0002\u0010\t\u001a\u00020\b\u0012\b\b\u0002\u0010\n\u001a\u00020\u000b\u0012\b\b\u0002\u0010\f\u001a\u00020\u000b\u0012\b\b\u0002\u0010\r\u001a\u00020\u0005¢\u0006\u0002\u0010\u000eJ&\u0010\u0019\u001a\u00020\u00152\u0006\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u001d2\u0006\u0010\u001e\u001a\u00020\bH\u0082@¢\u0006\u0002\u0010\u001fJ*\u0010 \u001a\u00020!2\u0012\u0010\"\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00150\u00140#2\u0006\u0010$\u001a\u00020\u0015H\u0082@¢\u0006\u0002\u0010%J$\u0010&\u001a\u00020!2\u0006\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u001d2\n\b\u0002\u0010$\u001a\u0004\u0018\u00010\u0015H\u0002JP\u0010'\u001a\u0002H(\"\u0004\b\u0000\u0010(2\u0006\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u001d2\u0006\u0010\u001e\u001a\u00020\b2\"\u0010)\u001a\u001e\b\u0001\u0012\u0010\u0012\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u0002H(0,0+\u0012\u0006\u0012\u0004\u0018\u00010\u00010*H\u0082@¢\u0006\u0002\u0010-JJ\u0010.\u001a\u0002H(\"\u0004\b\u0000\u0010(2\u0006\u0010\u001c\u001a\u00020\u001d2\b\b\u0002\u0010\u001e\u001a\u00020\b2\"\u0010)\u001a\u001e\b\u0001\u0012\u0010\u0012\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u0002H(0,0+\u0012\u0006\u0012\u0004\u0018\u00010\u00010*H\u0086@¢\u0006\u0002\u0010/R\u0016\u0010\n\u001a\u00020\u000bX\u0082\u0004ø\u0001\u0000ø\u0001\u0001¢\u0006\u0004\n\u0002\u0010\u000fR\u0016\u0010\f\u001a\u00020\u000bX\u0082\u0004ø\u0001\u0000ø\u0001\u0001¢\u0006\u0004\n\u0002\u0010\u000fR\u000e\u0010\u0007\u001a\u00020\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010\u0012\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00150\u00140\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u0016\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00150\u00140\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u0017\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00150\u00140\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u0018\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00150\u00140\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000\u0082\u0002\u000b\n\u0005\b¡\u001e0\u0001\n\u0002\b!¨\u00063"}, d2 = {"Lcom/urbanairship/automation/utils/RetryingQueue;", "", "config", "Lcom/urbanairship/remoteconfig/RetryingQueueConfig;", "sleeper", "Lcom/urbanairship/util/TaskSleeper;", "(Lcom/urbanairship/remoteconfig/RetryingQueueConfig;Lcom/urbanairship/util/TaskSleeper;)V", "maxConcurrentOperations", "", "maxPendingResults", "initialBackOff", "Lkotlin/time/Duration;", "maxBackOff", "taskSleeper", "(IIJJLcom/urbanairship/util/TaskSleeper;Lkotlin/jvm/internal/DefaultConstructorMarker;)V", "J", "nextTaskNumber", "Ljava/util/concurrent/atomic/AtomicLong;", "pendingResultTasks", "Lkotlinx/coroutines/flow/MutableStateFlow;", "", "Lcom/urbanairship/automation/utils/RetryingQueue$PriorityTaskId;", "pendingStartTasks", "performingTasks", "startedTasks", "awaitTaskId", Action.SCOPE_ATTRIBUTE, "Lkotlinx/coroutines/CoroutineScope;", "name", "", "priority", "(Lkotlinx/coroutines/CoroutineScope;Ljava/lang/String;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;", "awaitTasksTurn", "", "tasks", "Lkotlinx/coroutines/flow/StateFlow;", "priorityTaskId", "(Lkotlinx/coroutines/flow/StateFlow;Lcom/urbanairship/automation/utils/RetryingQueue$PriorityTaskId;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "checkCancelled", "doTask", "T", "operation", "Lkotlin/Function1;", "Lkotlin/coroutines/Continuation;", "Lcom/urbanairship/automation/utils/RetryingQueue$Result;", "(Lkotlinx/coroutines/CoroutineScope;Ljava/lang/String;ILkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "run", "(Ljava/lang/String;ILkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "Companion", "PriorityTaskId", "Result", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nRetryingQueue.kt\nKotlin\n*S Kotlin\n*F\n+ 1 RetryingQueue.kt\ncom/urbanairship/automation/utils/RetryingQueue\n+ 2 StateFlow.kt\nkotlinx/coroutines/flow/StateFlowKt\n*L\n1#1,206:1\n226#2,5:207\n226#2,5:212\n226#2,5:217\n226#2,5:222\n226#2,5:227\n226#2,5:232\n226#2,5:237\n226#2,5:242\n226#2,5:247\n226#2,5:252\n226#2,5:257\n226#2,5:262\n226#2,5:267\n*S KotlinDebug\n*F\n+ 1 RetryingQueue.kt\ncom/urbanairship/automation/utils/RetryingQueue\n*L\n88#1:207,5\n107#1:212,5\n108#1:217,5\n109#1:222,5\n118#1:227,5\n119#1:232,5\n120#1:237,5\n121#1:242,5\n149#1:247,5\n155#1:252,5\n177#1:257,5\n182#1:262,5\n185#1:267,5\n*E\n"})
 public final class RetryingQueue {
     private static final Companion Companion = new Companion(null);
@@ -55,8 +52,8 @@ public final class RetryingQueue {
     private final MutableStateFlow startedTasks;
     private final TaskSleeper taskSleeper;
 
-    /* JADX INFO: renamed from: com.urbanairship.automation.utils.RetryingQueue$awaitTaskId$1 */
-    static final class C51441 extends ContinuationImpl {
+    /* JADX INFO: renamed from: com.urbanairship.automation.utils.RetryingQueue$awaitTaskId$1, reason: invalid class name */
+    static final class AnonymousClass1 extends ContinuationImpl {
         Object L$0;
         Object L$1;
         Object L$2;
@@ -64,11 +61,10 @@ public final class RetryingQueue {
         int label;
         /* synthetic */ Object result;
 
-        C51441(Continuation continuation) {
+        AnonymousClass1(Continuation continuation) {
             super(continuation);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             this.result = obj;
             this.label |= Integer.MIN_VALUE;
@@ -76,8 +72,8 @@ public final class RetryingQueue {
         }
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.automation.utils.RetryingQueue$doTask$1 */
-    static final class C51491 extends ContinuationImpl {
+    /* JADX INFO: renamed from: com.urbanairship.automation.utils.RetryingQueue$doTask$1, reason: invalid class name and case insensitive filesystem */
+    static final class C04291 extends ContinuationImpl {
         int I$0;
         long J$0;
         Object L$0;
@@ -88,11 +84,10 @@ public final class RetryingQueue {
         int label;
         /* synthetic */ Object result;
 
-        C51491(Continuation continuation) {
+        C04291(Continuation continuation) {
             super(continuation);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             this.result = obj;
             this.label |= Integer.MIN_VALUE;
@@ -117,10 +112,10 @@ public final class RetryingQueue {
         if (i2 < 0) {
             throw new IllegalArgumentException("Failed requirement.");
         }
-        if (!Duration.m5805isPositiveimpl(j)) {
+        if (!Duration.isPositive-impl(j)) {
             throw new IllegalArgumentException("Failed requirement.");
         }
-        if (!Duration.m5805isPositiveimpl(j2)) {
+        if (!Duration.isPositive-impl(j2)) {
             throw new IllegalArgumentException("Failed requirement.");
         }
         this.nextTaskNumber = new AtomicLong(0L);
@@ -137,46 +132,46 @@ public final class RetryingQueue {
         int i4 = (i3 & 1) != 0 ? 3 : i;
         int i5 = (i3 & 2) == 0 ? i2 : 2;
         if ((i3 & 4) != 0) {
-            Duration.Companion companion = Duration.INSTANCE;
+            Duration.Companion companion = Duration.Companion;
             duration = DurationKt.toDuration(15, DurationUnit.SECONDS);
         } else {
             duration = j;
         }
         if ((i3 & 8) != 0) {
-            Duration.Companion companion2 = Duration.INSTANCE;
+            Duration.Companion companion2 = Duration.Companion;
             duration2 = DurationKt.toDuration(60, DurationUnit.SECONDS);
         } else {
             duration2 = j2;
         }
-        this(i4, i5, duration, duration2, (i3 & 16) != 0 ? TaskSleeper.INSTANCE.getDefault() : taskSleeper, null);
+        this(i4, i5, duration, duration2, (i3 & 16) != 0 ? TaskSleeper.Companion.getDefault() : taskSleeper, null);
     }
 
     public /* synthetic */ RetryingQueue(RetryingQueueConfig retryingQueueConfig, TaskSleeper taskSleeper, int i, DefaultConstructorMarker defaultConstructorMarker) {
-        this((i & 1) != 0 ? null : retryingQueueConfig, (i & 2) != 0 ? TaskSleeper.INSTANCE.getDefault() : taskSleeper);
+        this((i & 1) != 0 ? null : retryingQueueConfig, (i & 2) != 0 ? TaskSleeper.Companion.getDefault() : taskSleeper);
     }
 
     /* JADX WARN: Illegal instructions before constructor call */
-    public RetryingQueue(@Nullable RetryingQueueConfig retryingQueueConfig, @NotNull TaskSleeper sleeper) {
+    public RetryingQueue(@Nullable RetryingQueueConfig retryingQueueConfig, @NotNull TaskSleeper taskSleeper) {
         Number maxBackOff;
         Number initialBackoff;
         Integer maxPendingResults;
         Integer maxConcurrentOperations;
-        Intrinsics.checkNotNullParameter(sleeper, "sleeper");
+        Intrinsics.checkNotNullParameter(taskSleeper, "sleeper");
         int iIntValue = (retryingQueueConfig == null || (maxConcurrentOperations = retryingQueueConfig.getMaxConcurrentOperations()) == null) ? 3 : maxConcurrentOperations.intValue();
         int iIntValue2 = (retryingQueueConfig == null || (maxPendingResults = retryingQueueConfig.getMaxPendingResults()) == null) ? 2 : maxPendingResults.intValue();
-        Duration.Companion companion = Duration.INSTANCE;
+        Duration.Companion companion = Duration.Companion;
         int iIntValue3 = ((retryingQueueConfig == null || (initialBackoff = retryingQueueConfig.getInitialBackoff()) == null) ? 15 : initialBackoff).intValue();
         DurationUnit durationUnit = DurationUnit.SECONDS;
-        this(iIntValue, iIntValue2, DurationKt.toDuration(iIntValue3, durationUnit), DurationKt.toDuration(((retryingQueueConfig == null || (maxBackOff = retryingQueueConfig.getMaxBackOff()) == null) ? 60 : maxBackOff).intValue(), durationUnit), sleeper, null);
+        this(iIntValue, iIntValue2, DurationKt.toDuration(iIntValue3, durationUnit), DurationKt.toDuration(((retryingQueueConfig == null || (maxBackOff = retryingQueueConfig.getMaxBackOff()) == null) ? 60 : maxBackOff).intValue(), durationUnit), taskSleeper, null);
     }
 
-    @Metadata(m1835d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b6\u0018\u0000*\u0004\b\u0000\u0010\u00012\u00020\u0002:\u0002\u0004\u0005B\u0007\b\u0004¢\u0006\u0002\u0010\u0003\u0082\u0001\u0002\u0006\u0007¨\u0006\b"}, m1836d2 = {"Lcom/urbanairship/automation/utils/RetryingQueue$Result;", ExifInterface.GPS_DIRECTION_TRUE, "", "()V", "Retry", "Success", "Lcom/urbanairship/automation/utils/RetryingQueue$Result$Retry;", "Lcom/urbanairship/automation/utils/RetryingQueue$Result$Success;", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b6\u0018\u0000*\u0004\b\u0000\u0010\u00012\u00020\u0002:\u0002\u0004\u0005B\u0007\b\u0004¢\u0006\u0002\u0010\u0003\u0082\u0001\u0002\u0006\u0007¨\u0006\b"}, d2 = {"Lcom/urbanairship/automation/utils/RetryingQueue$Result;", "T", "", "()V", "Retry", "Success", "Lcom/urbanairship/automation/utils/RetryingQueue$Result$Retry;", "Lcom/urbanairship/automation/utils/RetryingQueue$Result$Success;", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static abstract class Result<T> {
         public /* synthetic */ Result(DefaultConstructorMarker defaultConstructorMarker) {
             this();
         }
 
-        @Metadata(m1835d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\f\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u0000*\u0004\b\u0001\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u0002B\u0017\u0012\u0006\u0010\u0003\u001a\u00028\u0001\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\u000e\u0010\f\u001a\u00028\u0001HÆ\u0003¢\u0006\u0002\u0010\nJ\t\u0010\r\u001a\u00020\u0005HÆ\u0003J(\u0010\u000e\u001a\b\u0012\u0004\u0012\u00028\u00010\u00002\b\b\u0002\u0010\u0003\u001a\u00028\u00012\b\b\u0002\u0010\u0004\u001a\u00020\u0005HÆ\u0001¢\u0006\u0002\u0010\u000fJ\u0013\u0010\u0010\u001a\u00020\u00052\b\u0010\u0011\u001a\u0004\u0018\u00010\u0012HÖ\u0003J\t\u0010\u0013\u001a\u00020\u0014HÖ\u0001J\t\u0010\u0015\u001a\u00020\u0016HÖ\u0001R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0013\u0010\u0003\u001a\u00028\u0001¢\u0006\n\n\u0002\u0010\u000b\u001a\u0004\b\t\u0010\n¨\u0006\u0017"}, m1836d2 = {"Lcom/urbanairship/automation/utils/RetryingQueue$Result$Success;", ExifInterface.GPS_DIRECTION_TRUE, "Lcom/urbanairship/automation/utils/RetryingQueue$Result;", "result", "ignoreReturnOrder", "", "(Ljava/lang/Object;Z)V", "getIgnoreReturnOrder", "()Z", "getResult", "()Ljava/lang/Object;", "Ljava/lang/Object;", "component1", "component2", "copy", "(Ljava/lang/Object;Z)Lcom/urbanairship/automation/utils/RetryingQueue$Result$Success;", ExactValueMatcher.EQUALS_VALUE_KEY, ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\f\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u0000*\u0004\b\u0001\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u0002B\u0017\u0012\u0006\u0010\u0003\u001a\u00028\u0001\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\u000e\u0010\f\u001a\u00028\u0001HÆ\u0003¢\u0006\u0002\u0010\nJ\t\u0010\r\u001a\u00020\u0005HÆ\u0003J(\u0010\u000e\u001a\b\u0012\u0004\u0012\u00028\u00010\u00002\b\b\u0002\u0010\u0003\u001a\u00028\u00012\b\b\u0002\u0010\u0004\u001a\u00020\u0005HÆ\u0001¢\u0006\u0002\u0010\u000fJ\u0013\u0010\u0010\u001a\u00020\u00052\b\u0010\u0011\u001a\u0004\u0018\u00010\u0012HÖ\u0003J\t\u0010\u0013\u001a\u00020\u0014HÖ\u0001J\t\u0010\u0015\u001a\u00020\u0016HÖ\u0001R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0013\u0010\u0003\u001a\u00028\u0001¢\u0006\n\n\u0002\u0010\u000b\u001a\u0004\b\t\u0010\n¨\u0006\u0017"}, d2 = {"Lcom/urbanairship/automation/utils/RetryingQueue$Result$Success;", "T", "Lcom/urbanairship/automation/utils/RetryingQueue$Result;", "result", "ignoreReturnOrder", "", "(Ljava/lang/Object;Z)V", "getIgnoreReturnOrder", "()Z", "getResult", "()Ljava/lang/Object;", "Ljava/lang/Object;", "component1", "component2", "copy", "(Ljava/lang/Object;Z)Lcom/urbanairship/automation/utils/RetryingQueue$Result$Success;", "equals", "other", "", "hashCode", "", "toString", "", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         public static final /* data */ class Success<T> extends Result<T> {
             private final boolean ignoreReturnOrder;
             private final Object result;
@@ -249,7 +244,7 @@ public final class RetryingQueue {
         private Result() {
         }
 
-        @Metadata(m1835d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u0000*\u0004\b\u0001\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u0002B\u0011\u0012\n\b\u0002\u0010\u0003\u001a\u0004\u0018\u00010\u0004¢\u0006\u0002\u0010\u0005J\u0016\u0010\b\u001a\u0004\u0018\u00010\u0004HÆ\u0003ø\u0001\u0001ø\u0001\u0000¢\u0006\u0002\b\tJ#\u0010\n\u001a\b\u0012\u0004\u0012\u00028\u00010\u00002\n\b\u0002\u0010\u0003\u001a\u0004\u0018\u00010\u0004HÆ\u0001ø\u0001\u0000¢\u0006\u0002\b\u000bJ\u0013\u0010\f\u001a\u00020\r2\b\u0010\u000e\u001a\u0004\u0018\u00010\u000fHÖ\u0003J\t\u0010\u0010\u001a\u00020\u0011HÖ\u0001J\t\u0010\u0012\u001a\u00020\u0013HÖ\u0001R\u0019\u0010\u0003\u001a\u0004\u0018\u00010\u0004ø\u0001\u0000ø\u0001\u0001¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007\u0082\u0002\u000b\n\u0005\b¡\u001e0\u0001\n\u0002\b!¨\u0006\u0014"}, m1836d2 = {"Lcom/urbanairship/automation/utils/RetryingQueue$Result$Retry;", ExifInterface.GPS_DIRECTION_TRUE, "Lcom/urbanairship/automation/utils/RetryingQueue$Result;", "retryAfter", "Lkotlin/time/Duration;", "(Lkotlin/time/Duration;Lkotlin/jvm/internal/DefaultConstructorMarker;)V", "getRetryAfter-FghU774", "()Lkotlin/time/Duration;", "component1", "component1-FghU774", "copy", "copy-BwNAW2A", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u0000*\u0004\b\u0001\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u0002B\u0011\u0012\n\b\u0002\u0010\u0003\u001a\u0004\u0018\u00010\u0004¢\u0006\u0002\u0010\u0005J\u0016\u0010\b\u001a\u0004\u0018\u00010\u0004HÆ\u0003ø\u0001\u0001ø\u0001\u0000¢\u0006\u0002\b\tJ#\u0010\n\u001a\b\u0012\u0004\u0012\u00028\u00010\u00002\n\b\u0002\u0010\u0003\u001a\u0004\u0018\u00010\u0004HÆ\u0001ø\u0001\u0000¢\u0006\u0002\b\u000bJ\u0013\u0010\f\u001a\u00020\r2\b\u0010\u000e\u001a\u0004\u0018\u00010\u000fHÖ\u0003J\t\u0010\u0010\u001a\u00020\u0011HÖ\u0001J\t\u0010\u0012\u001a\u00020\u0013HÖ\u0001R\u0019\u0010\u0003\u001a\u0004\u0018\u00010\u0004ø\u0001\u0000ø\u0001\u0001¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007\u0082\u0002\u000b\n\u0005\b¡\u001e0\u0001\n\u0002\b!¨\u0006\u0014"}, d2 = {"Lcom/urbanairship/automation/utils/RetryingQueue$Result$Retry;", "T", "Lcom/urbanairship/automation/utils/RetryingQueue$Result;", "retryAfter", "Lkotlin/time/Duration;", "(Lkotlin/time/Duration;Lkotlin/jvm/internal/DefaultConstructorMarker;)V", "getRetryAfter-FghU774", "()Lkotlin/time/Duration;", "component1", "component1-FghU774", "copy", "copy-BwNAW2A", "equals", "", "other", "", "hashCode", "", "toString", "", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         public static final /* data */ class Retry<T> extends Result<T> {
             private final Duration retryAfter;
 
@@ -258,11 +253,11 @@ public final class RetryingQueue {
             }
 
             /* JADX INFO: renamed from: copy-BwNAW2A$default, reason: not valid java name */
-            public static /* synthetic */ Retry m5063copyBwNAW2A$default(Retry retry, Duration duration, int i, Object obj) {
+            public static /* synthetic */ Retry m428copyBwNAW2A$default(Retry retry, Duration duration, int i, Object obj) {
                 if ((i & 1) != 0) {
                     duration = retry.retryAfter;
                 }
-                return retry.m5065copyBwNAW2A(duration);
+                return retry.m430copyBwNAW2A(duration);
             }
 
             @Nullable
@@ -273,7 +268,7 @@ public final class RetryingQueue {
 
             @NotNull
             /* JADX INFO: renamed from: copy-BwNAW2A, reason: not valid java name */
-            public final Retry<T> m5065copyBwNAW2A(@Nullable Duration retryAfter) {
+            public final Retry<T> m430copyBwNAW2A(@Nullable Duration retryAfter) {
                 return new Retry<>(retryAfter, null);
             }
 
@@ -289,7 +284,7 @@ public final class RetryingQueue {
                 if (duration == null) {
                     return 0;
                 }
-                return Duration.m5799hashCodeimpl(duration.getRawValue());
+                return Duration.hashCode-impl(duration.unbox-impl());
             }
 
             @NotNull
@@ -308,7 +303,7 @@ public final class RetryingQueue {
 
             @Nullable
             /* JADX INFO: renamed from: getRetryAfter-FghU774, reason: not valid java name */
-            public final Duration m5066getRetryAfterFghU774() {
+            public final Duration m431getRetryAfterFghU774() {
                 return this.retryAfter;
             }
         }
@@ -321,8 +316,8 @@ public final class RetryingQueue {
         return retryingQueue.run(str, i, function1, continuation);
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.automation.utils.RetryingQueue$run$2 */
-    static final class C51542 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: com.urbanairship.automation.utils.RetryingQueue$run$2, reason: invalid class name and case insensitive filesystem */
+    static final class C04312 extends SuspendLambda implements Function2 {
         final /* synthetic */ String $name;
         final /* synthetic */ Function1 $operation;
         final /* synthetic */ int $priority;
@@ -330,26 +325,23 @@ public final class RetryingQueue {
         int label;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C51542(String str, int i, Function1 function1, Continuation continuation) {
+        C04312(String str, int i, Function1 function1, Continuation continuation) {
             super(2, continuation);
             this.$name = str;
             this.$priority = i;
             this.$operation = function1;
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            C51542 c51542 = RetryingQueue.this.new C51542(this.$name, this.$priority, this.$operation, continuation);
-            c51542.L$0 = obj;
-            return c51542;
+            C04312 c04312 = RetryingQueue.this.new C04312(this.$name, this.$priority, this.$operation, continuation);
+            c04312.L$0 = obj;
+            return c04312;
         }
 
-        @Override // kotlin.jvm.functions.Function2
         public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-            return ((C51542) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return create(coroutineScope, continuation).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             int i = this.label;
@@ -377,59 +369,54 @@ public final class RetryingQueue {
 
     @Nullable
     public final <T> Object run(@NotNull String str, int i, @NotNull Function1<? super Continuation<? super Result<T>>, ? extends Object> function1, @NotNull Continuation<? super T> continuation) {
-        return CoroutineScopeKt.coroutineScope(new C51542(str, i, function1, null), continuation);
+        return CoroutineScopeKt.coroutineScope(new C04312(str, i, function1, null), continuation);
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.automation.utils.RetryingQueue$awaitTasksTurn$2 */
-    static final class C51472 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: com.urbanairship.automation.utils.RetryingQueue$awaitTasksTurn$2, reason: invalid class name */
+    static final class AnonymousClass2 extends SuspendLambda implements Function2 {
         final /* synthetic */ PriorityTaskId $priorityTaskId;
         /* synthetic */ Object L$0;
         int label;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C51472(PriorityTaskId priorityTaskId, Continuation continuation) {
+        AnonymousClass2(PriorityTaskId priorityTaskId, Continuation continuation) {
             super(2, continuation);
             this.$priorityTaskId = priorityTaskId;
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            C51472 c51472 = new C51472(this.$priorityTaskId, continuation);
-            c51472.L$0 = obj;
-            return c51472;
+            AnonymousClass2 anonymousClass2 = new AnonymousClass2(this.$priorityTaskId, continuation);
+            anonymousClass2.L$0 = obj;
+            return anonymousClass2;
         }
 
-        @Override // kotlin.jvm.functions.Function2
         public final Object invoke(Set set, Continuation continuation) {
-            return ((C51472) create(set, continuation)).invokeSuspend(Unit.INSTANCE);
+            return create(set, continuation).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             IntrinsicsKt.getCOROUTINE_SUSPENDED();
             if (this.label != 0) {
                 throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
             ResultKt.throwOnFailure(obj);
-            return Boxing.boxBoolean(Intrinsics.areEqual(CollectionsKt.firstOrNull(CollectionsKt.sortedWith((Set) this.L$0, ComparisonsKt.compareBy(new Function1() { // from class: com.urbanairship.automation.utils.RetryingQueue.awaitTasksTurn.2.1
-                @Override // kotlin.jvm.functions.Function1
-                public final Comparable invoke(PriorityTaskId it) {
-                    Intrinsics.checkNotNullParameter(it, "it");
-                    return Integer.valueOf(it.getPriority());
+            return Boxing.boxBoolean(Intrinsics.areEqual(CollectionsKt.firstOrNull(CollectionsKt.sortedWith((Set) this.L$0, ComparisonsKt.compareBy(new Function1[]{new Function1() { // from class: com.urbanairship.automation.utils.RetryingQueue.awaitTasksTurn.2.1
+                public final Comparable invoke(PriorityTaskId priorityTaskId) {
+                    Intrinsics.checkNotNullParameter(priorityTaskId, "it");
+                    return Integer.valueOf(priorityTaskId.getPriority());
                 }
             }, new Function1() { // from class: com.urbanairship.automation.utils.RetryingQueue.awaitTasksTurn.2.2
-                @Override // kotlin.jvm.functions.Function1
-                public final Comparable invoke(PriorityTaskId it) {
-                    Intrinsics.checkNotNullParameter(it, "it");
-                    return Long.valueOf(it.getIdentifier());
+                public final Comparable invoke(PriorityTaskId priorityTaskId) {
+                    Intrinsics.checkNotNullParameter(priorityTaskId, "it");
+                    return Long.valueOf(priorityTaskId.getIdentifier());
                 }
-            }))), this.$priorityTaskId));
+            }}))), this.$priorityTaskId));
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public final Object awaitTasksTurn(StateFlow stateFlow, PriorityTaskId priorityTaskId, Continuation continuation) {
-        Object objFirst = FlowKt.first(stateFlow, new C51472(priorityTaskId, null), continuation);
+        Object objFirst = FlowKt.first(stateFlow, new AnonymousClass2(priorityTaskId, null), continuation);
         return objFirst == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objFirst : Unit.INSTANCE;
     }
 
@@ -437,7 +424,7 @@ public final class RetryingQueue {
     /* JADX WARN: Code duplicated, block: B:31:0x00e5 A[RETURN] */
     /* JADX WARN: Code duplicated, block: B:7:0x0013  */
     public final Object awaitTaskId(CoroutineScope coroutineScope, String str, int i, Continuation continuation) {
-        C51441 c51441;
+        AnonymousClass1 anonymousClass1;
         PriorityTaskId priorityTaskId;
         Object value;
         RetryingQueue retryingQueue;
@@ -445,7 +432,7 @@ public final class RetryingQueue {
         CoroutineScope coroutineScope2;
         String str2;
         MutableStateFlow mutableStateFlow;
-        C51464 c51464;
+        AnonymousClass4 anonymousClass4;
         PriorityTaskId priorityTaskId3;
         MutableStateFlow mutableStateFlow2;
         Object value2;
@@ -453,70 +440,70 @@ public final class RetryingQueue {
         Object value3;
         MutableStateFlow mutableStateFlow4;
         Object value4;
-        if (continuation instanceof C51441) {
-            c51441 = (C51441) continuation;
-            int i2 = c51441.label;
+        if (continuation instanceof AnonymousClass1) {
+            anonymousClass1 = (AnonymousClass1) continuation;
+            int i2 = anonymousClass1.label;
             if ((i2 & Integer.MIN_VALUE) != 0) {
-                c51441.label = i2 - Integer.MIN_VALUE;
+                anonymousClass1.label = i2 - Integer.MIN_VALUE;
             } else {
-                c51441 = new C51441(continuation);
+                anonymousClass1 = new AnonymousClass1(continuation);
             }
         } else {
-            c51441 = new C51441(continuation);
+            anonymousClass1 = new AnonymousClass1(continuation);
         }
-        Object obj = c51441.result;
+        Object obj = anonymousClass1.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i3 = c51441.label;
+        int i3 = anonymousClass1.label;
         if (i3 == 0) {
             ResultKt.throwOnFailure(obj);
             priorityTaskId = new PriorityTaskId(this.nextTaskNumber.getAndIncrement(), i);
             MutableStateFlow mutableStateFlow5 = this.pendingStartTasks;
             do {
                 value = mutableStateFlow5.getValue();
-            } while (!mutableStateFlow5.compareAndSet(value, SetsKt.plus((Set<? extends PriorityTaskId>) value, priorityTaskId)));
+            } while (!mutableStateFlow5.compareAndSet(value, SetsKt.plus((Set) value, priorityTaskId)));
             MutableStateFlow mutableStateFlow6 = this.pendingStartTasks;
-            c51441.L$0 = this;
-            c51441.L$1 = coroutineScope;
-            c51441.L$2 = str;
-            c51441.L$3 = priorityTaskId;
-            c51441.label = 1;
-            if (awaitTasksTurn(mutableStateFlow6, priorityTaskId, c51441) == coroutine_suspended) {
+            anonymousClass1.L$0 = this;
+            anonymousClass1.L$1 = coroutineScope;
+            anonymousClass1.L$2 = str;
+            anonymousClass1.L$3 = priorityTaskId;
+            anonymousClass1.label = 1;
+            if (awaitTasksTurn(mutableStateFlow6, priorityTaskId, anonymousClass1) == coroutine_suspended) {
                 return coroutine_suspended;
             }
         } else {
             if (i3 == 1) {
-                PriorityTaskId priorityTaskId4 = (PriorityTaskId) c51441.L$3;
-                str = (String) c51441.L$2;
-                coroutineScope = (CoroutineScope) c51441.L$1;
-                RetryingQueue retryingQueue2 = (RetryingQueue) c51441.L$0;
+                PriorityTaskId priorityTaskId4 = (PriorityTaskId) anonymousClass1.L$3;
+                str = (String) anonymousClass1.L$2;
+                coroutineScope = (CoroutineScope) anonymousClass1.L$1;
+                RetryingQueue retryingQueue2 = (RetryingQueue) anonymousClass1.L$0;
                 ResultKt.throwOnFailure(obj);
                 priorityTaskId = priorityTaskId4;
                 this = retryingQueue2;
             } else if (i3 == 2) {
-                priorityTaskId2 = (PriorityTaskId) c51441.L$3;
-                str2 = (String) c51441.L$2;
-                coroutineScope2 = (CoroutineScope) c51441.L$1;
-                retryingQueue = (RetryingQueue) c51441.L$0;
+                priorityTaskId2 = (PriorityTaskId) anonymousClass1.L$3;
+                str2 = (String) anonymousClass1.L$2;
+                coroutineScope2 = (CoroutineScope) anonymousClass1.L$1;
+                retryingQueue = (RetryingQueue) anonymousClass1.L$0;
                 ResultKt.throwOnFailure(obj);
                 retryingQueue.checkCancelled(coroutineScope2, str2, priorityTaskId2);
                 mutableStateFlow = retryingQueue.pendingResultTasks;
-                c51464 = retryingQueue.new C51464(null);
-                c51441.L$0 = retryingQueue;
-                c51441.L$1 = coroutineScope2;
-                c51441.L$2 = str2;
-                c51441.L$3 = priorityTaskId2;
-                c51441.label = 3;
-                if (FlowKt.first(mutableStateFlow, c51464, c51441) == coroutine_suspended) {
+                anonymousClass4 = retryingQueue.new AnonymousClass4(null);
+                anonymousClass1.L$0 = retryingQueue;
+                anonymousClass1.L$1 = coroutineScope2;
+                anonymousClass1.L$2 = str2;
+                anonymousClass1.L$3 = priorityTaskId2;
+                anonymousClass1.label = 3;
+                if (FlowKt.first(mutableStateFlow, anonymousClass4, anonymousClass1) == coroutine_suspended) {
                     return coroutine_suspended;
                 }
             } else {
                 if (i3 != 3) {
                     throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
                 }
-                priorityTaskId2 = (PriorityTaskId) c51441.L$3;
-                str2 = (String) c51441.L$2;
-                coroutineScope2 = (CoroutineScope) c51441.L$1;
-                retryingQueue = (RetryingQueue) c51441.L$0;
+                priorityTaskId2 = (PriorityTaskId) anonymousClass1.L$3;
+                str2 = (String) anonymousClass1.L$2;
+                coroutineScope2 = (CoroutineScope) anonymousClass1.L$1;
+                retryingQueue = (RetryingQueue) anonymousClass1.L$0;
                 ResultKt.throwOnFailure(obj);
             }
             priorityTaskId3 = priorityTaskId2;
@@ -525,26 +512,26 @@ public final class RetryingQueue {
             mutableStateFlow2 = retryingQueue3.pendingStartTasks;
             do {
                 value2 = mutableStateFlow2.getValue();
-            } while (!mutableStateFlow2.compareAndSet(value2, SetsKt.minus((Set<? extends PriorityTaskId>) value2, priorityTaskId3)));
+            } while (!mutableStateFlow2.compareAndSet(value2, SetsKt.minus((Set) value2, priorityTaskId3)));
             mutableStateFlow3 = retryingQueue3.startedTasks;
             do {
                 value3 = mutableStateFlow3.getValue();
-            } while (!mutableStateFlow3.compareAndSet(value3, SetsKt.plus((Set<? extends PriorityTaskId>) value3, priorityTaskId3)));
+            } while (!mutableStateFlow3.compareAndSet(value3, SetsKt.plus((Set) value3, priorityTaskId3)));
             mutableStateFlow4 = retryingQueue3.performingTasks;
             do {
                 value4 = mutableStateFlow4.getValue();
-            } while (!mutableStateFlow4.compareAndSet(value4, SetsKt.plus((Set<? extends PriorityTaskId>) value4, priorityTaskId3)));
+            } while (!mutableStateFlow4.compareAndSet(value4, SetsKt.plus((Set) value4, priorityTaskId3)));
             return priorityTaskId3;
         }
         this.checkCancelled(coroutineScope, str, priorityTaskId);
         MutableStateFlow mutableStateFlow7 = this.performingTasks;
-        C51453 c51453 = this.new C51453(null);
-        c51441.L$0 = this;
-        c51441.L$1 = coroutineScope;
-        c51441.L$2 = str;
-        c51441.L$3 = priorityTaskId;
-        c51441.label = 2;
-        if (FlowKt.first(mutableStateFlow7, c51453, c51441) == coroutine_suspended) {
+        AnonymousClass3 anonymousClass3 = this.new AnonymousClass3(null);
+        anonymousClass1.L$0 = this;
+        anonymousClass1.L$1 = coroutineScope;
+        anonymousClass1.L$2 = str;
+        anonymousClass1.L$3 = priorityTaskId;
+        anonymousClass1.label = 2;
+        if (FlowKt.first(mutableStateFlow7, anonymousClass3, anonymousClass1) == coroutine_suspended) {
             return coroutine_suspended;
         }
         retryingQueue = this;
@@ -554,13 +541,13 @@ public final class RetryingQueue {
         str2 = str3;
         retryingQueue.checkCancelled(coroutineScope2, str2, priorityTaskId2);
         mutableStateFlow = retryingQueue.pendingResultTasks;
-        c51464 = retryingQueue.new C51464(null);
-        c51441.L$0 = retryingQueue;
-        c51441.L$1 = coroutineScope2;
-        c51441.L$2 = str2;
-        c51441.L$3 = priorityTaskId2;
-        c51441.label = 3;
-        if (FlowKt.first(mutableStateFlow, c51464, c51441) == coroutine_suspended) {
+        anonymousClass4 = retryingQueue.new AnonymousClass4(null);
+        anonymousClass1.L$0 = retryingQueue;
+        anonymousClass1.L$1 = coroutineScope2;
+        anonymousClass1.L$2 = str2;
+        anonymousClass1.L$3 = priorityTaskId2;
+        anonymousClass1.label = 3;
+        if (FlowKt.first(mutableStateFlow, anonymousClass4, anonymousClass1) == coroutine_suspended) {
             return coroutine_suspended;
         }
         priorityTaskId3 = priorityTaskId2;
@@ -569,40 +556,37 @@ public final class RetryingQueue {
         mutableStateFlow2 = retryingQueue4.pendingStartTasks;
         do {
             value2 = mutableStateFlow2.getValue();
-        } while (!mutableStateFlow2.compareAndSet(value2, SetsKt.minus((Set<? extends PriorityTaskId>) value2, priorityTaskId3)));
+        } while (!mutableStateFlow2.compareAndSet(value2, SetsKt.minus((Set) value2, priorityTaskId3)));
         mutableStateFlow3 = retryingQueue4.startedTasks;
         do {
             value3 = mutableStateFlow3.getValue();
-        } while (!mutableStateFlow3.compareAndSet(value3, SetsKt.plus((Set<? extends PriorityTaskId>) value3, priorityTaskId3)));
+        } while (!mutableStateFlow3.compareAndSet(value3, SetsKt.plus((Set) value3, priorityTaskId3)));
         mutableStateFlow4 = retryingQueue4.performingTasks;
         do {
             value4 = mutableStateFlow4.getValue();
-        } while (!mutableStateFlow4.compareAndSet(value4, SetsKt.plus((Set<? extends PriorityTaskId>) value4, priorityTaskId3)));
+        } while (!mutableStateFlow4.compareAndSet(value4, SetsKt.plus((Set) value4, priorityTaskId3)));
         return priorityTaskId3;
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.automation.utils.RetryingQueue$awaitTaskId$3 */
-    static final class C51453 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: com.urbanairship.automation.utils.RetryingQueue$awaitTaskId$3, reason: invalid class name */
+    static final class AnonymousClass3 extends SuspendLambda implements Function2 {
         /* synthetic */ Object L$0;
         int label;
 
-        C51453(Continuation continuation) {
+        AnonymousClass3(Continuation continuation) {
             super(2, continuation);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            C51453 c51453 = RetryingQueue.this.new C51453(continuation);
-            c51453.L$0 = obj;
-            return c51453;
+            AnonymousClass3 anonymousClass3 = RetryingQueue.this.new AnonymousClass3(continuation);
+            anonymousClass3.L$0 = obj;
+            return anonymousClass3;
         }
 
-        @Override // kotlin.jvm.functions.Function2
         public final Object invoke(Set set, Continuation continuation) {
-            return ((C51453) create(set, continuation)).invokeSuspend(Unit.INSTANCE);
+            return create(set, continuation).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             IntrinsicsKt.getCOROUTINE_SUSPENDED();
             if (this.label != 0) {
@@ -613,28 +597,25 @@ public final class RetryingQueue {
         }
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.automation.utils.RetryingQueue$awaitTaskId$4 */
-    static final class C51464 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: com.urbanairship.automation.utils.RetryingQueue$awaitTaskId$4, reason: invalid class name */
+    static final class AnonymousClass4 extends SuspendLambda implements Function2 {
         /* synthetic */ Object L$0;
         int label;
 
-        C51464(Continuation continuation) {
+        AnonymousClass4(Continuation continuation) {
             super(2, continuation);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            C51464 c51464 = RetryingQueue.this.new C51464(continuation);
-            c51464.L$0 = obj;
-            return c51464;
+            AnonymousClass4 anonymousClass4 = RetryingQueue.this.new AnonymousClass4(continuation);
+            anonymousClass4.L$0 = obj;
+            return anonymousClass4;
         }
 
-        @Override // kotlin.jvm.functions.Function2
         public final Object invoke(Set set, Continuation continuation) {
-            return ((C51464) create(set, continuation)).invokeSuspend(Unit.INSTANCE);
+            return create(set, continuation).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             IntrinsicsKt.getCOROUTINE_SUSPENDED();
             if (this.label != 0) {
@@ -660,34 +641,33 @@ public final class RetryingQueue {
         if (CoroutineScopeKt.isActive(scope)) {
             return;
         }
-        UALog.v$default(null, new Function0() { // from class: com.urbanairship.automation.utils.RetryingQueue.checkCancelled.1
+        UALog.v$default((Throwable) null, new Function0() { // from class: com.urbanairship.automation.utils.RetryingQueue.checkCancelled.1
             /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
                 super(0);
             }
 
-            @Override // kotlin.jvm.functions.Function0
             public final String invoke() {
                 return "Operation " + name + " cancelled";
             }
-        }, 1, null);
+        }, 1, (Object) null);
         if (priorityTaskId != null) {
             MutableStateFlow mutableStateFlow = this.startedTasks;
             do {
                 value = mutableStateFlow.getValue();
-            } while (!mutableStateFlow.compareAndSet(value, SetsKt.minus((Set<? extends PriorityTaskId>) value, priorityTaskId)));
+            } while (!mutableStateFlow.compareAndSet(value, SetsKt.minus((Set) value, priorityTaskId)));
             MutableStateFlow mutableStateFlow2 = this.performingTasks;
             do {
                 value2 = mutableStateFlow2.getValue();
-            } while (!mutableStateFlow2.compareAndSet(value2, SetsKt.minus((Set<? extends PriorityTaskId>) value2, priorityTaskId)));
+            } while (!mutableStateFlow2.compareAndSet(value2, SetsKt.minus((Set) value2, priorityTaskId)));
             MutableStateFlow mutableStateFlow3 = this.pendingResultTasks;
             do {
                 value3 = mutableStateFlow3.getValue();
-            } while (!mutableStateFlow3.compareAndSet(value3, SetsKt.minus((Set<? extends PriorityTaskId>) value3, priorityTaskId)));
+            } while (!mutableStateFlow3.compareAndSet(value3, SetsKt.minus((Set) value3, priorityTaskId)));
             MutableStateFlow mutableStateFlow4 = this.pendingStartTasks;
             do {
                 value4 = mutableStateFlow4.getValue();
-            } while (!mutableStateFlow4.compareAndSet(value4, SetsKt.minus((Set<? extends PriorityTaskId>) value4, priorityTaskId)));
+            } while (!mutableStateFlow4.compareAndSet(value4, SetsKt.minus((Set) value4, priorityTaskId)));
         }
         CoroutineScopeKt.ensureActive(scope);
     }
@@ -713,7 +693,7 @@ public final class RetryingQueue {
     public final java.lang.Object doTask(kotlinx.coroutines.CoroutineScope r21, java.lang.String r22, int r23, kotlin.jvm.functions.Function1 r24, kotlin.coroutines.Continuation r25) {
         /*
             Method dump skipped, instruction units count: 634
-            To view this dump change 'Code comments level' option to 'DEBUG'
+            To view this dump add '--comments-level debug' option
         */
         throw new UnsupportedOperationException("Method not decompiled: com.urbanairship.automation.utils.RetryingQueue.doTask(kotlinx.coroutines.CoroutineScope, java.lang.String, int, kotlin.jvm.functions.Function1, kotlin.coroutines.Continuation):java.lang.Object");
     }

@@ -4,8 +4,9 @@ import kotlin.Result;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
+import kotlin.jvm.internal.IntCompanionObject;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class ChannelSubscriptions$resolveSubscriptionLists$1 extends ContinuationImpl {
     int label;
     /* synthetic */ Object result;
@@ -20,8 +21,8 @@ final class ChannelSubscriptions$resolveSubscriptionLists$1 extends Continuation
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         this.result = obj;
-        this.label |= Integer.MIN_VALUE;
-        Object objM5077resolveSubscriptionListsgIAlus = this.this$0.m5077resolveSubscriptionListsgIAlus(null, this);
-        return objM5077resolveSubscriptionListsgIAlus == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objM5077resolveSubscriptionListsgIAlus : Result.m5276boximpl(objM5077resolveSubscriptionListsgIAlus);
+        this.label |= IntCompanionObject.MIN_VALUE;
+        Object objM8resolveSubscriptionListsgIAlus = this.this$0.m8resolveSubscriptionListsgIAlus(null, this);
+        return objM8resolveSubscriptionListsgIAlus == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objM8resolveSubscriptionListsgIAlus : Result.m215boximpl(objM8resolveSubscriptionListsgIAlus);
     }
 }

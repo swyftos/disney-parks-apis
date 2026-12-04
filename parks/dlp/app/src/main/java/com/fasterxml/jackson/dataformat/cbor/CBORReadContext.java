@@ -1,15 +1,15 @@
 package com.fasterxml.jackson.dataformat.cbor;
 
+import com.fasterxml.jackson.core.JsonFactory;
 import com.fasterxml.jackson.core.JsonLocation;
 import com.fasterxml.jackson.core.JsonParseException;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.JsonStreamContext;
+import com.fasterxml.jackson.core.io.CharTypes;
 import com.fasterxml.jackson.core.json.DupDetector;
-import com.fasterxml.jackson.core.p028io.CharTypes;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class CBORReadContext extends JsonStreamContext {
     protected CBORReadContext _child = null;
     protected String _currentName;
@@ -130,15 +130,15 @@ public final class CBORReadContext extends JsonStreamContext {
         if (i == 0) {
             sb.append("/");
         } else if (i == 1) {
-            sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+            sb.append('[');
             sb.append(getCurrentIndex());
-            sb.append(AbstractJsonLexerKt.END_LIST);
+            sb.append(']');
         } else if (i == 2) {
             sb.append('{');
             if (this._currentName != null) {
-                sb.append('\"');
+                sb.append(JsonFactory.DEFAULT_QUOTE_CHAR);
                 CharTypes.appendQuoted(sb, this._currentName);
-                sb.append('\"');
+                sb.append(JsonFactory.DEFAULT_QUOTE_CHAR);
             } else {
                 sb.append('?');
             }

@@ -3,10 +3,10 @@ package net.zetetic.database.sqlcipher;
 import android.database.DatabaseUtils;
 import android.database.sqlite.SQLiteException;
 import android.os.CancellationSignal;
-import androidx.sqlite.p009db.SupportSQLiteProgram;
+import androidx.sqlite.db.SupportSQLiteProgram;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class SQLiteProgram extends SQLiteClosable implements SupportSQLiteProgram {
     private static final String[] EMPTY_STRING_ARRAY = new String[0];
     private final Object[] mBindArgs;
@@ -82,22 +82,18 @@ public abstract class SQLiteProgram extends SQLiteClosable implements SupportSQL
         this.mDatabase.onCorruption(sQLiteException);
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteProgram
     public void bindNull(int i) {
         bind(i, null);
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteProgram
     public void bindLong(int i, long j) {
         bind(i, Long.valueOf(j));
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteProgram
     public void bindDouble(int i, double d) {
         bind(i, Double.valueOf(d));
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteProgram
     public void bindString(int i, String str) {
         if (str == null) {
             throw new IllegalArgumentException("the bind value at index " + i + " is null");
@@ -105,7 +101,6 @@ public abstract class SQLiteProgram extends SQLiteClosable implements SupportSQL
         bind(i, str);
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteProgram
     public void bindBlob(int i, byte[] bArr) {
         if (bArr == null) {
             throw new IllegalArgumentException("the bind value at index " + i + " is null");
@@ -113,7 +108,6 @@ public abstract class SQLiteProgram extends SQLiteClosable implements SupportSQL
         bind(i, bArr);
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteProgram
     public void clearBindings() {
         Object[] objArr = this.mBindArgs;
         if (objArr != null) {

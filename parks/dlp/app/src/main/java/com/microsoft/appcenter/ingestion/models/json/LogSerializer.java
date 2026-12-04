@@ -7,7 +7,7 @@ import com.microsoft.appcenter.ingestion.models.one.CommonSchemaLog;
 import java.util.Collection;
 import org.json.JSONException;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public interface LogSerializer {
     void addLogFactory(@NonNull String str, @NonNull LogFactory logFactory);
 

@@ -3,7 +3,7 @@ package androidx.test.services.events.platform;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class TestPlatformEvent implements Parcelable {
     public static final Parcelable.Creator<TestPlatformEvent> CREATOR = new TestPlatformEventFactory();
 

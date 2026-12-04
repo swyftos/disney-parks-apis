@@ -3,41 +3,33 @@ package org.bouncycastle.jce.spec;
 import java.math.BigInteger;
 import java.security.spec.KeySpec;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class GOST3410PrivateKeySpec implements KeySpec {
-
-    /* JADX INFO: renamed from: a */
-    private BigInteger f4677a;
-
-    /* JADX INFO: renamed from: p */
-    private BigInteger f4678p;
-
-    /* JADX INFO: renamed from: q */
-    private BigInteger f4679q;
-
-    /* JADX INFO: renamed from: x */
-    private BigInteger f4680x;
+    private BigInteger a;
+    private BigInteger p;
+    private BigInteger q;
+    private BigInteger x;
 
     public GOST3410PrivateKeySpec(BigInteger bigInteger, BigInteger bigInteger2, BigInteger bigInteger3, BigInteger bigInteger4) {
-        this.f4680x = bigInteger;
-        this.f4678p = bigInteger2;
-        this.f4679q = bigInteger3;
-        this.f4677a = bigInteger4;
+        this.x = bigInteger;
+        this.p = bigInteger2;
+        this.q = bigInteger3;
+        this.a = bigInteger4;
     }
 
     public BigInteger getA() {
-        return this.f4677a;
+        return this.a;
     }
 
     public BigInteger getP() {
-        return this.f4678p;
+        return this.p;
     }
 
     public BigInteger getQ() {
-        return this.f4679q;
+        return this.q;
     }
 
     public BigInteger getX() {
-        return this.f4680x;
+        return this.x;
     }
 }

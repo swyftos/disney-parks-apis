@@ -7,7 +7,7 @@ import kotlin.reflect.jvm.internal.impl.descriptors.annotations.AnnotationDescri
 import kotlin.reflect.jvm.internal.impl.storage.StorageManager;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class NonEmptyDeserializedAnnotations extends DeserializedAnnotations {
     @Override // kotlin.reflect.jvm.internal.impl.serialization.deserialization.descriptors.DeserializedAnnotations, kotlin.reflect.jvm.internal.impl.descriptors.annotations.Annotations
     public boolean isEmpty() {
@@ -15,9 +15,9 @@ public final class NonEmptyDeserializedAnnotations extends DeserializedAnnotatio
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public NonEmptyDeserializedAnnotations(@NotNull StorageManager storageManager, @NotNull Function0<? extends List<? extends AnnotationDescriptor>> compute) {
-        super(storageManager, compute);
+    public NonEmptyDeserializedAnnotations(@NotNull StorageManager storageManager, @NotNull Function0<? extends List<? extends AnnotationDescriptor>> function0) {
+        super(storageManager, function0);
         Intrinsics.checkNotNullParameter(storageManager, "storageManager");
-        Intrinsics.checkNotNullParameter(compute, "compute");
+        Intrinsics.checkNotNullParameter(function0, "compute");
     }
 }

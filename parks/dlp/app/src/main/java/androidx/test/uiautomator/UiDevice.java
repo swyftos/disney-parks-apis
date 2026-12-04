@@ -17,6 +17,7 @@ import android.view.WindowManager;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.accessibility.AccessibilityWindowInfo;
+import com.contentsquare.android.api.Currencies;
 import java.io.BufferedOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -29,7 +30,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.TimeoutException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class UiDevice implements Searchable {
     static final int API_LEVEL_ACTUAL = Build.VERSION.SDK_INT + (!"REL".equals(Build.VERSION.CODENAME) ? 1 : 0);
     private static final String LOG_TAG = "UiDevice";
@@ -546,11 +547,11 @@ public class UiDevice implements Searchable {
                     bitmapTakeScreenshot.recycle();
                     throw th;
                 }
-            } catch (IOException e2) {
-                e = e2;
+            } catch (Throwable th2) {
+                th = th2;
             }
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (IOException e2) {
+            e = e2;
         }
     }
 
@@ -562,7 +563,7 @@ public class UiDevice implements Searchable {
 
     public String executeShellCommand(String str) throws IOException {
         ParcelFileDescriptor parcelFileDescriptorExecuteShellCommand = getUiAutomation().executeShellCommand(str);
-        byte[] bArr = new byte[512];
+        byte[] bArr = new byte[Currencies.OMR];
         ParcelFileDescriptor.AutoCloseInputStream autoCloseInputStream = new ParcelFileDescriptor.AutoCloseInputStream(parcelFileDescriptorExecuteShellCommand);
         StringBuffer stringBuffer = new StringBuffer();
         while (true) {

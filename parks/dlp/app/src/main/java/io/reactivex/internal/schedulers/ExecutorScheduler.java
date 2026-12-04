@@ -23,7 +23,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class ExecutorScheduler extends Scheduler {
     static final Scheduler HELPER = Schedulers.single();
     final Executor executor;
@@ -389,17 +389,15 @@ public final class ExecutorScheduler extends Scheduler {
     }
 
     final class DelayedDispose implements Runnable {
-
-        /* JADX INFO: renamed from: dr */
-        private final DelayedRunnable f3912dr;
+        private final DelayedRunnable dr;
 
         DelayedDispose(DelayedRunnable delayedRunnable) {
-            this.f3912dr = delayedRunnable;
+            this.dr = delayedRunnable;
         }
 
         @Override // java.lang.Runnable
         public void run() {
-            DelayedRunnable delayedRunnable = this.f3912dr;
+            DelayedRunnable delayedRunnable = this.dr;
             delayedRunnable.direct.replace(ExecutorScheduler.this.scheduleDirect(delayedRunnable));
         }
     }

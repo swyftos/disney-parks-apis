@@ -8,12 +8,13 @@ import android.text.TextUtils;
 import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import com.microsoft.appcenter.ingestion.models.properties.StringTypedProperty;
 import java.util.Arrays;
 import java.util.MissingFormatArgumentException;
 import org.json.JSONArray;
 import org.json.JSONException;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class NotificationParams {
     private final Bundle data;
 
@@ -287,7 +288,7 @@ public class NotificationParams {
         if (TextUtils.isEmpty(localizationResourceForKey)) {
             return null;
         }
-        int identifier = resources.getIdentifier(localizationResourceForKey, "string", str);
+        int identifier = resources.getIdentifier(localizationResourceForKey, StringTypedProperty.TYPE, str);
         if (identifier == 0) {
             String strValueOf = String.valueOf(str2);
             String strUserFriendlyKey = userFriendlyKey(Constants.MessageNotificationKeys.TEXT_RESOURCE_SUFFIX.length() != 0 ? strValueOf.concat(Constants.MessageNotificationKeys.TEXT_RESOURCE_SUFFIX) : new String(strValueOf));
@@ -333,7 +334,7 @@ public class NotificationParams {
     }
 
     private static boolean isAnalyticsKey(String str) {
-        return str.startsWith(Constants.AnalyticsKeys.PREFIX) || str.equals("from");
+        return str.startsWith(Constants.AnalyticsKeys.PREFIX) || str.equals(Constants.MessagePayloadKeys.FROM);
     }
 
     private static boolean isReservedKey(String str) {

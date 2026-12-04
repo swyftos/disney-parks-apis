@@ -2,17 +2,17 @@ package com.amazonaws.internal.keyvaluestore;
 
 import android.security.keystore.KeyGenParameterSpec;
 import androidx.annotation.RequiresApi;
+import androidx.work.impl.WorkManagerImpl;
 import com.amazonaws.logging.Log;
 import com.amazonaws.logging.LogFactory;
-import com.amazonaws.services.p017s3.internal.crypto.JceEncryptionConstants;
-import com.google.android.gms.stats.CodePackage;
+import com.amazonaws.services.s3.internal.crypto.JceEncryptionConstants;
 import java.security.Key;
 import java.security.KeyStore;
 import javax.crypto.KeyGenerator;
 import javax.crypto.SecretKey;
 
-/* JADX INFO: loaded from: classes2.dex */
-@RequiresApi(api = 23)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@RequiresApi(api = WorkManagerImpl.MIN_JOB_SCHEDULER_API_LEVEL)
 class KeyProvider23 implements KeyProvider {
     private static final Log logger = LogFactory.getLog(KeyProvider23.class);
 
@@ -54,7 +54,7 @@ class KeyProvider23 implements KeyProvider {
             keyStore.load(null);
             if (!keyStore.containsAlias(str)) {
                 KeyGenerator keyGenerator = KeyGenerator.getInstance(JceEncryptionConstants.SYMMETRIC_KEY_ALGORITHM, "AndroidKeyStore");
-                keyGenerator.init(new KeyGenParameterSpec.Builder(str, 3).setBlockModes(CodePackage.GCM).setEncryptionPaddings("NoPadding").setKeySize(256).setRandomizedEncryptionRequired(false).build());
+                keyGenerator.init(new KeyGenParameterSpec.Builder(str, 3).setBlockModes("GCM").setEncryptionPaddings("NoPadding").setKeySize(256).setRandomizedEncryptionRequired(false).build());
                 secretKeyGenerateKey = keyGenerator.generateKey();
                 logger.info("Generated the encryption key identified by the keyAlias: " + str + " using AndroidKeyStore");
             } else {

@@ -24,7 +24,6 @@ import android.support.v4.app.INotificationSideChannel;
 import android.util.Log;
 import androidx.annotation.RequiresPermission;
 import androidx.annotation.RestrictTo;
-import com.amazonaws.mobileconnectors.p016s3.transferutility.TransferService;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.ArrayDeque;
@@ -39,7 +38,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class NotificationManagerCompat {
     public static final String ACTION_BIND_SIDE_CHANNEL = "android.support.BIND_NOTIFICATION_SIDE_CHANNEL";
     public static final String EXTRA_USE_SIDE_CHANNEL = "android.support.useSideChannel";
@@ -78,7 +77,7 @@ public final class NotificationManagerCompat {
 
     private NotificationManagerCompat(Context context) {
         this.mContext = context;
-        this.mNotificationManager = (NotificationManager) context.getSystemService(TransferService.INTENT_KEY_NOTIFICATION);
+        this.mNotificationManager = (NotificationManager) context.getSystemService("notification");
     }
 
     public void cancel(int i) {
@@ -570,27 +569,25 @@ public final class NotificationManagerCompat {
     }
 
     private static class NotifyTask implements Task {
-
-        /* JADX INFO: renamed from: id */
-        final int f80id;
+        final int id;
         final Notification notif;
         final String packageName;
         final String tag;
 
         NotifyTask(String str, int i, String str2, Notification notification) {
             this.packageName = str;
-            this.f80id = i;
+            this.id = i;
             this.tag = str2;
             this.notif = notification;
         }
 
         @Override // androidx.core.app.NotificationManagerCompat.Task
         public void send(INotificationSideChannel iNotificationSideChannel) throws RemoteException {
-            iNotificationSideChannel.notify(this.packageName, this.f80id, this.tag, this.notif);
+            iNotificationSideChannel.notify(this.packageName, this.id, this.tag, this.notif);
         }
 
         public String toString() {
-            return "NotifyTask[packageName:" + this.packageName + ", id:" + this.f80id + ", tag:" + this.tag + "]";
+            return "NotifyTask[packageName:" + this.packageName + ", id:" + this.id + ", tag:" + this.tag + "]";
         }
     }
 

@@ -6,7 +6,7 @@ import kotlin.reflect.jvm.internal.impl.types.KotlinType;
 import kotlin.reflect.jvm.internal.impl.types.SimpleType;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface FlexibleTypeDeserializer {
     @NotNull
     KotlinType create(@NotNull ProtoBuf.Type type, @NotNull String str, @NotNull SimpleType simpleType, @NotNull SimpleType simpleType2);
@@ -21,11 +21,11 @@ public interface FlexibleTypeDeserializer {
 
         @Override // kotlin.reflect.jvm.internal.impl.serialization.deserialization.FlexibleTypeDeserializer
         @NotNull
-        public KotlinType create(@NotNull ProtoBuf.Type proto, @NotNull String flexibleId, @NotNull SimpleType lowerBound, @NotNull SimpleType upperBound) {
-            Intrinsics.checkNotNullParameter(proto, "proto");
-            Intrinsics.checkNotNullParameter(flexibleId, "flexibleId");
-            Intrinsics.checkNotNullParameter(lowerBound, "lowerBound");
-            Intrinsics.checkNotNullParameter(upperBound, "upperBound");
+        public KotlinType create(@NotNull ProtoBuf.Type type, @NotNull String str, @NotNull SimpleType simpleType, @NotNull SimpleType simpleType2) {
+            Intrinsics.checkNotNullParameter(type, "proto");
+            Intrinsics.checkNotNullParameter(str, "flexibleId");
+            Intrinsics.checkNotNullParameter(simpleType, "lowerBound");
+            Intrinsics.checkNotNullParameter(simpleType2, "upperBound");
             throw new IllegalArgumentException("This method should not be used.");
         }
     }

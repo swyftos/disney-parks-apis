@@ -1,12 +1,11 @@
 package com.horcrux.svg;
 
-import androidx.camera.video.AudioStats;
 import com.facebook.react.bridge.Dynamic;
 import com.facebook.react.bridge.ReadableArray;
 import com.facebook.react.bridge.ReadableType;
 import java.util.ArrayList;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class SVGLength {
     final UnitType unit;
     final double value;
@@ -26,7 +25,7 @@ class SVGLength {
     }
 
     private SVGLength() {
-        this.value = AudioStats.AUDIO_AMPLITUDE_NONE;
+        this.value = 0.0d;
         this.unit = UnitType.UNKNOWN;
     }
 
@@ -42,7 +41,7 @@ class SVGLength {
         int i = length - 1;
         if (length == 0 || strTrim.equals("normal")) {
             this.unit = UnitType.UNKNOWN;
-            this.value = AudioStats.AUDIO_AMPLITUDE_NONE;
+            this.value = 0.0d;
             return;
         }
         if (strTrim.codePointAt(i) == 37) {
@@ -129,8 +128,8 @@ class SVGLength {
         this.value = Double.valueOf(strTrim).doubleValue();
     }
 
-    /* JADX INFO: renamed from: com.horcrux.svg.SVGLength$1 */
-    static /* synthetic */ class C43731 {
+    /* JADX INFO: renamed from: com.horcrux.svg.SVGLength$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$facebook$react$bridge$ReadableType;
 
         static {
@@ -152,7 +151,7 @@ class SVGLength {
     }
 
     static SVGLength from(Dynamic dynamic) {
-        int i = C43731.$SwitchMap$com$facebook$react$bridge$ReadableType[dynamic.getType().ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$facebook$react$bridge$ReadableType[dynamic.getType().ordinal()];
         if (i == 1) {
             return new SVGLength(dynamic.asDouble());
         }
@@ -171,7 +170,7 @@ class SVGLength {
     }
 
     static String toString(Dynamic dynamic) {
-        int i = C43731.$SwitchMap$com$facebook$react$bridge$ReadableType[dynamic.getType().ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$facebook$react$bridge$ReadableType[dynamic.getType().ordinal()];
         if (i == 1) {
             return String.valueOf(dynamic.asDouble());
         }
@@ -182,7 +181,7 @@ class SVGLength {
     }
 
     static ArrayList<SVGLength> arrayFrom(Dynamic dynamic) {
-        int i = C43731.$SwitchMap$com$facebook$react$bridge$ReadableType[dynamic.getType().ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$facebook$react$bridge$ReadableType[dynamic.getType().ordinal()];
         if (i == 1) {
             ArrayList<SVGLength> arrayList = new ArrayList<>(1);
             arrayList.add(new SVGLength(dynamic.asDouble()));

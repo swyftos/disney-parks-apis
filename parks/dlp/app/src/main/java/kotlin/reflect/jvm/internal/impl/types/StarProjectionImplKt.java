@@ -15,20 +15,20 @@ import kotlin.reflect.jvm.internal.impl.descriptors.TypeParameterDescriptor;
 import kotlin.reflect.jvm.internal.impl.resolve.descriptorUtil.DescriptorUtilsKt;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nStarProjectionImpl.kt\nKotlin\n*S Kotlin\n*F\n+ 1 StarProjectionImpl.kt\norg/jetbrains/kotlin/types/StarProjectionImplKt\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,101:1\n1557#2:102\n1628#2,3:103\n1557#2:106\n1628#2,3:107\n*S KotlinDebug\n*F\n+ 1 StarProjectionImpl.kt\norg/jetbrains/kotlin/types/StarProjectionImplKt\n*L\n66#1:102\n66#1:103,3\n73#1:106\n73#1:107,3\n*E\n"})
 public final class StarProjectionImplKt {
     private static final KotlinType buildStarProjectionTypeByTypeParameters(final List list, List list2, KotlinBuiltIns kotlinBuiltIns) {
         KotlinType kotlinTypeSubstitute = TypeSubstitutor.create(new TypeConstructorSubstitution() { // from class: kotlin.reflect.jvm.internal.impl.types.StarProjectionImplKt.buildStarProjectionTypeByTypeParameters.1
             @Override // kotlin.reflect.jvm.internal.impl.types.TypeConstructorSubstitution
-            public TypeProjection get(TypeConstructor key) {
-                Intrinsics.checkNotNullParameter(key, "key");
-                if (!list.contains(key)) {
+            public TypeProjection get(TypeConstructor typeConstructor) {
+                Intrinsics.checkNotNullParameter(typeConstructor, "key");
+                if (!list.contains(typeConstructor)) {
                     return null;
                 }
-                ClassifierDescriptor classifierDescriptorMo5739getDeclarationDescriptor = key.mo5739getDeclarationDescriptor();
-                Intrinsics.checkNotNull(classifierDescriptorMo5739getDeclarationDescriptor, "null cannot be cast to non-null type org.jetbrains.kotlin.descriptors.TypeParameterDescriptor");
-                return TypeUtils.makeStarProjection((TypeParameterDescriptor) classifierDescriptorMo5739getDeclarationDescriptor);
+                ClassifierDescriptor classifierDescriptorMo32getDeclarationDescriptor = typeConstructor.mo32getDeclarationDescriptor();
+                Intrinsics.checkNotNull(classifierDescriptorMo32getDeclarationDescriptor, "null cannot be cast to non-null type org.jetbrains.kotlin.descriptors.TypeParameterDescriptor");
+                return TypeUtils.makeStarProjection((TypeParameterDescriptor) classifierDescriptorMo32getDeclarationDescriptor);
             }
         }).substitute((KotlinType) CollectionsKt.first(list2), Variance.OUT_VARIANCE);
         if (kotlinTypeSubstitute != null) {

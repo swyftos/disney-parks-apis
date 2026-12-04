@@ -5,7 +5,7 @@ import android.view.Choreographer;
 import androidx.collection.SimpleArrayMap;
 import java.util.ArrayList;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class AnimationHandler {
     public static final ThreadLocal sAnimatorHandler = new ThreadLocal();
     private AnimationFrameCallbackProvider mProvider;

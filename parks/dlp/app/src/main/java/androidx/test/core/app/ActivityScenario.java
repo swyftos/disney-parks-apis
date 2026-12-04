@@ -11,7 +11,7 @@ import androidx.annotation.Nullable;
 import androidx.lifecycle.Lifecycle;
 import androidx.test.internal.platform.ServiceLoaderWrapper;
 import androidx.test.internal.platform.app.ActivityInvoker;
-import androidx.test.internal.platform.p012os.ControlledLooper;
+import androidx.test.internal.platform.os.ControlledLooper;
 import androidx.test.internal.util.Checks;
 import androidx.test.platform.app.InstrumentationRegistry;
 import androidx.test.runner.lifecycle.ActivityLifecycleCallback;
@@ -26,7 +26,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.Condition;
 import java.util.concurrent.locks.ReentrantLock;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class ActivityScenario<A extends Activity> implements AutoCloseable, Closeable {
     private static final Map STEADY_STATES;
     private static final String TAG = "ActivityScenario";
@@ -40,7 +40,7 @@ public final class ActivityScenario<A extends Activity> implements AutoCloseable
     private final Condition stateChangedCondition;
 
     public interface ActivityAction<A extends Activity> {
-        void perform(A a2);
+        void perform(A a);
     }
 
     static {
@@ -69,7 +69,7 @@ public final class ActivityScenario<A extends Activity> implements AutoCloseable
                 if (ActivityScenario.activityMatchesIntent(ActivityScenario.this.startActivityIntent, activity)) {
                     ActivityScenario.this.lock.lock();
                     try {
-                        int i = C12712.$SwitchMap$androidx$test$runner$lifecycle$Stage[ActivityScenario.this.currentActivityStage.ordinal()];
+                        int i = AnonymousClass2.$SwitchMap$androidx$test$runner$lifecycle$Stage[ActivityScenario.this.currentActivityStage.ordinal()];
                         if (i != 1 && i != 2) {
                             if (ActivityScenario.this.currentActivity != activity) {
                                 Log.v(ActivityScenario.TAG, String.format("Activity lifecycle changed event received but ignored because the activity instance does not match. currentActivity=%s, receivedActivity=%s", ActivityScenario.this.currentActivity, activity));
@@ -112,7 +112,7 @@ public final class ActivityScenario<A extends Activity> implements AutoCloseable
                 if (ActivityScenario.activityMatchesIntent(ActivityScenario.this.startActivityIntent, activity)) {
                     ActivityScenario.this.lock.lock();
                     try {
-                        int i = C12712.$SwitchMap$androidx$test$runner$lifecycle$Stage[ActivityScenario.this.currentActivityStage.ordinal()];
+                        int i = AnonymousClass2.$SwitchMap$androidx$test$runner$lifecycle$Stage[ActivityScenario.this.currentActivityStage.ordinal()];
                         if (i != 1 && i != 2) {
                             if (ActivityScenario.this.currentActivity != activity) {
                                 Log.v(ActivityScenario.TAG, String.format("Activity lifecycle changed event received but ignored because the activity instance does not match. currentActivity=%s, receivedActivity=%s", ActivityScenario.this.currentActivity, activity));
@@ -261,7 +261,7 @@ public final class ActivityScenario<A extends Activity> implements AutoCloseable
             return this;
         }
         Checks.checkState((state2 == Lifecycle.State.DESTROYED || currentActivityState.activity == null) ? false : true, String.format("Cannot move to state \"%s\" since the Activity has been destroyed already", state));
-        int i = C12712.$SwitchMap$android$arch$lifecycle$Lifecycle$State[state.ordinal()];
+        int i = AnonymousClass2.$SwitchMap$android$arch$lifecycle$Lifecycle$State[state.ordinal()];
         if (i == 1) {
             this.activityInvoker.stopActivity(currentActivityState.activity);
         } else if (i == 2) {
@@ -278,8 +278,8 @@ public final class ActivityScenario<A extends Activity> implements AutoCloseable
         return this;
     }
 
-    /* JADX INFO: renamed from: androidx.test.core.app.ActivityScenario$2 */
-    static /* synthetic */ class C12712 {
+    /* JADX INFO: renamed from: androidx.test.core.app.ActivityScenario$2, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass2 {
         static final /* synthetic */ int[] $SwitchMap$android$arch$lifecycle$Lifecycle$State;
         static final /* synthetic */ int[] $SwitchMap$androidx$test$runner$lifecycle$Stage;
 

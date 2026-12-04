@@ -1,6 +1,6 @@
 package com.google.protobuf;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class ManifestSchemaFactory implements SchemaFactory {
     private static final MessageInfoFactory EMPTY_FACTORY = new MessageInfoFactory() { // from class: com.google.protobuf.ManifestSchemaFactory.1
         @Override // com.google.protobuf.MessageInfoFactory
@@ -49,8 +49,8 @@ final class ManifestSchemaFactory implements SchemaFactory {
         return MessageSchema.newSchema(cls, messageInfo, NewInstanceSchemas.full(), ListFieldSchema.full(), SchemaUtil.unknownFieldSetFullSchema(), null, MapFieldSchemas.full());
     }
 
-    /* JADX INFO: renamed from: com.google.protobuf.ManifestSchemaFactory$2 */
-    static /* synthetic */ class C43302 {
+    /* JADX INFO: renamed from: com.google.protobuf.ManifestSchemaFactory$2, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass2 {
         static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$ProtoSyntax;
 
         static {
@@ -64,7 +64,7 @@ final class ManifestSchemaFactory implements SchemaFactory {
     }
 
     private static boolean allowExtensions(MessageInfo messageInfo) {
-        return C43302.$SwitchMap$com$google$protobuf$ProtoSyntax[messageInfo.getSyntax().ordinal()] != 1;
+        return AnonymousClass2.$SwitchMap$com$google$protobuf$ProtoSyntax[messageInfo.getSyntax().ordinal()] != 1;
     }
 
     private static MessageInfoFactory getDefaultMessageInfoFactory() {

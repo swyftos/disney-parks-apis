@@ -6,12 +6,12 @@ import android.view.View;
 import androidx.annotation.FloatRange;
 import androidx.annotation.RestrictTo;
 import androidx.camera.video.AudioStats;
+import androidx.constraintlayout.motion.widget.Key;
 import androidx.core.view.ViewCompat;
 import androidx.dynamicanimation.animation.DynamicAnimation;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.ArrayList;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public abstract class DynamicAnimation<T extends DynamicAnimation<T>> implements AnimationHandler.AnimationFrameCallback {
     public static final float MIN_VISIBLE_CHANGE_ALPHA = 0.00390625f;
     public static final float MIN_VISIBLE_CHANGE_PIXELS = 1.0f;
@@ -84,7 +84,7 @@ public abstract class DynamicAnimation<T extends DynamicAnimation<T>> implements
             return view.getScaleY();
         }
     };
-    public static final ViewProperty ROTATION = new ViewProperty("rotation") { // from class: androidx.dynamicanimation.animation.DynamicAnimation.6
+    public static final ViewProperty ROTATION = new ViewProperty(Key.ROTATION) { // from class: androidx.dynamicanimation.animation.DynamicAnimation.6
         @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
         public void setValue(View view, float f) {
             view.setRotation(f);
@@ -117,9 +117,7 @@ public abstract class DynamicAnimation<T extends DynamicAnimation<T>> implements
             return view.getRotationY();
         }
     };
-
-    /* JADX INFO: renamed from: X */
-    public static final ViewProperty f88X = new ViewProperty("x") { // from class: androidx.dynamicanimation.animation.DynamicAnimation.9
+    public static final ViewProperty X = new ViewProperty("x") { // from class: androidx.dynamicanimation.animation.DynamicAnimation.9
         @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
         public void setValue(View view, float f) {
             view.setX(f);
@@ -130,9 +128,7 @@ public abstract class DynamicAnimation<T extends DynamicAnimation<T>> implements
             return view.getX();
         }
     };
-
-    /* JADX INFO: renamed from: Y */
-    public static final ViewProperty f89Y = new ViewProperty("y") { // from class: androidx.dynamicanimation.animation.DynamicAnimation.10
+    public static final ViewProperty Y = new ViewProperty("y") { // from class: androidx.dynamicanimation.animation.DynamicAnimation.10
         @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
         public void setValue(View view, float f) {
             view.setY(f);
@@ -143,9 +139,7 @@ public abstract class DynamicAnimation<T extends DynamicAnimation<T>> implements
             return view.getY();
         }
     };
-
-    /* JADX INFO: renamed from: Z */
-    public static final ViewProperty f90Z = new ViewProperty("z") { // from class: androidx.dynamicanimation.animation.DynamicAnimation.11
+    public static final ViewProperty Z = new ViewProperty("z") { // from class: androidx.dynamicanimation.animation.DynamicAnimation.11
         @Override // androidx.dynamicanimation.animation.FloatPropertyCompat
         public void setValue(View view, float f) {
             ViewCompat.setZ(view, f);
@@ -217,7 +211,7 @@ public abstract class DynamicAnimation<T extends DynamicAnimation<T>> implements
     }
 
     DynamicAnimation(final FloatValueHolder floatValueHolder) {
-        this.mVelocity = BitmapDescriptorFactory.HUE_RED;
+        this.mVelocity = 0.0f;
         this.mValue = Float.MAX_VALUE;
         this.mStartValueIsSet = false;
         this.mRunning = false;
@@ -242,7 +236,7 @@ public abstract class DynamicAnimation<T extends DynamicAnimation<T>> implements
     }
 
     DynamicAnimation(Object obj, FloatPropertyCompat floatPropertyCompat) {
-        this.mVelocity = BitmapDescriptorFactory.HUE_RED;
+        this.mVelocity = 0.0f;
         this.mValue = Float.MAX_VALUE;
         this.mStartValueIsSet = false;
         this.mRunning = false;
@@ -313,7 +307,7 @@ public abstract class DynamicAnimation<T extends DynamicAnimation<T>> implements
     }
 
     public T setMinimumVisibleChange(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, fromInclusive = false) float f) {
-        if (f <= BitmapDescriptorFactory.HUE_RED) {
+        if (f <= 0.0f) {
             throw new IllegalArgumentException("Minimum visible change must be positive.");
         }
         this.mMinVisibleChange = f;

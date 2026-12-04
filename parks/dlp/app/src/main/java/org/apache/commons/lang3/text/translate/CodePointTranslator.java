@@ -3,7 +3,7 @@ package org.apache.commons.lang3.text.translate;
 import java.io.IOException;
 import java.io.Writer;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @Deprecated
 public abstract class CodePointTranslator extends CharSequenceTranslator {
     public abstract boolean translate(int i, Writer writer) throws IOException;

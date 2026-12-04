@@ -6,9 +6,8 @@ import androidx.annotation.NonNull;
 import androidx.camera.core.ImageProxy;
 import androidx.camera.core.impl.utils.TransformUtils;
 import androidx.camera.view.TransformExperimental;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @TransformExperimental
 public final class ImageProxyTransformFactory {
     private boolean mUsingCropRect;
@@ -43,7 +42,7 @@ public final class ImageProxyTransformFactory {
         if (this.mUsingCropRect) {
             return new RectF(imageProxy.getCropRect());
         }
-        return new RectF(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, imageProxy.getWidth(), imageProxy.getHeight());
+        return new RectF(0.0f, 0.0f, imageProxy.getWidth(), imageProxy.getHeight());
     }
 
     private int getRotationDegrees(ImageProxy imageProxy) {
@@ -55,8 +54,8 @@ public final class ImageProxyTransformFactory {
 
     static RectF getRotatedCropRect(RectF rectF, int i) {
         if (TransformUtils.is90or270(i)) {
-            return new RectF(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, rectF.height(), rectF.width());
+            return new RectF(0.0f, 0.0f, rectF.height(), rectF.width());
         }
-        return new RectF(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, rectF.width(), rectF.height());
+        return new RectF(0.0f, 0.0f, rectF.width(), rectF.height());
     }
 }

@@ -1,15 +1,13 @@
 package com.facebook.soloader;
 
+import com.fasterxml.jackson.dataformat.cbor.CBORConstants;
 import java.io.File;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.channels.ClosedByInterruptException;
-import kotlin.UShort;
-import okhttp3.internal.p166ws.WebSocketProtocol;
-import org.bouncycastle.asn1.cmc.BodyPartID;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class MinElf {
     public static final int DT_NEEDED = 1;
     public static final int DT_NULL = 0;
@@ -53,7 +51,7 @@ public final class MinElf {
                     throw e;
                 }
                 Thread.interrupted();
-                LogUtil.m1406e("MinElf", "retrying extract_DT_NEEDED due to ClosedByInterruptException", e);
+                LogUtil.e("MinElf", "retrying extract_DT_NEEDED due to ClosedByInterruptException", e);
                 elfFileChannel.openChannel();
             }
         }
@@ -90,7 +88,7 @@ public final class MinElf {
         long j11 = z ? getu32(elfByteChannel, byteBufferAllocate, 28L) : get64(elfByteChannel, byteBufferAllocate, 32L);
         long j12 = z ? getu16(elfByteChannel, byteBufferAllocate, 44L) : getu16(elfByteChannel, byteBufferAllocate, 56L);
         int i = getu16(elfByteChannel, byteBufferAllocate, z ? 42L : 54L);
-        if (j12 == WebSocketProtocol.PAYLOAD_SHORT_MAX) {
+        if (j12 == 65535) {
             long j13 = z ? getu32(elfByteChannel, byteBufferAllocate, 32L) : get64(elfByteChannel, byteBufferAllocate, 40L);
             if (z) {
                 j12 = getu32(elfByteChannel, byteBufferAllocate, j13 + 28);
@@ -247,17 +245,17 @@ public final class MinElf {
 
     private static long getu32(ElfByteChannel elfByteChannel, ByteBuffer byteBuffer, long j) {
         read(elfByteChannel, byteBuffer, 4, j);
-        return ((long) byteBuffer.getInt()) & BodyPartID.bodyIdMax;
+        return ((long) byteBuffer.getInt()) & 4294967295L;
     }
 
     private static int getu16(ElfByteChannel elfByteChannel, ByteBuffer byteBuffer, long j) {
         read(elfByteChannel, byteBuffer, 2, j);
-        return byteBuffer.getShort() & UShort.MAX_VALUE;
+        return byteBuffer.getShort() & 65535;
     }
 
     private static short getu8(ElfByteChannel elfByteChannel, ByteBuffer byteBuffer, long j) {
         read(elfByteChannel, byteBuffer, 1, j);
-        return (short) (byteBuffer.get() & 255);
+        return (short) (byteBuffer.get() & CBORConstants.BYTE_BREAK);
     }
 
     @DoNotStripAny

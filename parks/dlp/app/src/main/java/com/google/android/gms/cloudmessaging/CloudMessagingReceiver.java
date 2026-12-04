@@ -10,17 +10,17 @@ import android.text.TextUtils;
 import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.annotation.WorkerThread;
+import com.fasterxml.jackson.core.JsonLocation;
 import com.google.android.gms.common.util.concurrent.NamedThreadFactory;
 import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.Tasks;
-import com.google.firebase.messaging.Constants;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class CloudMessagingReceiver extends BroadcastReceiver {
     private final ExecutorService zza = com.google.android.gms.internal.cloudmessaging.zza.zza().zza(new NamedThreadFactory("firebase-iid-executor"), com.google.android.gms.internal.cloudmessaging.zzf.zza);
 
@@ -108,7 +108,7 @@ public abstract class CloudMessagingReceiver extends BroadcastReceiver {
         }
         if (!IntentActionKeys.NOTIFICATION_DISMISS.equals(intent.getAction())) {
             Log.e("CloudMessagingReceiver", "Unknown notification action");
-            return 500;
+            return JsonLocation.MAX_CONTENT_SNIPPET;
         }
         onNotificationDismissed(context, extras);
         return -1;
@@ -117,14 +117,14 @@ public abstract class CloudMessagingReceiver extends BroadcastReceiver {
     private final int zzb(Context context, Intent intent) {
         Task<Void> taskZza;
         if (intent.getExtras() == null) {
-            return 500;
+            return JsonLocation.MAX_CONTENT_SNIPPET;
         }
-        String stringExtra = intent.getStringExtra(Constants.MessagePayloadKeys.MSGID);
+        String stringExtra = intent.getStringExtra("google.message_id");
         if (TextUtils.isEmpty(stringExtra)) {
             taskZza = Tasks.forResult(null);
         } else {
             Bundle bundle = new Bundle();
-            bundle.putString(Constants.MessagePayloadKeys.MSGID, stringExtra);
+            bundle.putString("google.message_id", stringExtra);
             taskZza = zze.zza(context).zza(2, bundle);
         }
         int iOnMessageReceive = onMessageReceive(context, new CloudMessage(intent));

@@ -1,6 +1,5 @@
 package com.google.android.gms.internal.mlkit_vision_barcode_bundled;
 
-import androidx.camera.video.AudioStats;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
 /* JADX WARN: Enum visitor error
@@ -13,7 +12,7 @@ jadx.core.utils.exceptions.JadxRuntimeException: Init of enum field 'zzb' uses e
 	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:102)
  */
 /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class zzes {
     public static final zzes zza;
     public static final zzes zzb;
@@ -38,7 +37,7 @@ public final class zzes {
         zzc = zzesVar3;
         zzes zzesVar4 = new zzes("FLOAT", 3, Float.TYPE, Float.class, Float.valueOf(BitmapDescriptorFactory.HUE_RED));
         zzd = zzesVar4;
-        zzes zzesVar5 = new zzes("DOUBLE", 4, Double.TYPE, Double.class, Double.valueOf(AudioStats.AUDIO_AMPLITUDE_NONE));
+        zzes zzesVar5 = new zzes("DOUBLE", 4, Double.TYPE, Double.class, Double.valueOf(0.0d));
         zze = zzesVar5;
         zzes zzesVar6 = new zzes("BOOLEAN", 5, Boolean.TYPE, Boolean.class, Boolean.FALSE);
         zzf = zzesVar6;

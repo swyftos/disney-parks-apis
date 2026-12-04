@@ -4,15 +4,15 @@ import android.annotation.SuppressLint;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
-import androidx.lifecycle.Lifecycle;
-import androidx.lifecycle.LifecycleEventObserver;
-import androidx.lifecycle.LifecycleOwner;
+import androidx.savedstate.Lifecycle;
+import androidx.savedstate.LifecycleEventObserver;
+import androidx.savedstate.LifecycleOwner;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class MenuHostHelper {
     private final Runnable mOnInvalidateMenuCallback;
     private final CopyOnWriteArrayList mMenuProviders = new CopyOnWriteArrayList();
@@ -66,7 +66,7 @@ public class MenuHostHelper {
             lifecycleContainer.clearObservers();
         }
         this.mProviderToLifecycleContainers.put(menuProvider, new LifecycleContainer(lifecycle, new LifecycleEventObserver() { // from class: androidx.core.view.MenuHostHelper$$ExternalSyntheticLambda1
-            @Override // androidx.lifecycle.LifecycleEventObserver
+            @Override // androidx.savedstate.LifecycleEventObserver
             public final void onStateChanged(LifecycleOwner lifecycleOwner2, Lifecycle.Event event) {
                 this.f$0.lambda$addMenuProvider$0(menuProvider, lifecycleOwner2, event);
             }
@@ -88,7 +88,7 @@ public class MenuHostHelper {
             lifecycleContainer.clearObservers();
         }
         this.mProviderToLifecycleContainers.put(menuProvider, new LifecycleContainer(lifecycle, new LifecycleEventObserver() { // from class: androidx.core.view.MenuHostHelper$$ExternalSyntheticLambda0
-            @Override // androidx.lifecycle.LifecycleEventObserver
+            @Override // androidx.savedstate.LifecycleEventObserver
             public final void onStateChanged(LifecycleOwner lifecycleOwner2, Lifecycle.Event event) {
                 this.f$0.lambda$addMenuProvider$1(state, menuProvider, lifecycleOwner2, event);
             }

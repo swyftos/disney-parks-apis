@@ -1,17 +1,14 @@
 package androidx.media3.extractor;
 
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.exoplayer.DefaultLoadControl;
-import com.disney.p026id.android.tracker.OneIDTracker;
-import com.google.common.base.Ascii;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.util.ArrayList;
 import java.util.List;
-import okio.Utf8;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public class OpusUtil {
     public static final int MAX_BYTES_PER_SECOND = 63750;
@@ -25,7 +22,7 @@ public class OpusUtil {
         if (i4 != 0) {
             i = 2;
             if (i4 != 1 && i4 != 2) {
-                i = b2 & Utf8.REPLACEMENT_BYTE;
+                i = b2 & 63;
             }
         } else {
             i = 1;
@@ -37,7 +34,7 @@ public class OpusUtil {
         } else if (i5 >= 12) {
             i2 = 10000 << (i5 & 1);
         } else {
-            i2 = i6 == 3 ? OneIDTracker.CONTEXT_TIMEOUT_MILLI_SEC : 10000 << i6;
+            i2 = i6 == 3 ? 60000 : 10000 << i6;
         }
         return ((long) i) * ((long) i2);
     }
@@ -58,7 +55,7 @@ public class OpusUtil {
 
     public static int parseOggPacketAudioSampleCount(ByteBuffer byteBuffer) {
         int oggPacketForPreAudioSampleByteCount = parseOggPacketForPreAudioSampleByteCount(byteBuffer);
-        int i = byteBuffer.get(oggPacketForPreAudioSampleByteCount + 26) + Ascii.ESC + oggPacketForPreAudioSampleByteCount;
+        int i = byteBuffer.get(oggPacketForPreAudioSampleByteCount + 26) + 27 + oggPacketForPreAudioSampleByteCount;
         return (int) ((getPacketDurationUs(byteBuffer.get(i), byteBuffer.limit() - i > 1 ? byteBuffer.get(i + 1) : (byte) 0) * 48000) / 1000000);
     }
 
@@ -100,6 +97,6 @@ public class OpusUtil {
     }
 
     private static long sampleCountToNanoseconds(long j) {
-        return (j * C0740C.NANOS_PER_SECOND) / 48000;
+        return (j * C.NANOS_PER_SECOND) / 48000;
     }
 }

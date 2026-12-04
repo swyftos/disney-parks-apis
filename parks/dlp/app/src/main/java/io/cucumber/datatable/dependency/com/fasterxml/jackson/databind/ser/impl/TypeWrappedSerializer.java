@@ -9,7 +9,7 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.jsontype.
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.ser.ContextualSerializer;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class TypeWrappedSerializer extends JsonSerializer<Object> implements ContextualSerializer {
     protected final JsonSerializer<Object> _serializer;
     protected final TypeSerializer _typeSerializer;

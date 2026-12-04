@@ -10,7 +10,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
 import androidx.annotation.WorkerThread;
-import androidx.media3.exoplayer.dash.offline.DashDownloader$$ExternalSyntheticLambda0;
+import androidx.media3.exoplayer.dash.offline.DashDownloader$;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.File;
@@ -21,7 +21,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ProfileInstaller {
     public static final int DIAGNOSTIC_CURRENT_PROFILE_DOES_NOT_EXIST = 2;
     public static final int DIAGNOSTIC_CURRENT_PROFILE_EXISTS = 1;
@@ -209,7 +209,7 @@ public class ProfileInstaller {
 
     @WorkerThread
     public static void writeProfile(@NonNull Context context) {
-        writeProfile(context, new DashDownloader$$ExternalSyntheticLambda0(), EMPTY_DIAGNOSTICS);
+        writeProfile(context, new DashDownloader$.ExternalSyntheticLambda0(), EMPTY_DIAGNOSTICS);
     }
 
     @WorkerThread

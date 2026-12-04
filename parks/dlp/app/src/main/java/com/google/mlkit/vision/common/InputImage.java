@@ -21,7 +21,7 @@ import java.lang.annotation.RetentionPolicy;
 import java.nio.ByteBuffer;
 import javax.annotation.concurrent.Immutable;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @Immutable
 public class InputImage implements MLTaskInput {
 

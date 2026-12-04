@@ -1,6 +1,6 @@
 package androidx.media3.extractor.amr;
 
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.DataReader;
 import androidx.media3.common.Format;
 import androidx.media3.common.MimeTypes;
@@ -26,7 +26,7 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class AmrExtractor implements Extractor {
     public static final int FLAG_ENABLE_CONSTANT_BITRATE_SEEKING = 1;
@@ -232,7 +232,7 @@ public final class AmrExtractor implements Extractor {
         }
         int i3 = this.flags;
         if ((i3 & 1) == 0 || j == -1 || ((i2 = this.firstSampleSize) != -1 && i2 != this.currentSampleSize)) {
-            SeekMap.Unseekable unseekable = new SeekMap.Unseekable(C0740C.TIME_UNSET);
+            SeekMap.Unseekable unseekable = new SeekMap.Unseekable(C.TIME_UNSET);
             this.seekMap = unseekable;
             this.extractorOutput.seekMap(unseekable);
             this.hasOutputSeekMap = true;

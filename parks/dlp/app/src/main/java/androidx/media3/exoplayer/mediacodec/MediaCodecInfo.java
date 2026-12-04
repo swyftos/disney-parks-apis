@@ -12,9 +12,8 @@ import androidx.media3.common.util.Log;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
 import androidx.media3.exoplayer.DecoderReuseEvaluation;
-import gherkin.GherkinLanguageConstants;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class MediaCodecInfo {
     public static final int MAX_SUPPORTED_INSTANCES_UNKNOWN = -1;
@@ -227,16 +226,16 @@ public final class MediaCodecInfo {
                 return true;
             }
             if (iAreResolutionAndFrameRateCovered == 1) {
-                logNoSupport("sizeAndRate.cover, " + i + "x" + i2 + GherkinLanguageConstants.TAG_PREFIX + d);
+                logNoSupport("sizeAndRate.cover, " + i + "x" + i2 + "@" + d);
                 return false;
             }
         }
         if (!areSizeAndRateSupportedV21(videoCapabilities, i, i2, d)) {
             if (i >= i2 || !needsRotatedVerticalResolutionWorkaround(this.name) || !areSizeAndRateSupportedV21(videoCapabilities, i2, i, d)) {
-                logNoSupport("sizeAndRate.support, " + i + "x" + i2 + GherkinLanguageConstants.TAG_PREFIX + d);
+                logNoSupport("sizeAndRate.support, " + i + "x" + i2 + "@" + d);
                 return false;
             }
-            logAssumedSupport("sizeAndRate.rotated, " + i + "x" + i2 + GherkinLanguageConstants.TAG_PREFIX + d);
+            logAssumedSupport("sizeAndRate.rotated, " + i + "x" + i2 + "@" + d);
         }
         return true;
     }
@@ -291,11 +290,11 @@ public final class MediaCodecInfo {
     }
 
     private void logNoSupport(String str) {
-        Log.m224d(TAG, "NoSupport [" + str + "] [" + this.name + ", " + this.mimeType + "] [" + Util.DEVICE_DEBUG_INFO + "]");
+        Log.d(TAG, "NoSupport [" + str + "] [" + this.name + ", " + this.mimeType + "] [" + Util.DEVICE_DEBUG_INFO + "]");
     }
 
     private void logAssumedSupport(String str) {
-        Log.m224d(TAG, "AssumedSupport [" + str + "] [" + this.name + ", " + this.mimeType + "] [" + Util.DEVICE_DEBUG_INFO + "]");
+        Log.d(TAG, "AssumedSupport [" + str + "] [" + this.name + ", " + this.mimeType + "] [" + Util.DEVICE_DEBUG_INFO + "]");
     }
 
     private static int adjustMaxInputChannelCount(String str, String str2, int i) {
@@ -308,7 +307,7 @@ public final class MediaCodecInfo {
         } else {
             i2 = MimeTypes.AUDIO_E_AC3.equals(str2) ? 16 : 30;
         }
-        Log.m230w(TAG, "AssumedMaxChannelAdjustment: " + str + ", [" + i + " to " + i2 + "]");
+        Log.w(TAG, "AssumedMaxChannelAdjustment: " + str + ", [" + i + " to " + i2 + "]");
         return i2;
     }
 

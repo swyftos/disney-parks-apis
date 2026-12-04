@@ -15,8 +15,8 @@ import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0007\u0018\u00002\u00020\u0001B7\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u000e\u0010\u0006\u001a\n\u0012\u0004\u0012\u00020\b\u0018\u00010\u0007\u0012\b\u0010\t\u001a\u0004\u0018\u00010\n\u0012\u0006\u0010\u000b\u001a\u00020\f¢\u0006\u0002\u0010\rJ\b\u0010\u0004\u001a\u00020\u0005H\u0016J\u000e\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\u00030\u0012H\u0016J\b\u0010\t\u001a\u00020\nH\u0016J\u000e\u0010\u000f\u001a\b\u0012\u0004\u0012\u00020\u00100\u0007H\u0016J\u000e\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\b0\u0007H\u0016R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u000b\u001a\u00020\fX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\u000eR\u0014\u0010\u000f\u001a\b\u0012\u0004\u0012\u00020\u00100\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\b0\u0007X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0013"}, m1836d2 = {"Lcom/urbanairship/android/layout/environment/DefaultViewEnvironment;", "Lcom/urbanairship/android/layout/environment/ViewEnvironment;", "activity", "Landroid/app/Activity;", "activityMonitor", "Lcom/urbanairship/app/ActivityMonitor;", "webViewClientFactory", "Lcom/urbanairship/android/layout/util/Factory;", "Lcom/urbanairship/webkit/AirshipWebViewClient;", "imageCache", "Lcom/urbanairship/android/layout/util/ImageCache;", "isIgnoringSafeAreas", "", "(Landroid/app/Activity;Lcom/urbanairship/app/ActivityMonitor;Lcom/urbanairship/android/layout/util/Factory;Lcom/urbanairship/android/layout/util/ImageCache;Z)V", "()Z", "webChromeClientFactory", "Landroid/webkit/WebChromeClient;", "hostingActivityPredicate", "Lcom/urbanairship/Predicate;", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
+@Metadata(d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0007\u0018\u00002\u00020\u0001B7\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u000e\u0010\u0006\u001a\n\u0012\u0004\u0012\u00020\b\u0018\u00010\u0007\u0012\b\u0010\t\u001a\u0004\u0018\u00010\n\u0012\u0006\u0010\u000b\u001a\u00020\f¢\u0006\u0002\u0010\rJ\b\u0010\u0004\u001a\u00020\u0005H\u0016J\u000e\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\u00030\u0012H\u0016J\b\u0010\t\u001a\u00020\nH\u0016J\u000e\u0010\u000f\u001a\b\u0012\u0004\u0012\u00020\u00100\u0007H\u0016J\u000e\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\b0\u0007H\u0016R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u000b\u001a\u00020\fX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\u000eR\u0014\u0010\u000f\u001a\b\u0012\u0004\u0012\u00020\u00100\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\b0\u0007X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0013"}, d2 = {"Lcom/urbanairship/android/layout/environment/DefaultViewEnvironment;", "Lcom/urbanairship/android/layout/environment/ViewEnvironment;", "activity", "Landroid/app/Activity;", "activityMonitor", "Lcom/urbanairship/app/ActivityMonitor;", "webViewClientFactory", "Lcom/urbanairship/android/layout/util/Factory;", "Lcom/urbanairship/webkit/AirshipWebViewClient;", "imageCache", "Lcom/urbanairship/android/layout/util/ImageCache;", "isIgnoringSafeAreas", "", "(Landroid/app/Activity;Lcom/urbanairship/app/ActivityMonitor;Lcom/urbanairship/android/layout/util/Factory;Lcom/urbanairship/android/layout/util/ImageCache;Z)V", "()Z", "webChromeClientFactory", "Landroid/webkit/WebChromeClient;", "hostingActivityPredicate", "Lcom/urbanairship/Predicate;", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public final class DefaultViewEnvironment implements ViewEnvironment {
     private final Activity activity;
@@ -27,8 +27,8 @@ public final class DefaultViewEnvironment implements ViewEnvironment {
     private final Factory webViewClientFactory;
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final CachedImage imageCache$lambda$2(String it) {
-        Intrinsics.checkNotNullParameter(it, "it");
+    public static final CachedImage imageCache$lambda$2(String str) {
+        Intrinsics.checkNotNullParameter(str, "it");
         return null;
     }
 
@@ -65,9 +65,9 @@ public final class DefaultViewEnvironment implements ViewEnvironment {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final WebChromeClient webChromeClientFactory$lambda$0(DefaultViewEnvironment this$0) {
-        Intrinsics.checkNotNullParameter(this$0, "this$0");
-        return new AirshipWebChromeClient(this$0.activity);
+    public static final WebChromeClient webChromeClientFactory$lambda$0(DefaultViewEnvironment defaultViewEnvironment) {
+        Intrinsics.checkNotNullParameter(defaultViewEnvironment, "this$0");
+        return new AirshipWebChromeClient(defaultViewEnvironment.activity);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -83,10 +83,10 @@ public final class DefaultViewEnvironment implements ViewEnvironment {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final boolean hostingActivityPredicate$lambda$3(DefaultViewEnvironment this$0, Activity activityToCheck) {
-        Intrinsics.checkNotNullParameter(this$0, "this$0");
-        Intrinsics.checkNotNullParameter(activityToCheck, "activityToCheck");
-        return activityToCheck == this$0.activity;
+    public static final boolean hostingActivityPredicate$lambda$3(DefaultViewEnvironment defaultViewEnvironment, Activity activity) {
+        Intrinsics.checkNotNullParameter(defaultViewEnvironment, "this$0");
+        Intrinsics.checkNotNullParameter(activity, "activityToCheck");
+        return activity == defaultViewEnvironment.activity;
     }
 
     @Override // com.urbanairship.android.layout.environment.ViewEnvironment

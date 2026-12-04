@@ -3,7 +3,7 @@ package androidx.emoji2.text.flatbuffer;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class MetadataItem extends Table {
     public static void ValidateVersion() {
         Constants.FLATBUFFERS_1_12_0();
@@ -27,24 +27,23 @@ public final class MetadataItem extends Table {
         return this;
     }
 
-    /* JADX INFO: renamed from: id */
-    public int m212id() {
+    public int id() {
         int i__offset = __offset(4);
         if (i__offset != 0) {
-            return this.f97bb.getInt(i__offset + this.bb_pos);
+            return this.bb.getInt(i__offset + this.bb_pos);
         }
         return 0;
     }
 
     public boolean emojiStyle() {
         int i__offset = __offset(6);
-        return (i__offset == 0 || this.f97bb.get(i__offset + this.bb_pos) == 0) ? false : true;
+        return (i__offset == 0 || this.bb.get(i__offset + this.bb_pos) == 0) ? false : true;
     }
 
     public short sdkAdded() {
         int i__offset = __offset(8);
         if (i__offset != 0) {
-            return this.f97bb.getShort(i__offset + this.bb_pos);
+            return this.bb.getShort(i__offset + this.bb_pos);
         }
         return (short) 0;
     }
@@ -52,7 +51,7 @@ public final class MetadataItem extends Table {
     public short compatAdded() {
         int i__offset = __offset(10);
         if (i__offset != 0) {
-            return this.f97bb.getShort(i__offset + this.bb_pos);
+            return this.bb.getShort(i__offset + this.bb_pos);
         }
         return (short) 0;
     }
@@ -60,7 +59,7 @@ public final class MetadataItem extends Table {
     public short width() {
         int i__offset = __offset(12);
         if (i__offset != 0) {
-            return this.f97bb.getShort(i__offset + this.bb_pos);
+            return this.bb.getShort(i__offset + this.bb_pos);
         }
         return (short) 0;
     }
@@ -68,7 +67,7 @@ public final class MetadataItem extends Table {
     public short height() {
         int i__offset = __offset(14);
         if (i__offset != 0) {
-            return this.f97bb.getShort(i__offset + this.bb_pos);
+            return this.bb.getShort(i__offset + this.bb_pos);
         }
         return (short) 0;
     }
@@ -76,7 +75,7 @@ public final class MetadataItem extends Table {
     public int codepoints(int i) {
         int i__offset = __offset(16);
         if (i__offset != 0) {
-            return this.f97bb.getInt(__vector(i__offset) + (i * 4));
+            return this.bb.getInt(__vector(i__offset) + (i * 4));
         }
         return 0;
     }
@@ -96,7 +95,7 @@ public final class MetadataItem extends Table {
     public IntVector codepointsVector(IntVector intVector) {
         int i__offset = __offset(16);
         if (i__offset != 0) {
-            return intVector.__assign(__vector(i__offset), this.f97bb);
+            return intVector.__assign(__vector(i__offset), this.bb);
         }
         return null;
     }
@@ -180,7 +179,7 @@ public final class MetadataItem extends Table {
         }
 
         public MetadataItem get(MetadataItem metadataItem, int i) {
-            return metadataItem.__assign(Table.__indirect(__element(i), this.f91bb), this.f91bb);
+            return metadataItem.__assign(Table.__indirect(__element(i), this.bb), this.bb);
         }
     }
 }

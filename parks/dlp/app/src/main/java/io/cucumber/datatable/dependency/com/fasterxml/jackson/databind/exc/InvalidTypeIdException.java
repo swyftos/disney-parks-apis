@@ -3,7 +3,7 @@ package io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.exc;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonParser;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.JavaType;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class InvalidTypeIdException extends MismatchedInputException {
     private static final long serialVersionUID = 1;
     protected final JavaType _baseType;

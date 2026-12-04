@@ -13,17 +13,15 @@ import org.bouncycastle.asn1.x509.AlgorithmIdentifier;
 import org.bouncycastle.asn1.x509.SubjectPublicKeyInfo;
 import org.bouncycastle.jcajce.provider.asymmetric.util.KeyUtil;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class JCEDHPublicKey implements DHPublicKey {
     static final long serialVersionUID = -216691575254424324L;
     private DHParameterSpec dhSpec;
     private SubjectPublicKeyInfo info;
-
-    /* JADX INFO: renamed from: y */
-    private BigInteger f4656y;
+    private BigInteger y;
 
     private void readObject(ObjectInputStream objectInputStream) throws IOException, ClassNotFoundException {
-        this.f4656y = (BigInteger) objectInputStream.readObject();
+        this.y = (BigInteger) objectInputStream.readObject();
         this.dhSpec = new DHParameterSpec((BigInteger) objectInputStream.readObject(), (BigInteger) objectInputStream.readObject(), objectInputStream.readInt());
     }
 
@@ -42,7 +40,7 @@ public class JCEDHPublicKey implements DHPublicKey {
     @Override // java.security.Key
     public byte[] getEncoded() {
         SubjectPublicKeyInfo subjectPublicKeyInfo = this.info;
-        return subjectPublicKeyInfo != null ? KeyUtil.getEncodedSubjectPublicKeyInfo(subjectPublicKeyInfo) : KeyUtil.getEncodedSubjectPublicKeyInfo(new AlgorithmIdentifier(PKCSObjectIdentifiers.dhKeyAgreement, new DHParameter(this.dhSpec.getP(), this.dhSpec.getG(), this.dhSpec.getL())), new ASN1Integer(this.f4656y));
+        return subjectPublicKeyInfo != null ? KeyUtil.getEncodedSubjectPublicKeyInfo(subjectPublicKeyInfo) : KeyUtil.getEncodedSubjectPublicKeyInfo(new AlgorithmIdentifier(PKCSObjectIdentifiers.dhKeyAgreement, new DHParameter(this.dhSpec.getP(), this.dhSpec.getG(), this.dhSpec.getL())), new ASN1Integer(this.y));
     }
 
     @Override // java.security.Key
@@ -57,6 +55,6 @@ public class JCEDHPublicKey implements DHPublicKey {
 
     @Override // javax.crypto.interfaces.DHPublicKey
     public BigInteger getY() {
-        return this.f4656y;
+        return this.y;
     }
 }

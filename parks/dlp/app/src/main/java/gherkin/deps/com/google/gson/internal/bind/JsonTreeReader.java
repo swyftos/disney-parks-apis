@@ -14,7 +14,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class JsonTreeReader extends JsonReader {
     private final List stack;
     private static final Reader UNREADABLE_READER = new Reader() { // from class: gherkin.deps.com.google.gson.internal.bind.JsonTreeReader.1

@@ -3,7 +3,7 @@ package com.fasterxml.jackson.core.util;
 import java.io.IOException;
 import java.io.Serializable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class RequestPayload implements Serializable {
     private static final long serialVersionUID = 1;
     protected String _charset;

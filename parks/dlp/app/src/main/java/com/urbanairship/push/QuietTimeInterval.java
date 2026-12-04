@@ -8,8 +8,9 @@ import com.urbanairship.json.JsonSerializable;
 import com.urbanairship.json.JsonValue;
 import java.util.Calendar;
 import java.util.Date;
+import kotlin.ULong;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 class QuietTimeInterval implements JsonSerializable {
     private final int endHour;
     private final int endMin;
@@ -71,7 +72,7 @@ class QuietTimeInterval implements JsonSerializable {
         return JsonMap.newBuilder().put("start_hour", this.startHour).put("start_min", this.startMin).put("end_hour", this.endHour).put("end_min", this.endMin).build().toJsonValue();
     }
 
-    public static QuietTimeInterval fromJson(JsonValue jsonValue) throws JsonException {
+    public static QuietTimeInterval fromJson(JsonValue jsonValue) {
         JsonMap jsonMapOptMap = jsonValue.optMap();
         if (jsonMapOptMap.isEmpty()) {
             throw new JsonException("Invalid quiet time interval: " + jsonValue);
@@ -122,25 +123,25 @@ class QuietTimeInterval implements JsonSerializable {
         }
 
         @NonNull
-        public Builder setStartHour(@IntRange(from = 0, m4to = 23) int i) {
+        public Builder setStartHour(@IntRange(from = ULong.MIN_VALUE, to = 23) int i) {
             this.startHour = i;
             return this;
         }
 
         @NonNull
-        public Builder setStartMin(@IntRange(from = 0, m4to = 59) int i) {
+        public Builder setStartMin(@IntRange(from = ULong.MIN_VALUE, to = 59) int i) {
             this.startMin = i;
             return this;
         }
 
         @NonNull
-        public Builder setEndHour(@IntRange(from = 0, m4to = 23) int i) {
+        public Builder setEndHour(@IntRange(from = ULong.MIN_VALUE, to = 23) int i) {
             this.endHour = i;
             return this;
         }
 
         @NonNull
-        public Builder setEndMin(@IntRange(from = 0, m4to = 59) int i) {
+        public Builder setEndMin(@IntRange(from = ULong.MIN_VALUE, to = 59) int i) {
             this.endMin = i;
             return this;
         }

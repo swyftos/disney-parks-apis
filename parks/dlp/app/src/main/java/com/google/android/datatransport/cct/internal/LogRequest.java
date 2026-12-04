@@ -6,7 +6,7 @@ import com.google.auto.value.AutoValue;
 import com.google.firebase.encoders.annotations.Encodable;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @AutoValue
 public abstract class LogRequest {
     @Nullable

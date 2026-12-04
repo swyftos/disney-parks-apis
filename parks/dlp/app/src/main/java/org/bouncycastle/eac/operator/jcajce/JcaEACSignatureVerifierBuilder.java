@@ -19,7 +19,7 @@ import org.bouncycastle.operator.OperatorCreationException;
 import org.bouncycastle.operator.OperatorStreamException;
 import org.bouncycastle.operator.RuntimeOperatorException;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class JcaEACSignatureVerifierBuilder {
     private EACHelper helper = new DefaultEACHelper();
 
@@ -94,7 +94,7 @@ public class JcaEACSignatureVerifierBuilder {
                 @Override // org.bouncycastle.eac.operator.EACSignatureVerifier
                 public boolean verify(byte[] bArr) {
                     try {
-                        if (!aSN1ObjectIdentifier.m1988on(EACObjectIdentifiers.id_TA_ECDSA)) {
+                        if (!aSN1ObjectIdentifier.on(EACObjectIdentifiers.id_TA_ECDSA)) {
                             return signatureOutputStream.verify(bArr);
                         }
                         try {

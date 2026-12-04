@@ -1,11 +1,12 @@
 package com.airbnb.lottie.network;
 
 import androidx.annotation.RestrictTo;
+import com.contentsquare.android.core.utils.UriBuilder;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY})
 public enum FileExtension {
-    JSON(".json"),
+    JSON(UriBuilder.CONFIG_ENDPOINT_EXTENSION),
     ZIP(".zip"),
     GZIP(".gz");
 

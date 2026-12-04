@@ -4,7 +4,7 @@ import com.google.common.base.Preconditions;
 import java.util.Comparator;
 import java.util.SortedSet;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class SortedIterables {
     public static boolean hasSameComparator(Comparator comparator, Iterable iterable) {
         Comparator comparator2;

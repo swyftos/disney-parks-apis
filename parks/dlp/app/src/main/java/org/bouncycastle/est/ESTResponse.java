@@ -1,6 +1,5 @@
 package org.bouncycastle.est;
 
-import com.urbanairship.AirshipConfigOptions;
 import java.io.EOFException;
 import java.io.IOException;
 import java.io.InputStream;
@@ -8,7 +7,7 @@ import java.util.Set;
 import org.bouncycastle.util.Properties;
 import org.bouncycastle.util.Strings;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ESTResponse {
     private static final Long ZERO = 0L;
     private String HttpVersion;
@@ -53,7 +52,7 @@ public class ESTResponse {
             this.absoluteReadLimit = ((LimitedSource) source).getAbsoluteReadLimit();
         }
         Set<String> setAsKeySet = Properties.asKeySet("org.bouncycastle.debug.est");
-        this.inputStream = (setAsKeySet.contains("input") || setAsKeySet.contains(AirshipConfigOptions.FEATURE_ALL)) ? new PrintingInputStream(source.getInputStream()) : source.getInputStream();
+        this.inputStream = (setAsKeySet.contains("input") || setAsKeySet.contains("all")) ? new PrintingInputStream(source.getInputStream()) : source.getInputStream();
         this.headers = new HttpUtil.Headers();
         this.lineBuffer = new byte[1024];
         process();

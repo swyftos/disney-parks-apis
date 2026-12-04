@@ -1,6 +1,5 @@
 package org.apache.commons.lang3;
 
-import gherkin.GherkinLanguageConstants;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Method;
 import java.util.Arrays;
@@ -10,15 +9,15 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 import org.apache.commons.lang3.exception.UncheckedException;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class AnnotationUtils {
-    private static final ToStringStyle TO_STRING_STYLE = new C75381();
+    private static final ToStringStyle TO_STRING_STYLE = new AnonymousClass1();
 
-    /* JADX INFO: renamed from: org.apache.commons.lang3.AnnotationUtils$1 */
-    class C75381 extends ToStringStyle {
+    /* JADX INFO: renamed from: org.apache.commons.lang3.AnnotationUtils$1, reason: invalid class name */
+    class AnonymousClass1 extends ToStringStyle {
         private static final long serialVersionUID = 1;
 
-        C75381() {
+        AnonymousClass1() {
             setDefaultFullDetail(true);
             setArrayContentDetail(true);
             setUseClassName(true);
@@ -50,14 +49,14 @@ public class AnnotationUtils {
             }).findFirst().map(new Function() { // from class: org.apache.commons.lang3.AnnotationUtils$1$$ExternalSyntheticLambda1
                 @Override // java.util.function.Function
                 public final Object apply(Object obj) {
-                    return AnnotationUtils.C75381.lambda$getShortClassName$0((Class) obj);
+                    return AnnotationUtils.AnonymousClass1.lambda$getShortClassName$0((Class) obj);
                 }
             }).orElse("");
         }
 
         /* JADX INFO: Access modifiers changed from: private */
         public static /* synthetic */ String lambda$getShortClassName$0(Class cls) {
-            return GherkinLanguageConstants.TAG_PREFIX + cls.getName();
+            return "@" + cls.getName();
         }
     }
 

@@ -1,7 +1,5 @@
 package gherkin.deps.com.google.gson;
 
-import ch.qos.logback.core.CoreConstants;
-import com.amazonaws.util.DateUtils;
 import java.lang.reflect.Type;
 import java.sql.Timestamp;
 import java.text.DateFormat;
@@ -11,7 +9,7 @@ import java.util.Date;
 import java.util.Locale;
 import java.util.TimeZone;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class DefaultDateTypeAdapter implements JsonSerializer, JsonDeserializer {
     private final DateFormat enUsFormat;
     private final DateFormat iso8601Format;
@@ -28,7 +26,7 @@ final class DefaultDateTypeAdapter implements JsonSerializer, JsonDeserializer {
     DefaultDateTypeAdapter(DateFormat dateFormat, DateFormat dateFormat2) {
         this.enUsFormat = dateFormat;
         this.localFormat = dateFormat2;
-        SimpleDateFormat simpleDateFormat = new SimpleDateFormat(DateUtils.ALTERNATE_ISO8601_DATE_PATTERN, Locale.US);
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US);
         this.iso8601Format = simpleDateFormat;
         simpleDateFormat.setTimeZone(TimeZone.getTimeZone("UTC"));
     }
@@ -68,19 +66,19 @@ final class DefaultDateTypeAdapter implements JsonSerializer, JsonDeserializer {
                     try {
                         date = this.localFormat.parse(jsonElement.getAsString());
                     } catch (ParseException unused) {
-                        return this.iso8601Format.parse(jsonElement.getAsString());
+                        return this.enUsFormat.parse(jsonElement.getAsString());
                     }
                 } catch (ParseException e) {
                     throw new JsonSyntaxException(jsonElement.getAsString(), e);
                 }
             } catch (ParseException unused2) {
-                return this.enUsFormat.parse(jsonElement.getAsString());
+                return this.iso8601Format.parse(jsonElement.getAsString());
             }
         }
         return date;
     }
 
     public String toString() {
-        return DefaultDateTypeAdapter.class.getSimpleName() + CoreConstants.LEFT_PARENTHESIS_CHAR + this.localFormat.getClass().getSimpleName() + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+        return DefaultDateTypeAdapter.class.getSimpleName() + '(' + this.localFormat.getClass().getSimpleName() + ')';
     }
 }

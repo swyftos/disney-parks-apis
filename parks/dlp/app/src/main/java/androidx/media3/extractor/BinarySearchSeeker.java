@@ -1,13 +1,13 @@
 package androidx.media3.extractor;
 
 import androidx.annotation.Nullable;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public abstract class BinarySearchSeeker {
     private final int minimumSearchRange;
@@ -198,7 +198,7 @@ public abstract class BinarySearchSeeker {
     }
 
     public static final class TimestampSearchResult {
-        public static final TimestampSearchResult NO_TIMESTAMP_IN_RANGE_RESULT = new TimestampSearchResult(-3, C0740C.TIME_UNSET, -1);
+        public static final TimestampSearchResult NO_TIMESTAMP_IN_RANGE_RESULT = new TimestampSearchResult(-3, C.TIME_UNSET, -1);
         public static final int TYPE_NO_TIMESTAMP = -3;
         public static final int TYPE_POSITION_OVERESTIMATED = -1;
         public static final int TYPE_POSITION_UNDERESTIMATED = -2;
@@ -222,7 +222,7 @@ public abstract class BinarySearchSeeker {
         }
 
         public static TimestampSearchResult targetFoundResult(long j) {
-            return new TimestampSearchResult(0, C0740C.TIME_UNSET, j);
+            return new TimestampSearchResult(0, C.TIME_UNSET, j);
         }
     }
 

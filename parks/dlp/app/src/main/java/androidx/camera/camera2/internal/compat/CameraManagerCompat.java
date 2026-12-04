@@ -15,7 +15,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class CameraManagerCompat {
     private final Map mCameraCharacteristicsMap = new ArrayMap(4);
     private final CameraManagerCompatImpl mImpl;

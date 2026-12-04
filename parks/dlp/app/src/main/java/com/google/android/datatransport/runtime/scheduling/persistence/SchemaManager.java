@@ -6,7 +6,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 import java.util.Arrays;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class SchemaManager extends SQLiteOpenHelper {
     private static final List INCREMENTAL_MIGRATIONS;
     private static final Migration MIGRATE_TO_V1;

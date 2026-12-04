@@ -1,6 +1,6 @@
 package gherkin.deps.com.google.gson;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public enum LongSerializationPolicy {
     DEFAULT { // from class: gherkin.deps.com.google.gson.LongSerializationPolicy.1
         @Override // gherkin.deps.com.google.gson.LongSerializationPolicy

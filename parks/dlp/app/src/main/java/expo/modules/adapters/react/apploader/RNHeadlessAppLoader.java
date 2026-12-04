@@ -17,8 +17,8 @@ import kotlin.jvm.internal.TypeIntrinsics;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u00008\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\u0018\u00002\u00020\u0001B\u0011\b\u0007\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J4\u0010\u0006\u001a\u00020\u00072\u0006\u0010\u0002\u001a\u00020\u00032\b\u0010\b\u001a\u0004\u0018\u00010\t2\b\u0010\n\u001a\u0004\u0018\u00010\u000b2\u000e\u0010\f\u001a\n\u0012\u0004\u0012\u00020\u000e\u0018\u00010\rH\u0016J\u0012\u0010\u000f\u001a\u00020\u000e2\b\u0010\u0010\u001a\u0004\u0018\u00010\u0011H\u0017J\u0012\u0010\u0012\u001a\u00020\u000e2\b\u0010\u0010\u001a\u0004\u0018\u00010\u0011H\u0016R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0013"}, m1836d2 = {"Lexpo/modules/adapters/react/apploader/RNHeadlessAppLoader;", "Lexpo/modules/apploader/HeadlessAppLoader;", "context", "Landroid/content/Context;", "<init>", "(Landroid/content/Context;)V", "loadApp", "", "params", "Lexpo/modules/apploader/HeadlessAppLoader$Params;", "alreadyRunning", "Ljava/lang/Runnable;", "callback", "Lexpo/modules/core/interfaces/Consumer;", "", "invalidateApp", "appScopeKey", "", "isRunning", "expo-modules-core_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u00008\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\u0018\u00002\u00020\u0001B\u0011\b\u0007\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J4\u0010\u0006\u001a\u00020\u00072\u0006\u0010\u0002\u001a\u00020\u00032\b\u0010\b\u001a\u0004\u0018\u00010\t2\b\u0010\n\u001a\u0004\u0018\u00010\u000b2\u000e\u0010\f\u001a\n\u0012\u0004\u0012\u00020\u000e\u0018\u00010\rH\u0016J\u0012\u0010\u000f\u001a\u00020\u000e2\b\u0010\u0010\u001a\u0004\u0018\u00010\u0011H\u0017J\u0012\u0010\u0012\u001a\u00020\u000e2\b\u0010\u0010\u001a\u0004\u0018\u00010\u0011H\u0016R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0013"}, d2 = {"Lexpo/modules/adapters/react/apploader/RNHeadlessAppLoader;", "Lexpo/modules/apploader/HeadlessAppLoader;", "context", "Landroid/content/Context;", "<init>", "(Landroid/content/Context;)V", "loadApp", "", "params", "Lexpo/modules/apploader/HeadlessAppLoader$Params;", "alreadyRunning", "Ljava/lang/Runnable;", "callback", "Lexpo/modules/core/interfaces/Consumer;", "", "invalidateApp", "appScopeKey", "", "isRunning", "expo-modules-core_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
 public final class RNHeadlessAppLoader implements HeadlessAppLoader {
     private final Context context;
 
@@ -42,14 +42,13 @@ public final class RNHeadlessAppLoader implements HeadlessAppLoader {
                 }
                 return;
             }
-            Object applicationContext = context.getApplicationContext();
+            ReactApplication applicationContext = context.getApplicationContext();
             Intrinsics.checkNotNull(applicationContext, "null cannot be cast to non-null type com.facebook.react.ReactApplication");
-            final ReactHost reactHost = ((ReactApplication) applicationContext).getReactHost();
+            final ReactHost reactHost = applicationContext.getReactHost();
             if (reactHost == null) {
                 throw new IllegalStateException("Your application does not have a valid reactHost");
             }
             reactHost.addReactInstanceEventListener(new ReactInstanceEventListener() { // from class: expo.modules.adapters.react.apploader.RNHeadlessAppLoader.loadApp.1
-                @Override // com.facebook.react.ReactInstanceEventListener
                 public void onReactContextInitialized(ReactContext context2) {
                     Intrinsics.checkNotNullParameter(context2, "context");
                     reactHost.removeReactInstanceEventListener(this);
@@ -79,9 +78,9 @@ public final class RNHeadlessAppLoader implements HeadlessAppLoader {
         if (!RNHeadlessAppLoaderKt.appRecords.containsKey(appScopeKey) || RNHeadlessAppLoaderKt.appRecords.get(appScopeKey) == null || (reactContext = (ReactContext) RNHeadlessAppLoaderKt.appRecords.get(appScopeKey)) == null) {
             return false;
         }
-        Object applicationContext = reactContext.getApplicationContext();
+        ReactApplication applicationContext = reactContext.getApplicationContext();
         Intrinsics.checkNotNull(applicationContext, "null cannot be cast to non-null type com.facebook.react.ReactApplication");
-        final ReactHost reactHost = ((ReactApplication) applicationContext).getReactHost();
+        final ReactHost reactHost = applicationContext.getReactHost();
         if (reactHost == null) {
             throw new IllegalStateException("Your application does not have a valid reactHost");
         }
@@ -97,7 +96,7 @@ public final class RNHeadlessAppLoader implements HeadlessAppLoader {
     /* JADX INFO: Access modifiers changed from: private */
     public static final void invalidateApp$lambda$2(ReactHost reactHost, String str) {
         if (reactHost.getLifecycleState() == LifecycleState.BEFORE_CREATE) {
-            reactHost.destroy("Closing headless task app", null);
+            reactHost.destroy("Closing headless task app", (Exception) null);
         }
         HeadlessAppLoaderNotifier.INSTANCE.notifyAppDestroyed(str);
         TypeIntrinsics.asMutableMap(RNHeadlessAppLoaderKt.appRecords).remove(str);

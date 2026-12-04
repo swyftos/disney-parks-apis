@@ -24,15 +24,13 @@ import androidx.appcompat.R;
 import androidx.core.content.ContextCompat;
 import androidx.cursoradapter.widget.ResourceCursorAdapter;
 import com.appdynamics.eumagent.runtime.InstrumentationCallbacks;
-import com.facebook.common.util.UriUtil;
-import com.tagcommander.lib.p193serverside.ETCPurchaseStatus;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
 import java.util.WeakHashMap;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class SuggestionsAdapter extends ResourceCursorAdapter implements View.OnClickListener {
     private boolean mClosed;
     private final int mCommitIconResId;
@@ -107,7 +105,7 @@ class SuggestionsAdapter extends ResourceCursorAdapter implements View.OnClickLi
     private void updateSpinnerState(Cursor cursor) {
         Bundle extras = cursor != null ? cursor.getExtras() : null;
         if (extras != null) {
-            extras.getBoolean(ETCPurchaseStatus.IN_PROGRESS);
+            extras.getBoolean("in_progress");
         }
     }
 
@@ -343,7 +341,7 @@ class SuggestionsAdapter extends ResourceCursorAdapter implements View.OnClickLi
 
     private Drawable getDrawable(Uri uri) {
         try {
-            if (UriUtil.QUALIFIED_RESOURCE_SCHEME.equals(uri.getScheme())) {
+            if ("android.resource".equals(uri.getScheme())) {
                 try {
                     return getDrawableFromResourceUri(uri);
                 } catch (Resources.NotFoundException unused) {

@@ -1,5 +1,6 @@
 package com.amazonaws;
 
+import com.allegion.analytics.tracker.AlAppCenterEventTracker;
 import com.amazonaws.http.HttpMethodName;
 import com.amazonaws.util.AWSRequestMetrics;
 import java.io.InputStream;
@@ -8,7 +9,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class DefaultRequest<T> implements Request<T> {
     private InputStream content;
     private URI endpoint;
@@ -142,9 +143,9 @@ public class DefaultRequest<T> implements Request<T> {
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append(getHttpMethod());
-        sb.append(" ");
+        sb.append(AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER);
         sb.append(getEndpoint());
-        sb.append(" ");
+        sb.append(AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER);
         String resourcePath = getResourcePath();
         if (resourcePath == null) {
             sb.append("/");
@@ -154,7 +155,7 @@ public class DefaultRequest<T> implements Request<T> {
             }
             sb.append(resourcePath);
         }
-        sb.append(" ");
+        sb.append(AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER);
         if (!getParameters().isEmpty()) {
             sb.append("Parameters: (");
             for (String str : getParameters().keySet()) {

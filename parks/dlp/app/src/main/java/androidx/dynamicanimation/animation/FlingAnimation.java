@@ -2,9 +2,8 @@ package androidx.dynamicanimation.animation;
 
 import androidx.annotation.FloatRange;
 import androidx.camera.video.AudioStats;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class FlingAnimation extends DynamicAnimation<FlingAnimation> {
     private final DragForce mFlingForce;
 
@@ -23,7 +22,7 @@ public final class FlingAnimation extends DynamicAnimation<FlingAnimation> {
     }
 
     public FlingAnimation setFriction(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, fromInclusive = false) float f) {
-        if (f <= BitmapDescriptorFactory.HUE_RED) {
+        if (f <= 0.0f) {
             throw new IllegalArgumentException("Friction must be positive");
         }
         this.mFlingForce.setFrictionScalar(f);
@@ -105,7 +104,7 @@ public final class FlingAnimation extends DynamicAnimation<FlingAnimation> {
             massState.mValue = (float) (((double) (f - (f2 / f4))) + (((double) (f2 / f4)) * Math.exp((f4 * f3) / 1000.0f)));
             DynamicAnimation.MassState massState2 = this.mMassState;
             if (isAtEquilibrium(massState2.mValue, massState2.mVelocity)) {
-                this.mMassState.mVelocity = BitmapDescriptorFactory.HUE_RED;
+                this.mMassState.mVelocity = 0.0f;
             }
             return this.mMassState;
         }

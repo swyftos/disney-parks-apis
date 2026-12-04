@@ -3,8 +3,6 @@ package com.urbanairship;
 import android.net.Uri;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.core.net.MailTo;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import com.urbanairship.util.UAStringUtil;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
@@ -13,7 +11,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class UrlAllowList {
     private static final Pattern HOST_PATTERN = Pattern.compile("((\\*)|(\\*\\.[^/\\*]+)|([^/\\*]+))", 2);
     private static final Pattern PATH_OR_SCHEME_PATTERN = Pattern.compile("([^\\s]*)", 2);
@@ -44,7 +42,7 @@ public class UrlAllowList {
         }
         Uri uri = Uri.parse(str);
         if (uri == null) {
-            UALog.m1744e("Invalid URL allow list pattern %s", str);
+            UALog.e("Invalid URL allow list pattern %s", str);
             return false;
         }
         String scheme = uri.getScheme();
@@ -53,12 +51,12 @@ public class UrlAllowList {
             if (pattern.matcher(scheme).matches()) {
                 String strNullIfEmpty = UAStringUtil.nullIfEmpty(uri.getEncodedAuthority());
                 if (strNullIfEmpty != null && !HOST_PATTERN.matcher(strNullIfEmpty).matches()) {
-                    UALog.m1744e("Invalid host %s in URL allow list pattern %s", strNullIfEmpty, str);
+                    UALog.e("Invalid host %s in URL allow list pattern %s", strNullIfEmpty, str);
                     return false;
                 }
                 String schemeSpecificPart = uri.isOpaque() ? uri.getSchemeSpecificPart() : uri.getPath();
                 if (schemeSpecificPart != null && !pattern.matcher(schemeSpecificPart).matches()) {
-                    UALog.m1744e("Invalid path %s in URL allow list pattern %s", schemeSpecificPart, str);
+                    UALog.e("Invalid path %s in URL allow list pattern %s", schemeSpecificPart, str);
                     return false;
                 }
                 Pattern patternCompile3 = (UAStringUtil.isEmpty(scheme) || scheme.equals("*")) ? null : Pattern.compile(escapeRegEx(scheme, false));
@@ -76,7 +74,7 @@ public class UrlAllowList {
                 return true;
             }
         }
-        UALog.m1744e("Invalid scheme %s in URL allow list pattern %s", scheme, str);
+        UALog.e("Invalid scheme %s in URL allow list pattern %s", scheme, str);
         return false;
     }
 
@@ -118,7 +116,7 @@ public class UrlAllowList {
         for (char c : str.toCharArray()) {
             String strValueOf = String.valueOf(c);
             if (!z && strValueOf.equals("*")) {
-                sb.append(InstructionFileId.DOT);
+                sb.append(".");
             } else if ("\\.[]{}()^$?+|*".contains(strValueOf)) {
                 sb.append("\\");
             }
@@ -133,10 +131,10 @@ public class UrlAllowList {
         urlAllowList.addEntry("https://*.urbanairship.com");
         urlAllowList.addEntry("https://*.asnapieu.com");
         urlAllowList.addEntry("sms:", 2);
-        urlAllowList.addEntry(MailTo.MAILTO_SCHEME, 2);
+        urlAllowList.addEntry("mailto:", 2);
         urlAllowList.addEntry("tel:", 2);
         if (!airshipConfigOptions.isAllowListSet && !airshipConfigOptions.isAllowListScopeOpenSet) {
-            UALog.m1744e("The Airship config options is missing URL allow list rules for SCOPE_OPEN that controls what external URLs are able to be opened externally or loaded in a web view by Airship. By default, all URLs will be allowed. To suppress this error, specify the config urlAllowListScopeOpenUrl = [*] to keep the defaults, or by providing a list of rules that your app expects. See https://docs.airship.com/platform/mobile/setup/sdk/android/#url-allow-list for more information.", new Object[0]);
+            UALog.e("The Airship config options is missing URL allow list rules for SCOPE_OPEN that controls what external URLs are able to be opened externally or loaded in a web view by Airship. By default, all URLs will be allowed. To suppress this error, specify the config urlAllowListScopeOpenUrl = [*] to keep the defaults, or by providing a list of rules that your app expects. See https://docs.airship.com/platform/mobile/setup/sdk/android/#url-allow-list for more information.", new Object[0]);
             urlAllowList.addEntry("*", 2);
         }
         Iterator<String> it = airshipConfigOptions.urlAllowList.iterator();

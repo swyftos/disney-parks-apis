@@ -1,6 +1,5 @@
 package com.urbanairship.featureflag;
 
-import com.disney.p026id.android.tracker.OneIDTrackerEvent;
 import com.urbanairship.AirshipDispatchers;
 import com.urbanairship.UALog;
 import com.urbanairship.cache.AirshipCache;
@@ -9,6 +8,7 @@ import com.urbanairship.deferred.DeferredResolver;
 import com.urbanairship.deferred.DeferredResult;
 import com.urbanairship.json.JsonException;
 import com.urbanairship.util.Clock;
+import gherkin.GherkinLanguageConstants;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import kotlin.Metadata;
@@ -22,6 +22,7 @@ import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.Boxing;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.IntCompanionObject;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.SourceDebugExtension;
 import kotlin.time.Duration;
@@ -33,8 +34,8 @@ import kotlinx.coroutines.DelayKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000X\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010%\n\u0002\u0010\u000e\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\n\b\u0000\u0018\u0000 #2\u00020\u0001:\u0001#B)\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0007\u0012\b\b\u0002\u0010\b\u001a\u00020\t¢\u0006\u0002\u0010\nJ<\u0010\u0013\u001a\b\u0012\u0004\u0012\u00020\u00120\u00112\u0006\u0010\u0014\u001a\u00020\u00152\u0006\u0010\u0016\u001a\u00020\r2\u0006\u0010\u0017\u001a\u00020\u00182\u0006\u0010\u0019\u001a\u00020\u001aH\u0082@ø\u0001\u0000ø\u0001\u0001¢\u0006\u0004\b\u001b\u0010\u001cJ,\u0010\u001d\u001a\b\u0012\u0004\u0012\u00020\u00120\u00112\u0006\u0010\u0014\u001a\u00020\u00152\u0006\u0010\u001e\u001a\u00020\u0018H\u0086@ø\u0001\u0000ø\u0001\u0001¢\u0006\u0004\b\u001f\u0010 J4\u0010\u001d\u001a\b\u0012\u0004\u0012\u00020\u00120\u00112\u0006\u0010\u0014\u001a\u00020\u00152\u0006\u0010\u001e\u001a\u00020\u00182\u0006\u0010\u0016\u001a\u00020\rH\u0082@ø\u0001\u0000ø\u0001\u0001¢\u0006\u0004\b!\u0010\"R\u001a\u0010\u000b\u001a\u000e\u0012\u0004\u0012\u00020\r\u0012\u0004\u0012\u00020\u000e0\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R&\u0010\u000f\u001a\u001a\u0012\u0004\u0012\u00020\r\u0012\u0010\u0012\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00120\u00110\u00100\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000\u0082\u0002\u000b\n\u0002\b!\n\u0005\b¡\u001e0\u0001¨\u0006$"}, m1836d2 = {"Lcom/urbanairship/featureflag/FlagDeferredResolver;", "", "cache", "Lcom/urbanairship/cache/AirshipCache;", "resolver", "Lcom/urbanairship/deferred/DeferredResolver;", "clock", "Lcom/urbanairship/util/Clock;", "dispatcher", "Lkotlinx/coroutines/CoroutineDispatcher;", "(Lcom/urbanairship/cache/AirshipCache;Lcom/urbanairship/deferred/DeferredResolver;Lcom/urbanairship/util/Clock;Lkotlinx/coroutines/CoroutineDispatcher;)V", "backOffIntervals", "", "", "", "pendingTasks", "Lkotlinx/coroutines/Deferred;", "Lkotlin/Result;", "Lcom/urbanairship/featureflag/DeferredFlag;", "fetchFlag", "request", "Lcom/urbanairship/deferred/DeferredRequest;", "requestId", OneIDTrackerEvent.EVENT_PARAM_ERROR_INFO, "Lcom/urbanairship/featureflag/FeatureFlagInfo;", "allowRetry", "", "fetchFlag-yxL6bBk", "(Lcom/urbanairship/deferred/DeferredRequest;Ljava/lang/String;Lcom/urbanairship/featureflag/FeatureFlagInfo;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;", "resolve", "flagInfo", "resolve-0E7RQCE", "(Lcom/urbanairship/deferred/DeferredRequest;Lcom/urbanairship/featureflag/FeatureFlagInfo;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "resolve-BWLJW6A", "(Lcom/urbanairship/deferred/DeferredRequest;Lcom/urbanairship/featureflag/FeatureFlagInfo;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "Companion", "urbanairship-feature-flag_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u0000X\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010%\n\u0002\u0010\u000e\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\n\b\u0000\u0018\u0000 #2\u00020\u0001:\u0001#B)\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0007\u0012\b\b\u0002\u0010\b\u001a\u00020\t¢\u0006\u0002\u0010\nJ<\u0010\u0013\u001a\b\u0012\u0004\u0012\u00020\u00120\u00112\u0006\u0010\u0014\u001a\u00020\u00152\u0006\u0010\u0016\u001a\u00020\r2\u0006\u0010\u0017\u001a\u00020\u00182\u0006\u0010\u0019\u001a\u00020\u001aH\u0082@ø\u0001\u0000ø\u0001\u0001¢\u0006\u0004\b\u001b\u0010\u001cJ,\u0010\u001d\u001a\b\u0012\u0004\u0012\u00020\u00120\u00112\u0006\u0010\u0014\u001a\u00020\u00152\u0006\u0010\u001e\u001a\u00020\u0018H\u0086@ø\u0001\u0000ø\u0001\u0001¢\u0006\u0004\b\u001f\u0010 J4\u0010\u001d\u001a\b\u0012\u0004\u0012\u00020\u00120\u00112\u0006\u0010\u0014\u001a\u00020\u00152\u0006\u0010\u001e\u001a\u00020\u00182\u0006\u0010\u0016\u001a\u00020\rH\u0082@ø\u0001\u0000ø\u0001\u0001¢\u0006\u0004\b!\u0010\"R\u001a\u0010\u000b\u001a\u000e\u0012\u0004\u0012\u00020\r\u0012\u0004\u0012\u00020\u000e0\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R&\u0010\u000f\u001a\u001a\u0012\u0004\u0012\u00020\r\u0012\u0010\u0012\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00120\u00110\u00100\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000\u0082\u0002\u000b\n\u0002\b!\n\u0005\b¡\u001e0\u0001¨\u0006$"}, d2 = {"Lcom/urbanairship/featureflag/FlagDeferredResolver;", "", "cache", "Lcom/urbanairship/cache/AirshipCache;", "resolver", "Lcom/urbanairship/deferred/DeferredResolver;", "clock", "Lcom/urbanairship/util/Clock;", "dispatcher", "Lkotlinx/coroutines/CoroutineDispatcher;", "(Lcom/urbanairship/cache/AirshipCache;Lcom/urbanairship/deferred/DeferredResolver;Lcom/urbanairship/util/Clock;Lkotlinx/coroutines/CoroutineDispatcher;)V", "backOffIntervals", "", "", "", "pendingTasks", "Lkotlinx/coroutines/Deferred;", "Lkotlin/Result;", "Lcom/urbanairship/featureflag/DeferredFlag;", "fetchFlag", "request", "Lcom/urbanairship/deferred/DeferredRequest;", "requestId", "info", "Lcom/urbanairship/featureflag/FeatureFlagInfo;", "allowRetry", "", "fetchFlag-yxL6bBk", "(Lcom/urbanairship/deferred/DeferredRequest;Ljava/lang/String;Lcom/urbanairship/featureflag/FeatureFlagInfo;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;", "resolve", "flagInfo", "resolve-0E7RQCE", "(Lcom/urbanairship/deferred/DeferredRequest;Lcom/urbanairship/featureflag/FeatureFlagInfo;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "resolve-BWLJW6A", "(Lcom/urbanairship/deferred/DeferredRequest;Lcom/urbanairship/featureflag/FeatureFlagInfo;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "Companion", "urbanairship-feature-flag_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nFlagDeferredResolver.kt\nKotlin\n*S Kotlin\n*F\n+ 1 FlagDeferredResolver.kt\ncom/urbanairship/featureflag/FlagDeferredResolver\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,218:1\n1#2:219\n*E\n"})
 public final class FlagDeferredResolver {
     private static final Companion Companion = new Companion(null);
@@ -79,13 +80,13 @@ public final class FlagDeferredResolver {
     /* JADX WARN: Code duplicated, block: B:8:0x0018  */
     @Nullable
     /* JADX INFO: renamed from: resolve-0E7RQCE, reason: not valid java name */
-    public final Object m5111resolve0E7RQCE(@NotNull DeferredRequest deferredRequest, @NotNull FeatureFlagInfo featureFlagInfo, @NotNull Continuation<? super Result<? extends DeferredFlag>> continuation) {
+    public final Object m42resolve0E7RQCE(@NotNull DeferredRequest deferredRequest, @NotNull FeatureFlagInfo featureFlagInfo, @NotNull Continuation<? super Result<? extends DeferredFlag>> continuation) {
         FlagDeferredResolver$resolve$1 flagDeferredResolver$resolve$1;
         if (continuation instanceof FlagDeferredResolver$resolve$1) {
             flagDeferredResolver$resolve$1 = (FlagDeferredResolver$resolve$1) continuation;
             int i = flagDeferredResolver$resolve$1.label;
-            if ((i & Integer.MIN_VALUE) != 0) {
-                flagDeferredResolver$resolve$1.label = i - Integer.MIN_VALUE;
+            if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                flagDeferredResolver$resolve$1.label = i - IntCompanionObject.MIN_VALUE;
             } else {
                 flagDeferredResolver$resolve$1 = new FlagDeferredResolver$resolve$1(this, continuation);
             }
@@ -107,7 +108,7 @@ public final class FlagDeferredResolver {
             }
             String string = deferredRequest.getUri().toString();
             Intrinsics.checkNotNullExpressionValue(string, "toString(...)");
-            String strJoinToString$default = CollectionsKt.joinToString$default(CollectionsKt.listOf(name, id, lBoxLong, contactId, string), ":", null, null, 0, null, null, 62, null);
+            String strJoinToString$default = CollectionsKt.joinToString$default(CollectionsKt.listOf(name, id, lBoxLong, contactId, string), GherkinLanguageConstants.TITLE_KEYWORD_SEPARATOR, null, null, 0, null, null, 62, null);
             CoroutineDispatcher coroutineDispatcher = this.dispatcher;
             FlagDeferredResolver$resolve$2 flagDeferredResolver$resolve$3 = new FlagDeferredResolver$resolve$2(this, strJoinToString$default, deferredRequest, featureFlagInfo, null);
             flagDeferredResolver$resolve$2.label = 1;
@@ -129,20 +130,20 @@ public final class FlagDeferredResolver {
     /* JADX WARN: Code duplicated, block: B:39:0x00bf  */
     /* JADX WARN: Code duplicated, block: B:7:0x0013  */
     /* JADX INFO: renamed from: resolve-BWLJW6A, reason: not valid java name */
-    public final Object m5110resolveBWLJW6A(DeferredRequest deferredRequest, FeatureFlagInfo featureFlagInfo, String str, Continuation continuation) {
+    public final Object m41resolveBWLJW6A(DeferredRequest deferredRequest, FeatureFlagInfo featureFlagInfo, String str, Continuation continuation) {
         FlagDeferredResolver$resolve$3 flagDeferredResolver$resolve$3;
         DeferredFlag deferredFlag;
         FlagDeferredResolver flagDeferredResolver;
         FeatureFlagInfo featureFlagInfo2;
-        Object objM5109fetchFlagyxL6bBk;
+        Object objM40fetchFlagyxL6bBk;
         String str2;
         Object obj;
-        ULong uLongM5090getTtl6VbMDqA;
+        ULong uLongM21getTtl6VbMDqA;
         if (continuation instanceof FlagDeferredResolver$resolve$3) {
             flagDeferredResolver$resolve$3 = (FlagDeferredResolver$resolve$3) continuation;
             int i = flagDeferredResolver$resolve$3.label;
-            if ((i & Integer.MIN_VALUE) != 0) {
-                flagDeferredResolver$resolve$3.label = i - Integer.MIN_VALUE;
+            if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                flagDeferredResolver$resolve$3.label = i - IntCompanionObject.MIN_VALUE;
             } else {
                 flagDeferredResolver$resolve$3 = new FlagDeferredResolver$resolve$3(this, continuation);
             }
@@ -187,33 +188,33 @@ public final class FlagDeferredResolver {
                     flagDeferredResolver = (FlagDeferredResolver) flagDeferredResolver$resolve$3.L$0;
                     ResultKt.throwOnFailure(cached);
                     str2 = str3;
-                    objM5109fetchFlagyxL6bBk = ((Result) cached).getValue();
+                    objM40fetchFlagyxL6bBk = ((Result) cached).getValue();
                 }
-                if (Result.m5282isFailureimpl(objM5109fetchFlagyxL6bBk)) {
+                if (Result.m221isFailureimpl(objM40fetchFlagyxL6bBk)) {
                     obj = null;
                 } else {
-                    obj = objM5109fetchFlagyxL6bBk;
+                    obj = objM40fetchFlagyxL6bBk;
                 }
                 DeferredFlag deferredFlag2 = (DeferredFlag) obj;
-                if (!Result.m5283isSuccessimpl(objM5109fetchFlagyxL6bBk) && deferredFlag2 != null) {
+                if (!Result.m222isSuccessimpl(objM40fetchFlagyxL6bBk) && deferredFlag2 != null) {
                     EvaluationOptions evaluationOptions = featureFlagInfo2.getEvaluationOptions();
-                    long j = 60000;
-                    if (evaluationOptions != null && (uLongM5090getTtl6VbMDqA = evaluationOptions.m5090getTtl6VbMDqA()) != null) {
-                        j = UComparisonsKt.m5662maxOfeb3DHEI(60000L, uLongM5090getTtl6VbMDqA.getData());
+                    long j = MIN_CACHE_TIME_MS;
+                    if (evaluationOptions != null && (uLongM21getTtl6VbMDqA = evaluationOptions.m21getTtl6VbMDqA()) != null) {
+                        j = UComparisonsKt.m601maxOfeb3DHEI(MIN_CACHE_TIME_MS, uLongM21getTtl6VbMDqA.getData());
                     }
                     AirshipCache airshipCache2 = flagDeferredResolver.cache;
-                    Duration.Companion companion = Duration.INSTANCE;
+                    Duration.Companion companion = Duration.Companion;
                     long duration = DurationKt.toDuration(j, DurationUnit.MILLISECONDS);
-                    flagDeferredResolver$resolve$3.L$0 = objM5109fetchFlagyxL6bBk;
+                    flagDeferredResolver$resolve$3.L$0 = objM40fetchFlagyxL6bBk;
                     flagDeferredResolver$resolve$3.L$1 = null;
                     flagDeferredResolver$resolve$3.L$2 = null;
                     flagDeferredResolver$resolve$3.label = 3;
-                    return airshipCache2.m5067storeexY8QGI(deferredFlag2, str2, duration, flagDeferredResolver$resolve$3) == coroutine_suspended ? coroutine_suspended : objM5109fetchFlagyxL6bBk;
+                    return airshipCache2.store-exY8QGI(deferredFlag2, str2, duration, flagDeferredResolver$resolve$3) == coroutine_suspended ? coroutine_suspended : objM40fetchFlagyxL6bBk;
                 }
             }
             deferredFlag = (DeferredFlag) cached;
         } catch (JsonException e) {
-            UALog.m1757w(e, new Function0() { // from class: com.urbanairship.featureflag.FlagDeferredResolver$resolve$cached$2
+            UALog.w(e, new Function0() { // from class: com.urbanairship.featureflag.FlagDeferredResolver$resolve$cached$2
                 @Override // kotlin.jvm.functions.Function0
                 public final String invoke() {
                     return "Failed to parse cached deferred flag!";
@@ -226,25 +227,25 @@ public final class FlagDeferredResolver {
         DeferredRequest deferredRequest2 = deferredRequest;
         featureFlagInfo2 = featureFlagInfo3;
         if (deferredFlag != null) {
-            return Result.m5277constructorimpl(deferredFlag);
+            return Result.m216constructorimpl(deferredFlag);
         }
         flagDeferredResolver$resolve$3.L$0 = flagDeferredResolver;
         flagDeferredResolver$resolve$3.L$1 = featureFlagInfo2;
         flagDeferredResolver$resolve$3.L$2 = str;
         flagDeferredResolver$resolve$3.L$3 = null;
         flagDeferredResolver$resolve$3.label = 2;
-        objM5109fetchFlagyxL6bBk = flagDeferredResolver.m5109fetchFlagyxL6bBk(deferredRequest2, str, featureFlagInfo2, true, flagDeferredResolver$resolve$3);
-        if (objM5109fetchFlagyxL6bBk == coroutine_suspended) {
+        objM40fetchFlagyxL6bBk = flagDeferredResolver.m40fetchFlagyxL6bBk(deferredRequest2, str, featureFlagInfo2, true, flagDeferredResolver$resolve$3);
+        if (objM40fetchFlagyxL6bBk == coroutine_suspended) {
             return coroutine_suspended;
         }
         str2 = str;
-        if (Result.m5282isFailureimpl(objM5109fetchFlagyxL6bBk)) {
+        if (Result.m221isFailureimpl(objM40fetchFlagyxL6bBk)) {
             obj = null;
         } else {
-            obj = objM5109fetchFlagyxL6bBk;
+            obj = objM40fetchFlagyxL6bBk;
         }
         DeferredFlag deferredFlag3 = (DeferredFlag) obj;
-        return !Result.m5283isSuccessimpl(objM5109fetchFlagyxL6bBk) ? objM5109fetchFlagyxL6bBk : objM5109fetchFlagyxL6bBk;
+        return !Result.m222isSuccessimpl(objM40fetchFlagyxL6bBk) ? objM40fetchFlagyxL6bBk : objM40fetchFlagyxL6bBk;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -268,7 +269,7 @@ public final class FlagDeferredResolver {
     /* JADX WARN: Code duplicated, block: B:90:? A[RETURN, SYNTHETIC] */
     /* JADX WARN: Instruction removed from duplicated block: B:77:0x01ac, please report this as an issue */
     /* JADX INFO: renamed from: fetchFlag-yxL6bBk, reason: not valid java name */
-    public final Object m5109fetchFlagyxL6bBk(DeferredRequest deferredRequest, String str, FeatureFlagInfo featureFlagInfo, boolean z, Continuation continuation) {
+    public final Object m40fetchFlagyxL6bBk(DeferredRequest deferredRequest, String str, FeatureFlagInfo featureFlagInfo, boolean z, Continuation continuation) {
         FlagDeferredResolver$fetchFlag$1 flagDeferredResolver$fetchFlag$1;
         FeatureFlagInfo featureFlagInfo2;
         boolean z2;
@@ -285,13 +286,13 @@ public final class FlagDeferredResolver {
         String str3;
         String str4;
         FlagDeferredResolver flagDeferredResolver2;
-        Object objM5109fetchFlagyxL6bBk;
+        Object objM40fetchFlagyxL6bBk;
         String str5 = str;
         if (continuation instanceof FlagDeferredResolver$fetchFlag$1) {
             flagDeferredResolver$fetchFlag$1 = (FlagDeferredResolver$fetchFlag$1) continuation;
             int i = flagDeferredResolver$fetchFlag$1.label;
-            if ((i & Integer.MIN_VALUE) != 0) {
-                flagDeferredResolver$fetchFlag$1.label = i - Integer.MIN_VALUE;
+            if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                flagDeferredResolver$fetchFlag$1.label = i - IntCompanionObject.MIN_VALUE;
             } else {
                 flagDeferredResolver$fetchFlag$1 = new FlagDeferredResolver$fetchFlag$1(this, continuation);
             }
@@ -352,11 +353,11 @@ public final class FlagDeferredResolver {
                 deferredRequest4 = deferredRequest2;
                 if (deferredResult instanceof DeferredResult.Success) {
                     Result.Companion companion = Result.INSTANCE;
-                    return Result.m5277constructorimpl(new DeferredFlag.Found((DeferredFlagInfo) ((DeferredResult.Success) deferredResult).getResult()));
+                    return Result.m216constructorimpl(new DeferredFlag.Found((DeferredFlagInfo) ((DeferredResult.Success) deferredResult).getResult()));
                 }
                 if (deferredResult instanceof DeferredResult.NotFound) {
                     Result.Companion companion2 = Result.INSTANCE;
-                    return Result.m5277constructorimpl(DeferredFlag.NotFound.INSTANCE);
+                    return Result.m216constructorimpl(DeferredFlag.NotFound.INSTANCE);
                 }
                 if (deferredResult instanceof DeferredResult.RetriableError) {
                     DeferredResult.RetriableError retriableError = (DeferredResult.RetriableError) deferredResult;
@@ -376,14 +377,14 @@ public final class FlagDeferredResolver {
                     } else {
                         str3 = "Unable to immediately retry. Try again in " + jLongValue + " ms.";
                     }
-                    return Result.m5277constructorimpl(ResultKt.createFailure(new FeatureFlagEvaluationException.ConnectionError(statusCode, str3)));
+                    return Result.m216constructorimpl(ResultKt.createFailure(new FeatureFlagEvaluationException.ConnectionError(statusCode, str3)));
                 }
                 if (deferredResult instanceof DeferredResult.OutOfDate) {
                     Result.Companion companion4 = Result.INSTANCE;
-                    return Result.m5277constructorimpl(ResultKt.createFailure(new FeatureFlagEvaluationException.OutOfDate()));
+                    return Result.m216constructorimpl(ResultKt.createFailure(new FeatureFlagEvaluationException.OutOfDate()));
                 }
                 Result.Companion companion5 = Result.INSTANCE;
-                return Result.m5277constructorimpl(ResultKt.createFailure(new FeatureFlagEvaluationException.ConnectionError(null, null, 3, null)));
+                return Result.m216constructorimpl(ResultKt.createFailure(new FeatureFlagEvaluationException.ConnectionError(null, null, 3, null)));
             }
             if (i2 == 1) {
                 boolean z4 = flagDeferredResolver$fetchFlag$1.Z$0;
@@ -409,7 +410,7 @@ public final class FlagDeferredResolver {
                         deferredRequest4 = deferredRequest2;
                     } catch (JsonException e) {
                         e = e;
-                        UALog.m1757w(e, new Function0() { // from class: com.urbanairship.featureflag.FlagDeferredResolver$fetchFlag$result$2
+                        UALog.w(e, new Function0() { // from class: com.urbanairship.featureflag.FlagDeferredResolver$fetchFlag$result$2
                             @Override // kotlin.jvm.functions.Function0
                             public final String invoke() {
                                 return "Failed to parse resolved deferred flag info!";
@@ -421,11 +422,11 @@ public final class FlagDeferredResolver {
                     }
                     if (deferredResult instanceof DeferredResult.Success) {
                         Result.Companion companion6 = Result.INSTANCE;
-                        return Result.m5277constructorimpl(new DeferredFlag.Found((DeferredFlagInfo) ((DeferredResult.Success) deferredResult).getResult()));
+                        return Result.m216constructorimpl(new DeferredFlag.Found((DeferredFlagInfo) ((DeferredResult.Success) deferredResult).getResult()));
                     }
                     if (deferredResult instanceof DeferredResult.NotFound) {
                         Result.Companion companion7 = Result.INSTANCE;
-                        return Result.m5277constructorimpl(DeferredFlag.NotFound.INSTANCE);
+                        return Result.m216constructorimpl(DeferredFlag.NotFound.INSTANCE);
                     }
                     if (deferredResult instanceof DeferredResult.RetriableError) {
                         DeferredResult.RetriableError retriableError2 = (DeferredResult.RetriableError) deferredResult;
@@ -444,7 +445,7 @@ public final class FlagDeferredResolver {
                             } else {
                                 str3 = "Unable to immediately retry. Try again in " + jLongValue + " ms.";
                             }
-                            return Result.m5277constructorimpl(ResultKt.createFailure(new FeatureFlagEvaluationException.ConnectionError(statusCode2, str3)));
+                            return Result.m216constructorimpl(ResultKt.createFailure(new FeatureFlagEvaluationException.ConnectionError(statusCode2, str3)));
                         }
                         if (jLongValue > 0) {
                             flagDeferredResolver$fetchFlag$1.L$0 = flagDeferredResolver;
@@ -465,18 +466,18 @@ public final class FlagDeferredResolver {
                         flagDeferredResolver$fetchFlag$1.L$2 = null;
                         flagDeferredResolver$fetchFlag$1.L$3 = null;
                         flagDeferredResolver$fetchFlag$1.label = 4;
-                        objM5109fetchFlagyxL6bBk = flagDeferredResolver.m5109fetchFlagyxL6bBk(deferredRequest4, str4, featureFlagInfo3, false, flagDeferredResolver$fetchFlag$1);
-                        if (objM5109fetchFlagyxL6bBk == coroutine_suspended) {
+                        objM40fetchFlagyxL6bBk = flagDeferredResolver.m40fetchFlagyxL6bBk(deferredRequest4, str4, featureFlagInfo3, false, flagDeferredResolver$fetchFlag$1);
+                        if (objM40fetchFlagyxL6bBk == coroutine_suspended) {
                             return coroutine_suspended;
                         }
-                        return objM5109fetchFlagyxL6bBk;
+                        return objM40fetchFlagyxL6bBk;
                     }
                     if (deferredResult instanceof DeferredResult.OutOfDate) {
                         Result.Companion companion9 = Result.INSTANCE;
-                        return Result.m5277constructorimpl(ResultKt.createFailure(new FeatureFlagEvaluationException.OutOfDate()));
+                        return Result.m216constructorimpl(ResultKt.createFailure(new FeatureFlagEvaluationException.OutOfDate()));
                     }
                     Result.Companion companion10 = Result.INSTANCE;
-                    return Result.m5277constructorimpl(ResultKt.createFailure(new FeatureFlagEvaluationException.ConnectionError(null, null, 3, null)));
+                    return Result.m216constructorimpl(ResultKt.createFailure(new FeatureFlagEvaluationException.ConnectionError(null, null, 3, null)));
                 }
                 if (i2 != 3) {
                     if (i2 != 4) {
@@ -497,11 +498,11 @@ public final class FlagDeferredResolver {
             flagDeferredResolver$fetchFlag$1.L$2 = null;
             flagDeferredResolver$fetchFlag$1.L$3 = null;
             flagDeferredResolver$fetchFlag$1.label = 4;
-            objM5109fetchFlagyxL6bBk = flagDeferredResolver.m5109fetchFlagyxL6bBk(deferredRequest4, str4, featureFlagInfo3, false, flagDeferredResolver$fetchFlag$1);
-            if (objM5109fetchFlagyxL6bBk == coroutine_suspended) {
+            objM40fetchFlagyxL6bBk = flagDeferredResolver.m40fetchFlagyxL6bBk(deferredRequest4, str4, featureFlagInfo3, false, flagDeferredResolver$fetchFlag$1);
+            if (objM40fetchFlagyxL6bBk == coroutine_suspended) {
                 return coroutine_suspended;
             }
-            return objM5109fetchFlagyxL6bBk;
+            return objM40fetchFlagyxL6bBk;
             DeferredResolver deferredResolver2 = flagDeferredResolver.resolver;
             FlagDeferredResolver$fetchFlag$result$1 flagDeferredResolver$fetchFlag$result$2 = new FlagDeferredResolver$fetchFlag$result$1(DeferredFlagInfo.INSTANCE);
             flagDeferredResolver$fetchFlag$1.L$0 = flagDeferredResolver;
@@ -521,11 +522,11 @@ public final class FlagDeferredResolver {
             deferredRequest4 = deferredRequest2;
             if (deferredResult instanceof DeferredResult.Success) {
                 Result.Companion companion11 = Result.INSTANCE;
-                return Result.m5277constructorimpl(new DeferredFlag.Found((DeferredFlagInfo) ((DeferredResult.Success) deferredResult).getResult()));
+                return Result.m216constructorimpl(new DeferredFlag.Found((DeferredFlagInfo) ((DeferredResult.Success) deferredResult).getResult()));
             }
             if (deferredResult instanceof DeferredResult.NotFound) {
                 Result.Companion companion12 = Result.INSTANCE;
-                return Result.m5277constructorimpl(DeferredFlag.NotFound.INSTANCE);
+                return Result.m216constructorimpl(DeferredFlag.NotFound.INSTANCE);
             }
             if (deferredResult instanceof DeferredResult.RetriableError) {
                 DeferredResult.RetriableError retriableError3 = (DeferredResult.RetriableError) deferredResult;
@@ -545,19 +546,19 @@ public final class FlagDeferredResolver {
                 } else {
                     str3 = "Unable to immediately retry. Try again in " + jLongValue + " ms.";
                 }
-                return Result.m5277constructorimpl(ResultKt.createFailure(new FeatureFlagEvaluationException.ConnectionError(statusCode3, str3)));
+                return Result.m216constructorimpl(ResultKt.createFailure(new FeatureFlagEvaluationException.ConnectionError(statusCode3, str3)));
             }
             if (deferredResult instanceof DeferredResult.OutOfDate) {
                 Result.Companion companion14 = Result.INSTANCE;
-                return Result.m5277constructorimpl(ResultKt.createFailure(new FeatureFlagEvaluationException.OutOfDate()));
+                return Result.m216constructorimpl(ResultKt.createFailure(new FeatureFlagEvaluationException.OutOfDate()));
             }
             Result.Companion companion15 = Result.INSTANCE;
-            return Result.m5277constructorimpl(ResultKt.createFailure(new FeatureFlagEvaluationException.ConnectionError(null, null, 3, null)));
+            return Result.m216constructorimpl(ResultKt.createFailure(new FeatureFlagEvaluationException.ConnectionError(null, null, 3, null)));
         } catch (JsonException e2) {
             e = e2;
             str2 = str5;
             z3 = z2;
-            UALog.m1757w(e, new Function0() { // from class: com.urbanairship.featureflag.FlagDeferredResolver$fetchFlag$result$2
+            UALog.w(e, new Function0() { // from class: com.urbanairship.featureflag.FlagDeferredResolver$fetchFlag$result$2
                 @Override // kotlin.jvm.functions.Function0
                 public final String invoke() {
                     return "Failed to parse resolved deferred flag info!";

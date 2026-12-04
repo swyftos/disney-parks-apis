@@ -17,7 +17,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.TreeSet;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "ActivityTransitionRequestCreator")
 @SafeParcelable.Reserved({1000})
 public class ActivityTransitionRequest extends AbstractSafeParcelable {
@@ -105,7 +105,7 @@ public class ActivityTransitionRequest extends AbstractSafeParcelable {
     }
 
     @SafeParcelable.Constructor
-    public ActivityTransitionRequest(@NonNull @SafeParcelable.Param(m1452id = 1) List list, @Nullable @SafeParcelable.Param(m1452id = 2) String str, @Nullable @SafeParcelable.Param(m1452id = 3) List list2, @Nullable @SafeParcelable.Param(m1452id = 4) String str2) {
+    public ActivityTransitionRequest(@NonNull @SafeParcelable.Param(id = 1) List list, @Nullable @SafeParcelable.Param(id = 2) String str, @Nullable @SafeParcelable.Param(id = 3) List list2, @Nullable @SafeParcelable.Param(id = 4) String str2) {
         Preconditions.checkNotNull(list, "transitions can't be null");
         Preconditions.checkArgument(!list.isEmpty(), "transitions can't be empty.");
         Preconditions.checkNotNull(list);

@@ -1,7 +1,5 @@
 package org.bouncycastle.jce.provider;
 
-import com.amazonaws.services.p017s3.internal.crypto.JceEncryptionConstants;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import java.io.IOException;
 import java.security.AccessController;
 import java.security.PrivateKey;
@@ -11,6 +9,7 @@ import java.security.PublicKey;
 import java.util.HashMap;
 import java.util.Map;
 import org.apache.commons.codec.digest.MessageDigestAlgorithms;
+import org.apache.commons.lang3.StringUtils;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.asn1.isara.IsaraObjectIdentifiers;
 import org.bouncycastle.asn1.pkcs.PKCSObjectIdentifiers;
@@ -32,24 +31,24 @@ import org.bouncycastle.pqc.jcajce.provider.sphincs.Sphincs256KeyFactorySpi;
 import org.bouncycastle.pqc.jcajce.provider.xmss.XMSSKeyFactorySpi;
 import org.bouncycastle.pqc.jcajce.provider.xmss.XMSSMTKeyFactorySpi;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class BouncyCastleProvider extends Provider implements ConfigurableProvider {
-    public static final String PROVIDER_NAME = "BC";
     private static String info = "BouncyCastle Security Provider v1.68";
     public static final ProviderConfiguration CONFIGURATION = new BouncyCastleProviderConfiguration();
     private static final Map keyInfoConverters = new HashMap();
     private static final Class revChkClass = ClassUtil.loadClass(BouncyCastleProvider.class, "java.security.cert.PKIXRevocationChecker");
     private static final String[] SYMMETRIC_GENERIC = {"PBEPBKDF1", "PBEPBKDF2", "PBEPKCS12", "TLSKDF", "SCRYPT"};
     private static final String[] SYMMETRIC_MACS = {"SipHash", "SipHash128", "Poly1305"};
-    private static final String[] SYMMETRIC_CIPHERS = {JceEncryptionConstants.SYMMETRIC_KEY_ALGORITHM, "ARC4", "ARIA", "Blowfish", "Camellia", "CAST5", "CAST6", "ChaCha", "DES", "DESede", "GOST28147", "Grainv1", "Grain128", "HC128", "HC256", "IDEA", "Noekeon", "RC2", "RC5", "RC6", "Rijndael", "Salsa20", "SEED", "Serpent", "Shacal2", "Skipjack", "SM4", "TEA", "Twofish", "Threefish", "VMPC", "VMPCKSA3", "XTEA", "XSalsa20", "OpenSSLPBKDF", "DSTU7624", "GOST3412_2015", "Zuc"};
+    private static final String[] SYMMETRIC_CIPHERS = {"AES", "ARC4", "ARIA", "Blowfish", "Camellia", "CAST5", "CAST6", "ChaCha", "DES", "DESede", "GOST28147", "Grainv1", "Grain128", "HC128", "HC256", "IDEA", "Noekeon", "RC2", "RC5", "RC6", "Rijndael", "Salsa20", "SEED", "Serpent", "Shacal2", "Skipjack", "SM4", "TEA", "Twofish", "Threefish", "VMPC", "VMPCKSA3", "XTEA", "XSalsa20", "OpenSSLPBKDF", "DSTU7624", "GOST3412_2015", "Zuc"};
     private static final String[] ASYMMETRIC_GENERIC = {"X509", "IES", "COMPOSITE"};
     private static final String[] ASYMMETRIC_CIPHERS = {"DSA", "DH", "EC", "RSA", "GOST", "ECGOST", "ElGamal", "DSTU4145", "GM", "EdEC"};
     private static final String[] DIGESTS = {"GOST3411", "Keccak", MessageDigestAlgorithms.MD2, "MD4", MessageDigestAlgorithms.MD5, "SHA1", "RIPEMD128", "RIPEMD160", "RIPEMD256", "RIPEMD320", "SHA224", "SHA256", "SHA384", "SHA512", "SHA3", "Skein", "SM3", "Tiger", "Whirlpool", "Blake2b", "Blake2s", "DSTU7564", "Haraka"};
-    private static final String[] KEYSTORES = {"BC", "BCFKS", "PKCS12"};
+    public static final String PROVIDER_NAME = "BC";
+    private static final String[] KEYSTORES = {PROVIDER_NAME, "BCFKS", "PKCS12"};
     private static final String[] SECURE_RANDOMS = {"DRBG"};
 
     public BouncyCastleProvider() {
-        super("BC", 1.68d, info);
+        super(PROVIDER_NAME, 1.68d, info);
         AccessController.doPrivileged(new PrivilegedAction() { // from class: org.bouncycastle.jce.provider.BouncyCastleProvider.1
             @Override // java.security.PrivilegedAction
             public Object run() {
@@ -172,14 +171,14 @@ public final class BouncyCastleProvider extends Provider implements Configurable
 
     @Override // org.bouncycastle.jcajce.provider.config.ConfigurableProvider
     public void addAlgorithm(String str, ASN1ObjectIdentifier aSN1ObjectIdentifier, String str2) {
-        addAlgorithm(str + InstructionFileId.DOT + aSN1ObjectIdentifier, str2);
+        addAlgorithm(str + "." + aSN1ObjectIdentifier, str2);
         addAlgorithm(str + ".OID." + aSN1ObjectIdentifier, str2);
     }
 
     @Override // org.bouncycastle.jcajce.provider.config.ConfigurableProvider
     public void addAttributes(String str, Map<String, String> map) {
         for (String str2 : map.keySet()) {
-            String str3 = str + " " + str2;
+            String str3 = str + StringUtils.SPACE + str2;
             if (containsKey(str3)) {
                 throw new IllegalStateException("duplicate provider attribute key (" + str3 + ") found");
             }
@@ -202,8 +201,8 @@ public final class BouncyCastleProvider extends Provider implements Configurable
 
     @Override // org.bouncycastle.jcajce.provider.config.ConfigurableProvider
     public boolean hasAlgorithm(String str, String str2) {
-        if (!containsKey(str + InstructionFileId.DOT + str2)) {
-            if (!containsKey("Alg.Alias." + str + InstructionFileId.DOT + str2)) {
+        if (!containsKey(str + "." + str2)) {
+            if (!containsKey("Alg.Alias." + str + "." + str2)) {
                 return false;
             }
         }

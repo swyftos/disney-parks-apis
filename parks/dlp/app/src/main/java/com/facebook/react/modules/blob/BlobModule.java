@@ -5,8 +5,7 @@ import android.database.Cursor;
 import android.net.Uri;
 import android.webkit.MimeTypeMap;
 import androidx.annotation.Nullable;
-import androidx.constraintlayout.core.motion.utils.TypedValues;
-import com.amazonaws.services.p017s3.util.Mimetypes;
+import com.facebook.common.util.UriUtil;
 import com.facebook.fbreact.specs.NativeBlobModuleSpec;
 import com.facebook.proguard.annotations.DoNotStrip;
 import com.facebook.react.bridge.Arguments;
@@ -15,10 +14,10 @@ import com.facebook.react.bridge.ReadableArray;
 import com.facebook.react.bridge.ReadableMap;
 import com.facebook.react.bridge.WritableMap;
 import com.facebook.react.common.MapBuilder;
+import com.facebook.react.devsupport.StackTraceHelper;
 import com.facebook.react.module.annotations.ReactModule;
 import com.facebook.react.modules.network.NetworkingModule;
 import com.facebook.react.modules.websocket.WebSocketModule;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -37,7 +36,7 @@ import okhttp3.RequestBody;
 import okhttp3.ResponseBody;
 import okio.ByteString;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @ReactModule(name = NativeBlobModuleSpec.NAME)
 public class BlobModule extends NativeBlobModuleSpec {
     private final Map<String, byte[]> mBlobs;
@@ -60,8 +59,8 @@ public class BlobModule extends NativeBlobModuleSpec {
                 byte[] byteArray = byteString.toByteArray();
                 WritableMap writableMapCreateMap = Arguments.createMap();
                 writableMapCreateMap.putString("blobId", BlobModule.this.store(byteArray));
-                writableMapCreateMap.putInt(TypedValues.CycleType.S_WAVE_OFFSET, 0);
-                writableMapCreateMap.putInt(TCEventPropertiesNames.TCP_SIZE, byteArray.length);
+                writableMapCreateMap.putInt("offset", 0);
+                writableMapCreateMap.putInt("size", byteArray.length);
                 writableMap.putMap("data", writableMapCreateMap);
                 writableMap.putString("type", "blob");
             }
@@ -70,7 +69,7 @@ public class BlobModule extends NativeBlobModuleSpec {
             @Override // com.facebook.react.modules.network.NetworkingModule.UriHandler
             public boolean supports(Uri uri, String str) {
                 String scheme = uri.getScheme();
-                return ("http".equals(scheme) || "https".equals(scheme) || !"blob".equals(str)) ? false : true;
+                return (UriUtil.HTTP_SCHEME.equals(scheme) || UriUtil.HTTPS_SCHEME.equals(scheme) || !"blob".equals(str)) ? false : true;
             }
 
             @Override // com.facebook.react.modules.network.NetworkingModule.UriHandler
@@ -78,10 +77,10 @@ public class BlobModule extends NativeBlobModuleSpec {
                 byte[] bytesFromUri = BlobModule.this.getBytesFromUri(uri);
                 WritableMap writableMapCreateMap = Arguments.createMap();
                 writableMapCreateMap.putString("blobId", BlobModule.this.store(bytesFromUri));
-                writableMapCreateMap.putInt(TypedValues.CycleType.S_WAVE_OFFSET, 0);
-                writableMapCreateMap.putInt(TCEventPropertiesNames.TCP_SIZE, bytesFromUri.length);
+                writableMapCreateMap.putInt("offset", 0);
+                writableMapCreateMap.putInt("size", bytesFromUri.length);
                 writableMapCreateMap.putString("type", BlobModule.this.getMimeTypeFromUri(uri));
-                writableMapCreateMap.putString("name", BlobModule.this.getNameFromUri(uri));
+                writableMapCreateMap.putString(StackTraceHelper.NAME_KEY, BlobModule.this.getNameFromUri(uri));
                 writableMapCreateMap.putDouble("lastModified", BlobModule.this.getLastModifiedFromUri(uri));
                 return writableMapCreateMap;
             }
@@ -98,10 +97,10 @@ public class BlobModule extends NativeBlobModuleSpec {
                     str = readableMap.getString("type");
                 }
                 if (str == null) {
-                    str = Mimetypes.MIMETYPE_OCTET_STREAM;
+                    str = "application/octet-stream";
                 }
                 ReadableMap map = readableMap.getMap("blob");
-                return RequestBody.create(MediaType.parse(str), BlobModule.this.resolve(map.getString("blobId"), map.getInt(TypedValues.CycleType.S_WAVE_OFFSET), map.getInt(TCEventPropertiesNames.TCP_SIZE)));
+                return RequestBody.create(MediaType.parse(str), BlobModule.this.resolve(map.getString("blobId"), map.getInt("offset"), map.getInt("size")));
             }
         };
         this.mNetworkingResponseHandler = new NetworkingModule.ResponseHandler() { // from class: com.facebook.react.modules.blob.BlobModule.4
@@ -115,8 +114,8 @@ public class BlobModule extends NativeBlobModuleSpec {
                 byte[] bArrBytes = responseBody.bytes();
                 WritableMap writableMapCreateMap = Arguments.createMap();
                 writableMapCreateMap.putString("blobId", BlobModule.this.store(bArrBytes));
-                writableMapCreateMap.putInt(TypedValues.CycleType.S_WAVE_OFFSET, 0);
-                writableMapCreateMap.putInt(TCEventPropertiesNames.TCP_SIZE, bArrBytes.length);
+                writableMapCreateMap.putInt("offset", 0);
+                writableMapCreateMap.putInt("size", bArrBytes.length);
                 return writableMapCreateMap;
             }
         };
@@ -133,9 +132,9 @@ public class BlobModule extends NativeBlobModuleSpec {
         Resources resources = getReactApplicationContext().getResources();
         int identifier = resources.getIdentifier("blob_provider_authority", "string", getReactApplicationContext().getPackageName());
         if (identifier == 0) {
-            return MapBuilder.m1372of();
+            return MapBuilder.of();
         }
-        return MapBuilder.m1374of("BLOB_URI_SCHEME", "content", "BLOB_URI_HOST", resources.getString(identifier));
+        return MapBuilder.of("BLOB_URI_SCHEME", UriUtil.LOCAL_CONTENT_SCHEME, "BLOB_URI_HOST", resources.getString(identifier));
     }
 
     public String store(byte[] bArr) {
@@ -174,9 +173,9 @@ public class BlobModule extends NativeBlobModuleSpec {
     @Nullable
     public byte[] resolve(Uri uri) {
         String lastPathSegment = uri.getLastPathSegment();
-        String queryParameter = uri.getQueryParameter(TypedValues.CycleType.S_WAVE_OFFSET);
+        String queryParameter = uri.getQueryParameter("offset");
         int i = queryParameter != null ? Integer.parseInt(queryParameter, 10) : 0;
-        String queryParameter2 = uri.getQueryParameter(TCEventPropertiesNames.TCP_SIZE);
+        String queryParameter2 = uri.getQueryParameter("size");
         return resolve(lastPathSegment, i, queryParameter2 != null ? Integer.parseInt(queryParameter2, 10) : -1);
     }
 
@@ -203,7 +202,7 @@ public class BlobModule extends NativeBlobModuleSpec {
 
     @Nullable
     public byte[] resolve(ReadableMap readableMap) {
-        return resolve(readableMap.getString("blobId"), readableMap.getInt(TypedValues.CycleType.S_WAVE_OFFSET), readableMap.getInt(TCEventPropertiesNames.TCP_SIZE));
+        return resolve(readableMap.getString("blobId"), readableMap.getInt("offset"), readableMap.getInt("size"));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -302,9 +301,9 @@ public class BlobModule extends NativeBlobModuleSpec {
         int i = (int) d;
         WebSocketModule webSocketModule = getWebSocketModule("sendOverSocket");
         if (webSocketModule != null) {
-            byte[] bArrResolve = resolve(readableMap.getString("blobId"), readableMap.getInt(TypedValues.CycleType.S_WAVE_OFFSET), readableMap.getInt(TCEventPropertiesNames.TCP_SIZE));
+            byte[] bArrResolve = resolve(readableMap.getString("blobId"), readableMap.getInt("offset"), readableMap.getInt("size"));
             if (bArrResolve != null) {
-                webSocketModule.sendBinary(ByteString.m1929of(bArrResolve), i);
+                webSocketModule.sendBinary(ByteString.of(bArrResolve), i);
             } else {
                 webSocketModule.sendBinary((ByteString) null, i);
             }
@@ -324,7 +323,7 @@ public class BlobModule extends NativeBlobModuleSpec {
                     throw new IllegalArgumentException("Invalid type for blob: " + map.getString("type"));
                 }
                 ReadableMap map2 = map.getMap("data");
-                length += map2.getInt(TCEventPropertiesNames.TCP_SIZE);
+                length += map2.getInt("size");
                 arrayList.add(i, resolve(map2));
             } else {
                 byte[] bytes = map.getString("data").getBytes(Charset.forName("UTF-8"));

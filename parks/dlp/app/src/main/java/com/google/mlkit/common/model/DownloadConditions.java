@@ -6,7 +6,7 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import com.google.android.gms.common.internal.Objects;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class DownloadConditions {
     private final boolean zza;
     private final boolean zzb;
@@ -52,7 +52,7 @@ public class DownloadConditions {
     }
 
     public int hashCode() {
-        return Objects.hashCode(Boolean.valueOf(this.zza), Boolean.valueOf(this.zzb));
+        return Objects.hashCode(new Object[]{Boolean.valueOf(this.zza), Boolean.valueOf(this.zzb)});
     }
 
     public boolean isChargingRequired() {

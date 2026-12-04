@@ -2,7 +2,7 @@ package androidx.emoji2.text.flatbuffer;
 
 import java.nio.ByteBuffer;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class FloatVector extends BaseVector {
     public FloatVector __assign(int i, ByteBuffer byteBuffer) {
         __reset(i, 4, byteBuffer);
@@ -10,6 +10,6 @@ public final class FloatVector extends BaseVector {
     }
 
     public float get(int i) {
-        return this.f91bb.getFloat(__element(i));
+        return this.bb.getFloat(__element(i));
     }
 }

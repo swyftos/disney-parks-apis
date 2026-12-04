@@ -1,6 +1,5 @@
 package org.bouncycastle.crypto.agreement.jpake;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import java.math.BigInteger;
 import java.security.SecureRandom;
 import org.bouncycastle.crypto.CryptoException;
@@ -12,7 +11,7 @@ import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.BigIntegers;
 import org.bouncycastle.util.Strings;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class JPAKEUtil {
     static final BigInteger ZERO = BigInteger.valueOf(0);
     static final BigInteger ONE = BigInteger.valueOf(1);
@@ -170,7 +169,7 @@ public class JPAKEUtil {
         if (str.equals(str2)) {
             return;
         }
-        throw new CryptoException("Received payload from incorrect partner (" + str2 + "). Expected to receive payload from " + str + InstructionFileId.DOT);
+        throw new CryptoException("Received payload from incorrect partner (" + str2 + "). Expected to receive payload from " + str + ".");
     }
 
     public static void validateZeroKnowledgeProof(BigInteger bigInteger, BigInteger bigInteger2, BigInteger bigInteger3, BigInteger bigInteger4, BigInteger[] bigIntegerArr, String str, Digest digest) throws CryptoException {

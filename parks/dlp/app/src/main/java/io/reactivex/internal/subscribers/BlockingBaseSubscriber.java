@@ -5,9 +5,10 @@ import io.reactivex.internal.subscriptions.SubscriptionHelper;
 import io.reactivex.internal.util.BlockingHelper;
 import io.reactivex.internal.util.ExceptionHelper;
 import java.util.concurrent.CountDownLatch;
+import kotlin.jvm.internal.LongCompanionObject;
 import org.reactivestreams.Subscription;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class BlockingBaseSubscriber<T> extends CountDownLatch implements FlowableSubscriber<T> {
     volatile boolean cancelled;
     Throwable error;
@@ -25,7 +26,7 @@ public abstract class BlockingBaseSubscriber<T> extends CountDownLatch implement
             if (this.cancelled) {
                 return;
             }
-            subscription.request(Long.MAX_VALUE);
+            subscription.request(LongCompanionObject.MAX_VALUE);
             if (this.cancelled) {
                 this.upstream = SubscriptionHelper.CANCELLED;
                 subscription.cancel();

@@ -22,7 +22,7 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.concurrent.ExecutionException;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @KeepForSdk
 public class GmsRpc {
 
@@ -171,7 +171,6 @@ public class GmsRpc {
                 this.arg$1 = this;
             }
 
-            @Override // com.google.android.gms.tasks.Continuation
             public final Object then(Task task2) {
                 return this.arg$1.lambda$extractResponseWhenComplete$0$GmsRpc(task2);
             }

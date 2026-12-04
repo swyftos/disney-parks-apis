@@ -3,7 +3,6 @@ package com.google.android.gms.internal.common;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import com.google.errorprone.annotations.DoNotCall;
 import com.google.errorprone.annotations.InlineMe;
-import com.urbanairship.json.matchers.ArrayContainsMatcher;
 import java.util.Collection;
 import java.util.Iterator;
 import java.util.List;
@@ -12,7 +11,7 @@ import java.util.RandomAccess;
 import javax.annotation.CheckForNull;
 import org.jspecify.nullness.NullMarked;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @NullMarked
 public abstract class zzag extends zzac implements List, RandomAccess {
     private static final zzak zza = new zzae(zzai.zza, 0);
@@ -204,7 +203,7 @@ public abstract class zzag extends zzac implements List, RandomAccess {
     @Override // java.util.List
     /* JADX INFO: renamed from: zzo, reason: merged with bridge method [inline-methods] */
     public final zzak listIterator(int i) {
-        zzs.zzb(i, size(), ArrayContainsMatcher.INDEX_KEY);
+        zzs.zzb(i, size(), "index");
         return isEmpty() ? zza : new zzae(this, i);
     }
 

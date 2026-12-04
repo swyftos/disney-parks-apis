@@ -14,7 +14,7 @@ import androidx.annotation.IntRange;
 import androidx.annotation.Nullable;
 import androidx.camera.video.AudioStats;
 import androidx.media3.common.AudioAttributes;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.DeviceInfo;
 import androidx.media3.common.MediaItem;
 import androidx.media3.common.MediaLibraryInfo;
@@ -35,8 +35,6 @@ import androidx.media3.common.util.Size;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
 import androidx.media3.datasource.DataSourceBitmapLoader;
-import com.disney.p026id.android.lightbox.WebToNativeBridgeBase;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.common.collect.ImmutableList;
 import com.google.common.util.concurrent.Futures;
 import com.google.common.util.concurrent.ListenableFuture;
@@ -47,7 +45,7 @@ import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @DoNotMock
 public class MediaController implements Player {
 
@@ -402,9 +400,9 @@ public class MediaController implements Player {
     MediaController(Context context, SessionToken sessionToken, Bundle bundle, Listener listener, Looper looper, ConnectionCallback connectionCallback, androidx.media3.common.util.BitmapLoader bitmapLoader) {
         Assertions.checkNotNull(context, "context must not be null");
         Assertions.checkNotNull(sessionToken, "token must not be null");
-        Log.m228i("MediaController", "Init " + Integer.toHexString(System.identityHashCode(this)) + " [" + MediaLibraryInfo.VERSION_SLASHY + "] [" + Util.DEVICE_DEBUG_INFO + "]");
+        Log.i("MediaController", "Init " + Integer.toHexString(System.identityHashCode(this)) + " [" + MediaLibraryInfo.VERSION_SLASHY + "] [" + Util.DEVICE_DEBUG_INFO + "]");
         this.window = new Timeline.Window();
-        this.timeDiffMs = C0740C.TIME_UNSET;
+        this.timeDiffMs = C.TIME_UNSET;
         this.listener = listener;
         this.applicationHandler = new Handler(looper);
         this.connectionCallback = connectionCallback;
@@ -424,7 +422,7 @@ public class MediaController implements Player {
     public final void stop() {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring stop().");
+            Log.w("MediaController", "The controller is not connected. Ignoring stop().");
         } else {
             this.impl.stop();
         }
@@ -436,13 +434,13 @@ public class MediaController implements Player {
         if (this.released) {
             return;
         }
-        Log.m228i("MediaController", "Release " + Integer.toHexString(System.identityHashCode(this)) + " [" + MediaLibraryInfo.VERSION_SLASHY + "] [" + Util.DEVICE_DEBUG_INFO + "] [" + MediaLibraryInfo.registeredModules() + "]");
+        Log.i("MediaController", "Release " + Integer.toHexString(System.identityHashCode(this)) + " [" + MediaLibraryInfo.VERSION_SLASHY + "] [" + Util.DEVICE_DEBUG_INFO + "] [" + MediaLibraryInfo.registeredModules() + "]");
         this.released = true;
         this.applicationHandler.removeCallbacksAndMessages(null);
         try {
             this.impl.release();
         } catch (Exception e) {
-            Log.m225d("MediaController", "Exception while releasing impl", e);
+            Log.d("MediaController", "Exception while releasing impl", e);
         }
         if (this.connectionNotified) {
             notifyControllerListener(new Consumer() { // from class: androidx.media3.session.MediaController$$ExternalSyntheticLambda0
@@ -469,7 +467,7 @@ public class MediaController implements Player {
         try {
             ((MediaController) Futures.getDone(future)).release();
         } catch (CancellationException | ExecutionException e) {
-            Log.m231w("MediaController", "MediaController future failed (so we couldn't release it)", e);
+            Log.w("MediaController", "MediaController future failed (so we couldn't release it)", e);
         }
     }
 
@@ -489,7 +487,7 @@ public class MediaController implements Player {
     public final void play() {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring play().");
+            Log.w("MediaController", "The controller is not connected. Ignoring play().");
         } else {
             this.impl.play();
         }
@@ -499,7 +497,7 @@ public class MediaController implements Player {
     public final void pause() {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring pause().");
+            Log.w("MediaController", "The controller is not connected. Ignoring pause().");
         } else {
             this.impl.pause();
         }
@@ -509,7 +507,7 @@ public class MediaController implements Player {
     public final void prepare() {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring prepare().");
+            Log.w("MediaController", "The controller is not connected. Ignoring prepare().");
         } else {
             this.impl.prepare();
         }
@@ -519,7 +517,7 @@ public class MediaController implements Player {
     public final void seekToDefaultPosition() {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring seekTo().");
+            Log.w("MediaController", "The controller is not connected. Ignoring seekTo().");
         } else {
             this.impl.seekToDefaultPosition();
         }
@@ -529,7 +527,7 @@ public class MediaController implements Player {
     public final void seekToDefaultPosition(int i) {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring seekTo().");
+            Log.w("MediaController", "The controller is not connected. Ignoring seekTo().");
         } else {
             this.impl.seekToDefaultPosition(i);
         }
@@ -539,7 +537,7 @@ public class MediaController implements Player {
     public final void seekTo(long j) {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring seekTo().");
+            Log.w("MediaController", "The controller is not connected. Ignoring seekTo().");
         } else {
             this.impl.seekTo(j);
         }
@@ -549,7 +547,7 @@ public class MediaController implements Player {
     public final void seekTo(int i, long j) {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring seekTo().");
+            Log.w("MediaController", "The controller is not connected. Ignoring seekTo().");
         } else {
             this.impl.seekTo(i, j);
         }
@@ -568,7 +566,7 @@ public class MediaController implements Player {
     public final void seekBack() {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring seekBack().");
+            Log.w("MediaController", "The controller is not connected. Ignoring seekBack().");
         } else {
             this.impl.seekBack();
         }
@@ -587,7 +585,7 @@ public class MediaController implements Player {
     public final void seekForward() {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring seekForward().");
+            Log.w("MediaController", "The controller is not connected. Ignoring seekForward().");
         } else {
             this.impl.seekForward();
         }
@@ -658,7 +656,7 @@ public class MediaController implements Player {
     @Override // androidx.media3.common.Player
     public final long getDuration() {
         verifyApplicationThread();
-        return isConnected() ? this.impl.getDuration() : C0740C.TIME_UNSET;
+        return isConnected() ? this.impl.getDuration() : C.TIME_UNSET;
     }
 
     @Override // androidx.media3.common.Player
@@ -680,7 +678,7 @@ public class MediaController implements Player {
     }
 
     @Override // androidx.media3.common.Player
-    @IntRange(from = 0, m4to = WebToNativeBridgeBase.CLOSE_WAIT_DURATION_MILLISECONDS)
+    @IntRange(from = 0, to = 100)
     public final int getBufferedPercentage() {
         verifyApplicationThread();
         if (isConnected()) {
@@ -701,13 +699,13 @@ public class MediaController implements Player {
     @Override // androidx.media3.common.Player
     public final long getCurrentLiveOffset() {
         verifyApplicationThread();
-        return isConnected() ? this.impl.getCurrentLiveOffset() : C0740C.TIME_UNSET;
+        return isConnected() ? this.impl.getCurrentLiveOffset() : C.TIME_UNSET;
     }
 
     @Override // androidx.media3.common.Player
     public final long getContentDuration() {
         verifyApplicationThread();
-        return isConnected() ? this.impl.getContentDuration() : C0740C.TIME_UNSET;
+        return isConnected() ? this.impl.getContentDuration() : C.TIME_UNSET;
     }
 
     @Override // androidx.media3.common.Player
@@ -757,7 +755,7 @@ public class MediaController implements Player {
         verifyApplicationThread();
         Assertions.checkNotNull(playbackParameters, "playbackParameters must not be null");
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring setPlaybackParameters().");
+            Log.w("MediaController", "The controller is not connected. Ignoring setPlaybackParameters().");
         } else {
             this.impl.setPlaybackParameters(playbackParameters);
         }
@@ -767,7 +765,7 @@ public class MediaController implements Player {
     public final void setPlaybackSpeed(float f) {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring setPlaybackSpeed().");
+            Log.w("MediaController", "The controller is not connected. Ignoring setPlaybackSpeed().");
         } else {
             this.impl.setPlaybackSpeed(f);
         }
@@ -821,7 +819,7 @@ public class MediaController implements Player {
     @UnstableApi
     public final ImmutableList<CommandButton> getCustomLayout() {
         verifyApplicationThread();
-        return isConnected() ? this.impl.getCustomLayout() : ImmutableList.m1516of();
+        return isConnected() ? this.impl.getCustomLayout() : ImmutableList.of();
     }
 
     @UnstableApi
@@ -841,7 +839,7 @@ public class MediaController implements Player {
         verifyApplicationThread();
         Assertions.checkNotNull(mediaItem, "mediaItems must not be null");
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring setMediaItem().");
+            Log.w("MediaController", "The controller is not connected. Ignoring setMediaItem().");
         } else {
             this.impl.setMediaItem(mediaItem);
         }
@@ -852,7 +850,7 @@ public class MediaController implements Player {
         verifyApplicationThread();
         Assertions.checkNotNull(mediaItem, "mediaItems must not be null");
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring setMediaItem().");
+            Log.w("MediaController", "The controller is not connected. Ignoring setMediaItem().");
         } else {
             this.impl.setMediaItem(mediaItem, j);
         }
@@ -863,7 +861,7 @@ public class MediaController implements Player {
         verifyApplicationThread();
         Assertions.checkNotNull(mediaItem, "mediaItems must not be null");
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring setMediaItems().");
+            Log.w("MediaController", "The controller is not connected. Ignoring setMediaItems().");
         } else {
             this.impl.setMediaItem(mediaItem, z);
         }
@@ -877,7 +875,7 @@ public class MediaController implements Player {
             Assertions.checkArgument(list.get(i) != null, "items must not contain null, index=" + i);
         }
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring setMediaItems().");
+            Log.w("MediaController", "The controller is not connected. Ignoring setMediaItems().");
         } else {
             this.impl.setMediaItems(list);
         }
@@ -891,7 +889,7 @@ public class MediaController implements Player {
             Assertions.checkArgument(list.get(i) != null, "items must not contain null, index=" + i);
         }
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring setMediaItems().");
+            Log.w("MediaController", "The controller is not connected. Ignoring setMediaItems().");
         } else {
             this.impl.setMediaItems(list, z);
         }
@@ -905,7 +903,7 @@ public class MediaController implements Player {
             Assertions.checkArgument(list.get(i2) != null, "items must not contain null, index=" + i2);
         }
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring setMediaItems().");
+            Log.w("MediaController", "The controller is not connected. Ignoring setMediaItems().");
         } else {
             this.impl.setMediaItems(list, i, j);
         }
@@ -916,7 +914,7 @@ public class MediaController implements Player {
         verifyApplicationThread();
         Assertions.checkNotNull(mediaMetadata, "playlistMetadata must not be null");
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring setPlaylistMetadata().");
+            Log.w("MediaController", "The controller is not connected. Ignoring setPlaylistMetadata().");
         } else {
             this.impl.setPlaylistMetadata(mediaMetadata);
         }
@@ -932,7 +930,7 @@ public class MediaController implements Player {
     public final void addMediaItem(MediaItem mediaItem) {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring addMediaItem().");
+            Log.w("MediaController", "The controller is not connected. Ignoring addMediaItem().");
         } else {
             this.impl.addMediaItem(mediaItem);
         }
@@ -942,7 +940,7 @@ public class MediaController implements Player {
     public final void addMediaItem(int i, MediaItem mediaItem) {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring addMediaItem().");
+            Log.w("MediaController", "The controller is not connected. Ignoring addMediaItem().");
         } else {
             this.impl.addMediaItem(i, mediaItem);
         }
@@ -952,7 +950,7 @@ public class MediaController implements Player {
     public final void addMediaItems(List<MediaItem> list) {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring addMediaItems().");
+            Log.w("MediaController", "The controller is not connected. Ignoring addMediaItems().");
         } else {
             this.impl.addMediaItems(list);
         }
@@ -962,7 +960,7 @@ public class MediaController implements Player {
     public final void addMediaItems(int i, List<MediaItem> list) {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring addMediaItems().");
+            Log.w("MediaController", "The controller is not connected. Ignoring addMediaItems().");
         } else {
             this.impl.addMediaItems(i, list);
         }
@@ -972,7 +970,7 @@ public class MediaController implements Player {
     public final void removeMediaItem(int i) {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring removeMediaItem().");
+            Log.w("MediaController", "The controller is not connected. Ignoring removeMediaItem().");
         } else {
             this.impl.removeMediaItem(i);
         }
@@ -982,7 +980,7 @@ public class MediaController implements Player {
     public final void removeMediaItems(int i, int i2) {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring removeMediaItems().");
+            Log.w("MediaController", "The controller is not connected. Ignoring removeMediaItems().");
         } else {
             this.impl.removeMediaItems(i, i2);
         }
@@ -992,7 +990,7 @@ public class MediaController implements Player {
     public final void clearMediaItems() {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring clearMediaItems().");
+            Log.w("MediaController", "The controller is not connected. Ignoring clearMediaItems().");
         } else {
             this.impl.clearMediaItems();
         }
@@ -1002,7 +1000,7 @@ public class MediaController implements Player {
     public final void moveMediaItem(int i, int i2) {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring moveMediaItem().");
+            Log.w("MediaController", "The controller is not connected. Ignoring moveMediaItem().");
         } else {
             this.impl.moveMediaItem(i, i2);
         }
@@ -1012,7 +1010,7 @@ public class MediaController implements Player {
     public final void moveMediaItems(int i, int i2, int i3) {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring moveMediaItems().");
+            Log.w("MediaController", "The controller is not connected. Ignoring moveMediaItems().");
         } else {
             this.impl.moveMediaItems(i, i2, i3);
         }
@@ -1022,7 +1020,7 @@ public class MediaController implements Player {
     public final void replaceMediaItem(int i, MediaItem mediaItem) {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring replaceMediaItem().");
+            Log.w("MediaController", "The controller is not connected. Ignoring replaceMediaItem().");
         } else {
             this.impl.replaceMediaItem(i, mediaItem);
         }
@@ -1032,7 +1030,7 @@ public class MediaController implements Player {
     public final void replaceMediaItems(int i, int i2, List<MediaItem> list) {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring replaceMediaItems().");
+            Log.w("MediaController", "The controller is not connected. Ignoring replaceMediaItems().");
         } else {
             this.impl.replaceMediaItems(i, i2, list);
         }
@@ -1222,7 +1220,7 @@ public class MediaController implements Player {
     public final void seekToPreviousMediaItem() {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring seekToPreviousMediaItem().");
+            Log.w("MediaController", "The controller is not connected. Ignoring seekToPreviousMediaItem().");
         } else {
             this.impl.seekToPreviousMediaItem();
         }
@@ -1239,7 +1237,7 @@ public class MediaController implements Player {
     public final void seekToNextMediaItem() {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring seekToNextMediaItem().");
+            Log.w("MediaController", "The controller is not connected. Ignoring seekToNextMediaItem().");
         } else {
             this.impl.seekToNextMediaItem();
         }
@@ -1249,7 +1247,7 @@ public class MediaController implements Player {
     public final void seekToPrevious() {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring seekToPrevious().");
+            Log.w("MediaController", "The controller is not connected. Ignoring seekToPrevious().");
         } else {
             this.impl.seekToPrevious();
         }
@@ -1268,7 +1266,7 @@ public class MediaController implements Player {
     public final void seekToNext() {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring seekToNext().");
+            Log.w("MediaController", "The controller is not connected. Ignoring seekToNext().");
         } else {
             this.impl.seekToNext();
         }
@@ -1287,7 +1285,7 @@ public class MediaController implements Player {
     public final void setRepeatMode(int i) {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring setRepeatMode().");
+            Log.w("MediaController", "The controller is not connected. Ignoring setRepeatMode().");
         } else {
             this.impl.setRepeatMode(i);
         }
@@ -1303,7 +1301,7 @@ public class MediaController implements Player {
     public final void setShuffleModeEnabled(boolean z) {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring setShuffleMode().");
+            Log.w("MediaController", "The controller is not connected. Ignoring setShuffleMode().");
         } else {
             this.impl.setShuffleModeEnabled(z);
         }
@@ -1326,7 +1324,7 @@ public class MediaController implements Player {
     public final void clearVideoSurface() {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring clearVideoSurface().");
+            Log.w("MediaController", "The controller is not connected. Ignoring clearVideoSurface().");
         } else {
             this.impl.clearVideoSurface();
         }
@@ -1336,7 +1334,7 @@ public class MediaController implements Player {
     public final void clearVideoSurface(@Nullable Surface surface) {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring clearVideoSurface().");
+            Log.w("MediaController", "The controller is not connected. Ignoring clearVideoSurface().");
         } else {
             this.impl.clearVideoSurface(surface);
         }
@@ -1346,7 +1344,7 @@ public class MediaController implements Player {
     public final void setVideoSurface(@Nullable Surface surface) {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring setVideoSurface().");
+            Log.w("MediaController", "The controller is not connected. Ignoring setVideoSurface().");
         } else {
             this.impl.setVideoSurface(surface);
         }
@@ -1356,7 +1354,7 @@ public class MediaController implements Player {
     public final void setVideoSurfaceHolder(@Nullable SurfaceHolder surfaceHolder) {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring setVideoSurfaceHolder().");
+            Log.w("MediaController", "The controller is not connected. Ignoring setVideoSurfaceHolder().");
         } else {
             this.impl.setVideoSurfaceHolder(surfaceHolder);
         }
@@ -1366,7 +1364,7 @@ public class MediaController implements Player {
     public final void clearVideoSurfaceHolder(@Nullable SurfaceHolder surfaceHolder) {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring clearVideoSurfaceHolder().");
+            Log.w("MediaController", "The controller is not connected. Ignoring clearVideoSurfaceHolder().");
         } else {
             this.impl.clearVideoSurfaceHolder(surfaceHolder);
         }
@@ -1376,7 +1374,7 @@ public class MediaController implements Player {
     public final void setVideoSurfaceView(@Nullable SurfaceView surfaceView) {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring setVideoSurfaceView().");
+            Log.w("MediaController", "The controller is not connected. Ignoring setVideoSurfaceView().");
         } else {
             this.impl.setVideoSurfaceView(surfaceView);
         }
@@ -1386,7 +1384,7 @@ public class MediaController implements Player {
     public final void clearVideoSurfaceView(@Nullable SurfaceView surfaceView) {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring clearVideoSurfaceView().");
+            Log.w("MediaController", "The controller is not connected. Ignoring clearVideoSurfaceView().");
         } else {
             this.impl.clearVideoSurfaceView(surfaceView);
         }
@@ -1396,7 +1394,7 @@ public class MediaController implements Player {
     public final void setVideoTextureView(@Nullable TextureView textureView) {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring setVideoTextureView().");
+            Log.w("MediaController", "The controller is not connected. Ignoring setVideoTextureView().");
         } else {
             this.impl.setVideoTextureView(textureView);
         }
@@ -1406,7 +1404,7 @@ public class MediaController implements Player {
     public final void clearVideoTextureView(@Nullable TextureView textureView) {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring clearVideoTextureView().");
+            Log.w("MediaController", "The controller is not connected. Ignoring clearVideoTextureView().");
         } else {
             this.impl.clearVideoTextureView(textureView);
         }
@@ -1419,7 +1417,7 @@ public class MediaController implements Player {
     }
 
     @Override // androidx.media3.common.Player
-    @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d)
+    @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 1.0d)
     public final float getVolume() {
         verifyApplicationThread();
         if (isConnected()) {
@@ -1429,11 +1427,11 @@ public class MediaController implements Player {
     }
 
     @Override // androidx.media3.common.Player
-    public final void setVolume(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d) float f) {
+    public final void setVolume(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 1.0d) float f) {
         verifyApplicationThread();
-        Assertions.checkArgument(f >= BitmapDescriptorFactory.HUE_RED && f <= 1.0f, "volume must be between 0 and 1");
+        Assertions.checkArgument(f >= 0.0f && f <= 1.0f, "volume must be between 0 and 1");
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring setVolume().");
+            Log.w("MediaController", "The controller is not connected. Ignoring setVolume().");
         } else {
             this.impl.setVolume(f);
         }
@@ -1472,7 +1470,7 @@ public class MediaController implements Player {
     public final void setDeviceVolume(@IntRange(from = 0) int i) {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring setDeviceVolume().");
+            Log.w("MediaController", "The controller is not connected. Ignoring setDeviceVolume().");
         } else {
             this.impl.setDeviceVolume(i);
         }
@@ -1482,7 +1480,7 @@ public class MediaController implements Player {
     public final void setDeviceVolume(@IntRange(from = 0) int i, int i2) {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring setDeviceVolume().");
+            Log.w("MediaController", "The controller is not connected. Ignoring setDeviceVolume().");
         } else {
             this.impl.setDeviceVolume(i, i2);
         }
@@ -1493,7 +1491,7 @@ public class MediaController implements Player {
     public final void increaseDeviceVolume() {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring increaseDeviceVolume().");
+            Log.w("MediaController", "The controller is not connected. Ignoring increaseDeviceVolume().");
         } else {
             this.impl.increaseDeviceVolume();
         }
@@ -1503,7 +1501,7 @@ public class MediaController implements Player {
     public final void increaseDeviceVolume(int i) {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring increaseDeviceVolume().");
+            Log.w("MediaController", "The controller is not connected. Ignoring increaseDeviceVolume().");
         } else {
             this.impl.increaseDeviceVolume(i);
         }
@@ -1514,7 +1512,7 @@ public class MediaController implements Player {
     public final void decreaseDeviceVolume() {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring decreaseDeviceVolume().");
+            Log.w("MediaController", "The controller is not connected. Ignoring decreaseDeviceVolume().");
         } else {
             this.impl.decreaseDeviceVolume();
         }
@@ -1524,7 +1522,7 @@ public class MediaController implements Player {
     public final void decreaseDeviceVolume(int i) {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring decreaseDeviceVolume().");
+            Log.w("MediaController", "The controller is not connected. Ignoring decreaseDeviceVolume().");
         } else {
             this.impl.decreaseDeviceVolume(i);
         }
@@ -1535,7 +1533,7 @@ public class MediaController implements Player {
     public final void setDeviceMuted(boolean z) {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring setDeviceMuted().");
+            Log.w("MediaController", "The controller is not connected. Ignoring setDeviceMuted().");
         } else {
             this.impl.setDeviceMuted(z);
         }
@@ -1545,7 +1543,7 @@ public class MediaController implements Player {
     public final void setDeviceMuted(boolean z, int i) {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring setDeviceMuted().");
+            Log.w("MediaController", "The controller is not connected. Ignoring setDeviceMuted().");
         } else {
             this.impl.setDeviceMuted(z, i);
         }
@@ -1555,7 +1553,7 @@ public class MediaController implements Player {
     public final void setAudioAttributes(AudioAttributes audioAttributes, boolean z) {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring setAudioAttributes().");
+            Log.w("MediaController", "The controller is not connected. Ignoring setAudioAttributes().");
         } else {
             this.impl.setAudioAttributes(audioAttributes, z);
         }
@@ -1586,7 +1584,7 @@ public class MediaController implements Player {
     public final void setTrackSelectionParameters(TrackSelectionParameters trackSelectionParameters) {
         verifyApplicationThread();
         if (!isConnected()) {
-            Log.m230w("MediaController", "The controller is not connected. Ignoring setTrackSelectionParameters().");
+            Log.w("MediaController", "The controller is not connected. Ignoring setTrackSelectionParameters().");
         }
         this.impl.setTrackSelectionParameters(trackSelectionParameters);
     }

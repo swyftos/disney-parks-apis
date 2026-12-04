@@ -7,7 +7,7 @@ import android.os.RemoteException;
 import androidx.annotation.NonNull;
 import com.google.android.gms.common.api.Status;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public interface IStatusCallback extends IInterface {
 
     public static abstract class Stub extends com.google.android.gms.internal.base.zab implements IStatusCallback {

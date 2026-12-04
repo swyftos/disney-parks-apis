@@ -4,7 +4,7 @@ import android.view.View;
 import androidx.annotation.Nullable;
 import com.facebook.react.uimanager.ViewManagerWithGeneratedInterface;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public interface RNSSearchBarManagerInterface<T extends View> extends ViewManagerWithGeneratedInterface {
     void blur(T t);
 
@@ -14,7 +14,11 @@ public interface RNSSearchBarManagerInterface<T extends View> extends ViewManage
 
     void focus(T t);
 
+    void setAllowToolbarIntegration(T t, boolean z);
+
     void setAutoCapitalize(T t, @Nullable String str);
+
+    void setAutoFocus(T t, boolean z);
 
     void setBarTintColor(T t, @Nullable Integer num);
 
@@ -24,7 +28,7 @@ public interface RNSSearchBarManagerInterface<T extends View> extends ViewManage
 
     void setHeaderIconColor(T t, @Nullable Integer num);
 
-    void setHideNavigationBar(T t, boolean z);
+    void setHideNavigationBar(T t, @Nullable String str);
 
     void setHideWhenScrolling(T t, boolean z);
 
@@ -32,7 +36,7 @@ public interface RNSSearchBarManagerInterface<T extends View> extends ViewManage
 
     void setInputType(T t, @Nullable String str);
 
-    void setObscureBackground(T t, boolean z);
+    void setObscureBackground(T t, @Nullable String str);
 
     void setPlaceholder(T t, @Nullable String str);
 

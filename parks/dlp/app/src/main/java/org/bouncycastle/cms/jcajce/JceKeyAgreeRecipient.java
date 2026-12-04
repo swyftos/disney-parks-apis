@@ -26,10 +26,10 @@ import org.bouncycastle.asn1.cms.ecc.MQVuserKeyingMaterial;
 import org.bouncycastle.asn1.cryptopro.CryptoProObjectIdentifiers;
 import org.bouncycastle.asn1.cryptopro.Gost2814789EncryptedKey;
 import org.bouncycastle.asn1.cryptopro.Gost2814789KeyWrapParameters;
-import org.bouncycastle.asn1.p172x9.X9ObjectIdentifiers;
 import org.bouncycastle.asn1.pkcs.PrivateKeyInfo;
 import org.bouncycastle.asn1.x509.AlgorithmIdentifier;
 import org.bouncycastle.asn1.x509.SubjectPublicKeyInfo;
+import org.bouncycastle.asn1.x9.X9ObjectIdentifiers;
 import org.bouncycastle.cms.CMSException;
 import org.bouncycastle.cms.KeyAgreeRecipient;
 import org.bouncycastle.jcajce.spec.GOST28147WrapParameterSpec;
@@ -40,7 +40,7 @@ import org.bouncycastle.operator.SecretKeySizeProvider;
 import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.Pack;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class JceKeyAgreeRecipient implements KeyAgreeRecipient {
     private static KeyMaterialGenerator ecc_cms_Generator;
     private static KeyMaterialGenerator old_ecc_cms_Generator;
@@ -147,17 +147,17 @@ public abstract class JceKeyAgreeRecipient implements KeyAgreeRecipient {
                     }
                     return unwrapSessionKey(algorithmIdentifier3.getAlgorithm(), calculateAgreedWrapKey(algorithmIdentifier, algorithmIdentifier3, publicKeyGeneratePublic, aSN1OctetString, this.recipientKey, old_ecc_cms_Generator), algorithmIdentifier2.getAlgorithm(), bArr);
                 }
-            } catch (NoSuchAlgorithmException e2) {
-                throw new CMSException("can't find algorithm.", e2);
-            } catch (InvalidKeySpecException e3) {
-                throw new CMSException("originator key spec invalid.", e3);
-            } catch (NoSuchPaddingException e4) {
-                throw new CMSException("required padding not supported.", e4);
-            } catch (Exception e5) {
-                throw new CMSException("originator key invalid.", e5);
+            } catch (InvalidKeyException e2) {
+                throw new CMSException("key invalid in message.", e2);
             }
-        } catch (InvalidKeyException e6) {
-            throw new CMSException("key invalid in message.", e6);
+        } catch (NoSuchAlgorithmException e3) {
+            throw new CMSException("can't find algorithm.", e3);
+        } catch (InvalidKeySpecException e4) {
+            throw new CMSException("originator key spec invalid.", e4);
+        } catch (NoSuchPaddingException e5) {
+            throw new CMSException("required padding not supported.", e5);
+        } catch (Exception e6) {
+            throw new CMSException("originator key invalid.", e6);
         }
     }
 

@@ -2,7 +2,7 @@ package com.reactnativecommunity.webview;
 
 import android.app.Activity;
 import android.app.DownloadManager;
-import android.content.ComponentCallbacks2;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.net.Uri;
@@ -17,8 +17,6 @@ import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
 import androidx.core.util.Pair;
-import androidx.media3.common.MimeTypes;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import com.facebook.react.bridge.ActivityEventListener;
 import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.modules.core.PermissionAwareActivity;
@@ -30,7 +28,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class RNCWebViewModuleImpl implements ActivityEventListener {
     public static final int FILE_DOWNLOAD_PERMISSION_REQUEST = 1;
     public static final String NAME = "RNCWebViewModule";
@@ -48,7 +46,6 @@ public class RNCWebViewModuleImpl implements ActivityEventListener {
         return true;
     }
 
-    @Override // com.facebook.react.bridge.ActivityEventListener
     public void onNewIntent(Intent intent) {
     }
 
@@ -57,7 +54,6 @@ public class RNCWebViewModuleImpl implements ActivityEventListener {
         reactApplicationContext.addActivityEventListener(this);
     }
 
-    @Override // com.facebook.react.bridge.ActivityEventListener
     public void onActivityResult(Activity activity, int i, int i2, Intent intent) {
         if (this.mFilePathCallback == null && this.mFilePathCallbackLegacy == null) {
             return;
@@ -142,8 +138,8 @@ public class RNCWebViewModuleImpl implements ActivityEventListener {
 
     private enum MimeType {
         DEFAULT("*/*"),
-        IMAGE(MimeTypes.BASE_TYPE_IMAGE),
-        VIDEO(MimeTypes.BASE_TYPE_VIDEO);
+        IMAGE("image"),
+        VIDEO("video");
 
         private final String value;
 
@@ -154,7 +150,6 @@ public class RNCWebViewModuleImpl implements ActivityEventListener {
 
     private PermissionListener getWebviewFileDownloaderPermissionListener(final String str, final String str2) {
         return new PermissionListener() { // from class: com.reactnativecommunity.webview.RNCWebViewModuleImpl.1
-            @Override // com.facebook.react.modules.core.PermissionListener
             public boolean onRequestPermissionsResult(int i, String[] strArr, int[] iArr) {
                 if (i != 1) {
                     return false;
@@ -164,7 +159,7 @@ public class RNCWebViewModuleImpl implements ActivityEventListener {
                         RNCWebViewModuleImpl.this.downloadFile(str);
                     }
                 } else {
-                    Toast.makeText(RNCWebViewModuleImpl.this.mContext, str2, 1).show();
+                    Toast.makeText((Context) RNCWebViewModuleImpl.this.mContext, (CharSequence) str2, 1).show();
                 }
                 return true;
             }
@@ -261,7 +256,7 @@ public class RNCWebViewModuleImpl implements ActivityEventListener {
     public void downloadFile(String str) {
         try {
             ((DownloadManager) this.mContext.getSystemService("download")).enqueue(this.mDownloadRequest);
-            Toast.makeText(this.mContext, str, 1).show();
+            Toast.makeText((Context) this.mContext, (CharSequence) str, 1).show();
         } catch (IllegalArgumentException | SecurityException e) {
             Log.w("RNCWebViewModule", "Unsupported URI, aborting download", e);
         }
@@ -328,7 +323,7 @@ public class RNCWebViewModuleImpl implements ActivityEventListener {
     private Intent getFileChooserIntent(String str) {
         String mimeTypeFromExtension = str.isEmpty() ? MimeType.DEFAULT.value : str;
         if (str.matches("\\.\\w+")) {
-            mimeTypeFromExtension = getMimeTypeFromExtension(str.replace(InstructionFileId.DOT, ""));
+            mimeTypeFromExtension = getMimeTypeFromExtension(str.replace(".", ""));
         }
         Intent intent = new Intent("android.intent.action.GET_CONTENT");
         intent.addCategory("android.intent.category.OPENABLE");
@@ -347,7 +342,7 @@ public class RNCWebViewModuleImpl implements ActivityEventListener {
 
     private Boolean acceptsImages(String str) {
         if (str.matches("\\.\\w+")) {
-            str = getMimeTypeFromExtension(str.replace(InstructionFileId.DOT, ""));
+            str = getMimeTypeFromExtension(str.replace(".", ""));
         }
         return Boolean.valueOf(str.isEmpty() || str.toLowerCase().contains(MimeType.IMAGE.value));
     }
@@ -359,7 +354,7 @@ public class RNCWebViewModuleImpl implements ActivityEventListener {
 
     private Boolean acceptsVideo(String str) {
         if (str.matches("\\.\\w+")) {
-            str = getMimeTypeFromExtension(str.replace(InstructionFileId.DOT, ""));
+            str = getMimeTypeFromExtension(str.replace(".", ""));
         }
         return Boolean.valueOf(str.isEmpty() || str.toLowerCase().contains(MimeType.VIDEO.value));
     }
@@ -386,7 +381,7 @@ public class RNCWebViewModuleImpl implements ActivityEventListener {
         for (int i = 0; i < strArr.length; i++) {
             String str = strArr[i];
             if (str.matches("\\.\\w+")) {
-                String mimeTypeFromExtension = getMimeTypeFromExtension(str.replace(InstructionFileId.DOT, ""));
+                String mimeTypeFromExtension = getMimeTypeFromExtension(str.replace(".", ""));
                 if (mimeTypeFromExtension != null) {
                     strArr2[i] = mimeTypeFromExtension;
                 } else {
@@ -411,21 +406,19 @@ public class RNCWebViewModuleImpl implements ActivityEventListener {
         return FileProvider.getUriForFile(this.mContext, packageName + ".fileprovider", file);
     }
 
-    /* JADX INFO: renamed from: com.reactnativecommunity.webview.RNCWebViewModuleImpl$2 */
-    static /* synthetic */ class C45862 {
-
-        /* JADX INFO: renamed from: $SwitchMap$com$reactnativecommunity$webview$RNCWebViewModuleImpl$MimeType */
-        static final /* synthetic */ int[] f3678xec4499b;
+    /* JADX INFO: renamed from: com.reactnativecommunity.webview.RNCWebViewModuleImpl$2, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass2 {
+        static final /* synthetic */ int[] $SwitchMap$com$reactnativecommunity$webview$RNCWebViewModuleImpl$MimeType;
 
         static {
             int[] iArr = new int[MimeType.values().length];
-            f3678xec4499b = iArr;
+            $SwitchMap$com$reactnativecommunity$webview$RNCWebViewModuleImpl$MimeType = iArr;
             try {
                 iArr[MimeType.IMAGE.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f3678xec4499b[MimeType.VIDEO.ordinal()] = 2;
+                $SwitchMap$com$reactnativecommunity$webview$RNCWebViewModuleImpl$MimeType[MimeType.VIDEO.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
         }
@@ -434,7 +427,7 @@ public class RNCWebViewModuleImpl implements ActivityEventListener {
     public File getCapturedFile(MimeType mimeType) throws IOException {
         String str;
         String str2;
-        int i = C45862.f3678xec4499b[mimeType.ordinal()];
+        int i = AnonymousClass2.$SwitchMap$com$reactnativecommunity$webview$RNCWebViewModuleImpl$MimeType[mimeType.ordinal()];
         if (i == 1) {
             String str3 = Environment.DIRECTORY_PICTURES;
             str = "image-";
@@ -464,13 +457,13 @@ public class RNCWebViewModuleImpl implements ActivityEventListener {
     }
 
     private PermissionAwareActivity getPermissionAwareActivity() {
-        ComponentCallbacks2 currentActivity = this.mContext.getCurrentActivity();
+        PermissionAwareActivity currentActivity = this.mContext.getCurrentActivity();
         if (currentActivity == null) {
             throw new IllegalStateException("Tried to use permissions API while not attached to an Activity.");
         }
         if (!(currentActivity instanceof PermissionAwareActivity)) {
             throw new IllegalStateException("Tried to use permissions API but the host Activity doesn't implement PermissionAwareActivity.");
         }
-        return (PermissionAwareActivity) currentActivity;
+        return currentActivity;
     }
 }

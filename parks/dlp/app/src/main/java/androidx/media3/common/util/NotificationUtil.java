@@ -7,14 +7,13 @@ import android.app.NotificationManager;
 import android.content.Context;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
-import com.amazonaws.mobileconnectors.p016s3.transferutility.TransferService;
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @SuppressLint({"InlinedApi"})
 @UnstableApi
 public final class NotificationUtil {
@@ -33,7 +32,7 @@ public final class NotificationUtil {
 
     public static void createNotificationChannel(Context context, String str, @StringRes int i, @StringRes int i2, int i3) {
         if (Util.SDK_INT >= 26) {
-            NotificationManager notificationManager = (NotificationManager) Assertions.checkNotNull((NotificationManager) context.getSystemService(TransferService.INTENT_KEY_NOTIFICATION));
+            NotificationManager notificationManager = (NotificationManager) Assertions.checkNotNull((NotificationManager) context.getSystemService("notification"));
             NotificationChannel notificationChannel = new NotificationChannel(str, context.getString(i), i3);
             if (i2 != 0) {
                 notificationChannel.setDescription(context.getString(i2));
@@ -43,7 +42,7 @@ public final class NotificationUtil {
     }
 
     public static void setNotification(Context context, int i, @Nullable Notification notification) {
-        NotificationManager notificationManager = (NotificationManager) Assertions.checkNotNull((NotificationManager) context.getSystemService(TransferService.INTENT_KEY_NOTIFICATION));
+        NotificationManager notificationManager = (NotificationManager) Assertions.checkNotNull((NotificationManager) context.getSystemService("notification"));
         if (notification != null) {
             notificationManager.notify(i, notification);
         } else {

@@ -4,7 +4,7 @@ import androidx.annotation.Nullable;
 import com.facebook.common.logging.FLog;
 import com.facebook.react.common.ReactConstants;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class DynamicFromObject implements Dynamic {
 
     @Nullable
@@ -78,7 +78,7 @@ public class DynamicFromObject implements Dynamic {
         sb.append("Unmapped object type ");
         Object obj2 = this.mObject;
         sb.append(obj2 == null ? "<NULL object>" : obj2.getClass().getName());
-        FLog.m1291e(ReactConstants.TAG, sb.toString());
+        FLog.e(ReactConstants.TAG, sb.toString());
         return ReadableType.Null;
     }
 }

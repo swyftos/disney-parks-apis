@@ -4,7 +4,7 @@ import java.io.IOException;
 import org.bouncycastle.openpgp.operator.KeyFingerPrintCalculator;
 import org.bouncycastle.util.Strings;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class Blob {
     protected static final byte[] magicBytes = Strings.toByteArray("KBXf");
     protected final int base;
@@ -12,8 +12,8 @@ public class Blob {
     protected final BlobType type;
     protected final int version;
 
-    /* JADX INFO: renamed from: org.bouncycastle.gpg.keybox.Blob$1 */
-    static /* synthetic */ class C77731 {
+    /* JADX INFO: renamed from: org.bouncycastle.gpg.keybox.Blob$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$org$bouncycastle$gpg$keybox$BlobType;
 
         static {
@@ -55,19 +55,19 @@ public class Blob {
         }
         int iPosition = keyBoxByteBufferWrap.position();
         long jU32 = keyBoxByteBufferWrap.u32();
-        BlobType blobTypeFromByte = BlobType.fromByte(keyBoxByteBufferWrap.m2095u8());
-        int iM2095u8 = keyBoxByteBufferWrap.m2095u8();
-        int i = C77731.$SwitchMap$org$bouncycastle$gpg$keybox$BlobType[blobTypeFromByte.ordinal()];
+        BlobType blobTypeFromByte = BlobType.fromByte(keyBoxByteBufferWrap.u8());
+        int iU8 = keyBoxByteBufferWrap.u8();
+        int i = AnonymousClass1.$SwitchMap$org$bouncycastle$gpg$keybox$BlobType[blobTypeFromByte.ordinal()];
         if (i == 2) {
-            return FirstBlob.parseContent(iPosition, jU32, blobTypeFromByte, iM2095u8, keyBoxByteBufferWrap);
+            return FirstBlob.parseContent(iPosition, jU32, blobTypeFromByte, iU8, keyBoxByteBufferWrap);
         }
         if (i == 3) {
-            return CertificateBlob.parseContent(iPosition, jU32, blobTypeFromByte, iM2095u8, keyBoxByteBufferWrap, blobVerifier);
+            return CertificateBlob.parseContent(iPosition, jU32, blobTypeFromByte, iU8, keyBoxByteBufferWrap, blobVerifier);
         }
         if (i != 4) {
             return null;
         }
-        return PublicKeyRingBlob.parseContent(iPosition, jU32, blobTypeFromByte, iM2095u8, keyBoxByteBufferWrap, keyFingerPrintCalculator, blobVerifier);
+        return PublicKeyRingBlob.parseContent(iPosition, jU32, blobTypeFromByte, iU8, keyBoxByteBufferWrap, keyFingerPrintCalculator, blobVerifier);
     }
 
     public BlobType getType() {

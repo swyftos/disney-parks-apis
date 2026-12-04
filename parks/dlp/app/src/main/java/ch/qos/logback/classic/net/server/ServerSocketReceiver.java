@@ -12,7 +12,7 @@ import java.net.UnknownHostException;
 import java.util.concurrent.Executor;
 import javax.net.ServerSocketFactory;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ServerSocketReceiver extends ReceiverBase {
     public static final int DEFAULT_BACKLOG = 50;
     private String address;

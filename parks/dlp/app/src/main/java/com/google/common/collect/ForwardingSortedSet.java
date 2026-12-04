@@ -7,7 +7,7 @@ import java.util.NoSuchElementException;
 import java.util.SortedSet;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible
 public abstract class ForwardingSortedSet<E> extends ForwardingSet<E> implements SortedSet<E> {
     /* JADX INFO: Access modifiers changed from: protected */

@@ -9,7 +9,7 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.flow.FlowCollector;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class ViewExtensionsKt$textChanges$2 extends SuspendLambda implements Function2 {
     final /* synthetic */ EditText $this_textChanges;
     private /* synthetic */ Object L$0;
@@ -21,19 +21,16 @@ final class ViewExtensionsKt$textChanges$2 extends SuspendLambda implements Func
         this.$this_textChanges = editText;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Continuation create(Object obj, Continuation continuation) {
         ViewExtensionsKt$textChanges$2 viewExtensionsKt$textChanges$2 = new ViewExtensionsKt$textChanges$2(this.$this_textChanges, continuation);
         viewExtensionsKt$textChanges$2.L$0 = obj;
         return viewExtensionsKt$textChanges$2;
     }
 
-    @Override // kotlin.jvm.functions.Function2
     public final Object invoke(FlowCollector flowCollector, Continuation continuation) {
-        return ((ViewExtensionsKt$textChanges$2) create(flowCollector, continuation)).invokeSuspend(Unit.INSTANCE);
+        return create(flowCollector, continuation).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;

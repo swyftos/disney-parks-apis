@@ -6,7 +6,7 @@ import com.allegion.accesssdk.utilities.Constants;
 import java.util.UUID;
 import javax.annotation.Nonnull;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class AlImmutableEnrollmentConnectedAccountRequest extends AlImmutableAuthenticatedRequest implements IAlImmutableRequestCacheable<CreateConnectedAccountMAHResponse> {
     private final AlImmutableEnrollmentRequest enrollmentRequest;
 
@@ -34,8 +34,9 @@ class AlImmutableEnrollmentConnectedAccountRequest extends AlImmutableAuthentica
     }
 
     @Override // com.allegion.accesssdk.interfaces.IAlRequestCacheable
-    public boolean getIgnoreCache() {
-        return this.enrollmentRequest.getIgnoreCache();
+    /* JADX INFO: renamed from: getIgnoreCache */
+    public boolean getShouldIgnoreCache() {
+        return this.enrollmentRequest.getShouldIgnoreCache();
     }
 
     @Override // com.allegion.accesssdk.actions.IAlImmutableRequestCacheable
@@ -51,6 +52,6 @@ class AlImmutableEnrollmentConnectedAccountRequest extends AlImmutableAuthentica
     @Override // com.allegion.accesssdk.actions.AlImmutableAuthenticatedRequest
     @Nonnull
     public String toString() {
-        return "AlEnrollmentConnectedRequest {" + this.accountId + ",  " + this.deviceId + ", " + this.enrollmentRequest + ",  " + this.enrollmentRequest.getIgnoreCache() + "}";
+        return "AlEnrollmentConnectedRequest {" + this.accountId + ",  " + this.deviceId + ", " + this.enrollmentRequest + ",  " + this.enrollmentRequest.getShouldIgnoreCache() + "}";
     }
 }

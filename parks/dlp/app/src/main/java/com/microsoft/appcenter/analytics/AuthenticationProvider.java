@@ -1,13 +1,13 @@
 package com.microsoft.appcenter.analytics;
 
-import com.facebook.common.callercontext.ContextChain;
+import com.microsoft.appcenter.Constants;
 import com.microsoft.appcenter.utils.AppCenterLog;
 import com.microsoft.appcenter.utils.HashUtils;
 import com.microsoft.appcenter.utils.TicketCache;
 import com.urbanairship.audience.AudienceOverridesProvider;
 import java.util.Date;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class AuthenticationProvider {
     private AuthenticationCallback mCallback;
     private Date mExpiryDate;
@@ -90,13 +90,13 @@ public class AuthenticationProvider {
     }
 
     public enum Type {
-        MSA_COMPACT(ContextChain.TAG_PRODUCT),
+        MSA_COMPACT("p"),
         MSA_DELEGATE("d");
 
         private final String mTokenPrefix;
 
         Type(String str) {
-            this.mTokenPrefix = str + ":";
+            this.mTokenPrefix = str + Constants.COMMON_SCHEMA_PREFIX_SEPARATOR;
         }
     }
 }

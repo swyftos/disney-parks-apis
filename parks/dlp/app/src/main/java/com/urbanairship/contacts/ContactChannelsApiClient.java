@@ -1,11 +1,8 @@
 package com.urbanairship.contacts;
 
-import androidx.camera.video.AudioStats;
-import ch.qos.logback.core.CoreConstants;
-import com.allegion.accesssdk.BuildConfig;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.urbanairship.UALog;
 import com.urbanairship.config.AirshipRuntimeConfig;
+import com.urbanairship.deferred.DeferredApiClient;
 import com.urbanairship.http.Request;
 import com.urbanairship.http.RequestAuth;
 import com.urbanairship.http.RequestResult;
@@ -17,6 +14,7 @@ import com.urbanairship.json.JsonExtensionsKt;
 import com.urbanairship.json.JsonList;
 import com.urbanairship.json.JsonMap;
 import com.urbanairship.json.JsonValue;
+import com.urbanairship.util.Attributes;
 import com.urbanairship.util.UAHttpStatusUtil;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -33,6 +31,7 @@ import kotlin.coroutines.Continuation;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.IntCompanionObject;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Reflection;
 import kotlin.jvm.internal.SourceDebugExtension;
@@ -40,8 +39,8 @@ import kotlin.reflect.KClass;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0006\b\u0000\u0018\u0000 \u00112\u00020\u0001:\u0001\u0011B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J$\u0010\u0007\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\n0\t0\b2\u0006\u0010\u000b\u001a\u00020\fH\u0080@¢\u0006\u0004\b\r\u0010\u000eJ\u0018\u0010\u000f\u001a\b\u0012\u0004\u0012\u00020\n0\t2\b\u0010\u0010\u001a\u0004\u0018\u00010\fH\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0012"}, m1836d2 = {"Lcom/urbanairship/contacts/ContactChannelsApiClient;", "", "runtimeConfig", "Lcom/urbanairship/config/AirshipRuntimeConfig;", BuildConfig.SESSION_KEY_REFERENCE, "Lcom/urbanairship/http/SuspendingRequestSession;", "(Lcom/urbanairship/config/AirshipRuntimeConfig;Lcom/urbanairship/http/SuspendingRequestSession;)V", "fetch", "Lcom/urbanairship/http/RequestResult;", "", "Lcom/urbanairship/contacts/ContactChannel;", "contactId", "", "fetch$urbanairship_core_release", "(Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "parseChannels", "responseBody", "Companion", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0006\b\u0000\u0018\u0000 \u00112\u00020\u0001:\u0001\u0011B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J$\u0010\u0007\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\n0\t0\b2\u0006\u0010\u000b\u001a\u00020\fH\u0080@¢\u0006\u0004\b\r\u0010\u000eJ\u0018\u0010\u000f\u001a\b\u0012\u0004\u0012\u00020\n0\t2\b\u0010\u0010\u001a\u0004\u0018\u00010\fH\u0002R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0012"}, d2 = {"Lcom/urbanairship/contacts/ContactChannelsApiClient;", "", "runtimeConfig", "Lcom/urbanairship/config/AirshipRuntimeConfig;", "session", "Lcom/urbanairship/http/SuspendingRequestSession;", "(Lcom/urbanairship/config/AirshipRuntimeConfig;Lcom/urbanairship/http/SuspendingRequestSession;)V", "fetch", "Lcom/urbanairship/http/RequestResult;", "", "Lcom/urbanairship/contacts/ContactChannel;", "contactId", "", "fetch$urbanairship_core_release", "(Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "parseChannels", "responseBody", "Companion", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nContactChannelsApiClient.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ContactChannelsApiClient.kt\ncom/urbanairship/contacts/ContactChannelsApiClient\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n+ 3 JsonExtensions.kt\ncom/urbanairship/json/JsonExtensionsKt\n+ 4 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,111:1\n1549#2:112\n1620#2,3:113\n1603#2,9:116\n1855#2:125\n1856#2:232\n1612#2:233\n44#3,15:126\n44#3,15:141\n44#3,15:156\n44#3,15:171\n44#3,15:186\n44#3,15:201\n44#3,15:216\n1#4:231\n*S KotlinDebug\n*F\n+ 1 ContactChannelsApiClient.kt\ncom/urbanairship/contacts/ContactChannelsApiClient\n*L\n55#1:112\n55#1:113,3\n56#1:116,9\n56#1:125\n56#1:232\n56#1:233\n57#1:126,15\n61#1:141,15\n62#1:156,15\n73#1:171,15\n74#1:186,15\n75#1:201,15\n76#1:216,15\n56#1:231\n*E\n"})
 public final class ContactChannelsApiClient {
     private static final Companion Companion = new Companion(null);
@@ -66,8 +65,8 @@ public final class ContactChannelsApiClient {
         if (continuation instanceof ContactChannelsApiClient$fetch$1) {
             contactChannelsApiClient$fetch$1 = (ContactChannelsApiClient$fetch$1) continuation;
             int i = contactChannelsApiClient$fetch$1.label;
-            if ((i & Integer.MIN_VALUE) != 0) {
-                contactChannelsApiClient$fetch$1.label = i - Integer.MIN_VALUE;
+            if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                contactChannelsApiClient$fetch$1.label = i - IntCompanionObject.MIN_VALUE;
             } else {
                 contactChannelsApiClient$fetch$1 = new ContactChannelsApiClient$fetch$1(this, continuation);
             }
@@ -79,8 +78,8 @@ public final class ContactChannelsApiClient {
         int i2 = contactChannelsApiClient$fetch$1.label;
         if (i2 == 0) {
             ResultKt.throwOnFailure(objExecute);
-            final Request request = new Request(this.runtimeConfig.getDeviceUrl().appendEncodedPath("api/contacts/associated_types/" + str).build(), "GET", new RequestAuth.ContactTokenAuth(str), null, MapsKt.mapOf(TuplesKt.m1842to("Accept", "application/vnd.urbanairship+json; version=3;")), false, 40, null);
-            UALog.d$default(null, new Function0() { // from class: com.urbanairship.contacts.ContactChannelsApiClient$fetch$2
+            final Request request = new Request(this.runtimeConfig.getDeviceUrl().appendEncodedPath("api/contacts/associated_types/" + str).build(), "GET", new RequestAuth.ContactTokenAuth(str), null, MapsKt.mapOf(TuplesKt.to("Accept", "application/vnd.urbanairship+json; version=3;")), false, 40, null);
+            UALog.d$default((Throwable) null, new Function0() { // from class: com.urbanairship.contacts.ContactChannelsApiClient$fetch$2
                 /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
                 {
                     super(0);
@@ -90,7 +89,7 @@ public final class ContactChannelsApiClient {
                 public final String invoke() {
                     return "Fetching contact channels for " + str + " request: " + request;
                 }
-            }, 1, null);
+            }, 1, (Object) null);
             SuspendingRequestSession suspendingRequestSession = this.session;
             ResponseParser responseParser = new ResponseParser() { // from class: com.urbanairship.contacts.ContactChannelsApiClient$$ExternalSyntheticLambda0
                 @Override // com.urbanairship.http.ResponseParser
@@ -415,7 +414,7 @@ public final class ContactChannelsApiClient {
             Intrinsics.checkNotNull(jsonMap);
             JsonValue jsonValue13 = jsonMap.get("type");
             if (jsonValue13 == null) {
-                throw new JsonException("Missing required field: 'type" + CoreConstants.SINGLE_QUOTE_CHAR);
+                throw new JsonException("Missing required field: 'type'");
             }
             Intrinsics.checkNotNull(jsonValue13);
             KClass orCreateKotlinClass7 = Reflection.getOrCreateKotlinClass(String.class);
@@ -438,15 +437,15 @@ public final class ContactChannelsApiClient {
                 } else {
                     str = "null cannot be cast to non-null type kotlin.String";
                     if (Intrinsics.areEqual(orCreateKotlinClass7, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                        strOptString = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue13.getLong(0L)));
+                        strOptString = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue13.getLong(0L)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass7, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        strOptString = (String) Double.valueOf(jsonValue13.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        strOptString = (String) Double.valueOf(jsonValue13.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass7, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                        strOptString = (String) Float.valueOf(jsonValue13.getFloat(BitmapDescriptorFactory.HUE_RED));
+                        strOptString = (String) Float.valueOf(jsonValue13.getFloat(0.0f));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass7, Reflection.getOrCreateKotlinClass(Integer.class))) {
                         strOptString = (String) Integer.valueOf(jsonValue13.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass7, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                        strOptString = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue13.getInt(0)));
+                        strOptString = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue13.getInt(0)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass7, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                         Object objOptList7 = jsonValue13.optList();
                         if (objOptList7 == null) {
@@ -461,7 +460,7 @@ public final class ContactChannelsApiClient {
                         strOptString = (String) objOptMap7;
                     } else {
                         if (!Intrinsics.areEqual(orCreateKotlinClass7, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                            throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'type" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'type'");
                         }
                         Object jsonValue14 = jsonValue13.getJsonValue();
                         if (jsonValue14 == null) {
@@ -470,10 +469,10 @@ public final class ContactChannelsApiClient {
                         strOptString = (String) jsonValue14;
                     }
                 }
-                if (Intrinsics.areEqual(strOptString, "email")) {
-                    jsonValue9 = jsonMap.get("channel_id");
+                if (Intrinsics.areEqual(strOptString, Attributes.EMAIL)) {
+                    jsonValue9 = jsonMap.get(DeferredApiClient.KEY_CHANNEL_ID);
                     if (jsonValue9 != null) {
-                        throw new JsonException("Missing required field: 'channel_id" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Missing required field: '" + DeferredApiClient.KEY_CHANNEL_ID + '\'');
                     }
                     Intrinsics.checkNotNull(jsonValue9);
                     orCreateKotlinClass5 = Reflection.getOrCreateKotlinClass(String.class);
@@ -498,15 +497,15 @@ public final class ContactChannelsApiClient {
                             arrayList3 = arrayList5;
                             it = it3;
                             if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                strOptString5 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue9.getLong(0L)));
+                                strOptString5 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue9.getLong(0L)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                strOptString5 = (String) Double.valueOf(jsonValue9.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                strOptString5 = (String) Double.valueOf(jsonValue9.getDouble(0.0d));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                strOptString5 = (String) Float.valueOf(jsonValue9.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                strOptString5 = (String) Float.valueOf(jsonValue9.getFloat(0.0f));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                 strOptString5 = (String) Integer.valueOf(jsonValue9.getInt(0));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                strOptString5 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue9.getInt(0)));
+                                strOptString5 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue9.getInt(0)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                 objOptList5 = jsonValue9.optList();
                                 if (objOptList5 != null) {
@@ -521,7 +520,7 @@ public final class ContactChannelsApiClient {
                                 strOptString5 = (String) objOptMap5;
                             } else {
                                 if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                    throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'channel_id" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                    throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field '" + DeferredApiClient.KEY_CHANNEL_ID + '\'');
                                 }
                                 jsonValue10 = jsonValue9.getJsonValue();
                                 if (jsonValue10 != null) {
@@ -533,7 +532,7 @@ public final class ContactChannelsApiClient {
                         str6 = strOptString5;
                         jsonValue11 = jsonMap.get("email_address");
                         if (jsonValue11 != null) {
-                            throw new JsonException("Missing required field: 'email_address" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Missing required field: 'email_address'");
                         }
                         Intrinsics.checkNotNull(jsonValue11);
                         orCreateKotlinClass6 = Reflection.getOrCreateKotlinClass(String.class);
@@ -552,15 +551,15 @@ public final class ContactChannelsApiClient {
                         } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                             strOptString6 = (String) Long.valueOf(jsonValue11.getLong(0L));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                            strOptString6 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue11.getLong(0L)));
+                            strOptString6 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue11.getLong(0L)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                            strOptString6 = (String) Double.valueOf(jsonValue11.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                            strOptString6 = (String) Double.valueOf(jsonValue11.getDouble(0.0d));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                            strOptString6 = (String) Float.valueOf(jsonValue11.getFloat(BitmapDescriptorFactory.HUE_RED));
+                            strOptString6 = (String) Float.valueOf(jsonValue11.getFloat(0.0f));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(Integer.class))) {
                             strOptString6 = (String) Integer.valueOf(jsonValue11.getInt(0));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                            strOptString6 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue11.getInt(0)));
+                            strOptString6 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue11.getInt(0)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                             objOptList6 = jsonValue11.optList();
                             if (objOptList6 != null) {
@@ -575,7 +574,7 @@ public final class ContactChannelsApiClient {
                             strOptString6 = (String) objOptMap6;
                         } else {
                             if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'email_address" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'email_address'");
                             }
                             jsonValue12 = jsonValue11.getJsonValue();
                             if (jsonValue12 != null) {
@@ -591,7 +590,7 @@ public final class ContactChannelsApiClient {
                     str6 = strOptString5;
                     jsonValue11 = jsonMap.get("email_address");
                     if (jsonValue11 != null) {
-                        throw new JsonException("Missing required field: 'email_address" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Missing required field: 'email_address'");
                     }
                     Intrinsics.checkNotNull(jsonValue11);
                     orCreateKotlinClass6 = Reflection.getOrCreateKotlinClass(String.class);
@@ -610,15 +609,15 @@ public final class ContactChannelsApiClient {
                     } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                         strOptString6 = (String) Long.valueOf(jsonValue11.getLong(0L));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                        strOptString6 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue11.getLong(0L)));
+                        strOptString6 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue11.getLong(0L)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        strOptString6 = (String) Double.valueOf(jsonValue11.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        strOptString6 = (String) Double.valueOf(jsonValue11.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                        strOptString6 = (String) Float.valueOf(jsonValue11.getFloat(BitmapDescriptorFactory.HUE_RED));
+                        strOptString6 = (String) Float.valueOf(jsonValue11.getFloat(0.0f));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(Integer.class))) {
                         strOptString6 = (String) Integer.valueOf(jsonValue11.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                        strOptString6 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue11.getInt(0)));
+                        strOptString6 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue11.getInt(0)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                         objOptList6 = jsonValue11.optList();
                         if (objOptList6 != null) {
@@ -633,7 +632,7 @@ public final class ContactChannelsApiClient {
                         strOptString6 = (String) objOptMap6;
                     } else {
                         if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                            throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'email_address" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'email_address'");
                         }
                         jsonValue12 = jsonValue11.getJsonValue();
                         if (jsonValue12 != null) {
@@ -647,9 +646,9 @@ public final class ContactChannelsApiClient {
                     arrayList = arrayList5;
                     it = it3;
                     if (Intrinsics.areEqual(strOptString, "sms")) {
-                        jsonValue = jsonMap.get("channel_id");
+                        jsonValue = jsonMap.get(DeferredApiClient.KEY_CHANNEL_ID);
                         if (jsonValue != null) {
-                            throw new JsonException("Missing required field: 'channel_id" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Missing required field: '" + DeferredApiClient.KEY_CHANNEL_ID + '\'');
                         }
                         Intrinsics.checkNotNull(jsonValue);
                         orCreateKotlinClass = Reflection.getOrCreateKotlinClass(String.class);
@@ -672,15 +671,15 @@ public final class ContactChannelsApiClient {
                             } else {
                                 arrayList2 = arrayList;
                                 if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                    strOptString2 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue.getLong(0L)));
+                                    strOptString2 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue.getLong(0L)));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                    strOptString2 = (String) Double.valueOf(jsonValue.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                    strOptString2 = (String) Double.valueOf(jsonValue.getDouble(0.0d));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                    strOptString2 = (String) Float.valueOf(jsonValue.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                    strOptString2 = (String) Float.valueOf(jsonValue.getFloat(0.0f));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                     strOptString2 = (String) Integer.valueOf(jsonValue.getInt(0));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                    strOptString2 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue.getInt(0)));
+                                    strOptString2 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue.getInt(0)));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                     objOptList = jsonValue.optList();
                                     if (objOptList != null) {
@@ -695,7 +694,7 @@ public final class ContactChannelsApiClient {
                                     strOptString2 = (String) objOptMap;
                                 } else {
                                     if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'channel_id" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field '" + DeferredApiClient.KEY_CHANNEL_ID + '\'');
                                     }
                                     jsonValue2 = jsonValue.getJsonValue();
                                     if (jsonValue2 != null) {
@@ -706,7 +705,7 @@ public final class ContactChannelsApiClient {
                             }
                             jsonValue3 = jsonMap.get("msisdn");
                             if (jsonValue3 != null) {
-                                throw new JsonException("Missing required field: 'msisdn" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException("Missing required field: 'msisdn'");
                             }
                             Intrinsics.checkNotNull(jsonValue3);
                             orCreateKotlinClass2 = Reflection.getOrCreateKotlinClass(String.class);
@@ -729,15 +728,15 @@ public final class ContactChannelsApiClient {
                                 } else {
                                     str2 = "Missing required field: '";
                                     if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                        strOptString3 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue3.getLong(0L)));
+                                        strOptString3 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue3.getLong(0L)));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                        strOptString3 = (String) Double.valueOf(jsonValue3.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                        strOptString3 = (String) Double.valueOf(jsonValue3.getDouble(0.0d));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                        strOptString3 = (String) Float.valueOf(jsonValue3.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                        strOptString3 = (String) Float.valueOf(jsonValue3.getFloat(0.0f));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                         strOptString3 = (String) Integer.valueOf(jsonValue3.getInt(0));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                        strOptString3 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue3.getInt(0)));
+                                        strOptString3 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue3.getInt(0)));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                         objOptList2 = jsonValue3.optList();
                                         if (objOptList2 != null) {
@@ -752,7 +751,7 @@ public final class ContactChannelsApiClient {
                                         strOptString3 = (String) objOptMap2;
                                     } else {
                                         if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                            throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'msisdn" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                            throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'msisdn'");
                                         }
                                         jsonValue4 = jsonValue3.getJsonValue();
                                         if (jsonValue4 != null) {
@@ -763,7 +762,7 @@ public final class ContactChannelsApiClient {
                                 }
                                 jsonValue5 = jsonMap.get("opt_in");
                                 if (jsonValue5 != null) {
-                                    throw new JsonException(str2 + "opt_in" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                    throw new JsonException(str2 + "opt_in'");
                                 }
                                 Intrinsics.checkNotNull(jsonValue5);
                                 orCreateKotlinClass3 = Reflection.getOrCreateKotlinClass(Boolean.class);
@@ -791,15 +790,15 @@ public final class ContactChannelsApiClient {
                                         str4 = "' for field '";
                                         str5 = "Invalid type '";
                                         if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                            boolValueOf = (Boolean) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue5.getLong(0L)));
+                                            boolValueOf = (Boolean) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue5.getLong(0L)));
                                         } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                            boolValueOf = (Boolean) Double.valueOf(jsonValue5.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                            boolValueOf = (Boolean) Double.valueOf(jsonValue5.getDouble(0.0d));
                                         } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                            boolValueOf = (Boolean) Float.valueOf(jsonValue5.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                            boolValueOf = (Boolean) Float.valueOf(jsonValue5.getFloat(0.0f));
                                         } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                             boolValueOf = (Boolean) Integer.valueOf(jsonValue5.getInt(0));
                                         } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                            boolValueOf = (Boolean) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue5.getInt(0)));
+                                            boolValueOf = (Boolean) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue5.getInt(0)));
                                         } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                             objOptList3 = jsonValue5.optList();
                                             if (objOptList3 != null) {
@@ -814,7 +813,7 @@ public final class ContactChannelsApiClient {
                                             boolValueOf = (Boolean) objOptMap3;
                                         } else {
                                             if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                                throw new JsonException(str5 + Boolean.class.getSimpleName() + str4 + "opt_in" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                                throw new JsonException(str5 + Boolean.class.getSimpleName() + str4 + "opt_in'");
                                             }
                                             jsonValue6 = jsonValue5.getJsonValue();
                                             if (jsonValue6 != null) {
@@ -826,7 +825,7 @@ public final class ContactChannelsApiClient {
                                     zBooleanValue = boolValueOf.booleanValue();
                                     jsonValue7 = jsonMap.get("sender");
                                     if (jsonValue7 != null) {
-                                        throw new JsonException(str3 + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                        throw new JsonException(str3 + "sender'");
                                     }
                                     Intrinsics.checkNotNull(jsonValue7);
                                     orCreateKotlinClass4 = Reflection.getOrCreateKotlinClass(String.class);
@@ -845,15 +844,15 @@ public final class ContactChannelsApiClient {
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                                         strOptString4 = (String) Long.valueOf(jsonValue7.getLong(0L));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                        strOptString4 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue7.getLong(0L)));
+                                        strOptString4 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue7.getLong(0L)));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                        strOptString4 = (String) Double.valueOf(jsonValue7.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                        strOptString4 = (String) Double.valueOf(jsonValue7.getDouble(0.0d));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                        strOptString4 = (String) Float.valueOf(jsonValue7.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                        strOptString4 = (String) Float.valueOf(jsonValue7.getFloat(0.0f));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                         strOptString4 = (String) Integer.valueOf(jsonValue7.getInt(0));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                        strOptString4 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue7.getInt(0)));
+                                        strOptString4 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue7.getInt(0)));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                         objOptList4 = jsonValue7.optList();
                                         if (objOptList4 != null) {
@@ -868,7 +867,7 @@ public final class ContactChannelsApiClient {
                                         strOptString4 = (String) objOptMap4;
                                     } else {
                                         if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                            throw new JsonException(str5 + String.class.getSimpleName() + str4 + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                            throw new JsonException(str5 + String.class.getSimpleName() + str4 + "sender'");
                                         }
                                         jsonValue8 = jsonValue7.getJsonValue();
                                         if (jsonValue8 != null) {
@@ -883,7 +882,7 @@ public final class ContactChannelsApiClient {
                                 zBooleanValue = boolValueOf.booleanValue();
                                 jsonValue7 = jsonMap.get("sender");
                                 if (jsonValue7 != null) {
-                                    throw new JsonException(str3 + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                    throw new JsonException(str3 + "sender'");
                                 }
                                 Intrinsics.checkNotNull(jsonValue7);
                                 orCreateKotlinClass4 = Reflection.getOrCreateKotlinClass(String.class);
@@ -902,15 +901,15 @@ public final class ContactChannelsApiClient {
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                                     strOptString4 = (String) Long.valueOf(jsonValue7.getLong(0L));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                    strOptString4 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue7.getLong(0L)));
+                                    strOptString4 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue7.getLong(0L)));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                    strOptString4 = (String) Double.valueOf(jsonValue7.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                    strOptString4 = (String) Double.valueOf(jsonValue7.getDouble(0.0d));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                    strOptString4 = (String) Float.valueOf(jsonValue7.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                    strOptString4 = (String) Float.valueOf(jsonValue7.getFloat(0.0f));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                     strOptString4 = (String) Integer.valueOf(jsonValue7.getInt(0));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                    strOptString4 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue7.getInt(0)));
+                                    strOptString4 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue7.getInt(0)));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                     objOptList4 = jsonValue7.optList();
                                     if (objOptList4 != null) {
@@ -925,7 +924,7 @@ public final class ContactChannelsApiClient {
                                     strOptString4 = (String) objOptMap4;
                                 } else {
                                     if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                        throw new JsonException(str5 + String.class.getSimpleName() + str4 + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                        throw new JsonException(str5 + String.class.getSimpleName() + str4 + "sender'");
                                     }
                                     jsonValue8 = jsonValue7.getJsonValue();
                                     if (jsonValue8 != null) {
@@ -938,7 +937,7 @@ public final class ContactChannelsApiClient {
                             str2 = "Missing required field: '";
                             jsonValue5 = jsonMap.get("opt_in");
                             if (jsonValue5 != null) {
-                                throw new JsonException(str2 + "opt_in" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException(str2 + "opt_in'");
                             }
                             Intrinsics.checkNotNull(jsonValue5);
                             orCreateKotlinClass3 = Reflection.getOrCreateKotlinClass(Boolean.class);
@@ -966,15 +965,15 @@ public final class ContactChannelsApiClient {
                                     str4 = "' for field '";
                                     str5 = "Invalid type '";
                                     if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                        boolValueOf = (Boolean) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue5.getLong(0L)));
+                                        boolValueOf = (Boolean) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue5.getLong(0L)));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                        boolValueOf = (Boolean) Double.valueOf(jsonValue5.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                        boolValueOf = (Boolean) Double.valueOf(jsonValue5.getDouble(0.0d));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                        boolValueOf = (Boolean) Float.valueOf(jsonValue5.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                        boolValueOf = (Boolean) Float.valueOf(jsonValue5.getFloat(0.0f));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                         boolValueOf = (Boolean) Integer.valueOf(jsonValue5.getInt(0));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                        boolValueOf = (Boolean) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue5.getInt(0)));
+                                        boolValueOf = (Boolean) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue5.getInt(0)));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                         objOptList3 = jsonValue5.optList();
                                         if (objOptList3 != null) {
@@ -989,7 +988,7 @@ public final class ContactChannelsApiClient {
                                         boolValueOf = (Boolean) objOptMap3;
                                     } else {
                                         if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                            throw new JsonException(str5 + Boolean.class.getSimpleName() + str4 + "opt_in" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                            throw new JsonException(str5 + Boolean.class.getSimpleName() + str4 + "opt_in'");
                                         }
                                         jsonValue6 = jsonValue5.getJsonValue();
                                         if (jsonValue6 != null) {
@@ -1001,7 +1000,7 @@ public final class ContactChannelsApiClient {
                                 zBooleanValue = boolValueOf.booleanValue();
                                 jsonValue7 = jsonMap.get("sender");
                                 if (jsonValue7 != null) {
-                                    throw new JsonException(str3 + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                    throw new JsonException(str3 + "sender'");
                                 }
                                 Intrinsics.checkNotNull(jsonValue7);
                                 orCreateKotlinClass4 = Reflection.getOrCreateKotlinClass(String.class);
@@ -1020,15 +1019,15 @@ public final class ContactChannelsApiClient {
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                                     strOptString4 = (String) Long.valueOf(jsonValue7.getLong(0L));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                    strOptString4 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue7.getLong(0L)));
+                                    strOptString4 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue7.getLong(0L)));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                    strOptString4 = (String) Double.valueOf(jsonValue7.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                    strOptString4 = (String) Double.valueOf(jsonValue7.getDouble(0.0d));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                    strOptString4 = (String) Float.valueOf(jsonValue7.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                    strOptString4 = (String) Float.valueOf(jsonValue7.getFloat(0.0f));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                     strOptString4 = (String) Integer.valueOf(jsonValue7.getInt(0));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                    strOptString4 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue7.getInt(0)));
+                                    strOptString4 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue7.getInt(0)));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                     objOptList4 = jsonValue7.optList();
                                     if (objOptList4 != null) {
@@ -1043,7 +1042,7 @@ public final class ContactChannelsApiClient {
                                     strOptString4 = (String) objOptMap4;
                                 } else {
                                     if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                        throw new JsonException(str5 + String.class.getSimpleName() + str4 + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                        throw new JsonException(str5 + String.class.getSimpleName() + str4 + "sender'");
                                     }
                                     jsonValue8 = jsonValue7.getJsonValue();
                                     if (jsonValue8 != null) {
@@ -1058,7 +1057,7 @@ public final class ContactChannelsApiClient {
                             zBooleanValue = boolValueOf.booleanValue();
                             jsonValue7 = jsonMap.get("sender");
                             if (jsonValue7 != null) {
-                                throw new JsonException(str3 + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException(str3 + "sender'");
                             }
                             Intrinsics.checkNotNull(jsonValue7);
                             orCreateKotlinClass4 = Reflection.getOrCreateKotlinClass(String.class);
@@ -1077,15 +1076,15 @@ public final class ContactChannelsApiClient {
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                                 strOptString4 = (String) Long.valueOf(jsonValue7.getLong(0L));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                strOptString4 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue7.getLong(0L)));
+                                strOptString4 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue7.getLong(0L)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                strOptString4 = (String) Double.valueOf(jsonValue7.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                strOptString4 = (String) Double.valueOf(jsonValue7.getDouble(0.0d));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                strOptString4 = (String) Float.valueOf(jsonValue7.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                strOptString4 = (String) Float.valueOf(jsonValue7.getFloat(0.0f));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                 strOptString4 = (String) Integer.valueOf(jsonValue7.getInt(0));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                strOptString4 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue7.getInt(0)));
+                                strOptString4 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue7.getInt(0)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                 objOptList4 = jsonValue7.optList();
                                 if (objOptList4 != null) {
@@ -1100,7 +1099,7 @@ public final class ContactChannelsApiClient {
                                 strOptString4 = (String) objOptMap4;
                             } else {
                                 if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                    throw new JsonException(str5 + String.class.getSimpleName() + str4 + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                    throw new JsonException(str5 + String.class.getSimpleName() + str4 + "sender'");
                                 }
                                 jsonValue8 = jsonValue7.getJsonValue();
                                 if (jsonValue8 != null) {
@@ -1113,7 +1112,7 @@ public final class ContactChannelsApiClient {
                         arrayList2 = arrayList;
                         jsonValue3 = jsonMap.get("msisdn");
                         if (jsonValue3 != null) {
-                            throw new JsonException("Missing required field: 'msisdn" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Missing required field: 'msisdn'");
                         }
                         Intrinsics.checkNotNull(jsonValue3);
                         orCreateKotlinClass2 = Reflection.getOrCreateKotlinClass(String.class);
@@ -1136,15 +1135,15 @@ public final class ContactChannelsApiClient {
                             } else {
                                 str2 = "Missing required field: '";
                                 if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                    strOptString3 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue3.getLong(0L)));
+                                    strOptString3 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue3.getLong(0L)));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                    strOptString3 = (String) Double.valueOf(jsonValue3.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                    strOptString3 = (String) Double.valueOf(jsonValue3.getDouble(0.0d));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                    strOptString3 = (String) Float.valueOf(jsonValue3.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                    strOptString3 = (String) Float.valueOf(jsonValue3.getFloat(0.0f));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                     strOptString3 = (String) Integer.valueOf(jsonValue3.getInt(0));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                    strOptString3 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue3.getInt(0)));
+                                    strOptString3 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue3.getInt(0)));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                     objOptList2 = jsonValue3.optList();
                                     if (objOptList2 != null) {
@@ -1159,7 +1158,7 @@ public final class ContactChannelsApiClient {
                                     strOptString3 = (String) objOptMap2;
                                 } else {
                                     if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'msisdn" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'msisdn'");
                                     }
                                     jsonValue4 = jsonValue3.getJsonValue();
                                     if (jsonValue4 != null) {
@@ -1170,7 +1169,7 @@ public final class ContactChannelsApiClient {
                             }
                             jsonValue5 = jsonMap.get("opt_in");
                             if (jsonValue5 != null) {
-                                throw new JsonException(str2 + "opt_in" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException(str2 + "opt_in'");
                             }
                             Intrinsics.checkNotNull(jsonValue5);
                             orCreateKotlinClass3 = Reflection.getOrCreateKotlinClass(Boolean.class);
@@ -1198,15 +1197,15 @@ public final class ContactChannelsApiClient {
                                     str4 = "' for field '";
                                     str5 = "Invalid type '";
                                     if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                        boolValueOf = (Boolean) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue5.getLong(0L)));
+                                        boolValueOf = (Boolean) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue5.getLong(0L)));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                        boolValueOf = (Boolean) Double.valueOf(jsonValue5.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                        boolValueOf = (Boolean) Double.valueOf(jsonValue5.getDouble(0.0d));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                        boolValueOf = (Boolean) Float.valueOf(jsonValue5.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                        boolValueOf = (Boolean) Float.valueOf(jsonValue5.getFloat(0.0f));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                         boolValueOf = (Boolean) Integer.valueOf(jsonValue5.getInt(0));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                        boolValueOf = (Boolean) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue5.getInt(0)));
+                                        boolValueOf = (Boolean) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue5.getInt(0)));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                         objOptList3 = jsonValue5.optList();
                                         if (objOptList3 != null) {
@@ -1221,7 +1220,7 @@ public final class ContactChannelsApiClient {
                                         boolValueOf = (Boolean) objOptMap3;
                                     } else {
                                         if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                            throw new JsonException(str5 + Boolean.class.getSimpleName() + str4 + "opt_in" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                            throw new JsonException(str5 + Boolean.class.getSimpleName() + str4 + "opt_in'");
                                         }
                                         jsonValue6 = jsonValue5.getJsonValue();
                                         if (jsonValue6 != null) {
@@ -1233,7 +1232,7 @@ public final class ContactChannelsApiClient {
                                 zBooleanValue = boolValueOf.booleanValue();
                                 jsonValue7 = jsonMap.get("sender");
                                 if (jsonValue7 != null) {
-                                    throw new JsonException(str3 + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                    throw new JsonException(str3 + "sender'");
                                 }
                                 Intrinsics.checkNotNull(jsonValue7);
                                 orCreateKotlinClass4 = Reflection.getOrCreateKotlinClass(String.class);
@@ -1252,15 +1251,15 @@ public final class ContactChannelsApiClient {
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                                     strOptString4 = (String) Long.valueOf(jsonValue7.getLong(0L));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                    strOptString4 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue7.getLong(0L)));
+                                    strOptString4 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue7.getLong(0L)));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                    strOptString4 = (String) Double.valueOf(jsonValue7.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                    strOptString4 = (String) Double.valueOf(jsonValue7.getDouble(0.0d));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                    strOptString4 = (String) Float.valueOf(jsonValue7.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                    strOptString4 = (String) Float.valueOf(jsonValue7.getFloat(0.0f));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                     strOptString4 = (String) Integer.valueOf(jsonValue7.getInt(0));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                    strOptString4 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue7.getInt(0)));
+                                    strOptString4 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue7.getInt(0)));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                     objOptList4 = jsonValue7.optList();
                                     if (objOptList4 != null) {
@@ -1275,7 +1274,7 @@ public final class ContactChannelsApiClient {
                                     strOptString4 = (String) objOptMap4;
                                 } else {
                                     if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                        throw new JsonException(str5 + String.class.getSimpleName() + str4 + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                        throw new JsonException(str5 + String.class.getSimpleName() + str4 + "sender'");
                                     }
                                     jsonValue8 = jsonValue7.getJsonValue();
                                     if (jsonValue8 != null) {
@@ -1290,7 +1289,7 @@ public final class ContactChannelsApiClient {
                             zBooleanValue = boolValueOf.booleanValue();
                             jsonValue7 = jsonMap.get("sender");
                             if (jsonValue7 != null) {
-                                throw new JsonException(str3 + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException(str3 + "sender'");
                             }
                             Intrinsics.checkNotNull(jsonValue7);
                             orCreateKotlinClass4 = Reflection.getOrCreateKotlinClass(String.class);
@@ -1309,15 +1308,15 @@ public final class ContactChannelsApiClient {
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                                 strOptString4 = (String) Long.valueOf(jsonValue7.getLong(0L));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                strOptString4 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue7.getLong(0L)));
+                                strOptString4 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue7.getLong(0L)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                strOptString4 = (String) Double.valueOf(jsonValue7.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                strOptString4 = (String) Double.valueOf(jsonValue7.getDouble(0.0d));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                strOptString4 = (String) Float.valueOf(jsonValue7.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                strOptString4 = (String) Float.valueOf(jsonValue7.getFloat(0.0f));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                 strOptString4 = (String) Integer.valueOf(jsonValue7.getInt(0));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                strOptString4 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue7.getInt(0)));
+                                strOptString4 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue7.getInt(0)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                 objOptList4 = jsonValue7.optList();
                                 if (objOptList4 != null) {
@@ -1332,7 +1331,7 @@ public final class ContactChannelsApiClient {
                                 strOptString4 = (String) objOptMap4;
                             } else {
                                 if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                    throw new JsonException(str5 + String.class.getSimpleName() + str4 + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                    throw new JsonException(str5 + String.class.getSimpleName() + str4 + "sender'");
                                 }
                                 jsonValue8 = jsonValue7.getJsonValue();
                                 if (jsonValue8 != null) {
@@ -1345,7 +1344,7 @@ public final class ContactChannelsApiClient {
                         str2 = "Missing required field: '";
                         jsonValue5 = jsonMap.get("opt_in");
                         if (jsonValue5 != null) {
-                            throw new JsonException(str2 + "opt_in" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException(str2 + "opt_in'");
                         }
                         Intrinsics.checkNotNull(jsonValue5);
                         orCreateKotlinClass3 = Reflection.getOrCreateKotlinClass(Boolean.class);
@@ -1373,15 +1372,15 @@ public final class ContactChannelsApiClient {
                                 str4 = "' for field '";
                                 str5 = "Invalid type '";
                                 if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                    boolValueOf = (Boolean) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue5.getLong(0L)));
+                                    boolValueOf = (Boolean) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue5.getLong(0L)));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                    boolValueOf = (Boolean) Double.valueOf(jsonValue5.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                    boolValueOf = (Boolean) Double.valueOf(jsonValue5.getDouble(0.0d));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                    boolValueOf = (Boolean) Float.valueOf(jsonValue5.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                    boolValueOf = (Boolean) Float.valueOf(jsonValue5.getFloat(0.0f));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                     boolValueOf = (Boolean) Integer.valueOf(jsonValue5.getInt(0));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                    boolValueOf = (Boolean) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue5.getInt(0)));
+                                    boolValueOf = (Boolean) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue5.getInt(0)));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                     objOptList3 = jsonValue5.optList();
                                     if (objOptList3 != null) {
@@ -1396,7 +1395,7 @@ public final class ContactChannelsApiClient {
                                     boolValueOf = (Boolean) objOptMap3;
                                 } else {
                                     if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                        throw new JsonException(str5 + Boolean.class.getSimpleName() + str4 + "opt_in" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                        throw new JsonException(str5 + Boolean.class.getSimpleName() + str4 + "opt_in'");
                                     }
                                     jsonValue6 = jsonValue5.getJsonValue();
                                     if (jsonValue6 != null) {
@@ -1408,7 +1407,7 @@ public final class ContactChannelsApiClient {
                             zBooleanValue = boolValueOf.booleanValue();
                             jsonValue7 = jsonMap.get("sender");
                             if (jsonValue7 != null) {
-                                throw new JsonException(str3 + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException(str3 + "sender'");
                             }
                             Intrinsics.checkNotNull(jsonValue7);
                             orCreateKotlinClass4 = Reflection.getOrCreateKotlinClass(String.class);
@@ -1427,15 +1426,15 @@ public final class ContactChannelsApiClient {
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                                 strOptString4 = (String) Long.valueOf(jsonValue7.getLong(0L));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                strOptString4 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue7.getLong(0L)));
+                                strOptString4 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue7.getLong(0L)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                strOptString4 = (String) Double.valueOf(jsonValue7.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                strOptString4 = (String) Double.valueOf(jsonValue7.getDouble(0.0d));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                strOptString4 = (String) Float.valueOf(jsonValue7.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                strOptString4 = (String) Float.valueOf(jsonValue7.getFloat(0.0f));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                 strOptString4 = (String) Integer.valueOf(jsonValue7.getInt(0));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                strOptString4 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue7.getInt(0)));
+                                strOptString4 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue7.getInt(0)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                 objOptList4 = jsonValue7.optList();
                                 if (objOptList4 != null) {
@@ -1450,7 +1449,7 @@ public final class ContactChannelsApiClient {
                                 strOptString4 = (String) objOptMap4;
                             } else {
                                 if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                    throw new JsonException(str5 + String.class.getSimpleName() + str4 + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                    throw new JsonException(str5 + String.class.getSimpleName() + str4 + "sender'");
                                 }
                                 jsonValue8 = jsonValue7.getJsonValue();
                                 if (jsonValue8 != null) {
@@ -1465,7 +1464,7 @@ public final class ContactChannelsApiClient {
                         zBooleanValue = boolValueOf.booleanValue();
                         jsonValue7 = jsonMap.get("sender");
                         if (jsonValue7 != null) {
-                            throw new JsonException(str3 + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException(str3 + "sender'");
                         }
                         Intrinsics.checkNotNull(jsonValue7);
                         orCreateKotlinClass4 = Reflection.getOrCreateKotlinClass(String.class);
@@ -1484,15 +1483,15 @@ public final class ContactChannelsApiClient {
                         } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                             strOptString4 = (String) Long.valueOf(jsonValue7.getLong(0L));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                            strOptString4 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue7.getLong(0L)));
+                            strOptString4 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue7.getLong(0L)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                            strOptString4 = (String) Double.valueOf(jsonValue7.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                            strOptString4 = (String) Double.valueOf(jsonValue7.getDouble(0.0d));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                            strOptString4 = (String) Float.valueOf(jsonValue7.getFloat(BitmapDescriptorFactory.HUE_RED));
+                            strOptString4 = (String) Float.valueOf(jsonValue7.getFloat(0.0f));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.class))) {
                             strOptString4 = (String) Integer.valueOf(jsonValue7.getInt(0));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                            strOptString4 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue7.getInt(0)));
+                            strOptString4 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue7.getInt(0)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                             objOptList4 = jsonValue7.optList();
                             if (objOptList4 != null) {
@@ -1507,7 +1506,7 @@ public final class ContactChannelsApiClient {
                             strOptString4 = (String) objOptMap4;
                         } else {
                             if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                throw new JsonException(str5 + String.class.getSimpleName() + str4 + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException(str5 + String.class.getSimpleName() + str4 + "sender'");
                             }
                             jsonValue8 = jsonValue7.getJsonValue();
                             if (jsonValue8 != null) {
@@ -1518,7 +1517,7 @@ public final class ContactChannelsApiClient {
                         sms = new ContactChannel.Sms(new ContactChannel.Sms.RegistrationInfo.Registered(strOptString2, strOptString3, zBooleanValue, strOptString4));
                     } else {
                         arrayList2 = arrayList;
-                        UALog.m1754w("Unrecognized contact channel type " + strOptString, new Object[0]);
+                        UALog.w("Unrecognized contact channel type " + strOptString, new Object[0]);
                         sms = null;
                     }
                 }
@@ -1529,10 +1528,10 @@ public final class ContactChannelsApiClient {
                 it3 = it;
             }
             str = "null cannot be cast to non-null type kotlin.String";
-            if (Intrinsics.areEqual(strOptString, "email")) {
-                jsonValue9 = jsonMap.get("channel_id");
+            if (Intrinsics.areEqual(strOptString, Attributes.EMAIL)) {
+                jsonValue9 = jsonMap.get(DeferredApiClient.KEY_CHANNEL_ID);
                 if (jsonValue9 != null) {
-                    throw new JsonException("Missing required field: 'channel_id" + CoreConstants.SINGLE_QUOTE_CHAR);
+                    throw new JsonException("Missing required field: '" + DeferredApiClient.KEY_CHANNEL_ID + '\'');
                 }
                 Intrinsics.checkNotNull(jsonValue9);
                 orCreateKotlinClass5 = Reflection.getOrCreateKotlinClass(String.class);
@@ -1557,15 +1556,15 @@ public final class ContactChannelsApiClient {
                         arrayList3 = arrayList5;
                         it = it3;
                         if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                            strOptString5 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue9.getLong(0L)));
+                            strOptString5 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue9.getLong(0L)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                            strOptString5 = (String) Double.valueOf(jsonValue9.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                            strOptString5 = (String) Double.valueOf(jsonValue9.getDouble(0.0d));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                            strOptString5 = (String) Float.valueOf(jsonValue9.getFloat(BitmapDescriptorFactory.HUE_RED));
+                            strOptString5 = (String) Float.valueOf(jsonValue9.getFloat(0.0f));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Integer.class))) {
                             strOptString5 = (String) Integer.valueOf(jsonValue9.getInt(0));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                            strOptString5 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue9.getInt(0)));
+                            strOptString5 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue9.getInt(0)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                             objOptList5 = jsonValue9.optList();
                             if (objOptList5 != null) {
@@ -1580,7 +1579,7 @@ public final class ContactChannelsApiClient {
                             strOptString5 = (String) objOptMap5;
                         } else {
                             if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'channel_id" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field '" + DeferredApiClient.KEY_CHANNEL_ID + '\'');
                             }
                             jsonValue10 = jsonValue9.getJsonValue();
                             if (jsonValue10 != null) {
@@ -1592,7 +1591,7 @@ public final class ContactChannelsApiClient {
                     str6 = strOptString5;
                     jsonValue11 = jsonMap.get("email_address");
                     if (jsonValue11 != null) {
-                        throw new JsonException("Missing required field: 'email_address" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Missing required field: 'email_address'");
                     }
                     Intrinsics.checkNotNull(jsonValue11);
                     orCreateKotlinClass6 = Reflection.getOrCreateKotlinClass(String.class);
@@ -1611,15 +1610,15 @@ public final class ContactChannelsApiClient {
                     } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                         strOptString6 = (String) Long.valueOf(jsonValue11.getLong(0L));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                        strOptString6 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue11.getLong(0L)));
+                        strOptString6 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue11.getLong(0L)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        strOptString6 = (String) Double.valueOf(jsonValue11.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        strOptString6 = (String) Double.valueOf(jsonValue11.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                        strOptString6 = (String) Float.valueOf(jsonValue11.getFloat(BitmapDescriptorFactory.HUE_RED));
+                        strOptString6 = (String) Float.valueOf(jsonValue11.getFloat(0.0f));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(Integer.class))) {
                         strOptString6 = (String) Integer.valueOf(jsonValue11.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                        strOptString6 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue11.getInt(0)));
+                        strOptString6 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue11.getInt(0)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                         objOptList6 = jsonValue11.optList();
                         if (objOptList6 != null) {
@@ -1634,7 +1633,7 @@ public final class ContactChannelsApiClient {
                         strOptString6 = (String) objOptMap6;
                     } else {
                         if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                            throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'email_address" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'email_address'");
                         }
                         jsonValue12 = jsonValue11.getJsonValue();
                         if (jsonValue12 != null) {
@@ -1650,7 +1649,7 @@ public final class ContactChannelsApiClient {
                 str6 = strOptString5;
                 jsonValue11 = jsonMap.get("email_address");
                 if (jsonValue11 != null) {
-                    throw new JsonException("Missing required field: 'email_address" + CoreConstants.SINGLE_QUOTE_CHAR);
+                    throw new JsonException("Missing required field: 'email_address'");
                 }
                 Intrinsics.checkNotNull(jsonValue11);
                 orCreateKotlinClass6 = Reflection.getOrCreateKotlinClass(String.class);
@@ -1669,15 +1668,15 @@ public final class ContactChannelsApiClient {
                 } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                     strOptString6 = (String) Long.valueOf(jsonValue11.getLong(0L));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                    strOptString6 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue11.getLong(0L)));
+                    strOptString6 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue11.getLong(0L)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                    strOptString6 = (String) Double.valueOf(jsonValue11.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                    strOptString6 = (String) Double.valueOf(jsonValue11.getDouble(0.0d));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                    strOptString6 = (String) Float.valueOf(jsonValue11.getFloat(BitmapDescriptorFactory.HUE_RED));
+                    strOptString6 = (String) Float.valueOf(jsonValue11.getFloat(0.0f));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(Integer.class))) {
                     strOptString6 = (String) Integer.valueOf(jsonValue11.getInt(0));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                    strOptString6 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue11.getInt(0)));
+                    strOptString6 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue11.getInt(0)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                     objOptList6 = jsonValue11.optList();
                     if (objOptList6 != null) {
@@ -1692,7 +1691,7 @@ public final class ContactChannelsApiClient {
                     strOptString6 = (String) objOptMap6;
                 } else {
                     if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'email_address" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'email_address'");
                     }
                     jsonValue12 = jsonValue11.getJsonValue();
                     if (jsonValue12 != null) {
@@ -1706,9 +1705,9 @@ public final class ContactChannelsApiClient {
                 arrayList = arrayList5;
                 it = it3;
                 if (Intrinsics.areEqual(strOptString, "sms")) {
-                    jsonValue = jsonMap.get("channel_id");
+                    jsonValue = jsonMap.get(DeferredApiClient.KEY_CHANNEL_ID);
                     if (jsonValue != null) {
-                        throw new JsonException("Missing required field: 'channel_id" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Missing required field: '" + DeferredApiClient.KEY_CHANNEL_ID + '\'');
                     }
                     Intrinsics.checkNotNull(jsonValue);
                     orCreateKotlinClass = Reflection.getOrCreateKotlinClass(String.class);
@@ -1731,15 +1730,15 @@ public final class ContactChannelsApiClient {
                         } else {
                             arrayList2 = arrayList;
                             if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                strOptString2 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue.getLong(0L)));
+                                strOptString2 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue.getLong(0L)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                strOptString2 = (String) Double.valueOf(jsonValue.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                strOptString2 = (String) Double.valueOf(jsonValue.getDouble(0.0d));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                strOptString2 = (String) Float.valueOf(jsonValue.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                strOptString2 = (String) Float.valueOf(jsonValue.getFloat(0.0f));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                 strOptString2 = (String) Integer.valueOf(jsonValue.getInt(0));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                strOptString2 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue.getInt(0)));
+                                strOptString2 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue.getInt(0)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                 objOptList = jsonValue.optList();
                                 if (objOptList != null) {
@@ -1754,7 +1753,7 @@ public final class ContactChannelsApiClient {
                                 strOptString2 = (String) objOptMap;
                             } else {
                                 if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                    throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'channel_id" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                    throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field '" + DeferredApiClient.KEY_CHANNEL_ID + '\'');
                                 }
                                 jsonValue2 = jsonValue.getJsonValue();
                                 if (jsonValue2 != null) {
@@ -1765,7 +1764,7 @@ public final class ContactChannelsApiClient {
                         }
                         jsonValue3 = jsonMap.get("msisdn");
                         if (jsonValue3 != null) {
-                            throw new JsonException("Missing required field: 'msisdn" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Missing required field: 'msisdn'");
                         }
                         Intrinsics.checkNotNull(jsonValue3);
                         orCreateKotlinClass2 = Reflection.getOrCreateKotlinClass(String.class);
@@ -1788,15 +1787,15 @@ public final class ContactChannelsApiClient {
                             } else {
                                 str2 = "Missing required field: '";
                                 if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                    strOptString3 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue3.getLong(0L)));
+                                    strOptString3 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue3.getLong(0L)));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                    strOptString3 = (String) Double.valueOf(jsonValue3.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                    strOptString3 = (String) Double.valueOf(jsonValue3.getDouble(0.0d));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                    strOptString3 = (String) Float.valueOf(jsonValue3.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                    strOptString3 = (String) Float.valueOf(jsonValue3.getFloat(0.0f));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                     strOptString3 = (String) Integer.valueOf(jsonValue3.getInt(0));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                    strOptString3 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue3.getInt(0)));
+                                    strOptString3 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue3.getInt(0)));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                     objOptList2 = jsonValue3.optList();
                                     if (objOptList2 != null) {
@@ -1811,7 +1810,7 @@ public final class ContactChannelsApiClient {
                                     strOptString3 = (String) objOptMap2;
                                 } else {
                                     if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'msisdn" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'msisdn'");
                                     }
                                     jsonValue4 = jsonValue3.getJsonValue();
                                     if (jsonValue4 != null) {
@@ -1822,7 +1821,7 @@ public final class ContactChannelsApiClient {
                             }
                             jsonValue5 = jsonMap.get("opt_in");
                             if (jsonValue5 != null) {
-                                throw new JsonException(str2 + "opt_in" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException(str2 + "opt_in'");
                             }
                             Intrinsics.checkNotNull(jsonValue5);
                             orCreateKotlinClass3 = Reflection.getOrCreateKotlinClass(Boolean.class);
@@ -1850,15 +1849,15 @@ public final class ContactChannelsApiClient {
                                     str4 = "' for field '";
                                     str5 = "Invalid type '";
                                     if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                        boolValueOf = (Boolean) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue5.getLong(0L)));
+                                        boolValueOf = (Boolean) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue5.getLong(0L)));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                        boolValueOf = (Boolean) Double.valueOf(jsonValue5.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                        boolValueOf = (Boolean) Double.valueOf(jsonValue5.getDouble(0.0d));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                        boolValueOf = (Boolean) Float.valueOf(jsonValue5.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                        boolValueOf = (Boolean) Float.valueOf(jsonValue5.getFloat(0.0f));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                         boolValueOf = (Boolean) Integer.valueOf(jsonValue5.getInt(0));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                        boolValueOf = (Boolean) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue5.getInt(0)));
+                                        boolValueOf = (Boolean) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue5.getInt(0)));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                         objOptList3 = jsonValue5.optList();
                                         if (objOptList3 != null) {
@@ -1873,7 +1872,7 @@ public final class ContactChannelsApiClient {
                                         boolValueOf = (Boolean) objOptMap3;
                                     } else {
                                         if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                            throw new JsonException(str5 + Boolean.class.getSimpleName() + str4 + "opt_in" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                            throw new JsonException(str5 + Boolean.class.getSimpleName() + str4 + "opt_in'");
                                         }
                                         jsonValue6 = jsonValue5.getJsonValue();
                                         if (jsonValue6 != null) {
@@ -1885,7 +1884,7 @@ public final class ContactChannelsApiClient {
                                 zBooleanValue = boolValueOf.booleanValue();
                                 jsonValue7 = jsonMap.get("sender");
                                 if (jsonValue7 != null) {
-                                    throw new JsonException(str3 + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                    throw new JsonException(str3 + "sender'");
                                 }
                                 Intrinsics.checkNotNull(jsonValue7);
                                 orCreateKotlinClass4 = Reflection.getOrCreateKotlinClass(String.class);
@@ -1904,15 +1903,15 @@ public final class ContactChannelsApiClient {
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                                     strOptString4 = (String) Long.valueOf(jsonValue7.getLong(0L));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                    strOptString4 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue7.getLong(0L)));
+                                    strOptString4 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue7.getLong(0L)));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                    strOptString4 = (String) Double.valueOf(jsonValue7.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                    strOptString4 = (String) Double.valueOf(jsonValue7.getDouble(0.0d));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                    strOptString4 = (String) Float.valueOf(jsonValue7.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                    strOptString4 = (String) Float.valueOf(jsonValue7.getFloat(0.0f));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                     strOptString4 = (String) Integer.valueOf(jsonValue7.getInt(0));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                    strOptString4 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue7.getInt(0)));
+                                    strOptString4 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue7.getInt(0)));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                     objOptList4 = jsonValue7.optList();
                                     if (objOptList4 != null) {
@@ -1927,7 +1926,7 @@ public final class ContactChannelsApiClient {
                                     strOptString4 = (String) objOptMap4;
                                 } else {
                                     if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                        throw new JsonException(str5 + String.class.getSimpleName() + str4 + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                        throw new JsonException(str5 + String.class.getSimpleName() + str4 + "sender'");
                                     }
                                     jsonValue8 = jsonValue7.getJsonValue();
                                     if (jsonValue8 != null) {
@@ -1942,7 +1941,7 @@ public final class ContactChannelsApiClient {
                             zBooleanValue = boolValueOf.booleanValue();
                             jsonValue7 = jsonMap.get("sender");
                             if (jsonValue7 != null) {
-                                throw new JsonException(str3 + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException(str3 + "sender'");
                             }
                             Intrinsics.checkNotNull(jsonValue7);
                             orCreateKotlinClass4 = Reflection.getOrCreateKotlinClass(String.class);
@@ -1961,15 +1960,15 @@ public final class ContactChannelsApiClient {
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                                 strOptString4 = (String) Long.valueOf(jsonValue7.getLong(0L));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                strOptString4 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue7.getLong(0L)));
+                                strOptString4 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue7.getLong(0L)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                strOptString4 = (String) Double.valueOf(jsonValue7.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                strOptString4 = (String) Double.valueOf(jsonValue7.getDouble(0.0d));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                strOptString4 = (String) Float.valueOf(jsonValue7.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                strOptString4 = (String) Float.valueOf(jsonValue7.getFloat(0.0f));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                 strOptString4 = (String) Integer.valueOf(jsonValue7.getInt(0));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                strOptString4 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue7.getInt(0)));
+                                strOptString4 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue7.getInt(0)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                 objOptList4 = jsonValue7.optList();
                                 if (objOptList4 != null) {
@@ -1984,7 +1983,7 @@ public final class ContactChannelsApiClient {
                                 strOptString4 = (String) objOptMap4;
                             } else {
                                 if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                    throw new JsonException(str5 + String.class.getSimpleName() + str4 + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                    throw new JsonException(str5 + String.class.getSimpleName() + str4 + "sender'");
                                 }
                                 jsonValue8 = jsonValue7.getJsonValue();
                                 if (jsonValue8 != null) {
@@ -1997,7 +1996,7 @@ public final class ContactChannelsApiClient {
                         str2 = "Missing required field: '";
                         jsonValue5 = jsonMap.get("opt_in");
                         if (jsonValue5 != null) {
-                            throw new JsonException(str2 + "opt_in" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException(str2 + "opt_in'");
                         }
                         Intrinsics.checkNotNull(jsonValue5);
                         orCreateKotlinClass3 = Reflection.getOrCreateKotlinClass(Boolean.class);
@@ -2025,15 +2024,15 @@ public final class ContactChannelsApiClient {
                                 str4 = "' for field '";
                                 str5 = "Invalid type '";
                                 if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                    boolValueOf = (Boolean) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue5.getLong(0L)));
+                                    boolValueOf = (Boolean) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue5.getLong(0L)));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                    boolValueOf = (Boolean) Double.valueOf(jsonValue5.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                    boolValueOf = (Boolean) Double.valueOf(jsonValue5.getDouble(0.0d));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                    boolValueOf = (Boolean) Float.valueOf(jsonValue5.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                    boolValueOf = (Boolean) Float.valueOf(jsonValue5.getFloat(0.0f));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                     boolValueOf = (Boolean) Integer.valueOf(jsonValue5.getInt(0));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                    boolValueOf = (Boolean) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue5.getInt(0)));
+                                    boolValueOf = (Boolean) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue5.getInt(0)));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                     objOptList3 = jsonValue5.optList();
                                     if (objOptList3 != null) {
@@ -2048,7 +2047,7 @@ public final class ContactChannelsApiClient {
                                     boolValueOf = (Boolean) objOptMap3;
                                 } else {
                                     if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                        throw new JsonException(str5 + Boolean.class.getSimpleName() + str4 + "opt_in" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                        throw new JsonException(str5 + Boolean.class.getSimpleName() + str4 + "opt_in'");
                                     }
                                     jsonValue6 = jsonValue5.getJsonValue();
                                     if (jsonValue6 != null) {
@@ -2060,7 +2059,7 @@ public final class ContactChannelsApiClient {
                             zBooleanValue = boolValueOf.booleanValue();
                             jsonValue7 = jsonMap.get("sender");
                             if (jsonValue7 != null) {
-                                throw new JsonException(str3 + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException(str3 + "sender'");
                             }
                             Intrinsics.checkNotNull(jsonValue7);
                             orCreateKotlinClass4 = Reflection.getOrCreateKotlinClass(String.class);
@@ -2079,15 +2078,15 @@ public final class ContactChannelsApiClient {
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                                 strOptString4 = (String) Long.valueOf(jsonValue7.getLong(0L));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                strOptString4 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue7.getLong(0L)));
+                                strOptString4 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue7.getLong(0L)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                strOptString4 = (String) Double.valueOf(jsonValue7.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                strOptString4 = (String) Double.valueOf(jsonValue7.getDouble(0.0d));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                strOptString4 = (String) Float.valueOf(jsonValue7.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                strOptString4 = (String) Float.valueOf(jsonValue7.getFloat(0.0f));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                 strOptString4 = (String) Integer.valueOf(jsonValue7.getInt(0));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                strOptString4 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue7.getInt(0)));
+                                strOptString4 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue7.getInt(0)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                 objOptList4 = jsonValue7.optList();
                                 if (objOptList4 != null) {
@@ -2102,7 +2101,7 @@ public final class ContactChannelsApiClient {
                                 strOptString4 = (String) objOptMap4;
                             } else {
                                 if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                    throw new JsonException(str5 + String.class.getSimpleName() + str4 + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                    throw new JsonException(str5 + String.class.getSimpleName() + str4 + "sender'");
                                 }
                                 jsonValue8 = jsonValue7.getJsonValue();
                                 if (jsonValue8 != null) {
@@ -2117,7 +2116,7 @@ public final class ContactChannelsApiClient {
                         zBooleanValue = boolValueOf.booleanValue();
                         jsonValue7 = jsonMap.get("sender");
                         if (jsonValue7 != null) {
-                            throw new JsonException(str3 + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException(str3 + "sender'");
                         }
                         Intrinsics.checkNotNull(jsonValue7);
                         orCreateKotlinClass4 = Reflection.getOrCreateKotlinClass(String.class);
@@ -2136,15 +2135,15 @@ public final class ContactChannelsApiClient {
                         } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                             strOptString4 = (String) Long.valueOf(jsonValue7.getLong(0L));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                            strOptString4 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue7.getLong(0L)));
+                            strOptString4 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue7.getLong(0L)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                            strOptString4 = (String) Double.valueOf(jsonValue7.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                            strOptString4 = (String) Double.valueOf(jsonValue7.getDouble(0.0d));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                            strOptString4 = (String) Float.valueOf(jsonValue7.getFloat(BitmapDescriptorFactory.HUE_RED));
+                            strOptString4 = (String) Float.valueOf(jsonValue7.getFloat(0.0f));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.class))) {
                             strOptString4 = (String) Integer.valueOf(jsonValue7.getInt(0));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                            strOptString4 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue7.getInt(0)));
+                            strOptString4 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue7.getInt(0)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                             objOptList4 = jsonValue7.optList();
                             if (objOptList4 != null) {
@@ -2159,7 +2158,7 @@ public final class ContactChannelsApiClient {
                             strOptString4 = (String) objOptMap4;
                         } else {
                             if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                throw new JsonException(str5 + String.class.getSimpleName() + str4 + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException(str5 + String.class.getSimpleName() + str4 + "sender'");
                             }
                             jsonValue8 = jsonValue7.getJsonValue();
                             if (jsonValue8 != null) {
@@ -2172,7 +2171,7 @@ public final class ContactChannelsApiClient {
                     arrayList2 = arrayList;
                     jsonValue3 = jsonMap.get("msisdn");
                     if (jsonValue3 != null) {
-                        throw new JsonException("Missing required field: 'msisdn" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Missing required field: 'msisdn'");
                     }
                     Intrinsics.checkNotNull(jsonValue3);
                     orCreateKotlinClass2 = Reflection.getOrCreateKotlinClass(String.class);
@@ -2195,15 +2194,15 @@ public final class ContactChannelsApiClient {
                         } else {
                             str2 = "Missing required field: '";
                             if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                strOptString3 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue3.getLong(0L)));
+                                strOptString3 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue3.getLong(0L)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                strOptString3 = (String) Double.valueOf(jsonValue3.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                strOptString3 = (String) Double.valueOf(jsonValue3.getDouble(0.0d));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                strOptString3 = (String) Float.valueOf(jsonValue3.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                strOptString3 = (String) Float.valueOf(jsonValue3.getFloat(0.0f));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                 strOptString3 = (String) Integer.valueOf(jsonValue3.getInt(0));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                strOptString3 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue3.getInt(0)));
+                                strOptString3 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue3.getInt(0)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                 objOptList2 = jsonValue3.optList();
                                 if (objOptList2 != null) {
@@ -2218,7 +2217,7 @@ public final class ContactChannelsApiClient {
                                 strOptString3 = (String) objOptMap2;
                             } else {
                                 if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                    throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'msisdn" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                    throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'msisdn'");
                                 }
                                 jsonValue4 = jsonValue3.getJsonValue();
                                 if (jsonValue4 != null) {
@@ -2229,7 +2228,7 @@ public final class ContactChannelsApiClient {
                         }
                         jsonValue5 = jsonMap.get("opt_in");
                         if (jsonValue5 != null) {
-                            throw new JsonException(str2 + "opt_in" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException(str2 + "opt_in'");
                         }
                         Intrinsics.checkNotNull(jsonValue5);
                         orCreateKotlinClass3 = Reflection.getOrCreateKotlinClass(Boolean.class);
@@ -2257,15 +2256,15 @@ public final class ContactChannelsApiClient {
                                 str4 = "' for field '";
                                 str5 = "Invalid type '";
                                 if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                    boolValueOf = (Boolean) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue5.getLong(0L)));
+                                    boolValueOf = (Boolean) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue5.getLong(0L)));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                    boolValueOf = (Boolean) Double.valueOf(jsonValue5.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                    boolValueOf = (Boolean) Double.valueOf(jsonValue5.getDouble(0.0d));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                    boolValueOf = (Boolean) Float.valueOf(jsonValue5.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                    boolValueOf = (Boolean) Float.valueOf(jsonValue5.getFloat(0.0f));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                     boolValueOf = (Boolean) Integer.valueOf(jsonValue5.getInt(0));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                    boolValueOf = (Boolean) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue5.getInt(0)));
+                                    boolValueOf = (Boolean) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue5.getInt(0)));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                     objOptList3 = jsonValue5.optList();
                                     if (objOptList3 != null) {
@@ -2280,7 +2279,7 @@ public final class ContactChannelsApiClient {
                                     boolValueOf = (Boolean) objOptMap3;
                                 } else {
                                     if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                        throw new JsonException(str5 + Boolean.class.getSimpleName() + str4 + "opt_in" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                        throw new JsonException(str5 + Boolean.class.getSimpleName() + str4 + "opt_in'");
                                     }
                                     jsonValue6 = jsonValue5.getJsonValue();
                                     if (jsonValue6 != null) {
@@ -2292,7 +2291,7 @@ public final class ContactChannelsApiClient {
                             zBooleanValue = boolValueOf.booleanValue();
                             jsonValue7 = jsonMap.get("sender");
                             if (jsonValue7 != null) {
-                                throw new JsonException(str3 + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException(str3 + "sender'");
                             }
                             Intrinsics.checkNotNull(jsonValue7);
                             orCreateKotlinClass4 = Reflection.getOrCreateKotlinClass(String.class);
@@ -2311,15 +2310,15 @@ public final class ContactChannelsApiClient {
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                                 strOptString4 = (String) Long.valueOf(jsonValue7.getLong(0L));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                strOptString4 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue7.getLong(0L)));
+                                strOptString4 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue7.getLong(0L)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                strOptString4 = (String) Double.valueOf(jsonValue7.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                strOptString4 = (String) Double.valueOf(jsonValue7.getDouble(0.0d));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                strOptString4 = (String) Float.valueOf(jsonValue7.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                strOptString4 = (String) Float.valueOf(jsonValue7.getFloat(0.0f));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                 strOptString4 = (String) Integer.valueOf(jsonValue7.getInt(0));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                strOptString4 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue7.getInt(0)));
+                                strOptString4 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue7.getInt(0)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                 objOptList4 = jsonValue7.optList();
                                 if (objOptList4 != null) {
@@ -2334,7 +2333,7 @@ public final class ContactChannelsApiClient {
                                 strOptString4 = (String) objOptMap4;
                             } else {
                                 if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                    throw new JsonException(str5 + String.class.getSimpleName() + str4 + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                    throw new JsonException(str5 + String.class.getSimpleName() + str4 + "sender'");
                                 }
                                 jsonValue8 = jsonValue7.getJsonValue();
                                 if (jsonValue8 != null) {
@@ -2349,7 +2348,7 @@ public final class ContactChannelsApiClient {
                         zBooleanValue = boolValueOf.booleanValue();
                         jsonValue7 = jsonMap.get("sender");
                         if (jsonValue7 != null) {
-                            throw new JsonException(str3 + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException(str3 + "sender'");
                         }
                         Intrinsics.checkNotNull(jsonValue7);
                         orCreateKotlinClass4 = Reflection.getOrCreateKotlinClass(String.class);
@@ -2368,15 +2367,15 @@ public final class ContactChannelsApiClient {
                         } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                             strOptString4 = (String) Long.valueOf(jsonValue7.getLong(0L));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                            strOptString4 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue7.getLong(0L)));
+                            strOptString4 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue7.getLong(0L)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                            strOptString4 = (String) Double.valueOf(jsonValue7.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                            strOptString4 = (String) Double.valueOf(jsonValue7.getDouble(0.0d));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                            strOptString4 = (String) Float.valueOf(jsonValue7.getFloat(BitmapDescriptorFactory.HUE_RED));
+                            strOptString4 = (String) Float.valueOf(jsonValue7.getFloat(0.0f));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.class))) {
                             strOptString4 = (String) Integer.valueOf(jsonValue7.getInt(0));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                            strOptString4 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue7.getInt(0)));
+                            strOptString4 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue7.getInt(0)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                             objOptList4 = jsonValue7.optList();
                             if (objOptList4 != null) {
@@ -2391,7 +2390,7 @@ public final class ContactChannelsApiClient {
                             strOptString4 = (String) objOptMap4;
                         } else {
                             if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                throw new JsonException(str5 + String.class.getSimpleName() + str4 + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException(str5 + String.class.getSimpleName() + str4 + "sender'");
                             }
                             jsonValue8 = jsonValue7.getJsonValue();
                             if (jsonValue8 != null) {
@@ -2404,7 +2403,7 @@ public final class ContactChannelsApiClient {
                     str2 = "Missing required field: '";
                     jsonValue5 = jsonMap.get("opt_in");
                     if (jsonValue5 != null) {
-                        throw new JsonException(str2 + "opt_in" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException(str2 + "opt_in'");
                     }
                     Intrinsics.checkNotNull(jsonValue5);
                     orCreateKotlinClass3 = Reflection.getOrCreateKotlinClass(Boolean.class);
@@ -2432,15 +2431,15 @@ public final class ContactChannelsApiClient {
                             str4 = "' for field '";
                             str5 = "Invalid type '";
                             if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                boolValueOf = (Boolean) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue5.getLong(0L)));
+                                boolValueOf = (Boolean) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue5.getLong(0L)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                boolValueOf = (Boolean) Double.valueOf(jsonValue5.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                boolValueOf = (Boolean) Double.valueOf(jsonValue5.getDouble(0.0d));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                boolValueOf = (Boolean) Float.valueOf(jsonValue5.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                boolValueOf = (Boolean) Float.valueOf(jsonValue5.getFloat(0.0f));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                 boolValueOf = (Boolean) Integer.valueOf(jsonValue5.getInt(0));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                boolValueOf = (Boolean) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue5.getInt(0)));
+                                boolValueOf = (Boolean) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue5.getInt(0)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                 objOptList3 = jsonValue5.optList();
                                 if (objOptList3 != null) {
@@ -2455,7 +2454,7 @@ public final class ContactChannelsApiClient {
                                 boolValueOf = (Boolean) objOptMap3;
                             } else {
                                 if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                    throw new JsonException(str5 + Boolean.class.getSimpleName() + str4 + "opt_in" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                    throw new JsonException(str5 + Boolean.class.getSimpleName() + str4 + "opt_in'");
                                 }
                                 jsonValue6 = jsonValue5.getJsonValue();
                                 if (jsonValue6 != null) {
@@ -2467,7 +2466,7 @@ public final class ContactChannelsApiClient {
                         zBooleanValue = boolValueOf.booleanValue();
                         jsonValue7 = jsonMap.get("sender");
                         if (jsonValue7 != null) {
-                            throw new JsonException(str3 + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException(str3 + "sender'");
                         }
                         Intrinsics.checkNotNull(jsonValue7);
                         orCreateKotlinClass4 = Reflection.getOrCreateKotlinClass(String.class);
@@ -2486,15 +2485,15 @@ public final class ContactChannelsApiClient {
                         } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                             strOptString4 = (String) Long.valueOf(jsonValue7.getLong(0L));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                            strOptString4 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue7.getLong(0L)));
+                            strOptString4 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue7.getLong(0L)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                            strOptString4 = (String) Double.valueOf(jsonValue7.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                            strOptString4 = (String) Double.valueOf(jsonValue7.getDouble(0.0d));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                            strOptString4 = (String) Float.valueOf(jsonValue7.getFloat(BitmapDescriptorFactory.HUE_RED));
+                            strOptString4 = (String) Float.valueOf(jsonValue7.getFloat(0.0f));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.class))) {
                             strOptString4 = (String) Integer.valueOf(jsonValue7.getInt(0));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                            strOptString4 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue7.getInt(0)));
+                            strOptString4 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue7.getInt(0)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                             objOptList4 = jsonValue7.optList();
                             if (objOptList4 != null) {
@@ -2509,7 +2508,7 @@ public final class ContactChannelsApiClient {
                             strOptString4 = (String) objOptMap4;
                         } else {
                             if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                throw new JsonException(str5 + String.class.getSimpleName() + str4 + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException(str5 + String.class.getSimpleName() + str4 + "sender'");
                             }
                             jsonValue8 = jsonValue7.getJsonValue();
                             if (jsonValue8 != null) {
@@ -2524,7 +2523,7 @@ public final class ContactChannelsApiClient {
                     zBooleanValue = boolValueOf.booleanValue();
                     jsonValue7 = jsonMap.get("sender");
                     if (jsonValue7 != null) {
-                        throw new JsonException(str3 + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException(str3 + "sender'");
                     }
                     Intrinsics.checkNotNull(jsonValue7);
                     orCreateKotlinClass4 = Reflection.getOrCreateKotlinClass(String.class);
@@ -2543,15 +2542,15 @@ public final class ContactChannelsApiClient {
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                         strOptString4 = (String) Long.valueOf(jsonValue7.getLong(0L));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                        strOptString4 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue7.getLong(0L)));
+                        strOptString4 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue7.getLong(0L)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        strOptString4 = (String) Double.valueOf(jsonValue7.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        strOptString4 = (String) Double.valueOf(jsonValue7.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                        strOptString4 = (String) Float.valueOf(jsonValue7.getFloat(BitmapDescriptorFactory.HUE_RED));
+                        strOptString4 = (String) Float.valueOf(jsonValue7.getFloat(0.0f));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.class))) {
                         strOptString4 = (String) Integer.valueOf(jsonValue7.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                        strOptString4 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue7.getInt(0)));
+                        strOptString4 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue7.getInt(0)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                         objOptList4 = jsonValue7.optList();
                         if (objOptList4 != null) {
@@ -2566,7 +2565,7 @@ public final class ContactChannelsApiClient {
                         strOptString4 = (String) objOptMap4;
                     } else {
                         if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                            throw new JsonException(str5 + String.class.getSimpleName() + str4 + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException(str5 + String.class.getSimpleName() + str4 + "sender'");
                         }
                         jsonValue8 = jsonValue7.getJsonValue();
                         if (jsonValue8 != null) {
@@ -2577,7 +2576,7 @@ public final class ContactChannelsApiClient {
                     sms = new ContactChannel.Sms(new ContactChannel.Sms.RegistrationInfo.Registered(strOptString2, strOptString3, zBooleanValue, strOptString4));
                 } else {
                     arrayList2 = arrayList;
-                    UALog.m1754w("Unrecognized contact channel type " + strOptString, new Object[0]);
+                    UALog.w("Unrecognized contact channel type " + strOptString, new Object[0]);
                     sms = null;
                 }
             }

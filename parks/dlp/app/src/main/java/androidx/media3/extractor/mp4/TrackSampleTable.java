@@ -1,9 +1,10 @@
 package androidx.media3.extractor.mp4;
 
+import androidx.media3.common.C;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.Util;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class TrackSampleTable {
     public final long durationUs;
     public final int[] flags;
@@ -28,7 +29,7 @@ final class TrackSampleTable {
         this.sampleCount = jArr.length;
         if (iArr2.length > 0) {
             int length = iArr2.length - 1;
-            iArr2[length] = iArr2[length] | 536870912;
+            iArr2[length] = iArr2[length] | C.BUFFER_FLAG_LAST_SAMPLE;
         }
     }
 

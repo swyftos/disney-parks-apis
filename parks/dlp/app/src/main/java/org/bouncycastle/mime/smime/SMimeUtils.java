@@ -1,6 +1,5 @@
 package org.bouncycastle.mime.smime;
 
-import com.google.common.base.Ascii;
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
 import java.io.FileInputStream;
@@ -17,15 +16,13 @@ import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.cms.CMSAlgorithm;
 import org.bouncycastle.util.Strings;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 abstract class SMimeUtils {
     private static final Map RFC3851_MICALGS;
     private static final Map RFC5751_MICALGS;
     private static final Map STANDARD_MICALGS;
     private static final Map forMic;
-
-    /* JADX INFO: renamed from: nl */
-    private static final byte[] f4795nl = {Ascii.f3522CR, 10};
+    private static final byte[] nl = {13, 10};
 
     static {
         HashMap map = new HashMap();

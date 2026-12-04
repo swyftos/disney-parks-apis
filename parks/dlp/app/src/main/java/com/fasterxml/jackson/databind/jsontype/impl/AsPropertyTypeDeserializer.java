@@ -14,18 +14,18 @@ import com.fasterxml.jackson.databind.jsontype.TypeIdResolver;
 import com.fasterxml.jackson.databind.util.TokenBuffer;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class AsPropertyTypeDeserializer extends AsArrayTypeDeserializer {
     private static final long serialVersionUID = 1;
-    protected final JsonTypeInfo.EnumC3332As _inclusion;
+    protected final JsonTypeInfo.As _inclusion;
 
     public AsPropertyTypeDeserializer(JavaType javaType, TypeIdResolver typeIdResolver, String str, boolean z, JavaType javaType2) {
-        this(javaType, typeIdResolver, str, z, javaType2, JsonTypeInfo.EnumC3332As.PROPERTY);
+        this(javaType, typeIdResolver, str, z, javaType2, JsonTypeInfo.As.PROPERTY);
     }
 
-    public AsPropertyTypeDeserializer(JavaType javaType, TypeIdResolver typeIdResolver, String str, boolean z, JavaType javaType2, JsonTypeInfo.EnumC3332As enumC3332As) {
+    public AsPropertyTypeDeserializer(JavaType javaType, TypeIdResolver typeIdResolver, String str, boolean z, JavaType javaType2, JsonTypeInfo.As as) {
         super(javaType, typeIdResolver, str, z, javaType2);
-        this._inclusion = enumC3332As;
+        this._inclusion = as;
     }
 
     public AsPropertyTypeDeserializer(AsPropertyTypeDeserializer asPropertyTypeDeserializer, BeanProperty beanProperty) {
@@ -39,7 +39,7 @@ public class AsPropertyTypeDeserializer extends AsArrayTypeDeserializer {
     }
 
     @Override // com.fasterxml.jackson.databind.jsontype.impl.AsArrayTypeDeserializer, com.fasterxml.jackson.databind.jsontype.impl.TypeDeserializerBase, com.fasterxml.jackson.databind.jsontype.TypeDeserializer
-    public JsonTypeInfo.EnumC3332As getTypeInclusion() {
+    public JsonTypeInfo.As getTypeInclusion() {
         return this._inclusion;
     }
 

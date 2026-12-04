@@ -8,14 +8,12 @@ import java.io.InputStream;
 import java.io.UnsupportedEncodingException;
 import java.nio.charset.Charset;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class StrictLineReader implements Closeable {
     private byte[] buf;
     private final Charset charset;
     private int end;
-
-    /* JADX INFO: renamed from: in */
-    private final InputStream f1005in;
+    private final InputStream in;
     private int pos;
 
     public StrictLineReader(InputStream inputStream, Charset charset) {
@@ -32,18 +30,18 @@ class StrictLineReader implements Closeable {
         if (!charset.equals(Util.US_ASCII)) {
             throw new IllegalArgumentException("Unsupported encoding");
         }
-        this.f1005in = inputStream;
+        this.in = inputStream;
         this.charset = charset;
         this.buf = new byte[i];
     }
 
     @Override // java.io.Closeable, java.lang.AutoCloseable
     public void close() {
-        synchronized (this.f1005in) {
+        synchronized (this.in) {
             try {
                 if (this.buf != null) {
                     this.buf = null;
-                    this.f1005in.close();
+                    this.in.close();
                 }
             } catch (Throwable th) {
                 throw th;
@@ -56,7 +54,7 @@ class StrictLineReader implements Closeable {
         int i;
         byte[] bArr;
         int i2;
-        synchronized (this.f1005in) {
+        synchronized (this.in) {
             try {
                 if (this.buf == null) {
                     throw new IOException("LineReader is closed");
@@ -127,7 +125,7 @@ class StrictLineReader implements Closeable {
     }
 
     private void fillBuf() throws IOException {
-        InputStream inputStream = this.f1005in;
+        InputStream inputStream = this.in;
         byte[] bArr = this.buf;
         int i = inputStream.read(bArr, 0, bArr.length);
         if (i == -1) {

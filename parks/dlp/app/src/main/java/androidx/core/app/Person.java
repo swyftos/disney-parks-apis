@@ -4,11 +4,11 @@ import android.os.Bundle;
 import android.os.PersistableBundle;
 import androidx.annotation.RequiresApi;
 import androidx.annotation.RestrictTo;
+import androidx.autofill.HintConstants;
 import androidx.core.graphics.drawable.IconCompat;
-import com.ReactNativeBlobUtil.ReactNativeBlobUtilConst;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class Person {
     IconCompat mIcon;
     boolean mIsBot;
@@ -19,7 +19,7 @@ public class Person {
 
     public static Person fromBundle(Bundle bundle) {
         Bundle bundle2 = bundle.getBundle("icon");
-        return new Builder().setName(bundle.getCharSequence("name")).setIcon(bundle2 != null ? IconCompat.createFromBundle(bundle2) : null).setUri(bundle.getString(ReactNativeBlobUtilConst.DATA_ENCODE_URI)).setKey(bundle.getString("key")).setBot(bundle.getBoolean("isBot")).setImportant(bundle.getBoolean("isImportant")).build();
+        return new Builder().setName(bundle.getCharSequence(HintConstants.AUTOFILL_HINT_NAME)).setIcon(bundle2 != null ? IconCompat.createFromBundle(bundle2) : null).setUri(bundle.getString("uri")).setKey(bundle.getString("key")).setBot(bundle.getBoolean("isBot")).setImportant(bundle.getBoolean("isImportant")).build();
     }
 
     @RequiresApi(22)
@@ -45,10 +45,10 @@ public class Person {
 
     public Bundle toBundle() {
         Bundle bundle = new Bundle();
-        bundle.putCharSequence("name", this.mName);
+        bundle.putCharSequence(HintConstants.AUTOFILL_HINT_NAME, this.mName);
         IconCompat iconCompat = this.mIcon;
         bundle.putBundle("icon", iconCompat != null ? iconCompat.toBundle() : null);
-        bundle.putString(ReactNativeBlobUtilConst.DATA_ENCODE_URI, this.mUri);
+        bundle.putString("uri", this.mUri);
         bundle.putString("key", this.mKey);
         bundle.putBoolean("isBot", this.mIsBot);
         bundle.putBoolean("isImportant", this.mIsImportant);
@@ -185,14 +185,14 @@ public class Person {
 
     static class Api22Impl {
         static Person fromPersistableBundle(PersistableBundle persistableBundle) {
-            return new Builder().setName(persistableBundle.getString("name")).setUri(persistableBundle.getString(ReactNativeBlobUtilConst.DATA_ENCODE_URI)).setKey(persistableBundle.getString("key")).setBot(persistableBundle.getBoolean("isBot")).setImportant(persistableBundle.getBoolean("isImportant")).build();
+            return new Builder().setName(persistableBundle.getString(HintConstants.AUTOFILL_HINT_NAME)).setUri(persistableBundle.getString("uri")).setKey(persistableBundle.getString("key")).setBot(persistableBundle.getBoolean("isBot")).setImportant(persistableBundle.getBoolean("isImportant")).build();
         }
 
         static PersistableBundle toPersistableBundle(Person person) {
             PersistableBundle persistableBundle = new PersistableBundle();
             CharSequence charSequence = person.mName;
-            persistableBundle.putString("name", charSequence != null ? charSequence.toString() : null);
-            persistableBundle.putString(ReactNativeBlobUtilConst.DATA_ENCODE_URI, person.mUri);
+            persistableBundle.putString(HintConstants.AUTOFILL_HINT_NAME, charSequence != null ? charSequence.toString() : null);
+            persistableBundle.putString("uri", person.mUri);
             persistableBundle.putString("key", person.mKey);
             persistableBundle.putBoolean("isBot", person.mIsBot);
             persistableBundle.putBoolean("isImportant", person.mIsImportant);

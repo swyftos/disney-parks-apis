@@ -4,10 +4,10 @@ import androidx.test.espresso.base.ActiveRootLister;
 import androidx.test.espresso.base.BaseLayerModule;
 import androidx.test.espresso.base.IdlingResourceRegistry;
 import androidx.test.espresso.base.MainThread;
-import androidx.test.internal.platform.p012os.ControlledLooper;
+import androidx.test.internal.platform.os.ControlledLooper;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public interface BaseLayerComponent {
     ActiveRootLister activeRootLister();
 

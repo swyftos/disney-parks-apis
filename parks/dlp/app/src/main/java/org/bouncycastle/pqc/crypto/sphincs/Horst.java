@@ -1,9 +1,8 @@
 package org.bouncycastle.pqc.crypto.sphincs;
 
-import com.contentsquare.android.api.Currencies;
-import com.google.android.material.internal.ViewUtils;
+import org.bouncycastle.asn1.cmp.PKIFailureInfo;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 class Horst {
     Horst() {
     }
@@ -13,7 +12,7 @@ class Horst {
     }
 
     static int horst_sign(HashFunctions hashFunctions, byte[] bArr, int i, byte[] bArr2, byte[] bArr3, byte[] bArr4, byte[] bArr5) {
-        byte[] bArr6 = new byte[2097152];
+        byte[] bArr6 = new byte[PKIFailureInfo.badSenderNonce];
         byte[] bArr7 = new byte[4194272];
         expand_seed(bArr6, bArr3);
         for (int i2 = 0; i2 < 65536; i2++) {
@@ -67,7 +66,7 @@ class Horst {
 
     static int horst_verify(HashFunctions hashFunctions, byte[] bArr, byte[] bArr2, int i, byte[] bArr3, byte[] bArr4) {
         byte[] bArr5 = new byte[1024];
-        int i2 = i + 2048;
+        int i2 = i + PKIFailureInfo.wrongIntegrity;
         int i3 = 0;
         while (i3 < 32) {
             int i4 = i3 * 2;
@@ -122,7 +121,7 @@ class Horst {
             hashFunctions.hash_2n_n_mask(bArr5, i17 * 32, bArr5, i17 * 64, bArr3, 704);
         }
         for (int i18 = 0; i18 < 8; i18++) {
-            hashFunctions.hash_2n_n_mask(bArr5, i18 * 32, bArr5, i18 * 64, bArr3, ViewUtils.EDGE_TO_EDGE_FLAGS);
+            hashFunctions.hash_2n_n_mask(bArr5, i18 * 32, bArr5, i18 * 64, bArr3, 768);
         }
         for (int i19 = 0; i19 < 4; i19++) {
             hashFunctions.hash_2n_n_mask(bArr5, i19 * 32, bArr5, i19 * 64, bArr3, 832);
@@ -130,7 +129,7 @@ class Horst {
         for (int i20 = 0; i20 < 2; i20++) {
             hashFunctions.hash_2n_n_mask(bArr5, i20 * 32, bArr5, i20 * 64, bArr3, 896);
         }
-        hashFunctions.hash_2n_n_mask(bArr, 0, bArr5, 0, bArr3, Currencies.XDR);
+        hashFunctions.hash_2n_n_mask(bArr, 0, bArr5, 0, bArr3, 960);
         return 0;
     }
 }

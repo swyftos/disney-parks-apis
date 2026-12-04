@@ -11,9 +11,8 @@ import androidx.annotation.RestrictTo;
 import androidx.appcompat.R;
 import androidx.core.view.GravityCompat;
 import androidx.core.view.ViewCompat;
-import ch.qos.logback.core.net.SyslogConstants;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP_PREFIX})
 public class AlertDialogLayout extends LinearLayoutCompat {
     public AlertDialogLayout(@Nullable Context context) {
@@ -162,7 +161,7 @@ public class AlertDialogLayout extends LinearLayoutCompat {
         int measuredHeight = getMeasuredHeight();
         int childCount = getChildCount();
         int gravity = getGravity();
-        int i9 = gravity & SyslogConstants.LOG_ALERT;
+        int i9 = gravity & 112;
         int i10 = gravity & GravityCompat.RELATIVE_HORIZONTAL_GRAVITY_MASK;
         if (i9 == 16) {
             paddingTop = getPaddingTop() + (((i4 - i2) - measuredHeight) / 2);

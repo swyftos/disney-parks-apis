@@ -9,7 +9,7 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.flow.FlowCollector;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class ViewExtensionsKt$onEditing$2 extends SuspendLambda implements Function2 {
     private /* synthetic */ Object L$0;
     int label;
@@ -18,19 +18,16 @@ final class ViewExtensionsKt$onEditing$2 extends SuspendLambda implements Functi
         super(2, continuation);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Continuation create(Object obj, Continuation continuation) {
         ViewExtensionsKt$onEditing$2 viewExtensionsKt$onEditing$2 = new ViewExtensionsKt$onEditing$2(continuation);
         viewExtensionsKt$onEditing$2.L$0 = obj;
         return viewExtensionsKt$onEditing$2;
     }
 
-    @Override // kotlin.jvm.functions.Function2
     public final Object invoke(FlowCollector flowCollector, Continuation continuation) {
-        return ((ViewExtensionsKt$onEditing$2) create(flowCollector, continuation)).invokeSuspend(Unit.INSTANCE);
+        return create(flowCollector, continuation).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;

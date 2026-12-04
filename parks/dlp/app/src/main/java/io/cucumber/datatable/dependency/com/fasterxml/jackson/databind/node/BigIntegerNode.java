@@ -7,14 +7,15 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.Serialize
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.math.BigInteger;
+import kotlin.jvm.internal.LongCompanionObject;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class BigIntegerNode extends NumericNode {
     protected final BigInteger _value;
     private static final BigInteger MIN_INTEGER = BigInteger.valueOf(-2147483648L);
     private static final BigInteger MAX_INTEGER = BigInteger.valueOf(2147483647L);
     private static final BigInteger MIN_LONG = BigInteger.valueOf(Long.MIN_VALUE);
-    private static final BigInteger MAX_LONG = BigInteger.valueOf(Long.MAX_VALUE);
+    private static final BigInteger MAX_LONG = BigInteger.valueOf(LongCompanionObject.MAX_VALUE);
 
     @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.JsonNode
     public boolean isBigInteger() {

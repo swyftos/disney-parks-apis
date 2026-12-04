@@ -1,6 +1,6 @@
 package com.amazonaws.http;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class HttpHeader {
     public static final String ACCEPT = "Accept";
     public static final String AUTHORIZATION = "Authorization";

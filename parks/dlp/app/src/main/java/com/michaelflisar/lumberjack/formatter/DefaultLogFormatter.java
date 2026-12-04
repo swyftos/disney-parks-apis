@@ -1,11 +1,10 @@
 package com.michaelflisar.lumberjack.formatter;
 
-import ch.qos.logback.core.joran.action.ActionConst;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashMap;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class DefaultLogFormatter implements ILogFormatter {
     private boolean mEnableBeautifulCollectionPrint;
     private boolean mEnableCollectionPrintNewLines;
@@ -60,7 +59,7 @@ public class DefaultLogFormatter implements ILogFormatter {
     @Override // com.michaelflisar.lumberjack.formatter.ILogFormatter
     public <T> Object format(T t, HashMap<Class, ILogClassFormatter> map, boolean z) {
         if (t == null) {
-            return ActionConst.NULL;
+            return "NULL";
         }
         ILogClassFormatter iLogClassFormatter = (map == null || map.size() == 0) ? null : map.get(t.getClass());
         return iLogClassFormatter == null ? t : iLogClassFormatter.log(t, z);

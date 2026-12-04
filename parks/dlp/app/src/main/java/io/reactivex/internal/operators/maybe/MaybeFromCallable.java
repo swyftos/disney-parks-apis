@@ -1,5 +1,6 @@
 package io.reactivex.internal.operators.maybe;
 
+import android.R;
 import io.reactivex.Maybe;
 import io.reactivex.MaybeObserver;
 import io.reactivex.disposables.Disposable;
@@ -7,9 +8,8 @@ import io.reactivex.disposables.Disposables;
 import io.reactivex.exceptions.Exceptions;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.Callable;
-import p000.WrappingViewGroup;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class MaybeFromCallable<T> extends Maybe<T> implements Callable<T> {
     final Callable callable;
 
@@ -25,14 +25,14 @@ public final class MaybeFromCallable<T> extends Maybe<T> implements Callable<T> 
             return;
         }
         try {
-            WrappingViewGroup wrappingViewGroup = (Object) this.callable.call();
+            R.bool boolVar = (Object) this.callable.call();
             if (disposableEmpty.isDisposed()) {
                 return;
             }
-            if (wrappingViewGroup == null) {
+            if (boolVar == null) {
                 maybeObserver.onComplete();
             } else {
-                maybeObserver.onSuccess(wrappingViewGroup);
+                maybeObserver.onSuccess(boolVar);
             }
         } catch (Throwable th) {
             Exceptions.throwIfFatal(th);

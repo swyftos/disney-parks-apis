@@ -6,7 +6,7 @@ import java.lang.reflect.Array;
 import java.util.Collections;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible
 public final class ArrayBasedEscaperMap {
     private static final char[][] EMPTY_REPLACEMENT_ARRAY = (char[][]) Array.newInstance((Class<?>) Character.TYPE, 0, 0);
@@ -30,8 +30,8 @@ public final class ArrayBasedEscaperMap {
             return EMPTY_REPLACEMENT_ARRAY;
         }
         char[][] cArr = new char[((Character) Collections.max(map.keySet())).charValue() + 1][];
-        for (Character ch2 : map.keySet()) {
-            cArr[ch2.charValue()] = ((String) map.get(ch2)).toCharArray();
+        for (Character ch : map.keySet()) {
+            cArr[ch.charValue()] = ((String) map.get(ch)).toCharArray();
         }
         return cArr;
     }

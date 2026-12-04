@@ -4,11 +4,11 @@ import android.graphics.PointF;
 import android.view.animation.Interpolator;
 import androidx.annotation.FloatRange;
 import androidx.annotation.Nullable;
-import androidx.camera.video.AudioStats;
+import ch.qos.logback.core.CoreConstants;
 import com.airbnb.lottie.LottieComposition;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import com.brentvatne.exoplayer.ReactExoplayerView;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class Keyframe<T> {
     private final LottieComposition composition;
 
@@ -142,7 +142,7 @@ public class Keyframe<T> {
     public float getStartProgress() {
         LottieComposition lottieComposition = this.composition;
         if (lottieComposition == null) {
-            return BitmapDescriptorFactory.HUE_RED;
+            return 0.0f;
         }
         if (this.startProgress == Float.MIN_VALUE) {
             this.startProgress = (this.startFrame - lottieComposition.getStartFrame()) / this.composition.getDurationFrames();
@@ -168,7 +168,7 @@ public class Keyframe<T> {
         return this.interpolator == null && this.xInterpolator == null && this.yInterpolator == null;
     }
 
-    public boolean containsProgress(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d) float f) {
+    public boolean containsProgress(@FloatRange(from = 0.0d, to = ReactExoplayerView.DEFAULT_MAX_HEAP_ALLOCATION_PERCENT) float f) {
         return f >= getStartProgress() && f < getEndProgress();
     }
 
@@ -201,6 +201,6 @@ public class Keyframe<T> {
     }
 
     public String toString() {
-        return "Keyframe{startValue=" + this.startValue + ", endValue=" + this.endValue + ", startFrame=" + this.startFrame + ", endFrame=" + this.endFrame + ", interpolator=" + this.interpolator + '}';
+        return "Keyframe{startValue=" + this.startValue + ", endValue=" + this.endValue + ", startFrame=" + this.startFrame + ", endFrame=" + this.endFrame + ", interpolator=" + this.interpolator + CoreConstants.CURLY_RIGHT;
     }
 }

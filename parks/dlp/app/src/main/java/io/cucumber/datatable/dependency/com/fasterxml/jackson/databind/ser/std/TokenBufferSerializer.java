@@ -13,9 +13,8 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.jsontype.
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.util.TokenBuffer;
 import java.io.IOException;
 import java.lang.reflect.Type;
-import org.apache.commons.codec.language.p167bm.Languages;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @JacksonStdImpl
 public class TokenBufferSerializer extends StdSerializer<TokenBuffer> {
     public TokenBufferSerializer() {
@@ -36,7 +35,7 @@ public class TokenBufferSerializer extends StdSerializer<TokenBuffer> {
 
     @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.ser.std.StdSerializer, io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.jsonschema.SchemaAware
     public JsonNode getSchema(SerializerProvider serializerProvider, Type type) {
-        return createSchemaNode(Languages.ANY, true);
+        return createSchemaNode("any", true);
     }
 
     @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.ser.std.StdSerializer, io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.JsonSerializer, io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.jsonFormatVisitors.JsonFormatVisitable

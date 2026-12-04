@@ -1,10 +1,8 @@
 package com.google.android.material.color.utilities;
 
 import androidx.annotation.RestrictTo;
-import androidx.camera.video.AudioStats;
-import com.contentsquare.android.api.Currencies;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class MathUtils {
     public static double clampDouble(double d, double d2, double d3) {
@@ -27,19 +25,19 @@ public class MathUtils {
 
     public static double sanitizeDegreesDouble(double d) {
         double d2 = d % 360.0d;
-        return d2 < AudioStats.AUDIO_AMPLITUDE_NONE ? d2 + 360.0d : d2;
+        return d2 < 0.0d ? d2 + 360.0d : d2;
     }
 
     public static int signum(double d) {
-        if (d < AudioStats.AUDIO_AMPLITUDE_NONE) {
+        if (d < 0.0d) {
             return -1;
         }
-        return d == AudioStats.AUDIO_AMPLITUDE_NONE ? 0 : 1;
+        return d == 0.0d ? 0 : 1;
     }
 
     public static int sanitizeDegreesInt(int i) {
-        int i2 = i % Currencies.IDR;
-        return i2 < 0 ? i2 + Currencies.IDR : i2;
+        int i2 = i % 360;
+        return i2 < 0 ? i2 + 360 : i2;
     }
 
     public static double rotationDirection(double d, double d2) {

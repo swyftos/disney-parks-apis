@@ -6,25 +6,25 @@ import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "FrameMetadataParcelCreator")
 @SafeParcelable.Reserved({1})
 public final class zzan extends AbstractSafeParcelable {
     public static final Parcelable.Creator<zzan> CREATOR = new zzao();
 
-    @SafeParcelable.Field(m1451id = 2)
+    @SafeParcelable.Field(id = 2)
     public int zza;
 
-    @SafeParcelable.Field(m1451id = 3)
+    @SafeParcelable.Field(id = 3)
     public int zzb;
 
-    @SafeParcelable.Field(m1451id = 4)
+    @SafeParcelable.Field(id = 4)
     public int zzc;
 
-    @SafeParcelable.Field(m1451id = 5)
+    @SafeParcelable.Field(id = 5)
     public long zzd;
 
-    @SafeParcelable.Field(m1451id = 6)
+    @SafeParcelable.Field(id = 6)
     public int zze;
 
     public zzan() {
@@ -42,7 +42,7 @@ public final class zzan extends AbstractSafeParcelable {
     }
 
     @SafeParcelable.Constructor
-    public zzan(@SafeParcelable.Param(m1452id = 2) int i, @SafeParcelable.Param(m1452id = 3) int i2, @SafeParcelable.Param(m1452id = 4) int i3, @SafeParcelable.Param(m1452id = 5) long j, @SafeParcelable.Param(m1452id = 6) int i4) {
+    public zzan(@SafeParcelable.Param(id = 2) int i, @SafeParcelable.Param(id = 3) int i2, @SafeParcelable.Param(id = 4) int i3, @SafeParcelable.Param(id = 5) long j, @SafeParcelable.Param(id = 6) int i4) {
         this.zza = i;
         this.zzb = i2;
         this.zzc = i3;

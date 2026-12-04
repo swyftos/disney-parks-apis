@@ -80,9 +80,10 @@ import io.reactivex.schedulers.Schedulers;
 import java.util.concurrent.Callable;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
+import kotlin.jvm.internal.IntCompanionObject;
 import org.reactivestreams.Publisher;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class Completable implements CompletableSource {
     protected abstract void subscribeActual(CompletableObserver completableObserver);
 
@@ -288,7 +289,7 @@ public abstract class Completable implements CompletableSource {
     @BackpressureSupport(BackpressureKind.UNBOUNDED_IN)
     @CheckReturnValue
     public static Completable merge(Publisher<? extends CompletableSource> publisher) {
-        return merge0(publisher, Integer.MAX_VALUE, false);
+        return merge0(publisher, IntCompanionObject.MAX_VALUE, false);
     }
 
     @SchedulerSupport("none")
@@ -324,7 +325,7 @@ public abstract class Completable implements CompletableSource {
     @BackpressureSupport(BackpressureKind.UNBOUNDED_IN)
     @CheckReturnValue
     public static Completable mergeDelayError(Publisher<? extends CompletableSource> publisher) {
-        return merge0(publisher, Integer.MAX_VALUE, true);
+        return merge0(publisher, IntCompanionObject.MAX_VALUE, true);
     }
 
     @SchedulerSupport("none")
@@ -438,8 +439,7 @@ public abstract class Completable implements CompletableSource {
 
     @SchedulerSupport("none")
     @CheckReturnValue
-    /* JADX INFO: renamed from: as */
-    public final <R> R m1820as(@NonNull CompletableConverter<? extends R> completableConverter) {
+    public final <R> R as(@NonNull CompletableConverter<? extends R> completableConverter) {
         return (R) ((CompletableConverter) ObjectHelper.requireNonNull(completableConverter, "converter is null")).apply(this);
     }
 
@@ -867,8 +867,7 @@ public abstract class Completable implements CompletableSource {
 
     @SchedulerSupport("none")
     @CheckReturnValue
-    /* JADX INFO: renamed from: to */
-    public final <U> U m1821to(Function<? super Completable, U> function) {
+    public final <U> U to(Function<? super Completable, U> function) {
         try {
             return (U) ((Function) ObjectHelper.requireNonNull(function, "converter is null")).apply(this);
         } catch (Throwable th) {

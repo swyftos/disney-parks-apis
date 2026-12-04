@@ -1,10 +1,9 @@
 package ch.qos.logback.core.util;
 
+import com.contentsquare.android.api.Currencies;
 import java.text.DateFormatSymbols;
-import org.bouncycastle.asn1.eac.EACTags;
-import org.bouncycastle.bcpg.PublicKeyAlgorithmTags;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class CharSequenceToRegexMapper {
     DateFormatSymbols symbols = DateFormatSymbols.getInstance();
 
@@ -56,7 +55,7 @@ class CharSequenceToRegexMapper {
     String toRegex(CharSequenceState charSequenceState) {
         StringBuilder sb;
         int i = charSequenceState.occurrences;
-        char c = charSequenceState.f200c;
+        char c = charSequenceState.c;
         if (c != 'y') {
             if (c == 'z') {
                 return ".*";
@@ -69,22 +68,22 @@ class CharSequenceToRegexMapper {
                     throw new IllegalStateException("Too many single quotes");
                 case '.':
                     return "\\.";
-                case EACTags.DEPRECATED /* 75 */:
+                case 'K':
                 case 'S':
                 case 'W':
                 case 'd':
                 case 'h':
-                case PublicKeyAlgorithmTags.EXPERIMENTAL_8 /* 107 */:
+                case 'k':
                 case 'm':
                 case 's':
                 case 'w':
                     break;
-                case EACTags.INTEGRATED_CIRCUIT_MANUFACTURER_ID /* 77 */:
+                case 'M':
                     if (i <= 2) {
                         return number(i);
                     }
                     return i == 3 ? getRegexForShortMonths() : getRegexForLongMonths();
-                case 'Z':
+                case Currencies.SBD /* 90 */:
                     return "(\\+|-)\\d{4}";
                 case '\\':
                     throw new IllegalStateException("Forward slashes are not allowed");
@@ -92,11 +91,11 @@ class CharSequenceToRegexMapper {
                     return getRegexForAmPms();
                 default:
                     switch (c) {
-                        case 'D':
+                        case Currencies.BOB /* 68 */:
                         case 'F':
                         case 'H':
                             break;
-                        case EACTags.DISPLAY_IMAGE /* 69 */:
+                        case 'E':
                             return i >= 4 ? getRegexForLongDaysOfTheWeek() : getRegexForShortDaysOfTheWeek();
                         case 'G':
                             return ".*";

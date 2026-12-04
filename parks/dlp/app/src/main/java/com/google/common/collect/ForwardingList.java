@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.ListIterator;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible
 public abstract class ForwardingList<E> extends ForwardingCollection<E> implements List<E> {
     /* JADX INFO: Access modifiers changed from: protected */

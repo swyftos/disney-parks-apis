@@ -1,6 +1,6 @@
 package cucumber.api.event;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class TestRunFinished extends TimeStampedEvent {
     @Override // cucumber.api.event.TimeStampedEvent, cucumber.api.event.Event
     public /* bridge */ /* synthetic */ Long getTimeStamp() {

@@ -104,9 +104,10 @@ import java.util.NoSuchElementException;
 import java.util.concurrent.Callable;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
+import kotlin.jvm.internal.IntCompanionObject;
 import org.reactivestreams.Publisher;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class Single<T> implements SingleSource<T> {
     protected abstract void subscribeActual(@NonNull SingleObserver<? super T> singleObserver);
 
@@ -332,7 +333,7 @@ public abstract class Single<T> implements SingleSource<T> {
     @NonNull
     public static <T> Flowable<T> merge(Publisher<? extends SingleSource<? extends T>> publisher) {
         ObjectHelper.requireNonNull(publisher, "sources is null");
-        return RxJavaPlugins.onAssembly(new FlowableFlatMapPublisher(publisher, SingleInternalHelper.toFlowable(), false, Integer.MAX_VALUE, Flowable.bufferSize()));
+        return RxJavaPlugins.onAssembly(new FlowableFlatMapPublisher(publisher, SingleInternalHelper.toFlowable(), false, IntCompanionObject.MAX_VALUE, Flowable.bufferSize()));
     }
 
     @SchedulerSupport("none")
@@ -390,7 +391,7 @@ public abstract class Single<T> implements SingleSource<T> {
     @NonNull
     public static <T> Flowable<T> mergeDelayError(Publisher<? extends SingleSource<? extends T>> publisher) {
         ObjectHelper.requireNonNull(publisher, "sources is null");
-        return RxJavaPlugins.onAssembly(new FlowableFlatMapPublisher(publisher, SingleInternalHelper.toFlowable(), true, Integer.MAX_VALUE, Flowable.bufferSize()));
+        return RxJavaPlugins.onAssembly(new FlowableFlatMapPublisher(publisher, SingleInternalHelper.toFlowable(), true, IntCompanionObject.MAX_VALUE, Flowable.bufferSize()));
     }
 
     @SchedulerSupport("none")
@@ -625,8 +626,7 @@ public abstract class Single<T> implements SingleSource<T> {
 
     @SchedulerSupport("none")
     @CheckReturnValue
-    /* JADX INFO: renamed from: as */
-    public final <R> R m1828as(@NonNull SingleConverter<T, ? extends R> singleConverter) {
+    public final <R> R as(@NonNull SingleConverter<T, ? extends R> singleConverter) {
         return (R) ((SingleConverter) ObjectHelper.requireNonNull(singleConverter, "converter is null")).apply(this);
     }
 
@@ -1172,8 +1172,7 @@ public abstract class Single<T> implements SingleSource<T> {
 
     @SchedulerSupport("none")
     @CheckReturnValue
-    /* JADX INFO: renamed from: to */
-    public final <R> R m1829to(Function<? super Single<T>, R> function) {
+    public final <R> R to(Function<? super Single<T>, R> function) {
         try {
             return (R) ((Function) ObjectHelper.requireNonNull(function, "convert is null")).apply(this);
         } catch (Throwable th) {

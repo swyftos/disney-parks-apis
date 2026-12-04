@@ -1,11 +1,10 @@
 package com.google.maps.android;
 
-import androidx.camera.video.AudioStats;
 import com.google.android.gms.maps.model.LatLng;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class SphericalUtil {
     public static double computeHeading(LatLng latLng, LatLng latLng2) {
         double radians = Math.toRadians(latLng.latitude);
@@ -38,7 +37,7 @@ public class SphericalUtil {
         double d4 = dCos * dCos;
         double d5 = dSin * dSin;
         double d6 = ((d5 * d4) + (d4 * d4)) - ((d4 * dSin3) * dSin3);
-        if (d6 < AudioStats.AUDIO_AMPLITUDE_NONE) {
+        if (d6 < 0.0d) {
             return null;
         }
         double d7 = dSin * dSin3;
@@ -92,10 +91,9 @@ public class SphericalUtil {
     }
 
     public static double computeLength(List<LatLng> list) {
-        int size = list.size();
-        double dDistanceRadians = AudioStats.AUDIO_AMPLITUDE_NONE;
-        if (size < 2) {
-            return AudioStats.AUDIO_AMPLITUDE_NONE;
+        double dDistanceRadians = 0.0d;
+        if (list.size() < 2) {
+            return 0.0d;
         }
         LatLng latLng = null;
         for (LatLng latLng2 : list) {
@@ -117,9 +115,9 @@ public class SphericalUtil {
 
     static double computeSignedArea(List list, double d) {
         int size = list.size();
-        double dPolarTriangleArea = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double dPolarTriangleArea = 0.0d;
         if (size < 3) {
-            return AudioStats.AUDIO_AMPLITUDE_NONE;
+            return 0.0d;
         }
         LatLng latLng = (LatLng) list.get(size - 1);
         double dTan = Math.tan((1.5707963267948966d - Math.toRadians(latLng.latitude)) / 2.0d);

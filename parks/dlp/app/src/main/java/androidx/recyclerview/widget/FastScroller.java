@@ -9,10 +9,8 @@ import android.graphics.drawable.Drawable;
 import android.graphics.drawable.StateListDrawable;
 import android.view.MotionEvent;
 import androidx.core.view.ViewCompat;
-import com.google.android.gms.common.ConnectionResult;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class FastScroller extends RecyclerView.ItemDecoration implements RecyclerView.OnItemTouchListener {
     int mAnimationState;
     private final Runnable mHideRunnable;
@@ -51,7 +49,7 @@ class FastScroller extends RecyclerView.ItemDecoration implements RecyclerView.O
     }
 
     FastScroller(RecyclerView recyclerView, StateListDrawable stateListDrawable, Drawable drawable, StateListDrawable stateListDrawable2, Drawable drawable2, int i, int i2, int i3) {
-        ValueAnimator valueAnimatorOfFloat = ValueAnimator.ofFloat(BitmapDescriptorFactory.HUE_RED, 1.0f);
+        ValueAnimator valueAnimatorOfFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
         this.mShowHideAnimator = valueAnimatorOfFloat;
         this.mAnimationState = 0;
         this.mHideRunnable = new Runnable() { // from class: androidx.recyclerview.widget.FastScroller.1
@@ -128,7 +126,7 @@ class FastScroller extends RecyclerView.ItemDecoration implements RecyclerView.O
             this.mVerticalThumbDrawable.setState(EMPTY_STATE_SET);
             resetHideDelay(1200);
         } else if (i == 1) {
-            resetHideDelay(ConnectionResult.DRIVE_EXTERNAL_STORAGE_REQUIRED);
+            resetHideDelay(1500);
         }
         this.mState = i;
     }
@@ -163,7 +161,7 @@ class FastScroller extends RecyclerView.ItemDecoration implements RecyclerView.O
         }
         this.mAnimationState = 3;
         ValueAnimator valueAnimator = this.mShowHideAnimator;
-        valueAnimator.setFloatValues(((Float) valueAnimator.getAnimatedValue()).floatValue(), BitmapDescriptorFactory.HUE_RED);
+        valueAnimator.setFloatValues(((Float) valueAnimator.getAnimatedValue()).floatValue(), 0.0f);
         this.mShowHideAnimator.setDuration(i);
         this.mShowHideAnimator.start();
     }
@@ -211,9 +209,9 @@ class FastScroller extends RecyclerView.ItemDecoration implements RecyclerView.O
             canvas.translate(-this.mVerticalThumbWidth, -i6);
             return;
         }
-        canvas.translate(i3, BitmapDescriptorFactory.HUE_RED);
+        canvas.translate(i3, 0.0f);
         this.mVerticalTrackDrawable.draw(canvas);
-        canvas.translate(BitmapDescriptorFactory.HUE_RED, i6);
+        canvas.translate(0.0f, i6);
         this.mVerticalThumbDrawable.draw(canvas);
         canvas.translate(-i3, -i6);
     }
@@ -227,9 +225,9 @@ class FastScroller extends RecyclerView.ItemDecoration implements RecyclerView.O
         int i6 = i4 - (i5 / 2);
         this.mHorizontalThumbDrawable.setBounds(0, 0, i5, i2);
         this.mHorizontalTrackDrawable.setBounds(0, 0, this.mRecyclerViewWidth, this.mHorizontalTrackHeight);
-        canvas.translate(BitmapDescriptorFactory.HUE_RED, i3);
+        canvas.translate(0.0f, i3);
         this.mHorizontalTrackDrawable.draw(canvas);
-        canvas.translate(i6, BitmapDescriptorFactory.HUE_RED);
+        canvas.translate(i6, 0.0f);
         this.mHorizontalThumbDrawable.draw(canvas);
         canvas.translate(-i6, -i3);
     }
@@ -314,8 +312,8 @@ class FastScroller extends RecyclerView.ItemDecoration implements RecyclerView.O
             return;
         }
         if (motionEvent.getAction() == 1 && this.mState == 2) {
-            this.mVerticalDragY = BitmapDescriptorFactory.HUE_RED;
-            this.mHorizontalDragX = BitmapDescriptorFactory.HUE_RED;
+            this.mVerticalDragY = 0.0f;
+            this.mHorizontalDragX = 0.0f;
             setState(1);
             this.mDragState = 0;
             return;
@@ -421,7 +419,7 @@ class FastScroller extends RecyclerView.ItemDecoration implements RecyclerView.O
                 this.mCanceled = false;
                 return;
             }
-            if (((Float) FastScroller.this.mShowHideAnimator.getAnimatedValue()).floatValue() == BitmapDescriptorFactory.HUE_RED) {
+            if (((Float) FastScroller.this.mShowHideAnimator.getAnimatedValue()).floatValue() == 0.0f) {
                 FastScroller fastScroller = FastScroller.this;
                 fastScroller.mAnimationState = 0;
                 fastScroller.setState(0);

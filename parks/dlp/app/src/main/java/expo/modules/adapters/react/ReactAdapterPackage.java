@@ -10,7 +10,7 @@ import expo.modules.core.interfaces.InternalModule;
 import java.util.Arrays;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class ReactAdapterPackage extends BasePackage {
     @Override // expo.modules.core.BasePackage, expo.modules.core.interfaces.Package
     public List<InternalModule> createInternalModules(Context context) {

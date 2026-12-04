@@ -14,7 +14,6 @@ import android.system.Os;
 import android.system.OsConstants;
 import android.system.StructStat;
 import androidx.core.content.ContextCompat;
-import androidx.test.services.storage.TestStorageConstants;
 import com.facebook.common.util.UriUtil;
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -22,7 +21,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.concurrent.Callable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class zzi {
     public static final /* synthetic */ int zza = 0;
     private static final String[] zzb = {"com.android.", "com.google.", "com.chrome.", "com.nest.", "com.waymo.", "com.waze"};
@@ -31,7 +30,7 @@ public final class zzi {
 
     static {
         String str = Build.HARDWARE;
-        zzc = new String[]{"media", (str.equals("goldfish") || str.equals("ranchu")) ? TestStorageConstants.TEST_RUNFILES_PROVIDER_AUTHORITY : ""};
+        zzc = new String[]{"media", (str.equals("goldfish") || str.equals("ranchu")) ? "androidx.test.services.storage.runfiles" : ""};
         zzd = new String[]{"", "", "com.google.android.apps.docs.storage.legacy"};
     }
 
@@ -43,7 +42,7 @@ public final class zzi {
         if (UriUtil.QUALIFIED_RESOURCE_SCHEME.equals(scheme)) {
             return contentResolver.openAssetFileDescriptor(uriZzc, "r");
         }
-        if ("content".equals(scheme)) {
+        if (UriUtil.LOCAL_CONTENT_SCHEME.equals(scheme)) {
             if (!zzj(context, uriZzc, 1, zzhVar)) {
                 throw new FileNotFoundException("Can't open content uri.");
             }
@@ -77,7 +76,7 @@ public final class zzi {
         if (UriUtil.QUALIFIED_RESOURCE_SCHEME.equals(scheme)) {
             return contentResolver.openInputStream(uriZzc);
         }
-        if ("content".equals(scheme)) {
+        if (UriUtil.LOCAL_CONTENT_SCHEME.equals(scheme)) {
             if (!zzj(context, uriZzc, 1, zzhVar)) {
                 throw new FileNotFoundException("Can't open content uri.");
             }
@@ -175,7 +174,7 @@ public final class zzi {
                         @Override // java.util.concurrent.Callable
                         public final Object call() {
                             int i = zzi.zza;
-                            return ContextCompat.getExternalFilesDirs(context, null);
+                            return ContextCompat.getExternalFilesDirs(context, (String) null);
                         }
                     });
                     int length = fileArrZzk.length;

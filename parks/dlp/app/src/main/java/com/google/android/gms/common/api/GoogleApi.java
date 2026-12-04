@@ -41,7 +41,7 @@ import com.google.errorprone.annotations.ResultIgnorabilityUnspecified;
 import java.util.Collections;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class GoogleApi<O extends Api.ApiOptions> implements HasApiKey<O> {
 
     @NonNull
@@ -78,6 +78,7 @@ public abstract class GoogleApi<O extends Api.ApiOptions> implements HasApiKey<O
             public Builder() {
             }
 
+            /* JADX WARN: Multi-variable type inference failed */
             @NonNull
             @KeepForSdk
             public Settings build() {

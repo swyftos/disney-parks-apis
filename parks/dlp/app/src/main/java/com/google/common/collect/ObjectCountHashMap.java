@@ -1,12 +1,10 @@
 package com.google.common.collect;
 
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.common.base.Objects;
 import com.google.common.base.Preconditions;
 import java.util.Arrays;
-import org.bouncycastle.asn1.cmc.BodyPartID;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class ObjectCountHashMap {
     transient long[] entries;
     transient Object[] keys;
@@ -26,7 +24,7 @@ class ObjectCountHashMap {
     }
 
     private static long swapNext(long j, int i) {
-        return (j & (-4294967296L)) | (BodyPartID.bodyIdMax & ((long) i));
+        return (j & (-4294967296L)) | (4294967295L & ((long) i));
     }
 
     int nextIndexAfterRemove(int i, int i2) {
@@ -64,7 +62,7 @@ class ObjectCountHashMap {
 
     void init(int i, float f) {
         Preconditions.checkArgument(i >= 0, "Initial capacity must be non-negative");
-        Preconditions.checkArgument(f > BitmapDescriptorFactory.HUE_RED, "Illegal load factor");
+        Preconditions.checkArgument(f > 0.0f, "Illegal load factor");
         int iClosedTableSize = Hashing.closedTableSize(i, f);
         this.table = newTable(iClosedTableSize);
         this.loadFactor = f;
@@ -210,7 +208,7 @@ class ObjectCountHashMap {
     }
 
     void insertEntry(int i, Object obj, int i2, int i3) {
-        this.entries[i] = (((long) i3) << 32) | BodyPartID.bodyIdMax;
+        this.entries[i] = (((long) i3) << 32) | 4294967295L;
         this.keys[i] = obj;
         this.values[i] = i2;
     }
@@ -254,7 +252,7 @@ class ObjectCountHashMap {
             int i4 = hash & length;
             int i5 = iArrNewTable[i4];
             iArrNewTable[i4] = i3;
-            jArr[i3] = (((long) hash) << 32) | (((long) i5) & BodyPartID.bodyIdMax);
+            jArr[i3] = (((long) hash) << 32) | (((long) i5) & 4294967295L);
         }
         this.threshold = i2;
         this.table = iArrNewTable;

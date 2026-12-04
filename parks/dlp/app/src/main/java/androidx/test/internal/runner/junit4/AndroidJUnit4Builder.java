@@ -7,7 +7,7 @@ import org.junit.Test;
 import org.junit.internal.builders.JUnit4Builder;
 import org.junit.runner.Runner;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class AndroidJUnit4Builder extends JUnit4Builder {
     private final AndroidRunnerParams androidRunnerParams;
     private final boolean scanningPath;
@@ -22,7 +22,6 @@ public class AndroidJUnit4Builder extends JUnit4Builder {
         this(androidRunnerParams, false);
     }
 
-    @Override // org.junit.internal.builders.JUnit4Builder, org.junit.runners.model.RunnerBuilder
     public Runner runnerForClass(Class<?> cls) throws Throwable {
         try {
             if (!this.scanningPath || hasTestMethods(cls)) {

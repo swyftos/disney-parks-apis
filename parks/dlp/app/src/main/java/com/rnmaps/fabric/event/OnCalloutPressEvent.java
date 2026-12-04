@@ -3,7 +3,7 @@ package com.rnmaps.fabric.event;
 import com.facebook.react.bridge.WritableMap;
 import com.facebook.react.uimanager.events.Event;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class OnCalloutPressEvent extends Event<OnCalloutPressEvent> {
     public static final String EVENT_NAME = "topCalloutPress";
     private final WritableMap payload;
@@ -13,12 +13,10 @@ public class OnCalloutPressEvent extends Event<OnCalloutPressEvent> {
         this.payload = writableMap;
     }
 
-    @Override // com.facebook.react.uimanager.events.Event
     public String getEventName() {
         return EVENT_NAME;
     }
 
-    @Override // com.facebook.react.uimanager.events.Event
     public WritableMap getEventData() {
         return this.payload;
     }

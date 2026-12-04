@@ -6,7 +6,7 @@ import androidx.annotation.NonNull;
 import com.urbanairship.UALog;
 import com.urbanairship.UAirship;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class WalletAction extends OpenExternalUrlAction {
 
     @NonNull
@@ -18,7 +18,7 @@ public class WalletAction extends OpenExternalUrlAction {
     @Override // com.urbanairship.actions.OpenExternalUrlAction, com.urbanairship.actions.Action
     @NonNull
     public ActionResult perform(@NonNull ActionArguments actionArguments) {
-        UALog.m1748i("Processing Wallet adaptive link.", new Object[0]);
+        UALog.i("Processing Wallet adaptive link.", new Object[0]);
         Intent intent = new Intent(UAirship.getApplicationContext(), (Class<?>) WalletLoadingActivity.class);
         intent.addFlags(268435456);
         intent.setData(Uri.parse(actionArguments.getValue().getString()));

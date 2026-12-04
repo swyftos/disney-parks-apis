@@ -1,16 +1,15 @@
 package com.dylanvann.fastimage;
 
 import android.app.Activity;
-import com.ReactNativeBlobUtil.ReactNativeBlobUtilConst;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.RequestManager;
-import com.bumptech.glide.request.BaseRequestOptions;
+import com.bumptech.glide.load.model.GlideUrl;
 import com.facebook.react.bridge.Promise;
 import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.bridge.ReadableArray;
 import com.facebook.react.bridge.ReadableMap;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 class FastImageViewModuleImplementation {
     ReactApplicationContext reactContext;
 
@@ -30,11 +29,11 @@ class FastImageViewModuleImplementation {
         currentActivity.runOnUiThread(new Runnable() { // from class: com.dylanvann.fastimage.FastImageViewModuleImplementation.1
             @Override // java.lang.Runnable
             public void run() {
-                Object uri;
+                GlideUrl uri;
                 for (int i = 0; i < readableArray.size(); i++) {
                     ReadableMap map = readableArray.getMap(i);
                     FastImageSource imageSource = FastImageViewConverter.getImageSource(currentActivity, map);
-                    if (map == null || !map.hasKey(ReactNativeBlobUtilConst.DATA_ENCODE_URI) || map.getString(ReactNativeBlobUtilConst.DATA_ENCODE_URI).isEmpty()) {
+                    if (map == null || !map.hasKey("uri") || map.getString("uri").isEmpty()) {
                         System.out.println("Source is null or URI is empty");
                     } else {
                         RequestManager requestManagerWith = Glide.with(currentActivity.getApplicationContext());
@@ -43,7 +42,7 @@ class FastImageViewModuleImplementation {
                         } else {
                             uri = imageSource.isResource() ? imageSource.getUri() : imageSource.getGlideUrl();
                         }
-                        requestManagerWith.mo2961load(uri).apply((BaseRequestOptions<?>) FastImageViewConverter.getOptions(currentActivity, imageSource, map)).preload();
+                        requestManagerWith.load(uri).apply(FastImageViewConverter.getOptions(currentActivity, imageSource, map)).preload();
                     }
                 }
             }

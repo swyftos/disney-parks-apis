@@ -22,11 +22,8 @@ import androidx.annotation.RestrictTo;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.ColorUtils;
 import androidx.core.graphics.drawable.DrawableCompat;
-import androidx.core.view.GravityCompat;
 import androidx.core.view.OneShotPreDrawListener;
 import androidx.core.view.ViewCompat;
-import androidx.media3.extractor.p007ts.TsExtractor;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.urbanairship.Fonts;
 import com.urbanairship.UALog;
 import com.urbanairship.automation.R;
@@ -47,15 +44,15 @@ import kotlin.jvm.internal.SourceDebugExtension;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000n\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0007\n\u0002\b\u0005\bÀ\u0002\u0018\u00002\u00020\u0001:\u0002-.B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J'\u0010\u000b\u001a\u00020\n2\u0006\u0010\u0005\u001a\u00020\u00042\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\t\u001a\u00020\bH\u0002¢\u0006\u0004\b\u000b\u0010\fJ)\u0010\u0013\u001a\u0004\u0018\u00010\u00122\u0006\u0010\u000e\u001a\u00020\r2\u000e\u0010\u0011\u001a\n\u0012\u0004\u0012\u00020\u0010\u0018\u00010\u000fH\u0002¢\u0006\u0004\b\u0013\u0010\u0014J-\u0010\u001b\u001a\u00020\n2\u0006\u0010\u0016\u001a\u00020\u00152\u0006\u0010\u0018\u001a\u00020\u00172\u0006\u0010\u0019\u001a\u00020\b2\u0006\u0010\u001a\u001a\u00020\b¢\u0006\u0004\b\u001b\u0010\u001cJ%\u0010\u001b\u001a\u00020\n2\u0006\u0010\u0016\u001a\u00020\u00152\u0006\u0010\u0018\u001a\u00020\u00172\u0006\u0010\u0019\u001a\u00020\b¢\u0006\u0004\b\u001b\u0010\u001dJ\u001d\u0010\u001e\u001a\u00020\n2\u0006\u0010\u0005\u001a\u00020\u00042\u0006\u0010\u0007\u001a\u00020\u0006¢\u0006\u0004\b\u001e\u0010\u001fJ\u001d\u0010\u000b\u001a\u00020\n2\u0006\u0010\u0005\u001a\u00020\u00042\u0006\u0010\u0007\u001a\u00020\u0006¢\u0006\u0004\b\u000b\u0010\u001fJ)\u0010&\u001a\u00020\n2\u0006\u0010!\u001a\u00020 2\u0006\u0010#\u001a\u00020\"2\b\u0010%\u001a\u0004\u0018\u00010$H\u0007¢\u0006\u0004\b&\u0010'J\u0017\u0010+\u001a\u00020*2\u0006\u0010)\u001a\u00020(H\u0007¢\u0006\u0004\b+\u0010,¨\u0006/"}, m1836d2 = {"Lcom/urbanairship/iam/view/InAppViewUtils;", "", "<init>", "()V", "Landroid/widget/TextView;", "textView", "Lcom/urbanairship/iam/info/InAppMessageTextInfo;", "textInfo", "", "centerGravity", "", "applyTextInfo", "(Landroid/widget/TextView;Lcom/urbanairship/iam/info/InAppMessageTextInfo;I)V", "Landroid/content/Context;", "context", "", "", "fontFamilies", "Landroid/graphics/Typeface;", "getTypeFace", "(Landroid/content/Context;Ljava/util/List;)Landroid/graphics/Typeface;", "Landroid/widget/Button;", "button", "Lcom/urbanairship/iam/info/InAppMessageButtonInfo;", "buttonInfo", "borderRadiusFlag", "strokeWidthInDps", "applyButtonInfo", "(Landroid/widget/Button;Lcom/urbanairship/iam/info/InAppMessageButtonInfo;II)V", "(Landroid/widget/Button;Lcom/urbanairship/iam/info/InAppMessageButtonInfo;I)V", "applyButtonTextInfo", "(Landroid/widget/TextView;Lcom/urbanairship/iam/info/InAppMessageTextInfo;)V", "Lcom/urbanairship/iam/view/MediaView;", "mediaView", "Lcom/urbanairship/iam/info/InAppMessageMediaInfo;", "mediaInfo", "Lcom/urbanairship/iam/assets/AirshipCachedAssets;", "assets", "loadMediaInfo", "(Lcom/urbanairship/iam/view/MediaView;Lcom/urbanairship/iam/info/InAppMessageMediaInfo;Lcom/urbanairship/iam/assets/AirshipCachedAssets;)V", "Landroid/view/ViewGroup;", "group", "", "getLargestChildZValue", "(Landroid/view/ViewGroup;)F", "CenteredImageSpan", "RemoveUnderlineSpan", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u0000n\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0007\n\u0002\b\u0005\bÀ\u0002\u0018\u00002\u00020\u0001:\u0002-.B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J'\u0010\u000b\u001a\u00020\n2\u0006\u0010\u0005\u001a\u00020\u00042\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\t\u001a\u00020\bH\u0002¢\u0006\u0004\b\u000b\u0010\fJ)\u0010\u0013\u001a\u0004\u0018\u00010\u00122\u0006\u0010\u000e\u001a\u00020\r2\u000e\u0010\u0011\u001a\n\u0012\u0004\u0012\u00020\u0010\u0018\u00010\u000fH\u0002¢\u0006\u0004\b\u0013\u0010\u0014J-\u0010\u001b\u001a\u00020\n2\u0006\u0010\u0016\u001a\u00020\u00152\u0006\u0010\u0018\u001a\u00020\u00172\u0006\u0010\u0019\u001a\u00020\b2\u0006\u0010\u001a\u001a\u00020\b¢\u0006\u0004\b\u001b\u0010\u001cJ%\u0010\u001b\u001a\u00020\n2\u0006\u0010\u0016\u001a\u00020\u00152\u0006\u0010\u0018\u001a\u00020\u00172\u0006\u0010\u0019\u001a\u00020\b¢\u0006\u0004\b\u001b\u0010\u001dJ\u001d\u0010\u001e\u001a\u00020\n2\u0006\u0010\u0005\u001a\u00020\u00042\u0006\u0010\u0007\u001a\u00020\u0006¢\u0006\u0004\b\u001e\u0010\u001fJ\u001d\u0010\u000b\u001a\u00020\n2\u0006\u0010\u0005\u001a\u00020\u00042\u0006\u0010\u0007\u001a\u00020\u0006¢\u0006\u0004\b\u000b\u0010\u001fJ)\u0010&\u001a\u00020\n2\u0006\u0010!\u001a\u00020 2\u0006\u0010#\u001a\u00020\"2\b\u0010%\u001a\u0004\u0018\u00010$H\u0007¢\u0006\u0004\b&\u0010'J\u0017\u0010+\u001a\u00020*2\u0006\u0010)\u001a\u00020(H\u0007¢\u0006\u0004\b+\u0010,¨\u0006/"}, d2 = {"Lcom/urbanairship/iam/view/InAppViewUtils;", "", "<init>", "()V", "Landroid/widget/TextView;", "textView", "Lcom/urbanairship/iam/info/InAppMessageTextInfo;", "textInfo", "", "centerGravity", "", "applyTextInfo", "(Landroid/widget/TextView;Lcom/urbanairship/iam/info/InAppMessageTextInfo;I)V", "Landroid/content/Context;", "context", "", "", "fontFamilies", "Landroid/graphics/Typeface;", "getTypeFace", "(Landroid/content/Context;Ljava/util/List;)Landroid/graphics/Typeface;", "Landroid/widget/Button;", "button", "Lcom/urbanairship/iam/info/InAppMessageButtonInfo;", "buttonInfo", "borderRadiusFlag", "strokeWidthInDps", "applyButtonInfo", "(Landroid/widget/Button;Lcom/urbanairship/iam/info/InAppMessageButtonInfo;II)V", "(Landroid/widget/Button;Lcom/urbanairship/iam/info/InAppMessageButtonInfo;I)V", "applyButtonTextInfo", "(Landroid/widget/TextView;Lcom/urbanairship/iam/info/InAppMessageTextInfo;)V", "Lcom/urbanairship/iam/view/MediaView;", "mediaView", "Lcom/urbanairship/iam/info/InAppMessageMediaInfo;", "mediaInfo", "Lcom/urbanairship/iam/assets/AirshipCachedAssets;", "assets", "loadMediaInfo", "(Lcom/urbanairship/iam/view/MediaView;Lcom/urbanairship/iam/info/InAppMessageMediaInfo;Lcom/urbanairship/iam/assets/AirshipCachedAssets;)V", "Landroid/view/ViewGroup;", "group", "", "getLargestChildZValue", "(Landroid/view/ViewGroup;)F", "CenteredImageSpan", "RemoveUnderlineSpan", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nInAppViewUtils.kt\nKotlin\n*S Kotlin\n*F\n+ 1 InAppViewUtils.kt\ncom/urbanairship/iam/view/InAppViewUtils\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 3 View.kt\nandroidx/core/view/ViewKt\n*L\n1#1,312:1\n1#2:313\n81#3:314\n*S KotlinDebug\n*F\n+ 1 InAppViewUtils.kt\ncom/urbanairship/iam/view/InAppViewUtils\n*L\n221#1:314\n*E\n"})
 public final class InAppViewUtils {
 
     @NotNull
     public static final InAppViewUtils INSTANCE = new InAppViewUtils();
 
-    @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
     public /* synthetic */ class WhenMappings {
         public static final /* synthetic */ int[] $EnumSwitchMapping$0;
         public static final /* synthetic */ int[] $EnumSwitchMapping$1;
@@ -154,7 +151,7 @@ public final class InAppViewUtils {
             try {
                 drawable = ContextCompat.getDrawable(textView.getContext(), drawable2);
             } catch (Resources.NotFoundException unused) {
-                UALog.m1741d("Drawable " + drawable2 + " no longer exists.", new Object[0]);
+                UALog.d("Drawable " + drawable2 + " no longer exists.", new Object[0]);
                 drawable = null;
             }
         } else {
@@ -174,7 +171,7 @@ public final class InAppViewUtils {
                 spannableString.setSpan(new RemoveUnderlineSpan(), 1, 2, 33);
                 textView.setText(spannableString);
             } catch (Resources.NotFoundException e) {
-                UALog.m1746e(e, "Unable to find button drawable.", new Object[0]);
+                UALog.e(e, "Unable to find button drawable.", new Object[0]);
                 textView.setText(textInfo.getText());
             }
         } else {
@@ -182,7 +179,7 @@ public final class InAppViewUtils {
         }
         Typeface typeface = textView.getTypeface();
         int style = typeface != null ? typeface.getStyle() : 0;
-        int paintFlags = textView.getPaintFlags() | TsExtractor.TS_STREAM_TYPE_AC3;
+        int paintFlags = textView.getPaintFlags() | 129;
         List<InAppMessageTextInfo.Style> style2 = textInfo.getStyle();
         if (style2 == null) {
             style2 = CollectionsKt.emptyList();
@@ -202,12 +199,12 @@ public final class InAppViewUtils {
         if (alignment != null) {
             int i2 = WhenMappings.$EnumSwitchMapping$1[alignment.ordinal()];
             if (i2 == 1) {
-                centerGravity = GravityCompat.START;
+                centerGravity = 8388611;
             } else if (i2 != 2) {
                 if (i2 != 3) {
                     throw new NoWhenBranchMatchedException();
                 }
-                centerGravity = GravityCompat.END;
+                centerGravity = 8388613;
             }
             textView.setGravity(centerGravity);
         }
@@ -287,7 +284,7 @@ public final class InAppViewUtils {
     public final float getLargestChildZValue(@NotNull ViewGroup group) {
         Intrinsics.checkNotNullParameter(group, "group");
         int childCount = group.getChildCount();
-        float fMax = BitmapDescriptorFactory.HUE_RED;
+        float fMax = 0.0f;
         for (int i = 0; i < childCount; i++) {
             fMax = Math.max(group.getChildAt(0).getZ(), fMax);
         }

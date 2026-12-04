@@ -1,7 +1,5 @@
 package kotlin.reflect.jvm.internal.impl.load.java;
 
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
-import com.urbanairship.actions.ToastAction;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
@@ -23,7 +21,7 @@ import kotlin.reflect.jvm.internal.impl.name.FqNameUnsafe;
 import kotlin.reflect.jvm.internal.impl.name.Name;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nBuiltinSpecialProperties.kt\nKotlin\n*S Kotlin\n*F\n+ 1 BuiltinSpecialProperties.kt\norg/jetbrains/kotlin/load/java/BuiltinSpecialProperties\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n+ 3 Maps.kt\nkotlin/collections/MapsKt__MapsKt\n+ 4 _Maps.kt\nkotlin/collections/MapsKt___MapsKt\n*L\n1#1,47:1\n1557#2:48\n1628#2,3:49\n1498#2:52\n1528#2,3:53\n1531#2,3:63\n1246#2,4:68\n1557#2:75\n1628#2,3:76\n381#3,7:56\n462#3:66\n412#3:67\n153#4,3:72\n*S KotlinDebug\n*F\n+ 1 BuiltinSpecialProperties.kt\norg/jetbrains/kotlin/load/java/BuiltinSpecialProperties\n*L\n28#1:48\n28#1:49,3\n29#1:52\n29#1:53,3\n29#1:63,3\n30#1:68,4\n39#1:75\n39#1:76,3\n29#1:56,7\n30#1:66\n30#1:67\n34#1:72,3\n*E\n"})
 public final class BuiltinSpecialProperties {
     private static final Set GETTER_FQ_NAMES;
@@ -45,11 +43,11 @@ public final class BuiltinSpecialProperties {
 
     static {
         FqNameUnsafe fqNameUnsafe = StandardNames.FqNames._enum;
-        Pair pairM1842to = TuplesKt.m1842to(BuiltinSpecialPropertiesKt.childSafe(fqNameUnsafe, "name"), StandardNames.NAME);
-        Pair pairM1842to2 = TuplesKt.m1842to(BuiltinSpecialPropertiesKt.childSafe(fqNameUnsafe, "ordinal"), Name.identifier("ordinal"));
-        Pair pairM1842to3 = TuplesKt.m1842to(BuiltinSpecialPropertiesKt.child(StandardNames.FqNames.collection, TCEventPropertiesNames.TCP_SIZE), Name.identifier(TCEventPropertiesNames.TCP_SIZE));
+        Pair pair = TuplesKt.to(BuiltinSpecialPropertiesKt.childSafe(fqNameUnsafe, "name"), StandardNames.NAME);
+        Pair pair2 = TuplesKt.to(BuiltinSpecialPropertiesKt.childSafe(fqNameUnsafe, "ordinal"), Name.identifier("ordinal"));
+        Pair pair3 = TuplesKt.to(BuiltinSpecialPropertiesKt.child(StandardNames.FqNames.collection, "size"), Name.identifier("size"));
         FqName fqName = StandardNames.FqNames.map;
-        Map mapMapOf = MapsKt.mapOf(pairM1842to, pairM1842to2, pairM1842to3, TuplesKt.m1842to(BuiltinSpecialPropertiesKt.child(fqName, TCEventPropertiesNames.TCP_SIZE), Name.identifier(TCEventPropertiesNames.TCP_SIZE)), TuplesKt.m1842to(BuiltinSpecialPropertiesKt.childSafe(StandardNames.FqNames.charSequence, ToastAction.LENGTH_KEY), Name.identifier(ToastAction.LENGTH_KEY)), TuplesKt.m1842to(BuiltinSpecialPropertiesKt.child(fqName, "keys"), Name.identifier("keySet")), TuplesKt.m1842to(BuiltinSpecialPropertiesKt.child(fqName, "values"), Name.identifier("values")), TuplesKt.m1842to(BuiltinSpecialPropertiesKt.child(fqName, "entries"), Name.identifier("entrySet")));
+        Map mapMapOf = MapsKt.mapOf(new Pair[]{pair, pair2, pair3, TuplesKt.to(BuiltinSpecialPropertiesKt.child(fqName, "size"), Name.identifier("size")), TuplesKt.to(BuiltinSpecialPropertiesKt.childSafe(StandardNames.FqNames.charSequence, "length"), Name.identifier("length")), TuplesKt.to(BuiltinSpecialPropertiesKt.child(fqName, "keys"), Name.identifier("keySet")), TuplesKt.to(BuiltinSpecialPropertiesKt.child(fqName, "values"), Name.identifier("values")), TuplesKt.to(BuiltinSpecialPropertiesKt.child(fqName, "entries"), Name.identifier("entrySet"))});
         PROPERTY_FQ_NAME_TO_JVM_GETTER_NAME_MAP = mapMapOf;
         Set<Map.Entry> setEntrySet = mapMapOf.entrySet();
         ArrayList<Pair> arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(setEntrySet, 10));
@@ -57,14 +55,14 @@ public final class BuiltinSpecialProperties {
             arrayList.add(new Pair(((FqName) entry.getKey()).shortName(), entry.getValue()));
         }
         LinkedHashMap linkedHashMap = new LinkedHashMap();
-        for (Pair pair : arrayList) {
-            Name name = (Name) pair.getSecond();
+        for (Pair pair4 : arrayList) {
+            Name name = (Name) pair4.getSecond();
             Object arrayList2 = linkedHashMap.get(name);
             if (arrayList2 == null) {
                 arrayList2 = new ArrayList();
                 linkedHashMap.put(name, arrayList2);
             }
-            ((List) arrayList2).add((Name) pair.getFirst());
+            ((List) arrayList2).add((Name) pair4.getFirst());
         }
         LinkedHashMap linkedHashMap2 = new LinkedHashMap(MapsKt.mapCapacity(linkedHashMap.size()));
         for (Map.Entry entry2 : linkedHashMap.entrySet()) {
@@ -103,9 +101,9 @@ public final class BuiltinSpecialProperties {
     }
 
     @NotNull
-    public final List<Name> getPropertyNameCandidatesBySpecialGetterName(@NotNull Name name1) {
-        Intrinsics.checkNotNullParameter(name1, "name1");
-        List<Name> list = (List) GETTER_JVM_NAME_TO_PROPERTIES_SHORT_NAME_MAP.get(name1);
+    public final List<Name> getPropertyNameCandidatesBySpecialGetterName(@NotNull Name name) {
+        Intrinsics.checkNotNullParameter(name, "name1");
+        List<Name> list = (List) GETTER_JVM_NAME_TO_PROPERTIES_SHORT_NAME_MAP.get(name);
         return list == null ? CollectionsKt.emptyList() : list;
     }
 }

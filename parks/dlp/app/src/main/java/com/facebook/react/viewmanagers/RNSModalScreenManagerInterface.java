@@ -6,13 +6,13 @@ import com.facebook.react.bridge.ReadableArray;
 import com.facebook.react.bridge.ReadableMap;
 import com.facebook.react.uimanager.ViewManagerWithGeneratedInterface;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public interface RNSModalScreenManagerInterface<T extends View> extends ViewManagerWithGeneratedInterface {
     void setActivityState(T t, float f);
 
     void setCustomAnimationOnSwipe(T t, boolean z);
 
-    void setFullScreenSwipeEnabled(T t, boolean z);
+    void setFullScreenSwipeEnabled(T t, @Nullable String str);
 
     void setFullScreenSwipeShadowEnabled(T t, boolean z);
 

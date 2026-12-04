@@ -1,7 +1,5 @@
 package com.urbanairship.channel;
 
-import ch.qos.logback.core.CoreConstants;
-import com.urbanairship.actions.FetchDeviceInfoAction;
 import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonExtensionsKt;
 import com.urbanairship.json.JsonList;
@@ -16,7 +14,7 @@ import kotlin.collections.CollectionsKt;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class AudienceUpdate implements JsonSerializable {
     private static final Companion Companion = new Companion(null);
     private final List attributes;
@@ -47,7 +45,7 @@ final class AudienceUpdate implements JsonSerializable {
     }
 
     public String toString() {
-        return "AudienceUpdate(tags=" + this.tags + ", attributes=" + this.attributes + ", subscriptions=" + this.subscriptions + ", liveUpdates=" + this.liveUpdates + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+        return "AudienceUpdate(tags=" + this.tags + ", attributes=" + this.attributes + ", subscriptions=" + this.subscriptions + ", liveUpdates=" + this.liveUpdates + ')';
     }
 
     public AudienceUpdate(List list, List list2, List list3, List list4) {
@@ -82,7 +80,7 @@ final class AudienceUpdate implements JsonSerializable {
         JsonList jsonListOptList3;
         JsonList jsonListOptList4;
         Intrinsics.checkNotNullParameter(json, "json");
-        JsonValue jsonValue = json.get(FetchDeviceInfoAction.TAGS_KEY);
+        JsonValue jsonValue = json.get("tags");
         ArrayList arrayList4 = null;
         if (jsonValue == null || (jsonListOptList4 = jsonValue.optList()) == null) {
             arrayList = null;
@@ -135,7 +133,7 @@ final class AudienceUpdate implements JsonSerializable {
     @Override // com.urbanairship.json.JsonSerializable
     /* JADX INFO: renamed from: toJsonValue */
     public JsonValue getJsonValue() {
-        JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.m1842to(FetchDeviceInfoAction.TAGS_KEY, this.tags), TuplesKt.m1842to("attributes", this.attributes), TuplesKt.m1842to("subscription_lists", this.subscriptions), TuplesKt.m1842to("live_updates", this.liveUpdates)).getJsonValue();
+        JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(TuplesKt.to("tags", this.tags), TuplesKt.to("attributes", this.attributes), TuplesKt.to("subscription_lists", this.subscriptions), TuplesKt.to("live_updates", this.liveUpdates)).getJsonValue();
         Intrinsics.checkNotNullExpressionValue(jsonValue, "toJsonValue(...)");
         return jsonValue;
     }

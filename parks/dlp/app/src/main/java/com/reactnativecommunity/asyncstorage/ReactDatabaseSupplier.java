@@ -5,9 +5,8 @@ import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteException;
 import android.database.sqlite.SQLiteOpenHelper;
 import com.facebook.common.logging.FLog;
-import com.facebook.react.common.ReactConstants;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ReactDatabaseSupplier extends SQLiteOpenHelper {
     public static final String DATABASE_NAME = "RKStorage";
     private static ReactDatabaseSupplier sReactDatabaseSupplierInstance;
@@ -79,10 +78,10 @@ public class ReactDatabaseSupplier extends SQLiteOpenHelper {
         try {
             clear();
             closeDatabase();
-            FLog.m1279d(ReactConstants.TAG, "Cleaned RKStorage");
+            FLog.d("ReactNative", "Cleaned RKStorage");
         } catch (Exception unused) {
             if (deleteDatabase()) {
-                FLog.m1279d(ReactConstants.TAG, "Deleted Local Database RKStorage");
+                FLog.d("ReactNative", "Deleted Local Database RKStorage");
                 return;
             }
             throw new RuntimeException("Clearing and deleting database RKStorage failed");

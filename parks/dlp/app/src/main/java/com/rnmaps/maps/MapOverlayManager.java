@@ -3,30 +3,27 @@ package com.rnmaps.maps;
 import android.util.DisplayMetrics;
 import android.view.WindowManager;
 import androidx.annotation.Nullable;
-import androidx.media3.common.MimeTypes;
 import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.bridge.ReadableArray;
 import com.facebook.react.common.MapBuilder;
 import com.facebook.react.uimanager.ThemedReactContext;
 import com.facebook.react.uimanager.ViewGroupManager;
-import com.facebook.react.uimanager.ViewProps;
 import com.facebook.react.uimanager.annotations.ReactProp;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.LatLngBounds;
+import com.google.android.material.color.MaterialColors;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class MapOverlayManager extends ViewGroupManager<MapOverlay> {
     public MapOverlayManager(ReactApplicationContext reactApplicationContext) {
         ((WindowManager) reactApplicationContext.getSystemService("window")).getDefaultDisplay().getRealMetrics(new DisplayMetrics());
     }
 
-    @Override // com.facebook.react.uimanager.ViewManager, com.facebook.react.bridge.NativeModule
     public String getName() {
         return "AIRMapOverlay";
     }
 
-    @Override // com.facebook.react.uimanager.ViewManager
     public MapOverlay createViewInstance(ThemedReactContext themedReactContext) {
         return new MapOverlay(themedReactContext);
     }
@@ -51,19 +48,17 @@ public class MapOverlayManager extends ViewGroupManager<MapOverlay> {
         mapOverlay.setBearing(f);
     }
 
-    @Override // com.facebook.react.uimanager.BaseViewManager
-    @ReactProp(defaultFloat = 1.0f, name = ViewProps.Z_INDEX)
+    @ReactProp(defaultFloat = MaterialColors.ALPHA_FULL, name = "zIndex")
     public void setZIndex(MapOverlay mapOverlay, float f) {
         mapOverlay.setZIndex(f);
     }
 
-    @Override // com.facebook.react.uimanager.BaseViewManager
-    @ReactProp(defaultFloat = 1.0f, name = ViewProps.OPACITY)
+    @ReactProp(defaultFloat = MaterialColors.ALPHA_FULL, name = "opacity")
     public void setOpacity(MapOverlay mapOverlay, float f) {
         mapOverlay.setTransparency(1.0f - f);
     }
 
-    @ReactProp(name = MimeTypes.BASE_TYPE_IMAGE)
+    @ReactProp(name = "image")
     public void setImage(MapOverlay mapOverlay, @Nullable String str) {
         mapOverlay.setImage(str);
     }
@@ -73,9 +68,8 @@ public class MapOverlayManager extends ViewGroupManager<MapOverlay> {
         mapOverlay.setTappable(z);
     }
 
-    @Override // com.facebook.react.uimanager.BaseViewManager, com.facebook.react.uimanager.ViewManager
     @Nullable
     public Map getExportedCustomDirectEventTypeConstants() {
-        return MapBuilder.m1373of("onPress", MapBuilder.m1373of("registrationName", "onPress"));
+        return MapBuilder.of("onPress", MapBuilder.of("registrationName", "onPress"));
     }
 }

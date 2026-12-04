@@ -14,7 +14,7 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public abstract class CompositeMediaSource<T> extends BaseMediaSource {
     private final HashMap childSources = new HashMap();
@@ -136,15 +136,13 @@ public abstract class CompositeMediaSource<T> extends BaseMediaSource {
 
     private final class ForwardingEventListener implements MediaSourceEventListener, DrmSessionEventListener {
         private DrmSessionEventListener.EventDispatcher drmEventDispatcher;
-
-        /* JADX INFO: renamed from: id */
-        private final Object f119id;
+        private final Object id;
         private MediaSourceEventListener.EventDispatcher mediaSourceEventDispatcher;
 
         public ForwardingEventListener(Object obj) {
             this.mediaSourceEventDispatcher = CompositeMediaSource.this.createEventDispatcher(null);
             this.drmEventDispatcher = CompositeMediaSource.this.createDrmEventDispatcher(null);
-            this.f119id = obj;
+            this.id = obj;
         }
 
         @Override // androidx.media3.exoplayer.source.MediaSourceEventListener
@@ -245,14 +243,14 @@ public abstract class CompositeMediaSource<T> extends BaseMediaSource {
         private boolean maybeUpdateEventDispatcher(int i, MediaSource.MediaPeriodId mediaPeriodId) {
             MediaSource.MediaPeriodId mediaPeriodIdForChildMediaPeriodId;
             if (mediaPeriodId != null) {
-                mediaPeriodIdForChildMediaPeriodId = CompositeMediaSource.this.getMediaPeriodIdForChildMediaPeriodId(this.f119id, mediaPeriodId);
+                mediaPeriodIdForChildMediaPeriodId = CompositeMediaSource.this.getMediaPeriodIdForChildMediaPeriodId(this.id, mediaPeriodId);
                 if (mediaPeriodIdForChildMediaPeriodId == null) {
                     return false;
                 }
             } else {
                 mediaPeriodIdForChildMediaPeriodId = null;
             }
-            int windowIndexForChildWindowIndex = CompositeMediaSource.this.getWindowIndexForChildWindowIndex(this.f119id, i);
+            int windowIndexForChildWindowIndex = CompositeMediaSource.this.getWindowIndexForChildWindowIndex(this.id, i);
             MediaSourceEventListener.EventDispatcher eventDispatcher = this.mediaSourceEventDispatcher;
             if (eventDispatcher.windowIndex != windowIndexForChildWindowIndex || !Util.areEqual(eventDispatcher.mediaPeriodId, mediaPeriodIdForChildMediaPeriodId)) {
                 this.mediaSourceEventDispatcher = CompositeMediaSource.this.createEventDispatcher(windowIndexForChildWindowIndex, mediaPeriodIdForChildMediaPeriodId);
@@ -277,8 +275,8 @@ public abstract class CompositeMediaSource<T> extends BaseMediaSource {
         	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.visit(FixTypesVisitor.java:94)
          */
         private MediaLoadData maybeUpdateMediaLoadData(MediaLoadData mediaLoadData, MediaSource.MediaPeriodId mediaPeriodId) {
-            long mediaTimeForChildMediaTime = CompositeMediaSource.this.getMediaTimeForChildMediaTime(this.f119id, mediaLoadData.mediaStartTimeMs, mediaPeriodId);
-            long mediaTimeForChildMediaTime2 = CompositeMediaSource.this.getMediaTimeForChildMediaTime(this.f119id, mediaLoadData.mediaEndTimeMs, mediaPeriodId);
+            long mediaTimeForChildMediaTime = CompositeMediaSource.this.getMediaTimeForChildMediaTime(this.id, mediaLoadData.mediaStartTimeMs, mediaPeriodId);
+            long mediaTimeForChildMediaTime2 = CompositeMediaSource.this.getMediaTimeForChildMediaTime(this.id, mediaLoadData.mediaEndTimeMs, mediaPeriodId);
             return (mediaTimeForChildMediaTime == mediaLoadData.mediaStartTimeMs && mediaTimeForChildMediaTime2 == mediaLoadData.mediaEndTimeMs) ? mediaLoadData : new MediaLoadData(mediaLoadData.dataType, mediaLoadData.trackType, mediaLoadData.trackFormat, mediaLoadData.trackSelectionReason, mediaLoadData.trackSelectionData, mediaTimeForChildMediaTime, mediaTimeForChildMediaTime2);
         }
     }

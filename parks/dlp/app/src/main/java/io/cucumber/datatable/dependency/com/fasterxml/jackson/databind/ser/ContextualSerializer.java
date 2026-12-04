@@ -5,7 +5,7 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.JsonMappi
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.JsonSerializer;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.SerializerProvider;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public interface ContextualSerializer {
     JsonSerializer<?> createContextual(SerializerProvider serializerProvider, BeanProperty beanProperty) throws JsonMappingException;
 }

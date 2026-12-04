@@ -1,6 +1,6 @@
 package androidx.test.espresso.core.internal.deps.guava.collect;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 abstract class CollectPreconditions {
     static int checkNonnegative(int i, String str) {
         if (i >= 0) {

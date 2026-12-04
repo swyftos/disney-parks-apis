@@ -8,11 +8,11 @@ import androidx.camera.core.impl.CameraProviderInitRetryPolicy;
 import androidx.camera.core.impl.RetryPolicyInternal;
 import androidx.camera.core.impl.TimeoutRetryPolicy;
 import androidx.core.util.Preconditions;
-import com.disney.p026id.android.lightbox.WebToNativeBridgeBase;
+import androidx.media3.exoplayer.ExoPlayer;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @ExperimentalRetryPolicy
 public interface RetryPolicy {
 
@@ -161,7 +161,7 @@ public interface RetryPolicy {
             }
 
             @NonNull
-            public Builder setRetryDelayInMillis(@IntRange(from = WebToNativeBridgeBase.CLOSE_WAIT_DURATION_MILLISECONDS, m4to = 2000) long j) {
+            public Builder setRetryDelayInMillis(@IntRange(from = 100, to = ExoPlayer.DEFAULT_DETACH_SURFACE_TIMEOUT_MS) long j) {
                 this.mTimeoutInMillis = j;
                 return this;
             }

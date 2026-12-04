@@ -9,17 +9,15 @@ import java.util.Map;
 import java.util.UUID;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class AlRight implements Serializable {
     private final Map<String, String> attributes;
-
-    /* JADX INFO: renamed from: id */
-    private final UUID f313id;
+    private final UUID id;
     private final AlPayloadType[] payloadTypes;
 
     @JsonCreator
     public AlRight(@JsonProperty("id") UUID uuid, @JsonProperty("payloadTypes") AlPayloadType[] alPayloadTypeArr, @JsonProperty("attributes") @Nullable Map<String, String> map) {
-        this.f313id = (UUID) AlObjects.requireNonNull(uuid, "Id must not be null");
+        this.id = (UUID) AlObjects.requireNonNull(uuid, "Id must not be null");
         this.payloadTypes = (AlPayloadType[]) AlObjects.requireNonNull(alPayloadTypeArr, "Payload Types must not be null");
         this.attributes = map;
     }
@@ -29,7 +27,7 @@ public class AlRight implements Serializable {
     }
 
     public final UUID getId() {
-        return this.f313id;
+        return this.id;
     }
 
     public final AlPayloadType[] getPayloadTypes() {

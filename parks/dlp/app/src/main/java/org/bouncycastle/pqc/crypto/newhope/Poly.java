@@ -1,13 +1,11 @@
 package org.bouncycastle.pqc.crypto.newhope;
 
 import android.R;
-import com.google.common.base.Ascii;
-import kotlin.UShort;
 import okio.Utf8;
 import org.bouncycastle.crypto.digests.SHAKEDigest;
 import org.bouncycastle.util.Pack;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 abstract class Poly {
     static void add(short[] sArr, short[] sArr2, short[] sArr3) {
         for (int i = 0; i < 1024; i++) {
@@ -27,7 +25,7 @@ abstract class Poly {
             int i6 = bArr[i2 + 6] & 255;
             int i7 = i * 4;
             sArr[i7] = (short) (i3 | ((b & Utf8.REPLACEMENT_BYTE) << 8));
-            sArr[i7 + 1] = (short) (((b & 255) >>> 6) | (i4 << 2) | ((b2 & Ascii.f3531SI) << 10));
+            sArr[i7 + 1] = (short) (((b & 255) >>> 6) | (i4 << 2) | ((b2 & 15) << 10));
             sArr[i7 + 2] = (short) (((b2 & 255) >>> 4) | (i5 << 4) | ((b3 & 3) << 12));
             sArr[i7 + 3] = (short) ((i6 << 6) | ((b3 & 255) >>> 2));
         }
@@ -62,7 +60,7 @@ abstract class Poly {
 
     static void pointWise(short[] sArr, short[] sArr2, short[] sArr3) {
         for (int i = 0; i < 1024; i++) {
-            sArr3[i] = Reduce.montgomery((sArr[i] & UShort.MAX_VALUE) * (65535 & Reduce.montgomery((sArr2[i] & UShort.MAX_VALUE) * 3186)));
+            sArr3[i] = Reduce.montgomery((sArr[i] & 65535) * (65535 & Reduce.montgomery((sArr2[i] & 65535) * 3186)));
         }
     }
 

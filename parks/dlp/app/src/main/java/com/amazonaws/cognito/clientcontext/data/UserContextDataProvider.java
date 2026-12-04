@@ -6,11 +6,12 @@ import android.util.Log;
 import com.allegion.accessblecredential.communication.AlCBORMessage;
 import com.amazonaws.cognito.clientcontext.datacollection.ContextDataAggregator;
 import com.amazonaws.cognito.clientcontext.util.SignatureGenerator;
+import com.urbanairship.android.framework.proxy.proxies.LiveUpdateRequest;
 import java.util.Map;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class UserContextDataProvider {
     private static final String TAG = "UserContextDataProvider";
     public static final String VERSION = "ANDROID20171114";
@@ -50,7 +51,7 @@ public class UserContextDataProvider {
         jSONObject.put("contextData", new JSONObject(map));
         jSONObject.put("username", str);
         jSONObject.put("userPoolId", str2);
-        jSONObject.put("timestamp", getTimestamp());
+        jSONObject.put(LiveUpdateRequest.TIMESTAMP, getTimestamp());
         return jSONObject;
     }
 

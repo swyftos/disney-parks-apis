@@ -7,13 +7,12 @@ import com.google.errorprone.annotations.DoNotCall;
 import java.util.Map;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class ImmutableTypeToInstanceMap<B> extends ForwardingMap<TypeToken<? extends B>, B> implements TypeToInstanceMap<B> {
     private final ImmutableMap delegate;
 
-    /* JADX INFO: renamed from: of */
-    public static <B> ImmutableTypeToInstanceMap<B> m1668of() {
-        return new ImmutableTypeToInstanceMap<>(ImmutableMap.m1535of());
+    public static <B> ImmutableTypeToInstanceMap<B> of() {
+        return new ImmutableTypeToInstanceMap<>(ImmutableMap.of());
     }
 
     public static <B> Builder<B> builder() {
@@ -29,7 +28,7 @@ public final class ImmutableTypeToInstanceMap<B> extends ForwardingMap<TypeToken
 
         @CanIgnoreReturnValue
         public <T extends B> Builder<B> put(Class<T> cls, T t) {
-            this.mapBuilder.put(TypeToken.m1670of((Class) cls), t);
+            this.mapBuilder.put(TypeToken.of((Class) cls), t);
             return this;
         }
 
@@ -57,7 +56,7 @@ public final class ImmutableTypeToInstanceMap<B> extends ForwardingMap<TypeToken
     @Override // com.google.common.reflect.TypeToInstanceMap
     @CheckForNull
     public <T extends B> T getInstance(Class<T> cls) {
-        return (T) trustedGet(TypeToken.m1670of((Class) cls));
+        return (T) trustedGet(TypeToken.of((Class) cls));
     }
 
     @Override // com.google.common.reflect.TypeToInstanceMap

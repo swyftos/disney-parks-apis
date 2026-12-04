@@ -10,9 +10,9 @@ import java.io.FileDescriptor;
 import java.io.FileOutputStream;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class ColorResourcesLoaderCreator {
-    static ResourcesLoader create(Context context, Map map) throws Throwable {
+    static ResourcesLoader create(Context context, Map map) {
         FileDescriptor fileDescriptorMemfd_create;
         try {
             byte[] bArrCreate = ColorResourcesTableCreator.create(context, map);
@@ -35,15 +35,15 @@ abstract class ColorResourcesLoaderCreator {
                         fileOutputStream.write(bArrCreate);
                         ParcelFileDescriptor parcelFileDescriptorDup = ParcelFileDescriptor.dup(fileDescriptorMemfd_create);
                         try {
-                            ColorResourcesLoaderCreator$$ExternalSyntheticApiModelOutline4.m1473m();
-                            ResourcesLoader resourcesLoaderM1472m = ColorResourcesLoaderCreator$$ExternalSyntheticApiModelOutline3.m1472m();
-                            resourcesLoaderM1472m.addProvider(ResourcesProvider.loadFromTable(parcelFileDescriptorDup, null));
+                            ColorResourcesLoaderCreator$$ExternalSyntheticApiModelOutline4.m();
+                            ResourcesLoader resourcesLoaderM = ColorResourcesLoaderCreator$$ExternalSyntheticApiModelOutline3.m();
+                            resourcesLoaderM.addProvider(ResourcesProvider.loadFromTable(parcelFileDescriptorDup, null));
                             if (parcelFileDescriptorDup != null) {
                                 parcelFileDescriptorDup.close();
                             }
                             fileOutputStream.close();
                             Os.close(fileDescriptorMemfd_create);
-                            return resourcesLoaderM1472m;
+                            return resourcesLoaderM;
                         } catch (Throwable th) {
                             if (parcelFileDescriptorDup != null) {
                                 try {

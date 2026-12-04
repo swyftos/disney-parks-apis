@@ -11,7 +11,7 @@ import com.facebook.soloader.UnpackingSoSource;
 import java.io.File;
 import java.util.ArrayList;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class CheckOnDiskStateDataApp implements RecoveryStrategy {
     private final Context mContext;
 
@@ -24,10 +24,10 @@ public class CheckOnDiskStateDataApp implements RecoveryStrategy {
         if (!(unsatisfiedLinkError instanceof SoLoaderULError)) {
             return false;
         }
-        LogUtil.m1405e(SoLoader.TAG, "Checking /data/app missing libraries.");
+        LogUtil.e(SoLoader.TAG, "Checking /data/app missing libraries.");
         File file = new File(this.mContext.getApplicationInfo().nativeLibraryDir);
         if (!file.exists()) {
-            LogUtil.m1405e(SoLoader.TAG, "Native library directory " + file + " does not exist, exiting /data/app recovery.");
+            LogUtil.e(SoLoader.TAG, "Native library directory " + file + " does not exist, exiting /data/app recovery.");
             return false;
         }
         ArrayList arrayList = new ArrayList();
@@ -41,14 +41,14 @@ public class CheckOnDiskStateDataApp implements RecoveryStrategy {
                         }
                     }
                     if (arrayList.isEmpty()) {
-                        LogUtil.m1405e(SoLoader.TAG, "No libraries missing from " + file);
+                        LogUtil.e(SoLoader.TAG, "No libraries missing from " + file);
                         return false;
                     }
-                    LogUtil.m1405e(SoLoader.TAG, "Missing libraries from " + file + ": " + arrayList.toString() + ", will run prepare on tbe backup so source");
+                    LogUtil.e(SoLoader.TAG, "Missing libraries from " + file + ": " + arrayList.toString() + ", will run prepare on tbe backup so source");
                     backupSoSource.prepare(0);
                     break;
                 } catch (Exception e) {
-                    LogUtil.m1406e(SoLoader.TAG, "Encountered an exception while recovering from /data/app failure ", e);
+                    LogUtil.e(SoLoader.TAG, "Encountered an exception while recovering from /data/app failure ", e);
                     return false;
                 }
             }
@@ -58,7 +58,7 @@ public class CheckOnDiskStateDataApp implements RecoveryStrategy {
                 ((DirectorySoSource) soSource2).setExplicitDependencyResolution();
             }
         }
-        LogUtil.m1405e(SoLoader.TAG, "Successfully recovered from /data/app disk failure.");
+        LogUtil.e(SoLoader.TAG, "Successfully recovered from /data/app disk failure.");
         return true;
     }
 }

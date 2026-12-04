@@ -1,6 +1,6 @@
 package androidx.camera.video;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class AutoValue_AudioStats extends AudioStats {
     private final double audioAmplitudeInternal;
     private final int audioState;

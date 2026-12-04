@@ -1,19 +1,19 @@
 package io.cucumber.core.model;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonPointer;
 import java.io.File;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class GluePath {
     public static URI parse(String str) {
         Objects.requireNonNull(str, "gluePath may not be null");
         if (str.isEmpty()) {
             return rootPackage();
         }
-        if ("classpath:".equals(str)) {
+        if (Classpath.CLASSPATH_SCHEME_PREFIX.equals(str)) {
             return rootPackage();
         }
         if (nonStandardPathSeparatorInUse(str)) {
@@ -34,15 +34,15 @@ public class GluePath {
     }
 
     private static boolean isProbablyPackage(String str) {
-        return str.contains(InstructionFileId.DOT) && !str.contains("/");
+        return str.contains(".") && !str.contains("/");
     }
 
     private static String replacePackageSeparator(String str) {
-        return str.replace('.', '/');
+        return str.replace('.', JsonPointer.SEPARATOR);
     }
 
     private static String replaceNonStandardPathSeparator(String str) {
-        return str.replace(File.separatorChar, '/');
+        return str.replace(File.separatorChar, JsonPointer.SEPARATOR);
     }
 
     private static boolean nonStandardPathSeparatorInUse(String str) {

@@ -6,7 +6,7 @@ import ch.qos.logback.core.ConsoleAppender;
 import ch.qos.logback.core.encoder.LayoutWrappingEncoder;
 import ch.qos.logback.core.spi.ContextAwareBase;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @Deprecated
 public class BasicConfigurator extends ContextAwareBase implements Configurator {
     @Override // ch.qos.logback.classic.spi.Configurator
@@ -23,6 +23,6 @@ public class BasicConfigurator extends ContextAwareBase implements Configurator 
         layoutWrappingEncoder.setLayout(tTLLLayout);
         consoleAppender.setEncoder(layoutWrappingEncoder);
         consoleAppender.start();
-        loggerContext.getLogger(org.slf4j.Logger.ROOT_LOGGER_NAME).addAppender(consoleAppender);
+        loggerContext.m96getLogger("ROOT").addAppender(consoleAppender);
     }
 }

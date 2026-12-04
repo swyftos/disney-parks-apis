@@ -3,7 +3,7 @@ package ch.qos.logback.core.joran.action;
 import ch.qos.logback.core.joran.util.PropertySetter;
 import ch.qos.logback.core.util.AggregationType;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class IADataForComplexProperty {
     final AggregationType aggregationType;
     final String complexPropertyName;

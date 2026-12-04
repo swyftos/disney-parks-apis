@@ -1,10 +1,11 @@
 package com.google.android.gms.signin;
 
+import com.google.android.gms.common.Scopes;
 import com.google.android.gms.common.api.Api;
 import com.google.android.gms.common.api.Scope;
 import com.google.android.gms.common.internal.ShowFirstParty;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class zad {
     public static final Api.ClientKey zaa;
 
@@ -27,7 +28,7 @@ public final class zad {
         zab zabVar = new zab();
         zad = zabVar;
         zae = new Scope("profile");
-        zaf = new Scope("email");
+        zaf = new Scope(Scopes.EMAIL);
         zag = new Api("SignIn.API", zaaVar, clientKey);
         zah = new Api("SignIn.INTERNAL_API", zabVar, clientKey2);
     }

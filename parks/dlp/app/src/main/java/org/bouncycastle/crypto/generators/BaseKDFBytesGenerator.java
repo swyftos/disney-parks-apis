@@ -9,13 +9,11 @@ import org.bouncycastle.crypto.params.ISO18033KDFParameters;
 import org.bouncycastle.crypto.params.KDFParameters;
 import org.bouncycastle.util.Pack;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class BaseKDFBytesGenerator implements DigestDerivationFunction {
     private int counterStart;
     private Digest digest;
-
-    /* JADX INFO: renamed from: iv */
-    private byte[] f4428iv;
+    private byte[] iv;
     private byte[] shared;
 
     protected BaseKDFBytesGenerator(int i, Digest digest) {
@@ -46,7 +44,7 @@ public class BaseKDFBytesGenerator implements DigestDerivationFunction {
             byte[] bArr4 = this.shared;
             digest.update(bArr4, 0, bArr4.length);
             this.digest.update(bArr3, 0, 4);
-            byte[] bArr5 = this.f4428iv;
+            byte[] bArr5 = this.iv;
             if (bArr5 != null) {
                 this.digest.update(bArr5, 0, bArr5.length);
             }
@@ -79,13 +77,13 @@ public class BaseKDFBytesGenerator implements DigestDerivationFunction {
         if (derivationParameters instanceof KDFParameters) {
             KDFParameters kDFParameters = (KDFParameters) derivationParameters;
             this.shared = kDFParameters.getSharedSecret();
-            this.f4428iv = kDFParameters.getIV();
+            this.iv = kDFParameters.getIV();
         } else {
             if (!(derivationParameters instanceof ISO18033KDFParameters)) {
                 throw new IllegalArgumentException("KDF parameters required for generator");
             }
             this.shared = ((ISO18033KDFParameters) derivationParameters).getSeed();
-            this.f4428iv = null;
+            this.iv = null;
         }
     }
 }

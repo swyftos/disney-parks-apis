@@ -13,7 +13,7 @@ import java.io.InputStream;
 import java.util.concurrent.Executor;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public abstract class LocalFetchProducer implements Producer<EncodedImage> {
     private final Executor mExecutor;
@@ -67,15 +67,15 @@ public abstract class LocalFetchProducer implements Producer<EncodedImage> {
     }
 
     protected EncodedImage getByteBufferBackedEncodedImage(InputStream inputStream, int i) throws IOException {
-        CloseableReference closeableReferenceM1345of;
+        CloseableReference closeableReferenceOf;
         CloseableReference closeableReference = null;
         try {
             if (i <= 0) {
-                closeableReferenceM1345of = CloseableReference.m1345of(this.mPooledByteBufferFactory.newByteBuffer(inputStream));
+                closeableReferenceOf = CloseableReference.of(this.mPooledByteBufferFactory.newByteBuffer(inputStream));
             } else {
-                closeableReferenceM1345of = CloseableReference.m1345of(this.mPooledByteBufferFactory.newByteBuffer(inputStream, i));
+                closeableReferenceOf = CloseableReference.of(this.mPooledByteBufferFactory.newByteBuffer(inputStream, i));
             }
-            closeableReference = closeableReferenceM1345of;
+            closeableReference = closeableReferenceOf;
             EncodedImage encodedImage = new EncodedImage((CloseableReference<PooledByteBuffer>) closeableReference);
             Closeables.closeQuietly(inputStream);
             CloseableReference.closeSafely((CloseableReference<?>) closeableReference);

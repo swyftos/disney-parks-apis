@@ -9,7 +9,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class RollingFileAppender<E> extends FileAppender<E> {
     private static String COLLISION_URL = "http://logback.qos.ch/codes.html#rfa_collision";
     private static String MORE_INFO_PREFIX = "For more information, please visit ";

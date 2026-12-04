@@ -4,17 +4,17 @@ import android.graphics.Path;
 import android.graphics.RectF;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class TopRegion extends TrapezoidalRegion {
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public TopRegion(RectF rect) {
-        super(rect);
-        Intrinsics.checkNotNullParameter(rect, "rect");
+    public TopRegion(RectF rectF) {
+        super(rectF);
+        Intrinsics.checkNotNullParameter(rectF, "rect");
         Path path = new Path();
-        path.moveTo(rect.left, rect.top);
-        path.lineTo(rect.right, rect.top);
-        path.lineTo(rect.right - getWidth(), rect.top + getHeight());
-        path.lineTo(rect.left + getWidth(), rect.top + getHeight());
+        path.moveTo(rectF.left, rectF.top);
+        path.lineTo(rectF.right, rectF.top);
+        path.lineTo(rectF.right - getWidth(), rectF.top + getHeight());
+        path.lineTo(rectF.left + getWidth(), rectF.top + getHeight());
         path.close();
         setPath(path, toRegion(path));
     }

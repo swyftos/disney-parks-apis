@@ -2,7 +2,7 @@ package org.bouncycastle.cms;
 
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class CMSConfig {
     public static void setSigningDigestAlgorithmMapping(String str, String str2) {
         new ASN1ObjectIdentifier(str);

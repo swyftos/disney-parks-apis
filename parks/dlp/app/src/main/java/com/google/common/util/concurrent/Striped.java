@@ -25,7 +25,7 @@ import java.util.concurrent.locks.ReadWriteLock;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @J2ktIncompatible
 @GwtIncompatible
 public abstract class Striped<L> {
@@ -49,7 +49,7 @@ public abstract class Striped<L> {
     public Iterable<L> bulkGet(Iterable<? extends Object> iterable) {
         ArrayList arrayListNewArrayList = Lists.newArrayList(iterable);
         if (arrayListNewArrayList.isEmpty()) {
-            return ImmutableList.m1516of();
+            return ImmutableList.of();
         }
         int[] iArr = new int[arrayListNewArrayList.size()];
         for (int i = 0; i < arrayListNewArrayList.size(); i++) {
@@ -280,7 +280,7 @@ public abstract class Striped<L> {
             }
             Object obj2 = this.supplier.get();
             ArrayReference arrayReference2 = new ArrayReference(obj2, i, this.queue);
-            while (!AbstractC4178xa7a47114.m1672m(this.locks, i, arrayReference, arrayReference2)) {
+            while (!Striped$SmallLazyStriped$$ExternalSyntheticBackportWithForwarding0.m(this.locks, i, arrayReference, arrayReference2)) {
                 arrayReference = (ArrayReference) this.locks.get(i);
                 Object obj3 = arrayReference == null ? null : arrayReference.get();
                 if (obj3 != null) {
@@ -298,7 +298,7 @@ public abstract class Striped<L> {
                     return;
                 }
                 ArrayReference arrayReference = (ArrayReference) referencePoll;
-                AbstractC4178xa7a47114.m1672m(this.locks, arrayReference.index, arrayReference, null);
+                Striped$SmallLazyStriped$$ExternalSyntheticBackportWithForwarding0.m(this.locks, arrayReference.index, arrayReference, null);
             }
         }
 

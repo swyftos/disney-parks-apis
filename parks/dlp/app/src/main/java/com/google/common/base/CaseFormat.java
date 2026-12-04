@@ -2,7 +2,6 @@ package com.google.common.base;
 
 import com.google.common.annotations.GwtCompatible;
 import java.io.Serializable;
-import org.bouncycastle.pqc.math.linearalgebra.Matrix;
 
 /* JADX WARN: Enum visitor error
 jadx.core.utils.exceptions.JadxRuntimeException: Init of enum field 'LOWER_UNDERSCORE' uses external variables
@@ -17,7 +16,7 @@ jadx.core.utils.exceptions.JadxRuntimeException: Init of enum field 'LOWER_UNDER
 	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:102)
  */
 /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible
 public abstract class CaseFormat {
     public static final CaseFormat LOWER_CAMEL;
@@ -26,7 +25,7 @@ public abstract class CaseFormat {
     public static final CaseFormat UPPER_UNDERSCORE;
     private final CharMatcher wordBoundary;
     private final String wordSeparator;
-    public static final CaseFormat LOWER_HYPHEN = new CaseFormat("LOWER_HYPHEN", 0, CharMatcher.m1486is('-'), "-") { // from class: com.google.common.base.CaseFormat.1
+    public static final CaseFormat LOWER_HYPHEN = new CaseFormat("LOWER_HYPHEN", 0, CharMatcher.is('-'), "-") { // from class: com.google.common.base.CaseFormat.1
         @Override // com.google.common.base.CaseFormat
         String normalizeWord(String str) {
             return Ascii.toLowerCase(str);
@@ -61,7 +60,7 @@ public abstract class CaseFormat {
 
     static {
         String str = "_";
-        LOWER_UNDERSCORE = new CaseFormat("LOWER_UNDERSCORE", 1, CharMatcher.m1486is('_'), str) { // from class: com.google.common.base.CaseFormat.2
+        LOWER_UNDERSCORE = new CaseFormat("LOWER_UNDERSCORE", 1, CharMatcher.is('_'), str) { // from class: com.google.common.base.CaseFormat.2
             @Override // com.google.common.base.CaseFormat
             String normalizeWord(String str2) {
                 return Ascii.toLowerCase(str2);
@@ -79,7 +78,7 @@ public abstract class CaseFormat {
             }
         };
         String str2 = "";
-        LOWER_CAMEL = new CaseFormat("LOWER_CAMEL", 2, CharMatcher.inRange('A', Matrix.MATRIX_TYPE_ZERO), str2) { // from class: com.google.common.base.CaseFormat.3
+        LOWER_CAMEL = new CaseFormat("LOWER_CAMEL", 2, CharMatcher.inRange('A', 'Z'), str2) { // from class: com.google.common.base.CaseFormat.3
             @Override // com.google.common.base.CaseFormat
             String normalizeWord(String str3) {
                 return CaseFormat.firstCharOnlyToUpper(str3);
@@ -90,13 +89,13 @@ public abstract class CaseFormat {
                 return Ascii.toLowerCase(str3);
             }
         };
-        UPPER_CAMEL = new CaseFormat("UPPER_CAMEL", 3, CharMatcher.inRange('A', Matrix.MATRIX_TYPE_ZERO), str2) { // from class: com.google.common.base.CaseFormat.4
+        UPPER_CAMEL = new CaseFormat("UPPER_CAMEL", 3, CharMatcher.inRange('A', 'Z'), str2) { // from class: com.google.common.base.CaseFormat.4
             @Override // com.google.common.base.CaseFormat
             String normalizeWord(String str3) {
                 return CaseFormat.firstCharOnlyToUpper(str3);
             }
         };
-        UPPER_UNDERSCORE = new CaseFormat("UPPER_UNDERSCORE", 4, CharMatcher.m1486is('_'), str) { // from class: com.google.common.base.CaseFormat.5
+        UPPER_UNDERSCORE = new CaseFormat("UPPER_UNDERSCORE", 4, CharMatcher.is('_'), str) { // from class: com.google.common.base.CaseFormat.5
             @Override // com.google.common.base.CaseFormat
             String normalizeWord(String str3) {
                 return Ascii.toUpperCase(str3);
@@ -121,8 +120,7 @@ public abstract class CaseFormat {
         this.wordSeparator = str2;
     }
 
-    /* JADX INFO: renamed from: to */
-    public final String m1485to(CaseFormat caseFormat, String str) {
+    public final String to(CaseFormat caseFormat, String str) {
         Preconditions.checkNotNull(caseFormat);
         Preconditions.checkNotNull(str);
         return caseFormat == this ? str : convert(caseFormat, str);
@@ -172,13 +170,13 @@ public abstract class CaseFormat {
         /* JADX INFO: Access modifiers changed from: protected */
         @Override // com.google.common.base.Converter
         public String doForward(String str) {
-            return this.sourceFormat.m1485to(this.targetFormat, str);
+            return this.sourceFormat.to(this.targetFormat, str);
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
         @Override // com.google.common.base.Converter
         public String doBackward(String str) {
-            return this.targetFormat.m1485to(this.sourceFormat, str);
+            return this.targetFormat.to(this.sourceFormat, str);
         }
 
         @Override // com.google.common.base.Converter, com.google.common.base.Function

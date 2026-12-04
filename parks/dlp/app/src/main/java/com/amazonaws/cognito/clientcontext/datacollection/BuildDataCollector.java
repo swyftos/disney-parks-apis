@@ -5,7 +5,7 @@ import android.os.Build;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class BuildDataCollector extends DataCollector {
     @Override // com.amazonaws.cognito.clientcontext.datacollection.DataCollector
     public Map<String, String> collect(Context context) {

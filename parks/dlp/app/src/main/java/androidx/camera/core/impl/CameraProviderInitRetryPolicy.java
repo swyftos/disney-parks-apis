@@ -5,7 +5,7 @@ import androidx.camera.core.ExperimentalRetryPolicy;
 import androidx.camera.core.Logger;
 import androidx.camera.core.RetryPolicy;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @ExperimentalRetryPolicy
 public final class CameraProviderInitRetryPolicy implements RetryPolicyInternal {
     private final RetryPolicy mDelegatePolicy;
@@ -57,7 +57,7 @@ public final class CameraProviderInitRetryPolicy implements RetryPolicyInternal 
             if (!this.mBasePolicy.onRetryDecisionRequested(executionState).shouldRetry()) {
                 Throwable cause = executionState.getCause();
                 if (cause instanceof CameraValidator.CameraIdListIncorrectException) {
-                    Logger.m30e("CameraX", "The device might underreport the amount of the cameras. Finish the initialize task since we are already reaching the maximum number of retries.");
+                    Logger.e("CameraX", "The device might underreport the amount of the cameras. Finish the initialize task since we are already reaching the maximum number of retries.");
                     if (((CameraValidator.CameraIdListIncorrectException) cause).getAvailableCameraCount() > 0) {
                         return RetryPolicy.RetryConfig.COMPLETE_WITHOUT_FAILURE;
                     }

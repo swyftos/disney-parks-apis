@@ -5,7 +5,7 @@ import com.urbanairship.UALog;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public abstract class Action {
     public static final int SITUATION_AUTOMATION = 6;
     public static final int SITUATION_BACKGROUND_NOTIFICATION_ACTION_BUTTON = 5;
@@ -39,10 +39,10 @@ public abstract class Action {
     final ActionResult run(ActionArguments actionArguments) {
         try {
             if (!acceptsArguments(actionArguments)) {
-                UALog.m1741d("Action %s is unable to accept arguments: %s", this, actionArguments);
+                UALog.d("Action %s is unable to accept arguments: %s", this, actionArguments);
                 return ActionResult.newEmptyResultWithStatus(2);
             }
-            UALog.m1748i("Running action: %s arguments: %s", this, actionArguments);
+            UALog.i("Running action: %s arguments: %s", this, actionArguments);
             onStart(actionArguments);
             ActionResult actionResultPerform = perform(actionArguments);
             if (actionResultPerform == null) {
@@ -51,7 +51,7 @@ public abstract class Action {
             onFinish(actionArguments, actionResultPerform);
             return actionResultPerform;
         } catch (Exception e) {
-            UALog.m1746e(e, "Failed to run action %s", this);
+            UALog.e(e, "Failed to run action %s", this);
             return ActionResult.newErrorResult(e);
         }
     }

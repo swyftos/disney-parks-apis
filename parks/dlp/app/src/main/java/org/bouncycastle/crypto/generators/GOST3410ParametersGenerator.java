@@ -1,13 +1,12 @@
 package org.bouncycastle.crypto.generators;
 
-import androidx.media3.exoplayer.analytics.AnalyticsListener;
 import java.math.BigInteger;
 import java.security.SecureRandom;
 import org.bouncycastle.crypto.params.GOST3410Parameters;
 import org.bouncycastle.crypto.params.GOST3410ValidationParameters;
 import org.bouncycastle.util.BigIntegers;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class GOST3410ParametersGenerator {
     private static final BigInteger ONE = BigInteger.valueOf(1);
     private static final BigInteger TWO = BigInteger.valueOf(2);
@@ -293,7 +292,7 @@ public class GOST3410ParametersGenerator {
             bigIntegerArr3[0] = bigIntegerArr3[64];
             BigInteger bigInteger6 = TWO;
             int i6 = 1024;
-            BigInteger bigIntegerAdd = bigInteger6.pow(AnalyticsListener.EVENT_DRM_KEYS_LOADED).divide(bigInteger3.multiply(bigInteger4)).add(bigInteger6.pow(AnalyticsListener.EVENT_DRM_KEYS_LOADED).multiply(bigInteger5).divide(bigInteger3.multiply(bigInteger4).multiply(bigInteger6.pow(1024))));
+            BigInteger bigIntegerAdd = bigInteger6.pow(1023).divide(bigInteger3.multiply(bigInteger4)).add(bigInteger6.pow(1023).multiply(bigInteger5).divide(bigInteger3.multiply(bigInteger4).multiply(bigInteger6.pow(1024))));
             BigInteger bigIntegerMod = bigIntegerAdd.mod(bigInteger6);
             BigInteger bigInteger7 = ONE;
             if (bigIntegerMod.compareTo(bigInteger7) == 0) {
@@ -363,7 +362,7 @@ public class GOST3410ParametersGenerator {
             bigIntegerArr3[0] = bigIntegerArr3[32];
             BigInteger bigInteger6 = TWO;
             int i4 = 1024;
-            BigInteger bigIntegerAdd = bigInteger6.pow(AnalyticsListener.EVENT_DRM_KEYS_LOADED).divide(bigInteger3.multiply(bigInteger4)).add(bigInteger6.pow(AnalyticsListener.EVENT_DRM_KEYS_LOADED).multiply(bigInteger5).divide(bigInteger3.multiply(bigInteger4).multiply(bigInteger6.pow(1024))));
+            BigInteger bigIntegerAdd = bigInteger6.pow(1023).divide(bigInteger3.multiply(bigInteger4)).add(bigInteger6.pow(1023).multiply(bigInteger5).divide(bigInteger3.multiply(bigInteger4).multiply(bigInteger6.pow(1024))));
             BigInteger bigIntegerMod = bigIntegerAdd.mod(bigInteger6);
             BigInteger bigInteger7 = ONE;
             if (bigIntegerMod.compareTo(bigInteger7) == 0) {

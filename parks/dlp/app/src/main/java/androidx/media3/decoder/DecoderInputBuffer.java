@@ -4,6 +4,7 @@ import androidx.annotation.Nullable;
 import androidx.media3.common.Format;
 import androidx.media3.common.MediaLibraryInfo;
 import androidx.media3.common.util.UnstableApi;
+import androidx.media3.datasource.DataSchemeDataSource;
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
@@ -12,7 +13,7 @@ import java.lang.annotation.Target;
 import java.nio.ByteBuffer;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNull;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public class DecoderInputBuffer extends Buffer {
     public static final int BUFFER_REPLACEMENT_MODE_DIRECT = 2;
@@ -78,7 +79,7 @@ public class DecoderInputBuffer extends Buffer {
         }
     }
 
-    @EnsuresNonNull({"data"})
+    @EnsuresNonNull({DataSchemeDataSource.SCHEME_DATA})
     public void ensureSpaceForWrite(int i) {
         int i2 = i + this.paddingSize;
         ByteBuffer byteBuffer = this.data;

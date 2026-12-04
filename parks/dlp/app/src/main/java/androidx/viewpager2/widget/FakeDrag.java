@@ -5,9 +5,8 @@ import android.view.MotionEvent;
 import android.view.VelocityTracker;
 import android.view.ViewConfiguration;
 import androidx.recyclerview.widget.RecyclerView;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final class FakeDrag {
     private int mActualDraggedDistance;
     private long mFakeDragBeginTime;
@@ -40,7 +39,7 @@ final class FakeDrag {
         if (!this.mScrollEventAdapter.isIdle()) {
             this.mRecyclerView.stopScroll();
         }
-        addFakeMotionEvent(this.mFakeDragBeginTime, 0, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED);
+        addFakeMotionEvent(this.mFakeDragBeginTime, 0, 0.0f, 0.0f);
         return true;
     }
 
@@ -56,14 +55,10 @@ final class FakeDrag {
         boolean z = this.mViewPager.getOrientation() == 0;
         int i = z ? iRound : 0;
         int i2 = z ? 0 : iRound;
-        float f3 = BitmapDescriptorFactory.HUE_RED;
-        float f4 = z ? this.mRequestedDragDistance : 0.0f;
-        if (!z) {
-            f3 = this.mRequestedDragDistance;
-        }
-        float f5 = f3;
+        float f3 = z ? this.mRequestedDragDistance : 0.0f;
+        float f4 = z ? 0.0f : this.mRequestedDragDistance;
         this.mRecyclerView.scrollBy(i, i2);
-        addFakeMotionEvent(jUptimeMillis, 2, f4, f5);
+        addFakeMotionEvent(jUptimeMillis, 2, f3, f4);
         return true;
     }
 

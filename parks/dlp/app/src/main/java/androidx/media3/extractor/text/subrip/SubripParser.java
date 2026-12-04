@@ -4,7 +4,7 @@ import android.text.Html;
 import android.text.Spanned;
 import android.text.TextUtils;
 import androidx.annotation.VisibleForTesting;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.text.Cue;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.Consumer;
@@ -21,7 +21,7 @@ import java.util.Iterator;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class SubripParser implements SubtitleParser {
     public static final int CUE_REPLACEMENT_BEHAVIOR = 1;
@@ -46,7 +46,7 @@ public final class SubripParser implements SubtitleParser {
         this.parsableByteArray.reset(bArr, i + i2);
         this.parsableByteArray.setPosition(i);
         Charset charsetDetectUtfCharset = detectUtfCharset(this.parsableByteArray);
-        ArrayList arrayList = (outputOptions.startTimeUs == C0740C.TIME_UNSET || !outputOptions.outputAllCues) ? null : new ArrayList();
+        ArrayList arrayList = (outputOptions.startTimeUs == C.TIME_UNSET || !outputOptions.outputAllCues) ? null : new ArrayList();
         while (true) {
             String line = this.parsableByteArray.readLine(charsetDetectUtfCharset);
             if (line == null) {
@@ -57,7 +57,7 @@ public final class SubripParser implements SubtitleParser {
                     Integer.parseInt(line);
                     String line2 = this.parsableByteArray.readLine(charsetDetectUtfCharset);
                     if (line2 == null) {
-                        Log.m230w(str3, "Unexpected end");
+                        Log.w(str3, "Unexpected end");
                         break;
                     }
                     Matcher matcher = SUBRIP_TIMING_LINE.matcher(line2);
@@ -89,12 +89,12 @@ public final class SubripParser implements SubtitleParser {
                             }
                         }
                         long j = outputOptions.startTimeUs;
-                        if (j == C0740C.TIME_UNSET || timecode >= j) {
+                        if (j == C.TIME_UNSET || timecode >= j) {
                             consumer2 = consumer;
-                            consumer2.accept(new CuesWithTiming(ImmutableList.m1517of(buildCue(spannedFromHtml, str2)), timecode, timecode2 - timecode));
+                            consumer2.accept(new CuesWithTiming(ImmutableList.of(buildCue(spannedFromHtml, str2)), timecode, timecode2 - timecode));
                         } else {
                             if (arrayList != null) {
-                                arrayList.add(new CuesWithTiming(ImmutableList.m1517of(buildCue(spannedFromHtml, str2)), timecode, timecode2 - timecode));
+                                arrayList.add(new CuesWithTiming(ImmutableList.of(buildCue(spannedFromHtml, str2)), timecode, timecode2 - timecode));
                             }
                             consumer2 = consumer;
                         }
@@ -102,13 +102,13 @@ public final class SubripParser implements SubtitleParser {
                         str3 = str3;
                     } else {
                         str = str3;
-                        Log.m230w(str, "Skipping invalid timing: " + line2);
+                        Log.w(str, "Skipping invalid timing: " + line2);
                         consumer3 = consumer3;
                         str3 = str;
                     }
                 } catch (NumberFormatException unused) {
                     str = str3;
-                    Log.m230w(str, "Skipping invalid index: " + line);
+                    Log.w(str, "Skipping invalid index: " + line);
                 }
             }
         }

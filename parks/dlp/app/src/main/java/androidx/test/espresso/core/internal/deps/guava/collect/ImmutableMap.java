@@ -9,7 +9,7 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.SortedMap;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class ImmutableMap<K, V> implements Map<K, V>, Serializable {
     static final Map.Entry[] EMPTY_ENTRY_ARRAY = new Map.Entry[0];
     private transient ImmutableSet entrySet;

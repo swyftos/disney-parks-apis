@@ -8,16 +8,16 @@ import kotlin.reflect.jvm.internal.impl.descriptors.TypeParameterDescriptor;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nErasureTypeAttributes.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ErasureTypeAttributes.kt\norg/jetbrains/kotlin/types/ErasureTypeAttributes\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,35:1\n1#2:36\n*E\n"})
 public class ErasureTypeAttributes {
     private final SimpleType defaultType;
     private final TypeUsage howThisTypeIsUsed;
     private final Set visitedTypeParameters;
 
-    public ErasureTypeAttributes(@NotNull TypeUsage howThisTypeIsUsed, @Nullable Set<? extends TypeParameterDescriptor> set, @Nullable SimpleType simpleType) {
-        Intrinsics.checkNotNullParameter(howThisTypeIsUsed, "howThisTypeIsUsed");
-        this.howThisTypeIsUsed = howThisTypeIsUsed;
+    public ErasureTypeAttributes(@NotNull TypeUsage typeUsage, @Nullable Set<? extends TypeParameterDescriptor> set, @Nullable SimpleType simpleType) {
+        Intrinsics.checkNotNullParameter(typeUsage, "howThisTypeIsUsed");
+        this.howThisTypeIsUsed = typeUsage;
         this.visitedTypeParameters = set;
         this.defaultType = simpleType;
     }
@@ -38,13 +38,13 @@ public class ErasureTypeAttributes {
     }
 
     @NotNull
-    public ErasureTypeAttributes withNewVisitedTypeParameter(@NotNull TypeParameterDescriptor typeParameter) {
+    public ErasureTypeAttributes withNewVisitedTypeParameter(@NotNull TypeParameterDescriptor typeParameterDescriptor) {
         Set of;
-        Intrinsics.checkNotNullParameter(typeParameter, "typeParameter");
+        Intrinsics.checkNotNullParameter(typeParameterDescriptor, "typeParameter");
         TypeUsage howThisTypeIsUsed = getHowThisTypeIsUsed();
         Set<TypeParameterDescriptor> visitedTypeParameters = getVisitedTypeParameters();
-        if (visitedTypeParameters == null || (of = SetsKt.plus(visitedTypeParameters, typeParameter)) == null) {
-            of = SetsKt.setOf(typeParameter);
+        if (visitedTypeParameters == null || (of = SetsKt.plus(visitedTypeParameters, typeParameterDescriptor)) == null) {
+            of = SetsKt.setOf(typeParameterDescriptor);
         }
         return new ErasureTypeAttributes(howThisTypeIsUsed, of, getDefaultType());
     }

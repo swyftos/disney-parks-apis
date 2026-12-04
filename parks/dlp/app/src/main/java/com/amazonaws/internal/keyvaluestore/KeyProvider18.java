@@ -4,9 +4,10 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.security.KeyPairGeneratorSpec;
 import androidx.annotation.RequiresApi;
+import androidx.work.impl.WorkDatabaseVersions;
 import com.amazonaws.logging.Log;
 import com.amazonaws.logging.LogFactory;
-import com.amazonaws.services.p017s3.internal.crypto.JceEncryptionConstants;
+import com.amazonaws.services.s3.internal.crypto.JceEncryptionConstants;
 import com.amazonaws.util.Base64;
 import java.math.BigInteger;
 import java.security.Key;
@@ -20,8 +21,8 @@ import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
 import javax.security.auth.x500.X500Principal;
 
-/* JADX INFO: loaded from: classes2.dex */
-@RequiresApi(api = 18)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@RequiresApi(api = WorkDatabaseVersions.VERSION_18)
 public class KeyProvider18 implements KeyProvider {
     private static final Log logger = LogFactory.getLog(KeyProvider18.class);
     private Context context;

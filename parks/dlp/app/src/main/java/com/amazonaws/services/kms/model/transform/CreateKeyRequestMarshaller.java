@@ -11,11 +11,10 @@ import com.amazonaws.util.StringInputStream;
 import com.amazonaws.util.StringUtils;
 import com.amazonaws.util.json.AwsJsonWriter;
 import com.amazonaws.util.json.JsonUtils;
-import com.google.common.net.HttpHeaders;
 import java.io.StringWriter;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class CreateKeyRequestMarshaller implements Marshaller<Request<CreateKeyRequest>, CreateKeyRequest> {
     @Override // com.amazonaws.transform.Marshaller
     public Request<CreateKeyRequest> marshall(CreateKeyRequest createKeyRequest) {
@@ -52,7 +51,7 @@ public class CreateKeyRequestMarshaller implements Marshaller<Request<CreateKeyR
             }
             if (createKeyRequest.getOrigin() != null) {
                 String origin = createKeyRequest.getOrigin();
-                jsonWriter.name(HttpHeaders.ORIGIN);
+                jsonWriter.name("Origin");
                 jsonWriter.value(origin);
             }
             if (createKeyRequest.getCustomKeyStoreId() != null) {

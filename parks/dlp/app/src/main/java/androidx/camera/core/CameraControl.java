@@ -6,7 +6,7 @@ import androidx.annotation.RestrictTo;
 import androidx.camera.video.AudioStats;
 import com.google.common.util.concurrent.ListenableFuture;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public interface CameraControl {
     @NonNull
     ListenableFuture<Void> cancelFocusAndMetering();
@@ -18,7 +18,7 @@ public interface CameraControl {
     ListenableFuture<Integer> setExposureCompensationIndex(int i);
 
     @NonNull
-    ListenableFuture<Void> setLinearZoom(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d) float f);
+    ListenableFuture<Void> setLinearZoom(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 1.0d) float f);
 
     @NonNull
     ListenableFuture<Void> setZoomRatio(float f);

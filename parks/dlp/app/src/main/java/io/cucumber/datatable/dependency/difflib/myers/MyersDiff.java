@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class MyersDiff<T> implements DiffAlgorithm<T> {
     private final Equalizer DEFAULT_EQUALIZER;
     private final Equalizer equalizer;
@@ -88,12 +88,12 @@ public class MyersDiff<T> implements DiffAlgorithm<T> {
                 int i8 = i4 + i7;
                 int i9 = i8 + 1;
                 int i10 = i8 - 1;
-                if (i7 == i6 || (i7 != i5 && pathNodeArr[i10].f3827i < pathNodeArr[i9].f3827i)) {
+                if (i7 == i6 || (i7 != i5 && pathNodeArr[i10].i < pathNodeArr[i9].i)) {
                     pathNode = pathNodeArr[i9];
-                    i = pathNode.f3827i;
+                    i = pathNode.i;
                 } else {
                     pathNode = pathNodeArr[i10];
-                    i = pathNode.f3827i + 1;
+                    i = pathNode.i + 1;
                 }
                 pathNodeArr[i10] = pathNode2;
                 int i11 = i - i7;
@@ -110,7 +110,7 @@ public class MyersDiff<T> implements DiffAlgorithm<T> {
                         break;
                     }
                 }
-                if (i > diffNode.f3827i) {
+                if (i > diffNode.i) {
                     diffNode = new Snake(i, i11, diffNode);
                 }
                 pathNodeArr[i8] = diffNode;
@@ -150,17 +150,17 @@ public class MyersDiff<T> implements DiffAlgorithm<T> {
         }
         while (pathNode != null) {
             PathNode pathNode2 = pathNode.prev;
-            if (pathNode2 == null || pathNode2.f3828j < 0) {
+            if (pathNode2 == null || pathNode2.j < 0) {
                 break;
             }
             if (pathNode.isSnake()) {
                 throw new IllegalStateException("bad diffpath: found snake when looking for diff");
             }
-            int i = pathNode.f3827i;
-            int i2 = pathNode.f3828j;
+            int i = pathNode.i;
+            int i2 = pathNode.j;
             pathNode = pathNode.prev;
-            int i3 = pathNode.f3827i;
-            int i4 = pathNode.f3828j;
+            int i3 = pathNode.i;
+            int i4 = pathNode.j;
             Chunk chunk = new Chunk(i3, copyOfRange(list, i3, i));
             Chunk chunk2 = new Chunk(i4, copyOfRange(list2, i4, i2));
             if (chunk.size() == 0 && chunk2.size() != 0) {

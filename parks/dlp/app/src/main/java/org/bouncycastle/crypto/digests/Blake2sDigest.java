@@ -1,22 +1,19 @@
 package org.bouncycastle.crypto.digests;
 
-import com.google.common.base.Ascii;
 import org.bouncycastle.crypto.ExtendedDigest;
 import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.Pack;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class Blake2sDigest implements ExtendedDigest {
     private static final int[] blake2s_IV = {1779033703, -1150833019, 1013904242, -1521486534, 1359893119, -1694144372, 528734635, 1541459225};
-    private static final byte[][] blake2s_sigma = {new byte[]{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, Ascii.f3535VT, Ascii.f3524FF, Ascii.f3522CR, Ascii.f3532SO, Ascii.f3531SI}, new byte[]{Ascii.f3532SO, 10, 4, 8, 9, Ascii.f3531SI, Ascii.f3522CR, 6, 1, Ascii.f3524FF, 0, 2, Ascii.f3535VT, 7, 5, 3}, new byte[]{Ascii.f3535VT, 8, Ascii.f3524FF, 0, 5, 2, Ascii.f3531SI, Ascii.f3522CR, 10, Ascii.f3532SO, 3, 6, 7, 1, 9, 4}, new byte[]{7, 9, 3, 1, Ascii.f3522CR, Ascii.f3524FF, Ascii.f3535VT, Ascii.f3532SO, 2, 6, 5, 10, 4, 0, Ascii.f3531SI, 8}, new byte[]{9, 0, 5, 7, 2, 4, 10, Ascii.f3531SI, Ascii.f3532SO, 1, Ascii.f3535VT, Ascii.f3524FF, 6, 8, 3, Ascii.f3522CR}, new byte[]{2, Ascii.f3524FF, 6, 10, 0, Ascii.f3535VT, 8, 3, 4, Ascii.f3522CR, 7, 5, Ascii.f3531SI, Ascii.f3532SO, 1, 9}, new byte[]{Ascii.f3524FF, 5, 1, Ascii.f3531SI, Ascii.f3532SO, Ascii.f3522CR, 4, 10, 0, 7, 6, 3, 9, 2, 8, Ascii.f3535VT}, new byte[]{Ascii.f3522CR, Ascii.f3535VT, 7, Ascii.f3532SO, Ascii.f3524FF, 1, 3, 9, 5, 0, Ascii.f3531SI, 4, 8, 6, 2, 10}, new byte[]{6, Ascii.f3531SI, Ascii.f3532SO, 9, Ascii.f3535VT, 3, 0, 8, Ascii.f3524FF, 2, Ascii.f3522CR, 7, 1, 4, 10, 5}, new byte[]{10, 2, 8, 4, 7, 6, 1, 5, Ascii.f3531SI, Ascii.f3535VT, 9, Ascii.f3532SO, 3, Ascii.f3524FF, Ascii.f3522CR, 0}};
+    private static final byte[][] blake2s_sigma = {new byte[]{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15}, new byte[]{14, 10, 4, 8, 9, 15, 13, 6, 1, 12, 0, 2, 11, 7, 5, 3}, new byte[]{11, 8, 12, 0, 5, 2, 15, 13, 10, 14, 3, 6, 7, 1, 9, 4}, new byte[]{7, 9, 3, 1, 13, 12, 11, 14, 2, 6, 5, 10, 4, 0, 15, 8}, new byte[]{9, 0, 5, 7, 2, 4, 10, 15, 14, 1, 11, 12, 6, 8, 3, 13}, new byte[]{2, 12, 6, 10, 0, 11, 8, 3, 4, 13, 7, 5, 15, 14, 1, 9}, new byte[]{12, 5, 1, 15, 14, 13, 4, 10, 0, 7, 6, 3, 9, 2, 8, 11}, new byte[]{13, 11, 7, 14, 12, 1, 3, 9, 5, 0, 15, 4, 8, 6, 2, 10}, new byte[]{6, 15, 14, 9, 11, 3, 0, 8, 12, 2, 13, 7, 1, 4, 10, 5}, new byte[]{10, 2, 8, 4, 7, 6, 1, 5, 15, 11, 9, 14, 3, 12, 13, 0}};
     private byte[] buffer;
     private int bufferPos;
     private int[] chainValue;
     private int depth;
     private int digestLength;
-
-    /* JADX INFO: renamed from: f0 */
-    private int f4171f0;
+    private int f0;
     private int fanout;
     private int innerHashLength;
     private int[] internalState;
@@ -27,12 +24,8 @@ public class Blake2sDigest implements ExtendedDigest {
     private long nodeOffset;
     private byte[] personalization;
     private byte[] salt;
-
-    /* JADX INFO: renamed from: t0 */
-    private int f4172t0;
-
-    /* JADX INFO: renamed from: t1 */
-    private int f4173t1;
+    private int t0;
+    private int t1;
 
     public Blake2sDigest() {
         this(256);
@@ -54,9 +47,9 @@ public class Blake2sDigest implements ExtendedDigest {
         this.bufferPos = 0;
         this.internalState = new int[16];
         this.chainValue = null;
-        this.f4172t0 = 0;
-        this.f4173t1 = 0;
-        this.f4171f0 = 0;
+        this.t0 = 0;
+        this.t1 = 0;
+        this.f0 = 0;
         if (i < 8 || i > 256 || i % 8 != 0) {
             throw new IllegalArgumentException("BLAKE2s digest bit length must be a multiple of 8 and not greater than 256");
         }
@@ -73,9 +66,9 @@ public class Blake2sDigest implements ExtendedDigest {
         this.bufferPos = 0;
         this.internalState = new int[16];
         this.chainValue = null;
-        this.f4172t0 = 0;
-        this.f4173t1 = 0;
-        this.f4171f0 = 0;
+        this.t0 = 0;
+        this.t1 = 0;
+        this.f0 = 0;
         this.digestLength = i;
         this.nodeOffset = j;
         this.fanout = 0;
@@ -100,9 +93,9 @@ public class Blake2sDigest implements ExtendedDigest {
         this.bufferPos = 0;
         this.internalState = new int[16];
         this.chainValue = null;
-        this.f4172t0 = 0;
-        this.f4173t1 = 0;
-        this.f4171f0 = 0;
+        this.t0 = 0;
+        this.t1 = 0;
+        this.f0 = 0;
         this.digestLength = i;
         this.nodeOffset = j;
         init(bArr2, bArr3, bArr);
@@ -124,9 +117,9 @@ public class Blake2sDigest implements ExtendedDigest {
         this.bufferPos = 0;
         this.internalState = new int[16];
         this.chainValue = null;
-        this.f4172t0 = 0;
-        this.f4173t1 = 0;
-        this.f4171f0 = 0;
+        this.t0 = 0;
+        this.t1 = 0;
+        this.f0 = 0;
         this.bufferPos = blake2sDigest.bufferPos;
         this.buffer = Arrays.clone(blake2sDigest.buffer);
         this.keyLength = blake2sDigest.keyLength;
@@ -134,9 +127,9 @@ public class Blake2sDigest implements ExtendedDigest {
         this.digestLength = blake2sDigest.digestLength;
         this.internalState = Arrays.clone(this.internalState);
         this.chainValue = Arrays.clone(blake2sDigest.chainValue);
-        this.f4172t0 = blake2sDigest.f4172t0;
-        this.f4173t1 = blake2sDigest.f4173t1;
-        this.f4171f0 = blake2sDigest.f4171f0;
+        this.t0 = blake2sDigest.t0;
+        this.t1 = blake2sDigest.t1;
+        this.f0 = blake2sDigest.f0;
         this.salt = Arrays.clone(blake2sDigest.salt);
         this.personalization = Arrays.clone(blake2sDigest.personalization);
         this.fanout = blake2sDigest.fanout;
@@ -163,9 +156,9 @@ public class Blake2sDigest implements ExtendedDigest {
         this.bufferPos = 0;
         this.internalState = new int[16];
         this.chainValue = null;
-        this.f4172t0 = 0;
-        this.f4173t1 = 0;
-        this.f4171f0 = 0;
+        this.t0 = 0;
+        this.t1 = 0;
+        this.f0 = 0;
         init(null, null, bArr);
     }
 
@@ -185,9 +178,9 @@ public class Blake2sDigest implements ExtendedDigest {
         this.bufferPos = 0;
         this.internalState = new int[16];
         this.chainValue = null;
-        this.f4172t0 = 0;
-        this.f4173t1 = 0;
-        this.f4171f0 = 0;
+        this.t0 = 0;
+        this.t1 = 0;
+        this.f0 = 0;
         if (i < 1 || i > 32) {
             throw new IllegalArgumentException("Invalid digest length (required: 1 - 32)");
         }
@@ -195,8 +188,7 @@ public class Blake2sDigest implements ExtendedDigest {
         init(bArr2, bArr3, bArr);
     }
 
-    /* JADX INFO: renamed from: G */
-    private void m1996G(int i, int i2, int i3, int i4, int i5, int i6) {
+    private void G(int i, int i2, int i3, int i4, int i5, int i6) {
         int[] iArr = this.internalState;
         int i7 = iArr[i3] + iArr[i4] + i;
         iArr[i3] = i7;
@@ -225,21 +217,21 @@ public class Blake2sDigest implements ExtendedDigest {
         for (int i4 = 0; i4 < 10; i4++) {
             byte[][] bArr2 = blake2s_sigma;
             byte[] bArr3 = bArr2[i4];
-            m1996G(iArr[bArr3[0]], iArr[bArr3[1]], 0, 4, 8, 12);
+            G(iArr[bArr3[0]], iArr[bArr3[1]], 0, 4, 8, 12);
             byte[] bArr4 = bArr2[i4];
-            m1996G(iArr[bArr4[2]], iArr[bArr4[3]], 1, 5, 9, 13);
+            G(iArr[bArr4[2]], iArr[bArr4[3]], 1, 5, 9, 13);
             byte[] bArr5 = bArr2[i4];
-            m1996G(iArr[bArr5[4]], iArr[bArr5[5]], 2, 6, 10, 14);
+            G(iArr[bArr5[4]], iArr[bArr5[5]], 2, 6, 10, 14);
             byte[] bArr6 = bArr2[i4];
-            m1996G(iArr[bArr6[6]], iArr[bArr6[7]], 3, 7, 11, 15);
+            G(iArr[bArr6[6]], iArr[bArr6[7]], 3, 7, 11, 15);
             byte[] bArr7 = bArr2[i4];
-            m1996G(iArr[bArr7[8]], iArr[bArr7[9]], 0, 5, 10, 15);
+            G(iArr[bArr7[8]], iArr[bArr7[9]], 0, 5, 10, 15);
             byte[] bArr8 = bArr2[i4];
-            m1996G(iArr[bArr8[10]], iArr[bArr8[11]], 1, 6, 11, 12);
+            G(iArr[bArr8[10]], iArr[bArr8[11]], 1, 6, 11, 12);
             byte[] bArr9 = bArr2[i4];
-            m1996G(iArr[bArr9[12]], iArr[bArr9[13]], 2, 7, 8, 13);
+            G(iArr[bArr9[12]], iArr[bArr9[13]], 2, 7, 8, 13);
             byte[] bArr10 = bArr2[i4];
-            m1996G(iArr[bArr10[14]], iArr[bArr10[15]], 3, 4, 9, 14);
+            G(iArr[bArr10[14]], iArr[bArr10[15]], 3, 4, 9, 14);
         }
         while (true) {
             int[] iArr2 = this.chainValue;
@@ -308,9 +300,9 @@ public class Blake2sDigest implements ExtendedDigest {
         int[] iArr2 = blake2s_IV;
         System.arraycopy(iArr2, 0, this.internalState, this.chainValue.length, 4);
         int[] iArr3 = this.internalState;
-        iArr3[12] = this.f4172t0 ^ iArr2[4];
-        iArr3[13] = this.f4173t1 ^ iArr2[5];
-        iArr3[14] = this.f4171f0 ^ iArr2[6];
+        iArr3[12] = this.t0 ^ iArr2[4];
+        iArr3[13] = this.t1 ^ iArr2[5];
+        iArr3[14] = this.f0 ^ iArr2[6];
         iArr3[15] = iArr2[7];
     }
 
@@ -337,13 +329,13 @@ public class Blake2sDigest implements ExtendedDigest {
     public int doFinal(byte[] bArr, int i) {
         int[] iArr;
         int i2;
-        this.f4171f0 = -1;
-        int i3 = this.f4172t0;
+        this.f0 = -1;
+        int i3 = this.t0;
         int i4 = this.bufferPos;
         int i5 = i3 + i4;
-        this.f4172t0 = i5;
+        this.t0 = i5;
         if (i5 < 0 && i4 > (-i5)) {
-            this.f4173t1++;
+            this.t1++;
         }
         compress(this.buffer, 0);
         Arrays.fill(this.buffer, (byte) 0);
@@ -386,9 +378,9 @@ public class Blake2sDigest implements ExtendedDigest {
     @Override // org.bouncycastle.crypto.Digest
     public void reset() {
         this.bufferPos = 0;
-        this.f4171f0 = 0;
-        this.f4172t0 = 0;
-        this.f4173t1 = 0;
+        this.f0 = 0;
+        this.t0 = 0;
+        this.t1 = 0;
         this.chainValue = null;
         Arrays.fill(this.buffer, (byte) 0);
         byte[] bArr = this.key;
@@ -407,10 +399,10 @@ public class Blake2sDigest implements ExtendedDigest {
             this.bufferPos = i + 1;
             return;
         }
-        int i2 = this.f4172t0 + 64;
-        this.f4172t0 = i2;
+        int i2 = this.t0 + 64;
+        this.t0 = i2;
         if (i2 == 0) {
-            this.f4173t1++;
+            this.t1++;
         }
         compress(this.buffer, 0);
         Arrays.fill(this.buffer, (byte) 0);
@@ -429,10 +421,10 @@ public class Blake2sDigest implements ExtendedDigest {
             i3 = 64 - i4;
             if (i3 < i2) {
                 System.arraycopy(bArr, i, this.buffer, i4, i3);
-                int i5 = this.f4172t0 + 64;
-                this.f4172t0 = i5;
+                int i5 = this.t0 + 64;
+                this.t0 = i5;
                 if (i5 == 0) {
-                    this.f4173t1++;
+                    this.t1++;
                 }
                 compress(this.buffer, 0);
                 this.bufferPos = 0;
@@ -447,10 +439,10 @@ public class Blake2sDigest implements ExtendedDigest {
         int i7 = i6 - 64;
         int i8 = i + i3;
         while (i8 < i7) {
-            int i9 = this.f4172t0 + 64;
-            this.f4172t0 = i9;
+            int i9 = this.t0 + 64;
+            this.t0 = i9;
             if (i9 == 0) {
-                this.f4173t1++;
+                this.t1++;
             }
             compress(bArr, i8);
             i8 += 64;

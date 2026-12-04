@@ -1,6 +1,5 @@
 package kotlin.reflect.jvm.internal.impl.protobuf;
 
-import ch.qos.logback.core.CoreConstants;
 import java.io.IOException;
 import java.io.Serializable;
 import java.lang.reflect.InvocationTargetException;
@@ -11,7 +10,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class GeneratedMessageLite extends AbstractMessageLite implements Serializable {
 
     public interface ExtendableMessageOrBuilder<MessageType extends ExtendableMessage> extends MessageLiteOrBuilder {
@@ -48,7 +47,7 @@ public abstract class GeneratedMessageLite extends AbstractMessageLite implement
 
         @Override // kotlin.reflect.jvm.internal.impl.protobuf.AbstractMessageLite.Builder
         /* JADX INFO: renamed from: clone */
-        public BuilderType mo5737clone() {
+        public BuilderType mo30clone() {
             throw new UnsupportedOperationException("This is supposed to be overridden by subclasses.");
         }
 
@@ -123,7 +122,7 @@ public abstract class GeneratedMessageLite extends AbstractMessageLite implement
             private final boolean messageSetWireFormat;
             private Map.Entry next;
 
-            /* synthetic */ ExtensionWriter(ExtendableMessage extendableMessage, boolean z, C71341 c71341) {
+            /* synthetic */ ExtensionWriter(ExtendableMessage extendableMessage, boolean z, AnonymousClass1 anonymousClass1) {
                 this(z);
             }
 
@@ -190,7 +189,7 @@ public abstract class GeneratedMessageLite extends AbstractMessageLite implement
 
         @Override // kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite.Builder, kotlin.reflect.jvm.internal.impl.protobuf.AbstractMessageLite.Builder
         /* JADX INFO: renamed from: clone */
-        public BuilderType mo5737clone() {
+        public BuilderType mo30clone() {
             throw new UnsupportedOperationException("This is supposed to be overridden by subclasses.");
         }
 
@@ -249,7 +248,7 @@ public abstract class GeneratedMessageLite extends AbstractMessageLite implement
             }
             codedInputStream.popLimit(iPushLimit);
         } else {
-            int i2 = C71341.$SwitchMap$com$google$protobuf$WireFormat$JavaType[generatedExtensionFindLiteExtensionByNumber.descriptor.getLiteJavaType().ordinal()];
+            int i2 = AnonymousClass1.$SwitchMap$com$google$protobuf$WireFormat$JavaType[generatedExtensionFindLiteExtensionByNumber.descriptor.getLiteJavaType().ordinal()];
             if (i2 == 1) {
                 MessageLite.Builder builder = (generatedExtensionFindLiteExtensionByNumber.descriptor.isRepeated() || (messageLite2 = (MessageLite) fieldSet.getField(generatedExtensionFindLiteExtensionByNumber.descriptor)) == null) ? null : messageLite2.toBuilder();
                 if (builder == null) {
@@ -282,8 +281,8 @@ public abstract class GeneratedMessageLite extends AbstractMessageLite implement
         return true;
     }
 
-    /* JADX INFO: renamed from: kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite$1 */
-    static /* synthetic */ class C71341 {
+    /* JADX INFO: renamed from: kotlin.reflect.jvm.internal.impl.protobuf.GeneratedMessageLite$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$WireFormat$JavaType;
 
         static {
@@ -417,7 +416,7 @@ public abstract class GeneratedMessageLite extends AbstractMessageLite implement
             this.descriptor = extensionDescriptor;
             this.singularType = cls;
             if (Internal.EnumLite.class.isAssignableFrom(cls)) {
-                this.enumValueOf = GeneratedMessageLite.getMethodOrDie(cls, CoreConstants.VALUE_OF, Integer.TYPE);
+                this.enumValueOf = GeneratedMessageLite.getMethodOrDie(cls, "valueOf", Integer.TYPE);
             } else {
                 this.enumValueOf = null;
             }

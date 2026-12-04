@@ -2,7 +2,7 @@ package com.google.common.hash;
 
 import java.nio.charset.Charset;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class AbstractHasher implements Hasher {
     @Override // com.google.common.hash.Hasher, com.google.common.hash.PrimitiveSink
     public abstract Hasher putBytes(byte[] bArr, int i, int i2);

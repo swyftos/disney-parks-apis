@@ -1,9 +1,10 @@
 package com.bumptech.glide.load.engine;
 
+import ch.qos.logback.core.CoreConstants;
 import com.bumptech.glide.load.Key;
 import java.security.MessageDigest;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final class DataCacheKey implements Key {
     private final Key signature;
     private final Key sourceKey;
@@ -28,7 +29,7 @@ final class DataCacheKey implements Key {
     }
 
     public String toString() {
-        return "DataCacheKey{sourceKey=" + this.sourceKey + ", signature=" + this.signature + '}';
+        return "DataCacheKey{sourceKey=" + this.sourceKey + ", signature=" + this.signature + CoreConstants.CURLY_RIGHT;
     }
 
     @Override // com.bumptech.glide.load.Key

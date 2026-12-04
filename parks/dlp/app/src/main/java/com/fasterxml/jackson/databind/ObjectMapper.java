@@ -1,7 +1,8 @@
 package com.fasterxml.jackson.databind;
 
-import com.contentsquare.android.core.system.DeviceInfo;
+import com.disney.id.android.tracker.OneIDTrackerEvent;
 import com.facebook.common.callercontext.ContextChain;
+import com.facebook.common.util.UriUtil;
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonSetter;
@@ -23,8 +24,8 @@ import com.fasterxml.jackson.core.StreamWriteFeature;
 import com.fasterxml.jackson.core.TreeNode;
 import com.fasterxml.jackson.core.Version;
 import com.fasterxml.jackson.core.Versioned;
-import com.fasterxml.jackson.core.p028io.CharacterEscapes;
-import com.fasterxml.jackson.core.p028io.SegmentedStringWriter;
+import com.fasterxml.jackson.core.io.CharacterEscapes;
+import com.fasterxml.jackson.core.io.SegmentedStringWriter;
 import com.fasterxml.jackson.core.type.ResolvedType;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.core.util.ByteArrayBuilder;
@@ -107,7 +108,7 @@ import java.util.TimeZone;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class ObjectMapper extends ObjectCodec implements Versioned, Serializable {
     protected static final AnnotationIntrospector DEFAULT_ANNOTATION_INTROSPECTOR;
     protected static final BaseSettings DEFAULT_BASE;
@@ -180,7 +181,7 @@ public class ObjectMapper extends ObjectCodec implements Versioned, Serializable
             if (javaType.isPrimitive()) {
                 return false;
             }
-            int i = C33383.f3426x3ef634e7[this._appliesFor.ordinal()];
+            int i = AnonymousClass3.$SwitchMap$com$fasterxml$jackson$databind$ObjectMapper$DefaultTyping[this._appliesFor.ordinal()];
             if (i == 1) {
                 while (javaType.isArrayType()) {
                     javaType = javaType.getContentType();
@@ -207,33 +208,31 @@ public class ObjectMapper extends ObjectCodec implements Versioned, Serializable
         }
     }
 
-    /* JADX INFO: renamed from: com.fasterxml.jackson.databind.ObjectMapper$3 */
-    static /* synthetic */ class C33383 {
-
-        /* JADX INFO: renamed from: $SwitchMap$com$fasterxml$jackson$databind$ObjectMapper$DefaultTyping */
-        static final /* synthetic */ int[] f3426x3ef634e7;
+    /* JADX INFO: renamed from: com.fasterxml.jackson.databind.ObjectMapper$3, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass3 {
+        static final /* synthetic */ int[] $SwitchMap$com$fasterxml$jackson$databind$ObjectMapper$DefaultTyping;
 
         static {
             int[] iArr = new int[DefaultTyping.values().length];
-            f3426x3ef634e7 = iArr;
+            $SwitchMap$com$fasterxml$jackson$databind$ObjectMapper$DefaultTyping = iArr;
             try {
                 iArr[DefaultTyping.NON_CONCRETE_AND_ARRAYS.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f3426x3ef634e7[DefaultTyping.OBJECT_AND_NON_CONCRETE.ordinal()] = 2;
+                $SwitchMap$com$fasterxml$jackson$databind$ObjectMapper$DefaultTyping[DefaultTyping.OBJECT_AND_NON_CONCRETE.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                f3426x3ef634e7[DefaultTyping.NON_FINAL.ordinal()] = 3;
+                $SwitchMap$com$fasterxml$jackson$databind$ObjectMapper$DefaultTyping[DefaultTyping.NON_FINAL.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
             try {
-                f3426x3ef634e7[DefaultTyping.EVERYTHING.ordinal()] = 4;
+                $SwitchMap$com$fasterxml$jackson$databind$ObjectMapper$DefaultTyping[DefaultTyping.EVERYTHING.ordinal()] = 4;
             } catch (NoSuchFieldError unused4) {
             }
             try {
-                f3426x3ef634e7[DefaultTyping.JAVA_LANG_OBJECT.ordinal()] = 5;
+                $SwitchMap$com$fasterxml$jackson$databind$ObjectMapper$DefaultTyping[DefaultTyping.JAVA_LANG_OBJECT.ordinal()] = 5;
             } catch (NoSuchFieldError unused5) {
             }
         }
@@ -783,18 +782,18 @@ public class ObjectMapper extends ObjectCodec implements Versioned, Serializable
     }
 
     public ObjectMapper activateDefaultTyping(PolymorphicTypeValidator polymorphicTypeValidator, DefaultTyping defaultTyping) {
-        return activateDefaultTyping(polymorphicTypeValidator, defaultTyping, JsonTypeInfo.EnumC3332As.WRAPPER_ARRAY);
+        return activateDefaultTyping(polymorphicTypeValidator, defaultTyping, JsonTypeInfo.As.WRAPPER_ARRAY);
     }
 
-    public ObjectMapper activateDefaultTyping(PolymorphicTypeValidator polymorphicTypeValidator, DefaultTyping defaultTyping, JsonTypeInfo.EnumC3332As enumC3332As) {
-        if (enumC3332As == JsonTypeInfo.EnumC3332As.EXTERNAL_PROPERTY) {
-            throw new IllegalArgumentException("Cannot use includeAs of " + enumC3332As);
+    public ObjectMapper activateDefaultTyping(PolymorphicTypeValidator polymorphicTypeValidator, DefaultTyping defaultTyping, JsonTypeInfo.As as) {
+        if (as == JsonTypeInfo.As.EXTERNAL_PROPERTY) {
+            throw new IllegalArgumentException("Cannot use includeAs of " + as);
         }
-        return setDefaultTyping(_constructDefaultTypeResolverBuilder(defaultTyping, polymorphicTypeValidator).init(JsonTypeInfo.EnumC3333Id.CLASS, null).inclusion(enumC3332As));
+        return setDefaultTyping(_constructDefaultTypeResolverBuilder(defaultTyping, polymorphicTypeValidator).init(JsonTypeInfo.Id.CLASS, null).inclusion(as));
     }
 
     public ObjectMapper activateDefaultTypingAsProperty(PolymorphicTypeValidator polymorphicTypeValidator, DefaultTyping defaultTyping, String str) {
-        return setDefaultTyping(_constructDefaultTypeResolverBuilder(defaultTyping, getPolymorphicTypeValidator()).init(JsonTypeInfo.EnumC3333Id.CLASS, null).inclusion(JsonTypeInfo.EnumC3332As.PROPERTY).typeProperty(str));
+        return setDefaultTyping(_constructDefaultTypeResolverBuilder(defaultTyping, getPolymorphicTypeValidator()).init(JsonTypeInfo.Id.CLASS, null).inclusion(JsonTypeInfo.As.PROPERTY).typeProperty(str));
     }
 
     public ObjectMapper deactivateDefaultTyping() {
@@ -814,12 +813,12 @@ public class ObjectMapper extends ObjectCodec implements Versioned, Serializable
 
     @Deprecated
     public ObjectMapper enableDefaultTyping(DefaultTyping defaultTyping) {
-        return enableDefaultTyping(defaultTyping, JsonTypeInfo.EnumC3332As.WRAPPER_ARRAY);
+        return enableDefaultTyping(defaultTyping, JsonTypeInfo.As.WRAPPER_ARRAY);
     }
 
     @Deprecated
-    public ObjectMapper enableDefaultTyping(DefaultTyping defaultTyping, JsonTypeInfo.EnumC3332As enumC3332As) {
-        return activateDefaultTyping(getPolymorphicTypeValidator(), defaultTyping, enumC3332As);
+    public ObjectMapper enableDefaultTyping(DefaultTyping defaultTyping, JsonTypeInfo.As as) {
+        return activateDefaultTyping(getPolymorphicTypeValidator(), defaultTyping, as);
     }
 
     @Deprecated
@@ -1155,7 +1154,7 @@ public class ObjectMapper extends ObjectCodec implements Versioned, Serializable
     }
 
     public JsonNode readTree(String str) throws JsonProcessingException {
-        _assertNotNull("content", str);
+        _assertNotNull(UriUtil.LOCAL_CONTENT_SCHEME, str);
         try {
             return _readTreeAndClose(this._jsonFactory.createParser(str));
         } catch (JsonProcessingException e) {
@@ -1166,12 +1165,12 @@ public class ObjectMapper extends ObjectCodec implements Versioned, Serializable
     }
 
     public JsonNode readTree(byte[] bArr) throws IOException {
-        _assertNotNull("content", bArr);
+        _assertNotNull(UriUtil.LOCAL_CONTENT_SCHEME, bArr);
         return _readTreeAndClose(this._jsonFactory.createParser(bArr));
     }
 
     public JsonNode readTree(byte[] bArr, int i, int i2) throws IOException {
-        _assertNotNull("content", bArr);
+        _assertNotNull(UriUtil.LOCAL_CONTENT_SCHEME, bArr);
         return _readTreeAndClose(this._jsonFactory.createParser(bArr, i, i2));
     }
 
@@ -1181,7 +1180,7 @@ public class ObjectMapper extends ObjectCodec implements Versioned, Serializable
     }
 
     public JsonNode readTree(URL url) throws IOException {
-        _assertNotNull("source", url);
+        _assertNotNull(OneIDTrackerEvent.EVENT_PARAM_REPORTING_SOURCE, url);
         return _readTreeAndClose(this._jsonFactory.createParser(url));
     }
 
@@ -1336,17 +1335,17 @@ public class ObjectMapper extends ObjectCodec implements Versioned, Serializable
     }
 
     public <T> T readValue(String str, Class<T> cls) throws JsonProcessingException {
-        _assertNotNull("content", str);
+        _assertNotNull(UriUtil.LOCAL_CONTENT_SCHEME, str);
         return (T) readValue(str, this._typeFactory.constructType(cls));
     }
 
     public <T> T readValue(String str, TypeReference<T> typeReference) throws JsonProcessingException {
-        _assertNotNull("content", str);
+        _assertNotNull(UriUtil.LOCAL_CONTENT_SCHEME, str);
         return (T) readValue(str, this._typeFactory.constructType((TypeReference<?>) typeReference));
     }
 
     public <T> T readValue(String str, JavaType javaType) throws JsonProcessingException {
-        _assertNotNull("content", str);
+        _assertNotNull(UriUtil.LOCAL_CONTENT_SCHEME, str);
         try {
             return (T) _readMapAndClose(this._jsonFactory.createParser(str), javaType);
         } catch (JsonProcessingException e) {
@@ -1442,7 +1441,7 @@ public class ObjectMapper extends ObjectCodec implements Versioned, Serializable
     }
 
     public void writeValue(Writer writer, Object obj) throws IOException {
-        _assertNotNull(DeviceInfo.WIDTH, writer);
+        _assertNotNull("w", writer);
         _configAndWriteValue(this._jsonFactory.createGenerator(writer), obj);
     }
 

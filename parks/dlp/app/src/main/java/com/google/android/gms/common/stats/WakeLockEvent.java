@@ -4,13 +4,12 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import android.text.TextUtils;
 import androidx.annotation.NonNull;
-import ch.qos.logback.classic.net.SyslogAppender;
 import com.google.android.gms.common.annotation.KeepForSdk;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @KeepForSdk
 @SafeParcelable.Class(creator = "WakeLockEventCreator")
 @Deprecated
@@ -97,29 +96,29 @@ public final class WakeLockEvent extends StatsEvent {
         String str4 = this.zzd;
         boolean z = this.zzo;
         StringBuilder sb = new StringBuilder();
-        sb.append(SyslogAppender.DEFAULT_STACKTRACE_PATTERN);
+        sb.append("\t");
         sb.append(str4);
-        sb.append(SyslogAppender.DEFAULT_STACKTRACE_PATTERN);
+        sb.append("\t");
         sb.append(i2);
-        sb.append(SyslogAppender.DEFAULT_STACKTRACE_PATTERN);
+        sb.append("\t");
         sb.append(strJoin);
-        sb.append(SyslogAppender.DEFAULT_STACKTRACE_PATTERN);
+        sb.append("\t");
         sb.append(i);
-        sb.append(SyslogAppender.DEFAULT_STACKTRACE_PATTERN);
+        sb.append("\t");
         if (str == null) {
             str = "";
         }
         sb.append(str);
-        sb.append(SyslogAppender.DEFAULT_STACKTRACE_PATTERN);
+        sb.append("\t");
         if (str2 == null) {
             str2 = "";
         }
         sb.append(str2);
-        sb.append(SyslogAppender.DEFAULT_STACKTRACE_PATTERN);
+        sb.append("\t");
         sb.append(f);
-        sb.append(SyslogAppender.DEFAULT_STACKTRACE_PATTERN);
+        sb.append("\t");
         sb.append(str3 != null ? str3 : "");
-        sb.append(SyslogAppender.DEFAULT_STACKTRACE_PATTERN);
+        sb.append("\t");
         sb.append(z);
         return sb.toString();
     }

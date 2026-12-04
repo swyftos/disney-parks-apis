@@ -2,10 +2,9 @@ package ch.qos.logback.core.joran.spi;
 
 import ch.qos.logback.core.Context;
 import ch.qos.logback.core.spi.ContextAwareImpl;
-import gherkin.GherkinLanguageConstants;
 import org.xml.sax.Locator;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class CAI_WithLocatorSupport extends ContextAwareImpl {
     CAI_WithLocatorSupport(Context context, Interpreter interpreter) {
         super(context, interpreter);
@@ -17,6 +16,6 @@ class CAI_WithLocatorSupport extends ContextAwareImpl {
         if (locator == null) {
             return Interpreter.class.getName() + "@NA:NA";
         }
-        return Interpreter.class.getName() + GherkinLanguageConstants.TAG_PREFIX + locator.getLineNumber() + ":" + locator.getColumnNumber();
+        return Interpreter.class.getName() + "@" + locator.getLineNumber() + ":" + locator.getColumnNumber();
     }
 }

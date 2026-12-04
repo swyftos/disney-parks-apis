@@ -1,9 +1,8 @@
 package androidx.emoji2.text.flatbuffer;
 
 import java.nio.ByteBuffer;
-import org.bouncycastle.asn1.cmc.BodyPartID;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class IntVector extends BaseVector {
     public IntVector __assign(int i, ByteBuffer byteBuffer) {
         __reset(i, 4, byteBuffer);
@@ -11,10 +10,10 @@ public final class IntVector extends BaseVector {
     }
 
     public int get(int i) {
-        return this.f91bb.getInt(__element(i));
+        return this.bb.getInt(__element(i));
     }
 
     public long getAsUnsigned(int i) {
-        return ((long) get(i)) & BodyPartID.bodyIdMax;
+        return ((long) get(i)) & 4294967295L;
     }
 }

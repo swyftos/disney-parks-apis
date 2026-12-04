@@ -5,7 +5,7 @@ import java.io.IOException;
 import java.util.Enumeration;
 import java.util.NoSuchElementException;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class BEROctetString extends ASN1OctetString {
     private final int chunkSize;
     private final ASN1OctetString[] octs;

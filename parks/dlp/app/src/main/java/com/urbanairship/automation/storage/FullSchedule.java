@@ -4,9 +4,10 @@ import androidx.annotation.RestrictTo;
 import androidx.room.Embedded;
 import androidx.room.Ignore;
 import androidx.room.Relation;
+import ch.qos.logback.core.CoreConstants;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class FullSchedule {
 
@@ -23,6 +24,6 @@ public class FullSchedule {
 
     @Ignore
     public String toString() {
-        return "FullSchedule{schedule=" + this.schedule + ", triggers=" + this.triggers + '}';
+        return "FullSchedule{schedule=" + this.schedule + ", triggers=" + this.triggers + CoreConstants.CURLY_RIGHT;
     }
 }

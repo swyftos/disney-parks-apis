@@ -14,13 +14,12 @@ import com.rnmaps.maps.SizeReportingShadowNode;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @ReactModule(name = CalloutManager.REACT_CLASS)
 public class CalloutManager extends ViewGroupManager<MapCallout> implements RNMapsCalloutManagerInterface<MapCallout> {
     public static final String REACT_CLASS = "RNMapsCallout";
     private final RNMapsCalloutManagerDelegate<MapCallout, CalloutManager> delegate;
 
-    @Override // com.facebook.react.viewmanagers.RNMapsCalloutManagerInterface
     public void setAlphaHitTest(MapCallout mapCallout, boolean z) {
     }
 
@@ -29,40 +28,34 @@ public class CalloutManager extends ViewGroupManager<MapCallout> implements RNMa
         this.delegate = new RNMapsCalloutManagerDelegate<>(this);
     }
 
-    @Override // com.facebook.react.uimanager.ViewManager
     public ViewManagerDelegate<MapCallout> getDelegate() {
         return this.delegate;
     }
 
-    @Override // com.facebook.react.uimanager.ViewManager, com.facebook.react.bridge.NativeModule
     public String getName() {
         return REACT_CLASS;
     }
 
-    @Override // com.facebook.react.uimanager.ViewManager
     public MapCallout createViewInstance(ThemedReactContext themedReactContext) {
         return new MapCallout(themedReactContext);
     }
 
-    @Override // com.facebook.react.uimanager.BaseViewManager, com.facebook.react.uimanager.ViewManager
     @Nullable
     public Map<String, Object> getExportedCustomBubblingEventTypeConstants() {
         return MapCallout.getExportedCustomBubblingEventTypeConstants();
     }
 
-    @Override // com.facebook.react.uimanager.BaseViewManager, com.facebook.react.uimanager.ViewManager
     @Nullable
     public Map<String, Object> getExportedCustomDirectEventTypeConstants() {
         return new HashMap();
     }
 
-    @Override // com.facebook.react.viewmanagers.RNMapsCalloutManagerInterface
     public void setTooltip(MapCallout mapCallout, boolean z) {
         mapCallout.setTooltip(z);
     }
 
-    @Override // com.facebook.react.uimanager.ViewGroupManager, com.facebook.react.uimanager.ViewManager
-    public LayoutShadowNode createShadowNodeInstance() {
+    /* JADX INFO: renamed from: createShadowNodeInstance, reason: merged with bridge method [inline-methods] */
+    public LayoutShadowNode m407createShadowNodeInstance() {
         return new SizeReportingShadowNode();
     }
 }

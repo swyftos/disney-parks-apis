@@ -13,9 +13,8 @@ import androidx.appcompat.R;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.ViewPropertyAnimatorCompat;
 import androidx.core.view.ViewPropertyAnimatorListener;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 abstract class AbsActionBarView extends ViewGroup {
     protected ActionMenuPresenter mActionMenuPresenter;
     protected int mContentHeight;
@@ -111,14 +110,14 @@ abstract class AbsActionBarView extends ViewGroup {
         }
         if (i == 0) {
             if (getVisibility() != 0) {
-                setAlpha(BitmapDescriptorFactory.HUE_RED);
+                setAlpha(0.0f);
             }
             ViewPropertyAnimatorCompat viewPropertyAnimatorCompatAlpha = ViewCompat.animate(this).alpha(1.0f);
             viewPropertyAnimatorCompatAlpha.setDuration(j);
             viewPropertyAnimatorCompatAlpha.setListener(this.mVisAnimListener.withFinalVisibility(viewPropertyAnimatorCompatAlpha, i));
             return viewPropertyAnimatorCompatAlpha;
         }
-        ViewPropertyAnimatorCompat viewPropertyAnimatorCompatAlpha2 = ViewCompat.animate(this).alpha(BitmapDescriptorFactory.HUE_RED);
+        ViewPropertyAnimatorCompat viewPropertyAnimatorCompatAlpha2 = ViewCompat.animate(this).alpha(0.0f);
         viewPropertyAnimatorCompatAlpha2.setDuration(j);
         viewPropertyAnimatorCompatAlpha2.setListener(this.mVisAnimListener.withFinalVisibility(viewPropertyAnimatorCompatAlpha2, i));
         return viewPropertyAnimatorCompatAlpha2;

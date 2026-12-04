@@ -9,7 +9,7 @@ import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible(emulated = true)
 public final class BigIntegerMath {
     static final BigInteger SQRT2_PRECOMPUTED_BITS = new BigInteger("16a09e667f3bcc908b2fb1366ea957d3e3adec17512775099da2f590b0667322a", 16);
@@ -33,7 +33,7 @@ public final class BigIntegerMath {
         MathPreconditions.checkPositive("x", (BigInteger) Preconditions.checkNotNull(bigInteger));
         int iBitLength = bigInteger.bitLength();
         int i = iBitLength - 1;
-        switch (C40751.$SwitchMap$java$math$RoundingMode[roundingMode.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$java$math$RoundingMode[roundingMode.ordinal()]) {
             case 1:
                 MathPreconditions.checkRoundingUnnecessary(isPowerOfTwo(bigInteger));
             case 2:
@@ -54,8 +54,8 @@ public final class BigIntegerMath {
         }
     }
 
-    /* JADX INFO: renamed from: com.google.common.math.BigIntegerMath$1 */
-    static /* synthetic */ class C40751 {
+    /* JADX INFO: renamed from: com.google.common.math.BigIntegerMath$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$java$math$RoundingMode;
 
         static {
@@ -128,7 +128,7 @@ public final class BigIntegerMath {
             }
             iCompareTo = i;
         }
-        switch (C40751.$SwitchMap$java$math$RoundingMode[roundingMode.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$java$math$RoundingMode[roundingMode.ordinal()]) {
             case 1:
                 MathPreconditions.checkRoundingUnnecessary(iCompareTo == 0);
             case 2:
@@ -153,7 +153,7 @@ public final class BigIntegerMath {
             return BigInteger.valueOf(LongMath.sqrt(bigInteger.longValue(), roundingMode));
         }
         BigInteger bigIntegerSqrtFloor = sqrtFloor(bigInteger);
-        switch (C40751.$SwitchMap$java$math$RoundingMode[roundingMode.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$java$math$RoundingMode[roundingMode.ordinal()]) {
             case 1:
                 MathPreconditions.checkRoundingUnnecessary(bigIntegerSqrtFloor.pow(2).equals(bigInteger));
             case 2:

@@ -3,7 +3,9 @@ package androidx.profileinstaller;
 import android.content.res.AssetManager;
 import android.os.Build;
 import androidx.annotation.NonNull;
+import androidx.annotation.RequiresApi;
 import androidx.annotation.RestrictTo;
+import ch.qos.logback.core.CoreConstants;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -11,11 +13,10 @@ import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.nio.channels.FileChannel;
-import java.nio.channels.FileLock;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@RequiresApi(19)
 @RestrictTo({RestrictTo.Scope.LIBRARY})
 public class DeviceProfileWriter {
     private final String mApkName;
@@ -68,10 +69,7 @@ public class DeviceProfileWriter {
             }
         } else {
             try {
-                if (!this.mCurProfile.createNewFile()) {
-                    result(4, null);
-                    return false;
-                }
+                this.mCurProfile.createNewFile();
             } catch (IOException unused) {
                 result(4, null);
                 return false;
@@ -140,7 +138,6 @@ public class DeviceProfileWriter {
                         }
                     } catch (IOException e2) {
                         this.mDiagnostics.onResultReceived(7, e2);
-                        inputStream.close();
                         return null;
                     }
                 } catch (IllegalStateException e3) {
@@ -150,6 +147,7 @@ public class DeviceProfileWriter {
                 }
             } catch (IOException e4) {
                 this.mDiagnostics.onResultReceived(7, e4);
+                inputStream.close();
                 return null;
             }
         } finally {
@@ -242,87 +240,79 @@ public class DeviceProfileWriter {
                 try {
                     FileOutputStream fileOutputStream = new FileOutputStream(this.mCurProfile);
                     try {
-                        FileChannel channel = fileOutputStream.getChannel();
-                        try {
-                            FileLock fileLockTryLock = channel.tryLock();
-                            try {
-                                Encoding.writeAll(byteArrayInputStream, fileOutputStream, fileLockTryLock);
-                                result(1, null);
-                                if (fileLockTryLock != null) {
-                                    fileLockTryLock.close();
-                                }
-                                channel.close();
-                                fileOutputStream.close();
-                                byteArrayInputStream.close();
-                                this.mTranscodedProfile = null;
-                                this.mProfile = null;
-                                return true;
-                            } catch (Throwable th) {
-                                if (fileLockTryLock != null) {
-                                    try {
-                                        fileLockTryLock.close();
-                                    } catch (Throwable th2) {
-                                        th.addSuppressed(th2);
-                                    }
-                                }
-                                throw th;
-                            }
-                        } catch (Throwable th3) {
-                            if (channel != null) {
-                                try {
-                                    channel.close();
-                                } catch (Throwable th4) {
-                                    th3.addSuppressed(th4);
-                                }
-                            }
-                            throw th3;
-                        }
-                    } catch (Throwable th5) {
+                        Encoding.writeAll(byteArrayInputStream, fileOutputStream);
+                        result(1, null);
+                        fileOutputStream.close();
+                        byteArrayInputStream.close();
+                        this.mTranscodedProfile = null;
+                        this.mProfile = null;
+                        return true;
+                    } catch (Throwable th) {
                         try {
                             fileOutputStream.close();
-                        } catch (Throwable th6) {
-                            th5.addSuppressed(th6);
+                        } catch (Throwable th2) {
+                            th.addSuppressed(th2);
                         }
-                        throw th5;
+                        throw th;
                     }
-                } catch (Throwable th7) {
+                } catch (Throwable th3) {
                     try {
                         byteArrayInputStream.close();
-                    } catch (Throwable th8) {
-                        th7.addSuppressed(th8);
+                    } catch (Throwable th4) {
+                        th3.addSuppressed(th4);
                     }
-                    throw th7;
+                    throw th3;
                 }
-            } catch (FileNotFoundException e) {
-                result(6, e);
+            } catch (Throwable th5) {
                 this.mTranscodedProfile = null;
                 this.mProfile = null;
-                return false;
-            } catch (IOException e2) {
-                result(7, e2);
-                this.mTranscodedProfile = null;
-                this.mProfile = null;
-                return false;
+                throw th5;
             }
-        } catch (Throwable th9) {
+        } catch (FileNotFoundException e) {
+            result(6, e);
             this.mTranscodedProfile = null;
             this.mProfile = null;
-            throw th9;
+            return false;
+        } catch (IOException e2) {
+            result(7, e2);
+            this.mTranscodedProfile = null;
+            this.mProfile = null;
+            return false;
         }
     }
 
     private static byte[] desiredVersion() {
         int i = Build.VERSION.SDK_INT;
-        if (i >= 31) {
-            return ProfileVersion.V015_S;
+        if (i > 34) {
+            return null;
         }
-        if (i == 29 || i == 30) {
-            return ProfileVersion.V010_P;
+        switch (i) {
+            case 29:
+            case CoreConstants.SECONDS_TO_WAIT_FOR_COMPRESSION_JOBS /* 30 */:
+                return ProfileVersion.V010_P;
+            case 31:
+            case 32:
+            case 33:
+            case ProfileVersion.MAX_SUPPORTED_SDK /* 34 */:
+                return ProfileVersion.V015_S;
+            default:
+                return null;
         }
-        return null;
     }
 
     private static boolean requiresMetadata() {
-        return Build.VERSION.SDK_INT >= 31;
+        int i = Build.VERSION.SDK_INT;
+        if (i > 34) {
+            return false;
+        }
+        switch (i) {
+            case 31:
+            case 32:
+            case 33:
+            case ProfileVersion.MAX_SUPPORTED_SDK /* 34 */:
+                return true;
+            default:
+                return false;
+        }
     }
 }

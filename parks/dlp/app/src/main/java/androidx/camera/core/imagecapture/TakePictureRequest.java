@@ -14,7 +14,6 @@ import androidx.camera.core.impl.CameraCaptureCallback;
 import androidx.camera.core.impl.utils.Threads;
 import androidx.camera.core.internal.compat.workaround.CaptureFailedRetryEnabler;
 import androidx.core.util.Preconditions;
-import com.disney.p026id.android.lightbox.WebToNativeBridgeBase;
 import com.google.auto.value.AutoValue;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -23,7 +22,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @AutoValue
 public abstract class TakePictureRequest {
     private int mRemainingRetires = new CaptureFailedRetryEnabler().getRetryCount();
@@ -43,7 +42,7 @@ public abstract class TakePictureRequest {
     @Nullable
     public abstract ImageCapture.OnImageCapturedCallback getInMemoryCallback();
 
-    @IntRange(from = 1, m4to = WebToNativeBridgeBase.CLOSE_WAIT_DURATION_MILLISECONDS)
+    @IntRange(from = 1, to = 100)
     public abstract int getJpegQuality();
 
     @Nullable
@@ -82,7 +81,7 @@ public abstract class TakePictureRequest {
 
     void markFormatProcessStatusInSimultaneousCapture(int i, boolean z) {
         if (!this.mFormatCaptureStatus.containsKey(Integer.valueOf(i))) {
-            Logger.m30e("TakePictureRequest", "The format is not supported in simultaneous capture");
+            Logger.e("TakePictureRequest", "The format is not supported in simultaneous capture");
         } else {
             this.mFormatCaptureStatus.put(Integer.valueOf(i), Boolean.valueOf(z));
         }
@@ -197,8 +196,7 @@ public abstract class TakePictureRequest {
     }
 
     @NonNull
-    /* JADX INFO: renamed from: of */
-    public static TakePictureRequest m50of(@NonNull Executor executor, @Nullable ImageCapture.OnImageCapturedCallback onImageCapturedCallback, @Nullable ImageCapture.OnImageSavedCallback onImageSavedCallback, @Nullable ImageCapture.OutputFileOptions outputFileOptions, @Nullable ImageCapture.OutputFileOptions outputFileOptions2, @NonNull Rect rect, @NonNull Matrix matrix, int i, int i2, int i3, boolean z, @NonNull List<CameraCaptureCallback> list) {
+    public static TakePictureRequest of(@NonNull Executor executor, @Nullable ImageCapture.OnImageCapturedCallback onImageCapturedCallback, @Nullable ImageCapture.OnImageSavedCallback onImageSavedCallback, @Nullable ImageCapture.OutputFileOptions outputFileOptions, @Nullable ImageCapture.OutputFileOptions outputFileOptions2, @NonNull Rect rect, @NonNull Matrix matrix, int i, int i2, int i3, boolean z, @NonNull List<CameraCaptureCallback> list) {
         Preconditions.checkArgument((onImageSavedCallback == null) == (outputFileOptions == null), "onDiskCallback and outputFileOptions should be both null or both non-null.");
         Preconditions.checkArgument((onImageCapturedCallback == null) ^ (onImageSavedCallback == null), "One and only one on-disk or in-memory callback should be present.");
         AutoValue_TakePictureRequest autoValue_TakePictureRequest = new AutoValue_TakePictureRequest(executor, onImageCapturedCallback, onImageSavedCallback, outputFileOptions, outputFileOptions2, rect, matrix, i, i2, i3, z, list);

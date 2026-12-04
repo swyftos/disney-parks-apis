@@ -7,7 +7,7 @@ import kotlin.reflect.jvm.internal.impl.name.FqName;
 import kotlin.reflect.jvm.internal.impl.storage.StorageManager;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface PackageViewDescriptorFactory {
 
     @NotNull
@@ -26,11 +26,11 @@ public interface PackageViewDescriptorFactory {
 
         @Override // kotlin.reflect.jvm.internal.impl.descriptors.impl.PackageViewDescriptorFactory
         @NotNull
-        public PackageViewDescriptor compute(@NotNull ModuleDescriptorImpl module, @NotNull FqName fqName, @NotNull StorageManager storageManager) {
-            Intrinsics.checkNotNullParameter(module, "module");
+        public PackageViewDescriptor compute(@NotNull ModuleDescriptorImpl moduleDescriptorImpl, @NotNull FqName fqName, @NotNull StorageManager storageManager) {
+            Intrinsics.checkNotNullParameter(moduleDescriptorImpl, "module");
             Intrinsics.checkNotNullParameter(fqName, "fqName");
             Intrinsics.checkNotNullParameter(storageManager, "storageManager");
-            return new LazyPackageViewDescriptorImpl(module, fqName, storageManager);
+            return new LazyPackageViewDescriptorImpl(moduleDescriptorImpl, fqName, storageManager);
         }
     }
 

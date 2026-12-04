@@ -1,6 +1,6 @@
 package androidx.camera.core;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class AutoValue_SurfaceOutput_Event extends SurfaceOutput.Event {
     private final int eventCode;
     private final SurfaceOutput surfaceOutput;

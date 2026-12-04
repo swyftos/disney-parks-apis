@@ -1,6 +1,6 @@
 package org.apache.commons.lang3.concurrent;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ConcurrentException extends Exception {
     private static final long serialVersionUID = 6622707671812226130L;
 

@@ -6,7 +6,7 @@ import kotlin.coroutines.jvm.internal.RestrictedSuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlin.sequences.SequenceScope;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class ScatterMap$MapWrapper$values$1$iterator$1 extends RestrictedSuspendLambda implements Function2 {
     int I$0;
     int I$1;
@@ -25,16 +25,14 @@ final class ScatterMap$MapWrapper$values$1$iterator$1 extends RestrictedSuspendL
         this.this$0 = scatterMap;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Continuation create(Object obj, Continuation continuation) {
         ScatterMap$MapWrapper$values$1$iterator$1 scatterMap$MapWrapper$values$1$iterator$1 = new ScatterMap$MapWrapper$values$1$iterator$1(this.this$0, continuation);
         scatterMap$MapWrapper$values$1$iterator$1.L$0 = obj;
         return scatterMap$MapWrapper$values$1$iterator$1;
     }
 
-    @Override // kotlin.jvm.functions.Function2
     public final Object invoke(SequenceScope sequenceScope, Continuation continuation) {
-        return ((ScatterMap$MapWrapper$values$1$iterator$1) create(sequenceScope, continuation)).invokeSuspend(Unit.INSTANCE);
+        return create(sequenceScope, continuation).invokeSuspend(Unit.INSTANCE);
     }
 
     /* JADX WARN: Code duplicated, block: B:13:0x0055  */
@@ -51,7 +49,6 @@ final class ScatterMap$MapWrapper$values$1$iterator$1 extends RestrictedSuspendL
         	at jadx.core.utils.ErrorsCounter.error(ErrorsCounter.java:31)
         	at jadx.core.dex.attributes.nodes.NotificationAttrNode.addError(NotificationAttrNode.java:19)
         */
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final java.lang.Object invokeSuspend(java.lang.Object r21) {
         /*
             r20 = this;

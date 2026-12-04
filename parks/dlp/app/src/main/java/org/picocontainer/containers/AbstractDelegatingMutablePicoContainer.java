@@ -8,7 +8,7 @@ import org.picocontainer.PicoCompositionException;
 import org.picocontainer.PicoContainer;
 import org.picocontainer.lifecycle.LifecycleState;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class AbstractDelegatingMutablePicoContainer extends AbstractDelegatingPicoContainer implements MutablePicoContainer {
     public MutablePicoContainer makeChildContainer() {
         return null;
@@ -57,9 +57,8 @@ public abstract class AbstractDelegatingMutablePicoContainer extends AbstractDel
         return getDelegate().change(propertiesArr);
     }
 
-    /* JADX INFO: renamed from: as */
-    public MutablePicoContainer mo2129as(Properties... propertiesArr) {
-        return getDelegate().mo2129as(propertiesArr);
+    public MutablePicoContainer as(Properties... propertiesArr) {
+        return getDelegate().as(propertiesArr);
     }
 
     @Override // org.picocontainer.Disposable

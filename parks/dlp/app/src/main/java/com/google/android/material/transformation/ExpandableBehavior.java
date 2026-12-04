@@ -3,7 +3,6 @@ package com.google.android.material.transformation;
 import android.content.Context;
 import android.util.AttributeSet;
 import android.view.View;
-import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 import androidx.annotation.CallSuper;
 import androidx.annotation.NonNull;
@@ -13,12 +12,11 @@ import androidx.core.view.ViewCompat;
 import com.google.android.material.expandable.ExpandableWidget;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @Deprecated
 public abstract class ExpandableBehavior extends CoordinatorLayout.Behavior<View> {
     private int currentState;
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
     public abstract boolean layoutDependsOn(CoordinatorLayout coordinatorLayout, View view, View view2);
 
     protected abstract boolean onExpandedStateChange(View view, View view2, boolean z, boolean z2);
@@ -32,7 +30,6 @@ public abstract class ExpandableBehavior extends CoordinatorLayout.Behavior<View
         this.currentState = 0;
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
     @CallSuper
     public boolean onLayoutChild(@NonNull CoordinatorLayout coordinatorLayout, @NonNull final View view, int i) {
         final ExpandableWidget expandableWidgetFindExpandableWidget;
@@ -58,7 +55,6 @@ public abstract class ExpandableBehavior extends CoordinatorLayout.Behavior<View
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
     @CallSuper
     public boolean onDependentViewChanged(CoordinatorLayout coordinatorLayout, View view, View view2) {
         ExpandableWidget expandableWidget = (ExpandableWidget) view2;
@@ -72,10 +68,10 @@ public abstract class ExpandableBehavior extends CoordinatorLayout.Behavior<View
     /* JADX WARN: Multi-variable type inference failed */
     @Nullable
     protected ExpandableWidget findExpandableWidget(@NonNull CoordinatorLayout coordinatorLayout, @NonNull View view) {
-        List<View> dependencies = coordinatorLayout.getDependencies(view);
+        List dependencies = coordinatorLayout.getDependencies(view);
         int size = dependencies.size();
         for (int i = 0; i < size; i++) {
-            View view2 = dependencies.get(i);
+            View view2 = (View) dependencies.get(i);
             if (layoutDependsOn(coordinatorLayout, view, view2)) {
                 return (ExpandableWidget) view2;
             }
@@ -93,11 +89,11 @@ public abstract class ExpandableBehavior extends CoordinatorLayout.Behavior<View
 
     @Nullable
     public static <T extends ExpandableBehavior> T from(@NonNull View view, @NonNull Class<T> cls) {
-        ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
+        CoordinatorLayout.LayoutParams layoutParams = view.getLayoutParams();
         if (!(layoutParams instanceof CoordinatorLayout.LayoutParams)) {
             throw new IllegalArgumentException("The view is not a child of CoordinatorLayout");
         }
-        CoordinatorLayout.Behavior behavior = ((CoordinatorLayout.LayoutParams) layoutParams).getBehavior();
+        CoordinatorLayout.Behavior behavior = layoutParams.getBehavior();
         if (!(behavior instanceof ExpandableBehavior)) {
             throw new IllegalArgumentException("The view is not associated with ExpandableBehavior");
         }

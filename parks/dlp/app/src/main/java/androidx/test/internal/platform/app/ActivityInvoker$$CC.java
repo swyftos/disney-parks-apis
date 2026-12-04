@@ -4,7 +4,7 @@ import android.content.ComponentName;
 import android.content.Intent;
 import androidx.test.platform.app.InstrumentationRegistry;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract /* synthetic */ class ActivityInvoker$$CC {
     public static Intent getIntentForActivity$$dflt$$(ActivityInvoker activityInvoker, Class cls) {
         Intent intentMakeMainActivity = Intent.makeMainActivity(new ComponentName(InstrumentationRegistry.getInstrumentation().getTargetContext(), (Class<?>) cls));

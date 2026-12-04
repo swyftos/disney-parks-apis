@@ -2,6 +2,13 @@ package io.cucumber.datatable.dependency.com.fasterxml.jackson.core;
 
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.format.InputAccessor;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.format.MatchStrength;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.io.CharacterEscapes;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.io.DataOutputAsStream;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.io.IOContext;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.io.InputDecorator;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.io.OutputDecorator;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.io.SerializedString;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.io.UTF8Writer;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.json.ByteSourceJsonBootstrapper;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.json.PackageVersion;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.json.ReaderBasedJsonParser;
@@ -9,13 +16,6 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.json.UTF8Data
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.json.UTF8JsonGenerator;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.json.WriterBasedJsonGenerator;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.json.async.NonBlockingJsonParser;
-import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.p103io.CharacterEscapes;
-import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.p103io.DataOutputAsStream;
-import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.p103io.IOContext;
-import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.p103io.InputDecorator;
-import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.p103io.OutputDecorator;
-import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.p103io.SerializedString;
-import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.p103io.UTF8Writer;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.sym.ByteQuadsCanonicalizer;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.sym.CharsToNameCanonicalizer;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.util.BufferRecycler;
@@ -37,7 +37,7 @@ import java.io.StringReader;
 import java.io.Writer;
 import java.net.URL;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class JsonFactory implements Versioned, Serializable {
     public static final String FORMAT_NAME_JSON = "JSON";
     private static final long serialVersionUID = 1;
@@ -173,7 +173,7 @@ public class JsonFactory implements Versioned, Serializable {
 
     public String getFormatName() {
         if (getClass() == JsonFactory.class) {
-            return "JSON";
+            return FORMAT_NAME_JSON;
         }
         return null;
     }
@@ -574,6 +574,6 @@ public class JsonFactory implements Versioned, Serializable {
     }
 
     private final boolean _isJSONFactory() {
-        return getFormatName() == "JSON";
+        return getFormatName() == FORMAT_NAME_JSON;
     }
 }

@@ -4,7 +4,7 @@ import cucumber.runtime.CucumberException;
 import cucumber.runtime.snippets.Concatenator;
 import cucumber.runtime.snippets.FunctionNameGenerator;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @Deprecated
 public enum SnippetType {
     UNDERSCORE("underscore", new Concatenator() { // from class: cucumber.runtime.snippets.UnderscoreConcatenator

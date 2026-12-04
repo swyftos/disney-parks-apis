@@ -6,7 +6,6 @@ import android.database.Cursor;
 import android.database.SQLException;
 import android.util.Base64;
 import android.util.Log;
-import com.disney.p026id.android.tracker.OneIDTrackerEvent;
 import com.facebook.common.logging.FLog;
 import com.facebook.react.bridge.Arguments;
 import com.facebook.react.bridge.Callback;
@@ -19,7 +18,7 @@ import com.facebook.react.bridge.ReadableType;
 import com.facebook.react.bridge.WritableArray;
 import com.facebook.react.bridge.WritableMap;
 import com.google.firebase.messaging.Constants;
-import com.urbanairship.reactnative.ReactMessageView;
+import com.tagcommander.lib.p000serverside.schemas.TCEventPropertiesNames;
 import java.io.Closeable;
 import java.io.File;
 import java.io.FileInputStream;
@@ -39,9 +38,8 @@ import net.zetetic.database.sqlcipher.SQLiteCursor;
 import net.zetetic.database.sqlcipher.SQLiteDatabase;
 import net.zetetic.database.sqlcipher.SQLiteDatabaseHook;
 import net.zetetic.database.sqlcipher.SQLiteStatement;
-import org.apache.commons.lang3.concurrent.AbstractCircuitBreaker;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class SqlcipherPlugin extends ReactContextBaseJavaModule {
     private static final String PLUGIN_NAME = "Sqlcipher";
     public static final String TAG = "SqlcipherPlugin";
@@ -79,7 +77,6 @@ public class SqlcipherPlugin extends ReactContextBaseJavaModule {
         this.threadPool = Executors.newCachedThreadPool();
     }
 
-    @Override // com.facebook.react.bridge.NativeModule
     public String getName() {
         return PLUGIN_NAME;
     }
@@ -87,18 +84,18 @@ public class SqlcipherPlugin extends ReactContextBaseJavaModule {
     @ReactMethod
     public void open(ReadableMap readableMap, Callback callback, Callback callback2) {
         try {
-            execute(AbstractCircuitBreaker.PROPERTY_NAME, readableMap, new CallbackContext(callback, callback2));
+            execute("open", readableMap, new CallbackContext(callback, callback2));
         } catch (Exception e) {
-            callback2.invoke("Unexpected error:" + e.getMessage());
+            callback2.invoke(new Object[]{"Unexpected error:" + e.getMessage()});
         }
     }
 
     @ReactMethod
     public void close(ReadableMap readableMap, Callback callback, Callback callback2) {
         try {
-            execute(ReactMessageView.EVENT_CLOSE, readableMap, new CallbackContext(callback, callback2));
+            execute("close", readableMap, new CallbackContext(callback, callback2));
         } catch (Exception e) {
-            callback2.invoke("Unexpected error" + e.getMessage());
+            callback2.invoke(new Object[]{"Unexpected error" + e.getMessage()});
         }
     }
 
@@ -107,7 +104,7 @@ public class SqlcipherPlugin extends ReactContextBaseJavaModule {
         try {
             execute("attach", readableMap, new CallbackContext(callback, callback2));
         } catch (Exception e) {
-            callback2.invoke("Unexpected error" + e.getMessage());
+            callback2.invoke(new Object[]{"Unexpected error" + e.getMessage()});
         }
     }
 
@@ -116,7 +113,7 @@ public class SqlcipherPlugin extends ReactContextBaseJavaModule {
         try {
             execute("delete", readableMap, new CallbackContext(callback, callback2));
         } catch (Exception e) {
-            callback2.invoke("Unexpected error" + e.getMessage());
+            callback2.invoke(new Object[]{"Unexpected error" + e.getMessage()});
         }
     }
 
@@ -125,7 +122,7 @@ public class SqlcipherPlugin extends ReactContextBaseJavaModule {
         try {
             execute("backgroundExecuteSqlBatch", readableMap, new CallbackContext(callback, callback2));
         } catch (Exception e) {
-            callback2.invoke("Unexpected error" + e.getMessage());
+            callback2.invoke(new Object[]{"Unexpected error" + e.getMessage()});
         }
     }
 
@@ -134,7 +131,7 @@ public class SqlcipherPlugin extends ReactContextBaseJavaModule {
         try {
             execute("executeSqlBatch", readableMap, new CallbackContext(callback, callback2));
         } catch (Exception unused) {
-            callback2.invoke("Unexpected error");
+            callback2.invoke(new Object[]{"Unexpected error"});
         }
     }
 
@@ -143,7 +140,7 @@ public class SqlcipherPlugin extends ReactContextBaseJavaModule {
         try {
             execute("echoStringValue", readableMap, new CallbackContext(callback, callback2));
         } catch (Exception unused) {
-            callback2.invoke("Unexpected error");
+            callback2.invoke(new Object[]{"Unexpected error"});
         }
     }
 
@@ -152,7 +149,7 @@ public class SqlcipherPlugin extends ReactContextBaseJavaModule {
         try {
             execute("copyDBFile", readableMap, new CallbackContext(callback, callback2));
         } catch (Exception unused) {
-            callback2.invoke("Unexpected error");
+            callback2.invoke(new Object[]{"Unexpected error"});
         }
     }
 
@@ -169,19 +166,19 @@ public class SqlcipherPlugin extends ReactContextBaseJavaModule {
             try {
                 return executeAndPossiblyThrow(Action.valueOf(str), readableMap, callbackContext);
             } catch (Exception e) {
-                FLog.m1292e(TAG, "unexpected error", e);
+                FLog.e(TAG, "unexpected error", e);
                 callbackContext.error("Unexpected error executing processing SQLite query");
                 throw e;
             }
         } catch (IllegalArgumentException e2) {
-            FLog.m1292e(TAG, "unexpected error", e2);
+            FLog.e(TAG, "unexpected error", e2);
             callbackContext.error("Unexpected error executing processing SQLite query");
             throw e2;
         }
     }
 
-    /* JADX INFO: renamed from: com.reactlibrary.sqlcipher.SqlcipherPlugin$1 */
-    static /* synthetic */ class C45561 {
+    /* JADX INFO: renamed from: com.reactlibrary.sqlcipher.SqlcipherPlugin$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$reactlibrary$sqlcipher$SqlcipherPlugin$Action;
 
         static {
@@ -227,7 +224,7 @@ public class SqlcipherPlugin extends ReactContextBaseJavaModule {
         String[] strArr;
         ReadableArray[] readableArrayArr;
         String[] strArr2 = null;
-        switch (C45561.$SwitchMap$com$reactlibrary$sqlcipher$SqlcipherPlugin$Action[action.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$com$reactlibrary$sqlcipher$SqlcipherPlugin$Action[action.ordinal()]) {
             case 1:
                 callbackContext.success(SqlcipherPluginConverter.getString(readableMap, "value", ""));
                 return true;
@@ -235,16 +232,16 @@ public class SqlcipherPlugin extends ReactContextBaseJavaModule {
                 startDatabase(SqlcipherPluginConverter.getString(readableMap, "name", ""), readableMap, callbackContext);
                 return true;
             case 3:
-                closeDatabase(SqlcipherPluginConverter.getString(readableMap, "path", ""), callbackContext);
+                closeDatabase(SqlcipherPluginConverter.getString(readableMap, TCEventPropertiesNames.TCE_PATH, ""), callbackContext);
                 return true;
             case 4:
-                attachDatabase(SqlcipherPluginConverter.getString(readableMap, "path", ""), SqlcipherPluginConverter.getString(readableMap, "dbName", ""), SqlcipherPluginConverter.getString(readableMap, "dbAlias", ""), callbackContext);
+                attachDatabase(SqlcipherPluginConverter.getString(readableMap, TCEventPropertiesNames.TCE_PATH, ""), SqlcipherPluginConverter.getString(readableMap, "dbName", ""), SqlcipherPluginConverter.getString(readableMap, "dbAlias", ""), callbackContext);
                 return true;
             case 5:
-                deleteDatabase(SqlcipherPluginConverter.getString(readableMap, "path", ""), callbackContext);
+                deleteDatabase(SqlcipherPluginConverter.getString(readableMap, TCEventPropertiesNames.TCE_PATH, ""), callbackContext);
                 return true;
             case 6:
-                openDbFile(SqlcipherPluginConverter.getString(readableMap, "path", ""), SqlcipherPluginConverter.getString(readableMap, "assetFilename", (String) null), 268435456, true);
+                openDbFile(SqlcipherPluginConverter.getString(readableMap, TCEventPropertiesNames.TCE_PATH, ""), SqlcipherPluginConverter.getString(readableMap, "assetFilename", (String) null), 268435456, true);
                 return true;
             case 7:
             case 8:
@@ -272,9 +269,9 @@ public class SqlcipherPlugin extends ReactContextBaseJavaModule {
                 DBRunner dBRunner = dbrmap.get(string);
                 if (dBRunner != null) {
                     try {
-                        dBRunner.f3677q.put(dBQuery);
+                        dBRunner.q.put(dBQuery);
                     } catch (Exception e) {
-                        FLog.m1292e(TAG, "couldn't add to queue", e);
+                        FLog.e(TAG, "couldn't add to queue", e);
                         callbackContext.error("couldn't add to queue");
                     }
                     break;
@@ -292,9 +289,9 @@ public class SqlcipherPlugin extends ReactContextBaseJavaModule {
             String next = dbrmap.keySet().iterator().next();
             closeDatabaseNow(next);
             try {
-                dbrmap.get(next).f3677q.put(new DBQuery());
+                dbrmap.get(next).q.put(new DBQuery());
             } catch (Exception e) {
-                FLog.m1292e(TAG, "couldn't stop db thread for db: " + next, e);
+                FLog.e(TAG, "couldn't stop db thread for db: " + next, e);
             }
             dbrmap.remove(next);
         }
@@ -320,18 +317,18 @@ public class SqlcipherPlugin extends ReactContextBaseJavaModule {
         File fileOpenDbFile = openDbFile(str, str3, i, false);
         if (str2 != null && !str2.isEmpty()) {
             String str4 = TAG;
-            FLog.m1319v(str4, "Opening encrypted database with SQLCipher");
+            FLog.v(str4, "Opening encrypted database with SQLCipher");
             sQLiteDatabaseOpenOrCreateDatabase = SQLiteDatabase.openOrCreateDatabase(fileOpenDbFile.getAbsolutePath(), unscrambleKey(str2, "!!#DLPMobileApp2020#!!"), (SQLiteDatabase.CursorFactory) null, (DatabaseErrorHandler) null, (SQLiteDatabaseHook) null);
             if (i2 == 16384) {
                 try {
                     sQLiteDatabaseOpenOrCreateDatabase.rawExecSQL("PRAGMA cipher_page_size = 16384", new Object[0]);
-                    FLog.m1319v(str4, "16KB page size configured for encrypted database");
+                    FLog.v(str4, "16KB page size configured for encrypted database");
                 } catch (Exception e) {
-                    FLog.m1331w(TAG, "Could not set 16KB page size, using default: " + e.getMessage());
+                    FLog.w(TAG, "Could not set 16KB page size, using default: " + e.getMessage());
                 }
             }
         } else {
-            FLog.m1331w(TAG, "Opening unencrypted database - not recommended for production use");
+            FLog.w(TAG, "Opening unencrypted database - not recommended for production use");
             sQLiteDatabaseOpenOrCreateDatabase = SQLiteDatabase.openOrCreateDatabase(fileOpenDbFile.getAbsolutePath(), (String) null, (SQLiteDatabase.CursorFactory) null, (DatabaseErrorHandler) null, (SQLiteDatabaseHook) null);
         }
         if (callbackContext != null) {
@@ -447,10 +444,10 @@ public class SqlcipherPlugin extends ReactContextBaseJavaModule {
                         try {
                             inputStreamOpen2 = getContext().getAssets().open(str4);
                             try {
-                                FLog.m1319v(TAG, "Pre-populated DB asset FOUND  in app bundle www subdirectory: " + str4);
+                                FLog.v(TAG, "Pre-populated DB asset FOUND  in app bundle www subdirectory: " + str4);
                                 i = inputStreamOpen2;
                             } catch (Exception unused) {
-                                FLog.m1291e(TAG, "pre-populated DB asset NOT FOUND in app bundle www subdirectory: " + str4);
+                                FLog.e(TAG, "pre-populated DB asset NOT FOUND in app bundle www subdirectory: " + str4);
                                 inputStream = inputStreamOpen2;
                                 z3 = true;
                                 i = inputStream;
@@ -467,10 +464,10 @@ public class SqlcipherPlugin extends ReactContextBaseJavaModule {
                         try {
                             inputStreamOpen = getContext().getAssets().open(strSubstring);
                             try {
-                                FLog.m1319v(TAG, "Pre-populated DB asset FOUND in app bundle subdirectory: " + strSubstring);
+                                FLog.v(TAG, "Pre-populated DB asset FOUND in app bundle subdirectory: " + strSubstring);
                                 i = inputStreamOpen;
                             } catch (Exception unused3) {
-                                FLog.m1291e(TAG, "pre-populated DB asset NOT FOUND in app bundle www subdirectory: " + strSubstring);
+                                FLog.e(TAG, "pre-populated DB asset NOT FOUND in app bundle www subdirectory: " + strSubstring);
                                 inputStream = inputStreamOpen;
                                 z3 = true;
                                 i = inputStream;
@@ -489,26 +486,26 @@ public class SqlcipherPlugin extends ReactContextBaseJavaModule {
                             try {
                                 try {
                                     str3 = TAG;
-                                    FLog.m1319v(str3, "Pre-populated DB asset FOUND in Files subdirectory: " + file.getCanonicalPath());
+                                    FLog.v(str3, "Pre-populated DB asset FOUND in Files subdirectory: " + file.getCanonicalPath());
                                     if (i == 1) {
                                         try {
-                                            FLog.m1319v(str3, "Detected read-only mode request for external asset.");
+                                            FLog.v(str3, "Detected read-only mode request for external asset.");
                                             databasePath = file;
                                         } catch (Exception unused5) {
                                             fileInputStream2 = fileInputStream;
-                                            FLog.m1291e(TAG, "Error opening pre-populated DB asset in app bundle www subdirectory: " + str2);
+                                            FLog.e(TAG, "Error opening pre-populated DB asset in app bundle www subdirectory: " + str2);
                                             z3 = true;
                                             i = fileInputStream2;
                                             databasePath = file;
                                         }
                                     }
                                     i = fileInputStream;
-                                } catch (Throwable th) {
-                                    th = th;
-                                    r4 = fileInputStream;
+                                } catch (Exception unused6) {
+                                    file = null;
                                 }
-                            } catch (Exception unused6) {
-                                file = null;
+                            } catch (Throwable th) {
+                                th = th;
+                                r4 = fileInputStream;
                             }
                         } catch (Exception unused7) {
                             file = null;
@@ -521,14 +518,14 @@ public class SqlcipherPlugin extends ReactContextBaseJavaModule {
                         }
                         if (!databasePath.exists() && z2) {
                             if (!z3 || i == 0) {
-                                FLog.m1291e(TAG, "Unable to import pre-populated db asset");
+                                FLog.e(TAG, "Unable to import pre-populated db asset");
                                 throw new Exception("Unable to import pre-populated db asset");
                             }
-                            FLog.m1319v(TAG, "Copying pre-populated db asset to destination");
+                            FLog.v(TAG, "Copying pre-populated db asset to destination");
                             try {
                                 createFromAssets(str, databasePath, i);
                             } catch (Exception e) {
-                                FLog.m1292e(TAG, "Error importing pre-populated DB asset", e);
+                                FLog.e(TAG, "Error importing pre-populated DB asset", e);
                                 throw new Exception("Error importing pre-populated DB asset");
                             }
                         }
@@ -536,7 +533,7 @@ public class SqlcipherPlugin extends ReactContextBaseJavaModule {
                             databasePath.getParentFile().mkdirs();
                         }
                     }
-                    FLog.m1319v(TAG, "DB file is ready, proceeding to OPEN SQLite DB: " + databasePath.getAbsolutePath());
+                    FLog.v(TAG, "DB file is ready, proceeding to OPEN SQLite DB: " + databasePath.getAbsolutePath());
                     closeQuietly(i);
                     return databasePath;
                 } catch (Throwable th2) {
@@ -553,7 +550,7 @@ public class SqlcipherPlugin extends ReactContextBaseJavaModule {
             } else if (str2.compareTo("1") == 0) {
                 str4 = "www/" + str;
                 inputStreamOpen2 = getContext().getAssets().open(str4);
-                FLog.m1319v(TAG, "Pre-populated DB asset FOUND  in app bundle www subdirectory: " + str4);
+                FLog.v(TAG, "Pre-populated DB asset FOUND  in app bundle www subdirectory: " + str4);
                 i = inputStreamOpen2;
             } else if (str2.charAt(0) == '~') {
                 if (str2.startsWith("~/")) {
@@ -562,7 +559,7 @@ public class SqlcipherPlugin extends ReactContextBaseJavaModule {
                     strSubstring = str2.substring(1);
                 }
                 inputStreamOpen = getContext().getAssets().open(strSubstring);
-                FLog.m1319v(TAG, "Pre-populated DB asset FOUND in app bundle subdirectory: " + strSubstring);
+                FLog.v(TAG, "Pre-populated DB asset FOUND in app bundle subdirectory: " + strSubstring);
                 i = inputStreamOpen;
             } else {
                 File filesDir2 = getContext().getFilesDir();
@@ -572,9 +569,9 @@ public class SqlcipherPlugin extends ReactContextBaseJavaModule {
                 file = new File(filesDir2, str2);
                 fileInputStream = new FileInputStream(file);
                 str3 = TAG;
-                FLog.m1319v(str3, "Pre-populated DB asset FOUND in Files subdirectory: " + file.getCanonicalPath());
+                FLog.v(str3, "Pre-populated DB asset FOUND in Files subdirectory: " + file.getCanonicalPath());
                 if (i == 1) {
-                    FLog.m1319v(str3, "Detected read-only mode request for external asset.");
+                    FLog.v(str3, "Detected read-only mode request for external asset.");
                     databasePath = file;
                 }
                 i = fileInputStream;
@@ -587,14 +584,14 @@ public class SqlcipherPlugin extends ReactContextBaseJavaModule {
                 if (!databasePath.exists()) {
                     if (!z3) {
                     }
-                    FLog.m1291e(TAG, "Unable to import pre-populated db asset");
+                    FLog.e(TAG, "Unable to import pre-populated db asset");
                     throw new Exception("Unable to import pre-populated db asset");
                 }
                 if (!databasePath.exists()) {
                     databasePath.getParentFile().mkdirs();
                 }
             }
-            FLog.m1319v(TAG, "DB file is ready, proceeding to OPEN SQLite DB: " + databasePath.getAbsolutePath());
+            FLog.v(TAG, "DB file is ready, proceeding to OPEN SQLite DB: " + databasePath.getAbsolutePath());
             closeQuietly(i);
             return databasePath;
         }
@@ -605,7 +602,7 @@ public class SqlcipherPlugin extends ReactContextBaseJavaModule {
     private void createFromAssets(String str, File file, InputStream inputStream) throws Exception {
         Closeable closeable = null;
         try {
-            FLog.m1319v(TAG, "Copying pre-populated DB content");
+            FLog.v(TAG, "Copying pre-populated DB content");
             String absolutePath = file.getAbsolutePath();
             String strSubstring = absolutePath.substring(0, absolutePath.lastIndexOf("/") + 1);
             File file2 = new File(strSubstring);
@@ -621,7 +618,7 @@ public class SqlcipherPlugin extends ReactContextBaseJavaModule {
                     if (i > 0) {
                         fileOutputStream.write(bArr, 0, i);
                     } else {
-                        FLog.m1319v(TAG, "Copied pre-populated DB asset to: " + file3.getAbsolutePath());
+                        FLog.v(TAG, "Copied pre-populated DB asset to: " + file3.getAbsolutePath());
                         closeQuietly(fileOutputStream);
                         return;
                     }
@@ -647,12 +644,12 @@ public class SqlcipherPlugin extends ReactContextBaseJavaModule {
             return;
         }
         try {
-            dBRunner.f3677q.put(new DBQuery(false, callbackContext));
+            dBRunner.q.put(new DBQuery(false, callbackContext));
         } catch (Exception e) {
             if (callbackContext != null) {
                 callbackContext.error("couldn't close database" + e);
             }
-            FLog.m1292e(TAG, "couldn't close database", e);
+            FLog.e(TAG, "couldn't close database", e);
         }
     }
 
@@ -668,7 +665,7 @@ public class SqlcipherPlugin extends ReactContextBaseJavaModule {
         DBRunner dBRunner = dbrmap.get(str);
         if (dBRunner != null) {
             try {
-                dBRunner.f3677q.put(new DBQuery(new String[]{"ATTACH DATABASE '" + getContext().getDatabasePath(str2).getAbsolutePath() + "' AS " + str3}, new String[]{"1111"}, null, callbackContext));
+                dBRunner.q.put(new DBQuery(new String[]{"ATTACH DATABASE '" + getContext().getDatabasePath(str2).getAbsolutePath() + "' AS " + str3}, new String[]{"1111"}, null, callbackContext));
                 return;
             } catch (InterruptedException unused) {
                 callbackContext.error("Can't put query in the queue. Interrupted.");
@@ -682,13 +679,13 @@ public class SqlcipherPlugin extends ReactContextBaseJavaModule {
         DBRunner dBRunner = dbrmap.get(str);
         if (dBRunner != null) {
             try {
-                dBRunner.f3677q.put(new DBQuery(true, callbackContext));
+                dBRunner.q.put(new DBQuery(true, callbackContext));
                 return;
             } catch (Exception e) {
                 if (callbackContext != null) {
                     callbackContext.error("couldn't close database" + e);
                 }
-                FLog.m1292e(TAG, "couldn't close database", e);
+                FLog.e(TAG, "couldn't close database", e);
                 return;
             }
         }
@@ -769,17 +766,17 @@ public class SqlcipherPlugin extends ReactContextBaseJavaModule {
                                     try {
                                         try {
                                             bindArgsToStatement(sQLiteStatementCompileStatement, readableArrayArr[i]);
-                                        } catch (Throwable th) {
-                                            th = th;
+                                        } catch (SQLException e) {
+                                            e = e;
+                                            message = e.getMessage();
+                                            FLog.e(TAG, "SQLiteStatement.executeUpdateDelete() failed", e);
                                             closeQuietly(sQLiteStatementCompileStatement);
-                                            throw th;
+                                            iExecuteUpdateDelete = -1;
                                         }
-                                    } catch (SQLException e) {
-                                        e = e;
-                                        message = e.getMessage();
-                                        FLog.m1292e(TAG, "SQLiteStatement.executeUpdateDelete() failed", e);
+                                    } catch (Throwable th) {
+                                        th = th;
                                         closeQuietly(sQLiteStatementCompileStatement);
-                                        iExecuteUpdateDelete = -1;
+                                        throw th;
                                     }
                                 }
                                 iExecuteUpdateDelete = sQLiteStatementCompileStatement.executeUpdateDelete();
@@ -800,7 +797,7 @@ public class SqlcipherPlugin extends ReactContextBaseJavaModule {
                         } else {
                             z = true;
                             if (queryType == QueryType.insert && readableArrayArr != null) {
-                                FLog.m1279d("executeSqlBatch", "INSERT");
+                                FLog.d("executeSqlBatch", "INSERT");
                                 SQLiteStatement sQLiteStatementCompileStatement2 = database.compileStatement(str5);
                                 bindArgsToStatement(sQLiteStatementCompileStatement2, readableArrayArr[i]);
                                 str2 = str5;
@@ -812,38 +809,38 @@ public class SqlcipherPlugin extends ReactContextBaseJavaModule {
                                             try {
                                                 writableMapCreateMap.putDouble("insertId", jExecuteInsert);
                                                 writableMapCreateMap.putInt("rowsAffected", 1);
-                                            } catch (SQLException e3) {
-                                                e = e3;
-                                                message = e.getMessage();
-                                                FLog.m1292e(TAG, "SQLiteDatabase.executeInsert() failed", e);
-                                            }
-                                        } catch (Throwable th3) {
-                                            th = th3;
-                                            writableMap = writableMapCreateMap;
-                                            try {
-                                                closeQuietly(sQLiteStatementCompileStatement2);
-                                                throw th;
-                                            } catch (Exception e4) {
-                                                e = e4;
-                                                message = e.getMessage();
-                                                FLog.m1292e(TAG, "SQLitePlugin.executeSql[Batch](): failed", e);
-                                                writableMapCreateMap = writableMap;
-                                                if (writableMapCreateMap != null) {
-                                                    WritableMap writableMapCreateMap2 = Arguments.createMap();
-                                                    writableMapCreateMap2.putString("qid", str4);
-                                                    writableMapCreateMap2.putString("type", OneIDTrackerEvent.EVENT_PARAM_SUCCESS);
-                                                    writableMapCreateMap2.putMap("result", writableMapCreateMap);
-                                                    writableArrayCreateArray.pushMap(writableMapCreateMap2);
-                                                } else {
-                                                    WritableMap writableMapCreateMap3 = Arguments.createMap();
-                                                    writableMapCreateMap3.putString("qid", str4);
-                                                    writableMapCreateMap3.putString("type", Constants.IPC_BUNDLE_KEY_SEND_ERROR);
-                                                    WritableMap writableMapCreateMap4 = Arguments.createMap();
-                                                    writableMapCreateMap4.putString("message", message);
-                                                    writableMapCreateMap3.putMap("result", writableMapCreateMap4);
-                                                    writableArrayCreateArray.pushMap(writableMapCreateMap3);
+                                            } catch (Throwable th3) {
+                                                th = th3;
+                                                writableMap = writableMapCreateMap;
+                                                try {
+                                                    closeQuietly(sQLiteStatementCompileStatement2);
+                                                    throw th;
+                                                } catch (Exception e3) {
+                                                    e = e3;
+                                                    message = e.getMessage();
+                                                    FLog.e(TAG, "SQLitePlugin.executeSql[Batch](): failed", e);
+                                                    writableMapCreateMap = writableMap;
+                                                    if (writableMapCreateMap != null) {
+                                                        WritableMap writableMapCreateMap2 = Arguments.createMap();
+                                                        writableMapCreateMap2.putString("qid", str4);
+                                                        writableMapCreateMap2.putString("type", "success");
+                                                        writableMapCreateMap2.putMap("result", writableMapCreateMap);
+                                                        writableArrayCreateArray.pushMap(writableMapCreateMap2);
+                                                    } else {
+                                                        WritableMap writableMapCreateMap3 = Arguments.createMap();
+                                                        writableMapCreateMap3.putString("qid", str4);
+                                                        writableMapCreateMap3.putString("type", Constants.IPC_BUNDLE_KEY_SEND_ERROR);
+                                                        WritableMap writableMapCreateMap4 = Arguments.createMap();
+                                                        writableMapCreateMap4.putString("message", message);
+                                                        writableMapCreateMap3.putMap("result", writableMapCreateMap4);
+                                                        writableArrayCreateArray.pushMap(writableMapCreateMap3);
+                                                    }
                                                 }
                                             }
+                                        } catch (SQLException e4) {
+                                            e = e4;
+                                            message = e.getMessage();
+                                            FLog.e(TAG, "SQLiteDatabase.executeInsert() failed", e);
                                         }
                                     } else {
                                         writableMapCreateMap.putInt("rowsAffected", 0);
@@ -861,7 +858,7 @@ public class SqlcipherPlugin extends ReactContextBaseJavaModule {
                                     e = e6;
                                     writableMap = writableMapCreateMap;
                                     message = e.getMessage();
-                                    FLog.m1292e(TAG, "SQLitePlugin.executeSql[Batch](): failed", e);
+                                    FLog.e(TAG, "SQLitePlugin.executeSql[Batch](): failed", e);
                                     writableMapCreateMap = writableMap;
                                 }
                             } else {
@@ -875,7 +872,7 @@ public class SqlcipherPlugin extends ReactContextBaseJavaModule {
                                         } catch (SQLException e7) {
                                             e = e7;
                                             message = e.getMessage();
-                                            FLog.m1292e(TAG, "SQLiteDatabase.beginTransaction() failed", e);
+                                            FLog.e(TAG, "SQLiteDatabase.beginTransaction() failed", e);
                                         }
                                     } catch (SQLException e8) {
                                         e = e8;
@@ -891,7 +888,7 @@ public class SqlcipherPlugin extends ReactContextBaseJavaModule {
                                         } catch (SQLException e9) {
                                             e = e9;
                                             message = e.getMessage();
-                                            FLog.m1292e(TAG, "SQLiteDatabase.setTransactionSuccessful/endTransaction() failed", e);
+                                            FLog.e(TAG, "SQLiteDatabase.setTransactionSuccessful/endTransaction() failed", e);
                                         }
                                     } catch (SQLException e10) {
                                         e = e10;
@@ -907,7 +904,7 @@ public class SqlcipherPlugin extends ReactContextBaseJavaModule {
                                         } catch (SQLException e11) {
                                             e = e11;
                                             message = e.getMessage();
-                                            FLog.m1292e(TAG, "SQLiteDatabase.endTransaction() failed", e);
+                                            FLog.e(TAG, "SQLiteDatabase.endTransaction() failed", e);
                                         }
                                     } catch (SQLException e12) {
                                         e = e12;
@@ -928,12 +925,12 @@ public class SqlcipherPlugin extends ReactContextBaseJavaModule {
                         e = e13;
                         writableMap = null;
                         message = e.getMessage();
-                        FLog.m1292e(TAG, "SQLitePlugin.executeSql[Batch](): failed", e);
+                        FLog.e(TAG, "SQLitePlugin.executeSql[Batch](): failed", e);
                         writableMapCreateMap = writableMap;
                         if (writableMapCreateMap != null) {
                             WritableMap writableMapCreateMap5 = Arguments.createMap();
                             writableMapCreateMap5.putString("qid", str4);
-                            writableMapCreateMap5.putString("type", OneIDTrackerEvent.EVENT_PARAM_SUCCESS);
+                            writableMapCreateMap5.putString("type", "success");
                             writableMapCreateMap5.putMap("result", writableMapCreateMap);
                             writableArrayCreateArray.pushMap(writableMapCreateMap5);
                         } else {
@@ -956,7 +953,7 @@ public class SqlcipherPlugin extends ReactContextBaseJavaModule {
             if (writableMapCreateMap != null) {
                 WritableMap writableMapCreateMap8 = Arguments.createMap();
                 writableMapCreateMap8.putString("qid", str4);
-                writableMapCreateMap8.putString("type", OneIDTrackerEvent.EVENT_PARAM_SUCCESS);
+                writableMapCreateMap8.putString("type", "success");
                 writableMapCreateMap8.putMap("result", writableMapCreateMap);
                 writableArrayCreateArray.pushMap(writableMapCreateMap8);
             } else {
@@ -1034,7 +1031,7 @@ public class SqlcipherPlugin extends ReactContextBaseJavaModule {
                 closeQuietly(cursorRawQuery);
                 return writableMapCreateMap;
             } catch (Exception e) {
-                FLog.m1292e(TAG, "SQLitePlugin.executeSql[Batch]() failed", e);
+                FLog.e(TAG, "SQLitePlugin.executeSql[Batch]() failed", e);
                 throw e;
             }
         } catch (Throwable th) {
@@ -1089,9 +1086,7 @@ public class SqlcipherPlugin extends ReactContextBaseJavaModule {
         final CallbackContext openCbc;
         final int openFlags;
         final int pageSize;
-
-        /* JADX INFO: renamed from: q */
-        final BlockingQueue f3677q;
+        final BlockingQueue q;
 
         DBRunner(String str, ReadableMap readableMap, CallbackContext callbackContext) {
             this.dbname = str;
@@ -1105,15 +1100,15 @@ public class SqlcipherPlugin extends ReactContextBaseJavaModule {
                     i = 1;
                 }
             } catch (Exception e) {
-                FLog.m1292e(SqlcipherPlugin.TAG, "Error retrieving assetFilename or mode from options:", e);
+                FLog.e(SqlcipherPlugin.TAG, "Error retrieving assetFilename or mode from options:", e);
             }
             this.openFlags = i;
             boolean z = SqlcipherPluginConverter.getBoolean(readableMap, "androidLockWorkaround", false);
             this.androidLockWorkaround = z;
             if (z) {
-                FLog.m1303i(SqlcipherPlugin.TAG, "Android db closing/locking workaround applied");
+                FLog.i(SqlcipherPlugin.TAG, "Android db closing/locking workaround applied");
             }
-            this.f3677q = new LinkedBlockingQueue();
+            this.q = new LinkedBlockingQueue();
             this.openCbc = callbackContext;
         }
 
@@ -1123,7 +1118,7 @@ public class SqlcipherPlugin extends ReactContextBaseJavaModule {
                 this.mydb = SqlcipherPlugin.this.openDatabase(this.dbname, this.key, this.assetFilename, this.openFlags, this.pageSize, this.openCbc);
                 DBQuery dBQuery = null;
                 try {
-                    Object objTake = this.f3677q.take();
+                    Object objTake = this.q.take();
                     while (true) {
                         dBQuery = (DBQuery) objTake;
                         if (dBQuery.stop) {
@@ -1137,10 +1132,10 @@ public class SqlcipherPlugin extends ReactContextBaseJavaModule {
                                 this.mydb = SqlcipherPlugin.this.openDatabase(this.dbname, this.key, "", this.openFlags, this.pageSize, null);
                             }
                         }
-                        objTake = this.f3677q.take();
+                        objTake = this.q.take();
                     }
                 } catch (Exception e) {
-                    FLog.m1292e(SqlcipherPlugin.TAG, "unexpected error", e);
+                    FLog.e(SqlcipherPlugin.TAG, "unexpected error", e);
                 }
                 if (dBQuery == null || !dBQuery.close) {
                     return;
@@ -1158,26 +1153,26 @@ public class SqlcipherPlugin extends ReactContextBaseJavaModule {
                                 dBQuery.cbc.error("couldn't delete database");
                             }
                         } catch (Exception e2) {
-                            FLog.m1292e(SqlcipherPlugin.TAG, "couldn't delete database", e2);
+                            FLog.e(SqlcipherPlugin.TAG, "couldn't delete database", e2);
                             dBQuery.cbc.error("couldn't delete database: " + e2);
                         }
                     }
                 } catch (Exception e3) {
-                    FLog.m1292e(SqlcipherPlugin.TAG, "couldn't close database", e3);
+                    FLog.e(SqlcipherPlugin.TAG, "couldn't close database", e3);
                     CallbackContext callbackContext = dBQuery.cbc;
                     if (callbackContext != null) {
                         callbackContext.error("couldn't close database: " + e3);
                     }
                 }
             } catch (SQLException e4) {
-                FLog.m1292e(SqlcipherPlugin.TAG, "SQLite error opening database, stopping db thread", e4);
+                FLog.e(SqlcipherPlugin.TAG, "SQLite error opening database, stopping db thread", e4);
                 CallbackContext callbackContext2 = this.openCbc;
                 if (callbackContext2 != null) {
                     callbackContext2.error("Can't open database." + e4);
                 }
                 SqlcipherPlugin.dbrmap.remove(this.dbname);
             } catch (Exception e5) {
-                FLog.m1292e(SqlcipherPlugin.TAG, "Unexpected error opening database, stopping db thread", e5);
+                FLog.e(SqlcipherPlugin.TAG, "Unexpected error opening database, stopping db thread", e5);
                 CallbackContext callbackContext3 = this.openCbc;
                 if (callbackContext3 != null) {
                     callbackContext3.error("Can't open database." + e5);

@@ -16,8 +16,7 @@ import android.util.Log;
 import androidx.annotation.NonNull;
 import com.bumptech.glide.load.engine.bitmap_recycle.BitmapPool;
 import com.bumptech.glide.util.Preconditions;
-import com.facebook.imagepipeline.common.RotationOptions;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import com.contentsquare.android.api.Currencies;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
@@ -26,7 +25,7 @@ import java.util.concurrent.locks.Condition;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class TransformationUtils {
     private static final Lock BITMAP_DRAWABLE_LOCK;
     private static final Paint CIRCLE_CROP_BITMAP_PAINT;
@@ -43,13 +42,13 @@ public final class TransformationUtils {
         switch (i) {
             case 3:
             case 4:
-                return RotationOptions.ROTATE_180;
+                return 180;
             case 5:
             case 6:
                 return 90;
             case 7:
             case 8:
-                return 270;
+                return Currencies.GMD;
             default:
                 return 0;
         }
@@ -90,19 +89,17 @@ public final class TransformationUtils {
             return bitmap;
         }
         Matrix matrix = new Matrix();
-        int width2 = bitmap.getWidth() * i2;
-        int height2 = bitmap.getHeight() * i;
-        float width3 = BitmapDescriptorFactory.HUE_RED;
-        if (width2 > height2) {
+        float width2 = 0.0f;
+        if (bitmap.getWidth() * i2 > bitmap.getHeight() * i) {
             width = i2 / bitmap.getHeight();
-            width3 = (i - (bitmap.getWidth() * width)) * 0.5f;
+            width2 = (i - (bitmap.getWidth() * width)) * 0.5f;
             height = 0.0f;
         } else {
             width = i / bitmap.getWidth();
             height = (i2 - (bitmap.getHeight() * width)) * 0.5f;
         }
         matrix.setScale(width, width);
-        matrix.postTranslate((int) (width3 + 0.5f), (int) (height + 0.5f));
+        matrix.postTranslate((int) (width2 + 0.5f), (int) (height + 0.5f));
         Bitmap bitmap2 = bitmapPool.get(i, i2, getNonNullConfig(bitmap));
         setAlpha(bitmap, bitmap2);
         applyMatrix(bitmap, bitmap2, matrix);
@@ -182,7 +179,7 @@ public final class TransformationUtils {
         }
         Matrix matrix = new Matrix();
         initializeMatrixForRotation(i, matrix);
-        RectF rectF = new RectF(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, bitmap.getWidth(), bitmap.getHeight());
+        RectF rectF = new RectF(0.0f, 0.0f, bitmap.getWidth(), bitmap.getHeight());
         matrix.mapRect(rectF);
         Bitmap bitmap2 = bitmapPool.get(Math.round(rectF.width()), Math.round(rectF.height()), getNonNullConfig(bitmap));
         matrix.postTranslate(-rectF.left, -rectF.top);
@@ -230,7 +227,7 @@ public final class TransformationUtils {
             return bitmap;
         }
         Bitmap bitmap2 = bitmapPool.get(bitmap.getWidth(), bitmap.getHeight(), alphaSafeConfig);
-        new Canvas(bitmap2).drawBitmap(bitmap, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, (Paint) null);
+        new Canvas(bitmap2).drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
         return bitmap2;
     }
 
@@ -280,7 +277,7 @@ public final class TransformationUtils {
         Paint paint = new Paint();
         paint.setAntiAlias(true);
         paint.setShader(bitmapShader);
-        RectF rectF = new RectF(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, bitmap2.getWidth(), bitmap2.getHeight());
+        RectF rectF = new RectF(0.0f, 0.0f, bitmap2.getWidth(), bitmap2.getHeight());
         Lock lock = BITMAP_DRAWABLE_LOCK;
         lock.lock();
         try {

@@ -11,7 +11,7 @@ import org.junit.runner.notification.Failure;
 import org.junit.runner.notification.RunNotifier;
 import org.junit.runners.model.InvalidTestClassError;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class ErrorReportingRunner extends Runner {
     private final List causes;
     private final String classNames;
@@ -42,7 +42,7 @@ public class ErrorReportingRunner extends Runner {
         return descriptionCreateSuiteDescription;
     }
 
-    @Override // org.junit.runner.Runner
+    @Override // org.junit.runner.Runner, io.cucumber.junit.PickleRunners.PickleRunner
     public void run(RunNotifier runNotifier) {
         Iterator it = this.causes.iterator();
         while (it.hasNext()) {

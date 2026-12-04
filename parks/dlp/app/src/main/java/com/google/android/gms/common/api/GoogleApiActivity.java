@@ -13,7 +13,6 @@ import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import com.google.android.gms.cloudmessaging.CloudMessagingReceiver;
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
@@ -21,7 +20,7 @@ import com.google.android.gms.common.annotation.KeepName;
 import com.google.android.gms.common.api.internal.GoogleApiManager;
 import com.google.android.gms.common.internal.Preconditions;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @KeepName
 public class GoogleApiActivity extends Activity implements DialogInterface.OnCancelListener {
 
@@ -63,7 +62,7 @@ public class GoogleApiActivity extends Activity implements DialogInterface.OnCan
             if (extras.getBoolean("notify_manager", true)) {
                 GoogleApiManager.zak(this).zax(new ConnectionResult(22, null), getIntent().getIntExtra("failing_client_id", -1));
             } else {
-                String strConcat = "Activity not found while launching " + pendingIntent.toString() + InstructionFileId.DOT;
+                String strConcat = "Activity not found while launching " + pendingIntent.toString() + ".";
                 if (Build.FINGERPRINT.contains("generic")) {
                     strConcat = strConcat.concat(" This may occur when resolving Google Play services connection issues on emulators with Google APIs but not Google Play Store.");
                 }

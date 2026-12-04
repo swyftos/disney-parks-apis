@@ -1,13 +1,13 @@
 package com.fasterxml.jackson.databind;
 
 import com.fasterxml.jackson.core.SerializableString;
-import com.fasterxml.jackson.core.p028io.SerializedString;
+import com.fasterxml.jackson.core.io.SerializedString;
 import com.fasterxml.jackson.core.util.InternCache;
 import com.fasterxml.jackson.databind.cfg.MapperConfig;
 import com.fasterxml.jackson.databind.util.ClassUtil;
 import java.io.Serializable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class PropertyName implements Serializable {
     private static final long serialVersionUID = 1;
     protected SerializableString _encodedSimple;

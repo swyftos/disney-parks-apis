@@ -3,7 +3,7 @@ package com.google.firebase.components;
 import com.google.firebase.inject.Deferred;
 import com.google.firebase.inject.Provider;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final /* synthetic */ class OptionalProvider$$Lambda$4 implements Deferred.DeferredHandler {
     private static final OptionalProvider$$Lambda$4 instance = new OptionalProvider$$Lambda$4();
 

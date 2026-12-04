@@ -4,7 +4,7 @@ import androidx.media3.common.util.Assertions;
 import androidx.media3.decoder.DecoderInputBuffer;
 import java.nio.ByteBuffer;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class BatchBuffer extends DecoderInputBuffer {
     private long lastSampleTimeUs;
     private int maxSampleCount;

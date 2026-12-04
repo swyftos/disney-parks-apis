@@ -10,7 +10,7 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.util.Name
 import java.io.IOException;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class JsonSerializer<T> implements JsonFormatVisitable {
 
     public static abstract class None extends JsonSerializer<Object> {

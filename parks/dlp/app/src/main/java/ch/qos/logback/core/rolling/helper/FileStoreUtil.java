@@ -5,7 +5,7 @@ import java.io.File;
 import java.lang.reflect.Method;
 import java.nio.file.Path;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class FileStoreUtil {
     public static boolean areOnSameFileStore(File file, File file2) throws RolloverFailure {
         if (!file.exists()) {

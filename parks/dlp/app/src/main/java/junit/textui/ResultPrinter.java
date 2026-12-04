@@ -1,9 +1,6 @@
 package junit.textui;
 
-import androidx.exifinterface.media.ExifInterface;
-import androidx.media3.exoplayer.upstream.CmcdData;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
-import com.google.firebase.messaging.Constants;
+import gherkin.GherkinLanguageConstants;
 import java.io.PrintStream;
 import java.text.NumberFormat;
 import java.util.Enumeration;
@@ -14,7 +11,7 @@ import junit.framework.TestListener;
 import junit.framework.TestResult;
 import junit.runner.BaseTestRunner;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class ResultPrinter implements TestListener {
     int fColumn = 0;
     PrintStream fWriter;
@@ -45,7 +42,7 @@ public class ResultPrinter implements TestListener {
     }
 
     protected void printErrors(TestResult testResult) {
-        printDefects(testResult.errors(), testResult.errorCount(), Constants.IPC_BUNDLE_KEY_SEND_ERROR);
+        printDefects(testResult.errors(), testResult.errorCount(), "error");
     }
 
     protected void printFailures(TestResult testResult) {
@@ -57,7 +54,7 @@ public class ResultPrinter implements TestListener {
             return;
         }
         if (i == 1) {
-            getWriter().println("There was " + i + " " + str + ":");
+            getWriter().println("There was " + i + " " + str + GherkinLanguageConstants.TITLE_KEYWORD_SEPARATOR);
         } else {
             getWriter().println("There were " + i + " " + str + "s:");
         }
@@ -90,7 +87,7 @@ public class ResultPrinter implements TestListener {
             sb.append(" (");
             sb.append(testResult.runCount());
             sb.append(" test");
-            sb.append(testResult.runCount() == 1 ? "" : CmcdData.Factory.STREAMING_FORMAT_SS);
+            sb.append(testResult.runCount() == 1 ? "" : "s");
             sb.append(")");
             writer.println(sb.toString());
         } else {
@@ -111,7 +108,7 @@ public class ResultPrinter implements TestListener {
 
     @Override // junit.framework.TestListener
     public void addError(Test test, Throwable th) {
-        getWriter().print(ExifInterface.LONGITUDE_EAST);
+        getWriter().print("E");
     }
 
     @Override // junit.framework.TestListener
@@ -121,7 +118,7 @@ public class ResultPrinter implements TestListener {
 
     @Override // junit.framework.TestListener
     public void startTest(Test test) {
-        getWriter().print(InstructionFileId.DOT);
+        getWriter().print(".");
         int i = this.fColumn;
         this.fColumn = i + 1;
         if (i >= 40) {

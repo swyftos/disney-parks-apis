@@ -13,13 +13,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class PerformanceTracker {
     private boolean enabled = false;
     private final Set frameListeners = new ArraySet();
     private final Map layerRenderTimes = new HashMap();
     private final Comparator floatComparator = new Comparator() { // from class: com.airbnb.lottie.PerformanceTracker.1
-        /* JADX WARN: Multi-variable type inference failed */
         @Override // java.util.Comparator
         public int compare(Pair pair, Pair pair2) {
             float fFloatValue = ((Float) pair.second).floatValue();
@@ -71,10 +70,10 @@ public class PerformanceTracker {
     public void logRenderTimes() {
         if (this.enabled) {
             List<Pair<String, Float>> sortedRenderTimes = getSortedRenderTimes();
-            Log.d(C1806L.TAG, "Render times:");
+            Log.d(L.TAG, "Render times:");
             for (int i = 0; i < sortedRenderTimes.size(); i++) {
                 Pair<String, Float> pair = sortedRenderTimes.get(i);
-                Log.d(C1806L.TAG, String.format("\t\t%30s:%.2f", pair.first, pair.second));
+                Log.d(L.TAG, String.format("\t\t%30s:%.2f", pair.first, pair.second));
             }
         }
     }

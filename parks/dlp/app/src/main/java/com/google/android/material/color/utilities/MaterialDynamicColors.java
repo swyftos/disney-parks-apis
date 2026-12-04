@@ -2,12 +2,10 @@ package com.google.android.material.color.utilities;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.RestrictTo;
-import androidx.camera.video.AudioStats;
-import com.facebook.react.modules.appstate.AppStateModule;
 import com.google.firebase.messaging.Constants;
 import java.util.function.Function;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public final class MaterialDynamicColors {
     @NonNull
@@ -117,7 +115,7 @@ public final class MaterialDynamicColors {
 
     @NonNull
     public DynamicColor background() {
-        return new DynamicColor(AppStateModule.APP_STATE_BACKGROUND, new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda43
+        return new DynamicColor("background", new Function() { // from class: com.google.android.material.color.utilities.MaterialDynamicColors$$ExternalSyntheticLambda43
             @Override // java.util.function.Function
             public final Object apply(Object obj) {
                 return ((DynamicScheme) obj).neutralPalette;
@@ -492,7 +490,7 @@ public final class MaterialDynamicColors {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ Double lambda$shadow$47(DynamicScheme dynamicScheme) {
-        return Double.valueOf(AudioStats.AUDIO_AMPLITUDE_NONE);
+        return Double.valueOf(0.0d);
     }
 
     @NonNull
@@ -512,7 +510,7 @@ public final class MaterialDynamicColors {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ Double lambda$scrim$49(DynamicScheme dynamicScheme) {
-        return Double.valueOf(AudioStats.AUDIO_AMPLITUDE_NONE);
+        return Double.valueOf(0.0d);
     }
 
     @NonNull
@@ -558,7 +556,7 @@ public final class MaterialDynamicColors {
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ Double lambda$primary$53(DynamicScheme dynamicScheme) {
         if (isMonochrome(dynamicScheme)) {
-            return Double.valueOf(dynamicScheme.isDark ? 100.0d : AudioStats.AUDIO_AMPLITUDE_NONE);
+            return Double.valueOf(dynamicScheme.isDark ? 100.0d : 0.0d);
         }
         return Double.valueOf(dynamicScheme.isDark ? 80.0d : 40.0d);
     }
@@ -663,7 +661,7 @@ public final class MaterialDynamicColors {
             return Double.valueOf(DynamicColor.foregroundTone(primaryContainer().tone.apply(dynamicScheme).doubleValue(), 4.5d));
         }
         if (isMonochrome(dynamicScheme)) {
-            return Double.valueOf(dynamicScheme.isDark ? AudioStats.AUDIO_AMPLITUDE_NONE : 100.0d);
+            return Double.valueOf(dynamicScheme.isDark ? 0.0d : 100.0d);
         }
         return Double.valueOf(dynamicScheme.isDark ? 90.0d : 10.0d);
     }
@@ -961,7 +959,7 @@ public final class MaterialDynamicColors {
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ Double lambda$onTertiaryContainer$89(DynamicScheme dynamicScheme) {
         if (isMonochrome(dynamicScheme)) {
-            return Double.valueOf(dynamicScheme.isDark ? AudioStats.AUDIO_AMPLITUDE_NONE : 100.0d);
+            return Double.valueOf(dynamicScheme.isDark ? 0.0d : 100.0d);
         }
         if (isFidelity(dynamicScheme)) {
             return Double.valueOf(DynamicColor.foregroundTone(tertiaryContainer().tone.apply(dynamicScheme).doubleValue(), 4.5d));
@@ -1576,7 +1574,7 @@ public final class MaterialDynamicColors {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ Double lambda$controlHighlight$150(DynamicScheme dynamicScheme) {
-        return Double.valueOf(dynamicScheme.isDark ? 100.0d : AudioStats.AUDIO_AMPLITUDE_NONE);
+        return Double.valueOf(dynamicScheme.isDark ? 100.0d : 0.0d);
     }
 
     /* JADX INFO: Access modifiers changed from: private */

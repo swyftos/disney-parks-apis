@@ -4,7 +4,7 @@ import java.math.BigInteger;
 import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.BigIntegers;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class PlainDSAEncoding implements DSAEncoding {
     public static final PlainDSAEncoding INSTANCE = new PlainDSAEncoding();
 

@@ -15,11 +15,13 @@ import android.view.ViewParent;
 import android.view.WindowManager;
 import android.view.WindowMetrics;
 import android.widget.FrameLayout;
+import androidx.appcompat.app.AppCompatDialog;
 import androidx.appcompat.widget.Toolbar;
 import androidx.fragment.app.Fragment;
+import androidx.window.layout.ActivityCompatHelperApi30$;
 import com.facebook.react.bridge.ReactContext;
+import com.facebook.react.uimanager.RootView;
 import com.facebook.react.uimanager.UIManagerHelper;
-import com.facebook.react.uimanager.ViewProps;
 import com.facebook.react.uimanager.events.EventDispatcher;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
@@ -29,9 +31,8 @@ import com.swmansion.rnscreens.bottomsheet.BottomSheetDialogScreen;
 import com.swmansion.rnscreens.bottomsheet.SheetUtils;
 import com.swmansion.rnscreens.events.ScreenDismissedEvent;
 import com.swmansion.rnscreens.ext.ViewExtKt;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
+import com.tagcommander.lib.p000serverside.schemas.TCEventPropertiesNames;
 import java.util.ArrayList;
-import java.util.List;
 import kotlin.Metadata;
 import kotlin.NotImplementedError;
 import kotlin.collections.CollectionsKt;
@@ -40,8 +41,8 @@ import kotlin.jvm.internal.SourceDebugExtension;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes4.dex */
-@Metadata(m1835d1 = {"\u0000ª\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0007\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\b\n\u0002\b\u0004\u0018\u0000 T2\u00020\u00012\u00020\u0002:\u0001TB\t\b\u0016¢\u0006\u0004\b\u0003\u0010\u0004B\u0011\b\u0016\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0003\u0010\u0007J\u0012\u0010!\u001a\u00020\"2\b\u0010#\u001a\u0004\u0018\u00010$H\u0016J\u0012\u0010%\u001a\u00020&2\b\u0010#\u001a\u0004\u0018\u00010$H\u0016J&\u0010'\u001a\u0004\u0018\u00010(2\u0006\u0010)\u001a\u00020*2\b\u0010\u0011\u001a\u0004\u0018\u00010+2\b\u0010#\u001a\u0004\u0018\u00010$H\u0016J\b\u0010,\u001a\u00020-H\u0016J\b\u0010.\u001a\u00020\"H\u0016J\b\u0010/\u001a\u00020-H\u0016J\u0010\u00100\u001a\u00020\"2\u0006\u0010\u0011\u001a\u00020\rH\u0016J\u0010\u00101\u001a\u00020\"2\u0006\u0010\u0011\u001a\u00020\rH\u0016J\b\u00102\u001a\u00020\"H\u0016J\b\u00103\u001a\u00020\"H\u0016J\b\u00104\u001a\u00020\"H\u0016J\n\u00105\u001a\u0004\u0018\u000106H\u0016J\n\u00107\u001a\u0004\u0018\u000108H\u0016J\u0010\u00109\u001a\u00020-2\u0006\u0010:\u001a\u00020;H\u0016J\u0010\u0010<\u001a\u00020\"2\u0006\u0010:\u001a\u00020;H\u0016J\u0018\u0010=\u001a\u00020\"2\u0006\u0010:\u001a\u00020;2\u0006\u0010>\u001a\u00020?H\u0016J\u0010\u0010@\u001a\u00020\"2\u0006\u0010:\u001a\u00020;H\u0016J\b\u0010A\u001a\u00020\"H\u0016J\u0018\u0010B\u001a\u00020\"2\u0006\u0010C\u001a\u00020D2\u0006\u0010E\u001a\u00020-H\u0016J\b\u0010F\u001a\u00020\"H\u0016J\b\u0010G\u001a\u00020\"H\u0016J\u0010\u0010H\u001a\u00020\"2\u0006\u0010I\u001a\u00020JH\u0016J\u0010\u0010K\u001a\u00020\"2\u0006\u0010L\u001a\u00020-H\u0016J\u0010\u0010M\u001a\u00020\"2\u0006\u0010N\u001a\u00020-H\u0016J\b\u0010O\u001a\u00020\u0016H\u0002J\u000f\u0010P\u001a\u0004\u0018\u00010QH\u0002¢\u0006\u0002\u0010RJ\b\u0010S\u001a\u00020\"H\u0002R\u001a\u0010\u0005\u001a\u00020\u0006X\u0096.¢\u0006\u000e\n\u0000\u001a\u0004\b\b\u0010\t\"\u0004\b\n\u0010\u0007R$\u0010\u000b\u001a\u0012\u0012\u0004\u0012\u00020\r0\fj\b\u0012\u0004\u0012\u00020\r`\u000eX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u0016\u0010\u0011\u001a\u0004\u0018\u00010\u00128BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u0013\u0010\u0014R\u000e\u0010\u0015\u001a\u00020\u0016X\u0082.¢\u0006\u0002\n\u0000R\"\u0010\u0017\u001a\u0010\u0012\f\u0012\n \u001a*\u0004\u0018\u00010\u00190\u00190\u00188BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u001b\u0010\u001cR\u0014\u0010\u001d\u001a\u00020\u001e8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u001f\u0010 ¨\u0006U"}, m1836d2 = {"Lcom/swmansion/rnscreens/ScreenModalFragment;", "Lcom/google/android/material/bottomsheet/BottomSheetDialogFragment;", "Lcom/swmansion/rnscreens/ScreenStackFragmentWrapper;", "<init>", "()V", TCEventPropertiesNames.TCD_SCREEN, "Lcom/swmansion/rnscreens/Screen;", "(Lcom/swmansion/rnscreens/Screen;)V", "getScreen", "()Lcom/swmansion/rnscreens/Screen;", "setScreen", "childScreenContainers", "Ljava/util/ArrayList;", "Lcom/swmansion/rnscreens/ScreenContainer;", "Lkotlin/collections/ArrayList;", "getChildScreenContainers", "()Ljava/util/ArrayList;", "container", "Lcom/swmansion/rnscreens/ScreenStack;", "getContainer", "()Lcom/swmansion/rnscreens/ScreenStack;", "sheetDialog", "Lcom/google/android/material/bottomsheet/BottomSheetDialog;", "behavior", "Lcom/google/android/material/bottomsheet/BottomSheetBehavior;", "Landroid/widget/FrameLayout;", "kotlin.jvm.PlatformType", "getBehavior", "()Lcom/google/android/material/bottomsheet/BottomSheetBehavior;", "fragment", "Landroidx/fragment/app/Fragment;", "getFragment", "()Landroidx/fragment/app/Fragment;", "onCreate", "", "savedInstanceState", "Landroid/os/Bundle;", "onCreateDialog", "Landroid/app/Dialog;", "onCreateView", "Landroid/view/View;", "inflater", "Landroid/view/LayoutInflater;", "Landroid/view/ViewGroup;", "isTranslucent", "", "dismissFromContainer", "canNavigateBack", "addChildScreenContainer", "removeChildScreenContainer", "onContainerUpdate", "onViewAnimationStart", "onViewAnimationEnd", "tryGetActivity", "Landroid/app/Activity;", "tryGetContext", "Lcom/facebook/react/bridge/ReactContext;", "canDispatchLifecycleEvent", "event", "Lcom/swmansion/rnscreens/ScreenFragment$ScreenLifecycleEvent;", "updateLastEventDispatched", "dispatchLifecycleEvent", "fragmentWrapper", "Lcom/swmansion/rnscreens/ScreenFragmentWrapper;", "dispatchLifecycleEventInChildContainers", "dispatchHeaderBackButtonClickedEvent", "dispatchTransitionProgressEvent", "alpha", "", "closing", "onDestroy", "removeToolbar", "setToolbar", "toolbar", "Landroidx/appcompat/widget/Toolbar;", "setToolbarShadowHidden", ViewProps.HIDDEN, "setToolbarTranslucent", "translucent", "configureDialogAndBehaviour", "tryResolveContainerHeight", "", "()Ljava/lang/Integer;", "configureBehaviour", "Companion", "react-native-screens_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
+@Metadata(d1 = {"\u0000ª\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0007\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\b\n\u0002\b\u0004\u0018\u0000 T2\u00020\u00012\u00020\u0002:\u0001TB\t\b\u0016¢\u0006\u0004\b\u0003\u0010\u0004B\u0011\b\u0016\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0004\b\u0003\u0010\u0007J\u0012\u0010!\u001a\u00020\"2\b\u0010#\u001a\u0004\u0018\u00010$H\u0016J\u0012\u0010%\u001a\u00020&2\b\u0010#\u001a\u0004\u0018\u00010$H\u0016J&\u0010'\u001a\u0004\u0018\u00010(2\u0006\u0010)\u001a\u00020*2\b\u0010\u0011\u001a\u0004\u0018\u00010+2\b\u0010#\u001a\u0004\u0018\u00010$H\u0016J\b\u0010,\u001a\u00020-H\u0016J\b\u0010.\u001a\u00020\"H\u0016J\b\u0010/\u001a\u00020-H\u0016J\u0010\u00100\u001a\u00020\"2\u0006\u0010\u0011\u001a\u00020\rH\u0016J\u0010\u00101\u001a\u00020\"2\u0006\u0010\u0011\u001a\u00020\rH\u0016J\b\u00102\u001a\u00020\"H\u0016J\b\u00103\u001a\u00020\"H\u0016J\b\u00104\u001a\u00020\"H\u0016J\n\u00105\u001a\u0004\u0018\u000106H\u0016J\n\u00107\u001a\u0004\u0018\u000108H\u0016J\u0010\u00109\u001a\u00020-2\u0006\u0010:\u001a\u00020;H\u0016J\u0010\u0010<\u001a\u00020\"2\u0006\u0010:\u001a\u00020;H\u0016J\u0018\u0010=\u001a\u00020\"2\u0006\u0010:\u001a\u00020;2\u0006\u0010>\u001a\u00020?H\u0016J\u0010\u0010@\u001a\u00020\"2\u0006\u0010:\u001a\u00020;H\u0016J\b\u0010A\u001a\u00020\"H\u0016J\u0018\u0010B\u001a\u00020\"2\u0006\u0010C\u001a\u00020D2\u0006\u0010E\u001a\u00020-H\u0016J\b\u0010F\u001a\u00020\"H\u0016J\b\u0010G\u001a\u00020\"H\u0016J\u0010\u0010H\u001a\u00020\"2\u0006\u0010I\u001a\u00020JH\u0016J\u0010\u0010K\u001a\u00020\"2\u0006\u0010L\u001a\u00020-H\u0016J\u0010\u0010M\u001a\u00020\"2\u0006\u0010N\u001a\u00020-H\u0016J\b\u0010O\u001a\u00020\u0016H\u0002J\u000f\u0010P\u001a\u0004\u0018\u00010QH\u0002¢\u0006\u0002\u0010RJ\b\u0010S\u001a\u00020\"H\u0002R\u001a\u0010\u0005\u001a\u00020\u0006X\u0096.¢\u0006\u000e\n\u0000\u001a\u0004\b\b\u0010\t\"\u0004\b\n\u0010\u0007R$\u0010\u000b\u001a\u0012\u0012\u0004\u0012\u00020\r0\fj\b\u0012\u0004\u0012\u00020\r`\u000eX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u0016\u0010\u0011\u001a\u0004\u0018\u00010\u00128BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u0013\u0010\u0014R\u000e\u0010\u0015\u001a\u00020\u0016X\u0082.¢\u0006\u0002\n\u0000R\"\u0010\u0017\u001a\u0010\u0012\f\u0012\n \u001a*\u0004\u0018\u00010\u00190\u00190\u00188BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u001b\u0010\u001cR\u0014\u0010\u001d\u001a\u00020\u001e8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u001f\u0010 ¨\u0006U"}, d2 = {"Lcom/swmansion/rnscreens/ScreenModalFragment;", "Lcom/google/android/material/bottomsheet/BottomSheetDialogFragment;", "Lcom/swmansion/rnscreens/ScreenStackFragmentWrapper;", "<init>", "()V", TCEventPropertiesNames.TCD_SCREEN, "Lcom/swmansion/rnscreens/Screen;", "(Lcom/swmansion/rnscreens/Screen;)V", "getScreen", "()Lcom/swmansion/rnscreens/Screen;", "setScreen", "childScreenContainers", "Ljava/util/ArrayList;", "Lcom/swmansion/rnscreens/ScreenContainer;", "Lkotlin/collections/ArrayList;", "getChildScreenContainers", "()Ljava/util/ArrayList;", "container", "Lcom/swmansion/rnscreens/ScreenStack;", "getContainer", "()Lcom/swmansion/rnscreens/ScreenStack;", "sheetDialog", "Lcom/google/android/material/bottomsheet/BottomSheetDialog;", "behavior", "Lcom/google/android/material/bottomsheet/BottomSheetBehavior;", "Landroid/widget/FrameLayout;", "kotlin.jvm.PlatformType", "getBehavior", "()Lcom/google/android/material/bottomsheet/BottomSheetBehavior;", "fragment", "Landroidx/fragment/app/Fragment;", "getFragment", "()Landroidx/fragment/app/Fragment;", "onCreate", "", "savedInstanceState", "Landroid/os/Bundle;", "onCreateDialog", "Landroid/app/Dialog;", "onCreateView", "Landroid/view/View;", "inflater", "Landroid/view/LayoutInflater;", "Landroid/view/ViewGroup;", "isTranslucent", "", "dismissFromContainer", "canNavigateBack", "addChildScreenContainer", "removeChildScreenContainer", "onContainerUpdate", "onViewAnimationStart", "onViewAnimationEnd", "tryGetActivity", "Landroid/app/Activity;", "tryGetContext", "Lcom/facebook/react/bridge/ReactContext;", "canDispatchLifecycleEvent", "event", "Lcom/swmansion/rnscreens/ScreenFragment$ScreenLifecycleEvent;", "updateLastEventDispatched", "dispatchLifecycleEvent", "fragmentWrapper", "Lcom/swmansion/rnscreens/ScreenFragmentWrapper;", "dispatchLifecycleEventInChildContainers", "dispatchHeaderBackButtonClickedEvent", "dispatchTransitionProgressEvent", "alpha", "", "closing", "onDestroy", "removeToolbar", "setToolbar", "toolbar", "Landroidx/appcompat/widget/Toolbar;", "setToolbarShadowHidden", "hidden", "setToolbarTranslucent", "translucent", "configureDialogAndBehaviour", "tryResolveContainerHeight", "", "()Ljava/lang/Integer;", "configureBehaviour", "Companion", "react-native-screens_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nScreenModalFragment.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ScreenModalFragment.kt\ncom/swmansion/rnscreens/ScreenModalFragment\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,287:1\n1#2:288\n*E\n"})
 public final class ScreenModalFragment extends BottomSheetDialogFragment implements ScreenStackFragmentWrapper {
 
@@ -73,7 +74,6 @@ public final class ScreenModalFragment extends BottomSheetDialogFragment impleme
     public void onContainerUpdate() {
     }
 
-    @Override // androidx.fragment.app.Fragment
     @Nullable
     public View onCreateView(@NotNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         Intrinsics.checkNotNullParameter(inflater, "inflater");
@@ -136,18 +136,17 @@ public final class ScreenModalFragment extends BottomSheetDialogFragment impleme
     }
 
     public ScreenModalFragment(@NotNull Screen screen) {
-        Intrinsics.checkNotNullParameter(screen, "screen");
+        Intrinsics.checkNotNullParameter(screen, TCEventPropertiesNames.TCD_SCREEN);
         this.childScreenContainers = new ArrayList<>();
         setScreen(screen);
     }
 
-    @Override // androidx.fragment.app.DialogFragment, androidx.fragment.app.Fragment
     public void onCreate(@Nullable Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+        super/*androidx.fragment.app.DialogFragment*/.onCreate(savedInstanceState);
         setShowsDialog(true);
     }
 
-    @Override // com.google.android.material.bottomsheet.BottomSheetDialogFragment, androidx.appcompat.app.AppCompatDialogFragment, androidx.fragment.app.DialogFragment
+    @Override // com.google.android.material.bottomsheet.BottomSheetDialogFragment
     @NotNull
     public Dialog onCreateDialog(@Nullable Bundle savedInstanceState) {
         configureDialogAndBehaviour();
@@ -155,21 +154,21 @@ public final class ScreenModalFragment extends BottomSheetDialogFragment impleme
         if (reactEventDispatcher == null) {
             throw new IllegalStateException("[RNScreens] No ReactEventDispatcher attached to screen while creating modal fragment");
         }
-        BottomSheetDialogRootView bottomSheetDialogRootView = new BottomSheetDialogRootView(getScreen().getReactContext(), reactEventDispatcher);
+        RootView bottomSheetDialogRootView = new BottomSheetDialogRootView(getScreen().getReactContext(), reactEventDispatcher);
         bottomSheetDialogRootView.addView(ViewExtKt.recycle(getScreen()));
         BottomSheetDialog bottomSheetDialog = this.sheetDialog;
         if (bottomSheetDialog == null) {
             Intrinsics.throwUninitializedPropertyAccessException("sheetDialog");
             bottomSheetDialog = null;
         }
-        bottomSheetDialog.setContentView(bottomSheetDialogRootView);
+        bottomSheetDialog.setContentView((View) bottomSheetDialogRootView);
         View viewParentAsView = ViewExtKt.parentAsView(bottomSheetDialogRootView);
         if (viewParentAsView != null) {
             viewParentAsView.setClipToOutline(true);
         }
-        BottomSheetDialog bottomSheetDialog2 = this.sheetDialog;
-        if (bottomSheetDialog2 != null) {
-            return bottomSheetDialog2;
+        AppCompatDialog appCompatDialog = this.sheetDialog;
+        if (appCompatDialog != null) {
+            return appCompatDialog;
         }
         Intrinsics.throwUninitializedPropertyAccessException("sheetDialog");
         return null;
@@ -207,72 +206,77 @@ public final class ScreenModalFragment extends BottomSheetDialogFragment impleme
     @Nullable
     public ReactContext tryGetContext() {
         if (getContext() instanceof ReactContext) {
-            Context context = getContext();
+            ReactContext context = getContext();
             Intrinsics.checkNotNull(context, "null cannot be cast to non-null type com.facebook.react.bridge.ReactContext");
-            return (ReactContext) context;
+            return context;
         }
         if (getScreen().getContext() instanceof ReactContext) {
-            Context context2 = getScreen().getContext();
+            ReactContext context2 = getScreen().getContext();
             Intrinsics.checkNotNull(context2, "null cannot be cast to non-null type com.facebook.react.bridge.ReactContext");
-            return (ReactContext) context2;
+            return context2;
         }
         for (ViewParent container = getScreen().getContainer(); container != null; container = container.getParent()) {
             if (container instanceof Screen) {
                 Screen screen = (Screen) container;
                 if (screen.getContext() instanceof ReactContext) {
-                    Context context3 = screen.getContext();
+                    ReactContext context3 = screen.getContext();
                     Intrinsics.checkNotNull(context3, "null cannot be cast to non-null type com.facebook.react.bridge.ReactContext");
-                    return (ReactContext) context3;
+                    return context3;
                 }
             }
         }
         return null;
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NotImplementedError */
     @Override // com.swmansion.rnscreens.ScreenEventDispatcher
-    public boolean canDispatchLifecycleEvent(@NotNull ScreenFragment.ScreenLifecycleEvent event) {
+    public boolean canDispatchLifecycleEvent(@NotNull ScreenFragment.ScreenLifecycleEvent event) throws NotImplementedError {
         Intrinsics.checkNotNullParameter(event, "event");
         throw new NotImplementedError("An operation is not implemented: Not yet implemented");
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NotImplementedError */
     @Override // com.swmansion.rnscreens.ScreenEventDispatcher
-    public void updateLastEventDispatched(@NotNull ScreenFragment.ScreenLifecycleEvent event) {
+    public void updateLastEventDispatched(@NotNull ScreenFragment.ScreenLifecycleEvent event) throws NotImplementedError {
         Intrinsics.checkNotNullParameter(event, "event");
         throw new NotImplementedError("An operation is not implemented: Not yet implemented");
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NotImplementedError */
     @Override // com.swmansion.rnscreens.ScreenEventDispatcher
-    public void dispatchLifecycleEvent(@NotNull ScreenFragment.ScreenLifecycleEvent event, @NotNull ScreenFragmentWrapper fragmentWrapper) {
+    public void dispatchLifecycleEvent(@NotNull ScreenFragment.ScreenLifecycleEvent event, @NotNull ScreenFragmentWrapper fragmentWrapper) throws NotImplementedError {
         Intrinsics.checkNotNullParameter(event, "event");
         Intrinsics.checkNotNullParameter(fragmentWrapper, "fragmentWrapper");
         throw new NotImplementedError("An operation is not implemented: Not yet implemented");
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NotImplementedError */
     @Override // com.swmansion.rnscreens.ScreenEventDispatcher
-    public void dispatchLifecycleEventInChildContainers(@NotNull ScreenFragment.ScreenLifecycleEvent event) {
+    public void dispatchLifecycleEventInChildContainers(@NotNull ScreenFragment.ScreenLifecycleEvent event) throws NotImplementedError {
         Intrinsics.checkNotNullParameter(event, "event");
         throw new NotImplementedError("An operation is not implemented: Not yet implemented");
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NotImplementedError */
     @Override // com.swmansion.rnscreens.ScreenEventDispatcher
-    public void dispatchHeaderBackButtonClickedEvent() {
+    public void dispatchHeaderBackButtonClickedEvent() throws NotImplementedError {
         throw new NotImplementedError("An operation is not implemented: Not yet implemented");
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NotImplementedError */
     @Override // com.swmansion.rnscreens.ScreenEventDispatcher
-    public void dispatchTransitionProgressEvent(float alpha, boolean closing) {
+    public void dispatchTransitionProgressEvent(float alpha, boolean closing) throws NotImplementedError {
         throw new NotImplementedError("An operation is not implemented: Not yet implemented");
     }
 
-    @Override // androidx.fragment.app.Fragment
     public void onDestroy() {
-        super.onDestroy();
+        super/*androidx.fragment.app.Fragment*/.onDestroy();
         ScreenStack container = getContainer();
         if (container == null || !container.hasScreen(this)) {
-            Context context = getScreen().getContext();
+            ReactContext context = getScreen().getContext();
             if (context instanceof ReactContext) {
                 int surfaceId = UIManagerHelper.getSurfaceId(context);
-                EventDispatcher eventDispatcherForReactTag = UIManagerHelper.getEventDispatcherForReactTag((ReactContext) context, getScreen().getId());
+                EventDispatcher eventDispatcherForReactTag = UIManagerHelper.getEventDispatcherForReactTag(context, getScreen().getId());
                 if (eventDispatcherForReactTag != null) {
                     eventDispatcherForReactTag.dispatchEvent(new ScreenDismissedEvent(surfaceId, getScreen().getId()));
                 }
@@ -324,8 +328,8 @@ public final class ScreenModalFragment extends BottomSheetDialogFragment impleme
     }
 
     private final Integer tryResolveContainerHeight() {
-        WindowMetrics currentWindowMetrics;
-        Rect bounds;
+        WindowMetrics windowMetricsM;
+        Rect rectM;
         Resources resources;
         DisplayMetrics displayMetrics;
         ScreenContainer container = getScreen().getContainer();
@@ -340,8 +344,8 @@ public final class ScreenModalFragment extends BottomSheetDialogFragment impleme
             Context context2 = getContext();
             Object systemService = context2 != null ? context2.getSystemService("window") : null;
             WindowManager windowManager = systemService instanceof WindowManager ? (WindowManager) systemService : null;
-            if (windowManager != null && (currentWindowMetrics = windowManager.getCurrentWindowMetrics()) != null && (bounds = currentWindowMetrics.getBounds()) != null) {
-                return Integer.valueOf(bounds.height());
+            if (windowManager != null && (windowMetricsM = ActivityCompatHelperApi30$.ExternalSyntheticApiModelOutline2.m(windowManager)) != null && (rectM = ActivityCompatHelperApi30$.ExternalSyntheticApiModelOutline1.m(windowMetricsM)) != null) {
+                return Integer.valueOf(rectM.height());
             }
         }
         return null;
@@ -361,7 +365,7 @@ public final class ScreenModalFragment extends BottomSheetDialogFragment impleme
             behavior2.setState(3);
             behavior2.setSkipCollapsed(true);
             behavior2.setFitToContents(true);
-            behavior2.setMaxHeight((int) (((Number) CollectionsKt.first((List) getScreen().getSheetDetents())).doubleValue() * ((double) numTryResolveContainerHeight.intValue())));
+            behavior2.setMaxHeight((int) (((Number) CollectionsKt.first(getScreen().getSheetDetents())).doubleValue() * ((double) numTryResolveContainerHeight.intValue())));
             return;
         }
         if (size == 2) {

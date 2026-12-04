@@ -1,9 +1,9 @@
 package androidx.camera.lifecycle;
 
 import androidx.camera.core.internal.CameraUseCaseAdapter;
-import androidx.lifecycle.LifecycleOwner;
+import androidx.savedstate.LifecycleOwner;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class AutoValue_LifecycleCameraRepository_Key extends LifecycleCameraRepository.Key {
     private final CameraUseCaseAdapter.CameraId cameraId;
     private final LifecycleOwner lifecycleOwner;

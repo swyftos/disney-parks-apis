@@ -12,7 +12,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class CacheDataSink implements DataSink {
     public static final int DEFAULT_BUFFER_SIZE = 20480;
@@ -70,7 +70,7 @@ public final class CacheDataSink implements DataSink {
     public CacheDataSink(Cache cache, long j, int i) {
         Assertions.checkState(j > 0 || j == -1, "fragmentSize must be positive or C.LENGTH_UNSET.");
         if (j != -1 && j < 2097152) {
-            Log.m230w("CacheDataSink", "fragmentSize is below the minimum recommended value of 2097152. This may cause poor cache performance.");
+            Log.w("CacheDataSink", "fragmentSize is below the minimum recommended value of 2097152. This may cause poor cache performance.");
         }
         this.cache = (Cache) Assertions.checkNotNull(cache);
         this.fragmentSize = j == -1 ? Long.MAX_VALUE : j;

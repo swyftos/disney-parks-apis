@@ -4,7 +4,7 @@ import com.google.firebase.encoders.ValueEncoder;
 import com.google.firebase.encoders.ValueEncoderContext;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final /* synthetic */ class JsonDataEncoderBuilder$$Lambda$5 implements ValueEncoder {
     private static final JsonDataEncoderBuilder$$Lambda$5 instance = new JsonDataEncoderBuilder$$Lambda$5();
 
@@ -13,6 +13,6 @@ final /* synthetic */ class JsonDataEncoderBuilder$$Lambda$5 implements ValueEnc
 
     @Override // com.google.firebase.encoders.ValueEncoder
     public void encode(Object obj, Object obj2) throws IOException {
-        ((ValueEncoderContext) obj2).add(((Boolean) obj).booleanValue());
+        JsonDataEncoderBuilder.lambda$static$2((Boolean) obj, (ValueEncoderContext) obj2);
     }
 }

@@ -18,7 +18,7 @@ import java.util.Objects;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtIncompatible
 public final class TreeRangeMap<K extends Comparable, V> implements RangeMap<K, V> {
     private static final RangeMap EMPTY_SUB_RANGE_MAP = new RangeMap() { // from class: com.google.common.collect.TreeRangeMap.1
@@ -498,7 +498,7 @@ public final class TreeRangeMap<K extends Comparable, V> implements RangeMap<K, 
 
                     @Override // com.google.common.collect.Sets.ImprovedAbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
                     public boolean retainAll(Collection collection) {
-                        return SubRangeMapAsMap.this.removeEntryIf(Predicates.compose(Predicates.not(Predicates.m1491in(collection)), Maps.keyFunction()));
+                        return SubRangeMapAsMap.this.removeEntryIf(Predicates.compose(Predicates.not(Predicates.in(collection)), Maps.keyFunction()));
                     }
                 };
             }
@@ -518,7 +518,7 @@ public final class TreeRangeMap<K extends Comparable, V> implements RangeMap<K, 
 
                     @Override // com.google.common.collect.Maps.EntrySet, com.google.common.collect.Sets.ImprovedAbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
                     public boolean retainAll(Collection collection) {
-                        return SubRangeMapAsMap.this.removeEntryIf(Predicates.not(Predicates.m1491in(collection)));
+                        return SubRangeMapAsMap.this.removeEntryIf(Predicates.not(Predicates.in(collection)));
                     }
 
                     @Override // com.google.common.collect.Maps.EntrySet, java.util.AbstractCollection, java.util.Collection, java.util.Set
@@ -562,12 +562,12 @@ public final class TreeRangeMap<K extends Comparable, V> implements RangeMap<K, 
                 return new Maps.Values(this) { // from class: com.google.common.collect.TreeRangeMap.SubRangeMap.SubRangeMapAsMap.4
                     @Override // com.google.common.collect.Maps.Values, java.util.AbstractCollection, java.util.Collection
                     public boolean removeAll(Collection collection) {
-                        return SubRangeMapAsMap.this.removeEntryIf(Predicates.compose(Predicates.m1491in(collection), Maps.valueFunction()));
+                        return SubRangeMapAsMap.this.removeEntryIf(Predicates.compose(Predicates.in(collection), Maps.valueFunction()));
                     }
 
                     @Override // com.google.common.collect.Maps.Values, java.util.AbstractCollection, java.util.Collection
                     public boolean retainAll(Collection collection) {
-                        return SubRangeMapAsMap.this.removeEntryIf(Predicates.compose(Predicates.not(Predicates.m1491in(collection)), Maps.valueFunction()));
+                        return SubRangeMapAsMap.this.removeEntryIf(Predicates.compose(Predicates.not(Predicates.in(collection)), Maps.valueFunction()));
                     }
                 };
             }

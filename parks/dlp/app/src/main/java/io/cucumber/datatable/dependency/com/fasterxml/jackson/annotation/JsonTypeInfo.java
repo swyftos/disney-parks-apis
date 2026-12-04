@@ -5,14 +5,13 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @Target({ElementType.ANNOTATION_TYPE, ElementType.TYPE, ElementType.FIELD, ElementType.METHOD, ElementType.PARAMETER})
 @JacksonAnnotation
 @Retention(RetentionPolicy.RUNTIME)
 public @interface JsonTypeInfo {
 
-    /* JADX INFO: renamed from: io.cucumber.datatable.dependency.com.fasterxml.jackson.annotation.JsonTypeInfo$As */
-    public enum EnumC6683As {
+    public enum As {
         PROPERTY,
         WRAPPER_OBJECT,
         WRAPPER_ARRAY,
@@ -26,16 +25,15 @@ public @interface JsonTypeInfo {
 
     Class<?> defaultImpl() default JsonTypeInfo.class;
 
-    EnumC6683As include() default EnumC6683As.PROPERTY;
+    As include() default As.PROPERTY;
 
     String property() default "";
 
-    EnumC6684Id use();
+    Id use();
 
     boolean visible() default false;
 
-    /* JADX INFO: renamed from: io.cucumber.datatable.dependency.com.fasterxml.jackson.annotation.JsonTypeInfo$Id */
-    public enum EnumC6684Id {
+    public enum Id {
         NONE(null),
         CLASS("@class"),
         MINIMAL_CLASS("@c"),
@@ -44,7 +42,7 @@ public @interface JsonTypeInfo {
 
         private final String _defaultPropertyName;
 
-        EnumC6684Id(String str) {
+        Id(String str) {
             this._defaultPropertyName = str;
         }
 

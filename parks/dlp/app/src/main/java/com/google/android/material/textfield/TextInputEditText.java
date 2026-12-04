@@ -18,7 +18,7 @@ import com.google.android.material.internal.ManufacturerUtils;
 import com.google.android.material.internal.ThemeEnforcement;
 import com.google.android.material.theme.overlay.MaterialThemeOverlay;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class TextInputEditText extends AppCompatEditText {
     private final Rect parentRect;
     private boolean textInputLayoutFocusedRectEnabled;
@@ -39,26 +39,25 @@ public class TextInputEditText extends AppCompatEditText {
         typedArrayObtainStyledAttributes.recycle();
     }
 
-    @Override // android.widget.TextView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onAttachedToWindow() {
-        super.onAttachedToWindow();
+        super/*android.view.View*/.onAttachedToWindow();
         TextInputLayout textInputLayout = getTextInputLayout();
-        if (textInputLayout != null && textInputLayout.isProvidingHint() && super.getHint() == null && ManufacturerUtils.isMeizuDevice()) {
+        if (textInputLayout != null && textInputLayout.isProvidingHint() && super/*android.widget.TextView*/.getHint() == null && ManufacturerUtils.isMeizuDevice()) {
             setHint("");
         }
     }
 
-    @Override // android.widget.TextView
+    /* JADX WARN: Multi-variable type inference failed */
     @Nullable
     public CharSequence getHint() {
         TextInputLayout textInputLayout = getTextInputLayout();
         if (textInputLayout != null && textInputLayout.isProvidingHint()) {
             return textInputLayout.getHint();
         }
-        return super.getHint();
+        return super/*android.widget.TextView*/.getHint();
     }
 
-    @Override // androidx.appcompat.widget.AppCompatEditText, android.widget.TextView, android.view.View
     @Nullable
     public InputConnection onCreateInputConnection(@NonNull EditorInfo editorInfo) {
         InputConnection inputConnectionOnCreateInputConnection = super.onCreateInputConnection(editorInfo);
@@ -68,6 +67,7 @@ public class TextInputEditText extends AppCompatEditText {
         return inputConnectionOnCreateInputConnection;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Nullable
     private TextInputLayout getTextInputLayout() {
         for (ViewParent parent = getParent(); parent instanceof View; parent = parent.getParent()) {
@@ -99,9 +99,9 @@ public class TextInputEditText extends AppCompatEditText {
         return textInputLayout != null && this.textInputLayoutFocusedRectEnabled;
     }
 
-    @Override // android.widget.TextView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void getFocusedRect(@Nullable Rect rect) {
-        super.getFocusedRect(rect);
+        super/*android.view.View*/.getFocusedRect(rect);
         TextInputLayout textInputLayout = getTextInputLayout();
         if (!shouldUseTextInputLayoutFocusedRect(textInputLayout) || rect == null) {
             return;
@@ -110,7 +110,7 @@ public class TextInputEditText extends AppCompatEditText {
         rect.bottom = this.parentRect.bottom;
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public boolean getGlobalVisibleRect(@Nullable Rect rect, @Nullable Point point) {
         TextInputLayout textInputLayout = getTextInputLayout();
         if (shouldUseTextInputLayoutFocusedRect(textInputLayout)) {
@@ -120,22 +120,22 @@ public class TextInputEditText extends AppCompatEditText {
             }
             return globalVisibleRect;
         }
-        return super.getGlobalVisibleRect(rect, point);
+        return super/*android.view.View*/.getGlobalVisibleRect(rect, point);
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public boolean requestRectangleOnScreen(@Nullable Rect rect) {
         TextInputLayout textInputLayout = getTextInputLayout();
         if (shouldUseTextInputLayoutFocusedRect(textInputLayout) && rect != null) {
             this.parentRect.set(rect.left, rect.top, rect.right, rect.bottom + (textInputLayout.getHeight() - getHeight()));
-            return super.requestRectangleOnScreen(this.parentRect);
+            return super/*android.view.View*/.requestRectangleOnScreen(this.parentRect);
         }
-        return super.requestRectangleOnScreen(rect);
+        return super/*android.view.View*/.requestRectangleOnScreen(rect);
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void onInitializeAccessibilityNodeInfo(@NonNull AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        super/*android.view.View*/.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         getTextInputLayout();
     }
 }

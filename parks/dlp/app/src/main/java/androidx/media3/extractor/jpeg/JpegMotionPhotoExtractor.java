@@ -1,8 +1,9 @@
 package androidx.media3.extractor.jpeg;
 
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.Format;
 import androidx.media3.common.Metadata;
+import androidx.media3.common.MimeTypes;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.ParsableByteArray;
 import androidx.media3.extractor.Extractor;
@@ -15,7 +16,7 @@ import androidx.media3.extractor.mp4.Mp4Extractor;
 import androidx.media3.extractor.text.SubtitleParser;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class JpegMotionPhotoExtractor implements Extractor {
     private ExtractorOutput extractorOutput;
     private ExtractorInput lastExtractorInput;
@@ -195,12 +196,12 @@ final class JpegMotionPhotoExtractor implements Extractor {
 
     private void endReading() {
         ((ExtractorOutput) Assertions.checkNotNull(this.extractorOutput)).endTracks();
-        this.extractorOutput.seekMap(new SeekMap.Unseekable(C0740C.TIME_UNSET));
+        this.extractorOutput.seekMap(new SeekMap.Unseekable(C.TIME_UNSET));
         this.state = 6;
     }
 
     private void outputImageTrack(MotionPhotoMetadata motionPhotoMetadata) {
-        ((ExtractorOutput) Assertions.checkNotNull(this.extractorOutput)).track(1024, 4).format(new Format.Builder().setContainerMimeType("image/jpeg").setMetadata(new Metadata(motionPhotoMetadata)).build());
+        ((ExtractorOutput) Assertions.checkNotNull(this.extractorOutput)).track(1024, 4).format(new Format.Builder().setContainerMimeType(MimeTypes.IMAGE_JPEG).setMetadata(new Metadata(motionPhotoMetadata)).build());
     }
 
     private static MotionPhotoMetadata getMotionPhotoMetadata(String str, long j) {

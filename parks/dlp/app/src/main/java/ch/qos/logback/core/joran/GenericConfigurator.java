@@ -26,7 +26,7 @@ import java.net.URLConnection;
 import java.util.List;
 import org.xml.sax.InputSource;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class GenericConfigurator extends ContextAwareBase {
     protected Interpreter interpreter;
 
@@ -82,16 +82,16 @@ public abstract class GenericConfigurator extends ContextAwareBase {
                     addError(str, e);
                     throw new JoranException(str, e);
                 }
-            } catch (IOException e3) {
-                e = e3;
             } catch (Throwable th) {
                 th = th;
+                closeable2 = closeable;
                 CloseUtil.closeQuietly(closeable2);
                 throw th;
             }
+        } catch (IOException e3) {
+            e = e3;
         } catch (Throwable th2) {
             th = th2;
-            closeable2 = closeable;
             CloseUtil.closeQuietly(closeable2);
             throw th;
         }

@@ -2,7 +2,7 @@ package androidx.test.espresso.core.internal.deps.aidl;
 
 import android.os.Parcel;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class Codecs {
     private static final ClassLoader CLASS_LOADER = Codecs.class.getClassLoader();
 

@@ -3,7 +3,7 @@ package androidx.camera.video;
 import android.location.Location;
 import java.io.File;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class AutoValue_FileOutputOptions_FileOutputOptionsInternal extends FileOutputOptions.FileOutputOptionsInternal {
     private final long durationLimitMillis;
     private final File file;

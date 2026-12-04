@@ -24,8 +24,9 @@ import org.bouncycastle.asn1.x509.ExtendedKeyUsage;
 import org.bouncycastle.asn1.x509.KeyPurposeId;
 import org.bouncycastle.asn1.x509.KeyUsage;
 import org.bouncycastle.cert.X509CertificateHolder;
+import org.bouncycastle.jce.provider.BouncyCastleProvider;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class JcaJceUtils {
     public static KeyManagerFactory createKeyManagerFactory(String str, String str2, KeyStore keyStore, char[] cArr) throws NoSuchAlgorithmException, UnrecoverableKeyException, KeyStoreException, NoSuchProviderException {
         KeyManagerFactory keyManagerFactory;
@@ -58,8 +59,8 @@ public class JcaJceUtils {
             @Override // javax.net.ssl.X509TrustManager
             public void checkServerTrusted(X509Certificate[] x509CertificateArr2, String str) throws CertificateException {
                 try {
-                    CertStore certStore = CertStore.getInstance("Collection", new CollectionCertStoreParameters(Arrays.asList(x509CertificateArr2)), "BC");
-                    CertPathBuilder certPathBuilder = CertPathBuilder.getInstance("PKIX", "BC");
+                    CertStore certStore = CertStore.getInstance("Collection", new CollectionCertStoreParameters(Arrays.asList(x509CertificateArr2)), BouncyCastleProvider.PROVIDER_NAME);
+                    CertPathBuilder certPathBuilder = CertPathBuilder.getInstance("PKIX", BouncyCastleProvider.PROVIDER_NAME);
                     X509CertSelector x509CertSelector = new X509CertSelector();
                     x509CertSelector.setCertificate(x509CertificateArr2[0]);
                     PKIXBuilderParameters pKIXBuilderParameters = new PKIXBuilderParameters((Set<TrustAnchor>) set, x509CertSelector);

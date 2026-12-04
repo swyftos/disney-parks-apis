@@ -10,14 +10,14 @@ import java.util.ArrayList;
 import java.util.List;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class ActionEntryParser {
     public static List fromXml(Context context, int i) {
         XmlResourceParser xml = context.getResources().getXml(i);
         try {
             return parseEntries(xml);
         } catch (Resources.NotFoundException | IOException | NullPointerException | XmlPullParserException e) {
-            UALog.m1746e(e, "Failed to parse action entries.", new Object[0]);
+            UALog.e(e, "Failed to parse action entries.", new Object[0]);
             return new ArrayList();
         } finally {
             xml.close();
@@ -53,7 +53,7 @@ abstract class ActionEntryParser {
             }
         }
         if (arrayList.isEmpty()) {
-            UALog.m1744e("Action names not found.", new Object[0]);
+            UALog.e("Action names not found.", new Object[0]);
             return null;
         }
         try {
@@ -62,12 +62,12 @@ abstract class ActionEntryParser {
                 try {
                     entry.setPredicate((ActionRegistry.Predicate) Class.forName(attributeValue2).asSubclass(ActionRegistry.Predicate.class).newInstance());
                 } catch (Exception unused) {
-                    UALog.m1744e("Predicate class %s not found. Skipping predicate.", attributeValue2);
+                    UALog.e("Predicate class %s not found. Skipping predicate.", attributeValue2);
                 }
             }
             return entry;
         } catch (ClassNotFoundException unused2) {
-            UALog.m1744e("Action class %s not found.", attributeValue);
+            UALog.e("Action class %s not found.", attributeValue);
             return null;
         }
     }

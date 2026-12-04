@@ -17,8 +17,8 @@ import kotlin.jvm.JvmOverloads;
 import kotlin.jvm.functions.Function1;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
-@Metadata(m1835d1 = {"okio/Okio__JvmOkioKt", "okio/Okio__OkioKt", "okio/Okio__ZlibOkioKt"}, m1837k = 4, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
+@Metadata(d1 = {"okio/Okio__JvmOkioKt", "okio/Okio__OkioKt"}, k = 4, mv = {1, 9, 0}, xi = 48)
 public final class Okio {
     @NotNull
     public static final Sink appendingSink(@NotNull File file) throws FileNotFoundException {
@@ -82,7 +82,7 @@ public final class Okio {
 
     @NotNull
     public static final FileSystem openZip(@NotNull FileSystem fileSystem, @NotNull Path path) throws IOException {
-        return Okio__ZlibOkioKt.openZip(fileSystem, path);
+        return Okio__JvmOkioKt.openZip(fileSystem, path);
     }
 
     @JvmOverloads

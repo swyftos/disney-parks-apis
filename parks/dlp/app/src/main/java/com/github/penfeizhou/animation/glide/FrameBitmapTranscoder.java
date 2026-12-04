@@ -8,7 +8,7 @@ import com.bumptech.glide.load.resource.transcode.ResourceTranscoder;
 import com.github.penfeizhou.animation.decode.FrameSeqDecoder;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 class FrameBitmapTranscoder implements ResourceTranscoder {
     private final BitmapPool bitmapPool;
 
@@ -16,7 +16,6 @@ class FrameBitmapTranscoder implements ResourceTranscoder {
         this.bitmapPool = bitmapPool;
     }
 
-    @Override // com.bumptech.glide.load.resource.transcode.ResourceTranscoder
     public Resource transcode(Resource resource, Options options) {
         try {
             return BitmapResource.obtain(((FrameSeqDecoder) resource.get()).getFrameBitmap(0), this.bitmapPool);

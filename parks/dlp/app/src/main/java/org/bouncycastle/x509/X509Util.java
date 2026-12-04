@@ -1,6 +1,5 @@
 package org.bouncycastle.x509;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import java.io.IOException;
 import java.security.InvalidKeyException;
 import java.security.NoSuchAlgorithmException;
@@ -26,15 +25,15 @@ import org.bouncycastle.asn1.DERNull;
 import org.bouncycastle.asn1.cryptopro.CryptoProObjectIdentifiers;
 import org.bouncycastle.asn1.nist.NISTObjectIdentifiers;
 import org.bouncycastle.asn1.oiw.OIWObjectIdentifiers;
-import org.bouncycastle.asn1.p172x9.X9ObjectIdentifiers;
 import org.bouncycastle.asn1.pkcs.PKCSObjectIdentifiers;
 import org.bouncycastle.asn1.pkcs.RSASSAPSSparams;
 import org.bouncycastle.asn1.teletrust.TeleTrusTObjectIdentifiers;
 import org.bouncycastle.asn1.x509.AlgorithmIdentifier;
+import org.bouncycastle.asn1.x9.X9ObjectIdentifiers;
 import org.bouncycastle.jce.X509Principal;
 import org.bouncycastle.util.Strings;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 abstract class X509Util {
     private static Hashtable algorithms = new Hashtable();
     private static Hashtable params = new Hashtable();
@@ -241,13 +240,13 @@ abstract class X509Util {
     static Implementation getImplementation(String str, String str2, Provider provider) throws NoSuchAlgorithmException {
         String upperCase = Strings.toUpperCase(str2);
         while (true) {
-            String property = provider.getProperty("Alg.Alias." + str + InstructionFileId.DOT + upperCase);
+            String property = provider.getProperty("Alg.Alias." + str + "." + upperCase);
             if (property == null) {
                 break;
             }
             upperCase = property;
         }
-        String property2 = provider.getProperty(str + InstructionFileId.DOT + upperCase);
+        String property2 = provider.getProperty(str + "." + upperCase);
         if (property2 == null) {
             throw new NoSuchAlgorithmException("cannot find implementation " + upperCase + " for provider " + provider.getName());
         }

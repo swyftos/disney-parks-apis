@@ -13,14 +13,14 @@ import com.facebook.react.modules.core.PermissionAwareActivity;
 import com.facebook.react.modules.core.PermissionListener;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class ReactActivity extends AppCompatActivity implements DefaultHardwareBackBtnHandler, PermissionAwareActivity {
     private final ReactActivityDelegate mDelegate = createReactActivityDelegate();
 
-    @Override // android.app.Activity, android.view.Window.Callback
+    /* JADX WARN: Multi-variable type inference failed */
     public boolean dispatchTouchEvent(MotionEvent motionEvent) {
         InstrumentationCallbacks.dispatchTouchEventCalled(this, motionEvent);
-        return super.dispatchTouchEvent(motionEvent);
+        return super/*android.app.Activity*/.dispatchTouchEvent(motionEvent);
     }
 
     @Nullable
@@ -28,19 +28,19 @@ public abstract class ReactActivity extends AppCompatActivity implements Default
         return null;
     }
 
-    @Override // android.app.Activity
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onRestart() {
         InstrumentationCallbacks.onRestartCalled(this);
-        super.onRestart();
+        super/*android.app.Activity*/.onRestart();
     }
 
-    @Override // androidx.appcompat.app.AppCompatActivity, androidx.fragment.app.FragmentActivity, android.app.Activity
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onStart() {
         InstrumentationCallbacks.onStartCalled(this);
         super.onStart();
     }
 
-    @Override // androidx.appcompat.app.AppCompatActivity, androidx.fragment.app.FragmentActivity, android.app.Activity
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onStop() {
         InstrumentationCallbacks.onStopCalled(this);
         super.onStop();
@@ -53,28 +53,28 @@ public abstract class ReactActivity extends AppCompatActivity implements Default
         return new ReactActivityDelegate(this, getMainComponentName());
     }
 
-    @Override // androidx.fragment.app.FragmentActivity, androidx.activity.ComponentActivity, androidx.core.app.ComponentActivity, android.app.Activity
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onCreate(Bundle bundle) {
         InstrumentationCallbacks.onCreateCalled(this, bundle);
-        super.onCreate(bundle);
+        super/*androidx.fragment.app.FragmentActivity*/.onCreate(bundle);
         this.mDelegate.onCreate(bundle);
     }
 
-    @Override // androidx.fragment.app.FragmentActivity, android.app.Activity
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onPause() {
         InstrumentationCallbacks.onPauseCalled(this);
-        super.onPause();
+        super/*androidx.fragment.app.FragmentActivity*/.onPause();
         this.mDelegate.onPause();
     }
 
-    @Override // androidx.fragment.app.FragmentActivity, android.app.Activity
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onResume() {
         InstrumentationCallbacks.onResumeCalled(this);
-        super.onResume();
+        super/*androidx.fragment.app.FragmentActivity*/.onResume();
         this.mDelegate.onResume();
     }
 
-    @Override // androidx.appcompat.app.AppCompatActivity, androidx.fragment.app.FragmentActivity, android.app.Activity
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onDestroy() {
         InstrumentationCallbacks.onDestroyCalled(this);
         super.onDestroy();
@@ -90,51 +90,46 @@ public abstract class ReactActivity extends AppCompatActivity implements Default
         return this.mDelegate;
     }
 
-    @Override // androidx.fragment.app.FragmentActivity, androidx.activity.ComponentActivity, android.app.Activity
     public void onActivityResult(int i, int i2, Intent intent) {
-        super.onActivityResult(i, i2, intent);
+        super/*androidx.fragment.app.FragmentActivity*/.onActivityResult(i, i2, intent);
         this.mDelegate.onActivityResult(i, i2, intent);
     }
 
-    @Override // androidx.appcompat.app.AppCompatActivity, android.app.Activity, android.view.KeyEvent.Callback
     public boolean onKeyDown(int i, KeyEvent keyEvent) {
         return this.mDelegate.onKeyDown(i, keyEvent) || super.onKeyDown(i, keyEvent);
     }
 
-    @Override // android.app.Activity, android.view.KeyEvent.Callback
+    /* JADX WARN: Multi-variable type inference failed */
     public boolean onKeyUp(int i, KeyEvent keyEvent) {
-        return this.mDelegate.onKeyUp(i, keyEvent) || super.onKeyUp(i, keyEvent);
+        return this.mDelegate.onKeyUp(i, keyEvent) || super/*android.app.Activity*/.onKeyUp(i, keyEvent);
     }
 
-    @Override // android.app.Activity, android.view.KeyEvent.Callback
+    /* JADX WARN: Multi-variable type inference failed */
     public boolean onKeyLongPress(int i, KeyEvent keyEvent) {
-        return this.mDelegate.onKeyLongPress(i, keyEvent) || super.onKeyLongPress(i, keyEvent);
+        return this.mDelegate.onKeyLongPress(i, keyEvent) || super/*android.app.Activity*/.onKeyLongPress(i, keyEvent);
     }
 
-    @Override // androidx.activity.ComponentActivity, android.app.Activity
     public void onBackPressed() {
         if (this.mDelegate.onBackPressed()) {
             return;
         }
-        super.onBackPressed();
+        super/*androidx.activity.ComponentActivity*/.onBackPressed();
     }
 
     @Override // com.facebook.react.modules.core.DefaultHardwareBackBtnHandler
     public void invokeDefaultOnBackPressed() {
-        super.onBackPressed();
+        super/*androidx.activity.ComponentActivity*/.onBackPressed();
     }
 
-    @Override // androidx.activity.ComponentActivity, android.app.Activity
     public void onNewIntent(Intent intent) {
         if (this.mDelegate.onNewIntent(intent)) {
             return;
         }
-        super.onNewIntent(intent);
+        super/*androidx.activity.ComponentActivity*/.onNewIntent(intent);
     }
 
-    @Override // androidx.activity.ComponentActivity, android.app.Activity
     public void onUserLeaveHint() {
-        super.onUserLeaveHint();
+        super/*androidx.activity.ComponentActivity*/.onUserLeaveHint();
         this.mDelegate.onUserLeaveHint();
     }
 
@@ -143,19 +138,18 @@ public abstract class ReactActivity extends AppCompatActivity implements Default
         this.mDelegate.requestPermissions(strArr, i, permissionListener);
     }
 
-    @Override // androidx.fragment.app.FragmentActivity, androidx.activity.ComponentActivity, android.app.Activity
     public void onRequestPermissionsResult(int i, @NotNull String[] strArr, @NotNull int[] iArr) {
-        super.onRequestPermissionsResult(i, strArr, iArr);
+        super/*androidx.fragment.app.FragmentActivity*/.onRequestPermissionsResult(i, strArr, iArr);
         this.mDelegate.onRequestPermissionsResult(i, strArr, iArr);
     }
 
-    @Override // android.app.Activity, android.view.Window.Callback
+    /* JADX WARN: Multi-variable type inference failed */
     public void onWindowFocusChanged(boolean z) {
-        super.onWindowFocusChanged(z);
+        super/*android.app.Activity*/.onWindowFocusChanged(z);
         this.mDelegate.onWindowFocusChanged(z);
     }
 
-    @Override // androidx.appcompat.app.AppCompatActivity, androidx.activity.ComponentActivity, android.app.Activity, android.content.ComponentCallbacks
+    /* JADX WARN: Multi-variable type inference failed */
     public void onConfigurationChanged(@NotNull Configuration configuration) {
         InstrumentationCallbacks.onConfigurationChangedCalled(this, configuration);
         super.onConfigurationChanged(configuration);

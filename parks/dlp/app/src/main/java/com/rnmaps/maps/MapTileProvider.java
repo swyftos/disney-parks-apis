@@ -12,14 +12,14 @@ import androidx.work.Data;
 import androidx.work.ExistingWorkPolicy;
 import androidx.work.NetworkType;
 import androidx.work.OneTimeWorkRequest;
-import androidx.work.Operation;
+import androidx.work.WorkInfo;
 import androidx.work.WorkManager;
 import com.appdynamics.eumagent.runtime.InstrumentationCallbacks;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.gms.maps.model.Tile;
 import com.google.android.gms.maps.model.TileProvider;
 import com.google.android.gms.maps.model.UrlTileProvider;
 import com.google.common.util.concurrent.ListenableFuture;
+import com.tagcommander.lib.p000serverside.schemas.TCEventPropertiesNames;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
@@ -27,9 +27,10 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.net.MalformedURLException;
 import java.net.URL;
+import java.util.List;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class MapTileProvider implements TileProvider {
     protected static final int BUFFER_SIZE = 16384;
     protected static final int TARGET_TILE_SIZE = 512;
@@ -58,7 +59,6 @@ public class MapTileProvider implements TileProvider {
             this.urlTemplate = str;
         }
 
-        @Override // com.google.android.gms.maps.model.UrlTileProvider
         public URL getTileUrl(int i, int i2, int i3) {
             if (MapTileProvider.this.flipY) {
                 i2 = ((1 << i3) - i2) - 1;
@@ -97,7 +97,6 @@ public class MapTileProvider implements TileProvider {
         this.customMode = z4;
     }
 
-    @Override // com.google.android.gms.maps.model.TileProvider
     public Tile getTile(int i, int i2, int i3) throws Throwable {
         byte[] bArrScaleLowerZoomTile;
         int i4;
@@ -157,14 +156,14 @@ public class MapTileProvider implements TileProvider {
         }
         if (bArrFetchTile == null && !this.offlineMode && this.tileCachePath != null) {
             String tileFilename = getTileFilename(i, i2, i3);
-            OneTimeWorkRequest oneTimeWorkRequestBuild = new OneTimeWorkRequest.Builder(MapTileWorker.class).setConstraints(new Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()).addTag(tileFilename).setInputData(new Data.Builder().putString("url", getTileUrl(i, i2, i3).toString()).putString("filename", tileFilename).putInt("maxAge", -1).build()).build();
+            OneTimeWorkRequest oneTimeWorkRequestBuild = new OneTimeWorkRequest.Builder(MapTileWorker.class).setConstraints(new Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()).addTag(tileFilename).setInputData(new Data.Builder().putString(TCEventPropertiesNames.TCE_URL, getTileUrl(i, i2, i3).toString()).putString("filename", tileFilename).putInt("maxAge", -1).build()).build();
             WorkManager workManager = WorkManager.getInstance(this.context.getApplicationContext());
-            ListenableFuture<Operation.State.SUCCESS> result = workManager.enqueueUniqueWork(tileFilename, ExistingWorkPolicy.KEEP, oneTimeWorkRequestBuild).getResult();
+            ListenableFuture result = workManager.enqueueUniqueWork(tileFilename, ExistingWorkPolicy.KEEP, oneTimeWorkRequestBuild).getResult();
             try {
                 TimeUnit timeUnit = TimeUnit.SECONDS;
                 result.get(1L, timeUnit);
                 Thread.sleep(500L);
-                Log.d("urlTile: ", workManager.getWorkInfosByTag(tileFilename).get(1L, timeUnit).get(0).toString());
+                Log.d("urlTile: ", ((WorkInfo) ((List) workManager.getWorkInfosByTag(tileFilename).get(1L, timeUnit)).get(0)).toString());
                 if (this.tileCachePath != null) {
                     bArrFetchTile = readTileImage(i, i2, i3);
                     if (bArrFetchTile != null) {
@@ -203,13 +202,13 @@ public class MapTileProvider implements TileProvider {
             return null;
         }
         Bitmap bitmapDecodeByteArray = BitmapFactory.decodeByteArray(tileImage, 0, tileImage.length);
-        canvas.drawBitmap(bitmapDecodeByteArray, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, paint);
+        canvas.drawBitmap(bitmapDecodeByteArray, 0.0f, 0.0f, paint);
         bitmapDecodeByteArray.recycle();
         Bitmap bitmapDecodeByteArray2 = BitmapFactory.decodeByteArray(tileImage2, 0, tileImage2.length);
-        canvas.drawBitmap(bitmapDecodeByteArray2, BitmapDescriptorFactory.HUE_RED, 256.0f, paint);
+        canvas.drawBitmap(bitmapDecodeByteArray2, 0.0f, 256.0f, paint);
         bitmapDecodeByteArray2.recycle();
         Bitmap bitmapDecodeByteArray3 = BitmapFactory.decodeByteArray(tileImage3, 0, tileImage3.length);
-        canvas.drawBitmap(bitmapDecodeByteArray3, 256.0f, BitmapDescriptorFactory.HUE_RED, paint);
+        canvas.drawBitmap(bitmapDecodeByteArray3, 256.0f, 0.0f, paint);
         bitmapDecodeByteArray3.recycle();
         Bitmap bitmapDecodeByteArray4 = BitmapFactory.decodeByteArray(tileImage4, 0, tileImage4.length);
         canvas.drawBitmap(bitmapDecodeByteArray4, 256.0f, 256.0f, paint);
@@ -267,7 +266,7 @@ public class MapTileProvider implements TileProvider {
         String tileFilename = getTileFilename(i, i2, i3);
         if ((System.currentTimeMillis() - new File(tileFilename).lastModified()) / 1000 > this.tileCacheMaxAge) {
             Log.d("urlTile", "Refreshing");
-            WorkManager.getInstance(this.context.getApplicationContext()).enqueueUniqueWork(tileFilename, ExistingWorkPolicy.KEEP, new OneTimeWorkRequest.Builder(MapTileWorker.class).setConstraints(new Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()).addTag(tileFilename).setInputData(new Data.Builder().putString("url", getTileUrl(i, i2, i3).toString()).putString("filename", tileFilename).putInt("maxAge", this.tileCacheMaxAge).build()).build());
+            WorkManager.getInstance(this.context.getApplicationContext()).enqueueUniqueWork(tileFilename, ExistingWorkPolicy.KEEP, new OneTimeWorkRequest.Builder(MapTileWorker.class).setConstraints(new Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()).addTag(tileFilename).setInputData(new Data.Builder().putString(TCEventPropertiesNames.TCE_URL, getTileUrl(i, i2, i3).toString()).putString("filename", tileFilename).putInt("maxAge", this.tileCacheMaxAge).build()).build());
         }
     }
 
@@ -293,9 +292,9 @@ public class MapTileProvider implements TileProvider {
                 try {
                     byteArrayOutputStream = new ByteArrayOutputStream();
                     try {
-                        byte[] bArr = new byte[16384];
+                        byte[] bArr = new byte[BUFFER_SIZE];
                         while (true) {
-                            int i4 = inputStream2.read(bArr, 0, 16384);
+                            int i4 = inputStream2.read(bArr, 0, BUFFER_SIZE);
                             if (i4 == -1) {
                                 break;
                             }
@@ -354,19 +353,19 @@ public class MapTileProvider implements TileProvider {
                     }
                     throw th;
                 }
-            } catch (IOException | OutOfMemoryError e3) {
-                e = e3;
-                inputStream = null;
-                byteArrayOutputStream = null;
             } catch (Throwable th3) {
-                r7 = 0;
                 th = th3;
-                r5 = 0;
+                r5 = tileUrl;
+                r7 = i2;
             }
+        } catch (IOException | OutOfMemoryError e3) {
+            e = e3;
+            inputStream = null;
+            byteArrayOutputStream = null;
         } catch (Throwable th4) {
+            r7 = 0;
             th = th4;
-            r5 = tileUrl;
-            r7 = i2;
+            r5 = 0;
         }
     }
 
@@ -385,9 +384,9 @@ public class MapTileProvider implements TileProvider {
                 byteArrayOutputStream = new ByteArrayOutputStream();
                 try {
                     try {
-                        byte[] bArr = new byte[16384];
+                        byte[] bArr = new byte[BUFFER_SIZE];
                         while (true) {
-                            int i4 = fileInputStream.read(bArr, 0, 16384);
+                            int i4 = fileInputStream.read(bArr, 0, BUFFER_SIZE);
                             if (i4 == -1) {
                                 break;
                             }
@@ -424,25 +423,25 @@ public class MapTileProvider implements TileProvider {
                         } catch (Exception unused4) {
                         }
                         return byteArray;
-                    } catch (Throwable th) {
-                        th = th;
-                    }
-                } catch (IOException | OutOfMemoryError e) {
-                    e = e;
-                    e.printStackTrace();
-                    if (fileInputStream != null) {
-                        try {
-                            fileInputStream.close();
-                        } catch (Exception unused5) {
+                    } catch (IOException | OutOfMemoryError e) {
+                        e = e;
+                        e.printStackTrace();
+                        if (fileInputStream != null) {
+                            try {
+                                fileInputStream.close();
+                            } catch (Exception unused5) {
+                            }
                         }
-                    }
-                    if (byteArrayOutputStream != null) {
-                        try {
-                            byteArrayOutputStream.close();
-                        } catch (Exception unused6) {
+                        if (byteArrayOutputStream != null) {
+                            try {
+                                byteArrayOutputStream.close();
+                            } catch (Exception unused6) {
+                            }
                         }
+                        return null;
                     }
-                    return null;
+                } catch (Throwable th) {
+                    th = th;
                 }
             } catch (IOException | OutOfMemoryError e2) {
                 e = e2;

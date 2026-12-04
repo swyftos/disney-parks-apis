@@ -12,9 +12,6 @@ import android.graphics.PorterDuffXfermode;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Region;
-import android.view.ViewParent;
-import androidx.camera.video.AudioStats;
-import androidx.core.view.ViewCompat;
 import com.facebook.react.bridge.ColorPropConverter;
 import com.facebook.react.bridge.Dynamic;
 import com.facebook.react.bridge.JSApplicationIllegalArgumentException;
@@ -25,14 +22,13 @@ import com.facebook.react.bridge.ReadableMap;
 import com.facebook.react.bridge.ReadableType;
 import com.facebook.react.touch.ReactHitSlopView;
 import com.facebook.react.uimanager.PointerEvents;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public abstract class RenderableView extends VirtualView implements ReactHitSlopView {
     private static final int CAP_BUTT = 0;
     static final int CAP_ROUND = 1;
@@ -87,34 +83,34 @@ public abstract class RenderableView extends VirtualView implements ReactHitSlop
     @Override // com.horcrux.svg.VirtualView
     abstract Path getPath(Canvas canvas, Paint paint);
 
+    /* JADX WARN: Multi-variable type inference failed */
     RenderableView(ReactContext reactContext) {
         super(reactContext);
         this.vectorEffect = 0;
         this.strokeWidth = new SVGLength(1.0d);
         this.strokeOpacity = 1.0f;
         this.strokeMiterlimit = 4.0f;
-        this.strokeDashoffset = BitmapDescriptorFactory.HUE_RED;
+        this.strokeDashoffset = 0.0f;
         this.strokeLinecap = Paint.Cap.BUTT;
         this.strokeLinejoin = Paint.Join.MITER;
         this.mCurrentColor = 0;
         this.fillOpacity = 1.0f;
         this.fillRule = Path.FillType.WINDING;
-        setPivotX(BitmapDescriptorFactory.HUE_RED);
-        setPivotY(BitmapDescriptorFactory.HUE_RED);
+        setPivotX(0.0f);
+        setPivotY(0.0f);
     }
 
-    @Override // com.facebook.react.views.view.ReactViewGroup, com.facebook.react.touch.ReactHitSlopView
     @Nullable
     public Rect getHitSlopRect() {
-        if (((VirtualView) this).mPointerEvents == PointerEvents.BOX_NONE) {
+        if (this.mPointerEvents == PointerEvents.BOX_NONE) {
             return new Rect(Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE);
         }
         return null;
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void setId(int i) {
-        super.setId(i);
+        super/*android.view.View*/.setId(i);
         VirtualViewManager.setRenderableView(i, this);
     }
 
@@ -129,6 +125,7 @@ public abstract class RenderableView extends VirtualView implements ReactHitSlop
         clearChildCache();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     int getCurrentColor() {
         int i = this.mCurrentColor;
         if (i != 0) {
@@ -138,7 +135,7 @@ public abstract class RenderableView extends VirtualView implements ReactHitSlop
         if (renderableView != null) {
             return renderableView.getCurrentColor();
         }
-        ViewParent parent = getParent();
+        Object parent = getParent();
         if (parent instanceof VirtualView) {
             return ((RenderableView) parent).getCurrentColor();
         }
@@ -161,7 +158,7 @@ public abstract class RenderableView extends VirtualView implements ReactHitSlop
         }
         int i = 0;
         if (type.equals(ReadableType.Number)) {
-            this.fill = JavaOnlyArray.m1368of(0, Integer.valueOf(dynamic.asInt()));
+            this.fill = JavaOnlyArray.of(new Object[]{0, Integer.valueOf(dynamic.asInt())});
         } else if (type.equals(ReadableType.Array)) {
             this.fill = dynamic.asArray();
         } else {
@@ -192,14 +189,14 @@ public abstract class RenderableView extends VirtualView implements ReactHitSlop
         if (i == 0) {
             ReadableType type = readableMap.getType("payload");
             if (type.equals(ReadableType.Number)) {
-                this.fill = JavaOnlyArray.m1368of(0, Integer.valueOf(readableMap.getInt("payload")));
+                this.fill = JavaOnlyArray.of(new Object[]{0, Integer.valueOf(readableMap.getInt("payload"))});
             } else if (type.equals(ReadableType.Map)) {
-                this.fill = JavaOnlyArray.m1368of(0, readableMap.getMap("payload"));
+                this.fill = JavaOnlyArray.of(new Object[]{0, readableMap.getMap("payload")});
             }
         } else if (i == 1) {
-            this.fill = JavaOnlyArray.m1368of(1, readableMap.getString("brushRef"));
+            this.fill = JavaOnlyArray.of(new Object[]{1, readableMap.getString("brushRef")});
         } else {
-            this.fill = JavaOnlyArray.m1368of(Integer.valueOf(i));
+            this.fill = JavaOnlyArray.of(new Object[]{Integer.valueOf(i)});
         }
         invalidate();
     }
@@ -209,7 +206,8 @@ public abstract class RenderableView extends VirtualView implements ReactHitSlop
         invalidate();
     }
 
-    public void setFillRule(int i) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.facebook.react.bridge.JSApplicationIllegalArgumentException */
+    public void setFillRule(int i) throws JSApplicationIllegalArgumentException {
         if (i == 0) {
             this.fillRule = Path.FillType.EVEN_ODD;
         } else if (i != 1) {
@@ -231,7 +229,7 @@ public abstract class RenderableView extends VirtualView implements ReactHitSlop
         ReadableType type = dynamic.getType();
         int i = 0;
         if (type.equals(ReadableType.Number)) {
-            this.stroke = JavaOnlyArray.m1368of(0, Integer.valueOf(dynamic.asInt()));
+            this.stroke = JavaOnlyArray.of(new Object[]{0, Integer.valueOf(dynamic.asInt())});
         } else if (type.equals(ReadableType.Array)) {
             this.stroke = dynamic.asArray();
         } else {
@@ -262,14 +260,14 @@ public abstract class RenderableView extends VirtualView implements ReactHitSlop
         if (i == 0) {
             ReadableType type = readableMap.getType("payload");
             if (type.equals(ReadableType.Number)) {
-                this.stroke = JavaOnlyArray.m1368of(0, Integer.valueOf(readableMap.getInt("payload")));
+                this.stroke = JavaOnlyArray.of(new Object[]{0, Integer.valueOf(readableMap.getInt("payload"))});
             } else if (type.equals(ReadableType.Map)) {
-                this.stroke = JavaOnlyArray.m1368of(0, readableMap.getMap("payload"));
+                this.stroke = JavaOnlyArray.of(new Object[]{0, readableMap.getMap("payload")});
             }
         } else if (i == 1) {
-            this.stroke = JavaOnlyArray.m1368of(1, readableMap.getString("brushRef"));
+            this.stroke = JavaOnlyArray.of(new Object[]{1, readableMap.getString("brushRef")});
         } else {
-            this.stroke = JavaOnlyArray.m1368of(Integer.valueOf(i));
+            this.stroke = JavaOnlyArray.of(new Object[]{Integer.valueOf(i)});
         }
         invalidate();
     }
@@ -307,7 +305,8 @@ public abstract class RenderableView extends VirtualView implements ReactHitSlop
         invalidate();
     }
 
-    public void setStrokeLinecap(int i) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.facebook.react.bridge.JSApplicationIllegalArgumentException */
+    public void setStrokeLinecap(int i) throws JSApplicationIllegalArgumentException {
         if (i == 0) {
             this.strokeLinecap = Paint.Cap.BUTT;
         } else if (i == 1) {
@@ -320,7 +319,8 @@ public abstract class RenderableView extends VirtualView implements ReactHitSlop
         invalidate();
     }
 
-    public void setStrokeLinejoin(int i) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.facebook.react.bridge.JSApplicationIllegalArgumentException */
+    public void setStrokeLinejoin(int i) throws JSApplicationIllegalArgumentException {
         if (i == 0) {
             this.strokeLinejoin = Paint.Join.MITER;
         } else if (i == 1) {
@@ -372,7 +372,7 @@ public abstract class RenderableView extends VirtualView implements ReactHitSlop
                 Bitmap bitmapApplyFilter = filterView.applyFilter(bitmapCreateBitmap, currentBitmap, clientRect);
                 int iSave = canvas.save();
                 canvas.setMatrix(null);
-                canvas.drawBitmap(bitmapApplyFilter, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, paint2);
+                canvas.drawBitmap(bitmapApplyFilter, 0.0f, 0.0f, paint2);
                 canvas.restoreToCount(iSave);
             } else {
                 canvas.saveLayer(null, new Paint());
@@ -384,25 +384,25 @@ public abstract class RenderableView extends VirtualView implements ReactHitSlop
                 canvas.saveLayer(null, paint3);
                 if (maskView.getMaskType() == MaskView.MaskType.LUMINANCE) {
                     Paint paint4 = new Paint();
-                    paint4.setColorFilter(new ColorMatrixColorFilter(new ColorMatrix(new float[]{BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, 0.2125f, 0.7154f, 0.0721f, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED})));
+                    paint4.setColorFilter(new ColorMatrixColorFilter(new ColorMatrix(new float[]{0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.2125f, 0.7154f, 0.0721f, 0.0f, 0.0f})));
                     canvas.saveLayer(null, paint4);
                 } else {
                     canvas.saveLayer(null, paint);
                 }
                 if (maskView.getMaskUnits() == Brush.BrushUnits.USER_SPACE_ON_USE) {
-                    float fRelativeOnWidth = (float) relativeOnWidth(maskView.f3630mX);
-                    float fRelativeOnHeight = (float) relativeOnHeight(maskView.f3631mY);
-                    rectF = new RectF(fRelativeOnWidth, fRelativeOnHeight, ((float) relativeOnWidth(maskView.f3629mW)) + fRelativeOnWidth, ((float) relativeOnHeight(maskView.f3628mH)) + fRelativeOnHeight);
+                    float fRelativeOnWidth = (float) relativeOnWidth(maskView.mX);
+                    float fRelativeOnHeight = (float) relativeOnHeight(maskView.mY);
+                    rectF = new RectF(fRelativeOnWidth, fRelativeOnHeight, ((float) relativeOnWidth(maskView.mW)) + fRelativeOnWidth, ((float) relativeOnHeight(maskView.mH)) + fRelativeOnHeight);
                 } else {
                     RectF clientRect2 = getClientRect();
                     if ((this instanceof ImageView) && clientRect2 == null) {
                         return;
                     }
                     this.mInvCTM.mapRect(clientRect2);
-                    float fRelativeOnFraction = (float) relativeOnFraction(maskView.f3630mX, clientRect2.width());
-                    float fRelativeOnFraction2 = (float) relativeOnFraction(maskView.f3631mY, clientRect2.height());
-                    float fRelativeOnFraction3 = (float) relativeOnFraction(maskView.f3629mW, clientRect2.width());
-                    float fRelativeOnFraction4 = (float) relativeOnFraction(maskView.f3628mH, clientRect2.height());
+                    float fRelativeOnFraction = (float) relativeOnFraction(maskView.mX, clientRect2.width());
+                    float fRelativeOnFraction2 = (float) relativeOnFraction(maskView.mY, clientRect2.height());
+                    float fRelativeOnFraction3 = (float) relativeOnFraction(maskView.mW, clientRect2.width());
+                    float fRelativeOnFraction4 = (float) relativeOnFraction(maskView.mH, clientRect2.height());
                     float f2 = clientRect2.left;
                     float f3 = clientRect2.top;
                     rectF = new RectF(f2 + fRelativeOnFraction, f3 + fRelativeOnFraction2, f2 + fRelativeOnFraction + fRelativeOnFraction3, f3 + fRelativeOnFraction2 + fRelativeOnFraction4);
@@ -482,7 +482,7 @@ public abstract class RenderableView extends VirtualView implements ReactHitSlop
             float fRelativeOnOther = (float) (sVGLength != null ? relativeOnOther(sVGLength) : 1.0d);
             this.mMarkerPath = new Path();
             for (RNSVGMarkerPosition rNSVGMarkerPosition : arrayListFromPath) {
-                int i = C43711.$SwitchMap$com$horcrux$svg$RNSVGMarkerType[rNSVGMarkerPosition.type.ordinal()];
+                int i = AnonymousClass1.$SwitchMap$com$horcrux$svg$RNSVGMarkerType[rNSVGMarkerPosition.type.ordinal()];
                 if (i == 1) {
                     markerView = markerView2;
                 } else if (i != 2) {
@@ -499,8 +499,8 @@ public abstract class RenderableView extends VirtualView implements ReactHitSlop
         }
     }
 
-    /* JADX INFO: renamed from: com.horcrux.svg.RenderableView$1 */
-    static /* synthetic */ class C43711 {
+    /* JADX INFO: renamed from: com.horcrux.svg.RenderableView$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$horcrux$svg$RNSVGMarkerType;
 
         static {
@@ -537,7 +537,7 @@ public abstract class RenderableView extends VirtualView implements ReactHitSlop
         ReadableArray readableArray;
         paint.reset();
         double dRelativeOnOther = relativeOnOther(this.strokeWidth);
-        if (dRelativeOnOther == AudioStats.AUDIO_AMPLITUDE_NONE || (readableArray = this.stroke) == null || readableArray.size() == 0) {
+        if (dRelativeOnOther == 0.0d || (readableArray = this.stroke) == null || readableArray.size() == 0) {
             return false;
         }
         paint.setFlags(385);
@@ -560,6 +560,7 @@ public abstract class RenderableView extends VirtualView implements ReactHitSlop
         return true;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void setupPaint(Paint paint, float f, ReadableArray readableArray) {
         int iIntValue;
         ReadableArray readableArray2;
@@ -573,7 +574,7 @@ public abstract class RenderableView extends VirtualView implements ReactHitSlop
                 } else {
                     iIntValue = readableArray.getInt(1);
                 }
-                paint.setColor((iIntValue & ViewCompat.MEASURED_SIZE_MASK) | (Math.round((iIntValue >>> 24) * f) << 24));
+                paint.setColor((iIntValue & 16777215) | (Math.round((iIntValue >>> 24) * f) << 24));
                 return;
             }
             paint.setARGB((int) (readableArray.size() > 4 ? readableArray.getDouble(4) * ((double) f) * 255.0d : f * 255.0f), (int) (readableArray.getDouble(1) * 255.0d), (int) (readableArray.getDouble(2) * 255.0d), (int) (readableArray.getDouble(3) * 255.0d));
@@ -589,7 +590,7 @@ public abstract class RenderableView extends VirtualView implements ReactHitSlop
         }
         if (i == 2) {
             int currentColor = getCurrentColor();
-            paint.setColor((currentColor & ViewCompat.MEASURED_SIZE_MASK) | (Math.round((currentColor >>> 24) * f) << 24));
+            paint.setColor((currentColor & 16777215) | (Math.round((currentColor >>> 24) * f) << 24));
             return;
         }
         if (i != 3) {
@@ -606,11 +607,12 @@ public abstract class RenderableView extends VirtualView implements ReactHitSlop
         setupPaint(paint, f, readableArray2);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // com.horcrux.svg.VirtualView
     int hitTest(float[] fArr) {
         Region region;
         Region region2;
-        if (this.mPath == null || !this.mInvertible || ((VirtualView) this).mPointerEvents == PointerEvents.NONE) {
+        if (this.mPath == null || !this.mInvertible || this.mPointerEvents == PointerEvents.NONE) {
             return -1;
         }
         float[] fArr2 = new float[2];

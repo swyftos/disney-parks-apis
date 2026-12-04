@@ -42,6 +42,7 @@ import com.google.barhopper.deeplearning.zzf;
 import com.google.barhopper.deeplearning.zzh;
 import com.google.barhopper.deeplearning.zzi;
 import com.google.barhopper.deeplearning.zzk;
+import com.google.mlkit.vision.barcode.common.Barcode;
 import com.google.mlkit.vision.common.internal.ImageUtils;
 import com.google.photos.vision.barhopper.BarhopperProto$BarhopperResponse;
 import com.google.photos.vision.barhopper.zzae;
@@ -65,7 +66,7 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class zza extends zzbm {
     private static final int[] zza = {5, 7, 7, 7, 5, 5};
     private static final double[][] zzb;
@@ -174,8 +175,8 @@ final class zza extends zzbm {
                     zzae zzaeVarZzc = zzaf.zzc();
                     zzaeVarZzc.zza((int) fArr[i11]);
                     zzaeVarZzc.zzb((int) fArr[i11 + 1]);
-                    zzbVar.zza((i10 + iZzc) % iZza, (zzaf) zzaeVarZzc.zzj());
-                    zzcVar = (zzc) zzbVar.zzj();
+                    zzbVar.zza((i10 + iZzc) % iZza, (zzaf) zzaeVarZzc.zzh());
+                    zzcVar = (zzc) zzbVar.zzh();
                 }
             }
             if (zzcVar.zzt()) {
@@ -306,7 +307,7 @@ final class zza extends zzbm {
                     i2 = i3;
                     break;
                 case 8:
-                    i3 = 128;
+                    i3 = Barcode.FORMAT_ITF;
                     i2 = i3;
                     break;
                 case 9:
@@ -314,7 +315,7 @@ final class zza extends zzbm {
                     i2 = i3;
                     break;
                 case 10:
-                    i3 = 512;
+                    i3 = Barcode.FORMAT_UPC_A;
                     i2 = i3;
                     break;
                 case 11:
@@ -322,7 +323,7 @@ final class zza extends zzbm {
                     i2 = i3;
                     break;
                 case 12:
-                    i3 = 2048;
+                    i3 = Barcode.FORMAT_PDF417;
                     i2 = i3;
                     break;
                 case 13:
@@ -421,12 +422,10 @@ final class zza extends zzbm {
         return arrayList;
     }
 
-    @Override // com.google.android.gms.internal.mlkit_vision_barcode_bundled.zzbn
     public final List zzb(IObjectWrapper iObjectWrapper, zzcc zzccVar) {
         return zzj(iObjectWrapper, zzccVar, zzg());
     }
 
-    @Override // com.google.android.gms.internal.mlkit_vision_barcode_bundled.zzbn
     public final List zzc(IObjectWrapper iObjectWrapper, zzcc zzccVar, zzbc zzbcVar) {
         RecognitionOptions recognitionOptionsZzg = zzg();
         MultiScaleDecodingOptions multiScaleDecodingOptions = new MultiScaleDecodingOptions();
@@ -441,7 +440,6 @@ final class zza extends zzbm {
         return zzj(iObjectWrapper, zzccVar, recognitionOptionsZzg);
     }
 
-    @Override // com.google.android.gms.internal.mlkit_vision_barcode_bundled.zzbn
     public final void zzd() {
         if (this.zze != null) {
             return;
@@ -483,7 +481,7 @@ final class zza extends zzbm {
                         zzabVarZza.zza(zzdf.zzs(inputStreamOpen2));
                         zzabVarZza.zzb(zzdf.zzs(inputStreamOpen3));
                         zzkVarZza.zzb(zzabVarZza);
-                        barhopperV3.create(zzkVarZza.zzj());
+                        barhopperV3.create((BarhopperV3Options) zzkVarZza.zzh());
                         if (inputStreamOpen3 != null) {
                             inputStreamOpen3.close();
                         }
@@ -528,12 +526,10 @@ final class zza extends zzbm {
         }
     }
 
-    @Override // com.google.android.gms.internal.mlkit_vision_barcode_bundled.zzbn
     public final void zze(zzbe zzbeVar) {
         zzd();
     }
 
-    @Override // com.google.android.gms.internal.mlkit_vision_barcode_bundled.zzbn
     public final void zzf() {
         BarhopperV3 barhopperV3 = this.zze;
         if (barhopperV3 != null) {

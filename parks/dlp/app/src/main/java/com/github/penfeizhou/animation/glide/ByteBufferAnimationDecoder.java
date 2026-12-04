@@ -12,21 +12,19 @@ import com.github.penfeizhou.animation.avif.decode.AVIFParser;
 import com.github.penfeizhou.animation.decode.FrameSeqDecoder;
 import com.github.penfeizhou.animation.gif.decode.GifDecoder;
 import com.github.penfeizhou.animation.gif.decode.GifParser;
+import com.github.penfeizhou.animation.io.ByteBufferReader;
 import com.github.penfeizhou.animation.loader.ByteBufferLoader;
-import com.github.penfeizhou.animation.p032io.ByteBufferReader;
 import com.github.penfeizhou.animation.webp.decode.WebPDecoder;
 import com.github.penfeizhou.animation.webp.decode.WebPParser;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class ByteBufferAnimationDecoder implements ResourceDecoder<ByteBuffer, FrameSeqDecoder> {
-    @Override // com.bumptech.glide.load.ResourceDecoder
     public boolean handles(@NonNull ByteBuffer byteBuffer, @NonNull Options options) {
         return (!((Boolean) options.get(AnimationDecoderOption.DISABLE_ANIMATION_WEBP_DECODER)).booleanValue() && WebPParser.isAWebP(new ByteBufferReader(byteBuffer))) || (!((Boolean) options.get(AnimationDecoderOption.DISABLE_ANIMATION_APNG_DECODER)).booleanValue() && APNGParser.isAPNG(new ByteBufferReader(byteBuffer))) || ((!((Boolean) options.get(AnimationDecoderOption.DISABLE_ANIMATION_GIF_DECODER)).booleanValue() && GifParser.isGif(new ByteBufferReader(byteBuffer))) || (!((Boolean) options.get(AnimationDecoderOption.DISABLE_ANIMATION_AVIF_DECODER)).booleanValue() && AVIFParser.isAVIF(new ByteBufferReader(byteBuffer))));
     }
 
-    @Override // com.bumptech.glide.load.ResourceDecoder
     @Nullable
     public Resource<FrameSeqDecoder> decode(@NonNull final ByteBuffer byteBuffer, int i, int i2, @NonNull Options options) throws IOException {
         FrameSeqDecoder aVIFDecoder;
@@ -61,22 +59,19 @@ public class ByteBufferAnimationDecoder implements ResourceDecoder<ByteBuffer, F
             this.size = i;
         }
 
-        @Override // com.bumptech.glide.load.engine.Resource
         public Class getResourceClass() {
             return FrameSeqDecoder.class;
         }
 
-        @Override // com.bumptech.glide.load.engine.Resource
-        public FrameSeqDecoder get() {
+        /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+        public FrameSeqDecoder m1765get() {
             return this.decoder;
         }
 
-        @Override // com.bumptech.glide.load.engine.Resource
         public int getSize() {
             return this.size;
         }
 
-        @Override // com.bumptech.glide.load.engine.Resource
         public void recycle() {
             this.decoder.stop();
         }

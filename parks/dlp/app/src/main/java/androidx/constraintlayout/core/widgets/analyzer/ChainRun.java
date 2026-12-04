@@ -3,11 +3,10 @@ package androidx.constraintlayout.core.widgets.analyzer;
 import androidx.constraintlayout.core.widgets.ConstraintAnchor;
 import androidx.constraintlayout.core.widgets.ConstraintWidget;
 import androidx.constraintlayout.core.widgets.ConstraintWidgetContainer;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.ArrayList;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class ChainRun extends WidgetRun {
     private int chainStyle;
     ArrayList widgets;
@@ -153,14 +152,14 @@ public class ChainRun extends WidgetRun {
                     i3 = 0;
                     i4 = 0;
                     i5 = 0;
-                    f = BitmapDescriptorFactory.HUE_RED;
+                    f = 0.0f;
                     break;
                 }
                 int i20 = 0;
                 i4 = 0;
                 i5 = 0;
                 int i21 = 0;
-                f = BitmapDescriptorFactory.HUE_RED;
+                f = 0.0f;
                 while (i20 < size) {
                     WidgetRun widgetRun = (WidgetRun) this.widgets.get(i20);
                     if (widgetRun.widget.getVisibility() != i2) {
@@ -195,7 +194,7 @@ public class ChainRun extends WidgetRun {
                                 } else {
                                     i5++;
                                     f2 = widgetRun.widget.mWeight[this.orientation];
-                                    if (f2 >= BitmapDescriptorFactory.HUE_RED) {
+                                    if (f2 >= 0.0f) {
                                         f += f2;
                                     }
                                 }
@@ -207,7 +206,7 @@ public class ChainRun extends WidgetRun {
                             if (z2) {
                                 i5++;
                                 f2 = widgetRun.widget.mWeight[this.orientation];
-                                if (f2 >= BitmapDescriptorFactory.HUE_RED) {
+                                if (f2 >= 0.0f) {
                                     f += f2;
                                 }
                             } else {
@@ -220,7 +219,7 @@ public class ChainRun extends WidgetRun {
                         if (z2) {
                             i5++;
                             f2 = widgetRun.widget.mWeight[this.orientation];
-                            if (f2 >= BitmapDescriptorFactory.HUE_RED) {
+                            if (f2 >= 0.0f) {
                                 f += f2;
                             }
                         } else {
@@ -263,7 +262,7 @@ public class ChainRun extends WidgetRun {
                             i24 = i24;
                             f3 = f3;
                         } else {
-                            int i30 = f > BitmapDescriptorFactory.HUE_RED ? (int) (((widgetRun2.widget.mWeight[this.orientation] * f3) / f) + 0.5f) : i28;
+                            int i30 = f > 0.0f ? (int) (((widgetRun2.widget.mWeight[this.orientation] * f3) / f) + 0.5f) : i28;
                             if (this.orientation == 0) {
                                 ConstraintWidget constraintWidget = widgetRun2.widget;
                                 i12 = constraintWidget.mMatchConstraintMaxWidth;

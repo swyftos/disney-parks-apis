@@ -3,7 +3,7 @@ package org.bouncycastle.asn1;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class DERApplicationSpecific extends ASN1ApplicationSpecific {
     public DERApplicationSpecific(int i, ASN1Encodable aSN1Encodable) throws IOException {
         this(true, i, aSN1Encodable);

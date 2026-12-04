@@ -1,12 +1,10 @@
 package org.bouncycastle.asn1.x509;
 
-import androidx.exifinterface.media.ExifInterface;
-import androidx.media3.exoplayer.upstream.CmcdData;
-import gherkin.GherkinLanguageConstants;
 import java.io.IOException;
 import java.util.Enumeration;
 import java.util.Hashtable;
 import java.util.Vector;
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
 import org.bouncycastle.asn1.ASN1Encodable;
 import org.bouncycastle.asn1.ASN1EncodableVector;
 import org.bouncycastle.asn1.ASN1Encoding;
@@ -27,47 +25,33 @@ import org.bouncycastle.bcpg.PacketTags;
 import org.bouncycastle.util.Strings;
 import org.bouncycastle.util.encoders.Hex;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class X509Name extends ASN1Object {
     public static final ASN1ObjectIdentifier BUSINESS_CATEGORY;
-
-    /* JADX INFO: renamed from: C */
-    public static final ASN1ObjectIdentifier f4063C;
-
-    /* JADX INFO: renamed from: CN */
-    public static final ASN1ObjectIdentifier f4064CN;
+    public static final ASN1ObjectIdentifier C;
+    public static final ASN1ObjectIdentifier CN;
     public static final ASN1ObjectIdentifier COUNTRY_OF_CITIZENSHIP;
     public static final ASN1ObjectIdentifier COUNTRY_OF_RESIDENCE;
     public static final ASN1ObjectIdentifier DATE_OF_BIRTH;
-
-    /* JADX INFO: renamed from: DC */
-    public static final ASN1ObjectIdentifier f4065DC;
+    public static final ASN1ObjectIdentifier DC;
     public static final ASN1ObjectIdentifier DMD_NAME;
     public static final ASN1ObjectIdentifier DN_QUALIFIER;
     public static final Hashtable DefaultLookUp;
     public static boolean DefaultReverse;
     public static final Hashtable DefaultSymbols;
-
-    /* JADX INFO: renamed from: E */
-    public static final ASN1ObjectIdentifier f4066E;
+    public static final ASN1ObjectIdentifier E;
     public static final ASN1ObjectIdentifier EmailAddress;
     private static final Boolean FALSE;
     public static final ASN1ObjectIdentifier GENDER;
     public static final ASN1ObjectIdentifier GENERATION;
     public static final ASN1ObjectIdentifier GIVENNAME;
     public static final ASN1ObjectIdentifier INITIALS;
-
-    /* JADX INFO: renamed from: L */
-    public static final ASN1ObjectIdentifier f4067L;
+    public static final ASN1ObjectIdentifier L;
     public static final ASN1ObjectIdentifier NAME;
     public static final ASN1ObjectIdentifier NAME_AT_BIRTH;
-
-    /* JADX INFO: renamed from: O */
-    public static final ASN1ObjectIdentifier f4068O;
+    public static final ASN1ObjectIdentifier O;
     public static final Hashtable OIDLookUp;
-
-    /* JADX INFO: renamed from: OU */
-    public static final ASN1ObjectIdentifier f4069OU;
+    public static final ASN1ObjectIdentifier OU;
     public static final ASN1ObjectIdentifier PLACE_OF_BIRTH;
     public static final ASN1ObjectIdentifier POSTAL_ADDRESS;
     public static final ASN1ObjectIdentifier POSTAL_CODE;
@@ -75,18 +59,12 @@ public class X509Name extends ASN1Object {
     public static final Hashtable RFC1779Symbols;
     public static final Hashtable RFC2253Symbols;
     public static final ASN1ObjectIdentifier SERIALNUMBER;
-
-    /* JADX INFO: renamed from: SN */
-    public static final ASN1ObjectIdentifier f4070SN;
-
-    /* JADX INFO: renamed from: ST */
-    public static final ASN1ObjectIdentifier f4071ST;
+    public static final ASN1ObjectIdentifier SN;
+    public static final ASN1ObjectIdentifier ST;
     public static final ASN1ObjectIdentifier STREET;
     public static final ASN1ObjectIdentifier SURNAME;
     public static final Hashtable SymbolLookUp;
-
-    /* JADX INFO: renamed from: T */
-    public static final ASN1ObjectIdentifier f4072T;
+    public static final ASN1ObjectIdentifier T;
     public static final ASN1ObjectIdentifier TELEPHONE_NUMBER;
     private static final Boolean TRUE;
     public static final ASN1ObjectIdentifier UID;
@@ -103,24 +81,24 @@ public class X509Name extends ASN1Object {
 
     static {
         ASN1ObjectIdentifier aSN1ObjectIdentifier = new ASN1ObjectIdentifier("2.5.4.6");
-        f4063C = aSN1ObjectIdentifier;
+        C = aSN1ObjectIdentifier;
         ASN1ObjectIdentifier aSN1ObjectIdentifier2 = new ASN1ObjectIdentifier("2.5.4.10");
-        f4068O = aSN1ObjectIdentifier2;
+        O = aSN1ObjectIdentifier2;
         ASN1ObjectIdentifier aSN1ObjectIdentifier3 = new ASN1ObjectIdentifier("2.5.4.11");
-        f4069OU = aSN1ObjectIdentifier3;
+        OU = aSN1ObjectIdentifier3;
         ASN1ObjectIdentifier aSN1ObjectIdentifier4 = new ASN1ObjectIdentifier("2.5.4.12");
-        f4072T = aSN1ObjectIdentifier4;
+        T = aSN1ObjectIdentifier4;
         ASN1ObjectIdentifier aSN1ObjectIdentifier5 = new ASN1ObjectIdentifier("2.5.4.3");
-        f4064CN = aSN1ObjectIdentifier5;
+        CN = aSN1ObjectIdentifier5;
         ASN1ObjectIdentifier aSN1ObjectIdentifier6 = new ASN1ObjectIdentifier("2.5.4.5");
-        f4070SN = aSN1ObjectIdentifier6;
+        SN = aSN1ObjectIdentifier6;
         ASN1ObjectIdentifier aSN1ObjectIdentifier7 = new ASN1ObjectIdentifier("2.5.4.9");
         STREET = aSN1ObjectIdentifier7;
         SERIALNUMBER = aSN1ObjectIdentifier6;
         ASN1ObjectIdentifier aSN1ObjectIdentifier8 = new ASN1ObjectIdentifier("2.5.4.7");
-        f4067L = aSN1ObjectIdentifier8;
+        L = aSN1ObjectIdentifier8;
         ASN1ObjectIdentifier aSN1ObjectIdentifier9 = new ASN1ObjectIdentifier("2.5.4.8");
-        f4071ST = aSN1ObjectIdentifier9;
+        ST = aSN1ObjectIdentifier9;
         ASN1ObjectIdentifier aSN1ObjectIdentifier10 = new ASN1ObjectIdentifier("2.5.4.4");
         SURNAME = aSN1ObjectIdentifier10;
         ASN1ObjectIdentifier aSN1ObjectIdentifier11 = new ASN1ObjectIdentifier("2.5.4.42");
@@ -164,9 +142,9 @@ public class X509Name extends ASN1Object {
         UnstructuredName = aSN1ObjectIdentifier29;
         ASN1ObjectIdentifier aSN1ObjectIdentifier30 = PKCSObjectIdentifiers.pkcs_9_at_unstructuredAddress;
         UnstructuredAddress = aSN1ObjectIdentifier30;
-        f4066E = aSN1ObjectIdentifier28;
+        E = aSN1ObjectIdentifier28;
         ASN1ObjectIdentifier aSN1ObjectIdentifier31 = new ASN1ObjectIdentifier("0.9.2342.19200300.100.1.25");
-        f4065DC = aSN1ObjectIdentifier31;
+        DC = aSN1ObjectIdentifier31;
         ASN1ObjectIdentifier aSN1ObjectIdentifier32 = new ASN1ObjectIdentifier("0.9.2342.19200300.100.1.1");
         UID = aSN1ObjectIdentifier32;
         DefaultReverse = false;
@@ -184,13 +162,13 @@ public class X509Name extends ASN1Object {
         FALSE = new Boolean(false);
         hashtable.put(aSN1ObjectIdentifier, "C");
         hashtable.put(aSN1ObjectIdentifier2, "O");
-        hashtable.put(aSN1ObjectIdentifier4, ExifInterface.GPS_DIRECTION_TRUE);
+        hashtable.put(aSN1ObjectIdentifier4, "T");
         hashtable.put(aSN1ObjectIdentifier3, "OU");
         hashtable.put(aSN1ObjectIdentifier5, "CN");
         hashtable.put(aSN1ObjectIdentifier8, "L");
         hashtable.put(aSN1ObjectIdentifier9, "ST");
         hashtable.put(aSN1ObjectIdentifier6, "SERIALNUMBER");
-        hashtable.put(aSN1ObjectIdentifier28, ExifInterface.LONGITUDE_EAST);
+        hashtable.put(aSN1ObjectIdentifier28, "E");
         hashtable.put(aSN1ObjectIdentifier31, "DC");
         hashtable.put(aSN1ObjectIdentifier32, "UID");
         hashtable.put(aSN1ObjectIdentifier7, "STREET");
@@ -235,7 +213,7 @@ public class X509Name extends ASN1Object {
         hashtable4.put("t", aSN1ObjectIdentifier4);
         hashtable4.put("ou", aSN1ObjectIdentifier3);
         hashtable4.put("cn", aSN1ObjectIdentifier5);
-        hashtable4.put(CmcdData.Factory.STREAM_TYPE_LIVE, aSN1ObjectIdentifier8);
+        hashtable4.put("l", aSN1ObjectIdentifier8);
         hashtable4.put("st", aSN1ObjectIdentifier9);
         hashtable4.put("sn", aSN1ObjectIdentifier6);
         hashtable4.put("serialnumber", aSN1ObjectIdentifier6);
@@ -356,7 +334,7 @@ public class X509Name extends ASN1Object {
                 ASN1Encodable objectAt = aSN1Sequence2.getObjectAt(1);
                 if (!(objectAt instanceof ASN1String) || (objectAt instanceof DERUniversalString)) {
                     try {
-                        this.values.addElement(GherkinLanguageConstants.COMMENT_PREFIX + bytesToString(Hex.encode(objectAt.toASN1Primitive().getEncoded(ASN1Encoding.DER))));
+                        this.values.addElement("#" + bytesToString(Hex.encode(objectAt.toASN1Primitive().getEncoded(ASN1Encoding.DER))));
                     } catch (IOException unused) {
                         throw new IllegalArgumentException("cannot encode value");
                     }
@@ -800,7 +778,7 @@ public class X509Name extends ASN1Object {
                 if (z2) {
                     z2 = false;
                 } else {
-                    stringBuffer.append(',');
+                    stringBuffer.append(AbstractJsonLexerKt.COMMA);
                 }
                 stringBuffer.append(vector.elementAt(size).toString());
             }
@@ -809,7 +787,7 @@ public class X509Name extends ASN1Object {
                 if (z2) {
                     z2 = false;
                 } else {
-                    stringBuffer.append(',');
+                    stringBuffer.append(AbstractJsonLexerKt.COMMA);
                 }
                 stringBuffer.append(vector.elementAt(i2).toString());
             }

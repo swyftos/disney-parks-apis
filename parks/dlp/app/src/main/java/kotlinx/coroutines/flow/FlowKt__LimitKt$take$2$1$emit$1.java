@@ -2,8 +2,9 @@ package kotlinx.coroutines.flow;
 
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
+import org.bouncycastle.asn1.cmp.PKIFailureInfo;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class FlowKt__LimitKt$take$2$1$emit$1 extends ContinuationImpl {
     int label;
     /* synthetic */ Object result;
@@ -15,10 +16,9 @@ final class FlowKt__LimitKt$take$2$1$emit$1 extends ContinuationImpl {
         this.this$0 = flowKt__LimitKt$take$2$1;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         this.result = obj;
-        this.label |= Integer.MIN_VALUE;
+        this.label |= PKIFailureInfo.systemUnavail;
         return this.this$0.emit(null, this);
     }
 }

@@ -17,7 +17,7 @@ import java.nio.MappedByteBuffer;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @KeepForSdk
 public class RemoteModelLoader {
     private static final GmsLogger zza = new GmsLogger("RemoteModelLoader", "");
@@ -90,37 +90,37 @@ public class RemoteModelLoader {
         String strZzb;
         try {
             GmsLogger gmsLogger = zza;
-            gmsLogger.m1441d("RemoteModelLoader", "Try to load newly downloaded model file.");
+            gmsLogger.d("RemoteModelLoader", "Try to load newly downloaded model file.");
             RemoteModelDownloadManager remoteModelDownloadManager = this.zze;
             boolean z = this.zzi;
             Long downloadingId = remoteModelDownloadManager.getDownloadingId();
             String downloadingModelHash = remoteModelDownloadManager.getDownloadingModelHash();
             mappedByteBufferZza = null;
             if (downloadingId == null || downloadingModelHash == null) {
-                gmsLogger.m1441d("RemoteModelLoader", "No new model is downloading.");
+                gmsLogger.d("RemoteModelLoader", "No new model is downloading.");
                 this.zze.removeOrCancelDownload();
             } else {
                 Integer downloadingModelStatusCode = this.zze.getDownloadingModelStatusCode();
                 if (downloadingModelStatusCode == null) {
                     this.zze.removeOrCancelDownload();
                 } else {
-                    gmsLogger.m1441d("RemoteModelLoader", "Download Status code: ".concat(downloadingModelStatusCode.toString()));
+                    gmsLogger.d("RemoteModelLoader", "Download Status code: ".concat(downloadingModelStatusCode.toString()));
                     if (downloadingModelStatusCode.intValue() == 8) {
                         File fileZzi = this.zze.zzi(downloadingModelHash);
                         if (fileZzi != null) {
                             mappedByteBufferZzb = zzb(fileZzi);
-                            gmsLogger.m1441d("RemoteModelLoader", "Moved the downloaded model to private folder successfully: ".concat(String.valueOf(fileZzi.getParent())));
+                            gmsLogger.d("RemoteModelLoader", "Moved the downloaded model to private folder successfully: ".concat(String.valueOf(fileZzi.getParent())));
                             this.zze.updateLatestModelHashAndType(downloadingModelHash);
                             if (z && this.zzf.zzd(fileZzi)) {
-                                gmsLogger.m1441d("RemoteModelLoader", "All old models are deleted.");
+                                gmsLogger.d("RemoteModelLoader", "All old models are deleted.");
                                 mappedByteBufferZzb = zzb(this.zzf.zza(fileZzi));
                             }
                         }
                         if (mappedByteBufferZzb == null) {
-                            gmsLogger.m1441d("RemoteModelLoader", "Loading existing model file.");
+                            gmsLogger.d("RemoteModelLoader", "Loading existing model file.");
                             strZzb = this.zzf.zzb();
                             if (strZzb == null) {
-                                gmsLogger.m1441d("RemoteModelLoader", "No existing model file");
+                                gmsLogger.d("RemoteModelLoader", "No existing model file");
                             } else {
                                 try {
                                     mappedByteBufferZza = zza(strZzb);
@@ -142,10 +142,10 @@ public class RemoteModelLoader {
             }
             mappedByteBufferZzb = null;
             if (mappedByteBufferZzb == null) {
-                gmsLogger.m1441d("RemoteModelLoader", "Loading existing model file.");
+                gmsLogger.d("RemoteModelLoader", "Loading existing model file.");
                 strZzb = this.zzf.zzb();
                 if (strZzb == null) {
-                    gmsLogger.m1441d("RemoteModelLoader", "No existing model file");
+                    gmsLogger.d("RemoteModelLoader", "No existing model file");
                 } else {
                     mappedByteBufferZza = zza(strZzb);
                 }

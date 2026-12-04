@@ -7,8 +7,9 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 import java.util.regex.Pattern;
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class Validate {
     public static void exclusiveBetween(double d, double d2, double d3) {
         if (d3 <= d || d3 >= d2) {
@@ -111,7 +112,7 @@ public class Validate {
 
     public static void isInstanceOf(Class<?> cls, Object obj) {
         if (!cls.isInstance(obj)) {
-            throw new IllegalArgumentException(String.format("Expected type: %s, actual: %s", cls.getName(), ClassUtils.getName(obj, "null")));
+            throw new IllegalArgumentException(String.format("Expected type: %s, actual: %s", cls.getName(), ClassUtils.getName(obj, AbstractJsonLexerKt.NULL)));
         }
     }
 

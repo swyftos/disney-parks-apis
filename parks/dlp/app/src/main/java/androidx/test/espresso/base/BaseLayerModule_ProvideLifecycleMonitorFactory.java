@@ -4,7 +4,7 @@ import androidx.test.espresso.core.internal.deps.dagger.internal.Preconditions;
 import androidx.test.runner.lifecycle.ActivityLifecycleMonitor;
 import javax.inject.Provider;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class BaseLayerModule_ProvideLifecycleMonitorFactory implements Provider<ActivityLifecycleMonitor> {
     private final BaseLayerModule module;
 
@@ -20,10 +20,8 @@ public final class BaseLayerModule_ProvideLifecycleMonitorFactory implements Pro
         return (ActivityLifecycleMonitor) Preconditions.checkNotNullFromProvides(baseLayerModule.provideLifecycleMonitor());
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // javax.inject.Provider
-    /* JADX INFO: renamed from: get */
-    public ActivityLifecycleMonitor get2() {
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public ActivityLifecycleMonitor m46get() {
         return provideLifecycleMonitor(this.module);
     }
 }

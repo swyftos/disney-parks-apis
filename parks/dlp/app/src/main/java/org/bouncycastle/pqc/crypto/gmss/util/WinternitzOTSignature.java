@@ -2,7 +2,7 @@ package org.bouncycastle.pqc.crypto.gmss.util;
 
 import org.bouncycastle.crypto.Digest;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class WinternitzOTSignature {
     private int checksumsize;
     private GMSSRandom gmssRandom;
@@ -11,12 +11,10 @@ public class WinternitzOTSignature {
     private Digest messDigestOTS;
     private int messagesize;
     private byte[][] privateKeyOTS;
-
-    /* JADX INFO: renamed from: w */
-    private int f4834w;
+    private int w;
 
     public WinternitzOTSignature(byte[] bArr, Digest digest, int i) {
-        this.f4834w = i;
+        this.w = i;
         this.messDigestOTS = digest;
         this.gmssRandom = new GMSSRandom(digest);
         int digestSize = this.messDigestOTS.getDigestSize();
@@ -70,7 +68,7 @@ public class WinternitzOTSignature {
     public byte[] getPublicKey() {
         int i = this.keysize * this.mdsize;
         byte[] bArr = new byte[i];
-        int i2 = (1 << this.f4834w) - 1;
+        int i2 = (1 << this.w) - 1;
         int i3 = 0;
         for (int i4 = 0; i4 < this.keysize; i4++) {
             hashPrivateKeyBlock(i4, i2, bArr, i3);
@@ -91,7 +89,7 @@ public class WinternitzOTSignature {
         int i4 = 0;
         this.messDigestOTS.update(bArr, 0, bArr.length);
         this.messDigestOTS.doFinal(bArr3, 0);
-        int i5 = this.f4834w;
+        int i5 = this.w;
         int i6 = 8;
         if (8 % i5 == 0) {
             int i7 = 8 / i5;
@@ -103,14 +101,14 @@ public class WinternitzOTSignature {
                     int i13 = bArr3[i11] & i8;
                     i9 += i13;
                     hashPrivateKeyBlock(i10, i13, bArr2, this.mdsize * i10);
-                    bArr3[i11] = (byte) (bArr3[i11] >>> this.f4834w);
+                    bArr3[i11] = (byte) (bArr3[i11] >>> this.w);
                     i10++;
                 }
             }
-            int i14 = (this.messagesize << this.f4834w) - i9;
+            int i14 = (this.messagesize << this.w) - i9;
             while (i4 < this.checksumsize) {
                 hashPrivateKeyBlock(i10, i14 & i8, bArr2, this.mdsize * i10);
-                int i15 = this.f4834w;
+                int i15 = this.w;
                 i14 >>>= i15;
                 i10++;
                 i4 += i15;
@@ -124,7 +122,7 @@ public class WinternitzOTSignature {
             int i21 = 0;
             while (i18 < i16) {
                 long j = 0;
-                for (int i22 = 0; i22 < this.f4834w; i22++) {
+                for (int i22 = 0; i22 < this.w; i22++) {
                     j ^= (long) ((bArr3[i19] & 255) << (i22 << 3));
                     i19++;
                 }
@@ -134,7 +132,7 @@ public class WinternitzOTSignature {
                     int i24 = ((int) j2) & i17;
                     i21 += i24;
                     hashPrivateKeyBlock(i20, i24, bArr2, this.mdsize * i20);
-                    j2 >>>= this.f4834w;
+                    j2 >>>= this.w;
                     i20++;
                     i23++;
                     i6 = 8;
@@ -142,7 +140,7 @@ public class WinternitzOTSignature {
                 i18++;
                 i6 = 8;
             }
-            int i25 = this.mdsize % this.f4834w;
+            int i25 = this.mdsize % this.w;
             long j3 = 0;
             for (int i26 = 0; i26 < i25; i26++) {
                 j3 ^= (long) ((bArr3[i19] & 255) << (i26 << 3));
@@ -154,15 +152,15 @@ public class WinternitzOTSignature {
                 int i29 = ((int) j3) & i17;
                 i21 += i29;
                 hashPrivateKeyBlock(i20, i29, bArr2, this.mdsize * i20);
-                int i30 = this.f4834w;
+                int i30 = this.w;
                 j3 >>>= i30;
                 i20++;
                 i28 += i30;
             }
-            int i31 = (this.messagesize << this.f4834w) - i21;
+            int i31 = (this.messagesize << this.w) - i21;
             while (i4 < this.checksumsize) {
                 hashPrivateKeyBlock(i20, i31 & i17, bArr2, this.mdsize * i20);
-                int i32 = this.f4834w;
+                int i32 = this.w;
                 i31 >>>= i32;
                 i20++;
                 i4 += i32;
@@ -178,7 +176,7 @@ public class WinternitzOTSignature {
             while (i36 <= i34) {
                 int i39 = i36 >>> 3;
                 int i40 = i36 % 8;
-                i36 += this.f4834w;
+                i36 += this.w;
                 int i41 = (i36 + 7) >>> 3;
                 int i42 = i4;
                 long j4 = 0;
@@ -233,7 +231,7 @@ public class WinternitzOTSignature {
                 System.arraycopy(bArr4, 0, bArr2, i37 * i48, i48);
                 i37++;
             }
-            int i49 = (this.messagesize << this.f4834w) - i38;
+            int i49 = (this.messagesize << this.w) - i38;
             int i50 = 0;
             while (i50 < this.checksumsize) {
                 System.arraycopy(this.privateKeyOTS[i37], 0, bArr4, 0, this.mdsize);
@@ -243,7 +241,7 @@ public class WinternitzOTSignature {
                 }
                 int i51 = this.mdsize;
                 System.arraycopy(bArr4, 0, bArr2, i37 * i51, i51);
-                int i52 = this.f4834w;
+                int i52 = this.w;
                 i49 >>>= i52;
                 i37++;
                 i50 += i52;

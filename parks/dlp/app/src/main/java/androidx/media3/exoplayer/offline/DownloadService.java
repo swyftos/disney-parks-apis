@@ -17,11 +17,10 @@ import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
 import androidx.media3.exoplayer.scheduler.Requirements;
 import androidx.media3.exoplayer.scheduler.Scheduler;
-import com.amazonaws.mobileconnectors.p016s3.transferutility.TransferService;
 import java.util.HashMap;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public abstract class DownloadService extends Service {
     public static final String ACTION_ADD_DOWNLOAD = "androidx.media3.exoplayer.downloadService.action.ADD_DOWNLOAD";
@@ -204,7 +203,7 @@ public abstract class DownloadService extends Service {
         switch (action) {
             case "androidx.media3.exoplayer.downloadService.action.SET_STOP_REASON":
                 if (!((Intent) Assertions.checkNotNull(intent)).hasExtra(KEY_STOP_REASON)) {
-                    Log.m226e("DownloadService", "Ignored SET_STOP_REASON: Missing stop_reason extra");
+                    Log.e("DownloadService", "Ignored SET_STOP_REASON: Missing stop_reason extra");
                     break;
                 } else {
                     downloadManager.setStopReason(stringExtra, intent.getIntExtra(KEY_STOP_REASON, 0));
@@ -213,7 +212,7 @@ public abstract class DownloadService extends Service {
                 break;
             case "androidx.media3.exoplayer.downloadService.action.REMOVE_DOWNLOAD":
                 if (stringExtra == null) {
-                    Log.m226e("DownloadService", "Ignored REMOVE_DOWNLOAD: Missing content_id extra");
+                    Log.e("DownloadService", "Ignored REMOVE_DOWNLOAD: Missing content_id extra");
                     break;
                 } else {
                     downloadManager.removeDownload(stringExtra);
@@ -232,7 +231,7 @@ public abstract class DownloadService extends Service {
             case "androidx.media3.exoplayer.downloadService.action.ADD_DOWNLOAD":
                 DownloadRequest downloadRequest = (DownloadRequest) ((Intent) Assertions.checkNotNull(intent)).getParcelableExtra(KEY_DOWNLOAD_REQUEST);
                 if (downloadRequest == null) {
-                    Log.m226e("DownloadService", "Ignored ADD_DOWNLOAD: Missing download_request extra");
+                    Log.e("DownloadService", "Ignored ADD_DOWNLOAD: Missing download_request extra");
                     break;
                 } else {
                     downloadManager.addDownload(downloadRequest, intent.getIntExtra(KEY_STOP_REASON, 0));
@@ -242,7 +241,7 @@ public abstract class DownloadService extends Service {
             case "androidx.media3.exoplayer.downloadService.action.SET_REQUIREMENTS":
                 Requirements requirements = (Requirements) ((Intent) Assertions.checkNotNull(intent)).getParcelableExtra(KEY_REQUIREMENTS);
                 if (requirements == null) {
-                    Log.m226e("DownloadService", "Ignored SET_REQUIREMENTS: Missing requirements extra");
+                    Log.e("DownloadService", "Ignored SET_REQUIREMENTS: Missing requirements extra");
                     break;
                 } else {
                     downloadManager.setRequirements(requirements);
@@ -253,7 +252,7 @@ public abstract class DownloadService extends Service {
                 downloadManager.pauseDownloads();
                 break;
             default:
-                Log.m226e("DownloadService", "Ignored unrecognized action: " + action);
+                Log.e("DownloadService", "Ignored unrecognized action: " + action);
                 break;
         }
         if (Util.SDK_INT >= 26 && this.startedInForeground && (foregroundNotificationUpdater = this.foregroundNotificationUpdater) != null) {
@@ -408,7 +407,7 @@ public abstract class DownloadService extends Service {
                 Util.setForegroundServiceNotification(DownloadService.this, this.notificationId, foregroundNotification, 1, "dataSync");
                 this.notificationDisplayed = true;
             } else {
-                ((NotificationManager) DownloadService.this.getSystemService(TransferService.INTENT_KEY_NOTIFICATION)).notify(this.notificationId, foregroundNotification);
+                ((NotificationManager) DownloadService.this.getSystemService("notification")).notify(this.notificationId, foregroundNotification);
             }
             if (this.periodicUpdatesStarted) {
                 this.handler.removeCallbacksAndMessages(null);
@@ -486,7 +485,7 @@ public abstract class DownloadService extends Service {
                 this.scheduledRequirements = requirements;
                 return true;
             }
-            Log.m230w("DownloadService", "Failed to schedule restart");
+            Log.w("DownloadService", "Failed to schedule restart");
             cancelScheduler();
             return false;
         }
@@ -506,7 +505,7 @@ public abstract class DownloadService extends Service {
                 downloadService.notifyDownloadChanged(download);
             }
             if (serviceMayNeedRestart() && DownloadService.needsStartedService(download.state)) {
-                Log.m230w("DownloadService", "DownloadService wasn't running. Restarting.");
+                Log.w("DownloadService", "DownloadService wasn't running. Restarting.");
                 restartService();
             }
         }
@@ -569,14 +568,14 @@ public abstract class DownloadService extends Service {
                     Util.startForegroundService(this.context, DownloadService.getIntent(this.context, this.serviceClass, "androidx.media3.exoplayer.downloadService.action.RESTART"));
                     return;
                 } catch (IllegalStateException unused) {
-                    Log.m230w("DownloadService", "Failed to restart (foreground launch restriction)");
+                    Log.w("DownloadService", "Failed to restart (foreground launch restriction)");
                     return;
                 }
             }
             try {
                 this.context.startService(DownloadService.getIntent(this.context, this.serviceClass, DownloadService.ACTION_INIT));
             } catch (IllegalStateException unused2) {
-                Log.m230w("DownloadService", "Failed to restart (process is idle)");
+                Log.w("DownloadService", "Failed to restart (process is idle)");
             }
         }
     }

@@ -7,7 +7,6 @@ import android.database.SQLException;
 import android.database.sqlite.SQLiteDatabase;
 import androidx.annotation.NonNull;
 import androidx.annotation.RestrictTo;
-import ch.qos.logback.classic.spi.CallerData;
 import com.urbanairship.UALog;
 import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonValue;
@@ -18,7 +17,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class RemoteDataStore extends DataManager {
     public RemoteDataStore(@NonNull Context context, @NonNull String str, @NonNull String str2) {
@@ -27,7 +26,7 @@ public class RemoteDataStore extends DataManager {
 
     @Override // com.urbanairship.util.DataManager
     protected void onCreate(@NonNull SQLiteDatabase sQLiteDatabase) {
-        UALog.m1741d("Creating database", new Object[0]);
+        UALog.d("Creating database", new Object[0]);
         sQLiteDatabase.execSQL("CREATE TABLE IF NOT EXISTS payloads (id INTEGER PRIMARY KEY AUTOINCREMENT,type TEXT,time INTEGER,data TEXT,metadata TEXT);");
     }
 
@@ -54,7 +53,7 @@ public class RemoteDataStore extends DataManager {
         }
         SQLiteDatabase writableDatabase = getWritableDatabase();
         if (writableDatabase == null) {
-            UALog.m1744e("RemoteDataStore - Unable to save remote data payloads.", new Object[0]);
+            UALog.e("RemoteDataStore - Unable to save remote data payloads.", new Object[0]);
             return false;
         }
         try {
@@ -76,14 +75,14 @@ public class RemoteDataStore extends DataManager {
                     }
                     continue;
                 } catch (SQLException e) {
-                    UALog.m1746e(e, "RemoteDataStore - Unable to save remote data payload.", new Object[0]);
+                    UALog.e(e, "RemoteDataStore - Unable to save remote data payload.", new Object[0]);
                 }
             }
             writableDatabase.setTransactionSuccessful();
             writableDatabase.endTransaction();
             return true;
         } catch (SQLException e2) {
-            UALog.m1746e(e2, "RemoteDataStore - Unable to save remote data payloads.", new Object[0]);
+            UALog.e(e2, "RemoteDataStore - Unable to save remote data payloads.", new Object[0]);
             return false;
         }
     }
@@ -100,7 +99,7 @@ public class RemoteDataStore extends DataManager {
             if (collection == null) {
                 cursorQuery = query("payloads", null, null, null, null);
             } else {
-                cursorQuery = query("payloads", null, "type IN ( " + UAStringUtil.repeat(CallerData.f188NA, collection.size(), ", ") + " )", (String[]) collection.toArray(new String[0]), null);
+                cursorQuery = query("payloads", null, "type IN ( " + UAStringUtil.repeat("?", collection.size(), ", ") + " )", (String[]) collection.toArray(new String[0]), null);
             }
             Cursor cursor2 = cursorQuery;
             if (cursor2 == null) {
@@ -132,7 +131,7 @@ public class RemoteDataStore extends DataManager {
             try {
                 hashSet.add(new RemoteDataPayload(cursor.getString(cursor.getColumnIndex("type")), cursor.getLong(cursor.getColumnIndex("time")), JsonValue.parseString(cursor.getString(cursor.getColumnIndex("data"))).optMap(), parseRemoteDataInfo(cursor.getString(cursor.getColumnIndex("metadata")))));
             } catch (JsonException | IllegalArgumentException e) {
-                UALog.m1746e(e, "RemoteDataStore - failed to retrieve payload", new Object[0]);
+                UALog.e(e, "RemoteDataStore - failed to retrieve payload", new Object[0]);
             }
             cursor.moveToNext();
         }

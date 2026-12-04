@@ -2,8 +2,9 @@ package kotlinx.coroutines.channels;
 
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
+import org.bouncycastle.asn1.cmp.PKIFailureInfo;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class ChannelIterator$next0$1 extends ContinuationImpl {
     Object L$0;
     int label;
@@ -13,10 +14,9 @@ final class ChannelIterator$next0$1 extends ContinuationImpl {
         super(continuation);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         this.result = obj;
-        this.label |= Integer.MIN_VALUE;
+        this.label |= PKIFailureInfo.systemUnavail;
         return ChannelIterator.DefaultImpls.next(null, this);
     }
 }

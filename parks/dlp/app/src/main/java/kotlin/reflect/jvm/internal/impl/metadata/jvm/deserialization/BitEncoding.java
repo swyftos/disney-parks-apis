@@ -1,8 +1,9 @@
 package kotlin.reflect.jvm.internal.impl.metadata.jvm.deserialization;
 
+import org.apache.commons.lang3.BooleanUtils;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class BitEncoding {
     private static final boolean FORCE_8TO7_ENCODING;
 
@@ -79,7 +80,7 @@ public class BitEncoding {
         } catch (SecurityException unused) {
             property = null;
         }
-        FORCE_8TO7_ENCODING = "true".equals(property);
+        FORCE_8TO7_ENCODING = BooleanUtils.TRUE.equals(property);
     }
 
     private static void addModuloByte(byte[] bArr, int i) {

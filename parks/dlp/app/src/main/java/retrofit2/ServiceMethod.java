@@ -3,7 +3,7 @@ package retrofit2;
 import java.lang.reflect.Method;
 import java.lang.reflect.Type;
 
-/* JADX INFO: loaded from: classes7.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 abstract class ServiceMethod {
     abstract Object invoke(Object[] objArr);
 

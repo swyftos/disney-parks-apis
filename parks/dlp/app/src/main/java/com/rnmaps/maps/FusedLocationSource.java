@@ -13,7 +13,7 @@ import com.google.android.gms.maps.LocationSource;
 import com.google.android.gms.tasks.OnSuccessListener;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class FusedLocationSource implements LocationSource {
     private final FusedLocationProviderClient fusedLocationClientProviderClient;
     private LocationCallback locationCallback;
@@ -39,12 +39,10 @@ public class FusedLocationSource implements LocationSource {
         this.locationRequest.setFastestInterval(i);
     }
 
-    @Override // com.google.android.gms.maps.LocationSource
     @SuppressLint({"MissingPermission"})
     public void activate(final LocationSource.OnLocationChangedListener onLocationChangedListener) {
         try {
             this.fusedLocationClientProviderClient.getLastLocation().addOnSuccessListener(new OnSuccessListener() { // from class: com.rnmaps.maps.FusedLocationSource.1
-                @Override // com.google.android.gms.tasks.OnSuccessListener
                 public void onSuccess(Location location) {
                     if (location != null) {
                         onLocationChangedListener.onLocationChanged(location);
@@ -52,11 +50,10 @@ public class FusedLocationSource implements LocationSource {
                 }
             });
             LocationCallback locationCallback = new LocationCallback() { // from class: com.rnmaps.maps.FusedLocationSource.2
-                @Override // com.google.android.gms.location.LocationCallback
                 public void onLocationResult(LocationResult locationResult) {
-                    Iterator<Location> it = locationResult.getLocations().iterator();
+                    Iterator it = locationResult.getLocations().iterator();
                     while (it.hasNext()) {
-                        onLocationChangedListener.onLocationChanged(it.next());
+                        onLocationChangedListener.onLocationChanged((Location) it.next());
                     }
                 }
             };
@@ -67,7 +64,6 @@ public class FusedLocationSource implements LocationSource {
         }
     }
 
-    @Override // com.google.android.gms.maps.LocationSource
     public void deactivate() {
         this.fusedLocationClientProviderClient.removeLocationUpdates(this.locationCallback);
     }

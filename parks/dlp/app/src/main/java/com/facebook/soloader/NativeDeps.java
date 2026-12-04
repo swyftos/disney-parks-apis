@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class NativeDeps {
     private static final int LIB_PREFIX_LEN = 3;
     private static final int LIB_SUFFIX_LEN = 3;
@@ -46,7 +46,7 @@ public final class NativeDeps {
 
     public static void loadDependencies(String str, ElfByteChannel elfByteChannel, int i, StrictMode.ThreadPolicy threadPolicy) throws IOException {
         String[] dependencies = getDependencies(str, elfByteChannel);
-        LogUtil.m1403d(SoLoader.TAG, "Loading " + str + "'s dependencies: " + Arrays.toString(dependencies));
+        LogUtil.d(SoLoader.TAG, "Loading " + str + "'s dependencies: " + Arrays.toString(dependencies));
         for (String str2 : dependencies) {
             if (!str2.startsWith("/") && !STANDARD_SYSTEM_LIBS.contains(str2)) {
                 SoLoader.loadDependency(str2, i, threadPolicy);
@@ -78,11 +78,11 @@ public final class NativeDeps {
                         Api18TraceUtils.endSection();
                     }
                     return strArrAwaitGetDepsFromPrecomputedDeps;
-                } catch (Error | RuntimeException e) {
-                    throw e;
+                } catch (MinElf.ElfError e) {
+                    throw SoLoaderULErrorFactory.create(str, e);
                 }
-            } catch (MinElf.ElfError e2) {
-                throw SoLoaderULErrorFactory.create(str, e2);
+            } catch (Error | RuntimeException e2) {
+                throw e2;
             }
         } catch (Throwable th) {
             ObserverHolder.onGetDependenciesEnd(null);
@@ -122,7 +122,7 @@ public final class NativeDeps {
                 } finally {
                     int readLockCount = NativeDeps.sWaitForDepsFileLock.getReadLockCount();
                     if (readLockCount >= 3) {
-                        LogUtil.m1411w("NativeDeps", "NativeDeps initialization finished with " + Integer.toString(readLockCount) + " threads waiting.");
+                        LogUtil.w("NativeDeps", "NativeDeps initialization finished with " + Integer.toString(readLockCount) + " threads waiting.");
                     }
                     NativeDeps.sWaitForDepsFileLock.writeLock().unlock();
                     boolean unused2 = NativeDeps.sUseDepsFileAsync = false;
@@ -148,7 +148,7 @@ public final class NativeDeps {
             }
         }
         if (!zInitDeps) {
-            LogUtil.m1411w("NativeDeps", "Failed to extract native deps from APK, falling back to using MinElf to get library dependencies.");
+            LogUtil.w("NativeDeps", "Failed to extract native deps from APK, falling back to using MinElf to get library dependencies.");
         }
         return zInitDeps;
     }

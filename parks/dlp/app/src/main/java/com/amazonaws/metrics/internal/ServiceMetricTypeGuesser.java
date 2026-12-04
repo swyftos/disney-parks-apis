@@ -5,7 +5,7 @@ import com.amazonaws.metrics.AwsSdkMetrics;
 import com.amazonaws.metrics.SimpleThroughputMetricType;
 import com.amazonaws.metrics.ThroughputMetricType;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public enum ServiceMetricTypeGuesser {
     ;
 

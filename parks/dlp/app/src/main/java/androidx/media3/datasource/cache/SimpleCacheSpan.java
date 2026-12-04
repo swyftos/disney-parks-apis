@@ -1,33 +1,32 @@
 package androidx.media3.datasource.cache;
 
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.Util;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import java.io.File;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class SimpleCacheSpan extends CacheSpan {
     private static final Pattern CACHE_FILE_PATTERN_V1 = Pattern.compile("^(.+)\\.(\\d+)\\.(\\d+)\\.v1\\.exo$", 32);
     private static final Pattern CACHE_FILE_PATTERN_V2 = Pattern.compile("^(.+)\\.(\\d+)\\.(\\d+)\\.v2\\.exo$", 32);
     private static final Pattern CACHE_FILE_PATTERN_V3 = Pattern.compile("^(\\d+)\\.(\\d+)\\.(\\d+)\\.v3\\.exo$", 32);
 
     public static File getCacheFile(File file, int i, long j, long j2) {
-        return new File(file, i + InstructionFileId.DOT + j + InstructionFileId.DOT + j2 + ".v3.exo");
+        return new File(file, i + "." + j + "." + j2 + ".v3.exo");
     }
 
     public static SimpleCacheSpan createLookup(String str, long j) {
-        return new SimpleCacheSpan(str, j, -1L, C0740C.TIME_UNSET, null);
+        return new SimpleCacheSpan(str, j, -1L, C.TIME_UNSET, null);
     }
 
     public static SimpleCacheSpan createHole(String str, long j, long j2) {
-        return new SimpleCacheSpan(str, j, j2, C0740C.TIME_UNSET, null);
+        return new SimpleCacheSpan(str, j, j2, C.TIME_UNSET, null);
     }
 
     public static SimpleCacheSpan createCacheEntry(File file, long j, CachedContentIndex cachedContentIndex) {
-        return createCacheEntry(file, j, C0740C.TIME_UNSET, cachedContentIndex);
+        return createCacheEntry(file, j, C.TIME_UNSET, cachedContentIndex);
     }
 
     public static SimpleCacheSpan createCacheEntry(File file, long j, long j2, CachedContentIndex cachedContentIndex) {
@@ -52,7 +51,7 @@ final class SimpleCacheSpan extends CacheSpan {
         if (length == 0) {
             return null;
         }
-        return new SimpleCacheSpan(keyForId, Long.parseLong((String) Assertions.checkNotNull(matcher.group(2))), length, j2 == C0740C.TIME_UNSET ? Long.parseLong((String) Assertions.checkNotNull(matcher.group(3))) : j2, file2);
+        return new SimpleCacheSpan(keyForId, Long.parseLong((String) Assertions.checkNotNull(matcher.group(2))), length, j2 == C.TIME_UNSET ? Long.parseLong((String) Assertions.checkNotNull(matcher.group(3))) : j2, file2);
     }
 
     private static File upgradeFile(File file, CachedContentIndex cachedContentIndex) {

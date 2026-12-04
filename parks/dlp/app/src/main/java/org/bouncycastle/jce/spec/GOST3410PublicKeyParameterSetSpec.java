@@ -2,22 +2,16 @@ package org.bouncycastle.jce.spec;
 
 import java.math.BigInteger;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class GOST3410PublicKeyParameterSetSpec {
-
-    /* JADX INFO: renamed from: a */
-    private BigInteger f4681a;
-
-    /* JADX INFO: renamed from: p */
-    private BigInteger f4682p;
-
-    /* JADX INFO: renamed from: q */
-    private BigInteger f4683q;
+    private BigInteger a;
+    private BigInteger p;
+    private BigInteger q;
 
     public GOST3410PublicKeyParameterSetSpec(BigInteger bigInteger, BigInteger bigInteger2, BigInteger bigInteger3) {
-        this.f4682p = bigInteger;
-        this.f4683q = bigInteger2;
-        this.f4681a = bigInteger3;
+        this.p = bigInteger;
+        this.q = bigInteger2;
+        this.a = bigInteger3;
     }
 
     public boolean equals(Object obj) {
@@ -25,22 +19,22 @@ public class GOST3410PublicKeyParameterSetSpec {
             return false;
         }
         GOST3410PublicKeyParameterSetSpec gOST3410PublicKeyParameterSetSpec = (GOST3410PublicKeyParameterSetSpec) obj;
-        return this.f4681a.equals(gOST3410PublicKeyParameterSetSpec.f4681a) && this.f4682p.equals(gOST3410PublicKeyParameterSetSpec.f4682p) && this.f4683q.equals(gOST3410PublicKeyParameterSetSpec.f4683q);
+        return this.a.equals(gOST3410PublicKeyParameterSetSpec.a) && this.p.equals(gOST3410PublicKeyParameterSetSpec.p) && this.q.equals(gOST3410PublicKeyParameterSetSpec.q);
     }
 
     public BigInteger getA() {
-        return this.f4681a;
+        return this.a;
     }
 
     public BigInteger getP() {
-        return this.f4682p;
+        return this.p;
     }
 
     public BigInteger getQ() {
-        return this.f4683q;
+        return this.q;
     }
 
     public int hashCode() {
-        return this.f4683q.hashCode() ^ (this.f4681a.hashCode() ^ this.f4682p.hashCode());
+        return this.q.hashCode() ^ (this.a.hashCode() ^ this.p.hashCode());
     }
 }

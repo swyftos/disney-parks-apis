@@ -1,15 +1,11 @@
 package org.apache.commons.codec.language;
 
-import androidx.media3.extractor.p007ts.TsExtractor;
-import ch.qos.logback.core.net.SyslogConstants;
-import com.contentsquare.android.api.Currencies;
-import com.facebook.imagepipeline.transcoder.JpegTranscoderUtils;
 import java.util.Locale;
 import org.apache.commons.codec.EncoderException;
 import org.apache.commons.codec.StringEncoder;
 import org.bouncycastle.asn1.eac.EACTags;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class Metaphone implements StringEncoder {
     private int maxCodeLen = 4;
 
@@ -68,7 +64,7 @@ public class Metaphone implements StringEncoder {
                     case EACTags.DISPLAY_IMAGE /* 69 */:
                     case 'I':
                     case 'O':
-                    case JpegTranscoderUtils.DEFAULT_JPEG_QUALITY /* 85 */:
+                    case 'U':
                         if (i == 0) {
                             sb2.append(cCharAt);
                         }
@@ -78,7 +74,7 @@ public class Metaphone implements StringEncoder {
                             sb2.append(cCharAt);
                         }
                         break;
-                    case 'C':
+                    case EACTags.CARDHOLDER_HANDWRITTEN_SIGNATURE /* 67 */:
                         if (!isPreviousChar(sb, i, 'S') || isLastChar(length2, i) || "EIY".indexOf(sb.charAt(i + 1)) < 0) {
                             if (regionMatch(sb, i, "CIA")) {
                                 sb2.append('X');
@@ -95,7 +91,7 @@ public class Metaphone implements StringEncoder {
                             }
                         }
                         break;
-                    case 'D':
+                    case EACTags.APPLICATION_IMAGE /* 68 */:
                         if (!isLastChar(length2, i + 1) && isNextChar(sb, i, 'G')) {
                             int i2 = i + 2;
                             if ("EIY".indexOf(sb.charAt(i2)) >= 0) {
@@ -116,7 +112,7 @@ public class Metaphone implements StringEncoder {
                     case EACTags.HISTORICAL_BYTES /* 82 */:
                         sb2.append(cCharAt);
                         break;
-                    case 'G':
+                    case EACTags.MESSAGE_REFERENCE /* 71 */:
                         int i3 = i + 1;
                         if ((!isLastChar(length2, i3) || !isNextChar(sb, i, 'H')) && ((isLastChar(length2, i3) || !isNextChar(sb, i, 'H') || isVowel(sb, i + 2)) && (i <= 0 || (!regionMatch(sb, i, "GN") && !regionMatch(sb, i, "GNED"))))) {
                             boolean zIsPreviousChar = isPreviousChar(sb, i, 'G');
@@ -137,7 +133,7 @@ public class Metaphone implements StringEncoder {
                             sb2.append(cCharAt);
                         }
                         break;
-                    case 'P':
+                    case EACTags.UNIFORM_RESOURCE_LOCATOR /* 80 */:
                         if (isNextChar(sb, i, 'H')) {
                             sb2.append('F');
                         } else {
@@ -154,7 +150,7 @@ public class Metaphone implements StringEncoder {
                             sb2.append('S');
                         }
                         break;
-                    case Currencies.BZD /* 84 */:
+                    case 'T':
                         if (regionMatch(sb, i, "TIA") || regionMatch(sb, i, "TIO")) {
                             sb2.append('X');
                         } else if (!regionMatch(sb, i, "TCH")) {
@@ -169,12 +165,12 @@ public class Metaphone implements StringEncoder {
                         sb2.append('F');
                         break;
                     case 'W':
-                    case TsExtractor.TS_STREAM_TYPE_DVBSUBS /* 89 */:
+                    case 'Y':
                         if (!isLastChar(length2, i) && isVowel(sb, i + 1)) {
                             sb2.append(cCharAt);
                         }
                         break;
-                    case SyslogConstants.LOG_FTP /* 88 */:
+                    case 'X':
                         sb2.append('K');
                         sb2.append('S');
                         break;

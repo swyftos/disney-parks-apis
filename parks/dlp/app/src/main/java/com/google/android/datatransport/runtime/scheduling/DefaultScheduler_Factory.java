@@ -8,7 +8,7 @@ import com.google.android.datatransport.runtime.synchronization.SynchronizationG
 import java.util.concurrent.Executor;
 import javax.inject.Provider;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class DefaultScheduler_Factory implements Factory<DefaultScheduler> {
     private final Provider backendRegistryProvider;
     private final Provider eventStoreProvider;
@@ -24,10 +24,9 @@ public final class DefaultScheduler_Factory implements Factory<DefaultScheduler>
         this.guardProvider = provider5;
     }
 
-    @Override // javax.inject.Provider
-    /* JADX INFO: renamed from: get */
-    public DefaultScheduler get2() {
-        return newInstance((Executor) this.executorProvider.get2(), (BackendRegistry) this.backendRegistryProvider.get2(), (WorkScheduler) this.workSchedulerProvider.get2(), (EventStore) this.eventStoreProvider.get2(), (SynchronizationGuard) this.guardProvider.get2());
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public DefaultScheduler m1773get() {
+        return newInstance((Executor) this.executorProvider.get(), (BackendRegistry) this.backendRegistryProvider.get(), (WorkScheduler) this.workSchedulerProvider.get(), (EventStore) this.eventStoreProvider.get(), (SynchronizationGuard) this.guardProvider.get());
     }
 
     public static DefaultScheduler_Factory create(Provider<Executor> provider, Provider<BackendRegistry> provider2, Provider<WorkScheduler> provider3, Provider<EventStore> provider4, Provider<SynchronizationGuard> provider5) {

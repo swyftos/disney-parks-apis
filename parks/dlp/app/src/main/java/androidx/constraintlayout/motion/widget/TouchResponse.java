@@ -11,10 +11,9 @@ import android.view.View;
 import android.view.ViewGroup;
 import androidx.constraintlayout.widget.R;
 import androidx.core.widget.NestedScrollView;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import org.xmlpull.v1.XmlPullParser;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class TouchResponse {
     private float[] mAnchorDpDt;
     private int mAutoCompleteMode;
@@ -48,8 +47,8 @@ class TouchResponse {
     private float mTouchDirectionY;
     private int mTouchRegionId;
     private int mTouchSide;
-    private static final float[][] TOUCH_SIDES = {new float[]{0.5f, BitmapDescriptorFactory.HUE_RED}, new float[]{BitmapDescriptorFactory.HUE_RED, 0.5f}, new float[]{1.0f, 0.5f}, new float[]{0.5f, 1.0f}, new float[]{0.5f, 0.5f}, new float[]{BitmapDescriptorFactory.HUE_RED, 0.5f}, new float[]{1.0f, 0.5f}};
-    private static final float[][] TOUCH_DIRECTION = {new float[]{BitmapDescriptorFactory.HUE_RED, -1.0f}, new float[]{BitmapDescriptorFactory.HUE_RED, 1.0f}, new float[]{-1.0f, BitmapDescriptorFactory.HUE_RED}, new float[]{1.0f, BitmapDescriptorFactory.HUE_RED}, new float[]{-1.0f, BitmapDescriptorFactory.HUE_RED}, new float[]{1.0f, BitmapDescriptorFactory.HUE_RED}};
+    private static final float[][] TOUCH_SIDES = {new float[]{0.5f, 0.0f}, new float[]{0.0f, 0.5f}, new float[]{1.0f, 0.5f}, new float[]{0.5f, 1.0f}, new float[]{0.5f, 0.5f}, new float[]{0.0f, 0.5f}, new float[]{1.0f, 0.5f}};
+    private static final float[][] TOUCH_DIRECTION = {new float[]{0.0f, -1.0f}, new float[]{0.0f, 1.0f}, new float[]{-1.0f, 0.0f}, new float[]{1.0f, 0.0f}, new float[]{-1.0f, 0.0f}, new float[]{1.0f, 0.0f}};
 
     TouchResponse(Context context, MotionLayout motionLayout, XmlPullParser xmlPullParser) {
         this.mTouchAnchorSide = 0;
@@ -64,7 +63,7 @@ class TouchResponse {
         this.mRotateCenterY = 0.5f;
         this.mRotationCenterId = -1;
         this.mIsRotateMode = false;
-        this.mTouchDirectionX = BitmapDescriptorFactory.HUE_RED;
+        this.mTouchDirectionX = 0.0f;
         this.mTouchDirectionY = 1.0f;
         this.mDragStarted = false;
         this.mAnchorDpDt = new float[2];
@@ -98,7 +97,7 @@ class TouchResponse {
         this.mRotateCenterY = 0.5f;
         this.mRotationCenterId = -1;
         this.mIsRotateMode = false;
-        this.mTouchDirectionX = BitmapDescriptorFactory.HUE_RED;
+        this.mTouchDirectionX = 0.0f;
         this.mTouchDirectionY = 1.0f;
         this.mDragStarted = false;
         this.mAnchorDpDt = new float[2];
@@ -328,11 +327,11 @@ class TouchResponse {
                 } else {
                     this.mAnchorDpDt[1] = 360.0f;
                 }
-                float fMax = Math.max(Math.min(progress + ((fAtan2 * this.mDragScale) / this.mAnchorDpDt[1]), 1.0f), BitmapDescriptorFactory.HUE_RED);
+                float fMax = Math.max(Math.min(progress + ((fAtan2 * this.mDragScale) / this.mAnchorDpDt[1]), 1.0f), 0.0f);
                 float progress2 = this.mMotionLayout.getProgress();
                 if (fMax != progress2) {
-                    if (progress2 == BitmapDescriptorFactory.HUE_RED || progress2 == 1.0f) {
-                        this.mMotionLayout.endTrigger(progress2 == BitmapDescriptorFactory.HUE_RED);
+                    if (progress2 == 0.0f || progress2 == 1.0f) {
+                        this.mMotionLayout.endTrigger(progress2 == 0.0f);
                     }
                     this.mMotionLayout.setProgress(fMax);
                     motionTracker.computeCurrentVelocity(1000);
@@ -341,7 +340,7 @@ class TouchResponse {
                     double d = xVelocity;
                     this.mMotionLayout.mLastVelocity = (float) Math.toDegrees((float) ((Math.hypot(yVelocity, d) * Math.sin(Math.atan2(yVelocity, d) - dAtan2)) / Math.hypot(rawX, rawY)));
                 } else {
-                    this.mMotionLayout.mLastVelocity = BitmapDescriptorFactory.HUE_RED;
+                    this.mMotionLayout.mLastVelocity = 0.0f;
                 }
                 this.mLastTouchX = motionEvent.getRawX();
                 this.mLastTouchY = motionEvent.getRawY();
@@ -391,16 +390,16 @@ class TouchResponse {
             } else {
                 f2 = (((degrees * 3.0f) * this.mDragScale) / this.mAnchorDpDt[1]) + progress3;
             }
-            if (f2 != BitmapDescriptorFactory.HUE_RED || f2 == 1.0f || (i3 = this.mOnTouchUp) == 3) {
-                if (BitmapDescriptorFactory.HUE_RED < f2 || 1.0f <= f2) {
+            if (f2 != 0.0f || f2 == 1.0f || (i3 = this.mOnTouchUp) == 3) {
+                if (0.0f < f2 || 1.0f <= f2) {
                     this.mMotionLayout.setState(MotionLayout.TransitionState.FINISHED);
                 }
                 return;
             }
             float fAbs = (degrees * this.mDragScale) / this.mAnchorDpDt[1];
-            float f3 = ((double) f2) < 0.5d ? BitmapDescriptorFactory.HUE_RED : 1.0f;
+            float f3 = ((double) f2) < 0.5d ? 0.0f : 1.0f;
             if (i3 == 6) {
-                if (progress3 + fAbs < BitmapDescriptorFactory.HUE_RED) {
+                if (progress3 + fAbs < 0.0f) {
                     fAbs = Math.abs(fAbs);
                 }
                 f3 = 1.0f;
@@ -409,10 +408,10 @@ class TouchResponse {
                 if (progress3 + fAbs > 1.0f) {
                     fAbs = -Math.abs(fAbs);
                 }
-                f3 = BitmapDescriptorFactory.HUE_RED;
+                f3 = 0.0f;
             }
             this.mMotionLayout.touchAnimateTo(this.mOnTouchUp, f3, fAbs * 3.0f);
-            if (BitmapDescriptorFactory.HUE_RED >= progress3 || 1.0f <= progress3) {
+            if (0.0f >= progress3 || 1.0f <= progress3) {
                 this.mMotionLayout.setState(MotionLayout.TransitionState.FINISHED);
                 return;
             }
@@ -437,9 +436,9 @@ class TouchResponse {
         } else {
             f2 = progress3;
         }
-        if (f2 != BitmapDescriptorFactory.HUE_RED) {
+        if (f2 != 0.0f) {
         }
-        if (BitmapDescriptorFactory.HUE_RED < f2) {
+        if (0.0f < f2) {
         }
         this.mMotionLayout.setState(MotionLayout.TransitionState.FINISHED);
     }
@@ -476,10 +475,10 @@ class TouchResponse {
             }
             float f2 = this.mTouchDirectionX;
             float[] fArr2 = this.mAnchorDpDt;
-            float fAbs = f2 != BitmapDescriptorFactory.HUE_RED ? xVelocity / fArr2[0] : yVelocity / fArr2[1];
+            float fAbs = f2 != 0.0f ? xVelocity / fArr2[0] : yVelocity / fArr2[1];
             float f3 = !Float.isNaN(fAbs) ? (fAbs / 3.0f) + progress : progress;
-            if (f3 == BitmapDescriptorFactory.HUE_RED || f3 == 1.0f || (i2 = this.mOnTouchUp) == 3) {
-                if (BitmapDescriptorFactory.HUE_RED >= f3 || 1.0f <= f3) {
+            if (f3 == 0.0f || f3 == 1.0f || (i2 = this.mOnTouchUp) == 3) {
+                if (0.0f >= f3 || 1.0f <= f3) {
                     this.mMotionLayout.setState(MotionLayout.TransitionState.FINISHED);
                     return;
                 }
@@ -487,7 +486,7 @@ class TouchResponse {
             }
             float f4 = ((double) f3) < 0.5d ? 0.0f : 1.0f;
             if (i2 == 6) {
-                if (progress + fAbs < BitmapDescriptorFactory.HUE_RED) {
+                if (progress + fAbs < 0.0f) {
                     fAbs = Math.abs(fAbs);
                 }
                 f4 = 1.0f;
@@ -499,7 +498,7 @@ class TouchResponse {
                 f4 = 0.0f;
             }
             this.mMotionLayout.touchAnimateTo(this.mOnTouchUp, f4, fAbs);
-            if (BitmapDescriptorFactory.HUE_RED >= progress || 1.0f <= progress) {
+            if (0.0f >= progress || 1.0f <= progress) {
                 this.mMotionLayout.setState(MotionLayout.TransitionState.FINISHED);
                 return;
             }
@@ -532,12 +531,12 @@ class TouchResponse {
                 fArr5[0] = 0.01f;
                 fArr5[1] = 0.01f;
             }
-            if (this.mTouchDirectionX != BitmapDescriptorFactory.HUE_RED) {
+            if (this.mTouchDirectionX != 0.0f) {
                 f = rawX / this.mAnchorDpDt[0];
             } else {
                 f = rawY / this.mAnchorDpDt[1];
             }
-            float fMax = Math.max(Math.min(progress2 + f, 1.0f), BitmapDescriptorFactory.HUE_RED);
+            float fMax = Math.max(Math.min(progress2 + f, 1.0f), 0.0f);
             if (this.mOnTouchUp == 6) {
                 fMax = Math.max(fMax, 0.01f);
             }
@@ -546,14 +545,14 @@ class TouchResponse {
             }
             float progress3 = this.mMotionLayout.getProgress();
             if (fMax != progress3) {
-                if (progress3 == BitmapDescriptorFactory.HUE_RED || progress3 == 1.0f) {
-                    this.mMotionLayout.endTrigger(progress3 == BitmapDescriptorFactory.HUE_RED);
+                if (progress3 == 0.0f || progress3 == 1.0f) {
+                    this.mMotionLayout.endTrigger(progress3 == 0.0f);
                 }
                 this.mMotionLayout.setProgress(fMax);
                 motionTracker.computeCurrentVelocity(1000);
-                this.mMotionLayout.mLastVelocity = this.mTouchDirectionX != BitmapDescriptorFactory.HUE_RED ? motionTracker.getXVelocity() / this.mAnchorDpDt[0] : motionTracker.getYVelocity() / this.mAnchorDpDt[1];
+                this.mMotionLayout.mLastVelocity = this.mTouchDirectionX != 0.0f ? motionTracker.getXVelocity() / this.mAnchorDpDt[0] : motionTracker.getYVelocity() / this.mAnchorDpDt[1];
             } else {
-                this.mMotionLayout.mLastVelocity = BitmapDescriptorFactory.HUE_RED;
+                this.mMotionLayout.mLastVelocity = 0.0f;
             }
             this.mLastTouchX = motionEvent.getRawX();
             this.mLastTouchY = motionEvent.getRawY();
@@ -568,15 +567,15 @@ class TouchResponse {
     float getProgressDirection(float f, float f2) {
         this.mMotionLayout.getAnchorDpDt(this.mTouchAnchorId, this.mMotionLayout.getProgress(), this.mTouchAnchorX, this.mTouchAnchorY, this.mAnchorDpDt);
         float f3 = this.mTouchDirectionX;
-        if (f3 != BitmapDescriptorFactory.HUE_RED) {
+        if (f3 != 0.0f) {
             float[] fArr = this.mAnchorDpDt;
-            if (fArr[0] == BitmapDescriptorFactory.HUE_RED) {
+            if (fArr[0] == 0.0f) {
                 fArr[0] = 1.0E-7f;
             }
             return (f * f3) / fArr[0];
         }
         float[] fArr2 = this.mAnchorDpDt;
-        if (fArr2[1] == BitmapDescriptorFactory.HUE_RED) {
+        if (fArr2[1] == 0.0f) {
             fArr2[1] = 1.0E-7f;
         }
         return (f2 * this.mTouchDirectionY) / fArr2[1];
@@ -588,23 +587,15 @@ class TouchResponse {
         this.mMotionLayout.getAnchorDpDt(this.mTouchAnchorId, progress, this.mTouchAnchorX, this.mTouchAnchorY, this.mAnchorDpDt);
         float f3 = this.mTouchDirectionX;
         float[] fArr = this.mAnchorDpDt;
-        float f4 = fArr[0];
-        float f5 = this.mTouchDirectionY;
-        float f6 = fArr[1];
-        float f7 = BitmapDescriptorFactory.HUE_RED;
-        float f8 = f3 != BitmapDescriptorFactory.HUE_RED ? (f * f3) / f4 : (f2 * f5) / f6;
-        if (!Float.isNaN(f8)) {
-            progress += f8 / 3.0f;
+        float f4 = f3 != 0.0f ? (f * f3) / fArr[0] : (f2 * this.mTouchDirectionY) / fArr[1];
+        if (!Float.isNaN(f4)) {
+            progress += f4 / 3.0f;
         }
-        if (progress != BitmapDescriptorFactory.HUE_RED) {
+        if (progress != 0.0f) {
             boolean z = progress != 1.0f;
             int i = this.mOnTouchUp;
             if ((i != 3) && z) {
-                MotionLayout motionLayout = this.mMotionLayout;
-                if (progress >= 0.5d) {
-                    f7 = 1.0f;
-                }
-                motionLayout.touchAnimateTo(i, f7, f8);
+                this.mMotionLayout.touchAnimateTo(i, ((double) progress) >= 0.5d ? 1.0f : 0.0f, f4);
             }
         }
     }
@@ -625,12 +616,12 @@ class TouchResponse {
             fArr2[1] = 0.01f;
         }
         float f5 = this.mTouchDirectionX;
-        if (f5 != BitmapDescriptorFactory.HUE_RED) {
+        if (f5 != 0.0f) {
             f3 = (f * f5) / this.mAnchorDpDt[0];
         } else {
             f3 = (f2 * this.mTouchDirectionY) / this.mAnchorDpDt[1];
         }
-        float fMax = Math.max(Math.min(progress + f3, 1.0f), BitmapDescriptorFactory.HUE_RED);
+        float fMax = Math.max(Math.min(progress + f3, 1.0f), 0.0f);
         if (fMax != this.mMotionLayout.getProgress()) {
             this.mMotionLayout.setProgress(fMax);
         }
@@ -709,7 +700,7 @@ class TouchResponse {
 
     public String toString() {
         if (Float.isNaN(this.mTouchDirectionX)) {
-            return "rotation";
+            return Key.ROTATION;
         }
         return this.mTouchDirectionX + " , " + this.mTouchDirectionY;
     }

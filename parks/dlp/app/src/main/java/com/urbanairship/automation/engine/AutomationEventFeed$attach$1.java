@@ -1,11 +1,10 @@
 package com.urbanairship.automation.engine;
 
-import androidx.camera.video.AudioStats;
-import androidx.exifinterface.media.ExifInterface;
 import com.urbanairship.analytics.AirshipEventFeed;
 import com.urbanairship.automation.EventAutomationTriggerType;
 import java.util.List;
 import kotlin.Metadata;
+import kotlin.NoWhenBranchMatchedException;
 import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
@@ -27,7 +26,7 @@ import kotlinx.coroutines.flow.StateFlow;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final class AutomationEventFeed$attach$1 extends SuspendLambda implements Function2 {
     int label;
     final /* synthetic */ AutomationEventFeed this$0;
@@ -38,21 +37,18 @@ final class AutomationEventFeed$attach$1 extends SuspendLambda implements Functi
         this.this$0 = automationEventFeed;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Continuation create(Object obj, Continuation continuation) {
         return new AutomationEventFeed$attach$1(this.this$0, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
     public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-        return ((AutomationEventFeed$attach$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+        return create(coroutineScope, continuation).invokeSuspend(Unit.INSTANCE);
     }
 
     /* JADX WARN: Code duplicated, block: B:22:0x00c3 A[RETURN] */
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         Flow flowMerge;
-        C50585 c50585;
+        AnonymousClass5 anonymousClass5;
         Object value;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
@@ -61,7 +57,7 @@ final class AutomationEventFeed$attach$1 extends SuspendLambda implements Functi
             if (!this.this$0.hasAttachedBefore) {
                 this.this$0.hasAttachedBefore = true;
                 MutableSharedFlow mutableSharedFlow = this.this$0.stream;
-                AutomationEvent.Event event = new AutomationEvent.Event(EventAutomationTriggerType.APP_INIT, null, AudioStats.AUDIO_AMPLITUDE_NONE, 6, null);
+                AutomationEvent.Event event = new AutomationEvent.Event(EventAutomationTriggerType.APP_INIT, null, 0.0d, 6, null);
                 this.label = 1;
                 if (mutableSharedFlow.emit(event, this) == coroutine_suspended) {
                     return coroutine_suspended;
@@ -70,15 +66,15 @@ final class AutomationEventFeed$attach$1 extends SuspendLambda implements Functi
             final MutableStateFlow mutableStateFlow = this.this$0.appSessionState;
             Flow<List<? extends AutomationEvent.StateChanged>> flow = new Flow<List<? extends AutomationEvent.StateChanged>>() { // from class: com.urbanairship.automation.engine.AutomationEventFeed$attach$1$invokeSuspend$$inlined$map$1
 
-                /* JADX INFO: renamed from: com.urbanairship.automation.engine.AutomationEventFeed$attach$1$invokeSuspend$$inlined$map$1$2 */
-                @Metadata(m1835d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\b"}, m1836d2 = {"<anonymous>", "", ExifInterface.GPS_DIRECTION_TRUE, "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$map$$inlined$unsafeTransform$1$2"}, m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+                /* JADX INFO: renamed from: com.urbanairship.automation.engine.AutomationEventFeed$attach$1$invokeSuspend$$inlined$map$1$2, reason: invalid class name */
+                @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\b"}, d2 = {"<anonymous>", "", "T", "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$map$$inlined$unsafeTransform$1$2"}, k = 3, mv = {1, 9, 0}, xi = 48)
                 @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1\n+ 2 Transform.kt\nkotlinx/coroutines/flow/FlowKt__TransformKt\n+ 3 AutomationEventFeed.kt\ncom/urbanairship/automation/engine/AutomationEventFeed$attach$1\n*L\n1#1,218:1\n50#2:219\n118#3:220\n*E\n"})
-                public static final class C50592<T> implements FlowCollector {
+                public static final class AnonymousClass2<T> implements FlowCollector {
                     final /* synthetic */ FlowCollector $this_unsafeFlow;
 
                     /* JADX INFO: renamed from: com.urbanairship.automation.engine.AutomationEventFeed$attach$1$invokeSuspend$$inlined$map$1$2$1, reason: invalid class name */
-                    @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
-                    @DebugMetadata(m1844c = "com.urbanairship.automation.engine.AutomationEventFeed$attach$1$invokeSuspend$$inlined$map$1$2", m1845f = "AutomationEventFeed.kt", m1846i = {}, m1847l = {219}, m1848m = "emit", m1849n = {}, m1850s = {})
+                    @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
+                    @DebugMetadata(c = "com.urbanairship.automation.engine.AutomationEventFeed$attach$1$invokeSuspend$$inlined$map$1$2", f = "AutomationEventFeed.kt", i = {}, l = {219}, m = "emit", n = {}, s = {})
                     @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1$emit$1\n*L\n1#1,218:1\n*E\n"})
                     public static final class AnonymousClass1 extends ContinuationImpl {
                         int label;
@@ -88,21 +84,19 @@ final class AutomationEventFeed$attach$1 extends SuspendLambda implements Functi
                             super(continuation);
                         }
 
-                        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
                         @Nullable
                         public final Object invokeSuspend(@NotNull Object obj) {
                             this.result = obj;
                             this.label |= Integer.MIN_VALUE;
-                            return C50592.this.emit(null, this);
+                            return AnonymousClass2.this.emit(null, this);
                         }
                     }
 
-                    public C50592(FlowCollector flowCollector) {
+                    public AnonymousClass2(FlowCollector flowCollector) {
                         this.$this_unsafeFlow = flowCollector;
                     }
 
                     /* JADX WARN: Code duplicated, block: B:7:0x0013  */
-                    @Override // kotlinx.coroutines.flow.FlowCollector
                     @Nullable
                     public final Object emit(Object obj, @NotNull Continuation continuation) {
                         AnonymousClass1 anonymousClass1;
@@ -138,25 +132,24 @@ final class AutomationEventFeed$attach$1 extends SuspendLambda implements Functi
                     }
                 }
 
-                @Override // kotlinx.coroutines.flow.Flow
                 @Nullable
-                public Object collect(@NotNull FlowCollector<? super List<? extends AutomationEvent.StateChanged>> flowCollector, @NotNull Continuation continuation) {
-                    Object objCollect = mutableStateFlow.collect(new C50592(flowCollector), continuation);
+                public Object collect(@NotNull FlowCollector flowCollector, @NotNull Continuation continuation) {
+                    Object objCollect = mutableStateFlow.collect(new AnonymousClass2(flowCollector), continuation);
                     return objCollect == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objCollect : Unit.INSTANCE;
                 }
             };
-            final StateFlow<Boolean> foregroundState = this.this$0.activityMonitor.getForegroundState();
+            final StateFlow foregroundState = this.this$0.activityMonitor.getForegroundState();
             Flow<List<? extends AutomationEvent.Event>> flow2 = new Flow<List<? extends AutomationEvent.Event>>() { // from class: com.urbanairship.automation.engine.AutomationEventFeed$attach$1$invokeSuspend$$inlined$map$2
 
-                /* JADX INFO: renamed from: com.urbanairship.automation.engine.AutomationEventFeed$attach$1$invokeSuspend$$inlined$map$2$2 */
-                @Metadata(m1835d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\b"}, m1836d2 = {"<anonymous>", "", ExifInterface.GPS_DIRECTION_TRUE, "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$map$$inlined$unsafeTransform$1$2"}, m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+                /* JADX INFO: renamed from: com.urbanairship.automation.engine.AutomationEventFeed$attach$1$invokeSuspend$$inlined$map$2$2, reason: invalid class name */
+                @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\b"}, d2 = {"<anonymous>", "", "T", "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$map$$inlined$unsafeTransform$1$2"}, k = 3, mv = {1, 9, 0}, xi = 48)
                 @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1\n+ 2 Transform.kt\nkotlinx/coroutines/flow/FlowKt__TransformKt\n+ 3 AutomationEventFeed.kt\ncom/urbanairship/automation/engine/AutomationEventFeed$attach$1\n*L\n1#1,218:1\n50#2:219\n121#3,6:220\n*E\n"})
-                public static final class C50602<T> implements FlowCollector {
+                public static final class AnonymousClass2<T> implements FlowCollector {
                     final /* synthetic */ FlowCollector $this_unsafeFlow;
 
                     /* JADX INFO: renamed from: com.urbanairship.automation.engine.AutomationEventFeed$attach$1$invokeSuspend$$inlined$map$2$2$1, reason: invalid class name */
-                    @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
-                    @DebugMetadata(m1844c = "com.urbanairship.automation.engine.AutomationEventFeed$attach$1$invokeSuspend$$inlined$map$2$2", m1845f = "AutomationEventFeed.kt", m1846i = {}, m1847l = {219}, m1848m = "emit", m1849n = {}, m1850s = {})
+                    @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
+                    @DebugMetadata(c = "com.urbanairship.automation.engine.AutomationEventFeed$attach$1$invokeSuspend$$inlined$map$2$2", f = "AutomationEventFeed.kt", i = {}, l = {219}, m = "emit", n = {}, s = {})
                     @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1$emit$1\n*L\n1#1,218:1\n*E\n"})
                     public static final class AnonymousClass1 extends ContinuationImpl {
                         int label;
@@ -166,21 +159,19 @@ final class AutomationEventFeed$attach$1 extends SuspendLambda implements Functi
                             super(continuation);
                         }
 
-                        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
                         @Nullable
                         public final Object invokeSuspend(@NotNull Object obj) {
                             this.result = obj;
                             this.label |= Integer.MIN_VALUE;
-                            return C50602.this.emit(null, this);
+                            return AnonymousClass2.this.emit(null, this);
                         }
                     }
 
-                    public C50602(FlowCollector flowCollector) {
+                    public AnonymousClass2(FlowCollector flowCollector) {
                         this.$this_unsafeFlow = flowCollector;
                     }
 
                     /* JADX WARN: Code duplicated, block: B:7:0x0017  */
-                    @Override // kotlinx.coroutines.flow.FlowCollector
                     @Nullable
                     public final Object emit(Object obj, @NotNull Continuation continuation) {
                         AnonymousClass1 anonymousClass1;
@@ -203,9 +194,9 @@ final class AutomationEventFeed$attach$1 extends SuspendLambda implements Functi
                             ResultKt.throwOnFailure(obj2);
                             FlowCollector flowCollector = this.$this_unsafeFlow;
                             if (((Boolean) obj).booleanValue()) {
-                                event = new AutomationEvent.Event(EventAutomationTriggerType.FOREGROUND, null, AudioStats.AUDIO_AMPLITUDE_NONE, 6, null);
+                                event = new AutomationEvent.Event(EventAutomationTriggerType.FOREGROUND, null, 0.0d, 6, null);
                             } else {
-                                event = new AutomationEvent.Event(EventAutomationTriggerType.BACKGROUND, null, AudioStats.AUDIO_AMPLITUDE_NONE, 6, null);
+                                event = new AutomationEvent.Event(EventAutomationTriggerType.BACKGROUND, null, 0.0d, 6, null);
                             }
                             List listListOf = CollectionsKt.listOf(event);
                             anonymousClass1.label = 1;
@@ -222,25 +213,24 @@ final class AutomationEventFeed$attach$1 extends SuspendLambda implements Functi
                     }
                 }
 
-                @Override // kotlinx.coroutines.flow.Flow
                 @Nullable
-                public Object collect(@NotNull FlowCollector<? super List<? extends AutomationEvent.Event>> flowCollector, @NotNull Continuation continuation) {
-                    Object objCollect = foregroundState.collect(new C50602(flowCollector), continuation);
+                public Object collect(@NotNull FlowCollector flowCollector, @NotNull Continuation continuation) {
+                    Object objCollect = foregroundState.collect(new AnonymousClass2(flowCollector), continuation);
                     return objCollect == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objCollect : Unit.INSTANCE;
                 }
             };
-            final SharedFlow<AirshipEventFeed.Event> events = this.this$0.eventFeed.getEvents();
-            flowMerge = FlowKt.merge(flow, flow2, new Flow<List<? extends AutomationEvent.Event>>() { // from class: com.urbanairship.automation.engine.AutomationEventFeed$attach$1$invokeSuspend$$inlined$map$3
+            final SharedFlow events = this.this$0.eventFeed.getEvents();
+            flowMerge = FlowKt.merge(new Flow[]{flow, flow2, new Flow<List<? extends AutomationEvent.Event>>() { // from class: com.urbanairship.automation.engine.AutomationEventFeed$attach$1$invokeSuspend$$inlined$map$3
 
-                /* JADX INFO: renamed from: com.urbanairship.automation.engine.AutomationEventFeed$attach$1$invokeSuspend$$inlined$map$3$2 */
-                @Metadata(m1835d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\b"}, m1836d2 = {"<anonymous>", "", ExifInterface.GPS_DIRECTION_TRUE, "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$map$$inlined$unsafeTransform$1$2"}, m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+                /* JADX INFO: renamed from: com.urbanairship.automation.engine.AutomationEventFeed$attach$1$invokeSuspend$$inlined$map$3$2, reason: invalid class name */
+                @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\b"}, d2 = {"<anonymous>", "", "T", "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$map$$inlined$unsafeTransform$1$2"}, k = 3, mv = {1, 9, 0}, xi = 48)
                 @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1\n+ 2 Transform.kt\nkotlinx/coroutines/flow/FlowKt__TransformKt\n+ 3 AutomationEventFeed.kt\ncom/urbanairship/automation/engine/AutomationEventFeed$attach$1\n*L\n1#1,218:1\n50#2:219\n130#3:220\n*E\n"})
-                public static final class C50612<T> implements FlowCollector {
+                public static final class AnonymousClass2<T> implements FlowCollector {
                     final /* synthetic */ FlowCollector $this_unsafeFlow;
 
                     /* JADX INFO: renamed from: com.urbanairship.automation.engine.AutomationEventFeed$attach$1$invokeSuspend$$inlined$map$3$2$1, reason: invalid class name */
-                    @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
-                    @DebugMetadata(m1844c = "com.urbanairship.automation.engine.AutomationEventFeed$attach$1$invokeSuspend$$inlined$map$3$2", m1845f = "AutomationEventFeed.kt", m1846i = {}, m1847l = {219}, m1848m = "emit", m1849n = {}, m1850s = {})
+                    @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
+                    @DebugMetadata(c = "com.urbanairship.automation.engine.AutomationEventFeed$attach$1$invokeSuspend$$inlined$map$3$2", f = "AutomationEventFeed.kt", i = {}, l = {219}, m = "emit", n = {}, s = {})
                     @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1$emit$1\n*L\n1#1,218:1\n*E\n"})
                     public static final class AnonymousClass1 extends ContinuationImpl {
                         int label;
@@ -250,23 +240,22 @@ final class AutomationEventFeed$attach$1 extends SuspendLambda implements Functi
                             super(continuation);
                         }
 
-                        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
                         @Nullable
                         public final Object invokeSuspend(@NotNull Object obj) {
                             this.result = obj;
                             this.label |= Integer.MIN_VALUE;
-                            return C50612.this.emit(null, this);
+                            return AnonymousClass2.this.emit(null, this);
                         }
                     }
 
-                    public C50612(FlowCollector flowCollector) {
+                    public AnonymousClass2(FlowCollector flowCollector) {
                         this.$this_unsafeFlow = flowCollector;
                     }
 
+                    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
                     /* JADX WARN: Code duplicated, block: B:7:0x0013  */
-                    @Override // kotlinx.coroutines.flow.FlowCollector
                     @Nullable
-                    public final Object emit(Object obj, @NotNull Continuation continuation) {
+                    public final Object emit(Object obj, @NotNull Continuation continuation) throws NoWhenBranchMatchedException {
                         AnonymousClass1 anonymousClass1;
                         if (continuation instanceof AnonymousClass1) {
                             anonymousClass1 = (AnonymousClass1) continuation;
@@ -300,16 +289,15 @@ final class AutomationEventFeed$attach$1 extends SuspendLambda implements Functi
                     }
                 }
 
-                @Override // kotlinx.coroutines.flow.Flow
                 @Nullable
-                public Object collect(@NotNull FlowCollector<? super List<? extends AutomationEvent.Event>> flowCollector, @NotNull Continuation continuation) {
-                    Object objCollect = events.collect(new C50612(flowCollector), continuation);
+                public Object collect(@NotNull FlowCollector flowCollector, @NotNull Continuation continuation) {
+                    Object objCollect = events.collect(new AnonymousClass2(flowCollector), continuation);
                     return objCollect == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objCollect : Unit.INSTANCE;
                 }
-            });
-            c50585 = new C50585(this.this$0);
+            }});
+            anonymousClass5 = new AnonymousClass5(this.this$0);
             this.label = 2;
-            if (flowMerge.collect(c50585, this) == coroutine_suspended) {
+            if (flowMerge.collect(anonymousClass5, this) == coroutine_suspended) {
                 return coroutine_suspended;
             }
             return Unit.INSTANCE;
@@ -333,15 +321,15 @@ final class AutomationEventFeed$attach$1 extends SuspendLambda implements Functi
         final Flow mutableStateFlow3 = this.this$0.appSessionState;
         Flow<List<? extends AutomationEvent.StateChanged>> flow3 = new Flow<List<? extends AutomationEvent.StateChanged>>() { // from class: com.urbanairship.automation.engine.AutomationEventFeed$attach$1$invokeSuspend$$inlined$map$1
 
-            /* JADX INFO: renamed from: com.urbanairship.automation.engine.AutomationEventFeed$attach$1$invokeSuspend$$inlined$map$1$2 */
-            @Metadata(m1835d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\b"}, m1836d2 = {"<anonymous>", "", ExifInterface.GPS_DIRECTION_TRUE, "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$map$$inlined$unsafeTransform$1$2"}, m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+            /* JADX INFO: renamed from: com.urbanairship.automation.engine.AutomationEventFeed$attach$1$invokeSuspend$$inlined$map$1$2, reason: invalid class name */
+            @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\b"}, d2 = {"<anonymous>", "", "T", "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$map$$inlined$unsafeTransform$1$2"}, k = 3, mv = {1, 9, 0}, xi = 48)
             @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1\n+ 2 Transform.kt\nkotlinx/coroutines/flow/FlowKt__TransformKt\n+ 3 AutomationEventFeed.kt\ncom/urbanairship/automation/engine/AutomationEventFeed$attach$1\n*L\n1#1,218:1\n50#2:219\n118#3:220\n*E\n"})
-            public static final class C50592<T> implements FlowCollector {
+            public static final class AnonymousClass2<T> implements FlowCollector {
                 final /* synthetic */ FlowCollector $this_unsafeFlow;
 
                 /* JADX INFO: renamed from: com.urbanairship.automation.engine.AutomationEventFeed$attach$1$invokeSuspend$$inlined$map$1$2$1, reason: invalid class name */
-                @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
-                @DebugMetadata(m1844c = "com.urbanairship.automation.engine.AutomationEventFeed$attach$1$invokeSuspend$$inlined$map$1$2", m1845f = "AutomationEventFeed.kt", m1846i = {}, m1847l = {219}, m1848m = "emit", m1849n = {}, m1850s = {})
+                @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
+                @DebugMetadata(c = "com.urbanairship.automation.engine.AutomationEventFeed$attach$1$invokeSuspend$$inlined$map$1$2", f = "AutomationEventFeed.kt", i = {}, l = {219}, m = "emit", n = {}, s = {})
                 @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1$emit$1\n*L\n1#1,218:1\n*E\n"})
                 public static final class AnonymousClass1 extends ContinuationImpl {
                     int label;
@@ -351,21 +339,19 @@ final class AutomationEventFeed$attach$1 extends SuspendLambda implements Functi
                         super(continuation);
                     }
 
-                    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
                     @Nullable
                     public final Object invokeSuspend(@NotNull Object obj) {
                         this.result = obj;
                         this.label |= Integer.MIN_VALUE;
-                        return C50592.this.emit(null, this);
+                        return AnonymousClass2.this.emit(null, this);
                     }
                 }
 
-                public C50592(FlowCollector flowCollector) {
+                public AnonymousClass2(FlowCollector flowCollector) {
                     this.$this_unsafeFlow = flowCollector;
                 }
 
                 /* JADX WARN: Code duplicated, block: B:7:0x0013  */
-                @Override // kotlinx.coroutines.flow.FlowCollector
                 @Nullable
                 public final Object emit(Object obj, @NotNull Continuation continuation) {
                     AnonymousClass1 anonymousClass1;
@@ -401,25 +387,24 @@ final class AutomationEventFeed$attach$1 extends SuspendLambda implements Functi
                 }
             }
 
-            @Override // kotlinx.coroutines.flow.Flow
             @Nullable
-            public Object collect(@NotNull FlowCollector<? super List<? extends AutomationEvent.StateChanged>> flowCollector, @NotNull Continuation continuation) {
-                Object objCollect = mutableStateFlow3.collect(new C50592(flowCollector), continuation);
+            public Object collect(@NotNull FlowCollector flowCollector, @NotNull Continuation continuation) {
+                Object objCollect = mutableStateFlow3.collect(new AnonymousClass2(flowCollector), continuation);
                 return objCollect == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objCollect : Unit.INSTANCE;
             }
         };
         final Flow foregroundState2 = this.this$0.activityMonitor.getForegroundState();
         Flow<List<? extends AutomationEvent.Event>> flow4 = new Flow<List<? extends AutomationEvent.Event>>() { // from class: com.urbanairship.automation.engine.AutomationEventFeed$attach$1$invokeSuspend$$inlined$map$2
 
-            /* JADX INFO: renamed from: com.urbanairship.automation.engine.AutomationEventFeed$attach$1$invokeSuspend$$inlined$map$2$2 */
-            @Metadata(m1835d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\b"}, m1836d2 = {"<anonymous>", "", ExifInterface.GPS_DIRECTION_TRUE, "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$map$$inlined$unsafeTransform$1$2"}, m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+            /* JADX INFO: renamed from: com.urbanairship.automation.engine.AutomationEventFeed$attach$1$invokeSuspend$$inlined$map$2$2, reason: invalid class name */
+            @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\b"}, d2 = {"<anonymous>", "", "T", "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$map$$inlined$unsafeTransform$1$2"}, k = 3, mv = {1, 9, 0}, xi = 48)
             @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1\n+ 2 Transform.kt\nkotlinx/coroutines/flow/FlowKt__TransformKt\n+ 3 AutomationEventFeed.kt\ncom/urbanairship/automation/engine/AutomationEventFeed$attach$1\n*L\n1#1,218:1\n50#2:219\n121#3,6:220\n*E\n"})
-            public static final class C50602<T> implements FlowCollector {
+            public static final class AnonymousClass2<T> implements FlowCollector {
                 final /* synthetic */ FlowCollector $this_unsafeFlow;
 
                 /* JADX INFO: renamed from: com.urbanairship.automation.engine.AutomationEventFeed$attach$1$invokeSuspend$$inlined$map$2$2$1, reason: invalid class name */
-                @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
-                @DebugMetadata(m1844c = "com.urbanairship.automation.engine.AutomationEventFeed$attach$1$invokeSuspend$$inlined$map$2$2", m1845f = "AutomationEventFeed.kt", m1846i = {}, m1847l = {219}, m1848m = "emit", m1849n = {}, m1850s = {})
+                @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
+                @DebugMetadata(c = "com.urbanairship.automation.engine.AutomationEventFeed$attach$1$invokeSuspend$$inlined$map$2$2", f = "AutomationEventFeed.kt", i = {}, l = {219}, m = "emit", n = {}, s = {})
                 @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1$emit$1\n*L\n1#1,218:1\n*E\n"})
                 public static final class AnonymousClass1 extends ContinuationImpl {
                     int label;
@@ -429,21 +414,19 @@ final class AutomationEventFeed$attach$1 extends SuspendLambda implements Functi
                         super(continuation);
                     }
 
-                    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
                     @Nullable
                     public final Object invokeSuspend(@NotNull Object obj) {
                         this.result = obj;
                         this.label |= Integer.MIN_VALUE;
-                        return C50602.this.emit(null, this);
+                        return AnonymousClass2.this.emit(null, this);
                     }
                 }
 
-                public C50602(FlowCollector flowCollector) {
+                public AnonymousClass2(FlowCollector flowCollector) {
                     this.$this_unsafeFlow = flowCollector;
                 }
 
                 /* JADX WARN: Code duplicated, block: B:7:0x0017  */
-                @Override // kotlinx.coroutines.flow.FlowCollector
                 @Nullable
                 public final Object emit(Object obj, @NotNull Continuation continuation) {
                     AnonymousClass1 anonymousClass1;
@@ -466,9 +449,9 @@ final class AutomationEventFeed$attach$1 extends SuspendLambda implements Functi
                         ResultKt.throwOnFailure(obj2);
                         FlowCollector flowCollector = this.$this_unsafeFlow;
                         if (((Boolean) obj).booleanValue()) {
-                            event = new AutomationEvent.Event(EventAutomationTriggerType.FOREGROUND, null, AudioStats.AUDIO_AMPLITUDE_NONE, 6, null);
+                            event = new AutomationEvent.Event(EventAutomationTriggerType.FOREGROUND, null, 0.0d, 6, null);
                         } else {
-                            event = new AutomationEvent.Event(EventAutomationTriggerType.BACKGROUND, null, AudioStats.AUDIO_AMPLITUDE_NONE, 6, null);
+                            event = new AutomationEvent.Event(EventAutomationTriggerType.BACKGROUND, null, 0.0d, 6, null);
                         }
                         List listListOf = CollectionsKt.listOf(event);
                         anonymousClass1.label = 1;
@@ -485,25 +468,24 @@ final class AutomationEventFeed$attach$1 extends SuspendLambda implements Functi
                 }
             }
 
-            @Override // kotlinx.coroutines.flow.Flow
             @Nullable
-            public Object collect(@NotNull FlowCollector<? super List<? extends AutomationEvent.Event>> flowCollector, @NotNull Continuation continuation) {
-                Object objCollect = foregroundState2.collect(new C50602(flowCollector), continuation);
+            public Object collect(@NotNull FlowCollector flowCollector, @NotNull Continuation continuation) {
+                Object objCollect = foregroundState2.collect(new AnonymousClass2(flowCollector), continuation);
                 return objCollect == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objCollect : Unit.INSTANCE;
             }
         };
         final Flow events2 = this.this$0.eventFeed.getEvents();
-        flowMerge = FlowKt.merge(flow3, flow4, new Flow<List<? extends AutomationEvent.Event>>() { // from class: com.urbanairship.automation.engine.AutomationEventFeed$attach$1$invokeSuspend$$inlined$map$3
+        flowMerge = FlowKt.merge(new Flow[]{flow3, flow4, new Flow<List<? extends AutomationEvent.Event>>() { // from class: com.urbanairship.automation.engine.AutomationEventFeed$attach$1$invokeSuspend$$inlined$map$3
 
-            /* JADX INFO: renamed from: com.urbanairship.automation.engine.AutomationEventFeed$attach$1$invokeSuspend$$inlined$map$3$2 */
-            @Metadata(m1835d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\b"}, m1836d2 = {"<anonymous>", "", ExifInterface.GPS_DIRECTION_TRUE, "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$map$$inlined$unsafeTransform$1$2"}, m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+            /* JADX INFO: renamed from: com.urbanairship.automation.engine.AutomationEventFeed$attach$1$invokeSuspend$$inlined$map$3$2, reason: invalid class name */
+            @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\b"}, d2 = {"<anonymous>", "", "T", "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$map$$inlined$unsafeTransform$1$2"}, k = 3, mv = {1, 9, 0}, xi = 48)
             @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1\n+ 2 Transform.kt\nkotlinx/coroutines/flow/FlowKt__TransformKt\n+ 3 AutomationEventFeed.kt\ncom/urbanairship/automation/engine/AutomationEventFeed$attach$1\n*L\n1#1,218:1\n50#2:219\n130#3:220\n*E\n"})
-            public static final class C50612<T> implements FlowCollector {
+            public static final class AnonymousClass2<T> implements FlowCollector {
                 final /* synthetic */ FlowCollector $this_unsafeFlow;
 
                 /* JADX INFO: renamed from: com.urbanairship.automation.engine.AutomationEventFeed$attach$1$invokeSuspend$$inlined$map$3$2$1, reason: invalid class name */
-                @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
-                @DebugMetadata(m1844c = "com.urbanairship.automation.engine.AutomationEventFeed$attach$1$invokeSuspend$$inlined$map$3$2", m1845f = "AutomationEventFeed.kt", m1846i = {}, m1847l = {219}, m1848m = "emit", m1849n = {}, m1850s = {})
+                @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
+                @DebugMetadata(c = "com.urbanairship.automation.engine.AutomationEventFeed$attach$1$invokeSuspend$$inlined$map$3$2", f = "AutomationEventFeed.kt", i = {}, l = {219}, m = "emit", n = {}, s = {})
                 @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1$emit$1\n*L\n1#1,218:1\n*E\n"})
                 public static final class AnonymousClass1 extends ContinuationImpl {
                     int label;
@@ -513,23 +495,22 @@ final class AutomationEventFeed$attach$1 extends SuspendLambda implements Functi
                         super(continuation);
                     }
 
-                    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
                     @Nullable
                     public final Object invokeSuspend(@NotNull Object obj) {
                         this.result = obj;
                         this.label |= Integer.MIN_VALUE;
-                        return C50612.this.emit(null, this);
+                        return AnonymousClass2.this.emit(null, this);
                     }
                 }
 
-                public C50612(FlowCollector flowCollector) {
+                public AnonymousClass2(FlowCollector flowCollector) {
                     this.$this_unsafeFlow = flowCollector;
                 }
 
+                /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
                 /* JADX WARN: Code duplicated, block: B:7:0x0013  */
-                @Override // kotlinx.coroutines.flow.FlowCollector
                 @Nullable
-                public final Object emit(Object obj, @NotNull Continuation continuation) {
+                public final Object emit(Object obj, @NotNull Continuation continuation) throws NoWhenBranchMatchedException {
                     AnonymousClass1 anonymousClass1;
                     if (continuation instanceof AnonymousClass1) {
                         anonymousClass1 = (AnonymousClass1) continuation;
@@ -563,27 +544,26 @@ final class AutomationEventFeed$attach$1 extends SuspendLambda implements Functi
                 }
             }
 
-            @Override // kotlinx.coroutines.flow.Flow
             @Nullable
-            public Object collect(@NotNull FlowCollector<? super List<? extends AutomationEvent.Event>> flowCollector, @NotNull Continuation continuation) {
-                Object objCollect = events2.collect(new C50612(flowCollector), continuation);
+            public Object collect(@NotNull FlowCollector flowCollector, @NotNull Continuation continuation) {
+                Object objCollect = events2.collect(new AnonymousClass2(flowCollector), continuation);
                 return objCollect == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objCollect : Unit.INSTANCE;
             }
-        });
-        c50585 = new C50585(this.this$0);
+        }});
+        anonymousClass5 = new AnonymousClass5(this.this$0);
         this.label = 2;
-        if (flowMerge.collect(c50585, this) == coroutine_suspended) {
+        if (flowMerge.collect(anonymousClass5, this) == coroutine_suspended) {
             return coroutine_suspended;
         }
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.automation.engine.AutomationEventFeed$attach$1$5 */
-    static final class C50585 implements FlowCollector {
+    /* JADX INFO: renamed from: com.urbanairship.automation.engine.AutomationEventFeed$attach$1$5, reason: invalid class name */
+    static final class AnonymousClass5 implements FlowCollector {
         final /* synthetic */ AutomationEventFeed this$0;
 
         /* JADX INFO: renamed from: com.urbanairship.automation.engine.AutomationEventFeed$attach$1$5$WhenMappings */
-        @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
         public /* synthetic */ class WhenMappings {
             public static final /* synthetic */ int[] $EnumSwitchMapping$0;
 
@@ -601,7 +581,7 @@ final class AutomationEventFeed$attach$1 extends SuspendLambda implements Functi
             }
         }
 
-        C50585(AutomationEventFeed automationEventFeed) {
+        AnonymousClass5(AutomationEventFeed automationEventFeed) {
             this.this$0 = automationEventFeed;
         }
 
@@ -619,7 +599,6 @@ final class AutomationEventFeed$attach$1 extends SuspendLambda implements Functi
             	at jadx.core.utils.ErrorsCounter.error(ErrorsCounter.java:31)
             	at jadx.core.dex.attributes.nodes.NotificationAttrNode.addError(NotificationAttrNode.java:19)
             */
-        @Override // kotlinx.coroutines.flow.FlowCollector
         public final java.lang.Object emit(java.util.List r9, kotlin.coroutines.Continuation r10) {
             /*
                 r8 = this;
@@ -681,7 +660,7 @@ final class AutomationEventFeed$attach$1 extends SuspendLambda implements Functi
                 if (r10 == 0) goto L49
                 com.urbanairship.automation.engine.AutomationEvent$Event r8 = (com.urbanairship.automation.engine.AutomationEvent.Event) r8
                 com.urbanairship.automation.EventAutomationTriggerType r8 = r8.getTriggerType()
-                int[] r10 = com.urbanairship.automation.engine.AutomationEventFeed$attach$1.C50585.WhenMappings.$EnumSwitchMapping$0
+                int[] r10 = com.urbanairship.automation.engine.AutomationEventFeed$attach$1.AnonymousClass5.WhenMappings.$EnumSwitchMapping$0
                 int r8 = r8.ordinal()
                 r8 = r10[r8]
                 r10 = 2
@@ -715,7 +694,7 @@ final class AutomationEventFeed$attach$1 extends SuspendLambda implements Functi
                 kotlin.Unit r8 = kotlin.Unit.INSTANCE
                 return r8
             */
-            throw new UnsupportedOperationException("Method not decompiled: com.urbanairship.automation.engine.AutomationEventFeed$attach$1.C50585.emit(java.util.List, kotlin.coroutines.Continuation):java.lang.Object");
+            throw new UnsupportedOperationException("Method not decompiled: com.urbanairship.automation.engine.AutomationEventFeed$attach$1.AnonymousClass5.emit(java.util.List, kotlin.coroutines.Continuation):java.lang.Object");
         }
     }
 }

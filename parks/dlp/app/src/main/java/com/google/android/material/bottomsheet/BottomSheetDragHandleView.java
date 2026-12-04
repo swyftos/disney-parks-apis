@@ -3,7 +3,6 @@ package com.google.android.material.bottomsheet;
 import android.content.Context;
 import android.util.AttributeSet;
 import android.view.View;
-import android.view.ViewGroup;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityManager;
 import androidx.annotation.NonNull;
@@ -17,7 +16,7 @@ import androidx.core.view.accessibility.AccessibilityViewCommand;
 import com.google.android.material.R;
 import com.google.android.material.theme.overlay.MaterialThemeOverlay;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class BottomSheetDragHandleView extends AppCompatImageView implements AccessibilityManager.AccessibilityStateChangeListener {
     private static final int DEF_STYLE_RES = R.style.Widget_Material3_BottomSheet_DragHandle;
     private final AccessibilityManager accessibilityManager;
@@ -38,6 +37,7 @@ public class BottomSheetDragHandleView extends AppCompatImageView implements Acc
         this(context, attributeSet, R.attr.bottomSheetDragHandleStyle);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public BottomSheetDragHandleView(@NonNull Context context, @Nullable AttributeSet attributeSet, int i) {
         super(MaterialThemeOverlay.wrap(context, attributeSet, i, DEF_STYLE_RES), attributeSet, i);
         this.clickToExpandActionLabel = getResources().getString(R.string.bottomsheet_action_expand);
@@ -56,7 +56,6 @@ public class BottomSheetDragHandleView extends AppCompatImageView implements Acc
         this.accessibilityManager = (AccessibilityManager) getContext().getSystemService("accessibility");
         updateInteractableState();
         ViewCompat.setAccessibilityDelegate(this, new AccessibilityDelegateCompat() { // from class: com.google.android.material.bottomsheet.BottomSheetDragHandleView.2
-            @Override // androidx.core.view.AccessibilityDelegateCompat
             public void onPopulateAccessibilityEvent(View view, AccessibilityEvent accessibilityEvent) {
                 super.onPopulateAccessibilityEvent(view, accessibilityEvent);
                 if (accessibilityEvent.getEventType() == 1) {
@@ -66,9 +65,9 @@ public class BottomSheetDragHandleView extends AppCompatImageView implements Acc
         });
     }
 
-    @Override // android.widget.ImageView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onAttachedToWindow() {
-        super.onAttachedToWindow();
+        super/*android.view.View*/.onAttachedToWindow();
         setBottomSheetBehavior(findParentBottomSheetBehavior());
         AccessibilityManager accessibilityManager = this.accessibilityManager;
         if (accessibilityManager != null) {
@@ -77,14 +76,14 @@ public class BottomSheetDragHandleView extends AppCompatImageView implements Acc
         }
     }
 
-    @Override // android.widget.ImageView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onDetachedFromWindow() {
         AccessibilityManager accessibilityManager = this.accessibilityManager;
         if (accessibilityManager != null) {
             accessibilityManager.removeAccessibilityStateChangeListener(this);
         }
         setBottomSheetBehavior(null);
-        super.onDetachedFromWindow();
+        super/*android.view.View*/.onDetachedFromWindow();
     }
 
     @Override // android.view.accessibility.AccessibilityManager.AccessibilityStateChangeListener
@@ -93,6 +92,7 @@ public class BottomSheetDragHandleView extends AppCompatImageView implements Acc
         updateInteractableState();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void setBottomSheetBehavior(@Nullable BottomSheetBehavior<?> bottomSheetBehavior) {
         BottomSheetBehavior bottomSheetBehavior2 = this.bottomSheetBehavior;
         if (bottomSheetBehavior2 != null) {
@@ -109,6 +109,7 @@ public class BottomSheetDragHandleView extends AppCompatImageView implements Acc
     }
 
     /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Multi-variable type inference failed */
     public void onBottomSheetStateChanged(int i) {
         if (i == 4) {
             this.clickToExpand = true;
@@ -116,7 +117,6 @@ public class BottomSheetDragHandleView extends AppCompatImageView implements Acc
             this.clickToExpand = false;
         }
         ViewCompat.replaceAccessibilityAction(this, AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_CLICK, this.clickToExpand ? this.clickToExpandActionLabel : this.clickToCollapseActionLabel, new AccessibilityViewCommand() { // from class: com.google.android.material.bottomsheet.BottomSheetDragHandleView$$ExternalSyntheticLambda0
-            @Override // androidx.core.view.accessibility.AccessibilityViewCommand
             public final boolean perform(View view, AccessibilityViewCommand.CommandArguments commandArguments) {
                 return this.f$0.lambda$onBottomSheetStateChanged$0(view, commandArguments);
             }
@@ -128,6 +128,7 @@ public class BottomSheetDragHandleView extends AppCompatImageView implements Acc
         return expandOrCollapseBottomSheetIfPossible();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void updateInteractableState() {
         this.interactable = this.accessibilityServiceEnabled && this.bottomSheetBehavior != null;
         ViewCompat.setImportantForAccessibility(this, this.bottomSheetBehavior == null ? 2 : 1);
@@ -182,9 +183,9 @@ public class BottomSheetDragHandleView extends AppCompatImageView implements Acc
             if (this == 0) {
                 return null;
             }
-            ViewGroup.LayoutParams layoutParams = this.getLayoutParams();
+            CoordinatorLayout.LayoutParams layoutParams = this.getLayoutParams();
             if (layoutParams instanceof CoordinatorLayout.LayoutParams) {
-                CoordinatorLayout.Behavior behavior = ((CoordinatorLayout.LayoutParams) layoutParams).getBehavior();
+                CoordinatorLayout.Behavior behavior = layoutParams.getBehavior();
                 if (behavior instanceof BottomSheetBehavior) {
                     return (BottomSheetBehavior) behavior;
                 }

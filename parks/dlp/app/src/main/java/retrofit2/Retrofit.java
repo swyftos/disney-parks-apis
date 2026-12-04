@@ -21,7 +21,7 @@ import okhttp3.OkHttpClient;
 import okhttp3.RequestBody;
 import okhttp3.ResponseBody;
 
-/* JADX INFO: loaded from: classes7.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class Retrofit {
     final HttpUrl baseUrl;
     final List callAdapterFactories;
@@ -298,7 +298,7 @@ public final class Retrofit {
 
         public Builder client(OkHttpClient okHttpClient) {
             Objects.requireNonNull(okHttpClient, "client == null");
-            return callFactory(okHttpClient);
+            return callFactory((okhttp3.Call.Factory) okHttpClient);
         }
 
         public Builder callFactory(okhttp3.Call.Factory factory) {
@@ -319,7 +319,7 @@ public final class Retrofit {
 
         public Builder baseUrl(HttpUrl httpUrl) {
             Objects.requireNonNull(httpUrl, "baseUrl == null");
-            List<String> listPathSegments = httpUrl.pathSegments();
+            List listPathSegments = httpUrl.pathSegments();
             if (!"".equals(listPathSegments.get(listPathSegments.size() - 1))) {
                 throw new IllegalArgumentException("baseUrl must end in /: " + httpUrl);
             }
@@ -364,11 +364,11 @@ public final class Retrofit {
             if (this.baseUrl == null) {
                 throw new IllegalStateException("Base URL required.");
             }
-            okhttp3.Call.Factory okHttpClient = this.callFactory;
+            OkHttpClient okHttpClient = this.callFactory;
             if (okHttpClient == null) {
                 okHttpClient = new OkHttpClient();
             }
-            okhttp3.Call.Factory factory = okHttpClient;
+            OkHttpClient okHttpClient2 = okHttpClient;
             Executor executorDefaultCallbackExecutor = this.callbackExecutor;
             if (executorDefaultCallbackExecutor == null) {
                 executorDefaultCallbackExecutor = this.platform.defaultCallbackExecutor();
@@ -380,7 +380,7 @@ public final class Retrofit {
             arrayList2.add(new BuiltInConverters());
             arrayList2.addAll(this.converterFactories);
             arrayList2.addAll(this.platform.defaultConverterFactories());
-            return new Retrofit(factory, this.baseUrl, Collections.unmodifiableList(arrayList2), Collections.unmodifiableList(arrayList), executor, this.validateEagerly);
+            return new Retrofit(okHttpClient2, this.baseUrl, Collections.unmodifiableList(arrayList2), Collections.unmodifiableList(arrayList), executor, this.validateEagerly);
         }
     }
 }

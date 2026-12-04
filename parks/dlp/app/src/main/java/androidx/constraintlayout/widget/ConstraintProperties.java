@@ -2,10 +2,8 @@ package androidx.constraintlayout.widget;
 
 import android.view.View;
 import android.view.ViewGroup;
-import com.facebook.react.uimanager.ViewProps;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class ConstraintProperties {
     public static final int BASELINE = 5;
     public static final int BOTTOM = 4;
@@ -37,7 +35,7 @@ public class ConstraintProperties {
         if (i6 < 0) {
             throw new IllegalArgumentException("margin must be > 0");
         }
-        if (f <= BitmapDescriptorFactory.HUE_RED || f > 1.0f) {
+        if (f <= 0.0f || f > 1.0f) {
             throw new IllegalArgumentException("bias must be between 0 and 1 inclusive");
         }
         if (i2 == 1 || i2 == 2) {
@@ -613,19 +611,19 @@ public class ConstraintProperties {
     private String sideToString(int i) {
         switch (i) {
             case 1:
-                return ViewProps.LEFT;
+                return "left";
             case 2:
-                return ViewProps.RIGHT;
+                return "right";
             case 3:
-                return ViewProps.TOP;
+                return "top";
             case 4:
-                return ViewProps.BOTTOM;
+                return "bottom";
             case 5:
                 return "baseline";
             case 6:
-                return ViewProps.START;
+                return "start";
             case 7:
-                return ViewProps.END;
+                return "end";
             default:
                 return "undefined";
         }

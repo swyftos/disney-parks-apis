@@ -81,9 +81,10 @@ import com.amazonaws.services.cognitoidentityprovider.model.VerifySoftwareTokenR
 import com.amazonaws.services.cognitoidentityprovider.model.VerifySoftwareTokenResult;
 import com.amazonaws.services.cognitoidentityprovider.model.VerifyUserAttributeRequest;
 import com.amazonaws.services.cognitoidentityprovider.model.VerifyUserAttributeResult;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
+import com.amazonaws.services.s3.model.InstructionFileId;
 import com.amazonaws.util.Base64;
 import com.amazonaws.util.StringUtils;
+import com.urbanairship.android.framework.proxy.proxies.LiveUpdateRequest;
 import java.math.BigInteger;
 import java.nio.charset.Charset;
 import java.security.MessageDigest;
@@ -102,7 +103,7 @@ import java.util.TimeZone;
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class CognitoUser {
     private final String clientId;
     private final String clientSecret;
@@ -412,7 +413,7 @@ public class CognitoUser {
                     runnable = new Runnable() { // from class: com.amazonaws.mobileconnectors.cognitoidentityprovider.CognitoUser.5.1
                         @Override // java.lang.Runnable
                         public void run() {
-                            RunnableC19775 runnableC19775 = RunnableC19775.this;
+                            AnonymousClass5 anonymousClass5 = AnonymousClass5.this;
                             authenticationHandler.onSuccess(CognitoUser.this.cipSession, null);
                         }
                     };
@@ -420,9 +421,9 @@ public class CognitoUser {
                     runnable = new Runnable() { // from class: com.amazonaws.mobileconnectors.cognitoidentityprovider.CognitoUser.5.2
                         @Override // java.lang.Runnable
                         public void run() {
-                            RunnableC19775 runnableC19775 = RunnableC19775.this;
+                            AnonymousClass5 anonymousClass5 = AnonymousClass5.this;
                             AuthenticationContinuation authenticationContinuation = new AuthenticationContinuation(this, CognitoUser.this.context, true, authenticationHandler);
-                            RunnableC19775 runnableC19776 = RunnableC19775.this;
+                            AnonymousClass5 anonymousClass6 = AnonymousClass5.this;
                             authenticationHandler.getAuthenticationDetails(authenticationContinuation, this.getUserId());
                         }
                     };
@@ -615,16 +616,16 @@ public class CognitoUser {
                                 this.cipSession = cognitoUserSessionRefreshSession;
                                 cacheTokens(cognitoUserSessionRefreshSession);
                                 return this.cipSession;
-                            } catch (UserNotFoundException e) {
+                            } catch (NotAuthorizedException e) {
                                 clearCachedTokens();
-                                throw new CognitoNotAuthorizedException("User does not exist", e);
+                                throw new CognitoNotAuthorizedException("User is not authenticated", e);
                             }
                         } catch (Exception e2) {
                             throw new CognitoInternalErrorException("Failed to authenticate user", e2);
                         }
-                    } catch (NotAuthorizedException e3) {
+                    } catch (UserNotFoundException e3) {
                         clearCachedTokens();
-                        throw new CognitoNotAuthorizedException("User is not authenticated", e3);
+                        throw new CognitoNotAuthorizedException("User does not exist", e3);
                     }
                 }
                 throw new CognitoNotAuthorizedException("User is not authenticated");
@@ -878,17 +879,17 @@ public class CognitoUser {
                     }
                     final String session = associateSoftwareTokenResultAssociateTotpMfaInternalWithTokens.getSession();
                     final HashMap map = new HashMap();
-                    map.put("type", CognitoServiceConstants.CHLG_TYPE_SOFTWARE_TOKEN_MFA);
+                    map.put(LiveUpdateRequest.TYPE, CognitoServiceConstants.CHLG_TYPE_SOFTWARE_TOKEN_MFA);
                     map.put("secretKey", associateSoftwareTokenResultAssociateTotpMfaInternalWithTokens.getSecretCode());
                     if (z) {
                         runnable = new Runnable() { // from class: com.amazonaws.mobileconnectors.cognitoidentityprovider.CognitoUser.13.1
                             @Override // java.lang.Runnable
                             public void run() {
-                                RunnableC194613 runnableC194613 = RunnableC194613.this;
+                                AnonymousClass13 anonymousClass13 = AnonymousClass13.this;
                                 RegisterMfaHandler registerMfaHandler2 = registerMfaHandler;
                                 Context context = CognitoUser.this.context;
                                 String str2 = CognitoUser.this.clientId;
-                                RunnableC194613 runnableC194614 = RunnableC194613.this;
+                                AnonymousClass13 anonymousClass14 = AnonymousClass13.this;
                                 registerMfaHandler2.onVerify(new VerifyMfaContinuation(context, str2, this, registerMfaHandler, map, true, session, true));
                             }
                         };
@@ -896,11 +897,11 @@ public class CognitoUser {
                         runnable = new Runnable() { // from class: com.amazonaws.mobileconnectors.cognitoidentityprovider.CognitoUser.13.2
                             @Override // java.lang.Runnable
                             public void run() {
-                                RunnableC194613 runnableC194613 = RunnableC194613.this;
+                                AnonymousClass13 anonymousClass13 = AnonymousClass13.this;
                                 RegisterMfaHandler registerMfaHandler2 = registerMfaHandler;
                                 Context context = CognitoUser.this.context;
                                 String str2 = CognitoUser.this.clientId;
-                                RunnableC194613 runnableC194614 = RunnableC194613.this;
+                                AnonymousClass13 anonymousClass14 = AnonymousClass13.this;
                                 registerMfaHandler2.onVerify(new VerifyMfaContinuation(context, str2, this, registerMfaHandler, map, false, session, true));
                             }
                         };
@@ -936,7 +937,7 @@ public class CognitoUser {
             boolean z2 = z;
             String session = associateSoftwareTokenResultAssociateTotpMfaInternalWithTokens.getSession();
             HashMap map = new HashMap();
-            map.put("type", CognitoServiceConstants.CHLG_TYPE_SOFTWARE_TOKEN_MFA);
+            map.put(LiveUpdateRequest.TYPE, CognitoServiceConstants.CHLG_TYPE_SOFTWARE_TOKEN_MFA);
             map.put("secretKey", associateSoftwareTokenResultAssociateTotpMfaInternalWithTokens.getSecretCode());
             registerMfaHandler.onVerify(new VerifyMfaContinuation(this.context, this.clientId, this, registerMfaHandler, map, z2, session, false));
         } catch (Exception e) {
@@ -1937,7 +1938,7 @@ public class CognitoUser {
         this.deviceKey = CognitoDeviceHelper.getDeviceKey(str4, this.pool.getUserPoolId(), this.context);
         this.secretHash = CognitoSecretHash.getSecretHash(this.usernameInternal, this.clientId, this.clientSecret);
         BigInteger bigInteger = new BigInteger(str6, 16);
-        if (bigInteger.mod(AuthenticationHelper.f343N).equals(BigInteger.ZERO)) {
+        if (bigInteger.mod(AuthenticationHelper.N).equals(BigInteger.ZERO)) {
             throw new CognitoInternalErrorException("SRP error, B cannot be zero");
         }
         byte[] passwordAuthenticationKey = authenticationHelper.getPasswordAuthenticationKey(str5, str, bigInteger, new BigInteger(str7, 16));
@@ -1983,7 +1984,7 @@ public class CognitoUser {
     public RespondToAuthChallengeRequest deviceSrpAuthRequest(Map<String, String> map, RespondToAuthChallengeResult respondToAuthChallengeResult, String str, String str2, AuthenticationHelper authenticationHelper) {
         this.usernameInternal = respondToAuthChallengeResult.getChallengeParameters().get("USERNAME");
         BigInteger bigInteger = new BigInteger(respondToAuthChallengeResult.getChallengeParameters().get(CognitoServiceConstants.CHLG_PARAM_SRP_B), 16);
-        if (bigInteger.mod(AuthenticationHelper.f343N).equals(BigInteger.ZERO)) {
+        if (bigInteger.mod(AuthenticationHelper.N).equals(BigInteger.ZERO)) {
             throw new CognitoInternalErrorException("SRP error, B cannot be zero");
         }
         byte[] passwordAuthenticationKey = authenticationHelper.getPasswordAuthenticationKey(this.deviceKey, str, bigInteger, new BigInteger(respondToAuthChallengeResult.getChallengeParameters().get(CognitoServiceConstants.CHLG_PARAM_SALT), 16));
@@ -2164,23 +2165,13 @@ public class CognitoUser {
     }
 
     private static class AuthenticationHelper {
-
-        /* JADX INFO: renamed from: GG */
-        private static final BigInteger f341GG;
-
-        /* JADX INFO: renamed from: KK */
-        private static final BigInteger f342KK;
-
-        /* JADX INFO: renamed from: N */
-        private static final BigInteger f343N;
+        private static final BigInteger GG;
+        private static final BigInteger KK;
+        private static final BigInteger N;
         private static final SecureRandom SECURE_RANDOM;
         private static final ThreadLocal THREAD_MESSAGE_DIGEST;
-
-        /* JADX INFO: renamed from: A */
-        private BigInteger f344A;
-
-        /* JADX INFO: renamed from: a */
-        private BigInteger f345a;
+        private BigInteger A;
+        private BigInteger a;
         private String poolName;
 
         public AuthenticationHelper(String str) {
@@ -2188,11 +2179,11 @@ public class CognitoUser {
             BigInteger bigIntegerModPow;
             do {
                 BigInteger bigInteger2 = new BigInteger(1024, SECURE_RANDOM);
-                bigInteger = f343N;
+                bigInteger = N;
                 BigInteger bigIntegerMod = bigInteger2.mod(bigInteger);
-                this.f345a = bigIntegerMod;
-                bigIntegerModPow = f341GG.modPow(bigIntegerMod, bigInteger);
-                this.f344A = bigIntegerModPow;
+                this.a = bigIntegerMod;
+                bigIntegerModPow = GG.modPow(bigIntegerMod, bigInteger);
+                this.A = bigIntegerModPow;
             } while (bigIntegerModPow.mod(bigInteger).equals(BigInteger.ZERO));
             if (str.contains("_")) {
                 this.poolName = str.split("_", 2)[1];
@@ -2202,14 +2193,14 @@ public class CognitoUser {
         }
 
         public BigInteger getA() {
-            return this.f344A;
+            return this.A;
         }
 
         static {
             BigInteger bigInteger = new BigInteger("FFFFFFFFFFFFFFFFC90FDAA22168C234C4C6628B80DC1CD129024E088A67CC74020BBEA63B139B22514A08798E3404DDEF9519B3CD3A431B302B0A6DF25F14374FE1356D6D51C245E485B576625E7EC6F44C42E9A637ED6B0BFF5CB6F406B7EDEE386BFB5A899FA5AE9F24117C4B1FE649286651ECE45B3DC2007CB8A163BF0598DA48361C55D39A69163FA8FD24CF5F83655D23DCA3AD961C62F356208552BB9ED529077096966D670C354E4ABC9804F1746C08CA18217C32905E462E36CE3BE39E772C180E86039B2783A2EC07A28FB5C55DF06F4C52C9DE2BCBF6955817183995497CEA956AE515D2261898FA051015728E5A8AAAC42DAD33170D04507A33A85521ABDF1CBA64ECFB850458DBEF0A8AEA71575D060C7DB3970F85A6E1E4C7ABF5AE8CDB0933D71E8C94E04A25619DCEE3D2261AD2EE6BF12FFA06D98A0864D87602733EC86A64521F2B18177B200CBBE117577A615D6C770988C0BAD946E208E24FA074E5AB3143DB5BFCE0FD108E4B82D120A93AD2CAFFFFFFFFFFFFFFFF", 16);
-            f343N = bigInteger;
+            N = bigInteger;
             BigInteger bigIntegerValueOf = BigInteger.valueOf(2L);
-            f341GG = bigIntegerValueOf;
+            GG = bigIntegerValueOf;
             ThreadLocal<MessageDigest> threadLocal = new ThreadLocal<MessageDigest>() { // from class: com.amazonaws.mobileconnectors.cognitoidentityprovider.CognitoUser.AuthenticationHelper.1
                 /* JADX INFO: Access modifiers changed from: protected */
                 @Override // java.lang.ThreadLocal
@@ -2227,7 +2218,7 @@ public class CognitoUser {
                 MessageDigest messageDigest = threadLocal.get();
                 messageDigest.reset();
                 messageDigest.update(bigInteger.toByteArray());
-                f342KK = new BigInteger(1, messageDigest.digest(bigIntegerValueOf.toByteArray()));
+                KK = new BigInteger(1, messageDigest.digest(bigIntegerValueOf.toByteArray()));
             } catch (NoSuchAlgorithmException e) {
                 throw new CognitoInternalErrorException(e.getMessage(), e);
             }
@@ -2236,7 +2227,7 @@ public class CognitoUser {
         public byte[] getPasswordAuthenticationKey(String str, String str2, BigInteger bigInteger, BigInteger bigInteger2) {
             MessageDigest messageDigest = (MessageDigest) THREAD_MESSAGE_DIGEST.get();
             messageDigest.reset();
-            messageDigest.update(this.f344A.toByteArray());
+            messageDigest.update(this.A.toByteArray());
             BigInteger bigInteger3 = new BigInteger(1, messageDigest.digest(bigInteger.toByteArray()));
             if (bigInteger3.equals(BigInteger.ZERO)) {
                 throw new CognitoInternalErrorException("Hash of A and B cannot be zero");
@@ -2251,10 +2242,10 @@ public class CognitoUser {
             messageDigest.reset();
             messageDigest.update(bigInteger2.toByteArray());
             BigInteger bigInteger4 = new BigInteger(1, messageDigest.digest(bArrDigest));
-            BigInteger bigInteger5 = f342KK;
-            BigInteger bigInteger6 = f341GG;
-            BigInteger bigInteger7 = f343N;
-            BigInteger bigIntegerMod = bigInteger.subtract(bigInteger5.multiply(bigInteger6.modPow(bigInteger4, bigInteger7))).modPow(this.f345a.add(bigInteger3.multiply(bigInteger4)), bigInteger7).mod(bigInteger7);
+            BigInteger bigInteger5 = KK;
+            BigInteger bigInteger6 = GG;
+            BigInteger bigInteger7 = N;
+            BigInteger bigIntegerMod = bigInteger.subtract(bigInteger5.multiply(bigInteger6.modPow(bigInteger4, bigInteger7))).modPow(this.a.add(bigInteger3.multiply(bigInteger4)), bigInteger7).mod(bigInteger7);
             try {
                 Hkdf hkdf = Hkdf.getInstance("HmacSHA256");
                 hkdf.init(bigIntegerMod.toByteArray(), bigInteger3.toByteArray());

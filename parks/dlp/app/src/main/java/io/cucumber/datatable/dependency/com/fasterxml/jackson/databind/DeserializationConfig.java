@@ -21,7 +21,7 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.util.Root
 import java.io.Serializable;
 import java.util.Collection;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class DeserializationConfig extends MapperConfigBase<DeserializationFeature, DeserializationConfig> implements Serializable {
     private static final long serialVersionUID = 2;
     protected final int _deserFeatures;

@@ -16,7 +16,7 @@ import java.lang.reflect.TypeVariable;
 import java.util.Arrays;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public abstract class Invokable<T, R> implements AnnotatedElement, Member {
     private static final boolean ANNOTATED_TYPE_EXISTS = initAnnotatedTypeExists();
     private final AccessibleObject accessibleObject;
@@ -165,7 +165,7 @@ public abstract class Invokable<T, R> implements AnnotatedElement, Member {
     }
 
     public final TypeToken<? extends R> getReturnType() {
-        return (TypeToken<? extends R>) TypeToken.m1671of(getGenericReturnType());
+        return (TypeToken<? extends R>) TypeToken.of(getGenericReturnType());
     }
 
     public final ImmutableList<Parameter> getParameters() {
@@ -174,7 +174,7 @@ public abstract class Invokable<T, R> implements AnnotatedElement, Member {
         Object[] objArr = new Object[genericParameterTypes.length];
         ImmutableList.Builder builder = ImmutableList.builder();
         for (int i = 0; i < genericParameterTypes.length; i++) {
-            builder.add(new Parameter(this, i, TypeToken.m1671of(genericParameterTypes[i]), parameterAnnotations[i], objArr[i]));
+            builder.add(new Parameter(this, i, TypeToken.of(genericParameterTypes[i]), parameterAnnotations[i], objArr[i]));
         }
         return builder.build();
     }
@@ -182,13 +182,13 @@ public abstract class Invokable<T, R> implements AnnotatedElement, Member {
     public final ImmutableList<TypeToken<? extends Throwable>> getExceptionTypes() {
         ImmutableList.Builder builder = ImmutableList.builder();
         for (Type type : getGenericExceptionTypes()) {
-            builder.add(TypeToken.m1671of(type));
+            builder.add(TypeToken.of(type));
         }
         return builder.build();
     }
 
     public final <R1 extends R> Invokable<T, R1> returning(Class<R1> cls) {
-        return returning(TypeToken.m1670of((Class) cls));
+        return returning(TypeToken.of((Class) cls));
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -205,7 +205,7 @@ public abstract class Invokable<T, R> implements AnnotatedElement, Member {
     }
 
     public TypeToken<T> getOwnerType() {
-        return TypeToken.m1670of((Class) getDeclaringClass());
+        return TypeToken.of((Class) getDeclaringClass());
     }
 
     static class MethodInvokable extends Invokable {

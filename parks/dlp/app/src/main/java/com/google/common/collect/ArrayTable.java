@@ -16,7 +16,7 @@ import java.util.Map;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible(emulated = true)
 public final class ArrayTable<R, C, V> extends AbstractTable implements Serializable {
     private static final long serialVersionUID = 0;
@@ -192,8 +192,7 @@ public final class ArrayTable<R, C, V> extends AbstractTable implements Serializ
     }
 
     @CheckForNull
-    /* JADX INFO: renamed from: at */
-    public V m1500at(int i, int i2) {
+    public V at(int i, int i2) {
         Preconditions.checkElementIndex(i, this.rowList.size());
         Preconditions.checkElementIndex(i2, this.columnList.size());
         return (V) this.array[i][i2];
@@ -268,7 +267,7 @@ public final class ArrayTable<R, C, V> extends AbstractTable implements Serializ
         if (num == null || num2 == null) {
             return null;
         }
-        return m1500at(num.intValue(), num2.intValue());
+        return at(num.intValue(), num2.intValue());
     }
 
     @Override // com.google.common.collect.AbstractTable, com.google.common.collect.Table
@@ -360,14 +359,14 @@ public final class ArrayTable<R, C, V> extends AbstractTable implements Serializ
 
             @Override // com.google.common.collect.Table.Cell
             public Object getValue() {
-                return ArrayTable.this.m1500at(this.rowIndex, this.columnIndex);
+                return ArrayTable.this.at(this.rowIndex, this.columnIndex);
             }
         };
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public Object getValue(int i) {
-        return m1500at(i / this.columnList.size(), i % this.columnList.size());
+        return at(i / this.columnList.size(), i % this.columnList.size());
     }
 
     @Override // com.google.common.collect.Table
@@ -395,7 +394,7 @@ public final class ArrayTable<R, C, V> extends AbstractTable implements Serializ
 
         @Override // com.google.common.collect.ArrayTable.ArrayMap
         Object getValue(int i) {
-            return ArrayTable.this.m1500at(i, this.columnIndex);
+            return ArrayTable.this.at(i, this.columnIndex);
         }
 
         @Override // com.google.common.collect.ArrayTable.ArrayMap
@@ -473,7 +472,7 @@ public final class ArrayTable<R, C, V> extends AbstractTable implements Serializ
 
         @Override // com.google.common.collect.ArrayTable.ArrayMap
         Object getValue(int i) {
-            return ArrayTable.this.m1500at(this.rowIndex, i);
+            return ArrayTable.this.at(this.rowIndex, i);
         }
 
         @Override // com.google.common.collect.ArrayTable.ArrayMap

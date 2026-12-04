@@ -6,7 +6,7 @@ import android.net.Uri;
 import android.os.OperationCanceledException;
 import androidx.core.os.CancellationSignal;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class ContentResolverCompat {
     @Deprecated
     public static Cursor query(ContentResolver contentResolver, Uri uri, String[] strArr, String str, String[] strArr2, String str2, CancellationSignal cancellationSignal) {

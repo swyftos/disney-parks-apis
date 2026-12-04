@@ -5,7 +5,7 @@ import androidx.media3.common.util.UnstableApi;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public class Period {
     public final List<AdaptationSet> adaptationSets;
@@ -14,9 +14,8 @@ public class Period {
     public final Descriptor assetIdentifier;
     public final List<EventStream> eventStreams;
 
-    /* JADX INFO: renamed from: id */
     @Nullable
-    public final String f116id;
+    public final String id;
     public final long startMs;
 
     public Period(@Nullable String str, long j, List<AdaptationSet> list) {
@@ -28,7 +27,7 @@ public class Period {
     }
 
     public Period(@Nullable String str, long j, List<AdaptationSet> list, List<EventStream> list2, @Nullable Descriptor descriptor) {
-        this.f116id = str;
+        this.id = str;
         this.startMs = j;
         this.adaptationSets = Collections.unmodifiableList(list);
         this.eventStreams = Collections.unmodifiableList(list2);

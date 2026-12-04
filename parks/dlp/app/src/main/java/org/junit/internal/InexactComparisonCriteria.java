@@ -2,7 +2,7 @@ package org.junit.internal;
 
 import org.junit.Assert;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class InexactComparisonCriteria extends ComparisonCriteria {
     public Object fDelta;
 

@@ -13,21 +13,15 @@ import org.bouncycastle.pqc.crypto.rainbow.RainbowPrivateKeyParameters;
 import org.bouncycastle.pqc.crypto.rainbow.util.RainbowUtil;
 import org.bouncycastle.pqc.jcajce.spec.RainbowPrivateKeySpec;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class BCRainbowPrivateKey implements PrivateKey {
     private static final long serialVersionUID = 1;
     private short[][] A1inv;
     private short[][] A2inv;
-
-    /* JADX INFO: renamed from: b1 */
-    private short[] f4918b1;
-
-    /* JADX INFO: renamed from: b2 */
-    private short[] f4919b2;
+    private short[] b1;
+    private short[] b2;
     private Layer[] layers;
-
-    /* JADX INFO: renamed from: vi */
-    private int[] f4920vi;
+    private int[] vi;
 
     public BCRainbowPrivateKey(RainbowPrivateKeyParameters rainbowPrivateKeyParameters) {
         this(rainbowPrivateKeyParameters.getInvA1(), rainbowPrivateKeyParameters.getB1(), rainbowPrivateKeyParameters.getInvA2(), rainbowPrivateKeyParameters.getB2(), rainbowPrivateKeyParameters.getVi(), rainbowPrivateKeyParameters.getLayers());
@@ -39,10 +33,10 @@ public class BCRainbowPrivateKey implements PrivateKey {
 
     public BCRainbowPrivateKey(short[][] sArr, short[] sArr2, short[][] sArr3, short[] sArr4, int[] iArr, Layer[] layerArr) {
         this.A1inv = sArr;
-        this.f4918b1 = sArr2;
+        this.b1 = sArr2;
         this.A2inv = sArr3;
-        this.f4919b2 = sArr4;
-        this.f4920vi = iArr;
+        this.b2 = sArr4;
+        this.vi = iArr;
         this.layers = layerArr;
     }
 
@@ -51,7 +45,7 @@ public class BCRainbowPrivateKey implements PrivateKey {
             return false;
         }
         BCRainbowPrivateKey bCRainbowPrivateKey = (BCRainbowPrivateKey) obj;
-        boolean zEquals = RainbowUtil.equals(this.A1inv, bCRainbowPrivateKey.getInvA1()) && RainbowUtil.equals(this.A2inv, bCRainbowPrivateKey.getInvA2()) && RainbowUtil.equals(this.f4918b1, bCRainbowPrivateKey.getB1()) && RainbowUtil.equals(this.f4919b2, bCRainbowPrivateKey.getB2()) && Arrays.equals(this.f4920vi, bCRainbowPrivateKey.getVi());
+        boolean zEquals = RainbowUtil.equals(this.A1inv, bCRainbowPrivateKey.getInvA1()) && RainbowUtil.equals(this.A2inv, bCRainbowPrivateKey.getInvA2()) && RainbowUtil.equals(this.b1, bCRainbowPrivateKey.getB1()) && RainbowUtil.equals(this.b2, bCRainbowPrivateKey.getB2()) && Arrays.equals(this.vi, bCRainbowPrivateKey.getVi());
         if (this.layers.length != bCRainbowPrivateKey.getLayers().length) {
             return false;
         }
@@ -67,17 +61,17 @@ public class BCRainbowPrivateKey implements PrivateKey {
     }
 
     public short[] getB1() {
-        return this.f4918b1;
+        return this.b1;
     }
 
     public short[] getB2() {
-        return this.f4919b2;
+        return this.b2;
     }
 
     @Override // java.security.Key
     public byte[] getEncoded() {
         try {
-            return new PrivateKeyInfo(new AlgorithmIdentifier(PQCObjectIdentifiers.rainbow, DERNull.INSTANCE), new RainbowPrivateKey(this.A1inv, this.f4918b1, this.A2inv, this.f4919b2, this.f4920vi, this.layers)).getEncoded();
+            return new PrivateKeyInfo(new AlgorithmIdentifier(PQCObjectIdentifiers.rainbow, DERNull.INSTANCE), new RainbowPrivateKey(this.A1inv, this.b1, this.A2inv, this.b2, this.vi, this.layers)).getEncoded();
         } catch (IOException unused) {
             return null;
         }
@@ -101,11 +95,11 @@ public class BCRainbowPrivateKey implements PrivateKey {
     }
 
     public int[] getVi() {
-        return this.f4920vi;
+        return this.vi;
     }
 
     public int hashCode() {
-        int length = (((((((((this.layers.length * 37) + org.bouncycastle.util.Arrays.hashCode(this.A1inv)) * 37) + org.bouncycastle.util.Arrays.hashCode(this.f4918b1)) * 37) + org.bouncycastle.util.Arrays.hashCode(this.A2inv)) * 37) + org.bouncycastle.util.Arrays.hashCode(this.f4919b2)) * 37) + org.bouncycastle.util.Arrays.hashCode(this.f4920vi);
+        int length = (((((((((this.layers.length * 37) + org.bouncycastle.util.Arrays.hashCode(this.A1inv)) * 37) + org.bouncycastle.util.Arrays.hashCode(this.b1)) * 37) + org.bouncycastle.util.Arrays.hashCode(this.A2inv)) * 37) + org.bouncycastle.util.Arrays.hashCode(this.b2)) * 37) + org.bouncycastle.util.Arrays.hashCode(this.vi);
         for (int length2 = this.layers.length - 1; length2 >= 0; length2--) {
             length = (length * 37) + this.layers[length2].hashCode();
         }

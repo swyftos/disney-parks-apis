@@ -3,7 +3,7 @@ package androidx.constraintlayout.core.widgets.analyzer;
 import androidx.constraintlayout.core.widgets.ConstraintAnchor;
 import androidx.constraintlayout.core.widgets.ConstraintWidget;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public abstract class WidgetRun implements Dependency {
     protected ConstraintWidget.DimensionBehaviour dimensionBehavior;
     public int matchConstraintsType;
@@ -89,7 +89,7 @@ public abstract class WidgetRun implements Dependency {
             return null;
         }
         ConstraintWidget constraintWidget = constraintAnchor2.mOwner;
-        int i = C03831.f65x6930e354[constraintAnchor2.mType.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$androidx$constraintlayout$core$widgets$ConstraintAnchor$Type[constraintAnchor2.mType.ordinal()];
         if (i == 1) {
             return constraintWidget.horizontalRun.start;
         }
@@ -108,33 +108,31 @@ public abstract class WidgetRun implements Dependency {
         return constraintWidget.verticalRun.end;
     }
 
-    /* JADX INFO: renamed from: androidx.constraintlayout.core.widgets.analyzer.WidgetRun$1 */
-    static /* synthetic */ class C03831 {
-
-        /* JADX INFO: renamed from: $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintAnchor$Type */
-        static final /* synthetic */ int[] f65x6930e354;
+    /* JADX INFO: renamed from: androidx.constraintlayout.core.widgets.analyzer.WidgetRun$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
+        static final /* synthetic */ int[] $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintAnchor$Type;
 
         static {
             int[] iArr = new int[ConstraintAnchor.Type.values().length];
-            f65x6930e354 = iArr;
+            $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintAnchor$Type = iArr;
             try {
                 iArr[ConstraintAnchor.Type.LEFT.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f65x6930e354[ConstraintAnchor.Type.RIGHT.ordinal()] = 2;
+                $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintAnchor$Type[ConstraintAnchor.Type.RIGHT.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                f65x6930e354[ConstraintAnchor.Type.TOP.ordinal()] = 3;
+                $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintAnchor$Type[ConstraintAnchor.Type.TOP.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
             try {
-                f65x6930e354[ConstraintAnchor.Type.BASELINE.ordinal()] = 4;
+                $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintAnchor$Type[ConstraintAnchor.Type.BASELINE.ordinal()] = 4;
             } catch (NoSuchFieldError unused4) {
             }
             try {
-                f65x6930e354[ConstraintAnchor.Type.BOTTOM.ordinal()] = 5;
+                $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintAnchor$Type[ConstraintAnchor.Type.BOTTOM.ordinal()] = 5;
             } catch (NoSuchFieldError unused5) {
             }
         }
@@ -254,7 +252,7 @@ public abstract class WidgetRun implements Dependency {
         }
         ConstraintWidget constraintWidget = constraintAnchor2.mOwner;
         WidgetRun widgetRun = i == 0 ? constraintWidget.horizontalRun : constraintWidget.verticalRun;
-        int i2 = C03831.f65x6930e354[constraintAnchor2.mType.ordinal()];
+        int i2 = AnonymousClass1.$SwitchMap$androidx$constraintlayout$core$widgets$ConstraintAnchor$Type[constraintAnchor2.mType.ordinal()];
         if (i2 != 1) {
             if (i2 != 2) {
                 if (i2 != 3) {

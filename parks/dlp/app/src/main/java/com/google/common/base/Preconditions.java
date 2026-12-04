@@ -2,10 +2,9 @@ package com.google.common.base;
 
 import com.google.common.annotations.GwtCompatible;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
-import com.urbanairship.json.matchers.ArrayContainsMatcher;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible
 public final class Preconditions {
     public static void checkArgument(boolean z) {
@@ -508,7 +507,7 @@ public final class Preconditions {
 
     @CanIgnoreReturnValue
     public static int checkElementIndex(int i, int i2) {
-        return checkElementIndex(i, i2, ArrayContainsMatcher.INDEX_KEY);
+        return checkElementIndex(i, i2, "index");
     }
 
     @CanIgnoreReturnValue
@@ -531,7 +530,7 @@ public final class Preconditions {
 
     @CanIgnoreReturnValue
     public static int checkPositionIndex(int i, int i2) {
-        return checkPositionIndex(i, i2, ArrayContainsMatcher.INDEX_KEY);
+        return checkPositionIndex(i, i2, "index");
     }
 
     @CanIgnoreReturnValue

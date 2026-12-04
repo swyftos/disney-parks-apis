@@ -32,9 +32,10 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
+import kotlin.jvm.internal.LongCompanionObject;
 import org.reactivestreams.Subscription;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class Functions {
     static final Function IDENTITY = new Identity();
     public static final Runnable EMPTY_RUNNABLE = new EmptyRunnable();
@@ -436,12 +437,10 @@ public final class Functions {
     }
 
     static final class Array2Func implements Function {
-
-        /* JADX INFO: renamed from: f */
-        final BiFunction f3834f;
+        final BiFunction f;
 
         Array2Func(BiFunction biFunction) {
-            this.f3834f = biFunction;
+            this.f = biFunction;
         }
 
         @Override // io.reactivex.functions.Function
@@ -449,17 +448,15 @@ public final class Functions {
             if (objArr.length != 2) {
                 throw new IllegalArgumentException("Array of size 2 expected but got " + objArr.length);
             }
-            return this.f3834f.apply(objArr[0], objArr[1]);
+            return this.f.apply(objArr[0], objArr[1]);
         }
     }
 
     static final class Array3Func implements Function {
-
-        /* JADX INFO: renamed from: f */
-        final Function3 f3835f;
+        final Function3 f;
 
         Array3Func(Function3 function3) {
-            this.f3835f = function3;
+            this.f = function3;
         }
 
         @Override // io.reactivex.functions.Function
@@ -467,17 +464,15 @@ public final class Functions {
             if (objArr.length != 3) {
                 throw new IllegalArgumentException("Array of size 3 expected but got " + objArr.length);
             }
-            return this.f3835f.apply(objArr[0], objArr[1], objArr[2]);
+            return this.f.apply(objArr[0], objArr[1], objArr[2]);
         }
     }
 
     static final class Array4Func implements Function {
-
-        /* JADX INFO: renamed from: f */
-        final Function4 f3836f;
+        final Function4 f;
 
         Array4Func(Function4 function4) {
-            this.f3836f = function4;
+            this.f = function4;
         }
 
         @Override // io.reactivex.functions.Function
@@ -485,17 +480,15 @@ public final class Functions {
             if (objArr.length != 4) {
                 throw new IllegalArgumentException("Array of size 4 expected but got " + objArr.length);
             }
-            return this.f3836f.apply(objArr[0], objArr[1], objArr[2], objArr[3]);
+            return this.f.apply(objArr[0], objArr[1], objArr[2], objArr[3]);
         }
     }
 
     static final class Array5Func implements Function {
-
-        /* JADX INFO: renamed from: f */
-        private final Function5 f3837f;
+        private final Function5 f;
 
         Array5Func(Function5 function5) {
-            this.f3837f = function5;
+            this.f = function5;
         }
 
         @Override // io.reactivex.functions.Function
@@ -503,17 +496,15 @@ public final class Functions {
             if (objArr.length != 5) {
                 throw new IllegalArgumentException("Array of size 5 expected but got " + objArr.length);
             }
-            return this.f3837f.apply(objArr[0], objArr[1], objArr[2], objArr[3], objArr[4]);
+            return this.f.apply(objArr[0], objArr[1], objArr[2], objArr[3], objArr[4]);
         }
     }
 
     static final class Array6Func implements Function {
-
-        /* JADX INFO: renamed from: f */
-        final Function6 f3838f;
+        final Function6 f;
 
         Array6Func(Function6 function6) {
-            this.f3838f = function6;
+            this.f = function6;
         }
 
         @Override // io.reactivex.functions.Function
@@ -521,17 +512,15 @@ public final class Functions {
             if (objArr.length != 6) {
                 throw new IllegalArgumentException("Array of size 6 expected but got " + objArr.length);
             }
-            return this.f3838f.apply(objArr[0], objArr[1], objArr[2], objArr[3], objArr[4], objArr[5]);
+            return this.f.apply(objArr[0], objArr[1], objArr[2], objArr[3], objArr[4], objArr[5]);
         }
     }
 
     static final class Array7Func implements Function {
-
-        /* JADX INFO: renamed from: f */
-        final Function7 f3839f;
+        final Function7 f;
 
         Array7Func(Function7 function7) {
-            this.f3839f = function7;
+            this.f = function7;
         }
 
         @Override // io.reactivex.functions.Function
@@ -539,17 +528,15 @@ public final class Functions {
             if (objArr.length != 7) {
                 throw new IllegalArgumentException("Array of size 7 expected but got " + objArr.length);
             }
-            return this.f3839f.apply(objArr[0], objArr[1], objArr[2], objArr[3], objArr[4], objArr[5], objArr[6]);
+            return this.f.apply(objArr[0], objArr[1], objArr[2], objArr[3], objArr[4], objArr[5], objArr[6]);
         }
     }
 
     static final class Array8Func implements Function {
-
-        /* JADX INFO: renamed from: f */
-        final Function8 f3840f;
+        final Function8 f;
 
         Array8Func(Function8 function8) {
-            this.f3840f = function8;
+            this.f = function8;
         }
 
         @Override // io.reactivex.functions.Function
@@ -557,17 +544,15 @@ public final class Functions {
             if (objArr.length != 8) {
                 throw new IllegalArgumentException("Array of size 8 expected but got " + objArr.length);
             }
-            return this.f3840f.apply(objArr[0], objArr[1], objArr[2], objArr[3], objArr[4], objArr[5], objArr[6], objArr[7]);
+            return this.f.apply(objArr[0], objArr[1], objArr[2], objArr[3], objArr[4], objArr[5], objArr[6], objArr[7]);
         }
     }
 
     static final class Array9Func implements Function {
-
-        /* JADX INFO: renamed from: f */
-        final Function9 f3841f;
+        final Function9 f;
 
         Array9Func(Function9 function9) {
-            this.f3841f = function9;
+            this.f = function9;
         }
 
         @Override // io.reactivex.functions.Function
@@ -575,7 +560,7 @@ public final class Functions {
             if (objArr.length != 9) {
                 throw new IllegalArgumentException("Array of size 9 expected but got " + objArr.length);
             }
-            return this.f3841f.apply(objArr[0], objArr[1], objArr[2], objArr[3], objArr[4], objArr[5], objArr[6], objArr[7], objArr[8]);
+            return this.f.apply(objArr[0], objArr[1], objArr[2], objArr[3], objArr[4], objArr[5], objArr[6], objArr[7], objArr[8]);
         }
     }
 
@@ -707,7 +692,7 @@ public final class Functions {
 
         @Override // io.reactivex.functions.Consumer
         public void accept(Subscription subscription) {
-            subscription.request(Long.MAX_VALUE);
+            subscription.request(LongCompanionObject.MAX_VALUE);
         }
     }
 

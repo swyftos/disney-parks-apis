@@ -3,13 +3,13 @@ package androidx.test.espresso;
 import android.view.View;
 import androidx.test.espresso.core.internal.deps.guava.util.concurrent.ListeningExecutorService;
 import androidx.test.espresso.remote.RemoteInteraction;
-import androidx.test.internal.platform.p012os.ControlledLooper;
+import androidx.test.internal.platform.os.ControlledLooper;
 import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicReference;
 import javax.inject.Provider;
 import org.hamcrest.Matcher;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class ViewInteraction_Factory implements Provider<ViewInteraction> {
     private final Provider controlledLooperProvider;
     private final Provider failureHandlerProvider;
@@ -43,10 +43,8 @@ public final class ViewInteraction_Factory implements Provider<ViewInteraction> 
         return new ViewInteraction(uiController, viewFinder, executor, failureHandler, matcher, atomicReference, atomicReference2, remoteInteraction, listeningExecutorService, controlledLooper);
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // javax.inject.Provider
-    /* JADX INFO: renamed from: get */
-    public ViewInteraction get2() {
-        return newInstance((UiController) this.uiControllerProvider.get2(), (ViewFinder) this.viewFinderProvider.get2(), (Executor) this.mainThreadExecutorProvider.get2(), (FailureHandler) this.failureHandlerProvider.get2(), (Matcher) this.viewMatcherProvider.get2(), (AtomicReference) this.rootMatcherRefProvider.get2(), (AtomicReference) this.needsActivityProvider.get2(), (RemoteInteraction) this.remoteInteractionProvider.get2(), (ListeningExecutorService) this.remoteExecutorProvider.get2(), (ControlledLooper) this.controlledLooperProvider.get2());
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public ViewInteraction m36get() {
+        return newInstance((UiController) this.uiControllerProvider.get(), (ViewFinder) this.viewFinderProvider.get(), (Executor) this.mainThreadExecutorProvider.get(), (FailureHandler) this.failureHandlerProvider.get(), (Matcher) this.viewMatcherProvider.get(), (AtomicReference) this.rootMatcherRefProvider.get(), (AtomicReference) this.needsActivityProvider.get(), (RemoteInteraction) this.remoteInteractionProvider.get(), (ListeningExecutorService) this.remoteExecutorProvider.get(), (ControlledLooper) this.controlledLooperProvider.get());
     }
 }

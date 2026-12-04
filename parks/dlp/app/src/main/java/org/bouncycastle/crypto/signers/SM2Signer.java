@@ -13,16 +13,16 @@ import org.bouncycastle.crypto.params.ECPrivateKeyParameters;
 import org.bouncycastle.crypto.params.ECPublicKeyParameters;
 import org.bouncycastle.crypto.params.ParametersWithID;
 import org.bouncycastle.crypto.params.ParametersWithRandom;
-import org.bouncycastle.math.p183ec.ECAlgorithms;
-import org.bouncycastle.math.p183ec.ECConstants;
-import org.bouncycastle.math.p183ec.ECFieldElement;
-import org.bouncycastle.math.p183ec.ECMultiplier;
-import org.bouncycastle.math.p183ec.ECPoint;
-import org.bouncycastle.math.p183ec.FixedPointCombMultiplier;
+import org.bouncycastle.math.ec.ECAlgorithms;
+import org.bouncycastle.math.ec.ECConstants;
+import org.bouncycastle.math.ec.ECFieldElement;
+import org.bouncycastle.math.ec.ECMultiplier;
+import org.bouncycastle.math.ec.ECPoint;
+import org.bouncycastle.math.ec.FixedPointCombMultiplier;
 import org.bouncycastle.util.BigIntegers;
 import org.bouncycastle.util.encoders.Hex;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class SM2Signer implements Signer, ECConstants {
     private final Digest digest;
     private ECKeyParameters ecKey;
@@ -30,9 +30,7 @@ public class SM2Signer implements Signer, ECConstants {
     private final DSAEncoding encoding;
     private final DSAKCalculator kCalculator;
     private ECPoint pubPoint;
-
-    /* JADX INFO: renamed from: z */
-    private byte[] f4612z;
+    private byte[] z;
 
     public SM2Signer() {
         this(StandardDSAEncoding.INSTANCE, new SM3Digest());
@@ -177,14 +175,14 @@ public class SM2Signer implements Signer, ECConstants {
         }
         this.pubPoint = q;
         byte[] z2 = getZ(bArrDecodeStrict);
-        this.f4612z = z2;
+        this.z = z2;
         this.digest.update(z2, 0, z2.length);
     }
 
     @Override // org.bouncycastle.crypto.Signer
     public void reset() {
         this.digest.reset();
-        byte[] bArr = this.f4612z;
+        byte[] bArr = this.z;
         if (bArr != null) {
             this.digest.update(bArr, 0, bArr.length);
         }

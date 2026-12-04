@@ -3,7 +3,7 @@ package androidx.constraintlayout.core.motion.utils;
 import androidx.camera.video.AudioStats;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class ArcCurveFit extends CurveFit {
     public static final int ARC_START_FLIP = 3;
     public static final int ARC_START_HORIZONTAL = 2;
@@ -388,7 +388,7 @@ public class ArcCurveFit extends CurveFit {
                 this.mEllipseCenterY = d8 / (d9 - d10);
                 return;
             }
-            this.mLut = new double[101];
+            this.mLut = new double[TypedValues.TYPE_TARGET];
             boolean z = this.mVertical;
             this.mEllipseA = d7 * ((double) (z ? -1 : 1));
             this.mEllipseB = d8 * ((double) (z ? 1 : -1));

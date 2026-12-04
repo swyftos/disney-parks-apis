@@ -1,9 +1,10 @@
 package org.picocontainer;
 
+import gherkin.GherkinLanguageConstants;
 import java.io.Serializable;
 import java.lang.annotation.Annotation;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class BindKey<T> implements Serializable {
     private final Class annotation;
     private final Class type;
@@ -22,7 +23,7 @@ public class BindKey<T> implements Serializable {
     }
 
     public String toString() {
-        return this.type.getName() + ":" + this.annotation.getName();
+        return this.type.getName() + GherkinLanguageConstants.TITLE_KEYWORD_SEPARATOR + this.annotation.getName();
     }
 
     public boolean equals(Object obj) {

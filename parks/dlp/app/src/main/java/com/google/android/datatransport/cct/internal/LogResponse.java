@@ -7,7 +7,7 @@ import com.google.auto.value.AutoValue;
 import java.io.IOException;
 import java.io.Reader;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @AutoValue
 public abstract class LogResponse {
     public abstract long getNextRequestWaitMillis();

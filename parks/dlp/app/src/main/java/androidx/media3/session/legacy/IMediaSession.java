@@ -12,11 +12,12 @@ import android.text.TextUtils;
 import android.view.KeyEvent;
 import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
+import androidx.core.view.MotionEventCompat;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.UnstableApi;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY})
 @UnstableApi
 public interface IMediaSession extends IInterface {
@@ -383,7 +384,7 @@ public interface IMediaSession extends IInterface {
                     prepareFromUri(parcel.readInt() != 0 ? (Uri) Uri.CREATOR.createFromParcel(parcel) : null, parcel.readInt() != 0 ? (Bundle) Bundle.CREATOR.createFromParcel(parcel) : null);
                     ((Parcel) Assertions.checkNotNull(parcel2)).writeNoException();
                     return true;
-                case 37:
+                case MotionEventCompat.AXIS_GENERIC_6 /* 37 */:
                     parcel.enforceInterface(android.support.v4.media.session.IMediaSession.DESCRIPTOR);
                     int repeatMode = getRepeatMode();
                     ((Parcel) Assertions.checkNotNull(parcel2)).writeNoException();
@@ -395,17 +396,17 @@ public interface IMediaSession extends IInterface {
                     ((Parcel) Assertions.checkNotNull(parcel2)).writeNoException();
                     ((Parcel) Assertions.checkNotNull(parcel2)).writeInt(zIsShuffleModeEnabledRemoved ? 1 : 0);
                     return true;
-                case 39:
+                case MotionEventCompat.AXIS_GENERIC_8 /* 39 */:
                     parcel.enforceInterface(android.support.v4.media.session.IMediaSession.DESCRIPTOR);
                     setRepeatMode(parcel.readInt());
                     ((Parcel) Assertions.checkNotNull(parcel2)).writeNoException();
                     return true;
-                case 40:
+                case MotionEventCompat.AXIS_GENERIC_9 /* 40 */:
                     parcel.enforceInterface(android.support.v4.media.session.IMediaSession.DESCRIPTOR);
                     setShuffleModeEnabledRemoved(parcel.readInt() != 0);
                     ((Parcel) Assertions.checkNotNull(parcel2)).writeNoException();
                     return true;
-                case 41:
+                case MotionEventCompat.AXIS_GENERIC_10 /* 41 */:
                     parcel.enforceInterface(android.support.v4.media.session.IMediaSession.DESCRIPTOR);
                     addQueueItem(parcel.readInt() != 0 ? MediaDescriptionCompat.CREATOR.createFromParcel(parcel) : null);
                     ((Parcel) Assertions.checkNotNull(parcel2)).writeNoException();
@@ -415,12 +416,12 @@ public interface IMediaSession extends IInterface {
                     addQueueItemAt(parcel.readInt() != 0 ? MediaDescriptionCompat.CREATOR.createFromParcel(parcel) : null, parcel.readInt());
                     ((Parcel) Assertions.checkNotNull(parcel2)).writeNoException();
                     return true;
-                case 43:
+                case MotionEventCompat.AXIS_GENERIC_12 /* 43 */:
                     parcel.enforceInterface(android.support.v4.media.session.IMediaSession.DESCRIPTOR);
                     removeQueueItem(parcel.readInt() != 0 ? MediaDescriptionCompat.CREATOR.createFromParcel(parcel) : null);
                     ((Parcel) Assertions.checkNotNull(parcel2)).writeNoException();
                     return true;
-                case 44:
+                case MotionEventCompat.AXIS_GENERIC_13 /* 44 */:
                     parcel.enforceInterface(android.support.v4.media.session.IMediaSession.DESCRIPTOR);
                     removeQueueItemAt(parcel.readInt());
                     ((Parcel) Assertions.checkNotNull(parcel2)).writeNoException();
@@ -431,12 +432,12 @@ public interface IMediaSession extends IInterface {
                     ((Parcel) Assertions.checkNotNull(parcel2)).writeNoException();
                     ((Parcel) Assertions.checkNotNull(parcel2)).writeInt(zIsCaptioningEnabled ? 1 : 0);
                     return true;
-                case 46:
+                case MotionEventCompat.AXIS_GENERIC_15 /* 46 */:
                     parcel.enforceInterface(android.support.v4.media.session.IMediaSession.DESCRIPTOR);
                     setCaptioningEnabled(parcel.readInt() != 0);
                     ((Parcel) Assertions.checkNotNull(parcel2)).writeNoException();
                     return true;
-                case 47:
+                case MotionEventCompat.AXIS_GENERIC_16 /* 47 */:
                     parcel.enforceInterface(android.support.v4.media.session.IMediaSession.DESCRIPTOR);
                     int shuffleMode = getShuffleMode();
                     ((Parcel) Assertions.checkNotNull(parcel2)).writeNoException();

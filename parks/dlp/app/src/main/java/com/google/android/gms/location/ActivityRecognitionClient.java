@@ -7,7 +7,7 @@ import com.google.android.gms.common.api.Api;
 import com.google.android.gms.common.api.HasApiKey;
 import com.google.android.gms.tasks.Task;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public interface ActivityRecognitionClient extends HasApiKey<Api.ApiOptions.NoOptions> {
     @NonNull
     @RequiresPermission(anyOf = {"android.permission.ACTIVITY_RECOGNITION", "com.google.android.gms.permission.ACTIVITY_RECOGNITION"})

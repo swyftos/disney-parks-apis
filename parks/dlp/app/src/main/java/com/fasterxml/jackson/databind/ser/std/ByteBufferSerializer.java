@@ -11,7 +11,7 @@ import com.fasterxml.jackson.databind.util.ByteBufferBackedInputStream;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class ByteBufferSerializer extends StdScalarSerializer<ByteBuffer> {
     public ByteBufferSerializer() {
         super(ByteBuffer.class);

@@ -1,6 +1,6 @@
 package io.reactivex.internal.operators.flowable;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import io.reactivex.FlowableSubscriber;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.exceptions.Exceptions;
@@ -20,11 +20,12 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
+import kotlin.jvm.internal.LongCompanionObject;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class FlowablePublishAlt<T> extends ConnectableFlowable<T> implements HasUpstreamPublisher<T>, ResettableConnectable {
     final int bufferSize;
     final AtomicReference current = new AtomicReference();
@@ -53,7 +54,7 @@ public final class FlowablePublishAlt<T> extends ConnectableFlowable<T> implemen
                 break;
             }
             PublishConnection publishConnection2 = new PublishConnection(this.current, this.bufferSize);
-            if (PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.current, publishConnection, publishConnection2)) {
+            if (PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.current, publishConnection, publishConnection2)) {
                 publishConnection = publishConnection2;
                 break;
             }
@@ -82,7 +83,7 @@ public final class FlowablePublishAlt<T> extends ConnectableFlowable<T> implemen
                 break;
             }
             PublishConnection publishConnection2 = new PublishConnection(this.current, this.bufferSize);
-            if (PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.current, publishConnection, publishConnection2)) {
+            if (PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.current, publishConnection, publishConnection2)) {
                 publishConnection = publishConnection2;
                 break;
             }
@@ -108,7 +109,7 @@ public final class FlowablePublishAlt<T> extends ConnectableFlowable<T> implemen
 
     @Override // io.reactivex.internal.disposables.ResettableConnectable
     public void resetIf(Disposable disposable) {
-        PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.current, (PublishConnection) disposable, null);
+        PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.current, (PublishConnection) disposable, (Object) null);
     }
 
     static final class PublishConnection extends AtomicInteger implements FlowableSubscriber, Disposable {
@@ -134,7 +135,7 @@ public final class FlowablePublishAlt<T> extends ConnectableFlowable<T> implemen
         @Override // io.reactivex.disposables.Disposable
         public void dispose() {
             this.subscribers.getAndSet(TERMINATED);
-            PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.current, this, null);
+            PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.current, this, (Object) null);
             SubscriptionHelper.cancel(this.upstream);
         }
 
@@ -210,7 +211,7 @@ public final class FlowablePublishAlt<T> extends ConnectableFlowable<T> implemen
             while (true) {
                 if (simpleQueue2 != null) {
                     InnerSubscription[] innerSubscriptionArr = (InnerSubscription[]) this.subscribers.get();
-                    long jMin = Long.MAX_VALUE;
+                    long jMin = LongCompanionObject.MAX_VALUE;
                     boolean z2 = false;
                     for (InnerSubscription innerSubscription : innerSubscriptionArr) {
                         long j = innerSubscription.get();
@@ -310,7 +311,7 @@ public final class FlowablePublishAlt<T> extends ConnectableFlowable<T> implemen
                 innerSubscriptionArr2 = new InnerSubscription[length + 1];
                 System.arraycopy(innerSubscriptionArr, 0, innerSubscriptionArr2, 0, length);
                 innerSubscriptionArr2[length] = innerSubscription;
-            } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.subscribers, innerSubscriptionArr, innerSubscriptionArr2));
+            } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.subscribers, innerSubscriptionArr, innerSubscriptionArr2));
             return true;
         }
 
@@ -345,7 +346,7 @@ public final class FlowablePublishAlt<T> extends ConnectableFlowable<T> implemen
                     System.arraycopy(innerSubscriptionArr, i + 1, innerSubscriptionArr3, i, (length - i) - 1);
                     innerSubscriptionArr2 = innerSubscriptionArr3;
                 }
-            } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.subscribers, innerSubscriptionArr, innerSubscriptionArr2));
+            } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.subscribers, innerSubscriptionArr, innerSubscriptionArr2));
         }
     }
 

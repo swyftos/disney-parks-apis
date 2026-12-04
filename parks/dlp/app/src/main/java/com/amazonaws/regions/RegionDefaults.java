@@ -1,11 +1,11 @@
 package com.amazonaws.regions;
 
-import com.amazonaws.services.p017s3.internal.Constants;
+import com.amazonaws.services.s3.internal.Constants;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 abstract class RegionDefaults {
     public static List getRegions() {
         ArrayList arrayList = new ArrayList();
@@ -180,7 +180,7 @@ abstract class RegionDefaults {
         updateRegion(region10, ServiceAbbreviations.Dynamodb, "dynamodb.eu-west-1.amazonaws.com", false, true);
         updateRegion(region10, ServiceAbbreviations.EC2, "ec2.eu-west-1.amazonaws.com", false, true);
         updateRegion(region10, ServiceAbbreviations.ElasticLoadbalancing, "elasticloadbalancing.eu-west-1.amazonaws.com", false, true);
-        updateRegion(region10, "email", "email.eu-west-1.amazonaws.com", false, true);
+        updateRegion(region10, ServiceAbbreviations.Email, "email.eu-west-1.amazonaws.com", false, true);
         updateRegion(region10, "firehose", "firehose.eu-west-1.amazonaws.com", false, true);
         updateRegion(region10, "iot", "iot.eu-west-1.amazonaws.com", false, true);
         updateRegion(region10, "kinesis", "kinesis.eu-west-1.amazonaws.com", false, true);
@@ -255,7 +255,7 @@ abstract class RegionDefaults {
         updateRegion(region14, ServiceAbbreviations.Dynamodb, "dynamodb.us-east-1.amazonaws.com", false, true);
         updateRegion(region14, ServiceAbbreviations.EC2, "ec2.us-east-1.amazonaws.com", false, true);
         updateRegion(region14, ServiceAbbreviations.ElasticLoadbalancing, "elasticloadbalancing.us-east-1.amazonaws.com", false, true);
-        updateRegion(region14, "email", "email.us-east-1.amazonaws.com", false, true);
+        updateRegion(region14, ServiceAbbreviations.Email, "email.us-east-1.amazonaws.com", false, true);
         updateRegion(region14, "firehose", "firehose.us-east-1.amazonaws.com", false, true);
         updateRegion(region14, "iot", "iot.us-east-1.amazonaws.com", false, true);
         updateRegion(region14, "kinesis", "kinesis.us-east-1.amazonaws.com", false, true);
@@ -318,7 +318,7 @@ abstract class RegionDefaults {
         updateRegion(region17, ServiceAbbreviations.Dynamodb, "dynamodb.us-west-2.amazonaws.com", false, true);
         updateRegion(region17, ServiceAbbreviations.EC2, "ec2.us-west-2.amazonaws.com", false, true);
         updateRegion(region17, ServiceAbbreviations.ElasticLoadbalancing, "elasticloadbalancing.us-west-2.amazonaws.com", false, true);
-        updateRegion(region17, "email", "email.us-west-2.amazonaws.com", false, true);
+        updateRegion(region17, ServiceAbbreviations.Email, "email.us-west-2.amazonaws.com", false, true);
         updateRegion(region17, "firehose", "firehose.us-west-2.amazonaws.com", false, true);
         updateRegion(region17, "iot", "iot.us-west-2.amazonaws.com", false, true);
         updateRegion(region17, "kinesis", "kinesis.us-west-2.amazonaws.com", false, true);

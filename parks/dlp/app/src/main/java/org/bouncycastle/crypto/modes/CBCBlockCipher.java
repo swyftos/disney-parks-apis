@@ -6,11 +6,9 @@ import org.bouncycastle.crypto.DataLengthException;
 import org.bouncycastle.crypto.params.ParametersWithIV;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class CBCBlockCipher implements BlockCipher {
-
-    /* JADX INFO: renamed from: IV */
-    private byte[] f4481IV;
+    private byte[] IV;
     private int blockSize;
     private byte[] cbcNextV;
     private byte[] cbcV;
@@ -21,7 +19,7 @@ public class CBCBlockCipher implements BlockCipher {
         this.cipher = blockCipher;
         int blockSize = blockCipher.getBlockSize();
         this.blockSize = blockSize;
-        this.f4481IV = new byte[blockSize];
+        this.IV = new byte[blockSize];
         this.cbcV = new byte[blockSize];
         this.cbcNextV = new byte[blockSize];
     }
@@ -82,7 +80,7 @@ public class CBCBlockCipher implements BlockCipher {
             if (iv.length != this.blockSize) {
                 throw new IllegalArgumentException("initialisation vector must be the same length as block size");
             }
-            System.arraycopy(iv, 0, this.f4481IV, 0, iv.length);
+            System.arraycopy(iv, 0, this.IV, 0, iv.length);
             reset();
             if (parametersWithIV.getParameters() == null) {
                 if (z2 != z) {
@@ -113,7 +111,7 @@ public class CBCBlockCipher implements BlockCipher {
 
     @Override // org.bouncycastle.crypto.BlockCipher
     public void reset() {
-        byte[] bArr = this.f4481IV;
+        byte[] bArr = this.IV;
         System.arraycopy(bArr, 0, this.cbcV, 0, bArr.length);
         Arrays.fill(this.cbcNextV, (byte) 0);
         this.cipher.reset();

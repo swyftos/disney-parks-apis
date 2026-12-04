@@ -1,6 +1,5 @@
 package okio;
 
-import com.tagcommander.lib.p193serverside.ETCPurchaseStatus;
 import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.Condition;
@@ -16,9 +15,9 @@ import kotlin.jvm.internal.SourceDebugExtension;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
-@Metadata(m1835d1 = {"\u0000F\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0010\t\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0002\b\u0010\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0006\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0003\u001a\u00020\u0002¢\u0006\u0004\b\u0004\u0010\u0005J\u0015\u0010\t\u001a\u00020\b2\u0006\u0010\u0007\u001a\u00020\u0006¢\u0006\u0004\b\t\u0010\nJ\u000f\u0010\u0007\u001a\u00020\u0006H\u0007¢\u0006\u0004\b\u000b\u0010\fJ\u000f\u0010\u0010\u001a\u00020\rH\u0007¢\u0006\u0004\b\u000e\u0010\u000fJ\r\u0010\u0011\u001a\u00020\b¢\u0006\u0004\b\u0011\u0010\u0012R\u001a\u0010\u0003\u001a\u00020\u00028\u0000X\u0080\u0004¢\u0006\f\n\u0004\b\u0003\u0010\u0013\u001a\u0004\b\u0014\u0010\u0015R\u001a\u0010\u0017\u001a\u00020\u00168\u0000X\u0080\u0004¢\u0006\f\n\u0004\b\u0017\u0010\u0018\u001a\u0004\b\u0019\u0010\u001aR\"\u0010\u001c\u001a\u00020\u001b8\u0000@\u0000X\u0080\u000e¢\u0006\u0012\n\u0004\b\u001c\u0010\u001d\u001a\u0004\b\u001e\u0010\u001f\"\u0004\b \u0010!R\"\u0010\"\u001a\u00020\u001b8\u0000@\u0000X\u0080\u000e¢\u0006\u0012\n\u0004\b\"\u0010\u001d\u001a\u0004\b#\u0010\u001f\"\u0004\b$\u0010!R\"\u0010%\u001a\u00020\u001b8\u0000@\u0000X\u0080\u000e¢\u0006\u0012\n\u0004\b%\u0010\u001d\u001a\u0004\b&\u0010\u001f\"\u0004\b'\u0010!R$\u0010(\u001a\u0004\u0018\u00010\u00068\u0000@\u0000X\u0080\u000e¢\u0006\u0012\n\u0004\b(\u0010)\u001a\u0004\b*\u0010\f\"\u0004\b+\u0010\nR\u0017\u0010-\u001a\u00020,8\u0006¢\u0006\f\n\u0004\b-\u0010.\u001a\u0004\b/\u00100R\u0017\u00102\u001a\u0002018\u0006¢\u0006\f\n\u0004\b2\u00103\u001a\u0004\b4\u00105R\u0017\u0010\u0007\u001a\u00020\u00068G¢\u0006\f\n\u0004\b\u0007\u0010)\u001a\u0004\b\u0007\u0010\fR\u0017\u0010\u0010\u001a\u00020\r8G¢\u0006\f\n\u0004\b\u0010\u00106\u001a\u0004\b\u0010\u0010\u000f¨\u00067"}, m1836d2 = {"Lokio/Pipe;", "", "", "maxBufferSize", "<init>", "(J)V", "Lokio/Sink;", "sink", "", "fold", "(Lokio/Sink;)V", "-deprecated_sink", "()Lokio/Sink;", "Lokio/Source;", "-deprecated_source", "()Lokio/Source;", "source", "cancel", "()V", "J", "getMaxBufferSize$okio", "()J", "Lokio/Buffer;", "buffer", "Lokio/Buffer;", "getBuffer$okio", "()Lokio/Buffer;", "", ETCPurchaseStatus.CANCELED, "Z", "getCanceled$okio", "()Z", "setCanceled$okio", "(Z)V", "sinkClosed", "getSinkClosed$okio", "setSinkClosed$okio", "sourceClosed", "getSourceClosed$okio", "setSourceClosed$okio", "foldedSink", "Lokio/Sink;", "getFoldedSink$okio", "setFoldedSink$okio", "Ljava/util/concurrent/locks/ReentrantLock;", "lock", "Ljava/util/concurrent/locks/ReentrantLock;", "getLock", "()Ljava/util/concurrent/locks/ReentrantLock;", "Ljava/util/concurrent/locks/Condition;", "condition", "Ljava/util/concurrent/locks/Condition;", "getCondition", "()Ljava/util/concurrent/locks/Condition;", "Lokio/Source;", "okio"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
-@SourceDebugExtension({"SMAP\nPipe.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Pipe.kt\nokio/Pipe\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 3 Timeout.kt\nokio/Timeout\n*L\n1#1,262:1\n1#2:263\n302#3,26:264\n*S KotlinDebug\n*F\n+ 1 Pipe.kt\nokio/Pipe\n*L\n222#1:264,26\n*E\n"})
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
+@Metadata(d1 = {"\u0000F\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\u0010\t\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0002\b\u0010\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0006\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0003\u001a\u00020\u0002¢\u0006\u0004\b\u0004\u0010\u0005J\u0015\u0010\t\u001a\u00020\b2\u0006\u0010\u0007\u001a\u00020\u0006¢\u0006\u0004\b\t\u0010\nJ\u000f\u0010\u0007\u001a\u00020\u0006H\u0007¢\u0006\u0004\b\u000b\u0010\fJ\u000f\u0010\u0010\u001a\u00020\rH\u0007¢\u0006\u0004\b\u000e\u0010\u000fJ\r\u0010\u0011\u001a\u00020\b¢\u0006\u0004\b\u0011\u0010\u0012R\u001a\u0010\u0003\u001a\u00020\u00028\u0000X\u0080\u0004¢\u0006\f\n\u0004\b\u0003\u0010\u0013\u001a\u0004\b\u0014\u0010\u0015R\u001a\u0010\u0017\u001a\u00020\u00168\u0000X\u0080\u0004¢\u0006\f\n\u0004\b\u0017\u0010\u0018\u001a\u0004\b\u0019\u0010\u001aR\"\u0010\u001c\u001a\u00020\u001b8\u0000@\u0000X\u0080\u000e¢\u0006\u0012\n\u0004\b\u001c\u0010\u001d\u001a\u0004\b\u001e\u0010\u001f\"\u0004\b \u0010!R\"\u0010\"\u001a\u00020\u001b8\u0000@\u0000X\u0080\u000e¢\u0006\u0012\n\u0004\b\"\u0010\u001d\u001a\u0004\b#\u0010\u001f\"\u0004\b$\u0010!R\"\u0010%\u001a\u00020\u001b8\u0000@\u0000X\u0080\u000e¢\u0006\u0012\n\u0004\b%\u0010\u001d\u001a\u0004\b&\u0010\u001f\"\u0004\b'\u0010!R$\u0010(\u001a\u0004\u0018\u00010\u00068\u0000@\u0000X\u0080\u000e¢\u0006\u0012\n\u0004\b(\u0010)\u001a\u0004\b*\u0010\f\"\u0004\b+\u0010\nR\u0017\u0010-\u001a\u00020,8\u0006¢\u0006\f\n\u0004\b-\u0010.\u001a\u0004\b/\u00100R\u0017\u00102\u001a\u0002018\u0006¢\u0006\f\n\u0004\b2\u00103\u001a\u0004\b4\u00105R\u0017\u0010\u0007\u001a\u00020\u00068G¢\u0006\f\n\u0004\b\u0007\u0010)\u001a\u0004\b\u0007\u0010\fR\u0017\u0010\u0010\u001a\u00020\r8G¢\u0006\f\n\u0004\b\u0010\u00106\u001a\u0004\b\u0010\u0010\u000f¨\u00067"}, d2 = {"Lokio/Pipe;", "", "", "maxBufferSize", "<init>", "(J)V", "Lokio/Sink;", "sink", "", "fold", "(Lokio/Sink;)V", "-deprecated_sink", "()Lokio/Sink;", "Lokio/Source;", "-deprecated_source", "()Lokio/Source;", "source", "cancel", "()V", "J", "getMaxBufferSize$okio", "()J", "Lokio/Buffer;", "buffer", "Lokio/Buffer;", "getBuffer$okio", "()Lokio/Buffer;", "", "canceled", "Z", "getCanceled$okio", "()Z", "setCanceled$okio", "(Z)V", "sinkClosed", "getSinkClosed$okio", "setSinkClosed$okio", "sourceClosed", "getSourceClosed$okio", "setSourceClosed$okio", "foldedSink", "Lokio/Sink;", "getFoldedSink$okio", "setFoldedSink$okio", "Ljava/util/concurrent/locks/ReentrantLock;", "lock", "Ljava/util/concurrent/locks/ReentrantLock;", "getLock", "()Ljava/util/concurrent/locks/ReentrantLock;", "Ljava/util/concurrent/locks/Condition;", "condition", "Ljava/util/concurrent/locks/Condition;", "getCondition", "()Ljava/util/concurrent/locks/Condition;", "Lokio/Source;", "okio"}, k = 1, mv = {1, 9, 0}, xi = 48)
+@SourceDebugExtension({"SMAP\nPipe.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Pipe.kt\nokio/Pipe\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 3 Timeout.kt\nokio/Timeout\n*L\n1#1,257:1\n1#2:258\n268#3,26:259\n*S KotlinDebug\n*F\n+ 1 Pipe.kt\nokio/Pipe\n*L\n217#1:259,26\n*E\n"})
 public final class Pipe {
     private final Buffer buffer = new Buffer();
     private boolean canceled;
@@ -57,7 +56,7 @@ public final class Pipe {
                         throw new IllegalStateException("closed");
                     }
                     if (pipe.getCanceled()) {
-                        throw new IOException(ETCPurchaseStatus.CANCELED);
+                        throw new IOException("canceled");
                     }
                     while (true) {
                         if (byteCount <= 0) {
@@ -75,7 +74,7 @@ public final class Pipe {
                         if (maxBufferSize == 0) {
                             this.timeout.awaitSignal(pipe.getCondition());
                             if (pipe.getCanceled()) {
-                                throw new IOException(ETCPurchaseStatus.CANCELED);
+                                throw new IOException("canceled");
                             }
                         } else {
                             long jMin = Math.min(maxBufferSize, byteCount);
@@ -140,7 +139,7 @@ public final class Pipe {
                         throw new IllegalStateException("closed");
                     }
                     if (pipe.getCanceled()) {
-                        throw new IOException(ETCPurchaseStatus.CANCELED);
+                        throw new IOException("canceled");
                     }
                     Sink foldedSink = pipe.getFoldedSink();
                     if (foldedSink == null) {
@@ -280,7 +279,7 @@ public final class Pipe {
                         throw new IllegalStateException("closed");
                     }
                     if (pipe.getCanceled()) {
-                        throw new IOException(ETCPurchaseStatus.CANCELED);
+                        throw new IOException("canceled");
                     }
                     while (pipe.getBuffer().size() == 0) {
                         if (pipe.getSinkClosed()) {
@@ -289,7 +288,7 @@ public final class Pipe {
                         }
                         this.timeout.awaitSignal(pipe.getCondition());
                         if (pipe.getCanceled()) {
-                            throw new IOException(ETCPurchaseStatus.CANCELED);
+                            throw new IOException("canceled");
                         }
                     }
                     long j2 = pipe.getBuffer().read(sink, byteCount);
@@ -396,8 +395,6 @@ public final class Pipe {
     }
 
     public final void fold(@NotNull Sink sink) throws IOException {
-        Buffer buffer;
-        boolean z;
         Intrinsics.checkNotNullParameter(sink, "sink");
         while (true) {
             ReentrantLock reentrantLock = this.lock;
@@ -408,51 +405,40 @@ public final class Pipe {
                 }
                 if (this.canceled) {
                     this.foldedSink = sink;
-                    throw new IOException(ETCPurchaseStatus.CANCELED);
+                    throw new IOException("canceled");
                 }
-                boolean z2 = this.sinkClosed;
-                Buffer buffer2 = null;
                 if (this.buffer.exhausted()) {
                     this.sourceClosed = true;
                     this.foldedSink = sink;
-                    buffer = null;
-                    z = true;
-                } else {
-                    buffer = new Buffer();
-                    Buffer buffer3 = this.buffer;
-                    buffer.write(buffer3, buffer3.size());
-                    this.condition.signalAll();
-                    z = false;
-                }
-                Unit unit = Unit.INSTANCE;
-                reentrantLock.unlock();
-                if (z) {
-                    if (z2) {
-                        sink.close();
-                        return;
-                    }
+                    reentrantLock.unlock();
                     return;
                 }
-                if (buffer == null) {
-                    try {
-                        Intrinsics.throwUninitializedPropertyAccessException("sinkBuffer");
-                    } catch (Throwable th) {
-                        ReentrantLock reentrantLock2 = this.lock;
-                        reentrantLock2.lock();
-                        try {
-                            this.sourceClosed = true;
-                            this.condition.signalAll();
-                            Unit unit2 = Unit.INSTANCE;
-                            throw th;
-                        } finally {
-                            reentrantLock2.unlock();
-                        }
+                boolean z = this.sinkClosed;
+                Buffer buffer = new Buffer();
+                Buffer buffer2 = this.buffer;
+                buffer.write(buffer2, buffer2.size());
+                this.condition.signalAll();
+                Unit unit = Unit.INSTANCE;
+                reentrantLock.unlock();
+                try {
+                    sink.write(buffer, buffer.size());
+                    if (z) {
+                        sink.close();
+                    } else {
+                        sink.flush();
                     }
-                } else {
-                    buffer2 = buffer;
+                } catch (Throwable th) {
+                    ReentrantLock reentrantLock2 = this.lock;
+                    reentrantLock2.lock();
+                    try {
+                        this.sourceClosed = true;
+                        this.condition.signalAll();
+                        Unit unit2 = Unit.INSTANCE;
+                        throw th;
+                    } finally {
+                        reentrantLock2.unlock();
+                    }
                 }
-                sink.write(buffer2, buffer.size());
-                sink.flush();
             } catch (Throwable th2) {
                 reentrantLock.unlock();
                 throw th2;

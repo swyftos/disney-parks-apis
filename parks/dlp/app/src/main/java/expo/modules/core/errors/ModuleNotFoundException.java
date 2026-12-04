@@ -2,7 +2,7 @@ package expo.modules.core.errors;
 
 import expo.modules.core.interfaces.CodedThrowable;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class ModuleNotFoundException extends CodedException implements CodedThrowable {
     public ModuleNotFoundException(String str) {
         super("Module '" + str + "' not found. Are you sure all modules are linked correctly?");

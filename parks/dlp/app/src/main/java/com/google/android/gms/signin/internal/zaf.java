@@ -6,7 +6,7 @@ import android.os.Parcel;
 import android.os.RemoteException;
 import com.google.android.gms.common.internal.IAccountAccessor;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class zaf extends com.google.android.gms.internal.base.zaa implements IInterface {
     zaf(IBinder iBinder) {
         super(iBinder, "com.google.android.gms.signin.internal.ISignInService");

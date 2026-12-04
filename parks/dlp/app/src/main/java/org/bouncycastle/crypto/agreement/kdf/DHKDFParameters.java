@@ -3,14 +3,12 @@ package org.bouncycastle.crypto.agreement.kdf;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.crypto.DerivationParameters;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class DHKDFParameters implements DerivationParameters {
     private ASN1ObjectIdentifier algorithm;
     private byte[] extraInfo;
     private int keySize;
-
-    /* JADX INFO: renamed from: z */
-    private byte[] f4140z;
+    private byte[] z;
 
     public DHKDFParameters(ASN1ObjectIdentifier aSN1ObjectIdentifier, int i, byte[] bArr) {
         this(aSN1ObjectIdentifier, i, bArr, null);
@@ -19,7 +17,7 @@ public class DHKDFParameters implements DerivationParameters {
     public DHKDFParameters(ASN1ObjectIdentifier aSN1ObjectIdentifier, int i, byte[] bArr, byte[] bArr2) {
         this.algorithm = aSN1ObjectIdentifier;
         this.keySize = i;
-        this.f4140z = bArr;
+        this.z = bArr;
         this.extraInfo = bArr2;
     }
 
@@ -36,6 +34,6 @@ public class DHKDFParameters implements DerivationParameters {
     }
 
     public byte[] getZ() {
-        return this.f4140z;
+        return this.z;
     }
 }

@@ -12,7 +12,7 @@ import com.facebook.infer.annotation.Nullsafe;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class RoundedCornersDrawable extends ForwardingDrawable implements Rounded {
     private int mBorderColor;
@@ -214,21 +214,19 @@ public class RoundedCornersDrawable extends ForwardingDrawable implements Rounde
         rectF4.inset((-f4) / 2.0f, (-f4) / 2.0f);
     }
 
-    /* JADX INFO: renamed from: com.facebook.drawee.drawable.RoundedCornersDrawable$1 */
-    static /* synthetic */ class C30571 {
-
-        /* JADX INFO: renamed from: $SwitchMap$com$facebook$drawee$drawable$RoundedCornersDrawable$Type */
-        static final /* synthetic */ int[] f3353xda0cffae;
+    /* JADX INFO: renamed from: com.facebook.drawee.drawable.RoundedCornersDrawable$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
+        static final /* synthetic */ int[] $SwitchMap$com$facebook$drawee$drawable$RoundedCornersDrawable$Type;
 
         static {
             int[] iArr = new int[Type.values().length];
-            f3353xda0cffae = iArr;
+            $SwitchMap$com$facebook$drawee$drawable$RoundedCornersDrawable$Type = iArr;
             try {
                 iArr[Type.CLIPPING.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f3353xda0cffae[Type.OVERLAY_COLOR.ordinal()] = 2;
+                $SwitchMap$com$facebook$drawee$drawable$RoundedCornersDrawable$Type[Type.OVERLAY_COLOR.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
         }
@@ -237,7 +235,7 @@ public class RoundedCornersDrawable extends ForwardingDrawable implements Rounde
     @Override // com.facebook.drawee.drawable.ForwardingDrawable, android.graphics.drawable.Drawable
     public void draw(Canvas canvas) {
         this.mBounds.set(getBounds());
-        int i = C30571.f3353xda0cffae[this.mType.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$facebook$drawee$drawable$RoundedCornersDrawable$Type[this.mType.ordinal()];
         if (i == 1) {
             int iSave = canvas.save();
             canvas.clipPath(this.mPath);

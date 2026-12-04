@@ -7,7 +7,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final class GapWorker implements Runnable {
     static final ThreadLocal sGapWorker = new ThreadLocal();
     static Comparator sTaskComparator = new Comparator() { // from class: androidx.recyclerview.widget.GapWorker.1

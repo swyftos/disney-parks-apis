@@ -7,14 +7,12 @@ import android.icu.util.Calendar;
 import android.icu.util.TimeZone;
 import android.icu.util.ULocale;
 import androidx.annotation.RequiresApi;
-import androidx.core.text.util.LocalePreferences;
-import com.reactcommunity.rndatetimepicker.RNConstants;
 import java.text.AttributedCharacterIterator;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class PlatformDateTimeFormatterICU implements IPlatformDateTimeFormatter {
     private DateFormat mDateFormat = null;
 
@@ -57,7 +55,7 @@ public class PlatformDateTimeFormatterICU implements IPlatformDateTimeFormatter 
             return "second";
         }
         if (attribute == DateFormat.Field.TIME_ZONE) {
-            return RNConstants.ARG_TZ_NAME;
+            return "timeZoneName";
         }
         if (attribute == DateFormat.Field.AM_PM) {
             return "dayPeriod";
@@ -129,7 +127,7 @@ public class PlatformDateTimeFormatterICU implements IPlatformDateTimeFormatter 
     }
 
     static int toICUDateStyle(IPlatformDateTimeFormatter.DateStyle dateStyle) throws JSRangeErrorException {
-        int i = C30671.f3379x57fd8156[dateStyle.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$facebook$hermes$intl$IPlatformDateTimeFormatter$DateStyle[dateStyle.ordinal()];
         if (i == 1) {
             return 0;
         }
@@ -145,65 +143,61 @@ public class PlatformDateTimeFormatterICU implements IPlatformDateTimeFormatter 
         throw new JSRangeErrorException("Invalid DateStyle: " + dateStyle.toString());
     }
 
-    /* JADX INFO: renamed from: com.facebook.hermes.intl.PlatformDateTimeFormatterICU$1 */
-    static /* synthetic */ class C30671 {
-
-        /* JADX INFO: renamed from: $SwitchMap$com$facebook$hermes$intl$IPlatformDateTimeFormatter$DateStyle */
-        static final /* synthetic */ int[] f3379x57fd8156;
-
-        /* JADX INFO: renamed from: $SwitchMap$com$facebook$hermes$intl$IPlatformDateTimeFormatter$TimeStyle */
-        static final /* synthetic */ int[] f3380x69023997;
+    /* JADX INFO: renamed from: com.facebook.hermes.intl.PlatformDateTimeFormatterICU$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
+        static final /* synthetic */ int[] $SwitchMap$com$facebook$hermes$intl$IPlatformDateTimeFormatter$DateStyle;
+        static final /* synthetic */ int[] $SwitchMap$com$facebook$hermes$intl$IPlatformDateTimeFormatter$TimeStyle;
 
         static {
             int[] iArr = new int[IPlatformDateTimeFormatter.TimeStyle.values().length];
-            f3380x69023997 = iArr;
+            $SwitchMap$com$facebook$hermes$intl$IPlatformDateTimeFormatter$TimeStyle = iArr;
             try {
                 iArr[IPlatformDateTimeFormatter.TimeStyle.FULL.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f3380x69023997[IPlatformDateTimeFormatter.TimeStyle.LONG.ordinal()] = 2;
+                $SwitchMap$com$facebook$hermes$intl$IPlatformDateTimeFormatter$TimeStyle[IPlatformDateTimeFormatter.TimeStyle.LONG.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                f3380x69023997[IPlatformDateTimeFormatter.TimeStyle.MEDIUM.ordinal()] = 3;
+                $SwitchMap$com$facebook$hermes$intl$IPlatformDateTimeFormatter$TimeStyle[IPlatformDateTimeFormatter.TimeStyle.MEDIUM.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
             try {
-                f3380x69023997[IPlatformDateTimeFormatter.TimeStyle.SHORT.ordinal()] = 4;
+                $SwitchMap$com$facebook$hermes$intl$IPlatformDateTimeFormatter$TimeStyle[IPlatformDateTimeFormatter.TimeStyle.SHORT.ordinal()] = 4;
             } catch (NoSuchFieldError unused4) {
             }
             try {
-                f3380x69023997[IPlatformDateTimeFormatter.TimeStyle.UNDEFINED.ordinal()] = 5;
+                $SwitchMap$com$facebook$hermes$intl$IPlatformDateTimeFormatter$TimeStyle[IPlatformDateTimeFormatter.TimeStyle.UNDEFINED.ordinal()] = 5;
             } catch (NoSuchFieldError unused5) {
             }
             int[] iArr2 = new int[IPlatformDateTimeFormatter.DateStyle.values().length];
-            f3379x57fd8156 = iArr2;
+            $SwitchMap$com$facebook$hermes$intl$IPlatformDateTimeFormatter$DateStyle = iArr2;
             try {
                 iArr2[IPlatformDateTimeFormatter.DateStyle.FULL.ordinal()] = 1;
             } catch (NoSuchFieldError unused6) {
             }
             try {
-                f3379x57fd8156[IPlatformDateTimeFormatter.DateStyle.LONG.ordinal()] = 2;
+                $SwitchMap$com$facebook$hermes$intl$IPlatformDateTimeFormatter$DateStyle[IPlatformDateTimeFormatter.DateStyle.LONG.ordinal()] = 2;
             } catch (NoSuchFieldError unused7) {
             }
             try {
-                f3379x57fd8156[IPlatformDateTimeFormatter.DateStyle.MEDIUM.ordinal()] = 3;
+                $SwitchMap$com$facebook$hermes$intl$IPlatformDateTimeFormatter$DateStyle[IPlatformDateTimeFormatter.DateStyle.MEDIUM.ordinal()] = 3;
             } catch (NoSuchFieldError unused8) {
             }
             try {
-                f3379x57fd8156[IPlatformDateTimeFormatter.DateStyle.SHORT.ordinal()] = 4;
+                $SwitchMap$com$facebook$hermes$intl$IPlatformDateTimeFormatter$DateStyle[IPlatformDateTimeFormatter.DateStyle.SHORT.ordinal()] = 4;
             } catch (NoSuchFieldError unused9) {
             }
             try {
-                f3379x57fd8156[IPlatformDateTimeFormatter.DateStyle.UNDEFINED.ordinal()] = 5;
+                $SwitchMap$com$facebook$hermes$intl$IPlatformDateTimeFormatter$DateStyle[IPlatformDateTimeFormatter.DateStyle.UNDEFINED.ordinal()] = 5;
             } catch (NoSuchFieldError unused10) {
             }
         }
     }
 
     static int toICUTimeStyle(IPlatformDateTimeFormatter.TimeStyle timeStyle) throws JSRangeErrorException {
-        int i = C30671.f3380x69023997[timeStyle.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$facebook$hermes$intl$IPlatformDateTimeFormatter$TimeStyle[timeStyle.ordinal()];
         if (i == 1) {
             return 0;
         }
@@ -247,9 +241,9 @@ public class PlatformDateTimeFormatterICU implements IPlatformDateTimeFormatter 
             HashMap<String, String> unicodeExtensions = iLocaleObject.getUnicodeExtensions();
             if (unicodeExtensions.containsKey("hc")) {
                 String str = unicodeExtensions.get("hc");
-                if (str == LocalePreferences.HourCycle.H11 || str == LocalePreferences.HourCycle.H12) {
+                if (str == "h11" || str == "h12") {
                     replacePatternChars(sb, new char[]{'H', 'K', 'k'}, 'h');
-                } else if (str == LocalePreferences.HourCycle.H23 || str == LocalePreferences.HourCycle.H24) {
+                } else if (str == "h23" || str == "h24") {
                     replacePatternChars(sb, new char[]{'h', 'H', 'K'}, 'k');
                 }
             }

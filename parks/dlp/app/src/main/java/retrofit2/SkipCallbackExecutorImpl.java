@@ -3,7 +3,7 @@ package retrofit2;
 import gherkin.GherkinLanguageConstants;
 import java.lang.annotation.Annotation;
 
-/* JADX INFO: loaded from: classes7.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class SkipCallbackExecutorImpl implements SkipCallbackExecutor {
     private static final SkipCallbackExecutor INSTANCE = new SkipCallbackExecutorImpl();
 

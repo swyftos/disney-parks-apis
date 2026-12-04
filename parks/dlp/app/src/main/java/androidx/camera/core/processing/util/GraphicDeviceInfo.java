@@ -4,7 +4,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.RestrictTo;
 import com.google.auto.value.AutoValue;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @AutoValue
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public abstract class GraphicDeviceInfo {

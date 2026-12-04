@@ -1,6 +1,5 @@
 package kotlin.reflect.jvm.internal.impl.name;
 
-import androidx.test.internal.runner.listener.InstrumentationResultPrinter;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
@@ -12,7 +11,7 @@ import kotlin.jvm.internal.SourceDebugExtension;
 import kotlin.ranges.RangesKt;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nStandardClassIds.kt\nKotlin\n*S Kotlin\n*F\n+ 1 StandardClassIds.kt\norg/jetbrains/kotlin/name/StandardClassIds\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,287:1\n1279#2,2:288\n1293#2,4:290\n1279#2,2:294\n1293#2,4:296\n*S KotlinDebug\n*F\n+ 1 StandardClassIds.kt\norg/jetbrains/kotlin/name/StandardClassIds\n*L\n95#1:288,2\n95#1:290,4\n99#1:294,2\n99#1:296,4\n*E\n"})
 public final class StandardClassIds {
     private static final ClassId Annotation;
@@ -153,11 +152,11 @@ public final class StandardClassIds {
         FqName fqNameChild13 = fqName.child(Name.identifier("concurrent"));
         Intrinsics.checkNotNullExpressionValue(fqNameChild13, "child(...)");
         BASE_CONCURRENT_PACKAGE = fqNameChild13;
-        FqName fqNameChild14 = fqName.child(Name.identifier(InstrumentationResultPrinter.REPORT_KEY_NAME_TEST));
+        FqName fqNameChild14 = fqName.child(Name.identifier("test"));
         Intrinsics.checkNotNullExpressionValue(fqNameChild14, "child(...)");
         BASE_TEST_PACKAGE = fqNameChild14;
-        builtInsPackagesWithDefaultNamedImport = SetsKt.setOf((Object[]) new FqName[]{fqName, fqNameChild2, fqNameChild3, fqNameChild7});
-        builtInsPackages = SetsKt.setOf((Object[]) new FqName[]{fqName, fqNameChild2, fqNameChild3, fqNameChild7, fqNameChild, fqNameChild8, fqNameChild10});
+        builtInsPackagesWithDefaultNamedImport = SetsKt.setOf(new FqName[]{fqName, fqNameChild2, fqNameChild3, fqNameChild7});
+        builtInsPackages = SetsKt.setOf(new FqName[]{fqName, fqNameChild2, fqNameChild3, fqNameChild7, fqNameChild, fqNameChild8, fqNameChild10});
         Nothing = StandardClassIdsKt.baseId("Nothing");
         Unit = StandardClassIdsKt.baseId("Unit");
         Any = StandardClassIdsKt.baseId("Any");
@@ -203,16 +202,16 @@ public final class StandardClassIds {
         Comparable = StandardClassIdsKt.baseId("Comparable");
         Number = StandardClassIdsKt.baseId("Number");
         Function = StandardClassIdsKt.baseId("Function");
-        Set of = SetsKt.setOf((Object[]) new ClassId[]{classIdBaseId, classIdBaseId2, classIdBaseId3, classIdBaseId4, classIdBaseId5, classIdBaseId6, classIdBaseId7, classIdBaseId8});
+        Set of = SetsKt.setOf(new ClassId[]{classIdBaseId, classIdBaseId2, classIdBaseId3, classIdBaseId4, classIdBaseId5, classIdBaseId6, classIdBaseId7, classIdBaseId8});
         primitiveTypes = of;
-        signedIntegerTypes = SetsKt.setOf((Object[]) new ClassId[]{classIdBaseId3, classIdBaseId4, classIdBaseId5, classIdBaseId6});
+        signedIntegerTypes = SetsKt.setOf(new ClassId[]{classIdBaseId3, classIdBaseId4, classIdBaseId5, classIdBaseId6});
         LinkedHashMap linkedHashMap = new LinkedHashMap(RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault(of, 10)), 16));
         for (Object obj : of) {
             linkedHashMap.put(obj, StandardClassIdsKt.primitiveArrayId(((ClassId) obj).getShortClassName()));
         }
         primitiveArrayTypeByElementType = linkedHashMap;
         elementTypeByPrimitiveArrayType = StandardClassIdsKt.inverseMap(linkedHashMap);
-        Set of2 = SetsKt.setOf((Object[]) new ClassId[]{UByte, UShort, UInt, ULong});
+        Set of2 = SetsKt.setOf(new ClassId[]{UByte, UShort, UInt, ULong});
         unsignedTypes = of2;
         LinkedHashMap linkedHashMap2 = new LinkedHashMap(RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault(of2, 10)), 16));
         for (Object obj2 : of2) {
@@ -222,9 +221,9 @@ public final class StandardClassIds {
         elementTypeByUnsignedArrayType = StandardClassIdsKt.inverseMap(linkedHashMap2);
         Set set = primitiveTypes;
         Set set2 = unsignedTypes;
-        Set setPlus = SetsKt.plus(set, (Iterable) set2);
+        Set setPlus = SetsKt.plus(set, set2);
         ClassId classId = String;
-        constantAllowedTypes = SetsKt.plus((Set<? extends ClassId>) setPlus, classId);
+        constantAllowedTypes = SetsKt.plus(setPlus, classId);
         Continuation = StandardClassIdsKt.coroutinesId("Continuation");
         Iterator = StandardClassIdsKt.collectionsId("Iterator");
         Iterable = StandardClassIdsKt.collectionsId("Iterable");
@@ -257,7 +256,7 @@ public final class StandardClassIds {
         AnnotationTarget = StandardClassIdsKt.annotationId("AnnotationTarget");
         DeprecationLevel = StandardClassIdsKt.baseId("DeprecationLevel");
         EnumEntries = StandardClassIdsKt.enumsId("EnumEntries");
-        allBuiltinTypes = SetsKt.plus((Set<? extends ClassId>) SetsKt.plus((Set<? extends ClassId>) SetsKt.plus((Set<? extends ClassId>) SetsKt.plus((Set<? extends ClassId>) SetsKt.plus(set, (Iterable) set2), classId), Unit), Any), Enum);
+        allBuiltinTypes = SetsKt.plus(SetsKt.plus(SetsKt.plus(SetsKt.plus(SetsKt.plus(set, set2), classId), Unit), Any), Enum);
     }
 
     @NotNull

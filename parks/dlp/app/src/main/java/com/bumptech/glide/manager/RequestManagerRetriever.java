@@ -15,6 +15,7 @@ import androidx.collection.ArrayMap;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentManager;
+import androidx.work.impl.WorkDatabaseVersions;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.RequestManager;
 import com.bumptech.glide.load.resource.bitmap.HardwareConfigState;
@@ -24,7 +25,7 @@ import java.util.Collection;
 import java.util.Iterator;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class RequestManagerRetriever implements Handler.Callback {
     private static final RequestManagerFactory DEFAULT_FACTORY = new RequestManagerFactory() { // from class: com.bumptech.glide.manager.RequestManagerRetriever.1
         @Override // com.bumptech.glide.manager.RequestManagerRetriever.RequestManagerFactory
@@ -190,7 +191,7 @@ public class RequestManagerRetriever implements Handler.Callback {
     }
 
     @NonNull
-    @TargetApi(17)
+    @TargetApi(WorkDatabaseVersions.VERSION_17)
     @Deprecated
     public RequestManager get(@NonNull android.app.Fragment fragment) {
         if (fragment.getActivity() == null) {

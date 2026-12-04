@@ -3,7 +3,7 @@ package org.bouncycastle.bcpg.sig;
 import org.bouncycastle.bcpg.SignatureSubpacket;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class SignatureTarget extends SignatureSubpacket {
     public SignatureTarget(boolean z, int i, int i2, byte[] bArr) {
         super(31, z, false, Arrays.concatenate(new byte[]{(byte) i, (byte) i2}, bArr));

@@ -7,7 +7,7 @@ import com.facebook.infer.annotation.Assertions;
 import com.facebook.react.bridge.ReadableArray;
 import com.facebook.react.bridge.ReadableMapKeySetIterator;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class NativeViewHierarchyOptimizer {
     private static final boolean ENABLED = true;
     private static final String TAG = "NativeViewHierarchyOptimizer";
@@ -227,7 +227,7 @@ public class NativeViewHierarchyOptimizer {
         sb.append(reactStylesDiffMap != null);
         sb.append(" - tagsWithLayout.size: ");
         sb.append(this.mTagsWithLayoutVisited.size());
-        FLog.m1303i(TAG, sb.toString());
+        FLog.i(TAG, sb.toString());
         Assertions.assertCondition(this.mTagsWithLayoutVisited.size() == 0);
         applyLayoutBase(reactShadowNode);
         for (int i2 = 0; i2 < reactShadowNode.getChildCount(); i2++) {

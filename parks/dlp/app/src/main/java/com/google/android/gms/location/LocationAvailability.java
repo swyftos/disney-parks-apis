@@ -13,7 +13,7 @@ import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 import java.util.Arrays;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNullIf;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "LocationAvailabilityCreator")
 @SafeParcelable.Reserved({1000})
 public final class LocationAvailability extends AbstractSafeParcelable implements ReflectedParcelable {

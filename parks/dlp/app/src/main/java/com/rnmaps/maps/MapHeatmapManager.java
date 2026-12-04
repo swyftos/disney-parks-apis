@@ -4,20 +4,18 @@ import com.facebook.react.bridge.ReadableArray;
 import com.facebook.react.bridge.ReadableMap;
 import com.facebook.react.uimanager.ThemedReactContext;
 import com.facebook.react.uimanager.ViewGroupManager;
-import com.facebook.react.uimanager.ViewProps;
 import com.facebook.react.uimanager.annotations.ReactProp;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.maps.android.heatmaps.Gradient;
 import com.google.maps.android.heatmaps.WeightedLatLng;
+import com.tagcommander.lib.p000serverside.schemas.TCEventPropertiesNames;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class MapHeatmapManager extends ViewGroupManager<MapHeatmap> {
-    @Override // com.facebook.react.uimanager.ViewManager, com.facebook.react.bridge.NativeModule
     public String getName() {
         return "AIRMapHeatmap";
     }
 
-    @Override // com.facebook.react.uimanager.ViewManager
     public MapHeatmap createViewInstance(ThemedReactContext themedReactContext) {
         return new MapHeatmap(themedReactContext);
     }
@@ -41,7 +39,7 @@ public class MapHeatmapManager extends ViewGroupManager<MapHeatmap> {
 
     @ReactProp(name = "gradient")
     public void setGradient(MapHeatmap mapHeatmap, ReadableMap readableMap) {
-        ReadableArray array = readableMap.getArray("colors");
+        ReadableArray array = readableMap.getArray(TCEventPropertiesNames.TCP_COLORS);
         int[] iArr = new int[array.size()];
         for (int i = 0; i < array.size(); i++) {
             iArr[i] = array.getInt(i);
@@ -58,7 +56,7 @@ public class MapHeatmapManager extends ViewGroupManager<MapHeatmap> {
         }
     }
 
-    @ReactProp(name = ViewProps.OPACITY)
+    @ReactProp(name = "opacity")
     public void setOpacity(MapHeatmap mapHeatmap, double d) {
         mapHeatmap.setOpacity(d);
     }

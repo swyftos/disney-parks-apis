@@ -1,6 +1,5 @@
 package com.urbanairship.channel;
 
-import com.urbanairship.audience.AudienceOverridesProvider;
 import com.urbanairship.http.RequestException;
 import com.urbanairship.http.RequestResult;
 import java.util.Set;
@@ -13,7 +12,7 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class ChannelSubscriptions$resolveSubscriptionLists$2 extends SuspendLambda implements Function1 {
     final /* synthetic */ String $channelId;
     int label;
@@ -53,7 +52,7 @@ final class ChannelSubscriptions$resolveSubscriptionLists$2 extends SuspendLambd
                 }
             } else {
                 Result.Companion companion = Result.INSTANCE;
-                return Result.m5276boximpl(Result.m5277constructorimpl(subscriptionsResult.getSubscriptions()));
+                return Result.m215boximpl(Result.m216constructorimpl(subscriptionsResult.getSubscriptions()));
             }
         } else {
             if (i != 1) {
@@ -63,11 +62,11 @@ final class ChannelSubscriptions$resolveSubscriptionLists$2 extends SuspendLambd
         }
         RequestResult requestResult = (RequestResult) obj;
         if (requestResult.isSuccessful() && requestResult.getValue() != null) {
-            this.this$0.subscriptionListCache.set(new SubscriptionsResult(this.$channelId, (Set) requestResult.getValue()), this.this$0.clock.currentTimeMillis() + AudienceOverridesProvider.EXPIRY_MS);
+            this.this$0.subscriptionListCache.set(new SubscriptionsResult(this.$channelId, (Set) requestResult.getValue()), this.this$0.clock.currentTimeMillis() + 600000);
             Result.Companion companion2 = Result.INSTANCE;
-            return Result.m5276boximpl(Result.m5277constructorimpl(requestResult.getValue()));
+            return Result.m215boximpl(Result.m216constructorimpl(requestResult.getValue()));
         }
         Result.Companion companion3 = Result.INSTANCE;
-        return Result.m5276boximpl(Result.m5277constructorimpl(ResultKt.createFailure(new RequestException("Failed to fetch subscription lists with status: " + requestResult.getStatus()))));
+        return Result.m215boximpl(Result.m216constructorimpl(ResultKt.createFailure(new RequestException("Failed to fetch subscription lists with status: " + requestResult.getStatus()))));
     }
 }

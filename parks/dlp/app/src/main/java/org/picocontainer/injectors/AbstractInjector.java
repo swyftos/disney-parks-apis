@@ -1,9 +1,5 @@
 package org.picocontainer.injectors;
 
-import androidx.camera.core.CameraInfo;
-import androidx.constraintlayout.core.motion.utils.TypedValues;
-import com.microsoft.appcenter.ingestion.models.properties.DoubleTypedProperty;
-import com.microsoft.appcenter.ingestion.models.properties.LongTypedProperty;
 import java.lang.reflect.AccessibleObject;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
@@ -21,7 +17,7 @@ import org.picocontainer.PicoVisitor;
 import org.picocontainer.adapters.AbstractAdapter;
 import org.picocontainer.parameters.ComponentParameter;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class AbstractInjector<T> extends AbstractAdapter<T> implements org.picocontainer.Injector<T> {
     protected transient Parameter[] parameters;
     private final boolean useNames;
@@ -134,13 +130,13 @@ public abstract class AbstractInjector<T> extends AbstractAdapter<T> implements 
                 if (name == "boolean") {
                     return Boolean.class;
                 }
-                if (name == LongTypedProperty.TYPE) {
+                if (name == "long") {
                     return Long.class;
                 }
-                if (name == TypedValues.Custom.S_FLOAT) {
+                if (name == "float") {
                     return Float.class;
                 }
-                if (name == DoubleTypedProperty.TYPE) {
+                if (name == "double") {
                     return Double.class;
                 }
                 if (name == "char") {
@@ -240,7 +236,7 @@ public abstract class AbstractInjector<T> extends AbstractAdapter<T> implements 
             stringBuffer.append("' injected via '");
             Object obj = this.accessibleObject;
             if (obj == null) {
-                obj = CameraInfo.IMPLEMENTATION_TYPE_UNKNOWN;
+                obj = "<unknown>";
             }
             stringBuffer.append(obj);
             stringBuffer.append("', but there are too many choices to inject. These:");

@@ -36,7 +36,7 @@ import java.util.StringTokenizer;
 import java.util.UUID;
 import org.slf4j.Marker;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class TypeAdapters {
     public static final TypeAdapter<BigDecimal> BIG_DECIMAL;
     public static final TypeAdapter<BigInteger> BIG_INTEGER;
@@ -118,7 +118,7 @@ public final class TypeAdapters {
                 JsonToken jsonTokenPeek = jsonReader.peek();
                 int i = 0;
                 while (jsonTokenPeek != JsonToken.END_ARRAY) {
-                    int i2 = C663932.$SwitchMap$com$google$gson$stream$JsonToken[jsonTokenPeek.ordinal()];
+                    int i2 = AnonymousClass32.$SwitchMap$com$google$gson$stream$JsonToken[jsonTokenPeek.ordinal()];
                     boolean zNextBoolean = true;
                     if (i2 != 1) {
                         if (i2 == 2) {
@@ -318,7 +318,7 @@ public final class TypeAdapters {
             @Override // gherkin.deps.com.google.gson.TypeAdapter
             public Number read(JsonReader jsonReader) throws IOException {
                 JsonToken jsonTokenPeek = jsonReader.peek();
-                int i = C663932.$SwitchMap$com$google$gson$stream$JsonToken[jsonTokenPeek.ordinal()];
+                int i = AnonymousClass32.$SwitchMap$com$google$gson$stream$JsonToken[jsonTokenPeek.ordinal()];
                 if (i == 1) {
                     return new LazilyParsedNumber(jsonReader.nextString());
                 }
@@ -351,8 +351,8 @@ public final class TypeAdapters {
             }
 
             @Override // gherkin.deps.com.google.gson.TypeAdapter
-            public void write(JsonWriter jsonWriter, Character ch2) throws IOException {
-                jsonWriter.value(ch2 == null ? null : String.valueOf(ch2));
+            public void write(JsonWriter jsonWriter, Character ch) throws IOException {
+                jsonWriter.value(ch == null ? null : String.valueOf(ch));
             }
         };
         CHARACTER = typeAdapter8;
@@ -643,7 +643,7 @@ public final class TypeAdapters {
         TypeAdapter<JsonElement> typeAdapter18 = new TypeAdapter() { // from class: gherkin.deps.com.google.gson.internal.bind.TypeAdapters.25
             @Override // gherkin.deps.com.google.gson.TypeAdapter
             public JsonElement read(JsonReader jsonReader) throws IOException {
-                switch (C663932.$SwitchMap$com$google$gson$stream$JsonToken[jsonReader.peek().ordinal()]) {
+                switch (AnonymousClass32.$SwitchMap$com$google$gson$stream$JsonToken[jsonReader.peek().ordinal()]) {
                     case 1:
                         return new JsonPrimitive((Number) new LazilyParsedNumber(jsonReader.nextString()));
                     case 2:
@@ -731,8 +731,8 @@ public final class TypeAdapters {
         };
     }
 
-    /* JADX INFO: renamed from: gherkin.deps.com.google.gson.internal.bind.TypeAdapters$32 */
-    static /* synthetic */ class C663932 {
+    /* JADX INFO: renamed from: gherkin.deps.com.google.gson.internal.bind.TypeAdapters$32, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass32 {
         static final /* synthetic */ int[] $SwitchMap$com$google$gson$stream$JsonToken;
 
         static {

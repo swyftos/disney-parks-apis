@@ -1,10 +1,9 @@
 package org.bouncycastle.asn1.crmf;
 
-import androidx.exifinterface.media.ExifInterface;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.asn1.pkcs.PKCSObjectIdentifiers;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface CRMFObjectIdentifiers {
     public static final ASN1ObjectIdentifier id_alg;
     public static final ASN1ObjectIdentifier id_alg_dh_pop;
@@ -26,13 +25,13 @@ public interface CRMFObjectIdentifiers {
         ASN1ObjectIdentifier aSN1ObjectIdentifierBranch2 = aSN1ObjectIdentifierBranch.branch("1");
         id_regCtrl = aSN1ObjectIdentifierBranch2;
         id_regCtrl_regToken = aSN1ObjectIdentifierBranch2.branch("1");
-        id_regCtrl_authenticator = aSN1ObjectIdentifierBranch2.branch(ExifInterface.GPS_MEASUREMENT_2D);
-        id_regCtrl_pkiPublicationInfo = aSN1ObjectIdentifierBranch2.branch(ExifInterface.GPS_MEASUREMENT_3D);
+        id_regCtrl_authenticator = aSN1ObjectIdentifierBranch2.branch("2");
+        id_regCtrl_pkiPublicationInfo = aSN1ObjectIdentifierBranch2.branch("3");
         id_regCtrl_pkiArchiveOptions = aSN1ObjectIdentifierBranch2.branch("4");
         id_ct_encKeyWithID = PKCSObjectIdentifiers.id_ct.branch("21");
         ASN1ObjectIdentifier aSN1ObjectIdentifierBranch3 = aSN1ObjectIdentifier.branch("6");
         id_alg = aSN1ObjectIdentifierBranch3;
-        id_dh_sig_hmac_sha1 = aSN1ObjectIdentifierBranch3.branch(ExifInterface.GPS_MEASUREMENT_3D);
+        id_dh_sig_hmac_sha1 = aSN1ObjectIdentifierBranch3.branch("3");
         id_alg_dh_pop = aSN1ObjectIdentifierBranch3.branch("4");
     }
 }

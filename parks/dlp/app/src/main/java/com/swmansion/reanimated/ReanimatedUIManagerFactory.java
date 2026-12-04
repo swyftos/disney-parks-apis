@@ -10,7 +10,7 @@ import com.facebook.react.uimanager.ViewManagerRegistry;
 import java.lang.reflect.Field;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ReanimatedUIManagerFactory {
     static UIManagerModule create(ReactApplicationContext reactApplicationContext, List<ViewManager> list, int i) {
         ViewManagerRegistry viewManagerRegistry = new ViewManagerRegistry(list);

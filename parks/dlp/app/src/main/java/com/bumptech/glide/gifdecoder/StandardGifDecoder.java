@@ -4,7 +4,6 @@ import android.graphics.Bitmap;
 import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.fragment.app.FragmentTransaction;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -13,7 +12,7 @@ import java.nio.ByteOrder;
 import java.util.Arrays;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class StandardGifDecoder implements GifDecoder {
     private static final String TAG = "StandardGifDecoder";
     private int[] act;
@@ -357,12 +356,12 @@ public class StandardGifDecoder implements GifDecoder {
                         i3 = i4;
                     }
                 }
-                int i5 = gifFrame2.f1006ih;
+                int i5 = gifFrame2.ih;
                 int i6 = this.sampleSize;
                 int i7 = i5 / i6;
-                int i8 = gifFrame2.f1009iy / i6;
-                int i9 = gifFrame2.f1007iw / i6;
-                int i10 = gifFrame2.f1008ix / i6;
+                int i8 = gifFrame2.iy / i6;
+                int i9 = gifFrame2.iw / i6;
+                int i10 = gifFrame2.ix / i6;
                 int i11 = this.downsampledWidth;
                 int i12 = (i8 * i11) + i10;
                 int i13 = (i7 * i11) + i12;
@@ -401,10 +400,10 @@ public class StandardGifDecoder implements GifDecoder {
     private void copyIntoScratchFast(GifFrame gifFrame) {
         GifFrame gifFrame2 = gifFrame;
         int[] iArr = this.mainScratch;
-        int i = gifFrame2.f1006ih;
-        int i2 = gifFrame2.f1009iy;
-        int i3 = gifFrame2.f1007iw;
-        int i4 = gifFrame2.f1008ix;
+        int i = gifFrame2.ih;
+        int i2 = gifFrame2.iy;
+        int i3 = gifFrame2.iw;
+        int i4 = gifFrame2.ix;
         boolean z = this.framePointer == 0;
         int i5 = this.downsampledWidth;
         byte[] bArr = this.mainPixels;
@@ -419,7 +418,7 @@ public class StandardGifDecoder implements GifDecoder {
             if (i10 < i9) {
                 i9 = i10;
             }
-            int i11 = gifFrame2.f1007iw * i6;
+            int i11 = gifFrame2.iw * i6;
             int i12 = i8;
             while (i12 < i9) {
                 byte b2 = bArr[i11];
@@ -451,12 +450,12 @@ public class StandardGifDecoder implements GifDecoder {
         int i4;
         int i5;
         int[] iArr = this.mainScratch;
-        int i6 = gifFrame.f1006ih;
+        int i6 = gifFrame.ih;
         int i7 = this.sampleSize;
         int i8 = i6 / i7;
-        int i9 = gifFrame.f1009iy / i7;
-        int i10 = gifFrame.f1007iw / i7;
-        int i11 = gifFrame.f1008ix / i7;
+        int i9 = gifFrame.iy / i7;
+        int i10 = gifFrame.iw / i7;
+        int i11 = gifFrame.ix / i7;
         boolean z = this.framePointer == 0;
         int i12 = this.downsampledWidth;
         int i13 = this.downsampledHeight;
@@ -505,7 +504,7 @@ public class StandardGifDecoder implements GifDecoder {
                     i22 = i23;
                 }
                 i3 = i2;
-                int i24 = i16 * i7 * gifFrame.f1007iw;
+                int i24 = i16 * i7 * gifFrame.iw;
                 if (!z2) {
                     i5 = i9;
                     int i25 = ((i22 - i21) * i7) + i24;
@@ -515,7 +514,7 @@ public class StandardGifDecoder implements GifDecoder {
                         if (i26 >= i22) {
                             break;
                         }
-                        int iAverageColorsNear = averageColorsNear(i24, i25, gifFrame.f1007iw);
+                        int iAverageColorsNear = averageColorsNear(i24, i25, gifFrame.iw);
                         if (iAverageColorsNear != 0) {
                             iArr[i26] = iAverageColorsNear;
                         } else if (z && bool2 == null) {
@@ -624,8 +623,8 @@ public class StandardGifDecoder implements GifDecoder {
             i = gifHeader.width;
             i2 = gifHeader.height;
         } else {
-            i = gifFrame.f1007iw;
-            i2 = gifFrame.f1006ih;
+            i = gifFrame.iw;
+            i2 = gifFrame.ih;
         }
         int i3 = i * i2;
         byte[] bArr = standardGifDecoder.mainPixels;
@@ -642,7 +641,7 @@ public class StandardGifDecoder implements GifDecoder {
         }
         byte[] bArr3 = standardGifDecoder.suffix;
         if (standardGifDecoder.pixelStack == null) {
-            standardGifDecoder.pixelStack = new byte[FragmentTransaction.TRANSIT_FRAGMENT_OPEN];
+            standardGifDecoder.pixelStack = new byte[4097];
         }
         byte[] bArr4 = standardGifDecoder.pixelStack;
         int i4 = readByte();

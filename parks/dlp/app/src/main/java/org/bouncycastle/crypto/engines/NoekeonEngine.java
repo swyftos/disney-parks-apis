@@ -1,6 +1,6 @@
 package org.bouncycastle.crypto.engines;
 
-import com.google.common.base.Ascii;
+import org.bouncycastle.bcpg.sig.RevocationKeyTags;
 import org.bouncycastle.crypto.BlockCipher;
 import org.bouncycastle.crypto.CipherParameters;
 import org.bouncycastle.crypto.DataLengthException;
@@ -10,13 +10,11 @@ import org.bouncycastle.crypto.signers.PSSSigner;
 import org.bouncycastle.util.Integers;
 import org.bouncycastle.util.Pack;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class NoekeonEngine implements BlockCipher {
-    private static final byte[] roundConstants = {-128, Ascii.ESC, 54, 108, -40, -85, 77, -102, 47, 94, PSSSigner.TRAILER_IMPLICIT, 99, -58, -105, 53, 106, -44};
+    private static final byte[] roundConstants = {RevocationKeyTags.CLASS_DEFAULT, 27, 54, 108, -40, -85, 77, -102, 47, 94, PSSSigner.TRAILER_IMPLICIT, 99, -58, -105, 53, 106, -44};
     private boolean _forEncryption;
-
-    /* JADX INFO: renamed from: k */
-    private final int[] f4378k = new int[4];
+    private final int[] k = new int[4];
     private boolean _initialised = false;
 
     private int decryptBlock(byte[] bArr, int i, byte[] bArr2, int i2) {
@@ -24,7 +22,7 @@ public class NoekeonEngine implements BlockCipher {
         int iBigEndianToInt2 = Pack.bigEndianToInt(bArr, i + 4);
         int iBigEndianToInt3 = Pack.bigEndianToInt(bArr, i + 8);
         int iBigEndianToInt4 = Pack.bigEndianToInt(bArr, i + 12);
-        int[] iArr = this.f4378k;
+        int[] iArr = this.k;
         int i3 = iArr[0];
         int i4 = iArr[1];
         int i5 = iArr[2];
@@ -68,7 +66,7 @@ public class NoekeonEngine implements BlockCipher {
         int iBigEndianToInt2 = Pack.bigEndianToInt(bArr, i + 4);
         int iBigEndianToInt3 = Pack.bigEndianToInt(bArr, i + 8);
         int iBigEndianToInt4 = Pack.bigEndianToInt(bArr, i + 12);
-        int[] iArr = this.f4378k;
+        int[] iArr = this.k;
         int i3 = 0;
         int i4 = iArr[0];
         int i5 = iArr[1];
@@ -125,11 +123,11 @@ public class NoekeonEngine implements BlockCipher {
         }
         this._forEncryption = z;
         this._initialised = true;
-        Pack.bigEndianToInt(((KeyParameter) cipherParameters).getKey(), 0, this.f4378k, 0, 4);
+        Pack.bigEndianToInt(((KeyParameter) cipherParameters).getKey(), 0, this.k, 0, 4);
         if (z) {
             return;
         }
-        int[] iArr = this.f4378k;
+        int[] iArr = this.k;
         int i = iArr[0];
         int i2 = iArr[1];
         int i3 = iArr[2];
@@ -140,7 +138,7 @@ public class NoekeonEngine implements BlockCipher {
         int i7 = i4 ^ iRotateLeft;
         int i8 = i6 ^ i7;
         int iRotateLeft2 = i8 ^ (Integers.rotateLeft(i8, 8) ^ Integers.rotateLeft(i8, 24));
-        int[] iArr2 = this.f4378k;
+        int[] iArr2 = this.k;
         iArr2[0] = i ^ iRotateLeft2;
         iArr2[1] = i6;
         iArr2[2] = i3 ^ iRotateLeft2;

@@ -4,7 +4,7 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.reflect.jvm.internal.impl.descriptors.TypeParameterDescriptor;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ErasureProjectionComputer {
     public static /* synthetic */ TypeProjection computeProjection$default(ErasureProjectionComputer erasureProjectionComputer, TypeParameterDescriptor typeParameterDescriptor, ErasureTypeAttributes erasureTypeAttributes, TypeParameterUpperBoundEraser typeParameterUpperBoundEraser, KotlinType kotlinType, int i, Object obj) {
         if (obj != null) {
@@ -17,11 +17,11 @@ public class ErasureProjectionComputer {
     }
 
     @NotNull
-    public TypeProjection computeProjection(@NotNull TypeParameterDescriptor parameter, @NotNull ErasureTypeAttributes typeAttr, @NotNull TypeParameterUpperBoundEraser typeParameterUpperBoundEraser, @NotNull KotlinType erasedUpperBound) {
-        Intrinsics.checkNotNullParameter(parameter, "parameter");
-        Intrinsics.checkNotNullParameter(typeAttr, "typeAttr");
+    public TypeProjection computeProjection(@NotNull TypeParameterDescriptor typeParameterDescriptor, @NotNull ErasureTypeAttributes erasureTypeAttributes, @NotNull TypeParameterUpperBoundEraser typeParameterUpperBoundEraser, @NotNull KotlinType kotlinType) {
+        Intrinsics.checkNotNullParameter(typeParameterDescriptor, "parameter");
+        Intrinsics.checkNotNullParameter(erasureTypeAttributes, "typeAttr");
         Intrinsics.checkNotNullParameter(typeParameterUpperBoundEraser, "typeParameterUpperBoundEraser");
-        Intrinsics.checkNotNullParameter(erasedUpperBound, "erasedUpperBound");
-        return new TypeProjectionImpl(Variance.OUT_VARIANCE, erasedUpperBound);
+        Intrinsics.checkNotNullParameter(kotlinType, "erasedUpperBound");
+        return new TypeProjectionImpl(Variance.OUT_VARIANCE, kotlinType);
     }
 }

@@ -10,7 +10,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ModelLoaderRegistry {
     private final ModelLoaderCache cache;
     private final MultiModelLoaderFactory multiModelLoaderFactory;
@@ -52,17 +52,17 @@ public class ModelLoaderRegistry {
     }
 
     @NonNull
-    public <A> List<ModelLoader<A, ?>> getModelLoaders(@NonNull A a2) {
-        List modelLoadersForClass = getModelLoadersForClass(getClass(a2));
+    public <A> List<ModelLoader<A, ?>> getModelLoaders(@NonNull A a) {
+        List modelLoadersForClass = getModelLoadersForClass(getClass(a));
         if (modelLoadersForClass.isEmpty()) {
-            throw new Registry.NoModelLoaderAvailableException(a2);
+            throw new Registry.NoModelLoaderAvailableException(a);
         }
         int size = modelLoadersForClass.size();
         List<ModelLoader<A, ?>> listEmptyList = Collections.emptyList();
         boolean z = true;
         for (int i = 0; i < size; i++) {
             ModelLoader<A, ?> modelLoader = (ModelLoader) modelLoadersForClass.get(i);
-            if (modelLoader.handles(a2)) {
+            if (modelLoader.handles(a)) {
                 if (z) {
                     listEmptyList = new ArrayList<>(size - i);
                     z = false;
@@ -71,7 +71,7 @@ public class ModelLoaderRegistry {
             }
         }
         if (listEmptyList.isEmpty()) {
-            throw new Registry.NoModelLoaderAvailableException(a2, (List<ModelLoader<A, ?>>) modelLoadersForClass);
+            throw new Registry.NoModelLoaderAvailableException(a, (List<ModelLoader<A, ?>>) modelLoadersForClass);
         }
         return listEmptyList;
     }

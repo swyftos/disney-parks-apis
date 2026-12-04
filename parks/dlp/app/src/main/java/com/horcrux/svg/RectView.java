@@ -8,45 +8,37 @@ import com.facebook.react.bridge.Dynamic;
 import com.facebook.react.bridge.ReactContext;
 import java.util.ArrayList;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @SuppressLint({"ViewConstructor"})
 class RectView extends RenderableView {
-
-    /* JADX INFO: renamed from: mH */
-    private SVGLength f3641mH;
+    private SVGLength mH;
     private SVGLength mRx;
     private SVGLength mRy;
-
-    /* JADX INFO: renamed from: mW */
-    private SVGLength f3642mW;
-
-    /* JADX INFO: renamed from: mX */
-    private SVGLength f3643mX;
-
-    /* JADX INFO: renamed from: mY */
-    private SVGLength f3644mY;
+    private SVGLength mW;
+    private SVGLength mX;
+    private SVGLength mY;
 
     public RectView(ReactContext reactContext) {
         super(reactContext);
     }
 
     public void setX(Dynamic dynamic) {
-        this.f3643mX = SVGLength.from(dynamic);
+        this.mX = SVGLength.from(dynamic);
         invalidate();
     }
 
     public void setY(Dynamic dynamic) {
-        this.f3644mY = SVGLength.from(dynamic);
+        this.mY = SVGLength.from(dynamic);
         invalidate();
     }
 
     public void setWidth(Dynamic dynamic) {
-        this.f3642mW = SVGLength.from(dynamic);
+        this.mW = SVGLength.from(dynamic);
         invalidate();
     }
 
     public void setHeight(Dynamic dynamic) {
-        this.f3641mH = SVGLength.from(dynamic);
+        this.mH = SVGLength.from(dynamic);
         invalidate();
     }
 
@@ -69,10 +61,10 @@ class RectView extends RenderableView {
         double d;
         double d2;
         Path path = new Path();
-        double dRelativeOnWidth2 = relativeOnWidth(this.f3643mX);
-        double dRelativeOnHeight2 = relativeOnHeight(this.f3644mY);
-        double dRelativeOnWidth3 = relativeOnWidth(this.f3642mW);
-        double dRelativeOnHeight3 = relativeOnHeight(this.f3641mH);
+        double dRelativeOnWidth2 = relativeOnWidth(this.mX);
+        double dRelativeOnHeight2 = relativeOnHeight(this.mY);
+        double dRelativeOnWidth3 = relativeOnWidth(this.mW);
+        double dRelativeOnHeight3 = relativeOnHeight(this.mH);
         SVGLength sVGLength = this.mRx;
         if (sVGLength != null || this.mRy != null) {
             if (sVGLength == null) {

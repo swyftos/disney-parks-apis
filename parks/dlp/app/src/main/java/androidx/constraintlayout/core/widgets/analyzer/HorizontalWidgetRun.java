@@ -4,7 +4,7 @@ import androidx.constraintlayout.core.widgets.ConstraintAnchor;
 import androidx.constraintlayout.core.widgets.ConstraintWidget;
 import androidx.constraintlayout.core.widgets.Helper;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class HorizontalWidgetRun extends WidgetRun {
     private static int[] tempDimensions = new int[2];
 
@@ -254,25 +254,23 @@ public class HorizontalWidgetRun extends WidgetRun {
         }
     }
 
-    /* JADX INFO: renamed from: androidx.constraintlayout.core.widgets.analyzer.HorizontalWidgetRun$1 */
-    static /* synthetic */ class C03811 {
-
-        /* JADX INFO: renamed from: $SwitchMap$androidx$constraintlayout$core$widgets$analyzer$WidgetRun$RunType */
-        static final /* synthetic */ int[] f62x56910102;
+    /* JADX INFO: renamed from: androidx.constraintlayout.core.widgets.analyzer.HorizontalWidgetRun$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
+        static final /* synthetic */ int[] $SwitchMap$androidx$constraintlayout$core$widgets$analyzer$WidgetRun$RunType;
 
         static {
             int[] iArr = new int[WidgetRun.RunType.values().length];
-            f62x56910102 = iArr;
+            $SwitchMap$androidx$constraintlayout$core$widgets$analyzer$WidgetRun$RunType = iArr;
             try {
                 iArr[WidgetRun.RunType.START.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f62x56910102[WidgetRun.RunType.END.ordinal()] = 2;
+                $SwitchMap$androidx$constraintlayout$core$widgets$analyzer$WidgetRun$RunType[WidgetRun.RunType.END.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                f62x56910102[WidgetRun.RunType.CENTER.ordinal()] = 3;
+                $SwitchMap$androidx$constraintlayout$core$widgets$analyzer$WidgetRun$RunType[WidgetRun.RunType.CENTER.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
         }
@@ -289,7 +287,7 @@ public class HorizontalWidgetRun extends WidgetRun {
         float dimensionRatio;
         float dimensionRatio2;
         int i2;
-        int i3 = C03811.f62x56910102[this.mRunType.ordinal()];
+        int i3 = AnonymousClass1.$SwitchMap$androidx$constraintlayout$core$widgets$analyzer$WidgetRun$RunType[this.mRunType.ordinal()];
         if (i3 == 1) {
             updateRunStart(dependency);
         } else if (i3 == 2) {

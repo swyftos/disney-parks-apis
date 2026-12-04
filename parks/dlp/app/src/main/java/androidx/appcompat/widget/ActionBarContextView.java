@@ -19,7 +19,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.ViewPropertyAnimatorCompat;
 import com.appdynamics.eumagent.runtime.InstrumentationCallbacks;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP_PREFIX})
 public class ActionBarContextView extends AbsActionBarView {
     private View mClose;
@@ -241,7 +241,7 @@ public class ActionBarContextView extends AbsActionBarView {
         this.mActionMenuPresenter = null;
         View view = this.mCloseButton;
         if (view != null) {
-            InstrumentationCallbacks.setOnClickListenerCalled(view, null);
+            InstrumentationCallbacks.setOnClickListenerCalled(view, (View.OnClickListener) null);
         }
     }
 

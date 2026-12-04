@@ -5,11 +5,12 @@ import android.util.Size;
 import androidx.annotation.NonNull;
 import androidx.camera.core.Logger;
 import androidx.camera.core.impl.Quirk;
+import androidx.media3.extractor.metadata.icy.IcyHeaders;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class ExcludedSupportedSizesQuirk implements Quirk {
     static boolean load() {
         return isOnePlus6() || isOnePlus6T() || isHuaweiP20Lite() || isSamsungJ7PrimeApi27Above() || isSamsungJ7Api27Above() || isRedmiNote9Pro() || isSamsungA05s();
@@ -66,7 +67,7 @@ public class ExcludedSupportedSizesQuirk implements Quirk {
         if (isSamsungA05s()) {
             return getSamsungA05sExcludedSizes(i);
         }
-        Logger.m34w("ExcludedSupportedSizesQuirk", "Cannot retrieve list of supported sizes to exclude on this device.");
+        Logger.w("ExcludedSupportedSizesQuirk", "Cannot retrieve list of supported sizes to exclude on this device.");
         return Collections.emptyList();
     }
 
@@ -81,7 +82,7 @@ public class ExcludedSupportedSizesQuirk implements Quirk {
         if (isSamsungJ7Api27Above()) {
             return getSamsungJ7Api27AboveExcludedSizes(str, -1, cls);
         }
-        Logger.m34w("ExcludedSupportedSizesQuirk", "Cannot retrieve list of supported sizes to exclude on this device.");
+        Logger.w("ExcludedSupportedSizesQuirk", "Cannot retrieve list of supported sizes to exclude on this device.");
         return Collections.emptyList();
     }
 
@@ -133,7 +134,7 @@ public class ExcludedSupportedSizesQuirk implements Quirk {
                 arrayList.add(new Size(2048, 1152));
                 arrayList.add(new Size(1920, 1080));
             }
-        } else if (str.equals("1") && (i == 34 || i == 35 || cls != null)) {
+        } else if (str.equals(IcyHeaders.REQUEST_HEADER_ENABLE_METADATA_VALUE) && (i == 34 || i == 35 || cls != null)) {
             arrayList.add(new Size(3264, 2448));
             arrayList.add(new Size(3264, 1836));
             arrayList.add(new Size(2448, 2448));
@@ -162,7 +163,7 @@ public class ExcludedSupportedSizesQuirk implements Quirk {
                 arrayList.add(new Size(2048, 1152));
                 arrayList.add(new Size(1920, 1080));
             }
-        } else if (str.equals("1") && (i == 34 || i == 35 || cls != null)) {
+        } else if (str.equals(IcyHeaders.REQUEST_HEADER_ENABLE_METADATA_VALUE) && (i == 34 || i == 35 || cls != null)) {
             arrayList.add(new Size(2576, 1932));
             arrayList.add(new Size(2560, 1440));
             arrayList.add(new Size(1920, 1920));

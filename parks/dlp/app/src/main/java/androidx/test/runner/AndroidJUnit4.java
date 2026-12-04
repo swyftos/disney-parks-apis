@@ -14,7 +14,7 @@ import org.junit.runner.manipulation.Sorter;
 import org.junit.runner.notification.RunNotifier;
 import org.junit.runners.model.InitializationError;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @Deprecated
 public final class AndroidJUnit4 extends Runner implements Filterable, Sortable {
     private final Runner delegate;
@@ -31,6 +31,7 @@ public final class AndroidJUnit4 extends Runner implements Filterable, Sortable 
         return loadRunner(cls, System.getProperty("android.junit.runner", "org.robolectric.RobolectricTestRunner"));
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: org.junit.runners.model.InitializationError */
     private static Runner loadRunner(Class cls, String str) throws InitializationError {
         try {
             return (Runner) Class.forName(str).getConstructor(Class.class).newInstance(cls);
@@ -52,23 +53,19 @@ public final class AndroidJUnit4 extends Runner implements Filterable, Sortable 
         }
     }
 
-    @Override // org.junit.runner.Runner, org.junit.runner.Describable
     public Description getDescription() {
         return this.delegate.getDescription();
     }
 
-    @Override // org.junit.runner.Runner
     public void run(RunNotifier runNotifier) {
         this.delegate.run(runNotifier);
     }
 
-    @Override // org.junit.runner.manipulation.Filterable
     public void filter(Filter filter) throws NoTestsRemainException {
-        ((Filterable) this.delegate).filter(filter);
+        this.delegate.filter(filter);
     }
 
-    @Override // org.junit.runner.manipulation.Sortable
     public void sort(Sorter sorter) {
-        ((Sortable) this.delegate).sort(sorter);
+        this.delegate.sort(sorter);
     }
 }

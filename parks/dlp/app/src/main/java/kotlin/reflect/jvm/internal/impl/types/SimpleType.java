@@ -1,10 +1,8 @@
 package kotlin.reflect.jvm.internal.impl.types;
 
-import ch.qos.logback.classic.spi.CallerData;
-import com.contentsquare.android.api.Currencies;
-import java.io.IOException;
 import java.util.Iterator;
-import kotlin.collections.CollectionsKt___CollectionsKt;
+import kotlin.collections.CollectionsKt;
+import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.reflect.jvm.internal.impl.descriptors.annotations.AnnotationDescriptor;
 import kotlin.reflect.jvm.internal.impl.renderer.DescriptorRenderer;
@@ -13,7 +11,7 @@ import kotlin.reflect.jvm.internal.impl.types.model.TypeArgumentListMarker;
 import kotlin.text.StringsKt;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class SimpleType extends UnwrappedType implements SimpleTypeMarker, TypeArgumentListMarker {
     @Override // kotlin.reflect.jvm.internal.impl.types.UnwrappedType
     @NotNull
@@ -28,7 +26,7 @@ public abstract class SimpleType extends UnwrappedType implements SimpleTypeMark
     }
 
     @NotNull
-    public String toString() throws IOException {
+    public String toString() {
         StringBuilder sb = new StringBuilder();
         Iterator<AnnotationDescriptor> it = getAnnotations().iterator();
         while (it.hasNext()) {
@@ -36,10 +34,10 @@ public abstract class SimpleType extends UnwrappedType implements SimpleTypeMark
         }
         sb.append(getConstructor());
         if (!getArguments().isEmpty()) {
-            CollectionsKt___CollectionsKt.joinTo(getArguments(), sb, (Currencies.CAD & 2) != 0 ? ", " : ", ", (Currencies.CAD & 4) != 0 ? "" : "<", (Currencies.CAD & 8) == 0 ? ">" : "", (Currencies.CAD & 16) != 0 ? -1 : 0, (Currencies.CAD & 32) != 0 ? "..." : null, (Currencies.CAD & 64) != 0 ? null : null);
+            CollectionsKt.joinTo$default(getArguments(), sb, ", ", "<", ">", 0, (CharSequence) null, (Function1) null, 112, (Object) null);
         }
         if (isMarkedNullable()) {
-            sb.append(CallerData.f188NA);
+            sb.append("?");
         }
         String string = sb.toString();
         Intrinsics.checkNotNullExpressionValue(string, "toString(...)");

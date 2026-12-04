@@ -5,8 +5,9 @@ import kotlin.Unit;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlinx.coroutines.JobKt;
+import org.bouncycastle.asn1.cmp.PKIFailureInfo;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class CancellableFlowImpl implements CancellableFlow {
     private final Flow flow;
 
@@ -14,11 +15,11 @@ final class CancellableFlowImpl implements CancellableFlow {
         this.flow = flow;
     }
 
-    /* JADX INFO: renamed from: kotlinx.coroutines.flow.CancellableFlowImpl$collect$2 */
-    static final class C73262 implements FlowCollector {
+    /* JADX INFO: renamed from: kotlinx.coroutines.flow.CancellableFlowImpl$collect$2, reason: invalid class name */
+    static final class AnonymousClass2 implements FlowCollector {
         final /* synthetic */ FlowCollector $collector;
 
-        C73262(FlowCollector flowCollector) {
+        AnonymousClass2(FlowCollector flowCollector) {
             this.$collector = flowCollector;
         }
 
@@ -29,8 +30,8 @@ final class CancellableFlowImpl implements CancellableFlow {
             if (continuation instanceof CancellableFlowImpl$collect$2$emit$1) {
                 cancellableFlowImpl$collect$2$emit$1 = (CancellableFlowImpl$collect$2$emit$1) continuation;
                 int i = cancellableFlowImpl$collect$2$emit$1.label;
-                if ((i & Integer.MIN_VALUE) != 0) {
-                    cancellableFlowImpl$collect$2$emit$1.label = i - Integer.MIN_VALUE;
+                if ((i & PKIFailureInfo.systemUnavail) != 0) {
+                    cancellableFlowImpl$collect$2$emit$1.label = i - PKIFailureInfo.systemUnavail;
                 } else {
                     cancellableFlowImpl$collect$2$emit$1 = new CancellableFlowImpl$collect$2$emit$1(this, continuation);
                 }
@@ -60,7 +61,7 @@ final class CancellableFlowImpl implements CancellableFlow {
 
     @Override // kotlinx.coroutines.flow.Flow
     public Object collect(FlowCollector flowCollector, Continuation continuation) {
-        Object objCollect = this.flow.collect(new C73262(flowCollector), continuation);
+        Object objCollect = this.flow.collect(new AnonymousClass2(flowCollector), continuation);
         return objCollect == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objCollect : Unit.INSTANCE;
     }
 }

@@ -11,11 +11,12 @@ import androidx.annotation.ChecksSdkIntAtLeast;
 import androidx.annotation.NonNull;
 import androidx.annotation.VisibleForTesting;
 import androidx.webkit.WebViewCompat;
+import com.bumptech.glide.integration.webp.WebpHeaderParser;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class StartupApiFeature {
 
     @VisibleForTesting
@@ -41,7 +42,7 @@ public abstract class StartupApiFeature {
         return isSupportedByFramework() || isSupportedByWebView(context);
     }
 
-    @ChecksSdkIntAtLeast(api = 21)
+    @ChecksSdkIntAtLeast(api = WebpHeaderParser.MAX_WEBP_HEADER_SIZE)
     public boolean isSupportedByWebView(@NonNull Context context) {
         Bundle metaDataFromWebViewManifestOrNull = getMetaDataFromWebViewManifestOrNull(context);
         if (metaDataFromWebViewManifestOrNull == null) {
@@ -63,7 +64,7 @@ public abstract class StartupApiFeature {
         ComponentName componentName = new ComponentName(currentWebViewPackage.packageName, METADATA_HOLDER_SERVICE_NAME);
         if (Build.VERSION.SDK_INT >= 33) {
             try {
-                return ApiHelperForTiramisu.getServiceInfo(context.getPackageManager(), componentName, ApiHelperForTiramisu.m402of(640L)).metaData;
+                return ApiHelperForTiramisu.getServiceInfo(context.getPackageManager(), componentName, ApiHelperForTiramisu.of(640L)).metaData;
             } catch (PackageManager.NameNotFoundException unused) {
                 return null;
             }
@@ -79,14 +80,13 @@ public abstract class StartupApiFeature {
         return context.getPackageManager().getServiceInfo(componentName, i);
     }
 
-    /* JADX INFO: renamed from: androidx.webkit.internal.StartupApiFeature$P */
-    public static class C1599P extends StartupApiFeature {
+    public static class P extends StartupApiFeature {
         @Override // androidx.webkit.internal.StartupApiFeature
         public final boolean isSupportedByFramework() {
             return true;
         }
 
-        C1599P(String str, String str2) {
+        P(String str, String str2) {
             super(str, str2);
         }
     }

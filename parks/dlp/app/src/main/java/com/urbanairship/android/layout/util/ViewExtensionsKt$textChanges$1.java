@@ -15,7 +15,7 @@ import kotlinx.coroutines.channels.ProduceKt;
 import kotlinx.coroutines.channels.ProducerScope;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class ViewExtensionsKt$textChanges$1 extends SuspendLambda implements Function2 {
     final /* synthetic */ EditText $this_textChanges;
     private /* synthetic */ Object L$0;
@@ -27,21 +27,18 @@ final class ViewExtensionsKt$textChanges$1 extends SuspendLambda implements Func
         this.$this_textChanges = editText;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Continuation create(Object obj, Continuation continuation) {
         ViewExtensionsKt$textChanges$1 viewExtensionsKt$textChanges$1 = new ViewExtensionsKt$textChanges$1(this.$this_textChanges, continuation);
         viewExtensionsKt$textChanges$1.L$0 = obj;
         return viewExtensionsKt$textChanges$1;
     }
 
-    @Override // kotlin.jvm.functions.Function2
     public final Object invoke(ProducerScope producerScope, Continuation continuation) {
-        return ((ViewExtensionsKt$textChanges$1) create(producerScope, continuation)).invokeSuspend(Unit.INSTANCE);
+        return create(producerScope, continuation).invokeSuspend(Unit.INSTANCE);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r1v1, types: [android.text.TextWatcher, com.urbanairship.android.layout.util.ViewExtensionsKt$textChanges$1$listener$1] */
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
@@ -63,7 +60,7 @@ final class ViewExtensionsKt$textChanges$1 extends SuspendLambda implements Func
                 @Override // android.text.TextWatcher
                 public void afterTextChanged(@NotNull Editable s) {
                     Intrinsics.checkNotNullParameter(s, "s");
-                    producerScope.mo5925trySendJP2dKIU(s.toString());
+                    producerScope.trySend-JP2dKIU(s.toString());
                 }
             };
             this.$this_textChanges.addTextChangedListener(r1);
@@ -74,14 +71,13 @@ final class ViewExtensionsKt$textChanges$1 extends SuspendLambda implements Func
                     super(0);
                 }
 
-                @Override // kotlin.jvm.functions.Function0
                 public /* bridge */ /* synthetic */ Object invoke() {
-                    m4995invoke();
+                    m634invoke();
                     return Unit.INSTANCE;
                 }
 
                 /* JADX INFO: renamed from: invoke, reason: collision with other method in class */
-                public final void m4995invoke() {
+                public final void m634invoke() {
                     editText.removeTextChangedListener(r1);
                 }
             };

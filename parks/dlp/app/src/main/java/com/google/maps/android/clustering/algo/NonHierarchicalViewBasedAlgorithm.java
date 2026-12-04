@@ -1,6 +1,5 @@
 package com.google.maps.android.clustering.algo;
 
-import androidx.camera.video.AudioStats;
 import com.google.android.gms.maps.model.CameraPosition;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.maps.android.clustering.ClusterItem;
@@ -11,7 +10,7 @@ import com.google.maps.android.quadtree.PointQuadTree;
 import java.util.ArrayList;
 import java.util.Collection;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class NonHierarchicalViewBasedAlgorithm<T extends ClusterItem> extends NonHierarchicalDistanceBasedAlgorithm<T> implements ScreenBasedAlgorithm<T> {
     private static final SphericalMercatorProjection PROJECTION = new SphericalMercatorProjection(1.0d);
     private LatLng mMapCenter;
@@ -38,13 +37,13 @@ public class NonHierarchicalViewBasedAlgorithm<T extends ClusterItem> extends No
         Bounds visibleBounds = getVisibleBounds(f);
         ArrayList arrayList = new ArrayList();
         double d = visibleBounds.minX;
-        if (d < AudioStats.AUDIO_AMPLITUDE_NONE) {
+        if (d < 0.0d) {
             arrayList.addAll(pointQuadTree.search(new Bounds(d + 1.0d, 1.0d, visibleBounds.minY, visibleBounds.maxY)));
-            visibleBounds = new Bounds(AudioStats.AUDIO_AMPLITUDE_NONE, visibleBounds.maxX, visibleBounds.minY, visibleBounds.maxY);
+            visibleBounds = new Bounds(0.0d, visibleBounds.maxX, visibleBounds.minY, visibleBounds.maxY);
         }
         double d2 = visibleBounds.maxX;
         if (d2 > 1.0d) {
-            arrayList.addAll(pointQuadTree.search(new Bounds(AudioStats.AUDIO_AMPLITUDE_NONE, d2 - 1.0d, visibleBounds.minY, visibleBounds.maxY)));
+            arrayList.addAll(pointQuadTree.search(new Bounds(0.0d, d2 - 1.0d, visibleBounds.minY, visibleBounds.maxY)));
             visibleBounds = new Bounds(visibleBounds.minX, 1.0d, visibleBounds.minY, visibleBounds.maxY);
         }
         arrayList.addAll(pointQuadTree.search(visibleBounds));
@@ -59,16 +58,16 @@ public class NonHierarchicalViewBasedAlgorithm<T extends ClusterItem> extends No
     private Bounds getVisibleBounds(float f) {
         LatLng latLng = this.mMapCenter;
         if (latLng == null) {
-            return new Bounds(AudioStats.AUDIO_AMPLITUDE_NONE, AudioStats.AUDIO_AMPLITUDE_NONE, AudioStats.AUDIO_AMPLITUDE_NONE, AudioStats.AUDIO_AMPLITUDE_NONE);
+            return new Bounds(0.0d, 0.0d, 0.0d, 0.0d);
         }
         Point point = PROJECTION.toPoint(latLng);
         double d = f;
         double dPow = ((((double) this.mViewWidth) / Math.pow(2.0d, d)) / 256.0d) / 2.0d;
         double dPow2 = ((((double) this.mViewHeight) / Math.pow(2.0d, d)) / 256.0d) / 2.0d;
-        double d2 = point.f3580x;
+        double d2 = point.x;
         double d3 = d2 - dPow;
         double d4 = dPow + d2;
-        double d5 = point.f3581y;
+        double d5 = point.y;
         return new Bounds(d3, d4, d5 - dPow2, d5 + dPow2);
     }
 }

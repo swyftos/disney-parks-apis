@@ -5,7 +5,7 @@ import com.facebook.common.logging.FLog;
 import com.facebook.react.module.annotations.ReactModule;
 import javax.inject.Provider;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class ModuleSpec {
     private static final String TAG = "ModuleSpec";
 
@@ -20,8 +20,8 @@ public class ModuleSpec {
     public static ModuleSpec nativeModuleSpec(Class<? extends NativeModule> cls, Provider<? extends NativeModule> provider) {
         ReactModule reactModule = (ReactModule) cls.getAnnotation(ReactModule.class);
         if (reactModule == null) {
-            FLog.m1331w(TAG, "Could not find @ReactModule annotation on " + cls.getName() + ". So creating the module eagerly to get the name. Consider adding an annotation to make this Lazy");
-            return new ModuleSpec(provider, provider.get2().getName());
+            FLog.w(TAG, "Could not find @ReactModule annotation on " + cls.getName() + ". So creating the module eagerly to get the name. Consider adding an annotation to make this Lazy");
+            return new ModuleSpec(provider, ((NativeModule) provider.get()).getName());
         }
         return new ModuleSpec(provider, reactModule.name());
     }

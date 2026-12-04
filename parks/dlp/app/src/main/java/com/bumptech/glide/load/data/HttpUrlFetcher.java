@@ -3,6 +3,7 @@ package com.bumptech.glide.load.data;
 import android.text.TextUtils;
 import android.util.Log;
 import androidx.annotation.NonNull;
+import com.amazonaws.http.HttpHeader;
 import com.appdynamics.eumagent.runtime.InstrumentationCallbacks;
 import com.bumptech.glide.Priority;
 import com.bumptech.glide.load.DataSource;
@@ -18,7 +19,7 @@ import java.net.URISyntaxException;
 import java.net.URL;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class HttpUrlFetcher implements DataFetcher<InputStream> {
     static final HttpUrlConnectionFactory DEFAULT_CONNECTION_FACTORY = new DefaultHttpUrlConnectionFactory();
     private final HttpUrlConnectionFactory connectionFactory;
@@ -119,7 +120,7 @@ public class HttpUrlFetcher implements DataFetcher<InputStream> {
                 HttpURLConnection httpURLConnection2 = this.urlConnection;
                 InstrumentationCallbacks.requestAboutToBeSent(httpURLConnection2);
                 try {
-                    String headerField = httpURLConnection2.getHeaderField("Location");
+                    String headerField = httpURLConnection2.getHeaderField(HttpHeader.LOCATION);
                     InstrumentationCallbacks.requestHarvestable(httpURLConnection2);
                     if (TextUtils.isEmpty(headerField)) {
                         throw new HttpException("Received empty or null redirect url", httpStatusCodeOrInvalid);

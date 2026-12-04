@@ -10,12 +10,11 @@ import android.view.View;
 import android.view.accessibility.AccessibilityEvent;
 import androidx.annotation.NonNull;
 import androidx.annotation.RestrictTo;
-import androidx.fragment.app.FragmentTransaction;
+import ch.qos.logback.core.CoreConstants;
 import com.contentsquare.android.api.Currencies;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class LinearLayoutManager extends RecyclerView.LayoutManager implements ItemTouchHelper.ViewDropHandler, RecyclerView.SmoothScroller.ScrollVectorProvider {
     public static final int HORIZONTAL = 0;
     public static final int INVALID_OFFSET = Integer.MIN_VALUE;
@@ -275,9 +274,9 @@ public class LinearLayoutManager extends RecyclerView.LayoutManager implements I
         }
         int i2 = (i < getPosition(getChildAt(0))) != this.mShouldReverseLayout ? -1 : 1;
         if (this.mOrientation == 0) {
-            return new PointF(i2, BitmapDescriptorFactory.HUE_RED);
+            return new PointF(i2, 0.0f);
         }
-        return new PointF(BitmapDescriptorFactory.HUE_RED, i2);
+        return new PointF(0.0f, i2);
     }
 
     @Override // androidx.recyclerview.widget.RecyclerView.LayoutManager
@@ -1272,7 +1271,7 @@ public class LinearLayoutManager extends RecyclerView.LayoutManager implements I
             i4 = 16388;
         } else {
             i3 = 4161;
-            i4 = FragmentTransaction.TRANSIT_FRAGMENT_OPEN;
+            i4 = 4097;
         }
         if (this.mOrientation == 0) {
             return this.mHorizontalBoundCheck.findOneViewWithinBoundFlags(i, i2, i3, i4);
@@ -1506,7 +1505,7 @@ public class LinearLayoutManager extends RecyclerView.LayoutManager implements I
         }
 
         public String toString() {
-            return "AnchorInfo{mPosition=" + this.mPosition + ", mCoordinate=" + this.mCoordinate + ", mLayoutFromEnd=" + this.mLayoutFromEnd + ", mValid=" + this.mValid + '}';
+            return "AnchorInfo{mPosition=" + this.mPosition + ", mCoordinate=" + this.mCoordinate + ", mLayoutFromEnd=" + this.mLayoutFromEnd + ", mValid=" + this.mValid + CoreConstants.CURLY_RIGHT;
         }
 
         boolean isViewValidAsAnchor(View view, RecyclerView.State state) {

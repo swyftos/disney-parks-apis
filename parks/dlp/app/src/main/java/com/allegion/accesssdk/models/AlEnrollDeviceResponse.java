@@ -3,7 +3,7 @@ package com.allegion.accesssdk.models;
 import java.io.Serializable;
 import java.util.UUID;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class AlEnrollDeviceResponse implements Serializable {
     private final UUID accountId;
     private final UUID connectedAccountId;

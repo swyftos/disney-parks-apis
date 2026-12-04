@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public abstract class AbstractMessageLite<MessageType extends AbstractMessageLite<MessageType, BuilderType>, BuilderType extends Builder<MessageType, BuilderType>> implements MessageLite {
     protected int memoizedHashCode = 0;
 
@@ -97,7 +97,7 @@ public abstract class AbstractMessageLite<MessageType extends AbstractMessageLit
     public static abstract class Builder<MessageType extends AbstractMessageLite<MessageType, BuilderType>, BuilderType extends Builder<MessageType, BuilderType>> implements MessageLite.Builder {
         @Override // 
         /* JADX INFO: renamed from: clone */
-        public abstract BuilderType mo4747clone();
+        public abstract BuilderType mo260clone();
 
         protected abstract BuilderType internalMergeFrom(MessageType messagetype);
 

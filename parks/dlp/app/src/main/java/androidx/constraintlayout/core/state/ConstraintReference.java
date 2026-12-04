@@ -7,7 +7,7 @@ import androidx.constraintlayout.core.widgets.ConstraintWidget;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class ConstraintReference implements Reference {
     private Object key;
     private float mCircularAngle;
@@ -580,8 +580,8 @@ public class ConstraintReference implements Reference {
         return marginGone(this.mState.convertDimension(obj));
     }
 
-    /* JADX INFO: renamed from: androidx.constraintlayout.core.state.ConstraintReference$1 */
-    static /* synthetic */ class C03731 {
+    /* JADX INFO: renamed from: androidx.constraintlayout.core.state.ConstraintReference$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$androidx$constraintlayout$core$state$State$Constraint;
 
         static {
@@ -666,7 +666,7 @@ public class ConstraintReference implements Reference {
     public ConstraintReference margin(int i) {
         State.Constraint constraint = this.mLast;
         if (constraint != null) {
-            switch (C03731.$SwitchMap$androidx$constraintlayout$core$state$State$Constraint[constraint.ordinal()]) {
+            switch (AnonymousClass1.$SwitchMap$androidx$constraintlayout$core$state$State$Constraint[constraint.ordinal()]) {
                 case 1:
                 case 2:
                     this.mMarginLeft = i;
@@ -715,7 +715,7 @@ public class ConstraintReference implements Reference {
     public ConstraintReference marginGone(int i) {
         State.Constraint constraint = this.mLast;
         if (constraint != null) {
-            switch (C03731.$SwitchMap$androidx$constraintlayout$core$state$State$Constraint[constraint.ordinal()]) {
+            switch (AnonymousClass1.$SwitchMap$androidx$constraintlayout$core$state$State$Constraint[constraint.ordinal()]) {
                 case 1:
                 case 2:
                     this.mMarginLeftGone = i;
@@ -775,7 +775,7 @@ public class ConstraintReference implements Reference {
         if (constraint == null) {
             return this;
         }
-        int i = C03731.$SwitchMap$androidx$constraintlayout$core$state$State$Constraint[constraint.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$androidx$constraintlayout$core$state$State$Constraint[constraint.ordinal()];
         if (i == 17) {
             this.mHorizontalBias = f;
         } else if (i != 18) {
@@ -807,7 +807,7 @@ public class ConstraintReference implements Reference {
     public ConstraintReference clear() {
         State.Constraint constraint = this.mLast;
         if (constraint != null) {
-            switch (C03731.$SwitchMap$androidx$constraintlayout$core$state$State$Constraint[constraint.ordinal()]) {
+            switch (AnonymousClass1.$SwitchMap$androidx$constraintlayout$core$state$State$Constraint[constraint.ordinal()]) {
                 case 1:
                 case 2:
                     this.mLeftToLeft = null;
@@ -901,7 +901,7 @@ public class ConstraintReference implements Reference {
         ConstraintWidget target = getTarget(obj);
         if (target == null) {
         }
-        int[] iArr = C03731.$SwitchMap$androidx$constraintlayout$core$state$State$Constraint;
+        int[] iArr = AnonymousClass1.$SwitchMap$androidx$constraintlayout$core$state$State$Constraint;
         int i = iArr[constraint.ordinal()];
         switch (iArr[constraint.ordinal()]) {
             case 1:
@@ -1033,7 +1033,7 @@ public class ConstraintReference implements Reference {
         HashMap map2 = this.mCustomFloats;
         if (map2 != null) {
             for (String str2 : map2.keySet()) {
-                this.mConstraintWidget.frame.setCustomAttribute(str2, 901, ((Float) this.mCustomFloats.get(str2)).floatValue());
+                this.mConstraintWidget.frame.setCustomAttribute(str2, TypedValues.Custom.TYPE_FLOAT, ((Float) this.mCustomFloats.get(str2)).floatValue());
             }
         }
     }

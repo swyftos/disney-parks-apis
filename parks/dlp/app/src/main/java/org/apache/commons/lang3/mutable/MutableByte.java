@@ -1,6 +1,6 @@
 package org.apache.commons.lang3.mutable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class MutableByte extends Number implements Comparable<MutableByte>, Mutable<Number> {
     private static final long serialVersionUID = -1585823265;
     private byte value;
@@ -100,7 +100,7 @@ public class MutableByte extends Number implements Comparable<MutableByte>, Muta
 
     @Override // org.apache.commons.lang3.mutable.Mutable
     @Deprecated
-    /* JADX INFO: renamed from: getValue */
+    /* JADX INFO: renamed from: getValue, reason: merged with bridge method [inline-methods] */
     public Number getValue2() {
         return Byte.valueOf(this.value);
     }

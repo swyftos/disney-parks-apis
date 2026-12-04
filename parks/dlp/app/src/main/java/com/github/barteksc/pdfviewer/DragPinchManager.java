@@ -13,7 +13,7 @@ import com.github.barteksc.pdfviewer.util.Constants;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import io.legere.pdfiumandroid.PdfDocument;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 class DragPinchManager implements GestureDetector.OnGestureListener, GestureDetector.OnDoubleTapListener, ScaleGestureDetector.OnScaleGestureListener, View.OnTouchListener {
     private AnimationManager animationManager;
     private GestureDetector gestureDetector;

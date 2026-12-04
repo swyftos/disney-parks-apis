@@ -6,9 +6,8 @@ import android.text.TextDirectionHeuristic;
 import android.text.TextDirectionHeuristics;
 import android.text.TextPaint;
 import android.text.TextUtils;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class StaticLayoutBuilderCompat {
     static final int DEFAULT_HYPHENATION_FREQUENCY = 1;
     private int end;
@@ -20,7 +19,7 @@ final class StaticLayoutBuilderCompat {
     private int start = 0;
     private Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
     private int maxLines = Integer.MAX_VALUE;
-    private float lineSpacingAdd = BitmapDescriptorFactory.HUE_RED;
+    private float lineSpacingAdd = 0.0f;
     private float lineSpacingMultiplier = 1.0f;
     private int hyphenationFrequency = DEFAULT_HYPHENATION_FREQUENCY;
     private boolean includePad = true;
@@ -106,7 +105,7 @@ final class StaticLayoutBuilderCompat {
         }
         builderObtain.setMaxLines(this.maxLines);
         float f = this.lineSpacingAdd;
-        if (f != BitmapDescriptorFactory.HUE_RED || this.lineSpacingMultiplier != 1.0f) {
+        if (f != 0.0f || this.lineSpacingMultiplier != 1.0f) {
             builderObtain.setLineSpacing(f, this.lineSpacingMultiplier);
         }
         if (this.maxLines > 1) {

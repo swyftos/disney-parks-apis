@@ -29,13 +29,13 @@ import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class ImagePipeline {
     static final ExifRotationAvailability EXIF_ROTATION_AVAILABILITY = new ExifRotationAvailability();
     private static int sNextRequestId;
     private final CaptureConfig mCaptureConfig;
     private final CaptureNode mCaptureNode;
-    private final CaptureNode.AbstractC0234In mPipelineIn;
+    private final CaptureNode.In mPipelineIn;
     private final ProcessingNode mProcessingNode;
     private final ImageCaptureConfig mUseCaseConfig;
 
@@ -68,9 +68,9 @@ public class ImagePipeline {
         } else {
             arrayList.add(Integer.valueOf(getOutputFormat()));
         }
-        CaptureNode.AbstractC0234In abstractC0234InM43of = CaptureNode.AbstractC0234In.m43of(size, imageCaptureConfig.getInputFormat(), arrayList, z, imageCaptureConfig.getImageReaderProxyProvider(), size2, i);
-        this.mPipelineIn = abstractC0234InM43of;
-        processingNode.transform(captureNode.transform(abstractC0234InM43of));
+        CaptureNode.In inOf = CaptureNode.In.of(size, imageCaptureConfig.getInputFormat(), arrayList, z, imageCaptureConfig.getImageReaderProxyProvider(), size2, i);
+        this.mPipelineIn = inOf;
+        processingNode.transform(captureNode.transform(inOf));
     }
 
     @NonNull

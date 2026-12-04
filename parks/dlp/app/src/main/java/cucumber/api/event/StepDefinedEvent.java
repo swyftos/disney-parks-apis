@@ -2,7 +2,7 @@ package cucumber.api.event;
 
 import cucumber.runtime.StepDefinition;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class StepDefinedEvent extends TimeStampedEvent {
     public final StepDefinition stepDefinition;
 

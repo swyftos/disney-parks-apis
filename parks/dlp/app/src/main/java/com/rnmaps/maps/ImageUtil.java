@@ -5,7 +5,7 @@ import android.graphics.BitmapFactory;
 import android.util.Base64;
 import java.io.ByteArrayOutputStream;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ImageUtil {
     public static Bitmap convert(String str) throws IllegalArgumentException {
         byte[] bArrDecode = Base64.decode(str.substring(str.indexOf(",") + 1), 0);

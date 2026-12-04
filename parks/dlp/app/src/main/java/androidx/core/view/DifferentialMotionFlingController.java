@@ -4,9 +4,8 @@ import android.content.Context;
 import android.view.MotionEvent;
 import android.view.VelocityTracker;
 import android.view.ViewConfiguration;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class DifferentialMotionFlingController {
     private final Context mContext;
     private final int[] mFlingVelocityThresholds;
@@ -65,8 +64,7 @@ public class DifferentialMotionFlingController {
         }
         float currentVelocity = getCurrentVelocity(motionEvent, i) * this.mTarget.getScaledScrollFactor();
         float fSignum = Math.signum(currentVelocity);
-        float f = BitmapDescriptorFactory.HUE_RED;
-        if (zCalculateFlingVelocityThresholds || (fSignum != Math.signum(this.mLastFlingVelocity) && fSignum != BitmapDescriptorFactory.HUE_RED)) {
+        if (zCalculateFlingVelocityThresholds || (fSignum != Math.signum(this.mLastFlingVelocity) && fSignum != 0.0f)) {
             this.mTarget.stopDifferentialMotionFling();
         }
         float fAbs = Math.abs(currentVelocity);
@@ -76,10 +74,7 @@ public class DifferentialMotionFlingController {
         }
         int i2 = iArr[1];
         float fMax = Math.max(-i2, Math.min(currentVelocity, i2));
-        if (this.mTarget.startDifferentialMotionFling(fMax)) {
-            f = fMax;
-        }
-        this.mLastFlingVelocity = f;
+        this.mLastFlingVelocity = this.mTarget.startDifferentialMotionFling(fMax) ? fMax : 0.0f;
     }
 
     private boolean calculateFlingVelocityThresholds(MotionEvent motionEvent, int i) {

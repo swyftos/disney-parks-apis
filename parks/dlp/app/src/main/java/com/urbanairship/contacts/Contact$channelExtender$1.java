@@ -5,8 +5,9 @@ import com.urbanairship.channel.ChannelRegistrationPayload;
 import kotlin.ResultKt;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
+import kotlin.jvm.internal.IntCompanionObject;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class Contact$channelExtender$1 implements AirshipChannel.Extender.Suspending {
     final /* synthetic */ Contact this$0;
 
@@ -22,8 +23,8 @@ final class Contact$channelExtender$1 implements AirshipChannel.Extender.Suspend
         if (continuation instanceof Contact$channelExtender$1$extend$1) {
             contact$channelExtender$1$extend$1 = (Contact$channelExtender$1$extend$1) continuation;
             int i = contact$channelExtender$1$extend$1.label;
-            if ((i & Integer.MIN_VALUE) != 0) {
-                contact$channelExtender$1$extend$1.label = i - Integer.MIN_VALUE;
+            if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                contact$channelExtender$1$extend$1.label = i - IntCompanionObject.MIN_VALUE;
             } else {
                 contact$channelExtender$1$extend$1 = new Contact$channelExtender$1$extend$1(this, continuation);
             }

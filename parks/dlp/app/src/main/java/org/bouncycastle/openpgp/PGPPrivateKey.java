@@ -3,7 +3,7 @@ package org.bouncycastle.openpgp;
 import org.bouncycastle.bcpg.BCPGKey;
 import org.bouncycastle.bcpg.PublicKeyPacket;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class PGPPrivateKey {
     private long keyID;
     private BCPGKey privateKeyDataPacket;

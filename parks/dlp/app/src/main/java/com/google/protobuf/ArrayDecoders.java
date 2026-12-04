@@ -1,8 +1,9 @@
 package com.google.protobuf;
 
 import com.google.common.base.Ascii;
+import com.google.common.primitives.UnsignedBytes;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class ArrayDecoders {
 
     static final class Registers {
@@ -35,28 +36,28 @@ abstract class ArrayDecoders {
             registers.int1 = i3 | (b << 7);
             return i4;
         }
-        int i5 = i3 | ((b & 127) << 7);
+        int i5 = i3 | ((b & Ascii.DEL) << 7);
         int i6 = i2 + 2;
         byte b2 = bArr[i4];
         if (b2 >= 0) {
-            registers.int1 = i5 | (b2 << Ascii.f3532SO);
+            registers.int1 = i5 | (b2 << Ascii.SO);
             return i6;
         }
-        int i7 = i5 | ((b2 & 127) << 14);
+        int i7 = i5 | ((b2 & Ascii.DEL) << 14);
         int i8 = i2 + 3;
         byte b3 = bArr[i6];
         if (b3 >= 0) {
             registers.int1 = i7 | (b3 << Ascii.NAK);
             return i8;
         }
-        int i9 = i7 | ((b3 & 127) << 21);
+        int i9 = i7 | ((b3 & Ascii.DEL) << 21);
         int i10 = i2 + 4;
         byte b4 = bArr[i8];
         if (b4 >= 0) {
-            registers.int1 = i9 | (b4 << Ascii.f3525FS);
+            registers.int1 = i9 | (b4 << Ascii.FS);
             return i10;
         }
-        int i11 = i9 | ((b4 & 127) << 28);
+        int i11 = i9 | ((b4 & Ascii.DEL) << 28);
         while (true) {
             int i12 = i10 + 1;
             if (bArr[i10] >= 0) {
@@ -80,13 +81,13 @@ abstract class ArrayDecoders {
     static int decodeVarint64(long j, byte[] bArr, int i, Registers registers) {
         int i2 = i + 1;
         byte b = bArr[i];
-        long j2 = (j & 127) | (((long) (b & 127)) << 7);
+        long j2 = (j & 127) | (((long) (b & Ascii.DEL)) << 7);
         int i3 = 7;
         while (b < 0) {
             int i4 = i2 + 1;
             byte b2 = bArr[i2];
             i3 += 7;
-            j2 |= ((long) (b2 & 127)) << i3;
+            j2 |= ((long) (b2 & Ascii.DEL)) << i3;
             i2 = i4;
             b = b2;
         }
@@ -95,7 +96,7 @@ abstract class ArrayDecoders {
     }
 
     static int decodeFixed32(byte[] bArr, int i) {
-        return ((bArr[i + 3] & 255) << 24) | (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16);
+        return ((bArr[i + 3] & UnsignedBytes.MAX_VALUE) << 24) | (bArr[i] & UnsignedBytes.MAX_VALUE) | ((bArr[i + 1] & UnsignedBytes.MAX_VALUE) << 8) | ((bArr[i + 2] & UnsignedBytes.MAX_VALUE) << 16);
     }
 
     static long decodeFixed64(byte[] bArr, int i) {
@@ -609,7 +610,7 @@ abstract class ArrayDecoders {
         FieldSet fieldSet = extendableMessage.extensions;
         int i4 = i >>> 3;
         if (generatedExtension.descriptor.isRepeated() && generatedExtension.descriptor.isPacked()) {
-            switch (C42991.$SwitchMap$com$google$protobuf$WireFormat$FieldType[generatedExtension.getLiteType().ordinal()]) {
+            switch (AnonymousClass1.$SwitchMap$com$google$protobuf$WireFormat$FieldType[generatedExtension.getLiteType().ordinal()]) {
                 case 1:
                     DoubleArrayList doubleArrayList = new DoubleArrayList();
                     int iDecodePackedDoubleList = decodePackedDoubleList(bArr, i2, doubleArrayList, registers);
@@ -678,7 +679,7 @@ abstract class ArrayDecoders {
             }
             objValueOf = Integer.valueOf(registers.int1);
         } else {
-            switch (C42991.$SwitchMap$com$google$protobuf$WireFormat$FieldType[generatedExtension.getLiteType().ordinal()]) {
+            switch (AnonymousClass1.$SwitchMap$com$google$protobuf$WireFormat$FieldType[generatedExtension.getLiteType().ordinal()]) {
                 case 1:
                     objValueOf = Double.valueOf(decodeDouble(bArr, i2));
                     i2 += 8;
@@ -766,8 +767,8 @@ abstract class ArrayDecoders {
         return i2;
     }
 
-    /* JADX INFO: renamed from: com.google.protobuf.ArrayDecoders$1 */
-    static /* synthetic */ class C42991 {
+    /* JADX INFO: renamed from: com.google.protobuf.ArrayDecoders$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$WireFormat$FieldType;
 
         static {

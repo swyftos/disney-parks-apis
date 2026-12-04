@@ -2,7 +2,7 @@ package org.bouncycastle.crypto.agreement.jpake;
 
 import java.math.BigInteger;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class JPAKERound3Payload {
     private final BigInteger macTag;
     private final String participantId;

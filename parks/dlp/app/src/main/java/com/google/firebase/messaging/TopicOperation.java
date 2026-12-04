@@ -2,11 +2,10 @@ package com.google.firebase.messaging;
 
 import android.text.TextUtils;
 import android.util.Log;
-import androidx.exifinterface.media.ExifInterface;
 import com.google.android.gms.common.internal.Objects;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class TopicOperation {
     private static final Pattern TOPIC_NAME_REGEXP = Pattern.compile("[a-zA-Z0-9-_.~%]{1,900}");
     private final String operation;
@@ -35,7 +34,7 @@ final class TopicOperation {
     }
 
     public static TopicOperation subscribe(String str) {
-        return new TopicOperation(ExifInterface.LATITUDE_SOUTH, str);
+        return new TopicOperation("S", str);
     }
 
     public static TopicOperation unsubscribe(String str) {
@@ -74,6 +73,6 @@ final class TopicOperation {
     }
 
     public final int hashCode() {
-        return Objects.hashCode(this.operation, this.topic);
+        return Objects.hashCode(new Object[]{this.operation, this.topic});
     }
 }

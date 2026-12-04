@@ -13,7 +13,7 @@ import cucumber.api.formatter.NiceAppendable;
 import java.util.Map;
 import java.util.TreeMap;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class UnusedStepsSummaryPrinter implements ColorAware, EventListener, SummaryPrinter {
     private final NiceAppendable out;
     private EventHandler stepDefinedHandler = new EventHandler() { // from class: cucumber.runtime.formatter.UnusedStepsSummaryPrinter.1

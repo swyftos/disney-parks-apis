@@ -14,7 +14,7 @@ import com.amazonaws.services.cognitoidentityprovider.model.UpdateDeviceStatusRe
 import com.amazonaws.services.cognitoidentityprovider.model.UpdateDeviceStatusResult;
 import java.util.Date;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class CognitoDevice {
     private final Context context;
     private final Date createDate;

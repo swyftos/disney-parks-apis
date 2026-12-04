@@ -12,12 +12,12 @@ import java.util.Comparator;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class DiffUtil {
     private static final Comparator DIAGONAL_COMPARATOR = new Comparator() { // from class: androidx.recyclerview.widget.DiffUtil.1
         @Override // java.util.Comparator
         public int compare(Diagonal diagonal, Diagonal diagonal2) {
-            return diagonal.f147x - diagonal2.f147x;
+            return diagonal.x - diagonal2.x;
         }
     };
 
@@ -180,25 +180,21 @@ public class DiffUtil {
 
     static class Diagonal {
         public final int size;
-
-        /* JADX INFO: renamed from: x */
-        public final int f147x;
-
-        /* JADX INFO: renamed from: y */
-        public final int f148y;
+        public final int x;
+        public final int y;
 
         Diagonal(int i, int i2, int i3) {
-            this.f147x = i;
-            this.f148y = i2;
+            this.x = i;
+            this.y = i2;
             this.size = i3;
         }
 
         int endX() {
-            return this.f147x + this.size;
+            return this.x + this.size;
         }
 
         int endY() {
-            return this.f148y + this.size;
+            return this.y + this.size;
         }
     }
 
@@ -290,7 +286,7 @@ public class DiffUtil {
 
         private void addEdgeDiagonals() {
             Diagonal diagonal = this.mDiagonals.isEmpty() ? null : (Diagonal) this.mDiagonals.get(0);
-            if (diagonal == null || diagonal.f147x != 0 || diagonal.f148y != 0) {
+            if (diagonal == null || diagonal.x != 0 || diagonal.y != 0) {
                 this.mDiagonals.add(0, new Diagonal(0, 0, 0));
             }
             this.mDiagonals.add(new Diagonal(this.mOldListSize, this.mNewListSize, 0));
@@ -299,8 +295,8 @@ public class DiffUtil {
         private void findMatchingItems() {
             for (Diagonal diagonal : this.mDiagonals) {
                 for (int i = 0; i < diagonal.size; i++) {
-                    int i2 = diagonal.f147x + i;
-                    int i3 = diagonal.f148y + i;
+                    int i2 = diagonal.x + i;
+                    int i3 = diagonal.y + i;
                     int i4 = this.mCallback.areContentsTheSame(i2, i3) ? 1 : 2;
                     this.mOldItemStatuses[i2] = (i3 << 4) | i4;
                     this.mNewItemStatuses[i3] = (i2 << 4) | i4;
@@ -314,7 +310,7 @@ public class DiffUtil {
         private void findMoveMatches() {
             int iEndX = 0;
             for (Diagonal diagonal : this.mDiagonals) {
-                while (iEndX < diagonal.f147x) {
+                while (iEndX < diagonal.x) {
                     if (this.mOldItemStatuses[iEndX] == 0) {
                         findMatchingAddition(iEndX);
                     }
@@ -329,7 +325,7 @@ public class DiffUtil {
             int iEndY = 0;
             for (int i2 = 0; i2 < size; i2++) {
                 Diagonal diagonal = (Diagonal) this.mDiagonals.get(i2);
-                while (iEndY < diagonal.f148y) {
+                while (iEndY < diagonal.y) {
                     if (this.mNewItemStatuses[iEndY] == 0 && this.mCallback.areItemsTheSame(i, iEndY)) {
                         int i3 = this.mCallback.areContentsTheSame(i, iEndY) ? 8 : 4;
                         this.mOldItemStatuses[i] = (iEndY << 4) | i3;
@@ -426,8 +422,8 @@ public class DiffUtil {
                         i2++;
                     }
                 }
-                int i10 = diagonal.f147x;
-                int i11 = diagonal.f148y;
+                int i10 = diagonal.x;
+                int i11 = diagonal.y;
                 for (i = 0; i < diagonal.size; i++) {
                     if ((this.mOldItemStatuses[i10] & 15) == 2) {
                         batchingListUpdateCallback.onChanged(i10, 1, this.mCallback.getChangePayload(i10, i11));
@@ -435,8 +431,8 @@ public class DiffUtil {
                     i10++;
                     i11++;
                 }
-                i3 = diagonal.f147x;
-                i4 = diagonal.f148y;
+                i3 = diagonal.x;
+                i4 = diagonal.y;
             }
             batchingListUpdateCallback.dispatchLastEvent();
         }

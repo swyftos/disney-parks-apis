@@ -7,7 +7,7 @@ import com.amazonaws.services.securitytoken.model.AssumeRoleRequest;
 import com.amazonaws.services.securitytoken.model.Credentials;
 import java.util.Date;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class STSAssumeRoleSessionCredentialsProvider implements AWSCredentialsProvider {
     public static final int DEFAULT_DURATION_SECONDS = 900;
     private String roleArn;
@@ -63,7 +63,7 @@ public class STSAssumeRoleSessionCredentialsProvider implements AWSCredentialsPr
     }
 
     private void startSession() {
-        Credentials credentials = this.securityTokenService.assumeRole(new AssumeRoleRequest().withRoleArn(this.roleArn).withDurationSeconds(900).withRoleSessionName(this.roleSessionName)).getCredentials();
+        Credentials credentials = this.securityTokenService.assumeRole(new AssumeRoleRequest().withRoleArn(this.roleArn).withDurationSeconds(Integer.valueOf(DEFAULT_DURATION_SECONDS)).withRoleSessionName(this.roleSessionName)).getCredentials();
         this.sessionCredentials = new BasicSessionCredentials(credentials.getAccessKeyId(), credentials.getSecretAccessKey(), credentials.getSessionToken());
         this.sessionCredentialsExpiration = credentials.getExpiration();
     }

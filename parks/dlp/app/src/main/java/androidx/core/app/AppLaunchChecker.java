@@ -7,7 +7,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import androidx.core.content.IntentCompat;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @SuppressLint({"PrivateConstructorForUtilityClass"})
 public class AppLaunchChecker {
     public static boolean hasStartedFromLauncher(Context context) {

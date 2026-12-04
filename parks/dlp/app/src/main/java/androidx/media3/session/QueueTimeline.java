@@ -1,21 +1,20 @@
 package androidx.media3.session;
 
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.MediaItem;
 import androidx.media3.common.Timeline;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.Util;
 import androidx.media3.session.legacy.MediaSessionCompat;
-import com.facebook.imageutils.JfifUtil;
 import com.google.common.base.Objects;
 import com.google.common.collect.ImmutableList;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class QueueTimeline extends Timeline {
-    public static final QueueTimeline DEFAULT = new QueueTimeline(ImmutableList.m1516of(), null);
+    public static final QueueTimeline DEFAULT = new QueueTimeline(ImmutableList.of(), null);
     private static final Object FAKE_WINDOW_UID = new Object();
     private final QueuedMediaItem fakeQueuedMediaItem;
     private final ImmutableList queuedMediaItems;
@@ -29,7 +28,7 @@ final class QueueTimeline extends Timeline {
         ImmutableList.Builder builder = new ImmutableList.Builder();
         for (int i = 0; i < list.size(); i++) {
             MediaSessionCompat.QueueItem queueItem = (MediaSessionCompat.QueueItem) list.get(i);
-            builder.add(new QueuedMediaItem(LegacyConversions.convertToMediaItem(queueItem), queueItem.getQueueId(), C0740C.TIME_UNSET));
+            builder.add(new QueuedMediaItem(LegacyConversions.convertToMediaItem(queueItem), queueItem.getQueueId(), C.TIME_UNSET));
         }
         return new QueueTimeline(builder.build(), null);
     }
@@ -38,7 +37,6 @@ final class QueueTimeline extends Timeline {
         return new QueueTimeline(this.queuedMediaItems, this.fakeQueuedMediaItem);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public long getQueueId(int i) {
         if (i < 0 || i >= this.queuedMediaItems.size()) {
             return -1L;
@@ -54,7 +52,6 @@ final class QueueTimeline extends Timeline {
         return new QueueTimeline(this.queuedMediaItems, null);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public QueueTimeline copyWithNewMediaItem(int i, MediaItem mediaItem, long j) {
         Assertions.checkArgument(i < this.queuedMediaItems.size() || (i == this.queuedMediaItems.size() && this.fakeQueuedMediaItem != null));
         if (i == this.queuedMediaItems.size()) {
@@ -62,39 +59,38 @@ final class QueueTimeline extends Timeline {
         }
         long j2 = ((QueuedMediaItem) this.queuedMediaItems.get(i)).queueId;
         ImmutableList.Builder builder = new ImmutableList.Builder();
-        builder.addAll((Iterable) this.queuedMediaItems.subList(0, i));
+        builder.addAll(this.queuedMediaItems.subList(0, i));
         builder.add(new QueuedMediaItem(mediaItem, j2, j));
         ImmutableList immutableList = this.queuedMediaItems;
-        builder.addAll((Iterable) immutableList.subList(i + 1, immutableList.size()));
+        builder.addAll(immutableList.subList(i + 1, immutableList.size()));
         return new QueueTimeline(builder.build(), this.fakeQueuedMediaItem);
     }
 
     public QueueTimeline copyWithNewMediaItems(int i, List list) {
         ImmutableList.Builder builder = new ImmutableList.Builder();
-        builder.addAll((Iterable) this.queuedMediaItems.subList(0, i));
+        builder.addAll(this.queuedMediaItems.subList(0, i));
         for (int i2 = 0; i2 < list.size(); i2++) {
-            builder.add(new QueuedMediaItem((MediaItem) list.get(i2), -1L, C0740C.TIME_UNSET));
+            builder.add(new QueuedMediaItem((MediaItem) list.get(i2), -1L, C.TIME_UNSET));
         }
         ImmutableList immutableList = this.queuedMediaItems;
-        builder.addAll((Iterable) immutableList.subList(i, immutableList.size()));
+        builder.addAll(immutableList.subList(i, immutableList.size()));
         return new QueueTimeline(builder.build(), this.fakeQueuedMediaItem);
     }
 
     public QueueTimeline copyWithRemovedMediaItems(int i, int i2) {
         ImmutableList.Builder builder = new ImmutableList.Builder();
-        builder.addAll((Iterable) this.queuedMediaItems.subList(0, i));
+        builder.addAll(this.queuedMediaItems.subList(0, i));
         ImmutableList immutableList = this.queuedMediaItems;
-        builder.addAll((Iterable) immutableList.subList(i2, immutableList.size()));
+        builder.addAll(immutableList.subList(i2, immutableList.size()));
         return new QueueTimeline(builder.build(), this.fakeQueuedMediaItem);
     }
 
     public QueueTimeline copyWithMovedMediaItems(int i, int i2, int i3) {
-        ArrayList arrayList = new ArrayList(this.queuedMediaItems);
+        ArrayList arrayList = new ArrayList((Collection) this.queuedMediaItems);
         Util.moveItems(arrayList, i, i2, i3);
-        return new QueueTimeline(ImmutableList.copyOf((Collection) arrayList), this.fakeQueuedMediaItem);
+        return new QueueTimeline(ImmutableList.copyOf(arrayList), this.fakeQueuedMediaItem);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public boolean contains(MediaItem mediaItem) {
         QueuedMediaItem queuedMediaItem = this.fakeQueuedMediaItem;
         if (queuedMediaItem != null && mediaItem.equals(queuedMediaItem.mediaItem)) {
@@ -123,7 +119,7 @@ final class QueueTimeline extends Timeline {
     @Override // androidx.media3.common.Timeline
     public Timeline.Window getWindow(int i, Timeline.Window window, long j) {
         QueuedMediaItem queuedMediaItem = getQueuedMediaItem(i);
-        window.set(FAKE_WINDOW_UID, queuedMediaItem.mediaItem, null, C0740C.TIME_UNSET, C0740C.TIME_UNSET, C0740C.TIME_UNSET, true, false, null, 0L, Util.msToUs(queuedMediaItem.durationMs), i, i, 0L);
+        window.set(FAKE_WINDOW_UID, queuedMediaItem.mediaItem, null, C.TIME_UNSET, C.TIME_UNSET, C.TIME_UNSET, true, false, null, 0L, Util.msToUs(queuedMediaItem.durationMs), i, i, 0L);
         return window;
     }
 
@@ -163,10 +159,9 @@ final class QueueTimeline extends Timeline {
 
     @Override // androidx.media3.common.Timeline
     public int hashCode() {
-        return Objects.hashCode(this.queuedMediaItems, this.fakeQueuedMediaItem);
+        return Objects.hashCode(new Object[]{this.queuedMediaItems, this.fakeQueuedMediaItem});
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private QueuedMediaItem getQueuedMediaItem(int i) {
         QueuedMediaItem queuedMediaItem;
         return (i != this.queuedMediaItems.size() || (queuedMediaItem = this.fakeQueuedMediaItem) == null) ? (QueuedMediaItem) this.queuedMediaItems.get(i) : queuedMediaItem;
@@ -196,7 +191,7 @@ final class QueueTimeline extends Timeline {
 
         public int hashCode() {
             long j = this.queueId;
-            int iHashCode = (((JfifUtil.MARKER_EOI + ((int) (j ^ (j >>> 32)))) * 31) + this.mediaItem.hashCode()) * 31;
+            int iHashCode = (((217 + ((int) (j ^ (j >>> 32)))) * 31) + this.mediaItem.hashCode()) * 31;
             long j2 = this.durationMs;
             return iHashCode + ((int) (j2 ^ (j2 >>> 32)));
         }

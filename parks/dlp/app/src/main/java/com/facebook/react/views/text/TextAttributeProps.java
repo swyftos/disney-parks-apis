@@ -3,7 +3,6 @@ package com.facebook.react.views.text;
 import android.text.TextUtils;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.room.FtsOptions;
 import com.facebook.common.logging.FLog;
 import com.facebook.react.bridge.ReadableArray;
 import com.facebook.react.bridge.ReadableMap;
@@ -13,12 +12,13 @@ import com.facebook.react.uimanager.PixelUtil;
 import com.facebook.react.uimanager.ReactAccessibilityDelegate;
 import com.facebook.react.uimanager.ReactStylesDiffMap;
 import com.facebook.react.uimanager.ViewProps;
+import com.facebook.react.uimanager.drawable.InsetBoxShadowDrawableKt;
+import com.fasterxml.jackson.dataformat.cbor.CBORConstants;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.google.common.base.Ascii;
 import java.util.ArrayList;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class TextAttributeProps {
     private static final int DEFAULT_BREAK_STRATEGY = 1;
     private static final int DEFAULT_HYPHENATION_FREQUENCY = 0;
@@ -165,10 +165,10 @@ public class TextAttributeProps {
                 case 26:
                     textAttributeProps.setRole(ReactAccessibilityDelegate.Role.values()[entry.getIntValue()]);
                     break;
-                case 27:
+                case CBORConstants.SUFFIX_UINT64_ELEMENTS /* 27 */:
                     textAttributeProps.setTextTransform(entry.getStringValue());
                     break;
-                case 29:
+                case InsetBoxShadowDrawableKt.MIN_INSET_BOX_SHADOW_SDK_VERSION /* 29 */:
                     textAttributeProps.setMaxFontSizeMultiplier((float) entry.getDoubleValue());
                     break;
             }
@@ -184,7 +184,7 @@ public class TextAttributeProps {
         textAttributeProps.setAllowFontScaling(getBooleanProp(reactStylesDiffMap, ViewProps.ALLOW_FONT_SCALING, true));
         textAttributeProps.setMaxFontSizeMultiplier(getFloatProp(reactStylesDiffMap, ViewProps.MAX_FONT_SIZE_MULTIPLIER, Float.NaN));
         textAttributeProps.setFontSize(getFloatProp(reactStylesDiffMap, ViewProps.FONT_SIZE, -1.0f));
-        textAttributeProps.setColor(reactStylesDiffMap.hasKey("color") ? Integer.valueOf(reactStylesDiffMap.getInt("color", 0)) : null);
+        textAttributeProps.setColor(reactStylesDiffMap.hasKey(ViewProps.COLOR) ? Integer.valueOf(reactStylesDiffMap.getInt(ViewProps.COLOR, 0)) : null);
         textAttributeProps.setColor(reactStylesDiffMap.hasKey(ViewProps.FOREGROUND_COLOR) ? Integer.valueOf(reactStylesDiffMap.getInt(ViewProps.FOREGROUND_COLOR, 0)) : null);
         textAttributeProps.setBackgroundColor(reactStylesDiffMap.hasKey(ViewProps.BACKGROUND_COLOR) ? Integer.valueOf(reactStylesDiffMap.getInt(ViewProps.BACKGROUND_COLOR, 0)) : null);
         textAttributeProps.setOpacity(getFloatProp(reactStylesDiffMap, ViewProps.OPACITY, Float.NaN));
@@ -222,7 +222,7 @@ public class TextAttributeProps {
             if ("center".equals(string)) {
                 return 1;
             }
-            FLog.m1331w(ReactConstants.TAG, "Invalid textAlign: " + string);
+            FLog.w(ReactConstants.TAG, "Invalid textAlign: " + string);
         }
         return 0;
     }
@@ -413,7 +413,6 @@ public class TextAttributeProps {
         this.mFontFeatureSettings = ReactTypefaceUtils.parseFontVariant(readableArray);
     }
 
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
     private void setFontVariant(@Nullable MapBuffer mapBuffer) {
         if (mapBuffer == null || mapBuffer.getCount() == 0) {
             this.mFontFeatureSettings = null;
@@ -424,208 +423,80 @@ public class TextAttributeProps {
         while (it.hasNext()) {
             String stringValue = it.next().getStringValue();
             if (stringValue != null) {
-                byte b = -1;
-                switch (stringValue.hashCode()) {
-                    case -1983120972:
-                        if (stringValue.equals("stylistic-thirteen")) {
-                            b = 0;
-                        }
-                        break;
-                    case -1933522176:
-                        if (stringValue.equals("stylistic-fifteen")) {
-                            b = 1;
-                        }
-                        break;
-                    case -1534462052:
-                        if (stringValue.equals("stylistic-eighteen")) {
-                            b = 2;
-                        }
-                        break;
-                    case -1195362251:
-                        if (stringValue.equals("proportional-nums")) {
-                            b = 3;
-                        }
-                        break;
-                    case -1061392823:
-                        if (stringValue.equals("lining-nums")) {
-                            b = 4;
-                        }
-                        break;
-                    case -771984547:
-                        if (stringValue.equals("tabular-nums")) {
-                            b = 5;
-                        }
-                        break;
-                    case -659678800:
-                        if (stringValue.equals("oldstyle-nums")) {
-                            b = 6;
-                        }
-                        break;
-                    case 296506098:
-                        if (stringValue.equals("stylistic-eight")) {
-                            b = 7;
-                        }
-                        break;
-                    case 309330544:
-                        if (stringValue.equals("stylistic-seven")) {
-                            b = 8;
-                        }
-                        break;
-                    case 310339585:
-                        if (stringValue.equals("stylistic-three")) {
-                            b = 9;
-                        }
-                        break;
-                    case 604478526:
-                        if (stringValue.equals("stylistic-eleven")) {
-                            b = 10;
-                        }
-                        break;
-                    case 979426287:
-                        if (stringValue.equals("stylistic-five")) {
-                            b = Ascii.f3535VT;
-                        }
-                        break;
-                    case 979432035:
-                        if (stringValue.equals("stylistic-four")) {
-                            b = Ascii.f3524FF;
-                        }
-                        break;
-                    case 979664367:
-                        if (stringValue.equals("stylistic-nine")) {
-                            b = Ascii.f3522CR;
-                        }
-                        break;
-                    case 1001434505:
-                        if (stringValue.equals("stylistic-one")) {
-                            b = Ascii.f3532SO;
-                        }
-                        break;
-                    case 1001438213:
-                        if (stringValue.equals("stylistic-six")) {
-                            b = Ascii.f3531SI;
-                        }
-                        break;
-                    case 1001439040:
-                        if (stringValue.equals("stylistic-ten")) {
-                            b = Ascii.DLE;
-                        }
-                        break;
-                    case 1001439599:
-                        if (stringValue.equals("stylistic-two")) {
-                            b = 17;
-                        }
-                        break;
-                    case 1030714463:
-                        if (stringValue.equals("stylistic-sixteen")) {
-                            b = Ascii.DC2;
-                        }
-                        break;
-                    case 1044065430:
-                        if (stringValue.equals("stylistic-twelve")) {
-                            b = 19;
-                        }
-                        break;
-                    case 1044067310:
-                        if (stringValue.equals("stylistic-twenty")) {
-                            b = Ascii.DC4;
-                        }
-                        break;
-                    case 1183323111:
-                        if (stringValue.equals("small-caps")) {
-                            b = Ascii.NAK;
-                        }
-                        break;
-                    case 1463562569:
-                        if (stringValue.equals("stylistic-nineteen")) {
-                            b = Ascii.SYN;
-                        }
-                        break;
-                    case 1648446397:
-                        if (stringValue.equals("stylistic-fourteen")) {
-                            b = Ascii.ETB;
-                        }
-                        break;
-                    case 2097122634:
-                        if (stringValue.equals("stylistic-seventeen")) {
-                            b = Ascii.CAN;
-                        }
-                        break;
-                }
-                switch (b) {
-                    case 0:
+                switch (stringValue) {
+                    case "stylistic-thirteen":
                         arrayList.add("'ss13'");
                         break;
-                    case 1:
+                    case "stylistic-fifteen":
                         arrayList.add("'ss15'");
                         break;
-                    case 2:
+                    case "stylistic-eighteen":
                         arrayList.add("'ss18'");
                         break;
-                    case 3:
+                    case "proportional-nums":
                         arrayList.add("'pnum'");
                         break;
-                    case 4:
+                    case "lining-nums":
                         arrayList.add("'lnum'");
                         break;
-                    case 5:
+                    case "tabular-nums":
                         arrayList.add("'tnum'");
                         break;
-                    case 6:
+                    case "oldstyle-nums":
                         arrayList.add("'onum'");
                         break;
-                    case 7:
+                    case "stylistic-eight":
                         arrayList.add("'ss08'");
                         break;
-                    case 8:
+                    case "stylistic-seven":
                         arrayList.add("'ss07'");
                         break;
-                    case 9:
+                    case "stylistic-three":
                         arrayList.add("'ss03'");
                         break;
-                    case 10:
+                    case "stylistic-eleven":
                         arrayList.add("'ss11'");
                         break;
-                    case 11:
+                    case "stylistic-five":
                         arrayList.add("'ss05'");
                         break;
-                    case 12:
+                    case "stylistic-four":
                         arrayList.add("'ss04'");
                         break;
-                    case 13:
+                    case "stylistic-nine":
                         arrayList.add("'ss09'");
                         break;
-                    case 14:
+                    case "stylistic-one":
                         arrayList.add("'ss01'");
                         break;
-                    case 15:
+                    case "stylistic-six":
                         arrayList.add("'ss06'");
                         break;
-                    case 16:
+                    case "stylistic-ten":
                         arrayList.add("'ss10'");
                         break;
-                    case 17:
+                    case "stylistic-two":
                         arrayList.add("'ss02'");
                         break;
-                    case 18:
+                    case "stylistic-sixteen":
                         arrayList.add("'ss16'");
                         break;
-                    case 19:
+                    case "stylistic-twelve":
                         arrayList.add("'ss12'");
                         break;
-                    case 20:
+                    case "stylistic-twenty":
                         arrayList.add("'ss20'");
                         break;
-                    case 21:
+                    case "small-caps":
                         arrayList.add("'smcp'");
                         break;
-                    case 22:
+                    case "stylistic-nineteen":
                         arrayList.add("'ss19'");
                         break;
-                    case 23:
+                    case "stylistic-fourteen":
                         arrayList.add("'ss14'");
                         break;
-                    case 24:
+                    case "stylistic-seventeen":
                         arrayList.add("'ss17'");
                         break;
                 }
@@ -716,7 +587,7 @@ public class TextAttributeProps {
         if ("ltr".equals(str)) {
             return 0;
         }
-        FLog.m1331w(ReactConstants.TAG, "Invalid layoutDirection: " + str);
+        FLog.w(ReactConstants.TAG, "Invalid layoutDirection: " + str);
         return -1;
     }
 
@@ -745,7 +616,7 @@ public class TextAttributeProps {
     }
 
     private void setTextTransform(@Nullable String str) {
-        if (str == null || "none".equals(str)) {
+        if (str == null || ViewProps.NONE.equals(str)) {
             this.mTextTransform = TextTransform.NONE;
             return;
         }
@@ -761,7 +632,7 @@ public class TextAttributeProps {
             this.mTextTransform = TextTransform.CAPITALIZE;
             return;
         }
-        FLog.m1331w(ReactConstants.TAG, "Invalid textTransform: " + str);
+        FLog.w(ReactConstants.TAG, "Invalid textTransform: " + str);
         this.mTextTransform = TextTransform.NONE;
     }
 
@@ -801,7 +672,7 @@ public class TextAttributeProps {
         if (str.equals("balanced")) {
             return 2;
         }
-        return !str.equals(FtsOptions.TOKENIZER_SIMPLE) ? 1 : 0;
+        return !str.equals("simple") ? 1 : 0;
     }
 
     public static int getHyphenationFrequency(@Nullable String str) {
@@ -811,6 +682,6 @@ public class TextAttributeProps {
         if (str.equals("normal")) {
             return 1;
         }
-        return !str.equals("none") ? 2 : 0;
+        return !str.equals(ViewProps.NONE) ? 2 : 0;
     }
 }

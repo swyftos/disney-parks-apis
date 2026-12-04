@@ -5,7 +5,7 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonProcessin
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonStreamContext;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.json.JsonReadContext;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class TokenBufferReadContext extends JsonStreamContext {
     protected String _currentName;
     protected Object _currentValue;
@@ -20,7 +20,7 @@ public class TokenBufferReadContext extends JsonStreamContext {
         if (jsonStreamContext instanceof JsonReadContext) {
             this._startLocation = ((JsonReadContext) jsonStreamContext).getStartLocation(obj);
         } else {
-            this._startLocation = JsonLocation.f3802NA;
+            this._startLocation = JsonLocation.NA;
         }
     }
 
@@ -35,7 +35,7 @@ public class TokenBufferReadContext extends JsonStreamContext {
     protected TokenBufferReadContext() {
         super(0, -1);
         this._parent = null;
-        this._startLocation = JsonLocation.f3802NA;
+        this._startLocation = JsonLocation.NA;
     }
 
     protected TokenBufferReadContext(TokenBufferReadContext tokenBufferReadContext, int i, int i2) {

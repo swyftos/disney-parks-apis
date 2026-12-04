@@ -6,7 +6,7 @@ import com.fasterxml.jackson.databind.JavaType;
 import com.fasterxml.jackson.databind.jsontype.TypeDeserializer;
 import com.fasterxml.jackson.databind.jsontype.TypeIdResolver;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class AsExternalTypeDeserializer extends AsArrayTypeDeserializer {
     private static final long serialVersionUID = 1;
 
@@ -29,7 +29,7 @@ public class AsExternalTypeDeserializer extends AsArrayTypeDeserializer {
     }
 
     @Override // com.fasterxml.jackson.databind.jsontype.impl.AsArrayTypeDeserializer, com.fasterxml.jackson.databind.jsontype.impl.TypeDeserializerBase, com.fasterxml.jackson.databind.jsontype.TypeDeserializer
-    public JsonTypeInfo.EnumC3332As getTypeInclusion() {
-        return JsonTypeInfo.EnumC3332As.EXTERNAL_PROPERTY;
+    public JsonTypeInfo.As getTypeInclusion() {
+        return JsonTypeInfo.As.EXTERNAL_PROPERTY;
     }
 }

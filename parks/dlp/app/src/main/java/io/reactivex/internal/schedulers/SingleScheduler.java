@@ -1,6 +1,6 @@
 package io.reactivex.internal.schedulers;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import io.reactivex.Scheduler;
 import io.reactivex.annotations.NonNull;
 import io.reactivex.disposables.CompositeDisposable;
@@ -16,7 +16,7 @@ import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class SingleScheduler extends Scheduler {
     static final ScheduledExecutorService SHUTDOWN;
     static final RxThreadFactory SINGLE_THREAD_FACTORY;
@@ -60,7 +60,7 @@ public final class SingleScheduler extends Scheduler {
             } else if (scheduledExecutorServiceCreateExecutor == null) {
                 scheduledExecutorServiceCreateExecutor = createExecutor(this.threadFactory);
             }
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.executor, scheduledExecutorService, scheduledExecutorServiceCreateExecutor));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.executor, scheduledExecutorService, scheduledExecutorServiceCreateExecutor));
     }
 
     @Override // io.reactivex.Scheduler

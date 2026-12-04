@@ -4,18 +4,16 @@ import java.io.ByteArrayInputStream;
 import java.io.DataInputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import org.bouncycastle.util.p190io.Streams;
+import org.bouncycastle.util.io.Streams;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class HSSPublicKeyParameters extends LMSKeyParameters implements LMSContextBasedVerifier {
-
-    /* JADX INFO: renamed from: l */
-    private final int f4836l;
+    private final int l;
     private final LMSPublicKeyParameters lmsPublicKey;
 
     public HSSPublicKeyParameters(int i, LMSPublicKeyParameters lMSPublicKeyParameters) {
         super(false);
-        this.f4836l = i;
+        this.l = i;
         this.lmsPublicKey = lMSPublicKeyParameters;
     }
 
@@ -60,7 +58,7 @@ public class HSSPublicKeyParameters extends LMSKeyParameters implements LMSConte
             return false;
         }
         HSSPublicKeyParameters hSSPublicKeyParameters = (HSSPublicKeyParameters) obj;
-        if (this.f4836l != hSSPublicKeyParameters.f4836l) {
+        if (this.l != hSSPublicKeyParameters.l) {
             return false;
         }
         return this.lmsPublicKey.equals(hSSPublicKeyParameters.lmsPublicKey);
@@ -79,11 +77,11 @@ public class HSSPublicKeyParameters extends LMSKeyParameters implements LMSConte
 
     @Override // org.bouncycastle.pqc.crypto.lms.LMSKeyParameters, org.bouncycastle.util.Encodable
     public byte[] getEncoded() throws IOException {
-        return Composer.compose().u32str(this.f4836l).bytes(this.lmsPublicKey.getEncoded()).build();
+        return Composer.compose().u32str(this.l).bytes(this.lmsPublicKey.getEncoded()).build();
     }
 
     public int getL() {
-        return this.f4836l;
+        return this.l;
     }
 
     public LMSPublicKeyParameters getLMSPublicKey() {
@@ -91,7 +89,7 @@ public class HSSPublicKeyParameters extends LMSKeyParameters implements LMSConte
     }
 
     public int hashCode() {
-        return (this.f4836l * 31) + this.lmsPublicKey.hashCode();
+        return (this.l * 31) + this.lmsPublicKey.hashCode();
     }
 
     @Override // org.bouncycastle.pqc.crypto.lms.LMSContextBasedVerifier

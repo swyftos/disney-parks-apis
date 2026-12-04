@@ -1,6 +1,6 @@
 package com.google.android.datatransport.backend.cct;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class BuildConfig {
     public static final String APPLICATION_ID = "com.google.android.datatransport.backend.cct";
     public static final String BUILD_TYPE = "release";

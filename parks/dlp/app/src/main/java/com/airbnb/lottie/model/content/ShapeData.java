@@ -2,14 +2,15 @@ package com.airbnb.lottie.model.content;
 
 import android.graphics.PointF;
 import androidx.annotation.FloatRange;
-import androidx.camera.video.AudioStats;
+import ch.qos.logback.core.CoreConstants;
 import com.airbnb.lottie.model.CubicCurveData;
 import com.airbnb.lottie.utils.Logger;
 import com.airbnb.lottie.utils.MiscUtils;
+import com.brentvatne.exoplayer.ReactExoplayerView;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ShapeData {
     private boolean closed;
     private final List curves;
@@ -48,7 +49,7 @@ public class ShapeData {
         return this.curves;
     }
 
-    public void interpolateBetween(ShapeData shapeData, ShapeData shapeData2, @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d) float f) {
+    public void interpolateBetween(ShapeData shapeData, ShapeData shapeData2, @FloatRange(from = 0.0d, to = ReactExoplayerView.DEFAULT_MAX_HEAP_ALLOCATION_PERCENT) float f) {
         if (this.initialPoint == null) {
             this.initialPoint = new PointF();
         }
@@ -86,6 +87,6 @@ public class ShapeData {
     }
 
     public String toString() {
-        return "ShapeData{numCurves=" + this.curves.size() + "closed=" + this.closed + '}';
+        return "ShapeData{numCurves=" + this.curves.size() + "closed=" + this.closed + CoreConstants.CURLY_RIGHT;
     }
 }

@@ -5,8 +5,9 @@ import kotlin.Result;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
+import kotlin.jvm.internal.IntCompanionObject;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class InAppMessageAutomationPreparer$prepare$1 extends ContinuationImpl {
     Object L$0;
     Object L$1;
@@ -26,8 +27,8 @@ final class InAppMessageAutomationPreparer$prepare$1 extends ContinuationImpl {
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         this.result = obj;
-        this.label |= Integer.MIN_VALUE;
-        Object objM5117prepare0E7RQCE = this.this$0.m5117prepare0E7RQCE((InAppMessage) null, (PreparedScheduleInfo) null, (Continuation<? super Result<PreparedInAppMessageData>>) this);
-        return objM5117prepare0E7RQCE == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objM5117prepare0E7RQCE : Result.m5276boximpl(objM5117prepare0E7RQCE);
+        this.label |= IntCompanionObject.MIN_VALUE;
+        Object objM48prepare0E7RQCE = this.this$0.m48prepare0E7RQCE((InAppMessage) null, (PreparedScheduleInfo) null, (Continuation<? super Result<PreparedInAppMessageData>>) this);
+        return objM48prepare0E7RQCE == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objM48prepare0E7RQCE : Result.m215boximpl(objM48prepare0E7RQCE);
     }
 }

@@ -2,7 +2,7 @@ package androidx.core.os;
 
 import android.os.Trace;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @Deprecated
 public final class TraceCompat {
     public static boolean isEnabled() {

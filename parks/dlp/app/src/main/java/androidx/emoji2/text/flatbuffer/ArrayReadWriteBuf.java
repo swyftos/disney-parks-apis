@@ -1,9 +1,8 @@
 package androidx.emoji2.text.flatbuffer;
 
-import com.google.common.base.Ascii;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class ArrayReadWriteBuf implements ReadWriteBuf {
     private byte[] buffer;
     private int writePos;
@@ -44,7 +43,7 @@ public class ArrayReadWriteBuf implements ReadWriteBuf {
     @Override // androidx.emoji2.text.flatbuffer.ReadBuf
     public int getInt(int i) {
         byte[] bArr = this.buffer;
-        return (bArr[i] & 255) | (bArr[i + 3] << Ascii.CAN) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 1] & 255) << 8);
+        return (bArr[i] & 255) | (bArr[i + 3] << 24) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 1] & 255) << 8);
     }
 
     @Override // androidx.emoji2.text.flatbuffer.ReadBuf

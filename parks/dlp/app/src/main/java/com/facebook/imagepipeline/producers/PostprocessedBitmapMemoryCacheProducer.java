@@ -12,7 +12,7 @@ import com.facebook.imagepipeline.request.RepeatedPostprocessor;
 import com.facebook.infer.annotation.Nullsafe;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class PostprocessedBitmapMemoryCacheProducer implements Producer<CloseableReference<CloseableImage>> {
     public static final String PRODUCER_NAME = "PostprocessedBitmapMemoryCacheProducer";
@@ -40,7 +40,7 @@ public class PostprocessedBitmapMemoryCacheProducer implements Producer<Closeabl
         CacheKey postprocessedBitmapCacheKey = this.mCacheKeyFactory.getPostprocessedBitmapCacheKey(imageRequest, callerContext);
         CloseableReference<CloseableImage> closeableReference = producerContext.getImageRequest().isCacheEnabled(1) ? this.mMemoryCache.get(postprocessedBitmapCacheKey) : null;
         if (closeableReference != null) {
-            producerListener.onProducerFinishWithSuccess(producerContext, getProducerName(), producerListener.requiresExtraMap(producerContext, getProducerName()) ? ImmutableMap.m1263of("cached_value_found", "true") : null);
+            producerListener.onProducerFinishWithSuccess(producerContext, getProducerName(), producerListener.requiresExtraMap(producerContext, getProducerName()) ? ImmutableMap.of("cached_value_found", "true") : null);
             producerListener.onUltimateProducerReached(producerContext, PRODUCER_NAME, true);
             producerContext.putOriginExtra("memory_bitmap", "postprocessed");
             consumer.onProgressUpdate(1.0f);
@@ -49,7 +49,7 @@ public class PostprocessedBitmapMemoryCacheProducer implements Producer<Closeabl
             return;
         }
         CachedPostprocessorConsumer cachedPostprocessorConsumer = new CachedPostprocessorConsumer(consumer, postprocessedBitmapCacheKey, postprocessor instanceof RepeatedPostprocessor, this.mMemoryCache, producerContext.getImageRequest().isCacheEnabled(2));
-        producerListener.onProducerFinishWithSuccess(producerContext, getProducerName(), producerListener.requiresExtraMap(producerContext, getProducerName()) ? ImmutableMap.m1263of("cached_value_found", "false") : null);
+        producerListener.onProducerFinishWithSuccess(producerContext, getProducerName(), producerListener.requiresExtraMap(producerContext, getProducerName()) ? ImmutableMap.of("cached_value_found", "false") : null);
         this.mInputProducer.produceResults(cachedPostprocessorConsumer, producerContext);
     }
 

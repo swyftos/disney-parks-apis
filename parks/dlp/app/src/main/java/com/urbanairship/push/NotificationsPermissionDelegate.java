@@ -12,7 +12,7 @@ import com.urbanairship.permission.PermissionStatus;
 import com.urbanairship.permission.PermissionsActivity;
 import com.urbanairship.push.notifications.NotificationChannelRegistry;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 class NotificationsPermissionDelegate implements PermissionDelegate {
     private final ActivityMonitor activityMonitor;
     private final NotificationChannelRegistry channelRegistry;
@@ -49,7 +49,7 @@ class NotificationsPermissionDelegate implements PermissionDelegate {
         if (this.notificationManager.areNotificationsEnabled()) {
             permissionStatus = PermissionStatus.GRANTED;
         } else {
-            int i = C57322.f3785xa7fe1a80[this.notificationManager.getPromptSupport().ordinal()];
+            int i = AnonymousClass2.$SwitchMap$com$urbanairship$push$AirshipNotificationManager$PromptSupport[this.notificationManager.getPromptSupport().ordinal()];
             if ((i != 1 && i != 2) || this.dataStore.getBoolean("NotificationsPermissionDelegate.prompted", false)) {
                 permissionStatus = PermissionStatus.DENIED;
             } else {
@@ -59,25 +59,23 @@ class NotificationsPermissionDelegate implements PermissionDelegate {
         consumer.accept(permissionStatus);
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.push.NotificationsPermissionDelegate$2 */
-    static /* synthetic */ class C57322 {
-
-        /* JADX INFO: renamed from: $SwitchMap$com$urbanairship$push$AirshipNotificationManager$PromptSupport */
-        static final /* synthetic */ int[] f3785xa7fe1a80;
+    /* JADX INFO: renamed from: com.urbanairship.push.NotificationsPermissionDelegate$2, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass2 {
+        static final /* synthetic */ int[] $SwitchMap$com$urbanairship$push$AirshipNotificationManager$PromptSupport;
 
         static {
             int[] iArr = new int[AirshipNotificationManager.PromptSupport.values().length];
-            f3785xa7fe1a80 = iArr;
+            $SwitchMap$com$urbanairship$push$AirshipNotificationManager$PromptSupport = iArr;
             try {
                 iArr[AirshipNotificationManager.PromptSupport.COMPAT.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f3785xa7fe1a80[AirshipNotificationManager.PromptSupport.SUPPORTED.ordinal()] = 2;
+                $SwitchMap$com$urbanairship$push$AirshipNotificationManager$PromptSupport[AirshipNotificationManager.PromptSupport.SUPPORTED.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                f3785xa7fe1a80[AirshipNotificationManager.PromptSupport.NOT_SUPPORTED.ordinal()] = 3;
+                $SwitchMap$com$urbanairship$push$AirshipNotificationManager$PromptSupport[AirshipNotificationManager.PromptSupport.NOT_SUPPORTED.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
         }
@@ -89,13 +87,12 @@ class NotificationsPermissionDelegate implements PermissionDelegate {
             consumer.accept(PermissionRequestResult.granted());
             return;
         }
-        int i = C57322.f3785xa7fe1a80[this.notificationManager.getPromptSupport().ordinal()];
+        int i = AnonymousClass2.$SwitchMap$com$urbanairship$push$AirshipNotificationManager$PromptSupport[this.notificationManager.getPromptSupport().ordinal()];
         if (i == 1) {
             this.dataStore.put("NotificationsPermissionDelegate.prompted", true);
             if (!this.notificationManager.areChannelsCreated()) {
                 this.channelRegistry.getNotificationChannel(this.defaultChannelId);
                 this.activityMonitor.addActivityListener(new SimpleActivityListener() { // from class: com.urbanairship.push.NotificationsPermissionDelegate.1
-                    @Override // com.urbanairship.app.SimpleActivityListener, android.app.Application.ActivityLifecycleCallbacks
                     public void onActivityResumed(Activity activity) {
                         if (NotificationsPermissionDelegate.this.notificationManager.areNotificationsEnabled()) {
                             consumer.accept(PermissionRequestResult.granted());

@@ -11,12 +11,11 @@ import androidx.camera.core.SurfaceProcessor;
 import androidx.camera.core.SurfaceRequest;
 import androidx.camera.core.impl.utils.futures.Futures;
 import androidx.core.util.Consumer;
-import com.disney.p026id.android.lightbox.WebToNativeBridgeBase;
 import com.google.common.util.concurrent.ListenableFuture;
 import java.util.Objects;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class SurfaceProcessorWithExecutor implements SurfaceProcessorInternal {
     private final Consumer mErrorListener;
     private final Executor mExecutor;
@@ -61,7 +60,7 @@ public class SurfaceProcessorWithExecutor implements SurfaceProcessorInternal {
         try {
             this.mSurfaceProcessor.onInputSurface(surfaceRequest);
         } catch (ProcessingException e) {
-            Logger.m31e("SurfaceProcessor", "Failed to setup SurfaceProcessor input.", e);
+            Logger.e("SurfaceProcessor", "Failed to setup SurfaceProcessor input.", e);
             this.mErrorListener.accept(e);
         }
     }
@@ -81,14 +80,14 @@ public class SurfaceProcessorWithExecutor implements SurfaceProcessorInternal {
         try {
             this.mSurfaceProcessor.onOutputSurface(surfaceOutput);
         } catch (ProcessingException e) {
-            Logger.m31e("SurfaceProcessor", "Failed to setup SurfaceProcessor output.", e);
+            Logger.e("SurfaceProcessor", "Failed to setup SurfaceProcessor output.", e);
             this.mErrorListener.accept(e);
         }
     }
 
     @Override // androidx.camera.core.processing.SurfaceProcessorInternal
     @NonNull
-    public ListenableFuture<Void> snapshot(@IntRange(from = 0, m4to = WebToNativeBridgeBase.CLOSE_WAIT_DURATION_MILLISECONDS) int i, @IntRange(from = 0, m4to = 359) int i2) {
+    public ListenableFuture<Void> snapshot(@IntRange(from = 0, to = 100) int i, @IntRange(from = 0, to = 359) int i2) {
         return Futures.immediateFailedFuture(new Exception("Snapshot not supported by external SurfaceProcessor"));
     }
 }

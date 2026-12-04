@@ -6,12 +6,14 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class DefaultSimpleLock implements SimpleLock {
     private final Lock lock;
 
+    /* JADX WARN: Illegal instructions before constructor call */
     public DefaultSimpleLock() {
-        this(null, 1, 0 == true ? 1 : 0);
+        Lock lock = null;
+        this(lock, 1, lock);
     }
 
     public DefaultSimpleLock(@NotNull Lock lock) {

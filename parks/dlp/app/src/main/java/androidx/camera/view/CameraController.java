@@ -58,8 +58,8 @@ import androidx.core.content.ContextCompat;
 import androidx.core.content.PermissionChecker;
 import androidx.core.util.Consumer;
 import androidx.core.util.Preconditions;
-import androidx.lifecycle.LiveData;
-import androidx.lifecycle.MutableLiveData;
+import androidx.savedstate.LiveData;
+import androidx.savedstate.MutableLiveData;
 import com.google.common.util.concurrent.ListenableFuture;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
@@ -71,7 +71,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public abstract class CameraController {
 
     @Deprecated
@@ -287,7 +287,7 @@ public abstract class CameraController {
             builder.setTargetAspectRatio(outputSize.getAspectRatio());
             return;
         }
-        Logger.m30e("CameraController", "Invalid target surface size. " + outputSize);
+        Logger.e("CameraController", "Invalid target surface size. " + outputSize);
     }
 
     private boolean isOutputSizeEqual(OutputSize outputSize, OutputSize outputSize2) {
@@ -447,12 +447,12 @@ public abstract class CameraController {
     public void updateScreenFlashToImageCapture() {
         ScreenFlashUiInfo screenFlashUiInfoByPriority = getScreenFlashUiInfoByPriority();
         if (screenFlashUiInfoByPriority == null) {
-            Logger.m28d("CameraController", "No ScreenFlash instance set yet, need to wait for controller to be set to either ScreenFlashView or PreviewView");
+            Logger.d("CameraController", "No ScreenFlash instance set yet, need to wait for controller to be set to either ScreenFlashView or PreviewView");
             this.mImageCapture.setScreenFlash(NO_OP_SCREEN_FLASH);
             return;
         }
         this.mImageCapture.setScreenFlash(screenFlashUiInfoByPriority.getScreenFlash());
-        Logger.m28d("CameraController", "Set ScreenFlash instance to ImageCapture, provided by " + screenFlashUiInfoByPriority.getProviderType().name());
+        Logger.d("CameraController", "Set ScreenFlash instance to ImageCapture, provided by " + screenFlashUiInfoByPriority.getProviderType().name());
     }
 
     @Nullable
@@ -846,15 +846,15 @@ public abstract class CameraController {
     }
 
     private Consumer wrapListenerToDeactivateRecordingOnFinalized(Consumer consumer) {
-        return new C03392(ContextCompat.getMainExecutor(this.mAppContext), consumer);
+        return new AnonymousClass2(ContextCompat.getMainExecutor(this.mAppContext), consumer);
     }
 
-    /* JADX INFO: renamed from: androidx.camera.view.CameraController$2 */
-    class C03392 implements Consumer {
+    /* JADX INFO: renamed from: androidx.camera.view.CameraController$2, reason: invalid class name */
+    class AnonymousClass2 implements Consumer {
         final /* synthetic */ Consumer val$listener;
         final /* synthetic */ Executor val$mainExecutor;
 
-        C03392(Executor executor, Consumer consumer) {
+        AnonymousClass2(Executor executor, Consumer consumer) {
             this.val$mainExecutor = executor;
             this.val$listener = consumer;
         }
@@ -1064,7 +1064,7 @@ public abstract class CameraController {
         try {
             return processCameraProviderWrapper.hasCamera(cameraSelector);
         } catch (CameraInfoUnavailableException e) {
-            Logger.m35w("CameraController", "Failed to check camera availability", e);
+            Logger.w("CameraController", "Failed to check camera availability", e);
             return false;
         }
     }
@@ -1090,14 +1090,14 @@ public abstract class CameraController {
 
     void onPinchToZoom(float f) {
         if (!isCameraAttached()) {
-            Logger.m34w("CameraController", "Use cases not attached to camera.");
+            Logger.w("CameraController", "Use cases not attached to camera.");
             return;
         }
         if (!this.mPinchToZoomEnabled) {
-            Logger.m28d("CameraController", "Pinch to zoom disabled.");
+            Logger.d("CameraController", "Pinch to zoom disabled.");
             return;
         }
-        Logger.m28d("CameraController", "Pinch to zoom with scale: " + f);
+        Logger.d("CameraController", "Pinch to zoom with scale: " + f);
         ZoomState value = getZoomState().getValue();
         if (value == null) {
             return;
@@ -1107,14 +1107,14 @@ public abstract class CameraController {
 
     void onTapToFocus(MeteringPointFactory meteringPointFactory, float f, float f2) {
         if (!isCameraAttached()) {
-            Logger.m34w("CameraController", "Use cases not attached to camera.");
+            Logger.w("CameraController", "Use cases not attached to camera.");
             return;
         }
         if (!this.mTapToFocusEnabled) {
-            Logger.m28d("CameraController", "Tap to focus disabled. ");
+            Logger.d("CameraController", "Tap to focus disabled. ");
             return;
         }
-        Logger.m28d("CameraController", "Tap to focus started: " + f + ", " + f2);
+        Logger.d("CameraController", "Tap to focus started: " + f + ", " + f2);
         this.mTapToFocusState.postValue(1);
         Futures.addCallback(this.mCamera.getCameraControl().startFocusAndMetering(new FocusMeteringAction.Builder(meteringPointFactory.createPoint(f, f2, 0.16666667f), 1).addPoint(meteringPointFactory.createPoint(f, f2, 0.25f), 2).build()), new FutureCallback() { // from class: androidx.camera.view.CameraController.3
             @Override // androidx.camera.core.impl.utils.futures.FutureCallback
@@ -1122,16 +1122,16 @@ public abstract class CameraController {
                 if (focusMeteringResult == null) {
                     return;
                 }
-                Logger.m28d("CameraController", "Tap to focus onSuccess: " + focusMeteringResult.isFocusSuccessful());
+                Logger.d("CameraController", "Tap to focus onSuccess: " + focusMeteringResult.isFocusSuccessful());
                 CameraController.this.mTapToFocusState.postValue(Integer.valueOf(focusMeteringResult.isFocusSuccessful() ? 2 : 3));
             }
 
             @Override // androidx.camera.core.impl.utils.futures.FutureCallback
             public void onFailure(Throwable th) {
                 if (th instanceof CameraControl.OperationCanceledException) {
-                    Logger.m28d("CameraController", "Tap-to-focus is canceled by new action.");
+                    Logger.d("CameraController", "Tap-to-focus is canceled by new action.");
                 } else {
-                    Logger.m29d("CameraController", "Tap to focus failed.", th);
+                    Logger.d("CameraController", "Tap to focus failed.", th);
                     CameraController.this.mTapToFocusState.postValue(4);
                 }
             }
@@ -1198,7 +1198,7 @@ public abstract class CameraController {
 
     @NonNull
     @MainThread
-    public ListenableFuture<Void> setLinearZoom(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d) float f) {
+    public ListenableFuture<Void> setLinearZoom(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 1.0d) float f) {
         Threads.checkMainThread();
         if (!isCameraAttached()) {
             return this.mPendingLinearZoom.setValue(Float.valueOf(f));
@@ -1257,7 +1257,7 @@ public abstract class CameraController {
         try {
             this.mCamera = startCamera();
             if (!isCameraAttached()) {
-                Logger.m28d("CameraController", "Use cases not attached to camera.");
+                Logger.d("CameraController", "Use cases not attached to camera.");
                 return;
             }
             this.mZoomState.setSource(this.mCamera.getCameraInfo().getZoomState());
@@ -1292,11 +1292,11 @@ public abstract class CameraController {
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
     protected UseCaseGroup createUseCaseGroup() {
         if (!isCameraInitialized()) {
-            Logger.m28d("CameraController", "Camera not initialized.");
+            Logger.d("CameraController", "Camera not initialized.");
             return null;
         }
         if (!isPreviewViewAttached()) {
-            Logger.m28d("CameraController", "PreviewView not attached to CameraController.");
+            Logger.d("CameraController", "PreviewView not attached to CameraController.");
             return null;
         }
         UseCaseGroup.Builder builderAddUseCase = new UseCaseGroup.Builder().addUseCase(this.mPreview);

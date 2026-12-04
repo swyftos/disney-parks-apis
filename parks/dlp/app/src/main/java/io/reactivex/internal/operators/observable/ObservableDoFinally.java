@@ -10,7 +10,7 @@ import io.reactivex.internal.fuseable.QueueDisposable;
 import io.reactivex.internal.observers.BasicIntQueueDisposable;
 import io.reactivex.plugins.RxJavaPlugins;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class ObservableDoFinally<T> extends AbstractObservableWithUpstream {
     final Action onFinally;
 
@@ -28,9 +28,7 @@ public final class ObservableDoFinally<T> extends AbstractObservableWithUpstream
         private static final long serialVersionUID = 4109457741734051389L;
         final Observer downstream;
         final Action onFinally;
-
-        /* JADX INFO: renamed from: qd */
-        QueueDisposable f3886qd;
+        QueueDisposable qd;
         boolean syncFused;
         Disposable upstream;
 
@@ -44,7 +42,7 @@ public final class ObservableDoFinally<T> extends AbstractObservableWithUpstream
             if (DisposableHelper.validate(this.upstream, disposable)) {
                 this.upstream = disposable;
                 if (disposable instanceof QueueDisposable) {
-                    this.f3886qd = (QueueDisposable) disposable;
+                    this.qd = (QueueDisposable) disposable;
                 }
                 this.downstream.onSubscribe(this);
             }
@@ -80,7 +78,7 @@ public final class ObservableDoFinally<T> extends AbstractObservableWithUpstream
 
         @Override // io.reactivex.internal.fuseable.QueueFuseable
         public int requestFusion(int i) {
-            QueueDisposable queueDisposable = this.f3886qd;
+            QueueDisposable queueDisposable = this.qd;
             if (queueDisposable == null || (i & 4) != 0) {
                 return 0;
             }
@@ -93,17 +91,17 @@ public final class ObservableDoFinally<T> extends AbstractObservableWithUpstream
 
         @Override // io.reactivex.internal.fuseable.SimpleQueue
         public void clear() {
-            this.f3886qd.clear();
+            this.qd.clear();
         }
 
         @Override // io.reactivex.internal.fuseable.SimpleQueue
         public boolean isEmpty() {
-            return this.f3886qd.isEmpty();
+            return this.qd.isEmpty();
         }
 
         @Override // io.reactivex.internal.fuseable.SimpleQueue
         public Object poll() throws Exception {
-            T tPoll = this.f3886qd.poll();
+            T tPoll = this.qd.poll();
             if (tPoll == null && this.syncFused) {
                 runFinally();
             }

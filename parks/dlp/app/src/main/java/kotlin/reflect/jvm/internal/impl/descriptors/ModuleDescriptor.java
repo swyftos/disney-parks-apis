@@ -10,7 +10,7 @@ import kotlin.reflect.jvm.internal.impl.name.Name;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface ModuleDescriptor extends DeclarationDescriptor {
     @NotNull
     KotlinBuiltIns getBuiltIns();
@@ -36,9 +36,9 @@ public interface ModuleDescriptor extends DeclarationDescriptor {
         }
 
         @Nullable
-        public static <R, D> R accept(@NotNull ModuleDescriptor moduleDescriptor, @NotNull DeclarationDescriptorVisitor<R, D> visitor, D d) {
-            Intrinsics.checkNotNullParameter(visitor, "visitor");
-            return visitor.visitModuleDeclaration(moduleDescriptor, d);
+        public static <R, D> R accept(@NotNull ModuleDescriptor moduleDescriptor, @NotNull DeclarationDescriptorVisitor<R, D> declarationDescriptorVisitor, D d) {
+            Intrinsics.checkNotNullParameter(declarationDescriptorVisitor, "visitor");
+            return declarationDescriptorVisitor.visitModuleDeclaration(moduleDescriptor, d);
         }
     }
 }

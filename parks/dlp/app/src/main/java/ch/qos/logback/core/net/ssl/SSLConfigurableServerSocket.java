@@ -2,7 +2,7 @@ package ch.qos.logback.core.net.ssl;
 
 import javax.net.ssl.SSLServerSocket;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class SSLConfigurableServerSocket implements SSLConfigurable {
     private final SSLServerSocket delegate;
 

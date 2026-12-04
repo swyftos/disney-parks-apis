@@ -4,7 +4,7 @@ import com.allegion.accesssdk.exceptions.AlObjects;
 import java.util.UUID;
 import javax.annotation.Nonnull;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class AlImmutableAuthenticatedRequest {
     protected final UUID accountId;
     protected final UUID deviceId;

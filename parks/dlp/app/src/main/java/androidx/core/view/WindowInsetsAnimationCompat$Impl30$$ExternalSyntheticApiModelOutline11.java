@@ -1,0 +1,11 @@
+package androidx.core.view;
+
+import android.view.WindowInsetsAnimation;
+import android.view.animation.Interpolator;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
+public abstract /* synthetic */ class WindowInsetsAnimationCompat$Impl30$$ExternalSyntheticApiModelOutline11 {
+    public static /* synthetic */ WindowInsetsAnimation m(int i, Interpolator interpolator, long j) {
+        return new WindowInsetsAnimation(i, interpolator, j);
+    }
+}

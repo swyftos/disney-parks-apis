@@ -13,7 +13,7 @@ import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class CameraExecutor implements Executor {
     private static final ThreadFactory THREAD_FACTORY = new ThreadFactory() { // from class: androidx.camera.core.CameraExecutor.1
@@ -72,7 +72,7 @@ public class CameraExecutor implements Executor {
         threadPoolExecutor.setRejectedExecutionHandler(new RejectedExecutionHandler() { // from class: androidx.camera.core.CameraExecutor$$ExternalSyntheticLambda0
             @Override // java.util.concurrent.RejectedExecutionHandler
             public final void rejectedExecution(Runnable runnable, ThreadPoolExecutor threadPoolExecutor2) {
-                Logger.m30e("CameraExecutor", "A rejected execution occurred in CameraExecutor!");
+                Logger.e("CameraExecutor", "A rejected execution occurred in CameraExecutor!");
             }
         });
         return threadPoolExecutor;

@@ -10,23 +10,21 @@ import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.util.Base64;
 import android.view.View;
-import android.view.ViewParent;
 import android.view.accessibility.AccessibilityNodeInfo;
-import androidx.camera.video.AudioStats;
 import com.facebook.react.bridge.Dynamic;
 import com.facebook.react.bridge.ReactContext;
 import com.facebook.react.uimanager.DisplayMetricsHolder;
 import com.facebook.react.uimanager.ReactCompoundView;
 import com.facebook.react.uimanager.ReactCompoundViewGroup;
 import com.facebook.react.views.view.ReactViewGroup;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import com.urbanairship.android.layout.property.Color;
 import java.io.ByteArrayOutputStream;
 import java.util.HashMap;
 import java.util.Map;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @SuppressLint({"ViewConstructor"})
 public class SvgView extends ReactViewGroup implements ReactCompoundView, ReactCompoundViewGroup {
     private String mAlign;
@@ -60,7 +58,6 @@ public class SvgView extends ReactViewGroup implements ReactCompoundView, ReactC
     private SVGLength mbbWidth;
     private Runnable toDataUrlTask;
 
-    @Override // com.facebook.react.uimanager.ReactCompoundViewGroup
     public boolean interceptsTouchEvent(float f, float f2) {
         return true;
     }
@@ -81,6 +78,7 @@ public class SvgView extends ReactViewGroup implements ReactCompoundView, ReactC
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public SvgView(ReactContext reactContext) {
         super(reactContext);
         this.toDataUrlTask = null;
@@ -96,30 +94,30 @@ public class SvgView extends ReactViewGroup implements ReactCompoundView, ReactC
         this.mInvViewBoxMatrix = new Matrix();
         this.mInvertible = true;
         this.mRendered = false;
-        this.mCurrentColor = -16777216;
+        this.mCurrentColor = Color.BLACK;
         this.mScale = DisplayMetricsHolder.getScreenDisplayMetrics().density;
         paint.setFlags(385);
         paint.setTypeface(Typeface.DEFAULT);
         setWillNotDraw(false);
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void setId(int i) {
-        super.setId(i);
+        super/*android.view.View*/.setId(i);
         SvgViewManager.setSvgView(i, this);
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        super/*android.view.View*/.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setVisibleToUser(getGlobalVisibleRect(new Rect()));
         accessibilityNodeInfo.setClassName(getClass().getCanonicalName());
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void invalidate() {
-        super.invalidate();
-        ViewParent parent = getParent();
+        super/*android.view.View*/.invalidate();
+        Object parent = getParent();
         if (parent instanceof VirtualView) {
             if (this.mRendered) {
                 this.mRendered = false;
@@ -138,14 +136,13 @@ public class SvgView extends ReactViewGroup implements ReactCompoundView, ReactC
         this.mBitmap = null;
     }
 
-    @Override // android.view.ViewGroup
     public void startViewTransition(View view) {
         this.mRemovalTransitionStarted = true;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
+        super/*android.view.View*/.onDetachedFromWindow();
         Bitmap bitmap = this.mBitmap;
         if (bitmap != null) {
             bitmap.recycle();
@@ -153,12 +150,12 @@ public class SvgView extends ReactViewGroup implements ReactCompoundView, ReactC
         this.mBitmap = null;
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onDraw(Canvas canvas) {
         if (getParent() instanceof VirtualView) {
             return;
         }
-        super.onDraw(canvas);
+        super/*android.view.View*/.onDraw(canvas);
         if (this.mBitmap == null) {
             this.mBitmap = drawOutput();
         }
@@ -166,7 +163,7 @@ public class SvgView extends ReactViewGroup implements ReactCompoundView, ReactC
             this.mPaint.reset();
             this.mPaint.setFlags(387);
             this.mPaint.setTypeface(Typeface.DEFAULT);
-            canvas.drawBitmap(this.mBitmap, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, this.mPaint);
+            canvas.drawBitmap(this.mBitmap, 0.0f, 0.0f, this.mPaint);
             Runnable runnable = this.toDataUrlTask;
             if (runnable != null) {
                 runnable.run();
@@ -179,13 +176,11 @@ public class SvgView extends ReactViewGroup implements ReactCompoundView, ReactC
         this.toDataUrlTask = runnable;
     }
 
-    @Override // com.facebook.react.views.view.ReactViewGroup, android.view.View
     protected void onSizeChanged(int i, int i2, int i3, int i4) {
         super.onSizeChanged(i, i2, i3, i4);
         invalidate();
     }
 
-    @Override // com.facebook.react.uimanager.ReactCompoundView
     public int reactTagForTouch(float f, float f2) {
         return hitTest(f, f2);
     }
@@ -194,11 +189,12 @@ public class SvgView extends ReactViewGroup implements ReactCompoundView, ReactC
         return !this.mRendered;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void clearChildCache() {
         if (this.mRendered) {
             this.mRendered = false;
             for (int i = 0; i < getChildCount(); i++) {
-                View childAt = getChildAt(i);
+                Object childAt = getChildAt(i);
                 if (childAt instanceof VirtualView) {
                     ((VirtualView) childAt).clearChildCache();
                 }
@@ -260,6 +256,7 @@ public class SvgView extends ReactViewGroup implements ReactCompoundView, ReactC
         clearChildCache();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private Bitmap drawOutput() {
         this.mRendered = true;
         float width = getWidth();
@@ -289,6 +286,7 @@ public class SvgView extends ReactViewGroup implements ReactCompoundView, ReactC
         return this.mCanvas.getMatrix();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     synchronized void drawChildren(Canvas canvas) {
         try {
             this.mRendered = true;
@@ -300,10 +298,10 @@ public class SvgView extends ReactViewGroup implements ReactCompoundView, ReactC
                 float height = canvas.getHeight();
                 boolean z = getParent() instanceof VirtualView;
                 if (z) {
-                    width = (float) PropHelper.fromRelative(this.mbbWidth, width, AudioStats.AUDIO_AMPLITUDE_NONE, this.mScale, 12.0d);
-                    height = (float) PropHelper.fromRelative(this.mbbHeight, height, AudioStats.AUDIO_AMPLITUDE_NONE, this.mScale, 12.0d);
+                    width = (float) PropHelper.fromRelative(this.mbbWidth, width, 0.0d, this.mScale, 12.0d);
+                    height = (float) PropHelper.fromRelative(this.mbbHeight, height, 0.0d, this.mScale, 12.0d);
                 }
-                RectF rectF = new RectF(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, width, height);
+                RectF rectF = new RectF(0.0f, 0.0f, width, height);
                 if (z) {
                     canvas.clipRect(rectF);
                 }
@@ -312,13 +310,13 @@ public class SvgView extends ReactViewGroup implements ReactCompoundView, ReactC
                 canvas.concat(matrix);
             }
             for (int i = 0; i < getChildCount(); i++) {
-                View childAt = getChildAt(i);
+                Object childAt = getChildAt(i);
                 if (childAt instanceof VirtualView) {
                     ((VirtualView) childAt).saveDefinition();
                 }
             }
             for (int i2 = 0; i2 < getChildCount(); i2++) {
-                View childAt2 = getChildAt(i2);
+                Object childAt2 = getChildAt(i2);
                 if (childAt2 instanceof VirtualView) {
                     VirtualView virtualView = (VirtualView) childAt2;
                     int iSaveAndSetupCanvas = virtualView.saveAndSetupCanvas(canvas, matrix);
@@ -341,6 +339,7 @@ public class SvgView extends ReactViewGroup implements ReactCompoundView, ReactC
         return new RectF(f * f2, f3 * f2, (f + this.mVbWidth) * f2, (f3 + this.mVbHeight) * f2);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     String toDataURL() {
         Bitmap bitmapCreateBitmap = Bitmap.createBitmap(getWidth(), getHeight(), Bitmap.Config.ARGB_8888);
         clearChildCache();
@@ -376,6 +375,7 @@ public class SvgView extends ReactViewGroup implements ReactCompoundView, ReactC
         return this.mResponsible;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private int hitTest(float f, float f2) {
         if (!this.mResponsible || !this.mInvertible) {
             return getId();
@@ -384,7 +384,7 @@ public class SvgView extends ReactViewGroup implements ReactCompoundView, ReactC
         this.mInvViewBoxMatrix.mapPoints(fArr);
         int iHitTest = -1;
         for (int childCount = getChildCount() - 1; childCount >= 0; childCount--) {
-            View childAt = getChildAt(childCount);
+            Object childAt = getChildAt(childCount);
             if (childAt instanceof VirtualView) {
                 iHitTest = ((VirtualView) childAt).hitTest(fArr);
             } else if (childAt instanceof SvgView) {

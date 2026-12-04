@@ -6,14 +6,14 @@ import android.view.View;
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.widget.SearchView;
 import androidx.fragment.app.Fragment;
-import com.google.android.gms.common.internal.ServiceSpecificExtraArgs;
+import com.tagcommander.lib.p000serverside.schemas.TCEventPropertiesNames;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes4.dex */
-@Metadata(m1835d1 = {"\u0000H\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0006\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0007\b\u0007\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0006\u0010\u0017\u001a\u00020\u0018J\u0006\u0010\u0019\u001a\u00020\u0018J\u000e\u0010\u001a\u001a\u00020\u00182\u0006\u0010\u001b\u001a\u00020\u001cJ\u0006\u0010\u001d\u001a\u00020\u0018J\u0012\u0010\u001e\u001a\u00020\u00182\b\u0010\u001f\u001a\u0004\u0018\u00010\tH\u0016J\u0012\u0010 \u001a\u00020\u00182\b\u0010\u001f\u001a\u0004\u0018\u00010\u000bH\u0016J\b\u0010!\u001a\u00020\u0018H\u0014J\b\u0010\"\u001a\u00020\u0018H\u0014R\u0010\u0010\b\u001a\u0004\u0018\u00010\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\n\u001a\u0004\u0018\u00010\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R$\u0010\u0012\u001a\u00020\u00112\u0006\u0010\u0010\u001a\u00020\u00118F@FX\u0086\u000e¢\u0006\f\u001a\u0004\b\u0013\u0010\u0014\"\u0004\b\u0015\u0010\u0016¨\u0006#"}, m1836d2 = {"Lcom/swmansion/rnscreens/CustomSearchView;", "Landroidx/appcompat/widget/SearchView;", "context", "Landroid/content/Context;", "fragment", "Landroidx/fragment/app/Fragment;", "<init>", "(Landroid/content/Context;Landroidx/fragment/app/Fragment;)V", "onCloseListener", "Landroidx/appcompat/widget/SearchView$OnCloseListener;", "onSearchClickedListener", "Landroid/view/View$OnClickListener;", "onBackPressedCallback", "Landroidx/activity/OnBackPressedCallback;", "backPressOverrider", "Lcom/swmansion/rnscreens/FragmentBackPressOverrider;", "value", "", "overrideBackAction", "getOverrideBackAction", "()Z", "setOverrideBackAction", "(Z)V", "focus", "", "clearText", "setText", "text", "", "cancelSearch", "setOnCloseListener", ServiceSpecificExtraArgs.CastExtraArgs.LISTENER, "setOnSearchClickListener", "onAttachedToWindow", "onDetachedFromWindow", "react-native-screens_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
+@Metadata(d1 = {"\u0000H\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0006\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0007\b\u0007\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0004\b\u0006\u0010\u0007J\u0006\u0010\u0017\u001a\u00020\u0018J\u0006\u0010\u0019\u001a\u00020\u0018J\u000e\u0010\u001a\u001a\u00020\u00182\u0006\u0010\u001b\u001a\u00020\u001cJ\u0006\u0010\u001d\u001a\u00020\u0018J\u0012\u0010\u001e\u001a\u00020\u00182\b\u0010\u001f\u001a\u0004\u0018\u00010\tH\u0016J\u0012\u0010 \u001a\u00020\u00182\b\u0010\u001f\u001a\u0004\u0018\u00010\u000bH\u0016J\b\u0010!\u001a\u00020\u0018H\u0014J\b\u0010\"\u001a\u00020\u0018H\u0014R\u0010\u0010\b\u001a\u0004\u0018\u00010\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\n\u001a\u0004\u0018\u00010\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R$\u0010\u0012\u001a\u00020\u00112\u0006\u0010\u0010\u001a\u00020\u00118F@FX\u0086\u000e¢\u0006\f\u001a\u0004\b\u0013\u0010\u0014\"\u0004\b\u0015\u0010\u0016¨\u0006#"}, d2 = {"Lcom/swmansion/rnscreens/CustomSearchView;", "Landroidx/appcompat/widget/SearchView;", TCEventPropertiesNames.TCE_CONTEXT, "Landroid/content/Context;", "fragment", "Landroidx/fragment/app/Fragment;", "<init>", "(Landroid/content/Context;Landroidx/fragment/app/Fragment;)V", "onCloseListener", "Landroidx/appcompat/widget/SearchView$OnCloseListener;", "onSearchClickedListener", "Landroid/view/View$OnClickListener;", "onBackPressedCallback", "Landroidx/activity/OnBackPressedCallback;", "backPressOverrider", "Lcom/swmansion/rnscreens/FragmentBackPressOverrider;", "value", "", "overrideBackAction", "getOverrideBackAction", "()Z", "setOverrideBackAction", "(Z)V", "focus", "", "clearText", "setText", "text", "", "cancelSearch", "setOnCloseListener", "listener", "setOnSearchClickListener", "onAttachedToWindow", "onDetachedFromWindow", "react-native-screens_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
 @SuppressLint({"ViewConstructor"})
 public final class CustomSearchView extends SearchView {
 
@@ -32,14 +32,13 @@ public final class CustomSearchView extends SearchView {
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public CustomSearchView(@NotNull Context context, @NotNull Fragment fragment) {
         super(context);
-        Intrinsics.checkNotNullParameter(context, "context");
+        Intrinsics.checkNotNullParameter(context, TCEventPropertiesNames.TCE_CONTEXT);
         Intrinsics.checkNotNullParameter(fragment, "fragment");
         OnBackPressedCallback onBackPressedCallback = new OnBackPressedCallback() { // from class: com.swmansion.rnscreens.CustomSearchView$onBackPressedCallback$1
             {
                 super(true);
             }
 
-            @Override // androidx.activity.OnBackPressedCallback
             public void handleOnBackPressed() {
                 this.this$0.setIconified(true);
             }
@@ -53,7 +52,6 @@ public final class CustomSearchView extends SearchView {
             }
         });
         super.setOnCloseListener(new SearchView.OnCloseListener() { // from class: com.swmansion.rnscreens.CustomSearchView$$ExternalSyntheticLambda1
-            @Override // androidx.appcompat.widget.SearchView.OnCloseListener
             public final boolean onClose() {
                 return CustomSearchView._init_$lambda$1(this.f$0);
             }
@@ -69,6 +67,7 @@ public final class CustomSearchView extends SearchView {
         return this.backPressOverrider.getOverrideBackAction();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public final void focus() {
         setIconified(false);
         requestFocusFromTouch();
@@ -88,26 +87,23 @@ public final class CustomSearchView extends SearchView {
         setIconified(true);
     }
 
-    @Override // androidx.appcompat.widget.SearchView
     public void setOnCloseListener(@Nullable SearchView.OnCloseListener listener) {
         this.onCloseListener = listener;
     }
 
-    @Override // androidx.appcompat.widget.SearchView
     public void setOnSearchClickListener(@Nullable View.OnClickListener listener) {
         this.onSearchClickedListener = listener;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onAttachedToWindow() {
-        super.onAttachedToWindow();
+        super/*android.view.View*/.onAttachedToWindow();
         if (isIconified()) {
             return;
         }
         this.backPressOverrider.maybeAddBackCallback();
     }
 
-    @Override // androidx.appcompat.widget.SearchView, android.view.ViewGroup, android.view.View
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         this.backPressOverrider.removeBackCallbackIfAdded();

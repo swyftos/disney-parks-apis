@@ -6,7 +6,7 @@ import kotlin.reflect.jvm.internal.impl.name.Name;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class ReflectJavaLiteralAnnotationArgument extends ReflectJavaAnnotationArgument implements JavaLiteralAnnotationArgument {
     private final Object value;
 
@@ -17,9 +17,9 @@ public final class ReflectJavaLiteralAnnotationArgument extends ReflectJavaAnnot
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ReflectJavaLiteralAnnotationArgument(@Nullable Name name, @NotNull Object value) {
+    public ReflectJavaLiteralAnnotationArgument(@Nullable Name name, @NotNull Object obj) {
         super(name, null);
-        Intrinsics.checkNotNullParameter(value, "value");
-        this.value = value;
+        Intrinsics.checkNotNullParameter(obj, "value");
+        this.value = obj;
     }
 }

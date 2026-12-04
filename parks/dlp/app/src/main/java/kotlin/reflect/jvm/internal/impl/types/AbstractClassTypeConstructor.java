@@ -13,7 +13,7 @@ import kotlin.reflect.jvm.internal.impl.utils.SmartList;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class AbstractClassTypeConstructor extends AbstractTypeConstructor {
     /* JADX WARN: Code duplicated, block: B:21:0x002f  */
     private static /* synthetic */ void $$$reportNull$$$0(int i) {
@@ -52,7 +52,7 @@ public abstract class AbstractClassTypeConstructor extends AbstractTypeConstruct
     @Override // kotlin.reflect.jvm.internal.impl.types.ClassifierBasedTypeConstructor, kotlin.reflect.jvm.internal.impl.types.TypeConstructor
     @NotNull
     /* JADX INFO: renamed from: getDeclarationDescriptor */
-    public abstract ClassDescriptor mo5739getDeclarationDescriptor();
+    public abstract ClassDescriptor mo32getDeclarationDescriptor();
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public AbstractClassTypeConstructor(@NotNull StorageManager storageManager) {
@@ -65,7 +65,7 @@ public abstract class AbstractClassTypeConstructor extends AbstractTypeConstruct
     @Override // kotlin.reflect.jvm.internal.impl.types.TypeConstructor
     @NotNull
     public KotlinBuiltIns getBuiltIns() {
-        KotlinBuiltIns builtIns = DescriptorUtilsKt.getBuiltIns(mo5739getDeclarationDescriptor());
+        KotlinBuiltIns builtIns = DescriptorUtilsKt.getBuiltIns(mo32getDeclarationDescriptor());
         if (builtIns == null) {
             $$$reportNull$$$0(1);
         }
@@ -77,13 +77,13 @@ public abstract class AbstractClassTypeConstructor extends AbstractTypeConstruct
         if (classifierDescriptor == null) {
             $$$reportNull$$$0(2);
         }
-        return (classifierDescriptor instanceof ClassDescriptor) && areFqNamesEqual(mo5739getDeclarationDescriptor(), classifierDescriptor);
+        return (classifierDescriptor instanceof ClassDescriptor) && areFqNamesEqual(mo32getDeclarationDescriptor(), classifierDescriptor);
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.types.AbstractTypeConstructor
     @NotNull
     protected Collection<KotlinType> getAdditionalNeighboursInSupertypeGraph(boolean z) {
-        DeclarationDescriptor containingDeclaration = mo5739getDeclarationDescriptor().getContainingDeclaration();
+        DeclarationDescriptor containingDeclaration = mo32getDeclarationDescriptor().getContainingDeclaration();
         if (!(containingDeclaration instanceof ClassDescriptor)) {
             List listEmptyList = Collections.emptyList();
             if (listEmptyList == null) {
@@ -94,9 +94,9 @@ public abstract class AbstractClassTypeConstructor extends AbstractTypeConstruct
         SmartList smartList = new SmartList();
         ClassDescriptor classDescriptor = (ClassDescriptor) containingDeclaration;
         smartList.add(classDescriptor.getDefaultType());
-        ClassDescriptor classDescriptorMo5732getCompanionObjectDescriptor = classDescriptor.mo5732getCompanionObjectDescriptor();
-        if (z && classDescriptorMo5732getCompanionObjectDescriptor != null) {
-            smartList.add(classDescriptorMo5732getCompanionObjectDescriptor.getDefaultType());
+        ClassDescriptor classDescriptorMo16getCompanionObjectDescriptor = classDescriptor.mo16getCompanionObjectDescriptor();
+        if (z && classDescriptorMo16getCompanionObjectDescriptor != null) {
+            smartList.add(classDescriptorMo16getCompanionObjectDescriptor.getDefaultType());
         }
         return smartList;
     }
@@ -104,7 +104,7 @@ public abstract class AbstractClassTypeConstructor extends AbstractTypeConstruct
     @Override // kotlin.reflect.jvm.internal.impl.types.AbstractTypeConstructor
     @Nullable
     protected KotlinType defaultSupertypeIfEmpty() {
-        if (KotlinBuiltIns.isSpecialClassWithNoSupertypes(mo5739getDeclarationDescriptor())) {
+        if (KotlinBuiltIns.isSpecialClassWithNoSupertypes(mo32getDeclarationDescriptor())) {
             return null;
         }
         return getBuiltIns().getAnyType();

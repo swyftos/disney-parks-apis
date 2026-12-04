@@ -16,7 +16,7 @@ import kotlin.reflect.jvm.internal.impl.types.model.KotlinTypeMarker;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class KotlinTypeRefiner extends AbstractTypeRefiner {
     @Nullable
     public abstract ClassDescriptor findClassAcrossModuleDependencies(@NotNull ClassId classId);
@@ -64,8 +64,8 @@ public abstract class KotlinTypeRefiner extends AbstractTypeRefiner {
 
         @Override // kotlin.reflect.jvm.internal.impl.types.checker.KotlinTypeRefiner
         @Nullable
-        public ClassDescriptor refineDescriptor(@NotNull DeclarationDescriptor descriptor) {
-            Intrinsics.checkNotNullParameter(descriptor, "descriptor");
+        public ClassDescriptor refineDescriptor(@NotNull DeclarationDescriptor declarationDescriptor) {
+            Intrinsics.checkNotNullParameter(declarationDescriptor, "descriptor");
             return null;
         }
 
@@ -74,26 +74,26 @@ public abstract class KotlinTypeRefiner extends AbstractTypeRefiner {
 
         @Override // kotlin.reflect.jvm.internal.impl.types.AbstractTypeRefiner
         @NotNull
-        public KotlinType refineType(@NotNull KotlinTypeMarker type) {
-            Intrinsics.checkNotNullParameter(type, "type");
-            return (KotlinType) type;
+        public KotlinType refineType(@NotNull KotlinTypeMarker kotlinTypeMarker) {
+            Intrinsics.checkNotNullParameter(kotlinTypeMarker, "type");
+            return (KotlinType) kotlinTypeMarker;
         }
 
         @Override // kotlin.reflect.jvm.internal.impl.types.checker.KotlinTypeRefiner
         @NotNull
         public Collection<KotlinType> refineSupertypes(@NotNull ClassDescriptor classDescriptor) {
             Intrinsics.checkNotNullParameter(classDescriptor, "classDescriptor");
-            Collection<KotlinType> collectionMo5740getSupertypes = classDescriptor.getTypeConstructor().mo5740getSupertypes();
-            Intrinsics.checkNotNullExpressionValue(collectionMo5740getSupertypes, "getSupertypes(...)");
-            return collectionMo5740getSupertypes;
+            Collection<KotlinType> collectionMo33getSupertypes = classDescriptor.getTypeConstructor().mo33getSupertypes();
+            Intrinsics.checkNotNullExpressionValue(collectionMo33getSupertypes, "getSupertypes(...)");
+            return collectionMo33getSupertypes;
         }
 
         @Override // kotlin.reflect.jvm.internal.impl.types.checker.KotlinTypeRefiner
         @NotNull
-        public <S extends MemberScope> S getOrPutScopeForClass(@NotNull ClassDescriptor classDescriptor, @NotNull Function0<? extends S> compute) {
+        public <S extends MemberScope> S getOrPutScopeForClass(@NotNull ClassDescriptor classDescriptor, @NotNull Function0<? extends S> function0) {
             Intrinsics.checkNotNullParameter(classDescriptor, "classDescriptor");
-            Intrinsics.checkNotNullParameter(compute, "compute");
-            return compute.invoke();
+            Intrinsics.checkNotNullParameter(function0, "compute");
+            return (S) function0.invoke();
         }
     }
 }

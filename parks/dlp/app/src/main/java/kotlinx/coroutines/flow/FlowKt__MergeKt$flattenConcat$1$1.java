@@ -4,8 +4,9 @@ import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
+import org.bouncycastle.asn1.cmp.PKIFailureInfo;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class FlowKt__MergeKt$flattenConcat$1$1 implements FlowCollector {
     final /* synthetic */ FlowCollector $this_flow;
 
@@ -20,8 +21,8 @@ final class FlowKt__MergeKt$flattenConcat$1$1 implements FlowCollector {
         if (continuation instanceof FlowKt__MergeKt$flattenConcat$1$1$emit$1) {
             flowKt__MergeKt$flattenConcat$1$1$emit$1 = (FlowKt__MergeKt$flattenConcat$1$1$emit$1) continuation;
             int i = flowKt__MergeKt$flattenConcat$1$1$emit$1.label;
-            if ((i & Integer.MIN_VALUE) != 0) {
-                flowKt__MergeKt$flattenConcat$1$1$emit$1.label = i - Integer.MIN_VALUE;
+            if ((i & PKIFailureInfo.systemUnavail) != 0) {
+                flowKt__MergeKt$flattenConcat$1$1$emit$1.label = i - PKIFailureInfo.systemUnavail;
             } else {
                 flowKt__MergeKt$flattenConcat$1$1$emit$1 = new FlowKt__MergeKt$flattenConcat$1$1$emit$1(this, continuation);
             }
@@ -35,7 +36,7 @@ final class FlowKt__MergeKt$flattenConcat$1$1 implements FlowCollector {
             ResultKt.throwOnFailure(obj);
             FlowCollector flowCollector = this.$this_flow;
             flowKt__MergeKt$flattenConcat$1$1$emit$1.label = 1;
-            if (FlowKt.emitAll(flowCollector, flow, flowKt__MergeKt$flattenConcat$1$1$emit$1) == coroutine_suspended) {
+            if (FlowKt.emitAll(flowCollector, flow, (Continuation<? super Unit>) flowKt__MergeKt$flattenConcat$1$1$emit$1) == coroutine_suspended) {
                 return coroutine_suspended;
             }
         } else {

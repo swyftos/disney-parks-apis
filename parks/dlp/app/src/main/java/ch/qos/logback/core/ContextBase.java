@@ -12,16 +12,14 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ContextBase implements Context, LifeCycle {
     private LifeCycleManager lifeCycleManager;
     private String name;
     private ScheduledExecutorService scheduledExecutorService;
     private boolean started;
     private long birthTime = System.currentTimeMillis();
-
-    /* JADX INFO: renamed from: sm */
-    private StatusManager f189sm = new BasicStatusManager();
+    private StatusManager sm = new BasicStatusManager();
     Map propertyMap = new HashMap();
     Map objectMap = new HashMap();
     LogbackLock configurationLock = new LogbackLock();
@@ -119,7 +117,7 @@ public class ContextBase implements Context, LifeCycle {
 
     @Override // ch.qos.logback.core.Context
     public StatusManager getStatusManager() {
-        return this.f189sm;
+        return this.sm;
     }
 
     protected void initCollisionMaps() {
@@ -173,7 +171,7 @@ public class ContextBase implements Context, LifeCycle {
         if (statusManager == null) {
             throw new IllegalArgumentException("null StatusManager not allowed");
         }
-        this.f189sm = statusManager;
+        this.sm = statusManager;
     }
 
     public void start() {

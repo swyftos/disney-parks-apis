@@ -1,19 +1,18 @@
 package com.google.common.math;
 
-import androidx.camera.video.AudioStats;
 import com.google.common.annotations.GwtIncompatible;
 import com.google.common.annotations.J2ktIncompatible;
 import com.google.common.base.Preconditions;
 import com.google.common.primitives.Doubles;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @J2ktIncompatible
 @GwtIncompatible
 public final class StatsAccumulator {
     private long count = 0;
-    private double mean = AudioStats.AUDIO_AMPLITUDE_NONE;
-    private double sumOfSquaresOfDeltas = AudioStats.AUDIO_AMPLITUDE_NONE;
+    private double mean = 0.0d;
+    private double sumOfSquaresOfDeltas = 0.0d;
     private double min = Double.NaN;
     private double max = Double.NaN;
 
@@ -138,7 +137,10 @@ public final class StatsAccumulator {
         if (Double.isNaN(this.sumOfSquaresOfDeltas)) {
             return Double.NaN;
         }
-        return this.count == 1 ? AudioStats.AUDIO_AMPLITUDE_NONE : DoubleUtils.ensureNonNegative(this.sumOfSquaresOfDeltas) / this.count;
+        if (this.count == 1) {
+            return 0.0d;
+        }
+        return DoubleUtils.ensureNonNegative(this.sumOfSquaresOfDeltas) / this.count;
     }
 
     public final double populationStandardDeviation() {

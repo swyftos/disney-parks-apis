@@ -12,7 +12,7 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class ChannelAuthTokenProvider$fetchToken$2 extends SuspendLambda implements Function1 {
     final /* synthetic */ String $identifier;
     int label;
@@ -37,7 +37,7 @@ final class ChannelAuthTokenProvider$fetchToken$2 extends SuspendLambda implemen
 
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
-        Object objM5277constructorimpl;
+        Object objM216constructorimpl;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
         if (i == 0) {
@@ -53,11 +53,11 @@ final class ChannelAuthTokenProvider$fetchToken$2 extends SuspendLambda implemen
                         return coroutine_suspended;
                     }
                 } else {
-                    return Result.m5276boximpl(Result.m5277constructorimpl(cachedToken));
+                    return Result.m215boximpl(Result.m216constructorimpl(cachedToken));
                 }
             } else {
                 Result.Companion companion = Result.INSTANCE;
-                return Result.m5276boximpl(Result.m5277constructorimpl(ResultKt.createFailure(new RequestException("Channel mismatch."))));
+                return Result.m215boximpl(Result.m216constructorimpl(ResultKt.createFailure(new RequestException("Channel mismatch."))));
             }
         } else {
             if (i != 1) {
@@ -69,11 +69,11 @@ final class ChannelAuthTokenProvider$fetchToken$2 extends SuspendLambda implemen
         if (requestResult.isSuccessful() && requestResult.getValue() != null) {
             this.this$0.cachedAuth.set(requestResult.getValue(), ((AuthToken) requestResult.getValue()).getExpirationDateMillis());
             Result.Companion companion2 = Result.INSTANCE;
-            objM5277constructorimpl = Result.m5277constructorimpl(((AuthToken) requestResult.getValue()).getToken());
+            objM216constructorimpl = Result.m216constructorimpl(((AuthToken) requestResult.getValue()).getToken());
         } else {
             Result.Companion companion3 = Result.INSTANCE;
-            objM5277constructorimpl = Result.m5277constructorimpl(ResultKt.createFailure(new RequestException("Failed to fetch token: " + requestResult.getStatus())));
+            objM216constructorimpl = Result.m216constructorimpl(ResultKt.createFailure(new RequestException("Failed to fetch token: " + requestResult.getStatus())));
         }
-        return Result.m5276boximpl(objM5277constructorimpl);
+        return Result.m215boximpl(objM216constructorimpl);
     }
 }

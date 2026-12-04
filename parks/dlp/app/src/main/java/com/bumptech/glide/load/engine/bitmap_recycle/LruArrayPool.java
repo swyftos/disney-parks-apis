@@ -2,13 +2,14 @@ package com.bumptech.glide.load.engine.bitmap_recycle;
 
 import android.util.Log;
 import androidx.annotation.VisibleForTesting;
+import ch.qos.logback.core.CoreConstants;
 import com.bumptech.glide.util.Preconditions;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.NavigableMap;
 import java.util.TreeMap;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class LruArrayPool implements ArrayPool {
     private final Map adapters;
     private int currentSize;
@@ -233,7 +234,7 @@ public final class LruArrayPool implements ArrayPool {
         }
 
         public String toString() {
-            return "Key{size=" + this.size + "array=" + this.arrayClass + '}';
+            return "Key{size=" + this.size + "array=" + this.arrayClass + CoreConstants.CURLY_RIGHT;
         }
 
         @Override // com.bumptech.glide.load.engine.bitmap_recycle.Poolable

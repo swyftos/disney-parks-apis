@@ -1,9 +1,8 @@
 package org.bouncycastle.asn1.cmc;
 
-import androidx.exifinterface.media.ExifInterface;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface CMCObjectIdentifiers {
     public static final ASN1ObjectIdentifier id_cct;
     public static final ASN1ObjectIdentifier id_cct_PKIData;
@@ -48,19 +47,19 @@ public interface CMCObjectIdentifiers {
         id_cmc = aSN1ObjectIdentifierBranch;
         ASN1ObjectIdentifier aSN1ObjectIdentifierBranch2 = aSN1ObjectIdentifier.branch("12");
         id_cct = aSN1ObjectIdentifierBranch2;
-        id_cmc_identityProof = aSN1ObjectIdentifierBranch.branch(ExifInterface.GPS_MEASUREMENT_3D);
+        id_cmc_identityProof = aSN1ObjectIdentifierBranch.branch("3");
         id_cmc_dataReturn = aSN1ObjectIdentifierBranch.branch("4");
         id_cmc_regInfo = aSN1ObjectIdentifierBranch.branch("18");
         id_cmc_responseInfo = aSN1ObjectIdentifierBranch.branch("19");
         id_cmc_queryPending = aSN1ObjectIdentifierBranch.branch("21");
         id_cmc_popLinkRandom = aSN1ObjectIdentifierBranch.branch("22");
         id_cmc_popLinkWitness = aSN1ObjectIdentifierBranch.branch("23");
-        id_cmc_identification = aSN1ObjectIdentifierBranch.branch(ExifInterface.GPS_MEASUREMENT_2D);
+        id_cmc_identification = aSN1ObjectIdentifierBranch.branch("2");
         id_cmc_transactionId = aSN1ObjectIdentifierBranch.branch("5");
         id_cmc_senderNonce = aSN1ObjectIdentifierBranch.branch("6");
         id_cmc_recipientNonce = aSN1ObjectIdentifierBranch.branch("7");
-        id_cct_PKIData = aSN1ObjectIdentifierBranch2.branch(ExifInterface.GPS_MEASUREMENT_2D);
-        id_cct_PKIResponse = aSN1ObjectIdentifierBranch2.branch(ExifInterface.GPS_MEASUREMENT_3D);
+        id_cct_PKIData = aSN1ObjectIdentifierBranch2.branch("2");
+        id_cct_PKIResponse = aSN1ObjectIdentifierBranch2.branch("3");
         id_cmc_statusInfo = aSN1ObjectIdentifierBranch.branch("1");
         id_cmc_addExtensions = aSN1ObjectIdentifierBranch.branch("8");
         id_cmc_encryptedPOP = aSN1ObjectIdentifierBranch.branch("9");

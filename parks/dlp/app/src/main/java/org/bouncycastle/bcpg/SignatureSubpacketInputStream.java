@@ -3,6 +3,7 @@ package org.bouncycastle.bcpg;
 import java.io.EOFException;
 import java.io.IOException;
 import java.io.InputStream;
+import org.bouncycastle.asn1.eac.CertificateHolderAuthorization;
 import org.bouncycastle.bcpg.sig.EmbeddedSignature;
 import org.bouncycastle.bcpg.sig.Exportable;
 import org.bouncycastle.bcpg.sig.Features;
@@ -22,13 +23,11 @@ import org.bouncycastle.bcpg.sig.SignatureTarget;
 import org.bouncycastle.bcpg.sig.SignerUserID;
 import org.bouncycastle.bcpg.sig.TrustSignature;
 import org.bouncycastle.util.Arrays;
-import org.bouncycastle.util.p190io.Streams;
+import org.bouncycastle.util.io.Streams;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class SignatureSubpacketInputStream extends InputStream implements SignatureSubpacketTags {
-
-    /* JADX INFO: renamed from: in */
-    private final InputStream f4114in;
+    private final InputStream in;
     private final int limit;
 
     public SignatureSubpacketInputStream(InputStream inputStream) {
@@ -36,7 +35,7 @@ public class SignatureSubpacketInputStream extends InputStream implements Signat
     }
 
     public SignatureSubpacketInputStream(InputStream inputStream, int i) {
-        this.f4114in = inputStream;
+        this.in = inputStream;
         this.limit = i;
     }
 
@@ -49,12 +48,12 @@ public class SignatureSubpacketInputStream extends InputStream implements Signat
 
     @Override // java.io.InputStream
     public int available() throws IOException {
-        return this.f4114in.available();
+        return this.in.available();
     }
 
     @Override // java.io.InputStream
     public int read() throws IOException {
-        return this.f4114in.read();
+        return this.in.read();
     }
 
     public SignatureSubpacket readPacket() throws IOException {
@@ -67,16 +66,16 @@ public class SignatureSubpacketInputStream extends InputStream implements Signat
         if (i < 192) {
             z = false;
         } else if (i <= 223) {
-            i = ((i - 192) << 8) + this.f4114in.read() + 192;
+            i = ((i - 192) << 8) + this.in.read() + CertificateHolderAuthorization.CVCA;
             z = false;
         } else {
             if (i != 255) {
                 throw new IOException("unexpected length header");
             }
-            i = (this.f4114in.read() << 24) | (this.f4114in.read() << 16) | (this.f4114in.read() << 8) | this.f4114in.read();
+            i = (this.in.read() << 24) | (this.in.read() << 16) | (this.in.read() << 8) | this.in.read();
             z = true;
         }
-        int i2 = this.f4114in.read();
+        int i2 = this.in.read();
         if (i2 < 0) {
             throw new EOFException("unexpected EOF reading signature sub packet");
         }
@@ -85,7 +84,7 @@ public class SignatureSubpacketInputStream extends InputStream implements Signat
         }
         int i3 = i - 1;
         byte[] bArrCheckData = new byte[i3];
-        int fully = Streams.readFully(this.f4114in, bArrCheckData);
+        int fully = Streams.readFully(this.in, bArrCheckData);
         boolean z2 = (i2 & 128) != 0;
         int i4 = i2 & 127;
         if (fully != i3) {

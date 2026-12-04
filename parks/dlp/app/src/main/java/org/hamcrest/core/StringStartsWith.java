@@ -3,7 +3,7 @@ package org.hamcrest.core;
 import org.hamcrest.Factory;
 import org.hamcrest.Matcher;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class StringStartsWith extends SubstringMatcher {
     public StringStartsWith(String str) {
         super(str);

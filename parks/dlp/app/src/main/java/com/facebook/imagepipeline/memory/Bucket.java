@@ -5,7 +5,7 @@ import com.facebook.common.logging.FLog;
 import java.util.LinkedList;
 import java.util.Queue;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 class Bucket {
     private final boolean mFixBucketsReinitialization;
     final Queue mFreeList;
@@ -60,7 +60,7 @@ class Bucket {
                 this.mInUseLength = i - 1;
                 addToFreeList(obj);
             } else {
-                FLog.m1293e("BUCKET", "Tried to release value %s from an empty bucket!", obj);
+                FLog.e("BUCKET", "Tried to release value %s from an empty bucket!", obj);
             }
         }
     }

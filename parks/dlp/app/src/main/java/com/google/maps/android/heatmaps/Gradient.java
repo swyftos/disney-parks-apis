@@ -1,10 +1,9 @@
 package com.google.maps.android.heatmaps;
 
 import android.graphics.Color;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.HashMap;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class Gradient {
     public final int mColorMapSize;
     public int[] mColors;
@@ -48,7 +47,7 @@ public class Gradient {
 
     private HashMap generateColorIntervals() {
         HashMap map = new HashMap();
-        if (this.mStartPoints[0] != BitmapDescriptorFactory.HUE_RED) {
+        if (this.mStartPoints[0] != 0.0f) {
             map.put(0, new ColorInterval(Color.argb(0, Color.red(this.mColors[0]), Color.green(this.mColors[0]), Color.blue(this.mColors[0])), this.mColors[0], this.mColorMapSize * this.mStartPoints[0]));
         }
         for (int i = 1; i < this.mColors.length; i++) {

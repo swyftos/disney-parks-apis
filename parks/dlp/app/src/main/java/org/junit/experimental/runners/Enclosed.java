@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import org.junit.runners.Suite;
 import org.junit.runners.model.RunnerBuilder;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class Enclosed extends Suite {
     public Enclosed(Class<?> cls, RunnerBuilder runnerBuilder) throws Throwable {
         super(runnerBuilder, cls, filterAbstractClasses(cls.getClasses()));

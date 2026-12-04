@@ -1,6 +1,6 @@
 package org.bouncycastle.openpgp;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface PGPKeyFlags {
     public static final int CAN_AUTHENTICATE = 32;
     public static final int CAN_CERTIFY = 1;

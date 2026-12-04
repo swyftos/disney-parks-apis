@@ -7,41 +7,34 @@ import androidx.constraintlayout.core.motion.utils.Easing;
 import androidx.constraintlayout.motion.utils.ViewSpline;
 import androidx.constraintlayout.widget.ConstraintAttribute;
 import androidx.constraintlayout.widget.ConstraintSet;
-import com.facebook.react.uimanager.ViewProps;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.google.common.base.Ascii;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class MotionConstrainedPoint implements Comparable {
-    static String[] names = {ViewProps.POSITION, "x", "y", "width", "height", "pathRotate"};
+    static String[] names = {"position", "x", "y", "width", "height", "pathRotate"};
     private float height;
     private Easing mKeyFrameEasing;
     private float position;
     int visibility;
     private float width;
-
-    /* JADX INFO: renamed from: x */
-    private float f67x;
-
-    /* JADX INFO: renamed from: y */
-    private float f68y;
+    private float x;
+    private float y;
     private float alpha = 1.0f;
     int mVisibilityMode = 0;
     private boolean applyElevation = false;
-    private float elevation = BitmapDescriptorFactory.HUE_RED;
-    private float rotation = BitmapDescriptorFactory.HUE_RED;
-    private float rotationX = BitmapDescriptorFactory.HUE_RED;
-    public float rotationY = BitmapDescriptorFactory.HUE_RED;
+    private float elevation = 0.0f;
+    private float rotation = 0.0f;
+    private float rotationX = 0.0f;
+    public float rotationY = 0.0f;
     private float scaleX = 1.0f;
     private float scaleY = 1.0f;
     private float mPivotX = Float.NaN;
     private float mPivotY = Float.NaN;
-    private float translationX = BitmapDescriptorFactory.HUE_RED;
-    private float translationY = BitmapDescriptorFactory.HUE_RED;
-    private float translationZ = BitmapDescriptorFactory.HUE_RED;
+    private float translationX = 0.0f;
+    private float translationY = 0.0f;
+    private float translationZ = 0.0f;
     private int mDrawPath = 0;
     private float mPathRotate = Float.NaN;
     private float mProgress = Float.NaN;
@@ -71,7 +64,7 @@ class MotionConstrainedPoint implements Comparable {
             hashSet.add("alpha");
         }
         if (diff(this.rotation, motionConstrainedPoint.rotation)) {
-            hashSet.add("rotation");
+            hashSet.add(Key.ROTATION);
         }
         if (!Float.isNaN(this.mPathRotate) || !Float.isNaN(motionConstrainedPoint.mPathRotate)) {
             hashSet.add("transitionPathRotate");
@@ -109,8 +102,8 @@ class MotionConstrainedPoint implements Comparable {
     }
 
     void setBounds(float f, float f2, float f3, float f4) {
-        this.f67x = f;
-        this.f68y = f2;
+        this.x = f;
+        this.y = f2;
         this.width = f3;
         this.height = f4;
     }
@@ -122,7 +115,7 @@ class MotionConstrainedPoint implements Comparable {
 
     public void applyParameters(View view) {
         this.visibility = view.getVisibility();
-        this.alpha = view.getVisibility() != 0 ? BitmapDescriptorFactory.HUE_RED : view.getAlpha();
+        this.alpha = view.getVisibility() != 0 ? 0.0f : view.getAlpha();
         this.applyElevation = false;
         this.elevation = view.getElevation();
         this.rotation = view.getRotation();
@@ -143,7 +136,7 @@ class MotionConstrainedPoint implements Comparable {
         this.mVisibilityMode = i;
         int i2 = propertySet.visibility;
         this.visibility = i2;
-        this.alpha = (i2 == 0 || i != 0) ? propertySet.alpha : BitmapDescriptorFactory.HUE_RED;
+        this.alpha = (i2 == 0 || i != 0) ? propertySet.alpha : 0.0f;
         ConstraintSet.Transform transform = constraint.transform;
         this.applyElevation = transform.applyElevation;
         this.elevation = transform.elevation;
@@ -171,165 +164,55 @@ class MotionConstrainedPoint implements Comparable {
         }
     }
 
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
     public void addValues(HashMap map, int i) {
         for (String str : map.keySet()) {
             ViewSpline viewSpline = (ViewSpline) map.get(str);
             str.hashCode();
-            float f = BitmapDescriptorFactory.HUE_RED;
-            byte b = -1;
-            switch (str.hashCode()) {
-                case -1249320806:
-                    if (str.equals("rotationX")) {
-                        b = 0;
-                    }
+            switch (str) {
+                case "rotationX":
+                    viewSpline.setPoint(i, Float.isNaN(this.rotationX) ? 0.0f : this.rotationX);
                     break;
-                case -1249320805:
-                    if (str.equals("rotationY")) {
-                        b = 1;
-                    }
+                case "rotationY":
+                    viewSpline.setPoint(i, Float.isNaN(this.rotationY) ? 0.0f : this.rotationY);
                     break;
-                case -1225497657:
-                    if (str.equals("translationX")) {
-                        b = 2;
-                    }
+                case "translationX":
+                    viewSpline.setPoint(i, Float.isNaN(this.translationX) ? 0.0f : this.translationX);
                     break;
-                case -1225497656:
-                    if (str.equals("translationY")) {
-                        b = 3;
-                    }
+                case "translationY":
+                    viewSpline.setPoint(i, Float.isNaN(this.translationY) ? 0.0f : this.translationY);
                     break;
-                case -1225497655:
-                    if (str.equals("translationZ")) {
-                        b = 4;
-                    }
+                case "translationZ":
+                    viewSpline.setPoint(i, Float.isNaN(this.translationZ) ? 0.0f : this.translationZ);
                     break;
-                case -1001078227:
-                    if (str.equals("progress")) {
-                        b = 5;
-                    }
+                case "progress":
+                    viewSpline.setPoint(i, Float.isNaN(this.mProgress) ? 0.0f : this.mProgress);
                     break;
-                case -908189618:
-                    if (str.equals("scaleX")) {
-                        b = 6;
-                    }
-                    break;
-                case -908189617:
-                    if (str.equals("scaleY")) {
-                        b = 7;
-                    }
-                    break;
-                case -760884510:
-                    if (str.equals(Key.PIVOT_X)) {
-                        b = 8;
-                    }
-                    break;
-                case -760884509:
-                    if (str.equals(Key.PIVOT_Y)) {
-                        b = 9;
-                    }
-                    break;
-                case -40300674:
-                    if (str.equals("rotation")) {
-                        b = 10;
-                    }
-                    break;
-                case -4379043:
-                    if (str.equals("elevation")) {
-                        b = Ascii.f3535VT;
-                    }
-                    break;
-                case 37232917:
-                    if (str.equals("transitionPathRotate")) {
-                        b = Ascii.f3524FF;
-                    }
-                    break;
-                case 92909918:
-                    if (str.equals("alpha")) {
-                        b = Ascii.f3522CR;
-                    }
-                    break;
-            }
-            switch (b) {
-                case 0:
-                    if (!Float.isNaN(this.rotationX)) {
-                        f = this.rotationX;
-                    }
-                    viewSpline.setPoint(i, f);
-                    break;
-                case 1:
-                    if (!Float.isNaN(this.rotationY)) {
-                        f = this.rotationY;
-                    }
-                    viewSpline.setPoint(i, f);
-                    break;
-                case 2:
-                    if (!Float.isNaN(this.translationX)) {
-                        f = this.translationX;
-                    }
-                    viewSpline.setPoint(i, f);
-                    break;
-                case 3:
-                    if (!Float.isNaN(this.translationY)) {
-                        f = this.translationY;
-                    }
-                    viewSpline.setPoint(i, f);
-                    break;
-                case 4:
-                    if (!Float.isNaN(this.translationZ)) {
-                        f = this.translationZ;
-                    }
-                    viewSpline.setPoint(i, f);
-                    break;
-                case 5:
-                    if (!Float.isNaN(this.mProgress)) {
-                        f = this.mProgress;
-                    }
-                    viewSpline.setPoint(i, f);
-                    break;
-                case 6:
+                case "scaleX":
                     viewSpline.setPoint(i, Float.isNaN(this.scaleX) ? 1.0f : this.scaleX);
                     break;
-                case 7:
+                case "scaleY":
                     viewSpline.setPoint(i, Float.isNaN(this.scaleY) ? 1.0f : this.scaleY);
                     break;
-                case 8:
-                    if (!Float.isNaN(this.mPivotX)) {
-                        f = this.mPivotX;
-                    }
-                    viewSpline.setPoint(i, f);
+                case "transformPivotX":
+                    viewSpline.setPoint(i, Float.isNaN(this.mPivotX) ? 0.0f : this.mPivotX);
                     break;
-                case 9:
-                    if (!Float.isNaN(this.mPivotY)) {
-                        f = this.mPivotY;
-                    }
-                    viewSpline.setPoint(i, f);
+                case "transformPivotY":
+                    viewSpline.setPoint(i, Float.isNaN(this.mPivotY) ? 0.0f : this.mPivotY);
                     break;
-                case 10:
-                    if (!Float.isNaN(this.rotation)) {
-                        f = this.rotation;
-                    }
-                    viewSpline.setPoint(i, f);
+                case "rotation":
+                    viewSpline.setPoint(i, Float.isNaN(this.rotation) ? 0.0f : this.rotation);
                     break;
-                case 11:
-                    if (!Float.isNaN(this.elevation)) {
-                        f = this.elevation;
-                    }
-                    viewSpline.setPoint(i, f);
+                case "elevation":
+                    viewSpline.setPoint(i, Float.isNaN(this.elevation) ? 0.0f : this.elevation);
                     break;
-                case 12:
-                    if (!Float.isNaN(this.mPathRotate)) {
-                        f = this.mPathRotate;
-                    }
-                    viewSpline.setPoint(i, f);
+                case "transitionPathRotate":
+                    viewSpline.setPoint(i, Float.isNaN(this.mPathRotate) ? 0.0f : this.mPathRotate);
                     break;
-                case 13:
+                case "alpha":
                     viewSpline.setPoint(i, Float.isNaN(this.alpha) ? 1.0f : this.alpha);
                     break;
                 default:
-                    if (!str.startsWith("CUSTOM")) {
-                        Log.e(androidx.constraintlayout.core.motion.MotionPaths.TAG, "UNKNOWN spline " + str);
-                    } else {
+                    if (str.startsWith("CUSTOM")) {
                         String str2 = str.split(",")[1];
                         if (this.attributes.containsKey(str2)) {
                             ConstraintAttribute constraintAttribute = (ConstraintAttribute) this.attributes.get(str2);
@@ -339,6 +222,10 @@ class MotionConstrainedPoint implements Comparable {
                                 Log.e(androidx.constraintlayout.core.motion.MotionPaths.TAG, str + " ViewSpline not a CustomSet frame = " + i + ", value" + constraintAttribute.getValueToInterpolate() + viewSpline);
                             }
                         }
+                        break;
+                    } else {
+                        Log.e(androidx.constraintlayout.core.motion.MotionPaths.TAG, "UNKNOWN spline " + str);
+                        break;
                     }
                     break;
             }

@@ -1,6 +1,6 @@
 package com.fasterxml.jackson.databind.ser.std;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.core.JsonParser;
@@ -24,7 +24,7 @@ import java.util.Locale;
 import java.util.TimeZone;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class DateTimeSerializerBase<T> extends StdScalarSerializer<T> implements ContextualSerializer {
     protected final DateFormat _customFormat;
     protected final AtomicReference<DateFormat> _reusedCustomFormat;
@@ -40,8 +40,7 @@ public abstract class DateTimeSerializerBase<T> extends StdScalarSerializer<T> i
     @Override // com.fasterxml.jackson.databind.ser.std.StdSerializer, com.fasterxml.jackson.databind.JsonSerializer
     public abstract void serialize(T t, JsonGenerator jsonGenerator, SerializerProvider serializerProvider) throws IOException;
 
-    /* JADX INFO: renamed from: withFormat */
-    public abstract DateTimeSerializerBase<T> withFormat2(Boolean bool, DateFormat dateFormat);
+    public abstract DateTimeSerializerBase<T> withFormat(Boolean bool, DateFormat dateFormat);
 
     protected DateTimeSerializerBase(Class<T> cls, Boolean bool, DateFormat dateFormat) {
         super(cls);
@@ -60,7 +59,7 @@ public abstract class DateTimeSerializerBase<T> extends StdScalarSerializer<T> i
         }
         JsonFormat.Shape shape = valueFindFormatOverrides.getShape();
         if (shape.isNumeric()) {
-            return withFormat2(Boolean.TRUE, null);
+            return withFormat(Boolean.TRUE, null);
         }
         if (valueFindFormatOverrides.hasPattern()) {
             if (valueFindFormatOverrides.hasLocale()) {
@@ -70,7 +69,7 @@ public abstract class DateTimeSerializerBase<T> extends StdScalarSerializer<T> i
             }
             SimpleDateFormat simpleDateFormat2 = new SimpleDateFormat(valueFindFormatOverrides.getPattern(), locale);
             simpleDateFormat2.setTimeZone(valueFindFormatOverrides.hasTimeZone() ? valueFindFormatOverrides.getTimeZone() : serializerProvider.getTimeZone());
-            return withFormat2(Boolean.FALSE, simpleDateFormat2);
+            return withFormat(Boolean.FALSE, simpleDateFormat2);
         }
         boolean zHasLocale = valueFindFormatOverrides.hasLocale();
         boolean zHasTimeZone = valueFindFormatOverrides.hasTimeZone();
@@ -87,7 +86,7 @@ public abstract class DateTimeSerializerBase<T> extends StdScalarSerializer<T> i
             if (valueFindFormatOverrides.hasTimeZone()) {
                 stdDateFormatWithTimeZone = stdDateFormatWithTimeZone.withTimeZone(valueFindFormatOverrides.getTimeZone());
             }
-            return withFormat2(Boolean.FALSE, stdDateFormatWithTimeZone);
+            return withFormat(Boolean.FALSE, stdDateFormatWithTimeZone);
         }
         if (!(dateFormat instanceof SimpleDateFormat)) {
             serializerProvider.reportBadDefinition((Class<?>) handledType(), String.format("Configured `DateFormat` (%s) not a `SimpleDateFormat`; cannot configure `Locale` or `TimeZone`", dateFormat.getClass().getName()));
@@ -102,7 +101,7 @@ public abstract class DateTimeSerializerBase<T> extends StdScalarSerializer<T> i
         if (timeZone != null && !timeZone.equals(simpleDateFormat.getTimeZone())) {
             simpleDateFormat.setTimeZone(timeZone);
         }
-        return withFormat2(Boolean.FALSE, simpleDateFormat);
+        return withFormat(Boolean.FALSE, simpleDateFormat);
     }
 
     @Override // com.fasterxml.jackson.databind.ser.std.StdScalarSerializer, com.fasterxml.jackson.databind.ser.std.StdSerializer, com.fasterxml.jackson.databind.jsonschema.SchemaAware
@@ -147,6 +146,6 @@ public abstract class DateTimeSerializerBase<T> extends StdScalarSerializer<T> i
             andSet = (DateFormat) this._customFormat.clone();
         }
         jsonGenerator.writeString(andSet.format(date));
-        PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this._reusedCustomFormat, null, andSet);
+        PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this._reusedCustomFormat, (Object) null, andSet);
     }
 }

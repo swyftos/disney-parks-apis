@@ -1,14 +1,5 @@
 package okio;
 
-import androidx.constraintlayout.core.motion.utils.TypedValues;
-import ch.qos.logback.core.CoreConstants;
-import com.ReactNativeBlobUtil.ReactNativeBlobUtilConst;
-import com.amazonaws.services.p017s3.internal.Constants;
-import com.google.common.base.Ascii;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
-import com.urbanairship.json.matchers.ArrayContainsMatcher;
-import com.urbanairship.json.matchers.ExactValueMatcher;
 import java.io.EOFException;
 import java.io.IOException;
 import java.io.InputStream;
@@ -39,15 +30,16 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.SourceDebugExtension;
 import kotlin.text.Charsets;
 import kotlin.text.StringsKt;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
 import org.apache.commons.codec.digest.MessageDigestAlgorithms;
 import org.apache.commons.lang3.StringUtils;
+import org.bouncycastle.bcpg.sig.RevocationReasonTags;
 import org.bouncycastle.cms.CMSAttributeTableGenerator;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
-@Metadata(m1835d1 = {"\u0000r\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000f\n\u0000\n\u0002\u0010\u0012\n\u0002\b\u0004\n\u0002\u0010\b\n\u0002\b\u0006\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0002\b\b\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0005\n\u0002\b\u0019\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0016\u0018\u0000 ]2\u00020\u00012\b\u0012\u0004\u0012\u00020\u00000\u0002:\u0001]B\u000f\b\u0000\u0012\u0006\u0010\u0003\u001a\u00020\u0004¢\u0006\u0002\u0010\u0005J\b\u0010\u0015\u001a\u00020\u0016H\u0016J\b\u0010\u0017\u001a\u00020\u0010H\u0016J\b\u0010\u0018\u001a\u00020\u0010H\u0016J\u0011\u0010\u0019\u001a\u00020\t2\u0006\u0010\u001a\u001a\u00020\u0000H\u0096\u0002J,\u0010\u001b\u001a\u00020\u001c2\b\b\u0002\u0010\u001d\u001a\u00020\t2\u0006\u0010\u001e\u001a\u00020\u00042\b\b\u0002\u0010\u001f\u001a\u00020\t2\u0006\u0010 \u001a\u00020\tH\u0016J\u0015\u0010!\u001a\u00020\u00002\u0006\u0010\"\u001a\u00020\u0010H\u0010¢\u0006\u0002\b#J\u000e\u0010$\u001a\u00020%2\u0006\u0010&\u001a\u00020\u0004J\u000e\u0010$\u001a\u00020%2\u0006\u0010&\u001a\u00020\u0000J\u0013\u0010'\u001a\u00020%2\b\u0010\u001a\u001a\u0004\u0018\u00010(H\u0096\u0002J\u0016\u0010)\u001a\u00020*2\u0006\u0010+\u001a\u00020\tH\u0087\u0002¢\u0006\u0002\b,J\u0015\u0010,\u001a\u00020*2\u0006\u0010+\u001a\u00020\tH\u0007¢\u0006\u0002\b-J\r\u0010.\u001a\u00020\tH\u0010¢\u0006\u0002\b/J\b\u0010\b\u001a\u00020\tH\u0016J\b\u00100\u001a\u00020\u0010H\u0016J\u001d\u00101\u001a\u00020\u00002\u0006\u0010\"\u001a\u00020\u00102\u0006\u00102\u001a\u00020\u0000H\u0010¢\u0006\u0002\b3J\u0010\u00104\u001a\u00020\u00002\u0006\u00102\u001a\u00020\u0000H\u0016J\u0010\u00105\u001a\u00020\u00002\u0006\u00102\u001a\u00020\u0000H\u0016J\u0010\u00106\u001a\u00020\u00002\u0006\u00102\u001a\u00020\u0000H\u0016J\u001a\u00107\u001a\u00020\t2\u0006\u0010\u001a\u001a\u00020\u00042\b\b\u0002\u00108\u001a\u00020\tH\u0017J\u001a\u00107\u001a\u00020\t2\u0006\u0010\u001a\u001a\u00020\u00002\b\b\u0002\u00108\u001a\u00020\tH\u0007J\r\u00109\u001a\u00020\u0004H\u0010¢\u0006\u0002\b:J\u0015\u0010;\u001a\u00020*2\u0006\u0010<\u001a\u00020\tH\u0010¢\u0006\u0002\b=J\u001a\u0010>\u001a\u00020\t2\u0006\u0010\u001a\u001a\u00020\u00042\b\b\u0002\u00108\u001a\u00020\tH\u0017J\u001a\u0010>\u001a\u00020\t2\u0006\u0010\u001a\u001a\u00020\u00002\b\b\u0002\u00108\u001a\u00020\tH\u0007J\u0006\u0010?\u001a\u00020\u0000J(\u0010@\u001a\u00020%2\u0006\u0010\u001d\u001a\u00020\t2\u0006\u0010\u001a\u001a\u00020\u00042\u0006\u0010A\u001a\u00020\t2\u0006\u0010 \u001a\u00020\tH\u0016J(\u0010@\u001a\u00020%2\u0006\u0010\u001d\u001a\u00020\t2\u0006\u0010\u001a\u001a\u00020\u00002\u0006\u0010A\u001a\u00020\t2\u0006\u0010 \u001a\u00020\tH\u0016J\u0010\u0010B\u001a\u00020\u001c2\u0006\u0010C\u001a\u00020DH\u0002J\u0006\u0010E\u001a\u00020\u0000J\u0006\u0010F\u001a\u00020\u0000J\u0006\u0010G\u001a\u00020\u0000J\r\u0010\u000e\u001a\u00020\tH\u0007¢\u0006\u0002\bHJ\u000e\u0010I\u001a\u00020%2\u0006\u0010J\u001a\u00020\u0004J\u000e\u0010I\u001a\u00020%2\u0006\u0010J\u001a\u00020\u0000J\u0010\u0010K\u001a\u00020\u00102\u0006\u0010L\u001a\u00020MH\u0016J\u001c\u0010N\u001a\u00020\u00002\b\b\u0002\u0010O\u001a\u00020\t2\b\b\u0002\u0010P\u001a\u00020\tH\u0017J\b\u0010Q\u001a\u00020\u0000H\u0016J\b\u0010R\u001a\u00020\u0000H\u0016J\b\u0010S\u001a\u00020\u0004H\u0016J\b\u0010T\u001a\u00020\u0010H\u0016J\b\u0010\u000f\u001a\u00020\u0010H\u0016J\u0010\u0010U\u001a\u00020\u001c2\u0006\u0010V\u001a\u00020WH\u0016J%\u0010U\u001a\u00020\u001c2\u0006\u0010X\u001a\u00020Y2\u0006\u0010\u001d\u001a\u00020\t2\u0006\u0010 \u001a\u00020\tH\u0010¢\u0006\u0002\bZJ\u0010\u0010[\u001a\u00020\u001c2\u0006\u0010V\u001a\u00020\\H\u0002R\u0014\u0010\u0003\u001a\u00020\u0004X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u001a\u0010\b\u001a\u00020\tX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\n\u0010\u000b\"\u0004\b\f\u0010\rR\u0011\u0010\u000e\u001a\u00020\t8G¢\u0006\u0006\u001a\u0004\b\u000e\u0010\u000bR\u001c\u0010\u000f\u001a\u0004\u0018\u00010\u0010X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0011\u0010\u0012\"\u0004\b\u0013\u0010\u0014¨\u0006^"}, m1836d2 = {"Lokio/ByteString;", "Ljava/io/Serializable;", "", "data", "", "([B)V", "getData$okio", "()[B", "hashCode", "", "getHashCode$okio", "()I", "setHashCode$okio", "(I)V", TCEventPropertiesNames.TCP_SIZE, ReactNativeBlobUtilConst.RNFB_RESPONSE_UTF8, "", "getUtf8$okio", "()Ljava/lang/String;", "setUtf8$okio", "(Ljava/lang/String;)V", "asByteBuffer", "Ljava/nio/ByteBuffer;", "base64", "base64Url", "compareTo", ETCPaymentMethod.OTHER, "copyInto", "", TypedValues.CycleType.S_WAVE_OFFSET, TypedValues.AttributesType.S_TARGET, "targetOffset", "byteCount", CMSAttributeTableGenerator.DIGEST, "algorithm", "digest$okio", "endsWith", "", "suffix", ExactValueMatcher.EQUALS_VALUE_KEY, "", "get", "", ArrayContainsMatcher.INDEX_KEY, "getByte", "-deprecated_getByte", "getSize", "getSize$okio", "hex", "hmac", "key", "hmac$okio", "hmacSha1", "hmacSha256", "hmacSha512", "indexOf", "fromIndex", "internalArray", "internalArray$okio", "internalGet", "pos", "internalGet$okio", "lastIndexOf", "md5", "rangeEquals", "otherOffset", "readObject", "in", "Ljava/io/ObjectInputStream;", "sha1", "sha256", "sha512", "-deprecated_size", "startsWith", "prefix", "string", "charset", "Ljava/nio/charset/Charset;", "substring", "beginIndex", "endIndex", "toAsciiLowercase", "toAsciiUppercase", "toByteArray", "toString", "write", "out", "Ljava/io/OutputStream;", "buffer", "Lokio/Buffer;", "write$okio", "writeObject", "Ljava/io/ObjectOutputStream;", "Companion", "okio"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
+@Metadata(d1 = {"\u0000r\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000f\n\u0000\n\u0002\u0010\u0012\n\u0002\b\u0004\n\u0002\u0010\b\n\u0002\b\u0006\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0002\b\b\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0005\n\u0002\b\u0019\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0016\u0018\u0000 ]2\u00020\u00012\b\u0012\u0004\u0012\u00020\u00000\u0002:\u0001]B\u000f\b\u0000\u0012\u0006\u0010\u0003\u001a\u00020\u0004¢\u0006\u0002\u0010\u0005J\b\u0010\u0015\u001a\u00020\u0016H\u0016J\b\u0010\u0017\u001a\u00020\u0010H\u0016J\b\u0010\u0018\u001a\u00020\u0010H\u0016J\u0011\u0010\u0019\u001a\u00020\t2\u0006\u0010\u001a\u001a\u00020\u0000H\u0096\u0002J,\u0010\u001b\u001a\u00020\u001c2\b\b\u0002\u0010\u001d\u001a\u00020\t2\u0006\u0010\u001e\u001a\u00020\u00042\b\b\u0002\u0010\u001f\u001a\u00020\t2\u0006\u0010 \u001a\u00020\tH\u0016J\u0015\u0010!\u001a\u00020\u00002\u0006\u0010\"\u001a\u00020\u0010H\u0010¢\u0006\u0002\b#J\u000e\u0010$\u001a\u00020%2\u0006\u0010&\u001a\u00020\u0004J\u000e\u0010$\u001a\u00020%2\u0006\u0010&\u001a\u00020\u0000J\u0013\u0010'\u001a\u00020%2\b\u0010\u001a\u001a\u0004\u0018\u00010(H\u0096\u0002J\u0016\u0010)\u001a\u00020*2\u0006\u0010+\u001a\u00020\tH\u0087\u0002¢\u0006\u0002\b,J\u0015\u0010,\u001a\u00020*2\u0006\u0010+\u001a\u00020\tH\u0007¢\u0006\u0002\b-J\r\u0010.\u001a\u00020\tH\u0010¢\u0006\u0002\b/J\b\u0010\b\u001a\u00020\tH\u0016J\b\u00100\u001a\u00020\u0010H\u0016J\u001d\u00101\u001a\u00020\u00002\u0006\u0010\"\u001a\u00020\u00102\u0006\u00102\u001a\u00020\u0000H\u0010¢\u0006\u0002\b3J\u0010\u00104\u001a\u00020\u00002\u0006\u00102\u001a\u00020\u0000H\u0016J\u0010\u00105\u001a\u00020\u00002\u0006\u00102\u001a\u00020\u0000H\u0016J\u0010\u00106\u001a\u00020\u00002\u0006\u00102\u001a\u00020\u0000H\u0016J\u001a\u00107\u001a\u00020\t2\u0006\u0010\u001a\u001a\u00020\u00042\b\b\u0002\u00108\u001a\u00020\tH\u0017J\u001a\u00107\u001a\u00020\t2\u0006\u0010\u001a\u001a\u00020\u00002\b\b\u0002\u00108\u001a\u00020\tH\u0007J\r\u00109\u001a\u00020\u0004H\u0010¢\u0006\u0002\b:J\u0015\u0010;\u001a\u00020*2\u0006\u0010<\u001a\u00020\tH\u0010¢\u0006\u0002\b=J\u001a\u0010>\u001a\u00020\t2\u0006\u0010\u001a\u001a\u00020\u00042\b\b\u0002\u00108\u001a\u00020\tH\u0017J\u001a\u0010>\u001a\u00020\t2\u0006\u0010\u001a\u001a\u00020\u00002\b\b\u0002\u00108\u001a\u00020\tH\u0007J\u0006\u0010?\u001a\u00020\u0000J(\u0010@\u001a\u00020%2\u0006\u0010\u001d\u001a\u00020\t2\u0006\u0010\u001a\u001a\u00020\u00042\u0006\u0010A\u001a\u00020\t2\u0006\u0010 \u001a\u00020\tH\u0016J(\u0010@\u001a\u00020%2\u0006\u0010\u001d\u001a\u00020\t2\u0006\u0010\u001a\u001a\u00020\u00002\u0006\u0010A\u001a\u00020\t2\u0006\u0010 \u001a\u00020\tH\u0016J\u0010\u0010B\u001a\u00020\u001c2\u0006\u0010C\u001a\u00020DH\u0002J\u0006\u0010E\u001a\u00020\u0000J\u0006\u0010F\u001a\u00020\u0000J\u0006\u0010G\u001a\u00020\u0000J\r\u0010\u000e\u001a\u00020\tH\u0007¢\u0006\u0002\bHJ\u000e\u0010I\u001a\u00020%2\u0006\u0010J\u001a\u00020\u0004J\u000e\u0010I\u001a\u00020%2\u0006\u0010J\u001a\u00020\u0000J\u0010\u0010K\u001a\u00020\u00102\u0006\u0010L\u001a\u00020MH\u0016J\u001c\u0010N\u001a\u00020\u00002\b\b\u0002\u0010O\u001a\u00020\t2\b\b\u0002\u0010P\u001a\u00020\tH\u0017J\b\u0010Q\u001a\u00020\u0000H\u0016J\b\u0010R\u001a\u00020\u0000H\u0016J\b\u0010S\u001a\u00020\u0004H\u0016J\b\u0010T\u001a\u00020\u0010H\u0016J\b\u0010\u000f\u001a\u00020\u0010H\u0016J\u0010\u0010U\u001a\u00020\u001c2\u0006\u0010V\u001a\u00020WH\u0016J%\u0010U\u001a\u00020\u001c2\u0006\u0010X\u001a\u00020Y2\u0006\u0010\u001d\u001a\u00020\t2\u0006\u0010 \u001a\u00020\tH\u0010¢\u0006\u0002\bZJ\u0010\u0010[\u001a\u00020\u001c2\u0006\u0010V\u001a\u00020\\H\u0002R\u0014\u0010\u0003\u001a\u00020\u0004X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u001a\u0010\b\u001a\u00020\tX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\n\u0010\u000b\"\u0004\b\f\u0010\rR\u0011\u0010\u000e\u001a\u00020\t8G¢\u0006\u0006\u001a\u0004\b\u000e\u0010\u000bR\u001c\u0010\u000f\u001a\u0004\u0018\u00010\u0010X\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0011\u0010\u0012\"\u0004\b\u0013\u0010\u0014¨\u0006^"}, d2 = {"Lokio/ByteString;", "Ljava/io/Serializable;", "", "data", "", "([B)V", "getData$okio", "()[B", "hashCode", "", "getHashCode$okio", "()I", "setHashCode$okio", "(I)V", "size", "utf8", "", "getUtf8$okio", "()Ljava/lang/String;", "setUtf8$okio", "(Ljava/lang/String;)V", "asByteBuffer", "Ljava/nio/ByteBuffer;", "base64", "base64Url", "compareTo", "other", "copyInto", "", "offset", "target", "targetOffset", "byteCount", CMSAttributeTableGenerator.DIGEST, "algorithm", "digest$okio", "endsWith", "", "suffix", "equals", "", "get", "", "index", "getByte", "-deprecated_getByte", "getSize", "getSize$okio", "hex", "hmac", "key", "hmac$okio", "hmacSha1", "hmacSha256", "hmacSha512", "indexOf", "fromIndex", "internalArray", "internalArray$okio", "internalGet", "pos", "internalGet$okio", "lastIndexOf", "md5", "rangeEquals", "otherOffset", "readObject", "in", "Ljava/io/ObjectInputStream;", "sha1", "sha256", "sha512", "-deprecated_size", "startsWith", "prefix", "string", "charset", "Ljava/nio/charset/Charset;", "substring", "beginIndex", "endIndex", "toAsciiLowercase", "toAsciiUppercase", "toByteArray", "toString", "write", "out", "Ljava/io/OutputStream;", "buffer", "Lokio/Buffer;", "write$okio", "writeObject", "Ljava/io/ObjectOutputStream;", "Companion", "okio"}, k = 1, mv = {1, 9, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nByteString.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ByteString.kt\nokio/ByteString\n+ 2 ByteString.kt\nokio/internal/-ByteString\n+ 3 Util.kt\nokio/-SegmentedByteString\n+ 4 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,364:1\n43#2,7:365\n53#2:372\n56#2:373\n64#2,4:374\n68#2:379\n70#2:381\n76#2,23:382\n104#2,23:405\n131#2,2:428\n133#2,9:431\n145#2:440\n148#2:441\n151#2:442\n154#2:443\n162#2:444\n172#2,3:445\n171#2:448\n185#2,2:449\n190#2:451\n194#2:452\n198#2:453\n202#2:454\n206#2,7:455\n219#2:462\n223#2,8:463\n235#2,4:471\n244#2,5:475\n253#2,6:480\n259#2,9:487\n322#2,8:496\n131#2,2:504\n133#2,9:507\n333#2,9:516\n68#3:378\n74#3:380\n74#3:486\n1#4:430\n1#4:506\n*S KotlinDebug\n*F\n+ 1 ByteString.kt\nokio/ByteString\n*L\n66#1:365,7\n71#1:372\n108#1:373\n110#1:374,4\n110#1:379\n110#1:381\n112#1:382,23\n114#1:405,23\n118#1:428,2\n118#1:431,9\n120#1:440\n129#1:441\n131#1:442\n133#1:443\n152#1:444\n159#1:445,3\n159#1:448\n166#1:449,2\n168#1:451\n170#1:452\n172#1:453\n174#1:454\n180#1:455,7\n183#1:462\n186#1:463,8\n188#1:471,4\n190#1:475,5\n192#1:480,6\n192#1:487,9\n194#1:496,8\n194#1:504,2\n194#1:507,9\n194#1:516,9\n110#1:378\n110#1:380\n192#1:486\n118#1:430\n194#1:506\n*E\n"})
 public class ByteString implements Serializable, Comparable<ByteString> {
 
@@ -91,24 +83,21 @@ public class ByteString implements Serializable, Comparable<ByteString> {
     @JvmStatic
     @JvmName(name = "of")
     @NotNull
-    /* JADX INFO: renamed from: of */
-    public static final ByteString m1928of(@NotNull ByteBuffer byteBuffer) {
-        return INSTANCE.m1931of(byteBuffer);
+    public static final ByteString of(@NotNull ByteBuffer byteBuffer) {
+        return INSTANCE.of(byteBuffer);
     }
 
     @JvmStatic
     @NotNull
-    /* JADX INFO: renamed from: of */
-    public static final ByteString m1929of(@NotNull byte... bArr) {
-        return INSTANCE.m1932of(bArr);
+    public static final ByteString of(@NotNull byte... bArr) {
+        return INSTANCE.of(bArr);
     }
 
     @JvmStatic
     @JvmName(name = "of")
     @NotNull
-    /* JADX INFO: renamed from: of */
-    public static final ByteString m1930of(@NotNull byte[] bArr, int i, int i2) {
-        return INSTANCE.m1933of(bArr, i, i2);
+    public static final ByteString of(@NotNull byte[] bArr, int i, int i2) {
+        return INSTANCE.of(bArr, i, i2);
     }
 
     @JvmStatic
@@ -119,27 +108,27 @@ public class ByteString implements Serializable, Comparable<ByteString> {
     }
 
     @JvmOverloads
-    public final int indexOf(@NotNull ByteString other) {
-        Intrinsics.checkNotNullParameter(other, "other");
-        return indexOf$default(this, other, 0, 2, (Object) null);
+    public final int indexOf(@NotNull ByteString byteString) {
+        Intrinsics.checkNotNullParameter(byteString, "other");
+        return indexOf$default(this, byteString, 0, 2, (Object) null);
     }
 
     @JvmOverloads
-    public final int indexOf(@NotNull byte[] other) {
-        Intrinsics.checkNotNullParameter(other, "other");
-        return indexOf$default(this, other, 0, 2, (Object) null);
+    public final int indexOf(@NotNull byte[] bArr) {
+        Intrinsics.checkNotNullParameter(bArr, "other");
+        return indexOf$default(this, bArr, 0, 2, (Object) null);
     }
 
     @JvmOverloads
-    public final int lastIndexOf(@NotNull ByteString other) {
-        Intrinsics.checkNotNullParameter(other, "other");
-        return lastIndexOf$default(this, other, 0, 2, (Object) null);
+    public final int lastIndexOf(@NotNull ByteString byteString) {
+        Intrinsics.checkNotNullParameter(byteString, "other");
+        return lastIndexOf$default(this, byteString, 0, 2, (Object) null);
     }
 
     @JvmOverloads
-    public final int lastIndexOf(@NotNull byte[] other) {
-        Intrinsics.checkNotNullParameter(other, "other");
-        return lastIndexOf$default(this, other, 0, 2, (Object) null);
+    public final int lastIndexOf(@NotNull byte[] bArr) {
+        Intrinsics.checkNotNullParameter(bArr, "other");
+        return lastIndexOf$default(this, bArr, 0, 2, (Object) null);
     }
 
     @JvmOverloads
@@ -175,9 +164,9 @@ public class ByteString implements Serializable, Comparable<ByteString> {
         return Base64.encodeBase64(getData(), Base64.getBASE64_URL_SAFE());
     }
 
-    public ByteString(@NotNull byte[] data) {
-        Intrinsics.checkNotNullParameter(data, "data");
-        this.data = data;
+    public ByteString(@NotNull byte[] bArr) {
+        Intrinsics.checkNotNullParameter(bArr, "data");
+        this.data = bArr;
     }
 
     @NotNull
@@ -209,7 +198,7 @@ public class ByteString implements Serializable, Comparable<ByteString> {
             int i2 = i + 1;
             cArr[i] = okio.internal.ByteString.getHEX_DIGIT_CHARS()[(b >> 4) & 15];
             i += 2;
-            cArr[i2] = okio.internal.ByteString.getHEX_DIGIT_CHARS()[b & Ascii.f3531SI];
+            cArr[i2] = okio.internal.ByteString.getHEX_DIGIT_CHARS()[b & 15];
         }
         return StringsKt.concatToString(cArr);
     }
@@ -246,12 +235,12 @@ public class ByteString implements Serializable, Comparable<ByteString> {
             if (b >= 65 && b <= 90) {
                 byte[] data = getData();
                 byte[] bArrCopyOf = Arrays.copyOf(data, data.length);
-                Intrinsics.checkNotNullExpressionValue(bArrCopyOf, "copyOf(...)");
-                bArrCopyOf[i] = (byte) (b + 32);
+                Intrinsics.checkNotNullExpressionValue(bArrCopyOf, "copyOf(this, size)");
+                bArrCopyOf[i] = (byte) (b + RevocationReasonTags.USER_NO_LONGER_VALID);
                 for (int i2 = i + 1; i2 < bArrCopyOf.length; i2++) {
                     byte b2 = bArrCopyOf[i2];
                     if (b2 >= 65 && b2 <= 90) {
-                        bArrCopyOf[i2] = (byte) (b2 + 32);
+                        bArrCopyOf[i2] = (byte) (b2 + RevocationReasonTags.USER_NO_LONGER_VALID);
                     }
                 }
                 return new ByteString(bArrCopyOf);
@@ -278,7 +267,7 @@ public class ByteString implements Serializable, Comparable<ByteString> {
     @NotNull
     public ByteString hmacSha1(@NotNull ByteString key) {
         Intrinsics.checkNotNullParameter(key, "key");
-        return hmac$okio(Constants.HMAC_SHA1_ALGORITHM, key);
+        return hmac$okio("HmacSHA1", key);
     }
 
     @NotNull
@@ -315,7 +304,7 @@ public class ByteString implements Serializable, Comparable<ByteString> {
             if (b >= 97 && b <= 122) {
                 byte[] data = getData();
                 byte[] bArrCopyOf = Arrays.copyOf(data, data.length);
-                Intrinsics.checkNotNullExpressionValue(bArrCopyOf, "copyOf(...)");
+                Intrinsics.checkNotNullExpressionValue(bArrCopyOf, "copyOf(this, size)");
                 bArrCopyOf[i] = (byte) (b - 32);
                 for (int i2 = i + 1; i2 < bArrCopyOf.length; i2++) {
                     byte b2 = bArrCopyOf[i2];
@@ -347,7 +336,7 @@ public class ByteString implements Serializable, Comparable<ByteString> {
         return internalGet$okio(index);
     }
 
-    @JvmName(name = TCEventPropertiesNames.TCP_SIZE)
+    @JvmName(name = "size")
     public final int size() {
         return getSize$okio();
     }
@@ -365,7 +354,7 @@ public class ByteString implements Serializable, Comparable<ByteString> {
             }
             throw new IllegalArgumentException("endIndex < beginIndex");
         }
-        throw new IllegalArgumentException(("endIndex > length(" + getData().length + CoreConstants.RIGHT_PARENTHESIS_CHAR).toString());
+        throw new IllegalArgumentException(("endIndex > length(" + getData().length + ')').toString());
     }
 
     @NotNull
@@ -397,7 +386,7 @@ public class ByteString implements Serializable, Comparable<ByteString> {
     public byte[] toByteArray() {
         byte[] data = getData();
         byte[] bArrCopyOf = Arrays.copyOf(data, data.length);
-        Intrinsics.checkNotNullExpressionValue(bArrCopyOf, "copyOf(...)");
+        Intrinsics.checkNotNullExpressionValue(bArrCopyOf, "copyOf(this, size)");
         return bArrCopyOf;
     }
 
@@ -455,6 +444,11 @@ public class ByteString implements Serializable, Comparable<ByteString> {
         return byteString.indexOf(bArr, i);
     }
 
+    public void copyInto(int offset, @NotNull byte[] target, int targetOffset, int byteCount) {
+        Intrinsics.checkNotNullParameter(target, "target");
+        ArraysKt.copyInto(getData(), target, targetOffset, offset, byteCount + offset);
+    }
+
     public static /* synthetic */ int lastIndexOf$default(ByteString byteString, ByteString byteString2, int i, int i2, Object obj) {
         if (obj != null) {
             throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: lastIndexOf");
@@ -463,11 +457,6 @@ public class ByteString implements Serializable, Comparable<ByteString> {
             i = SegmentedByteString.getDEFAULT__ByteString_size();
         }
         return byteString.lastIndexOf(byteString2, i);
-    }
-
-    public void copyInto(int offset, @NotNull byte[] target, int targetOffset, int byteCount) {
-        Intrinsics.checkNotNullParameter(target, "target");
-        ArraysKt.copyInto(getData(), target, targetOffset, offset, byteCount + offset);
     }
 
     public static /* synthetic */ int lastIndexOf$default(ByteString byteString, byte[] bArr, int i, int i2, Object obj) {
@@ -528,7 +517,7 @@ public class ByteString implements Serializable, Comparable<ByteString> {
         out.write(this.data);
     }
 
-    @Metadata(m1835d1 = {"\u0000N\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0012\n\u0002\u0010\u0005\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0017\u0010\u0007\u001a\u0004\u0018\u00010\u00042\u0006\u0010\b\u001a\u00020\tH\u0007¢\u0006\u0002\b\nJ\u0015\u0010\u000b\u001a\u00020\u00042\u0006\u0010\b\u001a\u00020\tH\u0007¢\u0006\u0002\b\fJ\u001d\u0010\r\u001a\u00020\u00042\u0006\u0010\b\u001a\u00020\t2\u0006\u0010\u000e\u001a\u00020\u000fH\u0007¢\u0006\u0002\b\u0010J\u0015\u0010\u0011\u001a\u00020\u00042\u0006\u0010\b\u001a\u00020\tH\u0007¢\u0006\u0002\b\u0012J\u0015\u0010\u0013\u001a\u00020\u00042\u0006\u0010\u0014\u001a\u00020\u0015H\u0007¢\u0006\u0002\b\u0016J\u0014\u0010\u0013\u001a\u00020\u00042\n\u0010\u0017\u001a\u00020\u0018\"\u00020\u0019H\u0007J%\u0010\u0013\u001a\u00020\u00042\u0006\u0010\u001a\u001a\u00020\u00182\u0006\u0010\u001b\u001a\u00020\u001c2\u0006\u0010\u001d\u001a\u00020\u001cH\u0007¢\u0006\u0002\b\u0016J\u001d\u0010\u001e\u001a\u00020\u00042\u0006\u0010\u001f\u001a\u00020 2\u0006\u0010\u001d\u001a\u00020\u001cH\u0007¢\u0006\u0002\b!J\u000e\u0010\u0007\u001a\u0004\u0018\u00010\u0004*\u00020\tH\u0007J\f\u0010\u000b\u001a\u00020\u0004*\u00020\tH\u0007J\u001b\u0010\"\u001a\u00020\u0004*\u00020\t2\b\b\u0002\u0010\u000e\u001a\u00020\u000fH\u0007¢\u0006\u0002\b\rJ\f\u0010\u0011\u001a\u00020\u0004*\u00020\tH\u0007J\u0019\u0010#\u001a\u00020\u0004*\u00020 2\u0006\u0010\u001d\u001a\u00020\u001cH\u0007¢\u0006\u0002\b\u001eJ\u0011\u0010$\u001a\u00020\u0004*\u00020\u0015H\u0007¢\u0006\u0002\b\u0013J%\u0010$\u001a\u00020\u0004*\u00020\u00182\b\b\u0002\u0010\u001b\u001a\u00020\u001c2\b\b\u0002\u0010\u001d\u001a\u00020\u001cH\u0007¢\u0006\u0002\b\u0013R\u0010\u0010\u0003\u001a\u00020\u00048\u0006X\u0087\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0006X\u0082T¢\u0006\u0002\n\u0000¨\u0006%"}, m1836d2 = {"Lokio/ByteString$Companion;", "", "()V", "EMPTY", "Lokio/ByteString;", "serialVersionUID", "", "decodeBase64", "string", "", "-deprecated_decodeBase64", "decodeHex", "-deprecated_decodeHex", "encodeString", "charset", "Ljava/nio/charset/Charset;", "-deprecated_encodeString", "encodeUtf8", "-deprecated_encodeUtf8", "of", "buffer", "Ljava/nio/ByteBuffer;", "-deprecated_of", "data", "", "", "array", TypedValues.CycleType.S_WAVE_OFFSET, "", "byteCount", "read", "inputstream", "Ljava/io/InputStream;", "-deprecated_read", "encode", "readByteString", "toByteString", "okio"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000N\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0012\n\u0002\u0010\u0005\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0017\u0010\u0007\u001a\u0004\u0018\u00010\u00042\u0006\u0010\b\u001a\u00020\tH\u0007¢\u0006\u0002\b\nJ\u0015\u0010\u000b\u001a\u00020\u00042\u0006\u0010\b\u001a\u00020\tH\u0007¢\u0006\u0002\b\fJ\u001d\u0010\r\u001a\u00020\u00042\u0006\u0010\b\u001a\u00020\t2\u0006\u0010\u000e\u001a\u00020\u000fH\u0007¢\u0006\u0002\b\u0010J\u0015\u0010\u0011\u001a\u00020\u00042\u0006\u0010\b\u001a\u00020\tH\u0007¢\u0006\u0002\b\u0012J\u0015\u0010\u0013\u001a\u00020\u00042\u0006\u0010\u0014\u001a\u00020\u0015H\u0007¢\u0006\u0002\b\u0016J\u0014\u0010\u0013\u001a\u00020\u00042\n\u0010\u0017\u001a\u00020\u0018\"\u00020\u0019H\u0007J%\u0010\u0013\u001a\u00020\u00042\u0006\u0010\u001a\u001a\u00020\u00182\u0006\u0010\u001b\u001a\u00020\u001c2\u0006\u0010\u001d\u001a\u00020\u001cH\u0007¢\u0006\u0002\b\u0016J\u001d\u0010\u001e\u001a\u00020\u00042\u0006\u0010\u001f\u001a\u00020 2\u0006\u0010\u001d\u001a\u00020\u001cH\u0007¢\u0006\u0002\b!J\u000e\u0010\u0007\u001a\u0004\u0018\u00010\u0004*\u00020\tH\u0007J\f\u0010\u000b\u001a\u00020\u0004*\u00020\tH\u0007J\u001b\u0010\"\u001a\u00020\u0004*\u00020\t2\b\b\u0002\u0010\u000e\u001a\u00020\u000fH\u0007¢\u0006\u0002\b\rJ\f\u0010\u0011\u001a\u00020\u0004*\u00020\tH\u0007J\u0019\u0010#\u001a\u00020\u0004*\u00020 2\u0006\u0010\u001d\u001a\u00020\u001cH\u0007¢\u0006\u0002\b\u001eJ\u0011\u0010$\u001a\u00020\u0004*\u00020\u0015H\u0007¢\u0006\u0002\b\u0013J%\u0010$\u001a\u00020\u0004*\u00020\u00182\b\b\u0002\u0010\u001b\u001a\u00020\u001c2\b\b\u0002\u0010\u001d\u001a\u00020\u001cH\u0007¢\u0006\u0002\b\u0013R\u0010\u0010\u0003\u001a\u00020\u00048\u0006X\u0087\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0006X\u0082T¢\u0006\u0002\n\u0000¨\u0006%"}, d2 = {"Lokio/ByteString$Companion;", "", "()V", "EMPTY", "Lokio/ByteString;", "serialVersionUID", "", "decodeBase64", "string", "", "-deprecated_decodeBase64", "decodeHex", "-deprecated_decodeHex", "encodeString", "charset", "Ljava/nio/charset/Charset;", "-deprecated_encodeString", "encodeUtf8", "-deprecated_encodeUtf8", "of", "buffer", "Ljava/nio/ByteBuffer;", "-deprecated_of", "data", "", "", "array", "offset", "", "byteCount", "read", "inputstream", "Ljava/io/InputStream;", "-deprecated_read", "encode", "readByteString", "toByteString", "okio"}, k = 1, mv = {1, 9, 0}, xi = 48)
     @SourceDebugExtension({"SMAP\nByteString.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ByteString.kt\nokio/ByteString$Companion\n+ 2 ByteString.kt\nokio/internal/-ByteString\n+ 3 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,364:1\n271#2:365\n275#2,3:366\n282#2,3:369\n289#2,2:372\n295#2:374\n297#2,7:376\n1#3:375\n1#3:383\n*S KotlinDebug\n*F\n+ 1 ByteString.kt\nokio/ByteString$Companion\n*L\n234#1:365\n239#1:366,3\n251#1:369,3\n259#1:372,2\n262#1:374\n262#1:376,7\n262#1:375\n*E\n"})
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
@@ -542,7 +531,7 @@ public class ByteString implements Serializable, Comparable<ByteString> {
             if ((i3 & 2) != 0) {
                 i2 = SegmentedByteString.getDEFAULT__ByteString_size();
             }
-            return companion.m1933of(bArr, i, i2);
+            return companion.of(bArr, i, i2);
         }
 
         private Companion() {
@@ -551,8 +540,7 @@ public class ByteString implements Serializable, Comparable<ByteString> {
         @JvmStatic
         @JvmName(name = "of")
         @NotNull
-        /* JADX INFO: renamed from: of */
-        public final ByteString m1931of(@NotNull ByteBuffer byteBuffer) {
+        public final ByteString of(@NotNull ByteBuffer byteBuffer) {
             Intrinsics.checkNotNullParameter(byteBuffer, "<this>");
             byte[] bArr = new byte[byteBuffer.remaining()];
             byteBuffer.get(bArr);
@@ -573,25 +561,23 @@ public class ByteString implements Serializable, Comparable<ByteString> {
             Intrinsics.checkNotNullParameter(str, "<this>");
             Intrinsics.checkNotNullParameter(charset, "charset");
             byte[] bytes = str.getBytes(charset);
-            Intrinsics.checkNotNullExpressionValue(bytes, "getBytes(...)");
+            Intrinsics.checkNotNullExpressionValue(bytes, "this as java.lang.String).getBytes(charset)");
             return new ByteString(bytes);
         }
 
         @JvmStatic
         @NotNull
-        /* JADX INFO: renamed from: of */
-        public final ByteString m1932of(@NotNull byte... data) {
+        public final ByteString of(@NotNull byte... data) {
             Intrinsics.checkNotNullParameter(data, "data");
             byte[] bArrCopyOf = Arrays.copyOf(data, data.length);
-            Intrinsics.checkNotNullExpressionValue(bArrCopyOf, "copyOf(...)");
+            Intrinsics.checkNotNullExpressionValue(bArrCopyOf, "copyOf(this, size)");
             return new ByteString(bArrCopyOf);
         }
 
         @JvmStatic
         @JvmName(name = "of")
         @NotNull
-        /* JADX INFO: renamed from: of */
-        public final ByteString m1933of(@NotNull byte[] bArr, int i, int i2) {
+        public final ByteString of(@NotNull byte[] bArr, int i, int i2) {
             Intrinsics.checkNotNullParameter(bArr, "<this>");
             int iResolveDefaultParameter = SegmentedByteString.resolveDefaultParameter(bArr, i2);
             SegmentedByteString.checkOffsetAndCount(bArr.length, i, iResolveDefaultParameter);
@@ -642,7 +628,7 @@ public class ByteString implements Serializable, Comparable<ByteString> {
         @JvmName(name = "-deprecated_decodeBase64")
         @Nullable
         /* JADX INFO: renamed from: -deprecated_decodeBase64, reason: not valid java name */
-        public final ByteString m6195deprecated_decodeBase64(@NotNull String string) {
+        public final ByteString m542deprecated_decodeBase64(@NotNull String string) {
             Intrinsics.checkNotNullParameter(string, "string");
             return decodeBase64(string);
         }
@@ -667,7 +653,7 @@ public class ByteString implements Serializable, Comparable<ByteString> {
         @JvmName(name = "-deprecated_decodeHex")
         @NotNull
         /* JADX INFO: renamed from: -deprecated_decodeHex, reason: not valid java name */
-        public final ByteString m6196deprecated_decodeHex(@NotNull String string) {
+        public final ByteString m543deprecated_decodeHex(@NotNull String string) {
             Intrinsics.checkNotNullParameter(string, "string");
             return decodeHex(string);
         }
@@ -676,7 +662,7 @@ public class ByteString implements Serializable, Comparable<ByteString> {
         @JvmName(name = "-deprecated_encodeString")
         @NotNull
         /* JADX INFO: renamed from: -deprecated_encodeString, reason: not valid java name */
-        public final ByteString m6197deprecated_encodeString(@NotNull String string, @NotNull Charset charset) {
+        public final ByteString m544deprecated_encodeString(@NotNull String string, @NotNull Charset charset) {
             Intrinsics.checkNotNullParameter(string, "string");
             Intrinsics.checkNotNullParameter(charset, "charset");
             return encodeString(string, charset);
@@ -686,7 +672,7 @@ public class ByteString implements Serializable, Comparable<ByteString> {
         @JvmName(name = "-deprecated_encodeUtf8")
         @NotNull
         /* JADX INFO: renamed from: -deprecated_encodeUtf8, reason: not valid java name */
-        public final ByteString m6198deprecated_encodeUtf8(@NotNull String string) {
+        public final ByteString m545deprecated_encodeUtf8(@NotNull String string) {
             Intrinsics.checkNotNullParameter(string, "string");
             return encodeUtf8(string);
         }
@@ -695,25 +681,25 @@ public class ByteString implements Serializable, Comparable<ByteString> {
         @JvmName(name = "-deprecated_of")
         @NotNull
         /* JADX INFO: renamed from: -deprecated_of, reason: not valid java name */
-        public final ByteString m6199deprecated_of(@NotNull ByteBuffer buffer) {
+        public final ByteString m546deprecated_of(@NotNull ByteBuffer buffer) {
             Intrinsics.checkNotNullParameter(buffer, "buffer");
-            return m1931of(buffer);
+            return of(buffer);
         }
 
         @Deprecated(level = DeprecationLevel.ERROR, message = "moved to extension function", replaceWith = @ReplaceWith(expression = "array.toByteString(offset, byteCount)", imports = {"okio.ByteString.Companion.toByteString"}))
         @JvmName(name = "-deprecated_of")
         @NotNull
         /* JADX INFO: renamed from: -deprecated_of, reason: not valid java name */
-        public final ByteString m6200deprecated_of(@NotNull byte[] array, int offset, int byteCount) {
+        public final ByteString m547deprecated_of(@NotNull byte[] array, int offset, int byteCount) {
             Intrinsics.checkNotNullParameter(array, "array");
-            return m1933of(array, offset, byteCount);
+            return of(array, offset, byteCount);
         }
 
         @Deprecated(level = DeprecationLevel.ERROR, message = "moved to extension function", replaceWith = @ReplaceWith(expression = "inputstream.readByteString(byteCount)", imports = {"okio.ByteString.Companion.readByteString"}))
         @JvmName(name = "-deprecated_read")
         @NotNull
         /* JADX INFO: renamed from: -deprecated_read, reason: not valid java name */
-        public final ByteString m6201deprecated_read(@NotNull InputStream inputstream, int byteCount) {
+        public final ByteString m548deprecated_read(@NotNull InputStream inputstream, int byteCount) {
             Intrinsics.checkNotNullParameter(inputstream, "inputstream");
             return read(inputstream, byteCount);
         }
@@ -722,7 +708,7 @@ public class ByteString implements Serializable, Comparable<ByteString> {
     @Deprecated(level = DeprecationLevel.ERROR, message = "moved to operator function", replaceWith = @ReplaceWith(expression = "this[index]", imports = {}))
     @JvmName(name = "-deprecated_getByte")
     /* JADX INFO: renamed from: -deprecated_getByte, reason: not valid java name */
-    public final byte m6193deprecated_getByte(int index) {
+    public final byte m540deprecated_getByte(int index) {
         return getByte(index);
     }
 
@@ -743,10 +729,10 @@ public class ByteString implements Serializable, Comparable<ByteString> {
         return -1;
     }
 
-    @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = TCEventPropertiesNames.TCP_SIZE, imports = {}))
+    @Deprecated(level = DeprecationLevel.ERROR, message = "moved to val", replaceWith = @ReplaceWith(expression = "size", imports = {}))
     @JvmName(name = "-deprecated_size")
     /* JADX INFO: renamed from: -deprecated_size, reason: not valid java name */
-    public final int m6194deprecated_size() {
+    public final int m541deprecated_size() {
         return size();
     }
 
@@ -826,7 +812,7 @@ public class ByteString implements Serializable, Comparable<ByteString> {
             ByteString byteString = this;
             int iResolveDefaultParameter = SegmentedByteString.resolveDefaultParameter(byteString, 64);
             if (iResolveDefaultParameter > getData().length) {
-                throw new IllegalArgumentException(("endIndex > length(" + getData().length + CoreConstants.RIGHT_PARENTHESIS_CHAR).toString());
+                throw new IllegalArgumentException(("endIndex > length(" + getData().length + ')').toString());
             }
             if (iResolveDefaultParameter < 0) {
                 throw new IllegalArgumentException("endIndex < beginIndex");
@@ -840,8 +826,8 @@ public class ByteString implements Serializable, Comparable<ByteString> {
         }
         String strUtf8 = utf8();
         String strSubstring = strUtf8.substring(0, iCodePointIndexToCharIndex);
-        Intrinsics.checkNotNullExpressionValue(strSubstring, "substring(...)");
-        String strReplace$default = StringsKt.replace$default(StringsKt.replace$default(StringsKt.replace$default(strSubstring, "\\", "\\\\", false, 4, (Object) null), "\n", "\\n", false, 4, (Object) null), StringUtils.f3984CR, "\\r", false, 4, (Object) null);
+        Intrinsics.checkNotNullExpressionValue(strSubstring, "this as java.lang.String…ing(startIndex, endIndex)");
+        String strReplace$default = StringsKt.replace$default(StringsKt.replace$default(StringsKt.replace$default(strSubstring, "\\", "\\\\", false, 4, (Object) null), "\n", "\\n", false, 4, (Object) null), StringUtils.CR, "\\r", false, 4, (Object) null);
         if (iCodePointIndexToCharIndex < strUtf8.length()) {
             return "[size=" + getData().length + " text=" + strReplace$default + "…]";
         }

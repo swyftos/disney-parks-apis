@@ -2,17 +2,15 @@ package org.bouncycastle.crypto.params;
 
 import java.math.BigInteger;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class DSAPublicKeyParameters extends DSAKeyParameters {
     private static final BigInteger ONE = BigInteger.valueOf(1);
     private static final BigInteger TWO = BigInteger.valueOf(2);
-
-    /* JADX INFO: renamed from: y */
-    private BigInteger f4553y;
+    private BigInteger y;
 
     public DSAPublicKeyParameters(BigInteger bigInteger, DSAParameters dSAParameters) {
         super(false, dSAParameters);
-        this.f4553y = validate(bigInteger, dSAParameters);
+        this.y = validate(bigInteger, dSAParameters);
     }
 
     private BigInteger validate(BigInteger bigInteger, DSAParameters dSAParameters) {
@@ -27,6 +25,6 @@ public class DSAPublicKeyParameters extends DSAKeyParameters {
     }
 
     public BigInteger getY() {
-        return this.f4553y;
+        return this.y;
     }
 }

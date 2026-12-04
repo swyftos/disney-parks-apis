@@ -7,7 +7,7 @@ import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "ContactInfoParcelCreator")
 public final class zzap extends AbstractSafeParcelable {
     public static final Parcelable.Creator<zzap> CREATOR = new zzbi();
@@ -20,7 +20,7 @@ public final class zzap extends AbstractSafeParcelable {
     private final zzam[] zzg;
 
     @SafeParcelable.Constructor
-    public zzap(@Nullable @SafeParcelable.Param(m1452id = 1) zzat zzatVar, @Nullable @SafeParcelable.Param(m1452id = 2) String str, @Nullable @SafeParcelable.Param(m1452id = 3) String str2, @Nullable @SafeParcelable.Param(m1452id = 4) zzau[] zzauVarArr, @Nullable @SafeParcelable.Param(m1452id = 5) zzar[] zzarVarArr, @Nullable @SafeParcelable.Param(m1452id = 6) String[] strArr, @Nullable @SafeParcelable.Param(m1452id = 7) zzam[] zzamVarArr) {
+    public zzap(@Nullable @SafeParcelable.Param(id = 1) zzat zzatVar, @Nullable @SafeParcelable.Param(id = 2) String str, @Nullable @SafeParcelable.Param(id = 3) String str2, @Nullable @SafeParcelable.Param(id = 4) zzau[] zzauVarArr, @Nullable @SafeParcelable.Param(id = 5) zzar[] zzarVarArr, @Nullable @SafeParcelable.Param(id = 6) String[] strArr, @Nullable @SafeParcelable.Param(id = 7) zzam[] zzamVarArr) {
         this.zza = zzatVar;
         this.zzb = str;
         this.zzc = str2;

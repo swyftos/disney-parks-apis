@@ -9,18 +9,16 @@ import org.bouncycastle.asn1.DEROctetString;
 import org.bouncycastle.asn1.DERSequence;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class IDEACBCPar extends ASN1Object {
-
-    /* JADX INFO: renamed from: iv */
-    ASN1OctetString f4019iv;
+    ASN1OctetString iv;
 
     private IDEACBCPar(ASN1Sequence aSN1Sequence) {
-        this.f4019iv = aSN1Sequence.size() == 1 ? (ASN1OctetString) aSN1Sequence.getObjectAt(0) : null;
+        this.iv = aSN1Sequence.size() == 1 ? (ASN1OctetString) aSN1Sequence.getObjectAt(0) : null;
     }
 
     public IDEACBCPar(byte[] bArr) {
-        this.f4019iv = new DEROctetString(bArr);
+        this.iv = new DEROctetString(bArr);
     }
 
     public static IDEACBCPar getInstance(Object obj) {
@@ -34,7 +32,7 @@ public class IDEACBCPar extends ASN1Object {
     }
 
     public byte[] getIV() {
-        ASN1OctetString aSN1OctetString = this.f4019iv;
+        ASN1OctetString aSN1OctetString = this.iv;
         if (aSN1OctetString != null) {
             return Arrays.clone(aSN1OctetString.getOctets());
         }
@@ -44,7 +42,7 @@ public class IDEACBCPar extends ASN1Object {
     @Override // org.bouncycastle.asn1.ASN1Object, org.bouncycastle.asn1.ASN1Encodable
     public ASN1Primitive toASN1Primitive() {
         ASN1EncodableVector aSN1EncodableVector = new ASN1EncodableVector(1);
-        ASN1OctetString aSN1OctetString = this.f4019iv;
+        ASN1OctetString aSN1OctetString = this.iv;
         if (aSN1OctetString != null) {
             aSN1EncodableVector.add(aSN1OctetString);
         }

@@ -2,7 +2,7 @@ package androidx.test.internal.platform.util;
 
 import androidx.test.internal.platform.ServiceLoaderWrapper;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final /* synthetic */ class TestOutputEmitter$$Lambda$0 implements ServiceLoaderWrapper.Factory {
     static final ServiceLoaderWrapper.Factory $instance = new TestOutputEmitter$$Lambda$0();
 

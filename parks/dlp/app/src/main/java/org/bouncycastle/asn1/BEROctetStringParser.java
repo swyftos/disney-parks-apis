@@ -2,9 +2,9 @@ package org.bouncycastle.asn1;
 
 import java.io.IOException;
 import java.io.InputStream;
-import org.bouncycastle.util.p190io.Streams;
+import org.bouncycastle.util.io.Streams;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class BEROctetStringParser implements ASN1OctetStringParser {
     private ASN1StreamParser _parser;
 

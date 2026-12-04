@@ -16,8 +16,6 @@ import androidx.camera.core.impl.utils.CompareSizesByArea;
 import androidx.camera.core.impl.utils.TransformUtils;
 import androidx.camera.core.internal.SupportedOutputSizesSorter;
 import androidx.camera.core.resolutionselector.ResolutionSelector;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -32,7 +30,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class ResolutionsMerger {
     private static final double SAME_AREA_WIDTH_HEIGHT_RATIO = Math.sqrt(2.3703703703703702d);
     private final CameraInfoInternal mCameraInfo;
@@ -178,10 +176,10 @@ public class ResolutionsMerger {
         arrayList.addAll(selectParentResolutionsByAspectRatio(this.mFallbackAspectRatio, list, false));
         arrayList.addAll(selectOtherAspectRatioParentResolutionsWithFovPriority(list, false));
         if (arrayList.isEmpty()) {
-            Logger.m34w("ResolutionsMerger", "Failed to find a parent resolution that does not result in double-cropping, this might due to camera not supporting 4:3 and 16:9resolutions or a strict ResolutionSelector settings. Starting resolution selection process with resolutions that might have a smaller FOV.");
+            Logger.w("ResolutionsMerger", "Failed to find a parent resolution that does not result in double-cropping, this might due to camera not supporting 4:3 and 16:9resolutions or a strict ResolutionSelector settings. Starting resolution selection process with resolutions that might have a smaller FOV.");
             arrayList.addAll(selectOtherAspectRatioParentResolutionsWithFovPriority(list, true));
         }
-        Logger.m28d("ResolutionsMerger", "Parent resolutions: " + arrayList);
+        Logger.d("ResolutionsMerger", "Parent resolutions: " + arrayList);
         return arrayList;
     }
 
@@ -340,7 +338,7 @@ public class ResolutionsMerger {
 
     private static Rational getSensorAspectRatio(Size size) {
         Rational rationalFindCloserAspectRatio = findCloserAspectRatio(size);
-        Logger.m28d("ResolutionsMerger", "The closer aspect ratio to the sensor size (" + size + ") is " + rationalFindCloserAspectRatio + InstructionFileId.DOT);
+        Logger.d("ResolutionsMerger", "The closer aspect ratio to the sensor size (" + size + ") is " + rationalFindCloserAspectRatio + ".");
         return rationalFindCloserAspectRatio;
     }
 
@@ -362,18 +360,18 @@ public class ResolutionsMerger {
         int height = size.getHeight();
         Rational rational2 = toRational(size);
         if (rational.floatValue() == rational2.floatValue()) {
-            rectF2 = new RectF(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, width, height);
+            rectF2 = new RectF(0.0f, 0.0f, width, height);
         } else {
             if (rational.floatValue() > rational2.floatValue()) {
                 float f = width;
                 float fFloatValue = f / rational.floatValue();
                 float f2 = (height - fFloatValue) / 2.0f;
-                rectF = new RectF(BitmapDescriptorFactory.HUE_RED, f2, f, fFloatValue + f2);
+                rectF = new RectF(0.0f, f2, f, fFloatValue + f2);
             } else {
                 float f3 = height;
                 float fFloatValue2 = rational.floatValue() * f3;
                 float f4 = (width - fFloatValue2) / 2.0f;
-                rectF = new RectF(f4, BitmapDescriptorFactory.HUE_RED, fFloatValue2 + f4, f3);
+                rectF = new RectF(f4, 0.0f, fFloatValue2 + f4, f3);
             }
             rectF2 = rectF;
         }

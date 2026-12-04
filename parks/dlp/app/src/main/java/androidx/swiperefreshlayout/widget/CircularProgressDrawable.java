@@ -18,11 +18,10 @@ import androidx.annotation.NonNull;
 import androidx.annotation.RestrictTo;
 import androidx.core.util.Preconditions;
 import androidx.interpolator.view.animation.FastOutSlowInInterpolator;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class CircularProgressDrawable extends Drawable implements Animatable {
     public static final int DEFAULT = 1;
     public static final int LARGE = 0;
@@ -237,7 +236,7 @@ public class CircularProgressDrawable extends Drawable implements Animatable {
     @Override // android.graphics.drawable.Animatable
     public void stop() {
         this.mAnimator.cancel();
-        setRotation(BitmapDescriptorFactory.HUE_RED);
+        setRotation(0.0f);
         this.mRing.setShowArrow(false);
         this.mRing.setColorIndex(0);
         this.mRing.resetOriginals();
@@ -288,7 +287,7 @@ public class CircularProgressDrawable extends Drawable implements Animatable {
 
     private void setupAnimators() {
         final Ring ring = this.mRing;
-        ValueAnimator valueAnimatorOfFloat = ValueAnimator.ofFloat(BitmapDescriptorFactory.HUE_RED, 1.0f);
+        ValueAnimator valueAnimatorOfFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
         valueAnimatorOfFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: androidx.swiperefreshlayout.widget.CircularProgressDrawable.1
             @Override // android.animation.ValueAnimator.AnimatorUpdateListener
             public void onAnimationUpdate(ValueAnimator valueAnimator) {
@@ -312,7 +311,7 @@ public class CircularProgressDrawable extends Drawable implements Animatable {
 
             @Override // android.animation.Animator.AnimatorListener
             public void onAnimationStart(Animator animator) {
-                CircularProgressDrawable.this.mRotationCount = BitmapDescriptorFactory.HUE_RED;
+                CircularProgressDrawable.this.mRotationCount = 0.0f;
             }
 
             @Override // android.animation.Animator.AnimatorListener
@@ -365,9 +364,9 @@ public class CircularProgressDrawable extends Drawable implements Animatable {
             this.mArrowPaint = paint2;
             Paint paint3 = new Paint();
             this.mCirclePaint = paint3;
-            this.mStartTrim = BitmapDescriptorFactory.HUE_RED;
-            this.mEndTrim = BitmapDescriptorFactory.HUE_RED;
-            this.mRotation = BitmapDescriptorFactory.HUE_RED;
+            this.mStartTrim = 0.0f;
+            this.mEndTrim = 0.0f;
+            this.mRotation = 0.0f;
             this.mStrokeWidth = 5.0f;
             this.mArrowScale = 1.0f;
             this.mAlpha = 255;
@@ -404,7 +403,7 @@ public class CircularProgressDrawable extends Drawable implements Animatable {
             RectF rectF = this.mTempBounds;
             float f = this.mRingCenterRadius;
             float fMin = (this.mStrokeWidth / 2.0f) + f;
-            if (f <= BitmapDescriptorFactory.HUE_RED) {
+            if (f <= 0.0f) {
                 fMin = (Math.min(rect.width(), rect.height()) / 2.0f) - Math.max((this.mArrowWidth * this.mArrowScale) / 2.0f, this.mStrokeWidth / 2.0f);
             }
             rectF.set(rect.centerX() - fMin, rect.centerY() - fMin, rect.centerX() + fMin, rect.centerY() + fMin);
@@ -435,8 +434,8 @@ public class CircularProgressDrawable extends Drawable implements Animatable {
                 }
                 float fMin = Math.min(rectF.width(), rectF.height()) / 2.0f;
                 float f3 = (this.mArrowWidth * this.mArrowScale) / 2.0f;
-                this.mArrow.moveTo(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED);
-                this.mArrow.lineTo(this.mArrowWidth * this.mArrowScale, BitmapDescriptorFactory.HUE_RED);
+                this.mArrow.moveTo(0.0f, 0.0f);
+                this.mArrow.lineTo(this.mArrowWidth * this.mArrowScale, 0.0f);
                 Path path3 = this.mArrow;
                 float f4 = this.mArrowWidth;
                 float f5 = this.mArrowScale;
@@ -586,12 +585,12 @@ public class CircularProgressDrawable extends Drawable implements Animatable {
         }
 
         void resetOriginals() {
-            this.mStartingStartTrim = BitmapDescriptorFactory.HUE_RED;
-            this.mStartingEndTrim = BitmapDescriptorFactory.HUE_RED;
-            this.mStartingRotation = BitmapDescriptorFactory.HUE_RED;
-            setStartTrim(BitmapDescriptorFactory.HUE_RED);
-            setEndTrim(BitmapDescriptorFactory.HUE_RED);
-            setRotation(BitmapDescriptorFactory.HUE_RED);
+            this.mStartingStartTrim = 0.0f;
+            this.mStartingEndTrim = 0.0f;
+            this.mStartingRotation = 0.0f;
+            setStartTrim(0.0f);
+            setEndTrim(0.0f);
+            setRotation(0.0f);
         }
     }
 }

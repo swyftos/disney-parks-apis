@@ -6,7 +6,7 @@ import androidx.test.internal.util.Checks;
 import androidx.test.services.events.discovery.ITestDiscoveryEvent;
 import androidx.test.services.events.discovery.TestDiscoveryEvent;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class TestDiscoveryEventServiceConnection extends TestEventServiceConnectionBase<ITestDiscoveryEvent> implements TestDiscoveryEventService {
     TestDiscoveryEventServiceConnection(String str, TestEventClientConnectListener testEventClientConnectListener) {
         super(str, TestDiscoveryEventServiceConnection$$Lambda$0.$instance, testEventClientConnectListener);

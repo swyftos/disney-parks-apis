@@ -11,7 +11,7 @@ import kotlinx.coroutines.CompletableDeferred;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.JobKt;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class FlowKt__ShareKt$launchSharingDeferred$1 extends SuspendLambda implements Function2 {
     final /* synthetic */ CompletableDeferred $result;
     final /* synthetic */ Flow $upstream;
@@ -25,21 +25,16 @@ final class FlowKt__ShareKt$launchSharingDeferred$1 extends SuspendLambda implem
         this.$result = completableDeferred;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Continuation create(Object obj, Continuation continuation) {
         FlowKt__ShareKt$launchSharingDeferred$1 flowKt__ShareKt$launchSharingDeferred$1 = new FlowKt__ShareKt$launchSharingDeferred$1(this.$upstream, this.$result, continuation);
         flowKt__ShareKt$launchSharingDeferred$1.L$0 = obj;
         return flowKt__ShareKt$launchSharingDeferred$1;
     }
 
-    @Override // kotlin.jvm.functions.Function2
     public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-        return ((FlowKt__ShareKt$launchSharingDeferred$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+        return create(coroutineScope, continuation).invokeSuspend(Unit.INSTANCE);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r6v4, types: [java.lang.Object, kotlin.Unit] */
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
@@ -51,7 +46,6 @@ final class FlowKt__ShareKt$launchSharingDeferred$1 extends SuspendLambda implem
                 Flow flow = this.$upstream;
                 final CompletableDeferred completableDeferred = this.$result;
                 FlowCollector flowCollector = new FlowCollector() { // from class: kotlinx.coroutines.flow.FlowKt__ShareKt$launchSharingDeferred$1.1
-                    /* JADX WARN: Type inference failed for: r3v1, types: [T, kotlinx.coroutines.flow.MutableStateFlow, kotlinx.coroutines.flow.StateFlow] */
                     @Override // kotlinx.coroutines.flow.FlowCollector
                     public final Object emit(Object obj2, Continuation continuation) {
                         Ref.ObjectRef objectRef2 = objectRef;
@@ -61,7 +55,7 @@ final class FlowKt__ShareKt$launchSharingDeferred$1 extends SuspendLambda implem
                         } else {
                             CoroutineScope coroutineScope2 = coroutineScope;
                             CompletableDeferred completableDeferred2 = completableDeferred;
-                            ?? MutableStateFlow = StateFlowKt.MutableStateFlow(obj2);
+                            MutableStateFlow MutableStateFlow = StateFlowKt.MutableStateFlow(obj2);
                             completableDeferred2.complete(new ReadonlyStateFlow(MutableStateFlow, JobKt.getJob(coroutineScope2.getCoroutineContext())));
                             objectRef2.element = MutableStateFlow;
                         }

@@ -13,7 +13,7 @@ import java.lang.annotation.Annotation;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public interface BeanProperty extends Named {
     public static final JsonFormat.Value EMPTY_FORMAT = new JsonFormat.Value();
     public static final JsonInclude.Value EMPTY_INCLUDE = JsonInclude.Value.empty();

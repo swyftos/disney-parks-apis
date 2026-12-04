@@ -8,9 +8,8 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.animation.DecelerateInterpolator;
 import android.view.animation.LinearInterpolator;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class LinearSmoothScroller extends RecyclerView.SmoothScroller {
     public static final int SNAP_TO_ANY = 0;
     public static final int SNAP_TO_END = 1;
@@ -101,8 +100,8 @@ public class LinearSmoothScroller extends RecyclerView.SmoothScroller {
         PointF pointF = this.mTargetVector;
         if (pointF != null) {
             float f = pointF.x;
-            if (f != BitmapDescriptorFactory.HUE_RED) {
-                return f > BitmapDescriptorFactory.HUE_RED ? 1 : -1;
+            if (f != 0.0f) {
+                return f > 0.0f ? 1 : -1;
             }
         }
         return 0;
@@ -112,8 +111,8 @@ public class LinearSmoothScroller extends RecyclerView.SmoothScroller {
         PointF pointF = this.mTargetVector;
         if (pointF != null) {
             float f = pointF.y;
-            if (f != BitmapDescriptorFactory.HUE_RED) {
-                return f > BitmapDescriptorFactory.HUE_RED ? 1 : -1;
+            if (f != 0.0f) {
+                return f > 0.0f ? 1 : -1;
             }
         }
         return 0;
@@ -122,7 +121,7 @@ public class LinearSmoothScroller extends RecyclerView.SmoothScroller {
     @SuppressLint({"UnknownNullness"})
     protected void updateActionForInterimTarget(RecyclerView.SmoothScroller.Action action) {
         PointF pointFComputeScrollVectorForPosition = computeScrollVectorForPosition(getTargetPosition());
-        if (pointFComputeScrollVectorForPosition == null || (pointFComputeScrollVectorForPosition.x == BitmapDescriptorFactory.HUE_RED && pointFComputeScrollVectorForPosition.y == BitmapDescriptorFactory.HUE_RED)) {
+        if (pointFComputeScrollVectorForPosition == null || (pointFComputeScrollVectorForPosition.x == 0.0f && pointFComputeScrollVectorForPosition.y == 0.0f)) {
             action.jumpTo(getTargetPosition());
             stop();
             return;

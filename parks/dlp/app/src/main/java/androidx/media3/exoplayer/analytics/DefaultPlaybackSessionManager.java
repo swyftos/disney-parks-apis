@@ -12,11 +12,10 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Random;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class DefaultPlaybackSessionManager implements PlaybackSessionManager {
     public static final Supplier<String> DEFAULT_SESSION_ID_GENERATOR = new Supplier() { // from class: androidx.media3.exoplayer.analytics.DefaultPlaybackSessionManager$$ExternalSyntheticLambda0
-        @Override // com.google.common.base.Supplier
         public final Object get() {
             return DefaultPlaybackSessionManager.generateDefaultSessionId();
         }

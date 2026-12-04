@@ -3,14 +3,13 @@ package com.airbnb.lottie.parser;
 import android.graphics.Color;
 import android.graphics.PointF;
 import com.airbnb.lottie.parser.moshi.JsonReader;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 abstract class JsonUtils {
-    private static final JsonReader.Options POINT_NAMES = JsonReader.Options.m434of("x", "y");
+    private static final JsonReader.Options POINT_NAMES = JsonReader.Options.of("x", "y");
 
     static int jsonToColor(JsonReader jsonReader) throws IOException {
         jsonReader.beginArray();
@@ -36,8 +35,8 @@ abstract class JsonUtils {
         return arrayList;
     }
 
-    /* JADX INFO: renamed from: com.airbnb.lottie.parser.JsonUtils$1 */
-    static /* synthetic */ class C18301 {
+    /* JADX INFO: renamed from: com.airbnb.lottie.parser.JsonUtils$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$airbnb$lottie$parser$moshi$JsonReader$Token;
 
         static {
@@ -59,7 +58,7 @@ abstract class JsonUtils {
     }
 
     static PointF jsonToPoint(JsonReader jsonReader, float f) {
-        int i = C18301.$SwitchMap$com$airbnb$lottie$parser$moshi$JsonReader$Token[jsonReader.peek().ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$airbnb$lottie$parser$moshi$JsonReader$Token[jsonReader.peek().ordinal()];
         if (i == 1) {
             return jsonNumbersToPoint(jsonReader, f);
         }
@@ -94,7 +93,7 @@ abstract class JsonUtils {
 
     private static PointF jsonObjectToPoint(JsonReader jsonReader, float f) throws IOException {
         jsonReader.beginObject();
-        float fValueFromObject = BitmapDescriptorFactory.HUE_RED;
+        float fValueFromObject = 0.0f;
         float fValueFromObject2 = 0.0f;
         while (jsonReader.hasNext()) {
             int iSelectName = jsonReader.selectName(POINT_NAMES);
@@ -113,7 +112,7 @@ abstract class JsonUtils {
 
     static float valueFromObject(JsonReader jsonReader) throws IOException {
         JsonReader.Token tokenPeek = jsonReader.peek();
-        int i = C18301.$SwitchMap$com$airbnb$lottie$parser$moshi$JsonReader$Token[tokenPeek.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$airbnb$lottie$parser$moshi$JsonReader$Token[tokenPeek.ordinal()];
         if (i == 1) {
             return (float) jsonReader.nextDouble();
         }

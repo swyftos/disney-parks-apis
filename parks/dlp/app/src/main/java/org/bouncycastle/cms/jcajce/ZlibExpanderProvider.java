@@ -7,9 +7,9 @@ import java.util.zip.InflaterInputStream;
 import org.bouncycastle.asn1.x509.AlgorithmIdentifier;
 import org.bouncycastle.operator.InputExpander;
 import org.bouncycastle.operator.InputExpanderProvider;
-import org.bouncycastle.util.p190io.StreamOverflowException;
+import org.bouncycastle.util.io.StreamOverflowException;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ZlibExpanderProvider implements InputExpanderProvider {
     private final long limit;
 

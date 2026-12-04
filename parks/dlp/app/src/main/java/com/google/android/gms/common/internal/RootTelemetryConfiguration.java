@@ -8,7 +8,7 @@ import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @KeepForSdk
 @SafeParcelable.Class(creator = "RootTelemetryConfigurationCreator")
 public class RootTelemetryConfiguration extends AbstractSafeParcelable {
@@ -23,7 +23,7 @@ public class RootTelemetryConfiguration extends AbstractSafeParcelable {
     private final int zze;
 
     @SafeParcelable.Constructor
-    public RootTelemetryConfiguration(@SafeParcelable.Param(m1452id = 1) int i, @SafeParcelable.Param(m1452id = 2) boolean z, @SafeParcelable.Param(m1452id = 3) boolean z2, @SafeParcelable.Param(m1452id = 4) int i2, @SafeParcelable.Param(m1452id = 5) int i3) {
+    public RootTelemetryConfiguration(@SafeParcelable.Param(id = 1) int i, @SafeParcelable.Param(id = 2) boolean z, @SafeParcelable.Param(id = 3) boolean z2, @SafeParcelable.Param(id = 4) int i2, @SafeParcelable.Param(id = 5) int i3) {
         this.zza = i;
         this.zzb = z;
         this.zzc = z2;

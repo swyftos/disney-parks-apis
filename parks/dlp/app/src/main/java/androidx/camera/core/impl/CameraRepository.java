@@ -16,7 +16,7 @@ import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class CameraRepository {
     private CallbackToFutureAdapter.Completer mDeinitCompleter;
     private ListenableFuture mDeinitFuture;
@@ -28,7 +28,7 @@ public final class CameraRepository {
         synchronized (this.mCamerasLock) {
             try {
                 for (String str : cameraFactory.getAvailableCameraIds()) {
-                    Logger.m28d("CameraRepository", "Added camera: " + str);
+                    Logger.d("CameraRepository", "Added camera: " + str);
                     this.mCameras.put(str, cameraFactory.getCamera(str));
                 }
             } catch (CameraUnavailableException e) {

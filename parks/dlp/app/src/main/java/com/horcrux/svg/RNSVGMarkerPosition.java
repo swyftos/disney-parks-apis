@@ -1,10 +1,9 @@
 package com.horcrux.svg;
 
-import androidx.camera.video.AudioStats;
 import java.util.ArrayList;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class RNSVGMarkerPosition {
     private static boolean auto_start_reverse_;
     private static int element_index_;
@@ -30,8 +29,8 @@ class RNSVGMarkerPosition {
     static ArrayList<RNSVGMarkerPosition> fromPath(ArrayList<PathElement> arrayList) {
         positions_ = new ArrayList<>();
         element_index_ = 0;
-        origin_ = new Point(AudioStats.AUDIO_AMPLITUDE_NONE, AudioStats.AUDIO_AMPLITUDE_NONE);
-        subpath_start_ = new Point(AudioStats.AUDIO_AMPLITUDE_NONE, AudioStats.AUDIO_AMPLITUDE_NONE);
+        origin_ = new Point(0.0d, 0.0d);
+        subpath_start_ = new Point(0.0d, 0.0d);
         Iterator<PathElement> it = arrayList.iterator();
         while (it.hasNext()) {
             UpdateFromPathElement(it.next());
@@ -53,28 +52,31 @@ class RNSVGMarkerPosition {
     }
 
     private static double SlopeAngleRadians(Point point) {
-        return Math.atan2(point.f3640y, point.f3639x);
+        return Math.atan2(point.y, point.x);
     }
 
     private static double CurrentAngle(RNSVGMarkerType rNSVGMarkerType) {
         double dRad2deg = rad2deg(SlopeAngleRadians(in_slope_));
         double dRad2deg2 = rad2deg(SlopeAngleRadians(out_slope_));
-        int i = C43701.$SwitchMap$com$horcrux$svg$RNSVGMarkerType[rNSVGMarkerType.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$horcrux$svg$RNSVGMarkerType[rNSVGMarkerType.ordinal()];
         if (i == 1) {
             return auto_start_reverse_ ? dRad2deg2 + 180.0d : dRad2deg2;
         }
-        if (i != 2) {
-            return i != 3 ? AudioStats.AUDIO_AMPLITUDE_NONE : dRad2deg;
+        if (i == 2) {
+            return BisectingAngle(dRad2deg, dRad2deg2);
         }
-        return BisectingAngle(dRad2deg, dRad2deg2);
+        if (i != 3) {
+            return 0.0d;
+        }
+        return dRad2deg;
     }
 
     private static Point subtract(Point point, Point point2) {
-        return new Point(point2.f3639x - point.f3639x, point2.f3640y - point.f3640y);
+        return new Point(point2.x - point.x, point2.y - point.y);
     }
 
     private static boolean isZero(Point point) {
-        return point.f3639x == AudioStats.AUDIO_AMPLITUDE_NONE && point.f3640y == AudioStats.AUDIO_AMPLITUDE_NONE;
+        return point.x == 0.0d && point.y == 0.0d;
     }
 
     private static void ComputeQuadTangents(SegmentData segmentData, Point point, Point point2, Point point3) {
@@ -90,7 +92,7 @@ class RNSVGMarkerPosition {
     private static SegmentData ExtractPathElementFeatures(PathElement pathElement) {
         SegmentData segmentData = new SegmentData();
         Point[] pointArr = pathElement.points;
-        int i = C43701.$SwitchMap$com$horcrux$svg$ElementType[pathElement.type.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$horcrux$svg$ElementType[pathElement.type.ordinal()];
         if (i == 1) {
             segmentData.position = pointArr[2];
             segmentData.start_tangent = subtract(pointArr[0], origin_);
@@ -118,8 +120,8 @@ class RNSVGMarkerPosition {
         return segmentData;
     }
 
-    /* JADX INFO: renamed from: com.horcrux.svg.RNSVGMarkerPosition$1 */
-    static /* synthetic */ class C43701 {
+    /* JADX INFO: renamed from: com.horcrux.svg.RNSVGMarkerPosition$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$horcrux$svg$ElementType;
         static final /* synthetic */ int[] $SwitchMap$com$horcrux$svg$RNSVGMarkerType;
 
@@ -177,7 +179,7 @@ class RNSVGMarkerPosition {
         if (elementType == ElementType.kCGPathElementMoveToPoint) {
             subpath_start_ = pathElement.points[0];
         } else if (elementType == ElementType.kCGPathElementCloseSubpath) {
-            subpath_start_ = new Point(AudioStats.AUDIO_AMPLITUDE_NONE, AudioStats.AUDIO_AMPLITUDE_NONE);
+            subpath_start_ = new Point(0.0d, 0.0d);
         }
         element_index_++;
     }

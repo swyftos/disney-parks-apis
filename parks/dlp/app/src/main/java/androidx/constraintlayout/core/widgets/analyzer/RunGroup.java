@@ -1,11 +1,10 @@
 package androidx.constraintlayout.core.widgets.analyzer;
 
 import androidx.constraintlayout.core.widgets.ConstraintWidgetContainer;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.ArrayList;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class RunGroup {
     public static int index;
     int direction;
@@ -122,7 +121,7 @@ class RunGroup {
             j2 -= (long) i3;
         }
         float biasPercent = widgetRun3.widget.getBiasPercent(i);
-        float f = biasPercent > BitmapDescriptorFactory.HUE_RED ? (long) ((j2 / biasPercent) + (j / (1.0f - biasPercent))) : 0L;
+        float f = biasPercent > 0.0f ? (long) ((j2 / biasPercent) + (j / (1.0f - biasPercent))) : 0L;
         long j3 = ((long) ((f * biasPercent) + 0.5f)) + wrapDimension + ((long) ((f * (1.0f - biasPercent)) + 0.5f));
         WidgetRun widgetRun4 = this.firstRun;
         return (((long) widgetRun4.start.margin) + j3) - ((long) widgetRun4.end.margin);

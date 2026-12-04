@@ -8,7 +8,7 @@ import org.bouncycastle.cert.ocsp.OCSPException;
 import org.bouncycastle.cert.ocsp.RespID;
 import org.bouncycastle.operator.DigestCalculator;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class JcaRespID extends RespID {
     public JcaRespID(PublicKey publicKey, DigestCalculator digestCalculator) throws OCSPException {
         super(SubjectPublicKeyInfo.getInstance(publicKey.getEncoded()), digestCalculator);

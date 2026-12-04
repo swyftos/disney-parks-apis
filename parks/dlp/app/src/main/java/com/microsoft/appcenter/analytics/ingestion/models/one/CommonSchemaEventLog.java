@@ -2,7 +2,7 @@ package com.microsoft.appcenter.analytics.ingestion.models.one;
 
 import com.microsoft.appcenter.ingestion.models.one.CommonSchemaLog;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class CommonSchemaEventLog extends CommonSchemaLog {
     public static final String TYPE = "commonSchemaEvent";
 

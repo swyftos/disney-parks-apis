@@ -6,7 +6,7 @@ import java.lang.reflect.Type;
 import java.util.Optional;
 import okhttp3.ResponseBody;
 
-/* JADX INFO: loaded from: classes7.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class OptionalConverterFactory extends Converter.Factory {
     static final Converter.Factory INSTANCE = new OptionalConverterFactory();
 

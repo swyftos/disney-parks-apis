@@ -1,6 +1,6 @@
 package com.facebook.hermes.intl;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class Constants {
     public static final String CASEFIRST_FALSE = "false";
     public static final String COLLATION = "collation";
@@ -20,7 +20,6 @@ public class Constants {
     public static final String LOCALE = "locale";
     public static final String LOCALEMATCHER = "localeMatcher";
     public static final String SEARCH = "search";
-    public static final String SENSITIVITY_VARIANT = "variant";
     public static final String LOCALEMATCHER_BESTFIT = "best fit";
     public static final String LOCALEMATCHER_LOOKUP = "lookup";
     public static final String[] LOCALEMATCHER_POSSIBLE_VALUES = {LOCALEMATCHER_BESTFIT, LOCALEMATCHER_LOOKUP};
@@ -30,7 +29,8 @@ public class Constants {
     public static final String SENSITIVITY_BASE = "base";
     public static final String SENSITIVITY_ACCENT = "accent";
     public static final String SENSITIVITY_CASE = "case";
-    public static final String[] SENSITIVITY_POSSIBLE_VALUES = {SENSITIVITY_BASE, SENSITIVITY_ACCENT, SENSITIVITY_CASE, "variant"};
+    public static final String SENSITIVITY_VARIANT = "variant";
+    public static final String[] SENSITIVITY_POSSIBLE_VALUES = {SENSITIVITY_BASE, SENSITIVITY_ACCENT, SENSITIVITY_CASE, SENSITIVITY_VARIANT};
     public static final String CASEFIRST_UPPER = "upper";
     public static final String CASEFIRST_LOWER = "lower";
     public static final String[] CASEFIRST_POSSIBLE_VALUES = {CASEFIRST_UPPER, CASEFIRST_LOWER, "false"};

@@ -18,7 +18,7 @@ import java.util.Spliterator;
 import java.util.Spliterators;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @DoNotMock("Use ImmutableList.of or another implementation")
 @GwtCompatible(emulated = true)
 public abstract class ImmutableCollection<E> extends AbstractCollection<E> implements Serializable {
@@ -125,7 +125,7 @@ public abstract class ImmutableCollection<E> extends AbstractCollection<E> imple
     }
 
     public ImmutableList<E> asList() {
-        return isEmpty() ? ImmutableList.m1516of() : ImmutableList.asImmutableList(toArray());
+        return isEmpty() ? ImmutableList.of() : ImmutableList.asImmutableList(toArray());
     }
 
     int copyIntoArray(Object[] objArr, int i) {

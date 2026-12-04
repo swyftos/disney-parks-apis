@@ -2,10 +2,9 @@ package com.urbanairship;
 
 import android.os.Looper;
 import androidx.annotation.NonNull;
-import com.facebook.react.modules.appstate.AppStateModule;
 import com.urbanairship.util.AirshipHandlerThread;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class AirshipLoopers {
     private static Looper backgroundLooper;
 
@@ -15,7 +14,7 @@ public class AirshipLoopers {
             synchronized (AirshipLoopers.class) {
                 try {
                     if (backgroundLooper == null) {
-                        AirshipHandlerThread airshipHandlerThread = new AirshipHandlerThread(AppStateModule.APP_STATE_BACKGROUND);
+                        AirshipHandlerThread airshipHandlerThread = new AirshipHandlerThread("background");
                         airshipHandlerThread.start();
                         backgroundLooper = airshipHandlerThread.getLooper();
                     }

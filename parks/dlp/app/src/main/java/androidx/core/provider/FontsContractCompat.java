@@ -25,7 +25,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class FontsContractCompat {
 
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP_PREFIX})
@@ -80,17 +80,17 @@ public class FontsContractCompat {
     }
 
     public static FontFamilyResult fetchFonts(Context context, CancellationSignal cancellationSignal, FontRequest fontRequest) throws PackageManager.NameNotFoundException {
-        return FontProvider.getFontFamilyResult(context, ImageAnalysis$$ExternalSyntheticBackport2.m23m(new Object[]{fontRequest}), cancellationSignal);
+        return FontProvider.getFontFamilyResult(context, ImageAnalysis$$ExternalSyntheticBackport2.m(new Object[]{fontRequest}), cancellationSignal);
     }
 
     @Deprecated
     public static void requestFont(Context context, FontRequest fontRequest, FontRequestCallback fontRequestCallback, Handler handler) {
         CallbackWrapper callbackWrapper = new CallbackWrapper(fontRequestCallback);
-        FontRequestWorker.requestFontAsync(context.getApplicationContext(), ImageAnalysis$$ExternalSyntheticBackport2.m23m(new Object[]{fontRequest}), 0, RequestExecutor.createHandlerExecutor(handler), callbackWrapper);
+        FontRequestWorker.requestFontAsync(context.getApplicationContext(), ImageAnalysis$$ExternalSyntheticBackport2.m(new Object[]{fontRequest}), 0, RequestExecutor.createHandlerExecutor(handler), callbackWrapper);
     }
 
     public static void requestFont(Context context, FontRequest fontRequest, int i, Executor executor, Executor executor2, FontRequestCallback fontRequestCallback) {
-        FontRequestWorker.requestFontAsync(context.getApplicationContext(), ImageAnalysis$$ExternalSyntheticBackport2.m23m(new Object[]{fontRequest}), i, executor, new CallbackWrapper(fontRequestCallback, executor2));
+        FontRequestWorker.requestFontAsync(context.getApplicationContext(), ImageAnalysis$$ExternalSyntheticBackport2.m(new Object[]{fontRequest}), i, executor, new CallbackWrapper(fontRequestCallback, executor2));
     }
 
     public static void requestFontWithFallbackChain(Context context, List<FontRequest> list, int i, Executor executor, Executor executor2, FontRequestCallback fontRequestCallback) {
@@ -111,7 +111,7 @@ public class FontsContractCompat {
 
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP_PREFIX})
     public static Typeface requestFont(Context context, FontRequest fontRequest, int i, boolean z, @IntRange(from = 0) int i2, Handler handler, FontRequestCallback fontRequestCallback) {
-        return requestFont(context, (List<FontRequest>) ImageAnalysis$$ExternalSyntheticBackport2.m23m(new Object[]{fontRequest}), i, z, i2, handler, fontRequestCallback);
+        return requestFont(context, (List<FontRequest>) ImageAnalysis$$ExternalSyntheticBackport2.m(new Object[]{fontRequest}), i, z, i2, handler, fontRequestCallback);
     }
 
     @RestrictTo({RestrictTo.Scope.LIBRARY})
@@ -129,7 +129,7 @@ public class FontsContractCompat {
 
         @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP_PREFIX})
         @Deprecated
-        public FontInfo(Uri uri, @IntRange(from = 0) int i, @IntRange(from = 1, m4to = 1000) int i2, boolean z, int i3) {
+        public FontInfo(Uri uri, @IntRange(from = 0) int i, @IntRange(from = 1, to = 1000) int i2, boolean z, int i3) {
             this.mUri = (Uri) Preconditions.checkNotNull(uri);
             this.mTtcIndex = i;
             this.mWeight = i2;
@@ -150,7 +150,7 @@ public class FontsContractCompat {
             return this.mTtcIndex;
         }
 
-        @IntRange(from = 1, m4to = 1000)
+        @IntRange(from = 1, to = 1000)
         public int getWeight() {
             return this.mWeight;
         }
@@ -212,7 +212,7 @@ public class FontsContractCompat {
     @Deprecated
     public static Typeface getFontSync(Context context, FontRequest fontRequest, ResourcesCompat.FontCallback fontCallback, Handler handler, boolean z, int i, int i2) {
         TypefaceCompat.ResourcesCallbackAdapter resourcesCallbackAdapter = new TypefaceCompat.ResourcesCallbackAdapter(fontCallback);
-        return requestFont(context, (List<FontRequest>) ImageAnalysis$$ExternalSyntheticBackport2.m23m(new Object[]{fontRequest}), i2, z, i, ResourcesCompat.FontCallback.getHandler(handler), resourcesCallbackAdapter);
+        return requestFont(context, (List<FontRequest>) ImageAnalysis$$ExternalSyntheticBackport2.m(new Object[]{fontRequest}), i2, z, i, ResourcesCompat.FontCallback.getHandler(handler), resourcesCallbackAdapter);
     }
 
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP_PREFIX})

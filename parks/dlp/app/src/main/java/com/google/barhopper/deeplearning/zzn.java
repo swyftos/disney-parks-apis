@@ -3,7 +3,7 @@ package com.google.barhopper.deeplearning;
 import com.google.android.gms.internal.mlkit_vision_barcode_bundled.zzeh;
 import com.google.android.gms.internal.mlkit_vision_barcode_bundled.zzfn;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class zzn extends zzeh implements zzfn {
     private static final zzn zzb;
     private int zzd = 0;
@@ -18,7 +18,6 @@ public final class zzn extends zzeh implements zzfn {
     private zzn() {
     }
 
-    @Override // com.google.android.gms.internal.mlkit_vision_barcode_bundled.zzeh
     protected final Object zzg(int i, Object obj, Object obj2) {
         int i2 = i - 1;
         if (i2 == 0) {

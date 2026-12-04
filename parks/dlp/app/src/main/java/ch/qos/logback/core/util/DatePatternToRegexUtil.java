@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class DatePatternToRegexUtil {
     final String datePattern;
     final int datePatternLength;
@@ -20,7 +20,7 @@ public class DatePatternToRegexUtil {
         CharSequenceState charSequenceState = null;
         for (int i = 0; i < this.datePatternLength; i++) {
             char cCharAt = this.datePattern.charAt(i);
-            if (charSequenceState == null || charSequenceState.f200c != cCharAt) {
+            if (charSequenceState == null || charSequenceState.c != cCharAt) {
                 charSequenceState = new CharSequenceState(cCharAt);
                 arrayList.add(charSequenceState);
             } else {

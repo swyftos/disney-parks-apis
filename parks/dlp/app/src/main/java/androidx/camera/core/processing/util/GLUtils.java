@@ -16,9 +16,6 @@ import androidx.camera.core.DynamicRange;
 import androidx.camera.core.Logger;
 import androidx.camera.core.processing.ShaderProvider;
 import androidx.core.util.Preconditions;
-import androidx.work.Data;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.nio.Buffer;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
@@ -30,7 +27,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public final class GLUtils {
     public static final String BLANK_FRAGMENT_SHADER = "precision mediump float;\nuniform float uAlphaScale;\nvoid main() {\n    gl_FragColor = vec4(0.0, 0.0, 0.0, uAlphaScale);\n}\n";
@@ -87,10 +84,10 @@ public final class GLUtils {
         float[] fArr = {-1.0f, -1.0f, 1.0f, -1.0f, -1.0f, 1.0f, 1.0f, 1.0f};
         VERTEX_COORDS = fArr;
         VERTEX_BUF = createFloatBuffer(fArr);
-        float[] fArr2 = {BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, 1.0f, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, 1.0f, 1.0f, 1.0f};
+        float[] fArr2 = {0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f};
         TEX_COORDS = fArr2;
         TEX_BUF = createFloatBuffer(fArr2);
-        NO_OUTPUT_SURFACE = OutputSurface.m66of(EGL14.EGL_NO_SURFACE, 0, 0);
+        NO_OUTPUT_SURFACE = OutputSurface.of(EGL14.EGL_NO_SURFACE, 0, 0);
     }
 
     public static abstract class Program2D {
@@ -284,7 +281,7 @@ public final class GLUtils {
         if (iArr[0] != 0) {
             return iGlCreateShader;
         }
-        Logger.m34w(TAG, "Could not compile shader: " + str);
+        Logger.w(TAG, "Could not compile shader: " + str);
         String strGlGetShaderInfoLog = GLES20.glGetShaderInfoLog(iGlCreateShader);
         GLES20.glDeleteShader(iGlCreateShader);
         throw new IllegalStateException("Could not compile shader type " + i + ":" + strGlGetShaderInfoLog);
@@ -362,7 +359,7 @@ public final class GLUtils {
         GLES20.glBindTexture(36197, i);
         checkGlErrorOrThrow("glBindTexture " + i);
         GLES20.glTexParameteri(36197, 10241, 9728);
-        GLES20.glTexParameteri(36197, Data.MAX_DATA_BYTES, 9729);
+        GLES20.glTexParameteri(36197, 10240, 9729);
         GLES20.glTexParameteri(36197, 10242, 33071);
         GLES20.glTexParameteri(36197, 10243, 33071);
         checkGlErrorOrThrow("glTexParameter");
@@ -403,7 +400,7 @@ public final class GLUtils {
         try {
             checkEglErrorOrThrow(str);
         } catch (IllegalStateException e) {
-            Logger.m31e(TAG, e.toString(), e);
+            Logger.e(TAG, e.toString(), e);
         }
     }
 
@@ -426,7 +423,7 @@ public final class GLUtils {
     public static String getGlVersionNumber() {
         Matcher matcher = Pattern.compile("OpenGL ES ([0-9]+)\\.([0-9]+).*").matcher(GLES20.glGetString(7938));
         if (matcher.find()) {
-            return ((String) Preconditions.checkNotNull(matcher.group(1))) + InstructionFileId.DOT + ((String) Preconditions.checkNotNull(matcher.group(2)));
+            return ((String) Preconditions.checkNotNull(matcher.group(1))) + "." + ((String) Preconditions.checkNotNull(matcher.group(2)));
         }
         return VERSION_UNKNOWN;
     }
@@ -440,7 +437,7 @@ public final class GLUtils {
         if (str.contains("EGL_EXT_gl_colorspace_bt2020_hlg")) {
             return HLG_SURFACE_ATTRIBS;
         }
-        Logger.m34w(TAG, "Dynamic range uses HLG encoding, but device does not support EGL_EXT_gl_colorspace_bt2020_hlg.Fallback to default colorspace.");
+        Logger.w(TAG, "Dynamic range uses HLG encoding, but device does not support EGL_EXT_gl_colorspace_bt2020_hlg.Fallback to default colorspace.");
         return iArr;
     }
 

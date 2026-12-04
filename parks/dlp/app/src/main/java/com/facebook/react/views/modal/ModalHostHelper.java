@@ -7,15 +7,16 @@ import android.content.res.TypedArray;
 import android.graphics.Point;
 import android.view.Display;
 import android.view.WindowManager;
+import com.disney.id.android.tracker.OneIDTrackerEvent;
 import kotlin.Deprecated;
 import kotlin.Metadata;
 import kotlin.jvm.JvmStatic;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Deprecated(message = "This class is no longer used and will be removed soon.")
-@Metadata(m1835d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\bÁ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0010\u0010\b\u001a\u00020\u00052\u0006\u0010\t\u001a\u00020\nH\u0007R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u000b"}, m1836d2 = {"Lcom/facebook/react/views/modal/ModalHostHelper;", "", "<init>", "()V", "MIN_POINT", "Landroid/graphics/Point;", "MAX_POINT", "SIZE_POINT", "getModalHostSize", "context", "Landroid/content/Context;", "ReactAndroid_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+@Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\bÁ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0010\u0010\b\u001a\u00020\u00052\u0006\u0010\t\u001a\u00020\nH\u0007R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u000b"}, d2 = {"Lcom/facebook/react/views/modal/ModalHostHelper;", "", "<init>", "()V", "MIN_POINT", "Landroid/graphics/Point;", "MAX_POINT", "SIZE_POINT", "getModalHostSize", OneIDTrackerEvent.EVENT_PARAM_REPORTING_CONTEXT, "Landroid/content/Context;", "ReactAndroid_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
 public final class ModalHostHelper {
 
     @NotNull
@@ -36,7 +37,7 @@ public final class ModalHostHelper {
     @JvmStatic
     @NotNull
     public static final Point getModalHostSize(@NotNull Context context) {
-        Intrinsics.checkNotNullParameter(context, "context");
+        Intrinsics.checkNotNullParameter(context, OneIDTrackerEvent.EVENT_PARAM_REPORTING_CONTEXT);
         Object systemService = context.getSystemService("window");
         Intrinsics.checkNotNull(systemService, "null cannot be cast to non-null type android.view.WindowManager");
         Display defaultDisplay = ((WindowManager) systemService).getDefaultDisplay();

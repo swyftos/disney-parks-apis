@@ -5,7 +5,7 @@ import android.os.Parcelable;
 import androidx.annotation.RestrictTo;
 import androidx.versionedparcelable.VersionedParcel;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY})
 public class IconCompatParcelizer {
     public static IconCompat read(VersionedParcel versionedParcel) {

@@ -2,15 +2,15 @@ package androidx.test.services.storage.file;
 
 import android.net.Uri;
 import androidx.test.services.storage.TestStorageConstants;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
+import com.urbanairship.android.framework.proxy.proxies.LiveUpdateRequest;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class HostedFile {
 
     public enum HostedFileColumn {
         NAME("name", String.class, 3, 0),
-        TYPE("type", String.class, 3, 1),
-        SIZE(TCEventPropertiesNames.TCP_SIZE, Long.class, 1, 2),
+        TYPE(LiveUpdateRequest.TYPE, String.class, 3, 1),
+        SIZE("size", Long.class, 1, 2),
         DATA("_data", Byte[].class, 4, 3),
         DISPLAY_NAME("_display_name", String.class, 3, 4),
         SIZE_2("_size", Long.class, 2, 5);
@@ -103,7 +103,7 @@ public final class HostedFile {
     }
 
     public static Uri buildUri(FileHost fileHost, String str) {
-        return new Uri.Builder().scheme("content").authority(fileHost.getAuthority()).path(str).build();
+        return new Uri.Builder().scheme(LiveUpdateRequest.CONTENT).authority(fileHost.getAuthority()).path(str).build();
     }
 
     /* JADX INFO: Access modifiers changed from: private */

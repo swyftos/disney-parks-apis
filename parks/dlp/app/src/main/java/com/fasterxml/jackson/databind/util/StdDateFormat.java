@@ -1,7 +1,8 @@
 package com.fasterxml.jackson.databind.util;
 
-import com.disney.p026id.android.tracker.OneIDTracker;
-import com.fasterxml.jackson.core.p028io.NumberInput;
+import com.disney.id.android.tracker.OneIDTracker;
+import com.fasterxml.jackson.core.JsonFactory;
+import com.fasterxml.jackson.core.io.NumberInput;
 import java.text.DateFormat;
 import java.text.FieldPosition;
 import java.text.ParseException;
@@ -15,7 +16,7 @@ import java.util.TimeZone;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class StdDateFormat extends DateFormat {
     protected static final String[] ALL_FORMATS;
     protected static final Calendar CALENDAR;
@@ -45,7 +46,7 @@ public class StdDateFormat extends DateFormat {
     static {
         try {
             PATTERN_ISO8601 = Pattern.compile("\\d\\d\\d\\d[-]\\d\\d[-]\\d\\d[T]\\d\\d[:]\\d\\d(?:[:]\\d\\d)?(\\.\\d+)?(Z|[+-]\\d\\d(?:[:]?\\d\\d)?)?");
-            ALL_FORMATS = new String[]{"yyyy-MM-dd'T'HH:mm:ss.SSSZ", "yyyy-MM-dd'T'HH:mm:ss.SSS", DATE_FORMAT_STR_RFC1123, "yyyy-MM-dd"};
+            ALL_FORMATS = new String[]{DATE_FORMAT_STR_ISO8601, "yyyy-MM-dd'T'HH:mm:ss.SSS", DATE_FORMAT_STR_RFC1123, DATE_FORMAT_STR_PLAIN};
             TimeZone timeZone = TimeZone.getTimeZone("UTC");
             DEFAULT_TIMEZONE = timeZone;
             Locale locale = Locale.US;
@@ -53,7 +54,7 @@ public class StdDateFormat extends DateFormat {
             SimpleDateFormat simpleDateFormat = new SimpleDateFormat(DATE_FORMAT_STR_RFC1123, locale);
             DATE_FORMAT_RFC1123 = simpleDateFormat;
             simpleDateFormat.setTimeZone(timeZone);
-            SimpleDateFormat simpleDateFormat2 = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSZ", locale);
+            SimpleDateFormat simpleDateFormat2 = new SimpleDateFormat(DATE_FORMAT_STR_ISO8601, locale);
             DATE_FORMAT_ISO8601 = simpleDateFormat2;
             simpleDateFormat2.setTimeZone(timeZone);
             instance = new StdDateFormat();
@@ -117,7 +118,7 @@ public class StdDateFormat extends DateFormat {
 
     @Deprecated
     public static DateFormat getISO8601Format(TimeZone timeZone, Locale locale) {
-        return _cloneFormat(DATE_FORMAT_ISO8601, "yyyy-MM-dd'T'HH:mm:ss.SSSZ", timeZone, locale, null);
+        return _cloneFormat(DATE_FORMAT_ISO8601, DATE_FORMAT_STR_ISO8601, timeZone, locale, null);
     }
 
     @Deprecated
@@ -172,11 +173,11 @@ public class StdDateFormat extends DateFormat {
             if (sb.length() > 0) {
                 sb.append("\", \"");
             } else {
-                sb.append('\"');
+                sb.append(JsonFactory.DEFAULT_QUOTE_CHAR);
             }
             sb.append(str2);
         }
-        sb.append('\"');
+        sb.append(JsonFactory.DEFAULT_QUOTE_CHAR);
         throw new ParseException(String.format("Cannot parse date \"%s\": not compatible with any of standard forms (%s)", strTrim, sb.toString()), parsePosition.getErrorIndex());
     }
 
@@ -320,7 +321,7 @@ public class StdDateFormat extends DateFormat {
     public String toPattern() {
         StringBuilder sb = new StringBuilder(100);
         sb.append("[one of: '");
-        sb.append("yyyy-MM-dd'T'HH:mm:ss.SSSZ");
+        sb.append(DATE_FORMAT_STR_ISO8601);
         sb.append("', '");
         sb.append(DATE_FORMAT_STR_RFC1123);
         sb.append("' (");
@@ -370,7 +371,7 @@ public class StdDateFormat extends DateFormat {
                 calendar_getCalendar.set(14, 0);
                 return calendar_getCalendar.getTime();
             }
-            str2 = "yyyy-MM-dd";
+            str2 = DATE_FORMAT_STR_PLAIN;
         } else {
             Matcher matcher = PATTERN_ISO8601.matcher(str);
             if (matcher.matches()) {
@@ -409,7 +410,7 @@ public class StdDateFormat extends DateFormat {
                 }
                 return calendar_getCalendar.getTime();
             }
-            str2 = "yyyy-MM-dd'T'HH:mm:ss.SSSZ";
+            str2 = DATE_FORMAT_STR_ISO8601;
         }
         throw new ParseException(String.format("Cannot parse date \"%s\": while it seems to fit format '%s', parsing fails (leniency? %s)", str, str2, this._lenient), 0);
     }

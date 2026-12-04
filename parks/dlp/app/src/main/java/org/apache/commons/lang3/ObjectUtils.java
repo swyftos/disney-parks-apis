@@ -23,7 +23,7 @@ import org.apache.commons.lang3.mutable.MutableInt;
 import org.apache.commons.lang3.text.StrBuilder;
 import org.apache.commons.lang3.time.DurationUtils;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ObjectUtils {
     public static final Null NULL = new Null();
 
@@ -178,7 +178,7 @@ public class ObjectUtils {
 
     @SafeVarargs
     public static <T> T firstNonNull(T... tArr) {
-        return org.apache.commons.lang3.stream.Streams.m1973of(tArr).filter(new ObjectUtils$$ExternalSyntheticLambda0()).findFirst().orElse(null);
+        return org.apache.commons.lang3.stream.Streams.of(tArr).filter(new ObjectUtils$$ExternalSyntheticLambda0()).findFirst().orElse(null);
     }
 
     public static <T> Class<T> getClass(T t) {
@@ -190,7 +190,7 @@ public class ObjectUtils {
 
     @SafeVarargs
     public static <T> T getFirstNonNull(Supplier<T>... supplierArr) {
-        return org.apache.commons.lang3.stream.Streams.m1973of(supplierArr).filter(new Predicate() { // from class: org.apache.commons.lang3.ObjectUtils$$ExternalSyntheticLambda3
+        return org.apache.commons.lang3.stream.Streams.of(supplierArr).filter(new Predicate() { // from class: org.apache.commons.lang3.ObjectUtils$$ExternalSyntheticLambda3
             @Override // java.util.function.Predicate
             public final boolean test(Object obj) {
                 return Objects.nonNull((Supplier) obj);

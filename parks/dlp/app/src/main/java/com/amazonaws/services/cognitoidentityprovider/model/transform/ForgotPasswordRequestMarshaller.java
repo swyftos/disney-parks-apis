@@ -15,7 +15,7 @@ import com.amazonaws.util.json.JsonUtils;
 import java.io.StringWriter;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ForgotPasswordRequestMarshaller implements Marshaller<Request<ForgotPasswordRequest>, ForgotPasswordRequest> {
     @Override // com.amazonaws.transform.Marshaller
     public Request<ForgotPasswordRequest> marshall(ForgotPasswordRequest forgotPasswordRequest) {

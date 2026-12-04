@@ -1,6 +1,5 @@
 package org.greenrobot.eventbus;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -12,7 +11,7 @@ import kotlin.text.Typography;
 import org.greenrobot.eventbus.meta.SubscriberInfo;
 import org.greenrobot.eventbus.meta.SubscriberInfoIndex;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 class SubscriberMethodFinder {
     private final boolean ignoreGeneratedIndex;
     private final boolean strictMethodVerification;
@@ -155,10 +154,10 @@ class SubscriberMethodFinder {
                         }
                     }
                 } else if (this.strictMethodVerification && method.isAnnotationPresent(Subscribe.class)) {
-                    throw new EventBusException("@Subscribe method " + (method.getDeclaringClass().getName() + InstructionFileId.DOT + method.getName()) + "must have exactly 1 parameter but has " + parameterTypes.length);
+                    throw new EventBusException("@Subscribe method " + (method.getDeclaringClass().getName() + "." + method.getName()) + "must have exactly 1 parameter but has " + parameterTypes.length);
                 }
             } else if (this.strictMethodVerification && method.isAnnotationPresent(Subscribe.class)) {
-                throw new EventBusException((method.getDeclaringClass().getName() + InstructionFileId.DOT + method.getName()) + " is a illegal @Subscribe method: must be public, non-static, and non-abstract");
+                throw new EventBusException((method.getDeclaringClass().getName() + "." + method.getName()) + " is a illegal @Subscribe method: must be public, non-static, and non-abstract");
             }
         }
     }

@@ -6,7 +6,7 @@ import com.urbanairship.android.layout.util.PercentUtils;
 import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonMap;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ConstrainedSize extends Size {
     private final ConstrainedDimension maxHeight;
     private final ConstrainedDimension maxWidth;
@@ -20,12 +20,13 @@ public class ConstrainedSize extends Size {
 
     public ConstrainedSize(@NonNull String str, @NonNull String str2, @Nullable String str3, @Nullable String str4, @Nullable String str5, @Nullable String str6) {
         super(str, str2);
-        this.minWidth = ConstrainedDimension.m1758of(str3);
-        this.minHeight = ConstrainedDimension.m1758of(str4);
-        this.maxWidth = ConstrainedDimension.m1758of(str5);
-        this.maxHeight = ConstrainedDimension.m1758of(str6);
+        this.minWidth = ConstrainedDimension.of(str3);
+        this.minHeight = ConstrainedDimension.of(str4);
+        this.maxWidth = ConstrainedDimension.of(str5);
+        this.maxHeight = ConstrainedDimension.of(str6);
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.urbanairship.json.JsonException */
     @NonNull
     public static ConstrainedSize fromJson(@NonNull JsonMap jsonMap) throws JsonException {
         String strCoerceString = jsonMap.opt("width").coerceString();
@@ -78,8 +79,7 @@ public class ConstrainedSize extends Size {
         }
 
         @Nullable
-        /* JADX INFO: renamed from: of */
-        public static ConstrainedDimension m1758of(@Nullable String str) {
+        public static ConstrainedDimension of(@Nullable String str) {
             if (str == null) {
                 return null;
             }

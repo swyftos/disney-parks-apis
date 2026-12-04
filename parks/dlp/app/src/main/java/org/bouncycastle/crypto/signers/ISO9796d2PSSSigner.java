@@ -1,6 +1,7 @@
 package org.bouncycastle.crypto.signers;
 
 import java.security.SecureRandom;
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
 import org.bouncycastle.crypto.AsymmetricBlockCipher;
 import org.bouncycastle.crypto.CipherParameters;
 import org.bouncycastle.crypto.CryptoException;
@@ -13,7 +14,7 @@ import org.bouncycastle.crypto.params.ParametersWithSalt;
 import org.bouncycastle.crypto.params.RSAKeyParameters;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ISO9796d2PSSSigner implements SignerWithRecovery {
     public static final int TRAILER_IMPLICIT = 188;
     public static final int TRAILER_RIPEMD128 = 13004;
@@ -174,7 +175,7 @@ public class ISO9796d2PSSSigner implements SignerWithRecovery {
             bArr9[bArr9.length - 1] = (byte) i5;
         }
         byte[] bArr10 = this.block;
-        bArr10[0] = (byte) (bArr10[0] & 127);
+        bArr10[0] = (byte) (bArr10[0] & AbstractJsonLexerKt.TC_INVALID);
         byte[] bArrProcessBlock = this.cipher.processBlock(bArr10, 0, bArr10.length);
         int i6 = this.messageLength;
         byte[] bArr11 = new byte[i6];
@@ -324,7 +325,7 @@ public class ISO9796d2PSSSigner implements SignerWithRecovery {
         for (int i6 = 0; i6 != bArrMaskGeneratorFunction1.length; i6++) {
             bArrProcessBlock[i6] = (byte) (bArrProcessBlock[i6] ^ bArrMaskGeneratorFunction1[i6]);
         }
-        bArrProcessBlock[0] = (byte) (bArrProcessBlock[0] & 127);
+        bArrProcessBlock[0] = (byte) (bArrProcessBlock[0] & AbstractJsonLexerKt.TC_INVALID);
         int i7 = 0;
         while (i7 != bArrProcessBlock.length && bArrProcessBlock[i7] != 1) {
             i7++;

@@ -11,7 +11,7 @@ import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import com.google.android.material.circularreveal.CircularRevealHelper;
 import com.google.android.material.circularreveal.CircularRevealWidget;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class CircularRevealCoordinatorLayout extends CoordinatorLayout implements CircularRevealWidget {
     private final CircularRevealHelper helper;
 
@@ -66,32 +66,36 @@ public class CircularRevealCoordinatorLayout extends CoordinatorLayout implement
         this.helper.setCircularRevealOverlayDrawable(drawable);
     }
 
-    @Override // android.view.View, com.google.android.material.circularreveal.CircularRevealWidget
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // com.google.android.material.circularreveal.CircularRevealWidget
     public void draw(Canvas canvas) {
         CircularRevealHelper circularRevealHelper = this.helper;
         if (circularRevealHelper != null) {
             circularRevealHelper.draw(canvas);
         } else {
-            super.draw(canvas);
+            super/*android.view.View*/.draw(canvas);
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // com.google.android.material.circularreveal.CircularRevealHelper.Delegate
     public void actualDraw(Canvas canvas) {
-        super.draw(canvas);
+        super/*android.view.View*/.draw(canvas);
     }
 
-    @Override // android.view.View, com.google.android.material.circularreveal.CircularRevealWidget
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // com.google.android.material.circularreveal.CircularRevealWidget
     public boolean isOpaque() {
         CircularRevealHelper circularRevealHelper = this.helper;
         if (circularRevealHelper != null) {
             return circularRevealHelper.isOpaque();
         }
-        return super.isOpaque();
+        return super/*android.view.View*/.isOpaque();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // com.google.android.material.circularreveal.CircularRevealHelper.Delegate
     public boolean actualIsOpaque() {
-        return super.isOpaque();
+        return super/*android.view.View*/.isOpaque();
     }
 }

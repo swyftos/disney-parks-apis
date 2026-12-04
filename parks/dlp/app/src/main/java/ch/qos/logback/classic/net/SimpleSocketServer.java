@@ -15,20 +15,18 @@ import javax.net.ServerSocketFactory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class SimpleSocketServer extends Thread {
     private CountDownLatch latch;
-
-    /* JADX INFO: renamed from: lc */
-    private final LoggerContext f185lc;
+    private final LoggerContext lc;
     private final int port;
     private ServerSocket serverSocket;
-    Logger logger = LoggerFactory.getLogger((Class<?>) SimpleSocketServer.class);
+    Logger logger = LoggerFactory.getLogger(SimpleSocketServer.class);
     private boolean closed = false;
     private List socketNodeList = new ArrayList();
 
     public SimpleSocketServer(LoggerContext loggerContext, int i) {
-        this.f185lc = loggerContext;
+        this.lc = loggerContext;
         this.port = i;
     }
 
@@ -81,14 +79,14 @@ public class SimpleSocketServer extends Thread {
             try {
                 try {
                     serverSocket.close();
-                } catch (Throwable th) {
-                    this.serverSocket = null;
-                    throw th;
+                } catch (IOException e) {
+                    this.logger.error("Failed to close serverSocket", e);
                 }
-            } catch (IOException e) {
-                this.logger.error("Failed to close serverSocket", (Throwable) e);
+                this.serverSocket = null;
+            } catch (Throwable th) {
+                this.serverSocket = null;
+                throw th;
             }
-            this.serverSocket = null;
         }
         this.logger.info("closing this server");
         synchronized (this.socketNodeList) {
@@ -140,7 +138,7 @@ public class SimpleSocketServer extends Thread {
                     Socket socketAccept = this.serverSocket.accept();
                     this.logger.info("Connected to client at " + socketAccept.getInetAddress());
                     this.logger.info("Starting new socket node.");
-                    SocketNode socketNode = new SocketNode(this, socketAccept, this.f185lc);
+                    SocketNode socketNode = new SocketNode(this, socketAccept, this.lc);
                     synchronized (this.socketNodeList) {
                         this.socketNodeList.add(socketNode);
                     }
@@ -150,7 +148,7 @@ public class SimpleSocketServer extends Thread {
                 if (this.closed) {
                     this.logger.info("Exception in run method for a closed server. This is normal.");
                 } else {
-                    this.logger.error("Unexpected failure in run method", (Throwable) e);
+                    this.logger.error("Unexpected failure in run method", e);
                 }
             }
             Thread.currentThread().setName(name);

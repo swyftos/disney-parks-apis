@@ -1,6 +1,6 @@
 package com.amazonaws.cognito.clientcontext.datacollection;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class DataRecordKey {
     public static final String APP_NAME = "ApplicationName";
     public static final String APP_TARGET_SDK = "ApplicationTargetSdk";

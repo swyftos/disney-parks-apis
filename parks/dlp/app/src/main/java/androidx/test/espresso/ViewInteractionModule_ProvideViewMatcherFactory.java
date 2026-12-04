@@ -5,7 +5,7 @@ import androidx.test.espresso.core.internal.deps.dagger.internal.Preconditions;
 import javax.inject.Provider;
 import org.hamcrest.Matcher;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class ViewInteractionModule_ProvideViewMatcherFactory implements Provider<Matcher<View>> {
     private final ViewInteractionModule module;
 
@@ -21,9 +21,7 @@ public final class ViewInteractionModule_ProvideViewMatcherFactory implements Pr
         return (Matcher) Preconditions.checkNotNullFromProvides(viewInteractionModule.provideViewMatcher());
     }
 
-    @Override // javax.inject.Provider
-    /* JADX INFO: renamed from: get, reason: avoid collision after fix types in other method */
-    public Matcher<View> get2() {
+    public Matcher<View> get() {
         return provideViewMatcher(this.module);
     }
 }

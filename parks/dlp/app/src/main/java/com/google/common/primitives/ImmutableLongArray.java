@@ -12,10 +12,8 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.RandomAccess;
 import javax.annotation.CheckForNull;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-import okhttp3.HttpUrl;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @Immutable
 @GwtCompatible
 public final class ImmutableLongArray implements Serializable {
@@ -24,43 +22,35 @@ public final class ImmutableLongArray implements Serializable {
     private final int end;
     private final transient int start;
 
-    /* JADX INFO: renamed from: of */
-    public static ImmutableLongArray m1659of() {
+    public static ImmutableLongArray of() {
         return EMPTY;
     }
 
-    /* JADX INFO: renamed from: of */
-    public static ImmutableLongArray m1660of(long j) {
+    public static ImmutableLongArray of(long j) {
         return new ImmutableLongArray(new long[]{j});
     }
 
-    /* JADX INFO: renamed from: of */
-    public static ImmutableLongArray m1661of(long j, long j2) {
+    public static ImmutableLongArray of(long j, long j2) {
         return new ImmutableLongArray(new long[]{j, j2});
     }
 
-    /* JADX INFO: renamed from: of */
-    public static ImmutableLongArray m1662of(long j, long j2, long j3) {
+    public static ImmutableLongArray of(long j, long j2, long j3) {
         return new ImmutableLongArray(new long[]{j, j2, j3});
     }
 
-    /* JADX INFO: renamed from: of */
-    public static ImmutableLongArray m1663of(long j, long j2, long j3, long j4) {
+    public static ImmutableLongArray of(long j, long j2, long j3, long j4) {
         return new ImmutableLongArray(new long[]{j, j2, j3, j4});
     }
 
-    /* JADX INFO: renamed from: of */
-    public static ImmutableLongArray m1664of(long j, long j2, long j3, long j4, long j5) {
+    public static ImmutableLongArray of(long j, long j2, long j3, long j4, long j5) {
         return new ImmutableLongArray(new long[]{j, j2, j3, j4, j5});
     }
 
-    /* JADX INFO: renamed from: of */
-    public static ImmutableLongArray m1665of(long j, long j2, long j3, long j4, long j5, long j6) {
+    public static ImmutableLongArray of(long j, long j2, long j3, long j4, long j5, long j6) {
         return new ImmutableLongArray(new long[]{j, j2, j3, j4, j5, j6});
     }
 
-    /* JADX INFO: renamed from: of */
-    public static ImmutableLongArray m1666of(long j, long... jArr) {
+    public static ImmutableLongArray of(long j, long... jArr) {
         Preconditions.checkArgument(jArr.length <= 2147483646, "the total number of elements must fit in an int");
         long[] jArr2 = new long[jArr.length + 1];
         jArr2[0] = j;
@@ -358,10 +348,10 @@ public final class ImmutableLongArray implements Serializable {
 
     public String toString() {
         if (isEmpty()) {
-            return HttpUrl.PATH_SEGMENT_ENCODE_SET_URI;
+            return "[]";
         }
         StringBuilder sb = new StringBuilder(length() * 5);
-        sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+        sb.append('[');
         sb.append(this.array[this.start]);
         int i = this.start;
         while (true) {
@@ -370,7 +360,7 @@ public final class ImmutableLongArray implements Serializable {
                 sb.append(", ");
                 sb.append(this.array[i]);
             } else {
-                sb.append(AbstractJsonLexerKt.END_LIST);
+                sb.append(']');
                 return sb.toString();
             }
         }

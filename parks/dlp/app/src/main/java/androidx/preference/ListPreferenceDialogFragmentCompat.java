@@ -5,8 +5,9 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
+import ch.qos.logback.core.joran.action.Action;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ListPreferenceDialogFragmentCompat extends PreferenceDialogFragmentCompat {
     int mClickedDialogEntryIndex;
     private CharSequence[] mEntries;
@@ -16,12 +17,12 @@ public class ListPreferenceDialogFragmentCompat extends PreferenceDialogFragment
     public static ListPreferenceDialogFragmentCompat newInstance(String str) {
         ListPreferenceDialogFragmentCompat listPreferenceDialogFragmentCompat = new ListPreferenceDialogFragmentCompat();
         Bundle bundle = new Bundle(1);
-        bundle.putString("key", str);
+        bundle.putString(Action.KEY_ATTRIBUTE, str);
         listPreferenceDialogFragmentCompat.setArguments(bundle);
         return listPreferenceDialogFragmentCompat;
     }
 
-    @Override // androidx.preference.PreferenceDialogFragmentCompat, androidx.fragment.app.DialogFragment, androidx.fragment.app.Fragment
+    @Override // androidx.preference.PreferenceDialogFragmentCompat
     public void onCreate(@Nullable Bundle bundle) {
         super.onCreate(bundle);
         if (bundle == null) {
@@ -39,7 +40,7 @@ public class ListPreferenceDialogFragmentCompat extends PreferenceDialogFragment
         this.mEntryValues = bundle.getCharSequenceArray("ListPreferenceDialogFragment.entryValues");
     }
 
-    @Override // androidx.preference.PreferenceDialogFragmentCompat, androidx.fragment.app.DialogFragment, androidx.fragment.app.Fragment
+    @Override // androidx.preference.PreferenceDialogFragmentCompat
     public void onSaveInstanceState(@NonNull Bundle bundle) {
         super.onSaveInstanceState(bundle);
         bundle.putInt("ListPreferenceDialogFragment.index", this.mClickedDialogEntryIndex);

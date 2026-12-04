@@ -1,5 +1,6 @@
 package com.appdynamics.repacked.gson.internal.bind;
 
+import com.amazonaws.services.s3.internal.Constants;
 import com.appdynamics.repacked.gson.Gson;
 import com.appdynamics.repacked.gson.JsonElement;
 import com.appdynamics.repacked.gson.JsonPrimitive;
@@ -20,7 +21,7 @@ import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class MapTypeAdapterFactory implements TypeAdapterFactory {
     final boolean complexMapKeySerialization;
     private final ConstructorConstructor constructorConstructor;
@@ -155,7 +156,7 @@ public final class MapTypeAdapterFactory implements TypeAdapterFactory {
                 throw new AssertionError();
             }
             if (jsonElement.isJsonNull()) {
-                return "null";
+                return Constants.NULL_VERSION_ID;
             }
             throw new AssertionError();
         }

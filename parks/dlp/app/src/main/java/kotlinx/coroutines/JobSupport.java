@@ -1,9 +1,6 @@
 package kotlinx.coroutines;
 
-import androidx.concurrent.futures.AbstractC0365xc40028dd;
-import com.dlp.BluetoothManager;
-import com.facebook.react.modules.appstate.AppStateModule;
-import com.facebook.react.uimanager.ViewProps;
+import androidx.concurrent.futures.AbstractResolvableFuture$SafeAtomicHelper$;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.IdentityHashMap;
@@ -24,7 +21,6 @@ import kotlin.coroutines.jvm.internal.DebugProbesKt;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
-import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Ref;
 import kotlin.jvm.internal.SourceDebugExtension;
@@ -37,13 +33,13 @@ import kotlinx.coroutines.selects.SelectClause0Impl;
 import kotlinx.coroutines.selects.SelectClause1;
 import kotlinx.coroutines.selects.SelectClause1Impl;
 import kotlinx.coroutines.selects.SelectInstance;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @Deprecated(level = DeprecationLevel.ERROR, message = "This is internal API and may be removed in the future releases")
-@Metadata(m1835d1 = {"\u0000â\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0003\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0015\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\b\u0014\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0010\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0013\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\b\b\u0017\u0018\u00002\u00020\u00012\u00020\u00022\u00020\u0003:\nÌ\u0001Í\u0001Î\u0001Ï\u0001Ð\u0001B\u000f\u0012\u0006\u0010\u0005\u001a\u00020\u0004¢\u0006\u0004\b\u0006\u0010\u0007J\u0019\u0010\n\u001a\u00020\t2\b\u0010\b\u001a\u0004\u0018\u00010\u0001H\u0004¢\u0006\u0004\b\n\u0010\u000bJ\r\u0010\f\u001a\u00020\u0004¢\u0006\u0004\b\f\u0010\rJ\u000f\u0010\u000e\u001a\u00020\tH\u0014¢\u0006\u0004\b\u000e\u0010\u000fJ\u0011\u0010\u0012\u001a\u00060\u0010j\u0002`\u0011¢\u0006\u0004\b\u0012\u0010\u0013J#\u0010\u0017\u001a\u00060\u0010j\u0002`\u0011*\u00020\u00142\n\b\u0002\u0010\u0016\u001a\u0004\u0018\u00010\u0015H\u0004¢\u0006\u0004\b\u0017\u0010\u0018J6\u0010 \u001a\u00020\u001f2'\u0010\u001e\u001a#\u0012\u0015\u0012\u0013\u0018\u00010\u0014¢\u0006\f\b\u001a\u0012\b\b\u001b\u0012\u0004\b\b(\u001c\u0012\u0004\u0012\u00020\t0\u0019j\u0002`\u001d¢\u0006\u0004\b \u0010!JF\u0010 \u001a\u00020\u001f2\u0006\u0010\"\u001a\u00020\u00042\u0006\u0010#\u001a\u00020\u00042'\u0010\u001e\u001a#\u0012\u0015\u0012\u0013\u0018\u00010\u0014¢\u0006\f\b\u001a\u0012\b\b\u001b\u0012\u0004\b\b(\u001c\u0012\u0004\u0012\u00020\t0\u0019j\u0002`\u001d¢\u0006\u0004\b \u0010$J\u001f\u0010)\u001a\u00020\u001f2\u0006\u0010#\u001a\u00020\u00042\u0006\u0010&\u001a\u00020%H\u0000¢\u0006\u0004\b'\u0010(J\u0010\u0010*\u001a\u00020\tH\u0086@¢\u0006\u0004\b*\u0010+J\u0017\u0010.\u001a\u00020\t2\u0006\u0010&\u001a\u00020%H\u0000¢\u0006\u0004\b,\u0010-J\u001f\u0010/\u001a\u00020\t2\u000e\u0010\u001c\u001a\n\u0018\u00010\u0010j\u0004\u0018\u0001`\u0011H\u0016¢\u0006\u0004\b/\u00100J\u000f\u00101\u001a\u00020\u0015H\u0014¢\u0006\u0004\b1\u00102J\u0019\u0010/\u001a\u00020\u00042\b\u0010\u001c\u001a\u0004\u0018\u00010\u0014H\u0017¢\u0006\u0004\b/\u00103J\u0017\u00104\u001a\u00020\t2\u0006\u0010\u001c\u001a\u00020\u0014H\u0016¢\u0006\u0004\b4\u00105J\u0015\u00107\u001a\u00020\t2\u0006\u00106\u001a\u00020\u0003¢\u0006\u0004\b7\u00108J\u0017\u00109\u001a\u00020\u00042\u0006\u0010\u001c\u001a\u00020\u0014H\u0016¢\u0006\u0004\b9\u00103J\u0017\u0010:\u001a\u00020\u00042\b\u0010\u001c\u001a\u0004\u0018\u00010\u0014¢\u0006\u0004\b:\u00103J\u0019\u0010>\u001a\u00020\u00042\b\u0010\u001c\u001a\u0004\u0018\u00010;H\u0000¢\u0006\u0004\b<\u0010=J(\u0010B\u001a\u00020?2\n\b\u0002\u0010\u0016\u001a\u0004\u0018\u00010\u00152\n\b\u0002\u0010\u001c\u001a\u0004\u0018\u00010\u0014H\u0080\b¢\u0006\u0004\b@\u0010AJ\u0013\u0010C\u001a\u00060\u0010j\u0002`\u0011H\u0016¢\u0006\u0004\bC\u0010\u0013J\u0019\u0010F\u001a\u00020\u00042\b\u0010D\u001a\u0004\u0018\u00010;H\u0000¢\u0006\u0004\bE\u0010=J\u001b\u0010I\u001a\u0004\u0018\u00010;2\b\u0010D\u001a\u0004\u0018\u00010;H\u0000¢\u0006\u0004\bG\u0010HJ\u0015\u0010L\u001a\u00020K2\u0006\u0010J\u001a\u00020\u0002¢\u0006\u0004\bL\u0010MJ\u0017\u0010P\u001a\u00020\t2\u0006\u0010N\u001a\u00020\u0014H\u0010¢\u0006\u0004\bO\u00105J\u0019\u0010\"\u001a\u00020\t2\b\u0010\u001c\u001a\u0004\u0018\u00010\u0014H\u0014¢\u0006\u0004\b\"\u00105J\u0017\u0010Q\u001a\u00020\u00042\u0006\u0010N\u001a\u00020\u0014H\u0014¢\u0006\u0004\bQ\u00103J\u0019\u0010S\u001a\u00020\t2\b\u0010R\u001a\u0004\u0018\u00010;H\u0014¢\u0006\u0004\bS\u0010TJ\u0019\u0010U\u001a\u00020\t2\b\u0010R\u001a\u0004\u0018\u00010;H\u0014¢\u0006\u0004\bU\u0010TJ\u000f\u0010V\u001a\u00020\u0015H\u0016¢\u0006\u0004\bV\u00102J\u000f\u0010W\u001a\u00020\u0015H\u0007¢\u0006\u0004\bW\u00102J\u000f\u0010Y\u001a\u00020\u0015H\u0010¢\u0006\u0004\bX\u00102J\u000f\u0010Z\u001a\u0004\u0018\u00010\u0014¢\u0006\u0004\bZ\u0010[J\u0011\u0010^\u001a\u0004\u0018\u00010;H\u0000¢\u0006\u0004\b\\\u0010]J\u0012\u0010_\u001a\u0004\u0018\u00010;H\u0084@¢\u0006\u0004\b_\u0010+J#\u0010a\u001a\u0004\u0018\u00010;2\u0006\u0010R\u001a\u00020`2\b\u0010D\u001a\u0004\u0018\u00010;H\u0002¢\u0006\u0004\ba\u0010bJ'\u0010e\u001a\u0004\u0018\u00010\u00142\u0006\u0010R\u001a\u00020`2\f\u0010d\u001a\b\u0012\u0004\u0012\u00020\u00140cH\u0002¢\u0006\u0004\be\u0010fJ%\u0010h\u001a\u00020\t2\u0006\u0010g\u001a\u00020\u00142\f\u0010d\u001a\b\u0012\u0004\u0012\u00020\u00140cH\u0002¢\u0006\u0004\bh\u0010iJ!\u0010l\u001a\u00020\u00042\u0006\u0010R\u001a\u00020j2\b\u0010k\u001a\u0004\u0018\u00010;H\u0002¢\u0006\u0004\bl\u0010mJ!\u0010n\u001a\u00020\t2\u0006\u0010R\u001a\u00020j2\b\u0010k\u001a\u0004\u0018\u00010;H\u0002¢\u0006\u0004\bn\u0010oJ\u001f\u0010r\u001a\u00020\t2\u0006\u0010q\u001a\u00020p2\u0006\u0010\u001c\u001a\u00020\u0014H\u0002¢\u0006\u0004\br\u0010sJ\u0017\u0010t\u001a\u00020\u00042\u0006\u0010\u001c\u001a\u00020\u0014H\u0002¢\u0006\u0004\bt\u00103J\u001d\u0010u\u001a\u00020\t*\u00020p2\b\u0010\u001c\u001a\u0004\u0018\u00010\u0014H\u0002¢\u0006\u0004\bu\u0010sJ\u0019\u0010w\u001a\u00020v2\b\u0010R\u001a\u0004\u0018\u00010;H\u0002¢\u0006\u0004\bw\u0010xJ\u0017\u0010z\u001a\u00020\t2\u0006\u0010R\u001a\u00020yH\u0002¢\u0006\u0004\bz\u0010{J\u0017\u0010|\u001a\u00020\t2\u0006\u0010R\u001a\u00020%H\u0002¢\u0006\u0004\b|\u0010-J\u000f\u0010}\u001a\u00020\u0004H\u0002¢\u0006\u0004\b}\u0010\rJ\u0010\u0010~\u001a\u00020\tH\u0082@¢\u0006\u0004\b~\u0010+J*\u0010\u0082\u0001\u001a\u00020\t2\u000b\u0010\u0080\u0001\u001a\u0006\u0012\u0002\b\u00030\u007f2\t\u0010\u0081\u0001\u001a\u0004\u0018\u00010;H\u0002¢\u0006\u0006\b\u0082\u0001\u0010\u0083\u0001J\u001d\u0010\u0084\u0001\u001a\u0004\u0018\u00010;2\b\u0010\u001c\u001a\u0004\u0018\u00010;H\u0002¢\u0006\u0005\b\u0084\u0001\u0010HJ\u001c\u0010\u0085\u0001\u001a\u00020\u00142\b\u0010\u001c\u001a\u0004\u0018\u00010;H\u0002¢\u0006\u0006\b\u0085\u0001\u0010\u0086\u0001J\u001d\u0010\u0087\u0001\u001a\u0004\u0018\u00010;2\b\u0010\u001c\u001a\u0004\u0018\u00010;H\u0002¢\u0006\u0005\b\u0087\u0001\u0010HJ\u001c\u0010\u0088\u0001\u001a\u0004\u0018\u00010p2\u0006\u0010R\u001a\u00020jH\u0002¢\u0006\u0006\b\u0088\u0001\u0010\u0089\u0001J\"\u0010\u008a\u0001\u001a\u00020\u00042\u0006\u0010R\u001a\u00020j2\u0006\u0010g\u001a\u00020\u0014H\u0002¢\u0006\u0006\b\u008a\u0001\u0010\u008b\u0001J(\u0010\u008c\u0001\u001a\u0004\u0018\u00010;2\b\u0010R\u001a\u0004\u0018\u00010;2\b\u0010D\u001a\u0004\u0018\u00010;H\u0002¢\u0006\u0006\b\u008c\u0001\u0010\u008d\u0001J&\u0010\u008e\u0001\u001a\u0004\u0018\u00010;2\u0006\u0010R\u001a\u00020j2\b\u0010D\u001a\u0004\u0018\u00010;H\u0002¢\u0006\u0006\b\u008e\u0001\u0010\u008f\u0001J.\u0010\u0091\u0001\u001a\u00020\u00042\u0006\u0010R\u001a\u00020`2\u0007\u0010J\u001a\u00030\u0090\u00012\b\u0010D\u001a\u0004\u0018\u00010;H\u0082\u0010¢\u0006\u0006\b\u0091\u0001\u0010\u0092\u0001J.\u0010\u0094\u0001\u001a\u00020\t2\u0006\u0010R\u001a\u00020`2\b\u0010\u0093\u0001\u001a\u00030\u0090\u00012\b\u0010D\u001a\u0004\u0018\u00010;H\u0002¢\u0006\u0006\b\u0094\u0001\u0010\u0095\u0001J\u001a\u0010\u0097\u0001\u001a\u0005\u0018\u00010\u0090\u0001*\u00030\u0096\u0001H\u0002¢\u0006\u0006\b\u0097\u0001\u0010\u0098\u0001J\u001c\u0010\u0099\u0001\u001a\u00020\u00152\b\u0010R\u001a\u0004\u0018\u00010;H\u0002¢\u0006\u0006\b\u0099\u0001\u0010\u009a\u0001J\u0014\u0010\u009b\u0001\u001a\u0004\u0018\u00010;H\u0082@¢\u0006\u0005\b\u009b\u0001\u0010+J*\u0010\u009c\u0001\u001a\u00020\t2\u000b\u0010\u0080\u0001\u001a\u0006\u0012\u0002\b\u00030\u007f2\t\u0010\u0081\u0001\u001a\u0004\u0018\u00010;H\u0002¢\u0006\u0006\b\u009c\u0001\u0010\u0083\u0001J*\u0010\u009e\u0001\u001a\u0004\u0018\u00010;2\t\u0010\u0081\u0001\u001a\u0004\u0018\u00010;2\t\u0010\u009d\u0001\u001a\u0004\u0018\u00010;H\u0002¢\u0006\u0006\b\u009e\u0001\u0010\u008d\u0001R\u0019\u0010¢\u0001\u001a\u0007\u0012\u0002\b\u00030\u009f\u00018F¢\u0006\b\u001a\u0006\b \u0001\u0010¡\u0001R.\u0010¨\u0001\u001a\u0004\u0018\u00010K2\t\u0010£\u0001\u001a\u0004\u0018\u00010K8@@@X\u0080\u000e¢\u0006\u0010\u001a\u0006\b¤\u0001\u0010¥\u0001\"\u0006\b¦\u0001\u0010§\u0001R\u0018\u0010\b\u001a\u0004\u0018\u00010\u00018VX\u0096\u0004¢\u0006\b\u001a\u0006\b©\u0001\u0010ª\u0001R\u0017\u0010R\u001a\u0004\u0018\u00010;8@X\u0080\u0004¢\u0006\u0007\u001a\u0005\b«\u0001\u0010]R\u0016\u0010¬\u0001\u001a\u00020\u00048VX\u0096\u0004¢\u0006\u0007\u001a\u0005\b¬\u0001\u0010\rR\u0013\u0010\u00ad\u0001\u001a\u00020\u00048F¢\u0006\u0007\u001a\u0005\b\u00ad\u0001\u0010\rR\u0013\u0010®\u0001\u001a\u00020\u00048F¢\u0006\u0007\u001a\u0005\b®\u0001\u0010\rR\u0018\u0010°\u0001\u001a\u0004\u0018\u00010\u00148DX\u0084\u0004¢\u0006\u0007\u001a\u0005\b¯\u0001\u0010[R\u0016\u0010²\u0001\u001a\u00020\u00048DX\u0084\u0004¢\u0006\u0007\u001a\u0005\b±\u0001\u0010\rR\u001c\u0010·\u0001\u001a\u00030³\u00018F¢\u0006\u000f\u0012\u0005\b¶\u0001\u0010\u000f\u001a\u0006\b´\u0001\u0010µ\u0001R\u0016\u0010¹\u0001\u001a\u00020\u00048PX\u0090\u0004¢\u0006\u0007\u001a\u0005\b¸\u0001\u0010\rR\u001b\u0010½\u0001\u001a\t\u0012\u0004\u0012\u00020\u00010º\u00018F¢\u0006\b\u001a\u0006\b»\u0001\u0010¼\u0001R\u0016\u0010¾\u0001\u001a\u00020\u00048TX\u0094\u0004¢\u0006\u0007\u001a\u0005\b¾\u0001\u0010\rR\u0016\u0010À\u0001\u001a\u00020\u00048PX\u0090\u0004¢\u0006\u0007\u001a\u0005\b¿\u0001\u0010\rR\u0013\u0010Á\u0001\u001a\u00020\u00048F¢\u0006\u0007\u001a\u0005\bÁ\u0001\u0010\rR#\u0010Æ\u0001\u001a\u0007\u0012\u0002\b\u00030Â\u00018DX\u0084\u0004¢\u0006\u000f\u0012\u0005\bÅ\u0001\u0010\u000f\u001a\u0006\bÃ\u0001\u0010Ä\u0001R\u001f\u0010È\u0001\u001a\u0004\u0018\u00010\u0014*\u0004\u0018\u00010;8BX\u0082\u0004¢\u0006\b\u001a\u0006\bÇ\u0001\u0010\u0086\u0001R\u0015\u0010Ê\u0001\u001a\u000b\u0012\u0006\u0012\u0004\u0018\u00010;0É\u00018\u0002X\u0082\u0004R\u0015\u0010Ë\u0001\u001a\u000b\u0012\u0006\u0012\u0004\u0018\u00010K0É\u00018\u0002X\u0082\u0004¨\u0006Ñ\u0001"}, m1836d2 = {"Lkotlinx/coroutines/JobSupport;", "Lkotlinx/coroutines/Job;", "Lkotlinx/coroutines/ChildJob;", "Lkotlinx/coroutines/ParentJob;", "", AppStateModule.APP_STATE_ACTIVE, "<init>", "(Z)V", "parent", "", "initParentJob", "(Lkotlinx/coroutines/Job;)V", ViewProps.START, "()Z", "onStart", "()V", "Ljava/util/concurrent/CancellationException;", "Lkotlinx/coroutines/CancellationException;", "getCancellationException", "()Ljava/util/concurrent/CancellationException;", "", "", "message", "toCancellationException", "(Ljava/lang/Throwable;Ljava/lang/String;)Ljava/util/concurrent/CancellationException;", "Lkotlin/Function1;", "Lkotlin/ParameterName;", "name", "cause", "Lkotlinx/coroutines/CompletionHandler;", "handler", "Lkotlinx/coroutines/DisposableHandle;", "invokeOnCompletion", "(Lkotlin/jvm/functions/Function1;)Lkotlinx/coroutines/DisposableHandle;", "onCancelling", "invokeImmediately", "(ZZLkotlin/jvm/functions/Function1;)Lkotlinx/coroutines/DisposableHandle;", "Lkotlinx/coroutines/JobNode;", "node", "invokeOnCompletionInternal$kotlinx_coroutines_core", "(ZLkotlinx/coroutines/JobNode;)Lkotlinx/coroutines/DisposableHandle;", "invokeOnCompletionInternal", "join", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "removeNode$kotlinx_coroutines_core", "(Lkotlinx/coroutines/JobNode;)V", "removeNode", "cancel", "(Ljava/util/concurrent/CancellationException;)V", "cancellationExceptionMessage", "()Ljava/lang/String;", "(Ljava/lang/Throwable;)Z", "cancelInternal", "(Ljava/lang/Throwable;)V", "parentJob", "parentCancelled", "(Lkotlinx/coroutines/ParentJob;)V", "childCancelled", "cancelCoroutine", "", "cancelImpl$kotlinx_coroutines_core", "(Ljava/lang/Object;)Z", "cancelImpl", "Lkotlinx/coroutines/JobCancellationException;", "defaultCancellationException$kotlinx_coroutines_core", "(Ljava/lang/String;Ljava/lang/Throwable;)Lkotlinx/coroutines/JobCancellationException;", "defaultCancellationException", "getChildJobCancellationCause", "proposedUpdate", "makeCompleting$kotlinx_coroutines_core", "makeCompleting", "makeCompletingOnce$kotlinx_coroutines_core", "(Ljava/lang/Object;)Ljava/lang/Object;", "makeCompletingOnce", "child", "Lkotlinx/coroutines/ChildHandle;", "attachChild", "(Lkotlinx/coroutines/ChildJob;)Lkotlinx/coroutines/ChildHandle;", "exception", "handleOnCompletionException$kotlinx_coroutines_core", "handleOnCompletionException", "handleJobException", BluetoothManager.BLE_STATUS_PARAM, "onCompletionInternal", "(Ljava/lang/Object;)V", "afterCompletion", "toString", "toDebugString", "nameString$kotlinx_coroutines_core", "nameString", "getCompletionExceptionOrNull", "()Ljava/lang/Throwable;", "getCompletedInternal$kotlinx_coroutines_core", "()Ljava/lang/Object;", "getCompletedInternal", "awaitInternal", "Lkotlinx/coroutines/JobSupport$Finishing;", "finalizeFinishingState", "(Lkotlinx/coroutines/JobSupport$Finishing;Ljava/lang/Object;)Ljava/lang/Object;", "", "exceptions", "getFinalRootCause", "(Lkotlinx/coroutines/JobSupport$Finishing;Ljava/util/List;)Ljava/lang/Throwable;", "rootCause", "addSuppressedExceptions", "(Ljava/lang/Throwable;Ljava/util/List;)V", "Lkotlinx/coroutines/Incomplete;", "update", "tryFinalizeSimpleState", "(Lkotlinx/coroutines/Incomplete;Ljava/lang/Object;)Z", "completeStateFinalization", "(Lkotlinx/coroutines/Incomplete;Ljava/lang/Object;)V", "Lkotlinx/coroutines/NodeList;", "list", "notifyCancelling", "(Lkotlinx/coroutines/NodeList;Ljava/lang/Throwable;)V", "cancelParent", "notifyCompletion", "", "startInternal", "(Ljava/lang/Object;)I", "Lkotlinx/coroutines/Empty;", "promoteEmptyToNodeList", "(Lkotlinx/coroutines/Empty;)V", "promoteSingleToNodeList", "joinInternal", "joinSuspend", "Lkotlinx/coroutines/selects/SelectInstance;", "select", "ignoredParam", "registerSelectForOnJoin", "(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", "cancelMakeCompleting", "createCauseException", "(Ljava/lang/Object;)Ljava/lang/Throwable;", "makeCancelling", "getOrPromoteCancellingList", "(Lkotlinx/coroutines/Incomplete;)Lkotlinx/coroutines/NodeList;", "tryMakeCancelling", "(Lkotlinx/coroutines/Incomplete;Ljava/lang/Throwable;)Z", "tryMakeCompleting", "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", "tryMakeCompletingSlowPath", "(Lkotlinx/coroutines/Incomplete;Ljava/lang/Object;)Ljava/lang/Object;", "Lkotlinx/coroutines/ChildHandleNode;", "tryWaitForChild", "(Lkotlinx/coroutines/JobSupport$Finishing;Lkotlinx/coroutines/ChildHandleNode;Ljava/lang/Object;)Z", "lastChild", "continueCompleting", "(Lkotlinx/coroutines/JobSupport$Finishing;Lkotlinx/coroutines/ChildHandleNode;Ljava/lang/Object;)V", "Lkotlinx/coroutines/internal/LockFreeLinkedListNode;", "nextChild", "(Lkotlinx/coroutines/internal/LockFreeLinkedListNode;)Lkotlinx/coroutines/ChildHandleNode;", "stateString", "(Ljava/lang/Object;)Ljava/lang/String;", "awaitSuspend", "onAwaitInternalRegFunc", "result", "onAwaitInternalProcessResFunc", "Lkotlin/coroutines/CoroutineContext$Key;", "getKey", "()Lkotlin/coroutines/CoroutineContext$Key;", "key", "value", "getParentHandle$kotlinx_coroutines_core", "()Lkotlinx/coroutines/ChildHandle;", "setParentHandle$kotlinx_coroutines_core", "(Lkotlinx/coroutines/ChildHandle;)V", "parentHandle", "getParent", "()Lkotlinx/coroutines/Job;", "getState$kotlinx_coroutines_core", "isActive", "isCompleted", "isCancelled", "getCompletionCause", "completionCause", "getCompletionCauseHandled", "completionCauseHandled", "Lkotlinx/coroutines/selects/SelectClause0;", "getOnJoin", "()Lkotlinx/coroutines/selects/SelectClause0;", "getOnJoin$annotations", "onJoin", "getOnCancelComplete$kotlinx_coroutines_core", "onCancelComplete", "Lkotlin/sequences/Sequence;", "getChildren", "()Lkotlin/sequences/Sequence;", "children", "isScopedCoroutine", "getHandlesException$kotlinx_coroutines_core", "handlesException", "isCompletedExceptionally", "Lkotlinx/coroutines/selects/SelectClause1;", "getOnAwaitInternal", "()Lkotlinx/coroutines/selects/SelectClause1;", "getOnAwaitInternal$annotations", "onAwaitInternal", "getExceptionOrNull", "exceptionOrNull", "Lkotlinx/atomicfu/AtomicRef;", "_state", "_parentHandle", "SelectOnJoinCompletionHandler", "Finishing", "ChildCompletion", "AwaitContinuation", "SelectOnAwaitCompletionHandler", "kotlinx-coroutines-core"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+@Metadata(d1 = {"\u0000â\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0003\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0015\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\b\u0014\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0010\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0013\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\b\b\u0017\u0018\u00002\u00020\u00012\u00020\u00022\u00020\u0003:\nÌ\u0001Í\u0001Î\u0001Ï\u0001Ð\u0001B\u000f\u0012\u0006\u0010\u0005\u001a\u00020\u0004¢\u0006\u0004\b\u0006\u0010\u0007J\u0019\u0010\n\u001a\u00020\t2\b\u0010\b\u001a\u0004\u0018\u00010\u0001H\u0004¢\u0006\u0004\b\n\u0010\u000bJ\r\u0010\f\u001a\u00020\u0004¢\u0006\u0004\b\f\u0010\rJ\u000f\u0010\u000e\u001a\u00020\tH\u0014¢\u0006\u0004\b\u000e\u0010\u000fJ\u0011\u0010\u0012\u001a\u00060\u0010j\u0002`\u0011¢\u0006\u0004\b\u0012\u0010\u0013J#\u0010\u0017\u001a\u00060\u0010j\u0002`\u0011*\u00020\u00142\n\b\u0002\u0010\u0016\u001a\u0004\u0018\u00010\u0015H\u0004¢\u0006\u0004\b\u0017\u0010\u0018J6\u0010 \u001a\u00020\u001f2'\u0010\u001e\u001a#\u0012\u0015\u0012\u0013\u0018\u00010\u0014¢\u0006\f\b\u001a\u0012\b\b\u001b\u0012\u0004\b\b(\u001c\u0012\u0004\u0012\u00020\t0\u0019j\u0002`\u001d¢\u0006\u0004\b \u0010!JF\u0010 \u001a\u00020\u001f2\u0006\u0010\"\u001a\u00020\u00042\u0006\u0010#\u001a\u00020\u00042'\u0010\u001e\u001a#\u0012\u0015\u0012\u0013\u0018\u00010\u0014¢\u0006\f\b\u001a\u0012\b\b\u001b\u0012\u0004\b\b(\u001c\u0012\u0004\u0012\u00020\t0\u0019j\u0002`\u001d¢\u0006\u0004\b \u0010$J\u001f\u0010)\u001a\u00020\u001f2\u0006\u0010#\u001a\u00020\u00042\u0006\u0010&\u001a\u00020%H\u0000¢\u0006\u0004\b'\u0010(J\u0010\u0010*\u001a\u00020\tH\u0086@¢\u0006\u0004\b*\u0010+J\u0017\u0010.\u001a\u00020\t2\u0006\u0010&\u001a\u00020%H\u0000¢\u0006\u0004\b,\u0010-J\u001f\u0010/\u001a\u00020\t2\u000e\u0010\u001c\u001a\n\u0018\u00010\u0010j\u0004\u0018\u0001`\u0011H\u0016¢\u0006\u0004\b/\u00100J\u000f\u00101\u001a\u00020\u0015H\u0014¢\u0006\u0004\b1\u00102J\u0019\u0010/\u001a\u00020\u00042\b\u0010\u001c\u001a\u0004\u0018\u00010\u0014H\u0017¢\u0006\u0004\b/\u00103J\u0017\u00104\u001a\u00020\t2\u0006\u0010\u001c\u001a\u00020\u0014H\u0016¢\u0006\u0004\b4\u00105J\u0015\u00107\u001a\u00020\t2\u0006\u00106\u001a\u00020\u0003¢\u0006\u0004\b7\u00108J\u0017\u00109\u001a\u00020\u00042\u0006\u0010\u001c\u001a\u00020\u0014H\u0016¢\u0006\u0004\b9\u00103J\u0017\u0010:\u001a\u00020\u00042\b\u0010\u001c\u001a\u0004\u0018\u00010\u0014¢\u0006\u0004\b:\u00103J\u0019\u0010>\u001a\u00020\u00042\b\u0010\u001c\u001a\u0004\u0018\u00010;H\u0000¢\u0006\u0004\b<\u0010=J(\u0010B\u001a\u00020?2\n\b\u0002\u0010\u0016\u001a\u0004\u0018\u00010\u00152\n\b\u0002\u0010\u001c\u001a\u0004\u0018\u00010\u0014H\u0080\b¢\u0006\u0004\b@\u0010AJ\u0013\u0010C\u001a\u00060\u0010j\u0002`\u0011H\u0016¢\u0006\u0004\bC\u0010\u0013J\u0019\u0010F\u001a\u00020\u00042\b\u0010D\u001a\u0004\u0018\u00010;H\u0000¢\u0006\u0004\bE\u0010=J\u001b\u0010I\u001a\u0004\u0018\u00010;2\b\u0010D\u001a\u0004\u0018\u00010;H\u0000¢\u0006\u0004\bG\u0010HJ\u0015\u0010L\u001a\u00020K2\u0006\u0010J\u001a\u00020\u0002¢\u0006\u0004\bL\u0010MJ\u0017\u0010P\u001a\u00020\t2\u0006\u0010N\u001a\u00020\u0014H\u0010¢\u0006\u0004\bO\u00105J\u0019\u0010\"\u001a\u00020\t2\b\u0010\u001c\u001a\u0004\u0018\u00010\u0014H\u0014¢\u0006\u0004\b\"\u00105J\u0017\u0010Q\u001a\u00020\u00042\u0006\u0010N\u001a\u00020\u0014H\u0014¢\u0006\u0004\bQ\u00103J\u0019\u0010S\u001a\u00020\t2\b\u0010R\u001a\u0004\u0018\u00010;H\u0014¢\u0006\u0004\bS\u0010TJ\u0019\u0010U\u001a\u00020\t2\b\u0010R\u001a\u0004\u0018\u00010;H\u0014¢\u0006\u0004\bU\u0010TJ\u000f\u0010V\u001a\u00020\u0015H\u0016¢\u0006\u0004\bV\u00102J\u000f\u0010W\u001a\u00020\u0015H\u0007¢\u0006\u0004\bW\u00102J\u000f\u0010Y\u001a\u00020\u0015H\u0010¢\u0006\u0004\bX\u00102J\u000f\u0010Z\u001a\u0004\u0018\u00010\u0014¢\u0006\u0004\bZ\u0010[J\u0011\u0010^\u001a\u0004\u0018\u00010;H\u0000¢\u0006\u0004\b\\\u0010]J\u0012\u0010_\u001a\u0004\u0018\u00010;H\u0084@¢\u0006\u0004\b_\u0010+J#\u0010a\u001a\u0004\u0018\u00010;2\u0006\u0010R\u001a\u00020`2\b\u0010D\u001a\u0004\u0018\u00010;H\u0002¢\u0006\u0004\ba\u0010bJ'\u0010e\u001a\u0004\u0018\u00010\u00142\u0006\u0010R\u001a\u00020`2\f\u0010d\u001a\b\u0012\u0004\u0012\u00020\u00140cH\u0002¢\u0006\u0004\be\u0010fJ%\u0010h\u001a\u00020\t2\u0006\u0010g\u001a\u00020\u00142\f\u0010d\u001a\b\u0012\u0004\u0012\u00020\u00140cH\u0002¢\u0006\u0004\bh\u0010iJ!\u0010l\u001a\u00020\u00042\u0006\u0010R\u001a\u00020j2\b\u0010k\u001a\u0004\u0018\u00010;H\u0002¢\u0006\u0004\bl\u0010mJ!\u0010n\u001a\u00020\t2\u0006\u0010R\u001a\u00020j2\b\u0010k\u001a\u0004\u0018\u00010;H\u0002¢\u0006\u0004\bn\u0010oJ\u001f\u0010r\u001a\u00020\t2\u0006\u0010q\u001a\u00020p2\u0006\u0010\u001c\u001a\u00020\u0014H\u0002¢\u0006\u0004\br\u0010sJ\u0017\u0010t\u001a\u00020\u00042\u0006\u0010\u001c\u001a\u00020\u0014H\u0002¢\u0006\u0004\bt\u00103J\u001d\u0010u\u001a\u00020\t*\u00020p2\b\u0010\u001c\u001a\u0004\u0018\u00010\u0014H\u0002¢\u0006\u0004\bu\u0010sJ\u0019\u0010w\u001a\u00020v2\b\u0010R\u001a\u0004\u0018\u00010;H\u0002¢\u0006\u0004\bw\u0010xJ\u0017\u0010z\u001a\u00020\t2\u0006\u0010R\u001a\u00020yH\u0002¢\u0006\u0004\bz\u0010{J\u0017\u0010|\u001a\u00020\t2\u0006\u0010R\u001a\u00020%H\u0002¢\u0006\u0004\b|\u0010-J\u000f\u0010}\u001a\u00020\u0004H\u0002¢\u0006\u0004\b}\u0010\rJ\u0010\u0010~\u001a\u00020\tH\u0082@¢\u0006\u0004\b~\u0010+J*\u0010\u0082\u0001\u001a\u00020\t2\u000b\u0010\u0080\u0001\u001a\u0006\u0012\u0002\b\u00030\u007f2\t\u0010\u0081\u0001\u001a\u0004\u0018\u00010;H\u0002¢\u0006\u0006\b\u0082\u0001\u0010\u0083\u0001J\u001d\u0010\u0084\u0001\u001a\u0004\u0018\u00010;2\b\u0010\u001c\u001a\u0004\u0018\u00010;H\u0002¢\u0006\u0005\b\u0084\u0001\u0010HJ\u001c\u0010\u0085\u0001\u001a\u00020\u00142\b\u0010\u001c\u001a\u0004\u0018\u00010;H\u0002¢\u0006\u0006\b\u0085\u0001\u0010\u0086\u0001J\u001d\u0010\u0087\u0001\u001a\u0004\u0018\u00010;2\b\u0010\u001c\u001a\u0004\u0018\u00010;H\u0002¢\u0006\u0005\b\u0087\u0001\u0010HJ\u001c\u0010\u0088\u0001\u001a\u0004\u0018\u00010p2\u0006\u0010R\u001a\u00020jH\u0002¢\u0006\u0006\b\u0088\u0001\u0010\u0089\u0001J\"\u0010\u008a\u0001\u001a\u00020\u00042\u0006\u0010R\u001a\u00020j2\u0006\u0010g\u001a\u00020\u0014H\u0002¢\u0006\u0006\b\u008a\u0001\u0010\u008b\u0001J(\u0010\u008c\u0001\u001a\u0004\u0018\u00010;2\b\u0010R\u001a\u0004\u0018\u00010;2\b\u0010D\u001a\u0004\u0018\u00010;H\u0002¢\u0006\u0006\b\u008c\u0001\u0010\u008d\u0001J&\u0010\u008e\u0001\u001a\u0004\u0018\u00010;2\u0006\u0010R\u001a\u00020j2\b\u0010D\u001a\u0004\u0018\u00010;H\u0002¢\u0006\u0006\b\u008e\u0001\u0010\u008f\u0001J.\u0010\u0091\u0001\u001a\u00020\u00042\u0006\u0010R\u001a\u00020`2\u0007\u0010J\u001a\u00030\u0090\u00012\b\u0010D\u001a\u0004\u0018\u00010;H\u0082\u0010¢\u0006\u0006\b\u0091\u0001\u0010\u0092\u0001J.\u0010\u0094\u0001\u001a\u00020\t2\u0006\u0010R\u001a\u00020`2\b\u0010\u0093\u0001\u001a\u00030\u0090\u00012\b\u0010D\u001a\u0004\u0018\u00010;H\u0002¢\u0006\u0006\b\u0094\u0001\u0010\u0095\u0001J\u001a\u0010\u0097\u0001\u001a\u0005\u0018\u00010\u0090\u0001*\u00030\u0096\u0001H\u0002¢\u0006\u0006\b\u0097\u0001\u0010\u0098\u0001J\u001c\u0010\u0099\u0001\u001a\u00020\u00152\b\u0010R\u001a\u0004\u0018\u00010;H\u0002¢\u0006\u0006\b\u0099\u0001\u0010\u009a\u0001J\u0014\u0010\u009b\u0001\u001a\u0004\u0018\u00010;H\u0082@¢\u0006\u0005\b\u009b\u0001\u0010+J*\u0010\u009c\u0001\u001a\u00020\t2\u000b\u0010\u0080\u0001\u001a\u0006\u0012\u0002\b\u00030\u007f2\t\u0010\u0081\u0001\u001a\u0004\u0018\u00010;H\u0002¢\u0006\u0006\b\u009c\u0001\u0010\u0083\u0001J*\u0010\u009e\u0001\u001a\u0004\u0018\u00010;2\t\u0010\u0081\u0001\u001a\u0004\u0018\u00010;2\t\u0010\u009d\u0001\u001a\u0004\u0018\u00010;H\u0002¢\u0006\u0006\b\u009e\u0001\u0010\u008d\u0001R\u0019\u0010¢\u0001\u001a\u0007\u0012\u0002\b\u00030\u009f\u00018F¢\u0006\b\u001a\u0006\b \u0001\u0010¡\u0001R.\u0010¨\u0001\u001a\u0004\u0018\u00010K2\t\u0010£\u0001\u001a\u0004\u0018\u00010K8@@@X\u0080\u000e¢\u0006\u0010\u001a\u0006\b¤\u0001\u0010¥\u0001\"\u0006\b¦\u0001\u0010§\u0001R\u0018\u0010\b\u001a\u0004\u0018\u00010\u00018VX\u0096\u0004¢\u0006\b\u001a\u0006\b©\u0001\u0010ª\u0001R\u0017\u0010R\u001a\u0004\u0018\u00010;8@X\u0080\u0004¢\u0006\u0007\u001a\u0005\b«\u0001\u0010]R\u0016\u0010¬\u0001\u001a\u00020\u00048VX\u0096\u0004¢\u0006\u0007\u001a\u0005\b¬\u0001\u0010\rR\u0013\u0010\u00ad\u0001\u001a\u00020\u00048F¢\u0006\u0007\u001a\u0005\b\u00ad\u0001\u0010\rR\u0013\u0010®\u0001\u001a\u00020\u00048F¢\u0006\u0007\u001a\u0005\b®\u0001\u0010\rR\u0018\u0010°\u0001\u001a\u0004\u0018\u00010\u00148DX\u0084\u0004¢\u0006\u0007\u001a\u0005\b¯\u0001\u0010[R\u0016\u0010²\u0001\u001a\u00020\u00048DX\u0084\u0004¢\u0006\u0007\u001a\u0005\b±\u0001\u0010\rR\u001c\u0010·\u0001\u001a\u00030³\u00018F¢\u0006\u000f\u0012\u0005\b¶\u0001\u0010\u000f\u001a\u0006\b´\u0001\u0010µ\u0001R\u0016\u0010¹\u0001\u001a\u00020\u00048PX\u0090\u0004¢\u0006\u0007\u001a\u0005\b¸\u0001\u0010\rR\u001b\u0010½\u0001\u001a\t\u0012\u0004\u0012\u00020\u00010º\u00018F¢\u0006\b\u001a\u0006\b»\u0001\u0010¼\u0001R\u0016\u0010¾\u0001\u001a\u00020\u00048TX\u0094\u0004¢\u0006\u0007\u001a\u0005\b¾\u0001\u0010\rR\u0016\u0010À\u0001\u001a\u00020\u00048PX\u0090\u0004¢\u0006\u0007\u001a\u0005\b¿\u0001\u0010\rR\u0013\u0010Á\u0001\u001a\u00020\u00048F¢\u0006\u0007\u001a\u0005\bÁ\u0001\u0010\rR#\u0010Æ\u0001\u001a\u0007\u0012\u0002\b\u00030Â\u00018DX\u0084\u0004¢\u0006\u000f\u0012\u0005\bÅ\u0001\u0010\u000f\u001a\u0006\bÃ\u0001\u0010Ä\u0001R\u001f\u0010È\u0001\u001a\u0004\u0018\u00010\u0014*\u0004\u0018\u00010;8BX\u0082\u0004¢\u0006\b\u001a\u0006\bÇ\u0001\u0010\u0086\u0001R\u0015\u0010Ê\u0001\u001a\u000b\u0012\u0006\u0012\u0004\u0018\u00010;0É\u00018\u0002X\u0082\u0004R\u0015\u0010Ë\u0001\u001a\u000b\u0012\u0006\u0012\u0004\u0018\u00010K0É\u00018\u0002X\u0082\u0004¨\u0006Ñ\u0001"}, d2 = {"Lkotlinx/coroutines/JobSupport;", "Lkotlinx/coroutines/Job;", "Lkotlinx/coroutines/ChildJob;", "Lkotlinx/coroutines/ParentJob;", "", "active", "<init>", "(Z)V", "parent", "", "initParentJob", "(Lkotlinx/coroutines/Job;)V", "start", "()Z", "onStart", "()V", "Ljava/util/concurrent/CancellationException;", "Lkotlinx/coroutines/CancellationException;", "getCancellationException", "()Ljava/util/concurrent/CancellationException;", "", "", "message", "toCancellationException", "(Ljava/lang/Throwable;Ljava/lang/String;)Ljava/util/concurrent/CancellationException;", "Lkotlin/Function1;", "Lkotlin/ParameterName;", "name", "cause", "Lkotlinx/coroutines/CompletionHandler;", "handler", "Lkotlinx/coroutines/DisposableHandle;", "invokeOnCompletion", "(Lkotlin/jvm/functions/Function1;)Lkotlinx/coroutines/DisposableHandle;", "onCancelling", "invokeImmediately", "(ZZLkotlin/jvm/functions/Function1;)Lkotlinx/coroutines/DisposableHandle;", "Lkotlinx/coroutines/JobNode;", "node", "invokeOnCompletionInternal$kotlinx_coroutines_core", "(ZLkotlinx/coroutines/JobNode;)Lkotlinx/coroutines/DisposableHandle;", "invokeOnCompletionInternal", "join", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "removeNode$kotlinx_coroutines_core", "(Lkotlinx/coroutines/JobNode;)V", "removeNode", "cancel", "(Ljava/util/concurrent/CancellationException;)V", "cancellationExceptionMessage", "()Ljava/lang/String;", "(Ljava/lang/Throwable;)Z", "cancelInternal", "(Ljava/lang/Throwable;)V", "parentJob", "parentCancelled", "(Lkotlinx/coroutines/ParentJob;)V", "childCancelled", "cancelCoroutine", "", "cancelImpl$kotlinx_coroutines_core", "(Ljava/lang/Object;)Z", "cancelImpl", "Lkotlinx/coroutines/JobCancellationException;", "defaultCancellationException$kotlinx_coroutines_core", "(Ljava/lang/String;Ljava/lang/Throwable;)Lkotlinx/coroutines/JobCancellationException;", "defaultCancellationException", "getChildJobCancellationCause", "proposedUpdate", "makeCompleting$kotlinx_coroutines_core", "makeCompleting", "makeCompletingOnce$kotlinx_coroutines_core", "(Ljava/lang/Object;)Ljava/lang/Object;", "makeCompletingOnce", "child", "Lkotlinx/coroutines/ChildHandle;", "attachChild", "(Lkotlinx/coroutines/ChildJob;)Lkotlinx/coroutines/ChildHandle;", "exception", "handleOnCompletionException$kotlinx_coroutines_core", "handleOnCompletionException", "handleJobException", "state", "onCompletionInternal", "(Ljava/lang/Object;)V", "afterCompletion", "toString", "toDebugString", "nameString$kotlinx_coroutines_core", "nameString", "getCompletionExceptionOrNull", "()Ljava/lang/Throwable;", "getCompletedInternal$kotlinx_coroutines_core", "()Ljava/lang/Object;", "getCompletedInternal", "awaitInternal", "Lkotlinx/coroutines/JobSupport$Finishing;", "finalizeFinishingState", "(Lkotlinx/coroutines/JobSupport$Finishing;Ljava/lang/Object;)Ljava/lang/Object;", "", "exceptions", "getFinalRootCause", "(Lkotlinx/coroutines/JobSupport$Finishing;Ljava/util/List;)Ljava/lang/Throwable;", "rootCause", "addSuppressedExceptions", "(Ljava/lang/Throwable;Ljava/util/List;)V", "Lkotlinx/coroutines/Incomplete;", "update", "tryFinalizeSimpleState", "(Lkotlinx/coroutines/Incomplete;Ljava/lang/Object;)Z", "completeStateFinalization", "(Lkotlinx/coroutines/Incomplete;Ljava/lang/Object;)V", "Lkotlinx/coroutines/NodeList;", "list", "notifyCancelling", "(Lkotlinx/coroutines/NodeList;Ljava/lang/Throwable;)V", "cancelParent", "notifyCompletion", "", "startInternal", "(Ljava/lang/Object;)I", "Lkotlinx/coroutines/Empty;", "promoteEmptyToNodeList", "(Lkotlinx/coroutines/Empty;)V", "promoteSingleToNodeList", "joinInternal", "joinSuspend", "Lkotlinx/coroutines/selects/SelectInstance;", "select", "ignoredParam", "registerSelectForOnJoin", "(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", "cancelMakeCompleting", "createCauseException", "(Ljava/lang/Object;)Ljava/lang/Throwable;", "makeCancelling", "getOrPromoteCancellingList", "(Lkotlinx/coroutines/Incomplete;)Lkotlinx/coroutines/NodeList;", "tryMakeCancelling", "(Lkotlinx/coroutines/Incomplete;Ljava/lang/Throwable;)Z", "tryMakeCompleting", "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", "tryMakeCompletingSlowPath", "(Lkotlinx/coroutines/Incomplete;Ljava/lang/Object;)Ljava/lang/Object;", "Lkotlinx/coroutines/ChildHandleNode;", "tryWaitForChild", "(Lkotlinx/coroutines/JobSupport$Finishing;Lkotlinx/coroutines/ChildHandleNode;Ljava/lang/Object;)Z", "lastChild", "continueCompleting", "(Lkotlinx/coroutines/JobSupport$Finishing;Lkotlinx/coroutines/ChildHandleNode;Ljava/lang/Object;)V", "Lkotlinx/coroutines/internal/LockFreeLinkedListNode;", "nextChild", "(Lkotlinx/coroutines/internal/LockFreeLinkedListNode;)Lkotlinx/coroutines/ChildHandleNode;", "stateString", "(Ljava/lang/Object;)Ljava/lang/String;", "awaitSuspend", "onAwaitInternalRegFunc", "result", "onAwaitInternalProcessResFunc", "Lkotlin/coroutines/CoroutineContext$Key;", "getKey", "()Lkotlin/coroutines/CoroutineContext$Key;", "key", "value", "getParentHandle$kotlinx_coroutines_core", "()Lkotlinx/coroutines/ChildHandle;", "setParentHandle$kotlinx_coroutines_core", "(Lkotlinx/coroutines/ChildHandle;)V", "parentHandle", "getParent", "()Lkotlinx/coroutines/Job;", "getState$kotlinx_coroutines_core", "isActive", "isCompleted", "isCancelled", "getCompletionCause", "completionCause", "getCompletionCauseHandled", "completionCauseHandled", "Lkotlinx/coroutines/selects/SelectClause0;", "getOnJoin", "()Lkotlinx/coroutines/selects/SelectClause0;", "getOnJoin$annotations", "onJoin", "getOnCancelComplete$kotlinx_coroutines_core", "onCancelComplete", "Lkotlin/sequences/Sequence;", "getChildren", "()Lkotlin/sequences/Sequence;", "children", "isScopedCoroutine", "getHandlesException$kotlinx_coroutines_core", "handlesException", "isCompletedExceptionally", "Lkotlinx/coroutines/selects/SelectClause1;", "getOnAwaitInternal", "()Lkotlinx/coroutines/selects/SelectClause1;", "getOnAwaitInternal$annotations", "onAwaitInternal", "getExceptionOrNull", "exceptionOrNull", "Lkotlinx/atomicfu/AtomicRef;", "_state", "_parentHandle", "SelectOnJoinCompletionHandler", "Finishing", "ChildCompletion", "AwaitContinuation", "SelectOnAwaitCompletionHandler", "kotlinx-coroutines-core"}, k = 1, mv = {2, 0, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nJobSupport.kt\nKotlin\n*S Kotlin\n*F\n+ 1 JobSupport.kt\nkotlinx/coroutines/JobSupport\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 3 Synchronized.common.kt\nkotlinx/coroutines/internal/Synchronized_commonKt\n+ 4 Synchronized.kt\nkotlinx/coroutines/internal/SynchronizedKt\n+ 5 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n+ 6 Concurrent.kt\nkotlinx/coroutines/internal/ConcurrentKt\n+ 7 StackTraceRecovery.kt\nkotlinx/coroutines/internal/StackTraceRecoveryKt\n+ 8 LockFreeLinkedList.kt\nkotlinx/coroutines/internal/LockFreeLinkedListHead\n+ 9 CancellableContinuation.kt\nkotlinx/coroutines/CancellableContinuationKt\n*L\n1#1,1583:1\n732#1,3:1587\n361#1,2:1597\n363#1,5:1602\n368#1,5:1608\n373#1,2:1616\n361#1,2:1618\n363#1,5:1623\n368#1,5:1629\n373#1,2:1637\n169#1,2:1645\n734#1:1647\n536#1:1648\n169#1,2:1649\n537#1,15:1651\n169#1,2:1666\n169#1,2:1668\n169#1,2:1681\n732#1,3:1683\n732#1,3:1686\n169#1,2:1689\n732#1,3:1691\n169#1,2:1694\n169#1,2:1698\n169#1,2:1700\n536#1:1704\n169#1,2:1705\n537#1,15:1707\n1#2:1584\n1#2:1607\n1#2:1628\n27#3:1585\n27#3:1696\n27#3:1702\n16#4:1586\n16#4:1697\n16#4:1703\n295#5,2:1590\n295#5,2:1592\n22#6:1594\n159#7:1595\n159#7:1596\n149#7,4:1722\n275#8,3:1599\n278#8,3:1613\n275#8,3:1620\n278#8,3:1634\n275#8,6:1639\n351#9,11:1670\n*S KotlinDebug\n*F\n+ 1 JobSupport.kt\nkotlinx/coroutines/JobSupport\n*L\n241#1:1587,3\n324#1:1597,2\n324#1:1602,5\n324#1:1608,5\n324#1:1616,2\n357#1:1618,2\n357#1:1623,5\n357#1:1629,5\n357#1:1637,2\n377#1:1645,2\n422#1:1647\n468#1:1648\n468#1:1649,2\n468#1:1651,15\n536#1:1666,2\n579#1:1668,2\n621#1:1681,2\n648#1:1683,3\n657#1:1686,3\n721#1:1689,2\n750#1:1691,3\n763#1:1694,2\n836#1:1698,2\n858#1:1700,2\n1023#1:1704\n1023#1:1705,2\n1023#1:1707,15\n324#1:1607\n357#1:1628\n204#1:1585\n766#1:1696\n911#1:1702\n204#1:1586\n766#1:1697\n911#1:1703\n252#1:1590,2\n256#1:1592,2\n264#1:1594\n270#1:1595\n272#1:1596\n1327#1:1722,4\n324#1:1599,3\n324#1:1613,3\n357#1:1620,3\n357#1:1634,3\n362#1:1639,6\n585#1:1670,11\n*E\n"})
 public class JobSupport implements Job, ChildJob, ParentJob {
     private volatile /* synthetic */ Object _parentHandle$volatile;
@@ -92,24 +88,20 @@ public class JobSupport implements Job, ChildJob, ParentJob {
         cancel((CancellationException) null);
     }
 
-    @Override // kotlin.coroutines.CoroutineContext.Element, kotlin.coroutines.CoroutineContext
     public <R> R fold(R r, @NotNull Function2<? super R, ? super CoroutineContext.Element, ? extends R> function2) {
         return (R) Job.DefaultImpls.fold(this, r, function2);
     }
 
-    @Override // kotlin.coroutines.CoroutineContext.Element, kotlin.coroutines.CoroutineContext
     @Nullable
     public <E extends CoroutineContext.Element> E get(@NotNull CoroutineContext.Key<E> key) {
         return (E) Job.DefaultImpls.get(this, key);
     }
 
-    @Override // kotlin.coroutines.CoroutineContext.Element, kotlin.coroutines.CoroutineContext
     @NotNull
     public CoroutineContext minusKey(@NotNull CoroutineContext.Key<?> key) {
         return Job.DefaultImpls.minusKey(this, key);
     }
 
-    @Override // kotlin.coroutines.CoroutineContext
     @NotNull
     public CoroutineContext plus(@NotNull CoroutineContext coroutineContext) {
         return Job.DefaultImpls.plus(this, coroutineContext);
@@ -119,14 +111,13 @@ public class JobSupport implements Job, ChildJob, ParentJob {
     @Deprecated(level = DeprecationLevel.ERROR, message = "Operator '+' on two Job objects is meaningless. Job is a coroutine context element and `+` is a set-sum operator for coroutine contexts. The job to the right of `+` just replaces the job the left of `+`.")
     @NotNull
     public Job plus(@NotNull Job job) {
-        return Job.DefaultImpls.plus((Job) this, job);
+        return Job.DefaultImpls.plus(this, job);
     }
 
     public JobSupport(boolean z) {
         this._state$volatile = z ? JobSupportKt.EMPTY_ACTIVE : JobSupportKt.EMPTY_NEW;
     }
 
-    @Override // kotlin.coroutines.CoroutineContext.Element
     @NotNull
     public final CoroutineContext.Key<?> getKey() {
         return Job.INSTANCE;
@@ -170,7 +161,7 @@ public class JobSupport implements Job, ChildJob, ParentJob {
         return _state$volatile$FU.get(this);
     }
 
-    private final Object cancelMakeCompleting(Object cause) throws Throwable {
+    private final Object cancelMakeCompleting(Object cause) {
         Object objTryMakeCompleting;
         do {
             Object state$kotlinx_coroutines_core = getState$kotlinx_coroutines_core();
@@ -194,7 +185,6 @@ public class JobSupport implements Job, ChildJob, ParentJob {
     }
 
     private final Object makeCancelling(Object cause) throws Throwable {
-        byte b = 0;
         Throwable thCreateCauseException = null;
         while (true) {
             Object state$kotlinx_coroutines_core = getState$kotlinx_coroutines_core();
@@ -229,7 +219,7 @@ public class JobSupport implements Job, ChildJob, ParentJob {
                     return JobSupportKt.COMPLETING_ALREADY;
                 }
             } else {
-                Object objTryMakeCompleting = tryMakeCompleting(state$kotlinx_coroutines_core, new CompletedExceptionally(thCreateCauseException, false, 2, b == true ? 1 : 0));
+                Object objTryMakeCompleting = tryMakeCompleting(state$kotlinx_coroutines_core, new CompletedExceptionally(thCreateCauseException, false, 2, null));
                 if (objTryMakeCompleting != JobSupportKt.COMPLETING_ALREADY) {
                     if (objTryMakeCompleting != JobSupportKt.COMPLETING_RETRY) {
                         return objTryMakeCompleting;
@@ -241,7 +231,7 @@ public class JobSupport implements Job, ChildJob, ParentJob {
         }
     }
 
-    public final boolean makeCompleting$kotlinx_coroutines_core(@Nullable Object proposedUpdate) throws Throwable {
+    public final boolean makeCompleting$kotlinx_coroutines_core(@Nullable Object proposedUpdate) {
         Object objTryMakeCompleting;
         do {
             objTryMakeCompleting = tryMakeCompleting(getState$kotlinx_coroutines_core(), proposedUpdate);
@@ -257,7 +247,7 @@ public class JobSupport implements Job, ChildJob, ParentJob {
     }
 
     @Nullable
-    public final Object makeCompletingOnce$kotlinx_coroutines_core(@Nullable Object proposedUpdate) throws Throwable {
+    public final Object makeCompletingOnce$kotlinx_coroutines_core(@Nullable Object proposedUpdate) {
         Object objTryMakeCompleting;
         do {
             objTryMakeCompleting = tryMakeCompleting(getState$kotlinx_coroutines_core(), proposedUpdate);
@@ -276,13 +266,13 @@ public class JobSupport implements Job, ChildJob, ParentJob {
                 if (!(state$kotlinx_coroutines_core instanceof Incomplete) || ((Incomplete) state$kotlinx_coroutines_core).getList() == null) {
                     return;
                 }
-                node.mo5989remove();
+                node.mo303remove();
                 return;
             }
             if (state$kotlinx_coroutines_core != node) {
                 return;
             }
-        } while (!AbstractC0365xc40028dd.m91m(_state$volatile$FU, this, state$kotlinx_coroutines_core, JobSupportKt.EMPTY_ACTIVE));
+        } while (!AbstractResolvableFuture$SafeAtomicHelper$.ExternalSyntheticBackportWithForwarding0.m(_state$volatile$FU, this, state$kotlinx_coroutines_core, JobSupportKt.EMPTY_ACTIVE));
     }
 
     @Override // kotlinx.coroutines.Job
@@ -317,7 +307,6 @@ public class JobSupport implements Job, ChildJob, ParentJob {
     private final Object finalizeFinishingState(Finishing state, Object proposedUpdate) throws Throwable {
         boolean zIsCancelling;
         Throwable finalRootCause;
-        DefaultConstructorMarker defaultConstructorMarker = null;
         CompletedExceptionally completedExceptionally = proposedUpdate instanceof CompletedExceptionally ? (CompletedExceptionally) proposedUpdate : null;
         Throwable th = completedExceptionally != null ? completedExceptionally.cause : null;
         synchronized (state) {
@@ -329,7 +318,7 @@ public class JobSupport implements Job, ChildJob, ParentJob {
             }
         }
         if (finalRootCause != null && finalRootCause != th) {
-            proposedUpdate = new CompletedExceptionally(finalRootCause, false, 2, defaultConstructorMarker);
+            proposedUpdate = new CompletedExceptionally(finalRootCause, false, 2, null);
         }
         if (finalRootCause != null && (cancelParent(finalRootCause) || handleJobException(finalRootCause))) {
             Intrinsics.checkNotNull(proposedUpdate, "null cannot be cast to non-null type kotlinx.coroutines.CompletedExceptionally");
@@ -339,7 +328,7 @@ public class JobSupport implements Job, ChildJob, ParentJob {
             onCancelling(finalRootCause);
         }
         onCompletionInternal(proposedUpdate);
-        AbstractC0365xc40028dd.m91m(_state$volatile$FU, this, state, JobSupportKt.boxIncomplete(proposedUpdate));
+        AbstractResolvableFuture$SafeAtomicHelper$.ExternalSyntheticBackportWithForwarding0.m(_state$volatile$FU, this, state, JobSupportKt.boxIncomplete(proposedUpdate));
         completeStateFinalization(state, proposedUpdate);
         return proposedUpdate;
     }
@@ -397,7 +386,7 @@ public class JobSupport implements Job, ChildJob, ParentJob {
     }
 
     private final boolean tryFinalizeSimpleState(Incomplete state, Object update) throws Throwable {
-        if (!AbstractC0365xc40028dd.m91m(_state$volatile$FU, this, state, JobSupportKt.boxIncomplete(update))) {
+        if (!AbstractResolvableFuture$SafeAtomicHelper$.ExternalSyntheticBackportWithForwarding0.m(_state$volatile$FU, this, state, JobSupportKt.boxIncomplete(update))) {
             return false;
         }
         onCancelling(null);
@@ -508,7 +497,7 @@ public class JobSupport implements Job, ChildJob, ParentJob {
             if (((Empty) state).isActive()) {
                 return 0;
             }
-            if (!AbstractC0365xc40028dd.m91m(_state$volatile$FU, this, state, JobSupportKt.EMPTY_ACTIVE)) {
+            if (!AbstractResolvableFuture$SafeAtomicHelper$.ExternalSyntheticBackportWithForwarding0.m(_state$volatile$FU, this, state, JobSupportKt.EMPTY_ACTIVE)) {
                 return -1;
             }
             onStart();
@@ -517,7 +506,7 @@ public class JobSupport implements Job, ChildJob, ParentJob {
         if (!(state instanceof InactiveNodeList)) {
             return 0;
         }
-        if (!AbstractC0365xc40028dd.m91m(_state$volatile$FU, this, state, ((InactiveNodeList) state).getList())) {
+        if (!AbstractResolvableFuture$SafeAtomicHelper$.ExternalSyntheticBackportWithForwarding0.m(_state$volatile$FU, this, state, ((InactiveNodeList) state).getList())) {
             return -1;
         }
         onStart();
@@ -622,7 +611,7 @@ public class JobSupport implements Job, ChildJob, ParentJob {
             if (state$kotlinx_coroutines_core instanceof Empty) {
                 Empty empty = (Empty) state$kotlinx_coroutines_core;
                 if (empty.isActive()) {
-                    if (AbstractC0365xc40028dd.m91m(_state$volatile$FU, this, state$kotlinx_coroutines_core, node)) {
+                    if (AbstractResolvableFuture$SafeAtomicHelper$.ExternalSyntheticBackportWithForwarding0.m(_state$volatile$FU, this, state$kotlinx_coroutines_core, node)) {
                         break;
                     }
                 } else {
@@ -676,12 +665,12 @@ public class JobSupport implements Job, ChildJob, ParentJob {
         if (!state.isActive()) {
             inactiveNodeList = new InactiveNodeList(nodeList);
         }
-        AbstractC0365xc40028dd.m91m(_state$volatile$FU, this, state, inactiveNodeList);
+        AbstractResolvableFuture$SafeAtomicHelper$.ExternalSyntheticBackportWithForwarding0.m(_state$volatile$FU, this, state, inactiveNodeList);
     }
 
     private final void promoteSingleToNodeList(JobNode state) {
         state.addOneIfEmpty(new NodeList());
-        AbstractC0365xc40028dd.m91m(_state$volatile$FU, this, state, state.getNextNode());
+        AbstractResolvableFuture$SafeAtomicHelper$.ExternalSyntheticBackportWithForwarding0.m(_state$volatile$FU, this, state, state.getNextNode());
     }
 
     @Override // kotlinx.coroutines.Job
@@ -738,7 +727,7 @@ public class JobSupport implements Job, ChildJob, ParentJob {
 
     @Override // kotlinx.coroutines.Job
     @Deprecated(level = DeprecationLevel.HIDDEN, message = "Added since 1.2.0 for binary compatibility with versions <= 1.1.x")
-    public /* synthetic */ boolean cancel(Throwable cause) throws Throwable {
+    public /* synthetic */ boolean cancel(Throwable cause) {
         Throwable jobCancellationException;
         if (cause == null || (jobCancellationException = toCancellationException$default(this, cause, null, 1, null)) == null) {
             jobCancellationException = new JobCancellationException(cancellationExceptionMessage(), null, this);
@@ -747,7 +736,7 @@ public class JobSupport implements Job, ChildJob, ParentJob {
         return true;
     }
 
-    public void cancelInternal(@NotNull Throwable cause) throws Throwable {
+    public void cancelInternal(@NotNull Throwable cause) {
         cancelImpl$kotlinx_coroutines_core(cause);
     }
 
@@ -802,7 +791,7 @@ public class JobSupport implements Job, ChildJob, ParentJob {
     }
 
     @Override // kotlinx.coroutines.Job
-    public void cancel(@Nullable CancellationException cause) throws Throwable {
+    public void cancel(@Nullable CancellationException cause) {
         if (cause == null) {
             cause = new JobCancellationException(cancellationExceptionMessage(), null, this);
         }
@@ -868,14 +857,14 @@ public class JobSupport implements Job, ChildJob, ParentJob {
         if (orPromoteCancellingList == null) {
             return false;
         }
-        if (!AbstractC0365xc40028dd.m91m(_state$volatile$FU, this, state, new Finishing(orPromoteCancellingList, false, rootCause))) {
+        if (!AbstractResolvableFuture$SafeAtomicHelper$.ExternalSyntheticBackportWithForwarding0.m(_state$volatile$FU, this, state, new Finishing(orPromoteCancellingList, false, rootCause))) {
             return false;
         }
         notifyCancelling(orPromoteCancellingList, rootCause);
         return true;
     }
 
-    private final Object tryMakeCompleting(Object state, Object proposedUpdate) throws Throwable {
+    private final Object tryMakeCompleting(Object state, Object proposedUpdate) {
         if (!(state instanceof Incomplete)) {
             return JobSupportKt.COMPLETING_ALREADY;
         }
@@ -885,10 +874,6 @@ public class JobSupport implements Job, ChildJob, ParentJob {
         return tryFinalizeSimpleState((Incomplete) state, proposedUpdate) ? proposedUpdate : JobSupportKt.COMPLETING_RETRY;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r2v0 */
-    /* JADX WARN: Type inference failed for: r2v1, types: [T, java.lang.Throwable] */
-    /* JADX WARN: Type inference failed for: r2v2 */
     private final Object tryMakeCompletingSlowPath(Incomplete state, Object proposedUpdate) throws Throwable {
         NodeList orPromoteCancellingList = getOrPromoteCancellingList(state);
         if (orPromoteCancellingList == null) {
@@ -904,7 +889,7 @@ public class JobSupport implements Job, ChildJob, ParentJob {
                 return JobSupportKt.COMPLETING_ALREADY;
             }
             finishing.setCompleting(true);
-            if (finishing != state && !AbstractC0365xc40028dd.m91m(_state$volatile$FU, this, state, finishing)) {
+            if (finishing != state && !AbstractResolvableFuture$SafeAtomicHelper$.ExternalSyntheticBackportWithForwarding0.m(_state$volatile$FU, this, state, finishing)) {
                 return JobSupportKt.COMPLETING_RETRY;
             }
             boolean zIsCancelling = finishing.isCancelling();
@@ -912,10 +897,10 @@ public class JobSupport implements Job, ChildJob, ParentJob {
             if (completedExceptionally != null) {
                 finishing.addExceptionLocked(completedExceptionally.cause);
             }
-            ?? rootCause = zIsCancelling ? 0 : finishing.getRootCause();
+            Throwable rootCause = zIsCancelling ? null : finishing.getRootCause();
             objectRef.element = rootCause;
             Unit unit = Unit.INSTANCE;
-            if (rootCause != 0) {
+            if (rootCause != null) {
                 notifyCancelling(orPromoteCancellingList, rootCause);
             }
             ChildHandleNode childHandleNodeNextChild = nextChild(orPromoteCancellingList);
@@ -994,7 +979,7 @@ public class JobSupport implements Job, ChildJob, ParentJob {
             if (state$kotlinx_coroutines_core instanceof Empty) {
                 Empty empty = (Empty) state$kotlinx_coroutines_core;
                 if (empty.isActive()) {
-                    if (AbstractC0365xc40028dd.m91m(_state$volatile$FU, this, state$kotlinx_coroutines_core, childHandleNode)) {
+                    if (AbstractResolvableFuture$SafeAtomicHelper$.ExternalSyntheticBackportWithForwarding0.m(_state$volatile$FU, this, state$kotlinx_coroutines_core, childHandleNode)) {
                         break;
                     }
                 } else {
@@ -1049,7 +1034,7 @@ public class JobSupport implements Job, ChildJob, ParentJob {
     @InternalCoroutinesApi
     @NotNull
     public final String toDebugString() {
-        return nameString$kotlinx_coroutines_core() + '{' + stateString(getState$kotlinx_coroutines_core()) + '}';
+        return nameString$kotlinx_coroutines_core() + AbstractJsonLexerKt.BEGIN_OBJ + stateString(getState$kotlinx_coroutines_core()) + AbstractJsonLexerKt.END_OBJ;
     }
 
     @NotNull

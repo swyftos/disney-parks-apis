@@ -3,7 +3,7 @@ package androidx.media3.exoplayer.dash;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.exoplayer.dash.manifest.RangedUri;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public interface DashSegmentIndex {
     public static final int INDEX_UNBOUNDED = -1;

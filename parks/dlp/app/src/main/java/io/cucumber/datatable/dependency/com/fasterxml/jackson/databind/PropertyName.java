@@ -1,13 +1,13 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.databind;
 
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.SerializableString;
-import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.p103io.SerializedString;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.io.SerializedString;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.util.InternCache;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.cfg.MapperConfig;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.util.ClassUtil;
 import java.io.Serializable;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class PropertyName implements Serializable {
     private static final long serialVersionUID = 1;
     protected SerializableString _encodedSimple;

@@ -2,7 +2,7 @@ package androidx.media3.common.util;
 
 import androidx.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class Size {
     public static final Size UNKNOWN = new Size(-1, -1);

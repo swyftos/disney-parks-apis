@@ -2,7 +2,7 @@ package com.google.common.util.concurrent;
 
 import java.util.logging.Logger;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class LazyLogger {
     private volatile Logger logger;
     private final String loggerName;

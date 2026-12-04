@@ -7,7 +7,7 @@ import org.bouncycastle.asn1.ASN1Object;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.asn1.ASN1Primitive;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class TypeOfBiometricData extends ASN1Object implements ASN1Choice {
     public static final int HANDWRITTEN_SIGNATURE = 1;
     public static final int PICTURE = 0;

@@ -3,11 +3,9 @@ package com.fasterxml.jackson.databind.util;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class ArrayIterator<T> implements Iterator<T>, Iterable<T> {
-
-    /* JADX INFO: renamed from: _a */
-    private final Object[] f3429_a;
+    private final Object[] _a;
     private int _index = 0;
 
     @Override // java.lang.Iterable
@@ -16,18 +14,18 @@ public class ArrayIterator<T> implements Iterator<T>, Iterable<T> {
     }
 
     public ArrayIterator(T[] tArr) {
-        this.f3429_a = tArr;
+        this._a = tArr;
     }
 
     @Override // java.util.Iterator
     public boolean hasNext() {
-        return this._index < this.f3429_a.length;
+        return this._index < this._a.length;
     }
 
     @Override // java.util.Iterator
     public T next() {
         int i = this._index;
-        Object[] objArr = this.f3429_a;
+        Object[] objArr = this._a;
         if (i >= objArr.length) {
             throw new NoSuchElementException();
         }

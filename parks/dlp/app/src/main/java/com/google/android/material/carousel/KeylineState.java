@@ -1,13 +1,12 @@
 package com.google.android.material.carousel;
 
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.animation.AnimationUtils;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class KeylineState {
     private final int firstFocalKeylineIndex;
     private final float itemSize;
@@ -126,7 +125,7 @@ final class KeylineState {
         private final List tmpKeylines = new ArrayList();
         private int firstFocalKeylineIndex = -1;
         private int lastFocalKeylineIndex = -1;
-        private float lastKeylineMaskedSize = BitmapDescriptorFactory.HUE_RED;
+        private float lastKeylineMaskedSize = 0.0f;
         private int latestAnchorKeylineIndex = -1;
 
         private static float calculateKeylineLocationForItemPosition(float f, float f2, int i, int i2) {
@@ -147,7 +146,7 @@ final class KeylineState {
         }
 
         Builder addKeyline(float f, float f2, float f3, boolean z, boolean z2, float f4, float f5, float f6) {
-            if (f3 <= BitmapDescriptorFactory.HUE_RED) {
+            if (f3 <= 0.0f) {
                 return this;
             }
             if (z2) {
@@ -188,7 +187,7 @@ final class KeylineState {
         }
 
         Builder addKeyline(float f, float f2, float f3, boolean z, boolean z2, float f4) {
-            return addKeyline(f, f2, f3, z, z2, f4, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED);
+            return addKeyline(f, f2, f3, z, z2, f4, 0.0f, 0.0f);
         }
 
         Builder addKeyline(float f, float f2, float f3, boolean z, boolean z2) {
@@ -200,9 +199,9 @@ final class KeylineState {
             if (f6 > f7) {
                 fAbs = Math.abs(f6 - Math.max(f6 - f3, f7));
             } else {
-                fAbs = BitmapDescriptorFactory.HUE_RED;
-                if (f5 < BitmapDescriptorFactory.HUE_RED) {
-                    fAbs = Math.abs(f5 - Math.min(f5 + f3, BitmapDescriptorFactory.HUE_RED));
+                fAbs = 0.0f;
+                if (f5 < 0.0f) {
+                    fAbs = Math.abs(f5 - Math.min(f5 + f3, 0.0f));
                 }
             }
             return addKeyline(f, f2, f3, z, z2, fAbs);
@@ -217,7 +216,7 @@ final class KeylineState {
         }
 
         Builder addKeylineRange(float f, float f2, float f3, int i, boolean z) {
-            if (i > 0 && f3 > BitmapDescriptorFactory.HUE_RED) {
+            if (i > 0 && f3 > 0.0f) {
                 for (int i2 = 0; i2 < i; i2++) {
                     addKeyline((i2 * f3) + f, f2, f3, z);
                 }
@@ -249,7 +248,7 @@ final class KeylineState {
         final float rightOrBottomPaddingShift;
 
         Keyline(float f, float f2, float f3, float f4) {
-            this(f, f2, f3, f4, false, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED);
+            this(f, f2, f3, f4, false, 0.0f, 0.0f, 0.0f);
         }
 
         Keyline(float f, float f2, float f3, float f4, boolean z, float f5, float f6, float f7) {

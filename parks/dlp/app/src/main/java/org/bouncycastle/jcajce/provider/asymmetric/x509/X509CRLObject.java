@@ -10,7 +10,7 @@ import org.bouncycastle.asn1.x509.Extension;
 import org.bouncycastle.asn1.x509.IssuingDistributionPoint;
 import org.bouncycastle.jcajce.util.JcaJceHelper;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 class X509CRLObject extends X509CRLImpl {
     private final Object cacheLock;
     private volatile int hashValue;
@@ -56,7 +56,7 @@ class X509CRLObject extends X509CRLImpl {
                 } catch (CRLException unused) {
                     encoded = null;
                 }
-                X509CRLInternal x509CRLInternal3 = new X509CRLInternal(this.bcHelper, this.f4637c, this.sigAlgName, this.sigAlgParams, this.isIndirect, encoded);
+                X509CRLInternal x509CRLInternal3 = new X509CRLInternal(this.bcHelper, this.c, this.sigAlgName, this.sigAlgParams, this.isIndirect, encoded);
                 synchronized (this.cacheLock) {
                     try {
                         if (this.internalCRLValue == null) {
@@ -98,7 +98,7 @@ class X509CRLObject extends X509CRLImpl {
                 if (this.hashValue != x509CRLObject.hashValue) {
                     return false;
                 }
-            } else if ((this.internalCRLValue == null || x509CRLObject.internalCRLValue == null) && (signature = this.f4637c.getSignature()) != null && !signature.equals((ASN1Primitive) x509CRLObject.f4637c.getSignature())) {
+            } else if ((this.internalCRLValue == null || x509CRLObject.internalCRLValue == null) && (signature = this.c.getSignature()) != null && !signature.equals((ASN1Primitive) x509CRLObject.c.getSignature())) {
                 return false;
             }
         }

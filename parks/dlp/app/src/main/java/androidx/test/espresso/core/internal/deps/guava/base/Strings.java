@@ -1,10 +1,10 @@
 package androidx.test.espresso.core.internal.deps.guava.base;
 
+import com.amazonaws.services.s3.internal.Constants;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class Strings {
     public static String emptyToNull(String str) {
         return Platform.emptyToNull(str);
@@ -37,14 +37,14 @@ public final class Strings {
                 sb.append(", ");
                 sb.append(objArr[i4]);
             }
-            sb.append(AbstractJsonLexerKt.END_LIST);
+            sb.append(']');
         }
         return sb.toString();
     }
 
     private static String lenientToString(Object obj) {
         if (obj == null) {
-            return "null";
+            return Constants.NULL_VERSION_ID;
         }
         try {
             return obj.toString();

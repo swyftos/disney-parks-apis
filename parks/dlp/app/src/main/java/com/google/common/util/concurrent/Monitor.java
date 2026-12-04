@@ -8,7 +8,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.Condition;
 import java.util.concurrent.locks.ReentrantLock;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @J2ktIncompatible
 @GwtIncompatible
 public final class Monitor {
@@ -61,16 +61,16 @@ public final class Monitor {
                     try {
                         zTryLock = reentrantLock.tryLock(jRemainingNanos, TimeUnit.NANOSECONDS);
                         break;
-                    } catch (InterruptedException unused) {
-                        jRemainingNanos = remainingNanos(jNanoTime, safeNanos);
-                        zInterrupted = true;
+                    } catch (Throwable th) {
+                        th = th;
+                        if (z) {
+                            Thread.currentThread().interrupt();
+                        }
+                        throw th;
                     }
-                } catch (Throwable th) {
-                    th = th;
-                    if (z) {
-                        Thread.currentThread().interrupt();
-                    }
-                    throw th;
+                } catch (InterruptedException unused) {
+                    jRemainingNanos = remainingNanos(jNanoTime, safeNanos);
+                    zInterrupted = true;
                 }
             }
             if (zInterrupted) {
@@ -203,17 +203,17 @@ public final class Monitor {
                     try {
                         try {
                             break;
-                        } catch (InterruptedException unused) {
-                            jRemainingNanos2 = remainingNanos(jInitNanoTime, safeNanos);
+                        } catch (Throwable th) {
+                            th = th;
                             zInterrupted = true;
+                            if (zInterrupted) {
+                                Thread.currentThread().interrupt();
+                            }
+                            throw th;
                         }
-                    } catch (Throwable th) {
-                        th = th;
+                    } catch (InterruptedException unused) {
+                        jRemainingNanos2 = remainingNanos(jInitNanoTime, safeNanos);
                         zInterrupted = true;
-                        if (zInterrupted) {
-                            Thread.currentThread().interrupt();
-                        }
-                        throw th;
                     }
                 }
                 if (!reentrantLock.tryLock(jRemainingNanos2, TimeUnit.NANOSECONDS)) {
@@ -405,25 +405,25 @@ public final class Monitor {
                         Thread.currentThread().interrupt();
                     }
                     return zAwaitNanos;
-                } catch (InterruptedException unused) {
-                    if (!guard.isSatisfied()) {
-                        jRemainingNanos = remainingNanos(jInitNanoTime, safeNanos);
-                        z2 = false;
-                        zInterrupted = true;
-                    } else {
-                        Thread.currentThread().interrupt();
-                        return true;
-                    }
                 } catch (Throwable th) {
                     th = th;
-                    z = zInterrupted;
                     if (z) {
                         Thread.currentThread().interrupt();
                     }
                     throw th;
                 }
+            } catch (InterruptedException unused) {
+                if (!guard.isSatisfied()) {
+                    jRemainingNanos = remainingNanos(jInitNanoTime, safeNanos);
+                    z2 = false;
+                    zInterrupted = true;
+                } else {
+                    Thread.currentThread().interrupt();
+                    return true;
+                }
             } catch (Throwable th2) {
                 th = th2;
+                z = zInterrupted;
                 if (z) {
                     Thread.currentThread().interrupt();
                 }

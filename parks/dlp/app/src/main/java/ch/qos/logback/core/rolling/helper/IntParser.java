@@ -3,7 +3,7 @@ package ch.qos.logback.core.rolling.helper;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class IntParser implements FilenameParser {
     private final Pattern pathPattern;
 

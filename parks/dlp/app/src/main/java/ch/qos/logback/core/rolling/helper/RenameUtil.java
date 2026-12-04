@@ -7,7 +7,7 @@ import ch.qos.logback.core.util.EnvUtil;
 import ch.qos.logback.core.util.FileUtil;
 import java.io.File;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class RenameUtil extends ContextAwareBase {
     static String RENAMING_ERROR_URL = "http://logback.qos.ch/codes.html#renamingError";
 

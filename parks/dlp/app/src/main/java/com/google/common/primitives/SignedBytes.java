@@ -1,11 +1,12 @@
 package com.google.common.primitives;
 
 import com.google.common.annotations.GwtCompatible;
+import com.google.common.base.Ascii;
 import com.google.common.base.Preconditions;
 import java.util.Arrays;
 import java.util.Comparator;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible
 public final class SignedBytes {
     public static final byte MAX_POWER_OF_TWO = 64;
@@ -16,12 +17,9 @@ public final class SignedBytes {
 
     public static byte saturatedCast(long j) {
         if (j > 127) {
-            return (byte) 127;
+            return Ascii.DEL;
         }
-        if (j < -128) {
-            return (byte) -128;
-        }
-        return (byte) j;
+        return j < -128 ? UnsignedBytes.MAX_POWER_OF_TWO : (byte) j;
     }
 
     public static byte checkedCast(long j) {

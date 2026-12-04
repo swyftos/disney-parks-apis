@@ -1,10 +1,9 @@
 package com.google.android.gms.internal.common;
 
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
-import com.urbanairship.json.matchers.ArrayContainsMatcher;
 import org.jspecify.nullness.NullMarked;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @NullMarked
 public final class zzs {
     @CanIgnoreReturnValue
@@ -14,12 +13,12 @@ public final class zzs {
             return i;
         }
         if (i < 0) {
-            strZza = zzy.zza("%s (%s) must not be negative", ArrayContainsMatcher.INDEX_KEY, Integer.valueOf(i));
+            strZza = zzy.zza("%s (%s) must not be negative", "index", Integer.valueOf(i));
         } else {
             if (i2 < 0) {
                 throw new IllegalArgumentException("negative size: " + i2);
             }
-            strZza = zzy.zza("%s (%s) must be less than size (%s)", ArrayContainsMatcher.INDEX_KEY, Integer.valueOf(i), Integer.valueOf(i2));
+            strZza = zzy.zza("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
         }
         throw new IndexOutOfBoundsException(strZza);
     }
@@ -27,7 +26,7 @@ public final class zzs {
     @CanIgnoreReturnValue
     public static int zzb(int i, int i2, String str) {
         if (i < 0 || i > i2) {
-            throw new IndexOutOfBoundsException(zzd(i, i2, ArrayContainsMatcher.INDEX_KEY));
+            throw new IndexOutOfBoundsException(zzd(i, i2, "index"));
         }
         return i;
     }

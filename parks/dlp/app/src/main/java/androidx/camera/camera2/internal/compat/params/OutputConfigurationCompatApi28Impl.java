@@ -5,7 +5,7 @@ import android.view.Surface;
 import androidx.core.util.Preconditions;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class OutputConfigurationCompatApi28Impl extends OutputConfigurationCompatApi26Impl {
     @Override // androidx.camera.camera2.internal.compat.params.OutputConfigurationCompat.OutputConfigurationCompatImpl
     public String getPhysicalCameraId() {

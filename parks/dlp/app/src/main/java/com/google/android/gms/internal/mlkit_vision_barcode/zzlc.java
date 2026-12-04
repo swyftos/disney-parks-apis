@@ -1,14 +1,16 @@
 package com.google.android.gms.internal.mlkit_vision_barcode;
 
+import com.disney.id.android.localdata.EncryptedSharedPreferences;
+import com.facebook.react.devsupport.StackTraceHelper;
 import com.google.firebase.encoders.FieldDescriptor;
 import com.google.firebase.encoders.ObjectEncoder;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzlc implements ObjectEncoder {
     static final zzlc zza = new zzlc();
 
     static {
-        FieldDescriptor.Builder builder = FieldDescriptor.builder("name");
+        FieldDescriptor.Builder builder = FieldDescriptor.builder(StackTraceHelper.NAME_KEY);
         zzfa zzfaVar = new zzfa();
         zzfaVar.zza(1);
         builder.withProperty(zzfaVar.zzb()).build();
@@ -16,7 +18,7 @@ final class zzlc implements ObjectEncoder {
         zzfa zzfaVar2 = new zzfa();
         zzfaVar2.zza(2);
         builder2.withProperty(zzfaVar2.zzb()).build();
-        FieldDescriptor.Builder builder3 = FieldDescriptor.builder("version");
+        FieldDescriptor.Builder builder3 = FieldDescriptor.builder(EncryptedSharedPreferences.STORAGE_VERSION_KEY);
         zzfa zzfaVar3 = new zzfa();
         zzfaVar3.zza(3);
         builder3.withProperty(zzfaVar3.zzb()).build();
@@ -29,7 +31,6 @@ final class zzlc implements ObjectEncoder {
     private zzlc() {
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoder
     public final /* bridge */ /* synthetic */ void encode(Object obj, Object obj2) {
         throw null;
     }

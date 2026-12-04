@@ -12,7 +12,7 @@ import androidx.core.util.Preconditions;
 import java.util.HashSet;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class VideoEncoderInfoWrapper implements VideoEncoderInfo {
     private final Set mExtraSupportedSizes;
     private final Range mSupportedHeights;
@@ -24,7 +24,7 @@ public class VideoEncoderInfoWrapper implements VideoEncoderInfo {
         if (!(videoEncoderInfo instanceof VideoEncoderInfoWrapper)) {
             if (DeviceQuirks.get(MediaCodecInfoReportIncorrectInfoQuirk.class) == null) {
                 if (size != null && !videoEncoderInfo.isSizeSupportedAllowSwapping(size.getWidth(), size.getHeight())) {
-                    Logger.m34w("VideoEncoderInfoWrapper", String.format("Detected that the device does not support a size %s that should be valid in widths/heights = %s/%s", size, videoEncoderInfo.getSupportedWidths(), videoEncoderInfo.getSupportedHeights()));
+                    Logger.w("VideoEncoderInfoWrapper", String.format("Detected that the device does not support a size %s that should be valid in widths/heights = %s/%s", size, videoEncoderInfo.getSupportedWidths(), videoEncoderInfo.getSupportedHeights()));
                     videoEncoderInfo = new VideoEncoderInfoWrapper(videoEncoderInfo);
                 }
             } else {

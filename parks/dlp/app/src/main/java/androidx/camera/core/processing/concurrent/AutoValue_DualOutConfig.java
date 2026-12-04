@@ -2,7 +2,7 @@ package androidx.camera.core.processing.concurrent;
 
 import androidx.camera.core.processing.util.OutConfig;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class AutoValue_DualOutConfig extends DualOutConfig {
     private final OutConfig primaryOutConfig;
     private final OutConfig secondaryOutConfig;

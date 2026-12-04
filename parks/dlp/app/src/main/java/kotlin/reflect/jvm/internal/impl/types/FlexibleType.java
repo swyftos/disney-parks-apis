@@ -8,7 +8,7 @@ import kotlin.reflect.jvm.internal.impl.resolve.scopes.MemberScope;
 import kotlin.reflect.jvm.internal.impl.types.model.FlexibleTypeMarker;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class FlexibleType extends UnwrappedType implements FlexibleTypeMarker {
     private final SimpleType lowerBound;
     private final SimpleType upperBound;
@@ -30,12 +30,12 @@ public abstract class FlexibleType extends UnwrappedType implements FlexibleType
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public FlexibleType(@NotNull SimpleType lowerBound, @NotNull SimpleType upperBound) {
+    public FlexibleType(@NotNull SimpleType simpleType, @NotNull SimpleType simpleType2) {
         super(null);
-        Intrinsics.checkNotNullParameter(lowerBound, "lowerBound");
-        Intrinsics.checkNotNullParameter(upperBound, "upperBound");
-        this.lowerBound = lowerBound;
-        this.upperBound = upperBound;
+        Intrinsics.checkNotNullParameter(simpleType, "lowerBound");
+        Intrinsics.checkNotNullParameter(simpleType2, "upperBound");
+        this.lowerBound = simpleType;
+        this.upperBound = simpleType2;
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.types.KotlinType

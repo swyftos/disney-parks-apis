@@ -5,7 +5,7 @@ import android.view.ViewGroup;
 import androidx.core.math.MathUtils;
 import androidx.recyclerview.widget.RecyclerView;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class MultiBrowseCarouselStrategy extends CarouselStrategy {
     private int keylineCount = 0;
     private static final int[] SMALL_COUNTS = {1};
@@ -17,7 +17,7 @@ public final class MultiBrowseCarouselStrategy extends CarouselStrategy {
         if (carousel.isHorizontal()) {
             containerHeight = carousel.getContainerWidth();
         }
-        RecyclerView.LayoutParams layoutParams = (RecyclerView.LayoutParams) view.getLayoutParams();
+        RecyclerView.LayoutParams layoutParams = view.getLayoutParams();
         float f = ((ViewGroup.MarginLayoutParams) layoutParams).topMargin + ((ViewGroup.MarginLayoutParams) layoutParams).bottomMargin;
         float measuredHeight = view.getMeasuredHeight();
         if (carousel.isHorizontal()) {

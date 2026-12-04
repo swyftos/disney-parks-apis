@@ -1,6 +1,6 @@
 package androidx.test.espresso.action;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public enum Press implements PrecisionDescriber {
     PINPOINT { // from class: androidx.test.espresso.action.Press.1
         @Override // androidx.test.espresso.action.PrecisionDescriber

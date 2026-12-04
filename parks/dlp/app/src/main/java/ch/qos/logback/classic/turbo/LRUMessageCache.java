@@ -3,7 +3,7 @@ package ch.qos.logback.classic.turbo;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class LRUMessageCache extends LinkedHashMap {
     private static final long serialVersionUID = 1;
     final int cacheSize;

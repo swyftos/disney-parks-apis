@@ -3,7 +3,7 @@ package com.bumptech.glide.load;
 import androidx.annotation.Nullable;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class HttpException extends IOException {
     public static final int UNKNOWN = -1;
     private static final long serialVersionUID = 1;

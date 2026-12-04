@@ -10,9 +10,10 @@ import androidx.core.content.ContextCompat;
 import com.google.firebase.DataCollectionDefaultChange;
 import com.google.firebase.events.Event;
 import com.google.firebase.events.Publisher;
+import com.google.mlkit.vision.barcode.common.Barcode;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class DataCollectionConfigStorage {
 
     @VisibleForTesting
@@ -51,7 +52,7 @@ public class DataCollectionConfigStorage {
         }
         try {
             PackageManager packageManager = this.applicationContext.getPackageManager();
-            if (packageManager != null && (applicationInfo = packageManager.getApplicationInfo(this.applicationContext.getPackageName(), 128)) != null && (bundle = applicationInfo.metaData) != null && bundle.containsKey(DATA_COLLECTION_DEFAULT_ENABLED)) {
+            if (packageManager != null && (applicationInfo = packageManager.getApplicationInfo(this.applicationContext.getPackageName(), Barcode.FORMAT_ITF)) != null && (bundle = applicationInfo.metaData) != null && bundle.containsKey(DATA_COLLECTION_DEFAULT_ENABLED)) {
                 return applicationInfo.metaData.getBoolean(DATA_COLLECTION_DEFAULT_ENABLED);
             }
         } catch (PackageManager.NameNotFoundException unused) {

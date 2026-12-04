@@ -13,7 +13,7 @@ import com.google.android.gms.common.api.Result;
 import com.google.android.gms.common.api.Status;
 import com.google.android.gms.common.internal.Preconditions;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @KeepForSdk
 public class BaseImplementation {
 
@@ -44,7 +44,7 @@ public class BaseImplementation {
         }
 
         @KeepForSdk
-        protected abstract void doExecute(@NonNull A a2) throws RemoteException;
+        protected abstract void doExecute(@NonNull A a) throws RemoteException;
 
         @Nullable
         @KeepForSdk
@@ -63,9 +63,9 @@ public class BaseImplementation {
         }
 
         @KeepForSdk
-        public final void run(@NonNull A a2) throws DeadObjectException {
+        public final void run(@NonNull A a) throws DeadObjectException {
             try {
-                doExecute(a2);
+                doExecute(a);
             } catch (DeadObjectException e) {
                 setFailedResult(e);
                 throw e;

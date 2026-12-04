@@ -5,10 +5,10 @@ import android.content.Context;
 import android.text.format.Formatter;
 import android.util.DisplayMetrics;
 import android.util.Log;
+import com.amazonaws.services.s3.internal.Constants;
 import com.bumptech.glide.util.Preconditions;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class MemorySizeCalculator {
     private final int arrayPoolSize;
     private final int bitmapPoolSize;
@@ -80,7 +80,7 @@ public final class MemorySizeCalculator {
     }
 
     private static int getMaxSize(ActivityManager activityManager, float f, float f2) {
-        float memoryClass = activityManager.getMemoryClass() * 1048576;
+        float memoryClass = activityManager.getMemoryClass() * Constants.MB;
         if (isLowMemoryDevice(activityManager)) {
             f = f2;
         }
@@ -112,30 +112,30 @@ public final class MemorySizeCalculator {
             this.activityManager = (ActivityManager) context.getSystemService("activity");
             this.screenDimensions = new DisplayMetricsScreenDimensions(context.getResources().getDisplayMetrics());
             if (MemorySizeCalculator.isLowMemoryDevice(this.activityManager)) {
-                this.bitmapPoolScreens = BitmapDescriptorFactory.HUE_RED;
+                this.bitmapPoolScreens = 0.0f;
             }
         }
 
         public Builder setMemoryCacheScreens(float f) {
-            Preconditions.checkArgument(f >= BitmapDescriptorFactory.HUE_RED, "Memory cache screens must be greater than or equal to 0");
+            Preconditions.checkArgument(f >= 0.0f, "Memory cache screens must be greater than or equal to 0");
             this.memoryCacheScreens = f;
             return this;
         }
 
         public Builder setBitmapPoolScreens(float f) {
-            Preconditions.checkArgument(f >= BitmapDescriptorFactory.HUE_RED, "Bitmap pool screens must be greater than or equal to 0");
+            Preconditions.checkArgument(f >= 0.0f, "Bitmap pool screens must be greater than or equal to 0");
             this.bitmapPoolScreens = f;
             return this;
         }
 
         public Builder setMaxSizeMultiplier(float f) {
-            Preconditions.checkArgument(f >= BitmapDescriptorFactory.HUE_RED && f <= 1.0f, "Size multiplier must be between 0 and 1");
+            Preconditions.checkArgument(f >= 0.0f && f <= 1.0f, "Size multiplier must be between 0 and 1");
             this.maxSizeMultiplier = f;
             return this;
         }
 
         public Builder setLowMemoryMaxSizeMultiplier(float f) {
-            Preconditions.checkArgument(f >= BitmapDescriptorFactory.HUE_RED && f <= 1.0f, "Low memory max size multiplier must be between 0 and 1");
+            Preconditions.checkArgument(f >= 0.0f && f <= 1.0f, "Low memory max size multiplier must be between 0 and 1");
             this.lowMemoryMaxSizeMultiplier = f;
             return this;
         }

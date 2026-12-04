@@ -8,7 +8,7 @@ import com.google.errorprone.annotations.DoNotMock;
 import com.google.errorprone.annotations.RestrictedInheritance;
 import com.google.errorprone.annotations.ResultIgnorabilityUnspecified;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @DoNotMock("Use canonical fakes instead. go/cheezhead-testing-methodology")
 @KeepForSdk
 @RestrictedInheritance(allowedOnPath = ".*java.*/com/google/android/gms.*", explanation = "Use canonical fakes instead.", link = "go/gmscore-restrictedinheritance")

@@ -1,6 +1,5 @@
 package org.bouncycastle.mime.smime;
 
-import com.facebook.imagepipeline.common.RotationOptions;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
@@ -13,7 +12,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeSet;
-import org.apache.commons.p168io.IOUtils;
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
+import org.apache.commons.io.IOUtils;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.asn1.x509.AlgorithmIdentifier;
 import org.bouncycastle.cert.X509CertificateHolder;
@@ -27,7 +27,7 @@ import org.bouncycastle.mime.encoding.Base64OutputStream;
 import org.bouncycastle.util.Store;
 import org.bouncycastle.util.Strings;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class SMIMESignedWriter extends MimeWriter {
     public static final Map RFC3851_MICALGS;
     public static final Map RFC5751_MICALGS;
@@ -81,7 +81,7 @@ public class SMIMESignedWriter extends MimeWriter {
                 if (i == 0) {
                     stringBuffer.append(treeSet.size() != 1 ? "; micalg=\"" : "; micalg=");
                 } else {
-                    stringBuffer.append(',');
+                    stringBuffer.append(AbstractJsonLexerKt.COMMA);
                 }
                 stringBuffer.append(str2);
                 i++;
@@ -93,7 +93,7 @@ public class SMIMESignedWriter extends MimeWriter {
         }
 
         private String generateBoundary() {
-            return "==" + new BigInteger(RotationOptions.ROTATE_180, new SecureRandom()).setBit(179).toString(16) + "=";
+            return "==" + new BigInteger(180, new SecureRandom()).setBit(179).toString(16) + "=";
         }
 
         public Builder addCertificate(X509CertificateHolder x509CertificateHolder) throws CMSException {

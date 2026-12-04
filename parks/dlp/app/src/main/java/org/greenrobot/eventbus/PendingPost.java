@@ -3,7 +3,7 @@ package org.greenrobot.eventbus;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class PendingPost {
     private static final List pendingPostPool = new ArrayList();
     Object event;

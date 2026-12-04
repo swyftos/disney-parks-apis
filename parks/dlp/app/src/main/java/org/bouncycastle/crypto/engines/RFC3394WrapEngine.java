@@ -10,13 +10,11 @@ import org.bouncycastle.crypto.params.ParametersWithIV;
 import org.bouncycastle.crypto.params.ParametersWithRandom;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class RFC3394WrapEngine implements Wrapper {
     private BlockCipher engine;
     private boolean forWrapping;
-
-    /* JADX INFO: renamed from: iv */
-    private byte[] f4386iv;
+    private byte[] iv;
     private KeyParameter param;
     private boolean wrapCipherMode;
 
@@ -25,7 +23,7 @@ public class RFC3394WrapEngine implements Wrapper {
     }
 
     public RFC3394WrapEngine(BlockCipher blockCipher, boolean z) {
-        this.f4386iv = new byte[]{-90, -90, -90, -90, -90, -90, -90, -90};
+        this.iv = new byte[]{-90, -90, -90, -90, -90, -90, -90, -90};
         this.engine = blockCipher;
         this.wrapCipherMode = !z;
     }
@@ -47,9 +45,9 @@ public class RFC3394WrapEngine implements Wrapper {
         }
         if (cipherParameters instanceof ParametersWithIV) {
             ParametersWithIV parametersWithIV = (ParametersWithIV) cipherParameters;
-            this.f4386iv = parametersWithIV.getIV();
+            this.iv = parametersWithIV.getIV();
             this.param = (KeyParameter) parametersWithIV.getParameters();
-            if (this.f4386iv.length != 8) {
+            if (this.iv.length != 8) {
                 throw new IllegalArgumentException("IV not equal to 8");
             }
         }
@@ -64,24 +62,24 @@ public class RFC3394WrapEngine implements Wrapper {
         if (i3 * 8 != i2) {
             throw new InvalidCipherTextException("unwrap data must be a multiple of 8 bytes");
         }
-        byte[] bArr2 = this.f4386iv;
+        byte[] bArr2 = this.iv;
         byte[] bArr3 = new byte[i2 - bArr2.length];
         byte[] bArr4 = new byte[bArr2.length];
         byte[] bArr5 = new byte[bArr2.length + 8];
         System.arraycopy(bArr, i, bArr4, 0, bArr2.length);
-        byte[] bArr6 = this.f4386iv;
+        byte[] bArr6 = this.iv;
         System.arraycopy(bArr, i + bArr6.length, bArr3, 0, i2 - bArr6.length);
         this.engine.init(!this.wrapCipherMode, this.param);
         int i4 = i3 - 1;
         for (int i5 = 5; i5 >= 0; i5--) {
             for (int i6 = i4; i6 >= 1; i6--) {
-                System.arraycopy(bArr4, 0, bArr5, 0, this.f4386iv.length);
+                System.arraycopy(bArr4, 0, bArr5, 0, this.iv.length);
                 int i7 = (i6 - 1) * 8;
-                System.arraycopy(bArr3, i7, bArr5, this.f4386iv.length, 8);
+                System.arraycopy(bArr3, i7, bArr5, this.iv.length, 8);
                 int i8 = (i4 * i5) + i6;
                 int i9 = 1;
                 while (i8 != 0) {
-                    int length = this.f4386iv.length - i9;
+                    int length = this.iv.length - i9;
                     bArr5[length] = (byte) (((byte) i8) ^ bArr5[length]);
                     i8 >>>= 8;
                     i9++;
@@ -91,7 +89,7 @@ public class RFC3394WrapEngine implements Wrapper {
                 System.arraycopy(bArr5, 8, bArr3, i7, 8);
             }
         }
-        if (Arrays.constantTimeAreEqual(bArr4, this.f4386iv)) {
+        if (Arrays.constantTimeAreEqual(bArr4, this.iv)) {
             return bArr3;
         }
         throw new InvalidCipherTextException("checksum failed");
@@ -106,22 +104,22 @@ public class RFC3394WrapEngine implements Wrapper {
         if (i3 * 8 != i2) {
             throw new DataLengthException("wrap data must be a multiple of 8 bytes");
         }
-        byte[] bArr2 = this.f4386iv;
+        byte[] bArr2 = this.iv;
         byte[] bArr3 = new byte[bArr2.length + i2];
         byte[] bArr4 = new byte[bArr2.length + 8];
         System.arraycopy(bArr2, 0, bArr3, 0, bArr2.length);
-        System.arraycopy(bArr, i, bArr3, this.f4386iv.length, i2);
+        System.arraycopy(bArr, i, bArr3, this.iv.length, i2);
         this.engine.init(this.wrapCipherMode, this.param);
         for (int i4 = 0; i4 != 6; i4++) {
             for (int i5 = 1; i5 <= i3; i5++) {
-                System.arraycopy(bArr3, 0, bArr4, 0, this.f4386iv.length);
+                System.arraycopy(bArr3, 0, bArr4, 0, this.iv.length);
                 int i6 = i5 * 8;
-                System.arraycopy(bArr3, i6, bArr4, this.f4386iv.length, 8);
+                System.arraycopy(bArr3, i6, bArr4, this.iv.length, 8);
                 this.engine.processBlock(bArr4, 0, bArr4, 0);
                 int i7 = (i3 * i4) + i5;
                 int i8 = 1;
                 while (i7 != 0) {
-                    int length = this.f4386iv.length - i8;
+                    int length = this.iv.length - i8;
                     bArr4[length] = (byte) (((byte) i7) ^ bArr4[length]);
                     i7 >>>= 8;
                     i8++;

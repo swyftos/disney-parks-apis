@@ -38,12 +38,12 @@ import org.bouncycastle.asn1.DEROctetString;
 import org.bouncycastle.asn1.cryptlib.CryptlibObjectIdentifiers;
 import org.bouncycastle.asn1.edec.EdECObjectIdentifiers;
 import org.bouncycastle.asn1.gnu.GNUObjectIdentifiers;
-import org.bouncycastle.asn1.p172x9.ECNamedCurveTable;
-import org.bouncycastle.asn1.p172x9.X9ECParameters;
-import org.bouncycastle.asn1.p172x9.X9ECPoint;
 import org.bouncycastle.asn1.pkcs.PrivateKeyInfo;
 import org.bouncycastle.asn1.x509.AlgorithmIdentifier;
 import org.bouncycastle.asn1.x509.SubjectPublicKeyInfo;
+import org.bouncycastle.asn1.x9.ECNamedCurveTable;
+import org.bouncycastle.asn1.x9.X9ECParameters;
+import org.bouncycastle.asn1.x9.X9ECPoint;
 import org.bouncycastle.bcpg.BCPGKey;
 import org.bouncycastle.bcpg.DSAPublicBCPGKey;
 import org.bouncycastle.bcpg.DSASecretBCPGKey;
@@ -58,10 +58,11 @@ import org.bouncycastle.bcpg.ElGamalSecretBCPGKey;
 import org.bouncycastle.bcpg.PublicKeyPacket;
 import org.bouncycastle.bcpg.RSAPublicBCPGKey;
 import org.bouncycastle.bcpg.RSASecretBCPGKey;
+import org.bouncycastle.bcpg.sig.RevocationKeyTags;
 import org.bouncycastle.jcajce.util.DefaultJcaJceHelper;
 import org.bouncycastle.jcajce.util.NamedJcaJceHelper;
 import org.bouncycastle.jcajce.util.ProviderJcaJceHelper;
-import org.bouncycastle.math.p183ec.ECPoint;
+import org.bouncycastle.math.ec.ECPoint;
 import org.bouncycastle.openpgp.PGPAlgorithmParameters;
 import org.bouncycastle.openpgp.PGPException;
 import org.bouncycastle.openpgp.PGPKdfParameters;
@@ -71,7 +72,7 @@ import org.bouncycastle.openpgp.operator.KeyFingerPrintCalculator;
 import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.BigIntegers;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class JcaPGPKeyConverter {
     private static final PGPKdfParameters DEFAULT_KDF_PARAMETERS = new PGPKdfParameters(8, 7);
     private OperatorHelper helper = new OperatorHelper(new DefaultJcaJceHelper());
@@ -154,7 +155,7 @@ public class JcaPGPKeyConverter {
         if (publicKey.getAlgorithm().regionMatches(true, 0, "ED2", 0, 3)) {
             SubjectPublicKeyInfo subjectPublicKeyInfo2 = SubjectPublicKeyInfo.getInstance(publicKey.getEncoded());
             byte[] bArr = new byte[33];
-            bArr[0] = 64;
+            bArr[0] = RevocationKeyTags.CLASS_SENSITIVE;
             System.arraycopy(subjectPublicKeyInfo2.getPublicKeyData().getBytes(), 0, bArr, 1, 32);
             return new EdDSAPublicBCPGKey(GNUObjectIdentifiers.Ed25519, new BigInteger(1, bArr));
         }
@@ -163,7 +164,7 @@ public class JcaPGPKeyConverter {
         }
         SubjectPublicKeyInfo subjectPublicKeyInfo3 = SubjectPublicKeyInfo.getInstance(publicKey.getEncoded());
         byte[] bArr2 = new byte[33];
-        bArr2[0] = 64;
+        bArr2[0] = RevocationKeyTags.CLASS_SENSITIVE;
         System.arraycopy(subjectPublicKeyInfo3.getPublicKeyData().getBytes(), 0, bArr2, 1, 32);
         PGPKdfParameters pGPKdfParametersImplGetKdfParameters2 = implGetKdfParameters(pGPAlgorithmParameters);
         return new ECDHPublicBCPGKey(CryptlibObjectIdentifiers.curvey25519, new BigInteger(1, bArr2), pGPKdfParametersImplGetKdfParameters2.getHashAlgorithm(), pGPKdfParametersImplGetKdfParameters2.getSymmetricWrapAlgorithm());

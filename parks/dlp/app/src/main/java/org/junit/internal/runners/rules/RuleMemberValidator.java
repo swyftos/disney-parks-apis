@@ -11,7 +11,7 @@ import org.junit.rules.TestRule;
 import org.junit.runners.model.FrameworkMember;
 import org.junit.runners.model.TestClass;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class RuleMemberValidator {
     public static final RuleMemberValidator CLASS_RULE_METHOD_VALIDATOR;
     public static final RuleMemberValidator CLASS_RULE_VALIDATOR;

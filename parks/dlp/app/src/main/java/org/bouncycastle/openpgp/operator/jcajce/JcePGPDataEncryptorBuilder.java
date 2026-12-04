@@ -7,7 +7,7 @@ import java.security.Provider;
 import java.security.SecureRandom;
 import javax.crypto.Cipher;
 import javax.crypto.spec.IvParameterSpec;
-import org.bouncycastle.jcajce.p179io.CipherOutputStream;
+import org.bouncycastle.jcajce.io.CipherOutputStream;
 import org.bouncycastle.jcajce.util.DefaultJcaJceHelper;
 import org.bouncycastle.jcajce.util.NamedJcaJceHelper;
 import org.bouncycastle.jcajce.util.ProviderJcaJceHelper;
@@ -16,7 +16,7 @@ import org.bouncycastle.openpgp.operator.PGPDataEncryptor;
 import org.bouncycastle.openpgp.operator.PGPDataEncryptorBuilder;
 import org.bouncycastle.openpgp.operator.PGPDigestCalculator;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class JcePGPDataEncryptorBuilder implements PGPDataEncryptorBuilder {
     private int encAlgorithm;
     private OperatorHelper helper = new OperatorHelper(new DefaultJcaJceHelper());
@@ -24,13 +24,11 @@ public class JcePGPDataEncryptorBuilder implements PGPDataEncryptorBuilder {
     private boolean withIntegrityPacket;
 
     private class MyPGPDataEncryptor implements PGPDataEncryptor {
-
-        /* JADX INFO: renamed from: c */
-        private final Cipher f4803c;
+        private final Cipher c;
 
         MyPGPDataEncryptor(byte[] bArr) throws PGPException {
             Cipher cipherCreateStreamCipher = JcePGPDataEncryptorBuilder.this.helper.createStreamCipher(JcePGPDataEncryptorBuilder.this.encAlgorithm, JcePGPDataEncryptorBuilder.this.withIntegrityPacket);
-            this.f4803c = cipherCreateStreamCipher;
+            this.c = cipherCreateStreamCipher;
             try {
                 if (!JcePGPDataEncryptorBuilder.this.withIntegrityPacket) {
                     cipherCreateStreamCipher.init(1, JcaJcePGPUtil.makeSymmetricKey(JcePGPDataEncryptorBuilder.this.encAlgorithm, bArr));
@@ -46,7 +44,7 @@ public class JcePGPDataEncryptorBuilder implements PGPDataEncryptorBuilder {
 
         @Override // org.bouncycastle.openpgp.operator.PGPDataEncryptor
         public int getBlockSize() {
-            return this.f4803c.getBlockSize();
+            return this.c.getBlockSize();
         }
 
         @Override // org.bouncycastle.openpgp.operator.PGPDataEncryptor
@@ -59,7 +57,7 @@ public class JcePGPDataEncryptorBuilder implements PGPDataEncryptorBuilder {
 
         @Override // org.bouncycastle.openpgp.operator.PGPDataEncryptor
         public OutputStream getOutputStream(OutputStream outputStream) {
-            return new CipherOutputStream(outputStream, this.f4803c);
+            return new CipherOutputStream(outputStream, this.c);
         }
     }
 

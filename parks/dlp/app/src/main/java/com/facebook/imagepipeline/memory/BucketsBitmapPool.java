@@ -8,7 +8,7 @@ import com.facebook.infer.annotation.Nullsafe;
 import javax.annotation.Nullable;
 import javax.annotation.concurrent.ThreadSafe;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @ThreadSafe
 @TargetApi(21)
 @Nullsafe(Nullsafe.Mode.LOCAL)
@@ -31,8 +31,7 @@ public class BucketsBitmapPool extends BasePool<Bitmap> implements BitmapPool {
     /* JADX INFO: Access modifiers changed from: protected */
     /* JADX WARN: Can't rename method to resolve collision */
     @Override // com.facebook.imagepipeline.memory.BasePool
-    /* JADX INFO: renamed from: alloc */
-    public Bitmap alloc2(int i) {
+    public Bitmap alloc(int i) {
         return Bitmap.createBitmap(1, (int) Math.ceil(((double) i) / 2.0d), Bitmap.Config.RGB_565);
     }
 

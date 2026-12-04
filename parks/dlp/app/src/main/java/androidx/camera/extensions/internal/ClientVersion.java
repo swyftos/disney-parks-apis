@@ -3,7 +3,7 @@ package androidx.camera.extensions.internal;
 import androidx.annotation.NonNull;
 import androidx.annotation.VisibleForTesting;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class ClientVersion {
     private static ClientVersion sCurrent = new ClientVersion("1.4.0");
     private final Version mVersion;

@@ -5,7 +5,7 @@ import androidx.annotation.NonNull;
 import androidx.camera.core.internal.utils.SizeUtil;
 import com.google.auto.value.AutoValue;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @AutoValue
 public abstract class SurfaceConfig {
     public static final long DEFAULT_STREAM_USE_CASE_VALUE = 0;

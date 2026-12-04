@@ -12,21 +12,19 @@ import org.bouncycastle.asn1.DEROctetString;
 import org.bouncycastle.asn1.DERSequence;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class GOST28147Parameters extends ASN1Object {
-
-    /* JADX INFO: renamed from: iv */
-    private ASN1OctetString f4013iv;
+    private ASN1OctetString iv;
     private ASN1ObjectIdentifier paramSet;
 
     private GOST28147Parameters(ASN1Sequence aSN1Sequence) {
         Enumeration objects = aSN1Sequence.getObjects();
-        this.f4013iv = (ASN1OctetString) objects.nextElement();
+        this.iv = (ASN1OctetString) objects.nextElement();
         this.paramSet = (ASN1ObjectIdentifier) objects.nextElement();
     }
 
     public GOST28147Parameters(byte[] bArr, ASN1ObjectIdentifier aSN1ObjectIdentifier) {
-        this.f4013iv = new DEROctetString(bArr);
+        this.iv = new DEROctetString(bArr);
         this.paramSet = aSN1ObjectIdentifier;
     }
 
@@ -49,13 +47,13 @@ public class GOST28147Parameters extends ASN1Object {
     }
 
     public byte[] getIV() {
-        return Arrays.clone(this.f4013iv.getOctets());
+        return Arrays.clone(this.iv.getOctets());
     }
 
     @Override // org.bouncycastle.asn1.ASN1Object, org.bouncycastle.asn1.ASN1Encodable
     public ASN1Primitive toASN1Primitive() {
         ASN1EncodableVector aSN1EncodableVector = new ASN1EncodableVector(2);
-        aSN1EncodableVector.add(this.f4013iv);
+        aSN1EncodableVector.add(this.iv);
         aSN1EncodableVector.add(this.paramSet);
         return new DERSequence(aSN1EncodableVector);
     }

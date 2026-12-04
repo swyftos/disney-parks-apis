@@ -18,7 +18,7 @@ import java.nio.channels.Channels;
 import java.nio.channels.FileChannel;
 import java.nio.channels.WritableByteChannel;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class InstrumentationCoverageReporter {
     private static final String TAG = "InstrumentationCoverageReporter";
     private final Instrumentation instrumentation;
@@ -149,25 +149,25 @@ public class InstrumentationCoverageReporter {
             try {
                 try {
                     cls = Class.forName("com.vladium.emma.rt.RT", true, this.instrumentation.getTargetContext().getClassLoader());
-                } catch (IllegalAccessException | IllegalArgumentException | NoSuchMethodException | SecurityException | InvocationTargetException e) {
-                    reportEmmaError(printStream, e);
-                    return false;
+                } catch (ClassNotFoundException unused) {
+                    cls = Class.forName("com.vladium.emma.rt.RT", true, this.instrumentation.getContext().getClassLoader());
+                    Log.w(TAG, "Generating coverage for alternate test context.");
+                    printStream.format("\nWarning: %s", "Generating coverage for alternate test context.");
                 }
-            } catch (ClassNotFoundException e2) {
-                reportEmmaError(printStream, "Is Emma/JaCoCo jar on classpath?", e2);
+                Class<?> cls2 = file.getClass();
+                Class cls3 = Boolean.TYPE;
+                Method method = cls.getMethod("dumpCoverageData", cls2, cls3, cls3);
+                Boolean bool = Boolean.FALSE;
+                method.invoke(null, file, bool, bool);
+                return true;
+            } catch (ClassNotFoundException e) {
+                reportEmmaError(printStream, "Is Emma/JaCoCo jar on classpath?", e);
                 return false;
             }
-        } catch (ClassNotFoundException unused) {
-            cls = Class.forName("com.vladium.emma.rt.RT", true, this.instrumentation.getContext().getClassLoader());
-            Log.w(TAG, "Generating coverage for alternate test context.");
-            printStream.format("\nWarning: %s", "Generating coverage for alternate test context.");
+        } catch (IllegalAccessException | IllegalArgumentException | NoSuchMethodException | SecurityException | InvocationTargetException e2) {
+            reportEmmaError(printStream, e2);
+            return false;
         }
-        Class<?> cls2 = file.getClass();
-        Class cls3 = Boolean.TYPE;
-        Method method = cls.getMethod("dumpCoverageData", cls2, cls3, cls3);
-        Boolean bool = Boolean.FALSE;
-        method.invoke(null, file, bool, bool);
-        return true;
     }
 
     private void reportEmmaError(PrintStream printStream, Exception exc) {

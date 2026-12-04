@@ -1,6 +1,6 @@
 package androidx.media3.extractor.text.webvtt;
 
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.text.Cue;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.Consumer;
@@ -12,7 +12,7 @@ import androidx.media3.extractor.text.SubtitleParser;
 import java.util.ArrayList;
 import java.util.Collections;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class Mp4WebvttParser implements SubtitleParser {
     public static final int CUE_REPLACEMENT_BEHAVIOR = 2;
@@ -37,7 +37,7 @@ public final class Mp4WebvttParser implements SubtitleParser {
                 this.parsableByteArray.skipBytes(i3 - 8);
             }
         }
-        consumer.accept(new CuesWithTiming(arrayList, C0740C.TIME_UNSET, C0740C.TIME_UNSET));
+        consumer.accept(new CuesWithTiming(arrayList, C.TIME_UNSET, C.TIME_UNSET));
     }
 
     private static Cue parseVttCueBox(ParsableByteArray parsableByteArray, int i) {

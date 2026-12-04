@@ -2,7 +2,7 @@ package com.google.android.material.transition.platform;
 
 import android.graphics.RectF;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class FitModeEvaluators {
     private static final FitModeEvaluator WIDTH = new FitModeEvaluator() { // from class: com.google.android.material.transition.platform.FitModeEvaluators.1
         @Override // com.google.android.material.transition.platform.FitModeEvaluator

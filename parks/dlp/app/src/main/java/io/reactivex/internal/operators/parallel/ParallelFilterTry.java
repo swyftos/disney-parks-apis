@@ -13,7 +13,7 @@ import io.reactivex.plugins.RxJavaPlugins;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class ParallelFilterTry<T> extends ParallelFlowable<T> {
     final BiFunction errorHandler;
     final Predicate predicate;
@@ -109,7 +109,7 @@ public final class ParallelFilterTry<T> extends ParallelFlowable<T> {
                         Exceptions.throwIfFatal(th);
                         try {
                             j++;
-                            i = C69401.$SwitchMap$io$reactivex$parallel$ParallelFailureHandling[((ParallelFailureHandling) ObjectHelper.requireNonNull(this.errorHandler.apply(Long.valueOf(j), th), "The errorHandler returned a null item")).ordinal()];
+                            i = AnonymousClass1.$SwitchMap$io$reactivex$parallel$ParallelFailureHandling[((ParallelFailureHandling) ObjectHelper.requireNonNull(this.errorHandler.apply(Long.valueOf(j), th), "The errorHandler returned a null item")).ordinal()];
                         } catch (Throwable th2) {
                             Exceptions.throwIfFatal(th2);
                             cancel();
@@ -152,8 +152,8 @@ public final class ParallelFilterTry<T> extends ParallelFlowable<T> {
         }
     }
 
-    /* JADX INFO: renamed from: io.reactivex.internal.operators.parallel.ParallelFilterTry$1 */
-    static /* synthetic */ class C69401 {
+    /* JADX INFO: renamed from: io.reactivex.internal.operators.parallel.ParallelFilterTry$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$io$reactivex$parallel$ParallelFailureHandling;
 
         static {
@@ -202,7 +202,7 @@ public final class ParallelFilterTry<T> extends ParallelFlowable<T> {
                         Exceptions.throwIfFatal(th);
                         try {
                             j++;
-                            i = C69401.$SwitchMap$io$reactivex$parallel$ParallelFailureHandling[((ParallelFailureHandling) ObjectHelper.requireNonNull(this.errorHandler.apply(Long.valueOf(j), th), "The errorHandler returned a null item")).ordinal()];
+                            i = AnonymousClass1.$SwitchMap$io$reactivex$parallel$ParallelFailureHandling[((ParallelFailureHandling) ObjectHelper.requireNonNull(this.errorHandler.apply(Long.valueOf(j), th), "The errorHandler returned a null item")).ordinal()];
                         } catch (Throwable th2) {
                             Exceptions.throwIfFatal(th2);
                             cancel();

@@ -6,7 +6,6 @@ import androidx.media3.datasource.DataSource;
 import androidx.media3.datasource.DataSourceInputStream;
 import androidx.media3.datasource.DataSpec;
 import androidx.media3.datasource.TransferListener;
-import com.amazonaws.services.p017s3.internal.crypto.JceEncryptionConstants;
 import java.io.IOException;
 import java.security.InvalidAlgorithmParameterException;
 import java.security.InvalidKeyException;
@@ -18,7 +17,7 @@ import javax.crypto.NoSuchPaddingException;
 import javax.crypto.spec.IvParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class Aes128DataSource implements DataSource {
     private CipherInputStream cipherInputStream;
     private final byte[] encryptionIv;
@@ -42,7 +41,7 @@ class Aes128DataSource implements DataSource {
         try {
             Cipher cipherInstance = getCipherInstance();
             try {
-                cipherInstance.init(2, new SecretKeySpec(this.encryptionKey, JceEncryptionConstants.SYMMETRIC_KEY_ALGORITHM), new IvParameterSpec(this.encryptionIv));
+                cipherInstance.init(2, new SecretKeySpec(this.encryptionKey, "AES"), new IvParameterSpec(this.encryptionIv));
                 DataSourceInputStream dataSourceInputStream = new DataSourceInputStream(this.upstream, dataSpec);
                 this.cipherInputStream = new CipherInputStream(dataSourceInputStream, cipherInstance);
                 dataSourceInputStream.open();

@@ -1,8 +1,5 @@
 package retrofit2;
 
-import ch.qos.logback.classic.spi.CallerData;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
-import java.io.IOException;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Array;
 import java.lang.reflect.GenericArrayType;
@@ -15,11 +12,10 @@ import java.lang.reflect.WildcardType;
 import java.util.Arrays;
 import java.util.NoSuchElementException;
 import java.util.Objects;
-import okhttp3.HttpUrl;
 import okhttp3.ResponseBody;
 import okio.Buffer;
 
-/* JADX INFO: loaded from: classes7.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 abstract class Utils {
     static final Type[] EMPTY_TYPE_ARRAY = new Type[0];
 
@@ -28,7 +24,7 @@ abstract class Utils {
     }
 
     static RuntimeException methodError(Method method, Throwable th, String str, Object... objArr) {
-        return new IllegalArgumentException(String.format(str, objArr) + "\n    for method " + method.getDeclaringClass().getSimpleName() + InstructionFileId.DOT + method.getName(), th);
+        return new IllegalArgumentException(String.format(str, objArr) + "\n    for method " + method.getDeclaringClass().getSimpleName() + "." + method.getName(), th);
     }
 
     static RuntimeException parameterError(Method method, Throwable th, int i, String str, Object... objArr) {
@@ -264,7 +260,7 @@ abstract class Utils {
         return false;
     }
 
-    static ResponseBody buffer(ResponseBody responseBody) throws IOException {
+    static ResponseBody buffer(ResponseBody responseBody) {
         Buffer buffer = new Buffer();
         responseBody.source().readAll(buffer);
         return ResponseBody.create(responseBody.contentType(), responseBody.contentLength(), buffer);
@@ -389,7 +385,7 @@ abstract class Utils {
         }
 
         public String toString() {
-            return Utils.typeToString(this.componentType) + HttpUrl.PATH_SEGMENT_ENCODE_SET_URI;
+            return Utils.typeToString(this.componentType) + "[]";
         }
     }
 
@@ -445,7 +441,7 @@ abstract class Utils {
                 return "? super " + Utils.typeToString(this.lowerBound);
             }
             if (this.upperBound == Object.class) {
-                return CallerData.f188NA;
+                return "?";
             }
             return "? extends " + Utils.typeToString(this.upperBound);
         }

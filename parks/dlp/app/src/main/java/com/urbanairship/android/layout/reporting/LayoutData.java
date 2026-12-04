@@ -3,12 +3,11 @@ package com.urbanairship.android.layout.reporting;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
-import ch.qos.logback.core.CoreConstants;
 import com.urbanairship.json.JsonMap;
 import com.urbanairship.json.JsonSerializable;
 import com.urbanairship.json.JsonValue;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class LayoutData implements JsonSerializable {
     private static LayoutData EMPTY = new LayoutData(null, null, null);
@@ -54,10 +53,9 @@ public class LayoutData implements JsonSerializable {
     }
 
     public String toString() {
-        return "LayoutData{formInfo=" + this.formInfo + ", pagerData=" + this.pagerData + ", buttonIdentifier='" + this.buttonIdentifier + CoreConstants.SINGLE_QUOTE_CHAR + '}';
+        return "LayoutData{formInfo=" + this.formInfo + ", pagerData=" + this.pagerData + ", buttonIdentifier='" + this.buttonIdentifier + "'}";
     }
 
-    @Override // com.urbanairship.json.JsonSerializable
     @NonNull
     public JsonValue toJsonValue() {
         return JsonMap.newBuilder().putOpt("formInfo", this.formInfo).putOpt("pagerData", this.pagerData).putOpt("buttonIdentifier", this.buttonIdentifier).build().toJsonValue();

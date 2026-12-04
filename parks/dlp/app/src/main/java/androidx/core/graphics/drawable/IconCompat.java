@@ -30,8 +30,8 @@ import androidx.annotation.RestrictTo;
 import androidx.core.content.ContextCompat;
 import androidx.core.util.ObjectsCompat;
 import androidx.core.util.Preconditions;
+import androidx.core.view.ViewCompat;
 import androidx.versionedparcelable.CustomVersionedParcelable;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
@@ -40,9 +40,8 @@ import java.io.InputStream;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.nio.charset.Charset;
-import org.apache.commons.codec.CharEncoding;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class IconCompat extends CustomVersionedParcelable {
     static final PorterDuff.Mode DEFAULT_TINT_MODE = PorterDuff.Mode.SRC_IN;
     public static final int TYPE_ADAPTIVE_BITMAP = 5;
@@ -462,7 +461,6 @@ public class IconCompat extends CustomVersionedParcelable {
         return sb.toString();
     }
 
-    @Override // androidx.versionedparcelable.CustomVersionedParcelable
     public void onPreParceling(boolean z) {
         this.mTintModeStr = this.mTintMode.name();
         switch (this.mType) {
@@ -487,19 +485,18 @@ public class IconCompat extends CustomVersionedParcelable {
                 this.mParcelable = (Parcelable) this.mObj1;
                 return;
             case 2:
-                this.mData = ((String) this.mObj1).getBytes(Charset.forName(CharEncoding.UTF_16));
+                this.mData = ((String) this.mObj1).getBytes(Charset.forName("UTF-16"));
                 return;
             case 3:
                 this.mData = (byte[]) this.mObj1;
                 return;
             case 4:
             case 6:
-                this.mData = this.mObj1.toString().getBytes(Charset.forName(CharEncoding.UTF_16));
+                this.mData = this.mObj1.toString().getBytes(Charset.forName("UTF-16"));
                 return;
         }
     }
 
-    @Override // androidx.versionedparcelable.CustomVersionedParcelable
     public void onPostParceling() {
         this.mTintMode = PorterDuff.Mode.valueOf(this.mTintModeStr);
         switch (this.mType) {
@@ -529,7 +526,7 @@ public class IconCompat extends CustomVersionedParcelable {
             case 2:
             case 4:
             case 6:
-                String str = new String(this.mData, Charset.forName(CharEncoding.UTF_16));
+                String str = new String(this.mData, Charset.forName("UTF-16"));
                 this.mObj1 = str;
                 if (this.mType == 2 && this.mString1 == null) {
                     this.mString1 = str.split(":", -1)[0];
@@ -626,13 +623,13 @@ public class IconCompat extends CustomVersionedParcelable {
         if (z) {
             float f4 = 0.010416667f * f;
             paint.setColor(0);
-            paint.setShadowLayer(f4, BitmapDescriptorFactory.HUE_RED, f * 0.020833334f, 1023410176);
+            paint.setShadowLayer(f4, 0.0f, f * 0.020833334f, 1023410176);
             canvas.drawCircle(f2, f2, f3, paint);
-            paint.setShadowLayer(f4, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, 503316480);
+            paint.setShadowLayer(f4, 0.0f, 0.0f, 503316480);
             canvas.drawCircle(f2, f2, f3, paint);
             paint.clearShadowLayer();
         }
-        paint.setColor(-16777216);
+        paint.setColor(ViewCompat.MEASURED_STATE_MASK);
         Shader.TileMode tileMode = Shader.TileMode.CLAMP;
         BitmapShader bitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
         Matrix matrix = new Matrix();

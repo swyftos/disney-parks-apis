@@ -1,17 +1,20 @@
 package com.google.android.gms.internal.mlkit_vision_barcode_bundled;
 
-import androidx.slidingpanelayout.widget.SlidingPaneLayout$$ExternalSyntheticThrowCCEIfNotNull0;
+import androidx.slidingpanelayout.widget.SlidingPaneLayout$;
+import com.facebook.react.uimanager.drawable.InsetBoxShadowDrawableKt;
+import com.facebook.react.uimanager.drawable.OutsetBoxShadowDrawableKt;
+import com.fasterxml.jackson.core.sym.CharsToNameCanonicalizer;
+import com.fasterxml.jackson.dataformat.cbor.CBORConstants;
+import com.google.android.gms.maps.model.PinConfig;
 import java.io.IOException;
 import java.lang.reflect.Field;
 import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-import org.bouncycastle.asn1.eac.EACTags;
-import org.bouncycastle.bcpg.PacketTags;
 import sun.misc.Unsafe;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzfp implements zzge {
     private static final int[] zza = new int[0];
     private static final Unsafe zzb = zzgz.zzg();
@@ -312,7 +315,7 @@ final class zzfp implements zzge {
         int i32;
         char cCharAt13;
         if (!(zzfjVar instanceof zzfw)) {
-            SlidingPaneLayout$$ExternalSyntheticThrowCCEIfNotNull0.m377m(zzfjVar);
+            SlidingPaneLayout$.ExternalSyntheticThrowCCEIfNotNull0.m(zzfjVar);
             throw null;
         }
         zzfw zzfwVar = (zzfw) zzfjVar;
@@ -1483,7 +1486,7 @@ final class zzfp implements zzge {
                     z = false;
                     i2 = 1048575;
                     break;
-                case 27:
+                case CBORConstants.SUFFIX_UINT64_ELEMENTS /* 27 */:
                     ?? r9 = (List) unsafe.getObject(obj, j);
                     zzge zzgeVarZzv = zzv(i3);
                     int i18 = zzgg.$r8$clinit;
@@ -1513,7 +1516,7 @@ final class zzfp implements zzge {
                     z = false;
                     i2 = 1048575;
                     break;
-                case 28:
+                case OutsetBoxShadowDrawableKt.MIN_OUTSET_BOX_SHADOW_SDK_VERSION /* 28 */:
                     ?? r11 = (List) unsafe.getObject(obj, j);
                     int i19 = zzgg.$r8$clinit;
                     int size5 = r11.size();
@@ -1533,7 +1536,7 @@ final class zzfp implements zzge {
                     z = false;
                     i2 = 1048575;
                     break;
-                case 29:
+                case InsetBoxShadowDrawableKt.MIN_INSET_BOX_SHADOW_SDK_VERSION /* 29 */:
                     List list5 = (List) unsafe.getObject(obj, j);
                     int i20 = zzgg.$r8$clinit;
                     size = list5.size();
@@ -1571,7 +1574,7 @@ final class zzfp implements zzge {
                     z = false;
                     i2 = 1048575;
                     break;
-                case 31:
+                case CBORConstants.SUFFIX_INDEFINITE /* 31 */:
                     Zzh = zzgg.zzb(i6, (List) unsafe.getObject(obj, j), z);
                     i4 += Zzh;
                     i3 += 3;
@@ -1589,7 +1592,7 @@ final class zzfp implements zzge {
                     z = false;
                     i2 = 1048575;
                     break;
-                case 33:
+                case CharsToNameCanonicalizer.HASH_MULT /* 33 */:
                     List list7 = (List) unsafe.getObject(obj, j);
                     int i22 = zzgg.$r8$clinit;
                     size = list7.size();
@@ -1655,7 +1658,7 @@ final class zzfp implements zzge {
                     z = false;
                     i2 = 1048575;
                     break;
-                case 37:
+                case PinConfig.BITMAP_LENGTH_DP /* 37 */:
                     iZze = zzgg.zzg((List) unsafe.getObject(obj, j));
                     if (iZze > 0) {
                         iZzA8 = zzdn.zzA(i6 << 3);
@@ -1892,7 +1895,7 @@ final class zzfp implements zzge {
                     z = false;
                     i2 = 1048575;
                     break;
-                case EACTags.SEX /* 53 */:
+                case 53:
                     if (zzM(obj, i6, i3)) {
                         long jZzt = zzt(obj, j);
                         iZzA3 = zzdn.zzA(i6 << 3);
@@ -1906,7 +1909,7 @@ final class zzfp implements zzge {
                     z = false;
                     i2 = 1048575;
                     break;
-                case EACTags.CURRENCY_EXPONENT /* 54 */:
+                case 54:
                     if (zzM(obj, i6, i3)) {
                         long jZzt2 = zzt(obj, j);
                         iZzA3 = zzdn.zzA(i6 << 3);
@@ -1970,7 +1973,7 @@ final class zzfp implements zzge {
                     z = false;
                     i2 = 1048575;
                     break;
-                case EACTags.DYNAMIC_EXTERNAL_AUTHENTIFICATION /* 59 */:
+                case 59:
                     if (zzM(obj, i6, i3)) {
                         int i26 = i6 << 3;
                         Object object2 = unsafe.getObject(obj, j);
@@ -2019,7 +2022,7 @@ final class zzfp implements zzge {
                     z = false;
                     i2 = 1048575;
                     break;
-                case PacketTags.EXPERIMENTAL_3 /* 62 */:
+                case 62:
                     if (zzM(obj, i6, i3)) {
                         int iZzo = zzo(obj, j);
                         iZzA3 = zzdn.zzA(i6 << 3);
@@ -2059,7 +2062,7 @@ final class zzfp implements zzge {
                     z = false;
                     i2 = 1048575;
                     break;
-                case EACTags.ELEMENT_LIST /* 65 */:
+                case 65:
                     if (zzM(obj, i6, i3)) {
                         iZzA = zzdn.zzA(i6 << 3);
                         Zzh = iZzA + 8;
@@ -2071,7 +2074,7 @@ final class zzfp implements zzge {
                     z = false;
                     i2 = 1048575;
                     break;
-                case EACTags.ADDRESS /* 66 */:
+                case 66:
                     if (zzM(obj, i6, i3)) {
                         int iZzo2 = zzo(obj, j);
                         iZzA3 = zzdn.zzA(i6 << 3);
@@ -2269,17 +2272,17 @@ final class zzfp implements zzge {
                 case 24:
                 case 25:
                 case 26:
-                case 27:
-                case 28:
-                case 29:
+                case CBORConstants.SUFFIX_UINT64_ELEMENTS /* 27 */:
+                case OutsetBoxShadowDrawableKt.MIN_OUTSET_BOX_SHADOW_SDK_VERSION /* 28 */:
+                case InsetBoxShadowDrawableKt.MIN_INSET_BOX_SHADOW_SDK_VERSION /* 29 */:
                 case 30:
-                case 31:
+                case CBORConstants.SUFFIX_INDEFINITE /* 31 */:
                 case 32:
-                case 33:
+                case CharsToNameCanonicalizer.HASH_MULT /* 33 */:
                 case 34:
                 case 35:
                 case 36:
-                case 37:
+                case PinConfig.BITMAP_LENGTH_DP /* 37 */:
                 case 38:
                 case 39:
                 case 40:
@@ -2317,7 +2320,7 @@ final class zzfp implements zzge {
                         i3 = i + iFloatToIntBits;
                     }
                     break;
-                case EACTags.SEX /* 53 */:
+                case 53:
                     if (zzM(obj, i6, i4)) {
                         i = i3 * 53;
                         jDoubleToLongBits = zzt(obj, j);
@@ -2326,7 +2329,7 @@ final class zzfp implements zzge {
                         i3 = i + iFloatToIntBits;
                     }
                     break;
-                case EACTags.CURRENCY_EXPONENT /* 54 */:
+                case 54:
                     if (zzM(obj, i6, i4)) {
                         i = i3 * 53;
                         jDoubleToLongBits = zzt(obj, j);
@@ -2365,7 +2368,7 @@ final class zzfp implements zzge {
                         i3 = i + iFloatToIntBits;
                     }
                     break;
-                case EACTags.DYNAMIC_EXTERNAL_AUTHENTIFICATION /* 59 */:
+                case 59:
                     if (zzM(obj, i6, i4)) {
                         i = i3 * 53;
                         iFloatToIntBits = ((String) zzgz.zzf(obj, j)).hashCode();
@@ -2386,7 +2389,7 @@ final class zzfp implements zzge {
                         i3 = i + iFloatToIntBits;
                     }
                     break;
-                case PacketTags.EXPERIMENTAL_3 /* 62 */:
+                case 62:
                     if (zzM(obj, i6, i4)) {
                         i = i3 * 53;
                         iFloatToIntBits = zzo(obj, j);
@@ -2407,7 +2410,7 @@ final class zzfp implements zzge {
                         i3 = i + iFloatToIntBits;
                     }
                     break;
-                case EACTags.ELEMENT_LIST /* 65 */:
+                case 65:
                     if (zzM(obj, i6, i4)) {
                         i = i3 * 53;
                         jDoubleToLongBits = zzt(obj, j);
@@ -2416,7 +2419,7 @@ final class zzfp implements zzge {
                         i3 = i + iFloatToIntBits;
                     }
                     break;
-                case EACTags.ADDRESS /* 66 */:
+                case 66:
                     if (zzM(obj, i6, i4)) {
                         i = i3 * 53;
                         iFloatToIntBits = zzo(obj, j);
@@ -3814,7 +3817,7 @@ final class zzfp implements zzge {
                                             i51 = iZzk;
                                             if (r9 == 2) {
                                                 int i116 = zzcv.$r8$clinit;
-                                                SlidingPaneLayout$$ExternalSyntheticThrowCCEIfNotNull0.m377m(zzeoVar2);
+                                                SlidingPaneLayout$.ExternalSyntheticThrowCCEIfNotNull0.m(zzeoVar2);
                                                 iZzj = zzcv.zzj(bArr2, i51, zzcuVar5);
                                                 i52 = zzcuVar5.zza + iZzj;
                                                 if (iZzj >= i52) {
@@ -3850,7 +3853,7 @@ final class zzfp implements zzge {
                                             } else {
                                                 if (r9 == 1) {
                                                     int i117 = zzcv.$r8$clinit;
-                                                    SlidingPaneLayout$$ExternalSyntheticThrowCCEIfNotNull0.m377m(zzeoVar2);
+                                                    SlidingPaneLayout$.ExternalSyntheticThrowCCEIfNotNull0.m(zzeoVar2);
                                                     Double.longBitsToDouble(zzcv.zzq(bArr2, i51));
                                                     throw null;
                                                 }
@@ -3966,7 +3969,7 @@ final class zzfp implements zzge {
                                             break;
                                         case 20:
                                         case 21:
-                                        case 37:
+                                        case PinConfig.BITMAP_LENGTH_DP /* 37 */:
                                         case 38:
                                             i14 = i14 == true ? 1 : 0;
                                             i50 = i49;
@@ -3976,7 +3979,7 @@ final class zzfp implements zzge {
                                             i51 = iZzk;
                                             if (r9 == 2) {
                                                 int i120 = zzcv.$r8$clinit;
-                                                SlidingPaneLayout$$ExternalSyntheticThrowCCEIfNotNull0.m377m(zzeoVar2);
+                                                SlidingPaneLayout$.ExternalSyntheticThrowCCEIfNotNull0.m(zzeoVar2);
                                                 iZzj = zzcv.zzj(bArr2, i51, zzcuVar5);
                                                 i55 = zzcuVar5.zza + iZzj;
                                                 if (iZzj >= i55) {
@@ -4012,7 +4015,7 @@ final class zzfp implements zzge {
                                             } else {
                                                 if (r9 == 0) {
                                                     int i121 = zzcv.$r8$clinit;
-                                                    SlidingPaneLayout$$ExternalSyntheticThrowCCEIfNotNull0.m377m(zzeoVar2);
+                                                    SlidingPaneLayout$.ExternalSyntheticThrowCCEIfNotNull0.m(zzeoVar2);
                                                     zzcv.zzm(bArr2, i51, zzcuVar5);
                                                     long j4 = zzcuVar5.zzb;
                                                     throw null;
@@ -4043,7 +4046,7 @@ final class zzfp implements zzge {
                                             }
                                             break;
                                         case 22:
-                                        case 29:
+                                        case InsetBoxShadowDrawableKt.MIN_INSET_BOX_SHADOW_SDK_VERSION /* 29 */:
                                         case 39:
                                         case 43:
                                             i56 = i49;
@@ -4133,7 +4136,7 @@ final class zzfp implements zzge {
                                             if (r9 == 2) {
                                                 if (r9 != 1) {
                                                     int i122 = zzcv.$r8$clinit;
-                                                    SlidingPaneLayout$$ExternalSyntheticThrowCCEIfNotNull0.m377m(zzeoVar2);
+                                                    SlidingPaneLayout$.ExternalSyntheticThrowCCEIfNotNull0.m(zzeoVar2);
                                                     zzcv.zzq(bArr2, i51);
                                                     throw null;
                                                 }
@@ -4167,7 +4170,7 @@ final class zzfp implements zzge {
                                                 }
                                             } else {
                                                 int i123 = zzcv.$r8$clinit;
-                                                SlidingPaneLayout$$ExternalSyntheticThrowCCEIfNotNull0.m377m(zzeoVar2);
+                                                SlidingPaneLayout$.ExternalSyntheticThrowCCEIfNotNull0.m(zzeoVar2);
                                                 iZzj3 = zzcv.zzj(bArr2, i51, zzcuVar6);
                                                 i59 = zzcuVar6.zza + iZzj3;
                                                 if (iZzj3 >= i59) {
@@ -4208,7 +4211,7 @@ final class zzfp implements zzge {
                                             }
                                             break;
                                         case 24:
-                                        case 31:
+                                        case CBORConstants.SUFFIX_INDEFINITE /* 31 */:
                                         case 41:
                                         case 45:
                                             i56 = i49;
@@ -4368,7 +4371,7 @@ final class zzfp implements zzge {
                                             zzcuVar6 = zzcuVar;
                                             if (r9 == 2) {
                                                 int i126 = zzcv.$r8$clinit;
-                                                SlidingPaneLayout$$ExternalSyntheticThrowCCEIfNotNull0.m377m(zzeoVar2);
+                                                SlidingPaneLayout$.ExternalSyntheticThrowCCEIfNotNull0.m(zzeoVar2);
                                                 iZzj3 = zzcv.zzj(bArr2, i51, zzcuVar6);
                                                 i61 = zzcuVar6.zza + iZzj3;
                                                 if (iZzj3 >= i61) {
@@ -4409,7 +4412,7 @@ final class zzfp implements zzge {
                                             } else {
                                                 if (r9 == 0) {
                                                     int i127 = zzcv.$r8$clinit;
-                                                    SlidingPaneLayout$$ExternalSyntheticThrowCCEIfNotNull0.m377m(zzeoVar2);
+                                                    SlidingPaneLayout$.ExternalSyntheticThrowCCEIfNotNull0.m(zzeoVar2);
                                                     zzcv.zzm(bArr2, i51, zzcuVar6);
                                                     long j5 = zzcuVar6.zzb;
                                                     throw null;
@@ -4577,7 +4580,7 @@ final class zzfp implements zzge {
                                                 }
                                             }
                                             break;
-                                        case 27:
+                                        case CBORConstants.SUFFIX_UINT64_ELEMENTS /* 27 */:
                                             i69 = iZzk;
                                             if (r9 == 2) {
                                                 zzcuVar7 = zzcuVar;
@@ -4642,7 +4645,7 @@ final class zzfp implements zzge {
                                                 }
                                             }
                                             break;
-                                        case 28:
+                                        case OutsetBoxShadowDrawableKt.MIN_OUTSET_BOX_SHADOW_SDK_VERSION /* 28 */:
                                             i70 = iZzk;
                                             i71 = i14 == true ? 1 : 0;
                                             if (r9 == 2) {
@@ -4847,7 +4850,7 @@ final class zzfp implements zzge {
                                                 i7 = 3;
                                             }
                                             break;
-                                        case 33:
+                                        case CharsToNameCanonicalizer.HASH_MULT /* 33 */:
                                         case 47:
                                             i83 = iZzk;
                                             i84 = i14 == true ? 1 : 0;
@@ -4943,7 +4946,7 @@ final class zzfp implements zzge {
                                             i84 = i14 == true ? 1 : 0;
                                             if (r9 == 2) {
                                                 int i132 = zzcv.$r8$clinit;
-                                                SlidingPaneLayout$$ExternalSyntheticThrowCCEIfNotNull0.m377m(zzeoVar2);
+                                                SlidingPaneLayout$.ExternalSyntheticThrowCCEIfNotNull0.m(zzeoVar2);
                                                 iZzj11 = zzcv.zzj(bArr2, i83, zzcuVar);
                                                 i86 = zzcuVar.zza + iZzj11;
                                                 if (iZzj11 >= i86) {
@@ -4986,7 +4989,7 @@ final class zzfp implements zzge {
                                             } else {
                                                 if (r9 == 0) {
                                                     int i133 = zzcv.$r8$clinit;
-                                                    SlidingPaneLayout$$ExternalSyntheticThrowCCEIfNotNull0.m377m(zzeoVar2);
+                                                    SlidingPaneLayout$.ExternalSyntheticThrowCCEIfNotNull0.m(zzeoVar2);
                                                     zzcv.zzm(bArr2, i83, zzcuVar);
                                                     zzdj.zzc(zzcuVar.zzb);
                                                     throw null;
@@ -5208,8 +5211,8 @@ final class zzfp implements zzge {
                                                     i8 = iZzj13;
                                                 }
                                                 break;
-                                            case EACTags.SEX /* 53 */:
-                                            case EACTags.CURRENCY_EXPONENT /* 54 */:
+                                            case 53:
+                                            case 54:
                                                 i46 = i46;
                                                 i14 = i14 == true ? 1 : 0;
                                                 i47 = i47;
@@ -5245,7 +5248,7 @@ final class zzfp implements zzge {
                                                 }
                                                 break;
                                             case 55:
-                                            case PacketTags.EXPERIMENTAL_3 /* 62 */:
+                                            case 62:
                                                 i46 = i46;
                                                 i14 = i14 == true ? 1 : 0;
                                                 i47 = i47;
@@ -5280,7 +5283,7 @@ final class zzfp implements zzge {
                                                 }
                                                 break;
                                             case 56:
-                                            case EACTags.ELEMENT_LIST /* 65 */:
+                                            case 65:
                                                 i46 = i46;
                                                 i14 = i14 == true ? 1 : 0;
                                                 i47 = i47;
@@ -5390,7 +5393,7 @@ final class zzfp implements zzge {
                                                     i8 = iZzj13;
                                                 }
                                                 break;
-                                            case EACTags.DYNAMIC_EXTERNAL_AUTHENTIFICATION /* 59 */:
+                                            case 59:
                                                 i46 = i46;
                                                 i14 = i14 == true ? 1 : 0;
                                                 i47 = i47;
@@ -5597,7 +5600,7 @@ final class zzfp implements zzge {
                                                     }
                                                 }
                                                 break;
-                                            case EACTags.ADDRESS /* 66 */:
+                                            case 66:
                                                 i47 = i47;
                                                 obj5 = obj;
                                                 zzcuVar2 = zzcuVar;
@@ -6679,7 +6682,7 @@ final class zzfp implements zzge {
                                         i51 = iZzk;
                                         if (r9 == 2) {
                                             int i1116 = zzcv.$r8$clinit;
-                                            SlidingPaneLayout$$ExternalSyntheticThrowCCEIfNotNull0.m377m(zzeoVar2);
+                                            SlidingPaneLayout$.ExternalSyntheticThrowCCEIfNotNull0.m(zzeoVar2);
                                             iZzj = zzcv.zzj(bArr2, i51, zzcuVar5);
                                             i52 = zzcuVar5.zza + iZzj;
                                             if (iZzj >= i52) {
@@ -6715,7 +6718,7 @@ final class zzfp implements zzge {
                                         } else {
                                             if (r9 == 1) {
                                                 int i1117 = zzcv.$r8$clinit;
-                                                SlidingPaneLayout$$ExternalSyntheticThrowCCEIfNotNull0.m377m(zzeoVar2);
+                                                SlidingPaneLayout$.ExternalSyntheticThrowCCEIfNotNull0.m(zzeoVar2);
                                                 Double.longBitsToDouble(zzcv.zzq(bArr2, i51));
                                                 throw null;
                                             }
@@ -6831,7 +6834,7 @@ final class zzfp implements zzge {
                                         break;
                                     case 20:
                                     case 21:
-                                    case 37:
+                                    case PinConfig.BITMAP_LENGTH_DP /* 37 */:
                                     case 38:
                                         i14 = i14 == true ? 1 : 0;
                                         i50 = i49;
@@ -6841,7 +6844,7 @@ final class zzfp implements zzge {
                                         i51 = iZzk;
                                         if (r9 == 2) {
                                             int i1210 = zzcv.$r8$clinit;
-                                            SlidingPaneLayout$$ExternalSyntheticThrowCCEIfNotNull0.m377m(zzeoVar2);
+                                            SlidingPaneLayout$.ExternalSyntheticThrowCCEIfNotNull0.m(zzeoVar2);
                                             iZzj = zzcv.zzj(bArr2, i51, zzcuVar5);
                                             i55 = zzcuVar5.zza + iZzj;
                                             if (iZzj >= i55) {
@@ -6877,7 +6880,7 @@ final class zzfp implements zzge {
                                         } else {
                                             if (r9 == 0) {
                                                 int i1211 = zzcv.$r8$clinit;
-                                                SlidingPaneLayout$$ExternalSyntheticThrowCCEIfNotNull0.m377m(zzeoVar2);
+                                                SlidingPaneLayout$.ExternalSyntheticThrowCCEIfNotNull0.m(zzeoVar2);
                                                 zzcv.zzm(bArr2, i51, zzcuVar5);
                                                 long j6 = zzcuVar5.zzb;
                                                 throw null;
@@ -6908,7 +6911,7 @@ final class zzfp implements zzge {
                                         }
                                         break;
                                     case 22:
-                                    case 29:
+                                    case InsetBoxShadowDrawableKt.MIN_INSET_BOX_SHADOW_SDK_VERSION /* 29 */:
                                     case 39:
                                     case 43:
                                         i56 = i49;
@@ -6998,7 +7001,7 @@ final class zzfp implements zzge {
                                         if (r9 == 2) {
                                             if (r9 != 1) {
                                                 int i1212 = zzcv.$r8$clinit;
-                                                SlidingPaneLayout$$ExternalSyntheticThrowCCEIfNotNull0.m377m(zzeoVar2);
+                                                SlidingPaneLayout$.ExternalSyntheticThrowCCEIfNotNull0.m(zzeoVar2);
                                                 zzcv.zzq(bArr2, i51);
                                                 throw null;
                                             }
@@ -7032,7 +7035,7 @@ final class zzfp implements zzge {
                                             }
                                         } else {
                                             int i1213 = zzcv.$r8$clinit;
-                                            SlidingPaneLayout$$ExternalSyntheticThrowCCEIfNotNull0.m377m(zzeoVar2);
+                                            SlidingPaneLayout$.ExternalSyntheticThrowCCEIfNotNull0.m(zzeoVar2);
                                             iZzj3 = zzcv.zzj(bArr2, i51, zzcuVar6);
                                             i59 = zzcuVar6.zza + iZzj3;
                                             if (iZzj3 >= i59) {
@@ -7073,7 +7076,7 @@ final class zzfp implements zzge {
                                         }
                                         break;
                                     case 24:
-                                    case 31:
+                                    case CBORConstants.SUFFIX_INDEFINITE /* 31 */:
                                     case 41:
                                     case 45:
                                         i56 = i49;
@@ -7233,7 +7236,7 @@ final class zzfp implements zzge {
                                         zzcuVar6 = zzcuVar;
                                         if (r9 == 2) {
                                             int i1216 = zzcv.$r8$clinit;
-                                            SlidingPaneLayout$$ExternalSyntheticThrowCCEIfNotNull0.m377m(zzeoVar2);
+                                            SlidingPaneLayout$.ExternalSyntheticThrowCCEIfNotNull0.m(zzeoVar2);
                                             iZzj3 = zzcv.zzj(bArr2, i51, zzcuVar6);
                                             i61 = zzcuVar6.zza + iZzj3;
                                             if (iZzj3 >= i61) {
@@ -7274,7 +7277,7 @@ final class zzfp implements zzge {
                                         } else {
                                             if (r9 == 0) {
                                                 int i1217 = zzcv.$r8$clinit;
-                                                SlidingPaneLayout$$ExternalSyntheticThrowCCEIfNotNull0.m377m(zzeoVar2);
+                                                SlidingPaneLayout$.ExternalSyntheticThrowCCEIfNotNull0.m(zzeoVar2);
                                                 zzcv.zzm(bArr2, i51, zzcuVar6);
                                                 long j7 = zzcuVar6.zzb;
                                                 throw null;
@@ -7442,7 +7445,7 @@ final class zzfp implements zzge {
                                             }
                                         }
                                         break;
-                                    case 27:
+                                    case CBORConstants.SUFFIX_UINT64_ELEMENTS /* 27 */:
                                         i69 = iZzk;
                                         if (r9 == 2) {
                                             zzcuVar7 = zzcuVar;
@@ -7507,7 +7510,7 @@ final class zzfp implements zzge {
                                             }
                                         }
                                         break;
-                                    case 28:
+                                    case OutsetBoxShadowDrawableKt.MIN_OUTSET_BOX_SHADOW_SDK_VERSION /* 28 */:
                                         i70 = iZzk;
                                         i71 = i14 == true ? 1 : 0;
                                         if (r9 == 2) {
@@ -7712,7 +7715,7 @@ final class zzfp implements zzge {
                                             i7 = 3;
                                         }
                                         break;
-                                    case 33:
+                                    case CharsToNameCanonicalizer.HASH_MULT /* 33 */:
                                     case 47:
                                         i83 = iZzk;
                                         i84 = i14 == true ? 1 : 0;
@@ -7808,7 +7811,7 @@ final class zzfp implements zzge {
                                         i84 = i14 == true ? 1 : 0;
                                         if (r9 == 2) {
                                             int i1310 = zzcv.$r8$clinit;
-                                            SlidingPaneLayout$$ExternalSyntheticThrowCCEIfNotNull0.m377m(zzeoVar2);
+                                            SlidingPaneLayout$.ExternalSyntheticThrowCCEIfNotNull0.m(zzeoVar2);
                                             iZzj11 = zzcv.zzj(bArr2, i83, zzcuVar);
                                             i86 = zzcuVar.zza + iZzj11;
                                             if (iZzj11 >= i86) {
@@ -7851,7 +7854,7 @@ final class zzfp implements zzge {
                                         } else {
                                             if (r9 == 0) {
                                                 int i1311 = zzcv.$r8$clinit;
-                                                SlidingPaneLayout$$ExternalSyntheticThrowCCEIfNotNull0.m377m(zzeoVar2);
+                                                SlidingPaneLayout$.ExternalSyntheticThrowCCEIfNotNull0.m(zzeoVar2);
                                                 zzcv.zzm(bArr2, i83, zzcuVar);
                                                 zzdj.zzc(zzcuVar.zzb);
                                                 throw null;
@@ -8073,8 +8076,8 @@ final class zzfp implements zzge {
                                                 i8 = iZzj13;
                                             }
                                             break;
-                                        case EACTags.SEX /* 53 */:
-                                        case EACTags.CURRENCY_EXPONENT /* 54 */:
+                                        case 53:
+                                        case 54:
                                             i46 = i46;
                                             i14 = i14 == true ? 1 : 0;
                                             i47 = i47;
@@ -8110,7 +8113,7 @@ final class zzfp implements zzge {
                                             }
                                             break;
                                         case 55:
-                                        case PacketTags.EXPERIMENTAL_3 /* 62 */:
+                                        case 62:
                                             i46 = i46;
                                             i14 = i14 == true ? 1 : 0;
                                             i47 = i47;
@@ -8145,7 +8148,7 @@ final class zzfp implements zzge {
                                             }
                                             break;
                                         case 56:
-                                        case EACTags.ELEMENT_LIST /* 65 */:
+                                        case 65:
                                             i46 = i46;
                                             i14 = i14 == true ? 1 : 0;
                                             i47 = i47;
@@ -8255,7 +8258,7 @@ final class zzfp implements zzge {
                                                 i8 = iZzj13;
                                             }
                                             break;
-                                        case EACTags.DYNAMIC_EXTERNAL_AUTHENTIFICATION /* 59 */:
+                                        case 59:
                                             i46 = i46;
                                             i14 = i14 == true ? 1 : 0;
                                             i47 = i47;
@@ -8462,7 +8465,7 @@ final class zzfp implements zzge {
                                                 }
                                             }
                                             break;
-                                        case EACTags.ADDRESS /* 66 */:
+                                        case 66:
                                             i47 = i47;
                                             obj5 = obj;
                                             zzcuVar2 = zzcuVar;
@@ -8828,17 +8831,17 @@ final class zzfp implements zzge {
                             case 24:
                             case 25:
                             case 26:
-                            case 27:
-                            case 28:
-                            case 29:
+                            case CBORConstants.SUFFIX_UINT64_ELEMENTS /* 27 */:
+                            case OutsetBoxShadowDrawableKt.MIN_OUTSET_BOX_SHADOW_SDK_VERSION /* 28 */:
+                            case InsetBoxShadowDrawableKt.MIN_INSET_BOX_SHADOW_SDK_VERSION /* 29 */:
                             case 30:
-                            case 31:
+                            case CBORConstants.SUFFIX_INDEFINITE /* 31 */:
                             case 32:
-                            case 33:
+                            case CharsToNameCanonicalizer.HASH_MULT /* 33 */:
                             case 34:
                             case 35:
                             case 36:
-                            case 37:
+                            case PinConfig.BITMAP_LENGTH_DP /* 37 */:
                             case 38:
                             case 39:
                             case 40:
@@ -8999,17 +9002,17 @@ final class zzfp implements zzge {
                 case 24:
                 case 25:
                 case 26:
-                case 27:
-                case 28:
-                case 29:
+                case CBORConstants.SUFFIX_UINT64_ELEMENTS /* 27 */:
+                case OutsetBoxShadowDrawableKt.MIN_OUTSET_BOX_SHADOW_SDK_VERSION /* 28 */:
+                case InsetBoxShadowDrawableKt.MIN_INSET_BOX_SHADOW_SDK_VERSION /* 29 */:
                 case 30:
-                case 31:
+                case CBORConstants.SUFFIX_INDEFINITE /* 31 */:
                 case 32:
-                case 33:
+                case CharsToNameCanonicalizer.HASH_MULT /* 33 */:
                 case 34:
                 case 35:
                 case 36:
-                case 37:
+                case PinConfig.BITMAP_LENGTH_DP /* 37 */:
                 case 38:
                 case 39:
                 case 40:
@@ -9043,13 +9046,13 @@ final class zzfp implements zzge {
                     break;
                 case 51:
                 case 52:
-                case EACTags.SEX /* 53 */:
-                case EACTags.CURRENCY_EXPONENT /* 54 */:
+                case 53:
+                case 54:
                 case 55:
                 case 56:
                 case 57:
                 case 58:
-                case EACTags.DYNAMIC_EXTERNAL_AUTHENTIFICATION /* 59 */:
+                case 59:
                     if (zzM(obj2, i3, i)) {
                         zzgz.zzs(obj, j, zzgz.zzf(obj2, j));
                         zzE(obj, i3, i);
@@ -9059,11 +9062,11 @@ final class zzfp implements zzge {
                     zzC(obj, obj2, i);
                     break;
                 case 61:
-                case PacketTags.EXPERIMENTAL_3 /* 62 */:
+                case 62:
                 case 63:
                 case 64:
-                case EACTags.ELEMENT_LIST /* 65 */:
-                case EACTags.ADDRESS /* 66 */:
+                case 65:
+                case 66:
                 case 67:
                     if (zzM(obj2, i3, i)) {
                         zzgz.zzs(obj, j, zzgz.zzf(obj2, j));
@@ -9575,7 +9578,7 @@ final class zzfp implements zzge {
                     iArr = iArr;
                     entry = entry;
                     break;
-                case 27:
+                case CBORConstants.SUFFIX_UINT64_ELEMENTS /* 27 */:
                     int i14 = this.zzc[i8];
                     List list2 = (List) unsafe.getObject(obj, j);
                     zzge zzgeVarZzv = zzv(i8);
@@ -9597,7 +9600,7 @@ final class zzfp implements zzge {
                     iArr = iArr;
                     entry = entry;
                     break;
-                case 28:
+                case OutsetBoxShadowDrawableKt.MIN_OUTSET_BOX_SHADOW_SDK_VERSION /* 28 */:
                     int i17 = this.zzc[i8];
                     List list3 = (List) unsafe.getObject(obj, j);
                     int i18 = zzgg.$r8$clinit;
@@ -9613,7 +9616,7 @@ final class zzfp implements zzge {
                     iArr = iArr;
                     entry = entry;
                     break;
-                case 29:
+                case InsetBoxShadowDrawableKt.MIN_INSET_BOX_SHADOW_SDK_VERSION /* 29 */:
                     z2 = false;
                     zzgg.zzC(this.zzc[i8], (List) unsafe.getObject(obj, j), zzhhVar, false);
                     i4 = i8;
@@ -9637,7 +9640,7 @@ final class zzfp implements zzge {
                     iArr = iArr;
                     entry = entry;
                     break;
-                case 31:
+                case CBORConstants.SUFFIX_INDEFINITE /* 31 */:
                     z2 = false;
                     zzgg.zzy(this.zzc[i8], (List) unsafe.getObject(obj, j), zzhhVar, false);
                     i4 = i8;
@@ -9661,7 +9664,7 @@ final class zzfp implements zzge {
                     iArr = iArr;
                     entry = entry;
                     break;
-                case 33:
+                case CharsToNameCanonicalizer.HASH_MULT /* 33 */:
                     z2 = false;
                     zzgg.zzA(this.zzc[i8], (List) unsafe.getObject(obj, j), zzhhVar, false);
                     i4 = i8;
@@ -9715,7 +9718,7 @@ final class zzfp implements zzge {
                     iArr = iArr;
                     entry = entry;
                     break;
-                case 37:
+                case PinConfig.BITMAP_LENGTH_DP /* 37 */:
                     z3 = true;
                     zzgg.zzx(this.zzc[i8], (List) unsafe.getObject(obj, j), zzhhVar, true);
                     it = it;
@@ -9953,7 +9956,7 @@ final class zzfp implements zzge {
                     iArr = iArr;
                     entry = entry;
                     break;
-                case EACTags.SEX /* 53 */:
+                case 53:
                     if (zzM(obj, i9, i8)) {
                         zzhhVar.zzt(i9, zzt(obj, j));
                     }
@@ -9966,7 +9969,7 @@ final class zzfp implements zzge {
                     iArr = iArr;
                     entry = entry;
                     break;
-                case EACTags.CURRENCY_EXPONENT /* 54 */:
+                case 54:
                     if (zzM(obj, i9, i8)) {
                         zzhhVar.zzK(i9, zzt(obj, j));
                     }
@@ -10031,7 +10034,7 @@ final class zzfp implements zzge {
                     iArr = iArr;
                     entry = entry;
                     break;
-                case EACTags.DYNAMIC_EXTERNAL_AUTHENTIFICATION /* 59 */:
+                case 59:
                     if (zzM(obj, i9, i8)) {
                         zzO(i9, unsafe.getObject(obj, j), zzhhVar);
                     }
@@ -10070,7 +10073,7 @@ final class zzfp implements zzge {
                     iArr = iArr;
                     entry = entry;
                     break;
-                case PacketTags.EXPERIMENTAL_3 /* 62 */:
+                case 62:
                     if (zzM(obj, i9, i8)) {
                         zzhhVar.zzI(i9, zzo(obj, j));
                     }
@@ -10109,7 +10112,7 @@ final class zzfp implements zzge {
                     iArr = iArr;
                     entry = entry;
                     break;
-                case EACTags.ELEMENT_LIST /* 65 */:
+                case 65:
                     if (zzM(obj, i9, i8)) {
                         zzhhVar.zzz(i9, zzt(obj, j));
                     }
@@ -10122,7 +10125,7 @@ final class zzfp implements zzge {
                     iArr = iArr;
                     entry = entry;
                     break;
-                case EACTags.ADDRESS /* 66 */:
+                case 66:
                     if (zzM(obj, i9, i8)) {
                         zzhhVar.zzB(i9, zzo(obj, j));
                     }
@@ -10323,17 +10326,17 @@ final class zzfp implements zzge {
                 case 24:
                 case 25:
                 case 26:
-                case 27:
-                case 28:
-                case 29:
+                case CBORConstants.SUFFIX_UINT64_ELEMENTS /* 27 */:
+                case OutsetBoxShadowDrawableKt.MIN_OUTSET_BOX_SHADOW_SDK_VERSION /* 28 */:
+                case InsetBoxShadowDrawableKt.MIN_INSET_BOX_SHADOW_SDK_VERSION /* 29 */:
                 case 30:
-                case 31:
+                case CBORConstants.SUFFIX_INDEFINITE /* 31 */:
                 case 32:
-                case 33:
+                case CharsToNameCanonicalizer.HASH_MULT /* 33 */:
                 case 34:
                 case 35:
                 case 36:
-                case 37:
+                case PinConfig.BITMAP_LENGTH_DP /* 37 */:
                 case 38:
                 case 39:
                 case 40:
@@ -10353,20 +10356,20 @@ final class zzfp implements zzge {
                     break;
                 case 51:
                 case 52:
-                case EACTags.SEX /* 53 */:
-                case EACTags.CURRENCY_EXPONENT /* 54 */:
+                case 53:
+                case 54:
                 case 55:
                 case 56:
                 case 57:
                 case 58:
-                case EACTags.DYNAMIC_EXTERNAL_AUTHENTIFICATION /* 59 */:
+                case 59:
                 case 60:
                 case 61:
-                case PacketTags.EXPERIMENTAL_3 /* 62 */:
+                case 62:
                 case 63:
                 case 64:
-                case EACTags.ELEMENT_LIST /* 65 */:
-                case EACTags.ADDRESS /* 66 */:
+                case 65:
+                case 66:
                 case 67:
                 case 68:
                     long jZzp = zzp(i) & 1048575;

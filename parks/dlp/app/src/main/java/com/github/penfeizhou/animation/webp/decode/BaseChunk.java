@@ -1,10 +1,10 @@
 package com.github.penfeizhou.animation.webp.decode;
 
 import android.text.TextUtils;
-import com.github.penfeizhou.animation.webp.p033io.WebPReader;
+import com.github.penfeizhou.animation.webp.io.WebPReader;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class BaseChunk {
     public static final int CHUNCK_HEADER_OFFSET = 8;
     public int chunkFourCC;

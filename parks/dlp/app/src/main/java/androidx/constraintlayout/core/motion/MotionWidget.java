@@ -5,7 +5,7 @@ import androidx.constraintlayout.core.state.WidgetFrame;
 import androidx.constraintlayout.core.widgets.ConstraintWidget;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class MotionWidget implements TypedValues {
     public static final int FILL_PARENT = -1;
     public static final int GONE_UNSET = Integer.MIN_VALUE;
@@ -135,7 +135,7 @@ public class MotionWidget implements TypedValues {
             case TypedValues.MotionType.TYPE_PATHMOTION_ARC /* 607 */:
                 this.motion.mPathMotionArc = i2;
                 return true;
-            case 608:
+            case TypedValues.MotionType.TYPE_DRAW_PATH /* 608 */:
                 this.motion.mDrawPath = i2;
                 return true;
             case TypedValues.MotionType.TYPE_POLAR_RELATIVETO /* 609 */:
@@ -421,6 +421,6 @@ public class MotionWidget implements TypedValues {
     }
 
     public void setInterpolatedValue(CustomAttribute customAttribute, float[] fArr) {
-        this.widgetFrame.setCustomAttribute(customAttribute.mName, 901, fArr[0]);
+        this.widgetFrame.setCustomAttribute(customAttribute.mName, TypedValues.Custom.TYPE_FLOAT, fArr[0]);
     }
 }

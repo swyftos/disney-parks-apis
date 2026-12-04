@@ -12,9 +12,8 @@ import android.view.animation.Animation;
 import android.widget.ImageView;
 import androidx.core.view.ViewCompat;
 import androidx.swiperefreshlayout.R;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class CircleImageView extends ImageView {
     private int mBackgroundColor;
     private Animation.AnimationListener mListener;
@@ -29,10 +28,10 @@ class CircleImageView extends ImageView {
         super(context);
         float f = getContext().getResources().getDisplayMetrics().density;
         int i = (int) (1.75f * f);
-        int i2 = (int) (BitmapDescriptorFactory.HUE_RED * f);
+        int i2 = (int) (0.0f * f);
         this.mShadowRadius = (int) (3.5f * f);
         TypedArray typedArrayObtainStyledAttributes = getContext().obtainStyledAttributes(R.styleable.SwipeRefreshLayout);
-        this.mBackgroundColor = typedArrayObtainStyledAttributes.getColor(R.styleable.f156xaa980688, -328966);
+        this.mBackgroundColor = typedArrayObtainStyledAttributes.getColor(R.styleable.SwipeRefreshLayout_swipeRefreshLayoutProgressSpinnerBackgroundColor, -328966);
         typedArrayObtainStyledAttributes.recycle();
         if (elevationSupported()) {
             shapeDrawable = new ShapeDrawable(new OvalShape());

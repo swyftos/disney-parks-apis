@@ -19,7 +19,7 @@ import java.util.ListIterator;
 import java.util.RandomAccess;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible(emulated = true, serializable = true)
 public abstract class ImmutableList<E> extends ImmutableCollection<E> implements List<E>, RandomAccess {
     private static final UnmodifiableListIterator EMPTY_ITR = new Itr(RegularImmutableList.EMPTY, 0);
@@ -32,69 +32,56 @@ public abstract class ImmutableList<E> extends ImmutableCollection<E> implements
         return this;
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableList<E> m1516of() {
+    public static <E> ImmutableList<E> of() {
         return RegularImmutableList.EMPTY;
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableList<E> m1517of(E e) {
+    public static <E> ImmutableList<E> of(E e) {
         return construct(e);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableList<E> m1518of(E e, E e2) {
+    public static <E> ImmutableList<E> of(E e, E e2) {
         return construct(e, e2);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableList<E> m1519of(E e, E e2, E e3) {
+    public static <E> ImmutableList<E> of(E e, E e2, E e3) {
         return construct(e, e2, e3);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableList<E> m1520of(E e, E e2, E e3, E e4) {
+    public static <E> ImmutableList<E> of(E e, E e2, E e3, E e4) {
         return construct(e, e2, e3, e4);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableList<E> m1521of(E e, E e2, E e3, E e4, E e5) {
+    public static <E> ImmutableList<E> of(E e, E e2, E e3, E e4, E e5) {
         return construct(e, e2, e3, e4, e5);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableList<E> m1522of(E e, E e2, E e3, E e4, E e5, E e6) {
+    public static <E> ImmutableList<E> of(E e, E e2, E e3, E e4, E e5, E e6) {
         return construct(e, e2, e3, e4, e5, e6);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableList<E> m1523of(E e, E e2, E e3, E e4, E e5, E e6, E e7) {
+    public static <E> ImmutableList<E> of(E e, E e2, E e3, E e4, E e5, E e6, E e7) {
         return construct(e, e2, e3, e4, e5, e6, e7);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableList<E> m1524of(E e, E e2, E e3, E e4, E e5, E e6, E e7, E e8) {
+    public static <E> ImmutableList<E> of(E e, E e2, E e3, E e4, E e5, E e6, E e7, E e8) {
         return construct(e, e2, e3, e4, e5, e6, e7, e8);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableList<E> m1525of(E e, E e2, E e3, E e4, E e5, E e6, E e7, E e8, E e9) {
+    public static <E> ImmutableList<E> of(E e, E e2, E e3, E e4, E e5, E e6, E e7, E e8, E e9) {
         return construct(e, e2, e3, e4, e5, e6, e7, e8, e9);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableList<E> m1526of(E e, E e2, E e3, E e4, E e5, E e6, E e7, E e8, E e9, E e10) {
+    public static <E> ImmutableList<E> of(E e, E e2, E e3, E e4, E e5, E e6, E e7, E e8, E e9, E e10) {
         return construct(e, e2, e3, e4, e5, e6, e7, e8, e9, e10);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableList<E> m1527of(E e, E e2, E e3, E e4, E e5, E e6, E e7, E e8, E e9, E e10, E e11) {
+    public static <E> ImmutableList<E> of(E e, E e2, E e3, E e4, E e5, E e6, E e7, E e8, E e9, E e10, E e11) {
         return construct(e, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11);
     }
 
     @SafeVarargs
-    /* JADX INFO: renamed from: of */
-    public static <E> ImmutableList<E> m1528of(E e, E e2, E e3, E e4, E e5, E e6, E e7, E e8, E e9, E e10, E e11, E e12, E... eArr) {
+    public static <E> ImmutableList<E> of(E e, E e2, E e3, E e4, E e5, E e6, E e7, E e8, E e9, E e10, E e11, E e12, E... eArr) {
         Preconditions.checkArgument(eArr.length <= 2147483635, "the total number of elements must fit in an int");
         Object[] objArr = new Object[eArr.length + 12];
         objArr[0] = e;
@@ -131,18 +118,18 @@ public abstract class ImmutableList<E> extends ImmutableCollection<E> implements
 
     public static <E> ImmutableList<E> copyOf(Iterator<? extends E> it) {
         if (!it.hasNext()) {
-            return m1516of();
+            return of();
         }
         E next = it.next();
         if (!it.hasNext()) {
-            return m1517of((Object) next);
+            return of((Object) next);
         }
         return new Builder().add((Object) next).addAll((Iterator) it).build();
     }
 
     public static <E> ImmutableList<E> copyOf(E[] eArr) {
         if (eArr.length == 0) {
-            return m1516of();
+            return of();
         }
         return construct((Object[]) eArr.clone());
     }
@@ -172,7 +159,7 @@ public abstract class ImmutableList<E> extends ImmutableCollection<E> implements
 
     static ImmutableList asImmutableList(Object[] objArr, int i) {
         if (i == 0) {
-            return m1516of();
+            return of();
         }
         return new RegularImmutableList(objArr, i);
     }
@@ -242,7 +229,7 @@ public abstract class ImmutableList<E> extends ImmutableCollection<E> implements
             return this;
         }
         if (i3 == 0) {
-            return m1516of();
+            return of();
         }
         return subListUnchecked(i, i2);
     }

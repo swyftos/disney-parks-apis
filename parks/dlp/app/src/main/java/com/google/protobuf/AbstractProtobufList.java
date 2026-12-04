@@ -5,7 +5,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.RandomAccess;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class AbstractProtobufList extends AbstractList implements Internal.ProtobufList {
     protected static final int DEFAULT_CAPACITY = 10;
     private boolean isMutable;

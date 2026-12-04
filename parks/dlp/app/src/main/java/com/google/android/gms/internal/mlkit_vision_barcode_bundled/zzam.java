@@ -6,7 +6,7 @@ import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "AddressParcelCreator")
 public final class zzam extends AbstractSafeParcelable {
     public static final Parcelable.Creator<zzam> CREATOR = new zzal();
@@ -14,7 +14,7 @@ public final class zzam extends AbstractSafeParcelable {
     private final String[] zzb;
 
     @SafeParcelable.Constructor
-    public zzam(@SafeParcelable.Param(m1452id = 1) int i, @SafeParcelable.Param(m1452id = 2) String[] strArr) {
+    public zzam(@SafeParcelable.Param(id = 1) int i, @SafeParcelable.Param(id = 2) String[] strArr) {
         this.zza = i;
         this.zzb = strArr;
     }

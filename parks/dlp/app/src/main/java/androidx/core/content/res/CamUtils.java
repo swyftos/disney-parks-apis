@@ -2,8 +2,9 @@ package androidx.core.content.res;
 
 import android.graphics.Color;
 import androidx.core.graphics.ColorUtils;
+import androidx.core.view.ViewCompat;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 abstract class CamUtils {
     static final float[][] XYZ_TO_CAM16RGB = {new float[]{0.401288f, 0.650173f, -0.051461f}, new float[]{-0.250268f, 1.204414f, 0.045854f}, new float[]{-0.002079f, 0.048952f, 0.953127f}};
     static final float[][] CAM16RGB_TO_XYZ = {new float[]{1.8620678f, -1.0112547f, 0.14918678f}, new float[]{0.38752654f, 0.62144744f, -0.00897398f}, new float[]{-0.0158415f, -0.03412294f, 1.0499644f}};
@@ -16,7 +17,7 @@ abstract class CamUtils {
 
     static int intFromLStar(float f) {
         if (f < 1.0f) {
-            return -16777216;
+            return ViewCompat.MEASURED_STATE_MASK;
         }
         if (f > 99.0f) {
             return -1;

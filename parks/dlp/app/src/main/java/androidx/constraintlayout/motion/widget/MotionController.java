@@ -27,7 +27,6 @@ import androidx.constraintlayout.motion.utils.ViewTimeCycle;
 import androidx.constraintlayout.widget.ConstraintAttribute;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.constraintlayout.widget.ConstraintSet;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -36,7 +35,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class MotionController {
     public static final int DRAW_PATH_AS_CONFIGURED = 4;
     public static final int DRAW_PATH_BASIC = 1;
@@ -84,7 +83,7 @@ public class MotionController {
     private MotionConstrainedPoint mStartPoint = new MotionConstrainedPoint();
     private MotionConstrainedPoint mEndPoint = new MotionConstrainedPoint();
     float mMotionStagger = Float.NaN;
-    float mStaggerOffset = BitmapDescriptorFactory.HUE_RED;
+    float mStaggerOffset = 0.0f;
     float mStaggerScale = 1.0f;
     private int MAX_DIMENSION = 4;
     private float[] mValuesBuff = new float[4];
@@ -118,19 +117,19 @@ public class MotionController {
     }
 
     public float getStartX() {
-        return this.mStartMotionPath.f71x;
+        return this.mStartMotionPath.x;
     }
 
     public float getStartY() {
-        return this.mStartMotionPath.f72y;
+        return this.mStartMotionPath.y;
     }
 
     public float getFinalX() {
-        return this.mEndMotionPath.f71x;
+        return this.mEndMotionPath.x;
     }
 
     public float getFinalY() {
-        return this.mEndMotionPath.f72y;
+        return this.mEndMotionPath.y;
     }
 
     public float getStartWidth() {
@@ -171,7 +170,7 @@ public class MotionController {
         double[] dArr2 = new double[4];
         this.mSpline[0].getPos(d, dArr);
         this.mSpline[0].getSlope(d, dArr2);
-        Arrays.fill(fArr2, BitmapDescriptorFactory.HUE_RED);
+        Arrays.fill(fArr2, 0.0f);
         this.mStartMotionPath.getCenter(d, this.mInterpolateVariables, dArr, fArr, dArr2, fArr2);
     }
 
@@ -195,7 +194,7 @@ public class MotionController {
         while (i3 < i2) {
             float fMin = i3 * f2;
             float f3 = this.mStaggerScale;
-            float f4 = BitmapDescriptorFactory.HUE_RED;
+            float f4 = 0.0f;
             if (f3 != f) {
                 float f5 = this.mStaggerOffset;
                 if (fMin < f5) {
@@ -262,14 +261,14 @@ public class MotionController {
         float f = 1.0f / 99;
         double d = 0.0d;
         double d2 = 0.0d;
-        float f2 = BitmapDescriptorFactory.HUE_RED;
+        float f2 = 0.0f;
         int i = 0;
         while (i < 100) {
             float f3 = i * f;
             double d3 = f3;
             Easing easing = this.mStartMotionPath.mKeyFrameEasing;
             float f4 = Float.NaN;
-            float f5 = BitmapDescriptorFactory.HUE_RED;
+            float f5 = 0.0f;
             for (MotionPaths motionPaths : this.mMotionPaths) {
                 Easing easing2 = motionPaths.mKeyFrameEasing;
                 if (easing2 != null) {
@@ -311,17 +310,17 @@ public class MotionController {
     KeyPositionBase getPositionKeyframe(int i, int i2, float f, float f2) {
         RectF rectF = new RectF();
         MotionPaths motionPaths = this.mStartMotionPath;
-        float f3 = motionPaths.f71x;
+        float f3 = motionPaths.x;
         rectF.left = f3;
-        float f4 = motionPaths.f72y;
+        float f4 = motionPaths.y;
         rectF.top = f4;
         rectF.right = f3 + motionPaths.width;
         rectF.bottom = f4 + motionPaths.height;
         RectF rectF2 = new RectF();
         MotionPaths motionPaths2 = this.mEndMotionPath;
-        float f5 = motionPaths2.f71x;
+        float f5 = motionPaths2.x;
         rectF2.left = f5;
-        float f6 = motionPaths2.f72y;
+        float f6 = motionPaths2.y;
         rectF2.top = f6;
         rectF2.right = f5 + motionPaths2.width;
         rectF2.bottom = f6 + motionPaths2.height;
@@ -384,12 +383,12 @@ public class MotionController {
 
     float getKeyFrameParameter(int i, float f, float f2) {
         MotionPaths motionPaths = this.mEndMotionPath;
-        float f3 = motionPaths.f71x;
+        float f3 = motionPaths.x;
         MotionPaths motionPaths2 = this.mStartMotionPath;
-        float f4 = motionPaths2.f71x;
+        float f4 = motionPaths2.x;
         float f5 = f3 - f4;
-        float f6 = motionPaths.f72y;
-        float f7 = motionPaths2.f72y;
+        float f6 = motionPaths.y;
+        float f7 = motionPaths2.y;
         float f8 = f6 - f7;
         float f9 = f4 + (motionPaths2.width / 2.0f);
         float f10 = f7 + (motionPaths2.height / 2.0f);
@@ -399,8 +398,8 @@ public class MotionController {
         }
         float f11 = f - f9;
         float f12 = f2 - f10;
-        if (((float) Math.hypot(f11, f12)) == BitmapDescriptorFactory.HUE_RED) {
-            return BitmapDescriptorFactory.HUE_RED;
+        if (((float) Math.hypot(f11, f12)) == 0.0f) {
+            return 0.0f;
         }
         float f13 = (f11 * f5) + (f12 * f8);
         if (i == 0) {
@@ -415,10 +414,13 @@ public class MotionController {
         if (i == 3) {
             return f12 / f5;
         }
-        if (i != 4) {
-            return i != 5 ? BitmapDescriptorFactory.HUE_RED : f12 / f8;
+        if (i == 4) {
+            return f11 / f8;
         }
-        return f11 / f8;
+        if (i != 5) {
+            return 0.0f;
+        }
+        return f12 / f8;
     }
 
     private void insertKey(MotionPaths motionPaths) {
@@ -701,8 +703,8 @@ public class MotionController {
                 iArr4[i21] = motionPaths2.mPathMotionArc;
                 dArr5[i21] = motionPaths2.time;
                 double[] dArr7 = dArr6[i21];
-                dArr7[0] = motionPaths2.f71x;
-                dArr7[1] = motionPaths2.f72y;
+                dArr7[0] = motionPaths2.x;
+                dArr7[1] = motionPaths2.y;
             }
             this.mArcSpline = CurveFit.getArc(iArr4, dArr5, dArr6);
         }
@@ -732,7 +734,7 @@ public class MotionController {
     }
 
     public String toString() {
-        return " start: x: " + this.mStartMotionPath.f71x + " y: " + this.mStartMotionPath.f72y + " end: x: " + this.mEndMotionPath.f71x + " y: " + this.mEndMotionPath.f72y;
+        return " start: x: " + this.mStartMotionPath.x + " y: " + this.mStartMotionPath.y + " end: x: " + this.mEndMotionPath.x + " y: " + this.mEndMotionPath.y;
     }
 
     private void readView(MotionPaths motionPaths) {
@@ -754,16 +756,16 @@ public class MotionController {
 
     void setStartCurrentState(View view) {
         MotionPaths motionPaths = this.mStartMotionPath;
-        motionPaths.time = BitmapDescriptorFactory.HUE_RED;
-        motionPaths.position = BitmapDescriptorFactory.HUE_RED;
+        motionPaths.time = 0.0f;
+        motionPaths.position = 0.0f;
         motionPaths.setBounds(view.getX(), view.getY(), view.getWidth(), view.getHeight());
         this.mStartPoint.setState(view);
     }
 
     public void setStartState(ViewState viewState, View view, int i, int i2, int i3) {
         MotionPaths motionPaths = this.mStartMotionPath;
-        motionPaths.time = BitmapDescriptorFactory.HUE_RED;
-        motionPaths.position = BitmapDescriptorFactory.HUE_RED;
+        motionPaths.time = 0.0f;
+        motionPaths.position = 0.0f;
         Rect rect = new Rect();
         if (i == 1) {
             int i4 = viewState.left + viewState.right;
@@ -823,8 +825,8 @@ public class MotionController {
             rotate(rect, this.mTempRect, i3, i, i2);
         }
         MotionPaths motionPaths = this.mStartMotionPath;
-        motionPaths.time = BitmapDescriptorFactory.HUE_RED;
-        motionPaths.position = BitmapDescriptorFactory.HUE_RED;
+        motionPaths.time = 0.0f;
+        motionPaths.position = 0.0f;
         readView(motionPaths);
         this.mStartMotionPath.setBounds(rect.left, rect.top, rect.width(), rect.height());
         ConstraintSet.Constraint parameters = constraintSet.getParameters(this.mId);
@@ -888,8 +890,8 @@ public class MotionController {
 
     void setBothStates(View view) {
         MotionPaths motionPaths = this.mStartMotionPath;
-        motionPaths.time = BitmapDescriptorFactory.HUE_RED;
-        motionPaths.position = BitmapDescriptorFactory.HUE_RED;
+        motionPaths.time = 0.0f;
+        motionPaths.position = 0.0f;
         this.mNoMovement = true;
         motionPaths.setBounds(view.getX(), view.getY(), view.getWidth(), view.getHeight());
         this.mEndMotionPath.setBounds(view.getX(), view.getY(), view.getWidth(), view.getHeight());
@@ -898,7 +900,7 @@ public class MotionController {
     }
 
     private float getAdjustedPosition(float f, float[] fArr) {
-        float f2 = BitmapDescriptorFactory.HUE_RED;
+        float f2 = 0.0f;
         if (fArr != null) {
             fArr[0] = 1.0f;
         } else {
@@ -971,7 +973,7 @@ public class MotionController {
             if (interpolator != null) {
                 interpolation = interpolator.getInterpolation(f3);
             } else {
-                interpolation = ((double) f3) > 0.5d ? 1.0f : BitmapDescriptorFactory.HUE_RED;
+                interpolation = ((double) f3) > 0.5d ? 1.0f : 0.0f;
             }
             adjustedPosition = (interpolation * f2) + fFloor;
         }
@@ -1061,7 +1063,7 @@ public class MotionController {
             }
             MotionConstrainedPoint motionConstrainedPoint = this.mStartPoint;
             if (motionConstrainedPoint.mVisibilityMode == 0) {
-                if (f4 <= BitmapDescriptorFactory.HUE_RED) {
+                if (f4 <= 0.0f) {
                     view.setVisibility(motionConstrainedPoint.visibility);
                 } else if (f4 >= 1.0f) {
                     view.setVisibility(this.mEndPoint.visibility);
@@ -1083,11 +1085,11 @@ public class MotionController {
         } else {
             i2 = 1;
             MotionPaths motionPaths = this.mStartMotionPath;
-            float f5 = motionPaths.f71x;
+            float f5 = motionPaths.x;
             MotionPaths motionPaths2 = this.mEndMotionPath;
-            float f6 = f5 + ((motionPaths2.f71x - f5) * f4);
-            float f7 = motionPaths.f72y;
-            float f8 = f7 + ((motionPaths2.f72y - f7) * f4);
+            float f6 = f5 + ((motionPaths2.x - f5) * f4);
+            float f7 = motionPaths.y;
+            float f8 = f7 + ((motionPaths2.y - f7) * f4);
             float f9 = motionPaths.width;
             float f10 = motionPaths2.width;
             float f11 = motionPaths.height;
@@ -1153,10 +1155,10 @@ public class MotionController {
             return;
         }
         MotionPaths motionPaths = this.mEndMotionPath;
-        float f5 = motionPaths.f71x;
+        float f5 = motionPaths.x;
         MotionPaths motionPaths2 = this.mStartMotionPath;
-        float f6 = f5 - motionPaths2.f71x;
-        float f7 = motionPaths.f72y - motionPaths2.f72y;
+        float f6 = f5 - motionPaths2.x;
+        float f7 = motionPaths.y - motionPaths2.y;
         float f8 = (motionPaths.width - motionPaths2.width) + f6;
         float f9 = (motionPaths.height - motionPaths2.height) + f7;
         fArr[0] = (f6 * (1.0f - f2)) + (f8 * f2);
@@ -1170,7 +1172,7 @@ public class MotionController {
         HashMap map2 = this.mAttributesMap;
         SplineSet splineSet2 = map2 == null ? null : (SplineSet) map2.get("translationY");
         HashMap map3 = this.mAttributesMap;
-        SplineSet splineSet3 = map3 == null ? null : (SplineSet) map3.get("rotation");
+        SplineSet splineSet3 = map3 == null ? null : (SplineSet) map3.get(Key.ROTATION);
         HashMap map4 = this.mAttributesMap;
         SplineSet splineSet4 = map4 == null ? null : (SplineSet) map4.get("scaleX");
         HashMap map5 = this.mAttributesMap;
@@ -1180,7 +1182,7 @@ public class MotionController {
         HashMap map7 = this.mCycleMap;
         ViewOscillator viewOscillator2 = map7 == null ? null : (ViewOscillator) map7.get("translationY");
         HashMap map8 = this.mCycleMap;
-        ViewOscillator viewOscillator3 = map8 == null ? null : (ViewOscillator) map8.get("rotation");
+        ViewOscillator viewOscillator3 = map8 == null ? null : (ViewOscillator) map8.get(Key.ROTATION);
         HashMap map9 = this.mCycleMap;
         ViewOscillator viewOscillator4 = map9 == null ? null : (ViewOscillator) map9.get("scaleX");
         HashMap map10 = this.mCycleMap;
@@ -1224,11 +1226,11 @@ public class MotionController {
             }
         } else {
             MotionPaths motionPaths = this.mEndMotionPath;
-            float f5 = motionPaths.f71x;
+            float f5 = motionPaths.x;
             MotionPaths motionPaths2 = this.mStartMotionPath;
-            float f6 = f5 - motionPaths2.f71x;
+            float f6 = f5 - motionPaths2.x;
             ViewOscillator viewOscillator6 = viewOscillator5;
-            float f7 = motionPaths.f72y - motionPaths2.f72y;
+            float f7 = motionPaths.y - motionPaths2.y;
             ViewOscillator viewOscillator7 = viewOscillator4;
             float f8 = (motionPaths.width - motionPaths2.width) + f6;
             float f9 = (motionPaths.height - motionPaths2.height) + f7;
@@ -1261,17 +1263,17 @@ public class MotionController {
     void positionKeyframe(View view, KeyPositionBase keyPositionBase, float f, float f2, String[] strArr, float[] fArr) {
         RectF rectF = new RectF();
         MotionPaths motionPaths = this.mStartMotionPath;
-        float f3 = motionPaths.f71x;
+        float f3 = motionPaths.x;
         rectF.left = f3;
-        float f4 = motionPaths.f72y;
+        float f4 = motionPaths.y;
         rectF.top = f4;
         rectF.right = f3 + motionPaths.width;
         rectF.bottom = f4 + motionPaths.height;
         RectF rectF2 = new RectF();
         MotionPaths motionPaths2 = this.mEndMotionPath;
-        float f5 = motionPaths2.f71x;
+        float f5 = motionPaths2.x;
         rectF2.left = f5;
-        float f6 = motionPaths2.f72y;
+        float f6 = motionPaths2.y;
         rectF2.top = f6;
         rectF2.right = f5 + motionPaths2.width;
         rectF2.bottom = f6 + motionPaths2.height;

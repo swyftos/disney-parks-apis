@@ -1,6 +1,5 @@
 package kotlin.reflect.jvm.internal.impl.builtins.jvm;
 
-import ch.qos.logback.core.CoreConstants;
 import java.lang.annotation.Annotation;
 import java.util.Collection;
 import java.util.HashMap;
@@ -28,7 +27,7 @@ import kotlin.text.StringsKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nJavaToKotlinClassMap.kt\nKotlin\n*S Kotlin\n*F\n+ 1 JavaToKotlinClassMap.kt\norg/jetbrains/kotlin/builtins/jvm/JavaToKotlinClassMap\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,218:1\n49#1,2:220\n49#1,2:222\n49#1,2:224\n49#1,2:226\n49#1,2:228\n49#1,2:230\n49#1,2:232\n49#1,2:234\n1#2:219\n*S KotlinDebug\n*F\n+ 1 JavaToKotlinClassMap.kt\norg/jetbrains/kotlin/builtins/jvm/JavaToKotlinClassMap\n*L\n54#1:220,2\n55#1:222,2\n56#1:224,2\n57#1:226,2\n58#1:228,2\n59#1:230,2\n60#1:232,2\n61#1:234,2\n*E\n"})
 public final class JavaToKotlinClassMap {
     private static final ClassId CLASS_CLASS_ID;
@@ -114,7 +113,7 @@ public final class JavaToKotlinClassMap {
         Name nameShortName = StandardNames.FqNames.mapEntry.shortName();
         Intrinsics.checkNotNullExpressionValue(nameShortName, "shortName(...)");
         ClassId classIdCreateNestedClassId = classId9.createNestedClassId(nameShortName);
-        List listListOf = CollectionsKt.listOf((Object[]) new PlatformMutabilityMapping[]{platformMutabilityMapping, platformMutabilityMapping2, platformMutabilityMapping3, platformMutabilityMapping4, platformMutabilityMapping5, platformMutabilityMapping6, platformMutabilityMapping7, new PlatformMutabilityMapping(javaToKotlinClassMap.classId(Map.Entry.class), classIdCreateNestedClassId, new ClassId(classIdCreateNestedClassId.getPackageFqName(), FqNamesUtilKt.tail(StandardNames.FqNames.mutableMapEntry, classIdCreateNestedClassId.getPackageFqName()), false))});
+        List listListOf = CollectionsKt.listOf(new PlatformMutabilityMapping[]{platformMutabilityMapping, platformMutabilityMapping2, platformMutabilityMapping3, platformMutabilityMapping4, platformMutabilityMapping5, platformMutabilityMapping6, platformMutabilityMapping7, new PlatformMutabilityMapping(javaToKotlinClassMap.classId(Map.Entry.class), classIdCreateNestedClassId, new ClassId(classIdCreateNestedClassId.getPackageFqName(), FqNamesUtilKt.tail(StandardNames.FqNames.mutableMapEntry, classIdCreateNestedClassId.getPackageFqName()), false))});
         mutabilityMappings = listListOf;
         javaToKotlinClassMap.addTopLevel(Object.class, StandardNames.FqNames.any);
         javaToKotlinClassMap.addTopLevel(String.class, StandardNames.FqNames.string);
@@ -199,16 +198,16 @@ public final class JavaToKotlinClassMap {
 
         @NotNull
         public String toString() {
-            return "PlatformMutabilityMapping(javaClass=" + this.javaClass + ", kotlinReadOnly=" + this.kotlinReadOnly + ", kotlinMutable=" + this.kotlinMutable + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "PlatformMutabilityMapping(javaClass=" + this.javaClass + ", kotlinReadOnly=" + this.kotlinReadOnly + ", kotlinMutable=" + this.kotlinMutable + ')';
         }
 
-        public PlatformMutabilityMapping(@NotNull ClassId javaClass, @NotNull ClassId kotlinReadOnly, @NotNull ClassId kotlinMutable) {
-            Intrinsics.checkNotNullParameter(javaClass, "javaClass");
-            Intrinsics.checkNotNullParameter(kotlinReadOnly, "kotlinReadOnly");
-            Intrinsics.checkNotNullParameter(kotlinMutable, "kotlinMutable");
-            this.javaClass = javaClass;
-            this.kotlinReadOnly = kotlinReadOnly;
-            this.kotlinMutable = kotlinMutable;
+        public PlatformMutabilityMapping(@NotNull ClassId classId, @NotNull ClassId classId2, @NotNull ClassId classId3) {
+            Intrinsics.checkNotNullParameter(classId, "javaClass");
+            Intrinsics.checkNotNullParameter(classId2, "kotlinReadOnly");
+            Intrinsics.checkNotNullParameter(classId3, "kotlinMutable");
+            this.javaClass = classId;
+            this.kotlinReadOnly = classId2;
+            this.kotlinMutable = classId3;
         }
 
         @NotNull
@@ -229,11 +228,11 @@ public final class JavaToKotlinClassMap {
     }
 
     @Nullable
-    public final ClassId mapKotlinToJava(@NotNull FqNameUnsafe kotlinFqName) {
-        Intrinsics.checkNotNullParameter(kotlinFqName, "kotlinFqName");
-        if (!isKotlinFunctionWithBigArity(kotlinFqName, NUMBERED_FUNCTION_PREFIX) && !isKotlinFunctionWithBigArity(kotlinFqName, NUMBERED_SUSPEND_FUNCTION_PREFIX)) {
-            if (!isKotlinFunctionWithBigArity(kotlinFqName, NUMBERED_K_FUNCTION_PREFIX) && !isKotlinFunctionWithBigArity(kotlinFqName, NUMBERED_K_SUSPEND_FUNCTION_PREFIX)) {
-                return (ClassId) kotlinToJava.get(kotlinFqName);
+    public final ClassId mapKotlinToJava(@NotNull FqNameUnsafe fqNameUnsafe) {
+        Intrinsics.checkNotNullParameter(fqNameUnsafe, "kotlinFqName");
+        if (!isKotlinFunctionWithBigArity(fqNameUnsafe, NUMBERED_FUNCTION_PREFIX) && !isKotlinFunctionWithBigArity(fqNameUnsafe, NUMBERED_SUSPEND_FUNCTION_PREFIX)) {
+            if (!isKotlinFunctionWithBigArity(fqNameUnsafe, NUMBERED_K_FUNCTION_PREFIX) && !isKotlinFunctionWithBigArity(fqNameUnsafe, NUMBERED_K_SUSPEND_FUNCTION_PREFIX)) {
+                return (ClassId) kotlinToJava.get(fqNameUnsafe);
             }
             return K_FUNCTION_CLASS_ID;
         }

@@ -11,7 +11,7 @@ import androidx.annotation.Nullable;
 import androidx.annotation.StyleRes;
 import com.google.android.material.R;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class SideSheetDialog extends SheetDialog {
     private static final int SIDE_SHEET_DIALOG_THEME_ATTR = R.attr.sideSheetDialogTheme;
     private static final int SIDE_SHEET_DIALOG_DEFAULT_THEME_RES = R.style.Theme_Material3_Light_SideSheetDialog;
@@ -21,7 +21,7 @@ public class SideSheetDialog extends SheetDialog {
         return 3;
     }
 
-    @Override // com.google.android.material.sidesheet.SheetDialog, android.app.Dialog, android.content.DialogInterface
+    @Override // com.google.android.material.sidesheet.SheetDialog
     public /* bridge */ /* synthetic */ void cancel() {
         super.cancel();
     }
@@ -31,37 +31,37 @@ public class SideSheetDialog extends SheetDialog {
         return super.isDismissWithSheetAnimationEnabled();
     }
 
-    @Override // com.google.android.material.sidesheet.SheetDialog, android.app.Dialog, android.view.Window.Callback
+    @Override // com.google.android.material.sidesheet.SheetDialog
     public /* bridge */ /* synthetic */ void onAttachedToWindow() {
         super.onAttachedToWindow();
     }
 
-    @Override // com.google.android.material.sidesheet.SheetDialog, android.app.Dialog, android.view.Window.Callback
+    @Override // com.google.android.material.sidesheet.SheetDialog
     public /* bridge */ /* synthetic */ void onDetachedFromWindow() {
         super.onDetachedFromWindow();
     }
 
-    @Override // com.google.android.material.sidesheet.SheetDialog, android.app.Dialog
+    @Override // com.google.android.material.sidesheet.SheetDialog
     public /* bridge */ /* synthetic */ void setCancelable(boolean z) {
         super.setCancelable(z);
     }
 
-    @Override // com.google.android.material.sidesheet.SheetDialog, android.app.Dialog
+    @Override // com.google.android.material.sidesheet.SheetDialog
     public /* bridge */ /* synthetic */ void setCanceledOnTouchOutside(boolean z) {
         super.setCanceledOnTouchOutside(z);
     }
 
-    @Override // com.google.android.material.sidesheet.SheetDialog, androidx.appcompat.app.AppCompatDialog, androidx.activity.ComponentDialog, android.app.Dialog
+    @Override // com.google.android.material.sidesheet.SheetDialog
     public /* bridge */ /* synthetic */ void setContentView(@LayoutRes int i) {
         super.setContentView(i);
     }
 
-    @Override // com.google.android.material.sidesheet.SheetDialog, androidx.appcompat.app.AppCompatDialog, androidx.activity.ComponentDialog, android.app.Dialog
+    @Override // com.google.android.material.sidesheet.SheetDialog
     public /* bridge */ /* synthetic */ void setContentView(@Nullable View view) {
         super.setContentView(view);
     }
 
-    @Override // com.google.android.material.sidesheet.SheetDialog, androidx.appcompat.app.AppCompatDialog, androidx.activity.ComponentDialog, android.app.Dialog
+    @Override // com.google.android.material.sidesheet.SheetDialog
     public /* bridge */ /* synthetic */ void setContentView(@Nullable View view, @Nullable ViewGroup.LayoutParams layoutParams) {
         super.setContentView(view, layoutParams);
     }

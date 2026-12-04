@@ -4,7 +4,7 @@ import androidx.media3.common.MimeTypes;
 import androidx.media3.extractor.metadata.mp4.MotionPhotoMetadata;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class MotionPhotoDescription {
     public final List items;
     public final long photoPresentationTimestampUs;

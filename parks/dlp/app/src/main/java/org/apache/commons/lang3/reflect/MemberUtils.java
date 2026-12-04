@@ -1,6 +1,5 @@
 package org.apache.commons.lang3.reflect;
 
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.lang.reflect.AccessibleObject;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Member;
@@ -8,7 +7,7 @@ import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import org.apache.commons.lang3.ClassUtils;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 abstract class MemberUtils {
     private static final Class[] WIDENING_PRIMITIVE_TYPES = {Byte.TYPE, Short.TYPE, Character.TYPE, Integer.TYPE, Long.TYPE, Float.TYPE, Double.TYPE};
 
@@ -21,14 +20,12 @@ abstract class MemberUtils {
         private final Class[] parameterTypes;
 
         /* JADX INFO: Access modifiers changed from: private */
-        /* JADX INFO: renamed from: of */
-        public static Executable m1965of(Constructor constructor) {
+        public static Executable of(Constructor constructor) {
             return new Executable(constructor);
         }
 
         /* JADX INFO: Access modifiers changed from: private */
-        /* JADX INFO: renamed from: of */
-        public static Executable m1966of(Method method) {
+        public static Executable of(Method method) {
             return new Executable(method);
         }
 
@@ -52,11 +49,11 @@ abstract class MemberUtils {
     }
 
     static int compareConstructorFit(Constructor constructor, Constructor constructor2, Class[] clsArr) {
-        return compareParameterTypes(Executable.m1965of(constructor), Executable.m1965of(constructor2), clsArr);
+        return compareParameterTypes(Executable.of(constructor), Executable.of(constructor2), clsArr);
     }
 
     static int compareMethodFit(Method method, Method method2, Class[] clsArr) {
-        return compareParameterTypes(Executable.m1966of(method), Executable.m1966of(method2), clsArr);
+        return compareParameterTypes(Executable.of(method), Executable.of(method2), clsArr);
     }
 
     private static int compareParameterTypes(Executable executable, Executable executable2, Class[] clsArr) {
@@ -67,7 +64,7 @@ abstract class MemberUtils {
         if (cls2.isPrimitive()) {
             return getPrimitivePromotionCost(cls, cls2);
         }
-        float f = BitmapDescriptorFactory.HUE_RED;
+        float f = 0.0f;
         while (cls != null && !cls2.equals(cls)) {
             if (cls2.isInterface() && ClassUtils.isAssignable((Class<?>) cls, (Class<?>) cls2)) {
                 f += 0.25f;
@@ -85,7 +82,7 @@ abstract class MemberUtils {
             return 1.5f;
         }
         if (cls.isPrimitive()) {
-            f = BitmapDescriptorFactory.HUE_RED;
+            f = 0.0f;
         } else {
             cls = ClassUtils.wrapperToPrimitive(cls);
             f = 0.1f;
@@ -120,7 +117,7 @@ abstract class MemberUtils {
             return Float.MAX_VALUE;
         }
         boolean z = false;
-        float objectTransformationCost2 = BitmapDescriptorFactory.HUE_RED;
+        float objectTransformationCost2 = 0.0f;
         for (int i = 0; i < j; i++) {
             objectTransformationCost2 += getObjectTransformationCost(clsArr[i], parameterTypes[i]);
         }
@@ -150,7 +147,7 @@ abstract class MemberUtils {
     }
 
     static boolean isMatchingConstructor(Constructor constructor, Class[] clsArr) {
-        return isMatchingExecutable(Executable.m1965of(constructor), clsArr);
+        return isMatchingExecutable(Executable.of(constructor), clsArr);
     }
 
     private static boolean isMatchingExecutable(Executable executable, Class[] clsArr) {
@@ -179,7 +176,7 @@ abstract class MemberUtils {
     }
 
     static boolean isMatchingMethod(Method method, Class[] clsArr) {
-        return isMatchingExecutable(Executable.m1966of(method), clsArr);
+        return isMatchingExecutable(Executable.of(method), clsArr);
     }
 
     static boolean isPublic(Member member) {

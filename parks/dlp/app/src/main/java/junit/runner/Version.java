@@ -1,13 +1,12 @@
 package junit.runner;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class Version {
-    /* JADX INFO: renamed from: id */
-    public static String m1833id() {
+    public static String id() {
         return "4.13";
     }
 
     public static void main(String[] strArr) {
-        System.out.println(m1833id());
+        System.out.println(id());
     }
 }

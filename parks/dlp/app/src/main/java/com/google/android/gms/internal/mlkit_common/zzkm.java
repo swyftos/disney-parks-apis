@@ -2,14 +2,13 @@ package com.google.android.gms.internal.mlkit_common;
 
 import com.google.firebase.encoders.FieldDescriptor;
 import com.google.firebase.encoders.ObjectEncoder;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzkm implements ObjectEncoder {
     static final zzkm zza = new zzkm();
 
     static {
-        FieldDescriptor.Builder builder = FieldDescriptor.builder(TCEventPropertiesNames.TCD_LANGUAGE);
+        FieldDescriptor.Builder builder = FieldDescriptor.builder("language");
         zzay zzayVar = new zzay();
         zzayVar.zza(1);
         builder.withProperty(zzayVar.zzb()).build();
@@ -26,7 +25,6 @@ final class zzkm implements ObjectEncoder {
     private zzkm() {
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoder
     public final /* bridge */ /* synthetic */ void encode(Object obj, Object obj2) {
         throw null;
     }

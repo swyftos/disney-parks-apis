@@ -3,7 +3,7 @@ package androidx.camera.video.internal;
 import androidx.camera.core.impl.EncoderProfilesProxy;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class AutoValue_VideoValidatedEncoderProfilesProxy extends VideoValidatedEncoderProfilesProxy {
     private final List audioProfiles;
     private final EncoderProfilesProxy.AudioProfileProxy defaultAudioProfile;

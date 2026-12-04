@@ -5,10 +5,9 @@ import androidx.annotation.NonNull;
 import androidx.camera.core.impl.Timebase;
 import androidx.media3.common.MimeTypes;
 import com.google.auto.value.AutoValue;
-import com.tagcommander.lib.p193serverside.schemas.TCVideoEventPropertiesNames;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @AutoValue
 public abstract class AudioEncoderConfig implements EncoderConfig {
     public abstract int getBitrate();
@@ -40,7 +39,7 @@ public abstract class AudioEncoderConfig implements EncoderConfig {
     @NonNull
     public MediaFormat toMediaFormat() {
         MediaFormat mediaFormatCreateAudioFormat = MediaFormat.createAudioFormat(getMimeType(), getSampleRate(), getChannelCount());
-        mediaFormatCreateAudioFormat.setInteger(TCVideoEventPropertiesNames.TCV_BITRATE, getBitrate());
+        mediaFormatCreateAudioFormat.setInteger("bitrate", getBitrate());
         if (getProfile() != -1) {
             if (getMimeType().equals(MimeTypes.AUDIO_AAC)) {
                 mediaFormatCreateAudioFormat.setInteger("aac-profile", getProfile());

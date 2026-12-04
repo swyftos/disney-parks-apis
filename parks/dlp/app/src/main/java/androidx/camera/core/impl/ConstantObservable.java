@@ -7,7 +7,7 @@ import com.google.common.util.concurrent.ListenableFuture;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class ConstantObservable<T> implements Observable<T> {
     private static final ConstantObservable NULL_OBSERVABLE = new ConstantObservable(null);
     private final ListenableFuture mValueFuture;
@@ -45,6 +45,7 @@ public final class ConstantObservable<T> implements Observable<T> {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Multi-variable type inference failed */
     public /* synthetic */ void lambda$addObserver$0(Observable.Observer observer) {
         try {
             observer.onNewData(this.mValueFuture.get());

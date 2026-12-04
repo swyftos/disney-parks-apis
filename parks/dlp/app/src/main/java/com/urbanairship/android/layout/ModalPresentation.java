@@ -14,7 +14,7 @@ import com.urbanairship.json.JsonList;
 import com.urbanairship.json.JsonMap;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ModalPresentation extends BasePresentation {
     private final ModalPlacement defaultPlacement;
     private final boolean disableBackButton;
@@ -29,6 +29,7 @@ public class ModalPresentation extends BasePresentation {
         this.disableBackButton = z2;
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.urbanairship.json.JsonException */
     @NonNull
     public static ModalPresentation fromJson(@NonNull JsonMap jsonMap) throws JsonException {
         JsonMap jsonMapOptMap = jsonMap.opt("default_placement").optMap();

@@ -1,6 +1,6 @@
 package org.bouncycastle.math.raw;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class Nat384 {
     public static void mul(int[] iArr, int[] iArr2, int[] iArr3) {
         Nat192.mul(iArr, iArr2, iArr3);

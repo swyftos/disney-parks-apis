@@ -10,7 +10,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class WebvttSubtitle implements Subtitle {
     private final List cueInfos;
     private final long[] cueTimesUs;
@@ -54,7 +54,8 @@ final class WebvttSubtitle implements Subtitle {
     }
 
     @Override // androidx.media3.extractor.text.Subtitle
-    public List getCues(long j) {
+    /* JADX INFO: renamed from: getCues */
+    public List mo440getCues(long j) {
         ArrayList arrayList = new ArrayList();
         ArrayList arrayList2 = new ArrayList();
         for (int i = 0; i < this.cueInfos.size(); i++) {

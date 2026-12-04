@@ -4,13 +4,13 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import com.github.penfeizhou.animation.apng.p029io.APNGReader;
-import com.github.penfeizhou.animation.apng.p029io.APNGWriter;
+import com.github.penfeizhou.animation.apng.io.APNGReader;
+import com.github.penfeizhou.animation.apng.io.APNGWriter;
 import com.github.penfeizhou.animation.decode.Frame;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class StillFrame extends Frame<APNGReader, APNGWriter> {
     public StillFrame(APNGReader aPNGReader) {
         super(aPNGReader);

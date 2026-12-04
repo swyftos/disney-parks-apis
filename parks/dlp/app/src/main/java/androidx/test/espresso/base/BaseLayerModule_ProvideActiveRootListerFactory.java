@@ -3,7 +3,7 @@ package androidx.test.espresso.base;
 import androidx.test.espresso.core.internal.deps.dagger.internal.Preconditions;
 import javax.inject.Provider;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class BaseLayerModule_ProvideActiveRootListerFactory implements Provider<ActiveRootLister> {
     private final BaseLayerModule module;
     private final Provider rootsOracleProvider;
@@ -21,10 +21,8 @@ public final class BaseLayerModule_ProvideActiveRootListerFactory implements Pro
         return (ActiveRootLister) Preconditions.checkNotNullFromProvides(baseLayerModule.provideActiveRootLister((RootsOracle) obj));
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // javax.inject.Provider
-    /* JADX INFO: renamed from: get */
-    public ActiveRootLister get2() {
-        return provideActiveRootLister(this.module, this.rootsOracleProvider.get2());
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public ActiveRootLister m38get() {
+        return provideActiveRootLister(this.module, this.rootsOracleProvider.get());
     }
 }

@@ -17,7 +17,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class IntentSanitizer {
     private boolean mAllowAnyComponent;
     private boolean mAllowClipDataText;
@@ -315,7 +315,7 @@ public class IntentSanitizer {
         @SuppressLint({"BuilderSetStyle"})
         public Builder allowAction(Predicate<String> predicate) {
             Preconditions.checkNotNull(predicate);
-            this.mAllowedActions = this.mAllowedActions.m133or(predicate);
+            this.mAllowedActions = this.mAllowedActions.or(predicate);
             return this;
         }
 
@@ -339,7 +339,7 @@ public class IntentSanitizer {
         @SuppressLint({"BuilderSetStyle"})
         public Builder allowData(Predicate<Uri> predicate) {
             Preconditions.checkNotNull(predicate);
-            this.mAllowedData = this.mAllowedData.m133or(predicate);
+            this.mAllowedData = this.mAllowedData.or(predicate);
             return this;
         }
 
@@ -353,7 +353,7 @@ public class IntentSanitizer {
         @SuppressLint({"BuilderSetStyle"})
         public Builder allowType(Predicate<String> predicate) {
             Preconditions.checkNotNull(predicate);
-            this.mAllowedTypes = this.mAllowedTypes.m133or(predicate);
+            this.mAllowedTypes = this.mAllowedTypes.or(predicate);
             return this;
         }
 
@@ -367,7 +367,7 @@ public class IntentSanitizer {
         @SuppressLint({"BuilderSetStyle"})
         public Builder allowCategory(Predicate<String> predicate) {
             Preconditions.checkNotNull(predicate);
-            this.mAllowedCategories = this.mAllowedCategories.m133or(predicate);
+            this.mAllowedCategories = this.mAllowedCategories.or(predicate);
             return this;
         }
 
@@ -381,7 +381,7 @@ public class IntentSanitizer {
         @SuppressLint({"BuilderSetStyle"})
         public Builder allowPackage(Predicate<String> predicate) {
             Preconditions.checkNotNull(predicate);
-            this.mAllowedPackages = this.mAllowedPackages.m133or(predicate);
+            this.mAllowedPackages = this.mAllowedPackages.or(predicate);
             return this;
         }
 
@@ -401,7 +401,7 @@ public class IntentSanitizer {
         public Builder allowComponent(Predicate<ComponentName> predicate) {
             Preconditions.checkNotNull(predicate);
             this.mAllowSomeComponents = true;
-            this.mAllowedComponents = this.mAllowedComponents.m133or(predicate);
+            this.mAllowedComponents = this.mAllowedComponents.or(predicate);
             return this;
         }
 
@@ -458,14 +458,14 @@ public class IntentSanitizer {
         @SuppressLint({"BuilderSetStyle"})
         public Builder allowClipDataUri(Predicate<Uri> predicate) {
             Preconditions.checkNotNull(predicate);
-            this.mAllowedClipDataUri = this.mAllowedClipDataUri.m133or(predicate);
+            this.mAllowedClipDataUri = this.mAllowedClipDataUri.or(predicate);
             return this;
         }
 
         @SuppressLint({"BuilderSetStyle"})
         public Builder allowClipData(Predicate<ClipData> predicate) {
             Preconditions.checkNotNull(predicate);
-            this.mAllowedClipData = this.mAllowedClipData.m133or(predicate);
+            this.mAllowedClipData = this.mAllowedClipData.or(predicate);
             return this;
         }
 
@@ -510,7 +510,7 @@ public class IntentSanitizer {
                     }
                 };
             }
-            this.mAllowedExtras.put(str, predicate2.m133or(predicate));
+            this.mAllowedExtras.put(str, predicate2.or(predicate));
             return this;
         }
 

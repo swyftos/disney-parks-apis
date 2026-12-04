@@ -3,14 +3,12 @@ package com.microsoft.appcenter.crashes.model;
 import com.microsoft.appcenter.ingestion.models.Device;
 import java.util.Date;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ErrorReport {
     private Date appErrorTime;
     private Date appStartTime;
     private Device device;
-
-    /* JADX INFO: renamed from: id */
-    private String f3663id;
+    private String id;
     private String stackTrace;
     private String threadName;
 
@@ -20,11 +18,11 @@ public class ErrorReport {
     }
 
     public String getId() {
-        return this.f3663id;
+        return this.id;
     }
 
     public void setId(String str) {
-        this.f3663id = str;
+        this.id = str;
     }
 
     public String getThreadName() {

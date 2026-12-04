@@ -8,7 +8,7 @@ import okhttp3.ResponseBody;
 import retrofit2.Converter;
 import retrofit2.Retrofit;
 
-/* JADX INFO: loaded from: classes7.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class ScalarsConverterFactory extends Converter.Factory {
     public static ScalarsConverterFactory create() {
         return new ScalarsConverterFactory();

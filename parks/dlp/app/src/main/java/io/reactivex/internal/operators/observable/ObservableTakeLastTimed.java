@@ -8,8 +8,9 @@ import io.reactivex.internal.disposables.DisposableHelper;
 import io.reactivex.internal.queue.SpscLinkedArrayQueue;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
+import kotlin.jvm.internal.LongCompanionObject;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class ObservableTakeLastTimed<T> extends AbstractObservableWithUpstream {
     final int bufferSize;
     final long count;
@@ -70,7 +71,7 @@ public final class ObservableTakeLastTimed<T> extends AbstractObservableWithUpst
             long jNow = this.scheduler.now(this.unit);
             long j = this.time;
             long j2 = this.count;
-            boolean z = j2 == Long.MAX_VALUE;
+            boolean z = j2 == LongCompanionObject.MAX_VALUE;
             spscLinkedArrayQueue.offer(Long.valueOf(jNow), obj);
             while (!spscLinkedArrayQueue.isEmpty()) {
                 if (((Long) spscLinkedArrayQueue.peek()).longValue() > jNow - j && (z || (spscLinkedArrayQueue.size() >> 1) <= j2)) {

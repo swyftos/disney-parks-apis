@@ -3,14 +3,10 @@ package org.apache.commons.lang3;
 import org.apache.commons.lang3.builder.AbstractSupplier;
 import org.apache.commons.lang3.function.ToBooleanBiFunction;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class Strings {
-
-    /* JADX INFO: renamed from: CI */
-    public static final Strings f3986CI;
-
-    /* JADX INFO: renamed from: CS */
-    public static final Strings f3987CS;
+    public static final Strings CI;
+    public static final Strings CS;
     private final boolean ignoreCase;
     private final boolean nullIsLess;
 
@@ -195,7 +191,7 @@ public abstract class Strings {
 
         @Override // org.apache.commons.lang3.Strings
         public boolean equals(String str, String str2) {
-            return Strings.m1952eq(str, str2);
+            return Strings.eq(str, str2);
         }
 
         @Override // org.apache.commons.lang3.Strings
@@ -211,8 +207,8 @@ public abstract class Strings {
 
     static {
         boolean z = true;
-        f3986CI = new CiStrings(z);
-        f3987CS = new CsStrings(z);
+        CI = new CiStrings(z);
+        CS = new CsStrings(z);
     }
 
     public static final Builder builder() {
@@ -231,8 +227,7 @@ public abstract class Strings {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX INFO: renamed from: eq */
-    public static boolean m1952eq(Object obj, Object obj2) {
+    public static boolean eq(Object obj, Object obj2) {
         if (obj == null) {
             return obj2 == null;
         }

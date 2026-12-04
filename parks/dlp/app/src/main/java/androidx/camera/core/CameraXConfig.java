@@ -18,7 +18,7 @@ import java.util.Objects;
 import java.util.UUID;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class CameraXConfig implements TargetConfig<CameraX> {
     private final OptionsBundle mConfig;
     static final Config.Option OPTION_CAMERA_FACTORY_PROVIDER = Config.Option.create("camerax.core.appConfig.cameraFactoryProvider", CameraFactory.Provider.class);
@@ -159,7 +159,7 @@ public final class CameraXConfig implements TargetConfig<CameraX> {
         }
 
         @NonNull
-        public Builder setMinimumLoggingLevel(@IntRange(from = 3, m4to = 6) int i) {
+        public Builder setMinimumLoggingLevel(@IntRange(from = 3, to = 6) int i) {
             getMutableConfig().insertOption(CameraXConfig.OPTION_MIN_LOGGING_LEVEL, Integer.valueOf(i));
             return this;
         }

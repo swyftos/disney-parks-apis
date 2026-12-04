@@ -6,7 +6,7 @@ import ch.qos.logback.core.sift.SiftingJoranConfiguratorBase;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class AppenderFactoryUsingJoran extends AbstractAppenderFactoryUsingJoran<ILoggingEvent> {
     AppenderFactoryUsingJoran(List list, String str, Map map) {
         super(list, str, map);

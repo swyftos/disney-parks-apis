@@ -2,11 +2,9 @@ package org.bouncycastle.pqc.crypto.lms;
 
 import org.bouncycastle.crypto.Digest;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class LMSContext implements Digest {
-
-    /* JADX INFO: renamed from: C */
-    private final byte[] f4848C;
+    private final byte[] C;
     private volatile Digest digest;
     private final LMOtsPrivateKey key;
     private final byte[][] path;
@@ -19,7 +17,7 @@ public class LMSContext implements Digest {
         this.key = lMOtsPrivateKey;
         this.sigParams = lMSigParameters;
         this.digest = digest;
-        this.f4848C = bArr;
+        this.C = bArr;
         this.path = bArr2;
         this.publicKey = null;
         this.signature = null;
@@ -29,7 +27,7 @@ public class LMSContext implements Digest {
         this.publicKey = lMOtsPublicKey;
         this.signature = obj;
         this.digest = digest;
-        this.f4848C = null;
+        this.C = null;
         this.key = null;
         this.sigParams = null;
         this.path = null;
@@ -46,7 +44,7 @@ public class LMSContext implements Digest {
     }
 
     byte[] getC() {
-        return this.f4848C;
+        return this.C;
     }
 
     @Override // org.bouncycastle.crypto.Digest

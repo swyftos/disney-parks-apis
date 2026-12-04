@@ -4,7 +4,7 @@ import java.io.IOException;
 import org.bouncycastle.cert.X509CertificateHolder;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class DANEEntry {
     public static final int CERT_USAGE_ACCEPT = 3;
     public static final int CERT_USAGE_CA = 0;

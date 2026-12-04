@@ -22,7 +22,6 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.appcompat.widget.AppCompatImageView;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.R;
 import com.google.android.material.resources.MaterialResources;
 import com.google.android.material.shape.MaterialShapeDrawable;
@@ -31,7 +30,7 @@ import com.google.android.material.shape.ShapeAppearancePathProvider;
 import com.google.android.material.shape.Shapeable;
 import com.google.android.material.theme.overlay.MaterialThemeOverlay;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ShapeableImageView extends AppCompatImageView implements Shapeable {
     private static final int DEF_STYLE_RES = R.style.Widget_MaterialComponents_ShapeableImageView;
     private final Paint borderPaint;
@@ -62,6 +61,7 @@ public class ShapeableImageView extends AppCompatImageView implements Shapeable 
     }
 
     /* JADX WARN: Illegal instructions before constructor call */
+    /* JADX WARN: Multi-variable type inference failed */
     public ShapeableImageView(Context context, @Nullable AttributeSet attributeSet, int i) {
         int i2 = DEF_STYLE_RES;
         super(MaterialThemeOverlay.wrap(context, attributeSet, i, i2), attributeSet, i);
@@ -101,45 +101,47 @@ public class ShapeableImageView extends AppCompatImageView implements Shapeable 
         setOutlineProvider(new OutlineProvider());
     }
 
-    @Override // android.widget.ImageView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
+        super/*android.view.View*/.onMeasure(i, i2);
         if (!this.hasAdjustedPaddingAfterLayoutDirectionResolved && isLayoutDirectionResolved()) {
             this.hasAdjustedPaddingAfterLayoutDirectionResolved = true;
             if (isPaddingRelative() || isContentPaddingRelative()) {
-                setPaddingRelative(super.getPaddingStart(), super.getPaddingTop(), super.getPaddingEnd(), super.getPaddingBottom());
+                setPaddingRelative(super/*android.view.View*/.getPaddingStart(), super/*android.view.View*/.getPaddingTop(), super/*android.view.View*/.getPaddingEnd(), super/*android.view.View*/.getPaddingBottom());
             } else {
-                setPadding(super.getPaddingLeft(), super.getPaddingTop(), super.getPaddingRight(), super.getPaddingBottom());
+                setPadding(super/*android.view.View*/.getPaddingLeft(), super/*android.view.View*/.getPaddingTop(), super/*android.view.View*/.getPaddingRight(), super/*android.view.View*/.getPaddingBottom());
             }
         }
     }
 
-    @Override // android.widget.ImageView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
+        super/*android.view.View*/.onDraw(canvas);
         canvas.drawPath(this.maskPath, this.clearPaint);
         drawStroke(canvas);
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
+        super/*android.view.View*/.onSizeChanged(i, i2, i3, i4);
         updateShapeMask(i, i2);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setContentPadding(@Dimension int i, @Dimension int i2, @Dimension int i3, @Dimension int i4) {
         this.startContentPadding = Integer.MIN_VALUE;
         this.endContentPadding = Integer.MIN_VALUE;
-        super.setPadding((super.getPaddingLeft() - this.leftContentPadding) + i, (super.getPaddingTop() - this.topContentPadding) + i2, (super.getPaddingRight() - this.rightContentPadding) + i3, (super.getPaddingBottom() - this.bottomContentPadding) + i4);
+        super/*android.view.View*/.setPadding((super/*android.view.View*/.getPaddingLeft() - this.leftContentPadding) + i, (super/*android.view.View*/.getPaddingTop() - this.topContentPadding) + i2, (super/*android.view.View*/.getPaddingRight() - this.rightContentPadding) + i3, (super/*android.view.View*/.getPaddingBottom() - this.bottomContentPadding) + i4);
         this.leftContentPadding = i;
         this.topContentPadding = i2;
         this.rightContentPadding = i3;
         this.bottomContentPadding = i4;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @RequiresApi(17)
     public void setContentPaddingRelative(@Dimension int i, @Dimension int i2, @Dimension int i3, @Dimension int i4) {
-        super.setPaddingRelative((super.getPaddingStart() - getContentPaddingStart()) + i, (super.getPaddingTop() - this.topContentPadding) + i2, (super.getPaddingEnd() - getContentPaddingEnd()) + i3, (super.getPaddingBottom() - this.bottomContentPadding) + i4);
+        super/*android.view.View*/.setPaddingRelative((super/*android.view.View*/.getPaddingStart() - getContentPaddingStart()) + i, (super/*android.view.View*/.getPaddingTop() - this.topContentPadding) + i2, (super/*android.view.View*/.getPaddingEnd() - getContentPaddingEnd()) + i3, (super/*android.view.View*/.getPaddingBottom() - this.bottomContentPadding) + i4);
         this.leftContentPadding = isRtl() ? i3 : i;
         this.topContentPadding = i2;
         if (!isRtl()) {
@@ -211,56 +213,58 @@ public class ShapeableImageView extends AppCompatImageView implements Shapeable 
         return this.topContentPadding;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private boolean isRtl() {
         return getLayoutDirection() == 1;
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void setPadding(@Dimension int i, @Dimension int i2, @Dimension int i3, @Dimension int i4) {
-        super.setPadding(i + getContentPaddingLeft(), i2 + getContentPaddingTop(), i3 + getContentPaddingRight(), i4 + getContentPaddingBottom());
+        super/*android.view.View*/.setPadding(i + getContentPaddingLeft(), i2 + getContentPaddingTop(), i3 + getContentPaddingRight(), i4 + getContentPaddingBottom());
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void setPaddingRelative(@Dimension int i, @Dimension int i2, @Dimension int i3, @Dimension int i4) {
-        super.setPaddingRelative(i + getContentPaddingStart(), i2 + getContentPaddingTop(), i3 + getContentPaddingEnd(), i4 + getContentPaddingBottom());
+        super/*android.view.View*/.setPaddingRelative(i + getContentPaddingStart(), i2 + getContentPaddingTop(), i3 + getContentPaddingEnd(), i4 + getContentPaddingBottom());
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     @Dimension
     public int getPaddingBottom() {
-        return super.getPaddingBottom() - getContentPaddingBottom();
+        return super/*android.view.View*/.getPaddingBottom() - getContentPaddingBottom();
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     @Dimension
     public int getPaddingEnd() {
-        return super.getPaddingEnd() - getContentPaddingEnd();
+        return super/*android.view.View*/.getPaddingEnd() - getContentPaddingEnd();
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     @Dimension
     public int getPaddingLeft() {
-        return super.getPaddingLeft() - getContentPaddingLeft();
+        return super/*android.view.View*/.getPaddingLeft() - getContentPaddingLeft();
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     @Dimension
     public int getPaddingRight() {
-        return super.getPaddingRight() - getContentPaddingRight();
+        return super/*android.view.View*/.getPaddingRight() - getContentPaddingRight();
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     @Dimension
     public int getPaddingStart() {
-        return super.getPaddingStart() - getContentPaddingStart();
+        return super/*android.view.View*/.getPaddingStart() - getContentPaddingStart();
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     @Dimension
     public int getPaddingTop() {
-        return super.getPaddingTop() - getContentPaddingTop();
+        return super/*android.view.View*/.getPaddingTop() - getContentPaddingTop();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // com.google.android.material.shape.Shapeable
     public void setShapeAppearanceModel(@NonNull ShapeAppearanceModel shapeAppearanceModel) {
         this.shapeAppearanceModel = shapeAppearanceModel;
@@ -284,23 +288,25 @@ public class ShapeableImageView extends AppCompatImageView implements Shapeable 
         this.pathProvider.calculatePath(this.shapeAppearanceModel, 1.0f, this.destination, this.path);
         this.maskPath.rewind();
         this.maskPath.addPath(this.path);
-        this.maskRect.set(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, i, i2);
+        this.maskRect.set(0.0f, 0.0f, i, i2);
         this.maskPath.addRect(this.maskRect, Path.Direction.CCW);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void drawStroke(Canvas canvas) {
         if (this.strokeColor == null) {
             return;
         }
         this.borderPaint.setStrokeWidth(this.strokeWidth);
         int colorForState = this.strokeColor.getColorForState(getDrawableState(), this.strokeColor.getDefaultColor());
-        if (this.strokeWidth <= BitmapDescriptorFactory.HUE_RED || colorForState == 0) {
+        if (this.strokeWidth <= 0.0f || colorForState == 0) {
             return;
         }
         this.borderPaint.setColor(colorForState);
         canvas.drawPath(this.path, this.borderPaint);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setStrokeColorResource(@ColorRes int i) {
         setStrokeColor(AppCompatResources.getColorStateList(getContext(), i));
     }
@@ -310,6 +316,7 @@ public class ShapeableImageView extends AppCompatImageView implements Shapeable 
         return this.strokeColor;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setStrokeWidth(@Dimension float f) {
         if (this.strokeWidth != f) {
             this.strokeWidth = f;
@@ -317,6 +324,7 @@ public class ShapeableImageView extends AppCompatImageView implements Shapeable 
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setStrokeWidthResource(@DimenRes int i) {
         setStrokeWidth(getResources().getDimensionPixelSize(i));
     }
@@ -326,6 +334,7 @@ public class ShapeableImageView extends AppCompatImageView implements Shapeable 
         return this.strokeWidth;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setStrokeColor(@Nullable ColorStateList colorStateList) {
         this.strokeColor = colorStateList;
         invalidate();

@@ -5,7 +5,7 @@ import com.amazonaws.AmazonServiceException;
 import java.io.InterruptedIOException;
 import java.net.SocketTimeoutException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class RetryUtils {
     public static boolean isThrottlingException(AmazonServiceException amazonServiceException) {
         if (amazonServiceException == null) {

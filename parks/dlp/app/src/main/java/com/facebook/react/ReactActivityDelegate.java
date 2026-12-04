@@ -15,7 +15,7 @@ import com.facebook.react.internal.featureflags.ReactNativeFeatureFlags;
 import com.facebook.react.modules.core.PermissionListener;
 import com.facebook.systrace.Systrace;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class ReactActivityDelegate {
 
     @Nullable
@@ -53,6 +53,7 @@ public class ReactActivityDelegate {
         this.mMainComponentName = str;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public ReactActivityDelegate(@Nullable ReactActivity reactActivity, @Nullable String str) {
         this.mActivity = reactActivity;
         this.mMainComponentName = str;

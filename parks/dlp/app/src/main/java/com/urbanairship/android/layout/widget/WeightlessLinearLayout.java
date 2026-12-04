@@ -12,16 +12,17 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
 import androidx.core.view.GravityCompat;
 import androidx.core.view.ViewCompat;
-import ch.qos.logback.core.net.SyslogConstants;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import com.google.common.base.Ascii;
+import com.google.common.primitives.Ints;
 import com.urbanairship.android.layout.R;
+import com.urbanairship.android.layout.property.Color;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class WeightlessLinearLayout extends ViewGroup {
     public static final int HORIZONTAL = 0;
@@ -77,9 +78,9 @@ public class WeightlessLinearLayout extends ViewGroup {
     public void setGravity(int i) {
         if (this.gravity != i) {
             if ((8388615 & i) == 0) {
-                i |= GravityCompat.START;
+                i |= 8388611;
             }
-            if ((i & SyslogConstants.LOG_ALERT) == 0) {
+            if ((i & 112) == 0) {
                 i |= 48;
             }
             this.gravity = i;
@@ -92,7 +93,7 @@ public class WeightlessLinearLayout extends ViewGroup {
     }
 
     public void setHorizontalGravity(int i) {
-        int i2 = i & GravityCompat.RELATIVE_HORIZONTAL_GRAVITY_MASK;
+        int i2 = i & 8388615;
         int i3 = this.gravity;
         if ((8388615 & i3) != i2) {
             this.gravity = i2 | ((-8388616) & i3);
@@ -101,9 +102,9 @@ public class WeightlessLinearLayout extends ViewGroup {
     }
 
     public void setVerticalGravity(int i) {
-        int i2 = i & SyslogConstants.LOG_ALERT;
+        int i2 = i & 112;
         int i3 = this.gravity;
-        if ((i3 & SyslogConstants.LOG_ALERT) != i2) {
+        if ((i3 & 112) != i2) {
             this.gravity = i2 | (i3 & (-113));
             requestLayout();
         }
@@ -229,20 +230,20 @@ public class WeightlessLinearLayout extends ViewGroup {
                 iCombineMeasuredStates = iCombineMeasuredStates;
             } else {
                 LayoutParams layoutParams = (LayoutParams) childAt.getLayoutParams();
-                if (layoutParams.maxHeightPercent > BitmapDescriptorFactory.HUE_RED) {
+                if (layoutParams.maxHeightPercent > 0.0f) {
                     arrayList2.add(childAt);
                 }
-                if (mode2 == 1073741824 && ((ViewGroup.MarginLayoutParams) layoutParams).height == 0 && layoutParams.maxHeightPercent > BitmapDescriptorFactory.HUE_RED) {
+                if (mode2 == 1073741824 && ((ViewGroup.MarginLayoutParams) layoutParams).height == 0 && layoutParams.maxHeightPercent > 0.0f) {
                     int i21 = this.totalLength;
                     this.totalLength = Math.max(i21, ((ViewGroup.MarginLayoutParams) layoutParams).topMargin + i21 + ((ViewGroup.MarginLayoutParams) layoutParams).bottomMargin);
                     view = childAt;
                     i16 = iMax3;
-                    i19 = 1073741824;
+                    i19 = Ints.MAX_POWER_OF_TWO;
                     z4 = true;
                 } else {
                     view = childAt;
                     int i22 = iMax3;
-                    if (((ViewGroup.MarginLayoutParams) layoutParams).height != 0 || layoutParams.maxHeightPercent <= BitmapDescriptorFactory.HUE_RED) {
+                    if (((ViewGroup.MarginLayoutParams) layoutParams).height != 0 || layoutParams.maxHeightPercent <= 0.0f) {
                         i17 = Integer.MIN_VALUE;
                     } else {
                         ((ViewGroup.MarginLayoutParams) layoutParams).height = -2;
@@ -251,7 +252,7 @@ public class WeightlessLinearLayout extends ViewGroup {
                     int marginStart = layoutParams.getMarginStart() + layoutParams.getMarginEnd();
                     if (((ViewGroup.MarginLayoutParams) layoutParams).width == 0) {
                         float f = layoutParams.maxWidthPercent;
-                        if (f > BitmapDescriptorFactory.HUE_RED) {
+                        if (f > 0.0f) {
                             ((ViewGroup.MarginLayoutParams) layoutParams).width = ((int) (size * f)) - marginStart;
                             i18 = 0;
                         } else {
@@ -273,7 +274,7 @@ public class WeightlessLinearLayout extends ViewGroup {
                     int measuredHeight = view.getMeasuredHeight();
                     int i25 = this.totalLength;
                     this.totalLength = Math.max(i25, measuredHeight + i25 + ((ViewGroup.MarginLayoutParams) layoutParams).topMargin + ((ViewGroup.MarginLayoutParams) layoutParams).bottomMargin);
-                    i19 = 1073741824;
+                    i19 = Ints.MAX_POWER_OF_TWO;
                 }
                 if (mode == i19 || ((ViewGroup.MarginLayoutParams) layoutParams).width != -1) {
                     z2 = false;
@@ -286,7 +287,7 @@ public class WeightlessLinearLayout extends ViewGroup {
                 iMax5 = Math.max(iMax5, measuredWidth);
                 iCombineMeasuredStates = View.combineMeasuredStates(iCombineMeasuredStates, view.getMeasuredState());
                 z5 = z5 && ((ViewGroup.MarginLayoutParams) layoutParams).width == -1;
-                if (layoutParams.maxHeightPercent > BitmapDescriptorFactory.HUE_RED) {
+                if (layoutParams.maxHeightPercent > 0.0f) {
                     if (!z2) {
                         marginStart2 = measuredWidth;
                     }
@@ -338,7 +339,7 @@ public class WeightlessLinearLayout extends ViewGroup {
                     if (childAt2.getVisibility() != 8) {
                         LayoutParams layoutParams2 = (LayoutParams) childAt2.getLayoutParams();
                         i15 = i31;
-                        if (((ViewGroup.MarginLayoutParams) layoutParams2).height == -2 && layoutParams2.maxHeightPercent == BitmapDescriptorFactory.HUE_RED && (childAt2 instanceof ShrinkableView) && ((ShrinkableView) childAt2).isShrinkable()) {
+                        if (((ViewGroup.MarginLayoutParams) layoutParams2).height == -2 && layoutParams2.maxHeightPercent == 0.0f && (childAt2 instanceof ShrinkableView) && ((ShrinkableView) childAt2).isShrinkable()) {
                             arrayList4.add(childAt2);
                             int measuredHeight2 = childAt2.getMeasuredHeight();
                             arrayList5.add(Integer.valueOf(measuredHeight2));
@@ -375,32 +376,32 @@ public class WeightlessLinearLayout extends ViewGroup {
                     float f3 = f2;
                     if (i40 == 0) {
                         float f4 = layoutParams3.maxWidthPercent;
-                        if (f4 > BitmapDescriptorFactory.HUE_RED) {
+                        if (f4 > 0.0f) {
                             if (i28 == 0 && mode == 0) {
                                 iMakeMeasureSpec = View.MeasureSpec.makeMeasureSpec(-2, 0);
                                 i12 = i28;
-                                i13 = 1073741824;
+                                i13 = Ints.MAX_POWER_OF_TWO;
                             } else {
                                 i12 = i28;
                                 int marginStart3 = ((int) (i12 * f4)) - (layoutParams3.getMarginStart() + layoutParams3.getMarginEnd());
-                                i13 = 1073741824;
-                                iMakeMeasureSpec = View.MeasureSpec.makeMeasureSpec(marginStart3, 1073741824);
+                                i13 = Ints.MAX_POWER_OF_TWO;
+                                iMakeMeasureSpec = View.MeasureSpec.makeMeasureSpec(marginStart3, Ints.MAX_POWER_OF_TWO);
                             }
                             arrayList = arrayList4;
                             i28 = i12;
                             childMeasureSpec2 = iMakeMeasureSpec;
                             i11 = i13;
                         } else {
-                            i11 = 1073741824;
+                            i11 = Ints.MAX_POWER_OF_TWO;
                             arrayList = arrayList4;
                             if (i40 != -1 && mode != 1073741824) {
-                                childMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(measuredWidth2, 1073741824);
+                                childMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(measuredWidth2, Ints.MAX_POWER_OF_TWO);
                             } else {
                                 childMeasureSpec2 = ViewGroup.getChildMeasureSpec(i, layoutParams3.getMarginStart() + layoutParams3.getMarginEnd(), ((ViewGroup.MarginLayoutParams) layoutParams3).width);
                             }
                         }
                     } else {
-                        i11 = 1073741824;
+                        i11 = Ints.MAX_POWER_OF_TWO;
                         arrayList = arrayList4;
                         if (i40 != -1) {
                             childMeasureSpec2 = ViewGroup.getChildMeasureSpec(i, layoutParams3.getMarginStart() + layoutParams3.getMarginEnd(), ((ViewGroup.MarginLayoutParams) layoutParams3).width);
@@ -463,17 +464,17 @@ public class WeightlessLinearLayout extends ViewGroup {
                     i43 -= size3;
                     if (((ViewGroup.MarginLayoutParams) layoutParams5).width == 0) {
                         float f8 = layoutParams5.maxWidthPercent;
-                        if (f8 <= BitmapDescriptorFactory.HUE_RED) {
+                        if (f8 <= 0.0f) {
                             childMeasureSpec = ViewGroup.getChildMeasureSpec(i, getPaddingStart() + getPaddingEnd() + layoutParams5.getMarginStart() + layoutParams5.getMarginEnd(), ((ViewGroup.MarginLayoutParams) layoutParams5).width);
                         } else if (i5 == 0 && mode == 0) {
                             childMeasureSpec = View.MeasureSpec.makeMeasureSpec(-2, 0);
                         } else {
-                            childMeasureSpec = View.MeasureSpec.makeMeasureSpec(((int) (i5 * f8)) - (layoutParams5.getMarginStart() + layoutParams5.getMarginEnd()), 1073741824);
+                            childMeasureSpec = View.MeasureSpec.makeMeasureSpec(((int) (i5 * f8)) - (layoutParams5.getMarginStart() + layoutParams5.getMarginEnd()), Ints.MAX_POWER_OF_TWO);
                         }
                     } else {
                         childMeasureSpec = ViewGroup.getChildMeasureSpec(i, getPaddingStart() + getPaddingEnd() + layoutParams5.getMarginStart() + layoutParams5.getMarginEnd(), ((ViewGroup.MarginLayoutParams) layoutParams5).width);
                     }
-                    view3.measure(childMeasureSpec, View.MeasureSpec.makeMeasureSpec(size3, 1073741824));
+                    view3.measure(childMeasureSpec, View.MeasureSpec.makeMeasureSpec(size3, Ints.MAX_POWER_OF_TWO));
                     iCombineMeasuredStates2 = View.combineMeasuredStates(iCombineMeasuredStates2, view3.getMeasuredState() & (-256));
                 } else {
                     size2 = size2;
@@ -546,7 +547,7 @@ public class WeightlessLinearLayout extends ViewGroup {
     }
 
     private void forceUniformWidth(int i, int i2) {
-        int iMakeMeasureSpec = View.MeasureSpec.makeMeasureSpec(getMeasuredWidth(), 1073741824);
+        int iMakeMeasureSpec = View.MeasureSpec.makeMeasureSpec(getMeasuredWidth(), Ints.MAX_POWER_OF_TWO);
         for (int i3 = 0; i3 < i; i3++) {
             View childAt = getChildAt(i3);
             if (childAt.getVisibility() != 8) {
@@ -621,20 +622,20 @@ public class WeightlessLinearLayout extends ViewGroup {
                 iMax3 = iMax3;
             } else {
                 LayoutParams layoutParams = (LayoutParams) childAt.getLayoutParams();
-                if (layoutParams.maxWidthPercent > BitmapDescriptorFactory.HUE_RED) {
+                if (layoutParams.maxWidthPercent > 0.0f) {
                     arrayList2.add(childAt);
                 }
-                if (mode == 1073741824 && ((ViewGroup.MarginLayoutParams) layoutParams).width == 0 && layoutParams.maxWidthPercent > BitmapDescriptorFactory.HUE_RED) {
+                if (mode == 1073741824 && ((ViewGroup.MarginLayoutParams) layoutParams).width == 0 && layoutParams.maxWidthPercent > 0.0f) {
                     int i19 = this.totalLength;
                     this.totalLength = Math.max(i19, i19 + layoutParams.getMarginStart() + layoutParams.getMarginEnd());
                     mode = mode;
                     view = childAt;
-                    i17 = 1073741824;
+                    i17 = Ints.MAX_POWER_OF_TWO;
                     z4 = true;
                 } else {
                     view = childAt;
-                    if (((ViewGroup.MarginLayoutParams) layoutParams).width != 0 || layoutParams.maxWidthPercent <= BitmapDescriptorFactory.HUE_RED) {
-                        b = -2147483648;
+                    if (((ViewGroup.MarginLayoutParams) layoutParams).width != 0 || layoutParams.maxWidthPercent <= 0.0f) {
+                        b = Ascii.NUL;
                     } else {
                         ((ViewGroup.MarginLayoutParams) layoutParams).width = -2;
                         b = 0;
@@ -643,7 +644,7 @@ public class WeightlessLinearLayout extends ViewGroup {
                     int i20 = ((ViewGroup.MarginLayoutParams) layoutParams).topMargin + ((ViewGroup.MarginLayoutParams) layoutParams).bottomMargin;
                     if (((ViewGroup.MarginLayoutParams) layoutParams).height == 0) {
                         float f = layoutParams.maxHeightPercent;
-                        if (f > BitmapDescriptorFactory.HUE_RED) {
+                        if (f > 0.0f) {
                             ((ViewGroup.MarginLayoutParams) layoutParams).height = ((int) (size * f)) - i20;
                             i16 = 0;
                         } else {
@@ -663,7 +664,7 @@ public class WeightlessLinearLayout extends ViewGroup {
                     int measuredWidth = view.getMeasuredWidth();
                     int i22 = this.totalLength;
                     this.totalLength = Math.max(i22, measuredWidth + i22 + layoutParams.getMarginStart() + layoutParams.getMarginEnd());
-                    i17 = 1073741824;
+                    i17 = Ints.MAX_POWER_OF_TWO;
                 }
                 if (mode2 == i17 || ((ViewGroup.MarginLayoutParams) layoutParams).height != -1) {
                     z2 = false;
@@ -676,7 +677,7 @@ public class WeightlessLinearLayout extends ViewGroup {
                 iMax5 = Math.max(iMax5, measuredHeight);
                 iCombineMeasuredStates = View.combineMeasuredStates(iCombineMeasuredStates, view.getMeasuredState());
                 z5 = z5 && ((ViewGroup.MarginLayoutParams) layoutParams).height == -1;
-                if (layoutParams.maxWidthPercent > BitmapDescriptorFactory.HUE_RED) {
+                if (layoutParams.maxWidthPercent > 0.0f) {
                     if (!z2) {
                         i23 = measuredHeight;
                     }
@@ -754,16 +755,16 @@ public class WeightlessLinearLayout extends ViewGroup {
                     ArrayList arrayList6 = arrayList4;
                     if (i36 == 0) {
                         float f4 = layoutParams2.maxHeightPercent;
-                        if (f4 > BitmapDescriptorFactory.HUE_RED) {
+                        if (f4 > 0.0f) {
                             if (i26 == 0 && mode2 == 0) {
                                 iMakeMeasureSpec = View.MeasureSpec.makeMeasureSpec(-2, 0);
                                 i13 = i26;
-                                i14 = 1073741824;
+                                i14 = Ints.MAX_POWER_OF_TWO;
                             } else {
                                 i13 = i26;
                                 int i37 = ((int) (i13 * f4)) - (((ViewGroup.MarginLayoutParams) layoutParams2).topMargin + ((ViewGroup.MarginLayoutParams) layoutParams2).bottomMargin);
-                                i14 = 1073741824;
-                                iMakeMeasureSpec = View.MeasureSpec.makeMeasureSpec(i37, 1073741824);
+                                i14 = Ints.MAX_POWER_OF_TWO;
+                                iMakeMeasureSpec = View.MeasureSpec.makeMeasureSpec(i37, Ints.MAX_POWER_OF_TWO);
                             }
                             childMeasureSpec2 = iMakeMeasureSpec;
                             arrayList = arrayList5;
@@ -772,9 +773,9 @@ public class WeightlessLinearLayout extends ViewGroup {
                         } else {
                             i11 = i26;
                             arrayList = arrayList5;
-                            i12 = 1073741824;
+                            i12 = Ints.MAX_POWER_OF_TWO;
                             if (i36 != -1 && mode2 != 1073741824) {
-                                childMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(measuredHeight2, 1073741824);
+                                childMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(measuredHeight2, Ints.MAX_POWER_OF_TWO);
                             } else {
                                 childMeasureSpec2 = ViewGroup.getChildMeasureSpec(i2, ((ViewGroup.MarginLayoutParams) layoutParams2).topMargin + ((ViewGroup.MarginLayoutParams) layoutParams2).bottomMargin, i36);
                             }
@@ -782,7 +783,7 @@ public class WeightlessLinearLayout extends ViewGroup {
                     } else {
                         i11 = i26;
                         arrayList = arrayList5;
-                        i12 = 1073741824;
+                        i12 = Ints.MAX_POWER_OF_TWO;
                         if (i36 != -1) {
                             childMeasureSpec2 = ViewGroup.getChildMeasureSpec(i2, ((ViewGroup.MarginLayoutParams) layoutParams2).topMargin + ((ViewGroup.MarginLayoutParams) layoutParams2).bottomMargin, i36);
                         } else {
@@ -841,18 +842,18 @@ public class WeightlessLinearLayout extends ViewGroup {
                     i40 -= size3;
                     if (((ViewGroup.MarginLayoutParams) layoutParams4).height == 0) {
                         float f8 = layoutParams4.maxHeightPercent;
-                        if (f8 <= BitmapDescriptorFactory.HUE_RED) {
+                        if (f8 <= 0.0f) {
                             childMeasureSpec = ViewGroup.getChildMeasureSpec(i2, getPaddingTop() + getPaddingBottom() + ((ViewGroup.MarginLayoutParams) layoutParams4).topMargin + ((ViewGroup.MarginLayoutParams) layoutParams4).bottomMargin, ((ViewGroup.MarginLayoutParams) layoutParams4).height);
                         } else if (i4 == 0 && mode2 == 0) {
                             childMeasureSpec = View.MeasureSpec.makeMeasureSpec(-2, 0);
                         } else {
-                            childMeasureSpec = View.MeasureSpec.makeMeasureSpec(((int) (i4 * f8)) - (((ViewGroup.MarginLayoutParams) layoutParams4).topMargin + ((ViewGroup.MarginLayoutParams) layoutParams4).bottomMargin), 1073741824);
+                            childMeasureSpec = View.MeasureSpec.makeMeasureSpec(((int) (i4 * f8)) - (((ViewGroup.MarginLayoutParams) layoutParams4).topMargin + ((ViewGroup.MarginLayoutParams) layoutParams4).bottomMargin), Ints.MAX_POWER_OF_TWO);
                         }
                     } else {
                         childMeasureSpec = ViewGroup.getChildMeasureSpec(i2, getPaddingTop() + getPaddingBottom() + ((ViewGroup.MarginLayoutParams) layoutParams4).topMargin + ((ViewGroup.MarginLayoutParams) layoutParams4).bottomMargin, ((ViewGroup.MarginLayoutParams) layoutParams4).height);
                     }
-                    view3.measure(View.MeasureSpec.makeMeasureSpec(size3, 1073741824), childMeasureSpec);
-                    iCombineMeasuredStates2 = View.combineMeasuredStates(iCombineMeasuredStates2, view3.getMeasuredState() & (-16777216));
+                    view3.measure(View.MeasureSpec.makeMeasureSpec(size3, Ints.MAX_POWER_OF_TWO), childMeasureSpec);
+                    iCombineMeasuredStates2 = View.combineMeasuredStates(iCombineMeasuredStates2, view3.getMeasuredState() & Color.BLACK);
                 } else {
                     size2 = size2;
                 }
@@ -930,7 +931,7 @@ public class WeightlessLinearLayout extends ViewGroup {
     }
 
     private void forceUniformHeight(int i, int i2) {
-        int iMakeMeasureSpec = View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), 1073741824);
+        int iMakeMeasureSpec = View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), Ints.MAX_POWER_OF_TWO);
         for (int i3 = 0; i3 < i; i3++) {
             View childAt = getChildAt(i3);
             if (childAt.getVisibility() != 8) {
@@ -954,8 +955,8 @@ public class WeightlessLinearLayout extends ViewGroup {
         int paddingRight2 = (i6 - paddingLeft) - getPaddingRight();
         int childCount = getChildCount();
         int i7 = this.gravity;
-        int i8 = i7 & SyslogConstants.LOG_ALERT;
-        int i9 = i7 & GravityCompat.RELATIVE_HORIZONTAL_GRAVITY_MASK;
+        int i8 = i7 & 112;
+        int i9 = i7 & 8388615;
         if (i8 == 16) {
             paddingTop = getPaddingTop() + (((i4 - i2) - this.totalLength) / 2);
         } else if (i8 == 80) {
@@ -1004,7 +1005,7 @@ public class WeightlessLinearLayout extends ViewGroup {
         int paddingBottom2 = (i9 - paddingTop) - getPaddingBottom();
         int childCount = getChildCount();
         int i10 = weightlessLinearLayout.gravity;
-        int i11 = i10 & SyslogConstants.LOG_ALERT;
+        int i11 = i10 & 112;
         int absoluteGravity = GravityCompat.getAbsoluteGravity(8388615 & i10, ViewCompat.getLayoutDirection(this));
         if (absoluteGravity == 1) {
             paddingLeft = getPaddingLeft() + (((i3 - i) - weightlessLinearLayout.totalLength) / 2);
@@ -1031,7 +1032,7 @@ public class WeightlessLinearLayout extends ViewGroup {
                 if (i14 < 0) {
                     i14 = i11;
                 }
-                int i15 = i14 & SyslogConstants.LOG_ALERT;
+                int i15 = i14 & 112;
                 if (i15 == 16) {
                     int i16 = ((ViewGroup.MarginLayoutParams) layoutParams).topMargin;
                     i6 = ((((paddingBottom2 - measuredHeight) - i16) - ((ViewGroup.MarginLayoutParams) layoutParams).bottomMargin) / 2) + paddingTop + i16;
@@ -1068,20 +1069,20 @@ public class WeightlessLinearLayout extends ViewGroup {
 
         public LayoutParams(Context context, AttributeSet attributeSet) {
             super(context, attributeSet);
-            this.maxWidthPercent = BitmapDescriptorFactory.HUE_RED;
-            this.maxHeightPercent = BitmapDescriptorFactory.HUE_RED;
+            this.maxWidthPercent = 0.0f;
+            this.maxHeightPercent = 0.0f;
             this.gravity = -1;
             TypedArray typedArrayObtainStyledAttributes = context.obtainStyledAttributes(attributeSet, R.styleable.WeightlessLinearLayout_Layout);
-            this.maxWidthPercent = typedArrayObtainStyledAttributes.getFloat(R.styleable.WeightlessLinearLayout_Layout_maxPercentWidth, BitmapDescriptorFactory.HUE_RED);
-            this.maxHeightPercent = typedArrayObtainStyledAttributes.getFloat(R.styleable.WeightlessLinearLayout_Layout_maxPercentHeight, BitmapDescriptorFactory.HUE_RED);
+            this.maxWidthPercent = typedArrayObtainStyledAttributes.getFloat(R.styleable.WeightlessLinearLayout_Layout_maxPercentWidth, 0.0f);
+            this.maxHeightPercent = typedArrayObtainStyledAttributes.getFloat(R.styleable.WeightlessLinearLayout_Layout_maxPercentHeight, 0.0f);
             this.gravity = typedArrayObtainStyledAttributes.getInt(R.styleable.WeightlessLinearLayout_Layout_android_layout_gravity, -1);
             typedArrayObtainStyledAttributes.recycle();
         }
 
         public LayoutParams(int i, int i2) {
             super(i, i2);
-            this.maxWidthPercent = BitmapDescriptorFactory.HUE_RED;
-            this.maxHeightPercent = BitmapDescriptorFactory.HUE_RED;
+            this.maxWidthPercent = 0.0f;
+            this.maxHeightPercent = 0.0f;
             this.gravity = -1;
         }
 
@@ -1094,15 +1095,15 @@ public class WeightlessLinearLayout extends ViewGroup {
 
         public LayoutParams(ViewGroup.LayoutParams layoutParams) {
             super(layoutParams);
-            this.maxWidthPercent = BitmapDescriptorFactory.HUE_RED;
-            this.maxHeightPercent = BitmapDescriptorFactory.HUE_RED;
+            this.maxWidthPercent = 0.0f;
+            this.maxHeightPercent = 0.0f;
             this.gravity = -1;
         }
 
         public LayoutParams(ViewGroup.MarginLayoutParams marginLayoutParams) {
             super(marginLayoutParams);
-            this.maxWidthPercent = BitmapDescriptorFactory.HUE_RED;
-            this.maxHeightPercent = BitmapDescriptorFactory.HUE_RED;
+            this.maxWidthPercent = 0.0f;
+            this.maxHeightPercent = 0.0f;
             this.gravity = -1;
         }
 

@@ -15,7 +15,6 @@ import android.util.Property;
 import android.view.View;
 import androidx.core.content.ContextCompat;
 import androidx.core.util.Preconditions;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.R;
 import com.google.android.material.ripple.RippleUtils;
 import com.google.android.material.shadow.ShadowViewDelegate;
@@ -23,7 +22,7 @@ import com.google.android.material.shape.MaterialShapeDrawable;
 import com.google.android.material.shape.ShapeAppearanceModel;
 import java.util.ArrayList;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class FloatingActionButtonImplLollipop extends FloatingActionButtonImpl {
     private StateListAnimator stateListAnimator;
 
@@ -101,11 +100,11 @@ class FloatingActionButtonImplLollipop extends FloatingActionButtonImpl {
         AnimatorSet animatorSet = new AnimatorSet();
         ArrayList arrayList = new ArrayList();
         arrayList.add(ObjectAnimator.ofFloat(this.view, "elevation", f).setDuration(0L));
-        arrayList.add(ObjectAnimator.ofFloat(this.view, (Property<FloatingActionButton, Float>) View.TRANSLATION_Z, BitmapDescriptorFactory.HUE_RED).setDuration(100L));
+        arrayList.add(ObjectAnimator.ofFloat(this.view, (Property<FloatingActionButton, Float>) View.TRANSLATION_Z, 0.0f).setDuration(100L));
         animatorSet.playSequentially((Animator[]) arrayList.toArray(new Animator[0]));
         animatorSet.setInterpolator(FloatingActionButtonImpl.ELEVATION_ANIM_INTERPOLATOR);
         stateListAnimator.addState(FloatingActionButtonImpl.ENABLED_STATE_SET, animatorSet);
-        stateListAnimator.addState(FloatingActionButtonImpl.EMPTY_STATE_SET, createElevationAnimator(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED));
+        stateListAnimator.addState(FloatingActionButtonImpl.EMPTY_STATE_SET, createElevationAnimator(0.0f, 0.0f));
         return stateListAnimator;
     }
 

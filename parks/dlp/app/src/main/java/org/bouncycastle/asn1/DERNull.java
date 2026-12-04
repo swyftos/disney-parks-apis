@@ -1,6 +1,6 @@
 package org.bouncycastle.asn1;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class DERNull extends ASN1Null {
     public static final DERNull INSTANCE = new DERNull();
     private static final byte[] zeroBytes = new byte[0];

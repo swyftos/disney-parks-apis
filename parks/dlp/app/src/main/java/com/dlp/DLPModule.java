@@ -7,9 +7,8 @@ import com.facebook.react.bridge.Promise;
 import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.bridge.ReactContextBaseJavaModule;
 import com.facebook.react.bridge.ReactMethod;
-import com.urbanairship.actions.EnableFeatureAction;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class DLPModule extends ReactContextBaseJavaModule {
     public DLPModule(ReactApplicationContext reactApplicationContext) {
         super(reactApplicationContext);
@@ -23,6 +22,6 @@ public class DLPModule extends ReactContextBaseJavaModule {
 
     @ReactMethod
     public void isLocationEnabled(Promise promise) {
-        promise.resolve(Boolean.valueOf(LocationManagerCompat.isLocationEnabled((LocationManager) getReactApplicationContext().getSystemService(EnableFeatureAction.FEATURE_LOCATION))));
+        promise.resolve(Boolean.valueOf(LocationManagerCompat.isLocationEnabled((LocationManager) getReactApplicationContext().getSystemService("location"))));
     }
 }

@@ -1,8 +1,9 @@
 package org.slf4j.helpers;
 
 import java.io.PrintStream;
+import org.picocontainer.Characteristics;
 
-/* JADX INFO: loaded from: classes7.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class Util {
     private static ClassContextSecurityManager SECURITY_MANAGER = null;
     private static boolean SECURITY_MANAGER_CREATION_ALREADY_ATTEMPTED = false;
@@ -23,7 +24,7 @@ public final class Util {
         if (strSafeGetSystemProperty == null) {
             return false;
         }
-        return strSafeGetSystemProperty.equalsIgnoreCase("true");
+        return strSafeGetSystemProperty.equalsIgnoreCase(Characteristics.TRUE);
     }
 
     private static final class ClassContextSecurityManager extends SecurityManager {

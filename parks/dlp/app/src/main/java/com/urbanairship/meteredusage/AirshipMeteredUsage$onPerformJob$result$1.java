@@ -11,7 +11,7 @@ import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Ref;
 import kotlinx.coroutines.CoroutineScope;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class AirshipMeteredUsage$onPerformJob$result$1 extends SuspendLambda implements Function2 {
     final /* synthetic */ Ref.ObjectRef $channelId;
     final /* synthetic */ Ref.ObjectRef $events;

@@ -14,7 +14,7 @@ import com.facebook.infer.annotation.Nullsafe;
 import java.util.Map;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class PostprocessorProducer implements Producer<CloseableReference<CloseableImage>> {
     public static final String NAME = "PostprocessorProducer";
@@ -191,7 +191,7 @@ public class PostprocessorProducer implements Producer<CloseableReference<Closea
 
         private Map getExtraMap(ProducerListener2 producerListener2, ProducerContext producerContext, Postprocessor postprocessor) {
             if (producerListener2.requiresExtraMap(producerContext, PostprocessorProducer.NAME)) {
-                return ImmutableMap.m1263of("Postprocessor", postprocessor.getName());
+                return ImmutableMap.of("Postprocessor", postprocessor.getName());
             }
             return null;
         }
@@ -204,9 +204,9 @@ public class PostprocessorProducer implements Producer<CloseableReference<Closea
             CloseableStaticBitmap closeableStaticBitmap = (CloseableStaticBitmap) closeableImage;
             CloseableReference<Bitmap> closeableReferenceProcess = this.mPostprocessor.process(closeableStaticBitmap.getUnderlyingBitmap(), PostprocessorProducer.this.mBitmapFactory);
             try {
-                CloseableStaticBitmap closeableStaticBitmapM1364of = CloseableStaticBitmap.m1364of(closeableReferenceProcess, closeableImage.getQualityInfo(), closeableStaticBitmap.getRotationAngle(), closeableStaticBitmap.getExifOrientation());
-                closeableStaticBitmapM1364of.putExtras(closeableStaticBitmap.getExtras());
-                return CloseableReference.m1345of(closeableStaticBitmapM1364of);
+                CloseableStaticBitmap closeableStaticBitmapOf = CloseableStaticBitmap.of(closeableReferenceProcess, closeableImage.getQualityInfo(), closeableStaticBitmap.getRotationAngle(), closeableStaticBitmap.getExifOrientation());
+                closeableStaticBitmapOf.putExtras(closeableStaticBitmap.getExtras());
+                return CloseableReference.of(closeableStaticBitmapOf);
             } finally {
                 CloseableReference.closeSafely(closeableReferenceProcess);
             }

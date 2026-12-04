@@ -4,7 +4,7 @@ import androidx.annotation.NonNull;
 import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonMap;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public abstract class ToggleStyle {
     private final ToggleType type;
 
@@ -12,8 +12,8 @@ public abstract class ToggleStyle {
         this.type = toggleType;
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.android.layout.property.ToggleStyle$1 */
-    static /* synthetic */ class C48511 {
+    /* JADX INFO: renamed from: com.urbanairship.android.layout.property.ToggleStyle$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$urbanairship$android$layout$property$ToggleType;
 
         static {
@@ -30,10 +30,11 @@ public abstract class ToggleStyle {
         }
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.urbanairship.json.JsonException */
     @NonNull
     public static ToggleStyle fromJson(@NonNull JsonMap jsonMap) throws JsonException {
         String strOptString = jsonMap.opt("type").optString();
-        int i = C48511.$SwitchMap$com$urbanairship$android$layout$property$ToggleType[ToggleType.from(strOptString).ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$urbanairship$android$layout$property$ToggleType[ToggleType.from(strOptString).ordinal()];
         if (i == 1) {
             return SwitchStyle.fromJson(jsonMap);
         }

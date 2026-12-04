@@ -4,8 +4,9 @@ import android.content.ComponentName;
 import android.os.Handler;
 import android.os.Message;
 import android.util.Log;
+import com.dlp.BluetoothManager;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzr implements Handler.Callback {
     final /* synthetic */ zzs zza;
 
@@ -49,7 +50,7 @@ final class zzr implements Handler.Callback {
                     if (componentNameZzb == null) {
                         String strZzc = zzoVar2.zzc();
                         Preconditions.checkNotNull(strZzc);
-                        componentNameZzb = new ComponentName(strZzc, "unknown");
+                        componentNameZzb = new ComponentName(strZzc, BluetoothManager.BLE_STATUS_UNKNOWN);
                     }
                     zzpVar2.onServiceDisconnected(componentNameZzb);
                 }

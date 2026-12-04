@@ -1,6 +1,5 @@
 package org.bouncycastle.cert.crmf.jcajce;
 
-import com.amazonaws.services.p017s3.internal.crypto.JceEncryptionConstants;
 import java.io.IOException;
 import java.security.AlgorithmParameterGenerator;
 import java.security.AlgorithmParameters;
@@ -34,16 +33,16 @@ import org.bouncycastle.asn1.DERNull;
 import org.bouncycastle.asn1.iana.IANAObjectIdentifiers;
 import org.bouncycastle.asn1.nist.NISTObjectIdentifiers;
 import org.bouncycastle.asn1.oiw.OIWObjectIdentifiers;
-import org.bouncycastle.asn1.p172x9.X9ObjectIdentifiers;
 import org.bouncycastle.asn1.pkcs.PKCSObjectIdentifiers;
 import org.bouncycastle.asn1.x509.AlgorithmIdentifier;
 import org.bouncycastle.asn1.x509.SubjectPublicKeyInfo;
+import org.bouncycastle.asn1.x9.X9ObjectIdentifiers;
 import org.bouncycastle.cert.crmf.CRMFException;
 import org.bouncycastle.cms.CMSAlgorithm;
 import org.bouncycastle.jcajce.util.AlgorithmParametersUtils;
 import org.bouncycastle.jcajce.util.JcaJceHelper;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 class CRMFHelper {
     protected static final Map BASE_CIPHER_NAMES;
     protected static final Map CIPHER_ALG_NAMES;
@@ -68,13 +67,13 @@ class CRMFHelper {
         HashMap map5 = new HashMap();
         MAC_ALG_NAMES = map5;
         map.put(PKCSObjectIdentifiers.des_EDE3_CBC, "DESEDE");
-        map.put(NISTObjectIdentifiers.id_aes128_CBC, JceEncryptionConstants.SYMMETRIC_KEY_ALGORITHM);
-        map.put(NISTObjectIdentifiers.id_aes192_CBC, JceEncryptionConstants.SYMMETRIC_KEY_ALGORITHM);
-        map.put(NISTObjectIdentifiers.id_aes256_CBC, JceEncryptionConstants.SYMMETRIC_KEY_ALGORITHM);
+        map.put(NISTObjectIdentifiers.id_aes128_CBC, "AES");
+        map.put(NISTObjectIdentifiers.id_aes192_CBC, "AES");
+        map.put(NISTObjectIdentifiers.id_aes256_CBC, "AES");
         map2.put(CMSAlgorithm.DES_EDE3_CBC, "DESEDE/CBC/PKCS5Padding");
-        map2.put(CMSAlgorithm.AES128_CBC, JceEncryptionConstants.SYMMETRIC_CIPHER_METHOD);
-        map2.put(CMSAlgorithm.AES192_CBC, JceEncryptionConstants.SYMMETRIC_CIPHER_METHOD);
-        map2.put(CMSAlgorithm.AES256_CBC, JceEncryptionConstants.SYMMETRIC_CIPHER_METHOD);
+        map2.put(CMSAlgorithm.AES128_CBC, "AES/CBC/PKCS5Padding");
+        map2.put(CMSAlgorithm.AES192_CBC, "AES/CBC/PKCS5Padding");
+        map2.put(CMSAlgorithm.AES256_CBC, "AES/CBC/PKCS5Padding");
         ASN1ObjectIdentifier aSN1ObjectIdentifier = PKCSObjectIdentifiers.rsaEncryption;
         map2.put(new ASN1ObjectIdentifier(aSN1ObjectIdentifier.getId()), "RSA/ECB/PKCS1Padding");
         map3.put(OIWObjectIdentifiers.idSHA1, "SHA1");

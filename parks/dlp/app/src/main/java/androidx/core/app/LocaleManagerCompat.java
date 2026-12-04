@@ -8,9 +8,8 @@ import android.os.Build;
 import android.os.LocaleList;
 import androidx.annotation.AnyThread;
 import androidx.core.os.LocaleListCompat;
-import com.facebook.hermes.intl.Constants;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class LocaleManagerCompat {
     @AnyThread
     public static LocaleListCompat getSystemLocales(Context context) {
@@ -35,7 +34,7 @@ public final class LocaleManagerCompat {
     }
 
     private static Object getLocaleManagerForApplication(Context context) {
-        return context.getSystemService(Constants.LOCALE);
+        return context.getSystemService("locale");
     }
 
     static LocaleListCompat getConfigurationLocales(Configuration configuration) {

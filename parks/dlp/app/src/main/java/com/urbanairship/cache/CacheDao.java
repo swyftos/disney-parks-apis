@@ -4,6 +4,8 @@ import androidx.room.Dao;
 import androidx.room.Insert;
 import androidx.room.Query;
 import androidx.room.Transaction;
+import ch.qos.logback.core.joran.action.Action;
+import com.urbanairship.android.framework.proxy.proxies.LiveUpdateRequest;
 import kotlin.Metadata;
 import kotlin.ResultKt;
 import kotlin.Unit;
@@ -13,23 +15,22 @@ import kotlin.coroutines.jvm.internal.ContinuationImpl;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @Dao
-@Metadata(m1835d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\t\n\u0002\b\u0007\ba\u0018\u00002\u00020\u0001J\u0016\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H§@¢\u0006\u0002\u0010\u0006J&\u0010\u0007\u001a\u00020\u00032\u0006\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\t2\u0006\u0010\u000b\u001a\u00020\fH§@¢\u0006\u0002\u0010\rJ\u0016\u0010\u000e\u001a\u00020\u00032\u0006\u0010\u000f\u001a\u00020\tH§@¢\u0006\u0002\u0010\u0010J\u0018\u0010\u0011\u001a\u0004\u0018\u00010\u00052\u0006\u0010\u000f\u001a\u00020\tH§@¢\u0006\u0002\u0010\u0010J\u0016\u0010\u0012\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H\u0097@¢\u0006\u0002\u0010\u0006¨\u0006\u0013À\u0006\u0003"}, m1836d2 = {"Lcom/urbanairship/cache/CacheDao;", "", "addEntry", "", "item", "Lcom/urbanairship/cache/CacheEntity;", "(Lcom/urbanairship/cache/CacheEntity;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "deleteExpired", "appVersion", "", "sdkVersion", "timestamp", "", "(Ljava/lang/String;Ljava/lang/String;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;", "deleteItemWithKey", "key", "(Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "getEntryWithKey", "updateEntry", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+@Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\t\n\u0002\b\u0007\ba\u0018\u00002\u00020\u0001J\u0016\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H§@¢\u0006\u0002\u0010\u0006J&\u0010\u0007\u001a\u00020\u00032\u0006\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\t2\u0006\u0010\u000b\u001a\u00020\fH§@¢\u0006\u0002\u0010\rJ\u0016\u0010\u000e\u001a\u00020\u00032\u0006\u0010\u000f\u001a\u00020\tH§@¢\u0006\u0002\u0010\u0010J\u0018\u0010\u0011\u001a\u0004\u0018\u00010\u00052\u0006\u0010\u000f\u001a\u00020\tH§@¢\u0006\u0002\u0010\u0010J\u0016\u0010\u0012\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H\u0097@¢\u0006\u0002\u0010\u0006¨\u0006\u0013À\u0006\u0003"}, d2 = {"Lcom/urbanairship/cache/CacheDao;", "", "addEntry", "", "item", "Lcom/urbanairship/cache/CacheEntity;", "(Lcom/urbanairship/cache/CacheEntity;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "deleteExpired", "appVersion", "", "sdkVersion", LiveUpdateRequest.TIMESTAMP, "", "(Ljava/lang/String;Ljava/lang/String;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;", "deleteItemWithKey", Action.KEY_ATTRIBUTE, "(Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "getEntryWithKey", "updateEntry", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 public interface CacheDao {
 
-    /* JADX INFO: renamed from: com.urbanairship.cache.CacheDao$updateEntry$1 */
-    static final class C51581 extends ContinuationImpl {
+    /* JADX INFO: renamed from: com.urbanairship.cache.CacheDao$updateEntry$1, reason: invalid class name */
+    static final class AnonymousClass1 extends ContinuationImpl {
         Object L$0;
         Object L$1;
         int label;
         /* synthetic */ Object result;
 
-        C51581(Continuation continuation) {
+        AnonymousClass1(Continuation continuation) {
             super(continuation);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             this.result = obj;
             this.label |= Integer.MIN_VALUE;
@@ -59,7 +60,7 @@ public interface CacheDao {
         return updateEntry$suspendImpl(this, cacheEntity, continuation);
     }
 
-    @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
     public static final class DefaultImpls {
         @Transaction
         @Deprecated
@@ -73,34 +74,34 @@ public interface CacheDao {
     /* JADX WARN: Code duplicated, block: B:7:0x0013  */
     @Transaction
     static /* synthetic */ Object updateEntry$suspendImpl(CacheDao cacheDao, CacheEntity cacheEntity, Continuation<? super Unit> continuation) {
-        C51581 c51581;
-        if (continuation instanceof C51581) {
-            c51581 = (C51581) continuation;
-            int i = c51581.label;
+        AnonymousClass1 anonymousClass1;
+        if (continuation instanceof AnonymousClass1) {
+            anonymousClass1 = (AnonymousClass1) continuation;
+            int i = anonymousClass1.label;
             if ((i & Integer.MIN_VALUE) != 0) {
-                c51581.label = i - Integer.MIN_VALUE;
+                anonymousClass1.label = i - Integer.MIN_VALUE;
             } else {
-                c51581 = cacheDao.new C51581(continuation);
+                anonymousClass1 = cacheDao.new AnonymousClass1(continuation);
             }
         } else {
-            c51581 = cacheDao.new C51581(continuation);
+            anonymousClass1 = cacheDao.new AnonymousClass1(continuation);
         }
-        Object obj = c51581.result;
+        Object obj = anonymousClass1.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i2 = c51581.label;
+        int i2 = anonymousClass1.label;
         if (i2 == 0) {
             ResultKt.throwOnFailure(obj);
             String key = cacheEntity.getKey();
-            c51581.L$0 = cacheDao;
-            c51581.L$1 = cacheEntity;
-            c51581.label = 1;
-            if (cacheDao.deleteItemWithKey(key, c51581) == coroutine_suspended) {
+            anonymousClass1.L$0 = cacheDao;
+            anonymousClass1.L$1 = cacheEntity;
+            anonymousClass1.label = 1;
+            if (cacheDao.deleteItemWithKey(key, anonymousClass1) == coroutine_suspended) {
                 return coroutine_suspended;
             }
         } else {
             if (i2 == 1) {
-                cacheEntity = (CacheEntity) c51581.L$1;
-                cacheDao = (CacheDao) c51581.L$0;
+                cacheEntity = (CacheEntity) anonymousClass1.L$1;
+                cacheDao = (CacheDao) anonymousClass1.L$0;
                 ResultKt.throwOnFailure(obj);
             } else {
                 if (i2 != 2) {
@@ -110,10 +111,10 @@ public interface CacheDao {
             }
             return Unit.INSTANCE;
         }
-        c51581.L$0 = null;
-        c51581.L$1 = null;
-        c51581.label = 2;
-        if (cacheDao.addEntry(cacheEntity, c51581) == coroutine_suspended) {
+        anonymousClass1.L$0 = null;
+        anonymousClass1.L$1 = null;
+        anonymousClass1.label = 2;
+        if (cacheDao.addEntry(cacheEntity, anonymousClass1) == coroutine_suspended) {
             return coroutine_suspended;
         }
         return Unit.INSTANCE;

@@ -16,12 +16,13 @@ import com.google.android.gms.dynamic.IObjectWrapper;
 import com.google.android.gms.dynamic.ObjectWrapper;
 import com.google.mlkit.common.MlKitException;
 import com.google.mlkit.vision.common.InputImage;
+import com.rnmaps.maps.MapModule;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @KeepForSdk
 public class ImageUtils {
     private static final GmsLogger zza = new GmsLogger("MLKitImageUtils", "");
@@ -113,7 +114,7 @@ public class ImageUtils {
                 throw new IOException("The image Uri could not be resolved.");
             }
             int attributeInt = 0;
-            if ("content".equals(uri.getScheme()) || "file".equals(uri.getScheme())) {
+            if ("content".equals(uri.getScheme()) || MapModule.SNAPSHOT_RESULT_FILE.equals(uri.getScheme())) {
                 try {
                     InputStream inputStreamOpenInputStream = contentResolver.openInputStream(uri);
                     if (inputStreamOpenInputStream != null) {
@@ -138,15 +139,15 @@ public class ImageUtils {
                             inputStreamOpenInputStream.close();
                         } catch (IOException e) {
                             e = e;
-                            zza.m1444e("MLKitImageUtils", "failed to open file to read rotation meta data: ".concat(String.valueOf(uri)), e);
+                            zza.e("MLKitImageUtils", "failed to open file to read rotation meta data: ".concat(String.valueOf(uri)), e);
                         }
                     }
                 } catch (IOException e2) {
                     e = e2;
                     exifInterface = null;
-                    zza.m1444e("MLKitImageUtils", "failed to open file to read rotation meta data: ".concat(String.valueOf(uri)), e);
+                    zza.e("MLKitImageUtils", "failed to open file to read rotation meta data: ".concat(String.valueOf(uri)), e);
                     if (exifInterface == null) {
-                        attributeInt = exifInterface.getAttributeInt(ExifInterface.TAG_ORIENTATION, 1);
+                        attributeInt = exifInterface.getAttributeInt("Orientation", 1);
                     }
                     matrix = new Matrix();
                     int width = bitmap.getWidth();
@@ -190,7 +191,7 @@ public class ImageUtils {
                     return matrix2 == null ? bitmap : bitmap;
                 }
                 if (exifInterface == null) {
-                    attributeInt = exifInterface.getAttributeInt(ExifInterface.TAG_ORIENTATION, 1);
+                    attributeInt = exifInterface.getAttributeInt("Orientation", 1);
                 }
             }
             matrix = new Matrix();
@@ -237,7 +238,7 @@ public class ImageUtils {
                 return bitmapCreateBitmap;
             }
         } catch (FileNotFoundException e3) {
-            zza.m1444e("MLKitImageUtils", "Could not open file: ".concat(String.valueOf(uri)), e3);
+            zza.e("MLKitImageUtils", "Could not open file: ".concat(String.valueOf(uri)), e3);
             throw e3;
         }
     }

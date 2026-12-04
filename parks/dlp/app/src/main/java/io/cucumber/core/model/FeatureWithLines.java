@@ -1,5 +1,6 @@
 package io.cucumber.core.model;
 
+import gherkin.GherkinLanguageConstants;
 import java.io.Serializable;
 import java.net.URI;
 import java.util.ArrayList;
@@ -12,7 +13,7 @@ import java.util.TreeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class FeatureWithLines implements Serializable {
     private static final Pattern FEATURE_COLON_LINE_PATTERN = Pattern.compile("^(.*?):([\\d:]+)$");
     private static final long serialVersionUID = 20190126;
@@ -56,7 +57,7 @@ public class FeatureWithLines implements Serializable {
     }
 
     private static FeatureWithLines parseFeatureIdentifierAndLines(String str, String str2) {
-        return parse(str, toInts(str2.split(":")));
+        return parse(str, toInts(str2.split(GherkinLanguageConstants.TITLE_KEYWORD_SEPARATOR)));
     }
 
     private static FeatureWithLines parseFeaturePath(String str) {

@@ -16,7 +16,7 @@ import java.util.Map;
 import java.util.Objects;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible(emulated = true, serializable = true)
 public class ImmutableListMultimap<K, V> extends ImmutableMultimap<K, V> implements ListMultimap<K, V> {
 
@@ -25,28 +25,24 @@ public class ImmutableListMultimap<K, V> extends ImmutableMultimap<K, V> impleme
     private static final long serialVersionUID = 0;
     private transient ImmutableListMultimap inverse;
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableListMultimap<K, V> m1529of() {
+    public static <K, V> ImmutableListMultimap<K, V> of() {
         return EmptyImmutableListMultimap.INSTANCE;
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableListMultimap<K, V> m1530of(K k, V v) {
+    public static <K, V> ImmutableListMultimap<K, V> of(K k, V v) {
         Builder builder = builder();
         builder.put((Object) k, (Object) v);
         return builder.build();
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableListMultimap<K, V> m1531of(K k, V v, K k2, V v2) {
+    public static <K, V> ImmutableListMultimap<K, V> of(K k, V v, K k2, V v2) {
         Builder builder = builder();
         builder.put((Object) k, (Object) v);
         builder.put((Object) k2, (Object) v2);
         return builder.build();
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableListMultimap<K, V> m1532of(K k, V v, K k2, V v2, K k3, V v3) {
+    public static <K, V> ImmutableListMultimap<K, V> of(K k, V v, K k2, V v2, K k3, V v3) {
         Builder builder = builder();
         builder.put((Object) k, (Object) v);
         builder.put((Object) k2, (Object) v2);
@@ -54,8 +50,7 @@ public class ImmutableListMultimap<K, V> extends ImmutableMultimap<K, V> impleme
         return builder.build();
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableListMultimap<K, V> m1533of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4) {
+    public static <K, V> ImmutableListMultimap<K, V> of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4) {
         Builder builder = builder();
         builder.put((Object) k, (Object) v);
         builder.put((Object) k2, (Object) v2);
@@ -64,8 +59,7 @@ public class ImmutableListMultimap<K, V> extends ImmutableMultimap<K, V> impleme
         return builder.build();
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <K, V> ImmutableListMultimap<K, V> m1534of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5) {
+    public static <K, V> ImmutableListMultimap<K, V> of(K k, V v, K k2, V v2, K k3, V v3, K k4, V v4, K k5, V v5) {
         Builder builder = builder();
         builder.put((Object) k, (Object) v);
         builder.put((Object) k2, (Object) v2);
@@ -144,7 +138,7 @@ public class ImmutableListMultimap<K, V> extends ImmutableMultimap<K, V> impleme
 
     public static <K, V> ImmutableListMultimap<K, V> copyOf(Multimap<? extends K, ? extends V> multimap) {
         if (multimap.isEmpty()) {
-            return m1529of();
+            return of();
         }
         if (multimap instanceof ImmutableListMultimap) {
             ImmutableListMultimap<K, V> immutableListMultimap = (ImmutableListMultimap) multimap;
@@ -163,7 +157,7 @@ public class ImmutableListMultimap<K, V> extends ImmutableMultimap<K, V> impleme
     static ImmutableListMultimap fromMapEntries(Collection collection, Comparator comparator) {
         ImmutableList immutableListSortedCopyOf;
         if (collection.isEmpty()) {
-            return m1529of();
+            return of();
         }
         ImmutableMap.Builder builder = new ImmutableMap.Builder(collection.size());
         Iterator it = collection.iterator();
@@ -192,7 +186,7 @@ public class ImmutableListMultimap<K, V> extends ImmutableMultimap<K, V> impleme
     @Override // com.google.common.collect.ImmutableMultimap, com.google.common.collect.Multimap, com.google.common.collect.ListMultimap
     public ImmutableList<V> get(K k) {
         ImmutableList<V> immutableList = (ImmutableList) this.map.get(k);
-        return immutableList == null ? ImmutableList.m1516of() : immutableList;
+        return immutableList == null ? ImmutableList.of() : immutableList;
     }
 
     @Override // com.google.common.collect.ImmutableMultimap

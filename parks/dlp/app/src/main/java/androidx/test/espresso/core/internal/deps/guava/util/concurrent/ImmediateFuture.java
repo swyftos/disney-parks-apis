@@ -6,7 +6,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class ImmediateFuture<V> implements ListenableFuture<V> {
     static final ListenableFuture NULL = new ImmediateFuture(null);
     private static final Logger log = Logger.getLogger(ImmediateFuture.class.getName());

@@ -1,11 +1,11 @@
 package io.cucumber.core.options;
 
-import com.facebook.react.modules.appstate.AppStateModule;
 import com.urbanairship.json.JsonPredicate;
 import cucumber.api.SnippetType;
 import cucumber.runtime.CucumberException;
 import cucumber.runtime.order.PickleOrder;
 import cucumber.runtime.order.StandardPickleOrders;
+import cucumber.util.Encoding;
 import cucumber.util.FixJava;
 import cucumber.util.Mapper;
 import gherkin.GherkinDialect;
@@ -28,7 +28,7 @@ import java.util.ResourceBundle;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class RuntimeOptionsParser {
     static String usageText;
     private final RerunLoader rerunLoader;
@@ -149,7 +149,7 @@ final class RuntimeOptionsParser {
     static void loadUsageTextIfNeeded() {
         if (usageText == null) {
             try {
-                usageText = FixJava.readReader(new InputStreamReader(FixJava.class.getResourceAsStream("/io/cucumber/core/options/USAGE.txt"), "UTF-8"));
+                usageText = FixJava.readReader(new InputStreamReader(FixJava.class.getResourceAsStream("/io/cucumber/core/options/USAGE.txt"), Encoding.DEFAULT_ENCODING));
             } catch (Exception e) {
                 usageText = "Could not load usage text: " + e.toString();
             }
@@ -177,7 +177,7 @@ final class RuntimeOptionsParser {
         StringBuilder sb = new StringBuilder();
         ArrayList arrayList = new ArrayList();
         addKeywordRow(arrayList, "feature", gherkinDialect.getFeatureKeywords());
-        addKeywordRow(arrayList, AppStateModule.APP_STATE_BACKGROUND, gherkinDialect.getBackgroundKeywords());
+        addKeywordRow(arrayList, "background", gherkinDialect.getBackgroundKeywords());
         addKeywordRow(arrayList, "scenario", gherkinDialect.getScenarioKeywords());
         addKeywordRow(arrayList, "scenario outline", gherkinDialect.getScenarioOutlineKeywords());
         addKeywordRow(arrayList, "examples", gherkinDialect.getExamplesKeywords());

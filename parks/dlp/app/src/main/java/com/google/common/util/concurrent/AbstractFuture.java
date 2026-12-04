@@ -1,7 +1,7 @@
 package com.google.common.util.concurrent;
 
-import androidx.concurrent.futures.AbstractC0365xc40028dd;
-import androidx.test.espresso.core.internal.deps.guava.util.concurrent.AbstractC1405x75145c29;
+import androidx.concurrent.futures.AbstractResolvableFuture$SafeAtomicHelper$;
+import androidx.test.espresso.core.internal.deps.guava.util.concurrent.AbstractFuture$UnsafeAtomicHelper$;
 import com.google.common.annotations.GwtCompatible;
 import com.google.common.base.Preconditions;
 import com.google.common.base.Strings;
@@ -10,7 +10,7 @@ import com.google.common.util.concurrent.internal.InternalFutures;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import com.google.errorprone.annotations.ForOverride;
 import com.google.j2objc.annotations.ReflectionSupport;
-import gherkin.GherkinLanguageConstants;
+import com.google.maps.android.BuildConfig;
 import java.lang.reflect.Field;
 import java.security.AccessController;
 import java.security.PrivilegedActionException;
@@ -31,7 +31,7 @@ import java.util.logging.Logger;
 import javax.annotation.CheckForNull;
 import sun.misc.Unsafe;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @ReflectionSupport(ReflectionSupport.Level.FULL)
 @GwtCompatible(emulated = true)
 public abstract class AbstractFuture<V> extends InternalFutureFailureAccess implements ListenableFuture<V> {
@@ -95,8 +95,7 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
         NULL = new Object();
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    public static abstract class TrustedFuture extends AbstractFuture implements Trusted {
+    static abstract class TrustedFuture extends AbstractFuture implements Trusted {
         TrustedFuture() {
         }
 
@@ -751,14 +750,14 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
 
     private void appendResultObject(StringBuilder sb, Object obj) {
         if (obj == null) {
-            sb.append("null");
+            sb.append(BuildConfig.TRAVIS);
         } else {
             if (obj == this) {
                 sb.append("this future");
                 return;
             }
             sb.append(obj.getClass().getName());
-            sb.append(GherkinLanguageConstants.TAG_PREFIX);
+            sb.append("@");
             sb.append(Integer.toHexString(System.identityHashCode(obj)));
         }
     }
@@ -820,33 +819,33 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
             try {
                 try {
                     unsafe = Unsafe.getUnsafe();
-                } catch (SecurityException unused) {
-                    unsafe = (Unsafe) AccessController.doPrivileged(new PrivilegedExceptionAction() { // from class: com.google.common.util.concurrent.AbstractFuture.UnsafeAtomicHelper.1
-                        @Override // java.security.PrivilegedExceptionAction
-                        public Unsafe run() throws IllegalAccessException {
-                            for (Field field : Unsafe.class.getDeclaredFields()) {
-                                field.setAccessible(true);
-                                Object obj = field.get(null);
-                                if (Unsafe.class.isInstance(obj)) {
-                                    return (Unsafe) Unsafe.class.cast(obj);
-                                }
+                } catch (PrivilegedActionException e) {
+                    throw new RuntimeException("Could not initialize intrinsics", e.getCause());
+                }
+            } catch (SecurityException unused) {
+                unsafe = (Unsafe) AccessController.doPrivileged(new PrivilegedExceptionAction() { // from class: com.google.common.util.concurrent.AbstractFuture.UnsafeAtomicHelper.1
+                    @Override // java.security.PrivilegedExceptionAction
+                    public Unsafe run() throws IllegalAccessException {
+                        for (Field field : Unsafe.class.getDeclaredFields()) {
+                            field.setAccessible(true);
+                            Object obj = field.get(null);
+                            if (Unsafe.class.isInstance(obj)) {
+                                return (Unsafe) Unsafe.class.cast(obj);
                             }
-                            throw new NoSuchFieldError("the Unsafe");
                         }
-                    });
-                }
-                try {
-                    WAITERS_OFFSET = unsafe.objectFieldOffset(AbstractFuture.class.getDeclaredField("waiters"));
-                    LISTENERS_OFFSET = unsafe.objectFieldOffset(AbstractFuture.class.getDeclaredField("listeners"));
-                    VALUE_OFFSET = unsafe.objectFieldOffset(AbstractFuture.class.getDeclaredField("value"));
-                    WAITER_THREAD_OFFSET = unsafe.objectFieldOffset(Waiter.class.getDeclaredField("thread"));
-                    WAITER_NEXT_OFFSET = unsafe.objectFieldOffset(Waiter.class.getDeclaredField("next"));
-                    UNSAFE = unsafe;
-                } catch (NoSuchFieldException e) {
-                    throw new RuntimeException(e);
-                }
-            } catch (PrivilegedActionException e2) {
-                throw new RuntimeException("Could not initialize intrinsics", e2.getCause());
+                        throw new NoSuchFieldError("the Unsafe");
+                    }
+                });
+            }
+            try {
+                WAITERS_OFFSET = unsafe.objectFieldOffset(AbstractFuture.class.getDeclaredField("waiters"));
+                LISTENERS_OFFSET = unsafe.objectFieldOffset(AbstractFuture.class.getDeclaredField("listeners"));
+                VALUE_OFFSET = unsafe.objectFieldOffset(AbstractFuture.class.getDeclaredField("value"));
+                WAITER_THREAD_OFFSET = unsafe.objectFieldOffset(Waiter.class.getDeclaredField("thread"));
+                WAITER_NEXT_OFFSET = unsafe.objectFieldOffset(Waiter.class.getDeclaredField("next"));
+                UNSAFE = unsafe;
+            } catch (NoSuchFieldException e2) {
+                throw new RuntimeException(e2);
             }
         }
 
@@ -862,12 +861,12 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
 
         @Override // com.google.common.util.concurrent.AbstractFuture.AtomicHelper
         boolean casWaiters(AbstractFuture abstractFuture, Waiter waiter, Waiter waiter2) {
-            return AbstractC1405x75145c29.m395m(UNSAFE, abstractFuture, WAITERS_OFFSET, waiter, waiter2);
+            return AbstractFuture$UnsafeAtomicHelper$.ExternalSyntheticBackportWithForwarding0.m(UNSAFE, abstractFuture, WAITERS_OFFSET, waiter, waiter2);
         }
 
         @Override // com.google.common.util.concurrent.AbstractFuture.AtomicHelper
         boolean casListeners(AbstractFuture abstractFuture, Listener listener, Listener listener2) {
-            return AbstractC1405x75145c29.m395m(UNSAFE, abstractFuture, LISTENERS_OFFSET, listener, listener2);
+            return AbstractFuture$UnsafeAtomicHelper$.ExternalSyntheticBackportWithForwarding0.m(UNSAFE, abstractFuture, LISTENERS_OFFSET, listener, listener2);
         }
 
         @Override // com.google.common.util.concurrent.AbstractFuture.AtomicHelper
@@ -896,7 +895,7 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
 
         @Override // com.google.common.util.concurrent.AbstractFuture.AtomicHelper
         boolean casValue(AbstractFuture abstractFuture, Object obj, Object obj2) {
-            return AbstractC1405x75145c29.m395m(UNSAFE, abstractFuture, VALUE_OFFSET, obj, obj2);
+            return AbstractFuture$UnsafeAtomicHelper$.ExternalSyntheticBackportWithForwarding0.m(UNSAFE, abstractFuture, VALUE_OFFSET, obj, obj2);
         }
     }
 
@@ -928,12 +927,12 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
 
         @Override // com.google.common.util.concurrent.AbstractFuture.AtomicHelper
         boolean casWaiters(AbstractFuture abstractFuture, Waiter waiter, Waiter waiter2) {
-            return AbstractC0365xc40028dd.m91m(this.waitersUpdater, abstractFuture, waiter, waiter2);
+            return AbstractResolvableFuture$SafeAtomicHelper$.ExternalSyntheticBackportWithForwarding0.m(this.waitersUpdater, abstractFuture, waiter, waiter2);
         }
 
         @Override // com.google.common.util.concurrent.AbstractFuture.AtomicHelper
         boolean casListeners(AbstractFuture abstractFuture, Listener listener, Listener listener2) {
-            return AbstractC0365xc40028dd.m91m(this.listenersUpdater, abstractFuture, listener, listener2);
+            return AbstractResolvableFuture$SafeAtomicHelper$.ExternalSyntheticBackportWithForwarding0.m(this.listenersUpdater, abstractFuture, listener, listener2);
         }
 
         @Override // com.google.common.util.concurrent.AbstractFuture.AtomicHelper
@@ -948,7 +947,7 @@ public abstract class AbstractFuture<V> extends InternalFutureFailureAccess impl
 
         @Override // com.google.common.util.concurrent.AbstractFuture.AtomicHelper
         boolean casValue(AbstractFuture abstractFuture, Object obj, Object obj2) {
-            return AbstractC0365xc40028dd.m91m(this.valueUpdater, abstractFuture, obj, obj2);
+            return AbstractResolvableFuture$SafeAtomicHelper$.ExternalSyntheticBackportWithForwarding0.m(this.valueUpdater, abstractFuture, obj, obj2);
         }
     }
 

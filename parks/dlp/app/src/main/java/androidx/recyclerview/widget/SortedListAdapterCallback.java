@@ -2,7 +2,7 @@ package androidx.recyclerview.widget;
 
 import android.annotation.SuppressLint;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class SortedListAdapterCallback<T2> extends SortedList.Callback<T2> {
     final RecyclerView.Adapter mAdapter;
 

@@ -12,7 +12,7 @@ import org.picocontainer.PicoCompositionException;
 import org.picocontainer.PicoContainer;
 import org.picocontainer.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class MethodInjector<T> extends SingleMemberInjector<T> {
     private transient AbstractInjector.ThreadLocalCyclicDependencyGuard instantiationGuard;
     private final String methodName;
@@ -54,11 +54,11 @@ public abstract class MethodInjector<T> extends SingleMemberInjector<T> {
                             }
                             componentMonitorCurrentMonitor.instantiated(picoContainer, MethodInjector.this, null, tNewInstance, objArr, System.currentTimeMillis() - jCurrentTimeMillis);
                             return tNewInstance;
-                        } catch (InstantiationException e2) {
-                            return MethodInjector.this.caughtInstantiationException(componentMonitorCurrentMonitor, null, e2, picoContainer);
+                        } catch (IllegalAccessException e2) {
+                            e = e2;
                         }
-                    } catch (IllegalAccessException e3) {
-                        e = e3;
+                    } catch (InstantiationException e3) {
+                        return MethodInjector.this.caughtInstantiationException(componentMonitorCurrentMonitor, null, e3, picoContainer);
                     }
                 }
             };

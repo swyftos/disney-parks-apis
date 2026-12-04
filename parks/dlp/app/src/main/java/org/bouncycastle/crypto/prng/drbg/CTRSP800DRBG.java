@@ -1,20 +1,17 @@
 package org.bouncycastle.crypto.prng.drbg;
 
-import ch.qos.logback.core.net.SyslogConstants;
-import com.amazonaws.services.p017s3.internal.crypto.JceEncryptionConstants;
+import org.bouncycastle.bcpg.sig.RevocationKeyTags;
 import org.bouncycastle.crypto.BlockCipher;
 import org.bouncycastle.crypto.params.KeyParameter;
 import org.bouncycastle.crypto.prng.EntropySource;
 import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.encoders.Hex;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class CTRSP800DRBG implements SP80090DRBG {
     private static final byte[] K_BITS = Hex.decodeStrict("000102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F");
     private byte[] _Key;
-
-    /* JADX INFO: renamed from: _V */
-    private byte[] f4598_V;
+    private byte[] _V;
     private BlockCipher _engine;
     private EntropySource _entropySource;
     private boolean _isTDEA;
@@ -65,7 +62,7 @@ public class CTRSP800DRBG implements SP80090DRBG {
         copyIntToByteArray(bArr2, length, 0);
         copyIntToByteArray(bArr2, i2, 4);
         System.arraycopy(bArr, 0, bArr2, 8, length);
-        bArr2[length + 8] = -128;
+        bArr2[length + 8] = RevocationKeyTags.CLASS_DEFAULT;
         int i3 = this._keySizeInBits;
         int i4 = (i3 / 8) + blockSize;
         byte[] bArr3 = new byte[i4];
@@ -116,13 +113,13 @@ public class CTRSP800DRBG implements SP80090DRBG {
         byte[] bArr4 = new byte[(this._keySizeInBits + 7) / 8];
         this._Key = bArr4;
         byte[] bArr5 = new byte[blockSize];
-        this.f4598_V = bArr5;
+        this._V = bArr5;
         CTR_DRBG_Update(bArrBlock_Cipher_df, bArr4, bArr5);
         this._reseedCounter = 1L;
     }
 
     private void CTR_DRBG_Reseed_algorithm(byte[] bArr) {
-        CTR_DRBG_Update(Block_Cipher_df(Arrays.concatenate(getEntropy(), bArr), this._seedLength), this._Key, this.f4598_V);
+        CTR_DRBG_Update(Block_Cipher_df(Arrays.concatenate(getEntropy(), bArr), this._seedLength), this._Key, this._V);
         this._reseedCounter = 1L;
     }
 
@@ -185,9 +182,9 @@ public class CTRSP800DRBG implements SP80090DRBG {
 
     private int getMaxSecurityStrength(BlockCipher blockCipher, int i) {
         if (isTDEA(blockCipher) && i == 168) {
-            return SyslogConstants.LOG_ALERT;
+            return 112;
         }
-        if (blockCipher.getAlgorithmName().equals(JceEncryptionConstants.SYMMETRIC_KEY_ALGORITHM)) {
+        if (blockCipher.getAlgorithmName().equals("AES")) {
             return i;
         }
         return -1;
@@ -214,7 +211,7 @@ public class CTRSP800DRBG implements SP80090DRBG {
         int i11 = i + 5;
         bArr2[i2 + 5] = (byte) (i10 | ((bArr[i11] & 192) >>> 5));
         int i12 = i + 6;
-        bArr2[i2 + 6] = (byte) ((bArr[i11] << 2) | ((bArr[i12] & 128) >>> 6));
+        bArr2[i2 + 6] = (byte) ((bArr[i11] << 2) | ((bArr[i12] & RevocationKeyTags.CLASS_DEFAULT) >>> 6));
         int i13 = i2 + 7;
         bArr2[i13] = (byte) (bArr[i12] << 1);
         while (i2 <= i13) {
@@ -261,30 +258,30 @@ public class CTRSP800DRBG implements SP80090DRBG {
         }
         if (bArr2 != null) {
             bArrBlock_Cipher_df = Block_Cipher_df(bArr2, this._seedLength);
-            CTR_DRBG_Update(bArrBlock_Cipher_df, this._Key, this.f4598_V);
+            CTR_DRBG_Update(bArrBlock_Cipher_df, this._Key, this._V);
         } else {
             bArrBlock_Cipher_df = new byte[this._seedLength / 8];
         }
-        int length = this.f4598_V.length;
+        int length = this._V.length;
         byte[] bArr3 = new byte[length];
         this._engine.init(true, new KeyParameter(expandKey(this._Key)));
         for (int i = 0; i <= bArr.length / length; i++) {
             int i2 = i * length;
-            int length2 = bArr.length - i2 > length ? length : bArr.length - (this.f4598_V.length * i);
+            int length2 = bArr.length - i2 > length ? length : bArr.length - (this._V.length * i);
             if (length2 != 0) {
-                addOneTo(this.f4598_V);
-                this._engine.processBlock(this.f4598_V, 0, bArr3, 0);
+                addOneTo(this._V);
+                this._engine.processBlock(this._V, 0, bArr3, 0);
                 System.arraycopy(bArr3, 0, bArr, i2, length2);
             }
         }
-        CTR_DRBG_Update(bArrBlock_Cipher_df, this._Key, this.f4598_V);
+        CTR_DRBG_Update(bArrBlock_Cipher_df, this._Key, this._V);
         this._reseedCounter++;
         return bArr.length * 8;
     }
 
     @Override // org.bouncycastle.crypto.prng.drbg.SP80090DRBG
     public int getBlockSize() {
-        return this.f4598_V.length * 8;
+        return this._V.length * 8;
     }
 
     @Override // org.bouncycastle.crypto.prng.drbg.SP80090DRBG

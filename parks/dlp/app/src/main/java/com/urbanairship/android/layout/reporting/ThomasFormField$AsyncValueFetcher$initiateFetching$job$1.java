@@ -11,7 +11,7 @@ import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.YieldKt;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class ThomasFormField$AsyncValueFetcher$initiateFetching$job$1 extends SuspendLambda implements Function2 {
     final /* synthetic */ boolean $isInitialCall;
     Object L$0;
@@ -25,14 +25,12 @@ final class ThomasFormField$AsyncValueFetcher$initiateFetching$job$1 extends Sus
         this.this$0 = asyncValueFetcher;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Continuation create(Object obj, Continuation continuation) {
         return new ThomasFormField$AsyncValueFetcher$initiateFetching$job$1(this.$isInitialCall, this.this$0, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
     public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-        return ((ThomasFormField$AsyncValueFetcher$initiateFetching$job$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+        return create(coroutineScope, continuation).invokeSuspend(Unit.INSTANCE);
     }
 
     /* JADX WARN: Code duplicated, block: B:22:0x0054 A[RETURN] */
@@ -41,7 +39,6 @@ final class ThomasFormField$AsyncValueFetcher$initiateFetching$job$1 extends Sus
     /* JADX WARN: Code duplicated, block: B:31:0x007a A[RETURN] */
     /* JADX WARN: Code duplicated, block: B:34:0x0088 A[RETURN] */
     /* JADX WARN: Code duplicated, block: B:35:0x0089  */
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         ThomasFormField.AsyncValueFetcher asyncValueFetcher;
         ThomasFormField.AsyncValueFetcher.PendingResult pendingResult;
@@ -55,7 +52,7 @@ final class ThomasFormField$AsyncValueFetcher$initiateFetching$job$1 extends Sus
                         TaskSleeper taskSleeper = this.this$0.taskSleeper;
                         long j = this.this$0.processDelay;
                         this.label = 1;
-                        if (taskSleeper.m5200sleepVtjQ1oo(j, this) == coroutine_suspended) {
+                        if (taskSleeper.sleep-VtjQ1oo(j, this) == coroutine_suspended) {
                             return coroutine_suspended;
                         }
                         this.label = 2;

@@ -10,11 +10,9 @@ import androidx.camera.video.AudioStats;
 import androidx.collection.ScatterMapKt;
 import androidx.core.content.res.CamColor;
 import androidx.core.view.ViewCompat;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.Objects;
-import kotlin.jvm.internal.DoubleCompanionObject;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class ColorUtils {
     private static final ThreadLocal TEMP_ARRAY = new ThreadLocal();
 
@@ -45,7 +43,7 @@ public final class ColorUtils {
             int componentCount = color2.getComponentCount() - 1;
             float f = fAlpha + fAlpha2;
             components2[componentCount] = f;
-            if (f > BitmapDescriptorFactory.HUE_RED) {
+            if (f > 0.0f) {
                 fAlpha /= f;
                 fAlpha2 /= f;
             }
@@ -67,7 +65,7 @@ public final class ColorUtils {
         return (((i * 255) * i2) + ((i3 * i4) * (255 - i2))) / (i5 * 255);
     }
 
-    @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d)
+    @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 1.0d)
     public static double calculateLuminance(@ColorInt int i) {
         double[] tempDouble3Array = getTempDouble3Array();
         colorToXYZ(i, tempDouble3Array);
@@ -107,7 +105,7 @@ public final class ColorUtils {
         return i3;
     }
 
-    public static void RGBToHSL(@IntRange(from = 0, m4to = ScatterMapKt.Sentinel) int i, @IntRange(from = 0, m4to = ScatterMapKt.Sentinel) int i2, @IntRange(from = 0, m4to = ScatterMapKt.Sentinel) int i3, float[] fArr) {
+    public static void RGBToHSL(@IntRange(from = 0, to = ScatterMapKt.Sentinel) int i, @IntRange(from = 0, to = ScatterMapKt.Sentinel) int i2, @IntRange(from = 0, to = ScatterMapKt.Sentinel) int i3, float[] fArr) {
         float f;
         float fAbs;
         float f2 = i / 255.0f;
@@ -129,12 +127,12 @@ public final class ColorUtils {
             fAbs = f5 / (1.0f - Math.abs((2.0f * f6) - 1.0f));
         }
         float f7 = (f * 60.0f) % 360.0f;
-        if (f7 < BitmapDescriptorFactory.HUE_RED) {
+        if (f7 < 0.0f) {
             f7 += 360.0f;
         }
-        fArr[0] = constrain(f7, BitmapDescriptorFactory.HUE_RED, 360.0f);
-        fArr[1] = constrain(fAbs, BitmapDescriptorFactory.HUE_RED, 1.0f);
-        fArr[2] = constrain(f6, BitmapDescriptorFactory.HUE_RED, 1.0f);
+        fArr[0] = constrain(f7, 0.0f, 360.0f);
+        fArr[1] = constrain(fAbs, 0.0f, 1.0f);
+        fArr[2] = constrain(f6, 0.0f, 1.0f);
     }
 
     public static void colorToHSL(@ColorInt int i, float[] fArr) {
@@ -194,7 +192,7 @@ public final class ColorUtils {
     }
 
     @ColorInt
-    public static int setAlphaComponent(@ColorInt int i, @IntRange(from = 0, m4to = ScatterMapKt.Sentinel) int i2) {
+    public static int setAlphaComponent(@ColorInt int i, @IntRange(from = 0, to = ScatterMapKt.Sentinel) int i2) {
         if (i2 < 0 || i2 > 255) {
             throw new IllegalArgumentException("alpha must be between 0 and 255.");
         }
@@ -205,7 +203,7 @@ public final class ColorUtils {
         RGBToLAB(Color.red(i), Color.green(i), Color.blue(i), dArr);
     }
 
-    public static void RGBToLAB(@IntRange(from = 0, m4to = ScatterMapKt.Sentinel) int i, @IntRange(from = 0, m4to = ScatterMapKt.Sentinel) int i2, @IntRange(from = 0, m4to = ScatterMapKt.Sentinel) int i3, double[] dArr) {
+    public static void RGBToLAB(@IntRange(from = 0, to = ScatterMapKt.Sentinel) int i, @IntRange(from = 0, to = ScatterMapKt.Sentinel) int i2, @IntRange(from = 0, to = ScatterMapKt.Sentinel) int i3, double[] dArr) {
         RGBToXYZ(i, i2, i3, dArr);
         XYZToLAB(dArr[0], dArr[1], dArr[2], dArr);
     }
@@ -214,7 +212,7 @@ public final class ColorUtils {
         RGBToXYZ(Color.red(i), Color.green(i), Color.blue(i), dArr);
     }
 
-    public static void RGBToXYZ(@IntRange(from = 0, m4to = ScatterMapKt.Sentinel) int i, @IntRange(from = 0, m4to = ScatterMapKt.Sentinel) int i2, @IntRange(from = 0, m4to = ScatterMapKt.Sentinel) int i3, double[] dArr) {
+    public static void RGBToXYZ(@IntRange(from = 0, to = ScatterMapKt.Sentinel) int i, @IntRange(from = 0, to = ScatterMapKt.Sentinel) int i2, @IntRange(from = 0, to = ScatterMapKt.Sentinel) int i3, double[] dArr) {
         if (dArr.length != 3) {
             throw new IllegalArgumentException("outXyz must have a length of 3.");
         }
@@ -229,7 +227,7 @@ public final class ColorUtils {
         dArr[2] = ((dPow * 0.0193d) + (dPow2 * 0.1192d) + (dPow3 * 0.9505d)) * 100.0d;
     }
 
-    public static void XYZToLAB(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 95.047d) double d, @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 100.0d) double d2, @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 108.883d) double d3, double[] dArr) {
+    public static void XYZToLAB(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 95.047d) double d, @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 100.0d) double d2, @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 108.883d) double d3, double[] dArr) {
         if (dArr.length != 3) {
             throw new IllegalArgumentException("outLab must have a length of 3.");
         }
@@ -241,7 +239,7 @@ public final class ColorUtils {
         dArr[2] = (dPivotXyzComponent2 - dPivotXyzComponent3) * 200.0d;
     }
 
-    public static void LABToXYZ(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 100.0d) double d, @FloatRange(from = -128.0d, m3to = 127.0d) double d2, @FloatRange(from = -128.0d, m3to = 127.0d) double d3, double[] dArr) {
+    public static void LABToXYZ(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 100.0d) double d, @FloatRange(from = -128.0d, to = 127.0d) double d2, @FloatRange(from = -128.0d, to = 127.0d) double d3, double[] dArr) {
         double d4 = (d + 16.0d) / 116.0d;
         double d5 = (d2 / 500.0d) + d4;
         double d6 = d4 - (d3 / 200.0d);
@@ -260,7 +258,7 @@ public final class ColorUtils {
     }
 
     @ColorInt
-    public static int XYZToColor(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 95.047d) double d, @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 100.0d) double d2, @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 108.883d) double d3) {
+    public static int XYZToColor(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 95.047d) double d, @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 100.0d) double d2, @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 108.883d) double d3) {
         double d4 = (((3.2406d * d) + ((-1.5372d) * d2)) + ((-0.4986d) * d3)) / 100.0d;
         double d5 = ((((-0.9689d) * d) + (1.8758d * d2)) + (0.0415d * d3)) / 100.0d;
         double d6 = (((0.0557d * d) + ((-0.204d) * d2)) + (1.057d * d3)) / 100.0d;
@@ -268,7 +266,7 @@ public final class ColorUtils {
     }
 
     @ColorInt
-    public static int LABToColor(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 100.0d) double d, @FloatRange(from = -128.0d, m3to = 127.0d) double d2, @FloatRange(from = -128.0d, m3to = 127.0d) double d3) {
+    public static int LABToColor(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 100.0d) double d, @FloatRange(from = -128.0d, to = 127.0d) double d2, @FloatRange(from = -128.0d, to = 127.0d) double d3) {
         double[] tempDouble3Array = getTempDouble3Array();
         LABToXYZ(d, d2, d3, tempDouble3Array);
         return XYZToColor(tempDouble3Array[0], tempDouble3Array[1], tempDouble3Array[2]);
@@ -291,12 +289,12 @@ public final class ColorUtils {
     }
 
     @ColorInt
-    public static int blendARGB(@ColorInt int i, @ColorInt int i2, @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d) float f) {
+    public static int blendARGB(@ColorInt int i, @ColorInt int i2, @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 1.0d) float f) {
         float f2 = 1.0f - f;
         return Color.argb((int) ((Color.alpha(i) * f2) + (Color.alpha(i2) * f)), (int) ((Color.red(i) * f2) + (Color.red(i2) * f)), (int) ((Color.green(i) * f2) + (Color.green(i2) * f)), (int) ((Color.blue(i) * f2) + (Color.blue(i2) * f)));
     }
 
-    public static void blendHSL(float[] fArr, float[] fArr2, @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d) float f, float[] fArr3) {
+    public static void blendHSL(float[] fArr, float[] fArr2, @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 1.0d) float f, float[] fArr3) {
         if (fArr3.length != 3) {
             throw new IllegalArgumentException("result must have a length of 3.");
         }
@@ -306,7 +304,7 @@ public final class ColorUtils {
         fArr3[2] = (fArr[2] * f2) + (fArr2[2] * f);
     }
 
-    public static void blendLAB(double[] dArr, double[] dArr2, @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d) double d, double[] dArr3) {
+    public static void blendLAB(double[] dArr, double[] dArr2, @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 1.0d) double d, double[] dArr3) {
         if (dArr3.length != 3) {
             throw new IllegalArgumentException("outResult must have a length of 3.");
         }
@@ -317,7 +315,7 @@ public final class ColorUtils {
     }
 
     @ColorInt
-    public static int M3HCTToColor(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 360.0d, toInclusive = false) float f, @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = DoubleCompanionObject.POSITIVE_INFINITY, toInclusive = false) float f2, @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 100.0d) float f3) {
+    public static int M3HCTToColor(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 360.0d, toInclusive = false) float f, @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = Double.POSITIVE_INFINITY, toInclusive = false) float f2, @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, to = 100.0d) float f3) {
         return CamColor.toColor(f, f2, f3);
     }
 

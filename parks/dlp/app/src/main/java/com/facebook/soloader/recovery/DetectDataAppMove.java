@@ -6,7 +6,7 @@ import com.facebook.soloader.RecoverableSoSource;
 import com.facebook.soloader.SoSource;
 import java.io.File;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class DetectDataAppMove implements RecoveryStrategy {
     private final BaseApkPathHistory mBaseApkPathHistory;
     private final Context mContext;
@@ -27,7 +27,7 @@ public class DetectDataAppMove implements RecoveryStrategy {
         if (this.mInitialHistorySize == this.mBaseApkPathHistory.size()) {
             return false;
         }
-        LogUtil.m1411w("soloader.recovery.DetectDataAppMove", "Context was updated (perhaps by another thread)");
+        LogUtil.w("soloader.recovery.DetectDataAppMove", "Context was updated (perhaps by another thread)");
         return true;
     }
 

@@ -1,23 +1,21 @@
 package com.google.common.math;
 
-import androidx.constraintlayout.core.motion.utils.TypedValues;
-import androidx.media3.exoplayer.upstream.CmcdData;
-import ch.qos.logback.core.net.SyslogConstants;
 import com.google.common.annotations.GwtCompatible;
 import com.google.common.annotations.GwtIncompatible;
 import com.google.common.base.Preconditions;
 import com.google.common.primitives.Ints;
+import com.urbanairship.analytics.CustomEvent;
+import com.urbanairship.analytics.location.CircularRegion;
 import java.math.RoundingMode;
-import org.bouncycastle.bcpg.PublicKeyAlgorithmTags;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible(emulated = true)
 public final class IntMath {
     static final byte[] maxLog10ForLeadingZeros = {9, 9, 9, 8, 8, 8, 7, 7, 7, 6, 6, 6, 6, 5, 5, 5, 4, 4, 4, 3, 3, 3, 3, 2, 2, 2, 1, 1, 1, 0, 0, 0, 0};
-    static final int[] powersOf10 = {1, 10, 100, 1000, 10000, 100000, 1000000, 10000000, 100000000, 1000000000};
-    static final int[] halfPowersOf10 = {3, 31, TypedValues.AttributesType.TYPE_PATH_ROTATE, 3162, 31622, 316227, 3162277, 31622776, 316227766, Integer.MAX_VALUE};
-    private static final int[] factorials = {1, 1, 2, 6, 24, SyslogConstants.LOG_CLOCK, 720, 5040, 40320, 362880, 3628800, 39916800, 479001600};
-    static int[] biggestBinomials = {Integer.MAX_VALUE, Integer.MAX_VALUE, 65536, 2345, 477, 193, PublicKeyAlgorithmTags.EXPERIMENTAL_11, 75, 58, 49, 43, 39, 37, 35, 34, 34, 33};
+    static final int[] powersOf10 = {1, 10, 100, 1000, 10000, CircularRegion.MAX_RADIUS, 1000000, 10000000, 100000000, 1000000000};
+    static final int[] halfPowersOf10 = {3, 31, 316, 3162, 31622, 316227, 3162277, 31622776, 316227766, Integer.MAX_VALUE};
+    private static final int[] factorials = {1, 1, 2, 6, 24, 120, 720, 5040, 40320, 362880, 3628800, 39916800, 479001600};
+    static int[] biggestBinomials = {Integer.MAX_VALUE, Integer.MAX_VALUE, CustomEvent.MAX_TOTAL_PROPERTIES_SIZE, 2345, 477, 193, 110, 75, 58, 49, 43, 39, 37, 35, 34, 34, 33};
 
     public static boolean isPowerOfTwo(int i) {
         return (i > 0) & ((i & (i + (-1))) == 0);
@@ -44,8 +42,8 @@ public final class IntMath {
         return Integer.highestOneBit(i);
     }
 
-    /* JADX INFO: renamed from: com.google.common.math.IntMath$1 */
-    static /* synthetic */ class C40771 {
+    /* JADX INFO: renamed from: com.google.common.math.IntMath$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$java$math$RoundingMode;
 
         static {
@@ -88,7 +86,7 @@ public final class IntMath {
 
     public static int log2(int i, RoundingMode roundingMode) {
         MathPreconditions.checkPositive("x", i);
-        switch (C40771.$SwitchMap$java$math$RoundingMode[roundingMode.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$java$math$RoundingMode[roundingMode.ordinal()]) {
             case 1:
                 MathPreconditions.checkRoundingUnnecessary(isPowerOfTwo(i));
                 break;
@@ -115,7 +113,7 @@ public final class IntMath {
         MathPreconditions.checkPositive("x", i);
         int iLog10Floor = log10Floor(i);
         int i2 = powersOf10[iLog10Floor];
-        switch (C40771.$SwitchMap$java$math$RoundingMode[roundingMode.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$java$math$RoundingMode[roundingMode.ordinal()]) {
             case 1:
                 MathPreconditions.checkRoundingUnnecessary(i == i2);
             case 2:
@@ -181,7 +179,7 @@ public final class IntMath {
         int iLessThanBranchFree;
         MathPreconditions.checkNonNegative("x", i);
         int iSqrtFloor = sqrtFloor(i);
-        switch (C40771.$SwitchMap$java$math$RoundingMode[roundingMode.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$java$math$RoundingMode[roundingMode.ordinal()]) {
             case 1:
                 MathPreconditions.checkRoundingUnnecessary(iSqrtFloor * iSqrtFloor == i);
             case 2:
@@ -216,7 +214,7 @@ public final class IntMath {
             return i3;
         }
         int i5 = ((i ^ i2) >> 31) | 1;
-        switch (C40771.$SwitchMap$java$math$RoundingMode[roundingMode.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$java$math$RoundingMode[roundingMode.ordinal()]) {
             case 1:
                 MathPreconditions.checkRoundingUnnecessary(i4 == 0);
                 return i3;
@@ -263,7 +261,7 @@ public final class IntMath {
     }
 
     public static int gcd(int i, int i2) {
-        MathPreconditions.checkNonNegative(CmcdData.Factory.OBJECT_TYPE_AUDIO_ONLY, i);
+        MathPreconditions.checkNonNegative("a", i);
         MathPreconditions.checkNonNegative("b", i2);
         if (i == 0) {
             return i2;

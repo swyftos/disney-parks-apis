@@ -1,6 +1,5 @@
 package cucumber.runtime.formatter;
 
-import com.facebook.hermes.intl.Constants;
 import cucumber.api.Plugin;
 import cucumber.api.StepDefinitionReporter;
 import cucumber.api.SummaryPrinter;
@@ -20,9 +19,8 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import org.bouncycastle.i18n.ErrorBundle;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class PluginFactory {
     private static final HashMap PLUGIN_CLASSES = new HashMap() { // from class: cucumber.runtime.formatter.PluginFactory.1
         {
@@ -32,11 +30,11 @@ public final class PluginFactory {
             put("pretty", PrettyFormatter.class);
             put("progress", ProgressFormatter.class);
             put("json", JSONFormatter.class);
-            put(Constants.COLLATION_OPTION_USAGE, UsageFormatter.class);
+            put("usage", UsageFormatter.class);
             put("rerun", RerunFormatter.class);
             put("undefined", UndefinedStepsPrinter.class);
             put("default_summary", DefaultSummaryPrinter.class);
-            put(ErrorBundle.SUMMARY_ENTRY, DefaultSummaryPrinter.class);
+            put("summary", DefaultSummaryPrinter.class);
             put("null_summary", NullSummaryPrinter.class);
             put("unused", UnusedStepsSummaryPrinter.class);
             put("timeline", TimelineFormatter.class);

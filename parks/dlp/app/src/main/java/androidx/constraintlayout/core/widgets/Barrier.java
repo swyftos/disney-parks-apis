@@ -4,7 +4,7 @@ import androidx.constraintlayout.core.LinearSystem;
 import androidx.constraintlayout.core.SolverVariable;
 import java.util.HashMap;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class Barrier extends HelperWidget {
     public static final int BOTTOM = 3;
     public static final int LEFT = 0;
@@ -128,13 +128,13 @@ public class Barrier extends HelperWidget {
             this.resolved = false;
             int i6 = this.mBarrierType;
             if (i6 == 0 || i6 == 1) {
-                linearSystem.addEquality(this.mLeft.mSolverVariable, this.f55mX);
-                linearSystem.addEquality(this.mRight.mSolverVariable, this.f55mX);
+                linearSystem.addEquality(this.mLeft.mSolverVariable, this.mX);
+                linearSystem.addEquality(this.mRight.mSolverVariable, this.mX);
                 return;
             } else {
                 if (i6 == 2 || i6 == 3) {
-                    linearSystem.addEquality(this.mTop.mSolverVariable, this.f56mY);
-                    linearSystem.addEquality(this.mBottom.mSolverVariable, this.f56mY);
+                    linearSystem.addEquality(this.mTop.mSolverVariable, this.mY);
+                    linearSystem.addEquality(this.mBottom.mSolverVariable, this.mY);
                     return;
                 }
                 return;

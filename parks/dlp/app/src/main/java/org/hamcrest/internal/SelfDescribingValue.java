@@ -3,7 +3,7 @@ package org.hamcrest.internal;
 import org.hamcrest.Description;
 import org.hamcrest.SelfDescribing;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class SelfDescribingValue<T> implements SelfDescribing {
     private Object value;
 

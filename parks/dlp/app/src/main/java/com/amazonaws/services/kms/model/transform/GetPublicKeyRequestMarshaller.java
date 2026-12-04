@@ -13,7 +13,7 @@ import com.amazonaws.util.json.JsonUtils;
 import java.io.StringWriter;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class GetPublicKeyRequestMarshaller implements Marshaller<Request<GetPublicKeyRequest>, GetPublicKeyRequest> {
     @Override // com.amazonaws.transform.Marshaller
     public Request<GetPublicKeyRequest> marshall(GetPublicKeyRequest getPublicKeyRequest) {

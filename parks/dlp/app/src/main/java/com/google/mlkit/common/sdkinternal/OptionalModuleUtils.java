@@ -25,7 +25,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ExecutionException;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @KeepForSdk
 public class OptionalModuleUtils {
 
@@ -335,7 +335,7 @@ public class OptionalModuleUtils {
     @KeepForSdk
     @WorkerThread
     @Deprecated
-    public static boolean areAllRequiredModulesAvailable(@NonNull Context context, @NonNull List<String> list) throws Throwable {
+    public static boolean areAllRequiredModulesAvailable(@NonNull Context context, @NonNull List<String> list) {
         if (GoogleApiAvailabilityLight.getInstance().getApkVersion(context) >= 221500000) {
             return areAllRequiredModulesAvailable(context, zza(zzb, list));
         }
@@ -353,7 +353,7 @@ public class OptionalModuleUtils {
     @KeepForSdk
     @Deprecated
     public static void requestDownload(@NonNull Context context, @NonNull String str) {
-        requestDownload(context, zzaf.zzh(str));
+        requestDownload(context, (List<String>) zzaf.zzh(str));
     }
 
     private static Feature[] zza(Map map, List list) {
@@ -383,14 +383,12 @@ public class OptionalModuleUtils {
     @WorkerThread
     public static boolean areAllRequiredModulesAvailable(@NonNull Context context, @NonNull final Feature[] featureArr) {
         try {
-            return ((ModuleAvailabilityResponse) Tasks.await(ModuleInstall.getClient(context).areModulesAvailable(new OptionalModuleApi() { // from class: com.google.mlkit.common.sdkinternal.zzq
-                @Override // com.google.android.gms.common.api.OptionalModuleApi
+            return ((ModuleAvailabilityResponse) Tasks.await(ModuleInstall.getClient(context).areModulesAvailable(new OptionalModuleApi[]{new OptionalModuleApi() { // from class: com.google.mlkit.common.sdkinternal.zzq
                 public final Feature[] getOptionalFeatures() {
                     Feature[] featureArr2 = OptionalModuleUtils.EMPTY_FEATURES;
                     return featureArr;
                 }
-            }).addOnFailureListener(new OnFailureListener() { // from class: com.google.mlkit.common.sdkinternal.zzr
-                @Override // com.google.android.gms.tasks.OnFailureListener
+            }}).addOnFailureListener(new OnFailureListener() { // from class: com.google.mlkit.common.sdkinternal.zzr
                 public final void onFailure(Exception exc) {
                     Log.e("OptionalModuleUtils", "Failed to check feature availability", exc);
                 }
@@ -404,13 +402,11 @@ public class OptionalModuleUtils {
     @KeepForSdk
     public static void requestDownload(@NonNull Context context, @NonNull final Feature[] featureArr) {
         ModuleInstall.getClient(context).installModules(ModuleInstallRequest.newBuilder().addApi(new OptionalModuleApi() { // from class: com.google.mlkit.common.sdkinternal.zzo
-            @Override // com.google.android.gms.common.api.OptionalModuleApi
             public final Feature[] getOptionalFeatures() {
                 Feature[] featureArr2 = OptionalModuleUtils.EMPTY_FEATURES;
                 return featureArr;
             }
         }).build()).addOnFailureListener(new OnFailureListener() { // from class: com.google.mlkit.common.sdkinternal.zzp
-            @Override // com.google.android.gms.tasks.OnFailureListener
             public final void onFailure(Exception exc) {
                 Log.e("OptionalModuleUtils", "Failed to request modules install request", exc);
             }

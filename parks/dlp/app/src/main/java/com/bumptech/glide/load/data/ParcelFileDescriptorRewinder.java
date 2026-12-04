@@ -7,9 +7,10 @@ import android.system.Os;
 import android.system.OsConstants;
 import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
+import com.bumptech.glide.integration.webp.WebpHeaderParser;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class ParcelFileDescriptorRewinder implements DataRewinder<ParcelFileDescriptor> {
     private final InternalRewinder rewinder;
 
@@ -21,7 +22,7 @@ public final class ParcelFileDescriptorRewinder implements DataRewinder<ParcelFi
         return !"robolectric".equals(Build.FINGERPRINT);
     }
 
-    @RequiresApi(21)
+    @RequiresApi(WebpHeaderParser.MAX_WEBP_HEADER_SIZE)
     public ParcelFileDescriptorRewinder(ParcelFileDescriptor parcelFileDescriptor) {
         this.rewinder = new InternalRewinder(parcelFileDescriptor);
     }
@@ -29,12 +30,12 @@ public final class ParcelFileDescriptorRewinder implements DataRewinder<ParcelFi
     /* JADX WARN: Can't rename method to resolve collision */
     @Override // com.bumptech.glide.load.data.DataRewinder
     @NonNull
-    @RequiresApi(21)
+    @RequiresApi(WebpHeaderParser.MAX_WEBP_HEADER_SIZE)
     public ParcelFileDescriptor rewindAndGet() throws IOException {
         return this.rewinder.rewind();
     }
 
-    @RequiresApi(21)
+    @RequiresApi(WebpHeaderParser.MAX_WEBP_HEADER_SIZE)
     public static final class Factory implements DataRewinder.Factory<ParcelFileDescriptor> {
         @Override // com.bumptech.glide.load.data.DataRewinder.Factory
         @NonNull
@@ -49,7 +50,7 @@ public final class ParcelFileDescriptorRewinder implements DataRewinder<ParcelFi
         }
     }
 
-    @RequiresApi(21)
+    @RequiresApi(WebpHeaderParser.MAX_WEBP_HEADER_SIZE)
     private static final class InternalRewinder {
         private final ParcelFileDescriptor parcelFileDescriptor;
 

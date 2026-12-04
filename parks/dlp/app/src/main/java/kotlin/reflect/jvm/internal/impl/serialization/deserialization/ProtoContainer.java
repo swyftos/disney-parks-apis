@@ -12,7 +12,7 @@ import kotlin.reflect.jvm.internal.impl.name.FqName;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class ProtoContainer {
     private final NameResolver nameResolver;
     private final SourceElement source;
@@ -65,20 +65,20 @@ public abstract class ProtoContainer {
         }
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        public Class(@NotNull ProtoBuf.Class classProto, @NotNull NameResolver nameResolver, @NotNull TypeTable typeTable, @Nullable SourceElement sourceElement, @Nullable Class r6) {
+        public Class(@NotNull ProtoBuf.Class r2, @NotNull NameResolver nameResolver, @NotNull TypeTable typeTable, @Nullable SourceElement sourceElement, @Nullable Class r6) {
             super(nameResolver, typeTable, sourceElement, null);
-            Intrinsics.checkNotNullParameter(classProto, "classProto");
+            Intrinsics.checkNotNullParameter(r2, "classProto");
             Intrinsics.checkNotNullParameter(nameResolver, "nameResolver");
             Intrinsics.checkNotNullParameter(typeTable, "typeTable");
-            this.classProto = classProto;
+            this.classProto = r2;
             this.outerClass = r6;
-            this.classId = NameResolverUtilKt.getClassId(nameResolver, classProto.getFqName());
-            ProtoBuf.Class.Kind kind = Flags.CLASS_KIND.get(classProto.getFlags());
+            this.classId = NameResolverUtilKt.getClassId(nameResolver, r2.getFqName());
+            ProtoBuf.Class.Kind kind = Flags.CLASS_KIND.get(r2.getFlags());
             this.kind = kind == null ? ProtoBuf.Class.Kind.CLASS : kind;
-            Boolean bool = Flags.IS_INNER.get(classProto.getFlags());
+            Boolean bool = Flags.IS_INNER.get(r2.getFlags());
             Intrinsics.checkNotNullExpressionValue(bool, "get(...)");
             this.isInner = bool.booleanValue();
-            Boolean bool2 = Flags.IS_DATA.get(classProto.getFlags());
+            Boolean bool2 = Flags.IS_DATA.get(r2.getFlags());
             Intrinsics.checkNotNullExpressionValue(bool2, "get(...)");
             this.isData = bool2.booleanValue();
         }

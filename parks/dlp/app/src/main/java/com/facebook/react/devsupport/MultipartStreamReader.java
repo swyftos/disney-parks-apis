@@ -7,7 +7,7 @@ import okio.Buffer;
 import okio.BufferedSource;
 import okio.ByteString;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 class MultipartStreamReader {
     private static final String CRLF = "\r\n";
     private final String mBoundary;
@@ -27,7 +27,7 @@ class MultipartStreamReader {
 
     private Map<String, String> parseHeaders(Buffer buffer) {
         HashMap map = new HashMap();
-        for (String str : buffer.readUtf8().split("\r\n")) {
+        for (String str : buffer.readUtf8().split(CRLF)) {
             int iIndexOf = str.indexOf(":");
             if (iIndexOf != -1) {
                 map.put(str.substring(0, iIndexOf).trim(), str.substring(iIndexOf + 1).trim());
@@ -64,8 +64,8 @@ class MultipartStreamReader {
 
     public boolean readAllParts(ChunkListener chunkListener) throws IOException {
         boolean z;
-        ByteString byteStringEncodeUtf8 = ByteString.encodeUtf8("\r\n--" + this.mBoundary + "\r\n");
-        ByteString byteStringEncodeUtf9 = ByteString.encodeUtf8("\r\n--" + this.mBoundary + "--\r\n");
+        ByteString byteStringEncodeUtf8 = ByteString.encodeUtf8("\r\n--" + this.mBoundary + CRLF);
+        ByteString byteStringEncodeUtf9 = ByteString.encodeUtf8("\r\n--" + this.mBoundary + "--" + CRLF);
         ByteString byteStringEncodeUtf10 = ByteString.encodeUtf8("\r\n\r\n");
         Buffer buffer = new Buffer();
         long j = 0L;

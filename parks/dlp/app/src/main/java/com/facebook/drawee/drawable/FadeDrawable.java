@@ -5,13 +5,13 @@ import android.graphics.drawable.Drawable;
 import android.os.SystemClock;
 import androidx.annotation.VisibleForTesting;
 import com.facebook.common.internal.Preconditions;
-import com.facebook.fresco.p027ui.common.OnFadeListener;
+import com.facebook.fresco.ui.common.OnFadeListener;
 import com.facebook.infer.annotation.Nullsafe;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.Arrays;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class FadeDrawable extends ArrayDrawable {
 

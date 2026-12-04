@@ -5,7 +5,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class JSONArguments {
     public static ReadableMap fromJSONObject(JSONObject jSONObject) throws JSONException {
         WritableMap writableMapCreateMap = Arguments.createMap();

@@ -1,13 +1,12 @@
 package com.google.maps.android.data.kml;
 
 import android.util.Log;
-import gherkin.GherkinLanguageConstants;
 import java.io.IOException;
 import java.util.HashMap;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class KmlStyleParser {
     static KmlStyle createStyle(XmlPullParser xmlPullParser) throws XmlPullParserException, IOException {
         KmlStyle kmlStyle = new KmlStyle();
@@ -34,7 +33,7 @@ abstract class KmlStyleParser {
 
     private static void setStyleId(String str, KmlStyle kmlStyle) {
         if (str != null) {
-            kmlStyle.setStyleId(GherkinLanguageConstants.COMMENT_PREFIX + str);
+            kmlStyle.setStyleId("#" + str);
         }
     }
 
@@ -65,7 +64,7 @@ abstract class KmlStyleParser {
 
     static HashMap createStyleMap(XmlPullParser xmlPullParser) throws XmlPullParserException, IOException {
         HashMap map = new HashMap();
-        String str = GherkinLanguageConstants.COMMENT_PREFIX + xmlPullParser.getAttributeValue(null, "id");
+        String str = "#" + xmlPullParser.getAttributeValue(null, "id");
         int eventType = xmlPullParser.getEventType();
         boolean z = false;
         while (true) {

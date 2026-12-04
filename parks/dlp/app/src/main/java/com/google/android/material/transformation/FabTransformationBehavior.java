@@ -22,8 +22,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.core.view.ViewCompat;
-import ch.qos.logback.core.net.SyslogConstants;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.R;
 import com.google.android.material.animation.AnimationUtils;
 import com.google.android.material.animation.AnimatorSetCompat;
@@ -41,7 +39,7 @@ import com.google.android.material.math.MathUtils;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @Deprecated
 public abstract class FabTransformationBehavior extends ExpandableTransformationBehavior {
     private float dependencyOriginalTranslationX;
@@ -68,7 +66,7 @@ public abstract class FabTransformationBehavior extends ExpandableTransformation
         this.tmpArray = new int[2];
     }
 
-    @Override // com.google.android.material.transformation.ExpandableBehavior, androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
+    @Override // com.google.android.material.transformation.ExpandableBehavior
     @CallSuper
     public boolean layoutDependsOn(@NonNull CoordinatorLayout coordinatorLayout, @NonNull View view, @NonNull View view2) {
         if (view.getVisibility() == 8) {
@@ -81,7 +79,6 @@ public abstract class FabTransformationBehavior extends ExpandableTransformation
         return expandedComponentIdHint == 0 || expandedComponentIdHint == view.getId();
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
     @CallSuper
     public void onAttachedToLayoutParams(@NonNull CoordinatorLayout.LayoutParams layoutParams) {
         if (layoutParams.dodgeInsetEdges == 0) {
@@ -116,7 +113,7 @@ public abstract class FabTransformationBehavior extends ExpandableTransformation
             public void onAnimationStart(Animator animator) {
                 if (z) {
                     view2.setVisibility(0);
-                    view.setAlpha(BitmapDescriptorFactory.HUE_RED);
+                    view.setAlpha(0.0f);
                     view.setVisibility(4);
                 }
             }
@@ -145,7 +142,7 @@ public abstract class FabTransformationBehavior extends ExpandableTransformation
             if (!z2) {
                 view2.setTranslationZ(-elevation);
             }
-            objectAnimatorOfFloat = ObjectAnimator.ofFloat(view2, (Property<View, Float>) View.TRANSLATION_Z, BitmapDescriptorFactory.HUE_RED);
+            objectAnimatorOfFloat = ObjectAnimator.ofFloat(view2, (Property<View, Float>) View.TRANSLATION_Z, 0.0f);
         } else {
             objectAnimatorOfFloat = ObjectAnimator.ofFloat(view2, (Property<View, Float>) View.TRANSLATION_Z, -elevation);
         }
@@ -188,9 +185,9 @@ public abstract class FabTransformationBehavior extends ExpandableTransformation
                 view2.setTranslationX(-fCalculateTranslationX);
                 view2.setTranslationY(-fCalculateTranslationY);
             }
-            objectAnimatorOfFloat = ObjectAnimator.ofFloat(view2, (Property<View, Float>) View.TRANSLATION_X, BitmapDescriptorFactory.HUE_RED);
-            objectAnimatorOfFloat2 = ObjectAnimator.ofFloat(view2, (Property<View, Float>) View.TRANSLATION_Y, BitmapDescriptorFactory.HUE_RED);
-            calculateChildVisibleBoundsAtEndOfExpansion(view2, fabTransformationSpec, motionTiming, motionTiming2, -fCalculateTranslationX, -fCalculateTranslationY, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, rectF);
+            objectAnimatorOfFloat = ObjectAnimator.ofFloat(view2, (Property<View, Float>) View.TRANSLATION_X, 0.0f);
+            objectAnimatorOfFloat2 = ObjectAnimator.ofFloat(view2, (Property<View, Float>) View.TRANSLATION_Y, 0.0f);
+            calculateChildVisibleBoundsAtEndOfExpansion(view2, fabTransformationSpec, motionTiming, motionTiming2, -fCalculateTranslationX, -fCalculateTranslationY, 0.0f, 0.0f, rectF);
         } else {
             objectAnimatorOfFloat = ObjectAnimator.ofFloat(view2, (Property<View, Float>) View.TRANSLATION_X, -fCalculateTranslationX);
             objectAnimatorOfFloat2 = ObjectAnimator.ofFloat(view2, (Property<View, Float>) View.TRANSLATION_Y, -fCalculateTranslationY);
@@ -258,7 +255,7 @@ public abstract class FabTransformationBehavior extends ExpandableTransformation
                 if (z2) {
                     fWidth = circularRevealWidget.getRevealInfo().radius;
                 }
-                animatorCreateCircularReveal = CircularRevealCompat.createCircularReveal(circularRevealWidget, fCalculateRevealCenterX, fCalculateRevealCenterY, MathUtils.distanceToFurthestCorner(fCalculateRevealCenterX, fCalculateRevealCenterY, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, f, f2));
+                animatorCreateCircularReveal = CircularRevealCompat.createCircularReveal(circularRevealWidget, fCalculateRevealCenterX, fCalculateRevealCenterY, MathUtils.distanceToFurthestCorner(fCalculateRevealCenterX, fCalculateRevealCenterY, 0.0f, 0.0f, f, f2));
                 animatorCreateCircularReveal.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.transformation.FabTransformationBehavior.4
                     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
                     public void onAnimationEnd(Animator animator) {
@@ -313,11 +310,11 @@ public abstract class FabTransformationBehavior extends ExpandableTransformation
             }
             if (z) {
                 if (!z2) {
-                    ChildrenAlphaProperty.CHILDREN_ALPHA.set(viewGroupCalculateChildContentContainer, Float.valueOf(BitmapDescriptorFactory.HUE_RED));
+                    ChildrenAlphaProperty.CHILDREN_ALPHA.set(viewGroupCalculateChildContentContainer, Float.valueOf(0.0f));
                 }
                 objectAnimatorOfFloat = ObjectAnimator.ofFloat(viewGroupCalculateChildContentContainer, ChildrenAlphaProperty.CHILDREN_ALPHA, 1.0f);
             } else {
-                objectAnimatorOfFloat = ObjectAnimator.ofFloat(viewGroupCalculateChildContentContainer, ChildrenAlphaProperty.CHILDREN_ALPHA, BitmapDescriptorFactory.HUE_RED);
+                objectAnimatorOfFloat = ObjectAnimator.ofFloat(viewGroupCalculateChildContentContainer, ChildrenAlphaProperty.CHILDREN_ALPHA, 0.0f);
             }
             fabTransformationSpec.timings.getTiming("contentFade").apply(objectAnimatorOfFloat);
             list.add(objectAnimatorOfFloat);
@@ -327,10 +324,10 @@ public abstract class FabTransformationBehavior extends ExpandableTransformation
     private Pair calculateMotionTiming(float f, float f2, boolean z, FabTransformationSpec fabTransformationSpec) {
         MotionTiming timing;
         MotionTiming timing2;
-        if (f == BitmapDescriptorFactory.HUE_RED || f2 == BitmapDescriptorFactory.HUE_RED) {
+        if (f == 0.0f || f2 == 0.0f) {
             timing = fabTransformationSpec.timings.getTiming("translationXLinear");
             timing2 = fabTransformationSpec.timings.getTiming("translationYLinear");
-        } else if ((z && f2 < BitmapDescriptorFactory.HUE_RED) || (!z && f2 > BitmapDescriptorFactory.HUE_RED)) {
+        } else if ((z && f2 < 0.0f) || (!z && f2 > 0.0f)) {
             timing = fabTransformationSpec.timings.getTiming("translationXCurveUpwards");
             timing2 = fabTransformationSpec.timings.getTiming("translationYCurveUpwards");
         } else {
@@ -357,7 +354,7 @@ public abstract class FabTransformationBehavior extends ExpandableTransformation
             fCenterX2 = rectF.left;
         } else {
             if (i != 5) {
-                f = BitmapDescriptorFactory.HUE_RED;
+                f = 0.0f;
             } else {
                 fCenterX = rectF2.right;
                 fCenterX2 = rectF.right;
@@ -376,7 +373,7 @@ public abstract class FabTransformationBehavior extends ExpandableTransformation
         RectF rectF2 = this.tmpRectF2;
         calculateDependencyWindowBounds(view, rectF);
         calculateWindowBounds(view2, rectF2);
-        int i = positioning.gravity & SyslogConstants.LOG_ALERT;
+        int i = positioning.gravity & 112;
         if (i == 16) {
             fCenterY = rectF2.centerY();
             fCenterY2 = rectF.centerY();
@@ -385,7 +382,7 @@ public abstract class FabTransformationBehavior extends ExpandableTransformation
             fCenterY2 = rectF.top;
         } else {
             if (i != 80) {
-                f = BitmapDescriptorFactory.HUE_RED;
+                f = 0.0f;
             } else {
                 fCenterY = rectF2.bottom;
                 fCenterY2 = rectF.bottom;
@@ -397,7 +394,7 @@ public abstract class FabTransformationBehavior extends ExpandableTransformation
     }
 
     private void calculateWindowBounds(View view, RectF rectF) {
-        rectF.set(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, view.getWidth(), view.getHeight());
+        rectF.set(0.0f, 0.0f, view.getWidth(), view.getHeight());
         int[] iArr = this.tmpArray;
         view.getLocationInWindow(iArr);
         rectF.offsetTo(iArr[0], iArr[1]);
@@ -414,7 +411,7 @@ public abstract class FabTransformationBehavior extends ExpandableTransformation
         RectF rectF2 = this.tmpRectF2;
         calculateDependencyWindowBounds(view, rectF);
         calculateWindowBounds(view2, rectF2);
-        rectF2.offset(-calculateTranslationX(view, view2, positioning), BitmapDescriptorFactory.HUE_RED);
+        rectF2.offset(-calculateTranslationX(view, view2, positioning), 0.0f);
         return rectF.centerX() - rectF2.left;
     }
 
@@ -423,7 +420,7 @@ public abstract class FabTransformationBehavior extends ExpandableTransformation
         RectF rectF2 = this.tmpRectF2;
         calculateDependencyWindowBounds(view, rectF);
         calculateWindowBounds(view2, rectF2);
-        rectF2.offset(BitmapDescriptorFactory.HUE_RED, -calculateTranslationY(view, view2, positioning));
+        rectF2.offset(0.0f, -calculateTranslationY(view, view2, positioning));
         return rectF.centerY() - rectF2.top;
     }
 

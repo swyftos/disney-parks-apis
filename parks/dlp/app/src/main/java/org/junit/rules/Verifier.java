@@ -3,7 +3,7 @@ package org.junit.rules;
 import org.junit.runner.Description;
 import org.junit.runners.model.Statement;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class Verifier implements TestRule {
     protected void verify() throws Throwable {
     }

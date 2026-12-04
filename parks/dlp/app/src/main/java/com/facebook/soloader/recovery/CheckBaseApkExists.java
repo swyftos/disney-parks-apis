@@ -6,7 +6,7 @@ import com.facebook.soloader.NoBaseApkException;
 import com.facebook.soloader.SoSource;
 import java.io.File;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class CheckBaseApkExists implements RecoveryStrategy {
     private final BaseApkPathHistory mBaseApkPathHistory;
     private final Context mContext;
@@ -26,7 +26,7 @@ public class CheckBaseApkExists implements RecoveryStrategy {
             this.mBaseApkPathHistory.report(sb);
             throw new NoBaseApkException(sb.toString(), unsatisfiedLinkError);
         }
-        LogUtil.m1411w("soloader.recovery.CheckBaseApkExists", "Base apk exists: " + str);
+        LogUtil.w("soloader.recovery.CheckBaseApkExists", "Base apk exists: " + str);
         return false;
     }
 }

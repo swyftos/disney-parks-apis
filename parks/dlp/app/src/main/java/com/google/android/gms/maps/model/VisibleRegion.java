@@ -9,7 +9,7 @@ import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "VisibleRegionCreator")
 @SafeParcelable.Reserved({1})
 public final class VisibleRegion extends AbstractSafeParcelable {
@@ -18,27 +18,27 @@ public final class VisibleRegion extends AbstractSafeParcelable {
     public static final Parcelable.Creator<VisibleRegion> CREATOR = new zzak();
 
     @NonNull
-    @SafeParcelable.Field(m1451id = 4)
+    @SafeParcelable.Field(id = 4)
     public final LatLng farLeft;
 
     @NonNull
-    @SafeParcelable.Field(m1451id = 5)
+    @SafeParcelable.Field(id = 5)
     public final LatLng farRight;
 
     @NonNull
-    @SafeParcelable.Field(m1451id = 6)
+    @SafeParcelable.Field(id = 6)
     public final LatLngBounds latLngBounds;
 
     @NonNull
-    @SafeParcelable.Field(m1451id = 2)
+    @SafeParcelable.Field(id = 2)
     public final LatLng nearLeft;
 
     @NonNull
-    @SafeParcelable.Field(m1451id = 3)
+    @SafeParcelable.Field(id = 3)
     public final LatLng nearRight;
 
     @SafeParcelable.Constructor
-    public VisibleRegion(@NonNull @SafeParcelable.Param(m1452id = 2) LatLng latLng, @NonNull @SafeParcelable.Param(m1452id = 3) LatLng latLng2, @NonNull @SafeParcelable.Param(m1452id = 4) LatLng latLng3, @NonNull @SafeParcelable.Param(m1452id = 5) LatLng latLng4, @NonNull @SafeParcelable.Param(m1452id = 6) LatLngBounds latLngBounds) {
+    public VisibleRegion(@NonNull @SafeParcelable.Param(id = 2) LatLng latLng, @NonNull @SafeParcelable.Param(id = 3) LatLng latLng2, @NonNull @SafeParcelable.Param(id = 4) LatLng latLng3, @NonNull @SafeParcelable.Param(id = 5) LatLng latLng4, @NonNull @SafeParcelable.Param(id = 6) LatLngBounds latLngBounds) {
         this.nearLeft = latLng;
         this.nearRight = latLng2;
         this.farLeft = latLng3;

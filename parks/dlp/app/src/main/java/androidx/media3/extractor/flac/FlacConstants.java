@@ -2,7 +2,7 @@ package androidx.media3.extractor.flac;
 
 import androidx.media3.common.util.UnstableApi;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class FlacConstants {
     public static final int MAX_FRAME_HEADER_SIZE = 16;

@@ -9,7 +9,7 @@ import com.google.android.datatransport.runtime.scheduling.persistence.EventStor
 import com.google.android.datatransport.runtime.time.Clock;
 import javax.inject.Provider;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class SchedulingModule_WorkSchedulerFactory implements Factory<WorkScheduler> {
     private final Provider clockProvider;
     private final Provider configProvider;
@@ -23,10 +23,9 @@ public final class SchedulingModule_WorkSchedulerFactory implements Factory<Work
         this.clockProvider = provider4;
     }
 
-    @Override // javax.inject.Provider
-    /* JADX INFO: renamed from: get */
-    public WorkScheduler get2() {
-        return workScheduler((Context) this.contextProvider.get2(), (EventStore) this.eventStoreProvider.get2(), (SchedulerConfig) this.configProvider.get2(), (Clock) this.clockProvider.get2());
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public WorkScheduler m1775get() {
+        return workScheduler((Context) this.contextProvider.get(), (EventStore) this.eventStoreProvider.get(), (SchedulerConfig) this.configProvider.get(), (Clock) this.clockProvider.get());
     }
 
     public static SchedulingModule_WorkSchedulerFactory create(Provider<Context> provider, Provider<EventStore> provider2, Provider<SchedulerConfig> provider3, Provider<Clock> provider4) {

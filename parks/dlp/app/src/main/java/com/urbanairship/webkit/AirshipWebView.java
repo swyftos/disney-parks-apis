@@ -18,9 +18,10 @@ import androidx.webkit.WebViewCompat;
 import androidx.webkit.WebViewFeature;
 import com.urbanairship.UALog;
 import com.urbanairship.util.ManifestUtils;
+import gherkin.GherkinLanguageConstants;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class AirshipWebView extends WebView {
     private String currentClientAuthRequestUrl;
     private boolean isStartSafeBrowsingAttempted;
@@ -79,7 +80,7 @@ public class AirshipWebView extends WebView {
         settings.setJavaScriptEnabled(true);
         settings.setCacheMode(-1);
         if (ManifestUtils.shouldEnableLocalStorage()) {
-            UALog.m1751v("Application contains metadata to enable local storage", new Object[0]);
+            UALog.v("Application contains metadata to enable local storage", new Object[0]);
             settings.setDomStorageEnabled(true);
             settings.setDatabaseEnabled(true);
         }
@@ -150,7 +151,7 @@ public class AirshipWebView extends WebView {
     @Override // android.webkit.WebView
     public void setWebViewClient(@NonNull WebViewClient webViewClient) {
         if (!(webViewClient instanceof AirshipWebViewClient)) {
-            UALog.m1754w("The web view client should extend AirshipWebViewClient to support Airship url overrides and triggering actions from.", new Object[0]);
+            UALog.w("The web view client should extend AirshipWebViewClient to support Airship url overrides and triggering actions from.", new Object[0]);
         }
         this.webViewClient = webViewClient;
         super.setWebViewClient(webViewClient);
@@ -158,7 +159,7 @@ public class AirshipWebView extends WebView {
 
     protected void onPreLoad(@NonNull final Runnable runnable) {
         if (getWebViewClientCompat() == null) {
-            UALog.m1741d("No web view client set, setting a default AirshipWebViewClient for landing page view.", new Object[0]);
+            UALog.d("No web view client set, setting a default AirshipWebViewClient for landing page view.", new Object[0]);
             setWebViewClient(new AirshipWebViewClient());
         }
         if (this.currentClientAuthRequestUrl != null && getWebViewClientCompat() != null && (getWebViewClientCompat() instanceof AirshipWebViewClient)) {
@@ -174,7 +175,7 @@ public class AirshipWebView extends WebView {
             });
             return;
         }
-        UALog.m1741d("Unable to start Safe Browsing. Feature is not supported or disabled in the manifest.", new Object[0]);
+        UALog.d("Unable to start Safe Browsing. Feature is not supported or disabled in the manifest.", new Object[0]);
         this.isStartSafeBrowsingAttempted = true;
         runnable.run();
     }
@@ -182,7 +183,7 @@ public class AirshipWebView extends WebView {
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$onPreLoad$4(Runnable runnable, Boolean bool) {
         if (!bool.booleanValue()) {
-            UALog.m1741d("Unable to start Safe Browsing. Feature is not supported or disabled in the manifest.", new Object[0]);
+            UALog.d("Unable to start Safe Browsing. Feature is not supported or disabled in the manifest.", new Object[0]);
         }
         this.isStartSafeBrowsingAttempted = true;
         runnable.run();
@@ -207,7 +208,7 @@ public class AirshipWebView extends WebView {
 
     @NonNull
     protected String createBasicAuth(@NonNull String str, @NonNull String str2) {
-        return "Basic " + Base64.encodeToString((str + ":" + str2).getBytes(), 2);
+        return "Basic " + Base64.encodeToString((str + GherkinLanguageConstants.TITLE_KEYWORD_SEPARATOR + str2).getBytes(), 2);
     }
 
     private boolean shouldStartSafeBrowsing() {

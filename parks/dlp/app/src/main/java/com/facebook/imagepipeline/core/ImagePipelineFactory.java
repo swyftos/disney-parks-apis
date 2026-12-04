@@ -38,7 +38,7 @@ import com.facebook.infer.annotation.Nullsafe;
 import javax.annotation.Nullable;
 import javax.annotation.concurrent.NotThreadSafe;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @NotThreadSafe
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class ImagePipelineFactory {
@@ -86,7 +86,7 @@ public class ImagePipelineFactory {
 
     public static synchronized void initialize(ImagePipelineConfigInterface imagePipelineConfigInterface) {
         if (sInstance != null) {
-            FLog.m1327w((Class<?>) TAG, "ImagePipelineFactory has already been initialized! `ImagePipelineFactory.initialize(...)` should only be called once to avoid unexpected behavior.");
+            FLog.w((Class<?>) TAG, "ImagePipelineFactory has already been initialized! `ImagePipelineFactory.initialize(...)` should only be called once to avoid unexpected behavior.");
             if (sForceSingleInstance) {
                 return;
             }

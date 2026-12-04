@@ -4,7 +4,7 @@ import android.content.Context;
 import java.util.ArrayList;
 import java.util.Collections;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class YearClass {
     public static final int CLASS_2008 = 2008;
     public static final int CLASS_2009 = 2009;
@@ -85,7 +85,7 @@ public class YearClass {
             return -1;
         }
         if (numberOfCPUCores == 1) {
-            return 2008;
+            return CLASS_2008;
         }
         return numberOfCPUCores <= 3 ? CLASS_2011 : CLASS_2012;
     }
@@ -96,7 +96,7 @@ public class YearClass {
             return -1;
         }
         if (cPUMaxFreqKHz <= 528000) {
-            return 2008;
+            return CLASS_2008;
         }
         if (cPUMaxFreqKHz <= 620000) {
             return CLASS_2009;
@@ -119,7 +119,7 @@ public class YearClass {
             return -1;
         }
         if (totalMemory <= 201326592) {
-            return 2008;
+            return CLASS_2008;
         }
         if (totalMemory <= 304087040) {
             return CLASS_2009;

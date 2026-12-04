@@ -20,7 +20,7 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class BundledExtractorsAdapter implements ProgressiveMediaExtractor {
     private Extractor extractor;
@@ -52,7 +52,7 @@ public final class BundledExtractorsAdapter implements ProgressiveMediaExtractor
                         defaultExtractorInput.resetPeekPosition();
                         break;
                     } else {
-                        builderBuilderWithExpectedSize.addAll((Iterable) extractor.getSniffFailureDetails());
+                        builderBuilderWithExpectedSize.addAll(extractor.mo438getSniffFailureDetails());
                         boolean z = this.extractor != null || defaultExtractorInput.getPosition() == j;
                         Assertions.checkState(z);
                         defaultExtractorInput.resetPeekPosition();
@@ -69,8 +69,7 @@ public final class BundledExtractorsAdapter implements ProgressiveMediaExtractor
                 defaultExtractorInput.resetPeekPosition();
             }
             if (this.extractor == null) {
-                throw new UnrecognizedInputFormatException("None of the available extractors (" + Joiner.m1489on(", ").join(Lists.transform(ImmutableList.copyOf(extractorArrCreateExtractors), new Function() { // from class: androidx.media3.exoplayer.source.BundledExtractorsAdapter$$ExternalSyntheticLambda0
-                    @Override // com.google.common.base.Function
+                throw new UnrecognizedInputFormatException("None of the available extractors (" + Joiner.on(", ").join(Lists.transform(ImmutableList.copyOf(extractorArrCreateExtractors), new Function() { // from class: androidx.media3.exoplayer.source.BundledExtractorsAdapter$$ExternalSyntheticLambda0
                     public final Object apply(Object obj) {
                         return BundledExtractorsAdapter.lambda$init$0((Extractor) obj);
                     }

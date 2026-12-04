@@ -13,7 +13,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class TabNavigatorObserver {
     private final Set<Integer> mFragmentsWithListenerRegistry = new HashSet();
     private final ReaLayoutAnimator mReaLayoutAnimator;
@@ -80,12 +80,10 @@ public class TabNavigatorObserver {
             this.nextTransition.clear();
         }
 
-        @Override // androidx.fragment.app.FragmentManager.FragmentLifecycleCallbacks
         public void onFragmentAttached(FragmentManager fragmentManager, Fragment fragment, Context context) {
             onFragmentUpdate(fragment, true);
         }
 
-        @Override // androidx.fragment.app.FragmentManager.FragmentLifecycleCallbacks
         public void onFragmentDetached(FragmentManager fragmentManager, Fragment fragment) {
             onFragmentUpdate(fragment, false);
         }

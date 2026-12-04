@@ -1,11 +1,10 @@
 package org.junit.rules;
 
-import com.facebook.cache.disk.DefaultDiskStorage;
 import java.io.File;
 import java.io.IOException;
 import org.junit.Assert;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class TemporaryFolder extends ExternalResource {
     private final boolean assureDeletion;
     private File folder;
@@ -125,7 +124,7 @@ public class TemporaryFolder extends ExternalResource {
         File file2 = null;
         int i = 0;
         while (i < 10000) {
-            File fileCreateTempFile = File.createTempFile("junit", DefaultDiskStorage.FileType.TEMP, file);
+            File fileCreateTempFile = File.createTempFile("junit", ".tmp", file);
             String string = fileCreateTempFile.toString();
             File file3 = new File(string.substring(0, string.length() - 4));
             if (file3.mkdir()) {

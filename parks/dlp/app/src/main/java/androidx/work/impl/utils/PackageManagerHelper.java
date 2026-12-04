@@ -4,8 +4,9 @@ import android.content.ComponentName;
 import android.content.Context;
 import androidx.annotation.NonNull;
 import androidx.work.Logger;
+import com.allegion.analytics.tracker.AlAppCenterEventTracker;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class PackageManagerHelper {
     private static final String TAG = Logger.tagWithPrefix("PackageManagerHelper");
 
@@ -27,7 +28,7 @@ public class PackageManagerHelper {
             String str = TAG;
             StringBuilder sb = new StringBuilder();
             sb.append(cls.getName());
-            sb.append(" ");
+            sb.append(AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER);
             sb.append(z ? "enabled" : "disabled");
             logger.debug(str, sb.toString());
         } catch (Exception e) {

@@ -16,7 +16,7 @@ import androidx.camera.extensions.internal.ExtensionVersion;
 import androidx.camera.extensions.internal.Version;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class PreviewProcessor {
     private static final String TAG = "PreviewProcessor";
 
@@ -71,7 +71,7 @@ class PreviewProcessor {
             try {
                 if (this.mIsClosed || this.mIsPaused) {
                     imageReference.decrement();
-                    Logger.m28d(TAG, "Ignore image in closed or paused state");
+                    Logger.d(TAG, "Ignore image in closed or paused state");
                     return;
                 }
                 try {

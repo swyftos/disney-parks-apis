@@ -1,6 +1,5 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.deser.impl;
 
-import androidx.media3.exoplayer.upstream.CmcdData;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.DeserializationContext;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.JavaType;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.JsonDeserializer;
@@ -15,7 +14,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class JavaUtilCollectionsDeserializers {
     private static final Class CLASS_AS_ARRAYS_LIST = Arrays.asList(null, null).getClass();
     private static final Class CLASS_SINGLETON_LIST;
@@ -36,7 +35,7 @@ public abstract class JavaUtilCollectionsDeserializers {
         CLASS_SINGLETON_LIST = listSingletonList.getClass();
         CLASS_UNMODIFIABLE_LIST = Collections.unmodifiableList(listSingletonList).getClass();
         CLASS_UNMODIFIABLE_LIST_ALIAS = Collections.unmodifiableList(new LinkedList()).getClass();
-        Map mapSingletonMap = Collections.singletonMap(CmcdData.Factory.OBJECT_TYPE_AUDIO_ONLY, "b");
+        Map mapSingletonMap = Collections.singletonMap("a", "b");
         CLASS_SINGLETON_MAP = mapSingletonMap.getClass();
         CLASS_UNMODIFIABLE_MAP = Collections.unmodifiableMap(mapSingletonMap).getClass();
     }

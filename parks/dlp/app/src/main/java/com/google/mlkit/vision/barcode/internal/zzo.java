@@ -9,7 +9,6 @@ import com.google.android.gms.common.internal.Preconditions;
 import com.google.android.gms.dynamic.IObjectWrapper;
 import com.google.android.gms.dynamic.ObjectWrapper;
 import com.google.android.gms.dynamite.DynamiteModule;
-import com.google.android.gms.dynamite.descriptors.com.google.mlkit.dynamite.barcode.ModuleDescriptor;
 import com.google.android.gms.internal.mlkit_vision_barcode.zzcs;
 import com.google.android.gms.internal.mlkit_vision_barcode.zzrb;
 import com.google.android.gms.internal.mlkit_vision_barcode.zzwp;
@@ -30,7 +29,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class zzo implements zzm {
     private static final zzcs zza = zzcs.zzh(OptionalModuleUtils.BARCODE_MODULE_ID, OptionalModuleUtils.TFLITE_DYNAMITE_MODULE_ID);
     private boolean zzb;
@@ -48,7 +47,7 @@ final class zzo implements zzm {
     }
 
     static boolean zzd(Context context) {
-        return DynamiteModule.getLocalVersion(context, ModuleDescriptor.MODULE_ID) > 0;
+        return DynamiteModule.getLocalVersion(context, "com.google.mlkit.dynamite.barcode") > 0;
     }
 
     @Override // com.google.mlkit.vision.barcode.internal.zzm
@@ -104,7 +103,7 @@ final class zzo implements zzm {
         if (zzd(this.zze)) {
             this.zzc = true;
             try {
-                this.zzh = zze(DynamiteModule.PREFER_LOCAL, ModuleDescriptor.MODULE_ID, "com.google.mlkit.vision.barcode.bundled.internal.ThickBarcodeScannerCreator");
+                this.zzh = zze(DynamiteModule.PREFER_LOCAL, "com.google.mlkit.dynamite.barcode", "com.google.mlkit.vision.barcode.bundled.internal.ThickBarcodeScannerCreator");
             } catch (RemoteException e) {
                 throw new MlKitException("Failed to create thick barcode scanner.", 13, e);
             } catch (DynamiteModule.LoadingException e2) {
@@ -112,22 +111,22 @@ final class zzo implements zzm {
             }
         } else {
             this.zzc = false;
-            if (!OptionalModuleUtils.areAllRequiredModulesAvailable(this.zze, zza)) {
+            if (!OptionalModuleUtils.areAllRequiredModulesAvailable(this.zze, (List<String>) zza)) {
                 if (!this.zzd) {
-                    OptionalModuleUtils.requestDownload(this.zze, zzcs.zzh(OptionalModuleUtils.BARCODE, OptionalModuleUtils.TFLITE_DYNAMITE));
+                    OptionalModuleUtils.requestDownload(this.zze, (List<String>) zzcs.zzh(OptionalModuleUtils.BARCODE, OptionalModuleUtils.TFLITE_DYNAMITE));
                     this.zzd = true;
                 }
-                zzb.zze(this.zzg, zzrb.OPTIONAL_MODULE_NOT_AVAILABLE);
+                zzb.zze(this.zzg, zzrb.zzB);
                 throw new MlKitException("Waiting for the barcode module to be downloaded. Please wait.", 14);
             }
             try {
                 this.zzh = zze(DynamiteModule.PREFER_REMOTE, OptionalModuleUtils.BARCODE_MODULE_ID, "com.google.android.gms.vision.barcode.mlkit.BarcodeScannerCreator");
-            } catch (RemoteException | DynamiteModule.LoadingException e3) {
-                zzb.zze(this.zzg, zzrb.OPTIONAL_MODULE_INIT_ERROR);
+            } catch (DynamiteModule.LoadingException | RemoteException e3) {
+                zzb.zze(this.zzg, zzrb.zzC);
                 throw new MlKitException("Failed to create thin barcode scanner.", 13, e3);
             }
         }
-        zzb.zze(this.zzg, zzrb.NO_ERROR);
+        zzb.zze(this.zzg, zzrb.zza);
         return this.zzc;
     }
 

@@ -4,7 +4,7 @@ import java.io.UnsupportedEncodingException;
 import java.util.Locale;
 import java.util.TimeZone;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class MessageBundle extends TextBundle {
     public static final String TITLE_ENTRY = "title";
 
@@ -25,10 +25,10 @@ public class MessageBundle extends TextBundle {
     }
 
     public String getTitle(Locale locale) throws MissingEntryException {
-        return getEntry("title", locale, TimeZone.getDefault());
+        return getEntry(TITLE_ENTRY, locale, TimeZone.getDefault());
     }
 
     public String getTitle(Locale locale, TimeZone timeZone) throws MissingEntryException {
-        return getEntry("title", locale, timeZone);
+        return getEntry(TITLE_ENTRY, locale, timeZone);
     }
 }

@@ -1,11 +1,12 @@
 package com.facebook.react.views.textinput;
 
 import androidx.annotation.Nullable;
+import com.disney.id.android.crypto.BasicCrypto;
 import com.facebook.react.bridge.Arguments;
 import com.facebook.react.bridge.WritableMap;
 import com.facebook.react.uimanager.events.Event;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 class ReactTextInputKeyPressEvent extends Event<ReactTextInputKeyPressEvent> {
     public static final String EVENT_NAME = "topKeyPress";
     private String mKey;
@@ -32,10 +33,9 @@ class ReactTextInputKeyPressEvent extends Event<ReactTextInputKeyPressEvent> {
 
     @Override // com.facebook.react.uimanager.events.Event
     @Nullable
-    /* JADX INFO: renamed from: getEventData */
-    protected WritableMap getData() {
+    protected WritableMap getEventData() {
         WritableMap writableMapCreateMap = Arguments.createMap();
-        writableMapCreateMap.putString("key", this.mKey);
+        writableMapCreateMap.putString(BasicCrypto.KEY_STORAGE_KEY, this.mKey);
         return writableMapCreateMap;
     }
 }

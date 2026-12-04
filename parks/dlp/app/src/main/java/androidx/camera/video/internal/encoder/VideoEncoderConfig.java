@@ -5,9 +5,8 @@ import android.util.Size;
 import androidx.annotation.NonNull;
 import androidx.camera.core.impl.Timebase;
 import com.google.auto.value.AutoValue;
-import com.tagcommander.lib.p193serverside.schemas.TCVideoEventPropertiesNames;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @AutoValue
 public abstract class VideoEncoderConfig implements EncoderConfig {
     public abstract int getBitrate();
@@ -49,7 +48,7 @@ public abstract class VideoEncoderConfig implements EncoderConfig {
         Size resolution = getResolution();
         MediaFormat mediaFormatCreateVideoFormat = MediaFormat.createVideoFormat(getMimeType(), resolution.getWidth(), resolution.getHeight());
         mediaFormatCreateVideoFormat.setInteger("color-format", getColorFormat());
-        mediaFormatCreateVideoFormat.setInteger(TCVideoEventPropertiesNames.TCV_BITRATE, getBitrate());
+        mediaFormatCreateVideoFormat.setInteger("bitrate", getBitrate());
         mediaFormatCreateVideoFormat.setInteger("frame-rate", getFrameRate());
         mediaFormatCreateVideoFormat.setInteger("i-frame-interval", getIFrameInterval());
         if (getProfile() != -1) {

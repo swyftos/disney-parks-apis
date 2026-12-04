@@ -6,7 +6,7 @@ import kotlin.reflect.jvm.internal.impl.resolve.jvm.JvmPrimitiveType;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class JvmType {
 
     @NotNull
@@ -45,10 +45,10 @@ public abstract class JvmType {
         private final String internalName;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        public Object(@NotNull String internalName) {
+        public Object(@NotNull String str) {
             super(null);
-            Intrinsics.checkNotNullParameter(internalName, "internalName");
-            this.internalName = internalName;
+            Intrinsics.checkNotNullParameter(str, "internalName");
+            this.internalName = str;
         }
 
         @NotNull
@@ -61,10 +61,10 @@ public abstract class JvmType {
         private final JvmType elementType;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        public Array(@NotNull JvmType elementType) {
+        public Array(@NotNull JvmType jvmType) {
             super(null);
-            Intrinsics.checkNotNullParameter(elementType, "elementType");
-            this.elementType = elementType;
+            Intrinsics.checkNotNullParameter(jvmType, "elementType");
+            this.elementType = jvmType;
         }
 
         @NotNull

@@ -8,7 +8,7 @@ import androidx.annotation.Nullable;
 import com.google.android.gms.dynamic.IObjectWrapper;
 import com.google.android.gms.maps.GoogleMapOptions;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public interface IMapFragmentDelegate extends IInterface {
     @NonNull
     IGoogleMapDelegate getMap() throws RemoteException;

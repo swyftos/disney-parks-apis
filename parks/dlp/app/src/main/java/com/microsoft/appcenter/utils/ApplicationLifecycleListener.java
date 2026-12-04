@@ -10,7 +10,7 @@ import java.util.Iterator;
 import java.util.Set;
 import java.util.concurrent.CopyOnWriteArraySet;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ApplicationLifecycleListener implements Application.ActivityLifecycleCallbacks {
     private Handler mHandler;
     private int mStartedCounter = 0;

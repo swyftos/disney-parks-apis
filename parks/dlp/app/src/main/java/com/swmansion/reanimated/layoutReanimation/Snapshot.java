@@ -5,15 +5,15 @@ import android.view.ViewGroup;
 import com.facebook.react.uimanager.IllegalViewOperationException;
 import com.facebook.react.uimanager.NativeViewHierarchyManager;
 import com.facebook.react.uimanager.ViewManager;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.swmansion.reanimated.ReactNativeUtils;
+import com.swmansion.rnscreens.Screen;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class Snapshot {
     public static final String BORDER_BOTTOM_LEFT_RADIUS = "borderBottomLeftRadius";
     public static final String BORDER_BOTTOM_RIGHT_RADIUS = "borderBottomRightRadius";
@@ -71,9 +71,9 @@ public class Snapshot {
 
     Snapshot(View view, NativeViewHierarchyManager nativeViewHierarchyManager) {
         Float fValueOf = Float.valueOf(1.0f);
-        Float fValueOf2 = Float.valueOf(BitmapDescriptorFactory.HUE_RED);
+        Float fValueOf2 = Float.valueOf(0.0f);
         this.transformMatrix = new ArrayList(Arrays.asList(fValueOf, fValueOf2, fValueOf2, fValueOf2, fValueOf, fValueOf2, fValueOf2, fValueOf2, fValueOf));
-        this.identityMatrix = new float[]{1.0f, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, 1.0f, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, 1.0f};
+        this.identityMatrix = new float[]{1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f};
         this.parent = (ViewGroup) view.getParent();
         try {
             this.viewManager = nativeViewHierarchyManager.resolveViewManager(view.getId());
@@ -89,7 +89,7 @@ public class Snapshot {
         view.getLocationOnScreen(iArr);
         this.globalOriginX = iArr[0];
         this.globalOriginY = iArr[1];
-        this.borderRadii = new ReactNativeUtils.BorderRadii(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED);
+        this.borderRadii = new ReactNativeUtils.BorderRadii(0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
     }
 
     private int[] tryGetRealPosition(View view) {
@@ -114,9 +114,9 @@ public class Snapshot {
 
     public Snapshot(View view) {
         Float fValueOf = Float.valueOf(1.0f);
-        Float fValueOf2 = Float.valueOf(BitmapDescriptorFactory.HUE_RED);
+        Float fValueOf2 = Float.valueOf(0.0f);
         this.transformMatrix = new ArrayList(Arrays.asList(fValueOf, fValueOf2, fValueOf2, fValueOf2, fValueOf, fValueOf2, fValueOf2, fValueOf2, fValueOf));
-        this.identityMatrix = new float[]{1.0f, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, 1.0f, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, 1.0f};
+        this.identityMatrix = new float[]{1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f};
         int[] iArrTryGetRealPosition = new int[2];
         view.getLocationOnScreen(iArrTryGetRealPosition);
         if (iArrTryGetRealPosition[0] == 0 && iArrTryGetRealPosition[1] == 0) {
@@ -188,11 +188,11 @@ public class Snapshot {
         map.put("height", Integer.valueOf(this.height));
         map.put("width", Integer.valueOf(this.width));
         map.put(TRANSFORM_MATRIX, this.transformMatrix);
-        map.put("borderRadius", Float.valueOf(this.borderRadii.full));
-        map.put("borderTopLeftRadius", Float.valueOf(this.borderRadii.topLeft));
-        map.put("borderTopRightRadius", Float.valueOf(this.borderRadii.topRight));
-        map.put("borderBottomLeftRadius", Float.valueOf(this.borderRadii.bottomLeft));
-        map.put("borderBottomRightRadius", Float.valueOf(this.borderRadii.bottomRight));
+        map.put(BORDER_RADIUS, Float.valueOf(this.borderRadii.full));
+        map.put(BORDER_TOP_LEFT_RADIUS, Float.valueOf(this.borderRadii.topLeft));
+        map.put(BORDER_TOP_RIGHT_RADIUS, Float.valueOf(this.borderRadii.topRight));
+        map.put(BORDER_BOTTOM_LEFT_RADIUS, Float.valueOf(this.borderRadii.bottomLeft));
+        map.put(BORDER_BOTTOM_RIGHT_RADIUS, Float.valueOf(this.borderRadii.bottomRight));
     }
 
     public HashMap<String, Object> toTargetMap() {
@@ -232,7 +232,7 @@ public class Snapshot {
             view2.getMatrix().getValues(fArr);
             boolean zEquals = Arrays.equals(fArr, this.identityMatrix);
             boolean z2 = !zEquals;
-            if (!zEquals || view2.getClass().getSimpleName().equals("Screen")) {
+            if (!zEquals || view2.getClass().getSimpleName().equals(Screen.TAG)) {
                 z = z2;
                 break;
             }

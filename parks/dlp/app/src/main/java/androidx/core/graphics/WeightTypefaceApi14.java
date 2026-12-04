@@ -8,7 +8,7 @@ import androidx.collection.LongSparseArray;
 import androidx.core.content.res.FontResourcesParserCompat;
 import java.lang.reflect.Field;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 abstract class WeightTypefaceApi14 {
     private static final Field sNativeInstance;
     private static final Object sWeightCacheLock;

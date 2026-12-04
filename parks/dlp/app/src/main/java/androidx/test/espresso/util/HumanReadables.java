@@ -8,17 +8,19 @@ import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
 import android.widget.Checkable;
 import android.widget.TextView;
-import androidx.core.view.ViewCompat;
 import androidx.test.espresso.core.internal.deps.guava.base.Function;
 import androidx.test.espresso.core.internal.deps.guava.base.Joiner;
 import androidx.test.espresso.core.internal.deps.guava.base.MoreObjects;
 import androidx.test.espresso.core.internal.deps.guava.base.Preconditions;
 import androidx.test.espresso.core.internal.deps.guava.base.Strings;
 import androidx.test.espresso.core.internal.deps.guava.collect.Iterables;
+import ch.qos.logback.core.CoreConstants;
+import com.allegion.analytics.tracker.AlAppCenterEventTracker;
+import com.amazonaws.services.s3.internal.Constants;
 import java.util.List;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class HumanReadables {
     public static String describe(Cursor cursor) {
         if (cursor.isBeforeFirst()) {
@@ -36,7 +38,7 @@ public final class HumanReadables {
             sb.append(":");
             int type = cursor.getType(i);
             if (type == 0) {
-                sb.append("null");
+                sb.append(Constants.NULL_VERSION_ID);
             } else if (type == 1) {
                 sb.append(cursor.getLong(i));
             } else if (type == 2) {
@@ -76,7 +78,7 @@ public final class HumanReadables {
         if (str2 != null) {
             sb.append(String.format(Locale.ROOT, "\nProblem views are marked with '%s' below.", str2));
         }
-        String strJoin = Joiner.m384on("\n|\n").join(Iterables.transform(TreeIterables.depthFirstViewTraversalWithDistance(view), new Function<TreeIterables.ViewAndDistance, String>() { // from class: androidx.test.espresso.util.HumanReadables.1
+        String strJoin = Joiner.on("\n|\n").join(Iterables.transform(TreeIterables.depthFirstViewTraversalWithDistance(view), new Function<TreeIterables.ViewAndDistance, String>() { // from class: androidx.test.espresso.util.HumanReadables.1
             @Override // androidx.test.espresso.core.internal.deps.guava.base.Function
             public String apply(TreeIterables.ViewAndDistance viewAndDistance) {
                 List list2 = list;
@@ -85,7 +87,7 @@ public final class HumanReadables {
                     String strValueOf = String.valueOf(str2);
                     strConcat = strValueOf.length() != 0 ? "+%s%s ".concat(strValueOf) : new String("+%s%s ");
                 }
-                return String.format(Locale.ROOT, strConcat, Strings.padStart(">", viewAndDistance.getDistanceFromRoot() + 1, '-'), HumanReadables.describe(viewAndDistance.getView()));
+                return String.format(Locale.ROOT, strConcat, Strings.padStart(">", viewAndDistance.getDistanceFromRoot() + 1, CoreConstants.DASH_CHAR), HumanReadables.describe(viewAndDistance.getView()));
             }
         }));
         sb.append("\n\nView Hierarchy:\n");
@@ -98,7 +100,7 @@ public final class HumanReadables {
     }
 
     private static boolean isViewIdGenerated(int i) {
-        return ((-16777216) & i) == 0 && (i & ViewCompat.MEASURED_SIZE_MASK) != 0;
+        return ((-16777216) & i) == 0 && (i & 16777215) != 0;
     }
 
     private static void innerDescribe(Checkable checkable, MoreObjects.ToStringHelper toStringHelper) {
@@ -123,7 +125,7 @@ public final class HumanReadables {
     /* JADX WARN: Multi-variable type inference failed */
     public static String describe(View view) {
         if (view == 0) {
-            return "null";
+            return Constants.NULL_VERSION_ID;
         }
         MoreObjects.ToStringHelper toStringHelperAdd = MoreObjects.toStringHelper(view).add("id", view.getId());
         if (view.getId() != -1 && view.getResources() != null && !isViewIdGenerated(view.getId())) {
@@ -157,7 +159,7 @@ public final class HumanReadables {
             sb.append("[");
             editorInfo.dump(new StringBuilderPrinter(sb), "");
             sb.append("]");
-            toStringHelperAdd.add("editor-info", sb.toString().replace("\n", " "));
+            toStringHelperAdd.add("editor-info", sb.toString().replace("\n", AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER));
         }
         toStringHelperAdd.add("x", view.getX()).add("y", view.getY());
         if (view instanceof TextView) {

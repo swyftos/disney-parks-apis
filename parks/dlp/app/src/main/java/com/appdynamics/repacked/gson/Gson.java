@@ -44,7 +44,7 @@ import java.util.concurrent.ConcurrentMap;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicLongArray;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class Gson {
     static final String DEFAULT_DATE_PATTERN = null;
     final List builderFactories;
@@ -572,18 +572,18 @@ public final class Gson {
                     T t = getAdapter(typeToken).read(jsonReader);
                     jsonReader.setLenient(zIsLenient);
                     return t;
-                } catch (EOFException e) {
-                    if (!z) {
-                        throw new JsonSyntaxException(e);
-                    }
-                    jsonReader.setLenient(zIsLenient);
-                    return null;
-                } catch (IOException e2) {
+                } catch (AssertionError e) {
+                    throw new AssertionError("AssertionError (GSON 2.10.1): " + e.getMessage(), e);
+                } catch (IllegalStateException e2) {
                     throw new JsonSyntaxException(e2);
                 }
-            } catch (AssertionError e3) {
-                throw new AssertionError("AssertionError (GSON 2.10.1): " + e3.getMessage(), e3);
-            } catch (IllegalStateException e4) {
+            } catch (EOFException e3) {
+                if (!z) {
+                    throw new JsonSyntaxException(e3);
+                }
+                jsonReader.setLenient(zIsLenient);
+                return null;
+            } catch (IOException e4) {
                 throw new JsonSyntaxException(e4);
             }
         } catch (Throwable th) {

@@ -10,7 +10,7 @@ import java.util.function.Supplier;
 import java.util.stream.Collector;
 import org.apache.commons.lang3.builder.ReflectionToStringBuilder$$ExternalSyntheticLambda0;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class LangCollectors {
     private static final Set CH_NOID = Collections.emptySet();
 
@@ -57,7 +57,7 @@ public final class LangCollectors {
 
     @SafeVarargs
     public static <T, R, A> R collect(Collector<? super T, A, R> collector, T... tArr) {
-        return (R) Streams.m1973of(tArr).collect(collector);
+        return (R) Streams.of(tArr).collect(collector);
     }
 
     public static Collector<Object, ?, String> joining() {

@@ -6,7 +6,7 @@ import ch.qos.logback.core.util.StringCollectionUtil;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class SSLParametersConfiguration extends ContextAwareBase {
     private String[] enabledCipherSuites;
     private String[] enabledProtocols;

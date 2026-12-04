@@ -2,11 +2,9 @@ package org.bouncycastle.pqc.crypto.gmss;
 
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class GMSSParameters {
-
-    /* JADX INFO: renamed from: K */
-    private int[] f4826K;
+    private int[] K;
     private int[] heightOfTrees;
     private int numOfLayers;
     private int[] winternitzParameter;
@@ -52,7 +50,7 @@ public class GMSSParameters {
         }
         this.heightOfTrees = Arrays.clone(iArr);
         this.winternitzParameter = Arrays.clone(iArr2);
-        this.f4826K = Arrays.clone(iArr3);
+        this.K = Arrays.clone(iArr3);
     }
 
     public int[] getHeightOfTrees() {
@@ -60,7 +58,7 @@ public class GMSSParameters {
     }
 
     public int[] getK() {
-        return Arrays.clone(this.f4826K);
+        return Arrays.clone(this.K);
     }
 
     public int getNumOfLayers() {

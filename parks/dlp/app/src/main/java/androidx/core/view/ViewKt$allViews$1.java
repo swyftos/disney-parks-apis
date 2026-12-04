@@ -11,7 +11,7 @@ import kotlin.jvm.functions.Function2;
 import kotlin.sequences.Sequence;
 import kotlin.sequences.SequenceScope;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class ViewKt$allViews$1 extends RestrictedSuspendLambda implements Function2 {
     final /* synthetic */ View $this_allViews;
     private /* synthetic */ Object L$0;
@@ -23,19 +23,16 @@ final class ViewKt$allViews$1 extends RestrictedSuspendLambda implements Functio
         this.$this_allViews = view;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Continuation create(Object obj, Continuation continuation) {
         ViewKt$allViews$1 viewKt$allViews$1 = new ViewKt$allViews$1(this.$this_allViews, continuation);
         viewKt$allViews$1.L$0 = obj;
         return viewKt$allViews$1;
     }
 
-    @Override // kotlin.jvm.functions.Function2
     public final Object invoke(SequenceScope sequenceScope, Continuation continuation) {
-        return ((ViewKt$allViews$1) create(sequenceScope, continuation)).invokeSuspend(Unit.INSTANCE);
+        return create(sequenceScope, continuation).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         SequenceScope sequenceScope;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();

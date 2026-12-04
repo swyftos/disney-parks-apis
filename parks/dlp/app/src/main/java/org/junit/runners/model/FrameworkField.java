@@ -3,7 +3,7 @@ package org.junit.runners.model;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Field;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class FrameworkField extends FrameworkMember<FrameworkField> {
     private final Field field;
 

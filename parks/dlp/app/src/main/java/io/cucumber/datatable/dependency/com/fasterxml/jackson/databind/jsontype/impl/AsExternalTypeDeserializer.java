@@ -6,7 +6,7 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.JavaType;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.jsontype.TypeDeserializer;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.jsontype.TypeIdResolver;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class AsExternalTypeDeserializer extends AsArrayTypeDeserializer {
     private static final long serialVersionUID = 1;
 
@@ -29,7 +29,7 @@ public class AsExternalTypeDeserializer extends AsArrayTypeDeserializer {
     }
 
     @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.jsontype.impl.AsArrayTypeDeserializer, io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.jsontype.impl.TypeDeserializerBase, io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.jsontype.TypeDeserializer
-    public JsonTypeInfo.EnumC6683As getTypeInclusion() {
-        return JsonTypeInfo.EnumC6683As.EXTERNAL_PROPERTY;
+    public JsonTypeInfo.As getTypeInclusion() {
+        return JsonTypeInfo.As.EXTERNAL_PROPERTY;
     }
 }

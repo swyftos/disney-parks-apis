@@ -1,11 +1,12 @@
 package org.bouncycastle.pqc.crypto.newhope;
 
 import java.security.SecureRandom;
+import org.bouncycastle.asn1.cmp.PKIFailureInfo;
 import org.bouncycastle.crypto.params.AsymmetricKeyParameter;
 import org.bouncycastle.pqc.crypto.ExchangePair;
 import org.bouncycastle.pqc.crypto.ExchangePairGenerator;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class NHExchangePairGenerator implements ExchangePairGenerator {
     private final SecureRandom random;
 
@@ -21,7 +22,7 @@ public class NHExchangePairGenerator implements ExchangePairGenerator {
     @Override // org.bouncycastle.pqc.crypto.ExchangePairGenerator
     public ExchangePair generateExchange(AsymmetricKeyParameter asymmetricKeyParameter) {
         byte[] bArr = new byte[32];
-        byte[] bArr2 = new byte[2048];
+        byte[] bArr2 = new byte[PKIFailureInfo.wrongIntegrity];
         NewHope.sharedB(this.random, bArr, bArr2, ((NHPublicKeyParameters) asymmetricKeyParameter).pubData);
         return new ExchangePair(new NHPublicKeyParameters(bArr2), bArr);
     }

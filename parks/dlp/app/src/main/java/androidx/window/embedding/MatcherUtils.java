@@ -3,6 +3,7 @@ package androidx.window.embedding;
 import android.app.Activity;
 import android.content.ComponentName;
 import android.content.Intent;
+import androidx.webkit.ProxyConfig;
 import androidx.window.core.ExperimentalWindowApi;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
@@ -10,9 +11,9 @@ import kotlin.text.StringsKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @ExperimentalWindowApi
-@Metadata(m1835d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\b\bÁ\u0002\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u001d\u0010\u0007\u001a\u00020\u00042\u0006\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000bH\u0000¢\u0006\u0002\b\fJ\u001f\u0010\r\u001a\u00020\u00042\b\u0010\u000e\u001a\u0004\u0018\u00010\u000b2\u0006\u0010\n\u001a\u00020\u000bH\u0000¢\u0006\u0002\b\u000fJ\u0018\u0010\u0010\u001a\u00020\u00042\u0006\u0010\u0011\u001a\u00020\u00062\u0006\u0010\u0012\u001a\u00020\u0006H\u0002R\u000e\u0010\u0003\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0006X\u0080T¢\u0006\u0002\n\u0000¨\u0006\u0013"}, m1836d2 = {"Landroidx/window/embedding/MatcherUtils;", "", "()V", "sDebugMatchers", "", "sMatchersTag", "", "areActivityOrIntentComponentsMatching", "activity", "Landroid/app/Activity;", "ruleComponent", "Landroid/content/ComponentName;", "areActivityOrIntentComponentsMatching$window_release", "areComponentsMatching", "activityComponent", "areComponentsMatching$window_release", "wildcardMatch", "name", "pattern", "window_release"}, m1837k = 1, m1838mv = {1, 6, 0}, m1840xi = 48)
+@Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\b\bÁ\u0002\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u001d\u0010\u0007\u001a\u00020\u00042\u0006\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000bH\u0000¢\u0006\u0002\b\fJ\u001f\u0010\r\u001a\u00020\u00042\b\u0010\u000e\u001a\u0004\u0018\u00010\u000b2\u0006\u0010\n\u001a\u00020\u000bH\u0000¢\u0006\u0002\b\u000fJ\u0018\u0010\u0010\u001a\u00020\u00042\u0006\u0010\u0011\u001a\u00020\u00062\u0006\u0010\u0012\u001a\u00020\u0006H\u0002R\u000e\u0010\u0003\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0006X\u0080T¢\u0006\u0002\n\u0000¨\u0006\u0013"}, d2 = {"Landroidx/window/embedding/MatcherUtils;", "", "()V", "sDebugMatchers", "", "sMatchersTag", "", "areActivityOrIntentComponentsMatching", "activity", "Landroid/app/Activity;", "ruleComponent", "Landroid/content/ComponentName;", "areActivityOrIntentComponentsMatching$window_release", "areComponentsMatching", "activityComponent", "areComponentsMatching$window_release", "wildcardMatch", "name", "pattern", "window_release"}, k = 1, mv = {1, 6, 0}, xi = 48)
 public final class MatcherUtils {
 
     @NotNull
@@ -32,11 +33,11 @@ public final class MatcherUtils {
         boolean z2;
         Intrinsics.checkNotNullParameter(ruleComponent, "ruleComponent");
         if (activityComponent == null) {
-            return Intrinsics.areEqual(ruleComponent.getPackageName(), "*") && Intrinsics.areEqual(ruleComponent.getClassName(), "*");
+            return Intrinsics.areEqual(ruleComponent.getPackageName(), ProxyConfig.MATCH_ALL_SCHEMES) && Intrinsics.areEqual(ruleComponent.getClassName(), ProxyConfig.MATCH_ALL_SCHEMES);
         }
         String string = activityComponent.toString();
         Intrinsics.checkNotNullExpressionValue(string, "activityComponent.toString()");
-        if (StringsKt.contains$default((CharSequence) string, (CharSequence) "*", false, 2, (Object) null)) {
+        if (StringsKt.contains$default(string, ProxyConfig.MATCH_ALL_SCHEMES, false, 2, (Object) null)) {
             throw new IllegalArgumentException("Wildcard can only be part of the rule.");
         }
         if (Intrinsics.areEqual(activityComponent.getPackageName(), ruleComponent.getPackageName())) {
@@ -83,13 +84,13 @@ public final class MatcherUtils {
     }
 
     private final boolean wildcardMatch(String name, String pattern) {
-        if (!StringsKt.contains$default((CharSequence) pattern, (CharSequence) "*", false, 2, (Object) null)) {
+        if (!StringsKt.contains$default(pattern, ProxyConfig.MATCH_ALL_SCHEMES, false, 2, (Object) null)) {
             return false;
         }
-        if (Intrinsics.areEqual(pattern, "*")) {
+        if (Intrinsics.areEqual(pattern, ProxyConfig.MATCH_ALL_SCHEMES)) {
             return true;
         }
-        if (StringsKt.indexOf$default((CharSequence) pattern, "*", 0, false, 6, (Object) null) != StringsKt.lastIndexOf$default((CharSequence) pattern, "*", 0, false, 6, (Object) null) || !StringsKt.endsWith$default(pattern, "*", false, 2, (Object) null)) {
+        if (StringsKt.indexOf$default(pattern, ProxyConfig.MATCH_ALL_SCHEMES, 0, false, 6, (Object) null) != StringsKt.lastIndexOf$default(pattern, ProxyConfig.MATCH_ALL_SCHEMES, 0, false, 6, (Object) null) || !StringsKt.endsWith$default(pattern, ProxyConfig.MATCH_ALL_SCHEMES, false, 2, (Object) null)) {
             throw new IllegalArgumentException("Name pattern with a wildcard must only contain a single wildcard in the end");
         }
         String strSubstring = pattern.substring(0, pattern.length() - 1);

@@ -4,9 +4,8 @@ import androidx.constraintlayout.core.state.Reference;
 import androidx.constraintlayout.core.state.State;
 import androidx.constraintlayout.core.widgets.ConstraintWidget;
 import androidx.constraintlayout.core.widgets.Guideline;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class GuidelineReference implements Facade, Reference {
     private Object key;
     private Guideline mGuidelineWidget;
@@ -14,7 +13,7 @@ public class GuidelineReference implements Facade, Reference {
     final State mState;
     private int mStart = -1;
     private int mEnd = -1;
-    private float mPercent = BitmapDescriptorFactory.HUE_RED;
+    private float mPercent = 0.0f;
 
     @Override // androidx.constraintlayout.core.state.Reference
     public Facade getFacade() {
@@ -38,14 +37,14 @@ public class GuidelineReference implements Facade, Reference {
     public GuidelineReference start(Object obj) {
         this.mStart = this.mState.convertDimension(obj);
         this.mEnd = -1;
-        this.mPercent = BitmapDescriptorFactory.HUE_RED;
+        this.mPercent = 0.0f;
         return this;
     }
 
     public GuidelineReference end(Object obj) {
         this.mStart = -1;
         this.mEnd = this.mState.convertDimension(obj);
-        this.mPercent = BitmapDescriptorFactory.HUE_RED;
+        this.mPercent = 0.0f;
         return this;
     }
 

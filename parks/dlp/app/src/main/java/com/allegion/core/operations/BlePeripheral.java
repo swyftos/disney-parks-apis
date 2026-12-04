@@ -19,11 +19,12 @@ import com.allegion.core.exception.BleExceptionHandler;
 import com.allegion.core.operations.gatt.GattLookup;
 import com.allegion.core.operations.support.HexConverter;
 import com.allegion.logging.AlLog;
+import com.contentsquare.android.error.analysis.apierror.ApiErrorConstants;
 import java.lang.reflect.Method;
 import java.util.Arrays;
 import java.util.UUID;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class BlePeripheral {
     private static final String BLE_ERROR_CONNECTING = "Unable to communicate with device.";
     private static final int CONNECT_TIMEOUT = 6000;
@@ -51,11 +52,11 @@ public abstract class BlePeripheral {
     protected boolean tryConnectingAgain = false;
     private int mRetries = 4;
     private int mResetCounter = 0;
-    private BluetoothGattCallback mGattCallback = new C18841();
+    private BluetoothGattCallback mGattCallback = new AnonymousClass1();
     private Runnable mDisconnectCloseRunnable = new Runnable() { // from class: com.allegion.core.operations.BlePeripheral.2
         @Override // java.lang.Runnable
         public void run() {
-            AlLog.m444d("disconnectCloseRunnable", new Object[0]);
+            AlLog.d("disconnectCloseRunnable", new Object[0]);
             BlePeripheral.sPeripheralHandler.removeCallbacks(BlePeripheral.this.mRetryBleConnectionOrDisconnectRunnable);
             BlePeripheral.this.stopDisconnectRunnable = true;
             BlePeripheral.this.disconnected();
@@ -64,13 +65,13 @@ public abstract class BlePeripheral {
     private Runnable mCeaseConnectionAttemptAndRetryRunnable = new Runnable() { // from class: com.allegion.core.operations.BlePeripheral.3
         @Override // java.lang.Runnable
         public void run() {
-            AlLog.m444d("ceaseConnectionAttemptAndRetryRunnable", new Object[0]);
+            AlLog.d("ceaseConnectionAttemptAndRetryRunnable", new Object[0]);
             if (BlePeripheral.this.mGatt != null) {
                 BlePeripheral.this.mGatt.disconnect();
                 BlePeripheral.this.mGatt.close();
             }
             BlePeripheral.this.tryConnectingAgain = true;
-            BlePeripheral.sPeripheralHandler.postDelayed(BlePeripheral.this.mRetryBleConnectionOrDisconnectRunnable, 2000L);
+            BlePeripheral.sPeripheralHandler.postDelayed(BlePeripheral.this.mRetryBleConnectionOrDisconnectRunnable, ApiErrorConstants.QUERY_PARAMS_MAX_SIZE);
         }
     };
     private Runnable mRetryBleConnectionOrDisconnectRunnable = new Runnable() { // from class: com.allegion.core.operations.BlePeripheral.4
@@ -79,7 +80,7 @@ public abstract class BlePeripheral {
             if (BlePeripheral.this.stopDisconnectRunnable) {
                 return;
             }
-            AlLog.m444d("retryBleConnectionOrDisconnectRunnable", new Object[0]);
+            AlLog.d("retryBleConnectionOrDisconnectRunnable", new Object[0]);
             BlePeripheral blePeripheral = BlePeripheral.this;
             if (blePeripheral.tryConnectingAgain) {
                 blePeripheral.tryConnecting();
@@ -91,17 +92,17 @@ public abstract class BlePeripheral {
     private Runnable discoverServicesRunnable = new Runnable() { // from class: com.allegion.core.operations.BlePeripheral.5
         @Override // java.lang.Runnable
         public void run() {
-            AlLog.m444d("Running post delayed for discoverServicesRunnable", new Object[0]);
+            AlLog.d("Running post delayed for discoverServicesRunnable", new Object[0]);
             if (BlePeripheral.this.mDiscoverServicesCounter <= 3) {
-                AlLog.m444d("discoverServicesCounter: " + BlePeripheral.this.mDiscoverServicesCounter, new Object[0]);
+                AlLog.d("discoverServicesCounter: " + BlePeripheral.this.mDiscoverServicesCounter, new Object[0]);
                 if (BlePeripheral.this.mBleState == BleState.WAITING_GATT_CONNECT) {
-                    AlLog.m444d("Retry tryDiscoveringServices", new Object[0]);
+                    AlLog.d("Retry tryDiscoveringServices", new Object[0]);
                     BlePeripheral.this.tryDiscoveringServices();
                     return;
                 }
                 return;
             }
-            AlLog.m444d("discover services failed", new Object[0]);
+            AlLog.d("discover services failed", new Object[0]);
             BlePeripheral.this.disconnect(false);
         }
     };
@@ -115,7 +116,7 @@ public abstract class BlePeripheral {
     }
 
     protected static int getConnectTimeout() {
-        return 6000;
+        return CONNECT_TIMEOUT;
     }
 
     protected static int getDiscoverTimeout() {
@@ -180,7 +181,7 @@ public abstract class BlePeripheral {
         this.mConnectionAttemptCounter++;
         this.tryConnectingAgain = true;
         this.stopDisconnectRunnable = false;
-        AlLog.m444d("Calling tryConnecting with counter value: " + this.mConnectionAttemptCounter, new Object[0]);
+        AlLog.d("Calling tryConnecting with counter value: " + this.mConnectionAttemptCounter, new Object[0]);
         if (this.mConnectionAttemptCounter <= this.mRetries) {
             new Thread(new Runnable() { // from class: com.allegion.core.operations.BlePeripheral$$ExternalSyntheticLambda0
                 @Override // java.lang.Runnable
@@ -190,10 +191,10 @@ public abstract class BlePeripheral {
             }).start();
             return;
         }
-        AlLog.m444d("connect Failed ", new Object[0]);
+        AlLog.d("connect Failed ", new Object[0]);
         this.mConnectionAttemptCounter = 0;
         if (this.mGatt != null) {
-            AlLog.m444d("closing Gatt", new Object[0]);
+            AlLog.d("closing Gatt", new Object[0]);
             this.mGatt.close();
             this.mGatt = null;
         }
@@ -202,11 +203,11 @@ public abstract class BlePeripheral {
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$tryConnecting$0() {
-        connectGatt(this.mConnectionAttemptCounter * 6000);
+        connectGatt(this.mConnectionAttemptCounter * CONNECT_TIMEOUT);
     }
 
     private void connectGatt(int i) {
-        AlLog.m444d("connecting with time %d", Integer.valueOf(i));
+        AlLog.d("connecting with time %d", Integer.valueOf(i));
         sPeripheralHandler.postDelayed(this.mCeaseConnectionAttemptAndRetryRunnable, i);
         this.mBleState = BleState.WAITING_CONNECT;
         this.currentAction = null;
@@ -221,20 +222,20 @@ public abstract class BlePeripheral {
                 return ((Boolean) method.invoke(this.mGatt, new Object[0])).booleanValue();
             }
         } catch (Exception e) {
-            AlLog.m448e(e);
+            AlLog.e(e);
         }
         return false;
     }
 
-    /* JADX INFO: renamed from: com.allegion.core.operations.BlePeripheral$1 */
-    class C18841 extends BluetoothGattCallback {
+    /* JADX INFO: renamed from: com.allegion.core.operations.BlePeripheral$1, reason: invalid class name */
+    class AnonymousClass1 extends BluetoothGattCallback {
         private boolean callbackSent = false;
 
-        C18841() {
+        AnonymousClass1() {
         }
 
         private void resetBluetooth() {
-            AlLog.m444d("resetting bluetooth", new Object[0]);
+            AlLog.d("resetting bluetooth", new Object[0]);
             final BluetoothAdapter defaultAdapter = BluetoothAdapter.getDefaultAdapter();
             BlePeripheral.sPeripheralHandler.postDelayed(BlePeripheral.this.mDisconnectCloseRunnable, 15000L);
             BlePeripheral.this.mContext.registerReceiver(new BroadcastReceiver() { // from class: com.allegion.core.operations.BlePeripheral.1.1
@@ -248,7 +249,7 @@ public abstract class BlePeripheral {
                                 public void run() {
                                     defaultAdapter.enable();
                                 }
-                            }, 2000L);
+                            }, ApiErrorConstants.QUERY_PARAMS_MAX_SIZE);
                         } else {
                             if (intExtra != 12) {
                                 return;
@@ -266,16 +267,16 @@ public abstract class BlePeripheral {
 
         @Override // android.bluetooth.BluetoothGattCallback
         public void onConnectionStateChange(BluetoothGatt bluetoothGatt, int i, int i2) {
-            AlLog.m444d(".BluetoothGattCallback.onConnectionStateChange Bluetooth profile: " + i2 + " status: " + i, new Object[0]);
+            AlLog.d(".BluetoothGattCallback.onConnectionStateChange Bluetooth profile: " + i2 + " status: " + i, new Object[0]);
             BlePeripheral.sPeripheralHandler.removeCallbacks(BlePeripheral.this.mCeaseConnectionAttemptAndRetryRunnable);
             BlePeripheral.sPeripheralHandler.removeCallbacks(BlePeripheral.this.mRetryBleConnectionOrDisconnectRunnable);
             BlePeripheral.sPeripheralHandler.removeCallbacks(BlePeripheral.this.discoverServicesRunnable);
             BlePeripheral.sPeripheralHandler.removeCallbacks(BlePeripheral.this.mDisconnectCloseRunnable);
             BlePeripheral.this.onConnectionStateChanged(i, i2);
             if (i2 == 2) {
-                AlLog.m444d("Connected to the device with state: " + BlePeripheral.this.mBleState, new Object[0]);
+                AlLog.d("Connected to the device with state: " + BlePeripheral.this.mBleState, new Object[0]);
                 if (BlePeripheral.this.customMTUValue > 0) {
-                    AlLog.m444d("Requesting custom MTU size of " + BlePeripheral.this.customMTUValue, new Object[0]);
+                    AlLog.d("Requesting custom MTU size of " + BlePeripheral.this.customMTUValue, new Object[0]);
                     bluetoothGatt.requestMtu(BlePeripheral.this.customMTUValue);
                 }
                 if (BlePeripheral.this.mBleState == BleState.WAITING_CONNECT) {
@@ -284,7 +285,7 @@ public abstract class BlePeripheral {
                         return;
                     }
                     BlePeripheral.this.mBleState = BleState.WAITING_GATT_CONNECT;
-                    AlLog.m444d("Connected to the device: " + BlePeripheral.this.mDevice.getAddress(), new Object[0]);
+                    AlLog.d("Connected to the device: " + BlePeripheral.this.mDevice.getAddress(), new Object[0]);
                     BlePeripheral.this.mConnectionAttemptCounter = 0;
                     BlePeripheral.this.mResetCounter = 0;
                     BlePeripheral.this.mGatt = bluetoothGatt;
@@ -298,9 +299,9 @@ public abstract class BlePeripheral {
                     BlePeripheral.access$1108(BlePeripheral.this);
                 }
                 BlePeripheral.this.mBleState = BleState.INITIAL;
-                AlLog.m444d("Disconnected from the device: " + BlePeripheral.this.mDevice.getAddress(), new Object[0]);
+                AlLog.d("Disconnected from the device: " + BlePeripheral.this.mDevice.getAddress(), new Object[0]);
                 if (BlePeripheral.this.mGatt != null) {
-                    AlLog.m444d("closing Gatt", new Object[0]);
+                    AlLog.d("closing Gatt", new Object[0]);
                     BlePeripheral.this.mGatt.close();
                     BlePeripheral.this.mGatt = null;
                 }
@@ -322,7 +323,7 @@ public abstract class BlePeripheral {
 
         @Override // android.bluetooth.BluetoothGattCallback
         public void onServicesDiscovered(BluetoothGatt bluetoothGatt, int i) {
-            AlLog.m444d(".BluetoothGattCallback.onServicesDiscovered with status: " + i, new Object[0]);
+            AlLog.d(".BluetoothGattCallback.onServicesDiscovered with status: " + i, new Object[0]);
             BlePeripheral.sPeripheralHandler.removeCallbacks(BlePeripheral.this.discoverServicesRunnable);
             if (i == 0) {
                 BlePeripheral.this.mDiscoverServicesCounter = 0;
@@ -331,7 +332,7 @@ public abstract class BlePeripheral {
                 blePeripheral.onServicesDiscovered(i);
                 return;
             }
-            if (i == 129) {
+            if (i == BlePeripheral.GATT_INTERNAL_ERROR) {
                 BlePeripheral.sPeripheralHandler.postDelayed(BlePeripheral.this.mCeaseConnectionAttemptAndRetryRunnable, 0L);
                 return;
             }
@@ -373,7 +374,7 @@ public abstract class BlePeripheral {
                         try {
                             BlePeripheral.this.mWriteLockMonitor.wait();
                         } catch (InterruptedException e) {
-                            AlLog.m448e(e);
+                            AlLog.e(e);
                             Thread.currentThread().interrupt();
                         }
                     } else {
@@ -417,19 +418,19 @@ public abstract class BlePeripheral {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void tryDiscoveringServices() {
-        AlLog.m444d("Calling tryDiscoveringServices", new Object[0]);
+        AlLog.d("Calling tryDiscoveringServices", new Object[0]);
         this.mDiscoverServicesCounter++;
         BluetoothGatt bluetoothGatt = this.mGatt;
         if (bluetoothGatt != null) {
             bluetoothGatt.discoverServices();
         }
-        sPeripheralHandler.postDelayed(this.discoverServicesRunnable, ((long) this.mDiscoverServicesCounter) * 2000);
+        sPeripheralHandler.postDelayed(this.discoverServicesRunnable, ((long) this.mDiscoverServicesCounter) * ApiErrorConstants.QUERY_PARAMS_MAX_SIZE);
     }
 
     public void disconnect(boolean z) {
-        AlLog.m444d("BlePeripheral : disconnect", new Object[0]);
+        AlLog.d("BlePeripheral : disconnect", new Object[0]);
         this.tryConnectingAgain = z;
-        sPeripheralHandler.postDelayed(this.mRetryBleConnectionOrDisconnectRunnable, 2000L);
+        sPeripheralHandler.postDelayed(this.mRetryBleConnectionOrDisconnectRunnable, ApiErrorConstants.QUERY_PARAMS_MAX_SIZE);
         if (!z) {
             sPeripheralHandler.removeCallbacks(this.mCeaseConnectionAttemptAndRetryRunnable);
             sPeripheralHandler.removeCallbacks(this.discoverServicesRunnable);
@@ -461,7 +462,7 @@ public abstract class BlePeripheral {
         BluetoothGattService service;
         BluetoothGattCharacteristic characteristic;
         this.isWriting = true;
-        AlLog.m444d("writeCharacteristic:" + str + " with type: " + String.valueOf(i) + " and data: " + HexConverter.bytesToString(bArr), new Object[0]);
+        AlLog.d("writeCharacteristic:" + str + " with type: " + String.valueOf(i) + " and data: " + HexConverter.bytesToString(bArr), new Object[0]);
         BluetoothGatt bluetoothGatt = this.mGatt;
         if (bluetoothGatt == null || (service = bluetoothGatt.getService(getGattLookup().getServiceUUID(str))) == null || (characteristic = service.getCharacteristic(getGattLookup().getUUID(str))) == null || bArr == null || !characteristic.setValue(bArr)) {
             return false;
@@ -472,28 +473,28 @@ public abstract class BlePeripheral {
 
     public boolean writeIndicationDescriptor(String str, boolean z) {
         byte[] bArr;
-        AlLog.m444d("writeIndicationDescriptor: %s", str);
+        AlLog.d("writeIndicationDescriptor: %s", str);
         BluetoothGatt bluetoothGatt = this.mGatt;
         if (bluetoothGatt == null) {
             tryConnecting();
-            AlLog.m444d("Failed to writeIndicationDescriptor GATT was NULL.", new Object[0]);
+            AlLog.d("Failed to writeIndicationDescriptor GATT was NULL.", new Object[0]);
             return false;
         }
         BluetoothGattService service = bluetoothGatt.getService(getGattLookup().getServiceUUID(str));
         if (service == null) {
-            AlLog.m444d("Failed to writeIndicationDescriptor SERVICE was NULL.", new Object[0]);
+            AlLog.d("Failed to writeIndicationDescriptor SERVICE was NULL.", new Object[0]);
             disconnect(true);
             return false;
         }
         BluetoothGattCharacteristic characteristic = service.getCharacteristic(getGattLookup().getUUID(str));
         if (characteristic == null) {
-            AlLog.m444d("Failed to writeIndicationDescriptor CHARACTERISTIC was NULL.", new Object[0]);
+            AlLog.d("Failed to writeIndicationDescriptor CHARACTERISTIC was NULL.", new Object[0]);
             rediscoverServicesAfterSomeRest();
             return false;
         }
         BluetoothGattDescriptor descriptor = characteristic.getDescriptor(CONFIG_DESCRIPTOR);
         if (descriptor == null) {
-            AlLog.m444d("Failed to writeIndicationDescriptor DESCRIPTOR was NULL.", new Object[0]);
+            AlLog.d("Failed to writeIndicationDescriptor DESCRIPTOR was NULL.", new Object[0]);
             rediscoverServicesAfterSomeRest();
             return false;
         }
@@ -503,12 +504,12 @@ public abstract class BlePeripheral {
             bArr = new byte[]{0, 0};
         }
         if (!descriptor.setValue(bArr)) {
-            AlLog.m444d("Failed to writeIndicationDescriptor DESCRIPTOR ENABLE/DISABLE failed.", new Object[0]);
+            AlLog.d("Failed to writeIndicationDescriptor DESCRIPTOR ENABLE/DISABLE failed.", new Object[0]);
             rediscoverServicesAfterSomeRest();
             return false;
         }
         if (!this.mGatt.setCharacteristicNotification(characteristic, z)) {
-            AlLog.m444d("Failed to writeIndicationDescriptor CHARACTERISTIC'S NOTIFICATION ENABLE/DISABLE failed.", new Object[0]);
+            AlLog.d("Failed to writeIndicationDescriptor CHARACTERISTIC'S NOTIFICATION ENABLE/DISABLE failed.", new Object[0]);
             rediscoverServicesAfterSomeRest();
             return false;
         }
@@ -517,28 +518,28 @@ public abstract class BlePeripheral {
 
     protected boolean writeNotificationDescriptor(String str, boolean z) {
         byte[] bArr;
-        AlLog.m444d("writeNotificationDescriptor: %s", str);
+        AlLog.d("writeNotificationDescriptor: %s", str);
         BluetoothGatt bluetoothGatt = this.mGatt;
         if (bluetoothGatt == null) {
             tryConnecting();
-            AlLog.m444d("Failed to writeNotificationDescriptor GATT was NULL.", new Object[0]);
+            AlLog.d("Failed to writeNotificationDescriptor GATT was NULL.", new Object[0]);
             return false;
         }
         BluetoothGattService service = bluetoothGatt.getService(getGattLookup().getServiceUUID(str));
         if (service == null) {
-            AlLog.m444d("Failed to writeNotificationDescriptor SERVICE was NULL.", new Object[0]);
+            AlLog.d("Failed to writeNotificationDescriptor SERVICE was NULL.", new Object[0]);
             disconnect(true);
             return false;
         }
         BluetoothGattCharacteristic characteristic = service.getCharacteristic(getGattLookup().getUUID(str));
         if (characteristic == null) {
-            AlLog.m444d("Failed to writeNotificationDescriptor CHARACTERISTIC was NULL.", new Object[0]);
+            AlLog.d("Failed to writeNotificationDescriptor CHARACTERISTIC was NULL.", new Object[0]);
             rediscoverServicesAfterSomeRest();
             return false;
         }
         BluetoothGattDescriptor descriptor = characteristic.getDescriptor(CONFIG_DESCRIPTOR);
         if (descriptor == null) {
-            AlLog.m444d("Failed to writeNotificationDescriptor DESCRIPTOR was NULL.", new Object[0]);
+            AlLog.d("Failed to writeNotificationDescriptor DESCRIPTOR was NULL.", new Object[0]);
             rediscoverServicesAfterSomeRest();
             return false;
         }
@@ -548,12 +549,12 @@ public abstract class BlePeripheral {
             bArr = BluetoothGattDescriptor.DISABLE_NOTIFICATION_VALUE;
         }
         if (!descriptor.setValue(bArr)) {
-            AlLog.m444d("Failed to writeNotificationDescriptor DESCRIPTOR ENABLE/DISABLE failed.", new Object[0]);
+            AlLog.d("Failed to writeNotificationDescriptor DESCRIPTOR ENABLE/DISABLE failed.", new Object[0]);
             rediscoverServicesAfterSomeRest();
             return false;
         }
         if (!this.mGatt.setCharacteristicNotification(characteristic, z)) {
-            AlLog.m444d("Failed to writeNotificationDescriptor CHARACTERISTIC'S NOTIFICATION ENABLE/DISABLE failed.", new Object[0]);
+            AlLog.d("Failed to writeNotificationDescriptor CHARACTERISTIC'S NOTIFICATION ENABLE/DISABLE failed.", new Object[0]);
             rediscoverServicesAfterSomeRest();
             return false;
         }
@@ -562,13 +563,13 @@ public abstract class BlePeripheral {
 
     private void rediscoverServicesAfterSomeRest() {
         try {
-            AlLog.m444d("Rediscovering service after some rest.", new Object[0]);
+            AlLog.d("Rediscovering service after some rest.", new Object[0]);
             sPeripheralHandler.removeCallbacks(this.discoverServicesRunnable);
             Thread.sleep(100L);
             this.mDiscoverServicesCounter = 0;
             tryDiscoveringServices();
         } catch (Exception e) {
-            AlLog.m448e(e);
+            AlLog.e(e);
             BluetoothGatt bluetoothGatt = this.mGatt;
             if (bluetoothGatt != null) {
                 bluetoothGatt.disconnect();
@@ -593,7 +594,7 @@ public abstract class BlePeripheral {
     }
 
     protected boolean readCharacteristic(String str) {
-        AlLog.m444d(" Calling readCharacteristic for: %s", str);
+        AlLog.d(" Calling readCharacteristic for: %s", str);
         BluetoothGattCharacteristic characteristic = getCharacteristic(str);
         return characteristic != null && this.mGatt.readCharacteristic(characteristic);
     }
@@ -631,7 +632,7 @@ public abstract class BlePeripheral {
     }
 
     protected void onConnectionStateChanged(int i, int i2) {
-        AlLog.m444d(" onConnectionStateChanged ", new Object[0]);
+        AlLog.d(" onConnectionStateChanged ", new Object[0]);
     }
 
     protected Runnable getRetryBleConnectionOrDisconnectRunnable() {

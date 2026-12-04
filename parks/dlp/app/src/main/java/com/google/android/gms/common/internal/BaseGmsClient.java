@@ -24,7 +24,6 @@ import com.google.android.gms.common.GoogleApiAvailabilityLight;
 import com.google.android.gms.common.annotation.KeepForSdk;
 import com.google.android.gms.common.api.CommonStatusCodes;
 import com.google.android.gms.common.api.Scope;
-import gherkin.GherkinLanguageConstants;
 import java.io.FileDescriptor;
 import java.io.PrintWriter;
 import java.text.SimpleDateFormat;
@@ -36,7 +35,7 @@ import java.util.Set;
 import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @KeepForSdk
 public abstract class BaseGmsClient<T extends IInterface> {
 
@@ -354,7 +353,7 @@ public abstract class BaseGmsClient<T extends IInterface> {
         if (iInterface == null) {
             printWriter.append("null");
         } else {
-            printWriter.append((CharSequence) getServiceDescriptor()).append(GherkinLanguageConstants.TAG_PREFIX).append((CharSequence) Integer.toHexString(System.identityHashCode(iInterface.asBinder())));
+            printWriter.append((CharSequence) getServiceDescriptor()).append("@").append((CharSequence) Integer.toHexString(System.identityHashCode(iInterface.asBinder())));
         }
         printWriter.append(" mServiceBroker=");
         if (iGmsServiceBroker == null) {
@@ -528,15 +527,15 @@ public abstract class BaseGmsClient<T extends IInterface> {
                         throw th;
                     }
                 }
-            } catch (DeadObjectException e) {
+            } catch (RemoteException | RuntimeException e) {
                 Log.w("GmsClient", "IGmsServiceBroker.getService failed", e);
-                triggerConnectionSuspended(3);
-            } catch (SecurityException e2) {
-                throw e2;
+                onPostInitHandler(8, null, null, this.zzd.get());
             }
-        } catch (RemoteException | RuntimeException e3) {
-            Log.w("GmsClient", "IGmsServiceBroker.getService failed", e3);
-            onPostInitHandler(8, null, null, this.zzd.get());
+        } catch (DeadObjectException e2) {
+            Log.w("GmsClient", "IGmsServiceBroker.getService failed", e2);
+            triggerConnectionSuspended(3);
+        } catch (SecurityException e3) {
+            throw e3;
         }
     }
 

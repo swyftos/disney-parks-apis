@@ -1,10 +1,12 @@
 package com.amazonaws.auth;
 
+import com.allegion.analytics.tracker.AlAppCenterEventTracker;
 import com.amazonaws.AmazonClientException;
 import com.amazonaws.Request;
+import com.amazonaws.http.HttpHeader;
 import com.amazonaws.logging.Log;
 import com.amazonaws.logging.LogFactory;
-import com.amazonaws.services.p017s3.Headers;
+import com.amazonaws.services.s3.Headers;
 import com.amazonaws.util.AwsHostNameUtils;
 import com.amazonaws.util.BinaryUtils;
 import com.amazonaws.util.DateUtils;
@@ -18,7 +20,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class AWS4Signer extends AbstractAWSSigner implements ServiceAwareSigner, RegionAwareSigner, Presigner {
     protected static final String ALGORITHM = "AWS4-HMAC-SHA256";
     protected static final String TERMINATOR = "aws4_request";
@@ -60,7 +62,7 @@ public class AWS4Signer extends AbstractAWSSigner implements ServiceAwareSigner,
         }
         String str = aWSCredentialsSanitizeCredentials.getAWSAccessKeyId() + "/" + scope;
         HeaderSigningResult headerSigningResultComputeSignature = computeSignature(request, dateStamp, timeStamp, ALGORITHM, strCalculateContentHash, aWSCredentialsSanitizeCredentials);
-        request.addHeader("Authorization", "AWS4-HMAC-SHA256 " + ("Credential=" + str) + ", " + ("SignedHeaders=" + getSignedHeadersString(request)) + ", " + ("Signature=" + BinaryUtils.toHex(headerSigningResultComputeSignature.getSignature())));
+        request.addHeader(HttpHeader.AUTHORIZATION, "AWS4-HMAC-SHA256 " + ("Credential=" + str) + ", " + ("SignedHeaders=" + getSignedHeadersString(request)) + ", " + ("Signature=" + BinaryUtils.toHex(headerSigningResultComputeSignature.getSignature())));
         processRequestPayload(request, headerSigningResultComputeSignature);
     }
 
@@ -96,12 +98,12 @@ public class AWS4Signer extends AbstractAWSSigner implements ServiceAwareSigner,
         StringBuilder sb = new StringBuilder();
         for (String str : arrayList) {
             if (needsSign(str)) {
-                String strReplaceAll = StringUtils.lowerCase(str).replaceAll("\\s+", " ");
+                String strReplaceAll = StringUtils.lowerCase(str).replaceAll("\\s+", AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER);
                 String str2 = request.getHeaders().get(str);
                 sb.append(strReplaceAll);
                 sb.append(":");
                 if (str2 != null) {
-                    sb.append(str2.replaceAll("\\s+", " "));
+                    sb.append(str2.replaceAll("\\s+", AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER));
                 }
                 sb.append("\n");
             }
@@ -172,7 +174,7 @@ public class AWS4Signer extends AbstractAWSSigner implements ServiceAwareSigner,
         if (HttpUtils.isUsingNonDefaultPort(request.getEndpoint())) {
             host = host + ":" + request.getEndpoint().getPort();
         }
-        request.addHeader("Host", host);
+        request.addHeader(HttpHeader.HOST, host);
     }
 
     protected String getScope(Request<?> request, String str) {
@@ -258,6 +260,6 @@ public class AWS4Signer extends AbstractAWSSigner implements ServiceAwareSigner,
     }
 
     boolean needsSign(String str) {
-        return "date".equalsIgnoreCase(str) || "Content-MD5".equalsIgnoreCase(str) || "host".equalsIgnoreCase(str) || str.startsWith("x-amz") || str.startsWith("X-Amz");
+        return "date".equalsIgnoreCase(str) || Headers.CONTENT_MD5.equalsIgnoreCase(str) || "host".equalsIgnoreCase(str) || str.startsWith("x-amz") || str.startsWith("X-Amz");
     }
 }

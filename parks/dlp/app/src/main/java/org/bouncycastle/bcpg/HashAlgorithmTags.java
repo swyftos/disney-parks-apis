@@ -1,6 +1,6 @@
 package org.bouncycastle.bcpg;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface HashAlgorithmTags {
     public static final int DOUBLE_SHA = 4;
     public static final int HAVAL_5_160 = 7;

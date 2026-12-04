@@ -7,7 +7,7 @@ import androidx.annotation.Nullable;
 import androidx.camera.core.impl.EncoderProfilesProxy;
 import androidx.camera.video.internal.config.VideoConfigUtil;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class EncoderProfilesUtil {
     @NonNull
     public static EncoderProfilesProxy.VideoProfileProxy deriveVideoProfile(@NonNull EncoderProfilesProxy.VideoProfileProxy videoProfileProxy, @NonNull Size size, @NonNull Range<Integer> range) {

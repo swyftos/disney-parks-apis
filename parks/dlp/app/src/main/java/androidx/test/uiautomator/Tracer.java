@@ -12,7 +12,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class Tracer {
     private static Tracer mInstance;
     private File mOutputFile;
@@ -59,7 +59,7 @@ public class Tracer {
         private LogcatSink() {
         }
 
-        /* synthetic */ LogcatSink(Tracer tracer, C15011 c15011) {
+        /* synthetic */ LogcatSink(Tracer tracer, AnonymousClass1 anonymousClass1) {
             this();
         }
 
@@ -80,7 +80,7 @@ public class Tracer {
         closeSinks();
         this.mCurrentMode = mode;
         try {
-            int i = C15011.$SwitchMap$android$support$test$uiautomator$Tracer$Mode[mode.ordinal()];
+            int i = AnonymousClass1.$SwitchMap$android$support$test$uiautomator$Tracer$Mode[mode.ordinal()];
             if (i == 1) {
                 File file = this.mOutputFile;
                 if (file == null) {
@@ -89,15 +89,15 @@ public class Tracer {
                 this.mSinks.add(new FileSink(file));
                 return;
             }
-            C15011 c15011 = null;
+            AnonymousClass1 anonymousClass1 = null;
             if (i == 2) {
-                this.mSinks.add(new LogcatSink(this, c15011));
+                this.mSinks.add(new LogcatSink(this, anonymousClass1));
                 return;
             }
             if (i != 3) {
                 return;
             }
-            this.mSinks.add(new LogcatSink(this, c15011));
+            this.mSinks.add(new LogcatSink(this, anonymousClass1));
             File file2 = this.mOutputFile;
             if (file2 == null) {
                 throw new IllegalArgumentException("Please provide a filename before attempting write trace to a file");
@@ -108,8 +108,8 @@ public class Tracer {
         }
     }
 
-    /* JADX INFO: renamed from: androidx.test.uiautomator.Tracer$1 */
-    static /* synthetic */ class C15011 {
+    /* JADX INFO: renamed from: androidx.test.uiautomator.Tracer$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$android$support$test$uiautomator$Tracer$Mode;
 
         static {

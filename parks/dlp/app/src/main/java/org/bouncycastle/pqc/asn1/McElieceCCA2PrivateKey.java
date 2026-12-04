@@ -13,22 +13,18 @@ import org.bouncycastle.pqc.math.linearalgebra.GF2mField;
 import org.bouncycastle.pqc.math.linearalgebra.Permutation;
 import org.bouncycastle.pqc.math.linearalgebra.PolynomialGF2mSmallM;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class McElieceCCA2PrivateKey extends ASN1Object {
     private AlgorithmIdentifier digest;
     private byte[] encField;
     private byte[] encGp;
     private byte[] encP;
-
-    /* JADX INFO: renamed from: k */
-    private int f4805k;
-
-    /* JADX INFO: renamed from: n */
-    private int f4806n;
+    private int k;
+    private int n;
 
     public McElieceCCA2PrivateKey(int i, int i2, GF2mField gF2mField, PolynomialGF2mSmallM polynomialGF2mSmallM, Permutation permutation, AlgorithmIdentifier algorithmIdentifier) {
-        this.f4806n = i;
-        this.f4805k = i2;
+        this.n = i;
+        this.k = i2;
         this.encField = gF2mField.getEncoded();
         this.encGp = polynomialGF2mSmallM.getEncoded();
         this.encP = permutation.getEncoded();
@@ -36,8 +32,8 @@ public class McElieceCCA2PrivateKey extends ASN1Object {
     }
 
     private McElieceCCA2PrivateKey(ASN1Sequence aSN1Sequence) {
-        this.f4806n = ((ASN1Integer) aSN1Sequence.getObjectAt(0)).intValueExact();
-        this.f4805k = ((ASN1Integer) aSN1Sequence.getObjectAt(1)).intValueExact();
+        this.n = ((ASN1Integer) aSN1Sequence.getObjectAt(0)).intValueExact();
+        this.k = ((ASN1Integer) aSN1Sequence.getObjectAt(1)).intValueExact();
         this.encField = ((ASN1OctetString) aSN1Sequence.getObjectAt(2)).getOctets();
         this.encGp = ((ASN1OctetString) aSN1Sequence.getObjectAt(3)).getOctets();
         this.encP = ((ASN1OctetString) aSN1Sequence.getObjectAt(4)).getOctets();
@@ -67,11 +63,11 @@ public class McElieceCCA2PrivateKey extends ASN1Object {
     }
 
     public int getK() {
-        return this.f4805k;
+        return this.k;
     }
 
     public int getN() {
-        return this.f4806n;
+        return this.n;
     }
 
     public Permutation getP() {
@@ -81,8 +77,8 @@ public class McElieceCCA2PrivateKey extends ASN1Object {
     @Override // org.bouncycastle.asn1.ASN1Object, org.bouncycastle.asn1.ASN1Encodable
     public ASN1Primitive toASN1Primitive() {
         ASN1EncodableVector aSN1EncodableVector = new ASN1EncodableVector();
-        aSN1EncodableVector.add(new ASN1Integer(this.f4806n));
-        aSN1EncodableVector.add(new ASN1Integer(this.f4805k));
+        aSN1EncodableVector.add(new ASN1Integer(this.n));
+        aSN1EncodableVector.add(new ASN1Integer(this.k));
         aSN1EncodableVector.add(new DEROctetString(this.encField));
         aSN1EncodableVector.add(new DEROctetString(this.encGp));
         aSN1EncodableVector.add(new DEROctetString(this.encP));

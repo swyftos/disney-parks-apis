@@ -2,7 +2,6 @@ package com.urbanairship.channel;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.RestrictTo;
-import ch.qos.logback.core.CoreConstants;
 import com.urbanairship.UALog;
 import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonList;
@@ -16,7 +15,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class AttributeMutation implements JsonSerializable {
     public static final String ATTRIBUTE_ACTION_REMOVE = "remove";
@@ -66,7 +65,7 @@ public class AttributeMutation implements JsonSerializable {
             try {
                 arrayList.add(fromJsonValue(it.next()));
             } catch (JsonException e) {
-                UALog.m1746e(e, "Invalid attribute.", new Object[0]);
+                UALog.e(e, "Invalid attribute.", new Object[0]);
             }
         }
         return arrayList;
@@ -74,9 +73,8 @@ public class AttributeMutation implements JsonSerializable {
 
     @Override // com.urbanairship.json.JsonSerializable
     @NonNull
-    /* JADX INFO: renamed from: toJsonValue */
-    public JsonValue getJsonValue() {
-        return JsonMap.newBuilder().put("action", this.action).put("key", this.name).put("value", this.value).put("timestamp", this.timestamp).build().getJsonValue();
+    public JsonValue toJsonValue() {
+        return JsonMap.newBuilder().put("action", this.action).put("key", this.name).put("value", this.value).put("timestamp", this.timestamp).build().toJsonValue();
     }
 
     @NonNull
@@ -123,6 +121,6 @@ public class AttributeMutation implements JsonSerializable {
     }
 
     public String toString() {
-        return "AttributeMutation{action='" + this.action + CoreConstants.SINGLE_QUOTE_CHAR + ", name='" + this.name + CoreConstants.SINGLE_QUOTE_CHAR + ", value=" + this.value + ", timestamp='" + this.timestamp + CoreConstants.SINGLE_QUOTE_CHAR + '}';
+        return "AttributeMutation{action='" + this.action + "', name='" + this.name + "', value=" + this.value + ", timestamp='" + this.timestamp + "'}";
     }
 }

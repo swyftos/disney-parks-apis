@@ -13,11 +13,9 @@ import java.io.IOException;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class SourceGenerator implements DataFetcherGenerator, DataFetcherGenerator.FetcherReadyCallback {
-
-    /* JADX INFO: renamed from: cb */
-    private final DataFetcherGenerator.FetcherReadyCallback f1027cb;
+    private final DataFetcherGenerator.FetcherReadyCallback cb;
     private volatile Object dataToCache;
     private final DecodeHelper helper;
     private volatile ModelLoader.LoadData loadData;
@@ -27,7 +25,7 @@ class SourceGenerator implements DataFetcherGenerator, DataFetcherGenerator.Fetc
 
     SourceGenerator(DecodeHelper decodeHelper, DataFetcherGenerator.FetcherReadyCallback fetcherReadyCallback) {
         this.helper = decodeHelper;
-        this.f1027cb = fetcherReadyCallback;
+        this.cb = fetcherReadyCallback;
     }
 
     @Override // com.bumptech.glide.load.engine.DataFetcherGenerator
@@ -126,7 +124,7 @@ class SourceGenerator implements DataFetcherGenerator, DataFetcherGenerator.Fetc
                 Log.d("SourceGenerator", "Attempt to write: " + this.originalKey + ", data: " + obj + " to the disk cache failed, maybe the disk cache is disabled? Trying to decode the data directly...");
             }
             try {
-                this.f1027cb.onDataFetcherReady(this.loadData.sourceKey, rewinder.rewindAndGet(), this.loadData.fetcher, this.loadData.fetcher.getDataSource(), this.loadData.sourceKey);
+                this.cb.onDataFetcherReady(this.loadData.sourceKey, rewinder.rewindAndGet(), this.loadData.fetcher, this.loadData.fetcher.getDataSource(), this.loadData.sourceKey);
                 return false;
             } catch (Throwable th) {
                 th = th;
@@ -163,9 +161,9 @@ class SourceGenerator implements DataFetcherGenerator, DataFetcherGenerator.Fetc
         DiskCacheStrategy diskCacheStrategy = this.helper.getDiskCacheStrategy();
         if (obj != null && diskCacheStrategy.isDataCacheable(loadData.fetcher.getDataSource())) {
             this.dataToCache = obj;
-            this.f1027cb.reschedule();
+            this.cb.reschedule();
         } else {
-            DataFetcherGenerator.FetcherReadyCallback fetcherReadyCallback = this.f1027cb;
+            DataFetcherGenerator.FetcherReadyCallback fetcherReadyCallback = this.cb;
             Key key = loadData.sourceKey;
             DataFetcher<Data> dataFetcher = loadData.fetcher;
             fetcherReadyCallback.onDataFetcherReady(key, obj, dataFetcher, dataFetcher.getDataSource(), this.originalKey);
@@ -183,7 +181,7 @@ class SourceGenerator implements DataFetcherGenerator, DataFetcherGenerator.Fetc
     	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.visit(FixTypesVisitor.java:94)
      */
     void onLoadFailedInternal(ModelLoader.LoadData loadData, Exception exc) {
-        DataFetcherGenerator.FetcherReadyCallback fetcherReadyCallback = this.f1027cb;
+        DataFetcherGenerator.FetcherReadyCallback fetcherReadyCallback = this.cb;
         Key key = this.originalKey;
         DataFetcher<Data> dataFetcher = loadData.fetcher;
         fetcherReadyCallback.onDataFetcherFailed(key, exc, dataFetcher, dataFetcher.getDataSource());
@@ -196,11 +194,11 @@ class SourceGenerator implements DataFetcherGenerator, DataFetcherGenerator.Fetc
 
     @Override // com.bumptech.glide.load.engine.DataFetcherGenerator.FetcherReadyCallback
     public void onDataFetcherReady(Key key, Object obj, DataFetcher dataFetcher, DataSource dataSource, Key key2) {
-        this.f1027cb.onDataFetcherReady(key, obj, dataFetcher, this.loadData.fetcher.getDataSource(), key);
+        this.cb.onDataFetcherReady(key, obj, dataFetcher, this.loadData.fetcher.getDataSource(), key);
     }
 
     @Override // com.bumptech.glide.load.engine.DataFetcherGenerator.FetcherReadyCallback
     public void onDataFetcherFailed(Key key, Exception exc, DataFetcher dataFetcher, DataSource dataSource) {
-        this.f1027cb.onDataFetcherFailed(key, exc, dataFetcher, this.loadData.fetcher.getDataSource());
+        this.cb.onDataFetcherFailed(key, exc, dataFetcher, this.loadData.fetcher.getDataSource());
     }
 }

@@ -9,7 +9,7 @@ import com.facebook.imageutils.BitmapUtil;
 import javax.annotation.Nullable;
 import javax.annotation.concurrent.ThreadSafe;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @ThreadSafe
 public class BaseCloseableStaticBitmap extends BaseCloseableImage implements CloseableStaticBitmap {
     private static boolean sUseSimpleCloseableStaticBitmap = false;
@@ -21,7 +21,7 @@ public class BaseCloseableStaticBitmap extends BaseCloseableImage implements Clo
 
     protected BaseCloseableStaticBitmap(Bitmap bitmap, ResourceReleaser<Bitmap> resourceReleaser, QualityInfo qualityInfo, int i, int i2) {
         this.mBitmap = (Bitmap) Preconditions.checkNotNull(bitmap);
-        this.mBitmapReference = CloseableReference.m1347of(this.mBitmap, (ResourceReleaser<Bitmap>) Preconditions.checkNotNull(resourceReleaser));
+        this.mBitmapReference = CloseableReference.of(this.mBitmap, (ResourceReleaser<Bitmap>) Preconditions.checkNotNull(resourceReleaser));
         this.mQualityInfo = qualityInfo;
         this.mRotationAngle = i;
         this.mExifOrientation = i2;

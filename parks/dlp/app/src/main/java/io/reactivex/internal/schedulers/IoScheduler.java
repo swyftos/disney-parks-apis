@@ -1,6 +1,6 @@
 package io.reactivex.internal.schedulers;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import io.reactivex.Scheduler;
 import io.reactivex.annotations.NonNull;
 import io.reactivex.disposables.CompositeDisposable;
@@ -16,7 +16,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class IoScheduler extends Scheduler {
     static final RxThreadFactory EVICTOR_THREAD_FACTORY;
     public static final long KEEP_ALIVE_TIME_DEFAULT = 60;
@@ -138,7 +138,7 @@ public final class IoScheduler extends Scheduler {
     @Override // io.reactivex.Scheduler
     public void start() {
         CachedWorkerPool cachedWorkerPool = new CachedWorkerPool(KEEP_ALIVE_TIME, KEEP_ALIVE_UNIT, this.threadFactory);
-        if (PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.pool, NONE, cachedWorkerPool)) {
+        if (PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.pool, NONE, cachedWorkerPool)) {
             return;
         }
         cachedWorkerPool.shutdown();
@@ -154,7 +154,7 @@ public final class IoScheduler extends Scheduler {
             if (cachedWorkerPool == cachedWorkerPool2) {
                 return;
             }
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.pool, cachedWorkerPool, cachedWorkerPool2));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.pool, cachedWorkerPool, cachedWorkerPool2));
         cachedWorkerPool.shutdown();
     }
 

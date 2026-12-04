@@ -5,7 +5,7 @@ import kotlin.coroutines.Continuation;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final class FrequencyLimitManager$getFrequencyChecker$1 extends ContinuationImpl {
     int label;
     /* synthetic */ Object result;
@@ -17,11 +17,10 @@ final class FrequencyLimitManager$getFrequencyChecker$1 extends ContinuationImpl
         this.this$0 = frequencyLimitManager;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         this.result = obj;
         this.label |= Integer.MIN_VALUE;
-        Object objM5057getFrequencyCheckergIAlus = this.this$0.m5057getFrequencyCheckergIAlus(null, this);
-        return objM5057getFrequencyCheckergIAlus == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objM5057getFrequencyCheckergIAlus : Result.m5276boximpl(objM5057getFrequencyCheckergIAlus);
+        Object objM413getFrequencyCheckergIAlus = this.this$0.m413getFrequencyCheckergIAlus(null, this);
+        return objM413getFrequencyCheckergIAlus == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objM413getFrequencyCheckergIAlus : Result.box-impl(objM413getFrequencyCheckergIAlus);
     }
 }

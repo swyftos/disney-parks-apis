@@ -11,9 +11,8 @@ import android.os.Handler;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
-import com.reactnativecommunity.netinfo.BroadcastReceiverConnectivityReceiver;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class RequirementsWatcher {
     private final Context context;
@@ -41,7 +40,7 @@ public final class RequirementsWatcher {
             if (Util.SDK_INT >= 24) {
                 registerNetworkCallbackV24();
             } else {
-                intentFilter.addAction(BroadcastReceiverConnectivityReceiver.CONNECTIVITY_ACTION);
+                intentFilter.addAction("android.net.conn.CONNECTIVITY_CHANGE");
             }
         }
         if (this.requirements.isChargingRequired()) {

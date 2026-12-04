@@ -9,7 +9,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class Advertisement {
     private static final int COMPANY_BYTE1 = 0;
     private static final int COMPANY_BYTE2 = 1;
@@ -205,9 +205,9 @@ public class Advertisement {
     }
 
     private byte extractDynamicMtuBit(byte b) {
-        Boolean boolValueOf = Boolean.valueOf((b & (-128)) != 0);
+        Boolean boolValueOf = Boolean.valueOf((b & DYNAMIC_MTU_BIT) != 0);
         this.isDynamicMtuSupported = boolValueOf;
-        return boolValueOf.booleanValue() ? (byte) (b ^ (-128)) : b;
+        return boolValueOf.booleanValue() ? (byte) (b ^ DYNAMIC_MTU_BIT) : b;
     }
 
     public boolean isDynamicMtuSupported(ProtocolBlockType protocolBlockType) {

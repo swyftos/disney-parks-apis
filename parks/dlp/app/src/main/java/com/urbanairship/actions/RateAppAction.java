@@ -7,7 +7,7 @@ import com.urbanairship.UAirship;
 import com.urbanairship.json.JsonMap;
 import com.urbanairship.util.AppStoreUtils;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class RateAppAction extends Action {
 
     @NonNull
@@ -36,7 +36,7 @@ public class RateAppAction extends Action {
     @Override // com.urbanairship.actions.Action
     @NonNull
     public ActionResult perform(@NonNull ActionArguments actionArguments) {
-        if (actionArguments.getValue().getJsonValue().optMap().opt(SHOW_LINK_PROMPT_KEY).getBoolean(false)) {
+        if (actionArguments.getValue().toJsonValue().optMap().opt(SHOW_LINK_PROMPT_KEY).getBoolean(false)) {
             startRateAppActivity(actionArguments);
         } else {
             UAirship uAirshipShared = UAirship.shared();
@@ -47,7 +47,7 @@ public class RateAppAction extends Action {
 
     private void startRateAppActivity(ActionArguments actionArguments) {
         Context applicationContext = UAirship.getApplicationContext();
-        JsonMap jsonMapOptMap = actionArguments.getValue().getJsonValue().optMap();
+        JsonMap jsonMapOptMap = actionArguments.getValue().toJsonValue().optMap();
         Intent intent = new Intent(SHOW_RATE_APP_INTENT_ACTION).addFlags(805306368).setPackage(UAirship.getPackageName());
         if (jsonMapOptMap.opt("title").isString()) {
             intent.putExtra("title", jsonMapOptMap.opt("title").getString());

@@ -9,11 +9,10 @@ import android.net.NetworkInfo;
 import android.os.PowerManager;
 import android.util.Log;
 import com.google.firebase.FirebaseApp;
-import com.reactnativecommunity.netinfo.BroadcastReceiverConnectivityReceiver;
 import java.io.IOException;
 import java.util.concurrent.ExecutorService;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class SyncTask implements Runnable {
     private final FirebaseInstanceId iid;
     private final long nextDelaySeconds;
@@ -39,7 +38,7 @@ class SyncTask implements Runnable {
             if (FirebaseInstanceId.isDebugLogEnabled()) {
                 Log.d("FirebaseInstanceId", "Connectivity change received registered");
             }
-            this.task.getContext().registerReceiver(this, new IntentFilter(BroadcastReceiverConnectivityReceiver.CONNECTIVITY_ACTION));
+            this.task.getContext().registerReceiver(this, new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE"));
         }
 
         @Override // android.content.BroadcastReceiver

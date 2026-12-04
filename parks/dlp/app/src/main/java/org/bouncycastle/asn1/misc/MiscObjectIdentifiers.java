@@ -1,10 +1,9 @@
 package org.bouncycastle.asn1.misc;
 
-import androidx.exifinterface.media.ExifInterface;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.cms.CMSEnvelopedGenerator;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface MiscObjectIdentifiers {
     public static final ASN1ObjectIdentifier as_sys_sec_alg_ideaCBC;
     public static final ASN1ObjectIdentifier blake2;
@@ -51,8 +50,8 @@ public interface MiscObjectIdentifiers {
         ASN1ObjectIdentifier aSN1ObjectIdentifier = new ASN1ObjectIdentifier("2.16.840.1.113730.1");
         netscape = aSN1ObjectIdentifier;
         netscapeCertType = aSN1ObjectIdentifier.branch("1");
-        netscapeBaseURL = aSN1ObjectIdentifier.branch(ExifInterface.GPS_MEASUREMENT_2D);
-        netscapeRevocationURL = aSN1ObjectIdentifier.branch(ExifInterface.GPS_MEASUREMENT_3D);
+        netscapeBaseURL = aSN1ObjectIdentifier.branch("2");
+        netscapeRevocationURL = aSN1ObjectIdentifier.branch("3");
         netscapeCARevocationURL = aSN1ObjectIdentifier.branch("4");
         netscapeRenewalURL = aSN1ObjectIdentifier.branch("7");
         netscapeCApolicyURL = aSN1ObjectIdentifier.branch("8");

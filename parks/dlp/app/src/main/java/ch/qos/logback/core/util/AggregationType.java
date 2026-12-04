@@ -1,6 +1,6 @@
 package ch.qos.logback.core.util;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public enum AggregationType {
     NOT_FOUND,
     AS_BASIC_PROPERTY,

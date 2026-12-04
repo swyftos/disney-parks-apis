@@ -16,7 +16,7 @@ import java.util.Map;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class NativeBlobUtilsSpec extends ReactContextBaseJavaModule implements TurboModule {
     public static final String NAME = "ReactNativeBlobUtil";
 
@@ -50,8 +50,7 @@ public abstract class NativeBlobUtilsSpec extends ReactContextBaseJavaModule imp
 
     @DoNotStrip
     @ReactMethod
-    /* JADX INFO: renamed from: cp */
-    public abstract void mo420cp(String str, String str2, Callback callback);
+    public abstract void cp(String str, String str2, Callback callback);
 
     @DoNotStrip
     @ReactMethod
@@ -67,8 +66,7 @@ public abstract class NativeBlobUtilsSpec extends ReactContextBaseJavaModule imp
 
     @DoNotStrip
     @ReactMethod
-    /* JADX INFO: renamed from: df */
-    public abstract void mo421df(Callback callback);
+    public abstract void df(Callback callback);
 
     @DoNotStrip
     @ReactMethod
@@ -126,8 +124,7 @@ public abstract class NativeBlobUtilsSpec extends ReactContextBaseJavaModule imp
 
     @DoNotStrip
     @ReactMethod
-    /* JADX INFO: renamed from: ls */
-    public abstract void mo422ls(String str, Promise promise);
+    public abstract void ls(String str, Promise promise);
 
     @DoNotStrip
     @ReactMethod
@@ -139,8 +136,7 @@ public abstract class NativeBlobUtilsSpec extends ReactContextBaseJavaModule imp
 
     @DoNotStrip
     @ReactMethod
-    /* JADX INFO: renamed from: mv */
-    public abstract void mo423mv(String str, String str2, Callback callback);
+    public abstract void mv(String str, String str2, Callback callback);
 
     @DoNotStrip
     @ReactMethod

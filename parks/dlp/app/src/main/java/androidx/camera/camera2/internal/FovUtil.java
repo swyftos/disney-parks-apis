@@ -11,17 +11,15 @@ import androidx.camera.camera2.internal.compat.CameraCharacteristicsCompat;
 import androidx.camera.camera2.internal.compat.CameraManagerCompat;
 import androidx.camera.core.impl.utils.TransformUtils;
 import androidx.core.util.Preconditions;
-import com.contentsquare.android.api.Currencies;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class FovUtil {
-    @IntRange(from = 0, m4to = 360)
+    @IntRange(from = 0, to = 360)
     public static int focalLengthToViewAngleDegrees(float f, float f2) {
-        Preconditions.checkArgument(f > BitmapDescriptorFactory.HUE_RED, "Focal length should be positive.");
-        Preconditions.checkArgument(f2 > BitmapDescriptorFactory.HUE_RED, "Sensor length should be positive.");
+        Preconditions.checkArgument(f > 0.0f, "Focal length should be positive.");
+        Preconditions.checkArgument(f2 > 0.0f, "Sensor length should be positive.");
         int degrees = (int) Math.toDegrees(Math.atan(f2 / (f * 2.0f)) * 2.0d);
-        Preconditions.checkArgumentInRange(degrees, 0, Currencies.IDR, "The provided focal length and sensor length result in an invalid view angle degrees.");
+        Preconditions.checkArgumentInRange(degrees, 0, 360, "The provided focal length and sensor length result in an invalid view angle degrees.");
         return degrees;
     }
 

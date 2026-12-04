@@ -1,8 +1,6 @@
 package com.airbnb.lottie.model;
 
-import org.apache.commons.lang3.StringUtils;
-
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class Marker {
     public final float durationFrames;
     private final String name;
@@ -30,7 +28,7 @@ public class Marker {
         if (this.name.equalsIgnoreCase(str)) {
             return true;
         }
-        if (this.name.endsWith(StringUtils.f3984CR)) {
+        if (this.name.endsWith("\r")) {
             String str2 = this.name;
             if (str2.substring(0, str2.length() - 1).equalsIgnoreCase(str)) {
                 return true;

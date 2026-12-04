@@ -5,7 +5,7 @@ import java.util.Comparator;
 import java.util.Iterator;
 import java.util.NavigableSet;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class AbstractSortedMultiset extends AbstractMultiset implements SortedMultiset {
     final Comparator comparator;
     private transient SortedMultiset descendingMultiset;

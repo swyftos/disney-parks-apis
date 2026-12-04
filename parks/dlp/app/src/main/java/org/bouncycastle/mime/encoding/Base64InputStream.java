@@ -5,12 +5,10 @@ import java.io.IOException;
 import java.io.InputStream;
 import okio.Utf8;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class Base64InputStream extends InputStream {
     private static final byte[] decodingTable = new byte[128];
-
-    /* JADX INFO: renamed from: in */
-    InputStream f4794in;
+    InputStream in;
     int[] outBuf = new int[3];
     int bufPtr = 3;
 
@@ -30,7 +28,7 @@ public class Base64InputStream extends InputStream {
     }
 
     public Base64InputStream(InputStream inputStream) {
-        this.f4794in = inputStream;
+        this.in = inputStream;
     }
 
     private int decode(int i, int i2, int i3, int i4, int[] iArr) throws EOFException {
@@ -65,7 +63,7 @@ public class Base64InputStream extends InputStream {
 
     private int readIgnoreSpace() throws IOException {
         while (true) {
-            int i = this.f4794in.read();
+            int i = this.in.read();
             if (i != 9 && i != 32) {
                 return i;
             }
@@ -74,7 +72,7 @@ public class Base64InputStream extends InputStream {
 
     private int readIgnoreSpaceFirst() throws IOException {
         while (true) {
-            int i = this.f4794in.read();
+            int i = this.in.read();
             if (i != 9 && i != 10 && i != 13 && i != 32) {
                 return i;
             }
@@ -88,7 +86,7 @@ public class Base64InputStream extends InputStream {
 
     @Override // java.io.InputStream, java.io.Closeable, java.lang.AutoCloseable
     public void close() throws IOException {
-        this.f4794in.close();
+        this.in.close();
     }
 
     @Override // java.io.InputStream

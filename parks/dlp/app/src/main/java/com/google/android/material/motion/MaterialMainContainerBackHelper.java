@@ -17,13 +17,12 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
 import androidx.annotation.VisibleForTesting;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.R;
 import com.google.android.material.animation.AnimationUtils;
 import com.google.android.material.internal.ClippableRoundedCornerLayout;
 import com.google.android.material.internal.ViewUtils;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class MaterialMainContainerBackHelper extends MaterialBackAnimationHelper<View> {
     private Integer expandedCornerSize;
@@ -79,14 +78,14 @@ public class MaterialMainContainerBackHelper extends MaterialBackAnimationHelper
         float fInterpolateProgress = interpolateProgress(f);
         float width = this.view.getWidth();
         float height = this.view.getHeight();
-        if (width <= BitmapDescriptorFactory.HUE_RED || height <= BitmapDescriptorFactory.HUE_RED) {
+        if (width <= 0.0f || height <= 0.0f) {
             return;
         }
         float fLerp = AnimationUtils.lerp(1.0f, 0.9f, fInterpolateProgress);
-        float fLerp2 = AnimationUtils.lerp(BitmapDescriptorFactory.HUE_RED, Math.max(BitmapDescriptorFactory.HUE_RED, ((width - (0.9f * width)) / 2.0f) - this.minEdgeGap), fInterpolateProgress) * (z ? 1 : -1);
-        float fMin = Math.min(Math.max(BitmapDescriptorFactory.HUE_RED, ((height - (fLerp * height)) / 2.0f) - this.minEdgeGap), this.maxTranslationY);
+        float fLerp2 = AnimationUtils.lerp(0.0f, Math.max(0.0f, ((width - (0.9f * width)) / 2.0f) - this.minEdgeGap), fInterpolateProgress) * (z ? 1 : -1);
+        float fMin = Math.min(Math.max(0.0f, ((height - (fLerp * height)) / 2.0f) - this.minEdgeGap), this.maxTranslationY);
         float f4 = f2 - this.initialTouchY;
-        float fLerp3 = AnimationUtils.lerp(BitmapDescriptorFactory.HUE_RED, fMin, Math.abs(f4) / height) * Math.signum(f4);
+        float fLerp3 = AnimationUtils.lerp(0.0f, fMin, Math.abs(f4) / height) * Math.signum(f4);
         this.view.setScaleX(fLerp);
         this.view.setScaleY(fLerp);
         this.view.setTranslationX(fLerp2);
@@ -119,14 +118,14 @@ public class MaterialMainContainerBackHelper extends MaterialBackAnimationHelper
     }
 
     private void resetInitialValues() {
-        this.initialTouchY = BitmapDescriptorFactory.HUE_RED;
+        this.initialTouchY = 0.0f;
         this.initialHideToClipBounds = null;
         this.initialHideFromClipBounds = null;
     }
 
     private AnimatorSet createResetScaleAndTranslationAnimator(final View view) {
         AnimatorSet animatorSet = new AnimatorSet();
-        animatorSet.playTogether(ObjectAnimator.ofFloat(this.view, (Property<V, Float>) View.SCALE_X, 1.0f), ObjectAnimator.ofFloat(this.view, (Property<V, Float>) View.SCALE_Y, 1.0f), ObjectAnimator.ofFloat(this.view, (Property<V, Float>) View.TRANSLATION_X, BitmapDescriptorFactory.HUE_RED), ObjectAnimator.ofFloat(this.view, (Property<V, Float>) View.TRANSLATION_Y, BitmapDescriptorFactory.HUE_RED));
+        animatorSet.playTogether(ObjectAnimator.ofFloat(this.view, (Property<V, Float>) View.SCALE_X, 1.0f), ObjectAnimator.ofFloat(this.view, (Property<V, Float>) View.SCALE_Y, 1.0f), ObjectAnimator.ofFloat(this.view, (Property<V, Float>) View.TRANSLATION_X, 0.0f), ObjectAnimator.ofFloat(this.view, (Property<V, Float>) View.TRANSLATION_Y, 0.0f));
         animatorSet.addListener(new AnimatorListenerAdapter() { // from class: com.google.android.material.motion.MaterialMainContainerBackHelper.1
             @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
             public void onAnimationEnd(Animator animator) {

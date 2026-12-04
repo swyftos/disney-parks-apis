@@ -3,7 +3,7 @@ package org.bouncycastle.asn1;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class DLApplicationSpecific extends ASN1ApplicationSpecific {
     public DLApplicationSpecific(int i, ASN1Encodable aSN1Encodable) throws IOException {
         this(true, i, aSN1Encodable);
@@ -29,7 +29,7 @@ public class DLApplicationSpecific extends ASN1ApplicationSpecific {
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         for (int i = 0; i != aSN1EncodableVector.size(); i++) {
             try {
-                byteArrayOutputStream.write(((ASN1Object) aSN1EncodableVector.get(i)).getEncoded(ASN1Encoding.f4000DL));
+                byteArrayOutputStream.write(((ASN1Object) aSN1EncodableVector.get(i)).getEncoded(ASN1Encoding.DL));
             } catch (IOException e) {
                 throw new ASN1ParsingException("malformed object: " + e, e);
             }
@@ -38,7 +38,7 @@ public class DLApplicationSpecific extends ASN1ApplicationSpecific {
     }
 
     private static byte[] getEncoding(boolean z, ASN1Encodable aSN1Encodable) throws IOException {
-        byte[] encoded = aSN1Encodable.toASN1Primitive().getEncoded(ASN1Encoding.f4000DL);
+        byte[] encoded = aSN1Encodable.toASN1Primitive().getEncoded(ASN1Encoding.DL);
         if (z) {
             return encoded;
         }

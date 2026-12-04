@@ -6,10 +6,12 @@ import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
+import kotlin.NoWhenBranchMatchedException;
 import kotlin.collections.CollectionsKt;
 import kotlin.enums.EnumEntries;
 import kotlin.enums.EnumEntriesKt;
 import kotlin.jvm.functions.Function0;
+import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
@@ -26,7 +28,7 @@ import kotlin.reflect.jvm.internal.impl.types.TypeAttributes;
 import kotlin.reflect.jvm.internal.impl.types.UnwrappedType;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nIntersectionType.kt\nKotlin\n*S Kotlin\n*F\n+ 1 IntersectionType.kt\norg/jetbrains/kotlin/types/checker/TypeIntersector\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n+ 3 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,183:1\n1557#2:184\n1628#2,2:185\n1630#2:188\n1797#2,3:189\n1628#2,3:192\n1557#2:195\n1628#2,3:196\n2669#2,7:199\n1755#2,3:206\n1#3:187\n*S KotlinDebug\n*F\n+ 1 IntersectionType.kt\norg/jetbrains/kotlin/types/checker/TypeIntersector\n*L\n80#1:184\n80#1:185,2\n80#1:188\n87#1:189,3\n98#1:192,3\n104#1:195\n104#1:196,3\n104#1:199,7\n137#1:206,3\n*E\n"})
 public final class TypeIntersector {
 
@@ -36,17 +38,18 @@ public final class TypeIntersector {
     private TypeIntersector() {
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
     @NotNull
-    public final SimpleType intersectTypes$descriptors(@NotNull List<? extends SimpleType> types) {
-        Intrinsics.checkNotNullParameter(types, "types");
-        types.size();
+    public final SimpleType intersectTypes$descriptors(@NotNull List<? extends SimpleType> list) throws NoWhenBranchMatchedException {
+        Intrinsics.checkNotNullParameter(list, "types");
+        list.size();
         ArrayList<SimpleType> arrayList = new ArrayList();
-        for (SimpleType simpleType : types) {
+        for (SimpleType simpleType : list) {
             if (simpleType.getConstructor() instanceof IntersectionTypeConstructor) {
-                Collection<KotlinType> collectionMo5740getSupertypes = simpleType.getConstructor().mo5740getSupertypes();
-                Intrinsics.checkNotNullExpressionValue(collectionMo5740getSupertypes, "getSupertypes(...)");
-                ArrayList arrayList2 = new ArrayList(CollectionsKt.collectionSizeOrDefault(collectionMo5740getSupertypes, 10));
-                for (KotlinType kotlinType : collectionMo5740getSupertypes) {
+                Collection<KotlinType> collectionMo33getSupertypes = simpleType.getConstructor().mo33getSupertypes();
+                Intrinsics.checkNotNullExpressionValue(collectionMo33getSupertypes, "getSupertypes(...)");
+                ArrayList arrayList2 = new ArrayList(CollectionsKt.collectionSizeOrDefault(collectionMo33getSupertypes, 10));
+                for (KotlinType kotlinType : collectionMo33getSupertypes) {
                     Intrinsics.checkNotNull(kotlinType);
                     SimpleType simpleTypeUpperIfFlexible = FlexibleTypesKt.upperIfFlexible(kotlinType);
                     if (simpleType.isMarkedNullable()) {
@@ -74,8 +77,8 @@ public final class TypeIntersector {
             }
             linkedHashSet.add(simpleTypeMakeSimpleTypeDefinitelyNotNullOrNotNull$default);
         }
-        ArrayList arrayList3 = new ArrayList(CollectionsKt.collectionSizeOrDefault(types, 10));
-        Iterator<T> it2 = types.iterator();
+        ArrayList arrayList3 = new ArrayList(CollectionsKt.collectionSizeOrDefault(list, 10));
+        Iterator<T> it2 = list.iterator();
         while (it2.hasNext()) {
             arrayList3.add(((SimpleType) it2.next()).getAttributes());
         }
@@ -101,25 +104,24 @@ public final class TypeIntersector {
                 this.arg$0 = set;
             }
 
-            @Override // kotlin.jvm.functions.Function0
             public Object invoke() {
                 return TypeIntersector.intersectTypesWithoutIntersectionType$lambda$6(this.arg$0);
             }
         };
-        Collection<? extends SimpleType> collectionFilterTypes = filterTypes(set, new C7185x702eebb8(this));
+        Collection<? extends SimpleType> collectionFilterTypes = filterTypes(set, new TypeIntersector$intersectTypesWithoutIntersectionType$filteredEqualTypes$1(this));
         collectionFilterTypes.isEmpty();
         SimpleType simpleTypeFindIntersectionType = IntegerLiteralTypeConstructor.Companion.findIntersectionType(collectionFilterTypes);
         if (simpleTypeFindIntersectionType != null) {
             return simpleTypeFindIntersectionType;
         }
-        Collection collectionFilterTypes2 = filterTypes(collectionFilterTypes, new C7186xc97d8c34(NewKotlinTypeChecker.Companion.getDefault()));
+        Collection collectionFilterTypes2 = filterTypes(collectionFilterTypes, new TypeIntersector$intersectTypesWithoutIntersectionType$filteredSuperAndEqualTypes$1(NewKotlinTypeChecker.Companion.getDefault()));
         collectionFilterTypes2.isEmpty();
         return collectionFilterTypes2.size() < 2 ? (SimpleType) CollectionsKt.single(collectionFilterTypes2) : new IntersectionTypeConstructor(set).createType();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public static final String intersectTypesWithoutIntersectionType$lambda$6(Set set) {
-        return "This collections cannot be empty! input types: " + CollectionsKt.joinToString$default(set, null, null, null, 0, null, null, 63, null);
+        return "This collections cannot be empty! input types: " + CollectionsKt.joinToString$default(set, (CharSequence) null, (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, (Function1) null, 63, (Object) null);
     }
 
     private final Collection filterTypes(Collection collection, Function2 function2) {
@@ -176,9 +178,9 @@ public final class TypeIntersector {
             }
 
             @Override // kotlin.reflect.jvm.internal.impl.types.checker.TypeIntersector.ResultNullability
-            public ResultNullability combine(UnwrappedType nextType) {
-                Intrinsics.checkNotNullParameter(nextType, "nextType");
-                return getResultNullability(nextType);
+            public ResultNullability combine(UnwrappedType unwrappedType) {
+                Intrinsics.checkNotNullParameter(unwrappedType, "nextType");
+                return getResultNullability(unwrappedType);
             }
         }
 
@@ -198,9 +200,9 @@ public final class TypeIntersector {
             }
 
             @Override // kotlin.reflect.jvm.internal.impl.types.checker.TypeIntersector.ResultNullability
-            public ResultNullability combine(UnwrappedType nextType) {
-                Intrinsics.checkNotNullParameter(nextType, "nextType");
-                return getResultNullability(nextType);
+            public ResultNullability combine(UnwrappedType unwrappedType) {
+                Intrinsics.checkNotNullParameter(unwrappedType, "nextType");
+                return getResultNullability(unwrappedType);
             }
         }
 
@@ -210,17 +212,17 @@ public final class TypeIntersector {
             }
 
             @Override // kotlin.reflect.jvm.internal.impl.types.checker.TypeIntersector.ResultNullability
-            public ResultNullability combine(UnwrappedType nextType) {
-                Intrinsics.checkNotNullParameter(nextType, "nextType");
-                ResultNullability resultNullability = getResultNullability(nextType);
+            public ResultNullability combine(UnwrappedType unwrappedType) {
+                Intrinsics.checkNotNullParameter(unwrappedType, "nextType");
+                ResultNullability resultNullability = getResultNullability(unwrappedType);
                 return resultNullability == ResultNullability.ACCEPT_NULL ? this : resultNullability;
             }
         }
 
         static final class NOT_NULL extends ResultNullability {
             @Override // kotlin.reflect.jvm.internal.impl.types.checker.TypeIntersector.ResultNullability
-            public NOT_NULL combine(UnwrappedType nextType) {
-                Intrinsics.checkNotNullParameter(nextType, "nextType");
+            public NOT_NULL combine(UnwrappedType unwrappedType) {
+                Intrinsics.checkNotNullParameter(unwrappedType, "nextType");
                 return this;
             }
 

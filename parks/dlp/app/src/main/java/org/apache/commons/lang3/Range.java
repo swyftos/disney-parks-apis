@@ -1,11 +1,10 @@
 package org.apache.commons.lang3;
 
-import ch.qos.logback.classic.pattern.CallerDataConverter;
 import java.io.Serializable;
 import java.util.Comparator;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class Range<T> implements Serializable {
     private static final long serialVersionUID = 1;
     private final Comparator comparator;
@@ -26,7 +25,7 @@ public class Range<T> implements Serializable {
     /* JADX WARN: Incorrect types in method signature: <T::Ljava/lang/Comparable<-TT;>;>(TT;TT;)Lorg/apache/commons/lang3/Range<TT;>; */
     @Deprecated
     public static Range between(Comparable comparable, Comparable comparable2) {
-        return m1951of(comparable, comparable2, null);
+        return of(comparable, comparable2, null);
     }
 
     @Deprecated
@@ -35,24 +34,20 @@ public class Range<T> implements Serializable {
     }
 
     /* JADX WARN: Incorrect types in method signature: <T::Ljava/lang/Comparable<-TT;>;>(TT;)Lorg/apache/commons/lang3/Range<TT;>; */
-    /* JADX INFO: renamed from: is */
-    public static Range m1948is(Comparable comparable) {
-        return m1951of(comparable, comparable, null);
+    public static Range is(Comparable comparable) {
+        return of(comparable, comparable, null);
     }
 
-    /* JADX INFO: renamed from: is */
-    public static <T> Range<T> m1949is(T t, Comparator<T> comparator) {
-        return m1951of(t, t, comparator);
+    public static <T> Range<T> is(T t, Comparator<T> comparator) {
+        return of(t, t, comparator);
     }
 
     /* JADX WARN: Incorrect types in method signature: <T::Ljava/lang/Comparable<-TT;>;>(TT;TT;)Lorg/apache/commons/lang3/Range<TT;>; */
-    /* JADX INFO: renamed from: of */
-    public static Range m1950of(Comparable comparable, Comparable comparable2) {
-        return m1951of(comparable, comparable2, null);
+    public static Range of(Comparable comparable, Comparable comparable2) {
+        return of(comparable, comparable2, null);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <T> Range<T> m1951of(T t, T t2, Comparator<T> comparator) {
+    public static <T> Range<T> of(T t, T t2, Comparator<T> comparator) {
         return new Range<>(t, t2, comparator);
     }
 
@@ -140,7 +135,7 @@ public class Range<T> implements Serializable {
         if (equals(range)) {
             return this;
         }
-        return m1951of(getComparator().compare(this.minimum, range.minimum) < 0 ? range.minimum : this.minimum, getComparator().compare(this.maximum, range.maximum) < 0 ? this.maximum : range.maximum, getComparator());
+        return of(getComparator().compare(this.minimum, range.minimum) < 0 ? range.minimum : this.minimum, getComparator().compare(this.maximum, range.maximum) < 0 ? this.maximum : range.maximum, getComparator());
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -193,7 +188,7 @@ public class Range<T> implements Serializable {
 
     public String toString() {
         if (this.toString == null) {
-            this.toString = "[" + this.minimum + CallerDataConverter.DEFAULT_RANGE_DELIMITER + this.maximum + "]";
+            this.toString = "[" + this.minimum + ".." + this.maximum + "]";
         }
         return this.toString;
     }

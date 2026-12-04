@@ -3,7 +3,7 @@ package com.microsoft.appcenter.channel;
 import androidx.annotation.NonNull;
 import com.microsoft.appcenter.ingestion.models.Log;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class AbstractChannelListener implements Channel.Listener {
     @Override // com.microsoft.appcenter.channel.Channel.Listener
     public void onClear(@NonNull String str) {

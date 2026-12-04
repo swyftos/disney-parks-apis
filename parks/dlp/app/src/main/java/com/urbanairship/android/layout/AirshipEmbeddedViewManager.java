@@ -18,8 +18,8 @@ import kotlinx.coroutines.flow.Flow;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000`\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bg\u0018\u00002\u00020\u0001J\"\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0017JJ\u0010\u0002\u001a\u00020\u00032\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\u000b2\b\b\u0002\u0010\u0006\u001a\u00020\u00072\b\b\u0002\u0010\b\u001a\u00020\t2\u000e\u0010\r\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u000f0\u000e2\f\u0010\u0010\u001a\b\u0012\u0004\u0012\u00020\u00050\u000eH'J\u0014\u0010\u0011\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00140\u00130\u0012H&J\u0018\u0010\u0015\u001a\u00020\u00032\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\u000bH'J\u0010\u0010\u0016\u001a\u00020\u00032\u0006\u0010\n\u001a\u00020\u000bH&J<\u0010\u0017\u001a\b\u0012\u0004\u0012\u00020\u00180\u00122\u0006\u0010\n\u001a\u00020\u000b2\u001c\b\u0002\u0010\u0019\u001a\u0016\u0012\u0004\u0012\u00020\u001b\u0018\u00010\u001aj\n\u0012\u0004\u0012\u00020\u001b\u0018\u0001`\u001c2\u0006\u0010\u001d\u001a\u00020\u001eH'¨\u0006\u001fÀ\u0006\u0003"}, m1836d2 = {"Lcom/urbanairship/android/layout/AirshipEmbeddedViewManager;", "", "addPending", "", "args", "Lcom/urbanairship/android/layout/display/DisplayArgs;", Constants.FirelogAnalytics.PARAM_PRIORITY, "", "extras", "Lcom/urbanairship/json/JsonMap;", "embeddedViewId", "", "viewInstanceId", "layoutInfoProvider", "Lkotlin/Function0;", "Lcom/urbanairship/android/layout/info/LayoutInfo;", "displayArgsProvider", "allPending", "Lkotlinx/coroutines/flow/Flow;", "", "Lcom/urbanairship/android/layout/EmbeddedDisplayRequest;", "dismiss", "dismissAll", "displayRequests", "Lcom/urbanairship/android/layout/EmbeddedDisplayRequestResult;", "comparator", "Ljava/util/Comparator;", "Lcom/urbanairship/embedded/AirshipEmbeddedInfo;", "Lkotlin/Comparator;", "scope", "Lkotlinx/coroutines/CoroutineScope;", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
+@Metadata(d1 = {"\u0000`\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bg\u0018\u00002\u00020\u0001J\"\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tH\u0017JJ\u0010\u0002\u001a\u00020\u00032\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\u000b2\b\b\u0002\u0010\u0006\u001a\u00020\u00072\b\b\u0002\u0010\b\u001a\u00020\t2\u000e\u0010\r\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u000f0\u000e2\f\u0010\u0010\u001a\b\u0012\u0004\u0012\u00020\u00050\u000eH'J\u0014\u0010\u0011\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00140\u00130\u0012H&J\u0018\u0010\u0015\u001a\u00020\u00032\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\u000bH'J\u0010\u0010\u0016\u001a\u00020\u00032\u0006\u0010\n\u001a\u00020\u000bH&J<\u0010\u0017\u001a\b\u0012\u0004\u0012\u00020\u00180\u00122\u0006\u0010\n\u001a\u00020\u000b2\u001c\b\u0002\u0010\u0019\u001a\u0016\u0012\u0004\u0012\u00020\u001b\u0018\u00010\u001aj\n\u0012\u0004\u0012\u00020\u001b\u0018\u0001`\u001c2\u0006\u0010\u001d\u001a\u00020\u001eH'¨\u0006\u001fÀ\u0006\u0003"}, d2 = {"Lcom/urbanairship/android/layout/AirshipEmbeddedViewManager;", "", "addPending", "", "args", "Lcom/urbanairship/android/layout/display/DisplayArgs;", Constants.FirelogAnalytics.PARAM_PRIORITY, "", "extras", "Lcom/urbanairship/json/JsonMap;", "embeddedViewId", "", "viewInstanceId", "layoutInfoProvider", "Lkotlin/Function0;", "Lcom/urbanairship/android/layout/info/LayoutInfo;", "displayArgsProvider", "allPending", "Lkotlinx/coroutines/flow/Flow;", "", "Lcom/urbanairship/android/layout/EmbeddedDisplayRequest;", "dismiss", "dismissAll", "displayRequests", "Lcom/urbanairship/android/layout/EmbeddedDisplayRequestResult;", "comparator", "Ljava/util/Comparator;", "Lcom/urbanairship/embedded/AirshipEmbeddedInfo;", "Lkotlin/Comparator;", "scope", "Lkotlinx/coroutines/CoroutineScope;", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public interface AirshipEmbeddedViewManager {
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
@@ -37,18 +37,18 @@ public interface AirshipEmbeddedViewManager {
     @NotNull
     Flow<EmbeddedDisplayRequestResult> displayRequests(@NotNull String embeddedViewId, @Nullable Comparator<AirshipEmbeddedInfo> comparator, @NotNull CoroutineScope scope);
 
-    @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
     public static final class DefaultImpls {
         @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
         @Deprecated
-        public static void addPending(@NotNull AirshipEmbeddedViewManager airshipEmbeddedViewManager, @NotNull DisplayArgs args, int i, @NotNull JsonMap extras) {
-            Intrinsics.checkNotNullParameter(args, "args");
-            Intrinsics.checkNotNullParameter(extras, "extras");
-            AirshipEmbeddedViewManager.super.addPending(args, i, extras);
+        public static void addPending(@NotNull AirshipEmbeddedViewManager airshipEmbeddedViewManager, @NotNull DisplayArgs displayArgs, int i, @NotNull JsonMap jsonMap) {
+            Intrinsics.checkNotNullParameter(displayArgs, "args");
+            Intrinsics.checkNotNullParameter(jsonMap, "extras");
+            AirshipEmbeddedViewManager.super.addPending(displayArgs, i, jsonMap);
         }
     }
 
-    static /* synthetic */ void addPending$default(AirshipEmbeddedViewManager airshipEmbeddedViewManager, String str, String str2, int i, JsonMap EMPTY_MAP, Function0 function0, Function0 function1, int i2, Object obj) {
+    static /* synthetic */ void addPending$default(AirshipEmbeddedViewManager airshipEmbeddedViewManager, String str, String str2, int i, JsonMap jsonMap, Function0 function0, Function0 function1, int i2, Object obj) {
         if (obj != null) {
             throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: addPending");
         }
@@ -57,10 +57,10 @@ public interface AirshipEmbeddedViewManager {
         }
         int i3 = i;
         if ((i2 & 8) != 0) {
-            EMPTY_MAP = JsonMap.EMPTY_MAP;
-            Intrinsics.checkNotNullExpressionValue(EMPTY_MAP, "EMPTY_MAP");
+            jsonMap = JsonMap.EMPTY_MAP;
+            Intrinsics.checkNotNullExpressionValue(jsonMap, "EMPTY_MAP");
         }
-        airshipEmbeddedViewManager.addPending(str, str2, i3, EMPTY_MAP, function0, function1);
+        airshipEmbeddedViewManager.addPending(str, str2, i3, jsonMap, function0, function1);
     }
 
     static /* synthetic */ void addPending$default(AirshipEmbeddedViewManager airshipEmbeddedViewManager, DisplayArgs displayArgs, int i, JsonMap jsonMap, int i2, Object obj) {
@@ -83,7 +83,6 @@ public interface AirshipEmbeddedViewManager {
         EmbeddedPresentation embeddedPresentation = presentation instanceof EmbeddedPresentation ? (EmbeddedPresentation) presentation : null;
         if (embeddedPresentation == null || (embeddedId = embeddedPresentation.getEmbeddedId()) == null) {
             UALog.e$default(null, new Function0() { // from class: com.urbanairship.android.layout.AirshipEmbeddedViewManager$addPending$embeddedViewId$1$1
-                @Override // kotlin.jvm.functions.Function0
                 public final String invoke() {
                     return "Failed to add pending embedded view. Required embedded view ID is null!";
                 }
@@ -97,8 +96,8 @@ public interface AirshipEmbeddedViewManager {
                 super(0);
             }
 
-            @Override // kotlin.jvm.functions.Function0
-            public final LayoutInfo invoke() {
+            /* JADX INFO: renamed from: invoke, reason: merged with bridge method [inline-methods] */
+            public final LayoutInfo m568invoke() {
                 return payload;
             }
         }, new Function0() { // from class: com.urbanairship.android.layout.AirshipEmbeddedViewManager.addPending.2
@@ -106,8 +105,8 @@ public interface AirshipEmbeddedViewManager {
                 super(0);
             }
 
-            @Override // kotlin.jvm.functions.Function0
-            public final DisplayArgs invoke() {
+            /* JADX INFO: renamed from: invoke, reason: merged with bridge method [inline-methods] */
+            public final DisplayArgs m569invoke() {
                 return args;
             }
         });

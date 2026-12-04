@@ -4,7 +4,7 @@ import android.os.Build;
 import com.airbnb.lottie.utils.Logger;
 import java.util.HashSet;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class LottieFeatureFlags {
     private final HashSet enabledFlags = new HashSet();
 

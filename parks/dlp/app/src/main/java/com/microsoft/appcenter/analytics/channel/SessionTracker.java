@@ -14,7 +14,7 @@ import com.microsoft.appcenter.utils.context.SessionContext;
 import java.util.Date;
 import java.util.UUID;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class SessionTracker extends AbstractChannelListener {
     private final Channel mChannel;
     private final String mGroupName;

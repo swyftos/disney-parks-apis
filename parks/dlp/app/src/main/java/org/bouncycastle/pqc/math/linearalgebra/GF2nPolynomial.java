@@ -1,6 +1,6 @@
 package org.bouncycastle.pqc.math.linearalgebra;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class GF2nPolynomial {
     private GF2nElement[] coeff;
     private int size;
@@ -89,8 +89,7 @@ public class GF2nPolynomial {
         }
     }
 
-    /* JADX INFO: renamed from: at */
-    public final GF2nElement m2113at(int i) {
+    public final GF2nElement at(int i) {
         return this.coeff[i];
     }
 

@@ -10,7 +10,6 @@ import android.os.AsyncTask;
 import android.text.TextUtils;
 import android.util.Log;
 import android.util.Xml;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
@@ -25,7 +24,7 @@ import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
 import org.xmlpull.v1.XmlSerializer;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class ActivityChooserModel extends DataSetObservable {
     static final String LOG_TAG = "ActivityChooserModel";
     private OnChooseActivityListener mActivityChoserModelPolicy;
@@ -365,7 +364,7 @@ class ActivityChooserModel extends DataSetObservable {
             int size = list.size();
             for (int i = 0; i < size; i++) {
                 ActivityResolveInfo activityResolveInfo = (ActivityResolveInfo) list.get(i);
-                activityResolveInfo.weight = BitmapDescriptorFactory.HUE_RED;
+                activityResolveInfo.weight = 0.0f;
                 ActivityInfo activityInfo = activityResolveInfo.resolveInfo.activityInfo;
                 map.put(new ComponentName(activityInfo.packageName, activityInfo.name), activityResolveInfo);
             }
@@ -425,16 +424,16 @@ class ActivityChooserModel extends DataSetObservable {
                     if (fileInputStreamOpenFileInput == null) {
                     }
                 }
-            } catch (Throwable th) {
-                if (fileInputStreamOpenFileInput != null) {
-                    try {
-                        fileInputStreamOpenFileInput.close();
-                    } catch (IOException unused2) {
-                    }
-                }
-                throw th;
+            } catch (FileNotFoundException unused2) {
             }
-        } catch (FileNotFoundException unused3) {
+        } catch (Throwable th) {
+            if (fileInputStreamOpenFileInput != null) {
+                try {
+                    fileInputStreamOpenFileInput.close();
+                } catch (IOException unused3) {
+                }
+            }
+            throw th;
         }
     }
 
@@ -442,7 +441,7 @@ class ActivityChooserModel extends DataSetObservable {
         PersistHistoryAsyncTask() {
         }
 
-        /* JADX WARN: Code duplicated, block: B:44:0x0076 A[DONT_GENERATE, EXC_TOP_SPLITTER, SYNTHETIC] */
+        /* JADX WARN: Code duplicated, block: B:44:0x0077 A[DONT_GENERATE, EXC_TOP_SPLITTER, SYNTHETIC] */
         @Override // android.os.AsyncTask
         public Void doInBackground(Object... objArr) {
             List list = (List) objArr[0];

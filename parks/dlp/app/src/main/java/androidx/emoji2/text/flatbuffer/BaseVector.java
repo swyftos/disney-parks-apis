@@ -2,11 +2,9 @@ package androidx.emoji2.text.flatbuffer;
 
 import java.nio.ByteBuffer;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class BaseVector {
-
-    /* JADX INFO: renamed from: bb */
-    protected ByteBuffer f91bb;
+    protected ByteBuffer bb;
     private int element_size;
     private int length;
     private int vector;
@@ -20,7 +18,7 @@ public class BaseVector {
     }
 
     protected void __reset(int i, int i2, ByteBuffer byteBuffer) {
-        this.f91bb = byteBuffer;
+        this.bb = byteBuffer;
         if (byteBuffer != null) {
             this.vector = i;
             this.length = byteBuffer.getInt(i - 4);

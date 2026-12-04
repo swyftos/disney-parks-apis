@@ -2,7 +2,7 @@ package ch.qos.logback.core.android;
 
 import java.lang.reflect.Method;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class SystemPropertiesProxy {
     private static final SystemPropertiesProxy SINGLETON = new SystemPropertiesProxy(null);
     private Class SystemProperties;

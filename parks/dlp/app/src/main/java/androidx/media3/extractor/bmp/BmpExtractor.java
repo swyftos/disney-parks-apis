@@ -9,7 +9,7 @@ import androidx.media3.extractor.PositionHolder;
 import androidx.media3.extractor.SingleSampleExtractor;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class BmpExtractor implements Extractor {
     private final SingleSampleExtractor imageExtractor = new SingleSampleExtractor(16973, 2, MimeTypes.IMAGE_BMP);

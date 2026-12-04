@@ -16,7 +16,7 @@ import com.urbanairship.android.layout.shape.Shape;
 import com.urbanairship.android.layout.util.LayoutUtils;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ShapeButton extends AppCompatButton implements Checkable, Clippable {
     private static final int[] CHECKED_STATE_SET = {R.attr.state_checked};
     private OnCheckedChangeListener checkedChangeListener;
@@ -38,6 +38,7 @@ public class ShapeButton extends AppCompatButton implements Checkable, Clippable
         this(context, list, list2, icon, icon2, null, null, null);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public ShapeButton(@NonNull Context context, @NonNull List<Shape> list, @NonNull List<Shape> list2, @Nullable Image.Icon icon, @Nullable Image.Icon icon2, @Nullable String str, @Nullable TextAppearance textAppearance, @Nullable TextAppearance textAppearance2) {
         super(context);
         this.isChecked = false;
@@ -54,6 +55,7 @@ public class ShapeButton extends AppCompatButton implements Checkable, Clippable
         setGravity(17);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // android.widget.Checkable
     public void setChecked(boolean z) {
         if (z != this.isChecked) {
@@ -76,31 +78,33 @@ public class ShapeButton extends AppCompatButton implements Checkable, Clippable
         setChecked(!this.isChecked);
     }
 
-    @Override // android.widget.TextView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public int[] onCreateDrawableState(int i) {
-        int[] iArrOnCreateDrawableState = super.onCreateDrawableState(i + 1);
+        int[] iArrOnCreateDrawableState = super/*android.view.View*/.onCreateDrawableState(i + 1);
         if (isChecked()) {
             View.mergeDrawableStates(iArrOnCreateDrawableState, CHECKED_STATE_SET);
         }
         return iArrOnCreateDrawableState;
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public boolean performClick() {
         toggle();
-        boolean zPerformClick = super.performClick();
+        boolean zPerformClick = super/*android.view.View*/.performClick();
         if (!zPerformClick) {
             playSoundEffect(0);
         }
         return zPerformClick;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // com.urbanairship.android.layout.widget.Clippable
     @MainThread
     public void setClipPathBorderRadius(@Dimension float f) {
         this.clippableViewDelegate.setClipPathBorderRadius(this, f);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // com.urbanairship.android.layout.widget.Clippable
     @MainThread
     public void setClipPathBorderRadius(float[] fArr) {
@@ -111,6 +115,7 @@ public class ShapeButton extends AppCompatButton implements Checkable, Clippable
         this.checkedChangeListener = onCheckedChangeListener;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void updateText() {
         if (this.text == null || this.checkedTextAppearance == null || this.uncheckedTextAppearance == null) {
             return;

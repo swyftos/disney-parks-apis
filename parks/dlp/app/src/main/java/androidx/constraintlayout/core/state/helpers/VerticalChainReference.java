@@ -5,7 +5,7 @@ import androidx.constraintlayout.core.state.HelperReference;
 import androidx.constraintlayout.core.state.State;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class VerticalChainReference extends ChainReference {
     public VerticalChainReference(State state) {
         super(state, State.Helper.VERTICAL_CHAIN);
@@ -62,7 +62,7 @@ public class VerticalChainReference extends ChainReference {
         if (f != 0.5f) {
             constraintReference2.verticalBias(f);
         }
-        int i = C03771.$SwitchMap$androidx$constraintlayout$core$state$State$Chain[this.mStyle.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$androidx$constraintlayout$core$state$State$Chain[this.mStyle.ordinal()];
         if (i == 1) {
             constraintReference2.setVerticalChainStyle(0);
         } else if (i == 2) {
@@ -75,8 +75,8 @@ public class VerticalChainReference extends ChainReference {
         }
     }
 
-    /* JADX INFO: renamed from: androidx.constraintlayout.core.state.helpers.VerticalChainReference$1 */
-    static /* synthetic */ class C03771 {
+    /* JADX INFO: renamed from: androidx.constraintlayout.core.state.helpers.VerticalChainReference$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$androidx$constraintlayout$core$state$State$Chain;
 
         static {

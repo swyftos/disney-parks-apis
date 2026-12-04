@@ -34,7 +34,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "GoogleSignInOptionsCreator")
 @Deprecated
 public class GoogleSignInOptions extends AbstractSafeParcelable implements Api.ApiOptions.Optional, ReflectedParcelable {
@@ -54,7 +54,7 @@ public class GoogleSignInOptions extends AbstractSafeParcelable implements Api.A
 
     @NonNull
     @VisibleForTesting
-    public static final Scope zab = new Scope("email");
+    public static final Scope zab = new Scope(Scopes.EMAIL);
 
     @NonNull
     @VisibleForTesting

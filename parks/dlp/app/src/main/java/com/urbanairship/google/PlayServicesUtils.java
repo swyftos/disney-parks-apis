@@ -8,7 +8,7 @@ import androidx.annotation.NonNull;
 import com.google.android.gms.common.GooglePlayServicesUtil;
 import com.urbanairship.UALog;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class PlayServicesUtils {
     public static final int MISSING_PLAY_SERVICE_DEPENDENCY = -1;
     private static Boolean isFusedLocationDependencyAvailable;
@@ -24,18 +24,18 @@ public class PlayServicesUtils {
                     return;
                 }
                 if (GooglePlayServicesUtilWrapper.isUserRecoverableError(iIsGooglePlayServicesAvailable)) {
-                    UALog.m1741d("Launching Play Services Activity to resolve error.", new Object[0]);
+                    UALog.d("Launching Play Services Activity to resolve error.", new Object[0]);
                     try {
                         context.startActivity(new Intent(context, (Class<?>) PlayServicesErrorActivity.class));
                         return;
                     } catch (ActivityNotFoundException e) {
-                        UALog.m1745e(e);
+                        UALog.e(e);
                         return;
                     }
                 }
-                UALog.m1748i("Error %s is not user recoverable.", Integer.valueOf(iIsGooglePlayServicesAvailable));
+                UALog.i("Error %s is not user recoverable.", new Object[]{Integer.valueOf(iIsGooglePlayServicesAvailable)});
             } catch (IllegalStateException e2) {
-                UALog.m1746e(e2, "Google Play services developer error.", new Object[0]);
+                UALog.e(e2, "Google Play services developer error.", new Object[0]);
             }
         }
     }

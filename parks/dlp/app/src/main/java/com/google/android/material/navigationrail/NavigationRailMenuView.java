@@ -6,11 +6,10 @@ import android.widget.FrameLayout;
 import androidx.annotation.NonNull;
 import androidx.annotation.Px;
 import androidx.annotation.RestrictTo;
-import ch.qos.logback.core.net.SyslogConstants;
 import com.google.android.material.navigation.NavigationBarItemView;
 import com.google.android.material.navigation.NavigationBarMenuView;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class NavigationRailMenuView extends NavigationBarMenuView {
     private int itemMinimumHeight;
@@ -133,6 +132,6 @@ public class NavigationRailMenuView extends NavigationBarMenuView {
     }
 
     boolean isTopGravity() {
-        return (this.layoutParams.gravity & SyslogConstants.LOG_ALERT) == 48;
+        return (this.layoutParams.gravity & 112) == 48;
     }
 }

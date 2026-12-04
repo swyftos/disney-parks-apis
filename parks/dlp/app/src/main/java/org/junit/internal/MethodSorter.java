@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.Comparator;
 import org.junit.FixMethodOrder;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class MethodSorter {
     public static final Comparator<Method> DEFAULT = new Comparator() { // from class: org.junit.internal.MethodSorter.1
         @Override // java.util.Comparator
@@ -27,7 +27,7 @@ public class MethodSorter {
     };
 
     public static Method[] getDeclaredMethods(Class<?> cls) {
-        Comparator sorter = getSorter((FixMethodOrder) cls.getAnnotation(FixMethodOrder.class));
+        Comparator sorter = getSorter(cls.getAnnotation(FixMethodOrder.class));
         Method[] declaredMethods = cls.getDeclaredMethods();
         if (sorter != null) {
             Arrays.sort(declaredMethods, sorter);

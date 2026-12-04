@@ -5,7 +5,7 @@ import androidx.core.util.Pools;
 import com.facebook.infer.annotation.Nullsafe;
 import java.nio.ByteBuffer;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class DecodeBufferHelper implements Pools.Pool<ByteBuffer> {
     public static final DecodeBufferHelper INSTANCE = new DecodeBufferHelper();
@@ -18,7 +18,6 @@ public class DecodeBufferHelper implements Pools.Pool<ByteBuffer> {
         }
     };
 
-    @Override // androidx.core.util.Pools.Pool
     public boolean release(ByteBuffer byteBuffer) {
         return true;
     }
@@ -31,7 +30,6 @@ public class DecodeBufferHelper implements Pools.Pool<ByteBuffer> {
         sRecommendedDecodeBufferSize = i;
     }
 
-    @Override // androidx.core.util.Pools.Pool
     @Nullable
     public ByteBuffer acquire() {
         return (ByteBuffer) sBuffer.get();

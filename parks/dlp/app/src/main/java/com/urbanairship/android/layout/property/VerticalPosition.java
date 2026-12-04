@@ -1,14 +1,13 @@
 package com.urbanairship.android.layout.property;
 
 import androidx.annotation.NonNull;
-import com.facebook.react.uimanager.ViewProps;
 import com.urbanairship.json.JsonException;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public enum VerticalPosition {
-    TOP(ViewProps.TOP, 48),
-    BOTTOM(ViewProps.BOTTOM, 80),
+    TOP("top", 48),
+    BOTTOM("bottom", 80),
     CENTER("center", 16);
 
     private final int gravity;
@@ -19,6 +18,7 @@ public enum VerticalPosition {
         this.gravity = i;
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.urbanairship.json.JsonException */
     @NonNull
     public static VerticalPosition from(@NonNull String str) throws JsonException {
         for (VerticalPosition verticalPosition : values()) {

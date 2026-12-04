@@ -6,6 +6,7 @@ import androidx.annotation.NonNull;
 import androidx.work.ListenableWorker;
 import androidx.work.Worker;
 import androidx.work.WorkerParameters;
+import com.tagcommander.lib.p000serverside.schemas.TCEventPropertiesNames;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -14,13 +15,12 @@ import java.io.InputStream;
 import java.net.MalformedURLException;
 import java.net.URL;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class MapTileWorker extends Worker {
     public MapTileWorker(@NonNull Context context, @NonNull WorkerParameters workerParameters) {
         super(context, workerParameters);
     }
 
-    @Override // androidx.work.Worker
     public ListenableWorker.Result doWork() throws Throwable {
         String string = getInputData().getString("filename");
         try {
@@ -31,7 +31,7 @@ public class MapTileWorker extends Worker {
                 }
             }
             try {
-                byte[] bArrFetchTile = fetchTile(new URL(getInputData().getString("url")));
+                byte[] bArrFetchTile = fetchTile(new URL(getInputData().getString(TCEventPropertiesNames.TCE_URL)));
                 if (bArrFetchTile != null) {
                     if (!writeTileImage(bArrFetchTile, string)) {
                         return ListenableWorker.Result.failure();
@@ -93,25 +93,25 @@ public class MapTileWorker extends Worker {
                         } catch (Exception unused4) {
                         }
                         return byteArray;
-                    } catch (Throwable th2) {
-                        th = th2;
-                    }
-                } catch (IOException | OutOfMemoryError e) {
-                    e = e;
-                    e.printStackTrace();
-                    if (inputStreamOpenStream != null) {
-                        try {
-                            inputStreamOpenStream.close();
-                        } catch (Exception unused5) {
+                    } catch (IOException | OutOfMemoryError e) {
+                        e = e;
+                        e.printStackTrace();
+                        if (inputStreamOpenStream != null) {
+                            try {
+                                inputStreamOpenStream.close();
+                            } catch (Exception unused5) {
+                            }
                         }
-                    }
-                    if (byteArrayOutputStream != null) {
-                        try {
-                            byteArrayOutputStream.close();
-                        } catch (Exception unused6) {
+                        if (byteArrayOutputStream != null) {
+                            try {
+                                byteArrayOutputStream.close();
+                            } catch (Exception unused6) {
+                            }
                         }
+                        return null;
                     }
-                    return null;
+                } catch (Throwable th2) {
+                    th = th2;
                 }
             } catch (IOException | OutOfMemoryError e2) {
                 e = e2;
@@ -171,11 +171,11 @@ public class MapTileWorker extends Worker {
                     }
                     throw th;
                 }
-            } catch (IOException | OutOfMemoryError e2) {
-                e = e2;
+            } catch (Throwable th2) {
+                th = th2;
             }
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (IOException | OutOfMemoryError e2) {
+            e = e2;
         }
     }
 }

@@ -26,7 +26,6 @@ import androidx.constraintlayout.widget.ConstraintSet;
 import androidx.constraintlayout.widget.R;
 import androidx.constraintlayout.widget.StateSet;
 import com.appdynamics.eumagent.runtime.InstrumentationCallbacks;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.io.IOException;
 import java.io.PrintStream;
 import java.util.ArrayList;
@@ -37,7 +36,7 @@ import java.util.Map;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class MotionScene {
     public static final int LAYOUT_CALL_MEASURE = 2;
     public static final int LAYOUT_HONOR_REQUEST = 1;
@@ -66,7 +65,7 @@ public class MotionScene {
     private boolean mMotionOutsideRegion = false;
 
     public float getPathPercent(View view, int i) {
-        return BitmapDescriptorFactory.HUE_RED;
+        return 0.0f;
     }
 
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
@@ -257,7 +256,7 @@ public class MotionScene {
         if (i != -1) {
             List<Transition> transitionsWithState = getTransitionsWithState(i);
             RectF rectF = new RectF();
-            float f3 = BitmapDescriptorFactory.HUE_RED;
+            float f3 = 0.0f;
             Transition transition = null;
             for (Transition transition2 : transitionsWithState) {
                 if (!transition2.mDisable && transition2.mTouchResponse != null) {
@@ -342,7 +341,7 @@ public class MotionScene {
                         motionLayout.setState(MotionLayout.TransitionState.SETUP);
                         motionLayout.setState(MotionLayout.TransitionState.MOVING);
                     } else {
-                        motionLayout.setProgress(BitmapDescriptorFactory.HUE_RED);
+                        motionLayout.setProgress(0.0f);
                         motionLayout.evaluate(true);
                         motionLayout.setState(MotionLayout.TransitionState.SETUP);
                         motionLayout.setState(MotionLayout.TransitionState.MOVING);
@@ -641,7 +640,7 @@ public class MotionScene {
                     Log.e(TypedValues.MotionScene.NAME, " (*)  could not find id " + this.mTargetId);
                     return;
                 }
-                InstrumentationCallbacks.setOnClickListenerCalled(viewFindViewById, null);
+                InstrumentationCallbacks.setOnClickListenerCalled(viewFindViewById, (View.OnClickListener) null);
             }
 
             boolean isTransitionViable(Transition transition, MotionLayout motionLayout) {
@@ -700,7 +699,7 @@ public class MotionScene {
                                     return;
                                 }
                                 motionLayout.setTransition(this.mTransition);
-                                motionLayout.setProgress(BitmapDescriptorFactory.HUE_RED);
+                                motionLayout.setProgress(0.0f);
                                 return;
                             }
                         }
@@ -729,7 +728,7 @@ public class MotionScene {
             this.mDefaultInterpolatorString = null;
             this.mDefaultInterpolatorID = -1;
             this.mDuration = 400;
-            this.mStagger = BitmapDescriptorFactory.HUE_RED;
+            this.mStagger = 0.0f;
             this.mKeyFramesList = new ArrayList();
             this.mTouchResponse = null;
             this.mOnClicks = new ArrayList();
@@ -761,7 +760,7 @@ public class MotionScene {
             this.mDefaultInterpolatorString = null;
             this.mDefaultInterpolatorID = -1;
             this.mDuration = 400;
-            this.mStagger = BitmapDescriptorFactory.HUE_RED;
+            this.mStagger = 0.0f;
             this.mKeyFramesList = new ArrayList();
             this.mTouchResponse = null;
             this.mOnClicks = new ArrayList();
@@ -778,7 +777,7 @@ public class MotionScene {
             this.mLayoutDuringTransition = motionScene.mLayoutDuringTransition;
         }
 
-        Transition(MotionScene motionScene, Context context, XmlPullParser xmlPullParser) throws XmlPullParserException, IOException {
+        Transition(MotionScene motionScene, Context context, XmlPullParser xmlPullParser) {
             this.mId = -1;
             this.mIsAbstract = false;
             this.mConstraintSetEnd = -1;
@@ -787,7 +786,7 @@ public class MotionScene {
             this.mDefaultInterpolatorString = null;
             this.mDefaultInterpolatorID = -1;
             this.mDuration = 400;
-            this.mStagger = BitmapDescriptorFactory.HUE_RED;
+            this.mStagger = 0.0f;
             this.mKeyFramesList = new ArrayList();
             this.mTouchResponse = null;
             this.mOnClicks = new ArrayList();
@@ -808,13 +807,13 @@ public class MotionScene {
             this.mDefaultInterpolatorID = i2;
         }
 
-        private void fillFromAttributeList(MotionScene motionScene, Context context, AttributeSet attributeSet) throws XmlPullParserException, IOException {
+        private void fillFromAttributeList(MotionScene motionScene, Context context, AttributeSet attributeSet) {
             TypedArray typedArrayObtainStyledAttributes = context.obtainStyledAttributes(attributeSet, R.styleable.Transition);
             fill(motionScene, context, typedArrayObtainStyledAttributes);
             typedArrayObtainStyledAttributes.recycle();
         }
 
-        private void fill(MotionScene motionScene, Context context, TypedArray typedArray) throws XmlPullParserException, IOException {
+        private void fill(MotionScene motionScene, Context context, TypedArray typedArray) {
             int indexCount = typedArray.getIndexCount();
             for (int i = 0; i < indexCount; i++) {
                 int index = typedArray.getIndex(i);
@@ -1352,7 +1351,10 @@ public class MotionScene {
 
     float getProgressDirection(float f, float f2) {
         Transition transition = this.mCurrentTransition;
-        return (transition == null || transition.mTouchResponse == null) ? BitmapDescriptorFactory.HUE_RED : this.mCurrentTransition.mTouchResponse.getProgressDirection(f, f2);
+        if (transition == null || transition.mTouchResponse == null) {
+            return 0.0f;
+        }
+        return this.mCurrentTransition.mTouchResponse.getProgressDirection(f, f2);
     }
 
     int getStartId() {
@@ -1433,37 +1435,58 @@ public class MotionScene {
 
     public float getStaggered() {
         Transition transition = this.mCurrentTransition;
-        return transition != null ? transition.mStagger : BitmapDescriptorFactory.HUE_RED;
+        if (transition != null) {
+            return transition.mStagger;
+        }
+        return 0.0f;
     }
 
     float getMaxAcceleration() {
         Transition transition = this.mCurrentTransition;
-        return (transition == null || transition.mTouchResponse == null) ? BitmapDescriptorFactory.HUE_RED : this.mCurrentTransition.mTouchResponse.getMaxAcceleration();
+        if (transition == null || transition.mTouchResponse == null) {
+            return 0.0f;
+        }
+        return this.mCurrentTransition.mTouchResponse.getMaxAcceleration();
     }
 
     float getMaxVelocity() {
         Transition transition = this.mCurrentTransition;
-        return (transition == null || transition.mTouchResponse == null) ? BitmapDescriptorFactory.HUE_RED : this.mCurrentTransition.mTouchResponse.getMaxVelocity();
+        if (transition == null || transition.mTouchResponse == null) {
+            return 0.0f;
+        }
+        return this.mCurrentTransition.mTouchResponse.getMaxVelocity();
     }
 
     float getSpringStiffiness() {
         Transition transition = this.mCurrentTransition;
-        return (transition == null || transition.mTouchResponse == null) ? BitmapDescriptorFactory.HUE_RED : this.mCurrentTransition.mTouchResponse.getSpringStiffness();
+        if (transition == null || transition.mTouchResponse == null) {
+            return 0.0f;
+        }
+        return this.mCurrentTransition.mTouchResponse.getSpringStiffness();
     }
 
     float getSpringMass() {
         Transition transition = this.mCurrentTransition;
-        return (transition == null || transition.mTouchResponse == null) ? BitmapDescriptorFactory.HUE_RED : this.mCurrentTransition.mTouchResponse.getSpringMass();
+        if (transition == null || transition.mTouchResponse == null) {
+            return 0.0f;
+        }
+        return this.mCurrentTransition.mTouchResponse.getSpringMass();
     }
 
     float getSpringDamping() {
         Transition transition = this.mCurrentTransition;
-        return (transition == null || transition.mTouchResponse == null) ? BitmapDescriptorFactory.HUE_RED : this.mCurrentTransition.mTouchResponse.getSpringDamping();
+        if (transition == null || transition.mTouchResponse == null) {
+            return 0.0f;
+        }
+        return this.mCurrentTransition.mTouchResponse.getSpringDamping();
     }
 
     float getSpringStopThreshold() {
         Transition transition = this.mCurrentTransition;
-        return (transition == null || transition.mTouchResponse == null) ? BitmapDescriptorFactory.HUE_RED : this.mCurrentTransition.mTouchResponse.getSpringStopThreshold();
+        if (transition == null || transition.mTouchResponse == null) {
+            return 0.0f;
+        }
+        return this.mCurrentTransition.mTouchResponse.getSpringStopThreshold();
     }
 
     int getSpringBoundary() {

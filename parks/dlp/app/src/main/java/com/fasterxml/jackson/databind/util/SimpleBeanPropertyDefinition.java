@@ -15,7 +15,7 @@ import com.fasterxml.jackson.databind.type.TypeFactory;
 import java.util.Collections;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class SimpleBeanPropertyDefinition extends BeanPropertyDefinition {
     protected final AnnotationIntrospector _annotationIntrospector;
     protected final PropertyName _fullName;

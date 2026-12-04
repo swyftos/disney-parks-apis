@@ -11,7 +11,7 @@ import java.io.Serializable;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class ConcreteBeanPropertyBase implements BeanProperty, Serializable {
     private static final long serialVersionUID = 1;
     protected transient List<PropertyName> _aliases;

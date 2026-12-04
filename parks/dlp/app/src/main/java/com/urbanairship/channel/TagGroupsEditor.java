@@ -11,7 +11,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class TagGroupsEditor {
     private final List mutations = new ArrayList();
 
@@ -35,7 +35,7 @@ public class TagGroupsEditor {
     public TagGroupsEditor addTags(@NonNull String str, @NonNull Set<String> set) {
         String strTrim = str.trim();
         if (UAStringUtil.isEmpty(strTrim)) {
-            UALog.m1744e("The tag group ID string cannot be null.", new Object[0]);
+            UALog.e("The tag group ID string cannot be null.", new Object[0]);
             return this;
         }
         if (!allowTagGroupChange(strTrim)) {
@@ -59,7 +59,7 @@ public class TagGroupsEditor {
         Set setNormalizeTags;
         String strTrim = str.trim();
         if (UAStringUtil.isEmpty(strTrim)) {
-            UALog.m1744e("The tag group ID string cannot be null.", new Object[0]);
+            UALog.e("The tag group ID string cannot be null.", new Object[0]);
             return this;
         }
         if (!allowTagGroupChange(strTrim)) {
@@ -83,7 +83,7 @@ public class TagGroupsEditor {
     public TagGroupsEditor removeTags(@NonNull String str, @NonNull Set<String> set) {
         String strTrim = str.trim();
         if (UAStringUtil.isEmpty(strTrim)) {
-            UALog.m1744e("The tag group ID string cannot be null.", new Object[0]);
+            UALog.e("The tag group ID string cannot be null.", new Object[0]);
             return this;
         }
         if (!allowTagGroupChange(strTrim)) {

@@ -4,13 +4,12 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.camera.video.AudioStats;
 import com.google.android.gms.common.internal.Objects;
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "StreetViewPanoramaLinkCreator")
 @SafeParcelable.Reserved({1})
 public class StreetViewPanoramaLink extends AbstractSafeParcelable {
@@ -18,17 +17,17 @@ public class StreetViewPanoramaLink extends AbstractSafeParcelable {
     @NonNull
     public static final Parcelable.Creator<StreetViewPanoramaLink> CREATOR = new zzy();
 
-    @SafeParcelable.Field(m1451id = 3)
+    @SafeParcelable.Field(id = 3)
     public final float bearing;
 
     @NonNull
-    @SafeParcelable.Field(m1451id = 2)
+    @SafeParcelable.Field(id = 2)
     public final String panoId;
 
     @SafeParcelable.Constructor
-    public StreetViewPanoramaLink(@NonNull @SafeParcelable.Param(m1452id = 2) String str, @SafeParcelable.Param(m1452id = 3) float f) {
+    public StreetViewPanoramaLink(@NonNull @SafeParcelable.Param(id = 2) String str, @SafeParcelable.Param(id = 3) float f) {
         this.panoId = str;
-        this.bearing = (((double) f) <= AudioStats.AUDIO_AMPLITUDE_NONE ? (f % 360.0f) + 360.0f : f) % 360.0f;
+        this.bearing = (((double) f) <= 0.0d ? (f % 360.0f) + 360.0f : f) % 360.0f;
     }
 
     public boolean equals(@Nullable Object obj) {

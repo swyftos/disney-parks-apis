@@ -4,10 +4,10 @@ import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Rect;
-import com.github.penfeizhou.animation.p032io.Reader;
-import com.github.penfeizhou.animation.p032io.Writer;
+import com.github.penfeizhou.animation.io.Reader;
+import com.github.penfeizhou.animation.io.Writer;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class Frame<R extends Reader, W extends Writer> {
     public int frameDuration;
     public int frameHeight;

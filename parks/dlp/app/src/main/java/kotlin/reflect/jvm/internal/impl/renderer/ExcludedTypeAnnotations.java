@@ -5,12 +5,12 @@ import kotlin.collections.SetsKt;
 import kotlin.reflect.jvm.internal.impl.name.FqName;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class ExcludedTypeAnnotations {
 
     @NotNull
     public static final ExcludedTypeAnnotations INSTANCE = new ExcludedTypeAnnotations();
-    private static final Set internalAnnotationsForResolve = SetsKt.setOf((Object[]) new FqName[]{new FqName("kotlin.internal.NoInfer"), new FqName("kotlin.internal.Exact")});
+    private static final Set internalAnnotationsForResolve = SetsKt.setOf(new FqName[]{new FqName("kotlin.internal.NoInfer"), new FqName("kotlin.internal.Exact")});
 
     private ExcludedTypeAnnotations() {
     }

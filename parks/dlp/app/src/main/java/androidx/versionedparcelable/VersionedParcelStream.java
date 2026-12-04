@@ -5,6 +5,7 @@ import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Parcelable;
 import androidx.collection.ArrayMap;
+import androidx.test.rule.PortForwardingRule;
 import java.io.ByteArrayOutputStream;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
@@ -14,11 +15,10 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.charset.Charset;
 import java.util.Set;
-import org.apache.commons.codec.CharEncoding;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class VersionedParcelStream extends VersionedParcel {
-    private static final Charset UTF_16 = Charset.forName(CharEncoding.UTF_16);
+    private static final Charset UTF_16 = Charset.forName("UTF-16");
     int mCount;
     private DataInputStream mCurrentInput;
     private DataOutputStream mCurrentOutput;
@@ -153,11 +153,11 @@ class VersionedParcelStream extends VersionedParcel {
                 this.mFieldSize = -1;
                 int i5 = this.mMasterInput.readInt();
                 this.mCount = 0;
-                int i6 = i5 & 65535;
+                int i6 = i5 & PortForwardingRule.MAX_PORT;
                 if (i6 == 65535) {
                     i6 = this.mMasterInput.readInt();
                 }
-                this.mFieldId = (i5 >> 16) & 65535;
+                this.mFieldId = (i5 >> 16) & PortForwardingRule.MAX_PORT;
                 this.mFieldSize = i6;
             } catch (IOException unused) {
                 return false;

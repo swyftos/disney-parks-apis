@@ -1,9 +1,8 @@
 package com.facebook.imagepipeline.request;
 
 import android.net.Uri;
-import com.ReactNativeBlobUtil.ReactNativeBlobUtilConst;
 import com.facebook.cache.common.CacheKey;
-import com.facebook.common.internal.InterfaceC3034Fn;
+import com.facebook.common.internal.Fn;
 import com.facebook.common.internal.Objects;
 import com.facebook.common.internal.Preconditions;
 import com.facebook.common.media.MediaUtils;
@@ -17,18 +16,17 @@ import com.facebook.imagepipeline.core.DownsampleMode;
 import com.facebook.imagepipeline.listener.RequestListener;
 import com.facebook.infer.annotation.Nullsafe;
 import com.facebook.memory.helper.HashCode;
-import com.google.firebase.messaging.Constants;
 import java.io.File;
 import java.util.HashMap;
 import javax.annotation.Nullable;
 import javax.annotation.concurrent.Immutable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 @Immutable
 public class ImageRequest {
-    public static final InterfaceC3034Fn<ImageRequest, Uri> REQUEST_TO_URI_FN = new InterfaceC3034Fn() { // from class: com.facebook.imagepipeline.request.ImageRequest.1
-        @Override // com.facebook.common.internal.InterfaceC3034Fn
+    public static final Fn<ImageRequest, Uri> REQUEST_TO_URI_FN = new Fn() { // from class: com.facebook.imagepipeline.request.ImageRequest.1
+        @Override // com.facebook.common.internal.Fn
         public Uri apply(ImageRequest imageRequest) {
             if (imageRequest != null) {
                 return imageRequest.getSourceUri();
@@ -303,9 +301,9 @@ public class ImageRequest {
             return false;
         }
         Postprocessor postprocessor = this.mPostprocessor;
-        CacheKey postprocessorCacheKey = postprocessor != null ? postprocessor.getPostprocessorCacheKey() : null;
+        CacheKey postprocessorCacheKey = postprocessor != null ? postprocessor.getCacheKey() : null;
         Postprocessor postprocessor2 = imageRequest.mPostprocessor;
-        return Objects.equal(postprocessorCacheKey, postprocessor2 != null ? postprocessor2.getPostprocessorCacheKey() : null) && this.mDelayMs == imageRequest.mDelayMs;
+        return Objects.equal(postprocessorCacheKey, postprocessor2 != null ? postprocessor2.getCacheKey() : null) && this.mDelayMs == imageRequest.mDelayMs;
     }
 
     public int hashCode() {
@@ -313,7 +311,7 @@ public class ImageRequest {
         int iExtend = z ? this.mHashcode : 0;
         if (iExtend == 0) {
             Postprocessor postprocessor = this.mPostprocessor;
-            iExtend = HashCode.extend(HashCode.extend(HashCode.extend(HashCode.extend(HashCode.extend(HashCode.extend(HashCode.extend(HashCode.extend(HashCode.extend(HashCode.extend(HashCode.extend(HashCode.extend(HashCode.extend(HashCode.extend(HashCode.extend(HashCode.extend(HashCode.extend(HashCode.extend(0, this.mCacheChoice), this.mSourceUri), Boolean.valueOf(this.mLocalThumbnailPreviewsEnabled)), this.mBytesRange), this.mRequestPriority), this.mLowestPermittedRequestLevel), Integer.valueOf(this.mCachesDisabled)), Boolean.valueOf(this.mIsDiskCacheEnabled)), Boolean.valueOf(this.mIsMemoryCacheEnabled)), this.mImageDecodeOptions), this.mDecodePrefetches), this.mResizeOptions), this.mRotationOptions), postprocessor != null ? postprocessor.getPostprocessorCacheKey() : null), this.mResizingAllowedOverride), this.mDownsampleOverride), Integer.valueOf(this.mDelayMs)), Boolean.valueOf(this.mLoadThumbnailOnly));
+            iExtend = HashCode.extend(HashCode.extend(HashCode.extend(HashCode.extend(HashCode.extend(HashCode.extend(HashCode.extend(HashCode.extend(HashCode.extend(HashCode.extend(HashCode.extend(HashCode.extend(HashCode.extend(HashCode.extend(HashCode.extend(HashCode.extend(HashCode.extend(HashCode.extend(0, this.mCacheChoice), this.mSourceUri), Boolean.valueOf(this.mLocalThumbnailPreviewsEnabled)), this.mBytesRange), this.mRequestPriority), this.mLowestPermittedRequestLevel), Integer.valueOf(this.mCachesDisabled)), Boolean.valueOf(this.mIsDiskCacheEnabled)), Boolean.valueOf(this.mIsMemoryCacheEnabled)), this.mImageDecodeOptions), this.mDecodePrefetches), this.mResizeOptions), this.mRotationOptions), postprocessor != null ? postprocessor.getCacheKey() : null), this.mResizingAllowedOverride), this.mDownsampleOverride), Integer.valueOf(this.mDelayMs)), Boolean.valueOf(this.mLoadThumbnailOnly));
             if (z) {
                 this.mHashcode = iExtend;
             }
@@ -323,7 +321,7 @@ public class ImageRequest {
 
     public void recordHashCode(HashMap<String, Integer> map) {
         Postprocessor postprocessor = this.mPostprocessor;
-        CacheKey postprocessorCacheKey = postprocessor != null ? postprocessor.getPostprocessorCacheKey() : null;
+        CacheKey postprocessorCacheKey = postprocessor != null ? postprocessor.getCacheKey() : null;
         map.put("ImageRequest", Integer.valueOf(hashCode()));
         map.put("ImageRequest.mSourceUri", Integer.valueOf(getHashCodeHelper(this.mSourceUri)));
         map.put("ImageRequest.mLocalThumbnailPreviewsEnabled", Integer.valueOf(getHashCodeHelper(Boolean.valueOf(this.mLocalThumbnailPreviewsEnabled))));
@@ -352,7 +350,7 @@ public class ImageRequest {
     }
 
     public String toString() {
-        return Objects.toStringHelper(this).add(ReactNativeBlobUtilConst.DATA_ENCODE_URI, this.mSourceUri).add("cacheChoice", this.mCacheChoice).add("decodeOptions", this.mImageDecodeOptions).add("postprocessor", this.mPostprocessor).add(Constants.FirelogAnalytics.PARAM_PRIORITY, this.mRequestPriority).add("resizeOptions", this.mResizeOptions).add("rotationOptions", this.mRotationOptions).add("bytesRange", this.mBytesRange).add("resizingAllowedOverride", this.mResizingAllowedOverride).add("downsampleOverride", this.mDownsampleOverride).add("progressiveRenderingEnabled", this.mProgressiveRenderingEnabled).add("localThumbnailPreviewsEnabled", this.mLocalThumbnailPreviewsEnabled).add("loadThumbnailOnly", this.mLoadThumbnailOnly).add("lowestPermittedRequestLevel", this.mLowestPermittedRequestLevel).add("cachesDisabled", this.mCachesDisabled).add("isDiskCacheEnabled", this.mIsDiskCacheEnabled).add("isMemoryCacheEnabled", this.mIsMemoryCacheEnabled).add("decodePrefetches", this.mDecodePrefetches).add("delayMs", this.mDelayMs).toString();
+        return Objects.toStringHelper(this).add("uri", this.mSourceUri).add("cacheChoice", this.mCacheChoice).add("decodeOptions", this.mImageDecodeOptions).add("postprocessor", this.mPostprocessor).add("priority", this.mRequestPriority).add("resizeOptions", this.mResizeOptions).add("rotationOptions", this.mRotationOptions).add("bytesRange", this.mBytesRange).add("resizingAllowedOverride", this.mResizingAllowedOverride).add("downsampleOverride", this.mDownsampleOverride).add("progressiveRenderingEnabled", this.mProgressiveRenderingEnabled).add("localThumbnailPreviewsEnabled", this.mLocalThumbnailPreviewsEnabled).add("loadThumbnailOnly", this.mLoadThumbnailOnly).add("lowestPermittedRequestLevel", this.mLowestPermittedRequestLevel).add("cachesDisabled", this.mCachesDisabled).add("isDiskCacheEnabled", this.mIsDiskCacheEnabled).add("isMemoryCacheEnabled", this.mIsMemoryCacheEnabled).add("decodePrefetches", this.mDecodePrefetches).add("delayMs", this.mDelayMs).toString();
     }
 
     public enum RequestLevel {

@@ -11,7 +11,7 @@ import androidx.camera.core.DynamicRange;
 import androidx.core.util.Preconditions;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class DynamicRangesCompat {
     private final DynamicRangeProfilesCompatImpl mImpl;
 
@@ -45,7 +45,7 @@ public final class DynamicRangesCompat {
 
     @NonNull
     public static DynamicRangesCompat fromCameraCharacteristics(@NonNull CameraCharacteristicsCompat cameraCharacteristicsCompat) {
-        DynamicRangesCompat dynamicRangesCompat = Build.VERSION.SDK_INT >= 33 ? toDynamicRangesCompat(DynamicRangesCompat$$ExternalSyntheticApiModelOutline1.m19m(cameraCharacteristicsCompat.get(CameraCharacteristics.REQUEST_AVAILABLE_DYNAMIC_RANGE_PROFILES))) : null;
+        DynamicRangesCompat dynamicRangesCompat = Build.VERSION.SDK_INT >= 33 ? toDynamicRangesCompat(DynamicRangesCompat$$ExternalSyntheticApiModelOutline1.m(cameraCharacteristicsCompat.get(CameraCharacteristics.REQUEST_AVAILABLE_DYNAMIC_RANGE_PROFILES))) : null;
         return dynamicRangesCompat == null ? DynamicRangesCompatBaseImpl.COMPAT_INSTANCE : dynamicRangesCompat;
     }
 

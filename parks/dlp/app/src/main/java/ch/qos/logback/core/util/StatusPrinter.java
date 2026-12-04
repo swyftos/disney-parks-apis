@@ -6,15 +6,14 @@ import ch.qos.logback.core.helpers.ThrowableToStringArray;
 import ch.qos.logback.core.status.Status;
 import ch.qos.logback.core.status.StatusManager;
 import ch.qos.logback.core.status.StatusUtil;
+import com.allegion.analytics.tracker.AlAppCenterEventTracker;
 import java.io.PrintStream;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class StatusPrinter {
-
-    /* JADX INFO: renamed from: ps */
-    private static PrintStream f201ps = System.out;
+    private static PrintStream ps = System.out;
     static CachingDateFormatter cachingDateFormat = new CachingDateFormatter("HH:mm:ss,SSS");
 
     private static void appendThrowable(StringBuilder sb, Throwable th) {
@@ -44,7 +43,7 @@ public class StatusPrinter {
         CachingDateFormatter cachingDateFormatter = cachingDateFormat;
         if (cachingDateFormatter != null) {
             sb.append(cachingDateFormatter.format(status.getDate().longValue()));
-            sb.append(" ");
+            sb.append(AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER);
         }
         sb.append(string);
         sb.append(status);
@@ -83,7 +82,7 @@ public class StatusPrinter {
             print(statusManager, j);
             return;
         }
-        f201ps.println("WARN: Context named \"" + context.getName() + "\" has no status manager");
+        ps.println("WARN: Context named \"" + context.getName() + "\" has no status manager");
     }
 
     public static void print(StatusManager statusManager) {
@@ -93,13 +92,13 @@ public class StatusPrinter {
     public static void print(StatusManager statusManager, long j) {
         StringBuilder sb = new StringBuilder();
         buildStrFromStatusList(sb, StatusUtil.filterStatusListByTimeThreshold(statusManager.getCopyOfStatusList(), j));
-        f201ps.println(sb.toString());
+        ps.println(sb.toString());
     }
 
     public static void print(List<Status> list) {
         StringBuilder sb = new StringBuilder();
         buildStrFromStatusList(sb, list);
-        f201ps.println(sb.toString());
+        ps.println(sb.toString());
     }
 
     public static void printIfErrorsOccured(Context context) {
@@ -112,7 +111,7 @@ public class StatusPrinter {
                 print(statusManager);
             }
         } else {
-            f201ps.println("WARN: Context named \"" + context.getName() + "\" has no status manager");
+            ps.println("WARN: Context named \"" + context.getName() + "\" has no status manager");
         }
     }
 
@@ -130,11 +129,11 @@ public class StatusPrinter {
                 print(statusManager, j);
             }
         } else {
-            f201ps.println("WARN: Context named \"" + context.getName() + "\" has no status manager");
+            ps.println("WARN: Context named \"" + context.getName() + "\" has no status manager");
         }
     }
 
     public static void setPrintStream(PrintStream printStream) {
-        f201ps = printStream;
+        ps = printStream;
     }
 }

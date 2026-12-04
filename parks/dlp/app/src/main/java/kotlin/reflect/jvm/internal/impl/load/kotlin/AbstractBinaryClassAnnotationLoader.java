@@ -1,6 +1,5 @@
 package kotlin.reflect.jvm.internal.impl.load.kotlin;
 
-import ch.qos.logback.core.CoreConstants;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -34,10 +33,11 @@ import kotlin.reflect.jvm.internal.impl.serialization.deserialization.AnnotatedC
 import kotlin.reflect.jvm.internal.impl.serialization.deserialization.AnnotationLoader;
 import kotlin.reflect.jvm.internal.impl.serialization.deserialization.ProtoContainer;
 import kotlin.text.StringsKt;
+import org.apache.commons.io.IOUtils;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nAbstractBinaryClassAnnotationLoader.kt\nKotlin\n*S Kotlin\n*F\n+ 1 AbstractBinaryClassAnnotationLoader.kt\norg/jetbrains/kotlin/load/kotlin/AbstractBinaryClassAnnotationLoader\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,338:1\n1557#2:339\n1628#2,3:340\n1557#2:343\n1628#2,3:344\n*S KotlinDebug\n*F\n+ 1 AbstractBinaryClassAnnotationLoader.kt\norg/jetbrains/kotlin/load/kotlin/AbstractBinaryClassAnnotationLoader\n*L\n197#1:339\n197#1:340,3\n201#1:343\n201#1:344,3\n*E\n"})
 public abstract class AbstractBinaryClassAnnotationLoader<A, S extends AnnotationsContainer<? extends A>> implements AnnotationLoader<A> {
 
@@ -83,8 +83,8 @@ public abstract class AbstractBinaryClassAnnotationLoader<A, S extends Annotatio
     protected abstract S getAnnotationsContainer(@NotNull KotlinJvmBinaryClass kotlinJvmBinaryClass);
 
     @Nullable
-    protected byte[] getCachedFileContent(@NotNull KotlinJvmBinaryClass kotlinClass) {
-        Intrinsics.checkNotNullParameter(kotlinClass, "kotlinClass");
+    protected byte[] getCachedFileContent(@NotNull KotlinJvmBinaryClass kotlinJvmBinaryClass) {
+        Intrinsics.checkNotNullParameter(kotlinJvmBinaryClass, "kotlinClass");
         return null;
     }
 
@@ -109,14 +109,14 @@ public abstract class AbstractBinaryClassAnnotationLoader<A, S extends Annotatio
     }
 
     @Nullable
-    protected final KotlinJvmBinaryClass.AnnotationArgumentVisitor loadAnnotationIfNotSpecial(@NotNull ClassId annotationClassId, @NotNull SourceElement source, @NotNull List<A> result) {
-        Intrinsics.checkNotNullParameter(annotationClassId, "annotationClassId");
-        Intrinsics.checkNotNullParameter(source, "source");
-        Intrinsics.checkNotNullParameter(result, "result");
-        if (SpecialJvmAnnotations.INSTANCE.getSPECIAL_ANNOTATIONS().contains(annotationClassId)) {
+    protected final KotlinJvmBinaryClass.AnnotationArgumentVisitor loadAnnotationIfNotSpecial(@NotNull ClassId classId, @NotNull SourceElement sourceElement, @NotNull List<A> list) {
+        Intrinsics.checkNotNullParameter(classId, "annotationClassId");
+        Intrinsics.checkNotNullParameter(sourceElement, "source");
+        Intrinsics.checkNotNullParameter(list, "result");
+        if (SpecialJvmAnnotations.INSTANCE.getSPECIAL_ANNOTATIONS().contains(classId)) {
             return null;
         }
-        return loadAnnotation(annotationClassId, source, result);
+        return loadAnnotation(classId, sourceElement, list);
     }
 
     private final KotlinJvmBinaryClass toBinaryClass(ProtoContainer.Class r2) {
@@ -130,11 +130,11 @@ public abstract class AbstractBinaryClassAnnotationLoader<A, S extends Annotatio
 
     @Override // kotlin.reflect.jvm.internal.impl.serialization.deserialization.AnnotationLoader
     @NotNull
-    public List<A> loadClassAnnotations(@NotNull ProtoContainer.Class container) {
-        Intrinsics.checkNotNullParameter(container, "container");
-        KotlinJvmBinaryClass binaryClass = toBinaryClass(container);
+    public List<A> loadClassAnnotations(@NotNull ProtoContainer.Class r3) {
+        Intrinsics.checkNotNullParameter(r3, "container");
+        KotlinJvmBinaryClass binaryClass = toBinaryClass(r3);
         if (binaryClass == null) {
-            throw new IllegalStateException(("Class for loading annotations is not found: " + container.debugFqName()).toString());
+            throw new IllegalStateException(("Class for loading annotations is not found: " + r3.debugFqName()).toString());
         }
         final ArrayList arrayList = new ArrayList(1);
         binaryClass.loadClassAnnotations(new KotlinJvmBinaryClass.AnnotationVisitor() { // from class: kotlin.reflect.jvm.internal.impl.load.kotlin.AbstractBinaryClassAnnotationLoader.loadClassAnnotations.1
@@ -143,10 +143,10 @@ public abstract class AbstractBinaryClassAnnotationLoader<A, S extends Annotatio
             }
 
             @Override // kotlin.reflect.jvm.internal.impl.load.kotlin.KotlinJvmBinaryClass.AnnotationVisitor
-            public KotlinJvmBinaryClass.AnnotationArgumentVisitor visitAnnotation(ClassId classId, SourceElement source) {
+            public KotlinJvmBinaryClass.AnnotationArgumentVisitor visitAnnotation(ClassId classId, SourceElement sourceElement) {
                 Intrinsics.checkNotNullParameter(classId, "classId");
-                Intrinsics.checkNotNullParameter(source, "source");
-                return AbstractBinaryClassAnnotationLoader.this.loadAnnotationIfNotSpecial(classId, source, arrayList);
+                Intrinsics.checkNotNullParameter(sourceElement, "source");
+                return AbstractBinaryClassAnnotationLoader.this.loadAnnotationIfNotSpecial(classId, sourceElement, arrayList);
             }
         }, getCachedFileContent(binaryClass));
         return arrayList;
@@ -154,31 +154,31 @@ public abstract class AbstractBinaryClassAnnotationLoader<A, S extends Annotatio
 
     @Override // kotlin.reflect.jvm.internal.impl.serialization.deserialization.AnnotationLoader
     @NotNull
-    public List<A> loadCallableAnnotations(@NotNull ProtoContainer container, @NotNull MessageLite proto, @NotNull AnnotatedCallableKind kind) {
-        Intrinsics.checkNotNullParameter(container, "container");
-        Intrinsics.checkNotNullParameter(proto, "proto");
-        Intrinsics.checkNotNullParameter(kind, "kind");
-        if (kind == AnnotatedCallableKind.PROPERTY) {
-            return loadPropertyAnnotations(container, (ProtoBuf.Property) proto, PropertyRelatedElement.PROPERTY);
+    public List<A> loadCallableAnnotations(@NotNull ProtoContainer protoContainer, @NotNull MessageLite messageLite, @NotNull AnnotatedCallableKind annotatedCallableKind) {
+        Intrinsics.checkNotNullParameter(protoContainer, "container");
+        Intrinsics.checkNotNullParameter(messageLite, "proto");
+        Intrinsics.checkNotNullParameter(annotatedCallableKind, "kind");
+        if (annotatedCallableKind == AnnotatedCallableKind.PROPERTY) {
+            return loadPropertyAnnotations(protoContainer, (ProtoBuf.Property) messageLite, PropertyRelatedElement.PROPERTY);
         }
-        MemberSignature callableSignature$default = getCallableSignature$default(this, proto, container.getNameResolver(), container.getTypeTable(), kind, false, 16, null);
-        return callableSignature$default == null ? CollectionsKt.emptyList() : findClassAndLoadMemberAnnotations$default(this, container, callableSignature$default, false, false, null, false, 60, null);
+        MemberSignature callableSignature$default = getCallableSignature$default(this, messageLite, protoContainer.getNameResolver(), protoContainer.getTypeTable(), annotatedCallableKind, false, 16, null);
+        return callableSignature$default == null ? CollectionsKt.emptyList() : findClassAndLoadMemberAnnotations$default(this, protoContainer, callableSignature$default, false, false, null, false, 60, null);
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.serialization.deserialization.AnnotationLoader
     @NotNull
-    public List<A> loadPropertyBackingFieldAnnotations(@NotNull ProtoContainer container, @NotNull ProtoBuf.Property proto) {
-        Intrinsics.checkNotNullParameter(container, "container");
-        Intrinsics.checkNotNullParameter(proto, "proto");
-        return loadPropertyAnnotations(container, proto, PropertyRelatedElement.BACKING_FIELD);
+    public List<A> loadPropertyBackingFieldAnnotations(@NotNull ProtoContainer protoContainer, @NotNull ProtoBuf.Property property) {
+        Intrinsics.checkNotNullParameter(protoContainer, "container");
+        Intrinsics.checkNotNullParameter(property, "proto");
+        return loadPropertyAnnotations(protoContainer, property, PropertyRelatedElement.BACKING_FIELD);
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.serialization.deserialization.AnnotationLoader
     @NotNull
-    public List<A> loadPropertyDelegateFieldAnnotations(@NotNull ProtoContainer container, @NotNull ProtoBuf.Property proto) {
-        Intrinsics.checkNotNullParameter(container, "container");
-        Intrinsics.checkNotNullParameter(proto, "proto");
-        return loadPropertyAnnotations(container, proto, PropertyRelatedElement.DELEGATE_FIELD);
+    public List<A> loadPropertyDelegateFieldAnnotations(@NotNull ProtoContainer protoContainer, @NotNull ProtoBuf.Property property) {
+        Intrinsics.checkNotNullParameter(protoContainer, "container");
+        Intrinsics.checkNotNullParameter(property, "proto");
+        return loadPropertyAnnotations(protoContainer, property, PropertyRelatedElement.DELEGATE_FIELD);
     }
 
     private final List loadPropertyAnnotations(ProtoContainer protoContainer, ProtoBuf.Property property, PropertyRelatedElement propertyRelatedElement) {
@@ -199,10 +199,10 @@ public abstract class AbstractBinaryClassAnnotationLoader<A, S extends Annotatio
 
     @Override // kotlin.reflect.jvm.internal.impl.serialization.deserialization.AnnotationLoader
     @NotNull
-    public List<A> loadEnumEntryAnnotations(@NotNull ProtoContainer container, @NotNull ProtoBuf.EnumEntry proto) {
-        Intrinsics.checkNotNullParameter(container, "container");
-        Intrinsics.checkNotNullParameter(proto, "proto");
-        return findClassAndLoadMemberAnnotations$default(this, container, MemberSignature.Companion.fromFieldNameAndDesc(container.getNameResolver().getString(proto.getName()), ClassMapperLite.mapClass(((ProtoContainer.Class) container).getClassId().asString())), false, false, null, false, 60, null);
+    public List<A> loadEnumEntryAnnotations(@NotNull ProtoContainer protoContainer, @NotNull ProtoBuf.EnumEntry enumEntry) {
+        Intrinsics.checkNotNullParameter(protoContainer, "container");
+        Intrinsics.checkNotNullParameter(enumEntry, "proto");
+        return findClassAndLoadMemberAnnotations$default(this, protoContainer, MemberSignature.Companion.fromFieldNameAndDesc(protoContainer.getNameResolver().getString(enumEntry.getName()), ClassMapperLite.mapClass(((ProtoContainer.Class) protoContainer).getClassId().asString())), false, false, null, false, 60, null);
     }
 
     static /* synthetic */ List findClassAndLoadMemberAnnotations$default(AbstractBinaryClassAnnotationLoader abstractBinaryClassAnnotationLoader, ProtoContainer protoContainer, MemberSignature memberSignature, boolean z, boolean z2, Boolean bool, boolean z3, int i, Object obj) {
@@ -223,14 +223,14 @@ public abstract class AbstractBinaryClassAnnotationLoader<A, S extends Annotatio
 
     @Override // kotlin.reflect.jvm.internal.impl.serialization.deserialization.AnnotationLoader
     @NotNull
-    public List<A> loadValueParameterAnnotations(@NotNull ProtoContainer container, @NotNull MessageLite callableProto, @NotNull AnnotatedCallableKind kind, int i, @NotNull ProtoBuf.ValueParameter proto) {
-        Intrinsics.checkNotNullParameter(container, "container");
-        Intrinsics.checkNotNullParameter(callableProto, "callableProto");
-        Intrinsics.checkNotNullParameter(kind, "kind");
-        Intrinsics.checkNotNullParameter(proto, "proto");
-        MemberSignature callableSignature$default = getCallableSignature$default(this, callableProto, container.getNameResolver(), container.getTypeTable(), kind, false, 16, null);
+    public List<A> loadValueParameterAnnotations(@NotNull ProtoContainer protoContainer, @NotNull MessageLite messageLite, @NotNull AnnotatedCallableKind annotatedCallableKind, int i, @NotNull ProtoBuf.ValueParameter valueParameter) {
+        Intrinsics.checkNotNullParameter(protoContainer, "container");
+        Intrinsics.checkNotNullParameter(messageLite, "callableProto");
+        Intrinsics.checkNotNullParameter(annotatedCallableKind, "kind");
+        Intrinsics.checkNotNullParameter(valueParameter, "proto");
+        MemberSignature callableSignature$default = getCallableSignature$default(this, messageLite, protoContainer.getNameResolver(), protoContainer.getTypeTable(), annotatedCallableKind, false, 16, null);
         if (callableSignature$default != null) {
-            return findClassAndLoadMemberAnnotations$default(this, container, MemberSignature.Companion.fromMethodSignatureAndParameterIndex(callableSignature$default, i + computeJvmParameterIndexShift(container, callableProto)), false, false, null, false, 60, null);
+            return findClassAndLoadMemberAnnotations$default(this, protoContainer, MemberSignature.Companion.fromMethodSignatureAndParameterIndex(callableSignature$default, i + computeJvmParameterIndexShift(protoContainer, messageLite)), false, false, null, false, 60, null);
         }
         return CollectionsKt.emptyList();
     }
@@ -261,23 +261,23 @@ public abstract class AbstractBinaryClassAnnotationLoader<A, S extends Annotatio
 
     @Override // kotlin.reflect.jvm.internal.impl.serialization.deserialization.AnnotationLoader
     @NotNull
-    public List<A> loadExtensionReceiverParameterAnnotations(@NotNull ProtoContainer container, @NotNull MessageLite proto, @NotNull AnnotatedCallableKind kind) {
-        Intrinsics.checkNotNullParameter(container, "container");
-        Intrinsics.checkNotNullParameter(proto, "proto");
-        Intrinsics.checkNotNullParameter(kind, "kind");
-        MemberSignature callableSignature$default = getCallableSignature$default(this, proto, container.getNameResolver(), container.getTypeTable(), kind, false, 16, null);
+    public List<A> loadExtensionReceiverParameterAnnotations(@NotNull ProtoContainer protoContainer, @NotNull MessageLite messageLite, @NotNull AnnotatedCallableKind annotatedCallableKind) {
+        Intrinsics.checkNotNullParameter(protoContainer, "container");
+        Intrinsics.checkNotNullParameter(messageLite, "proto");
+        Intrinsics.checkNotNullParameter(annotatedCallableKind, "kind");
+        MemberSignature callableSignature$default = getCallableSignature$default(this, messageLite, protoContainer.getNameResolver(), protoContainer.getTypeTable(), annotatedCallableKind, false, 16, null);
         if (callableSignature$default != null) {
-            return findClassAndLoadMemberAnnotations$default(this, container, MemberSignature.Companion.fromMethodSignatureAndParameterIndex(callableSignature$default, 0), false, false, null, false, 60, null);
+            return findClassAndLoadMemberAnnotations$default(this, protoContainer, MemberSignature.Companion.fromMethodSignatureAndParameterIndex(callableSignature$default, 0), false, false, null, false, 60, null);
         }
         return CollectionsKt.emptyList();
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.serialization.deserialization.AnnotationLoader
     @NotNull
-    public List<A> loadTypeAnnotations(@NotNull ProtoBuf.Type proto, @NotNull NameResolver nameResolver) {
-        Intrinsics.checkNotNullParameter(proto, "proto");
+    public List<A> loadTypeAnnotations(@NotNull ProtoBuf.Type type, @NotNull NameResolver nameResolver) {
+        Intrinsics.checkNotNullParameter(type, "proto");
         Intrinsics.checkNotNullParameter(nameResolver, "nameResolver");
-        Object extension = proto.getExtension(JvmProtoBuf.typeAnnotation);
+        Object extension = type.getExtension(JvmProtoBuf.typeAnnotation);
         Intrinsics.checkNotNullExpressionValue(extension, "getExtension(...)");
         Iterable<ProtoBuf.Annotation> iterable = (Iterable) extension;
         ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(iterable, 10));
@@ -290,10 +290,10 @@ public abstract class AbstractBinaryClassAnnotationLoader<A, S extends Annotatio
 
     @Override // kotlin.reflect.jvm.internal.impl.serialization.deserialization.AnnotationLoader
     @NotNull
-    public List<A> loadTypeParameterAnnotations(@NotNull ProtoBuf.TypeParameter proto, @NotNull NameResolver nameResolver) {
-        Intrinsics.checkNotNullParameter(proto, "proto");
+    public List<A> loadTypeParameterAnnotations(@NotNull ProtoBuf.TypeParameter typeParameter, @NotNull NameResolver nameResolver) {
+        Intrinsics.checkNotNullParameter(typeParameter, "proto");
         Intrinsics.checkNotNullParameter(nameResolver, "nameResolver");
-        Object extension = proto.getExtension(JvmProtoBuf.typeParameterAnnotation);
+        Object extension = typeParameter.getExtension(JvmProtoBuf.typeParameterAnnotation);
         Intrinsics.checkNotNullExpressionValue(extension, "getExtension(...)");
         Iterable<ProtoBuf.Annotation> iterable = (Iterable) extension;
         ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(iterable, 10));
@@ -305,13 +305,13 @@ public abstract class AbstractBinaryClassAnnotationLoader<A, S extends Annotatio
     }
 
     @Nullable
-    protected final KotlinJvmBinaryClass findClassWithAnnotationsAndInitializers(@NotNull ProtoContainer container, @Nullable KotlinJvmBinaryClass kotlinJvmBinaryClass) {
-        Intrinsics.checkNotNullParameter(container, "container");
+    protected final KotlinJvmBinaryClass findClassWithAnnotationsAndInitializers(@NotNull ProtoContainer protoContainer, @Nullable KotlinJvmBinaryClass kotlinJvmBinaryClass) {
+        Intrinsics.checkNotNullParameter(protoContainer, "container");
         if (kotlinJvmBinaryClass != null) {
             return kotlinJvmBinaryClass;
         }
-        if (container instanceof ProtoContainer.Class) {
-            return toBinaryClass((ProtoContainer.Class) container);
+        if (protoContainer instanceof ProtoContainer.Class) {
+            return toBinaryClass((ProtoContainer.Class) protoContainer);
         }
         return null;
     }
@@ -327,37 +327,37 @@ public abstract class AbstractBinaryClassAnnotationLoader<A, S extends Annotatio
     }
 
     @Nullable
-    protected final MemberSignature getCallableSignature(@NotNull MessageLite proto, @NotNull NameResolver nameResolver, @NotNull TypeTable typeTable, @NotNull AnnotatedCallableKind kind, boolean z) {
-        Intrinsics.checkNotNullParameter(proto, "proto");
+    protected final MemberSignature getCallableSignature(@NotNull MessageLite messageLite, @NotNull NameResolver nameResolver, @NotNull TypeTable typeTable, @NotNull AnnotatedCallableKind annotatedCallableKind, boolean z) {
+        Intrinsics.checkNotNullParameter(messageLite, "proto");
         Intrinsics.checkNotNullParameter(nameResolver, "nameResolver");
         Intrinsics.checkNotNullParameter(typeTable, "typeTable");
-        Intrinsics.checkNotNullParameter(kind, "kind");
-        if (proto instanceof ProtoBuf.Constructor) {
+        Intrinsics.checkNotNullParameter(annotatedCallableKind, "kind");
+        if (messageLite instanceof ProtoBuf.Constructor) {
             MemberSignature.Companion companion = MemberSignature.Companion;
-            JvmMemberSignature.Method jvmConstructorSignature = JvmProtoBufUtil.INSTANCE.getJvmConstructorSignature((ProtoBuf.Constructor) proto, nameResolver, typeTable);
+            JvmMemberSignature.Method jvmConstructorSignature = JvmProtoBufUtil.INSTANCE.getJvmConstructorSignature((ProtoBuf.Constructor) messageLite, nameResolver, typeTable);
             if (jvmConstructorSignature == null) {
                 return null;
             }
             return companion.fromJvmMemberSignature(jvmConstructorSignature);
         }
-        if (proto instanceof ProtoBuf.Function) {
+        if (messageLite instanceof ProtoBuf.Function) {
             MemberSignature.Companion companion2 = MemberSignature.Companion;
-            JvmMemberSignature.Method jvmMethodSignature = JvmProtoBufUtil.INSTANCE.getJvmMethodSignature((ProtoBuf.Function) proto, nameResolver, typeTable);
+            JvmMemberSignature.Method jvmMethodSignature = JvmProtoBufUtil.INSTANCE.getJvmMethodSignature((ProtoBuf.Function) messageLite, nameResolver, typeTable);
             if (jvmMethodSignature == null) {
                 return null;
             }
             return companion2.fromJvmMemberSignature(jvmMethodSignature);
         }
-        if (!(proto instanceof ProtoBuf.Property)) {
+        if (!(messageLite instanceof ProtoBuf.Property)) {
             return null;
         }
-        GeneratedMessageLite.GeneratedExtension<ProtoBuf.Property, JvmProtoBuf.JvmPropertySignature> propertySignature = JvmProtoBuf.propertySignature;
-        Intrinsics.checkNotNullExpressionValue(propertySignature, "propertySignature");
-        JvmProtoBuf.JvmPropertySignature jvmPropertySignature = (JvmProtoBuf.JvmPropertySignature) ProtoBufUtilKt.getExtensionOrNull((GeneratedMessageLite.ExtendableMessage) proto, propertySignature);
+        GeneratedMessageLite.GeneratedExtension<ProtoBuf.Property, JvmProtoBuf.JvmPropertySignature> generatedExtension = JvmProtoBuf.propertySignature;
+        Intrinsics.checkNotNullExpressionValue(generatedExtension, "propertySignature");
+        JvmProtoBuf.JvmPropertySignature jvmPropertySignature = (JvmProtoBuf.JvmPropertySignature) ProtoBufUtilKt.getExtensionOrNull((GeneratedMessageLite.ExtendableMessage) messageLite, generatedExtension);
         if (jvmPropertySignature == null) {
             return null;
         }
-        int i = WhenMappings.$EnumSwitchMapping$0[kind.ordinal()];
+        int i = WhenMappings.$EnumSwitchMapping$0[annotatedCallableKind.ordinal()];
         if (i == 1) {
             if (!jvmPropertySignature.hasGetter()) {
                 return null;
@@ -371,7 +371,7 @@ public abstract class AbstractBinaryClassAnnotationLoader<A, S extends Annotatio
             if (i != 3) {
                 return null;
             }
-            return AbstractBinaryClassAnnotationLoaderKt.getPropertySignature((ProtoBuf.Property) proto, nameResolver, typeTable, true, true, z);
+            return AbstractBinaryClassAnnotationLoaderKt.getPropertySignature((ProtoBuf.Property) messageLite, nameResolver, typeTable, true, true, z);
         }
         if (!jvmPropertySignature.hasSetter()) {
             return null;
@@ -398,17 +398,17 @@ public abstract class AbstractBinaryClassAnnotationLoader<A, S extends Annotatio
         }
 
         @Nullable
-        public final KotlinJvmBinaryClass getSpecialCaseContainerClass(@NotNull ProtoContainer container, boolean z, boolean z2, @Nullable Boolean bool, boolean z3, @NotNull KotlinClassFinder kotlinClassFinder, @NotNull JvmMetadataVersion jvmMetadataVersion) {
+        public final KotlinJvmBinaryClass getSpecialCaseContainerClass(@NotNull ProtoContainer protoContainer, boolean z, boolean z2, @Nullable Boolean bool, boolean z3, @NotNull KotlinClassFinder kotlinClassFinder, @NotNull JvmMetadataVersion jvmMetadataVersion) {
             ProtoContainer.Class outerClass;
-            Intrinsics.checkNotNullParameter(container, "container");
+            Intrinsics.checkNotNullParameter(protoContainer, "container");
             Intrinsics.checkNotNullParameter(kotlinClassFinder, "kotlinClassFinder");
             Intrinsics.checkNotNullParameter(jvmMetadataVersion, "jvmMetadataVersion");
             if (z) {
                 if (bool == null) {
-                    throw new IllegalStateException(("isConst should not be null for property (container=" + container + CoreConstants.RIGHT_PARENTHESIS_CHAR).toString());
+                    throw new IllegalStateException(("isConst should not be null for property (container=" + protoContainer + ')').toString());
                 }
-                if (container instanceof ProtoContainer.Class) {
-                    ProtoContainer.Class r8 = (ProtoContainer.Class) container;
+                if (protoContainer instanceof ProtoContainer.Class) {
+                    ProtoContainer.Class r8 = (ProtoContainer.Class) protoContainer;
                     if (r8.getKind() == ProtoBuf.Class.Kind.INTERFACE) {
                         ClassId classId = r8.getClassId();
                         Name nameIdentifier = Name.identifier("DefaultImpls");
@@ -416,20 +416,20 @@ public abstract class AbstractBinaryClassAnnotationLoader<A, S extends Annotatio
                         return KotlinClassFinderKt.findKotlinClass(kotlinClassFinder, classId.createNestedClassId(nameIdentifier), jvmMetadataVersion);
                     }
                 }
-                if (bool.booleanValue() && (container instanceof ProtoContainer.Package)) {
-                    SourceElement source = container.getSource();
+                if (bool.booleanValue() && (protoContainer instanceof ProtoContainer.Package)) {
+                    SourceElement source = protoContainer.getSource();
                     JvmPackagePartSource jvmPackagePartSource = source instanceof JvmPackagePartSource ? (JvmPackagePartSource) source : null;
                     JvmClassName facadeClassName = jvmPackagePartSource != null ? jvmPackagePartSource.getFacadeClassName() : null;
                     if (facadeClassName != null) {
                         ClassId.Companion companion = ClassId.Companion;
                         String internalName = facadeClassName.getInternalName();
                         Intrinsics.checkNotNullExpressionValue(internalName, "getInternalName(...)");
-                        return KotlinClassFinderKt.findKotlinClass(kotlinClassFinder, companion.topLevel(new FqName(StringsKt.replace$default(internalName, '/', '.', false, 4, (Object) null))), jvmMetadataVersion);
+                        return KotlinClassFinderKt.findKotlinClass(kotlinClassFinder, companion.topLevel(new FqName(StringsKt.replace$default(internalName, IOUtils.DIR_SEPARATOR_UNIX, '.', false, 4, (Object) null))), jvmMetadataVersion);
                     }
                 }
             }
-            if (z2 && (container instanceof ProtoContainer.Class)) {
-                ProtoContainer.Class r9 = (ProtoContainer.Class) container;
+            if (z2 && (protoContainer instanceof ProtoContainer.Class)) {
+                ProtoContainer.Class r9 = (ProtoContainer.Class) protoContainer;
                 if (r9.getKind() == ProtoBuf.Class.Kind.COMPANION_OBJECT && (outerClass = r9.getOuterClass()) != null && (outerClass.getKind() == ProtoBuf.Class.Kind.CLASS || outerClass.getKind() == ProtoBuf.Class.Kind.ENUM_CLASS || (z3 && (outerClass.getKind() == ProtoBuf.Class.Kind.INTERFACE || outerClass.getKind() == ProtoBuf.Class.Kind.ANNOTATION_CLASS)))) {
                     SourceElement source2 = outerClass.getSource();
                     KotlinJvmBinarySourceElement kotlinJvmBinarySourceElement = source2 instanceof KotlinJvmBinarySourceElement ? (KotlinJvmBinarySourceElement) source2 : null;
@@ -439,10 +439,10 @@ public abstract class AbstractBinaryClassAnnotationLoader<A, S extends Annotatio
                     return null;
                 }
             }
-            if (!(container instanceof ProtoContainer.Package) || !(container.getSource() instanceof JvmPackagePartSource)) {
+            if (!(protoContainer instanceof ProtoContainer.Package) || !(protoContainer.getSource() instanceof JvmPackagePartSource)) {
                 return null;
             }
-            SourceElement source3 = container.getSource();
+            SourceElement source3 = protoContainer.getSource();
             Intrinsics.checkNotNull(source3, "null cannot be cast to non-null type org.jetbrains.kotlin.load.kotlin.JvmPackagePartSource");
             JvmPackagePartSource jvmPackagePartSource2 = (JvmPackagePartSource) source3;
             KotlinJvmBinaryClass knownJvmBinaryClass = jvmPackagePartSource2.getKnownJvmBinaryClass();

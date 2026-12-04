@@ -10,7 +10,7 @@ import kotlin.reflect.jvm.internal.impl.serialization.deserialization.descriptor
 import kotlin.reflect.jvm.internal.impl.storage.StorageManager;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class DeserializedPackageFragment extends PackageFragmentDescriptorImpl {
     private final StorageManager storageManager;
 
@@ -20,11 +20,11 @@ public abstract class DeserializedPackageFragment extends PackageFragmentDescrip
     public abstract void initialize(@NotNull DeserializationComponents deserializationComponents);
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public DeserializedPackageFragment(@NotNull FqName fqName, @NotNull StorageManager storageManager, @NotNull ModuleDescriptor module) {
-        super(module, fqName);
+    public DeserializedPackageFragment(@NotNull FqName fqName, @NotNull StorageManager storageManager, @NotNull ModuleDescriptor moduleDescriptor) {
+        super(moduleDescriptor, fqName);
         Intrinsics.checkNotNullParameter(fqName, "fqName");
         Intrinsics.checkNotNullParameter(storageManager, "storageManager");
-        Intrinsics.checkNotNullParameter(module, "module");
+        Intrinsics.checkNotNullParameter(moduleDescriptor, "module");
         this.storageManager = storageManager;
     }
 

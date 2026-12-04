@@ -7,9 +7,8 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.app.RemoteInput;
-import ch.qos.logback.core.CoreConstants;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class NotificationActionButtonInfo {
     private final String buttonId;
     private final String description;
@@ -54,6 +53,6 @@ public class NotificationActionButtonInfo {
 
     @NonNull
     public String toString() {
-        return "NotificationActionButtonInfo{buttonId='" + this.buttonId + CoreConstants.SINGLE_QUOTE_CHAR + ", isForeground=" + this.isForeground + ", remoteInput=" + this.remoteInput + ", description='" + this.description + CoreConstants.SINGLE_QUOTE_CHAR + '}';
+        return "NotificationActionButtonInfo{buttonId='" + this.buttonId + "', isForeground=" + this.isForeground + ", remoteInput=" + this.remoteInput + ", description='" + this.description + "'}";
     }
 }

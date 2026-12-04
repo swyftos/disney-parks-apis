@@ -8,7 +8,7 @@ import com.google.android.gms.tasks.Task;
 import java.util.Map;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class RequestDeduplicator {
     private final Executor executor;
     private final Map getTokenRequests = new ArrayMap();
@@ -50,7 +50,6 @@ class RequestDeduplicator {
                 this.arg$2 = pair;
             }
 
-            @Override // com.google.android.gms.tasks.Continuation
             public final Object then(Task task2) {
                 return this.arg$1.lambda$getOrStartGetTokenRequest$0$RequestDeduplicator(this.arg$2, task2);
             }

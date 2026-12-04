@@ -6,7 +6,7 @@ import org.hamcrest.Matcher;
 import org.hamcrest.core.DescribedAs;
 import org.hamcrest.core.IsEqual;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class IsArrayWithSize<E> extends FeatureMatcher<E[], Integer> {
     public IsArrayWithSize(Matcher<? super Integer> matcher) {
         super(matcher, "an array with size", "array size");

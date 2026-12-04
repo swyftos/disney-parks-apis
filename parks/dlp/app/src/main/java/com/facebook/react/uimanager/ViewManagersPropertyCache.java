@@ -12,13 +12,12 @@ import com.facebook.react.bridge.ReadableArray;
 import com.facebook.react.bridge.ReadableMap;
 import com.facebook.react.uimanager.annotations.ReactProp;
 import com.facebook.react.uimanager.annotations.ReactPropGroup;
-import gherkin.GherkinLanguageConstants;
 import java.lang.reflect.Method;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 class ViewManagersPropertyCache {
     private static final Map<Class, Map<String, PropSetter>> CLASS_PROPS_CACHE = new HashMap();
     private static final Map<String, PropSetter> EMPTY_PROPS_MAP = new HashMap();
@@ -84,7 +83,7 @@ class ViewManagersPropertyCache {
                 this.mSetter.invoke(viewManager, objArr);
                 Arrays.fill(objArr, (Object) null);
             } catch (Throwable th) {
-                FLog.m1288e((Class<?>) ViewManager.class, "Error while updating prop " + this.mPropName, th);
+                FLog.e((Class<?>) ViewManager.class, "Error while updating prop " + this.mPropName, th);
                 throw new JSApplicationIllegalArgumentException("Error while updating property '" + this.mPropName + "' of a view managed by: " + viewManager.getName(), th);
             }
         }
@@ -103,7 +102,7 @@ class ViewManagersPropertyCache {
                 this.mSetter.invoke(reactShadowNode, objArr);
                 Arrays.fill(objArr, (Object) null);
             } catch (Throwable th) {
-                FLog.m1288e((Class<?>) ViewManager.class, "Error while updating prop " + this.mPropName, th);
+                FLog.e((Class<?>) ViewManager.class, "Error while updating prop " + this.mPropName, th);
                 throw new JSApplicationIllegalArgumentException("Error while updating property '" + this.mPropName + "' in shadow node of type: " + reactShadowNode.getViewClass(), th);
             }
         }
@@ -396,7 +395,7 @@ class ViewManagersPropertyCache {
         if (cls == ReadableMap.class) {
             return new MapPropSetter(reactProp, method);
         }
-        throw new RuntimeException("Unrecognized type: " + cls + " for method: " + method.getDeclaringClass().getName() + GherkinLanguageConstants.COMMENT_PREFIX + method.getName());
+        throw new RuntimeException("Unrecognized type: " + cls + " for method: " + method.getDeclaringClass().getName() + "#" + method.getName());
     }
 
     private static void createPropSetters(ReactPropGroup reactPropGroup, Method method, Class<?> cls, Map<String, PropSetter> map) {
@@ -445,7 +444,7 @@ class ViewManagersPropertyCache {
             }
             return;
         }
-        throw new RuntimeException("Unrecognized type: " + cls + " for method: " + method.getDeclaringClass().getName() + GherkinLanguageConstants.COMMENT_PREFIX + method.getName());
+        throw new RuntimeException("Unrecognized type: " + cls + " for method: " + method.getDeclaringClass().getName() + "#" + method.getName());
     }
 
     private static void extractPropSettersFromViewManagerClassDefinition(Class<? extends ViewManager> cls, Map<String, PropSetter> map) {
@@ -454,10 +453,10 @@ class ViewManagersPropertyCache {
             if (reactProp != null) {
                 Class<?>[] parameterTypes = method.getParameterTypes();
                 if (parameterTypes.length != 2) {
-                    throw new RuntimeException("Wrong number of args for prop setter: " + cls.getName() + GherkinLanguageConstants.COMMENT_PREFIX + method.getName());
+                    throw new RuntimeException("Wrong number of args for prop setter: " + cls.getName() + "#" + method.getName());
                 }
                 if (!View.class.isAssignableFrom(parameterTypes[0])) {
-                    throw new RuntimeException("First param should be a view subclass to be updated: " + cls.getName() + GherkinLanguageConstants.COMMENT_PREFIX + method.getName());
+                    throw new RuntimeException("First param should be a view subclass to be updated: " + cls.getName() + "#" + method.getName());
                 }
                 map.put(reactProp.name(), createPropSetter(reactProp, method, parameterTypes[1]));
             }
@@ -465,13 +464,13 @@ class ViewManagersPropertyCache {
             if (reactPropGroup != null) {
                 Class<?>[] parameterTypes2 = method.getParameterTypes();
                 if (parameterTypes2.length != 3) {
-                    throw new RuntimeException("Wrong number of args for group prop setter: " + cls.getName() + GherkinLanguageConstants.COMMENT_PREFIX + method.getName());
+                    throw new RuntimeException("Wrong number of args for group prop setter: " + cls.getName() + "#" + method.getName());
                 }
                 if (!View.class.isAssignableFrom(parameterTypes2[0])) {
-                    throw new RuntimeException("First param should be a view subclass to be updated: " + cls.getName() + GherkinLanguageConstants.COMMENT_PREFIX + method.getName());
+                    throw new RuntimeException("First param should be a view subclass to be updated: " + cls.getName() + "#" + method.getName());
                 }
                 if (parameterTypes2[1] != Integer.TYPE) {
-                    throw new RuntimeException("Second argument should be property index: " + cls.getName() + GherkinLanguageConstants.COMMENT_PREFIX + method.getName());
+                    throw new RuntimeException("Second argument should be property index: " + cls.getName() + "#" + method.getName());
                 }
                 createPropSetters(reactPropGroup, method, parameterTypes2[2], map);
             }
@@ -484,7 +483,7 @@ class ViewManagersPropertyCache {
             if (reactProp != null) {
                 Class<?>[] parameterTypes = method.getParameterTypes();
                 if (parameterTypes.length != 1) {
-                    throw new RuntimeException("Wrong number of args for prop setter: " + cls.getName() + GherkinLanguageConstants.COMMENT_PREFIX + method.getName());
+                    throw new RuntimeException("Wrong number of args for prop setter: " + cls.getName() + "#" + method.getName());
                 }
                 map.put(reactProp.name(), createPropSetter(reactProp, method, parameterTypes[0]));
             }
@@ -492,10 +491,10 @@ class ViewManagersPropertyCache {
             if (reactPropGroup != null) {
                 Class<?>[] parameterTypes2 = method.getParameterTypes();
                 if (parameterTypes2.length != 2) {
-                    throw new RuntimeException("Wrong number of args for group prop setter: " + cls.getName() + GherkinLanguageConstants.COMMENT_PREFIX + method.getName());
+                    throw new RuntimeException("Wrong number of args for group prop setter: " + cls.getName() + "#" + method.getName());
                 }
                 if (parameterTypes2[0] != Integer.TYPE) {
-                    throw new RuntimeException("Second argument should be property index: " + cls.getName() + GherkinLanguageConstants.COMMENT_PREFIX + method.getName());
+                    throw new RuntimeException("Second argument should be property index: " + cls.getName() + "#" + method.getName());
                 }
                 createPropSetters(reactPropGroup, method, parameterTypes2[1], map);
             }

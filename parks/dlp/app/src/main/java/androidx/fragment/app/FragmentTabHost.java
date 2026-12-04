@@ -15,10 +15,9 @@ import android.widget.TabHost;
 import android.widget.TabWidget;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.ArrayList;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @Deprecated
 public class FragmentTabHost extends TabHost implements TabHost.OnTabChangeListener {
     private boolean mAttached;
@@ -122,10 +121,10 @@ public class FragmentTabHost extends TabHost implements TabHost.OnTabChangeListe
             TabWidget tabWidget = new TabWidget(context);
             tabWidget.setId(R.id.tabs);
             tabWidget.setOrientation(0);
-            linearLayout.addView(tabWidget, new LinearLayout.LayoutParams(-1, -2, BitmapDescriptorFactory.HUE_RED));
+            linearLayout.addView(tabWidget, new LinearLayout.LayoutParams(-1, -2, 0.0f));
             FrameLayout frameLayout = new FrameLayout(context);
             frameLayout.setId(R.id.tabcontent);
-            linearLayout.addView(frameLayout, new LinearLayout.LayoutParams(0, 0, BitmapDescriptorFactory.HUE_RED));
+            linearLayout.addView(frameLayout, new LinearLayout.LayoutParams(0, 0, 0.0f));
             FrameLayout frameLayout2 = new FrameLayout(context);
             this.mRealTabContent = frameLayout2;
             frameLayout2.setId(this.mContainerId);

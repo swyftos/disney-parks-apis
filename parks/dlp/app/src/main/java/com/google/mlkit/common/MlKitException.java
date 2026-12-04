@@ -7,7 +7,7 @@ import com.google.android.gms.common.internal.Preconditions;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class MlKitException extends Exception {
     public static final int ABORTED = 10;
     public static final int ALREADY_EXISTS = 6;

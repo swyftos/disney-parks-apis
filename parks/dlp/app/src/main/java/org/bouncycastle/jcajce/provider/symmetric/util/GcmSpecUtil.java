@@ -13,12 +13,10 @@ import org.bouncycastle.crypto.params.AEADParameters;
 import org.bouncycastle.crypto.params.KeyParameter;
 import org.bouncycastle.util.Integers;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class GcmSpecUtil {
     static final Class gcmSpecClass;
-
-    /* JADX INFO: renamed from: iv */
-    static final Method f4647iv;
+    static final Method iv;
     static final Method tLen;
 
     static {
@@ -32,7 +30,7 @@ public class GcmSpecUtil {
             methodExtractMethod = null;
             tLen = null;
         }
-        f4647iv = methodExtractMethod;
+        iv = methodExtractMethod;
     }
 
     static AEADParameters extractAeadParameters(final KeyParameter keyParameter, final AlgorithmParameterSpec algorithmParameterSpec) throws InvalidAlgorithmParameterException {
@@ -40,7 +38,7 @@ public class GcmSpecUtil {
             return (AEADParameters) AccessController.doPrivileged(new PrivilegedExceptionAction() { // from class: org.bouncycastle.jcajce.provider.symmetric.util.GcmSpecUtil.2
                 @Override // java.security.PrivilegedExceptionAction
                 public Object run() {
-                    return new AEADParameters(keyParameter, ((Integer) GcmSpecUtil.tLen.invoke(algorithmParameterSpec, new Object[0])).intValue(), (byte[]) GcmSpecUtil.f4647iv.invoke(algorithmParameterSpec, new Object[0]));
+                    return new AEADParameters(keyParameter, ((Integer) GcmSpecUtil.tLen.invoke(algorithmParameterSpec, new Object[0])).intValue(), (byte[]) GcmSpecUtil.iv.invoke(algorithmParameterSpec, new Object[0]));
                 }
             });
         } catch (Exception unused) {
@@ -53,7 +51,7 @@ public class GcmSpecUtil {
             return (GCMParameters) AccessController.doPrivileged(new PrivilegedExceptionAction() { // from class: org.bouncycastle.jcajce.provider.symmetric.util.GcmSpecUtil.3
                 @Override // java.security.PrivilegedExceptionAction
                 public Object run() {
-                    return new GCMParameters((byte[]) GcmSpecUtil.f4647iv.invoke(algorithmParameterSpec, new Object[0]), ((Integer) GcmSpecUtil.tLen.invoke(algorithmParameterSpec, new Object[0])).intValue() / 8);
+                    return new GCMParameters((byte[]) GcmSpecUtil.iv.invoke(algorithmParameterSpec, new Object[0]), ((Integer) GcmSpecUtil.tLen.invoke(algorithmParameterSpec, new Object[0])).intValue() / 8);
                 }
             });
         } catch (Exception unused) {

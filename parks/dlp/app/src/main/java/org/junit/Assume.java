@@ -4,52 +4,61 @@ import java.util.Arrays;
 import org.hamcrest.CoreMatchers;
 import org.hamcrest.Matcher;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class Assume {
     @Deprecated
     public Assume() {
     }
 
-    public static void assumeTrue(boolean z) {
-        assumeThat(Boolean.valueOf(z), CoreMatchers.m2118is(Boolean.TRUE));
+    /* JADX INFO: Thrown type has an unknown type hierarchy: org.junit.internal.AssumptionViolatedException */
+    public static void assumeTrue(boolean z) throws org.junit.internal.AssumptionViolatedException {
+        assumeThat(Boolean.valueOf(z), CoreMatchers.is(Boolean.TRUE));
     }
 
-    public static void assumeFalse(boolean z) {
-        assumeThat(Boolean.valueOf(z), CoreMatchers.m2118is(Boolean.FALSE));
+    /* JADX INFO: Thrown type has an unknown type hierarchy: org.junit.internal.AssumptionViolatedException */
+    public static void assumeFalse(boolean z) throws org.junit.internal.AssumptionViolatedException {
+        assumeThat(Boolean.valueOf(z), CoreMatchers.is(Boolean.FALSE));
     }
 
-    public static void assumeTrue(String str, boolean z) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: org.junit.internal.AssumptionViolatedException */
+    public static void assumeTrue(String str, boolean z) throws org.junit.internal.AssumptionViolatedException {
         if (!z) {
             throw new AssumptionViolatedException(str);
         }
     }
 
-    public static void assumeFalse(String str, boolean z) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: org.junit.internal.AssumptionViolatedException */
+    public static void assumeFalse(String str, boolean z) throws org.junit.internal.AssumptionViolatedException {
         assumeTrue(str, !z);
     }
 
-    public static void assumeNotNull(Object... objArr) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: org.junit.internal.AssumptionViolatedException */
+    public static void assumeNotNull(Object... objArr) throws org.junit.internal.AssumptionViolatedException {
         assumeThat(objArr, CoreMatchers.notNullValue());
         assumeThat(Arrays.asList(objArr), CoreMatchers.everyItem(CoreMatchers.notNullValue()));
     }
 
-    public static <T> void assumeThat(T t, Matcher<T> matcher) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: org.junit.internal.AssumptionViolatedException */
+    public static <T> void assumeThat(T t, Matcher<T> matcher) throws org.junit.internal.AssumptionViolatedException {
         if (!matcher.matches(t)) {
             throw new AssumptionViolatedException(t, matcher);
         }
     }
 
-    public static <T> void assumeThat(String str, T t, Matcher<T> matcher) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: org.junit.internal.AssumptionViolatedException */
+    public static <T> void assumeThat(String str, T t, Matcher<T> matcher) throws org.junit.internal.AssumptionViolatedException {
         if (!matcher.matches(t)) {
             throw new AssumptionViolatedException(str, t, matcher);
         }
     }
 
-    public static void assumeNoException(Throwable th) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: org.junit.internal.AssumptionViolatedException */
+    public static void assumeNoException(Throwable th) throws org.junit.internal.AssumptionViolatedException {
         assumeThat(th, CoreMatchers.nullValue());
     }
 
-    public static void assumeNoException(String str, Throwable th) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: org.junit.internal.AssumptionViolatedException */
+    public static void assumeNoException(String str, Throwable th) throws org.junit.internal.AssumptionViolatedException {
         assumeThat(str, th, CoreMatchers.nullValue());
     }
 }

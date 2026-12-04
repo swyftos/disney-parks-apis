@@ -1,6 +1,6 @@
 package io.reactivex.internal.operators.flowable;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import io.reactivex.Flowable;
 import io.reactivex.FlowableSubscriber;
 import io.reactivex.disposables.Disposable;
@@ -22,11 +22,12 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
+import kotlin.jvm.internal.LongCompanionObject;
 import org.reactivestreams.Publisher;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class FlowableFlatMap<T, U> extends AbstractFlowableWithUpstream {
     final int bufferSize;
     final boolean delayErrors;
@@ -98,7 +99,7 @@ public final class FlowableFlatMap<T, U> extends AbstractFlowableWithUpstream {
                 }
                 int i = this.maxConcurrency;
                 if (i == Integer.MAX_VALUE) {
-                    subscription.request(Long.MAX_VALUE);
+                    subscription.request(LongCompanionObject.MAX_VALUE);
                 } else {
                     subscription.request(i);
                 }
@@ -164,7 +165,7 @@ public final class FlowableFlatMap<T, U> extends AbstractFlowableWithUpstream {
                 innerSubscriberArr2 = new InnerSubscriber[length + 1];
                 System.arraycopy(innerSubscriberArr, 0, innerSubscriberArr2, 0, length);
                 innerSubscriberArr2[length] = innerSubscriber;
-            } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.subscribers, innerSubscriberArr, innerSubscriberArr2));
+            } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.subscribers, innerSubscriberArr, innerSubscriberArr2));
             return true;
         }
 
@@ -199,7 +200,7 @@ public final class FlowableFlatMap<T, U> extends AbstractFlowableWithUpstream {
                     System.arraycopy(innerSubscriberArr, i + 1, innerSubscriberArr3, i, (length - i) - 1);
                     innerSubscriberArr2 = innerSubscriberArr3;
                 }
-            } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.subscribers, innerSubscriberArr, innerSubscriberArr2));
+            } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.subscribers, innerSubscriberArr, innerSubscriberArr2));
         }
 
         SimpleQueue getMainQueue() {
@@ -221,7 +222,7 @@ public final class FlowableFlatMap<T, U> extends AbstractFlowableWithUpstream {
                 SimpleQueue mainQueue = this.queue;
                 if (j != 0 && (mainQueue == null || mainQueue.isEmpty())) {
                     this.downstream.onNext(obj);
-                    if (j != Long.MAX_VALUE) {
+                    if (j != LongCompanionObject.MAX_VALUE) {
                         this.requested.decrementAndGet();
                     }
                     if (this.maxConcurrency != Integer.MAX_VALUE && !this.cancelled) {
@@ -270,7 +271,7 @@ public final class FlowableFlatMap<T, U> extends AbstractFlowableWithUpstream {
                 SimpleQueue innerQueue = innerSubscriber.queue;
                 if (j != 0 && (innerQueue == null || innerQueue.isEmpty())) {
                     this.downstream.onNext(obj);
-                    if (j != Long.MAX_VALUE) {
+                    if (j != LongCompanionObject.MAX_VALUE) {
                         this.requested.decrementAndGet();
                     }
                     innerSubscriber.requestMore(1L);
@@ -366,7 +367,7 @@ public final class FlowableFlatMap<T, U> extends AbstractFlowableWithUpstream {
             while (!checkTerminate()) {
                 SimplePlainQueue simplePlainQueue = this.queue;
                 long jAddAndGet = this.requested.get();
-                boolean z2 = jAddAndGet == Long.MAX_VALUE;
+                boolean z2 = jAddAndGet == LongCompanionObject.MAX_VALUE;
                 long j4 = 0;
                 long j5 = 0;
                 if (simplePlainQueue != null) {
@@ -389,7 +390,7 @@ public final class FlowableFlatMap<T, U> extends AbstractFlowableWithUpstream {
                             obj = objPoll;
                         }
                         if (j6 != 0) {
-                            jAddAndGet = z2 ? Long.MAX_VALUE : this.requested.addAndGet(-j6);
+                            jAddAndGet = z2 ? LongCompanionObject.MAX_VALUE : this.requested.addAndGet(-j6);
                         }
                         if (jAddAndGet == 0) {
                             break;
@@ -417,18 +418,18 @@ public final class FlowableFlatMap<T, U> extends AbstractFlowableWithUpstream {
                 if (length != 0) {
                     long j7 = this.lastId;
                     int i4 = this.lastIndex;
-                    if (length <= i4 || innerSubscriberArr[i4].f3856id != j7) {
+                    if (length <= i4 || innerSubscriberArr[i4].id != j7) {
                         if (length <= i4) {
                             i4 = 0;
                         }
-                        for (int i5 = 0; i5 < length && innerSubscriberArr[i4].f3856id != j7; i5++) {
+                        for (int i5 = 0; i5 < length && innerSubscriberArr[i4].id != j7; i5++) {
                             i4++;
                             if (i4 == length) {
                                 i4 = 0;
                             }
                         }
                         this.lastIndex = i4;
-                        this.lastId = innerSubscriberArr[i4].f3856id;
+                        this.lastId = innerSubscriberArr[i4].id;
                     }
                     int i6 = i4;
                     boolean z4 = false;
@@ -484,7 +485,7 @@ public final class FlowableFlatMap<T, U> extends AbstractFlowableWithUpstream {
                                     }
                                 }
                                 if (j8 != j4) {
-                                    jAddAndGet = !z2 ? this.requested.addAndGet(-j8) : Long.MAX_VALUE;
+                                    jAddAndGet = !z2 ? this.requested.addAndGet(-j8) : LongCompanionObject.MAX_VALUE;
                                     innerSubscriber.requestMore(j8);
                                     j3 = 0;
                                 } else {
@@ -522,7 +523,7 @@ public final class FlowableFlatMap<T, U> extends AbstractFlowableWithUpstream {
                         return;
                     }
                     this.lastIndex = i6;
-                    this.lastId = innerSubscriberArr[i6].f3856id;
+                    this.lastId = innerSubscriberArr[i6].id;
                     j2 = j5;
                     j = 0;
                 } else {
@@ -605,16 +606,14 @@ public final class FlowableFlatMap<T, U> extends AbstractFlowableWithUpstream {
         final int bufferSize;
         volatile boolean done;
         int fusionMode;
-
-        /* JADX INFO: renamed from: id */
-        final long f3856id;
+        final long id;
         final int limit;
         final MergeSubscriber parent;
         long produced;
         volatile SimpleQueue queue;
 
         InnerSubscriber(MergeSubscriber mergeSubscriber, long j) {
-            this.f3856id = j;
+            this.id = j;
             this.parent = mergeSubscriber;
             int i = mergeSubscriber.bufferSize;
             this.bufferSize = i;

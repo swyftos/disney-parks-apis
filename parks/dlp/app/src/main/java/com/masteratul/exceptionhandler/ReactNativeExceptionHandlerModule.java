@@ -8,7 +8,7 @@ import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.bridge.ReactContextBaseJavaModule;
 import com.facebook.react.bridge.ReactMethod;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ReactNativeExceptionHandlerModule extends ReactContextBaseJavaModule {
     private static Class errorIntentTargetClass = DefaultErrorScreen.class;
     private static NativeExceptionHandlerIfc nativeExceptionHandler;
@@ -22,7 +22,6 @@ public class ReactNativeExceptionHandlerModule extends ReactContextBaseJavaModul
         this.reactContext = reactApplicationContext;
     }
 
-    @Override // com.facebook.react.bridge.NativeModule
     public String getName() {
         return "ReactNativeExceptionHandler";
     }
@@ -35,7 +34,7 @@ public class ReactNativeExceptionHandlerModule extends ReactContextBaseJavaModul
             @Override // java.lang.Thread.UncaughtExceptionHandler
             public void uncaughtException(Thread thread, Throwable th) {
                 String stackTraceString = Log.getStackTraceString(th);
-                ReactNativeExceptionHandlerModule.this.callbackHolder.invoke(stackTraceString);
+                ReactNativeExceptionHandlerModule.this.callbackHolder.invoke(new Object[]{stackTraceString});
                 if (ReactNativeExceptionHandlerModule.nativeExceptionHandler != null) {
                     ReactNativeExceptionHandlerModule.nativeExceptionHandler.handleNativeException(thread, th, ReactNativeExceptionHandlerModule.this.originalHandler);
                     return;

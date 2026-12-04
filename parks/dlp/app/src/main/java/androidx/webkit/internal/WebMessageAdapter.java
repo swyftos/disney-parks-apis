@@ -4,29 +4,28 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.webkit.WebMessageCompat;
 import androidx.webkit.WebMessagePortCompat;
+import androidx.webkit.WebViewFeature;
 import java.lang.reflect.InvocationHandler;
 import java.util.Objects;
 import org.chromium.support_lib_boundary.WebMessageBoundaryInterface;
 import org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface;
 import org.chromium.support_lib_boundary.util.BoundaryInterfaceReflectionUtil;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class WebMessageAdapter implements WebMessageBoundaryInterface {
-    private static final String[] sFeatures = {"WEB_MESSAGE_ARRAY_BUFFER"};
+    private static final String[] sFeatures = {WebViewFeature.WEB_MESSAGE_ARRAY_BUFFER};
     private WebMessageCompat mWebMessageCompat;
 
     public WebMessageAdapter(@NonNull WebMessageCompat webMessageCompat) {
         this.mWebMessageCompat = webMessageCompat;
     }
 
-    @Override // org.chromium.support_lib_boundary.WebMessageBoundaryInterface
     @Nullable
     @Deprecated
     public String getData() {
         return this.mWebMessageCompat.getData();
     }
 
-    @Override // org.chromium.support_lib_boundary.WebMessageBoundaryInterface
     @Nullable
     public InvocationHandler getMessagePayload() {
         WebMessagePayloadAdapter webMessagePayloadAdapter;
@@ -43,7 +42,6 @@ public class WebMessageAdapter implements WebMessageBoundaryInterface {
         return BoundaryInterfaceReflectionUtil.createInvocationHandlerFor(webMessagePayloadAdapter);
     }
 
-    @Override // org.chromium.support_lib_boundary.WebMessageBoundaryInterface
     @Nullable
     public InvocationHandler[] getPorts() {
         WebMessagePortCompat[] ports = this.mWebMessageCompat.getPorts();
@@ -57,7 +55,6 @@ public class WebMessageAdapter implements WebMessageBoundaryInterface {
         return invocationHandlerArr;
     }
 
-    @Override // org.chromium.support_lib_boundary.FeatureFlagHolderBoundaryInterface
     @NonNull
     public String[] getSupportedFeatures() {
         return sFeatures;

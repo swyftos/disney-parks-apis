@@ -6,7 +6,7 @@ import org.bouncycastle.asn1.x500.X500Name;
 import org.bouncycastle.asn1.x500.X500NameStyle;
 import org.bouncycastle.jcajce.interfaces.BCX509Certificate;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class JcaX500NameUtil {
     private static byte[] getEncoded(X500Principal x500Principal) {
         return notNull(x500Principal).getEncoded();

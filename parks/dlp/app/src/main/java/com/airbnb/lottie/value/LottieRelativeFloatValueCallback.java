@@ -3,7 +3,7 @@ package com.airbnb.lottie.value;
 import androidx.annotation.NonNull;
 import com.airbnb.lottie.utils.MiscUtils;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class LottieRelativeFloatValueCallback extends LottieValueCallback<Float> {
     public LottieRelativeFloatValueCallback() {
     }

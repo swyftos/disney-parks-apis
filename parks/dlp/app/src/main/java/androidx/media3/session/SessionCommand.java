@@ -14,7 +14,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class SessionCommand {
     public static final int COMMAND_CODE_CUSTOM = 0;
     public static final int COMMAND_CODE_LIBRARY_GET_LIBRARY_ROOT = 50000;
@@ -22,14 +22,14 @@ public final class SessionCommand {
     public final String customAction;
     public final Bundle customExtras;
     public static final int COMMAND_CODE_SESSION_SET_RATING = 40010;
-    static final ImmutableList SESSION_COMMANDS = ImmutableList.m1517of(Integer.valueOf(COMMAND_CODE_SESSION_SET_RATING));
+    static final ImmutableList SESSION_COMMANDS = ImmutableList.of(Integer.valueOf(COMMAND_CODE_SESSION_SET_RATING));
     public static final int COMMAND_CODE_LIBRARY_SUBSCRIBE = 50001;
     public static final int COMMAND_CODE_LIBRARY_UNSUBSCRIBE = 50002;
     public static final int COMMAND_CODE_LIBRARY_GET_CHILDREN = 50003;
     public static final int COMMAND_CODE_LIBRARY_GET_ITEM = 50004;
     public static final int COMMAND_CODE_LIBRARY_SEARCH = 50005;
     public static final int COMMAND_CODE_LIBRARY_GET_SEARCH_RESULT = 50006;
-    static final ImmutableList LIBRARY_COMMANDS = ImmutableList.m1523of((Integer) 50000, Integer.valueOf(COMMAND_CODE_LIBRARY_SUBSCRIBE), Integer.valueOf(COMMAND_CODE_LIBRARY_UNSUBSCRIBE), Integer.valueOf(COMMAND_CODE_LIBRARY_GET_CHILDREN), Integer.valueOf(COMMAND_CODE_LIBRARY_GET_ITEM), Integer.valueOf(COMMAND_CODE_LIBRARY_SEARCH), Integer.valueOf(COMMAND_CODE_LIBRARY_GET_SEARCH_RESULT));
+    static final ImmutableList LIBRARY_COMMANDS = ImmutableList.of(50000, Integer.valueOf(COMMAND_CODE_LIBRARY_SUBSCRIBE), Integer.valueOf(COMMAND_CODE_LIBRARY_UNSUBSCRIBE), Integer.valueOf(COMMAND_CODE_LIBRARY_GET_CHILDREN), Integer.valueOf(COMMAND_CODE_LIBRARY_GET_ITEM), Integer.valueOf(COMMAND_CODE_LIBRARY_SEARCH), Integer.valueOf(COMMAND_CODE_LIBRARY_GET_SEARCH_RESULT));
     private static final String FIELD_COMMAND_CODE = Util.intToStringMaxRadix(0);
     private static final String FIELD_CUSTOM_ACTION = Util.intToStringMaxRadix(1);
     private static final String FIELD_CUSTOM_EXTRAS = Util.intToStringMaxRadix(2);
@@ -62,7 +62,7 @@ public final class SessionCommand {
     }
 
     public int hashCode() {
-        return Objects.hashCode(this.customAction, Integer.valueOf(this.commandCode));
+        return Objects.hashCode(new Object[]{this.customAction, Integer.valueOf(this.commandCode)});
     }
 
     @UnstableApi

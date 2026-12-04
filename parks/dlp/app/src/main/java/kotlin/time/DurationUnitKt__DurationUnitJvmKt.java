@@ -8,11 +8,10 @@ import kotlin.WasExperimental;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: Access modifiers changed from: package-private */
-/* JADX INFO: loaded from: classes6.dex */
-public abstract class DurationUnitKt__DurationUnitJvmKt {
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
+abstract class DurationUnitKt__DurationUnitJvmKt {
 
-    @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
     public /* synthetic */ class WhenMappings {
         public static final /* synthetic */ int[] $EnumSwitchMapping$0;
 
@@ -53,15 +52,16 @@ public abstract class DurationUnitKt__DurationUnitJvmKt {
     @SinceKotlin(version = "1.8")
     @WasExperimental(markerClass = {ExperimentalTime.class})
     @NotNull
-    public static TimeUnit toTimeUnit(@NotNull DurationUnit durationUnit) {
+    public static final TimeUnit toTimeUnit(@NotNull DurationUnit durationUnit) {
         Intrinsics.checkNotNullParameter(durationUnit, "<this>");
         return durationUnit.getTimeUnit();
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
     @SinceKotlin(version = "1.8")
     @WasExperimental(markerClass = {ExperimentalTime.class})
     @NotNull
-    public static final DurationUnit toDurationUnit(@NotNull TimeUnit timeUnit) {
+    public static final DurationUnit toDurationUnit(@NotNull TimeUnit timeUnit) throws NoWhenBranchMatchedException {
         Intrinsics.checkNotNullParameter(timeUnit, "<this>");
         switch (WhenMappings.$EnumSwitchMapping$0[timeUnit.ordinal()]) {
             case 1:
@@ -84,24 +84,24 @@ public abstract class DurationUnitKt__DurationUnitJvmKt {
     }
 
     @SinceKotlin(version = "1.3")
-    public static final double convertDurationUnit(double d, @NotNull DurationUnit sourceUnit, @NotNull DurationUnit targetUnit) {
-        Intrinsics.checkNotNullParameter(sourceUnit, "sourceUnit");
-        Intrinsics.checkNotNullParameter(targetUnit, "targetUnit");
-        long jConvert = targetUnit.getTimeUnit().convert(1L, sourceUnit.getTimeUnit());
-        return jConvert > 0 ? d * jConvert : d / sourceUnit.getTimeUnit().convert(1L, targetUnit.getTimeUnit());
+    public static final double convertDurationUnit(double d, @NotNull DurationUnit durationUnit, @NotNull DurationUnit durationUnit2) {
+        Intrinsics.checkNotNullParameter(durationUnit, "sourceUnit");
+        Intrinsics.checkNotNullParameter(durationUnit2, "targetUnit");
+        long jConvert = durationUnit2.getTimeUnit().convert(1L, durationUnit.getTimeUnit());
+        return jConvert > 0 ? d * jConvert : d / durationUnit.getTimeUnit().convert(1L, durationUnit2.getTimeUnit());
     }
 
     @SinceKotlin(version = "1.5")
-    public static final long convertDurationUnitOverflow(long j, @NotNull DurationUnit sourceUnit, @NotNull DurationUnit targetUnit) {
-        Intrinsics.checkNotNullParameter(sourceUnit, "sourceUnit");
-        Intrinsics.checkNotNullParameter(targetUnit, "targetUnit");
-        return targetUnit.getTimeUnit().convert(j, sourceUnit.getTimeUnit());
+    public static final long convertDurationUnitOverflow(long j, @NotNull DurationUnit durationUnit, @NotNull DurationUnit durationUnit2) {
+        Intrinsics.checkNotNullParameter(durationUnit, "sourceUnit");
+        Intrinsics.checkNotNullParameter(durationUnit2, "targetUnit");
+        return durationUnit2.getTimeUnit().convert(j, durationUnit.getTimeUnit());
     }
 
     @SinceKotlin(version = "1.5")
-    public static final long convertDurationUnit(long j, @NotNull DurationUnit sourceUnit, @NotNull DurationUnit targetUnit) {
-        Intrinsics.checkNotNullParameter(sourceUnit, "sourceUnit");
-        Intrinsics.checkNotNullParameter(targetUnit, "targetUnit");
-        return targetUnit.getTimeUnit().convert(j, sourceUnit.getTimeUnit());
+    public static final long convertDurationUnit(long j, @NotNull DurationUnit durationUnit, @NotNull DurationUnit durationUnit2) {
+        Intrinsics.checkNotNullParameter(durationUnit, "sourceUnit");
+        Intrinsics.checkNotNullParameter(durationUnit2, "targetUnit");
+        return durationUnit2.getTimeUnit().convert(j, durationUnit.getTimeUnit());
     }
 }

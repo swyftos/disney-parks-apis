@@ -8,7 +8,7 @@ import java.util.Set;
 import java.util.WeakHashMap;
 import javax.annotation.concurrent.NotThreadSafe;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @NotThreadSafe
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class RetainingDataSourceSupplier<T> implements Supplier<DataSource<T>> {

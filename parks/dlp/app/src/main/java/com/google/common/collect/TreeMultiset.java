@@ -20,7 +20,7 @@ import java.util.Objects;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible(emulated = true)
 public final class TreeMultiset<E> extends AbstractSortedMultiset implements Serializable {
 
@@ -178,7 +178,7 @@ public final class TreeMultiset<E> extends AbstractSortedMultiset implements Ser
             return aggregateBelowRange(aggregate, avlNode.left);
         }
         if (iCompare == 0) {
-            int i = C39774.$SwitchMap$com$google$common$collect$BoundType[this.range.getLowerBoundType().ordinal()];
+            int i = AnonymousClass4.$SwitchMap$com$google$common$collect$BoundType[this.range.getLowerBoundType().ordinal()];
             if (i != 1) {
                 if (i != 2) {
                     throw new AssertionError();
@@ -194,8 +194,8 @@ public final class TreeMultiset<E> extends AbstractSortedMultiset implements Ser
         return jTreeAggregate + jAggregateBelowRange;
     }
 
-    /* JADX INFO: renamed from: com.google.common.collect.TreeMultiset$4 */
-    static /* synthetic */ class C39774 {
+    /* JADX INFO: renamed from: com.google.common.collect.TreeMultiset$4, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass4 {
         static final /* synthetic */ int[] $SwitchMap$com$google$common$collect$BoundType;
 
         static {
@@ -223,7 +223,7 @@ public final class TreeMultiset<E> extends AbstractSortedMultiset implements Ser
             return aggregateAboveRange(aggregate, avlNode.right);
         }
         if (iCompare == 0) {
-            int i = C39774.$SwitchMap$com$google$common$collect$BoundType[this.range.getUpperBoundType().ordinal()];
+            int i = AnonymousClass4.$SwitchMap$com$google$common$collect$BoundType[this.range.getUpperBoundType().ordinal()];
             if (i != 1) {
                 if (i != 2) {
                     throw new AssertionError();

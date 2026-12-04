@@ -1,13 +1,12 @@
 package kotlin.reflect.jvm.internal.impl.load.java;
 
-import ch.qos.logback.core.CoreConstants;
 import kotlin.KotlinVersion;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class JavaNullabilityAnnotationsStatus {
 
     @NotNull
@@ -31,20 +30,20 @@ public final class JavaNullabilityAnnotationsStatus {
     public int hashCode() {
         int iHashCode = this.reportLevelBefore.hashCode() * 31;
         KotlinVersion kotlinVersion = this.sinceVersion;
-        return ((iHashCode + (kotlinVersion == null ? 0 : kotlinVersion.getVersion())) * 31) + this.reportLevelAfter.hashCode();
+        return ((iHashCode + (kotlinVersion == null ? 0 : kotlinVersion.hashCode())) * 31) + this.reportLevelAfter.hashCode();
     }
 
     @NotNull
     public String toString() {
-        return "JavaNullabilityAnnotationsStatus(reportLevelBefore=" + this.reportLevelBefore + ", sinceVersion=" + this.sinceVersion + ", reportLevelAfter=" + this.reportLevelAfter + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+        return "JavaNullabilityAnnotationsStatus(reportLevelBefore=" + this.reportLevelBefore + ", sinceVersion=" + this.sinceVersion + ", reportLevelAfter=" + this.reportLevelAfter + ')';
     }
 
-    public JavaNullabilityAnnotationsStatus(@NotNull ReportLevel reportLevelBefore, @Nullable KotlinVersion kotlinVersion, @NotNull ReportLevel reportLevelAfter) {
-        Intrinsics.checkNotNullParameter(reportLevelBefore, "reportLevelBefore");
-        Intrinsics.checkNotNullParameter(reportLevelAfter, "reportLevelAfter");
-        this.reportLevelBefore = reportLevelBefore;
+    public JavaNullabilityAnnotationsStatus(@NotNull ReportLevel reportLevel, @Nullable KotlinVersion kotlinVersion, @NotNull ReportLevel reportLevel2) {
+        Intrinsics.checkNotNullParameter(reportLevel, "reportLevelBefore");
+        Intrinsics.checkNotNullParameter(reportLevel2, "reportLevelAfter");
+        this.reportLevelBefore = reportLevel;
         this.sinceVersion = kotlinVersion;
-        this.reportLevelAfter = reportLevelAfter;
+        this.reportLevelAfter = reportLevel2;
     }
 
     @NotNull

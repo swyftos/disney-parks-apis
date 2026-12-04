@@ -22,7 +22,7 @@ import org.junit.rules.TestRule;
 import org.junit.runner.Description;
 import org.junit.runners.model.Statement;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @Deprecated
 public class ActivityTestRule<T extends Activity> implements TestRule {
     volatile WeakReference activity;
@@ -87,7 +87,6 @@ public class ActivityTestRule<T extends Activity> implements TestRule {
         return t;
     }
 
-    @Override // org.junit.rules.TestRule
     public Statement apply(Statement statement, Description description) {
         return new ActivityStatement(statement);
     }
@@ -199,7 +198,6 @@ public class ActivityTestRule<T extends Activity> implements TestRule {
             this.base = statement;
         }
 
-        @Override // org.junit.runners.model.Statement
         public void evaluate() {
             MonitoringInstrumentation monitoringInstrumentation = ActivityTestRule.this.instrumentation instanceof MonitoringInstrumentation ? (MonitoringInstrumentation) ActivityTestRule.this.instrumentation : null;
             try {

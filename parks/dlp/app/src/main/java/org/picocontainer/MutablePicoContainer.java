@@ -3,7 +3,7 @@ package org.picocontainer;
 import java.util.Properties;
 import org.picocontainer.lifecycle.LifecycleState;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public interface MutablePicoContainer extends PicoContainer, Startable, Disposable {
     MutablePicoContainer addAdapter(ComponentAdapter<?> componentAdapter);
 
@@ -15,8 +15,7 @@ public interface MutablePicoContainer extends PicoContainer, Startable, Disposab
 
     MutablePicoContainer addConfig(String str, Object obj);
 
-    /* JADX INFO: renamed from: as */
-    MutablePicoContainer mo2129as(Properties... propertiesArr);
+    MutablePicoContainer as(Properties... propertiesArr);
 
     MutablePicoContainer change(Properties... propertiesArr);
 

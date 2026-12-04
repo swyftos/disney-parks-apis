@@ -6,7 +6,7 @@ import kotlin.collections.ArraysKt;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final class FailedSpecification extends SpecificationComputer {
     private final WindowStrictModeException exception;
     private final Logger logger;
@@ -15,7 +15,7 @@ final class FailedSpecification extends SpecificationComputer {
     private final Object value;
     private final SpecificationComputer.VerificationMode verificationMode;
 
-    @Metadata(m1837k = 3, m1838mv = {1, 6, 0}, m1840xi = 48)
+    @Metadata(k = 3, mv = {1, 6, 0}, xi = 48)
     public /* synthetic */ class WhenMappings {
         public static final /* synthetic */ int[] $EnumSwitchMapping$0;
 
@@ -29,24 +29,24 @@ final class FailedSpecification extends SpecificationComputer {
     }
 
     @Override // androidx.window.core.SpecificationComputer
-    public SpecificationComputer require(String message, Function1 condition) {
-        Intrinsics.checkNotNullParameter(message, "message");
-        Intrinsics.checkNotNullParameter(condition, "condition");
+    public SpecificationComputer require(String str, Function1 function1) {
+        Intrinsics.checkNotNullParameter(str, "message");
+        Intrinsics.checkNotNullParameter(function1, "condition");
         return this;
     }
 
-    public FailedSpecification(Object value, String tag, String message, Logger logger, SpecificationComputer.VerificationMode verificationMode) {
-        Intrinsics.checkNotNullParameter(value, "value");
-        Intrinsics.checkNotNullParameter(tag, "tag");
-        Intrinsics.checkNotNullParameter(message, "message");
+    public FailedSpecification(Object obj, String str, String str2, Logger logger, SpecificationComputer.VerificationMode verificationMode) {
+        Intrinsics.checkNotNullParameter(obj, "value");
+        Intrinsics.checkNotNullParameter(str, "tag");
+        Intrinsics.checkNotNullParameter(str2, "message");
         Intrinsics.checkNotNullParameter(logger, "logger");
         Intrinsics.checkNotNullParameter(verificationMode, "verificationMode");
-        this.value = value;
-        this.tag = tag;
-        this.message = message;
+        this.value = obj;
+        this.tag = str;
+        this.message = str2;
         this.logger = logger;
         this.verificationMode = verificationMode;
-        WindowStrictModeException windowStrictModeException = new WindowStrictModeException(createMessage(value, message));
+        WindowStrictModeException windowStrictModeException = new WindowStrictModeException(createMessage(obj, str2));
         StackTraceElement[] stackTrace = windowStrictModeException.getStackTrace();
         Intrinsics.checkNotNullExpressionValue(stackTrace, "stackTrace");
         Object[] array = ArraysKt.drop(stackTrace, 2).toArray(new StackTraceElement[0]);
@@ -57,8 +57,9 @@ final class FailedSpecification extends SpecificationComputer {
         this.exception = windowStrictModeException;
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
     @Override // androidx.window.core.SpecificationComputer
-    public Object compute() throws WindowStrictModeException {
+    public Object compute() throws NoWhenBranchMatchedException, WindowStrictModeException {
         int i = WhenMappings.$EnumSwitchMapping$0[this.verificationMode.ordinal()];
         if (i == 1) {
             throw this.exception;

@@ -1,13 +1,13 @@
 package org.hamcrest;
 
-import gherkin.GherkinLanguageConstants;
 import java.util.Arrays;
 import java.util.Iterator;
 import kotlin.text.Typography;
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
 import org.hamcrest.internal.ArrayIterator;
 import org.hamcrest.internal.SelfDescribingValueIterator;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class BaseDescription implements Description {
     protected abstract void append(char c);
 
@@ -26,7 +26,7 @@ public abstract class BaseDescription implements Description {
     @Override // org.hamcrest.Description
     public Description appendValue(Object obj) {
         if (obj == null) {
-            append("null");
+            append(AbstractJsonLexerKt.NULL);
         } else if (obj instanceof String) {
             toJavaSyntax((String) obj);
         } else if (obj instanceof Character) {
@@ -59,7 +59,7 @@ public abstract class BaseDescription implements Description {
         try {
             return String.valueOf(obj);
         } catch (Exception unused) {
-            return obj.getClass().getName() + GherkinLanguageConstants.TAG_PREFIX + Integer.toHexString(obj.hashCode());
+            return obj.getClass().getName() + "@" + Integer.toHexString(obj.hashCode());
         }
     }
 

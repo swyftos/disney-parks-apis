@@ -1,6 +1,6 @@
 package org.slf4j.event;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public enum Level {
     ERROR(40, "ERROR"),
     WARN(30, "WARN"),

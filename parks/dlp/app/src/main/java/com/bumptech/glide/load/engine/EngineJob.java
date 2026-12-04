@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class EngineJob implements DecodeJob.Callback, FactoryPools.Poolable {
     private static final EngineResourceFactory DEFAULT_FACTORY = new EngineResourceFactory();
     private final GlideExecutor animationExecutor;
@@ -176,7 +176,7 @@ class EngineJob implements DecodeJob.Callback, FactoryPools.Poolable {
                 incrementPendingCallbacks(resourceCallbacksAndExecutorsCopy.size() + 1);
                 this.engineJobListener.onEngineJobComplete(this, this.key, this.engineResource);
                 for (ResourceCallbackAndExecutor resourceCallbackAndExecutor : resourceCallbacksAndExecutorsCopy) {
-                    resourceCallbackAndExecutor.executor.execute(new CallResourceReady(resourceCallbackAndExecutor.f1025cb));
+                    resourceCallbackAndExecutor.executor.execute(new CallResourceReady(resourceCallbackAndExecutor.cb));
                 }
                 decrementPendingCallbacks();
             } catch (Throwable th) {
@@ -278,7 +278,7 @@ class EngineJob implements DecodeJob.Callback, FactoryPools.Poolable {
                 incrementPendingCallbacks(resourceCallbacksAndExecutorsCopy.size() + 1);
                 this.engineJobListener.onEngineJobComplete(this, key, null);
                 for (ResourceCallbackAndExecutor resourceCallbackAndExecutor : resourceCallbacksAndExecutorsCopy) {
-                    resourceCallbackAndExecutor.executor.execute(new CallLoadFailed(resourceCallbackAndExecutor.f1025cb));
+                    resourceCallbackAndExecutor.executor.execute(new CallLoadFailed(resourceCallbackAndExecutor.cb));
                 }
                 decrementPendingCallbacks();
             } catch (Throwable th) {
@@ -293,21 +293,19 @@ class EngineJob implements DecodeJob.Callback, FactoryPools.Poolable {
     }
 
     private class CallLoadFailed implements Runnable {
-
-        /* JADX INFO: renamed from: cb */
-        private final ResourceCallback f1023cb;
+        private final ResourceCallback cb;
 
         CallLoadFailed(ResourceCallback resourceCallback) {
-            this.f1023cb = resourceCallback;
+            this.cb = resourceCallback;
         }
 
         @Override // java.lang.Runnable
         public void run() {
-            synchronized (this.f1023cb.getLock()) {
+            synchronized (this.cb.getLock()) {
                 synchronized (EngineJob.this) {
                     try {
-                        if (EngineJob.this.cbs.contains(this.f1023cb)) {
-                            EngineJob.this.callCallbackOnLoadFailed(this.f1023cb);
+                        if (EngineJob.this.cbs.contains(this.cb)) {
+                            EngineJob.this.callCallbackOnLoadFailed(this.cb);
                         }
                         EngineJob.this.decrementPendingCallbacks();
                     } catch (Throwable th) {
@@ -319,23 +317,21 @@ class EngineJob implements DecodeJob.Callback, FactoryPools.Poolable {
     }
 
     private class CallResourceReady implements Runnable {
-
-        /* JADX INFO: renamed from: cb */
-        private final ResourceCallback f1024cb;
+        private final ResourceCallback cb;
 
         CallResourceReady(ResourceCallback resourceCallback) {
-            this.f1024cb = resourceCallback;
+            this.cb = resourceCallback;
         }
 
         @Override // java.lang.Runnable
         public void run() {
-            synchronized (this.f1024cb.getLock()) {
+            synchronized (this.cb.getLock()) {
                 synchronized (EngineJob.this) {
                     try {
-                        if (EngineJob.this.cbs.contains(this.f1024cb)) {
+                        if (EngineJob.this.cbs.contains(this.cb)) {
                             EngineJob.this.engineResource.acquire();
-                            EngineJob.this.callCallbackOnResourceReady(this.f1024cb);
-                            EngineJob.this.removeCallback(this.f1024cb);
+                            EngineJob.this.callCallbackOnResourceReady(this.cb);
+                            EngineJob.this.removeCallback(this.cb);
                         }
                         EngineJob.this.decrementPendingCallbacks();
                     } catch (Throwable th) {
@@ -396,25 +392,23 @@ class EngineJob implements DecodeJob.Callback, FactoryPools.Poolable {
     }
 
     static final class ResourceCallbackAndExecutor {
-
-        /* JADX INFO: renamed from: cb */
-        final ResourceCallback f1025cb;
+        final ResourceCallback cb;
         final Executor executor;
 
         ResourceCallbackAndExecutor(ResourceCallback resourceCallback, Executor executor) {
-            this.f1025cb = resourceCallback;
+            this.cb = resourceCallback;
             this.executor = executor;
         }
 
         public boolean equals(Object obj) {
             if (obj instanceof ResourceCallbackAndExecutor) {
-                return this.f1025cb.equals(((ResourceCallbackAndExecutor) obj).f1025cb);
+                return this.cb.equals(((ResourceCallbackAndExecutor) obj).cb);
             }
             return false;
         }
 
         public int hashCode() {
-            return this.f1025cb.hashCode();
+            return this.cb.hashCode();
         }
     }
 

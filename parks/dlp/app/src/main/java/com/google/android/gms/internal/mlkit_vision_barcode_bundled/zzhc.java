@@ -1,8 +1,6 @@
 package com.google.android.gms.internal.mlkit_vision_barcode_bundled;
 
-import com.google.common.base.Ascii;
-
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzhc extends zzhb {
     zzhc() {
     }
@@ -75,7 +73,7 @@ final class zzhc extends zzhb {
                 i2 = i9;
                 i4 = b5;
             }
-            if (b4 <= -65 && (((b << Ascii.f3525FS) + (b4 + 112)) >> 30) == 0 && i4 <= -65) {
+            if (b4 <= -65 && (((b << 28) + (b4 + 112)) >> 30) == 0 && i4 <= -65) {
                 i5 = i2 + 1;
             }
             return -1;
@@ -108,7 +106,7 @@ final class zzhc extends zzhb {
                     }
                     int i11 = i2 + 2;
                     byte b7 = bArr[i10];
-                    if (b7 <= -65 && (((b6 << Ascii.f3525FS) + (b7 + 112)) >> 30) == 0) {
+                    if (b7 <= -65 && (((b6 << 28) + (b7 + 112)) >> 30) == 0) {
                         int i12 = i2 + 3;
                         if (bArr[i11] <= -65) {
                             i2 += 4;

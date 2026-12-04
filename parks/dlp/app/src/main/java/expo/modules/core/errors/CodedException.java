@@ -2,7 +2,7 @@ package expo.modules.core.errors;
 
 import expo.modules.core.interfaces.CodedThrowable;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class CodedException extends Exception implements CodedThrowable {
     public CodedException(String str) {
         super(str);

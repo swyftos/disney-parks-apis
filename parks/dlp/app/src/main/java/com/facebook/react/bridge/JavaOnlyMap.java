@@ -1,8 +1,8 @@
 package com.facebook.react.bridge;
 
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
-import com.urbanairship.channel.AttributeMutation;
-import com.urbanairship.json.matchers.ExactValueMatcher;
+import com.disney.id.android.crypto.BasicCrypto;
+import com.disney.id.android.tracker.OneIDTrackerEvent;
+import com.facebook.react.devsupport.StackTraceHelper;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -17,8 +17,8 @@ import kotlin.jvm.internal.SourceDebugExtension;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
-@Metadata(m1835d1 = {"\u0000v\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0011\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010%\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0004\n\u0002\u0010\u0006\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\t\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010(\n\u0002\u0010&\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0002\b\u0006\u0018\u0000 ;2\u00020\u00012\u00020\u0002:\u0001;B\u0007¢\u0006\u0004\b\u0003\u0010\u0004B!\b\u0012\u0012\u0016\u0010\u0005\u001a\f\u0012\b\b\u0001\u0012\u0004\u0018\u00010\u00070\u0006\"\u0004\u0018\u00010\u0007¢\u0006\u0004\b\u0003\u0010\bJ\u0010\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000bH\u0016J\u0010\u0010\u000f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000bH\u0016J\u0010\u0010\u0010\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000bH\u0016J\u0010\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u000e\u001a\u00020\u000bH\u0016J\u0010\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u000e\u001a\u00020\u000bH\u0016J\u0010\u0010\u0015\u001a\u00020\u00162\u0006\u0010\u000e\u001a\u00020\u000bH\u0016J\u0012\u0010\u0017\u001a\u0004\u0018\u00010\u000b2\u0006\u0010\u000e\u001a\u00020\u000bH\u0016J\u0012\u0010\u0018\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u000e\u001a\u00020\u000bH\u0016J\u0012\u0010\u0019\u001a\u0004\u0018\u00010\u001a2\u0006\u0010\u000e\u001a\u00020\u000bH\u0016J\u0010\u0010\u001b\u001a\u00020\u001c2\u0006\u0010\u000e\u001a\u00020\u000bH\u0016J\u0010\u0010\u001d\u001a\u00020\u001e2\u0006\u0010\u000e\u001a\u00020\u000bH\u0016J\b\u0010$\u001a\u00020%H\u0016J\u0018\u0010&\u001a\u00020'2\u0006\u0010(\u001a\u00020\u000b2\u0006\u0010)\u001a\u00020\rH\u0016J\u0018\u0010*\u001a\u00020'2\u0006\u0010(\u001a\u00020\u000b2\u0006\u0010)\u001a\u00020\u0012H\u0016J\u0018\u0010+\u001a\u00020'2\u0006\u0010(\u001a\u00020\u000b2\u0006\u0010)\u001a\u00020\u0014H\u0016J\u0018\u0010,\u001a\u00020'2\u0006\u0010(\u001a\u00020\u000b2\u0006\u0010)\u001a\u00020\u0016H\u0016J\u001a\u0010-\u001a\u00020'2\u0006\u0010(\u001a\u00020\u000b2\b\u0010)\u001a\u0004\u0018\u00010\u000bH\u0016J\u0010\u0010.\u001a\u00020'2\u0006\u0010(\u001a\u00020\u000bH\u0016J\u001a\u0010/\u001a\u00020'2\u0006\u0010(\u001a\u00020\u000b2\b\u0010)\u001a\u0004\u0018\u00010\u0001H\u0016J\u0010\u00100\u001a\u00020'2\u0006\u00101\u001a\u00020\u0001H\u0016J\b\u00102\u001a\u00020\u0002H\u0016J\u001a\u00103\u001a\u00020'2\u0006\u0010(\u001a\u00020\u000b2\b\u0010)\u001a\u0004\u0018\u00010\u001aH\u0016J\u000e\u00104\u001a\u00020'2\u0006\u0010(\u001a\u00020\u000bJ\u0016\u00105\u001a\u0010\u0012\u0004\u0012\u00020\u000b\u0012\u0006\u0012\u0004\u0018\u00010\u000706H\u0016J\b\u00107\u001a\u00020\u000bH\u0016J\u0013\u00108\u001a\u00020\r2\b\u00109\u001a\u0004\u0018\u00010\u0007H\u0096\u0002J\b\u0010:\u001a\u00020\u0014H\u0016R\u001c\u0010\t\u001a\u0010\u0012\u0004\u0012\u00020\u000b\u0012\u0006\u0012\u0004\u0018\u00010\u00070\nX\u0082\u0004¢\u0006\u0002\n\u0000R(\u0010\u001f\u001a\u0016\u0012\u0012\u0012\u0010\u0012\u0004\u0012\u00020\u000b\u0012\u0006\u0012\u0004\u0018\u00010\u00070!0 8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\"\u0010#¨\u0006<"}, m1836d2 = {"Lcom/facebook/react/bridge/JavaOnlyMap;", "Lcom/facebook/react/bridge/ReadableMap;", "Lcom/facebook/react/bridge/WritableMap;", "<init>", "()V", "keysAndValues", "", "", "([Ljava/lang/Object;)V", "backingMap", "", "", "hasKey", "", "name", "isNull", "getBoolean", "getDouble", "", "getInt", "", "getLong", "", "getString", "getMap", "getArray", "Lcom/facebook/react/bridge/ReadableArray;", "getDynamic", "Lcom/facebook/react/bridge/Dynamic;", "getType", "Lcom/facebook/react/bridge/ReadableType;", "entryIterator", "", "", "getEntryIterator", "()Ljava/util/Iterator;", "keySetIterator", "Lcom/facebook/react/bridge/ReadableMapKeySetIterator;", "putBoolean", "", "key", "value", "putDouble", "putInt", "putLong", "putString", "putNull", "putMap", "merge", "source", "copy", "putArray", AttributeMutation.ATTRIBUTE_ACTION_REMOVE, "toHashMap", "Ljava/util/HashMap;", "toString", ExactValueMatcher.EQUALS_VALUE_KEY, ETCPaymentMethod.OTHER, "hashCode", "Companion", "ReactAndroid_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
+@Metadata(d1 = {"\u0000v\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0011\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010%\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0004\n\u0002\u0010\u0006\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\t\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010(\n\u0002\u0010&\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0002\b\u0006\u0018\u0000 ;2\u00020\u00012\u00020\u0002:\u0001;B\u0007¢\u0006\u0004\b\u0003\u0010\u0004B!\b\u0012\u0012\u0016\u0010\u0005\u001a\f\u0012\b\b\u0001\u0012\u0004\u0018\u00010\u00070\u0006\"\u0004\u0018\u00010\u0007¢\u0006\u0004\b\u0003\u0010\bJ\u0010\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000bH\u0016J\u0010\u0010\u000f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000bH\u0016J\u0010\u0010\u0010\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000bH\u0016J\u0010\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u000e\u001a\u00020\u000bH\u0016J\u0010\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u000e\u001a\u00020\u000bH\u0016J\u0010\u0010\u0015\u001a\u00020\u00162\u0006\u0010\u000e\u001a\u00020\u000bH\u0016J\u0012\u0010\u0017\u001a\u0004\u0018\u00010\u000b2\u0006\u0010\u000e\u001a\u00020\u000bH\u0016J\u0012\u0010\u0018\u001a\u0004\u0018\u00010\u00012\u0006\u0010\u000e\u001a\u00020\u000bH\u0016J\u0012\u0010\u0019\u001a\u0004\u0018\u00010\u001a2\u0006\u0010\u000e\u001a\u00020\u000bH\u0016J\u0010\u0010\u001b\u001a\u00020\u001c2\u0006\u0010\u000e\u001a\u00020\u000bH\u0016J\u0010\u0010\u001d\u001a\u00020\u001e2\u0006\u0010\u000e\u001a\u00020\u000bH\u0016J\b\u0010$\u001a\u00020%H\u0016J\u0018\u0010&\u001a\u00020'2\u0006\u0010(\u001a\u00020\u000b2\u0006\u0010)\u001a\u00020\rH\u0016J\u0018\u0010*\u001a\u00020'2\u0006\u0010(\u001a\u00020\u000b2\u0006\u0010)\u001a\u00020\u0012H\u0016J\u0018\u0010+\u001a\u00020'2\u0006\u0010(\u001a\u00020\u000b2\u0006\u0010)\u001a\u00020\u0014H\u0016J\u0018\u0010,\u001a\u00020'2\u0006\u0010(\u001a\u00020\u000b2\u0006\u0010)\u001a\u00020\u0016H\u0016J\u001a\u0010-\u001a\u00020'2\u0006\u0010(\u001a\u00020\u000b2\b\u0010)\u001a\u0004\u0018\u00010\u000bH\u0016J\u0010\u0010.\u001a\u00020'2\u0006\u0010(\u001a\u00020\u000bH\u0016J\u001a\u0010/\u001a\u00020'2\u0006\u0010(\u001a\u00020\u000b2\b\u0010)\u001a\u0004\u0018\u00010\u0001H\u0016J\u0010\u00100\u001a\u00020'2\u0006\u00101\u001a\u00020\u0001H\u0016J\b\u00102\u001a\u00020\u0002H\u0016J\u001a\u00103\u001a\u00020'2\u0006\u0010(\u001a\u00020\u000b2\b\u0010)\u001a\u0004\u0018\u00010\u001aH\u0016J\u000e\u00104\u001a\u00020'2\u0006\u0010(\u001a\u00020\u000bJ\u0016\u00105\u001a\u0010\u0012\u0004\u0012\u00020\u000b\u0012\u0006\u0012\u0004\u0018\u00010\u000706H\u0016J\b\u00107\u001a\u00020\u000bH\u0016J\u0013\u00108\u001a\u00020\r2\b\u00109\u001a\u0004\u0018\u00010\u0007H\u0096\u0002J\b\u0010:\u001a\u00020\u0014H\u0016R\u001c\u0010\t\u001a\u0010\u0012\u0004\u0012\u00020\u000b\u0012\u0006\u0012\u0004\u0018\u00010\u00070\nX\u0082\u0004¢\u0006\u0002\n\u0000R(\u0010\u001f\u001a\u0016\u0012\u0012\u0012\u0010\u0012\u0004\u0012\u00020\u000b\u0012\u0006\u0012\u0004\u0018\u00010\u00070!0 8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\"\u0010#¨\u0006<"}, d2 = {"Lcom/facebook/react/bridge/JavaOnlyMap;", "Lcom/facebook/react/bridge/ReadableMap;", "Lcom/facebook/react/bridge/WritableMap;", "<init>", "()V", "keysAndValues", "", "", "([Ljava/lang/Object;)V", "backingMap", "", "", "hasKey", "", StackTraceHelper.NAME_KEY, "isNull", "getBoolean", "getDouble", "", "getInt", "", "getLong", "", "getString", "getMap", "getArray", "Lcom/facebook/react/bridge/ReadableArray;", "getDynamic", "Lcom/facebook/react/bridge/Dynamic;", "getType", "Lcom/facebook/react/bridge/ReadableType;", "entryIterator", "", "", "getEntryIterator", "()Ljava/util/Iterator;", "keySetIterator", "Lcom/facebook/react/bridge/ReadableMapKeySetIterator;", "putBoolean", "", BasicCrypto.KEY_STORAGE_KEY, "value", "putDouble", "putInt", "putLong", "putString", "putNull", "putMap", "merge", OneIDTrackerEvent.EVENT_PARAM_REPORTING_SOURCE, "copy", "putArray", "remove", "toHashMap", "Ljava/util/HashMap;", "toString", "equals", "other", "hashCode", "Companion", "ReactAndroid_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nJavaOnlyMap.kt\nKotlin\n*S Kotlin\n*F\n+ 1 JavaOnlyMap.kt\ncom/facebook/react/bridge/JavaOnlyMap\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,181:1\n1#2:182\n*E\n"})
 public final class JavaOnlyMap implements ReadableMap, WritableMap {
 
@@ -47,15 +47,14 @@ public final class JavaOnlyMap implements ReadableMap, WritableMap {
 
     @JvmStatic
     @NotNull
-    /* JADX INFO: renamed from: of */
-    public static final JavaOnlyMap m1370of(@NotNull Object... objArr) {
-        return INSTANCE.m1371of(objArr);
+    public static final JavaOnlyMap of(@NotNull Object... objArr) {
+        return INSTANCE.of(objArr);
     }
 
-    @Metadata(m1835d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0011\n\u0002\b\u0003\n\u0002\u0010$\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J%\u0010\u0004\u001a\u00020\u00052\u0016\u0010\u0006\u001a\f\u0012\b\b\u0001\u0012\u0004\u0018\u00010\u00010\u0007\"\u0004\u0018\u00010\u0001H\u0007¢\u0006\u0002\u0010\bJ\u001e\u0010\t\u001a\u00020\u00052\u0014\u0010\n\u001a\u0010\u0012\u0004\u0012\u00020\f\u0012\u0006\u0012\u0004\u0018\u00010\u00010\u000bH\u0007J\u0012\u0010\r\u001a\u00020\u00052\b\u0010\n\u001a\u0004\u0018\u00010\u000eH\u0007¨\u0006\u000f"}, m1836d2 = {"Lcom/facebook/react/bridge/JavaOnlyMap$Companion;", "", "<init>", "()V", "of", "Lcom/facebook/react/bridge/JavaOnlyMap;", "keysAndValues", "", "([Ljava/lang/Object;)Lcom/facebook/react/bridge/JavaOnlyMap;", "from", "map", "", "", "deepClone", "Lcom/facebook/react/bridge/ReadableMap;", "ReactAndroid_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0011\n\u0002\b\u0003\n\u0002\u0010$\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J%\u0010\u0004\u001a\u00020\u00052\u0016\u0010\u0006\u001a\f\u0012\b\b\u0001\u0012\u0004\u0018\u00010\u00010\u0007\"\u0004\u0018\u00010\u0001H\u0007¢\u0006\u0002\u0010\bJ\u001e\u0010\t\u001a\u00020\u00052\u0014\u0010\n\u001a\u0010\u0012\u0004\u0012\u00020\f\u0012\u0006\u0012\u0004\u0018\u00010\u00010\u000bH\u0007J\u0012\u0010\r\u001a\u00020\u00052\b\u0010\n\u001a\u0004\u0018\u00010\u000eH\u0007¨\u0006\u000f"}, d2 = {"Lcom/facebook/react/bridge/JavaOnlyMap$Companion;", "", "<init>", "()V", "of", "Lcom/facebook/react/bridge/JavaOnlyMap;", "keysAndValues", "", "([Ljava/lang/Object;)Lcom/facebook/react/bridge/JavaOnlyMap;", "from", "map", "", "", "deepClone", "Lcom/facebook/react/bridge/ReadableMap;", "ReactAndroid_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
     public static final class Companion {
 
-        @Metadata(m1837k = 3, m1838mv = {2, 0, 0}, m1840xi = 48)
+        @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
         public /* synthetic */ class WhenMappings {
             public static final /* synthetic */ int[] $EnumSwitchMapping$0;
 
@@ -98,8 +97,7 @@ public final class JavaOnlyMap implements ReadableMap, WritableMap {
 
         @JvmStatic
         @NotNull
-        /* JADX INFO: renamed from: of */
-        public final JavaOnlyMap m1371of(@NotNull Object... keysAndValues) {
+        public final JavaOnlyMap of(@NotNull Object... keysAndValues) {
             Intrinsics.checkNotNullParameter(keysAndValues, "keysAndValues");
             return new JavaOnlyMap(Arrays.copyOf(keysAndValues, keysAndValues.length), null);
         }
@@ -111,9 +109,10 @@ public final class JavaOnlyMap implements ReadableMap, WritableMap {
             return new JavaOnlyMap(new Object[]{map}, null);
         }
 
+        /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
         @JvmStatic
         @NotNull
-        public final JavaOnlyMap deepClone(@Nullable ReadableMap map) {
+        public final JavaOnlyMap deepClone(@Nullable ReadableMap map) throws NoWhenBranchMatchedException {
             JavaOnlyMap javaOnlyMap = new JavaOnlyMap();
             if (map == null) {
                 return javaOnlyMap;
@@ -179,19 +178,19 @@ public final class JavaOnlyMap implements ReadableMap, WritableMap {
 
     @Override // com.facebook.react.bridge.ReadableMap
     public boolean hasKey(@NotNull String name) {
-        Intrinsics.checkNotNullParameter(name, "name");
+        Intrinsics.checkNotNullParameter(name, StackTraceHelper.NAME_KEY);
         return this.backingMap.containsKey(name);
     }
 
     @Override // com.facebook.react.bridge.ReadableMap
     public boolean isNull(@NotNull String name) {
-        Intrinsics.checkNotNullParameter(name, "name");
+        Intrinsics.checkNotNullParameter(name, StackTraceHelper.NAME_KEY);
         return this.backingMap.get(name) == null;
     }
 
     @Override // com.facebook.react.bridge.ReadableMap
     public boolean getBoolean(@NotNull String name) {
-        Intrinsics.checkNotNullParameter(name, "name");
+        Intrinsics.checkNotNullParameter(name, StackTraceHelper.NAME_KEY);
         Object obj = this.backingMap.get(name);
         Intrinsics.checkNotNull(obj, "null cannot be cast to non-null type kotlin.Boolean");
         return ((Boolean) obj).booleanValue();
@@ -199,7 +198,7 @@ public final class JavaOnlyMap implements ReadableMap, WritableMap {
 
     @Override // com.facebook.react.bridge.ReadableMap
     public double getDouble(@NotNull String name) {
-        Intrinsics.checkNotNullParameter(name, "name");
+        Intrinsics.checkNotNullParameter(name, StackTraceHelper.NAME_KEY);
         Object obj = this.backingMap.get(name);
         Intrinsics.checkNotNull(obj, "null cannot be cast to non-null type kotlin.Number");
         return ((Number) obj).doubleValue();
@@ -207,7 +206,7 @@ public final class JavaOnlyMap implements ReadableMap, WritableMap {
 
     @Override // com.facebook.react.bridge.ReadableMap
     public int getInt(@NotNull String name) {
-        Intrinsics.checkNotNullParameter(name, "name");
+        Intrinsics.checkNotNullParameter(name, StackTraceHelper.NAME_KEY);
         Object obj = this.backingMap.get(name);
         Intrinsics.checkNotNull(obj, "null cannot be cast to non-null type kotlin.Number");
         return ((Number) obj).intValue();
@@ -215,7 +214,7 @@ public final class JavaOnlyMap implements ReadableMap, WritableMap {
 
     @Override // com.facebook.react.bridge.ReadableMap
     public long getLong(@NotNull String name) {
-        Intrinsics.checkNotNullParameter(name, "name");
+        Intrinsics.checkNotNullParameter(name, StackTraceHelper.NAME_KEY);
         Object obj = this.backingMap.get(name);
         Intrinsics.checkNotNull(obj, "null cannot be cast to non-null type kotlin.Number");
         return ((Number) obj).longValue();
@@ -224,28 +223,28 @@ public final class JavaOnlyMap implements ReadableMap, WritableMap {
     @Override // com.facebook.react.bridge.ReadableMap
     @Nullable
     public String getString(@NotNull String name) {
-        Intrinsics.checkNotNullParameter(name, "name");
+        Intrinsics.checkNotNullParameter(name, StackTraceHelper.NAME_KEY);
         return (String) this.backingMap.get(name);
     }
 
     @Override // com.facebook.react.bridge.ReadableMap
     @Nullable
     public ReadableMap getMap(@NotNull String name) {
-        Intrinsics.checkNotNullParameter(name, "name");
+        Intrinsics.checkNotNullParameter(name, StackTraceHelper.NAME_KEY);
         return (ReadableMap) this.backingMap.get(name);
     }
 
     @Override // com.facebook.react.bridge.ReadableMap
     @Nullable
     public ReadableArray getArray(@NotNull String name) {
-        Intrinsics.checkNotNullParameter(name, "name");
+        Intrinsics.checkNotNullParameter(name, StackTraceHelper.NAME_KEY);
         return (ReadableArray) this.backingMap.get(name);
     }
 
     @Override // com.facebook.react.bridge.ReadableMap
     @NotNull
     public Dynamic getDynamic(@NotNull String name) {
-        Intrinsics.checkNotNullParameter(name, "name");
+        Intrinsics.checkNotNullParameter(name, StackTraceHelper.NAME_KEY);
         DynamicFromMap dynamicFromMapCreate = DynamicFromMap.create(this, name);
         Intrinsics.checkNotNullExpressionValue(dynamicFromMapCreate, "create(...)");
         return dynamicFromMapCreate;
@@ -254,7 +253,7 @@ public final class JavaOnlyMap implements ReadableMap, WritableMap {
     @Override // com.facebook.react.bridge.ReadableMap
     @NotNull
     public ReadableType getType(@NotNull String name) {
-        Intrinsics.checkNotNullParameter(name, "name");
+        Intrinsics.checkNotNullParameter(name, StackTraceHelper.NAME_KEY);
         Object obj = this.backingMap.get(name);
         if (obj == null) {
             return ReadableType.Null;
@@ -310,49 +309,49 @@ public final class JavaOnlyMap implements ReadableMap, WritableMap {
 
     @Override // com.facebook.react.bridge.WritableMap
     public void putBoolean(@NotNull String key, boolean value) {
-        Intrinsics.checkNotNullParameter(key, "key");
+        Intrinsics.checkNotNullParameter(key, BasicCrypto.KEY_STORAGE_KEY);
         this.backingMap.put(key, Boolean.valueOf(value));
     }
 
     @Override // com.facebook.react.bridge.WritableMap
     public void putDouble(@NotNull String key, double value) {
-        Intrinsics.checkNotNullParameter(key, "key");
+        Intrinsics.checkNotNullParameter(key, BasicCrypto.KEY_STORAGE_KEY);
         this.backingMap.put(key, Double.valueOf(value));
     }
 
     @Override // com.facebook.react.bridge.WritableMap
     public void putInt(@NotNull String key, int value) {
-        Intrinsics.checkNotNullParameter(key, "key");
+        Intrinsics.checkNotNullParameter(key, BasicCrypto.KEY_STORAGE_KEY);
         this.backingMap.put(key, Double.valueOf(value));
     }
 
     @Override // com.facebook.react.bridge.WritableMap
     public void putLong(@NotNull String key, long value) {
-        Intrinsics.checkNotNullParameter(key, "key");
+        Intrinsics.checkNotNullParameter(key, BasicCrypto.KEY_STORAGE_KEY);
         this.backingMap.put(key, Double.valueOf(value));
     }
 
     @Override // com.facebook.react.bridge.WritableMap
     public void putString(@NotNull String key, @Nullable String value) {
-        Intrinsics.checkNotNullParameter(key, "key");
+        Intrinsics.checkNotNullParameter(key, BasicCrypto.KEY_STORAGE_KEY);
         this.backingMap.put(key, value);
     }
 
     @Override // com.facebook.react.bridge.WritableMap
     public void putNull(@NotNull String key) {
-        Intrinsics.checkNotNullParameter(key, "key");
+        Intrinsics.checkNotNullParameter(key, BasicCrypto.KEY_STORAGE_KEY);
         this.backingMap.put(key, null);
     }
 
     @Override // com.facebook.react.bridge.WritableMap
     public void putMap(@NotNull String key, @Nullable ReadableMap value) {
-        Intrinsics.checkNotNullParameter(key, "key");
+        Intrinsics.checkNotNullParameter(key, BasicCrypto.KEY_STORAGE_KEY);
         this.backingMap.put(key, value);
     }
 
     @Override // com.facebook.react.bridge.WritableMap
     public void merge(@NotNull ReadableMap source) {
-        Intrinsics.checkNotNullParameter(source, "source");
+        Intrinsics.checkNotNullParameter(source, OneIDTrackerEvent.EVENT_PARAM_REPORTING_SOURCE);
         this.backingMap.putAll(((JavaOnlyMap) source).backingMap);
     }
 
@@ -366,12 +365,12 @@ public final class JavaOnlyMap implements ReadableMap, WritableMap {
 
     @Override // com.facebook.react.bridge.WritableMap
     public void putArray(@NotNull String key, @Nullable ReadableArray value) {
-        Intrinsics.checkNotNullParameter(key, "key");
+        Intrinsics.checkNotNullParameter(key, BasicCrypto.KEY_STORAGE_KEY);
         this.backingMap.put(key, value);
     }
 
     public final void remove(@NotNull String key) {
-        Intrinsics.checkNotNullParameter(key, "key");
+        Intrinsics.checkNotNullParameter(key, BasicCrypto.KEY_STORAGE_KEY);
         this.backingMap.remove(key);
     }
 

@@ -1,7 +1,6 @@
 package com.airbnb.lottie.parser;
 
 import android.graphics.PointF;
-import androidx.media3.exoplayer.upstream.CmcdData;
 import com.airbnb.lottie.LottieComposition;
 import com.airbnb.lottie.model.animatable.AnimatableFloatValue;
 import com.airbnb.lottie.model.animatable.AnimatableIntegerValue;
@@ -13,14 +12,12 @@ import com.airbnb.lottie.model.animatable.AnimatableValue;
 import com.airbnb.lottie.parser.moshi.JsonReader;
 import com.airbnb.lottie.value.Keyframe;
 import com.airbnb.lottie.value.ScaleXY;
-import com.facebook.common.callercontext.ContextChain;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class AnimatableTransformParser {
-    private static final JsonReader.Options NAMES = JsonReader.Options.m434of(CmcdData.Factory.OBJECT_TYPE_AUDIO_ONLY, ContextChain.TAG_PRODUCT, CmcdData.Factory.STREAMING_FORMAT_SS, "rz", "r", "o", "so", "eo", "sk", "sa");
-    private static final JsonReader.Options ANIMATABLE_NAMES = JsonReader.Options.m434of("k");
+    private static final JsonReader.Options NAMES = JsonReader.Options.of("a", "p", "s", "rz", "r", "o", "so", "eo", "sk", "sa");
+    private static final JsonReader.Options ANIMATABLE_NAMES = JsonReader.Options.of("k");
 
     public static AnimatableTransform parse(JsonReader jsonReader, LottieComposition lottieComposition) throws IOException {
         boolean z;
@@ -87,11 +84,11 @@ public class AnimatableTransformParser {
             }
             AnimatableFloatValue animatableFloatValue6 = AnimatableValueParser.parseFloat(jsonReader, lottieComposition, z2);
             if (animatableFloatValue6.getKeyframes().isEmpty()) {
-                animatableFloatValue6.getKeyframes().add(new Keyframe(lottieComposition, Float.valueOf(BitmapDescriptorFactory.HUE_RED), Float.valueOf(BitmapDescriptorFactory.HUE_RED), null, BitmapDescriptorFactory.HUE_RED, Float.valueOf(lottieComposition.getEndFrame())));
+                animatableFloatValue6.getKeyframes().add(new Keyframe(lottieComposition, Float.valueOf(0.0f), Float.valueOf(0.0f), null, 0.0f, Float.valueOf(lottieComposition.getEndFrame())));
             } else {
                 if (((Keyframe) animatableFloatValue6.getKeyframes().get(0)).startValue == 0) {
                     z = false;
-                    animatableFloatValue6.getKeyframes().set(0, new Keyframe(lottieComposition, Float.valueOf(BitmapDescriptorFactory.HUE_RED), Float.valueOf(BitmapDescriptorFactory.HUE_RED), null, BitmapDescriptorFactory.HUE_RED, Float.valueOf(lottieComposition.getEndFrame())));
+                    animatableFloatValue6.getKeyframes().set(0, new Keyframe(lottieComposition, Float.valueOf(0.0f), Float.valueOf(0.0f), null, 0.0f, Float.valueOf(lottieComposition.getEndFrame())));
                 }
                 z2 = z;
                 animatableFloatValue = animatableFloatValue6;
@@ -113,17 +110,17 @@ public class AnimatableTransformParser {
     }
 
     private static boolean isAnchorPointIdentity(AnimatablePathValue animatablePathValue) {
-        return animatablePathValue == null || (animatablePathValue.isStatic() && animatablePathValue.getKeyframes().get(0).startValue.equals(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED));
+        return animatablePathValue == null || (animatablePathValue.isStatic() && animatablePathValue.getKeyframes().get(0).startValue.equals(0.0f, 0.0f));
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     private static boolean isPositionIdentity(AnimatableValue animatableValue) {
-        return animatableValue == null || (!(animatableValue instanceof AnimatableSplitDimensionPathValue) && animatableValue.isStatic() && ((PointF) ((Keyframe) animatableValue.getKeyframes().get(0)).startValue).equals(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED));
+        return animatableValue == null || (!(animatableValue instanceof AnimatableSplitDimensionPathValue) && animatableValue.isStatic() && ((PointF) ((Keyframe) animatableValue.getKeyframes().get(0)).startValue).equals(0.0f, 0.0f));
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     private static boolean isRotationIdentity(AnimatableFloatValue animatableFloatValue) {
-        return animatableFloatValue == null || (animatableFloatValue.isStatic() && ((Float) ((Keyframe) animatableFloatValue.getKeyframes().get(0)).startValue).floatValue() == BitmapDescriptorFactory.HUE_RED);
+        return animatableFloatValue == null || (animatableFloatValue.isStatic() && ((Float) ((Keyframe) animatableFloatValue.getKeyframes().get(0)).startValue).floatValue() == 0.0f);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -133,11 +130,11 @@ public class AnimatableTransformParser {
 
     /* JADX WARN: Multi-variable type inference failed */
     private static boolean isSkewIdentity(AnimatableFloatValue animatableFloatValue) {
-        return animatableFloatValue == null || (animatableFloatValue.isStatic() && ((Float) ((Keyframe) animatableFloatValue.getKeyframes().get(0)).startValue).floatValue() == BitmapDescriptorFactory.HUE_RED);
+        return animatableFloatValue == null || (animatableFloatValue.isStatic() && ((Float) ((Keyframe) animatableFloatValue.getKeyframes().get(0)).startValue).floatValue() == 0.0f);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     private static boolean isSkewAngleIdentity(AnimatableFloatValue animatableFloatValue) {
-        return animatableFloatValue == null || (animatableFloatValue.isStatic() && ((Float) ((Keyframe) animatableFloatValue.getKeyframes().get(0)).startValue).floatValue() == BitmapDescriptorFactory.HUE_RED);
+        return animatableFloatValue == null || (animatableFloatValue.isStatic() && ((Float) ((Keyframe) animatableFloatValue.getKeyframes().get(0)).startValue).floatValue() == 0.0f);
     }
 }

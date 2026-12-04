@@ -6,7 +6,7 @@ import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "MlBinarizerOptionsParcelCreator")
 public final class zzbr extends AbstractSafeParcelable {
     public static final Parcelable.Creator<zzbr> CREATOR = new zzbs();
@@ -17,7 +17,7 @@ public final class zzbr extends AbstractSafeParcelable {
     private final boolean zze;
 
     @SafeParcelable.Constructor
-    public zzbr(@SafeParcelable.Param(m1452id = 1) boolean z, @SafeParcelable.Param(m1452id = 2) byte[] bArr, @SafeParcelable.Param(m1452id = 3) boolean z2, @SafeParcelable.Param(m1452id = 4) float f, @SafeParcelable.Param(m1452id = 5) boolean z3) {
+    public zzbr(@SafeParcelable.Param(id = 1) boolean z, @SafeParcelable.Param(id = 2) byte[] bArr, @SafeParcelable.Param(id = 3) boolean z2, @SafeParcelable.Param(id = 4) float f, @SafeParcelable.Param(id = 5) boolean z3) {
         this.zza = z;
         this.zzb = bArr;
         this.zzc = z2;

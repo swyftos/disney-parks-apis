@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class ExitStatus implements EventListener {
     private final RuntimeOptions runtimeOptions;
     private final List results = new ArrayList();
@@ -34,6 +34,6 @@ public class ExitStatus implements EventListener {
         if (this.results.isEmpty()) {
             return (byte) 0;
         }
-        return this.runtimeOptions.isWip() ? ((Result) Collections.min(this.results, Result.SEVERITY)).m1796is(Result.Type.PASSED) ? (byte) 1 : (byte) 0 : !((Result) Collections.max(this.results, Result.SEVERITY)).isOk(this.runtimeOptions.isStrict()) ? (byte) 1 : (byte) 0;
+        return this.runtimeOptions.isWip() ? ((Result) Collections.min(this.results, Result.SEVERITY)).is(Result.Type.PASSED) ? (byte) 1 : (byte) 0 : !((Result) Collections.max(this.results, Result.SEVERITY)).isOk(this.runtimeOptions.isStrict()) ? (byte) 1 : (byte) 0;
     }
 }

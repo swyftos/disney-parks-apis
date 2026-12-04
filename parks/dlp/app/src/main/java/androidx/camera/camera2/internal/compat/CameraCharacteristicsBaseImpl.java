@@ -2,7 +2,7 @@ package androidx.camera.camera2.internal.compat;
 
 import android.hardware.camera2.CameraCharacteristics;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 abstract class CameraCharacteristicsBaseImpl implements CameraCharacteristicsCompat.CameraCharacteristicsCompatImpl {
     protected final CameraCharacteristics mCameraCharacteristics;
 

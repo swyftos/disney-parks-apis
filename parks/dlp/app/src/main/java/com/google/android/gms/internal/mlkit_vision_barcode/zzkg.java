@@ -3,9 +3,8 @@ package com.google.android.gms.internal.mlkit_vision_barcode;
 import com.google.firebase.encoders.FieldDescriptor;
 import com.google.firebase.encoders.ObjectEncoder;
 import com.google.firebase.encoders.ObjectEncoderContext;
-import java.io.IOException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzkg implements ObjectEncoder {
     static final zzkg zza = new zzkg();
     private static final FieldDescriptor zzb;
@@ -35,8 +34,7 @@ final class zzkg implements ObjectEncoder {
     private zzkg() {
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoder
-    public final /* bridge */ /* synthetic */ void encode(Object obj, Object obj2) throws IOException {
+    public final /* bridge */ /* synthetic */ void encode(Object obj, Object obj2) {
         zzqk zzqkVar = (zzqk) obj;
         ObjectEncoderContext objectEncoderContext = (ObjectEncoderContext) obj2;
         objectEncoderContext.add(zzb, zzqkVar.zza());

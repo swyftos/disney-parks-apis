@@ -1,6 +1,6 @@
 package androidx.emoji2.text.flatbuffer;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 interface ReadWriteBuf extends ReadBuf {
     void put(byte b);
 

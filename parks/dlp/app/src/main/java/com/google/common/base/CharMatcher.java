@@ -1,10 +1,11 @@
 package com.google.common.base;
 
 import com.google.common.annotations.GwtCompatible;
+import com.urbanairship.analytics.CustomEvent;
 import java.util.Arrays;
 import java.util.BitSet;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible(emulated = true)
 public abstract class CharMatcher implements Predicate<Character> {
     private static boolean isSmall(int i, int i2) {
@@ -77,9 +78,8 @@ public abstract class CharMatcher implements Predicate<Character> {
         return SingleWidth.INSTANCE;
     }
 
-    /* JADX INFO: renamed from: is */
-    public static CharMatcher m1486is(char c) {
-        return new C3751Is(c);
+    public static CharMatcher is(char c) {
+        return new Is(c);
     }
 
     public static CharMatcher isNot(char c) {
@@ -92,7 +92,7 @@ public abstract class CharMatcher implements Predicate<Character> {
             return none();
         }
         if (length == 1) {
-            return m1486is(charSequence.charAt(0));
+            return is(charSequence.charAt(0));
         }
         if (length == 2) {
             return isEither(charSequence.charAt(0), charSequence.charAt(1));
@@ -123,9 +123,8 @@ public abstract class CharMatcher implements Predicate<Character> {
         return new And(this, charMatcher);
     }
 
-    /* JADX INFO: renamed from: or */
-    public CharMatcher mo1487or(CharMatcher charMatcher) {
-        return new C3752Or(this, charMatcher);
+    public CharMatcher or(CharMatcher charMatcher) {
+        return new Or(this, charMatcher);
     }
 
     public CharMatcher precomputed() {
@@ -140,8 +139,8 @@ public abstract class CharMatcher implements Predicate<Character> {
         if (iCardinality * 2 <= 65536) {
             return precomputedPositive(iCardinality, bitSet, toString());
         }
-        bitSet.flip(0, 65536);
-        int i = 65536 - iCardinality;
+        bitSet.flip(0, CustomEvent.MAX_TOTAL_PROPERTIES_SIZE);
+        int i = CustomEvent.MAX_TOTAL_PROPERTIES_SIZE - iCardinality;
         final String string = toString();
         if (string.endsWith(".negate()")) {
             strSubstring = string.substring(0, string.length() - 9);
@@ -161,7 +160,7 @@ public abstract class CharMatcher implements Predicate<Character> {
             return none();
         }
         if (i == 1) {
-            return m1486is((char) bitSet.nextSetBit(0));
+            return is((char) bitSet.nextSetBit(0));
         }
         if (i == 2) {
             char cNextSetBit = (char) bitSet.nextSetBit(0);
@@ -391,8 +390,8 @@ public abstract class CharMatcher implements Predicate<Character> {
 
     @Override // com.google.common.base.Predicate
     @Deprecated
-    public boolean apply(Character ch2) {
-        return matches(ch2.charValue());
+    public boolean apply(Character ch) {
+        return matches(ch.charValue());
     }
 
     public String toString() {
@@ -425,8 +424,8 @@ public abstract class CharMatcher implements Predicate<Character> {
         }
 
         @Override // com.google.common.base.CharMatcher, com.google.common.base.Predicate
-        public /* bridge */ /* synthetic */ boolean apply(Character ch2) {
-            return super.apply(ch2);
+        public /* bridge */ /* synthetic */ boolean apply(Character ch) {
+            return super.apply(ch);
         }
 
         @Override // com.google.common.base.CharMatcher
@@ -565,8 +564,7 @@ public abstract class CharMatcher implements Predicate<Character> {
         }
 
         @Override // com.google.common.base.CharMatcher
-        /* JADX INFO: renamed from: or */
-        public CharMatcher mo1487or(CharMatcher charMatcher) {
+        public CharMatcher or(CharMatcher charMatcher) {
             Preconditions.checkNotNull(charMatcher);
             return this;
         }
@@ -667,8 +665,7 @@ public abstract class CharMatcher implements Predicate<Character> {
         }
 
         @Override // com.google.common.base.CharMatcher
-        /* JADX INFO: renamed from: or */
-        public CharMatcher mo1487or(CharMatcher charMatcher) {
+        public CharMatcher or(CharMatcher charMatcher) {
             return (CharMatcher) Preconditions.checkNotNull(charMatcher);
         }
 
@@ -728,8 +725,8 @@ public abstract class CharMatcher implements Predicate<Character> {
         }
 
         @Override // com.google.common.base.CharMatcher, com.google.common.base.Predicate
-        public /* bridge */ /* synthetic */ boolean apply(Character ch2) {
-            return super.apply(ch2);
+        public /* bridge */ /* synthetic */ boolean apply(Character ch) {
+            return super.apply(ch);
         }
 
         @Override // com.google.common.base.CharMatcher
@@ -757,8 +754,8 @@ public abstract class CharMatcher implements Predicate<Character> {
         private final char[] rangeStarts;
 
         @Override // com.google.common.base.CharMatcher, com.google.common.base.Predicate
-        public /* bridge */ /* synthetic */ boolean apply(Character ch2) {
-            return super.apply(ch2);
+        public /* bridge */ /* synthetic */ boolean apply(Character ch) {
+            return super.apply(ch);
         }
 
         RangesMatcher(String str, char[] cArr, char[] cArr2) {
@@ -820,8 +817,8 @@ public abstract class CharMatcher implements Predicate<Character> {
         }
 
         @Override // com.google.common.base.CharMatcher, com.google.common.base.Predicate
-        public /* bridge */ /* synthetic */ boolean apply(Character ch2) {
-            return super.apply(ch2);
+        public /* bridge */ /* synthetic */ boolean apply(Character ch) {
+            return super.apply(ch);
         }
 
         @Override // com.google.common.base.CharMatcher
@@ -842,8 +839,8 @@ public abstract class CharMatcher implements Predicate<Character> {
         }
 
         @Override // com.google.common.base.CharMatcher, com.google.common.base.Predicate
-        public /* bridge */ /* synthetic */ boolean apply(Character ch2) {
-            return super.apply(ch2);
+        public /* bridge */ /* synthetic */ boolean apply(Character ch) {
+            return super.apply(ch);
         }
 
         @Override // com.google.common.base.CharMatcher
@@ -864,8 +861,8 @@ public abstract class CharMatcher implements Predicate<Character> {
         }
 
         @Override // com.google.common.base.CharMatcher, com.google.common.base.Predicate
-        public /* bridge */ /* synthetic */ boolean apply(Character ch2) {
-            return super.apply(ch2);
+        public /* bridge */ /* synthetic */ boolean apply(Character ch) {
+            return super.apply(ch);
         }
 
         @Override // com.google.common.base.CharMatcher
@@ -886,8 +883,8 @@ public abstract class CharMatcher implements Predicate<Character> {
         }
 
         @Override // com.google.common.base.CharMatcher, com.google.common.base.Predicate
-        public /* bridge */ /* synthetic */ boolean apply(Character ch2) {
-            return super.apply(ch2);
+        public /* bridge */ /* synthetic */ boolean apply(Character ch) {
+            return super.apply(ch);
         }
 
         @Override // com.google.common.base.CharMatcher
@@ -908,8 +905,8 @@ public abstract class CharMatcher implements Predicate<Character> {
         }
 
         @Override // com.google.common.base.CharMatcher, com.google.common.base.Predicate
-        public /* bridge */ /* synthetic */ boolean apply(Character ch2) {
-            return super.apply(ch2);
+        public /* bridge */ /* synthetic */ boolean apply(Character ch) {
+            return super.apply(ch);
         }
 
         @Override // com.google.common.base.CharMatcher
@@ -956,8 +953,8 @@ public abstract class CharMatcher implements Predicate<Character> {
         final CharMatcher original;
 
         @Override // com.google.common.base.CharMatcher, com.google.common.base.Predicate
-        public /* bridge */ /* synthetic */ boolean apply(Character ch2) {
-            return super.apply(ch2);
+        public /* bridge */ /* synthetic */ boolean apply(Character ch) {
+            return super.apply(ch);
         }
 
         Negated(CharMatcher charMatcher) {
@@ -988,7 +985,7 @@ public abstract class CharMatcher implements Predicate<Character> {
         void setBits(BitSet bitSet) {
             BitSet bitSet2 = new BitSet();
             this.original.setBits(bitSet2);
-            bitSet2.flip(0, 65536);
+            bitSet2.flip(0, CustomEvent.MAX_TOTAL_PROPERTIES_SIZE);
             bitSet.or(bitSet2);
         }
 
@@ -1008,8 +1005,8 @@ public abstract class CharMatcher implements Predicate<Character> {
         final CharMatcher second;
 
         @Override // com.google.common.base.CharMatcher, com.google.common.base.Predicate
-        public /* bridge */ /* synthetic */ boolean apply(Character ch2) {
-            return super.apply(ch2);
+        public /* bridge */ /* synthetic */ boolean apply(Character ch) {
+            return super.apply(ch);
         }
 
         And(CharMatcher charMatcher, CharMatcher charMatcher2) {
@@ -1038,17 +1035,16 @@ public abstract class CharMatcher implements Predicate<Character> {
         }
     }
 
-    /* JADX INFO: renamed from: com.google.common.base.CharMatcher$Or */
-    private static final class C3752Or extends CharMatcher {
+    private static final class Or extends CharMatcher {
         final CharMatcher first;
         final CharMatcher second;
 
         @Override // com.google.common.base.CharMatcher, com.google.common.base.Predicate
-        public /* bridge */ /* synthetic */ boolean apply(Character ch2) {
-            return super.apply(ch2);
+        public /* bridge */ /* synthetic */ boolean apply(Character ch) {
+            return super.apply(ch);
         }
 
-        C3752Or(CharMatcher charMatcher, CharMatcher charMatcher2) {
+        Or(CharMatcher charMatcher, CharMatcher charMatcher2) {
             this.first = (CharMatcher) Preconditions.checkNotNull(charMatcher);
             this.second = (CharMatcher) Preconditions.checkNotNull(charMatcher2);
         }
@@ -1070,11 +1066,10 @@ public abstract class CharMatcher implements Predicate<Character> {
         }
     }
 
-    /* JADX INFO: renamed from: com.google.common.base.CharMatcher$Is */
-    private static final class C3751Is extends FastMatcher {
+    private static final class Is extends FastMatcher {
         private final char match;
 
-        C3751Is(char c) {
+        Is(char c) {
             this.match = c;
         }
 
@@ -1094,9 +1089,8 @@ public abstract class CharMatcher implements Predicate<Character> {
         }
 
         @Override // com.google.common.base.CharMatcher
-        /* JADX INFO: renamed from: or */
-        public CharMatcher mo1487or(CharMatcher charMatcher) {
-            return charMatcher.matches(this.match) ? charMatcher : super.mo1487or(charMatcher);
+        public CharMatcher or(CharMatcher charMatcher) {
+            return charMatcher.matches(this.match) ? charMatcher : super.or(charMatcher);
         }
 
         @Override // com.google.common.base.CharMatcher.FastMatcher, com.google.common.base.CharMatcher
@@ -1133,20 +1127,19 @@ public abstract class CharMatcher implements Predicate<Character> {
         }
 
         @Override // com.google.common.base.CharMatcher
-        /* JADX INFO: renamed from: or */
-        public CharMatcher mo1487or(CharMatcher charMatcher) {
+        public CharMatcher or(CharMatcher charMatcher) {
             return charMatcher.matches(this.match) ? CharMatcher.any() : this;
         }
 
         @Override // com.google.common.base.CharMatcher
         void setBits(BitSet bitSet) {
             bitSet.set(0, this.match);
-            bitSet.set(this.match + 1, 65536);
+            bitSet.set(this.match + 1, CustomEvent.MAX_TOTAL_PROPERTIES_SIZE);
         }
 
         @Override // com.google.common.base.CharMatcher.FastMatcher, com.google.common.base.CharMatcher
         public CharMatcher negate() {
-            return CharMatcher.m1486is(this.match);
+            return CharMatcher.is(this.match);
         }
 
         @Override // com.google.common.base.CharMatcher
@@ -1189,8 +1182,8 @@ public abstract class CharMatcher implements Predicate<Character> {
         private final char[] chars;
 
         @Override // com.google.common.base.CharMatcher, com.google.common.base.Predicate
-        public /* bridge */ /* synthetic */ boolean apply(Character ch2) {
-            return super.apply(ch2);
+        public /* bridge */ /* synthetic */ boolean apply(Character ch) {
+            return super.apply(ch);
         }
 
         public AnyOf(CharSequence charSequence) {
@@ -1262,8 +1255,8 @@ public abstract class CharMatcher implements Predicate<Character> {
 
         /* JADX WARN: Can't rename method to resolve collision */
         @Override // com.google.common.base.CharMatcher, com.google.common.base.Predicate
-        public boolean apply(Character ch2) {
-            return this.predicate.apply(Preconditions.checkNotNull(ch2));
+        public boolean apply(Character ch) {
+            return this.predicate.apply(Preconditions.checkNotNull(ch));
         }
 
         @Override // com.google.common.base.CharMatcher

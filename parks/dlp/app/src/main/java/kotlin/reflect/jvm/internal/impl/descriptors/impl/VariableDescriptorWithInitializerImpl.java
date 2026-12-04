@@ -11,7 +11,7 @@ import kotlin.reflect.jvm.internal.impl.types.KotlinType;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class VariableDescriptorWithInitializerImpl extends VariableDescriptorImpl {
     protected NullableLazyValue<ConstantValue<?>> compileTimeInitializer;
     protected Function0<NullableLazyValue<ConstantValue<?>>> compileTimeInitializerFactory;
@@ -67,10 +67,10 @@ public abstract class VariableDescriptorWithInitializerImpl extends VariableDesc
     @Override // kotlin.reflect.jvm.internal.impl.descriptors.VariableDescriptor
     @Nullable
     /* JADX INFO: renamed from: getCompileTimeInitializer */
-    public ConstantValue<?> mo5735getCompileTimeInitializer() {
+    public ConstantValue<?> mo28getCompileTimeInitializer() {
         NullableLazyValue<ConstantValue<?>> nullableLazyValue = this.compileTimeInitializer;
         if (nullableLazyValue != null) {
-            return nullableLazyValue.invoke();
+            return (ConstantValue) nullableLazyValue.invoke();
         }
         return null;
     }
@@ -88,7 +88,7 @@ public abstract class VariableDescriptorWithInitializerImpl extends VariableDesc
         }
         this.compileTimeInitializerFactory = function0;
         if (nullableLazyValue == null) {
-            nullableLazyValue = function0.invoke();
+            nullableLazyValue = (NullableLazyValue) function0.invoke();
         }
         this.compileTimeInitializer = nullableLazyValue;
     }

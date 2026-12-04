@@ -1,6 +1,7 @@
 package com.appdynamics.repacked.gson.internal;
 
 import ch.qos.logback.classic.spi.CallerData;
+import com.amazonaws.services.s3.internal.Constants;
 import java.io.Serializable;
 import java.lang.reflect.Array;
 import java.lang.reflect.GenericArrayType;
@@ -17,10 +18,9 @@ import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.Objects;
 import java.util.Properties;
-import okhttp3.HttpUrl;
 
 /* JADX INFO: renamed from: com.appdynamics.repacked.gson.internal.$Gson$Types, reason: invalid class name */
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class C$Gson$Types {
     static final Type[] EMPTY_TYPE_ARRAY = new Type[0];
 
@@ -95,7 +95,7 @@ public final class C$Gson$Types {
         if (type instanceof WildcardType) {
             return getRawType(((WildcardType) type).getUpperBounds()[0]);
         }
-        throw new IllegalArgumentException("Expected a Class, ParameterizedType, or GenericArrayType, but <" + type + "> is of type " + (type == null ? "null" : type.getClass().getName()));
+        throw new IllegalArgumentException("Expected a Class, ParameterizedType, or GenericArrayType, but <" + type + "> is of type " + (type == null ? Constants.NULL_VERSION_ID : type.getClass().getName()));
     }
 
     private static boolean equal(Object obj, Object obj2) {
@@ -540,7 +540,7 @@ public final class C$Gson$Types {
         }
 
         public String toString() {
-            return C$Gson$Types.typeToString(this.componentType) + HttpUrl.PATH_SEGMENT_ENCODE_SET_URI;
+            return C$Gson$Types.typeToString(this.componentType) + "[]";
         }
     }
 
@@ -592,7 +592,7 @@ public final class C$Gson$Types {
                 return "? super " + C$Gson$Types.typeToString(this.lowerBound);
             }
             if (this.upperBound == Object.class) {
-                return CallerData.f188NA;
+                return CallerData.NA;
             }
             return "? extends " + C$Gson$Types.typeToString(this.upperBound);
         }

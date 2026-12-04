@@ -4,13 +4,15 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import com.disney.id.android.localdata.EncryptedSharedPreferences;
+import com.facebook.react.devsupport.StackTraceHelper;
 import com.google.android.gms.common.annotation.KeepForSdk;
 import com.google.android.gms.common.internal.Objects;
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @KeepForSdk
 @SafeParcelable.Class(creator = "FeatureCreator")
 public class Feature extends AbstractSafeParcelable {
@@ -22,7 +24,7 @@ public class Feature extends AbstractSafeParcelable {
     private final long zzc;
 
     @SafeParcelable.Constructor
-    public Feature(@NonNull @SafeParcelable.Param(m1452id = 1) String str, @SafeParcelable.Param(m1452id = 2) int i, @SafeParcelable.Param(m1452id = 3) long j) {
+    public Feature(@NonNull @SafeParcelable.Param(id = 1) String str, @SafeParcelable.Param(id = 2) int i, @SafeParcelable.Param(id = 3) long j) {
         this.zza = str;
         this.zzb = i;
         this.zzc = j;
@@ -64,8 +66,8 @@ public class Feature extends AbstractSafeParcelable {
     @NonNull
     public final String toString() {
         Objects.ToStringHelper stringHelper = Objects.toStringHelper(this);
-        stringHelper.add("name", getName());
-        stringHelper.add("version", Long.valueOf(getVersion()));
+        stringHelper.add(StackTraceHelper.NAME_KEY, getName());
+        stringHelper.add(EncryptedSharedPreferences.STORAGE_VERSION_KEY, Long.valueOf(getVersion()));
         return stringHelper.toString();
     }
 

@@ -5,20 +5,20 @@ import androidx.media3.common.util.UnstableApi;
 import androidx.media3.extractor.SniffFailure;
 import com.google.common.primitives.ImmutableIntArray;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class UnsupportedBrandsSniffFailure implements SniffFailure {
     public final ImmutableIntArray compatibleBrands;
     public final int majorBrand;
 
     public UnsupportedBrandsSniffFailure(int i, @Nullable int[] iArr) {
-        ImmutableIntArray immutableIntArrayM1651of;
+        ImmutableIntArray immutableIntArrayOf;
         this.majorBrand = i;
         if (iArr != null) {
-            immutableIntArrayM1651of = ImmutableIntArray.copyOf(iArr);
+            immutableIntArrayOf = ImmutableIntArray.copyOf(iArr);
         } else {
-            immutableIntArrayM1651of = ImmutableIntArray.m1651of();
+            immutableIntArrayOf = ImmutableIntArray.of();
         }
-        this.compatibleBrands = immutableIntArrayM1651of;
+        this.compatibleBrands = immutableIntArrayOf;
     }
 }

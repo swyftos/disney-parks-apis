@@ -8,21 +8,20 @@ import kotlin.reflect.jvm.internal.impl.types.checker.KotlinTypeRefiner;
 import kotlin.reflect.jvm.internal.impl.types.model.KotlinTypeMarker;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class LazyWrappedType extends WrappedType {
     private final Function0 computation;
     private final NotNullLazyValue lazyValue;
     private final StorageManager storageManager;
 
-    public LazyWrappedType(@NotNull StorageManager storageManager, @NotNull Function0<? extends KotlinType> computation) {
+    public LazyWrappedType(@NotNull StorageManager storageManager, @NotNull Function0<? extends KotlinType> function0) {
         Intrinsics.checkNotNullParameter(storageManager, "storageManager");
-        Intrinsics.checkNotNullParameter(computation, "computation");
+        Intrinsics.checkNotNullParameter(function0, "computation");
         this.storageManager = storageManager;
-        this.computation = computation;
-        this.lazyValue = storageManager.createLazyValue(computation);
+        this.computation = function0;
+        this.lazyValue = storageManager.createLazyValue(function0);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     @Override // kotlin.reflect.jvm.internal.impl.types.WrappedType
     @NotNull
     protected KotlinType getDelegate() {
@@ -47,7 +46,6 @@ public final class LazyWrappedType extends WrappedType {
                 this.arg$1 = this;
             }
 
-            @Override // kotlin.jvm.functions.Function0
             public Object invoke() {
                 return LazyWrappedType.refine$lambda$0(this.arg$0, this.arg$1);
             }

@@ -8,7 +8,7 @@ import com.facebook.react.bridge.ReactContext;
 import java.util.ArrayList;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @SuppressLint({"ViewConstructor"})
 class PathView extends RenderableView {
     private Path mPath;
@@ -26,10 +26,10 @@ class PathView extends RenderableView {
         Iterator<PathElement> it = arrayList.iterator();
         while (it.hasNext()) {
             for (Point point : it.next().points) {
-                double d = point.f3639x;
+                double d = point.x;
                 float f = this.mScale;
-                point.f3639x = d * ((double) f);
-                point.f3640y *= (double) f;
+                point.x = d * ((double) f);
+                point.y *= (double) f;
             }
         }
         invalidate();

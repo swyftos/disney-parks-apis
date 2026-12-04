@@ -5,10 +5,9 @@ import android.graphics.PathMeasure;
 import android.graphics.PointF;
 import com.airbnb.lottie.value.Keyframe;
 import com.airbnb.lottie.value.LottieValueCallback;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class PathKeyframeAnimation extends KeyframeAnimation {
     private final PathMeasure pathMeasure;
     private PathKeyframe pathMeasureKeyframe;
@@ -62,7 +61,7 @@ public class PathKeyframeAnimation extends KeyframeAnimation {
         PointF pointF2 = this.point;
         float[] fArr = this.pos;
         pointF2.set(fArr[0], fArr[1]);
-        if (f2 < BitmapDescriptorFactory.HUE_RED) {
+        if (f2 < 0.0f) {
             PointF pointF3 = this.point;
             float[] fArr2 = this.tangent;
             pointF3.offset(fArr2[0] * f2, fArr2[1] * f2);

@@ -3,16 +3,12 @@ package org.bouncycastle.crypto.params;
 import org.bouncycastle.crypto.DerivationParameters;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class KDFCounterParameters implements DerivationParameters {
     private byte[] fixedInputDataCounterPrefix;
     private byte[] fixedInputDataCounterSuffix;
-
-    /* JADX INFO: renamed from: ki */
-    private byte[] f4572ki;
-
-    /* JADX INFO: renamed from: r */
-    private int f4573r;
+    private byte[] ki;
+    private int r;
 
     public KDFCounterParameters(byte[] bArr, byte[] bArr2, int i) {
         this(bArr, null, bArr2, i);
@@ -22,7 +18,7 @@ public final class KDFCounterParameters implements DerivationParameters {
         if (bArr == null) {
             throw new IllegalArgumentException("A KDF requires Ki (a seed) as input");
         }
-        this.f4572ki = Arrays.clone(bArr);
+        this.ki = Arrays.clone(bArr);
         if (bArr2 == null) {
             this.fixedInputDataCounterPrefix = new byte[0];
         } else {
@@ -36,7 +32,7 @@ public final class KDFCounterParameters implements DerivationParameters {
         if (i != 8 && i != 16 && i != 24 && i != 32) {
             throw new IllegalArgumentException("Length of counter should be 8, 16, 24 or 32");
         }
-        this.f4573r = i;
+        this.r = i;
     }
 
     public byte[] getFixedInputData() {
@@ -52,10 +48,10 @@ public final class KDFCounterParameters implements DerivationParameters {
     }
 
     public byte[] getKI() {
-        return this.f4572ki;
+        return this.ki;
     }
 
     public int getR() {
-        return this.f4573r;
+        return this.r;
     }
 }

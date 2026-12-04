@@ -26,7 +26,7 @@ import kotlin.reflect.jvm.internal.impl.utils.DeserializationHelpersKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nDeserializedDescriptorResolver.kt\nKotlin\n*S Kotlin\n*F\n+ 1 DeserializedDescriptorResolver.kt\norg/jetbrains/kotlin/load/kotlin/DeserializedDescriptorResolver\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,153:1\n125#1,14:154\n125#1,14:168\n1#2:182\n*S KotlinDebug\n*F\n+ 1 DeserializedDescriptorResolver.kt\norg/jetbrains/kotlin/load/kotlin/DeserializedDescriptorResolver\n*L\n56#1:154,14\n68#1:168,14\n*E\n"})
 public final class DeserializedDescriptorResolver {
     public DeserializationComponents components;
@@ -34,7 +34,7 @@ public final class DeserializedDescriptorResolver {
     @NotNull
     public static final Companion Companion = new Companion(null);
     private static final Set KOTLIN_CLASS = SetsKt.setOf(KotlinClassHeader.Kind.CLASS);
-    private static final Set KOTLIN_FILE_FACADE_OR_MULTIFILE_CLASS_PART = SetsKt.setOf((Object[]) new KotlinClassHeader.Kind[]{KotlinClassHeader.Kind.FILE_FACADE, KotlinClassHeader.Kind.MULTIFILE_CLASS_PART});
+    private static final Set KOTLIN_FILE_FACADE_OR_MULTIFILE_CLASS_PART = SetsKt.setOf(new KotlinClassHeader.Kind[]{KotlinClassHeader.Kind.FILE_FACADE, KotlinClassHeader.Kind.MULTIFILE_CLASS_PART});
     private static final JvmMetadataVersion KOTLIN_1_1_EAP_METADATA_VERSION = new JvmMetadataVersion(1, 1, 2);
     private static final JvmMetadataVersion KOTLIN_1_3_M1_METADATA_VERSION = new JvmMetadataVersion(1, 1, 11);
     private static final JvmMetadataVersion KOTLIN_1_3_RC_METADATA_VERSION = new JvmMetadataVersion(1, 1, 13);
@@ -58,9 +58,9 @@ public final class DeserializedDescriptorResolver {
         return DeserializationHelpersKt.jvmMetadataVersionOrDefault(getComponents().getConfiguration());
     }
 
-    public final void setComponents(@NotNull DeserializationComponentsForJava components) {
-        Intrinsics.checkNotNullParameter(components, "components");
-        setComponents(components.getComponents());
+    public final void setComponents(@NotNull DeserializationComponentsForJava deserializationComponentsForJava) {
+        Intrinsics.checkNotNullParameter(deserializationComponentsForJava, "components");
+        setComponents(deserializationComponentsForJava.getComponents());
     }
 
     private final boolean getSkipMetadataVersionCheck() {
@@ -68,32 +68,32 @@ public final class DeserializedDescriptorResolver {
     }
 
     @Nullable
-    public final ClassDescriptor resolveClass(@NotNull KotlinJvmBinaryClass kotlinClass) {
-        Intrinsics.checkNotNullParameter(kotlinClass, "kotlinClass");
-        ClassData classData$descriptors_jvm = readClassData$descriptors_jvm(kotlinClass);
+    public final ClassDescriptor resolveClass(@NotNull KotlinJvmBinaryClass kotlinJvmBinaryClass) {
+        Intrinsics.checkNotNullParameter(kotlinJvmBinaryClass, "kotlinClass");
+        ClassData classData$descriptors_jvm = readClassData$descriptors_jvm(kotlinJvmBinaryClass);
         if (classData$descriptors_jvm == null) {
             return null;
         }
-        return getComponents().getClassDeserializer().deserializeClass(kotlinClass.getClassId(), classData$descriptors_jvm);
+        return getComponents().getClassDeserializer().deserializeClass(kotlinJvmBinaryClass.getClassId(), classData$descriptors_jvm);
     }
 
     @Nullable
-    public final ClassData readClassData$descriptors_jvm(@NotNull KotlinJvmBinaryClass kotlinClass) {
+    public final ClassData readClassData$descriptors_jvm(@NotNull KotlinJvmBinaryClass kotlinJvmBinaryClass) {
         String[] strings;
         Pair<JvmNameResolver, ProtoBuf.Class> classDataFrom;
-        Intrinsics.checkNotNullParameter(kotlinClass, "kotlinClass");
-        String[] data = readData(kotlinClass, KOTLIN_CLASS);
-        if (data == null || (strings = kotlinClass.getClassHeader().getStrings()) == null) {
+        Intrinsics.checkNotNullParameter(kotlinJvmBinaryClass, "kotlinClass");
+        String[] data = readData(kotlinJvmBinaryClass, KOTLIN_CLASS);
+        if (data == null || (strings = kotlinJvmBinaryClass.getClassHeader().getStrings()) == null) {
             return null;
         }
         try {
             try {
                 classDataFrom = JvmProtoBufUtil.readClassDataFrom(data, strings);
             } catch (InvalidProtocolBufferException e) {
-                throw new IllegalStateException("Could not read data from " + kotlinClass.getLocation(), e);
+                throw new IllegalStateException("Could not read data from " + kotlinJvmBinaryClass.getLocation(), e);
             }
         } catch (Throwable th) {
-            if (getSkipMetadataVersionCheck() || kotlinClass.getClassHeader().getMetadataVersion().isCompatible(getOwnMetadataVersion())) {
+            if (getSkipMetadataVersionCheck() || kotlinJvmBinaryClass.getClassHeader().getMetadataVersion().isCompatible(getOwnMetadataVersion())) {
                 throw th;
             }
             classDataFrom = null;
@@ -101,27 +101,27 @@ public final class DeserializedDescriptorResolver {
         if (classDataFrom == null) {
             return null;
         }
-        return new ClassData(classDataFrom.component1(), classDataFrom.component2(), kotlinClass.getClassHeader().getMetadataVersion(), new KotlinJvmBinarySourceElement(kotlinClass, getIncompatibility(kotlinClass), isPreReleaseInvisible(kotlinClass), getAbiStability(kotlinClass)));
+        return new ClassData((JvmNameResolver) classDataFrom.component1(), (ProtoBuf.Class) classDataFrom.component2(), kotlinJvmBinaryClass.getClassHeader().getMetadataVersion(), new KotlinJvmBinarySourceElement(kotlinJvmBinaryClass, getIncompatibility(kotlinJvmBinaryClass), isPreReleaseInvisible(kotlinJvmBinaryClass), getAbiStability(kotlinJvmBinaryClass)));
     }
 
     @Nullable
-    public final MemberScope createKotlinPackagePartScope(@NotNull PackageFragmentDescriptor descriptor, @NotNull KotlinJvmBinaryClass kotlinClass) {
+    public final MemberScope createKotlinPackagePartScope(@NotNull PackageFragmentDescriptor packageFragmentDescriptor, @NotNull KotlinJvmBinaryClass kotlinJvmBinaryClass) {
         String[] strings;
         Pair<JvmNameResolver, ProtoBuf.Package> packageDataFrom;
-        Intrinsics.checkNotNullParameter(descriptor, "descriptor");
-        Intrinsics.checkNotNullParameter(kotlinClass, "kotlinClass");
-        String[] data = readData(kotlinClass, KOTLIN_FILE_FACADE_OR_MULTIFILE_CLASS_PART);
-        if (data == null || (strings = kotlinClass.getClassHeader().getStrings()) == null) {
+        Intrinsics.checkNotNullParameter(packageFragmentDescriptor, "descriptor");
+        Intrinsics.checkNotNullParameter(kotlinJvmBinaryClass, "kotlinClass");
+        String[] data = readData(kotlinJvmBinaryClass, KOTLIN_FILE_FACADE_OR_MULTIFILE_CLASS_PART);
+        if (data == null || (strings = kotlinJvmBinaryClass.getClassHeader().getStrings()) == null) {
             return null;
         }
         try {
             try {
                 packageDataFrom = JvmProtoBufUtil.readPackageDataFrom(data, strings);
             } catch (InvalidProtocolBufferException e) {
-                throw new IllegalStateException("Could not read data from " + kotlinClass.getLocation(), e);
+                throw new IllegalStateException("Could not read data from " + kotlinJvmBinaryClass.getLocation(), e);
             }
         } catch (Throwable th) {
-            if (getSkipMetadataVersionCheck() || kotlinClass.getClassHeader().getMetadataVersion().isCompatible(getOwnMetadataVersion())) {
+            if (getSkipMetadataVersionCheck() || kotlinJvmBinaryClass.getClassHeader().getMetadataVersion().isCompatible(getOwnMetadataVersion())) {
                 throw th;
             }
             packageDataFrom = null;
@@ -129,11 +129,10 @@ public final class DeserializedDescriptorResolver {
         if (packageDataFrom == null) {
             return null;
         }
-        JvmNameResolver jvmNameResolverComponent1 = packageDataFrom.component1();
-        ProtoBuf.Package packageComponent2 = packageDataFrom.component2();
-        JvmPackagePartSource jvmPackagePartSource = new JvmPackagePartSource(kotlinClass, packageComponent2, jvmNameResolverComponent1, getIncompatibility(kotlinClass), isPreReleaseInvisible(kotlinClass), getAbiStability(kotlinClass));
-        return new DeserializedPackageMemberScope(descriptor, packageComponent2, jvmNameResolverComponent1, kotlinClass.getClassHeader().getMetadataVersion(), jvmPackagePartSource, getComponents(), "scope for " + jvmPackagePartSource + " in " + descriptor, new Function0() { // from class: kotlin.reflect.jvm.internal.impl.load.kotlin.DeserializedDescriptorResolver$$Lambda$0
-            @Override // kotlin.jvm.functions.Function0
+        JvmNameResolver jvmNameResolver = (JvmNameResolver) packageDataFrom.component1();
+        ProtoBuf.Package r0 = (ProtoBuf.Package) packageDataFrom.component2();
+        JvmPackagePartSource jvmPackagePartSource = new JvmPackagePartSource(kotlinJvmBinaryClass, r0, jvmNameResolver, getIncompatibility(kotlinJvmBinaryClass), isPreReleaseInvisible(kotlinJvmBinaryClass), getAbiStability(kotlinJvmBinaryClass));
+        return new DeserializedPackageMemberScope(packageFragmentDescriptor, r0, jvmNameResolver, kotlinJvmBinaryClass.getClassHeader().getMetadataVersion(), jvmPackagePartSource, getComponents(), "scope for " + jvmPackagePartSource + " in " + packageFragmentDescriptor, new Function0() { // from class: kotlin.reflect.jvm.internal.impl.load.kotlin.DeserializedDescriptorResolver$$Lambda$0
             public Object invoke() {
                 return CollectionsKt.emptyList();
             }

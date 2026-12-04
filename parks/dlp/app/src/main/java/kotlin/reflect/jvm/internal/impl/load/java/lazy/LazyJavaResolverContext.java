@@ -9,7 +9,7 @@ import kotlin.reflect.jvm.internal.impl.storage.StorageManager;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class LazyJavaResolverContext {
     private final JavaResolverComponents components;
     private final Lazy defaultTypeQualifiers$delegate;
@@ -17,14 +17,14 @@ public final class LazyJavaResolverContext {
     private final TypeParameterResolver typeParameterResolver;
     private final JavaTypeResolver typeResolver;
 
-    public LazyJavaResolverContext(@NotNull JavaResolverComponents components, @NotNull TypeParameterResolver typeParameterResolver, @NotNull Lazy<JavaTypeQualifiersByElementType> delegateForDefaultTypeQualifiers) {
-        Intrinsics.checkNotNullParameter(components, "components");
+    public LazyJavaResolverContext(@NotNull JavaResolverComponents javaResolverComponents, @NotNull TypeParameterResolver typeParameterResolver, @NotNull Lazy<JavaTypeQualifiersByElementType> lazy) {
+        Intrinsics.checkNotNullParameter(javaResolverComponents, "components");
         Intrinsics.checkNotNullParameter(typeParameterResolver, "typeParameterResolver");
-        Intrinsics.checkNotNullParameter(delegateForDefaultTypeQualifiers, "delegateForDefaultTypeQualifiers");
-        this.components = components;
+        Intrinsics.checkNotNullParameter(lazy, "delegateForDefaultTypeQualifiers");
+        this.components = javaResolverComponents;
         this.typeParameterResolver = typeParameterResolver;
-        this.delegateForDefaultTypeQualifiers = delegateForDefaultTypeQualifiers;
-        this.defaultTypeQualifiers$delegate = delegateForDefaultTypeQualifiers;
+        this.delegateForDefaultTypeQualifiers = lazy;
+        this.defaultTypeQualifiers$delegate = lazy;
         this.typeResolver = new JavaTypeResolver(this, typeParameterResolver);
     }
 

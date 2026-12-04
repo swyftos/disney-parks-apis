@@ -10,7 +10,7 @@ import org.w3c.dom.Element;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @Deprecated
 public class RegionMetadataParser {
     public static RegionMetadata parse(InputStream inputStream) throws IOException {
@@ -48,17 +48,17 @@ public class RegionMetadataParser {
                     }
                 }
                 return arrayList;
-            } catch (IOException e) {
-                throw e;
-            } catch (Exception e2) {
-                throw new IOException("Unable to parse region metadata file: " + e2.getMessage(), e2);
+            } catch (Throwable th) {
+                try {
+                    inputStream.close();
+                } catch (IOException unused2) {
+                }
+                throw th;
             }
-        } catch (Throwable th) {
-            try {
-                inputStream.close();
-            } catch (IOException unused2) {
-            }
-            throw th;
+        } catch (IOException e) {
+            throw e;
+        } catch (Exception e2) {
+            throw new IOException("Unable to parse region metadata file: " + e2.getMessage(), e2);
         }
     }
 

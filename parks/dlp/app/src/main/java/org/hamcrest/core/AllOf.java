@@ -2,12 +2,13 @@ package org.hamcrest.core;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import org.apache.commons.lang3.StringUtils;
 import org.hamcrest.Description;
 import org.hamcrest.DiagnosingMatcher;
 import org.hamcrest.Factory;
 import org.hamcrest.Matcher;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class AllOf<T> extends DiagnosingMatcher<T> {
     private final Iterable matchers;
 
@@ -19,7 +20,7 @@ public class AllOf<T> extends DiagnosingMatcher<T> {
     public boolean matches(Object obj, Description description) {
         for (Matcher matcher : this.matchers) {
             if (!matcher.matches(obj)) {
-                description.appendDescriptionOf(matcher).appendText(" ");
+                description.appendDescriptionOf(matcher).appendText(StringUtils.SPACE);
                 matcher.describeMismatch(obj, description);
                 return false;
             }

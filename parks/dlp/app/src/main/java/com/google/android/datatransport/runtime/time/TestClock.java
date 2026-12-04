@@ -2,7 +2,7 @@ package com.google.android.datatransport.runtime.time;
 
 import java.util.concurrent.atomic.AtomicLong;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class TestClock implements Clock {
     private final AtomicLong timestamp;
 

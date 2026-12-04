@@ -13,11 +13,10 @@ import androidx.camera.core.impl.ImageReaderProxy;
 import androidx.camera.core.internal.compat.ImageWriterCompat;
 import androidx.camera.core.internal.utils.ImageUtil;
 import androidx.core.util.Preconditions;
-import com.disney.p026id.android.lightbox.WebToNativeBridgeBase;
 import java.nio.ByteBuffer;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public final class ImageProcessingUtil {
     public static final String JNI_LIB_NAME = "image_processing_util_jni";
@@ -56,12 +55,12 @@ public final class ImageProcessingUtil {
         Surface surface = imageReaderProxy.getSurface();
         Preconditions.checkNotNull(surface);
         if (nativeWriteJpegToSurface(bArr, surface) != 0) {
-            Logger.m30e("ImageProcessingUtil", "Failed to enqueue JPEG image.");
+            Logger.e("ImageProcessingUtil", "Failed to enqueue JPEG image.");
             return null;
         }
         ImageProxy imageProxyAcquireLatestImage = imageReaderProxy.acquireLatestImage();
         if (imageProxyAcquireLatestImage == null) {
-            Logger.m30e("ImageProcessingUtil", "Failed to get acquire JPEG image.");
+            Logger.e("ImageProcessingUtil", "Failed to get acquire JPEG image.");
         }
         return imageProxyAcquireLatestImage;
     }
@@ -80,45 +79,45 @@ public final class ImageProcessingUtil {
         if (nativeWriteJpegToSurface(bArr, surface) == 0) {
             return true;
         }
-        Logger.m30e("ImageProcessingUtil", "Failed to enqueue JPEG image.");
+        Logger.e("ImageProcessingUtil", "Failed to enqueue JPEG image.");
         return false;
     }
 
-    public static boolean convertYuvToJpegBytesIntoSurface(@NonNull Image image, @IntRange(from = 1, m4to = WebToNativeBridgeBase.CLOSE_WAIT_DURATION_MILLISECONDS) int i, int i2, @NonNull Surface surface) {
+    public static boolean convertYuvToJpegBytesIntoSurface(@NonNull Image image, @IntRange(from = 1, to = 100) int i, int i2, @NonNull Surface surface) {
         return convertYuvToJpegBytesIntoSurface(new AndroidImageProxy(image), i, i2, surface);
     }
 
-    public static boolean convertYuvToJpegBytesIntoSurface(@NonNull ImageProxy imageProxy, @IntRange(from = 1, m4to = WebToNativeBridgeBase.CLOSE_WAIT_DURATION_MILLISECONDS) int i, int i2, @NonNull Surface surface) {
+    public static boolean convertYuvToJpegBytesIntoSurface(@NonNull ImageProxy imageProxy, @IntRange(from = 1, to = 100) int i, int i2, @NonNull Surface surface) {
         try {
             return writeJpegBytesToSurface(surface, ImageUtil.yuvImageToJpegByteArray(imageProxy, null, i, i2));
         } catch (ImageUtil.CodecFailedException e) {
-            Logger.m31e("ImageProcessingUtil", "Failed to encode YUV to JPEG", e);
+            Logger.e("ImageProcessingUtil", "Failed to encode YUV to JPEG", e);
             return false;
         }
     }
 
     @Nullable
-    public static ImageProxy convertYUVToRGB(@NonNull final ImageProxy imageProxy, @NonNull ImageReaderProxy imageReaderProxy, @Nullable ByteBuffer byteBuffer, @IntRange(from = 0, m4to = 359) int i, boolean z) {
+    public static ImageProxy convertYUVToRGB(@NonNull final ImageProxy imageProxy, @NonNull ImageReaderProxy imageReaderProxy, @Nullable ByteBuffer byteBuffer, @IntRange(from = 0, to = 359) int i, boolean z) {
         if (!isSupportedYUVFormat(imageProxy)) {
-            Logger.m30e("ImageProcessingUtil", "Unsupported format for YUV to RGB");
+            Logger.e("ImageProcessingUtil", "Unsupported format for YUV to RGB");
             return null;
         }
         long jCurrentTimeMillis = System.currentTimeMillis();
         if (!isSupportedRotationDegrees(i)) {
-            Logger.m30e("ImageProcessingUtil", "Unsupported rotation degrees for rotate RGB");
+            Logger.e("ImageProcessingUtil", "Unsupported rotation degrees for rotate RGB");
             return null;
         }
         if (convertYUVToRGBInternal(imageProxy, imageReaderProxy.getSurface(), byteBuffer, i, z) == Result.ERROR_CONVERSION) {
-            Logger.m30e("ImageProcessingUtil", "YUV to RGB conversion failure");
+            Logger.e("ImageProcessingUtil", "YUV to RGB conversion failure");
             return null;
         }
         if (Log.isLoggable("MH", 3)) {
-            Logger.m28d("ImageProcessingUtil", String.format(Locale.US, "Image processing performance profiling, duration: [%d], image count: %d", Long.valueOf(System.currentTimeMillis() - jCurrentTimeMillis), Integer.valueOf(sImageCount)));
+            Logger.d("ImageProcessingUtil", String.format(Locale.US, "Image processing performance profiling, duration: [%d], image count: %d", Long.valueOf(System.currentTimeMillis() - jCurrentTimeMillis), Integer.valueOf(sImageCount)));
             sImageCount++;
         }
         final ImageProxy imageProxyAcquireLatestImage = imageReaderProxy.acquireLatestImage();
         if (imageProxyAcquireLatestImage == null) {
-            Logger.m30e("ImageProcessingUtil", "YUV to RGB acquireLatestImage failure");
+            Logger.e("ImageProcessingUtil", "YUV to RGB acquireLatestImage failure");
             return null;
         }
         SingleCloseImageProxy singleCloseImageProxy = new SingleCloseImageProxy(imageProxyAcquireLatestImage);
@@ -160,34 +159,34 @@ public final class ImageProcessingUtil {
 
     public static boolean applyPixelShiftForYUV(@NonNull ImageProxy imageProxy) {
         if (!isSupportedYUVFormat(imageProxy)) {
-            Logger.m30e("ImageProcessingUtil", "Unsupported format for YUV to RGB");
+            Logger.e("ImageProcessingUtil", "Unsupported format for YUV to RGB");
             return false;
         }
         if (applyPixelShiftInternal(imageProxy) != Result.ERROR_CONVERSION) {
             return true;
         }
-        Logger.m30e("ImageProcessingUtil", "One pixel shift for YUV failure");
+        Logger.e("ImageProcessingUtil", "One pixel shift for YUV failure");
         return false;
     }
 
     @Nullable
-    public static ImageProxy rotateYUV(@NonNull final ImageProxy imageProxy, @NonNull ImageReaderProxy imageReaderProxy, @NonNull ImageWriter imageWriter, @NonNull ByteBuffer byteBuffer, @NonNull ByteBuffer byteBuffer2, @NonNull ByteBuffer byteBuffer3, @IntRange(from = 0, m4to = 359) int i) {
+    public static ImageProxy rotateYUV(@NonNull final ImageProxy imageProxy, @NonNull ImageReaderProxy imageReaderProxy, @NonNull ImageWriter imageWriter, @NonNull ByteBuffer byteBuffer, @NonNull ByteBuffer byteBuffer2, @NonNull ByteBuffer byteBuffer3, @IntRange(from = 0, to = 359) int i) {
         if (!isSupportedYUVFormat(imageProxy)) {
-            Logger.m30e("ImageProcessingUtil", "Unsupported format for rotate YUV");
+            Logger.e("ImageProcessingUtil", "Unsupported format for rotate YUV");
             return null;
         }
         if (!isSupportedRotationDegrees(i)) {
-            Logger.m30e("ImageProcessingUtil", "Unsupported rotation degrees for rotate YUV");
+            Logger.e("ImageProcessingUtil", "Unsupported rotation degrees for rotate YUV");
             return null;
         }
         Result result = Result.ERROR_CONVERSION;
         if ((i > 0 ? rotateYUVInternal(imageProxy, imageWriter, byteBuffer, byteBuffer2, byteBuffer3, i) : result) == result) {
-            Logger.m30e("ImageProcessingUtil", "rotate YUV failure");
+            Logger.e("ImageProcessingUtil", "rotate YUV failure");
             return null;
         }
         final ImageProxy imageProxyAcquireLatestImage = imageReaderProxy.acquireLatestImage();
         if (imageProxyAcquireLatestImage == null) {
-            Logger.m30e("ImageProcessingUtil", "YUV rotation acquireLatestImage failure");
+            Logger.e("ImageProcessingUtil", "YUV rotation acquireLatestImage failure");
             return null;
         }
         SingleCloseImageProxy singleCloseImageProxy = new SingleCloseImageProxy(imageProxyAcquireLatestImage);

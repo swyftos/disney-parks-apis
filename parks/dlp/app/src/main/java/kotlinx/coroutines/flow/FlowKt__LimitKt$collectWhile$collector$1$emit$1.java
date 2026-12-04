@@ -1,14 +1,14 @@
 package kotlinx.coroutines.flow;
 
-import ch.qos.logback.core.net.SyslogConstants;
 import kotlin.Metadata;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
 import kotlin.coroutines.jvm.internal.DebugMetadata;
+import org.bouncycastle.asn1.cmp.PKIFailureInfo;
 
-/* JADX INFO: loaded from: classes6.dex */
-@Metadata(m1837k = 3, m1838mv = {2, 0, 0}, m1840xi = SyslogConstants.LOG_LOCAL6)
-@DebugMetadata(m1844c = "kotlinx.coroutines.flow.FlowKt__LimitKt$collectWhile$collector$1", m1845f = "Limit.kt", m1846i = {0}, m1847l = {127}, m1848m = "emit", m1849n = {"this"}, m1850s = {"L$0"})
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
+@Metadata(k = 3, mv = {2, 0, 0}, xi = 176)
+@DebugMetadata(c = "kotlinx.coroutines.flow.FlowKt__LimitKt$collectWhile$collector$1", f = "Limit.kt", i = {0}, l = {127}, m = "emit", n = {"this"}, s = {"L$0"})
 public final class FlowKt__LimitKt$collectWhile$collector$1$emit$1 extends ContinuationImpl {
     Object L$0;
     int label;
@@ -21,10 +21,9 @@ public final class FlowKt__LimitKt$collectWhile$collector$1$emit$1 extends Conti
         this.this$0 = flowKt__LimitKt$collectWhile$collector$1;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         this.result = obj;
-        this.label |= Integer.MIN_VALUE;
+        this.label |= PKIFailureInfo.systemUnavail;
         return this.this$0.emit(null, this);
     }
 }

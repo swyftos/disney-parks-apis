@@ -3,7 +3,7 @@ package kotlin.comparisons;
 import java.util.Comparator;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class ReverseOrderComparator implements Comparator {
     public static final ReverseOrderComparator INSTANCE = new ReverseOrderComparator();
 
@@ -11,10 +11,10 @@ final class ReverseOrderComparator implements Comparator {
     }
 
     @Override // java.util.Comparator
-    public int compare(Comparable a2, Comparable b) {
-        Intrinsics.checkNotNullParameter(a2, "a");
+    public int compare(Comparable a, Comparable b) {
+        Intrinsics.checkNotNullParameter(a, "a");
         Intrinsics.checkNotNullParameter(b, "b");
-        return b.compareTo(a2);
+        return b.compareTo(a);
     }
 
     @Override // java.util.Comparator

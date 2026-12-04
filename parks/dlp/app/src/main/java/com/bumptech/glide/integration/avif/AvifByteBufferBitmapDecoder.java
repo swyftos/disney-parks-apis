@@ -14,7 +14,7 @@ import java.nio.ByteBuffer;
 import javax.annotation.Nullable;
 import org.aomedia.avif.android.AvifDecoder;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class AvifByteBufferBitmapDecoder implements ResourceDecoder<ByteBuffer, Bitmap> {
     private final BitmapPool bitmapPool;
 

@@ -32,9 +32,9 @@ import com.facebook.react.bridge.ReadableMap;
 import com.facebook.react.bridge.WritableMap;
 import com.facebook.react.common.MapBuilder;
 import com.facebook.react.uimanager.UIManagerHelper;
-import com.facebook.react.uimanager.ViewProps;
 import com.facebook.react.uimanager.events.Event;
 import com.facebook.react.uimanager.events.EventDispatcher;
+import com.facebook.react.views.view.ReactViewGroup;
 import com.google.android.gms.common.images.ImageManager;
 import com.google.android.gms.maps.model.BitmapDescriptor;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
@@ -50,7 +50,7 @@ import com.rnmaps.fabric.event.OnPressEvent;
 import com.rnmaps.fabric.event.OnSelectEvent;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class MapMarker extends MapFeature {
     private boolean anchorIsSet;
     private float anchorX;
@@ -85,6 +85,7 @@ public class MapMarker extends MapFeature {
     private String title;
     private boolean tracksViewChanges;
     private boolean tracksViewChangesActive;
+    private int updated;
     private int width;
     private View wrappedCalloutView;
     private int zIndex;
@@ -96,22 +97,21 @@ public class MapMarker extends MapFeature {
 
     public MapMarker(Context context, MapMarkerManager mapMarkerManager) {
         super(context);
-        this.markerHue = BitmapDescriptorFactory.HUE_RED;
-        this.rotation = BitmapDescriptorFactory.HUE_RED;
+        this.markerHue = 0.0f;
+        this.rotation = 0.0f;
         this.flat = false;
         this.draggable = false;
         this.zIndex = 0;
         this.opacity = 1.0f;
+        this.updated = 0;
         this.tracksViewChanges = true;
         this.tracksViewChangesActive = false;
         this.hasCustomMarkerView = false;
         this.mLogoControllerListener = new BaseControllerListener() { // from class: com.rnmaps.maps.MapMarker.1
-            @Override // com.facebook.drawee.controller.BaseControllerListener, com.facebook.drawee.controller.ControllerListener
             public void onSubmit(String str, Object obj) {
                 MapMarker.this.loadingImage = true;
             }
 
-            @Override // com.facebook.drawee.controller.BaseControllerListener, com.facebook.drawee.controller.ControllerListener
             public void onFinalImageSet(String str, ImageInfo imageInfo, Animatable animatable) throws Throwable {
                 CloseableReference closeableReference;
                 Throwable th;
@@ -120,8 +120,8 @@ public class MapMarker extends MapFeature {
                     closeableReference = (CloseableReference) MapMarker.this.dataSource.getResult();
                     if (closeableReference != null) {
                         try {
-                            CloseableImage closeableImage = (CloseableImage) closeableReference.get();
-                            if ((closeableImage instanceof CloseableStaticBitmap) && (underlyingBitmap = ((CloseableStaticBitmap) closeableImage).getUnderlyingBitmap()) != null) {
+                            CloseableStaticBitmap closeableStaticBitmap = (CloseableImage) closeableReference.get();
+                            if ((closeableStaticBitmap instanceof CloseableStaticBitmap) && (underlyingBitmap = closeableStaticBitmap.getUnderlyingBitmap()) != null) {
                                 Bitmap bitmapCopy = underlyingBitmap.copy(Bitmap.Config.ARGB_8888, true);
                                 MapMarker.this.iconBitmap = bitmapCopy;
                                 MapMarker.this.iconBitmapDescriptor = BitmapDescriptorFactory.fromBitmap(bitmapCopy);
@@ -130,14 +130,14 @@ public class MapMarker extends MapFeature {
                             th = th2;
                             MapMarker.this.dataSource.close();
                             if (closeableReference != null) {
-                                CloseableReference.closeSafely((CloseableReference<?>) closeableReference);
+                                CloseableReference.closeSafely(closeableReference);
                             }
                             throw th;
                         }
                     }
                     MapMarker.this.dataSource.close();
                     if (closeableReference != null) {
-                        CloseableReference.closeSafely((CloseableReference<?>) closeableReference);
+                        CloseableReference.closeSafely(closeableReference);
                     }
                     if (MapMarker.this.markerManager != null && MapMarker.this.imageUri != null) {
                         MapMarker.this.markerManager.getSharedIcon(MapMarker.this.imageUri).updateIcon(MapMarker.this.iconBitmapDescriptor, MapMarker.this.iconBitmap);
@@ -145,7 +145,7 @@ public class MapMarker extends MapFeature {
                     MapMarker.this.update(true);
                     MapMarker.this.loadingImage = false;
                     if (MapMarker.this.imageLoadedListener != null) {
-                        MapMarker.this.imageLoadedListener.onImageLoaded(null, null, false);
+                        MapMarker.this.imageLoadedListener.onImageLoaded((Uri) null, (Drawable) null, false);
                         MapMarker.this.imageLoadedListener = null;
                     }
                 } catch (Throwable th3) {
@@ -164,22 +164,21 @@ public class MapMarker extends MapFeature {
 
     public MapMarker(Context context, MarkerOptions markerOptions, MapMarkerManager mapMarkerManager) {
         super(context);
-        this.markerHue = BitmapDescriptorFactory.HUE_RED;
-        this.rotation = BitmapDescriptorFactory.HUE_RED;
+        this.markerHue = 0.0f;
+        this.rotation = 0.0f;
         this.flat = false;
         this.draggable = false;
         this.zIndex = 0;
         this.opacity = 1.0f;
+        this.updated = 0;
         this.tracksViewChanges = true;
         this.tracksViewChangesActive = false;
         this.hasCustomMarkerView = false;
         this.mLogoControllerListener = new BaseControllerListener() { // from class: com.rnmaps.maps.MapMarker.1
-            @Override // com.facebook.drawee.controller.BaseControllerListener, com.facebook.drawee.controller.ControllerListener
             public void onSubmit(String str, Object obj) {
                 MapMarker.this.loadingImage = true;
             }
 
-            @Override // com.facebook.drawee.controller.BaseControllerListener, com.facebook.drawee.controller.ControllerListener
             public void onFinalImageSet(String str, ImageInfo imageInfo, Animatable animatable) throws Throwable {
                 CloseableReference closeableReference;
                 Throwable th;
@@ -188,8 +187,8 @@ public class MapMarker extends MapFeature {
                     closeableReference = (CloseableReference) MapMarker.this.dataSource.getResult();
                     if (closeableReference != null) {
                         try {
-                            CloseableImage closeableImage = (CloseableImage) closeableReference.get();
-                            if ((closeableImage instanceof CloseableStaticBitmap) && (underlyingBitmap = ((CloseableStaticBitmap) closeableImage).getUnderlyingBitmap()) != null) {
+                            CloseableStaticBitmap closeableStaticBitmap = (CloseableImage) closeableReference.get();
+                            if ((closeableStaticBitmap instanceof CloseableStaticBitmap) && (underlyingBitmap = closeableStaticBitmap.getUnderlyingBitmap()) != null) {
                                 Bitmap bitmapCopy = underlyingBitmap.copy(Bitmap.Config.ARGB_8888, true);
                                 MapMarker.this.iconBitmap = bitmapCopy;
                                 MapMarker.this.iconBitmapDescriptor = BitmapDescriptorFactory.fromBitmap(bitmapCopy);
@@ -198,14 +197,14 @@ public class MapMarker extends MapFeature {
                             th = th2;
                             MapMarker.this.dataSource.close();
                             if (closeableReference != null) {
-                                CloseableReference.closeSafely((CloseableReference<?>) closeableReference);
+                                CloseableReference.closeSafely(closeableReference);
                             }
                             throw th;
                         }
                     }
                     MapMarker.this.dataSource.close();
                     if (closeableReference != null) {
-                        CloseableReference.closeSafely((CloseableReference<?>) closeableReference);
+                        CloseableReference.closeSafely(closeableReference);
                     }
                     if (MapMarker.this.markerManager != null && MapMarker.this.imageUri != null) {
                         MapMarker.this.markerManager.getSharedIcon(MapMarker.this.imageUri).updateIcon(MapMarker.this.iconBitmapDescriptor, MapMarker.this.iconBitmap);
@@ -213,7 +212,7 @@ public class MapMarker extends MapFeature {
                     MapMarker.this.update(true);
                     MapMarker.this.loadingImage = false;
                     if (MapMarker.this.imageLoadedListener != null) {
-                        MapMarker.this.imageLoadedListener.onImageLoaded(null, null, false);
+                        MapMarker.this.imageLoadedListener.onImageLoaded((Uri) null, (Drawable) null, false);
                         MapMarker.this.imageLoadedListener = null;
                     }
                 } catch (Throwable th3) {
@@ -241,6 +240,7 @@ public class MapMarker extends MapFeature {
         this.iconBitmapDescriptor = markerOptions.getIcon();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private GenericDraweeHierarchy createDraweeHierarchy() {
         return new GenericDraweeHierarchyBuilder(getResources()).setActualImageScaleType(ScalingUtils.ScaleType.FIT_CENTER).setFadeDuration(0).build();
     }
@@ -285,7 +285,6 @@ public class MapMarker extends MapFeature {
         update(false);
     }
 
-    @Override // android.view.View
     public void setRotation(float f) {
         this.rotation = f;
         Marker marker = this.marker;
@@ -386,10 +385,15 @@ public class MapMarker extends MapFeature {
     }
 
     public boolean updateCustomForTracking() {
-        if (!this.tracksViewChangesActive) {
+        if (!this.tracksViewChangesActive || this.updated == 0) {
+            this.tracksViewChangesActive = false;
             return false;
         }
         updateMarkerIcon();
+        int i = this.updated;
+        if (i > 0) {
+            this.updated = i - 1;
+        }
         return true;
     }
 
@@ -412,7 +416,7 @@ public class MapMarker extends MapFeature {
     }
 
     public void animateToCoodinate(LatLng latLng, Integer num) {
-        ObjectAnimator objectAnimatorOfObject = ObjectAnimator.ofObject(this.marker, (Property<Marker, V>) Property.of(Marker.class, LatLng.class, ViewProps.POSITION), new TypeEvaluator() { // from class: com.rnmaps.maps.MapMarker.2
+        ObjectAnimator objectAnimatorOfObject = ObjectAnimator.ofObject(this.marker, (Property<Marker, V>) Property.of(Marker.class, LatLng.class, "position"), new TypeEvaluator() { // from class: com.rnmaps.maps.MapMarker.2
             @Override // android.animation.TypeEvaluator
             public LatLng evaluate(float f, LatLng latLng2, LatLng latLng3) {
                 return MapMarker.this.interpolate(f, latLng2, latLng3);
@@ -423,6 +427,7 @@ public class MapMarker extends MapFeature {
     }
 
     /* JADX WARN: Code duplicated, block: B:9:0x0027  */
+    /* JADX WARN: Multi-variable type inference failed */
     public void setImage(String str) {
         boolean zShouldLoadImage;
         MapMarkerManager mapMarkerManager = this.markerManager;
@@ -491,9 +496,9 @@ public class MapMarker extends MapFeature {
         return this.markerOptions;
     }
 
-    @Override // android.view.ViewGroup
+    /* JADX WARN: Multi-variable type inference failed */
     public void addView(View view, int i) {
-        super.addView(view, i);
+        super/*android.view.ViewGroup*/.addView(view, i);
         if (!(view instanceof MapCallout)) {
             this.hasCustomMarkerView = true;
             updateTracksViewChanges();
@@ -501,15 +506,24 @@ public class MapMarker extends MapFeature {
         update(true);
     }
 
-    @Override // com.facebook.react.views.view.ReactViewGroup, android.view.View, android.view.ViewParent
+    /* JADX WARN: Multi-variable type inference failed */
     public void requestLayout() {
         super.requestLayout();
-        if (getChildCount() == 0 && this.hasCustomMarkerView) {
-            this.hasCustomMarkerView = false;
-            clearDrawableCache();
-            updateTracksViewChanges();
-            update(true);
+        if (getChildCount() == 0) {
+            if (this.hasCustomMarkerView) {
+                this.hasCustomMarkerView = false;
+                clearDrawableCache();
+                updateTracksViewChanges();
+                update(true);
+                return;
+            }
+            return;
         }
+        if ((getChildAt(0) instanceof MapCallout) || this.updated != 0) {
+            return;
+        }
+        this.updated = 1;
+        updateTracksViewChanges();
     }
 
     @Override // com.rnmaps.maps.MapFeature
@@ -540,8 +554,8 @@ public class MapMarker extends MapFeature {
                 Bitmap bitmapCreateDrawable = createDrawable();
                 Bitmap bitmapCreateBitmap = Bitmap.createBitmap(Math.max(this.iconBitmap.getWidth(), bitmapCreateDrawable.getWidth()), Math.max(this.iconBitmap.getHeight(), bitmapCreateDrawable.getHeight()), this.iconBitmap.getConfig());
                 Canvas canvas = new Canvas(bitmapCreateBitmap);
-                canvas.drawBitmap(this.iconBitmap, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, (Paint) null);
-                canvas.drawBitmap(bitmapCreateDrawable, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, (Paint) null);
+                canvas.drawBitmap(this.iconBitmap, 0.0f, 0.0f, (Paint) null);
+                canvas.drawBitmap(bitmapCreateDrawable, 0.0f, 0.0f, (Paint) null);
                 return BitmapDescriptorFactory.fromBitmap(bitmapCreateBitmap);
             }
             return BitmapDescriptorFactory.fromBitmap(createDrawable());
@@ -584,13 +598,17 @@ public class MapMarker extends MapFeature {
         if (this.calloutAnchorIsSet) {
             this.marker.setInfoWindowAnchor(this.calloutAnchorX, this.calloutAnchorY);
         } else {
-            this.marker.setInfoWindowAnchor(0.5f, BitmapDescriptorFactory.HUE_RED);
+            this.marker.setInfoWindowAnchor(0.5f, 0.0f);
         }
+        this.updated++;
     }
 
     public void update(int i, int i2) {
         this.width = i;
         this.height = i2;
+        this.updated++;
+        updateTracksViewChanges();
+        clearDrawableCache();
         update(true);
     }
 
@@ -598,6 +616,7 @@ public class MapMarker extends MapFeature {
         this.mLastBitmapCreated = null;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private Bitmap createDrawable() {
         int i = this.width;
         if (i <= 0) {
@@ -652,23 +671,24 @@ public class MapMarker extends MapFeature {
     }
 
     private void wrapCalloutView() {
-        MapCallout mapCallout = this.calloutView;
-        if (mapCallout == null || mapCallout.getChildCount() == 0) {
+        ReactViewGroup reactViewGroup = this.calloutView;
+        if (reactViewGroup == null || reactViewGroup.getChildCount() == 0) {
             return;
         }
         LinearLayout linearLayout = new LinearLayout(this.context);
         linearLayout.setOrientation(1);
-        MapCallout mapCallout2 = this.calloutView;
-        linearLayout.setLayoutParams(new LinearLayout.LayoutParams(mapCallout2.width, mapCallout2.height, BitmapDescriptorFactory.HUE_RED));
+        MapCallout mapCallout = this.calloutView;
+        linearLayout.setLayoutParams(new LinearLayout.LayoutParams(mapCallout.width, mapCallout.height, 0.0f));
         LinearLayout linearLayout2 = new LinearLayout(this.context);
         linearLayout2.setOrientation(0);
-        MapCallout mapCallout3 = this.calloutView;
-        linearLayout2.setLayoutParams(new LinearLayout.LayoutParams(mapCallout3.width, mapCallout3.height, BitmapDescriptorFactory.HUE_RED));
+        MapCallout mapCallout2 = this.calloutView;
+        linearLayout2.setLayoutParams(new LinearLayout.LayoutParams(mapCallout2.width, mapCallout2.height, 0.0f));
         linearLayout.addView(linearLayout2);
         linearLayout2.addView(this.calloutView);
         this.wrappedCalloutView = linearLayout;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private int getDrawableResourceByName(String str) {
         return getResources().getIdentifier(str, "drawable", getContext().getPackageName());
     }
@@ -685,8 +705,17 @@ public class MapMarker extends MapFeature {
         this.imageLoadedListener = onImageLoadedListener;
     }
 
+    public void setUpdated(boolean z) {
+        if (z) {
+            this.updated++;
+        } else {
+            this.updated = 0;
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
     public <T extends Event> void dispatchEvent(WritableMap writableMap, MapView.EventCreator<T> eventCreator) {
-        ReactContext reactContext = (ReactContext) this.context;
+        ReactContext reactContext = this.context;
         EventDispatcher eventDispatcherForReactTag = UIManagerHelper.getEventDispatcherForReactTag(reactContext, getId());
         if (eventDispatcherForReactTag != null) {
             eventDispatcherForReactTag.dispatchEvent(eventCreator.create(UIManagerHelper.getSurfaceId(reactContext), getId(), writableMap));
@@ -699,15 +728,14 @@ public class MapMarker extends MapFeature {
 
     public static Map<String, Object> getExportedCustomBubblingEventTypeConstants() {
         MapBuilder.Builder builder = MapBuilder.builder();
-        builder.put(OnPressEvent.EVENT_NAME, MapBuilder.m1373of("registrationName", OnPressEvent.EVENT_NAME));
+        builder.put(OnPressEvent.EVENT_NAME, MapBuilder.of("registrationName", OnPressEvent.EVENT_NAME));
         return builder.build();
     }
 
     public static Map<String, Object> getExportedCustomDirectEventTypeConstants() {
-        return MapBuilder.m1377of(OnSelectEvent.EVENT_NAME, MapBuilder.m1373of("registrationName", OnSelectEvent.EVENT_NAME), OnDeselectEvent.EVENT_NAME, MapBuilder.m1373of("registrationName", OnDeselectEvent.EVENT_NAME), OnDragEvent.EVENT_NAME, MapBuilder.m1373of("registrationName", OnDragEvent.EVENT_NAME), OnDragStartEvent.EVENT_NAME, MapBuilder.m1373of("registrationName", OnDragStartEvent.EVENT_NAME), OnDragEndEvent.EVENT_NAME, MapBuilder.m1373of("registrationName", OnDragEndEvent.EVENT_NAME));
+        return MapBuilder.of(OnSelectEvent.EVENT_NAME, MapBuilder.of("registrationName", OnSelectEvent.EVENT_NAME), OnDeselectEvent.EVENT_NAME, MapBuilder.of("registrationName", OnDeselectEvent.EVENT_NAME), OnDragEvent.EVENT_NAME, MapBuilder.of("registrationName", OnDragEvent.EVENT_NAME), OnDragStartEvent.EVENT_NAME, MapBuilder.of("registrationName", OnDragStartEvent.EVENT_NAME), OnDragEndEvent.EVENT_NAME, MapBuilder.of("registrationName", OnDragEndEvent.EVENT_NAME));
     }
 
-    @Override // com.facebook.react.views.view.ReactViewGroup, android.view.ViewGroup, android.view.View
     protected void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         this.height = i4 - i2;

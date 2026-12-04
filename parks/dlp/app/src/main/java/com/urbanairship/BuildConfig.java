@@ -1,6 +1,6 @@
 package com.urbanairship;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class BuildConfig {
     public static final String AIRSHIP_VERSION = "19.9.1";
     public static final String BUILD_TYPE = "release";

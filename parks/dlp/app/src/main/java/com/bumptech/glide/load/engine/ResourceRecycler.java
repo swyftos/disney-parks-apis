@@ -4,7 +4,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.Message;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class ResourceRecycler {
     private final Handler handler = new Handler(Looper.getMainLooper(), new ResourceRecyclerCallback());
     private boolean isRecycling;

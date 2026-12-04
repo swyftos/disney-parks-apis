@@ -2,7 +2,7 @@ package androidx.test.espresso.core.internal.deps.guava.util.concurrent;
 
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 enum DirectExecutor implements Executor {
     INSTANCE;
 

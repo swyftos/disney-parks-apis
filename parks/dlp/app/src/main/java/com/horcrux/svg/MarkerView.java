@@ -5,12 +5,10 @@ import android.graphics.Canvas;
 import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.RectF;
-import android.view.View;
 import com.facebook.react.bridge.Dynamic;
 import com.facebook.react.bridge.ReactContext;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @SuppressLint({"ViewConstructor"})
 class MarkerView extends GroupView {
     String mAlign;
@@ -92,12 +90,13 @@ class MarkerView extends GroupView {
         invalidate();
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // com.horcrux.svg.GroupView, com.horcrux.svg.VirtualView
     void saveDefinition() {
         if (this.mName != null) {
             getSvgView().defineMarker(this, this.mName);
             for (int i = 0; i < getChildCount(); i++) {
-                View childAt = getChildAt(i);
+                Object childAt = getChildAt(i);
                 if (childAt instanceof VirtualView) {
                     ((VirtualView) childAt).saveDefinition();
                 }
@@ -109,7 +108,7 @@ class MarkerView extends GroupView {
         int iSaveAndSetupCanvas = saveAndSetupCanvas(canvas, this.mCTM);
         this.markerTransform.reset();
         Point point = rNSVGMarkerPosition.origin;
-        this.markerTransform.setTranslate((float) point.f3639x, (float) point.f3640y);
+        this.markerTransform.setTranslate((float) point.x, (float) point.y);
         double d = "auto".equals(this.mOrient) ? -1.0d : Double.parseDouble(this.mOrient);
         if (d == -1.0d) {
             d = rNSVGMarkerPosition.angle;
@@ -120,7 +119,7 @@ class MarkerView extends GroupView {
             float f3 = this.mScale;
             matrix.preScale(f2 / f3, f2 / f3);
         }
-        RectF rectF = new RectF(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, (float) (relativeOnWidth(this.mMarkerWidth) / ((double) this.mScale)), (float) (relativeOnHeight(this.mMarkerHeight) / ((double) this.mScale)));
+        RectF rectF = new RectF(0.0f, 0.0f, (float) (relativeOnWidth(this.mMarkerWidth) / ((double) this.mScale)), (float) (relativeOnHeight(this.mMarkerHeight) / ((double) this.mScale)));
         if (this.mAlign != null) {
             float f4 = this.mMinX;
             float f5 = this.mScale;

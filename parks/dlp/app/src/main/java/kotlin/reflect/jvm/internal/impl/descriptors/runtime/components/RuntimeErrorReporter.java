@@ -7,7 +7,7 @@ import kotlin.reflect.jvm.internal.impl.descriptors.ClassDescriptor;
 import kotlin.reflect.jvm.internal.impl.serialization.deserialization.ErrorReporter;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class RuntimeErrorReporter implements ErrorReporter {
 
     @NotNull
@@ -17,15 +17,15 @@ public final class RuntimeErrorReporter implements ErrorReporter {
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.serialization.deserialization.ErrorReporter
-    public void reportIncompleteHierarchy(@NotNull ClassDescriptor descriptor, @NotNull List<String> unresolvedSuperClasses) {
-        Intrinsics.checkNotNullParameter(descriptor, "descriptor");
-        Intrinsics.checkNotNullParameter(unresolvedSuperClasses, "unresolvedSuperClasses");
-        throw new IllegalStateException("Incomplete hierarchy for class " + descriptor.getName() + ", unresolved classes " + unresolvedSuperClasses);
+    public void reportIncompleteHierarchy(@NotNull ClassDescriptor classDescriptor, @NotNull List<String> list) {
+        Intrinsics.checkNotNullParameter(classDescriptor, "descriptor");
+        Intrinsics.checkNotNullParameter(list, "unresolvedSuperClasses");
+        throw new IllegalStateException("Incomplete hierarchy for class " + classDescriptor.getName() + ", unresolved classes " + list);
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.serialization.deserialization.ErrorReporter
-    public void reportCannotInferVisibility(@NotNull CallableMemberDescriptor descriptor) {
-        Intrinsics.checkNotNullParameter(descriptor, "descriptor");
-        throw new IllegalStateException("Cannot infer visibility for " + descriptor);
+    public void reportCannotInferVisibility(@NotNull CallableMemberDescriptor callableMemberDescriptor) {
+        Intrinsics.checkNotNullParameter(callableMemberDescriptor, "descriptor");
+        throw new IllegalStateException("Cannot infer visibility for " + callableMemberDescriptor);
     }
 }

@@ -2,7 +2,7 @@ package com.google.mlkit.vision.common;
 
 import android.media.Image;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class zzb {
     private final Image zza;
 

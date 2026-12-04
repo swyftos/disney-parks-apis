@@ -36,7 +36,7 @@ import com.google.android.material.shape.MaterialShapeDrawable;
 import com.google.android.material.shape.ShapeAppearanceModel;
 import java.util.HashSet;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public abstract class NavigationBarMenuView extends ViewGroup implements MenuView {
     private static final int[] CHECKED_STATE_SET = {R.attr.state_checked};
@@ -80,7 +80,6 @@ public abstract class NavigationBarMenuView extends ViewGroup implements MenuVie
     @NonNull
     protected abstract NavigationBarItemView createNavigationBarItemView(@NonNull Context context);
 
-    @Override // androidx.appcompat.view.menu.MenuView
     public int getWindowAnimations() {
         return 0;
     }
@@ -131,7 +130,6 @@ public abstract class NavigationBarMenuView extends ViewGroup implements MenuVie
         ViewCompat.setImportantForAccessibility(this, 1);
     }
 
-    @Override // androidx.appcompat.view.menu.MenuView
     public void initialize(@NonNull MenuBuilder menuBuilder) {
         this.menu = menuBuilder;
     }

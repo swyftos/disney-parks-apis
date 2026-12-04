@@ -15,7 +15,7 @@ import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 import com.google.android.gms.maps.GoogleMapOptions;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "LatLngBoundsCreator")
 @SafeParcelable.Reserved({1})
 public final class LatLngBounds extends AbstractSafeParcelable implements ReflectedParcelable {
@@ -25,11 +25,11 @@ public final class LatLngBounds extends AbstractSafeParcelable implements Reflec
     public static final Parcelable.Creator<LatLngBounds> CREATOR = new zzm();
 
     @NonNull
-    @SafeParcelable.Field(m1451id = 3)
+    @SafeParcelable.Field(id = 3)
     public final LatLng northeast;
 
     @NonNull
-    @SafeParcelable.Field(m1451id = 2)
+    @SafeParcelable.Field(id = 2)
     public final LatLng southwest;
 
     public static final class Builder {
@@ -70,7 +70,7 @@ public final class LatLngBounds extends AbstractSafeParcelable implements Reflec
     }
 
     @SafeParcelable.Constructor
-    public LatLngBounds(@NonNull @SafeParcelable.Param(m1452id = 2) LatLng latLng, @NonNull @SafeParcelable.Param(m1452id = 3) LatLng latLng2) {
+    public LatLngBounds(@NonNull @SafeParcelable.Param(id = 2) LatLng latLng, @NonNull @SafeParcelable.Param(id = 3) LatLng latLng2) {
         Preconditions.checkNotNull(latLng, "southwest must not be null.");
         Preconditions.checkNotNull(latLng2, "northeast must not be null.");
         double d = latLng2.latitude;

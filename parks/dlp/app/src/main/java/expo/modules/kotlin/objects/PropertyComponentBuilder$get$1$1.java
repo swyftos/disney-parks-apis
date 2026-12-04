@@ -1,13 +1,12 @@
 package expo.modules.kotlin.objects;
 
-import ch.qos.logback.core.net.SyslogConstants;
 import kotlin.Metadata;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1837k = 3, m1838mv = {2, 0, 0}, m1840xi = SyslogConstants.LOG_LOCAL6)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(k = 3, mv = {2, 0, 0}, xi = 176)
 public final class PropertyComponentBuilder$get$1$1 implements Function1<Object[], Object> {
     final /* synthetic */ Function0 $body;
 

@@ -1,6 +1,6 @@
 package io.cucumber.core.event;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public enum Status {
     PASSED,
     SKIPPED,
@@ -10,8 +10,7 @@ public enum Status {
     FAILED,
     UNUSED;
 
-    /* JADX INFO: renamed from: is */
-    public boolean m1808is(Status status) {
+    public boolean is(Status status) {
         return this == status;
     }
 
@@ -20,10 +19,10 @@ public enum Status {
     }
 
     private boolean hasAlwaysOkStatus() {
-        return m1808is(PASSED) || m1808is(SKIPPED);
+        return is(PASSED) || is(SKIPPED);
     }
 
     private boolean hasOkWhenNotStrictStatus() {
-        return m1808is(UNDEFINED) || m1808is(PENDING);
+        return is(UNDEFINED) || is(PENDING);
     }
 }

@@ -5,7 +5,7 @@ import kotlin.coroutines.Continuation;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final class FrequencyLimitManager$setConstraints$1 extends ContinuationImpl {
     int label;
     /* synthetic */ Object result;
@@ -17,11 +17,10 @@ final class FrequencyLimitManager$setConstraints$1 extends ContinuationImpl {
         this.this$0 = frequencyLimitManager;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         this.result = obj;
         this.label |= Integer.MIN_VALUE;
-        Object objM5058setConstraintsgIAlus = this.this$0.m5058setConstraintsgIAlus(null, this);
-        return objM5058setConstraintsgIAlus == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objM5058setConstraintsgIAlus : Result.m5276boximpl(objM5058setConstraintsgIAlus);
+        Object objM414setConstraintsgIAlus = this.this$0.m414setConstraintsgIAlus(null, this);
+        return objM414setConstraintsgIAlus == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objM414setConstraintsgIAlus : Result.box-impl(objM414setConstraintsgIAlus);
     }
 }

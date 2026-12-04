@@ -1,7 +1,5 @@
 package kotlin.collections;
 
-import androidx.exifinterface.media.ExifInterface;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
 import java.util.Iterator;
 import java.util.List;
 import kotlin.Metadata;
@@ -15,8 +13,8 @@ import kotlin.sequences.SequenceScope;
 import kotlin.sequences.SequencesKt;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes4.dex */
-@Metadata(m1835d1 = {"\u0000*\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010(\n\u0002\u0010 \n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\u001a\u0018\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0003H\u0000\u001aH\u0010\u0005\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\b0\u00070\u0006\"\u0004\b\u0000\u0010\b2\f\u0010\t\u001a\b\u0012\u0004\u0012\u0002H\b0\u00062\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00032\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\u000bH\u0000\u001aD\u0010\r\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\b0\u00070\u000e\"\u0004\b\u0000\u0010\b*\b\u0012\u0004\u0012\u0002H\b0\u000e2\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00032\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\u000bH\u0000¨\u0006\u000f"}, m1836d2 = {"checkWindowSizeStep", "", TCEventPropertiesNames.TCP_SIZE, "", "step", "windowedIterator", "", "", ExifInterface.GPS_DIRECTION_TRUE, "iterator", "partialWindows", "", "reuseBuffer", "windowedSequence", "Lkotlin/sequences/Sequence;", "kotlin-stdlib"}, m1837k = 2, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u0000*\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010(\n\u0002\u0010 \n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\u001a\u0018\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0003H\u0000\u001aH\u0010\u0005\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\b0\u00070\u0006\"\u0004\b\u0000\u0010\b2\f\u0010\t\u001a\b\u0012\u0004\u0012\u0002H\b0\u00062\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00032\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\u000bH\u0000\u001aD\u0010\r\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\b0\u00070\u000e\"\u0004\b\u0000\u0010\b*\b\u0012\u0004\u0012\u0002H\b0\u000e2\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00032\u0006\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\u000bH\u0000¨\u0006\u000f"}, d2 = {"checkWindowSizeStep", "", "size", "", "step", "windowedIterator", "", "", "T", "iterator", "partialWindows", "", "reuseBuffer", "windowedSequence", "Lkotlin/sequences/Sequence;", "kotlin-stdlib"}, k = 2, mv = {1, 9, 0}, xi = 48)
 public final class SlidingWindowKt {
     public static final void checkWindowSizeStep(int i, int i2) {
         String str;
@@ -35,15 +33,14 @@ public final class SlidingWindowKt {
         Intrinsics.checkNotNullParameter(sequence, "<this>");
         checkWindowSizeStep(i, i2);
         return new Sequence<List<? extends T>>() { // from class: kotlin.collections.SlidingWindowKt$windowedSequence$$inlined$Sequence$1
-            @Override // kotlin.sequences.Sequence
             public Iterator<List<? extends T>> iterator() {
                 return SlidingWindowKt.windowedIterator(sequence.iterator(), i, i2, z, z2);
             }
         };
     }
 
-    /* JADX INFO: renamed from: kotlin.collections.SlidingWindowKt$windowedIterator$1 */
-    static final class C69911 extends RestrictedSuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: kotlin.collections.SlidingWindowKt$windowedIterator$1, reason: invalid class name */
+    static final class AnonymousClass1 extends RestrictedSuspendLambda implements Function2 {
         final /* synthetic */ Iterator $iterator;
         final /* synthetic */ boolean $partialWindows;
         final /* synthetic */ boolean $reuseBuffer;
@@ -56,7 +53,7 @@ public final class SlidingWindowKt {
         int label;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C69911(int i, int i2, Iterator it, boolean z, boolean z2, Continuation continuation) {
+        AnonymousClass1(int i, int i2, Iterator it, boolean z, boolean z2, Continuation continuation) {
             super(2, continuation);
             this.$size = i;
             this.$step = i2;
@@ -67,14 +64,14 @@ public final class SlidingWindowKt {
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            C69911 c69911 = new C69911(this.$size, this.$step, this.$iterator, this.$reuseBuffer, this.$partialWindows, continuation);
-            c69911.L$0 = obj;
-            return c69911;
+            AnonymousClass1 anonymousClass1 = new AnonymousClass1(this.$size, this.$step, this.$iterator, this.$reuseBuffer, this.$partialWindows, continuation);
+            anonymousClass1.L$0 = obj;
+            return anonymousClass1;
         }
 
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(SequenceScope sequenceScope, Continuation continuation) {
-            return ((C69911) create(sequenceScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return ((AnonymousClass1) create(sequenceScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
         /* JADX WARN: Code duplicated, block: B:47:0x00e6  */
@@ -96,15 +93,15 @@ public final class SlidingWindowKt {
         public final java.lang.Object invokeSuspend(java.lang.Object r11) {
             /*
                 Method dump skipped, instruction units count: 358
-                To view this dump change 'Code comments level' option to 'DEBUG'
+                To view this dump add '--comments-level debug' option
             */
-            throw new UnsupportedOperationException("Method not decompiled: kotlin.collections.SlidingWindowKt.C69911.invokeSuspend(java.lang.Object):java.lang.Object");
+            throw new UnsupportedOperationException("Method not decompiled: kotlin.collections.SlidingWindowKt.AnonymousClass1.invokeSuspend(java.lang.Object):java.lang.Object");
         }
     }
 
     @NotNull
     public static final <T> Iterator<List<T>> windowedIterator(@NotNull Iterator<? extends T> iterator, int i, int i2, boolean z, boolean z2) {
         Intrinsics.checkNotNullParameter(iterator, "iterator");
-        return !iterator.hasNext() ? EmptyIterator.INSTANCE : SequencesKt.iterator(new C69911(i, i2, iterator, z2, z, null));
+        return !iterator.hasNext() ? EmptyIterator.INSTANCE : SequencesKt.iterator(new AnonymousClass1(i, i2, iterator, z2, z, null));
     }
 }

@@ -24,7 +24,7 @@ import java.net.URISyntaxException;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class AmazonWebServiceClient {
     private static final Log LOG = LogFactory.getLog(AmazonWebServiceClient.class);
     public static final boolean LOGGING_AWS_REQUEST_METRIC = true;

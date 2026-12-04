@@ -1,7 +1,5 @@
 package org.bouncycastle.crypto.generators;
 
-import androidx.exifinterface.media.ExifInterface;
-import com.fasterxml.jackson.dataformat.cbor.CBORConstants;
 import java.io.ByteArrayOutputStream;
 import java.util.HashSet;
 import java.util.Set;
@@ -10,16 +8,16 @@ import org.bouncycastle.crypto.DataLengthException;
 import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.Strings;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class OpenBSDBCrypt {
     private static final Set allowedVersions;
-    private static final byte[] encodingTable = {46, 47, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, CBORConstants.BYTE_STRING_1BYTE_LEN, CBORConstants.BYTE_STRING_2BYTE_LEN, 122, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57};
+    private static final byte[] encodingTable = {46, 47, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57};
     private static final byte[] decodingTable = new byte[128];
 
     static {
         HashSet hashSet = new HashSet();
         allowedVersions = hashSet;
-        hashSet.add(ExifInterface.GPS_MEASUREMENT_2D);
+        hashSet.add("2");
         hashSet.add("2x");
         hashSet.add("2a");
         hashSet.add("2y");

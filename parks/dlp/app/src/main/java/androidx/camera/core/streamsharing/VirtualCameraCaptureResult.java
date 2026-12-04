@@ -6,7 +6,7 @@ import androidx.camera.core.impl.CameraCaptureMetaData;
 import androidx.camera.core.impl.CameraCaptureResult;
 import androidx.camera.core.impl.TagBundle;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class VirtualCameraCaptureResult implements CameraCaptureResult {
     private final CameraCaptureResult mBaseCameraCaptureResult;
     private final TagBundle mTagBundle;

@@ -1,5 +1,6 @@
 package com.amazonaws.http;
 
+import com.allegion.analytics.tracker.AlAppCenterEventTracker;
 import com.amazonaws.ClientConfiguration;
 import com.amazonaws.logging.Log;
 import com.amazonaws.logging.LogFactory;
@@ -20,13 +21,11 @@ import javax.net.ssl.HttpsURLConnection;
 import javax.net.ssl.SSLContext;
 import javax.net.ssl.TrustManager;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class UrlHttpClient implements HttpClient {
     private static final Log log = LogFactory.getLog(UrlHttpClient.class);
     private final ClientConfiguration config;
-
-    /* JADX INFO: renamed from: sc */
-    private SSLContext f339sc = null;
+    private SSLContext sc = null;
 
     @Override // com.amazonaws.http.HttpClient
     public void shutdown() {
@@ -134,8 +133,8 @@ public class UrlHttpClient implements HttpClient {
             }
             for (Map.Entry<String, String> entry : httpRequest.getHeaders().entrySet()) {
                 String key = entry.getKey();
-                if (!key.equals("Content-Length") && !key.equals("Host")) {
-                    key.equals("Expect");
+                if (!key.equals("Content-Length") && !key.equals(HttpHeader.HOST)) {
+                    key.equals(HttpHeader.EXPECT);
                     httpURLConnection.setRequestProperty(key, entry.getValue());
                 }
             }
@@ -191,17 +190,17 @@ public class UrlHttpClient implements HttpClient {
     }
 
     private void enableCustomTrustManager(HttpsURLConnection httpsURLConnection) {
-        if (this.f339sc == null) {
+        if (this.sc == null) {
             TrustManager[] trustManagerArr = {this.config.getTrustManager()};
             try {
                 SSLContext sSLContext = SSLContext.getInstance("TLS");
-                this.f339sc = sSLContext;
+                this.sc = sSLContext;
                 sSLContext.init(null, trustManagerArr, null);
             } catch (GeneralSecurityException e) {
                 throw new RuntimeException(e);
             }
         }
-        httpsURLConnection.setSSLSocketFactory(this.f339sc.getSocketFactory());
+        httpsURLConnection.setSSLSocketFactory(this.sc.getSocketFactory());
     }
 
     protected final class CurlBuilder {
@@ -264,7 +263,7 @@ public class UrlHttpClient implements HttpClient {
                 sb.append(this.content);
                 sb.append("'");
             }
-            sb.append(" ");
+            sb.append(AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER);
             sb.append(this.url.toString());
             return sb.toString();
         }

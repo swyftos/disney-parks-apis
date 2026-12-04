@@ -16,7 +16,7 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @KeepForSdk
 public class FcmBroadcastProcessor {
     private static WithinAppServiceConnection fcmServiceConn;
@@ -73,7 +73,6 @@ public class FcmBroadcastProcessor {
                 this.arg$2 = intent;
             }
 
-            @Override // com.google.android.gms.tasks.Continuation
             public final Object then(Task task) {
                 return FcmBroadcastProcessor.lambda$startMessagingService$2$FcmBroadcastProcessor(this.arg$1, this.arg$2, task);
             }

@@ -11,14 +11,11 @@ import androidx.constraintlayout.core.motion.utils.TypedBundle;
 import androidx.constraintlayout.core.motion.utils.TypedValues;
 import androidx.constraintlayout.core.widgets.ConstraintWidget;
 import androidx.constraintlayout.core.widgets.ConstraintWidgetContainer;
-import com.contentsquare.android.api.Currencies;
-import com.facebook.hermes.intl.Constants;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class Transition implements TypedValues {
     public static final int END = 1;
     public static final int INTERPOLATED = 2;
@@ -31,7 +28,7 @@ public class Transition implements TypedValues {
     private Easing mEasing = null;
     private int mAutoTransition = 0;
     private int mDuration = 400;
-    private float mStagger = BitmapDescriptorFactory.HUE_RED;
+    private float mStagger = 0.0f;
 
     @Override // androidx.constraintlayout.core.motion.utils.TypedValues
     public int getId(String str) {
@@ -55,7 +52,7 @@ public class Transition implements TypedValues {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ float lambda$getInterpolator$1(float f) {
-        return (float) Easing.getInterpolator(Constants.COLLATION_STANDARD).get(f);
+        return (float) Easing.getInterpolator("standard").get(f);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -196,8 +193,8 @@ public class Transition implements TypedValues {
         for (int i2 = 0; i2 <= 100; i2++) {
             HashMap map = (HashMap) this.keyPositions.get(Integer.valueOf(i2));
             if (map != null && (keyPosition = (KeyPosition) map.get(widgetFrame.widget.stringId)) != null) {
-                fArr[i] = keyPosition.f52x;
-                fArr2[i] = keyPosition.f53y;
+                fArr[i] = keyPosition.x;
+                fArr2[i] = keyPosition.y;
                 fArr3[i] = keyPosition.frame;
                 i++;
             }
@@ -326,7 +323,7 @@ public class Transition implements TypedValues {
 
     public float[] getPath(String str) {
         WidgetState widgetState = (WidgetState) this.state.get(str);
-        float[] fArr = new float[Currencies.CAD];
+        float[] fArr = new float[124];
         widgetState.motionControl.buildPath(fArr, 62);
         return fArr;
     }
@@ -440,19 +437,15 @@ public class Transition implements TypedValues {
         int frame;
         String target;
         int type;
-
-        /* JADX INFO: renamed from: x */
-        float f52x;
-
-        /* JADX INFO: renamed from: y */
-        float f53y;
+        float x;
+        float y;
 
         public KeyPosition(String str, int i, int i2, float f, float f2) {
             this.target = str;
             this.frame = i;
             this.type = i2;
-            this.f52x = f;
-            this.f53y = f2;
+            this.x = f;
+            this.y = f2;
         }
     }
 }

@@ -6,10 +6,9 @@ import androidx.media3.common.util.UnstableApi;
 import androidx.media3.extractor.SniffFailure;
 import com.google.common.collect.ImmutableList;
 import com.google.errorprone.annotations.InlineMe;
-import java.util.Collection;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public class UnrecognizedInputFormatException extends ParserException {
     public final ImmutableList<SniffFailure> sniffFailures;
@@ -18,12 +17,12 @@ public class UnrecognizedInputFormatException extends ParserException {
     @InlineMe(imports = {"com.google.common.collect.ImmutableList"}, replacement = "this(message, uri, ImmutableList.of())")
     @Deprecated
     public UnrecognizedInputFormatException(String str, Uri uri) {
-        this(str, uri, ImmutableList.m1516of());
+        this(str, uri, ImmutableList.of());
     }
 
     public UnrecognizedInputFormatException(String str, Uri uri, List<? extends SniffFailure> list) {
         super(str, null, false, 1);
         this.uri = uri;
-        this.sniffFailures = ImmutableList.copyOf((Collection) list);
+        this.sniffFailures = ImmutableList.copyOf(list);
     }
 }

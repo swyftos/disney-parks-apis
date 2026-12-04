@@ -5,7 +5,7 @@ import kotlin.reflect.jvm.internal.impl.resolve.scopes.receivers.ReceiverValue;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class DescriptorVisibility {
     @NotNull
     public abstract Visibility getDelegate();
@@ -26,9 +26,9 @@ public abstract class DescriptorVisibility {
     }
 
     @Nullable
-    public final Integer compareTo(@NotNull DescriptorVisibility visibility) {
-        Intrinsics.checkNotNullParameter(visibility, "visibility");
-        return getDelegate().compareTo(visibility.getDelegate());
+    public final Integer compareTo(@NotNull DescriptorVisibility descriptorVisibility) {
+        Intrinsics.checkNotNullParameter(descriptorVisibility, "visibility");
+        return getDelegate().compareTo(descriptorVisibility.getDelegate());
     }
 
     @NotNull

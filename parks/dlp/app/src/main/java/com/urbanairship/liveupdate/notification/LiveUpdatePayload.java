@@ -1,8 +1,5 @@
 package com.urbanairship.liveupdate.notification;
 
-import androidx.camera.video.AudioStats;
-import ch.qos.logback.core.CoreConstants;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
 import com.urbanairship.UALog;
 import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonList;
@@ -19,8 +16,8 @@ import kotlin.reflect.KClass;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u00008\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0016\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0003\b\u0080\b\u0018\u0000 '2\u00020\u0001:\u0001'B9\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\b\u0010\u0006\u001a\u0004\u0018\u00010\u0003\u0012\b\u0010\u0007\u001a\u0004\u0018\u00010\b\u0012\u0006\u0010\t\u001a\u00020\b\u0012\u0006\u0010\n\u001a\u00020\u000b¢\u0006\u0002\u0010\fJ\t\u0010\u0019\u001a\u00020\u0003HÆ\u0003J\t\u0010\u001a\u001a\u00020\u0005HÆ\u0003J\u000b\u0010\u001b\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u0010\u0010\u001c\u001a\u0004\u0018\u00010\bHÆ\u0003¢\u0006\u0002\u0010\u0010J\t\u0010\u001d\u001a\u00020\bHÆ\u0003J\t\u0010\u001e\u001a\u00020\u000bHÆ\u0003JN\u0010\u001f\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0007\u001a\u0004\u0018\u00010\b2\b\b\u0002\u0010\t\u001a\u00020\b2\b\b\u0002\u0010\n\u001a\u00020\u000bHÆ\u0001¢\u0006\u0002\u0010 J\u0013\u0010!\u001a\u00020\"2\b\u0010#\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010$\u001a\u00020%HÖ\u0001J\t\u0010&\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\n\u001a\u00020\u000b¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0015\u0010\u0007\u001a\u0004\u0018\u00010\b¢\u0006\n\n\u0002\u0010\u0011\u001a\u0004\b\u000f\u0010\u0010R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0013R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0015R\u0011\u0010\t\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0017R\u0013\u0010\u0006\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0018\u0010\u0015¨\u0006("}, m1836d2 = {"Lcom/urbanairship/liveupdate/notification/LiveUpdatePayload;", "", "name", "", "event", "Lcom/urbanairship/liveupdate/LiveUpdateEvent;", "type", "dismissalDate", "", "timestamp", "content", "Lcom/urbanairship/json/JsonMap;", "(Ljava/lang/String;Lcom/urbanairship/liveupdate/LiveUpdateEvent;Ljava/lang/String;Ljava/lang/Long;JLcom/urbanairship/json/JsonMap;)V", "getContent", "()Lcom/urbanairship/json/JsonMap;", "getDismissalDate", "()Ljava/lang/Long;", "Ljava/lang/Long;", "getEvent", "()Lcom/urbanairship/liveupdate/LiveUpdateEvent;", "getName", "()Ljava/lang/String;", "getTimestamp", "()J", "getType", "component1", "component2", "component3", "component4", "component5", "component6", "copy", "(Ljava/lang/String;Lcom/urbanairship/liveupdate/LiveUpdateEvent;Ljava/lang/String;Ljava/lang/Long;JLcom/urbanairship/json/JsonMap;)Lcom/urbanairship/liveupdate/notification/LiveUpdatePayload;", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "hashCode", "", "toString", "Companion", "urbanairship-live-update_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u00008\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0016\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0003\b\u0080\b\u0018\u0000 '2\u00020\u0001:\u0001'B9\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\b\u0010\u0006\u001a\u0004\u0018\u00010\u0003\u0012\b\u0010\u0007\u001a\u0004\u0018\u00010\b\u0012\u0006\u0010\t\u001a\u00020\b\u0012\u0006\u0010\n\u001a\u00020\u000b¢\u0006\u0002\u0010\fJ\t\u0010\u0019\u001a\u00020\u0003HÆ\u0003J\t\u0010\u001a\u001a\u00020\u0005HÆ\u0003J\u000b\u0010\u001b\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u0010\u0010\u001c\u001a\u0004\u0018\u00010\bHÆ\u0003¢\u0006\u0002\u0010\u0010J\t\u0010\u001d\u001a\u00020\bHÆ\u0003J\t\u0010\u001e\u001a\u00020\u000bHÆ\u0003JN\u0010\u001f\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0007\u001a\u0004\u0018\u00010\b2\b\b\u0002\u0010\t\u001a\u00020\b2\b\b\u0002\u0010\n\u001a\u00020\u000bHÆ\u0001¢\u0006\u0002\u0010 J\u0013\u0010!\u001a\u00020\"2\b\u0010#\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010$\u001a\u00020%HÖ\u0001J\t\u0010&\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\n\u001a\u00020\u000b¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0015\u0010\u0007\u001a\u0004\u0018\u00010\b¢\u0006\n\n\u0002\u0010\u0011\u001a\u0004\b\u000f\u0010\u0010R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0013R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0015R\u0011\u0010\t\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0017R\u0013\u0010\u0006\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0018\u0010\u0015¨\u0006("}, d2 = {"Lcom/urbanairship/liveupdate/notification/LiveUpdatePayload;", "", "name", "", "event", "Lcom/urbanairship/liveupdate/LiveUpdateEvent;", "type", "dismissalDate", "", "timestamp", "content", "Lcom/urbanairship/json/JsonMap;", "(Ljava/lang/String;Lcom/urbanairship/liveupdate/LiveUpdateEvent;Ljava/lang/String;Ljava/lang/Long;JLcom/urbanairship/json/JsonMap;)V", "getContent", "()Lcom/urbanairship/json/JsonMap;", "getDismissalDate", "()Ljava/lang/Long;", "Ljava/lang/Long;", "getEvent", "()Lcom/urbanairship/liveupdate/LiveUpdateEvent;", "getName", "()Ljava/lang/String;", "getTimestamp", "()J", "getType", "component1", "component2", "component3", "component4", "component5", "component6", "copy", "(Ljava/lang/String;Lcom/urbanairship/liveupdate/LiveUpdateEvent;Ljava/lang/String;Ljava/lang/Long;JLcom/urbanairship/json/JsonMap;)Lcom/urbanairship/liveupdate/notification/LiveUpdatePayload;", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "hashCode", "", "toString", "Companion", "urbanairship-live-update_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 public final /* data */ class LiveUpdatePayload {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -123,7 +120,7 @@ public final /* data */ class LiveUpdatePayload {
 
     @NotNull
     public String toString() {
-        return "LiveUpdatePayload(name=" + this.name + ", event=" + this.event + ", type=" + this.type + ", dismissalDate=" + this.dismissalDate + ", timestamp=" + this.timestamp + ", content=" + this.content + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+        return "LiveUpdatePayload(name=" + this.name + ", event=" + this.event + ", type=" + this.type + ", dismissalDate=" + this.dismissalDate + ", timestamp=" + this.timestamp + ", content=" + this.content + ')';
     }
 
     public LiveUpdatePayload(@NotNull String name, @NotNull LiveUpdateEvent event, @Nullable String str, @Nullable Long l, long j, @NotNull JsonMap content) {
@@ -167,7 +164,7 @@ public final /* data */ class LiveUpdatePayload {
         return this.content;
     }
 
-    @Metadata(m1835d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\b\u0080\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0010\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006H\u0002J\u0017\u0010\u0003\u001a\u0004\u0018\u00010\u00042\u0006\u0010\u0005\u001a\u00020\u0007H\u0000¢\u0006\u0002\b\b¨\u0006\t"}, m1836d2 = {"Lcom/urbanairship/liveupdate/notification/LiveUpdatePayload$Companion;", "", "()V", "fromJson", "Lcom/urbanairship/liveupdate/notification/LiveUpdatePayload;", "json", "Lcom/urbanairship/json/JsonMap;", "", "fromJson$urbanairship_live_update_release", "urbanairship-live-update_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\b\u0080\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0010\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006H\u0002J\u0017\u0010\u0003\u001a\u0004\u0018\u00010\u00042\u0006\u0010\u0005\u001a\u00020\u0007H\u0000¢\u0006\u0002\b\b¨\u0006\t"}, d2 = {"Lcom/urbanairship/liveupdate/notification/LiveUpdatePayload$Companion;", "", "()V", "fromJson", "Lcom/urbanairship/liveupdate/notification/LiveUpdatePayload;", "json", "Lcom/urbanairship/json/JsonMap;", "", "fromJson$urbanairship_live_update_release", "urbanairship-live-update_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     @SourceDebugExtension({"SMAP\nLiveUpdatePayload.kt\nKotlin\n*S Kotlin\n*F\n+ 1 LiveUpdatePayload.kt\ncom/urbanairship/liveupdate/notification/LiveUpdatePayload$Companion\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 3 JsonExtensions.kt\ncom/urbanairship/liveupdate/util/JsonExtensionsKt\n*L\n1#1,67:1\n1#2:68\n36#3,11:69\n36#3,11:80\n57#3,11:91\n57#3,11:102\n36#3,11:113\n*S KotlinDebug\n*F\n+ 1 LiveUpdatePayload.kt\ncom/urbanairship/liveupdate/notification/LiveUpdatePayload$Companion\n*L\n57#1:69,11\n58#1:80,11\n59#1:91,11\n60#1:102,11\n61#1:113,11\n*E\n"})
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
@@ -187,7 +184,7 @@ public final /* data */ class LiveUpdatePayload {
                 }
                 return null;
             } catch (Exception e) {
-                UALog.m1756w(e, "Failed to parse live update payload: " + json, new Object[0]);
+                UALog.w(e, "Failed to parse live update payload: " + json, new Object[0]);
                 return null;
             }
         }
@@ -334,14 +331,14 @@ public final /* data */ class LiveUpdatePayload {
             } else if (jsonValueOpt.isString()) {
                 jsonMapOptMap = JsonValue.parseString(jsonValueOpt.getString()).optMap();
             } else {
-                UALog.m1754w("Invalid Live Update content_state: '" + jsonValueOpt + CoreConstants.SINGLE_QUOTE_CHAR, new Object[0]);
+                UALog.w("Invalid Live Update content_state: '" + jsonValueOpt + '\'', new Object[0]);
                 jsonMapOptMap = JsonMap.EMPTY_MAP;
             }
             JsonMap jsonMap = jsonMapOptMap;
             Intrinsics.checkNotNullExpressionValue(jsonMap, "let(...)");
             JsonValue jsonValue8 = json.get("name");
             if (jsonValue8 == null) {
-                throw new JsonException("Missing required field: 'name" + CoreConstants.SINGLE_QUOTE_CHAR);
+                throw new JsonException("Missing required field: 'name'");
             }
             Intrinsics.checkNotNull(jsonValue8);
             KClass orCreateKotlinClass5 = Reflection.getOrCreateKotlinClass(String.class);
@@ -354,7 +351,7 @@ public final /* data */ class LiveUpdatePayload {
                 } else {
                     str = "Missing required field: '";
                     if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        strOptString = (String) Double.valueOf(jsonValue8.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        strOptString = (String) Double.valueOf(jsonValue8.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Integer.class))) {
                         strOptString = (String) Integer.valueOf(jsonValue8.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(JsonList.class))) {
@@ -371,7 +368,7 @@ public final /* data */ class LiveUpdatePayload {
                         strOptString = (String) objOptMap4;
                     } else {
                         if (!Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                            throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'name" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'name'");
                         }
                         Object jsonValue9 = jsonValue8.getJsonValue();
                         if (jsonValue9 == null) {
@@ -382,7 +379,7 @@ public final /* data */ class LiveUpdatePayload {
                 }
                 jsonValue = json.get("event");
                 if (jsonValue != null) {
-                    throw new JsonException(str + "event" + CoreConstants.SINGLE_QUOTE_CHAR);
+                    throw new JsonException(str + "event'");
                 }
                 Intrinsics.checkNotNull(jsonValue);
                 orCreateKotlinClass = Reflection.getOrCreateKotlinClass(String.class);
@@ -395,7 +392,7 @@ public final /* data */ class LiveUpdatePayload {
                     } else {
                         str2 = str;
                         if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                            strOptString2 = (String) Double.valueOf(jsonValue.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                            strOptString2 = (String) Double.valueOf(jsonValue.getDouble(0.0d));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
                             strOptString2 = (String) Integer.valueOf(jsonValue.getInt(0));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
@@ -412,7 +409,7 @@ public final /* data */ class LiveUpdatePayload {
                             strOptString2 = (String) objOptMap;
                         } else {
                             if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'event" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'event'");
                             }
                             jsonValue2 = jsonValue.getJsonValue();
                             if (jsonValue2 != null) {
@@ -446,7 +443,7 @@ public final /* data */ class LiveUpdatePayload {
                                 str3 = "' for field '";
                                 str4 = "Invalid type '";
                                 if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                    strOptString3 = (String) Double.valueOf(jsonValue3.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                    strOptString3 = (String) Double.valueOf(jsonValue3.getDouble(0.0d));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                     strOptString3 = (String) Integer.valueOf(jsonValue3.getInt(0));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
@@ -463,7 +460,7 @@ public final /* data */ class LiveUpdatePayload {
                                     strOptString3 = (String) objOptMap2;
                                 } else {
                                     if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                        throw new JsonException(str4 + String.class.getSimpleName() + str3 + "type" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                        throw new JsonException(str4 + String.class.getSimpleName() + str3 + "type'");
                                     }
                                     jsonValue4 = jsonValue3.getJsonValue();
                                     if (jsonValue4 != null) {
@@ -498,7 +495,7 @@ public final /* data */ class LiveUpdatePayload {
                             liveUpdateEvent = liveUpdateEventFrom;
                             str6 = str5;
                             if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                lValueOf = (Long) Double.valueOf(jsonValue5.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                lValueOf = (Long) Double.valueOf(jsonValue5.getDouble(0.0d));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                 lValueOf = (Long) Integer.valueOf(jsonValue5.getInt(0));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonList.class))) {
@@ -507,7 +504,7 @@ public final /* data */ class LiveUpdatePayload {
                                 lValueOf = (Long) jsonValue5.optMap();
                             } else {
                                 if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                    throw new JsonException(str4 + Long.class.getSimpleName() + str3 + "dismissal_date" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                    throw new JsonException(str4 + Long.class.getSimpleName() + str3 + "dismissal_date'");
                                 }
                                 lValueOf = (Long) jsonValue5.getJsonValue();
                             }
@@ -522,7 +519,7 @@ public final /* data */ class LiveUpdatePayload {
                     }
                     jsonValue6 = json.get("timestamp");
                     if (jsonValue6 != null) {
-                        throw new JsonException(str2 + "timestamp" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException(str2 + "timestamp'");
                     }
                     Intrinsics.checkNotNull(jsonValue6);
                     orCreateKotlinClass4 = Reflection.getOrCreateKotlinClass(Long.class);
@@ -537,7 +534,7 @@ public final /* data */ class LiveUpdatePayload {
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                         lValueOf3 = Long.valueOf(jsonValue6.getLong(0L));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        lValueOf3 = (Long) Double.valueOf(jsonValue6.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        lValueOf3 = (Long) Double.valueOf(jsonValue6.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.class))) {
                         lValueOf3 = (Long) Integer.valueOf(jsonValue6.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonList.class))) {
@@ -554,7 +551,7 @@ public final /* data */ class LiveUpdatePayload {
                         lValueOf3 = (Long) objOptMap3;
                     } else {
                         if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                            throw new JsonException(str4 + Long.class.getSimpleName() + str3 + "timestamp" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException(str4 + Long.class.getSimpleName() + str3 + "timestamp'");
                         }
                         jsonValue7 = jsonValue6.getJsonValue();
                         if (jsonValue7 != null) {
@@ -594,7 +591,7 @@ public final /* data */ class LiveUpdatePayload {
                             str3 = "' for field '";
                             str4 = "Invalid type '";
                             if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                strOptString3 = (String) Double.valueOf(jsonValue3.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                strOptString3 = (String) Double.valueOf(jsonValue3.getDouble(0.0d));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                 strOptString3 = (String) Integer.valueOf(jsonValue3.getInt(0));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
@@ -611,7 +608,7 @@ public final /* data */ class LiveUpdatePayload {
                                 strOptString3 = (String) objOptMap2;
                             } else {
                                 if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                    throw new JsonException(str4 + String.class.getSimpleName() + str3 + "type" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                    throw new JsonException(str4 + String.class.getSimpleName() + str3 + "type'");
                                 }
                                 jsonValue4 = jsonValue3.getJsonValue();
                                 if (jsonValue4 != null) {
@@ -646,7 +643,7 @@ public final /* data */ class LiveUpdatePayload {
                         liveUpdateEvent = liveUpdateEventFrom;
                         str6 = str5;
                         if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                            lValueOf = (Long) Double.valueOf(jsonValue5.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                            lValueOf = (Long) Double.valueOf(jsonValue5.getDouble(0.0d));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.class))) {
                             lValueOf = (Long) Integer.valueOf(jsonValue5.getInt(0));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonList.class))) {
@@ -655,7 +652,7 @@ public final /* data */ class LiveUpdatePayload {
                             lValueOf = (Long) jsonValue5.optMap();
                         } else {
                             if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                throw new JsonException(str4 + Long.class.getSimpleName() + str3 + "dismissal_date" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException(str4 + Long.class.getSimpleName() + str3 + "dismissal_date'");
                             }
                             lValueOf = (Long) jsonValue5.getJsonValue();
                         }
@@ -670,7 +667,7 @@ public final /* data */ class LiveUpdatePayload {
                 }
                 jsonValue6 = json.get("timestamp");
                 if (jsonValue6 != null) {
-                    throw new JsonException(str2 + "timestamp" + CoreConstants.SINGLE_QUOTE_CHAR);
+                    throw new JsonException(str2 + "timestamp'");
                 }
                 Intrinsics.checkNotNull(jsonValue6);
                 orCreateKotlinClass4 = Reflection.getOrCreateKotlinClass(Long.class);
@@ -685,7 +682,7 @@ public final /* data */ class LiveUpdatePayload {
                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                     lValueOf3 = Long.valueOf(jsonValue6.getLong(0L));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                    lValueOf3 = (Long) Double.valueOf(jsonValue6.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                    lValueOf3 = (Long) Double.valueOf(jsonValue6.getDouble(0.0d));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.class))) {
                     lValueOf3 = (Long) Integer.valueOf(jsonValue6.getInt(0));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonList.class))) {
@@ -702,7 +699,7 @@ public final /* data */ class LiveUpdatePayload {
                     lValueOf3 = (Long) objOptMap3;
                 } else {
                     if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                        throw new JsonException(str4 + Long.class.getSimpleName() + str3 + "timestamp" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException(str4 + Long.class.getSimpleName() + str3 + "timestamp'");
                     }
                     jsonValue7 = jsonValue6.getJsonValue();
                     if (jsonValue7 != null) {
@@ -719,7 +716,7 @@ public final /* data */ class LiveUpdatePayload {
             str = "Missing required field: '";
             jsonValue = json.get("event");
             if (jsonValue != null) {
-                throw new JsonException(str + "event" + CoreConstants.SINGLE_QUOTE_CHAR);
+                throw new JsonException(str + "event'");
             }
             Intrinsics.checkNotNull(jsonValue);
             orCreateKotlinClass = Reflection.getOrCreateKotlinClass(String.class);
@@ -732,7 +729,7 @@ public final /* data */ class LiveUpdatePayload {
                 } else {
                     str2 = str;
                     if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        strOptString2 = (String) Double.valueOf(jsonValue.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        strOptString2 = (String) Double.valueOf(jsonValue.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
                         strOptString2 = (String) Integer.valueOf(jsonValue.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
@@ -749,7 +746,7 @@ public final /* data */ class LiveUpdatePayload {
                         strOptString2 = (String) objOptMap;
                     } else {
                         if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                            throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'event" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'event'");
                         }
                         jsonValue2 = jsonValue.getJsonValue();
                         if (jsonValue2 != null) {
@@ -783,7 +780,7 @@ public final /* data */ class LiveUpdatePayload {
                             str3 = "' for field '";
                             str4 = "Invalid type '";
                             if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                strOptString3 = (String) Double.valueOf(jsonValue3.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                strOptString3 = (String) Double.valueOf(jsonValue3.getDouble(0.0d));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                 strOptString3 = (String) Integer.valueOf(jsonValue3.getInt(0));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
@@ -800,7 +797,7 @@ public final /* data */ class LiveUpdatePayload {
                                 strOptString3 = (String) objOptMap2;
                             } else {
                                 if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                    throw new JsonException(str4 + String.class.getSimpleName() + str3 + "type" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                    throw new JsonException(str4 + String.class.getSimpleName() + str3 + "type'");
                                 }
                                 jsonValue4 = jsonValue3.getJsonValue();
                                 if (jsonValue4 != null) {
@@ -835,7 +832,7 @@ public final /* data */ class LiveUpdatePayload {
                         liveUpdateEvent = liveUpdateEventFrom;
                         str6 = str5;
                         if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                            lValueOf = (Long) Double.valueOf(jsonValue5.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                            lValueOf = (Long) Double.valueOf(jsonValue5.getDouble(0.0d));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.class))) {
                             lValueOf = (Long) Integer.valueOf(jsonValue5.getInt(0));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonList.class))) {
@@ -844,7 +841,7 @@ public final /* data */ class LiveUpdatePayload {
                             lValueOf = (Long) jsonValue5.optMap();
                         } else {
                             if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                throw new JsonException(str4 + Long.class.getSimpleName() + str3 + "dismissal_date" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException(str4 + Long.class.getSimpleName() + str3 + "dismissal_date'");
                             }
                             lValueOf = (Long) jsonValue5.getJsonValue();
                         }
@@ -859,7 +856,7 @@ public final /* data */ class LiveUpdatePayload {
                 }
                 jsonValue6 = json.get("timestamp");
                 if (jsonValue6 != null) {
-                    throw new JsonException(str2 + "timestamp" + CoreConstants.SINGLE_QUOTE_CHAR);
+                    throw new JsonException(str2 + "timestamp'");
                 }
                 Intrinsics.checkNotNull(jsonValue6);
                 orCreateKotlinClass4 = Reflection.getOrCreateKotlinClass(Long.class);
@@ -874,7 +871,7 @@ public final /* data */ class LiveUpdatePayload {
                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                     lValueOf3 = Long.valueOf(jsonValue6.getLong(0L));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                    lValueOf3 = (Long) Double.valueOf(jsonValue6.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                    lValueOf3 = (Long) Double.valueOf(jsonValue6.getDouble(0.0d));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.class))) {
                     lValueOf3 = (Long) Integer.valueOf(jsonValue6.getInt(0));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonList.class))) {
@@ -891,7 +888,7 @@ public final /* data */ class LiveUpdatePayload {
                     lValueOf3 = (Long) objOptMap3;
                 } else {
                     if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                        throw new JsonException(str4 + Long.class.getSimpleName() + str3 + "timestamp" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException(str4 + Long.class.getSimpleName() + str3 + "timestamp'");
                     }
                     jsonValue7 = jsonValue6.getJsonValue();
                     if (jsonValue7 != null) {
@@ -931,7 +928,7 @@ public final /* data */ class LiveUpdatePayload {
                         str3 = "' for field '";
                         str4 = "Invalid type '";
                         if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                            strOptString3 = (String) Double.valueOf(jsonValue3.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                            strOptString3 = (String) Double.valueOf(jsonValue3.getDouble(0.0d));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class))) {
                             strOptString3 = (String) Integer.valueOf(jsonValue3.getInt(0));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
@@ -948,7 +945,7 @@ public final /* data */ class LiveUpdatePayload {
                             strOptString3 = (String) objOptMap2;
                         } else {
                             if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                throw new JsonException(str4 + String.class.getSimpleName() + str3 + "type" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException(str4 + String.class.getSimpleName() + str3 + "type'");
                             }
                             jsonValue4 = jsonValue3.getJsonValue();
                             if (jsonValue4 != null) {
@@ -983,7 +980,7 @@ public final /* data */ class LiveUpdatePayload {
                     liveUpdateEvent = liveUpdateEventFrom;
                     str6 = str5;
                     if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        lValueOf = (Long) Double.valueOf(jsonValue5.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        lValueOf = (Long) Double.valueOf(jsonValue5.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.class))) {
                         lValueOf = (Long) Integer.valueOf(jsonValue5.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonList.class))) {
@@ -992,7 +989,7 @@ public final /* data */ class LiveUpdatePayload {
                         lValueOf = (Long) jsonValue5.optMap();
                     } else {
                         if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                            throw new JsonException(str4 + Long.class.getSimpleName() + str3 + "dismissal_date" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException(str4 + Long.class.getSimpleName() + str3 + "dismissal_date'");
                         }
                         lValueOf = (Long) jsonValue5.getJsonValue();
                     }
@@ -1007,7 +1004,7 @@ public final /* data */ class LiveUpdatePayload {
             }
             jsonValue6 = json.get("timestamp");
             if (jsonValue6 != null) {
-                throw new JsonException(str2 + "timestamp" + CoreConstants.SINGLE_QUOTE_CHAR);
+                throw new JsonException(str2 + "timestamp'");
             }
             Intrinsics.checkNotNull(jsonValue6);
             orCreateKotlinClass4 = Reflection.getOrCreateKotlinClass(Long.class);
@@ -1022,7 +1019,7 @@ public final /* data */ class LiveUpdatePayload {
             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                 lValueOf3 = Long.valueOf(jsonValue6.getLong(0L));
             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                lValueOf3 = (Long) Double.valueOf(jsonValue6.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                lValueOf3 = (Long) Double.valueOf(jsonValue6.getDouble(0.0d));
             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.class))) {
                 lValueOf3 = (Long) Integer.valueOf(jsonValue6.getInt(0));
             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonList.class))) {
@@ -1039,7 +1036,7 @@ public final /* data */ class LiveUpdatePayload {
                 lValueOf3 = (Long) objOptMap3;
             } else {
                 if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                    throw new JsonException(str4 + Long.class.getSimpleName() + str3 + "timestamp" + CoreConstants.SINGLE_QUOTE_CHAR);
+                    throw new JsonException(str4 + Long.class.getSimpleName() + str3 + "timestamp'");
                 }
                 jsonValue7 = jsonValue6.getJsonValue();
                 if (jsonValue7 != null) {

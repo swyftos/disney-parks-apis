@@ -2,6 +2,7 @@ package com.google.android.gms.common.util;
 
 import android.os.ParcelFileDescriptor;
 import androidx.annotation.NonNull;
+import com.fasterxml.jackson.dataformat.cbor.CBORConstants;
 import com.google.android.gms.common.annotation.KeepForSdk;
 import com.google.android.gms.common.internal.Preconditions;
 import com.google.android.gms.common.internal.ShowFirstParty;
@@ -13,7 +14,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @ShowFirstParty
 @KeepForSdk
 @Deprecated
@@ -38,7 +39,7 @@ public final class IOUtils {
     @KeepForSdk
     public static boolean isGzipByteBuffer(@NonNull byte[] bArr) {
         if (bArr.length > 1) {
-            if ((((bArr[1] & 255) << 8) | (bArr[0] & 255)) == 35615) {
+            if ((((bArr[1] & CBORConstants.BYTE_BREAK) << 8) | (bArr[0] & CBORConstants.BYTE_BREAK)) == 35615) {
                 return true;
             }
         }

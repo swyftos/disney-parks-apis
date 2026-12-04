@@ -4,7 +4,7 @@ import okhttp3.MediaType;
 import okhttp3.RequestBody;
 import retrofit2.Converter;
 
-/* JADX INFO: loaded from: classes7.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class ScalarRequestBodyConverter implements Converter {
     static final ScalarRequestBodyConverter INSTANCE = new ScalarRequestBodyConverter();
     private static final MediaType MEDIA_TYPE = MediaType.get("text/plain; charset=UTF-8");

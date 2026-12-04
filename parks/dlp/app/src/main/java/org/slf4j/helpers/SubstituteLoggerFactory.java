@@ -9,7 +9,7 @@ import org.slf4j.ILoggerFactory;
 import org.slf4j.Logger;
 import org.slf4j.event.SubstituteLoggingEvent;
 
-/* JADX INFO: loaded from: classes7.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class SubstituteLoggerFactory implements ILoggerFactory {
     boolean postInitialization = false;
     final Map loggers = new HashMap();

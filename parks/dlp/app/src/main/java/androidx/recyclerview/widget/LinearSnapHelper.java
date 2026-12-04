@@ -3,9 +3,8 @@ package androidx.recyclerview.widget;
 import android.graphics.PointF;
 import android.view.View;
 import androidx.annotation.NonNull;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class LinearSnapHelper extends SnapHelper {
     private OrientationHelper mHorizontalHelper;
     private OrientationHelper mVerticalHelper;
@@ -41,7 +40,7 @@ public class LinearSnapHelper extends SnapHelper {
         }
         if (layoutManager.canScrollHorizontally()) {
             iEstimateNextPositionDiffForFling = estimateNextPositionDiffForFling(layoutManager, getHorizontalHelper(layoutManager), i, 0);
-            if (pointFComputeScrollVectorForPosition.x < BitmapDescriptorFactory.HUE_RED) {
+            if (pointFComputeScrollVectorForPosition.x < 0.0f) {
                 iEstimateNextPositionDiffForFling = -iEstimateNextPositionDiffForFling;
             }
         } else {
@@ -49,7 +48,7 @@ public class LinearSnapHelper extends SnapHelper {
         }
         if (layoutManager.canScrollVertically()) {
             iEstimateNextPositionDiffForFling2 = estimateNextPositionDiffForFling(layoutManager, getVerticalHelper(layoutManager), 0, i2);
-            if (pointFComputeScrollVectorForPosition.y < BitmapDescriptorFactory.HUE_RED) {
+            if (pointFComputeScrollVectorForPosition.y < 0.0f) {
                 iEstimateNextPositionDiffForFling2 = -iEstimateNextPositionDiffForFling2;
             }
         } else {
@@ -84,7 +83,7 @@ public class LinearSnapHelper extends SnapHelper {
     private int estimateNextPositionDiffForFling(RecyclerView.LayoutManager layoutManager, OrientationHelper orientationHelper, int i, int i2) {
         int[] iArrCalculateScrollDistance = calculateScrollDistance(i, i2);
         float fComputeDistancePerChild = computeDistancePerChild(layoutManager, orientationHelper);
-        if (fComputeDistancePerChild <= BitmapDescriptorFactory.HUE_RED) {
+        if (fComputeDistancePerChild <= 0.0f) {
             return 0;
         }
         return Math.round((Math.abs(iArrCalculateScrollDistance[0]) > Math.abs(iArrCalculateScrollDistance[1]) ? iArrCalculateScrollDistance[0] : iArrCalculateScrollDistance[1]) / fComputeDistancePerChild);

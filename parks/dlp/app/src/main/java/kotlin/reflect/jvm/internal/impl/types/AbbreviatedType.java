@@ -5,16 +5,16 @@ import kotlin.reflect.jvm.internal.impl.types.checker.KotlinTypeRefiner;
 import kotlin.reflect.jvm.internal.impl.types.model.KotlinTypeMarker;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class AbbreviatedType extends DelegatingSimpleType {
     private final SimpleType abbreviation;
     private final SimpleType delegate;
 
-    public AbbreviatedType(@NotNull SimpleType delegate, @NotNull SimpleType abbreviation) {
-        Intrinsics.checkNotNullParameter(delegate, "delegate");
-        Intrinsics.checkNotNullParameter(abbreviation, "abbreviation");
-        this.delegate = delegate;
-        this.abbreviation = abbreviation;
+    public AbbreviatedType(@NotNull SimpleType simpleType, @NotNull SimpleType simpleType2) {
+        Intrinsics.checkNotNullParameter(simpleType, "delegate");
+        Intrinsics.checkNotNullParameter(simpleType2, "abbreviation");
+        this.delegate = simpleType;
+        this.abbreviation = simpleType2;
     }
 
     @NotNull
@@ -35,9 +35,9 @@ public final class AbbreviatedType extends DelegatingSimpleType {
 
     @Override // kotlin.reflect.jvm.internal.impl.types.UnwrappedType
     @NotNull
-    public SimpleType replaceAttributes(@NotNull TypeAttributes newAttributes) {
-        Intrinsics.checkNotNullParameter(newAttributes, "newAttributes");
-        return new AbbreviatedType(getDelegate().replaceAttributes(newAttributes), this.abbreviation);
+    public SimpleType replaceAttributes(@NotNull TypeAttributes typeAttributes) {
+        Intrinsics.checkNotNullParameter(typeAttributes, "newAttributes");
+        return new AbbreviatedType(getDelegate().replaceAttributes(typeAttributes), this.abbreviation);
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.types.UnwrappedType
@@ -48,9 +48,9 @@ public final class AbbreviatedType extends DelegatingSimpleType {
 
     @Override // kotlin.reflect.jvm.internal.impl.types.DelegatingSimpleType
     @NotNull
-    public AbbreviatedType replaceDelegate(@NotNull SimpleType delegate) {
-        Intrinsics.checkNotNullParameter(delegate, "delegate");
-        return new AbbreviatedType(delegate, this.abbreviation);
+    public AbbreviatedType replaceDelegate(@NotNull SimpleType simpleType) {
+        Intrinsics.checkNotNullParameter(simpleType, "delegate");
+        return new AbbreviatedType(simpleType, this.abbreviation);
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.types.DelegatingSimpleType, kotlin.reflect.jvm.internal.impl.types.UnwrappedType, kotlin.reflect.jvm.internal.impl.types.KotlinType

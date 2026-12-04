@@ -1,12 +1,13 @@
 package androidx.test.internal.util;
 
 import androidx.annotation.VisibleForTesting;
+import com.allegion.analytics.tracker.AlAppCenterEventTracker;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class ProcSummary {
     public final String cmdline;
     public final String name;
@@ -74,13 +75,13 @@ public final class ProcSummary {
                 } catch (IOException unused2) {
                 }
                 return string;
-            } catch (IOException e3) {
-                e = e3;
-            } catch (RuntimeException e4) {
-                e = e4;
+            } catch (Throwable th2) {
+                th = th2;
             }
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (IOException e3) {
+            e = e3;
+        } catch (RuntimeException e4) {
+            e = e4;
         }
     }
 
@@ -95,7 +96,7 @@ public final class ProcSummary {
     }
 
     static ProcSummary parse(String str, String str2, String str3) {
-        String[] strArrSplit = str.substring(str.lastIndexOf(41) + 2).split(" ", -1);
+        String[] strArrSplit = str.substring(str.lastIndexOf(41) + 2).split(AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER, -1);
         String strSubstring = str2.substring(str2.indexOf("\nUid:") + 1);
         return new Builder().withPid(str.substring(0, str.indexOf(32))).withName(str.substring(str.indexOf(40) + 1, str.lastIndexOf(41))).withParent(strArrSplit[1]).withRealUid(strSubstring.substring(0, strSubstring.indexOf(10)).split("\\s", -1)[1]).withCmdline(str3.trim().replace((char) 0, ' ')).withStartTime(Long.parseLong(strArrSplit[19])).build();
     }

@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class GherkinLine implements IGherkinLine {
     private final String lineText;
     private final String trimmedLineText;
@@ -54,7 +54,7 @@ public class GherkinLine implements IGherkinLine {
     @Override // gherkin.IGherkinLine
     public boolean startsWithTitleKeyword(String str) {
         int length = str.length();
-        return this.trimmedLineText.length() > length && this.trimmedLineText.startsWith(str) && this.trimmedLineText.substring(length, length + 1).equals(":");
+        return this.trimmedLineText.length() > length && this.trimmedLineText.startsWith(str) && this.trimmedLineText.substring(length, length + 1).equals(GherkinLanguageConstants.TITLE_KEYWORD_SEPARATOR);
     }
 
     @Override // gherkin.IGherkinLine

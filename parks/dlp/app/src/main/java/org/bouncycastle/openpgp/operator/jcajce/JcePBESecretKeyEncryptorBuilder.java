@@ -16,7 +16,7 @@ import org.bouncycastle.openpgp.PGPUtil;
 import org.bouncycastle.openpgp.operator.PBESecretKeyEncryptor;
 import org.bouncycastle.openpgp.operator.PGPDigestCalculator;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class JcePBESecretKeyEncryptorBuilder {
     private int encAlgorithm;
     private OperatorHelper helper;
@@ -52,21 +52,17 @@ public class JcePBESecretKeyEncryptorBuilder {
             this.random = new SecureRandom();
         }
         return new PBESecretKeyEncryptor(this.encAlgorithm, this.s2kDigestCalculator, this.s2kCount, this.random, cArr) { // from class: org.bouncycastle.openpgp.operator.jcajce.JcePBESecretKeyEncryptorBuilder.1
-
-            /* JADX INFO: renamed from: c */
-            private Cipher f4801c;
-
-            /* JADX INFO: renamed from: iv */
-            private byte[] f4802iv;
+            private Cipher c;
+            private byte[] iv;
 
             @Override // org.bouncycastle.openpgp.operator.PBESecretKeyEncryptor
             public byte[] encryptKeyData(byte[] bArr, byte[] bArr2, int i, int i2) throws PGPException {
                 try {
                     Cipher cipherCreateCipher = JcePBESecretKeyEncryptorBuilder.this.helper.createCipher(PGPUtil.getSymmetricCipherName(this.encAlgorithm) + "/CFB/NoPadding");
-                    this.f4801c = cipherCreateCipher;
+                    this.c = cipherCreateCipher;
                     cipherCreateCipher.init(1, JcaJcePGPUtil.makeSymmetricKey(this.encAlgorithm, bArr), this.random);
-                    this.f4802iv = this.f4801c.getIV();
-                    return this.f4801c.doFinal(bArr2, i, i2);
+                    this.iv = this.c.getIV();
+                    return this.c.doFinal(bArr2, i, i2);
                 } catch (InvalidKeyException e) {
                     throw new PGPException("invalid key: " + e.getMessage(), e);
                 } catch (BadPaddingException e2) {
@@ -80,10 +76,10 @@ public class JcePBESecretKeyEncryptorBuilder {
             public byte[] encryptKeyData(byte[] bArr, byte[] bArr2, byte[] bArr3, int i, int i2) throws PGPException {
                 try {
                     Cipher cipherCreateCipher = JcePBESecretKeyEncryptorBuilder.this.helper.createCipher(PGPUtil.getSymmetricCipherName(this.encAlgorithm) + "/CFB/NoPadding");
-                    this.f4801c = cipherCreateCipher;
+                    this.c = cipherCreateCipher;
                     cipherCreateCipher.init(1, JcaJcePGPUtil.makeSymmetricKey(this.encAlgorithm, bArr), new IvParameterSpec(bArr2));
-                    this.f4802iv = bArr2;
-                    return this.f4801c.doFinal(bArr3, i, i2);
+                    this.iv = bArr2;
+                    return this.c.doFinal(bArr3, i, i2);
                 } catch (InvalidAlgorithmParameterException e) {
                     throw new PGPException("invalid iv: " + e.getMessage(), e);
                 } catch (InvalidKeyException e2) {
@@ -97,7 +93,7 @@ public class JcePBESecretKeyEncryptorBuilder {
 
             @Override // org.bouncycastle.openpgp.operator.PBESecretKeyEncryptor
             public byte[] getCipherIV() {
-                return this.f4802iv;
+                return this.iv;
             }
         };
     }

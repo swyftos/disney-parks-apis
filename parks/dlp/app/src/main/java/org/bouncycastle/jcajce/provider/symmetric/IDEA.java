@@ -25,7 +25,7 @@ import org.bouncycastle.jcajce.provider.symmetric.util.BaseMac;
 import org.bouncycastle.jcajce.provider.symmetric.util.PBESecretKeyFactory;
 import org.bouncycastle.jcajce.provider.util.AlgorithmProvider;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class IDEA {
 
     public static class AlgParamGen extends BaseAlgorithmParameterGenerator {
@@ -52,9 +52,7 @@ public final class IDEA {
     }
 
     public static class AlgParams extends BaseAlgorithmParameters {
-
-        /* JADX INFO: renamed from: iv */
-        private byte[] f4644iv;
+        private byte[] iv;
 
         @Override // java.security.AlgorithmParametersSpi
         protected byte[] engineGetEncoded() throws IOException {
@@ -69,7 +67,7 @@ public final class IDEA {
             if (!str.equals("RAW")) {
                 return null;
             }
-            byte[] bArr = this.f4644iv;
+            byte[] bArr = this.iv;
             byte[] bArr2 = new byte[bArr.length];
             System.arraycopy(bArr, 0, bArr2, 0, bArr.length);
             return bArr2;
@@ -80,13 +78,13 @@ public final class IDEA {
             if (!(algorithmParameterSpec instanceof IvParameterSpec)) {
                 throw new InvalidParameterSpecException("IvParameterSpec required to initialise a IV parameters algorithm parameters object");
             }
-            this.f4644iv = ((IvParameterSpec) algorithmParameterSpec).getIV();
+            this.iv = ((IvParameterSpec) algorithmParameterSpec).getIV();
         }
 
         @Override // java.security.AlgorithmParametersSpi
         protected void engineInit(byte[] bArr) throws IOException {
             byte[] bArr2 = new byte[bArr.length];
-            this.f4644iv = bArr2;
+            this.iv = bArr2;
             System.arraycopy(bArr, 0, bArr2, 0, bArr2.length);
         }
 
@@ -110,7 +108,7 @@ public final class IDEA {
         @Override // org.bouncycastle.jcajce.provider.symmetric.util.BaseAlgorithmParameters
         protected AlgorithmParameterSpec localEngineGetParameterSpec(Class cls) throws InvalidParameterSpecException {
             if (cls == IvParameterSpec.class || cls == AlgorithmParameterSpec.class) {
-                return new IvParameterSpec(this.f4644iv);
+                return new IvParameterSpec(this.iv);
             }
             throw new InvalidParameterSpecException("unknown parameter spec passed to IV parameters object.");
         }

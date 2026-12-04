@@ -4,7 +4,7 @@ import com.facebook.common.internal.Preconditions;
 import com.facebook.common.references.OOMSoftReference;
 import java.util.LinkedList;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 class OOMSoftReferenceBucket extends Bucket {
     private LinkedList mSpareReferences;
 

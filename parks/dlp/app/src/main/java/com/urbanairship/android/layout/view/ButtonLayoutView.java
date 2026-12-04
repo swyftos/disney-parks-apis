@@ -8,7 +8,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.widget.Button;
 import android.widget.FrameLayout;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
+import com.tagcommander.lib.p000serverside.schemas.TCEventPropertiesNames;
 import com.urbanairship.android.layout.environment.ViewEnvironment;
 import com.urbanairship.android.layout.info.ButtonLayoutInfo;
 import com.urbanairship.android.layout.model.Background;
@@ -26,6 +26,7 @@ import kotlin.NoWhenBranchMatchedException;
 import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.coroutines.Continuation;
+import kotlin.coroutines.CoroutineContext;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function1;
@@ -35,15 +36,16 @@ import kotlin.jvm.internal.SourceDebugExtension;
 import kotlin.time.Duration;
 import kotlin.time.DurationKt;
 import kotlin.time.DurationUnit;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
+import kotlinx.coroutines.CoroutineStart;
 import kotlinx.coroutines.DelayKt;
 import kotlinx.coroutines.flow.Flow;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000d\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\r\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0000\u0018\u00002\u00020\u00012\u00020\u00022\u00020\u00032\u00020\u0004B'\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00020\b\u0012\u0006\u0010\t\u001a\u00020\n\u0012\b\u0010\u000b\u001a\u0004\u0018\u00010\f¢\u0006\u0002\u0010\rJ\b\u0010\u001a\u001a\u00020\u001bH\u0002J\b\u0010\u001c\u001a\u00020\u001dH\u0016J\b\u0010\u001e\u001a\u00020\u000fH\u0016J\u0010\u0010\u001f\u001a\u00020\u000f2\u0006\u0010 \u001a\u00020!H\u0016J\u0014\u0010\"\u001a\u00020\u001b2\n\b\u0002\u0010 \u001a\u0004\u0018\u00010!H\u0002J\u000e\u0010#\u001a\b\u0012\u0004\u0012\u00020\u001b0$H\u0016J\u0014\u0010%\u001a\u00020\u001b2\n\b\u0002\u0010 \u001a\u0004\u0018\u00010!H\u0002J\u0014\u0010&\u001a\u00020\u000f*\u00020!2\u0006\u0010\u0018\u001a\u00020\u0019H\u0002R\u0014\u0010\u000e\u001a\u00020\u000f8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u000e\u0010\u0010R\u0013\u0010\u000b\u001a\u0004\u0018\u00010\f¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R\u0011\u0010\u0007\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014R\u0016\u0010\u0015\u001a\u00020\u0016X\u0082\u0004ø\u0001\u0000ø\u0001\u0001¢\u0006\u0004\n\u0002\u0010\u0017R\u000e\u0010\u0018\u001a\u00020\u0019X\u0082\u0004¢\u0006\u0002\n\u0000\u0082\u0002\u000b\n\u0005\b¡\u001e0\u0001\n\u0002\b!¨\u0006'"}, m1836d2 = {"Lcom/urbanairship/android/layout/view/ButtonLayoutView;", "Landroid/widget/FrameLayout;", "Lcom/urbanairship/android/layout/view/BaseView;", "Lcom/urbanairship/android/layout/widget/TappableView;", "Lcom/urbanairship/android/layout/widget/ShrinkableView;", "context", "Landroid/content/Context;", TCEventPropertiesNames.TCD_MODEL, "Lcom/urbanairship/android/layout/model/ButtonLayoutModel;", "viewEnvironment", "Lcom/urbanairship/android/layout/environment/ViewEnvironment;", "itemProperties", "Lcom/urbanairship/android/layout/model/ItemProperties;", "(Landroid/content/Context;Lcom/urbanairship/android/layout/model/ButtonLayoutModel;Lcom/urbanairship/android/layout/environment/ViewEnvironment;Lcom/urbanairship/android/layout/model/ItemProperties;)V", "isButtonForAccessibility", "", "()Z", "getItemProperties", "()Lcom/urbanairship/android/layout/model/ItemProperties;", "getModel", "()Lcom/urbanairship/android/layout/model/ButtonLayoutModel;", "rippleAnimationDuration", "Lkotlin/time/Duration;", "J", "view", "Landroid/view/View;", "clearRipple", "", "getAccessibilityClassName", "", "isShrinkable", "onInterceptTouchEvent", "event", "Landroid/view/MotionEvent;", "showRipple", "taps", "Lkotlinx/coroutines/flow/Flow;", "triggerDefaultAnimation", "isWithinClickableDescendantOf", "urbanairship-layout_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
+@Metadata(d1 = {"\u0000d\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\r\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0000\u0018\u00002\u00020\u00012\u00020\u00022\u00020\u00032\u00020\u0004B'\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00020\b\u0012\u0006\u0010\t\u001a\u00020\n\u0012\b\u0010\u000b\u001a\u0004\u0018\u00010\f¢\u0006\u0002\u0010\rJ\b\u0010\u001a\u001a\u00020\u001bH\u0002J\b\u0010\u001c\u001a\u00020\u001dH\u0016J\b\u0010\u001e\u001a\u00020\u000fH\u0016J\u0010\u0010\u001f\u001a\u00020\u000f2\u0006\u0010 \u001a\u00020!H\u0016J\u0014\u0010\"\u001a\u00020\u001b2\n\b\u0002\u0010 \u001a\u0004\u0018\u00010!H\u0002J\u000e\u0010#\u001a\b\u0012\u0004\u0012\u00020\u001b0$H\u0016J\u0014\u0010%\u001a\u00020\u001b2\n\b\u0002\u0010 \u001a\u0004\u0018\u00010!H\u0002J\u0014\u0010&\u001a\u00020\u000f*\u00020!2\u0006\u0010\u0018\u001a\u00020\u0019H\u0002R\u0014\u0010\u000e\u001a\u00020\u000f8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u000e\u0010\u0010R\u0013\u0010\u000b\u001a\u0004\u0018\u00010\f¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R\u0011\u0010\u0007\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014R\u0016\u0010\u0015\u001a\u00020\u0016X\u0082\u0004ø\u0001\u0000ø\u0001\u0001¢\u0006\u0004\n\u0002\u0010\u0017R\u000e\u0010\u0018\u001a\u00020\u0019X\u0082\u0004¢\u0006\u0002\n\u0000\u0082\u0002\u000b\n\u0005\b¡\u001e0\u0001\n\u0002\b!¨\u0006'"}, d2 = {"Lcom/urbanairship/android/layout/view/ButtonLayoutView;", "Landroid/widget/FrameLayout;", "Lcom/urbanairship/android/layout/view/BaseView;", "Lcom/urbanairship/android/layout/widget/TappableView;", "Lcom/urbanairship/android/layout/widget/ShrinkableView;", TCEventPropertiesNames.TCE_CONTEXT, "Landroid/content/Context;", TCEventPropertiesNames.TCD_MODEL, "Lcom/urbanairship/android/layout/model/ButtonLayoutModel;", "viewEnvironment", "Lcom/urbanairship/android/layout/environment/ViewEnvironment;", "itemProperties", "Lcom/urbanairship/android/layout/model/ItemProperties;", "(Landroid/content/Context;Lcom/urbanairship/android/layout/model/ButtonLayoutModel;Lcom/urbanairship/android/layout/environment/ViewEnvironment;Lcom/urbanairship/android/layout/model/ItemProperties;)V", "isButtonForAccessibility", "", "()Z", "getItemProperties", "()Lcom/urbanairship/android/layout/model/ItemProperties;", "getModel", "()Lcom/urbanairship/android/layout/model/ButtonLayoutModel;", "rippleAnimationDuration", "Lkotlin/time/Duration;", "J", "view", "Landroid/view/View;", "clearRipple", "", "getAccessibilityClassName", "", "isShrinkable", "onInterceptTouchEvent", "event", "Landroid/view/MotionEvent;", "showRipple", "taps", "Lkotlinx/coroutines/flow/Flow;", "triggerDefaultAnimation", "isWithinClickableDescendantOf", "urbanairship-layout_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nButtonLayoutView.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ButtonLayoutView.kt\ncom/urbanairship/android/layout/view/ButtonLayoutView\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,147:1\n1#2:148\n*E\n"})
 public final class ButtonLayoutView extends FrameLayout implements BaseView, TappableView, ShrinkableView {
     private final ItemProperties itemProperties;
@@ -62,39 +64,38 @@ public final class ButtonLayoutView extends FrameLayout implements BaseView, Tap
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ButtonLayoutView(@NotNull Context context, @NotNull ButtonLayoutModel model, @NotNull ViewEnvironment viewEnvironment, @Nullable ItemProperties itemProperties) {
+    public ButtonLayoutView(@NotNull Context context, @NotNull ButtonLayoutModel buttonLayoutModel, @NotNull ViewEnvironment viewEnvironment, @Nullable ItemProperties itemProperties) {
         super(context);
-        Intrinsics.checkNotNullParameter(context, "context");
-        Intrinsics.checkNotNullParameter(model, "model");
+        Intrinsics.checkNotNullParameter(context, TCEventPropertiesNames.TCE_CONTEXT);
+        Intrinsics.checkNotNullParameter(buttonLayoutModel, TCEventPropertiesNames.TCD_MODEL);
         Intrinsics.checkNotNullParameter(viewEnvironment, "viewEnvironment");
-        this.model = model;
+        this.model = buttonLayoutModel;
         this.itemProperties = itemProperties;
-        View viewCreateView = model.getView().createView(context, viewEnvironment, itemProperties);
+        View viewCreateView = buttonLayoutModel.getView().createView(context, viewEnvironment, itemProperties);
         this.view = viewCreateView;
-        Duration.Companion companion = Duration.INSTANCE;
+        Duration.Companion companion = Duration.Companion;
         this.rippleAnimationDuration = DurationKt.toDuration(getResources().getInteger(R.integer.config_shortAnimTime), DurationUnit.MILLISECONDS);
         setClickable(true);
         setFocusable(true);
-        LayoutUtils.applyButtonLayoutModel(this, model);
+        LayoutUtils.applyButtonLayoutModel(this, buttonLayoutModel);
         addView(viewCreateView, -1, -1);
         if (isButtonForAccessibility()) {
             viewCreateView.setImportantForAccessibility(4);
-            String strContentDescription = model.contentDescription(context);
+            String strContentDescription = buttonLayoutModel.contentDescription(context);
             if (strContentDescription != null) {
                 StringExtensionsKt.ifNotEmpty(strContentDescription, new Function1() { // from class: com.urbanairship.android.layout.view.ButtonLayoutView.1
                     {
                         super(1);
                     }
 
-                    @Override // kotlin.jvm.functions.Function1
                     public /* bridge */ /* synthetic */ Object invoke(Object obj) {
                         invoke((String) obj);
                         return Unit.INSTANCE;
                     }
 
-                    public final void invoke(String it) {
-                        Intrinsics.checkNotNullParameter(it, "it");
-                        ButtonLayoutView.this.setContentDescription(it);
+                    public final void invoke(String str) {
+                        Intrinsics.checkNotNullParameter(str, "it");
+                        ButtonLayoutView.this.setContentDescription(str);
                     }
                 });
             }
@@ -102,7 +103,7 @@ public final class ButtonLayoutView extends FrameLayout implements BaseView, Tap
             setImportantForAccessibility(2);
         }
         final Drawable background = getBackground();
-        model.setListener$urbanairship_layout_release(new ButtonModel.Listener() { // from class: com.urbanairship.android.layout.view.ButtonLayoutView.2
+        buttonLayoutModel.setListener$urbanairship_layout_release(new ButtonModel.Listener() { // from class: com.urbanairship.android.layout.view.ButtonLayoutView.2
             @Override // com.urbanairship.android.layout.model.BaseModel.Listener
             public void setVisibility(boolean visible) {
                 ButtonLayoutView.this.setVisibility(visible ? 0 : 8);
@@ -126,8 +127,9 @@ public final class ButtonLayoutView extends FrameLayout implements BaseView, Tap
         });
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
     /* JADX WARN: Multi-variable type inference failed */
-    private final boolean isButtonForAccessibility() {
+    private final boolean isButtonForAccessibility() throws NoWhenBranchMatchedException {
         ButtonLayoutInfo.AccessibilityRole accessibilityRole = ((ButtonLayoutInfo) this.model.getViewInfo()).getAccessibilityRole();
         if (Intrinsics.areEqual(accessibilityRole, ButtonLayoutInfo.AccessibilityRole.Button.INSTANCE)) {
             return true;
@@ -185,36 +187,32 @@ public final class ButtonLayoutView extends FrameLayout implements BaseView, Tap
 
     private final boolean isWithinClickableDescendantOf(MotionEvent motionEvent, View view) {
         return ViewExtensionsKt.findTargetDescendant(motionEvent, view, new Function1() { // from class: com.urbanairship.android.layout.view.ButtonLayoutView.isWithinClickableDescendantOf.1
-            @Override // kotlin.jvm.functions.Function1
-            public final Boolean invoke(View it) {
-                Intrinsics.checkNotNullParameter(it, "it");
-                return Boolean.valueOf(it.isClickable() && it.isEnabled());
+            public final Boolean invoke(View view2) {
+                Intrinsics.checkNotNullParameter(view2, "it");
+                return Boolean.valueOf(view2.isClickable() && view2.isEnabled());
             }
         }) != null;
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.android.layout.view.ButtonLayoutView$triggerDefaultAnimation$1 */
-    static final class C48941 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: com.urbanairship.android.layout.view.ButtonLayoutView$triggerDefaultAnimation$1, reason: invalid class name and case insensitive filesystem */
+    static final class C01261 extends SuspendLambda implements Function2 {
         final /* synthetic */ MotionEvent $event;
         int label;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C48941(MotionEvent motionEvent, Continuation continuation) {
+        C01261(MotionEvent motionEvent, Continuation continuation) {
             super(2, continuation);
             this.$event = motionEvent;
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            return ButtonLayoutView.this.new C48941(this.$event, continuation);
+            return ButtonLayoutView.this.new C01261(this.$event, continuation);
         }
 
-        @Override // kotlin.jvm.functions.Function2
         public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-            return ((C48941) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return create(coroutineScope, continuation).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
             int i = this.label;
@@ -223,7 +221,7 @@ public final class ButtonLayoutView extends FrameLayout implements BaseView, Tap
                 ButtonLayoutView.this.showRipple(this.$event);
                 long j = ButtonLayoutView.this.rippleAnimationDuration;
                 this.label = 1;
-                if (DelayKt.m5913delayVtjQ1oo(j, this) == coroutine_suspended) {
+                if (DelayKt.delay-VtjQ1oo(j, this) == coroutine_suspended) {
                     return coroutine_suspended;
                 }
             } else {
@@ -245,7 +243,7 @@ public final class ButtonLayoutView extends FrameLayout implements BaseView, Tap
     }
 
     private final void triggerDefaultAnimation(MotionEvent event) {
-        BuildersKt__Builders_commonKt.launch$default(this.model.getViewScope(), null, null, new C48941(event, null), 3, null);
+        BuildersKt.launch$default(this.model.getViewScope(), (CoroutineContext) null, (CoroutineStart) null, new C01261(event, null), 3, (Object) null);
     }
 
     /* JADX INFO: Access modifiers changed from: private */

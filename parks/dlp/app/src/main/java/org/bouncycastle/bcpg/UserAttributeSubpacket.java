@@ -2,9 +2,10 @@ package org.bouncycastle.bcpg;
 
 import java.io.IOException;
 import java.io.OutputStream;
+import org.bouncycastle.asn1.eac.CertificateHolderAuthorization;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class UserAttributeSubpacket {
     protected byte[] data;
     private boolean forceLongLength;
@@ -34,7 +35,7 @@ public class UserAttributeSubpacket {
             b = (byte) i;
         } else {
             int i2 = length - 191;
-            outputStream.write((byte) (((i2 >> 8) & 255) + 192));
+            outputStream.write((byte) (((i2 >> 8) & 255) + CertificateHolderAuthorization.CVCA));
             b = (byte) i2;
         }
         outputStream.write(b);

@@ -1,7 +1,7 @@
 package androidx.media3.exoplayer.source;
 
 import androidx.annotation.Nullable;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.MediaItem;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.UnstableApi;
@@ -12,7 +12,7 @@ import androidx.media3.exoplayer.upstream.Allocator;
 import androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class ExternallyLoadedMediaSource extends BaseMediaSource {
     private final ExternalLoader externalLoader;
@@ -79,7 +79,7 @@ public final class ExternallyLoadedMediaSource extends BaseMediaSource {
         MediaItem.LocalConfiguration localConfiguration2 = (MediaItem.LocalConfiguration) Assertions.checkNotNull(getMediaItem().localConfiguration);
         if (localConfiguration != null && localConfiguration.uri.equals(localConfiguration2.uri) && Objects.equals(localConfiguration.mimeType, localConfiguration2.mimeType)) {
             long j = localConfiguration.imageDurationMs;
-            if (j == C0740C.TIME_UNSET || Util.msToUs(j) == this.timelineDurationUs) {
+            if (j == C.TIME_UNSET || Util.msToUs(j) == this.timelineDurationUs) {
                 return true;
             }
         }

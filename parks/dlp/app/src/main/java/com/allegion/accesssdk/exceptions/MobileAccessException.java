@@ -1,18 +1,15 @@
 package com.allegion.accesssdk.exceptions;
 
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
-import com.urbanairship.json.matchers.ExactValueMatcher;
 import java.io.Serializable;
 import kotlin.Metadata;
 import kotlin.jvm.JvmOverloads;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes2.dex */
-@Metadata(m1834bv = {1, 0, 3}, m1835d1 = {"\u0000>\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u0003\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u000f\b\u0086\b\u0018\u00002\u00060\u0001j\u0002`\u00022\u00020\u0003BA\b\u0007\u0012\u0006\u0010\u0011\u001a\u00020\u0007\u0012\u0006\u0010\u0012\u001a\u00020\n\u0012\b\b\u0002\u0010\u0013\u001a\u00020\u0004\u0012\b\b\u0002\u0010\u0014\u001a\u00020\u0004\u0012\b\b\u0002\u0010\u0015\u001a\u00020\u0004\u0012\b\b\u0002\u0010\u0016\u001a\u00020\u0004¢\u0006\u0004\b+\u0010,J\u000f\u0010\u0005\u001a\u00020\u0004H\u0016¢\u0006\u0004\b\u0005\u0010\u0006J\u0010\u0010\b\u001a\u00020\u0007HÆ\u0003¢\u0006\u0004\b\b\u0010\tJ\u0010\u0010\u000b\u001a\u00020\nHÆ\u0003¢\u0006\u0004\b\u000b\u0010\fJ\u0010\u0010\r\u001a\u00020\u0004HÆ\u0003¢\u0006\u0004\b\r\u0010\u0006J\u0010\u0010\u000e\u001a\u00020\u0004HÆ\u0003¢\u0006\u0004\b\u000e\u0010\u0006J\u0010\u0010\u000f\u001a\u00020\u0004HÆ\u0003¢\u0006\u0004\b\u000f\u0010\u0006J\u0010\u0010\u0010\u001a\u00020\u0004HÆ\u0003¢\u0006\u0004\b\u0010\u0010\u0006JL\u0010\u0017\u001a\u00020\u00002\b\b\u0002\u0010\u0011\u001a\u00020\u00072\b\b\u0002\u0010\u0012\u001a\u00020\n2\b\b\u0002\u0010\u0013\u001a\u00020\u00042\b\b\u0002\u0010\u0014\u001a\u00020\u00042\b\b\u0002\u0010\u0015\u001a\u00020\u00042\b\b\u0002\u0010\u0016\u001a\u00020\u0004HÆ\u0001¢\u0006\u0004\b\u0017\u0010\u0018J\u0010\u0010\u001a\u001a\u00020\u0019HÖ\u0001¢\u0006\u0004\b\u001a\u0010\u001bJ\u001a\u0010\u001f\u001a\u00020\u001e2\b\u0010\u001d\u001a\u0004\u0018\u00010\u001cHÖ\u0003¢\u0006\u0004\b\u001f\u0010 R\u0019\u0010\u0011\u001a\u00020\u00078\u0006@\u0006¢\u0006\f\n\u0004\b\u0011\u0010!\u001a\u0004\b\"\u0010\tR\u0019\u0010\u0012\u001a\u00020\n8\u0006@\u0006¢\u0006\f\n\u0004\b\u0012\u0010#\u001a\u0004\b$\u0010\fR\u0019\u0010\u0014\u001a\u00020\u00048\u0006@\u0006¢\u0006\f\n\u0004\b\u0014\u0010%\u001a\u0004\b&\u0010\u0006R\u0019\u0010\u0015\u001a\u00020\u00048\u0006@\u0006¢\u0006\f\n\u0004\b\u0015\u0010%\u001a\u0004\b'\u0010\u0006R\u0019\u0010\u0013\u001a\u00020\u00048\u0006@\u0006¢\u0006\f\n\u0004\b\u0013\u0010%\u001a\u0004\b(\u0010\u0006R\u0016\u0010)\u001a\u00020\u00048\u0002@\u0002X\u0082D¢\u0006\u0006\n\u0004\b)\u0010%R\u0019\u0010\u0016\u001a\u00020\u00048\u0006@\u0006¢\u0006\f\n\u0004\b\u0016\u0010%\u001a\u0004\b*\u0010\u0006¨\u0006-"}, m1836d2 = {"Lcom/allegion/accesssdk/exceptions/MobileAccessException;", "Ljava/lang/RuntimeException;", "Lkotlin/RuntimeException;", "Ljava/io/Serializable;", "", "toString", "()Ljava/lang/String;", "", "component1", "()Ljava/lang/Throwable;", "Lcom/allegion/accesssdk/exceptions/MobileAccessExceptionType;", "component2", "()Lcom/allegion/accesssdk/exceptions/MobileAccessExceptionType;", "component3", "component4", "component5", "component6", "source", "mobileAccessExceptionType", "errorDescription", "failureReason", "recoverySuggestion", "helpAnchor", "copy", "(Ljava/lang/Throwable;Lcom/allegion/accesssdk/exceptions/MobileAccessExceptionType;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/allegion/accesssdk/exceptions/MobileAccessException;", "", "hashCode", "()I", "", ETCPaymentMethod.OTHER, "", ExactValueMatcher.EQUALS_VALUE_KEY, "(Ljava/lang/Object;)Z", "Ljava/lang/Throwable;", "getSource", "Lcom/allegion/accesssdk/exceptions/MobileAccessExceptionType;", "getMobileAccessExceptionType", "Ljava/lang/String;", "getFailureReason", "getRecoverySuggestion", "getErrorDescription", "domain", "getHelpAnchor", "<init>", "(Ljava/lang/Throwable;Lcom/allegion/accesssdk/exceptions/MobileAccessExceptionType;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V", "AccessSdk_qaRelease"}, m1837k = 1, m1838mv = {1, 4, 0})
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@Metadata(bv = {1, 0, 3}, d1 = {"\u0000>\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u0003\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u000f\b\u0086\b\u0018\u00002\u00060\u0001j\u0002`\u00022\u00020\u0003BA\b\u0007\u0012\u0006\u0010\u0011\u001a\u00020\u0007\u0012\u0006\u0010\u0012\u001a\u00020\n\u0012\b\b\u0002\u0010\u0013\u001a\u00020\u0004\u0012\b\b\u0002\u0010\u0014\u001a\u00020\u0004\u0012\b\b\u0002\u0010\u0015\u001a\u00020\u0004\u0012\b\b\u0002\u0010\u0016\u001a\u00020\u0004¢\u0006\u0004\b+\u0010,J\u000f\u0010\u0005\u001a\u00020\u0004H\u0016¢\u0006\u0004\b\u0005\u0010\u0006J\u0010\u0010\b\u001a\u00020\u0007HÆ\u0003¢\u0006\u0004\b\b\u0010\tJ\u0010\u0010\u000b\u001a\u00020\nHÆ\u0003¢\u0006\u0004\b\u000b\u0010\fJ\u0010\u0010\r\u001a\u00020\u0004HÆ\u0003¢\u0006\u0004\b\r\u0010\u0006J\u0010\u0010\u000e\u001a\u00020\u0004HÆ\u0003¢\u0006\u0004\b\u000e\u0010\u0006J\u0010\u0010\u000f\u001a\u00020\u0004HÆ\u0003¢\u0006\u0004\b\u000f\u0010\u0006J\u0010\u0010\u0010\u001a\u00020\u0004HÆ\u0003¢\u0006\u0004\b\u0010\u0010\u0006JL\u0010\u0017\u001a\u00020\u00002\b\b\u0002\u0010\u0011\u001a\u00020\u00072\b\b\u0002\u0010\u0012\u001a\u00020\n2\b\b\u0002\u0010\u0013\u001a\u00020\u00042\b\b\u0002\u0010\u0014\u001a\u00020\u00042\b\b\u0002\u0010\u0015\u001a\u00020\u00042\b\b\u0002\u0010\u0016\u001a\u00020\u0004HÆ\u0001¢\u0006\u0004\b\u0017\u0010\u0018J\u0010\u0010\u001a\u001a\u00020\u0019HÖ\u0001¢\u0006\u0004\b\u001a\u0010\u001bJ\u001a\u0010\u001f\u001a\u00020\u001e2\b\u0010\u001d\u001a\u0004\u0018\u00010\u001cHÖ\u0003¢\u0006\u0004\b\u001f\u0010 R\u0019\u0010\u0011\u001a\u00020\u00078\u0006@\u0006¢\u0006\f\n\u0004\b\u0011\u0010!\u001a\u0004\b\"\u0010\tR\u0019\u0010\u0012\u001a\u00020\n8\u0006@\u0006¢\u0006\f\n\u0004\b\u0012\u0010#\u001a\u0004\b$\u0010\fR\u0019\u0010\u0014\u001a\u00020\u00048\u0006@\u0006¢\u0006\f\n\u0004\b\u0014\u0010%\u001a\u0004\b&\u0010\u0006R\u0019\u0010\u0015\u001a\u00020\u00048\u0006@\u0006¢\u0006\f\n\u0004\b\u0015\u0010%\u001a\u0004\b'\u0010\u0006R\u0019\u0010\u0013\u001a\u00020\u00048\u0006@\u0006¢\u0006\f\n\u0004\b\u0013\u0010%\u001a\u0004\b(\u0010\u0006R\u0016\u0010)\u001a\u00020\u00048\u0002@\u0002X\u0082D¢\u0006\u0006\n\u0004\b)\u0010%R\u0019\u0010\u0016\u001a\u00020\u00048\u0006@\u0006¢\u0006\f\n\u0004\b\u0016\u0010%\u001a\u0004\b*\u0010\u0006¨\u0006-"}, d2 = {"Lcom/allegion/accesssdk/exceptions/MobileAccessException;", "Ljava/lang/RuntimeException;", "Lkotlin/RuntimeException;", "Ljava/io/Serializable;", "", "toString", "()Ljava/lang/String;", "", "component1", "()Ljava/lang/Throwable;", "Lcom/allegion/accesssdk/exceptions/MobileAccessExceptionType;", "component2", "()Lcom/allegion/accesssdk/exceptions/MobileAccessExceptionType;", "component3", "component4", "component5", "component6", "source", "mobileAccessExceptionType", "errorDescription", "failureReason", "recoverySuggestion", "helpAnchor", "copy", "(Ljava/lang/Throwable;Lcom/allegion/accesssdk/exceptions/MobileAccessExceptionType;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/allegion/accesssdk/exceptions/MobileAccessException;", "", "hashCode", "()I", "", "other", "", "equals", "(Ljava/lang/Object;)Z", "Ljava/lang/Throwable;", "getSource", "Lcom/allegion/accesssdk/exceptions/MobileAccessExceptionType;", "getMobileAccessExceptionType", "Ljava/lang/String;", "getFailureReason", "getRecoverySuggestion", "getErrorDescription", "domain", "getHelpAnchor", "<init>", "(Ljava/lang/Throwable;Lcom/allegion/accesssdk/exceptions/MobileAccessExceptionType;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V", "AccessSdk_qaRelease"}, k = 1, mv = {1, 4, 0})
 public final /* data */ class MobileAccessException extends RuntimeException implements Serializable {
     private final String domain;
 
@@ -190,23 +187,23 @@ public final /* data */ class MobileAccessException extends RuntimeException imp
     @Override // java.lang.Throwable
     @NotNull
     public String toString() {
-        return "domain: [" + this.domain + "] errorcode: [" + this.mobileAccessExceptionType.getErrorCode() + "] status: [" + this.errorDescription + "], error: [" + this.source.getLocalizedMessage() + "], errorDescription: [" + this.errorDescription + "], failureReason: [" + this.failureReason + "], recoverySuggestion: [" + this.recoverySuggestion + "], helpAnchor: [" + this.helpAnchor + AbstractJsonLexerKt.END_LIST;
+        return "domain: [" + this.domain + "] errorcode: [" + this.mobileAccessExceptionType.getErrorCode() + "] status: [" + this.errorDescription + "], error: [" + this.source.getLocalizedMessage() + "], errorDescription: [" + this.errorDescription + "], failureReason: [" + this.failureReason + "], recoverySuggestion: [" + this.recoverySuggestion + "], helpAnchor: [" + this.helpAnchor + ']';
     }
 
     @JvmOverloads
-    public MobileAccessException(@NotNull Throwable source, @NotNull MobileAccessExceptionType mobileAccessExceptionType, @NotNull String errorDescription, @NotNull String failureReason, @NotNull String recoverySuggestion, @NotNull String helpAnchor) {
-        Intrinsics.checkParameterIsNotNull(source, "source");
+    public MobileAccessException(@NotNull Throwable th, @NotNull MobileAccessExceptionType mobileAccessExceptionType, @NotNull String str, @NotNull String str2, @NotNull String str3, @NotNull String str4) {
+        Intrinsics.checkParameterIsNotNull(th, "source");
         Intrinsics.checkParameterIsNotNull(mobileAccessExceptionType, "mobileAccessExceptionType");
-        Intrinsics.checkParameterIsNotNull(errorDescription, "errorDescription");
-        Intrinsics.checkParameterIsNotNull(failureReason, "failureReason");
-        Intrinsics.checkParameterIsNotNull(recoverySuggestion, "recoverySuggestion");
-        Intrinsics.checkParameterIsNotNull(helpAnchor, "helpAnchor");
-        this.source = source;
+        Intrinsics.checkParameterIsNotNull(str, "errorDescription");
+        Intrinsics.checkParameterIsNotNull(str2, "failureReason");
+        Intrinsics.checkParameterIsNotNull(str3, "recoverySuggestion");
+        Intrinsics.checkParameterIsNotNull(str4, "helpAnchor");
+        this.source = th;
         this.mobileAccessExceptionType = mobileAccessExceptionType;
-        this.errorDescription = errorDescription;
-        this.failureReason = failureReason;
-        this.recoverySuggestion = recoverySuggestion;
-        this.helpAnchor = helpAnchor;
+        this.errorDescription = str;
+        this.failureReason = str2;
+        this.recoverySuggestion = str3;
+        this.helpAnchor = str4;
         this.domain = "com.allegion.MobileAccessSDK";
     }
 }

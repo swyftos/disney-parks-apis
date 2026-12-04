@@ -1,6 +1,8 @@
 package kotlinx.coroutines;
 
-/* JADX INFO: loaded from: classes6.dex */
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class Empty implements Incomplete {
     private final boolean isActive;
 
@@ -22,7 +24,7 @@ final class Empty implements Incomplete {
         StringBuilder sb = new StringBuilder();
         sb.append("Empty{");
         sb.append(isActive() ? "Active" : "New");
-        sb.append('}');
+        sb.append(AbstractJsonLexerKt.END_OBJ);
         return sb.toString();
     }
 }

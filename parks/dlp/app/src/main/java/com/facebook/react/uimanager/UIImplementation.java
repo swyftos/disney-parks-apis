@@ -28,7 +28,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class UIImplementation {
     protected final EventDispatcher mEventDispatcher;
     private long mLastCalculateLayoutTime;
@@ -98,7 +98,7 @@ public class UIImplementation {
     public void updateRootView(int i, int i2, int i3) {
         ReactShadowNode node = this.mShadowNodeRegistry.getNode(i);
         if (node == null) {
-            FLog.m1331w(ReactConstants.TAG, "Tried to update non-existent root tag: " + i);
+            FLog.w(ReactConstants.TAG, "Tried to update non-existent root tag: " + i);
             return;
         }
         updateRootView(node, i2, i3);
@@ -141,7 +141,7 @@ public class UIImplementation {
     public void updateNodeSize(int i, int i2, int i3) {
         ReactShadowNode node = this.mShadowNodeRegistry.getNode(i);
         if (node == null) {
-            FLog.m1331w(ReactConstants.TAG, "Tried to update size of non-existent tag: " + i);
+            FLog.w(ReactConstants.TAG, "Tried to update size of non-existent tag: " + i);
             return;
         }
         node.setStyleWidth(i2);
@@ -152,7 +152,7 @@ public class UIImplementation {
     public void updateInsetsPadding(int i, int i2, int i3, int i4, int i5) {
         ReactShadowNode node = this.mShadowNodeRegistry.getNode(i);
         if (node == null) {
-            FLog.m1331w(ReactConstants.TAG, "Tried to update size of non-existent tag: " + i);
+            FLog.w(ReactConstants.TAG, "Tried to update size of non-existent tag: " + i);
             return;
         }
         node.setPadding(4, i3);
@@ -165,7 +165,7 @@ public class UIImplementation {
     public void setViewLocalData(int i, Object obj) {
         ReactShadowNode node = this.mShadowNodeRegistry.getNode(i);
         if (node == null) {
-            FLog.m1331w(ReactConstants.TAG, "Attempt to set local data for view with unknown tag: " + i);
+            FLog.w(ReactConstants.TAG, "Attempt to set local data for view with unknown tag: " + i);
             return;
         }
         node.setLocalData(obj);
@@ -631,7 +631,7 @@ public class UIImplementation {
         if (ReactBuildConfig.DEBUG) {
             throw new IllegalViewOperationException(str2);
         }
-        FLog.m1331w(ReactConstants.TAG, str2);
+        FLog.w(ReactConstants.TAG, str2);
         return false;
     }
 
@@ -708,7 +708,7 @@ public class UIImplementation {
         if (reactShadowNodeResolveShadowNode != null) {
             return reactShadowNodeResolveShadowNode.getRootTag();
         }
-        FLog.m1331w(ReactConstants.TAG, "Warning : attempted to resolve a non-existent react shadow node. reactTag=" + i);
+        FLog.w(ReactConstants.TAG, "Warning : attempted to resolve a non-existent react shadow node. reactTag=" + i);
         return 0;
     }
 

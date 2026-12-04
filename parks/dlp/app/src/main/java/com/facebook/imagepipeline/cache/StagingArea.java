@@ -12,7 +12,7 @@ import java.util.HashMap;
 import java.util.Map;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class StagingArea {
     private static final Class TAG = StagingArea.class;
@@ -103,7 +103,7 @@ public class StagingArea {
             synchronized (encodedImageCloneOrNull) {
                 if (!EncodedImage.isValid(encodedImageCloneOrNull)) {
                     this.mMap.remove(cacheKey);
-                    FLog.m1329w((Class<?>) TAG, "Found closed reference %d for key %s (%d)", Integer.valueOf(System.identityHashCode(encodedImageCloneOrNull)), cacheKey.getUriString(), Integer.valueOf(System.identityHashCode(cacheKey)));
+                    FLog.w((Class<?>) TAG, "Found closed reference %d for key %s (%d)", Integer.valueOf(System.identityHashCode(encodedImageCloneOrNull)), cacheKey.getUriString(), Integer.valueOf(System.identityHashCode(cacheKey)));
                     return null;
                 }
                 encodedImageCloneOrNull = EncodedImage.cloneOrNull(encodedImageCloneOrNull);
@@ -123,12 +123,12 @@ public class StagingArea {
                 return true;
             }
             this.mMap.remove(cacheKey);
-            FLog.m1329w((Class<?>) TAG, "Found closed reference %d for key %s (%d)", Integer.valueOf(System.identityHashCode(encodedImage)), cacheKey.getUriString(), Integer.valueOf(System.identityHashCode(cacheKey)));
+            FLog.w((Class<?>) TAG, "Found closed reference %d for key %s (%d)", Integer.valueOf(System.identityHashCode(encodedImage)), cacheKey.getUriString(), Integer.valueOf(System.identityHashCode(cacheKey)));
             return false;
         }
     }
 
     private synchronized void logStats() {
-        FLog.m1312v((Class<?>) TAG, "Count = %d", Integer.valueOf(this.mMap.size()));
+        FLog.v((Class<?>) TAG, "Count = %d", Integer.valueOf(this.mMap.size()));
     }
 }

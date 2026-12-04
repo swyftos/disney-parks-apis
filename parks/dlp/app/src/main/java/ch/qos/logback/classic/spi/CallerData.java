@@ -4,14 +4,12 @@ import ch.qos.logback.core.CoreConstants;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class CallerData {
     public static final String CALLER_DATA_NA = "?#?:?" + CoreConstants.LINE_SEPARATOR;
     public static final StackTraceElement[] EMPTY_CALLER_DATA_ARRAY = new StackTraceElement[0];
     public static final int LINE_NA = -1;
-
-    /* JADX INFO: renamed from: NA */
-    public static final String f188NA = "?";
+    public static final String NA = "?";
 
     public static StackTraceElement[] extract(Throwable th, String str, int i, List<String> list) {
         if (th == null) {
@@ -60,6 +58,6 @@ public class CallerData {
     }
 
     public static StackTraceElement naInstance() {
-        return new StackTraceElement(f188NA, f188NA, f188NA, -1);
+        return new StackTraceElement(NA, NA, NA, -1);
     }
 }

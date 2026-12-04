@@ -4,7 +4,7 @@ import dagger.Lazy;
 import java.util.Map;
 import javax.inject.Provider;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class MapProviderFactory<K, V> extends AbstractMapFactory implements Lazy<Map<K, Provider<V>>> {
     public static <K, V> Builder<K, V> builder(int i) {
         return new Builder<>(i);

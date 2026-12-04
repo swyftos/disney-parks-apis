@@ -6,7 +6,7 @@ import kotlin.reflect.jvm.internal.impl.descriptors.FunctionDescriptor;
 import kotlin.reflect.jvm.internal.impl.descriptors.ValueParameterDescriptor;
 import kotlin.reflect.jvm.internal.impl.resolve.descriptorUtil.DescriptorUtilsKt;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class NoDefaultAndVarargsCheck implements Check {
     public static final NoDefaultAndVarargsCheck INSTANCE = new NoDefaultAndVarargsCheck();
     private static final String description = "should not have varargs or parameters with default values";

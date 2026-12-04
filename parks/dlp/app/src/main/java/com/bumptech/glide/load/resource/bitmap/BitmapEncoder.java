@@ -18,7 +18,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class BitmapEncoder implements ResourceEncoder<Bitmap> {
     private final ArrayPool arrayPool;
     public static final Option<Integer> COMPRESSION_QUALITY = Option.memory("com.bumptech.glide.load.resource.bitmap.BitmapEncoder.CompressionQuality", 90);
@@ -79,17 +79,17 @@ public class BitmapEncoder implements ResourceEncoder<Bitmap> {
                         }
                         throw th;
                     }
-                } catch (IOException e2) {
-                    e = e2;
+                } catch (Throwable th2) {
+                    th = th2;
                 }
-                if (Log.isLoggable("BitmapEncoder", 2)) {
-                    Log.v("BitmapEncoder", "Compressed with type: " + format + " of size " + Util.getBitmapByteSize(bitmap) + " in " + LogTime.getElapsedMillis(logTime) + ", options format: " + options.get(COMPRESSION_FORMAT) + ", hasAlpha: " + bitmap.hasAlpha());
-                }
-                GlideTrace.endSection();
-                return z;
-            } catch (Throwable th2) {
-                th = th2;
+            } catch (IOException e2) {
+                e = e2;
             }
+            if (Log.isLoggable("BitmapEncoder", 2)) {
+                Log.v("BitmapEncoder", "Compressed with type: " + format + " of size " + Util.getBitmapByteSize(bitmap) + " in " + LogTime.getElapsedMillis(logTime) + ", options format: " + options.get(COMPRESSION_FORMAT) + ", hasAlpha: " + bitmap.hasAlpha());
+            }
+            GlideTrace.endSection();
+            return z;
         } catch (Throwable th3) {
             GlideTrace.endSection();
             throw th3;

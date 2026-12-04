@@ -9,7 +9,7 @@ import io.cucumber.core.options.FeatureOptions;
 import java.net.URI;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class FeaturePathFeatureSupplier implements FeatureSupplier {
     private static final Logger log = LoggerFactory.getLogger(FeaturePathFeatureSupplier.class);
     private final FeatureLoader featureLoader;

@@ -15,26 +15,27 @@ import kotlin.reflect.jvm.internal.impl.incremental.components.LookupLocation;
 import kotlin.reflect.jvm.internal.impl.name.Name;
 import kotlin.reflect.jvm.internal.impl.resolve.scopes.DescriptorKindFilter;
 import kotlin.reflect.jvm.internal.impl.resolve.scopes.MemberScope;
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ErrorScope implements MemberScope {
     private final String debugMessage;
     private final ErrorScopeKind kind;
 
     @Override // kotlin.reflect.jvm.internal.impl.resolve.scopes.ResolutionScope
     /* JADX INFO: renamed from: recordLookup */
-    public void mo5745recordLookup(@NotNull Name name, @NotNull LookupLocation location) {
+    public void mo39recordLookup(@NotNull Name name, @NotNull LookupLocation lookupLocation) {
         Intrinsics.checkNotNullParameter(name, "name");
-        Intrinsics.checkNotNullParameter(location, "location");
+        Intrinsics.checkNotNullParameter(lookupLocation, "location");
     }
 
-    public ErrorScope(@NotNull ErrorScopeKind kind, @NotNull String... formatParams) {
-        Intrinsics.checkNotNullParameter(kind, "kind");
-        Intrinsics.checkNotNullParameter(formatParams, "formatParams");
-        this.kind = kind;
-        String debugMessage = kind.getDebugMessage();
-        Object[] objArrCopyOf = Arrays.copyOf(formatParams, formatParams.length);
+    public ErrorScope(@NotNull ErrorScopeKind errorScopeKind, @NotNull String... strArr) {
+        Intrinsics.checkNotNullParameter(errorScopeKind, "kind");
+        Intrinsics.checkNotNullParameter(strArr, "formatParams");
+        this.kind = errorScopeKind;
+        String debugMessage = errorScopeKind.getDebugMessage();
+        Object[] objArrCopyOf = Arrays.copyOf(strArr, strArr.length);
         String str = String.format(debugMessage, Arrays.copyOf(objArrCopyOf, objArrCopyOf.length));
         Intrinsics.checkNotNullExpressionValue(str, "format(...)");
         this.debugMessage = str;
@@ -48,9 +49,9 @@ public class ErrorScope implements MemberScope {
     @Override // kotlin.reflect.jvm.internal.impl.resolve.scopes.ResolutionScope
     @NotNull
     /* JADX INFO: renamed from: getContributedClassifier */
-    public ClassifierDescriptor mo5741getContributedClassifier(@NotNull Name name, @NotNull LookupLocation location) {
+    public ClassifierDescriptor mo34getContributedClassifier(@NotNull Name name, @NotNull LookupLocation lookupLocation) {
         Intrinsics.checkNotNullParameter(name, "name");
-        Intrinsics.checkNotNullParameter(location, "location");
+        Intrinsics.checkNotNullParameter(lookupLocation, "location");
         String str = String.format(ErrorEntity.ERROR_CLASS.getDebugText(), Arrays.copyOf(new Object[]{name}, 1));
         Intrinsics.checkNotNullExpressionValue(str, "format(...)");
         Name nameSpecial = Name.special(str);
@@ -60,25 +61,25 @@ public class ErrorScope implements MemberScope {
 
     @Override // kotlin.reflect.jvm.internal.impl.resolve.scopes.MemberScope
     @NotNull
-    public Set<PropertyDescriptor> getContributedVariables(@NotNull Name name, @NotNull LookupLocation location) {
+    public Set<PropertyDescriptor> getContributedVariables(@NotNull Name name, @NotNull LookupLocation lookupLocation) {
         Intrinsics.checkNotNullParameter(name, "name");
-        Intrinsics.checkNotNullParameter(location, "location");
+        Intrinsics.checkNotNullParameter(lookupLocation, "location");
         return ErrorUtils.INSTANCE.getErrorPropertyGroup();
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.resolve.scopes.MemberScope, kotlin.reflect.jvm.internal.impl.resolve.scopes.ResolutionScope
     @NotNull
-    public Set<SimpleFunctionDescriptor> getContributedFunctions(@NotNull Name name, @NotNull LookupLocation location) {
+    public Set<SimpleFunctionDescriptor> getContributedFunctions(@NotNull Name name, @NotNull LookupLocation lookupLocation) {
         Intrinsics.checkNotNullParameter(name, "name");
-        Intrinsics.checkNotNullParameter(location, "location");
+        Intrinsics.checkNotNullParameter(lookupLocation, "location");
         return SetsKt.setOf(new ErrorFunctionDescriptor(ErrorUtils.INSTANCE.getErrorClass()));
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.resolve.scopes.ResolutionScope
     @NotNull
-    public Collection<DeclarationDescriptor> getContributedDescriptors(@NotNull DescriptorKindFilter kindFilter, @NotNull Function1<? super Name, Boolean> nameFilter) {
-        Intrinsics.checkNotNullParameter(kindFilter, "kindFilter");
-        Intrinsics.checkNotNullParameter(nameFilter, "nameFilter");
+    public Collection<DeclarationDescriptor> getContributedDescriptors(@NotNull DescriptorKindFilter descriptorKindFilter, @NotNull Function1<? super Name, Boolean> function1) {
+        Intrinsics.checkNotNullParameter(descriptorKindFilter, "kindFilter");
+        Intrinsics.checkNotNullParameter(function1, "nameFilter");
         return CollectionsKt.emptyList();
     }
 
@@ -102,6 +103,6 @@ public class ErrorScope implements MemberScope {
 
     @NotNull
     public String toString() {
-        return "ErrorScope{" + this.debugMessage + '}';
+        return "ErrorScope{" + this.debugMessage + AbstractJsonLexerKt.END_OBJ;
     }
 }

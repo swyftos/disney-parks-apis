@@ -13,15 +13,14 @@ import androidx.media3.extractor.metadata.SimpleMetadataDecoder;
 import com.google.common.base.Ascii;
 import com.google.common.base.Charsets;
 import com.google.common.collect.ImmutableList;
-import com.reactnativecommunity.clipboard.ClipboardModule;
 import java.nio.ByteBuffer;
 import java.nio.charset.Charset;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Locale;
-import org.bouncycastle.asn1.cmc.BodyPartID;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class Id3Decoder extends SimpleMetadataDecoder {
     public static final int ID3_HEADER_LENGTH = 10;
@@ -79,7 +78,7 @@ public final class Id3Decoder extends SimpleMetadataDecoder {
         boolean z = false;
         if (!validateFrames(parsableByteArray, id3HeaderDecodeHeader.majorVersion, i2, false)) {
             if (id3HeaderDecodeHeader.majorVersion != 4 || !validateFrames(parsableByteArray, 4, i2, true)) {
-                Log.m230w("Id3Decoder", "Failed to validate ID3 tag with majorVersion=" + id3HeaderDecodeHeader.majorVersion);
+                Log.w("Id3Decoder", "Failed to validate ID3 tag with majorVersion=" + id3HeaderDecodeHeader.majorVersion);
                 return null;
             }
             z = true;
@@ -95,12 +94,12 @@ public final class Id3Decoder extends SimpleMetadataDecoder {
 
     private static Id3Header decodeHeader(ParsableByteArray parsableByteArray) {
         if (parsableByteArray.bytesLeft() < 10) {
-            Log.m230w("Id3Decoder", "Data too short to be an ID3 tag");
+            Log.w("Id3Decoder", "Data too short to be an ID3 tag");
             return null;
         }
         int unsignedInt24 = parsableByteArray.readUnsignedInt24();
         if (unsignedInt24 != 4801587) {
-            Log.m230w("Id3Decoder", "Unexpected first three bytes of ID3 tag header: 0x" + String.format("%06X", Integer.valueOf(unsignedInt24)));
+            Log.w("Id3Decoder", "Unexpected first three bytes of ID3 tag header: 0x" + String.format("%06X", Integer.valueOf(unsignedInt24)));
             return null;
         }
         int unsignedByte = parsableByteArray.readUnsignedByte();
@@ -109,7 +108,7 @@ public final class Id3Decoder extends SimpleMetadataDecoder {
         int synchSafeInt = parsableByteArray.readSynchSafeInt();
         if (unsignedByte == 2) {
             if ((unsignedByte2 & 64) != 0) {
-                Log.m230w("Id3Decoder", "Skipped ID3 tag with majorVersion=2 and undefined compression scheme");
+                Log.w("Id3Decoder", "Skipped ID3 tag with majorVersion=2 and undefined compression scheme");
                 return null;
             }
         } else if (unsignedByte == 3) {
@@ -120,7 +119,7 @@ public final class Id3Decoder extends SimpleMetadataDecoder {
             }
         } else {
             if (unsignedByte != 4) {
-                Log.m230w("Id3Decoder", "Skipped ID3 tag with unsupported majorVersion=" + unsignedByte);
+                Log.w("Id3Decoder", "Skipped ID3 tag with unsupported majorVersion=" + unsignedByte);
                 return null;
             }
             if ((unsignedByte2 & 64) != 0) {
@@ -244,7 +243,7 @@ public final class Id3Decoder extends SimpleMetadataDecoder {
         }
         int position = parsableByteArray.getPosition() + iRemoveUnsynchronization;
         if (position > parsableByteArray.limit()) {
-            Log.m230w("Id3Decoder", "Frame size exceeds remaining tag data");
+            Log.w("Id3Decoder", "Frame size exceeds remaining tag data");
             parsableByteArray.setPosition(parsableByteArray.limit());
             return null;
         }
@@ -280,7 +279,7 @@ public final class Id3Decoder extends SimpleMetadataDecoder {
             z6 = false;
         }
         if (z2 || z4) {
-            Log.m230w("Id3Decoder", "Skipping unsupported compressed or encrypted frame");
+            Log.w("Id3Decoder", "Skipping unsupported compressed or encrypted frame");
             parsableByteArray.setPosition(i3);
             return null;
         }
@@ -382,7 +381,7 @@ public final class Id3Decoder extends SimpleMetadataDecoder {
             throw th;
         }
         if (id3Frame == null) {
-            Log.m231w("Id3Decoder", "Failed to decode frame: id=" + getFrameId(i, unsignedByte, unsignedByte2, unsignedByte3, unsignedByte4) + ", frameSize=" + iRemoveUnsynchronization, e);
+            Log.w("Id3Decoder", "Failed to decode frame: id=" + getFrameId(i, unsignedByte, unsignedByte2, unsignedByte3, unsignedByte4) + ", frameSize=" + iRemoveUnsynchronization, e);
         }
         return id3Frame;
     }
@@ -396,7 +395,7 @@ public final class Id3Decoder extends SimpleMetadataDecoder {
         byte[] bArr = new byte[i2];
         parsableByteArray.readBytes(bArr, 0, i2);
         int iIndexOfTerminator = indexOfTerminator(bArr, 0, unsignedByte);
-        return new TextInformationFrame("TXXX", new String(bArr, 0, iIndexOfTerminator, getCharset(unsignedByte)), decodeTextInformationFrameValues(bArr, unsignedByte, iIndexOfTerminator + delimiterLength(unsignedByte)));
+        return new TextInformationFrame("TXXX", new String(bArr, 0, iIndexOfTerminator, getCharset(unsignedByte)), (List<String>) decodeTextInformationFrameValues(bArr, unsignedByte, iIndexOfTerminator + delimiterLength(unsignedByte)));
     }
 
     private static TextInformationFrame decodeTextInformationFrame(ParsableByteArray parsableByteArray, int i, String str) {
@@ -407,12 +406,12 @@ public final class Id3Decoder extends SimpleMetadataDecoder {
         int i2 = i - 1;
         byte[] bArr = new byte[i2];
         parsableByteArray.readBytes(bArr, 0, i2);
-        return new TextInformationFrame(str, (String) null, decodeTextInformationFrameValues(bArr, unsignedByte, 0));
+        return new TextInformationFrame(str, (String) null, (List<String>) decodeTextInformationFrameValues(bArr, unsignedByte, 0));
     }
 
     private static ImmutableList decodeTextInformationFrameValues(byte[] bArr, int i, int i2) {
         if (i2 >= bArr.length) {
-            return ImmutableList.m1517of("");
+            return ImmutableList.of("");
         }
         ImmutableList.Builder builder = ImmutableList.builder();
         int iIndexOfTerminator = indexOfTerminator(bArr, i2, i);
@@ -422,7 +421,7 @@ public final class Id3Decoder extends SimpleMetadataDecoder {
             iIndexOfTerminator = indexOfTerminator(bArr, i2, i);
         }
         ImmutableList immutableListBuild = builder.build();
-        return immutableListBuild.isEmpty() ? ImmutableList.m1517of("") : immutableListBuild;
+        return immutableListBuild.isEmpty() ? ImmutableList.of("") : immutableListBuild;
     }
 
     private static UrlLinkFrame decodeWxxxFrame(ParsableByteArray parsableByteArray, int i) {
@@ -478,8 +477,8 @@ public final class Id3Decoder extends SimpleMetadataDecoder {
         parsableByteArray.readBytes(bArr, 0, i3);
         if (i2 == 2) {
             str = "image/" + Ascii.toLowerCase(new String(bArr, 0, 3, Charsets.ISO_8859_1));
-            if (ClipboardModule.MIMETYPE_JPG.equals(str)) {
-                str = "image/jpeg";
+            if ("image/jpg".equals(str)) {
+                str = MimeTypes.IMAGE_JPEG;
             }
             iIndexOfZeroByte = 2;
         } else {
@@ -523,9 +522,9 @@ public final class Id3Decoder extends SimpleMetadataDecoder {
         int i4 = parsableByteArray.readInt();
         int i5 = parsableByteArray.readInt();
         long unsignedInt = parsableByteArray.readUnsignedInt();
-        long j = unsignedInt == BodyPartID.bodyIdMax ? -1L : unsignedInt;
+        long j = unsignedInt == 4294967295L ? -1L : unsignedInt;
         long unsignedInt2 = parsableByteArray.readUnsignedInt();
-        long j2 = unsignedInt2 == BodyPartID.bodyIdMax ? -1L : unsignedInt2;
+        long j2 = unsignedInt2 == 4294967295L ? -1L : unsignedInt2;
         ArrayList arrayList = new ArrayList();
         int i6 = position + i;
         while (parsableByteArray.getPosition() < i6) {

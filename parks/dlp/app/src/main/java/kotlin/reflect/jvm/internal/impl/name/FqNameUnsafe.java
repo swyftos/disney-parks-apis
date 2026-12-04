@@ -1,7 +1,5 @@
 package kotlin.reflect.jvm.internal.impl.name;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
 import java.util.Collections;
 import java.util.List;
 import java.util.regex.Pattern;
@@ -9,12 +7,11 @@ import kotlin.collections.ArraysKt;
 import kotlin.jvm.functions.Function1;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class FqNameUnsafe {
     private static final Name ROOT_NAME = Name.special("<root>");
     private static final Pattern SPLIT_BY_DOTS = Pattern.compile("\\.");
     private static final Function1 STRING_TO_NAME = new Function1() { // from class: kotlin.reflect.jvm.internal.impl.name.FqNameUnsafe.1
-        @Override // kotlin.jvm.functions.Function1
         public Name invoke(String str) {
             return Name.guessByFirstCharacter(str);
         }
@@ -94,7 +91,7 @@ public final class FqNameUnsafe {
                     objArr[0] = "segment";
                     break;
                 case 16:
-                    objArr[0] = ETCPaymentMethod.OTHER;
+                    objArr[0] = "other";
                     break;
                 case 17:
                     objArr[0] = "shortName";
@@ -288,7 +285,7 @@ public final class FqNameUnsafe {
         if (isRoot()) {
             strAsString = name.asString();
         } else {
-            strAsString = this.fqName + InstructionFileId.DOT + name.asString();
+            strAsString = this.fqName + "." + name.asString();
         }
         return new FqNameUnsafe(strAsString, this, name);
     }

@@ -1,7 +1,5 @@
 package org.bouncycastle.jcajce.provider.symmetric.util;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
-import com.google.android.gms.stats.CodePackage;
 import java.lang.reflect.Constructor;
 import java.nio.ByteBuffer;
 import java.security.AlgorithmParameters;
@@ -75,7 +73,7 @@ import org.bouncycastle.jcajce.spec.RepeatedSecretKeySpec;
 import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.Strings;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class BaseBlockCipher extends BaseWrapCipher implements PBE {
     private static final Class gcmSpecClass = ClassUtil.loadClass(BaseBlockCipher.class, "javax.crypto.spec.GCMParameterSpec");
     private AEADParameters aeadParams;
@@ -426,7 +424,7 @@ public class BaseBlockCipher extends BaseWrapCipher implements PBE {
     }
 
     private boolean isAEADModeName(String str) {
-        return "CCM".equals(str) || "EAX".equals(str) || CodePackage.GCM.equals(str) || "OCB".equals(str);
+        return "CCM".equals(str) || "EAX".equals(str) || "GCM".equals(str) || "OCB".equals(str);
     }
 
     @Override // org.bouncycastle.jcajce.provider.symmetric.util.BaseWrapCipher, javax.crypto.CipherSpi
@@ -524,7 +522,7 @@ public class BaseBlockCipher extends BaseWrapCipher implements PBE {
                     }
                 } else {
                     try {
-                        AlgorithmParameters algorithmParametersCreateParametersInstance3 = createParametersInstance(CodePackage.GCM);
+                        AlgorithmParameters algorithmParametersCreateParametersInstance3 = createParametersInstance("GCM");
                         this.engineParams = algorithmParametersCreateParametersInstance3;
                         algorithmParametersCreateParametersInstance3.init(new GCMParameters(this.aeadParams.getNonce(), this.aeadParams.getMacSize() / 8).getEncoded());
                     } catch (Exception e2) {
@@ -790,10 +788,10 @@ public class BaseBlockCipher extends BaseWrapCipher implements PBE {
                     }
                     if (this.baseEngine.getAlgorithmName().equals("RC5-32")) {
                         if (rC5ParameterSpec.getWordSize() != 32) {
-                            throw new InvalidAlgorithmParameterException("RC5 already set up for a word size of 32 not " + rC5ParameterSpec.getWordSize() + InstructionFileId.DOT);
+                            throw new InvalidAlgorithmParameterException("RC5 already set up for a word size of 32 not " + rC5ParameterSpec.getWordSize() + ".");
                         }
                     } else if (this.baseEngine.getAlgorithmName().equals("RC5-64") && rC5ParameterSpec.getWordSize() != 64) {
-                        throw new InvalidAlgorithmParameterException("RC5 already set up for a word size of 64 not " + rC5ParameterSpec.getWordSize() + InstructionFileId.DOT);
+                        throw new InvalidAlgorithmParameterException("RC5 already set up for a word size of 64 not " + rC5ParameterSpec.getWordSize() + ".");
                     }
                     if (rC5ParameterSpec.getIV() != null && this.ivLength != 0) {
                         parametersWithIV = new ParametersWithIV(rC5Parameters, rC5ParameterSpec.getIV());
@@ -980,7 +978,7 @@ public class BaseBlockCipher extends BaseWrapCipher implements PBE {
                     this.ivLength = this.baseEngine.getBlockSize();
                     aEADGenericBlockCipher = new AEADGenericBlockCipher(new EAXBlockCipher(this.baseEngine));
                 } else {
-                    if (!this.modeName.equals(CodePackage.GCM)) {
+                    if (!this.modeName.equals("GCM")) {
                         throw new NoSuchAlgorithmException("can't support mode " + str);
                     }
                     this.ivLength = this.baseEngine.getBlockSize();

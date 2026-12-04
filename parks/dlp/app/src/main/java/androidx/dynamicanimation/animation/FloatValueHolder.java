@@ -1,10 +1,8 @@
 package androidx.dynamicanimation.animation;
 
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class FloatValueHolder {
-    private float mValue = BitmapDescriptorFactory.HUE_RED;
+    private float mValue = 0.0f;
 
     public FloatValueHolder() {
     }

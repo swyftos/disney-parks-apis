@@ -1,6 +1,6 @@
 package com.amazonaws.metrics;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class ServiceMetricCollector {
     public static final ServiceMetricCollector NONE = new ServiceMetricCollector() { // from class: com.amazonaws.metrics.ServiceMetricCollector.1
         @Override // com.amazonaws.metrics.ServiceMetricCollector

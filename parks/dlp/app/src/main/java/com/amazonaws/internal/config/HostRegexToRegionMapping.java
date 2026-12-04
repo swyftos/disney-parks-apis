@@ -3,7 +3,7 @@ package com.amazonaws.internal.config;
 import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class HostRegexToRegionMapping {
     private final String hostNameRegex;
     private final String regionName;

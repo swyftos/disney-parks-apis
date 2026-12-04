@@ -1,9 +1,8 @@
 package com.google.common.base;
 
-import androidx.collection.ScatterMapKt;
 import java.util.BitSet;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class SmallCharMatcher extends CharMatcher.NamedFastMatcher {
     private final boolean containsZero;
     private final long filter;
@@ -17,7 +16,7 @@ final class SmallCharMatcher extends CharMatcher.NamedFastMatcher {
     }
 
     static int smear(int i) {
-        return Integer.rotateLeft(i * ScatterMapKt.MurmurHashC1, 15) * 461845907;
+        return Integer.rotateLeft(i * (-862048943), 15) * 461845907;
     }
 
     private boolean checkFilter(int i) {

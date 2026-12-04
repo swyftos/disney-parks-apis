@@ -2,15 +2,15 @@ package com.facebook.react.packagerconnection;
 
 import android.net.Uri;
 import androidx.annotation.Nullable;
+import com.disney.id.android.localdata.EncryptedSharedPreferences;
 import com.facebook.common.logging.FLog;
+import com.facebook.react.devsupport.StackTraceHelper;
 import com.facebook.react.modules.systeminfo.AndroidInfoHelpers;
-import com.google.firebase.messaging.Constants;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
 import java.util.Map;
 import okio.ByteString;
 import org.json.JSONObject;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class JSPackagerClient implements ReconnectingWebSocket.MessageCallback {
     private static final int PROTOCOL_VERSION = 2;
     private static final String TAG = "JSPackagerClient";
@@ -28,12 +28,12 @@ public final class JSPackagerClient implements ReconnectingWebSocket.MessageCall
         public void respond(Object obj) {
             try {
                 JSONObject jSONObject = new JSONObject();
-                jSONObject.put("version", 2);
+                jSONObject.put(EncryptedSharedPreferences.STORAGE_VERSION_KEY, 2);
                 jSONObject.put("id", this.mId);
                 jSONObject.put("result", obj);
                 JSPackagerClient.this.mWebSocket.sendMessage(jSONObject.toString());
             } catch (Exception e) {
-                FLog.m1292e(JSPackagerClient.TAG, "Responding failed", e);
+                FLog.e(JSPackagerClient.TAG, "Responding failed", e);
             }
         }
 
@@ -41,12 +41,12 @@ public final class JSPackagerClient implements ReconnectingWebSocket.MessageCall
         public void error(Object obj) {
             try {
                 JSONObject jSONObject = new JSONObject();
-                jSONObject.put("version", 2);
+                jSONObject.put(EncryptedSharedPreferences.STORAGE_VERSION_KEY, 2);
                 jSONObject.put("id", this.mId);
-                jSONObject.put(Constants.IPC_BUNDLE_KEY_SEND_ERROR, obj);
+                jSONObject.put("error", obj);
                 JSPackagerClient.this.mWebSocket.sendMessage(jSONObject.toString());
             } catch (Exception e) {
-                FLog.m1292e(JSPackagerClient.TAG, "Responding with error failed", e);
+                FLog.e(JSPackagerClient.TAG, "Responding with error failed", e);
             }
         }
     }
@@ -57,7 +57,7 @@ public final class JSPackagerClient implements ReconnectingWebSocket.MessageCall
 
     public JSPackagerClient(String str, PackagerConnectionSettings packagerConnectionSettings, Map<String, RequestHandler> map, @Nullable ReconnectingWebSocket.ConnectionCallback connectionCallback) {
         Uri.Builder builder = new Uri.Builder();
-        builder.scheme("ws").encodedAuthority(packagerConnectionSettings.getDebugServerHost()).appendPath("message").appendQueryParameter("device", AndroidInfoHelpers.getFriendlyDeviceName()).appendQueryParameter(TCEventPropertiesNames.TCA_APP, packagerConnectionSettings.getPackageName()).appendQueryParameter("clientid", str);
+        builder.scheme("ws").encodedAuthority(packagerConnectionSettings.getDebugServerHost()).appendPath(StackTraceHelper.MESSAGE_KEY).appendQueryParameter("device", AndroidInfoHelpers.getFriendlyDeviceName()).appendQueryParameter("app", packagerConnectionSettings.getPackageName()).appendQueryParameter("clientid", str);
         this.mWebSocket = new ReconnectingWebSocket(builder.build().toString(), this, connectionCallback);
         this.mRequestHandlers = map;
     }
@@ -74,12 +74,12 @@ public final class JSPackagerClient implements ReconnectingWebSocket.MessageCall
     public void onMessage(String str) {
         try {
             JSONObject jSONObject = new JSONObject(str);
-            int iOptInt = jSONObject.optInt("version");
-            String strOptString = jSONObject.optString(TCEventPropertiesNames.TCE_METHOD);
+            int iOptInt = jSONObject.optInt(EncryptedSharedPreferences.STORAGE_VERSION_KEY);
+            String strOptString = jSONObject.optString("method");
             Object objOpt = jSONObject.opt("id");
             Object objOpt2 = jSONObject.opt("params");
             if (iOptInt != 2) {
-                FLog.m1291e(TAG, "Message with incompatible or missing version of protocol received: " + iOptInt);
+                FLog.e(TAG, "Message with incompatible or missing version of protocol received: " + iOptInt);
                 return;
             }
             if (strOptString == null) {
@@ -97,19 +97,19 @@ public final class JSPackagerClient implements ReconnectingWebSocket.MessageCall
                 requestHandler.onRequest(objOpt2, new ResponderImpl(objOpt));
             }
         } catch (Exception e) {
-            FLog.m1292e(TAG, "Handling the message failed", e);
+            FLog.e(TAG, "Handling the message failed", e);
         }
     }
 
     @Override // com.facebook.react.packagerconnection.ReconnectingWebSocket.MessageCallback
     public void onMessage(ByteString byteString) {
-        FLog.m1331w(TAG, "Websocket received message with payload of unexpected type binary");
+        FLog.w(TAG, "Websocket received message with payload of unexpected type binary");
     }
 
     private void abortOnMessage(Object obj, String str) {
         if (obj != null) {
             new ResponderImpl(obj).error(str);
         }
-        FLog.m1291e(TAG, "Handling the message failed with reason: " + str);
+        FLog.e(TAG, "Handling the message failed with reason: " + str);
     }
 }

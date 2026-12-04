@@ -14,13 +14,11 @@ import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.Callable;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class Schedulers {
     static final Scheduler SINGLE = RxJavaPlugins.initSingleScheduler(new SingleTask());
     static final Scheduler COMPUTATION = RxJavaPlugins.initComputationScheduler(new ComputationTask());
-
-    /* JADX INFO: renamed from: IO */
-    static final Scheduler f3917IO = RxJavaPlugins.initIoScheduler(new IOTask());
+    static final Scheduler IO = RxJavaPlugins.initIoScheduler(new IOTask());
     static final Scheduler TRAMPOLINE = TrampolineScheduler.instance();
     static final Scheduler NEW_THREAD = RxJavaPlugins.initNewThreadScheduler(new NewThreadTask());
 
@@ -46,9 +44,8 @@ public final class Schedulers {
     }
 
     @NonNull
-    /* JADX INFO: renamed from: io */
-    public static Scheduler m1832io() {
-        return RxJavaPlugins.onIoScheduler(f3917IO);
+    public static Scheduler io() {
+        return RxJavaPlugins.onIoScheduler(IO);
     }
 
     @NonNull
@@ -79,7 +76,7 @@ public final class Schedulers {
 
     public static void shutdown() {
         computation().shutdown();
-        m1832io().shutdown();
+        io().shutdown();
         newThread().shutdown();
         single().shutdown();
         trampoline().shutdown();
@@ -88,7 +85,7 @@ public final class Schedulers {
 
     public static void start() {
         computation().start();
-        m1832io().start();
+        io().start();
         newThread().start();
         single().start();
         trampoline().start();

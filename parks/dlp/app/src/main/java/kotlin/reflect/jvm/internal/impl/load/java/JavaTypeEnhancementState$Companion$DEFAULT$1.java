@@ -7,7 +7,7 @@ import kotlin.jvm.internal.Reflection;
 import kotlin.reflect.KDeclarationContainer;
 import kotlin.reflect.jvm.internal.impl.name.FqName;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 /* synthetic */ class JavaTypeEnhancementState$Companion$DEFAULT$1 extends FunctionReference implements Function1 {
     public static final JavaTypeEnhancementState$Companion$DEFAULT$1 INSTANCE = new JavaTypeEnhancementState$Companion$DEFAULT$1();
 
@@ -15,24 +15,20 @@ import kotlin.reflect.jvm.internal.impl.name.FqName;
         super(1);
     }
 
-    @Override // kotlin.jvm.internal.CallableReference, kotlin.reflect.KCallable
     public final String getName() {
         return "getDefaultReportLevelForAnnotation";
     }
 
-    @Override // kotlin.jvm.internal.CallableReference
     public final KDeclarationContainer getOwner() {
         return Reflection.getOrCreateKotlinPackage(JavaNullabilityAnnotationSettingsKt.class, "compiler.common.jvm");
     }
 
-    @Override // kotlin.jvm.internal.CallableReference
     public final String getSignature() {
         return "getDefaultReportLevelForAnnotation(Lorg/jetbrains/kotlin/name/FqName;)Lorg/jetbrains/kotlin/load/java/ReportLevel;";
     }
 
-    @Override // kotlin.jvm.functions.Function1
-    public final ReportLevel invoke(FqName p0) {
-        Intrinsics.checkNotNullParameter(p0, "p0");
-        return JavaNullabilityAnnotationSettingsKt.getDefaultReportLevelForAnnotation(p0);
+    public final ReportLevel invoke(FqName fqName) {
+        Intrinsics.checkNotNullParameter(fqName, "p0");
+        return JavaNullabilityAnnotationSettingsKt.getDefaultReportLevelForAnnotation(fqName);
     }
 }

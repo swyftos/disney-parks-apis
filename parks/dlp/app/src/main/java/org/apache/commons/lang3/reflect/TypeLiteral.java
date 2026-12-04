@@ -5,17 +5,15 @@ import java.lang.reflect.TypeVariable;
 import java.util.Map;
 import org.apache.commons.lang3.Validate;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class TypeLiteral<T> implements Typed<T> {
-
-    /* JADX INFO: renamed from: T */
-    private static final TypeVariable f3990T = TypeLiteral.class.getTypeParameters()[0];
+    private static final TypeVariable T = TypeLiteral.class.getTypeParameters()[0];
     private final String toString;
     public final Type value;
 
     protected TypeLiteral() {
         Map<TypeVariable<?>, Type> typeArguments = TypeUtils.getTypeArguments(getClass(), TypeLiteral.class);
-        TypeVariable typeVariable = f3990T;
+        TypeVariable typeVariable = T;
         Type type = (Type) Validate.notNull(typeArguments.get(typeVariable), "%s does not assign type parameter %s", getClass(), TypeUtils.toLongString(typeVariable));
         this.value = type;
         this.toString = String.format("%s<%s>", TypeLiteral.class.getSimpleName(), TypeUtils.toString(type));

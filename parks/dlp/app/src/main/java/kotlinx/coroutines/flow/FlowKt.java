@@ -7,6 +7,7 @@ import java.util.Set;
 import kotlin.BuilderInference;
 import kotlin.Deprecated;
 import kotlin.DeprecationLevel;
+import kotlin.KotlinNothingValueException;
 import kotlin.Metadata;
 import kotlin.OverloadResolutionByLambdaReturnType;
 import kotlin.PublishedApi;
@@ -39,8 +40,8 @@ import kotlinx.coroutines.channels.ReceiveChannel;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
-@Metadata(m1835d1 = {"kotlinx/coroutines/flow/FlowKt__BuildersKt", "kotlinx/coroutines/flow/FlowKt__ChannelsKt", "kotlinx/coroutines/flow/FlowKt__CollectKt", "kotlinx/coroutines/flow/FlowKt__CollectionKt", "kotlinx/coroutines/flow/FlowKt__ContextKt", "kotlinx/coroutines/flow/FlowKt__CountKt", "kotlinx/coroutines/flow/FlowKt__DelayKt", "kotlinx/coroutines/flow/FlowKt__DistinctKt", "kotlinx/coroutines/flow/FlowKt__EmittersKt", "kotlinx/coroutines/flow/FlowKt__ErrorsKt", "kotlinx/coroutines/flow/FlowKt__LimitKt", "kotlinx/coroutines/flow/FlowKt__MergeKt", "kotlinx/coroutines/flow/FlowKt__MigrationKt", "kotlinx/coroutines/flow/FlowKt__ReduceKt", "kotlinx/coroutines/flow/FlowKt__ShareKt", "kotlinx/coroutines/flow/FlowKt__TransformKt", "kotlinx/coroutines/flow/FlowKt__ZipKt"}, m1837k = 4, m1838mv = {2, 0, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
+@Metadata(d1 = {"kotlinx/coroutines/flow/FlowKt__BuildersKt", "kotlinx/coroutines/flow/FlowKt__ChannelsKt", "kotlinx/coroutines/flow/FlowKt__CollectKt", "kotlinx/coroutines/flow/FlowKt__CollectionKt", "kotlinx/coroutines/flow/FlowKt__ContextKt", "kotlinx/coroutines/flow/FlowKt__CountKt", "kotlinx/coroutines/flow/FlowKt__DelayKt", "kotlinx/coroutines/flow/FlowKt__DistinctKt", "kotlinx/coroutines/flow/FlowKt__EmittersKt", "kotlinx/coroutines/flow/FlowKt__ErrorsKt", "kotlinx/coroutines/flow/FlowKt__LimitKt", "kotlinx/coroutines/flow/FlowKt__MergeKt", "kotlinx/coroutines/flow/FlowKt__MigrationKt", "kotlinx/coroutines/flow/FlowKt__ReduceKt", "kotlinx/coroutines/flow/FlowKt__ShareKt", "kotlinx/coroutines/flow/FlowKt__TransformKt", "kotlinx/coroutines/flow/FlowKt__ZipKt"}, k = 4, mv = {2, 0, 0}, xi = 48)
 public final class FlowKt {
 
     @NotNull
@@ -129,8 +130,8 @@ public final class FlowKt {
 
     @NotNull
     /* JADX INFO: renamed from: catch, reason: not valid java name */
-    public static final <T> Flow<T> m5961catch(@NotNull Flow<? extends T> flow, @NotNull Function3<? super FlowCollector<? super T>, ? super Throwable, ? super Continuation<? super Unit>, ? extends Object> function3) {
-        return FlowKt__ErrorsKt.m5974catch(flow, function3);
+    public static final <T> Flow<T> m270catch(@NotNull Flow<? extends T> flow, @NotNull Function3<? super FlowCollector<? super T>, ? super Throwable, ? super Continuation<? super Unit>, ? extends Object> function3) {
+        return FlowKt__ErrorsKt.m283catch(flow, function3);
     }
 
     @Nullable
@@ -293,8 +294,8 @@ public final class FlowKt {
     @FlowPreview
     @NotNull
     /* JADX INFO: renamed from: debounce-HG0u8IE, reason: not valid java name */
-    public static final <T> Flow<T> m5962debounceHG0u8IE(@NotNull Flow<? extends T> flow, long j) {
-        return FlowKt__DelayKt.m5966debounceHG0u8IE(flow, j);
+    public static final <T> Flow<T> m271debounceHG0u8IE(@NotNull Flow<? extends T> flow, long j) {
+        return FlowKt__DelayKt.m275debounceHG0u8IE(flow, j);
     }
 
     @FlowPreview
@@ -485,8 +486,9 @@ public final class FlowKt {
         return FlowKt__ReduceKt.fold(flow, r, function3, continuation);
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.KotlinNothingValueException */
     @Deprecated(level = DeprecationLevel.ERROR, message = "Flow analogue of 'forEach' is 'collect'", replaceWith = @ReplaceWith(expression = "collect(action)", imports = {}))
-    public static final <T> void forEach(@NotNull Flow<? extends T> flow, @NotNull Function2<? super T, ? super Continuation<? super Unit>, ? extends Object> function2) {
+    public static final <T> void forEach(@NotNull Flow<? extends T> flow, @NotNull Function2<? super T, ? super Continuation<? super Unit>, ? extends Object> function2) throws KotlinNothingValueException {
         FlowKt__MigrationKt.forEach(flow, function2);
     }
 
@@ -675,8 +677,8 @@ public final class FlowKt {
     @FlowPreview
     @NotNull
     /* JADX INFO: renamed from: sample-HG0u8IE, reason: not valid java name */
-    public static final <T> Flow<T> m5963sampleHG0u8IE(@NotNull Flow<? extends T> flow, long j) {
-        return FlowKt__DelayKt.m5967sampleHG0u8IE(flow, j);
+    public static final <T> Flow<T> m272sampleHG0u8IE(@NotNull Flow<? extends T> flow, long j) {
+        return FlowKt__DelayKt.m276sampleHG0u8IE(flow, j);
     }
 
     @NotNull
@@ -739,18 +741,21 @@ public final class FlowKt {
         return FlowKt__ShareKt.stateIn(flow, coroutineScope, sharingStarted, t);
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.KotlinNothingValueException */
     @Deprecated(level = DeprecationLevel.ERROR, message = "Use 'launchIn' with 'onEach', 'onCompletion' and 'catch' instead")
-    public static final <T> void subscribe(@NotNull Flow<? extends T> flow) {
+    public static final <T> void subscribe(@NotNull Flow<? extends T> flow) throws KotlinNothingValueException {
         FlowKt__MigrationKt.subscribe(flow);
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.KotlinNothingValueException */
     @Deprecated(level = DeprecationLevel.ERROR, message = "Use 'launchIn' with 'onEach', 'onCompletion' and 'catch' instead")
-    public static final <T> void subscribe(@NotNull Flow<? extends T> flow, @NotNull Function2<? super T, ? super Continuation<? super Unit>, ? extends Object> function2) {
+    public static final <T> void subscribe(@NotNull Flow<? extends T> flow, @NotNull Function2<? super T, ? super Continuation<? super Unit>, ? extends Object> function2) throws KotlinNothingValueException {
         FlowKt__MigrationKt.subscribe(flow, function2);
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.KotlinNothingValueException */
     @Deprecated(level = DeprecationLevel.ERROR, message = "Use 'launchIn' with 'onEach', 'onCompletion' and 'catch' instead")
-    public static final <T> void subscribe(@NotNull Flow<? extends T> flow, @NotNull Function2<? super T, ? super Continuation<? super Unit>, ? extends Object> function2, @NotNull Function2<? super Throwable, ? super Continuation<? super Unit>, ? extends Object> function3) {
+    public static final <T> void subscribe(@NotNull Flow<? extends T> flow, @NotNull Function2<? super T, ? super Continuation<? super Unit>, ? extends Object> function2, @NotNull Function2<? super Throwable, ? super Continuation<? super Unit>, ? extends Object> function3) throws KotlinNothingValueException {
         FlowKt__MigrationKt.subscribe(flow, function2, function3);
     }
 
@@ -779,8 +784,8 @@ public final class FlowKt {
     @FlowPreview
     @NotNull
     /* JADX INFO: renamed from: timeout-HG0u8IE, reason: not valid java name */
-    public static final <T> Flow<T> m5964timeoutHG0u8IE(@NotNull Flow<? extends T> flow, long j) {
-        return FlowKt__DelayKt.m5968timeoutHG0u8IE(flow, j);
+    public static final <T> Flow<T> m273timeoutHG0u8IE(@NotNull Flow<? extends T> flow, long j) {
+        return FlowKt__DelayKt.m277timeoutHG0u8IE(flow, j);
     }
 
     @Nullable

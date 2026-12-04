@@ -5,7 +5,7 @@ import com.urbanairship.android.layout.util.ResourceUtils;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.Lambda;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class ImageButtonView$1$1 extends Lambda implements Function1 {
     final /* synthetic */ Context $context;
 
@@ -19,7 +19,6 @@ final class ImageButtonView$1$1 extends Lambda implements Function1 {
         return Float.valueOf(ResourceUtils.dpToPx(this.$context, i));
     }
 
-    @Override // kotlin.jvm.functions.Function1
     public /* bridge */ /* synthetic */ Object invoke(Object obj) {
         return invoke(((Number) obj).intValue());
     }

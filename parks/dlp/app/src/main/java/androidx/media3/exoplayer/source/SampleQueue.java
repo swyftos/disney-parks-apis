@@ -3,6 +3,7 @@ package androidx.media3.exoplayer.source;
 import android.os.Looper;
 import androidx.annotation.CallSuper;
 import androidx.annotation.Nullable;
+import androidx.media3.common.C;
 import androidx.media3.common.DataReader;
 import androidx.media3.common.DrmInitData;
 import androidx.media3.common.Format;
@@ -23,7 +24,7 @@ import androidx.media3.exoplayer.upstream.Allocator;
 import androidx.media3.extractor.TrackOutput;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public class SampleQueue implements TrackOutput {
     private int absoluteFirstIndex;
@@ -380,7 +381,7 @@ public class SampleQueue implements TrackOutput {
             }
             if (i5 == 0) {
                 if (!this.loggedUnexpectedNonSyncSample) {
-                    Log.m230w("SampleQueue", "Overriding unexpected non-sync sample for format: " + this.upstreamFormat);
+                    Log.w("SampleQueue", "Overriding unexpected non-sync sample for format: " + this.upstreamFormat);
                     this.loggedUnexpectedNonSyncSample = true;
                 }
                 i4 = i | 1;
@@ -437,7 +438,7 @@ public class SampleQueue implements TrackOutput {
                 }
                 decoderInputBuffer.setFlags(this.flags[relativeIndex]);
                 if (this.readPosition == this.length - 1 && (z2 || this.isLastSampleQueued)) {
-                    decoderInputBuffer.addFlag(536870912);
+                    decoderInputBuffer.addFlag(C.BUFFER_FLAG_LAST_SAMPLE);
                 }
                 decoderInputBuffer.timeUs = this.timesUs[relativeIndex];
                 sampleExtrasHolder.size = this.sizes[relativeIndex];

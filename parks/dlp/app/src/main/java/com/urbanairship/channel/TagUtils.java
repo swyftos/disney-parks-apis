@@ -8,7 +8,7 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 abstract class TagUtils {
     static Set normalizeTags(Set set) {
         HashSet hashSet = new HashSet();
@@ -16,11 +16,11 @@ abstract class TagUtils {
         while (it.hasNext()) {
             String str = (String) it.next();
             if (str == null) {
-                UALog.m1741d("Null tag was removed from set.", new Object[0]);
+                UALog.d("Null tag was removed from set.", new Object[0]);
             } else {
                 String strTrim = str.trim();
                 if (strTrim.length() <= 0 || strTrim.length() > 127) {
-                    UALog.m1744e("Tag with zero or greater than max length was removed from set: %s", strTrim);
+                    UALog.e("Tag with zero or greater than max length was removed from set: %s", new Object[]{strTrim});
                 } else {
                     hashSet.add(strTrim);
                 }

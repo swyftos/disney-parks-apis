@@ -5,9 +5,8 @@ import android.os.Handler;
 import android.view.GestureDetector;
 import android.view.MotionEvent;
 import android.view.ViewConfiguration;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ScaleGestureDetector {
     private int mAnchoredScaleMode;
     private float mAnchoredScaleStartX;
@@ -90,16 +89,16 @@ public class ScaleGestureDetector {
         boolean z = (motionEvent.getButtonState() & 32) != 0;
         boolean z2 = this.mAnchoredScaleMode == 2 && !z;
         boolean z3 = actionMasked == 1 || actionMasked == 3 || z2;
-        float fAbs = BitmapDescriptorFactory.HUE_RED;
+        float fAbs = 0.0f;
         if (actionMasked == 0 || z3) {
             if (this.mInProgress) {
                 this.mListener.onScaleEnd(this);
                 this.mInProgress = false;
-                this.mInitialSpan = BitmapDescriptorFactory.HUE_RED;
+                this.mInitialSpan = 0.0f;
                 this.mAnchoredScaleMode = 0;
             } else if (inAnchoredScaleMode() && z3) {
                 this.mInProgress = false;
-                this.mInitialSpan = BitmapDescriptorFactory.HUE_RED;
+                this.mInitialSpan = 0.0f;
                 this.mAnchoredScaleMode = 0;
             }
             if (z3) {
@@ -110,7 +109,7 @@ public class ScaleGestureDetector {
             this.mAnchoredScaleStartX = motionEvent.getX();
             this.mAnchoredScaleStartY = motionEvent.getY();
             this.mAnchoredScaleMode = 2;
-            this.mInitialSpan = BitmapDescriptorFactory.HUE_RED;
+            this.mInitialSpan = 0.0f;
         }
         boolean z4 = actionMasked == 0 || actionMasked == 6 || actionMasked == 5 || z2;
         boolean z5 = actionMasked == 6;
@@ -269,7 +268,7 @@ public class ScaleGestureDetector {
             return z2 ? 1.0f + fAbs : 1.0f - fAbs;
         }
         float f = this.mPrevSpan;
-        if (f > BitmapDescriptorFactory.HUE_RED) {
+        if (f > 0.0f) {
             return this.mCurrSpan / f;
         }
         return 1.0f;

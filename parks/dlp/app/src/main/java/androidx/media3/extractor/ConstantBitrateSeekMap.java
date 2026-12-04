@@ -1,9 +1,9 @@
 package androidx.media3.extractor;
 
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.util.UnstableApi;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public class ConstantBitrateSeekMap implements SeekMap {
     private final boolean allowSeeksIfLengthUnknown;
@@ -26,7 +26,7 @@ public class ConstantBitrateSeekMap implements SeekMap {
         this.allowSeeksIfLengthUnknown = z;
         if (j == -1) {
             this.dataSize = -1L;
-            this.durationUs = C0740C.TIME_UNSET;
+            this.durationUs = C.TIME_UNSET;
         } else {
             this.dataSize = j - j2;
             this.durationUs = getTimeUsAtPosition(j, j2, i);

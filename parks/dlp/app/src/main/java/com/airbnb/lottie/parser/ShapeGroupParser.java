@@ -7,9 +7,9 @@ import com.airbnb.lottie.parser.moshi.JsonReader;
 import java.io.IOException;
 import java.util.ArrayList;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 abstract class ShapeGroupParser {
-    private static final JsonReader.Options NAMES = JsonReader.Options.m434of("nm", "hd", "it");
+    private static final JsonReader.Options NAMES = JsonReader.Options.of("nm", "hd", "it");
 
     static ShapeGroup parse(JsonReader jsonReader, LottieComposition lottieComposition) throws IOException {
         ArrayList arrayList = new ArrayList();

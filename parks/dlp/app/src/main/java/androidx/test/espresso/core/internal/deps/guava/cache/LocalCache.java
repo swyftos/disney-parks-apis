@@ -14,7 +14,7 @@ import androidx.test.espresso.core.internal.deps.guava.util.concurrent.Listenabl
 import androidx.test.espresso.core.internal.deps.guava.util.concurrent.MoreExecutors;
 import androidx.test.espresso.core.internal.deps.guava.util.concurrent.SettableFuture;
 import androidx.test.espresso.core.internal.deps.guava.util.concurrent.Uninterruptibles;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
+import com.amazonaws.services.s3.model.InstructionFileId;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.Serializable;
@@ -41,7 +41,7 @@ import java.util.concurrent.locks.ReentrantLock;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap<K, V> {
     final int concurrencyLevel;
     final CacheLoader defaultLoader;
@@ -104,7 +104,7 @@ class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap<K, V> 
     static final Queue DISCARDING_QUEUE = new AbstractQueue<Object>() { // from class: androidx.test.espresso.core.internal.deps.guava.cache.LocalCache.2
         @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
         public Iterator iterator() {
-            return ImmutableSet.m393of().iterator();
+            return ImmutableSet.of().iterator();
         }
 
         @Override // java.util.Queue
@@ -391,7 +391,7 @@ class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap<K, V> 
     	at jadx.core.utils.InsnRemover.removeSsaVar(InsnRemover.java:164)
     	at jadx.core.utils.InsnRemover.unbindResult(InsnRemover.java:129)
     	at jadx.core.utils.InsnRemover.lambda$unbindInsns$1(InsnRemover.java:101)
-    	at java.base/java.util.ArrayList.forEach(Unknown Source)
+    	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
     	at jadx.core.utils.InsnRemover.unbindInsns(InsnRemover.java:100)
     	at jadx.core.utils.InsnRemover.removeAllAndUnbind(InsnRemover.java:257)
     	at jadx.core.dex.visitors.EnumVisitor.convertToEnum(EnumVisitor.java:187)
@@ -585,8 +585,9 @@ class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap<K, V> 
             super(str, i);
         }
 
+        /* JADX WARN: Multi-variable type inference failed */
         static EntryFactory getFactory(Strength strength, boolean z, boolean z2) {
-            return factories[(((strength == Strength.WEAK ? 4 : 0) | (z ? 1 : 0)) == true ? 1 : 0) | (z2 ? 2 : 0)];
+            return factories[((strength == Strength.WEAK ? (char) 4 : (char) 0) | (z ? 1 : 0) ? 1 : 0) | (z2 ? 2 : 0)];
         }
 
         public static EntryFactory[] values() {

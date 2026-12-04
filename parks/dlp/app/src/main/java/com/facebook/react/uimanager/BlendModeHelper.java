@@ -5,8 +5,8 @@ import android.graphics.BlendMode;
 import android.view.View;
 import android.view.ViewGroup;
 import androidx.core.view.ViewGroupKt;
-import com.facebook.react.C3142R;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
+import com.facebook.react.R;
+import com.facebook.react.uimanager.drawable.InsetBoxShadowDrawableKt;
 import java.util.Iterator;
 import kotlin.Metadata;
 import kotlin.jvm.JvmStatic;
@@ -15,9 +15,9 @@ import kotlin.jvm.internal.SourceDebugExtension;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
-@Metadata(m1835d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\bÁ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0014\u0010\u0004\u001a\u0004\u0018\u00010\u00052\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007H\u0007J\u0010\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000bH\u0007¨\u0006\f"}, m1836d2 = {"Lcom/facebook/react/uimanager/BlendModeHelper;", "", "<init>", "()V", "parseMixBlendMode", "Landroid/graphics/BlendMode;", ViewProps.MIX_BLEND_MODE, "", "needsIsolatedLayer", "", "view", "Landroid/view/ViewGroup;", "ReactAndroid_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
-@TargetApi(29)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
+@Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\bÁ\u0002\u0018\u00002\u00020\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0014\u0010\u0004\u001a\u0004\u0018\u00010\u00052\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007H\u0007J\u0010\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\u000bH\u0007¨\u0006\f"}, d2 = {"Lcom/facebook/react/uimanager/BlendModeHelper;", "", "<init>", "()V", "parseMixBlendMode", "Landroid/graphics/BlendMode;", ViewProps.MIX_BLEND_MODE, "", "needsIsolatedLayer", "", "view", "Landroid/view/ViewGroup;", "ReactAndroid_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
+@TargetApi(InsetBoxShadowDrawableKt.MIN_INSET_BOX_SHADOW_SDK_VERSION)
 @SourceDebugExtension({"SMAP\nBlendModeHelper.kt\nKotlin\n*S Kotlin\n*F\n+ 1 BlendModeHelper.kt\ncom/facebook/react/uimanager/BlendModeHelper\n+ 2 _Sequences.kt\nkotlin/sequences/SequencesKt___SequencesKt\n*L\n1#1,52:1\n1251#2,2:53\n*S KotlinDebug\n*F\n+ 1 BlendModeHelper.kt\ncom/facebook/react/uimanager/BlendModeHelper\n*L\n50#1:53,2\n*E\n"})
 public final class BlendModeHelper {
 
@@ -66,7 +66,7 @@ public final class BlendModeHelper {
                 }
                 break;
             case -907689876:
-                if (mixBlendMode.equals(TCEventPropertiesNames.TCD_SCREEN)) {
+                if (mixBlendMode.equals("screen")) {
                     return BlendMode.SCREEN;
                 }
                 break;
@@ -86,7 +86,7 @@ public final class BlendModeHelper {
                 }
                 break;
             case 94842723:
-                if (mixBlendMode.equals("color")) {
+                if (mixBlendMode.equals(ViewProps.COLOR)) {
                     return BlendMode.COLOR;
                 }
                 break;
@@ -122,9 +122,9 @@ public final class BlendModeHelper {
     @JvmStatic
     public static final boolean needsIsolatedLayer(@NotNull ViewGroup view) {
         Intrinsics.checkNotNullParameter(view, "view");
-        Iterator<View> it = ViewGroupKt.getChildren(view).iterator();
+        Iterator it = ViewGroupKt.getChildren(view).iterator();
         while (it.hasNext()) {
-            if (it.next().getTag(C3142R.id.mix_blend_mode) != null) {
+            if (((View) it.next()).getTag(R.id.mix_blend_mode) != null) {
                 return true;
             }
         }

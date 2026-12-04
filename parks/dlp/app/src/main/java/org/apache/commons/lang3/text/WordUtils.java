@@ -5,7 +5,7 @@ import java.util.regex.Pattern;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @Deprecated
 public class WordUtils {
     public static String capitalize(String str) {
@@ -138,7 +138,7 @@ public class WordUtils {
     }
 
     public static String wrap(String str, int i, String str2, boolean z) {
-        return wrap(str, i, str2, z, " ");
+        return wrap(str, i, str2, z, StringUtils.SPACE);
     }
 
     public static String wrap(String str, int i, String str2, boolean z, String str3) {
@@ -153,7 +153,7 @@ public class WordUtils {
             i = 1;
         }
         if (StringUtils.isBlank(str3)) {
-            str3 = " ";
+            str3 = StringUtils.SPACE;
         }
         Pattern patternCompile = Pattern.compile(str3);
         int length = str.length();

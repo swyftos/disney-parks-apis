@@ -6,9 +6,8 @@ import android.content.Intent;
 import cl.json.ShareFile;
 import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.bridge.ReadableMap;
-import com.facebook.react.modules.appstate.AppStateModule;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class FacebookStoriesShare extends SingleShareIntent {
     @Override // cl.json.social.ShareIntent
     protected String getDefaultWebLink() {
@@ -72,7 +71,7 @@ public class FacebookStoriesShare extends SingleShareIntent {
                 } else {
                     string = readableMap.getString("backgroundVideo");
                 }
-                ShareFile shareFile = new ShareFile(string, "image/jpeg", AppStateModule.APP_STATE_BACKGROUND, boolValueOf, this.reactContext);
+                ShareFile shareFile = new ShareFile(string, "image/jpeg", "background", boolValueOf, this.reactContext);
                 this.intent.setDataAndType(shareFile.getURI(), shareFile.getType());
                 this.intent.setFlags(1);
             }

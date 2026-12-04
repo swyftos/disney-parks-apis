@@ -1,6 +1,6 @@
 package com.urbanairship.android.layout;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class R {
 
     public static final class animator {
@@ -12,8 +12,8 @@ public final class R {
     }
 
     public static final class attr {
-        public static int maxPercentHeight = 0x7f04037c;
-        public static int maxPercentWidth = 0x7f04037d;
+        public static int maxPercentHeight = 0x7f04037b;
+        public static int maxPercentWidth = 0x7f04037c;
     }
 
     public static final class color {
@@ -39,7 +39,7 @@ public final class R {
     }
 
     public static final class id {
-        public static int selected_item = 0x7f0a028f;
+        public static int selected_item = 0x7f0a028e;
     }
 
     public static final class integer {
@@ -59,7 +59,7 @@ public final class R {
 
     public static final class styleable {
         public static int[] WeightlessLinearLayout = {android.R.attr.gravity, android.R.attr.orientation};
-        public static int[] WeightlessLinearLayout_Layout = {android.R.attr.layout_gravity, android.R.attr.layout_width, android.R.attr.layout_height, 2130969468, 2130969469};
+        public static int[] WeightlessLinearLayout_Layout = {android.R.attr.layout_gravity, android.R.attr.layout_width, android.R.attr.layout_height, 2130969467, 2130969468};
         public static int WeightlessLinearLayout_Layout_android_layout_gravity = 0x00000000;
         public static int WeightlessLinearLayout_Layout_android_layout_height = 0x00000002;
         public static int WeightlessLinearLayout_Layout_android_layout_width = 0x00000001;

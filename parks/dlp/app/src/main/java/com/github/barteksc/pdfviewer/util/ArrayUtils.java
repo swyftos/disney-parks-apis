@@ -2,7 +2,7 @@ package com.github.barteksc.pdfviewer.util;
 
 import java.util.ArrayList;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class ArrayUtils {
     public static int[] deleteDuplicatedPages(int[] iArr) {
         ArrayList arrayList = new ArrayList();

@@ -9,13 +9,12 @@ import androidx.camera.core.FocusMeteringAction;
 import androidx.camera.core.ZoomState;
 import androidx.camera.core.impl.utils.SessionProcessorUtil;
 import androidx.camera.core.internal.ImmutableZoomState;
-import androidx.lifecycle.LiveData;
-import androidx.lifecycle.MutableLiveData;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import androidx.savedstate.LiveData;
+import androidx.savedstate.MutableLiveData;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class RestrictedCameraInfo extends ForwardingCameraInfo {
     public static final int CAMERA_OPERATION_AE_REGION = 3;
     public static final int CAMERA_OPERATION_AF_REGION = 2;
@@ -84,7 +83,7 @@ public class RestrictedCameraInfo extends ForwardingCameraInfo {
     @NonNull
     public LiveData<ZoomState> getZoomState() {
         if (!SessionProcessorUtil.isOperationSupported(this.mSessionProcessor, 0)) {
-            return new MutableLiveData(ImmutableZoomState.create(1.0f, 1.0f, 1.0f, BitmapDescriptorFactory.HUE_RED));
+            return new MutableLiveData(ImmutableZoomState.create(1.0f, 1.0f, 1.0f, 0.0f));
         }
         return this.mCameraInfo.getZoomState();
     }

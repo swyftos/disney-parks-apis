@@ -3,14 +3,13 @@ package androidx.fragment.app;
 import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
-import com.dlp.BluetoothManager;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class BackStackState implements Parcelable {
     public static final Parcelable.Creator<BackStackState> CREATOR = new Parcelable.Creator() { // from class: androidx.fragment.app.BackStackState.1
         @Override // android.os.Parcelable.Creator
@@ -51,7 +50,7 @@ class BackStackState implements Parcelable {
                 Bundle savedState = fragmentManager.getFragmentStore().setSavedState(str, null);
                 if (savedState != null) {
                     ClassLoader classLoader = fragmentManager.getHost().getContext().getClassLoader();
-                    Fragment fragmentInstantiate = ((FragmentState) savedState.getParcelable(BluetoothManager.BLE_STATUS_PARAM)).instantiate(fragmentManager.getFragmentFactory(), classLoader);
+                    Fragment fragmentInstantiate = ((FragmentState) savedState.getParcelable("state")).instantiate(fragmentManager.getFragmentFactory(), classLoader);
                     fragmentInstantiate.mSavedFragmentState = savedState;
                     if (savedState.getBundle("savedInstanceState") == null) {
                         fragmentInstantiate.mSavedFragmentState.putBundle("savedInstanceState", new Bundle());

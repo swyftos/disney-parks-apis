@@ -2,7 +2,7 @@ package androidx.media3.exoplayer.smoothstreaming.manifest;
 
 import android.net.Uri;
 import androidx.annotation.Nullable;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.Format;
 import androidx.media3.common.StreamKey;
 import androidx.media3.common.util.Assertions;
@@ -16,7 +16,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public class SsManifest implements FilterableManifest<SsManifest> {
     public static final int UNSET_LOOKAHEAD = -1;
@@ -122,7 +122,7 @@ public class SsManifest implements FilterableManifest<SsManifest> {
     }
 
     public SsManifest(int i, int i2, long j, long j2, long j3, int i3, boolean z, @Nullable ProtectionElement protectionElement, StreamElement[] streamElementArr) {
-        this(i, i2, j2 == 0 ? -9223372036854775807L : Util.scaleLargeTimestamp(j2, 1000000L, j), j3 != 0 ? Util.scaleLargeTimestamp(j3, 1000000L, j) : C0740C.TIME_UNSET, i3, z, protectionElement, streamElementArr);
+        this(i, i2, j2 == 0 ? -9223372036854775807L : Util.scaleLargeTimestamp(j2, 1000000L, j), j3 != 0 ? Util.scaleLargeTimestamp(j3, 1000000L, j) : C.TIME_UNSET, i3, z, protectionElement, streamElementArr);
     }
 
     private SsManifest(int i, int i2, long j, long j2, int i3, boolean z, ProtectionElement protectionElement, StreamElement[] streamElementArr) {

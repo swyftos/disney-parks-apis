@@ -4,7 +4,7 @@ import android.content.Context;
 import android.net.wifi.WifiManager;
 import androidx.media3.common.util.Log;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class WifiLockManager {
     private final Context applicationContext;
     private boolean enabled;
@@ -19,7 +19,7 @@ final class WifiLockManager {
         if (z && this.wifiLock == null) {
             WifiManager wifiManager = (WifiManager) this.applicationContext.getApplicationContext().getSystemService("wifi");
             if (wifiManager == null) {
-                Log.m230w("WifiLockManager", "WifiManager is null, therefore not creating the WifiLock.");
+                Log.w("WifiLockManager", "WifiManager is null, therefore not creating the WifiLock.");
                 return;
             } else {
                 WifiManager.WifiLock wifiLockCreateWifiLock = wifiManager.createWifiLock(3, "ExoPlayer:WifiLockManager");

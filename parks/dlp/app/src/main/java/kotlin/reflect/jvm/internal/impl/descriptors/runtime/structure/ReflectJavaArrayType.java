@@ -9,21 +9,21 @@ import kotlin.reflect.jvm.internal.impl.load.java.structure.JavaAnnotation;
 import kotlin.reflect.jvm.internal.impl.load.java.structure.JavaArrayType;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class ReflectJavaArrayType extends ReflectJavaType implements JavaArrayType {
     private final Collection annotations;
     private final ReflectJavaType componentType;
     private final boolean isDeprecatedInJavaDoc;
     private final Type reflectType;
 
-    public ReflectJavaArrayType(@NotNull Type reflectType) {
+    public ReflectJavaArrayType(@NotNull Type type) {
         ReflectJavaType reflectJavaTypeCreate;
-        Intrinsics.checkNotNullParameter(reflectType, "reflectType");
-        this.reflectType = reflectType;
-        Type reflectType2 = getReflectType();
-        if (!(reflectType2 instanceof GenericArrayType)) {
-            if (reflectType2 instanceof Class) {
-                Class cls = (Class) reflectType2;
+        Intrinsics.checkNotNullParameter(type, "reflectType");
+        this.reflectType = type;
+        Type reflectType = getReflectType();
+        if (!(reflectType instanceof GenericArrayType)) {
+            if (reflectType instanceof Class) {
+                Class cls = (Class) reflectType;
                 if (cls.isArray()) {
                     ReflectJavaType.Factory factory = ReflectJavaType.Factory;
                     Class<?> componentType = cls.getComponentType();
@@ -34,7 +34,7 @@ public final class ReflectJavaArrayType extends ReflectJavaType implements JavaA
             throw new IllegalArgumentException("Not an array type (" + getReflectType().getClass() + "): " + getReflectType());
         }
         ReflectJavaType.Factory factory2 = ReflectJavaType.Factory;
-        Type genericComponentType = ((GenericArrayType) reflectType2).getGenericComponentType();
+        Type genericComponentType = ((GenericArrayType) reflectType).getGenericComponentType();
         Intrinsics.checkNotNullExpressionValue(genericComponentType, "getGenericComponentType(...)");
         reflectJavaTypeCreate = factory2.create(genericComponentType);
         this.componentType = reflectJavaTypeCreate;

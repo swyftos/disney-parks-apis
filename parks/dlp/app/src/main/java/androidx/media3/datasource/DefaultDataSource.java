@@ -7,7 +7,6 @@ import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.Log;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
-import com.facebook.common.util.UriUtil;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -15,7 +14,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class DefaultDataSource implements DataSource {
     private DataSource assetDataSource;
     private final DataSource baseDataSource;
@@ -111,7 +110,7 @@ public final class DefaultDataSource implements DataSource {
             } else {
                 this.dataSource = getFileDataSource();
             }
-        } else if (UriUtil.LOCAL_ASSET_SCHEME.equals(scheme)) {
+        } else if ("asset".equals(scheme)) {
             this.dataSource = getAssetDataSource();
         } else if ("content".equals(scheme)) {
             this.dataSource = getContentDataSource();
@@ -119,9 +118,9 @@ public final class DefaultDataSource implements DataSource {
             this.dataSource = getRtmpDataSource();
         } else if ("udp".equals(scheme)) {
             this.dataSource = getUdpDataSource();
-        } else if ("data".equals(scheme)) {
+        } else if (DataSchemeDataSource.SCHEME_DATA.equals(scheme)) {
             this.dataSource = getDataSchemeDataSource();
-        } else if (RawResourceDataSource.RAW_RESOURCE_SCHEME.equals(scheme) || UriUtil.QUALIFIED_RESOURCE_SCHEME.equals(scheme)) {
+        } else if (RawResourceDataSource.RAW_RESOURCE_SCHEME.equals(scheme) || "android.resource".equals(scheme)) {
             this.dataSource = getRawResourceDataSource();
         } else {
             this.dataSource = this.baseDataSource;
@@ -209,7 +208,7 @@ public final class DefaultDataSource implements DataSource {
                 this.rtmpDataSource = dataSource;
                 addListenersToDataSource(dataSource);
             } catch (ClassNotFoundException unused) {
-                Log.m230w("DefaultDataSource", "Attempting to play RTMP stream without depending on the RTMP extension");
+                Log.w("DefaultDataSource", "Attempting to play RTMP stream without depending on the RTMP extension");
             } catch (Exception e) {
                 throw new RuntimeException("Error instantiating RTMP extension", e);
             }

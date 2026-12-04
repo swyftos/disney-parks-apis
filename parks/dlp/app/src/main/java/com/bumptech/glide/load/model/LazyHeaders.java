@@ -4,15 +4,15 @@ import android.text.TextUtils;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import ch.qos.logback.core.CoreConstants;
+import com.amazonaws.http.HttpHeader;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import org.apache.commons.lang3.SystemProperties;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class LazyHeaders implements Headers {
     private volatile Map combinedHeaders;
     private final Map headers;
@@ -56,7 +56,7 @@ public final class LazyHeaders implements Headers {
             if (!TextUtils.isEmpty(strBuildHeader)) {
                 sb.append(strBuildHeader);
                 if (i != list.size() - 1) {
-                    sb.append(',');
+                    sb.append(CoreConstants.COMMA_CHAR);
                 }
             }
         }
@@ -64,7 +64,7 @@ public final class LazyHeaders implements Headers {
     }
 
     public String toString() {
-        return "LazyHeaders{headers=" + this.headers + '}';
+        return "LazyHeaders{headers=" + this.headers + CoreConstants.CURLY_RIGHT;
     }
 
     public boolean equals(Object obj) {
@@ -90,7 +90,7 @@ public final class LazyHeaders implements Headers {
             DEFAULT_USER_AGENT = sanitizedUserAgent;
             HashMap map = new HashMap(2);
             if (!TextUtils.isEmpty(sanitizedUserAgent)) {
-                map.put("User-Agent", Collections.singletonList(new StringHeaderFactory(sanitizedUserAgent)));
+                map.put(HttpHeader.USER_AGENT, Collections.singletonList(new StringHeaderFactory(sanitizedUserAgent)));
             }
             DEFAULT_HEADERS = Collections.unmodifiableMap(map);
         }
@@ -100,7 +100,7 @@ public final class LazyHeaders implements Headers {
         }
 
         public Builder addHeader(@NonNull String str, @NonNull LazyHeaderFactory lazyHeaderFactory) {
-            if (this.isUserAgentDefault && "User-Agent".equalsIgnoreCase(str)) {
+            if (this.isUserAgentDefault && HttpHeader.USER_AGENT.equalsIgnoreCase(str)) {
                 return setHeader(str, lazyHeaderFactory);
             }
             copyIfNecessary();
@@ -121,7 +121,7 @@ public final class LazyHeaders implements Headers {
                 factories.clear();
                 factories.add(lazyHeaderFactory);
             }
-            if (this.isUserAgentDefault && "User-Agent".equalsIgnoreCase(str)) {
+            if (this.isUserAgentDefault && HttpHeader.USER_AGENT.equalsIgnoreCase(str)) {
                 this.isUserAgentDefault = false;
             }
             return this;
@@ -158,7 +158,7 @@ public final class LazyHeaders implements Headers {
         }
 
         static String getSanitizedUserAgent() {
-            String property = System.getProperty(SystemProperties.HTTP_AGENT);
+            String property = System.getProperty("http.agent");
             if (TextUtils.isEmpty(property)) {
                 return property;
             }
@@ -189,7 +189,7 @@ public final class LazyHeaders implements Headers {
         }
 
         public String toString() {
-            return "StringHeaderFactory{value='" + this.value + CoreConstants.SINGLE_QUOTE_CHAR + '}';
+            return "StringHeaderFactory{value='" + this.value + CoreConstants.SINGLE_QUOTE_CHAR + CoreConstants.CURLY_RIGHT;
         }
 
         public boolean equals(Object obj) {

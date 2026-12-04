@@ -10,7 +10,7 @@ import com.bumptech.glide.request.transition.ViewPropertyTransition;
 import com.bumptech.glide.util.Preconditions;
 import com.bumptech.glide.util.Util;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class TransitionOptions<CHILD extends TransitionOptions<CHILD, TranscodeType>, TranscodeType> implements Cloneable {
     private TransitionFactory transitionFactory = NoTransition.getFactory();
 
@@ -40,7 +40,7 @@ public abstract class TransitionOptions<CHILD extends TransitionOptions<CHILD, T
     }
 
     /* JADX INFO: renamed from: clone, reason: merged with bridge method [inline-methods] */
-    public final CHILD m2965clone() {
+    public final CHILD m266clone() {
         try {
             return (CHILD) super.clone();
         } catch (CloneNotSupportedException e) {

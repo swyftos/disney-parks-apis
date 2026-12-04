@@ -28,7 +28,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class CacheDataSource implements DataSource {
     public static final int CACHE_IGNORED_REASON_ERROR = 0;
@@ -493,6 +493,7 @@ public final class CacheDataSource implements DataSource {
         return this.currentDataSource == this.cacheWriteDataSource;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void closeCurrentSource() {
         DataSource dataSource = this.currentDataSource;
         if (dataSource == null) {

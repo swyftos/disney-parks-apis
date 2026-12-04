@@ -6,7 +6,7 @@ import androidx.camera.core.CameraInfo;
 import androidx.camera.core.PreviewCapabilities;
 import androidx.camera.core.impl.CameraInfoInternal;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class PreviewCapabilitiesImpl implements PreviewCapabilities {
     private boolean mIsStabilizationSupported;

@@ -1,9 +1,10 @@
 package com.michaelflisar.lumberjack;
 
+import com.microsoft.appcenter.Constants;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class LogUtil {
     private static final Pattern ANONYMOUS_CLASS = Pattern.compile("(\\$\\d+)+$");
 
@@ -39,7 +40,7 @@ public class LogUtil {
         }
 
         public String getStackTag() {
-            return this.mSimpleClassName + ":" + this.mLine + " " + this.mMethodName;
+            return this.mSimpleClassName + Constants.COMMON_SCHEMA_PREFIX_SEPARATOR + this.mLine + " " + this.mMethodName;
         }
 
         public String getLink() {

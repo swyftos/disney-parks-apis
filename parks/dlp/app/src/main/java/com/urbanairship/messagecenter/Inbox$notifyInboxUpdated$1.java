@@ -12,7 +12,7 @@ import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.Dispatchers;
 import kotlinx.coroutines.MainCoroutineDispatcher;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class Inbox$notifyInboxUpdated$1 extends SuspendLambda implements Function2 {
     Object L$0;
     int label;
@@ -52,35 +52,35 @@ final class Inbox$notifyInboxUpdated$1 extends SuspendLambda implements Function
         while (it.hasNext()) {
             InboxListener inboxListener = (InboxListener) it.next();
             MainCoroutineDispatcher main = Dispatchers.getMain();
-            C54741 c54741 = new C54741(inboxListener, null);
+            AnonymousClass1 anonymousClass1 = new AnonymousClass1(inboxListener, null);
             this.L$0 = it;
             this.label = 1;
-            if (BuildersKt.withContext(main, c54741, this) == coroutine_suspended) {
+            if (BuildersKt.withContext(main, anonymousClass1, this) == coroutine_suspended) {
                 return coroutine_suspended;
             }
         }
         return Unit.INSTANCE;
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.messagecenter.Inbox$notifyInboxUpdated$1$1 */
-    static final class C54741 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: com.urbanairship.messagecenter.Inbox$notifyInboxUpdated$1$1, reason: invalid class name */
+    static final class AnonymousClass1 extends SuspendLambda implements Function2 {
         final /* synthetic */ InboxListener $listener;
         int label;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C54741(InboxListener inboxListener, Continuation continuation) {
+        AnonymousClass1(InboxListener inboxListener, Continuation continuation) {
             super(2, continuation);
             this.$listener = inboxListener;
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            return new C54741(this.$listener, continuation);
+            return new AnonymousClass1(this.$listener, continuation);
         }
 
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-            return ((C54741) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return ((AnonymousClass1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl

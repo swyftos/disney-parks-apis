@@ -17,9 +17,8 @@ import androidx.annotation.RequiresApi;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.appcompat.widget.AppCompatImageButton;
 import androidx.constraintlayout.widget.R;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class ImageFilterButton extends AppCompatImageButton {
     private Drawable mAltDrawable;
     private float mCrossfade;
@@ -41,8 +40,8 @@ public class ImageFilterButton extends AppCompatImageButton {
     public ImageFilterButton(Context context) {
         super(context);
         this.mImageMatrix = new ImageFilterView.ImageMatrix();
-        this.mCrossfade = BitmapDescriptorFactory.HUE_RED;
-        this.mRoundPercent = BitmapDescriptorFactory.HUE_RED;
+        this.mCrossfade = 0.0f;
+        this.mRoundPercent = 0.0f;
         this.mRound = Float.NaN;
         this.mLayers = new Drawable[2];
         this.mOverlay = true;
@@ -58,8 +57,8 @@ public class ImageFilterButton extends AppCompatImageButton {
     public ImageFilterButton(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
         this.mImageMatrix = new ImageFilterView.ImageMatrix();
-        this.mCrossfade = BitmapDescriptorFactory.HUE_RED;
-        this.mRoundPercent = BitmapDescriptorFactory.HUE_RED;
+        this.mCrossfade = 0.0f;
+        this.mRoundPercent = 0.0f;
         this.mRound = Float.NaN;
         this.mLayers = new Drawable[2];
         this.mOverlay = true;
@@ -75,8 +74,8 @@ public class ImageFilterButton extends AppCompatImageButton {
     public ImageFilterButton(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
         this.mImageMatrix = new ImageFilterView.ImageMatrix();
-        this.mCrossfade = BitmapDescriptorFactory.HUE_RED;
-        this.mRoundPercent = BitmapDescriptorFactory.HUE_RED;
+        this.mCrossfade = 0.0f;
+        this.mRoundPercent = 0.0f;
         this.mRound = Float.NaN;
         this.mLayers = new Drawable[2];
         this.mOverlay = true;
@@ -98,17 +97,17 @@ public class ImageFilterButton extends AppCompatImageButton {
             for (int i = 0; i < indexCount; i++) {
                 int index = typedArrayObtainStyledAttributes.getIndex(i);
                 if (index == R.styleable.ImageFilterView_crossfade) {
-                    this.mCrossfade = typedArrayObtainStyledAttributes.getFloat(index, BitmapDescriptorFactory.HUE_RED);
+                    this.mCrossfade = typedArrayObtainStyledAttributes.getFloat(index, 0.0f);
                 } else if (index == R.styleable.ImageFilterView_warmth) {
-                    setWarmth(typedArrayObtainStyledAttributes.getFloat(index, BitmapDescriptorFactory.HUE_RED));
+                    setWarmth(typedArrayObtainStyledAttributes.getFloat(index, 0.0f));
                 } else if (index == R.styleable.ImageFilterView_saturation) {
-                    setSaturation(typedArrayObtainStyledAttributes.getFloat(index, BitmapDescriptorFactory.HUE_RED));
+                    setSaturation(typedArrayObtainStyledAttributes.getFloat(index, 0.0f));
                 } else if (index == R.styleable.ImageFilterView_contrast) {
-                    setContrast(typedArrayObtainStyledAttributes.getFloat(index, BitmapDescriptorFactory.HUE_RED));
+                    setContrast(typedArrayObtainStyledAttributes.getFloat(index, 0.0f));
                 } else if (index == R.styleable.ImageFilterView_round) {
-                    setRound(typedArrayObtainStyledAttributes.getDimension(index, BitmapDescriptorFactory.HUE_RED));
+                    setRound(typedArrayObtainStyledAttributes.getDimension(index, 0.0f));
                 } else if (index == R.styleable.ImageFilterView_roundPercent) {
-                    setRoundPercent(typedArrayObtainStyledAttributes.getFloat(index, BitmapDescriptorFactory.HUE_RED));
+                    setRoundPercent(typedArrayObtainStyledAttributes.getFloat(index, 0.0f));
                 } else if (index == R.styleable.ImageFilterView_overlay) {
                     setOverlay(typedArrayObtainStyledAttributes.getBoolean(index, this.mOverlay));
                 } else if (index == R.styleable.ImageFilterView_imagePanX) {
@@ -244,26 +243,22 @@ public class ImageFilterButton extends AppCompatImageButton {
         if (Float.isNaN(this.mPanX) && Float.isNaN(this.mPanY) && Float.isNaN(this.mZoom) && Float.isNaN(this.mRotate)) {
             return;
         }
-        boolean zIsNaN = Float.isNaN(this.mPanX);
-        float f = BitmapDescriptorFactory.HUE_RED;
-        float f2 = zIsNaN ? 0.0f : this.mPanX;
-        float f3 = Float.isNaN(this.mPanY) ? 0.0f : this.mPanY;
-        float f4 = Float.isNaN(this.mZoom) ? 1.0f : this.mZoom;
-        if (!Float.isNaN(this.mRotate)) {
-            f = this.mRotate;
-        }
+        float f = Float.isNaN(this.mPanX) ? 0.0f : this.mPanX;
+        float f2 = Float.isNaN(this.mPanY) ? 0.0f : this.mPanY;
+        float f3 = Float.isNaN(this.mZoom) ? 1.0f : this.mZoom;
+        float f4 = Float.isNaN(this.mRotate) ? 0.0f : this.mRotate;
         Matrix matrix = new Matrix();
         matrix.reset();
         float intrinsicWidth = getDrawable().getIntrinsicWidth();
         float intrinsicHeight = getDrawable().getIntrinsicHeight();
         float width = getWidth();
         float height = getHeight();
-        float f5 = f4 * (intrinsicWidth * height < intrinsicHeight * width ? width / intrinsicWidth : height / intrinsicHeight);
+        float f5 = f3 * (intrinsicWidth * height < intrinsicHeight * width ? width / intrinsicWidth : height / intrinsicHeight);
         matrix.postScale(f5, f5);
         float f6 = intrinsicWidth * f5;
         float f7 = f5 * intrinsicHeight;
-        matrix.postTranslate((((f2 * (width - f6)) + width) - f6) * 0.5f, (((f3 * (height - f7)) + height) - f7) * 0.5f);
-        matrix.postRotate(f, width / 2.0f, height / 2.0f);
+        matrix.postTranslate((((f * (width - f6)) + width) - f6) * 0.5f, (((f2 * (height - f7)) + height) - f7) * 0.5f);
+        matrix.postRotate(f4, width / 2.0f, height / 2.0f);
         setImageMatrix(matrix);
         setScaleType(ImageView.ScaleType.MATRIX);
     }
@@ -327,7 +322,7 @@ public class ImageFilterButton extends AppCompatImageButton {
     public void setRoundPercent(float f) {
         boolean z = this.mRoundPercent != f;
         this.mRoundPercent = f;
-        if (f != BitmapDescriptorFactory.HUE_RED) {
+        if (f != 0.0f) {
             if (this.mPath == null) {
                 this.mPath = new Path();
             }
@@ -350,7 +345,7 @@ public class ImageFilterButton extends AppCompatImageButton {
             int width = getWidth();
             int height = getHeight();
             float fMin = (Math.min(width, height) * this.mRoundPercent) / 2.0f;
-            this.mRect.set(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, width, height);
+            this.mRect.set(0.0f, 0.0f, width, height);
             this.mPath.reset();
             this.mPath.addRoundRect(this.mRect, fMin, fMin, Path.Direction.CW);
         } else {
@@ -372,7 +367,7 @@ public class ImageFilterButton extends AppCompatImageButton {
         }
         boolean z = this.mRound != f;
         this.mRound = f;
-        if (f != BitmapDescriptorFactory.HUE_RED) {
+        if (f != 0.0f) {
             if (this.mPath == null) {
                 this.mPath = new Path();
             }
@@ -390,7 +385,7 @@ public class ImageFilterButton extends AppCompatImageButton {
                 setOutlineProvider(viewOutlineProvider);
             }
             setClipToOutline(true);
-            this.mRect.set(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, getWidth(), getHeight());
+            this.mRect.set(0.0f, 0.0f, getWidth(), getHeight());
             this.mPath.reset();
             Path path = this.mPath;
             RectF rectF = this.mRect;

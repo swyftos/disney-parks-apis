@@ -3,7 +3,7 @@ package com.bumptech.glide.integration.webp;
 import android.graphics.Bitmap;
 import androidx.annotation.Keep;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @Keep
 public class WebpFrame {
     static final int FRAME_DURATION_MS_FOR_MIN = 100;
@@ -11,18 +11,10 @@ public class WebpFrame {
     boolean blendPreviousFrame;
     int delay;
     boolean disposeBackgroundColor;
-
-    /* JADX INFO: renamed from: ih */
-    int f1016ih;
-
-    /* JADX INFO: renamed from: iw */
-    int f1017iw;
-
-    /* JADX INFO: renamed from: ix */
-    int f1018ix;
-
-    /* JADX INFO: renamed from: iy */
-    int f1019iy;
+    int ih;
+    int iw;
+    int ix;
+    int iy;
 
     @Keep
     private long mNativePtr;
@@ -35,10 +27,10 @@ public class WebpFrame {
 
     WebpFrame(long j, int i, int i2, int i3, int i4, int i5, boolean z, boolean z2) {
         this.mNativePtr = j;
-        this.f1018ix = i;
-        this.f1019iy = i2;
-        this.f1017iw = i3;
-        this.f1016ih = i4;
+        this.ix = i;
+        this.iy = i2;
+        this.iw = i3;
+        this.ih = i4;
         this.delay = i5;
         this.blendPreviousFrame = z;
         this.disposeBackgroundColor = z2;
@@ -64,11 +56,11 @@ public class WebpFrame {
     }
 
     public int getWidth() {
-        return this.f1017iw;
+        return this.iw;
     }
 
     public int getHeight() {
-        return this.f1016ih;
+        return this.ih;
     }
 
     public int getDurationMs() {
@@ -76,11 +68,11 @@ public class WebpFrame {
     }
 
     public int getXOffest() {
-        return this.f1018ix;
+        return this.ix;
     }
 
     public int getYOffest() {
-        return this.f1019iy;
+        return this.iy;
     }
 
     public boolean shouldDisposeToBackgroundColor() {

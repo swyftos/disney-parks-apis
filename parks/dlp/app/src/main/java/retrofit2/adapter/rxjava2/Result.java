@@ -3,7 +3,7 @@ package retrofit2.adapter.rxjava2;
 import javax.annotation.Nullable;
 import retrofit2.Response;
 
-/* JADX INFO: loaded from: classes7.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class Result<T> {
     private final Throwable error;
     private final Response response;

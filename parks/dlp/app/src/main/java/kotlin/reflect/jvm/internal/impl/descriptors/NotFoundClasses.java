@@ -1,9 +1,7 @@
 package kotlin.reflect.jvm.internal.impl.descriptors;
 
-import ch.qos.logback.core.CoreConstants;
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Iterator;
 import java.util.List;
 import kotlin.collections.CollectionsKt;
 import kotlin.collections.IntIterator;
@@ -31,18 +29,18 @@ import kotlin.reflect.jvm.internal.impl.types.checker.KotlinTypeRefiner;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class NotFoundClasses {
     private final MemoizedFunctionToNotNull classes;
     private final ModuleDescriptor module;
     private final MemoizedFunctionToNotNull packageFragments;
     private final StorageManager storageManager;
 
-    public NotFoundClasses(@NotNull StorageManager storageManager, @NotNull ModuleDescriptor module) {
+    public NotFoundClasses(@NotNull StorageManager storageManager, @NotNull ModuleDescriptor moduleDescriptor) {
         Intrinsics.checkNotNullParameter(storageManager, "storageManager");
-        Intrinsics.checkNotNullParameter(module, "module");
+        Intrinsics.checkNotNullParameter(moduleDescriptor, "module");
         this.storageManager = storageManager;
-        this.module = module;
+        this.module = moduleDescriptor;
         this.packageFragments = storageManager.createMemoizedFunction(new Function1(this) { // from class: kotlin.reflect.jvm.internal.impl.descriptors.NotFoundClasses$$Lambda$0
             private final NotFoundClasses arg$0;
 
@@ -50,7 +48,6 @@ public final class NotFoundClasses {
                 this.arg$0 = this;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
                 return NotFoundClasses.packageFragments$lambda$0(this.arg$0, (FqName) obj);
             }
@@ -62,7 +59,6 @@ public final class NotFoundClasses {
                 this.arg$0 = this;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
                 return NotFoundClasses.classes$lambda$2(this.arg$0, (NotFoundClasses.ClassRequest) obj);
             }
@@ -98,14 +94,14 @@ public final class NotFoundClasses {
         }
 
         public String toString() {
-            return "ClassRequest(classId=" + this.classId + ", typeParametersCount=" + this.typeParametersCount + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "ClassRequest(classId=" + this.classId + ", typeParametersCount=" + this.typeParametersCount + ')';
         }
 
-        public ClassRequest(ClassId classId, List typeParametersCount) {
+        public ClassRequest(ClassId classId, List list) {
             Intrinsics.checkNotNullParameter(classId, "classId");
-            Intrinsics.checkNotNullParameter(typeParametersCount, "typeParametersCount");
+            Intrinsics.checkNotNullParameter(list, "typeParametersCount");
             this.classId = classId;
-            this.typeParametersCount = typeParametersCount;
+            this.typeParametersCount = list;
         }
     }
 
@@ -145,14 +141,14 @@ public final class NotFoundClasses {
         @Override // kotlin.reflect.jvm.internal.impl.descriptors.ClassDescriptor
         @Nullable
         /* JADX INFO: renamed from: getCompanionObjectDescriptor */
-        public ClassDescriptor mo5732getCompanionObjectDescriptor() {
+        public ClassDescriptor mo16getCompanionObjectDescriptor() {
             return null;
         }
 
         @Override // kotlin.reflect.jvm.internal.impl.descriptors.ClassDescriptor
         @Nullable
         /* JADX INFO: renamed from: getUnsubstitutedPrimaryConstructor */
-        public ClassConstructorDescriptor mo5733getUnsubstitutedPrimaryConstructor() {
+        public ClassConstructorDescriptor mo17getUnsubstitutedPrimaryConstructor() {
             return null;
         }
 
@@ -203,17 +199,17 @@ public final class NotFoundClasses {
         }
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        public MockClassDescriptor(@NotNull StorageManager storageManager, @NotNull DeclarationDescriptor container, @NotNull Name name, boolean z, int i) {
-            super(storageManager, container, name, SourceElement.NO_SOURCE, false);
+        public MockClassDescriptor(@NotNull StorageManager storageManager, @NotNull DeclarationDescriptor declarationDescriptor, @NotNull Name name, boolean z, int i) {
+            super(storageManager, declarationDescriptor, name, SourceElement.NO_SOURCE, false);
             Intrinsics.checkNotNullParameter(storageManager, "storageManager");
-            Intrinsics.checkNotNullParameter(container, "container");
+            Intrinsics.checkNotNullParameter(declarationDescriptor, "container");
             Intrinsics.checkNotNullParameter(name, "name");
             this.isInner = z;
             IntRange intRangeUntil = RangesKt.until(0, i);
             ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(intRangeUntil, 10));
-            Iterator<Integer> it = intRangeUntil.iterator();
+            IntIterator it = intRangeUntil.iterator();
             while (it.hasNext()) {
-                int iNextInt = ((IntIterator) it).nextInt();
+                int iNextInt = it.nextInt();
                 Annotations empty = Annotations.Companion.getEMPTY();
                 Variance variance = Variance.INVARIANT;
                 StringBuilder sb = new StringBuilder();
@@ -240,9 +236,9 @@ public final class NotFoundClasses {
         @Override // kotlin.reflect.jvm.internal.impl.descriptors.ClassDescriptor, kotlin.reflect.jvm.internal.impl.descriptors.MemberDescriptor, kotlin.reflect.jvm.internal.impl.descriptors.DeclarationDescriptorWithVisibility
         @NotNull
         public DescriptorVisibility getVisibility() {
-            DescriptorVisibility PUBLIC = DescriptorVisibilities.PUBLIC;
-            Intrinsics.checkNotNullExpressionValue(PUBLIC, "PUBLIC");
-            return PUBLIC;
+            DescriptorVisibility descriptorVisibility = DescriptorVisibilities.PUBLIC;
+            Intrinsics.checkNotNullExpressionValue(descriptorVisibility, "PUBLIC");
+            return descriptorVisibility;
         }
 
         @Override // kotlin.reflect.jvm.internal.impl.descriptors.ClassifierDescriptor
@@ -301,9 +297,9 @@ public final class NotFoundClasses {
     }
 
     @NotNull
-    public final ClassDescriptor getClass(@NotNull ClassId classId, @NotNull List<Integer> typeParametersCount) {
+    public final ClassDescriptor getClass(@NotNull ClassId classId, @NotNull List<Integer> list) {
         Intrinsics.checkNotNullParameter(classId, "classId");
-        Intrinsics.checkNotNullParameter(typeParametersCount, "typeParametersCount");
-        return (ClassDescriptor) this.classes.invoke(new ClassRequest(classId, typeParametersCount));
+        Intrinsics.checkNotNullParameter(list, "typeParametersCount");
+        return (ClassDescriptor) this.classes.invoke(new ClassRequest(classId, list));
     }
 }

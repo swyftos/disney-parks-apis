@@ -1,6 +1,6 @@
 package androidx.media3.extractor.text;
 
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.DataReader;
 import androidx.media3.common.Format;
 import androidx.media3.common.MimeTypes;
@@ -12,7 +12,7 @@ import androidx.media3.extractor.TrackOutput;
 import java.io.EOFException;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class SubtitleTranscodingTrackOutput implements TrackOutput {
     private Format currentFormat;
     private SubtitleParser currentSubtitleParser;
@@ -109,7 +109,7 @@ final class SubtitleTranscodingTrackOutput implements TrackOutput {
         this.parsableScratch.reset(bArrEncode);
         this.delegate.sampleData(this.parsableScratch, bArrEncode.length);
         long j2 = cuesWithTiming.startTimeUs;
-        if (j2 == C0740C.TIME_UNSET) {
+        if (j2 == C.TIME_UNSET) {
             Assertions.checkState(this.currentFormat.subsampleOffsetUs == Long.MAX_VALUE);
         } else {
             long j3 = this.currentFormat.subsampleOffsetUs;

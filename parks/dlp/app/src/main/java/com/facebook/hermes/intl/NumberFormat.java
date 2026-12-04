@@ -1,10 +1,8 @@
 package com.facebook.hermes.intl;
 
-import androidx.camera.video.AudioStats;
-import androidx.core.text.util.LocalePreferences;
 import com.facebook.proguard.annotations.DoNotStrip;
-import com.microsoft.appcenter.ingestion.models.properties.LongTypedProperty;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
+import com.facebook.react.devsupport.StackTraceHelper;
+import com.facebook.react.views.scroll.ReactScrollViewHelper;
 import java.text.AttributedCharacterIterator;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -15,10 +13,10 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @DoNotStrip
 public class NumberFormat {
-    private static String[] s_sanctionedSimpleUnitIdentifiers = {"acre", "bit", "byte", LocalePreferences.TemperatureUnit.CELSIUS, "centimeter", "day", "degree", "fahrenheit", "fluid-ounce", "foot", "gallon", "gigabit", "gigabyte", "gram", "hectare", "hour", "inch", "kilobit", "kilobyte", "kilogram", "kilometer", "liter", "megabit", "megabyte", "meter", "mile", "mile-scandinavian", "milliliter", "millimeter", "millisecond", "minute", "month", "ounce", "percent", "petabyte", "pound", "second", "stone", "terabit", "terabyte", "week", "yard", "year"};
+    private static String[] s_sanctionedSimpleUnitIdentifiers = {"acre", "bit", "byte", "celsius", "centimeter", "day", "degree", "fahrenheit", "fluid-ounce", "foot", "gallon", "gigabit", "gigabyte", "gram", "hectare", "hour", "inch", "kilobit", "kilobyte", "kilogram", "kilometer", "liter", "megabit", "megabyte", "meter", "mile", "mile-scandinavian", "milliliter", "millimeter", "millisecond", "minute", "month", "ounce", "percent", "petabyte", "pound", "second", "stone", "terabit", "terabyte", "week", "yard", "year"};
     private IPlatformNumberFormatter.CompactDisplay mResolvedCompactDisplay;
     private IPlatformNumberFormatter.Style mResolvedStyle;
     private IPlatformNumberFormatter.UnitDisplay mResolvedUnitDisplay;
@@ -72,8 +70,8 @@ public class NumberFormat {
 
     private void setNumberFormatUnitOptions(Map map) throws JSRangeErrorException {
         OptionHelpers.OptionType optionType = OptionHelpers.OptionType.STRING;
-        this.mResolvedStyle = (IPlatformNumberFormatter.Style) OptionHelpers.searchEnum(IPlatformNumberFormatter.Style.class, JSObjects.getJavaString(OptionHelpers.GetOption(map, "style", optionType, new String[]{"decimal", "percent", TCEventPropertiesNames.TCE_CURRENCY, "unit"}, "decimal")));
-        Object objGetOption = OptionHelpers.GetOption(map, TCEventPropertiesNames.TCE_CURRENCY, optionType, JSObjects.Undefined(), JSObjects.Undefined());
+        this.mResolvedStyle = (IPlatformNumberFormatter.Style) OptionHelpers.searchEnum(IPlatformNumberFormatter.Style.class, JSObjects.getJavaString(OptionHelpers.GetOption(map, "style", optionType, new String[]{"decimal", "percent", "currency", "unit"}, "decimal")));
+        Object objGetOption = OptionHelpers.GetOption(map, "currency", optionType, JSObjects.Undefined(), JSObjects.Undefined());
         if (JSObjects.isUndefined(objGetOption)) {
             if (this.mResolvedStyle == IPlatformNumberFormatter.Style.CURRENCY) {
                 throw new JSRangeErrorException("Expected currency style !");
@@ -81,7 +79,7 @@ public class NumberFormat {
         } else if (!isWellFormedCurrencyCode(JSObjects.getJavaString(objGetOption))) {
             throw new JSRangeErrorException("Malformed currency code !");
         }
-        Object objGetOption2 = OptionHelpers.GetOption(map, "currencyDisplay", optionType, new String[]{"symbol", "narrowSymbol", "code", "name"}, "symbol");
+        Object objGetOption2 = OptionHelpers.GetOption(map, "currencyDisplay", optionType, new String[]{"symbol", "narrowSymbol", "code", StackTraceHelper.NAME_KEY}, "symbol");
         Object objGetOption3 = OptionHelpers.GetOption(map, "currencySign", optionType, new String[]{"accounting", Constants.COLLATION_STANDARD}, Constants.COLLATION_STANDARD);
         Object objGetOption4 = OptionHelpers.GetOption(map, "unit", optionType, JSObjects.Undefined(), JSObjects.Undefined());
         if (JSObjects.isUndefined(objGetOption4)) {
@@ -91,7 +89,7 @@ public class NumberFormat {
         } else if (!isWellFormedUnitIdentifier(JSObjects.getJavaString(objGetOption4))) {
             throw new JSRangeErrorException("Malformed unit identifier !");
         }
-        Object objGetOption5 = OptionHelpers.GetOption(map, "unitDisplay", optionType, new String[]{LongTypedProperty.TYPE, "short", "narrow"}, "short");
+        Object objGetOption5 = OptionHelpers.GetOption(map, "unitDisplay", optionType, new String[]{"long", "short", "narrow"}, "short");
         IPlatformNumberFormatter.Style style = this.mResolvedStyle;
         if (style == IPlatformNumberFormatter.Style.CURRENCY) {
             this.mResolvedCurrency = normalizeCurrencyCode(JSObjects.getJavaString(objGetOption));
@@ -120,8 +118,8 @@ public class NumberFormat {
         }
         if (!JSObjects.isUndefined(objGet) || !JSObjects.isUndefined(objGet2)) {
             this.mRoundingType = IPlatformNumberFormatter.RoundingType.FRACTION_DIGITS;
-            Object objDefaultNumberOption3 = OptionHelpers.DefaultNumberOption("minimumFractionDigits", objGet, JSObjects.newNumber(AudioStats.AUDIO_AMPLITUDE_NONE), JSObjects.newNumber(20.0d), JSObjects.Undefined());
-            Object objDefaultNumberOption4 = OptionHelpers.DefaultNumberOption("maximumFractionDigits", objGet2, JSObjects.newNumber(AudioStats.AUDIO_AMPLITUDE_NONE), JSObjects.newNumber(20.0d), JSObjects.Undefined());
+            Object objDefaultNumberOption3 = OptionHelpers.DefaultNumberOption("minimumFractionDigits", objGet, JSObjects.newNumber(0.0d), JSObjects.newNumber(20.0d), JSObjects.Undefined());
+            Object objDefaultNumberOption4 = OptionHelpers.DefaultNumberOption("maximumFractionDigits", objGet2, JSObjects.newNumber(0.0d), JSObjects.newNumber(20.0d), JSObjects.Undefined());
             if (JSObjects.isUndefined(objDefaultNumberOption3)) {
                 objDefaultNumberOption3 = JSObjects.newNumber(Math.min(JSObjects.getJavaDouble(obj), JSObjects.getJavaDouble(objDefaultNumberOption4)));
             } else if (JSObjects.isUndefined(objDefaultNumberOption4)) {
@@ -181,17 +179,17 @@ public class NumberFormat {
             objNewNumber = JSObjects.newNumber(currencyDigits);
             objNewNumber2 = JSObjects.newNumber(currencyDigits);
         } else {
-            objNewNumber = JSObjects.newNumber(AudioStats.AUDIO_AMPLITUDE_NONE);
-            objNewNumber2 = this.mResolvedStyle == IPlatformNumberFormatter.Style.PERCENT ? JSObjects.newNumber(AudioStats.AUDIO_AMPLITUDE_NONE) : JSObjects.newNumber(3.0d);
+            objNewNumber = JSObjects.newNumber(0.0d);
+            objNewNumber2 = this.mResolvedStyle == IPlatformNumberFormatter.Style.PERCENT ? JSObjects.newNumber(0.0d) : JSObjects.newNumber(3.0d);
         }
         this.mResolvedNotation = (IPlatformNumberFormatter.Notation) OptionHelpers.searchEnum(IPlatformNumberFormatter.Notation.class, JSObjects.getJavaString(OptionHelpers.GetOption(map, "notation", optionType, new String[]{Constants.COLLATION_STANDARD, "scientific", "engineering", "compact"}, Constants.COLLATION_STANDARD)));
         setNumberFormatDigitOptions(map, objNewNumber, objNewNumber2);
-        Object objGetOption2 = OptionHelpers.GetOption(map, "compactDisplay", optionType, new String[]{"short", LongTypedProperty.TYPE}, "short");
+        Object objGetOption2 = OptionHelpers.GetOption(map, "compactDisplay", optionType, new String[]{"short", "long"}, "short");
         if (this.mResolvedNotation == IPlatformNumberFormatter.Notation.COMPACT) {
             this.mResolvedCompactDisplay = (IPlatformNumberFormatter.CompactDisplay) OptionHelpers.searchEnum(IPlatformNumberFormatter.CompactDisplay.class, JSObjects.getJavaString(objGetOption2));
         }
         this.mGroupingUsed = JSObjects.getJavaBoolean(OptionHelpers.GetOption(map, "useGrouping", OptionHelpers.OptionType.BOOLEAN, JSObjects.Undefined(), JSObjects.newBoolean(true)));
-        this.mResolvedSignDisplay = (IPlatformNumberFormatter.SignDisplay) OptionHelpers.searchEnum(IPlatformNumberFormatter.SignDisplay.class, JSObjects.getJavaString(OptionHelpers.GetOption(map, "signDisplay", optionType, new String[]{"auto", "never", "always", "exceptZero"}, "auto")));
+        this.mResolvedSignDisplay = (IPlatformNumberFormatter.SignDisplay) OptionHelpers.searchEnum(IPlatformNumberFormatter.SignDisplay.class, JSObjects.getJavaString(OptionHelpers.GetOption(map, "signDisplay", optionType, new String[]{"auto", ReactScrollViewHelper.OVER_SCROLL_NEVER, ReactScrollViewHelper.OVER_SCROLL_ALWAYS, "exceptZero"}, "auto")));
     }
 
     @DoNotStrip
@@ -218,7 +216,7 @@ public class NumberFormat {
         linkedHashMap.put("style", this.mResolvedStyle.toString());
         IPlatformNumberFormatter.Style style = this.mResolvedStyle;
         if (style == IPlatformNumberFormatter.Style.CURRENCY) {
-            linkedHashMap.put(TCEventPropertiesNames.TCE_CURRENCY, this.mResolvedCurrency);
+            linkedHashMap.put("currency", this.mResolvedCurrency);
             linkedHashMap.put("currencyDisplay", this.mResolvedCurrencyDisplay.toString());
             linkedHashMap.put("currencySign", this.mResolvedCurrencySign.toString());
         } else if (style == IPlatformNumberFormatter.Style.UNIT) {

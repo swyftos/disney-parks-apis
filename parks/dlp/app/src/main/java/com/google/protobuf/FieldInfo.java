@@ -1,6 +1,6 @@
 package com.google.protobuf;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class FieldInfo implements Comparable {
     private final java.lang.reflect.Field cachedSizeField;
     private final boolean enforceUtf8;
@@ -151,8 +151,8 @@ final class FieldInfo implements Comparable {
         return this.cachedSizeField;
     }
 
-    /* JADX INFO: renamed from: com.google.protobuf.FieldInfo$1 */
-    static /* synthetic */ class C43171 {
+    /* JADX INFO: renamed from: com.google.protobuf.FieldInfo$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$google$protobuf$FieldType;
 
         static {
@@ -178,7 +178,7 @@ final class FieldInfo implements Comparable {
     }
 
     public Class getMessageFieldClass() {
-        int i = C43171.$SwitchMap$com$google$protobuf$FieldType[this.type.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$google$protobuf$FieldType[this.type.ordinal()];
         if (i == 1 || i == 2) {
             java.lang.reflect.Field field = this.field;
             return field != null ? field.getType() : this.oneofStoredType;

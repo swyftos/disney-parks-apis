@@ -2,7 +2,7 @@ package org.apache.commons.codec.binary;
 
 import java.io.OutputStream;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class Base64OutputStream extends BaseNCodecOutputStream {
     public Base64OutputStream(OutputStream outputStream) {
         this(outputStream, true);

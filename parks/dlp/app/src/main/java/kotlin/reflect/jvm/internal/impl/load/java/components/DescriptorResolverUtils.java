@@ -15,7 +15,7 @@ import kotlin.reflect.jvm.internal.impl.serialization.deserialization.ErrorRepor
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class DescriptorResolverUtils {
     private static /* synthetic */ void $$$reportNull$$$0(int i) {
         String str = i != 18 ? "Argument for @NotNull parameter '%s' of %s.%s must not be null" : "@NotNull method %s.%s must not return null";
@@ -208,7 +208,6 @@ public final class DescriptorResolverUtils {
                         throw new IllegalArgumentException(String.format("Argument for @NotNull parameter '%s' of %s.%s must not be null", "descriptor", "kotlin/reflect/jvm/internal/impl/load/java/components/DescriptorResolverUtils$1$1", "invoke"));
                     }
 
-                    @Override // kotlin.jvm.functions.Function1
                     public Unit invoke(CallableMemberDescriptor callableMemberDescriptor2) {
                         if (callableMemberDescriptor2 == null) {
                             $$$reportNull$$$0(0);

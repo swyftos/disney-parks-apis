@@ -19,7 +19,7 @@ import org.bouncycastle.jcajce.provider.asymmetric.util.PKCS12BagAttributeCarrie
 import org.bouncycastle.jcajce.util.JcaJceHelper;
 import org.bouncycastle.jce.interfaces.PKCS12BagAttributeCarrier;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 class X509CertificateObject extends X509CertificateImpl implements PKCS12BagAttributeCarrier {
     private PKCS12BagAttributeCarrier attrCarrier;
     private final Object cacheLock;
@@ -106,7 +106,7 @@ class X509CertificateObject extends X509CertificateImpl implements PKCS12BagAttr
                 } catch (CertificateEncodingException unused) {
                     encoded = null;
                 }
-                X509CertificateInternal x509CertificateInternal3 = new X509CertificateInternal(this.bcHelper, this.f4638c, this.basicConstraints, this.keyUsage, this.sigAlgName, this.sigAlgParams, encoded);
+                X509CertificateInternal x509CertificateInternal3 = new X509CertificateInternal(this.bcHelper, this.c, this.basicConstraints, this.keyUsage, this.sigAlgName, this.sigAlgParams, encoded);
                 synchronized (this.cacheLock) {
                     try {
                         if (this.internalCertificateValue == null) {
@@ -129,12 +129,12 @@ class X509CertificateObject extends X509CertificateImpl implements PKCS12BagAttr
         long time = date.getTime();
         long[] validityValues = getValidityValues();
         if (time > validityValues[1]) {
-            throw new CertificateExpiredException("certificate expired on " + this.f4638c.getEndDate().getTime());
+            throw new CertificateExpiredException("certificate expired on " + this.c.getEndDate().getTime());
         }
         if (time >= validityValues[0]) {
             return;
         }
-        throw new CertificateNotYetValidException("certificate not valid till " + this.f4638c.getStartDate().getTime());
+        throw new CertificateNotYetValidException("certificate not valid till " + this.c.getStartDate().getTime());
     }
 
     @Override // java.security.cert.Certificate
@@ -149,7 +149,7 @@ class X509CertificateObject extends X509CertificateImpl implements PKCS12BagAttr
                 if (this.hashValue != x509CertificateObject.hashValue) {
                     return false;
                 }
-            } else if ((this.internalCertificateValue == null || x509CertificateObject.internalCertificateValue == null) && (signature = this.f4638c.getSignature()) != null && !signature.equals((ASN1Primitive) x509CertificateObject.f4638c.getSignature())) {
+            } else if ((this.internalCertificateValue == null || x509CertificateObject.internalCertificateValue == null) && (signature = this.c.getSignature()) != null && !signature.equals((ASN1Primitive) x509CertificateObject.c.getSignature())) {
                 return false;
             }
         }

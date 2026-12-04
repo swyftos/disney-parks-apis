@@ -8,7 +8,7 @@ import com.facebook.react.module.annotations.ReactModule;
 import com.facebook.react.turbomodule.core.interfaces.CallInvokerHolder;
 import java.lang.ref.WeakReference;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @ReactModule(name = "Worklets")
 public class WorkletsModule extends WorkletsSpec {
     public static final String NAME = "Worklets";
@@ -25,7 +25,7 @@ public class WorkletsModule extends WorkletsSpec {
         System.loadLibrary("rnworklets");
     }
 
-    @Override // com.worklets.NativeWorkletsSpec, com.facebook.react.bridge.NativeModule
+    @Override // com.worklets.NativeWorkletsSpec
     @NonNull
     public String getName() {
         return "Worklets";

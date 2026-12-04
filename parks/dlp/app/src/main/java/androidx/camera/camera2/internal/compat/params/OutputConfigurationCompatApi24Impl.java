@@ -3,7 +3,7 @@ package androidx.camera.camera2.internal.compat.params;
 import android.hardware.camera2.params.OutputConfiguration;
 import android.view.Surface;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 abstract class OutputConfigurationCompatApi24Impl extends OutputConfigurationCompatBaseImpl {
     @Override // androidx.camera.camera2.internal.compat.params.OutputConfigurationCompat.OutputConfigurationCompatImpl
     public abstract Object getOutputConfiguration();

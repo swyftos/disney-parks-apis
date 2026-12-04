@@ -15,6 +15,7 @@ import androidx.media3.database.DatabaseProvider;
 import androidx.media3.datasource.DataSource;
 import androidx.media3.datasource.cache.Cache;
 import androidx.media3.datasource.cache.CacheDataSource;
+import androidx.media3.exoplayer.DefaultLoadControl;
 import androidx.media3.exoplayer.scheduler.Requirements;
 import androidx.media3.exoplayer.scheduler.RequirementsWatcher;
 import java.io.IOException;
@@ -26,7 +27,7 @@ import java.util.List;
 import java.util.concurrent.CopyOnWriteArraySet;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class DownloadManager {
     public static final int DEFAULT_MAX_PARALLEL_DOWNLOADS = 3;
@@ -506,7 +507,7 @@ public final class DownloadManager {
                         this.downloads.add(downloads.getDownload());
                     }
                 } catch (IOException e) {
-                    Log.m227e("DownloadManager", "Failed to load index.", e);
+                    Log.e("DownloadManager", "Failed to load index.", e);
                     this.downloads.clear();
                 }
                 Util.closeQuietly(downloads);
@@ -536,7 +537,7 @@ public final class DownloadManager {
                 try {
                     this.downloadIndex.setStopReason(i);
                 } catch (IOException e) {
-                    Log.m227e("DownloadManager", "Failed to set manual stop reason", e);
+                    Log.e("DownloadManager", "Failed to set manual stop reason", e);
                 }
             } else {
                 Download download = getDownload(str, false);
@@ -546,7 +547,7 @@ public final class DownloadManager {
                     try {
                         this.downloadIndex.setStopReason(str, i);
                     } catch (IOException e2) {
-                        Log.m227e("DownloadManager", "Failed to set manual stop reason: " + str, e2);
+                        Log.e("DownloadManager", "Failed to set manual stop reason: " + str, e2);
                     }
                 }
             }
@@ -577,7 +578,7 @@ public final class DownloadManager {
         }
 
         private void addDownload(DownloadRequest downloadRequest, int i) {
-            Download download = getDownload(downloadRequest.f117id, true);
+            Download download = getDownload(downloadRequest.id, true);
             long jCurrentTimeMillis = System.currentTimeMillis();
             if (download != null) {
                 putDownload(DownloadManager.mergeRequest(download, downloadRequest, i, jCurrentTimeMillis));
@@ -590,7 +591,7 @@ public final class DownloadManager {
         private void removeDownload(String str) {
             Download download = getDownload(str, true);
             if (download == null) {
-                Log.m226e("DownloadManager", "Failed to remove nonexistent download: " + str);
+                Log.e("DownloadManager", "Failed to remove nonexistent download: " + str);
                 return;
             }
             putDownloadWithState(download, 5, 0);
@@ -617,7 +618,7 @@ public final class DownloadManager {
                 }
                 downloads.close();
             } catch (IOException unused) {
-                Log.m226e("DownloadManager", "Failed to load downloads.");
+                Log.e("DownloadManager", "Failed to load downloads.");
             }
             for (int i = 0; i < this.downloads.size(); i++) {
                 ArrayList arrayList2 = this.downloads;
@@ -630,7 +631,7 @@ public final class DownloadManager {
             try {
                 this.downloadIndex.setStatesToRemoving();
             } catch (IOException e) {
-                Log.m227e("DownloadManager", "Failed to update index.", e);
+                Log.e("DownloadManager", "Failed to update index.", e);
             }
             ArrayList arrayList3 = new ArrayList(this.downloads);
             for (int i3 = 0; i3 < this.downloads.size(); i3++) {
@@ -647,7 +648,7 @@ public final class DownloadManager {
             try {
                 this.downloadIndex.setDownloadingStatesToQueued();
             } catch (IOException e) {
-                Log.m227e("DownloadManager", "Failed to update index.", e);
+                Log.e("DownloadManager", "Failed to update index.", e);
             }
             this.downloads.clear();
             this.thread.quit();
@@ -661,7 +662,7 @@ public final class DownloadManager {
             int i = 0;
             for (int i2 = 0; i2 < this.downloads.size(); i2++) {
                 Download download = (Download) this.downloads.get(i2);
-                Task taskSyncQueuedDownload = (Task) this.activeTasks.get(download.request.f117id);
+                Task taskSyncQueuedDownload = (Task) this.activeTasks.get(download.request.id);
                 int i3 = download.state;
                 if (i3 == 0) {
                     taskSyncQueuedDownload = syncQueuedDownload(taskSyncQueuedDownload, download);
@@ -695,7 +696,7 @@ public final class DownloadManager {
                 }
                 Download downloadPutDownloadWithState = putDownloadWithState(download, 2, 0);
                 Task task2 = new Task(downloadPutDownloadWithState.request, this.downloaderFactory.createDownloader(downloadPutDownloadWithState.request), downloadPutDownloadWithState.progress, false, this.minRetryCount, this);
-                this.activeTasks.put(downloadPutDownloadWithState.request.f117id, task2);
+                this.activeTasks.put(downloadPutDownloadWithState.request.id, task2);
                 int i = this.activeDownloadTaskCount;
                 this.activeDownloadTaskCount = i + 1;
                 if (i == 0) {
@@ -723,7 +724,7 @@ public final class DownloadManager {
                     return;
                 }
                 Task task2 = new Task(download.request, this.downloaderFactory.createDownloader(download.request), download.progress, true, this.minRetryCount, this);
-                this.activeTasks.put(download.request.f117id, task2);
+                this.activeTasks.put(download.request.id, task2);
                 this.hasActiveRemoveTask = true;
                 task2.start();
                 return;
@@ -735,7 +736,7 @@ public final class DownloadManager {
         }
 
         private void onContentLengthChanged(Task task, long j) {
-            Download download = (Download) Assertions.checkNotNull(getDownload(task.request.f117id, false));
+            Download download = (Download) Assertions.checkNotNull(getDownload(task.request.id, false));
             if (j == download.contentLength || j == -1) {
                 return;
             }
@@ -743,7 +744,7 @@ public final class DownloadManager {
         }
 
         private void onTaskStopped(Task task) {
-            String str = task.request.f117id;
+            String str = task.request.id;
             this.activeTasks.remove(str);
             boolean z = task.isRemove;
             if (z) {
@@ -761,7 +762,7 @@ public final class DownloadManager {
             }
             Exception exc = task.finalException;
             if (exc != null) {
-                Log.m227e("DownloadManager", "Task failed: " + task.request + ", " + z, exc);
+                Log.e("DownloadManager", "Task failed: " + task.request + ", " + z, exc);
             }
             Download download = (Download) Assertions.checkNotNull(getDownload(str, false));
             int i2 = download.state;
@@ -779,11 +780,11 @@ public final class DownloadManager {
 
         private void onDownloadTaskStopped(Download download, Exception exc) {
             Download download2 = new Download(download.request, exc == null ? 3 : 4, download.startTimeMs, System.currentTimeMillis(), download.contentLength, download.stopReason, exc == null ? 0 : 1, download.progress);
-            this.downloads.remove(getDownloadIndex(download2.request.f117id));
+            this.downloads.remove(getDownloadIndex(download2.request.id));
             try {
                 this.downloadIndex.putDownload(download2);
             } catch (IOException e) {
-                Log.m227e("DownloadManager", "Failed to update index.", e);
+                Log.e("DownloadManager", "Failed to update index.", e);
             }
             this.mainHandler.obtainMessage(3, new DownloadUpdate(download2, false, new ArrayList(this.downloads), exc)).sendToTarget();
         }
@@ -794,11 +795,11 @@ public final class DownloadManager {
                 putDownloadWithState(download, i == 0 ? 0 : 1, i);
                 syncTasks();
             } else {
-                this.downloads.remove(getDownloadIndex(download.request.f117id));
+                this.downloads.remove(getDownloadIndex(download.request.id));
                 try {
-                    this.downloadIndex.removeDownload(download.request.f117id);
+                    this.downloadIndex.removeDownload(download.request.id);
                 } catch (IOException unused) {
-                    Log.m226e("DownloadManager", "Failed to remove from database");
+                    Log.e("DownloadManager", "Failed to remove from database");
                 }
                 this.mainHandler.obtainMessage(3, new DownloadUpdate(download, true, new ArrayList(this.downloads), null)).sendToTarget();
             }
@@ -811,7 +812,7 @@ public final class DownloadManager {
                     try {
                         this.downloadIndex.putDownload(download);
                     } catch (IOException e) {
-                        Log.m227e("DownloadManager", "Failed to update index.", e);
+                        Log.e("DownloadManager", "Failed to update index.", e);
                     }
                 }
             }
@@ -830,7 +831,7 @@ public final class DownloadManager {
         private Download putDownload(Download download) {
             int i = download.state;
             Assertions.checkState((i == 3 || i == 4) ? false : true);
-            int downloadIndex = getDownloadIndex(download.request.f117id);
+            int downloadIndex = getDownloadIndex(download.request.id);
             if (downloadIndex == -1) {
                 this.downloads.add(download);
                 Collections.sort(this.downloads, new DownloadManager$InternalHandler$$ExternalSyntheticLambda0());
@@ -844,7 +845,7 @@ public final class DownloadManager {
             try {
                 this.downloadIndex.putDownload(download);
             } catch (IOException e) {
-                Log.m227e("DownloadManager", "Failed to update index.", e);
+                Log.e("DownloadManager", "Failed to update index.", e);
             }
             this.mainHandler.obtainMessage(3, new DownloadUpdate(download, false, new ArrayList(this.downloads), null)).sendToTarget();
             return download;
@@ -861,14 +862,14 @@ public final class DownloadManager {
             try {
                 return this.downloadIndex.getDownload(str);
             } catch (IOException e) {
-                Log.m227e("DownloadManager", "Failed to load download: " + str, e);
+                Log.e("DownloadManager", "Failed to load download: " + str, e);
                 return null;
             }
         }
 
         private int getDownloadIndex(String str) {
             for (int i = 0; i < this.downloads.size(); i++) {
-                if (((Download) this.downloads.get(i)).request.f117id.equals(str)) {
+                if (((Download) this.downloads.get(i)).request.id.equals(str)) {
                     return i;
                 }
             }
@@ -971,7 +972,7 @@ public final class DownloadManager {
         }
 
         private static int getRetryDelayMillis(int i) {
-            return Math.min((i - 1) * 1000, 5000);
+            return Math.min((i - 1) * 1000, DefaultLoadControl.DEFAULT_BUFFER_FOR_PLAYBACK_AFTER_REBUFFER_MS);
         }
     }
 

@@ -1,12 +1,10 @@
 package org.bouncycastle.bcpg;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface PublicKeyAlgorithmTags {
     public static final int DIFFIE_HELLMAN = 21;
     public static final int DSA = 17;
-
-    /* JADX INFO: renamed from: EC */
-    public static final int f4105EC = 18;
+    public static final int EC = 18;
     public static final int ECDH = 18;
     public static final int ECDSA = 19;
     public static final int EDDSA = 22;

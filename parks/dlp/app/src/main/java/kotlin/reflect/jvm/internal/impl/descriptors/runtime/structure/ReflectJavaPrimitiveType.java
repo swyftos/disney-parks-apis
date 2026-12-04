@@ -10,15 +10,15 @@ import kotlin.reflect.jvm.internal.impl.resolve.jvm.JvmPrimitiveType;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class ReflectJavaPrimitiveType extends ReflectJavaType implements JavaPrimitiveType {
     private final Collection annotations;
     private final boolean isDeprecatedInJavaDoc;
     private final Class reflectType;
 
-    public ReflectJavaPrimitiveType(@NotNull Class<?> reflectType) {
-        Intrinsics.checkNotNullParameter(reflectType, "reflectType");
-        this.reflectType = reflectType;
+    public ReflectJavaPrimitiveType(@NotNull Class<?> cls) {
+        Intrinsics.checkNotNullParameter(cls, "reflectType");
+        this.reflectType = cls;
         this.annotations = CollectionsKt.emptyList();
     }
 

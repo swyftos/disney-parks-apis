@@ -2,11 +2,6 @@ package com.urbanairship.messagecenter;
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import androidx.camera.video.AudioStats;
-import ch.qos.logback.core.CoreConstants;
-import com.disney.p026id.android.tracker.OneIDTrackerEvent;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
 import com.urbanairship.UALog;
 import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonExtensionsKt;
@@ -14,6 +9,7 @@ import com.urbanairship.json.JsonList;
 import com.urbanairship.json.JsonMap;
 import com.urbanairship.json.JsonValue;
 import com.urbanairship.json.matchers.ExactValueMatcher;
+import com.urbanairship.preferencecenter.data.PreferenceCenterConfig;
 import com.urbanairship.util.DateUtils;
 import java.util.Comparator;
 import java.util.Date;
@@ -32,6 +28,7 @@ import kotlin.jvm.JvmStatic;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.LongCompanionObject;
 import kotlin.jvm.internal.Reflection;
 import kotlin.jvm.internal.SourceDebugExtension;
 import kotlin.reflect.KClass;
@@ -39,9 +36,9 @@ import kotlinx.parcelize.Parcelize;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @Parcelize
-@Metadata(m1835d1 = {"\u0000V\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010$\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\b\u001f\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u0000\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0007\u0018\u0000 I2\u00020\u0001:\u0001IB}\b\u0000\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0003\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\b\u0010\b\u001a\u0004\u0018\u00010\u0007\u0012\u0006\u0010\t\u001a\u00020\n\u0012\u0016\u0010\u000b\u001a\u0012\u0012\u0004\u0012\u00020\u0003\u0012\u0006\u0012\u0004\u0018\u00010\u0003\u0018\u00010\f\u0012\u0006\u0010\r\u001a\u00020\u0003\u0012\b\u0010\u000e\u001a\u0004\u0018\u00010\u000f\u0012\u0006\u0010\u0010\u001a\u00020\u000f\u0012\b\b\u0002\u0010\u0011\u001a\u00020\n\u0012\u0006\u0010\u0012\u001a\u00020\n¢\u0006\u0002\u0010\u0013J\b\u0010;\u001a\u00020<H\u0007J\t\u0010=\u001a\u00020>HÖ\u0001J\u0013\u0010?\u001a\u00020\n2\b\u0010@\u001a\u0004\u0018\u00010AH\u0096\u0002J\b\u0010B\u001a\u00020>H\u0016J\b\u0010C\u001a\u00020<H\u0007J\b\u0010D\u001a\u00020<H\u0007J\u0019\u0010E\u001a\u00020<2\u0006\u0010F\u001a\u00020G2\u0006\u0010H\u001a\u00020>HÖ\u0001R\u0011\u0010\u0005\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0015R\u0013\u0010\b\u001a\u0004\u0018\u00010\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0017R!\u0010\u000b\u001a\u0012\u0012\u0004\u0012\u00020\u0003\u0012\u0006\u0012\u0004\u0018\u00010\u0003\u0018\u00010\f¢\u0006\b\n\u0000\u001a\u0004\b\u0018\u0010\u0019R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u001a\u0010\u0015R\u0014\u0010\u001b\u001a\u00020\u001c8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u001d\u0010\u001eR\u0017\u0010\u001f\u001a\u00020\n8F¢\u0006\f\u0012\u0004\b \u0010!\u001a\u0004\b\u001f\u0010\"R\u001a\u0010\u0012\u001a\u00020\nX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b#\u0010\"\"\u0004\b$\u0010%R\u0017\u0010&\u001a\u00020\n8F¢\u0006\f\u0012\u0004\b'\u0010!\u001a\u0004\b&\u0010\"R\u0017\u0010(\u001a\u00020\n¢\u0006\u000e\n\u0000\u0012\u0004\b)\u0010!\u001a\u0004\b(\u0010\"R\u0011\u0010\t\u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\"R\u001a\u0010\u0011\u001a\u00020\nX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b*\u0010\"\"\u0004\b+\u0010%R#\u0010,\u001a\u0004\u0018\u00010\u00038FX\u0086\u0084\u0002¢\u0006\u0012\n\u0004\b/\u00100\u0012\u0004\b-\u0010!\u001a\u0004\b.\u0010\u0015R\u0014\u0010\r\u001a\u00020\u0003X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b1\u0010\u0015R\u0014\u0010\u0010\u001a\u00020\u000fX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b2\u00103R\u0016\u0010\u000e\u001a\u0004\u0018\u00010\u000fX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b4\u00103R\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b5\u0010\u0017R#\u00106\u001a\u0004\u0018\u00010\u00038FX\u0086\u0084\u0002¢\u0006\u0012\n\u0004\b9\u00100\u0012\u0004\b7\u0010!\u001a\u0004\b8\u0010\u0015R\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b:\u0010\u0015¨\u0006J"}, m1836d2 = {"Lcom/urbanairship/messagecenter/Message;", "Landroid/os/Parcelable;", "id", "", "title", "bodyUrl", "sentDate", "Ljava/util/Date;", "expirationDate", "isUnread", "", "extras", "", "messageUrl", OneIDTrackerEvent.EVENT_PARAM_REPORTING, "Lcom/urbanairship/json/JsonValue;", "rawMessageJson", "isUnreadClient", "isDeletedClient", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Date;Ljava/util/Date;ZLjava/util/Map;Ljava/lang/String;Lcom/urbanairship/json/JsonValue;Lcom/urbanairship/json/JsonValue;ZZ)V", "getBodyUrl", "()Ljava/lang/String;", "getExpirationDate", "()Ljava/util/Date;", "getExtras", "()Ljava/util/Map;", "getId", "inbox", "Lcom/urbanairship/messagecenter/Inbox;", "getInbox", "()Lcom/urbanairship/messagecenter/Inbox;", "isDeleted", "isDeleted$annotations", "()V", "()Z", "isDeletedClient$urbanairship_message_center_release", "setDeletedClient$urbanairship_message_center_release", "(Z)V", "isExpired", "isExpired$annotations", "isRead", "isRead$annotations", "isUnreadClient$urbanairship_message_center_release", "setUnreadClient$urbanairship_message_center_release", "listIconUrl", "getListIconUrl$annotations", "getListIconUrl", "listIconUrl$delegate", "Lkotlin/Lazy;", "getMessageUrl$urbanairship_message_center_release", "getRawMessageJson$urbanairship_message_center_release", "()Lcom/urbanairship/json/JsonValue;", "getReporting$urbanairship_message_center_release", "getSentDate", "subtitle", "getSubtitle$annotations", "getSubtitle", "subtitle$delegate", "getTitle", "delete", "", "describeContents", "", ExactValueMatcher.EQUALS_VALUE_KEY, ETCPaymentMethod.OTHER, "", "hashCode", "markRead", "markUnread", "writeToParcel", "parcel", "Landroid/os/Parcel;", "flags", "Companion", "urbanairship-message-center_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+@Metadata(d1 = {"\u0000V\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010$\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0018\u0002\n\u0002\b\u001f\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u0000\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0007\u0018\u0000 I2\u00020\u0001:\u0001IB}\b\u0000\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0003\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\b\u0010\b\u001a\u0004\u0018\u00010\u0007\u0012\u0006\u0010\t\u001a\u00020\n\u0012\u0016\u0010\u000b\u001a\u0012\u0012\u0004\u0012\u00020\u0003\u0012\u0006\u0012\u0004\u0018\u00010\u0003\u0018\u00010\f\u0012\u0006\u0010\r\u001a\u00020\u0003\u0012\b\u0010\u000e\u001a\u0004\u0018\u00010\u000f\u0012\u0006\u0010\u0010\u001a\u00020\u000f\u0012\b\b\u0002\u0010\u0011\u001a\u00020\n\u0012\u0006\u0010\u0012\u001a\u00020\n¢\u0006\u0002\u0010\u0013J\b\u0010;\u001a\u00020<H\u0007J\t\u0010=\u001a\u00020>HÖ\u0001J\u0013\u0010?\u001a\u00020\n2\b\u0010@\u001a\u0004\u0018\u00010AH\u0096\u0002J\b\u0010B\u001a\u00020>H\u0016J\b\u0010C\u001a\u00020<H\u0007J\b\u0010D\u001a\u00020<H\u0007J\u0019\u0010E\u001a\u00020<2\u0006\u0010F\u001a\u00020G2\u0006\u0010H\u001a\u00020>HÖ\u0001R\u0011\u0010\u0005\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0015R\u0013\u0010\b\u001a\u0004\u0018\u00010\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0017R!\u0010\u000b\u001a\u0012\u0012\u0004\u0012\u00020\u0003\u0012\u0006\u0012\u0004\u0018\u00010\u0003\u0018\u00010\f¢\u0006\b\n\u0000\u001a\u0004\b\u0018\u0010\u0019R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u001a\u0010\u0015R\u0014\u0010\u001b\u001a\u00020\u001c8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u001d\u0010\u001eR\u0017\u0010\u001f\u001a\u00020\n8F¢\u0006\f\u0012\u0004\b \u0010!\u001a\u0004\b\u001f\u0010\"R\u001a\u0010\u0012\u001a\u00020\nX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b#\u0010\"\"\u0004\b$\u0010%R\u0017\u0010&\u001a\u00020\n8F¢\u0006\f\u0012\u0004\b'\u0010!\u001a\u0004\b&\u0010\"R\u0017\u0010(\u001a\u00020\n¢\u0006\u000e\n\u0000\u0012\u0004\b)\u0010!\u001a\u0004\b(\u0010\"R\u0011\u0010\t\u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\"R\u001a\u0010\u0011\u001a\u00020\nX\u0080\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b*\u0010\"\"\u0004\b+\u0010%R#\u0010,\u001a\u0004\u0018\u00010\u00038FX\u0086\u0084\u0002¢\u0006\u0012\n\u0004\b/\u00100\u0012\u0004\b-\u0010!\u001a\u0004\b.\u0010\u0015R\u0014\u0010\r\u001a\u00020\u0003X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b1\u0010\u0015R\u0014\u0010\u0010\u001a\u00020\u000fX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b2\u00103R\u0016\u0010\u000e\u001a\u0004\u0018\u00010\u000fX\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b4\u00103R\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b5\u0010\u0017R#\u00106\u001a\u0004\u0018\u00010\u00038FX\u0086\u0084\u0002¢\u0006\u0012\n\u0004\b9\u00100\u0012\u0004\b7\u0010!\u001a\u0004\b8\u0010\u0015R\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b:\u0010\u0015¨\u0006J"}, d2 = {"Lcom/urbanairship/messagecenter/Message;", "Landroid/os/Parcelable;", PreferenceCenterConfig.KEY_ID, "", "title", "bodyUrl", "sentDate", "Ljava/util/Date;", "expirationDate", "isUnread", "", "extras", "", "messageUrl", "reporting", "Lcom/urbanairship/json/JsonValue;", "rawMessageJson", "isUnreadClient", "isDeletedClient", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/Date;Ljava/util/Date;ZLjava/util/Map;Ljava/lang/String;Lcom/urbanairship/json/JsonValue;Lcom/urbanairship/json/JsonValue;ZZ)V", "getBodyUrl", "()Ljava/lang/String;", "getExpirationDate", "()Ljava/util/Date;", "getExtras", "()Ljava/util/Map;", "getId", "inbox", "Lcom/urbanairship/messagecenter/Inbox;", "getInbox", "()Lcom/urbanairship/messagecenter/Inbox;", "isDeleted", "isDeleted$annotations", "()V", "()Z", "isDeletedClient$urbanairship_message_center_release", "setDeletedClient$urbanairship_message_center_release", "(Z)V", "isExpired", "isExpired$annotations", "isRead", "isRead$annotations", "isUnreadClient$urbanairship_message_center_release", "setUnreadClient$urbanairship_message_center_release", "listIconUrl", "getListIconUrl$annotations", "getListIconUrl", "listIconUrl$delegate", "Lkotlin/Lazy;", "getMessageUrl$urbanairship_message_center_release", "getRawMessageJson$urbanairship_message_center_release", "()Lcom/urbanairship/json/JsonValue;", "getReporting$urbanairship_message_center_release", "getSentDate", "subtitle", "getSubtitle$annotations", "getSubtitle", "subtitle$delegate", "getTitle", "delete", "", "describeContents", "", ExactValueMatcher.EQUALS_VALUE_KEY, "other", "", "hashCode", "markRead", "markUnread", "writeToParcel", "parcel", "Landroid/os/Parcel;", "flags", "Companion", "urbanairship-message-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 public final class Message implements Parcelable {
 
     @NotNull
@@ -115,7 +112,7 @@ public final class Message implements Parcelable {
         }
     };
 
-    @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
     public static final class Creator implements Parcelable.Creator<Message> {
         /* JADX WARN: Can't rename method to resolve collision */
         @Override // android.os.Parcelable.Creator
@@ -244,30 +241,30 @@ public final class Message implements Parcelable {
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                             strOptString = (String) Long.valueOf(jsonValue2.getLong(0L));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                            strOptString = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue2.getLong(0L)));
+                            strOptString = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue2.getLong(0L)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                            strOptString = (String) Double.valueOf(jsonValue2.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                            strOptString = (String) Double.valueOf(jsonValue2.getDouble(0.0d));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                            strOptString = (String) Float.valueOf(jsonValue2.getFloat(BitmapDescriptorFactory.HUE_RED));
+                            strOptString = (String) Float.valueOf(jsonValue2.getFloat(0.0f));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class)) || Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.TYPE))) {
                             strOptString = (String) Integer.valueOf(jsonValue2.getInt(0));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                            strOptString = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue2.getInt(0)));
+                            strOptString = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue2.getInt(0)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                             strOptString = (String) jsonValue2.optList();
                         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
                             strOptString = (String) jsonValue2.optMap();
                         } else {
                             if (!Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field '" + Message.KEY_LIST_ICON + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field '" + Message.KEY_LIST_ICON + '\'');
                             }
-                            strOptString = (String) jsonValue2.toJsonValue();
+                            strOptString = (String) jsonValue2.getJsonValue();
                         }
                         return strOptString;
                     }
                     return null;
                 } catch (Exception e) {
-                    UALog.m1756w(e, "Failed to get Message Center Message list icon!", new Object[0]);
+                    UALog.w(e, "Failed to get Message Center Message list icon!", new Object[0]);
                     return null;
                 }
             }
@@ -436,7 +433,7 @@ public final class Message implements Parcelable {
         return Objects.hash(this.id, this.title, this.extras, this.bodyUrl, this.sentDate, this.expirationDate, Boolean.valueOf(this.isUnread), this.messageUrl, this.reporting, this.rawMessageJson, Boolean.valueOf(this.isUnreadClient), Boolean.valueOf(this.isDeletedClient), Boolean.valueOf(this.isRead));
     }
 
-    @Metadata(m1835d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\r\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J'\u0010\u0018\u001a\u0004\u0018\u00010\u00132\u0006\u0010\u0019\u001a\u00020\u001a2\u0006\u0010\u001b\u001a\u00020\u001c2\u0006\u0010\u001d\u001a\u00020\u001cH\u0000¢\u0006\u0002\b\u001eR\u000e\u0010\u0003\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000R,\u0010\u0011\u001a\u0012\u0012\u0004\u0012\u00020\u00130\u0012j\b\u0012\u0004\u0012\u00020\u0013`\u00148\u0006X\u0087\u0004¢\u0006\u000e\n\u0000\u0012\u0004\b\u0015\u0010\u0002\u001a\u0004\b\u0016\u0010\u0017¨\u0006\u001f"}, m1836d2 = {"Lcom/urbanairship/messagecenter/Message$Companion;", "", "()V", "EXTRA_SUBTITLE", "", "KEY_BODY_URL", "KEY_EXPIRATION_DATE", "KEY_EXTRAS", "KEY_ICONS", "KEY_ID", "KEY_IS_UNREAD", "KEY_LIST_ICON", "KEY_MESSAGE_READ_URL", "KEY_MESSAGE_REPORTING", "KEY_MESSAGE_URL", "KEY_SENT_DATE", "KEY_TITLE", "SENT_DATE_COMPARATOR", "Ljava/util/Comparator;", "Lcom/urbanairship/messagecenter/Message;", "Lkotlin/Comparator;", "getSENT_DATE_COMPARATOR$annotations", "getSENT_DATE_COMPARATOR", "()Ljava/util/Comparator;", "create", "payload", "Lcom/urbanairship/json/JsonValue;", "isUnreadClient", "", "isDeleted", "create$urbanairship_message_center_release", "urbanairship-message-center_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\r\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J'\u0010\u0018\u001a\u0004\u0018\u00010\u00132\u0006\u0010\u0019\u001a\u00020\u001a2\u0006\u0010\u001b\u001a\u00020\u001c2\u0006\u0010\u001d\u001a\u00020\u001cH\u0000¢\u0006\u0002\b\u001eR\u000e\u0010\u0003\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000R,\u0010\u0011\u001a\u0012\u0012\u0004\u0012\u00020\u00130\u0012j\b\u0012\u0004\u0012\u00020\u0013`\u00148\u0006X\u0087\u0004¢\u0006\u000e\n\u0000\u0012\u0004\b\u0015\u0010\u0002\u001a\u0004\b\u0016\u0010\u0017¨\u0006\u001f"}, d2 = {"Lcom/urbanairship/messagecenter/Message$Companion;", "", "()V", "EXTRA_SUBTITLE", "", "KEY_BODY_URL", "KEY_EXPIRATION_DATE", "KEY_EXTRAS", "KEY_ICONS", "KEY_ID", "KEY_IS_UNREAD", "KEY_LIST_ICON", "KEY_MESSAGE_READ_URL", "KEY_MESSAGE_REPORTING", "KEY_MESSAGE_URL", "KEY_SENT_DATE", "KEY_TITLE", "SENT_DATE_COMPARATOR", "Ljava/util/Comparator;", "Lcom/urbanairship/messagecenter/Message;", "Lkotlin/Comparator;", "getSENT_DATE_COMPARATOR$annotations", "getSENT_DATE_COMPARATOR", "()Ljava/util/Comparator;", "create", "payload", "Lcom/urbanairship/json/JsonValue;", "isUnreadClient", "", "isDeleted", "create$urbanairship_message_center_release", "urbanairship-message-center_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     @SourceDebugExtension({"SMAP\nMessage.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Message.kt\ncom/urbanairship/messagecenter/Message$Companion\n+ 2 JsonExtensions.kt\ncom/urbanairship/json/JsonExtensionsKt\n+ 3 Maps.kt\nkotlin/collections/MapsKt__MapsKt\n+ 4 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n+ 5 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,206:1\n44#2,15:207\n44#2,15:222\n44#2,15:243\n79#2,16:258\n79#2,16:275\n79#2,16:291\n44#2,15:307\n453#3:237\n403#3:238\n1238#4,4:239\n1#5:274\n*S KotlinDebug\n*F\n+ 1 Message.kt\ncom/urbanairship/messagecenter/Message$Companion\n*L\n175#1:207,15\n176#1:222,15\n178#1:243,15\n179#1:258,16\n181#1:275,16\n183#1:291,16\n184#1:307,15\n177#1:237\n177#1:238\n177#1:239,4\n*E\n"})
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
@@ -467,7 +464,7 @@ public final class Message implements Parcelable {
                 Intrinsics.checkNotNullExpressionValue(jsonMapRequireMap, "requireMap(...)");
                 JsonValue jsonValue = jsonMapRequireMap.get("message_id");
                 if (jsonValue == null) {
-                    throw new JsonException("Missing required field: 'message_id" + CoreConstants.SINGLE_QUOTE_CHAR);
+                    throw new JsonException("Missing required field: 'message_id'");
                 }
                 KClass orCreateKotlinClass = Reflection.getOrCreateKotlinClass(String.class);
                 if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(String.class))) {
@@ -485,15 +482,15 @@ public final class Message implements Parcelable {
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                     strOptString = (String) Long.valueOf(jsonValue.getLong(0L));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                    strOptString = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue.getLong(0L)));
+                    strOptString = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue.getLong(0L)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                    strOptString = (String) Double.valueOf(jsonValue.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                    strOptString = (String) Double.valueOf(jsonValue.getDouble(0.0d));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                    strOptString = (String) Float.valueOf(jsonValue.getFloat(BitmapDescriptorFactory.HUE_RED));
+                    strOptString = (String) Float.valueOf(jsonValue.getFloat(0.0f));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
                     strOptString = (String) Integer.valueOf(jsonValue.getInt(0));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                    strOptString = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue.getInt(0)));
+                    strOptString = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue.getInt(0)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                     Object objOptList = jsonValue.optList();
                     if (objOptList == null) {
@@ -508,9 +505,9 @@ public final class Message implements Parcelable {
                     strOptString = (String) objOptMap;
                 } else {
                     if (!Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'message_id" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'message_id'");
                     }
-                    Object jsonValue2 = jsonValue.toJsonValue();
+                    Object jsonValue2 = jsonValue.getJsonValue();
                     if (jsonValue2 == null) {
                         throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                     }
@@ -519,7 +516,7 @@ public final class Message implements Parcelable {
                 String str = strOptString;
                 JsonValue jsonValue3 = jsonMapRequireMap.get("title");
                 if (jsonValue3 == null) {
-                    throw new JsonException("Missing required field: 'title" + CoreConstants.SINGLE_QUOTE_CHAR);
+                    throw new JsonException("Missing required field: 'title'");
                 }
                 KClass orCreateKotlinClass2 = Reflection.getOrCreateKotlinClass(String.class);
                 if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(String.class))) {
@@ -537,15 +534,15 @@ public final class Message implements Parcelable {
                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                     strOptString2 = (String) Long.valueOf(jsonValue3.getLong(0L));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                    strOptString2 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue3.getLong(0L)));
+                    strOptString2 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue3.getLong(0L)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                    strOptString2 = (String) Double.valueOf(jsonValue3.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                    strOptString2 = (String) Double.valueOf(jsonValue3.getDouble(0.0d));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                    strOptString2 = (String) Float.valueOf(jsonValue3.getFloat(BitmapDescriptorFactory.HUE_RED));
+                    strOptString2 = (String) Float.valueOf(jsonValue3.getFloat(0.0f));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class))) {
                     strOptString2 = (String) Integer.valueOf(jsonValue3.getInt(0));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                    strOptString2 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue3.getInt(0)));
+                    strOptString2 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue3.getInt(0)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                     Object objOptList2 = jsonValue3.optList();
                     if (objOptList2 == null) {
@@ -560,9 +557,9 @@ public final class Message implements Parcelable {
                     strOptString2 = (String) objOptMap2;
                 } else {
                     if (!Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'title" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'title'");
                     }
-                    Object jsonValue4 = jsonValue3.toJsonValue();
+                    Object jsonValue4 = jsonValue3.getJsonValue();
                     if (jsonValue4 == null) {
                         throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                     }
@@ -581,7 +578,7 @@ public final class Message implements Parcelable {
                 }
                 JsonValue jsonValue5 = jsonMapRequireMap.get(Message.KEY_BODY_URL);
                 if (jsonValue5 == null) {
-                    throw new JsonException("Missing required field: '" + Message.KEY_BODY_URL + CoreConstants.SINGLE_QUOTE_CHAR);
+                    throw new JsonException("Missing required field: '" + Message.KEY_BODY_URL + '\'');
                 }
                 KClass orCreateKotlinClass3 = Reflection.getOrCreateKotlinClass(String.class);
                 if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(String.class))) {
@@ -599,15 +596,15 @@ public final class Message implements Parcelable {
                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                     strOptString3 = (String) Long.valueOf(jsonValue5.getLong(0L));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                    strOptString3 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue5.getLong(0L)));
+                    strOptString3 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue5.getLong(0L)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                    strOptString3 = (String) Double.valueOf(jsonValue5.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                    strOptString3 = (String) Double.valueOf(jsonValue5.getDouble(0.0d));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                    strOptString3 = (String) Float.valueOf(jsonValue5.getFloat(BitmapDescriptorFactory.HUE_RED));
+                    strOptString3 = (String) Float.valueOf(jsonValue5.getFloat(0.0f));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.class))) {
                     strOptString3 = (String) Integer.valueOf(jsonValue5.getInt(0));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                    strOptString3 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue5.getInt(0)));
+                    strOptString3 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue5.getInt(0)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                     Object objOptList3 = jsonValue5.optList();
                     if (objOptList3 == null) {
@@ -622,9 +619,9 @@ public final class Message implements Parcelable {
                     strOptString3 = (String) objOptMap3;
                 } else {
                     if (!Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field '" + Message.KEY_BODY_URL + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field '" + Message.KEY_BODY_URL + '\'');
                     }
-                    Object jsonValue6 = jsonValue5.toJsonValue();
+                    Object jsonValue6 = jsonValue5.getJsonValue();
                     if (jsonValue6 == null) {
                         throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                     }
@@ -651,15 +648,15 @@ public final class Message implements Parcelable {
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                         strOptString4 = (String) Long.valueOf(jsonValue7.getLong(0L));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                        strOptString4 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue7.getLong(0L)));
+                        strOptString4 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue7.getLong(0L)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        strOptString4 = (String) Double.valueOf(jsonValue7.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        strOptString4 = (String) Double.valueOf(jsonValue7.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                        strOptString4 = (String) Float.valueOf(jsonValue7.getFloat(BitmapDescriptorFactory.HUE_RED));
+                        strOptString4 = (String) Float.valueOf(jsonValue7.getFloat(0.0f));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.class)) || Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.TYPE))) {
                         strOptString4 = (String) Integer.valueOf(jsonValue7.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                        strOptString4 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue7.getInt(0)));
+                        strOptString4 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue7.getInt(0)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                         Object objOptList4 = jsonValue7.optList();
                         if (objOptList4 == null) {
@@ -674,9 +671,9 @@ public final class Message implements Parcelable {
                         strOptString4 = (String) objOptMap4;
                     } else {
                         if (!Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                            throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field '" + Message.KEY_SENT_DATE + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field '" + Message.KEY_SENT_DATE + '\'');
                         }
-                        Object jsonValue8 = jsonValue7.toJsonValue();
+                        Object jsonValue8 = jsonValue7.getJsonValue();
                         if (jsonValue8 == null) {
                             throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                         }
@@ -704,15 +701,15 @@ public final class Message implements Parcelable {
                     } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                         strOptString5 = (String) Long.valueOf(jsonValue9.getLong(0L));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                        strOptString5 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue9.getLong(0L)));
+                        strOptString5 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue9.getLong(0L)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        strOptString5 = (String) Double.valueOf(jsonValue9.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        strOptString5 = (String) Double.valueOf(jsonValue9.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                        strOptString5 = (String) Float.valueOf(jsonValue9.getFloat(BitmapDescriptorFactory.HUE_RED));
+                        strOptString5 = (String) Float.valueOf(jsonValue9.getFloat(0.0f));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Integer.class)) || Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Integer.TYPE))) {
                         strOptString5 = (String) Integer.valueOf(jsonValue9.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                        strOptString5 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue9.getInt(0)));
+                        strOptString5 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue9.getInt(0)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                         Object objOptList5 = jsonValue9.optList();
                         if (objOptList5 == null) {
@@ -727,16 +724,16 @@ public final class Message implements Parcelable {
                         strOptString5 = (String) objOptMap5;
                     } else {
                         if (!Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                            throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field '" + Message.KEY_EXPIRATION_DATE + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field '" + Message.KEY_EXPIRATION_DATE + '\'');
                         }
-                        Object jsonValue10 = jsonValue9.toJsonValue();
+                        Object jsonValue10 = jsonValue9.getJsonValue();
                         if (jsonValue10 == null) {
                             throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                         }
                         strOptString5 = (String) jsonValue10;
                     }
                 }
-                Date date2 = strOptString5 != null ? new Date(DateUtils.parseIso8601(strOptString5, Long.MAX_VALUE)) : null;
+                Date date2 = strOptString5 != null ? new Date(DateUtils.parseIso8601(strOptString5, LongCompanionObject.MAX_VALUE)) : null;
                 JsonValue jsonValue11 = jsonMapRequireMap.get(Message.KEY_IS_UNREAD);
                 if (jsonValue11 == null) {
                     boolValueOf = null;
@@ -749,30 +746,30 @@ public final class Message implements Parcelable {
                     } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                         boolValueOf = (Boolean) Long.valueOf(jsonValue11.getLong(0L));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                        boolValueOf = (Boolean) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue11.getLong(0L)));
+                        boolValueOf = (Boolean) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue11.getLong(0L)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        boolValueOf = (Boolean) Double.valueOf(jsonValue11.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        boolValueOf = (Boolean) Double.valueOf(jsonValue11.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                        boolValueOf = (Boolean) Float.valueOf(jsonValue11.getFloat(BitmapDescriptorFactory.HUE_RED));
+                        boolValueOf = (Boolean) Float.valueOf(jsonValue11.getFloat(0.0f));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(Integer.class)) || Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(Integer.TYPE))) {
                         boolValueOf = (Boolean) Integer.valueOf(jsonValue11.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                        boolValueOf = (Boolean) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue11.getInt(0)));
+                        boolValueOf = (Boolean) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue11.getInt(0)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                         boolValueOf = (Boolean) jsonValue11.optList();
                     } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
                         boolValueOf = (Boolean) jsonValue11.optMap();
                     } else {
                         if (!Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                            throw new JsonException("Invalid type '" + Boolean.class.getSimpleName() + "' for field '" + Message.KEY_IS_UNREAD + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Invalid type '" + Boolean.class.getSimpleName() + "' for field '" + Message.KEY_IS_UNREAD + '\'');
                         }
-                        boolValueOf = (Boolean) jsonValue11.toJsonValue();
+                        boolValueOf = (Boolean) jsonValue11.getJsonValue();
                     }
                 }
                 boolean zBooleanValue = boolValueOf != null ? boolValueOf.booleanValue() : false;
                 JsonValue jsonValue12 = jsonMapRequireMap.get(Message.KEY_MESSAGE_URL);
                 if (jsonValue12 == null) {
-                    throw new JsonException("Missing required field: '" + Message.KEY_MESSAGE_URL + CoreConstants.SINGLE_QUOTE_CHAR);
+                    throw new JsonException("Missing required field: '" + Message.KEY_MESSAGE_URL + '\'');
                 }
                 KClass orCreateKotlinClass7 = Reflection.getOrCreateKotlinClass(String.class);
                 if (Intrinsics.areEqual(orCreateKotlinClass7, Reflection.getOrCreateKotlinClass(String.class))) {
@@ -790,15 +787,15 @@ public final class Message implements Parcelable {
                 } else if (Intrinsics.areEqual(orCreateKotlinClass7, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                     strOptString6 = (String) Long.valueOf(jsonValue12.getLong(0L));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass7, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                    strOptString6 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue12.getLong(0L)));
+                    strOptString6 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue12.getLong(0L)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass7, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                    strOptString6 = (String) Double.valueOf(jsonValue12.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                    strOptString6 = (String) Double.valueOf(jsonValue12.getDouble(0.0d));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass7, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                    strOptString6 = (String) Float.valueOf(jsonValue12.getFloat(BitmapDescriptorFactory.HUE_RED));
+                    strOptString6 = (String) Float.valueOf(jsonValue12.getFloat(0.0f));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass7, Reflection.getOrCreateKotlinClass(Integer.class))) {
                     strOptString6 = (String) Integer.valueOf(jsonValue12.getInt(0));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass7, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                    strOptString6 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue12.getInt(0)));
+                    strOptString6 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue12.getInt(0)));
                 } else if (Intrinsics.areEqual(orCreateKotlinClass7, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                     Object objOptList6 = jsonValue12.optList();
                     if (objOptList6 == null) {
@@ -813,9 +810,9 @@ public final class Message implements Parcelable {
                     strOptString6 = (String) objOptMap6;
                 } else {
                     if (!Intrinsics.areEqual(orCreateKotlinClass7, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field '" + Message.KEY_MESSAGE_URL + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field '" + Message.KEY_MESSAGE_URL + '\'');
                     }
-                    Object jsonValue13 = jsonValue12.toJsonValue();
+                    Object jsonValue13 = jsonValue12.getJsonValue();
                     if (jsonValue13 == null) {
                         throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                     }
@@ -823,11 +820,11 @@ public final class Message implements Parcelable {
                 }
                 String str4 = strOptString6;
                 JsonValue jsonValue14 = jsonMapRequireMap.get(Message.KEY_MESSAGE_REPORTING);
-                JsonValue jsonValue15 = jsonMapRequireMap.toJsonValue();
+                JsonValue jsonValue15 = jsonMapRequireMap.getJsonValue();
                 Intrinsics.checkNotNull(jsonValue15);
                 return new Message(str, str2, str3, date, date2, zBooleanValue, linkedHashMap, str4, jsonValue14, jsonValue15, isUnreadClient, isDeleted);
             } catch (Exception e) {
-                UALog.m1746e(e, "Failed to create message from payload: " + payload, new Object[0]);
+                UALog.e(e, "Failed to create message from payload: " + payload, new Object[0]);
                 return null;
             }
         }

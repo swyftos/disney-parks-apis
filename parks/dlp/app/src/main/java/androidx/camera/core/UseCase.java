@@ -35,7 +35,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public abstract class UseCase {
     private StreamSpec mAttachedStreamSpec;
     private CameraInternal mCamera;
@@ -165,7 +165,7 @@ public abstract class UseCase {
         return builder.getUseCaseConfig();
     }
 
-    public static int snapToSurfaceRotation(@IntRange(from = 0, m4to = 359) int i) {
+    public static int snapToSurfaceRotation(@IntRange(from = 0, to = 359) int i) {
         Preconditions.checkArgumentInRange(i, 0, 359, "orientation");
         if (i >= 315 || i < 45) {
             return 0;
@@ -242,13 +242,13 @@ public abstract class UseCase {
         return ((ImageOutputConfig) this.mCurrentConfig).getAppTargetRotation(-1);
     }
 
-    @IntRange(from = 0, m4to = 359)
+    @IntRange(from = 0, to = 359)
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
     protected int getRelativeRotation(@NonNull CameraInternal cameraInternal) {
         return getRelativeRotation(cameraInternal, false);
     }
 
-    @IntRange(from = 0, m4to = 359)
+    @IntRange(from = 0, to = 359)
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
     protected int getRelativeRotation(@NonNull CameraInternal cameraInternal, boolean z) {
         int sensorRotationDegrees = cameraInternal.getCameraInfoInternal().getSensorRotationDegrees(getTargetRotationInternal());

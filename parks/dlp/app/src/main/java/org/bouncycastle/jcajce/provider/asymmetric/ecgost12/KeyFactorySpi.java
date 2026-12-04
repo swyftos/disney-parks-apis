@@ -21,7 +21,7 @@ import org.bouncycastle.jce.spec.ECParameterSpec;
 import org.bouncycastle.jce.spec.ECPrivateKeySpec;
 import org.bouncycastle.jce.spec.ECPublicKeySpec;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class KeyFactorySpi extends BaseKeyFactorySpi {
     private boolean isValid(ASN1ObjectIdentifier aSN1ObjectIdentifier) {
         return aSN1ObjectIdentifier.equals((ASN1Primitive) RosstandartObjectIdentifiers.id_tc26_gost_3410_12_256) || aSN1ObjectIdentifier.equals((ASN1Primitive) RosstandartObjectIdentifiers.id_tc26_gost_3410_12_512) || aSN1ObjectIdentifier.equals((ASN1Primitive) RosstandartObjectIdentifiers.id_tc26_agreement_gost_3410_12_256) || aSN1ObjectIdentifier.equals((ASN1Primitive) RosstandartObjectIdentifiers.id_tc26_agreement_gost_3410_12_512);

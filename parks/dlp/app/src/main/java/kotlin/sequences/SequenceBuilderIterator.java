@@ -13,7 +13,7 @@ import kotlin.coroutines.jvm.internal.DebugProbesKt;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.markers.KMappedMarker;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class SequenceBuilderIterator extends SequenceScope implements Iterator, Continuation, KMappedMarker {
     private Iterator nextIterator;
     private Continuation nextStep;
@@ -55,8 +55,8 @@ final class SequenceBuilderIterator extends SequenceScope implements Iterator, C
             Continuation continuation = this.nextStep;
             Intrinsics.checkNotNull(continuation);
             this.nextStep = null;
-            Result.Companion companion = Result.INSTANCE;
-            continuation.resumeWith(Result.m5277constructorimpl(Unit.INSTANCE));
+            Result.Companion companion = Result.Companion;
+            continuation.resumeWith(Result.constructor-impl(Unit.INSTANCE));
         }
     }
 
@@ -126,13 +126,11 @@ final class SequenceBuilderIterator extends SequenceScope implements Iterator, C
         return coroutine_suspended == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? coroutine_suspended : Unit.INSTANCE;
     }
 
-    @Override // kotlin.coroutines.Continuation
     public void resumeWith(Object obj) {
         ResultKt.throwOnFailure(obj);
         this.state = 4;
     }
 
-    @Override // kotlin.coroutines.Continuation
     public CoroutineContext getContext() {
         return EmptyCoroutineContext.INSTANCE;
     }

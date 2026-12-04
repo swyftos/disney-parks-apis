@@ -1,6 +1,7 @@
 package com.google.maps.android;
 
 import com.appdynamics.eumagent.runtime.InstrumentationCallbacks;
+import com.microsoft.appcenter.http.DefaultHttpClient;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
@@ -13,13 +14,13 @@ import kotlin.Unit;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
+import kotlin.io.CloseableKt;
+import kotlin.io.TextStreamsKt;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
-import kotlin.p163io.CloseableKt;
-import kotlin.p163io.TextStreamsKt;
 import kotlinx.coroutines.CoroutineScope;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class StreetViewUtils$Companion$fetchStreetViewData$2 extends SuspendLambda implements Function2 {
     final /* synthetic */ String $urlString;
     int label;
@@ -30,17 +31,14 @@ final class StreetViewUtils$Companion$fetchStreetViewData$2 extends SuspendLambd
         this.$urlString = str;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Continuation create(Object obj, Continuation continuation) {
         return new StreetViewUtils$Companion$fetchStreetViewData$2(this.$urlString, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
     public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-        return ((StreetViewUtils$Companion$fetchStreetViewData$2) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+        return create(coroutineScope, continuation).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) throws IOException {
         IntrinsicsKt.getCOROUTINE_SUSPENDED();
         if (this.label != 0) {
@@ -51,7 +49,7 @@ final class StreetViewUtils$Companion$fetchStreetViewData$2 extends SuspendLambd
             URLConnection uRLConnectionOpenConnection = new URL(this.$urlString).openConnection();
             Intrinsics.checkNotNull(uRLConnectionOpenConnection, "null cannot be cast to non-null type java.net.HttpURLConnection");
             HttpURLConnection httpURLConnection = (HttpURLConnection) uRLConnectionOpenConnection;
-            httpURLConnection.setRequestMethod("GET");
+            httpURLConnection.setRequestMethod(DefaultHttpClient.METHOD_GET);
             InstrumentationCallbacks.requestAboutToBeSent(httpURLConnection);
             try {
                 int responseCode = httpURLConnection.getResponseCode();
@@ -61,7 +59,7 @@ final class StreetViewUtils$Companion$fetchStreetViewData$2 extends SuspendLambd
                     BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(inputStream));
                     try {
                         String text = TextStreamsKt.readText(bufferedReader);
-                        CloseableKt.closeFinally(bufferedReader, null);
+                        CloseableKt.closeFinally(bufferedReader, (Throwable) null);
                         bufferedReader.close();
                         inputStream.close();
                         return StreetViewUtils.INSTANCE.deserializeResponse(text).getStatus();

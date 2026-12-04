@@ -23,14 +23,13 @@ import androidx.annotation.RawRes;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.appcompat.widget.AppCompatImageView;
-import androidx.camera.video.AudioStats;
 import com.airbnb.lottie.model.KeyPath;
 import com.airbnb.lottie.utils.Logger;
 import com.airbnb.lottie.utils.Utils;
 import com.airbnb.lottie.value.LottieFrameInfo;
 import com.airbnb.lottie.value.LottieValueCallback;
 import com.airbnb.lottie.value.SimpleLottieValueCallback;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import com.brentvatne.exoplayer.ReactExoplayerView;
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 import java.lang.ref.WeakReference;
@@ -42,7 +41,7 @@ import java.util.Set;
 import java.util.concurrent.Callable;
 import java.util.zip.ZipInputStream;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class LottieAnimationView extends AppCompatImageView {
     private static final LottieListener DEFAULT_FAILURE_LISTENER = new LottieListener() { // from class: com.airbnb.lottie.LottieAnimationView$$ExternalSyntheticLambda1
         @Override // com.airbnb.lottie.LottieListener
@@ -162,6 +161,7 @@ public class LottieAnimationView extends AppCompatImageView {
         init(attributeSet, i);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void init(AttributeSet attributeSet, int i) {
         String string;
         TypedArray typedArrayObtainStyledAttributes = getContext().obtainStyledAttributes(attributeSet, R.styleable.LottieAnimationView, i, 0);
@@ -211,7 +211,7 @@ public class LottieAnimationView extends AppCompatImageView {
             setDefaultFontFileExtension(typedArrayObtainStyledAttributes.getString(R.styleable.LottieAnimationView_lottie_defaultFontFileExtension));
         }
         setImageAssetsFolder(typedArrayObtainStyledAttributes.getString(R.styleable.LottieAnimationView_lottie_imageAssetsFolder));
-        setProgressInternal(typedArrayObtainStyledAttributes.getFloat(R.styleable.LottieAnimationView_lottie_progress, BitmapDescriptorFactory.HUE_RED), typedArrayObtainStyledAttributes.hasValue(R.styleable.LottieAnimationView_lottie_progress));
+        setProgressInternal(typedArrayObtainStyledAttributes.getFloat(R.styleable.LottieAnimationView_lottie_progress, 0.0f), typedArrayObtainStyledAttributes.hasValue(R.styleable.LottieAnimationView_lottie_progress));
         enableMergePathsForKitKatAndAbove(typedArrayObtainStyledAttributes.getBoolean(R.styleable.LottieAnimationView_lottie_enableMergePathsForKitKatAndAbove, false));
         if (typedArrayObtainStyledAttributes.hasValue(R.styleable.LottieAnimationView_lottie_colorFilter)) {
             addValueCallback(new KeyPath("**"), LottieProperty.COLOR_FILTER, (LottieValueCallback<ColorFilter>) new LottieValueCallback(new SimpleColorFilter(AppCompatResources.getColorStateList(getContext(), typedArrayObtainStyledAttributes.getResourceId(R.styleable.LottieAnimationView_lottie_colorFilter, -1)).getDefaultColor())));
@@ -241,7 +241,6 @@ public class LottieAnimationView extends AppCompatImageView {
         typedArrayObtainStyledAttributes.recycle();
     }
 
-    @Override // androidx.appcompat.widget.AppCompatImageView, android.widget.ImageView
     public void setImageResource(int i) {
         this.animationResId = 0;
         this.animationName = null;
@@ -249,7 +248,6 @@ public class LottieAnimationView extends AppCompatImageView {
         super.setImageResource(i);
     }
 
-    @Override // androidx.appcompat.widget.AppCompatImageView, android.widget.ImageView
     public void setImageDrawable(Drawable drawable) {
         this.animationResId = 0;
         this.animationName = null;
@@ -257,7 +255,6 @@ public class LottieAnimationView extends AppCompatImageView {
         super.setImageDrawable(drawable);
     }
 
-    @Override // androidx.appcompat.widget.AppCompatImageView, android.widget.ImageView
     public void setImageBitmap(Bitmap bitmap) {
         this.animationResId = 0;
         this.animationName = null;
@@ -265,7 +262,7 @@ public class LottieAnimationView extends AppCompatImageView {
         super.setImageBitmap(bitmap);
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void unscheduleDrawable(Drawable drawable) {
         LottieDrawable lottieDrawable;
         if (!this.ignoreUnschedule && drawable == (lottieDrawable = this.lottieDrawable) && lottieDrawable.isAnimating()) {
@@ -276,32 +273,32 @@ public class LottieAnimationView extends AppCompatImageView {
                 lottieDrawable2.pauseAnimation();
             }
         }
-        super.unscheduleDrawable(drawable);
+        super/*android.view.View*/.unscheduleDrawable(drawable);
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void invalidate() {
-        super.invalidate();
+        super/*android.view.View*/.invalidate();
         Drawable drawable = getDrawable();
         if ((drawable instanceof LottieDrawable) && ((LottieDrawable) drawable).getRenderMode() == RenderMode.SOFTWARE) {
             this.lottieDrawable.invalidateSelf();
         }
     }
 
-    @Override // android.widget.ImageView, android.view.View, android.graphics.drawable.Drawable.Callback
+    /* JADX WARN: Multi-variable type inference failed */
     public void invalidateDrawable(@NonNull Drawable drawable) {
         Drawable drawable2 = getDrawable();
         LottieDrawable lottieDrawable = this.lottieDrawable;
         if (drawable2 == lottieDrawable) {
-            super.invalidateDrawable(lottieDrawable);
+            super/*android.view.View*/.invalidateDrawable(lottieDrawable);
         } else {
-            super.invalidateDrawable(drawable);
+            super/*android.view.View*/.invalidateDrawable(drawable);
         }
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected Parcelable onSaveInstanceState() {
-        SavedState savedState = new SavedState(super.onSaveInstanceState());
+        SavedState savedState = new SavedState(super/*android.view.View*/.onSaveInstanceState());
         savedState.animationName = this.animationName;
         savedState.animationResId = this.animationResId;
         savedState.progress = this.lottieDrawable.getProgress();
@@ -312,15 +309,15 @@ public class LottieAnimationView extends AppCompatImageView {
         return savedState;
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onRestoreInstanceState(Parcelable parcelable) {
         int i;
         if (!(parcelable instanceof SavedState)) {
-            super.onRestoreInstanceState(parcelable);
+            super/*android.view.View*/.onRestoreInstanceState(parcelable);
             return;
         }
         SavedState savedState = (SavedState) parcelable;
-        super.onRestoreInstanceState(savedState.getSuperState());
+        super/*android.view.View*/.onRestoreInstanceState(savedState.getSuperState());
         this.animationName = savedState.animationName;
         Set set = this.userActionsTaken;
         UserActionTaken userActionTaken = UserActionTaken.SET_ANIMATION;
@@ -349,9 +346,9 @@ public class LottieAnimationView extends AppCompatImageView {
         setRepeatCount(savedState.repeatCount);
     }
 
-    @Override // android.widget.ImageView, android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     protected void onAttachedToWindow() {
-        super.onAttachedToWindow();
+        super/*android.view.View*/.onAttachedToWindow();
         if (isInEditMode() || !this.autoPlay) {
             return;
         }
@@ -405,6 +402,7 @@ public class LottieAnimationView extends AppCompatImageView {
         setCompositionTask(fromRawRes(i));
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private LottieTask fromRawRes(final int i) {
         if (isInEditMode()) {
             return new LottieTask(new Callable() { // from class: com.airbnb.lottie.LottieAnimationView$$ExternalSyntheticLambda2
@@ -418,6 +416,7 @@ public class LottieAnimationView extends AppCompatImageView {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Multi-variable type inference failed */
     public /* synthetic */ LottieResult lambda$fromRawRes$1(int i) {
         return this.cacheComposition ? LottieCompositionFactory.fromRawResSync(getContext(), i) : LottieCompositionFactory.fromRawResSync(getContext(), i, null);
     }
@@ -428,6 +427,7 @@ public class LottieAnimationView extends AppCompatImageView {
         setCompositionTask(fromAssets(str));
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private LottieTask fromAssets(final String str) {
         if (isInEditMode()) {
             return new LottieTask(new Callable() { // from class: com.airbnb.lottie.LottieAnimationView$$ExternalSyntheticLambda0
@@ -441,6 +441,7 @@ public class LottieAnimationView extends AppCompatImageView {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Multi-variable type inference failed */
     public /* synthetic */ LottieResult lambda$fromAssets$2(String str) {
         return this.cacheComposition ? LottieCompositionFactory.fromAssetSync(getContext(), str) : LottieCompositionFactory.fromAssetSync(getContext(), str, null);
     }
@@ -462,10 +463,12 @@ public class LottieAnimationView extends AppCompatImageView {
         setCompositionTask(LottieCompositionFactory.fromZipStream(zipInputStream, str));
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setAnimationFromUrl(String str) {
         setCompositionTask(this.cacheComposition ? LottieCompositionFactory.fromUrl(getContext(), str) : LottieCompositionFactory.fromUrl(getContext(), str, null));
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setAnimationFromUrl(String str, @Nullable String str2) {
         setCompositionTask(LottieCompositionFactory.fromUrl(getContext(), str, str2));
     }
@@ -478,6 +481,7 @@ public class LottieAnimationView extends AppCompatImageView {
         this.fallbackResource = i;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void setCompositionTask(LottieTask<LottieComposition> lottieTask) {
         LottieResult<LottieComposition> result = lottieTask.getResult();
         LottieDrawable lottieDrawable = this.lottieDrawable;
@@ -498,8 +502,9 @@ public class LottieAnimationView extends AppCompatImageView {
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void setComposition(@NonNull LottieComposition lottieComposition) {
-        if (C1806L.DBG) {
+        if (L.DBG) {
             Log.v(TAG, "Set Composition \n" + lottieComposition);
         }
         this.lottieDrawable.setCallback(this);
@@ -522,6 +527,7 @@ public class LottieAnimationView extends AppCompatImageView {
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Nullable
     public LottieComposition getComposition() {
         Drawable drawable = getDrawable();
@@ -572,7 +578,7 @@ public class LottieAnimationView extends AppCompatImageView {
         return this.lottieDrawable.getMaxFrame();
     }
 
-    public void setMaxProgress(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d) float f) {
+    public void setMaxProgress(@FloatRange(from = 0.0d, to = ReactExoplayerView.DEFAULT_MAX_HEAP_ALLOCATION_PERCENT) float f) {
         this.lottieDrawable.setMaxProgress(f);
     }
 
@@ -596,7 +602,7 @@ public class LottieAnimationView extends AppCompatImageView {
         this.lottieDrawable.setMinAndMaxFrame(i, i2);
     }
 
-    public void setMinAndMaxProgress(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d) float f, @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d) float f2) {
+    public void setMinAndMaxProgress(@FloatRange(from = 0.0d, to = ReactExoplayerView.DEFAULT_MAX_HEAP_ALLOCATION_PERCENT) float f, @FloatRange(from = 0.0d, to = ReactExoplayerView.DEFAULT_MAX_HEAP_ALLOCATION_PERCENT) float f2) {
         this.lottieDrawable.setMinAndMaxProgress(f, f2);
     }
 
@@ -757,7 +763,7 @@ public class LottieAnimationView extends AppCompatImageView {
         return this.lottieDrawable.getFrame();
     }
 
-    public void setProgress(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d) float f) {
+    public void setProgress(@FloatRange(from = 0.0d, to = ReactExoplayerView.DEFAULT_MAX_HEAP_ALLOCATION_PERCENT) float f) {
         setProgressInternal(f, true);
     }
 
@@ -768,7 +774,7 @@ public class LottieAnimationView extends AppCompatImageView {
         this.lottieDrawable.setProgress(f);
     }
 
-    @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d)
+    @FloatRange(from = 0.0d, to = ReactExoplayerView.DEFAULT_MAX_HEAP_ALLOCATION_PERCENT)
     public float getProgress() {
         return this.lottieDrawable.getProgress();
     }

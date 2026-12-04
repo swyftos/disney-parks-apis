@@ -2,7 +2,6 @@ package com.urbanairship;
 
 import androidx.annotation.Keep;
 import androidx.annotation.RestrictTo;
-import com.contentsquare.android.core.system.DeviceInfo;
 import java.util.Arrays;
 import java.util.List;
 import java.util.ListIterator;
@@ -19,9 +18,9 @@ import kotlin.text.StringsKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @Keep
-@Metadata(m1835d1 = {"\u0000P\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\b\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010\u0011\n\u0002\b\u0002\n\u0002\u0010\u0003\n\u0002\b\u000f\bÇ\u0002\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J-\u0010'\u001a\u00020(2\u0006\u0010)\u001a\u00020\u00042\u0016\u0010*\u001a\f\u0012\b\b\u0001\u0012\u0004\u0018\u00010\u00010+\"\u0004\u0018\u00010\u0001H\u0007¢\u0006\u0002\u0010,J5\u0010'\u001a\u00020(2\u0006\u0010-\u001a\u00020.2\u0006\u0010)\u001a\u00020\u00042\u0016\u0010*\u001a\f\u0012\b\b\u0001\u0012\u0004\u0018\u00010\u00010+\"\u0004\u0018\u00010\u0001H\u0007¢\u0006\u0002\u0010/J\"\u0010'\u001a\u00020(2\n\b\u0002\u00100\u001a\u0004\u0018\u00010.2\f\u0010)\u001a\b\u0012\u0004\u0012\u00020\u00040\u0006H\u0007J-\u00101\u001a\u00020(2\u0006\u0010)\u001a\u00020\u00042\u0016\u0010*\u001a\f\u0012\b\b\u0001\u0012\u0004\u0018\u00010\u00010+\"\u0004\u0018\u00010\u0001H\u0007¢\u0006\u0002\u0010,J\u0010\u00101\u001a\u00020(2\u0006\u0010-\u001a\u00020.H\u0007J5\u00101\u001a\u00020(2\u0006\u0010-\u001a\u00020.2\u0006\u0010)\u001a\u00020\u00042\u0016\u0010*\u001a\f\u0012\b\b\u0001\u0012\u0004\u0018\u00010\u00010+\"\u0004\u0018\u00010\u0001H\u0007¢\u0006\u0002\u0010/J\"\u00101\u001a\u00020(2\n\b\u0002\u00100\u001a\u0004\u0018\u00010.2\f\u0010)\u001a\b\u0012\u0004\u0012\u00020\u00040\u0006H\u0007J3\u00102\u001a\b\u0012\u0004\u0012\u00020\u00040\u00062\u0006\u00102\u001a\u00020\u00042\u0016\u0010*\u001a\f\u0012\b\b\u0001\u0012\u0004\u0018\u00010\u00010+\"\u0004\u0018\u00010\u0001H\u0002¢\u0006\u0002\u00103J)\u00104\u001a\u00020(2\u0006\u0010)\u001a\u00020\u00042\u0012\u0010*\u001a\n\u0012\u0006\b\u0001\u0012\u00020\u00010+\"\u00020\u0001H\u0007¢\u0006\u0002\u0010,J5\u00104\u001a\u00020(2\u0006\u0010-\u001a\u00020.2\u0006\u0010)\u001a\u00020\u00042\u0016\u0010*\u001a\f\u0012\b\b\u0001\u0012\u0004\u0018\u00010\u00010+\"\u0004\u0018\u00010\u0001H\u0007¢\u0006\u0002\u0010/J\"\u00104\u001a\u00020(2\n\b\u0002\u00100\u001a\u0004\u0018\u00010.2\f\u0010)\u001a\b\u0012\u0004\u0012\u00020\u00040\u0006H\u0007J*\u00105\u001a\u00020(2\u0006\u0010\u0014\u001a\u00020\u00152\n\b\u0002\u00100\u001a\u0004\u0018\u00010.2\f\u0010)\u001a\b\u0012\u0004\u0012\u00020\u00040\u0006H\u0007J\u001a\u00106\u001a\u00020\u00152\b\u00107\u001a\u0004\u0018\u00010\u00042\u0006\u00108\u001a\u00020\u0015H\u0007J\u001c\u00109\u001a\b\u0012\u0004\u0012\u00020\u00040\u00062\f\u0010)\u001a\b\u0012\u0004\u0012\u00020\u00040\u0006H\u0002J(\u0010:\u001a\u00020(2\u0006\u0010\u0014\u001a\u00020\u00152\b\u00100\u001a\u0004\u0018\u00010.2\f\u0010)\u001a\b\u0012\u0004\u0012\u00020\u00040\u0006H\u0002J-\u0010;\u001a\u00020(2\u0006\u0010)\u001a\u00020\u00042\u0016\u0010*\u001a\f\u0012\b\b\u0001\u0012\u0004\u0018\u00010\u00010+\"\u0004\u0018\u00010\u0001H\u0007¢\u0006\u0002\u0010,J\u0010\u0010;\u001a\u00020(2\u0006\u0010-\u001a\u00020.H\u0007J\"\u0010;\u001a\u00020(2\n\b\u0002\u00100\u001a\u0004\u0018\u00010.2\f\u0010)\u001a\b\u0012\u0004\u0012\u00020\u00040\u0006H\u0007J-\u0010<\u001a\u00020(2\u0006\u0010)\u001a\u00020\u00042\u0016\u0010*\u001a\f\u0012\b\b\u0001\u0012\u0004\u0018\u00010\u00010+\"\u0004\u0018\u00010\u0001H\u0007¢\u0006\u0002\u0010,J\u0010\u0010<\u001a\u00020(2\u0006\u0010-\u001a\u00020.H\u0007J5\u0010<\u001a\u00020(2\u0006\u0010-\u001a\u00020.2\u0006\u0010)\u001a\u00020\u00042\u0016\u0010*\u001a\f\u0012\b\b\u0001\u0012\u0004\u0018\u00010\u00010+\"\u0004\u0018\u00010\u0001H\u0007¢\u0006\u0002\u0010/J\"\u0010<\u001a\u00020(2\n\b\u0002\u00100\u001a\u0004\u0018\u00010.2\f\u0010)\u001a\b\u0012\u0004\u0012\u00020\u00040\u0006H\u0007R\u000e\u0010\u0003\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000R\u0014\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00040\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u001c\u0010\u0007\u001a\u0010\u0012\f\u0012\n \t*\u0004\u0018\u00010\u00040\u00040\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\n\u001a\u0004\u0018\u00010\u00048BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u000b\u0010\fR&\u0010\r\u001a\u0004\u0018\u00010\u000e8\u0006@\u0006X\u0087\u000e¢\u0006\u0014\n\u0000\u0012\u0004\b\u000f\u0010\u0002\u001a\u0004\b\u0010\u0010\u0011\"\u0004\b\u0012\u0010\u0013R$\u0010\u0014\u001a\u00020\u00158\u0006@\u0006X\u0087\u000e¢\u0006\u0014\n\u0000\u0012\u0004\b\u0016\u0010\u0002\u001a\u0004\b\u0017\u0010\u0018\"\u0004\b\u0019\u0010\u001aR$\u0010\u001b\u001a\u00020\u001c8\u0006@\u0006X\u0087\u000e¢\u0006\u0014\n\u0000\u0012\u0004\b\u001d\u0010\u0002\u001a\u0004\b\u001e\u0010\u001f\"\u0004\b \u0010!R$\u0010\"\u001a\u00020\u00048\u0006@\u0006X\u0087\u000e¢\u0006\u0014\n\u0000\u0012\u0004\b#\u0010\u0002\u001a\u0004\b$\u0010\f\"\u0004\b%\u0010&¨\u0006="}, m1836d2 = {"Lcom/urbanairship/UALog;", "", "()V", "DEFAULT_TAG", "", "EMPTY", "Lkotlin/Function0;", "IGNORED_CALLING_CLASS_NAMES", "", "kotlin.jvm.PlatformType", "callingClassName", "getCallingClassName", "()Ljava/lang/String;", "logHandler", "Lcom/urbanairship/AirshipLogHandler;", "getLogHandler$annotations", "getLogHandler", "()Lcom/urbanairship/AirshipLogHandler;", "setLogHandler", "(Lcom/urbanairship/AirshipLogHandler;)V", "logLevel", "", "getLogLevel$annotations", "getLogLevel", "()I", "setLogLevel", "(I)V", "logPrivacyLevel", "Lcom/urbanairship/AirshipConfigOptions$PrivacyLevel;", "getLogPrivacyLevel$annotations", "getLogPrivacyLevel", "()Lcom/urbanairship/AirshipConfigOptions$PrivacyLevel;", "setLogPrivacyLevel", "(Lcom/urbanairship/AirshipConfigOptions$PrivacyLevel;)V", "tag", "getTag$annotations", "getTag", "setTag", "(Ljava/lang/String;)V", "d", "", "message", "args", "", "(Ljava/lang/String;[Ljava/lang/Object;)V", "t", "", "(Ljava/lang/Throwable;Ljava/lang/String;[Ljava/lang/Object;)V", "throwable", "e", "format", "(Ljava/lang/String;[Ljava/lang/Object;)Lkotlin/jvm/functions/Function0;", "i", "log", "parseLogLevel", "value", "defaultValue", "prependCallingClassName", "sendLog", "v", DeviceInfo.WIDTH, "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+@Metadata(d1 = {"\u0000P\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\b\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010\u0011\n\u0002\b\u0002\n\u0002\u0010\u0003\n\u0002\b\u000f\bÇ\u0002\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J-\u0010'\u001a\u00020(2\u0006\u0010)\u001a\u00020\u00042\u0016\u0010*\u001a\f\u0012\b\b\u0001\u0012\u0004\u0018\u00010\u00010+\"\u0004\u0018\u00010\u0001H\u0007¢\u0006\u0002\u0010,J5\u0010'\u001a\u00020(2\u0006\u0010-\u001a\u00020.2\u0006\u0010)\u001a\u00020\u00042\u0016\u0010*\u001a\f\u0012\b\b\u0001\u0012\u0004\u0018\u00010\u00010+\"\u0004\u0018\u00010\u0001H\u0007¢\u0006\u0002\u0010/J\"\u0010'\u001a\u00020(2\n\b\u0002\u00100\u001a\u0004\u0018\u00010.2\f\u0010)\u001a\b\u0012\u0004\u0012\u00020\u00040\u0006H\u0007J-\u00101\u001a\u00020(2\u0006\u0010)\u001a\u00020\u00042\u0016\u0010*\u001a\f\u0012\b\b\u0001\u0012\u0004\u0018\u00010\u00010+\"\u0004\u0018\u00010\u0001H\u0007¢\u0006\u0002\u0010,J\u0010\u00101\u001a\u00020(2\u0006\u0010-\u001a\u00020.H\u0007J5\u00101\u001a\u00020(2\u0006\u0010-\u001a\u00020.2\u0006\u0010)\u001a\u00020\u00042\u0016\u0010*\u001a\f\u0012\b\b\u0001\u0012\u0004\u0018\u00010\u00010+\"\u0004\u0018\u00010\u0001H\u0007¢\u0006\u0002\u0010/J\"\u00101\u001a\u00020(2\n\b\u0002\u00100\u001a\u0004\u0018\u00010.2\f\u0010)\u001a\b\u0012\u0004\u0012\u00020\u00040\u0006H\u0007J3\u00102\u001a\b\u0012\u0004\u0012\u00020\u00040\u00062\u0006\u00102\u001a\u00020\u00042\u0016\u0010*\u001a\f\u0012\b\b\u0001\u0012\u0004\u0018\u00010\u00010+\"\u0004\u0018\u00010\u0001H\u0002¢\u0006\u0002\u00103J)\u00104\u001a\u00020(2\u0006\u0010)\u001a\u00020\u00042\u0012\u0010*\u001a\n\u0012\u0006\b\u0001\u0012\u00020\u00010+\"\u00020\u0001H\u0007¢\u0006\u0002\u0010,J5\u00104\u001a\u00020(2\u0006\u0010-\u001a\u00020.2\u0006\u0010)\u001a\u00020\u00042\u0016\u0010*\u001a\f\u0012\b\b\u0001\u0012\u0004\u0018\u00010\u00010+\"\u0004\u0018\u00010\u0001H\u0007¢\u0006\u0002\u0010/J\"\u00104\u001a\u00020(2\n\b\u0002\u00100\u001a\u0004\u0018\u00010.2\f\u0010)\u001a\b\u0012\u0004\u0012\u00020\u00040\u0006H\u0007J*\u00105\u001a\u00020(2\u0006\u0010\u0014\u001a\u00020\u00152\n\b\u0002\u00100\u001a\u0004\u0018\u00010.2\f\u0010)\u001a\b\u0012\u0004\u0012\u00020\u00040\u0006H\u0007J\u001a\u00106\u001a\u00020\u00152\b\u00107\u001a\u0004\u0018\u00010\u00042\u0006\u00108\u001a\u00020\u0015H\u0007J\u001c\u00109\u001a\b\u0012\u0004\u0012\u00020\u00040\u00062\f\u0010)\u001a\b\u0012\u0004\u0012\u00020\u00040\u0006H\u0002J(\u0010:\u001a\u00020(2\u0006\u0010\u0014\u001a\u00020\u00152\b\u00100\u001a\u0004\u0018\u00010.2\f\u0010)\u001a\b\u0012\u0004\u0012\u00020\u00040\u0006H\u0002J-\u0010;\u001a\u00020(2\u0006\u0010)\u001a\u00020\u00042\u0016\u0010*\u001a\f\u0012\b\b\u0001\u0012\u0004\u0018\u00010\u00010+\"\u0004\u0018\u00010\u0001H\u0007¢\u0006\u0002\u0010,J\u0010\u0010;\u001a\u00020(2\u0006\u0010-\u001a\u00020.H\u0007J\"\u0010;\u001a\u00020(2\n\b\u0002\u00100\u001a\u0004\u0018\u00010.2\f\u0010)\u001a\b\u0012\u0004\u0012\u00020\u00040\u0006H\u0007J-\u0010<\u001a\u00020(2\u0006\u0010)\u001a\u00020\u00042\u0016\u0010*\u001a\f\u0012\b\b\u0001\u0012\u0004\u0018\u00010\u00010+\"\u0004\u0018\u00010\u0001H\u0007¢\u0006\u0002\u0010,J\u0010\u0010<\u001a\u00020(2\u0006\u0010-\u001a\u00020.H\u0007J5\u0010<\u001a\u00020(2\u0006\u0010-\u001a\u00020.2\u0006\u0010)\u001a\u00020\u00042\u0016\u0010*\u001a\f\u0012\b\b\u0001\u0012\u0004\u0018\u00010\u00010+\"\u0004\u0018\u00010\u0001H\u0007¢\u0006\u0002\u0010/J\"\u0010<\u001a\u00020(2\n\b\u0002\u00100\u001a\u0004\u0018\u00010.2\f\u0010)\u001a\b\u0012\u0004\u0012\u00020\u00040\u0006H\u0007R\u000e\u0010\u0003\u001a\u00020\u0004X\u0080T¢\u0006\u0002\n\u0000R\u0014\u0010\u0005\u001a\b\u0012\u0004\u0012\u00020\u00040\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u001c\u0010\u0007\u001a\u0010\u0012\f\u0012\n \t*\u0004\u0018\u00010\u00040\u00040\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\n\u001a\u0004\u0018\u00010\u00048BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u000b\u0010\fR&\u0010\r\u001a\u0004\u0018\u00010\u000e8\u0006@\u0006X\u0087\u000e¢\u0006\u0014\n\u0000\u0012\u0004\b\u000f\u0010\u0002\u001a\u0004\b\u0010\u0010\u0011\"\u0004\b\u0012\u0010\u0013R$\u0010\u0014\u001a\u00020\u00158\u0006@\u0006X\u0087\u000e¢\u0006\u0014\n\u0000\u0012\u0004\b\u0016\u0010\u0002\u001a\u0004\b\u0017\u0010\u0018\"\u0004\b\u0019\u0010\u001aR$\u0010\u001b\u001a\u00020\u001c8\u0006@\u0006X\u0087\u000e¢\u0006\u0014\n\u0000\u0012\u0004\b\u001d\u0010\u0002\u001a\u0004\b\u001e\u0010\u001f\"\u0004\b \u0010!R$\u0010\"\u001a\u00020\u00048\u0006@\u0006X\u0087\u000e¢\u0006\u0014\n\u0000\u0012\u0004\b#\u0010\u0002\u001a\u0004\b$\u0010\f\"\u0004\b%\u0010&¨\u0006="}, d2 = {"Lcom/urbanairship/UALog;", "", "()V", "DEFAULT_TAG", "", "EMPTY", "Lkotlin/Function0;", "IGNORED_CALLING_CLASS_NAMES", "", "kotlin.jvm.PlatformType", "callingClassName", "getCallingClassName", "()Ljava/lang/String;", "logHandler", "Lcom/urbanairship/AirshipLogHandler;", "getLogHandler$annotations", "getLogHandler", "()Lcom/urbanairship/AirshipLogHandler;", "setLogHandler", "(Lcom/urbanairship/AirshipLogHandler;)V", "logLevel", "", "getLogLevel$annotations", "getLogLevel", "()I", "setLogLevel", "(I)V", "logPrivacyLevel", "Lcom/urbanairship/AirshipConfigOptions$PrivacyLevel;", "getLogPrivacyLevel$annotations", "getLogPrivacyLevel", "()Lcom/urbanairship/AirshipConfigOptions$PrivacyLevel;", "setLogPrivacyLevel", "(Lcom/urbanairship/AirshipConfigOptions$PrivacyLevel;)V", "tag", "getTag$annotations", "getTag", "setTag", "(Ljava/lang/String;)V", "d", "", "message", "args", "", "(Ljava/lang/String;[Ljava/lang/Object;)V", "t", "", "(Ljava/lang/Throwable;Ljava/lang/String;[Ljava/lang/Object;)V", "throwable", "e", "format", "(Ljava/lang/String;[Ljava/lang/Object;)Lkotlin/jvm/functions/Function0;", "i", "log", "parseLogLevel", "value", "defaultValue", "prependCallingClassName", "sendLog", "v", "w", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nUALog.kt\nKotlin\n*S Kotlin\n*F\n+ 1 UALog.kt\ncom/urbanairship/UALog\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n+ 3 ArraysJVM.kt\nkotlin/collections/ArraysKt__ArraysJVMKt\n*L\n1#1,355:1\n731#2,9:356\n37#3,2:365\n*S KotlinDebug\n*F\n+ 1 UALog.kt\ncom/urbanairship/UALog\n*L\n347#1:356,9\n348#1:365,2\n*E\n"})
 public final class UALog {
 
@@ -33,7 +32,6 @@ public final class UALog {
 
     @NotNull
     private static final Function0<String> EMPTY = new Function0() { // from class: com.urbanairship.UALog$EMPTY$1
-        @Override // kotlin.jvm.functions.Function0
         public final String invoke() {
             return "";
         }
@@ -110,8 +108,7 @@ public final class UALog {
     }
 
     @JvmStatic
-    /* JADX INFO: renamed from: w */
-    public static final void m1754w(@NotNull String message, @NotNull Object... args) {
+    public static final void w(@NotNull String message, @NotNull Object... args) {
         Intrinsics.checkNotNullParameter(message, "message");
         Intrinsics.checkNotNullParameter(args, "args");
         UALog uALog = INSTANCE;
@@ -120,8 +117,7 @@ public final class UALog {
 
     @JvmStatic
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
-    /* JADX INFO: renamed from: w */
-    public static final void m1756w(@NotNull Throwable t, @NotNull String message, @NotNull Object... args) {
+    public static final void w(@NotNull Throwable t, @NotNull String message, @NotNull Object... args) {
         Intrinsics.checkNotNullParameter(t, "t");
         Intrinsics.checkNotNullParameter(message, "message");
         Intrinsics.checkNotNullParameter(args, "args");
@@ -130,22 +126,19 @@ public final class UALog {
     }
 
     @JvmStatic
-    /* JADX INFO: renamed from: w */
-    public static final void m1755w(@NotNull Throwable t) {
+    public static final void w(@NotNull Throwable t) {
         Intrinsics.checkNotNullParameter(t, "t");
         INSTANCE.sendLog(5, t, EMPTY);
     }
 
     @JvmStatic
-    /* JADX INFO: renamed from: v */
-    public static final void m1752v(@NotNull Throwable t) {
+    public static final void v(@NotNull Throwable t) {
         Intrinsics.checkNotNullParameter(t, "t");
         INSTANCE.sendLog(2, t, EMPTY);
     }
 
     @JvmStatic
-    /* JADX INFO: renamed from: v */
-    public static final void m1751v(@NotNull String message, @NotNull Object... args) {
+    public static final void v(@NotNull String message, @NotNull Object... args) {
         Intrinsics.checkNotNullParameter(message, "message");
         Intrinsics.checkNotNullParameter(args, "args");
         UALog uALog = INSTANCE;
@@ -153,8 +146,7 @@ public final class UALog {
     }
 
     @JvmStatic
-    /* JADX INFO: renamed from: d */
-    public static final void m1741d(@NotNull String message, @NotNull Object... args) {
+    public static final void d(@NotNull String message, @NotNull Object... args) {
         Intrinsics.checkNotNullParameter(message, "message");
         Intrinsics.checkNotNullParameter(args, "args");
         UALog uALog = INSTANCE;
@@ -162,8 +154,7 @@ public final class UALog {
     }
 
     @JvmStatic
-    /* JADX INFO: renamed from: d */
-    public static final void m1742d(@NotNull Throwable t, @NotNull String message, @NotNull Object... args) {
+    public static final void d(@NotNull Throwable t, @NotNull String message, @NotNull Object... args) {
         Intrinsics.checkNotNullParameter(t, "t");
         Intrinsics.checkNotNullParameter(message, "message");
         Intrinsics.checkNotNullParameter(args, "args");
@@ -172,8 +163,7 @@ public final class UALog {
     }
 
     @JvmStatic
-    /* JADX INFO: renamed from: i */
-    public static final void m1748i(@NotNull String message, @NotNull Object... args) {
+    public static final void i(@NotNull String message, @NotNull Object... args) {
         Intrinsics.checkNotNullParameter(message, "message");
         Intrinsics.checkNotNullParameter(args, "args");
         UALog uALog = INSTANCE;
@@ -181,8 +171,7 @@ public final class UALog {
     }
 
     @JvmStatic
-    /* JADX INFO: renamed from: i */
-    public static final void m1749i(@NotNull Throwable t, @NotNull String message, @NotNull Object... args) {
+    public static final void i(@NotNull Throwable t, @NotNull String message, @NotNull Object... args) {
         Intrinsics.checkNotNullParameter(t, "t");
         Intrinsics.checkNotNullParameter(message, "message");
         Intrinsics.checkNotNullParameter(args, "args");
@@ -191,8 +180,7 @@ public final class UALog {
     }
 
     @JvmStatic
-    /* JADX INFO: renamed from: e */
-    public static final void m1744e(@NotNull String message, @NotNull Object... args) {
+    public static final void e(@NotNull String message, @NotNull Object... args) {
         Intrinsics.checkNotNullParameter(message, "message");
         Intrinsics.checkNotNullParameter(args, "args");
         UALog uALog = INSTANCE;
@@ -200,15 +188,13 @@ public final class UALog {
     }
 
     @JvmStatic
-    /* JADX INFO: renamed from: e */
-    public static final void m1745e(@NotNull Throwable t) {
+    public static final void e(@NotNull Throwable t) {
         Intrinsics.checkNotNullParameter(t, "t");
         INSTANCE.sendLog(6, t, EMPTY);
     }
 
     @JvmStatic
-    /* JADX INFO: renamed from: e */
-    public static final void m1746e(@NotNull Throwable t, @NotNull String message, @NotNull Object... args) {
+    public static final void e(@NotNull Throwable t, @NotNull String message, @NotNull Object... args) {
         Intrinsics.checkNotNullParameter(t, "t");
         Intrinsics.checkNotNullParameter(message, "message");
         Intrinsics.checkNotNullParameter(args, "args");
@@ -220,12 +206,11 @@ public final class UALog {
         if ((i & 1) != 0) {
             th = null;
         }
-        m1753v(th, (Function0<String>) function0);
+        v(th, (Function0<String>) function0);
     }
 
     @JvmStatic
-    /* JADX INFO: renamed from: v */
-    public static final void m1753v(@Nullable Throwable throwable, @NotNull Function0<String> message) {
+    public static final void v(@Nullable Throwable throwable, @NotNull Function0<String> message) {
         Intrinsics.checkNotNullParameter(message, "message");
         INSTANCE.sendLog(2, throwable, message);
     }
@@ -234,12 +219,11 @@ public final class UALog {
         if ((i & 1) != 0) {
             th = null;
         }
-        m1743d(th, (Function0<String>) function0);
+        d(th, (Function0<String>) function0);
     }
 
     @JvmStatic
-    /* JADX INFO: renamed from: d */
-    public static final void m1743d(@Nullable Throwable throwable, @NotNull Function0<String> message) {
+    public static final void d(@Nullable Throwable throwable, @NotNull Function0<String> message) {
         Intrinsics.checkNotNullParameter(message, "message");
         INSTANCE.sendLog(3, throwable, message);
     }
@@ -248,12 +232,11 @@ public final class UALog {
         if ((i & 1) != 0) {
             th = null;
         }
-        m1750i(th, (Function0<String>) function0);
+        i(th, (Function0<String>) function0);
     }
 
     @JvmStatic
-    /* JADX INFO: renamed from: i */
-    public static final void m1750i(@Nullable Throwable throwable, @NotNull Function0<String> message) {
+    public static final void i(@Nullable Throwable throwable, @NotNull Function0<String> message) {
         Intrinsics.checkNotNullParameter(message, "message");
         INSTANCE.sendLog(4, throwable, message);
     }
@@ -262,12 +245,11 @@ public final class UALog {
         if ((i & 1) != 0) {
             th = null;
         }
-        m1757w(th, (Function0<String>) function0);
+        w(th, (Function0<String>) function0);
     }
 
     @JvmStatic
-    /* JADX INFO: renamed from: w */
-    public static final void m1757w(@Nullable Throwable throwable, @NotNull Function0<String> message) {
+    public static final void w(@Nullable Throwable throwable, @NotNull Function0<String> message) {
         Intrinsics.checkNotNullParameter(message, "message");
         INSTANCE.sendLog(5, throwable, message);
     }
@@ -276,12 +258,11 @@ public final class UALog {
         if ((i & 1) != 0) {
             th = null;
         }
-        m1747e(th, (Function0<String>) function0);
+        e(th, (Function0<String>) function0);
     }
 
     @JvmStatic
-    /* JADX INFO: renamed from: e */
-    public static final void m1747e(@Nullable Throwable throwable, @NotNull Function0<String> message) {
+    public static final void e(@Nullable Throwable throwable, @NotNull Function0<String> message) {
         Intrinsics.checkNotNullParameter(message, "message");
         INSTANCE.sendLog(6, throwable, message);
     }
@@ -335,7 +316,7 @@ public final class UALog {
                     if (i > 7 && i >= 2) {
                         return i;
                     }
-                    m1754w("%s is not a valid log level. Falling back to %s.", Integer.valueOf(i), Integer.valueOf(defaultValue));
+                    w("%s is not a valid log level. Falling back to %s.", Integer.valueOf(i), Integer.valueOf(defaultValue));
                     return defaultValue;
                 } catch (NumberFormatException unused) {
                     throw new IllegalArgumentException("Invalid log level: " + value);
@@ -349,7 +330,7 @@ public final class UALog {
                 i = Integer.parseInt(value);
                 if (i > 7) {
                 }
-                m1754w("%s is not a valid log level. Falling back to %s.", Integer.valueOf(i), Integer.valueOf(defaultValue));
+                w("%s is not a valid log level. Falling back to %s.", Integer.valueOf(i), Integer.valueOf(defaultValue));
                 return defaultValue;
             case 64921139:
                 if (upperCase.equals("DEBUG")) {
@@ -358,7 +339,7 @@ public final class UALog {
                 i = Integer.parseInt(value);
                 if (i > 7) {
                 }
-                m1754w("%s is not a valid log level. Falling back to %s.", Integer.valueOf(i), Integer.valueOf(defaultValue));
+                w("%s is not a valid log level. Falling back to %s.", Integer.valueOf(i), Integer.valueOf(defaultValue));
                 return defaultValue;
             case 66247144:
                 if (upperCase.equals("ERROR")) {
@@ -367,7 +348,7 @@ public final class UALog {
                 i = Integer.parseInt(value);
                 if (i > 7) {
                 }
-                m1754w("%s is not a valid log level. Falling back to %s.", Integer.valueOf(i), Integer.valueOf(defaultValue));
+                w("%s is not a valid log level. Falling back to %s.", Integer.valueOf(i), Integer.valueOf(defaultValue));
                 return defaultValue;
             case 1069090146:
                 if (upperCase.equals("VERBOSE")) {
@@ -376,7 +357,7 @@ public final class UALog {
                 i = Integer.parseInt(value);
                 if (i > 7) {
                 }
-                m1754w("%s is not a valid log level. Falling back to %s.", Integer.valueOf(i), Integer.valueOf(defaultValue));
+                w("%s is not a valid log level. Falling back to %s.", Integer.valueOf(i), Integer.valueOf(defaultValue));
                 return defaultValue;
             case 1940088646:
                 break;
@@ -384,7 +365,7 @@ public final class UALog {
                 i = Integer.parseInt(value);
                 if (i > 7) {
                 }
-                m1754w("%s is not a valid log level. Falling back to %s.", Integer.valueOf(i), Integer.valueOf(defaultValue));
+                w("%s is not a valid log level. Falling back to %s.", Integer.valueOf(i), Integer.valueOf(defaultValue));
                 return defaultValue;
         }
     }
@@ -411,7 +392,6 @@ public final class UALog {
                 super(0);
             }
 
-            @Override // kotlin.jvm.functions.Function0
             public final String invoke() {
                 String str = (String) message.invoke();
                 if (StringsKt.startsWith$default(str, callingClassName, false, 2, (Object) null)) {
@@ -432,7 +412,6 @@ public final class UALog {
             /* JADX WARN: Multi-variable type inference failed */
             /* JADX WARN: Type inference failed for: r4v4, types: [java.lang.String] */
             /* JADX WARN: Type inference failed for: r4v6 */
-            @Override // kotlin.jvm.functions.Function0
             public final String invoke() {
                 try {
                     Object[] objArr = args;
@@ -449,7 +428,7 @@ public final class UALog {
                     }
                     return this;
                 } catch (Exception unused) {
-                    UALog.m1744e("Unable to format log message: " + format, new Object[0]);
+                    UALog.e("Unable to format log message: " + format, new Object[0]);
                     return format;
                 }
             }
@@ -464,11 +443,11 @@ public final class UALog {
             String className = stackTrace[i].getClassName();
             if (!IGNORED_CALLING_CLASS_NAMES.contains(className)) {
                 Intrinsics.checkNotNull(className);
-                List<String> listSplit = new Regex("\\.").split(className, 0);
+                List listSplit = new Regex("\\.").split(className, 0);
                 if (!listSplit.isEmpty()) {
-                    ListIterator<String> listIterator = listSplit.listIterator(listSplit.size());
+                    ListIterator listIterator = listSplit.listIterator(listSplit.size());
                     while (listIterator.hasPrevious()) {
-                        if (listIterator.previous().length() != 0) {
+                        if (((String) listIterator.previous()).length() != 0) {
                             listEmptyList = CollectionsKt.take(listSplit, listIterator.nextIndex() + 1);
                         }
                     }

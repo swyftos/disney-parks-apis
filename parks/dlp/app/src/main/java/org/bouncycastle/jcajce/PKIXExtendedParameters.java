@@ -14,7 +14,7 @@ import java.util.Map;
 import java.util.Set;
 import org.bouncycastle.asn1.x509.GeneralName;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class PKIXExtendedParameters implements CertPathParameters {
     public static final int CHAIN_VALIDITY_MODEL = 1;
     public static final int PKIX_VALIDITY_MODEL = 0;

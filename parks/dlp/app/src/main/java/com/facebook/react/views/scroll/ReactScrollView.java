@@ -17,13 +17,12 @@ import android.widget.OverScroller;
 import android.widget.ScrollView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.camera.video.AudioStats;
 import androidx.core.view.ViewCompat;
 import com.appdynamics.eumagent.runtime.InstrumentationCallbacks;
 import com.facebook.common.logging.FLog;
 import com.facebook.infer.annotation.Assertions;
 import com.facebook.infer.annotation.Nullsafe;
-import com.facebook.react.C3142R;
+import com.facebook.react.R;
 import com.facebook.react.animated.NativeAnimatedModule;
 import com.facebook.react.bridge.ReactContext;
 import com.facebook.react.bridge.ReadableMap;
@@ -45,11 +44,11 @@ import com.facebook.react.uimanager.style.BorderStyle;
 import com.facebook.react.uimanager.style.LogicalEdge;
 import com.facebook.react.uimanager.style.Overflow;
 import com.facebook.systrace.Systrace;
-import com.urbanairship.util.PendingIntentCompat;
 import java.lang.reflect.Field;
 import java.util.List;
+import kotlin.NoWhenBranchMatchedException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class ReactScrollView extends ScrollView implements ReactClippingViewGroup, ViewGroup.OnHierarchyChangeListener, View.OnLayoutChangeListener, ReactAccessibleScrollView, ReactOverflowViewWithInset, ReactScrollViewHelper.HasScrollState, ReactScrollViewHelper.HasStateWrapper, ReactScrollViewHelper.HasFlingAnimator, ReactScrollViewHelper.HasScrollEventThrottle, ReactScrollViewHelper.HasSmoothScroll {
     private static final int UNSET_CONTENT_OFFSET = -1;
@@ -152,7 +151,7 @@ public class ReactScrollView extends ScrollView implements ReactClippingViewGrou
         this.mFpsListener = fpsListener;
         this.mScroller = getOverScrollerFromParent();
         InstrumentationCallbacks.setOnHierarchyChangeListenerCalled(this, this);
-        setScrollBarStyle(PendingIntentCompat.FLAG_MUTABLE);
+        setScrollBarStyle(33554432);
         setClipChildren(false);
         ViewCompat.setAccessibilityDelegate(this, new ReactScrollViewAccessibilityDelegate());
     }
@@ -160,7 +159,7 @@ public class ReactScrollView extends ScrollView implements ReactClippingViewGrou
     @Override // android.view.View
     public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        String str = (String) getTag(C3142R.id.react_test_id);
+        String str = (String) getTag(R.id.react_test_id);
         if (str != null) {
             accessibilityNodeInfo.setViewIdResourceName(str);
         }
@@ -175,7 +174,7 @@ public class ReactScrollView extends ScrollView implements ReactClippingViewGrou
                 sScrollerField = declaredField;
                 declaredField.setAccessible(true);
             } catch (NoSuchFieldException unused) {
-                FLog.m1331w(ReactConstants.TAG, "Failed to get mScroller field for ScrollView! This app will exhibit the bounce-back scrolling bug :(");
+                FLog.w(ReactConstants.TAG, "Failed to get mScroller field for ScrollView! This app will exhibit the bounce-back scrolling bug :(");
             }
         }
         Field field = sScrollerField;
@@ -186,7 +185,7 @@ public class ReactScrollView extends ScrollView implements ReactClippingViewGrou
                 if (obj instanceof OverScroller) {
                     overScroller = (OverScroller) obj;
                 } else {
-                    FLog.m1331w(ReactConstants.TAG, "Failed to cast mScroller field in ScrollView (probably due to OEM changes to AOSP)! This app will exhibit the bounce-back scrolling bug :(");
+                    FLog.w(ReactConstants.TAG, "Failed to cast mScroller field in ScrollView (probably due to OEM changes to AOSP)! This app will exhibit the bounce-back scrolling bug :(");
                 }
             } catch (IllegalAccessException e) {
                 throw new RuntimeException("Failed to get mScroller from ScrollView!", e);
@@ -289,8 +288,8 @@ public class ReactScrollView extends ScrollView implements ReactClippingViewGrou
         }
     }
 
-    /* JADX INFO: renamed from: com.facebook.react.views.scroll.ReactScrollView$2 */
-    static /* synthetic */ class C33132 {
+    /* JADX INFO: renamed from: com.facebook.react.views.scroll.ReactScrollView$2, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass2 {
         static final /* synthetic */ int[] $SwitchMap$com$facebook$react$uimanager$style$Overflow;
 
         static {
@@ -314,7 +313,7 @@ public class ReactScrollView extends ScrollView implements ReactClippingViewGrou
     @Override // com.facebook.react.uimanager.ReactOverflowView
     @Nullable
     public String getOverflow() {
-        int i = C33132.$SwitchMap$com$facebook$react$uimanager$style$Overflow[this.mOverflow.ordinal()];
+        int i = AnonymousClass2.$SwitchMap$com$facebook$react$uimanager$style$Overflow[this.mOverflow.ordinal()];
         if (i == 1) {
             return ViewProps.HIDDEN;
         }
@@ -450,7 +449,7 @@ public class ReactScrollView extends ScrollView implements ReactClippingViewGrou
                 return true;
             }
         } catch (IllegalArgumentException e) {
-            FLog.m1332w(ReactConstants.TAG, "Error intercepting touch event.", e);
+            FLog.w(ReactConstants.TAG, "Error intercepting touch event.", e);
         }
         return false;
     }
@@ -912,16 +911,10 @@ public class ReactScrollView extends ScrollView implements ReactClippingViewGrou
         if (readableMap2 == null || !readableMap2.equals(readableMap)) {
             this.mCurrentContentOffset = readableMap;
             if (readableMap != null) {
-                boolean zHasKey = readableMap.hasKey("x");
-                double d = AudioStats.AUDIO_AMPLITUDE_NONE;
-                double d2 = zHasKey ? readableMap.getDouble("x") : 0.0d;
-                if (readableMap.hasKey("y")) {
-                    d = readableMap.getDouble("y");
-                }
-                scrollTo((int) PixelUtil.toPixelFromDIP(d2), (int) PixelUtil.toPixelFromDIP(d));
-                return;
+                scrollTo((int) PixelUtil.toPixelFromDIP(readableMap.hasKey("x") ? readableMap.getDouble("x") : 0.0d), (int) PixelUtil.toPixelFromDIP(readableMap.hasKey("y") ? readableMap.getDouble("y") : 0.0d));
+            } else {
+                scrollTo(0, 0);
             }
-            scrollTo(0, 0);
         }
     }
 
@@ -1009,11 +1002,13 @@ public class ReactScrollView extends ScrollView implements ReactClippingViewGrou
         BackgroundStyleApplicator.setBorderColor(this, LogicalEdge.values()[i], num);
     }
 
-    public void setBorderRadius(float f) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
+    public void setBorderRadius(float f) throws NoWhenBranchMatchedException {
         setBorderRadius(f, BorderRadiusProp.BORDER_RADIUS.ordinal());
     }
 
-    public void setBorderRadius(float f, int i) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
+    public void setBorderRadius(float f, int i) throws NoWhenBranchMatchedException {
         BackgroundStyleApplicator.setBorderRadius(this, BorderRadiusProp.values()[i], Float.isNaN(f) ? null : new LengthPercentage(PixelUtil.toDIPFromPixel(f), LengthPercentageType.POINT));
     }
 

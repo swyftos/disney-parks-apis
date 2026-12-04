@@ -1,0 +1,1303 @@
+openapi: 3.1.0
+info:
+  title: Disneyland Paris - APIs de l'application mobile (non officiel)
+  version: "7.17.2"
+  summary: Contrat REST / GraphQL de l'application fr.disneylandparis.android v7.17.2, routes publiques et protegees.
+  description: |
+    Documentation statique, non officielle, des API utilisees par l'application Android Disneyland Paris 7.17.2
+    (React Native / Hermes + modules natifs OneID, Allegion). Aucun appel reseau n'a ete effectue pour produire
+    ce fichier a partir de la session de redaction : il consolide `DISNEYLAND_PARIS_API_SPEC.md`, le contrat de
+    reference existant, le code Java decompile et les chaines du bundle Hermes.
+
+    **Extensions**
+    * `x-dlp-verification` : `verified` uniquement si la specification indique une observation en direct,
+      sinon `inferred` (deduit du code ou du bundle, jamais observe).
+    * `x-dlp-source` : preuve (section de la spec, fichier de requete, classe Java ou chaine du bundle).
+    * `x-dlp-graphql-operations` (racine) : catalogue des operations GraphQL nommees (une seule route HTTP, `POST /query`).
+
+    **Secrets** : les cles d'API et jetons embarques dans l'application ne sont jamais reproduits. Les
+    schemas de securite ne portent que le NOM de l'en-tete ; toute valeur est remplacee par
+    "<valeur embarquée dans l'app, non reproduite>".
+
+    **Hors perimetre** : SDK tiers (Airship / urbanairship, AppDynamics, Contentsquare, Arkose Labs
+    `disney-api.arkoselabs.com/v2/`, reCAPTCHA Enterprise). Le seul code Airship du module natif est
+    `com.urbanairship.AirshipAppBootstrap` (initialisation) : aucune route propre a l'application. Les prefixes
+    `/bookings/`, `/orders/`, `/payment/`, `/pass/apple/`, `/pass/id/`, `/reservations/`, `/ticket/`, `/unlink/`
+    sont des regles de masquage de journaux (spec section 0), pas des routes etablies.
+  license:
+    name: Documentation non officielle, sans affiliation avec Disney
+    identifier: LicenseRef-Unofficial
+servers:
+  - url: https://api.disneylandparis.com
+    description: API GraphQL centrale
+  - url: https://dlp-wt.wdprapps.disney.com
+    description: WaitTimes (AWS API Gateway)
+  - url: https://dlp-is-sales-drs-book-dine.wdprapps.disney.com
+    description: DRS reservation de tables (AWS API Gateway)
+  - url: https://registerdisney.go.com/jgc/v8/client/{clientId}
+    description: Disney OneID, Java Guest Controller v8
+    variables:
+      clientId:
+        default: TPR-DLP.WEB-PROD
+        enum: [TPR-DLP.WEB-PROD, TPR-DLP.AND-PROD]
+  - url: https://media.disneylandparis.com
+    description: CDN media (tuiles de carte)
+  - url: https://api.allegion.com/mobileaccess
+    description: Allegion MobileAccess Hub (cle de chambre numerique)
+  - url: https://latest.dlp-is-data-layer.wdprapps.disney.com
+    description: Data layer (page d'accueil)
+tags:
+  - name: WaitTimes
+    description: Temps d'attente temps reel (spec 2.1)
+  - name: GraphQL
+    description: Point d'entree GraphQL unique, operations publiques et protegees (spec 2.2, 2.4)
+  - name: CDN
+    description: Fichiers statiques (tuiles de carte, spec 2.2.1)
+  - name: DRS
+    description: Reservation de tables, Dining Reservation Service (spec 7.5)
+  - name: OneID
+    description: Authentification Disney OneID / JGC v8 (spec 2.3, 7.6)
+  - name: OneIDStatic
+    description: Ressources statiques et telemetrie du SDK OneID
+  - name: Profile
+    description: Profil visiteur
+  - name: Tickets
+    description: Billets, portefeuille, packages, click and collect (spec 2.4)
+  - name: Hotel
+    description: Cle de chambre Allegion (spec 2.5, classes com.allegion.accesshub)
+  - name: DataLayer
+    description: Data layer et planning legacy
+  - name: WebViews
+    description: Pages web chargees dans l'application (parcours de reservation)
+
+x-dlp-graphql-operations:
+  - {name: activitySchedules, access: public, verification: verified, rootField: activitySchedules, source: "spec 2.2 Requete 1; queries/activitySchedules.graphql"}
+  - {name: themeParks, access: public, verification: verified, rootField: activities, source: "spec 2.2 Requete 3; queries/themeParks.graphql"}
+  - {name: attraction, access: public, verification: verified, rootField: activities, source: "spec 2.2 Requete 4; queries/attraction.graphql"}
+  - {name: restaurants, access: public, verification: verified, rootField: activities, source: "spec 2.2 Requete 5; queries/restaurants.graphql"}
+  - {name: restaurantAvailabilities, access: public, verification: verified, rootField: activitySchedules, source: "spec 2.2 disponibilites restaurants; queries/restaurantAvailabilities.graphql"}
+  - {name: entertainment, access: public, verification: verified, rootField: activities, source: "spec 2.2 Requete 6; queries/entertainment.graphql"}
+  - {name: shops, access: public, verification: verified, rootField: activities, source: "spec 2.2 Requete 7 (types Shop, Resort)"}
+  - {name: search, access: public, verification: inferred, rootField: search, source: "spec 2.2 Requete 8; queries/search.graphql (aucune observation en direct citee)"}
+  - {name: activities, access: public, verification: inferred, rootField: activities, source: "bundle Hermes, query activities($market,$types), variantes avec medias / hideFunctionalities"}
+  - {name: activityID, access: public, verification: inferred, rootField: activity, source: "bundle Hermes, query activityID($market,$id,$url,$site) et ($market,$hotelId)"}
+  - {name: page, access: public, verification: inferred, rootField: page, source: "bundle Hermes, nombreuses variantes query page($site,$market,$url,...) (CMS)"}
+  - {name: resource, access: public, verification: inferred, rootField: resource, source: "bundle Hermes, query resource($site,$market,$key)"}
+  - {name: resources, access: public, verification: inferred, rootField: resources, source: "bundle Hermes, query resources($site,$market,$key,$types)"}
+  - {name: resourceProduct, access: public, verification: inferred, rootField: resource, source: "bundle Hermes, query resourceProduct"}
+  - {name: AVATAR, access: public, verification: inferred, rootField: avatar, source: "bundle Hermes, query AVATAR($market,$key)"}
+  - {name: detailsPageMagicMobilePage, access: public, verification: inferred, rootField: page, source: "bundle Hermes"}
+  - {name: detailsPageMagicMobileResourceQuery, access: public, verification: inferred, rootField: resources, source: "bundle Hermes"}
+  - {name: getWallet, access: protected, verification: inferred, rootField: Wallet, source: "bundle Hermes query getWallet{Wallet{Summary{allTicketsSummary...; spec 2.4"}
+  - {name: getAnnualPass, access: protected, verification: inferred, rootField: AnnualPass, source: "bundle Hermes query getAnnualPass{AnnualPass{Ticket,ListingCards...; spec 2.4"}
+  - {name: getVirtualQueue, access: protected, verification: inferred, rootField: VirtualQueue, source: "bundle Hermes query getVirtualQueue{VirtualQueue{Ticket{queueId waveId...; spec 2.4"}
+  - {name: page(visualId), access: protected, verification: inferred, rootField: DisneyPremierAccessOne, source: "bundle Hermes query page($visualId,$allAccessPasseId){DisneyPremierAccessOne{Ticket(...)"}
+  - {name: page(WalletParkEntry), access: protected, verification: inferred, rootField: WalletParkEntry, source: "bundle Hermes query page{WalletParkEntry{ParkEntryWalletScreen..."}
+  - {name: GetPackagePortfolioTabs, access: protected, verification: inferred, rootField: Package, source: "bundle Hermes; spec 2.4"}
+  - {name: getPackageRetrieve, access: protected, verification: inferred, rootField: Package, source: "bundle Hermes query getPackageRetrieve{Package{Retrieve{Screen..."}
+  - {name: getDetailScreen, access: protected, verification: inferred, rootField: Package, source: "bundle Hermes query getDetailScreen($bookingId,$input:YourNextStepsInput!)"}
+  - {name: RetrievePackage, access: protected, verification: inferred, rootField: retrievePackage, kind: mutation, source: "bundle Hermes mutation RetrievePackage($bookingId,$lastName); spec 2.4"}
+  - {name: getSecondaryWallet, access: protected, verification: inferred, rootField: MeetAndGreetVRQScreen, source: "bundle Hermes query getSecondaryWallet($swid,$hotelCode)"}
+  - {name: GetMagicMobile, access: protected, verification: inferred, rootField: unknown, source: "nom present dans le bundle et la spec 2.4 ; corps de requete non extrait"}
+  - {name: getPremierAccessUltimate, access: protected, verification: inferred, rootField: unknown, source: "nom present dans le bundle et la spec 2.4 ; corps non extrait"}
+  - {name: getMeetAndGreet, access: protected, verification: inferred, rootField: unknown, source: "nom present dans le bundle et la spec 2.4 ; corps non extrait"}
+
+x-dlp-unresolved-routes:
+  description: Chaines de chemin trouvees dans le bundle dont l'hote ou la methode n'est pas etabli. Non documentees comme operations.
+  items: ["/products/availabilities", "/queues", "/tickets", "/api/v3/guests/registrationForms/time", "/v1/keyplans/map/per/{id}", "magicpass.disneylandparis.com:444 (hote seul)", "AP_RESERVATIONS_QUERY_KEY (Disneyland Pass)", "annulation DRS (cancel) citee par la spec sans chemin"]
+
+paths:
+  /prod/v1/waitTimes:
+    servers: [{url: "https://dlp-wt.wdprapps.disney.com"}]
+    get:
+      tags: [WaitTimes]
+      operationId: getWaitTimes
+      summary: Temps d'attente de toutes les attractions
+      description: Renvoie `[]` hors horaires d'ouverture. Cache CDN de 60 a 120 s.
+      x-dlp-verification: verified
+      x-dlp-source: "spec 2.1 (Confirme en direct); openapi de reference, derniere verification 2026-11-27"
+      security: [{waitTimesApiKey: []}]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: "#/components/schemas/WaitTime"}}
+        "403": {$ref: "#/components/responses/GatewayForbidden"}
+
+  /prod/v1/waitTimes/entity/qr-code-magic-passes:
+    servers: [{url: "https://dlp-wt.wdprapps.disney.com"}]
+    get:
+      tags: [WaitTimes]
+      operationId: getWaitTimesQrCodeMagicPasses
+      summary: Ressource WaitTimes liee aux QR codes Magic Pass
+      description: Chemin lu dans le bundle (`.../prod/v1/waitTimes/entity/qr-code-magic-passes`). Parametres, authentification et schema de reponse non etablis.
+      x-dlp-verification: inferred
+      x-dlp-source: "chaine du bundle Hermes (index.android.bundle)"
+      security: [{waitTimesApiKey: []}, {waitTimesApiKey: [], oneIdBearer: []}]
+      responses:
+        "200": {description: Schema non documente}
+        "403": {$ref: "#/components/responses/GatewayForbidden"}
+
+  /query:
+    servers: [{url: "https://api.disneylandparis.com"}]
+    post:
+      tags: [GraphQL]
+      operationId: graphql
+      summary: Point d'entree GraphQL unique (operations publiques et protegees)
+      description: |
+        Les operations publiques ne demandent que `x-application-id`. Les operations protegees ajoutent
+        `Authorization: BEARER <access_token OneID>`. Les erreurs GraphQL sont renvoyees avec HTTP 200 et un tableau `errors`.
+        Le catalogue complet (acces, verification, source par operation) est dans `x-dlp-graphql-operations`.
+        Le drapeau de l'operation HTTP concerne le transport observe en direct avec les operations publiques ; les
+        exemples protégés portent chacun leur propre `x-dlp-verification: inferred`.
+        Les selections de champs des operations protegees sont partielles (limitees aux champs lus dans le bundle).
+        En-tetes `x-app-version`, `x-app-unique-id`, `x-app-source`, `x-app-build-number`, `x-app-build-type`,
+        `x-app-datalayer` : noms trouves dans le bundle, emploi sur ce endpoint non confirme.
+      x-dlp-verification: verified
+      x-dlp-source: "spec 2.2 (public, confirme en direct); requests/public.http; spec 2.4 et bundle Hermes (protege, inferred)"
+      security:
+        - applicationId: []
+        - applicationId: []
+          oneIdBearer: []
+      parameters:
+        - {name: x-app-version, in: header, required: false, schema: {type: string}}
+        - {name: x-app-unique-id, in: header, required: false, schema: {type: string}}
+        - {name: x-app-source, in: header, required: false, schema: {type: string}}
+        - {name: x-app-build-number, in: header, required: false, schema: {type: string}}
+        - {name: x-app-build-type, in: header, required: false, schema: {type: string}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/GraphQLRequest"}
+            examples:
+              themeParks:
+                summary: "[public, verified] Les 2 parcs avec coordonnees"
+                x-dlp-verification: verified
+                x-dlp-source: "queries/themeParks.graphql; spec 2.2 Requete 3"
+                value:
+                  operationName: themeParks
+                  query: "query themeParks($market: String!, $types: [String]) { activities(market: $market, types: $types) { id name contentType: __typename medias { type media { url } } coordinates { type lat lng } } }"
+                  variables: {market: fr-fr, types: [ThemePark]}
+              attraction:
+                summary: "[public, verified] Catalogue des attractions"
+                x-dlp-verification: verified
+                x-dlp-source: "queries/attraction.graphql"
+                value:
+                  operationName: attraction
+                  query: "query attraction($market: String!, $types: [String]) { activities(market: $market, types: $types) { id name hideFunctionality location { value } subLocation { value } coordinates { lat lng } } }"
+                  variables: {market: fr-fr, types: [Attraction]}
+              restaurants:
+                summary: "[public, verified] Catalogue des restaurants"
+                x-dlp-verification: verified
+                x-dlp-source: "queries/restaurants.graphql"
+                value:
+                  operationName: restaurants
+                  query: "query restaurants($market: String!, $types: [String]) { activities(market: $market, types: $types) { id name hideFunctionality location { value } subLocation { value } } }"
+                  variables: {market: fr-fr, types: [Restaurant]}
+              entertainment:
+                summary: "[public, verified] Spectacles, parades, rencontres"
+                x-dlp-verification: verified
+                x-dlp-source: "queries/entertainment.graphql"
+                value:
+                  operationName: entertainment
+                  query: "query entertainment($market: String!, $types: [String]) { activities(market: $market, types: $types) { id name hideFunctionality location { value } subLocation { value } } }"
+                  variables: {market: fr-fr, types: [Entertainment]}
+              restaurantAvailabilities:
+                summary: "[public, verified] Etat d'ouverture des restaurants"
+                x-dlp-verification: verified
+                x-dlp-source: "queries/restaurantAvailabilities.graphql"
+                value:
+                  operationName: restaurantAvailabilities
+                  query: "query restaurantAvailabilities($market: String!, $types: [ActivityScheduleStatusInput]!, $date: String!) { activitySchedules(market: $market, date: $date, types: $types) { id name subType location { value } subLocation { value } schedules(date: $date, types: $types) { startTime endTime date status closed } } }"
+                  variables:
+                    market: fr-fr
+                    types: [{type: Restaurant, status: [OPERATING, REFURBISHMENT, CLOSED]}]
+                    date: ""
+              activitySchedules:
+                summary: "[public, verified] Horaires des parcs (version allegee)"
+                x-dlp-verification: verified
+                x-dlp-source: "queries/activitySchedules.graphql; requests/public.http"
+                value:
+                  operationName: activitySchedules
+                  query: "query activitySchedules($market: String!, $types: [ActivityScheduleStatusInput]!, $date: String!) { activitySchedules(market: $market, date: $date, types: $types) { id name type schedules(date: $date, types: $types) { startTime endTime date status closed } } }"
+                  variables:
+                    market: fr-fr
+                    types: [{type: ThemePark, status: [OPERATING, EXTRA_MAGIC_HOURS]}]
+                    date: ""
+              search:
+                summary: "[public, inferred] Recherche unifiee"
+                x-dlp-verification: inferred
+                x-dlp-source: "queries/search.graphql; spec 2.2 Requete 8"
+                value:
+                  operationName: search
+                  query: "query search($site: String!, $market: String!, $types: [String], $searchInput: SearchInput) { search(site: $site, market: $market, types: $types, searchInput: $searchInput) { contentType: __typename query results { id name url } } }"
+                  variables: {site: "<site>", market: fr-fr, types: [Attraction], searchInput: {}}
+              avatar:
+                summary: "[public, inferred] Avatar (CMS)"
+                x-dlp-verification: inferred
+                x-dlp-source: "bundle Hermes query AVATAR($market,$key)"
+                value:
+                  operationName: AVATAR
+                  query: "query AVATAR($market:String!,$key:String!){avatar(market:$market,key:$key){... on Avatar{id}}}"
+                  variables: {market: fr-fr, key: "<cle>"}
+              getWallet:
+                summary: "[protege, inferred] Portefeuille (billets, hotels)"
+                x-dlp-verification: inferred
+                x-dlp-source: "bundle Hermes query getWallet; spec 2.4"
+                value:
+                  operationName: getWallet
+                  query: "query getWallet{Wallet{Summary{allTicketsSummary{count contentId reservationIds hotelId roomCategory bookingId}}}}"
+              getAnnualPass:
+                summary: "[protege, inferred] Pass annuels / Disneyland Pass"
+                x-dlp-verification: inferred
+                x-dlp-source: "bundle Hermes query getAnnualPass; spec 2.4"
+                value:
+                  operationName: getAnnualPass
+                  query: "query getAnnualPass{AnnualPass{Ticket{ticketNamed ticketVisualId}ListingCards{productTypeId qrCodeData ticketVisualId}}}"
+              getVirtualQueue:
+                summary: "[protege, inferred] File d'attente virtuelle"
+                x-dlp-verification: inferred
+                x-dlp-source: "bundle Hermes query getVirtualQueue; spec 2.4"
+                value:
+                  operationName: getVirtualQueue
+                  query: "query getVirtualQueue{VirtualQueue{Ticket{queueId bookingId activityId label waveId waveName queueContentId}}}"
+              GetPackagePortfolioTabs:
+                summary: "[protege, inferred] Sejours lies au compte"
+                x-dlp-verification: inferred
+                x-dlp-source: "bundle Hermes; spec 2.4"
+                value:
+                  operationName: GetPackagePortfolioTabs
+                  query: "query GetPackagePortfolioTabs{Package{Portfolio{Packages{content{id bookingStatus}}}}}"
+              RetrievePackage:
+                summary: "[protege, inferred] Liaison d'un dossier de sejour (mutation)"
+                x-dlp-verification: inferred
+                x-dlp-source: "bundle Hermes mutation RetrievePackage; spec 2.4"
+                value:
+                  operationName: RetrievePackage
+                  query: "mutation RetrievePackage($bookingId:String! $lastName:String!){retrievePackage(retrievePackageInput:{bookingId:$bookingId lastName:$lastName}){status}}"
+                  variables: {bookingId: "<numero de reservation>", lastName: "<nom>"}
+              premierAccessOneTicket:
+                summary: "[protege, inferred] Billet Disney Premier Access One"
+                x-dlp-verification: inferred
+                x-dlp-source: "bundle Hermes query page($visualId,$allAccessPasseId){DisneyPremierAccessOne{Ticket(...)}}"
+                value:
+                  operationName: page
+                  query: "query page($visualId:String,$allAccessPasseId:String){DisneyPremierAccessOne{Ticket(visualId:$visualId,allAccessPasseId:$allAccessPasseId){__typename}}}"
+                  variables: {visualId: "<id visuel>", allAccessPasseId: "<id>"}
+      responses:
+        "200":
+          description: OK (y compris en cas d'erreur GraphQL, voir `errors`)
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/GraphQLResponse"}
+        "403": {$ref: "#/components/responses/GatewayForbidden"}
+
+  /mapTilesMobile/images/tilesConfig717.json:
+    servers: [{url: "https://media.disneylandparis.com"}]
+    get:
+      tags: [CDN]
+      operationId: getTilesConfig
+      summary: Configuration des tuiles de carte (v7.17)
+      x-dlp-verification: verified
+      x-dlp-source: "spec section 0 et 2.2.1; openapi de reference (2026-11-27)"
+      security: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {lastUpdate: {type: string, format: date}}
+
+  /mapTilesMobile/images/tilesConfig717-tiles.json:
+    servers: [{url: "https://media.disneylandparis.com"}]
+    get:
+      tags: [CDN]
+      operationId: getTilesLayers
+      summary: Metadonnees des calques de la carte
+      description: La spec cite `tilesConfig714-tiles.json` ; le nom 717 est extrapole et non observe.
+      x-dlp-verification: inferred
+      x-dlp-source: "spec 2.2.1 (version 714), extrapolation 717"
+      security: []
+      responses:
+        "200": {description: JSON, schema non documente}
+
+  /latest/homepage:
+    servers: [{url: "https://latest.dlp-is-data-layer.wdprapps.disney.com"}]
+    get:
+      tags: [DataLayer]
+      operationId: getDataLayerHomepage
+      summary: Data layer de la page d'accueil
+      description: URL complete lue dans le bundle ; authentification et schema non etablis (le bundle cite un en-tete `x-app-datalayer`).
+      x-dlp-verification: inferred
+      x-dlp-source: "chaine du bundle Hermes"
+      responses:
+        "200": {description: Schema non documente}
+
+  /stage/v1/schedulesPark:
+    servers: [{url: "https://stage.dlp-sp.wdprapps.disney.com"}]
+    get:
+      tags: [DataLayer]
+      operationId: getSchedulesParkStage
+      summary: Planning des parcs (pre-production, obsolete)
+      description: Reliquat d'environnement de test dans le bundle. Renvoie `403 Forbidden` (spec section 3). Remplace par GraphQL `activitySchedules`.
+      deprecated: true
+      x-dlp-verification: verified
+      x-dlp-source: "spec section 3 (403 observe) ; chaine du bundle Hermes"
+      responses:
+        "403": {$ref: "#/components/responses/GatewayForbidden"}
+
+  /v1/mobile-order/guests/ticket:
+    servers:
+      - url: "https://{host}"
+        variables:
+          host: {default: api.disneylandparis.com, description: "Hote non etabli ; valeur par defaut hypothetique"}
+    get:
+      tags: [Tickets]
+      operationId: getMobileOrderGuestTicket
+      summary: Ticket de commande mobile (click and collect)
+      description: Chemin `v1/mobile-order/guests/ticket?key=` lu dans le bundle, associe a `getClickAndCollectApiRoute`. Hote, authentification et reponse non etablis.
+      x-dlp-verification: inferred
+      x-dlp-source: "chaine du bundle Hermes ; spec 2.4 (commande mobile)"
+      security: [{oneIdBearer: []}]
+      parameters:
+        - {name: key, in: query, required: false, schema: {type: string}}
+      responses:
+        "200": {description: Schema non documente}
+
+  /v2/packages:portfolio:
+    servers:
+      - url: "https://{host}"
+        variables:
+          host: {default: api.disneylandparis.com, description: "Hote non etabli ; valeur par defaut hypothetique"}
+    get:
+      tags: [Tickets, Hotel]
+      operationId: getPackagesPortfolio
+      summary: Portefeuille de packages hoteliers
+      description: Chemin cite par la spec 2.5 et present dans le bundle (`/packages:portfolio`). Methode, hote et reponse non etablis.
+      x-dlp-verification: inferred
+      x-dlp-source: "spec 2.5 ; chaine du bundle Hermes"
+      security: [{oneIdBearer: []}]
+      responses:
+        "200": {description: Schema non documente}
+
+  /prod/v4/book-dine/availableDates/{market}:
+    servers: [{url: "https://dlp-is-sales-drs-book-dine.wdprapps.disney.com"}]
+    get:
+      tags: [DRS]
+      operationId: drsAvailableDates
+      summary: Dates ouvertes a la reservation pour un restaurant
+      x-dlp-verification: verified
+      x-dlp-source: "spec 7.5 endpoint 1 (Testes et Verifies); verifie 2026-09-16"
+      security: [{drsApiKey: [], highTrustBearer: []}]
+      parameters:
+        - {$ref: "#/components/parameters/market"}
+        - {$ref: "#/components/parameters/restaurantIdQuery"}
+        - {name: sourceSite, in: query, required: true, schema: {type: string, enum: [web, mobile]}}
+        - {name: scope, in: query, required: true, schema: {type: string, enum: [Restaurant]}}
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  restaurantId: {$ref: "#/components/schemas/RestaurantId"}
+                  availableDates: {type: array, items: {type: string, format: date}}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/GatewayForbidden"}
+
+  /prod/v4/book-dine/availabilities/{market}:
+    servers: [{url: "https://dlp-is-sales-drs-book-dine.wdprapps.disney.com"}]
+    post:
+      tags: [DRS]
+      operationId: drsAvailabilities
+      summary: Creneaux par quart d'heure pour une date
+      x-dlp-verification: verified
+      x-dlp-source: "spec 2.2 (disponibilites) et 7.5 endpoint 2; verifie 2026-09-16"
+      security: [{drsApiKey: [], highTrustBearer: []}]
+      parameters:
+        - {$ref: "#/components/parameters/market"}
+        - {name: scope, in: query, required: true, schema: {type: string, enum: [Restaurant]}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/AvailabilitiesRequest"}
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: "#/components/schemas/RestaurantAvailability"}}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/GatewayForbidden"}
+
+  /prod/v4/book-dine/retrieve/{market}:
+    servers: [{url: "https://dlp-is-sales-drs-book-dine.wdprapps.disney.com"}]
+    post:
+      tags: [DRS]
+      operationId: drsRetrieve
+      summary: Reservations de table actives du compte connecte
+      x-dlp-verification: verified
+      x-dlp-source: "spec 7.5 endpoint 3; verifie 2026-09-16"
+      security: [{drsApiKey: [], highTrustBearer: []}]
+      parameters: [{$ref: "#/components/parameters/market"}]
+      requestBody:
+        content:
+          application/json:
+            schema: {type: object, additionalProperties: false}
+            example: {}
+      responses:
+        "200": {description: Liste des reservations (schema non documente)}
+        "403": {$ref: "#/components/responses/GatewayForbidden"}
+
+  /prod/v4/book-dine/restrictedHotelRestaurants:
+    servers: [{url: "https://dlp-is-sales-drs-book-dine.wdprapps.disney.com"}]
+    get:
+      tags: [DRS]
+      operationId: drsRestrictedHotelRestaurants
+      summary: Restaurants reserves aux residents des hotels Disney
+      description: Le 2026-11-27, un appel sans `Authorization` renvoie `400 Missing required request parameters [Authorization]`.
+      x-dlp-verification: verified
+      x-dlp-source: "spec 7.5 endpoint 4; openapi de reference (2026-11-27)"
+      security: [{drsApiKey: [], oneIdBearer: []}]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    hotelCode: {type: string, examples: [DDLH]}
+                    restaurants: {type: array, items: {$ref: "#/components/schemas/RestaurantId"}}
+        "400": {description: "En-tete `Authorization` manquant."}
+
+  /prod/v4/book-dine/book/{market}:
+    servers: [{url: "https://dlp-is-sales-drs-book-dine.wdprapps.disney.com"}]
+    post:
+      tags: [DRS]
+      operationId: drsBook
+      summary: Cree une vraie reservation de table
+      description: Effet reel et persistant. Aucune route d'annulation n'est etablie (la spec la mentionne sans chemin).
+      x-dlp-verification: verified
+      x-dlp-source: "spec 7.5 endpoint 5; verifie 2026-09-16"
+      security: [{drsApiKey: [], highTrustBearer: []}]
+      parameters: [{$ref: "#/components/parameters/market"}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/BookRequest"}
+      responses:
+        "200":
+          description: Reservation creee
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties: {bookId: {type: string}}
+        "403": {$ref: "#/components/responses/GatewayForbidden"}
+
+  /guest-flow:
+    servers: &jgcServers
+      - url: "https://registerdisney.go.com/jgc/v8/client/{clientId}"
+        variables:
+          clientId: {default: TPR-DLP.WEB-PROD, enum: [TPR-DLP.WEB-PROD, TPR-DLP.AND-PROD]}
+    post:
+      tags: [OneID]
+      operationId: oneidGuestFlow
+      summary: Detecte si un e-mail possede un compte Disney
+      x-dlp-verification: verified
+      x-dlp-source: "spec 2.3 tableau JGC (Valides en Direct); classe GCService.getGuestflow"
+      security: [{oneIdApiKey: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, required: [email], properties: {email: {type: string, format: email}}}
+      responses:
+        "200":
+          description: "`data.guestFlow` = `LOGIN_FLOW` (compte existant)"
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/OneIDEnvelope"}
+
+  /guest/login:
+    servers: *jgcServers
+    post:
+      tags: [OneID]
+      operationId: oneidLogin
+      summary: Connexion par identifiant et mot de passe
+      description: Protege par Arkose Labs / reCAPTCHA Enterprise ; erreurs `AUTHORIZATION_CREDENTIALS`, `PALOMINO_CHECK_FAILED`.
+      x-dlp-verification: inferred
+      x-dlp-source: "classe GCService.login ; diagramme de sequence spec 2.3 (hors tableau des appels valides)"
+      security: [{oneIdApiKey: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [loginValue, password]
+              properties:
+                loginValue: {type: string}
+                password: {type: string, format: password}
+      responses:
+        "200":
+          description: Jetons
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - {$ref: "#/components/schemas/OneIDEnvelope"}
+                  - properties: {data: {type: object, properties: {token: {$ref: "#/components/schemas/OneIDToken"}}}}
+        "400": {description: Identifiants invalides}
+
+  /guest/register:
+    servers: *jgcServers
+    post:
+      tags: [OneID]
+      operationId: oneidRegister
+      summary: Creation de compte
+      x-dlp-verification: inferred
+      x-dlp-source: "classe GCService.register"
+      security: [{oneIdApiKey: []}]
+      parameters:
+        - {name: autogenerateUsername, in: query, required: false, schema: {type: boolean}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, additionalProperties: true}
+      responses:
+        "200": {description: Schema non documente}
+
+  /notification/otp/recovery:
+    servers: *jgcServers
+    post:
+      tags: [OneID]
+      operationId: oneidNotificationOtpRecovery
+      summary: Declenche l'envoi d'un code OTP par e-mail
+      x-dlp-verification: verified
+      x-dlp-source: "spec 2.3 tableau JGC; classe GCService.notificationOtpRecovery"
+      security: [{oneIdApiKey: []}]
+      parameters:
+        - {name: intent, in: query, required: false, schema: {type: string, examples: [recaptcha]}}
+        - {name: langPref, in: query, required: false, schema: {type: string, examples: [fr-FR]}}
+      requestBody:
+        content:
+          application/json:
+            schema: {type: object, additionalProperties: true}
+      responses:
+        "200":
+          description: "`data.sessionId` (uuid) et `data.expirationTime`"
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/OneIDEnvelope"}
+
+  /otp/redeem:
+    servers: *jgcServers
+    post:
+      tags: [OneID]
+      operationId: oneidOtpRedeem
+      summary: Valide un code OTP a 6 chiffres
+      x-dlp-verification: verified
+      x-dlp-source: "spec 2.3 exemple 200 OK; verifie 2026-09-15"
+      security: [{oneIdApiKey: []}]
+      parameters:
+        - {name: langPref, in: query, schema: {type: string, examples: [fr-FR]}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [passcode, sessionIds]
+              properties:
+                passcode: {type: string, pattern: "^\\d{6}$"}
+                sessionIds: {type: array, items: {type: string, format: uuid}}
+      responses:
+        "200":
+          description: Jeton de recuperation (`ttl` 900, `refresh_token` null)
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - {$ref: "#/components/schemas/OneIDEnvelope"}
+                  - properties: {data: {$ref: "#/components/schemas/OneIDToken"}}
+
+  /guest/login/recoveryToken:
+    servers: *jgcServers
+    post:
+      tags: [OneID]
+      operationId: oneidLoginRecoveryToken
+      summary: Ouvre une session complete a partir du jeton de recuperation OTP
+      x-dlp-verification: verified
+      x-dlp-source: "spec 2.3 tableau JGC; classe GCService.loginRecoveryToken"
+      security: [{oneIdApiKey: []}]
+      parameters:
+        - {name: expand, in: query, required: false, schema: {type: array, items: {type: string, enum: [profile, displayNames]}}, style: form, explode: true}
+      requestBody:
+        content:
+          application/json:
+            schema: {type: object, additionalProperties: true}
+      responses:
+        "200":
+          description: Profil (`swid`, `firstName`, `lastName`, `email`, `status` ACTIVE) et jetons
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/OneIDEnvelope"}
+
+  /guest/refresh-auth:
+    servers: *jgcServers
+    post:
+      tags: [OneID]
+      operationId: oneidRefreshAuth
+      summary: Renouvelle access_token et refresh_token (rotation)
+      description: Toujours sauvegarder le nouveau `refresh_token`.
+      x-dlp-verification: verified
+      x-dlp-source: "spec 2.3 exemple 200 OK; verifie 2026-09-15; classe GCService.refreshAuth"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [refreshToken]
+              properties: {refreshToken: {type: string}}
+      responses:
+        "200":
+          description: Nouveaux jetons
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - {$ref: "#/components/schemas/OneIDEnvelope"}
+                  - properties: {data: {type: object, properties: {token: {$ref: "#/components/schemas/OneIDToken"}}}}
+
+  /guest/{swid}:
+    servers: *jgcServers
+    get:
+      tags: [OneID, Profile]
+      operationId: oneidGetGuest
+      summary: Profil du visiteur connecte
+      x-dlp-verification: verified
+      x-dlp-source: "spec 7.6; verifie 2026-09-16; classe GCService.getGuest"
+      security: [{oneIdBearer: []}]
+      parameters:
+        - {$ref: "#/components/parameters/swid"}
+      responses:
+        "200":
+          description: Profil (nom, prenom, e-mail, date de naissance, pays, statut, abonnements)
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/OneIDEnvelope"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+    post:
+      tags: [OneID, Profile]
+      operationId: oneidUpdateGuest
+      summary: Met a jour le profil du visiteur
+      x-dlp-verification: inferred
+      x-dlp-source: "classe GCService.updateGuest"
+      security: [{oneIdBearer: []}]
+      parameters:
+        - {$ref: "#/components/parameters/swid"}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, additionalProperties: true}
+      responses:
+        "200": {description: Schema non documente}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+
+  /guest/{swid}/logout:
+    servers: *jgcServers
+    post:
+      tags: [OneID]
+      operationId: oneidLogout
+      summary: Invalide la session cote serveur
+      x-dlp-verification: verified
+      x-dlp-source: "spec 2.3 tableau JGC; classe GCService.logout"
+      security: [{oneIdApiKey: []}]
+      parameters:
+        - {$ref: "#/components/parameters/swid"}
+      requestBody:
+        content:
+          application/json:
+            schema: {type: object}
+            example: {}
+      responses:
+        "200": {description: Deconnecte}
+
+  /marketing:
+    servers: *jgcServers
+    post:
+      tags: [OneID, Profile]
+      operationId: oneidUpdateMarketing
+      summary: Met a jour les abonnements marketing
+      x-dlp-verification: inferred
+      x-dlp-source: "classe GCService.updateMarketing"
+      security: [{oneIdApiKey: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, additionalProperties: true}
+      responses:
+        "200": {description: Schema non documente}
+
+  /clickback-token/change-password:
+    servers: *jgcServers
+    post:
+      tags: [OneID]
+      operationId: oneidChangePassword
+      summary: Changement de mot de passe via jeton de recuperation
+      x-dlp-verification: inferred
+      x-dlp-source: "classe GCService.changePassword"
+      security: [{oneIdRecoveryBearer: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, additionalProperties: true}
+      responses:
+        "200": {description: Schema non documente}
+
+  /v4/config/mobile/{clientId}/{langPref}:
+    servers: [{url: "https://cdn.registerdisney.go.com"}]
+    get:
+      tags: [OneIDStatic]
+      operationId: oneidGetSiteConfig
+      summary: Configuration du site OneID (SCALP)
+      description: Construit par `SiteConfigAndL10nProvider.getSiteConfigURL` ; parametres optionnels `ageBand`, `countryCode`, `uiVersion` et un parametre de version de stockage.
+      x-dlp-verification: inferred
+      x-dlp-source: "classe com.disney.id.android.scalp.SiteConfigAndL10nProvider; BundlerService.getSiteConfig"
+      security: []
+      parameters:
+        - {name: clientId, in: path, required: true, schema: {type: string, examples: [TPR-DLP.WEB-PROD]}}
+        - {name: langPref, in: path, required: true, schema: {type: string, examples: [fr-FR]}}
+        - {name: ageBand, in: query, schema: {type: string}}
+        - {name: countryCode, in: query, schema: {type: string}}
+        - {name: uiVersion, in: query, schema: {type: string}}
+      responses:
+        "200": {description: Configuration JSON (schema non documente)}
+
+  /v4/bundle/mobile/{clientId}/{langPref}:
+    servers: [{url: "https://cdn.registerdisney.go.com"}]
+    get:
+      tags: [OneIDStatic]
+      operationId: oneidGetBundle
+      summary: Bundle HTML/JS de la lightbox OneID (WebView)
+      description: Supporte `If-None-Match` (`BundlerService.requestBundle`).
+      x-dlp-verification: inferred
+      x-dlp-source: "spec 2.3 (architecture) ; classe BundlerService"
+      security: []
+      parameters:
+        - {name: clientId, in: path, required: true, schema: {type: string, examples: [TPR-DLP.WEB-PROD]}}
+        - {name: langPref, in: path, required: true, schema: {type: string, examples: [fr-FR]}}
+        - {name: If-None-Match, in: header, schema: {type: string}}
+      responses:
+        "200": {description: Bundle web, content: {text/html: {schema: {type: string}}}}
+        "304": {description: Non modifie}
+
+  /oneid-mobile/prod/v4/responder.html:
+    servers: [{url: "https://file.disneylandparis.com"}]
+    get:
+      tags: [OneIDStatic]
+      operationId: oneidGetResponderPage
+      summary: Page responder de la lightbox OneID
+      description: Voisines dans le bundle `interface.html` et une feuille `css/style.<lang>.css`.
+      x-dlp-verification: inferred
+      x-dlp-source: "chaines du bundle Hermes"
+      security: []
+      responses:
+        "200": {description: HTML, content: {text/html: {schema: {type: string}}}}
+
+  /oneid-mobile/prod/v4/interface.html:
+    servers: [{url: "https://file.disneylandparis.com"}]
+    get:
+      tags: [OneIDStatic]
+      operationId: oneidGetInterfacePage
+      summary: Page interface de la lightbox OneID
+      x-dlp-verification: inferred
+      x-dlp-source: "chaines du bundle Hermes"
+      security: []
+      responses:
+        "200": {description: HTML, content: {text/html: {schema: {type: string}}}}
+
+  /log:
+    servers: [{url: "https://log.go.com"}]
+    get:
+      tags: [OneIDStatic]
+      operationId: oneidLogGoEvent
+      summary: Telemetrie du SDK OneID (log.go.com)
+      x-dlp-verification: inferred
+      x-dlp-source: "classes LogGoService.sendEvent, EnvironmentConfiguration (PROD)"
+      security: []
+      parameters:
+        - {name: args, in: query, required: false, description: "Ensemble de parametres libres (QueryMap).", schema: {type: object, additionalProperties: {type: string}}, style: form, explode: true}
+      responses:
+        "200": {description: Sans contenu}
+
+  /app/api/accounts:
+    servers: &allegionServers
+      - url: "https://api.allegion.com/mobileaccess"
+        description: Production (BuildConfig.Production.BASEACCESSHUBURL)
+    post:
+      tags: [Hotel]
+      operationId: allegionCreateAccount
+      summary: Cree un compte MobileAccess
+      x-dlp-verification: inferred
+      x-dlp-source: "classe com.allegion.accesshub.services.EnrollmentService.createAccount"
+      security: [{allegionSubscriptionKey: [], allegionMaaAuth: []}]
+      responses:
+        "200": {description: Compte cree (CreateAccountMAHResponse)}
+
+  /app/api/accounts/{accountId}/connectedaccounts/{integrationId}:
+    servers: *allegionServers
+    post:
+      tags: [Hotel]
+      operationId: allegionCreateConnectedAccount
+      summary: Lie un compte tiers (jeton d'identite) au compte MobileAccess
+      x-dlp-verification: inferred
+      x-dlp-source: "classe EnrollmentService.createConnectedAccount"
+      security: [{allegionSubscriptionKey: [], allegionDeviceSignature: [], allegionMaaAuth: []}]
+      parameters:
+        - {name: accountId, in: path, required: true, schema: {type: string, format: uuid}}
+        - {name: integrationId, in: path, required: true, schema: {type: string, format: uuid}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, required: [idToken], properties: {idToken: {type: string}}}
+      responses:
+        "200": {description: CreateConnectedAccountMAHResponse}
+
+  /app/api/accounts/{accountId}/connectedaccounts/{connectedAccountId}:
+    servers: *allegionServers
+    get:
+      tags: [Hotel]
+      operationId: allegionRetrieveConnectedAccount
+      summary: Lit un compte connecte
+      description: Le meme gabarit que la creation ; le parametre de chemin est `integrationId` pour POST et `connectedAccountId` pour GET dans le code.
+      x-dlp-verification: inferred
+      x-dlp-source: "classe EnrollmentService.retrieveConnectedAccount"
+      security: [{allegionSubscriptionKey: [], allegionMaaAuth: []}]
+      parameters:
+        - {name: accountId, in: path, required: true, schema: {type: string, format: uuid}}
+        - {name: connectedAccountId, in: path, required: true, schema: {type: string, format: uuid}}
+      responses:
+        "200": {description: RetrieveConnectedAccountMAHResponse}
+
+  /app/api/mobiledevices:
+    servers: *allegionServers
+    post:
+      tags: [Hotel]
+      operationId: allegionRegisterDevice
+      summary: Enregistre le telephone (cle publique de l'appareil)
+      x-dlp-verification: inferred
+      x-dlp-source: "classe EnrollmentService.registerDevice"
+      security: [{allegionSubscriptionKey: [], allegionDeviceSignature: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, required: [devicePublicKey], properties: {devicePublicKey: {type: string}}}
+      responses:
+        "200": {description: RegisterDeviceMAHResponse}
+
+  /app/api/accounts/{accountId}/accessrights:
+    servers: *allegionServers
+    get:
+      tags: [Hotel]
+      operationId: allegionListAccessRights
+      summary: Droits d'acces (chambres) du compte
+      x-dlp-verification: inferred
+      x-dlp-source: "classe RightsService.accessRights"
+      security: [{allegionSubscriptionKey: [], allegionMaaAuth: []}]
+      parameters:
+        - {name: accountId, in: path, required: true, schema: {type: string, format: uuid}}
+      responses:
+        "200": {description: Tableau de GetRightsMAHResponse}
+
+  /app/api/accounts/{accountId}/accessrights/{accessRightId}/accessPayloads:
+    servers: *allegionServers
+    post:
+      tags: [Hotel]
+      operationId: allegionGetAccessPayloads
+      summary: Telecharge les accreditations chiffrees d'un droit d'acces
+      x-dlp-verification: inferred
+      x-dlp-source: "classe RightsService.accessPayloads"
+      security: [{allegionSubscriptionKey: [], allegionDeviceSignature: [], allegionMaaAuth: []}]
+      parameters:
+        - {name: accountId, in: path, required: true, schema: {type: string, format: uuid}}
+        - {name: accessRightId, in: path, required: true, schema: {type: string, format: uuid}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                accessToken: {type: string}
+                payloadRequests: {type: array, items: {type: object, additionalProperties: true}}
+      responses:
+        "200": {description: AccessPayloadsMAHResponse}
+
+  /app/api/AccessRights/NoTourUpdateAvailable:
+    servers: *allegionServers
+    delete:
+      tags: [Hotel]
+      operationId: allegionDeleteNoTourUpdateAvailable
+      summary: Supprime l'attribut NoTourUpdateAvailable
+      x-dlp-verification: inferred
+      x-dlp-source: "classe RightsService.deleteIsNoTourUpdateAvailableAttribute"
+      security: [{allegionSubscriptionKey: [], allegionDeviceSignature: [], allegionMaaAuth: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, additionalProperties: true}
+      responses:
+        "200": {description: Sans contenu}
+
+  /app/api/CommissioningPayloads:
+    servers: *allegionServers
+    post:
+      tags: [Hotel]
+      operationId: allegionCommissionDevice
+      summary: Commissionne l'appareil aupres d'un site
+      x-dlp-verification: inferred
+      x-dlp-source: "classe CommissioningService.commissionDevice"
+      security: [{allegionSubscriptionKey: [], allegionDeviceSignature: [], allegionMaaAuth: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                accessToken: {type: string}
+                siteId: {type: string}
+                duid: {type: string}
+                payload: {type: string}
+                serialNumber: {type: string}
+                zone: {type: string}
+      responses:
+        "200": {description: CommissionResponse}
+
+  /app/api/CommissioningPayloads/Decommission:
+    servers: *allegionServers
+    delete:
+      tags: [Hotel]
+      operationId: allegionDecommissionDevice
+      summary: Decommissionne l'appareil
+      x-dlp-verification: inferred
+      x-dlp-source: "classe CommissioningService.decommissionDevice"
+      security: [{allegionSubscriptionKey: [], allegionDeviceSignature: [], allegionMaaAuth: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, additionalProperties: true}
+      responses:
+        "200": {description: DecommissionResponse}
+
+  /invitetoken/api/Invites/{inviteId}/tokens:
+    servers: *allegionServers
+    post:
+      tags: [Hotel]
+      operationId: allegionValidateInviteSecret
+      summary: Echange un secret d'invitation contre un jeton
+      x-dlp-verification: inferred
+      x-dlp-source: "classe AuthenticationService.validateSecret"
+      security: [{allegionSubscriptionKey: []}]
+      parameters:
+        - {name: inviteId, in: path, required: true, schema: {type: string}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, required: [InviteSecret], properties: {InviteSecret: {type: string}}}
+      responses:
+        "200": {description: AuthenticationMAHResponse}
+
+  /origin/publickeys/:
+    servers: [{url: "https://api.allegion.com", description: "BASEAPIMANAGEMENTURL (Production)"}]
+    get:
+      tags: [Hotel]
+      operationId: allegionGetPublicKeys
+      summary: Cles publiques d'origine (API Management)
+      x-dlp-verification: inferred
+      x-dlp-source: "classe ApiManagementService.publicKeys"
+      security: []
+      responses:
+        "200": {description: APIManagementPublicKeyMAHResponse}
+
+  /{market}/_MobileApp/homescreen-onsite:
+    servers: [{url: "https://www.disneylandparis.com"}]
+    get:
+      tags: [WebViews]
+      operationId: webHomescreenOnsite
+      summary: Ecran d'accueil web (sur place) ; variante `homescreen-offsite`
+      description: Prefixe lu dans le bundle (les suffixes exacts sont concatenes avec d'autres chaines). Egalement `/global/_MobileApp/homescreen-onsite`.
+      x-dlp-verification: inferred
+      x-dlp-source: "chaines du bundle Hermes"
+      parameters: [{$ref: "#/components/parameters/market"}]
+      responses:
+        "200": {description: Page HTML, content: {text/html: {schema: {type: string}}}}
+
+  /{market}/_MobileApp/booking/orion/funnel/:
+    servers: [{url: "https://www.disneylandparis.com"}]
+    get:
+      tags: [WebViews]
+      operationId: webBookingFunnel
+      summary: Parcours de reservation (billets, hotels, pass), sous-chemins `unlink/`, `cancellation`, `key/eligible-rooms`, `magic-passes/summary`
+      x-dlp-verification: inferred
+      x-dlp-source: "chaines du bundle Hermes"
+      parameters: [{$ref: "#/components/parameters/market"}]
+      responses:
+        "200": {description: Page HTML, content: {text/html: {schema: {type: string}}}}
+
+  /{market}/_MobileApp/booking/dining/extension/common/:
+    servers: [{url: "https://www.disneylandparis.com"}]
+    get:
+      tags: [WebViews]
+      operationId: webBookingDining
+      summary: Parcours de reservation restaurant, sous-chemins `ticket/`, `cancel`, `key/credentials`, `magic-passes/details`
+      x-dlp-verification: inferred
+      x-dlp-source: "chaines du bundle Hermes"
+      parameters: [{$ref: "#/components/parameters/market"}]
+      responses:
+        "200": {description: Page HTML, content: {text/html: {schema: {type: string}}}}
+
+  /ars-guest-calendar/{market}/:
+    servers: [{url: "https://www.disneylandparis.com"}]
+    get:
+      tags: [WebViews]
+      operationId: webGuestCalendar
+      summary: Calendrier de reservation (`add/select-party`, `?ecid=APP_DLP_RegistrationTool`)
+      x-dlp-verification: inferred
+      x-dlp-source: "chaines du bundle Hermes"
+      parameters: [{$ref: "#/components/parameters/market"}]
+      responses:
+        "200": {description: Page HTML, content: {text/html: {schema: {type: string}}}}
+
+  /{market}/entry-reservation/cancel/select-party/mobile-app/:
+    servers: [{url: "https://register.disneylandparis.com"}]
+    get:
+      tags: [WebViews]
+      operationId: webEntryReservationCancel
+      summary: Annulation de reservation d'entree (sous-chemins `orders/`, `payment/`)
+      x-dlp-verification: inferred
+      x-dlp-source: "chaines du bundle Hermes"
+      parameters: [{$ref: "#/components/parameters/market"}]
+      responses:
+        "200": {description: Page HTML, content: {text/html: {schema: {type: string}}}}
+
+components:
+  securitySchemes:
+    waitTimesApiKey:
+      type: apiKey
+      in: header
+      name: x-api-key
+      description: "Cle statique WaitTimes. Valeur : <valeur embarquée dans l'app, non reproduite>"
+    drsApiKey:
+      type: apiKey
+      in: header
+      name: x-api-key
+      description: "Cle statique DRS (distincte de WaitTimes). Valeur : <valeur embarquée dans l'app, non reproduite>"
+    applicationId:
+      type: apiKey
+      in: header
+      name: x-application-id
+      description: "Identifiant applicatif GraphQL, valeur publique de la spec : `mobile-app`."
+    oneIdBearer:
+      type: http
+      scheme: bearer
+      description: "`Authorization: BEARER <access_token>` OneID (24 h). L'application envoie le mot BEARER en majuscules (AuthorizationInterceptor)."
+    highTrustBearer:
+      type: http
+      scheme: bearer
+      description: "access_token OneID High-Trust (`AUTHZ_GUEST_SECURED_SESSION`, 30 min). Sinon 403 `FORBIDDEN_SCOPE`."
+    oneIdApiKey:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: "Forme `APIKEY <cle>` ajoutee par l'intercepteur OneID ; la cle est lue dans l'en-tete de reponse `api-key` puis memorisee. Valeur : <valeur embarquée dans l'app, non reproduite>"
+    oneIdRecoveryBearer:
+      type: http
+      scheme: bearer
+      description: "Jeton de recuperation OTP/clickback (`BEARER <recovery token>`, 15 min)."
+    allegionSubscriptionKey:
+      type: apiKey
+      in: header
+      name: alle-subscription-key
+      description: "Cle d'abonnement Allegion. Valeur : <valeur embarquée dans l'app, non reproduite>"
+    allegionDeviceSignature:
+      type: apiKey
+      in: header
+      name: device-signature
+      description: "Signature ECC de la requete par la cle privee de l'appareil (hex)."
+    allegionMaaAuth:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: "Forme `Maa <base64(donnees:signature)>` produite par AlMAHHeaderBuilder."
+
+  parameters:
+    market:
+      name: market
+      in: path
+      required: true
+      description: Marche / langue.
+      schema: {type: string, examples: [fr-fr]}
+    swid:
+      name: swid
+      in: path
+      required: true
+      description: SWID avec accolades, URL-encode.
+      schema: {type: string}
+    restaurantIdQuery:
+      name: restaurantId
+      in: query
+      required: true
+      schema: {$ref: "#/components/schemas/RestaurantId"}
+
+  responses:
+    GatewayForbidden:
+      description: "Cle absente/invalide (AWS API Gateway) ou scope insuffisant (`FORBIDDEN_SCOPE`)."
+      content:
+        application/json:
+          schema:
+            type: object
+            properties: {message: {type: string, examples: [Forbidden]}}
+    Unauthorized:
+      description: "`access_token` expire : renouveler via `POST /guest/refresh-auth`."
+
+  schemas:
+    RestaurantId:
+      type: string
+      pattern: "^(P1|P2|D01|H0\\d)[A-Z]?R\\d{2}$"
+      examples: [P1AR00, P2TR02, H01R01]
+    OperatingStatus:
+      type: string
+      enum: [OPERATING, DOWN, CLOSED, REFURBISHMENT]
+    StringBoolean:
+      type: string
+      enum: ["true", "false"]
+    WaitTime:
+      type: object
+      required: [id, status]
+      properties:
+        id: {type: string, examples: [P1AA01]}
+        name: {type: string}
+        entityType: {type: string}
+        parkId: {type: string, enum: [P1, P2]}
+        status: {$ref: "#/components/schemas/OperatingStatus"}
+        postedWaitMinutes: {type: integer}
+        singleRider: {type: object, properties: {isAvailable: {type: boolean}, waitMinutes: {type: integer}}}
+        standby: {type: object, properties: {isAvailable: {type: boolean}}}
+        virtualQueue: {type: object, properties: {isAvailable: {type: boolean}}}
+        premierAccess: {type: object, properties: {isAvailable: {type: boolean}, price: {type: number}}}
+        lastUpdated: {type: string, format: date-time}
+    GraphQLRequest:
+      type: object
+      required: [query]
+      properties:
+        query: {type: string}
+        operationName: {type: string}
+        variables: {type: object, additionalProperties: true}
+    GraphQLResponse:
+      type: object
+      properties:
+        data: {type: [object, "null"], additionalProperties: true}
+        errors:
+          type: array
+          items: {type: object, properties: {message: {type: string}}, additionalProperties: true}
+    AvailabilitiesRequest:
+      type: object
+      required: [restaurantId, date, partyMix, session, sourceSite]
+      properties:
+        restaurantId: {$ref: "#/components/schemas/RestaurantId"}
+        date: {type: string, format: date}
+        partyMix: {type: integer, minimum: 1}
+        session: {type: integer, enum: [0, 1, 2], description: "0 tous services, 1 midi, 2 soir."}
+        sourceSite: {type: string, enum: [web, mobile]}
+    Slot:
+      type: object
+      properties:
+        time: {type: string, examples: ["04:00 PM"]}
+        available: {$ref: "#/components/schemas/StringBoolean"}
+    RestaurantAvailability:
+      type: object
+      properties:
+        restaurantId: {$ref: "#/components/schemas/RestaurantId"}
+        date: {type: string}
+        startTime: {type: string}
+        endTime: {type: string}
+        status: {$ref: "#/components/schemas/OperatingStatus"}
+        mealPeriods:
+          type: array
+          items:
+            type: object
+            properties:
+              mealPeriod: {type: string, description: "`LUNCH`/`DINNER`, casse variable."}
+              slotList: {type: array, items: {$ref: "#/components/schemas/Slot"}}
+    BookRequest:
+      type: object
+      required: [restaurantId, date, slot, partyMix, session, sourceSite, email, externalid, surName, foreName, country, language]
+      properties:
+        restaurantId: {$ref: "#/components/schemas/RestaurantId"}
+        date: {type: string, format: date}
+        slot: {type: string, examples: ["04:00 PM"]}
+        partyMix: {type: string, description: "Chaine ici (entier dans availabilities)."}
+        session: {type: integer, enum: [0, 1, 2]}
+        sourceSite: {type: string, enum: [web, mobile]}
+        email: {type: string, format: email}
+        externalid: {type: string, description: "SWID du compte, accolades incluses."}
+        surName: {type: string}
+        foreName: {type: string}
+        birthDate: {type: string, format: date}
+        phoneNumber: {type: string}
+        title: {type: string}
+        country: {type: string, examples: [FR]}
+        language: {type: string, examples: [fr-FR]}
+        message: {type: string}
+        newsLetter: {type: boolean}
+        fp1: {type: string}
+        fp2: {type: string}
+        fp3: {type: string}
+    OneIDToken:
+      type: object
+      properties:
+        access_token: {type: string}
+        refresh_token: {type: [string, "null"]}
+        swid: {type: string}
+        ttl: {type: integer, description: "86400 standard, 900 recuperation OTP."}
+        refresh_ttl: {type: integer, examples: [15552000]}
+        scope: {type: string, examples: [AUTHZ_GUEST_SECURED_SESSION]}
+        high_trust_expires_in: {type: integer}
+        id_token: {type: string, description: JWT RS256}
+    OneIDEnvelope:
+      type: object
+      properties:
+        data: {type: [object, "null"], additionalProperties: true}
+        error:
+          type: [object, "null"]
+          properties:
+            errors:
+              type: array
+              items: {type: object, properties: {code: {type: string, examples: [AUTHORIZATION_CREDENTIALS, PALOMINO_CHECK_FAILED]}}}

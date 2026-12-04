@@ -2,7 +2,7 @@ package com.microsoft.appcenter.http;
 
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class HttpClientCallDecorator implements Runnable, ServiceCall, ServiceCallback {
     private final HttpClient.CallTemplate mCallTemplate;
     private final HttpClient mDecoratedApi;

@@ -6,7 +6,7 @@ import ch.qos.logback.core.spi.ContextAwareBase;
 import org.xml.sax.Attributes;
 import org.xml.sax.Locator;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class Action extends ContextAwareBase {
     public static final String ACTION_CLASS_ATTRIBUTE = "actionClass";
     public static final String CLASS_ATTRIBUTE = "class";

@@ -2,7 +2,7 @@ package androidx.test.runner.lifecycle;
 
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class ApplicationLifecycleMonitorRegistry {
     private static final AtomicReference lifecycleMonitor = new AtomicReference(null);
 

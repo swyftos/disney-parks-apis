@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class State {
     public static final Integer PARENT = 0;
     public final ConstraintReference mParent;
@@ -154,7 +154,7 @@ public class State {
         }
         HelperReference helperReference = this.mHelperReferences.get(obj);
         if (helperReference == null) {
-            int i = C03741.$SwitchMap$androidx$constraintlayout$core$state$State$Helper[helper.ordinal()];
+            int i = AnonymousClass1.$SwitchMap$androidx$constraintlayout$core$state$State$Helper[helper.ordinal()];
             if (i == 1) {
                 horizontalChainReference = new HorizontalChainReference(this);
             } else if (i == 2) {
@@ -179,8 +179,8 @@ public class State {
         return helperReference;
     }
 
-    /* JADX INFO: renamed from: androidx.constraintlayout.core.state.State$1 */
-    static /* synthetic */ class C03741 {
+    /* JADX INFO: renamed from: androidx.constraintlayout.core.state.State$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$androidx$constraintlayout$core$state$State$Helper;
 
         static {

@@ -6,7 +6,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class JsonWriterHelper {
     public static void value(JsonWriter jsonWriter, Object obj) throws IOException {
         if (obj instanceof Map) {
@@ -30,8 +30,8 @@ public class JsonWriterHelper {
         }
     }
 
-    /* JADX INFO: renamed from: com.facebook.react.bridge.JsonWriterHelper$1 */
-    static /* synthetic */ class C31971 {
+    /* JADX INFO: renamed from: com.facebook.react.bridge.JsonWriterHelper$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$facebook$react$bridge$ReadableType;
 
         static {
@@ -65,7 +65,7 @@ public class JsonWriterHelper {
     }
 
     private static void dynamicValue(JsonWriter jsonWriter, Dynamic dynamic) throws IOException {
-        switch (C31971.$SwitchMap$com$facebook$react$bridge$ReadableType[dynamic.getType().ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$com$facebook$react$bridge$ReadableType[dynamic.getType().ordinal()]) {
             case 1:
                 jsonWriter.nullValue();
                 return;
@@ -96,7 +96,7 @@ public class JsonWriterHelper {
             while (readableMapKeySetIteratorKeySetIterator.hasNextKey()) {
                 String strNextKey = readableMapKeySetIteratorKeySetIterator.nextKey();
                 jsonWriter.name(strNextKey);
-                switch (C31971.$SwitchMap$com$facebook$react$bridge$ReadableType[readableMap.getType(strNextKey).ordinal()]) {
+                switch (AnonymousClass1.$SwitchMap$com$facebook$react$bridge$ReadableType[readableMap.getType(strNextKey).ordinal()]) {
                     case 1:
                         jsonWriter.nullValue();
                         continue;
@@ -132,7 +132,7 @@ public class JsonWriterHelper {
         jsonWriter.beginArray();
         for (int i = 0; i < readableArray.size(); i++) {
             try {
-                switch (C31971.$SwitchMap$com$facebook$react$bridge$ReadableType[readableArray.getType(i).ordinal()]) {
+                switch (AnonymousClass1.$SwitchMap$com$facebook$react$bridge$ReadableType[readableArray.getType(i).ordinal()]) {
                     case 1:
                         jsonWriter.nullValue();
                         continue;

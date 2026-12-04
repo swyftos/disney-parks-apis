@@ -5,7 +5,7 @@ import java.util.Formatter;
 import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.Validate;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @Deprecated
 public class FormattableUtils {
     public static Formatter append(CharSequence charSequence, Formatter formatter, int i, int i2, int i3) {

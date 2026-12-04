@@ -6,7 +6,7 @@ import android.webkit.ServiceWorkerController;
 import android.webkit.WebStorage;
 import androidx.annotation.NonNull;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public interface Profile {
     public static final String DEFAULT_PROFILE_NAME = "Default";
 

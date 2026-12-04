@@ -14,7 +14,7 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class SiftingJoranConfigurator extends SiftingJoranConfiguratorBase<ILoggingEvent> {
     SiftingJoranConfigurator(String str, String str2, Map map) {
         super(str, str2, map);

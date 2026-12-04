@@ -9,13 +9,15 @@ import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.RippleDrawable;
 import androidx.appcompat.widget.SwitchCompat;
+import com.disney.id.android.tracker.OneIDTrackerEvent;
+import com.facebook.react.uimanager.ViewProps;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
-@Metadata(m1835d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0000\b\u0000\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0010\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u0007H\u0016J\u0010\u0010\u000f\u001a\u00020\r2\u0006\u0010\u0010\u001a\u00020\tH\u0016J\u001d\u0010\u0011\u001a\u00020\r2\u0006\u0010\u0012\u001a\u00020\u00132\b\u0010\u0010\u001a\u0004\u0018\u00010\t¢\u0006\u0002\u0010\u0014J\u0015\u0010\u0015\u001a\u00020\r2\b\u0010\u0010\u001a\u0004\u0018\u00010\t¢\u0006\u0002\u0010\u0016J\u0015\u0010\u0017\u001a\u00020\r2\b\u0010\u0010\u001a\u0004\u0018\u00010\t¢\u0006\u0002\u0010\u0016J\u000e\u0010\u0018\u001a\u00020\r2\u0006\u0010\u0019\u001a\u00020\u0007J\u0015\u0010\u001a\u001a\u00020\r2\b\u0010\u0010\u001a\u0004\u0018\u00010\t¢\u0006\u0002\u0010\u0016J\u0015\u0010\u001b\u001a\u00020\r2\b\u0010\u0010\u001a\u0004\u0018\u00010\t¢\u0006\u0002\u0010\u0016J\u0010\u0010\u0015\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u0007H\u0002J\u0010\u0010\u001c\u001a\u00020\u001d2\u0006\u0010\u0010\u001a\u00020\tH\u0002R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u000e¢\u0006\u0002\n\u0000R\u0012\u0010\b\u001a\u0004\u0018\u00010\tX\u0082\u000e¢\u0006\u0004\n\u0002\u0010\nR\u0012\u0010\u000b\u001a\u0004\u0018\u00010\tX\u0082\u000e¢\u0006\u0004\n\u0002\u0010\n¨\u0006\u001e"}, m1836d2 = {"Lcom/facebook/react/views/switchview/ReactSwitch;", "Landroidx/appcompat/widget/SwitchCompat;", "context", "Landroid/content/Context;", "<init>", "(Landroid/content/Context;)V", "allowChange", "", "trackColorForFalse", "", "Ljava/lang/Integer;", "trackColorForTrue", "setChecked", "", "checked", "setBackgroundColor", "color", "setColor", "drawable", "Landroid/graphics/drawable/Drawable;", "(Landroid/graphics/drawable/Drawable;Ljava/lang/Integer;)V", "setTrackColor", "(Ljava/lang/Integer;)V", "setThumbColor", "setOn", "on", "setTrackColorForTrue", "setTrackColorForFalse", "createRippleDrawableColorStateList", "Landroid/content/res/ColorStateList;", "ReactAndroid_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
+@Metadata(d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0000\b\u0000\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0010\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u0007H\u0016J\u0010\u0010\u000f\u001a\u00020\r2\u0006\u0010\u0010\u001a\u00020\tH\u0016J\u001d\u0010\u0011\u001a\u00020\r2\u0006\u0010\u0012\u001a\u00020\u00132\b\u0010\u0010\u001a\u0004\u0018\u00010\t¢\u0006\u0002\u0010\u0014J\u0015\u0010\u0015\u001a\u00020\r2\b\u0010\u0010\u001a\u0004\u0018\u00010\t¢\u0006\u0002\u0010\u0016J\u0015\u0010\u0017\u001a\u00020\r2\b\u0010\u0010\u001a\u0004\u0018\u00010\t¢\u0006\u0002\u0010\u0016J\u000e\u0010\u0018\u001a\u00020\r2\u0006\u0010\u0019\u001a\u00020\u0007J\u0015\u0010\u001a\u001a\u00020\r2\b\u0010\u0010\u001a\u0004\u0018\u00010\t¢\u0006\u0002\u0010\u0016J\u0015\u0010\u001b\u001a\u00020\r2\b\u0010\u0010\u001a\u0004\u0018\u00010\t¢\u0006\u0002\u0010\u0016J\u0010\u0010\u0015\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u0007H\u0002J\u0010\u0010\u001c\u001a\u00020\u001d2\u0006\u0010\u0010\u001a\u00020\tH\u0002R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u000e¢\u0006\u0002\n\u0000R\u0012\u0010\b\u001a\u0004\u0018\u00010\tX\u0082\u000e¢\u0006\u0004\n\u0002\u0010\nR\u0012\u0010\u000b\u001a\u0004\u0018\u00010\tX\u0082\u000e¢\u0006\u0004\n\u0002\u0010\n¨\u0006\u001e"}, d2 = {"Lcom/facebook/react/views/switchview/ReactSwitch;", "Landroidx/appcompat/widget/SwitchCompat;", OneIDTrackerEvent.EVENT_PARAM_REPORTING_CONTEXT, "Landroid/content/Context;", "<init>", "(Landroid/content/Context;)V", "allowChange", "", "trackColorForFalse", "", "Ljava/lang/Integer;", "trackColorForTrue", "setChecked", "", "checked", "setBackgroundColor", ViewProps.COLOR, "setColor", "drawable", "Landroid/graphics/drawable/Drawable;", "(Landroid/graphics/drawable/Drawable;Ljava/lang/Integer;)V", "setTrackColor", "(Ljava/lang/Integer;)V", "setThumbColor", "setOn", "on", "setTrackColorForTrue", "setTrackColorForFalse", "createRippleDrawableColorStateList", "Landroid/content/res/ColorStateList;", "ReactAndroid_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
 public final class ReactSwitch extends SwitchCompat {
     private boolean allowChange;
 
@@ -28,11 +30,11 @@ public final class ReactSwitch extends SwitchCompat {
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public ReactSwitch(@NotNull Context context) {
         super(context);
-        Intrinsics.checkNotNullParameter(context, "context");
+        Intrinsics.checkNotNullParameter(context, OneIDTrackerEvent.EVENT_PARAM_REPORTING_CONTEXT);
         this.allowChange = true;
     }
 
-    @Override // androidx.appcompat.widget.SwitchCompat, android.widget.CompoundButton, android.widget.Checkable
+    /* JADX WARN: Multi-variable type inference failed */
     public void setChecked(boolean checked) {
         if (this.allowChange && isChecked() != checked) {
             this.allowChange = false;
@@ -43,7 +45,7 @@ public final class ReactSwitch extends SwitchCompat {
         super.setChecked(isChecked());
     }
 
-    @Override // android.view.View
+    /* JADX WARN: Multi-variable type inference failed */
     public void setBackgroundColor(int color) {
         setBackground(new RippleDrawable(createRippleDrawableColorStateList(color), new ColorDrawable(color), null));
     }
@@ -63,19 +65,21 @@ public final class ReactSwitch extends SwitchCompat {
         setColor(trackDrawable, color);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public final void setThumbColor(@Nullable Integer color) {
         Drawable thumbDrawable = super.getThumbDrawable();
         Intrinsics.checkNotNullExpressionValue(thumbDrawable, "getThumbDrawable(...)");
         setColor(thumbDrawable, color);
-        if (color == null || !(super.getBackground() instanceof RippleDrawable)) {
+        if (color == null || !(super/*android.view.View*/.getBackground() instanceof RippleDrawable)) {
             return;
         }
         ColorStateList colorStateListCreateRippleDrawableColorStateList = createRippleDrawableColorStateList(color.intValue());
-        Drawable background = super.getBackground();
+        Drawable background = super/*android.view.View*/.getBackground();
         Intrinsics.checkNotNull(background, "null cannot be cast to non-null type android.graphics.drawable.RippleDrawable");
         ((RippleDrawable) background).setColor(colorStateListCreateRippleDrawableColorStateList);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public final void setOn(boolean on) {
         if (isChecked() != on) {
             super.setChecked(on);
@@ -84,6 +88,7 @@ public final class ReactSwitch extends SwitchCompat {
         this.allowChange = true;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public final void setTrackColorForTrue(@Nullable Integer color) {
         if (Intrinsics.areEqual(color, this.trackColorForTrue)) {
             return;
@@ -94,6 +99,7 @@ public final class ReactSwitch extends SwitchCompat {
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public final void setTrackColorForFalse(@Nullable Integer color) {
         if (Intrinsics.areEqual(color, this.trackColorForFalse)) {
             return;

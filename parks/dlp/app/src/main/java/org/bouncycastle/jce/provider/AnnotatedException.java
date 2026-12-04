@@ -2,7 +2,7 @@ package org.bouncycastle.jce.provider;
 
 import org.bouncycastle.jce.exception.ExtException;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class AnnotatedException extends Exception implements ExtException {
     private Throwable _underlyingException;
 

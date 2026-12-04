@@ -8,7 +8,6 @@ import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.BundleCollectionUtil;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.common.base.Function;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
@@ -22,7 +21,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class MediaItem {
     public static final String DEFAULT_MEDIA_ID = "";
     public final ClippingConfiguration clippingConfiguration;
@@ -78,10 +77,10 @@ public final class MediaItem {
             this.clippingConfiguration = new ClippingConfiguration.Builder();
             this.drmConfiguration = new DrmConfiguration.Builder();
             this.streamKeys = Collections.emptyList();
-            this.subtitleConfigurations = ImmutableList.m1516of();
+            this.subtitleConfigurations = ImmutableList.of();
             this.liveConfiguration = new LiveConfiguration.Builder();
             this.requestMetadata = RequestMetadata.EMPTY;
-            this.imageDurationMs = C0740C.TIME_UNSET;
+            this.imageDurationMs = C.TIME_UNSET;
         }
 
         private Builder(MediaItem mediaItem) {
@@ -209,7 +208,7 @@ public final class MediaItem {
         public Builder setDrmLicenseRequestHeaders(@Nullable Map<String, String> map) {
             DrmConfiguration.Builder builder = this.drmConfiguration;
             if (map == null) {
-                map = ImmutableMap.m1535of();
+                map = ImmutableMap.of();
             }
             builder.setLicenseRequestHeaders(map);
             return this;
@@ -261,7 +260,7 @@ public final class MediaItem {
         public Builder setDrmSessionForClearTypes(@Nullable List<Integer> list) {
             DrmConfiguration.Builder builder = this.drmConfiguration;
             if (list == null) {
-                list = ImmutableList.m1516of();
+                list = ImmutableList.of();
             }
             builder.setForcedSessionTrackTypes(list);
             return this;
@@ -299,13 +298,13 @@ public final class MediaItem {
         @UnstableApi
         @Deprecated
         public Builder setSubtitles(@Nullable List<Subtitle> list) {
-            this.subtitleConfigurations = list != null ? ImmutableList.copyOf((Collection) list) : ImmutableList.m1516of();
+            this.subtitleConfigurations = list != null ? ImmutableList.copyOf(list) : ImmutableList.of();
             return this;
         }
 
         @CanIgnoreReturnValue
         public Builder setSubtitleConfigurations(List<SubtitleConfiguration> list) {
-            this.subtitleConfigurations = ImmutableList.copyOf((Collection) list);
+            this.subtitleConfigurations = ImmutableList.copyOf(list);
             return this;
         }
 
@@ -392,7 +391,7 @@ public final class MediaItem {
         @CanIgnoreReturnValue
         @UnstableApi
         public Builder setImageDurationMs(long j) {
-            Assertions.checkArgument(j > 0 || j == C0740C.TIME_UNSET);
+            Assertions.checkArgument(j > 0 || j == C.TIME_UNSET);
             this.imageDurationMs = j;
             return this;
         }
@@ -481,9 +480,9 @@ public final class MediaItem {
             }
 
             private Builder() {
-                this.licenseRequestHeaders = ImmutableMap.m1535of();
+                this.licenseRequestHeaders = ImmutableMap.of();
                 this.playClearContentWithoutKey = true;
-                this.forcedSessionTrackTypes = ImmutableList.m1516of();
+                this.forcedSessionTrackTypes = ImmutableList.of();
             }
 
             private Builder(DrmConfiguration drmConfiguration) {
@@ -523,7 +522,7 @@ public final class MediaItem {
 
             @CanIgnoreReturnValue
             public Builder setLicenseRequestHeaders(Map<String, String> map) {
-                this.licenseRequestHeaders = ImmutableMap.copyOf((Map) map);
+                this.licenseRequestHeaders = ImmutableMap.copyOf(map);
                 return this;
             }
 
@@ -555,19 +554,19 @@ public final class MediaItem {
 
             @CanIgnoreReturnValue
             public Builder setForceSessionsForAudioAndVideoTracks(boolean z) {
-                ImmutableList immutableListM1516of;
+                ImmutableList immutableListOf;
                 if (z) {
-                    immutableListM1516of = ImmutableList.m1518of(2, 1);
+                    immutableListOf = ImmutableList.of(2, 1);
                 } else {
-                    immutableListM1516of = ImmutableList.m1516of();
+                    immutableListOf = ImmutableList.of();
                 }
-                setForcedSessionTrackTypes(immutableListM1516of);
+                setForcedSessionTrackTypes(immutableListOf);
                 return this;
             }
 
             @CanIgnoreReturnValue
             public Builder setForcedSessionTrackTypes(List<Integer> list) {
-                this.forcedSessionTrackTypes = ImmutableList.copyOf((Collection) list);
+                this.forcedSessionTrackTypes = ImmutableList.copyOf(list);
                 return this;
             }
 
@@ -632,12 +631,12 @@ public final class MediaItem {
         public static DrmConfiguration fromBundle(Bundle bundle) {
             UUID uuidFromString = UUID.fromString((String) Assertions.checkNotNull(bundle.getString(FIELD_SCHEME)));
             Uri uri = (Uri) bundle.getParcelable(FIELD_LICENSE_URI);
-            ImmutableMap<String, String> immutableMapBundleToStringImmutableMap = BundleCollectionUtil.bundleToStringImmutableMap(BundleCollectionUtil.getBundleWithDefault(bundle, FIELD_LICENSE_REQUEST_HEADERS, Bundle.EMPTY));
+            Map<String, String> mapBundleToStringImmutableMap = BundleCollectionUtil.bundleToStringImmutableMap(BundleCollectionUtil.getBundleWithDefault(bundle, FIELD_LICENSE_REQUEST_HEADERS, Bundle.EMPTY));
             boolean z = bundle.getBoolean(FIELD_MULTI_SESSION, false);
             boolean z2 = bundle.getBoolean(FIELD_PLAY_CLEAR_CONTENT_WITHOUT_KEY, false);
             boolean z3 = bundle.getBoolean(FIELD_FORCE_DEFAULT_LICENSE_URI, false);
-            ImmutableList immutableListCopyOf = ImmutableList.copyOf((Collection) BundleCollectionUtil.getIntegerArrayListWithDefault(bundle, FIELD_FORCED_SESSION_TRACK_TYPES, new ArrayList()));
-            return new Builder(uuidFromString).setLicenseUri(uri).setLicenseRequestHeaders(immutableMapBundleToStringImmutableMap).setMultiSession(z).setForceDefaultLicenseUri(z3).setPlayClearContentWithoutKey(z2).setForcedSessionTrackTypes(immutableListCopyOf).setKeySetId(bundle.getByteArray(FIELD_KEY_SET_ID)).build();
+            List<Integer> listCopyOf = ImmutableList.copyOf(BundleCollectionUtil.getIntegerArrayListWithDefault(bundle, FIELD_FORCED_SESSION_TRACK_TYPES, new ArrayList()));
+            return new Builder(uuidFromString).setLicenseUri(uri).setLicenseRequestHeaders(mapBundleToStringImmutableMap).setMultiSession(z).setForceDefaultLicenseUri(z3).setPlayClearContentWithoutKey(z2).setForcedSessionTrackTypes(listCopyOf).setKeySetId(bundle.getByteArray(FIELD_KEY_SET_ID)).build();
         }
 
         @UnstableApi
@@ -664,7 +663,7 @@ public final class MediaItem {
                 bundle.putBoolean(FIELD_FORCE_DEFAULT_LICENSE_URI, z3);
             }
             if (!this.forcedSessionTrackTypes.isEmpty()) {
-                bundle.putIntegerArrayList(FIELD_FORCED_SESSION_TRACK_TYPES, new ArrayList<>(this.forcedSessionTrackTypes));
+                bundle.putIntegerArrayList(FIELD_FORCED_SESSION_TRACK_TYPES, new ArrayList<>((Collection) this.forcedSessionTrackTypes));
             }
             byte[] bArr = this.keySetId;
             if (bArr != null) {
@@ -785,7 +784,6 @@ public final class MediaItem {
         private static final String FIELD_SUBTITLE_CONFIGURATION = Util.intToStringMaxRadix(6);
         private static final String FIELD_IMAGE_DURATION_MS = Util.intToStringMaxRadix(7);
 
-        /* JADX WARN: Multi-variable type inference failed */
         private LocalConfiguration(Uri uri, String str, DrmConfiguration drmConfiguration, AdsConfiguration adsConfiguration, List list, String str2, ImmutableList immutableList, Object obj, long j) {
             this.uri = uri;
             this.mimeType = MimeTypes.normalizeMimeType(str);
@@ -846,7 +844,6 @@ public final class MediaItem {
             }
             if (!this.streamKeys.isEmpty()) {
                 bundle.putParcelableArrayList(FIELD_STREAM_KEYS, BundleCollectionUtil.toBundleArrayList(this.streamKeys, new Function() { // from class: androidx.media3.common.MediaItem$LocalConfiguration$$ExternalSyntheticLambda0
-                    @Override // com.google.common.base.Function
                     public final Object apply(Object obj) {
                         return ((StreamKey) obj).toBundle();
                     }
@@ -858,14 +855,13 @@ public final class MediaItem {
             }
             if (!this.subtitleConfigurations.isEmpty()) {
                 bundle.putParcelableArrayList(FIELD_SUBTITLE_CONFIGURATION, BundleCollectionUtil.toBundleArrayList(this.subtitleConfigurations, new Function() { // from class: androidx.media3.common.MediaItem$LocalConfiguration$$ExternalSyntheticLambda1
-                    @Override // com.google.common.base.Function
                     public final Object apply(Object obj) {
                         return ((MediaItem.SubtitleConfiguration) obj).toBundle();
                     }
                 }));
             }
             long j = this.imageDurationMs;
-            if (j != C0740C.TIME_UNSET) {
+            if (j != C.TIME_UNSET) {
                 bundle.putLong(FIELD_IMAGE_DURATION_MS, j);
             }
             return bundle;
@@ -881,10 +877,9 @@ public final class MediaItem {
             AdsConfiguration adsConfigurationFromBundle = bundle3 != null ? AdsConfiguration.fromBundle(bundle3) : null;
             ArrayList parcelableArrayList = bundle.getParcelableArrayList(FIELD_STREAM_KEYS);
             if (parcelableArrayList == null) {
-                immutableListFromBundleList = ImmutableList.m1516of();
+                immutableListFromBundleList = ImmutableList.of();
             } else {
                 immutableListFromBundleList = BundleCollectionUtil.fromBundleList(new Function() { // from class: androidx.media3.common.MediaItem$LocalConfiguration$$ExternalSyntheticLambda2
-                    @Override // com.google.common.base.Function
                     public final Object apply(Object obj) {
                         return StreamKey.fromBundle((Bundle) obj);
                     }
@@ -893,16 +888,15 @@ public final class MediaItem {
             ImmutableList immutableList = immutableListFromBundleList;
             ArrayList parcelableArrayList2 = bundle.getParcelableArrayList(FIELD_SUBTITLE_CONFIGURATION);
             if (parcelableArrayList2 == null) {
-                immutableListFromBundleList2 = ImmutableList.m1516of();
+                immutableListFromBundleList2 = ImmutableList.of();
             } else {
                 immutableListFromBundleList2 = BundleCollectionUtil.fromBundleList(new Function() { // from class: androidx.media3.common.MediaItem$LocalConfiguration$$ExternalSyntheticLambda3
-                    @Override // com.google.common.base.Function
                     public final Object apply(Object obj) {
                         return MediaItem.SubtitleConfiguration.fromBundle((Bundle) obj);
                     }
                 }, parcelableArrayList2);
             }
-            return new LocalConfiguration((Uri) Assertions.checkNotNull((Uri) bundle.getParcelable(FIELD_URI)), bundle.getString(FIELD_MIME_TYPE), drmConfigurationFromBundle, adsConfigurationFromBundle, immutableList, bundle.getString(FIELD_CUSTOM_CACHE_KEY), immutableListFromBundleList2, null, bundle.getLong(FIELD_IMAGE_DURATION_MS, C0740C.TIME_UNSET));
+            return new LocalConfiguration((Uri) Assertions.checkNotNull((Uri) bundle.getParcelable(FIELD_URI)), bundle.getString(FIELD_MIME_TYPE), drmConfigurationFromBundle, adsConfigurationFromBundle, immutableList, bundle.getString(FIELD_CUSTOM_CACHE_KEY), immutableListFromBundleList2, null, bundle.getLong(FIELD_IMAGE_DURATION_MS, C.TIME_UNSET));
         }
     }
 
@@ -927,9 +921,9 @@ public final class MediaItem {
             private long targetOffsetMs;
 
             public Builder() {
-                this.targetOffsetMs = C0740C.TIME_UNSET;
-                this.minOffsetMs = C0740C.TIME_UNSET;
-                this.maxOffsetMs = C0740C.TIME_UNSET;
+                this.targetOffsetMs = C.TIME_UNSET;
+                this.minOffsetMs = C.TIME_UNSET;
+                this.maxOffsetMs = C.TIME_UNSET;
                 this.minPlaybackSpeed = -3.4028235E38f;
                 this.maxPlaybackSpeed = -3.4028235E38f;
             }
@@ -1013,9 +1007,9 @@ public final class MediaItem {
             long j3 = this.maxOffsetMs;
             int i2 = (i + ((int) ((j3 >>> 32) ^ j3))) * 31;
             float f = this.minPlaybackSpeed;
-            int iFloatToIntBits = (i2 + (f != BitmapDescriptorFactory.HUE_RED ? Float.floatToIntBits(f) : 0)) * 31;
+            int iFloatToIntBits = (i2 + (f != 0.0f ? Float.floatToIntBits(f) : 0)) * 31;
             float f2 = this.maxPlaybackSpeed;
-            return iFloatToIntBits + (f2 != BitmapDescriptorFactory.HUE_RED ? Float.floatToIntBits(f2) : 0);
+            return iFloatToIntBits + (f2 != 0.0f ? Float.floatToIntBits(f2) : 0);
         }
 
         @UnstableApi
@@ -1056,9 +1050,8 @@ public final class MediaItem {
 
     public static class SubtitleConfiguration {
 
-        /* JADX INFO: renamed from: id */
         @Nullable
-        public final String f104id;
+        public final String id;
 
         @Nullable
         public final String label;
@@ -1080,9 +1073,7 @@ public final class MediaItem {
         private static final String FIELD_ID = Util.intToStringMaxRadix(6);
 
         public static final class Builder {
-
-            /* JADX INFO: renamed from: id */
-            private String f105id;
+            private String id;
             private String label;
             private String language;
             private String mimeType;
@@ -1101,7 +1092,7 @@ public final class MediaItem {
                 this.selectionFlags = subtitleConfiguration.selectionFlags;
                 this.roleFlags = subtitleConfiguration.roleFlags;
                 this.label = subtitleConfiguration.label;
-                this.f105id = subtitleConfiguration.f104id;
+                this.id = subtitleConfiguration.id;
             }
 
             @CanIgnoreReturnValue
@@ -1142,7 +1133,7 @@ public final class MediaItem {
 
             @CanIgnoreReturnValue
             public Builder setId(@Nullable String str) {
-                this.f105id = str;
+                this.id = str;
                 return this;
             }
 
@@ -1163,7 +1154,7 @@ public final class MediaItem {
             this.selectionFlags = i;
             this.roleFlags = i2;
             this.label = str3;
-            this.f104id = str4;
+            this.id = str4;
         }
 
         private SubtitleConfiguration(Builder builder) {
@@ -1173,7 +1164,7 @@ public final class MediaItem {
             this.selectionFlags = builder.selectionFlags;
             this.roleFlags = builder.roleFlags;
             this.label = builder.label;
-            this.f104id = builder.f105id;
+            this.id = builder.id;
         }
 
         public Builder buildUpon() {
@@ -1188,7 +1179,7 @@ public final class MediaItem {
                 return false;
             }
             SubtitleConfiguration subtitleConfiguration = (SubtitleConfiguration) obj;
-            return this.uri.equals(subtitleConfiguration.uri) && Util.areEqual(this.mimeType, subtitleConfiguration.mimeType) && Util.areEqual(this.language, subtitleConfiguration.language) && this.selectionFlags == subtitleConfiguration.selectionFlags && this.roleFlags == subtitleConfiguration.roleFlags && Util.areEqual(this.label, subtitleConfiguration.label) && Util.areEqual(this.f104id, subtitleConfiguration.f104id);
+            return this.uri.equals(subtitleConfiguration.uri) && Util.areEqual(this.mimeType, subtitleConfiguration.mimeType) && Util.areEqual(this.language, subtitleConfiguration.language) && this.selectionFlags == subtitleConfiguration.selectionFlags && this.roleFlags == subtitleConfiguration.roleFlags && Util.areEqual(this.label, subtitleConfiguration.label) && Util.areEqual(this.id, subtitleConfiguration.id);
         }
 
         public int hashCode() {
@@ -1199,7 +1190,7 @@ public final class MediaItem {
             int iHashCode3 = (((((iHashCode2 + (str2 == null ? 0 : str2.hashCode())) * 31) + this.selectionFlags) * 31) + this.roleFlags) * 31;
             String str3 = this.label;
             int iHashCode4 = (iHashCode3 + (str3 == null ? 0 : str3.hashCode())) * 31;
-            String str4 = this.f104id;
+            String str4 = this.id;
             return iHashCode4 + (str4 != null ? str4.hashCode() : 0);
         }
 
@@ -1238,7 +1229,7 @@ public final class MediaItem {
             if (str3 != null) {
                 bundle.putString(FIELD_LABEL, str3);
             }
-            String str4 = this.f104id;
+            String str4 = this.id;
             if (str4 != null) {
                 bundle.putString(FIELD_ID, str4);
             }

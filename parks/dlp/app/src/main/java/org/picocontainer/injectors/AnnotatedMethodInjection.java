@@ -9,7 +9,7 @@ import org.picocontainer.Parameter;
 import org.picocontainer.PicoCompositionException;
 import org.picocontainer.annotations.Inject;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class AnnotatedMethodInjection extends AbstractInjectionFactory {
     private final Class injectionAnnotation;
     private final boolean useNames;

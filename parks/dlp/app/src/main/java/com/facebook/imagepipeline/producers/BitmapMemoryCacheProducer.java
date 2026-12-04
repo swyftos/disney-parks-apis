@@ -12,7 +12,7 @@ import com.facebook.imagepipeline.request.ImageRequest;
 import com.facebook.imagepipeline.systrace.FrescoSystrace;
 import com.facebook.infer.annotation.Nullsafe;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class BitmapMemoryCacheProducer implements Producer<CloseableReference<CloseableImage>> {
     public static final String EXTRA_CACHED_VALUE_FOUND = "cached_value_found";
@@ -42,7 +42,7 @@ public class BitmapMemoryCacheProducer implements Producer<CloseableReference<Cl
                 maybeSetExtrasFromCloseableImage(closeableReference.get(), producerContext);
                 boolean zIsOfFullQuality = closeableReference.get().getQualityInfo().isOfFullQuality();
                 if (zIsOfFullQuality) {
-                    producerListener.onProducerFinishWithSuccess(producerContext, getProducerName(), producerListener.requiresExtraMap(producerContext, getProducerName()) ? ImmutableMap.m1263of("cached_value_found", "true") : null);
+                    producerListener.onProducerFinishWithSuccess(producerContext, getProducerName(), producerListener.requiresExtraMap(producerContext, getProducerName()) ? ImmutableMap.of("cached_value_found", "true") : null);
                     producerListener.onUltimateProducerReached(producerContext, getProducerName(), true);
                     producerContext.putOriginExtra("memory_bitmap", getOriginSubcategory());
                     consumer.onProgressUpdate(1.0f);
@@ -58,7 +58,7 @@ public class BitmapMemoryCacheProducer implements Producer<CloseableReference<Cl
                 }
             }
             if (producerContext.getLowestPermittedRequestLevel().getValue() >= ImageRequest.RequestLevel.BITMAP_MEMORY_CACHE.getValue()) {
-                producerListener.onProducerFinishWithSuccess(producerContext, getProducerName(), producerListener.requiresExtraMap(producerContext, getProducerName()) ? ImmutableMap.m1263of("cached_value_found", "false") : null);
+                producerListener.onProducerFinishWithSuccess(producerContext, getProducerName(), producerListener.requiresExtraMap(producerContext, getProducerName()) ? ImmutableMap.of("cached_value_found", "false") : null);
                 producerListener.onUltimateProducerReached(producerContext, getProducerName(), false);
                 producerContext.putOriginExtra("memory_bitmap", getOriginSubcategory());
                 consumer.onNewResult(null, 1);
@@ -69,7 +69,7 @@ public class BitmapMemoryCacheProducer implements Producer<CloseableReference<Cl
                 }
             }
             Consumer<CloseableReference<CloseableImage>> consumerWrapConsumer = wrapConsumer(consumer, bitmapCacheKey, producerContext.getImageRequest().isCacheEnabled(2));
-            producerListener.onProducerFinishWithSuccess(producerContext, getProducerName(), producerListener.requiresExtraMap(producerContext, getProducerName()) ? ImmutableMap.m1263of("cached_value_found", "false") : null);
+            producerListener.onProducerFinishWithSuccess(producerContext, getProducerName(), producerListener.requiresExtraMap(producerContext, getProducerName()) ? ImmutableMap.of("cached_value_found", "false") : null);
             if (FrescoSystrace.isTracing()) {
                 FrescoSystrace.beginSection("mInputProducer.produceResult");
             }

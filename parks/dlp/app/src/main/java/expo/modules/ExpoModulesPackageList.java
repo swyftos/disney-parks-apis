@@ -19,15 +19,17 @@ import expo.modules.keepawake.KeepAwakeModule;
 import expo.modules.keepawake.KeepAwakePackage;
 import expo.modules.kotlin.ModulesProvider;
 import expo.modules.kotlin.modules.Module;
+import expo.modules.lineargradient.LinearGradientModule;
+import expo.modules.network.NetworkModule;
 import java.util.Arrays;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class ExpoModulesPackageList implements ModulesProvider {
 
     private static class LazyHolder {
         static final List packagesList = Arrays.asList(new ReactAdapterPackage(), new ConstantsPackage(), new BasePackage(), new FileSystemPackage(), new KeepAwakePackage());
-        static final List modulesList = Arrays.asList(ExpoFetchModule.class, ApplicationModule.class, AssetModule.class, BlurModule.class, ConstantsModule.class, DeviceModule.class, FileSystemModule.class, FileSystemNextModule.class, FontLoaderModule.class, FontUtilsModule.class, KeepAwakeModule.class);
+        static final List modulesList = Arrays.asList(ExpoFetchModule.class, ApplicationModule.class, AssetModule.class, BlurModule.class, ConstantsModule.class, DeviceModule.class, FileSystemModule.class, FileSystemNextModule.class, FontLoaderModule.class, FontUtilsModule.class, KeepAwakeModule.class, LinearGradientModule.class, NetworkModule.class);
     }
 
     public static List<Package> getPackageList() {

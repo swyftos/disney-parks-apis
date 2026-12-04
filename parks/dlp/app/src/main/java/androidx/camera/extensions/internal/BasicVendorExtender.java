@@ -40,7 +40,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class BasicVendorExtender implements VendorExtender {
     static final List sBaseSupportedKeys;
     private CameraCharacteristics mCameraCharacteristics;
@@ -93,7 +93,7 @@ public class BasicVendorExtender implements VendorExtender {
                 throw new IllegalArgumentException("Should not activate ExtensionMode.NONE");
             }
         } catch (NoClassDefFoundError unused) {
-            Logger.m30e("BasicVendorExtender", "OEM implementation for extension mode " + i + "does not exist!");
+            Logger.e("BasicVendorExtender", "OEM implementation for extension mode " + i + "does not exist!");
         }
     }
 
@@ -126,8 +126,8 @@ public class BasicVendorExtender implements VendorExtender {
         this.mCameraCharacteristics = cameraCharacteristics;
         this.mPreviewExtenderImpl.init(this.mCameraId, cameraCharacteristics);
         this.mImageCaptureExtenderImpl.init(this.mCameraId, this.mCameraCharacteristics);
-        Logger.m28d("BasicVendorExtender", "PreviewExtender processorType= " + this.mPreviewExtenderImpl.getProcessorType());
-        Logger.m28d("BasicVendorExtender", "ImageCaptureExtender processor= " + this.mImageCaptureExtenderImpl.getCaptureProcessor());
+        Logger.d("BasicVendorExtender", "PreviewExtender processorType= " + this.mPreviewExtenderImpl.getProcessorType());
+        Logger.d("BasicVendorExtender", "ImageCaptureExtender processor= " + this.mImageCaptureExtenderImpl.getCaptureProcessor());
     }
 
     @Override // androidx.camera.extensions.internal.VendorExtender
@@ -229,7 +229,7 @@ public class BasicVendorExtender implements VendorExtender {
                     return Collections.unmodifiableList(availableCaptureRequestKeys);
                 }
             } catch (Exception e) {
-                Logger.m31e("BasicVendorExtender", "ImageCaptureExtenderImpl.getAvailableCaptureRequestKeys throws exceptions", e);
+                Logger.e("BasicVendorExtender", "ImageCaptureExtenderImpl.getAvailableCaptureRequestKeys throws exceptions", e);
             }
             return Collections.emptyList();
         }
@@ -246,7 +246,7 @@ public class BasicVendorExtender implements VendorExtender {
                     return Collections.unmodifiableList(availableCaptureResultKeys);
                 }
             } catch (Exception e) {
-                Logger.m31e("BasicVendorExtender", "ImageCaptureExtenderImpl.getAvailableCaptureResultKeys throws exceptions", e);
+                Logger.e("BasicVendorExtender", "ImageCaptureExtenderImpl.getAvailableCaptureResultKeys throws exceptions", e);
             }
         }
         return Collections.emptyList();

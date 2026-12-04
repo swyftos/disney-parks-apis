@@ -3,7 +3,7 @@ package com.tagcommander.lib.core;
 import android.content.Context;
 import android.webkit.URLUtil;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class TCNetworkManager implements TCEventManager.TCHTTPListener, TCEventManager.TCPartnersListener, TCEventManager.TCConfigurationListener {
     private static volatile TCNetworkManager INSTANCE;
     private volatile Context appContext;

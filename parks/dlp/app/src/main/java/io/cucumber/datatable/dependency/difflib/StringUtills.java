@@ -1,11 +1,10 @@
 package io.cucumber.datatable.dependency.difflib;
 
-import ch.qos.logback.classic.net.SyslogAppender;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class StringUtills {
     public static <T> String join(Iterable<T> iterable, String str) {
         Iterator<T> it = iterable.iterator();
@@ -21,7 +20,7 @@ public class StringUtills {
     }
 
     public static String expandTabs(String str) {
-        return str.replace(SyslogAppender.DEFAULT_STACKTRACE_PATTERN, "    ");
+        return str.replace("\t", "    ");
     }
 
     public static String htmlEntites(String str) {

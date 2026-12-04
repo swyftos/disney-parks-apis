@@ -4,14 +4,12 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.util.Enumeration;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ASN1OutputStream {
-
-    /* JADX INFO: renamed from: os */
-    private OutputStream f4001os;
+    private OutputStream os;
 
     public ASN1OutputStream(OutputStream outputStream) {
-        this.f4001os = outputStream;
+        this.os = outputStream;
     }
 
     public static ASN1OutputStream create(OutputStream outputStream) {
@@ -22,34 +20,34 @@ public class ASN1OutputStream {
         if (str.equals(ASN1Encoding.DER)) {
             return new DEROutputStream(outputStream);
         }
-        return str.equals(ASN1Encoding.f4000DL) ? new DLOutputStream(outputStream) : new ASN1OutputStream(outputStream);
+        return str.equals(ASN1Encoding.DL) ? new DLOutputStream(outputStream) : new ASN1OutputStream(outputStream);
     }
 
     public void close() throws IOException {
-        this.f4001os.close();
+        this.os.close();
     }
 
     public void flush() throws IOException {
-        this.f4001os.flush();
+        this.os.flush();
     }
 
     void flushInternal() {
     }
 
     DEROutputStream getDERSubStream() {
-        return new DEROutputStream(this.f4001os);
+        return new DEROutputStream(this.os);
     }
 
     ASN1OutputStream getDLSubStream() {
-        return new DLOutputStream(this.f4001os);
+        return new DLOutputStream(this.os);
     }
 
     final void write(int i) throws IOException {
-        this.f4001os.write(i);
+        this.os.write(i);
     }
 
     final void write(byte[] bArr, int i, int i2) throws IOException {
-        this.f4001os.write(bArr, i, i2);
+        this.os.write(bArr, i, i2);
     }
 
     final void writeElements(Enumeration enumeration) {

@@ -4,13 +4,14 @@ import android.os.Build;
 import androidx.annotation.ChecksSdkIntAtLeast;
 import androidx.annotation.NonNull;
 import androidx.annotation.VisibleForTesting;
+import com.bumptech.glide.integration.webp.WebpHeaderParser;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 import org.chromium.support_lib_boundary.util.BoundaryInterfaceReflectionUtil;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class ApiFeature implements ConditionallySupportedFeature {
     private static final Set sValues = new HashSet();
     private final String mInternalFeatureValue;
@@ -39,7 +40,7 @@ public abstract class ApiFeature implements ConditionallySupportedFeature {
         return isSupportedByFramework() || isSupportedByWebView();
     }
 
-    @ChecksSdkIntAtLeast(api = 21)
+    @ChecksSdkIntAtLeast(api = WebpHeaderParser.MAX_WEBP_HEADER_SIZE)
     public boolean isSupportedByWebView() {
         return BoundaryInterfaceReflectionUtil.containsFeature(LAZY_HOLDER.WEBVIEW_APK_FEATURES, this.mInternalFeatureValue);
     }
@@ -66,38 +67,35 @@ public abstract class ApiFeature implements ConditionallySupportedFeature {
         }
     }
 
-    /* JADX INFO: renamed from: androidx.webkit.internal.ApiFeature$M */
-    public static class C1589M extends ApiFeature {
+    public static class M extends ApiFeature {
         @Override // androidx.webkit.internal.ApiFeature
         public final boolean isSupportedByFramework() {
             return true;
         }
 
-        C1589M(String str, String str2) {
+        M(String str, String str2) {
             super(str, str2);
         }
     }
 
-    /* JADX INFO: renamed from: androidx.webkit.internal.ApiFeature$N */
-    public static class C1590N extends ApiFeature {
+    public static class N extends ApiFeature {
         @Override // androidx.webkit.internal.ApiFeature
         public final boolean isSupportedByFramework() {
             return true;
         }
 
-        C1590N(String str, String str2) {
+        N(String str, String str2) {
             super(str, str2);
         }
     }
 
-    /* JADX INFO: renamed from: androidx.webkit.internal.ApiFeature$O */
-    public static class C1591O extends ApiFeature {
+    public static class O extends ApiFeature {
         @Override // androidx.webkit.internal.ApiFeature
         public final boolean isSupportedByFramework() {
             return true;
         }
 
-        C1591O(String str, String str2) {
+        O(String str, String str2) {
             super(str, str2);
         }
     }
@@ -113,33 +111,30 @@ public abstract class ApiFeature implements ConditionallySupportedFeature {
         }
     }
 
-    /* JADX INFO: renamed from: androidx.webkit.internal.ApiFeature$P */
-    public static class C1592P extends ApiFeature {
+    public static class P extends ApiFeature {
         @Override // androidx.webkit.internal.ApiFeature
         public final boolean isSupportedByFramework() {
             return true;
         }
 
-        C1592P(String str, String str2) {
+        P(String str, String str2) {
             super(str, str2);
         }
     }
 
-    /* JADX INFO: renamed from: androidx.webkit.internal.ApiFeature$Q */
-    public static class C1593Q extends ApiFeature {
+    public static class Q extends ApiFeature {
         @Override // androidx.webkit.internal.ApiFeature
         public final boolean isSupportedByFramework() {
             return true;
         }
 
-        C1593Q(String str, String str2) {
+        Q(String str, String str2) {
             super(str, str2);
         }
     }
 
-    /* JADX INFO: renamed from: androidx.webkit.internal.ApiFeature$T */
-    public static class C1594T extends ApiFeature {
-        C1594T(String str, String str2) {
+    public static class T extends ApiFeature {
+        T(String str, String str2) {
             super(str, str2);
         }
 

@@ -21,7 +21,6 @@ import android.graphics.drawable.Drawable;
 import androidx.annotation.Nullable;
 import androidx.core.graphics.ColorUtils;
 import androidx.core.util.Preconditions;
-import androidx.core.view.ViewCompat;
 import com.facebook.infer.annotation.Nullsafe;
 import com.facebook.react.common.annotations.UnstableReactNativeAPI;
 import com.facebook.react.common.annotations.VisibleForTesting;
@@ -42,8 +41,9 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
+import kotlin.NoWhenBranchMatchedException;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 @UnstableReactNativeAPI
 public class CSSBackgroundDrawable extends Drawable {
@@ -121,7 +121,7 @@ public class CSSBackgroundDrawable extends Drawable {
     private int mLayoutDirectionOverride = -1;
 
     private static int colorFromAlphaAndRGBComponents(float f, float f2) {
-        return ((((int) f) << 24) & (-16777216)) | (((int) f2) & ViewCompat.MEASURED_SIZE_MASK);
+        return ((((int) f) << 24) & DEFAULT_BORDER_COLOR) | (((int) f2) & 16777215);
     }
 
     private static int fastBorderCompatibleColorOrZero(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
@@ -151,17 +151,17 @@ public class CSSBackgroundDrawable extends Drawable {
             return i;
         }
         if (i2 == 0) {
-            return i & ViewCompat.MEASURED_SIZE_MASK;
+            return i & 16777215;
         }
-        return (i & ViewCompat.MEASURED_SIZE_MASK) | ((((i >>> 24) * (i2 + (i2 >> 7))) >> 8) << 24);
+        return (i & 16777215) | ((((i >>> 24) * (i2 + (i2 >> 7))) >> 8) << 24);
     }
 
     @Override // android.graphics.drawable.Drawable
     public void setColorFilter(ColorFilter colorFilter) {
     }
 
-    /* JADX INFO: renamed from: com.facebook.react.uimanager.drawable.CSSBackgroundDrawable$1 */
-    static /* synthetic */ class C32941 {
+    /* JADX INFO: renamed from: com.facebook.react.uimanager.drawable.CSSBackgroundDrawable$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$facebook$react$uimanager$style$BorderStyle;
 
         static {
@@ -184,7 +184,7 @@ public class CSSBackgroundDrawable extends Drawable {
 
     @Nullable
     private static PathEffect getPathEffect(BorderStyle borderStyle, float f) {
-        int i = C32941.$SwitchMap$com$facebook$react$uimanager$style$BorderStyle[borderStyle.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$facebook$react$uimanager$style$BorderStyle[borderStyle.ordinal()];
         if (i == 2) {
             float f2 = f * 3.0f;
             return new DashPathEffect(new float[]{f2, f2, f2, f2}, BitmapDescriptorFactory.HUE_RED);
@@ -280,7 +280,7 @@ public class CSSBackgroundDrawable extends Drawable {
     }
 
     public void setBorderColor(int i, @Nullable Integer num) {
-        float fIntValue = num == null ? Float.NaN : num.intValue() & ViewCompat.MEASURED_SIZE_MASK;
+        float fIntValue = num == null ? Float.NaN : num.intValue() & 16777215;
         float fIntValue2 = num != null ? num.intValue() >>> 24 : Float.NaN;
         setBorderRGB(i, fIntValue);
         setBorderAlpha(i, fIntValue2);
@@ -326,8 +326,9 @@ public class CSSBackgroundDrawable extends Drawable {
         return this.mBorderStyle;
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
     @Deprecated(forRemoval = true, since = "0.75.0")
-    public void setRadius(float f) {
+    public void setRadius(float f) throws NoWhenBranchMatchedException {
         Float fValueOf = Float.isNaN(f) ? null : Float.valueOf(f);
         if (fValueOf == null) {
             setBorderRadius(BorderRadiusProp.BORDER_RADIUS, null);
@@ -336,8 +337,9 @@ public class CSSBackgroundDrawable extends Drawable {
         }
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
     @Deprecated(forRemoval = true, since = "0.75.0")
-    public void setRadius(float f, int i) {
+    public void setRadius(float f, int i) throws NoWhenBranchMatchedException {
         Float fValueOf = Float.isNaN(f) ? null : Float.valueOf(f);
         if (fValueOf == null) {
             this.mBorderRadius.set(BorderRadiusProp.values()[i], null);
@@ -347,7 +349,8 @@ public class CSSBackgroundDrawable extends Drawable {
         }
     }
 
-    public void setBorderRadius(BorderRadiusProp borderRadiusProp, @Nullable LengthPercentage lengthPercentage) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
+    public void setBorderRadius(BorderRadiusProp borderRadiusProp, @Nullable LengthPercentage lengthPercentage) throws NoWhenBranchMatchedException {
         if (Objects.equals(lengthPercentage, this.mBorderRadius.get(borderRadiusProp))) {
             return;
         }
@@ -894,156 +897,114 @@ public class CSSBackgroundDrawable extends Drawable {
             }
             if (iRound2 > 0) {
                 float f9 = i5;
-                float f10 = 
-                /*  JADX ERROR: Method code generation error
-                    jadx.core.utils.exceptions.CodegenException: Error generate insn: 0x0236: MOVE (r10v8 'f10' float) = (r10v5 int) A[DECLARE_VAR] in method: com.facebook.react.uimanager.drawable.CSSBackgroundDrawable.drawRectangularBackgroundWithBorders(android.graphics.Canvas):void, file: classes3.dex
-                    	at jadx.core.codegen.InsnGen.makeInsn(InsnGen.java:310)
-                    	at jadx.core.codegen.InsnGen.makeInsn(InsnGen.java:273)
-                    	at jadx.core.codegen.RegionGen.makeSimpleBlock(RegionGen.java:94)
-                    	at jadx.core.dex.nodes.IBlock.generate(IBlock.java:15)
-                    	at jadx.core.codegen.RegionGen.makeRegion(RegionGen.java:66)
-                    	at jadx.core.dex.regions.Region.generate(Region.java:35)
-                    	at jadx.core.codegen.RegionGen.makeRegion(RegionGen.java:66)
-                    	at jadx.core.codegen.RegionGen.makeRegionIndent(RegionGen.java:83)
-                    	at jadx.core.codegen.RegionGen.makeIf(RegionGen.java:126)
-                    	at jadx.core.dex.regions.conditions.IfRegion.generate(IfRegion.java:90)
-                    	at jadx.core.codegen.RegionGen.makeRegion(RegionGen.java:66)
-                    	at jadx.core.dex.regions.Region.generate(Region.java:35)
-                    	at jadx.core.codegen.RegionGen.makeRegion(RegionGen.java:66)
-                    	at jadx.core.dex.regions.Region.generate(Region.java:35)
-                    	at jadx.core.codegen.RegionGen.makeRegion(RegionGen.java:66)
-                    	at jadx.core.dex.regions.Region.generate(Region.java:35)
-                    	at jadx.core.codegen.RegionGen.makeRegion(RegionGen.java:66)
-                    	at jadx.core.codegen.RegionGen.makeRegionIndent(RegionGen.java:83)
-                    	at jadx.core.codegen.RegionGen.makeIf(RegionGen.java:126)
-                    	at jadx.core.dex.regions.conditions.IfRegion.generate(IfRegion.java:90)
-                    	at jadx.core.codegen.RegionGen.makeRegion(RegionGen.java:66)
-                    	at jadx.core.dex.regions.Region.generate(Region.java:35)
-                    	at jadx.core.codegen.RegionGen.makeRegion(RegionGen.java:66)
-                    	at jadx.core.dex.regions.Region.generate(Region.java:35)
-                    	at jadx.core.codegen.RegionGen.makeRegion(RegionGen.java:66)
-                    	at jadx.core.codegen.MethodGen.addRegionInsns(MethodGen.java:291)
-                    	at jadx.core.codegen.MethodGen.addInstructions(MethodGen.java:270)
-                    	at jadx.core.codegen.ClassGen.addMethodCode(ClassGen.java:420)
-                    	at jadx.core.codegen.ClassGen.addMethod(ClassGen.java:345)
-                    	at jadx.core.codegen.ClassGen.lambda$addInnerClsAndMethods$2(ClassGen.java:299)
-                    	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(Unknown Source)
-                    	at java.base/java.util.ArrayList.forEach(Unknown Source)
-                    	at java.base/java.util.stream.SortedOps$RefSortingSink.end(Unknown Source)
-                    	at java.base/java.util.stream.Sink$ChainedReference.end(Unknown Source)
-                    	at java.base/java.util.stream.ReferencePipeline$7$1FlatMap.end(Unknown Source)
-                    	at java.base/java.util.stream.AbstractPipeline.copyInto(Unknown Source)
-                    	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(Unknown Source)
-                    	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(Unknown Source)
-                    	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(Unknown Source)
-                    	at java.base/java.util.stream.AbstractPipeline.evaluate(Unknown Source)
-                    	at java.base/java.util.stream.ReferencePipeline.forEach(Unknown Source)
-                    	at jadx.core.codegen.ClassGen.addInnerClsAndMethods(ClassGen.java:295)
-                    	at jadx.core.codegen.ClassGen.addClassBody(ClassGen.java:284)
-                    	at jadx.core.codegen.ClassGen.addClassBody(ClassGen.java:268)
-                    	at jadx.core.codegen.ClassGen.addClassCode(ClassGen.java:160)
-                    	at jadx.core.codegen.ClassGen.makeClass(ClassGen.java:104)
-                    	at jadx.core.codegen.CodeGen.wrapCodeGen(CodeGen.java:45)
-                    	at jadx.core.codegen.CodeGen.generateJavaCode(CodeGen.java:34)
-                    	at jadx.core.codegen.CodeGen.generate(CodeGen.java:22)
-                    	at jadx.core.ProcessClass.process(ProcessClass.java:89)
-                    	at jadx.core.ProcessClass.generateCode(ProcessClass.java:127)
-                    	at jadx.core.dex.nodes.ClassNode.generateClassCode(ClassNode.java:405)
-                    	at jadx.core.dex.nodes.ClassNode.decompile(ClassNode.java:393)
-                    	at jadx.core.dex.nodes.ClassNode.getCode(ClassNode.java:343)
-                    Caused by: jadx.core.utils.exceptions.JadxRuntimeException: Code variable not set in r10v5 int
-                    	at jadx.core.dex.instructions.args.SSAVar.getCodeVar(SSAVar.java:236)
-                    */
-                /*
-                    Method dump skipped, instruction units count: 655
-                    To view this dump change 'Code comments level' option to 'DEBUG'
-                */
-                throw new UnsupportedOperationException("Method not decompiled: com.facebook.react.uimanager.drawable.CSSBackgroundDrawable.drawRectangularBackgroundWithBorders(android.graphics.Canvas):void");
+                float f10 = r10;
+                float f11 = i5 + iRound;
+                float f12 = i6 + iRound2;
+                int i11 = i5 + iWidth;
+                drawQuadrilateral(canvas, borderColor6, f9, f10, f11, f12, i11 - iRound3, f12, i11, f10);
             }
-
-            private void drawQuadrilateral(Canvas canvas, int i, float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8) {
-                if (i == 0) {
-                    return;
-                }
-                if (this.mPathForBorder == null) {
-                    this.mPathForBorder = new Path();
-                }
-                this.mPaint.setColor(i);
-                this.mPathForBorder.reset();
-                this.mPathForBorder.moveTo(f, f2);
-                this.mPathForBorder.lineTo(f3, f4);
-                this.mPathForBorder.lineTo(f5, f6);
-                this.mPathForBorder.lineTo(f7, f8);
-                this.mPathForBorder.lineTo(f, f2);
-                canvas.drawPath(this.mPathForBorder, this.mPaint);
+            if (iRound3 > 0) {
+                int i12 = i5 + iWidth;
+                float f13 = i12;
+                int i13 = r10 + iHeight;
+                float f14 = i12 - iRound3;
+                drawQuadrilateral(canvas, i2, f13, r10, f13, i13, f14, i13 - iRound4, f14, r10 + iRound2);
             }
-
-            private boolean isBorderColorDefined(int i) {
-                Spacing spacing = this.mBorderRGB;
-                float f = spacing != null ? spacing.get(i) : Float.NaN;
-                Spacing spacing2 = this.mBorderAlpha;
-                return (Float.isNaN(f) || Float.isNaN(spacing2 != null ? spacing2.get(i) : Float.NaN)) ? false : true;
+            if (iRound4 > 0) {
+                float f15 = i5;
+                int i14 = r10 + iHeight;
+                float f16 = i14;
+                int i15 = i5 + iWidth;
+                float f17 = i14 - iRound4;
+                drawQuadrilateral(canvas, borderColor7, f15, f16, i15, f16, i15 - iRound3, f17, i5 + iRound, f17);
             }
+            this.mPaint.setAntiAlias(true);
+        }
+    }
 
-            public int getBorderColor(int i) {
-                Spacing spacing = this.mBorderRGB;
-                float f = spacing != null ? spacing.get(i) : BitmapDescriptorFactory.HUE_RED;
-                Spacing spacing2 = this.mBorderAlpha;
-                return colorFromAlphaAndRGBComponents(spacing2 != null ? spacing2.get(i) : 255.0f, f);
-            }
+    private void drawQuadrilateral(Canvas canvas, int i, float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8) {
+        if (i == 0) {
+            return;
+        }
+        if (this.mPathForBorder == null) {
+            this.mPathForBorder = new Path();
+        }
+        this.mPaint.setColor(i);
+        this.mPathForBorder.reset();
+        this.mPathForBorder.moveTo(f, f2);
+        this.mPathForBorder.lineTo(f3, f4);
+        this.mPathForBorder.lineTo(f5, f6);
+        this.mPathForBorder.lineTo(f7, f8);
+        this.mPathForBorder.lineTo(f, f2);
+        canvas.drawPath(this.mPathForBorder, this.mPaint);
+    }
 
-            public RectF getDirectionAwareBorderInsets() {
-                float borderWidthOrDefaultTo = getBorderWidthOrDefaultTo(BitmapDescriptorFactory.HUE_RED, 8);
-                float borderWidthOrDefaultTo2 = getBorderWidthOrDefaultTo(borderWidthOrDefaultTo, 1);
-                float borderWidthOrDefaultTo3 = getBorderWidthOrDefaultTo(borderWidthOrDefaultTo, 3);
-                float borderWidthOrDefaultTo4 = getBorderWidthOrDefaultTo(borderWidthOrDefaultTo, 0);
-                float borderWidthOrDefaultTo5 = getBorderWidthOrDefaultTo(borderWidthOrDefaultTo, 2);
-                if (this.mBorderWidth != null) {
-                    boolean z = getLayoutDirection() == 1;
-                    float raw = this.mBorderWidth.getRaw(4);
-                    float raw2 = this.mBorderWidth.getRaw(5);
-                    if (I18nUtil.getInstance().doLeftAndRightSwapInRTL(this.mContext)) {
-                        if (!Float.isNaN(raw)) {
-                            borderWidthOrDefaultTo4 = raw;
-                        }
-                        if (!Float.isNaN(raw2)) {
-                            borderWidthOrDefaultTo5 = raw2;
-                        }
-                        float f = z ? borderWidthOrDefaultTo5 : borderWidthOrDefaultTo4;
-                        if (z) {
-                            borderWidthOrDefaultTo5 = borderWidthOrDefaultTo4;
-                        }
-                        borderWidthOrDefaultTo4 = f;
-                    } else {
-                        float f2 = z ? raw2 : raw;
-                        if (!z) {
-                            raw = raw2;
-                        }
-                        if (!Float.isNaN(f2)) {
-                            borderWidthOrDefaultTo4 = f2;
-                        }
-                        if (!Float.isNaN(raw)) {
-                            borderWidthOrDefaultTo5 = raw;
-                        }
-                    }
-                }
-                return new RectF(borderWidthOrDefaultTo4, borderWidthOrDefaultTo2, borderWidthOrDefaultTo5, borderWidthOrDefaultTo3);
-            }
+    private boolean isBorderColorDefined(int i) {
+        Spacing spacing = this.mBorderRGB;
+        float f = spacing != null ? spacing.get(i) : Float.NaN;
+        Spacing spacing2 = this.mBorderAlpha;
+        return (Float.isNaN(f) || Float.isNaN(spacing2 != null ? spacing2.get(i) : Float.NaN)) ? false : true;
+    }
 
-            @Nullable
-            private Shader getBackgroundImageShader() {
-                List<BackgroundImageLayer> list = this.mBackgroundImageLayers;
-                Shader composeShader = null;
-                if (list == null) {
-                    return null;
+    public int getBorderColor(int i) {
+        Spacing spacing = this.mBorderRGB;
+        float f = spacing != null ? spacing.get(i) : BitmapDescriptorFactory.HUE_RED;
+        Spacing spacing2 = this.mBorderAlpha;
+        return colorFromAlphaAndRGBComponents(spacing2 != null ? spacing2.get(i) : 255.0f, f);
+    }
+
+    public RectF getDirectionAwareBorderInsets() {
+        float borderWidthOrDefaultTo = getBorderWidthOrDefaultTo(BitmapDescriptorFactory.HUE_RED, 8);
+        float borderWidthOrDefaultTo2 = getBorderWidthOrDefaultTo(borderWidthOrDefaultTo, 1);
+        float borderWidthOrDefaultTo3 = getBorderWidthOrDefaultTo(borderWidthOrDefaultTo, 3);
+        float borderWidthOrDefaultTo4 = getBorderWidthOrDefaultTo(borderWidthOrDefaultTo, 0);
+        float borderWidthOrDefaultTo5 = getBorderWidthOrDefaultTo(borderWidthOrDefaultTo, 2);
+        if (this.mBorderWidth != null) {
+            boolean z = getLayoutDirection() == 1;
+            float raw = this.mBorderWidth.getRaw(4);
+            float raw2 = this.mBorderWidth.getRaw(5);
+            if (I18nUtil.getInstance().doLeftAndRightSwapInRTL(this.mContext)) {
+                if (!Float.isNaN(raw)) {
+                    borderWidthOrDefaultTo4 = raw;
                 }
-                Iterator<BackgroundImageLayer> it = list.iterator();
-                while (it.hasNext()) {
-                    Shader shader = it.next().getShader(getBounds());
-                    if (shader != null) {
-                        composeShader = composeShader == null ? shader : new ComposeShader(shader, composeShader, PorterDuff.Mode.SRC_OVER);
-                    }
+                if (!Float.isNaN(raw2)) {
+                    borderWidthOrDefaultTo5 = raw2;
                 }
-                return composeShader;
+                float f = z ? borderWidthOrDefaultTo5 : borderWidthOrDefaultTo4;
+                if (z) {
+                    borderWidthOrDefaultTo5 = borderWidthOrDefaultTo4;
+                }
+                borderWidthOrDefaultTo4 = f;
+            } else {
+                float f2 = z ? raw2 : raw;
+                if (!z) {
+                    raw = raw2;
+                }
+                if (!Float.isNaN(f2)) {
+                    borderWidthOrDefaultTo4 = f2;
+                }
+                if (!Float.isNaN(raw)) {
+                    borderWidthOrDefaultTo5 = raw;
+                }
             }
         }
+        return new RectF(borderWidthOrDefaultTo4, borderWidthOrDefaultTo2, borderWidthOrDefaultTo5, borderWidthOrDefaultTo3);
+    }
+
+    @Nullable
+    private Shader getBackgroundImageShader() {
+        List<BackgroundImageLayer> list = this.mBackgroundImageLayers;
+        Shader composeShader = null;
+        if (list == null) {
+            return null;
+        }
+        Iterator<BackgroundImageLayer> it = list.iterator();
+        while (it.hasNext()) {
+            Shader shader = it.next().getShader(getBounds());
+            if (shader != null) {
+                composeShader = composeShader == null ? shader : new ComposeShader(shader, composeShader, PorterDuff.Mode.SRC_OVER);
+            }
+        }
+        return composeShader;
+    }
+}

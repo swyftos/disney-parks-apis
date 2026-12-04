@@ -3,16 +3,16 @@ package com.github.penfeizhou.animation.avif.decode;
 import android.graphics.Bitmap;
 import android.graphics.Rect;
 import androidx.annotation.Nullable;
-import com.github.penfeizhou.animation.avif.p030io.AVIFReader;
-import com.github.penfeizhou.animation.avif.p030io.AVIFWriter;
+import com.github.penfeizhou.animation.avif.io.AVIFReader;
+import com.github.penfeizhou.animation.avif.io.AVIFWriter;
 import com.github.penfeizhou.animation.decode.Frame;
 import com.github.penfeizhou.animation.decode.FrameSeqDecoder;
+import com.github.penfeizhou.animation.io.Reader;
 import com.github.penfeizhou.animation.loader.Loader;
-import com.github.penfeizhou.animation.p032io.Reader;
 import java.io.IOException;
 import org.aomedia.avif.android.AvifDecoder;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class AVIFDecoder extends FrameSeqDecoder<AVIFReader, AVIFWriter> {
     private AvifDecoder avifDecoder;
 

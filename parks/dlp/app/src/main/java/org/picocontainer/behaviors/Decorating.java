@@ -7,7 +7,7 @@ import org.picocontainer.LifecycleStrategy;
 import org.picocontainer.Parameter;
 import org.picocontainer.PicoCompositionException;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class Decorating extends AbstractBehaviorFactory implements Decorated.Decorator {
     @Override // org.picocontainer.behaviors.Decorated.Decorator
     public abstract /* synthetic */ void decorate(Object obj);

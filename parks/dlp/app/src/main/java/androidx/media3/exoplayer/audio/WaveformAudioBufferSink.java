@@ -9,10 +9,9 @@ import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
 import com.google.common.base.Preconditions;
-import com.swmansion.rnscreens.Screen;
 import java.nio.ByteBuffer;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public class WaveformAudioBufferSink implements TeeAudioProcessor.AudioBufferSink {
     private final int barsPerSecond;
@@ -50,7 +49,7 @@ public class WaveformAudioBufferSink implements TeeAudioProcessor.AudioBufferSin
             return Math.sqrt(this.squareSum / ((double) this.sampleCount));
         }
 
-        public void addSample(@FloatRange(from = Screen.SHEET_FIT_TO_CONTENTS, m3to = 1.0d) float f) {
+        public void addSample(@FloatRange(from = -1.0d, to = 1.0d) float f) {
             Preconditions.checkArgument(f >= -1.0f && f <= 1.0f);
             this.minSampleValue = Math.min(this.minSampleValue, f);
             this.maxSampleValue = Math.max(this.maxSampleValue, f);

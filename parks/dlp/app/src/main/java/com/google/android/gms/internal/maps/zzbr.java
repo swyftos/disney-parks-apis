@@ -1,10 +1,9 @@
 package com.google.android.gms.internal.maps;
 
-import com.urbanairship.json.matchers.ArrayContainsMatcher;
 import java.util.AbstractMap;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzbr extends zzbk {
     final /* synthetic */ zzbs zza;
 
@@ -14,7 +13,7 @@ final class zzbr extends zzbk {
 
     @Override // java.util.List
     public final /* bridge */ /* synthetic */ Object get(int i) {
-        zzbc.zza(i, this.zza.zzc, ArrayContainsMatcher.INDEX_KEY);
+        zzbc.zza(i, this.zza.zzc, "index");
         int i2 = i + i;
         Object obj = this.zza.zzb[i2];
         Objects.requireNonNull(obj);

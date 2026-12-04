@@ -4,9 +4,8 @@ import android.graphics.PointF;
 import android.view.Display;
 import androidx.annotation.NonNull;
 import androidx.annotation.RestrictTo;
-import com.contentsquare.android.api.Currencies;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class DisplayOrientedMeteringPointFactory extends MeteringPointFactory {
     private final CameraInfo mCameraInfo;
     private final Display mDisplay;
@@ -51,7 +50,7 @@ public final class DisplayOrientedMeteringPointFactory extends MeteringPointFact
     private int getRelativeCameraOrientation(boolean z) {
         try {
             int sensorRotationDegrees = this.mCameraInfo.getSensorRotationDegrees(this.mDisplay.getRotation());
-            return z ? (360 - sensorRotationDegrees) % Currencies.IDR : sensorRotationDegrees;
+            return z ? (360 - sensorRotationDegrees) % 360 : sensorRotationDegrees;
         } catch (Exception unused) {
             return 0;
         }

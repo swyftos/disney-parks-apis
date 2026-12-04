@@ -15,9 +15,8 @@ import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
-import kotlin.text.Typography;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class TypeResolver {
     private final TypeTable typeTable;
 
@@ -173,7 +172,7 @@ public final class TypeResolver {
         private final ImmutableMap map;
 
         TypeTable() {
-            this.map = ImmutableMap.m1535of();
+            this.map = ImmutableMap.of();
         }
 
         private TypeTable(ImmutableMap immutableMap) {
@@ -277,16 +276,14 @@ public final class TypeResolver {
 
     private static class WildcardCapturer {
         static final WildcardCapturer INSTANCE = new WildcardCapturer();
-
-        /* JADX INFO: renamed from: id */
-        private final AtomicInteger f3567id;
+        private final AtomicInteger id;
 
         private WildcardCapturer() {
             this(new AtomicInteger());
         }
 
         private WildcardCapturer(AtomicInteger atomicInteger) {
-            this.f3567id = atomicInteger;
+            this.id = atomicInteger;
         }
 
         final Type capture(Type type) {
@@ -315,11 +312,11 @@ public final class TypeResolver {
         }
 
         TypeVariable captureAsTypeVariable(Type[] typeArr) {
-            return Types.newArtificialTypeVariable(WildcardCapturer.class, "capture#" + this.f3567id.incrementAndGet() + "-of ? extends " + Joiner.m1488on(Typography.amp).join(typeArr), typeArr);
+            return Types.newArtificialTypeVariable(WildcardCapturer.class, "capture#" + this.id.incrementAndGet() + "-of ? extends " + Joiner.on('&').join(typeArr), typeArr);
         }
 
         private WildcardCapturer forTypeVariable(final TypeVariable typeVariable) {
-            return new WildcardCapturer(this, this.f3567id) { // from class: com.google.common.reflect.TypeResolver.WildcardCapturer.1
+            return new WildcardCapturer(this, this.id) { // from class: com.google.common.reflect.TypeResolver.WildcardCapturer.1
                 @Override // com.google.common.reflect.TypeResolver.WildcardCapturer
                 TypeVariable captureAsTypeVariable(Type[] typeArr) {
                     LinkedHashSet linkedHashSet = new LinkedHashSet(Arrays.asList(typeArr));
@@ -333,7 +330,7 @@ public final class TypeResolver {
         }
 
         private WildcardCapturer notForTypeVariable() {
-            return new WildcardCapturer(this.f3567id);
+            return new WildcardCapturer(this.id);
         }
 
         private Type captureNullable(Type type) {

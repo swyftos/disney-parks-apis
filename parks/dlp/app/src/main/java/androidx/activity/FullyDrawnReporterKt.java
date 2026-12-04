@@ -11,21 +11,20 @@ import kotlin.jvm.internal.InlineMarker;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes.dex */
-@Metadata(m1835d1 = {"\u0000\u001c\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\u001a0\u0010\u0000\u001a\u00020\u0001*\u00020\u00022\u001c\u0010\u0003\u001a\u0018\b\u0001\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00010\u0005\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u0004H\u0086H¢\u0006\u0002\u0010\u0007¨\u0006\b"}, m1836d2 = {"reportWhenComplete", "", "Landroidx/activity/FullyDrawnReporter;", "reporter", "Lkotlin/Function1;", "Lkotlin/coroutines/Continuation;", "", "(Landroidx/activity/FullyDrawnReporter;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "activity_release"}, m1837k = 2, m1838mv = {1, 8, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
+@Metadata(d1 = {"\u0000\u001c\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\u001a0\u0010\u0000\u001a\u00020\u0001*\u00020\u00022\u001c\u0010\u0003\u001a\u0018\b\u0001\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00010\u0005\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u0004H\u0086H¢\u0006\u0002\u0010\u0007¨\u0006\b"}, d2 = {"reportWhenComplete", "", "Landroidx/activity/FullyDrawnReporter;", "reporter", "Lkotlin/Function1;", "Lkotlin/coroutines/Continuation;", "", "(Landroidx/activity/FullyDrawnReporter;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "activity_release"}, k = 2, mv = {1, 8, 0}, xi = 48)
 public final class FullyDrawnReporterKt {
 
-    /* JADX INFO: renamed from: androidx.activity.FullyDrawnReporterKt$reportWhenComplete$1 */
-    static final class C00311 extends ContinuationImpl {
+    /* JADX INFO: renamed from: androidx.activity.FullyDrawnReporterKt$reportWhenComplete$1, reason: invalid class name */
+    static final class AnonymousClass1 extends ContinuationImpl {
         Object L$0;
         int label;
         /* synthetic */ Object result;
 
-        C00311(Continuation continuation) {
+        AnonymousClass1(Continuation continuation) {
             super(continuation);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             this.result = obj;
             this.label |= Integer.MIN_VALUE;
@@ -34,26 +33,23 @@ public final class FullyDrawnReporterKt {
     }
 
     /* JADX WARN: Code duplicated, block: B:7:0x0013  */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r4v4, types: [java.lang.Object, kotlin.Unit] */
     @Nullable
     public static final Object reportWhenComplete(@NotNull FullyDrawnReporter fullyDrawnReporter, @NotNull Function1<? super Continuation<? super Unit>, ? extends Object> function1, @NotNull Continuation<? super Unit> continuation) {
-        C00311 c00311;
-        FullyDrawnReporter fullyDrawnReporter2;
-        if (continuation instanceof C00311) {
-            c00311 = (C00311) continuation;
-            int i = c00311.label;
+        AnonymousClass1 anonymousClass1;
+        if (continuation instanceof AnonymousClass1) {
+            anonymousClass1 = (AnonymousClass1) continuation;
+            int i = anonymousClass1.label;
             if ((i & Integer.MIN_VALUE) != 0) {
-                c00311.label = i - Integer.MIN_VALUE;
+                anonymousClass1.label = i - Integer.MIN_VALUE;
             } else {
-                c00311 = new C00311(continuation);
+                anonymousClass1 = new AnonymousClass1(continuation);
             }
         } else {
-            c00311 = new C00311(continuation);
+            anonymousClass1 = new AnonymousClass1(continuation);
         }
-        Object obj = c00311.result;
+        Object obj = anonymousClass1.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i2 = c00311.label;
+        int i2 = anonymousClass1.label;
         try {
             if (i2 == 0) {
                 ResultKt.throwOnFailure(obj);
@@ -61,23 +57,20 @@ public final class FullyDrawnReporterKt {
                 if (fullyDrawnReporter.isFullyDrawnReported()) {
                     return Unit.INSTANCE;
                 }
-                c00311.L$0 = fullyDrawnReporter;
-                c00311.label = 1;
-                if (function1.invoke(c00311) == coroutine_suspended) {
-                    fullyDrawnReporter2 = fullyDrawnReporter;
+                anonymousClass1.L$0 = fullyDrawnReporter;
+                anonymousClass1.label = 1;
+                if (function1.invoke(anonymousClass1) == coroutine_suspended) {
                     return coroutine_suspended;
                 }
             } else {
                 if (i2 != 1) {
                     throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
                 }
-                FullyDrawnReporter fullyDrawnReporter3 = (FullyDrawnReporter) c00311.L$0;
+                fullyDrawnReporter = (FullyDrawnReporter) anonymousClass1.L$0;
                 ResultKt.throwOnFailure(obj);
-                fullyDrawnReporter2 = fullyDrawnReporter3;
             }
-            fullyDrawnReporter2 = fullyDrawnReporter;
             InlineMarker.finallyStart(1);
-            fullyDrawnReporter2.removeReporter();
+            fullyDrawnReporter.removeReporter();
             InlineMarker.finallyEnd(1);
             fullyDrawnReporter = Unit.INSTANCE;
             return fullyDrawnReporter;

@@ -1,5 +1,7 @@
 package com.google.protobuf;
 
+import com.google.common.primitives.UnsignedBytes;
+import com.google.mlkit.vision.barcode.common.Barcode;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -20,9 +22,8 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.NoSuchElementException;
-import org.slf4j.Marker;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public abstract class ByteString implements Iterable<Byte>, Serializable {
     public static final ByteString EMPTY = new LiteralByteString(Internal.EMPTY_BYTE_ARRAY);
     private static final Comparator UNSIGNED_LEXICOGRAPHICAL_COMPARATOR;
@@ -53,7 +54,7 @@ public abstract class ByteString implements Iterable<Byte>, Serializable {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static int toInt(byte b) {
-        return b & 255;
+        return b & UnsignedBytes.MAX_VALUE;
     }
 
     public abstract ByteBuffer asReadOnlyByteBuffer();
@@ -314,7 +315,7 @@ public abstract class ByteString implements Iterable<Byte>, Serializable {
 
     public final ByteString concat(ByteString byteString) {
         if (Integer.MAX_VALUE - size() < byteString.size()) {
-            throw new IllegalArgumentException("ByteString would be too long: " + size() + Marker.ANY_NON_NULL_MARKER + byteString.size());
+            throw new IllegalArgumentException("ByteString would be too long: " + size() + "+" + byteString.size());
         }
         return RopeByteString.concatenate(this, byteString);
     }
@@ -431,7 +432,7 @@ public abstract class ByteString implements Iterable<Byte>, Serializable {
     }
 
     public static Output newOutput() {
-        return new Output(128);
+        return new Output(Barcode.FORMAT_ITF);
     }
 
     public static final class Output extends OutputStream {

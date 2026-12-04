@@ -11,7 +11,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.ExecutorService;
 import java.util.logging.Level;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class EventBus {
     public static String TAG = "EventBus";
     static volatile EventBus defaultInstance;
@@ -355,8 +355,8 @@ public class EventBus {
         return true;
     }
 
-    /* JADX INFO: renamed from: org.greenrobot.eventbus.EventBus$2 */
-    static /* synthetic */ class C79932 {
+    /* JADX INFO: renamed from: org.greenrobot.eventbus.EventBus$2, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass2 {
         static final /* synthetic */ int[] $SwitchMap$org$greenrobot$eventbus$ThreadMode;
 
         static {
@@ -382,7 +382,7 @@ public class EventBus {
     }
 
     private void postToSubscription(Subscription subscription, Object obj, boolean z) {
-        int i = C79932.$SwitchMap$org$greenrobot$eventbus$ThreadMode[subscription.subscriberMethod.threadMode.ordinal()];
+        int i = AnonymousClass2.$SwitchMap$org$greenrobot$eventbus$ThreadMode[subscription.subscriberMethod.threadMode.ordinal()];
         if (i == 1) {
             invokeSubscriber(subscription, obj);
             return;

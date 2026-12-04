@@ -7,7 +7,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.util.Preconditions;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class FileDescriptorOutputOptions extends OutputOptions {
     private final FileDescriptorOutputOptionsInternal mFileDescriptorOutputOptionsInternal;
 
@@ -62,7 +62,7 @@ public final class FileDescriptorOutputOptions extends OutputOptions {
         }
 
         public Builder(@NonNull ParcelFileDescriptor parcelFileDescriptor) {
-            super(new C0304x39d81fa5.Builder());
+            super(new AutoValue_FileDescriptorOutputOptions_FileDescriptorOutputOptionsInternal.Builder());
             Preconditions.checkNotNull(parcelFileDescriptor, "File descriptor can't be null.");
             FileDescriptorOutputOptionsInternal.Builder builder = (FileDescriptorOutputOptionsInternal.Builder) this.mRootInternalBuilder;
             this.mInternalBuilder = builder;
@@ -71,7 +71,7 @@ public final class FileDescriptorOutputOptions extends OutputOptions {
 
         @NonNull
         /* JADX INFO: renamed from: build, reason: merged with bridge method [inline-methods] */
-        public FileDescriptorOutputOptions m2286build() {
+        public FileDescriptorOutputOptions m136build() {
             return new FileDescriptorOutputOptions(this.mInternalBuilder.build());
         }
     }

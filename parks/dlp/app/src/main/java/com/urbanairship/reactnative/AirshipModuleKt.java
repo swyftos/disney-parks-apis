@@ -4,26 +4,29 @@ import com.facebook.react.bridge.Promise;
 import com.urbanairship.android.framework.proxy.EventType;
 import com.urbanairship.json.JsonSerializable;
 import com.urbanairship.json.JsonValue;
+import expo.modules.interfaces.permissions.PermissionsResponse;
 import kotlin.Metadata;
 import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.coroutines.Continuation;
+import kotlin.coroutines.CoroutineContext;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.Boxing;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
+import kotlinx.coroutines.CoroutineStart;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u00002\n\u0000\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\u0018\u0002\n\u0000\u001a\u000e\u0010\u0000\u001a\u0004\u0018\u00010\u0001*\u00020\u0002H\u0000\u001a9\u0010\u0003\u001a\u00020\u0004*\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u001e\u0010\b\u001a\u001a\b\u0001\u0012\f\u0012\n\u0012\u0006\u0012\u0004\u0018\u00010\u00010\n\u0012\u0006\u0012\u0004\u0018\u00010\u00010\tH\u0000¢\u0006\u0002\u0010\u000b\u001a\f\u0010\f\u001a\u00020\r*\u00020\u000eH\u0000¨\u0006\u000f"}, m1836d2 = {"toReactType", "", "Lcom/urbanairship/json/JsonSerializable;", "resolve", "", "Lcom/facebook/react/bridge/Promise;", "scope", "Lkotlinx/coroutines/CoroutineScope;", "function", "Lkotlin/Function1;", "Lkotlin/coroutines/Continuation;", "(Lcom/facebook/react/bridge/Promise;Lkotlinx/coroutines/CoroutineScope;Lkotlin/jvm/functions/Function1;)V", "isForeground", "", "Lcom/urbanairship/android/framework/proxy/EventType;", "ua_react-native-airship_release"}, m1837k = 2, m1838mv = {2, 0, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u00002\n\u0000\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\u0018\u0002\n\u0000\u001a\u000e\u0010\u0000\u001a\u0004\u0018\u00010\u0001*\u00020\u0002H\u0000\u001a9\u0010\u0003\u001a\u00020\u0004*\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u001e\u0010\b\u001a\u001a\b\u0001\u0012\f\u0012\n\u0012\u0006\u0012\u0004\u0018\u00010\u00010\n\u0012\u0006\u0012\u0004\u0018\u00010\u00010\tH\u0000¢\u0006\u0002\u0010\u000b\u001a\f\u0010\f\u001a\u00020\r*\u00020\u000eH\u0000¨\u0006\u000f"}, d2 = {"toReactType", "", "Lcom/urbanairship/json/JsonSerializable;", "resolve", "", "Lcom/facebook/react/bridge/Promise;", PermissionsResponse.SCOPE_KEY, "Lkotlinx/coroutines/CoroutineScope;", "function", "Lkotlin/Function1;", "Lkotlin/coroutines/Continuation;", "(Lcom/facebook/react/bridge/Promise;Lkotlinx/coroutines/CoroutineScope;Lkotlin/jvm/functions/Function1;)V", "isForeground", "", "Lcom/urbanairship/android/framework/proxy/EventType;", "ua_react-native-airship_release"}, k = 2, mv = {2, 0, 0}, xi = 48)
 public final class AirshipModuleKt {
 
-    @Metadata(m1837k = 3, m1838mv = {2, 0, 0}, m1840xi = 48)
+    @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
     public /* synthetic */ class WhenMappings {
         public static final /* synthetic */ int[] $EnumSwitchMapping$0;
 
@@ -57,14 +60,14 @@ public final class AirshipModuleKt {
         return Utils.convertJsonValue(jsonValue);
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.reactnative.AirshipModuleKt$resolve$1 */
-    static final class C58351 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: com.urbanairship.reactnative.AirshipModuleKt$resolve$1, reason: invalid class name */
+    static final class AnonymousClass1 extends SuspendLambda implements Function2 {
         final /* synthetic */ Function1 $function;
         final /* synthetic */ Promise $this_resolve;
         int label;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C58351(Function1 function1, Promise promise, Continuation continuation) {
+        AnonymousClass1(Function1 function1, Promise promise, Continuation continuation) {
             super(2, continuation);
             this.$function = function1;
             this.$this_resolve = promise;
@@ -72,12 +75,12 @@ public final class AirshipModuleKt {
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            return new C58351(this.$function, this.$this_resolve, continuation);
+            return new AnonymousClass1(this.$function, this.$this_resolve, continuation);
         }
 
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-            return ((C58351) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return ((AnonymousClass1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
@@ -100,7 +103,7 @@ public final class AirshipModuleKt {
                     ResultKt.throwOnFailure(obj);
                 }
                 if (obj instanceof Unit) {
-                    this.$this_resolve.resolve(null);
+                    this.$this_resolve.resolve((Object) null);
                 } else if (obj instanceof JsonSerializable) {
                     this.$this_resolve.resolve(AirshipModuleKt.toReactType((JsonSerializable) obj));
                 } else if (obj instanceof Number) {
@@ -122,7 +125,7 @@ public final class AirshipModuleKt {
         Intrinsics.checkNotNullParameter(promise, "<this>");
         Intrinsics.checkNotNullParameter(scope, "scope");
         Intrinsics.checkNotNullParameter(function, "function");
-        BuildersKt__Builders_commonKt.launch$default(scope, null, null, new C58351(function, promise, null), 3, null);
+        BuildersKt.launch$default(scope, (CoroutineContext) null, (CoroutineStart) null, new AnonymousClass1(function, promise, null), 3, (Object) null);
     }
 
     public static final boolean isForeground(@NotNull EventType eventType) {

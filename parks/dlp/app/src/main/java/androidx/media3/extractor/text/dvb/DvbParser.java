@@ -6,7 +6,8 @@ import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffXfermode;
 import android.util.SparseArray;
-import androidx.media3.common.C0740C;
+import androidx.core.view.ViewCompat;
+import androidx.media3.common.C;
 import androidx.media3.common.text.Cue;
 import androidx.media3.common.util.Consumer;
 import androidx.media3.common.util.Log;
@@ -17,17 +18,16 @@ import androidx.media3.common.util.Util;
 import androidx.media3.exoplayer.trackselection.AdaptiveTrackSelection;
 import androidx.media3.extractor.text.CuesWithTiming;
 import androidx.media3.extractor.text.SubtitleParser;
-import com.contentsquare.android.api.Currencies;
-import com.google.common.base.Ascii;
+import androidx.media3.extractor.ts.TsExtractor;
 import com.google.common.collect.ImmutableList;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class DvbParser implements SubtitleParser {
     public static final int CUE_REPLACEMENT_BEHAVIOR = 2;
-    private static final byte[] defaultMap2To4 = {0, 7, 8, Ascii.f3531SI};
+    private static final byte[] defaultMap2To4 = {0, 7, 8, 15};
     private static final byte[] defaultMap2To8 = {0, 119, -120, -1};
     private static final byte[] defaultMap4To8 = {0, 17, 34, 51, 68, 85, 102, 119, -120, -103, -86, -69, -52, -35, -18, -1};
     private Bitmap bitmap;
@@ -87,7 +87,7 @@ public final class DvbParser implements SubtitleParser {
         SubtitleService subtitleService = this.subtitleService;
         PageComposition pageComposition = subtitleService.pageComposition;
         if (pageComposition == null) {
-            return new CuesWithTiming(ImmutableList.m1516of(), C0740C.TIME_UNSET, C0740C.TIME_UNSET);
+            return new CuesWithTiming(ImmutableList.of(), C.TIME_UNSET, C.TIME_UNSET);
         }
         DisplayDefinition displayDefinition = subtitleService.displayDefinition;
         if (displayDefinition == null) {
@@ -139,7 +139,7 @@ public final class DvbParser implements SubtitleParser {
             this.canvas.drawColor(0, PorterDuff.Mode.CLEAR);
             this.canvas.restore();
         }
-        return new CuesWithTiming(arrayList, C0740C.TIME_UNSET, C0740C.TIME_UNSET);
+        return new CuesWithTiming(arrayList, C.TIME_UNSET, C.TIME_UNSET);
     }
 
     private static void parseSubtitlingSegment(ParsableBitArray parsableBitArray, SubtitleService subtitleService) {
@@ -149,7 +149,7 @@ public final class DvbParser implements SubtitleParser {
         int bits3 = parsableBitArray.readBits(16);
         int bytePosition = parsableBitArray.getBytePosition() + bits3;
         if (bits3 * 8 > parsableBitArray.bitsLeft()) {
-            Log.m230w("DvbParser", "Data field length exceeds limit");
+            Log.w("DvbParser", "Data field length exceeds limit");
             parsableBitArray.skipBits(parsableBitArray.bitsLeft());
             return;
         }
@@ -172,28 +172,28 @@ public final class DvbParser implements SubtitleParser {
                 PageComposition pageComposition3 = subtitleService.pageComposition;
                 if (bits2 == subtitleService.subtitlePageId && pageComposition3 != null) {
                     RegionComposition regionComposition2 = parseRegionComposition(parsableBitArray, bits3);
-                    if (pageComposition3.state == 0 && (regionComposition = (RegionComposition) subtitleService.regions.get(regionComposition2.f139id)) != null) {
+                    if (pageComposition3.state == 0 && (regionComposition = (RegionComposition) subtitleService.regions.get(regionComposition2.id)) != null) {
                         regionComposition2.mergeFrom(regionComposition);
                     }
-                    subtitleService.regions.put(regionComposition2.f139id, regionComposition2);
+                    subtitleService.regions.put(regionComposition2.id, regionComposition2);
                 }
                 break;
             case 18:
                 if (bits2 == subtitleService.subtitlePageId) {
                     ClutDefinition clutDefinition = parseClutDefinition(parsableBitArray, bits3);
-                    subtitleService.cluts.put(clutDefinition.f137id, clutDefinition);
+                    subtitleService.cluts.put(clutDefinition.id, clutDefinition);
                 } else if (bits2 == subtitleService.ancillaryPageId) {
                     ClutDefinition clutDefinition2 = parseClutDefinition(parsableBitArray, bits3);
-                    subtitleService.ancillaryCluts.put(clutDefinition2.f137id, clutDefinition2);
+                    subtitleService.ancillaryCluts.put(clutDefinition2.id, clutDefinition2);
                 }
                 break;
             case 19:
                 if (bits2 == subtitleService.subtitlePageId) {
                     ObjectData objectData = parseObjectData(parsableBitArray);
-                    subtitleService.objects.put(objectData.f138id, objectData);
+                    subtitleService.objects.put(objectData.id, objectData);
                 } else if (bits2 == subtitleService.ancillaryPageId) {
                     ObjectData objectData2 = parseObjectData(parsableBitArray);
-                    subtitleService.ancillaryObjects.put(objectData2.f138id, objectData2);
+                    subtitleService.ancillaryObjects.put(objectData2.id, objectData2);
                 }
                 break;
             case 20:
@@ -389,7 +389,7 @@ public final class DvbParser implements SubtitleParser {
     }
 
     private static int[] generateDefault2BitClutEntries() {
-        return new int[]{0, -1, -16777216, -8421505};
+        return new int[]{0, -1, ViewCompat.MEASURED_STATE_MASK, -8421505};
     }
 
     private static int[] generateDefault4BitClutEntries() {
@@ -406,35 +406,21 @@ public final class DvbParser implements SubtitleParser {
     }
 
     private static int[] generateDefault8BitClutEntries() {
-        int i;
         int[] iArr = new int[256];
         iArr[0] = 0;
-        for (int i2 = 0; i2 < 256; i2++) {
-            if (i2 < 8) {
-                iArr[i2] = getColor(63, (i2 & 1) != 0 ? 255 : 0, (i2 & 2) != 0 ? 255 : 0, (i2 & 4) == 0 ? 0 : 255);
+        for (int i = 0; i < 256; i++) {
+            if (i < 8) {
+                iArr[i] = getColor(63, (i & 1) != 0 ? 255 : 0, (i & 2) != 0 ? 255 : 0, (i & 4) == 0 ? 0 : 255);
             } else {
-                int i3 = i2 & 136;
-                int i4 = Currencies.COP;
-                if (i3 == 0) {
-                    int i5 = ((i2 & 1) != 0 ? 85 : 0) + ((i2 & 16) != 0 ? 170 : 0);
-                    int i6 = ((i2 & 2) != 0 ? 85 : 0) + ((i2 & 32) != 0 ? 170 : 0);
-                    i = (i2 & 4) == 0 ? 0 : 85;
-                    if ((i2 & 64) == 0) {
-                        i4 = 0;
-                    }
-                    iArr[i2] = getColor(255, i5, i6, i + i4);
-                } else if (i3 == 8) {
-                    int i7 = ((i2 & 1) != 0 ? 85 : 0) + ((i2 & 16) != 0 ? 170 : 0);
-                    int i8 = ((i2 & 2) != 0 ? 85 : 0) + ((i2 & 32) != 0 ? 170 : 0);
-                    i = (i2 & 4) == 0 ? 0 : 85;
-                    if ((i2 & 64) == 0) {
-                        i4 = 0;
-                    }
-                    iArr[i2] = getColor(127, i7, i8, i + i4);
-                } else if (i3 == 128) {
-                    iArr[i2] = getColor(255, ((i2 & 1) != 0 ? 43 : 0) + 127 + ((i2 & 16) != 0 ? 85 : 0), ((i2 & 2) != 0 ? 43 : 0) + 127 + ((i2 & 32) != 0 ? 85 : 0), ((i2 & 4) == 0 ? 0 : 43) + 127 + ((i2 & 64) == 0 ? 0 : 85));
-                } else if (i3 == 136) {
-                    iArr[i2] = getColor(255, ((i2 & 1) != 0 ? 43 : 0) + ((i2 & 16) != 0 ? 85 : 0), ((i2 & 2) != 0 ? 43 : 0) + ((i2 & 32) != 0 ? 85 : 0), ((i2 & 4) == 0 ? 0 : 43) + ((i2 & 64) == 0 ? 0 : 85));
+                int i2 = i & TsExtractor.TS_STREAM_TYPE_DTS_HD;
+                if (i2 == 0) {
+                    iArr[i] = getColor(255, ((i & 1) != 0 ? 85 : 0) + ((i & 16) != 0 ? 170 : 0), ((i & 2) != 0 ? 85 : 0) + ((i & 32) != 0 ? 170 : 0), ((i & 4) == 0 ? 0 : 85) + ((i & 64) == 0 ? 0 : 170));
+                } else if (i2 == 8) {
+                    iArr[i] = getColor(127, ((i & 1) != 0 ? 85 : 0) + ((i & 16) != 0 ? 170 : 0), ((i & 2) != 0 ? 85 : 0) + ((i & 32) != 0 ? 170 : 0), ((i & 4) == 0 ? 0 : 85) + ((i & 64) == 0 ? 0 : 170));
+                } else if (i2 == 128) {
+                    iArr[i] = getColor(255, ((i & 1) != 0 ? 43 : 0) + 127 + ((i & 16) != 0 ? 85 : 0), ((i & 2) != 0 ? 43 : 0) + 127 + ((i & 32) != 0 ? 85 : 0), ((i & 4) == 0 ? 0 : 43) + 127 + ((i & 64) == 0 ? 0 : 85));
+                } else if (i2 == 136) {
+                    iArr[i] = getColor(255, ((i & 1) != 0 ? 43 : 0) + ((i & 16) != 0 ? 85 : 0), ((i & 2) != 0 ? 43 : 0) + ((i & 32) != 0 ? 85 : 0), ((i & 4) == 0 ? 0 : 43) + ((i & 64) == 0 ? 0 : 85));
                 }
             }
         }
@@ -761,9 +747,7 @@ public final class DvbParser implements SubtitleParser {
         public final int depth;
         public final boolean fillFlag;
         public final int height;
-
-        /* JADX INFO: renamed from: id */
-        public final int f139id;
+        public final int id;
         public final int levelOfCompatibility;
         public final int pixelCode2Bit;
         public final int pixelCode4Bit;
@@ -772,7 +756,7 @@ public final class DvbParser implements SubtitleParser {
         public final int width;
 
         public RegionComposition(int i, boolean z, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, SparseArray sparseArray) {
-            this.f139id = i;
+            this.id = i;
             this.fillFlag = z;
             this.width = i2;
             this.height = i3;
@@ -815,12 +799,10 @@ public final class DvbParser implements SubtitleParser {
         public final int[] clutEntries2Bit;
         public final int[] clutEntries4Bit;
         public final int[] clutEntries8Bit;
-
-        /* JADX INFO: renamed from: id */
-        public final int f137id;
+        public final int id;
 
         public ClutDefinition(int i, int[] iArr, int[] iArr2, int[] iArr3) {
-            this.f137id = i;
+            this.id = i;
             this.clutEntries2Bit = iArr;
             this.clutEntries4Bit = iArr2;
             this.clutEntries8Bit = iArr3;
@@ -829,14 +811,12 @@ public final class DvbParser implements SubtitleParser {
 
     private static final class ObjectData {
         public final byte[] bottomFieldData;
-
-        /* JADX INFO: renamed from: id */
-        public final int f138id;
+        public final int id;
         public final boolean nonModifyingColorFlag;
         public final byte[] topFieldData;
 
         public ObjectData(int i, boolean z, byte[] bArr, byte[] bArr2) {
-            this.f138id = i;
+            this.id = i;
             this.nonModifyingColorFlag = z;
             this.topFieldData = bArr;
             this.bottomFieldData = bArr2;

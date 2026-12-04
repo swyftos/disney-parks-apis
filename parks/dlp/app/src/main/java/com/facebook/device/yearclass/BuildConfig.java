@@ -1,6 +1,6 @@
 package com.facebook.device.yearclass;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class BuildConfig {
     public static final String APPLICATION_ID = "com.facebook.device.yearclass";
     public static final String BUILD_TYPE = "release";

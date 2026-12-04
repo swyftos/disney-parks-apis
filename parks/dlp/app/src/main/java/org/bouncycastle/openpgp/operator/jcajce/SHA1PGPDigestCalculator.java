@@ -3,10 +3,10 @@ package org.bouncycastle.openpgp.operator.jcajce;
 import java.io.OutputStream;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
-import org.bouncycastle.jcajce.p179io.OutputStreamFactory;
+import org.bouncycastle.jcajce.io.OutputStreamFactory;
 import org.bouncycastle.openpgp.operator.PGPDigestCalculator;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 class SHA1PGPDigestCalculator implements PGPDigestCalculator {
     private MessageDigest digest;
 

@@ -5,22 +5,22 @@ import java.util.Set;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class ModuleDependenciesImpl implements ModuleDependencies {
     private final List allDependencies;
     private final Set allExpectedByDependencies;
     private final List directExpectedByDependencies;
     private final Set modulesWhoseInternalsAreVisible;
 
-    public ModuleDependenciesImpl(@NotNull List<ModuleDescriptorImpl> allDependencies, @NotNull Set<ModuleDescriptorImpl> modulesWhoseInternalsAreVisible, @NotNull List<ModuleDescriptorImpl> directExpectedByDependencies, @NotNull Set<ModuleDescriptorImpl> allExpectedByDependencies) {
-        Intrinsics.checkNotNullParameter(allDependencies, "allDependencies");
-        Intrinsics.checkNotNullParameter(modulesWhoseInternalsAreVisible, "modulesWhoseInternalsAreVisible");
-        Intrinsics.checkNotNullParameter(directExpectedByDependencies, "directExpectedByDependencies");
-        Intrinsics.checkNotNullParameter(allExpectedByDependencies, "allExpectedByDependencies");
-        this.allDependencies = allDependencies;
-        this.modulesWhoseInternalsAreVisible = modulesWhoseInternalsAreVisible;
-        this.directExpectedByDependencies = directExpectedByDependencies;
-        this.allExpectedByDependencies = allExpectedByDependencies;
+    public ModuleDependenciesImpl(@NotNull List<ModuleDescriptorImpl> list, @NotNull Set<ModuleDescriptorImpl> set, @NotNull List<ModuleDescriptorImpl> list2, @NotNull Set<ModuleDescriptorImpl> set2) {
+        Intrinsics.checkNotNullParameter(list, "allDependencies");
+        Intrinsics.checkNotNullParameter(set, "modulesWhoseInternalsAreVisible");
+        Intrinsics.checkNotNullParameter(list2, "directExpectedByDependencies");
+        Intrinsics.checkNotNullParameter(set2, "allExpectedByDependencies");
+        this.allDependencies = list;
+        this.modulesWhoseInternalsAreVisible = set;
+        this.directExpectedByDependencies = list2;
+        this.allExpectedByDependencies = set2;
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.descriptors.impl.ModuleDependencies

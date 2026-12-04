@@ -14,7 +14,7 @@ import java.io.InputStream;
 import java.util.List;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class AvifStreamBitmapDecoder implements ResourceDecoder<InputStream, Bitmap> {
     private final ArrayPool arrayPool;
     private final AvifByteBufferBitmapDecoder avifByteBufferDecoder;

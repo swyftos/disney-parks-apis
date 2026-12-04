@@ -3,7 +3,7 @@ package com.github.barteksc.pdfviewer.model;
 import android.graphics.RectF;
 import io.legere.pdfiumandroid.PdfDocument;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class LinkTapEvent {
     private float documentX;
     private float documentY;

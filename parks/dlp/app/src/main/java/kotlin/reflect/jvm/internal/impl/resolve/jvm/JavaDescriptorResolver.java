@@ -1,6 +1,5 @@
 package kotlin.reflect.jvm.internal.impl.resolve.jvm;
 
-import java.util.List;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.reflect.jvm.internal.impl.descriptors.ClassDescriptor;
@@ -16,15 +15,15 @@ import kotlin.reflect.jvm.internal.impl.resolve.scopes.MemberScope;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class JavaDescriptorResolver {
     private final JavaResolverCache javaResolverCache;
     private final LazyJavaPackageFragmentProvider packageFragmentProvider;
 
-    public JavaDescriptorResolver(@NotNull LazyJavaPackageFragmentProvider packageFragmentProvider, @NotNull JavaResolverCache javaResolverCache) {
-        Intrinsics.checkNotNullParameter(packageFragmentProvider, "packageFragmentProvider");
+    public JavaDescriptorResolver(@NotNull LazyJavaPackageFragmentProvider lazyJavaPackageFragmentProvider, @NotNull JavaResolverCache javaResolverCache) {
+        Intrinsics.checkNotNullParameter(lazyJavaPackageFragmentProvider, "packageFragmentProvider");
         Intrinsics.checkNotNullParameter(javaResolverCache, "javaResolverCache");
-        this.packageFragmentProvider = packageFragmentProvider;
+        this.packageFragmentProvider = lazyJavaPackageFragmentProvider;
         this.javaResolverCache = javaResolverCache;
     }
 
@@ -44,9 +43,9 @@ public final class JavaDescriptorResolver {
         if (outerClass != null) {
             ClassDescriptor classDescriptorResolveClass = resolveClass(outerClass);
             MemberScope unsubstitutedInnerClassesScope = classDescriptorResolveClass != null ? classDescriptorResolveClass.getUnsubstitutedInnerClassesScope() : null;
-            ClassifierDescriptor classifierDescriptorMo5741getContributedClassifier = unsubstitutedInnerClassesScope != null ? unsubstitutedInnerClassesScope.mo5741getContributedClassifier(javaClass.getName(), NoLookupLocation.FROM_JAVA_LOADER) : null;
-            if (classifierDescriptorMo5741getContributedClassifier instanceof ClassDescriptor) {
-                return (ClassDescriptor) classifierDescriptorMo5741getContributedClassifier;
+            ClassifierDescriptor classifierDescriptorMo34getContributedClassifier = unsubstitutedInnerClassesScope != null ? unsubstitutedInnerClassesScope.mo34getContributedClassifier(javaClass.getName(), NoLookupLocation.FROM_JAVA_LOADER) : null;
+            if (classifierDescriptorMo34getContributedClassifier instanceof ClassDescriptor) {
+                return (ClassDescriptor) classifierDescriptorMo34getContributedClassifier;
             }
             return null;
         }
@@ -56,7 +55,7 @@ public final class JavaDescriptorResolver {
         LazyJavaPackageFragmentProvider lazyJavaPackageFragmentProvider = this.packageFragmentProvider;
         FqName fqNameParent = fqName.parent();
         Intrinsics.checkNotNullExpressionValue(fqNameParent, "parent(...)");
-        LazyJavaPackageFragment lazyJavaPackageFragment = (LazyJavaPackageFragment) CollectionsKt.firstOrNull((List) lazyJavaPackageFragmentProvider.getPackageFragments(fqNameParent));
+        LazyJavaPackageFragment lazyJavaPackageFragment = (LazyJavaPackageFragment) CollectionsKt.firstOrNull(lazyJavaPackageFragmentProvider.getPackageFragments(fqNameParent));
         if (lazyJavaPackageFragment != null) {
             return lazyJavaPackageFragment.findClassifierByJavaClass$descriptors_jvm(javaClass);
         }

@@ -12,9 +12,9 @@ import android.view.animation.Interpolator;
 import androidx.annotation.RequiresApi;
 import androidx.collection.SimpleArrayMap;
 import androidx.core.view.accessibility.AccessibilityEventCompat;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class WindowInsetsControllerCompat {
     public static final int BEHAVIOR_DEFAULT = 1;
 
@@ -276,7 +276,7 @@ public final class WindowInsetsControllerCompat {
         @Override // androidx.core.view.WindowInsetsControllerCompat.Impl
         public void setAppearanceLightNavigationBars(boolean z) {
             if (z) {
-                unsetWindowFlag(C0740C.BUFFER_FLAG_FIRST_SAMPLE);
+                unsetWindowFlag(C.BUFFER_FLAG_FIRST_SAMPLE);
                 setWindowFlag(Integer.MIN_VALUE);
                 setSystemUiFlag(16);
                 return;
@@ -446,9 +446,9 @@ public final class WindowInsetsControllerCompat {
 
         @Override // androidx.core.view.WindowInsetsControllerCompat.Impl
         void removeOnControllableInsetsChangedListener(OnControllableInsetsChangedListener onControllableInsetsChangedListener) {
-            WindowInsetsController.OnControllableInsetsChangedListener onControllableInsetsChangedListenerM204m = AbstractC0550xec4fc4df.m204m(this.mListeners.remove(onControllableInsetsChangedListener));
-            if (onControllableInsetsChangedListenerM204m != null) {
-                this.mInsetsController.removeOnControllableInsetsChangedListener(onControllableInsetsChangedListenerM204m);
+            WindowInsetsController.OnControllableInsetsChangedListener onControllableInsetsChangedListenerM = WindowInsetsControllerCompat$Impl30$$ExternalSyntheticApiModelOutline5.m(this.mListeners.remove(onControllableInsetsChangedListener));
+            if (onControllableInsetsChangedListenerM != null) {
+                this.mInsetsController.removeOnControllableInsetsChangedListener(onControllableInsetsChangedListenerM);
             }
         }
 

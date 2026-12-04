@@ -1,8 +1,6 @@
 package androidx.constraintlayout.core.motion.utils;
 
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class SpringStopEngine implements StopEngine {
     private float mLastTime;
     private double mLastVelocity;
@@ -11,9 +9,7 @@ public class SpringStopEngine implements StopEngine {
     private double mStiffness;
     private float mStopThreshold;
     private double mTargetPos;
-
-    /* JADX INFO: renamed from: mV */
-    private float f51mV;
+    private float mV;
     double mDamping = 0.5d;
     private boolean mInitialized = false;
     private int mBoundaryMode = 0;
@@ -25,7 +21,7 @@ public class SpringStopEngine implements StopEngine {
 
     @Override // androidx.constraintlayout.core.motion.utils.StopEngine
     public float getVelocity() {
-        return BitmapDescriptorFactory.HUE_RED;
+        return 0.0f;
     }
 
     public void springConfig(float f, float f2, float f3, float f4, float f5, float f6, float f7, int i) {
@@ -38,12 +34,12 @@ public class SpringStopEngine implements StopEngine {
         this.mMass = f4;
         this.mStopThreshold = f7;
         this.mBoundaryMode = i;
-        this.mLastTime = BitmapDescriptorFactory.HUE_RED;
+        this.mLastTime = 0.0f;
     }
 
     @Override // androidx.constraintlayout.core.motion.utils.StopEngine
     public float getVelocity(float f) {
-        return this.f51mV;
+        return this.mV;
     }
 
     @Override // androidx.constraintlayout.core.motion.utils.StopEngine
@@ -55,14 +51,14 @@ public class SpringStopEngine implements StopEngine {
 
     public float getAcceleration() {
         double d = this.mStiffness;
-        return ((float) (((-d) * (((double) this.mPos) - this.mTargetPos)) - (this.mDamping * ((double) this.f51mV)))) / this.mMass;
+        return ((float) (((-d) * (((double) this.mPos) - this.mTargetPos)) - (this.mDamping * ((double) this.mV)))) / this.mMass;
     }
 
     @Override // androidx.constraintlayout.core.motion.utils.StopEngine
     public boolean isStopped() {
         double d = ((double) this.mPos) - this.mTargetPos;
         double d2 = this.mStiffness;
-        double d3 = this.f51mV;
+        double d3 = this.mV;
         return Math.sqrt((((d3 * d3) * ((double) this.mMass)) + ((d2 * d) * d)) / d2) <= ((double) this.mStopThreshold);
     }
 
@@ -75,7 +71,7 @@ public class SpringStopEngine implements StopEngine {
         while (i < iSqrt) {
             float f = this.mPos;
             double d5 = this.mTargetPos;
-            float f2 = this.f51mV;
+            float f2 = this.mV;
             double d6 = d2;
             double d7 = ((-d2) * (((double) f) - d5)) - (((double) f2) * d3);
             float f3 = this.mMass;
@@ -83,19 +79,19 @@ public class SpringStopEngine implements StopEngine {
             double d9 = ((double) f2) + (((d7 / ((double) f3)) * d4) / 2.0d);
             double d10 = ((((-((((double) f) + ((d4 * d9) / 2.0d)) - d5)) * d6) - (d9 * d8)) / ((double) f3)) * d4;
             float f4 = (float) (((double) f2) + d10);
-            this.f51mV = f4;
+            this.mV = f4;
             float f5 = (float) (((double) f) + ((((double) f2) + (d10 / 2.0d)) * d4));
             this.mPos = f5;
             int i2 = this.mBoundaryMode;
             if (i2 > 0) {
-                if (f5 < BitmapDescriptorFactory.HUE_RED && (i2 & 1) == 1) {
+                if (f5 < 0.0f && (i2 & 1) == 1) {
                     this.mPos = -f5;
-                    this.f51mV = -f4;
+                    this.mV = -f4;
                 }
                 float f6 = this.mPos;
                 if (f6 > 1.0f && (i2 & 2) == 2) {
                     this.mPos = 2.0f - f6;
-                    this.f51mV = -this.f51mV;
+                    this.mV = -this.mV;
                 }
             }
             i++;

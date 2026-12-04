@@ -1,11 +1,8 @@
 package kotlin.reflect.jvm.internal.impl.util;
 
-import ch.qos.logback.classic.pattern.CallerDataConverter;
-import com.urbanairship.channel.AttributeMutation;
-import com.urbanairship.json.JsonPredicate;
-import com.urbanairship.json.matchers.ExactValueMatcher;
 import java.util.Map;
 import java.util.Set;
+import kotlin.Pair;
 import kotlin.TuplesKt;
 import kotlin.collections.MapsKt;
 import kotlin.collections.SetsKt;
@@ -14,9 +11,8 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.reflect.jvm.internal.impl.name.Name;
 import kotlin.text.Regex;
 import org.jetbrains.annotations.NotNull;
-import org.slf4j.Marker;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class OperatorNameConventions {
 
     @JvmField
@@ -138,10 +134,9 @@ public final class OperatorNameConventions {
     @NotNull
     public static final Set<Name> NUMBER_CONVERSIONS;
 
-    /* JADX INFO: renamed from: OR */
     @JvmField
     @NotNull
-    public static final Name f3952OR;
+    public static final Name OR;
 
     @JvmField
     @NotNull
@@ -277,7 +272,7 @@ public final class OperatorNameConventions {
         Name nameIdentifier3 = Name.identifier("provideDelegate");
         Intrinsics.checkNotNullExpressionValue(nameIdentifier3, "identifier(...)");
         PROVIDE_DELEGATE = nameIdentifier3;
-        Name nameIdentifier4 = Name.identifier(ExactValueMatcher.EQUALS_VALUE_KEY);
+        Name nameIdentifier4 = Name.identifier("equals");
         Intrinsics.checkNotNullExpressionValue(nameIdentifier4, "identifier(...)");
         EQUALS = nameIdentifier4;
         Name nameIdentifier5 = Name.identifier("hashCode");
@@ -298,7 +293,7 @@ public final class OperatorNameConventions {
         Name nameIdentifier10 = Name.identifier("get");
         Intrinsics.checkNotNullExpressionValue(nameIdentifier10, "identifier(...)");
         GET = nameIdentifier10;
-        Name nameIdentifier11 = Name.identifier(AttributeMutation.ATTRIBUTE_ACTION_SET);
+        Name nameIdentifier11 = Name.identifier("set");
         Intrinsics.checkNotNullExpressionValue(nameIdentifier11, "identifier(...)");
         SET = nameIdentifier11;
         Name nameIdentifier12 = Name.identifier("next");
@@ -311,12 +306,12 @@ public final class OperatorNameConventions {
         Intrinsics.checkNotNullExpressionValue(nameIdentifier14, "identifier(...)");
         TO_STRING = nameIdentifier14;
         COMPONENT_REGEX = new Regex("component\\d+");
-        Name nameIdentifier15 = Name.identifier(JsonPredicate.AND_PREDICATE_TYPE);
+        Name nameIdentifier15 = Name.identifier("and");
         Intrinsics.checkNotNullExpressionValue(nameIdentifier15, "identifier(...)");
         AND = nameIdentifier15;
-        Name nameIdentifier16 = Name.identifier(JsonPredicate.OR_PREDICATE_TYPE);
+        Name nameIdentifier16 = Name.identifier("or");
         Intrinsics.checkNotNullExpressionValue(nameIdentifier16, "identifier(...)");
-        f3952OR = nameIdentifier16;
+        OR = nameIdentifier16;
         Name nameIdentifier17 = Name.identifier("xor");
         Intrinsics.checkNotNullExpressionValue(nameIdentifier17, "identifier(...)");
         XOR = nameIdentifier17;
@@ -344,7 +339,7 @@ public final class OperatorNameConventions {
         Name nameIdentifier25 = Name.identifier("minus");
         Intrinsics.checkNotNullExpressionValue(nameIdentifier25, "identifier(...)");
         MINUS = nameIdentifier25;
-        Name nameIdentifier26 = Name.identifier(JsonPredicate.NOT_PREDICATE_TYPE);
+        Name nameIdentifier26 = Name.identifier("not");
         Intrinsics.checkNotNullExpressionValue(nameIdentifier26, "identifier(...)");
         NOT = nameIdentifier26;
         Name nameIdentifier27 = Name.identifier("unaryMinus");
@@ -410,21 +405,21 @@ public final class OperatorNameConventions {
         Name nameIdentifier47 = Name.identifier("toByte");
         Intrinsics.checkNotNullExpressionValue(nameIdentifier47, "identifier(...)");
         TO_BYTE = nameIdentifier47;
-        UNARY_OPERATION_NAMES = SetsKt.setOf((Object[]) new Name[]{nameIdentifier22, nameIdentifier23, nameIdentifier28, nameIdentifier27, nameIdentifier26, nameIdentifier18});
-        SIMPLE_UNARY_OPERATION_NAMES = SetsKt.setOf((Object[]) new Name[]{nameIdentifier28, nameIdentifier27, nameIdentifier26, nameIdentifier18});
-        Set<Name> of = SetsKt.setOf((Object[]) new Name[]{nameIdentifier29, nameIdentifier24, nameIdentifier25, nameIdentifier30, nameIdentifier31, nameIdentifier32, nameIdentifier33, nameIdentifier34});
+        UNARY_OPERATION_NAMES = SetsKt.setOf(new Name[]{nameIdentifier22, nameIdentifier23, nameIdentifier28, nameIdentifier27, nameIdentifier26, nameIdentifier18});
+        SIMPLE_UNARY_OPERATION_NAMES = SetsKt.setOf(new Name[]{nameIdentifier28, nameIdentifier27, nameIdentifier26, nameIdentifier18});
+        Set<Name> of = SetsKt.setOf(new Name[]{nameIdentifier29, nameIdentifier24, nameIdentifier25, nameIdentifier30, nameIdentifier31, nameIdentifier32, nameIdentifier33, nameIdentifier34});
         BINARY_OPERATION_NAMES = of;
-        SIMPLE_BINARY_OPERATION_NAMES = SetsKt.setOf((Object[]) new Name[]{nameIdentifier29, nameIdentifier24, nameIdentifier25, nameIdentifier30, nameIdentifier31, nameIdentifier32});
-        Set<Name> of2 = SetsKt.setOf((Object[]) new Name[]{nameIdentifier15, nameIdentifier16, nameIdentifier17, nameIdentifier18, nameIdentifier19, nameIdentifier20, nameIdentifier21});
+        SIMPLE_BINARY_OPERATION_NAMES = SetsKt.setOf(new Name[]{nameIdentifier29, nameIdentifier24, nameIdentifier25, nameIdentifier30, nameIdentifier31, nameIdentifier32});
+        Set<Name> of2 = SetsKt.setOf(new Name[]{nameIdentifier15, nameIdentifier16, nameIdentifier17, nameIdentifier18, nameIdentifier19, nameIdentifier20, nameIdentifier21});
         BITWISE_OPERATION_NAMES = of2;
-        SIMPLE_BITWISE_OPERATION_NAMES = SetsKt.setOf((Object[]) new Name[]{nameIdentifier15, nameIdentifier16, nameIdentifier17, nameIdentifier19, nameIdentifier20, nameIdentifier21});
-        ALL_BINARY_OPERATION_NAMES = SetsKt.plus(SetsKt.plus((Set) of, (Iterable) of2), (Iterable) SetsKt.setOf((Object[]) new Name[]{nameIdentifier4, nameIdentifier7, nameIdentifier6}));
-        Set<Name> of3 = SetsKt.setOf((Object[]) new Name[]{nameIdentifier35, nameIdentifier36, nameIdentifier37, nameIdentifier38, nameIdentifier39, nameIdentifier40});
+        SIMPLE_BITWISE_OPERATION_NAMES = SetsKt.setOf(new Name[]{nameIdentifier15, nameIdentifier16, nameIdentifier17, nameIdentifier19, nameIdentifier20, nameIdentifier21});
+        ALL_BINARY_OPERATION_NAMES = SetsKt.plus(SetsKt.plus(of, of2), SetsKt.setOf(new Name[]{nameIdentifier4, nameIdentifier7, nameIdentifier6}));
+        Set<Name> of3 = SetsKt.setOf(new Name[]{nameIdentifier35, nameIdentifier36, nameIdentifier37, nameIdentifier38, nameIdentifier39, nameIdentifier40});
         ASSIGNMENT_OPERATIONS = of3;
-        DELEGATED_PROPERTY_OPERATORS = SetsKt.setOf((Object[]) new Name[]{nameIdentifier, nameIdentifier2, nameIdentifier3});
-        MOD_OPERATORS_REPLACEMENT = MapsKt.mapOf(TuplesKt.m1842to(nameIdentifier31, nameIdentifier32), TuplesKt.m1842to(nameIdentifier37, nameIdentifier38));
-        STATEMENT_LIKE_OPERATORS = SetsKt.plus(SetsKt.setOf(nameIdentifier11), (Iterable) of3);
-        NUMBER_CONVERSIONS = SetsKt.setOf((Object[]) new Name[]{nameIdentifier41, nameIdentifier42, nameIdentifier43, nameIdentifier44, nameIdentifier46, nameIdentifier47, nameIdentifier45});
-        TOKENS_BY_OPERATOR_NAME = MapsKt.mapOf(TuplesKt.m1842to(nameIdentifier22, "++"), TuplesKt.m1842to(nameIdentifier23, "--"), TuplesKt.m1842to(nameIdentifier28, Marker.ANY_NON_NULL_MARKER), TuplesKt.m1842to(nameIdentifier27, "-"), TuplesKt.m1842to(nameIdentifier26, "!"), TuplesKt.m1842to(nameIdentifier29, "*"), TuplesKt.m1842to(nameIdentifier24, Marker.ANY_NON_NULL_MARKER), TuplesKt.m1842to(nameIdentifier25, "-"), TuplesKt.m1842to(nameIdentifier30, "/"), TuplesKt.m1842to(nameIdentifier32, "%"), TuplesKt.m1842to(nameIdentifier33, CallerDataConverter.DEFAULT_RANGE_DELIMITER), TuplesKt.m1842to(nameIdentifier34, "..<"));
+        DELEGATED_PROPERTY_OPERATORS = SetsKt.setOf(new Name[]{nameIdentifier, nameIdentifier2, nameIdentifier3});
+        MOD_OPERATORS_REPLACEMENT = MapsKt.mapOf(new Pair[]{TuplesKt.to(nameIdentifier31, nameIdentifier32), TuplesKt.to(nameIdentifier37, nameIdentifier38)});
+        STATEMENT_LIKE_OPERATORS = SetsKt.plus(SetsKt.setOf(nameIdentifier11), of3);
+        NUMBER_CONVERSIONS = SetsKt.setOf(new Name[]{nameIdentifier41, nameIdentifier42, nameIdentifier43, nameIdentifier44, nameIdentifier46, nameIdentifier47, nameIdentifier45});
+        TOKENS_BY_OPERATOR_NAME = MapsKt.mapOf(new Pair[]{TuplesKt.to(nameIdentifier22, "++"), TuplesKt.to(nameIdentifier23, "--"), TuplesKt.to(nameIdentifier28, "+"), TuplesKt.to(nameIdentifier27, "-"), TuplesKt.to(nameIdentifier26, "!"), TuplesKt.to(nameIdentifier29, "*"), TuplesKt.to(nameIdentifier24, "+"), TuplesKt.to(nameIdentifier25, "-"), TuplesKt.to(nameIdentifier30, "/"), TuplesKt.to(nameIdentifier32, "%"), TuplesKt.to(nameIdentifier33, ".."), TuplesKt.to(nameIdentifier34, "..<")});
     }
 }

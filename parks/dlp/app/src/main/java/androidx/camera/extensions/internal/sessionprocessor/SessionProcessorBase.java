@@ -30,7 +30,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 abstract class SessionProcessorBase implements SessionProcessor, CameraExtensionsInfo, CameraExtensionsControl {
     protected static final int EXTENSION_STRENGTH_UNKNOWN = -1;
     private String mCameraId;
@@ -152,7 +152,7 @@ abstract class SessionProcessorBase implements SessionProcessor, CameraExtension
         this.mImageReaderHandlerThread = handlerThread;
         handlerThread.start();
         this.mCameraId = cameraInfoInternal.getCameraId();
-        Logger.m28d("SessionProcessorBase", "initSession: cameraId=" + this.mCameraId);
+        Logger.d("SessionProcessorBase", "initSession: cameraId=" + this.mCameraId);
         return builder.build();
     }
 
@@ -185,13 +185,13 @@ abstract class SessionProcessorBase implements SessionProcessor, CameraExtension
             Image imageAcquireNextImage = imageReader.acquireNextImage();
             imageProcessor.onNextImageAvailable(i, imageAcquireNextImage.getTimestamp(), new ImageRefHolder(imageAcquireNextImage), str);
         } catch (IllegalStateException e) {
-            Logger.m31e("SessionProcessorBase", "Failed to acquire next image.", e);
+            Logger.e("SessionProcessorBase", "Failed to acquire next image.", e);
         }
     }
 
     @Override // androidx.camera.core.impl.SessionProcessor
     public final void deInitSession() {
-        Logger.m30e("SessionProcessorBase", "deInitSession: cameraId=" + this.mCameraId);
+        Logger.e("SessionProcessorBase", "deInitSession: cameraId=" + this.mCameraId);
         deInitSessionInternal();
         synchronized (this.mLock) {
             try {

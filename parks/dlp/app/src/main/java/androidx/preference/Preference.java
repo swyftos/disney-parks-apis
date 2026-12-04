@@ -33,7 +33,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class Preference implements Comparable<Preference> {
     public static final int DEFAULT_ORDER = Integer.MAX_VALUE;
     private boolean mAllowDividerAbove;
@@ -333,7 +333,7 @@ public class Preference implements Comparable<Preference> {
         if (!zIsCopyingEnabled || zIsSelectable) {
             return;
         }
-        ViewCompat.setBackground(view, null);
+        ViewCompat.setBackground(view, (Drawable) null);
     }
 
     private void setEnabledStateOnViews(View view, boolean z) {

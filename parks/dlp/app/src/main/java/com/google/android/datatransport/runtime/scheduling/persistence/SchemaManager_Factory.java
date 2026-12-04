@@ -4,7 +4,7 @@ import android.content.Context;
 import com.google.android.datatransport.runtime.dagger.internal.Factory;
 import javax.inject.Provider;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class SchemaManager_Factory implements Factory<SchemaManager> {
     private final Provider contextProvider;
     private final Provider dbNameProvider;
@@ -16,8 +16,8 @@ public final class SchemaManager_Factory implements Factory<SchemaManager> {
         this.schemaVersionProvider = provider3;
     }
 
-    @Override // javax.inject.Provider
-    public SchemaManager get() {
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public SchemaManager m1782get() {
         return newInstance((Context) this.contextProvider.get(), (String) this.dbNameProvider.get(), ((Integer) this.schemaVersionProvider.get()).intValue());
     }
 

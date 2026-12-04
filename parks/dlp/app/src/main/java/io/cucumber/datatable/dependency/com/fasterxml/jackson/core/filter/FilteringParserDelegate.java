@@ -12,7 +12,7 @@ import java.io.OutputStream;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class FilteringParserDelegate extends JsonParserDelegate {
     protected boolean _allowMultipleMatches;
     protected JsonToken _currToken;
@@ -60,7 +60,7 @@ public class FilteringParserDelegate extends JsonParserDelegate {
         if (jsonToken == null) {
             return 0;
         }
-        return jsonToken.m1809id();
+        return jsonToken.id();
     }
 
     @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.core.util.JsonParserDelegate, io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonParser
@@ -69,7 +69,7 @@ public class FilteringParserDelegate extends JsonParserDelegate {
         if (jsonToken == null) {
             return 0;
         }
-        return jsonToken.m1809id();
+        return jsonToken.id();
     }
 
     @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.core.util.JsonParserDelegate, io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonParser
@@ -83,7 +83,7 @@ public class FilteringParserDelegate extends JsonParserDelegate {
         if (jsonToken == null) {
             return i == 0;
         }
-        return jsonToken.m1809id() == i;
+        return jsonToken.id() == i;
     }
 
     @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.core.util.JsonParserDelegate, io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonParser
@@ -192,8 +192,8 @@ public class FilteringParserDelegate extends JsonParserDelegate {
             this._currToken = jsonTokenNextToken;
             return jsonTokenNextToken;
         }
-        int iM1809id = jsonTokenNextToken.m1809id();
-        if (iM1809id == 1) {
+        int iId = jsonTokenNextToken.id();
+        if (iId == 1) {
             TokenFilter tokenFilter = this._itemFilter;
             TokenFilter tokenFilter2 = TokenFilter.INCLUDE_ALL;
             if (tokenFilter == tokenFilter2) {
@@ -220,7 +220,7 @@ public class FilteringParserDelegate extends JsonParserDelegate {
                     return jsonToken_nextTokenWithBuffering;
                 }
             }
-        } else if (iM1809id == 2) {
+        } else if (iId == 2) {
             zIsStartHandled = this._headContext.isStartHandled();
             filter = this._headContext.getFilter();
             if (filter != null && filter != TokenFilter.INCLUDE_ALL) {
@@ -233,7 +233,7 @@ public class FilteringParserDelegate extends JsonParserDelegate {
                 this._currToken = jsonTokenNextToken;
                 return jsonTokenNextToken;
             }
-        } else if (iM1809id == 3) {
+        } else if (iId == 3) {
             TokenFilter tokenFilter3 = this._itemFilter;
             TokenFilter tokenFilter4 = TokenFilter.INCLUDE_ALL;
             if (tokenFilter3 == tokenFilter4) {
@@ -260,7 +260,7 @@ public class FilteringParserDelegate extends JsonParserDelegate {
                     return jsonToken_nextTokenWithBuffering2;
                 }
             }
-        } else if (iM1809id == 4) {
+        } else if (iId == 4) {
             zIsStartHandled = this._headContext.isStartHandled();
             filter = this._headContext.getFilter();
             if (filter != null) {
@@ -273,7 +273,7 @@ public class FilteringParserDelegate extends JsonParserDelegate {
                 this._currToken = jsonTokenNextToken;
                 return jsonTokenNextToken;
             }
-        } else if (iM1809id == 5) {
+        } else if (iId == 5) {
             String currentName = this.delegate.getCurrentName();
             TokenFilter fieldName = this._headContext.setFieldName(currentName);
             TokenFilter tokenFilter5 = TokenFilter.INCLUDE_ALL;
@@ -333,8 +333,8 @@ public class FilteringParserDelegate extends JsonParserDelegate {
                 this._currToken = jsonTokenNextToken;
                 return jsonTokenNextToken;
             }
-            int iM1809id = jsonTokenNextToken.m1809id();
-            if (iM1809id == 1) {
+            int iId = jsonTokenNextToken.id();
+            if (iId == 1) {
                 TokenFilter tokenFilter = this._itemFilter;
                 TokenFilter tokenFilter2 = TokenFilter.INCLUDE_ALL;
                 if (tokenFilter == tokenFilter2) {
@@ -367,8 +367,8 @@ public class FilteringParserDelegate extends JsonParserDelegate {
                     }
                 }
             } else {
-                if (iM1809id != 2) {
-                    if (iM1809id == 3) {
+                if (iId != 2) {
+                    if (iId == 3) {
                         TokenFilter tokenFilter3 = this._itemFilter;
                         TokenFilter tokenFilter4 = TokenFilter.INCLUDE_ALL;
                         if (tokenFilter3 == tokenFilter4) {
@@ -400,8 +400,8 @@ public class FilteringParserDelegate extends JsonParserDelegate {
                                 }
                             }
                         }
-                    } else if (iM1809id != 4) {
-                        if (iM1809id == 5) {
+                    } else if (iId != 4) {
+                        if (iId == 5) {
                             String currentName = this.delegate.getCurrentName();
                             TokenFilter fieldName = this._headContext.setFieldName(currentName);
                             TokenFilter tokenFilter5 = TokenFilter.INCLUDE_ALL;
@@ -470,9 +470,9 @@ public class FilteringParserDelegate extends JsonParserDelegate {
             if (jsonTokenNextToken == null) {
                 return jsonTokenNextToken;
             }
-            int iM1809id = jsonTokenNextToken.m1809id();
+            int iId = jsonTokenNextToken.id();
             boolean z = false;
-            if (iM1809id == 1) {
+            if (iId == 1) {
                 TokenFilter tokenFilter = this._itemFilter;
                 TokenFilter tokenFilter2 = TokenFilter.INCLUDE_ALL;
                 if (tokenFilter == tokenFilter2) {
@@ -498,8 +498,8 @@ public class FilteringParserDelegate extends JsonParserDelegate {
                     }
                 }
             } else {
-                if (iM1809id != 2) {
-                    if (iM1809id == 3) {
+                if (iId != 2) {
+                    if (iId == 3) {
                         TokenFilter tokenFilterCheckValue3 = this._headContext.checkValue(this._itemFilter);
                         if (tokenFilterCheckValue3 == null) {
                             this.delegate.skipChildren();
@@ -515,8 +515,8 @@ public class FilteringParserDelegate extends JsonParserDelegate {
                             }
                             this._headContext = this._headContext.createChildArrayContext(tokenFilterCheckValue3, false);
                         }
-                    } else if (iM1809id != 4) {
-                        if (iM1809id == 5) {
+                    } else if (iId != 4) {
+                        if (iId == 5) {
                             String currentName = this.delegate.getCurrentName();
                             TokenFilter fieldName = this._headContext.setFieldName(currentName);
                             TokenFilter tokenFilter4 = TokenFilter.INCLUDE_ALL;

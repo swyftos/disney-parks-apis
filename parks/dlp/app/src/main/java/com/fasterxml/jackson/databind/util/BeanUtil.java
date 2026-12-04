@@ -3,12 +3,11 @@ package com.fasterxml.jackson.databind.util;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.databind.JavaType;
 import com.fasterxml.jackson.databind.introspect.AnnotatedMethod;
-import com.urbanairship.channel.AttributeMutation;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.GregorianCalendar;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class BeanUtil {
     public static String okNameForGetter(AnnotatedMethod annotatedMethod, boolean z) {
         String name = annotatedMethod.getName();
@@ -49,7 +48,7 @@ public class BeanUtil {
 
     @Deprecated
     public static String okNameForSetter(AnnotatedMethod annotatedMethod, boolean z) {
-        String strOkNameForMutator = okNameForMutator(annotatedMethod, AttributeMutation.ATTRIBUTE_ACTION_SET, z);
+        String strOkNameForMutator = okNameForMutator(annotatedMethod, "set", z);
         if (strOkNameForMutator == null) {
             return null;
         }

@@ -3,9 +3,8 @@ package com.google.common.collect;
 import com.google.common.annotations.GwtIncompatible;
 import com.google.common.annotations.J2ktIncompatible;
 import com.google.common.base.Preconditions;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class SingletonImmutableSet extends ImmutableSet {
     final transient Object element;
 
@@ -35,7 +34,7 @@ final class SingletonImmutableSet extends ImmutableSet {
 
     @Override // com.google.common.collect.ImmutableSet, com.google.common.collect.ImmutableCollection
     public ImmutableList asList() {
-        return ImmutableList.m1517of(this.element);
+        return ImmutableList.of(this.element);
     }
 
     @Override // com.google.common.collect.ImmutableCollection
@@ -51,7 +50,7 @@ final class SingletonImmutableSet extends ImmutableSet {
 
     @Override // java.util.AbstractCollection
     public String toString() {
-        return AbstractJsonLexerKt.BEGIN_LIST + this.element.toString() + AbstractJsonLexerKt.END_LIST;
+        return '[' + this.element.toString() + ']';
     }
 
     @Override // com.google.common.collect.ImmutableSet, com.google.common.collect.ImmutableCollection

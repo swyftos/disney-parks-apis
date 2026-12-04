@@ -3,7 +3,6 @@ package com.facebook.react.bridge;
 import android.os.Bundle;
 import android.os.Parcelable;
 import androidx.annotation.Nullable;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import com.facebook.proguard.annotations.DoNotStrip;
 import java.lang.reflect.Array;
 import java.util.AbstractList;
@@ -12,7 +11,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @DoNotStrip
 public class Arguments {
     private static Object makeNativeObject(Object obj) {
@@ -305,7 +304,7 @@ public class Arguments {
         }
         ArrayList arrayList = new ArrayList();
         for (int i = 0; i < readableArray.size(); i++) {
-            switch (C31802.$SwitchMap$com$facebook$react$bridge$ReadableType[readableArray.getType(i).ordinal()]) {
+            switch (AnonymousClass2.$SwitchMap$com$facebook$react$bridge$ReadableType[readableArray.getType(i).ordinal()]) {
                 case 1:
                     arrayList.add(null);
                     break;
@@ -336,8 +335,8 @@ public class Arguments {
         return arrayList;
     }
 
-    /* JADX INFO: renamed from: com.facebook.react.bridge.Arguments$2 */
-    static /* synthetic */ class C31802 {
+    /* JADX INFO: renamed from: com.facebook.react.bridge.Arguments$2, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass2 {
         static final /* synthetic */ int[] $SwitchMap$com$facebook$react$bridge$ReadableType;
 
         static {
@@ -379,7 +378,7 @@ public class Arguments {
         Bundle bundle = new Bundle();
         while (readableMapKeySetIteratorKeySetIterator.hasNextKey()) {
             String strNextKey = readableMapKeySetIteratorKeySetIterator.nextKey();
-            switch (C31802.$SwitchMap$com$facebook$react$bridge$ReadableType[readableMap.getType(strNextKey).ordinal()]) {
+            switch (AnonymousClass2.$SwitchMap$com$facebook$react$bridge$ReadableType[readableMap.getType(strNextKey).ordinal()]) {
                 case 1:
                     bundle.putString(strNextKey, null);
                     break;
@@ -399,7 +398,7 @@ public class Arguments {
                     bundle.putSerializable(strNextKey, toList(readableMap.getArray(strNextKey)));
                     break;
                 default:
-                    throw new IllegalArgumentException("Could not convert object with key: " + strNextKey + InstructionFileId.DOT);
+                    throw new IllegalArgumentException("Could not convert object with key: " + strNextKey + ".");
             }
         }
         return bundle;

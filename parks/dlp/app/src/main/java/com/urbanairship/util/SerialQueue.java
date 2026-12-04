@@ -1,7 +1,6 @@
 package com.urbanairship.util;
 
 import androidx.annotation.RestrictTo;
-import androidx.exifinterface.media.ExifInterface;
 import java.util.concurrent.atomic.AtomicLong;
 import kotlin.Metadata;
 import kotlin.ResultKt;
@@ -20,8 +19,8 @@ import kotlinx.coroutines.flow.StateFlowKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0007\u0018\u00002\u00020\u0001B\u0005¢\u0006\u0002\u0010\u0002J2\u0010\b\u001a\u0002H\t\"\u0004\b\u0000\u0010\t2\u001c\u0010\n\u001a\u0018\b\u0001\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\t0\f\u0012\u0006\u0012\u0004\u0018\u00010\u00010\u000bH\u0086@¢\u0006\u0002\u0010\rR\u0014\u0010\u0003\u001a\b\u0012\u0004\u0012\u00020\u00050\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u000e"}, m1836d2 = {"Lcom/urbanairship/util/SerialQueue;", "", "()V", "currentTaskNumber", "Lkotlinx/coroutines/flow/MutableStateFlow;", "", "nextTaskNumber", "Ljava/util/concurrent/atomic/AtomicLong;", "run", ExifInterface.GPS_DIRECTION_TRUE, "operation", "Lkotlin/Function1;", "Lkotlin/coroutines/Continuation;", "(Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0007\u0018\u00002\u00020\u0001B\u0005¢\u0006\u0002\u0010\u0002J2\u0010\b\u001a\u0002H\t\"\u0004\b\u0000\u0010\t2\u001c\u0010\n\u001a\u0018\b\u0001\u0012\n\u0012\b\u0012\u0004\u0012\u0002H\t0\f\u0012\u0006\u0012\u0004\u0018\u00010\u00010\u000bH\u0086@¢\u0006\u0002\u0010\rR\u0014\u0010\u0003\u001a\b\u0012\u0004\u0012\u00020\u00050\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u000e"}, d2 = {"Lcom/urbanairship/util/SerialQueue;", "", "()V", "currentTaskNumber", "Lkotlinx/coroutines/flow/MutableStateFlow;", "", "nextTaskNumber", "Ljava/util/concurrent/atomic/AtomicLong;", "run", "T", "operation", "Lkotlin/Function1;", "Lkotlin/coroutines/Continuation;", "(Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public final class SerialQueue {
     private AtomicLong nextTaskNumber = new AtomicLong(0);
@@ -29,17 +28,17 @@ public final class SerialQueue {
 
     @Nullable
     public final <T> Object run(@NotNull Function1<? super Continuation<? super T>, ? extends Object> function1, @NotNull Continuation<? super T> continuation) {
-        return CoroutineScopeKt.coroutineScope(new C58832(function1, this.nextTaskNumber.getAndIncrement(), null), continuation);
+        return CoroutineScopeKt.coroutineScope(new AnonymousClass2(function1, this.nextTaskNumber.getAndIncrement(), null), continuation);
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.util.SerialQueue$run$2 */
-    static final class C58832 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: com.urbanairship.util.SerialQueue$run$2, reason: invalid class name */
+    static final class AnonymousClass2 extends SuspendLambda implements Function2 {
         final /* synthetic */ long $myTask;
         final /* synthetic */ Function1 $operation;
         int label;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C58832(Function1 function1, long j, Continuation continuation) {
+        AnonymousClass2(Function1 function1, long j, Continuation continuation) {
             super(2, continuation);
             this.$operation = function1;
             this.$myTask = j;
@@ -47,12 +46,12 @@ public final class SerialQueue {
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            return SerialQueue.this.new C58832(this.$operation, this.$myTask, continuation);
+            return SerialQueue.this.new AnonymousClass2(this.$operation, this.$myTask, continuation);
         }
 
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-            return ((C58832) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return ((AnonymousClass2) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
         /* JADX INFO: renamed from: com.urbanairship.util.SerialQueue$run$2$1, reason: invalid class name */

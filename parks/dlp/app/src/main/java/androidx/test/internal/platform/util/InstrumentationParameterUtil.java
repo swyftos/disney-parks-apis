@@ -4,7 +4,7 @@ import androidx.test.internal.util.Checks;
 import androidx.test.platform.app.InstrumentationRegistry;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class InstrumentationParameterUtil {
     public static long getTimeoutMillis(String str, long j) {
         Checks.checkArgument(j != 0, "default timeout value cannot be zero");

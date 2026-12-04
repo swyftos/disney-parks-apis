@@ -25,13 +25,12 @@ import android.print.pdf.PrintedPdfDocument;
 import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class PrintHelper {
 
     @SuppressLint({"InlinedApi"})
@@ -471,9 +470,9 @@ public final class PrintHelper {
         Canvas canvas = new Canvas(bitmapCreateBitmap);
         Paint paint = new Paint();
         ColorMatrix colorMatrix = new ColorMatrix();
-        colorMatrix.setSaturation(BitmapDescriptorFactory.HUE_RED);
+        colorMatrix.setSaturation(0.0f);
         paint.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
-        canvas.drawBitmap(bitmap, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, paint);
+        canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
         canvas.setBitmap(null);
         return bitmapCreateBitmap;
     }

@@ -1,14 +1,14 @@
 package org.bouncycastle.pqc.math.linearalgebra;
 
-import androidx.core.view.accessibility.AccessibilityEventCompat;
-import androidx.media3.common.C0740C;
-import com.urbanairship.util.PendingIntentCompat;
 import java.math.BigInteger;
 import java.util.Random;
+import net.zetetic.database.sqlcipher.SQLiteDatabase;
+import okhttp3.internal.http2.Http2Connection;
+import org.bouncycastle.asn1.cmp.PKIFailureInfo;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class GF2nPolynomialElement extends GF2nElement {
-    private static final int[] bitMask = {1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536, 131072, 262144, 524288, 1048576, 2097152, 4194304, 8388608, 16777216, PendingIntentCompat.FLAG_MUTABLE, AccessibilityEventCompat.TYPE_VIEW_TARGETED_BY_SCROLL, C0740C.BUFFER_FLAG_FIRST_SAMPLE, 268435456, 536870912, 1073741824, Integer.MIN_VALUE, 0};
+    private static final int[] bitMask = {1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, PKIFailureInfo.wrongIntegrity, 4096, 8192, 16384, 32768, PKIFailureInfo.notAuthorized, PKIFailureInfo.unsupportedVersion, PKIFailureInfo.transactionIdInUse, PKIFailureInfo.signerNotTrusted, PKIFailureInfo.badCertTemplate, PKIFailureInfo.badSenderNonce, 4194304, 8388608, Http2Connection.OKHTTP_CLIENT_WINDOW_SIZE, 33554432, 67108864, 134217728, SQLiteDatabase.CREATE_IF_NECESSARY, 536870912, 1073741824, PKIFailureInfo.systemUnavail, 0};
     private GF2Polynomial polynomial;
 
     public GF2nPolynomialElement(GF2nPolynomialElement gF2nPolynomialElement) {

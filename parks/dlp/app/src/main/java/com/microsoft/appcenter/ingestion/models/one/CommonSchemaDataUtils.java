@@ -13,7 +13,7 @@ import java.util.List;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class CommonSchemaDataUtils {
     public static void addCommonSchemaData(List<TypedProperty> list, CommonSchemaLog commonSchemaLog) {
         Iterator<TypedProperty> it;

@@ -3,9 +3,8 @@ package com.google.android.gms.internal.mlkit_vision_common;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.annotation.CheckForNull;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class zzg {
     public static String zza(@CheckForNull String str, @CheckForNull Object... objArr) {
         int length;
@@ -54,7 +53,7 @@ public final class zzg {
                 sb.append(", ");
                 sb.append(objArr[i4]);
             }
-            sb.append(AbstractJsonLexerKt.END_LIST);
+            sb.append(']');
         }
         return sb.toString();
     }

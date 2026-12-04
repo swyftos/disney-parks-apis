@@ -27,7 +27,7 @@ import javax.annotation.Nullable;
 import javax.annotation.concurrent.Immutable;
 import kotlin.Pair;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 @Immutable
 public class EncodedImage implements Closeable {
@@ -60,7 +60,7 @@ public class EncodedImage implements Closeable {
         this.mSampleSize = 1;
         this.mStreamSize = -1;
         Preconditions.checkArgument(Boolean.valueOf(CloseableReference.isValid(closeableReference)));
-        this.mPooledByteBufferRef = closeableReference.mo4126clone();
+        this.mPooledByteBufferRef = closeableReference.mo1355clone();
         this.mInputStreamSupplier = null;
     }
 
@@ -330,8 +330,8 @@ public class EncodedImage implements Closeable {
         }
         Pair<Integer, Integer> size = WebpUtil.getSize(inputStream);
         if (size != null) {
-            this.mWidth = size.component1().intValue();
-            this.mHeight = size.component2().intValue();
+            this.mWidth = ((Integer) size.component1()).intValue();
+            this.mHeight = ((Integer) size.component2()).intValue();
         }
         return size;
     }
@@ -345,8 +345,8 @@ public class EncodedImage implements Closeable {
                 this.mColorSpace = imageMetaDataDecodeDimensionsAndColorSpace.getColorSpace();
                 Pair<Integer, Integer> dimensions = imageMetaDataDecodeDimensionsAndColorSpace.getDimensions();
                 if (dimensions != null) {
-                    this.mWidth = dimensions.component1().intValue();
-                    this.mHeight = dimensions.component2().intValue();
+                    this.mWidth = ((Integer) dimensions.component1()).intValue();
+                    this.mHeight = ((Integer) dimensions.component2()).intValue();
                 }
                 if (inputStream != null) {
                     try {

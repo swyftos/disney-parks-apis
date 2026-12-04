@@ -19,7 +19,7 @@ import com.google.android.material.R;
 import com.google.android.material.internal.ParcelableSparseArray;
 import com.google.android.material.internal.ToolbarUtils;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @ExperimentalBadgeUtils
 public class BadgeUtils {
     public static final boolean USE_COMPAT_PARENT = false;
@@ -55,7 +55,7 @@ public class BadgeUtils {
                 ActionMenuItemView actionMenuItemView = ToolbarUtils.getActionMenuItemView(toolbar, i);
                 if (actionMenuItemView != null) {
                     BadgeUtils.setToolbarOffset(badgeDrawable, toolbar.getResources());
-                    BadgeUtils.attachBadgeDrawable(badgeDrawable, actionMenuItemView, frameLayout);
+                    BadgeUtils.attachBadgeDrawable(badgeDrawable, (View) actionMenuItemView, frameLayout);
                     BadgeUtils.attachBadgeContentDescription(badgeDrawable, actionMenuItemView);
                 }
             }
@@ -66,7 +66,6 @@ public class BadgeUtils {
     public static void attachBadgeContentDescription(final BadgeDrawable badgeDrawable, View view) {
         if (ViewCompat.hasAccessibilityDelegate(view)) {
             ViewCompat.setAccessibilityDelegate(view, new AccessibilityDelegateCompat(view.getAccessibilityDelegate()) { // from class: com.google.android.material.badge.BadgeUtils.2
-                @Override // androidx.core.view.AccessibilityDelegateCompat
                 public void onInitializeAccessibilityNodeInfo(View view2, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
                     super.onInitializeAccessibilityNodeInfo(view2, accessibilityNodeInfoCompat);
                     accessibilityNodeInfoCompat.setContentDescription(badgeDrawable.getContentDescription());
@@ -74,7 +73,6 @@ public class BadgeUtils {
             });
         } else {
             ViewCompat.setAccessibilityDelegate(view, new AccessibilityDelegateCompat() { // from class: com.google.android.material.badge.BadgeUtils.3
-                @Override // androidx.core.view.AccessibilityDelegateCompat
                 public void onInitializeAccessibilityNodeInfo(View view2, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
                     super.onInitializeAccessibilityNodeInfo(view2, accessibilityNodeInfoCompat);
                     accessibilityNodeInfoCompat.setContentDescription(badgeDrawable.getContentDescription());
@@ -111,14 +109,13 @@ public class BadgeUtils {
     private static void detachBadgeContentDescription(View view) {
         if (ViewCompat.hasAccessibilityDelegate(view)) {
             ViewCompat.setAccessibilityDelegate(view, new AccessibilityDelegateCompat(view.getAccessibilityDelegate()) { // from class: com.google.android.material.badge.BadgeUtils.4
-                @Override // androidx.core.view.AccessibilityDelegateCompat
                 public void onInitializeAccessibilityNodeInfo(View view2, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
                     super.onInitializeAccessibilityNodeInfo(view2, accessibilityNodeInfoCompat);
-                    accessibilityNodeInfoCompat.setContentDescription(null);
+                    accessibilityNodeInfoCompat.setContentDescription((CharSequence) null);
                 }
             });
         } else {
-            ViewCompat.setAccessibilityDelegate(view, null);
+            ViewCompat.setAccessibilityDelegate(view, (AccessibilityDelegateCompat) null);
         }
     }
 

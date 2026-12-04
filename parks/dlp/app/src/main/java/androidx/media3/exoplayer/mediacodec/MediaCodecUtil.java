@@ -7,6 +7,7 @@ import android.util.Pair;
 import androidx.annotation.CheckResult;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
+import androidx.core.view.MotionEventCompat;
 import androidx.exifinterface.media.ExifInterface;
 import androidx.media3.common.ColorInfo;
 import androidx.media3.common.Format;
@@ -14,21 +15,19 @@ import androidx.media3.common.MimeTypes;
 import androidx.media3.common.util.Log;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
+import androidx.media3.extractor.metadata.icy.IcyHeaders;
 import com.google.common.base.Ascii;
 import com.google.common.collect.ImmutableList;
-import com.urbanairship.util.PendingIntentCompat;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import org.bouncycastle.bcpg.PacketTags;
 import org.checkerframework.checker.nullness.qual.RequiresNonNull;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @SuppressLint({"InlinedApi"})
 @UnstableApi
 public final class MediaCodecUtil {
@@ -136,9 +135,9 @@ public final class MediaCodecUtil {
                                 return 1024;
                             default:
                                 switch (i) {
-                                    case 40:
+                                    case MotionEventCompat.AXIS_GENERIC_9 /* 40 */:
                                         return 2048;
-                                    case 41:
+                                    case MotionEventCompat.AXIS_GENERIC_10 /* 41 */:
                                         return 4096;
                                     case 42:
                                         return 8192;
@@ -292,7 +291,7 @@ public final class MediaCodecUtil {
                 return 2048;
             case 61:
                 return 4096;
-            case PacketTags.EXPERIMENTAL_3 /* 62 */:
+            case 62:
                 return 8192;
             default:
                 return -1;
@@ -322,7 +321,7 @@ public final class MediaCodecUtil {
         try {
             getDecoderInfos(str, z, z2);
         } catch (DecoderQueryException e) {
-            Log.m227e("MediaCodecUtil", "Codec warming failed", e);
+            Log.e("MediaCodecUtil", "Codec warming failed", e);
         }
     }
 
@@ -364,11 +363,11 @@ public final class MediaCodecUtil {
             if (z && decoderInfosInternal.isEmpty() && 21 <= i && i <= 23) {
                 decoderInfosInternal = getDecoderInfosInternal(codecKey, new MediaCodecListCompatV16());
                 if (!decoderInfosInternal.isEmpty()) {
-                    Log.m230w("MediaCodecUtil", "MediaCodecList API didn't list secure decoder for: " + str + ". Assuming: " + ((MediaCodecInfo) decoderInfosInternal.get(0)).name);
+                    Log.w("MediaCodecUtil", "MediaCodecList API didn't list secure decoder for: " + str + ". Assuming: " + ((MediaCodecInfo) decoderInfosInternal.get(0)).name);
                 }
             }
             applyWorkarounds(str, decoderInfosInternal);
-            ImmutableList immutableListCopyOf = ImmutableList.copyOf((Collection) decoderInfosInternal);
+            ImmutableList immutableListCopyOf = ImmutableList.copyOf(decoderInfosInternal);
             map.put(codecKey, immutableListCopyOf);
             return immutableListCopyOf;
         } catch (Throwable th) {
@@ -379,13 +378,13 @@ public final class MediaCodecUtil {
     @RequiresNonNull({"#2.sampleMimeType"})
     public static List<MediaCodecInfo> getDecoderInfosSoftMatch(MediaCodecSelector mediaCodecSelector, Format format, boolean z, boolean z2) throws DecoderQueryException {
         List<MediaCodecInfo> decoderInfos = mediaCodecSelector.getDecoderInfos(format.sampleMimeType, z, z2);
-        return ImmutableList.builder().addAll((Iterable) decoderInfos).addAll((Iterable) getAlternativeDecoderInfos(mediaCodecSelector, format, z, z2)).build();
+        return ImmutableList.builder().addAll(decoderInfos).addAll(getAlternativeDecoderInfos(mediaCodecSelector, format, z, z2)).build();
     }
 
     public static List<MediaCodecInfo> getAlternativeDecoderInfos(MediaCodecSelector mediaCodecSelector, Format format, boolean z, boolean z2) throws DecoderQueryException {
         String alternativeCodecMimeType = getAlternativeCodecMimeType(format);
         if (alternativeCodecMimeType == null) {
-            return ImmutableList.m1516of();
+            return ImmutableList.of();
         }
         return mediaCodecSelector.getDecoderInfos(alternativeCodecMimeType, z, z2);
     }
@@ -565,7 +564,7 @@ public final class MediaCodecUtil {
                                                         str = name;
                                                         if (Util.SDK_INT > 23) {
                                                         }
-                                                        Log.m226e("MediaCodecUtil", "Failed to query codec " + str + " (" + codecMimeType + ")");
+                                                        Log.e("MediaCodecUtil", "Failed to query codec " + str + " (" + codecMimeType + ")");
                                                         throw e;
                                                     }
                                                 }
@@ -576,13 +575,13 @@ public final class MediaCodecUtil {
                                                 i2 = codecCount;
                                                 str = name;
                                                 if (Util.SDK_INT > 23 && !arrayList.isEmpty()) {
-                                                    Log.m226e("MediaCodecUtil", "Skipping codec " + str + " (failed to query capabilities)");
+                                                    Log.e("MediaCodecUtil", "Skipping codec " + str + " (failed to query capabilities)");
                                                     i3 = i + 1;
                                                     codecKey2 = codecKey;
                                                     codecCount = i2;
                                                     zSecureDecodersExplicit = z;
                                                 } else {
-                                                    Log.m226e("MediaCodecUtil", "Failed to query codec " + str + " (" + codecMimeType + ")");
+                                                    Log.e("MediaCodecUtil", "Failed to query codec " + str + " (" + codecMimeType + ")");
                                                     throw e;
                                                 }
                                             }
@@ -604,7 +603,7 @@ public final class MediaCodecUtil {
                                                     e = e3;
                                                     if (Util.SDK_INT > 23) {
                                                     }
-                                                    Log.m226e("MediaCodecUtil", "Failed to query codec " + str + " (" + codecMimeType + ")");
+                                                    Log.e("MediaCodecUtil", "Failed to query codec " + str + " (" + codecMimeType + ")");
                                                     throw e;
                                                 }
                                             } catch (Exception e4) {
@@ -802,24 +801,24 @@ public final class MediaCodecUtil {
 
     private static Pair getDolbyVisionProfileAndLevel(String str, String[] strArr) {
         if (strArr.length < 3) {
-            Log.m230w("MediaCodecUtil", "Ignoring malformed Dolby Vision codec string: " + str);
+            Log.w("MediaCodecUtil", "Ignoring malformed Dolby Vision codec string: " + str);
             return null;
         }
         Matcher matcher = PROFILE_PATTERN.matcher(strArr[1]);
         if (!matcher.matches()) {
-            Log.m230w("MediaCodecUtil", "Ignoring malformed Dolby Vision codec string: " + str);
+            Log.w("MediaCodecUtil", "Ignoring malformed Dolby Vision codec string: " + str);
             return null;
         }
         String strGroup = matcher.group(1);
         Integer numDolbyVisionStringToProfile = dolbyVisionStringToProfile(strGroup);
         if (numDolbyVisionStringToProfile == null) {
-            Log.m230w("MediaCodecUtil", "Unknown Dolby Vision profile string: " + strGroup);
+            Log.w("MediaCodecUtil", "Unknown Dolby Vision profile string: " + strGroup);
             return null;
         }
         String str2 = strArr[2];
         Integer numDolbyVisionStringToLevel = dolbyVisionStringToLevel(str2);
         if (numDolbyVisionStringToLevel == null) {
-            Log.m230w("MediaCodecUtil", "Unknown Dolby Vision level string: " + str2);
+            Log.w("MediaCodecUtil", "Unknown Dolby Vision level string: " + str2);
             return null;
         }
         return new Pair(numDolbyVisionStringToProfile, numDolbyVisionStringToLevel);
@@ -827,28 +826,28 @@ public final class MediaCodecUtil {
 
     private static Pair getHevcProfileAndLevel(String str, String[] strArr, ColorInfo colorInfo) {
         if (strArr.length < 4) {
-            Log.m230w("MediaCodecUtil", "Ignoring malformed HEVC codec string: " + str);
+            Log.w("MediaCodecUtil", "Ignoring malformed HEVC codec string: " + str);
             return null;
         }
         int i = 1;
         Matcher matcher = PROFILE_PATTERN.matcher(strArr[1]);
         if (!matcher.matches()) {
-            Log.m230w("MediaCodecUtil", "Ignoring malformed HEVC codec string: " + str);
+            Log.w("MediaCodecUtil", "Ignoring malformed HEVC codec string: " + str);
             return null;
         }
         String strGroup = matcher.group(1);
-        if (!"1".equals(strGroup)) {
+        if (!IcyHeaders.REQUEST_HEADER_ENABLE_METADATA_VALUE.equals(strGroup)) {
             if (ExifInterface.GPS_MEASUREMENT_2D.equals(strGroup)) {
                 i = (colorInfo == null || colorInfo.colorTransfer != 6) ? 2 : 4096;
             } else {
-                Log.m230w("MediaCodecUtil", "Unknown HEVC profile string: " + strGroup);
+                Log.w("MediaCodecUtil", "Unknown HEVC profile string: " + strGroup);
                 return null;
             }
         }
         String str2 = strArr[3];
         Integer numHevcCodecStringToProfileLevel = hevcCodecStringToProfileLevel(str2);
         if (numHevcCodecStringToProfileLevel == null) {
-            Log.m230w("MediaCodecUtil", "Unknown HEVC level string: " + str2);
+            Log.w("MediaCodecUtil", "Unknown HEVC level string: " + str2);
             return null;
         }
         return new Pair(Integer.valueOf(i), numHevcCodecStringToProfileLevel);
@@ -858,7 +857,7 @@ public final class MediaCodecUtil {
         int i;
         int i2;
         if (strArr.length < 2) {
-            Log.m230w("MediaCodecUtil", "Ignoring malformed AVC codec string: " + str);
+            Log.w("MediaCodecUtil", "Ignoring malformed AVC codec string: " + str);
             return null;
         }
         try {
@@ -870,29 +869,29 @@ public final class MediaCodecUtil {
                 i = Integer.parseInt(strArr[2]);
                 i2 = i3;
             } else {
-                Log.m230w("MediaCodecUtil", "Ignoring malformed AVC codec string: " + str);
+                Log.w("MediaCodecUtil", "Ignoring malformed AVC codec string: " + str);
                 return null;
             }
             int iAvcProfileNumberToConst = avcProfileNumberToConst(i2);
             if (iAvcProfileNumberToConst == -1) {
-                Log.m230w("MediaCodecUtil", "Unknown AVC profile: " + i2);
+                Log.w("MediaCodecUtil", "Unknown AVC profile: " + i2);
                 return null;
             }
             int iAvcLevelNumberToConst = avcLevelNumberToConst(i);
             if (iAvcLevelNumberToConst == -1) {
-                Log.m230w("MediaCodecUtil", "Unknown AVC level: " + i);
+                Log.w("MediaCodecUtil", "Unknown AVC level: " + i);
                 return null;
             }
             return new Pair(Integer.valueOf(iAvcProfileNumberToConst), Integer.valueOf(iAvcLevelNumberToConst));
         } catch (NumberFormatException unused) {
-            Log.m230w("MediaCodecUtil", "Ignoring malformed AVC codec string: " + str);
+            Log.w("MediaCodecUtil", "Ignoring malformed AVC codec string: " + str);
             return null;
         }
     }
 
     private static Pair getVp9ProfileAndLevel(String str, String[] strArr) {
         if (strArr.length < 3) {
-            Log.m230w("MediaCodecUtil", "Ignoring malformed VP9 codec string: " + str);
+            Log.w("MediaCodecUtil", "Ignoring malformed VP9 codec string: " + str);
             return null;
         }
         try {
@@ -900,17 +899,17 @@ public final class MediaCodecUtil {
             int i2 = Integer.parseInt(strArr[2]);
             int iVp9ProfileNumberToConst = vp9ProfileNumberToConst(i);
             if (iVp9ProfileNumberToConst == -1) {
-                Log.m230w("MediaCodecUtil", "Unknown VP9 profile: " + i);
+                Log.w("MediaCodecUtil", "Unknown VP9 profile: " + i);
                 return null;
             }
             int iVp9LevelNumberToConst = vp9LevelNumberToConst(i2);
             if (iVp9LevelNumberToConst == -1) {
-                Log.m230w("MediaCodecUtil", "Unknown VP9 level: " + i2);
+                Log.w("MediaCodecUtil", "Unknown VP9 level: " + i2);
                 return null;
             }
             return new Pair(Integer.valueOf(iVp9ProfileNumberToConst), Integer.valueOf(iVp9LevelNumberToConst));
         } catch (NumberFormatException unused) {
-            Log.m230w("MediaCodecUtil", "Ignoring malformed VP9 codec string: " + str);
+            Log.w("MediaCodecUtil", "Ignoring malformed VP9 codec string: " + str);
             return null;
         }
     }
@@ -918,7 +917,7 @@ public final class MediaCodecUtil {
     private static Pair getAv1ProfileAndLevel(String str, String[] strArr, ColorInfo colorInfo) {
         int i;
         if (strArr.length < 4) {
-            Log.m230w("MediaCodecUtil", "Ignoring malformed AV1 codec string: " + str);
+            Log.w("MediaCodecUtil", "Ignoring malformed AV1 codec string: " + str);
             return null;
         }
         int i2 = 1;
@@ -927,11 +926,11 @@ public final class MediaCodecUtil {
             int i4 = Integer.parseInt(strArr[2].substring(0, 2));
             int i5 = Integer.parseInt(strArr[3]);
             if (i3 != 0) {
-                Log.m230w("MediaCodecUtil", "Unknown AV1 profile: " + i3);
+                Log.w("MediaCodecUtil", "Unknown AV1 profile: " + i3);
                 return null;
             }
             if (i5 != 8 && i5 != 10) {
-                Log.m230w("MediaCodecUtil", "Unknown AV1 bit depth: " + i5);
+                Log.w("MediaCodecUtil", "Unknown AV1 bit depth: " + i5);
                 return null;
             }
             if (i5 != 8) {
@@ -939,12 +938,12 @@ public final class MediaCodecUtil {
             }
             int iAv1LevelNumberToConst = av1LevelNumberToConst(i4);
             if (iAv1LevelNumberToConst == -1) {
-                Log.m230w("MediaCodecUtil", "Unknown AV1 level: " + i4);
+                Log.w("MediaCodecUtil", "Unknown AV1 level: " + i4);
                 return null;
             }
             return new Pair(Integer.valueOf(i2), Integer.valueOf(iAv1LevelNumberToConst));
         } catch (NumberFormatException unused) {
-            Log.m230w("MediaCodecUtil", "Ignoring malformed AV1 codec string: " + str);
+            Log.w("MediaCodecUtil", "Ignoring malformed AV1 codec string: " + str);
             return null;
         }
     }
@@ -952,7 +951,7 @@ public final class MediaCodecUtil {
     private static Pair getAacCodecProfileAndLevel(String str, String[] strArr) {
         int iMp4aAudioObjectTypeToProfile;
         if (strArr.length != 3) {
-            Log.m230w("MediaCodecUtil", "Ignoring malformed MP4A codec string: " + str);
+            Log.w("MediaCodecUtil", "Ignoring malformed MP4A codec string: " + str);
             return null;
         }
         try {
@@ -960,7 +959,7 @@ public final class MediaCodecUtil {
                 return new Pair(Integer.valueOf(iMp4aAudioObjectTypeToProfile), 0);
             }
         } catch (NumberFormatException unused) {
-            Log.m230w("MediaCodecUtil", "Ignoring malformed MP4A codec string: " + str);
+            Log.w("MediaCodecUtil", "Ignoring malformed MP4A codec string: " + str);
         }
         return null;
     }
@@ -1078,196 +1077,62 @@ public final class MediaCodecUtil {
         }
     }
 
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
     private static Integer hevcCodecStringToProfileLevel(String str) {
         if (str == null) {
             return null;
         }
-        byte b = -1;
-        switch (str.hashCode()) {
-            case 70821:
-                if (str.equals("H30")) {
-                    b = 0;
-                }
-                break;
-            case 70914:
-                if (str.equals("H60")) {
-                    b = 1;
-                }
-                break;
-            case 70917:
-                if (str.equals("H63")) {
-                    b = 2;
-                }
-                break;
-            case 71007:
-                if (str.equals("H90")) {
-                    b = 3;
-                }
-                break;
-            case 71010:
-                if (str.equals("H93")) {
-                    b = 4;
-                }
-                break;
-            case 74665:
-                if (str.equals("L30")) {
-                    b = 5;
-                }
-                break;
-            case 74758:
-                if (str.equals("L60")) {
-                    b = 6;
-                }
-                break;
-            case 74761:
-                if (str.equals("L63")) {
-                    b = 7;
-                }
-                break;
-            case 74851:
-                if (str.equals("L90")) {
-                    b = 8;
-                }
-                break;
-            case 74854:
-                if (str.equals("L93")) {
-                    b = 9;
-                }
-                break;
-            case 2193639:
-                if (str.equals("H120")) {
-                    b = 10;
-                }
-                break;
-            case 2193642:
-                if (str.equals("H123")) {
-                    b = Ascii.f3535VT;
-                }
-                break;
-            case 2193732:
-                if (str.equals("H150")) {
-                    b = Ascii.f3524FF;
-                }
-                break;
-            case 2193735:
-                if (str.equals("H153")) {
-                    b = Ascii.f3522CR;
-                }
-                break;
-            case 2193738:
-                if (str.equals("H156")) {
-                    b = Ascii.f3532SO;
-                }
-                break;
-            case 2193825:
-                if (str.equals("H180")) {
-                    b = Ascii.f3531SI;
-                }
-                break;
-            case 2193828:
-                if (str.equals("H183")) {
-                    b = 16;
-                }
-                break;
-            case 2193831:
-                if (str.equals("H186")) {
-                    b = 17;
-                }
-                break;
-            case 2312803:
-                if (str.equals("L120")) {
-                    b = Ascii.DC2;
-                }
-                break;
-            case 2312806:
-                if (str.equals("L123")) {
-                    b = 19;
-                }
-                break;
-            case 2312896:
-                if (str.equals("L150")) {
-                    b = Ascii.DC4;
-                }
-                break;
-            case 2312899:
-                if (str.equals("L153")) {
-                    b = Ascii.NAK;
-                }
-                break;
-            case 2312902:
-                if (str.equals("L156")) {
-                    b = Ascii.SYN;
-                }
-                break;
-            case 2312989:
-                if (str.equals("L180")) {
-                    b = Ascii.ETB;
-                }
-                break;
-            case 2312992:
-                if (str.equals("L183")) {
-                    b = Ascii.CAN;
-                }
-                break;
-            case 2312995:
-                if (str.equals("L186")) {
-                    b = Ascii.f3523EM;
-                }
-                break;
-        }
-        switch (b) {
-            case 0:
+        switch (str) {
+            case "H30":
                 return 2;
-            case 1:
+            case "H60":
                 return 8;
-            case 2:
+            case "H63":
                 return 32;
-            case 3:
+            case "H90":
                 return 128;
-            case 4:
+            case "H93":
                 return 512;
-            case 5:
+            case "L30":
                 return 1;
-            case 6:
+            case "L60":
                 return 4;
-            case 7:
+            case "L63":
                 return 16;
-            case 8:
+            case "L90":
                 return 64;
-            case 9:
+            case "L93":
                 return 256;
-            case 10:
+            case "H120":
                 return 2048;
-            case 11:
+            case "H123":
                 return 8192;
-            case 12:
+            case "H150":
                 return 32768;
-            case 13:
+            case "H153":
                 return 131072;
-            case 14:
+            case "H156":
                 return 524288;
-            case 15:
+            case "H180":
                 return 2097152;
-            case 16:
+            case "H183":
                 return 8388608;
-            case 17:
-                return Integer.valueOf(PendingIntentCompat.FLAG_MUTABLE);
-            case 18:
+            case "H186":
+                return 33554432;
+            case "L120":
                 return 1024;
-            case 19:
+            case "L123":
                 return 4096;
-            case 20:
+            case "L150":
                 return 16384;
-            case 21:
+            case "L153":
                 return 65536;
-            case 22:
+            case "L156":
                 return 262144;
-            case 23:
+            case "L180":
                 return 1048576;
-            case 24:
+            case "L183":
                 return 4194304;
-            case 25:
+            case "L186":
                 return 16777216;
             default:
                 return null;
@@ -1306,105 +1171,36 @@ public final class MediaCodecUtil {
         }
     }
 
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
     private static Integer dolbyVisionStringToLevel(String str) {
         if (str == null) {
             return null;
         }
-        byte b = -1;
-        switch (str.hashCode()) {
-            case 1537:
-                if (str.equals("01")) {
-                    b = 0;
-                }
-                break;
-            case 1538:
-                if (str.equals("02")) {
-                    b = 1;
-                }
-                break;
-            case 1539:
-                if (str.equals("03")) {
-                    b = 2;
-                }
-                break;
-            case 1540:
-                if (str.equals("04")) {
-                    b = 3;
-                }
-                break;
-            case 1541:
-                if (str.equals("05")) {
-                    b = 4;
-                }
-                break;
-            case 1542:
-                if (str.equals("06")) {
-                    b = 5;
-                }
-                break;
-            case 1543:
-                if (str.equals("07")) {
-                    b = 6;
-                }
-                break;
-            case 1544:
-                if (str.equals("08")) {
-                    b = 7;
-                }
-                break;
-            case 1545:
-                if (str.equals("09")) {
-                    b = 8;
-                }
-                break;
-            case 1567:
-                if (str.equals("10")) {
-                    b = 9;
-                }
-                break;
-            case 1568:
-                if (str.equals("11")) {
-                    b = 10;
-                }
-                break;
-            case 1569:
-                if (str.equals("12")) {
-                    b = Ascii.f3535VT;
-                }
-                break;
-            case 1570:
-                if (str.equals("13")) {
-                    b = Ascii.f3524FF;
-                }
-                break;
-        }
-        switch (b) {
-            case 0:
+        switch (str) {
+            case "01":
                 return 1;
-            case 1:
+            case "02":
                 return 2;
-            case 2:
+            case "03":
                 return 4;
-            case 3:
+            case "04":
                 return 8;
-            case 4:
+            case "05":
                 return 16;
-            case 5:
+            case "06":
                 return 32;
-            case 6:
+            case "07":
                 return 64;
-            case 7:
+            case "08":
                 return 128;
-            case 8:
+            case "09":
                 return 256;
-            case 9:
+            case "10":
                 return 512;
-            case 10:
+            case "11":
                 return 1024;
-            case 11:
+            case "12":
                 return 2048;
-            case 12:
+            case "13":
                 return 4096;
             default:
                 return null;

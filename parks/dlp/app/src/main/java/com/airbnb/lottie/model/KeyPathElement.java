@@ -5,7 +5,7 @@ import androidx.annotation.RestrictTo;
 import com.airbnb.lottie.value.LottieValueCallback;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY})
 public interface KeyPathElement {
     <T> void addValueCallback(T t, @Nullable LottieValueCallback<T> lottieValueCallback);

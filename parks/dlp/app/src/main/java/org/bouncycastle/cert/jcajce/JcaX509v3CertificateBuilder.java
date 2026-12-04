@@ -12,7 +12,7 @@ import org.bouncycastle.asn1.x509.SubjectPublicKeyInfo;
 import org.bouncycastle.asn1.x509.Time;
 import org.bouncycastle.cert.X509v3CertificateBuilder;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class JcaX509v3CertificateBuilder extends X509v3CertificateBuilder {
     public JcaX509v3CertificateBuilder(X509Certificate x509Certificate) throws CertificateEncodingException {
         super(new JcaX509CertificateHolder(x509Certificate));

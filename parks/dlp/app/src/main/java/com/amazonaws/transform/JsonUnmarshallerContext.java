@@ -3,7 +3,7 @@ package com.amazonaws.transform;
 import com.amazonaws.http.HttpResponse;
 import com.amazonaws.util.json.AwsJsonReader;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class JsonUnmarshallerContext {
     private final HttpResponse httpResponse;
     private final AwsJsonReader reader;

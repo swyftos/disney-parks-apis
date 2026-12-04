@@ -1,9 +1,8 @@
 package com.google.android.material.color.utilities;
 
 import androidx.annotation.RestrictTo;
-import androidx.camera.video.AudioStats;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class HctSolver {
     static final double[][] SCALED_DISCOUNT_FROM_LINRGB = {new double[]{0.001200833568784504d, 0.002389694492170889d, 2.795742885861124E-4d}, new double[]{5.891086651375999E-4d, 0.0029785502573438758d, 3.270666104008398E-4d}, new double[]{1.0146692491640572E-4d, 5.364214359186694E-4d, 0.0032979401770712076d}};
@@ -16,7 +15,7 @@ public class HctSolver {
     }
 
     static boolean isBounded(double d) {
-        return AudioStats.AUDIO_AMPLITUDE_NONE <= d && d <= 100.0d;
+        return 0.0d <= d && d <= 100.0d;
     }
 
     static double sanitizeRadians(double d) {
@@ -95,7 +94,7 @@ public class HctSolver {
         boolean z2 = true;
         for (int i = 0; i < 12; i++) {
             double[] dArrNthVertex = nthVertex(d, i);
-            if (dArrNthVertex[0] >= AudioStats.AUDIO_AMPLITUDE_NONE) {
+            if (dArrNthVertex[0] >= 0.0d) {
                 double dHueOf = hueOf(dArrNthVertex);
                 if (!z) {
                     z = true;
@@ -171,7 +170,7 @@ public class HctSolver {
 
     static double inverseChromaticAdaptation(double d) {
         double dAbs = Math.abs(d);
-        return ((double) MathUtils.signum(d)) * Math.pow(Math.max(AudioStats.AUDIO_AMPLITUDE_NONE, (27.13d * dAbs) / (400.0d - dAbs)), 2.380952380952381d);
+        return ((double) MathUtils.signum(d)) * Math.pow(Math.max(0.0d, (27.13d * dAbs) / (400.0d - dAbs)), 2.380952380952381d);
     }
 
     static int findResultByJ(double d, double d2, double d3) {
@@ -186,7 +185,7 @@ public class HctSolver {
         while (i < 5) {
             double d5 = dSqrt / 100.0d;
             double d6 = dCos;
-            double dPow2 = Math.pow(((d2 == AudioStats.AUDIO_AMPLITUDE_NONE || dSqrt == AudioStats.AUDIO_AMPLITUDE_NONE) ? 0.0d : d2 / Math.sqrt(d5)) * dPow, 1.1111111111111112d);
+            double dPow2 = Math.pow(((d2 == 0.0d || dSqrt == 0.0d) ? 0.0d : d2 / Math.sqrt(d5)) * dPow, 1.1111111111111112d);
             double aw = (viewingConditions.getAw() * Math.pow(d5, (d4 / viewingConditions.getC()) / viewingConditions.getZ())) / viewingConditions.getNbb();
             double d7 = (((0.305d + aw) * 23.0d) * dPow2) / (((23.0d * d6) + ((dPow2 * 11.0d) * dCos2)) + ((dPow2 * 108.0d) * dSin));
             double d8 = d7 * dCos2;
@@ -194,18 +193,18 @@ public class HctSolver {
             double d10 = aw * 460.0d;
             double[] dArrMatrixMultiply = MathUtils.matrixMultiply(new double[]{inverseChromaticAdaptation((((451.0d * d8) + d10) + (288.0d * d9)) / 1403.0d), inverseChromaticAdaptation(((d10 - (891.0d * d8)) - (261.0d * d9)) / 1403.0d), inverseChromaticAdaptation(((d10 - (d8 * 220.0d)) - (d9 * 6300.0d)) / 1403.0d)}, LINRGB_FROM_SCALED_DISCOUNT);
             double d11 = dArrMatrixMultiply[0];
-            if (d11 < AudioStats.AUDIO_AMPLITUDE_NONE) {
+            if (d11 < 0.0d) {
                 break;
             }
             double d12 = dArrMatrixMultiply[1];
-            if (d12 < AudioStats.AUDIO_AMPLITUDE_NONE) {
+            if (d12 < 0.0d) {
                 break;
             }
             double d13 = dArrMatrixMultiply[2];
-            if (d13 >= AudioStats.AUDIO_AMPLITUDE_NONE) {
+            if (d13 >= 0.0d) {
                 double[] dArr = Y_FROM_LINRGB;
                 double d14 = (dArr[0] * d11) + (dArr[1] * d12) + (dArr[2] * d13);
-                if (d14 > AudioStats.AUDIO_AMPLITUDE_NONE) {
+                if (d14 > 0.0d) {
                     if (i != 4) {
                         double d15 = d14 - d3;
                         if (Math.abs(d15) >= 0.002d) {

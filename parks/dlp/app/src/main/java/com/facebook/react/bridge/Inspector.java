@@ -1,6 +1,5 @@
 package com.facebook.react.bridge;
 
-import ch.qos.logback.core.CoreConstants;
 import com.facebook.common.logging.FLog;
 import com.facebook.jni.HybridData;
 import com.facebook.proguard.annotations.DoNotStrip;
@@ -9,7 +8,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @DoNotStrip
 public class Inspector {
     private final HybridData mHybridData;
@@ -37,7 +36,7 @@ public class Inspector {
         try {
             return Arrays.asList(instance().getPagesNative());
         } catch (UnsatisfiedLinkError e) {
-            FLog.m1292e(ReactConstants.TAG, "Inspector doesn't work in open source yet", e);
+            FLog.e(ReactConstants.TAG, "Inspector doesn't work in open source yet", e);
             return Collections.emptyList();
         }
     }
@@ -50,7 +49,7 @@ public class Inspector {
             }
             throw new IllegalStateException("Can't open failed connection");
         } catch (UnsatisfiedLinkError e) {
-            FLog.m1292e(ReactConstants.TAG, "Inspector doesn't work in open source yet", e);
+            FLog.e(ReactConstants.TAG, "Inspector doesn't work in open source yet", e);
             throw new RuntimeException(e);
         }
     }
@@ -78,7 +77,7 @@ public class Inspector {
         }
 
         public String toString() {
-            return "Page{mId=" + this.mId + ", mTitle='" + this.mTitle + CoreConstants.SINGLE_QUOTE_CHAR + '}';
+            return "Page{mId=" + this.mId + ", mTitle='" + this.mTitle + "'}";
         }
 
         @DoNotStrip

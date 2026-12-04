@@ -41,7 +41,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class BasicExtenderSessionProcessor extends SessionProcessorBase {
     static AtomicInteger sLastOutputConfigId = new AtomicInteger(0);
     private volatile Camera2OutputConfig mAnalysisOutputConfig;
@@ -92,15 +92,15 @@ public class BasicExtenderSessionProcessor extends SessionProcessorBase {
     @Override // androidx.camera.extensions.internal.sessionprocessor.SessionProcessorBase
     @NonNull
     protected Camera2SessionConfig initSessionInternal(@NonNull String str, @NonNull Map<String, CameraCharacteristics> map, @NonNull OutputSurfaceConfiguration outputSurfaceConfiguration) {
-        Logger.m28d("BasicSessionProcessor", "PreviewExtenderImpl.onInit");
+        Logger.d("BasicSessionProcessor", "PreviewExtenderImpl.onInit");
         this.mPreviewExtenderImpl.onInit(str, map.get(str), this.mContext);
-        Logger.m28d("BasicSessionProcessor", "ImageCaptureExtenderImpl.onInit");
+        Logger.d("BasicSessionProcessor", "ImageCaptureExtenderImpl.onInit");
         this.mImageCaptureExtenderImpl.onInit(str, map.get(str), this.mContext);
         this.mPreviewOutputSurface = outputSurfaceConfiguration.getPreviewOutputSurface();
         this.mCaptureOutputSurface = outputSurfaceConfiguration.getImageCaptureOutputSurface();
         this.mPostviewOutputSurface = outputSurfaceConfiguration.getPostviewOutputSurface();
         PreviewExtenderImpl.ProcessorType processorType = this.mPreviewExtenderImpl.getProcessorType();
-        Logger.m28d("BasicSessionProcessor", "preview processorType=" + processorType);
+        Logger.d("BasicSessionProcessor", "preview processorType=" + processorType);
         if (processorType == PreviewExtenderImpl.ProcessorType.PROCESSOR_TYPE_IMAGE_PROCESSOR) {
             this.mPreviewOutputConfig = ImageReaderOutputConfig.create(sLastOutputConfigId.getAndIncrement(), this.mPreviewOutputSurface.getSize(), 35, 2);
             this.mPreviewProcessor = new PreviewProcessor(this.mPreviewExtenderImpl.getProcessor(), this.mPreviewOutputSurface.getSurface(), this.mPreviewOutputSurface.getSize());
@@ -111,7 +111,7 @@ public class BasicExtenderSessionProcessor extends SessionProcessorBase {
             this.mPreviewOutputConfig = SurfaceOutputConfig.create(sLastOutputConfigId.getAndIncrement(), this.mPreviewOutputSurface.getSurface());
         }
         CaptureProcessorImpl captureProcessor = this.mImageCaptureExtenderImpl.getCaptureProcessor();
-        Logger.m28d("BasicSessionProcessor", "CaptureProcessor=" + captureProcessor);
+        Logger.d("BasicSessionProcessor", "CaptureProcessor=" + captureProcessor);
         if (captureProcessor != null) {
             this.mCaptureOutputConfig = ImageReaderOutputConfig.create(sLastOutputConfigId.getAndIncrement(), this.mCaptureOutputSurface.getSize(), 35, this.mImageCaptureExtenderImpl.getMaxCaptureStage());
             this.mStillCaptureProcessor = new StillCaptureProcessor(captureProcessor, this.mCaptureOutputSurface.getSurface(), this.mCaptureOutputSurface.getSize(), this.mPostviewOutputSurface, !this.mWillReceiveOnCaptureCompleted);
@@ -135,9 +135,9 @@ public class BasicExtenderSessionProcessor extends SessionProcessorBase {
             sessionTemplateId.addOutputConfig(this.mAnalysisOutputConfig);
         }
         CaptureStageImpl captureStageImplOnPresetSession = this.mPreviewExtenderImpl.onPresetSession();
-        Logger.m28d("BasicSessionProcessor", "preview onPresetSession:" + captureStageImplOnPresetSession);
+        Logger.d("BasicSessionProcessor", "preview onPresetSession:" + captureStageImplOnPresetSession);
         CaptureStageImpl captureStageImplOnPresetSession2 = this.mImageCaptureExtenderImpl.onPresetSession();
-        Logger.m28d("BasicSessionProcessor", "capture onPresetSession:" + captureStageImplOnPresetSession2);
+        Logger.d("BasicSessionProcessor", "capture onPresetSession:" + captureStageImplOnPresetSession2);
         if (captureStageImplOnPresetSession != null && captureStageImplOnPresetSession.getParameters() != null) {
             for (Pair pair : captureStageImplOnPresetSession.getParameters()) {
                 sessionTemplateId.addSessionParameter((CaptureRequest.Key) pair.first, pair.second);
@@ -161,9 +161,9 @@ public class BasicExtenderSessionProcessor extends SessionProcessorBase {
             this.mStillCaptureProcessor.close();
             this.mStillCaptureProcessor = null;
         }
-        Logger.m28d("BasicSessionProcessor", "preview onDeInit");
+        Logger.d("BasicSessionProcessor", "preview onDeInit");
         this.mPreviewExtenderImpl.onDeInit();
-        Logger.m28d("BasicSessionProcessor", "capture onDeInit");
+        Logger.d("BasicSessionProcessor", "capture onDeInit");
         this.mImageCaptureExtenderImpl.onDeInit();
     }
 
@@ -189,12 +189,12 @@ public class BasicExtenderSessionProcessor extends SessionProcessorBase {
         this.mRequestProcessor = requestProcessor;
         ArrayList arrayList = new ArrayList();
         CaptureStageImpl captureStageImplOnEnableSession = this.mPreviewExtenderImpl.onEnableSession();
-        Logger.m28d("BasicSessionProcessor", "preview onEnableSession: " + captureStageImplOnEnableSession);
+        Logger.d("BasicSessionProcessor", "preview onEnableSession: " + captureStageImplOnEnableSession);
         if (captureStageImplOnEnableSession != null) {
             arrayList.add(captureStageImplOnEnableSession);
         }
         CaptureStageImpl captureStageImplOnEnableSession2 = this.mImageCaptureExtenderImpl.onEnableSession();
-        Logger.m28d("BasicSessionProcessor", "capture onEnableSession:" + captureStageImplOnEnableSession2);
+        Logger.d("BasicSessionProcessor", "capture onEnableSession:" + captureStageImplOnEnableSession2);
         if (captureStageImplOnEnableSession2 != null) {
             arrayList.add(captureStageImplOnEnableSession2);
         }
@@ -260,12 +260,12 @@ public class BasicExtenderSessionProcessor extends SessionProcessorBase {
         }
         ArrayList arrayList = new ArrayList();
         CaptureStageImpl captureStageImplOnDisableSession = this.mPreviewExtenderImpl.onDisableSession();
-        Logger.m28d("BasicSessionProcessor", "preview onDisableSession: " + captureStageImplOnDisableSession);
+        Logger.d("BasicSessionProcessor", "preview onDisableSession: " + captureStageImplOnDisableSession);
         if (captureStageImplOnDisableSession != null) {
             arrayList.add(captureStageImplOnDisableSession);
         }
         CaptureStageImpl captureStageImplOnDisableSession2 = this.mImageCaptureExtenderImpl.onDisableSession();
-        Logger.m28d("BasicSessionProcessor", "capture onDisableSession:" + captureStageImplOnDisableSession2);
+        Logger.d("BasicSessionProcessor", "capture onDisableSession:" + captureStageImplOnDisableSession2);
         if (captureStageImplOnDisableSession2 != null) {
             arrayList.add(captureStageImplOnDisableSession2);
         }
@@ -313,7 +313,7 @@ public class BasicExtenderSessionProcessor extends SessionProcessorBase {
 
     void updateRepeating(final int i, final SessionProcessor.CaptureCallback captureCallback) {
         if (this.mRequestProcessor == null) {
-            Logger.m28d("BasicSessionProcessor", "mRequestProcessor is null, ignore repeating request");
+            Logger.d("BasicSessionProcessor", "mRequestProcessor is null, ignore repeating request");
             return;
         }
         RequestBuilder requestBuilder = new RequestBuilder();
@@ -345,7 +345,7 @@ public class BasicExtenderSessionProcessor extends SessionProcessorBase {
                 captureCallback.onCaptureSequenceCompleted(i);
             }
         };
-        Logger.m28d("BasicSessionProcessor", "requestProcessor setRepeating");
+        Logger.d("BasicSessionProcessor", "requestProcessor setRepeating");
         this.mRequestProcessor.setRepeating(requestBuilder.build(), callback);
     }
 
@@ -381,10 +381,10 @@ public class BasicExtenderSessionProcessor extends SessionProcessorBase {
 
     @Override // androidx.camera.core.impl.SessionProcessor
     public int startCapture(boolean z, @NonNull final TagBundle tagBundle, @NonNull final SessionProcessor.CaptureCallback captureCallback) {
-        Logger.m28d("BasicSessionProcessor", "startCapture postviewEnabled = " + z + " mWillReceiveOnCaptureCompleted = " + this.mWillReceiveOnCaptureCompleted);
+        Logger.d("BasicSessionProcessor", "startCapture postviewEnabled = " + z + " mWillReceiveOnCaptureCompleted = " + this.mWillReceiveOnCaptureCompleted);
         final int andIncrement = this.mNextCaptureSequenceId.getAndIncrement();
         if (this.mRequestProcessor == null || this.mIsCapturing) {
-            Logger.m28d("BasicSessionProcessor", "startCapture failed");
+            Logger.d("BasicSessionProcessor", "startCapture failed");
             captureCallback.onCaptureFailed(andIncrement);
             captureCallback.onCaptureSequenceAborted(andIncrement);
             return andIncrement;
@@ -406,7 +406,7 @@ public class BasicExtenderSessionProcessor extends SessionProcessorBase {
             }
             arrayList.add(requestBuilder.build());
         }
-        Logger.m28d("BasicSessionProcessor", "Wait for capture stage id: " + arrayList2);
+        Logger.d("BasicSessionProcessor", "Wait for capture stage id: " + arrayList2);
         RequestProcessor.Callback callback = new RequestProcessor.Callback() { // from class: androidx.camera.extensions.internal.sessionprocessor.BasicExtenderSessionProcessor.4
             boolean mIsCaptureFailed = false;
             boolean mIsCaptureStarted = false;
@@ -466,14 +466,14 @@ public class BasicExtenderSessionProcessor extends SessionProcessorBase {
                 BasicExtenderSessionProcessor.this.mIsCapturing = false;
             }
         };
-        Logger.m28d("BasicSessionProcessor", "startCapture");
+        Logger.d("BasicSessionProcessor", "startCapture");
         if (this.mStillCaptureProcessor != null) {
             setImageProcessor(this.mCaptureOutputConfig.getId(), new ImageProcessor() { // from class: androidx.camera.extensions.internal.sessionprocessor.BasicExtenderSessionProcessor.5
                 boolean mIsFirstFrame = true;
 
                 @Override // androidx.camera.extensions.internal.sessionprocessor.ImageProcessor
                 public void onNextImageAvailable(int i, long j, ImageReference imageReference, String str) {
-                    Logger.m28d("BasicSessionProcessor", "onNextImageAvailable  outputStreamId=" + i);
+                    Logger.d("BasicSessionProcessor", "onNextImageAvailable  outputStreamId=" + i);
                     if (BasicExtenderSessionProcessor.this.mStillCaptureProcessor != null) {
                         BasicExtenderSessionProcessor.this.mStillCaptureProcessor.notifyImage(imageReference);
                     } else {
@@ -491,7 +491,7 @@ public class BasicExtenderSessionProcessor extends SessionProcessorBase {
                     if (!BasicExtenderSessionProcessor.this.mWillReceiveOnCaptureCompleted) {
                         long requestCompletedTimestamp = BasicExtenderSessionProcessor.this.getRequestCompletedTimestamp(andIncrement);
                         if (requestCompletedTimestamp == -1) {
-                            Logger.m30e("BasicSessionProcessor", "Cannot get timestamp for the capture result");
+                            Logger.e("BasicSessionProcessor", "Cannot get timestamp for the capture result");
                             captureCallback.onCaptureFailed(andIncrement);
                             captureCallback.onCaptureSequenceAborted(andIncrement);
                             BasicExtenderSessionProcessor.this.mIsCapturing = false;
@@ -534,7 +534,7 @@ public class BasicExtenderSessionProcessor extends SessionProcessorBase {
 
     @Override // androidx.camera.core.impl.SessionProcessor
     public int startTrigger(@NonNull Config config, @NonNull final TagBundle tagBundle, @NonNull final SessionProcessor.CaptureCallback captureCallback) {
-        Logger.m28d("BasicSessionProcessor", "startTrigger");
+        Logger.d("BasicSessionProcessor", "startTrigger");
         final int andIncrement = this.mNextCaptureSequenceId.getAndIncrement();
         RequestBuilder requestBuilder = new RequestBuilder();
         requestBuilder.addTargetOutputConfigIds(this.mPreviewOutputConfig.getId());

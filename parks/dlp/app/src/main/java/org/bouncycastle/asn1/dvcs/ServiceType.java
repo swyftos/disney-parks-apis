@@ -1,13 +1,12 @@
 package org.bouncycastle.asn1.dvcs;
 
-import ch.qos.logback.classic.spi.CallerData;
 import java.math.BigInteger;
 import org.bouncycastle.asn1.ASN1Enumerated;
 import org.bouncycastle.asn1.ASN1Object;
 import org.bouncycastle.asn1.ASN1Primitive;
 import org.bouncycastle.asn1.ASN1TaggedObject;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ServiceType extends ASN1Object {
     private ASN1Enumerated value;
     public static final ServiceType CPD = new ServiceType(1);
@@ -59,7 +58,7 @@ public class ServiceType extends ASN1Object {
         } else if (iIntValueExact == VPKC.value.intValueExact()) {
             str = "(VPKC)";
         } else {
-            str = iIntValueExact == CCPD.value.intValueExact() ? "(CCPD)" : CallerData.f188NA;
+            str = iIntValueExact == CCPD.value.intValueExact() ? "(CCPD)" : "?";
         }
         sb.append(str);
         return sb.toString();

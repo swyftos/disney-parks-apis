@@ -8,12 +8,11 @@ import android.util.SparseIntArray;
 import androidx.constraintlayout.motion.utils.ViewSpline;
 import androidx.constraintlayout.widget.ConstraintAttribute;
 import androidx.constraintlayout.widget.R;
-import com.google.common.base.Ascii;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class KeyAttributes extends Key {
     public static final int KEY_TYPE = 1;
     private String mTransitionEasing;
@@ -53,7 +52,7 @@ public class KeyAttributes extends Key {
             hashSet.add("elevation");
         }
         if (!Float.isNaN(this.mRotation)) {
-            hashSet.add("rotation");
+            hashSet.add(Key.ROTATION);
         }
         if (!Float.isNaN(this.mRotationX)) {
             hashSet.add("rotationX");
@@ -108,7 +107,7 @@ public class KeyAttributes extends Key {
             map.put("elevation", Integer.valueOf(this.mCurveFit));
         }
         if (!Float.isNaN(this.mRotation)) {
-            map.put("rotation", Integer.valueOf(this.mCurveFit));
+            map.put(Key.ROTATION, Integer.valueOf(this.mCurveFit));
         }
         if (!Float.isNaN(this.mRotationX)) {
             map.put("rotationX", Integer.valueOf(this.mCurveFit));
@@ -151,7 +150,6 @@ public class KeyAttributes extends Key {
         }
     }
 
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
     @Override // androidx.constraintlayout.motion.widget.Key
     public void addValues(HashMap<String, ViewSpline> map) {
         for (String str : map.keySet()) {
@@ -163,148 +161,117 @@ public class KeyAttributes extends Key {
                         ((ViewSpline.CustomSet) viewSpline).setPoint(this.mFramePosition, constraintAttribute);
                     }
                 } else {
-                    byte b = -1;
-                    switch (str.hashCode()) {
-                        case -1249320806:
-                            if (str.equals("rotationX")) {
-                                b = 0;
-                            }
-                            break;
-                        case -1249320805:
-                            if (str.equals("rotationY")) {
-                                b = 1;
-                            }
-                            break;
-                        case -1225497657:
-                            if (str.equals("translationX")) {
-                                b = 2;
-                            }
-                            break;
-                        case -1225497656:
-                            if (str.equals("translationY")) {
-                                b = 3;
-                            }
-                            break;
-                        case -1225497655:
-                            if (str.equals("translationZ")) {
-                                b = 4;
-                            }
-                            break;
-                        case -1001078227:
-                            if (str.equals("progress")) {
-                                b = 5;
-                            }
-                            break;
-                        case -908189618:
-                            if (str.equals("scaleX")) {
-                                b = 6;
-                            }
-                            break;
-                        case -908189617:
-                            if (str.equals("scaleY")) {
-                                b = 7;
-                            }
-                            break;
-                        case -760884510:
-                            if (str.equals(Key.PIVOT_X)) {
-                                b = 8;
-                            }
-                            break;
-                        case -760884509:
-                            if (str.equals(Key.PIVOT_Y)) {
-                                b = 9;
-                            }
-                            break;
-                        case -40300674:
-                            if (str.equals("rotation")) {
-                                b = 10;
-                            }
-                            break;
-                        case -4379043:
-                            if (str.equals("elevation")) {
-                                b = Ascii.f3535VT;
-                            }
-                            break;
-                        case 37232917:
-                            if (str.equals("transitionPathRotate")) {
-                                b = Ascii.f3524FF;
-                            }
-                            break;
-                        case 92909918:
-                            if (str.equals("alpha")) {
-                                b = Ascii.f3522CR;
-                            }
-                            break;
-                    }
-                    switch (b) {
-                        case 0:
-                            if (!Float.isNaN(this.mRotationX)) {
+                    switch (str) {
+                        case "rotationX":
+                            if (Float.isNaN(this.mRotationX)) {
+                                break;
+                            } else {
                                 viewSpline.setPoint(this.mFramePosition, this.mRotationX);
+                                break;
                             }
                             break;
-                        case 1:
-                            if (!Float.isNaN(this.mRotationY)) {
+                        case "rotationY":
+                            if (Float.isNaN(this.mRotationY)) {
+                                break;
+                            } else {
                                 viewSpline.setPoint(this.mFramePosition, this.mRotationY);
+                                break;
                             }
                             break;
-                        case 2:
-                            if (!Float.isNaN(this.mTranslationX)) {
+                        case "translationX":
+                            if (Float.isNaN(this.mTranslationX)) {
+                                break;
+                            } else {
                                 viewSpline.setPoint(this.mFramePosition, this.mTranslationX);
+                                break;
                             }
                             break;
-                        case 3:
-                            if (!Float.isNaN(this.mTranslationY)) {
+                        case "translationY":
+                            if (Float.isNaN(this.mTranslationY)) {
+                                break;
+                            } else {
                                 viewSpline.setPoint(this.mFramePosition, this.mTranslationY);
+                                break;
                             }
                             break;
-                        case 4:
-                            if (!Float.isNaN(this.mTranslationZ)) {
+                        case "translationZ":
+                            if (Float.isNaN(this.mTranslationZ)) {
+                                break;
+                            } else {
                                 viewSpline.setPoint(this.mFramePosition, this.mTranslationZ);
+                                break;
                             }
                             break;
-                        case 5:
-                            if (!Float.isNaN(this.mProgress)) {
+                        case "progress":
+                            if (Float.isNaN(this.mProgress)) {
+                                break;
+                            } else {
                                 viewSpline.setPoint(this.mFramePosition, this.mProgress);
+                                break;
                             }
                             break;
-                        case 6:
-                            if (!Float.isNaN(this.mScaleX)) {
+                        case "scaleX":
+                            if (Float.isNaN(this.mScaleX)) {
+                                break;
+                            } else {
                                 viewSpline.setPoint(this.mFramePosition, this.mScaleX);
+                                break;
                             }
                             break;
-                        case 7:
-                            if (!Float.isNaN(this.mScaleY)) {
+                        case "scaleY":
+                            if (Float.isNaN(this.mScaleY)) {
+                                break;
+                            } else {
                                 viewSpline.setPoint(this.mFramePosition, this.mScaleY);
+                                break;
                             }
                             break;
-                        case 8:
-                            if (!Float.isNaN(this.mRotationX)) {
+                        case "transformPivotX":
+                            if (Float.isNaN(this.mRotationX)) {
+                                break;
+                            } else {
                                 viewSpline.setPoint(this.mFramePosition, this.mPivotX);
+                                break;
                             }
                             break;
-                        case 9:
-                            if (!Float.isNaN(this.mRotationY)) {
+                        case "transformPivotY":
+                            if (Float.isNaN(this.mRotationY)) {
+                                break;
+                            } else {
                                 viewSpline.setPoint(this.mFramePosition, this.mPivotY);
+                                break;
                             }
                             break;
-                        case 10:
-                            if (!Float.isNaN(this.mRotation)) {
+                        case "rotation":
+                            if (Float.isNaN(this.mRotation)) {
+                                break;
+                            } else {
                                 viewSpline.setPoint(this.mFramePosition, this.mRotation);
+                                break;
                             }
                             break;
-                        case 11:
-                            if (!Float.isNaN(this.mElevation)) {
+                        case "elevation":
+                            if (Float.isNaN(this.mElevation)) {
+                                break;
+                            } else {
                                 viewSpline.setPoint(this.mFramePosition, this.mElevation);
+                                break;
                             }
                             break;
-                        case 12:
-                            if (!Float.isNaN(this.mTransitionPathRotate)) {
+                        case "transitionPathRotate":
+                            if (Float.isNaN(this.mTransitionPathRotate)) {
+                                break;
+                            } else {
                                 viewSpline.setPoint(this.mFramePosition, this.mTransitionPathRotate);
+                                break;
                             }
                             break;
-                        case 13:
-                            if (!Float.isNaN(this.mAlpha)) {
+                        case "alpha":
+                            if (Float.isNaN(this.mAlpha)) {
+                                break;
+                            } else {
                                 viewSpline.setPoint(this.mFramePosition, this.mAlpha);
+                                break;
                             }
                             break;
                     }
@@ -313,148 +280,59 @@ public class KeyAttributes extends Key {
         }
     }
 
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
     @Override // androidx.constraintlayout.motion.widget.Key
     public void setValue(String str, Object obj) {
         str.hashCode();
-        byte b = -1;
-        switch (str.hashCode()) {
-            case -1913008125:
-                if (str.equals(Key.MOTIONPROGRESS)) {
-                    b = 0;
-                }
-                break;
-            case -1812823328:
-                if (str.equals("transitionEasing")) {
-                    b = 1;
-                }
-                break;
-            case -1249320806:
-                if (str.equals("rotationX")) {
-                    b = 2;
-                }
-                break;
-            case -1249320805:
-                if (str.equals("rotationY")) {
-                    b = 3;
-                }
-                break;
-            case -1225497657:
-                if (str.equals("translationX")) {
-                    b = 4;
-                }
-                break;
-            case -1225497656:
-                if (str.equals("translationY")) {
-                    b = 5;
-                }
-                break;
-            case -1225497655:
-                if (str.equals("translationZ")) {
-                    b = 6;
-                }
-                break;
-            case -908189618:
-                if (str.equals("scaleX")) {
-                    b = 7;
-                }
-                break;
-            case -908189617:
-                if (str.equals("scaleY")) {
-                    b = 8;
-                }
-                break;
-            case -760884510:
-                if (str.equals(Key.PIVOT_X)) {
-                    b = 9;
-                }
-                break;
-            case -760884509:
-                if (str.equals(Key.PIVOT_Y)) {
-                    b = 10;
-                }
-                break;
-            case -40300674:
-                if (str.equals("rotation")) {
-                    b = Ascii.f3535VT;
-                }
-                break;
-            case -4379043:
-                if (str.equals("elevation")) {
-                    b = Ascii.f3524FF;
-                }
-                break;
-            case 37232917:
-                if (str.equals("transitionPathRotate")) {
-                    b = Ascii.f3522CR;
-                }
-                break;
-            case 92909918:
-                if (str.equals("alpha")) {
-                    b = Ascii.f3532SO;
-                }
-                break;
-            case 579057826:
-                if (str.equals("curveFit")) {
-                    b = Ascii.f3531SI;
-                }
-                break;
-            case 1941332754:
-                if (str.equals("visibility")) {
-                    b = Ascii.DLE;
-                }
-                break;
-        }
-        switch (b) {
-            case 0:
+        switch (str) {
+            case "motionProgress":
                 this.mProgress = toFloat(obj);
                 break;
-            case 1:
+            case "transitionEasing":
                 this.mTransitionEasing = obj.toString();
                 break;
-            case 2:
+            case "rotationX":
                 this.mRotationX = toFloat(obj);
                 break;
-            case 3:
+            case "rotationY":
                 this.mRotationY = toFloat(obj);
                 break;
-            case 4:
+            case "translationX":
                 this.mTranslationX = toFloat(obj);
                 break;
-            case 5:
+            case "translationY":
                 this.mTranslationY = toFloat(obj);
                 break;
-            case 6:
+            case "translationZ":
                 this.mTranslationZ = toFloat(obj);
                 break;
-            case 7:
+            case "scaleX":
                 this.mScaleX = toFloat(obj);
                 break;
-            case 8:
+            case "scaleY":
                 this.mScaleY = toFloat(obj);
                 break;
-            case 9:
+            case "transformPivotX":
                 this.mPivotX = toFloat(obj);
                 break;
-            case 10:
+            case "transformPivotY":
                 this.mPivotY = toFloat(obj);
                 break;
-            case 11:
+            case "rotation":
                 this.mRotation = toFloat(obj);
                 break;
-            case 12:
+            case "elevation":
                 this.mElevation = toFloat(obj);
                 break;
-            case 13:
+            case "transitionPathRotate":
                 this.mTransitionPathRotate = toFloat(obj);
                 break;
-            case 14:
+            case "alpha":
                 this.mAlpha = toFloat(obj);
                 break;
-            case 15:
+            case "curveFit":
                 this.mCurveFit = toInt(obj);
                 break;
-            case 16:
+            case "visibility":
                 this.mVisibility = toBoolean(obj);
                 break;
         }
@@ -590,7 +468,7 @@ public class KeyAttributes extends Key {
 
     @Override // androidx.constraintlayout.motion.widget.Key
     /* JADX INFO: renamed from: clone */
-    public Key mo2366clone() {
+    public Key mo219clone() {
         return new KeyAttributes().copy(this);
     }
 }

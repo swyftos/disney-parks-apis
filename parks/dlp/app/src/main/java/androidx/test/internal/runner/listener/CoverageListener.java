@@ -9,7 +9,7 @@ import androidx.test.internal.runner.storage.RunnerIO;
 import java.io.PrintStream;
 import org.junit.runner.Result;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class CoverageListener extends InstrumentationRunListener {
     private final String coverageFilePath;
     private InstrumentationCoverageReporter coverageReporter;

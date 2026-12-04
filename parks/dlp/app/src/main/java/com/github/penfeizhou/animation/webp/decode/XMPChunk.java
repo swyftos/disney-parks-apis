@@ -1,8 +1,6 @@
 package com.github.penfeizhou.animation.webp.decode;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class XMPChunk extends BaseChunk {
-
-    /* JADX INFO: renamed from: ID */
-    static final int f3447ID = BaseChunk.fourCCToInt("XMP ");
+    static final int ID = BaseChunk.fourCCToInt("XMP ");
 }

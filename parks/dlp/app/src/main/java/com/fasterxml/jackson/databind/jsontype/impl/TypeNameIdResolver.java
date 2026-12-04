@@ -11,7 +11,7 @@ import java.util.Map;
 import java.util.TreeMap;
 import java.util.TreeSet;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class TypeNameIdResolver extends TypeIdResolverBase {
     protected final MapperConfig<?> _config;
     protected final Map<String, JavaType> _idToType;
@@ -51,8 +51,8 @@ public class TypeNameIdResolver extends TypeIdResolverBase {
     }
 
     @Override // com.fasterxml.jackson.databind.jsontype.TypeIdResolver
-    public JsonTypeInfo.EnumC3333Id getMechanism() {
-        return JsonTypeInfo.EnumC3333Id.NAME;
+    public JsonTypeInfo.Id getMechanism() {
+        return JsonTypeInfo.Id.NAME;
     }
 
     @Override // com.fasterxml.jackson.databind.jsontype.TypeIdResolver

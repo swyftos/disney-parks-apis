@@ -1,9 +1,10 @@
 package com.amazonaws;
 
+import com.allegion.analytics.tracker.AlAppCenterEventTracker;
 import java.util.EnumMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class RequestClientOptions {
     public static final int DEFAULT_STREAM_BUFFER_SIZE = 131073;
     private final Map markers = new EnumMap(Marker.class);
@@ -44,6 +45,6 @@ public final class RequestClientOptions {
         if (str.contains(str2)) {
             return str;
         }
-        return str + " " + str2;
+        return str + AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER + str2;
     }
 }

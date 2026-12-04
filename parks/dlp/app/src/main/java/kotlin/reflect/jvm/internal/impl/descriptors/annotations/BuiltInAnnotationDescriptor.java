@@ -16,7 +16,7 @@ import kotlin.reflect.jvm.internal.impl.types.KotlinType;
 import kotlin.reflect.jvm.internal.impl.types.SimpleType;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class BuiltInAnnotationDescriptor implements AnnotationDescriptor {
     private final Map allValueArguments;
     private final KotlinBuiltIns builtIns;
@@ -24,13 +24,13 @@ public final class BuiltInAnnotationDescriptor implements AnnotationDescriptor {
     private final FqName fqName;
     private final Lazy type$delegate;
 
-    public BuiltInAnnotationDescriptor(@NotNull KotlinBuiltIns builtIns, @NotNull FqName fqName, @NotNull Map<Name, ? extends ConstantValue<?>> allValueArguments, boolean z) {
-        Intrinsics.checkNotNullParameter(builtIns, "builtIns");
+    public BuiltInAnnotationDescriptor(@NotNull KotlinBuiltIns kotlinBuiltIns, @NotNull FqName fqName, @NotNull Map<Name, ? extends ConstantValue<?>> map, boolean z) {
+        Intrinsics.checkNotNullParameter(kotlinBuiltIns, "builtIns");
         Intrinsics.checkNotNullParameter(fqName, "fqName");
-        Intrinsics.checkNotNullParameter(allValueArguments, "allValueArguments");
-        this.builtIns = builtIns;
+        Intrinsics.checkNotNullParameter(map, "allValueArguments");
+        this.builtIns = kotlinBuiltIns;
         this.fqName = fqName;
-        this.allValueArguments = allValueArguments;
+        this.allValueArguments = map;
         this.forcePropagationDeprecationToOverrides = z;
         this.type$delegate = LazyKt.lazy(LazyThreadSafetyMode.PUBLICATION, new Function0(this) { // from class: kotlin.reflect.jvm.internal.impl.descriptors.annotations.BuiltInAnnotationDescriptor$$Lambda$0
             private final BuiltInAnnotationDescriptor arg$0;
@@ -39,7 +39,6 @@ public final class BuiltInAnnotationDescriptor implements AnnotationDescriptor {
                 this.arg$0 = this;
             }
 
-            @Override // kotlin.jvm.functions.Function0
             public Object invoke() {
                 return BuiltInAnnotationDescriptor.type_delegate$lambda$0(this.arg$0);
             }
@@ -78,8 +77,8 @@ public final class BuiltInAnnotationDescriptor implements AnnotationDescriptor {
     @Override // kotlin.reflect.jvm.internal.impl.descriptors.annotations.AnnotationDescriptor
     @NotNull
     public SourceElement getSource() {
-        SourceElement NO_SOURCE = SourceElement.NO_SOURCE;
-        Intrinsics.checkNotNullExpressionValue(NO_SOURCE, "NO_SOURCE");
-        return NO_SOURCE;
+        SourceElement sourceElement = SourceElement.NO_SOURCE;
+        Intrinsics.checkNotNullExpressionValue(sourceElement, "NO_SOURCE");
+        return sourceElement;
     }
 }

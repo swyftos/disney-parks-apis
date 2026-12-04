@@ -3,13 +3,13 @@ package io.cucumber.junit;
 import android.content.Context;
 import android.content.res.AssetManager;
 import cucumber.runtime.CucumberException;
-import cucumber.runtime.p101io.ResourceLoader;
+import cucumber.runtime.io.ResourceLoader;
 import java.io.IOException;
 import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class AndroidResourceLoader implements ResourceLoader {
     private final Context context;
 
@@ -17,7 +17,7 @@ final class AndroidResourceLoader implements ResourceLoader {
         this.context = context;
     }
 
-    @Override // cucumber.runtime.p101io.ResourceLoader
+    @Override // cucumber.runtime.io.ResourceLoader
     public Iterable resources(URI uri, String str) {
         try {
             ArrayList arrayList = new ArrayList();

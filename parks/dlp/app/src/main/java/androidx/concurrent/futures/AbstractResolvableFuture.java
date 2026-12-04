@@ -16,7 +16,7 @@ import java.util.concurrent.locks.LockSupport;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP_PREFIX})
 public abstract class AbstractResolvableFuture<V> implements ListenableFuture<V> {
     static final AtomicHelper ATOMIC_HELPER;
@@ -169,7 +169,6 @@ public abstract class AbstractResolvableFuture<V> implements ListenableFuture<V>
     protected AbstractResolvableFuture() {
     }
 
-    @Override // java.util.concurrent.Future
     public final V get(long j, TimeUnit timeUnit) throws ExecutionException, InterruptedException, TimeoutException {
         long nanos = timeUnit.toNanos(j);
         if (Thread.interrupted()) {
@@ -248,7 +247,6 @@ public abstract class AbstractResolvableFuture<V> implements ListenableFuture<V>
         throw new TimeoutException(str + " for " + string);
     }
 
-    @Override // java.util.concurrent.Future
     public final V get() throws ExecutionException, InterruptedException {
         Object obj;
         if (Thread.interrupted()) {
@@ -293,18 +291,15 @@ public abstract class AbstractResolvableFuture<V> implements ListenableFuture<V>
         return obj;
     }
 
-    @Override // java.util.concurrent.Future
     public final boolean isDone() {
         Object obj = this.value;
         return (!(obj instanceof SetFuture)) & (obj != null);
     }
 
-    @Override // java.util.concurrent.Future
     public final boolean isCancelled() {
         return this.value instanceof Cancellation;
     }
 
-    @Override // java.util.concurrent.Future
     public final boolean cancel(boolean z) {
         Cancellation cancellation;
         Object obj = this.value;
@@ -354,7 +349,6 @@ public abstract class AbstractResolvableFuture<V> implements ListenableFuture<V>
         return (obj instanceof Cancellation) && ((Cancellation) obj).wasInterrupted;
     }
 
-    @Override // com.google.common.util.concurrent.ListenableFuture
     public final void addListener(Runnable runnable, Executor executor) {
         checkNotNull(runnable);
         checkNotNull(executor);
@@ -585,6 +579,7 @@ public abstract class AbstractResolvableFuture<V> implements ListenableFuture<V>
         return "remaining delay=[" + ((ScheduledFuture) this).getDelay(TimeUnit.MILLISECONDS) + " ms]";
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void addDoneString(StringBuilder sb) {
         try {
             Object uninterruptibly = getUninterruptibly(this);
@@ -662,17 +657,17 @@ public abstract class AbstractResolvableFuture<V> implements ListenableFuture<V>
 
         @Override // androidx.concurrent.futures.AbstractResolvableFuture.AtomicHelper
         boolean casWaiters(AbstractResolvableFuture abstractResolvableFuture, Waiter waiter, Waiter waiter2) {
-            return AbstractC0365xc40028dd.m91m(this.waitersUpdater, abstractResolvableFuture, waiter, waiter2);
+            return AbstractResolvableFuture$SafeAtomicHelper$$ExternalSyntheticBackportWithForwarding0.m(this.waitersUpdater, abstractResolvableFuture, waiter, waiter2);
         }
 
         @Override // androidx.concurrent.futures.AbstractResolvableFuture.AtomicHelper
         boolean casListeners(AbstractResolvableFuture abstractResolvableFuture, Listener listener, Listener listener2) {
-            return AbstractC0365xc40028dd.m91m(this.listenersUpdater, abstractResolvableFuture, listener, listener2);
+            return AbstractResolvableFuture$SafeAtomicHelper$$ExternalSyntheticBackportWithForwarding0.m(this.listenersUpdater, abstractResolvableFuture, listener, listener2);
         }
 
         @Override // androidx.concurrent.futures.AbstractResolvableFuture.AtomicHelper
         boolean casValue(AbstractResolvableFuture abstractResolvableFuture, Object obj, Object obj2) {
-            return AbstractC0365xc40028dd.m91m(this.valueUpdater, abstractResolvableFuture, obj, obj2);
+            return AbstractResolvableFuture$SafeAtomicHelper$$ExternalSyntheticBackportWithForwarding0.m(this.valueUpdater, abstractResolvableFuture, obj, obj2);
         }
     }
 

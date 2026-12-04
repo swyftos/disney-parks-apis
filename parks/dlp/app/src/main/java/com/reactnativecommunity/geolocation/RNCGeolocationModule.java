@@ -6,7 +6,7 @@ import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.bridge.ReactMethod;
 import com.facebook.react.bridge.ReadableMap;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class RNCGeolocationModule extends NativeRNCGeolocationSpec {
     public static final String NAME = "RNCGeolocation";
     GeolocationModule mImpl;
@@ -24,7 +24,7 @@ public class RNCGeolocationModule extends NativeRNCGeolocationSpec {
         this.mImpl = new GeolocationModule(reactApplicationContext);
     }
 
-    @Override // com.reactnativecommunity.geolocation.NativeRNCGeolocationSpec, com.facebook.react.bridge.NativeModule
+    @Override // com.reactnativecommunity.geolocation.NativeRNCGeolocationSpec
     @NonNull
     public String getName() {
         return "RNCGeolocation";

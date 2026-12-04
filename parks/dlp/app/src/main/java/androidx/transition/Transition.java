@@ -26,7 +26,6 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
 import androidx.collection.ArrayMap;
 import androidx.collection.LongSparseArray;
-import androidx.constraintlayout.core.motion.utils.TypedValues;
 import androidx.core.content.res.TypedArrayUtils;
 import androidx.core.util.Consumer;
 import androidx.core.view.ViewCompat;
@@ -34,8 +33,6 @@ import androidx.dynamicanimation.animation.DynamicAnimation;
 import androidx.dynamicanimation.animation.FloatValueHolder;
 import androidx.dynamicanimation.animation.SpringAnimation;
 import androidx.dynamicanimation.animation.SpringForce;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import gherkin.GherkinLanguageConstants;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.ArrayList;
@@ -44,7 +41,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.StringTokenizer;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class Transition implements Cloneable {
     public static final int MATCH_ID = 3;
     public static final int MATCH_INSTANCE = 1;
@@ -139,7 +136,7 @@ public abstract class Transition implements Cloneable {
     public Transition(@NonNull Context context, @NonNull AttributeSet attributeSet) {
         TypedArray typedArrayObtainStyledAttributes = context.obtainStyledAttributes(attributeSet, Styleable.TRANSITION);
         XmlResourceParser xmlResourceParser = (XmlResourceParser) attributeSet;
-        long namedInt = TypedArrayUtils.getNamedInt(typedArrayObtainStyledAttributes, xmlResourceParser, TypedValues.TransitionType.S_DURATION, 1, -1);
+        long namedInt = TypedArrayUtils.getNamedInt(typedArrayObtainStyledAttributes, xmlResourceParser, "duration", 1, -1);
         if (namedInt >= 0) {
             setDuration(namedInt);
         }
@@ -255,10 +252,9 @@ public abstract class Transition implements Cloneable {
         return false;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private void matchInstances(ArrayMap arrayMap, ArrayMap arrayMap2) {
         TransitionValues transitionValues;
-        for (int size = arrayMap.getSize() - 1; size >= 0; size--) {
+        for (int size = arrayMap.size() - 1; size >= 0; size--) {
             View view = (View) arrayMap.keyAt(size);
             if (view != null && isValidTarget(view) && (transitionValues = (TransitionValues) arrayMap2.remove(view)) != null && isValidTarget(transitionValues.view)) {
                 this.mStartValuesList.add((TransitionValues) arrayMap.removeAt(size));
@@ -303,10 +299,9 @@ public abstract class Transition implements Cloneable {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private void matchNames(ArrayMap arrayMap, ArrayMap arrayMap2, ArrayMap arrayMap3, ArrayMap arrayMap4) {
         View view;
-        int size = arrayMap3.getSize();
+        int size = arrayMap3.size();
         for (int i = 0; i < size; i++) {
             View view2 = (View) arrayMap3.valueAt(i);
             if (view2 != null && isValidTarget(view2) && (view = (View) arrayMap4.get(arrayMap3.keyAt(i))) != null && isValidTarget(view)) {
@@ -322,16 +317,15 @@ public abstract class Transition implements Cloneable {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     private void addUnmatched(ArrayMap arrayMap, ArrayMap arrayMap2) {
-        for (int i = 0; i < arrayMap.getSize(); i++) {
+        for (int i = 0; i < arrayMap.size(); i++) {
             TransitionValues transitionValues = (TransitionValues) arrayMap.valueAt(i);
             if (isValidTarget(transitionValues.view)) {
                 this.mStartValuesList.add(transitionValues);
                 this.mEndValuesList.add(null);
             }
         }
-        for (int i2 = 0; i2 < arrayMap2.getSize(); i2++) {
+        for (int i2 = 0; i2 < arrayMap2.size(); i2++) {
             TransitionValues transitionValues2 = (TransitionValues) arrayMap2.valueAt(i2);
             if (isValidTarget(transitionValues2.view)) {
                 this.mEndValuesList.add(transitionValues2);
@@ -409,7 +403,7 @@ public abstract class Transition implements Cloneable {
                             }
                         }
                         i2 = i3;
-                        int size2 = runningAnimators.getSize();
+                        int size2 = runningAnimators.size();
                         for (int i6 = 0; i6 < size2; i6++) {
                             AnimationInfo animationInfo = (AnimationInfo) runningAnimators.get((Animator) runningAnimators.keyAt(i6));
                             if (animationInfo.mValues != null && animationInfo.mView == view && animationInfo.mName.equals(getName()) && animationInfo.mValues.equals(transitionValues)) {
@@ -736,7 +730,6 @@ public abstract class Transition implements Cloneable {
         return this.mTargetTypes;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     void captureValues(ViewGroup viewGroup, boolean z) {
         ArrayList arrayList;
         ArrayList arrayList2;
@@ -783,7 +776,7 @@ public abstract class Transition implements Cloneable {
         if (z || (arrayMap = this.mNameOverrides) == null) {
             return;
         }
-        int size = arrayMap.getSize();
+        int size = arrayMap.size();
         ArrayList arrayList3 = new ArrayList(size);
         for (int i3 = 0; i3 < size; i3++) {
             arrayList3.add((View) this.mStartValues.mNameValues.remove((String) this.mNameOverrides.keyAt(i3)));
@@ -809,7 +802,7 @@ public abstract class Transition implements Cloneable {
         String transitionName = ViewCompat.getTransitionName(view);
         if (transitionName != null) {
             if (transitionValuesMaps.mNameValues.containsKey(transitionName)) {
-                transitionValuesMaps.mNameValues.put(transitionName, null);
+                transitionValuesMaps.mNameValues.put(transitionName, (Object) null);
             } else {
                 transitionValuesMaps.mNameValues.put(transitionName, view);
             }
@@ -822,7 +815,7 @@ public abstract class Transition implements Cloneable {
                     View view2 = (View) transitionValuesMaps.mItemIdValues.get(itemIdAtPosition);
                     if (view2 != null) {
                         view2.setHasTransientState(false);
-                        transitionValuesMaps.mItemIdValues.put(itemIdAtPosition, null);
+                        transitionValuesMaps.mItemIdValues.put(itemIdAtPosition, (Object) null);
                         return;
                     }
                     return;
@@ -990,7 +983,7 @@ public abstract class Transition implements Cloneable {
         this.mEndValuesList = new ArrayList();
         matchStartAndEnd(this.mStartValues, this.mEndValues);
         ArrayMap runningAnimators = getRunningAnimators();
-        int size = runningAnimators.getSize();
+        int size = runningAnimators.size();
         WindowId windowId = viewGroup.getWindowId();
         for (int i = size - 1; i >= 0; i--) {
             Animator animator = (Animator) runningAnimators.keyAt(i);
@@ -1122,10 +1115,9 @@ public abstract class Transition implements Cloneable {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     void forceToEnd(ViewGroup viewGroup) {
         ArrayMap runningAnimators = getRunningAnimators();
-        int size = runningAnimators.getSize();
+        int size = runningAnimators.size();
         if (viewGroup == null || size == 0) {
             return;
         }
@@ -1244,7 +1236,7 @@ public abstract class Transition implements Cloneable {
     @Override // 
     @NonNull
     /* JADX INFO: renamed from: clone, reason: merged with bridge method [inline-methods] */
-    public Transition mo2723clone() {
+    public Transition mo63clone() {
         try {
             Transition transition = (Transition) super.clone();
             transition.mAnimators = new ArrayList();
@@ -1329,7 +1321,7 @@ public abstract class Transition implements Cloneable {
     String toString(String str) {
         StringBuilder sb = new StringBuilder(str);
         sb.append(getClass().getSimpleName());
-        sb.append(GherkinLanguageConstants.TAG_PREFIX);
+        sb.append("@");
         sb.append(Integer.toHexString(hashCode()));
         sb.append(": ");
         if (this.mDuration != -1) {
@@ -1593,7 +1585,6 @@ public abstract class Transition implements Cloneable {
             this.mIsCanceled = true;
         }
 
-        @Override // androidx.dynamicanimation.animation.DynamicAnimation.OnAnimationUpdateListener
         public void onAnimationUpdate(DynamicAnimation dynamicAnimation, float f, float f2) {
             long jMax = Math.max(-1L, Math.min(getDurationMillis() + 1, Math.round(f)));
             Transition.this.setCurrentPlayTimeMillis(jMax, this.mCurrentPlayTime);
@@ -1618,7 +1609,6 @@ public abstract class Transition implements Cloneable {
             this.mSpringAnimation.setMinValue(-1.0f);
             this.mSpringAnimation.setMinimumVisibleChange(4.0f);
             this.mSpringAnimation.addEndListener(new DynamicAnimation.OnAnimationEndListener() { // from class: androidx.transition.Transition$SeekController$$ExternalSyntheticLambda0
-                @Override // androidx.dynamicanimation.animation.DynamicAnimation.OnAnimationEndListener
                 public final void onAnimationEnd(DynamicAnimation dynamicAnimation, boolean z, float f, float f2) {
                     this.f$0.lambda$ensureAnimation$0(dynamicAnimation, z, f, f2);
                 }
@@ -1662,7 +1652,7 @@ public abstract class Transition implements Cloneable {
         public void animateToStart(Runnable runnable) {
             this.mResetToStartState = runnable;
             ensureAnimation();
-            this.mSpringAnimation.animateToFinalPosition(BitmapDescriptorFactory.HUE_RED);
+            this.mSpringAnimation.animateToFinalPosition(0.0f);
         }
 
         @Override // androidx.transition.TransitionSeekController

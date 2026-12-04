@@ -2,7 +2,7 @@ package com.google.android.datatransport.runtime.backends;
 
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class AutoValue_BackendRequest extends BackendRequest {
     private final Iterable events;
     private final byte[] extras;

@@ -10,7 +10,7 @@ import androidx.annotation.RequiresApi;
 import androidx.annotation.RestrictTo;
 import androidx.core.util.Preconditions;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @RequiresApi(api = 30)
 public final class TextViewStyle extends ViewStyle {
     @RestrictTo({RestrictTo.Scope.LIBRARY})

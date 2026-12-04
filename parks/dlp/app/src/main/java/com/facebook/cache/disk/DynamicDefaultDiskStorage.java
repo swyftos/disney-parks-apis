@@ -13,7 +13,7 @@ import java.io.IOException;
 import java.util.Collection;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class DynamicDefaultDiskStorage implements DiskStorage {
     private static final Class TAG = DynamicDefaultDiskStorage.class;
@@ -88,7 +88,7 @@ public class DynamicDefaultDiskStorage implements DiskStorage {
         try {
             get().purgeUnexpectedResources();
         } catch (IOException e) {
-            FLog.m1288e((Class<?>) TAG, "purgeUnexpectedResources", e);
+            FLog.e((Class<?>) TAG, "purgeUnexpectedResources", e);
         }
     }
 
@@ -156,7 +156,7 @@ public class DynamicDefaultDiskStorage implements DiskStorage {
     void createRootDirectoryIfNecessary(File file) throws FileUtils.CreateDirectoryException {
         try {
             FileUtils.mkdirs(file);
-            FLog.m1272d((Class<?>) TAG, "Created cache directory %s", file.getAbsolutePath());
+            FLog.d((Class<?>) TAG, "Created cache directory %s", file.getAbsolutePath());
         } catch (FileUtils.CreateDirectoryException e) {
             this.mCacheErrorLogger.logError(CacheErrorLogger.CacheErrorCategory.WRITE_CREATE_DIR, TAG, "createRootDirectoryIfNecessary", e);
             throw e;

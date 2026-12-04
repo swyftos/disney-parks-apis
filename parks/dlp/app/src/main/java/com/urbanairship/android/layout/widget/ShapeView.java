@@ -12,7 +12,7 @@ import com.urbanairship.android.layout.property.Image;
 import com.urbanairship.android.layout.shape.Shape;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ShapeView extends ImageView implements Checkable, Clippable {
     private static final int[] CHECKED_STATE_SET = {R.attr.state_checked};
     private final ClippableViewDelegate clippableViewDelegate;

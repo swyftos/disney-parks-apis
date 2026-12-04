@@ -1,11 +1,11 @@
 package androidx.media3.extractor.mp3;
 
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.util.ParsableByteArray;
 import androidx.media3.common.util.Util;
 import androidx.media3.extractor.MpegAudioUtil;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class XingFrame {
     public final long dataSize;
     public final int encoderDelay;
@@ -57,7 +57,7 @@ final class XingFrame {
     public long computeDurationUs() {
         long j = this.frameCount;
         if (j == -1 || j == 0) {
-            return C0740C.TIME_UNSET;
+            return C.TIME_UNSET;
         }
         MpegAudioUtil.Header header = this.header;
         return Util.sampleCountToDurationUs((j * ((long) header.samplesPerFrame)) - 1, header.sampleRate);

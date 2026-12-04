@@ -7,14 +7,13 @@ import androidx.media3.common.util.Util;
 import com.google.common.base.Function;
 import com.google.common.collect.ImmutableList;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class CueGroup {
 
     @UnstableApi
-    public static final CueGroup EMPTY_TIME_ZERO = new CueGroup(ImmutableList.m1516of(), 0);
+    public static final CueGroup EMPTY_TIME_ZERO = new CueGroup(ImmutableList.of(), 0);
     private static final String FIELD_CUES = Util.intToStringMaxRadix(0);
     private static final String FIELD_PRESENTATION_TIME_US = Util.intToStringMaxRadix(1);
     public final ImmutableList<Cue> cues;
@@ -24,7 +23,7 @@ public final class CueGroup {
 
     @UnstableApi
     public CueGroup(List<Cue> list, long j) {
-        this.cues = ImmutableList.copyOf((Collection) list);
+        this.cues = ImmutableList.copyOf(list);
         this.presentationTimeUs = j;
     }
 
@@ -32,7 +31,6 @@ public final class CueGroup {
     public Bundle toBundle() {
         Bundle bundle = new Bundle();
         bundle.putParcelableArrayList(FIELD_CUES, BundleCollectionUtil.toBundleArrayList(filterOutBitmapCues(this.cues), new Function() { // from class: androidx.media3.common.text.CueGroup$$ExternalSyntheticLambda1
-            @Override // com.google.common.base.Function
             public final Object apply(Object obj) {
                 return ((Cue) obj).toBinderBasedBundle();
             }
@@ -46,7 +44,7 @@ public final class CueGroup {
         ImmutableList immutableListFromBundleList;
         ArrayList parcelableArrayList = bundle.getParcelableArrayList(FIELD_CUES);
         if (parcelableArrayList == null) {
-            immutableListFromBundleList = ImmutableList.m1516of();
+            immutableListFromBundleList = ImmutableList.of();
         } else {
             immutableListFromBundleList = BundleCollectionUtil.fromBundleList(new CueGroup$$ExternalSyntheticLambda0(), parcelableArrayList);
         }

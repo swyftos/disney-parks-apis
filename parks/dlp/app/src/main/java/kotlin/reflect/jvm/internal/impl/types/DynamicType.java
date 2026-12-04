@@ -9,7 +9,7 @@ import kotlin.reflect.jvm.internal.impl.types.model.DynamicTypeMarker;
 import kotlin.reflect.jvm.internal.impl.types.typeUtil.TypeUtilsKt;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class DynamicType extends FlexibleType implements DynamicTypeMarker {
     private final TypeAttributes attributes;
 
@@ -38,15 +38,15 @@ public final class DynamicType extends FlexibleType implements DynamicTypeMarker
     }
 
     /* JADX WARN: Illegal instructions before constructor call */
-    public DynamicType(@NotNull KotlinBuiltIns builtIns, @NotNull TypeAttributes attributes) {
-        Intrinsics.checkNotNullParameter(builtIns, "builtIns");
-        Intrinsics.checkNotNullParameter(attributes, "attributes");
-        SimpleType nothingType = builtIns.getNothingType();
+    public DynamicType(@NotNull KotlinBuiltIns kotlinBuiltIns, @NotNull TypeAttributes typeAttributes) {
+        Intrinsics.checkNotNullParameter(kotlinBuiltIns, "builtIns");
+        Intrinsics.checkNotNullParameter(typeAttributes, "attributes");
+        SimpleType nothingType = kotlinBuiltIns.getNothingType();
         Intrinsics.checkNotNullExpressionValue(nothingType, "getNothingType(...)");
-        SimpleType nullableAnyType = builtIns.getNullableAnyType();
+        SimpleType nullableAnyType = kotlinBuiltIns.getNullableAnyType();
         Intrinsics.checkNotNullExpressionValue(nullableAnyType, "getNullableAnyType(...)");
         super(nothingType, nullableAnyType);
-        this.attributes = attributes;
+        this.attributes = typeAttributes;
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.types.FlexibleType
@@ -57,16 +57,16 @@ public final class DynamicType extends FlexibleType implements DynamicTypeMarker
 
     @Override // kotlin.reflect.jvm.internal.impl.types.UnwrappedType
     @NotNull
-    public DynamicType replaceAttributes(@NotNull TypeAttributes newAttributes) {
-        Intrinsics.checkNotNullParameter(newAttributes, "newAttributes");
-        return new DynamicType(TypeUtilsKt.getBuiltIns(getDelegate()), newAttributes);
+    public DynamicType replaceAttributes(@NotNull TypeAttributes typeAttributes) {
+        Intrinsics.checkNotNullParameter(typeAttributes, "newAttributes");
+        return new DynamicType(TypeUtilsKt.getBuiltIns(getDelegate()), typeAttributes);
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.types.FlexibleType
     @NotNull
-    public String render(@NotNull DescriptorRenderer renderer, @NotNull DescriptorRendererOptions options) {
-        Intrinsics.checkNotNullParameter(renderer, "renderer");
-        Intrinsics.checkNotNullParameter(options, "options");
+    public String render(@NotNull DescriptorRenderer descriptorRenderer, @NotNull DescriptorRendererOptions descriptorRendererOptions) {
+        Intrinsics.checkNotNullParameter(descriptorRenderer, "renderer");
+        Intrinsics.checkNotNullParameter(descriptorRendererOptions, "options");
         return "dynamic";
     }
 }

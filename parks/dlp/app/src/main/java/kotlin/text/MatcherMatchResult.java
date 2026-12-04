@@ -6,18 +6,18 @@ import kotlin.collections.AbstractList;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.IntRange;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class MatcherMatchResult implements MatchResult {
     private List groupValues_;
     private final MatchGroupCollection groups;
     private final CharSequence input;
     private final Matcher matcher;
 
-    public MatcherMatchResult(Matcher matcher, CharSequence input) {
+    public MatcherMatchResult(Matcher matcher, CharSequence charSequence) {
         Intrinsics.checkNotNullParameter(matcher, "matcher");
-        Intrinsics.checkNotNullParameter(input, "input");
+        Intrinsics.checkNotNullParameter(charSequence, "input");
         this.matcher = matcher;
-        this.input = input;
+        this.input = charSequence;
         this.groups = new MatcherMatchResult$groups$1(this);
     }
 
@@ -52,7 +52,6 @@ final class MatcherMatchResult implements MatchResult {
     public List getGroupValues() {
         if (this.groupValues_ == null) {
             this.groupValues_ = new AbstractList<String>() { // from class: kotlin.text.MatcherMatchResult$groupValues$1
-                @Override // kotlin.collections.AbstractCollection, java.util.Collection
                 public final /* bridge */ boolean contains(Object obj) {
                     if (obj instanceof String) {
                         return contains((String) obj);
@@ -61,10 +60,9 @@ final class MatcherMatchResult implements MatchResult {
                 }
 
                 public /* bridge */ boolean contains(String str) {
-                    return super.contains(str);
+                    return super/*kotlin.collections.AbstractCollection*/.contains(str);
                 }
 
-                @Override // kotlin.collections.AbstractList, java.util.List
                 public final /* bridge */ int indexOf(Object obj) {
                     if (obj instanceof String) {
                         return indexOf((String) obj);
@@ -76,7 +74,6 @@ final class MatcherMatchResult implements MatchResult {
                     return super.indexOf(str);
                 }
 
-                @Override // kotlin.collections.AbstractList, java.util.List
                 public final /* bridge */ int lastIndexOf(Object obj) {
                     if (obj instanceof String) {
                         return lastIndexOf((String) obj);
@@ -88,13 +85,10 @@ final class MatcherMatchResult implements MatchResult {
                     return super.lastIndexOf(str);
                 }
 
-                @Override // kotlin.collections.AbstractList, kotlin.collections.AbstractCollection
-                /* JADX INFO: renamed from: getSize */
-                public int get_size() {
+                public int getSize() {
                     return this.this$0.getMatchResult().groupCount() + 1;
                 }
 
-                @Override // kotlin.collections.AbstractList, java.util.List
                 public String get(int index) {
                     String strGroup = this.this$0.getMatchResult().group(index);
                     return strGroup == null ? "" : strGroup;

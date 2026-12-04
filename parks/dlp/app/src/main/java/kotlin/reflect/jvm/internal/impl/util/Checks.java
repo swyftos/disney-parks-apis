@@ -10,7 +10,7 @@ import kotlin.reflect.jvm.internal.impl.name.Name;
 import kotlin.text.Regex;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class Checks {
     private final Function1 additionalCheck;
     private final Check[] checks;
@@ -60,7 +60,6 @@ public final class Checks {
 
     public /* synthetic */ Checks(Name name, Check[] checkArr, Function1 function1, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this(name, checkArr, (Function1<? super FunctionDescriptor, String>) ((i & 4) != 0 ? new Function1() { // from class: kotlin.reflect.jvm.internal.impl.util.Checks.2
-            @Override // kotlin.jvm.functions.Function1
             public final Void invoke(FunctionDescriptor functionDescriptor) {
                 Intrinsics.checkNotNullParameter(functionDescriptor, "<this>");
                 return null;
@@ -69,16 +68,15 @@ public final class Checks {
     }
 
     /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public Checks(@NotNull Name name, @NotNull Check[] checks, @NotNull Function1<? super FunctionDescriptor, String> additionalChecks) {
-        this(name, (Regex) null, (Collection) null, additionalChecks, (Check[]) Arrays.copyOf(checks, checks.length));
+    public Checks(@NotNull Name name, @NotNull Check[] checkArr, @NotNull Function1<? super FunctionDescriptor, String> function1) {
+        this(name, (Regex) null, (Collection) null, function1, (Check[]) Arrays.copyOf(checkArr, checkArr.length));
         Intrinsics.checkNotNullParameter(name, "name");
-        Intrinsics.checkNotNullParameter(checks, "checks");
-        Intrinsics.checkNotNullParameter(additionalChecks, "additionalChecks");
+        Intrinsics.checkNotNullParameter(checkArr, "checks");
+        Intrinsics.checkNotNullParameter(function1, "additionalChecks");
     }
 
     public /* synthetic */ Checks(Regex regex, Check[] checkArr, Function1 function1, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this(regex, checkArr, (Function1<? super FunctionDescriptor, String>) ((i & 4) != 0 ? new Function1() { // from class: kotlin.reflect.jvm.internal.impl.util.Checks.3
-            @Override // kotlin.jvm.functions.Function1
             public final Void invoke(FunctionDescriptor functionDescriptor) {
                 Intrinsics.checkNotNullParameter(functionDescriptor, "<this>");
                 return null;
@@ -87,16 +85,15 @@ public final class Checks {
     }
 
     /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public Checks(@NotNull Regex regex, @NotNull Check[] checks, @NotNull Function1<? super FunctionDescriptor, String> additionalChecks) {
-        this((Name) null, regex, (Collection) null, additionalChecks, (Check[]) Arrays.copyOf(checks, checks.length));
+    public Checks(@NotNull Regex regex, @NotNull Check[] checkArr, @NotNull Function1<? super FunctionDescriptor, String> function1) {
+        this((Name) null, regex, (Collection) null, function1, (Check[]) Arrays.copyOf(checkArr, checkArr.length));
         Intrinsics.checkNotNullParameter(regex, "regex");
-        Intrinsics.checkNotNullParameter(checks, "checks");
-        Intrinsics.checkNotNullParameter(additionalChecks, "additionalChecks");
+        Intrinsics.checkNotNullParameter(checkArr, "checks");
+        Intrinsics.checkNotNullParameter(function1, "additionalChecks");
     }
 
     public /* synthetic */ Checks(Collection collection, Check[] checkArr, Function1 function1, int i, DefaultConstructorMarker defaultConstructorMarker) {
         this((Collection<Name>) collection, checkArr, (Function1<? super FunctionDescriptor, String>) ((i & 4) != 0 ? new Function1() { // from class: kotlin.reflect.jvm.internal.impl.util.Checks.4
-            @Override // kotlin.jvm.functions.Function1
             public final Void invoke(FunctionDescriptor functionDescriptor) {
                 Intrinsics.checkNotNullParameter(functionDescriptor, "<this>");
                 return null;
@@ -105,10 +102,10 @@ public final class Checks {
     }
 
     /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public Checks(@NotNull Collection<Name> nameList, @NotNull Check[] checks, @NotNull Function1<? super FunctionDescriptor, String> additionalChecks) {
-        this((Name) null, (Regex) null, nameList, additionalChecks, (Check[]) Arrays.copyOf(checks, checks.length));
-        Intrinsics.checkNotNullParameter(nameList, "nameList");
-        Intrinsics.checkNotNullParameter(checks, "checks");
-        Intrinsics.checkNotNullParameter(additionalChecks, "additionalChecks");
+    public Checks(@NotNull Collection<Name> collection, @NotNull Check[] checkArr, @NotNull Function1<? super FunctionDescriptor, String> function1) {
+        this((Name) null, (Regex) null, collection, function1, (Check[]) Arrays.copyOf(checkArr, checkArr.length));
+        Intrinsics.checkNotNullParameter(collection, "nameList");
+        Intrinsics.checkNotNullParameter(checkArr, "checks");
+        Intrinsics.checkNotNullParameter(function1, "additionalChecks");
     }
 }

@@ -8,18 +8,18 @@ import kotlin.reflect.jvm.internal.impl.name.Name;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class FunctionTypeKind {
     private final ClassId annotationOnInvokeClassId;
     private final String classNamePrefix;
     private final boolean isReflectType;
     private final FqName packageFqName;
 
-    public FunctionTypeKind(@NotNull FqName packageFqName, @NotNull String classNamePrefix, boolean z, @Nullable ClassId classId) {
-        Intrinsics.checkNotNullParameter(packageFqName, "packageFqName");
-        Intrinsics.checkNotNullParameter(classNamePrefix, "classNamePrefix");
-        this.packageFqName = packageFqName;
-        this.classNamePrefix = classNamePrefix;
+    public FunctionTypeKind(@NotNull FqName fqName, @NotNull String str, boolean z, @Nullable ClassId classId) {
+        Intrinsics.checkNotNullParameter(fqName, "packageFqName");
+        Intrinsics.checkNotNullParameter(str, "classNamePrefix");
+        this.packageFqName = fqName;
+        this.classNamePrefix = str;
         this.isReflectType = z;
         this.annotationOnInvokeClassId = classId;
     }

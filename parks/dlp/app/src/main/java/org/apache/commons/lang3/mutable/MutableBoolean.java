@@ -3,7 +3,7 @@ package org.apache.commons.lang3.mutable;
 import java.io.Serializable;
 import org.apache.commons.lang3.BooleanUtils;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class MutableBoolean implements Mutable<Boolean>, Serializable, Comparable<MutableBoolean> {
     private static final long serialVersionUID = -4830728138360036487L;
     private boolean value;

@@ -2,10 +2,9 @@ package androidx.media3.exoplayer.util;
 
 import android.os.SystemClock;
 import androidx.annotation.Nullable;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.exoplayer.upstream.Loader;
-import com.google.common.base.Ascii;
 import java.io.IOException;
 import java.net.DatagramPacket;
 import java.net.DatagramSocket;
@@ -14,7 +13,7 @@ import java.net.UnknownHostException;
 import java.util.Arrays;
 import java.util.ConcurrentModificationException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class SntpClient {
     public static final String DEFAULT_NTP_HOST = "time.android.com";
@@ -63,7 +62,7 @@ public final class SntpClient {
         long j;
         synchronized (valueLock) {
             try {
-                j = isInitialized ? elapsedRealtimeOffsetMs : C0740C.TIME_UNSET;
+                j = isInitialized ? elapsedRealtimeOffsetMs : C.TIME_UNSET;
             } catch (Throwable th) {
                 throw th;
             }
@@ -92,7 +91,7 @@ public final class SntpClient {
             datagramSocket.setSoTimeout(10000);
             byte[] bArr = new byte[48];
             DatagramPacket datagramPacket = new DatagramPacket(bArr, 48, byName, 123);
-            bArr[0] = Ascii.ESC;
+            bArr[0] = 27;
             long jCurrentTimeMillis = System.currentTimeMillis();
             long jElapsedRealtime = SystemClock.elapsedRealtime();
             writeTimestamp(bArr, 40, jCurrentTimeMillis);

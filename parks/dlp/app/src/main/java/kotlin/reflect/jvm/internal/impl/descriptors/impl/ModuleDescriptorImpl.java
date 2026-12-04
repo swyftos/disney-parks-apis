@@ -35,7 +35,7 @@ import kotlin.reflect.jvm.internal.impl.storage.StorageManager;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nModuleDescriptorImpl.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ModuleDescriptorImpl.kt\norg/jetbrains/kotlin/descriptors/impl/ModuleDescriptorImpl\n+ 2 coreLib.kt\norg/jetbrains/kotlin/utils/CoreLibKt\n+ 3 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n+ 4 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,180:1\n19#2:181\n19#2:185\n19#2:186\n19#2:188\n774#3:182\n865#3,2:183\n1863#3,2:189\n1557#3:191\n1628#3,3:192\n1#4:187\n*S KotlinDebug\n*F\n+ 1 ModuleDescriptorImpl.kt\norg/jetbrains/kotlin/descriptors/impl/ModuleDescriptorImpl\n*L\n72#1:181\n75#1:185\n78#1:186\n91#1:188\n72#1:182\n72#1:183,2\n95#1:189,2\n101#1:191\n101#1:192,3\n*E\n"})
 public final class ModuleDescriptorImpl extends DeclarationDescriptorImpl implements ModuleDescriptor {
     private final KotlinBuiltIns builtIns;
@@ -52,11 +52,11 @@ public final class ModuleDescriptorImpl extends DeclarationDescriptorImpl implem
 
     /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
     @JvmOverloads
-    public ModuleDescriptorImpl(@NotNull Name moduleName, @NotNull StorageManager storageManager, @NotNull KotlinBuiltIns builtIns, @Nullable TargetPlatform targetPlatform) {
-        this(moduleName, storageManager, builtIns, targetPlatform, null, null, 48, null);
-        Intrinsics.checkNotNullParameter(moduleName, "moduleName");
+    public ModuleDescriptorImpl(@NotNull Name name, @NotNull StorageManager storageManager, @NotNull KotlinBuiltIns kotlinBuiltIns, @Nullable TargetPlatform targetPlatform) {
+        this(name, storageManager, kotlinBuiltIns, targetPlatform, null, null, 48, null);
+        Intrinsics.checkNotNullParameter(name, "moduleName");
         Intrinsics.checkNotNullParameter(storageManager, "storageManager");
-        Intrinsics.checkNotNullParameter(builtIns, "builtIns");
+        Intrinsics.checkNotNullParameter(kotlinBuiltIns, "builtIns");
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.descriptors.DeclarationDescriptor
@@ -83,20 +83,20 @@ public final class ModuleDescriptorImpl extends DeclarationDescriptorImpl implem
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     @JvmOverloads
-    public ModuleDescriptorImpl(@NotNull Name moduleName, @NotNull StorageManager storageManager, @NotNull KotlinBuiltIns builtIns, @Nullable TargetPlatform targetPlatform, @NotNull Map<ModuleCapability<?>, ? extends Object> capabilities, @Nullable Name name) {
-        super(Annotations.Companion.getEMPTY(), moduleName);
-        Intrinsics.checkNotNullParameter(moduleName, "moduleName");
+    public ModuleDescriptorImpl(@NotNull Name name, @NotNull StorageManager storageManager, @NotNull KotlinBuiltIns kotlinBuiltIns, @Nullable TargetPlatform targetPlatform, @NotNull Map<ModuleCapability<?>, ? extends Object> map, @Nullable Name name2) {
+        super(Annotations.Companion.getEMPTY(), name);
+        Intrinsics.checkNotNullParameter(name, "moduleName");
         Intrinsics.checkNotNullParameter(storageManager, "storageManager");
-        Intrinsics.checkNotNullParameter(builtIns, "builtIns");
-        Intrinsics.checkNotNullParameter(capabilities, "capabilities");
+        Intrinsics.checkNotNullParameter(kotlinBuiltIns, "builtIns");
+        Intrinsics.checkNotNullParameter(map, "capabilities");
         this.storageManager = storageManager;
-        this.builtIns = builtIns;
+        this.builtIns = kotlinBuiltIns;
         this.platform = targetPlatform;
-        this.stableName = name;
-        if (!moduleName.isSpecial()) {
-            throw new IllegalArgumentException("Module name must be special: " + moduleName);
+        this.stableName = name2;
+        if (!name.isSpecial()) {
+            throw new IllegalArgumentException("Module name must be special: " + name);
         }
-        this.capabilities = capabilities;
+        this.capabilities = map;
         PackageViewDescriptorFactory packageViewDescriptorFactory = (PackageViewDescriptorFactory) getCapability(PackageViewDescriptorFactory.Companion.getCAPABILITY());
         this.packageViewDescriptorFactory = packageViewDescriptorFactory == null ? PackageViewDescriptorFactory.Default.INSTANCE : packageViewDescriptorFactory;
         this.isValid = true;
@@ -107,7 +107,6 @@ public final class ModuleDescriptorImpl extends DeclarationDescriptorImpl implem
                 this.arg$0 = this;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
                 return ModuleDescriptorImpl.packages$lambda$0(this.arg$0, (FqName) obj);
             }
@@ -119,9 +118,8 @@ public final class ModuleDescriptorImpl extends DeclarationDescriptorImpl implem
                 this.arg$0 = this;
             }
 
-            @Override // kotlin.jvm.functions.Function0
             public Object invoke() {
-                return ModuleDescriptorImpl.m1854x89d3e0c(this.arg$0);
+                return ModuleDescriptorImpl.packageFragmentProviderForWholeModuleWithDependencies_delegate$lambda$10(this.arg$0);
             }
         });
     }
@@ -163,11 +161,11 @@ public final class ModuleDescriptorImpl extends DeclarationDescriptorImpl implem
 
     @Override // kotlin.reflect.jvm.internal.impl.descriptors.ModuleDescriptor
     @NotNull
-    public Collection<FqName> getSubPackagesOf(@NotNull FqName fqName, @NotNull Function1<? super Name, Boolean> nameFilter) {
+    public Collection<FqName> getSubPackagesOf(@NotNull FqName fqName, @NotNull Function1<? super Name, Boolean> function1) {
         Intrinsics.checkNotNullParameter(fqName, "fqName");
-        Intrinsics.checkNotNullParameter(nameFilter, "nameFilter");
+        Intrinsics.checkNotNullParameter(function1, "nameFilter");
         assertValid();
-        return getPackageFragmentProvider().getSubPackagesOf(fqName, nameFilter);
+        return getPackageFragmentProvider().getSubPackagesOf(fqName, function1);
     }
 
     private final CompositePackageFragmentProvider getPackageFragmentProviderForWholeModuleWithDependencies() {
@@ -175,8 +173,7 @@ public final class ModuleDescriptorImpl extends DeclarationDescriptorImpl implem
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* JADX INFO: renamed from: packageFragmentProviderForWholeModuleWithDependencies_delegate$lambda$10 */
-    public static final CompositePackageFragmentProvider m1854x89d3e0c(ModuleDescriptorImpl moduleDescriptorImpl) {
+    public static final CompositePackageFragmentProvider packageFragmentProviderForWholeModuleWithDependencies_delegate$lambda$10(ModuleDescriptorImpl moduleDescriptorImpl) {
         ModuleDependencies moduleDependencies = moduleDescriptorImpl.dependencies;
         if (moduleDependencies == null) {
             throw new AssertionError("Dependencies of module " + moduleDescriptorImpl.getId() + " were not set before querying module content");
@@ -202,36 +199,36 @@ public final class ModuleDescriptorImpl extends DeclarationDescriptorImpl implem
         return this.packageFragmentProviderForModuleContent != null;
     }
 
-    public final void setDependencies(@NotNull ModuleDependencies dependencies) {
-        Intrinsics.checkNotNullParameter(dependencies, "dependencies");
-        this.dependencies = dependencies;
+    public final void setDependencies(@NotNull ModuleDependencies moduleDependencies) {
+        Intrinsics.checkNotNullParameter(moduleDependencies, "dependencies");
+        this.dependencies = moduleDependencies;
     }
 
-    public final void setDependencies(@NotNull ModuleDescriptorImpl... descriptors) {
-        Intrinsics.checkNotNullParameter(descriptors, "descriptors");
-        setDependencies(ArraysKt.toList(descriptors));
+    public final void setDependencies(@NotNull ModuleDescriptorImpl... moduleDescriptorImplArr) {
+        Intrinsics.checkNotNullParameter(moduleDescriptorImplArr, "descriptors");
+        setDependencies(ArraysKt.toList(moduleDescriptorImplArr));
     }
 
-    public final void setDependencies(@NotNull List<ModuleDescriptorImpl> descriptors) {
-        Intrinsics.checkNotNullParameter(descriptors, "descriptors");
-        setDependencies(descriptors, SetsKt.emptySet());
+    public final void setDependencies(@NotNull List<ModuleDescriptorImpl> list) {
+        Intrinsics.checkNotNullParameter(list, "descriptors");
+        setDependencies(list, SetsKt.emptySet());
     }
 
-    public final void setDependencies(@NotNull List<ModuleDescriptorImpl> descriptors, @NotNull Set<ModuleDescriptorImpl> friends) {
-        Intrinsics.checkNotNullParameter(descriptors, "descriptors");
-        Intrinsics.checkNotNullParameter(friends, "friends");
-        setDependencies(new ModuleDependenciesImpl(descriptors, friends, CollectionsKt.emptyList(), SetsKt.emptySet()));
+    public final void setDependencies(@NotNull List<ModuleDescriptorImpl> list, @NotNull Set<ModuleDescriptorImpl> set) {
+        Intrinsics.checkNotNullParameter(list, "descriptors");
+        Intrinsics.checkNotNullParameter(set, "friends");
+        setDependencies(new ModuleDependenciesImpl(list, set, CollectionsKt.emptyList(), SetsKt.emptySet()));
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.descriptors.ModuleDescriptor
-    public boolean shouldSeeInternalsOf(@NotNull ModuleDescriptor targetModule) {
-        Intrinsics.checkNotNullParameter(targetModule, "targetModule");
-        if (Intrinsics.areEqual(this, targetModule)) {
+    public boolean shouldSeeInternalsOf(@NotNull ModuleDescriptor moduleDescriptor) {
+        Intrinsics.checkNotNullParameter(moduleDescriptor, "targetModule");
+        if (Intrinsics.areEqual(this, moduleDescriptor)) {
             return true;
         }
         ModuleDependencies moduleDependencies = this.dependencies;
         Intrinsics.checkNotNull(moduleDependencies);
-        return CollectionsKt.contains(moduleDependencies.getModulesWhoseInternalsAreVisible(), targetModule) || getExpectedByModules().contains(targetModule) || targetModule.getExpectedByModules().contains(this);
+        return CollectionsKt.contains(moduleDependencies.getModulesWhoseInternalsAreVisible(), moduleDescriptor) || getExpectedByModules().contains(moduleDescriptor) || moduleDescriptor.getExpectedByModules().contains(this);
     }
 
     private final String getId() {
@@ -240,10 +237,10 @@ public final class ModuleDescriptorImpl extends DeclarationDescriptorImpl implem
         return string;
     }
 
-    public final void initialize(@NotNull PackageFragmentProvider providerForModuleContent) {
-        Intrinsics.checkNotNullParameter(providerForModuleContent, "providerForModuleContent");
+    public final void initialize(@NotNull PackageFragmentProvider packageFragmentProvider) {
+        Intrinsics.checkNotNullParameter(packageFragmentProvider, "providerForModuleContent");
         isInitialized();
-        this.packageFragmentProviderForModuleContent = providerForModuleContent;
+        this.packageFragmentProviderForModuleContent = packageFragmentProvider;
     }
 
     @NotNull
@@ -254,9 +251,9 @@ public final class ModuleDescriptorImpl extends DeclarationDescriptorImpl implem
 
     @Override // kotlin.reflect.jvm.internal.impl.descriptors.ModuleDescriptor
     @Nullable
-    public <T> T getCapability(@NotNull ModuleCapability<T> capability) {
-        Intrinsics.checkNotNullParameter(capability, "capability");
-        T t = (T) this.capabilities.get(capability);
+    public <T> T getCapability(@NotNull ModuleCapability<T> moduleCapability) {
+        Intrinsics.checkNotNullParameter(moduleCapability, "capability");
+        T t = (T) this.capabilities.get(moduleCapability);
         if (t == null) {
             return null;
         }

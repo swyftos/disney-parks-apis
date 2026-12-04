@@ -7,11 +7,10 @@ import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.exoplayer.dash.DashSegmentIndex;
 import com.google.common.collect.ImmutableList;
-import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public abstract class Representation {
     public static final long REVISION_ID_DEFAULT = -1;
@@ -34,7 +33,7 @@ public abstract class Representation {
     public abstract RangedUri getIndexUri();
 
     public static Representation newInstance(long j, Format format, List<BaseUrl> list, SegmentBase segmentBase) {
-        return newInstance(j, format, list, segmentBase, null, ImmutableList.m1516of(), ImmutableList.m1516of(), null);
+        return newInstance(j, format, list, segmentBase, null, ImmutableList.of(), ImmutableList.of(), null);
     }
 
     public static Representation newInstance(long j, Format format, List<BaseUrl> list, SegmentBase segmentBase, @Nullable List<Descriptor> list2, List<Descriptor> list3, List<Descriptor> list4, @Nullable String str) {
@@ -52,7 +51,7 @@ public abstract class Representation {
         Assertions.checkArgument(!list.isEmpty());
         this.revisionId = j;
         this.format = format;
-        this.baseUrls = ImmutableList.copyOf((Collection) list);
+        this.baseUrls = ImmutableList.copyOf(list);
         if (list2 == null) {
             listUnmodifiableList = Collections.emptyList();
         } else {
@@ -78,7 +77,7 @@ public abstract class Representation {
         public final Uri uri;
 
         public static SingleSegmentRepresentation newInstance(long j, Format format, String str, long j2, long j3, long j4, long j5, List<Descriptor> list, @Nullable String str2, long j6) {
-            return new SingleSegmentRepresentation(j, format, ImmutableList.m1517of(new BaseUrl(str)), new SegmentBase.SingleSegmentBase(new RangedUri(null, j2, (j3 - j2) + 1), 1L, 0L, j4, (j5 - j4) + 1), list, ImmutableList.m1516of(), ImmutableList.m1516of(), str2, j6);
+            return new SingleSegmentRepresentation(j, format, ImmutableList.of(new BaseUrl(str)), new SegmentBase.SingleSegmentBase(new RangedUri(null, j2, (j3 - j2) + 1), 1L, 0L, j4, (j5 - j4) + 1), list, ImmutableList.of(), ImmutableList.of(), str2, j6);
         }
 
         public SingleSegmentRepresentation(long j, Format format, List<BaseUrl> list, SegmentBase.SingleSegmentBase singleSegmentBase, @Nullable List<Descriptor> list2, List<Descriptor> list3, List<Descriptor> list4, @Nullable String str, long j2) {

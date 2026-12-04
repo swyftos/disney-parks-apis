@@ -15,7 +15,7 @@ import java.util.Objects;
 import java.util.concurrent.Executor;
 import java.util.concurrent.RejectedExecutionException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class CameraStateRegistry implements CameraCoordinator.ConcurrentCameraModeListener {
     private int mAvailableCameras;
     private final CameraCoordinator mCameraCoordinator;
@@ -68,7 +68,7 @@ public final class CameraStateRegistry implements CameraCoordinator.ConcurrentCa
                 }
                 if (Logger.isDebugEnabled("CameraStateRegistry")) {
                     this.mDebugString.append(String.format(Locale.US, " --> %s", z ? "SUCCESS" : "FAIL"));
-                    Logger.m28d("CameraStateRegistry", this.mDebugString.toString());
+                    Logger.d("CameraStateRegistry", this.mDebugString.toString());
                 }
                 if (z) {
                     recalculateAvailableCameras();
@@ -223,7 +223,7 @@ public final class CameraStateRegistry implements CameraCoordinator.ConcurrentCa
         if (Logger.isDebugEnabled("CameraStateRegistry")) {
             this.mDebugString.append("-------------------------------------------------------------------\n");
             this.mDebugString.append(String.format(Locale.US, "Open count: %d (Max allowed: %d)", Integer.valueOf(i), Integer.valueOf(this.mMaxAllowedOpenedCameras)));
-            Logger.m28d("CameraStateRegistry", this.mDebugString.toString());
+            Logger.d("CameraStateRegistry", this.mDebugString.toString());
         }
         this.mAvailableCameras = Math.max(this.mMaxAllowedOpenedCameras - i, 0);
     }
@@ -288,7 +288,7 @@ public final class CameraStateRegistry implements CameraCoordinator.ConcurrentCa
                     }
                 });
             } catch (RejectedExecutionException e) {
-                Logger.m31e("CameraStateRegistry", "Unable to notify camera to configure.", e);
+                Logger.e("CameraStateRegistry", "Unable to notify camera to configure.", e);
             }
         }
 
@@ -304,7 +304,7 @@ public final class CameraStateRegistry implements CameraCoordinator.ConcurrentCa
                     }
                 });
             } catch (RejectedExecutionException e) {
-                Logger.m31e("CameraStateRegistry", "Unable to notify camera to open.", e);
+                Logger.e("CameraStateRegistry", "Unable to notify camera to open.", e);
             }
         }
     }

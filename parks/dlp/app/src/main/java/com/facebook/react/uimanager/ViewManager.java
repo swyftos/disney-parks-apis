@@ -25,7 +25,7 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.Stack;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @ReactPropertyHolder
 public abstract class ViewManager<T extends View, C extends ReactShadowNode> extends BaseJavaModule {
     private static final String TAG = "ViewManager";
@@ -204,11 +204,11 @@ public abstract class ViewManager<T extends View, C extends ReactShadowNode> ext
         View viewPrepareToRecycleView;
         Context context = t.getContext();
         if (context == null) {
-            FLog.m1291e(TAG, "onDropViewInstance: view [" + t.getId() + "] has a null context");
+            FLog.e(TAG, "onDropViewInstance: view [" + t.getId() + "] has a null context");
             return;
         }
         if (!(context instanceof ThemedReactContext)) {
-            FLog.m1291e(TAG, "onDropViewInstance: view [" + t.getId() + "] has a context that is not a ThemedReactContext: " + context);
+            FLog.e(TAG, "onDropViewInstance: view [" + t.getId() + "] has a context that is not a ThemedReactContext: " + context);
             return;
         }
         ThemedReactContext themedReactContext = (ThemedReactContext) context;

@@ -1,6 +1,5 @@
 package org.bouncycastle.cms.jcajce;
 
-import ch.qos.logback.core.net.SyslogConstants;
 import java.io.OutputStream;
 import java.security.AlgorithmParameters;
 import java.security.GeneralSecurityException;
@@ -18,14 +17,14 @@ import org.bouncycastle.asn1.pkcs.PKCSObjectIdentifiers;
 import org.bouncycastle.asn1.x509.AlgorithmIdentifier;
 import org.bouncycastle.cms.CMSException;
 import org.bouncycastle.crypto.CryptoServicesRegistrar;
-import org.bouncycastle.jcajce.p179io.CipherOutputStream;
+import org.bouncycastle.jcajce.io.CipherOutputStream;
 import org.bouncycastle.operator.DefaultSecretKeySizeProvider;
 import org.bouncycastle.operator.GenericKey;
 import org.bouncycastle.operator.OutputEncryptor;
 import org.bouncycastle.operator.SecretKeySizeProvider;
 import org.bouncycastle.operator.jcajce.JceGenericKey;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class JceCMSContentEncryptorBuilder {
     private static final SecretKeySizeProvider KEY_SIZE_PROVIDER = DefaultSecretKeySizeProvider.INSTANCE;
     private AlgorithmIdentifier algorithmIdentifier;
@@ -85,7 +84,7 @@ public class JceCMSContentEncryptorBuilder {
         this.encryptionOID = aSN1ObjectIdentifier;
         int keySize = KEY_SIZE_PROVIDER.getKeySize(aSN1ObjectIdentifier);
         if (aSN1ObjectIdentifier.equals((ASN1Primitive) PKCSObjectIdentifiers.des_EDE3_CBC)) {
-            i2 = SyslogConstants.LOG_LOCAL5;
+            i2 = 168;
             if (i != 168 && i != keySize) {
                 throw new IllegalArgumentException("incorrect keySize for encryptionOID passed to builder.");
             }

@@ -3,7 +3,7 @@ package com.amazonaws.services.cognitoidentityprovider.model;
 import java.io.Serializable;
 import java.util.Date;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class UICustomizationType implements Serializable {
     private String cSS;
     private String cSSVersion;

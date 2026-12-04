@@ -1,6 +1,6 @@
 package gherkin.ast;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class Node {
     private final Location location;
     private final String type = getClass().getSimpleName();

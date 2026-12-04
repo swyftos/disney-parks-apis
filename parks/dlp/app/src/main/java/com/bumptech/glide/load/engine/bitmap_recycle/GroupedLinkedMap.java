@@ -1,11 +1,12 @@
 package com.bumptech.glide.load.engine.bitmap_recycle;
 
+import ch.qos.logback.core.CoreConstants;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class GroupedLinkedMap {
     private final LinkedEntry head = new LinkedEntry();
     private final Map keyToEntry = new HashMap();
@@ -55,9 +56,9 @@ class GroupedLinkedMap {
         LinkedEntry linkedEntry = this.head.next;
         boolean z = false;
         while (!linkedEntry.equals(this.head)) {
-            sb.append('{');
+            sb.append(CoreConstants.CURLY_LEFT);
             sb.append(linkedEntry.key);
-            sb.append(':');
+            sb.append(CoreConstants.COLON_CHAR);
             sb.append(linkedEntry.size());
             sb.append("}, ");
             linkedEntry = linkedEntry.next;

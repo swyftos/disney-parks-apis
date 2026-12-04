@@ -16,11 +16,11 @@ import androidx.annotation.BoolRes;
 import androidx.annotation.IdRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.widget.AppCompatButton;
 import androidx.core.view.AccessibilityDelegateCompat;
 import androidx.core.view.MarginLayoutParamsCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.R;
 import com.google.android.material.internal.ThemeEnforcement;
 import com.google.android.material.internal.ViewUtils;
@@ -38,7 +38,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.TreeMap;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class MaterialButtonToggleGroup extends LinearLayout {
     private static final int DEF_STYLE_RES = R.style.Widget_MaterialComponents_MaterialButtonToggleGroup;
     private Set checkedIds;
@@ -72,6 +72,7 @@ public class MaterialButtonToggleGroup extends LinearLayout {
         this.pressedStateTracker = new PressedStateTracker();
         this.onButtonCheckedListeners = new LinkedHashSet();
         this.childOrderComparator = new Comparator() { // from class: com.google.android.material.button.MaterialButtonToggleGroup.1
+            /* JADX WARN: Multi-variable type inference failed */
             @Override // java.util.Comparator
             public int compare(MaterialButton materialButton, MaterialButton materialButton2) {
                 int iCompareTo = Boolean.valueOf(materialButton.isChecked()).compareTo(Boolean.valueOf(materialButton2.isChecked()));
@@ -109,6 +110,8 @@ public class MaterialButtonToggleGroup extends LinearLayout {
         super.dispatchDraw(canvas);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r5v1, types: [android.view.View, com.google.android.material.button.MaterialButton] */
     @Override // android.view.ViewGroup
     public void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
         if (!(view instanceof MaterialButton)) {
@@ -116,15 +119,15 @@ public class MaterialButtonToggleGroup extends LinearLayout {
             return;
         }
         super.addView(view, i, layoutParams);
-        MaterialButton materialButton = (MaterialButton) view;
-        setGeneratedIdIfNeeded(materialButton);
-        setupButtonChild(materialButton);
-        checkInternal(materialButton.getId(), materialButton.isChecked());
-        ShapeAppearanceModel shapeAppearanceModel = materialButton.getShapeAppearanceModel();
+        ?? r5 = (MaterialButton) view;
+        setGeneratedIdIfNeeded(r5);
+        setupButtonChild(r5);
+        checkInternal(r5.getId(), r5.isChecked());
+        ShapeAppearanceModel shapeAppearanceModel = r5.getShapeAppearanceModel();
         this.originalCornerData.add(new CornerData(shapeAppearanceModel.getTopLeftCornerSize(), shapeAppearanceModel.getBottomLeftCornerSize(), shapeAppearanceModel.getTopRightCornerSize(), shapeAppearanceModel.getBottomRightCornerSize()));
-        materialButton.setEnabled(isEnabled());
-        ViewCompat.setAccessibilityDelegate(materialButton, new AccessibilityDelegateCompat() { // from class: com.google.android.material.button.MaterialButtonToggleGroup.2
-            @Override // androidx.core.view.AccessibilityDelegateCompat
+        r5.setEnabled(isEnabled());
+        ViewCompat.setAccessibilityDelegate((View) r5, new AccessibilityDelegateCompat() { // from class: com.google.android.material.button.MaterialButtonToggleGroup.2
+            /* JADX WARN: Multi-variable type inference failed */
             public void onInitializeAccessibilityNodeInfo(View view2, AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
                 super.onInitializeAccessibilityNodeInfo(view2, accessibilityNodeInfoCompat);
                 accessibilityNodeInfoCompat.setCollectionItemInfo(AccessibilityNodeInfoCompat.CollectionItemInfoCompat.obtain(0, 1, MaterialButtonToggleGroup.this.getIndexWithinVisibleButtons(view2), 1, false, ((MaterialButton) view2).isChecked()));
@@ -132,6 +135,7 @@ public class MaterialButtonToggleGroup extends LinearLayout {
         });
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // android.view.ViewGroup
     public void onViewRemoved(View view) {
         super.onViewRemoved(view);
@@ -234,21 +238,23 @@ public class MaterialButtonToggleGroup extends LinearLayout {
     }
 
     private void setCheckedStateForView(int i, boolean z) {
-        View viewFindViewById = findViewById(i);
-        if (viewFindViewById instanceof MaterialButton) {
+        Object objFindViewById = findViewById(i);
+        if (objFindViewById instanceof MaterialButton) {
             this.skipCheckedStateTracker = true;
-            ((MaterialButton) viewFindViewById).setChecked(z);
+            ((MaterialButton) objFindViewById).setChecked(z);
             this.skipCheckedStateTracker = false;
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r2v1, types: [android.view.View, com.google.android.material.button.MaterialButton] */
     private void adjustChildMarginsAndUpdateLayout() {
         int firstVisibleChildIndex = getFirstVisibleChildIndex();
         if (firstVisibleChildIndex == -1) {
             return;
         }
         for (int i = firstVisibleChildIndex + 1; i < getChildCount(); i++) {
-            MaterialButton childButton = getChildButton(i);
+            ?? childButton = getChildButton(i);
             int iMin = Math.min(childButton.getStrokeWidth(), getChildButton(i - 1).getStrokeWidth());
             LinearLayout.LayoutParams layoutParamsBuildLayoutParams = buildLayoutParams(childButton);
             if (getOrientation() == 0) {
@@ -290,7 +296,7 @@ public class MaterialButtonToggleGroup extends LinearLayout {
         int firstVisibleChildIndex = getFirstVisibleChildIndex();
         int lastVisibleChildIndex = getLastVisibleChildIndex();
         for (int i = 0; i < childCount; i++) {
-            MaterialButton childButton = getChildButton(i);
+            AppCompatButton childButton = getChildButton(i);
             if (childButton.getVisibility() != 8) {
                 ShapeAppearanceModel.Builder builder = childButton.getShapeAppearanceModel().toBuilder();
                 updateBuilderWithCornerData(builder, getNewCornerData(i, firstVisibleChildIndex, lastVisibleChildIndex));
@@ -366,7 +372,7 @@ public class MaterialButtonToggleGroup extends LinearLayout {
 
     private static void updateBuilderWithCornerData(ShapeAppearanceModel.Builder builder, CornerData cornerData) {
         if (cornerData == null) {
-            builder.setAllCornerSizes(BitmapDescriptorFactory.HUE_RED);
+            builder.setAllCornerSizes(0.0f);
         } else {
             builder.setTopLeftCornerSize(cornerData.topLeft).setBottomLeftCornerSize(cornerData.bottomLeft).setTopRightCornerSize(cornerData.topRight).setBottomRightCornerSize(cornerData.bottomRight);
         }
@@ -414,12 +420,14 @@ public class MaterialButtonToggleGroup extends LinearLayout {
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void setGeneratedIdIfNeeded(@NonNull MaterialButton materialButton) {
         if (materialButton.getId() == -1) {
             materialButton.setId(ViewCompat.generateViewId());
         }
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     private void setupButtonChild(@NonNull MaterialButton materialButton) {
         materialButton.setMaxLines(1);
         materialButton.setEllipsize(TextUtils.TruncateAt.END);
@@ -455,6 +463,7 @@ public class MaterialButtonToggleGroup extends LinearLayout {
         this.childOrder = (Integer[]) treeMap.values().toArray(new Integer[0]);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     void onButtonCheckedStateChanged(MaterialButton materialButton, boolean z) {
         if (this.skipCheckedStateTracker) {
             return;
@@ -481,7 +490,7 @@ public class MaterialButtonToggleGroup extends LinearLayout {
     }
 
     private static class CornerData {
-        private static final CornerSize noCorner = new AbsoluteCornerSize(BitmapDescriptorFactory.HUE_RED);
+        private static final CornerSize noCorner = new AbsoluteCornerSize(0.0f);
         CornerSize bottomLeft;
         CornerSize bottomRight;
         CornerSize topLeft;

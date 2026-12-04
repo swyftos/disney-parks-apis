@@ -15,12 +15,11 @@ import androidx.annotation.XmlRes;
 import androidx.core.R;
 import androidx.core.math.MathUtils;
 import androidx.core.view.ViewCompat;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.io.IOException;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP_PREFIX})
 public final class ColorStateListInflaterCompat {
     private static final ThreadLocal sTempTypedValue = new ThreadLocal();
@@ -149,7 +148,7 @@ public final class ColorStateListInflaterCompat {
     }
 
     private static int modulateColorAlpha(int i, float f, float f2) {
-        boolean z = f2 >= BitmapDescriptorFactory.HUE_RED && f2 <= 100.0f;
+        boolean z = f2 >= 0.0f && f2 <= 100.0f;
         if (f == 1.0f && !z) {
             return i;
         }

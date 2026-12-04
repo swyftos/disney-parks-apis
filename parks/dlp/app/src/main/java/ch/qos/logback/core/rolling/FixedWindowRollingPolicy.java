@@ -9,7 +9,7 @@ import ch.qos.logback.core.rolling.helper.RenameUtil;
 import java.io.File;
 import java.util.Date;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class FixedWindowRollingPolicy extends RollingPolicyBase {
     private static int MAX_WINDOW_SIZE = 20;
     public static final String ZIP_ENTRY_DATE_PATTERN = "yyyy-MM-dd_HHmm";
@@ -18,8 +18,8 @@ public class FixedWindowRollingPolicy extends RollingPolicyBase {
     int minIndex = 1;
     int maxIndex = 7;
 
-    /* JADX INFO: renamed from: ch.qos.logback.core.rolling.FixedWindowRollingPolicy$1 */
-    static /* synthetic */ class C17311 {
+    /* JADX INFO: renamed from: ch.qos.logback.core.rolling.FixedWindowRollingPolicy$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$ch$qos$logback$core$rolling$helper$CompressionMode;
 
         static {
@@ -76,7 +76,7 @@ public class FixedWindowRollingPolicy extends RollingPolicyBase {
                     addInfo("Skipping roll-over for inexistent file " + strConvertInt);
                 }
             }
-            int i2 = C17311.$SwitchMap$ch$qos$logback$core$rolling$helper$CompressionMode[this.compressionMode.ordinal()];
+            int i2 = AnonymousClass1.$SwitchMap$ch$qos$logback$core$rolling$helper$CompressionMode[this.compressionMode.ordinal()];
             if (i2 == 1) {
                 this.util.rename(getActiveFileName(), this.fileNamePattern.convertInt(this.minIndex));
             } else if (i2 == 2) {

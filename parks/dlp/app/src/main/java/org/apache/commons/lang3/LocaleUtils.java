@@ -1,7 +1,5 @@
 package org.apache.commons.lang3;
 
-import androidx.media3.common.C0740C;
-import gherkin.GherkinLanguageConstants;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -15,8 +13,9 @@ import java.util.concurrent.ConcurrentMap;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
+import org.apache.commons.codec.language.Soundex;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class LocaleUtils {
     private static final ConcurrentMap cLanguagesByCountry = new ConcurrentHashMap();
     private static final ConcurrentMap cCountriesByLanguage = new ConcurrentHashMap();
@@ -105,7 +104,7 @@ public class LocaleUtils {
     }
 
     public static boolean isLanguageUndetermined(Locale locale) {
-        return locale == null || C0740C.LANGUAGE_UNDETERMINED.equals(locale.toLanguageTag());
+        return locale == null || "und".equals(locale.toLanguageTag());
     }
 
     private static boolean isNumericAreaCode(String str) {
@@ -164,7 +163,7 @@ public class LocaleUtils {
         if (isISO639LanguageCode(str)) {
             return new Locale(str);
         }
-        String[] strArrSplit = str.split(String.valueOf(str.indexOf(95) == -1 ? '-' : '_'), 3);
+        String[] strArrSplit = str.split(String.valueOf(str.indexOf(95) == -1 ? Soundex.SILENT_MARKER : '_'), 3);
         String str2 = strArrSplit[0];
         if (strArrSplit.length == 2) {
             String str3 = strArrSplit[1];
@@ -195,7 +194,7 @@ public class LocaleUtils {
         if (str.isEmpty()) {
             return new Locale("", "");
         }
-        if (str.contains(GherkinLanguageConstants.COMMENT_PREFIX)) {
+        if (str.contains("#")) {
             throw new IllegalArgumentException("Invalid locale format: " + str);
         }
         int length = str.length();

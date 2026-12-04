@@ -15,7 +15,7 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class Image2JpegBytes implements Operation {
     private final JpegMetadataCorrector mJpegMetadataCorrector;
 
@@ -24,41 +24,41 @@ final class Image2JpegBytes implements Operation {
     }
 
     @Override // androidx.camera.core.processing.Operation
-    public Packet apply(AbstractC0236In abstractC0236In) {
+    public Packet apply(In in) {
         Packet packetProcessYuvImage;
         try {
-            int format = abstractC0236In.getPacket().getFormat();
+            int format = in.getPacket().getFormat();
             if (format != 35) {
                 if (format != 256 && format != 4101) {
                     throw new IllegalArgumentException("Unexpected format: " + format);
                 }
-                packetProcessYuvImage = processJpegImage(abstractC0236In, format);
+                packetProcessYuvImage = processJpegImage(in, format);
             } else {
-                packetProcessYuvImage = processYuvImage(abstractC0236In);
+                packetProcessYuvImage = processYuvImage(in);
             }
-            ((ImageProxy) abstractC0236In.getPacket().getData()).close();
+            ((ImageProxy) in.getPacket().getData()).close();
             return packetProcessYuvImage;
         } catch (Throwable th) {
-            ((ImageProxy) abstractC0236In.getPacket().getData()).close();
+            ((ImageProxy) in.getPacket().getData()).close();
             throw th;
         }
     }
 
-    private Packet processJpegImage(AbstractC0236In abstractC0236In, int i) {
-        Packet packet = abstractC0236In.getPacket();
+    private Packet processJpegImage(In in, int i) {
+        Packet packet = in.getPacket();
         byte[] bArrJpegImageToJpegByteArray = this.mJpegMetadataCorrector.jpegImageToJpegByteArray((ImageProxy) packet.getData());
         Exif exif = packet.getExif();
         Objects.requireNonNull(exif);
-        return Packet.m59of(bArrJpegImageToJpegByteArray, exif, i, packet.getSize(), packet.getCropRect(), packet.getRotationDegrees(), packet.getSensorToBufferTransform(), packet.getCameraCaptureResult());
+        return Packet.of(bArrJpegImageToJpegByteArray, exif, i, packet.getSize(), packet.getCropRect(), packet.getRotationDegrees(), packet.getSensorToBufferTransform(), packet.getCameraCaptureResult());
     }
 
-    private Packet processYuvImage(AbstractC0236In abstractC0236In) throws ImageCaptureException {
-        Packet packet = abstractC0236In.getPacket();
+    private Packet processYuvImage(In in) throws ImageCaptureException {
+        Packet packet = in.getPacket();
         ImageProxy imageProxy = (ImageProxy) packet.getData();
         Rect cropRect = packet.getCropRect();
         try {
-            byte[] bArrYuvImageToJpegByteArray = ImageUtil.yuvImageToJpegByteArray(imageProxy, cropRect, abstractC0236In.getJpegQuality(), packet.getRotationDegrees());
-            return Packet.m59of(bArrYuvImageToJpegByteArray, extractExif(bArrYuvImageToJpegByteArray), 256, new Size(cropRect.width(), cropRect.height()), new Rect(0, 0, cropRect.width(), cropRect.height()), packet.getRotationDegrees(), TransformUtils.updateSensorToBufferTransform(packet.getSensorToBufferTransform(), cropRect), packet.getCameraCaptureResult());
+            byte[] bArrYuvImageToJpegByteArray = ImageUtil.yuvImageToJpegByteArray(imageProxy, cropRect, in.getJpegQuality(), packet.getRotationDegrees());
+            return Packet.of(bArrYuvImageToJpegByteArray, extractExif(bArrYuvImageToJpegByteArray), 256, new Size(cropRect.width(), cropRect.height()), new Rect(0, 0, cropRect.width(), cropRect.height()), packet.getRotationDegrees(), TransformUtils.updateSensorToBufferTransform(packet.getSensorToBufferTransform(), cropRect), packet.getCameraCaptureResult());
         } catch (ImageUtil.CodecFailedException e) {
             throw new ImageCaptureException(1, "Failed to encode the image to JPEG.", e);
         }
@@ -72,17 +72,15 @@ final class Image2JpegBytes implements Operation {
         }
     }
 
-    /* JADX INFO: renamed from: androidx.camera.core.imagecapture.Image2JpegBytes$In */
-    static abstract class AbstractC0236In {
+    static abstract class In {
         abstract int getJpegQuality();
 
         abstract Packet getPacket();
 
-        AbstractC0236In() {
+        In() {
         }
 
-        /* JADX INFO: renamed from: of */
-        static AbstractC0236In m45of(Packet packet, int i) {
+        static In of(Packet packet, int i) {
             return new AutoValue_Image2JpegBytes_In(packet, i);
         }
     }

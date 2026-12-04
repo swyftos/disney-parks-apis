@@ -3,7 +3,7 @@ package com.google.firebase.components;
 import android.util.Log;
 import androidx.annotation.RestrictTo;
 import androidx.annotation.VisibleForTesting;
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import com.google.firebase.dynamicloading.ComponentLoader;
 import com.google.firebase.events.Publisher;
 import com.google.firebase.events.Subscriber;
@@ -22,7 +22,7 @@ import java.util.Set;
 import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ComponentRuntime extends AbstractComponentContainer implements ComponentLoader {
     private static final Provider EMPTY_PROVIDER = ComponentRuntime$$Lambda$5.instance;
     private final Map components;
@@ -63,8 +63,8 @@ public class ComponentRuntime extends AbstractComponentContainer implements Comp
         EventBus eventBus = new EventBus(executor);
         this.eventBus = eventBus;
         ArrayList arrayList = new ArrayList();
-        arrayList.add(Component.m1674of(eventBus, EventBus.class, Subscriber.class, Publisher.class));
-        arrayList.add(Component.m1674of(this, ComponentLoader.class, new Class[0]));
+        arrayList.add(Component.of(eventBus, EventBus.class, Subscriber.class, Publisher.class));
+        arrayList.add(Component.of(this, ComponentLoader.class, new Class[0]));
         Iterator it = collection.iterator();
         while (it.hasNext()) {
             Component component = (Component) it.next();
@@ -207,7 +207,7 @@ public class ComponentRuntime extends AbstractComponentContainer implements Comp
         if (provider instanceof OptionalProvider) {
             return (OptionalProvider) provider;
         }
-        return OptionalProvider.m1675of(provider);
+        return OptionalProvider.of(provider);
     }
 
     @Override // com.google.firebase.components.ComponentContainer
@@ -221,7 +221,7 @@ public class ComponentRuntime extends AbstractComponentContainer implements Comp
 
     public void initializeEagerComponents(boolean z) {
         HashMap map;
-        if (PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.eagerComponentsInitializedWith, null, Boolean.valueOf(z))) {
+        if (PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.eagerComponentsInitializedWith, (Object) null, Boolean.valueOf(z))) {
             synchronized (this) {
                 map = new HashMap(this.components);
             }

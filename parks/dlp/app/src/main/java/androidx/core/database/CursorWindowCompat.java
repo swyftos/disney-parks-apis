@@ -2,7 +2,7 @@ package androidx.core.database;
 
 import android.database.CursorWindow;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class CursorWindowCompat {
     public static CursorWindow create(String str, long j) {
         return Api28Impl.createCursorWindow(str, j);

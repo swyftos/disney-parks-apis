@@ -3,7 +3,7 @@ package androidx.test.espresso.core.internal.deps.guava.base;
 import java.util.Collections;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final class Present<T> extends Optional<T> {
     private static final long serialVersionUID = 0;
     private final Object reference;
@@ -41,8 +41,7 @@ final class Present<T> extends Optional<T> {
     }
 
     @Override // androidx.test.espresso.core.internal.deps.guava.base.Optional
-    /* JADX INFO: renamed from: or */
-    public Optional mo381or(Optional optional) {
+    public Optional or(Optional optional) {
         Preconditions.checkNotNull(optional);
         return this;
     }
@@ -68,15 +67,13 @@ final class Present<T> extends Optional<T> {
     }
 
     @Override // androidx.test.espresso.core.internal.deps.guava.base.Optional
-    /* JADX INFO: renamed from: or */
-    public Object mo382or(Supplier supplier) {
+    public Object or(Supplier supplier) {
         Preconditions.checkNotNull(supplier);
         return this.reference;
     }
 
     @Override // androidx.test.espresso.core.internal.deps.guava.base.Optional
-    /* JADX INFO: renamed from: or */
-    public Object mo383or(Object obj) {
+    public Object or(Object obj) {
         Preconditions.checkNotNull(obj, "use Optional.orNull() instead of Optional.or(null)");
         return this.reference;
     }

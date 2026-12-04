@@ -7,7 +7,7 @@ import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.disposables.SequentialDisposable;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class CompletableConcatArray extends Completable {
     final CompletableSource[] sources;
 
@@ -18,7 +18,7 @@ public final class CompletableConcatArray extends Completable {
     @Override // io.reactivex.Completable
     public void subscribeActual(CompletableObserver completableObserver) {
         ConcatInnerObserver concatInnerObserver = new ConcatInnerObserver(completableObserver, this.sources);
-        completableObserver.onSubscribe(concatInnerObserver.f3843sd);
+        completableObserver.onSubscribe(concatInnerObserver.sd);
         concatInnerObserver.next();
     }
 
@@ -26,9 +26,7 @@ public final class CompletableConcatArray extends Completable {
         private static final long serialVersionUID = -7965400327305809232L;
         final CompletableObserver downstream;
         int index;
-
-        /* JADX INFO: renamed from: sd */
-        final SequentialDisposable f3843sd = new SequentialDisposable();
+        final SequentialDisposable sd = new SequentialDisposable();
         final CompletableSource[] sources;
 
         ConcatInnerObserver(CompletableObserver completableObserver, CompletableSource[] completableSourceArr) {
@@ -38,7 +36,7 @@ public final class CompletableConcatArray extends Completable {
 
         @Override // io.reactivex.CompletableObserver
         public void onSubscribe(Disposable disposable) {
-            this.f3843sd.replace(disposable);
+            this.sd.replace(disposable);
         }
 
         @Override // io.reactivex.CompletableObserver
@@ -52,9 +50,9 @@ public final class CompletableConcatArray extends Completable {
         }
 
         void next() {
-            if (!this.f3843sd.isDisposed() && getAndIncrement() == 0) {
+            if (!this.sd.isDisposed() && getAndIncrement() == 0) {
                 CompletableSource[] completableSourceArr = this.sources;
-                while (!this.f3843sd.isDisposed()) {
+                while (!this.sd.isDisposed()) {
                     int i = this.index;
                     this.index = i + 1;
                     if (i == completableSourceArr.length) {

@@ -8,7 +8,6 @@ import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Log;
-import com.amazonaws.mobileconnectors.p016s3.transferutility.TransferService;
 import com.google.android.datatransport.Encoding;
 import com.google.android.datatransport.Event;
 import com.google.android.datatransport.Transport;
@@ -20,9 +19,9 @@ import com.google.firebase.encoders.EncodingException;
 import com.google.firebase.encoders.ObjectEncoder;
 import com.google.firebase.encoders.json.JsonDataEncoderBuilder;
 import com.google.firebase.iid.FirebaseInstanceId;
-import com.urbanairship.push.PushMessage;
+import com.google.mlkit.vision.barcode.common.Barcode;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class MessagingAnalytics {
     private static final DataEncoder dataEncoder = new JsonDataEncoderBuilder().registerEncoder(FirelogAnalyticsEvent.FirelogAnalyticsEventWrapper.class, (ObjectEncoder) new FirelogAnalyticsEvent.FirelogAnalyticsEventWrapperEncoder()).registerEncoder(FirelogAnalyticsEvent.class, (ObjectEncoder) new FirelogAnalyticsEvent.FirelogAnalyticsEventEncoder()).build();
 
@@ -33,7 +32,7 @@ public class MessagingAnalytics {
         if (shouldUploadFirelogAnalytics(intent)) {
             TransportFactory transportFactory = FirebaseMessaging.getTransportFactory();
             if (transportFactory != null) {
-                logToFirelog(Constants.FirelogAnalytics.EventType.MESSAGE_DELIVERED, intent, transportFactory.getTransport(Constants.FirelogAnalytics.FCM_LOG_SOURCE, String.class, Encoding.m1428of("json"), MessagingAnalytics$$Lambda$0.$instance));
+                logToFirelog(Constants.FirelogAnalytics.EventType.MESSAGE_DELIVERED, intent, transportFactory.getTransport(Constants.FirelogAnalytics.FCM_LOG_SOURCE, String.class, Encoding.of("json"), MessagingAnalytics$$Lambda$0.$instance));
             } else {
                 Log.e(Constants.TAG, "TransportFactory is null. Skip exporting message delivery metrics to Big Query");
             }
@@ -83,7 +82,7 @@ public class MessagingAnalytics {
             }
             try {
                 PackageManager packageManager = applicationContext.getPackageManager();
-                if (packageManager != null && (applicationInfo = packageManager.getApplicationInfo(applicationContext.getPackageName(), 128)) != null && (bundle = applicationInfo.metaData) != null && bundle.containsKey("delivery_metrics_exported_to_big_query_enabled")) {
+                if (packageManager != null && (applicationInfo = packageManager.getApplicationInfo(applicationContext.getPackageName(), Barcode.FORMAT_ITF)) != null && (bundle = applicationInfo.metaData) != null && bundle.containsKey("delivery_metrics_exported_to_big_query_enabled")) {
                     return applicationInfo.metaData.getBoolean("delivery_metrics_exported_to_big_query_enabled", false);
                 }
             } catch (PackageManager.NameNotFoundException unused) {
@@ -106,12 +105,12 @@ public class MessagingAnalytics {
             }
             if (analyticsConnector != null) {
                 String stringExtra = intent.getStringExtra(Constants.AnalyticsKeys.COMPOSER_ID);
-                analyticsConnector.setUserProperty("fcm", Constants.ScionAnalytics.USER_PROPERTY_FIREBASE_LAST_NOTIFICATION, stringExtra);
+                analyticsConnector.setUserProperty(Constants.ScionAnalytics.ORIGIN_FCM, Constants.ScionAnalytics.USER_PROPERTY_FIREBASE_LAST_NOTIFICATION, stringExtra);
                 Bundle bundle = new Bundle();
-                bundle.putString("source", "Firebase");
-                bundle.putString("medium", TransferService.INTENT_KEY_NOTIFICATION);
+                bundle.putString(Constants.ScionAnalytics.PARAM_SOURCE, "Firebase");
+                bundle.putString(Constants.ScionAnalytics.PARAM_MEDIUM, "notification");
                 bundle.putString(Constants.ScionAnalytics.PARAM_CAMPAIGN, stringExtra);
-                analyticsConnector.logEvent("fcm", Constants.ScionAnalytics.EVENT_FIREBASE_CAMPAIGN, bundle);
+                analyticsConnector.logEvent(Constants.ScionAnalytics.ORIGIN_FCM, Constants.ScionAnalytics.EVENT_FIREBASE_CAMPAIGN, bundle);
                 return;
             }
             Log.w(Constants.TAG, "Unable to set user property for conversion tracking:  analytics library is missing");
@@ -177,7 +176,7 @@ public class MessagingAnalytics {
         if (analyticsConnector == null) {
             Log.w(Constants.TAG, "Unable to log event: analytics library is missing");
         } else {
-            analyticsConnector.logEvent("fcm", str, bundle);
+            analyticsConnector.logEvent(Constants.ScionAnalytics.ORIGIN_FCM, str, bundle);
         }
     }
 
@@ -239,7 +238,7 @@ public class MessagingAnalytics {
 
     static String getMessageId(Intent intent) {
         String stringExtra = intent.getStringExtra(Constants.MessagePayloadKeys.MSGID);
-        return stringExtra == null ? intent.getStringExtra("message_id") : stringExtra;
+        return stringExtra == null ? intent.getStringExtra(Constants.MessagePayloadKeys.MSGID_SERVER) : stringExtra;
     }
 
     static String getPackageName() {
@@ -265,7 +264,7 @@ public class MessagingAnalytics {
     }
 
     static String getTopic(Intent intent) {
-        String stringExtra = intent.getStringExtra("from");
+        String stringExtra = intent.getStringExtra(Constants.MessagePayloadKeys.FROM);
         if (stringExtra == null || !stringExtra.startsWith("/topics/")) {
             return null;
         }
@@ -291,7 +290,7 @@ public class MessagingAnalytics {
     }
 
     private static int getMessagePriority(String str) {
-        if (PushMessage.PRIORITY_HIGH.equals(str)) {
+        if ("high".equals(str)) {
             return 1;
         }
         return "normal".equals(str) ? 2 : 0;
@@ -307,7 +306,7 @@ public class MessagingAnalytics {
         if (!applicationId.startsWith("1:")) {
             return applicationId;
         }
-        String[] strArrSplit = applicationId.split(":");
+        String[] strArrSplit = applicationId.split(com.microsoft.appcenter.Constants.COMMON_SCHEMA_PREFIX_SEPARATOR);
         if (strArrSplit.length < 2) {
             return null;
         }

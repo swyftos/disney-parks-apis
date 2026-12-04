@@ -1,14 +1,14 @@
 package com.airbnb.lottie.parser.moshi;
 
+import androidx.work.impl.WorkDatabaseVersions;
 import ch.qos.logback.core.joran.action.ActionConst;
+import com.amazonaws.services.s3.internal.Constants;
 import java.io.EOFException;
-import java.io.IOException;
 import okio.Buffer;
 import okio.BufferedSource;
 import okio.ByteString;
-import org.apache.commons.lang3.CharUtils;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final class JsonUtf8Reader extends JsonReader {
     private final Buffer buffer;
     private int peeked = 0;
@@ -27,12 +27,12 @@ final class JsonUtf8Reader extends JsonReader {
             throw new NullPointerException("source == null");
         }
         this.source = bufferedSource;
-        this.buffer = bufferedSource.getBufferField();
+        this.buffer = bufferedSource.buffer();
         pushScope(6);
     }
 
     @Override // com.airbnb.lottie.parser.moshi.JsonReader
-    public void beginArray() throws IOException {
+    public void beginArray() throws JsonEncodingException, EOFException {
         int iDoPeek = this.peeked;
         if (iDoPeek == 0) {
             iDoPeek = doPeek();
@@ -47,7 +47,7 @@ final class JsonUtf8Reader extends JsonReader {
     }
 
     @Override // com.airbnb.lottie.parser.moshi.JsonReader
-    public void endArray() throws IOException {
+    public void endArray() throws JsonEncodingException, EOFException {
         int iDoPeek = this.peeked;
         if (iDoPeek == 0) {
             iDoPeek = doPeek();
@@ -65,7 +65,7 @@ final class JsonUtf8Reader extends JsonReader {
     }
 
     @Override // com.airbnb.lottie.parser.moshi.JsonReader
-    public void beginObject() throws IOException {
+    public void beginObject() throws JsonEncodingException, EOFException {
         int iDoPeek = this.peeked;
         if (iDoPeek == 0) {
             iDoPeek = doPeek();
@@ -79,7 +79,7 @@ final class JsonUtf8Reader extends JsonReader {
     }
 
     @Override // com.airbnb.lottie.parser.moshi.JsonReader
-    public void endObject() throws IOException {
+    public void endObject() throws JsonEncodingException, EOFException {
         int iDoPeek = this.peeked;
         if (iDoPeek == 0) {
             iDoPeek = doPeek();
@@ -99,7 +99,7 @@ final class JsonUtf8Reader extends JsonReader {
     }
 
     @Override // com.airbnb.lottie.parser.moshi.JsonReader
-    public boolean hasNext() throws IOException {
+    public boolean hasNext() throws JsonEncodingException, EOFException {
         int iDoPeek = this.peeked;
         if (iDoPeek == 0) {
             iDoPeek = doPeek();
@@ -108,7 +108,7 @@ final class JsonUtf8Reader extends JsonReader {
     }
 
     @Override // com.airbnb.lottie.parser.moshi.JsonReader
-    public JsonReader.Token peek() throws IOException {
+    public JsonReader.Token peek() throws JsonEncodingException, EOFException {
         int iDoPeek = this.peeked;
         if (iDoPeek == 0) {
             iDoPeek = doPeek();
@@ -138,16 +138,16 @@ final class JsonUtf8Reader extends JsonReader {
             case 15:
                 return JsonReader.Token.NAME;
             case 16:
-            case 17:
+            case WorkDatabaseVersions.VERSION_17 /* 17 */:
                 return JsonReader.Token.NUMBER;
-            case 18:
+            case WorkDatabaseVersions.VERSION_18 /* 18 */:
                 return JsonReader.Token.END_DOCUMENT;
             default:
                 throw new AssertionError();
         }
     }
 
-    private int doPeek() throws IOException {
+    private int doPeek() throws JsonEncodingException, EOFException {
         int[] iArr = this.scopes;
         int i = this.stackSize;
         int i2 = iArr[i - 1];
@@ -289,17 +289,7 @@ final class JsonUtf8Reader extends JsonReader {
         throw syntaxError("Unexpected value");
     }
 
-    /* JADX WARN: Type inference fix 'apply assigned field type' failed
-    java.lang.UnsupportedOperationException: ArgType.getObject(), call class: class jadx.core.dex.instructions.args.ArgType$PrimitiveArg
-    	at jadx.core.dex.instructions.args.ArgType.getObject(ArgType.java:596)
-    	at jadx.core.dex.attributes.nodes.ClassTypeVarsAttr.getTypeVarsMapFor(ClassTypeVarsAttr.java:35)
-    	at jadx.core.dex.nodes.utils.TypeUtils.replaceClassGenerics(TypeUtils.java:177)
-    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.insertExplicitUseCast(FixTypesVisitor.java:397)
-    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.tryFieldTypeWithNewCasts(FixTypesVisitor.java:359)
-    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.applyFieldType(FixTypesVisitor.java:309)
-    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.visit(FixTypesVisitor.java:94)
-     */
-    private int peekKeyword() throws EOFException {
+    private int peekKeyword() {
         String str;
         String str2;
         int i;
@@ -316,7 +306,7 @@ final class JsonUtf8Reader extends JsonReader {
             if (b != 110 && b != 78) {
                 return 0;
             }
-            str = "null";
+            str = Constants.NULL_VERSION_ID;
             str2 = ActionConst.NULL;
             i = 7;
         }
@@ -327,8 +317,8 @@ final class JsonUtf8Reader extends JsonReader {
             if (!this.source.request(i3)) {
                 return 0;
             }
-            byte b2 = this.buffer.getByte(i2);
-            if (b2 != str.charAt(i2) && b2 != str2.charAt(i2)) {
+            char c = this.buffer.getByte(i2);
+            if (c != str.charAt(i2) && c != str2.charAt(i2)) {
                 return 0;
             }
             i2 = i3;
@@ -341,7 +331,7 @@ final class JsonUtf8Reader extends JsonReader {
         return i;
     }
 
-    private int peekNumber() throws EOFException {
+    private int peekNumber() {
         char c;
         boolean z = true;
         long j = 0;
@@ -384,7 +374,7 @@ final class JsonUtf8Reader extends JsonReader {
                             return 0;
                         }
                         long j2 = (10 * j) - ((long) (b - 48));
-                        z3 &= j > okio.internal.Buffer.OVERFLOW_ZONE || (j == okio.internal.Buffer.OVERFLOW_ZONE && j2 < j);
+                        z3 &= j > -922337203685477580L || (j == -922337203685477580L && j2 < j);
                         j = j2;
                     } else if (c2 == 3) {
                         c2 = 4;
@@ -456,7 +446,7 @@ final class JsonUtf8Reader extends JsonReader {
     }
 
     @Override // com.airbnb.lottie.parser.moshi.JsonReader
-    public String nextName() throws IOException {
+    public String nextName() throws JsonEncodingException, EOFException {
         String strNextQuotedValue;
         int iDoPeek = this.peeked;
         if (iDoPeek == 0) {
@@ -479,7 +469,7 @@ final class JsonUtf8Reader extends JsonReader {
     }
 
     @Override // com.airbnb.lottie.parser.moshi.JsonReader
-    public int selectName(JsonReader.Options options) throws IOException {
+    public int selectName(JsonReader.Options options) throws JsonEncodingException, EOFException {
         int iDoPeek = this.peeked;
         if (iDoPeek == 0) {
             iDoPeek = doPeek();
@@ -508,7 +498,7 @@ final class JsonUtf8Reader extends JsonReader {
     }
 
     @Override // com.airbnb.lottie.parser.moshi.JsonReader
-    public void skipName() throws IOException {
+    public void skipName() throws JsonEncodingException, EOFException {
         if (this.failOnUnknown) {
             throw new JsonDataException("Cannot skip unexpected " + peek() + " at " + getPath());
         }
@@ -526,7 +516,7 @@ final class JsonUtf8Reader extends JsonReader {
             throw new JsonDataException("Expected a name but was " + peek() + " at path " + getPath());
         }
         this.peeked = 0;
-        this.pathNames[this.stackSize - 1] = "null";
+        this.pathNames[this.stackSize - 1] = Constants.NULL_VERSION_ID;
     }
 
     private int findName(String str, JsonReader.Options options) {
@@ -542,7 +532,7 @@ final class JsonUtf8Reader extends JsonReader {
     }
 
     @Override // com.airbnb.lottie.parser.moshi.JsonReader
-    public String nextString() throws IOException {
+    public String nextString() throws JsonEncodingException, EOFException {
         String utf8;
         int iDoPeek = this.peeked;
         if (iDoPeek == 0) {
@@ -572,7 +562,7 @@ final class JsonUtf8Reader extends JsonReader {
     }
 
     @Override // com.airbnb.lottie.parser.moshi.JsonReader
-    public boolean nextBoolean() throws IOException {
+    public boolean nextBoolean() throws JsonEncodingException, EOFException {
         int iDoPeek = this.peeked;
         if (iDoPeek == 0) {
             iDoPeek = doPeek();
@@ -595,7 +585,7 @@ final class JsonUtf8Reader extends JsonReader {
     }
 
     @Override // com.airbnb.lottie.parser.moshi.JsonReader
-    public double nextDouble() throws IOException {
+    public double nextDouble() throws JsonEncodingException, EOFException {
         int iDoPeek = this.peeked;
         if (iDoPeek == 0) {
             iDoPeek = doPeek();
@@ -635,7 +625,7 @@ final class JsonUtf8Reader extends JsonReader {
         }
     }
 
-    private String nextQuotedValue(ByteString byteString) throws IOException {
+    private String nextQuotedValue(ByteString byteString) throws JsonEncodingException {
         StringBuilder sb = null;
         while (true) {
             long jIndexOfElement = this.source.indexOfElement(byteString);
@@ -661,13 +651,13 @@ final class JsonUtf8Reader extends JsonReader {
         }
     }
 
-    private String nextUnquotedValue() throws IOException {
+    private String nextUnquotedValue() {
         long jIndexOfElement = this.source.indexOfElement(UNQUOTED_STRING_TERMINALS);
         Buffer buffer = this.buffer;
         return jIndexOfElement != -1 ? buffer.readUtf8(jIndexOfElement) : buffer.readUtf8();
     }
 
-    private void skipQuotedValue(ByteString byteString) throws IOException {
+    private void skipQuotedValue(ByteString byteString) throws JsonEncodingException, EOFException {
         while (true) {
             long jIndexOfElement = this.source.indexOfElement(byteString);
             if (jIndexOfElement == -1) {
@@ -683,7 +673,7 @@ final class JsonUtf8Reader extends JsonReader {
         }
     }
 
-    private void skipUnquotedValue() throws IOException {
+    private void skipUnquotedValue() {
         long jIndexOfElement = this.source.indexOfElement(UNQUOTED_STRING_TERMINALS);
         Buffer buffer = this.buffer;
         if (jIndexOfElement == -1) {
@@ -693,7 +683,7 @@ final class JsonUtf8Reader extends JsonReader {
     }
 
     @Override // com.airbnb.lottie.parser.moshi.JsonReader
-    public int nextInt() throws IOException {
+    public int nextInt() throws JsonEncodingException, EOFException {
         String strNextQuotedValue;
         int iDoPeek = this.peeked;
         if (iDoPeek == 0) {
@@ -751,7 +741,7 @@ final class JsonUtf8Reader extends JsonReader {
     }
 
     @Override // java.io.Closeable, java.lang.AutoCloseable
-    public void close() throws IOException {
+    public void close() {
         this.peeked = 0;
         this.scopes[0] = 8;
         this.stackSize = 1;
@@ -760,7 +750,7 @@ final class JsonUtf8Reader extends JsonReader {
     }
 
     @Override // com.airbnb.lottie.parser.moshi.JsonReader
-    public void skipValue() throws IOException {
+    public void skipValue() throws JsonEncodingException, EOFException {
         if (this.failOnUnknown) {
             throw new JsonDataException("Cannot skip unexpected " + peek() + " at " + getPath());
         }
@@ -807,10 +797,10 @@ final class JsonUtf8Reader extends JsonReader {
         int i2 = this.stackSize;
         int i3 = i2 - 1;
         iArr[i3] = iArr[i3] + 1;
-        this.pathNames[i2 - 1] = "null";
+        this.pathNames[i2 - 1] = Constants.NULL_VERSION_ID;
     }
 
-    private int nextNonWhitespace(boolean z) throws IOException {
+    private int nextNonWhitespace(boolean z) throws JsonEncodingException, EOFException {
         byte b;
         while (true) {
             int i = 0;
@@ -864,13 +854,13 @@ final class JsonUtf8Reader extends JsonReader {
         }
     }
 
-    private void skipToEndOfLine() throws IOException {
+    private void skipToEndOfLine() {
         long jIndexOfElement = this.source.indexOfElement(LINEFEED_OR_CARRIAGE_RETURN);
         Buffer buffer = this.buffer;
         buffer.skip(jIndexOfElement != -1 ? jIndexOfElement + 1 : buffer.size());
     }
 
-    private boolean skipToEndOfBlockComment() throws IOException {
+    private boolean skipToEndOfBlockComment() {
         BufferedSource bufferedSource = this.source;
         ByteString byteString = CLOSING_BLOCK_COMMENT;
         long jIndexOf = bufferedSource.indexOf(byteString);
@@ -903,7 +893,7 @@ final class JsonUtf8Reader extends JsonReader {
             return '\n';
         }
         if (b == 114) {
-            return CharUtils.f3982CR;
+            return '\r';
         }
         if (b == 116) {
             return '\t';

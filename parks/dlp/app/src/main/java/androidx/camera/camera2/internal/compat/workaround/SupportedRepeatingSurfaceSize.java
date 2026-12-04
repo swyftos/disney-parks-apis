@@ -5,14 +5,13 @@ import androidx.annotation.NonNull;
 import androidx.camera.camera2.internal.compat.quirk.DeviceQuirks;
 import androidx.camera.camera2.internal.compat.quirk.RepeatingStreamConstraintForVideoRecordingQuirk;
 import androidx.camera.core.impl.utils.CompareSizesByArea;
-import androidx.media3.extractor.p007ts.PsExtractor;
-import com.contentsquare.android.api.Currencies;
+import androidx.media3.extractor.ts.PsExtractor;
 import java.util.ArrayList;
 import java.util.Comparator;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class SupportedRepeatingSurfaceSize {
-    private static final Size MINI_PREVIEW_SIZE_HUAWEI_MATE_9 = new Size(Currencies.GTQ, PsExtractor.VIDEO_STREAM_MASK);
+    private static final Size MINI_PREVIEW_SIZE_HUAWEI_MATE_9 = new Size(320, PsExtractor.VIDEO_STREAM_MASK);
     private static final Comparator SIZE_COMPARATOR = new CompareSizesByArea();
     private final RepeatingStreamConstraintForVideoRecordingQuirk mQuirk = (RepeatingStreamConstraintForVideoRecordingQuirk) DeviceQuirks.get(RepeatingStreamConstraintForVideoRecordingQuirk.class);
 

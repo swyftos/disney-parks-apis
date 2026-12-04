@@ -17,14 +17,13 @@ import android.view.animation.Interpolator;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.view.GestureDetectorCompat;
-import androidx.core.view.MotionEventCompat;
 import androidx.core.view.ViewCompat;
 import androidx.recyclerview.R;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import com.contentsquare.android.error.analysis.apierror.ApiErrorConstants;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ItemTouchHelper extends RecyclerView.ItemDecoration implements RecyclerView.OnChildAttachStateChangeListener {
     public static final int ACTION_STATE_DRAG = 2;
     public static final int ACTION_STATE_IDLE = 0;
@@ -37,9 +36,7 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
     public static final int LEFT = 4;
     public static final int RIGHT = 8;
     public static final int START = 16;
-
-    /* JADX INFO: renamed from: UP */
-    public static final int f149UP = 1;
+    public static final int UP = 1;
     Callback mCallback;
     private List mDistances;
     private long mDragScrollStartTimeInMs;
@@ -100,8 +97,8 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
                 ItemTouchHelper itemTouchHelper = ItemTouchHelper.this;
                 if (itemTouchHelper.mSelected == null && (recoverAnimationFindAnimation = itemTouchHelper.findAnimation(motionEvent)) != null) {
                     ItemTouchHelper itemTouchHelper2 = ItemTouchHelper.this;
-                    itemTouchHelper2.mInitialTouchX -= recoverAnimationFindAnimation.f150mX;
-                    itemTouchHelper2.mInitialTouchY -= recoverAnimationFindAnimation.f151mY;
+                    itemTouchHelper2.mInitialTouchX -= recoverAnimationFindAnimation.mX;
+                    itemTouchHelper2.mInitialTouchY -= recoverAnimationFindAnimation.mY;
                     itemTouchHelper2.endRecoverAnimation(recoverAnimationFindAnimation.mViewHolder, true);
                     if (ItemTouchHelper.this.mPendingCleanup.remove(recoverAnimationFindAnimation.mViewHolder.itemView)) {
                         ItemTouchHelper itemTouchHelper3 = ItemTouchHelper.this;
@@ -484,9 +481,9 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
             int i2 = (int) (this.mSelectedStartX + this.mDx);
             int paddingLeft = (i2 - this.mTmpRect.left) - this.mRecyclerView.getPaddingLeft();
             float f = this.mDx;
-            if (f < BitmapDescriptorFactory.HUE_RED && paddingLeft < 0) {
+            if (f < 0.0f && paddingLeft < 0) {
                 iInterpolateOutOfBoundsScroll = paddingLeft;
-            } else if (f <= BitmapDescriptorFactory.HUE_RED || (width = ((i2 + this.mSelected.itemView.getWidth()) + this.mTmpRect.right) - (this.mRecyclerView.getWidth() - this.mRecyclerView.getPaddingRight())) <= 0) {
+            } else if (f <= 0.0f || (width = ((i2 + this.mSelected.itemView.getWidth()) + this.mTmpRect.right) - (this.mRecyclerView.getWidth() - this.mRecyclerView.getPaddingRight())) <= 0) {
                 iInterpolateOutOfBoundsScroll = 0;
             } else {
                 iInterpolateOutOfBoundsScroll = width;
@@ -498,9 +495,9 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
             int i3 = (int) (this.mSelectedStartY + this.mDy);
             int paddingTop = (i3 - this.mTmpRect.top) - this.mRecyclerView.getPaddingTop();
             float f2 = this.mDy;
-            if (f2 < BitmapDescriptorFactory.HUE_RED && paddingTop < 0) {
+            if (f2 < 0.0f && paddingTop < 0) {
                 iInterpolateOutOfBoundsScroll2 = paddingTop;
-            } else if (f2 <= BitmapDescriptorFactory.HUE_RED || (iInterpolateOutOfBoundsScroll2 = ((i3 + this.mSelected.itemView.getHeight()) + this.mTmpRect.bottom) - (this.mRecyclerView.getHeight() - this.mRecyclerView.getPaddingBottom())) <= 0) {
+            } else if (f2 <= 0.0f || (iInterpolateOutOfBoundsScroll2 = ((i3 + this.mSelected.itemView.getHeight()) + this.mTmpRect.bottom) - (this.mRecyclerView.getHeight() - this.mRecyclerView.getPaddingBottom())) <= 0) {
                 iInterpolateOutOfBoundsScroll2 = 0;
             }
         } else {
@@ -678,7 +675,7 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
     void checkSelectForSwipe(int i, MotionEvent motionEvent, int i2) {
         RecyclerView.ViewHolder viewHolderFindSwipedView;
         int absoluteMovementFlags;
-        if (this.mSelected != null || i != 2 || this.mActionState == 2 || !this.mCallback.isItemViewSwipeEnabled() || this.mRecyclerView.getScrollState() == 1 || (viewHolderFindSwipedView = findSwipedView(motionEvent)) == null || (absoluteMovementFlags = (this.mCallback.getAbsoluteMovementFlags(this.mRecyclerView, viewHolderFindSwipedView) & MotionEventCompat.ACTION_POINTER_INDEX_MASK) >> 8) == 0) {
+        if (this.mSelected != null || i != 2 || this.mActionState == 2 || !this.mCallback.isItemViewSwipeEnabled() || this.mRecyclerView.getScrollState() == 1 || (viewHolderFindSwipedView = findSwipedView(motionEvent)) == null || (absoluteMovementFlags = (this.mCallback.getAbsoluteMovementFlags(this.mRecyclerView, viewHolderFindSwipedView) & 65280) >> 8) == 0) {
             return;
         }
         float x = motionEvent.getX(i2);
@@ -690,22 +687,22 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
         int i3 = this.mSlop;
         if (fAbs >= i3 || fAbs2 >= i3) {
             if (fAbs > fAbs2) {
-                if (f < BitmapDescriptorFactory.HUE_RED && (absoluteMovementFlags & 4) == 0) {
+                if (f < 0.0f && (absoluteMovementFlags & 4) == 0) {
                     return;
                 }
-                if (f > BitmapDescriptorFactory.HUE_RED && (absoluteMovementFlags & 8) == 0) {
+                if (f > 0.0f && (absoluteMovementFlags & 8) == 0) {
                     return;
                 }
             } else {
-                if (f2 < BitmapDescriptorFactory.HUE_RED && (absoluteMovementFlags & 1) == 0) {
+                if (f2 < 0.0f && (absoluteMovementFlags & 1) == 0) {
                     return;
                 }
-                if (f2 > BitmapDescriptorFactory.HUE_RED && (absoluteMovementFlags & 2) == 0) {
+                if (f2 > 0.0f && (absoluteMovementFlags & 2) == 0) {
                     return;
                 }
             }
-            this.mDy = BitmapDescriptorFactory.HUE_RED;
-            this.mDx = BitmapDescriptorFactory.HUE_RED;
+            this.mDy = 0.0f;
+            this.mDx = 0.0f;
             this.mActivePointerId = motionEvent.getPointerId(0);
             select(viewHolderFindSwipedView, 1);
         }
@@ -724,7 +721,7 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
         for (int size = this.mRecoverAnimations.size() - 1; size >= 0; size--) {
             RecoverAnimation recoverAnimation = (RecoverAnimation) this.mRecoverAnimations.get(size);
             View view2 = recoverAnimation.mViewHolder.itemView;
-            if (hitTest(view2, x, y, recoverAnimation.f150mX, recoverAnimation.f151mY)) {
+            if (hitTest(view2, x, y, recoverAnimation.mX, recoverAnimation.mY)) {
                 return view2;
             }
         }
@@ -741,8 +738,8 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
             return;
         }
         obtainVelocityTracker();
-        this.mDy = BitmapDescriptorFactory.HUE_RED;
-        this.mDx = BitmapDescriptorFactory.HUE_RED;
+        this.mDy = 0.0f;
+        this.mDx = 0.0f;
         select(viewHolder, 2);
     }
 
@@ -756,8 +753,8 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
             return;
         }
         obtainVelocityTracker();
-        this.mDy = BitmapDescriptorFactory.HUE_RED;
-        this.mDx = BitmapDescriptorFactory.HUE_RED;
+        this.mDy = 0.0f;
+        this.mDx = 0.0f;
         select(viewHolder, 1);
     }
 
@@ -782,16 +779,16 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
         this.mDx = f;
         this.mDy = y - this.mInitialTouchY;
         if ((i & 4) == 0) {
-            this.mDx = Math.max(BitmapDescriptorFactory.HUE_RED, f);
+            this.mDx = Math.max(0.0f, f);
         }
         if ((i & 8) == 0) {
-            this.mDx = Math.min(BitmapDescriptorFactory.HUE_RED, this.mDx);
+            this.mDx = Math.min(0.0f, this.mDx);
         }
         if ((i & 1) == 0) {
-            this.mDy = Math.max(BitmapDescriptorFactory.HUE_RED, this.mDy);
+            this.mDy = Math.max(0.0f, this.mDy);
         }
         if ((i & 2) == 0) {
-            this.mDy = Math.min(BitmapDescriptorFactory.HUE_RED, this.mDy);
+            this.mDy = Math.min(0.0f, this.mDy);
         }
     }
 
@@ -800,11 +797,11 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
             return 0;
         }
         int movementFlags = this.mCallback.getMovementFlags(this.mRecyclerView, viewHolder);
-        int iConvertToAbsoluteDirection = (this.mCallback.convertToAbsoluteDirection(movementFlags, ViewCompat.getLayoutDirection(this.mRecyclerView)) & MotionEventCompat.ACTION_POINTER_INDEX_MASK) >> 8;
+        int iConvertToAbsoluteDirection = (this.mCallback.convertToAbsoluteDirection(movementFlags, ViewCompat.getLayoutDirection(this.mRecyclerView)) & 65280) >> 8;
         if (iConvertToAbsoluteDirection == 0) {
             return 0;
         }
-        int i = (movementFlags & MotionEventCompat.ACTION_POINTER_INDEX_MASK) >> 8;
+        int i = (movementFlags & 65280) >> 8;
         if (Math.abs(this.mDx) > Math.abs(this.mDy)) {
             int iCheckHorizontalSwipe = checkHorizontalSwipe(viewHolder, iConvertToAbsoluteDirection);
             if (iCheckHorizontalSwipe > 0) {
@@ -831,13 +828,13 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
         if ((i & 12) == 0) {
             return 0;
         }
-        int i2 = this.mDx > BitmapDescriptorFactory.HUE_RED ? 8 : 4;
+        int i2 = this.mDx > 0.0f ? 8 : 4;
         VelocityTracker velocityTracker = this.mVelocityTracker;
         if (velocityTracker != null && this.mActivePointerId > -1) {
             velocityTracker.computeCurrentVelocity(1000, this.mCallback.getSwipeVelocityThreshold(this.mMaxSwipeVelocity));
             float xVelocity = this.mVelocityTracker.getXVelocity(this.mActivePointerId);
             float yVelocity = this.mVelocityTracker.getYVelocity(this.mActivePointerId);
-            int i3 = xVelocity > BitmapDescriptorFactory.HUE_RED ? 8 : 4;
+            int i3 = xVelocity > 0.0f ? 8 : 4;
             float fAbs = Math.abs(xVelocity);
             if ((i3 & i) != 0 && i2 == i3 && fAbs >= this.mCallback.getSwipeEscapeVelocity(this.mSwipeEscapeVelocity) && fAbs > Math.abs(yVelocity)) {
                 return i3;
@@ -854,13 +851,13 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
         if ((i & 3) == 0) {
             return 0;
         }
-        int i2 = this.mDy > BitmapDescriptorFactory.HUE_RED ? 2 : 1;
+        int i2 = this.mDy > 0.0f ? 2 : 1;
         VelocityTracker velocityTracker = this.mVelocityTracker;
         if (velocityTracker != null && this.mActivePointerId > -1) {
             velocityTracker.computeCurrentVelocity(1000, this.mCallback.getSwipeVelocityThreshold(this.mMaxSwipeVelocity));
             float xVelocity = this.mVelocityTracker.getXVelocity(this.mActivePointerId);
             float yVelocity = this.mVelocityTracker.getYVelocity(this.mActivePointerId);
-            int i3 = yVelocity > BitmapDescriptorFactory.HUE_RED ? 2 : 1;
+            int i3 = yVelocity > 0.0f ? 2 : 1;
             float fAbs = Math.abs(yVelocity);
             if ((i3 & i) != 0 && i3 == i2 && fAbs >= this.mCallback.getSwipeEscapeVelocity(this.mSwipeEscapeVelocity) && fAbs > Math.abs(xVelocity)) {
                 return i3;
@@ -994,7 +991,7 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
         }
 
         boolean hasSwipeFlag(RecyclerView recyclerView, RecyclerView.ViewHolder viewHolder) {
-            return (getAbsoluteMovementFlags(recyclerView, viewHolder) & MotionEventCompat.ACTION_POINTER_INDEX_MASK) != 0;
+            return (getAbsoluteMovementFlags(recyclerView, viewHolder) & 65280) != 0;
         }
 
         @SuppressLint({"UnknownNullness"})
@@ -1080,7 +1077,7 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
                 RecoverAnimation recoverAnimation = (RecoverAnimation) list.get(i2);
                 recoverAnimation.update();
                 int iSave = canvas.save();
-                onChildDraw(canvas, recyclerView, recoverAnimation.mViewHolder, recoverAnimation.f150mX, recoverAnimation.f151mY, recoverAnimation.mActionState, false);
+                onChildDraw(canvas, recyclerView, recoverAnimation.mViewHolder, recoverAnimation.mX, recoverAnimation.mY, recoverAnimation.mActionState, false);
                 canvas.restoreToCount(iSave);
             }
             if (viewHolder != null) {
@@ -1096,7 +1093,7 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
             for (int i2 = 0; i2 < size; i2++) {
                 RecoverAnimation recoverAnimation = (RecoverAnimation) list.get(i2);
                 int iSave = canvas.save();
-                onChildDrawOver(canvas, recyclerView, recoverAnimation.mViewHolder, recoverAnimation.f150mX, recoverAnimation.f151mY, recoverAnimation.mActionState, false);
+                onChildDrawOver(canvas, recyclerView, recoverAnimation.mViewHolder, recoverAnimation.mX, recoverAnimation.mY, recoverAnimation.mActionState, false);
                 canvas.restoreToCount(iSave);
             }
             if (viewHolder != null) {
@@ -1142,7 +1139,7 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
         }
 
         public int interpolateOutOfBoundsScroll(@NonNull RecyclerView recyclerView, int i, int i2, int i3, long j) {
-            int iSignum = (int) (((int) (((int) Math.signum(i2)) * getMaxDragScroll(recyclerView) * sDragViewScrollCapInterpolator.getInterpolation(Math.min(1.0f, (Math.abs(i2) * 1.0f) / i)))) * sDragScrollInterpolator.getInterpolation(j <= 2000 ? j / 2000.0f : 1.0f));
+            int iSignum = (int) (((int) (((int) Math.signum(i2)) * getMaxDragScroll(recyclerView) * sDragViewScrollCapInterpolator.getInterpolation(Math.min(1.0f, (Math.abs(i2) * 1.0f) / i)))) * sDragScrollInterpolator.getInterpolation(j <= ApiErrorConstants.QUERY_PARAMS_MAX_SIZE ? j / 2000.0f : 1.0f));
             if (iSignum == 0) {
                 return i2 > 0 ? 1 : -1;
             }
@@ -1214,8 +1211,8 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
                     ItemTouchHelper itemTouchHelper2 = ItemTouchHelper.this;
                     itemTouchHelper2.mInitialTouchX = x;
                     itemTouchHelper2.mInitialTouchY = y;
-                    itemTouchHelper2.mDy = BitmapDescriptorFactory.HUE_RED;
-                    itemTouchHelper2.mDx = BitmapDescriptorFactory.HUE_RED;
+                    itemTouchHelper2.mDy = 0.0f;
+                    itemTouchHelper2.mDx = 0.0f;
                     if (itemTouchHelper2.mCallback.isLongPressDragEnabled()) {
                         ItemTouchHelper.this.select(childViewHolder, 2);
                     }
@@ -1235,12 +1232,8 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
         final float mTargetY;
         final ValueAnimator mValueAnimator;
         final RecyclerView.ViewHolder mViewHolder;
-
-        /* JADX INFO: renamed from: mX */
-        float f150mX;
-
-        /* JADX INFO: renamed from: mY */
-        float f151mY;
+        float mX;
+        float mY;
         boolean mOverridden = false;
         boolean mEnded = false;
 
@@ -1260,7 +1253,7 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
             this.mStartDy = f2;
             this.mTargetX = f3;
             this.mTargetY = f4;
-            ValueAnimator valueAnimatorOfFloat = ValueAnimator.ofFloat(BitmapDescriptorFactory.HUE_RED, 1.0f);
+            ValueAnimator valueAnimatorOfFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
             this.mValueAnimator = valueAnimatorOfFloat;
             valueAnimatorOfFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: androidx.recyclerview.widget.ItemTouchHelper.RecoverAnimation.1
                 @Override // android.animation.ValueAnimator.AnimatorUpdateListener
@@ -1270,7 +1263,7 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
             });
             valueAnimatorOfFloat.setTarget(viewHolder.itemView);
             valueAnimatorOfFloat.addListener(this);
-            setFraction(BitmapDescriptorFactory.HUE_RED);
+            setFraction(0.0f);
         }
 
         public void setDuration(long j) {
@@ -1294,16 +1287,16 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
             float f = this.mStartDx;
             float f2 = this.mTargetX;
             if (f == f2) {
-                this.f150mX = this.mViewHolder.itemView.getTranslationX();
+                this.mX = this.mViewHolder.itemView.getTranslationX();
             } else {
-                this.f150mX = f + (this.mFraction * (f2 - f));
+                this.mX = f + (this.mFraction * (f2 - f));
             }
             float f3 = this.mStartDy;
             float f4 = this.mTargetY;
             if (f3 == f4) {
-                this.f151mY = this.mViewHolder.itemView.getTranslationY();
+                this.mY = this.mViewHolder.itemView.getTranslationY();
             } else {
-                this.f151mY = f3 + (this.mFraction * (f4 - f3));
+                this.mY = f3 + (this.mFraction * (f4 - f3));
             }
         }
 

@@ -6,7 +6,7 @@ import com.contentsquare.android.core.features.config.Configuration;
 import com.contentsquare.android.core.features.http.HttpConnection;
 import com.contentsquare.android.core.utils.BuildConfigInstantiable;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ConfigDownloaderFactory {
 
     @NonNull

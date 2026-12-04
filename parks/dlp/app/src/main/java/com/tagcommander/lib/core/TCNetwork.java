@@ -2,7 +2,7 @@ package com.tagcommander.lib.core;
 
 import org.json.JSONObject;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class TCNetwork extends TCAdditionalProperties {
     private static volatile TCNetwork INSTANCE;
     public Boolean bluetooth;

@@ -1,7 +1,5 @@
 package com.google.gson.internal.bind;
 
-import androidx.camera.video.AudioStats;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.gson.FieldNamingStrategy;
 import com.google.gson.Gson;
 import com.google.gson.JsonIOException;
@@ -42,7 +40,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class ReflectiveTypeAdapterFactory implements TypeAdapterFactory {
     private final ConstructorConstructor constructorConstructor;
     private final Excluder excluder;
@@ -454,8 +452,8 @@ public final class ReflectiveTypeAdapterFactory implements TypeAdapterFactory {
             map.put(Short.TYPE, (short) 0);
             map.put(Integer.TYPE, 0);
             map.put(Long.TYPE, 0L);
-            map.put(Float.TYPE, Float.valueOf(BitmapDescriptorFactory.HUE_RED));
-            map.put(Double.TYPE, Double.valueOf(AudioStats.AUDIO_AMPLITUDE_NONE));
+            map.put(Float.TYPE, Float.valueOf(0.0f));
+            map.put(Double.TYPE, Double.valueOf(0.0d));
             map.put(Character.TYPE, (char) 0);
             map.put(Boolean.TYPE, Boolean.FALSE);
             return map;

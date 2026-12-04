@@ -1,6 +1,6 @@
 package androidx.media3.extractor.wav;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class WavFormat {
     public final int averageBytesPerSecond;
     public final int bitsPerSample;

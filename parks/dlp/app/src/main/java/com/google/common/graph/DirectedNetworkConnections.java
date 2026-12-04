@@ -7,14 +7,13 @@ import java.util.Collections;
 import java.util.Map;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class DirectedNetworkConnections extends AbstractDirectedNetworkConnections {
     DirectedNetworkConnections(Map map, Map map2, int i) {
         super(map, map2, i);
     }
 
-    /* JADX INFO: renamed from: of */
-    static DirectedNetworkConnections m1628of() {
+    static DirectedNetworkConnections of() {
         return new DirectedNetworkConnections(HashBiMap.create(2), HashBiMap.create(2), 0);
     }
 

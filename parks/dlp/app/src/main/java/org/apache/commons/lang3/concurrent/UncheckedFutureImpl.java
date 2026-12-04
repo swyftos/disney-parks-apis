@@ -6,7 +6,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import org.apache.commons.lang3.exception.UncheckedInterruptedException;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class UncheckedFutureImpl extends AbstractFutureProxy implements UncheckedFuture {
     UncheckedFutureImpl(Future future) {
         super(future);

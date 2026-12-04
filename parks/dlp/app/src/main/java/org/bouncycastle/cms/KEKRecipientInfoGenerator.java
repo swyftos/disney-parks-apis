@@ -8,7 +8,7 @@ import org.bouncycastle.operator.GenericKey;
 import org.bouncycastle.operator.OperatorException;
 import org.bouncycastle.operator.SymmetricKeyWrapper;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class KEKRecipientInfoGenerator implements RecipientInfoGenerator {
     private final KEKIdentifier kekIdentifier;
     protected final SymmetricKeyWrapper wrapper;

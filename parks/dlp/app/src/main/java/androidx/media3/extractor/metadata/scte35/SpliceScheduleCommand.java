@@ -2,14 +2,14 @@ package androidx.media3.extractor.metadata.scte35;
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.util.ParsableByteArray;
 import androidx.media3.common.util.UnstableApi;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class SpliceScheduleCommand extends SpliceCommand {
     public static final Parcelable.Creator<SpliceScheduleCommand> CREATOR = new Parcelable.Creator() { // from class: androidx.media3.extractor.metadata.scte35.SpliceScheduleCommand.1
@@ -90,9 +90,9 @@ public final class SpliceScheduleCommand extends SpliceCommand {
             if (z5) {
                 arrayList = arrayList2;
                 z = false;
-                j = C0740C.TIME_UNSET;
+                j = C.TIME_UNSET;
                 z2 = false;
-                j2 = C0740C.TIME_UNSET;
+                j2 = C.TIME_UNSET;
                 i = 0;
                 i2 = 0;
                 unsignedByte = 0;
@@ -102,7 +102,7 @@ public final class SpliceScheduleCommand extends SpliceCommand {
                 boolean z6 = (unsignedByte2 & 128) != 0;
                 boolean z7 = (unsignedByte2 & 64) != 0;
                 boolean z8 = (unsignedByte2 & 32) != 0;
-                long unsignedInt3 = z7 ? parsableByteArray.readUnsignedInt() : C0740C.TIME_UNSET;
+                long unsignedInt3 = z7 ? parsableByteArray.readUnsignedInt() : C.TIME_UNSET;
                 if (!z7) {
                     int unsignedByte3 = parsableByteArray.readUnsignedByte();
                     ArrayList arrayList3 = new ArrayList(unsignedByte3);
@@ -118,7 +118,7 @@ public final class SpliceScheduleCommand extends SpliceCommand {
                     z4 = z9;
                 } else {
                     z4 = false;
-                    unsignedInt = C0740C.TIME_UNSET;
+                    unsignedInt = C.TIME_UNSET;
                 }
                 int unsignedShort = parsableByteArray.readUnsignedShort();
                 int unsignedByte5 = parsableByteArray.readUnsignedByte();

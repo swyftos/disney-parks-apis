@@ -10,7 +10,7 @@ import org.bouncycastle.bcpg.SymmetricKeyAlgorithmTags;
 import org.bouncycastle.openpgp.operator.PGPDigestCalculator;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class PGPEncryptedData implements SymmetricKeyAlgorithmTags {
     InputStreamPacket encData;
     InputStream encStream;
@@ -19,9 +19,7 @@ public abstract class PGPEncryptedData implements SymmetricKeyAlgorithmTags {
 
     protected class TruncatedStream extends InputStream {
         int bufPtr;
-
-        /* JADX INFO: renamed from: in */
-        InputStream f4796in;
+        InputStream in;
         int[] lookAhead = new int[22];
 
         TruncatedStream(InputStream inputStream) throws IOException {
@@ -30,7 +28,7 @@ public abstract class PGPEncryptedData implements SymmetricKeyAlgorithmTags {
                 int[] iArr = this.lookAhead;
                 if (i == iArr.length) {
                     this.bufPtr = 0;
-                    this.f4796in = inputStream;
+                    this.in = inputStream;
                     return;
                 } else {
                     int i2 = inputStream.read();
@@ -67,7 +65,7 @@ public abstract class PGPEncryptedData implements SymmetricKeyAlgorithmTags {
 
         @Override // java.io.InputStream
         public int read() throws IOException {
-            int i = this.f4796in.read();
+            int i = this.in.read();
             if (i < 0) {
                 return -1;
             }

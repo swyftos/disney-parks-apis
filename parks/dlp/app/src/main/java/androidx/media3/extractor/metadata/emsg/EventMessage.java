@@ -11,7 +11,7 @@ import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class EventMessage implements Metadata.Entry {
 
@@ -22,9 +22,7 @@ public final class EventMessage implements Metadata.Entry {
     public static final String SCTE35_SCHEME_ID = "urn:scte:scte35:2014:bin";
     public final long durationMs;
     private int hashCode;
-
-    /* JADX INFO: renamed from: id */
-    public final long f125id;
+    public final long id;
     public final byte[] messageData;
     public final String schemeIdUri;
     public final String value;
@@ -51,7 +49,7 @@ public final class EventMessage implements Metadata.Entry {
         this.schemeIdUri = str;
         this.value = str2;
         this.durationMs = j;
-        this.f125id = j2;
+        this.id = j2;
         this.messageData = bArr;
     }
 
@@ -59,7 +57,7 @@ public final class EventMessage implements Metadata.Entry {
         this.schemeIdUri = (String) Util.castNonNull(parcel.readString());
         this.value = (String) Util.castNonNull(parcel.readString());
         this.durationMs = parcel.readLong();
-        this.f125id = parcel.readLong();
+        this.id = parcel.readLong();
         this.messageData = (byte[]) Util.castNonNull(parcel.createByteArray());
     }
 
@@ -96,7 +94,7 @@ public final class EventMessage implements Metadata.Entry {
             int iHashCode2 = str2 != null ? str2.hashCode() : 0;
             long j = this.durationMs;
             int i = (((iHashCode + iHashCode2) * 31) + ((int) (j ^ (j >>> 32)))) * 31;
-            long j2 = this.f125id;
+            long j2 = this.id;
             this.hashCode = ((i + ((int) (j2 ^ (j2 >>> 32)))) * 31) + Arrays.hashCode(this.messageData);
         }
         return this.hashCode;
@@ -110,11 +108,11 @@ public final class EventMessage implements Metadata.Entry {
             return false;
         }
         EventMessage eventMessage = (EventMessage) obj;
-        return this.durationMs == eventMessage.durationMs && this.f125id == eventMessage.f125id && Util.areEqual(this.schemeIdUri, eventMessage.schemeIdUri) && Util.areEqual(this.value, eventMessage.value) && Arrays.equals(this.messageData, eventMessage.messageData);
+        return this.durationMs == eventMessage.durationMs && this.id == eventMessage.id && Util.areEqual(this.schemeIdUri, eventMessage.schemeIdUri) && Util.areEqual(this.value, eventMessage.value) && Arrays.equals(this.messageData, eventMessage.messageData);
     }
 
     public String toString() {
-        return "EMSG: scheme=" + this.schemeIdUri + ", id=" + this.f125id + ", durationMs=" + this.durationMs + ", value=" + this.value;
+        return "EMSG: scheme=" + this.schemeIdUri + ", id=" + this.id + ", durationMs=" + this.durationMs + ", value=" + this.value;
     }
 
     @Override // android.os.Parcelable
@@ -122,7 +120,7 @@ public final class EventMessage implements Metadata.Entry {
         parcel.writeString(this.schemeIdUri);
         parcel.writeString(this.value);
         parcel.writeLong(this.durationMs);
-        parcel.writeLong(this.f125id);
+        parcel.writeLong(this.id);
         parcel.writeByteArray(this.messageData);
     }
 }

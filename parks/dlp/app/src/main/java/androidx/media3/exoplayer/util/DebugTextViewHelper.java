@@ -3,6 +3,7 @@ package androidx.media3.exoplayer.util;
 import android.annotation.SuppressLint;
 import android.os.Looper;
 import android.widget.TextView;
+import androidx.core.os.EnvironmentCompat;
 import androidx.media3.common.ColorInfo;
 import androidx.media3.common.Format;
 import androidx.media3.common.Player;
@@ -13,7 +14,7 @@ import androidx.media3.exoplayer.DecoderCounters;
 import androidx.media3.exoplayer.ExoPlayer;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class DebugTextViewHelper {
     private final ExoPlayer player;
     private boolean started;
@@ -70,7 +71,7 @@ public class DebugTextViewHelper {
         } else if (playbackState == 4) {
             str = "ended";
         } else {
-            str = "unknown";
+            str = EnvironmentCompat.MEDIA_UNKNOWN;
         }
         return String.format("playWhenReady:%s playbackState:%s item:%s", Boolean.valueOf(this.player.getPlayWhenReady()), str, Integer.valueOf(this.player.getCurrentMediaItemIndex()));
     }
@@ -83,7 +84,7 @@ public class DebugTextViewHelper {
         if (videoFormat == null || videoDecoderCounters == null) {
             return "";
         }
-        return "\n" + videoFormat.sampleMimeType + "(id:" + videoFormat.f102id + " r:" + videoSize.width + "x" + videoSize.height + getColorInfoString(videoFormat.colorInfo) + getPixelAspectRatioString(videoSize.pixelWidthHeightRatio) + getDecoderCountersBufferCountString(videoDecoderCounters) + " vfpo: " + getVideoFrameProcessingOffsetAverageString(videoDecoderCounters.totalVideoFrameProcessingOffsetUs, videoDecoderCounters.videoFrameProcessingOffsetCount) + ")";
+        return "\n" + videoFormat.sampleMimeType + "(id:" + videoFormat.id + " r:" + videoSize.width + "x" + videoSize.height + getColorInfoString(videoFormat.colorInfo) + getPixelAspectRatioString(videoSize.pixelWidthHeightRatio) + getDecoderCountersBufferCountString(videoDecoderCounters) + " vfpo: " + getVideoFrameProcessingOffsetAverageString(videoDecoderCounters.totalVideoFrameProcessingOffsetUs, videoDecoderCounters.videoFrameProcessingOffsetCount) + ")";
     }
 
     @UnstableApi
@@ -93,7 +94,7 @@ public class DebugTextViewHelper {
         if (audioFormat == null || audioDecoderCounters == null) {
             return "";
         }
-        return "\n" + audioFormat.sampleMimeType + "(id:" + audioFormat.f102id + " hz:" + audioFormat.sampleRate + " ch:" + audioFormat.channelCount + getDecoderCountersBufferCountString(audioDecoderCounters) + ")";
+        return "\n" + audioFormat.sampleMimeType + "(id:" + audioFormat.id + " hz:" + audioFormat.sampleRate + " ch:" + audioFormat.channelCount + getDecoderCountersBufferCountString(audioDecoderCounters) + ")";
     }
 
     private static String getDecoderCountersBufferCountString(DecoderCounters decoderCounters) {

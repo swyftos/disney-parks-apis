@@ -1,6 +1,6 @@
 package com.facebook.drawee;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class R {
 
     public static final class attr {
@@ -8,46 +8,46 @@ public final class R {
         public static int actualImageScaleType = 0x7f04002b;
         public static int actualImageUri = 0x7f04002c;
         public static int backgroundImage = 0x7f040062;
-        public static int fadeDuration = 0x7f040212;
-        public static int failureImage = 0x7f040213;
-        public static int failureImageScaleType = 0x7f040214;
-        public static int overlayImage = 0x7f0403e0;
-        public static int placeholderImage = 0x7f0403fd;
-        public static int placeholderImageScaleType = 0x7f0403fe;
-        public static int pressedStateOverlayImage = 0x7f04041b;
-        public static int progressBarAutoRotateInterval = 0x7f04041f;
-        public static int progressBarImage = 0x7f040420;
-        public static int progressBarImageScaleType = 0x7f040421;
-        public static int retryImage = 0x7f04043e;
-        public static int retryImageScaleType = 0x7f04043f;
-        public static int roundAsCircle = 0x7f040445;
-        public static int roundBottomEnd = 0x7f040446;
-        public static int roundBottomLeft = 0x7f040447;
-        public static int roundBottomRight = 0x7f040448;
-        public static int roundBottomStart = 0x7f040449;
-        public static int roundTopEnd = 0x7f04044b;
-        public static int roundTopLeft = 0x7f04044c;
-        public static int roundTopRight = 0x7f04044d;
-        public static int roundTopStart = 0x7f04044e;
-        public static int roundWithOverlayColor = 0x7f04044f;
-        public static int roundedCornerRadius = 0x7f040450;
-        public static int roundingBorderColor = 0x7f040451;
-        public static int roundingBorderPadding = 0x7f040452;
-        public static int roundingBorderWidth = 0x7f040453;
-        public static int viewAspectRatio = 0x7f0405bd;
+        public static int fadeDuration = 0x7f040211;
+        public static int failureImage = 0x7f040212;
+        public static int failureImageScaleType = 0x7f040213;
+        public static int overlayImage = 0x7f0403df;
+        public static int placeholderImage = 0x7f0403fc;
+        public static int placeholderImageScaleType = 0x7f0403fd;
+        public static int pressedStateOverlayImage = 0x7f04041a;
+        public static int progressBarAutoRotateInterval = 0x7f04041e;
+        public static int progressBarImage = 0x7f04041f;
+        public static int progressBarImageScaleType = 0x7f040420;
+        public static int retryImage = 0x7f04043d;
+        public static int retryImageScaleType = 0x7f04043e;
+        public static int roundAsCircle = 0x7f040444;
+        public static int roundBottomEnd = 0x7f040445;
+        public static int roundBottomLeft = 0x7f040446;
+        public static int roundBottomRight = 0x7f040447;
+        public static int roundBottomStart = 0x7f040448;
+        public static int roundTopEnd = 0x7f04044a;
+        public static int roundTopLeft = 0x7f04044b;
+        public static int roundTopRight = 0x7f04044c;
+        public static int roundTopStart = 0x7f04044d;
+        public static int roundWithOverlayColor = 0x7f04044e;
+        public static int roundedCornerRadius = 0x7f04044f;
+        public static int roundingBorderColor = 0x7f040450;
+        public static int roundingBorderPadding = 0x7f040451;
+        public static int roundingBorderWidth = 0x7f040452;
+        public static int viewAspectRatio = 0x7f0405bb;
     }
 
     public static final class id {
         public static int center = 0x7f0a008e;
         public static int centerCrop = 0x7f0a008f;
         public static int centerInside = 0x7f0a0090;
-        public static int fitBottomStart = 0x7f0a0172;
-        public static int fitCenter = 0x7f0a0173;
-        public static int fitEnd = 0x7f0a0174;
-        public static int fitStart = 0x7f0a0175;
-        public static int fitXY = 0x7f0a0177;
-        public static int focusCrop = 0x7f0a017e;
-        public static int none = 0x7f0a021e;
+        public static int fitBottomStart = 0x7f0a0171;
+        public static int fitCenter = 0x7f0a0172;
+        public static int fitEnd = 0x7f0a0173;
+        public static int fitStart = 0x7f0a0174;
+        public static int fitXY = 0x7f0a0176;
+        public static int focusCrop = 0x7f0a017d;
+        public static int none = 0x7f0a021d;
     }
 
     public static final class styleable {
@@ -110,7 +110,7 @@ public final class R {
         public static int SimpleDraweeView_roundingBorderPadding = 0x0000001b;
         public static int SimpleDraweeView_roundingBorderWidth = 0x0000001c;
         public static int SimpleDraweeView_viewAspectRatio = 0x0000001d;
-        public static int[] GenericDraweeHierarchy = {2130968619, 2130968674, 2130969106, 2130969107, 2130969108, 2130969568, 2130969597, 2130969598, 2130969627, 2130969631, 2130969632, 2130969633, 2130969662, 2130969663, 2130969669, 2130969670, 2130969671, 2130969672, 2130969673, 2130969675, 2130969676, 2130969677, 2130969678, 2130969679, 2130969680, 2130969681, 2130969682, 2130969683, 2130970045};
-        public static int[] SimpleDraweeView = {2130968618, 2130968620, 2130968674, 2130969106, 2130969107, 2130969108, 2130969568, 2130969597, 2130969598, 2130969627, 2130969631, 2130969632, 2130969633, 2130969662, 2130969663, 2130969669, 2130969670, 2130969671, 2130969672, 2130969673, 2130969675, 2130969676, 2130969677, 2130969678, 2130969679, 2130969680, 2130969681, 2130969682, 2130969683, 2130970045};
+        public static int[] GenericDraweeHierarchy = {2130968619, 2130968674, 2130969105, 2130969106, 2130969107, 2130969567, 2130969596, 2130969597, 2130969626, 2130969630, 2130969631, 2130969632, 2130969661, 2130969662, 2130969668, 2130969669, 2130969670, 2130969671, 2130969672, 2130969674, 2130969675, 2130969676, 2130969677, 2130969678, 2130969679, 2130969680, 2130969681, 2130969682, 2130970043};
+        public static int[] SimpleDraweeView = {2130968618, 2130968620, 2130968674, 2130969105, 2130969106, 2130969107, 2130969567, 2130969596, 2130969597, 2130969626, 2130969630, 2130969631, 2130969632, 2130969661, 2130969662, 2130969668, 2130969669, 2130969670, 2130969671, 2130969672, 2130969674, 2130969675, 2130969676, 2130969677, 2130969678, 2130969679, 2130969680, 2130969681, 2130969682, 2130970043};
     }
 }

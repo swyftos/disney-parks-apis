@@ -3,21 +3,18 @@ package com.rnmaps.maps;
 import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.uimanager.ThemedReactContext;
 import com.facebook.react.uimanager.ViewGroupManager;
-import com.facebook.react.uimanager.ViewProps;
 import com.facebook.react.uimanager.annotations.ReactProp;
-import com.google.android.gms.maps.model.GroundOverlayOptions;
+import com.google.android.material.color.MaterialColors;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class MapUrlTileManager extends ViewGroupManager<MapUrlTile> {
     public MapUrlTileManager(ReactApplicationContext reactApplicationContext) {
     }
 
-    @Override // com.facebook.react.uimanager.ViewManager, com.facebook.react.bridge.NativeModule
     public String getName() {
         return "AIRMapUrlTile";
     }
 
-    @Override // com.facebook.react.uimanager.ViewManager
     public MapUrlTile createViewInstance(ThemedReactContext themedReactContext) {
         return new MapUrlTile(themedReactContext);
     }
@@ -27,8 +24,7 @@ public class MapUrlTileManager extends ViewGroupManager<MapUrlTile> {
         mapUrlTile.setUrlTemplate(str);
     }
 
-    @Override // com.facebook.react.uimanager.BaseViewManager
-    @ReactProp(defaultFloat = GroundOverlayOptions.NO_DIMENSION, name = ViewProps.Z_INDEX)
+    @ReactProp(defaultFloat = -1.0f, name = "zIndex")
     public void setZIndex(MapUrlTile mapUrlTile, float f) {
         mapUrlTile.setZIndex(f);
     }
@@ -78,8 +74,7 @@ public class MapUrlTileManager extends ViewGroupManager<MapUrlTile> {
         mapUrlTile.setOfflineMode(z);
     }
 
-    @Override // com.facebook.react.uimanager.BaseViewManager
-    @ReactProp(defaultFloat = 1.0f, name = ViewProps.OPACITY)
+    @ReactProp(defaultFloat = MaterialColors.ALPHA_FULL, name = "opacity")
     public void setOpacity(MapUrlTile mapUrlTile, float f) {
         mapUrlTile.setOpacity(f);
     }

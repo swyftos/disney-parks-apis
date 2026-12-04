@@ -3,7 +3,7 @@ package androidx.core.text;
 import android.text.TextUtils;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class TextUtilsCompat {
     public static String htmlEncode(String str) {
         return TextUtils.htmlEncode(str);

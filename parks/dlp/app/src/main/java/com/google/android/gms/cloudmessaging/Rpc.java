@@ -17,10 +17,6 @@ import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.TaskCompletionSource;
 import com.google.android.gms.tasks.Tasks;
-import com.google.firebase.iid.GmsRpc;
-import com.google.firebase.messaging.Constants;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
-import gherkin.GherkinLanguageConstants;
 import java.io.IOException;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ScheduledExecutorService;
@@ -30,7 +26,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class Rpc {
     private static int zza;
     private static PendingIntent zzb;
@@ -58,7 +54,7 @@ public class Rpc {
             Object obj = message.obj;
             if (obj instanceof Intent) {
                 Intent intent = (Intent) obj;
-                intent.setExtrasClassLoader(new zza.C8154zza());
+                intent.setExtrasClassLoader(new zza.C0004zza());
                 if (intent.hasExtra("google.messenger")) {
                     Parcelable parcelableExtra = intent.getParcelableExtra("google.messenger");
                     if (parcelableExtra instanceof zza) {
@@ -83,7 +79,7 @@ public class Rpc {
                     stringExtra = intent2.getStringExtra("unregistered");
                 }
                 if (stringExtra == null) {
-                    String stringExtra2 = intent2.getStringExtra(Constants.IPC_BUNDLE_KEY_SEND_ERROR);
+                    String stringExtra2 = intent2.getStringExtra("error");
                     if (stringExtra2 == null) {
                         String strValueOf2 = String.valueOf(intent2.getExtras());
                         StringBuilder sb = new StringBuilder(strValueOf2.length() + 49);
@@ -95,7 +91,7 @@ public class Rpc {
                     if (Log.isLoggable("Rpc", 3)) {
                         Log.d("Rpc", stringExtra2.length() != 0 ? "Received InstanceID error ".concat(stringExtra2) : new String("Received InstanceID error "));
                     }
-                    if (stringExtra2.startsWith(GherkinLanguageConstants.TABLE_CELL_SEPARATOR)) {
+                    if (stringExtra2.startsWith("|")) {
                         String[] strArrSplit = stringExtra2.split("\\|");
                         if (strArrSplit.length <= 2 || !"ID".equals(strArrSplit[1])) {
                             Log.w("Rpc", stringExtra2.length() != 0 ? "Unexpected structured response ".concat(stringExtra2) : new String("Unexpected structured response "));
@@ -106,11 +102,11 @@ public class Rpc {
                         if (strSubstring.startsWith(":")) {
                             strSubstring = strSubstring.substring(1);
                         }
-                        zza(str, intent2.putExtra(Constants.IPC_BUNDLE_KEY_SEND_ERROR, strSubstring).getExtras());
+                        zza(str, intent2.putExtra("error", strSubstring).getExtras());
                         return;
                     }
                     synchronized (this.zzd) {
-                        for (int i = 0; i < this.zzd.getSize(); i++) {
+                        for (int i = 0; i < this.zzd.size(); i++) {
                             try {
                                 zza((String) this.zzd.keyAt(i), intent2.getExtras());
                             } catch (Throwable th) {
@@ -149,7 +145,7 @@ public class Rpc {
                 intent2.setPackage("com.google.example.invalidpackage");
                 zzb = PendingIntent.getBroadcast(context, 0, intent2, 0);
             }
-            intent.putExtra(TCEventPropertiesNames.TCA_APP, zzb);
+            intent.putExtra("app", zzb);
         } catch (Throwable th) {
             throw th;
         }
@@ -226,7 +222,7 @@ public class Rpc {
         StringBuilder sb = new StringBuilder(String.valueOf(strZza).length() + 5);
         sb.append("|ID|");
         sb.append(strZza);
-        sb.append(GherkinLanguageConstants.TABLE_CELL_SEPARATOR);
+        sb.append("|");
         intent.putExtra("kid", sb.toString());
         if (Log.isLoggable("Rpc", 3)) {
             String strValueOf = String.valueOf(intent.getExtras());
@@ -327,6 +323,6 @@ public class Rpc {
             sb.append(strValueOf);
             Log.d("Rpc", sb.toString());
         }
-        throw new IOException(GmsRpc.ERROR_SERVICE_NOT_AVAILABLE, task.getException());
+        throw new IOException("SERVICE_NOT_AVAILABLE", task.getException());
     }
 }

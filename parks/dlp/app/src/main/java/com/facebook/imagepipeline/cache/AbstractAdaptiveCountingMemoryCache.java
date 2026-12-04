@@ -11,6 +11,7 @@ import com.facebook.common.memory.MemoryTrimType;
 import com.facebook.common.references.CloseableReference;
 import com.facebook.common.references.ResourceReleaser;
 import com.facebook.infer.annotation.Nullsafe;
+import com.fasterxml.jackson.core.JsonLocation;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
@@ -19,7 +20,7 @@ import javax.annotation.Nullable;
 import javax.annotation.concurrent.GuardedBy;
 import javax.annotation.concurrent.ThreadSafe;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @ThreadSafe
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public abstract class AbstractAdaptiveCountingMemoryCache<K, V> implements CountingMemoryCache<K, V> {
@@ -50,7 +51,7 @@ public abstract class AbstractAdaptiveCountingMemoryCache<K, V> implements Count
     protected abstract void logIllegalLfuFraction();
 
     public AbstractAdaptiveCountingMemoryCache(Supplier<MemoryCacheParams> supplier, MemoryCache.CacheTrimStrategy cacheTrimStrategy, ValueDescriptor<V> valueDescriptor, int i, int i2, int i3, int i4) {
-        FLog.m1279d("AbstractArcCountingMemoryCache", "Create Adaptive Replacement Cache");
+        FLog.d("AbstractArcCountingMemoryCache", "Create Adaptive Replacement Cache");
         this.mValueDescriptor = valueDescriptor;
         this.mLeastFrequentlyUsedExclusiveEntries = new CountingLruMap(wrapValueDescriptor(valueDescriptor));
         this.mMostFrequentlyUsedExclusiveEntries = new CountingLruMap(wrapValueDescriptor(valueDescriptor));
@@ -64,7 +65,7 @@ public abstract class AbstractAdaptiveCountingMemoryCache<K, V> implements Count
         this.mLeastFrequentlyUsedKeysGhostList = new IntMapArrayList(i3);
         this.mMostFrequentlyUsedKeysGhostList = new ArrayList(i3);
         if (i4 < 100 || i4 > 900) {
-            this.mLFUFractionPromil = 500;
+            this.mLFUFractionPromil = JsonLocation.MAX_CONTENT_SNIPPET;
             logIllegalLfuFraction();
         } else {
             this.mLFUFractionPromil = i4;
@@ -116,11 +117,11 @@ public abstract class AbstractAdaptiveCountingMemoryCache<K, V> implements Count
                     closeableReferenceReferenceToClose = null;
                 }
                 if (canCacheNewValue(closeableReference.get())) {
-                    CountingMemoryCache.Entry entryM1357of = CountingMemoryCache.Entry.m1357of(k, closeableReference, entryStateObserver);
+                    CountingMemoryCache.Entry entryOf = CountingMemoryCache.Entry.of(k, closeableReference, entryStateObserver);
                     Integer value = this.mLeastFrequentlyUsedKeysGhostList.getValue(k);
-                    entryM1357of.accessCount = value != null ? value.intValue() : 0;
-                    this.mCachedEntries.put(k, entryM1357of);
-                    closeableReferenceNewClientReference = newClientReference(entryM1357of);
+                    entryOf.accessCount = value != null ? value.intValue() : 0;
+                    this.mCachedEntries.put(k, entryOf);
+                    closeableReferenceNewClientReference = newClientReference(entryOf);
                 }
             } catch (Throwable th) {
                 throw th;
@@ -218,7 +219,7 @@ public abstract class AbstractAdaptiveCountingMemoryCache<K, V> implements Count
 
     private synchronized CloseableReference newClientReference(final CountingMemoryCache.Entry entry) {
         increaseCounters(entry);
-        return CloseableReference.m1347of(entry.valueRef.get(), (ResourceReleaser<V>) new ResourceReleaser() { // from class: com.facebook.imagepipeline.cache.AbstractAdaptiveCountingMemoryCache.2
+        return CloseableReference.of(entry.valueRef.get(), (ResourceReleaser<V>) new ResourceReleaser() { // from class: com.facebook.imagepipeline.cache.AbstractAdaptiveCountingMemoryCache.2
             @Override // com.facebook.common.references.ResourceReleaser
             public void release(Object obj) {
                 AbstractAdaptiveCountingMemoryCache.this.releaseClientReference(entry);

@@ -8,7 +8,7 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Member;
 import java.lang.reflect.Method;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public interface VisibilityChecker<T extends VisibilityChecker<T>> {
     boolean isCreatorVisible(AnnotatedMember annotatedMember);
 
@@ -132,7 +132,7 @@ public interface VisibilityChecker<T extends VisibilityChecker<T>> {
 
         @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.introspect.VisibilityChecker
         public Std withVisibility(PropertyAccessor propertyAccessor, JsonAutoDetect.Visibility visibility) {
-            switch (C67061.$SwitchMap$com$fasterxml$jackson$annotation$PropertyAccessor[propertyAccessor.ordinal()]) {
+            switch (AnonymousClass1.$SwitchMap$com$fasterxml$jackson$annotation$PropertyAccessor[propertyAccessor.ordinal()]) {
                 case 1:
                     return withGetterVisibility(visibility);
                 case 2:
@@ -250,8 +250,8 @@ public interface VisibilityChecker<T extends VisibilityChecker<T>> {
         }
     }
 
-    /* JADX INFO: renamed from: io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.introspect.VisibilityChecker$1 */
-    static /* synthetic */ class C67061 {
+    /* JADX INFO: renamed from: io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.introspect.VisibilityChecker$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$fasterxml$jackson$annotation$PropertyAccessor;
 
         static {

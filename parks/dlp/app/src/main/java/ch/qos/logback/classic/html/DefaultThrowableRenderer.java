@@ -7,7 +7,7 @@ import ch.qos.logback.core.CoreConstants;
 import ch.qos.logback.core.helpers.Transform;
 import ch.qos.logback.core.html.IThrowableRenderer;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class DefaultThrowableRenderer implements IThrowableRenderer<ILoggingEvent> {
     public void printFirstLine(StringBuilder sb, IThrowableProxy iThrowableProxy) {
         if (iThrowableProxy.getCommonFrames() > 0) {

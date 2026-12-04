@@ -5,7 +5,7 @@ import java.security.cert.CertPathValidatorException;
 import java.util.Collection;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class PKIXAttrCertChecker implements Cloneable {
     public abstract void check(X509AttributeCertificate x509AttributeCertificate, CertPath certPath, CertPath certPath2, Collection collection) throws CertPathValidatorException;
 

@@ -1,8 +1,7 @@
 package org.bouncycastle.crypto.macs;
 
-import androidx.media3.extractor.p007ts.TsExtractor;
-import com.contentsquare.android.api.Currencies;
-import com.google.android.material.internal.ViewUtils;
+import org.bouncycastle.asn1.cmp.PKIFailureInfo;
+import org.bouncycastle.asn1.eac.CertificateHolderAuthorization;
 import org.bouncycastle.crypto.BlockCipher;
 import org.bouncycastle.crypto.CipherParameters;
 import org.bouncycastle.crypto.Mac;
@@ -11,11 +10,9 @@ import org.bouncycastle.crypto.paddings.ISO7816d4Padding;
 import org.bouncycastle.crypto.params.KeyParameter;
 import org.bouncycastle.util.Pack;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class CMac implements Mac {
-
-    /* JADX INFO: renamed from: Lu */
-    private byte[] f4441Lu;
+    private byte[] Lu;
     private byte[] Lu2;
     private byte[] ZEROES;
     private byte[] buf;
@@ -61,14 +58,14 @@ public class CMac implements Mac {
 
     private static byte[] lookupPoly(int i) {
         int i2 = i * 8;
-        int i3 = TsExtractor.TS_STREAM_TYPE_E_AC3;
+        int i3 = 135;
         switch (i2) {
             case 64:
-            case Currencies.GTQ /* 320 */:
+            case 320:
                 i3 = 27;
                 break;
             case 128:
-            case 192:
+            case CertificateHolderAuthorization.CVCA /* 192 */:
                 break;
             case 160:
                 i3 = 45;
@@ -88,13 +85,13 @@ public class CMac implements Mac {
             case 512:
                 i3 = 293;
                 break;
-            case ViewUtils.EDGE_TO_EDGE_FLAGS /* 768 */:
+            case 768:
                 i3 = 655377;
                 break;
             case 1024:
                 i3 = 524355;
                 break;
-            case 2048:
+            case PKIFailureInfo.wrongIntegrity /* 2048 */:
                 i3 = 548865;
                 break;
             default:
@@ -121,7 +118,7 @@ public class CMac implements Mac {
     public int doFinal(byte[] bArr, int i) {
         byte[] bArr2;
         if (this.bufOff == this.cipher.getBlockSize()) {
-            bArr2 = this.f4441Lu;
+            bArr2 = this.Lu;
         } else {
             new ISO7816d4Padding().addPadding(this.buf, this.bufOff);
             bArr2 = this.Lu2;
@@ -159,7 +156,7 @@ public class CMac implements Mac {
         byte[] bArr2 = new byte[bArr.length];
         this.cipher.processBlock(bArr, 0, bArr2, 0);
         byte[] bArrDoubleLu = doubleLu(bArr2);
-        this.f4441Lu = bArrDoubleLu;
+        this.Lu = bArrDoubleLu;
         this.Lu2 = doubleLu(bArrDoubleLu);
         reset();
     }

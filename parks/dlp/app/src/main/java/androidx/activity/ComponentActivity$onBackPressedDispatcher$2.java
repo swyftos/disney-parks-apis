@@ -7,7 +7,7 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.Lambda;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class ComponentActivity$onBackPressedDispatcher$2 extends Lambda implements Function0 {
     final /* synthetic */ ComponentActivity this$0;
 
@@ -17,8 +17,8 @@ final class ComponentActivity$onBackPressedDispatcher$2 extends Lambda implement
         this.this$0 = componentActivity;
     }
 
-    @Override // kotlin.jvm.functions.Function0
-    public final OnBackPressedDispatcher invoke() {
+    /* JADX INFO: renamed from: invoke, reason: merged with bridge method [inline-methods] */
+    public final OnBackPressedDispatcher m14invoke() {
         final ComponentActivity componentActivity = this.this$0;
         final OnBackPressedDispatcher onBackPressedDispatcher = new OnBackPressedDispatcher(new Runnable() { // from class: androidx.activity.ComponentActivity$onBackPressedDispatcher$2$$ExternalSyntheticLambda0
             @Override // java.lang.Runnable
@@ -43,8 +43,8 @@ final class ComponentActivity$onBackPressedDispatcher$2 extends Lambda implement
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void invoke$lambda$0(ComponentActivity this$0) {
-        Intrinsics.checkNotNullParameter(this$0, "this$0");
+    public static final void invoke$lambda$0(ComponentActivity componentActivity) {
+        Intrinsics.checkNotNullParameter(componentActivity, "this$0");
         try {
             super/*android.app.Activity*/.onBackPressed();
         } catch (IllegalStateException e) {
@@ -59,9 +59,9 @@ final class ComponentActivity$onBackPressedDispatcher$2 extends Lambda implement
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final void invoke$lambda$2$lambda$1(ComponentActivity this$0, OnBackPressedDispatcher dispatcher) {
-        Intrinsics.checkNotNullParameter(this$0, "this$0");
-        Intrinsics.checkNotNullParameter(dispatcher, "$dispatcher");
-        this$0.addObserverForBackInvoker(dispatcher);
+    public static final void invoke$lambda$2$lambda$1(ComponentActivity componentActivity, OnBackPressedDispatcher onBackPressedDispatcher) {
+        Intrinsics.checkNotNullParameter(componentActivity, "this$0");
+        Intrinsics.checkNotNullParameter(onBackPressedDispatcher, "$dispatcher");
+        componentActivity.addObserverForBackInvoker(onBackPressedDispatcher);
     }
 }

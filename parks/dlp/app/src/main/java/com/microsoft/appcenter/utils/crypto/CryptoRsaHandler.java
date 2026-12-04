@@ -2,6 +2,7 @@ package com.microsoft.appcenter.utils.crypto;
 
 import android.content.Context;
 import android.security.KeyPairGeneratorSpec;
+import com.google.mlkit.vision.barcode.common.Barcode;
 import java.math.BigInteger;
 import java.security.InvalidAlgorithmParameterException;
 import java.security.InvalidKeyException;
@@ -16,7 +17,7 @@ import java.util.Calendar;
 import java.util.Date;
 import javax.security.auth.x500.X500Principal;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class CryptoRsaHandler implements CryptoHandler {
     CryptoRsaHandler() {
     }
@@ -31,7 +32,7 @@ class CryptoRsaHandler implements CryptoHandler {
         Calendar calendar = Calendar.getInstance();
         calendar.add(1, 1);
         KeyPairGenerator keyPairGenerator = KeyPairGenerator.getInstance("RSA", "AndroidKeyStore");
-        keyPairGenerator.initialize(new KeyPairGeneratorSpec.Builder(context).setAlias(str).setSubject(new X500Principal("CN=" + str)).setStartDate(new Date()).setEndDate(calendar.getTime()).setSerialNumber(BigInteger.TEN).setKeySize(2048).build());
+        keyPairGenerator.initialize(new KeyPairGeneratorSpec.Builder(context).setAlias(str).setSubject(new X500Principal("CN=" + str)).setStartDate(new Date()).setEndDate(calendar.getTime()).setSerialNumber(BigInteger.TEN).setKeySize(Barcode.FORMAT_PDF417).build());
         keyPairGenerator.generateKeyPair();
     }
 

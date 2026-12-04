@@ -10,10 +10,11 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
+import org.apache.commons.lang3.StringUtils;
 import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.Integers;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class SkeinParameterSpec implements AlgorithmParameterSpec {
     public static final int PARAM_TYPE_CONFIG = 4;
     public static final int PARAM_TYPE_KEY = 0;
@@ -72,9 +73,9 @@ public class SkeinParameterSpec implements AlgorithmParameterSpec {
                 ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
                 OutputStreamWriter outputStreamWriter = new OutputStreamWriter(byteArrayOutputStream, "UTF-8");
                 outputStreamWriter.write(new SimpleDateFormat("YYYYMMDD").format(date));
-                outputStreamWriter.write(" ");
+                outputStreamWriter.write(StringUtils.SPACE);
                 outputStreamWriter.write(str);
-                outputStreamWriter.write(" ");
+                outputStreamWriter.write(StringUtils.SPACE);
                 outputStreamWriter.write(str2);
                 outputStreamWriter.close();
                 return set(8, byteArrayOutputStream.toByteArray());
@@ -88,9 +89,9 @@ public class SkeinParameterSpec implements AlgorithmParameterSpec {
                 ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
                 OutputStreamWriter outputStreamWriter = new OutputStreamWriter(byteArrayOutputStream, "UTF-8");
                 outputStreamWriter.write(new SimpleDateFormat("YYYYMMDD", locale).format(date));
-                outputStreamWriter.write(" ");
+                outputStreamWriter.write(StringUtils.SPACE);
                 outputStreamWriter.write(str);
-                outputStreamWriter.write(" ");
+                outputStreamWriter.write(StringUtils.SPACE);
                 outputStreamWriter.write(str2);
                 outputStreamWriter.close();
                 return set(8, byteArrayOutputStream.toByteArray());

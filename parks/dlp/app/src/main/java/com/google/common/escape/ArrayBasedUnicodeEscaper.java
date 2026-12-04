@@ -4,9 +4,8 @@ import com.google.common.annotations.GwtCompatible;
 import com.google.common.base.Preconditions;
 import java.util.Map;
 import javax.annotation.CheckForNull;
-import kotlin.jvm.internal.CharCompanionObject;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible
 public abstract class ArrayBasedUnicodeEscaper extends UnicodeEscaper {
     private final char[][] replacements;
@@ -35,7 +34,7 @@ public abstract class ArrayBasedUnicodeEscaper extends UnicodeEscaper {
         this.safeMin = i;
         this.safeMax = i2;
         if (i >= 55296) {
-            this.safeMinChar = CharCompanionObject.MAX_VALUE;
+            this.safeMinChar = (char) 65535;
             this.safeMaxChar = (char) 0;
         } else {
             this.safeMinChar = (char) i;

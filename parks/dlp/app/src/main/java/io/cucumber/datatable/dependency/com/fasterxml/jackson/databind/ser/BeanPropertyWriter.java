@@ -1,11 +1,10 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.ser;
 
-import ch.qos.logback.core.CoreConstants;
 import gherkin.GherkinLanguageConstants;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.annotation.JsonInclude;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonGenerator;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.SerializableString;
-import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.p103io.SerializedString;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.io.SerializedString;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.JavaType;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.JsonMappingException;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.JsonNode;
@@ -40,7 +39,7 @@ import java.lang.reflect.Method;
 import java.lang.reflect.Type;
 import java.util.HashMap;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @JacksonStdImpl
 public class BeanPropertyWriter extends PropertyWriter implements Serializable {
     public static final Object MARKER_FOR_EMPTY = JsonInclude.Include.NON_EMPTY;
@@ -557,7 +556,7 @@ public class BeanPropertyWriter extends PropertyWriter implements Serializable {
         } else {
             sb.append(", static serializer of type " + this._serializer.getClass().getName());
         }
-        sb.append(CoreConstants.RIGHT_PARENTHESIS_CHAR);
+        sb.append(')');
         return sb.toString();
     }
 }

@@ -1,6 +1,6 @@
 package kotlin.math;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class Constants {
     public static final Constants INSTANCE = new Constants();
     public static final double LN2 = Math.log(2.0d);

@@ -1,19 +1,18 @@
 package kotlin.reflect.jvm.internal.impl.descriptors.annotations;
 
-import com.urbanairship.channel.AttributeMutation;
 import kotlin.enums.EnumEntries;
 import kotlin.enums.EnumEntriesKt;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.reflect.jvm.internal.impl.util.capitalizeDecapitalize.CapitalizeDecapitalizeKt;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public enum AnnotationUseSiteTarget {
     FIELD(null, 1, null),
     FILE(null, 1, null),
     PROPERTY(null, 1, null),
     PROPERTY_GETTER("get"),
-    PROPERTY_SETTER(AttributeMutation.ATTRIBUTE_ACTION_SET),
+    PROPERTY_SETTER("set"),
     RECEIVER(null, 1, null),
     CONSTRUCTOR_PARAMETER("param"),
     SETTER_PARAMETER("setparam"),

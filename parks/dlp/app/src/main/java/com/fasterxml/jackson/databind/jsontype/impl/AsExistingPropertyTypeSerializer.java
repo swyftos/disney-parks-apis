@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.databind.BeanProperty;
 import com.fasterxml.jackson.databind.jsontype.TypeIdResolver;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class AsExistingPropertyTypeSerializer extends AsPropertyTypeSerializer {
     public AsExistingPropertyTypeSerializer(TypeIdResolver typeIdResolver, BeanProperty beanProperty, String str) {
         super(typeIdResolver, beanProperty, str);
@@ -16,7 +16,7 @@ public class AsExistingPropertyTypeSerializer extends AsPropertyTypeSerializer {
     }
 
     @Override // com.fasterxml.jackson.databind.jsontype.impl.AsPropertyTypeSerializer, com.fasterxml.jackson.databind.jsontype.impl.AsArrayTypeSerializer, com.fasterxml.jackson.databind.jsontype.impl.TypeSerializerBase, com.fasterxml.jackson.databind.jsontype.TypeSerializer
-    public JsonTypeInfo.EnumC3332As getTypeInclusion() {
-        return JsonTypeInfo.EnumC3332As.EXISTING_PROPERTY;
+    public JsonTypeInfo.As getTypeInclusion() {
+        return JsonTypeInfo.As.EXISTING_PROPERTY;
     }
 }

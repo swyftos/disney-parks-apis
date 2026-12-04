@@ -6,6 +6,7 @@ import android.os.Parcelable;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import com.google.android.gms.common.annotation.KeepForSdk;
+import com.google.android.gms.common.internal.ImagesContract;
 import com.google.android.gms.common.internal.Objects;
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
@@ -14,7 +15,7 @@ import java.util.Locale;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "WebImageCreator")
 public final class WebImage extends AbstractSafeParcelable {
 
@@ -67,7 +68,7 @@ public final class WebImage extends AbstractSafeParcelable {
     public JSONObject toJson() {
         JSONObject jSONObject = new JSONObject();
         try {
-            jSONObject.put("url", this.zab.toString());
+            jSONObject.put(ImagesContract.URL, this.zab.toString());
             jSONObject.put("width", this.zac);
             jSONObject.put("height", this.zad);
         } catch (JSONException unused) {
@@ -109,9 +110,9 @@ public final class WebImage extends AbstractSafeParcelable {
     @KeepForSdk
     public WebImage(@NonNull JSONObject jSONObject) throws IllegalArgumentException {
         Uri uri = Uri.EMPTY;
-        if (jSONObject.has("url")) {
+        if (jSONObject.has(ImagesContract.URL)) {
             try {
-                uri = Uri.parse(jSONObject.getString("url"));
+                uri = Uri.parse(jSONObject.getString(ImagesContract.URL));
             } catch (JSONException unused) {
             }
         }

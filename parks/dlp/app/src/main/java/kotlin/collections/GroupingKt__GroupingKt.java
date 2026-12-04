@@ -1,5 +1,6 @@
 package kotlin.collections;
 
+import android.R;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -9,9 +10,8 @@ import kotlin.jvm.functions.Function3;
 import kotlin.jvm.functions.Function4;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
-import p000.WrappingViewGroup;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 abstract class GroupingKt__GroupingKt extends GroupingKt__GroupingJVMKt {
     /* JADX WARN: Type inference failed for: r2v1, types: [java.lang.Object] */
     @SinceKotlin(version = "1.1")
@@ -24,8 +24,8 @@ abstract class GroupingKt__GroupingKt extends GroupingKt__GroupingJVMKt {
         while (itSourceIterator.hasNext()) {
             ?? next = itSourceIterator.next();
             Object objKeyOf = grouping.keyOf(next);
-            WrappingViewGroup wrappingViewGroup = (Object) linkedHashMap.get(objKeyOf);
-            linkedHashMap.put(objKeyOf, operation.invoke(objKeyOf, wrappingViewGroup, next, Boolean.valueOf(wrappingViewGroup == null && !linkedHashMap.containsKey(objKeyOf))));
+            R.bool boolVar = (Object) linkedHashMap.get(objKeyOf);
+            linkedHashMap.put(objKeyOf, operation.invoke(objKeyOf, boolVar, next, Boolean.valueOf(boolVar == null && !linkedHashMap.containsKey(objKeyOf))));
         }
         return linkedHashMap;
     }
@@ -41,11 +41,11 @@ abstract class GroupingKt__GroupingKt extends GroupingKt__GroupingJVMKt {
         while (itSourceIterator.hasNext()) {
             ?? next = itSourceIterator.next();
             K kKeyOf = grouping.keyOf(next);
-            WrappingViewGroup wrappingViewGroup = (Object) linkedHashMap.get(kKeyOf);
-            if (wrappingViewGroup == null && !linkedHashMap.containsKey(kKeyOf)) {
-                wrappingViewGroup = (Object) r;
+            R.color colorVar = (Object) linkedHashMap.get(kKeyOf);
+            if (colorVar == null && !linkedHashMap.containsKey(kKeyOf)) {
+                colorVar = (Object) r;
             }
-            linkedHashMap.put(kKeyOf, operation.invoke(wrappingViewGroup, next));
+            linkedHashMap.put(kKeyOf, operation.invoke(colorVar, next));
         }
         return linkedHashMap;
     }
@@ -82,9 +82,9 @@ abstract class GroupingKt__GroupingKt extends GroupingKt__GroupingJVMKt {
         while (itSourceIterator.hasNext()) {
             S sInvoke = (Object) itSourceIterator.next();
             Object objKeyOf = grouping.keyOf(sInvoke);
-            WrappingViewGroup wrappingViewGroup = (Object) linkedHashMap.get(objKeyOf);
-            if (!(wrappingViewGroup == null && !linkedHashMap.containsKey(objKeyOf))) {
-                sInvoke = operation.invoke(objKeyOf, wrappingViewGroup, sInvoke);
+            R.bool boolVar = (Object) linkedHashMap.get(objKeyOf);
+            if (!(boolVar == null && !linkedHashMap.containsKey(objKeyOf))) {
+                sInvoke = operation.invoke(objKeyOf, boolVar, sInvoke);
             }
             linkedHashMap.put(objKeyOf, sInvoke);
         }
@@ -102,8 +102,8 @@ abstract class GroupingKt__GroupingKt extends GroupingKt__GroupingJVMKt {
         while (itSourceIterator.hasNext()) {
             ?? next = itSourceIterator.next();
             Object objKeyOf = grouping.keyOf(next);
-            WrappingViewGroup wrappingViewGroup = (Object) destination.get(objKeyOf);
-            destination.put(objKeyOf, operation.invoke(objKeyOf, wrappingViewGroup, next, Boolean.valueOf(wrappingViewGroup == null && !destination.containsKey(objKeyOf))));
+            R.bool boolVar = (Object) destination.get(objKeyOf);
+            destination.put(objKeyOf, operation.invoke(objKeyOf, boolVar, next, Boolean.valueOf(boolVar == null && !destination.containsKey(objKeyOf))));
         }
         return destination;
     }
@@ -119,11 +119,11 @@ abstract class GroupingKt__GroupingKt extends GroupingKt__GroupingJVMKt {
         while (itSourceIterator.hasNext()) {
             ?? next = itSourceIterator.next();
             K kKeyOf = grouping.keyOf(next);
-            WrappingViewGroup wrappingViewGroup = (Object) destination.get(kKeyOf);
-            if (wrappingViewGroup == null && !destination.containsKey(kKeyOf)) {
-                wrappingViewGroup = (Object) r;
+            R.color colorVar = (Object) destination.get(kKeyOf);
+            if (colorVar == null && !destination.containsKey(kKeyOf)) {
+                colorVar = (Object) r;
             }
-            destination.put(kKeyOf, operation.invoke(wrappingViewGroup, next));
+            destination.put(kKeyOf, operation.invoke(colorVar, next));
         }
         return destination;
     }
@@ -160,9 +160,9 @@ abstract class GroupingKt__GroupingKt extends GroupingKt__GroupingJVMKt {
         while (itSourceIterator.hasNext()) {
             S sInvoke = (Object) itSourceIterator.next();
             Object objKeyOf = grouping.keyOf(sInvoke);
-            WrappingViewGroup wrappingViewGroup = (Object) destination.get(objKeyOf);
-            if (!(wrappingViewGroup == null && !destination.containsKey(objKeyOf))) {
-                sInvoke = operation.invoke(objKeyOf, wrappingViewGroup, sInvoke);
+            R.bool boolVar = (Object) destination.get(objKeyOf);
+            if (!(boolVar == null && !destination.containsKey(objKeyOf))) {
+                sInvoke = operation.invoke(objKeyOf, boolVar, sInvoke);
             }
             destination.put(objKeyOf, sInvoke);
         }

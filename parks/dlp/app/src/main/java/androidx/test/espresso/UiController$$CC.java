@@ -5,7 +5,7 @@ import android.util.Log;
 import android.view.MotionEvent;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract /* synthetic */ class UiController$$CC {
     public static boolean injectMotionEventSequence$$dflt$$(UiController uiController, Iterable iterable) throws InjectEventSecurityException {
         Log.w("UIC", "Using default injectMotionEventSeq() - this may not inject a sequence properly. If wrapping UIController please override this method and delegate.");

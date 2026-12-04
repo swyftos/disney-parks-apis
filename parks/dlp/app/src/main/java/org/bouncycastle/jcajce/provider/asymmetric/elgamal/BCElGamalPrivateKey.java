@@ -23,46 +23,44 @@ import org.bouncycastle.jce.interfaces.PKCS12BagAttributeCarrier;
 import org.bouncycastle.jce.spec.ElGamalParameterSpec;
 import org.bouncycastle.jce.spec.ElGamalPrivateKeySpec;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class BCElGamalPrivateKey implements ElGamalPrivateKey, DHPrivateKey, PKCS12BagAttributeCarrier {
     static final long serialVersionUID = 4819350091141529678L;
     private transient PKCS12BagAttributeCarrierImpl attrCarrier = new PKCS12BagAttributeCarrierImpl();
     private transient ElGamalParameterSpec elSpec;
-
-    /* JADX INFO: renamed from: x */
-    private BigInteger f4632x;
+    private BigInteger x;
 
     protected BCElGamalPrivateKey() {
     }
 
     BCElGamalPrivateKey(DHPrivateKey dHPrivateKey) {
-        this.f4632x = dHPrivateKey.getX();
+        this.x = dHPrivateKey.getX();
         this.elSpec = new ElGamalParameterSpec(dHPrivateKey.getParams().getP(), dHPrivateKey.getParams().getG());
     }
 
     BCElGamalPrivateKey(DHPrivateKeySpec dHPrivateKeySpec) {
-        this.f4632x = dHPrivateKeySpec.getX();
+        this.x = dHPrivateKeySpec.getX();
         this.elSpec = new ElGamalParameterSpec(dHPrivateKeySpec.getP(), dHPrivateKeySpec.getG());
     }
 
     BCElGamalPrivateKey(PrivateKeyInfo privateKeyInfo) {
         ElGamalParameter elGamalParameter = ElGamalParameter.getInstance(privateKeyInfo.getPrivateKeyAlgorithm().getParameters());
-        this.f4632x = ASN1Integer.getInstance(privateKeyInfo.parsePrivateKey()).getValue();
+        this.x = ASN1Integer.getInstance(privateKeyInfo.parsePrivateKey()).getValue();
         this.elSpec = new ElGamalParameterSpec(elGamalParameter.getP(), elGamalParameter.getG());
     }
 
     BCElGamalPrivateKey(ElGamalPrivateKeyParameters elGamalPrivateKeyParameters) {
-        this.f4632x = elGamalPrivateKeyParameters.getX();
+        this.x = elGamalPrivateKeyParameters.getX();
         this.elSpec = new ElGamalParameterSpec(elGamalPrivateKeyParameters.getParameters().getP(), elGamalPrivateKeyParameters.getParameters().getG());
     }
 
     BCElGamalPrivateKey(ElGamalPrivateKey elGamalPrivateKey) {
-        this.f4632x = elGamalPrivateKey.getX();
+        this.x = elGamalPrivateKey.getX();
         this.elSpec = elGamalPrivateKey.getParameters();
     }
 
     BCElGamalPrivateKey(ElGamalPrivateKeySpec elGamalPrivateKeySpec) {
-        this.f4632x = elGamalPrivateKeySpec.getX();
+        this.x = elGamalPrivateKeySpec.getX();
         this.elSpec = new ElGamalParameterSpec(elGamalPrivateKeySpec.getParams().getP(), elGamalPrivateKeySpec.getParams().getG());
     }
 
@@ -127,7 +125,7 @@ public class BCElGamalPrivateKey implements ElGamalPrivateKey, DHPrivateKey, PKC
 
     @Override // org.bouncycastle.jce.interfaces.ElGamalPrivateKey, javax.crypto.interfaces.DHPrivateKey
     public BigInteger getX() {
-        return this.f4632x;
+        return this.x;
     }
 
     public int hashCode() {

@@ -5,7 +5,7 @@ import com.allegion.accesssdk.models.AlPullRightsResponse;
 import java.util.UUID;
 import javax.annotation.Nonnull;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final class AlImmutableRightsPullRequest extends AlImmutableAuthenticatedRequest implements IAlImmutableRequestCacheable<AlPullRightsResponse> {
     private final boolean ignoreCache;
 

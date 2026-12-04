@@ -16,7 +16,7 @@ import com.fasterxml.jackson.databind.ser.PropertyWriter;
 import java.io.IOException;
 import java.lang.annotation.Annotation;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class MapProperty extends PropertyWriter {
     private static final BeanProperty BOGUS_PROP = new BeanProperty.Bogus();
     private static final long serialVersionUID = 1;

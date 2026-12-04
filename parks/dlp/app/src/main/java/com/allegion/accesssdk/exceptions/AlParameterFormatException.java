@@ -3,7 +3,7 @@ package com.allegion.accesssdk.exceptions;
 import com.allegion.accesssdk.enums.AlErrorCode;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class AlParameterFormatException extends AlRuntimeException {
     public AlParameterFormatException() {
         super(AlErrorCode.SDK_STORAGE_ERROR, getFailureMessage(null), "");

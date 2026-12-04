@@ -14,7 +14,7 @@ import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class SampleDataQueue {
     private final int allocationLength;
     private final Allocator allocator;
@@ -191,13 +191,13 @@ class SampleDataQueue {
         boolean z = (b & 128) != 0;
         int i = b & 127;
         CryptoInfo cryptoInfo = decoderInputBuffer.cryptoInfo;
-        byte[] bArr = cryptoInfo.f110iv;
+        byte[] bArr = cryptoInfo.iv;
         if (bArr == null) {
-            cryptoInfo.f110iv = new byte[16];
+            cryptoInfo.iv = new byte[16];
         } else {
             Arrays.fill(bArr, (byte) 0);
         }
-        AllocationNode data2 = readData(data, j2, cryptoInfo.f110iv, i);
+        AllocationNode data2 = readData(data, j2, cryptoInfo.iv, i);
         long j3 = j2 + ((long) i);
         if (z) {
             parsableByteArray.reset(2);
@@ -231,7 +231,7 @@ class SampleDataQueue {
             iArr4[0] = sampleExtrasHolder.size - ((int) (j3 - sampleExtrasHolder.offset));
         }
         TrackOutput.CryptoData cryptoData = (TrackOutput.CryptoData) Util.castNonNull(sampleExtrasHolder.cryptoData);
-        cryptoInfo.set(i2, iArr2, iArr4, cryptoData.encryptionKey, cryptoInfo.f110iv, cryptoData.cryptoMode, cryptoData.encryptedBlocks, cryptoData.clearBlocks);
+        cryptoInfo.set(i2, iArr2, iArr4, cryptoData.encryptionKey, cryptoInfo.iv, cryptoData.cryptoMode, cryptoData.encryptedBlocks, cryptoData.clearBlocks);
         long j4 = sampleExtrasHolder.offset;
         int i5 = (int) (j3 - j4);
         sampleExtrasHolder.offset = j4 + ((long) i5);

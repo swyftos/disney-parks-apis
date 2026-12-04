@@ -19,13 +19,12 @@ import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.GlUtil;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.exoplayer.video.VideoFrameMetadataListener;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.Iterator;
 import java.util.concurrent.CopyOnWriteArrayList;
 import javax.microedition.khronos.egl.EGLConfig;
 import javax.microedition.khronos.opengles.GL10;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class SphericalGLSurfaceView extends GLSurfaceView {
     public static final /* synthetic */ int $r8$clinit = 0;
@@ -245,14 +244,14 @@ public final class SphericalGLSurfaceView extends GLSurfaceView {
         }
 
         private void updatePitchMatrix() {
-            Matrix.setRotateM(this.touchPitchMatrix, 0, -this.touchPitch, (float) Math.cos(this.deviceRoll), (float) Math.sin(this.deviceRoll), BitmapDescriptorFactory.HUE_RED);
+            Matrix.setRotateM(this.touchPitchMatrix, 0, -this.touchPitch, (float) Math.cos(this.deviceRoll), (float) Math.sin(this.deviceRoll), 0.0f);
         }
 
         @Override // androidx.media3.exoplayer.video.spherical.TouchTracker.Listener
         public synchronized void onScrollChange(PointF pointF) {
             this.touchPitch = pointF.y;
             updatePitchMatrix();
-            Matrix.setRotateM(this.touchYawMatrix, 0, -pointF.x, BitmapDescriptorFactory.HUE_RED, 1.0f, BitmapDescriptorFactory.HUE_RED);
+            Matrix.setRotateM(this.touchYawMatrix, 0, -pointF.x, 0.0f, 1.0f, 0.0f);
         }
 
         @Override // androidx.media3.exoplayer.video.spherical.TouchTracker.Listener

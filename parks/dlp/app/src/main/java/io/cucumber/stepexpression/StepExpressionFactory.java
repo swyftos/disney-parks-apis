@@ -9,7 +9,7 @@ import java.lang.reflect.Type;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class StepExpressionFactory {
     private static final DocStringTransformer DOC_STRING_IDENTITY = new DocStringTransformer() { // from class: io.cucumber.stepexpression.StepExpressionFactory.1
         @Override // io.cucumber.stepexpression.DocStringTransformer

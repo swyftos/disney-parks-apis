@@ -1,12 +1,10 @@
 package com.github.penfeizhou.animation.apng.decode;
 
-import com.github.penfeizhou.animation.apng.p029io.APNGReader;
+import com.github.penfeizhou.animation.apng.io.APNGReader;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 class FDATChunk extends Chunk {
-
-    /* JADX INFO: renamed from: ID */
-    static final int f3434ID = Chunk.fourCCToInt("fdAT");
+    static final int ID = Chunk.fourCCToInt("fdAT");
     int sequence_number;
 
     FDATChunk() {

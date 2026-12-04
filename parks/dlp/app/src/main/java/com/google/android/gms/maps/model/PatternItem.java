@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "PatternItemCreator")
 @SafeParcelable.Reserved({1})
 public class PatternItem extends AbstractSafeParcelable {
@@ -26,7 +26,7 @@ public class PatternItem extends AbstractSafeParcelable {
     private final Float zzc;
 
     @SafeParcelable.Constructor
-    public PatternItem(@SafeParcelable.Param(m1452id = 2) int i, @Nullable @SafeParcelable.Param(m1452id = 3) Float f) {
+    public PatternItem(@SafeParcelable.Param(id = 2) int i, @Nullable @SafeParcelable.Param(id = 3) Float f) {
         boolean z = true;
         if (i != 1 && (f == null || f.floatValue() < BitmapDescriptorFactory.HUE_RED)) {
             z = false;

@@ -7,7 +7,7 @@ import com.urbanairship.json.JsonMap;
 import com.urbanairship.json.JsonValue;
 import com.urbanairship.json.ValueMatcher;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class PresenceMatcher extends ValueMatcher {
 
@@ -21,8 +21,9 @@ public class PresenceMatcher extends ValueMatcher {
 
     @Override // com.urbanairship.json.JsonSerializable
     @NonNull
-    public JsonValue toJsonValue() {
-        return JsonMap.newBuilder().putOpt(IS_PRESENT_VALUE_KEY, Boolean.valueOf(this.isPresent)).build().toJsonValue();
+    /* JADX INFO: renamed from: toJsonValue */
+    public JsonValue getJsonValue() {
+        return JsonMap.newBuilder().putOpt(IS_PRESENT_VALUE_KEY, Boolean.valueOf(this.isPresent)).build().getJsonValue();
     }
 
     @Override // com.urbanairship.json.ValueMatcher

@@ -26,7 +26,7 @@ import java.util.List;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public abstract class SegmentDownloader<M extends FilterableManifest<M>> implements Downloader {
     public static final long DEFAULT_MAX_MERGED_SEGMENT_START_TIME_DIFF_MS = 20000;
@@ -78,7 +78,11 @@ public abstract class SegmentDownloader<M extends FilterableManifest<M>> impleme
         this.maxMergedSegmentStartTimeDiffUs = Util.msToUs(j);
     }
 
+    /* JADX WARN: Bottom block not found for handler: all -> 0x0034 */
     @Override // androidx.media3.exoplayer.offline.Downloader
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final void download(@Nullable Downloader.ProgressListener progressListener) throws InterruptedException, IOException {
         CacheDataSource cacheDataSourceCreateDataSourceForDownloading;
         byte[] bArr;
@@ -89,114 +93,99 @@ public abstract class SegmentDownloader<M extends FilterableManifest<M>> impleme
         if (priorityTaskManager != null) {
             priorityTaskManager.add(-4000);
         }
-        try {
-            CacheDataSource cacheDataSourceCreateDataSourceForDownloading2 = this.cacheDataSourceFactory.createDataSourceForDownloading();
-            FilterableManifest manifest = getManifest(cacheDataSourceCreateDataSourceForDownloading2, this.manifestDataSpec, false);
-            if (!this.streamKeys.isEmpty()) {
-                manifest = (FilterableManifest) manifest.copy(this.streamKeys);
-            }
-            List<Segment> segments = getSegments(cacheDataSourceCreateDataSourceForDownloading2, manifest, false);
-            Collections.sort(segments);
-            mergeSegments(segments, this.cacheKeyFactory, this.maxMergedSegmentStartTimeDiffUs);
-            int size = segments.size();
-            int i2 = 0;
-            long j = 0;
-            long j2 = 0;
-            for (int size2 = segments.size() - 1; size2 >= 0; size2 = i - 1) {
-                DataSpec dataSpec = segments.get(size2).dataSpec;
-                String strBuildCacheKey = this.cacheKeyFactory.buildCacheKey(dataSpec);
-                long j3 = dataSpec.length;
-                if (j3 == -1) {
-                    long contentLength = ContentMetadata.getContentLength(this.cache.getContentMetadata(strBuildCacheKey));
-                    if (contentLength != -1) {
-                        j3 = contentLength - dataSpec.position;
-                    }
+        CacheDataSource cacheDataSourceCreateDataSourceForDownloading2 = this.cacheDataSourceFactory.createDataSourceForDownloading();
+        FilterableManifest manifest = getManifest(cacheDataSourceCreateDataSourceForDownloading2, this.manifestDataSpec, false);
+        if (!this.streamKeys.isEmpty()) {
+            manifest = (FilterableManifest) manifest.copy(this.streamKeys);
+        }
+        List<Segment> segments = getSegments(cacheDataSourceCreateDataSourceForDownloading2, manifest, false);
+        Collections.sort(segments);
+        mergeSegments(segments, this.cacheKeyFactory, this.maxMergedSegmentStartTimeDiffUs);
+        int size = segments.size();
+        int i2 = 0;
+        long j = 0;
+        long j2 = 0;
+        for (int size2 = segments.size() - 1; size2 >= 0; size2 = i - 1) {
+            DataSpec dataSpec = segments.get(size2).dataSpec;
+            String strBuildCacheKey = this.cacheKeyFactory.buildCacheKey(dataSpec);
+            long j3 = dataSpec.length;
+            if (j3 == -1) {
+                long contentLength = ContentMetadata.getContentLength(this.cache.getContentMetadata(strBuildCacheKey));
+                if (contentLength != -1) {
+                    j3 = contentLength - dataSpec.position;
                 }
-                int i3 = size2;
-                long cachedBytes = this.cache.getCachedBytes(strBuildCacheKey, dataSpec.position, j3);
-                j2 += cachedBytes;
-                if (j3 != -1) {
-                    if (j3 == cachedBytes) {
-                        i2++;
-                        i = i3;
-                        segments.remove(i);
-                    } else {
-                        i = i3;
-                    }
-                    if (j != -1) {
-                        j += j3;
-                    }
+            }
+            int i3 = size2;
+            long cachedBytes = this.cache.getCachedBytes(strBuildCacheKey, dataSpec.position, j3);
+            j2 += cachedBytes;
+            if (j3 != -1) {
+                if (j3 == cachedBytes) {
+                    i2++;
+                    i = i3;
+                    segments.remove(i);
                 } else {
                     i = i3;
-                    j = -1;
                 }
+                if (j != -1) {
+                    j += j3;
+                }
+            } else {
+                i = i3;
+                j = -1;
             }
-            ProgressNotifier progressNotifier = progressListener != null ? new ProgressNotifier(progressListener, j, size, j2, i2) : null;
-            arrayDeque.addAll(segments);
-            while (!this.isCanceled && !arrayDeque.isEmpty()) {
-                PriorityTaskManager priorityTaskManager2 = this.priorityTaskManager;
-                if (priorityTaskManager2 != null) {
-                    priorityTaskManager2.proceed(-4000);
-                }
-                if (!arrayDeque2.isEmpty()) {
-                    SegmentDownloadRunnable segmentDownloadRunnable = (SegmentDownloadRunnable) arrayDeque2.removeFirst();
-                    cacheDataSourceCreateDataSourceForDownloading = segmentDownloadRunnable.dataSource;
-                    bArr = segmentDownloadRunnable.temporaryBuffer;
-                } else {
-                    cacheDataSourceCreateDataSourceForDownloading = this.cacheDataSourceFactory.createDataSourceForDownloading();
-                    bArr = new byte[131072];
-                }
-                SegmentDownloadRunnable segmentDownloadRunnable2 = new SegmentDownloadRunnable((Segment) arrayDeque.removeFirst(), cacheDataSourceCreateDataSourceForDownloading, progressNotifier, bArr);
-                addActiveRunnable(segmentDownloadRunnable2);
-                this.executor.execute(segmentDownloadRunnable2);
-                for (int size3 = this.activeRunnables.size() - 1; size3 >= 0; size3--) {
-                    SegmentDownloadRunnable segmentDownloadRunnable3 = (SegmentDownloadRunnable) this.activeRunnables.get(size3);
-                    if (arrayDeque.isEmpty() || segmentDownloadRunnable3.isDone()) {
-                        try {
-                            segmentDownloadRunnable3.get();
+        }
+        ProgressNotifier progressNotifier = progressListener != null ? new ProgressNotifier(progressListener, j, size, j2, i2) : null;
+        arrayDeque.addAll(segments);
+        while (!this.isCanceled && !arrayDeque.isEmpty()) {
+            PriorityTaskManager priorityTaskManager2 = this.priorityTaskManager;
+            if (priorityTaskManager2 != null) {
+                priorityTaskManager2.proceed(-4000);
+            }
+            if (!arrayDeque2.isEmpty()) {
+                SegmentDownloadRunnable segmentDownloadRunnable = (SegmentDownloadRunnable) arrayDeque2.removeFirst();
+                cacheDataSourceCreateDataSourceForDownloading = segmentDownloadRunnable.dataSource;
+                bArr = segmentDownloadRunnable.temporaryBuffer;
+            } else {
+                cacheDataSourceCreateDataSourceForDownloading = this.cacheDataSourceFactory.createDataSourceForDownloading();
+                bArr = new byte[131072];
+            }
+            SegmentDownloadRunnable segmentDownloadRunnable2 = new SegmentDownloadRunnable((Segment) arrayDeque.removeFirst(), cacheDataSourceCreateDataSourceForDownloading, progressNotifier, bArr);
+            addActiveRunnable(segmentDownloadRunnable2);
+            this.executor.execute(segmentDownloadRunnable2);
+            for (int size3 = this.activeRunnables.size() - 1; size3 >= 0; size3--) {
+                SegmentDownloadRunnable segmentDownloadRunnable3 = (SegmentDownloadRunnable) this.activeRunnables.get(size3);
+                if (arrayDeque.isEmpty() || segmentDownloadRunnable3.isDone()) {
+                    try {
+                        segmentDownloadRunnable3.get();
+                        removeActiveRunnable(size3);
+                        arrayDeque2.addLast(segmentDownloadRunnable3);
+                    } catch (ExecutionException e) {
+                        Throwable th = (Throwable) Assertions.checkNotNull(e.getCause());
+                        if (th instanceof PriorityTaskManager.PriorityTooLowException) {
+                            arrayDeque.addFirst(segmentDownloadRunnable3.segment);
                             removeActiveRunnable(size3);
                             arrayDeque2.addLast(segmentDownloadRunnable3);
-                        } catch (ExecutionException e) {
-                            Throwable th = (Throwable) Assertions.checkNotNull(e.getCause());
-                            if (th instanceof PriorityTaskManager.PriorityTooLowException) {
-                                arrayDeque.addFirst(segmentDownloadRunnable3.segment);
-                                removeActiveRunnable(size3);
-                                arrayDeque2.addLast(segmentDownloadRunnable3);
-                            } else {
-                                if (th instanceof IOException) {
-                                    throw ((IOException) th);
-                                }
-                                Util.sneakyThrow(th);
+                        } else {
+                            if (th instanceof IOException) {
+                                throw ((IOException) th);
                             }
+                            Util.sneakyThrow(th);
                         }
                     }
                 }
-                segmentDownloadRunnable2.blockUntilStarted();
             }
-            for (int i4 = 0; i4 < this.activeRunnables.size(); i4++) {
-                ((RunnableFutureTask) this.activeRunnables.get(i4)).cancel(true);
-            }
-            for (int size4 = this.activeRunnables.size() - 1; size4 >= 0; size4--) {
-                ((RunnableFutureTask) this.activeRunnables.get(size4)).blockUntilFinished();
-                removeActiveRunnable(size4);
-            }
-            PriorityTaskManager priorityTaskManager3 = this.priorityTaskManager;
-            if (priorityTaskManager3 != null) {
-                priorityTaskManager3.remove(-4000);
-            }
-        } catch (Throwable th2) {
-            for (int i5 = 0; i5 < this.activeRunnables.size(); i5++) {
-                ((RunnableFutureTask) this.activeRunnables.get(i5)).cancel(true);
-            }
-            for (int size5 = this.activeRunnables.size() - 1; size5 >= 0; size5--) {
-                ((RunnableFutureTask) this.activeRunnables.get(size5)).blockUntilFinished();
-                removeActiveRunnable(size5);
-            }
-            PriorityTaskManager priorityTaskManager4 = this.priorityTaskManager;
-            if (priorityTaskManager4 != null) {
-                priorityTaskManager4.remove(-4000);
-            }
-            throw th2;
+            segmentDownloadRunnable2.blockUntilStarted();
+        }
+        for (int i4 = 0; i4 < this.activeRunnables.size(); i4++) {
+            ((RunnableFutureTask) this.activeRunnables.get(i4)).cancel(true);
+        }
+        for (int size4 = this.activeRunnables.size() - 1; size4 >= 0; size4--) {
+            ((RunnableFutureTask) this.activeRunnables.get(size4)).blockUntilFinished();
+            removeActiveRunnable(size4);
+        }
+        PriorityTaskManager priorityTaskManager3 = this.priorityTaskManager;
+        if (priorityTaskManager3 != null) {
+            priorityTaskManager3.remove(-4000);
         }
     }
 

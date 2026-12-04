@@ -3,7 +3,7 @@ package com.google.maps.android.data.kml;
 import java.util.ArrayList;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class KmlMultiTrack extends KmlMultiGeometry {
     public KmlMultiTrack(ArrayList<KmlTrack> arrayList) {
         super(createGeometries(arrayList));

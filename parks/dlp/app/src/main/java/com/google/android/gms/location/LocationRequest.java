@@ -7,7 +7,6 @@ import android.os.WorkSource;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresPermission;
-import androidx.camera.video.AudioStats;
 import com.google.android.gms.common.internal.Objects;
 import com.google.android.gms.common.internal.Preconditions;
 import com.google.android.gms.common.internal.ReflectedParcelable;
@@ -15,15 +14,12 @@ import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 import com.google.android.gms.common.util.WorkSourceUtil;
-import com.google.android.gms.internal.identity.ClientIdentity;
-import com.google.android.gms.internal.identity.zzeo;
+import com.google.android.gms.libs.identity.ClientIdentity;
+import com.google.android.gms.libs.identity.zzeo;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.urbanairship.audience.AudienceOverridesProvider;
-import gherkin.GherkinLanguageConstants;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 import org.checkerframework.dataflow.qual.Pure;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "LocationRequestCreator")
 @SafeParcelable.Reserved({4, 5, 14, 1000})
 public final class LocationRequest extends AbstractSafeParcelable implements ReflectedParcelable {
@@ -59,13 +55,13 @@ public final class LocationRequest extends AbstractSafeParcelable implements Ref
 
     @Deprecated
     public LocationRequest() {
-        this(102, 3600000L, AudienceOverridesProvider.EXPIRY_MS, 0L, Long.MAX_VALUE, Long.MAX_VALUE, Integer.MAX_VALUE, BitmapDescriptorFactory.HUE_RED, true, 3600000L, 0, 0, false, new WorkSource(), null);
+        this(102, 3600000L, 600000L, 0L, Long.MAX_VALUE, Long.MAX_VALUE, Integer.MAX_VALUE, BitmapDescriptorFactory.HUE_RED, true, 3600000L, 0, 0, false, new WorkSource(), null);
     }
 
     @NonNull
     @Deprecated
     public static LocationRequest create() {
-        return new LocationRequest(102, 3600000L, AudienceOverridesProvider.EXPIRY_MS, 0L, Long.MAX_VALUE, Long.MAX_VALUE, Integer.MAX_VALUE, BitmapDescriptorFactory.HUE_RED, true, 3600000L, 0, 0, false, new WorkSource(), null);
+        return new LocationRequest(102, 3600000L, 600000L, 0L, Long.MAX_VALUE, Long.MAX_VALUE, Integer.MAX_VALUE, BitmapDescriptorFactory.HUE_RED, true, 3600000L, 0, 0, false, new WorkSource(), null);
     }
 
     private static String zze(long j) {
@@ -293,7 +289,7 @@ public final class LocationRequest extends AbstractSafeParcelable implements Ref
                 zzeo.zzc(this.zzd, sb);
             }
         } else {
-            sb.append(GherkinLanguageConstants.TAG_PREFIX);
+            sb.append("@");
             if (isBatched()) {
                 zzeo.zzc(this.zzb, sb);
                 sb.append("/");
@@ -308,7 +304,7 @@ public final class LocationRequest extends AbstractSafeParcelable implements Ref
             sb.append(", minUpdateInterval=");
             sb.append(zze(this.zzc));
         }
-        if (this.zzg > AudioStats.AUDIO_AMPLITUDE_NONE) {
+        if (this.zzg > 0.0d) {
             sb.append(", minUpdateDistance=");
             sb.append(this.zzg);
         }
@@ -346,7 +342,7 @@ public final class LocationRequest extends AbstractSafeParcelable implements Ref
             sb.append(", impersonation=");
             sb.append(this.zzn);
         }
-        sb.append(AbstractJsonLexerKt.END_LIST);
+        sb.append(']');
         return sb.toString();
     }
 

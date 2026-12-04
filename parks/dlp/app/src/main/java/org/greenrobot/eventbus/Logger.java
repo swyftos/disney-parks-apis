@@ -4,7 +4,7 @@ import android.util.Log;
 import java.io.PrintStream;
 import java.util.logging.Level;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface Logger {
     void log(Level level, String str);
 

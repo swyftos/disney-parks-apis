@@ -4,11 +4,10 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import androidx.annotation.NonNull;
 import androidx.test.internal.util.Checks;
-import gherkin.GherkinLanguageConstants;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class TestCaseInfo implements Parcelable {
     public static final Parcelable.Creator<TestCaseInfo> CREATOR = new Parcelable.Creator<TestCaseInfo>() { // from class: androidx.test.services.events.TestCaseInfo.1
         /* JADX WARN: Can't rename method to resolve collision */
@@ -67,7 +66,7 @@ public final class TestCaseInfo implements Parcelable {
         String str2 = this.methodName;
         StringBuilder sb = new StringBuilder(String.valueOf(str).length() + 1 + String.valueOf(str2).length());
         sb.append(str);
-        sb.append(GherkinLanguageConstants.COMMENT_PREFIX);
+        sb.append("#");
         sb.append(str2);
         return sb.toString();
     }

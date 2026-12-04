@@ -7,7 +7,7 @@ import org.picocontainer.ComponentAdapter;
 import org.picocontainer.ComponentMonitor;
 import org.picocontainer.Parameter;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class Injector {
     public static ComponentAdapter constructor(Object obj, Class<?> cls, Parameter... parameterArr) {
         return new ConstructorInjector(obj, cls, parameterArr);

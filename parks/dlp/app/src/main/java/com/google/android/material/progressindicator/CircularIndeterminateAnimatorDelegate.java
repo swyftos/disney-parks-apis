@@ -6,10 +6,9 @@ import android.animation.ObjectAnimator;
 import android.util.Property;
 import androidx.interpolator.view.animation.FastOutSlowInInterpolator;
 import androidx.vectordrawable.graphics.drawable.Animatable2Compat;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.animation.ArgbEvaluatorCompat;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class CircularIndeterminateAnimatorDelegate extends IndeterminateAnimatorDelegate {
     private static final Property ANIMATION_FRACTION;
     private static final Property COMPLETE_END_FRACTION;
@@ -68,7 +67,7 @@ final class CircularIndeterminateAnimatorDelegate extends IndeterminateAnimatorD
 
     private void maybeInitializeAnimators() {
         if (this.animator == null) {
-            ObjectAnimator objectAnimatorOfFloat = ObjectAnimator.ofFloat(this, (Property<CircularIndeterminateAnimatorDelegate, Float>) ANIMATION_FRACTION, BitmapDescriptorFactory.HUE_RED, 1.0f);
+            ObjectAnimator objectAnimatorOfFloat = ObjectAnimator.ofFloat(this, (Property<CircularIndeterminateAnimatorDelegate, Float>) ANIMATION_FRACTION, 0.0f, 1.0f);
             this.animator = objectAnimatorOfFloat;
             objectAnimatorOfFloat.setDuration(5400L);
             this.animator.setInterpolator(null);
@@ -83,7 +82,7 @@ final class CircularIndeterminateAnimatorDelegate extends IndeterminateAnimatorD
             });
         }
         if (this.completeEndAnimator == null) {
-            ObjectAnimator objectAnimatorOfFloat2 = ObjectAnimator.ofFloat(this, (Property<CircularIndeterminateAnimatorDelegate, Float>) COMPLETE_END_FRACTION, BitmapDescriptorFactory.HUE_RED, 1.0f);
+            ObjectAnimator objectAnimatorOfFloat2 = ObjectAnimator.ofFloat(this, (Property<CircularIndeterminateAnimatorDelegate, Float>) COMPLETE_END_FRACTION, 0.0f, 1.0f);
             this.completeEndAnimator = objectAnimatorOfFloat2;
             objectAnimatorOfFloat2.setDuration(333L);
             this.completeEndAnimator.setInterpolator(this.interpolator);
@@ -156,7 +155,7 @@ final class CircularIndeterminateAnimatorDelegate extends IndeterminateAnimatorD
     private void maybeUpdateSegmentColors(int i) {
         for (int i2 = 0; i2 < 4; i2++) {
             float fractionInRange = getFractionInRange(i, DELAY_TO_FADE_IN_MS[i2], 333);
-            if (fractionInRange >= BitmapDescriptorFactory.HUE_RED && fractionInRange <= 1.0f) {
+            if (fractionInRange >= 0.0f && fractionInRange <= 1.0f) {
                 int i3 = i2 + this.indicatorColorIndexOffset;
                 int[] iArr = this.baseSpec.indicatorColors;
                 int length = i3 % iArr.length;
@@ -172,7 +171,7 @@ final class CircularIndeterminateAnimatorDelegate extends IndeterminateAnimatorD
     void resetPropertiesForNewStart() {
         this.indicatorColorIndexOffset = 0;
         ((DrawingDelegate.ActiveIndicator) this.activeIndicators.get(0)).color = this.baseSpec.indicatorColors[0];
-        this.completeEndFraction = BitmapDescriptorFactory.HUE_RED;
+        this.completeEndFraction = 0.0f;
     }
 
     /* JADX INFO: Access modifiers changed from: private */

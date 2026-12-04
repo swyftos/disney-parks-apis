@@ -13,12 +13,11 @@ import android.view.View;
 import androidx.annotation.ColorInt;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.math.MathUtils;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class CircularRevealHelper {
     public static final int BITMAP_SHADER = 0;
     public static final int CLIP_PATH = 1;
@@ -148,7 +147,7 @@ public class CircularRevealHelper {
     }
 
     private float getDistanceToFurthestCorner(CircularRevealWidget.RevealInfo revealInfo) {
-        return MathUtils.distanceToFurthestCorner(revealInfo.centerX, revealInfo.centerY, BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, this.view.getWidth(), this.view.getHeight());
+        return MathUtils.distanceToFurthestCorner(revealInfo.centerX, revealInfo.centerY, 0.0f, 0.0f, this.view.getWidth(), this.view.getHeight());
     }
 
     public void draw(@NonNull Canvas canvas) {
@@ -166,13 +165,13 @@ public class CircularRevealHelper {
                 canvas.clipPath(this.revealPath);
                 this.delegate.actualDraw(canvas);
                 if (shouldDrawScrim()) {
-                    canvas.drawRect(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, this.view.getWidth(), this.view.getHeight(), this.scrimPaint);
+                    canvas.drawRect(0.0f, 0.0f, this.view.getWidth(), this.view.getHeight(), this.scrimPaint);
                 }
                 canvas.restoreToCount(iSave);
             } else if (i == 2) {
                 this.delegate.actualDraw(canvas);
                 if (shouldDrawScrim()) {
-                    canvas.drawRect(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, this.view.getWidth(), this.view.getHeight(), this.scrimPaint);
+                    canvas.drawRect(0.0f, 0.0f, this.view.getWidth(), this.view.getHeight(), this.scrimPaint);
                 }
             } else {
                 throw new IllegalStateException("Unsupported strategy " + i);
@@ -180,7 +179,7 @@ public class CircularRevealHelper {
         } else {
             this.delegate.actualDraw(canvas);
             if (shouldDrawScrim()) {
-                canvas.drawRect(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, this.view.getWidth(), this.view.getHeight(), this.scrimPaint);
+                canvas.drawRect(0.0f, 0.0f, this.view.getWidth(), this.view.getHeight(), this.scrimPaint);
             }
         }
         drawOverlayDrawable(canvas);

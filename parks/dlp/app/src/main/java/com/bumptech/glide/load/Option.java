@@ -6,7 +6,7 @@ import ch.qos.logback.core.CoreConstants;
 import com.bumptech.glide.util.Preconditions;
 import java.security.MessageDigest;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class Option<T> {
     private static final CacheKeyUpdater EMPTY_UPDATER = new CacheKeyUpdater() { // from class: com.bumptech.glide.load.Option.1
         @Override // com.bumptech.glide.load.Option.CacheKeyUpdater
@@ -80,6 +80,6 @@ public final class Option<T> {
     }
 
     public String toString() {
-        return "Option{key='" + this.key + CoreConstants.SINGLE_QUOTE_CHAR + '}';
+        return "Option{key='" + this.key + CoreConstants.SINGLE_QUOTE_CHAR + CoreConstants.CURLY_RIGHT;
     }
 }

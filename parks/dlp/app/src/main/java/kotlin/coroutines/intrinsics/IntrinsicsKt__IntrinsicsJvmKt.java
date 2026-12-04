@@ -20,14 +20,14 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 /* JADX INFO: Access modifiers changed from: package-private */
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class IntrinsicsKt__IntrinsicsJvmKt {
     @PublishedApi
     @Nullable
     public static final <T> Object wrapWithContinuationImpl(@NotNull Function1<? super Continuation<? super T>, ? extends Object> function1, @NotNull Continuation<? super T> completion) {
         Intrinsics.checkNotNullParameter(function1, "<this>");
         Intrinsics.checkNotNullParameter(completion, "completion");
-        return ((Function1) TypeIntrinsics.beforeCheckcastToFunctionOfArity(function1, 1)).invoke(m1843xca667f36(DebugProbesKt.probeCoroutineCreated(completion)));
+        return ((Function1) TypeIntrinsics.beforeCheckcastToFunctionOfArity(function1, 1)).invoke(createSimpleCoroutineForSuspendFunction$IntrinsicsKt__IntrinsicsJvmKt(DebugProbesKt.probeCoroutineCreated(completion)));
     }
 
     @PublishedApi
@@ -35,7 +35,7 @@ public abstract class IntrinsicsKt__IntrinsicsJvmKt {
     public static <R, T> Object wrapWithContinuationImpl(@NotNull Function2<? super R, ? super Continuation<? super T>, ? extends Object> function2, R r, @NotNull Continuation<? super T> completion) {
         Intrinsics.checkNotNullParameter(function2, "<this>");
         Intrinsics.checkNotNullParameter(completion, "completion");
-        return ((Function2) TypeIntrinsics.beforeCheckcastToFunctionOfArity(function2, 2)).invoke(r, m1843xca667f36(DebugProbesKt.probeCoroutineCreated(completion)));
+        return ((Function2) TypeIntrinsics.beforeCheckcastToFunctionOfArity(function2, 2)).invoke(r, createSimpleCoroutineForSuspendFunction$IntrinsicsKt__IntrinsicsJvmKt(DebugProbesKt.probeCoroutineCreated(completion)));
     }
 
     @PublishedApi
@@ -43,7 +43,7 @@ public abstract class IntrinsicsKt__IntrinsicsJvmKt {
     public static <R, P, T> Object wrapWithContinuationImpl(@NotNull Function3<? super R, ? super P, ? super Continuation<? super T>, ? extends Object> function3, R r, P p, @NotNull Continuation<? super T> completion) {
         Intrinsics.checkNotNullParameter(function3, "<this>");
         Intrinsics.checkNotNullParameter(completion, "completion");
-        return ((Function3) TypeIntrinsics.beforeCheckcastToFunctionOfArity(function3, 3)).invoke(r, p, m1843xca667f36(DebugProbesKt.probeCoroutineCreated(completion)));
+        return ((Function3) TypeIntrinsics.beforeCheckcastToFunctionOfArity(function3, 3)).invoke(r, p, createSimpleCoroutineForSuspendFunction$IntrinsicsKt__IntrinsicsJvmKt(DebugProbesKt.probeCoroutineCreated(completion)));
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -56,7 +56,7 @@ public abstract class IntrinsicsKt__IntrinsicsJvmKt {
         if (function1 instanceof BaseContinuationImpl) {
             return ((BaseContinuationImpl) function1).create(continuationProbeCoroutineCreated);
         }
-        final CoroutineContext context = continuationProbeCoroutineCreated.getContext();
+        final CoroutineContext context = continuationProbeCoroutineCreated.get$context();
         if (context == EmptyCoroutineContext.INSTANCE) {
             return new RestrictedContinuationImpl(continuationProbeCoroutineCreated, function1) { // from class: kotlin.coroutines.intrinsics.IntrinsicsKt__IntrinsicsJvmKt$createCoroutineUnintercepted$$inlined$createCoroutineFromSuspendFunction$IntrinsicsKt__IntrinsicsJvmKt$1
                 final /* synthetic */ Function1 $this_createCoroutineUnintercepted$inlined;
@@ -127,7 +127,7 @@ public abstract class IntrinsicsKt__IntrinsicsJvmKt {
         if (function2 instanceof BaseContinuationImpl) {
             return ((BaseContinuationImpl) function2).create(r, continuationProbeCoroutineCreated);
         }
-        final CoroutineContext context = continuationProbeCoroutineCreated.getContext();
+        final CoroutineContext context = continuationProbeCoroutineCreated.get$context();
         if (context == EmptyCoroutineContext.INSTANCE) {
             return new RestrictedContinuationImpl(continuationProbeCoroutineCreated, function2, r) { // from class: kotlin.coroutines.intrinsics.IntrinsicsKt__IntrinsicsJvmKt$createCoroutineUnintercepted$$inlined$createCoroutineFromSuspendFunction$IntrinsicsKt__IntrinsicsJvmKt$3
                 final /* synthetic */ Object $receiver$inlined;
@@ -202,9 +202,8 @@ public abstract class IntrinsicsKt__IntrinsicsJvmKt {
         return (continuationImpl == null || (continuation2 = (Continuation<T>) continuationImpl.intercepted()) == null) ? continuation : continuation2;
     }
 
-    /* JADX INFO: renamed from: createSimpleCoroutineForSuspendFunction$IntrinsicsKt__IntrinsicsJvmKt */
-    private static final Continuation m1843xca667f36(final Continuation continuation) {
-        final CoroutineContext context = continuation.getContext();
+    private static final Continuation createSimpleCoroutineForSuspendFunction$IntrinsicsKt__IntrinsicsJvmKt(final Continuation continuation) {
+        final CoroutineContext context = continuation.get$context();
         if (context == EmptyCoroutineContext.INSTANCE) {
             return new RestrictedContinuationImpl(continuation) { // from class: kotlin.coroutines.intrinsics.IntrinsicsKt__IntrinsicsJvmKt$createSimpleCoroutineForSuspendFunction$1
                 /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */

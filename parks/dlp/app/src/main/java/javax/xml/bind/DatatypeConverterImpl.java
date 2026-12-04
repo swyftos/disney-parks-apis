@@ -1,7 +1,6 @@
 package javax.xml.bind;
 
-import com.disney.p026id.android.tracker.OneIDTracker;
-import com.google.common.base.Ascii;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonPointer;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.Calendar;
@@ -11,10 +10,10 @@ import javax.xml.datatype.DatatypeConfigurationException;
 import javax.xml.datatype.DatatypeFactory;
 import javax.xml.namespace.NamespaceContext;
 import javax.xml.namespace.QName;
-import okio.Utf8;
-import org.bouncycastle.pqc.math.linearalgebra.Matrix;
+import kotlin.jvm.internal.ByteCompanionObject;
+import org.picocontainer.Characteristics;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class DatatypeConverterImpl implements DatatypeConverterInterface {
     private static final DatatypeFactory datatypeFactory;
     public static final DatatypeConverterInterface theInstance = new DatatypeConverterImpl();
@@ -304,7 +303,7 @@ final class DatatypeConverterImpl implements DatatypeConverterInterface {
 
     @Override // javax.xml.bind.DatatypeConverterInterface
     public String printBoolean(boolean z) {
-        return z ? "true" : "false";
+        return z ? Characteristics.TRUE : Characteristics.FALSE;
     }
 
     @Override // javax.xml.bind.DatatypeConverterInterface
@@ -412,7 +411,7 @@ final class DatatypeConverterImpl implements DatatypeConverterInterface {
         for (byte b : bArr) {
             char[] cArr = hexCode;
             sb.append(cArr[(b >> 4) & 15]);
-            sb.append(cArr[b & Ascii.f3531SI]);
+            sb.append(cArr[b & 15]);
         }
         return sb.toString();
     }
@@ -540,8 +539,8 @@ final class DatatypeConverterImpl implements DatatypeConverterInterface {
             bArr[i4] = (byte) (i4 + 4);
         }
         bArr[43] = 62;
-        bArr[47] = Utf8.REPLACEMENT_BYTE;
-        bArr[61] = 127;
+        bArr[47] = 63;
+        bArr[61] = ByteCompanionObject.MAX_VALUE;
         return bArr;
     }
 
@@ -628,7 +627,7 @@ final class DatatypeConverterImpl implements DatatypeConverterInterface {
             cArr[i2] = (char) (i2 - 4);
         }
         cArr[62] = '+';
-        cArr[63] = '/';
+        cArr[63] = JsonPointer.SEPARATOR;
         return cArr;
     }
 
@@ -653,9 +652,9 @@ final class DatatypeConverterImpl implements DatatypeConverterInterface {
             cArr[i3 + 1] = encode(((bArr[i] & 3) << 4) | ((bArr[i4] >> 4) & 15));
             int i5 = i3 + 3;
             int i6 = i + 2;
-            cArr[i3 + 2] = encode((3 & (bArr[i6] >> 6)) | ((bArr[i4] & Ascii.f3531SI) << 2));
+            cArr[i3 + 2] = encode((3 & (bArr[i6] >> 6)) | ((bArr[i4] & 15) << 2));
             i3 += 4;
-            cArr[i5] = encode(bArr[i6] & Utf8.REPLACEMENT_BYTE);
+            cArr[i5] = encode(bArr[i6] & 63);
             i2 -= 3;
             i += 3;
         }
@@ -675,7 +674,7 @@ final class DatatypeConverterImpl implements DatatypeConverterInterface {
         int i9 = i + 1;
         cArr[i3 + 1] = encode(i8 | ((bArr[i9] >> 4) & 15));
         int i10 = i3 + 3;
-        cArr[i3 + 2] = encode((bArr[i9] & Ascii.f3531SI) << 2);
+        cArr[i3 + 2] = encode((bArr[i9] & 15) << 2);
         int i11 = i3 + 4;
         cArr[i10] = '=';
         return i11;
@@ -784,7 +783,7 @@ final class DatatypeConverterImpl implements DatatypeConverterInterface {
             }
             int offset = timeZone.getOffset(calendar.getTime().getTime());
             if (offset == 0) {
-                sb.append(Matrix.MATRIX_TYPE_ZERO);
+                sb.append('Z');
                 return;
             }
             if (offset >= 0) {
@@ -793,7 +792,7 @@ final class DatatypeConverterImpl implements DatatypeConverterInterface {
                 sb.append('-');
                 offset *= -1;
             }
-            int i = offset / OneIDTracker.CONTEXT_TIMEOUT_MILLI_SEC;
+            int i = offset / 60000;
             formatTwoDigits(i / 60, sb);
             sb.append(':');
             formatTwoDigits(i % 60, sb);

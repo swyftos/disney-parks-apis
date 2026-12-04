@@ -4,12 +4,12 @@ import androidx.media3.common.util.UnstableApi;
 import com.google.common.collect.ImmutableList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class DefaultCompositeSequenceableLoaderFactory implements CompositeSequenceableLoaderFactory {
     @Override // androidx.media3.exoplayer.source.CompositeSequenceableLoaderFactory
     public SequenceableLoader empty() {
-        return new CompositeSequenceableLoader(ImmutableList.m1516of(), ImmutableList.m1516of());
+        return new CompositeSequenceableLoader(ImmutableList.of(), ImmutableList.of());
     }
 
     @Override // androidx.media3.exoplayer.source.CompositeSequenceableLoaderFactory

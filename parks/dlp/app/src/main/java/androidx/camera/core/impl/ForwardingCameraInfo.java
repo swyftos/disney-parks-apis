@@ -12,12 +12,12 @@ import androidx.camera.core.ExperimentalZeroShutterLag;
 import androidx.camera.core.ExposureState;
 import androidx.camera.core.FocusMeteringAction;
 import androidx.camera.core.ZoomState;
-import androidx.lifecycle.LiveData;
+import androidx.savedstate.LiveData;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class ForwardingCameraInfo implements CameraInfoInternal {
     private final CameraInfoInternal mCameraInfoInternal;
 

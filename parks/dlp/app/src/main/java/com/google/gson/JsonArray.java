@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class JsonArray extends JsonElement implements Iterable<JsonElement> {
     private final ArrayList elements;
 
@@ -37,8 +37,8 @@ public final class JsonArray extends JsonElement implements Iterable<JsonElement
         this.elements.add(bool == null ? JsonNull.INSTANCE : new JsonPrimitive(bool));
     }
 
-    public void add(Character ch2) {
-        this.elements.add(ch2 == null ? JsonNull.INSTANCE : new JsonPrimitive(ch2));
+    public void add(Character ch) {
+        this.elements.add(ch == null ? JsonNull.INSTANCE : new JsonPrimitive(ch));
     }
 
     public void add(Number number) {

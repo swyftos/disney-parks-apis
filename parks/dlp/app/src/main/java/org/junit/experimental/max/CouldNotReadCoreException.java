@@ -1,6 +1,6 @@
 package org.junit.experimental.max;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class CouldNotReadCoreException extends Exception {
     private static final long serialVersionUID = 1;
 

@@ -1,6 +1,5 @@
 package com.google.common.collect;
 
-import androidx.exifinterface.media.ExifInterface;
 import com.google.common.annotations.GwtCompatible;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import com.google.errorprone.annotations.CompatibleWith;
@@ -9,7 +8,7 @@ import java.util.Iterator;
 import java.util.Set;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible
 public interface Multiset<E> extends Collection<E> {
 
@@ -36,7 +35,7 @@ public interface Multiset<E> extends Collection<E> {
     @Override // java.util.Collection
     boolean containsAll(Collection<?> collection);
 
-    int count(@CheckForNull @CompatibleWith(ExifInterface.LONGITUDE_EAST) Object obj);
+    int count(@CheckForNull @CompatibleWith("E") Object obj);
 
     Set<E> elementSet();
 
@@ -49,7 +48,7 @@ public interface Multiset<E> extends Collection<E> {
     Iterator<E> iterator();
 
     @CanIgnoreReturnValue
-    int remove(@CheckForNull @CompatibleWith(ExifInterface.LONGITUDE_EAST) Object obj, int i);
+    int remove(@CheckForNull @CompatibleWith("E") Object obj, int i);
 
     @CanIgnoreReturnValue
     boolean remove(@CheckForNull Object obj);

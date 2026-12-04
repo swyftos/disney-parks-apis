@@ -2,7 +2,7 @@ package androidx.core.database.sqlite;
 
 import android.database.sqlite.SQLiteCursor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class SQLiteCursorCompat {
     public static void setFillWindowForwardOnly(SQLiteCursor sQLiteCursor, boolean z) {
         Api28Impl.setFillWindowForwardOnly(sQLiteCursor, z);

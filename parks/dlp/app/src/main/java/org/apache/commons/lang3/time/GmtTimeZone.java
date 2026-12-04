@@ -1,12 +1,12 @@
 package org.apache.commons.lang3.time;
 
-import com.disney.p026id.android.tracker.OneIDTracker;
 import java.util.Date;
 import java.util.Objects;
 import java.util.TimeZone;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
+import org.apache.commons.codec.language.Soundex;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class GmtTimeZone extends TimeZone {
     static final long serialVersionUID = 1;
     private final int offset;
@@ -35,13 +35,13 @@ final class GmtTimeZone extends TimeZone {
         if (i2 >= 60) {
             throw new IllegalArgumentException(i2 + " minutes out of range");
         }
-        int i3 = ((i * 60) + i2) * OneIDTracker.CONTEXT_TIMEOUT_MILLI_SEC;
+        int i3 = ((i * 60) + i2) * 60000;
         this.offset = z ? -i3 : i3;
         StringBuilder sb = new StringBuilder(9);
         sb.append(TimeZones.GMT_ID);
-        sb.append(z ? '-' : '+');
+        sb.append(z ? Soundex.SILENT_MARKER : '+');
         StringBuilder sbTwoDigits = twoDigits(sb, i);
-        sbTwoDigits.append(':');
+        sbTwoDigits.append(AbstractJsonLexerKt.COLON);
         this.zoneId = twoDigits(sbTwoDigits, i2).toString();
     }
 

@@ -7,9 +7,8 @@ import java.nio.charset.Charset;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.Locale;
-import org.slf4j.Marker;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class zzdf implements Iterable, Serializable {
     public static final zzdf zzb = new zzde(zzep.zzb);
     private int zza = 0;
@@ -150,7 +149,7 @@ public abstract class zzdf implements Iterable, Serializable {
         if (Integer.MAX_VALUE - zzdfVarZzc.zzd() >= zzdfVarZzc2.zzd()) {
             return zzgd.zzy(zzdfVarZzc, zzdfVarZzc2);
         }
-        throw new IllegalArgumentException("ByteString would be too long: " + zzdfVarZzc.zzd() + Marker.ANY_NON_NULL_MARKER + zzdfVarZzc2.zzd());
+        throw new IllegalArgumentException("ByteString would be too long: " + zzdfVarZzc.zzd() + "+" + zzdfVarZzc2.zzd());
     }
 
     static int zzo(int i, int i2, int i3) {

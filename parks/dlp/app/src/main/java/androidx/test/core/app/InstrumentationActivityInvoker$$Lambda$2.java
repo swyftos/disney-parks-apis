@@ -2,7 +2,7 @@ package androidx.test.core.app;
 
 import android.app.Activity;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final /* synthetic */ class InstrumentationActivityInvoker$$Lambda$2 implements Runnable {
     private final Activity arg$1;
 

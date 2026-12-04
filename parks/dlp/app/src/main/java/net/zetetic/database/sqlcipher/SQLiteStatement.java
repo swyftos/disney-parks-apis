@@ -2,9 +2,9 @@ package net.zetetic.database.sqlcipher;
 
 import android.database.sqlite.SQLiteDatabaseCorruptException;
 import android.os.ParcelFileDescriptor;
-import androidx.sqlite.p009db.SupportSQLiteStatement;
+import androidx.sqlite.db.SupportSQLiteStatement;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class SQLiteStatement extends SQLiteProgram implements SupportSQLiteStatement {
     SQLiteStatement(SQLiteDatabase sQLiteDatabase, String str, Object[] objArr) {
         super(sQLiteDatabase, str, objArr, null);
@@ -26,7 +26,6 @@ public final class SQLiteStatement extends SQLiteProgram implements SupportSQLit
         }
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteStatement
     public void execute() {
         acquireReference();
         try {
@@ -43,7 +42,6 @@ public final class SQLiteStatement extends SQLiteProgram implements SupportSQLit
         }
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteStatement
     public int executeUpdateDelete() {
         acquireReference();
         try {
@@ -61,7 +59,6 @@ public final class SQLiteStatement extends SQLiteProgram implements SupportSQLit
         }
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteStatement
     public long executeInsert() {
         acquireReference();
         try {
@@ -79,7 +76,6 @@ public final class SQLiteStatement extends SQLiteProgram implements SupportSQLit
         }
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteStatement
     public long simpleQueryForLong() {
         acquireReference();
         try {
@@ -97,7 +93,6 @@ public final class SQLiteStatement extends SQLiteProgram implements SupportSQLit
         }
     }
 
-    @Override // androidx.sqlite.p009db.SupportSQLiteStatement
     public String simpleQueryForString() {
         acquireReference();
         try {

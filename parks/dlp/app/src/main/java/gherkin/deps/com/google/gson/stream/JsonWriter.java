@@ -1,11 +1,13 @@
 package gherkin.deps.com.google.gson.stream;
 
+import gherkin.GherkinLanguageConstants;
 import java.io.Closeable;
 import java.io.Flushable;
 import java.io.IOException;
 import java.io.Writer;
+import org.picocontainer.Characteristics;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class JsonWriter implements Closeable, Flushable {
     private static final String[] HTML_SAFE_REPLACEMENT_CHARS;
     private static final String[] REPLACEMENT_CHARS = new String[128];
@@ -42,7 +44,7 @@ public class JsonWriter implements Closeable, Flushable {
 
     public JsonWriter(Writer writer) {
         push(6);
-        this.separator = ":";
+        this.separator = GherkinLanguageConstants.TITLE_KEYWORD_SEPARATOR;
         this.serializeNulls = true;
         if (writer == null) {
             throw new NullPointerException("out == null");
@@ -53,7 +55,7 @@ public class JsonWriter implements Closeable, Flushable {
     public final void setIndent(String str) {
         if (str.length() == 0) {
             this.indent = null;
-            this.separator = ":";
+            this.separator = GherkinLanguageConstants.TITLE_KEYWORD_SEPARATOR;
         } else {
             this.indent = str;
             this.separator = ": ";
@@ -200,7 +202,7 @@ public class JsonWriter implements Closeable, Flushable {
     public JsonWriter value(boolean z) throws IOException {
         writeDeferredName();
         beforeValue(false);
-        this.out.write(z ? "true" : "false");
+        this.out.write(z ? Characteristics.TRUE : Characteristics.FALSE);
         return this;
     }
 

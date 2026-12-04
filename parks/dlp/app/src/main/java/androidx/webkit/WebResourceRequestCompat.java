@@ -8,14 +8,14 @@ import androidx.webkit.internal.WebResourceRequestAdapter;
 import androidx.webkit.internal.WebViewFeatureInternal;
 import androidx.webkit.internal.WebViewGlueCommunicator;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class WebResourceRequestCompat {
     public static boolean isRedirect(@NonNull WebResourceRequest webResourceRequest) {
-        ApiFeature.C1590N c1590n = WebViewFeatureInternal.WEB_RESOURCE_REQUEST_IS_REDIRECT;
-        if (c1590n.isSupportedByFramework()) {
+        ApiFeature.N n = WebViewFeatureInternal.WEB_RESOURCE_REQUEST_IS_REDIRECT;
+        if (n.isSupportedByFramework()) {
             return ApiHelperForN.isRedirect(webResourceRequest);
         }
-        if (c1590n.isSupportedByWebView()) {
+        if (n.isSupportedByWebView()) {
             return getAdapter(webResourceRequest).isRedirect();
         }
         throw WebViewFeatureInternal.getUnsupportedOperationException();

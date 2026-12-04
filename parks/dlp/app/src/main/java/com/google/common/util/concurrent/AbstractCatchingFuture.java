@@ -7,7 +7,7 @@ import com.google.common.util.concurrent.internal.InternalFutures;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class AbstractCatchingFuture extends FluentFuture.TrustedFuture implements Runnable {
     Class exceptionType;
     Object fallback;

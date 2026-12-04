@@ -8,19 +8,20 @@ import kotlin.coroutines.CoroutineContext;
 import kotlin.coroutines.EmptyCoroutineContext;
 import kotlin.jvm.internal.Intrinsics;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class RunSuspend implements Continuation {
     private Result result;
 
     @Override // kotlin.coroutines.Continuation
-    public CoroutineContext getContext() {
+    /* JADX INFO: renamed from: getContext */
+    public CoroutineContext get$context() {
         return EmptyCoroutineContext.INSTANCE;
     }
 
     @Override // kotlin.coroutines.Continuation
     public void resumeWith(Object obj) {
         synchronized (this) {
-            this.result = Result.m5276boximpl(obj);
+            this.result = Result.m215boximpl(obj);
             Intrinsics.checkNotNull(this, "null cannot be cast to non-null type java.lang.Object");
             notifyAll();
             Unit unit = Unit.INSTANCE;

@@ -2,25 +2,21 @@ package org.bouncycastle.crypto.params;
 
 import java.math.BigInteger;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class NaccacheSternKeyParameters extends AsymmetricKeyParameter {
-
-    /* JADX INFO: renamed from: g */
-    private BigInteger f4580g;
+    private BigInteger g;
     int lowerSigmaBound;
-
-    /* JADX INFO: renamed from: n */
-    private BigInteger f4581n;
+    private BigInteger n;
 
     public NaccacheSternKeyParameters(boolean z, BigInteger bigInteger, BigInteger bigInteger2, int i) {
         super(z);
-        this.f4580g = bigInteger;
-        this.f4581n = bigInteger2;
+        this.g = bigInteger;
+        this.n = bigInteger2;
         this.lowerSigmaBound = i;
     }
 
     public BigInteger getG() {
-        return this.f4580g;
+        return this.g;
     }
 
     public int getLowerSigmaBound() {
@@ -28,6 +24,6 @@ public class NaccacheSternKeyParameters extends AsymmetricKeyParameter {
     }
 
     public BigInteger getModulus() {
-        return this.f4581n;
+        return this.n;
     }
 }

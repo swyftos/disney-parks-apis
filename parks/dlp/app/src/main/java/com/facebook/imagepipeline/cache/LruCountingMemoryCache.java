@@ -19,7 +19,7 @@ import javax.annotation.Nullable;
 import javax.annotation.concurrent.GuardedBy;
 import javax.annotation.concurrent.ThreadSafe;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @ThreadSafe
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class LruCountingMemoryCache<K, V> implements CountingMemoryCache<K, V>, MemoryCache<K, V>, HasDebugData {
@@ -73,7 +73,7 @@ public class LruCountingMemoryCache<K, V> implements CountingMemoryCache<K, V>, 
         CountingMemoryCache.Entry entry;
         CloseableReference<V> closeableReferenceNewClientReference;
         CloseableReference closeableReferenceReferenceToClose;
-        CountingMemoryCache.Entry entryM1357of;
+        CountingMemoryCache.Entry entryOf;
         Preconditions.checkNotNull(k);
         Preconditions.checkNotNull(closeableReference);
         maybeUpdateCacheParams();
@@ -91,12 +91,12 @@ public class LruCountingMemoryCache<K, V> implements CountingMemoryCache<K, V>, 
                 int sizeInBytes = this.mValueDescriptor.getSizeInBytes(closeableReference.get());
                 if (canCacheNewValueOfSize(sizeInBytes)) {
                     if (this.mStoreEntrySize) {
-                        entryM1357of = CountingMemoryCache.Entry.m1356of(k, closeableReference, sizeInBytes, entryStateObserver);
+                        entryOf = CountingMemoryCache.Entry.of(k, closeableReference, sizeInBytes, entryStateObserver);
                     } else {
-                        entryM1357of = CountingMemoryCache.Entry.m1357of(k, closeableReference, entryStateObserver);
+                        entryOf = CountingMemoryCache.Entry.of(k, closeableReference, entryStateObserver);
                     }
-                    this.mCachedEntries.put(k, entryM1357of);
-                    closeableReferenceNewClientReference = newClientReference(entryM1357of);
+                    this.mCachedEntries.put(k, entryOf);
+                    closeableReferenceNewClientReference = newClientReference(entryOf);
                 }
             } catch (Throwable th) {
                 throw th;
@@ -165,7 +165,7 @@ public class LruCountingMemoryCache<K, V> implements CountingMemoryCache<K, V>, 
 
     private synchronized CloseableReference newClientReference(final CountingMemoryCache.Entry entry) {
         increaseClientCount(entry);
-        return CloseableReference.m1347of(entry.valueRef.get(), (ResourceReleaser<V>) new ResourceReleaser() { // from class: com.facebook.imagepipeline.cache.LruCountingMemoryCache.2
+        return CloseableReference.of(entry.valueRef.get(), (ResourceReleaser<V>) new ResourceReleaser() { // from class: com.facebook.imagepipeline.cache.LruCountingMemoryCache.2
             @Override // com.facebook.common.references.ResourceReleaser
             public void release(Object obj) {
                 LruCountingMemoryCache.this.releaseClientReference(entry);

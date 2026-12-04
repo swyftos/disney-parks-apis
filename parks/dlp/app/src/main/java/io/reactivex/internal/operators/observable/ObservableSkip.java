@@ -5,20 +5,18 @@ import io.reactivex.Observer;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.internal.disposables.DisposableHelper;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class ObservableSkip<T> extends AbstractObservableWithUpstream {
-
-    /* JADX INFO: renamed from: n */
-    final long f3897n;
+    final long n;
 
     public ObservableSkip(ObservableSource<T> observableSource, long j) {
         super(observableSource);
-        this.f3897n = j;
+        this.n = j;
     }
 
     @Override // io.reactivex.Observable
     public void subscribeActual(Observer<? super T> observer) {
-        this.source.subscribe(new SkipObserver(observer, this.f3897n));
+        this.source.subscribe(new SkipObserver(observer, this.n));
     }
 
     static final class SkipObserver implements Observer, Disposable {

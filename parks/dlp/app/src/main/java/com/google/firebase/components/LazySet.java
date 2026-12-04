@@ -7,7 +7,7 @@ import java.util.Iterator;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class LazySet implements Provider {
     private volatile Set actualSet = null;
     private volatile Set providers = Collections.newSetFromMap(new ConcurrentHashMap());

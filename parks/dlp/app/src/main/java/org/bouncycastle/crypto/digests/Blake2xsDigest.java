@@ -3,7 +3,7 @@ package org.bouncycastle.crypto.digests;
 import org.bouncycastle.crypto.Xof;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class Blake2xsDigest implements Xof {
     public static final int UNKNOWN_DIGEST_LENGTH = 65535;
     private long blockPos;
@@ -11,9 +11,7 @@ public class Blake2xsDigest implements Xof {
     private int bufPos;
     private int digestLength;
     private int digestPos;
-
-    /* JADX INFO: renamed from: h0 */
-    private byte[] f4174h0;
+    private byte[] h0;
     private Blake2sDigest hash;
     private long nodeOffset;
 
@@ -30,7 +28,7 @@ public class Blake2xsDigest implements Xof {
     }
 
     public Blake2xsDigest(int i, byte[] bArr, byte[] bArr2, byte[] bArr3) {
-        this.f4174h0 = null;
+        this.h0 = null;
         this.buf = new byte[32];
         this.bufPos = 32;
         this.digestPos = 0;
@@ -44,14 +42,14 @@ public class Blake2xsDigest implements Xof {
     }
 
     public Blake2xsDigest(Blake2xsDigest blake2xsDigest) {
-        this.f4174h0 = null;
+        this.h0 = null;
         this.buf = new byte[32];
         this.bufPos = 32;
         this.digestPos = 0;
         this.blockPos = 0L;
         this.digestLength = blake2xsDigest.digestLength;
         this.hash = new Blake2sDigest(blake2xsDigest.hash);
-        this.f4174h0 = Arrays.clone(blake2xsDigest.f4174h0);
+        this.h0 = Arrays.clone(blake2xsDigest.h0);
         this.buf = Arrays.clone(blake2xsDigest.buf);
         this.bufPos = blake2xsDigest.bufPos;
         this.digestPos = blake2xsDigest.digestPos;
@@ -85,9 +83,9 @@ public class Blake2xsDigest implements Xof {
 
     @Override // org.bouncycastle.crypto.Xof
     public int doOutput(byte[] bArr, int i, int i2) {
-        if (this.f4174h0 == null) {
+        if (this.h0 == null) {
             byte[] bArr2 = new byte[this.hash.getDigestSize()];
-            this.f4174h0 = bArr2;
+            this.h0 = bArr2;
             this.hash.doFinal(bArr2, 0);
         }
         int i3 = this.digestLength;
@@ -101,7 +99,7 @@ public class Blake2xsDigest implements Xof {
         for (int i4 = 0; i4 < i2; i4++) {
             if (this.bufPos >= 32) {
                 Blake2sDigest blake2sDigest = new Blake2sDigest(computeStepLength(), 32, this.nodeOffset);
-                byte[] bArr3 = this.f4174h0;
+                byte[] bArr3 = this.h0;
                 blake2sDigest.update(bArr3, 0, bArr3.length);
                 Arrays.fill(this.buf, (byte) 0);
                 blake2sDigest.doFinal(this.buf, 0);
@@ -140,7 +138,7 @@ public class Blake2xsDigest implements Xof {
     @Override // org.bouncycastle.crypto.Digest
     public void reset() {
         this.hash.reset();
-        this.f4174h0 = null;
+        this.h0 = null;
         this.bufPos = 32;
         this.digestPos = 0;
         this.blockPos = 0L;

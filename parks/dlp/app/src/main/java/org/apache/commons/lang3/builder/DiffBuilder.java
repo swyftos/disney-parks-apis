@@ -1,7 +1,5 @@
 package org.apache.commons.lang3.builder;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
-import com.facebook.react.uimanager.ViewProps;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -11,7 +9,7 @@ import java.util.function.Consumer;
 import java.util.function.Supplier;
 import org.apache.commons.lang3.ObjectUtils;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class DiffBuilder<T> implements org.apache.commons.lang3.builder.Builder<DiffResult<T>> {
     private final List diffs;
     private final boolean equals;
@@ -126,9 +124,9 @@ public class DiffBuilder<T> implements org.apache.commons.lang3.builder.Builder<
     }
 
     private DiffBuilder(Object obj, Object obj2, ToStringStyle toStringStyle, boolean z, String str) {
-        Objects.requireNonNull(obj, ViewProps.LEFT);
+        Objects.requireNonNull(obj, "left");
         this.left = obj;
-        Objects.requireNonNull(obj2, ViewProps.RIGHT);
+        Objects.requireNonNull(obj2, "right");
         this.right = obj2;
         this.diffs = new ArrayList();
         this.toStringFormat = str;
@@ -181,7 +179,7 @@ public class DiffBuilder<T> implements org.apache.commons.lang3.builder.Builder<
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$append$0(String str, Diff diff) {
-        append(str + InstructionFileId.DOT + diff.getFieldName(), diff.getLeft(), diff.getRight());
+        append(str + "." + diff.getFieldName(), diff.getLeft(), diff.getRight());
     }
 
     public DiffBuilder<T> append(String str, double d, double d2) {

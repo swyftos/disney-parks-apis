@@ -20,7 +20,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class JsonPolicyWriter {
     private static final Log log = LogFactory.getLog("com.amazonaws.auth.policy");
     private AwsJsonWriter jsonWriter;
@@ -63,7 +63,7 @@ public class JsonPolicyWriter {
 
     private String jsonStringOf(Policy policy) throws IOException {
         this.jsonWriter.beginObject();
-        writeJsonKeyValue("Version", policy.getVersion());
+        writeJsonKeyValue(JsonDocumentFields.VERSION, policy.getVersion());
         if (isNotNull(policy.getId())) {
             writeJsonKeyValue(JsonDocumentFields.POLICY_ID, policy.getId());
         }

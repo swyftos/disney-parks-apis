@@ -2,7 +2,7 @@ package androidx.media3.extractor.flv;
 
 import androidx.camera.video.AudioStats;
 import androidx.constraintlayout.core.motion.utils.TypedValues;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.util.ParsableByteArray;
 import androidx.media3.extractor.DiscardingTrackOutput;
 import java.util.ArrayList;
@@ -11,7 +11,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class ScriptTagPayloadReader extends TagPayloadReader {
     private long durationUs;
     private long[] keyFrameTagPositions;
@@ -24,7 +24,7 @@ final class ScriptTagPayloadReader extends TagPayloadReader {
 
     public ScriptTagPayloadReader() {
         super(new DiscardingTrackOutput());
-        this.durationUs = C0740C.TIME_UNSET;
+        this.durationUs = C.TIME_UNSET;
         this.keyFrameTimesUs = new long[0];
         this.keyFrameTagPositions = new long[0];
     }

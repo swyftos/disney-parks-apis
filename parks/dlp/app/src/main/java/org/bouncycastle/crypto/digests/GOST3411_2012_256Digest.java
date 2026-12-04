@@ -2,18 +2,16 @@ package org.bouncycastle.crypto.digests;
 
 import org.bouncycastle.util.Memoable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class GOST3411_2012_256Digest extends GOST3411_2012Digest {
-
-    /* JADX INFO: renamed from: IV */
-    private static final byte[] f4198IV = {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1};
+    private static final byte[] IV = {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1};
 
     public GOST3411_2012_256Digest() {
-        super(f4198IV);
+        super(IV);
     }
 
     public GOST3411_2012_256Digest(GOST3411_2012_256Digest gOST3411_2012_256Digest) {
-        super(f4198IV);
+        super(IV);
         reset(gOST3411_2012_256Digest);
     }
 

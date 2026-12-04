@@ -1,8 +1,5 @@
 package com.urbanairship.android.layout.info;
 
-import androidx.camera.video.AudioStats;
-import ch.qos.logback.core.CoreConstants;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonExtensionsKt;
 import com.urbanairship.json.JsonList;
@@ -17,52 +14,53 @@ import kotlin.jvm.internal.SourceDebugExtension;
 import kotlin.reflect.KClass;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000,\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u001a\u0010\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\u0002\u001a\u0010\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0002\u001a\u00020\u0003H\u0002\u001a\u0010\u0010\u0006\u001a\u00020\u00072\u0006\u0010\u0002\u001a\u00020\u0003H\u0002\u001a\u0010\u0010\b\u001a\u00020\t2\u0006\u0010\u0002\u001a\u00020\u0003H\u0002\u001a\u0010\u0010\n\u001a\u00020\u000b2\u0006\u0010\u0002\u001a\u00020\u0003H\u0002\u001a\u0010\u0010\f\u001a\u00020\r2\u0006\u0010\u0002\u001a\u00020\u0003H\u0002¨\u0006\u000e"}, m1836d2 = {"accessible", "Lcom/urbanairship/android/layout/info/Accessible;", "json", "Lcom/urbanairship/json/JsonMap;", "controller", "Lcom/urbanairship/android/layout/info/Controller;", "identifiable", "Lcom/urbanairship/android/layout/info/Identifiable;", "safeAreaAware", "Lcom/urbanairship/android/layout/info/SafeAreaAware;", "validatable", "Lcom/urbanairship/android/layout/info/ValidatableInfo;", "view", "Lcom/urbanairship/android/layout/info/View;", "urbanairship-layout_release"}, m1837k = 2, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
+@Metadata(d1 = {"\u0000,\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u001a\u0010\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\u0002\u001a\u0010\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0002\u001a\u00020\u0003H\u0002\u001a\u0010\u0010\u0006\u001a\u00020\u00072\u0006\u0010\u0002\u001a\u00020\u0003H\u0002\u001a\u0010\u0010\b\u001a\u00020\t2\u0006\u0010\u0002\u001a\u00020\u0003H\u0002\u001a\u0010\u0010\n\u001a\u00020\u000b2\u0006\u0010\u0002\u001a\u00020\u0003H\u0002\u001a\u0010\u0010\f\u001a\u00020\r2\u0006\u0010\u0002\u001a\u00020\u0003H\u0002¨\u0006\u000e"}, d2 = {"accessible", "Lcom/urbanairship/android/layout/info/Accessible;", "json", "Lcom/urbanairship/json/JsonMap;", "controller", "Lcom/urbanairship/android/layout/info/Controller;", "identifiable", "Lcom/urbanairship/android/layout/info/Identifiable;", "safeAreaAware", "Lcom/urbanairship/android/layout/info/SafeAreaAware;", "validatable", "Lcom/urbanairship/android/layout/info/ValidatableInfo;", "view", "Lcom/urbanairship/android/layout/info/View;", "urbanairship-layout_release"}, k = 2, mv = {1, 9, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nViewInfo.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ViewInfo.kt\ncom/urbanairship/android/layout/info/ViewInfoKt\n+ 2 JsonExtensions.kt\ncom/urbanairship/json/JsonExtensionsKt\n+ 3 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,944:1\n44#2,15:945\n79#2,16:960\n79#2,16:976\n1#3:992\n*S KotlinDebug\n*F\n+ 1 ViewInfo.kt\ncom/urbanairship/android/layout/info/ViewInfoKt\n*L\n251#1:945,15\n260#1:960,16\n286#1:976,16\n*E\n"})
 public final class ViewInfoKt {
     /* JADX INFO: Access modifiers changed from: private */
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.urbanairship.json.JsonException */
     public static final ValidatableInfo validatable(JsonMap jsonMap) throws JsonException {
-        Boolean boolValueOf;
-        JsonValue jsonValue = jsonMap.get("required");
-        if (jsonValue == null) {
-            boolValueOf = null;
+        Boolean jsonValue;
+        JsonValue jsonValue2 = jsonMap.get("required");
+        if (jsonValue2 == null) {
+            jsonValue = null;
         } else {
             KClass orCreateKotlinClass = Reflection.getOrCreateKotlinClass(Boolean.class);
             if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(String.class)) || Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
-                boolValueOf = (Boolean) jsonValue.optString();
+                jsonValue = (Boolean) jsonValue2.optString();
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
-                boolValueOf = Boolean.valueOf(jsonValue.getBoolean(false));
+                jsonValue = Boolean.valueOf(jsonValue2.getBoolean(false));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
-                boolValueOf = (Boolean) Long.valueOf(jsonValue.getLong(0L));
+                jsonValue = (Boolean) Long.valueOf(jsonValue2.getLong(0L));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                boolValueOf = (Boolean) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue.getLong(0L)));
+                jsonValue = (Boolean) ULong.box-impl(ULong.constructor-impl(jsonValue2.getLong(0L)));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                boolValueOf = (Boolean) Double.valueOf(jsonValue.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                jsonValue = (Boolean) Double.valueOf(jsonValue2.getDouble(0.0d));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                boolValueOf = (Boolean) Float.valueOf(jsonValue.getFloat(BitmapDescriptorFactory.HUE_RED));
+                jsonValue = (Boolean) Float.valueOf(jsonValue2.getFloat(0.0f));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class)) || Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.TYPE))) {
-                boolValueOf = (Boolean) Integer.valueOf(jsonValue.getInt(0));
+                jsonValue = (Boolean) Integer.valueOf(jsonValue2.getInt(0));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                boolValueOf = (Boolean) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue.getInt(0)));
+                jsonValue = (Boolean) UInt.box-impl(UInt.constructor-impl(jsonValue2.getInt(0)));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                boolValueOf = (Boolean) jsonValue.optList();
+                jsonValue = (Boolean) jsonValue2.optList();
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                boolValueOf = (Boolean) jsonValue.optMap();
+                jsonValue = (Boolean) jsonValue2.optMap();
             } else {
                 if (!Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                    throw new JsonException("Invalid type '" + Boolean.class.getSimpleName() + "' for field 'required" + CoreConstants.SINGLE_QUOTE_CHAR);
+                    throw new JsonException("Invalid type '" + Boolean.class.getSimpleName() + "' for field 'required'");
                 }
-                boolValueOf = (Boolean) jsonValue.getJsonValue();
+                jsonValue = jsonValue2.toJsonValue();
             }
         }
-        boolean zBooleanValue = boolValueOf != null ? boolValueOf.booleanValue() : false;
-        JsonValue jsonValue2 = jsonMap.get("on_error");
-        ValidationAction validationAction = jsonValue2 != null ? new ValidationAction(jsonValue2) : null;
-        JsonValue jsonValue3 = jsonMap.get("on_valid");
-        ValidationAction validationAction2 = jsonValue3 != null ? new ValidationAction(jsonValue3) : null;
-        JsonValue jsonValue4 = jsonMap.get("on_edit");
-        return new ValidatableInfo(zBooleanValue, validationAction, validationAction2, jsonValue4 != null ? new ValidationAction(jsonValue4) : null);
+        boolean zBooleanValue = jsonValue != null ? jsonValue.booleanValue() : false;
+        JsonValue jsonValue3 = jsonMap.get("on_error");
+        ValidationAction validationAction = jsonValue3 != null ? new ValidationAction(jsonValue3) : null;
+        JsonValue jsonValue4 = jsonMap.get("on_valid");
+        ValidationAction validationAction2 = jsonValue4 != null ? new ValidationAction(jsonValue4) : null;
+        JsonValue jsonValue5 = jsonMap.get("on_edit");
+        return new ValidatableInfo(zBooleanValue, validationAction, validationAction2, jsonValue5 != null ? new ValidationAction(jsonValue5) : null);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -77,95 +75,96 @@ public final class ViewInfoKt {
             private final String contentDescription;
             private final LocalizedContentDescription localizedContentDescription;
 
+            /* JADX INFO: Thrown type has an unknown type hierarchy: com.urbanairship.json.JsonException */
             {
-                String strOptString;
+                String jsonValue;
                 Boolean boolValueOf;
-                JsonValue jsonValue = jsonMap.get("content_description");
+                JsonValue jsonValue2 = jsonMap.get("content_description");
                 Boolean bool = null;
-                if (jsonValue == null) {
-                    strOptString = null;
+                if (jsonValue2 == null) {
+                    jsonValue = null;
                 } else {
                     KClass orCreateKotlinClass = Reflection.getOrCreateKotlinClass(String.class);
                     if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(String.class)) || Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
-                        strOptString = jsonValue.optString();
+                        jsonValue = jsonValue2.optString();
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
-                        strOptString = (String) Boolean.valueOf(jsonValue.getBoolean(false));
+                        jsonValue = (String) Boolean.valueOf(jsonValue2.getBoolean(false));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
-                        strOptString = (String) Long.valueOf(jsonValue.getLong(0L));
+                        jsonValue = (String) Long.valueOf(jsonValue2.getLong(0L));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                        strOptString = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue.getLong(0L)));
+                        jsonValue = (String) ULong.box-impl(ULong.constructor-impl(jsonValue2.getLong(0L)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        strOptString = (String) Double.valueOf(jsonValue.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        jsonValue = (String) Double.valueOf(jsonValue2.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                        strOptString = (String) Float.valueOf(jsonValue.getFloat(BitmapDescriptorFactory.HUE_RED));
+                        jsonValue = (String) Float.valueOf(jsonValue2.getFloat(0.0f));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class)) || Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.TYPE))) {
-                        strOptString = (String) Integer.valueOf(jsonValue.getInt(0));
+                        jsonValue = (String) Integer.valueOf(jsonValue2.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                        strOptString = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue.getInt(0)));
+                        jsonValue = (String) UInt.box-impl(UInt.constructor-impl(jsonValue2.getInt(0)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                        strOptString = (String) jsonValue.optList();
+                        jsonValue = (String) jsonValue2.optList();
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                        strOptString = (String) jsonValue.optMap();
+                        jsonValue = (String) jsonValue2.optMap();
                     } else {
                         if (!Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                            throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'content_description" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'content_description'");
                         }
-                        strOptString = (String) jsonValue.getJsonValue();
+                        jsonValue = jsonValue2.toJsonValue();
                     }
                 }
-                this.contentDescription = strOptString;
+                this.contentDescription = jsonValue;
                 JsonMap jsonMapOptionalMap = JsonExtensionsKt.optionalMap(jsonMap, "localized_content_description");
                 this.localizedContentDescription = jsonMapOptionalMap != null ? new LocalizedContentDescription(jsonMapOptionalMap) : null;
-                JsonValue jsonValue2 = jsonMap.get("accessibility_hidden");
-                if (jsonValue2 != null) {
+                JsonValue jsonValue3 = jsonMap.get("accessibility_hidden");
+                if (jsonValue3 != null) {
                     KClass orCreateKotlinClass2 = Reflection.getOrCreateKotlinClass(Boolean.class);
                     if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(String.class))) {
-                        Object objOptString = jsonValue2.optString();
+                        Object objOptString = jsonValue3.optString();
                         if (objOptString == null) {
                             throw new NullPointerException("null cannot be cast to non-null type kotlin.Boolean");
                         }
                         boolValueOf = (Boolean) objOptString;
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
-                        Object objOptString2 = jsonValue2.optString();
+                        Object objOptString2 = jsonValue3.optString();
                         if (objOptString2 == null) {
                             throw new NullPointerException("null cannot be cast to non-null type kotlin.Boolean");
                         }
                         boolValueOf = (Boolean) objOptString2;
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
-                        boolValueOf = Boolean.valueOf(jsonValue2.getBoolean(false));
+                        boolValueOf = Boolean.valueOf(jsonValue3.getBoolean(false));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
-                        boolValueOf = (Boolean) Long.valueOf(jsonValue2.getLong(0L));
+                        boolValueOf = (Boolean) Long.valueOf(jsonValue3.getLong(0L));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                        boolValueOf = (Boolean) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue2.getLong(0L)));
+                        boolValueOf = (Boolean) ULong.box-impl(ULong.constructor-impl(jsonValue3.getLong(0L)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        boolValueOf = (Boolean) Double.valueOf(jsonValue2.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        boolValueOf = (Boolean) Double.valueOf(jsonValue3.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                        boolValueOf = (Boolean) Float.valueOf(jsonValue2.getFloat(BitmapDescriptorFactory.HUE_RED));
+                        boolValueOf = (Boolean) Float.valueOf(jsonValue3.getFloat(0.0f));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class)) || Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.TYPE))) {
-                        boolValueOf = (Boolean) Integer.valueOf(jsonValue2.getInt(0));
+                        boolValueOf = (Boolean) Integer.valueOf(jsonValue3.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                        boolValueOf = (Boolean) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue2.getInt(0)));
+                        boolValueOf = (Boolean) UInt.box-impl(UInt.constructor-impl(jsonValue3.getInt(0)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                        Object objOptList = jsonValue2.optList();
-                        if (objOptList == null) {
+                        JsonList jsonListOptList = jsonValue3.optList();
+                        if (jsonListOptList == null) {
                             throw new NullPointerException("null cannot be cast to non-null type kotlin.Boolean");
                         }
-                        boolValueOf = (Boolean) objOptList;
+                        boolValueOf = (Boolean) jsonListOptList;
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                        Object objOptMap = jsonValue2.optMap();
-                        if (objOptMap == null) {
+                        JsonMap jsonMapOptMap = jsonValue3.optMap();
+                        if (jsonMapOptMap == null) {
                             throw new NullPointerException("null cannot be cast to non-null type kotlin.Boolean");
                         }
-                        boolValueOf = (Boolean) objOptMap;
+                        boolValueOf = (Boolean) jsonMapOptMap;
                     } else {
                         if (!Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                            throw new JsonException("Invalid type '" + Boolean.class.getSimpleName() + "' for field 'accessibility_hidden" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Invalid type '" + Boolean.class.getSimpleName() + "' for field 'accessibility_hidden'");
                         }
-                        Object jsonValue3 = jsonValue2.getJsonValue();
-                        if (jsonValue3 == null) {
+                        Boolean jsonValue4 = jsonValue3.toJsonValue();
+                        if (jsonValue4 == null) {
                             throw new NullPointerException("null cannot be cast to non-null type kotlin.Boolean");
                         }
-                        boolValueOf = (Boolean) jsonValue3;
+                        boolValueOf = jsonValue4;
                     }
                     bool = boolValueOf;
                 }
@@ -193,11 +192,12 @@ public final class ViewInfoKt {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.urbanairship.json.JsonException */
     public static final Identifiable identifiable(JsonMap jsonMap) throws JsonException {
         String strOptString;
         JsonValue jsonValue = jsonMap.get("identifier");
         if (jsonValue == null) {
-            throw new JsonException("Missing required field: 'identifier" + CoreConstants.SINGLE_QUOTE_CHAR);
+            throw new JsonException("Missing required field: 'identifier'");
         }
         KClass orCreateKotlinClass = Reflection.getOrCreateKotlinClass(String.class);
         if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(String.class))) {
@@ -215,76 +215,77 @@ public final class ViewInfoKt {
         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
             strOptString = (String) Long.valueOf(jsonValue.getLong(0L));
         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-            strOptString = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue.getLong(0L)));
+            strOptString = (String) ULong.box-impl(ULong.constructor-impl(jsonValue.getLong(0L)));
         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-            strOptString = (String) Double.valueOf(jsonValue.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+            strOptString = (String) Double.valueOf(jsonValue.getDouble(0.0d));
         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-            strOptString = (String) Float.valueOf(jsonValue.getFloat(BitmapDescriptorFactory.HUE_RED));
+            strOptString = (String) Float.valueOf(jsonValue.getFloat(0.0f));
         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
             strOptString = (String) Integer.valueOf(jsonValue.getInt(0));
         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-            strOptString = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue.getInt(0)));
+            strOptString = (String) UInt.box-impl(UInt.constructor-impl(jsonValue.getInt(0)));
         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-            Object objOptList = jsonValue.optList();
-            if (objOptList == null) {
+            JsonList jsonListOptList = jsonValue.optList();
+            if (jsonListOptList == null) {
                 throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
             }
-            strOptString = (String) objOptList;
+            strOptString = (String) jsonListOptList;
         } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-            Object objOptMap = jsonValue.optMap();
-            if (objOptMap == null) {
+            JsonMap jsonMapOptMap = jsonValue.optMap();
+            if (jsonMapOptMap == null) {
                 throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
             }
-            strOptString = (String) objOptMap;
+            strOptString = (String) jsonMapOptMap;
         } else {
             if (!Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'identifier" + CoreConstants.SINGLE_QUOTE_CHAR);
+                throw new JsonException("Invalid type '" + String.class.getSimpleName() + "' for field 'identifier'");
             }
-            Object jsonValue2 = jsonValue.getJsonValue();
+            String jsonValue2 = jsonValue.toJsonValue();
             if (jsonValue2 == null) {
                 throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
             }
-            strOptString = (String) jsonValue2;
+            strOptString = jsonValue2;
         }
         return new IdentifiableInfo(strOptString);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.urbanairship.json.JsonException */
     public static final SafeAreaAware safeAreaAware(JsonMap jsonMap) throws JsonException {
-        Boolean boolValueOf;
-        JsonValue jsonValue = jsonMap.get("ignore_safe_area");
-        if (jsonValue == null) {
-            boolValueOf = null;
+        Boolean jsonValue;
+        JsonValue jsonValue2 = jsonMap.get("ignore_safe_area");
+        if (jsonValue2 == null) {
+            jsonValue = null;
         } else {
             KClass orCreateKotlinClass = Reflection.getOrCreateKotlinClass(Boolean.class);
             if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(String.class)) || Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(CharSequence.class))) {
-                boolValueOf = (Boolean) jsonValue.optString();
+                jsonValue = (Boolean) jsonValue2.optString();
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Boolean.TYPE))) {
-                boolValueOf = Boolean.valueOf(jsonValue.getBoolean(false));
+                jsonValue = Boolean.valueOf(jsonValue2.getBoolean(false));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
-                boolValueOf = (Boolean) Long.valueOf(jsonValue.getLong(0L));
+                jsonValue = (Boolean) Long.valueOf(jsonValue2.getLong(0L));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                boolValueOf = (Boolean) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue.getLong(0L)));
+                jsonValue = (Boolean) ULong.box-impl(ULong.constructor-impl(jsonValue2.getLong(0L)));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                boolValueOf = (Boolean) Double.valueOf(jsonValue.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                jsonValue = (Boolean) Double.valueOf(jsonValue2.getDouble(0.0d));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                boolValueOf = (Boolean) Float.valueOf(jsonValue.getFloat(BitmapDescriptorFactory.HUE_RED));
+                jsonValue = (Boolean) Float.valueOf(jsonValue2.getFloat(0.0f));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class)) || Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.TYPE))) {
-                boolValueOf = (Boolean) Integer.valueOf(jsonValue.getInt(0));
+                jsonValue = (Boolean) Integer.valueOf(jsonValue2.getInt(0));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                boolValueOf = (Boolean) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue.getInt(0)));
+                jsonValue = (Boolean) UInt.box-impl(UInt.constructor-impl(jsonValue2.getInt(0)));
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
-                boolValueOf = (Boolean) jsonValue.optList();
+                jsonValue = (Boolean) jsonValue2.optList();
             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonMap.class))) {
-                boolValueOf = (Boolean) jsonValue.optMap();
+                jsonValue = (Boolean) jsonValue2.optMap();
             } else {
                 if (!Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                    throw new JsonException("Invalid type '" + Boolean.class.getSimpleName() + "' for field 'ignore_safe_area" + CoreConstants.SINGLE_QUOTE_CHAR);
+                    throw new JsonException("Invalid type '" + Boolean.class.getSimpleName() + "' for field 'ignore_safe_area'");
                 }
-                boolValueOf = (Boolean) jsonValue.getJsonValue();
+                jsonValue = jsonValue2.toJsonValue();
             }
         }
-        return new SafeAreaAwareInfo(boolValueOf != null ? boolValueOf.booleanValue() : false);
+        return new SafeAreaAwareInfo(jsonValue != null ? jsonValue.booleanValue() : false);
     }
 
     /* JADX INFO: Access modifiers changed from: private */

@@ -4,7 +4,7 @@ import androidx.annotation.NonNull;
 import java.io.IOException;
 import java.io.Writer;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public interface DataEncoder {
     @NonNull
     String encode(@NonNull Object obj);

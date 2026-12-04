@@ -3,7 +3,7 @@ package com.google.android.gms.internal.mlkit_common;
 import com.google.firebase.encoders.FieldDescriptor;
 import com.google.firebase.encoders.ObjectEncoder;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzhp implements ObjectEncoder {
     static final zzhp zza = new zzhp();
 
@@ -25,7 +25,6 @@ final class zzhp implements ObjectEncoder {
     private zzhp() {
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoder
     public final /* bridge */ /* synthetic */ void encode(Object obj, Object obj2) {
         throw null;
     }

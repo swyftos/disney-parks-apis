@@ -9,7 +9,7 @@ import androidx.annotation.Nullable;
 import com.urbanairship.android.layout.property.HorizontalPosition;
 import com.urbanairship.android.layout.shape.Shape;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ShapeDrawableWrapper extends DrawableWrapper {
     private HorizontalPosition gravityPosition;
     private final ShapeState state;
@@ -25,7 +25,7 @@ public class ShapeDrawableWrapper extends DrawableWrapper {
         return -1;
     }
 
-    /* synthetic */ ShapeDrawableWrapper(ShapeState shapeState, Resources resources, C49501 c49501) {
+    /* synthetic */ ShapeDrawableWrapper(ShapeState shapeState, Resources resources, AnonymousClass1 anonymousClass1) {
         this(shapeState, resources);
     }
 
@@ -67,7 +67,7 @@ public class ShapeDrawableWrapper extends DrawableWrapper {
         int i = (int) (iHeight * f2);
         int iWidth2 = (rect.width() - ((int) (iWidth * f2))) / 2;
         int iHeight2 = (rect.height() - i) / 2;
-        int i2 = C49501.f3737x7ea2d444[this.gravityPosition.ordinal()];
+        int i2 = AnonymousClass1.$SwitchMap$com$urbanairship$android$layout$property$HorizontalPosition[this.gravityPosition.ordinal()];
         if (i2 == 1) {
             rect2.left += iWidth2;
             rect2.right -= iWidth2;
@@ -81,25 +81,23 @@ public class ShapeDrawableWrapper extends DrawableWrapper {
         super.onBoundsChange(rect2);
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.android.layout.widget.ShapeDrawableWrapper$1 */
-    static /* synthetic */ class C49501 {
-
-        /* JADX INFO: renamed from: $SwitchMap$com$urbanairship$android$layout$property$HorizontalPosition */
-        static final /* synthetic */ int[] f3737x7ea2d444;
+    /* JADX INFO: renamed from: com.urbanairship.android.layout.widget.ShapeDrawableWrapper$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
+        static final /* synthetic */ int[] $SwitchMap$com$urbanairship$android$layout$property$HorizontalPosition;
 
         static {
             int[] iArr = new int[HorizontalPosition.values().length];
-            f3737x7ea2d444 = iArr;
+            $SwitchMap$com$urbanairship$android$layout$property$HorizontalPosition = iArr;
             try {
                 iArr[HorizontalPosition.CENTER.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f3737x7ea2d444[HorizontalPosition.START.ordinal()] = 2;
+                $SwitchMap$com$urbanairship$android$layout$property$HorizontalPosition[HorizontalPosition.START.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                f3737x7ea2d444[HorizontalPosition.END.ordinal()] = 3;
+                $SwitchMap$com$urbanairship$android$layout$property$HorizontalPosition[HorizontalPosition.END.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
         }

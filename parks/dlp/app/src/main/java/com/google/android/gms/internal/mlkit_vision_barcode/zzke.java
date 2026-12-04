@@ -1,9 +1,10 @@
 package com.google.android.gms.internal.mlkit_vision_barcode;
 
+import com.disney.id.android.localdata.EncryptedSharedPreferences;
 import com.google.firebase.encoders.FieldDescriptor;
 import com.google.firebase.encoders.ObjectEncoder;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzke implements ObjectEncoder {
     static final zzke zza = new zzke();
 
@@ -16,7 +17,7 @@ final class zzke implements ObjectEncoder {
         zzfa zzfaVar2 = new zzfa();
         zzfaVar2.zza(2);
         builder2.withProperty(zzfaVar2.zzb()).build();
-        FieldDescriptor.Builder builder3 = FieldDescriptor.builder("version");
+        FieldDescriptor.Builder builder3 = FieldDescriptor.builder(EncryptedSharedPreferences.STORAGE_VERSION_KEY);
         zzfa zzfaVar3 = new zzfa();
         zzfaVar3.zza(3);
         builder3.withProperty(zzfaVar3.zzb()).build();
@@ -41,7 +42,6 @@ final class zzke implements ObjectEncoder {
     private zzke() {
     }
 
-    @Override // com.google.firebase.encoders.ObjectEncoder
     public final /* bridge */ /* synthetic */ void encode(Object obj, Object obj2) {
         throw null;
     }

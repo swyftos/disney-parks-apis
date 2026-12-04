@@ -4,10 +4,9 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class SharedPreferencesManager {
     private static Context sContext;
     private static SharedPreferences sSharedPreferences;
@@ -34,7 +33,7 @@ public class SharedPreferencesManager {
     }
 
     public static float getFloat(@NonNull String str) {
-        return getFloat(str, BitmapDescriptorFactory.HUE_RED);
+        return getFloat(str, 0.0f);
     }
 
     public static float getFloat(@NonNull String str, float f) {

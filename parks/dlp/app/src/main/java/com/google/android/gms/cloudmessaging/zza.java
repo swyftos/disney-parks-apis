@@ -9,14 +9,14 @@ import android.os.RemoteException;
 import android.util.Log;
 import androidx.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class zza implements Parcelable {
     public static final Parcelable.Creator<zza> CREATOR = new zzc();
     private Messenger zza;
     private IMessengerCompat zzb;
 
     /* JADX INFO: renamed from: com.google.android.gms.cloudmessaging.zza$zza, reason: collision with other inner class name */
-    public static final class C8154zza extends ClassLoader {
+    public static final class C0004zza extends ClassLoader {
         @Override // java.lang.ClassLoader
         protected final Class<?> loadClass(String str, boolean z) throws ClassNotFoundException {
             if (!"com.google.android.gms.iid.MessengerCompat".equals(str)) {

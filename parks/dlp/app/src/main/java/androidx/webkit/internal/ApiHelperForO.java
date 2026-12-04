@@ -9,9 +9,10 @@ import androidx.annotation.DoNotInline;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
+import androidx.media3.ui.DefaultTimeBar;
 
-/* JADX INFO: loaded from: classes2.dex */
-@RequiresApi(26)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@RequiresApi(DefaultTimeBar.DEFAULT_TOUCH_TARGET_HEIGHT_DP)
 public class ApiHelperForO {
     @DoNotInline
     public static void setSafeBrowsingEnabled(@NonNull WebSettings webSettings, boolean z) {

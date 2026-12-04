@@ -7,7 +7,7 @@ import org.bouncycastle.asn1.x500.X500Name;
 import org.bouncycastle.cms.KeyTransRecipientId;
 import org.bouncycastle.cms.SignerId;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class JcaSelectorConverter {
     public KeyTransRecipientId getKeyTransRecipientId(X509CertSelector x509CertSelector) {
         try {

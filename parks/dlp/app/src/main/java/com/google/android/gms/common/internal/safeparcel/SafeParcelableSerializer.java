@@ -6,7 +6,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import com.amazonaws.internal.ListWithAutoConstructFlag;
+import com.facebook.common.internal.ImmutableList;
 import com.google.android.gms.common.annotation.KeepForSdk;
 import com.google.android.gms.common.internal.Preconditions;
 import com.google.android.gms.common.util.Base64Utils;
@@ -14,7 +14,7 @@ import com.google.android.gms.internal.common.zzag;
 import java.util.ArrayList;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @KeepForSdk
 public final class SafeParcelableSerializer {
     @NonNull
@@ -52,12 +52,12 @@ public final class SafeParcelableSerializer {
         if (arrayList == null) {
             return null;
         }
-        ListWithAutoConstructFlag listWithAutoConstructFlag = (ArrayList<T>) new ArrayList(arrayList.size());
+        ImmutableList immutableList = (ArrayList<T>) new ArrayList(arrayList.size());
         int size = arrayList.size();
         for (int i = 0; i < size; i++) {
-            listWithAutoConstructFlag.add(deserializeFromBytes((byte[]) arrayList.get(i), creator));
+            immutableList.add(deserializeFromBytes((byte[]) arrayList.get(i), creator));
         }
-        return listWithAutoConstructFlag;
+        return immutableList;
     }
 
     @Nullable
@@ -91,12 +91,12 @@ public final class SafeParcelableSerializer {
         if (arrayList == null) {
             return null;
         }
-        ListWithAutoConstructFlag listWithAutoConstructFlag = (ArrayList<T>) new ArrayList(arrayList.size());
+        ImmutableList immutableList = (ArrayList<T>) new ArrayList(arrayList.size());
         int size = arrayList.size();
         for (int i = 0; i < size; i++) {
-            listWithAutoConstructFlag.add(deserializeFromBytes((byte[]) arrayList.get(i), creator));
+            immutableList.add(deserializeFromBytes((byte[]) arrayList.get(i), creator));
         }
-        return listWithAutoConstructFlag;
+        return immutableList;
     }
 
     @Nullable

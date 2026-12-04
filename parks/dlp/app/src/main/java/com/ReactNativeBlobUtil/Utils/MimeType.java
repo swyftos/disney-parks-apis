@@ -1,10 +1,10 @@
 package com.ReactNativeBlobUtil.Utils;
 
 import android.webkit.MimeTypeMap;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
+import com.amazonaws.services.s3.model.InstructionFileId;
 import org.apache.commons.lang3.StringUtils;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class MimeType {
     static String BINARY_FILE = "application/octet-stream";
     static String UNKNOWN = "*/*";

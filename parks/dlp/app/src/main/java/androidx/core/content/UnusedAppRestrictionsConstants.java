@@ -1,6 +1,6 @@
 package androidx.core.content;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class UnusedAppRestrictionsConstants {
     public static final int API_30 = 4;
     public static final int API_30_BACKPORT = 3;

@@ -8,6 +8,7 @@ import java.security.SecureRandom;
 import java.security.spec.AlgorithmParameterSpec;
 import java.security.spec.DSAParameterSpec;
 import java.util.Hashtable;
+import org.bouncycastle.asn1.cmp.PKIFailureInfo;
 import org.bouncycastle.crypto.AsymmetricCipherKeyPair;
 import org.bouncycastle.crypto.CryptoServicesRegistrar;
 import org.bouncycastle.crypto.digests.SHA256Digest;
@@ -23,7 +24,7 @@ import org.bouncycastle.jce.provider.BouncyCastleProvider;
 import org.bouncycastle.util.Integers;
 import org.bouncycastle.util.Properties;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class KeyPairGeneratorSpi extends KeyPairGenerator {
     DSAKeyPairGenerator engine;
     boolean initialised;
@@ -36,7 +37,7 @@ public class KeyPairGeneratorSpi extends KeyPairGenerator {
     public KeyPairGeneratorSpi() {
         super("DSA");
         this.engine = new DSAKeyPairGenerator();
-        this.strength = 2048;
+        this.strength = PKIFailureInfo.wrongIntegrity;
         this.random = CryptoServicesRegistrar.getSecureRandom();
         this.initialised = false;
     }

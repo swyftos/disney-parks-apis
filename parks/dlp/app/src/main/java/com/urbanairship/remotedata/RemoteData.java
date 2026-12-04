@@ -4,8 +4,6 @@ import android.content.Context;
 import androidx.annotation.RestrictTo;
 import androidx.annotation.VisibleForTesting;
 import androidx.annotation.WorkerThread;
-import androidx.exifinterface.media.ExifInterface;
-import com.facebook.imageutils.JfifUtil;
 import com.urbanairship.AirshipComponent;
 import com.urbanairship.AirshipDispatchers;
 import com.urbanairship.PreferenceDataStore;
@@ -30,6 +28,7 @@ import com.urbanairship.push.PushListener;
 import com.urbanairship.push.PushManager;
 import com.urbanairship.push.PushMessage;
 import com.urbanairship.util.Clock;
+import expo.modules.interfaces.permissions.PermissionsResponse;
 import java.security.SecureRandom;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -52,6 +51,7 @@ import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
 import kotlin.collections.MapsKt;
 import kotlin.coroutines.Continuation;
+import kotlin.coroutines.CoroutineContext;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.Boxing;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
@@ -59,19 +59,21 @@ import kotlin.coroutines.jvm.internal.DebugMetadata;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.enums.EnumEntries;
 import kotlin.enums.EnumEntriesKt;
+import kotlin.io.ConstantsKt;
 import kotlin.jvm.JvmOverloads;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.IntCompanionObject;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.SourceDebugExtension;
 import kotlin.ranges.RangesKt;
-import kotlinx.coroutines.BuildersKt__BuildersKt;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineDispatcher;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
+import kotlinx.coroutines.CoroutineStart;
 import kotlinx.coroutines.Job;
 import kotlinx.coroutines.SupervisorKt;
 import kotlinx.coroutines.TimeoutKt;
@@ -85,8 +87,8 @@ import kotlinx.coroutines.flow.StateFlowKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000\u0093\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0006*\u00012\b\u0007\u0018\u0000 r2\u00020\u0001:\u0003rstB]\b\u0011\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t\u0012\u0006\u0010\n\u001a\u00020\u000b\u0012\u0006\u0010\f\u001a\u00020\r\u0012\f\u0010\u000e\u001a\b\u0012\u0004\u0012\u00020\u00100\u000f\u0012\u0006\u0010\u0011\u001a\u00020\u0012\u0012\u000e\b\u0002\u0010\u0013\u001a\b\u0012\u0004\u0012\u00020\u00150\u0014¢\u0006\u0002\u0010\u0016B{\b\u0001\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t\u0012\u0006\u0010\n\u001a\u00020\u000b\u0012\u0006\u0010\f\u001a\u00020\r\u0012\u0006\u0010\u0011\u001a\u00020\u0012\u0012\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00020\u00150\u0014\u0012\u0006\u0010\u0017\u001a\u00020\u0018\u0012\u0006\u0010\u0019\u001a\u00020\u001a\u0012\b\b\u0002\u0010\u001b\u001a\u00020\u001c\u0012\b\b\u0002\u0010\u001d\u001a\u00020\u001e\u0012\b\b\u0002\u0010\u001f\u001a\u00020 ¢\u0006\u0002\u0010!J\u000e\u0010A\u001a\u00020BH\u0082@¢\u0006\u0002\u0010CJ\b\u0010D\u001a\u00020BH\u0002J\r\u0010E\u001a\u00020\u0018H\u0000¢\u0006\u0002\bFJ\u000e\u0010G\u001a\u00020H2\u0006\u0010I\u001a\u00020JJ\u0016\u0010K\u001a\u00020B2\u0006\u0010I\u001a\u00020JH\u0086@¢\u0006\u0002\u0010LJ\u0018\u0010M\u001a\u00020N2\u0006\u0010O\u001a\u00020P2\u0006\u0010Q\u001a\u00020RH\u0017J\u001a\u0010S\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020U0\u00140T2\u0006\u0010V\u001a\u00020%J \u0010S\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020U0\u00140T2\f\u0010W\u001a\b\u0012\u0004\u0012\u00020%0\u0014J\u001c\u0010X\u001a\b\u0012\u0004\u0012\u00020U0\u00142\u0006\u0010V\u001a\u00020%H\u0086@¢\u0006\u0002\u0010YJ\"\u0010X\u001a\b\u0012\u0004\u0012\u00020U0\u00142\f\u0010W\u001a\b\u0012\u0004\u0012\u00020%0\u0014H\u0086@¢\u0006\u0002\u0010ZJ\u000e\u0010[\u001a\u00020HH\u0086@¢\u0006\u0002\u0010CJ\u0016\u0010[\u001a\u00020H2\u0006\u0010\\\u001a\u00020<H\u0086@¢\u0006\u0002\u0010]J\u001c\u0010[\u001a\u00020H2\f\u0010^\u001a\b\u0012\u0004\u0012\u00020<0\u0014H\u0086@¢\u0006\u0002\u0010ZJ\u0014\u0010_\u001a\b\u0012\u0004\u0012\u00020>0`2\u0006\u0010\\\u001a\u00020<J\u0015\u0010a\u001a\u00020B2\u0006\u0010b\u001a\u00020HH\u0000¢\u0006\u0002\bcJ\u000e\u0010d\u001a\u00020e2\u0006\u0010\\\u001a\u00020<J\u0016\u0010f\u001a\n\u0012\u0004\u0012\u00020e\u0018\u00010`2\u0006\u0010\\\u001a\u00020<J\b\u0010g\u001a\u00020BH\u0016J\b\u0010h\u001a\u00020BH\u0002J\"\u0010i\u001a\u00020B2\u0006\u0010\\\u001a\u00020<2\n\b\u0002\u0010j\u001a\u0004\u0018\u00010\u0018H\u0086@¢\u0006\u0002\u0010kJD\u0010i\u001a\u00020B2\u0006\u0010\\\u001a\u00020<2\b\u0010j\u001a\u0004\u0018\u00010\u00182\"\u0010l\u001a\u001e\b\u0001\u0012\u0004\u0012\u00020>\u0012\n\u0012\b\u0012\u0004\u0012\u00020H0n\u0012\u0006\u0012\u0004\u0018\u00010o0mH\u0082@¢\u0006\u0002\u0010pJ\"\u0010q\u001a\u00020B2\u0006\u0010\\\u001a\u00020<2\n\b\u0002\u0010j\u001a\u0004\u0018\u00010\u0018H\u0086@¢\u0006\u0002\u0010kR\u000e\u0010\u001b\u001a\u00020\u001cX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0018X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\"\u001a\u00020#X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010$\u001a\u00020%8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b&\u0010'R\u000e\u0010(\u001a\u00020)X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001d\u001a\u00020\u001eX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010*\u001a\u00020+X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0012X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010,\u001a\u00020-X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010.\u001a\u00020\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010/\u001a\u000200X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u00101\u001a\u000202X\u0082\u0004¢\u0006\u0004\n\u0002\u00103R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0013\u001a\b\u0012\u0004\u0012\u00020\u00150\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00104\u001a\u000205X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u0011\u00106\u001a\u0002078F¢\u0006\u0006\u001a\u0004\b8\u00109R\u000e\u0010\u0019\u001a\u00020\u001aX\u0082\u0004¢\u0006\u0002\n\u0000R \u0010:\u001a\u0014\u0012\u0004\u0012\u00020<\u0012\n\u0012\b\u0012\u0004\u0012\u00020>0=0;X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010?\u001a\u00020@X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006u"}, m1836d2 = {"Lcom/urbanairship/remotedata/RemoteData;", "Lcom/urbanairship/AirshipComponent;", "context", "Landroid/content/Context;", "config", "Lcom/urbanairship/config/AirshipRuntimeConfig;", "preferenceDataStore", "Lcom/urbanairship/PreferenceDataStore;", "privacyManager", "Lcom/urbanairship/PrivacyManager;", "localeManager", "Lcom/urbanairship/locale/LocaleManager;", "pushManager", "Lcom/urbanairship/push/PushManager;", "pushProviders", "Lcom/urbanairship/base/Supplier;", "Lcom/urbanairship/PushProviders;", "contact", "Lcom/urbanairship/contacts/Contact;", "providers", "", "Lcom/urbanairship/remotedata/RemoteDataProvider;", "(Landroid/content/Context;Lcom/urbanairship/config/AirshipRuntimeConfig;Lcom/urbanairship/PreferenceDataStore;Lcom/urbanairship/PrivacyManager;Lcom/urbanairship/locale/LocaleManager;Lcom/urbanairship/push/PushManager;Lcom/urbanairship/base/Supplier;Lcom/urbanairship/contacts/Contact;Ljava/util/List;)V", "appVersion", "", "refreshManager", "Lcom/urbanairship/remotedata/RemoteDataRefreshManager;", "activityMonitor", "Lcom/urbanairship/app/ActivityMonitor;", "clock", "Lcom/urbanairship/util/Clock;", "coroutineDispatcher", "Lkotlinx/coroutines/CoroutineDispatcher;", "(Landroid/content/Context;Lcom/urbanairship/config/AirshipRuntimeConfig;Lcom/urbanairship/PreferenceDataStore;Lcom/urbanairship/PrivacyManager;Lcom/urbanairship/locale/LocaleManager;Lcom/urbanairship/push/PushManager;Lcom/urbanairship/contacts/Contact;Ljava/util/List;JLcom/urbanairship/remotedata/RemoteDataRefreshManager;Lcom/urbanairship/app/ActivityMonitor;Lcom/urbanairship/util/Clock;Lkotlinx/coroutines/CoroutineDispatcher;)V", "applicationListener", "Lcom/urbanairship/app/ApplicationListener;", "changeToken", "", "getChangeToken", "()Ljava/lang/String;", "changeTokenLock", "Ljava/util/concurrent/locks/Lock;", "configListener", "Lcom/urbanairship/config/AirshipRuntimeConfig$ConfigChangeListener;", "isAnyFeatureEnabled", "Ljava/util/concurrent/atomic/AtomicBoolean;", "lastForegroundDispatchTime", "localeChangedListener", "Lcom/urbanairship/locale/LocaleChangedListener;", "privacyListener", "com/urbanairship/remotedata/RemoteData$privacyListener$1", "Lcom/urbanairship/remotedata/RemoteData$privacyListener$1;", "pushListener", "Lcom/urbanairship/push/PushListener;", "randomValue", "", "getRandomValue", "()I", "refreshStatusFlowMap", "", "Lcom/urbanairship/remotedata/RemoteDataSource;", "Lkotlinx/coroutines/flow/MutableStateFlow;", "Lcom/urbanairship/remotedata/RemoteData$RefreshStatus;", "scope", "Lkotlinx/coroutines/CoroutineScope;", "dispatchRefreshJob", "", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "dispatchRefreshJobAsync", "getRefreshInterval", "getRefreshInterval$urbanairship_core_release", "isCurrent", "", "remoteDataInfo", "Lcom/urbanairship/remotedata/RemoteDataInfo;", "notifyOutdated", "(Lcom/urbanairship/remotedata/RemoteDataInfo;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "onPerformJob", "Lcom/urbanairship/job/JobResult;", "airship", "Lcom/urbanairship/UAirship;", "jobInfo", "Lcom/urbanairship/job/JobInfo;", "payloadFlow", "Lkotlinx/coroutines/flow/Flow;", "Lcom/urbanairship/remotedata/RemoteDataPayload;", "type", "types", "payloads", "(Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "(Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "refresh", "source", "(Lcom/urbanairship/remotedata/RemoteDataSource;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "sources", "refreshStatusFlow", "Lkotlinx/coroutines/flow/StateFlow;", "setContactSourceEnabled", "enabled", "setContactSourceEnabled$urbanairship_core_release", "status", "Lcom/urbanairship/remotedata/RemoteData$Status;", "statusFlow", "tearDown", "updateChangeToken", "waitForRefresh", "maxTimeMillis", "(Lcom/urbanairship/remotedata/RemoteDataSource;Ljava/lang/Long;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "predicate", "Lkotlin/Function2;", "Lkotlin/coroutines/Continuation;", "", "(Lcom/urbanairship/remotedata/RemoteDataSource;Ljava/lang/Long;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "waitForRefreshAttempt", "Companion", "RefreshStatus", "Status", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u0000\u0093\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010$\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0006*\u00012\b\u0007\u0018\u0000 r2\u00020\u0001:\u0003rstB]\b\u0011\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t\u0012\u0006\u0010\n\u001a\u00020\u000b\u0012\u0006\u0010\f\u001a\u00020\r\u0012\f\u0010\u000e\u001a\b\u0012\u0004\u0012\u00020\u00100\u000f\u0012\u0006\u0010\u0011\u001a\u00020\u0012\u0012\u000e\b\u0002\u0010\u0013\u001a\b\u0012\u0004\u0012\u00020\u00150\u0014¢\u0006\u0002\u0010\u0016B{\b\u0001\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t\u0012\u0006\u0010\n\u001a\u00020\u000b\u0012\u0006\u0010\f\u001a\u00020\r\u0012\u0006\u0010\u0011\u001a\u00020\u0012\u0012\f\u0010\u0013\u001a\b\u0012\u0004\u0012\u00020\u00150\u0014\u0012\u0006\u0010\u0017\u001a\u00020\u0018\u0012\u0006\u0010\u0019\u001a\u00020\u001a\u0012\b\b\u0002\u0010\u001b\u001a\u00020\u001c\u0012\b\b\u0002\u0010\u001d\u001a\u00020\u001e\u0012\b\b\u0002\u0010\u001f\u001a\u00020 ¢\u0006\u0002\u0010!J\u000e\u0010A\u001a\u00020BH\u0082@¢\u0006\u0002\u0010CJ\b\u0010D\u001a\u00020BH\u0002J\r\u0010E\u001a\u00020\u0018H\u0000¢\u0006\u0002\bFJ\u000e\u0010G\u001a\u00020H2\u0006\u0010I\u001a\u00020JJ\u0016\u0010K\u001a\u00020B2\u0006\u0010I\u001a\u00020JH\u0086@¢\u0006\u0002\u0010LJ\u0018\u0010M\u001a\u00020N2\u0006\u0010O\u001a\u00020P2\u0006\u0010Q\u001a\u00020RH\u0017J\u001a\u0010S\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020U0\u00140T2\u0006\u0010V\u001a\u00020%J \u0010S\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020U0\u00140T2\f\u0010W\u001a\b\u0012\u0004\u0012\u00020%0\u0014J\u001c\u0010X\u001a\b\u0012\u0004\u0012\u00020U0\u00142\u0006\u0010V\u001a\u00020%H\u0086@¢\u0006\u0002\u0010YJ\"\u0010X\u001a\b\u0012\u0004\u0012\u00020U0\u00142\f\u0010W\u001a\b\u0012\u0004\u0012\u00020%0\u0014H\u0086@¢\u0006\u0002\u0010ZJ\u000e\u0010[\u001a\u00020HH\u0086@¢\u0006\u0002\u0010CJ\u0016\u0010[\u001a\u00020H2\u0006\u0010\\\u001a\u00020<H\u0086@¢\u0006\u0002\u0010]J\u001c\u0010[\u001a\u00020H2\f\u0010^\u001a\b\u0012\u0004\u0012\u00020<0\u0014H\u0086@¢\u0006\u0002\u0010ZJ\u0014\u0010_\u001a\b\u0012\u0004\u0012\u00020>0`2\u0006\u0010\\\u001a\u00020<J\u0015\u0010a\u001a\u00020B2\u0006\u0010b\u001a\u00020HH\u0000¢\u0006\u0002\bcJ\u000e\u0010d\u001a\u00020e2\u0006\u0010\\\u001a\u00020<J\u0016\u0010f\u001a\n\u0012\u0004\u0012\u00020e\u0018\u00010`2\u0006\u0010\\\u001a\u00020<J\b\u0010g\u001a\u00020BH\u0016J\b\u0010h\u001a\u00020BH\u0002J\"\u0010i\u001a\u00020B2\u0006\u0010\\\u001a\u00020<2\n\b\u0002\u0010j\u001a\u0004\u0018\u00010\u0018H\u0086@¢\u0006\u0002\u0010kJD\u0010i\u001a\u00020B2\u0006\u0010\\\u001a\u00020<2\b\u0010j\u001a\u0004\u0018\u00010\u00182\"\u0010l\u001a\u001e\b\u0001\u0012\u0004\u0012\u00020>\u0012\n\u0012\b\u0012\u0004\u0012\u00020H0n\u0012\u0006\u0012\u0004\u0018\u00010o0mH\u0082@¢\u0006\u0002\u0010pJ\"\u0010q\u001a\u00020B2\u0006\u0010\\\u001a\u00020<2\n\b\u0002\u0010j\u001a\u0004\u0018\u00010\u0018H\u0086@¢\u0006\u0002\u0010kR\u000e\u0010\u001b\u001a\u00020\u001cX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0018X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\"\u001a\u00020#X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010$\u001a\u00020%8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b&\u0010'R\u000e\u0010(\u001a\u00020)X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001d\u001a\u00020\u001eX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010*\u001a\u00020+X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0012X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010,\u001a\u00020-X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010.\u001a\u00020\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010/\u001a\u000200X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u00101\u001a\u000202X\u0082\u0004¢\u0006\u0004\n\u0002\u00103R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0013\u001a\b\u0012\u0004\u0012\u00020\u00150\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00104\u001a\u000205X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u0011\u00106\u001a\u0002078F¢\u0006\u0006\u001a\u0004\b8\u00109R\u000e\u0010\u0019\u001a\u00020\u001aX\u0082\u0004¢\u0006\u0002\n\u0000R \u0010:\u001a\u0014\u0012\u0004\u0012\u00020<\u0012\n\u0012\b\u0012\u0004\u0012\u00020>0=0;X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010?\u001a\u00020@X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006u"}, d2 = {"Lcom/urbanairship/remotedata/RemoteData;", "Lcom/urbanairship/AirshipComponent;", "context", "Landroid/content/Context;", "config", "Lcom/urbanairship/config/AirshipRuntimeConfig;", "preferenceDataStore", "Lcom/urbanairship/PreferenceDataStore;", "privacyManager", "Lcom/urbanairship/PrivacyManager;", "localeManager", "Lcom/urbanairship/locale/LocaleManager;", "pushManager", "Lcom/urbanairship/push/PushManager;", "pushProviders", "Lcom/urbanairship/base/Supplier;", "Lcom/urbanairship/PushProviders;", "contact", "Lcom/urbanairship/contacts/Contact;", "providers", "", "Lcom/urbanairship/remotedata/RemoteDataProvider;", "(Landroid/content/Context;Lcom/urbanairship/config/AirshipRuntimeConfig;Lcom/urbanairship/PreferenceDataStore;Lcom/urbanairship/PrivacyManager;Lcom/urbanairship/locale/LocaleManager;Lcom/urbanairship/push/PushManager;Lcom/urbanairship/base/Supplier;Lcom/urbanairship/contacts/Contact;Ljava/util/List;)V", "appVersion", "", "refreshManager", "Lcom/urbanairship/remotedata/RemoteDataRefreshManager;", "activityMonitor", "Lcom/urbanairship/app/ActivityMonitor;", "clock", "Lcom/urbanairship/util/Clock;", "coroutineDispatcher", "Lkotlinx/coroutines/CoroutineDispatcher;", "(Landroid/content/Context;Lcom/urbanairship/config/AirshipRuntimeConfig;Lcom/urbanairship/PreferenceDataStore;Lcom/urbanairship/PrivacyManager;Lcom/urbanairship/locale/LocaleManager;Lcom/urbanairship/push/PushManager;Lcom/urbanairship/contacts/Contact;Ljava/util/List;JLcom/urbanairship/remotedata/RemoteDataRefreshManager;Lcom/urbanairship/app/ActivityMonitor;Lcom/urbanairship/util/Clock;Lkotlinx/coroutines/CoroutineDispatcher;)V", "applicationListener", "Lcom/urbanairship/app/ApplicationListener;", "changeToken", "", "getChangeToken", "()Ljava/lang/String;", "changeTokenLock", "Ljava/util/concurrent/locks/Lock;", "configListener", "Lcom/urbanairship/config/AirshipRuntimeConfig$ConfigChangeListener;", "isAnyFeatureEnabled", "Ljava/util/concurrent/atomic/AtomicBoolean;", "lastForegroundDispatchTime", "localeChangedListener", "Lcom/urbanairship/locale/LocaleChangedListener;", "privacyListener", "com/urbanairship/remotedata/RemoteData$privacyListener$1", "Lcom/urbanairship/remotedata/RemoteData$privacyListener$1;", "pushListener", "Lcom/urbanairship/push/PushListener;", "randomValue", "", "getRandomValue", "()I", "refreshStatusFlowMap", "", "Lcom/urbanairship/remotedata/RemoteDataSource;", "Lkotlinx/coroutines/flow/MutableStateFlow;", "Lcom/urbanairship/remotedata/RemoteData$RefreshStatus;", PermissionsResponse.SCOPE_KEY, "Lkotlinx/coroutines/CoroutineScope;", "dispatchRefreshJob", "", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "dispatchRefreshJobAsync", "getRefreshInterval", "getRefreshInterval$urbanairship_core_release", "isCurrent", "", "remoteDataInfo", "Lcom/urbanairship/remotedata/RemoteDataInfo;", "notifyOutdated", "(Lcom/urbanairship/remotedata/RemoteDataInfo;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "onPerformJob", "Lcom/urbanairship/job/JobResult;", "airship", "Lcom/urbanairship/UAirship;", "jobInfo", "Lcom/urbanairship/job/JobInfo;", "payloadFlow", "Lkotlinx/coroutines/flow/Flow;", "Lcom/urbanairship/remotedata/RemoteDataPayload;", "type", "types", "payloads", "(Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "(Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "refresh", "source", "(Lcom/urbanairship/remotedata/RemoteDataSource;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "sources", "refreshStatusFlow", "Lkotlinx/coroutines/flow/StateFlow;", "setContactSourceEnabled", "enabled", "setContactSourceEnabled$urbanairship_core_release", PermissionsResponse.STATUS_KEY, "Lcom/urbanairship/remotedata/RemoteData$Status;", "statusFlow", "tearDown", "updateChangeToken", "waitForRefresh", "maxTimeMillis", "(Lcom/urbanairship/remotedata/RemoteDataSource;Ljava/lang/Long;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "predicate", "Lkotlin/Function2;", "Lkotlin/coroutines/Continuation;", "", "(Lcom/urbanairship/remotedata/RemoteDataSource;Ljava/lang/Long;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "waitForRefreshAttempt", "Companion", "RefreshStatus", "Status", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 @SourceDebugExtension({"SMAP\nRemoteData.kt\nKotlin\n*S Kotlin\n*F\n+ 1 RemoteData.kt\ncom/urbanairship/remotedata/RemoteData\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n+ 3 Transform.kt\nkotlinx/coroutines/flow/FlowKt__TransformKt\n+ 4 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt\n+ 5 SafeCollector.common.kt\nkotlinx/coroutines/flow/internal/SafeCollector_commonKt\n*L\n1#1,446:1\n1179#2,2:447\n1253#2,4:449\n288#2,2:453\n1855#2,2:455\n288#2,2:457\n1360#2:459\n1446#2,5:460\n1045#2:465\n1549#2:466\n1620#2,3:467\n1549#2:470\n1620#2,3:471\n288#2,2:499\n288#2,2:501\n21#3:474\n23#3:478\n21#3:479\n23#3:483\n53#3:484\n55#3:488\n21#3:489\n23#3:493\n53#3:494\n55#3:498\n50#4:475\n55#4:477\n50#4:480\n55#4:482\n50#4:485\n55#4:487\n50#4:490\n55#4:492\n50#4:495\n55#4:497\n106#5:476\n106#5:481\n106#5:486\n106#5:491\n106#5:496\n*S KotlinDebug\n*F\n+ 1 RemoteData.kt\ncom/urbanairship/remotedata/RemoteData\n*L\n83#1:447,2\n83#1:449,4\n88#1:453,2\n244#1:455,2\n249#1:457,2\n260#1:459\n260#1:460,5\n260#1:465\n270#1:466\n270#1:467,3\n278#1:470\n278#1:471,3\n335#1:499,2\n345#1:501,2\n284#1:474\n284#1:478\n289#1:479\n289#1:483\n290#1:484\n290#1:488\n307#1:489\n307#1:493\n308#1:494\n308#1:498\n284#1:475\n284#1:477\n289#1:480\n289#1:482\n290#1:485\n290#1:487\n307#1:490\n307#1:492\n308#1:495\n308#1:497\n284#1:476\n289#1:481\n290#1:486\n307#1:491\n308#1:496\n*E\n"})
 public final class RemoteData extends AirshipComponent {
@@ -120,7 +122,7 @@ public final class RemoteData extends AirshipComponent {
     private final Map refreshStatusFlowMap;
     private final CoroutineScope scope;
 
-    @Metadata(m1835d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\u0005\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002j\u0002\b\u0003j\u0002\b\u0004j\u0002\b\u0005¨\u0006\u0006"}, m1836d2 = {"Lcom/urbanairship/remotedata/RemoteData$RefreshStatus;", "", "(Ljava/lang/String;I)V", "NONE", "FAILED", "SUCCESS", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\u0005\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002j\u0002\b\u0003j\u0002\b\u0004j\u0002\b\u0005¨\u0006\u0006"}, d2 = {"Lcom/urbanairship/remotedata/RemoteData$RefreshStatus;", "", "(Ljava/lang/String;I)V", "NONE", "FAILED", "SUCCESS", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public enum RefreshStatus {
         NONE,
         FAILED,
@@ -134,7 +136,7 @@ public final class RemoteData extends AirshipComponent {
         }
     }
 
-    @Metadata(m1835d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\u0005\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002j\u0002\b\u0003j\u0002\b\u0004j\u0002\b\u0005¨\u0006\u0006"}, m1836d2 = {"Lcom/urbanairship/remotedata/RemoteData$Status;", "", "(Ljava/lang/String;I)V", "UP_TO_DATE", "STALE", "OUT_OF_DATE", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\u0005\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002j\u0002\b\u0003j\u0002\b\u0004j\u0002\b\u0005¨\u0006\u0006"}, d2 = {"Lcom/urbanairship/remotedata/RemoteData$Status;", "", "(Ljava/lang/String;I)V", "UP_TO_DATE", "STALE", "OUT_OF_DATE", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public enum Status {
         UP_TO_DATE,
         STALE,
@@ -148,60 +150,60 @@ public final class RemoteData extends AirshipComponent {
         }
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteData$dispatchRefreshJob$1 */
-    static final class C58481 extends ContinuationImpl {
+    /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteData$dispatchRefreshJob$1, reason: invalid class name and case insensitive filesystem */
+    static final class C07141 extends ContinuationImpl {
         Object L$0;
         Object L$1;
         int label;
         /* synthetic */ Object result;
 
-        C58481(Continuation continuation) {
+        C07141(Continuation continuation) {
             super(continuation);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             this.result = obj;
-            this.label |= Integer.MIN_VALUE;
+            this.label |= IntCompanionObject.MIN_VALUE;
             return RemoteData.this.dispatchRefreshJob(this);
         }
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteData$payloads$1 */
-    static final class C58541 extends ContinuationImpl {
+    /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteData$payloads$1, reason: invalid class name and case insensitive filesystem */
+    static final class C07171 extends ContinuationImpl {
         Object L$0;
         Object L$1;
         Object L$2;
         int label;
         /* synthetic */ Object result;
 
-        C58541(Continuation continuation) {
+        C07171(Continuation continuation) {
             super(continuation);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             this.result = obj;
-            this.label |= Integer.MIN_VALUE;
+            this.label |= IntCompanionObject.MIN_VALUE;
             return RemoteData.this.payloads((List<String>) null, this);
         }
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteData$waitForRefresh$4 */
-    static final class C58624 extends ContinuationImpl {
+    /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteData$waitForRefresh$4, reason: invalid class name */
+    static final class AnonymousClass4 extends ContinuationImpl {
         Object L$0;
         Object L$1;
         int label;
         /* synthetic */ Object result;
 
-        C58624(Continuation continuation) {
+        AnonymousClass4(Continuation continuation) {
             super(continuation);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             this.result = obj;
-            this.label |= Integer.MIN_VALUE;
+            this.label |= IntCompanionObject.MIN_VALUE;
             return RemoteData.this.waitForRefresh(null, null, null, this);
         }
     }
@@ -223,7 +225,7 @@ public final class RemoteData extends AirshipComponent {
     /* JADX WARN: Illegal instructions before constructor call */
     public /* synthetic */ RemoteData(Context context, AirshipRuntimeConfig airshipRuntimeConfig, PreferenceDataStore preferenceDataStore, PrivacyManager privacyManager, LocaleManager localeManager, PushManager pushManager, Contact contact, List list, long j, RemoteDataRefreshManager remoteDataRefreshManager, ActivityMonitor activityMonitor, Clock clock, CoroutineDispatcher coroutineDispatcher, int i, DefaultConstructorMarker defaultConstructorMarker) {
         Clock clock2;
-        ActivityMonitor activityMonitorShared = (i & 1024) != 0 ? GlobalActivityMonitor.INSTANCE.shared(context) : activityMonitor;
+        ActivityMonitor activityMonitorShared = (i & 1024) != 0 ? GlobalActivityMonitor.Companion.shared(context) : activityMonitor;
         if ((i & 2048) != 0) {
             Clock DEFAULT_CLOCK = Clock.DEFAULT_CLOCK;
             Intrinsics.checkNotNullExpressionValue(DEFAULT_CLOCK, "DEFAULT_CLOCK");
@@ -231,22 +233,11 @@ public final class RemoteData extends AirshipComponent {
         } else {
             clock2 = clock;
         }
-        this(context, airshipRuntimeConfig, preferenceDataStore, privacyManager, localeManager, pushManager, contact, list, j, remoteDataRefreshManager, activityMonitorShared, clock2, (i & 4096) != 0 ? AirshipDispatchers.INSTANCE.getIO() : coroutineDispatcher);
+        this(context, airshipRuntimeConfig, preferenceDataStore, privacyManager, localeManager, pushManager, contact, list, j, remoteDataRefreshManager, activityMonitorShared, clock2, (i & ConstantsKt.DEFAULT_BLOCK_SIZE) != 0 ? AirshipDispatchers.INSTANCE.getIO() : coroutineDispatcher);
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r6v2, types: [com.urbanairship.PrivacyManager$Listener, com.urbanairship.remotedata.RemoteData$privacyListener$1] */
-    /* JADX WARN: Type inference fix 'apply assigned field type' failed
-    java.lang.UnsupportedOperationException: ArgType.getObject(), call class: class jadx.core.dex.instructions.args.ArgType$UnknownArg
-    	at jadx.core.dex.instructions.args.ArgType.getObject(ArgType.java:596)
-    	at jadx.core.dex.attributes.nodes.ClassTypeVarsAttr.getTypeVarsMapFor(ClassTypeVarsAttr.java:35)
-    	at jadx.core.dex.nodes.utils.TypeUtils.replaceClassGenerics(TypeUtils.java:177)
-    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.insertExplicitUseCast(FixTypesVisitor.java:397)
-    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.tryFieldTypeWithNewCasts(FixTypesVisitor.java:359)
-    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.applyFieldType(FixTypesVisitor.java:309)
-    	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.visit(FixTypesVisitor.java:94)
-     */
     @VisibleForTesting
     public RemoteData(@NotNull Context context, @NotNull AirshipRuntimeConfig config, @NotNull PreferenceDataStore preferenceDataStore, @NotNull PrivacyManager privacyManager, @NotNull LocaleManager localeManager, @NotNull PushManager pushManager, @NotNull Contact contact, @NotNull List<? extends RemoteDataProvider> providers, long j, @NotNull RemoteDataRefreshManager refreshManager, @NotNull ActivityMonitor activityMonitor, @NotNull Clock clock, @NotNull CoroutineDispatcher coroutineDispatcher) {
         super(context, preferenceDataStore);
@@ -278,12 +269,11 @@ public final class RemoteData extends AirshipComponent {
         LinkedHashMap linkedHashMap = new LinkedHashMap(RangesKt.coerceAtLeast(MapsKt.mapCapacity(CollectionsKt.collectionSizeOrDefault(providers, 10)), 16));
         Iterator<T> it = providers.iterator();
         while (it.hasNext()) {
-            Pair pairM1842to = TuplesKt.m1842to(((RemoteDataProvider) it.next()).getSource(), StateFlowKt.MutableStateFlow(RefreshStatus.NONE));
-            linkedHashMap.put(pairM1842to.getFirst(), pairM1842to.getSecond());
+            Pair pair = TuplesKt.to(((RemoteDataProvider) it.next()).getSource(), StateFlowKt.MutableStateFlow(RefreshStatus.NONE));
+            linkedHashMap.put(pair.getFirst(), pair.getSecond());
         }
         this.refreshStatusFlowMap = linkedHashMap;
         SimpleApplicationListener simpleApplicationListener = new SimpleApplicationListener() { // from class: com.urbanairship.remotedata.RemoteData$applicationListener$1
-            @Override // com.urbanairship.app.SimpleApplicationListener, com.urbanairship.app.ApplicationListener
             public void onForeground(long time) {
                 long jCurrentTimeMillis = this.this$0.clock.currentTimeMillis();
                 if (jCurrentTimeMillis >= this.this$0.lastForegroundDispatchTime + this.this$0.getRefreshInterval$urbanairship_core_release()) {
@@ -317,7 +307,6 @@ public final class RemoteData extends AirshipComponent {
         this.configListener = configChangeListener;
         this.isAnyFeatureEnabled = new AtomicBoolean(this.privacyManager.isAnyFeatureEnabled());
         ?? r6 = new PrivacyManager.Listener() { // from class: com.urbanairship.remotedata.RemoteData$privacyListener$1
-            @Override // com.urbanairship.PrivacyManager.Listener
             public void onEnabledFeaturesChanged() {
                 boolean zIsAnyFeatureEnabled = this.this$0.privacyManager.isAnyFeatureEnabled();
                 if (this.this$0.isAnyFeatureEnabled.getAndSet(zIsAnyFeatureEnabled) || !zIsAnyFeatureEnabled) {
@@ -330,12 +319,12 @@ public final class RemoteData extends AirshipComponent {
         this.activityMonitor.addApplicationListener(simpleApplicationListener);
         this.pushManager.addInternalPushListener(pushListener);
         this.localeManager.addListener(localeChangedListener);
-        this.privacyManager.addListener(r6);
+        this.privacyManager.addListener((PrivacyManager.Listener) r6);
         this.config.addConfigListener(configChangeListener);
-        BuildersKt__Builders_commonKt.launch$default(this.scope, null, null, new C58451(null), 3, null);
-        BuildersKt__Builders_commonKt.launch$default(this.scope, null, null, new C58472(null), 3, null);
+        BuildersKt.launch$default(this.scope, (CoroutineContext) null, (CoroutineStart) null, new AnonymousClass1(null), 3, (Object) null);
+        BuildersKt.launch$default(this.scope, (CoroutineContext) null, (CoroutineStart) null, new AnonymousClass2(null), 3, (Object) null);
         this.refreshManager.dispatchRefreshJob();
-        if (this.activityMonitor.getIsAppForegrounded()) {
+        if (this.activityMonitor.isAppForegrounded()) {
             simpleApplicationListener.onForeground(this.clock.currentTimeMillis());
         }
     }
@@ -359,10 +348,7 @@ public final class RemoteData extends AirshipComponent {
 
     public final long getRefreshInterval$urbanairship_core_release() {
         Long remoteDataRefreshInterval = this.config.getRemoteConfig().getRemoteDataRefreshInterval();
-        if (remoteDataRefreshInterval != null) {
-            return remoteDataRefreshInterval.longValue();
-        }
-        return 10000L;
+        return remoteDataRefreshInterval != null ? remoteDataRefreshInterval.longValue() : DEFAULT_FOREGROUND_REFRESH_INTERVAL_MS;
     }
 
     public /* synthetic */ RemoteData(Context context, AirshipRuntimeConfig airshipRuntimeConfig, PreferenceDataStore preferenceDataStore, PrivacyManager privacyManager, LocaleManager localeManager, PushManager pushManager, Supplier supplier, Contact contact, List list, int i, DefaultConstructorMarker defaultConstructorMarker) {
@@ -413,22 +399,22 @@ public final class RemoteData extends AirshipComponent {
         this$0.dispatchRefreshJobAsync();
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteData$1 */
-    static final class C58451 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteData$1, reason: invalid class name */
+    static final class AnonymousClass1 extends SuspendLambda implements Function2 {
         int label;
 
-        C58451(Continuation continuation) {
+        AnonymousClass1(Continuation continuation) {
             super(2, continuation);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            return RemoteData.this.new C58451(continuation);
+            return RemoteData.this.new AnonymousClass1(continuation);
         }
 
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-            return ((C58451) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return ((AnonymousClass1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
@@ -439,22 +425,21 @@ public final class RemoteData extends AirshipComponent {
                 ResultKt.throwOnFailure(obj);
                 final Flow<ContactIdUpdate> contactIdUpdateFlow$urbanairship_core_release = RemoteData.this.contact.getContactIdUpdateFlow$urbanairship_core_release();
                 Flow flowDistinctUntilChanged = FlowKt.distinctUntilChanged(new Flow<String>() { // from class: com.urbanairship.remotedata.RemoteData$1$invokeSuspend$$inlined$mapNotNull$1
-                    @Override // kotlinx.coroutines.flow.Flow
                     @Nullable
-                    public Object collect(@NotNull FlowCollector<? super String> flowCollector, @NotNull Continuation continuation) {
-                        Object objCollect = contactIdUpdateFlow$urbanairship_core_release.collect(new C58462(flowCollector), continuation);
+                    public Object collect(@NotNull FlowCollector flowCollector, @NotNull Continuation continuation) {
+                        Object objCollect = contactIdUpdateFlow$urbanairship_core_release.collect(new AnonymousClass2(flowCollector), continuation);
                         return objCollect == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objCollect : Unit.INSTANCE;
                     }
 
-                    /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteData$1$invokeSuspend$$inlined$mapNotNull$1$2 */
-                    @Metadata(m1835d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\b"}, m1836d2 = {"<anonymous>", "", ExifInterface.GPS_DIRECTION_TRUE, "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$mapNotNull$$inlined$unsafeTransform$1$2"}, m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+                    /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteData$1$invokeSuspend$$inlined$mapNotNull$1$2, reason: invalid class name */
+                    @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\b"}, d2 = {"<anonymous>", "", "T", "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$mapNotNull$$inlined$unsafeTransform$1$2"}, k = 3, mv = {1, 9, 0}, xi = 48)
                     @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1\n+ 2 Transform.kt\nkotlinx/coroutines/flow/FlowKt__TransformKt\n+ 3 RemoteData.kt\ncom/urbanairship/remotedata/RemoteData$1\n*L\n1#1,222:1\n61#2:223\n62#2:225\n179#3:224\n*E\n"})
-                    public static final class C58462<T> implements FlowCollector {
+                    public static final class AnonymousClass2<T> implements FlowCollector {
                         final /* synthetic */ FlowCollector $this_unsafeFlow;
 
                         /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteData$1$invokeSuspend$$inlined$mapNotNull$1$2$1, reason: invalid class name */
-                        @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
-                        @DebugMetadata(m1844c = "com.urbanairship.remotedata.RemoteData$1$invokeSuspend$$inlined$mapNotNull$1$2", m1845f = "RemoteData.kt", m1846i = {}, m1847l = {JfifUtil.MARKER_APP1}, m1848m = "emit", m1849n = {}, m1850s = {})
+                        @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
+                        @DebugMetadata(c = "com.urbanairship.remotedata.RemoteData$1$invokeSuspend$$inlined$mapNotNull$1$2", f = "RemoteData.kt", i = {}, l = {225}, m = "emit", n = {}, s = {})
                         @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1$emit$1\n*L\n1#1,222:1\n*E\n"})
                         public static final class AnonymousClass1 extends ContinuationImpl {
                             int label;
@@ -468,25 +453,24 @@ public final class RemoteData extends AirshipComponent {
                             @Nullable
                             public final Object invokeSuspend(@NotNull Object obj) {
                                 this.result = obj;
-                                this.label |= Integer.MIN_VALUE;
-                                return C58462.this.emit(null, this);
+                                this.label |= IntCompanionObject.MIN_VALUE;
+                                return AnonymousClass2.this.emit(null, this);
                             }
                         }
 
-                        public C58462(FlowCollector flowCollector) {
+                        public AnonymousClass2(FlowCollector flowCollector) {
                             this.$this_unsafeFlow = flowCollector;
                         }
 
                         /* JADX WARN: Code duplicated, block: B:7:0x0013  */
-                        @Override // kotlinx.coroutines.flow.FlowCollector
                         @Nullable
                         public final Object emit(Object obj, @NotNull Continuation continuation) {
                             AnonymousClass1 anonymousClass1;
                             if (continuation instanceof AnonymousClass1) {
                                 anonymousClass1 = (AnonymousClass1) continuation;
                                 int i = anonymousClass1.label;
-                                if ((i & Integer.MIN_VALUE) != 0) {
-                                    anonymousClass1.label = i - Integer.MIN_VALUE;
+                                if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                                    anonymousClass1.label = i - IntCompanionObject.MIN_VALUE;
                                 } else {
                                     anonymousClass1 = new AnonymousClass1(continuation);
                                 }
@@ -519,7 +503,6 @@ public final class RemoteData extends AirshipComponent {
                 });
                 final RemoteData remoteData = RemoteData.this;
                 FlowCollector flowCollector = new FlowCollector() { // from class: com.urbanairship.remotedata.RemoteData.1.2
-                    @Override // kotlinx.coroutines.flow.FlowCollector
                     public final Object emit(String str, Continuation continuation) {
                         Object objDispatchRefreshJob = remoteData.dispatchRefreshJob(continuation);
                         return objDispatchRefreshJob == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objDispatchRefreshJob : Unit.INSTANCE;
@@ -539,22 +522,22 @@ public final class RemoteData extends AirshipComponent {
         }
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteData$2 */
-    static final class C58472 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteData$2, reason: invalid class name */
+    static final class AnonymousClass2 extends SuspendLambda implements Function2 {
         int label;
 
-        C58472(Continuation continuation) {
+        AnonymousClass2(Continuation continuation) {
             super(2, continuation);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            return RemoteData.this.new C58472(continuation);
+            return RemoteData.this.new AnonymousClass2(continuation);
         }
 
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-            return ((C58472) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return ((AnonymousClass2) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
@@ -565,10 +548,10 @@ public final class RemoteData extends AirshipComponent {
                 ResultKt.throwOnFailure(obj);
                 SharedFlow<Pair<RemoteDataSource, RemoteDataProvider.RefreshResult>> refreshFlow = RemoteData.this.refreshManager.getRefreshFlow();
                 final RemoteData remoteData = RemoteData.this;
-                FlowCollector<? super Pair<RemoteDataSource, RemoteDataProvider.RefreshResult>> flowCollector = new FlowCollector() { // from class: com.urbanairship.remotedata.RemoteData.2.1
+                FlowCollector flowCollector = new FlowCollector() { // from class: com.urbanairship.remotedata.RemoteData.2.1
 
                     /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteData$2$1$WhenMappings */
-                    @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+                    @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
                     public /* synthetic */ class WhenMappings {
                         public static final /* synthetic */ int[] $EnumSwitchMapping$0;
 
@@ -590,7 +573,6 @@ public final class RemoteData extends AirshipComponent {
                         }
                     }
 
-                    @Override // kotlinx.coroutines.flow.FlowCollector
                     public final Object emit(Pair pair, Continuation continuation) {
                         RefreshStatus refreshStatus;
                         int i2 = WhenMappings.$EnumSwitchMapping$0[((RemoteDataProvider.RefreshResult) pair.getSecond()).ordinal()];
@@ -624,7 +606,6 @@ public final class RemoteData extends AirshipComponent {
         }
     }
 
-    @Override // com.urbanairship.AirshipComponent
     public void tearDown() {
         this.pushManager.removePushListener(this.pushListener);
         this.activityMonitor.removeApplicationListener(this.applicationListener);
@@ -633,22 +614,22 @@ public final class RemoteData extends AirshipComponent {
         this.config.removeRemoteConfigListener(this.configListener);
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteData$onPerformJob$1 */
-    static final class C58501 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteData$onPerformJob$1, reason: invalid class name and case insensitive filesystem */
+    static final class C07161 extends SuspendLambda implements Function2 {
         int label;
 
-        C58501(Continuation continuation) {
+        C07161(Continuation continuation) {
             super(2, continuation);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            return RemoteData.this.new C58501(continuation);
+            return RemoteData.this.new C07161(continuation);
         }
 
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-            return ((C58501) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return ((C07161) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
@@ -677,7 +658,6 @@ public final class RemoteData extends AirshipComponent {
         }
     }
 
-    @Override // com.urbanairship.AirshipComponent
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
     @WorkerThread
     @NotNull
@@ -685,7 +665,7 @@ public final class RemoteData extends AirshipComponent {
         Intrinsics.checkNotNullParameter(airship, "airship");
         Intrinsics.checkNotNullParameter(jobInfo, "jobInfo");
         if (Intrinsics.areEqual(ACTION_REFRESH, jobInfo.getAction())) {
-            return (JobResult) BuildersKt__BuildersKt.runBlocking$default(null, new C58501(null), 1, null);
+            return (JobResult) BuildersKt.runBlocking$default((CoroutineContext) null, new C07161(null), 1, (Object) null);
         }
         return JobResult.SUCCESS;
     }
@@ -700,22 +680,22 @@ public final class RemoteData extends AirshipComponent {
         return iNextInt;
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteData$dispatchRefreshJobAsync$1 */
-    static final class C58491 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteData$dispatchRefreshJobAsync$1, reason: invalid class name and case insensitive filesystem */
+    static final class C07151 extends SuspendLambda implements Function2 {
         int label;
 
-        C58491(Continuation continuation) {
+        C07151(Continuation continuation) {
             super(2, continuation);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            return RemoteData.this.new C58491(continuation);
+            return RemoteData.this.new C07151(continuation);
         }
 
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-            return ((C58491) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return ((C07151) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
@@ -741,29 +721,29 @@ public final class RemoteData extends AirshipComponent {
 
     /* JADX INFO: Access modifiers changed from: private */
     public final void dispatchRefreshJobAsync() {
-        BuildersKt__Builders_commonKt.launch$default(this.scope, null, null, new C58491(null), 3, null);
+        BuildersKt.launch$default(this.scope, (CoroutineContext) null, (CoroutineStart) null, new C07151(null), 3, (Object) null);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX WARN: Code duplicated, block: B:7:0x0013  */
     public final Object dispatchRefreshJob(Continuation continuation) {
-        C58481 c58481;
+        C07141 c07141;
         RemoteData remoteData;
         Iterator it;
-        if (continuation instanceof C58481) {
-            c58481 = (C58481) continuation;
-            int i = c58481.label;
-            if ((i & Integer.MIN_VALUE) != 0) {
-                c58481.label = i - Integer.MIN_VALUE;
+        if (continuation instanceof C07141) {
+            c07141 = (C07141) continuation;
+            int i = c07141.label;
+            if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                c07141.label = i - IntCompanionObject.MIN_VALUE;
             } else {
-                c58481 = new C58481(continuation);
+                c07141 = new C07141(continuation);
             }
         } else {
-            c58481 = new C58481(continuation);
+            c07141 = new C07141(continuation);
         }
-        Object obj = c58481.result;
+        Object obj = c07141.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i2 = c58481.label;
+        int i2 = c07141.label;
         if (i2 == 0) {
             ResultKt.throwOnFailure(obj);
             remoteData = this;
@@ -772,18 +752,18 @@ public final class RemoteData extends AirshipComponent {
             if (i2 != 1) {
                 throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
-            it = (Iterator) c58481.L$1;
-            RemoteData remoteData2 = (RemoteData) c58481.L$0;
+            it = (Iterator) c07141.L$1;
+            RemoteData remoteData2 = (RemoteData) c07141.L$0;
             ResultKt.throwOnFailure(obj);
             remoteData = remoteData2;
         }
         while (it.hasNext()) {
             MutableStateFlow mutableStateFlow = (MutableStateFlow) it.next();
             RefreshStatus refreshStatus = RefreshStatus.NONE;
-            c58481.L$0 = remoteData;
-            c58481.L$1 = it;
-            c58481.label = 1;
-            if (mutableStateFlow.emit(refreshStatus, c58481) == coroutine_suspended) {
+            c07141.L$0 = remoteData;
+            c07141.L$1 = it;
+            c07141.label = 1;
+            if (mutableStateFlow.emit(refreshStatus, c07141) == coroutine_suspended) {
                 return coroutine_suspended;
             }
         }
@@ -825,10 +805,10 @@ public final class RemoteData extends AirshipComponent {
     public final java.lang.Object payloads(@org.jetbrains.annotations.NotNull java.util.List<java.lang.String> r6, @org.jetbrains.annotations.NotNull kotlin.coroutines.Continuation<? super java.util.List<com.urbanairship.remotedata.RemoteDataPayload>> r7) {
         /*
             r5 = this;
-            boolean r0 = r7 instanceof com.urbanairship.remotedata.RemoteData.C58541
+            boolean r0 = r7 instanceof com.urbanairship.remotedata.RemoteData.C07171
             if (r0 == 0) goto L13
             r0 = r7
-            com.urbanairship.remotedata.RemoteData$payloads$1 r0 = (com.urbanairship.remotedata.RemoteData.C58541) r0
+            com.urbanairship.remotedata.RemoteData$payloads$1 r0 = (com.urbanairship.remotedata.RemoteData.C07171) r0
             int r1 = r0.label
             r2 = -2147483648(0xffffffff80000000, float:-0.0)
             r3 = r1 & r2
@@ -939,23 +919,22 @@ public final class RemoteData extends AirshipComponent {
         }
         final SharedFlow<Pair<RemoteDataSource, RemoteDataProvider.RefreshResult>> refreshFlow = this.refreshManager.getRefreshFlow();
         final Flow flowRunningFold = FlowKt.runningFold(new Flow<Pair<? extends RemoteDataSource, ? extends RemoteDataProvider.RefreshResult>>() { // from class: com.urbanairship.remotedata.RemoteData$refresh$$inlined$filter$1
-            @Override // kotlinx.coroutines.flow.Flow
             @Nullable
-            public Object collect(@NotNull FlowCollector<? super Pair<? extends RemoteDataSource, ? extends RemoteDataProvider.RefreshResult>> flowCollector, @NotNull Continuation continuation2) {
-                Object objCollect = refreshFlow.collect(new C58552(flowCollector, setIntersect), continuation2);
+            public Object collect(@NotNull FlowCollector flowCollector, @NotNull Continuation continuation2) {
+                Object objCollect = refreshFlow.collect(new AnonymousClass2(flowCollector, setIntersect), continuation2);
                 return objCollect == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objCollect : Unit.INSTANCE;
             }
 
-            /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteData$refresh$$inlined$filter$1$2 */
-            @Metadata(m1835d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\b"}, m1836d2 = {"<anonymous>", "", ExifInterface.GPS_DIRECTION_TRUE, "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$filter$$inlined$unsafeTransform$1$2"}, m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+            /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteData$refresh$$inlined$filter$1$2, reason: invalid class name */
+            @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\b"}, d2 = {"<anonymous>", "", "T", "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$filter$$inlined$unsafeTransform$1$2"}, k = 3, mv = {1, 9, 0}, xi = 48)
             @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1\n+ 2 Transform.kt\nkotlinx/coroutines/flow/FlowKt__TransformKt\n+ 3 RemoteData.kt\ncom/urbanairship/remotedata/RemoteData\n*L\n1#1,222:1\n22#2:223\n23#2:225\n284#3:224\n*E\n"})
-            public static final class C58552<T> implements FlowCollector {
+            public static final class AnonymousClass2<T> implements FlowCollector {
                 final /* synthetic */ Set $providerSources$inlined;
                 final /* synthetic */ FlowCollector $this_unsafeFlow;
 
                 /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteData$refresh$$inlined$filter$1$2$1, reason: invalid class name */
-                @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
-                @DebugMetadata(m1844c = "com.urbanairship.remotedata.RemoteData$refresh$$inlined$filter$1$2", m1845f = "RemoteData.kt", m1846i = {}, m1847l = {223}, m1848m = "emit", m1849n = {}, m1850s = {})
+                @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
+                @DebugMetadata(c = "com.urbanairship.remotedata.RemoteData$refresh$$inlined$filter$1$2", f = "RemoteData.kt", i = {}, l = {223}, m = "emit", n = {}, s = {})
                 @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1$emit$1\n*L\n1#1,222:1\n*E\n"})
                 public static final class AnonymousClass1 extends ContinuationImpl {
                     int label;
@@ -969,26 +948,25 @@ public final class RemoteData extends AirshipComponent {
                     @Nullable
                     public final Object invokeSuspend(@NotNull Object obj) {
                         this.result = obj;
-                        this.label |= Integer.MIN_VALUE;
-                        return C58552.this.emit(null, this);
+                        this.label |= IntCompanionObject.MIN_VALUE;
+                        return AnonymousClass2.this.emit(null, this);
                     }
                 }
 
-                public C58552(FlowCollector flowCollector, Set set) {
+                public AnonymousClass2(FlowCollector flowCollector, Set set) {
                     this.$this_unsafeFlow = flowCollector;
                     this.$providerSources$inlined = set;
                 }
 
                 /* JADX WARN: Code duplicated, block: B:7:0x0013  */
-                @Override // kotlinx.coroutines.flow.FlowCollector
                 @Nullable
                 public final Object emit(Object obj, @NotNull Continuation continuation) {
                     AnonymousClass1 anonymousClass1;
                     if (continuation instanceof AnonymousClass1) {
                         anonymousClass1 = (AnonymousClass1) continuation;
                         int i = anonymousClass1.label;
-                        if ((i & Integer.MIN_VALUE) != 0) {
-                            anonymousClass1.label = i - Integer.MIN_VALUE;
+                        if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                            anonymousClass1.label = i - IntCompanionObject.MIN_VALUE;
                         } else {
                             anonymousClass1 = new AnonymousClass1(continuation);
                         }
@@ -1016,25 +994,24 @@ public final class RemoteData extends AirshipComponent {
                     return Unit.INSTANCE;
                 }
             }
-        }, new ArrayList(), new C58586(null));
+        }, new ArrayList(), new AnonymousClass6(null));
         final Flow<List<RemoteDataProvider.RefreshResult>> flow = new Flow<List<RemoteDataProvider.RefreshResult>>() { // from class: com.urbanairship.remotedata.RemoteData$refresh$$inlined$filter$2
-            @Override // kotlinx.coroutines.flow.Flow
             @Nullable
-            public Object collect(@NotNull FlowCollector<? super List<RemoteDataProvider.RefreshResult>> flowCollector, @NotNull Continuation continuation2) {
-                Object objCollect = flowRunningFold.collect(new C58562(flowCollector, setIntersect), continuation2);
+            public Object collect(@NotNull FlowCollector flowCollector, @NotNull Continuation continuation2) {
+                Object objCollect = flowRunningFold.collect(new AnonymousClass2(flowCollector, setIntersect), continuation2);
                 return objCollect == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objCollect : Unit.INSTANCE;
             }
 
-            /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteData$refresh$$inlined$filter$2$2 */
-            @Metadata(m1835d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\b"}, m1836d2 = {"<anonymous>", "", ExifInterface.GPS_DIRECTION_TRUE, "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$filter$$inlined$unsafeTransform$1$2"}, m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+            /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteData$refresh$$inlined$filter$2$2, reason: invalid class name */
+            @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\b"}, d2 = {"<anonymous>", "", "T", "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$filter$$inlined$unsafeTransform$1$2"}, k = 3, mv = {1, 9, 0}, xi = 48)
             @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1\n+ 2 Transform.kt\nkotlinx/coroutines/flow/FlowKt__TransformKt\n+ 3 RemoteData.kt\ncom/urbanairship/remotedata/RemoteData\n*L\n1#1,222:1\n22#2:223\n23#2:225\n289#3:224\n*E\n"})
-            public static final class C58562<T> implements FlowCollector {
+            public static final class AnonymousClass2<T> implements FlowCollector {
                 final /* synthetic */ Set $providerSources$inlined;
                 final /* synthetic */ FlowCollector $this_unsafeFlow;
 
                 /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteData$refresh$$inlined$filter$2$2$1, reason: invalid class name */
-                @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
-                @DebugMetadata(m1844c = "com.urbanairship.remotedata.RemoteData$refresh$$inlined$filter$2$2", m1845f = "RemoteData.kt", m1846i = {}, m1847l = {223}, m1848m = "emit", m1849n = {}, m1850s = {})
+                @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
+                @DebugMetadata(c = "com.urbanairship.remotedata.RemoteData$refresh$$inlined$filter$2$2", f = "RemoteData.kt", i = {}, l = {223}, m = "emit", n = {}, s = {})
                 @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1$emit$1\n*L\n1#1,222:1\n*E\n"})
                 public static final class AnonymousClass1 extends ContinuationImpl {
                     int label;
@@ -1048,26 +1025,25 @@ public final class RemoteData extends AirshipComponent {
                     @Nullable
                     public final Object invokeSuspend(@NotNull Object obj) {
                         this.result = obj;
-                        this.label |= Integer.MIN_VALUE;
-                        return C58562.this.emit(null, this);
+                        this.label |= IntCompanionObject.MIN_VALUE;
+                        return AnonymousClass2.this.emit(null, this);
                     }
                 }
 
-                public C58562(FlowCollector flowCollector, Set set) {
+                public AnonymousClass2(FlowCollector flowCollector, Set set) {
                     this.$this_unsafeFlow = flowCollector;
                     this.$providerSources$inlined = set;
                 }
 
                 /* JADX WARN: Code duplicated, block: B:7:0x0013  */
-                @Override // kotlinx.coroutines.flow.FlowCollector
                 @Nullable
                 public final Object emit(Object obj, @NotNull Continuation continuation) {
                     AnonymousClass1 anonymousClass1;
                     if (continuation instanceof AnonymousClass1) {
                         anonymousClass1 = (AnonymousClass1) continuation;
                         int i = anonymousClass1.label;
-                        if ((i & Integer.MIN_VALUE) != 0) {
-                            anonymousClass1.label = i - Integer.MIN_VALUE;
+                        if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                            anonymousClass1.label = i - IntCompanionObject.MIN_VALUE;
                         } else {
                             anonymousClass1 = new AnonymousClass1(continuation);
                         }
@@ -1097,22 +1073,21 @@ public final class RemoteData extends AirshipComponent {
             }
         };
         return FlowKt.first(FlowKt.onStart(new Flow<Boolean>() { // from class: com.urbanairship.remotedata.RemoteData$refresh$$inlined$map$1
-            @Override // kotlinx.coroutines.flow.Flow
             @Nullable
-            public Object collect(@NotNull FlowCollector<? super Boolean> flowCollector, @NotNull Continuation continuation2) {
-                Object objCollect = flow.collect(new C58572(flowCollector), continuation2);
+            public Object collect(@NotNull FlowCollector flowCollector, @NotNull Continuation continuation2) {
+                Object objCollect = flow.collect(new AnonymousClass2(flowCollector), continuation2);
                 return objCollect == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objCollect : Unit.INSTANCE;
             }
 
-            /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteData$refresh$$inlined$map$1$2 */
-            @Metadata(m1835d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\b"}, m1836d2 = {"<anonymous>", "", ExifInterface.GPS_DIRECTION_TRUE, "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$map$$inlined$unsafeTransform$1$2"}, m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+            /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteData$refresh$$inlined$map$1$2, reason: invalid class name */
+            @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\b"}, d2 = {"<anonymous>", "", "T", "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$map$$inlined$unsafeTransform$1$2"}, k = 3, mv = {1, 9, 0}, xi = 48)
             @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1\n+ 2 Transform.kt\nkotlinx/coroutines/flow/FlowKt__TransformKt\n+ 3 RemoteData.kt\ncom/urbanairship/remotedata/RemoteData\n*L\n1#1,222:1\n54#2:223\n290#3:224\n*E\n"})
-            public static final class C58572<T> implements FlowCollector {
+            public static final class AnonymousClass2<T> implements FlowCollector {
                 final /* synthetic */ FlowCollector $this_unsafeFlow;
 
                 /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteData$refresh$$inlined$map$1$2$1, reason: invalid class name */
-                @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
-                @DebugMetadata(m1844c = "com.urbanairship.remotedata.RemoteData$refresh$$inlined$map$1$2", m1845f = "RemoteData.kt", m1846i = {}, m1847l = {223}, m1848m = "emit", m1849n = {}, m1850s = {})
+                @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
+                @DebugMetadata(c = "com.urbanairship.remotedata.RemoteData$refresh$$inlined$map$1$2", f = "RemoteData.kt", i = {}, l = {223}, m = "emit", n = {}, s = {})
                 @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1$emit$1\n*L\n1#1,222:1\n*E\n"})
                 public static final class AnonymousClass1 extends ContinuationImpl {
                     int label;
@@ -1126,25 +1101,24 @@ public final class RemoteData extends AirshipComponent {
                     @Nullable
                     public final Object invokeSuspend(@NotNull Object obj) {
                         this.result = obj;
-                        this.label |= Integer.MIN_VALUE;
-                        return C58572.this.emit(null, this);
+                        this.label |= IntCompanionObject.MIN_VALUE;
+                        return AnonymousClass2.this.emit(null, this);
                     }
                 }
 
-                public C58572(FlowCollector flowCollector) {
+                public AnonymousClass2(FlowCollector flowCollector) {
                     this.$this_unsafeFlow = flowCollector;
                 }
 
                 /* JADX WARN: Code duplicated, block: B:7:0x0013  */
-                @Override // kotlinx.coroutines.flow.FlowCollector
                 @Nullable
                 public final Object emit(Object obj, @NotNull Continuation continuation) {
                     AnonymousClass1 anonymousClass1;
                     if (continuation instanceof AnonymousClass1) {
                         anonymousClass1 = (AnonymousClass1) continuation;
                         int i = anonymousClass1.label;
-                        if ((i & Integer.MIN_VALUE) != 0) {
-                            anonymousClass1.label = i - Integer.MIN_VALUE;
+                        if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                            anonymousClass1.label = i - IntCompanionObject.MIN_VALUE;
                         } else {
                             anonymousClass1 = new AnonymousClass1(continuation);
                         }
@@ -1171,25 +1145,25 @@ public final class RemoteData extends AirshipComponent {
                     return Unit.INSTANCE;
                 }
             }
-        }, new C58599(null)), continuation);
+        }, new AnonymousClass9(null)), continuation);
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteData$refresh$6 */
-    static final class C58586 extends SuspendLambda implements Function3 {
+    /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteData$refresh$6, reason: invalid class name */
+    static final class AnonymousClass6 extends SuspendLambda implements Function3 {
         /* synthetic */ Object L$0;
         /* synthetic */ Object L$1;
         int label;
 
-        C58586(Continuation continuation) {
+        AnonymousClass6(Continuation continuation) {
             super(3, continuation);
         }
 
         @Override // kotlin.jvm.functions.Function3
         public final Object invoke(List list, Pair pair, Continuation continuation) {
-            C58586 c58586 = new C58586(continuation);
-            c58586.L$0 = list;
-            c58586.L$1 = pair;
-            return c58586.invokeSuspend(Unit.INSTANCE);
+            AnonymousClass6 anonymousClass6 = new AnonymousClass6(continuation);
+            anonymousClass6.L$0 = list;
+            anonymousClass6.L$1 = pair;
+            return anonymousClass6.invokeSuspend(Unit.INSTANCE);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
@@ -1205,22 +1179,22 @@ public final class RemoteData extends AirshipComponent {
         }
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteData$refresh$9 */
-    static final class C58599 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteData$refresh$9, reason: invalid class name */
+    static final class AnonymousClass9 extends SuspendLambda implements Function2 {
         int label;
 
-        C58599(Continuation continuation) {
+        AnonymousClass9(Continuation continuation) {
             super(2, continuation);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            return RemoteData.this.new C58599(continuation);
+            return RemoteData.this.new AnonymousClass9(continuation);
         }
 
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(FlowCollector flowCollector, Continuation continuation) {
-            return ((C58599) create(flowCollector, continuation)).invokeSuspend(Unit.INSTANCE);
+            return ((AnonymousClass9) create(flowCollector, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
@@ -1263,22 +1237,21 @@ public final class RemoteData extends AirshipComponent {
         Intrinsics.checkNotNullParameter(types, "types");
         final SharedFlow<Pair<RemoteDataSource, RemoteDataProvider.RefreshResult>> refreshFlow = this.refreshManager.getRefreshFlow();
         final Flow<Pair<? extends RemoteDataSource, ? extends RemoteDataProvider.RefreshResult>> flow = new Flow<Pair<? extends RemoteDataSource, ? extends RemoteDataProvider.RefreshResult>>() { // from class: com.urbanairship.remotedata.RemoteData$payloadFlow$$inlined$filter$1
-            @Override // kotlinx.coroutines.flow.Flow
             @Nullable
-            public Object collect(@NotNull FlowCollector<? super Pair<? extends RemoteDataSource, ? extends RemoteDataProvider.RefreshResult>> flowCollector, @NotNull Continuation continuation) {
-                Object objCollect = refreshFlow.collect(new C58512(flowCollector), continuation);
+            public Object collect(@NotNull FlowCollector flowCollector, @NotNull Continuation continuation) {
+                Object objCollect = refreshFlow.collect(new AnonymousClass2(flowCollector), continuation);
                 return objCollect == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objCollect : Unit.INSTANCE;
             }
 
-            /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteData$payloadFlow$$inlined$filter$1$2 */
-            @Metadata(m1835d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\b"}, m1836d2 = {"<anonymous>", "", ExifInterface.GPS_DIRECTION_TRUE, "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$filter$$inlined$unsafeTransform$1$2"}, m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+            /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteData$payloadFlow$$inlined$filter$1$2, reason: invalid class name */
+            @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\b"}, d2 = {"<anonymous>", "", "T", "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$filter$$inlined$unsafeTransform$1$2"}, k = 3, mv = {1, 9, 0}, xi = 48)
             @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1\n+ 2 Transform.kt\nkotlinx/coroutines/flow/FlowKt__TransformKt\n+ 3 RemoteData.kt\ncom/urbanairship/remotedata/RemoteData\n*L\n1#1,222:1\n22#2:223\n23#2:225\n307#3:224\n*E\n"})
-            public static final class C58512<T> implements FlowCollector {
+            public static final class AnonymousClass2<T> implements FlowCollector {
                 final /* synthetic */ FlowCollector $this_unsafeFlow;
 
                 /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteData$payloadFlow$$inlined$filter$1$2$1, reason: invalid class name */
-                @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
-                @DebugMetadata(m1844c = "com.urbanairship.remotedata.RemoteData$payloadFlow$$inlined$filter$1$2", m1845f = "RemoteData.kt", m1846i = {}, m1847l = {223}, m1848m = "emit", m1849n = {}, m1850s = {})
+                @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
+                @DebugMetadata(c = "com.urbanairship.remotedata.RemoteData$payloadFlow$$inlined$filter$1$2", f = "RemoteData.kt", i = {}, l = {223}, m = "emit", n = {}, s = {})
                 @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1$emit$1\n*L\n1#1,222:1\n*E\n"})
                 public static final class AnonymousClass1 extends ContinuationImpl {
                     int label;
@@ -1292,25 +1265,24 @@ public final class RemoteData extends AirshipComponent {
                     @Nullable
                     public final Object invokeSuspend(@NotNull Object obj) {
                         this.result = obj;
-                        this.label |= Integer.MIN_VALUE;
-                        return C58512.this.emit(null, this);
+                        this.label |= IntCompanionObject.MIN_VALUE;
+                        return AnonymousClass2.this.emit(null, this);
                     }
                 }
 
-                public C58512(FlowCollector flowCollector) {
+                public AnonymousClass2(FlowCollector flowCollector) {
                     this.$this_unsafeFlow = flowCollector;
                 }
 
                 /* JADX WARN: Code duplicated, block: B:7:0x0013  */
-                @Override // kotlinx.coroutines.flow.FlowCollector
                 @Nullable
                 public final Object emit(Object obj, @NotNull Continuation continuation) {
                     AnonymousClass1 anonymousClass1;
                     if (continuation instanceof AnonymousClass1) {
                         anonymousClass1 = (AnonymousClass1) continuation;
                         int i = anonymousClass1.label;
-                        if ((i & Integer.MIN_VALUE) != 0) {
-                            anonymousClass1.label = i - Integer.MIN_VALUE;
+                        if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                            anonymousClass1.label = i - IntCompanionObject.MIN_VALUE;
                         } else {
                             anonymousClass1 = new AnonymousClass1(continuation);
                         }
@@ -1340,24 +1312,23 @@ public final class RemoteData extends AirshipComponent {
             }
         };
         return FlowKt.onStart(new Flow<List<? extends RemoteDataPayload>>() { // from class: com.urbanairship.remotedata.RemoteData$payloadFlow$$inlined$map$1
-            @Override // kotlinx.coroutines.flow.Flow
             @Nullable
-            public Object collect(@NotNull FlowCollector<? super List<? extends RemoteDataPayload>> flowCollector, @NotNull Continuation continuation) {
-                Object objCollect = flow.collect(new C58522(flowCollector, this, types), continuation);
+            public Object collect(@NotNull FlowCollector flowCollector, @NotNull Continuation continuation) {
+                Object objCollect = flow.collect(new AnonymousClass2(flowCollector, this, types), continuation);
                 return objCollect == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objCollect : Unit.INSTANCE;
             }
 
-            /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteData$payloadFlow$$inlined$map$1$2 */
-            @Metadata(m1835d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\b"}, m1836d2 = {"<anonymous>", "", ExifInterface.GPS_DIRECTION_TRUE, "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$map$$inlined$unsafeTransform$1$2"}, m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+            /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteData$payloadFlow$$inlined$map$1$2, reason: invalid class name */
+            @Metadata(d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u0006\u0010\u0004\u001a\u0002H\u0002H\u008a@¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\b"}, d2 = {"<anonymous>", "", "T", "R", "value", "emit", "(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "kotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1", "kotlinx/coroutines/flow/FlowKt__TransformKt$map$$inlined$unsafeTransform$1$2"}, k = 3, mv = {1, 9, 0}, xi = 48)
             @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1\n+ 2 Transform.kt\nkotlinx/coroutines/flow/FlowKt__TransformKt\n+ 3 RemoteData.kt\ncom/urbanairship/remotedata/RemoteData\n*L\n1#1,222:1\n54#2:223\n309#3:224\n*E\n"})
-            public static final class C58522<T> implements FlowCollector {
+            public static final class AnonymousClass2<T> implements FlowCollector {
                 final /* synthetic */ FlowCollector $this_unsafeFlow;
                 final /* synthetic */ List $types$inlined;
                 final /* synthetic */ RemoteData this$0;
 
                 /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteData$payloadFlow$$inlined$map$1$2$1, reason: invalid class name */
-                @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
-                @DebugMetadata(m1844c = "com.urbanairship.remotedata.RemoteData$payloadFlow$$inlined$map$1$2", m1845f = "RemoteData.kt", m1846i = {}, m1847l = {224, 223}, m1848m = "emit", m1849n = {}, m1850s = {})
+                @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
+                @DebugMetadata(c = "com.urbanairship.remotedata.RemoteData$payloadFlow$$inlined$map$1$2", f = "RemoteData.kt", i = {}, l = {224, 223}, m = "emit", n = {}, s = {})
                 @SourceDebugExtension({"SMAP\nEmitters.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Emitters.kt\nkotlinx/coroutines/flow/FlowKt__EmittersKt$unsafeTransform$1$1$emit$1\n*L\n1#1,222:1\n*E\n"})
                 public static final class AnonymousClass1 extends ContinuationImpl {
                     Object L$0;
@@ -1372,19 +1343,18 @@ public final class RemoteData extends AirshipComponent {
                     @Nullable
                     public final Object invokeSuspend(@NotNull Object obj) {
                         this.result = obj;
-                        this.label |= Integer.MIN_VALUE;
-                        return C58522.this.emit(null, this);
+                        this.label |= IntCompanionObject.MIN_VALUE;
+                        return AnonymousClass2.this.emit(null, this);
                     }
                 }
 
-                public C58522(FlowCollector flowCollector, RemoteData remoteData, List list) {
+                public AnonymousClass2(FlowCollector flowCollector, RemoteData remoteData, List list) {
                     this.$this_unsafeFlow = flowCollector;
                     this.this$0 = remoteData;
                     this.$types$inlined = list;
                 }
 
                 /* JADX WARN: Code duplicated, block: B:7:0x0013  */
-                @Override // kotlinx.coroutines.flow.FlowCollector
                 @Nullable
                 public final Object emit(Object obj, @NotNull Continuation continuation) {
                     AnonymousClass1 anonymousClass1;
@@ -1392,8 +1362,8 @@ public final class RemoteData extends AirshipComponent {
                     if (continuation instanceof AnonymousClass1) {
                         anonymousClass1 = (AnonymousClass1) continuation;
                         int i = anonymousClass1.label;
-                        if ((i & Integer.MIN_VALUE) != 0) {
-                            anonymousClass1.label = i - Integer.MIN_VALUE;
+                        if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                            anonymousClass1.label = i - IntCompanionObject.MIN_VALUE;
                         } else {
                             anonymousClass1 = new AnonymousClass1(continuation);
                         }
@@ -1405,9 +1375,8 @@ public final class RemoteData extends AirshipComponent {
                     int i2 = anonymousClass1.label;
                     if (i2 != 0) {
                         if (i2 == 1) {
-                            FlowCollector flowCollector2 = (FlowCollector) anonymousClass1.L$0;
+                            flowCollector = (FlowCollector) anonymousClass1.L$0;
                             ResultKt.throwOnFailure(obj2);
-                            flowCollector = flowCollector2;
                         } else {
                             if (i2 != 2) {
                                 throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
@@ -1417,17 +1386,17 @@ public final class RemoteData extends AirshipComponent {
                         return Unit.INSTANCE;
                     }
                     ResultKt.throwOnFailure(obj2);
-                    FlowCollector flowCollector3 = this.$this_unsafeFlow;
+                    FlowCollector flowCollector2 = this.$this_unsafeFlow;
                     RemoteData remoteData = this.this$0;
                     List<String> list = this.$types$inlined;
-                    anonymousClass1.L$0 = flowCollector3;
+                    anonymousClass1.L$0 = flowCollector2;
                     anonymousClass1.label = 1;
                     Object objPayloads = remoteData.payloads(list, anonymousClass1);
                     if (objPayloads == coroutine_suspended) {
                         return coroutine_suspended;
                     }
                     obj2 = objPayloads;
-                    flowCollector = flowCollector3;
+                    flowCollector = flowCollector2;
                     anonymousClass1.L$0 = null;
                     anonymousClass1.label = 2;
                     if (flowCollector.emit(obj2, anonymousClass1) == coroutine_suspended) {
@@ -1436,31 +1405,31 @@ public final class RemoteData extends AirshipComponent {
                     return Unit.INSTANCE;
                 }
             }
-        }, new C58533(types, null));
+        }, new AnonymousClass3(types, null));
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteData$payloadFlow$3 */
-    static final class C58533 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteData$payloadFlow$3, reason: invalid class name */
+    static final class AnonymousClass3 extends SuspendLambda implements Function2 {
         final /* synthetic */ List $types;
         private /* synthetic */ Object L$0;
         int label;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C58533(List list, Continuation continuation) {
+        AnonymousClass3(List list, Continuation continuation) {
             super(2, continuation);
             this.$types = list;
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            C58533 c58533 = RemoteData.this.new C58533(this.$types, continuation);
-            c58533.L$0 = obj;
-            return c58533;
+            AnonymousClass3 anonymousClass3 = RemoteData.this.new AnonymousClass3(this.$types, continuation);
+            anonymousClass3.L$0 = obj;
+            return anonymousClass3;
         }
 
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(FlowCollector flowCollector, Continuation continuation) {
-            return ((C58533) create(flowCollector, continuation)).invokeSuspend(Unit.INSTANCE);
+            return ((AnonymousClass3) create(flowCollector, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
@@ -1556,10 +1525,10 @@ public final class RemoteData extends AirshipComponent {
 
     @NotNull
     public final Status status(@NotNull RemoteDataSource source) {
-        Status value;
+        Status status;
         Intrinsics.checkNotNullParameter(source, "source");
         StateFlow<Status> stateFlowStatusFlow = statusFlow(source);
-        return (stateFlowStatusFlow == null || (value = stateFlowStatusFlow.getValue()) == null) ? Status.OUT_OF_DATE : value;
+        return (stateFlowStatusFlow == null || (status = (Status) stateFlowStatusFlow.getValue()) == null) ? Status.OUT_OF_DATE : status;
     }
 
     @Nullable
@@ -1592,25 +1561,25 @@ public final class RemoteData extends AirshipComponent {
         return remoteData.waitForRefresh(remoteDataSource, l, continuation);
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteData$waitForRefresh$3 */
-    static final class C58613 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteData$waitForRefresh$3, reason: invalid class name and case insensitive filesystem */
+    static final class C07193 extends SuspendLambda implements Function2 {
         /* synthetic */ Object L$0;
         int label;
 
-        C58613(Continuation continuation) {
+        C07193(Continuation continuation) {
             super(2, continuation);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            C58613 c58613 = new C58613(continuation);
-            c58613.L$0 = obj;
-            return c58613;
+            C07193 c07193 = new C07193(continuation);
+            c07193.L$0 = obj;
+            return c07193;
         }
 
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(RefreshStatus refreshStatus, Continuation continuation) {
-            return ((C58613) create(refreshStatus, continuation)).invokeSuspend(Unit.INSTANCE);
+            return ((C07193) create(refreshStatus, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
@@ -1626,7 +1595,7 @@ public final class RemoteData extends AirshipComponent {
 
     @Nullable
     public final Object waitForRefresh(@NotNull final RemoteDataSource remoteDataSource, @Nullable Long l, @NotNull Continuation<? super Unit> continuation) {
-        UALog.v$default(null, new Function0() { // from class: com.urbanairship.remotedata.RemoteData.waitForRefresh.2
+        UALog.v$default((Throwable) null, new Function0() { // from class: com.urbanairship.remotedata.RemoteData.waitForRefresh.2
             {
                 super(0);
             }
@@ -1635,8 +1604,8 @@ public final class RemoteData extends AirshipComponent {
             public final String invoke() {
                 return "Waiting for remote data to refresh successfully " + remoteDataSource;
             }
-        }, 1, null);
-        Object objWaitForRefresh = waitForRefresh(remoteDataSource, l, new C58613(null), continuation);
+        }, 1, (Object) null);
+        Object objWaitForRefresh = waitForRefresh(remoteDataSource, l, new C07193(null), continuation);
         return objWaitForRefresh == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objWaitForRefresh : Unit.INSTANCE;
     }
 
@@ -1647,25 +1616,25 @@ public final class RemoteData extends AirshipComponent {
         return remoteData.waitForRefreshAttempt(remoteDataSource, l, continuation);
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteData$waitForRefreshAttempt$3 */
-    static final class C58653 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: com.urbanairship.remotedata.RemoteData$waitForRefreshAttempt$3, reason: invalid class name and case insensitive filesystem */
+    static final class C07213 extends SuspendLambda implements Function2 {
         /* synthetic */ Object L$0;
         int label;
 
-        C58653(Continuation continuation) {
+        C07213(Continuation continuation) {
             super(2, continuation);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            C58653 c58653 = new C58653(continuation);
-            c58653.L$0 = obj;
-            return c58653;
+            C07213 c07213 = new C07213(continuation);
+            c07213.L$0 = obj;
+            return c07213;
         }
 
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(RefreshStatus refreshStatus, Continuation continuation) {
-            return ((C58653) create(refreshStatus, continuation)).invokeSuspend(Unit.INSTANCE);
+            return ((C07213) create(refreshStatus, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
@@ -1681,7 +1650,7 @@ public final class RemoteData extends AirshipComponent {
 
     @Nullable
     public final Object waitForRefreshAttempt(@NotNull final RemoteDataSource remoteDataSource, @Nullable Long l, @NotNull Continuation<? super Unit> continuation) {
-        UALog.v$default(null, new Function0() { // from class: com.urbanairship.remotedata.RemoteData.waitForRefreshAttempt.2
+        UALog.v$default((Throwable) null, new Function0() { // from class: com.urbanairship.remotedata.RemoteData.waitForRefreshAttempt.2
             {
                 super(0);
             }
@@ -1690,73 +1659,73 @@ public final class RemoteData extends AirshipComponent {
             public final String invoke() {
                 return "Waiting for remote data to refresh " + remoteDataSource;
             }
-        }, 1, null);
-        Object objWaitForRefresh = waitForRefresh(remoteDataSource, l, new C58653(null), continuation);
+        }, 1, (Object) null);
+        Object objWaitForRefresh = waitForRefresh(remoteDataSource, l, new C07213(null), continuation);
         return objWaitForRefresh == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objWaitForRefresh : Unit.INSTANCE;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX WARN: Code duplicated, block: B:7:0x0013  */
     public final Object waitForRefresh(final RemoteDataSource remoteDataSource, Long l, Function2 function2, Continuation continuation) {
-        C58624 c58624;
+        AnonymousClass4 anonymousClass4;
         StateFlow<RefreshStatus> stateFlowRefreshStatusFlow;
-        final RefreshStatus value;
-        if (continuation instanceof C58624) {
-            c58624 = (C58624) continuation;
-            int i = c58624.label;
-            if ((i & Integer.MIN_VALUE) != 0) {
-                c58624.label = i - Integer.MIN_VALUE;
+        final RefreshStatus refreshStatus;
+        if (continuation instanceof AnonymousClass4) {
+            anonymousClass4 = (AnonymousClass4) continuation;
+            int i = anonymousClass4.label;
+            if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                anonymousClass4.label = i - IntCompanionObject.MIN_VALUE;
             } else {
-                c58624 = new C58624(continuation);
+                anonymousClass4 = new AnonymousClass4(continuation);
             }
         } else {
-            c58624 = new C58624(continuation);
+            anonymousClass4 = new AnonymousClass4(continuation);
         }
-        Object objFirstOrNull = c58624.result;
+        Object objFirstOrNull = anonymousClass4.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i2 = c58624.label;
+        int i2 = anonymousClass4.label;
         if (i2 == 0) {
             ResultKt.throwOnFailure(objFirstOrNull);
             stateFlowRefreshStatusFlow = refreshStatusFlow(remoteDataSource);
             if (l != null) {
                 long jLongValue = l.longValue();
                 RemoteData$waitForRefresh$refreshStatus$1 remoteData$waitForRefresh$refreshStatus$1 = new RemoteData$waitForRefresh$refreshStatus$1(stateFlowRefreshStatusFlow, function2, null);
-                c58624.L$0 = remoteDataSource;
-                c58624.L$1 = stateFlowRefreshStatusFlow;
-                c58624.label = 1;
-                objFirstOrNull = TimeoutKt.withTimeoutOrNull(jLongValue, remoteData$waitForRefresh$refreshStatus$1, c58624);
+                anonymousClass4.L$0 = remoteDataSource;
+                anonymousClass4.L$1 = stateFlowRefreshStatusFlow;
+                anonymousClass4.label = 1;
+                objFirstOrNull = TimeoutKt.withTimeoutOrNull(jLongValue, remoteData$waitForRefresh$refreshStatus$1, anonymousClass4);
                 if (objFirstOrNull == coroutine_suspended) {
                     return coroutine_suspended;
                 }
-                value = (RefreshStatus) objFirstOrNull;
+                refreshStatus = (RefreshStatus) objFirstOrNull;
             } else {
-                c58624.L$0 = remoteDataSource;
-                c58624.L$1 = stateFlowRefreshStatusFlow;
-                c58624.label = 2;
-                objFirstOrNull = FlowKt.firstOrNull(stateFlowRefreshStatusFlow, function2, c58624);
+                anonymousClass4.L$0 = remoteDataSource;
+                anonymousClass4.L$1 = stateFlowRefreshStatusFlow;
+                anonymousClass4.label = 2;
+                objFirstOrNull = FlowKt.firstOrNull(stateFlowRefreshStatusFlow, function2, anonymousClass4);
                 if (objFirstOrNull == coroutine_suspended) {
                     return coroutine_suspended;
                 }
-                value = (RefreshStatus) objFirstOrNull;
+                refreshStatus = (RefreshStatus) objFirstOrNull;
             }
         } else if (i2 == 1) {
-            stateFlowRefreshStatusFlow = (StateFlow) c58624.L$1;
-            remoteDataSource = (RemoteDataSource) c58624.L$0;
+            stateFlowRefreshStatusFlow = (StateFlow) anonymousClass4.L$1;
+            remoteDataSource = (RemoteDataSource) anonymousClass4.L$0;
             ResultKt.throwOnFailure(objFirstOrNull);
-            value = (RefreshStatus) objFirstOrNull;
+            refreshStatus = (RefreshStatus) objFirstOrNull;
         } else {
             if (i2 != 2) {
                 throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }
-            stateFlowRefreshStatusFlow = (StateFlow) c58624.L$1;
-            remoteDataSource = (RemoteDataSource) c58624.L$0;
+            stateFlowRefreshStatusFlow = (StateFlow) anonymousClass4.L$1;
+            remoteDataSource = (RemoteDataSource) anonymousClass4.L$0;
             ResultKt.throwOnFailure(objFirstOrNull);
-            value = (RefreshStatus) objFirstOrNull;
+            refreshStatus = (RefreshStatus) objFirstOrNull;
         }
-        if (value == null) {
-            value = stateFlowRefreshStatusFlow.getValue();
+        if (refreshStatus == null) {
+            refreshStatus = (RefreshStatus) stateFlowRefreshStatusFlow.getValue();
         }
-        UALog.v$default(null, new Function0() { // from class: com.urbanairship.remotedata.RemoteData.waitForRefresh.5
+        UALog.v$default((Throwable) null, new Function0() { // from class: com.urbanairship.remotedata.RemoteData.waitForRefresh.5
             /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
                 super(0);
@@ -1764,13 +1733,13 @@ public final class RemoteData extends AirshipComponent {
 
             @Override // kotlin.jvm.functions.Function0
             public final String invoke() {
-                return "Remote data refresh result: " + remoteDataSource + " status: " + value;
+                return "Remote data refresh result: " + remoteDataSource + " status: " + refreshStatus;
             }
-        }, 1, null);
+        }, 1, (Object) null);
         return Unit.INSTANCE;
     }
 
-    @Metadata(m1835d1 = {"\u0000N\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\t\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J<\u0010\f\u001a\b\u0012\u0004\u0012\u00020\u000e0\r2\u0006\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u00142\f\u0010\u0015\u001a\b\u0012\u0004\u0012\u00020\u00170\u00162\u0006\u0010\u0018\u001a\u00020\u0019H\u0002R\u0016\u0010\u0003\u001a\u00020\u00048\u0000X\u0081T¢\u0006\b\n\u0000\u0012\u0004\b\u0005\u0010\u0002R\u000e\u0010\u0006\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u001a"}, m1836d2 = {"Lcom/urbanairship/remotedata/RemoteData$Companion;", "", "()V", RemoteData.ACTION_REFRESH, "", "getACTION_REFRESH$urbanairship_core_release$annotations", "CHANGE_TOKEN_KEY", "DEFAULT_FOREGROUND_REFRESH_INTERVAL_MS", "", "MAX_RANDOM_VALUE", "", "RANDOM_VALUE_KEY", "createProviders", "", "Lcom/urbanairship/remotedata/RemoteDataProvider;", "context", "Landroid/content/Context;", "preferenceDataStore", "Lcom/urbanairship/PreferenceDataStore;", "config", "Lcom/urbanairship/config/AirshipRuntimeConfig;", "pushProviders", "Lcom/urbanairship/base/Supplier;", "Lcom/urbanairship/PushProviders;", "contact", "Lcom/urbanairship/contacts/Contact;", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000N\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0010\t\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J<\u0010\f\u001a\b\u0012\u0004\u0012\u00020\u000e0\r2\u0006\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u00142\f\u0010\u0015\u001a\b\u0012\u0004\u0012\u00020\u00170\u00162\u0006\u0010\u0018\u001a\u00020\u0019H\u0002R\u0016\u0010\u0003\u001a\u00020\u00048\u0000X\u0081T¢\u0006\b\n\u0000\u0012\u0004\b\u0005\u0010\u0002R\u000e\u0010\u0006\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u001a"}, d2 = {"Lcom/urbanairship/remotedata/RemoteData$Companion;", "", "()V", RemoteData.ACTION_REFRESH, "", "getACTION_REFRESH$urbanairship_core_release$annotations", "CHANGE_TOKEN_KEY", "DEFAULT_FOREGROUND_REFRESH_INTERVAL_MS", "", "MAX_RANDOM_VALUE", "", "RANDOM_VALUE_KEY", "createProviders", "", "Lcom/urbanairship/remotedata/RemoteDataProvider;", "context", "Landroid/content/Context;", "preferenceDataStore", "Lcom/urbanairship/PreferenceDataStore;", "config", "Lcom/urbanairship/config/AirshipRuntimeConfig;", "pushProviders", "Lcom/urbanairship/base/Supplier;", "Lcom/urbanairship/PushProviders;", "contact", "Lcom/urbanairship/contacts/Contact;", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
@@ -1784,6 +1753,7 @@ public final class RemoteData extends AirshipComponent {
         }
 
         /* JADX INFO: Access modifiers changed from: private */
+        /* JADX WARN: Multi-variable type inference failed */
         public final List createProviders(Context context, PreferenceDataStore preferenceDataStore, AirshipRuntimeConfig config, Supplier pushProviders, Contact contact) {
             RemoteDataApiClient remoteDataApiClient = new RemoteDataApiClient(config, null, 2, 0 == true ? 1 : 0);
             RemoteDataUrlFactory remoteDataUrlFactory = new RemoteDataUrlFactory(config, pushProviders);

@@ -15,9 +15,8 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import org.bouncycastle.asn1.cmc.BodyPartID;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class SsaStyle {
     public final int alignment;
     public final boolean bold;
@@ -82,7 +81,7 @@ final class SsaStyle {
         int length = strArrSplit.length;
         int i = format.length;
         if (length != i) {
-            Log.m230w("SsaStyle", Util.formatInvariant("Skipping malformed 'Style:' line (expected %s values, found %s): '%s'", Integer.valueOf(i), Integer.valueOf(strArrSplit.length), str));
+            Log.w("SsaStyle", Util.formatInvariant("Skipping malformed 'Style:' line (expected %s values, found %s): '%s'", Integer.valueOf(i), Integer.valueOf(strArrSplit.length), str));
             return null;
         }
         try {
@@ -106,7 +105,7 @@ final class SsaStyle {
             int i10 = format.borderStyleIndex;
             return new SsaStyle(strTrim, alignment, color, color2, fontSize, z, z2, z3, z4, i10 != -1 ? parseBorderStyle(strArrSplit[i10].trim()) : -1);
         } catch (RuntimeException e) {
-            Log.m231w("SsaStyle", "Skipping malformed 'Style:' line: '" + str + "'", e);
+            Log.w("SsaStyle", "Skipping malformed 'Style:' line: '" + str + "'", e);
             return null;
         }
     }
@@ -120,7 +119,7 @@ final class SsaStyle {
             }
         } catch (NumberFormatException unused) {
         }
-        Log.m230w("SsaStyle", "Ignoring unknown alignment: " + str);
+        Log.w("SsaStyle", "Ignoring unknown alignment: " + str);
         return -1;
     }
 
@@ -132,7 +131,7 @@ final class SsaStyle {
             }
         } catch (NumberFormatException unused) {
         }
-        Log.m230w("SsaStyle", "Ignoring unknown BorderStyle: " + str);
+        Log.w("SsaStyle", "Ignoring unknown BorderStyle: " + str);
         return -1;
     }
 
@@ -144,10 +143,10 @@ final class SsaStyle {
             } else {
                 j = Long.parseLong(str);
             }
-            Assertions.checkArgument(j <= BodyPartID.bodyIdMax);
+            Assertions.checkArgument(j <= 4294967295L);
             return Integer.valueOf(Color.argb(Ints.checkedCast(((j >> 24) & 255) ^ 255), Ints.checkedCast(j & 255), Ints.checkedCast((j >> 8) & 255), Ints.checkedCast((j >> 16) & 255)));
         } catch (IllegalArgumentException e) {
-            Log.m231w("SsaStyle", "Failed to parse color expression: '" + str + "'", e);
+            Log.w("SsaStyle", "Failed to parse color expression: '" + str + "'", e);
             return null;
         }
     }
@@ -156,7 +155,7 @@ final class SsaStyle {
         try {
             return Float.parseFloat(str);
         } catch (NumberFormatException e) {
-            Log.m231w("SsaStyle", "Failed to parse font size: '" + str + "'", e);
+            Log.w("SsaStyle", "Failed to parse font size: '" + str + "'", e);
             return -3.4028235E38f;
         }
     }
@@ -166,7 +165,7 @@ final class SsaStyle {
             int i = Integer.parseInt(str);
             return i == 1 || i == -1;
         } catch (NumberFormatException e) {
-            Log.m231w("SsaStyle", "Failed to parse boolean value: '" + str + "'", e);
+            Log.w("SsaStyle", "Failed to parse boolean value: '" + str + "'", e);
             return false;
         }
     }
@@ -303,7 +302,7 @@ final class SsaStyle {
             boolean zFind2 = matcher2.find();
             if (zFind) {
                 if (zFind2) {
-                    Log.m228i("SsaStyle.Overrides", "Override has both \\pos(x,y) and \\move(x1,y1,x2,y2); using \\pos values. override='" + str + "'");
+                    Log.i("SsaStyle.Overrides", "Override has both \\pos(x,y) and \\move(x1,y1,x2,y2); using \\pos values. override='" + str + "'");
                 }
                 strGroup = matcher.group(1);
                 strGroup2 = matcher.group(2);

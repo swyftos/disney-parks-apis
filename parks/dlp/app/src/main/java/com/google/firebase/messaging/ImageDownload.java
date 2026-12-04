@@ -19,7 +19,7 @@ import java.net.URLConnection;
 import java.util.concurrent.Callable;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class ImageDownload implements Closeable {
     private volatile InputStream connectionInputStream;
     private Task task;

@@ -1,10 +1,9 @@
 package androidx.constraintlayout.core;
 
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.Arrays;
 import java.util.HashSet;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class SolverVariable implements Comparable<SolverVariable> {
     public static final int STRENGTH_BARRIER = 6;
     public static final int STRENGTH_CENTERING = 7;
@@ -19,9 +18,7 @@ public class SolverVariable implements Comparable<SolverVariable> {
     public float computedValue;
     int definitionId;
     float[] goalStrengthVector;
-
-    /* JADX INFO: renamed from: id */
-    public int f30id;
+    public int id;
     public boolean inGoal;
     HashSet inRows;
     public boolean isFinalValue;
@@ -49,7 +46,7 @@ public class SolverVariable implements Comparable<SolverVariable> {
     }
 
     public SolverVariable(String str, Type type) {
-        this.f30id = -1;
+        this.id = -1;
         this.definitionId = -1;
         this.strength = 0;
         this.isFinalValue = false;
@@ -60,14 +57,14 @@ public class SolverVariable implements Comparable<SolverVariable> {
         this.usageInRowCount = 0;
         this.isSynonym = false;
         this.synonym = -1;
-        this.synonymDelta = BitmapDescriptorFactory.HUE_RED;
+        this.synonymDelta = 0.0f;
         this.inRows = null;
         this.mName = str;
         this.mType = type;
     }
 
     public SolverVariable(Type type, String str) {
-        this.f30id = -1;
+        this.id = -1;
         this.definitionId = -1;
         this.strength = 0;
         this.isFinalValue = false;
@@ -78,7 +75,7 @@ public class SolverVariable implements Comparable<SolverVariable> {
         this.usageInRowCount = 0;
         this.isSynonym = false;
         this.synonym = -1;
-        this.synonymDelta = BitmapDescriptorFactory.HUE_RED;
+        this.synonymDelta = 0.0f;
         this.inRows = null;
         this.mType = type;
     }
@@ -138,7 +135,7 @@ public class SolverVariable implements Comparable<SolverVariable> {
         this.isFinalValue = true;
         this.isSynonym = false;
         this.synonym = -1;
-        this.synonymDelta = BitmapDescriptorFactory.HUE_RED;
+        this.synonymDelta = 0.0f;
         int i = this.mClientEquationsCount;
         this.definitionId = -1;
         for (int i2 = 0; i2 < i; i2++) {
@@ -149,7 +146,7 @@ public class SolverVariable implements Comparable<SolverVariable> {
 
     public void setSynonym(LinearSystem linearSystem, SolverVariable solverVariable, float f) {
         this.isSynonym = true;
-        this.synonym = solverVariable.f30id;
+        this.synonym = solverVariable.id;
         this.synonymDelta = f;
         int i = this.mClientEquationsCount;
         this.definitionId = -1;
@@ -164,13 +161,13 @@ public class SolverVariable implements Comparable<SolverVariable> {
         this.mName = null;
         this.mType = Type.UNKNOWN;
         this.strength = 0;
-        this.f30id = -1;
+        this.id = -1;
         this.definitionId = -1;
-        this.computedValue = BitmapDescriptorFactory.HUE_RED;
+        this.computedValue = 0.0f;
         this.isFinalValue = false;
         this.isSynonym = false;
         this.synonym = -1;
-        this.synonymDelta = BitmapDescriptorFactory.HUE_RED;
+        this.synonymDelta = 0.0f;
         int i = this.mClientEquationsCount;
         for (int i2 = 0; i2 < i; i2++) {
             this.mClientEquations[i2] = null;
@@ -178,7 +175,7 @@ public class SolverVariable implements Comparable<SolverVariable> {
         this.mClientEquationsCount = 0;
         this.usageInRowCount = 0;
         this.inGoal = false;
-        Arrays.fill(this.goalStrengthVector, BitmapDescriptorFactory.HUE_RED);
+        Arrays.fill(this.goalStrengthVector, 0.0f);
     }
 
     public String getName() {
@@ -195,13 +192,13 @@ public class SolverVariable implements Comparable<SolverVariable> {
 
     @Override // java.lang.Comparable
     public int compareTo(SolverVariable solverVariable) {
-        return this.f30id - solverVariable.f30id;
+        return this.id - solverVariable.id;
     }
 
     public String toString() {
         if (this.mName != null) {
             return "" + this.mName;
         }
-        return "" + this.f30id;
+        return "" + this.id;
     }
 }

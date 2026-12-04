@@ -2,7 +2,7 @@ package com.fasterxml.jackson.databind.type;
 
 import com.fasterxml.jackson.databind.JavaType;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class PlaceholderForType extends TypeBase {
     private static final long serialVersionUID = 1;
     protected JavaType _actualType;

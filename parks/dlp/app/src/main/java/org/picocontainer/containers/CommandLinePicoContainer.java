@@ -4,13 +4,14 @@ import java.io.IOException;
 import java.io.LineNumberReader;
 import java.io.StringReader;
 import java.util.List;
+import org.picocontainer.Characteristics;
 import org.picocontainer.ComponentAdapter;
 import org.picocontainer.DefaultPicoContainer;
 import org.picocontainer.MutablePicoContainer;
 import org.picocontainer.PicoCompositionException;
 import org.picocontainer.PicoContainer;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class CommandLinePicoContainer extends AbstractDelegatingPicoContainer {
     @Override // org.picocontainer.containers.AbstractDelegatingPicoContainer, org.picocontainer.PicoContainer
     public <T> T getComponent(Class<T> cls) {
@@ -79,7 +80,7 @@ public class CommandLinePicoContainer extends AbstractDelegatingPicoContainer {
             return;
         }
         if (strArrSplit.length == 1) {
-            addConfig(strArrSplit[0], "true");
+            addConfig(strArrSplit[0], Characteristics.TRUE);
             return;
         }
         if (strArrSplit.length <= 2) {

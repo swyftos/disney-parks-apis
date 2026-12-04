@@ -1,6 +1,6 @@
 package io.reactivex.internal.operators.observable;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import io.reactivex.ObservableSource;
 import io.reactivex.Observer;
 import io.reactivex.disposables.Disposable;
@@ -22,7 +22,7 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class ObservableFlatMap<T, U> extends AbstractObservableWithUpstream {
     final int bufferSize;
     final boolean delayErrors;
@@ -160,7 +160,7 @@ public final class ObservableFlatMap<T, U> extends AbstractObservableWithUpstrea
                 innerObserverArr2 = new InnerObserver[length + 1];
                 System.arraycopy(innerObserverArr, 0, innerObserverArr2, 0, length);
                 innerObserverArr2[length] = innerObserver;
-            } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.observers, innerObserverArr, innerObserverArr2));
+            } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.observers, innerObserverArr, innerObserverArr2));
             return true;
         }
 
@@ -195,7 +195,7 @@ public final class ObservableFlatMap<T, U> extends AbstractObservableWithUpstrea
                     System.arraycopy(innerObserverArr, i + 1, innerObserverArr3, i, (length - i) - 1);
                     innerObserverArr2 = innerObserverArr3;
                 }
-            } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.observers, innerObserverArr, innerObserverArr2));
+            } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(this.observers, innerObserverArr, innerObserverArr2));
         }
 
         /* JADX WARN: Multi-variable type inference failed */
@@ -356,18 +356,18 @@ public final class ObservableFlatMap<T, U> extends AbstractObservableWithUpstrea
                 if (length != 0) {
                     long j = this.lastId;
                     int i2 = this.lastIndex;
-                    if (length <= i2 || innerObserverArr[i2].f3887id != j) {
+                    if (length <= i2 || innerObserverArr[i2].id != j) {
                         if (length <= i2) {
                             i2 = 0;
                         }
-                        for (int i3 = 0; i3 < length && innerObserverArr[i2].f3887id != j; i3++) {
+                        for (int i3 = 0; i3 < length && innerObserverArr[i2].id != j; i3++) {
                             i2++;
                             if (i2 == length) {
                                 i2 = 0;
                             }
                         }
                         this.lastIndex = i2;
-                        this.lastId = innerObserverArr[i2].f3887id;
+                        this.lastId = innerObserverArr[i2].id;
                     }
                     int i4 = 0;
                     for (int i5 = 0; i5 < length; i5++) {
@@ -430,7 +430,7 @@ public final class ObservableFlatMap<T, U> extends AbstractObservableWithUpstrea
                         }
                     }
                     this.lastIndex = i2;
-                    this.lastId = innerObserverArr[i2].f3887id;
+                    this.lastId = innerObserverArr[i2].id;
                     i = i4;
                 }
                 if (i != 0) {
@@ -500,14 +500,12 @@ public final class ObservableFlatMap<T, U> extends AbstractObservableWithUpstrea
         private static final long serialVersionUID = -4606175640614850599L;
         volatile boolean done;
         int fusionMode;
-
-        /* JADX INFO: renamed from: id */
-        final long f3887id;
+        final long id;
         final MergeObserver parent;
         volatile SimpleQueue queue;
 
         InnerObserver(MergeObserver mergeObserver, long j) {
-            this.f3887id = j;
+            this.id = j;
             this.parent = mergeObserver;
         }
 

@@ -1,6 +1,6 @@
 package ch.qos.logback.core.joran.action;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class ActionConst {
     public static final String ACTION_CLASS_ATTRIBUTE = "actionClass";
     public static final String ADDITIVITY_ATTRIBUTE = "additivity";

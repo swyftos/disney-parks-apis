@@ -4,7 +4,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.RestrictTo;
 import com.urbanairship.http.RequestException;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class PlatformUtils {
     public static final String AMAZON = "amazon";
@@ -34,13 +34,13 @@ public class PlatformUtils {
         if (i == 2) {
             return "android";
         }
-        return "unknown";
+        return UNKNOWN;
     }
 
     @NonNull
     public static String getDeviceType(int i) throws RequestException {
         String strAsString = asString(i);
-        if (strAsString.equals("unknown")) {
+        if (strAsString.equals(UNKNOWN)) {
             throw new RequestException("Invalid platform");
         }
         return strAsString;

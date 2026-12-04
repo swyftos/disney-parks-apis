@@ -1,7 +1,7 @@
 package androidx.media3.exoplayer.upstream;
 
 import androidx.annotation.Nullable;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.MediaItem;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.UnstableApi;
@@ -13,7 +13,7 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.UUID;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class CmcdConfiguration {
     public static final String CMCD_QUERY_PARAMETER_KEY = "CMCD";
@@ -93,7 +93,7 @@ public final class CmcdConfiguration {
 
     public interface RequestConfig {
         default int getRequestedMaximumThroughputKbps(int i) {
-            return C0740C.RATE_UNSET_INT;
+            return C.RATE_UNSET_INT;
         }
 
         default boolean isKeyAllowed(String str) {
@@ -101,7 +101,7 @@ public final class CmcdConfiguration {
         }
 
         default ImmutableListMultimap<String, String> getCustomData() {
-            return ImmutableListMultimap.m1529of();
+            return ImmutableListMultimap.of();
         }
     }
 
@@ -144,11 +144,11 @@ public final class CmcdConfiguration {
     }
 
     public boolean isStreamingFormatLoggingAllowed() {
-        return this.requestConfig.isKeyAllowed("sf");
+        return this.requestConfig.isKeyAllowed(KEY_STREAMING_FORMAT);
     }
 
     public boolean isStreamTypeLoggingAllowed() {
-        return this.requestConfig.isKeyAllowed("st");
+        return this.requestConfig.isKeyAllowed(KEY_STREAM_TYPE);
     }
 
     public boolean isTopBitrateLoggingAllowed() {

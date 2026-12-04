@@ -8,7 +8,7 @@ import androidx.annotation.Nullable;
 import androidx.camera.core.Logger;
 import androidx.core.util.Preconditions;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class VideoUtil {
     @Nullable
     public static String getAbsolutePathFromUri(@NonNull ContentResolver contentResolver, @NonNull Uri uri) throws Throwable {
@@ -26,7 +26,7 @@ public final class VideoUtil {
                 } catch (RuntimeException e) {
                     e = e;
                     cursorQuery = cursor;
-                    Logger.m30e("VideoUtil", String.format("Failed in getting absolute path for Uri %s with Exception %s", uri.toString(), e.toString()));
+                    Logger.e("VideoUtil", String.format("Failed in getting absolute path for Uri %s with Exception %s", uri.toString(), e.toString()));
                     if (cursorQuery != null) {
                         cursorQuery.close();
                     }
@@ -39,11 +39,11 @@ public final class VideoUtil {
                     }
                     throw th;
                 }
-            } catch (Throwable th2) {
-                th = th2;
+            } catch (RuntimeException e2) {
+                e = e2;
             }
-        } catch (RuntimeException e2) {
-            e = e2;
+        } catch (Throwable th2) {
+            th = th2;
         }
     }
 }

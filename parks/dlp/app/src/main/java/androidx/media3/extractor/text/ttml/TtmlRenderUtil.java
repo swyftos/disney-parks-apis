@@ -19,9 +19,8 @@ import androidx.media3.common.util.Log;
 import androidx.media3.common.util.Util;
 import java.util.ArrayDeque;
 import java.util.Map;
-import org.apache.commons.p168io.IOUtils;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 abstract class TtmlRenderUtil {
     public static TtmlStyle resolveStyle(TtmlStyle ttmlStyle, String[] strArr, Map map) {
         int i = 0;
@@ -106,7 +105,7 @@ abstract class TtmlRenderUtil {
                     }
                     spannable.setSpan(new RubySpan(str, rubyPosition), i, i2, 33);
                 } else {
-                    Log.m228i("TtmlRenderUtil", "Skipping rubyText node without exactly one text child.");
+                    Log.i("TtmlRenderUtil", "Skipping rubyText node without exactly one text child.");
                 }
             }
         } else if (rubyType == 3 || rubyType == 4) {
@@ -167,6 +166,6 @@ abstract class TtmlRenderUtil {
     }
 
     static String applyTextElementSpacePolicy(String str) {
-        return str.replaceAll(IOUtils.LINE_SEPARATOR_WINDOWS, "\n").replaceAll(" *\n *", "\n").replaceAll("\n", " ").replaceAll("[ \t\\x0B\f\r]+", " ");
+        return str.replaceAll("\r\n", "\n").replaceAll(" *\n *", "\n").replaceAll("\n", " ").replaceAll("[ \t\\x0B\f\r]+", " ");
     }
 }

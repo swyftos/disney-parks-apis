@@ -7,19 +7,19 @@ import kotlin.reflect.jvm.internal.impl.name.FqName;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class AnnotationsImpl implements Annotations {
     private final List annotations;
 
-    public AnnotationsImpl(@NotNull List<? extends AnnotationDescriptor> annotations) {
-        Intrinsics.checkNotNullParameter(annotations, "annotations");
-        this.annotations = annotations;
+    public AnnotationsImpl(@NotNull List<? extends AnnotationDescriptor> list) {
+        Intrinsics.checkNotNullParameter(list, "annotations");
+        this.annotations = list;
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.descriptors.annotations.Annotations
     @Nullable
     /* JADX INFO: renamed from: findAnnotation */
-    public AnnotationDescriptor mo5734findAnnotation(@NotNull FqName fqName) {
+    public AnnotationDescriptor mo18findAnnotation(@NotNull FqName fqName) {
         return Annotations.DefaultImpls.findAnnotation(this, fqName);
     }
 

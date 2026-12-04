@@ -5,7 +5,7 @@ import com.google.gson.internal.bind.DefaultDateTypeAdapter;
 import java.sql.Timestamp;
 import java.util.Date;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class SqlTypesSupport {
     public static final DefaultDateTypeAdapter.DateType<? extends Date> DATE_DATE_TYPE;
     public static final TypeAdapterFactory DATE_FACTORY;

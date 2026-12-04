@@ -14,44 +14,44 @@ import kotlin.reflect.jvm.internal.impl.resolve.jvm.JvmPrimitiveType;
 import kotlin.reflect.jvm.internal.impl.types.TypeSystemCommonBackendContext;
 import kotlin.reflect.jvm.internal.impl.types.model.KotlinTypeMarker;
 import kotlin.reflect.jvm.internal.impl.types.model.TypeConstructorMarker;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\ntypeSignatureMapping.kt\nKotlin\n*S Kotlin\n*F\n+ 1 typeSignatureMapping.kt\norg/jetbrains/kotlin/load/kotlin/TypeSignatureMappingKt\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 3 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,103:1\n1#2:104\n1755#3,3:105\n*S KotlinDebug\n*F\n+ 1 typeSignatureMapping.kt\norg/jetbrains/kotlin/load/kotlin/TypeSignatureMappingKt\n*L\n55#1:105,3\n*E\n"})
 public final class TypeSignatureMappingKt {
     @NotNull
-    public static final <T> T boxTypeIfNeeded(@NotNull JvmTypeFactory<T> jvmTypeFactory, @NotNull T possiblyPrimitiveType, boolean z) {
+    public static final <T> T boxTypeIfNeeded(@NotNull JvmTypeFactory<T> jvmTypeFactory, @NotNull T t, boolean z) {
         Intrinsics.checkNotNullParameter(jvmTypeFactory, "<this>");
-        Intrinsics.checkNotNullParameter(possiblyPrimitiveType, "possiblyPrimitiveType");
-        return z ? jvmTypeFactory.boxType(possiblyPrimitiveType) : possiblyPrimitiveType;
+        Intrinsics.checkNotNullParameter(t, "possiblyPrimitiveType");
+        return z ? jvmTypeFactory.boxType(t) : t;
     }
 
     @Nullable
-    public static final <T> T mapBuiltInType(@NotNull TypeSystemCommonBackendContext typeSystemCommonBackendContext, @NotNull KotlinTypeMarker type, @NotNull JvmTypeFactory<T> typeFactory, @NotNull TypeMappingMode mode) {
+    public static final <T> T mapBuiltInType(@NotNull TypeSystemCommonBackendContext typeSystemCommonBackendContext, @NotNull KotlinTypeMarker kotlinTypeMarker, @NotNull JvmTypeFactory<T> jvmTypeFactory, @NotNull TypeMappingMode typeMappingMode) {
         List<JavaToKotlinClassMap.PlatformMutabilityMapping> mutabilityMappings;
         Intrinsics.checkNotNullParameter(typeSystemCommonBackendContext, "<this>");
-        Intrinsics.checkNotNullParameter(type, "type");
-        Intrinsics.checkNotNullParameter(typeFactory, "typeFactory");
-        Intrinsics.checkNotNullParameter(mode, "mode");
-        TypeConstructorMarker typeConstructorMarkerTypeConstructor = typeSystemCommonBackendContext.typeConstructor(type);
+        Intrinsics.checkNotNullParameter(kotlinTypeMarker, "type");
+        Intrinsics.checkNotNullParameter(jvmTypeFactory, "typeFactory");
+        Intrinsics.checkNotNullParameter(typeMappingMode, "mode");
+        TypeConstructorMarker typeConstructorMarkerTypeConstructor = typeSystemCommonBackendContext.typeConstructor(kotlinTypeMarker);
         if (!typeSystemCommonBackendContext.isClassTypeConstructor(typeConstructorMarkerTypeConstructor)) {
             return null;
         }
         PrimitiveType primitiveType = typeSystemCommonBackendContext.getPrimitiveType(typeConstructorMarkerTypeConstructor);
         if (primitiveType != null) {
-            return (T) boxTypeIfNeeded(typeFactory, typeFactory.createPrimitiveType(primitiveType), typeSystemCommonBackendContext.isNullableType(type) || TypeEnhancementUtilsKt.hasEnhancedNullability(typeSystemCommonBackendContext, type));
+            return (T) boxTypeIfNeeded(jvmTypeFactory, jvmTypeFactory.createPrimitiveType(primitiveType), typeSystemCommonBackendContext.isNullableType(kotlinTypeMarker) || TypeEnhancementUtilsKt.hasEnhancedNullability(typeSystemCommonBackendContext, kotlinTypeMarker));
         }
         PrimitiveType primitiveArrayType = typeSystemCommonBackendContext.getPrimitiveArrayType(typeConstructorMarkerTypeConstructor);
         if (primitiveArrayType != null) {
-            return typeFactory.createFromString(AbstractJsonLexerKt.BEGIN_LIST + JvmPrimitiveType.get(primitiveArrayType).getDesc());
+            return jvmTypeFactory.createFromString(AbstractJsonLexerKt.BEGIN_LIST + JvmPrimitiveType.get(primitiveArrayType).getDesc());
         }
         if (typeSystemCommonBackendContext.isUnderKotlinPackage(typeConstructorMarkerTypeConstructor)) {
             FqNameUnsafe classFqNameUnsafe = typeSystemCommonBackendContext.getClassFqNameUnsafe(typeConstructorMarkerTypeConstructor);
             ClassId classIdMapKotlinToJava = classFqNameUnsafe != null ? JavaToKotlinClassMap.INSTANCE.mapKotlinToJava(classFqNameUnsafe) : null;
             if (classIdMapKotlinToJava != null) {
-                if (!mode.getKotlinCollectionsToJavaCollections() && ((mutabilityMappings = JavaToKotlinClassMap.INSTANCE.getMutabilityMappings()) == null || !mutabilityMappings.isEmpty())) {
+                if (!typeMappingMode.getKotlinCollectionsToJavaCollections() && ((mutabilityMappings = JavaToKotlinClassMap.INSTANCE.getMutabilityMappings()) == null || !mutabilityMappings.isEmpty())) {
                     Iterator<T> it = mutabilityMappings.iterator();
                     while (it.hasNext()) {
                         if (Intrinsics.areEqual(((JavaToKotlinClassMap.PlatformMutabilityMapping) it.next()).getJavaClass(), classIdMapKotlinToJava)) {
@@ -61,7 +61,7 @@ public final class TypeSignatureMappingKt {
                 }
                 String strInternalNameByClassId = JvmClassName.internalNameByClassId(classIdMapKotlinToJava);
                 Intrinsics.checkNotNullExpressionValue(strInternalNameByClassId, "internalNameByClassId(...)");
-                return typeFactory.createObjectType(strInternalNameByClassId);
+                return jvmTypeFactory.createObjectType(strInternalNameByClassId);
             }
         }
         return null;

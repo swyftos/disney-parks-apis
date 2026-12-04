@@ -1,14 +1,14 @@
 package org.apache.commons.lang3.tuple;
 
-import ch.qos.logback.core.CoreConstants;
 import java.io.Serializable;
 import java.util.Map;
 import java.util.Objects;
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
 import org.apache.commons.lang3.builder.CompareToBuilder;
 import org.apache.commons.lang3.function.FailableBiConsumer;
 import org.apache.commons.lang3.function.FailableBiFunction;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class Pair<L, R> implements Map.Entry<L, R>, Comparable<Pair<L, R>>, Serializable {
     public static final Pair<?, ?>[] EMPTY_ARRAY = new Pair[0];
     private static final long serialVersionUID = 4954918890077093841L;
@@ -22,14 +22,12 @@ public abstract class Pair<L, R> implements Map.Entry<L, R>, Comparable<Pair<L, 
         return (Pair<L, R>[]) EMPTY_ARRAY;
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <L, R> Pair<L, R> m1982of(L l, R r) {
-        return ImmutablePair.m1976of((Object) l, (Object) r);
+    public static <L, R> Pair<L, R> of(L l, R r) {
+        return ImmutablePair.of((Object) l, (Object) r);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <L, R> Pair<L, R> m1983of(Map.Entry<L, R> entry) {
-        return ImmutablePair.m1977of((Map.Entry) entry);
+    public static <L, R> Pair<L, R> of(Map.Entry<L, R> entry) {
+        return ImmutablePair.of((Map.Entry) entry);
     }
 
     public static <L, R> Pair<L, R> ofNonNull(L l, R r) {
@@ -77,7 +75,7 @@ public abstract class Pair<L, R> implements Map.Entry<L, R>, Comparable<Pair<L, 
     }
 
     public String toString() {
-        return "(" + getLeft() + ',' + getRight() + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+        return "(" + getLeft() + AbstractJsonLexerKt.COMMA + getRight() + ')';
     }
 
     public String toString(String str) {

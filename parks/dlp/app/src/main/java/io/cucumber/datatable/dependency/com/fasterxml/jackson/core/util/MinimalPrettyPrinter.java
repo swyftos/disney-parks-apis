@@ -4,9 +4,8 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonGenerator
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.PrettyPrinter;
 import java.io.IOException;
 import java.io.Serializable;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class MinimalPrettyPrinter implements PrettyPrinter, Serializable {
     private static final long serialVersionUID = 1;
     protected String _rootValueSeparator;
@@ -68,7 +67,7 @@ public class MinimalPrettyPrinter implements PrettyPrinter, Serializable {
 
     @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.core.PrettyPrinter
     public void writeStartArray(JsonGenerator jsonGenerator) throws IOException {
-        jsonGenerator.writeRaw(AbstractJsonLexerKt.BEGIN_LIST);
+        jsonGenerator.writeRaw('[');
     }
 
     @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.core.PrettyPrinter
@@ -78,6 +77,6 @@ public class MinimalPrettyPrinter implements PrettyPrinter, Serializable {
 
     @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.core.PrettyPrinter
     public void writeEndArray(JsonGenerator jsonGenerator, int i) throws IOException {
-        jsonGenerator.writeRaw(AbstractJsonLexerKt.END_LIST);
+        jsonGenerator.writeRaw(']');
     }
 }

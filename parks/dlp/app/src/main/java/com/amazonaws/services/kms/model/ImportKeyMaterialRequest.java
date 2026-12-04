@@ -5,7 +5,7 @@ import java.io.Serializable;
 import java.nio.ByteBuffer;
 import java.util.Date;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ImportKeyMaterialRequest extends AmazonWebServiceRequest implements Serializable {
     private ByteBuffer encryptedKeyMaterial;
     private String expirationModel;

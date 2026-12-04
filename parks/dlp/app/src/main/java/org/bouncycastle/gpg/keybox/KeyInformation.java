@@ -3,7 +3,7 @@ package org.bouncycastle.gpg.keybox;
 import java.io.IOException;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class KeyInformation {
     private final byte[] filler;
     private final byte[] fingerprint;
@@ -26,7 +26,7 @@ public class KeyInformation {
         }
         KeyBoxByteBuffer keyBoxByteBufferWrap = KeyBoxByteBuffer.wrap(obj);
         int iPosition = keyBoxByteBufferWrap.position();
-        byte[] bArrM2094bN = keyBoxByteBufferWrap.m2094bN(20);
+        byte[] bArrBN = keyBoxByteBufferWrap.bN(20);
         long jU32 = keyBoxByteBufferWrap.u32();
         if (jU32 > 0) {
             long j = ((long) i2) + jU32;
@@ -37,7 +37,7 @@ public class KeyInformation {
         byte[] bArr = bArrRangeOf;
         int iU16 = keyBoxByteBufferWrap.u16();
         keyBoxByteBufferWrap.u16();
-        return new KeyInformation(bArrM2094bN, jU32, iU16, keyBoxByteBufferWrap.m2094bN(i - (keyBoxByteBufferWrap.position() - iPosition)), bArr);
+        return new KeyInformation(bArrBN, jU32, iU16, keyBoxByteBufferWrap.bN(i - (keyBoxByteBufferWrap.position() - iPosition)), bArr);
     }
 
     public byte[] getFiller() {

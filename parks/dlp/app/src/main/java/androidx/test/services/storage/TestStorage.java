@@ -21,7 +21,7 @@ import java.util.HashMap;
 import java.util.Map;
 import javax.annotation.Nonnull;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @ExperimentalTestStorage
 public final class TestStorage {
     private static final String TAG = "TestStorage";
@@ -115,13 +115,13 @@ public final class TestStorage {
                     silentlyClose(objectOutputStream);
                     throw th;
                 }
-            } catch (FileNotFoundException e3) {
-                e = e3;
-            } catch (IOException e4) {
-                e = e4;
+            } catch (Throwable th2) {
+                th = th2;
             }
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (FileNotFoundException e3) {
+            e = e3;
+        } catch (IOException e4) {
+            e = e4;
         }
     }
 
@@ -180,17 +180,17 @@ public final class TestStorage {
                 } catch (IOException | ClassNotFoundException e2) {
                     e = e2;
                 }
-            } catch (FileNotFoundException unused3) {
-                this = 0;
-            } catch (IOException | ClassNotFoundException e3) {
-                e = e3;
-                this = 0;
             } catch (Throwable th2) {
                 th = th2;
-                this = 0;
             }
+        } catch (FileNotFoundException unused3) {
+            this = 0;
+        } catch (IOException | ClassNotFoundException e3) {
+            e = e3;
+            this = 0;
         } catch (Throwable th3) {
             th = th3;
+            this = 0;
         }
     }
 

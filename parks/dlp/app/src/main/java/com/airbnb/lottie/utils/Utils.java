@@ -13,11 +13,10 @@ import android.graphics.RectF;
 import android.provider.Settings;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import com.airbnb.lottie.C1806L;
+import com.airbnb.lottie.L;
 import com.airbnb.lottie.animation.LPaint;
 import com.airbnb.lottie.animation.content.TrimPathContent;
 import com.airbnb.lottie.animation.keyframe.FloatKeyframeAnimation;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.io.Closeable;
 import java.io.InterruptedIOException;
 import java.net.ProtocolException;
@@ -27,7 +26,7 @@ import java.net.UnknownServiceException;
 import java.nio.channels.ClosedChannelException;
 import javax.net.ssl.SSLException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class Utils {
     public static final int SECOND_IN_NANOS = 1000000000;
     private static final ThreadLocal threadLocalPathMeasure = new ThreadLocal() { // from class: com.airbnb.lottie.utils.Utils.1
@@ -61,14 +60,14 @@ public final class Utils {
     private static final float INV_SQRT_2 = (float) (Math.sqrt(2.0d) / 2.0d);
 
     public static int hashFor(float f, float f2, float f3, float f4) {
-        int i = f != BitmapDescriptorFactory.HUE_RED ? (int) (527 * f) : 17;
-        if (f2 != BitmapDescriptorFactory.HUE_RED) {
+        int i = f != 0.0f ? (int) (527 * f) : 17;
+        if (f2 != 0.0f) {
             i = (int) (i * 31 * f2);
         }
-        if (f3 != BitmapDescriptorFactory.HUE_RED) {
+        if (f3 != 0.0f) {
             i = (int) (i * 31 * f3);
         }
-        return f4 != BitmapDescriptorFactory.HUE_RED ? (int) (i * 31 * f4) : i;
+        return f4 != 0.0f ? (int) (i * 31 * f4) : i;
     }
 
     public static boolean isAtLeastVersion(int i, int i2, int i3, int i4, int i5, int i6) {
@@ -91,7 +90,7 @@ public final class Utils {
     public static Path createPath(PointF pointF, PointF pointF2, PointF pointF3, PointF pointF4) {
         Path path = new Path();
         path.moveTo(pointF.x, pointF.y);
-        if (pointF3 != null && pointF4 != null && (pointF3.length() != BitmapDescriptorFactory.HUE_RED || pointF4.length() != BitmapDescriptorFactory.HUE_RED)) {
+        if (pointF3 != null && pointF4 != null && (pointF3.length() != 0.0f || pointF4.length() != 0.0f)) {
             float f = pointF3.x + pointF.x;
             float f2 = pointF.y + pointF3.y;
             float f3 = pointF2.x;
@@ -144,24 +143,24 @@ public final class Utils {
     }
 
     public static void applyTrimPathIfNeeded(Path path, float f, float f2, float f3) {
-        if (C1806L.isTraceEnabled()) {
-            C1806L.beginSection("applyTrimPathIfNeeded");
+        if (L.isTraceEnabled()) {
+            L.beginSection("applyTrimPathIfNeeded");
         }
         PathMeasure pathMeasure = (PathMeasure) threadLocalPathMeasure.get();
         Path path2 = (Path) threadLocalTempPath.get();
         Path path3 = (Path) threadLocalTempPath2.get();
         pathMeasure.setPath(path, false);
         float length = pathMeasure.getLength();
-        if (f == 1.0f && f2 == BitmapDescriptorFactory.HUE_RED) {
-            if (C1806L.isTraceEnabled()) {
-                C1806L.endSection("applyTrimPathIfNeeded");
+        if (f == 1.0f && f2 == 0.0f) {
+            if (L.isTraceEnabled()) {
+                L.endSection("applyTrimPathIfNeeded");
                 return;
             }
             return;
         }
         if (length < 1.0f || Math.abs((f2 - f) - 1.0f) < 0.01d) {
-            if (C1806L.isTraceEnabled()) {
-                C1806L.endSection("applyTrimPathIfNeeded");
+            if (L.isTraceEnabled()) {
+                L.endSection("applyTrimPathIfNeeded");
                 return;
             }
             return;
@@ -175,16 +174,16 @@ public final class Utils {
             fMin = MiscUtils.floorMod(fMin, length);
             fMax = MiscUtils.floorMod(fMax, length);
         }
-        if (fMin < BitmapDescriptorFactory.HUE_RED) {
+        if (fMin < 0.0f) {
             fMin = MiscUtils.floorMod(fMin, length);
         }
-        if (fMax < BitmapDescriptorFactory.HUE_RED) {
+        if (fMax < 0.0f) {
             fMax = MiscUtils.floorMod(fMax, length);
         }
         if (fMin == fMax) {
             path.reset();
-            if (C1806L.isTraceEnabled()) {
-                C1806L.endSection("applyTrimPathIfNeeded");
+            if (L.isTraceEnabled()) {
+                L.endSection("applyTrimPathIfNeeded");
                 return;
             }
             return;
@@ -196,16 +195,16 @@ public final class Utils {
         pathMeasure.getSegment(fMin, fMax, path2, true);
         if (fMax > length) {
             path3.reset();
-            pathMeasure.getSegment(BitmapDescriptorFactory.HUE_RED, fMax % length, path3, true);
+            pathMeasure.getSegment(0.0f, fMax % length, path3, true);
             path2.addPath(path3);
-        } else if (fMin < BitmapDescriptorFactory.HUE_RED) {
+        } else if (fMin < 0.0f) {
             path3.reset();
             pathMeasure.getSegment(fMin + length, length, path3, true);
             path2.addPath(path3);
         }
         path.set(path2);
-        if (C1806L.isTraceEnabled()) {
-            C1806L.endSection("applyTrimPathIfNeeded");
+        if (L.isTraceEnabled()) {
+            L.endSection("applyTrimPathIfNeeded");
         }
     }
 
@@ -235,12 +234,12 @@ public final class Utils {
     }
 
     public static void saveLayerCompat(Canvas canvas, RectF rectF, Paint paint, int i) {
-        if (C1806L.isTraceEnabled()) {
-            C1806L.beginSection("Utils#saveLayer");
+        if (L.isTraceEnabled()) {
+            L.beginSection("Utils#saveLayer");
         }
         canvas.saveLayer(rectF, paint);
-        if (C1806L.isTraceEnabled()) {
-            C1806L.endSection("Utils#saveLayer");
+        if (L.isTraceEnabled()) {
+            L.endSection("Utils#saveLayer");
         }
     }
 

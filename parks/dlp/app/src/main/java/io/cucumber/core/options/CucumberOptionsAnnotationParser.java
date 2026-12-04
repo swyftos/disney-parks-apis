@@ -2,16 +2,18 @@ package io.cucumber.core.options;
 
 import cucumber.api.SnippetType;
 import cucumber.runtime.CucumberException;
-import cucumber.runtime.p101io.MultiLoader;
-import cucumber.runtime.p101io.ResourceLoader;
+import cucumber.runtime.io.MultiLoader;
+import cucumber.runtime.io.ResourceLoader;
 import gherkin.GherkinLanguageConstants;
+import io.cucumber.core.model.Classpath;
 import io.cucumber.core.model.FeaturePath;
 import io.cucumber.core.model.FeatureWithLines;
 import io.cucumber.core.model.GluePath;
 import io.cucumber.core.model.RerunLoader;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonPointer;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class CucumberOptionsAnnotationParser {
     private CoreCucumberOptionsProvider coreCucumberOptionsProvider;
     private boolean featuresSpecified;
@@ -187,7 +189,7 @@ public final class CucumberOptionsAnnotationParser {
         if (strPackageName.isEmpty()) {
             return "classpath:/";
         }
-        return "classpath:" + strPackageName.replace('.', '/');
+        return Classpath.CLASSPATH_SCHEME_PREFIX + strPackageName.replace('.', JsonPointer.SEPARATOR);
     }
 
     static String packageName(Class cls) {

@@ -3,7 +3,7 @@ package com.urbanairship.permission;
 import androidx.annotation.NonNull;
 import androidx.core.util.ObjectsCompat;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class PermissionRequestResult {
     private final boolean isSilentlyDenied;
     private PermissionStatus permissionStatus;
@@ -49,7 +49,7 @@ public class PermissionRequestResult {
     }
 
     public int hashCode() {
-        return ObjectsCompat.hash(this.permissionStatus, Boolean.valueOf(this.isSilentlyDenied));
+        return ObjectsCompat.hash(new Object[]{this.permissionStatus, Boolean.valueOf(this.isSilentlyDenied)});
     }
 
     public String toString() {

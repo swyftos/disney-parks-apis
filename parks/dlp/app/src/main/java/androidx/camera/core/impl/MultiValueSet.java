@@ -7,13 +7,13 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public abstract class MultiValueSet<C> {
     private Set mSet = new HashSet();
 
     @NonNull
     /* JADX INFO: renamed from: clone, reason: merged with bridge method [inline-methods] */
-    public abstract MultiValueSet<C> m2249clone();
+    public abstract MultiValueSet<C> m97clone();
 
     public void addAll(@NonNull List<C> list) {
         this.mSet.addAll(list);

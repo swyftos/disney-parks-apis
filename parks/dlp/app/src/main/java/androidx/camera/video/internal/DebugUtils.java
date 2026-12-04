@@ -17,7 +17,7 @@ import java.util.Locale;
 import java.util.Scanner;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class DebugUtils {
     @NonNull
     public static String readableUs(long j) {
@@ -238,7 +238,7 @@ public final class DebugUtils {
         if (Logger.isInfoEnabled("DebugUtils")) {
             Scanner scanner = new Scanner(str);
             while (scanner.hasNextLine()) {
-                Logger.m32i("DebugUtils", scanner.nextLine());
+                Logger.i("DebugUtils", scanner.nextLine());
             }
         }
     }

@@ -4,7 +4,7 @@ import java.util.Iterator;
 import java.util.List;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class NativeLibrary {
     private static final String TAG = "com.facebook.soloader.NativeLibrary";
     private List mLibraryNames;
@@ -38,11 +38,11 @@ public abstract class NativeLibrary {
                 this.mLibrariesLoaded = true;
                 this.mLibraryNames = null;
             } catch (UnsatisfiedLinkError e) {
-                LogUtil.m1406e(TAG, "Failed to load native lib (initial check): ", e);
+                LogUtil.e(TAG, "Failed to load native lib (initial check): ", e);
                 this.mLinkError = e;
                 this.mLibrariesLoaded = false;
             } catch (Throwable th) {
-                LogUtil.m1406e(TAG, "Failed to load native lib (other error): ", th);
+                LogUtil.e(TAG, "Failed to load native lib (other error): ", th);
                 this.mLinkError = new UnsatisfiedLinkError("Failed loading libraries");
                 this.mLinkError.initCause(th);
                 this.mLibrariesLoaded = false;

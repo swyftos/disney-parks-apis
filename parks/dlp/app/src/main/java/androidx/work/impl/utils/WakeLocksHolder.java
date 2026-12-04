@@ -2,7 +2,7 @@ package androidx.work.impl.utils;
 
 import java.util.WeakHashMap;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final class WakeLocksHolder {
     public static final WakeLocksHolder INSTANCE = new WakeLocksHolder();
     private static final WeakHashMap wakeLocks = new WeakHashMap();

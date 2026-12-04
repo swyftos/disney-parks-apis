@@ -3,20 +3,21 @@ package com.contentsquare.android.core.features.preferences;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.util.Log;
+import ch.qos.logback.core.CoreConstants;
 import java.util.Map;
 import kotlin.Metadata;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes2.dex */
-@Metadata(m1835d1 = {"\u0000D\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0006\b\u0000\u0018\u0000 \u001b2\u00020\u0001:\u0005\u001a\u001b\u001c\u001d\u001eB\u0005¢\u0006\u0002\u0010\u0002J\u0010\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006H\u0002J\u001c\u0010\u0007\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00062\n\u0010\b\u001a\u00060\tj\u0002`\nH\u0002J\u0010\u0010\u000b\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006H\u0002J\u0018\u0010\f\u001a\u00020\u00042\u0006\u0010\r\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u0010H\u0002J\u0018\u0010\u0011\u001a\u00020\u00042\u0006\u0010\r\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u0010H\u0002J\u0016\u0010\u0012\u001a\u00020\u00042\u0006\u0010\r\u001a\u00020\u000e2\u0006\u0010\u0013\u001a\u00020\u0014J(\u0010\u0015\u001a\u00020\u00042\u0006\u0010\u0016\u001a\u00020\u00062\u0006\u0010\u0017\u001a\u00020\u00142\u0006\u0010\u0018\u001a\u00020\u00192\u0006\u0010\u000f\u001a\u00020\u0010H\u0002¨\u0006\u001f"}, m1836d2 = {"Lcom/contentsquare/android/core/features/preferences/OldPrefsMigration;", "", "()V", "logDebug", "", "message", "", "logError", "e", "Ljava/lang/Exception;", "Lkotlin/Exception;", "logInfo", "migrateCsAppPrefs", "context", "Landroid/content/Context;", "prefStoreEditor", "Landroid/content/SharedPreferences$Editor;", "migrateCsPrefs", "migrateIfNeeded", "prefStoreSharedPref", "Landroid/content/SharedPreferences;", "migrateValue", "oldPrefsName", "oldPrefs", "oldKey", "Lcom/contentsquare/android/core/features/preferences/OldPrefsMigration$OldKey;", "AppPrefsHelper", "Companion", "OldKey", "PrefType", "PrefsHelper", "core_release"}, m1837k = 1, m1838mv = {1, 8, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@Metadata(d1 = {"\u0000D\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0006\b\u0000\u0018\u0000 \u001b2\u00020\u0001:\u0005\u001a\u001b\u001c\u001d\u001eB\u0005¢\u0006\u0002\u0010\u0002J\u0010\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006H\u0002J\u001c\u0010\u0007\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00062\n\u0010\b\u001a\u00060\tj\u0002`\nH\u0002J\u0010\u0010\u000b\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006H\u0002J\u0018\u0010\f\u001a\u00020\u00042\u0006\u0010\r\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u0010H\u0002J\u0018\u0010\u0011\u001a\u00020\u00042\u0006\u0010\r\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u0010H\u0002J\u0016\u0010\u0012\u001a\u00020\u00042\u0006\u0010\r\u001a\u00020\u000e2\u0006\u0010\u0013\u001a\u00020\u0014J(\u0010\u0015\u001a\u00020\u00042\u0006\u0010\u0016\u001a\u00020\u00062\u0006\u0010\u0017\u001a\u00020\u00142\u0006\u0010\u0018\u001a\u00020\u00192\u0006\u0010\u000f\u001a\u00020\u0010H\u0002¨\u0006\u001f"}, d2 = {"Lcom/contentsquare/android/core/features/preferences/OldPrefsMigration;", "", "()V", "logDebug", "", "message", "", "logError", "e", "Ljava/lang/Exception;", "Lkotlin/Exception;", "logInfo", "migrateCsAppPrefs", CoreConstants.CONTEXT_SCOPE_VALUE, "Landroid/content/Context;", "prefStoreEditor", "Landroid/content/SharedPreferences$Editor;", "migrateCsPrefs", "migrateIfNeeded", "prefStoreSharedPref", "Landroid/content/SharedPreferences;", "migrateValue", "oldPrefsName", "oldPrefs", "oldKey", "Lcom/contentsquare/android/core/features/preferences/OldPrefsMigration$OldKey;", "AppPrefsHelper", "Companion", "OldKey", "PrefType", "PrefsHelper", "core_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
 public final class OldPrefsMigration {
 
     @NotNull
     private static final String TAG = "CSLIB|OldPrefsMigration";
 
-    @Metadata(m1835d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\bÆ\u0002\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002R\u000e\u0010\u0003\u001a\u00020\u0004X\u0086T¢\u0006\u0002\n\u0000R\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0011\u0010\t\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\bR\u0011\u0010\u000b\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\bR\u0011\u0010\r\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\b¨\u0006\u000f"}, m1836d2 = {"Lcom/contentsquare/android/core/features/preferences/OldPrefsMigration$AppPrefsHelper;", "", "()V", "CS_APP_PREFS_NAME", "", "IS_HIDE_EVENT_PENDING_KEY", "Lcom/contentsquare/android/core/features/preferences/OldPrefsMigration$OldKey;", "getIS_HIDE_EVENT_PENDING_KEY", "()Lcom/contentsquare/android/core/features/preferences/OldPrefsMigration$OldKey;", "LAST_EVENT_TIMESTAMP_KEY", "getLAST_EVENT_TIMESTAMP_KEY", "OPTOUT_DATA", "getOPTOUT_DATA", "SCHEDULED_APP_HIDE_EVENT_KEY", "getSCHEDULED_APP_HIDE_EVENT_KEY", "core_release"}, m1837k = 1, m1838mv = {1, 8, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\t\bÆ\u0002\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002R\u000e\u0010\u0003\u001a\u00020\u0004X\u0086T¢\u0006\u0002\n\u0000R\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0011\u0010\t\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\bR\u0011\u0010\u000b\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\bR\u0011\u0010\r\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\b¨\u0006\u000f"}, d2 = {"Lcom/contentsquare/android/core/features/preferences/OldPrefsMigration$AppPrefsHelper;", "", "()V", "CS_APP_PREFS_NAME", "", "IS_HIDE_EVENT_PENDING_KEY", "Lcom/contentsquare/android/core/features/preferences/OldPrefsMigration$OldKey;", "getIS_HIDE_EVENT_PENDING_KEY", "()Lcom/contentsquare/android/core/features/preferences/OldPrefsMigration$OldKey;", "LAST_EVENT_TIMESTAMP_KEY", "getLAST_EVENT_TIMESTAMP_KEY", "OPTOUT_DATA", "getOPTOUT_DATA", "SCHEDULED_APP_HIDE_EVENT_KEY", "getSCHEDULED_APP_HIDE_EVENT_KEY", "core_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
     public static final class AppPrefsHelper {
 
         @NotNull
@@ -69,7 +70,7 @@ public final class OldPrefsMigration {
         }
     }
 
-    @Metadata(m1835d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\t\u0018\u00002\u00020\u0001B%\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0005\u0012\u0006\u0010\u0007\u001a\u00020\b¢\u0006\u0002\u0010\tR\u0011\u0010\u0006\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\u000bR\u0011\u0010\u0007\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010¨\u0006\u0011"}, m1836d2 = {"Lcom/contentsquare/android/core/features/preferences/OldPrefsMigration$OldKey;", "", "prefType", "Lcom/contentsquare/android/core/features/preferences/OldPrefsMigration$PrefType;", "name", "", "md5hash", "newKey", "Lcom/contentsquare/android/core/features/preferences/PreferencesKey;", "(Lcom/contentsquare/android/core/features/preferences/OldPrefsMigration$PrefType;Ljava/lang/String;Ljava/lang/String;Lcom/contentsquare/android/core/features/preferences/PreferencesKey;)V", "getMd5hash", "()Ljava/lang/String;", "getName", "getNewKey", "()Lcom/contentsquare/android/core/features/preferences/PreferencesKey;", "getPrefType", "()Lcom/contentsquare/android/core/features/preferences/OldPrefsMigration$PrefType;", "core_release"}, m1837k = 1, m1838mv = {1, 8, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\t\u0018\u00002\u00020\u0001B%\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0005\u0012\u0006\u0010\u0007\u001a\u00020\b¢\u0006\u0002\u0010\tR\u0011\u0010\u0006\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\u000bR\u0011\u0010\u0007\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010¨\u0006\u0011"}, d2 = {"Lcom/contentsquare/android/core/features/preferences/OldPrefsMigration$OldKey;", "", "prefType", "Lcom/contentsquare/android/core/features/preferences/OldPrefsMigration$PrefType;", "name", "", "md5hash", "newKey", "Lcom/contentsquare/android/core/features/preferences/PreferencesKey;", "(Lcom/contentsquare/android/core/features/preferences/OldPrefsMigration$PrefType;Ljava/lang/String;Ljava/lang/String;Lcom/contentsquare/android/core/features/preferences/PreferencesKey;)V", "getMd5hash", "()Ljava/lang/String;", "getName", "getNewKey", "()Lcom/contentsquare/android/core/features/preferences/PreferencesKey;", "getPrefType", "()Lcom/contentsquare/android/core/features/preferences/OldPrefsMigration$PrefType;", "core_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
     public static final class OldKey {
 
         @NotNull
@@ -84,15 +85,15 @@ public final class OldPrefsMigration {
         @NotNull
         private final PrefType prefType;
 
-        public OldKey(PrefType prefType, String name, String md5hash, PreferencesKey newKey) {
+        public OldKey(PrefType prefType, String str, String str2, PreferencesKey preferencesKey) {
             Intrinsics.checkNotNullParameter(prefType, "prefType");
-            Intrinsics.checkNotNullParameter(name, "name");
-            Intrinsics.checkNotNullParameter(md5hash, "md5hash");
-            Intrinsics.checkNotNullParameter(newKey, "newKey");
+            Intrinsics.checkNotNullParameter(str, "name");
+            Intrinsics.checkNotNullParameter(str2, "md5hash");
+            Intrinsics.checkNotNullParameter(preferencesKey, "newKey");
             this.prefType = prefType;
-            this.name = name;
-            this.md5hash = md5hash;
-            this.newKey = newKey;
+            this.name = str;
+            this.md5hash = str2;
+            this.newKey = preferencesKey;
         }
 
         @NotNull
@@ -116,7 +117,7 @@ public final class OldPrefsMigration {
         }
     }
 
-    @Metadata(m1835d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\u0006\b\u0086\u0001\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002j\u0002\b\u0003j\u0002\b\u0004j\u0002\b\u0005j\u0002\b\u0006¨\u0006\u0007"}, m1836d2 = {"Lcom/contentsquare/android/core/features/preferences/OldPrefsMigration$PrefType;", "", "(Ljava/lang/String;I)V", "BOOLEAN", "INT", "LONG", "STRING", "core_release"}, m1837k = 1, m1838mv = {1, 8, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\u0006\b\u0086\u0001\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002j\u0002\b\u0003j\u0002\b\u0004j\u0002\b\u0005j\u0002\b\u0006¨\u0006\u0007"}, d2 = {"Lcom/contentsquare/android/core/features/preferences/OldPrefsMigration$PrefType;", "", "(Ljava/lang/String;I)V", "BOOLEAN", "INT", "LONG", "STRING", "core_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
     public enum PrefType {
         BOOLEAN,
         INT,
@@ -124,7 +125,7 @@ public final class OldPrefsMigration {
         STRING
     }
 
-    @Metadata(m1835d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\bÆ\u0002\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002R\u000e\u0010\u0003\u001a\u00020\u0004X\u0086T¢\u0006\u0002\n\u0000R\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0011\u0010\t\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\b¨\u0006\u000b"}, m1836d2 = {"Lcom/contentsquare/android/core/features/preferences/OldPrefsMigration$PrefsHelper;", "", "()V", "CS_CONFIG_PREFS_NAME", "", "LAST_SEGMENT", "Lcom/contentsquare/android/core/features/preferences/OldPrefsMigration$OldKey;", "getLAST_SEGMENT", "()Lcom/contentsquare/android/core/features/preferences/OldPrefsMigration$OldKey;", "TRACKABLE", "getTRACKABLE", "core_release"}, m1837k = 1, m1838mv = {1, 8, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\bÆ\u0002\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002R\u000e\u0010\u0003\u001a\u00020\u0004X\u0086T¢\u0006\u0002\n\u0000R\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0011\u0010\t\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\b¨\u0006\u000b"}, d2 = {"Lcom/contentsquare/android/core/features/preferences/OldPrefsMigration$PrefsHelper;", "", "()V", "CS_CONFIG_PREFS_NAME", "", "LAST_SEGMENT", "Lcom/contentsquare/android/core/features/preferences/OldPrefsMigration$OldKey;", "getLAST_SEGMENT", "()Lcom/contentsquare/android/core/features/preferences/OldPrefsMigration$OldKey;", "TRACKABLE", "getTRACKABLE", "core_release"}, k = 1, mv = {1, 8, 0}, xi = 48)
     public static final class PrefsHelper {
 
         @NotNull
@@ -153,7 +154,7 @@ public final class OldPrefsMigration {
         }
     }
 
-    @Metadata(m1837k = 3, m1838mv = {1, 8, 0}, m1840xi = 48)
+    @Metadata(k = 3, mv = {1, 8, 0}, xi = 48)
     public /* synthetic */ class WhenMappings {
         public static final /* synthetic */ int[] $EnumSwitchMapping$0;
 
@@ -191,36 +192,36 @@ public final class OldPrefsMigration {
     }
 
     private final void migrateCsAppPrefs(Context context, SharedPreferences.Editor prefStoreEditor) {
-        SharedPreferences oldPrefs = context.getSharedPreferences(AppPrefsHelper.CS_APP_PREFS_NAME, 0);
-        Map<String, ?> all = oldPrefs.getAll();
+        SharedPreferences sharedPreferences = context.getSharedPreferences(AppPrefsHelper.CS_APP_PREFS_NAME, 0);
+        Map<String, ?> all = sharedPreferences.getAll();
         Intrinsics.checkNotNullExpressionValue(all, "oldPrefs.all");
         if (all.isEmpty()) {
             return;
         }
         logDebug("Migrating cs_app");
         AppPrefsHelper appPrefsHelper = AppPrefsHelper.INSTANCE;
-        for (OldKey oldKey : CollectionsKt.listOf((Object[]) new OldKey[]{appPrefsHelper.getOPTOUT_DATA(), appPrefsHelper.getLAST_EVENT_TIMESTAMP_KEY(), appPrefsHelper.getIS_HIDE_EVENT_PENDING_KEY(), appPrefsHelper.getSCHEDULED_APP_HIDE_EVENT_KEY()})) {
-            Intrinsics.checkNotNullExpressionValue(oldPrefs, "oldPrefs");
-            migrateValue(AppPrefsHelper.CS_APP_PREFS_NAME, oldPrefs, oldKey, prefStoreEditor);
+        for (OldKey oldKey : CollectionsKt.listOf(new OldKey[]{appPrefsHelper.getOPTOUT_DATA(), appPrefsHelper.getLAST_EVENT_TIMESTAMP_KEY(), appPrefsHelper.getIS_HIDE_EVENT_PENDING_KEY(), appPrefsHelper.getSCHEDULED_APP_HIDE_EVENT_KEY()})) {
+            Intrinsics.checkNotNullExpressionValue(sharedPreferences, "oldPrefs");
+            migrateValue(AppPrefsHelper.CS_APP_PREFS_NAME, sharedPreferences, oldKey, prefStoreEditor);
         }
-        oldPrefs.edit().clear().apply();
+        sharedPreferences.edit().clear().apply();
         logDebug("Old prefs cs_app cleared.");
     }
 
     private final void migrateCsPrefs(Context context, SharedPreferences.Editor prefStoreEditor) {
-        SharedPreferences oldPrefs = context.getSharedPreferences("cs", 0);
-        Map<String, ?> all = oldPrefs.getAll();
+        SharedPreferences sharedPreferences = context.getSharedPreferences("cs", 0);
+        Map<String, ?> all = sharedPreferences.getAll();
         Intrinsics.checkNotNullExpressionValue(all, "oldPrefs.all");
         if (all.isEmpty()) {
             return;
         }
         logDebug("Migrating cs");
         PrefsHelper prefsHelper = PrefsHelper.INSTANCE;
-        for (OldKey oldKey : CollectionsKt.listOf((Object[]) new OldKey[]{prefsHelper.getTRACKABLE(), prefsHelper.getLAST_SEGMENT()})) {
-            Intrinsics.checkNotNullExpressionValue(oldPrefs, "oldPrefs");
-            migrateValue("cs", oldPrefs, oldKey, prefStoreEditor);
+        for (OldKey oldKey : CollectionsKt.listOf(new OldKey[]{prefsHelper.getTRACKABLE(), prefsHelper.getLAST_SEGMENT()})) {
+            Intrinsics.checkNotNullExpressionValue(sharedPreferences, "oldPrefs");
+            migrateValue("cs", sharedPreferences, oldKey, prefStoreEditor);
         }
-        oldPrefs.edit().clear().apply();
+        sharedPreferences.edit().clear().apply();
         logDebug("Old prefs cs cleared.");
     }
 
@@ -253,19 +254,19 @@ public final class OldPrefsMigration {
     }
 
     public final void migrateIfNeeded(Context context, SharedPreferences prefStoreSharedPref) {
-        Intrinsics.checkNotNullParameter(context, "context");
+        Intrinsics.checkNotNullParameter(context, CoreConstants.CONTEXT_SCOPE_VALUE);
         Intrinsics.checkNotNullParameter(prefStoreSharedPref, "prefStoreSharedPref");
         long jCurrentTimeMillis = System.currentTimeMillis();
         if (prefStoreSharedPref.getBoolean("IS_MIGRATED_FROM_PREFS_HELPER", false)) {
             return;
         }
         logDebug("Checking for old preferences migration ...");
-        SharedPreferences.Editor editor = prefStoreSharedPref.edit();
-        editor.putBoolean("IS_MIGRATED_FROM_PREFS_HELPER", true);
-        Intrinsics.checkNotNullExpressionValue(editor, "editor");
-        migrateCsPrefs(context, editor);
-        migrateCsAppPrefs(context, editor);
-        editor.apply();
+        SharedPreferences.Editor editorEdit = prefStoreSharedPref.edit();
+        editorEdit.putBoolean("IS_MIGRATED_FROM_PREFS_HELPER", true);
+        Intrinsics.checkNotNullExpressionValue(editorEdit, "editor");
+        migrateCsPrefs(context, editorEdit);
+        migrateCsAppPrefs(context, editorEdit);
+        editorEdit.apply();
         logInfo("Migration done in " + (System.currentTimeMillis() - jCurrentTimeMillis) + " ms.");
     }
 }

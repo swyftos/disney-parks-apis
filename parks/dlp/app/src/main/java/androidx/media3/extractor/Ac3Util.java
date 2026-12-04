@@ -1,6 +1,7 @@
 package androidx.media3.extractor;
 
 import androidx.annotation.Nullable;
+import androidx.core.location.LocationRequestCompat;
 import androidx.media3.common.DrmInitData;
 import androidx.media3.common.Format;
 import androidx.media3.common.MimeTypes;
@@ -8,18 +9,17 @@ import androidx.media3.common.util.ParsableBitArray;
 import androidx.media3.common.util.ParsableByteArray;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
-import androidx.media3.extractor.p007ts.TsExtractor;
-import ch.qos.logback.core.net.SyslogConstants;
-import com.contentsquare.android.api.Currencies;
+import androidx.media3.exoplayer.RendererCapabilities;
+import androidx.media3.extractor.ts.PsExtractor;
+import androidx.media3.extractor.ts.TsExtractor;
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.nio.ByteBuffer;
-import okio.Utf8;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class Ac3Util {
     public static final int AC3_MAX_RATE_BYTES_PER_SECOND = 80000;
@@ -31,8 +31,8 @@ public final class Ac3Util {
     private static final int[] SAMPLE_RATE_BY_FSCOD = {OpusUtil.SAMPLE_RATE, 44100, 32000};
     private static final int[] SAMPLE_RATE_BY_FSCOD2 = {24000, 22050, AacUtil.AAC_HE_V1_MAX_RATE_BYTES_PER_SECOND};
     private static final int[] CHANNEL_COUNT_BY_ACMOD = {2, 1, 2, 3, 3, 4, 4, 5};
-    private static final int[] BITRATE_BY_HALF_FRMSIZECOD = {32, 40, 48, 56, 64, 80, 96, SyslogConstants.LOG_ALERT, 128, 160, 192, 224, 256, Currencies.GTQ, 384, 448, 512, 576, 640};
-    private static final int[] SYNCFRAME_SIZE_WORDS_BY_HALF_FRMSIZECOD_44_1 = {69, 87, 104, 121, TsExtractor.TS_STREAM_TYPE_DTS_UHD, Currencies.KMF, 208, 243, 278, Currencies.HUF, Currencies.KGS, 487, 557, 696, 835, Currencies.BGN, 1114, 1253, 1393};
+    private static final int[] BITRATE_BY_HALF_FRMSIZECOD = {32, 40, 48, 56, 64, 80, 96, 112, 128, 160, PsExtractor.AUDIO_STREAM, 224, 256, 320, RendererCapabilities.DECODER_SUPPORT_MASK, 448, 512, 576, 640};
+    private static final int[] SYNCFRAME_SIZE_WORDS_BY_HALF_FRMSIZECOD_44_1 = {69, 87, LocationRequestCompat.QUALITY_LOW_POWER, 121, TsExtractor.TS_STREAM_TYPE_DTS_UHD, 174, 208, 243, 278, 348, 417, 487, 557, 696, 835, 975, 1114, 1253, 1393};
 
     public static final class SyncFrameInfo {
         public static final int STREAM_TYPE_TYPE0 = 0;
@@ -359,7 +359,7 @@ public final class Ac3Util {
             return (((bArr[3] & 255) | ((bArr[2] & 7) << 8)) + 1) * 2;
         }
         byte b = bArr[4];
-        return getAc3SyncframeSize((b & 192) >> 6, b & Utf8.REPLACEMENT_BYTE);
+        return getAc3SyncframeSize((b & 192) >> 6, b & 63);
     }
 
     public static int parseAc3SyncframeAudioSampleCount(ByteBuffer byteBuffer) {

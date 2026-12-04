@@ -1,11 +1,10 @@
 package org.bouncycastle.pqc.math.linearalgebra;
 
-import androidx.camera.video.AudioStats;
 import java.lang.reflect.Array;
 import java.security.SecureRandom;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class GF2Matrix extends Matrix {
     private int length;
     private int[][] matrix;
@@ -451,7 +450,7 @@ public class GF2Matrix extends Matrix {
         if (i != 0) {
             i2--;
         }
-        double d = AudioStats.AUDIO_AMPLITUDE_NONE;
+        double d = 0.0d;
         double d2 = 0.0d;
         for (int i3 = 0; i3 < this.numRows; i3++) {
             for (int i4 = 0; i4 < i2; i4++) {

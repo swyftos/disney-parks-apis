@@ -1,12 +1,11 @@
 package com.google.android.gms.common.stats;
 
 import androidx.annotation.NonNull;
-import ch.qos.logback.classic.net.SyslogAppender;
 import com.google.android.gms.common.annotation.KeepForSdk;
 import com.google.android.gms.common.internal.ReflectedParcelable;
 import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @KeepForSdk
 @Deprecated
 public abstract class StatsEvent extends AbstractSafeParcelable implements ReflectedParcelable {
@@ -23,7 +22,7 @@ public abstract class StatsEvent extends AbstractSafeParcelable implements Refle
 
     @NonNull
     public final String toString() {
-        return zzb() + SyslogAppender.DEFAULT_STACKTRACE_PATTERN + zza() + "\t-1" + zzc();
+        return zzb() + "\t" + zza() + "\t-1" + zzc();
     }
 
     public abstract int zza();

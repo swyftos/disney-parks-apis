@@ -6,11 +6,11 @@ import androidx.annotation.NonNull;
 import com.google.android.gms.internal.mlkit_vision_barcode_bundled.zzds;
 import com.google.android.gms.internal.mlkit_vision_barcode_bundled.zzer;
 import com.google.barhopper.deeplearning.BarhopperV3Options;
-import com.google.photos.vision.barhopper.BarhopperProto$BarhopperResponse;
+import com.google.photos.vision.barhopper.BarhopperProto;
 import java.io.Closeable;
 import java.nio.ByteBuffer;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class BarhopperV3 implements Closeable {
     private static final String TAG = "BarhopperV3";
     private long nativePointer;
@@ -57,7 +57,7 @@ public class BarhopperV3 implements Closeable {
     }
 
     @NonNull
-    public BarhopperProto$BarhopperResponse recognize(int i, int i2, int i3, @NonNull ByteBuffer byteBuffer, @NonNull RecognitionOptions recognitionOptions) {
+    public BarhopperProto.BarhopperResponse recognize(int i, int i2, int i3, @NonNull ByteBuffer byteBuffer, @NonNull RecognitionOptions recognitionOptions) {
         long j = this.nativePointer;
         if (j != 0) {
             return toProto(recognizeStridedBufferNative(j, i, i2, i3, byteBuffer, recognitionOptions));
@@ -65,10 +65,10 @@ public class BarhopperV3 implements Closeable {
         throw new IllegalStateException("Native pointer does not exist.");
     }
 
-    private static BarhopperProto$BarhopperResponse toProto(byte[] bArr) {
+    private static BarhopperProto.BarhopperResponse toProto(byte[] bArr) {
         bArr.getClass();
         try {
-            return BarhopperProto$BarhopperResponse.zzb(bArr, zzds.zza());
+            return BarhopperProto.BarhopperResponse.zzb(bArr, zzds.zza());
         } catch (zzer e) {
             throw new IllegalStateException("Received unexpected BarhopperResponse buffer: {0}", e);
         }
@@ -87,7 +87,7 @@ public class BarhopperV3 implements Closeable {
     }
 
     @NonNull
-    public BarhopperProto$BarhopperResponse recognize(int i, int i2, int i3, @NonNull byte[] bArr, @NonNull RecognitionOptions recognitionOptions) {
+    public BarhopperProto.BarhopperResponse recognize(int i, int i2, int i3, @NonNull byte[] bArr, @NonNull RecognitionOptions recognitionOptions) {
         long j = this.nativePointer;
         if (j == 0) {
             throw new IllegalStateException("Native pointer does not exist.");
@@ -96,7 +96,7 @@ public class BarhopperV3 implements Closeable {
     }
 
     @NonNull
-    public BarhopperProto$BarhopperResponse recognize(int i, int i2, @NonNull ByteBuffer byteBuffer, @NonNull RecognitionOptions recognitionOptions) {
+    public BarhopperProto.BarhopperResponse recognize(int i, int i2, @NonNull ByteBuffer byteBuffer, @NonNull RecognitionOptions recognitionOptions) {
         long j = this.nativePointer;
         if (j == 0) {
             throw new IllegalStateException("Native pointer does not exist.");
@@ -105,7 +105,7 @@ public class BarhopperV3 implements Closeable {
     }
 
     @NonNull
-    public BarhopperProto$BarhopperResponse recognize(int i, int i2, @NonNull byte[] bArr, @NonNull RecognitionOptions recognitionOptions) {
+    public BarhopperProto.BarhopperResponse recognize(int i, int i2, @NonNull byte[] bArr, @NonNull RecognitionOptions recognitionOptions) {
         long j = this.nativePointer;
         if (j == 0) {
             throw new IllegalStateException("Native pointer does not exist.");
@@ -114,7 +114,7 @@ public class BarhopperV3 implements Closeable {
     }
 
     @NonNull
-    public BarhopperProto$BarhopperResponse recognize(@NonNull Bitmap bitmap, @NonNull RecognitionOptions recognitionOptions) {
+    public BarhopperProto.BarhopperResponse recognize(@NonNull Bitmap bitmap, @NonNull RecognitionOptions recognitionOptions) {
         if (this.nativePointer == 0) {
             throw new IllegalStateException("Native pointer does not exist.");
         }

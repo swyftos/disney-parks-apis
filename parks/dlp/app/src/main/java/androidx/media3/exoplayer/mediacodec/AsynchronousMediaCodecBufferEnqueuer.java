@@ -14,7 +14,7 @@ import java.util.ArrayDeque;
 import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class AsynchronousMediaCodecBufferEnqueuer implements MediaCodecBufferEnqueuer {
     private static final ArrayDeque MESSAGE_PARAMS_INSTANCE_POOL = new ArrayDeque();
     private static final Object QUEUE_SECURE_LOCK = new Object();
@@ -128,7 +128,7 @@ class AsynchronousMediaCodecBufferEnqueuer implements MediaCodecBufferEnqueuer {
             } else if (i == 4) {
                 doSetParameters((Bundle) message.obj);
             } else {
-                PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.pendingRuntimeException, null, new IllegalStateException(String.valueOf(message.what)));
+                PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m(this.pendingRuntimeException, null, new IllegalStateException(String.valueOf(message.what)));
             }
         } else {
             messageParams = (MessageParams) message.obj;
@@ -143,7 +143,7 @@ class AsynchronousMediaCodecBufferEnqueuer implements MediaCodecBufferEnqueuer {
         try {
             this.codec.queueInputBuffer(i, i2, i3, j, i4);
         } catch (RuntimeException e) {
-            PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.pendingRuntimeException, null, e);
+            PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m(this.pendingRuntimeException, null, e);
         }
     }
 
@@ -153,7 +153,7 @@ class AsynchronousMediaCodecBufferEnqueuer implements MediaCodecBufferEnqueuer {
                 this.codec.queueSecureInputBuffer(i, i2, cryptoInfo, j, i3);
             }
         } catch (RuntimeException e) {
-            PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.pendingRuntimeException, null, e);
+            PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m(this.pendingRuntimeException, null, e);
         }
     }
 
@@ -161,7 +161,7 @@ class AsynchronousMediaCodecBufferEnqueuer implements MediaCodecBufferEnqueuer {
         try {
             this.codec.setParameters(bundle);
         } catch (RuntimeException e) {
-            PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(this.pendingRuntimeException, null, e);
+            PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m(this.pendingRuntimeException, null, e);
         }
     }
 
@@ -211,7 +211,7 @@ class AsynchronousMediaCodecBufferEnqueuer implements MediaCodecBufferEnqueuer {
         cryptoInfo2.numBytesOfClearData = copy(cryptoInfo.numBytesOfClearData, cryptoInfo2.numBytesOfClearData);
         cryptoInfo2.numBytesOfEncryptedData = copy(cryptoInfo.numBytesOfEncryptedData, cryptoInfo2.numBytesOfEncryptedData);
         cryptoInfo2.key = (byte[]) Assertions.checkNotNull(copy(cryptoInfo.key, cryptoInfo2.key));
-        cryptoInfo2.iv = (byte[]) Assertions.checkNotNull(copy(cryptoInfo.f110iv, cryptoInfo2.iv));
+        cryptoInfo2.iv = (byte[]) Assertions.checkNotNull(copy(cryptoInfo.iv, cryptoInfo2.iv));
         cryptoInfo2.mode = cryptoInfo.mode;
         if (Util.SDK_INT >= 24) {
             cryptoInfo2.setPattern(new MediaCodec.CryptoInfo.Pattern(cryptoInfo.encryptedBlocks, cryptoInfo.clearBlocks));

@@ -9,9 +9,8 @@ import androidx.constraintlayout.core.widgets.ConstraintWidget;
 import androidx.constraintlayout.widget.ConstraintHelper;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.constraintlayout.widget.R;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class Layer extends ConstraintHelper {
     private boolean mApplyElevationOnAttach;
     private boolean mApplyVisibilityOnAttach;
@@ -47,8 +46,8 @@ public class Layer extends ConstraintHelper {
         this.mComputedMinY = Float.NaN;
         this.mNeedBounds = true;
         this.mViews = null;
-        this.mShiftX = BitmapDescriptorFactory.HUE_RED;
-        this.mShiftY = BitmapDescriptorFactory.HUE_RED;
+        this.mShiftX = 0.0f;
+        this.mShiftY = 0.0f;
     }
 
     public Layer(Context context, AttributeSet attributeSet) {
@@ -66,8 +65,8 @@ public class Layer extends ConstraintHelper {
         this.mComputedMinY = Float.NaN;
         this.mNeedBounds = true;
         this.mViews = null;
-        this.mShiftX = BitmapDescriptorFactory.HUE_RED;
-        this.mShiftY = BitmapDescriptorFactory.HUE_RED;
+        this.mShiftX = 0.0f;
+        this.mShiftY = 0.0f;
     }
 
     public Layer(Context context, AttributeSet attributeSet, int i) {
@@ -85,8 +84,8 @@ public class Layer extends ConstraintHelper {
         this.mComputedMinY = Float.NaN;
         this.mNeedBounds = true;
         this.mViews = null;
-        this.mShiftX = BitmapDescriptorFactory.HUE_RED;
-        this.mShiftY = BitmapDescriptorFactory.HUE_RED;
+        this.mShiftX = 0.0f;
+        this.mShiftY = 0.0f;
     }
 
     @Override // androidx.constraintlayout.widget.ConstraintHelper
@@ -121,7 +120,7 @@ public class Layer extends ConstraintHelper {
                     if (this.mApplyVisibilityOnAttach) {
                         viewById.setVisibility(visibility);
                     }
-                    if (this.mApplyElevationOnAttach && elevation > BitmapDescriptorFactory.HUE_RED) {
+                    if (this.mApplyElevationOnAttach && elevation > 0.0f) {
                         viewById.setTranslationZ(viewById.getTranslationZ() + elevation);
                     }
                 }
@@ -133,7 +132,7 @@ public class Layer extends ConstraintHelper {
     public void updatePreDraw(ConstraintLayout constraintLayout) {
         this.mContainer = constraintLayout;
         float rotation = getRotation();
-        if (rotation == BitmapDescriptorFactory.HUE_RED) {
+        if (rotation == 0.0f) {
             if (Float.isNaN(this.mGroupRotateAngle)) {
                 return;
             }

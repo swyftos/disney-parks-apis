@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class MaterialVisibility extends Visibility {
     private final List additionalAnimatorProviders = new ArrayList();
     private final VisibilityAnimatorProvider primaryAnimatorProvider;
@@ -28,7 +28,6 @@ abstract class MaterialVisibility extends Visibility {
         return 0;
     }
 
-    @Override // androidx.transition.Transition
     public boolean isSeekingSupported() {
         return true;
     }
@@ -62,12 +61,10 @@ abstract class MaterialVisibility extends Visibility {
         this.additionalAnimatorProviders.clear();
     }
 
-    @Override // androidx.transition.Visibility
     public Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
         return createAnimator(viewGroup, view, true);
     }
 
-    @Override // androidx.transition.Visibility
     public Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
         return createAnimator(viewGroup, view, false);
     }

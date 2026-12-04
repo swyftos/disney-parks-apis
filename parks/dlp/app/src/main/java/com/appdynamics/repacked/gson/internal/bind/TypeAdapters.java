@@ -1,5 +1,6 @@
 package com.appdynamics.repacked.gson.internal.bind;
 
+import com.amazonaws.services.s3.internal.Constants;
 import com.appdynamics.repacked.gson.Gson;
 import com.appdynamics.repacked.gson.JsonArray;
 import com.appdynamics.repacked.gson.JsonElement;
@@ -42,9 +43,8 @@ import java.util.UUID;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicIntegerArray;
-import org.slf4j.Marker;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class TypeAdapters {
     public static final TypeAdapter<AtomicBoolean> ATOMIC_BOOLEAN;
     public static final TypeAdapterFactory ATOMIC_BOOLEAN_FACTORY;
@@ -119,7 +119,7 @@ public final class TypeAdapters {
                 JsonToken jsonTokenPeek = jsonReader.peek();
                 int i = 0;
                 while (jsonTokenPeek != JsonToken.END_ARRAY) {
-                    int i2 = C224435.$SwitchMap$com$google$gson$stream$JsonToken[jsonTokenPeek.ordinal()];
+                    int i2 = AnonymousClass35.$SwitchMap$com$google$gson$stream$JsonToken[jsonTokenPeek.ordinal()];
                     boolean zNextBoolean = true;
                     if (i2 == 1 || i2 == 2) {
                         int iNextInt = jsonReader.nextInt();
@@ -187,7 +187,7 @@ public final class TypeAdapters {
 
             @Override // com.appdynamics.repacked.gson.TypeAdapter
             public void write(JsonWriter jsonWriter, Boolean bool) throws IOException {
-                jsonWriter.value(bool == null ? "null" : bool.toString());
+                jsonWriter.value(bool == null ? Constants.NULL_VERSION_ID : bool.toString());
             }
         };
         BOOLEAN_FACTORY = newFactory(Boolean.TYPE, Boolean.class, typeAdapter);
@@ -540,7 +540,7 @@ public final class TypeAdapters {
                     return null;
                 }
                 String strNextString = jsonReader.nextString();
-                if ("null".equals(strNextString)) {
+                if (Constants.NULL_VERSION_ID.equals(strNextString)) {
                     return null;
                 }
                 return new URL(strNextString);
@@ -562,7 +562,7 @@ public final class TypeAdapters {
                 }
                 try {
                     String strNextString = jsonReader.nextString();
-                    if ("null".equals(strNextString)) {
+                    if (Constants.NULL_VERSION_ID.equals(strNextString)) {
                         return null;
                     }
                     return new URI(strNextString);
@@ -723,7 +723,7 @@ public final class TypeAdapters {
         LOCALE_FACTORY = newFactory(Locale.class, typeAdapter14);
         TypeAdapter<JsonElement> typeAdapter15 = new TypeAdapter() { // from class: com.appdynamics.repacked.gson.internal.bind.TypeAdapters.28
             private JsonElement tryBeginNesting(JsonReader jsonReader, JsonToken jsonToken) throws IOException {
-                int i = C224435.$SwitchMap$com$google$gson$stream$JsonToken[jsonToken.ordinal()];
+                int i = AnonymousClass35.$SwitchMap$com$google$gson$stream$JsonToken[jsonToken.ordinal()];
                 if (i == 4) {
                     jsonReader.beginArray();
                     return new JsonArray();
@@ -736,7 +736,7 @@ public final class TypeAdapters {
             }
 
             private JsonElement readTerminal(JsonReader jsonReader, JsonToken jsonToken) throws IOException {
-                int i = C224435.$SwitchMap$com$google$gson$stream$JsonToken[jsonToken.ordinal()];
+                int i = AnonymousClass35.$SwitchMap$com$google$gson$stream$JsonToken[jsonToken.ordinal()];
                 if (i == 1) {
                     return new JsonPrimitive(new LazilyParsedNumber(jsonReader.nextString()));
                 }
@@ -853,8 +853,8 @@ public final class TypeAdapters {
         };
     }
 
-    /* JADX INFO: renamed from: com.appdynamics.repacked.gson.internal.bind.TypeAdapters$35 */
-    static /* synthetic */ class C224435 {
+    /* JADX INFO: renamed from: com.appdynamics.repacked.gson.internal.bind.TypeAdapters$35, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass35 {
         static final /* synthetic */ int[] $SwitchMap$com$google$gson$stream$JsonToken;
 
         static {
@@ -985,7 +985,7 @@ public final class TypeAdapters {
             }
 
             public String toString() {
-                return "Factory[type=" + cls2.getName() + Marker.ANY_NON_NULL_MARKER + cls.getName() + ",adapter=" + typeAdapter + "]";
+                return "Factory[type=" + cls2.getName() + "+" + cls.getName() + ",adapter=" + typeAdapter + "]";
             }
         };
     }
@@ -1002,7 +1002,7 @@ public final class TypeAdapters {
             }
 
             public String toString() {
-                return "Factory[type=" + cls.getName() + Marker.ANY_NON_NULL_MARKER + cls2.getName() + ",adapter=" + typeAdapter + "]";
+                return "Factory[type=" + cls.getName() + "+" + cls2.getName() + ",adapter=" + typeAdapter + "]";
             }
         };
     }

@@ -1,16 +1,15 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.core.json;
 
-import androidx.media3.exoplayer.analytics.AnalyticsListener;
-import androidx.media3.extractor.p007ts.PsExtractor;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.Base64Variant;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonLocation;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonParseException;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonParser;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonToken;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.ObjectCodec;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.base.GeneratorBase;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.base.ParserBase;
-import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.p103io.CharTypes;
-import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.p103io.IOContext;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.io.CharTypes;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.io.IOContext;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.sym.ByteQuadsCanonicalizer;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.util.ByteArrayBuilder;
 import java.io.DataInput;
@@ -19,11 +18,10 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.io.Writer;
 import java.util.Arrays;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
-import org.apache.commons.lang3.CharUtils;
-import org.bouncycastle.asn1.eac.EACTags;
+import kotlin.KotlinVersion;
+import org.picocontainer.Characteristics;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class UTF8DataInputJsonParser extends ParserBase {
     protected DataInput _inputData;
     protected int _nextByte;
@@ -189,11 +187,11 @@ public class UTF8DataInputJsonParser extends ParserBase {
         if (jsonToken == null) {
             return null;
         }
-        int iM1809id = jsonToken.m1809id();
-        if (iM1809id == 5) {
+        int iId = jsonToken.id();
+        if (iId == 5) {
             return this._parsingContext.getCurrentName();
         }
-        if (iM1809id == 6 || iM1809id == 7 || iM1809id == 8) {
+        if (iId == 6 || iId == 7 || iId == 8) {
             return this._textBuffer.contentsAsString();
         }
         return jsonToken.asString();
@@ -205,8 +203,8 @@ public class UTF8DataInputJsonParser extends ParserBase {
         if (jsonToken == null) {
             return null;
         }
-        int iM1809id = jsonToken.m1809id();
-        if (iM1809id == 5) {
+        int iId = jsonToken.id();
+        if (iId == 5) {
             if (!this._nameCopied) {
                 String currentName = this._parsingContext.getCurrentName();
                 int length = currentName.length();
@@ -221,8 +219,8 @@ public class UTF8DataInputJsonParser extends ParserBase {
             }
             return this._nameCopyBuffer;
         }
-        if (iM1809id != 6) {
-            if (iM1809id != 7 && iM1809id != 8) {
+        if (iId != 6) {
+            if (iId != 7 && iId != 8) {
                 return this._currToken.asCharArray();
             }
         } else if (this._tokenIncomplete) {
@@ -265,9 +263,9 @@ public class UTF8DataInputJsonParser extends ParserBase {
     public int getTextOffset() throws IOException {
         JsonToken jsonToken = this._currToken;
         if (jsonToken != null) {
-            int iM1809id = jsonToken.m1809id();
-            if (iM1809id != 6) {
-                if (iM1809id != 7) {
+            int iId = jsonToken.id();
+            if (iId != 6) {
+                if (iId != 7) {
                 }
             } else if (this._tokenIncomplete) {
                 this._tokenIncomplete = false;
@@ -461,13 +459,13 @@ public class UTF8DataInputJsonParser extends ParserBase {
         } else if (i_skipColon == 91) {
             jsonToken_parseNegNumber = JsonToken.START_ARRAY;
         } else if (i_skipColon == 102) {
-            _matchToken("false", 1);
+            _matchToken(Characteristics.FALSE, 1);
             jsonToken_parseNegNumber = JsonToken.VALUE_FALSE;
         } else if (i_skipColon == 110) {
             _matchToken("null", 1);
             jsonToken_parseNegNumber = JsonToken.VALUE_NULL;
         } else if (i_skipColon == 116) {
-            _matchToken("true", 1);
+            _matchToken(Characteristics.TRUE, 1);
             jsonToken_parseNegNumber = JsonToken.VALUE_TRUE;
         } else if (i_skipColon != 123) {
             switch (i_skipColon) {
@@ -476,8 +474,8 @@ public class UTF8DataInputJsonParser extends ParserBase {
                 case 50:
                 case 51:
                 case 52:
-                case EACTags.SEX /* 53 */:
-                case EACTags.CURRENCY_EXPONENT /* 54 */:
+                case 53:
+                case 54:
                 case 55:
                 case 56:
                 case 57:
@@ -513,7 +511,7 @@ public class UTF8DataInputJsonParser extends ParserBase {
             return jsonToken2;
         }
         if (i == 102) {
-            _matchToken("false", 1);
+            _matchToken(Characteristics.FALSE, 1);
             JsonToken jsonToken3 = JsonToken.VALUE_FALSE;
             this._currToken = jsonToken3;
             return jsonToken3;
@@ -525,7 +523,7 @@ public class UTF8DataInputJsonParser extends ParserBase {
             return jsonToken4;
         }
         if (i == 116) {
-            _matchToken("true", 1);
+            _matchToken(Characteristics.TRUE, 1);
             JsonToken jsonToken5 = JsonToken.VALUE_TRUE;
             this._currToken = jsonToken5;
             return jsonToken5;
@@ -542,8 +540,8 @@ public class UTF8DataInputJsonParser extends ParserBase {
             case 50:
             case 51:
             case 52:
-            case EACTags.SEX /* 53 */:
-            case EACTags.CURRENCY_EXPONENT /* 54 */:
+            case 53:
+            case 54:
             case 55:
             case 56:
             case 57:
@@ -626,13 +624,13 @@ public class UTF8DataInputJsonParser extends ParserBase {
         } else if (i_skipColon == 91) {
             jsonToken_parseNegNumber = JsonToken.START_ARRAY;
         } else if (i_skipColon == 102) {
-            _matchToken("false", 1);
+            _matchToken(Characteristics.FALSE, 1);
             jsonToken_parseNegNumber = JsonToken.VALUE_FALSE;
         } else if (i_skipColon == 110) {
             _matchToken("null", 1);
             jsonToken_parseNegNumber = JsonToken.VALUE_NULL;
         } else if (i_skipColon == 116) {
-            _matchToken("true", 1);
+            _matchToken(Characteristics.TRUE, 1);
             jsonToken_parseNegNumber = JsonToken.VALUE_TRUE;
         } else if (i_skipColon != 123) {
             switch (i_skipColon) {
@@ -641,8 +639,8 @@ public class UTF8DataInputJsonParser extends ParserBase {
                 case 50:
                 case 51:
                 case 52:
-                case EACTags.SEX /* 53 */:
-                case EACTags.CURRENCY_EXPONENT /* 54 */:
+                case 53:
+                case 54:
                 case 55:
                 case 56:
                 case 57:
@@ -1390,13 +1388,13 @@ public class UTF8DataInputJsonParser extends ParserBase {
         int i15 = 0;
         while (i14 < i12) {
             int i16 = iArr[i14 >> 2] >> ((3 - (i14 & 3)) << 3);
-            int i17 = i16 & 255;
+            int i17 = i16 & KotlinVersion.MAX_COMPONENT_VALUE;
             int i18 = i14 + 1;
             if (i17 > 127) {
                 if ((i16 & 224) == 192) {
                     i4 = i16 & 31;
                 } else {
-                    if ((i16 & PsExtractor.VIDEO_STREAM_MASK) == 224) {
+                    if ((i16 & 240) == 224) {
                         i4 = i16 & 15;
                         i5 = 2;
                     } else if ((i16 & 248) == 240) {
@@ -1426,7 +1424,7 @@ public class UTF8DataInputJsonParser extends ParserBase {
                             i11 = iArr[i18 >> 2] >> ((3 - (i18 & 3)) << 3);
                             i18 = i14 + 4;
                             if ((i11 & 192) != 128) {
-                                _reportInvalidOther(i11 & 255);
+                                _reportInvalidOther(i11 & KotlinVersion.MAX_COMPONENT_VALUE);
                             }
                             i7 = (i10 << 6) | (i11 & 63);
                             i17 = i7;
@@ -1444,8 +1442,8 @@ public class UTF8DataInputJsonParser extends ParserBase {
                         if (i15 >= cArrEmptyAndGetCurrentSegment.length) {
                             cArrEmptyAndGetCurrentSegment = this._textBuffer.expandCurrentSegment();
                         }
-                        cArrEmptyAndGetCurrentSegment[i15] = (char) ((i19 >> 10) + 55296);
-                        i17 = (i19 & AnalyticsListener.EVENT_DRM_KEYS_LOADED) | 56320;
+                        cArrEmptyAndGetCurrentSegment[i15] = (char) ((i19 >> 10) + GeneratorBase.SURR1_FIRST);
+                        i17 = (i19 & 1023) | GeneratorBase.SURR2_FIRST;
                         i15++;
                     }
                 }
@@ -1470,7 +1468,7 @@ public class UTF8DataInputJsonParser extends ParserBase {
                         i11 = iArr[i18 >> 2] >> ((3 - (i18 & 3)) << 3);
                         i18 = i14 + 4;
                         if ((i11 & 192) != 128) {
-                            _reportInvalidOther(i11 & 255);
+                            _reportInvalidOther(i11 & KotlinVersion.MAX_COMPONENT_VALUE);
                         }
                         i7 = (i10 << 6) | (i11 & 63);
                         i17 = i7;
@@ -1488,8 +1486,8 @@ public class UTF8DataInputJsonParser extends ParserBase {
                     if (i15 >= cArrEmptyAndGetCurrentSegment.length) {
                         cArrEmptyAndGetCurrentSegment = this._textBuffer.expandCurrentSegment();
                     }
-                    cArrEmptyAndGetCurrentSegment[i15] = (char) ((i110 >> 10) + 55296);
-                    i17 = (i110 & AnalyticsListener.EVENT_DRM_KEYS_LOADED) | 56320;
+                    cArrEmptyAndGetCurrentSegment[i15] = (char) ((i110 >> 10) + GeneratorBase.SURR1_FIRST);
+                    i17 = (i110 & 1023) | GeneratorBase.SURR2_FIRST;
                     i15++;
                 }
             }
@@ -1583,7 +1581,7 @@ public class UTF8DataInputJsonParser extends ParserBase {
                 } else if (i3 == 4) {
                     int i_decodeUtf8_4 = _decodeUtf8_4(i2);
                     int i5 = i + 1;
-                    cArr[i] = (char) ((i_decodeUtf8_4 >> 10) | 55296);
+                    cArr[i] = (char) ((i_decodeUtf8_4 >> 10) | GeneratorBase.SURR1_FIRST);
                     if (i5 >= cArr.length) {
                         cArr = this._textBuffer.finishCurrentSegment();
                         length = cArr.length;
@@ -1591,7 +1589,7 @@ public class UTF8DataInputJsonParser extends ParserBase {
                     } else {
                         i = i5;
                     }
-                    i2 = (i_decodeUtf8_4 & AnalyticsListener.EVENT_DRM_KEYS_LOADED) | 56320;
+                    i2 = (i_decodeUtf8_4 & 1023) | GeneratorBase.SURR2_FIRST;
                 } else if (i2 < 32) {
                     _throwUnquotedSpace(i2, "string value");
                 } else {
@@ -1728,14 +1726,14 @@ public class UTF8DataInputJsonParser extends ParserBase {
                         } else if (i3 == 4) {
                             int i_decodeUtf8_4 = _decodeUtf8_4(unsignedByte);
                             int i4 = i2 + 1;
-                            cArrEmptyAndGetCurrentSegment[i2] = (char) ((i_decodeUtf8_4 >> 10) | 55296);
+                            cArrEmptyAndGetCurrentSegment[i2] = (char) ((i_decodeUtf8_4 >> 10) | GeneratorBase.SURR1_FIRST);
                             if (i4 >= cArrEmptyAndGetCurrentSegment.length) {
                                 cArrEmptyAndGetCurrentSegment = this._textBuffer.finishCurrentSegment();
                                 i2 = 0;
                             } else {
                                 i2 = i4;
                             }
-                            unsignedByte = 56320 | (i_decodeUtf8_4 & AnalyticsListener.EVENT_DRM_KEYS_LOADED);
+                            unsignedByte = 56320 | (i_decodeUtf8_4 & 1023);
                         } else {
                             if (unsignedByte < 32) {
                                 _throwUnquotedSpace(unsignedByte, "string value");
@@ -2000,7 +1998,7 @@ public class UTF8DataInputJsonParser extends ParserBase {
             return '\n';
         }
         if (unsignedByte == 114) {
-            return CharUtils.f3982CR;
+            return '\r';
         }
         if (unsignedByte == 116) {
             return '\t';
@@ -2034,23 +2032,23 @@ public class UTF8DataInputJsonParser extends ParserBase {
         int unsignedByte2;
         int i3;
         int unsignedByte3;
-        int i4 = i & 255;
+        int i4 = i & KotlinVersion.MAX_COMPONENT_VALUE;
         if (i4 <= 127) {
             return i4;
         }
         if ((i & 224) != 192) {
-            if ((i & PsExtractor.VIDEO_STREAM_MASK) == 224) {
+            if ((i & 240) == 224) {
                 i4 = i & 15;
                 c = 2;
             } else if ((i & 248) == 240) {
                 i4 = i & 7;
                 c = 3;
             } else {
-                _reportInvalidInitial(i & 255);
+                _reportInvalidInitial(i & KotlinVersion.MAX_COMPONENT_VALUE);
             }
             unsignedByte = this._inputData.readUnsignedByte();
             if ((unsignedByte & 192) != 128) {
-                _reportInvalidOther(unsignedByte & 255);
+                _reportInvalidOther(unsignedByte & KotlinVersion.MAX_COMPONENT_VALUE);
             }
             i2 = (i4 << 6) | (unsignedByte & 63);
             if (c > 1) {
@@ -2058,7 +2056,7 @@ public class UTF8DataInputJsonParser extends ParserBase {
             }
             unsignedByte2 = this._inputData.readUnsignedByte();
             if ((unsignedByte2 & 192) != 128) {
-                _reportInvalidOther(unsignedByte2 & 255);
+                _reportInvalidOther(unsignedByte2 & KotlinVersion.MAX_COMPONENT_VALUE);
             }
             i3 = (i2 << 6) | (unsignedByte2 & 63);
             if (c > 2) {
@@ -2066,7 +2064,7 @@ public class UTF8DataInputJsonParser extends ParserBase {
             }
             unsignedByte3 = this._inputData.readUnsignedByte();
             if ((unsignedByte3 & 192) != 128) {
-                _reportInvalidOther(unsignedByte3 & 255);
+                _reportInvalidOther(unsignedByte3 & KotlinVersion.MAX_COMPONENT_VALUE);
             }
             return (i3 << 6) | (unsignedByte3 & 63);
         }
@@ -2074,7 +2072,7 @@ public class UTF8DataInputJsonParser extends ParserBase {
         c = 1;
         unsignedByte = this._inputData.readUnsignedByte();
         if ((unsignedByte & 192) != 128) {
-            _reportInvalidOther(unsignedByte & 255);
+            _reportInvalidOther(unsignedByte & KotlinVersion.MAX_COMPONENT_VALUE);
         }
         i2 = (i4 << 6) | (unsignedByte & 63);
         if (c > 1) {
@@ -2082,7 +2080,7 @@ public class UTF8DataInputJsonParser extends ParserBase {
         }
         unsignedByte2 = this._inputData.readUnsignedByte();
         if ((unsignedByte2 & 192) != 128) {
-            _reportInvalidOther(unsignedByte2 & 255);
+            _reportInvalidOther(unsignedByte2 & KotlinVersion.MAX_COMPONENT_VALUE);
         }
         i3 = (i2 << 6) | (unsignedByte2 & 63);
         if (c > 2) {
@@ -2090,7 +2088,7 @@ public class UTF8DataInputJsonParser extends ParserBase {
         }
         unsignedByte3 = this._inputData.readUnsignedByte();
         if ((unsignedByte3 & 192) != 128) {
-            _reportInvalidOther(unsignedByte3 & 255);
+            _reportInvalidOther(unsignedByte3 & KotlinVersion.MAX_COMPONENT_VALUE);
         }
         return (i3 << 6) | (unsignedByte3 & 63);
     }
@@ -2098,7 +2096,7 @@ public class UTF8DataInputJsonParser extends ParserBase {
     private final int _decodeUtf8_2(int i) throws IOException {
         int unsignedByte = this._inputData.readUnsignedByte();
         if ((unsignedByte & 192) != 128) {
-            _reportInvalidOther(unsignedByte & 255);
+            _reportInvalidOther(unsignedByte & KotlinVersion.MAX_COMPONENT_VALUE);
         }
         return ((i & 31) << 6) | (unsignedByte & 63);
     }
@@ -2107,12 +2105,12 @@ public class UTF8DataInputJsonParser extends ParserBase {
         int i2 = i & 15;
         int unsignedByte = this._inputData.readUnsignedByte();
         if ((unsignedByte & 192) != 128) {
-            _reportInvalidOther(unsignedByte & 255);
+            _reportInvalidOther(unsignedByte & KotlinVersion.MAX_COMPONENT_VALUE);
         }
         int i3 = (i2 << 6) | (unsignedByte & 63);
         int unsignedByte2 = this._inputData.readUnsignedByte();
         if ((unsignedByte2 & 192) != 128) {
-            _reportInvalidOther(unsignedByte2 & 255);
+            _reportInvalidOther(unsignedByte2 & KotlinVersion.MAX_COMPONENT_VALUE);
         }
         return (i3 << 6) | (unsignedByte2 & 63);
     }
@@ -2120,17 +2118,17 @@ public class UTF8DataInputJsonParser extends ParserBase {
     private final int _decodeUtf8_4(int i) throws IOException {
         int unsignedByte = this._inputData.readUnsignedByte();
         if ((unsignedByte & 192) != 128) {
-            _reportInvalidOther(unsignedByte & 255);
+            _reportInvalidOther(unsignedByte & KotlinVersion.MAX_COMPONENT_VALUE);
         }
         int i2 = ((i & 7) << 6) | (unsignedByte & 63);
         int unsignedByte2 = this._inputData.readUnsignedByte();
         if ((unsignedByte2 & 192) != 128) {
-            _reportInvalidOther(unsignedByte2 & 255);
+            _reportInvalidOther(unsignedByte2 & KotlinVersion.MAX_COMPONENT_VALUE);
         }
         int i3 = (i2 << 6) | (unsignedByte2 & 63);
         int unsignedByte3 = this._inputData.readUnsignedByte();
         if ((unsignedByte3 & 192) != 128) {
-            _reportInvalidOther(unsignedByte3 & 255);
+            _reportInvalidOther(unsignedByte3 & KotlinVersion.MAX_COMPONENT_VALUE);
         }
         return ((i3 << 6) | (unsignedByte3 & 63)) - 65536;
     }
@@ -2138,33 +2136,33 @@ public class UTF8DataInputJsonParser extends ParserBase {
     private final void _skipUtf8_2() throws IOException {
         int unsignedByte = this._inputData.readUnsignedByte();
         if ((unsignedByte & 192) != 128) {
-            _reportInvalidOther(unsignedByte & 255);
+            _reportInvalidOther(unsignedByte & KotlinVersion.MAX_COMPONENT_VALUE);
         }
     }
 
     private final void _skipUtf8_3() throws IOException {
         int unsignedByte = this._inputData.readUnsignedByte();
         if ((unsignedByte & 192) != 128) {
-            _reportInvalidOther(unsignedByte & 255);
+            _reportInvalidOther(unsignedByte & KotlinVersion.MAX_COMPONENT_VALUE);
         }
         int unsignedByte2 = this._inputData.readUnsignedByte();
         if ((unsignedByte2 & 192) != 128) {
-            _reportInvalidOther(unsignedByte2 & 255);
+            _reportInvalidOther(unsignedByte2 & KotlinVersion.MAX_COMPONENT_VALUE);
         }
     }
 
     private final void _skipUtf8_4() throws IOException {
         int unsignedByte = this._inputData.readUnsignedByte();
         if ((unsignedByte & 192) != 128) {
-            _reportInvalidOther(unsignedByte & 255);
+            _reportInvalidOther(unsignedByte & KotlinVersion.MAX_COMPONENT_VALUE);
         }
         int unsignedByte2 = this._inputData.readUnsignedByte();
         if ((unsignedByte2 & 192) != 128) {
-            _reportInvalidOther(unsignedByte2 & 255);
+            _reportInvalidOther(unsignedByte2 & KotlinVersion.MAX_COMPONENT_VALUE);
         }
         int unsignedByte3 = this._inputData.readUnsignedByte();
         if ((unsignedByte3 & 192) != 128) {
-            _reportInvalidOther(unsignedByte3 & 255);
+            _reportInvalidOther(unsignedByte3 & KotlinVersion.MAX_COMPONENT_VALUE);
         }
     }
 
@@ -2293,7 +2291,7 @@ public class UTF8DataInputJsonParser extends ParserBase {
         }
         if (i == 125) {
             if (!this._parsingContext.inObject()) {
-                _reportMismatchedEndMarker(i, AbstractJsonLexerKt.END_LIST);
+                _reportMismatchedEndMarker(i, ']');
             }
             this._parsingContext = this._parsingContext.clearAndGetParent();
             this._currToken = JsonToken.END_OBJECT;

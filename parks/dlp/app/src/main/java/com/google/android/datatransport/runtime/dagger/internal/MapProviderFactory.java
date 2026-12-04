@@ -4,7 +4,7 @@ import com.google.android.datatransport.runtime.dagger.Lazy;
 import java.util.Map;
 import javax.inject.Provider;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class MapProviderFactory<K, V> extends AbstractMapFactory implements Lazy<Map<K, Provider<V>>> {
     public static <K, V> Builder<K, V> builder(int i) {
         return new Builder<>(i);
@@ -14,7 +14,7 @@ public final class MapProviderFactory<K, V> extends AbstractMapFactory implement
         super(map);
     }
 
-    @Override // javax.inject.Provider
+    @Override // com.google.android.datatransport.runtime.dagger.Lazy
     public Map<K, Provider<V>> get() {
         return contributingMap();
     }

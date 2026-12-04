@@ -16,9 +16,10 @@ import java.util.Queue;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.TimeUnit;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class WithinAppServiceConnection implements ServiceConnection {
     private WithinAppServiceBinder binder;
     private boolean connectionInProgress;
@@ -28,7 +29,7 @@ public class WithinAppServiceConnection implements ServiceConnection {
     private final ScheduledExecutorService scheduledExecutorService;
 
     public WithinAppServiceConnection(Context context, String str) {
-        this(context, str, new ScheduledThreadPoolExecutor(0, new NamedThreadFactory("Firebase-FirebaseInstanceIdServiceConnection")));
+        this(context, str, new ScheduledThreadPoolExecutor(0, (ThreadFactory) new NamedThreadFactory("Firebase-FirebaseInstanceIdServiceConnection")));
     }
 
     WithinAppServiceConnection(Context context, String str, ScheduledExecutorService scheduledExecutorService) {
@@ -68,7 +69,6 @@ public class WithinAppServiceConnection implements ServiceConnection {
                     this.arg$1 = scheduledFutureSchedule;
                 }
 
-                @Override // com.google.android.gms.tasks.OnCompleteListener
                 public final void onComplete(Task task) {
                     this.arg$1.cancel(false);
                 }
@@ -81,7 +81,7 @@ public class WithinAppServiceConnection implements ServiceConnection {
 
         /* JADX INFO: Access modifiers changed from: package-private */
         public void finish() {
-            this.taskCompletionSource.trySetResult(null);
+            this.taskCompletionSource.trySetResult((Object) null);
         }
 
         final /* synthetic */ void lambda$arrangeTimeout$0$WithinAppServiceConnection$BindRequest() {

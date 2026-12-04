@@ -12,7 +12,7 @@ import androidx.test.services.events.discovery.TestDiscoveryEvent;
 import androidx.test.services.events.discovery.TestFoundEvent;
 import androidx.test.services.events.run.TestRunEvent;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class OrchestratorV1Connection extends TestEventServiceConnectionBase<OrchestratorCallback> implements TestRunEventService, TestDiscoveryEventService {
     public OrchestratorV1Connection(@NonNull TestEventClientConnectListener testEventClientConnectListener) {
         super("androidx.test.orchestrator/.OrchestratorService", OrchestratorV1Connection$$Lambda$0.$instance, testEventClientConnectListener);

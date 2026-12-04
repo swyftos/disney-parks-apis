@@ -1,13 +1,13 @@
 package io.reactivex.internal.disposables;
 
-import androidx.camera.view.PreviewView$1$$ExternalSyntheticBackportWithForwarding0;
+import androidx.camera.view.PreviewView$1$;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.exceptions.ProtocolViolationException;
 import io.reactivex.internal.functions.ObjectHelper;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public enum DisposableHelper implements Disposable {
     DISPOSED;
 
@@ -35,7 +35,7 @@ public enum DisposableHelper implements Disposable {
                 disposable.dispose();
                 return false;
             }
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(atomicReference, disposable2, disposable));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(atomicReference, disposable2, disposable));
         if (disposable2 == null) {
             return true;
         }
@@ -45,7 +45,7 @@ public enum DisposableHelper implements Disposable {
 
     public static boolean setOnce(AtomicReference<Disposable> atomicReference, Disposable disposable) {
         ObjectHelper.requireNonNull(disposable, "d is null");
-        if (PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(atomicReference, null, disposable)) {
+        if (PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(atomicReference, (Object) null, disposable)) {
             return true;
         }
         disposable.dispose();
@@ -67,7 +67,7 @@ public enum DisposableHelper implements Disposable {
                 disposable.dispose();
                 return false;
             }
-        } while (!PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(atomicReference, disposable2, disposable));
+        } while (!PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(atomicReference, disposable2, disposable));
         return true;
     }
 
@@ -103,7 +103,7 @@ public enum DisposableHelper implements Disposable {
     }
 
     public static boolean trySet(AtomicReference<Disposable> atomicReference, Disposable disposable) {
-        if (PreviewView$1$$ExternalSyntheticBackportWithForwarding0.m87m(atomicReference, null, disposable)) {
+        if (PreviewView$1$.ExternalSyntheticBackportWithForwarding0.m(atomicReference, (Object) null, disposable)) {
             return true;
         }
         if (atomicReference.get() != DISPOSED) {

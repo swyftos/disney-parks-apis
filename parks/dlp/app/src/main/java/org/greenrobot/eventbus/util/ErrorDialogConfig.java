@@ -4,7 +4,7 @@ import android.content.res.Resources;
 import android.util.Log;
 import org.greenrobot.eventbus.EventBus;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ErrorDialogConfig {
     int defaultDialogIconId;
     final int defaultErrorMsgId;

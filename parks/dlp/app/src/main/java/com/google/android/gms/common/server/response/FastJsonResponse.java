@@ -20,7 +20,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @ShowFirstParty
 @KeepForSdk
 public abstract class FastJsonResponse {
@@ -442,30 +442,30 @@ public abstract class FastJsonResponse {
     public static class Field<I, O> extends AbstractSafeParcelable {
         public static final zaj CREATOR = new zaj();
 
-        @SafeParcelable.Field(getter = "getTypeIn", m1451id = 2)
+        @SafeParcelable.Field(getter = "getTypeIn", id = 2)
         protected final int zaa;
 
-        @SafeParcelable.Field(getter = "isTypeInArray", m1451id = 3)
+        @SafeParcelable.Field(getter = "isTypeInArray", id = 3)
         protected final boolean zab;
 
-        @SafeParcelable.Field(getter = "getTypeOut", m1451id = 4)
+        @SafeParcelable.Field(getter = "getTypeOut", id = 4)
         protected final int zac;
 
-        @SafeParcelable.Field(getter = "isTypeOutArray", m1451id = 5)
+        @SafeParcelable.Field(getter = "isTypeOutArray", id = 5)
         protected final boolean zad;
 
         @NonNull
-        @SafeParcelable.Field(getter = "getOutputFieldName", m1451id = 6)
+        @SafeParcelable.Field(getter = "getOutputFieldName", id = 6)
         protected final String zae;
 
-        @SafeParcelable.Field(getter = "getSafeParcelableFieldId", m1451id = 7)
+        @SafeParcelable.Field(getter = "getSafeParcelableFieldId", id = 7)
         protected final int zaf;
 
         @Nullable
         protected final Class zag;
 
         @Nullable
-        @SafeParcelable.Field(getter = "getConcreteTypeName", m1451id = 8)
+        @SafeParcelable.Field(getter = "getConcreteTypeName", id = 8)
         protected final String zah;
         private final int zai;
         private zan zaj;

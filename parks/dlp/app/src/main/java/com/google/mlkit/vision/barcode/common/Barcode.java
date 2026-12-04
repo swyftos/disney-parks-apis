@@ -14,7 +14,7 @@ import java.lang.annotation.RetentionPolicy;
 import java.util.Arrays;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class Barcode {
     public static final int FORMAT_ALL_FORMATS = 0;
     public static final int FORMAT_AZTEC = 4096;

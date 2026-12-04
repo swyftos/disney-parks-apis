@@ -1,7 +1,7 @@
 package androidx.media3.exoplayer.dash.manifest;
 
 import androidx.annotation.Nullable;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.Format;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
@@ -10,7 +10,7 @@ import java.math.BigInteger;
 import java.math.RoundingMode;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public abstract class SegmentBase {
     final RangedUri initialization;
@@ -138,7 +138,7 @@ public abstract class SegmentBase {
         public long getFirstAvailableSegmentNum(long j, long j2) {
             if (getSegmentCount(j) == -1) {
                 long j3 = this.timeShiftBufferDepthUs;
-                if (j3 != C0740C.TIME_UNSET) {
+                if (j3 != C.TIME_UNSET) {
                     return Math.max(getFirstSegmentNum(), getSegmentNum((j2 - this.periodStartUnixTimeUs) - j3, j));
                 }
             }
@@ -152,7 +152,7 @@ public abstract class SegmentBase {
 
         public long getNextSegmentAvailableTimeUs(long j, long j2) {
             if (this.segmentTimeline != null) {
-                return C0740C.TIME_UNSET;
+                return C.TIME_UNSET;
             }
             long firstAvailableSegmentNum = getFirstAvailableSegmentNum(j, j2) + getAvailableSegmentCount(j, j2);
             return (getSegmentTimeUs(firstAvailableSegmentNum) + getSegmentDurationUs(firstAvailableSegmentNum, j)) - this.availabilityTimeOffsetUs;
@@ -205,7 +205,7 @@ public abstract class SegmentBase {
             UrlTemplate urlTemplate = this.initializationTemplate;
             if (urlTemplate != null) {
                 Format format = representation.format;
-                return new RangedUri(urlTemplate.buildUri(format.f102id, 0L, format.bitrate, 0L), 0L, -1L);
+                return new RangedUri(urlTemplate.buildUri(format.id, 0L, format.bitrate, 0L), 0L, -1L);
             }
             return super.getInitialization(representation);
         }
@@ -222,7 +222,7 @@ public abstract class SegmentBase {
             long j3 = j2;
             UrlTemplate urlTemplate = this.mediaTemplate;
             Format format = representation.format;
-            return new RangedUri(urlTemplate.buildUri(format.f102id, j, format.bitrate, j3), 0L, -1L);
+            return new RangedUri(urlTemplate.buildUri(format.id, j, format.bitrate, j3), 0L, -1L);
         }
 
         @Override // androidx.media3.exoplayer.dash.manifest.SegmentBase.MultiSegmentBase
@@ -235,7 +235,7 @@ public abstract class SegmentBase {
             if (j2 != -1) {
                 return (j2 - this.startNumber) + 1;
             }
-            if (j != C0740C.TIME_UNSET) {
+            if (j != C.TIME_UNSET) {
                 return BigIntegerMath.divide(BigInteger.valueOf(j).multiply(BigInteger.valueOf(this.timescale)), BigInteger.valueOf(this.duration).multiply(BigInteger.valueOf(1000000L)), RoundingMode.CEILING).longValue();
             }
             return -1L;

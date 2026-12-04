@@ -1,17 +1,15 @@
 package com.urbanairship.automation.engine.triggerprocessor;
 
 import ch.qos.logback.core.CoreConstants;
-import com.google.firebase.messaging.Constants;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
+import ch.qos.logback.core.joran.action.ActionConst;
 import com.urbanairship.automation.AutomationTrigger;
 import com.urbanairship.automation.engine.AutomationEvent;
 import com.urbanairship.automation.engine.TriggeringInfo;
-import com.urbanairship.deferred.DeferredApiClient;
 import com.urbanairship.deferred.DeferredTriggerContext;
 import com.urbanairship.json.JsonValue;
-import com.urbanairship.json.matchers.ExactValueMatcher;
 import com.urbanairship.util.Clock;
 import kotlin.Metadata;
+import kotlin.NoWhenBranchMatchedException;
 import kotlin.ULong;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
@@ -19,8 +17,8 @@ import kotlin.jvm.internal.SourceDebugExtension;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000`\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0012\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\b\u0000\u0018\u00002\u00020\u0001:\u00014BU\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t\u0012\b\b\u0002\u0010\n\u001a\u00020\u000b\u0012\b\u0010\f\u001a\u0004\u0018\u00010\r\u0012\b\u0010\u000e\u001a\u0004\u0018\u00010\r\u0012\u0006\u0010\u000f\u001a\u00020\u0010\u0012\b\b\u0002\u0010\u0011\u001a\u00020\u0012¢\u0006\u0002\u0010\u0013J\r\u0010$\u001a\u00020%H\u0000¢\u0006\u0002\b&J\r\u0010'\u001a\u00020%H\u0000¢\u0006\u0002\b(J\u0010\u0010)\u001a\u00020*2\u0006\u0010+\u001a\u00020,H\u0002J\b\u0010-\u001a\u00020\u000bH\u0002J\u0017\u0010.\u001a\u0004\u0018\u00010/2\u0006\u0010+\u001a\u000200H\u0000¢\u0006\u0002\b1J4\u00102\u001a\u00020%2\u0006\u0010\b\u001a\u00020\t2\b\u0010\f\u001a\u0004\u0018\u00010\r2\b\u0010\u000e\u001a\u0004\u0018\u00010\r2\u0006\u0010\u000f\u001a\u00020\u0010H\u0000ø\u0001\u0000¢\u0006\u0002\b3R\u000e\u0010\u0011\u001a\u00020\u0012X\u0082\u0004¢\u0006\u0002\n\u0000R(\u0010\u000e\u001a\u0004\u0018\u00010\r2\b\u0010\u0014\u001a\u0004\u0018\u00010\r@BX\u0080\u000eø\u0001\u0000ø\u0001\u0001¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0016R\u0014\u0010\u0004\u001a\u00020\u0005X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\u0018R\u001e\u0010\n\u001a\u00020\u000b2\u0006\u0010\u0014\u001a\u00020\u000b@BX\u0080\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u0019\u0010\u001aR\u001e\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u0014\u001a\u00020\u0010@BX\u0080\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u001b\u0010\u001cR\u0014\u0010\u0002\u001a\u00020\u0003X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u001d\u0010\u001eR(\u0010\f\u001a\u0004\u0018\u00010\r2\b\u0010\u0014\u001a\u0004\u0018\u00010\r@BX\u0080\u000eø\u0001\u0000ø\u0001\u0001¢\u0006\b\n\u0000\u001a\u0004\b\u001f\u0010\u0016R\u001e\u0010\b\u001a\u00020\t2\u0006\u0010\u0014\u001a\u00020\t@BX\u0080\u000e¢\u0006\b\n\u0000\u001a\u0004\b \u0010!R\u001e\u0010\u0006\u001a\u00020\u00072\u0006\u0010\u0014\u001a\u00020\u0007@BX\u0080\u000e¢\u0006\b\n\u0000\u001a\u0004\b\"\u0010#\u0082\u0002\u000b\n\u0005\b¡\u001e0\u0001\n\u0002\b!¨\u00065"}, m1836d2 = {"Lcom/urbanairship/automation/engine/triggerprocessor/PreparedTrigger;", "", "scheduleId", "", "executionType", "Lcom/urbanairship/automation/engine/triggerprocessor/TriggerExecutionType;", "triggerData", "Lcom/urbanairship/automation/engine/triggerprocessor/TriggerData;", DeferredApiClient.KEY_TRIGGER_CONTEXT, "Lcom/urbanairship/automation/AutomationTrigger;", "isActive", "", "startDate", "Lkotlin/ULong;", "endDate", Constants.FirelogAnalytics.PARAM_PRIORITY, "", "clock", "Lcom/urbanairship/util/Clock;", "(Ljava/lang/String;Lcom/urbanairship/automation/engine/triggerprocessor/TriggerExecutionType;Lcom/urbanairship/automation/engine/triggerprocessor/TriggerData;Lcom/urbanairship/automation/AutomationTrigger;ZLkotlin/ULong;Lkotlin/ULong;ILcom/urbanairship/util/Clock;Lkotlin/jvm/internal/DefaultConstructorMarker;)V", "<set-?>", "getEndDate-6VbMDqA$urbanairship_automation_release", "()Lkotlin/ULong;", "getExecutionType$urbanairship_automation_release", "()Lcom/urbanairship/automation/engine/triggerprocessor/TriggerExecutionType;", "isActive$urbanairship_automation_release", "()Z", "getPriority$urbanairship_automation_release", "()I", "getScheduleId$urbanairship_automation_release", "()Ljava/lang/String;", "getStartDate-6VbMDqA$urbanairship_automation_release", "getTrigger$urbanairship_automation_release", "()Lcom/urbanairship/automation/AutomationTrigger;", "getTriggerData$urbanairship_automation_release", "()Lcom/urbanairship/automation/engine/triggerprocessor/TriggerData;", "activate", "", "activate$urbanairship_automation_release", "disable", "disable$urbanairship_automation_release", "generateTriggerResult", "Lcom/urbanairship/automation/engine/triggerprocessor/TriggerResult;", "event", "Lcom/urbanairship/json/JsonValue;", "isWithinDateRange", "process", "Lcom/urbanairship/automation/engine/triggerprocessor/PreparedTrigger$EventProcessResult;", "Lcom/urbanairship/automation/engine/AutomationEvent;", "process$urbanairship_automation_release", "update", "update-s3EXWrA$urbanairship_automation_release", "EventProcessResult", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
+@Metadata(d1 = {"\u0000`\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0012\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\b\u0000\u0018\u00002\u00020\u0001:\u00014BU\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t\u0012\b\b\u0002\u0010\n\u001a\u00020\u000b\u0012\b\u0010\f\u001a\u0004\u0018\u00010\r\u0012\b\u0010\u000e\u001a\u0004\u0018\u00010\r\u0012\u0006\u0010\u000f\u001a\u00020\u0010\u0012\b\b\u0002\u0010\u0011\u001a\u00020\u0012¢\u0006\u0002\u0010\u0013J\r\u0010$\u001a\u00020%H\u0000¢\u0006\u0002\b&J\r\u0010'\u001a\u00020%H\u0000¢\u0006\u0002\b(J\u0010\u0010)\u001a\u00020*2\u0006\u0010+\u001a\u00020,H\u0002J\b\u0010-\u001a\u00020\u000bH\u0002J\u0017\u0010.\u001a\u0004\u0018\u00010/2\u0006\u0010+\u001a\u000200H\u0000¢\u0006\u0002\b1J4\u00102\u001a\u00020%2\u0006\u0010\b\u001a\u00020\t2\b\u0010\f\u001a\u0004\u0018\u00010\r2\b\u0010\u000e\u001a\u0004\u0018\u00010\r2\u0006\u0010\u000f\u001a\u00020\u0010H\u0000ø\u0001\u0000¢\u0006\u0002\b3R\u000e\u0010\u0011\u001a\u00020\u0012X\u0082\u0004¢\u0006\u0002\n\u0000R(\u0010\u000e\u001a\u0004\u0018\u00010\r2\b\u0010\u0014\u001a\u0004\u0018\u00010\r@BX\u0080\u000eø\u0001\u0000ø\u0001\u0001¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0016R\u0014\u0010\u0004\u001a\u00020\u0005X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0017\u0010\u0018R\u001e\u0010\n\u001a\u00020\u000b2\u0006\u0010\u0014\u001a\u00020\u000b@BX\u0080\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u0019\u0010\u001aR\u001e\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u0014\u001a\u00020\u0010@BX\u0080\u000e¢\u0006\b\n\u0000\u001a\u0004\b\u001b\u0010\u001cR\u0014\u0010\u0002\u001a\u00020\u0003X\u0080\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u001d\u0010\u001eR(\u0010\f\u001a\u0004\u0018\u00010\r2\b\u0010\u0014\u001a\u0004\u0018\u00010\r@BX\u0080\u000eø\u0001\u0000ø\u0001\u0001¢\u0006\b\n\u0000\u001a\u0004\b\u001f\u0010\u0016R\u001e\u0010\b\u001a\u00020\t2\u0006\u0010\u0014\u001a\u00020\t@BX\u0080\u000e¢\u0006\b\n\u0000\u001a\u0004\b \u0010!R\u001e\u0010\u0006\u001a\u00020\u00072\u0006\u0010\u0014\u001a\u00020\u0007@BX\u0080\u000e¢\u0006\b\n\u0000\u001a\u0004\b\"\u0010#\u0082\u0002\u000b\n\u0005\b¡\u001e0\u0001\n\u0002\b!¨\u00065"}, d2 = {"Lcom/urbanairship/automation/engine/triggerprocessor/PreparedTrigger;", "", "scheduleId", "", "executionType", "Lcom/urbanairship/automation/engine/triggerprocessor/TriggerExecutionType;", "triggerData", "Lcom/urbanairship/automation/engine/triggerprocessor/TriggerData;", "trigger", "Lcom/urbanairship/automation/AutomationTrigger;", "isActive", "", "startDate", "Lkotlin/ULong;", "endDate", "priority", "", "clock", "Lcom/urbanairship/util/Clock;", "(Ljava/lang/String;Lcom/urbanairship/automation/engine/triggerprocessor/TriggerExecutionType;Lcom/urbanairship/automation/engine/triggerprocessor/TriggerData;Lcom/urbanairship/automation/AutomationTrigger;ZLkotlin/ULong;Lkotlin/ULong;ILcom/urbanairship/util/Clock;Lkotlin/jvm/internal/DefaultConstructorMarker;)V", "<set-?>", "getEndDate-6VbMDqA$urbanairship_automation_release", "()Lkotlin/ULong;", "getExecutionType$urbanairship_automation_release", "()Lcom/urbanairship/automation/engine/triggerprocessor/TriggerExecutionType;", "isActive$urbanairship_automation_release", "()Z", "getPriority$urbanairship_automation_release", "()I", "getScheduleId$urbanairship_automation_release", "()Ljava/lang/String;", "getStartDate-6VbMDqA$urbanairship_automation_release", "getTrigger$urbanairship_automation_release", "()Lcom/urbanairship/automation/AutomationTrigger;", "getTriggerData$urbanairship_automation_release", "()Lcom/urbanairship/automation/engine/triggerprocessor/TriggerData;", "activate", "", "activate$urbanairship_automation_release", "disable", "disable$urbanairship_automation_release", "generateTriggerResult", "Lcom/urbanairship/automation/engine/triggerprocessor/TriggerResult;", "event", "Lcom/urbanairship/json/JsonValue;", "isWithinDateRange", "process", "Lcom/urbanairship/automation/engine/triggerprocessor/PreparedTrigger$EventProcessResult;", "Lcom/urbanairship/automation/engine/AutomationEvent;", "process$urbanairship_automation_release", "update", "update-s3EXWrA$urbanairship_automation_release", "EventProcessResult", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nPreparedTrigger.kt\nKotlin\n*S Kotlin\n*F\n+ 1 PreparedTrigger.kt\ncom/urbanairship/automation/engine/triggerprocessor/PreparedTrigger\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,128:1\n1#2:129\n*E\n"})
 public final class PreparedTrigger {
     private final Clock clock;
@@ -37,22 +35,22 @@ public final class PreparedTrigger {
         this(str, triggerExecutionType, triggerData, automationTrigger, z, uLong, uLong2, i, clock);
     }
 
-    private PreparedTrigger(String scheduleId, TriggerExecutionType executionType, TriggerData triggerData, AutomationTrigger trigger, boolean z, ULong uLong, ULong uLong2, int i, Clock clock) {
-        Intrinsics.checkNotNullParameter(scheduleId, "scheduleId");
-        Intrinsics.checkNotNullParameter(executionType, "executionType");
+    private PreparedTrigger(String str, TriggerExecutionType triggerExecutionType, TriggerData triggerData, AutomationTrigger automationTrigger, boolean z, ULong uLong, ULong uLong2, int i, Clock clock) {
+        Intrinsics.checkNotNullParameter(str, "scheduleId");
+        Intrinsics.checkNotNullParameter(triggerExecutionType, "executionType");
         Intrinsics.checkNotNullParameter(triggerData, "triggerData");
-        Intrinsics.checkNotNullParameter(trigger, "trigger");
+        Intrinsics.checkNotNullParameter(automationTrigger, "trigger");
         Intrinsics.checkNotNullParameter(clock, "clock");
-        this.scheduleId = scheduleId;
-        this.executionType = executionType;
+        this.scheduleId = str;
+        this.executionType = triggerExecutionType;
         this.clock = clock;
         this.triggerData = triggerData;
-        this.trigger = trigger;
+        this.trigger = automationTrigger;
         this.isActive = z;
         this.startDate = uLong;
         this.endDate = uLong2;
         this.priority = i;
-        trigger.removeStaleChildData$urbanairship_automation_release(triggerData);
+        automationTrigger.removeStaleChildData$urbanairship_automation_release(triggerData);
     }
 
     @NotNull
@@ -72,9 +70,9 @@ public final class PreparedTrigger {
         Clock clock2;
         boolean z2 = (i2 & 16) != 0 ? false : z;
         if ((i2 & 256) != 0) {
-            Clock DEFAULT_CLOCK = Clock.DEFAULT_CLOCK;
-            Intrinsics.checkNotNullExpressionValue(DEFAULT_CLOCK, "DEFAULT_CLOCK");
-            clock2 = DEFAULT_CLOCK;
+            Clock clock3 = Clock.DEFAULT_CLOCK;
+            Intrinsics.checkNotNullExpressionValue(clock3, "DEFAULT_CLOCK");
+            clock2 = clock3;
         } else {
             clock2 = clock;
         }
@@ -115,7 +113,7 @@ public final class PreparedTrigger {
         return this.priority;
     }
 
-    @Metadata(m1835d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\f\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\u001f\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007¢\u0006\u0002\u0010\bJ\t\u0010\u000f\u001a\u00020\u0003HÆ\u0003J\u000b\u0010\u0010\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\t\u0010\u0011\u001a\u00020\u0007HÆ\u0003J)\u0010\u0012\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u0007HÆ\u0001J\u0013\u0010\u0013\u001a\u00020\u00142\b\u0010\u0015\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u0016\u001a\u00020\u0007HÖ\u0001J\t\u0010\u0017\u001a\u00020\u0018HÖ\u0001R\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u0019"}, m1836d2 = {"Lcom/urbanairship/automation/engine/triggerprocessor/PreparedTrigger$EventProcessResult;", "", "triggerData", "Lcom/urbanairship/automation/engine/triggerprocessor/TriggerData;", "triggerResult", "Lcom/urbanairship/automation/engine/triggerprocessor/TriggerResult;", Constants.FirelogAnalytics.PARAM_PRIORITY, "", "(Lcom/urbanairship/automation/engine/triggerprocessor/TriggerData;Lcom/urbanairship/automation/engine/triggerprocessor/TriggerResult;I)V", "getPriority", "()I", "getTriggerData", "()Lcom/urbanairship/automation/engine/triggerprocessor/TriggerData;", "getTriggerResult", "()Lcom/urbanairship/automation/engine/triggerprocessor/TriggerResult;", "component1", "component2", "component3", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "hashCode", "toString", "", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\f\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\u001f\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007¢\u0006\u0002\u0010\bJ\t\u0010\u000f\u001a\u00020\u0003HÆ\u0003J\u000b\u0010\u0010\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\t\u0010\u0011\u001a\u00020\u0007HÆ\u0003J)\u0010\u0012\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u0007HÆ\u0001J\u0013\u0010\u0013\u001a\u00020\u00142\b\u0010\u0015\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u0016\u001a\u00020\u0007HÖ\u0001J\t\u0010\u0017\u001a\u00020\u0018HÖ\u0001R\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u0019"}, d2 = {"Lcom/urbanairship/automation/engine/triggerprocessor/PreparedTrigger$EventProcessResult;", "", "triggerData", "Lcom/urbanairship/automation/engine/triggerprocessor/TriggerData;", "triggerResult", "Lcom/urbanairship/automation/engine/triggerprocessor/TriggerResult;", "priority", "", "(Lcom/urbanairship/automation/engine/triggerprocessor/TriggerData;Lcom/urbanairship/automation/engine/triggerprocessor/TriggerResult;I)V", "getPriority", "()I", "getTriggerData", "()Lcom/urbanairship/automation/engine/triggerprocessor/TriggerData;", "getTriggerResult", "()Lcom/urbanairship/automation/engine/triggerprocessor/TriggerResult;", "component1", "component2", "component3", "copy", "equals", "", "other", "hashCode", "toString", "", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class EventProcessResult {
         private final int priority;
         private final TriggerData triggerData;
@@ -201,8 +199,9 @@ public final class PreparedTrigger {
         }
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
     @Nullable
-    public final EventProcessResult process$urbanairship_automation_release(@NotNull AutomationEvent event) {
+    public final EventProcessResult process$urbanairship_automation_release(@NotNull AutomationEvent event) throws NoWhenBranchMatchedException {
         Intrinsics.checkNotNullParameter(event, "event");
         TriggerResult triggerResultGenerateTriggerResult = null;
         if (!this.isActive || !isWithinDateRange()) {
@@ -215,18 +214,18 @@ public final class PreparedTrigger {
         }
         this.triggerData = triggerDataCopy$urbanairship_automation_release;
         if (matchResultMatchEvent$urbanairship_automation_release != null && matchResultMatchEvent$urbanairship_automation_release.isTriggered()) {
-            JsonValue NULL = event.getEventData$urbanairship_automation_release();
-            if (NULL == null) {
-                NULL = JsonValue.NULL;
-                Intrinsics.checkNotNullExpressionValue(NULL, "NULL");
+            JsonValue eventData$urbanairship_automation_release = event.getEventData$urbanairship_automation_release();
+            if (eventData$urbanairship_automation_release == null) {
+                eventData$urbanairship_automation_release = JsonValue.NULL;
+                Intrinsics.checkNotNullExpressionValue(eventData$urbanairship_automation_release, ActionConst.NULL);
             }
-            triggerResultGenerateTriggerResult = generateTriggerResult(NULL);
+            triggerResultGenerateTriggerResult = generateTriggerResult(eventData$urbanairship_automation_release);
         }
         return new EventProcessResult(triggerDataCopy$urbanairship_automation_release, triggerResultGenerateTriggerResult, this.priority);
     }
 
     /* JADX INFO: renamed from: update-s3EXWrA$urbanairship_automation_release, reason: not valid java name */
-    public final void m5051updates3EXWrA$urbanairship_automation_release(@NotNull AutomationTrigger trigger, @Nullable ULong startDate, @Nullable ULong endDate, int priority) {
+    public final void m407updates3EXWrA$urbanairship_automation_release(@NotNull AutomationTrigger trigger, @Nullable ULong startDate, @Nullable ULong endDate, int priority) {
         Intrinsics.checkNotNullParameter(trigger, "trigger");
         this.trigger = trigger;
         this.startDate = startDate;
@@ -254,12 +253,12 @@ public final class PreparedTrigger {
     }
 
     private final boolean isWithinDateRange() {
-        long jM5337constructorimpl = ULong.m5337constructorimpl(this.clock.currentTimeMillis());
+        long j = ULong.constructor-impl(this.clock.currentTimeMillis());
         ULong uLong = this.startDate;
-        if (uLong != null && Long.compareUnsigned(uLong.getData(), jM5337constructorimpl) > 0) {
+        if (uLong != null && Long.compareUnsigned(uLong.unbox-impl(), j) > 0) {
             return false;
         }
         ULong uLong2 = this.endDate;
-        return uLong2 == null || Long.compareUnsigned(uLong2.getData(), jM5337constructorimpl) >= 0;
+        return uLong2 == null || Long.compareUnsigned(uLong2.unbox-impl(), j) >= 0;
     }
 }

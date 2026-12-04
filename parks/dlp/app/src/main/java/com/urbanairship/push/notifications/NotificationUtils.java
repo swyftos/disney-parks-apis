@@ -17,12 +17,12 @@ import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class NotificationUtils {
     @Nullable
     public static Bitmap fetchBigImage(@NonNull final Context context, @NonNull final URL url) {
-        UALog.m1741d("Fetching notification image at URL: %s", url);
+        UALog.d("Fetching notification image at URL: %s", new Object[]{url});
         DisplayMetrics displayMetrics = context.getResources().getDisplayMetrics();
         final int iMax = (int) (((double) Math.max(displayMetrics.widthPixels, displayMetrics.heightPixels)) * 0.75d);
         final int iApplyDimension = (int) TypedValue.applyDimension(1, 240.0f, displayMetrics);
@@ -35,11 +35,11 @@ public class NotificationUtils {
         try {
             return (Bitmap) futureSubmit.get(7L, TimeUnit.SECONDS);
         } catch (InterruptedException | ExecutionException e) {
-            UALog.m1744e("Failed to create big picture style, unable to fetch image: %s", e);
+            UALog.e("Failed to create big picture style, unable to fetch image: %s", new Object[]{e});
             return null;
         } catch (TimeoutException unused) {
             futureSubmit.cancel(true);
-            UALog.m1744e("Big picture took longer than %s seconds to fetch.", 7L);
+            UALog.e("Big picture took longer than %s seconds to fetch.", new Object[]{7L});
             return null;
         }
     }

@@ -14,7 +14,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class UrlInfo {
     private final Boolean requiresNetwork;
     private final UrlType type;
@@ -56,10 +56,10 @@ public class UrlInfo {
     @NonNull
     public static Set<UrlInfo> from(@NonNull ViewInfo viewInfo) {
         HashSet hashSet = new HashSet();
-        int i = C48801.$SwitchMap$com$urbanairship$android$layout$property$ViewType[viewInfo.getType().ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$urbanairship$android$layout$property$ViewType[viewInfo.getType().ordinal()];
         if (i == 1) {
             MediaInfo mediaInfo = (MediaInfo) viewInfo;
-            int i2 = C48801.$SwitchMap$com$urbanairship$android$layout$property$MediaType[mediaInfo.getMediaType().ordinal()];
+            int i2 = AnonymousClass1.$SwitchMap$com$urbanairship$android$layout$property$MediaType[mediaInfo.getMediaType().ordinal()];
             if (i2 == 1) {
                 hashSet.add(new UrlInfo(UrlType.IMAGE, mediaInfo.getUrl()));
             } else if (i2 == 2 || i2 == 3 || i2 == 4) {
@@ -82,8 +82,8 @@ public class UrlInfo {
         return hashSet;
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.android.layout.util.UrlInfo$1 */
-    static /* synthetic */ class C48801 {
+    /* JADX INFO: renamed from: com.urbanairship.android.layout.util.UrlInfo$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$urbanairship$android$layout$property$MediaType;
         static final /* synthetic */ int[] $SwitchMap$com$urbanairship$android$layout$property$ViewType;
 

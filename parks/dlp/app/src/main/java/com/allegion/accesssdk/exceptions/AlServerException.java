@@ -2,7 +2,7 @@ package com.allegion.accesssdk.exceptions;
 
 import com.allegion.accesssdk.enums.AlErrorCode;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class AlServerException extends AlException {
     public AlServerException() {
         super(AlErrorCode.MAH_SERVER_ERROR, "Request failed while attempting to contact the server.", "500");

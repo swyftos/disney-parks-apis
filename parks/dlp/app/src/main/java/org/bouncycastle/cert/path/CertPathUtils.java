@@ -4,7 +4,7 @@ import java.util.HashSet;
 import java.util.Set;
 import org.bouncycastle.cert.X509CertificateHolder;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 abstract class CertPathUtils {
     static Set getCriticalExtensionsOIDs(X509CertificateHolder[] x509CertificateHolderArr) {
         HashSet hashSet = new HashSet();

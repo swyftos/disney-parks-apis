@@ -25,7 +25,7 @@ import java.util.concurrent.ScheduledFuture;
 import org.slf4j.ILoggerFactory;
 import org.slf4j.Marker;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class LoggerContext extends ContextBase implements ILoggerFactory, LifeCycle {
     public static final boolean DEFAULT_PACKAGING_DATA = false;
     private List frameworkPackages;
@@ -41,10 +41,10 @@ public class LoggerContext extends ContextBase implements ILoggerFactory, LifeCy
     private LoggerContextVO loggerContextRemoteView = new LoggerContextVO(this);
 
     public LoggerContext() {
-        Logger logger = new Logger(org.slf4j.Logger.ROOT_LOGGER_NAME, null, this);
+        Logger logger = new Logger("ROOT", null, this);
         this.root = logger;
         logger.setLevel(Level.DEBUG);
-        this.loggerCache.put(org.slf4j.Logger.ROOT_LOGGER_NAME, logger);
+        this.loggerCache.put("ROOT", logger);
         initEvaluatorMap();
         this.size = 1;
         this.frameworkPackages = new ArrayList();
@@ -137,16 +137,16 @@ public class LoggerContext extends ContextBase implements ILoggerFactory, LifeCy
     }
 
     public final Logger getLogger(Class<?> cls) {
-        return getLogger(cls.getName());
+        return m96getLogger(cls.getName());
     }
 
-    @Override // org.slf4j.ILoggerFactory
-    public Logger getLogger(String str) {
+    /* JADX INFO: renamed from: getLogger, reason: merged with bridge method [inline-methods] */
+    public Logger m96getLogger(String str) {
         Logger childByName;
         if (str == null) {
             throw new IllegalArgumentException("name argument cannot be null");
         }
-        if (org.slf4j.Logger.ROOT_LOGGER_NAME.equalsIgnoreCase(str)) {
+        if ("ROOT".equalsIgnoreCase(str)) {
             return this.root;
         }
         Logger logger = this.root;

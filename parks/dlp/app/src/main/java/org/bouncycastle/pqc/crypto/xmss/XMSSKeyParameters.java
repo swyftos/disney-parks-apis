@@ -2,7 +2,7 @@ package org.bouncycastle.pqc.crypto.xmss;
 
 import org.bouncycastle.crypto.params.AsymmetricKeyParameter;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class XMSSKeyParameters extends AsymmetricKeyParameter {
     public static final String SHAKE128 = "SHAKE128";
     public static final String SHAKE256 = "SHAKE256";

@@ -1,8 +1,5 @@
 package org.bouncycastle.crypto.macs;
 
-import androidx.core.view.MotionEventCompat;
-import ch.qos.logback.core.net.SyslogConstants;
-import com.google.common.base.Ascii;
 import org.bouncycastle.crypto.CipherParameters;
 import org.bouncycastle.crypto.DataLengthException;
 import org.bouncycastle.crypto.Mac;
@@ -10,16 +7,14 @@ import org.bouncycastle.crypto.params.KeyParameter;
 import org.bouncycastle.crypto.params.ParametersWithIV;
 import org.bouncycastle.crypto.params.ParametersWithSBox;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class GOST28147Mac implements Mac {
     private int blockSize = 8;
     private int macSize = 4;
     private boolean firstStep = true;
     private int[] workingKey = null;
     private byte[] macIV = null;
-
-    /* JADX INFO: renamed from: S */
-    private byte[] f4443S = {9, 6, 3, 2, 8, Ascii.f3535VT, 1, 7, 10, 4, Ascii.f3532SO, Ascii.f3531SI, Ascii.f3524FF, 0, Ascii.f3522CR, 5, 3, 7, Ascii.f3532SO, 9, 8, 10, Ascii.f3531SI, 0, 5, 2, 6, Ascii.f3524FF, Ascii.f3535VT, 4, Ascii.f3522CR, 1, Ascii.f3532SO, 4, 6, 2, Ascii.f3535VT, 3, Ascii.f3522CR, 8, Ascii.f3524FF, Ascii.f3531SI, 5, 10, 0, 7, 1, 9, Ascii.f3532SO, 7, 10, Ascii.f3524FF, Ascii.f3522CR, 1, 3, 9, 0, 2, Ascii.f3535VT, 4, Ascii.f3531SI, 8, 5, 6, Ascii.f3535VT, 5, 1, 9, 8, Ascii.f3522CR, Ascii.f3531SI, 0, Ascii.f3532SO, 4, 2, 3, Ascii.f3524FF, 7, 10, 6, 3, 10, Ascii.f3522CR, Ascii.f3524FF, 1, 2, 0, Ascii.f3535VT, 7, 5, 9, 4, 8, Ascii.f3531SI, Ascii.f3532SO, 6, 1, Ascii.f3522CR, 2, 9, 7, 10, 6, 0, 8, Ascii.f3524FF, 4, 5, Ascii.f3531SI, 3, Ascii.f3535VT, Ascii.f3532SO, Ascii.f3535VT, 10, Ascii.f3531SI, 5, 0, Ascii.f3524FF, Ascii.f3532SO, 8, 6, 2, 3, 9, 1, 7, Ascii.f3522CR, 4};
+    private byte[] S = {9, 6, 3, 2, 8, 11, 1, 7, 10, 4, 14, 15, 12, 0, 13, 5, 3, 7, 14, 9, 8, 10, 15, 0, 5, 2, 6, 12, 11, 4, 13, 1, 14, 4, 6, 2, 11, 3, 13, 8, 12, 15, 5, 10, 0, 7, 1, 9, 14, 7, 10, 12, 13, 1, 3, 9, 0, 2, 11, 4, 15, 8, 5, 6, 11, 5, 1, 9, 8, 13, 15, 0, 14, 4, 2, 3, 12, 7, 10, 6, 3, 10, 13, 12, 1, 2, 0, 11, 7, 5, 9, 4, 8, 15, 14, 6, 1, 13, 2, 9, 7, 10, 6, 0, 8, 12, 4, 5, 15, 3, 11, 14, 11, 10, 15, 5, 0, 12, 14, 8, 6, 2, 3, 9, 1, 7, 13, 4};
     private byte[] mac = new byte[8];
     private byte[] buf = new byte[8];
     private int bufOff = 0;
@@ -34,7 +29,7 @@ public class GOST28147Mac implements Mac {
     }
 
     private int bytesToint(byte[] bArr, int i) {
-        return ((bArr[i + 3] << Ascii.CAN) & (-16777216)) + ((bArr[i + 2] << Ascii.DLE) & 16711680) + ((bArr[i + 1] << 8) & MotionEventCompat.ACTION_POINTER_INDEX_MASK) + (bArr[i] & 255);
+        return ((bArr[i + 3] << 24) & (-16777216)) + ((bArr[i + 2] << 16) & 16711680) + ((bArr[i + 1] << 8) & 65280) + (bArr[i] & 255);
     }
 
     private int[] generateWorkingKey(byte[] bArr) {
@@ -67,8 +62,8 @@ public class GOST28147Mac implements Mac {
 
     private int gost28147_mainStep(int i, int i2) {
         int i3 = i2 + i;
-        byte[] bArr = this.f4443S;
-        int i4 = bArr[i3 & 15] + (bArr[((i3 >> 4) & 15) + 16] << 4) + (bArr[((i3 >> 8) & 15) + 32] << 8) + (bArr[((i3 >> 12) & 15) + 48] << Ascii.f3524FF) + (bArr[((i3 >> 16) & 15) + 64] << Ascii.DLE) + (bArr[((i3 >> 20) & 15) + 80] << Ascii.DC4) + (bArr[((i3 >> 24) & 15) + 96] << Ascii.CAN) + (bArr[((i3 >> 28) & 15) + SyslogConstants.LOG_ALERT] << Ascii.f3525FS);
+        byte[] bArr = this.S;
+        int i4 = bArr[i3 & 15] + (bArr[((i3 >> 4) & 15) + 16] << 4) + (bArr[((i3 >> 8) & 15) + 32] << 8) + (bArr[((i3 >> 12) & 15) + 48] << 12) + (bArr[((i3 >> 16) & 15) + 64] << 16) + (bArr[((i3 >> 20) & 15) + 80] << 20) + (bArr[((i3 >> 24) & 15) + 96] << 24) + (bArr[((i3 >> 28) & 15) + 112] << 28);
         return (i4 << 11) | (i4 >>> 21);
     }
 
@@ -86,7 +81,7 @@ public class GOST28147Mac implements Mac {
         }
         if (cipherParameters instanceof ParametersWithSBox) {
             ParametersWithSBox parametersWithSBox = (ParametersWithSBox) cipherParameters;
-            System.arraycopy(parametersWithSBox.getSBox(), 0, this.f4443S, 0, parametersWithSBox.getSBox().length);
+            System.arraycopy(parametersWithSBox.getSBox(), 0, this.S, 0, parametersWithSBox.getSBox().length);
             parameters = parametersWithSBox.getParameters();
         } else if (cipherParameters instanceof KeyParameter) {
             this.workingKey = generateWorkingKey(((KeyParameter) cipherParameters).getKey());

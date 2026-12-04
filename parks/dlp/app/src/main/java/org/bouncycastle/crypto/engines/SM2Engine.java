@@ -11,16 +11,16 @@ import org.bouncycastle.crypto.params.ECKeyParameters;
 import org.bouncycastle.crypto.params.ECPrivateKeyParameters;
 import org.bouncycastle.crypto.params.ECPublicKeyParameters;
 import org.bouncycastle.crypto.params.ParametersWithRandom;
-import org.bouncycastle.math.p183ec.ECFieldElement;
-import org.bouncycastle.math.p183ec.ECMultiplier;
-import org.bouncycastle.math.p183ec.ECPoint;
-import org.bouncycastle.math.p183ec.FixedPointCombMultiplier;
+import org.bouncycastle.math.ec.ECFieldElement;
+import org.bouncycastle.math.ec.ECMultiplier;
+import org.bouncycastle.math.ec.ECPoint;
+import org.bouncycastle.math.ec.FixedPointCombMultiplier;
 import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.BigIntegers;
 import org.bouncycastle.util.Memoable;
 import org.bouncycastle.util.Pack;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class SM2Engine {
     private int curveLength;
     private final Digest digest;
@@ -30,8 +30,8 @@ public class SM2Engine {
     private final Mode mode;
     private SecureRandom random;
 
-    /* JADX INFO: renamed from: org.bouncycastle.crypto.engines.SM2Engine$1 */
-    static /* synthetic */ class C77401 {
+    /* JADX INFO: renamed from: org.bouncycastle.crypto.engines.SM2Engine$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$org$bouncycastle$crypto$engines$SM2Engine$Mode;
 
         static {
@@ -139,7 +139,7 @@ public class SM2Engine {
         this.digest.update(bArr, i, i2);
         addFieldElement(this.digest, eCPointNormalize.getAffineYCoord());
         this.digest.doFinal(bArr3, 0);
-        return C77401.$SwitchMap$org$bouncycastle$crypto$engines$SM2Engine$Mode[this.mode.ordinal()] != 1 ? Arrays.concatenate(encoded, bArr2, bArr3) : Arrays.concatenate(encoded, bArr3, bArr2);
+        return AnonymousClass1.$SwitchMap$org$bouncycastle$crypto$engines$SM2Engine$Mode[this.mode.ordinal()] != 1 ? Arrays.concatenate(encoded, bArr2, bArr3) : Arrays.concatenate(encoded, bArr3, bArr2);
     }
 
     private void kdf(Digest digest, ECPoint eCPoint, byte[] bArr) {

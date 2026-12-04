@@ -1,6 +1,8 @@
 package com.google.protobuf;
 
 import com.google.common.base.Ascii;
+import com.google.common.primitives.UnsignedBytes;
+import com.google.mlkit.vision.barcode.common.Barcode;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
@@ -9,7 +11,7 @@ import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public abstract class CodedInputStream {
     private static volatile int defaultRecursionLimit = 100;
     int recursionDepth;
@@ -224,7 +226,7 @@ public abstract class CodedInputStream {
     }
 
     public static int readRawVarint32(int i, InputStream inputStream) throws IOException {
-        if ((i & 128) == 0) {
+        if ((i & Barcode.FORMAT_ITF) == 0) {
             return i;
         }
         int i2 = i & 127;
@@ -235,7 +237,7 @@ public abstract class CodedInputStream {
                 throw InvalidProtocolBufferException.truncatedMessage();
             }
             i2 |= (i4 & 127) << i3;
-            if ((i4 & 128) == 0) {
+            if ((i4 & Barcode.FORMAT_ITF) == 0) {
                 return i2;
             }
             i3 += 7;
@@ -245,7 +247,7 @@ public abstract class CodedInputStream {
             if (i5 == -1) {
                 throw InvalidProtocolBufferException.truncatedMessage();
             }
-            if ((i5 & 128) == 0) {
+            if ((i5 & Barcode.FORMAT_ITF) == 0) {
                 return i2;
             }
             i3 += 7;
@@ -634,7 +636,7 @@ public abstract class CodedInputStream {
                         i = i6 ^ (-128);
                     } else {
                         int i7 = i2 + 3;
-                        int i8 = (bArr[i5] << Ascii.f3532SO) ^ i6;
+                        int i8 = (bArr[i5] << Ascii.SO) ^ i6;
                         if (i8 >= 0) {
                             i = i8 ^ 16256;
                         } else {
@@ -645,7 +647,7 @@ public abstract class CodedInputStream {
                             } else {
                                 i7 = i2 + 5;
                                 byte b2 = bArr[i9];
-                                int i11 = (i10 ^ (b2 << Ascii.f3525FS)) ^ 266354560;
+                                int i11 = (i10 ^ (b2 << Ascii.FS)) ^ 266354560;
                                 if (b2 < 0) {
                                     i9 = i2 + 6;
                                     if (bArr[i7] < 0) {
@@ -730,7 +732,7 @@ public abstract class CodedInputStream {
                         j = i5 ^ (-128);
                     } else {
                         int i6 = i + 3;
-                        int i7 = (bArr[i4] << Ascii.f3532SO) ^ i5;
+                        int i7 = (bArr[i4] << Ascii.SO) ^ i5;
                         if (i7 >= 0) {
                             j = i7 ^ 16256;
                             i4 = i6;
@@ -793,8 +795,8 @@ public abstract class CodedInputStream {
             long j = 0;
             for (int i = 0; i < 64; i += 7) {
                 byte rawByte = readRawByte();
-                j |= ((long) (rawByte & 127)) << i;
-                if ((rawByte & 128) == 0) {
+                j |= ((long) (rawByte & Ascii.DEL)) << i;
+                if ((rawByte & UnsignedBytes.MAX_POWER_OF_TWO) == 0) {
                     return j;
                 }
             }
@@ -809,7 +811,7 @@ public abstract class CodedInputStream {
             }
             byte[] bArr = this.buffer;
             this.pos = i + 4;
-            return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
+            return (bArr[i] & UnsignedBytes.MAX_VALUE) | ((bArr[i + 1] & UnsignedBytes.MAX_VALUE) << 8) | ((bArr[i + 2] & UnsignedBytes.MAX_VALUE) << 16) | ((bArr[i + 3] & UnsignedBytes.MAX_VALUE) << 24);
         }
 
         @Override // com.google.protobuf.CodedInputStream
@@ -1330,7 +1332,7 @@ public abstract class CodedInputStream {
                         i = i2 ^ (-128);
                     } else {
                         long j4 = 3 + j;
-                        int i3 = i2 ^ (UnsafeUtil.getByte(j3) << Ascii.f3532SO);
+                        int i3 = i2 ^ (UnsafeUtil.getByte(j3) << Ascii.SO);
                         if (i3 >= 0) {
                             i = i3 ^ 16256;
                         } else {
@@ -1341,7 +1343,7 @@ public abstract class CodedInputStream {
                             } else {
                                 j4 = 5 + j;
                                 byte b2 = UnsafeUtil.getByte(j3);
-                                int i5 = (i4 ^ (b2 << Ascii.f3525FS)) ^ 266354560;
+                                int i5 = (i4 ^ (b2 << Ascii.FS)) ^ 266354560;
                                 if (b2 < 0) {
                                     j3 = 6 + j;
                                     if (UnsafeUtil.getByte(j4) < 0) {
@@ -1417,7 +1419,7 @@ public abstract class CodedInputStream {
                     int i2 = (UnsafeUtil.getByte(j5) << 7) ^ b;
                     if (i2 >= 0) {
                         long j7 = 3 + j4;
-                        int i3 = i2 ^ (UnsafeUtil.getByte(j6) << Ascii.f3532SO);
+                        int i3 = i2 ^ (UnsafeUtil.getByte(j6) << Ascii.SO);
                         if (i3 >= 0) {
                             j = i3 ^ 16256;
                             j6 = j7;
@@ -1485,8 +1487,8 @@ public abstract class CodedInputStream {
             long j = 0;
             for (int i = 0; i < 64; i += 7) {
                 byte rawByte = readRawByte();
-                j |= ((long) (rawByte & 127)) << i;
-                if ((rawByte & 128) == 0) {
+                j |= ((long) (rawByte & Ascii.DEL)) << i;
+                if ((rawByte & UnsignedBytes.MAX_POWER_OF_TWO) == 0) {
                     return j;
                 }
             }
@@ -1500,7 +1502,7 @@ public abstract class CodedInputStream {
                 throw InvalidProtocolBufferException.truncatedMessage();
             }
             this.pos = 4 + j;
-            return (UnsafeUtil.getByte(j) & 255) | ((UnsafeUtil.getByte(1 + j) & 255) << 8) | ((UnsafeUtil.getByte(2 + j) & 255) << 16) | ((UnsafeUtil.getByte(j + 3) & 255) << 24);
+            return (UnsafeUtil.getByte(j) & UnsignedBytes.MAX_VALUE) | ((UnsafeUtil.getByte(1 + j) & UnsignedBytes.MAX_VALUE) << 8) | ((UnsafeUtil.getByte(2 + j) & UnsignedBytes.MAX_VALUE) << 16) | ((UnsafeUtil.getByte(j + 3) & UnsignedBytes.MAX_VALUE) << 24);
         }
 
         @Override // com.google.protobuf.CodedInputStream
@@ -2061,7 +2063,7 @@ public abstract class CodedInputStream {
                         i = i6 ^ (-128);
                     } else {
                         int i7 = i2 + 3;
-                        int i8 = (bArr[i5] << Ascii.f3532SO) ^ i6;
+                        int i8 = (bArr[i5] << Ascii.SO) ^ i6;
                         if (i8 >= 0) {
                             i = i8 ^ 16256;
                         } else {
@@ -2072,7 +2074,7 @@ public abstract class CodedInputStream {
                             } else {
                                 i7 = i2 + 5;
                                 byte b2 = bArr[i9];
-                                int i11 = (i10 ^ (b2 << Ascii.f3525FS)) ^ 266354560;
+                                int i11 = (i10 ^ (b2 << Ascii.FS)) ^ 266354560;
                                 if (b2 < 0) {
                                     i9 = i2 + 6;
                                     if (bArr[i7] < 0) {
@@ -2157,7 +2159,7 @@ public abstract class CodedInputStream {
                         j = i5 ^ (-128);
                     } else {
                         int i6 = i + 3;
-                        int i7 = (bArr[i4] << Ascii.f3532SO) ^ i5;
+                        int i7 = (bArr[i4] << Ascii.SO) ^ i5;
                         if (i7 >= 0) {
                             j = i7 ^ 16256;
                             i4 = i6;
@@ -2220,8 +2222,8 @@ public abstract class CodedInputStream {
             long j = 0;
             for (int i = 0; i < 64; i += 7) {
                 byte rawByte = readRawByte();
-                j |= ((long) (rawByte & 127)) << i;
-                if ((rawByte & 128) == 0) {
+                j |= ((long) (rawByte & Ascii.DEL)) << i;
+                if ((rawByte & UnsignedBytes.MAX_POWER_OF_TWO) == 0) {
                     return j;
                 }
             }
@@ -2237,7 +2239,7 @@ public abstract class CodedInputStream {
             }
             byte[] bArr = this.buffer;
             this.pos = i + 4;
-            return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
+            return (bArr[i] & UnsignedBytes.MAX_VALUE) | ((bArr[i + 1] & UnsignedBytes.MAX_VALUE) << 8) | ((bArr[i + 2] & UnsignedBytes.MAX_VALUE) << 16) | ((bArr[i + 3] & UnsignedBytes.MAX_VALUE) << 24);
         }
 
         @Override // com.google.protobuf.CodedInputStream
@@ -3014,7 +3016,7 @@ public abstract class CodedInputStream {
                         i = i2 ^ (-128);
                     } else {
                         long j4 = 3 + j;
-                        int i3 = (UnsafeUtil.getByte(j3) << Ascii.f3532SO) ^ i2;
+                        int i3 = (UnsafeUtil.getByte(j3) << Ascii.SO) ^ i2;
                         if (i3 >= 0) {
                             i = i3 ^ 16256;
                         } else {
@@ -3025,7 +3027,7 @@ public abstract class CodedInputStream {
                             } else {
                                 j4 = 5 + j;
                                 byte b2 = UnsafeUtil.getByte(j5);
-                                int i5 = (i4 ^ (b2 << Ascii.f3525FS)) ^ 266354560;
+                                int i5 = (i4 ^ (b2 << Ascii.FS)) ^ 266354560;
                                 if (b2 < 0) {
                                     j5 = 6 + j;
                                     if (UnsafeUtil.getByte(j4) < 0) {
@@ -3079,7 +3081,7 @@ public abstract class CodedInputStream {
                         j = i ^ (-128);
                     } else {
                         long j7 = 3 + j4;
-                        int i2 = (UnsafeUtil.getByte(j6) << Ascii.f3532SO) ^ i;
+                        int i2 = (UnsafeUtil.getByte(j6) << Ascii.SO) ^ i;
                         if (i2 >= 0) {
                             j = i2 ^ 16256;
                             j6 = j7;
@@ -3144,8 +3146,8 @@ public abstract class CodedInputStream {
             long j = 0;
             for (int i = 0; i < 64; i += 7) {
                 byte rawByte = readRawByte();
-                j |= ((long) (rawByte & 127)) << i;
-                if ((rawByte & 128) == 0) {
+                j |= ((long) (rawByte & Ascii.DEL)) << i;
+                if ((rawByte & UnsignedBytes.MAX_POWER_OF_TWO) == 0) {
                     return j;
                 }
             }
@@ -3157,9 +3159,9 @@ public abstract class CodedInputStream {
             if (currentRemaining() >= 4) {
                 long j = this.currentByteBufferPos;
                 this.currentByteBufferPos = 4 + j;
-                return (UnsafeUtil.getByte(j) & 255) | ((UnsafeUtil.getByte(1 + j) & 255) << 8) | ((UnsafeUtil.getByte(2 + j) & 255) << 16) | ((UnsafeUtil.getByte(j + 3) & 255) << 24);
+                return (UnsafeUtil.getByte(j) & UnsignedBytes.MAX_VALUE) | ((UnsafeUtil.getByte(1 + j) & UnsignedBytes.MAX_VALUE) << 8) | ((UnsafeUtil.getByte(2 + j) & UnsignedBytes.MAX_VALUE) << 16) | ((UnsafeUtil.getByte(j + 3) & UnsignedBytes.MAX_VALUE) << 24);
             }
-            return ((readRawByte() & 255) << 24) | (readRawByte() & 255) | ((readRawByte() & 255) << 8) | ((readRawByte() & 255) << 16);
+            return ((readRawByte() & UnsignedBytes.MAX_VALUE) << 24) | (readRawByte() & UnsignedBytes.MAX_VALUE) | ((readRawByte() & UnsignedBytes.MAX_VALUE) << 8) | ((readRawByte() & UnsignedBytes.MAX_VALUE) << 16);
         }
 
         @Override // com.google.protobuf.CodedInputStream

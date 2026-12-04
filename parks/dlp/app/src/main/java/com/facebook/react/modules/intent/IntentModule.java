@@ -5,7 +5,7 @@ import android.content.ComponentName;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.net.Uri;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
+import com.disney.id.android.crypto.BasicCrypto;
 import com.facebook.fbreact.specs.NativeIntentAndroidSpec;
 import com.facebook.react.bridge.BaseJavaModule;
 import com.facebook.react.bridge.JSApplicationIllegalArgumentException;
@@ -16,6 +16,7 @@ import com.facebook.react.bridge.ReadableArray;
 import com.facebook.react.bridge.ReadableMap;
 import com.facebook.react.bridge.ReadableType;
 import com.facebook.react.module.annotations.ReactModule;
+import com.google.android.gms.common.internal.ImagesContract;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -26,9 +27,9 @@ import kotlin.jvm.internal.SourceDebugExtension;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @ReactModule(name = "IntentAndroid")
-@Metadata(m1835d1 = {"\u0000H\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\b\u0017\u0018\u0000 \u001e2\u00020\u0001:\u0001\u001eB\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\b\u0010\u000b\u001a\u00020\fH\u0016J\u0010\u0010\r\u001a\u00020\f2\u0006\u0010\u000e\u001a\u00020\nH\u0016J\u0010\u0010\u000f\u001a\u00020\f2\u0006\u0010\u000e\u001a\u00020\nH\u0002J\u001a\u0010\u0010\u001a\u00020\f2\b\u0010\u0011\u001a\u0004\u0018\u00010\u00122\u0006\u0010\u000e\u001a\u00020\nH\u0016J\u001a\u0010\u0013\u001a\u00020\f2\b\u0010\u0011\u001a\u0004\u0018\u00010\u00122\u0006\u0010\u000e\u001a\u00020\nH\u0016J\u0010\u0010\u0014\u001a\u00020\f2\u0006\u0010\u000e\u001a\u00020\nH\u0016J$\u0010\u0015\u001a\u00020\f2\b\u0010\u0016\u001a\u0004\u0018\u00010\u00122\b\u0010\u0017\u001a\u0004\u0018\u00010\u00182\u0006\u0010\u000e\u001a\u00020\nH\u0016J\u0018\u0010\u0019\u001a\u00020\f2\u0006\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u001dH\u0002R\u0010\u0010\u0006\u001a\u0004\u0018\u00010\u0007X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\b\u001a\b\u0012\u0004\u0012\u00020\n0\tX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u001f"}, m1836d2 = {"Lcom/facebook/react/modules/intent/IntentModule;", "Lcom/facebook/fbreact/specs/NativeIntentAndroidSpec;", "reactContext", "Lcom/facebook/react/bridge/ReactApplicationContext;", "<init>", "(Lcom/facebook/react/bridge/ReactApplicationContext;)V", "initialURLListener", "Lcom/facebook/react/bridge/LifecycleEventListener;", "pendingOpenURLPromises", "", "Lcom/facebook/react/bridge/Promise;", "invalidate", "", "getInitialURL", BaseJavaModule.METHOD_TYPE_PROMISE, "waitForActivityAndGetInitialURL", "openURL", "url", "", "canOpenURL", "openSettings", "sendIntent", "action", "extras", "Lcom/facebook/react/bridge/ReadableArray;", "sendOSIntent", "intent", "Landroid/content/Intent;", "useNewTaskFlag", "", "Companion", "ReactAndroid_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+@Metadata(d1 = {"\u0000H\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\b\u0017\u0018\u0000 \u001e2\u00020\u0001:\u0001\u001eB\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\b\u0010\u000b\u001a\u00020\fH\u0016J\u0010\u0010\r\u001a\u00020\f2\u0006\u0010\u000e\u001a\u00020\nH\u0016J\u0010\u0010\u000f\u001a\u00020\f2\u0006\u0010\u000e\u001a\u00020\nH\u0002J\u001a\u0010\u0010\u001a\u00020\f2\b\u0010\u0011\u001a\u0004\u0018\u00010\u00122\u0006\u0010\u000e\u001a\u00020\nH\u0016J\u001a\u0010\u0013\u001a\u00020\f2\b\u0010\u0011\u001a\u0004\u0018\u00010\u00122\u0006\u0010\u000e\u001a\u00020\nH\u0016J\u0010\u0010\u0014\u001a\u00020\f2\u0006\u0010\u000e\u001a\u00020\nH\u0016J$\u0010\u0015\u001a\u00020\f2\b\u0010\u0016\u001a\u0004\u0018\u00010\u00122\b\u0010\u0017\u001a\u0004\u0018\u00010\u00182\u0006\u0010\u000e\u001a\u00020\nH\u0016J\u0018\u0010\u0019\u001a\u00020\f2\u0006\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u001dH\u0002R\u0010\u0010\u0006\u001a\u0004\u0018\u00010\u0007X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\b\u001a\b\u0012\u0004\u0012\u00020\n0\tX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u001f"}, d2 = {"Lcom/facebook/react/modules/intent/IntentModule;", "Lcom/facebook/fbreact/specs/NativeIntentAndroidSpec;", "reactContext", "Lcom/facebook/react/bridge/ReactApplicationContext;", "<init>", "(Lcom/facebook/react/bridge/ReactApplicationContext;)V", "initialURLListener", "Lcom/facebook/react/bridge/LifecycleEventListener;", "pendingOpenURLPromises", "", "Lcom/facebook/react/bridge/Promise;", "invalidate", "", "getInitialURL", BaseJavaModule.METHOD_TYPE_PROMISE, "waitForActivityAndGetInitialURL", "openURL", ImagesContract.URL, "", "canOpenURL", "openSettings", "sendIntent", "action", "extras", "Lcom/facebook/react/bridge/ReadableArray;", "sendOSIntent", "intent", "Landroid/content/Intent;", "useNewTaskFlag", "", "Companion", "ReactAndroid_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nIntentModule.kt\nKotlin\n*S Kotlin\n*F\n+ 1 IntentModule.kt\ncom/facebook/react/modules/intent/IntentModule\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,271:1\n1#2:272\n*E\n"})
 public class IntentModule extends NativeIntentAndroidSpec {
 
@@ -44,7 +45,7 @@ public class IntentModule extends NativeIntentAndroidSpec {
     @NotNull
     private final List<Promise> pendingOpenURLPromises;
 
-    @Metadata(m1837k = 3, m1838mv = {2, 0, 0}, m1840xi = 48)
+    @Metadata(k = 3, mv = {2, 0, 0}, xi = 48)
     public /* synthetic */ class WhenMappings {
         public static final /* synthetic */ int[] $EnumSwitchMapping$0;
 
@@ -67,9 +68,9 @@ public class IntentModule extends NativeIntentAndroidSpec {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public IntentModule(@NotNull ReactApplicationContext reactContext) {
-        super(reactContext);
-        Intrinsics.checkNotNullParameter(reactContext, "reactContext");
+    public IntentModule(@NotNull ReactApplicationContext reactApplicationContext) {
+        super(reactApplicationContext);
+        Intrinsics.checkNotNullParameter(reactApplicationContext, "reactContext");
         this.pendingOpenURLPromises = new ArrayList();
     }
 
@@ -93,7 +94,7 @@ public class IntentModule extends NativeIntentAndroidSpec {
 
     @Override // com.facebook.fbreact.specs.NativeIntentAndroidSpec
     public void getInitialURL(@NotNull Promise promise) {
-        Intrinsics.checkNotNullParameter(promise, "promise");
+        Intrinsics.checkNotNullParameter(promise, BaseJavaModule.METHOD_TYPE_PROMISE);
         try {
             Activity currentActivity = getCurrentActivity();
             if (currentActivity == null) {
@@ -147,7 +148,7 @@ public class IntentModule extends NativeIntentAndroidSpec {
 
     @Override // com.facebook.fbreact.specs.NativeIntentAndroidSpec
     public void openURL(@Nullable String url, @NotNull Promise promise) {
-        Intrinsics.checkNotNullParameter(promise, "promise");
+        Intrinsics.checkNotNullParameter(promise, BaseJavaModule.METHOD_TYPE_PROMISE);
         if (url == null || url.length() == 0) {
             promise.reject(new JSApplicationIllegalArgumentException("Invalid URL: " + url));
             return;
@@ -162,7 +163,7 @@ public class IntentModule extends NativeIntentAndroidSpec {
 
     @Override // com.facebook.fbreact.specs.NativeIntentAndroidSpec
     public void canOpenURL(@Nullable String url, @NotNull Promise promise) {
-        Intrinsics.checkNotNullParameter(promise, "promise");
+        Intrinsics.checkNotNullParameter(promise, BaseJavaModule.METHOD_TYPE_PROMISE);
         if (url == null || url.length() == 0) {
             promise.reject(new JSApplicationIllegalArgumentException("Invalid URL: " + url));
             return;
@@ -179,7 +180,7 @@ public class IntentModule extends NativeIntentAndroidSpec {
 
     @Override // com.facebook.fbreact.specs.NativeIntentAndroidSpec
     public void openSettings(@NotNull Promise promise) {
-        Intrinsics.checkNotNullParameter(promise, "promise");
+        Intrinsics.checkNotNullParameter(promise, BaseJavaModule.METHOD_TYPE_PROMISE);
         try {
             Intent intent = new Intent();
             Activity currentActivity = getCurrentActivity();
@@ -202,15 +203,15 @@ public class IntentModule extends NativeIntentAndroidSpec {
 
     @Override // com.facebook.fbreact.specs.NativeIntentAndroidSpec
     public void sendIntent(@Nullable String action, @Nullable ReadableArray extras, @NotNull Promise promise) {
-        Intrinsics.checkNotNullParameter(promise, "promise");
+        Intrinsics.checkNotNullParameter(promise, BaseJavaModule.METHOD_TYPE_PROMISE);
         if (action == null || action.length() == 0) {
-            promise.reject(new JSApplicationIllegalArgumentException("Invalid Action: " + action + InstructionFileId.DOT));
+            promise.reject(new JSApplicationIllegalArgumentException("Invalid Action: " + action + "."));
             return;
         }
         Intent intent = new Intent(action);
         PackageManager packageManager = getReactApplicationContext().getPackageManager();
         if (packageManager == null || intent.resolveActivity(packageManager) == null) {
-            promise.reject(new JSApplicationIllegalArgumentException("Could not launch Intent with action " + action + InstructionFileId.DOT));
+            promise.reject(new JSApplicationIllegalArgumentException("Could not launch Intent with action " + action + "."));
             return;
         }
         if (extras != null) {
@@ -218,14 +219,14 @@ public class IntentModule extends NativeIntentAndroidSpec {
             for (int i = 0; i < size; i++) {
                 ReadableMap map = extras.getMap(i);
                 if (map != null) {
-                    String string = map.getString("key");
-                    int i2 = WhenMappings.$EnumSwitchMapping$0[map.getType("value").ordinal()];
+                    String string = map.getString(BasicCrypto.KEY_STORAGE_KEY);
+                    int i2 = WhenMappings.$EnumSwitchMapping$0[map.getType(EXTRA_MAP_KEY_FOR_VALUE).ordinal()];
                     if (i2 == 1) {
-                        intent.putExtra(string, map.getString("value"));
+                        intent.putExtra(string, map.getString(EXTRA_MAP_KEY_FOR_VALUE));
                     } else if (i2 == 2) {
-                        intent.putExtra(string, map.getDouble("value"));
+                        intent.putExtra(string, map.getDouble(EXTRA_MAP_KEY_FOR_VALUE));
                     } else if (i2 == 3) {
-                        intent.putExtra(string, map.getBoolean("value"));
+                        intent.putExtra(string, map.getBoolean(EXTRA_MAP_KEY_FOR_VALUE));
                     } else {
                         promise.reject(new JSApplicationIllegalArgumentException("Extra type for " + string + " not supported."));
                         return;

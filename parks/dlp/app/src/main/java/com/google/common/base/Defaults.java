@@ -1,17 +1,15 @@
 package com.google.common.base;
 
-import androidx.camera.video.AudioStats;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.common.annotations.GwtIncompatible;
 import com.google.common.annotations.J2ktIncompatible;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @J2ktIncompatible
 @GwtIncompatible
 public final class Defaults {
-    private static final Double DOUBLE_DEFAULT = Double.valueOf(AudioStats.AUDIO_AMPLITUDE_NONE);
-    private static final Float FLOAT_DEFAULT = Float.valueOf(BitmapDescriptorFactory.HUE_RED);
+    private static final Double DOUBLE_DEFAULT = Double.valueOf(0.0d);
+    private static final Float FLOAT_DEFAULT = Float.valueOf(0.0f);
 
     @CheckForNull
     public static <T> T defaultValue(Class<T> cls) {

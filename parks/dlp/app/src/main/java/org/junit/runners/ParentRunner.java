@@ -44,7 +44,7 @@ import org.junit.runners.model.TestClass;
 import org.junit.validator.AnnotationsValidator;
 import org.junit.validator.TestClassValidator;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class ParentRunner<T> extends Runner implements Filterable, Orderable {
     private static final List VALIDATORS = Collections.singletonList(new AnnotationsValidator());
     private final Lock childrenLock = new ReentrantLock();
@@ -208,16 +208,16 @@ public abstract class ParentRunner<T> extends Runner implements Filterable, Orde
         try {
             try {
                 statement.evaluate();
-            } catch (AssumptionViolatedException e) {
-                eachTestNotifier.addFailedAssumption(e);
             } catch (Throwable th) {
-                eachTestNotifier.addFailure(th);
+                eachTestNotifier.fireTestFinished();
+                throw th;
             }
-            eachTestNotifier.fireTestFinished();
+        } catch (AssumptionViolatedException e) {
+            eachTestNotifier.addFailedAssumption(e);
         } catch (Throwable th2) {
-            eachTestNotifier.fireTestFinished();
-            throw th2;
+            eachTestNotifier.addFailure(th2);
         }
+        eachTestNotifier.fireTestFinished();
     }
 
     protected Annotation[] getRunnerAnnotations() {
@@ -241,7 +241,7 @@ public abstract class ParentRunner<T> extends Runner implements Filterable, Orde
         return descriptionCreateSuiteDescription;
     }
 
-    @Override // org.junit.runner.Runner
+    @Override // org.junit.runner.Runner, io.cucumber.junit.PickleRunners.PickleRunner
     public void run(RunNotifier runNotifier) {
         EachTestNotifier eachTestNotifier = new EachTestNotifier(runNotifier, getDescription());
         eachTestNotifier.fireTestSuiteStarted();
@@ -250,16 +250,16 @@ public abstract class ParentRunner<T> extends Runner implements Filterable, Orde
                 try {
                     try {
                         classBlock(runNotifier).evaluate();
-                    } catch (AssumptionViolatedException e) {
-                        eachTestNotifier.addFailedAssumption(e);
+                    } catch (StoppedByUserException e) {
+                        throw e;
                     }
                 } catch (Throwable th) {
                     eachTestNotifier.addFailure(th);
                 }
-                eachTestNotifier.fireTestSuiteFinished();
-            } catch (StoppedByUserException e2) {
-                throw e2;
+            } catch (AssumptionViolatedException e2) {
+                eachTestNotifier.addFailedAssumption(e2);
             }
+            eachTestNotifier.fireTestSuiteFinished();
         } catch (Throwable th2) {
             eachTestNotifier.fireTestSuiteFinished();
             throw th2;
@@ -399,8 +399,8 @@ public abstract class ParentRunner<T> extends Runner implements Filterable, Orde
 
         @Override // org.junit.runners.model.MemberValueConsumer
         public void accept(FrameworkMember frameworkMember, TestRule testRule) {
-            ClassRule classRule = (ClassRule) frameworkMember.getAnnotation(ClassRule.class);
-            this.entries.add(new RuleContainer.RuleEntry(testRule, 1, classRule != null ? Integer.valueOf(classRule.order()) : null));
+            ClassRule annotation = frameworkMember.getAnnotation(ClassRule.class);
+            this.entries.add(new RuleContainer.RuleEntry(testRule, 1, annotation != null ? Integer.valueOf(annotation.order()) : null));
         }
 
         public List getOrderedRules() {

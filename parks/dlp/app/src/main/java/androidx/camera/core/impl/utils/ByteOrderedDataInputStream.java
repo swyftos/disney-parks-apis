@@ -7,9 +7,8 @@ import java.io.EOFException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteOrder;
-import org.bouncycastle.asn1.cmc.BodyPartID;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class ByteOrderedDataInputStream extends InputStream implements DataInput {
     private ByteOrder mByteOrder;
     private final DataInputStream mDataInputStream;
@@ -209,7 +208,7 @@ final class ByteOrderedDataInputStream extends InputStream implements DataInput 
     }
 
     public long readUnsignedInt() {
-        return ((long) readInt()) & BodyPartID.bodyIdMax;
+        return ((long) readInt()) & 4294967295L;
     }
 
     @Override // java.io.DataInput

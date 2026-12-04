@@ -5,7 +5,7 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.reflect.jvm.internal.impl.types.Variance;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class TypeSystemContextKt {
 
     public /* synthetic */ class WhenMappings {
@@ -29,8 +29,9 @@ public final class TypeSystemContextKt {
         }
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
     @NotNull
-    public static final TypeVariance convertVariance(@NotNull Variance variance) {
+    public static final TypeVariance convertVariance(@NotNull Variance variance) throws NoWhenBranchMatchedException {
         Intrinsics.checkNotNullParameter(variance, "<this>");
         int i = WhenMappings.$EnumSwitchMapping$0[variance.ordinal()];
         if (i == 1) {

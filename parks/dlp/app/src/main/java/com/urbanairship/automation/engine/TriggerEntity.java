@@ -4,22 +4,19 @@ import androidx.annotation.RestrictTo;
 import androidx.room.Entity;
 import androidx.room.TypeConverters;
 import ch.qos.logback.core.CoreConstants;
-import com.dlp.BluetoothManager;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
 import com.urbanairship.automation.engine.triggerprocessor.TriggerData;
 import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonTypeConverters;
 import com.urbanairship.json.JsonValue;
-import com.urbanairship.json.matchers.ExactValueMatcher;
 import kotlin.Metadata;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 @TypeConverters({JsonTypeConverters.class})
-@Metadata(m1835d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0010\n\u0002\u0010\u000b\n\u0002\b\u0005\b\u0081\b\u0018\u00002\u00020\u0001B\u000f\b\u0016\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004B'\u0012\b\b\u0002\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00020\b\u0012\u0006\u0010\t\u001a\u00020\b\u0012\u0006\u0010\n\u001a\u00020\u000b¢\u0006\u0002\u0010\fJ\t\u0010\u0016\u001a\u00020\u0006HÆ\u0003J\t\u0010\u0017\u001a\u00020\bHÆ\u0003J\t\u0010\u0018\u001a\u00020\bHÆ\u0003J\t\u0010\u0019\u001a\u00020\u000bHÆ\u0003J1\u0010\u001a\u001a\u00020\u00002\b\b\u0002\u0010\u0005\u001a\u00020\u00062\b\b\u0002\u0010\u0007\u001a\u00020\b2\b\b\u0002\u0010\t\u001a\u00020\b2\b\b\u0002\u0010\n\u001a\u00020\u000bHÆ\u0001J\u0013\u0010\u001b\u001a\u00020\u001c2\b\u0010\u001d\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u001e\u001a\u00020\u0006HÖ\u0001J\t\u0010\u001f\u001a\u00020\bHÖ\u0001J\u0006\u0010 \u001a\u00020\u0003R\u001e\u0010\u0005\u001a\u00020\u00068\u0006@\u0006X\u0087\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\r\u0010\u000e\"\u0004\b\u000f\u0010\u0010R\u0011\u0010\t\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R\u0011\u0010\n\u001a\u00020\u000b¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014R\u0011\u0010\u0007\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0012¨\u0006!"}, m1836d2 = {"Lcom/urbanairship/automation/engine/TriggerEntity;", "", "triggerData", "Lcom/urbanairship/automation/engine/triggerprocessor/TriggerData;", "(Lcom/urbanairship/automation/engine/triggerprocessor/TriggerData;)V", "id", "", "triggerId", "", "scheduleId", BluetoothManager.BLE_STATUS_PARAM, "Lcom/urbanairship/json/JsonValue;", "(ILjava/lang/String;Ljava/lang/String;Lcom/urbanairship/json/JsonValue;)V", "getId", "()I", "setId", "(I)V", "getScheduleId", "()Ljava/lang/String;", "getState", "()Lcom/urbanairship/json/JsonValue;", "getTriggerId", "component1", "component2", "component3", "component4", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "hashCode", "toString", "toTriggerData", "urbanairship-automation_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+@Metadata(d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0010\n\u0002\u0010\u000b\n\u0002\b\u0005\b\u0081\b\u0018\u00002\u00020\u0001B\u000f\b\u0016\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004B'\u0012\b\b\u0002\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00020\b\u0012\u0006\u0010\t\u001a\u00020\b\u0012\u0006\u0010\n\u001a\u00020\u000b¢\u0006\u0002\u0010\fJ\t\u0010\u0016\u001a\u00020\u0006HÆ\u0003J\t\u0010\u0017\u001a\u00020\bHÆ\u0003J\t\u0010\u0018\u001a\u00020\bHÆ\u0003J\t\u0010\u0019\u001a\u00020\u000bHÆ\u0003J1\u0010\u001a\u001a\u00020\u00002\b\b\u0002\u0010\u0005\u001a\u00020\u00062\b\b\u0002\u0010\u0007\u001a\u00020\b2\b\b\u0002\u0010\t\u001a\u00020\b2\b\b\u0002\u0010\n\u001a\u00020\u000bHÆ\u0001J\u0013\u0010\u001b\u001a\u00020\u001c2\b\u0010\u001d\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u001e\u001a\u00020\u0006HÖ\u0001J\t\u0010\u001f\u001a\u00020\bHÖ\u0001J\u0006\u0010 \u001a\u00020\u0003R\u001e\u0010\u0005\u001a\u00020\u00068\u0006@\u0006X\u0087\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\r\u0010\u000e\"\u0004\b\u000f\u0010\u0010R\u0011\u0010\t\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R\u0011\u0010\n\u001a\u00020\u000b¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014R\u0011\u0010\u0007\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0012¨\u0006!"}, d2 = {"Lcom/urbanairship/automation/engine/TriggerEntity;", "", "triggerData", "Lcom/urbanairship/automation/engine/triggerprocessor/TriggerData;", "(Lcom/urbanairship/automation/engine/triggerprocessor/TriggerData;)V", "id", "", "triggerId", "", "scheduleId", "state", "Lcom/urbanairship/json/JsonValue;", "(ILjava/lang/String;Ljava/lang/String;Lcom/urbanairship/json/JsonValue;)V", "getId", "()I", "setId", "(I)V", "getScheduleId", "()Ljava/lang/String;", "getState", "()Lcom/urbanairship/json/JsonValue;", "getTriggerId", "component1", "component2", "component3", "component4", "copy", "equals", "", "other", "hashCode", "toString", "toTriggerData", "urbanairship-automation_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 @Entity(tableName = "automation_trigger_data")
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public final /* data */ class TriggerEntity {
@@ -95,14 +92,14 @@ public final /* data */ class TriggerEntity {
         return "TriggerEntity(id=" + this.id + ", triggerId=" + this.triggerId + ", scheduleId=" + this.scheduleId + ", state=" + this.state + CoreConstants.RIGHT_PARENTHESIS_CHAR;
     }
 
-    public TriggerEntity(int i, @NotNull String triggerId, @NotNull String scheduleId, @NotNull JsonValue state) {
-        Intrinsics.checkNotNullParameter(triggerId, "triggerId");
-        Intrinsics.checkNotNullParameter(scheduleId, "scheduleId");
-        Intrinsics.checkNotNullParameter(state, "state");
+    public TriggerEntity(int i, @NotNull String str, @NotNull String str2, @NotNull JsonValue jsonValue) {
+        Intrinsics.checkNotNullParameter(str, "triggerId");
+        Intrinsics.checkNotNullParameter(str2, "scheduleId");
+        Intrinsics.checkNotNullParameter(jsonValue, "state");
         this.id = i;
-        this.triggerId = triggerId;
-        this.scheduleId = scheduleId;
-        this.state = state;
+        this.triggerId = str;
+        this.scheduleId = str2;
+        this.state = jsonValue;
     }
 
     public /* synthetic */ TriggerEntity(int i, String str, String str2, JsonValue jsonValue, int i2, DefaultConstructorMarker defaultConstructorMarker) {
@@ -134,7 +131,7 @@ public final /* data */ class TriggerEntity {
 
     /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
     public TriggerEntity(@NotNull TriggerData triggerData) {
-        this(0, triggerData.getTriggerId(), triggerData.getScheduleId(), triggerData.getJsonValue(), 1, null);
+        this(0, triggerData.getTriggerId(), triggerData.getScheduleId(), triggerData.toJsonValue(), 1, null);
         Intrinsics.checkNotNullParameter(triggerData, "triggerData");
     }
 

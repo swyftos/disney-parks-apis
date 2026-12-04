@@ -11,7 +11,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class UndirectedMultiNetworkConnections extends AbstractUndirectedNetworkConnections {
     private transient Reference adjacentNodesReference;
 
@@ -19,8 +19,7 @@ final class UndirectedMultiNetworkConnections extends AbstractUndirectedNetworkC
         super(map);
     }
 
-    /* JADX INFO: renamed from: of */
-    static UndirectedMultiNetworkConnections m1634of() {
+    static UndirectedMultiNetworkConnections of() {
         return new UndirectedMultiNetworkConnections(new HashMap(2, 1.0f));
     }
 

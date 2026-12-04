@@ -6,7 +6,6 @@ import android.os.Bundle;
 import android.os.Looper;
 import android.util.Log;
 import androidx.collection.ArrayMap;
-import androidx.media3.common.C0740C;
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailabilityLight;
 import com.google.android.gms.common.api.Api;
@@ -25,7 +24,7 @@ import java.util.WeakHashMap;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.Lock;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zaaa implements zaca {
     private final Context zaa;
     private final zabe zab;
@@ -193,7 +192,7 @@ final class zaaa implements zaca {
         if (client == null) {
             return null;
         }
-        return PendingIntent.getActivity(this.zaa, System.identityHashCode(this.zab), client.getSignInIntent(), com.google.android.gms.internal.base.zap.zaa | C0740C.BUFFER_FLAG_FIRST_SAMPLE);
+        return PendingIntent.getActivity(this.zaa, System.identityHashCode(this.zab), client.getSignInIntent(), com.google.android.gms.internal.base.zap.zaa | 134217728);
     }
 
     @Override // com.google.android.gms.common.api.internal.zaca

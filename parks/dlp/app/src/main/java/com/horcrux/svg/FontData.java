@@ -1,12 +1,11 @@
 package com.horcrux.svg;
 
-import androidx.camera.video.AudioStats;
-import com.contentsquare.android.api.Currencies;
 import com.facebook.react.bridge.ReadableMap;
 import com.facebook.react.bridge.ReadableType;
-import com.facebook.react.uimanager.ViewProps;
+import com.google.firebase.iid.ServiceStarter;
+import com.google.mlkit.common.MlKitException;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class FontData {
     static final double DEFAULT_FONT_SIZE = 12.0d;
     private static final double DEFAULT_KERNING = 0.0d;
@@ -45,7 +44,7 @@ class FontData {
 
         private static int bolder(int i) {
             if (i < 350) {
-                return 400;
+                return normal;
             }
             if (i < 550) {
                 return 700;
@@ -63,7 +62,10 @@ class FontData {
             if (i < 550) {
                 return 100;
             }
-            return i < 750 ? 400 : 700;
+            if (i < 750) {
+                return normal;
+            }
+            return 700;
         }
 
         AbsoluteFontWeight() {
@@ -80,7 +82,7 @@ class FontData {
             TextProperties.FontWeight fontWeight8 = TextProperties.FontWeight.w800;
             TextProperties.FontWeight fontWeight9 = TextProperties.FontWeight.w900;
             WEIGHTS = new TextProperties.FontWeight[]{fontWeight, fontWeight, fontWeight2, fontWeight3, fontWeight4, fontWeight5, fontWeight6, fontWeight7, fontWeight8, fontWeight9, fontWeight9};
-            absoluteFontWeights = new int[]{400, 700, 100, 200, 300, 400, 500, 600, 700, Currencies.UGX, 900};
+            absoluteFontWeights = new int[]{normal, 700, 100, MlKitException.CODE_SCANNER_UNAVAILABLE, MlKitException.LOW_LIGHT_AUTO_EXPOSURE_COMPUTATION_FAILURE, normal, ServiceStarter.ERROR_UNKNOWN, 600, 700, 800, 900};
         }
 
         static TextProperties.FontWeight nearestFontWeight(int i) {
@@ -110,10 +112,10 @@ class FontData {
         this.textAnchor = TextProperties.TextAnchor.start;
         this.textDecoration = TextProperties.TextDecoration.None;
         this.manualKerning = false;
-        this.kerning = AudioStats.AUDIO_AMPLITUDE_NONE;
+        this.kerning = 0.0d;
         this.fontSize = DEFAULT_FONT_SIZE;
-        this.wordSpacing = AudioStats.AUDIO_AMPLITUDE_NONE;
-        this.letterSpacing = AudioStats.AUDIO_AMPLITUDE_NONE;
+        this.wordSpacing = 0.0d;
+        this.letterSpacing = 0.0d;
     }
 
     private double toAbsolute(ReadableMap readableMap, String str, double d, double d2, double d3) {
@@ -148,16 +150,16 @@ class FontData {
         double absolute;
         double absolute2;
         double d2 = fontData.fontSize;
-        if (readableMap.hasKey(ViewProps.FONT_SIZE)) {
-            this.fontSize = toAbsolute(readableMap, ViewProps.FONT_SIZE, 1.0d, d2, d2);
+        if (readableMap.hasKey("fontSize")) {
+            this.fontSize = toAbsolute(readableMap, "fontSize", 1.0d, d2, d2);
         } else {
             this.fontSize = d2;
         }
-        if (readableMap.hasKey(ViewProps.FONT_WEIGHT)) {
-            if (readableMap.getType(ViewProps.FONT_WEIGHT) == ReadableType.Number) {
-                handleNumericWeight(fontData, readableMap.getDouble(ViewProps.FONT_WEIGHT));
+        if (readableMap.hasKey("fontWeight")) {
+            if (readableMap.getType("fontWeight") == ReadableType.Number) {
+                handleNumericWeight(fontData, readableMap.getDouble("fontWeight"));
             } else {
-                String string3 = readableMap.getString(ViewProps.FONT_WEIGHT);
+                String string3 = readableMap.getString("fontWeight");
                 if (TextProperties.FontWeight.hasEnum(string3)) {
                     int iFrom = AbsoluteFontWeight.from(TextProperties.FontWeight.get(string3), fontData);
                     this.absoluteFontWeight = iFrom;
@@ -172,8 +174,8 @@ class FontData {
             setInheritedWeight(fontData);
         }
         this.fontData = readableMap.hasKey(FONT_DATA) ? readableMap.getMap(FONT_DATA) : fontData.fontData;
-        this.fontFamily = readableMap.hasKey(ViewProps.FONT_FAMILY) ? readableMap.getString(ViewProps.FONT_FAMILY) : fontData.fontFamily;
-        this.fontStyle = readableMap.hasKey(ViewProps.FONT_STYLE) ? TextProperties.FontStyle.valueOf(readableMap.getString(ViewProps.FONT_STYLE)) : fontData.fontStyle;
+        this.fontFamily = readableMap.hasKey("fontFamily") ? readableMap.getString("fontFamily") : fontData.fontFamily;
+        this.fontStyle = readableMap.hasKey("fontStyle") ? TextProperties.FontStyle.valueOf(readableMap.getString("fontStyle")) : fontData.fontStyle;
         if (readableMap.hasKey(FONT_FEATURE_SETTINGS)) {
             string = readableMap.getString(FONT_FEATURE_SETTINGS);
         } else {
@@ -206,15 +208,15 @@ class FontData {
         this.textDecoration = textDecoration;
         boolean zHasKey = readableMap.hasKey(KERNING);
         this.manualKerning = zHasKey || fontData.manualKerning;
-        this.kerning = zHasKey ? toAbsolute(readableMap, KERNING, d, this.fontSize, AudioStats.AUDIO_AMPLITUDE_NONE) : fontData.kerning;
+        this.kerning = zHasKey ? toAbsolute(readableMap, KERNING, d, this.fontSize, 0.0d) : fontData.kerning;
         if (readableMap.hasKey(WORD_SPACING)) {
-            absolute = toAbsolute(readableMap, WORD_SPACING, d, this.fontSize, AudioStats.AUDIO_AMPLITUDE_NONE);
+            absolute = toAbsolute(readableMap, WORD_SPACING, d, this.fontSize, 0.0d);
         } else {
             absolute = fontData.wordSpacing;
         }
         this.wordSpacing = absolute;
-        if (readableMap.hasKey("letterSpacing")) {
-            absolute2 = toAbsolute(readableMap, "letterSpacing", d, this.fontSize, AudioStats.AUDIO_AMPLITUDE_NONE);
+        if (readableMap.hasKey(LETTER_SPACING)) {
+            absolute2 = toAbsolute(readableMap, LETTER_SPACING, d, this.fontSize, 0.0d);
         } else {
             absolute2 = fontData.letterSpacing;
         }

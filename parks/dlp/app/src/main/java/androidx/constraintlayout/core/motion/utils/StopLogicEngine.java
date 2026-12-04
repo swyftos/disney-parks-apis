@@ -1,8 +1,6 @@
 package androidx.constraintlayout.core.motion.utils;
 
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class StopLogicEngine implements StopEngine {
     private boolean mBackwards = false;
     private boolean mDone = false;
@@ -72,7 +70,7 @@ public class StopLogicEngine implements StopEngine {
         } else {
             int i = this.mNumberOfStages;
             if (i == 1) {
-                return BitmapDescriptorFactory.HUE_RED;
+                return 0.0f;
             }
             f -= f4;
             f4 = this.mStage2Duration;
@@ -159,20 +157,20 @@ public class StopLogicEngine implements StopEngine {
 
     private void setup(float f, float f2, float f3, float f4, float f5) {
         this.mDone = false;
-        if (f == BitmapDescriptorFactory.HUE_RED) {
+        if (f == 0.0f) {
             f = 1.0E-4f;
         }
         this.mStage1Velocity = f;
         float f6 = f / f3;
         float f7 = (f6 * f) / 2.0f;
-        if (f < BitmapDescriptorFactory.HUE_RED) {
+        if (f < 0.0f) {
             float fSqrt = (float) Math.sqrt((f2 - ((((-f) / f3) * f) / 2.0f)) * f3);
             if (fSqrt < f4) {
                 this.mType = "backward accelerate, decelerate";
                 this.mNumberOfStages = 2;
                 this.mStage1Velocity = f;
                 this.mStage2Velocity = fSqrt;
-                this.mStage3Velocity = BitmapDescriptorFactory.HUE_RED;
+                this.mStage3Velocity = 0.0f;
                 float f8 = (fSqrt - f) / f3;
                 this.mStage1Duration = f8;
                 this.mStage2Duration = fSqrt / f3;
@@ -202,7 +200,7 @@ public class StopLogicEngine implements StopEngine {
             this.mType = "hard stop";
             this.mNumberOfStages = 1;
             this.mStage1Velocity = f;
-            this.mStage2Velocity = BitmapDescriptorFactory.HUE_RED;
+            this.mStage2Velocity = 0.0f;
             this.mStage1EndPosition = f2;
             this.mStage1Duration = (2.0f * f2) / f;
             return;
@@ -214,7 +212,7 @@ public class StopLogicEngine implements StopEngine {
             this.mNumberOfStages = 2;
             this.mStage1Velocity = f;
             this.mStage2Velocity = f;
-            this.mStage3Velocity = BitmapDescriptorFactory.HUE_RED;
+            this.mStage3Velocity = 0.0f;
             this.mStage1EndPosition = f13;
             this.mStage2EndPosition = f2;
             this.mStage1Duration = f14;
@@ -231,7 +229,7 @@ public class StopLogicEngine implements StopEngine {
             this.mNumberOfStages = 2;
             this.mStage1Velocity = f;
             this.mStage2Velocity = fSqrt2;
-            this.mStage3Velocity = BitmapDescriptorFactory.HUE_RED;
+            this.mStage3Velocity = 0.0f;
             this.mStage1Duration = f15;
             this.mStage2Duration = f16;
             this.mStage1EndPosition = ((f + fSqrt2) * f15) / 2.0f;

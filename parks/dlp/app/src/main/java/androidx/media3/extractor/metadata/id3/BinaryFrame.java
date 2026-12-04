@@ -7,7 +7,7 @@ import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class BinaryFrame extends Id3Frame {
     public static final Parcelable.Creator<BinaryFrame> CREATOR = new Parcelable.Creator() { // from class: androidx.media3.extractor.metadata.id3.BinaryFrame.1
@@ -41,16 +41,16 @@ public final class BinaryFrame extends Id3Frame {
             return false;
         }
         BinaryFrame binaryFrame = (BinaryFrame) obj;
-        return this.f131id.equals(binaryFrame.f131id) && Arrays.equals(this.data, binaryFrame.data);
+        return this.id.equals(binaryFrame.id) && Arrays.equals(this.data, binaryFrame.data);
     }
 
     public int hashCode() {
-        return ((527 + this.f131id.hashCode()) * 31) + Arrays.hashCode(this.data);
+        return ((527 + this.id.hashCode()) * 31) + Arrays.hashCode(this.data);
     }
 
     @Override // android.os.Parcelable
     public void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.f131id);
+        parcel.writeString(this.id);
         parcel.writeByteArray(this.data);
     }
 }

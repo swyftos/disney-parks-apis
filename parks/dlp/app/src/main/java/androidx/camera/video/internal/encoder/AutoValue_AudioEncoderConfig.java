@@ -2,7 +2,7 @@ package androidx.camera.video.internal.encoder;
 
 import androidx.camera.core.impl.Timebase;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class AutoValue_AudioEncoderConfig extends AudioEncoderConfig {
     private final int bitrate;
     private final int channelCount;

@@ -1,11 +1,10 @@
 package com.google.common.math;
 
-import androidx.camera.video.AudioStats;
 import com.google.common.annotations.GwtIncompatible;
 import com.google.common.annotations.J2ktIncompatible;
 import com.google.common.base.Preconditions;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @J2ktIncompatible
 @GwtIncompatible
 public abstract class LinearTransformation {
@@ -25,34 +24,30 @@ public abstract class LinearTransformation {
     }
 
     public static final class LinearTransformationBuilder {
-
-        /* JADX INFO: renamed from: x1 */
-        private final double f3563x1;
-
-        /* JADX INFO: renamed from: y1 */
-        private final double f3564y1;
+        private final double x1;
+        private final double y1;
 
         private LinearTransformationBuilder(double d, double d2) {
-            this.f3563x1 = d;
-            this.f3564y1 = d2;
+            this.x1 = d;
+            this.y1 = d2;
         }
 
         public LinearTransformation and(double d, double d2) {
             Preconditions.checkArgument(DoubleUtils.isFinite(d) && DoubleUtils.isFinite(d2));
-            double d3 = this.f3563x1;
+            double d3 = this.x1;
             if (d == d3) {
-                Preconditions.checkArgument(d2 != this.f3564y1);
-                return new VerticalLinearTransformation(this.f3563x1);
+                Preconditions.checkArgument(d2 != this.y1);
+                return new VerticalLinearTransformation(this.x1);
             }
-            return withSlope((d2 - this.f3564y1) / (d - d3));
+            return withSlope((d2 - this.y1) / (d - d3));
         }
 
         public LinearTransformation withSlope(double d) {
             Preconditions.checkArgument(!Double.isNaN(d));
             if (DoubleUtils.isFinite(d)) {
-                return new RegularLinearTransformation(d, this.f3564y1 - (this.f3563x1 * d));
+                return new RegularLinearTransformation(d, this.y1 - (this.x1 * d));
             }
-            return new VerticalLinearTransformation(this.f3563x1);
+            return new VerticalLinearTransformation(this.x1);
         }
     }
 
@@ -63,7 +58,7 @@ public abstract class LinearTransformation {
 
     public static LinearTransformation horizontal(double d) {
         Preconditions.checkArgument(DoubleUtils.isFinite(d));
-        return new RegularLinearTransformation(AudioStats.AUDIO_AMPLITUDE_NONE, d);
+        return new RegularLinearTransformation(0.0d, d);
     }
 
     public static LinearTransformation forNaN() {
@@ -94,7 +89,7 @@ public abstract class LinearTransformation {
 
         @Override // com.google.common.math.LinearTransformation
         public boolean isHorizontal() {
-            return this.slope == AudioStats.AUDIO_AMPLITUDE_NONE;
+            return this.slope == 0.0d;
         }
 
         @Override // com.google.common.math.LinearTransformation
@@ -124,7 +119,7 @@ public abstract class LinearTransformation {
 
         private LinearTransformation createInverse() {
             double d = this.slope;
-            if (d != AudioStats.AUDIO_AMPLITUDE_NONE) {
+            if (d != 0.0d) {
                 return new RegularLinearTransformation(1.0d / d, (this.yIntercept * (-1.0d)) / d, this);
             }
             return new VerticalLinearTransformation(this.yIntercept, this);
@@ -133,9 +128,7 @@ public abstract class LinearTransformation {
 
     private static final class VerticalLinearTransformation extends LinearTransformation {
         LinearTransformation inverse;
-
-        /* JADX INFO: renamed from: x */
-        final double f3565x;
+        final double x;
 
         @Override // com.google.common.math.LinearTransformation
         public boolean isHorizontal() {
@@ -148,12 +141,12 @@ public abstract class LinearTransformation {
         }
 
         VerticalLinearTransformation(double d) {
-            this.f3565x = d;
+            this.x = d;
             this.inverse = null;
         }
 
         VerticalLinearTransformation(double d, LinearTransformation linearTransformation) {
-            this.f3565x = d;
+            this.x = d;
             this.inverse = linearTransformation;
         }
 
@@ -179,11 +172,11 @@ public abstract class LinearTransformation {
         }
 
         public String toString() {
-            return String.format("x = %g", Double.valueOf(this.f3565x));
+            return String.format("x = %g", Double.valueOf(this.x));
         }
 
         private LinearTransformation createInverse() {
-            return new RegularLinearTransformation(AudioStats.AUDIO_AMPLITUDE_NONE, this.f3565x, this);
+            return new RegularLinearTransformation(0.0d, this.x, this);
         }
     }
 

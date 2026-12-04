@@ -1,10 +1,9 @@
 package com.urbanairship.android.layout.property;
 
 import androidx.annotation.NonNull;
-import com.facebook.react.uimanager.ViewProps;
 import com.urbanairship.json.JsonMap;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class Margin {
     public static Margin NONE = new Margin(0, 0, 0, 0);
     private final int bottom;
@@ -21,7 +20,7 @@ public class Margin {
 
     @NonNull
     public static Margin fromJson(@NonNull JsonMap jsonMap) {
-        return new Margin(jsonMap.opt(ViewProps.TOP).getInt(0), jsonMap.opt(ViewProps.BOTTOM).getInt(0), jsonMap.opt(ViewProps.START).getInt(0), jsonMap.opt(ViewProps.END).getInt(0));
+        return new Margin(jsonMap.opt("top").getInt(0), jsonMap.opt("bottom").getInt(0), jsonMap.opt("start").getInt(0), jsonMap.opt("end").getInt(0));
     }
 
     public int getTop() {

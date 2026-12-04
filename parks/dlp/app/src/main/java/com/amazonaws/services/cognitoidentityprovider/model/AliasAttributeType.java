@@ -1,12 +1,13 @@
 package com.amazonaws.services.cognitoidentityprovider.model;
 
+import com.amazonaws.regions.ServiceAbbreviations;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public enum AliasAttributeType {
     Phone_number("phone_number"),
-    Email("email"),
+    Email(ServiceAbbreviations.Email),
     Preferred_username("preferred_username");
 
     private static final Map enumMap;
@@ -19,7 +20,7 @@ public enum AliasAttributeType {
         HashMap map = new HashMap();
         enumMap = map;
         map.put("phone_number", aliasAttributeType);
-        map.put("email", aliasAttributeType2);
+        map.put(ServiceAbbreviations.Email, aliasAttributeType2);
         map.put("preferred_username", aliasAttributeType3);
     }
 

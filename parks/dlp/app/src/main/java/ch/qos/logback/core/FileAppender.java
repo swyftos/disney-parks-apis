@@ -11,7 +11,7 @@ import java.nio.channels.FileChannel;
 import java.nio.channels.FileLock;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class FileAppender<E> extends OutputStreamAppender<E> {
     protected static String COLLISION_WITH_EARLIER_APPENDER_URL = "http://logback.qos.ch/codes.html#earlier_fa_collision";
     public static final long DEFAULT_BUFFER_SIZE = 8192;
@@ -20,7 +20,7 @@ public class FileAppender<E> extends OutputStreamAppender<E> {
     private boolean prudent = false;
     private boolean initialized = false;
     private boolean lazyInit = false;
-    private FileSize bufferSize = new FileSize(8192);
+    private FileSize bufferSize = new FileSize(DEFAULT_BUFFER_SIZE);
 
     private String getAbsoluteFilePath(String str) {
         return (!EnvUtil.isAndroidOS() || new File(str).isAbsolute()) ? str : FileUtil.prefixRelativePath(this.context.getProperty(CoreConstants.DATA_DIR_KEY), str);

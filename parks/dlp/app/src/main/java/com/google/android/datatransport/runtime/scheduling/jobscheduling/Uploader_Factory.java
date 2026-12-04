@@ -9,7 +9,7 @@ import com.google.android.datatransport.runtime.time.Clock;
 import java.util.concurrent.Executor;
 import javax.inject.Provider;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class Uploader_Factory implements Factory<Uploader> {
     private final Provider backendRegistryProvider;
     private final Provider clockProvider;
@@ -29,10 +29,9 @@ public final class Uploader_Factory implements Factory<Uploader> {
         this.clockProvider = provider7;
     }
 
-    @Override // javax.inject.Provider
-    /* JADX INFO: renamed from: get */
-    public Uploader get2() {
-        return newInstance((Context) this.contextProvider.get2(), (BackendRegistry) this.backendRegistryProvider.get2(), (EventStore) this.eventStoreProvider.get2(), (WorkScheduler) this.workSchedulerProvider.get2(), (Executor) this.executorProvider.get2(), (SynchronizationGuard) this.guardProvider.get2(), (Clock) this.clockProvider.get2());
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public Uploader m1776get() {
+        return newInstance((Context) this.contextProvider.get(), (BackendRegistry) this.backendRegistryProvider.get(), (EventStore) this.eventStoreProvider.get(), (WorkScheduler) this.workSchedulerProvider.get(), (Executor) this.executorProvider.get(), (SynchronizationGuard) this.guardProvider.get(), (Clock) this.clockProvider.get());
     }
 
     public static Uploader_Factory create(Provider<Context> provider, Provider<BackendRegistry> provider2, Provider<EventStore> provider3, Provider<WorkScheduler> provider4, Provider<Executor> provider5, Provider<SynchronizationGuard> provider6, Provider<Clock> provider7) {

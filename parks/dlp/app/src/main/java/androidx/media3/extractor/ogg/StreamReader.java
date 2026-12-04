@@ -1,6 +1,6 @@
 package androidx.media3.extractor.ogg;
 
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.Format;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.ParsableByteArray;
@@ -12,7 +12,7 @@ import androidx.media3.extractor.SeekMap;
 import androidx.media3.extractor.TrackOutput;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 abstract class StreamReader {
     private long currentGranule;
     private ExtractorOutput extractorOutput;
@@ -191,7 +191,7 @@ abstract class StreamReader {
 
         @Override // androidx.media3.extractor.ogg.OggSeeker
         public SeekMap createSeekMap() {
-            return new SeekMap.Unseekable(C0740C.TIME_UNSET);
+            return new SeekMap.Unseekable(C.TIME_UNSET);
         }
     }
 }

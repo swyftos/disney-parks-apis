@@ -9,7 +9,7 @@ import java.util.concurrent.Executor;
 import okhttp3.Request;
 import okio.Timeout;
 
-/* JADX INFO: loaded from: classes7.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class DefaultCallAdapterFactory extends CallAdapter.Factory {
     private final Executor callbackExecutor;
 
@@ -53,14 +53,14 @@ final class DefaultCallAdapterFactory extends CallAdapter.Factory {
         @Override // retrofit2.Call
         public void enqueue(Callback callback) {
             Objects.requireNonNull(callback, "callback == null");
-            this.delegate.enqueue(new C81221(callback));
+            this.delegate.enqueue(new AnonymousClass1(callback));
         }
 
-        /* JADX INFO: renamed from: retrofit2.DefaultCallAdapterFactory$ExecutorCallbackCall$1 */
-        class C81221 implements Callback {
+        /* JADX INFO: renamed from: retrofit2.DefaultCallAdapterFactory$ExecutorCallbackCall$1, reason: invalid class name */
+        class AnonymousClass1 implements Callback {
             final /* synthetic */ Callback val$callback;
 
-            C81221(Callback callback) {
+            AnonymousClass1(Callback callback) {
                 this.val$callback = callback;
             }
 

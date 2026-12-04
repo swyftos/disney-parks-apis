@@ -3,7 +3,7 @@ package com.urbanairship.android.framework.proxy.proxies;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final class FeatureFlagManagerProxy$ResultCacheProxy$flag$1 extends ContinuationImpl {
     int label;
     /* synthetic */ Object result;
@@ -15,7 +15,6 @@ final class FeatureFlagManagerProxy$ResultCacheProxy$flag$1 extends Continuation
         this.this$0 = resultCacheProxy;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         this.result = obj;
         this.label |= Integer.MIN_VALUE;

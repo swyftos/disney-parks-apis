@@ -1,10 +1,9 @@
 package org.apache.commons.lang3.text.translate;
 
-import ch.qos.logback.classic.net.SyslogAppender;
 import java.lang.reflect.Array;
 import org.apache.commons.lang3.StringUtils;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @Deprecated
 public class EntityArrays {
     private static final String[][] APOS_ESCAPE;
@@ -31,7 +30,7 @@ public class EntityArrays {
         String[][] strArr4 = {new String[]{"'", "&apos;"}};
         APOS_ESCAPE = strArr4;
         APOS_UNESCAPE = invert(strArr4);
-        String[][] strArr5 = {new String[]{"\b", "\\b"}, new String[]{"\n", "\\n"}, new String[]{SyslogAppender.DEFAULT_STACKTRACE_PATTERN, "\\t"}, new String[]{"\f", "\\f"}, new String[]{StringUtils.f3984CR, "\\r"}};
+        String[][] strArr5 = {new String[]{"\b", "\\b"}, new String[]{"\n", "\\n"}, new String[]{"\t", "\\t"}, new String[]{"\f", "\\f"}, new String[]{StringUtils.CR, "\\r"}};
         JAVA_CTRL_CHARS_ESCAPE = strArr5;
         JAVA_CTRL_CHARS_UNESCAPE = invert(strArr5);
     }

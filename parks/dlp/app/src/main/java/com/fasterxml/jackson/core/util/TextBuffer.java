@@ -1,13 +1,14 @@
 package com.fasterxml.jackson.core.util;
 
-import com.fasterxml.jackson.core.p028io.NumberInput;
+import com.fasterxml.jackson.core.JsonLocation;
+import com.fasterxml.jackson.core.io.NumberInput;
 import java.io.IOException;
 import java.io.Writer;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class TextBuffer {
     static final char[] NO_CHARS = new char[0];
     private final BufferRecycler _allocator;
@@ -139,7 +140,7 @@ public final class TextBuffer {
         if (bufferRecycler != null) {
             return bufferRecycler.allocCharBuffer(2, i);
         }
-        return new char[Math.max(i, 500)];
+        return new char[Math.max(i, JsonLocation.MAX_CONTENT_SNIPPET)];
     }
 
     private void clearSegments() {
@@ -488,7 +489,7 @@ public final class TextBuffer {
         this._segmentSize += length;
         this._currentSize = 0;
         int i = length + (length >> 1);
-        int i2 = 500;
+        int i2 = JsonLocation.MAX_CONTENT_SNIPPET;
         if (i < 500) {
             i = i2;
         } else {
@@ -560,7 +561,7 @@ public final class TextBuffer {
         this._currentSize = 0;
         int length = cArr.length;
         int i2 = length + (length >> 1);
-        int i3 = 500;
+        int i3 = JsonLocation.MAX_CONTENT_SNIPPET;
         if (i2 < 500) {
             i2 = i3;
         } else {

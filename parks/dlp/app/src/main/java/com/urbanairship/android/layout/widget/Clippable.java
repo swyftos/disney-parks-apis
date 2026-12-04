@@ -4,7 +4,7 @@ import androidx.annotation.Dimension;
 import androidx.annotation.MainThread;
 import androidx.annotation.RequiresApi;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public interface Clippable {
     @MainThread
     void setClipPathBorderRadius(@Dimension float f);

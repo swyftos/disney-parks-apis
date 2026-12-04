@@ -1,6 +1,6 @@
 package org.bouncycastle.jce.spec;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class GOST28147ParameterSpec extends org.bouncycastle.jcajce.spec.GOST28147ParameterSpec {
     public GOST28147ParameterSpec(String str) {
         super(str);

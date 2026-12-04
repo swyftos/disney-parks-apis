@@ -12,7 +12,7 @@ import com.airbnb.lottie.model.animatable.AnimatableIntegerValue;
 import com.airbnb.lottie.model.layer.BaseLayer;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ShapeStroke implements ContentModel {
     private final LineCapType capType;
     private final AnimatableColorValue color;
@@ -31,7 +31,7 @@ public class ShapeStroke implements ContentModel {
         UNKNOWN;
 
         public Paint.Cap toPaintCap() {
-            int i = C18231.f209xd9891597[ordinal()];
+            int i = AnonymousClass1.$SwitchMap$com$airbnb$lottie$model$content$ShapeStroke$LineCapType[ordinal()];
             if (i == 1) {
                 return Paint.Cap.BUTT;
             }
@@ -42,42 +42,38 @@ public class ShapeStroke implements ContentModel {
         }
     }
 
-    /* JADX INFO: renamed from: com.airbnb.lottie.model.content.ShapeStroke$1 */
-    static /* synthetic */ class C18231 {
-
-        /* JADX INFO: renamed from: $SwitchMap$com$airbnb$lottie$model$content$ShapeStroke$LineCapType */
-        static final /* synthetic */ int[] f209xd9891597;
-
-        /* JADX INFO: renamed from: $SwitchMap$com$airbnb$lottie$model$content$ShapeStroke$LineJoinType */
-        static final /* synthetic */ int[] f210x8c4dd79;
+    /* JADX INFO: renamed from: com.airbnb.lottie.model.content.ShapeStroke$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
+        static final /* synthetic */ int[] $SwitchMap$com$airbnb$lottie$model$content$ShapeStroke$LineCapType;
+        static final /* synthetic */ int[] $SwitchMap$com$airbnb$lottie$model$content$ShapeStroke$LineJoinType;
 
         static {
             int[] iArr = new int[LineJoinType.values().length];
-            f210x8c4dd79 = iArr;
+            $SwitchMap$com$airbnb$lottie$model$content$ShapeStroke$LineJoinType = iArr;
             try {
                 iArr[LineJoinType.BEVEL.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f210x8c4dd79[LineJoinType.MITER.ordinal()] = 2;
+                $SwitchMap$com$airbnb$lottie$model$content$ShapeStroke$LineJoinType[LineJoinType.MITER.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                f210x8c4dd79[LineJoinType.ROUND.ordinal()] = 3;
+                $SwitchMap$com$airbnb$lottie$model$content$ShapeStroke$LineJoinType[LineJoinType.ROUND.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
             int[] iArr2 = new int[LineCapType.values().length];
-            f209xd9891597 = iArr2;
+            $SwitchMap$com$airbnb$lottie$model$content$ShapeStroke$LineCapType = iArr2;
             try {
                 iArr2[LineCapType.BUTT.ordinal()] = 1;
             } catch (NoSuchFieldError unused4) {
             }
             try {
-                f209xd9891597[LineCapType.ROUND.ordinal()] = 2;
+                $SwitchMap$com$airbnb$lottie$model$content$ShapeStroke$LineCapType[LineCapType.ROUND.ordinal()] = 2;
             } catch (NoSuchFieldError unused5) {
             }
             try {
-                f209xd9891597[LineCapType.UNKNOWN.ordinal()] = 3;
+                $SwitchMap$com$airbnb$lottie$model$content$ShapeStroke$LineCapType[LineCapType.UNKNOWN.ordinal()] = 3;
             } catch (NoSuchFieldError unused6) {
             }
         }
@@ -89,7 +85,7 @@ public class ShapeStroke implements ContentModel {
         BEVEL;
 
         public Paint.Join toPaintJoin() {
-            int i = C18231.f210x8c4dd79[ordinal()];
+            int i = AnonymousClass1.$SwitchMap$com$airbnb$lottie$model$content$ShapeStroke$LineJoinType[ordinal()];
             if (i == 1) {
                 return Paint.Join.BEVEL;
             }

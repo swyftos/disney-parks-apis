@@ -11,7 +11,7 @@ import java.io.OutputStream;
 import java.io.Serializable;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class SerializationUtils {
 
     static final class ClassLoaderAwareObjectInputStream extends ObjectInputStream {
@@ -28,15 +28,15 @@ public class SerializationUtils {
             try {
                 try {
                     return Class.forName(name, false, this.classLoader);
-                } catch (ClassNotFoundException unused) {
-                    return Class.forName(name, false, Thread.currentThread().getContextClassLoader());
+                } catch (ClassNotFoundException e) {
+                    Class primitiveClass = ClassUtils.getPrimitiveClass(name);
+                    if (primitiveClass != null) {
+                        return primitiveClass;
+                    }
+                    throw e;
                 }
-            } catch (ClassNotFoundException e) {
-                Class primitiveClass = ClassUtils.getPrimitiveClass(name);
-                if (primitiveClass != null) {
-                    return primitiveClass;
-                }
-                throw e;
+            } catch (ClassNotFoundException unused) {
+                return Class.forName(name, false, Thread.currentThread().getContextClassLoader());
             }
         }
     }

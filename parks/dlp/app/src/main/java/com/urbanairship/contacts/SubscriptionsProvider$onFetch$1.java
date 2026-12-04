@@ -4,8 +4,9 @@ import kotlin.Result;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
+import kotlin.jvm.internal.IntCompanionObject;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class SubscriptionsProvider$onFetch$1 extends ContinuationImpl {
     int label;
     /* synthetic */ Object result;
@@ -20,8 +21,8 @@ final class SubscriptionsProvider$onFetch$1 extends ContinuationImpl {
     @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         this.result = obj;
-        this.label |= Integer.MIN_VALUE;
-        Object objMo5079onFetchgIAlus = this.this$0.mo5079onFetchgIAlus(null, this);
-        return objMo5079onFetchgIAlus == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objMo5079onFetchgIAlus : Result.m5276boximpl(objMo5079onFetchgIAlus);
+        this.label |= IntCompanionObject.MIN_VALUE;
+        Object objMo10onFetchgIAlus = this.this$0.mo10onFetchgIAlus(null, this);
+        return objMo10onFetchgIAlus == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objMo10onFetchgIAlus : Result.m215boximpl(objMo10onFetchgIAlus);
     }
 }

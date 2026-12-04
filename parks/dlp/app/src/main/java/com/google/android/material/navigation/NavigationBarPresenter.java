@@ -15,41 +15,33 @@ import androidx.appcompat.view.menu.SubMenuBuilder;
 import com.google.android.material.badge.BadgeUtils;
 import com.google.android.material.internal.ParcelableSparseArray;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class NavigationBarPresenter implements MenuPresenter {
-
-    /* JADX INFO: renamed from: id */
-    private int f3508id;
+    private int id;
     private MenuBuilder menu;
     private NavigationBarMenuView menuView;
     private boolean updateSuspended = false;
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
     public boolean collapseItemActionView(@Nullable MenuBuilder menuBuilder, @Nullable MenuItemImpl menuItemImpl) {
         return false;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
     public boolean expandItemActionView(@Nullable MenuBuilder menuBuilder, @Nullable MenuItemImpl menuItemImpl) {
         return false;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
     public boolean flagActionItems() {
         return false;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
     public void onCloseMenu(@Nullable MenuBuilder menuBuilder, boolean z) {
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
     public boolean onSubMenuSelected(@Nullable SubMenuBuilder subMenuBuilder) {
         return false;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
     public void setCallback(@Nullable MenuPresenter.Callback callback) {
     }
 
@@ -57,19 +49,16 @@ public class NavigationBarPresenter implements MenuPresenter {
         this.menuView = navigationBarMenuView;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
     public void initForMenu(@NonNull Context context, @NonNull MenuBuilder menuBuilder) {
         this.menu = menuBuilder;
         this.menuView.initialize(menuBuilder);
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
     @Nullable
     public MenuView getMenuView(@Nullable ViewGroup viewGroup) {
         return this.menuView;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
     public void updateMenuView(boolean z) {
         if (this.updateSuspended) {
             return;
@@ -82,15 +71,13 @@ public class NavigationBarPresenter implements MenuPresenter {
     }
 
     public void setId(int i) {
-        this.f3508id = i;
+        this.id = i;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
     public int getId() {
-        return this.f3508id;
+        return this.id;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
     @NonNull
     public Parcelable onSaveInstanceState() {
         SavedState savedState = new SavedState();
@@ -99,7 +86,6 @@ public class NavigationBarPresenter implements MenuPresenter {
         return savedState;
     }
 
-    @Override // androidx.appcompat.view.menu.MenuPresenter
     public void onRestoreInstanceState(@NonNull Parcelable parcelable) {
         if (parcelable instanceof SavedState) {
             SavedState savedState = (SavedState) parcelable;

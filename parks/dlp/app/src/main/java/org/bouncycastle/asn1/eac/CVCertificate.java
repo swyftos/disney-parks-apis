@@ -13,7 +13,7 @@ import org.bouncycastle.asn1.DERApplicationSpecific;
 import org.bouncycastle.asn1.DEROctetString;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class CVCertificate extends ASN1Object {
     private static int bodyValid = 1;
     private static int signValid = 2;
@@ -129,7 +129,7 @@ public class CVCertificate extends ASN1Object {
     }
 
     public int getHolderAuthorizationRole() throws IOException {
-        return this.certificateBody.getCertificateHolderAuthorization().getAccessRights() & 192;
+        return this.certificateBody.getCertificateHolderAuthorization().getAccessRights() & CertificateHolderAuthorization.CVCA;
     }
 
     public CertificateHolderReference getHolderReference() throws IOException {

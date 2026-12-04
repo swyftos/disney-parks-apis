@@ -7,7 +7,7 @@ import java.io.FileOutputStream;
 import java.io.OutputStream;
 import java.nio.channels.FileChannel;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ResilientFileOutputStream extends ResilientOutputStreamBase {
     private File file;
     private FileOutputStream fos;
@@ -15,12 +15,12 @@ public class ResilientFileOutputStream extends ResilientOutputStreamBase {
     public ResilientFileOutputStream(File file, boolean z, long j) throws FileNotFoundException {
         this.file = file;
         this.fos = new FileOutputStream(file, z);
-        this.f195os = new BufferedOutputStream(this.fos, (int) j);
+        this.os = new BufferedOutputStream(this.fos, (int) j);
         this.presumedClean = true;
     }
 
     public FileChannel getChannel() {
-        if (this.f195os == null) {
+        if (this.os == null) {
             return null;
         }
         return this.fos.getChannel();

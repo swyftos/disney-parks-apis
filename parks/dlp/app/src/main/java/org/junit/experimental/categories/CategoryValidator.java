@@ -14,11 +14,10 @@ import org.junit.BeforeClass;
 import org.junit.runners.model.FrameworkMethod;
 import org.junit.validator.AnnotationValidator;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class CategoryValidator extends AnnotationValidator {
     private static final Set INCOMPATIBLE_ANNOTATIONS = Collections.unmodifiableSet(new HashSet(Arrays.asList(BeforeClass.class, AfterClass.class, Before.class, After.class)));
 
-    @Override // org.junit.validator.AnnotationValidator
     public List<Exception> validateAnnotatedMethod(FrameworkMethod frameworkMethod) {
         ArrayList arrayList = new ArrayList();
         for (Annotation annotation : frameworkMethod.getAnnotations()) {

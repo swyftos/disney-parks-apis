@@ -1,10 +1,8 @@
 package com.google.common.base;
 
-import ch.qos.logback.core.CoreConstants;
 import com.google.common.annotations.GwtCompatible;
 import com.google.common.annotations.GwtIncompatible;
 import com.google.common.annotations.J2ktIncompatible;
-import com.urbanairship.json.JsonPredicate;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -13,7 +11,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible(emulated = true)
 public final class Predicates {
 
@@ -105,19 +103,16 @@ public final class Predicates {
         return new AndPredicate(asList((Predicate) Preconditions.checkNotNull(predicate), (Predicate) Preconditions.checkNotNull(predicate2)));
     }
 
-    /* JADX INFO: renamed from: or */
-    public static <T> Predicate<T> m1493or(Iterable<? extends Predicate<? super T>> iterable) {
+    public static <T> Predicate<T> or(Iterable<? extends Predicate<? super T>> iterable) {
         return new OrPredicate(defensiveCopy(iterable));
     }
 
     @SafeVarargs
-    /* JADX INFO: renamed from: or */
-    public static <T> Predicate<T> m1494or(Predicate<? super T>... predicateArr) {
+    public static <T> Predicate<T> or(Predicate<? super T>... predicateArr) {
         return new OrPredicate(defensiveCopy(predicateArr));
     }
 
-    /* JADX INFO: renamed from: or */
-    public static <T> Predicate<T> m1492or(Predicate<? super T> predicate, Predicate<? super T> predicate2) {
+    public static <T> Predicate<T> or(Predicate<? super T> predicate, Predicate<? super T> predicate2) {
         return new OrPredicate(asList((Predicate) Preconditions.checkNotNull(predicate), (Predicate) Preconditions.checkNotNull(predicate2)));
     }
 
@@ -139,8 +134,7 @@ public final class Predicates {
         return new SubtypeOfPredicate(cls);
     }
 
-    /* JADX INFO: renamed from: in */
-    public static <T> Predicate<T> m1491in(Collection<? extends T> collection) {
+    public static <T> Predicate<T> in(Collection<? extends T> collection) {
         return new InPredicate(collection);
     }
 
@@ -219,7 +213,7 @@ public final class Predicates {
         }
 
         public String toString() {
-            return Predicates.toStringHelper(JsonPredicate.AND_PREDICATE_TYPE, this.components);
+            return Predicates.toStringHelper("and", this.components);
         }
     }
 
@@ -254,7 +248,7 @@ public final class Predicates {
         }
 
         public String toString() {
-            return Predicates.toStringHelper(JsonPredicate.OR_PREDICATE_TYPE, this.components);
+            return Predicates.toStringHelper("or", this.components);
         }
     }
 
@@ -262,7 +256,7 @@ public final class Predicates {
     public static String toStringHelper(String str, Iterable iterable) {
         StringBuilder sb = new StringBuilder("Predicates.");
         sb.append(str);
-        sb.append(CoreConstants.LEFT_PARENTHESIS_CHAR);
+        sb.append('(');
         boolean z = true;
         for (Object obj : iterable) {
             if (!z) {
@@ -271,7 +265,7 @@ public final class Predicates {
             sb.append(obj);
             z = false;
         }
-        sb.append(CoreConstants.RIGHT_PARENTHESIS_CHAR);
+        sb.append(')');
         return sb.toString();
     }
 
@@ -401,21 +395,17 @@ public final class Predicates {
 
     private static class CompositionPredicate implements Predicate, Serializable {
         private static final long serialVersionUID = 0;
-
-        /* JADX INFO: renamed from: f */
-        final Function f3538f;
-
-        /* JADX INFO: renamed from: p */
-        final Predicate f3539p;
+        final Function f;
+        final Predicate p;
 
         private CompositionPredicate(Predicate predicate, Function function) {
-            this.f3539p = (Predicate) Preconditions.checkNotNull(predicate);
-            this.f3538f = (Function) Preconditions.checkNotNull(function);
+            this.p = (Predicate) Preconditions.checkNotNull(predicate);
+            this.f = (Function) Preconditions.checkNotNull(function);
         }
 
         @Override // com.google.common.base.Predicate
         public boolean apply(Object obj) {
-            return this.f3539p.apply(this.f3538f.apply(obj));
+            return this.p.apply(this.f.apply(obj));
         }
 
         @Override // com.google.common.base.Predicate
@@ -424,15 +414,15 @@ public final class Predicates {
                 return false;
             }
             CompositionPredicate compositionPredicate = (CompositionPredicate) obj;
-            return this.f3538f.equals(compositionPredicate.f3538f) && this.f3539p.equals(compositionPredicate.f3539p);
+            return this.f.equals(compositionPredicate.f) && this.p.equals(compositionPredicate.p);
         }
 
         public int hashCode() {
-            return this.f3539p.hashCode() ^ this.f3538f.hashCode();
+            return this.p.hashCode() ^ this.f.hashCode();
         }
 
         public String toString() {
-            return this.f3539p + "(" + this.f3538f + ")";
+            return this.p + "(" + this.f + ")";
         }
     }
 

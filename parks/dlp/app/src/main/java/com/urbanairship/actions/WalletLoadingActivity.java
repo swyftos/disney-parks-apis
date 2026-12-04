@@ -5,6 +5,8 @@ import android.net.Uri;
 import android.os.Bundle;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.Observer;
+import com.google.common.net.HttpHeaders;
+import com.microsoft.appcenter.http.DefaultHttpClient;
 import com.urbanairship.AirshipExecutors;
 import com.urbanairship.Autopilot;
 import com.urbanairship.R;
@@ -18,22 +20,22 @@ import com.urbanairship.http.ResponseParser;
 import com.urbanairship.util.UAHttpStatusUtil;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class WalletLoadingActivity extends ThemedActivity {
     private final MutableLiveData liveData = new MutableLiveData();
 
-    @Override // com.urbanairship.activity.ThemedActivity, androidx.fragment.app.FragmentActivity, androidx.activity.ComponentActivity, androidx.core.app.ComponentActivity, android.app.Activity
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // com.urbanairship.activity.ThemedActivity
     protected void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         setContentView(R.layout.ua_activity_wallet_loading);
         Autopilot.automaticTakeOff(getApplication());
         Uri data = getIntent().getData();
         if (data == null) {
-            UALog.m1754w("User URI null, unable to process link.", new Object[0]);
+            UALog.w("User URI null, unable to process link.", new Object[0]);
             finish();
         } else {
             this.liveData.observe(this, new Observer() { // from class: com.urbanairship.actions.WalletLoadingActivity$$ExternalSyntheticLambda0
-                @Override // androidx.lifecycle.Observer
                 public final void onChanged(Object obj) {
                     this.f$0.lambda$onCreate$0((WalletLoadingActivity.Result) obj);
                 }
@@ -43,6 +45,7 @@ public class WalletLoadingActivity extends ThemedActivity {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
+    /* JADX WARN: Multi-variable type inference failed */
     public /* synthetic */ void lambda$onCreate$0(Result result) {
         if (result.exception != null || result.uri == null) {
             finish();
@@ -63,9 +66,8 @@ public class WalletLoadingActivity extends ThemedActivity {
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$resolveWalletUrl$2(Uri uri) {
         try {
-            UALog.m1741d("Runner starting", new Object[0]);
-            Response responseExecute = UAirship.shared().getRuntimeConfig().getRequestSession().execute(new Request(uri, "GET", false), new ResponseParser() { // from class: com.urbanairship.actions.WalletLoadingActivity$$ExternalSyntheticLambda2
-                @Override // com.urbanairship.http.ResponseParser
+            UALog.d("Runner starting", new Object[0]);
+            Response responseExecute = UAirship.shared().getRuntimeConfig().getRequestSession().execute(new Request(uri, DefaultHttpClient.METHOD_GET, false), new ResponseParser() { // from class: com.urbanairship.actions.WalletLoadingActivity$$ExternalSyntheticLambda2
                 public final Object parseResponse(int i, Map map, String str) {
                     return WalletLoadingActivity.lambda$resolveWalletUrl$1(i, map, str);
                 }
@@ -73,7 +75,7 @@ public class WalletLoadingActivity extends ThemedActivity {
             if (responseExecute.getResult() != null) {
                 this.liveData.postValue(new Result(Uri.parse((String) responseExecute.getResult()), null));
             } else {
-                UALog.m1754w("No result found for Wallet URL, finishing action.", new Object[0]);
+                UALog.w("No result found for Wallet URL, finishing action.", new Object[0]);
                 this.liveData.postValue(new Result(null, null));
             }
         } catch (RequestException e) {
@@ -84,7 +86,7 @@ public class WalletLoadingActivity extends ThemedActivity {
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ String lambda$resolveWalletUrl$1(int i, Map map, String str) {
         if (UAHttpStatusUtil.inRedirectionRange(i)) {
-            return (String) map.get("Location");
+            return (String) map.get(HttpHeaders.LOCATION);
         }
         return null;
     }

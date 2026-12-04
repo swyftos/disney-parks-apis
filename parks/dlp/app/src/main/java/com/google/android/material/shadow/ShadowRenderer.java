@@ -13,9 +13,9 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
 import androidx.core.graphics.ColorUtils;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import com.urbanairship.android.layout.property.Color;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
 public class ShadowRenderer {
     private final Paint cornerShadowPaint;
@@ -27,12 +27,12 @@ public class ShadowRenderer {
     private int shadowStartColor;
     private final Paint transparentPaint;
     private static final int[] edgeColors = new int[3];
-    private static final float[] edgePositions = {BitmapDescriptorFactory.HUE_RED, 0.5f, 1.0f};
+    private static final float[] edgePositions = {0.0f, 0.5f, 1.0f};
     private static final int[] cornerColors = new int[4];
-    private static final float[] cornerPositions = {BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, 0.5f, 1.0f};
+    private static final float[] cornerPositions = {0.0f, 0.0f, 0.5f, 1.0f};
 
     public ShadowRenderer() {
-        this(-16777216);
+        this(Color.BLACK);
     }
 
     public ShadowRenderer(int i) {
@@ -57,7 +57,7 @@ public class ShadowRenderer {
 
     public void drawEdgeShadow(@NonNull Canvas canvas, @Nullable Matrix matrix, @NonNull RectF rectF, int i) {
         rectF.bottom += i;
-        rectF.offset(BitmapDescriptorFactory.HUE_RED, -i);
+        rectF.offset(0.0f, -i);
         int[] iArr = edgeColors;
         iArr[0] = this.shadowEndColor;
         iArr[1] = this.shadowMiddleColor;
@@ -72,7 +72,7 @@ public class ShadowRenderer {
     }
 
     public void drawCornerShadow(@NonNull Canvas canvas, @Nullable Matrix matrix, @NonNull RectF rectF, int i, float f, float f2) {
-        boolean z = f2 < BitmapDescriptorFactory.HUE_RED;
+        boolean z = f2 < 0.0f;
         Path path = this.scratch;
         if (z) {
             int[] iArr = cornerColors;
@@ -94,7 +94,7 @@ public class ShadowRenderer {
             iArr2[3] = this.shadowEndColor;
         }
         float fWidth = rectF.width() / 2.0f;
-        if (fWidth <= BitmapDescriptorFactory.HUE_RED) {
+        if (fWidth <= 0.0f) {
             return;
         }
         float f4 = 1.0f - (i / fWidth);
@@ -114,7 +114,7 @@ public class ShadowRenderer {
     }
 
     public void drawInnerCornerShadow(@NonNull Canvas canvas, @Nullable Matrix matrix, @NonNull RectF rectF, int i, float f, float f2, @NonNull float[] fArr) {
-        if (f2 > BitmapDescriptorFactory.HUE_RED) {
+        if (f2 > 0.0f) {
             f += f2;
             f2 = -f2;
         }

@@ -9,11 +9,9 @@ import org.bouncycastle.cert.path.CertPathValidationContext;
 import org.bouncycastle.cert.path.CertPathValidationException;
 import org.bouncycastle.util.Memoable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class BasicConstraintsValidation implements CertPathValidation {
-
-    /* JADX INFO: renamed from: bc */
-    private BasicConstraints f4119bc;
+    private BasicConstraints bc;
     private boolean isMandatory;
     private BigInteger maxPathLength;
     private int pathLengthRemaining;
@@ -29,7 +27,7 @@ public class BasicConstraintsValidation implements CertPathValidation {
     @Override // org.bouncycastle.util.Memoable
     public Memoable copy() {
         BasicConstraintsValidation basicConstraintsValidation = new BasicConstraintsValidation(this.isMandatory);
-        basicConstraintsValidation.f4119bc = this.f4119bc;
+        basicConstraintsValidation.bc = this.bc;
         basicConstraintsValidation.pathLengthRemaining = this.pathLengthRemaining;
         return basicConstraintsValidation;
     }
@@ -38,7 +36,7 @@ public class BasicConstraintsValidation implements CertPathValidation {
     public void reset(Memoable memoable) {
         BasicConstraintsValidation basicConstraintsValidation = (BasicConstraintsValidation) memoable;
         this.isMandatory = basicConstraintsValidation.isMandatory;
-        this.f4119bc = basicConstraintsValidation.f4119bc;
+        this.bc = basicConstraintsValidation.bc;
         this.pathLengthRemaining = basicConstraintsValidation.pathLengthRemaining;
     }
 
@@ -53,8 +51,8 @@ public class BasicConstraintsValidation implements CertPathValidation {
         certPathValidationContext.addHandledExtension(Extension.basicConstraints);
         BasicConstraints basicConstraintsFromExtensions = BasicConstraints.fromExtensions(x509CertificateHolder.getExtensions());
         if (basicConstraintsFromExtensions != null) {
-            if (this.f4119bc == null) {
-                this.f4119bc = basicConstraintsFromExtensions;
+            if (this.bc == null) {
+                this.bc = basicConstraintsFromExtensions;
                 if (basicConstraintsFromExtensions.isCA()) {
                     BigInteger pathLenConstraint2 = basicConstraintsFromExtensions.getPathLenConstraint();
                     this.maxPathLength = pathLenConstraint2;
@@ -65,13 +63,13 @@ public class BasicConstraintsValidation implements CertPathValidation {
                 }
             } else if (basicConstraintsFromExtensions.isCA() && (pathLenConstraint = basicConstraintsFromExtensions.getPathLenConstraint()) != null && (iIntValue2 = pathLenConstraint.intValue()) < this.pathLengthRemaining) {
                 this.pathLengthRemaining = iIntValue2;
-                this.f4119bc = basicConstraintsFromExtensions;
+                this.bc = basicConstraintsFromExtensions;
             }
-        } else if (this.f4119bc != null) {
+        } else if (this.bc != null) {
             iIntValue = this.pathLengthRemaining - 1;
             this.pathLengthRemaining = iIntValue;
         }
-        if (this.isMandatory && this.f4119bc == null) {
+        if (this.isMandatory && this.bc == null) {
             throw new CertPathValidationException("BasicConstraints not present in path");
         }
     }

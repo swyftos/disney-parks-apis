@@ -1,6 +1,6 @@
 package org.greenrobot.eventbus;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class SubscriberExceptionEvent {
     public final Object causingEvent;
     public final Object causingSubscriber;

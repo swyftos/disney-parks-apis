@@ -12,7 +12,7 @@ import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
 import org.xmlpull.v1.XmlSerializer;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP_PREFIX})
 public class AppLocalesStorageHelper {
     private static final Object sAppLocaleStorageSync = new Object();
@@ -24,53 +24,49 @@ public class AppLocalesStorageHelper {
         synchronized (sAppLocaleStorageSync) {
             attributeValue = "";
             try {
+                FileInputStream fileInputStreamOpenFileInput = context.openFileInput("androidx.appcompat.app.AppCompatDelegate.application_locales_record_file");
                 try {
-                    FileInputStream fileInputStreamOpenFileInput = context.openFileInput("androidx.appcompat.app.AppCompatDelegate.application_locales_record_file");
                     try {
-                        try {
-                            XmlPullParser xmlPullParserNewPullParser = Xml.newPullParser();
-                            xmlPullParserNewPullParser.setInput(fileInputStreamOpenFileInput, "UTF-8");
-                            int depth = xmlPullParserNewPullParser.getDepth();
-                            while (true) {
-                                int next = xmlPullParserNewPullParser.next();
-                                if (next != 1 && (next != 3 || xmlPullParserNewPullParser.getDepth() > depth)) {
-                                    if (next != 3 && next != 4 && xmlPullParserNewPullParser.getName().equals("locales")) {
-                                        attributeValue = xmlPullParserNewPullParser.getAttributeValue(null, "application_locales");
-                                        break;
-                                    }
-                                } else {
+                        XmlPullParser xmlPullParserNewPullParser = Xml.newPullParser();
+                        xmlPullParserNewPullParser.setInput(fileInputStreamOpenFileInput, "UTF-8");
+                        int depth = xmlPullParserNewPullParser.getDepth();
+                        while (true) {
+                            int next = xmlPullParserNewPullParser.next();
+                            if (next != 1 && (next != 3 || xmlPullParserNewPullParser.getDepth() > depth)) {
+                                if (next != 3 && next != 4 && xmlPullParserNewPullParser.getName().equals("locales")) {
+                                    attributeValue = xmlPullParserNewPullParser.getAttributeValue(null, "application_locales");
                                     break;
                                 }
-                            }
-                            if (fileInputStreamOpenFileInput != null) {
-                                try {
-                                    fileInputStreamOpenFileInput.close();
-                                } catch (IOException unused) {
-                                }
-                            }
-                        } catch (IOException | XmlPullParserException unused2) {
-                            Log.w("AppLocalesStorageHelper", "Reading app Locales : Unable to parse through file :androidx.appcompat.app.AppCompatDelegate.application_locales_record_file");
-                            if (fileInputStreamOpenFileInput != null) {
-                                fileInputStreamOpenFileInput.close();
+                            } else {
+                                break;
                             }
                         }
-                        if (attributeValue.isEmpty()) {
-                            context.deleteFile("androidx.appcompat.app.AppCompatDelegate.application_locales_record_file");
-                        }
-                    } catch (Throwable th) {
                         if (fileInputStreamOpenFileInput != null) {
                             try {
                                 fileInputStreamOpenFileInput.close();
-                            } catch (IOException unused3) {
+                            } catch (IOException unused) {
                             }
                         }
-                        throw th;
+                    } catch (IOException | XmlPullParserException unused2) {
+                        Log.w("AppLocalesStorageHelper", "Reading app Locales : Unable to parse through file :androidx.appcompat.app.AppCompatDelegate.application_locales_record_file");
+                        if (fileInputStreamOpenFileInput != null) {
+                            fileInputStreamOpenFileInput.close();
+                        }
                     }
-                } catch (FileNotFoundException unused4) {
-                    return "";
+                    if (attributeValue.isEmpty()) {
+                        context.deleteFile("androidx.appcompat.app.AppCompatDelegate.application_locales_record_file");
+                    }
+                } catch (Throwable th) {
+                    if (fileInputStreamOpenFileInput != null) {
+                        try {
+                            fileInputStreamOpenFileInput.close();
+                        } catch (IOException unused3) {
+                        }
+                    }
+                    throw th;
                 }
-            } catch (Throwable th2) {
-                throw th2;
+            } catch (FileNotFoundException unused4) {
+                return "";
             }
         }
         return attributeValue;
@@ -100,20 +96,20 @@ public class AppLocalesStorageHelper {
                             } catch (IOException unused) {
                             }
                         }
-                    } catch (Exception e) {
-                        Log.w("AppLocalesStorageHelper", "Storing App Locales : Failed to persist app-locales in storage ", e);
+                    } catch (Throwable th) {
                         if (fileOutputStreamOpenFileOutput != null) {
-                            fileOutputStreamOpenFileOutput.close();
+                            try {
+                                fileOutputStreamOpenFileOutput.close();
+                            } catch (IOException unused2) {
+                            }
                         }
+                        throw th;
                     }
-                } catch (Throwable th) {
+                } catch (Exception e) {
+                    Log.w("AppLocalesStorageHelper", "Storing App Locales : Failed to persist app-locales in storage ", e);
                     if (fileOutputStreamOpenFileOutput != null) {
-                        try {
-                            fileOutputStreamOpenFileOutput.close();
-                        } catch (IOException unused2) {
-                        }
+                        fileOutputStreamOpenFileOutput.close();
                     }
-                    throw th;
                 }
             } catch (FileNotFoundException unused3) {
                 Log.w("AppLocalesStorageHelper", String.format("Storing App Locales : FileNotFoundException: Cannot open file %s for writing ", "androidx.appcompat.app.AppCompatDelegate.application_locales_record_file"));

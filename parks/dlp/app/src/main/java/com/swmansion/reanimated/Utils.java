@@ -3,11 +3,10 @@ package com.swmansion.reanimated;
 import com.facebook.react.bridge.ReadableArray;
 import com.facebook.react.bridge.ReadableMap;
 import com.facebook.react.bridge.ReadableMapKeySetIterator;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class Utils {
     public static boolean isChromeDebugger = false;
 
@@ -41,7 +40,10 @@ public class Utils {
         if (obj instanceof Float) {
             return ((Float) obj).floatValue();
         }
-        return obj instanceof Double ? ((Double) obj).floatValue() : BitmapDescriptorFactory.HUE_RED;
+        if (obj instanceof Double) {
+            return ((Double) obj).floatValue();
+        }
+        return 0.0f;
     }
 
     public static Runnable combineRunnables(final Runnable... runnableArr) {

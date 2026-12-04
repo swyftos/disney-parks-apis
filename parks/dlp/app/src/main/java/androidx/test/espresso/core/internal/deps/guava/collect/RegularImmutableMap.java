@@ -5,7 +5,7 @@ import java.util.AbstractMap;
 import java.util.Arrays;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final class RegularImmutableMap<K, V> extends ImmutableMap<K, V> {
     static final ImmutableMap EMPTY = new RegularImmutableMap(null, new Object[0], 0);
     private static final long serialVersionUID = 0;

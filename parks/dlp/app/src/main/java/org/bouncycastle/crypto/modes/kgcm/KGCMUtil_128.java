@@ -2,7 +2,7 @@ package org.bouncycastle.crypto.modes.kgcm;
 
 import org.bouncycastle.math.raw.Interleave;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class KGCMUtil_128 {
     public static final int SIZE = 2;
 
@@ -84,8 +84,7 @@ public class KGCMUtil_128 {
         jArr2[1] = (j2 ^ ((((j4 << 1) ^ j4) ^ (j4 << 2)) ^ (j4 << 7))) ^ ((j5 >>> 57) ^ ((j5 >>> 63) ^ (j5 >>> 62)));
     }
 
-    /* JADX INFO: renamed from: x */
-    public static void m2091x(long[] jArr) {
+    public static void x(long[] jArr) {
         jArr[0] = 2;
         jArr[1] = 0;
     }

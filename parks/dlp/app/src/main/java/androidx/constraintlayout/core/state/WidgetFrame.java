@@ -10,14 +10,11 @@ import androidx.constraintlayout.core.parser.CLObject;
 import androidx.constraintlayout.core.parser.CLParsingException;
 import androidx.constraintlayout.core.widgets.ConstraintAnchor;
 import androidx.constraintlayout.core.widgets.ConstraintWidget;
-import com.facebook.react.uimanager.ViewProps;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.google.common.base.Ascii;
-import io.reactivex.annotations.SchedulerSupport;
+import androidx.core.os.EnvironmentCompat;
 import java.util.HashMap;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class WidgetFrame {
     public static float phone_orientation = Float.NaN;
     public float alpha;
@@ -181,7 +178,7 @@ public class WidgetFrame {
             if (Float.isNaN(f5)) {
                 i4 = i20;
                 i3 = i19;
-                f2 = BitmapDescriptorFactory.HUE_RED;
+                f2 = 0.0f;
             } else {
                 f2 = f5;
                 i3 = i19;
@@ -199,7 +196,7 @@ public class WidgetFrame {
             i19 = i3;
             i20 = i4;
             if (Float.isNaN(f6)) {
-                f6 = BitmapDescriptorFactory.HUE_RED;
+                f6 = 0.0f;
             }
         }
         if (Float.isNaN(f2) && !Float.isNaN(f6)) {
@@ -208,8 +205,8 @@ public class WidgetFrame {
         if (!Float.isNaN(f2) && Float.isNaN(f6)) {
             f6 = 1.0f;
         }
-        float f7 = widgetFrame2.visibility == 4 ? BitmapDescriptorFactory.HUE_RED : f2;
-        float f8 = widgetFrame3.visibility == 4 ? BitmapDescriptorFactory.HUE_RED : f6;
+        float f7 = widgetFrame2.visibility == 4 ? 0.0f : f2;
+        float f8 = widgetFrame3.visibility == 4 ? 0.0f : f6;
         if (widgetFrame.widget == null || !transition.hasPositionKeyframes()) {
             i6 = i14;
             f3 = f;
@@ -223,9 +220,9 @@ public class WidgetFrame {
                 keyPositionFindNextPosition = null;
             }
             if (keyPositionFindPreviousPosition != null) {
-                i5 = (int) (keyPositionFindPreviousPosition.f52x * i);
+                i5 = (int) (keyPositionFindPreviousPosition.x * i);
                 i9 = i2;
-                i6 = (int) (keyPositionFindPreviousPosition.f53y * i9);
+                i6 = (int) (keyPositionFindPreviousPosition.y * i9);
                 i10 = keyPositionFindPreviousPosition.frame;
             } else {
                 i9 = i2;
@@ -233,8 +230,8 @@ public class WidgetFrame {
             }
             i7 = i5;
             if (keyPositionFindNextPosition != null) {
-                i8 = (int) (keyPositionFindNextPosition.f52x * i);
-                i16 = (int) (keyPositionFindNextPosition.f53y * i9);
+                i8 = (int) (keyPositionFindNextPosition.x * i);
+                i16 = (int) (keyPositionFindNextPosition.y * i9);
                 i11 = keyPositionFindNextPosition.frame;
             } else {
                 i11 = 100;
@@ -253,14 +250,14 @@ public class WidgetFrame {
         widgetFrame.bottom = i23 + ((int) ((f9 * i4) + (i20 * f)));
         widgetFrame.pivotX = interpolate(widgetFrame2.pivotX, widgetFrame3.pivotX, 0.5f, f);
         widgetFrame.pivotY = interpolate(widgetFrame2.pivotY, widgetFrame3.pivotY, 0.5f, f);
-        widgetFrame.rotationX = interpolate(widgetFrame2.rotationX, widgetFrame3.rotationX, BitmapDescriptorFactory.HUE_RED, f);
-        widgetFrame.rotationY = interpolate(widgetFrame2.rotationY, widgetFrame3.rotationY, BitmapDescriptorFactory.HUE_RED, f);
-        widgetFrame.rotationZ = interpolate(widgetFrame2.rotationZ, widgetFrame3.rotationZ, BitmapDescriptorFactory.HUE_RED, f);
+        widgetFrame.rotationX = interpolate(widgetFrame2.rotationX, widgetFrame3.rotationX, 0.0f, f);
+        widgetFrame.rotationY = interpolate(widgetFrame2.rotationY, widgetFrame3.rotationY, 0.0f, f);
+        widgetFrame.rotationZ = interpolate(widgetFrame2.rotationZ, widgetFrame3.rotationZ, 0.0f, f);
         widgetFrame.scaleX = interpolate(widgetFrame2.scaleX, widgetFrame3.scaleX, 1.0f, f);
         widgetFrame.scaleY = interpolate(widgetFrame2.scaleY, widgetFrame3.scaleY, 1.0f, f);
-        widgetFrame.translationX = interpolate(widgetFrame2.translationX, widgetFrame3.translationX, BitmapDescriptorFactory.HUE_RED, f);
-        widgetFrame.translationY = interpolate(widgetFrame2.translationY, widgetFrame3.translationY, BitmapDescriptorFactory.HUE_RED, f);
-        widgetFrame.translationZ = interpolate(widgetFrame2.translationZ, widgetFrame3.translationZ, BitmapDescriptorFactory.HUE_RED, f);
+        widgetFrame.translationX = interpolate(widgetFrame2.translationX, widgetFrame3.translationX, 0.0f, f);
+        widgetFrame.translationY = interpolate(widgetFrame2.translationY, widgetFrame3.translationY, 0.0f, f);
+        widgetFrame.translationZ = interpolate(widgetFrame2.translationZ, widgetFrame3.translationZ, 0.0f, f);
         widgetFrame.alpha = interpolate(f7, f8, 1.0f, f);
         Set<String> setKeySet = widgetFrame3.mCustom.keySet();
         widgetFrame.mCustom.clear();
@@ -271,7 +268,7 @@ public class WidgetFrame {
                 CustomVariable customVariable3 = new CustomVariable(customVariable);
                 widgetFrame.mCustom.put(str, customVariable3);
                 if (customVariable.numberOfInterpolatedValues() == 1) {
-                    customVariable3.setValue(Float.valueOf(interpolate(customVariable.getValueToInterpolate(), customVariable2.getValueToInterpolate(), BitmapDescriptorFactory.HUE_RED, f)));
+                    customVariable3.setValue(Float.valueOf(interpolate(customVariable.getValueToInterpolate(), customVariable2.getValueToInterpolate(), 0.0f, f)));
                 } else {
                     int iNumberOfInterpolatedValues = customVariable.numberOfInterpolatedValues();
                     float[] fArr = new float[iNumberOfInterpolatedValues];
@@ -279,7 +276,7 @@ public class WidgetFrame {
                     customVariable.getValuesToInterpolate(fArr);
                     customVariable2.getValuesToInterpolate(fArr2);
                     for (int i24 = 0; i24 < iNumberOfInterpolatedValues; i24++) {
-                        fArr[i24] = interpolate(fArr[i24], fArr2[i24], BitmapDescriptorFactory.HUE_RED, f);
+                        fArr[i24] = interpolate(fArr[i24], fArr2[i24], 0.0f, f);
                         customVariable3.setValue(fArr);
                     }
                 }
@@ -345,7 +342,7 @@ public class WidgetFrame {
     }
 
     public void addCustomFloat(String str, float f) {
-        setCustomAttribute(str, 901, f);
+        setCustomAttribute(str, TypedValues.Custom.TYPE_FLOAT, f);
     }
 
     public float getCustomFloat(String str) {
@@ -395,155 +392,61 @@ public class WidgetFrame {
         return this.mCustom.keySet();
     }
 
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
     public boolean setValue(String str, CLElement cLElement) throws CLParsingException {
         str.hashCode();
-        byte b = -1;
-        switch (str.hashCode()) {
-            case -1881940865:
-                if (str.equals("phone_orientation")) {
-                    b = 0;
-                }
-                break;
-            case -1383228885:
-                if (str.equals(ViewProps.BOTTOM)) {
-                    b = 1;
-                }
-                break;
-            case -1349088399:
-                if (str.equals(SchedulerSupport.CUSTOM)) {
-                    b = 2;
-                }
-                break;
-            case -1249320806:
-                if (str.equals("rotationX")) {
-                    b = 3;
-                }
-                break;
-            case -1249320805:
-                if (str.equals("rotationY")) {
-                    b = 4;
-                }
-                break;
-            case -1249320804:
-                if (str.equals("rotationZ")) {
-                    b = 5;
-                }
-                break;
-            case -1225497657:
-                if (str.equals("translationX")) {
-                    b = 6;
-                }
-                break;
-            case -1225497656:
-                if (str.equals("translationY")) {
-                    b = 7;
-                }
-                break;
-            case -1225497655:
-                if (str.equals("translationZ")) {
-                    b = 8;
-                }
-                break;
-            case -987906986:
-                if (str.equals("pivotX")) {
-                    b = 9;
-                }
-                break;
-            case -987906985:
-                if (str.equals("pivotY")) {
-                    b = 10;
-                }
-                break;
-            case -908189618:
-                if (str.equals("scaleX")) {
-                    b = Ascii.f3535VT;
-                }
-                break;
-            case -908189617:
-                if (str.equals("scaleY")) {
-                    b = Ascii.f3524FF;
-                }
-                break;
-            case 115029:
-                if (str.equals(ViewProps.TOP)) {
-                    b = Ascii.f3522CR;
-                }
-                break;
-            case 3317767:
-                if (str.equals(ViewProps.LEFT)) {
-                    b = Ascii.f3532SO;
-                }
-                break;
-            case 92909918:
-                if (str.equals("alpha")) {
-                    b = Ascii.f3531SI;
-                }
-                break;
-            case 108511772:
-                if (str.equals(ViewProps.RIGHT)) {
-                    b = Ascii.DLE;
-                }
-                break;
-            case 642850769:
-                if (str.equals("interpolatedPos")) {
-                    b = 17;
-                }
-                break;
-        }
-        switch (b) {
-            case 0:
+        switch (str) {
+            case "phone_orientation":
                 phone_orientation = cLElement.getFloat();
                 return true;
-            case 1:
+            case "bottom":
                 this.bottom = cLElement.getInt();
                 return true;
-            case 2:
+            case "custom":
                 parseCustom(cLElement);
                 return true;
-            case 3:
+            case "rotationX":
                 this.rotationX = cLElement.getFloat();
                 return true;
-            case 4:
+            case "rotationY":
                 this.rotationY = cLElement.getFloat();
                 return true;
-            case 5:
+            case "rotationZ":
                 this.rotationZ = cLElement.getFloat();
                 return true;
-            case 6:
+            case "translationX":
                 this.translationX = cLElement.getFloat();
                 return true;
-            case 7:
+            case "translationY":
                 this.translationY = cLElement.getFloat();
                 return true;
-            case 8:
+            case "translationZ":
                 this.translationZ = cLElement.getFloat();
                 return true;
-            case 9:
+            case "pivotX":
                 this.pivotX = cLElement.getFloat();
                 return true;
-            case 10:
+            case "pivotY":
                 this.pivotY = cLElement.getFloat();
                 return true;
-            case 11:
+            case "scaleX":
                 this.scaleX = cLElement.getFloat();
                 return true;
-            case 12:
+            case "scaleY":
                 this.scaleY = cLElement.getFloat();
                 return true;
-            case 13:
+            case "top":
                 this.top = cLElement.getInt();
                 return true;
-            case 14:
+            case "left":
                 this.left = cLElement.getInt();
                 return true;
-            case 15:
+            case "alpha":
                 this.alpha = cLElement.getFloat();
                 return true;
-            case 16:
+            case "right":
                 this.right = cLElement.getInt();
                 return true;
-            case 17:
+            case "interpolatedPos":
                 this.interpolatedPos = cLElement.getFloat();
                 return true;
             default:
@@ -554,7 +457,7 @@ public class WidgetFrame {
     public String getId() {
         ConstraintWidget constraintWidget = this.widget;
         if (constraintWidget == null) {
-            return "unknown";
+            return EnvironmentCompat.MEDIA_UNKNOWN;
         }
         return constraintWidget.stringId;
     }
@@ -570,7 +473,7 @@ public class WidgetFrame {
             if (strContent.matches("#[0-9a-fA-F]+")) {
                 setCustomAttribute(cLKey.content(), TypedValues.Custom.TYPE_COLOR, Integer.parseInt(strContent.substring(1), 16));
             } else if (value instanceof CLNumber) {
-                setCustomAttribute(cLKey.content(), 901, value.getFloat());
+                setCustomAttribute(cLKey.content(), TypedValues.Custom.TYPE_FLOAT, value.getFloat());
             } else {
                 setCustomAttribute(cLKey.content(), TypedValues.Custom.TYPE_STRING, strContent);
             }
@@ -583,10 +486,10 @@ public class WidgetFrame {
 
     public StringBuilder serialize(StringBuilder sb, boolean z) {
         sb.append("{\n");
-        add(sb, ViewProps.LEFT, this.left);
-        add(sb, ViewProps.TOP, this.top);
-        add(sb, ViewProps.RIGHT, this.right);
-        add(sb, ViewProps.BOTTOM, this.bottom);
+        add(sb, "left", this.left);
+        add(sb, "top", this.top);
+        add(sb, "right", this.right);
+        add(sb, "bottom", this.bottom);
         add(sb, "pivotX", this.pivotX);
         add(sb, "pivotY", this.pivotY);
         add(sb, "rotationX", this.rotationX);
@@ -618,11 +521,11 @@ public class WidgetFrame {
                 sb.append(str);
                 sb.append(": ");
                 switch (customVariable.getType()) {
-                    case 900:
+                    case TypedValues.Custom.TYPE_INT /* 900 */:
                         sb.append(customVariable.getIntegerValue());
                         sb.append(",\n");
                         break;
-                    case 901:
+                    case TypedValues.Custom.TYPE_FLOAT /* 901 */:
                     case TypedValues.Custom.TYPE_DIMENSION /* 905 */:
                         sb.append(customVariable.getFloatValue());
                         sb.append(",\n");

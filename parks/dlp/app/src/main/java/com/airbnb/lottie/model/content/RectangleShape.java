@@ -1,6 +1,7 @@
 package com.airbnb.lottie.model.content;
 
 import android.graphics.PointF;
+import ch.qos.logback.core.CoreConstants;
 import com.airbnb.lottie.LottieComposition;
 import com.airbnb.lottie.LottieDrawable;
 import com.airbnb.lottie.animation.content.Content;
@@ -9,7 +10,7 @@ import com.airbnb.lottie.model.animatable.AnimatableFloatValue;
 import com.airbnb.lottie.model.animatable.AnimatableValue;
 import com.airbnb.lottie.model.layer.BaseLayer;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class RectangleShape implements ContentModel {
     private final AnimatableFloatValue cornerRadius;
     private final boolean hidden;
@@ -51,6 +52,6 @@ public class RectangleShape implements ContentModel {
     }
 
     public String toString() {
-        return "RectangleShape{position=" + this.position + ", size=" + this.size + '}';
+        return "RectangleShape{position=" + this.position + ", size=" + this.size + CoreConstants.CURLY_RIGHT;
     }
 }

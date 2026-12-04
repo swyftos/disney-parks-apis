@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class BackupSoSource extends UnpackingSoSource implements RecoverableSoSource {
     protected boolean mInitialized;
     private final ArrayList mZipSources;
@@ -35,12 +35,12 @@ public class BackupSoSource extends UnpackingSoSource implements RecoverableSoSo
             for (String str2 : context.getApplicationInfo().splitSourceDirs) {
                 ExtractFromZipSoSource extractFromZipSoSource = new ExtractFromZipSoSource(context, str, new File(str2), "^lib/([^/]+)/([^/]+\\.so)$");
                 if (extractFromZipSoSource.hasZippedLibs()) {
-                    LogUtil.m1411w("BackupSoSource", "adding backup source from split: " + extractFromZipSoSource.toString());
+                    LogUtil.w("BackupSoSource", "adding backup source from split: " + extractFromZipSoSource.toString());
                     this.mZipSources.add(extractFromZipSoSource);
                 }
             }
         } catch (IOException e) {
-            LogUtil.m1412w("BackupSoSource", "failed to read split apks", e);
+            LogUtil.w("BackupSoSource", "failed to read split apks", e);
         }
     }
 
@@ -84,7 +84,7 @@ public class BackupSoSource extends UnpackingSoSource implements RecoverableSoSo
                     break;
                 }
                 if (dsos[i2].name.equals(str)) {
-                    LogUtil.m1405e(SoLoader.TAG, "Found " + str + " in " + getName());
+                    LogUtil.e(SoLoader.TAG, "Found " + str + " in " + getName());
                     z = true;
                     break;
                 }
@@ -94,7 +94,7 @@ public class BackupSoSource extends UnpackingSoSource implements RecoverableSoSo
             if (!z) {
                 return false;
             }
-            LogUtil.m1405e(SoLoader.TAG, "Preparing " + getName());
+            LogUtil.e(SoLoader.TAG, "Preparing " + getName());
             prepare(i);
             return true;
         } catch (Throwable th) {

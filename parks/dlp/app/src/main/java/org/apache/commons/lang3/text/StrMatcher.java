@@ -1,20 +1,20 @@
 package org.apache.commons.lang3.text;
 
-import ch.qos.logback.core.CoreConstants;
 import java.util.Arrays;
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
 import org.apache.commons.lang3.ArraySorter;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @Deprecated
 public abstract class StrMatcher {
-    private static final StrMatcher COMMA_MATCHER = new CharMatcher(',');
+    private static final StrMatcher COMMA_MATCHER = new CharMatcher(AbstractJsonLexerKt.COMMA);
     private static final StrMatcher TAB_MATCHER = new CharMatcher('\t');
     private static final StrMatcher SPACE_MATCHER = new CharMatcher(' ');
     private static final StrMatcher SPLIT_MATCHER = new CharSetMatcher(" \t\n\r\f".toCharArray());
     private static final StrMatcher TRIM_MATCHER = new TrimMatcher();
-    private static final StrMatcher SINGLE_QUOTE_MATCHER = new CharMatcher(CoreConstants.SINGLE_QUOTE_CHAR);
+    private static final StrMatcher SINGLE_QUOTE_MATCHER = new CharMatcher('\'');
     private static final StrMatcher DOUBLE_QUOTE_MATCHER = new CharMatcher('\"');
     private static final StrMatcher QUOTE_MATCHER = new CharSetMatcher("'\"".toCharArray());
     private static final StrMatcher NONE_MATCHER = new NoMatcher();
@@ -22,17 +22,15 @@ public abstract class StrMatcher {
     public abstract int isMatch(char[] cArr, int i, int i2, int i3);
 
     static final class CharMatcher extends StrMatcher {
-
-        /* JADX INFO: renamed from: ch */
-        private final char f3991ch;
+        private final char ch;
 
         CharMatcher(char c) {
-            this.f3991ch = c;
+            this.ch = c;
         }
 
         @Override // org.apache.commons.lang3.text.StrMatcher
         public int isMatch(char[] cArr, int i, int i2, int i3) {
-            return this.f3991ch == cArr[i] ? 1 : 0;
+            return this.ch == cArr[i] ? 1 : 0;
         }
     }
 

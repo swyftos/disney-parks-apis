@@ -2,10 +2,9 @@ package com.amazonaws.services.cognitoidentityprovider.model.transform;
 
 import com.amazonaws.services.cognitoidentityprovider.model.EmailConfigurationType;
 import com.amazonaws.util.json.AwsJsonWriter;
-import com.google.common.net.HttpHeaders;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class EmailConfigurationTypeJsonMarshaller {
     private static EmailConfigurationTypeJsonMarshaller instance;
 
@@ -31,7 +30,7 @@ class EmailConfigurationTypeJsonMarshaller {
         }
         if (emailConfigurationType.getFrom() != null) {
             String from = emailConfigurationType.getFrom();
-            awsJsonWriter.name(HttpHeaders.FROM);
+            awsJsonWriter.name("From");
             awsJsonWriter.value(from);
         }
         if (emailConfigurationType.getConfigurationSet() != null) {

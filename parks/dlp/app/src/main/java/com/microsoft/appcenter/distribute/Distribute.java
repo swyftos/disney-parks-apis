@@ -11,7 +11,7 @@ import com.microsoft.appcenter.utils.async.DefaultAppCenterFuture;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class Distribute extends AbstractAppCenterService {
     private static Distribute sInstance;
 

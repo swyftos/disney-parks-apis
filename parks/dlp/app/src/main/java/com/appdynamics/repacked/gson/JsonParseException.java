@@ -1,6 +1,6 @@
 package com.appdynamics.repacked.gson;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class JsonParseException extends RuntimeException {
     static final long serialVersionUID = -4086729973971783390L;
 

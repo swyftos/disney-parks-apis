@@ -4,14 +4,15 @@ import android.annotation.SuppressLint;
 import android.webkit.WebView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.webkit.WebViewFeature;
 import androidx.webkit.WebViewRenderProcessClient;
 import java.lang.reflect.InvocationHandler;
 import java.util.concurrent.Executor;
 import org.chromium.support_lib_boundary.WebViewRendererClientBoundaryInterface;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class WebViewRenderProcessClientAdapter implements WebViewRendererClientBoundaryInterface {
-    private static final String[] sSupportedFeatures = {"WEB_VIEW_RENDERER_CLIENT_BASIC_USAGE"};
+    private static final String[] sSupportedFeatures = {WebViewFeature.WEB_VIEW_RENDERER_CLIENT_BASIC_USAGE};
     private final Executor mExecutor;
     private final WebViewRenderProcessClient mWebViewRenderProcessClient;
 
@@ -26,13 +27,11 @@ public class WebViewRenderProcessClientAdapter implements WebViewRendererClientB
         return this.mWebViewRenderProcessClient;
     }
 
-    @Override // org.chromium.support_lib_boundary.FeatureFlagHolderBoundaryInterface
     @NonNull
     public final String[] getSupportedFeatures() {
         return sSupportedFeatures;
     }
 
-    @Override // org.chromium.support_lib_boundary.WebViewRendererClientBoundaryInterface
     public final void onRendererUnresponsive(@NonNull final WebView webView, @NonNull InvocationHandler invocationHandler) {
         final WebViewRenderProcessImpl webViewRenderProcessImplForInvocationHandler = WebViewRenderProcessImpl.forInvocationHandler(invocationHandler);
         final WebViewRenderProcessClient webViewRenderProcessClient = this.mWebViewRenderProcessClient;
@@ -49,7 +48,6 @@ public class WebViewRenderProcessClientAdapter implements WebViewRendererClientB
         }
     }
 
-    @Override // org.chromium.support_lib_boundary.WebViewRendererClientBoundaryInterface
     public final void onRendererResponsive(@NonNull final WebView webView, @NonNull InvocationHandler invocationHandler) {
         final WebViewRenderProcessImpl webViewRenderProcessImplForInvocationHandler = WebViewRenderProcessImpl.forInvocationHandler(invocationHandler);
         final WebViewRenderProcessClient webViewRenderProcessClient = this.mWebViewRenderProcessClient;

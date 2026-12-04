@@ -9,7 +9,7 @@ import android.text.style.StrikethroughSpan;
 import android.text.style.StyleSpan;
 import android.text.style.UnderlineSpan;
 import androidx.annotation.Nullable;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.text.Cue;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.Consumer;
@@ -17,6 +17,7 @@ import androidx.media3.common.util.Log;
 import androidx.media3.common.util.ParsableByteArray;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
+import androidx.media3.exoplayer.Renderer;
 import androidx.media3.extractor.text.CuesWithTiming;
 import androidx.media3.extractor.text.SubtitleParser;
 import com.google.common.base.Ascii;
@@ -31,7 +32,7 @@ import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class SsaParser implements SubtitleParser {
     public static final int CUE_REPLACEMENT_BEHAVIOR = 1;
@@ -89,7 +90,7 @@ public final class SsaParser implements SubtitleParser {
             parseHeader(this.parsableByteArray, charsetDetectUtfCharset);
         }
         parseEventBody(this.parsableByteArray, arrayList, arrayList2, charsetDetectUtfCharset);
-        ArrayList arrayList3 = (outputOptions.startTimeUs == C0740C.TIME_UNSET || !outputOptions.outputAllCues) ? null : new ArrayList();
+        ArrayList arrayList3 = (outputOptions.startTimeUs == C.TIME_UNSET || !outputOptions.outputAllCues) ? null : new ArrayList();
         for (int i3 = 0; i3 < arrayList.size(); i3++) {
             List list = (List) arrayList.get(i3);
             if (!list.isEmpty() || i3 == 0) {
@@ -99,7 +100,7 @@ public final class SsaParser implements SubtitleParser {
                 long jLongValue = ((Long) arrayList2.get(i3)).longValue();
                 long jLongValue2 = ((Long) arrayList2.get(i3 + 1)).longValue() - ((Long) arrayList2.get(i3)).longValue();
                 long j = outputOptions.startTimeUs;
-                if (j == C0740C.TIME_UNSET || jLongValue >= j) {
+                if (j == C.TIME_UNSET || jLongValue >= j) {
                     consumer.accept(new CuesWithTiming(list, jLongValue, jLongValue2));
                 } else if (arrayList3 != null) {
                     arrayList3.add(new CuesWithTiming(list, jLongValue, jLongValue2));
@@ -130,7 +131,7 @@ public final class SsaParser implements SubtitleParser {
             } else if ("[V4+ Styles]".equalsIgnoreCase(line)) {
                 this.styles = parseStyles(parsableByteArray, charset);
             } else if ("[V4 Styles]".equalsIgnoreCase(line)) {
-                Log.m228i("SsaParser", "[V4 Styles] are not supported");
+                Log.i("SsaParser", "[V4 Styles] are not supported");
             } else if ("[Events]".equalsIgnoreCase(line)) {
                 return;
             }
@@ -174,7 +175,7 @@ public final class SsaParser implements SubtitleParser {
                 formatFromFormatLine = SsaStyle.Format.fromFormatLine(line);
             } else if (line.startsWith("Style:")) {
                 if (formatFromFormatLine == null) {
-                    Log.m230w("SsaParser", "Skipping 'Style:' line before 'Format:' line: " + line);
+                    Log.w("SsaParser", "Skipping 'Style:' line before 'Format:' line: " + line);
                 } else {
                     SsaStyle ssaStyleFromStyleLine = SsaStyle.fromStyleLine(line, formatFromFormatLine);
                     if (ssaStyleFromStyleLine != null) {
@@ -197,7 +198,7 @@ public final class SsaParser implements SubtitleParser {
                 ssaDialogueFormatFromFormatLine = SsaDialogueFormat.fromFormatLine(line);
             } else if (line.startsWith("Dialogue:")) {
                 if (ssaDialogueFormatFromFormatLine == null) {
-                    Log.m230w("SsaParser", "Skipping dialogue line before complete format: " + line);
+                    Log.w("SsaParser", "Skipping dialogue line before complete format: " + line);
                 } else {
                     parseDialogueLine(line, ssaDialogueFormatFromFormatLine, list, list2);
                 }
@@ -210,17 +211,17 @@ public final class SsaParser implements SubtitleParser {
         Assertions.checkArgument(str.startsWith("Dialogue:"));
         String[] strArrSplit = str.substring(9).split(",", ssaDialogueFormat.length);
         if (strArrSplit.length != ssaDialogueFormat.length) {
-            Log.m230w("SsaParser", "Skipping dialogue line with fewer columns than format: " + str);
+            Log.w("SsaParser", "Skipping dialogue line with fewer columns than format: " + str);
             return;
         }
         long timecodeUs = parseTimecodeUs(strArrSplit[ssaDialogueFormat.startTimeIndex]);
-        if (timecodeUs == C0740C.TIME_UNSET) {
-            Log.m230w("SsaParser", "Skipping invalid timing: " + str);
+        if (timecodeUs == C.TIME_UNSET) {
+            Log.w("SsaParser", "Skipping invalid timing: " + str);
             return;
         }
         long timecodeUs2 = parseTimecodeUs(strArrSplit[ssaDialogueFormat.endTimeIndex]);
-        if (timecodeUs2 == C0740C.TIME_UNSET) {
-            Log.m230w("SsaParser", "Skipping invalid timing: " + str);
+        if (timecodeUs2 == C.TIME_UNSET) {
+            Log.w("SsaParser", "Skipping invalid timing: " + str);
             return;
         }
         Map map = this.styles;
@@ -235,7 +236,7 @@ public final class SsaParser implements SubtitleParser {
 
     private static long parseTimecodeUs(String str) {
         Matcher matcher = SSA_TIMECODE_PATTERN.matcher(str.trim());
-        return !matcher.matches() ? C0740C.TIME_UNSET : (Long.parseLong((String) Util.castNonNull(matcher.group(1))) * 3600000000L) + (Long.parseLong((String) Util.castNonNull(matcher.group(2))) * 60000000) + (Long.parseLong((String) Util.castNonNull(matcher.group(3))) * 1000000) + (Long.parseLong((String) Util.castNonNull(matcher.group(4))) * 10000);
+        return !matcher.matches() ? C.TIME_UNSET : (Long.parseLong((String) Util.castNonNull(matcher.group(1))) * 3600000000L) + (Long.parseLong((String) Util.castNonNull(matcher.group(2))) * 60000000) + (Long.parseLong((String) Util.castNonNull(matcher.group(3))) * 1000000) + (Long.parseLong((String) Util.castNonNull(matcher.group(4))) * Renderer.DEFAULT_DURATION_TO_PROGRESS_US);
     }
 
     private static Cue createCue(String str, SsaStyle ssaStyle, SsaStyle.Overrides overrides, float f, float f2) {
@@ -289,7 +290,7 @@ public final class SsaParser implements SubtitleParser {
                 return null;
             case 0:
             default:
-                Log.m230w("SsaParser", "Unknown alignment: " + i);
+                Log.w("SsaParser", "Unknown alignment: " + i);
                 return null;
             case 1:
             case 4:
@@ -312,7 +313,7 @@ public final class SsaParser implements SubtitleParser {
                 return Integer.MIN_VALUE;
             case 0:
             default:
-                Log.m230w("SsaParser", "Unknown alignment: " + i);
+                Log.w("SsaParser", "Unknown alignment: " + i);
                 return Integer.MIN_VALUE;
             case 1:
             case 2:
@@ -335,7 +336,7 @@ public final class SsaParser implements SubtitleParser {
                 return Integer.MIN_VALUE;
             case 0:
             default:
-                Log.m230w("SsaParser", "Unknown alignment: " + i);
+                Log.w("SsaParser", "Unknown alignment: " + i);
                 return Integer.MIN_VALUE;
             case 1:
             case 4:

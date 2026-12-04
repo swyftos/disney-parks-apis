@@ -7,7 +7,7 @@ import java.io.Serializable;
 import java.util.Collection;
 import java.util.EnumSet;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class ImmutableEnumSet extends ImmutableSet {
     private final transient EnumSet delegate;
     private transient int hashCode;
@@ -25,10 +25,10 @@ final class ImmutableEnumSet extends ImmutableSet {
     static ImmutableSet asImmutable(EnumSet enumSet) {
         int size = enumSet.size();
         if (size == 0) {
-            return ImmutableSet.m1563of();
+            return ImmutableSet.of();
         }
         if (size == 1) {
-            return ImmutableSet.m1564of((Enum) Iterables.getOnlyElement(enumSet));
+            return ImmutableSet.of((Enum) Iterables.getOnlyElement(enumSet));
         }
         return new ImmutableEnumSet(enumSet);
     }

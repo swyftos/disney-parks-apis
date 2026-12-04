@@ -18,7 +18,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class Data {
 
     @SuppressLint({"MinMaxConstant"})
@@ -224,11 +224,11 @@ public final class Data {
                         throw th;
                     }
                 }
-            } catch (IOException e8) {
-                e = e8;
+            } catch (Throwable th2) {
+                th = th2;
             }
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (IOException e8) {
+            e = e8;
         }
     }
 
@@ -271,27 +271,26 @@ public final class Data {
                         }
                         byteArrayInputStream.close();
                     }
-                } catch (IOException | ClassNotFoundException e5) {
-                    objectInputStream = null;
-                    e = e5;
                 } catch (Throwable th2) {
                     th = th2;
                     if (0 != 0) {
                         try {
                             objectInputStream2.close();
-                        } catch (IOException e6) {
-                            Log.e(TAG, "Error in Data#fromByteArray: ", e6);
+                        } catch (IOException e5) {
+                            Log.e(TAG, "Error in Data#fromByteArray: ", e5);
                         }
                     }
                     try {
                         byteArrayInputStream.close();
                         throw th;
-                    } catch (IOException e7) {
-                        Log.e(TAG, "Error in Data#fromByteArray: ", e7);
+                    } catch (IOException e6) {
+                        Log.e(TAG, "Error in Data#fromByteArray: ", e6);
                         throw th;
                     }
                 }
-                return new Data(map);
+            } catch (IOException | ClassNotFoundException e7) {
+                objectInputStream = null;
+                e = e7;
             } catch (Throwable th3) {
                 th = th3;
                 if (0 != 0) {
@@ -303,6 +302,7 @@ public final class Data {
         } catch (IOException e8) {
             Log.e(TAG, "Error in Data#fromByteArray: ", e8);
         }
+        return new Data(map);
     }
 
     public boolean equals(Object obj) {

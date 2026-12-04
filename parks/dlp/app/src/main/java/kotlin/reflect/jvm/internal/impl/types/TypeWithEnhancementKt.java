@@ -7,7 +7,7 @@ import kotlin.jvm.internal.SourceDebugExtension;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nTypeWithEnhancement.kt\nKotlin\n*S Kotlin\n*F\n+ 1 TypeWithEnhancement.kt\norg/jetbrains/kotlin/types/TypeWithEnhancementKt\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n*L\n1#1,169:1\n1557#2:170\n1628#2,3:171\n1734#2,3:174\n*S KotlinDebug\n*F\n+ 1 TypeWithEnhancement.kt\norg/jetbrains/kotlin/types/TypeWithEnhancementKt\n*L\n97#1:170\n97#1:171,3\n112#1:174,3\n*E\n"})
 public final class TypeWithEnhancementKt {
     /* JADX WARN: Multi-variable type inference failed */
@@ -21,24 +21,25 @@ public final class TypeWithEnhancementKt {
     }
 
     @NotNull
-    public static final UnwrappedType inheritEnhancement(@NotNull UnwrappedType unwrappedType, @NotNull KotlinType origin, @NotNull Function1<? super KotlinType, ? extends KotlinType> transform) {
+    public static final UnwrappedType inheritEnhancement(@NotNull UnwrappedType unwrappedType, @NotNull KotlinType kotlinType, @NotNull Function1<? super KotlinType, ? extends KotlinType> function1) {
         Intrinsics.checkNotNullParameter(unwrappedType, "<this>");
-        Intrinsics.checkNotNullParameter(origin, "origin");
-        Intrinsics.checkNotNullParameter(transform, "transform");
-        KotlinType enhancement = getEnhancement(origin);
-        return wrapEnhancement(unwrappedType, enhancement != null ? transform.invoke(enhancement) : null);
+        Intrinsics.checkNotNullParameter(kotlinType, "origin");
+        Intrinsics.checkNotNullParameter(function1, "transform");
+        KotlinType enhancement = getEnhancement(kotlinType);
+        return wrapEnhancement(unwrappedType, enhancement != null ? (KotlinType) function1.invoke(enhancement) : null);
     }
 
     @NotNull
-    public static final UnwrappedType inheritEnhancement(@NotNull UnwrappedType unwrappedType, @NotNull KotlinType origin) {
+    public static final UnwrappedType inheritEnhancement(@NotNull UnwrappedType unwrappedType, @NotNull KotlinType kotlinType) {
         Intrinsics.checkNotNullParameter(unwrappedType, "<this>");
-        Intrinsics.checkNotNullParameter(origin, "origin");
-        return wrapEnhancement(unwrappedType, getEnhancement(origin));
+        Intrinsics.checkNotNullParameter(kotlinType, "origin");
+        return wrapEnhancement(unwrappedType, getEnhancement(kotlinType));
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
     /* JADX WARN: Multi-variable type inference failed */
     @NotNull
-    public static final UnwrappedType wrapEnhancement(@NotNull UnwrappedType unwrappedType, @Nullable KotlinType kotlinType) {
+    public static final UnwrappedType wrapEnhancement(@NotNull UnwrappedType unwrappedType, @Nullable KotlinType kotlinType) throws NoWhenBranchMatchedException {
         Intrinsics.checkNotNullParameter(unwrappedType, "<this>");
         if (unwrappedType instanceof TypeWithEnhancement) {
             return wrapEnhancement(((TypeWithEnhancement) unwrappedType).getOrigin(), kotlinType);

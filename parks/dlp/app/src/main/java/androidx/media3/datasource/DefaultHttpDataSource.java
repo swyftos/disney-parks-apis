@@ -8,13 +8,11 @@ import androidx.media3.common.util.Log;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.common.util.Util;
 import com.appdynamics.eumagent.runtime.InstrumentationCallbacks;
-import com.facebook.react.animated.InterpolationAnimatedNode;
 import com.google.common.base.Predicate;
 import com.google.common.collect.ForwardingMap;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Sets;
-import com.google.common.net.HttpHeaders;
-import com.google.common.p036io.ByteStreams;
+import com.google.common.io.ByteStreams;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.io.IOException;
 import java.io.InputStream;
@@ -31,7 +29,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.zip.GZIPInputStream;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class DefaultHttpDataSource extends BaseDataSource implements HttpDataSource {
 
     @UnstableApi
@@ -192,7 +190,7 @@ public class DefaultHttpDataSource extends BaseDataSource implements HttpDataSou
     public Map<String, List<String>> getResponseHeaders() throws IOException {
         HttpURLConnection httpURLConnection = this.connection;
         if (httpURLConnection == null) {
-            return ImmutableMap.m1535of();
+            return ImmutableMap.of();
         }
         InstrumentationCallbacks.requestAboutToBeSent(httpURLConnection);
         try {
@@ -500,7 +498,7 @@ public class DefaultHttpDataSource extends BaseDataSource implements HttpDataSou
         if (str != null) {
             httpURLConnectionOpenConnection.setRequestProperty("User-Agent", str);
         }
-        httpURLConnectionOpenConnection.setRequestProperty(HttpHeaders.ACCEPT_ENCODING, z ? "gzip" : InterpolationAnimatedNode.EXTRAPOLATE_TYPE_IDENTITY);
+        httpURLConnectionOpenConnection.setRequestProperty("Accept-Encoding", z ? "gzip" : "identity");
         httpURLConnectionOpenConnection.setInstanceFollowRedirects(z2);
         httpURLConnectionOpenConnection.setDoOutput(bArr != null);
         httpURLConnectionOpenConnection.setRequestMethod(DataSpec.getStringForHttpMethod(i));
@@ -635,7 +633,7 @@ public class DefaultHttpDataSource extends BaseDataSource implements HttpDataSou
             try {
                 httpURLConnection.disconnect();
             } catch (Exception e) {
-                Log.m227e("DefaultHttpDataSource", "Unexpected error while disconnecting", e);
+                Log.e("DefaultHttpDataSource", "Unexpected error while disconnecting", e);
             }
             this.connection = null;
         }
@@ -667,17 +665,14 @@ public class DefaultHttpDataSource extends BaseDataSource implements HttpDataSou
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
-        @Override // com.google.common.collect.ForwardingMap, com.google.common.collect.ForwardingObject
         public Map delegate() {
             return this.headers;
         }
 
-        @Override // com.google.common.collect.ForwardingMap, java.util.Map
         public boolean containsKey(Object obj) {
             return obj != null && super.containsKey(obj);
         }
 
-        @Override // com.google.common.collect.ForwardingMap, java.util.Map
         public List get(Object obj) {
             if (obj == null) {
                 return null;
@@ -685,10 +680,8 @@ public class DefaultHttpDataSource extends BaseDataSource implements HttpDataSou
             return (List) super.get(obj);
         }
 
-        @Override // com.google.common.collect.ForwardingMap, java.util.Map
         public Set keySet() {
             return Sets.filter(super.keySet(), new Predicate() { // from class: androidx.media3.datasource.DefaultHttpDataSource$NullFilteringHeadersMap$$ExternalSyntheticLambda1
-                @Override // com.google.common.base.Predicate
                 public final boolean apply(Object obj) {
                     return DefaultHttpDataSource.NullFilteringHeadersMap.lambda$keySet$0((String) obj);
                 }
@@ -700,40 +693,33 @@ public class DefaultHttpDataSource extends BaseDataSource implements HttpDataSou
             return entry.getKey() != null;
         }
 
-        @Override // com.google.common.collect.ForwardingMap, java.util.Map
         public Set entrySet() {
             return Sets.filter(super.entrySet(), new Predicate() { // from class: androidx.media3.datasource.DefaultHttpDataSource$NullFilteringHeadersMap$$ExternalSyntheticLambda0
-                @Override // com.google.common.base.Predicate
                 public final boolean apply(Object obj) {
                     return DefaultHttpDataSource.NullFilteringHeadersMap.lambda$entrySet$1((Map.Entry) obj);
                 }
             });
         }
 
-        @Override // com.google.common.collect.ForwardingMap, java.util.Map
         public int size() {
-            return super.size() - (super.containsKey(null) ? 1 : 0);
+            return super.size() - (super.containsKey((Object) null) ? 1 : 0);
         }
 
-        @Override // com.google.common.collect.ForwardingMap, java.util.Map
         public boolean isEmpty() {
             if (super.isEmpty()) {
                 return true;
             }
-            return super.size() == 1 && super.containsKey(null);
+            return super.size() == 1 && super.containsKey((Object) null);
         }
 
-        @Override // com.google.common.collect.ForwardingMap, java.util.Map
         public boolean containsValue(Object obj) {
             return super.standardContainsValue(obj);
         }
 
-        @Override // com.google.common.collect.ForwardingMap, java.util.Map
         public boolean equals(Object obj) {
             return obj != null && super.standardEquals(obj);
         }
 
-        @Override // com.google.common.collect.ForwardingMap, java.util.Map
         public int hashCode() {
             return super.standardHashCode();
         }

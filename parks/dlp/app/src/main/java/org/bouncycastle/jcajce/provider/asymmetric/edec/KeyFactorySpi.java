@@ -1,6 +1,5 @@
 package org.bouncycastle.jcajce.provider.asymmetric.edec;
 
-import ch.qos.logback.core.net.SyslogConstants;
 import java.io.IOException;
 import java.security.InvalidKeyException;
 import java.security.Key;
@@ -34,7 +33,7 @@ import org.bouncycastle.jcajce.spec.OpenSSHPublicKeySpec;
 import org.bouncycastle.jcajce.spec.XDHParameterSpec;
 import org.bouncycastle.util.encoders.Hex;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class KeyFactorySpi extends BaseKeyFactorySpi implements AsymmetricKeyInfoConverter {
     String algorithm;
     private final boolean isXdh;
@@ -46,7 +45,7 @@ public class KeyFactorySpi extends BaseKeyFactorySpi implements AsymmetricKeyInf
 
     public static class Ed25519 extends KeyFactorySpi {
         public Ed25519() {
-            super(EdDSAParameterSpec.Ed25519, false, SyslogConstants.LOG_ALERT);
+            super(EdDSAParameterSpec.Ed25519, false, 112);
         }
     }
 
@@ -117,7 +116,7 @@ public class KeyFactorySpi extends BaseKeyFactorySpi implements AsymmetricKeyInf
                         return new BCXDHPublicKey(x25519Prefix, encoded);
                     case 111:
                         return new BCXDHPublicKey(x448Prefix, encoded);
-                    case SyslogConstants.LOG_ALERT /* 112 */:
+                    case 112:
                         return new BCEdDSAPublicKey(Ed25519Prefix, encoded);
                     case 113:
                         return new BCEdDSAPublicKey(Ed448Prefix, encoded);

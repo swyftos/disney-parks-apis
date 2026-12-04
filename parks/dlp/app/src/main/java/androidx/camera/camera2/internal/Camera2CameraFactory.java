@@ -15,6 +15,7 @@ import androidx.camera.core.impl.CameraFactory;
 import androidx.camera.core.impl.CameraInternal;
 import androidx.camera.core.impl.CameraStateRegistry;
 import androidx.camera.core.impl.CameraThreadConfig;
+import androidx.media3.extractor.metadata.icy.IcyHeaders;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -23,7 +24,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class Camera2CameraFactory implements CameraFactory {
     private final List mAvailableCameraIds;
     private final CameraCoordinator mCameraCoordinator;
@@ -96,12 +97,12 @@ public final class Camera2CameraFactory implements CameraFactory {
         Iterator it = list.iterator();
         while (it.hasNext()) {
             String str = (String) it.next();
-            if (str.equals("0") || str.equals("1")) {
+            if (str.equals("0") || str.equals(IcyHeaders.REQUEST_HEADER_ENABLE_METADATA_VALUE)) {
                 arrayList.add(str);
             } else if (CameraIdUtil.isBackwardCompatible(this.mCameraManager, str)) {
                 arrayList.add(str);
             } else {
-                Logger.m28d("Camera2CameraFactory", "Camera " + str + " is filtered out because its capabilities do not contain REQUEST_AVAILABLE_CAPABILITIES_BACKWARD_COMPATIBLE.");
+                Logger.d("Camera2CameraFactory", "Camera " + str + " is filtered out because its capabilities do not contain REQUEST_AVAILABLE_CAPABILITIES_BACKWARD_COMPATIBLE.");
             }
         }
         return arrayList;

@@ -4,7 +4,7 @@ import java.util.regex.Pattern;
 import org.apache.commons.codec.EncoderException;
 import org.apache.commons.codec.StringEncoder;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class Nysiis implements StringEncoder {
     private final boolean strict;
     private static final char[] CHARS_A = {'A'};

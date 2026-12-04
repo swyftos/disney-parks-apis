@@ -9,7 +9,7 @@ import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @KeepForSdk
 @SafeParcelable.Class(creator = "FavaDiagnosticsEntityCreator")
 public class FavaDiagnosticsEntity extends AbstractSafeParcelable implements ReflectedParcelable {
@@ -20,14 +20,14 @@ public class FavaDiagnosticsEntity extends AbstractSafeParcelable implements Ref
     final int zaa;
 
     @NonNull
-    @SafeParcelable.Field(m1451id = 2)
+    @SafeParcelable.Field(id = 2)
     public final String zab;
 
-    @SafeParcelable.Field(m1451id = 3)
+    @SafeParcelable.Field(id = 3)
     public final int zac;
 
     @SafeParcelable.Constructor
-    public FavaDiagnosticsEntity(@SafeParcelable.Param(m1452id = 1) int i, @NonNull @SafeParcelable.Param(m1452id = 2) String str, @SafeParcelable.Param(m1452id = 3) int i2) {
+    public FavaDiagnosticsEntity(@SafeParcelable.Param(id = 1) int i, @NonNull @SafeParcelable.Param(id = 2) String str, @SafeParcelable.Param(id = 3) int i2) {
         this.zaa = i;
         this.zab = str;
         this.zac = i2;

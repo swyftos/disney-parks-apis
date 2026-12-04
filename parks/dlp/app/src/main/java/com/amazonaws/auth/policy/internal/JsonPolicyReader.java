@@ -1,5 +1,6 @@
 package com.amazonaws.auth.policy.internal;
 
+import androidx.webkit.ProxyConfig;
 import com.amazonaws.AmazonClientException;
 import com.amazonaws.auth.policy.Action;
 import com.amazonaws.auth.policy.Condition;
@@ -14,7 +15,7 @@ import java.io.StringReader;
 import java.util.LinkedList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class JsonPolicyReader {
     private AwsJsonReader reader;
 
@@ -49,15 +50,15 @@ public class JsonPolicyReader {
                 }
                 policy.setStatements(linkedList);
                 return policy;
-            } catch (Throwable th) {
-                try {
-                    this.reader.close();
-                } catch (IOException unused2) {
-                }
-                throw th;
+            } catch (Exception e) {
+                throw new IllegalArgumentException("Unable to generate policy object fron JSON string " + e.getMessage(), e);
             }
-        } catch (Exception e) {
-            throw new IllegalArgumentException("Unable to generate policy object fron JSON string " + e.getMessage(), e);
+        } catch (Throwable th) {
+            try {
+                this.reader.close();
+            } catch (IOException unused2) {
+            }
+            throw th;
         }
     }
 
@@ -136,7 +137,7 @@ public class JsonPolicyReader {
             awsJsonReader.endObject();
         } else {
             String strNextString = awsJsonReader.nextString();
-            if ("*".equals(strNextString)) {
+            if (ProxyConfig.MATCH_ALL_SCHEMES.equals(strNextString)) {
                 linkedList.add(Principal.All);
             } else {
                 throw new IllegalArgumentException("Invalid principals: " + strNextString);

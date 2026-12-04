@@ -9,7 +9,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public interface RendererCapabilities {
     public static final int ADAPTIVE_NOT_SEAMLESS = 8;
@@ -90,7 +90,7 @@ public interface RendererCapabilities {
 
     @SuppressLint({"WrongConstant"})
     static int getDecoderSupport(int i) {
-        return i & 384;
+        return i & DECODER_SUPPORT_MASK;
     }
 
     @SuppressLint({"WrongConstant"})

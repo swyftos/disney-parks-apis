@@ -4,7 +4,7 @@ import java.io.Serializable;
 import java.util.Iterator;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class Optional<T> implements Serializable {
     private static final long serialVersionUID = 0;
 
@@ -19,8 +19,7 @@ public abstract class Optional<T> implements Serializable {
         return t == null ? absent() : new Present(t);
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <T> Optional<T> m385of(T t) {
+    public static <T> Optional<T> of(T t) {
         return new Present(Preconditions.checkNotNull(t));
     }
 
@@ -61,14 +60,11 @@ public abstract class Optional<T> implements Serializable {
 
     public abstract boolean isPresent();
 
-    /* JADX INFO: renamed from: or */
-    public abstract Optional<T> mo381or(Optional<? extends T> optional);
+    public abstract Optional<T> or(Optional<? extends T> optional);
 
-    /* JADX INFO: renamed from: or */
-    public abstract T mo382or(Supplier<? extends T> supplier);
+    public abstract T or(Supplier<? extends T> supplier);
 
-    /* JADX INFO: renamed from: or */
-    public abstract T mo383or(T t);
+    public abstract T or(T t);
 
     public abstract T orNull();
 

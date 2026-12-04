@@ -9,7 +9,7 @@ import kotlin.coroutines.Continuation;
 import kotlin.jvm.JvmField;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class ContinuationHandler implements BiFunction {
 
     @JvmField
@@ -33,14 +33,14 @@ final class ContinuationHandler implements BiFunction {
             return;
         }
         if (th == null) {
-            continuation.resumeWith(Result.m5277constructorimpl(obj));
+            continuation.resumeWith(Result.constructor-impl(obj));
             return;
         }
         CompletionException completionException = th instanceof CompletionException ? (CompletionException) th : null;
         if (completionException != null && (cause = completionException.getCause()) != null) {
             th = cause;
         }
-        Result.Companion companion = Result.INSTANCE;
-        continuation.resumeWith(Result.m5277constructorimpl(ResultKt.createFailure(th)));
+        Result.Companion companion = Result.Companion;
+        continuation.resumeWith(Result.constructor-impl(ResultKt.createFailure(th)));
     }
 }

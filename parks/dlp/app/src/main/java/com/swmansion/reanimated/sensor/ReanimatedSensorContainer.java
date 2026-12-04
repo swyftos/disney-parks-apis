@@ -6,7 +6,7 @@ import com.swmansion.reanimated.nativeProxy.SensorSetter;
 import java.lang.ref.WeakReference;
 import java.util.HashMap;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ReanimatedSensorContainer {
     private final WeakReference<ReactApplicationContext> reactContext;
     private int nextSensorId = 0;

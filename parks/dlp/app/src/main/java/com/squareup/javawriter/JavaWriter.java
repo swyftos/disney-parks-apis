@@ -1,7 +1,6 @@
 package com.squareup.javawriter;
 
-import com.amazonaws.services.p017s3.model.InstructionFileId;
-import gherkin.GherkinLanguageConstants;
+import com.google.mlkit.vision.barcode.common.Barcode;
 import java.io.Closeable;
 import java.io.IOException;
 import java.io.Writer;
@@ -21,7 +20,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import javax.lang.model.element.Modifier;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class JavaWriter implements Closeable {
     private static final Pattern TYPE_PATTERN = Pattern.compile("(?:[\\w$]+\\.)*([\\w\\.*$]+)");
     private final Writer out;
@@ -53,7 +52,7 @@ public final class JavaWriter implements Closeable {
             this.out.write("package ");
             this.out.write(str);
             this.out.write(";\n\n");
-            this.packagePrefix = str + InstructionFileId.DOT;
+            this.packagePrefix = str + ".";
         }
         return this;
     }
@@ -363,7 +362,7 @@ public final class JavaWriter implements Closeable {
 
     public JavaWriter emitAnnotation(String str, Object obj) throws IOException {
         indent();
-        this.out.write(GherkinLanguageConstants.TAG_PREFIX);
+        this.out.write("@");
         emitType(str);
         this.out.write("(");
         emitAnnotationValue(obj);
@@ -382,7 +381,7 @@ public final class JavaWriter implements Closeable {
     /* JADX WARN: Code duplicated, block: B:16:0x0071  */
     public JavaWriter emitAnnotation(String str, Map<String, ?> map) throws IOException {
         indent();
-        this.out.write(GherkinLanguageConstants.TAG_PREFIX);
+        this.out.write("@");
         emitType(str);
         int size = map.size();
         if (size != 0) {
@@ -620,7 +619,7 @@ public final class JavaWriter implements Closeable {
         if ((i & 32) != 0) {
             enumSetNoneOf.add(Modifier.SYNCHRONIZED);
         }
-        if ((i & 128) != 0) {
+        if ((i & Barcode.FORMAT_ITF) != 0) {
             enumSetNoneOf.add(Modifier.TRANSIENT);
         }
         if ((i & 64) != 0) {

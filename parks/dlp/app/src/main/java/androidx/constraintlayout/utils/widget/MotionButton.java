@@ -12,9 +12,8 @@ import android.view.ViewOutlineProvider;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.widget.AppCompatButton;
 import androidx.constraintlayout.widget.R;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class MotionButton extends AppCompatButton {
     private Path mPath;
     RectF mRect;
@@ -24,21 +23,21 @@ public class MotionButton extends AppCompatButton {
 
     public MotionButton(Context context) {
         super(context);
-        this.mRoundPercent = BitmapDescriptorFactory.HUE_RED;
+        this.mRoundPercent = 0.0f;
         this.mRound = Float.NaN;
         init(context, null);
     }
 
     public MotionButton(Context context, AttributeSet attributeSet) {
         super(context, attributeSet);
-        this.mRoundPercent = BitmapDescriptorFactory.HUE_RED;
+        this.mRoundPercent = 0.0f;
         this.mRound = Float.NaN;
         init(context, attributeSet);
     }
 
     public MotionButton(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        this.mRoundPercent = BitmapDescriptorFactory.HUE_RED;
+        this.mRoundPercent = 0.0f;
         this.mRound = Float.NaN;
         init(context, attributeSet);
     }
@@ -51,9 +50,9 @@ public class MotionButton extends AppCompatButton {
             for (int i = 0; i < indexCount; i++) {
                 int index = typedArrayObtainStyledAttributes.getIndex(i);
                 if (index == R.styleable.ImageFilterView_round) {
-                    setRound(typedArrayObtainStyledAttributes.getDimension(index, BitmapDescriptorFactory.HUE_RED));
+                    setRound(typedArrayObtainStyledAttributes.getDimension(index, 0.0f));
                 } else if (index == R.styleable.ImageFilterView_roundPercent) {
-                    setRoundPercent(typedArrayObtainStyledAttributes.getFloat(index, BitmapDescriptorFactory.HUE_RED));
+                    setRoundPercent(typedArrayObtainStyledAttributes.getFloat(index, 0.0f));
                 }
             }
             typedArrayObtainStyledAttributes.recycle();
@@ -64,7 +63,7 @@ public class MotionButton extends AppCompatButton {
     public void setRoundPercent(float f) {
         boolean z = this.mRoundPercent != f;
         this.mRoundPercent = f;
-        if (f != BitmapDescriptorFactory.HUE_RED) {
+        if (f != 0.0f) {
             if (this.mPath == null) {
                 this.mPath = new Path();
             }
@@ -87,7 +86,7 @@ public class MotionButton extends AppCompatButton {
             int width = getWidth();
             int height = getHeight();
             float fMin = (Math.min(width, height) * this.mRoundPercent) / 2.0f;
-            this.mRect.set(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, width, height);
+            this.mRect.set(0.0f, 0.0f, width, height);
             this.mPath.reset();
             this.mPath.addRoundRect(this.mRect, fMin, fMin, Path.Direction.CW);
         } else {
@@ -109,7 +108,7 @@ public class MotionButton extends AppCompatButton {
         }
         boolean z = this.mRound != f;
         this.mRound = f;
-        if (f != BitmapDescriptorFactory.HUE_RED) {
+        if (f != 0.0f) {
             if (this.mPath == null) {
                 this.mPath = new Path();
             }
@@ -127,7 +126,7 @@ public class MotionButton extends AppCompatButton {
                 setOutlineProvider(viewOutlineProvider);
             }
             setClipToOutline(true);
-            this.mRect.set(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, getWidth(), getHeight());
+            this.mRect.set(0.0f, 0.0f, getWidth(), getHeight());
             this.mPath.reset();
             Path path = this.mPath;
             RectF rectF = this.mRect;

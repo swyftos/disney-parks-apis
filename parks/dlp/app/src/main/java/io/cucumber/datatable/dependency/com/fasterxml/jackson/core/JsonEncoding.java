@@ -1,12 +1,12 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.core;
 
-import org.apache.commons.codec.CharEncoding;
+import cucumber.util.Encoding;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public enum JsonEncoding {
-    UTF8("UTF-8", false, 8),
-    UTF16_BE(CharEncoding.UTF_16BE, true, 16),
-    UTF16_LE(CharEncoding.UTF_16LE, false, 16),
+    UTF8(Encoding.DEFAULT_ENCODING, false, 8),
+    UTF16_BE("UTF-16BE", true, 16),
+    UTF16_LE("UTF-16LE", false, 16),
     UTF32_BE("UTF-32BE", true, 32),
     UTF32_LE("UTF-32LE", false, 32);
 

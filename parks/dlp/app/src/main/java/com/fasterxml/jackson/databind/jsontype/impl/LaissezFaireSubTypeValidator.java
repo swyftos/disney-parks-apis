@@ -4,7 +4,7 @@ import com.fasterxml.jackson.databind.JavaType;
 import com.fasterxml.jackson.databind.cfg.MapperConfig;
 import com.fasterxml.jackson.databind.jsontype.PolymorphicTypeValidator;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class LaissezFaireSubTypeValidator extends PolymorphicTypeValidator.Base {
     public static final LaissezFaireSubTypeValidator instance = new LaissezFaireSubTypeValidator();
     private static final long serialVersionUID = 1;

@@ -1,32 +1,23 @@
 package org.bouncycastle.crypto.engines;
 
-import com.google.common.base.Ascii;
 import org.bouncycastle.crypto.BlockCipher;
 import org.bouncycastle.crypto.CipherParameters;
 import org.bouncycastle.crypto.DataLengthException;
 import org.bouncycastle.crypto.OutputLengthException;
 import org.bouncycastle.crypto.params.KeyParameter;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class TEAEngine implements BlockCipher {
-
-    /* JADX INFO: renamed from: _a */
-    private int f4405_a;
-
-    /* JADX INFO: renamed from: _b */
-    private int f4406_b;
-
-    /* JADX INFO: renamed from: _c */
-    private int f4407_c;
-
-    /* JADX INFO: renamed from: _d */
-    private int f4408_d;
+    private int _a;
+    private int _b;
+    private int _c;
+    private int _d;
     private boolean _forEncryption;
     private boolean _initialised = false;
 
     private int bytesToInt(byte[] bArr, int i) {
         int i2 = i + 2;
-        return ((bArr[i + 1] & 255) << 16) | (bArr[i] << Ascii.CAN) | ((bArr[i2] & 255) << 8) | (bArr[i + 3] & 255);
+        return ((bArr[i + 1] & 255) << 16) | (bArr[i] << 24) | ((bArr[i2] & 255) << 8) | (bArr[i + 3] & 255);
     }
 
     private int decryptBlock(byte[] bArr, int i, byte[] bArr2, int i2) {
@@ -34,8 +25,8 @@ public class TEAEngine implements BlockCipher {
         int iBytesToInt2 = bytesToInt(bArr, i + 4);
         int i3 = -957401312;
         for (int i4 = 0; i4 != 32; i4++) {
-            iBytesToInt2 -= (((iBytesToInt << 4) + this.f4407_c) ^ (iBytesToInt + i3)) ^ ((iBytesToInt >>> 5) + this.f4408_d);
-            iBytesToInt -= (((iBytesToInt2 << 4) + this.f4405_a) ^ (iBytesToInt2 + i3)) ^ ((iBytesToInt2 >>> 5) + this.f4406_b);
+            iBytesToInt2 -= (((iBytesToInt << 4) + this._c) ^ (iBytesToInt + i3)) ^ ((iBytesToInt >>> 5) + this._d);
+            iBytesToInt -= (((iBytesToInt2 << 4) + this._a) ^ (iBytesToInt2 + i3)) ^ ((iBytesToInt2 >>> 5) + this._b);
             i3 += 1640531527;
         }
         unpackInt(iBytesToInt, bArr2, i2);
@@ -50,8 +41,8 @@ public class TEAEngine implements BlockCipher {
         int i4 = 0;
         for (int i5 = 0; i5 != 32; i5++) {
             i4 -= 1640531527;
-            i3 += (((iBytesToInt2 << 4) + this.f4405_a) ^ (iBytesToInt2 + i4)) ^ ((iBytesToInt2 >>> 5) + this.f4406_b);
-            iBytesToInt2 += (((i3 << 4) + this.f4407_c) ^ (i3 + i4)) ^ ((i3 >>> 5) + this.f4408_d);
+            i3 += (((iBytesToInt2 << 4) + this._a) ^ (iBytesToInt2 + i4)) ^ ((iBytesToInt2 >>> 5) + this._b);
+            iBytesToInt2 += (((i3 << 4) + this._c) ^ (i3 + i4)) ^ ((i3 >>> 5) + this._d);
         }
         unpackInt(i3, bArr2, i2);
         unpackInt(iBytesToInt2, bArr2, i2 + 4);
@@ -62,10 +53,10 @@ public class TEAEngine implements BlockCipher {
         if (bArr.length != 16) {
             throw new IllegalArgumentException("Key size must be 128 bits.");
         }
-        this.f4405_a = bytesToInt(bArr, 0);
-        this.f4406_b = bytesToInt(bArr, 4);
-        this.f4407_c = bytesToInt(bArr, 8);
-        this.f4408_d = bytesToInt(bArr, 12);
+        this._a = bytesToInt(bArr, 0);
+        this._b = bytesToInt(bArr, 4);
+        this._c = bytesToInt(bArr, 8);
+        this._d = bytesToInt(bArr, 12);
     }
 
     private void unpackInt(int i, byte[] bArr, int i2) {

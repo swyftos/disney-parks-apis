@@ -16,7 +16,7 @@ import com.appdynamics.repacked.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.lang.reflect.Type;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class TreeTypeAdapter<T> extends SerializationDelegatingTypeAdapter<T> {
     private final GsonContextImpl context;
     private volatile TypeAdapter delegate;

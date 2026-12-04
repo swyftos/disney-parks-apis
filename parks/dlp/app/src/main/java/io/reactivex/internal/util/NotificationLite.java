@@ -7,7 +7,7 @@ import java.io.Serializable;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public enum NotificationLite {
     COMPLETE;
 
@@ -22,25 +22,23 @@ public enum NotificationLite {
 
     static final class ErrorNotification implements Serializable {
         private static final long serialVersionUID = -8759979445933046293L;
-
-        /* JADX INFO: renamed from: e */
-        final Throwable f3915e;
+        final Throwable e;
 
         ErrorNotification(Throwable th) {
-            this.f3915e = th;
+            this.e = th;
         }
 
         public String toString() {
-            return "NotificationLite.Error[" + this.f3915e + "]";
+            return "NotificationLite.Error[" + this.e + "]";
         }
 
         public int hashCode() {
-            return this.f3915e.hashCode();
+            return this.e.hashCode();
         }
 
         public boolean equals(Object obj) {
             if (obj instanceof ErrorNotification) {
-                return ObjectHelper.equals(this.f3915e, ((ErrorNotification) obj).f3915e);
+                return ObjectHelper.equals(this.e, ((ErrorNotification) obj).e);
             }
             return false;
         }
@@ -105,7 +103,7 @@ public enum NotificationLite {
     }
 
     public static Throwable getError(Object obj) {
-        return ((ErrorNotification) obj).f3915e;
+        return ((ErrorNotification) obj).e;
     }
 
     public static Subscription getSubscription(Object obj) {
@@ -122,7 +120,7 @@ public enum NotificationLite {
             return true;
         }
         if (obj instanceof ErrorNotification) {
-            subscriber.onError(((ErrorNotification) obj).f3915e);
+            subscriber.onError(((ErrorNotification) obj).e);
             return true;
         }
         subscriber.onNext(obj);
@@ -135,7 +133,7 @@ public enum NotificationLite {
             return true;
         }
         if (obj instanceof ErrorNotification) {
-            observer.onError(((ErrorNotification) obj).f3915e);
+            observer.onError(((ErrorNotification) obj).e);
             return true;
         }
         observer.onNext(obj);
@@ -148,7 +146,7 @@ public enum NotificationLite {
             return true;
         }
         if (obj instanceof ErrorNotification) {
-            subscriber.onError(((ErrorNotification) obj).f3915e);
+            subscriber.onError(((ErrorNotification) obj).e);
             return true;
         }
         if (obj instanceof SubscriptionNotification) {
@@ -165,7 +163,7 @@ public enum NotificationLite {
             return true;
         }
         if (obj instanceof ErrorNotification) {
-            observer.onError(((ErrorNotification) obj).f3915e);
+            observer.onError(((ErrorNotification) obj).e);
             return true;
         }
         if (obj instanceof DisposableNotification) {

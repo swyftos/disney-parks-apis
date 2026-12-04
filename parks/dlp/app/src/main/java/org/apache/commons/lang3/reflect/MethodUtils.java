@@ -1,6 +1,5 @@
 package org.apache.commons.lang3.reflect;
 
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Array;
 import java.lang.reflect.Executable;
@@ -31,7 +30,7 @@ import org.apache.commons.lang3.Validate;
 import org.apache.commons.lang3.stream.LangCollectors;
 import org.apache.commons.lang3.stream.Streams;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class MethodUtils {
     private static final Comparator METHOD_BY_SIGNATURE = Comparator.comparing(new MethodUtils$$ExternalSyntheticLambda10());
 
@@ -132,25 +131,25 @@ public class MethodUtils {
 
     public static <A extends Annotation> A getAnnotation(Method method, Class<A> cls, boolean z, boolean z2) {
         Method matchingAccessibleMethod;
-        Objects.requireNonNull(method, TCEventPropertiesNames.TCE_METHOD);
+        Objects.requireNonNull(method, "method");
         Objects.requireNonNull(cls, "annotationCls");
         if (!z2 && !MemberUtils.isAccessible(method)) {
             return null;
         }
-        A a2 = (A) method.getAnnotation(cls);
-        if (a2 == null && z) {
+        A a = (A) method.getAnnotation(cls);
+        if (a == null && z) {
             for (Class cls2 : getAllSuperclassesAndInterfaces(method.getDeclaringClass())) {
                 if (z2) {
                     matchingAccessibleMethod = getMatchingMethod(cls2, method.getName(), method.getParameterTypes());
                 } else {
                     matchingAccessibleMethod = getMatchingAccessibleMethod(cls2, method.getName(), method.getParameterTypes());
                 }
-                if (matchingAccessibleMethod != null && (a2 = (A) matchingAccessibleMethod.getAnnotation(cls)) != null) {
+                if (matchingAccessibleMethod != null && (a = (A) matchingAccessibleMethod.getAnnotation(cls)) != null) {
                     break;
                 }
             }
         }
-        return a2;
+        return a;
     }
 
     private static Method getInvokeMethod(boolean z, String str, Class[] clsArr, Class cls) {
@@ -349,7 +348,7 @@ public class MethodUtils {
     }
 
     public static Set<Method> getOverrideHierarchy(Method method, ClassUtils.Interfaces interfaces) {
-        Objects.requireNonNull(method, TCEventPropertiesNames.TCE_METHOD);
+        Objects.requireNonNull(method, "method");
         LinkedHashSet linkedHashSet = new LinkedHashSet();
         linkedHashSet.add(method);
         Class<?>[] parameterTypes = method.getParameterTypes();
@@ -458,7 +457,7 @@ public class MethodUtils {
         if (method != null) {
             return method;
         }
-        throw new NoSuchMethodException(String.format("No method: %s.%s(%s)", ClassUtils.getName((Class<?>) cls), str, Streams.m1973of(clsArr).map(new Function() { // from class: org.apache.commons.lang3.reflect.MethodUtils$$ExternalSyntheticLambda11
+        throw new NoSuchMethodException(String.format("No method: %s.%s(%s)", ClassUtils.getName((Class<?>) cls), str, Streams.of(clsArr).map(new Function() { // from class: org.apache.commons.lang3.reflect.MethodUtils$$ExternalSyntheticLambda11
             @Override // java.util.function.Function
             public final Object apply(Object obj) {
                 return ClassUtils.getName((Class<?>) obj);

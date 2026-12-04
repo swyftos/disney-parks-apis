@@ -7,16 +7,12 @@ import org.bouncycastle.pqc.crypto.sphincs.SPHINCSKeyParameters;
 import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.Integers;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class HashSP800DRBG implements SP80090DRBG {
     private static final byte[] ONE = {1};
     private static final Hashtable seedlens;
-
-    /* JADX INFO: renamed from: _C */
-    private byte[] f4606_C;
-
-    /* JADX INFO: renamed from: _V */
-    private byte[] f4607_V;
+    private byte[] _C;
+    private byte[] _V;
     private Digest _digest;
     private EntropySource _entropySource;
     private long _reseedCounter;
@@ -47,10 +43,10 @@ public class HashSP800DRBG implements SP80090DRBG {
         this._securityStrength = i;
         this._seedLength = ((Integer) seedlens.get(digest.getAlgorithmName())).intValue();
         byte[] bArrHash_df = Utils.hash_df(this._digest, Arrays.concatenate(getEntropy(), bArr2, bArr), this._seedLength);
-        this.f4607_V = bArrHash_df;
+        this._V = bArrHash_df;
         byte[] bArr3 = new byte[bArrHash_df.length + 1];
         System.arraycopy(bArrHash_df, 0, bArr3, 1, bArrHash_df.length);
-        this.f4606_C = Utils.hash_df(this._digest, bArr3, this._seedLength);
+        this._C = Utils.hash_df(this._digest, bArr3, this._seedLength);
         this._reseedCounter = 1L;
     }
 
@@ -122,22 +118,22 @@ public class HashSP800DRBG implements SP80090DRBG {
             bArr2 = null;
         }
         if (bArr2 != null) {
-            byte[] bArr3 = this.f4607_V;
+            byte[] bArr3 = this._V;
             byte[] bArr4 = new byte[bArr3.length + 1 + bArr2.length];
             bArr4[0] = 2;
             System.arraycopy(bArr3, 0, bArr4, 1, bArr3.length);
-            System.arraycopy(bArr2, 0, bArr4, this.f4607_V.length + 1, bArr2.length);
-            addTo(this.f4607_V, hash(bArr4));
+            System.arraycopy(bArr2, 0, bArr4, this._V.length + 1, bArr2.length);
+            addTo(this._V, hash(bArr4));
         }
-        byte[] bArrHashgen = hashgen(this.f4607_V, length);
-        byte[] bArr5 = this.f4607_V;
+        byte[] bArrHashgen = hashgen(this._V, length);
+        byte[] bArr5 = this._V;
         byte[] bArr6 = new byte[bArr5.length + 1];
         System.arraycopy(bArr5, 0, bArr6, 1, bArr5.length);
         bArr6[0] = 3;
-        addTo(this.f4607_V, hash(bArr6));
-        addTo(this.f4607_V, this.f4606_C);
+        addTo(this._V, hash(bArr6));
+        addTo(this._V, this._C);
         long j = this._reseedCounter;
-        addTo(this.f4607_V, new byte[]{(byte) (j >> 24), (byte) (j >> 16), (byte) (j >> 8), (byte) j});
+        addTo(this._V, new byte[]{(byte) (j >> 24), (byte) (j >> 16), (byte) (j >> 8), (byte) j});
         this._reseedCounter++;
         System.arraycopy(bArrHashgen, 0, bArr, 0, bArr.length);
         return length;
@@ -150,12 +146,12 @@ public class HashSP800DRBG implements SP80090DRBG {
 
     @Override // org.bouncycastle.crypto.prng.drbg.SP80090DRBG
     public void reseed(byte[] bArr) {
-        byte[] bArrHash_df = Utils.hash_df(this._digest, Arrays.concatenate(ONE, this.f4607_V, getEntropy(), bArr), this._seedLength);
-        this.f4607_V = bArrHash_df;
+        byte[] bArrHash_df = Utils.hash_df(this._digest, Arrays.concatenate(ONE, this._V, getEntropy(), bArr), this._seedLength);
+        this._V = bArrHash_df;
         byte[] bArr2 = new byte[bArrHash_df.length + 1];
         bArr2[0] = 0;
         System.arraycopy(bArrHash_df, 0, bArr2, 1, bArrHash_df.length);
-        this.f4606_C = Utils.hash_df(this._digest, bArr2, this._seedLength);
+        this._C = Utils.hash_df(this._digest, bArr2, this._seedLength);
         this._reseedCounter = 1L;
     }
 }

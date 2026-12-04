@@ -26,20 +26,19 @@ import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.UnmodifiableIterator;
 import com.google.common.primitives.Ints;
-import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class AudioCapabilities {
     private final SparseArray encodingToAudioProfile;
     private final int maxChannelCount;
-    public static final AudioCapabilities DEFAULT_AUDIO_CAPABILITIES = new AudioCapabilities(ImmutableList.m1517of(AudioProfile.DEFAULT_AUDIO_PROFILE));
-    private static final ImmutableList EXTERNAL_SURROUND_SOUND_ENCODINGS = ImmutableList.m1519of(2, 5, 6);
+    public static final AudioCapabilities DEFAULT_AUDIO_CAPABILITIES = new AudioCapabilities(ImmutableList.of(AudioProfile.DEFAULT_AUDIO_PROFILE));
+    private static final ImmutableList EXTERNAL_SURROUND_SOUND_ENCODINGS = ImmutableList.of(2, 5, 6);
     static final ImmutableMap ALL_SURROUND_ENCODINGS_AND_MAX_CHANNELS = new ImmutableMap.Builder().put(5, 6).put(17, 6).put(7, 6).put(30, 10).put(18, 6).put(6, 8).put(8, 8).put(14, 8).buildOrThrow();
 
     @Deprecated
@@ -70,18 +69,18 @@ public final class AudioCapabilities {
         ImmutableSet.Builder builder = new ImmutableSet.Builder();
         builder.add(2);
         if (i >= 29 && (Util.isTv(context) || Util.isAutomotive(context))) {
-            builder.addAll((Iterable) Api29.getDirectPlaybackSupportedEncodings(audioAttributes));
+            builder.addAll(Api29.getDirectPlaybackSupportedEncodings(audioAttributes));
             return new AudioCapabilities(getAudioProfiles(Ints.toArray(builder.build()), 10));
         }
         ContentResolver contentResolver = context.getContentResolver();
         boolean z = Settings.Global.getInt(contentResolver, "use_external_surround_sound_flag", 0) == 1;
         if ((z || deviceMaySetExternalSurroundSoundGlobalSetting()) && Settings.Global.getInt(contentResolver, "external_surround_sound_enabled", 0) == 1) {
-            builder.addAll((Iterable) EXTERNAL_SURROUND_SOUND_ENCODINGS);
+            builder.addAll(EXTERNAL_SURROUND_SOUND_ENCODINGS);
         }
         if (intent != null && !z && intent.getIntExtra("android.media.extra.AUDIO_PLUG_STATE", 0) == 1) {
             int[] intArrayExtra = intent.getIntArrayExtra("android.media.extra.ENCODINGS");
             if (intArrayExtra != null) {
-                builder.addAll((Iterable) Ints.asList(intArrayExtra));
+                builder.addAll(Ints.asList(intArrayExtra));
             }
             return new AudioCapabilities(getAudioProfiles(Ints.toArray(builder.build()), intent.getIntExtra("android.media.extra.MAX_CHANNEL_COUNT", 10)));
         }
@@ -214,16 +213,16 @@ public final class AudioCapabilities {
     /* JADX INFO: Access modifiers changed from: private */
     public static ImmutableList getAudioProfiles(List list) {
         HashMap map = new HashMap();
-        map.put(2, new HashSet(Ints.asList(12)));
+        map.put(2, new HashSet(Ints.asList(new int[]{12})));
         for (int i = 0; i < list.size(); i++) {
-            android.media.AudioProfile audioProfileM320m = AudioCapabilities$$ExternalSyntheticApiModelOutline0.m320m(list.get(i));
-            if (audioProfileM320m.getEncapsulationType() != 1) {
-                int format = audioProfileM320m.getFormat();
+            android.media.AudioProfile audioProfileM = AudioCapabilities$$ExternalSyntheticApiModelOutline0.m(list.get(i));
+            if (audioProfileM.getEncapsulationType() != 1) {
+                int format = audioProfileM.getFormat();
                 if (Util.isEncodingLinearPcm(format) || ALL_SURROUND_ENCODINGS_AND_MAX_CHANNELS.containsKey(Integer.valueOf(format))) {
                     if (map.containsKey(Integer.valueOf(format))) {
-                        ((Set) Assertions.checkNotNull((Set) map.get(Integer.valueOf(format)))).addAll(Ints.asList(audioProfileM320m.getChannelMasks()));
+                        ((Set) Assertions.checkNotNull((Set) map.get(Integer.valueOf(format)))).addAll(Ints.asList(audioProfileM.getChannelMasks()));
                     } else {
-                        map.put(Integer.valueOf(format), new HashSet(Ints.asList(audioProfileM320m.getChannelMasks())));
+                        map.put(Integer.valueOf(format), new HashSet(Ints.asList(audioProfileM.getChannelMasks())));
                     }
                 }
             }
@@ -255,17 +254,16 @@ public final class AudioCapabilities {
         static {
             AudioProfile audioProfile;
             if (Util.SDK_INT >= 33) {
-                audioProfile = new AudioProfile(2, getAllChannelMasksForMaxChannelCount(10));
+                audioProfile = new AudioProfile(2, (Set) getAllChannelMasksForMaxChannelCount(10));
             } else {
                 audioProfile = new AudioProfile(2, 10);
             }
             DEFAULT_AUDIO_PROFILE = audioProfile;
         }
 
-        /* JADX WARN: Multi-variable type inference failed */
         public AudioProfile(int i, Set set) {
             this.encoding = i;
-            ImmutableSet immutableSetCopyOf = ImmutableSet.copyOf((Collection) set);
+            ImmutableSet immutableSetCopyOf = ImmutableSet.copyOf(set);
             this.channelMasks = immutableSetCopyOf;
             UnmodifiableIterator it = immutableSetCopyOf.iterator();
             int iMax = 0;
@@ -352,10 +350,10 @@ public final class AudioCapabilities {
 
         @DoNotInline
         private static ImmutableSet<Integer> getAllBluetoothDeviceTypes() {
-            ImmutableSet.Builder builderAdd = new ImmutableSet.Builder().add((Object[]) new Integer[]{8, 7});
+            ImmutableSet.Builder builderAdd = new ImmutableSet.Builder().add(new Integer[]{8, 7});
             int i = Util.SDK_INT;
             if (i >= 31) {
-                builderAdd.add((Object[]) new Integer[]{26, 27});
+                builderAdd.add(new Integer[]{26, 27});
             }
             if (i >= 33) {
                 builderAdd.add(30);
@@ -365,7 +363,6 @@ public final class AudioCapabilities {
     }
 
     private static final class Api29 {
-        /* JADX WARN: Multi-variable type inference failed */
         @DoNotInline
         public static ImmutableList<Integer> getDirectPlaybackSupportedEncodings(AudioAttributes audioAttributes) {
             ImmutableList.Builder builder = ImmutableList.builder();
@@ -396,7 +393,7 @@ public final class AudioCapabilities {
     private static final class Api33 {
         @DoNotInline
         public static AudioCapabilities getCapabilitiesInternalForDirectPlayback(AudioManager audioManager, AudioAttributes audioAttributes) {
-            return new AudioCapabilities(AudioCapabilities.getAudioProfiles(audioManager.getDirectProfilesForAttributes(audioAttributes.getAudioAttributesV21().audioAttributes)));
+            return new AudioCapabilities((List) AudioCapabilities.getAudioProfiles(audioManager.getDirectProfilesForAttributes(audioAttributes.getAudioAttributesV21().audioAttributes)));
         }
 
         @Nullable

@@ -9,7 +9,7 @@ import kotlin.jvm.functions.Function1;
 import kotlin.time.Duration;
 import kotlinx.coroutines.TimeoutCancellationException;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class FlowKt__DelayKt$timeoutInternal$1$1$2 extends SuspendLambda implements Function1 {
     final /* synthetic */ long $timeout;
     int label;
@@ -20,23 +20,20 @@ final class FlowKt__DelayKt$timeoutInternal$1$1$2 extends SuspendLambda implemen
         this.$timeout = j;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Continuation create(Continuation continuation) {
         return new FlowKt__DelayKt$timeoutInternal$1$1$2(this.$timeout, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function1
     public final Object invoke(Continuation continuation) {
-        return ((FlowKt__DelayKt$timeoutInternal$1$1$2) create(continuation)).invokeSuspend(Unit.INSTANCE);
+        return create(continuation).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         IntrinsicsKt.getCOROUTINE_SUSPENDED();
         if (this.label != 0) {
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
         }
         ResultKt.throwOnFailure(obj);
-        throw new TimeoutCancellationException("Timed out waiting for " + ((Object) Duration.m5820toStringimpl(this.$timeout)));
+        throw new TimeoutCancellationException("Timed out waiting for " + ((Object) Duration.m129toStringimpl(this.$timeout)));
     }
 }

@@ -1,8 +1,6 @@
 package androidx.constraintlayout.core.motion.utils;
 
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class VelocityMatrix {
     float mDRotate;
     float mDScaleX;
@@ -12,11 +10,11 @@ public class VelocityMatrix {
     float mRotate;
 
     public void clear() {
-        this.mDRotate = BitmapDescriptorFactory.HUE_RED;
-        this.mDTranslateY = BitmapDescriptorFactory.HUE_RED;
-        this.mDTranslateX = BitmapDescriptorFactory.HUE_RED;
-        this.mDScaleY = BitmapDescriptorFactory.HUE_RED;
-        this.mDScaleX = BitmapDescriptorFactory.HUE_RED;
+        this.mDRotate = 0.0f;
+        this.mDTranslateY = 0.0f;
+        this.mDTranslateX = 0.0f;
+        this.mDScaleY = 0.0f;
+        this.mDScaleX = 0.0f;
     }
 
     public void setRotationVelocity(SplineSet splineSet, float f) {

@@ -6,7 +6,7 @@ import androidx.startup.Initializer;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class WorkManagerInitializer implements Initializer<WorkManager> {
     private static final String TAG = Logger.tagWithPrefix("WrkMgrInitializer");
 

@@ -1,7 +1,7 @@
 package com.facebook.cache.disk;
 
 import android.os.Environment;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
+import com.disney.id.android.OneIDSCALPController;
 import com.facebook.binaryresource.BinaryResource;
 import com.facebook.binaryresource.FileBinaryResource;
 import com.facebook.cache.common.CacheErrorLogger;
@@ -14,7 +14,6 @@ import com.facebook.common.internal.Preconditions;
 import com.facebook.common.time.Clock;
 import com.facebook.common.time.SystemClock;
 import com.facebook.infer.annotation.Nullsafe;
-import com.rnmaps.maps.MapModule;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
@@ -26,7 +25,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class DefaultDiskStorage implements DiskStorage {
     private static final Class TAG = DefaultDiskStorage.class;
@@ -85,7 +84,7 @@ public class DefaultDiskStorage implements DiskStorage {
     }
 
     static String getVersionSubdirectoryName(int i) {
-        return String.format(null, "%s.ols%d.%d", "v2", 100, Integer.valueOf(i));
+        return String.format(null, "%s.ols%d.%d", OneIDSCALPController.USE_VERSION_2, 100, Integer.valueOf(i));
     }
 
     @Override // com.facebook.cache.disk.DiskStorage
@@ -337,10 +336,10 @@ public class DefaultDiskStorage implements DiskStorage {
         if (bArr.length >= 2) {
             byte b = bArr[0];
             if (b == -1 && bArr[1] == -40) {
-                return MapModule.SNAPSHOT_FORMAT_JPG;
+                return "jpg";
             }
             if (b == -119 && bArr[1] == 80) {
-                return MapModule.SNAPSHOT_FORMAT_PNG;
+                return "png";
             }
             if (b == 82 && bArr[1] == 73) {
                 return "webp";
@@ -361,16 +360,14 @@ public class DefaultDiskStorage implements DiskStorage {
     }
 
     static class EntryImpl implements DiskStorage.Entry {
-
-        /* JADX INFO: renamed from: id */
-        private final String f3347id;
+        private final String id;
         private final FileBinaryResource resource;
         private long size;
         private long timestamp;
 
         private EntryImpl(String str, File file) {
             Preconditions.checkNotNull(file);
-            this.f3347id = (String) Preconditions.checkNotNull(str);
+            this.id = (String) Preconditions.checkNotNull(str);
             this.resource = FileBinaryResource.create(file);
             this.size = -1L;
             this.timestamp = -1L;
@@ -378,7 +375,7 @@ public class DefaultDiskStorage implements DiskStorage {
 
         @Override // com.facebook.cache.disk.DiskStorage.Entry
         public String getId() {
-            return this.f3347id;
+            return this.id;
         }
 
         @Override // com.facebook.cache.disk.DiskStorage.Entry
@@ -441,7 +438,7 @@ public class DefaultDiskStorage implements DiskStorage {
         }
 
         public File createTempFile(File file) {
-            return File.createTempFile(this.resourceId + InstructionFileId.DOT, FileType.TEMP, file);
+            return File.createTempFile(this.resourceId + ".", FileType.TEMP, file);
         }
 
         public static FileInfo fromFile(File file) {

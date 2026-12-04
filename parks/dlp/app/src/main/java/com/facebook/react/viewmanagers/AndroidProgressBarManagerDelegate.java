@@ -2,14 +2,13 @@ package com.facebook.react.viewmanagers;
 
 import android.view.View;
 import androidx.annotation.Nullable;
-import androidx.camera.video.AudioStats;
 import com.facebook.react.bridge.ColorPropConverter;
 import com.facebook.react.uimanager.BaseViewManager;
 import com.facebook.react.uimanager.BaseViewManagerDelegate;
 import com.facebook.react.uimanager.LayoutShadowNode;
 import com.facebook.react.viewmanagers.AndroidProgressBarManagerInterface;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class AndroidProgressBarManagerDelegate<T extends View, U extends BaseViewManager<T, ? extends LayoutShadowNode> & AndroidProgressBarManagerInterface<T>> extends BaseViewManagerDelegate<T, U> {
     /* JADX WARN: Incorrect types in method signature: (TU;)V */
     public AndroidProgressBarManagerDelegate(BaseViewManager baseViewManager) {
@@ -22,7 +21,7 @@ public class AndroidProgressBarManagerDelegate<T extends View, U extends BaseVie
         str.hashCode();
         switch (str) {
             case "progress":
-                ((AndroidProgressBarManagerInterface) this.mViewManager).setProgress(t, obj == null ? AudioStats.AUDIO_AMPLITUDE_NONE : ((Double) obj).doubleValue());
+                ((AndroidProgressBarManagerInterface) this.mViewManager).setProgress(t, obj == null ? 0.0d : ((Double) obj).doubleValue());
                 break;
             case "testID":
                 ((AndroidProgressBarManagerInterface) this.mViewManager).setTestID(t, obj == null ? "" : (String) obj);

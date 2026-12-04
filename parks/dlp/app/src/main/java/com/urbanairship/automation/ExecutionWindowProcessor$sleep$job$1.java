@@ -9,7 +9,7 @@ import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.CoroutineScope;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class ExecutionWindowProcessor$sleep$job$1 extends SuspendLambda implements Function2 {
     final /* synthetic */ long $duration;
     int label;
@@ -22,17 +22,14 @@ final class ExecutionWindowProcessor$sleep$job$1 extends SuspendLambda implement
         this.$duration = j;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Continuation create(Object obj, Continuation continuation) {
         return new ExecutionWindowProcessor$sleep$job$1(this.this$0, this.$duration, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
     public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-        return ((ExecutionWindowProcessor$sleep$job$1) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+        return create(coroutineScope, continuation).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
@@ -41,7 +38,7 @@ final class ExecutionWindowProcessor$sleep$job$1 extends SuspendLambda implement
             TaskSleeper taskSleeper = this.this$0.taskSleeper;
             long j = this.$duration;
             this.label = 1;
-            if (taskSleeper.m5200sleepVtjQ1oo(j, this) == coroutine_suspended) {
+            if (taskSleeper.sleep-VtjQ1oo(j, this) == coroutine_suspended) {
                 return coroutine_suspended;
             }
         } else {

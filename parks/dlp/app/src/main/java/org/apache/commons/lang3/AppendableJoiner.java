@@ -6,7 +6,7 @@ import java.util.function.Supplier;
 import org.apache.commons.lang3.exception.UncheckedException;
 import org.apache.commons.lang3.function.FailableBiConsumer;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class AppendableJoiner<T> {
     private final FailableBiConsumer appender;
     private final CharSequence delimiter;
@@ -132,11 +132,11 @@ public final class AppendableJoiner<T> {
         return joinSB(sb, this.prefix, this.suffix, this.delimiter, this.appender, tArr);
     }
 
-    public <A extends Appendable> A joinA(A a2, Iterable<T> iterable) throws IOException {
-        return (A) joinIterable(a2, this.prefix, this.suffix, this.delimiter, this.appender, iterable);
+    public <A extends Appendable> A joinA(A a, Iterable<T> iterable) throws IOException {
+        return (A) joinIterable(a, this.prefix, this.suffix, this.delimiter, this.appender, iterable);
     }
 
-    public <A extends Appendable> A joinA(A a2, T... tArr) throws IOException {
-        return (A) joinA(a2, this.prefix, this.suffix, this.delimiter, this.appender, tArr);
+    public <A extends Appendable> A joinA(A a, T... tArr) throws IOException {
+        return (A) joinA(a, this.prefix, this.suffix, this.delimiter, this.appender, tArr);
     }
 }

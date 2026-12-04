@@ -2,13 +2,8 @@ package com.urbanairship.contacts;
 
 import androidx.annotation.RestrictTo;
 import androidx.annotation.VisibleForTesting;
-import androidx.camera.video.AudioStats;
 import androidx.core.util.ObjectsCompat;
-import ch.qos.logback.core.CoreConstants;
-import com.disney.p026id.android.tracker.OneIDTrackerEvent;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
-import com.tagcommander.lib.p193serverside.ETCPurchaseStatus;
+import com.urbanairship.deferred.DeferredApiClient;
 import com.urbanairship.json.JsonException;
 import com.urbanairship.json.JsonExtensionsKt;
 import com.urbanairship.json.JsonList;
@@ -31,8 +26,8 @@ import kotlin.reflect.KClass;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b6\u0018\u0000 \u00102\u00020\u0001:\u0003\u0010\u0011\u0012B\u0007\b\u0004¢\u0006\u0002\u0010\u0002J\b\u0010\u000e\u001a\u00020\u000fH\u0016R\u0012\u0010\u0003\u001a\u00020\u0004X¦\u0004¢\u0006\u0006\u001a\u0004\b\u0005\u0010\u0006R\u0012\u0010\u0007\u001a\u00020\bX¦\u0004¢\u0006\u0006\u001a\u0004\b\u0007\u0010\tR\u0012\u0010\n\u001a\u00020\u000bX¦\u0004¢\u0006\u0006\u001a\u0004\b\f\u0010\r\u0082\u0001\u0002\u0013\u0014¨\u0006\u0015"}, m1836d2 = {"Lcom/urbanairship/contacts/ContactChannel;", "Lcom/urbanairship/json/JsonSerializable;", "()V", "channelType", "Lcom/urbanairship/contacts/ChannelType;", "getChannelType", "()Lcom/urbanairship/contacts/ChannelType;", "isRegistered", "", "()Z", "maskedAddress", "", "getMaskedAddress", "()Ljava/lang/String;", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "Companion", "Email", "Sms", "Lcom/urbanairship/contacts/ContactChannel$Email;", "Lcom/urbanairship/contacts/ContactChannel$Sms;", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b6\u0018\u0000 \u00102\u00020\u0001:\u0003\u0010\u0011\u0012B\u0007\b\u0004¢\u0006\u0002\u0010\u0002J\b\u0010\u000e\u001a\u00020\u000fH\u0016R\u0012\u0010\u0003\u001a\u00020\u0004X¦\u0004¢\u0006\u0006\u001a\u0004\b\u0005\u0010\u0006R\u0012\u0010\u0007\u001a\u00020\bX¦\u0004¢\u0006\u0006\u001a\u0004\b\u0007\u0010\tR\u0012\u0010\n\u001a\u00020\u000bX¦\u0004¢\u0006\u0006\u001a\u0004\b\f\u0010\r\u0082\u0001\u0002\u0013\u0014¨\u0006\u0015"}, d2 = {"Lcom/urbanairship/contacts/ContactChannel;", "Lcom/urbanairship/json/JsonSerializable;", "()V", "channelType", "Lcom/urbanairship/contacts/ChannelType;", "getChannelType", "()Lcom/urbanairship/contacts/ChannelType;", "isRegistered", "", "()Z", "maskedAddress", "", "getMaskedAddress", "()Ljava/lang/String;", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "Companion", "Email", "Sms", "Lcom/urbanairship/contacts/ContactChannel$Email;", "Lcom/urbanairship/contacts/ContactChannel$Sms;", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 public abstract class ContactChannel implements JsonSerializable {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -56,9 +51,10 @@ public abstract class ContactChannel implements JsonSerializable {
 
     @Override // com.urbanairship.json.JsonSerializable
     @NotNull
-    public JsonValue toJsonValue() throws JsonException {
+    /* JADX INFO: renamed from: toJsonValue */
+    public JsonValue getJsonValue() throws JsonException {
         Object registrationInfo;
-        Pair pairM1842to = TuplesKt.m1842to("type", getChannelType().name());
+        Pair pair = TuplesKt.to("type", getChannelType().name());
         if (this instanceof Sms) {
             registrationInfo = ((Sms) this).getRegistrationInfo();
         } else {
@@ -67,15 +63,15 @@ public abstract class ContactChannel implements JsonSerializable {
             }
             registrationInfo = ((Email) this).getRegistrationInfo();
         }
-        JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(pairM1842to, TuplesKt.m1842to(OneIDTrackerEvent.EVENT_PARAM_ERROR_INFO, registrationInfo)).toJsonValue();
+        JsonValue jsonValue = JsonExtensionsKt.jsonMapOf(pair, TuplesKt.to("info", registrationInfo)).getJsonValue();
         Intrinsics.checkNotNullExpressionValue(jsonValue, "toJsonValue(...)");
         return jsonValue;
     }
 
-    @Metadata(m1835d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\r\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u0014R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0015"}, m1836d2 = {"Lcom/urbanairship/contacts/ContactChannel$Companion;", "", "()V", "ADDRESS_KEY", "", "CHANNEL_ID_KEY", "COMMERCIAL_OPTED_IN_KEY", "COMMERCIAL_OPTED_OUT_KEY", "INFO_KEY", "OPTIONS_KEY", "OPT_IN_KEY", "PENDING_TYPE", "REGISTERED_TYPE", "SENDER_ID_KEY", "TRANSACTIONAL_OPTED_IN_KEY", "TRANSACTIONAL_OPTED_OUT_KEY", ContactOperation.TYPE_KEY, "fromJson", "Lcom/urbanairship/contacts/ContactChannel;", "jsonValue", "Lcom/urbanairship/json/JsonValue;", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\r\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0013\u001a\u00020\u0014R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0015"}, d2 = {"Lcom/urbanairship/contacts/ContactChannel$Companion;", "", "()V", "ADDRESS_KEY", "", "CHANNEL_ID_KEY", "COMMERCIAL_OPTED_IN_KEY", "COMMERCIAL_OPTED_OUT_KEY", "INFO_KEY", "OPTIONS_KEY", "OPT_IN_KEY", "PENDING_TYPE", "REGISTERED_TYPE", "SENDER_ID_KEY", "TRANSACTIONAL_OPTED_IN_KEY", "TRANSACTIONAL_OPTED_OUT_KEY", ContactOperation.TYPE_KEY, "fromJson", "Lcom/urbanairship/contacts/ContactChannel;", "jsonValue", "Lcom/urbanairship/json/JsonValue;", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final class Companion {
 
-        @Metadata(m1837k = 3, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(k = 3, mv = {1, 9, 0}, xi = 48)
         public /* synthetic */ class WhenMappings {
             public static final /* synthetic */ int[] $EnumSwitchMapping$0;
 
@@ -112,13 +108,13 @@ public abstract class ContactChannel implements JsonSerializable {
             int i = WhenMappings.$EnumSwitchMapping$0[channelTypeFromJson.ordinal()];
             if (i == 1) {
                 Sms.RegistrationInfo.Companion companion2 = Sms.RegistrationInfo.INSTANCE;
-                JsonValue jsonValueRequire2 = jsonMapRequireMap.require(OneIDTrackerEvent.EVENT_PARAM_ERROR_INFO);
+                JsonValue jsonValueRequire2 = jsonMapRequireMap.require("info");
                 Intrinsics.checkNotNullExpressionValue(jsonValueRequire2, "require(...)");
                 return new Sms(companion2.fromJson(jsonValueRequire2));
             }
             if (i == 2) {
                 Email.RegistrationInfo.Companion companion3 = Email.RegistrationInfo.INSTANCE;
-                JsonValue jsonValueRequire3 = jsonMapRequireMap.require(OneIDTrackerEvent.EVENT_PARAM_ERROR_INFO);
+                JsonValue jsonValueRequire3 = jsonMapRequireMap.require("info");
                 Intrinsics.checkNotNullExpressionValue(jsonValueRequire3, "require(...)");
                 return new Email(companion3.fromJson(jsonValueRequire3));
             }
@@ -126,7 +122,7 @@ public abstract class ContactChannel implements JsonSerializable {
         }
     }
 
-    @Metadata(m1835d1 = {"\u00008\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\b\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\u0018\u00002\u00020\u0001:\u0001\u001aB\u000f\b\u0007\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\u0013\u0010\u0014\u001a\u00020\n2\b\u0010\u0015\u001a\u0004\u0018\u00010\u0016H\u0096\u0002J\b\u0010\u0017\u001a\u00020\u0018H\u0016J\b\u0010\u0019\u001a\u00020\rH\u0016R\u0014\u0010\u0005\u001a\u00020\u0006X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0014\u0010\t\u001a\u00020\n8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\t\u0010\u000bR\u0014\u0010\f\u001a\u00020\r8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u000e\u0010\u000fR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R\u0011\u0010\u0012\u001a\u00020\r8F¢\u0006\u0006\u001a\u0004\b\u0013\u0010\u000f¨\u0006\u001b"}, m1836d2 = {"Lcom/urbanairship/contacts/ContactChannel$Sms;", "Lcom/urbanairship/contacts/ContactChannel;", "registrationInfo", "Lcom/urbanairship/contacts/ContactChannel$Sms$RegistrationInfo;", "(Lcom/urbanairship/contacts/ContactChannel$Sms$RegistrationInfo;)V", "channelType", "Lcom/urbanairship/contacts/ChannelType;", "getChannelType", "()Lcom/urbanairship/contacts/ChannelType;", "isRegistered", "", "()Z", "maskedAddress", "", "getMaskedAddress", "()Ljava/lang/String;", "getRegistrationInfo", "()Lcom/urbanairship/contacts/ContactChannel$Sms$RegistrationInfo;", "senderId", "getSenderId", ExactValueMatcher.EQUALS_VALUE_KEY, ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "RegistrationInfo", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u00008\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\b\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\u0018\u00002\u00020\u0001:\u0001\u001aB\u000f\b\u0007\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\u0013\u0010\u0014\u001a\u00020\n2\b\u0010\u0015\u001a\u0004\u0018\u00010\u0016H\u0096\u0002J\b\u0010\u0017\u001a\u00020\u0018H\u0016J\b\u0010\u0019\u001a\u00020\rH\u0016R\u0014\u0010\u0005\u001a\u00020\u0006X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0014\u0010\t\u001a\u00020\n8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\t\u0010\u000bR\u0014\u0010\f\u001a\u00020\r8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u000e\u0010\u000fR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011R\u0011\u0010\u0012\u001a\u00020\r8F¢\u0006\u0006\u001a\u0004\b\u0013\u0010\u000f¨\u0006\u001b"}, d2 = {"Lcom/urbanairship/contacts/ContactChannel$Sms;", "Lcom/urbanairship/contacts/ContactChannel;", "registrationInfo", "Lcom/urbanairship/contacts/ContactChannel$Sms$RegistrationInfo;", "(Lcom/urbanairship/contacts/ContactChannel$Sms$RegistrationInfo;)V", "channelType", "Lcom/urbanairship/contacts/ChannelType;", "getChannelType", "()Lcom/urbanairship/contacts/ChannelType;", "isRegistered", "", "()Z", "maskedAddress", "", "getMaskedAddress", "()Ljava/lang/String;", "getRegistrationInfo", "()Lcom/urbanairship/contacts/ContactChannel$Sms$RegistrationInfo;", "senderId", "getSenderId", ExactValueMatcher.EQUALS_VALUE_KEY, "other", "", "hashCode", "", "toString", "RegistrationInfo", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final class Sms extends ContactChannel {
         private final ChannelType channelType;
         private final RegistrationInfo registrationInfo;
@@ -189,7 +185,7 @@ public abstract class ContactChannel implements JsonSerializable {
             throw new NoWhenBranchMatchedException();
         }
 
-        @Metadata(m1835d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b6\u0018\u0000 \u00052\u00020\u0001:\u0003\u0005\u0006\u0007B\u0007\b\u0004¢\u0006\u0002\u0010\u0002J\b\u0010\u0003\u001a\u00020\u0004H\u0016\u0082\u0001\u0002\b\t¨\u0006\n"}, m1836d2 = {"Lcom/urbanairship/contacts/ContactChannel$Sms$RegistrationInfo;", "Lcom/urbanairship/json/JsonSerializable;", "()V", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "Companion", "Pending", "Registered", "Lcom/urbanairship/contacts/ContactChannel$Sms$RegistrationInfo$Pending;", "Lcom/urbanairship/contacts/ContactChannel$Sms$RegistrationInfo$Registered;", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b6\u0018\u0000 \u00052\u00020\u0001:\u0003\u0005\u0006\u0007B\u0007\b\u0004¢\u0006\u0002\u0010\u0002J\b\u0010\u0003\u001a\u00020\u0004H\u0016\u0082\u0001\u0002\b\t¨\u0006\n"}, d2 = {"Lcom/urbanairship/contacts/ContactChannel$Sms$RegistrationInfo;", "Lcom/urbanairship/json/JsonSerializable;", "()V", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "Companion", "Pending", "Registered", "Lcom/urbanairship/contacts/ContactChannel$Sms$RegistrationInfo$Pending;", "Lcom/urbanairship/contacts/ContactChannel$Sms$RegistrationInfo$Registered;", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         public static abstract class RegistrationInfo implements JsonSerializable {
 
             /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -203,7 +199,7 @@ public abstract class ContactChannel implements JsonSerializable {
             private RegistrationInfo() {
             }
 
-            @Metadata(m1835d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\t\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\u0018\u00002\u00020\u0001B'\b\u0007\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00020\u0003¢\u0006\u0002\u0010\bJ\u0013\u0010\u000e\u001a\u00020\u00062\b\u0010\u000f\u001a\u0004\u0018\u00010\u0010H\u0096\u0002J\b\u0010\u0011\u001a\u00020\u0012H\u0016J\b\u0010\u0013\u001a\u00020\u0003H\u0016R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u000bR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\nR\u0011\u0010\u0007\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\n¨\u0006\u0014"}, m1836d2 = {"Lcom/urbanairship/contacts/ContactChannel$Sms$RegistrationInfo$Registered;", "Lcom/urbanairship/contacts/ContactChannel$Sms$RegistrationInfo;", "channelId", "", "maskedAddress", "isOptIn", "", "senderId", "(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)V", "getChannelId", "()Ljava/lang/String;", "()Z", "getMaskedAddress", "getSenderId", ExactValueMatcher.EQUALS_VALUE_KEY, ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+            @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\t\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\u0018\u00002\u00020\u0001B'\b\u0007\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00020\u0003¢\u0006\u0002\u0010\bJ\u0013\u0010\u000e\u001a\u00020\u00062\b\u0010\u000f\u001a\u0004\u0018\u00010\u0010H\u0096\u0002J\b\u0010\u0011\u001a\u00020\u0012H\u0016J\b\u0010\u0013\u001a\u00020\u0003H\u0016R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u000bR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\nR\u0011\u0010\u0007\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\n¨\u0006\u0014"}, d2 = {"Lcom/urbanairship/contacts/ContactChannel$Sms$RegistrationInfo$Registered;", "Lcom/urbanairship/contacts/ContactChannel$Sms$RegistrationInfo;", "channelId", "", "maskedAddress", "isOptIn", "", "senderId", "(Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)V", "getChannelId", "()Ljava/lang/String;", "()Z", "getMaskedAddress", "getSenderId", ExactValueMatcher.EQUALS_VALUE_KEY, "other", "", "hashCode", "", "toString", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
             public static final class Registered extends RegistrationInfo {
                 private final String channelId;
                 private final boolean isOptIn;
@@ -257,7 +253,7 @@ public abstract class ContactChannel implements JsonSerializable {
                 }
 
                 public int hashCode() {
-                    return ObjectsCompat.hash(this.channelId, this.maskedAddress, Boolean.valueOf(this.isOptIn), this.senderId);
+                    return ObjectsCompat.hash(new Object[]{this.channelId, this.maskedAddress, Boolean.valueOf(this.isOptIn), this.senderId});
                 }
 
                 @NotNull
@@ -266,7 +262,7 @@ public abstract class ContactChannel implements JsonSerializable {
                 }
             }
 
-            @Metadata(m1835d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\u0018\u00002\u00020\u0001B\u0017\b\u0007\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\u0013\u0010\u000b\u001a\u00020\f2\b\u0010\r\u001a\u0004\u0018\u00010\u000eH\u0096\u0002J\b\u0010\u000f\u001a\u00020\u0010H\u0016J\b\u0010\u0011\u001a\u00020\u0003H\u0016R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\n¨\u0006\u0012"}, m1836d2 = {"Lcom/urbanairship/contacts/ContactChannel$Sms$RegistrationInfo$Pending;", "Lcom/urbanairship/contacts/ContactChannel$Sms$RegistrationInfo;", "address", "", "registrationOptions", "Lcom/urbanairship/contacts/SmsRegistrationOptions;", "(Ljava/lang/String;Lcom/urbanairship/contacts/SmsRegistrationOptions;)V", "getAddress", "()Ljava/lang/String;", "getRegistrationOptions", "()Lcom/urbanairship/contacts/SmsRegistrationOptions;", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+            @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\u0018\u00002\u00020\u0001B\u0017\b\u0007\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\u0013\u0010\u000b\u001a\u00020\f2\b\u0010\r\u001a\u0004\u0018\u00010\u000eH\u0096\u0002J\b\u0010\u000f\u001a\u00020\u0010H\u0016J\b\u0010\u0011\u001a\u00020\u0003H\u0016R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\n¨\u0006\u0012"}, d2 = {"Lcom/urbanairship/contacts/ContactChannel$Sms$RegistrationInfo$Pending;", "Lcom/urbanairship/contacts/ContactChannel$Sms$RegistrationInfo;", "address", "", "registrationOptions", "Lcom/urbanairship/contacts/SmsRegistrationOptions;", "(Ljava/lang/String;Lcom/urbanairship/contacts/SmsRegistrationOptions;)V", "getAddress", "()Ljava/lang/String;", "getRegistrationOptions", "()Lcom/urbanairship/contacts/SmsRegistrationOptions;", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toString", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
             public static final class Pending extends RegistrationInfo {
                 private final String address;
                 private final SmsRegistrationOptions registrationOptions;
@@ -305,35 +301,36 @@ public abstract class ContactChannel implements JsonSerializable {
                 }
 
                 public int hashCode() {
-                    return ObjectsCompat.hash(this.address, this.registrationOptions);
+                    return ObjectsCompat.hash(new Object[]{this.address, this.registrationOptions});
                 }
 
                 @NotNull
                 public String toString() {
-                    return "Pending(address='" + this.address + "', registrationOptions=" + this.registrationOptions + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+                    return "Pending(address='" + this.address + "', registrationOptions=" + this.registrationOptions + ')';
                 }
             }
 
             @Override // com.urbanairship.json.JsonSerializable
             @NotNull
-            public JsonValue toJsonValue() throws JsonException {
+            /* JADX INFO: renamed from: toJsonValue */
+            public JsonValue getJsonValue() throws JsonException {
                 JsonMap jsonMapJsonMapOf;
                 if (this instanceof Pending) {
                     Pending pending = (Pending) this;
-                    jsonMapJsonMapOf = JsonExtensionsKt.jsonMapOf(TuplesKt.m1842to("type", ETCPurchaseStatus.PENDING), TuplesKt.m1842to("address", pending.getAddress()), TuplesKt.m1842to("options", pending.getRegistrationOptions()));
+                    jsonMapJsonMapOf = JsonExtensionsKt.jsonMapOf(TuplesKt.to("type", "pending"), TuplesKt.to("address", pending.getAddress()), TuplesKt.to("options", pending.getRegistrationOptions()));
                 } else {
                     if (!(this instanceof Registered)) {
                         throw new NoWhenBranchMatchedException();
                     }
                     Registered registered = (Registered) this;
-                    jsonMapJsonMapOf = JsonExtensionsKt.jsonMapOf(TuplesKt.m1842to("type", "registered"), TuplesKt.m1842to("address", registered.getMaskedAddress()), TuplesKt.m1842to("opt_in", Boolean.valueOf(registered.getIsOptIn())), TuplesKt.m1842to("channel_id", registered.getChannelId()), TuplesKt.m1842to("sender", registered.getSenderId()));
+                    jsonMapJsonMapOf = JsonExtensionsKt.jsonMapOf(TuplesKt.to("type", "registered"), TuplesKt.to("address", registered.getMaskedAddress()), TuplesKt.to("opt_in", Boolean.valueOf(registered.getIsOptIn())), TuplesKt.to(DeferredApiClient.KEY_CHANNEL_ID, registered.getChannelId()), TuplesKt.to("sender", registered.getSenderId()));
                 }
-                JsonValue jsonValue = jsonMapJsonMapOf.toJsonValue();
+                JsonValue jsonValue = jsonMapJsonMapOf.getJsonValue();
                 Intrinsics.checkNotNullExpressionValue(jsonValue, "toJsonValue(...)");
                 return jsonValue;
             }
 
-            @Metadata(m1835d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006¨\u0006\u0007"}, m1836d2 = {"Lcom/urbanairship/contacts/ContactChannel$Sms$RegistrationInfo$Companion;", "", "()V", "fromJson", "Lcom/urbanairship/contacts/ContactChannel$Sms$RegistrationInfo;", "jsonValue", "Lcom/urbanairship/json/JsonValue;", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+            @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006¨\u0006\u0007"}, d2 = {"Lcom/urbanairship/contacts/ContactChannel$Sms$RegistrationInfo$Companion;", "", "()V", "fromJson", "Lcom/urbanairship/contacts/ContactChannel$Sms$RegistrationInfo;", "jsonValue", "Lcom/urbanairship/json/JsonValue;", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
             @SourceDebugExtension({"SMAP\nContactChannel.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ContactChannel.kt\ncom/urbanairship/contacts/ContactChannel$Sms$RegistrationInfo$Companion\n+ 2 JsonExtensions.kt\ncom/urbanairship/json/JsonExtensionsKt\n*L\n1#1,522:1\n44#2,15:523\n44#2,15:538\n44#2,15:553\n44#2,15:568\n44#2,15:583\n44#2,15:598\n*S KotlinDebug\n*F\n+ 1 ContactChannel.kt\ncom/urbanairship/contacts/ContactChannel$Sms$RegistrationInfo$Companion\n*L\n249#1:523,15\n251#1:538,15\n258#1:553,15\n259#1:568,15\n260#1:583,15\n261#1:598,15\n*E\n"})
             public static final class Companion {
                 public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
@@ -577,7 +574,7 @@ public abstract class ContactChannel implements JsonSerializable {
                     Intrinsics.checkNotNullExpressionValue(jsonMapRequireMap, "requireMap(...)");
                     JsonValue jsonValue12 = jsonMapRequireMap.get("type");
                     if (jsonValue12 == null) {
-                        throw new JsonException("Missing required field: 'type" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Missing required field: 'type'");
                     }
                     Intrinsics.checkNotNull(jsonValue12);
                     KClass orCreateKotlinClass6 = Reflection.getOrCreateKotlinClass(String.class);
@@ -596,15 +593,15 @@ public abstract class ContactChannel implements JsonSerializable {
                             } else {
                                 str = "' for field '";
                                 if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                    strOptString = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue12.getLong(0L)));
+                                    strOptString = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue12.getLong(0L)));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                    strOptString = (String) Double.valueOf(jsonValue12.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                    strOptString = (String) Double.valueOf(jsonValue12.getDouble(0.0d));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                    strOptString = (String) Float.valueOf(jsonValue12.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                    strOptString = (String) Float.valueOf(jsonValue12.getFloat(0.0f));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                     strOptString = (String) Integer.valueOf(jsonValue12.getInt(0));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                    strOptString = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue12.getInt(0)));
+                                    strOptString = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue12.getInt(0)));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                     Object objOptList6 = jsonValue12.optList();
                                     if (objOptList6 == null) {
@@ -619,19 +616,19 @@ public abstract class ContactChannel implements JsonSerializable {
                                     strOptString = (String) objOptMap6;
                                 } else {
                                     if (!Intrinsics.areEqual(orCreateKotlinClass6, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "type" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "type'");
                                     }
-                                    Object jsonValue13 = jsonValue12.toJsonValue();
+                                    Object jsonValue13 = jsonValue12.getJsonValue();
                                     if (jsonValue13 == null) {
                                         throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                     }
                                     strOptString = (String) jsonValue13;
                                 }
                             }
-                            if (Intrinsics.areEqual(strOptString, ETCPurchaseStatus.PENDING)) {
+                            if (Intrinsics.areEqual(strOptString, "pending")) {
                                 jsonValue10 = jsonMapRequireMap.get("address");
                                 if (jsonValue10 != null) {
-                                    throw new JsonException("Missing required field: 'address" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                    throw new JsonException("Missing required field: 'address'");
                                 }
                                 Intrinsics.checkNotNull(jsonValue10);
                                 orCreateKotlinClass5 = Reflection.getOrCreateKotlinClass(String.class);
@@ -650,15 +647,15 @@ public abstract class ContactChannel implements JsonSerializable {
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                                     strOptString5 = (String) Long.valueOf(jsonValue10.getLong(0L));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                    strOptString5 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue10.getLong(0L)));
+                                    strOptString5 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue10.getLong(0L)));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                    strOptString5 = (String) Double.valueOf(jsonValue10.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                    strOptString5 = (String) Double.valueOf(jsonValue10.getDouble(0.0d));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                    strOptString5 = (String) Float.valueOf(jsonValue10.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                    strOptString5 = (String) Float.valueOf(jsonValue10.getFloat(0.0f));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                     strOptString5 = (String) Integer.valueOf(jsonValue10.getInt(0));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                    strOptString5 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue10.getInt(0)));
+                                    strOptString5 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue10.getInt(0)));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                     objOptList5 = jsonValue10.optList();
                                     if (objOptList5 != null) {
@@ -673,9 +670,9 @@ public abstract class ContactChannel implements JsonSerializable {
                                     strOptString5 = (String) objOptMap5;
                                 } else {
                                     if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "address" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "address'");
                                     }
-                                    jsonValue11 = jsonValue10.toJsonValue();
+                                    jsonValue11 = jsonValue10.getJsonValue();
                                     if (jsonValue11 != null) {
                                         throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                     }
@@ -691,7 +688,7 @@ public abstract class ContactChannel implements JsonSerializable {
                             }
                             jsonValue2 = jsonMapRequireMap.get("address");
                             if (jsonValue2 != null) {
-                                throw new JsonException("Missing required field: 'address" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException("Missing required field: 'address'");
                             }
                             Intrinsics.checkNotNull(jsonValue2);
                             orCreateKotlinClass = Reflection.getOrCreateKotlinClass(String.class);
@@ -710,15 +707,15 @@ public abstract class ContactChannel implements JsonSerializable {
                             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                                 strOptString2 = (String) Long.valueOf(jsonValue2.getLong(0L));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                strOptString2 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue2.getLong(0L)));
+                                strOptString2 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue2.getLong(0L)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                strOptString2 = (String) Double.valueOf(jsonValue2.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                strOptString2 = (String) Double.valueOf(jsonValue2.getDouble(0.0d));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                strOptString2 = (String) Float.valueOf(jsonValue2.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                strOptString2 = (String) Float.valueOf(jsonValue2.getFloat(0.0f));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                 strOptString2 = (String) Integer.valueOf(jsonValue2.getInt(0));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                strOptString2 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue2.getInt(0)));
+                                strOptString2 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue2.getInt(0)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                 objOptList = jsonValue2.optList();
                                 if (objOptList != null) {
@@ -733,9 +730,9 @@ public abstract class ContactChannel implements JsonSerializable {
                                 strOptString2 = (String) objOptMap;
                             } else {
                                 if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                    throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "address" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                    throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "address'");
                                 }
-                                jsonValue3 = jsonValue2.toJsonValue();
+                                jsonValue3 = jsonValue2.getJsonValue();
                                 if (jsonValue3 != null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                 }
@@ -743,7 +740,7 @@ public abstract class ContactChannel implements JsonSerializable {
                             }
                             jsonValue4 = jsonMapRequireMap.get("opt_in");
                             if (jsonValue4 != null) {
-                                throw new JsonException("Missing required field: 'opt_in" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException("Missing required field: 'opt_in'");
                             }
                             Intrinsics.checkNotNull(jsonValue4);
                             orCreateKotlinClass2 = Reflection.getOrCreateKotlinClass(Boolean.class);
@@ -765,15 +762,15 @@ public abstract class ContactChannel implements JsonSerializable {
                                         str2 = "Missing required field: '";
                                         str3 = "null cannot be cast to non-null type kotlin.String";
                                         if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                            boolValueOf = (Boolean) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue4.getLong(0L)));
+                                            boolValueOf = (Boolean) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue4.getLong(0L)));
                                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                            boolValueOf = (Boolean) Double.valueOf(jsonValue4.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                            boolValueOf = (Boolean) Double.valueOf(jsonValue4.getDouble(0.0d));
                                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                            boolValueOf = (Boolean) Float.valueOf(jsonValue4.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                            boolValueOf = (Boolean) Float.valueOf(jsonValue4.getFloat(0.0f));
                                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                             boolValueOf = (Boolean) Integer.valueOf(jsonValue4.getInt(0));
                                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                            boolValueOf = (Boolean) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue4.getInt(0)));
+                                            boolValueOf = (Boolean) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue4.getInt(0)));
                                         } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                             objOptList2 = jsonValue4.optList();
                                             if (objOptList2 != null) {
@@ -788,9 +785,9 @@ public abstract class ContactChannel implements JsonSerializable {
                                             boolValueOf = (Boolean) objOptMap2;
                                         } else {
                                             if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                                throw new JsonException("Invalid type '" + Boolean.class.getSimpleName() + str + "opt_in" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                                throw new JsonException("Invalid type '" + Boolean.class.getSimpleName() + str + "opt_in'");
                                             }
-                                            jsonValue5 = jsonValue4.toJsonValue();
+                                            jsonValue5 = jsonValue4.getJsonValue();
                                             if (jsonValue5 != null) {
                                                 throw new NullPointerException("null cannot be cast to non-null type kotlin.Boolean");
                                             }
@@ -798,9 +795,9 @@ public abstract class ContactChannel implements JsonSerializable {
                                         }
                                     }
                                     zBooleanValue = boolValueOf.booleanValue();
-                                    jsonValue6 = jsonMapRequireMap.get("channel_id");
+                                    jsonValue6 = jsonMapRequireMap.get(DeferredApiClient.KEY_CHANNEL_ID);
                                     if (jsonValue6 != null) {
-                                        throw new JsonException(str2 + "channel_id" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                        throw new JsonException(str2 + DeferredApiClient.KEY_CHANNEL_ID + '\'');
                                     }
                                     Intrinsics.checkNotNull(jsonValue6);
                                     orCreateKotlinClass3 = Reflection.getOrCreateKotlinClass(String.class);
@@ -821,15 +818,15 @@ public abstract class ContactChannel implements JsonSerializable {
                                             } else {
                                                 str5 = "Invalid type '";
                                                 if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                                    strOptString3 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue6.getLong(0L)));
+                                                    strOptString3 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue6.getLong(0L)));
                                                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                                    strOptString3 = (String) Double.valueOf(jsonValue6.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                                    strOptString3 = (String) Double.valueOf(jsonValue6.getDouble(0.0d));
                                                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                                    strOptString3 = (String) Float.valueOf(jsonValue6.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                                    strOptString3 = (String) Float.valueOf(jsonValue6.getFloat(0.0f));
                                                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                                     strOptString3 = (String) Integer.valueOf(jsonValue6.getInt(0));
                                                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                                    strOptString3 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue6.getInt(0)));
+                                                    strOptString3 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue6.getInt(0)));
                                                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                                     objOptList3 = jsonValue6.optList();
                                                     if (objOptList3 != null) {
@@ -844,9 +841,9 @@ public abstract class ContactChannel implements JsonSerializable {
                                                     strOptString3 = (String) objOptMap3;
                                                 } else {
                                                     if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                                        throw new JsonException(str5 + String.class.getSimpleName() + str + "channel_id" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                                        throw new JsonException(str5 + String.class.getSimpleName() + str + DeferredApiClient.KEY_CHANNEL_ID + '\'');
                                                     }
-                                                    jsonValue7 = jsonValue6.toJsonValue();
+                                                    jsonValue7 = jsonValue6.getJsonValue();
                                                     if (jsonValue7 != null) {
                                                         throw new NullPointerException(str4);
                                                     }
@@ -855,7 +852,7 @@ public abstract class ContactChannel implements JsonSerializable {
                                             }
                                             jsonValue8 = jsonMapRequireMap.get("sender");
                                             if (jsonValue8 != null) {
-                                                throw new JsonException(str2 + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                                throw new JsonException(str2 + "sender'");
                                             }
                                             Intrinsics.checkNotNull(jsonValue8);
                                             orCreateKotlinClass4 = Reflection.getOrCreateKotlinClass(String.class);
@@ -874,15 +871,15 @@ public abstract class ContactChannel implements JsonSerializable {
                                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                                                 strOptString4 = (String) Long.valueOf(jsonValue8.getLong(0L));
                                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                                strOptString4 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue8.getLong(0L)));
+                                                strOptString4 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue8.getLong(0L)));
                                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                                strOptString4 = (String) Double.valueOf(jsonValue8.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                                strOptString4 = (String) Double.valueOf(jsonValue8.getDouble(0.0d));
                                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                                strOptString4 = (String) Float.valueOf(jsonValue8.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                                strOptString4 = (String) Float.valueOf(jsonValue8.getFloat(0.0f));
                                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                                 strOptString4 = (String) Integer.valueOf(jsonValue8.getInt(0));
                                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                                strOptString4 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue8.getInt(0)));
+                                                strOptString4 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue8.getInt(0)));
                                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                                 objOptList4 = jsonValue8.optList();
                                                 if (objOptList4 != null) {
@@ -897,9 +894,9 @@ public abstract class ContactChannel implements JsonSerializable {
                                                 strOptString4 = (String) objOptMap4;
                                             } else {
                                                 if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                                    throw new JsonException(str5 + String.class.getSimpleName() + str + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                                    throw new JsonException(str5 + String.class.getSimpleName() + str + "sender'");
                                                 }
-                                                jsonValue9 = jsonValue8.toJsonValue();
+                                                jsonValue9 = jsonValue8.getJsonValue();
                                                 if (jsonValue9 != null) {
                                                     throw new NullPointerException(str4);
                                                 }
@@ -915,7 +912,7 @@ public abstract class ContactChannel implements JsonSerializable {
                                     str5 = "Invalid type '";
                                     jsonValue8 = jsonMapRequireMap.get("sender");
                                     if (jsonValue8 != null) {
-                                        throw new JsonException(str2 + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                        throw new JsonException(str2 + "sender'");
                                     }
                                     Intrinsics.checkNotNull(jsonValue8);
                                     orCreateKotlinClass4 = Reflection.getOrCreateKotlinClass(String.class);
@@ -934,15 +931,15 @@ public abstract class ContactChannel implements JsonSerializable {
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                                         strOptString4 = (String) Long.valueOf(jsonValue8.getLong(0L));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                        strOptString4 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue8.getLong(0L)));
+                                        strOptString4 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue8.getLong(0L)));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                        strOptString4 = (String) Double.valueOf(jsonValue8.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                        strOptString4 = (String) Double.valueOf(jsonValue8.getDouble(0.0d));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                        strOptString4 = (String) Float.valueOf(jsonValue8.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                        strOptString4 = (String) Float.valueOf(jsonValue8.getFloat(0.0f));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                         strOptString4 = (String) Integer.valueOf(jsonValue8.getInt(0));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                        strOptString4 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue8.getInt(0)));
+                                        strOptString4 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue8.getInt(0)));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                         objOptList4 = jsonValue8.optList();
                                         if (objOptList4 != null) {
@@ -957,9 +954,9 @@ public abstract class ContactChannel implements JsonSerializable {
                                         strOptString4 = (String) objOptMap4;
                                     } else {
                                         if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                            throw new JsonException(str5 + String.class.getSimpleName() + str + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                            throw new JsonException(str5 + String.class.getSimpleName() + str + "sender'");
                                         }
-                                        jsonValue9 = jsonValue8.toJsonValue();
+                                        jsonValue9 = jsonValue8.getJsonValue();
                                         if (jsonValue9 != null) {
                                             throw new NullPointerException(str4);
                                         }
@@ -976,9 +973,9 @@ public abstract class ContactChannel implements JsonSerializable {
                             str2 = "Missing required field: '";
                             str3 = "null cannot be cast to non-null type kotlin.String";
                             zBooleanValue = boolValueOf.booleanValue();
-                            jsonValue6 = jsonMapRequireMap.get("channel_id");
+                            jsonValue6 = jsonMapRequireMap.get(DeferredApiClient.KEY_CHANNEL_ID);
                             if (jsonValue6 != null) {
-                                throw new JsonException(str2 + "channel_id" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException(str2 + DeferredApiClient.KEY_CHANNEL_ID + '\'');
                             }
                             Intrinsics.checkNotNull(jsonValue6);
                             orCreateKotlinClass3 = Reflection.getOrCreateKotlinClass(String.class);
@@ -999,15 +996,15 @@ public abstract class ContactChannel implements JsonSerializable {
                                     } else {
                                         str5 = "Invalid type '";
                                         if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                            strOptString3 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue6.getLong(0L)));
+                                            strOptString3 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue6.getLong(0L)));
                                         } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                            strOptString3 = (String) Double.valueOf(jsonValue6.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                            strOptString3 = (String) Double.valueOf(jsonValue6.getDouble(0.0d));
                                         } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                            strOptString3 = (String) Float.valueOf(jsonValue6.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                            strOptString3 = (String) Float.valueOf(jsonValue6.getFloat(0.0f));
                                         } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                             strOptString3 = (String) Integer.valueOf(jsonValue6.getInt(0));
                                         } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                            strOptString3 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue6.getInt(0)));
+                                            strOptString3 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue6.getInt(0)));
                                         } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                             objOptList3 = jsonValue6.optList();
                                             if (objOptList3 != null) {
@@ -1022,9 +1019,9 @@ public abstract class ContactChannel implements JsonSerializable {
                                             strOptString3 = (String) objOptMap3;
                                         } else {
                                             if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                                throw new JsonException(str5 + String.class.getSimpleName() + str + "channel_id" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                                throw new JsonException(str5 + String.class.getSimpleName() + str + DeferredApiClient.KEY_CHANNEL_ID + '\'');
                                             }
-                                            jsonValue7 = jsonValue6.toJsonValue();
+                                            jsonValue7 = jsonValue6.getJsonValue();
                                             if (jsonValue7 != null) {
                                                 throw new NullPointerException(str4);
                                             }
@@ -1033,7 +1030,7 @@ public abstract class ContactChannel implements JsonSerializable {
                                     }
                                     jsonValue8 = jsonMapRequireMap.get("sender");
                                     if (jsonValue8 != null) {
-                                        throw new JsonException(str2 + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                        throw new JsonException(str2 + "sender'");
                                     }
                                     Intrinsics.checkNotNull(jsonValue8);
                                     orCreateKotlinClass4 = Reflection.getOrCreateKotlinClass(String.class);
@@ -1052,15 +1049,15 @@ public abstract class ContactChannel implements JsonSerializable {
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                                         strOptString4 = (String) Long.valueOf(jsonValue8.getLong(0L));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                        strOptString4 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue8.getLong(0L)));
+                                        strOptString4 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue8.getLong(0L)));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                        strOptString4 = (String) Double.valueOf(jsonValue8.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                        strOptString4 = (String) Double.valueOf(jsonValue8.getDouble(0.0d));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                        strOptString4 = (String) Float.valueOf(jsonValue8.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                        strOptString4 = (String) Float.valueOf(jsonValue8.getFloat(0.0f));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                         strOptString4 = (String) Integer.valueOf(jsonValue8.getInt(0));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                        strOptString4 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue8.getInt(0)));
+                                        strOptString4 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue8.getInt(0)));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                         objOptList4 = jsonValue8.optList();
                                         if (objOptList4 != null) {
@@ -1075,9 +1072,9 @@ public abstract class ContactChannel implements JsonSerializable {
                                         strOptString4 = (String) objOptMap4;
                                     } else {
                                         if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                            throw new JsonException(str5 + String.class.getSimpleName() + str + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                            throw new JsonException(str5 + String.class.getSimpleName() + str + "sender'");
                                         }
-                                        jsonValue9 = jsonValue8.toJsonValue();
+                                        jsonValue9 = jsonValue8.getJsonValue();
                                         if (jsonValue9 != null) {
                                             throw new NullPointerException(str4);
                                         }
@@ -1093,7 +1090,7 @@ public abstract class ContactChannel implements JsonSerializable {
                             str5 = "Invalid type '";
                             jsonValue8 = jsonMapRequireMap.get("sender");
                             if (jsonValue8 != null) {
-                                throw new JsonException(str2 + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException(str2 + "sender'");
                             }
                             Intrinsics.checkNotNull(jsonValue8);
                             orCreateKotlinClass4 = Reflection.getOrCreateKotlinClass(String.class);
@@ -1112,15 +1109,15 @@ public abstract class ContactChannel implements JsonSerializable {
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                                 strOptString4 = (String) Long.valueOf(jsonValue8.getLong(0L));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                strOptString4 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue8.getLong(0L)));
+                                strOptString4 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue8.getLong(0L)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                strOptString4 = (String) Double.valueOf(jsonValue8.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                strOptString4 = (String) Double.valueOf(jsonValue8.getDouble(0.0d));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                strOptString4 = (String) Float.valueOf(jsonValue8.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                strOptString4 = (String) Float.valueOf(jsonValue8.getFloat(0.0f));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                 strOptString4 = (String) Integer.valueOf(jsonValue8.getInt(0));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                strOptString4 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue8.getInt(0)));
+                                strOptString4 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue8.getInt(0)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                 objOptList4 = jsonValue8.optList();
                                 if (objOptList4 != null) {
@@ -1135,9 +1132,9 @@ public abstract class ContactChannel implements JsonSerializable {
                                 strOptString4 = (String) objOptMap4;
                             } else {
                                 if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                    throw new JsonException(str5 + String.class.getSimpleName() + str + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                    throw new JsonException(str5 + String.class.getSimpleName() + str + "sender'");
                                 }
-                                jsonValue9 = jsonValue8.toJsonValue();
+                                jsonValue9 = jsonValue8.getJsonValue();
                                 if (jsonValue9 != null) {
                                     throw new NullPointerException(str4);
                                 }
@@ -1151,10 +1148,10 @@ public abstract class ContactChannel implements JsonSerializable {
                         }
                     }
                     str = "' for field '";
-                    if (Intrinsics.areEqual(strOptString, ETCPurchaseStatus.PENDING)) {
+                    if (Intrinsics.areEqual(strOptString, "pending")) {
                         jsonValue10 = jsonMapRequireMap.get("address");
                         if (jsonValue10 != null) {
-                            throw new JsonException("Missing required field: 'address" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Missing required field: 'address'");
                         }
                         Intrinsics.checkNotNull(jsonValue10);
                         orCreateKotlinClass5 = Reflection.getOrCreateKotlinClass(String.class);
@@ -1173,15 +1170,15 @@ public abstract class ContactChannel implements JsonSerializable {
                         } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                             strOptString5 = (String) Long.valueOf(jsonValue10.getLong(0L));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                            strOptString5 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue10.getLong(0L)));
+                            strOptString5 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue10.getLong(0L)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                            strOptString5 = (String) Double.valueOf(jsonValue10.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                            strOptString5 = (String) Double.valueOf(jsonValue10.getDouble(0.0d));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                            strOptString5 = (String) Float.valueOf(jsonValue10.getFloat(BitmapDescriptorFactory.HUE_RED));
+                            strOptString5 = (String) Float.valueOf(jsonValue10.getFloat(0.0f));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(Integer.class))) {
                             strOptString5 = (String) Integer.valueOf(jsonValue10.getInt(0));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                            strOptString5 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue10.getInt(0)));
+                            strOptString5 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue10.getInt(0)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                             objOptList5 = jsonValue10.optList();
                             if (objOptList5 != null) {
@@ -1196,9 +1193,9 @@ public abstract class ContactChannel implements JsonSerializable {
                             strOptString5 = (String) objOptMap5;
                         } else {
                             if (Intrinsics.areEqual(orCreateKotlinClass5, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "address" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "address'");
                             }
-                            jsonValue11 = jsonValue10.toJsonValue();
+                            jsonValue11 = jsonValue10.getJsonValue();
                             if (jsonValue11 != null) {
                                 throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                             }
@@ -1214,7 +1211,7 @@ public abstract class ContactChannel implements JsonSerializable {
                     }
                     jsonValue2 = jsonMapRequireMap.get("address");
                     if (jsonValue2 != null) {
-                        throw new JsonException("Missing required field: 'address" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Missing required field: 'address'");
                     }
                     Intrinsics.checkNotNull(jsonValue2);
                     orCreateKotlinClass = Reflection.getOrCreateKotlinClass(String.class);
@@ -1233,15 +1230,15 @@ public abstract class ContactChannel implements JsonSerializable {
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                         strOptString2 = (String) Long.valueOf(jsonValue2.getLong(0L));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                        strOptString2 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue2.getLong(0L)));
+                        strOptString2 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue2.getLong(0L)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        strOptString2 = (String) Double.valueOf(jsonValue2.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        strOptString2 = (String) Double.valueOf(jsonValue2.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                        strOptString2 = (String) Float.valueOf(jsonValue2.getFloat(BitmapDescriptorFactory.HUE_RED));
+                        strOptString2 = (String) Float.valueOf(jsonValue2.getFloat(0.0f));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
                         strOptString2 = (String) Integer.valueOf(jsonValue2.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                        strOptString2 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue2.getInt(0)));
+                        strOptString2 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue2.getInt(0)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                         objOptList = jsonValue2.optList();
                         if (objOptList != null) {
@@ -1256,9 +1253,9 @@ public abstract class ContactChannel implements JsonSerializable {
                         strOptString2 = (String) objOptMap;
                     } else {
                         if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                            throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "address" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "address'");
                         }
-                        jsonValue3 = jsonValue2.toJsonValue();
+                        jsonValue3 = jsonValue2.getJsonValue();
                         if (jsonValue3 != null) {
                             throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                         }
@@ -1266,7 +1263,7 @@ public abstract class ContactChannel implements JsonSerializable {
                     }
                     jsonValue4 = jsonMapRequireMap.get("opt_in");
                     if (jsonValue4 != null) {
-                        throw new JsonException("Missing required field: 'opt_in" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Missing required field: 'opt_in'");
                     }
                     Intrinsics.checkNotNull(jsonValue4);
                     orCreateKotlinClass2 = Reflection.getOrCreateKotlinClass(Boolean.class);
@@ -1288,15 +1285,15 @@ public abstract class ContactChannel implements JsonSerializable {
                                 str2 = "Missing required field: '";
                                 str3 = "null cannot be cast to non-null type kotlin.String";
                                 if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                    boolValueOf = (Boolean) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue4.getLong(0L)));
+                                    boolValueOf = (Boolean) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue4.getLong(0L)));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                    boolValueOf = (Boolean) Double.valueOf(jsonValue4.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                    boolValueOf = (Boolean) Double.valueOf(jsonValue4.getDouble(0.0d));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                    boolValueOf = (Boolean) Float.valueOf(jsonValue4.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                    boolValueOf = (Boolean) Float.valueOf(jsonValue4.getFloat(0.0f));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                     boolValueOf = (Boolean) Integer.valueOf(jsonValue4.getInt(0));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                    boolValueOf = (Boolean) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue4.getInt(0)));
+                                    boolValueOf = (Boolean) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue4.getInt(0)));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                     objOptList2 = jsonValue4.optList();
                                     if (objOptList2 != null) {
@@ -1311,9 +1308,9 @@ public abstract class ContactChannel implements JsonSerializable {
                                     boolValueOf = (Boolean) objOptMap2;
                                 } else {
                                     if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                        throw new JsonException("Invalid type '" + Boolean.class.getSimpleName() + str + "opt_in" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                        throw new JsonException("Invalid type '" + Boolean.class.getSimpleName() + str + "opt_in'");
                                     }
-                                    jsonValue5 = jsonValue4.toJsonValue();
+                                    jsonValue5 = jsonValue4.getJsonValue();
                                     if (jsonValue5 != null) {
                                         throw new NullPointerException("null cannot be cast to non-null type kotlin.Boolean");
                                     }
@@ -1321,9 +1318,9 @@ public abstract class ContactChannel implements JsonSerializable {
                                 }
                             }
                             zBooleanValue = boolValueOf.booleanValue();
-                            jsonValue6 = jsonMapRequireMap.get("channel_id");
+                            jsonValue6 = jsonMapRequireMap.get(DeferredApiClient.KEY_CHANNEL_ID);
                             if (jsonValue6 != null) {
-                                throw new JsonException(str2 + "channel_id" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException(str2 + DeferredApiClient.KEY_CHANNEL_ID + '\'');
                             }
                             Intrinsics.checkNotNull(jsonValue6);
                             orCreateKotlinClass3 = Reflection.getOrCreateKotlinClass(String.class);
@@ -1344,15 +1341,15 @@ public abstract class ContactChannel implements JsonSerializable {
                                     } else {
                                         str5 = "Invalid type '";
                                         if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                            strOptString3 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue6.getLong(0L)));
+                                            strOptString3 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue6.getLong(0L)));
                                         } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                            strOptString3 = (String) Double.valueOf(jsonValue6.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                            strOptString3 = (String) Double.valueOf(jsonValue6.getDouble(0.0d));
                                         } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                            strOptString3 = (String) Float.valueOf(jsonValue6.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                            strOptString3 = (String) Float.valueOf(jsonValue6.getFloat(0.0f));
                                         } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                             strOptString3 = (String) Integer.valueOf(jsonValue6.getInt(0));
                                         } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                            strOptString3 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue6.getInt(0)));
+                                            strOptString3 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue6.getInt(0)));
                                         } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                             objOptList3 = jsonValue6.optList();
                                             if (objOptList3 != null) {
@@ -1367,9 +1364,9 @@ public abstract class ContactChannel implements JsonSerializable {
                                             strOptString3 = (String) objOptMap3;
                                         } else {
                                             if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                                throw new JsonException(str5 + String.class.getSimpleName() + str + "channel_id" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                                throw new JsonException(str5 + String.class.getSimpleName() + str + DeferredApiClient.KEY_CHANNEL_ID + '\'');
                                             }
-                                            jsonValue7 = jsonValue6.toJsonValue();
+                                            jsonValue7 = jsonValue6.getJsonValue();
                                             if (jsonValue7 != null) {
                                                 throw new NullPointerException(str4);
                                             }
@@ -1378,7 +1375,7 @@ public abstract class ContactChannel implements JsonSerializable {
                                     }
                                     jsonValue8 = jsonMapRequireMap.get("sender");
                                     if (jsonValue8 != null) {
-                                        throw new JsonException(str2 + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                        throw new JsonException(str2 + "sender'");
                                     }
                                     Intrinsics.checkNotNull(jsonValue8);
                                     orCreateKotlinClass4 = Reflection.getOrCreateKotlinClass(String.class);
@@ -1397,15 +1394,15 @@ public abstract class ContactChannel implements JsonSerializable {
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                                         strOptString4 = (String) Long.valueOf(jsonValue8.getLong(0L));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                        strOptString4 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue8.getLong(0L)));
+                                        strOptString4 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue8.getLong(0L)));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                        strOptString4 = (String) Double.valueOf(jsonValue8.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                        strOptString4 = (String) Double.valueOf(jsonValue8.getDouble(0.0d));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                        strOptString4 = (String) Float.valueOf(jsonValue8.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                        strOptString4 = (String) Float.valueOf(jsonValue8.getFloat(0.0f));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                         strOptString4 = (String) Integer.valueOf(jsonValue8.getInt(0));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                        strOptString4 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue8.getInt(0)));
+                                        strOptString4 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue8.getInt(0)));
                                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                         objOptList4 = jsonValue8.optList();
                                         if (objOptList4 != null) {
@@ -1420,9 +1417,9 @@ public abstract class ContactChannel implements JsonSerializable {
                                         strOptString4 = (String) objOptMap4;
                                     } else {
                                         if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                            throw new JsonException(str5 + String.class.getSimpleName() + str + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                            throw new JsonException(str5 + String.class.getSimpleName() + str + "sender'");
                                         }
-                                        jsonValue9 = jsonValue8.toJsonValue();
+                                        jsonValue9 = jsonValue8.getJsonValue();
                                         if (jsonValue9 != null) {
                                             throw new NullPointerException(str4);
                                         }
@@ -1438,7 +1435,7 @@ public abstract class ContactChannel implements JsonSerializable {
                             str5 = "Invalid type '";
                             jsonValue8 = jsonMapRequireMap.get("sender");
                             if (jsonValue8 != null) {
-                                throw new JsonException(str2 + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException(str2 + "sender'");
                             }
                             Intrinsics.checkNotNull(jsonValue8);
                             orCreateKotlinClass4 = Reflection.getOrCreateKotlinClass(String.class);
@@ -1457,15 +1454,15 @@ public abstract class ContactChannel implements JsonSerializable {
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                                 strOptString4 = (String) Long.valueOf(jsonValue8.getLong(0L));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                strOptString4 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue8.getLong(0L)));
+                                strOptString4 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue8.getLong(0L)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                strOptString4 = (String) Double.valueOf(jsonValue8.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                strOptString4 = (String) Double.valueOf(jsonValue8.getDouble(0.0d));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                strOptString4 = (String) Float.valueOf(jsonValue8.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                strOptString4 = (String) Float.valueOf(jsonValue8.getFloat(0.0f));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                 strOptString4 = (String) Integer.valueOf(jsonValue8.getInt(0));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                strOptString4 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue8.getInt(0)));
+                                strOptString4 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue8.getInt(0)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                 objOptList4 = jsonValue8.optList();
                                 if (objOptList4 != null) {
@@ -1480,9 +1477,9 @@ public abstract class ContactChannel implements JsonSerializable {
                                 strOptString4 = (String) objOptMap4;
                             } else {
                                 if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                    throw new JsonException(str5 + String.class.getSimpleName() + str + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                    throw new JsonException(str5 + String.class.getSimpleName() + str + "sender'");
                                 }
-                                jsonValue9 = jsonValue8.toJsonValue();
+                                jsonValue9 = jsonValue8.getJsonValue();
                                 if (jsonValue9 != null) {
                                     throw new NullPointerException(str4);
                                 }
@@ -1499,9 +1496,9 @@ public abstract class ContactChannel implements JsonSerializable {
                     str2 = "Missing required field: '";
                     str3 = "null cannot be cast to non-null type kotlin.String";
                     zBooleanValue = boolValueOf.booleanValue();
-                    jsonValue6 = jsonMapRequireMap.get("channel_id");
+                    jsonValue6 = jsonMapRequireMap.get(DeferredApiClient.KEY_CHANNEL_ID);
                     if (jsonValue6 != null) {
-                        throw new JsonException(str2 + "channel_id" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException(str2 + DeferredApiClient.KEY_CHANNEL_ID + '\'');
                     }
                     Intrinsics.checkNotNull(jsonValue6);
                     orCreateKotlinClass3 = Reflection.getOrCreateKotlinClass(String.class);
@@ -1522,15 +1519,15 @@ public abstract class ContactChannel implements JsonSerializable {
                             } else {
                                 str5 = "Invalid type '";
                                 if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                    strOptString3 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue6.getLong(0L)));
+                                    strOptString3 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue6.getLong(0L)));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                    strOptString3 = (String) Double.valueOf(jsonValue6.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                    strOptString3 = (String) Double.valueOf(jsonValue6.getDouble(0.0d));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                    strOptString3 = (String) Float.valueOf(jsonValue6.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                    strOptString3 = (String) Float.valueOf(jsonValue6.getFloat(0.0f));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                     strOptString3 = (String) Integer.valueOf(jsonValue6.getInt(0));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                    strOptString3 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue6.getInt(0)));
+                                    strOptString3 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue6.getInt(0)));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                     objOptList3 = jsonValue6.optList();
                                     if (objOptList3 != null) {
@@ -1545,9 +1542,9 @@ public abstract class ContactChannel implements JsonSerializable {
                                     strOptString3 = (String) objOptMap3;
                                 } else {
                                     if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                        throw new JsonException(str5 + String.class.getSimpleName() + str + "channel_id" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                        throw new JsonException(str5 + String.class.getSimpleName() + str + DeferredApiClient.KEY_CHANNEL_ID + '\'');
                                     }
-                                    jsonValue7 = jsonValue6.toJsonValue();
+                                    jsonValue7 = jsonValue6.getJsonValue();
                                     if (jsonValue7 != null) {
                                         throw new NullPointerException(str4);
                                     }
@@ -1556,7 +1553,7 @@ public abstract class ContactChannel implements JsonSerializable {
                             }
                             jsonValue8 = jsonMapRequireMap.get("sender");
                             if (jsonValue8 != null) {
-                                throw new JsonException(str2 + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException(str2 + "sender'");
                             }
                             Intrinsics.checkNotNull(jsonValue8);
                             orCreateKotlinClass4 = Reflection.getOrCreateKotlinClass(String.class);
@@ -1575,15 +1572,15 @@ public abstract class ContactChannel implements JsonSerializable {
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                                 strOptString4 = (String) Long.valueOf(jsonValue8.getLong(0L));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                strOptString4 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue8.getLong(0L)));
+                                strOptString4 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue8.getLong(0L)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                strOptString4 = (String) Double.valueOf(jsonValue8.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                strOptString4 = (String) Double.valueOf(jsonValue8.getDouble(0.0d));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                strOptString4 = (String) Float.valueOf(jsonValue8.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                strOptString4 = (String) Float.valueOf(jsonValue8.getFloat(0.0f));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                 strOptString4 = (String) Integer.valueOf(jsonValue8.getInt(0));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                strOptString4 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue8.getInt(0)));
+                                strOptString4 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue8.getInt(0)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                 objOptList4 = jsonValue8.optList();
                                 if (objOptList4 != null) {
@@ -1598,9 +1595,9 @@ public abstract class ContactChannel implements JsonSerializable {
                                 strOptString4 = (String) objOptMap4;
                             } else {
                                 if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                    throw new JsonException(str5 + String.class.getSimpleName() + str + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                    throw new JsonException(str5 + String.class.getSimpleName() + str + "sender'");
                                 }
-                                jsonValue9 = jsonValue8.toJsonValue();
+                                jsonValue9 = jsonValue8.getJsonValue();
                                 if (jsonValue9 != null) {
                                     throw new NullPointerException(str4);
                                 }
@@ -1616,7 +1613,7 @@ public abstract class ContactChannel implements JsonSerializable {
                     str5 = "Invalid type '";
                     jsonValue8 = jsonMapRequireMap.get("sender");
                     if (jsonValue8 != null) {
-                        throw new JsonException(str2 + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException(str2 + "sender'");
                     }
                     Intrinsics.checkNotNull(jsonValue8);
                     orCreateKotlinClass4 = Reflection.getOrCreateKotlinClass(String.class);
@@ -1635,15 +1632,15 @@ public abstract class ContactChannel implements JsonSerializable {
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                         strOptString4 = (String) Long.valueOf(jsonValue8.getLong(0L));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                        strOptString4 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue8.getLong(0L)));
+                        strOptString4 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue8.getLong(0L)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        strOptString4 = (String) Double.valueOf(jsonValue8.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        strOptString4 = (String) Double.valueOf(jsonValue8.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                        strOptString4 = (String) Float.valueOf(jsonValue8.getFloat(BitmapDescriptorFactory.HUE_RED));
+                        strOptString4 = (String) Float.valueOf(jsonValue8.getFloat(0.0f));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.class))) {
                         strOptString4 = (String) Integer.valueOf(jsonValue8.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                        strOptString4 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue8.getInt(0)));
+                        strOptString4 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue8.getInt(0)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                         objOptList4 = jsonValue8.optList();
                         if (objOptList4 != null) {
@@ -1658,9 +1655,9 @@ public abstract class ContactChannel implements JsonSerializable {
                         strOptString4 = (String) objOptMap4;
                     } else {
                         if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                            throw new JsonException(str5 + String.class.getSimpleName() + str + "sender" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException(str5 + String.class.getSimpleName() + str + "sender'");
                         }
-                        jsonValue9 = jsonValue8.toJsonValue();
+                        jsonValue9 = jsonValue8.getJsonValue();
                         if (jsonValue9 != null) {
                             throw new NullPointerException(str4);
                         }
@@ -1673,7 +1670,7 @@ public abstract class ContactChannel implements JsonSerializable {
 
         @NotNull
         public String toString() {
-            return "Sms(registrationInfo=" + this.registrationInfo + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "Sms(registrationInfo=" + this.registrationInfo + ')';
         }
 
         public boolean equals(@Nullable Object other) {
@@ -1689,11 +1686,11 @@ public abstract class ContactChannel implements JsonSerializable {
         }
 
         public int hashCode() {
-            return ObjectsCompat.hash(this.registrationInfo);
+            return ObjectsCompat.hash(new Object[]{this.registrationInfo});
         }
     }
 
-    @Metadata(m1835d1 = {"\u00008\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\u0018\u00002\u00020\u0001:\u0001\u0018B\u000f\b\u0007\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\u0013\u0010\u0012\u001a\u00020\n2\b\u0010\u0013\u001a\u0004\u0018\u00010\u0014H\u0096\u0002J\b\u0010\u0015\u001a\u00020\u0016H\u0016J\b\u0010\u0017\u001a\u00020\rH\u0016R\u0014\u0010\u0005\u001a\u00020\u0006X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0014\u0010\t\u001a\u00020\n8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\t\u0010\u000bR\u0014\u0010\f\u001a\u00020\r8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u000e\u0010\u000fR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011¨\u0006\u0019"}, m1836d2 = {"Lcom/urbanairship/contacts/ContactChannel$Email;", "Lcom/urbanairship/contacts/ContactChannel;", "registrationInfo", "Lcom/urbanairship/contacts/ContactChannel$Email$RegistrationInfo;", "(Lcom/urbanairship/contacts/ContactChannel$Email$RegistrationInfo;)V", "channelType", "Lcom/urbanairship/contacts/ChannelType;", "getChannelType", "()Lcom/urbanairship/contacts/ChannelType;", "isRegistered", "", "()Z", "maskedAddress", "", "getMaskedAddress", "()Ljava/lang/String;", "getRegistrationInfo", "()Lcom/urbanairship/contacts/ContactChannel$Email$RegistrationInfo;", ExactValueMatcher.EQUALS_VALUE_KEY, ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "RegistrationInfo", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u00008\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\u0018\u00002\u00020\u0001:\u0001\u0018B\u000f\b\u0007\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\u0013\u0010\u0012\u001a\u00020\n2\b\u0010\u0013\u001a\u0004\u0018\u00010\u0014H\u0096\u0002J\b\u0010\u0015\u001a\u00020\u0016H\u0016J\b\u0010\u0017\u001a\u00020\rH\u0016R\u0014\u0010\u0005\u001a\u00020\u0006X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0014\u0010\t\u001a\u00020\n8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\t\u0010\u000bR\u0014\u0010\f\u001a\u00020\r8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u000e\u0010\u000fR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011¨\u0006\u0019"}, d2 = {"Lcom/urbanairship/contacts/ContactChannel$Email;", "Lcom/urbanairship/contacts/ContactChannel;", "registrationInfo", "Lcom/urbanairship/contacts/ContactChannel$Email$RegistrationInfo;", "(Lcom/urbanairship/contacts/ContactChannel$Email$RegistrationInfo;)V", "channelType", "Lcom/urbanairship/contacts/ChannelType;", "getChannelType", "()Lcom/urbanairship/contacts/ChannelType;", "isRegistered", "", "()Z", "maskedAddress", "", "getMaskedAddress", "()Ljava/lang/String;", "getRegistrationInfo", "()Lcom/urbanairship/contacts/ContactChannel$Email$RegistrationInfo;", ExactValueMatcher.EQUALS_VALUE_KEY, "other", "", "hashCode", "", "toString", "RegistrationInfo", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final class Email extends ContactChannel {
         private final ChannelType channelType;
         private final RegistrationInfo registrationInfo;
@@ -1762,10 +1759,10 @@ public abstract class ContactChannel implements JsonSerializable {
 
         @NotNull
         public String toString() {
-            return "Email(registrationInfo=" + this.registrationInfo + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "Email(registrationInfo=" + this.registrationInfo + ')';
         }
 
-        @Metadata(m1835d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b6\u0018\u0000 \u00052\u00020\u0001:\u0003\u0005\u0006\u0007B\u0007\b\u0004¢\u0006\u0002\u0010\u0002J\b\u0010\u0003\u001a\u00020\u0004H\u0016\u0082\u0001\u0002\b\t¨\u0006\n"}, m1836d2 = {"Lcom/urbanairship/contacts/ContactChannel$Email$RegistrationInfo;", "Lcom/urbanairship/json/JsonSerializable;", "()V", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "Companion", "Pending", "Registered", "Lcom/urbanairship/contacts/ContactChannel$Email$RegistrationInfo$Pending;", "Lcom/urbanairship/contacts/ContactChannel$Email$RegistrationInfo$Registered;", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b6\u0018\u0000 \u00052\u00020\u0001:\u0003\u0005\u0006\u0007B\u0007\b\u0004¢\u0006\u0002\u0010\u0002J\b\u0010\u0003\u001a\u00020\u0004H\u0016\u0082\u0001\u0002\b\t¨\u0006\n"}, d2 = {"Lcom/urbanairship/contacts/ContactChannel$Email$RegistrationInfo;", "Lcom/urbanairship/json/JsonSerializable;", "()V", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "Companion", "Pending", "Registered", "Lcom/urbanairship/contacts/ContactChannel$Email$RegistrationInfo$Pending;", "Lcom/urbanairship/contacts/ContactChannel$Email$RegistrationInfo$Registered;", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         public static abstract class RegistrationInfo implements JsonSerializable {
 
             /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -1779,7 +1776,7 @@ public abstract class ContactChannel implements JsonSerializable {
             private RegistrationInfo() {
             }
 
-            @Metadata(m1835d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\t\n\u0002\b\u000e\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\u0018\u00002\u00020\u0001BG\b\u0007\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\n\b\u0002\u0010\u0005\u001a\u0004\u0018\u00010\u0006\u0012\n\b\u0002\u0010\u0007\u001a\u0004\u0018\u00010\u0006\u0012\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\u0006\u0012\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\u0006¢\u0006\u0002\u0010\nJ\u0013\u0010\u0014\u001a\u00020\u00152\b\u0010\u0016\u001a\u0004\u0018\u00010\u0017H\u0096\u0002J\b\u0010\u0018\u001a\u00020\u0019H\u0016J\b\u0010\u001a\u001a\u00020\u0003H\u0016R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0015\u0010\b\u001a\u0004\u0018\u00010\u0006¢\u0006\n\n\u0002\u0010\u000f\u001a\u0004\b\r\u0010\u000eR\u0015\u0010\t\u001a\u0004\u0018\u00010\u0006¢\u0006\n\n\u0002\u0010\u000f\u001a\u0004\b\u0010\u0010\u000eR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\fR\u0015\u0010\u0005\u001a\u0004\u0018\u00010\u0006¢\u0006\n\n\u0002\u0010\u000f\u001a\u0004\b\u0012\u0010\u000eR\u0015\u0010\u0007\u001a\u0004\u0018\u00010\u0006¢\u0006\n\n\u0002\u0010\u000f\u001a\u0004\b\u0013\u0010\u000e¨\u0006\u001b"}, m1836d2 = {"Lcom/urbanairship/contacts/ContactChannel$Email$RegistrationInfo$Registered;", "Lcom/urbanairship/contacts/ContactChannel$Email$RegistrationInfo;", "channelId", "", "maskedAddress", "transactionalOptedIn", "", "transactionalOptedOut", "commercialOptedIn", "commercialOptedOut", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Long;)V", "getChannelId", "()Ljava/lang/String;", "getCommercialOptedIn", "()Ljava/lang/Long;", "Ljava/lang/Long;", "getCommercialOptedOut", "getMaskedAddress", "getTransactionalOptedIn", "getTransactionalOptedOut", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+            @Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\t\n\u0002\b\u000e\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\u0018\u00002\u00020\u0001BG\b\u0007\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\n\b\u0002\u0010\u0005\u001a\u0004\u0018\u00010\u0006\u0012\n\b\u0002\u0010\u0007\u001a\u0004\u0018\u00010\u0006\u0012\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\u0006\u0012\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\u0006¢\u0006\u0002\u0010\nJ\u0013\u0010\u0014\u001a\u00020\u00152\b\u0010\u0016\u001a\u0004\u0018\u00010\u0017H\u0096\u0002J\b\u0010\u0018\u001a\u00020\u0019H\u0016J\b\u0010\u001a\u001a\u00020\u0003H\u0016R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0015\u0010\b\u001a\u0004\u0018\u00010\u0006¢\u0006\n\n\u0002\u0010\u000f\u001a\u0004\b\r\u0010\u000eR\u0015\u0010\t\u001a\u0004\u0018\u00010\u0006¢\u0006\n\n\u0002\u0010\u000f\u001a\u0004\b\u0010\u0010\u000eR\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\fR\u0015\u0010\u0005\u001a\u0004\u0018\u00010\u0006¢\u0006\n\n\u0002\u0010\u000f\u001a\u0004\b\u0012\u0010\u000eR\u0015\u0010\u0007\u001a\u0004\u0018\u00010\u0006¢\u0006\n\n\u0002\u0010\u000f\u001a\u0004\b\u0013\u0010\u000e¨\u0006\u001b"}, d2 = {"Lcom/urbanairship/contacts/ContactChannel$Email$RegistrationInfo$Registered;", "Lcom/urbanairship/contacts/ContactChannel$Email$RegistrationInfo;", "channelId", "", "maskedAddress", "transactionalOptedIn", "", "transactionalOptedOut", "commercialOptedIn", "commercialOptedOut", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Long;)V", "getChannelId", "()Ljava/lang/String;", "getCommercialOptedIn", "()Ljava/lang/Long;", "Ljava/lang/Long;", "getCommercialOptedOut", "getMaskedAddress", "getTransactionalOptedIn", "getTransactionalOptedOut", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toString", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
             public static final class Registered extends RegistrationInfo {
                 private final String channelId;
                 private final Long commercialOptedIn;
@@ -1850,16 +1847,16 @@ public abstract class ContactChannel implements JsonSerializable {
                 }
 
                 public int hashCode() {
-                    return ObjectsCompat.hash(this.channelId, this.maskedAddress, this.transactionalOptedIn, this.transactionalOptedOut, this.commercialOptedIn, this.commercialOptedOut);
+                    return ObjectsCompat.hash(new Object[]{this.channelId, this.maskedAddress, this.transactionalOptedIn, this.transactionalOptedOut, this.commercialOptedIn, this.commercialOptedOut});
                 }
 
                 @NotNull
                 public String toString() {
-                    return "Registered(channelId='" + this.channelId + "', maskedAddress='" + this.maskedAddress + "', transactionalOptedIn=" + this.transactionalOptedIn + ", transactionalOptedOut=" + this.transactionalOptedOut + ", commercialOptedIn=" + this.commercialOptedIn + ", commercialOptedOut=" + this.commercialOptedOut + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+                    return "Registered(channelId='" + this.channelId + "', maskedAddress='" + this.maskedAddress + "', transactionalOptedIn=" + this.transactionalOptedIn + ", transactionalOptedOut=" + this.transactionalOptedOut + ", commercialOptedIn=" + this.commercialOptedIn + ", commercialOptedOut=" + this.commercialOptedOut + ')';
                 }
             }
 
-            @Metadata(m1835d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\u0018\u00002\u00020\u0001B\u0017\b\u0007\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\u0013\u0010\u000b\u001a\u00020\f2\b\u0010\r\u001a\u0004\u0018\u00010\u000eH\u0096\u0002J\b\u0010\u000f\u001a\u00020\u0010H\u0016J\b\u0010\u0011\u001a\u00020\u0003H\u0016R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\n¨\u0006\u0012"}, m1836d2 = {"Lcom/urbanairship/contacts/ContactChannel$Email$RegistrationInfo$Pending;", "Lcom/urbanairship/contacts/ContactChannel$Email$RegistrationInfo;", "address", "", "registrationOptions", "Lcom/urbanairship/contacts/EmailRegistrationOptions;", "(Ljava/lang/String;Lcom/urbanairship/contacts/EmailRegistrationOptions;)V", "getAddress", "()Ljava/lang/String;", "getRegistrationOptions", "()Lcom/urbanairship/contacts/EmailRegistrationOptions;", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+            @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\u0018\u00002\u00020\u0001B\u0017\b\u0007\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\u0013\u0010\u000b\u001a\u00020\f2\b\u0010\r\u001a\u0004\u0018\u00010\u000eH\u0096\u0002J\b\u0010\u000f\u001a\u00020\u0010H\u0016J\b\u0010\u0011\u001a\u00020\u0003H\u0016R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\n¨\u0006\u0012"}, d2 = {"Lcom/urbanairship/contacts/ContactChannel$Email$RegistrationInfo$Pending;", "Lcom/urbanairship/contacts/ContactChannel$Email$RegistrationInfo;", "address", "", "registrationOptions", "Lcom/urbanairship/contacts/EmailRegistrationOptions;", "(Ljava/lang/String;Lcom/urbanairship/contacts/EmailRegistrationOptions;)V", "getAddress", "()Ljava/lang/String;", "getRegistrationOptions", "()Lcom/urbanairship/contacts/EmailRegistrationOptions;", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toString", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
             public static final class Pending extends RegistrationInfo {
                 private final String address;
                 private final EmailRegistrationOptions registrationOptions;
@@ -1887,7 +1884,7 @@ public abstract class ContactChannel implements JsonSerializable {
 
                 @NotNull
                 public String toString() {
-                    return "Pending(address='" + this.address + "', registrationOptions=" + this.registrationOptions + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+                    return "Pending(address='" + this.address + "', registrationOptions=" + this.registrationOptions + ')';
                 }
 
                 public boolean equals(@Nullable Object other) {
@@ -1903,40 +1900,41 @@ public abstract class ContactChannel implements JsonSerializable {
                 }
 
                 public int hashCode() {
-                    return ObjectsCompat.hash(this.address, this.registrationOptions);
+                    return ObjectsCompat.hash(new Object[]{this.address, this.registrationOptions});
                 }
             }
 
             @Override // com.urbanairship.json.JsonSerializable
             @NotNull
-            public JsonValue toJsonValue() throws JsonException {
+            /* JADX INFO: renamed from: toJsonValue */
+            public JsonValue getJsonValue() throws JsonException {
                 JsonMap jsonMapJsonMapOf;
                 if (this instanceof Pending) {
                     Pending pending = (Pending) this;
-                    jsonMapJsonMapOf = JsonExtensionsKt.jsonMapOf(TuplesKt.m1842to("type", ETCPurchaseStatus.PENDING), TuplesKt.m1842to("address", pending.getAddress()), TuplesKt.m1842to("options", pending.getRegistrationOptions()));
+                    jsonMapJsonMapOf = JsonExtensionsKt.jsonMapOf(TuplesKt.to("type", "pending"), TuplesKt.to("address", pending.getAddress()), TuplesKt.to("options", pending.getRegistrationOptions()));
                 } else {
                     if (!(this instanceof Registered)) {
                         throw new NoWhenBranchMatchedException();
                     }
-                    Pair pairM1842to = TuplesKt.m1842to("type", "registered");
+                    Pair pair = TuplesKt.to("type", "registered");
                     Registered registered = (Registered) this;
-                    Pair pairM1842to2 = TuplesKt.m1842to("address", registered.getMaskedAddress());
-                    Pair pairM1842to3 = TuplesKt.m1842to("channel_id", registered.getChannelId());
+                    Pair pair2 = TuplesKt.to("address", registered.getMaskedAddress());
+                    Pair pair3 = TuplesKt.to(DeferredApiClient.KEY_CHANNEL_ID, registered.getChannelId());
                     Long commercialOptedIn = registered.getCommercialOptedIn();
-                    Pair pairM1842to4 = TuplesKt.m1842to("commercial_opted_in", commercialOptedIn != null ? DateUtils.createIso8601TimeStamp(commercialOptedIn.longValue()) : null);
+                    Pair pair4 = TuplesKt.to("commercial_opted_in", commercialOptedIn != null ? DateUtils.createIso8601TimeStamp(commercialOptedIn.longValue()) : null);
                     Long commercialOptedOut = registered.getCommercialOptedOut();
-                    Pair pairM1842to5 = TuplesKt.m1842to("commercial_opted_out", commercialOptedOut != null ? DateUtils.createIso8601TimeStamp(commercialOptedOut.longValue()) : null);
+                    Pair pair5 = TuplesKt.to("commercial_opted_out", commercialOptedOut != null ? DateUtils.createIso8601TimeStamp(commercialOptedOut.longValue()) : null);
                     Long transactionalOptedIn = registered.getTransactionalOptedIn();
-                    Pair pairM1842to6 = TuplesKt.m1842to("transactional_opted_in", transactionalOptedIn != null ? DateUtils.createIso8601TimeStamp(transactionalOptedIn.longValue()) : null);
+                    Pair pair6 = TuplesKt.to("transactional_opted_in", transactionalOptedIn != null ? DateUtils.createIso8601TimeStamp(transactionalOptedIn.longValue()) : null);
                     Long transactionalOptedOut = registered.getTransactionalOptedOut();
-                    jsonMapJsonMapOf = JsonExtensionsKt.jsonMapOf(pairM1842to, pairM1842to2, pairM1842to3, pairM1842to4, pairM1842to5, pairM1842to6, TuplesKt.m1842to("transactional_opted_out", transactionalOptedOut != null ? DateUtils.createIso8601TimeStamp(transactionalOptedOut.longValue()) : null));
+                    jsonMapJsonMapOf = JsonExtensionsKt.jsonMapOf(pair, pair2, pair3, pair4, pair5, pair6, TuplesKt.to("transactional_opted_out", transactionalOptedOut != null ? DateUtils.createIso8601TimeStamp(transactionalOptedOut.longValue()) : null));
                 }
-                JsonValue jsonValue = jsonMapJsonMapOf.toJsonValue();
+                JsonValue jsonValue = jsonMapJsonMapOf.getJsonValue();
                 Intrinsics.checkNotNullExpressionValue(jsonValue, "toJsonValue(...)");
                 return jsonValue;
             }
 
-            @Metadata(m1835d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006¨\u0006\u0007"}, m1836d2 = {"Lcom/urbanairship/contacts/ContactChannel$Email$RegistrationInfo$Companion;", "", "()V", "fromJson", "Lcom/urbanairship/contacts/ContactChannel$Email$RegistrationInfo;", "jsonValue", "Lcom/urbanairship/json/JsonValue;", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+            @Metadata(d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u000e\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006¨\u0006\u0007"}, d2 = {"Lcom/urbanairship/contacts/ContactChannel$Email$RegistrationInfo$Companion;", "", "()V", "fromJson", "Lcom/urbanairship/contacts/ContactChannel$Email$RegistrationInfo;", "jsonValue", "Lcom/urbanairship/json/JsonValue;", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
             @SourceDebugExtension({"SMAP\nContactChannel.kt\nKotlin\n*S Kotlin\n*F\n+ 1 ContactChannel.kt\ncom/urbanairship/contacts/ContactChannel$Email$RegistrationInfo$Companion\n+ 2 JsonExtensions.kt\ncom/urbanairship/json/JsonExtensionsKt\n*L\n1#1,522:1\n44#2,15:523\n44#2,15:538\n44#2,15:553\n44#2,15:568\n*S KotlinDebug\n*F\n+ 1 ContactChannel.kt\ncom/urbanairship/contacts/ContactChannel$Email$RegistrationInfo$Companion\n*L\n469#1:523,15\n471#1:538,15\n478#1:553,15\n479#1:568,15\n*E\n"})
             public static final class Companion {
                 public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
@@ -2087,7 +2085,7 @@ public abstract class ContactChannel implements JsonSerializable {
                     Intrinsics.checkNotNullExpressionValue(jsonMapRequireMap, "requireMap(...)");
                     JsonValue jsonValue8 = jsonMapRequireMap.get("type");
                     if (jsonValue8 == null) {
-                        throw new JsonException("Missing required field: 'type" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Missing required field: 'type'");
                     }
                     Intrinsics.checkNotNull(jsonValue8);
                     KClass orCreateKotlinClass4 = Reflection.getOrCreateKotlinClass(String.class);
@@ -2106,15 +2104,15 @@ public abstract class ContactChannel implements JsonSerializable {
                             } else {
                                 str = "' for field '";
                                 if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                    strOptString = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue8.getLong(0L)));
+                                    strOptString = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue8.getLong(0L)));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                    strOptString = (String) Double.valueOf(jsonValue8.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                    strOptString = (String) Double.valueOf(jsonValue8.getDouble(0.0d));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                    strOptString = (String) Float.valueOf(jsonValue8.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                    strOptString = (String) Float.valueOf(jsonValue8.getFloat(0.0f));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                     strOptString = (String) Integer.valueOf(jsonValue8.getInt(0));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                    strOptString = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue8.getInt(0)));
+                                    strOptString = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue8.getInt(0)));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                     Object objOptList4 = jsonValue8.optList();
                                     if (objOptList4 == null) {
@@ -2129,19 +2127,19 @@ public abstract class ContactChannel implements JsonSerializable {
                                     strOptString = (String) objOptMap4;
                                 } else {
                                     if (!Intrinsics.areEqual(orCreateKotlinClass4, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "type" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "type'");
                                     }
-                                    Object jsonValue9 = jsonValue8.toJsonValue();
+                                    Object jsonValue9 = jsonValue8.getJsonValue();
                                     if (jsonValue9 == null) {
                                         throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                     }
                                     strOptString = (String) jsonValue9;
                                 }
                             }
-                            if (Intrinsics.areEqual(strOptString, ETCPurchaseStatus.PENDING)) {
+                            if (Intrinsics.areEqual(strOptString, "pending")) {
                                 jsonValue6 = jsonMapRequireMap.get("address");
                                 if (jsonValue6 != null) {
-                                    throw new JsonException("Missing required field: 'address" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                    throw new JsonException("Missing required field: 'address'");
                                 }
                                 Intrinsics.checkNotNull(jsonValue6);
                                 orCreateKotlinClass3 = Reflection.getOrCreateKotlinClass(String.class);
@@ -2160,15 +2158,15 @@ public abstract class ContactChannel implements JsonSerializable {
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                                     strOptString4 = (String) Long.valueOf(jsonValue6.getLong(0L));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                    strOptString4 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue6.getLong(0L)));
+                                    strOptString4 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue6.getLong(0L)));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                    strOptString4 = (String) Double.valueOf(jsonValue6.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                    strOptString4 = (String) Double.valueOf(jsonValue6.getDouble(0.0d));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                    strOptString4 = (String) Float.valueOf(jsonValue6.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                    strOptString4 = (String) Float.valueOf(jsonValue6.getFloat(0.0f));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                     strOptString4 = (String) Integer.valueOf(jsonValue6.getInt(0));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                    strOptString4 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue6.getInt(0)));
+                                    strOptString4 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue6.getInt(0)));
                                 } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                     objOptList3 = jsonValue6.optList();
                                     if (objOptList3 != null) {
@@ -2183,9 +2181,9 @@ public abstract class ContactChannel implements JsonSerializable {
                                     strOptString4 = (String) objOptMap3;
                                 } else {
                                     if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "address" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                        throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "address'");
                                     }
-                                    jsonValue7 = jsonValue6.toJsonValue();
+                                    jsonValue7 = jsonValue6.getJsonValue();
                                     if (jsonValue7 != null) {
                                         throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                     }
@@ -2201,7 +2199,7 @@ public abstract class ContactChannel implements JsonSerializable {
                             }
                             jsonValue2 = jsonMapRequireMap.get("address");
                             if (jsonValue2 != null) {
-                                throw new JsonException("Missing required field: 'address" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException("Missing required field: 'address'");
                             }
                             Intrinsics.checkNotNull(jsonValue2);
                             orCreateKotlinClass = Reflection.getOrCreateKotlinClass(String.class);
@@ -2220,15 +2218,15 @@ public abstract class ContactChannel implements JsonSerializable {
                             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                                 strOptString2 = (String) Long.valueOf(jsonValue2.getLong(0L));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                strOptString2 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue2.getLong(0L)));
+                                strOptString2 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue2.getLong(0L)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                strOptString2 = (String) Double.valueOf(jsonValue2.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                strOptString2 = (String) Double.valueOf(jsonValue2.getDouble(0.0d));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                strOptString2 = (String) Float.valueOf(jsonValue2.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                strOptString2 = (String) Float.valueOf(jsonValue2.getFloat(0.0f));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                 strOptString2 = (String) Integer.valueOf(jsonValue2.getInt(0));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                strOptString2 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue2.getInt(0)));
+                                strOptString2 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue2.getInt(0)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                 objOptList = jsonValue2.optList();
                                 if (objOptList != null) {
@@ -2243,18 +2241,18 @@ public abstract class ContactChannel implements JsonSerializable {
                                 strOptString2 = (String) objOptMap;
                             } else {
                                 if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                    throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "address" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                    throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "address'");
                                 }
-                                jsonValue3 = jsonValue2.toJsonValue();
+                                jsonValue3 = jsonValue2.getJsonValue();
                                 if (jsonValue3 != null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                 }
                                 strOptString2 = (String) jsonValue3;
                             }
                             str2 = strOptString2;
-                            jsonValue4 = jsonMapRequireMap.get("channel_id");
+                            jsonValue4 = jsonMapRequireMap.get(DeferredApiClient.KEY_CHANNEL_ID);
                             if (jsonValue4 != null) {
-                                throw new JsonException("Missing required field: 'channel_id" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException("Missing required field: '" + DeferredApiClient.KEY_CHANNEL_ID + '\'');
                             }
                             Intrinsics.checkNotNull(jsonValue4);
                             orCreateKotlinClass2 = Reflection.getOrCreateKotlinClass(String.class);
@@ -2273,15 +2271,15 @@ public abstract class ContactChannel implements JsonSerializable {
                             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                                 strOptString3 = (String) Long.valueOf(jsonValue4.getLong(0L));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                                strOptString3 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue4.getLong(0L)));
+                                strOptString3 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue4.getLong(0L)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                                strOptString3 = (String) Double.valueOf(jsonValue4.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                                strOptString3 = (String) Double.valueOf(jsonValue4.getDouble(0.0d));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                                strOptString3 = (String) Float.valueOf(jsonValue4.getFloat(BitmapDescriptorFactory.HUE_RED));
+                                strOptString3 = (String) Float.valueOf(jsonValue4.getFloat(0.0f));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class))) {
                                 strOptString3 = (String) Integer.valueOf(jsonValue4.getInt(0));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                                strOptString3 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue4.getInt(0)));
+                                strOptString3 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue4.getInt(0)));
                             } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                                 objOptList2 = jsonValue4.optList();
                                 if (objOptList2 != null) {
@@ -2296,9 +2294,9 @@ public abstract class ContactChannel implements JsonSerializable {
                                 strOptString3 = (String) objOptMap2;
                             } else {
                                 if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                    throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "channel_id" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                    throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + DeferredApiClient.KEY_CHANNEL_ID + '\'');
                                 }
-                                jsonValue5 = jsonValue4.toJsonValue();
+                                jsonValue5 = jsonValue4.getJsonValue();
                                 if (jsonValue5 != null) {
                                     throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                                 }
@@ -2312,10 +2310,10 @@ public abstract class ContactChannel implements JsonSerializable {
                         }
                     }
                     str = "' for field '";
-                    if (Intrinsics.areEqual(strOptString, ETCPurchaseStatus.PENDING)) {
+                    if (Intrinsics.areEqual(strOptString, "pending")) {
                         jsonValue6 = jsonMapRequireMap.get("address");
                         if (jsonValue6 != null) {
-                            throw new JsonException("Missing required field: 'address" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Missing required field: 'address'");
                         }
                         Intrinsics.checkNotNull(jsonValue6);
                         orCreateKotlinClass3 = Reflection.getOrCreateKotlinClass(String.class);
@@ -2334,15 +2332,15 @@ public abstract class ContactChannel implements JsonSerializable {
                         } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                             strOptString4 = (String) Long.valueOf(jsonValue6.getLong(0L));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                            strOptString4 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue6.getLong(0L)));
+                            strOptString4 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue6.getLong(0L)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                            strOptString4 = (String) Double.valueOf(jsonValue6.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                            strOptString4 = (String) Double.valueOf(jsonValue6.getDouble(0.0d));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                            strOptString4 = (String) Float.valueOf(jsonValue6.getFloat(BitmapDescriptorFactory.HUE_RED));
+                            strOptString4 = (String) Float.valueOf(jsonValue6.getFloat(0.0f));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(Integer.class))) {
                             strOptString4 = (String) Integer.valueOf(jsonValue6.getInt(0));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                            strOptString4 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue6.getInt(0)));
+                            strOptString4 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue6.getInt(0)));
                         } else if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                             objOptList3 = jsonValue6.optList();
                             if (objOptList3 != null) {
@@ -2357,9 +2355,9 @@ public abstract class ContactChannel implements JsonSerializable {
                             strOptString4 = (String) objOptMap3;
                         } else {
                             if (Intrinsics.areEqual(orCreateKotlinClass3, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                                throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "address" + CoreConstants.SINGLE_QUOTE_CHAR);
+                                throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "address'");
                             }
-                            jsonValue7 = jsonValue6.toJsonValue();
+                            jsonValue7 = jsonValue6.getJsonValue();
                             if (jsonValue7 != null) {
                                 throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                             }
@@ -2375,7 +2373,7 @@ public abstract class ContactChannel implements JsonSerializable {
                     }
                     jsonValue2 = jsonMapRequireMap.get("address");
                     if (jsonValue2 != null) {
-                        throw new JsonException("Missing required field: 'address" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Missing required field: 'address'");
                     }
                     Intrinsics.checkNotNull(jsonValue2);
                     orCreateKotlinClass = Reflection.getOrCreateKotlinClass(String.class);
@@ -2394,15 +2392,15 @@ public abstract class ContactChannel implements JsonSerializable {
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                         strOptString2 = (String) Long.valueOf(jsonValue2.getLong(0L));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                        strOptString2 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue2.getLong(0L)));
+                        strOptString2 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue2.getLong(0L)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        strOptString2 = (String) Double.valueOf(jsonValue2.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        strOptString2 = (String) Double.valueOf(jsonValue2.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                        strOptString2 = (String) Float.valueOf(jsonValue2.getFloat(BitmapDescriptorFactory.HUE_RED));
+                        strOptString2 = (String) Float.valueOf(jsonValue2.getFloat(0.0f));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(Integer.class))) {
                         strOptString2 = (String) Integer.valueOf(jsonValue2.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                        strOptString2 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue2.getInt(0)));
+                        strOptString2 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue2.getInt(0)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                         objOptList = jsonValue2.optList();
                         if (objOptList != null) {
@@ -2417,18 +2415,18 @@ public abstract class ContactChannel implements JsonSerializable {
                         strOptString2 = (String) objOptMap;
                     } else {
                         if (Intrinsics.areEqual(orCreateKotlinClass, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                            throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "address" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "address'");
                         }
-                        jsonValue3 = jsonValue2.toJsonValue();
+                        jsonValue3 = jsonValue2.getJsonValue();
                         if (jsonValue3 != null) {
                             throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                         }
                         strOptString2 = (String) jsonValue3;
                     }
                     str2 = strOptString2;
-                    jsonValue4 = jsonMapRequireMap.get("channel_id");
+                    jsonValue4 = jsonMapRequireMap.get(DeferredApiClient.KEY_CHANNEL_ID);
                     if (jsonValue4 != null) {
-                        throw new JsonException("Missing required field: 'channel_id" + CoreConstants.SINGLE_QUOTE_CHAR);
+                        throw new JsonException("Missing required field: '" + DeferredApiClient.KEY_CHANNEL_ID + '\'');
                     }
                     Intrinsics.checkNotNull(jsonValue4);
                     orCreateKotlinClass2 = Reflection.getOrCreateKotlinClass(String.class);
@@ -2447,15 +2445,15 @@ public abstract class ContactChannel implements JsonSerializable {
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Long.TYPE))) {
                         strOptString3 = (String) Long.valueOf(jsonValue4.getLong(0L));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(ULong.class))) {
-                        strOptString3 = (String) ULong.m5336boximpl(ULong.m5337constructorimpl(jsonValue4.getLong(0L)));
+                        strOptString3 = (String) ULong.m275boximpl(ULong.m276constructorimpl(jsonValue4.getLong(0L)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Double.TYPE))) {
-                        strOptString3 = (String) Double.valueOf(jsonValue4.getDouble(AudioStats.AUDIO_AMPLITUDE_NONE));
+                        strOptString3 = (String) Double.valueOf(jsonValue4.getDouble(0.0d));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Float.TYPE))) {
-                        strOptString3 = (String) Float.valueOf(jsonValue4.getFloat(BitmapDescriptorFactory.HUE_RED));
+                        strOptString3 = (String) Float.valueOf(jsonValue4.getFloat(0.0f));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(Integer.class))) {
                         strOptString3 = (String) Integer.valueOf(jsonValue4.getInt(0));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(UInt.class))) {
-                        strOptString3 = (String) UInt.m5311boximpl(UInt.m5312constructorimpl(jsonValue4.getInt(0)));
+                        strOptString3 = (String) UInt.m250boximpl(UInt.m251constructorimpl(jsonValue4.getInt(0)));
                     } else if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonList.class))) {
                         objOptList2 = jsonValue4.optList();
                         if (objOptList2 != null) {
@@ -2470,9 +2468,9 @@ public abstract class ContactChannel implements JsonSerializable {
                         strOptString3 = (String) objOptMap2;
                     } else {
                         if (Intrinsics.areEqual(orCreateKotlinClass2, Reflection.getOrCreateKotlinClass(JsonValue.class))) {
-                            throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + "channel_id" + CoreConstants.SINGLE_QUOTE_CHAR);
+                            throw new JsonException("Invalid type '" + String.class.getSimpleName() + str + DeferredApiClient.KEY_CHANNEL_ID + '\'');
                         }
-                        jsonValue5 = jsonValue4.toJsonValue();
+                        jsonValue5 = jsonValue4.getJsonValue();
                         if (jsonValue5 != null) {
                             throw new NullPointerException("null cannot be cast to non-null type kotlin.String");
                         }

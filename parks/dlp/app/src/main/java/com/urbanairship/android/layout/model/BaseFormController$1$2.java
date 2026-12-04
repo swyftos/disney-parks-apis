@@ -12,7 +12,7 @@ import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.flow.FlowCollector;
 import kotlinx.coroutines.flow.StateFlow;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class BaseFormController$1$2 extends SuspendLambda implements Function2 {
     int label;
     final /* synthetic */ BaseFormController this$0;
@@ -23,18 +23,16 @@ final class BaseFormController$1$2 extends SuspendLambda implements Function2 {
         this.this$0 = baseFormController;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Continuation create(Object obj, Continuation continuation) {
         return new BaseFormController$1$2(this.this$0, continuation);
     }
 
-    @Override // kotlin.jvm.functions.Function2
     public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-        return ((BaseFormController$1$2) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+        return create(coroutineScope, continuation).invokeSuspend(Unit.INSTANCE);
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
-    public final Object invokeSuspend(Object obj) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.KotlinNothingValueException */
+    public final Object invokeSuspend(Object obj) throws KotlinNothingValueException {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
         if (i == 0) {
@@ -42,7 +40,6 @@ final class BaseFormController$1$2 extends SuspendLambda implements Function2 {
             StateFlow changes = this.this$0.pagerState.getChanges();
             final BaseFormController baseFormController = this.this$0;
             FlowCollector flowCollector = new FlowCollector() { // from class: com.urbanairship.android.layout.model.BaseFormController$1$2.1
-                @Override // kotlinx.coroutines.flow.FlowCollector
                 public final Object emit(State.Pager pager, Continuation continuation) {
                     baseFormController.handlePagerScroll(pager);
                     return Unit.INSTANCE;

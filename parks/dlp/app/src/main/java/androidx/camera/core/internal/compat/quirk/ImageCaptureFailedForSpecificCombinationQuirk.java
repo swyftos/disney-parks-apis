@@ -8,13 +8,14 @@ import androidx.camera.core.UseCase;
 import androidx.camera.core.impl.Quirk;
 import androidx.camera.core.impl.UseCaseConfig;
 import androidx.camera.core.impl.UseCaseConfigFactory;
+import androidx.media3.extractor.metadata.icy.IcyHeaders;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class ImageCaptureFailedForSpecificCombinationQuirk implements Quirk {
     private static final Set PIXEL_MODELS = new HashSet(Arrays.asList("pixel 4a", "pixel 4a (5g)", "pixel 5", "pixel 5a"));
 
@@ -41,11 +42,11 @@ public final class ImageCaptureFailedForSpecificCombinationQuirk implements Quir
     }
 
     private boolean shouldForceEnableStreamSharingForOnePlus12(String str, Collection collection) {
-        return str.equals("1") && isVideoCapturePreviewImageCaptureCombination(collection);
+        return str.equals(IcyHeaders.REQUEST_HEADER_ENABLE_METADATA_VALUE) && isVideoCapturePreviewImageCaptureCombination(collection);
     }
 
     private boolean shouldForceEnableStreamSharingForPixelDevice(String str, Collection collection) {
-        return str.equals("1") && isVideoCapturePreviewImageCaptureCombination(collection);
+        return str.equals(IcyHeaders.REQUEST_HEADER_ENABLE_METADATA_VALUE) && isVideoCapturePreviewImageCaptureCombination(collection);
     }
 
     private boolean isVideoCapturePreviewImageCaptureCombination(Collection collection) {

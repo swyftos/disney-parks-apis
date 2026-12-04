@@ -5,9 +5,8 @@ import android.view.View;
 import android.view.ViewGroup;
 import androidx.annotation.RestrictTo;
 import androidx.recyclerview.widget.RecyclerView;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class UncontainedCarouselStrategy extends CarouselStrategy {
     @Override // com.google.android.material.carousel.CarouselStrategy
     boolean isContained() {
@@ -22,7 +21,7 @@ public final class UncontainedCarouselStrategy extends CarouselStrategy {
     KeylineState onFirstChildMeasuredWithMargins(Carousel carousel, View view) {
         float f;
         float containerWidth = carousel.isHorizontal() ? carousel.getContainerWidth() : carousel.getContainerHeight();
-        RecyclerView.LayoutParams layoutParams = (RecyclerView.LayoutParams) view.getLayoutParams();
+        RecyclerView.LayoutParams layoutParams = view.getLayoutParams();
         float f2 = ((ViewGroup.MarginLayoutParams) layoutParams).topMargin + ((ViewGroup.MarginLayoutParams) layoutParams).bottomMargin;
         float measuredHeight = view.getMeasuredHeight();
         if (carousel.isHorizontal()) {
@@ -41,7 +40,7 @@ public final class UncontainedCarouselStrategy extends CarouselStrategy {
             float f6 = f5 / 2.0f;
             return createCenterAlignedKeylineState(containerWidth, f, f4, iMax, Math.max(Math.min(3.0f * f6, f4), getSmallItemSizeMin() + f), extraSmallSize2, f6);
         }
-        return createLeftAlignedKeylineState(view.getContext(), f, containerWidth, f4, iMax, calculateMediumChildSize(extraSmallSize, f4, f5), f5 > BitmapDescriptorFactory.HUE_RED ? 1 : 0, extraSmallSize2);
+        return createLeftAlignedKeylineState(view.getContext(), f, containerWidth, f4, iMax, calculateMediumChildSize(extraSmallSize, f4, f5), f5 > 0.0f ? 1 : 0, extraSmallSize2);
     }
 
     private float calculateMediumChildSize(float f, float f2, float f3) {
@@ -58,11 +57,11 @@ public final class UncontainedCarouselStrategy extends CarouselStrategy {
         float childMaskPercentage = CarouselStrategy.getChildMaskPercentage(fMin, f3, f2);
         float childMaskPercentage2 = CarouselStrategy.getChildMaskPercentage(f4, f3, f2);
         float f7 = f4 / 2.0f;
-        float f8 = (f6 + BitmapDescriptorFactory.HUE_RED) - f7;
+        float f8 = (f6 + 0.0f) - f7;
         float f9 = f8 + f7;
         float f10 = fMin / 2.0f;
         float f11 = (i * f3) + f9;
-        KeylineState.Builder builderAddKeylineRange = new KeylineState.Builder(f3, f).addAnchorKeyline((f8 - f7) - f10, childMaskPercentage, fMin).addKeyline(f8, childMaskPercentage2, f4, false).addKeylineRange((f3 / 2.0f) + f9, BitmapDescriptorFactory.HUE_RED, f3, i, true);
+        KeylineState.Builder builderAddKeylineRange = new KeylineState.Builder(f3, f).addAnchorKeyline((f8 - f7) - f10, childMaskPercentage, fMin).addKeyline(f8, childMaskPercentage2, f4, false).addKeylineRange((f3 / 2.0f) + f9, 0.0f, f3, i, true);
         builderAddKeylineRange.addKeyline(f7 + f11, childMaskPercentage2, f4, false);
         builderAddKeylineRange.addAnchorKeyline(f11 + f4 + f10, childMaskPercentage, fMin);
         return builderAddKeylineRange.build();
@@ -74,15 +73,14 @@ public final class UncontainedCarouselStrategy extends CarouselStrategy {
         float childMaskPercentage = CarouselStrategy.getChildMaskPercentage(fMax, f3, f);
         float childMaskPercentage2 = CarouselStrategy.getChildMaskPercentage(fMin, f3, f);
         float childMaskPercentage3 = CarouselStrategy.getChildMaskPercentage(f4, f3, f);
-        float f6 = BitmapDescriptorFactory.HUE_RED - (fMax / 2.0f);
-        float f7 = (i * f3) + BitmapDescriptorFactory.HUE_RED;
-        KeylineState.Builder builderAddKeylineRange = new KeylineState.Builder(f3, f2).addAnchorKeyline(f6, childMaskPercentage, fMax).addKeylineRange(f3 / 2.0f, BitmapDescriptorFactory.HUE_RED, f3, i, true);
+        float f6 = (i * f3) + 0.0f;
+        KeylineState.Builder builderAddKeylineRange = new KeylineState.Builder(f3, f2).addAnchorKeyline(0.0f - (fMax / 2.0f), childMaskPercentage, fMax).addKeylineRange(f3 / 2.0f, 0.0f, f3, i, true);
         if (i2 > 0) {
-            float f8 = (f4 / 2.0f) + f7;
-            f7 += f4;
-            builderAddKeylineRange.addKeyline(f8, childMaskPercentage3, f4, false);
+            float f7 = (f4 / 2.0f) + f6;
+            f6 += f4;
+            builderAddKeylineRange.addKeyline(f7, childMaskPercentage3, f4, false);
         }
-        builderAddKeylineRange.addAnchorKeyline(f7 + (CarouselStrategyHelper.getExtraSmallSize(context) / 2.0f), childMaskPercentage2, fMin);
+        builderAddKeylineRange.addAnchorKeyline(f6 + (CarouselStrategyHelper.getExtraSmallSize(context) / 2.0f), childMaskPercentage2, fMin);
         return builderAddKeylineRange.build();
     }
 }

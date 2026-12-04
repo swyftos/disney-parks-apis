@@ -1,12 +1,12 @@
 package io.cucumber.junit;
 
 import android.content.Context;
-import cucumber.runtime.p101io.Resource;
+import cucumber.runtime.io.Resource;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class AndroidResource implements Resource {
     private final Context context;
     private final URI path;
@@ -18,12 +18,12 @@ public final class AndroidResource implements Resource {
         this.pathInAssets = uri.getSchemeSpecificPart();
     }
 
-    @Override // cucumber.runtime.p101io.Resource
+    @Override // cucumber.runtime.io.Resource
     public URI getPath() {
         return this.path;
     }
 
-    @Override // cucumber.runtime.p101io.Resource
+    @Override // cucumber.runtime.io.Resource
     public InputStream getInputStream() throws IOException {
         return this.context.getAssets().open(this.pathInAssets, 0);
     }

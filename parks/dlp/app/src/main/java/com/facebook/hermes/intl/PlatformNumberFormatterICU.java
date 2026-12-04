@@ -11,14 +11,11 @@ import android.icu.util.MeasureUnit;
 import android.icu.util.ULocale;
 import android.os.Build;
 import androidx.annotation.RequiresApi;
-import androidx.camera.video.AudioStats;
-import androidx.constraintlayout.core.motion.utils.TypedValues;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
 import java.text.AttributedCharacterIterator;
 import java.text.Format;
 import java.util.ArrayList;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class PlatformNumberFormatterICU implements IPlatformNumberFormatter {
     private Format mFinalFormat;
     private LocaleObjectICU mLocaleObject;
@@ -125,14 +122,14 @@ public class PlatformNumberFormatterICU implements IPlatformNumberFormatter {
             DecimalFormat decimalFormat = (DecimalFormat) numberFormat;
             DecimalFormatSymbols decimalFormatSymbols = decimalFormat.getDecimalFormatSymbols();
             if (Build.VERSION.SDK_INT >= 31) {
-                int i = C30691.f3382xa920794a[signDisplay.ordinal()];
+                int i = AnonymousClass1.$SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$SignDisplay[signDisplay.ordinal()];
                 if (i == 1) {
                     decimalFormat.setSignAlwaysShown(false);
                 } else if (i == 2 || i == 3) {
                     decimalFormat.setSignAlwaysShown(true);
                 }
             } else {
-                int i2 = C30691.f3382xa920794a[signDisplay.ordinal()];
+                int i2 = AnonymousClass1.$SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$SignDisplay[signDisplay.ordinal()];
                 if (i2 == 1) {
                     decimalFormat.setPositivePrefix("");
                     decimalFormat.setPositiveSuffix("");
@@ -151,25 +148,23 @@ public class PlatformNumberFormatterICU implements IPlatformNumberFormatter {
         return this;
     }
 
-    /* JADX INFO: renamed from: com.facebook.hermes.intl.PlatformNumberFormatterICU$1 */
-    static /* synthetic */ class C30691 {
-
-        /* JADX INFO: renamed from: $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$SignDisplay */
-        static final /* synthetic */ int[] f3382xa920794a;
+    /* JADX INFO: renamed from: com.facebook.hermes.intl.PlatformNumberFormatterICU$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
+        static final /* synthetic */ int[] $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$SignDisplay;
 
         static {
             int[] iArr = new int[IPlatformNumberFormatter.SignDisplay.values().length];
-            f3382xa920794a = iArr;
+            $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$SignDisplay = iArr;
             try {
                 iArr[IPlatformNumberFormatter.SignDisplay.NEVER.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f3382xa920794a[IPlatformNumberFormatter.SignDisplay.ALWAYS.ordinal()] = 2;
+                $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$SignDisplay[IPlatformNumberFormatter.SignDisplay.ALWAYS.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                f3382xa920794a[IPlatformNumberFormatter.SignDisplay.EXCEPTZERO.ordinal()] = 3;
+                $SwitchMap$com$facebook$hermes$intl$IPlatformNumberFormatter$SignDisplay[IPlatformNumberFormatter.SignDisplay.EXCEPTZERO.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
         }
@@ -206,11 +201,11 @@ public class PlatformNumberFormatterICU implements IPlatformNumberFormatter {
                     return format.format(new Measure(Double.valueOf(d), this.mMeasureUnit));
                 }
                 return format.format(Double.valueOf(d));
-            } catch (RuntimeException unused) {
-                return android.icu.text.NumberFormat.getInstance(ULocale.forLanguageTag("en")).format(d);
+            } catch (NumberFormatException unused) {
+                return android.icu.text.NumberFormat.getInstance(ULocale.getDefault()).format(d);
             }
-        } catch (NumberFormatException unused2) {
-            return android.icu.text.NumberFormat.getInstance(ULocale.getDefault()).format(d);
+        } catch (RuntimeException unused2) {
+            return android.icu.text.NumberFormat.getInstance(ULocale.forLanguageTag("en")).format(d);
         }
     }
 
@@ -218,7 +213,7 @@ public class PlatformNumberFormatterICU implements IPlatformNumberFormatter {
     @RequiresApi(api = 24)
     public String fieldToString(AttributedCharacterIterator.Attribute attribute, double d) {
         if (attribute == android.icu.text.NumberFormat.Field.SIGN) {
-            if (Double.compare(d, AudioStats.AUDIO_AMPLITUDE_NONE) >= 0) {
+            if (Double.compare(d, 0.0d) >= 0) {
                 return "plusSign";
             }
             return "minusSign";
@@ -230,7 +225,7 @@ public class PlatformNumberFormatterICU implements IPlatformNumberFormatter {
             if (Double.isInfinite(d)) {
                 return "infinity";
             }
-            return TypedValues.Custom.S_INT;
+            return "integer";
         }
         if (attribute == android.icu.text.NumberFormat.Field.FRACTION) {
             return "fraction";
@@ -257,7 +252,7 @@ public class PlatformNumberFormatterICU implements IPlatformNumberFormatter {
             return "permilleSign";
         }
         if (attribute == android.icu.text.NumberFormat.Field.CURRENCY) {
-            return TCEventPropertiesNames.TCE_CURRENCY;
+            return "currency";
         }
         if (attribute.toString().equals("android.icu.text.NumberFormat$Field(compact)")) {
             return "compact";
@@ -275,12 +270,12 @@ public class PlatformNumberFormatterICU implements IPlatformNumberFormatter {
                     return format.formatToCharacterIterator(new Measure(Double.valueOf(d), this.mMeasureUnit));
                 }
                 return format.formatToCharacterIterator(Double.valueOf(d));
-            } catch (NumberFormatException unused) {
-                return android.icu.text.NumberFormat.getInstance(ULocale.getDefault()).formatToCharacterIterator(Double.valueOf(d));
-            } catch (Exception unused2) {
+            } catch (RuntimeException unused) {
                 return android.icu.text.NumberFormat.getInstance(ULocale.forLanguageTag("en")).formatToCharacterIterator(Double.valueOf(d));
             }
-        } catch (RuntimeException unused3) {
+        } catch (NumberFormatException unused2) {
+            return android.icu.text.NumberFormat.getInstance(ULocale.getDefault()).formatToCharacterIterator(Double.valueOf(d));
+        } catch (Exception unused3) {
             return android.icu.text.NumberFormat.getInstance(ULocale.forLanguageTag("en")).formatToCharacterIterator(Double.valueOf(d));
         }
     }

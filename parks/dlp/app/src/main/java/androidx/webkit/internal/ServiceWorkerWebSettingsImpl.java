@@ -9,7 +9,7 @@ import java.util.Set;
 import org.chromium.support_lib_boundary.ServiceWorkerWebSettingsBoundaryInterface;
 import org.chromium.support_lib_boundary.util.BoundaryInterfaceReflectionUtil;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ServiceWorkerWebSettingsImpl extends ServiceWorkerWebSettingsCompat {
     private ServiceWorkerWebSettingsBoundaryInterface mBoundaryInterface;
     private ServiceWorkerWebSettings mFrameworksImpl;
@@ -38,11 +38,11 @@ public class ServiceWorkerWebSettingsImpl extends ServiceWorkerWebSettingsCompat
 
     @Override // androidx.webkit.ServiceWorkerWebSettingsCompat
     public void setCacheMode(int i) {
-        ApiFeature.C1590N c1590n = WebViewFeatureInternal.SERVICE_WORKER_CACHE_MODE;
-        if (c1590n.isSupportedByFramework()) {
+        ApiFeature.N n = WebViewFeatureInternal.SERVICE_WORKER_CACHE_MODE;
+        if (n.isSupportedByFramework()) {
             ApiHelperForN.setCacheMode(getFrameworksImpl(), i);
         } else {
-            if (c1590n.isSupportedByWebView()) {
+            if (n.isSupportedByWebView()) {
                 getBoundaryInterface().setCacheMode(i);
                 return;
             }
@@ -52,11 +52,11 @@ public class ServiceWorkerWebSettingsImpl extends ServiceWorkerWebSettingsCompat
 
     @Override // androidx.webkit.ServiceWorkerWebSettingsCompat
     public int getCacheMode() {
-        ApiFeature.C1590N c1590n = WebViewFeatureInternal.SERVICE_WORKER_CACHE_MODE;
-        if (c1590n.isSupportedByFramework()) {
+        ApiFeature.N n = WebViewFeatureInternal.SERVICE_WORKER_CACHE_MODE;
+        if (n.isSupportedByFramework()) {
             return ApiHelperForN.getCacheMode(getFrameworksImpl());
         }
-        if (c1590n.isSupportedByWebView()) {
+        if (n.isSupportedByWebView()) {
             return getBoundaryInterface().getCacheMode();
         }
         throw WebViewFeatureInternal.getUnsupportedOperationException();
@@ -64,11 +64,11 @@ public class ServiceWorkerWebSettingsImpl extends ServiceWorkerWebSettingsCompat
 
     @Override // androidx.webkit.ServiceWorkerWebSettingsCompat
     public void setAllowContentAccess(boolean z) {
-        ApiFeature.C1590N c1590n = WebViewFeatureInternal.SERVICE_WORKER_CONTENT_ACCESS;
-        if (c1590n.isSupportedByFramework()) {
+        ApiFeature.N n = WebViewFeatureInternal.SERVICE_WORKER_CONTENT_ACCESS;
+        if (n.isSupportedByFramework()) {
             ApiHelperForN.setAllowContentAccess(getFrameworksImpl(), z);
         } else {
-            if (c1590n.isSupportedByWebView()) {
+            if (n.isSupportedByWebView()) {
                 getBoundaryInterface().setAllowContentAccess(z);
                 return;
             }
@@ -78,11 +78,11 @@ public class ServiceWorkerWebSettingsImpl extends ServiceWorkerWebSettingsCompat
 
     @Override // androidx.webkit.ServiceWorkerWebSettingsCompat
     public boolean getAllowContentAccess() {
-        ApiFeature.C1590N c1590n = WebViewFeatureInternal.SERVICE_WORKER_CONTENT_ACCESS;
-        if (c1590n.isSupportedByFramework()) {
+        ApiFeature.N n = WebViewFeatureInternal.SERVICE_WORKER_CONTENT_ACCESS;
+        if (n.isSupportedByFramework()) {
             return ApiHelperForN.getAllowContentAccess(getFrameworksImpl());
         }
-        if (c1590n.isSupportedByWebView()) {
+        if (n.isSupportedByWebView()) {
             return getBoundaryInterface().getAllowContentAccess();
         }
         throw WebViewFeatureInternal.getUnsupportedOperationException();
@@ -90,11 +90,11 @@ public class ServiceWorkerWebSettingsImpl extends ServiceWorkerWebSettingsCompat
 
     @Override // androidx.webkit.ServiceWorkerWebSettingsCompat
     public void setAllowFileAccess(boolean z) {
-        ApiFeature.C1590N c1590n = WebViewFeatureInternal.SERVICE_WORKER_FILE_ACCESS;
-        if (c1590n.isSupportedByFramework()) {
+        ApiFeature.N n = WebViewFeatureInternal.SERVICE_WORKER_FILE_ACCESS;
+        if (n.isSupportedByFramework()) {
             ApiHelperForN.setAllowFileAccess(getFrameworksImpl(), z);
         } else {
-            if (c1590n.isSupportedByWebView()) {
+            if (n.isSupportedByWebView()) {
                 getBoundaryInterface().setAllowFileAccess(z);
                 return;
             }
@@ -104,11 +104,11 @@ public class ServiceWorkerWebSettingsImpl extends ServiceWorkerWebSettingsCompat
 
     @Override // androidx.webkit.ServiceWorkerWebSettingsCompat
     public boolean getAllowFileAccess() {
-        ApiFeature.C1590N c1590n = WebViewFeatureInternal.SERVICE_WORKER_FILE_ACCESS;
-        if (c1590n.isSupportedByFramework()) {
+        ApiFeature.N n = WebViewFeatureInternal.SERVICE_WORKER_FILE_ACCESS;
+        if (n.isSupportedByFramework()) {
             return ApiHelperForN.getAllowFileAccess(getFrameworksImpl());
         }
-        if (c1590n.isSupportedByWebView()) {
+        if (n.isSupportedByWebView()) {
             return getBoundaryInterface().getAllowFileAccess();
         }
         throw WebViewFeatureInternal.getUnsupportedOperationException();
@@ -116,11 +116,11 @@ public class ServiceWorkerWebSettingsImpl extends ServiceWorkerWebSettingsCompat
 
     @Override // androidx.webkit.ServiceWorkerWebSettingsCompat
     public void setBlockNetworkLoads(boolean z) {
-        ApiFeature.C1590N c1590n = WebViewFeatureInternal.SERVICE_WORKER_BLOCK_NETWORK_LOADS;
-        if (c1590n.isSupportedByFramework()) {
+        ApiFeature.N n = WebViewFeatureInternal.SERVICE_WORKER_BLOCK_NETWORK_LOADS;
+        if (n.isSupportedByFramework()) {
             ApiHelperForN.setBlockNetworkLoads(getFrameworksImpl(), z);
         } else {
-            if (c1590n.isSupportedByWebView()) {
+            if (n.isSupportedByWebView()) {
                 getBoundaryInterface().setBlockNetworkLoads(z);
                 return;
             }
@@ -130,11 +130,11 @@ public class ServiceWorkerWebSettingsImpl extends ServiceWorkerWebSettingsCompat
 
     @Override // androidx.webkit.ServiceWorkerWebSettingsCompat
     public boolean getBlockNetworkLoads() {
-        ApiFeature.C1590N c1590n = WebViewFeatureInternal.SERVICE_WORKER_BLOCK_NETWORK_LOADS;
-        if (c1590n.isSupportedByFramework()) {
+        ApiFeature.N n = WebViewFeatureInternal.SERVICE_WORKER_BLOCK_NETWORK_LOADS;
+        if (n.isSupportedByFramework()) {
             return ApiHelperForN.getBlockNetworkLoads(getFrameworksImpl());
         }
-        if (c1590n.isSupportedByWebView()) {
+        if (n.isSupportedByWebView()) {
             return getBoundaryInterface().getBlockNetworkLoads();
         }
         throw WebViewFeatureInternal.getUnsupportedOperationException();

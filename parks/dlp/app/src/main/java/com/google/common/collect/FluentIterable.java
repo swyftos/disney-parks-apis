@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.SortedSet;
 import javax.annotation.CheckForNull;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible(emulated = true)
 public abstract class FluentIterable<E> implements Iterable<E> {
     private final Optional iterableDelegate;
@@ -28,11 +28,11 @@ public abstract class FluentIterable<E> implements Iterable<E> {
     }
 
     FluentIterable(Iterable iterable) {
-        this.iterableDelegate = Optional.m1490of(iterable);
+        this.iterableDelegate = Optional.of(iterable);
     }
 
     private Iterable getDelegate() {
-        return (Iterable) this.iterableDelegate.mo1484or(this);
+        return (Iterable) this.iterableDelegate.or(this);
     }
 
     public static <E> FluentIterable<E> from(final Iterable<E> iterable) {
@@ -101,13 +101,11 @@ public abstract class FluentIterable<E> implements Iterable<E> {
         };
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <E> FluentIterable<E> m1501of() {
+    public static <E> FluentIterable<E> of() {
         return from(Collections.emptyList());
     }
 
-    /* JADX INFO: renamed from: of */
-    public static <E> FluentIterable<E> m1502of(E e, E... eArr) {
+    public static <E> FluentIterable<E> of(E e, E... eArr) {
         return from(Lists.asList(e, eArr));
     }
 
@@ -167,7 +165,7 @@ public abstract class FluentIterable<E> implements Iterable<E> {
 
     public final Optional<E> first() {
         Iterator it = getDelegate().iterator();
-        return it.hasNext() ? Optional.m1490of(it.next()) : Optional.absent();
+        return it.hasNext() ? Optional.of(it.next()) : Optional.absent();
     }
 
     public final Optional<E> last() {
@@ -178,19 +176,19 @@ public abstract class FluentIterable<E> implements Iterable<E> {
             if (list.isEmpty()) {
                 return Optional.absent();
             }
-            return Optional.m1490of(list.get(list.size() - 1));
+            return Optional.of(list.get(list.size() - 1));
         }
         Iterator it = delegate.iterator();
         if (!it.hasNext()) {
             return Optional.absent();
         }
         if (delegate instanceof SortedSet) {
-            return Optional.m1490of(((SortedSet) delegate).last());
+            return Optional.of(((SortedSet) delegate).last());
         }
         do {
             next = it.next();
         } while (it.hasNext());
-        return Optional.m1490of(next);
+        return Optional.of(next);
     }
 
     public final FluentIterable<E> skip(int i) {

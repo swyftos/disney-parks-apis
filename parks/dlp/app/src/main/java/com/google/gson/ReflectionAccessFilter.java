@@ -2,7 +2,7 @@ package com.google.gson;
 
 import com.google.gson.internal.ReflectionAccessFilterHelper;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public interface ReflectionAccessFilter {
     public static final ReflectionAccessFilter BLOCK_INACCESSIBLE_JAVA = new ReflectionAccessFilter() { // from class: com.google.gson.ReflectionAccessFilter.1
         @Override // com.google.gson.ReflectionAccessFilter

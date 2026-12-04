@@ -8,10 +8,9 @@ import androidx.camera.core.ImageCapture;
 import androidx.camera.core.ImageReaderProxyProvider;
 import androidx.camera.core.internal.IoConfig;
 import androidx.camera.core.resolutionselector.ResolutionSelector;
-import com.disney.p026id.android.lightbox.WebToNativeBridgeBase;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class ImageCaptureConfig implements UseCaseConfig<ImageCapture>, ImageOutputConfig, IoConfig {
     public static final Config.Option<Integer> OPTION_BUFFER_FORMAT;
     public static final Config.Option<CaptureBundle> OPTION_CAPTURE_BUNDLE;
@@ -123,12 +122,12 @@ public final class ImageCaptureConfig implements UseCaseConfig<ImageCapture>, Im
         return ((Integer) retrieveOption(OPTION_FLASH_TYPE)).intValue();
     }
 
-    @IntRange(from = 1, m4to = WebToNativeBridgeBase.CLOSE_WAIT_DURATION_MILLISECONDS)
-    public int getJpegQuality(@IntRange(from = 1, m4to = WebToNativeBridgeBase.CLOSE_WAIT_DURATION_MILLISECONDS) int i) {
+    @IntRange(from = 1, to = 100)
+    public int getJpegQuality(@IntRange(from = 1, to = 100) int i) {
         return ((Integer) retrieveOption(OPTION_JPEG_COMPRESSION_QUALITY, Integer.valueOf(i))).intValue();
     }
 
-    @IntRange(from = 1, m4to = WebToNativeBridgeBase.CLOSE_WAIT_DURATION_MILLISECONDS)
+    @IntRange(from = 1, to = 100)
     public int getJpegQuality() {
         return ((Integer) retrieveOption(OPTION_JPEG_COMPRESSION_QUALITY)).intValue();
     }

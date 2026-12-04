@@ -22,8 +22,6 @@ import androidx.camera.core.processing.util.GraphicDeviceInfo;
 import androidx.camera.core.processing.util.OutputSurface;
 import androidx.core.util.Pair;
 import androidx.core.util.Preconditions;
-import androidx.work.Data;
-import com.amazonaws.services.p017s3.model.InstructionFileId;
 import java.nio.ByteBuffer;
 import java.util.Collections;
 import java.util.HashMap;
@@ -32,7 +30,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @WorkerThread
 public class OpenGlRenderer {
 
@@ -85,7 +83,7 @@ public class OpenGlRenderer {
                 String str = (String) Preconditions.checkNotNull((String) extensionsBeforeInitialized.first);
                 String str2 = (String) Preconditions.checkNotNull((String) extensionsBeforeInitialized.second);
                 if (!str.contains("GL_EXT_YUV_target")) {
-                    Logger.m34w("OpenGlRenderer", "Device does not support GL_EXT_YUV_target. Fallback to SDR.");
+                    Logger.w("OpenGlRenderer", "Device does not support GL_EXT_YUV_target. Fallback to SDR.");
                     dynamicRange = DynamicRange.SDR;
                 }
                 this.mSurfaceAttrib = GLUtils.chooseSurfaceAttrib(str2, dynamicRange);
@@ -181,7 +179,7 @@ public class OpenGlRenderer {
         if (EGL14.eglSwapBuffers(this.mEglDisplay, outSurfaceOrThrow.getEglSurface())) {
             return;
         }
-        Logger.m34w("OpenGlRenderer", "Failed to swap buffers with EGL error: 0x" + Integer.toHexString(EGL14.eglGetError()));
+        Logger.w("OpenGlRenderer", "Failed to swap buffers with EGL error: 0x" + Integer.toHexString(EGL14.eglGetError()));
         removeOutputSurfaceInternal(surface, false);
     }
 
@@ -205,7 +203,7 @@ public class OpenGlRenderer {
         GLUtils.checkGlErrorOrThrow("glBindTexture");
         GLES20.glTexImage2D(3553, 0, 6407, size.getWidth(), size.getHeight(), 0, 6407, 5121, null);
         GLUtils.checkGlErrorOrThrow("glTexImage2D");
-        GLES20.glTexParameteri(3553, Data.MAX_DATA_BYTES, 9729);
+        GLES20.glTexParameteri(3553, 10240, 9729);
         GLES20.glTexParameteri(3553, 10241, 9729);
         int iGenerateFbo = GLUtils.generateFbo();
         GLES20.glBindFramebuffer(36160, iGenerateFbo);
@@ -249,7 +247,7 @@ public class OpenGlRenderer {
             }
             return new Pair(strGlGetString, strEglQueryString);
         } catch (IllegalStateException e) {
-            Logger.m35w("OpenGlRenderer", "Failed to get GL or EGL extensions: " + e.getMessage(), e);
+            Logger.w("OpenGlRenderer", "Failed to get GL or EGL extensions: " + e.getMessage(), e);
             return new Pair("", "");
         } finally {
             releaseInternal();
@@ -268,7 +266,7 @@ public class OpenGlRenderer {
             throw new IllegalStateException("Unable to initialize EGL14");
         }
         if (builder != null) {
-            builder.setEglVersion(iArr[0] + InstructionFileId.DOT + iArr[1]);
+            builder.setEglVersion(iArr[0] + "." + iArr[1]);
         }
         int i = dynamicRange.is10BitHdr() ? 10 : 8;
         EGLConfig[] eGLConfigArr = new EGLConfig[1];
@@ -365,9 +363,9 @@ public class OpenGlRenderer {
             Objects.requireNonNull(eGLConfig);
             EGLSurface eGLSurfaceCreateWindowSurface = GLUtils.createWindowSurface(eGLDisplay, eGLConfig, surface, this.mSurfaceAttrib);
             Size surfaceSize = GLUtils.getSurfaceSize(this.mEglDisplay, eGLSurfaceCreateWindowSurface);
-            return OutputSurface.m66of(eGLSurfaceCreateWindowSurface, surfaceSize.getWidth(), surfaceSize.getHeight());
+            return OutputSurface.of(eGLSurfaceCreateWindowSurface, surfaceSize.getWidth(), surfaceSize.getHeight());
         } catch (IllegalArgumentException | IllegalStateException e) {
-            Logger.m35w("OpenGlRenderer", "Failed to create EGL surface: " + e.getMessage(), e);
+            Logger.w("OpenGlRenderer", "Failed to create EGL surface: " + e.getMessage(), e);
             return null;
         }
     }
@@ -389,7 +387,7 @@ public class OpenGlRenderer {
         try {
             EGL14.eglDestroySurface(this.mEglDisplay, outputSurfacePut.getEglSurface());
         } catch (RuntimeException e) {
-            Logger.m35w("OpenGlRenderer", "Failed to destroy EGL surface: " + e.getMessage(), e);
+            Logger.w("OpenGlRenderer", "Failed to destroy EGL surface: " + e.getMessage(), e);
         }
     }
 }

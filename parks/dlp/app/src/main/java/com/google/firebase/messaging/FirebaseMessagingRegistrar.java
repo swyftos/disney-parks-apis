@@ -24,19 +24,17 @@ import com.google.firebase.platforminfo.UserAgentPublisher;
 import java.util.Arrays;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @Keep
 @KeepForSdk
 public class FirebaseMessagingRegistrar implements ComponentRegistrar {
 
     @VisibleForTesting
     public static class DevNullTransportFactory implements TransportFactory {
-        @Override // com.google.android.datatransport.TransportFactory
         public <T> Transport<T> getTransport(String str, Class<T> cls, Transformer<T, byte[]> transformer) {
             return new DevNullTransport();
         }
 
-        @Override // com.google.android.datatransport.TransportFactory
         public <T> Transport<T> getTransport(String str, Class<T> cls, Encoding encoding, Transformer<T, byte[]> transformer) {
             return new DevNullTransport();
         }
@@ -46,13 +44,11 @@ public class FirebaseMessagingRegistrar implements ComponentRegistrar {
         private DevNullTransport() {
         }
 
-        @Override // com.google.android.datatransport.Transport
         public void send(Event event) {
         }
 
-        @Override // com.google.android.datatransport.Transport
         public void schedule(Event event, TransportScheduleCallback transportScheduleCallback) {
-            transportScheduleCallback.onSchedule(null);
+            transportScheduleCallback.onSchedule((Exception) null);
         }
     }
 
@@ -64,7 +60,7 @@ public class FirebaseMessagingRegistrar implements ComponentRegistrar {
 
     @VisibleForTesting
     static TransportFactory determineFactory(TransportFactory transportFactory) {
-        return (transportFactory == null || !CCTDestination.LEGACY_INSTANCE.getSupportedEncodings().contains(Encoding.m1428of("json"))) ? new DevNullTransportFactory() : transportFactory;
+        return (transportFactory == null || !CCTDestination.LEGACY_INSTANCE.getSupportedEncodings().contains(Encoding.of("json"))) ? new DevNullTransportFactory() : transportFactory;
     }
 
     static final /* synthetic */ FirebaseMessaging lambda$getComponents$0$FirebaseMessagingRegistrar(ComponentContainer componentContainer) {

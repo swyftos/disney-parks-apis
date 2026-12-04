@@ -1,9 +1,7 @@
 package retrofit2;
 
-import com.google.common.base.Ascii;
-import java.io.EOFException;
-import java.io.IOException;
 import java.util.regex.Pattern;
+import kotlin.UByte;
 import okhttp3.FormBody;
 import okhttp3.Headers;
 import okhttp3.HttpUrl;
@@ -14,7 +12,7 @@ import okhttp3.RequestBody;
 import okio.Buffer;
 import okio.BufferedSink;
 
-/* JADX INFO: loaded from: classes7.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 final class RequestBuilder {
     private static final char[] HEX_DIGITS = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'};
     private static final Pattern PATH_TRAVERSAL = Pattern.compile("(.*/)?(\\.|%2e|%2E){1,2}(/.*)?");
@@ -82,7 +80,7 @@ final class RequestBuilder {
         this.relativeUrl = strReplace;
     }
 
-    private static String canonicalizeForPath(String str, boolean z) throws EOFException {
+    private static String canonicalizeForPath(String str, boolean z) {
         int length = str.length();
         int iCharCount = 0;
         while (iCharCount < length) {
@@ -99,7 +97,7 @@ final class RequestBuilder {
         return str;
     }
 
-    private static void canonicalizeForPath(Buffer buffer, String str, int i, int i2, boolean z) throws EOFException {
+    private static void canonicalizeForPath(Buffer buffer, String str, int i, int i2, boolean z) {
         Buffer buffer2 = null;
         while (i < i2) {
             int iCodePointAt = str.codePointAt(i);
@@ -111,10 +109,11 @@ final class RequestBuilder {
                     buffer2.writeUtf8CodePoint(iCodePointAt);
                     while (!buffer2.exhausted()) {
                         byte b = buffer2.readByte();
+                        int i3 = b & UByte.MAX_VALUE;
                         buffer.writeByte(37);
                         char[] cArr = HEX_DIGITS;
-                        buffer.writeByte((int) cArr[((b & 255) >> 4) & 15]);
-                        buffer.writeByte((int) cArr[b & Ascii.f3531SI]);
+                        buffer.writeByte(cArr[(i3 >> 4) & 15]);
+                        buffer.writeByte(cArr[b & 15]);
                     }
                 } else {
                     buffer.writeUtf8CodePoint(iCodePointAt);
@@ -176,7 +175,7 @@ final class RequestBuilder {
                 throw new IllegalArgumentException("Malformed URL. Base: " + this.baseUrl + ", Relative: " + this.relativeUrl);
             }
         }
-        RequestBody contentTypeOverridingRequestBody = this.body;
+        FormBody contentTypeOverridingRequestBody = this.body;
         if (contentTypeOverridingRequestBody == null) {
             FormBody.Builder builder2 = this.formBuilder;
             if (builder2 != null) {
@@ -195,7 +194,7 @@ final class RequestBuilder {
             if (contentTypeOverridingRequestBody != null) {
                 contentTypeOverridingRequestBody = new ContentTypeOverridingRequestBody(contentTypeOverridingRequestBody, mediaType);
             } else {
-                this.headersBuilder.add("Content-Type", mediaType.getMediaType());
+                this.headersBuilder.add("Content-Type", mediaType.toString());
             }
         }
         return this.requestBuilder.url(httpUrlResolve).headers(this.headersBuilder.build()).method(this.method, contentTypeOverridingRequestBody);
@@ -210,19 +209,15 @@ final class RequestBuilder {
             this.contentType = mediaType;
         }
 
-        @Override // okhttp3.RequestBody
-        /* JADX INFO: renamed from: contentType */
-        public MediaType getContentType() {
+        public MediaType contentType() {
             return this.contentType;
         }
 
-        @Override // okhttp3.RequestBody
         public long contentLength() {
             return this.delegate.contentLength();
         }
 
-        @Override // okhttp3.RequestBody
-        public void writeTo(BufferedSink bufferedSink) throws IOException {
+        public void writeTo(BufferedSink bufferedSink) {
             this.delegate.writeTo(bufferedSink);
         }
     }

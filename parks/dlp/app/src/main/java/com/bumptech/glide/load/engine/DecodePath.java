@@ -3,6 +3,7 @@ package com.bumptech.glide.load.engine;
 import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.core.util.Pools;
+import ch.qos.logback.core.CoreConstants;
 import com.bumptech.glide.load.Options;
 import com.bumptech.glide.load.ResourceDecoder;
 import com.bumptech.glide.load.data.DataRewinder;
@@ -12,7 +13,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class DecodePath<DataType, ResourceType, Transcode> {
     private final Class dataClass;
     private final List decoders;
@@ -71,6 +72,6 @@ public class DecodePath<DataType, ResourceType, Transcode> {
     }
 
     public String toString() {
-        return "DecodePath{ dataClass=" + this.dataClass + ", decoders=" + this.decoders + ", transcoder=" + this.transcoder + '}';
+        return "DecodePath{ dataClass=" + this.dataClass + ", decoders=" + this.decoders + ", transcoder=" + this.transcoder + CoreConstants.CURLY_RIGHT;
     }
 }

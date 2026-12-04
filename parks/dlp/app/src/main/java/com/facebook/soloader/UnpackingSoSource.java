@@ -16,7 +16,7 @@ import java.security.NoSuchAlgorithmException;
 import java.util.Arrays;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class UnpackingSoSource extends DirectorySoSource implements AsyncInitSoSource {
     protected static final String DEPS_FILE_NAME = "dso_deps";
     protected static final String LOCK_FILE_NAME = "dso_lock";
@@ -138,7 +138,7 @@ public abstract class UnpackingSoSource extends DirectorySoSource implements Asy
                 throw th;
             }
         } catch (SyncFailedException e) {
-            LogUtil.m1412w("fb-UnpackingSoSource", "state file sync failed", e);
+            LogUtil.w("fb-UnpackingSoSource", "state file sync failed", e);
         }
     }
 
@@ -153,7 +153,7 @@ public abstract class UnpackingSoSource extends DirectorySoSource implements Asy
             throw new IOException("unable to list directory " + this.soDirectory);
         }
         for (File file : fileArrListFiles) {
-            LogUtil.m1409v("fb-UnpackingSoSource", "Deleting " + file);
+            LogUtil.v("fb-UnpackingSoSource", "Deleting " + file);
             SysUtil.dumbDelete(file);
         }
     }
@@ -171,7 +171,7 @@ public abstract class UnpackingSoSource extends DirectorySoSource implements Asy
         }
 
         public void extractDso(InputDso inputDso, byte[] bArr, File file) throws IOException {
-            LogUtil.m1407i("fb-UnpackingSoSource", "extracting DSO " + inputDso.getDso().name);
+            LogUtil.i("fb-UnpackingSoSource", "extracting DSO " + inputDso.getDso().name);
             File file2 = new File(file, inputDso.getDso().name);
             try {
                 try {
@@ -190,7 +190,7 @@ public abstract class UnpackingSoSource extends DirectorySoSource implements Asy
                         if (!file2.exists() || file2.setWritable(false)) {
                             return;
                         }
-                        LogUtil.m1405e(SoLoader.TAG, "Error removing " + file2 + " write permission from directory " + file + " (writable: " + file.canWrite() + ")");
+                        LogUtil.e(SoLoader.TAG, "Error removing " + file2 + " write permission from directory " + file + " (writable: " + file.canWrite() + ")");
                     } catch (Throwable th) {
                         try {
                             randomAccessFile.close();
@@ -201,13 +201,13 @@ public abstract class UnpackingSoSource extends DirectorySoSource implements Asy
                         }
                     }
                 } catch (IOException e) {
-                    LogUtil.m1405e("fb-UnpackingSoSource", "error extracting dso  " + file2 + " due to: " + e);
+                    LogUtil.e("fb-UnpackingSoSource", "error extracting dso  " + file2 + " due to: " + e);
                     SysUtil.dumbDelete(file2);
                     throw e;
                 }
             } catch (Throwable th3) {
                 if (file2.exists() && !file2.setWritable(false)) {
-                    LogUtil.m1405e(SoLoader.TAG, "Error removing " + file2 + " write permission from directory " + file + " (writable: " + file.canWrite() + ")");
+                    LogUtil.e(SoLoader.TAG, "Error removing " + file2 + " write permission from directory " + file + " (writable: " + file.canWrite() + ")");
                 }
                 throw th3;
             }
@@ -254,11 +254,11 @@ public abstract class UnpackingSoSource extends DirectorySoSource implements Asy
                     throw th3;
                 }
             } catch (IOException e) {
-                LogUtil.m1412w("fb-UnpackingSoSource", "Failed to calculate hash for " + file.getName(), e);
+                LogUtil.w("fb-UnpackingSoSource", "Failed to calculate hash for " + file.getName(), e);
                 return "-1";
             }
         } catch (NoSuchAlgorithmException e2) {
-            LogUtil.m1412w("fb-UnpackingSoSource", "Failed to calculate hash for " + file.getName(), e2);
+            LogUtil.w("fb-UnpackingSoSource", "Failed to calculate hash for " + file.getName(), e2);
             return "-1";
         }
     }
@@ -275,7 +275,7 @@ public abstract class UnpackingSoSource extends DirectorySoSource implements Asy
                     int length = (int) randomAccessFile.length();
                     byte[] bArr2 = new byte[length];
                     if (randomAccessFile.read(bArr2) != length) {
-                        LogUtil.m1409v("fb-UnpackingSoSource", "short read of so store deps file: marking unclean");
+                        LogUtil.v("fb-UnpackingSoSource", "short read of so store deps file: marking unclean");
                         randomAccessFile.close();
                         return true;
                     }
@@ -294,7 +294,7 @@ public abstract class UnpackingSoSource extends DirectorySoSource implements Asy
                 throw th;
             }
         } catch (IOException e) {
-            LogUtil.m1412w("fb-UnpackingSoSource", "failed to compare whether deps changed", e);
+            LogUtil.w("fb-UnpackingSoSource", "failed to compare whether deps changed", e);
             return true;
         }
     }
@@ -313,12 +313,12 @@ public abstract class UnpackingSoSource extends DirectorySoSource implements Asy
                     try {
                         b = randomAccessFile.readByte();
                         if (b == 1) {
-                            LogUtil.m1409v("fb-UnpackingSoSource", "dso store " + this.soDirectory + " regeneration not needed: state file clean");
+                            LogUtil.v("fb-UnpackingSoSource", "dso store " + this.soDirectory + " regeneration not needed: state file clean");
                         } else {
                             b = 0;
                         }
                     } catch (IOException e) {
-                        LogUtil.m1409v("fb-UnpackingSoSource", "dso store " + this.soDirectory + " regeneration interrupted: " + e.getMessage());
+                        LogUtil.v("fb-UnpackingSoSource", "dso store " + this.soDirectory + " regeneration interrupted: " + e.getMessage());
                     }
                 } else {
                     b = 0;
@@ -337,7 +337,7 @@ public abstract class UnpackingSoSource extends DirectorySoSource implements Asy
             return false;
         }
         final boolean z = (i & 4) == 0;
-        LogUtil.m1409v("fb-UnpackingSoSource", "so store dirty: regenerating");
+        LogUtil.v("fb-UnpackingSoSource", "so store dirty: regenerating");
         writeState(file, (byte) 0, z);
         deleteSoFiles();
         Unpacker unpackerMakeUnpacker = makeUnpacker();
@@ -352,7 +352,7 @@ public abstract class UnpackingSoSource extends DirectorySoSource implements Asy
                 Runnable runnable = new Runnable() { // from class: com.facebook.soloader.UnpackingSoSource.2
                     @Override // java.lang.Runnable
                     public void run() {
-                        LogUtil.m1409v("fb-UnpackingSoSource", "starting syncer worker");
+                        LogUtil.v("fb-UnpackingSoSource", "starting syncer worker");
                         try {
                             try {
                                 if (z) {
@@ -360,7 +360,7 @@ public abstract class UnpackingSoSource extends DirectorySoSource implements Asy
                                 }
                                 UnpackingSoSource.writeState(file, (byte) 1, z);
                             } finally {
-                                LogUtil.m1409v("fb-UnpackingSoSource", "releasing dso store lock for " + UnpackingSoSource.this.soDirectory + " (from syncer thread)");
+                                LogUtil.v("fb-UnpackingSoSource", "releasing dso store lock for " + UnpackingSoSource.this.soDirectory + " (from syncer thread)");
                                 fileLocker.close();
                             }
                         } catch (IOException e2) {
@@ -402,7 +402,7 @@ public abstract class UnpackingSoSource extends DirectorySoSource implements Asy
                 orCreateLockOnDir.close();
             }
         } catch (Exception e) {
-            LogUtil.m1406e("fb-UnpackingSoSource", "Encountered exception during wait for unpacking trying to acquire file lock for " + getClass().getName() + " (" + this.soDirectory + "): ", e);
+            LogUtil.e("fb-UnpackingSoSource", "Encountered exception during wait for unpacking trying to acquire file lock for " + getClass().getName() + " (" + this.soDirectory + "): ", e);
         }
     }
 
@@ -443,19 +443,19 @@ public abstract class UnpackingSoSource extends DirectorySoSource implements Asy
             try {
                 FileLocker orCreateLockOnDir = SysUtil.getOrCreateLockOnDir(this.soDirectory, new File(this.soDirectory, LOCK_FILE_NAME));
                 try {
-                    LogUtil.m1409v("fb-UnpackingSoSource", "locked dso store " + this.soDirectory);
+                    LogUtil.v("fb-UnpackingSoSource", "locked dso store " + this.soDirectory);
                     if (!this.soDirectory.canWrite() && !this.soDirectory.setWritable(true)) {
                         throw new IOException("error adding " + this.soDirectory.getCanonicalPath() + " write permission");
                     }
                     if (!refreshLocked(orCreateLockOnDir, i)) {
-                        LogUtil.m1407i("fb-UnpackingSoSource", "dso store is up-to-date: " + this.soDirectory);
+                        LogUtil.i("fb-UnpackingSoSource", "dso store is up-to-date: " + this.soDirectory);
                         fileLocker = orCreateLockOnDir;
                     }
                     if (fileLocker != null) {
-                        LogUtil.m1409v("fb-UnpackingSoSource", "releasing dso store lock for " + this.soDirectory);
+                        LogUtil.v("fb-UnpackingSoSource", "releasing dso store lock for " + this.soDirectory);
                         fileLocker.close();
                     } else {
-                        LogUtil.m1409v("fb-UnpackingSoSource", "not releasing dso store lock for " + this.soDirectory + " (syncer thread started)");
+                        LogUtil.v("fb-UnpackingSoSource", "not releasing dso store lock for " + this.soDirectory + " (syncer thread started)");
                     }
                     if (!this.soDirectory.canWrite() || this.soDirectory.setWritable(false)) {
                         return;
@@ -465,21 +465,21 @@ public abstract class UnpackingSoSource extends DirectorySoSource implements Asy
                     th = th;
                     fileLocker = orCreateLockOnDir;
                     if (fileLocker != null) {
-                        LogUtil.m1409v("fb-UnpackingSoSource", "releasing dso store lock for " + this.soDirectory);
+                        LogUtil.v("fb-UnpackingSoSource", "releasing dso store lock for " + this.soDirectory);
                         fileLocker.close();
                     } else {
-                        LogUtil.m1409v("fb-UnpackingSoSource", "not releasing dso store lock for " + this.soDirectory + " (syncer thread started)");
+                        LogUtil.v("fb-UnpackingSoSource", "not releasing dso store lock for " + this.soDirectory + " (syncer thread started)");
                     }
                     throw th;
                 }
             } catch (Throwable th2) {
-                th = th2;
+                if (this.soDirectory.canWrite() && !this.soDirectory.setWritable(false)) {
+                    throw new IOException("error removing " + this.soDirectory.getCanonicalPath() + " write permission");
+                }
+                throw th2;
             }
         } catch (Throwable th3) {
-            if (this.soDirectory.canWrite() && !this.soDirectory.setWritable(false)) {
-                throw new IOException("error removing " + this.soDirectory.getCanonicalPath() + " write permission");
-            }
-            throw th3;
+            th = th3;
         }
     }
 

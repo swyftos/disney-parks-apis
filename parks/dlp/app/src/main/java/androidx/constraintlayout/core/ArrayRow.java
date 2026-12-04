@@ -1,14 +1,13 @@
 package androidx.constraintlayout.core;
 
 import androidx.camera.core.processing.util.GLUtils;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.ArrayList;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class ArrayRow implements LinearSystem.Row {
     public ArrayRowVariables variables;
     SolverVariable variable = null;
-    float constantValue = BitmapDescriptorFactory.HUE_RED;
+    float constantValue = 0.0f;
     boolean used = false;
     ArrayList variablesToUpdate = new ArrayList();
     boolean isSimpleDefinition = false;
@@ -54,7 +53,7 @@ public class ArrayRow implements LinearSystem.Row {
 
     boolean hasKeyVariable() {
         SolverVariable solverVariable = this.variable;
-        return solverVariable != null && (solverVariable.mType == SolverVariable.Type.UNRESTRICTED || this.constantValue >= BitmapDescriptorFactory.HUE_RED);
+        return solverVariable != null && (solverVariable.mType == SolverVariable.Type.UNRESTRICTED || this.constantValue >= 0.0f);
     }
 
     public String toString() {
@@ -64,7 +63,7 @@ public class ArrayRow implements LinearSystem.Row {
     String toReadableString() {
         boolean z;
         String str = (this.variable == null ? "0" : "" + this.variable) + " = ";
-        if (this.constantValue != BitmapDescriptorFactory.HUE_RED) {
+        if (this.constantValue != 0.0f) {
             str = str + this.constantValue;
             z = true;
         } else {
@@ -75,16 +74,16 @@ public class ArrayRow implements LinearSystem.Row {
             SolverVariable variable = this.variables.getVariable(i);
             if (variable != null) {
                 float variableValue = this.variables.getVariableValue(i);
-                if (variableValue != BitmapDescriptorFactory.HUE_RED) {
+                if (variableValue != 0.0f) {
                     String string = variable.toString();
                     if (z) {
-                        if (variableValue > BitmapDescriptorFactory.HUE_RED) {
+                        if (variableValue > 0.0f) {
                             str = str + " + ";
                         } else {
                             str = str + " - ";
                             variableValue *= -1.0f;
                         }
-                    } else if (variableValue < BitmapDescriptorFactory.HUE_RED) {
+                    } else if (variableValue < 0.0f) {
                         str = str + "- ";
                         variableValue *= -1.0f;
                     }
@@ -102,7 +101,7 @@ public class ArrayRow implements LinearSystem.Row {
     public void reset() {
         this.variable = null;
         this.variables.clear();
-        this.constantValue = BitmapDescriptorFactory.HUE_RED;
+        this.constantValue = 0.0f;
         this.isSimpleDefinition = false;
     }
 
@@ -203,16 +202,16 @@ public class ArrayRow implements LinearSystem.Row {
     }
 
     public ArrayRow createRowEqualMatchDimensions(float f, float f2, float f3, SolverVariable solverVariable, SolverVariable solverVariable2, SolverVariable solverVariable3, SolverVariable solverVariable4) {
-        this.constantValue = BitmapDescriptorFactory.HUE_RED;
-        if (f2 == BitmapDescriptorFactory.HUE_RED || f == f3) {
+        this.constantValue = 0.0f;
+        if (f2 == 0.0f || f == f3) {
             this.variables.put(solverVariable, 1.0f);
             this.variables.put(solverVariable2, -1.0f);
             this.variables.put(solverVariable4, 1.0f);
             this.variables.put(solverVariable3, -1.0f);
-        } else if (f == BitmapDescriptorFactory.HUE_RED) {
+        } else if (f == 0.0f) {
             this.variables.put(solverVariable, 1.0f);
             this.variables.put(solverVariable2, -1.0f);
-        } else if (f3 == BitmapDescriptorFactory.HUE_RED) {
+        } else if (f3 == 0.0f) {
             this.variables.put(solverVariable3, 1.0f);
             this.variables.put(solverVariable4, -1.0f);
         } else {
@@ -226,7 +225,7 @@ public class ArrayRow implements LinearSystem.Row {
     }
 
     public ArrayRow createRowEqualDimension(float f, float f2, float f3, SolverVariable solverVariable, int i, SolverVariable solverVariable2, int i2, SolverVariable solverVariable3, int i3, SolverVariable solverVariable4, int i4) {
-        if (f2 == BitmapDescriptorFactory.HUE_RED || f == f3) {
+        if (f2 == 0.0f || f == f3) {
             this.constantValue = ((-i) - i2) + i3 + i4;
             this.variables.put(solverVariable, 1.0f);
             this.variables.put(solverVariable2, -1.0f);
@@ -258,7 +257,7 @@ public class ArrayRow implements LinearSystem.Row {
             if (i > 0 || i2 > 0) {
                 this.constantValue = (-i) + i2;
             }
-        } else if (f <= BitmapDescriptorFactory.HUE_RED) {
+        } else if (f <= 0.0f) {
             this.variables.put(solverVariable, -1.0f);
             this.variables.put(solverVariable2, 1.0f);
             this.constantValue = i;
@@ -314,7 +313,7 @@ public class ArrayRow implements LinearSystem.Row {
 
     void ensurePositiveConstant() {
         float f = this.constantValue;
-        if (f < BitmapDescriptorFactory.HUE_RED) {
+        if (f < 0.0f) {
             this.constantValue = f * (-1.0f);
             this.variables.invert();
         }
@@ -357,7 +356,7 @@ public class ArrayRow implements LinearSystem.Row {
                     solverVariable = variable;
                     z = true;
                 }
-            } else if (solverVariable == null && variableValue < BitmapDescriptorFactory.HUE_RED) {
+            } else if (solverVariable == null && variableValue < 0.0f) {
                 if (solverVariable2 == null || f2 > variableValue) {
                     boolean zIsNew2 = isNew(variable, linearSystem);
                     z2 = zIsNew2;
@@ -395,7 +394,7 @@ public class ArrayRow implements LinearSystem.Row {
 
     @Override // androidx.constraintlayout.core.LinearSystem.Row
     public boolean isEmpty() {
-        return this.variable == null && this.constantValue == BitmapDescriptorFactory.HUE_RED && this.variables.getCurrentSize() == 0;
+        return this.variable == null && this.constantValue == 0.0f && this.variables.getCurrentSize() == 0;
     }
 
     public void updateFromRow(LinearSystem linearSystem, ArrayRow arrayRow, boolean z) {
@@ -448,9 +447,9 @@ public class ArrayRow implements LinearSystem.Row {
         float f = 0.0f;
         for (int i = 0; i < currentSize; i++) {
             float variableValue = this.variables.getVariableValue(i);
-            if (variableValue < BitmapDescriptorFactory.HUE_RED) {
+            if (variableValue < 0.0f) {
                 SolverVariable variable = this.variables.getVariable(i);
-                if ((zArr == null || !zArr[variable.f30id]) && variable != solverVariable && (((type = variable.mType) == SolverVariable.Type.SLACK || type == SolverVariable.Type.ERROR) && variableValue < f)) {
+                if ((zArr == null || !zArr[variable.id]) && variable != solverVariable && (((type = variable.mType) == SolverVariable.Type.SLACK || type == SolverVariable.Type.ERROR) && variableValue < f)) {
                     f = variableValue;
                     solverVariable2 = variable;
                 }
@@ -472,7 +471,7 @@ public class ArrayRow implements LinearSystem.Row {
     public void clear() {
         this.variables.clear();
         this.variable = null;
-        this.constantValue = BitmapDescriptorFactory.HUE_RED;
+        this.constantValue = 0.0f;
     }
 
     @Override // androidx.constraintlayout.core.LinearSystem.Row

@@ -7,7 +7,7 @@ import kotlin.reflect.jvm.internal.impl.descriptors.annotations.AnnotationDescri
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public interface TypeAliasExpansionReportStrategy {
     void boundsViolationInSubstitution(@NotNull TypeSubstitutor typeSubstitutor, @NotNull KotlinType kotlinType, @NotNull KotlinType kotlinType2, @NotNull TypeParameterDescriptor typeParameterDescriptor);
 
@@ -23,27 +23,27 @@ public interface TypeAliasExpansionReportStrategy {
         public static final DO_NOTHING INSTANCE = new DO_NOTHING();
 
         @Override // kotlin.reflect.jvm.internal.impl.types.TypeAliasExpansionReportStrategy
-        public void boundsViolationInSubstitution(@NotNull TypeSubstitutor substitutor, @NotNull KotlinType unsubstitutedArgument, @NotNull KotlinType argument, @NotNull TypeParameterDescriptor typeParameter) {
-            Intrinsics.checkNotNullParameter(substitutor, "substitutor");
-            Intrinsics.checkNotNullParameter(unsubstitutedArgument, "unsubstitutedArgument");
-            Intrinsics.checkNotNullParameter(argument, "argument");
-            Intrinsics.checkNotNullParameter(typeParameter, "typeParameter");
+        public void boundsViolationInSubstitution(@NotNull TypeSubstitutor typeSubstitutor, @NotNull KotlinType kotlinType, @NotNull KotlinType kotlinType2, @NotNull TypeParameterDescriptor typeParameterDescriptor) {
+            Intrinsics.checkNotNullParameter(typeSubstitutor, "substitutor");
+            Intrinsics.checkNotNullParameter(kotlinType, "unsubstitutedArgument");
+            Intrinsics.checkNotNullParameter(kotlinType2, "argument");
+            Intrinsics.checkNotNullParameter(typeParameterDescriptor, "typeParameter");
         }
 
         @Override // kotlin.reflect.jvm.internal.impl.types.TypeAliasExpansionReportStrategy
-        public void conflictingProjection(@NotNull TypeAliasDescriptor typeAlias, @Nullable TypeParameterDescriptor typeParameterDescriptor, @NotNull KotlinType substitutedArgument) {
-            Intrinsics.checkNotNullParameter(typeAlias, "typeAlias");
-            Intrinsics.checkNotNullParameter(substitutedArgument, "substitutedArgument");
+        public void conflictingProjection(@NotNull TypeAliasDescriptor typeAliasDescriptor, @Nullable TypeParameterDescriptor typeParameterDescriptor, @NotNull KotlinType kotlinType) {
+            Intrinsics.checkNotNullParameter(typeAliasDescriptor, "typeAlias");
+            Intrinsics.checkNotNullParameter(kotlinType, "substitutedArgument");
         }
 
         @Override // kotlin.reflect.jvm.internal.impl.types.TypeAliasExpansionReportStrategy
-        public void recursiveTypeAlias(@NotNull TypeAliasDescriptor typeAlias) {
-            Intrinsics.checkNotNullParameter(typeAlias, "typeAlias");
+        public void recursiveTypeAlias(@NotNull TypeAliasDescriptor typeAliasDescriptor) {
+            Intrinsics.checkNotNullParameter(typeAliasDescriptor, "typeAlias");
         }
 
         @Override // kotlin.reflect.jvm.internal.impl.types.TypeAliasExpansionReportStrategy
-        public void repeatedAnnotation(@NotNull AnnotationDescriptor annotation) {
-            Intrinsics.checkNotNullParameter(annotation, "annotation");
+        public void repeatedAnnotation(@NotNull AnnotationDescriptor annotationDescriptor) {
+            Intrinsics.checkNotNullParameter(annotationDescriptor, "annotation");
         }
 
         private DO_NOTHING() {

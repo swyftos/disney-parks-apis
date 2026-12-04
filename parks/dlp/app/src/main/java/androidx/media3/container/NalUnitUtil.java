@@ -6,11 +6,10 @@ import androidx.media3.common.MimeTypes;
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.Log;
 import androidx.media3.common.util.UnstableApi;
-import com.google.common.base.Ascii;
 import java.nio.ByteBuffer;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class NalUnitUtil {
     public static final int EXTENDED_SAR = 255;
@@ -173,7 +172,7 @@ public final class NalUnitUtil {
             if (i3 < iPosition) {
                 int i4 = byteBuffer.get(i) & 255;
                 if (i2 == 3) {
-                    if (i4 == 1 && (byteBuffer.get(i3) & Ascii.f3534US) == 7) {
+                    if (i4 == 1 && (byteBuffer.get(i3) & 31) == 7) {
                         ByteBuffer byteBufferDuplicate = byteBuffer.duplicate();
                         byteBufferDuplicate.position(i - 3);
                         byteBufferDuplicate.limit(iPosition);
@@ -196,14 +195,14 @@ public final class NalUnitUtil {
     }
 
     public static boolean isNalUnitSei(@Nullable String str, byte b) {
-        if (MimeTypes.VIDEO_H264.equals(str) && (b & Ascii.f3534US) == 6) {
+        if (MimeTypes.VIDEO_H264.equals(str) && (b & 31) == 6) {
             return true;
         }
         return MimeTypes.VIDEO_H265.equals(str) && ((b & 126) >> 1) == 39;
     }
 
     public static int getNalUnitType(byte[] bArr, int i) {
-        return bArr[i + 3] & Ascii.f3534US;
+        return bArr[i + 3] & 31;
     }
 
     public static int getH265NalUnitType(byte[] bArr, int i) {
@@ -372,7 +371,7 @@ public final class NalUnitUtil {
                         if (bits < fArr.length) {
                             f = fArr[bits];
                         } else {
-                            Log.m230w("NalUnitUtil", "Unexpected aspect_ratio_idc value: " + bits);
+                            Log.w("NalUnitUtil", "Unexpected aspect_ratio_idc value: " + bits);
                         }
                     }
                 }
@@ -493,7 +492,7 @@ public final class NalUnitUtil {
                     if (bits < fArr.length) {
                         f = fArr[bits];
                     } else {
-                        Log.m230w("NalUnitUtil", "Unexpected aspect_ratio_idc value: " + bits);
+                        Log.w("NalUnitUtil", "Unexpected aspect_ratio_idc value: " + bits);
                     }
                 }
             }
@@ -669,7 +668,7 @@ public final class NalUnitUtil {
                     if (bits5 < fArr.length) {
                         f2 = fArr[bits5];
                     } else {
-                        Log.m230w("NalUnitUtil", "Unexpected aspect_ratio_idc value: " + bits5);
+                        Log.w("NalUnitUtil", "Unexpected aspect_ratio_idc value: " + bits5);
                     }
                 }
             }

@@ -1,6 +1,5 @@
 package okio.internal;
 
-import androidx.constraintlayout.core.motion.utils.TypedValues;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.Iterator;
@@ -27,18 +26,19 @@ import okio.FileMetadata;
 import okio.Okio;
 import okio.Path;
 import okio.Source;
+import org.bouncycastle.asn1.cmp.PKIFailureInfo;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 /* JADX INFO: renamed from: okio.internal.-FileSystem, reason: invalid class name */
-/* JADX INFO: loaded from: classes6.dex */
-@Metadata(m1835d1 = {"\u00004\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\r\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u001aF\u0010\u0000\u001a\u00020\u0001*\b\u0012\u0004\u0012\u00020\u00030\u00022\u0006\u0010\u0004\u001a\u00020\u00052\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00030\u00072\u0006\u0010\b\u001a\u00020\u00032\u0006\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\nH\u0080@¢\u0006\u0002\u0010\f\u001a\u001c\u0010\r\u001a\u00020\u0001*\u00020\u00052\u0006\u0010\u000e\u001a\u00020\u00032\u0006\u0010\u000f\u001a\u00020\u0003H\u0000\u001a\u001c\u0010\u0010\u001a\u00020\u0001*\u00020\u00052\u0006\u0010\u0011\u001a\u00020\u00032\u0006\u0010\u0012\u001a\u00020\nH\u0000\u001a\u001c\u0010\u0013\u001a\u00020\u0001*\u00020\u00052\u0006\u0010\u0014\u001a\u00020\u00032\u0006\u0010\u0015\u001a\u00020\nH\u0000\u001a\u0014\u0010\u0016\u001a\u00020\n*\u00020\u00052\u0006\u0010\b\u001a\u00020\u0003H\u0000\u001a\"\u0010\u0017\u001a\b\u0012\u0004\u0012\u00020\u00030\u0018*\u00020\u00052\u0006\u0010\u0011\u001a\u00020\u00032\u0006\u0010\t\u001a\u00020\nH\u0000\u001a\u0014\u0010\u0019\u001a\u00020\u001a*\u00020\u00052\u0006\u0010\b\u001a\u00020\u0003H\u0000\u001a\u0016\u0010\u001b\u001a\u0004\u0018\u00010\u0003*\u00020\u00052\u0006\u0010\b\u001a\u00020\u0003H\u0000¨\u0006\u001c"}, m1836d2 = {"collectRecursively", "", "Lkotlin/sequences/SequenceScope;", "Lokio/Path;", "fileSystem", "Lokio/FileSystem;", "stack", "Lkotlin/collections/ArrayDeque;", "path", "followSymlinks", "", "postorder", "(Lkotlin/sequences/SequenceScope;Lokio/FileSystem;Lkotlin/collections/ArrayDeque;Lokio/Path;ZZLkotlin/coroutines/Continuation;)Ljava/lang/Object;", "commonCopy", "source", TypedValues.AttributesType.S_TARGET, "commonCreateDirectories", "dir", "mustCreate", "commonDeleteRecursively", "fileOrDirectory", "mustExist", "commonExists", "commonListRecursively", "Lkotlin/sequences/Sequence;", "commonMetadata", "Lokio/FileMetadata;", "symlinkTarget", "okio"}, m1837k = 2, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
+@Metadata(d1 = {"\u00004\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\r\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u001aI\u0010\u0000\u001a\u00020\u0001*\b\u0012\u0004\u0012\u00020\u00030\u00022\u0006\u0010\u0004\u001a\u00020\u00052\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\u00030\u00072\u0006\u0010\b\u001a\u00020\u00032\u0006\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\nH\u0080@ø\u0001\u0000¢\u0006\u0002\u0010\f\u001a\u001c\u0010\r\u001a\u00020\u0001*\u00020\u00052\u0006\u0010\u000e\u001a\u00020\u00032\u0006\u0010\u000f\u001a\u00020\u0003H\u0000\u001a\u001c\u0010\u0010\u001a\u00020\u0001*\u00020\u00052\u0006\u0010\u0011\u001a\u00020\u00032\u0006\u0010\u0012\u001a\u00020\nH\u0000\u001a\u001c\u0010\u0013\u001a\u00020\u0001*\u00020\u00052\u0006\u0010\u0014\u001a\u00020\u00032\u0006\u0010\u0015\u001a\u00020\nH\u0000\u001a\u0014\u0010\u0016\u001a\u00020\n*\u00020\u00052\u0006\u0010\b\u001a\u00020\u0003H\u0000\u001a\"\u0010\u0017\u001a\b\u0012\u0004\u0012\u00020\u00030\u0018*\u00020\u00052\u0006\u0010\u0011\u001a\u00020\u00032\u0006\u0010\t\u001a\u00020\nH\u0000\u001a\u0014\u0010\u0019\u001a\u00020\u001a*\u00020\u00052\u0006\u0010\b\u001a\u00020\u0003H\u0000\u001a\u0016\u0010\u001b\u001a\u0004\u0018\u00010\u0003*\u00020\u00052\u0006\u0010\b\u001a\u00020\u0003H\u0000\u0082\u0002\u0004\n\u0002\b\u0019¨\u0006\u001c"}, d2 = {"collectRecursively", "", "Lkotlin/sequences/SequenceScope;", "Lokio/Path;", "fileSystem", "Lokio/FileSystem;", "stack", "Lkotlin/collections/ArrayDeque;", "path", "followSymlinks", "", "postorder", "(Lkotlin/sequences/SequenceScope;Lokio/FileSystem;Lkotlin/collections/ArrayDeque;Lokio/Path;ZZLkotlin/coroutines/Continuation;)Ljava/lang/Object;", "commonCopy", "source", "target", "commonCreateDirectories", "dir", "mustCreate", "commonDeleteRecursively", "fileOrDirectory", "mustExist", "commonExists", "commonListRecursively", "Lkotlin/sequences/Sequence;", "commonMetadata", "Lokio/FileMetadata;", "symlinkTarget", "okio"}, k = 2, mv = {1, 9, 0}, xi = 48)
 @JvmName(name = "-FileSystem")
-@SourceDebugExtension({"SMAP\nFileSystem.kt\nKotlin\n*S Kotlin\n*F\n+ 1 FileSystem.kt\nokio/internal/-FileSystem\n+ 2 Okio.kt\nokio/Okio__OkioKt\n*L\n1#1,155:1\n52#2,4:156\n52#2,22:160\n60#2,10:182\n56#2,3:192\n71#2,3:195\n*S KotlinDebug\n*F\n+ 1 FileSystem.kt\nokio/internal/-FileSystem\n*L\n65#1:156,4\n66#1:160,22\n65#1:182,10\n65#1:192,3\n65#1:195,3\n*E\n"})
+@SourceDebugExtension({"SMAP\nFileSystem.kt\nKotlin\n*S Kotlin\n*F\n+ 1 FileSystem.kt\nokio/internal/-FileSystem\n+ 2 Okio.kt\nokio/Okio__OkioKt\n*L\n1#1,155:1\n52#2,5:156\n52#2,21:161\n60#2,10:182\n57#2,2:192\n71#2,2:194\n*S KotlinDebug\n*F\n+ 1 FileSystem.kt\nokio/internal/-FileSystem\n*L\n65#1:156,5\n66#1:161,21\n65#1:182,10\n65#1:192,2\n65#1:194,2\n*E\n"})
 public final class FileSystem {
 
-    /* JADX INFO: renamed from: okio.internal.-FileSystem$collectRecursively$1 */
-    static final class C75151 extends ContinuationImpl {
+    /* JADX INFO: renamed from: okio.internal.-FileSystem$collectRecursively$1, reason: invalid class name */
+    static final class AnonymousClass1 extends ContinuationImpl {
         Object L$0;
         Object L$1;
         Object L$2;
@@ -49,14 +49,13 @@ public final class FileSystem {
         int label;
         /* synthetic */ Object result;
 
-        C75151(Continuation continuation) {
+        AnonymousClass1(Continuation continuation) {
             super(continuation);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             this.result = obj;
-            this.label |= Integer.MIN_VALUE;
+            this.label |= PKIFailureInfo.systemUnavail;
             return FileSystem.collectRecursively(null, null, null, null, false, false, this);
         }
     }
@@ -78,43 +77,43 @@ public final class FileSystem {
         return fileSystem.metadataOrNull(path) != null;
     }
 
-    public static final void commonCreateDirectories(@NotNull okio.FileSystem fileSystem, @NotNull Path dir, boolean z) throws IOException {
+    public static final void commonCreateDirectories(@NotNull okio.FileSystem fileSystem, @NotNull Path path, boolean z) throws IOException {
         Intrinsics.checkNotNullParameter(fileSystem, "<this>");
-        Intrinsics.checkNotNullParameter(dir, "dir");
+        Intrinsics.checkNotNullParameter(path, "dir");
         ArrayDeque arrayDeque = new ArrayDeque();
-        for (Path pathParent = dir; pathParent != null && !fileSystem.exists(pathParent); pathParent = pathParent.parent()) {
+        for (Path pathParent = path; pathParent != null && !fileSystem.exists(pathParent); pathParent = pathParent.parent()) {
             arrayDeque.addFirst(pathParent);
         }
         if (z && arrayDeque.isEmpty()) {
-            throw new IOException(dir + " already exists.");
+            throw new IOException(path + " already exists.");
         }
-        Iterator<E> it = arrayDeque.iterator();
+        Iterator it = arrayDeque.iterator();
         while (it.hasNext()) {
             fileSystem.createDirectory((Path) it.next());
         }
     }
 
-    public static final void commonCopy(@NotNull okio.FileSystem fileSystem, @NotNull Path source, @NotNull Path target) throws IOException {
-        Throwable th;
-        Throwable th2;
+    public static final void commonCopy(@NotNull okio.FileSystem fileSystem, @NotNull Path path, @NotNull Path path2) throws IOException {
         Long lValueOf;
+        Throwable th;
+        Long lValueOf2;
         Intrinsics.checkNotNullParameter(fileSystem, "<this>");
-        Intrinsics.checkNotNullParameter(source, "source");
-        Intrinsics.checkNotNullParameter(target, "target");
-        Source source2 = fileSystem.source(source);
+        Intrinsics.checkNotNullParameter(path, "source");
+        Intrinsics.checkNotNullParameter(path2, "target");
+        Source source = fileSystem.source(path);
+        Throwable th2 = null;
         try {
-            BufferedSink bufferedSinkBuffer = Okio.buffer(fileSystem.sink(target));
-            th = null;
+            BufferedSink bufferedSinkBuffer = Okio.buffer(fileSystem.sink(path2));
             try {
-                lValueOf = Long.valueOf(bufferedSinkBuffer.writeAll(source2));
+                lValueOf2 = Long.valueOf(bufferedSinkBuffer.writeAll(source));
                 if (bufferedSinkBuffer != null) {
                     try {
                         bufferedSinkBuffer.close();
                     } catch (Throwable th3) {
-                        th2 = th3;
+                        th = th3;
                     }
                 }
-                th2 = null;
+                th = null;
             } catch (Throwable th4) {
                 if (bufferedSinkBuffer != null) {
                     try {
@@ -123,46 +122,49 @@ public final class FileSystem {
                         ExceptionsKt.addSuppressed(th4, th5);
                     }
                 }
-                th2 = th4;
-                lValueOf = null;
-            }
-            if (th2 != null) {
-                throw th2;
-            }
-            lValueOf.longValue();
-            if (source2 != null) {
-                try {
-                    source2.close();
-                } catch (Throwable th6) {
-                    th = th6;
-                }
+                th = th4;
+                lValueOf2 = null;
             }
             if (th != null) {
                 throw th;
             }
-        } catch (Throwable th7) {
-            if (source2 != null) {
+            Intrinsics.checkNotNull(lValueOf2);
+            lValueOf = Long.valueOf(lValueOf2.longValue());
+            if (source != null) {
                 try {
-                    source2.close();
+                    source.close();
+                } catch (Throwable th6) {
+                    th2 = th6;
+                }
+            }
+            if (th2 != null) {
+                throw th2;
+            }
+            Intrinsics.checkNotNull(lValueOf);
+        } catch (Throwable th7) {
+            if (source != null) {
+                try {
+                    source.close();
                 } catch (Throwable th8) {
                     ExceptionsKt.addSuppressed(th7, th8);
                 }
             }
-            th = th7;
+            th2 = th7;
+            lValueOf = null;
         }
     }
 
-    public static final void commonDeleteRecursively(@NotNull okio.FileSystem fileSystem, @NotNull Path fileOrDirectory, boolean z) throws IOException {
+    public static final void commonDeleteRecursively(@NotNull okio.FileSystem fileSystem, @NotNull Path path, boolean z) throws IOException {
         Intrinsics.checkNotNullParameter(fileSystem, "<this>");
-        Intrinsics.checkNotNullParameter(fileOrDirectory, "fileOrDirectory");
-        Iterator it = SequencesKt.sequence(new FileSystem$commonDeleteRecursively$sequence$1(fileSystem, fileOrDirectory, null)).iterator();
+        Intrinsics.checkNotNullParameter(path, "fileOrDirectory");
+        Iterator it = SequencesKt.sequence(new FileSystem$commonDeleteRecursively$sequence$1(fileSystem, path, null)).iterator();
         while (it.hasNext()) {
             fileSystem.delete((Path) it.next(), z && !it.hasNext());
         }
     }
 
-    /* JADX INFO: renamed from: okio.internal.-FileSystem$commonListRecursively$1 */
-    static final class C75161 extends RestrictedSuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: okio.internal.-FileSystem$commonListRecursively$1, reason: invalid class name and case insensitive filesystem */
+    static final class C01121 extends RestrictedSuspendLambda implements Function2 {
         final /* synthetic */ Path $dir;
         final /* synthetic */ boolean $followSymlinks;
         final /* synthetic */ okio.FileSystem $this_commonListRecursively;
@@ -172,26 +174,23 @@ public final class FileSystem {
         int label;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        C75161(Path path, okio.FileSystem fileSystem, boolean z, Continuation continuation) {
+        C01121(Path path, okio.FileSystem fileSystem, boolean z, Continuation continuation) {
             super(2, continuation);
             this.$dir = path;
             this.$this_commonListRecursively = fileSystem;
             this.$followSymlinks = z;
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            C75161 c75161 = new C75161(this.$dir, this.$this_commonListRecursively, this.$followSymlinks, continuation);
-            c75161.L$0 = obj;
-            return c75161;
+            C01121 c01121 = new C01121(this.$dir, this.$this_commonListRecursively, this.$followSymlinks, continuation);
+            c01121.L$0 = obj;
+            return c01121;
         }
 
-        @Override // kotlin.jvm.functions.Function2
         public final Object invoke(SequenceScope sequenceScope, Continuation continuation) {
-            return ((C75161) create(sequenceScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return create(sequenceScope, continuation).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             SequenceScope sequenceScope;
             ArrayDeque arrayDeque;
@@ -234,10 +233,10 @@ public final class FileSystem {
     }
 
     @NotNull
-    public static final Sequence<Path> commonListRecursively(@NotNull okio.FileSystem fileSystem, @NotNull Path dir, boolean z) throws IOException {
+    public static final Sequence<Path> commonListRecursively(@NotNull okio.FileSystem fileSystem, @NotNull Path path, boolean z) throws IOException {
         Intrinsics.checkNotNullParameter(fileSystem, "<this>");
-        Intrinsics.checkNotNullParameter(dir, "dir");
-        return SequencesKt.sequence(new C75161(dir, fileSystem, z, null));
+        Intrinsics.checkNotNullParameter(path, "dir");
+        return SequencesKt.sequence(new C01121(path, fileSystem, z, null));
     }
 
     /* JADX WARN: Code duplicated, block: B:50:0x00f3 A[Catch: all -> 0x005d, TRY_LEAVE, TryCatch #1 {all -> 0x005d, blocks: (B:17:0x0058, B:48:0x00ed, B:50:0x00f3), top: B:69:0x0058 }] */
@@ -247,24 +246,14 @@ public final class FileSystem {
     /* JADX WARN: Code duplicated, block: B:72:0x011c A[SYNTHETIC] */
     /* JADX WARN: Code duplicated, block: B:74:? A[LOOP:0: B:48:0x00ed->B:74:?, LOOP_END, SYNTHETIC] */
     /* JADX WARN: Code duplicated, block: B:7:0x001a  */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r11v11 */
-    /* JADX WARN: Type inference failed for: r11v12 */
-    /* JADX WARN: Type inference failed for: r11v13 */
-    /* JADX WARN: Type inference failed for: r11v2 */
-    /* JADX WARN: Type inference failed for: r11v4 */
-    /* JADX WARN: Type inference failed for: r11v5, types: [kotlin.sequences.SequenceScope] */
-    /* JADX WARN: Type inference failed for: r11v6, types: [java.lang.Object] */
-    /* JADX WARN: Type inference failed for: r15v0, types: [java.lang.Object, kotlin.sequences.SequenceScope, kotlin.sequences.SequenceScope<? super okio.Path>] */
-    /* JADX WARN: Type inference failed for: r15v1, types: [kotlin.sequences.SequenceScope] */
     @Nullable
     public static final Object collectRecursively(@NotNull SequenceScope<? super Path> sequenceScope, @NotNull okio.FileSystem fileSystem, @NotNull ArrayDeque<Path> arrayDeque, @NotNull Path path, boolean z, boolean z2, @NotNull Continuation<? super Unit> continuation) throws Throwable {
-        C75151 c75151;
+        AnonymousClass1 anonymousClass1;
         okio.FileSystem fileSystem2;
         ArrayDeque<Path> arrayDeque2;
         boolean z3;
         okio.FileSystem fileSystem3;
-        ?? r11;
+        SequenceScope<? super Path> sequenceScope2;
         boolean z4;
         ArrayDeque<Path> arrayDeque3;
         Path path2;
@@ -274,20 +263,20 @@ public final class FileSystem {
         Path next;
         Path path3 = path;
         boolean z7 = z2;
-        if (continuation instanceof C75151) {
-            c75151 = (C75151) continuation;
-            int i = c75151.label;
-            if ((i & Integer.MIN_VALUE) != 0) {
-                c75151.label = i - Integer.MIN_VALUE;
+        if (continuation instanceof AnonymousClass1) {
+            anonymousClass1 = (AnonymousClass1) continuation;
+            int i = anonymousClass1.label;
+            if ((i & PKIFailureInfo.systemUnavail) != 0) {
+                anonymousClass1.label = i - PKIFailureInfo.systemUnavail;
             } else {
-                c75151 = new C75151(continuation);
+                anonymousClass1 = new AnonymousClass1(continuation);
             }
         } else {
-            c75151 = new C75151(continuation);
+            anonymousClass1 = new AnonymousClass1(continuation);
         }
-        Object obj = c75151.result;
+        Object obj = anonymousClass1.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i2 = c75151.label;
+        int i2 = anonymousClass1.label;
         int i3 = 0;
         if (i2 == 0) {
             ResultKt.throwOnFailure(obj);
@@ -296,48 +285,47 @@ public final class FileSystem {
                 arrayDeque2 = arrayDeque;
                 z3 = z;
             } else {
-                c75151.L$0 = sequenceScope;
+                anonymousClass1.L$0 = sequenceScope;
                 fileSystem2 = fileSystem;
-                c75151.L$1 = fileSystem2;
+                anonymousClass1.L$1 = fileSystem2;
                 arrayDeque2 = arrayDeque;
-                c75151.L$2 = arrayDeque2;
-                c75151.L$3 = path3;
+                anonymousClass1.L$2 = arrayDeque2;
+                anonymousClass1.L$3 = path3;
                 z3 = z;
-                c75151.Z$0 = z3;
-                c75151.Z$1 = z7;
-                c75151.label = 1;
-                if (sequenceScope.yield(path3, c75151) == coroutine_suspended) {
+                anonymousClass1.Z$0 = z3;
+                anonymousClass1.Z$1 = z7;
+                anonymousClass1.label = 1;
+                if (sequenceScope.yield(path3, anonymousClass1) == coroutine_suspended) {
                     return coroutine_suspended;
                 }
             }
             fileSystem3 = fileSystem2;
             boolean z8 = z3;
-            r11 = sequenceScope;
+            sequenceScope2 = sequenceScope;
             z4 = z8;
         } else {
             if (i2 != 1) {
                 if (i2 == 2) {
-                    z6 = c75151.Z$1;
-                    z5 = c75151.Z$0;
-                    it = (Iterator) c75151.L$4;
-                    path2 = (Path) c75151.L$3;
-                    arrayDeque3 = (ArrayDeque) c75151.L$2;
-                    fileSystem3 = (okio.FileSystem) c75151.L$1;
-                    SequenceScope sequenceScope2 = (SequenceScope) c75151.L$0;
+                    z6 = anonymousClass1.Z$1;
+                    z5 = anonymousClass1.Z$0;
+                    it = (Iterator) anonymousClass1.L$4;
+                    path2 = (Path) anonymousClass1.L$3;
+                    arrayDeque3 = (ArrayDeque) anonymousClass1.L$2;
+                    fileSystem3 = (okio.FileSystem) anonymousClass1.L$1;
+                    sequenceScope2 = (SequenceScope) anonymousClass1.L$0;
                     try {
                         ResultKt.throwOnFailure(obj);
-                        r11 = sequenceScope2;
                         while (it.hasNext()) {
                             next = it.next();
-                            c75151.L$0 = r11;
-                            c75151.L$1 = fileSystem3;
-                            c75151.L$2 = arrayDeque3;
-                            c75151.L$3 = path2;
-                            c75151.L$4 = it;
-                            c75151.Z$0 = z5;
-                            c75151.Z$1 = z6;
-                            c75151.label = 2;
-                            if (collectRecursively(r11, fileSystem3, arrayDeque3, next, z5, z6, c75151) == coroutine_suspended) {
+                            anonymousClass1.L$0 = sequenceScope2;
+                            anonymousClass1.L$1 = fileSystem3;
+                            anonymousClass1.L$2 = arrayDeque3;
+                            anonymousClass1.L$3 = path2;
+                            anonymousClass1.L$4 = it;
+                            anonymousClass1.Z$0 = z5;
+                            anonymousClass1.Z$1 = z6;
+                            anonymousClass1.label = 2;
+                            if (collectRecursively(sequenceScope2, fileSystem3, arrayDeque3, next, z5, z6, anonymousClass1) == coroutine_suspended) {
                                 return coroutine_suspended;
                             }
                         }
@@ -347,13 +335,13 @@ public final class FileSystem {
                         if (z7) {
                             return Unit.INSTANCE;
                         }
-                        c75151.L$0 = null;
-                        c75151.L$1 = null;
-                        c75151.L$2 = null;
-                        c75151.L$3 = null;
-                        c75151.L$4 = null;
-                        c75151.label = 3;
-                        if (r11.yield(path3, c75151) == coroutine_suspended) {
+                        anonymousClass1.L$0 = null;
+                        anonymousClass1.L$1 = null;
+                        anonymousClass1.L$2 = null;
+                        anonymousClass1.L$3 = null;
+                        anonymousClass1.L$4 = null;
+                        anonymousClass1.label = 3;
+                        if (sequenceScope2.yield(path3, anonymousClass1) == coroutine_suspended) {
                             return coroutine_suspended;
                         }
                     } catch (Throwable th) {
@@ -369,17 +357,16 @@ public final class FileSystem {
                 }
                 return Unit.INSTANCE;
             }
-            boolean z9 = c75151.Z$1;
-            boolean z10 = c75151.Z$0;
-            Path path4 = (Path) c75151.L$3;
-            arrayDeque2 = (ArrayDeque) c75151.L$2;
-            fileSystem3 = (okio.FileSystem) c75151.L$1;
-            SequenceScope sequenceScope3 = (SequenceScope) c75151.L$0;
+            boolean z9 = anonymousClass1.Z$1;
+            boolean z10 = anonymousClass1.Z$0;
+            Path path4 = (Path) anonymousClass1.L$3;
+            arrayDeque2 = (ArrayDeque) anonymousClass1.L$2;
+            fileSystem3 = (okio.FileSystem) anonymousClass1.L$1;
+            sequenceScope2 = (SequenceScope) anonymousClass1.L$0;
             ResultKt.throwOnFailure(obj);
             z7 = z9;
             z4 = z10;
             path3 = path4;
-            r11 = sequenceScope3;
         }
         List<Path> listListOrNull = fileSystem3.listOrNull(path3);
         if (listListOrNull == null) {
@@ -403,18 +390,17 @@ public final class FileSystem {
                         z5 = z4;
                         z6 = z7;
                         it = listListOrNull.iterator();
-                        r11 = r11;
                         while (it.hasNext()) {
                             next = it.next();
-                            c75151.L$0 = r11;
-                            c75151.L$1 = fileSystem3;
-                            c75151.L$2 = arrayDeque3;
-                            c75151.L$3 = path2;
-                            c75151.L$4 = it;
-                            c75151.Z$0 = z5;
-                            c75151.Z$1 = z6;
-                            c75151.label = 2;
-                            if (collectRecursively(r11, fileSystem3, arrayDeque3, next, z5, z6, c75151) == coroutine_suspended) {
+                            anonymousClass1.L$0 = sequenceScope2;
+                            anonymousClass1.L$1 = fileSystem3;
+                            anonymousClass1.L$2 = arrayDeque3;
+                            anonymousClass1.L$3 = path2;
+                            anonymousClass1.L$4 = it;
+                            anonymousClass1.Z$0 = z5;
+                            anonymousClass1.Z$1 = z6;
+                            anonymousClass1.label = 2;
+                            if (collectRecursively(sequenceScope2, fileSystem3, arrayDeque3, next, z5, z6, anonymousClass1) == coroutine_suspended) {
                                 return coroutine_suspended;
                             }
                         }
@@ -433,13 +419,13 @@ public final class FileSystem {
         if (z7) {
             return Unit.INSTANCE;
         }
-        c75151.L$0 = null;
-        c75151.L$1 = null;
-        c75151.L$2 = null;
-        c75151.L$3 = null;
-        c75151.L$4 = null;
-        c75151.label = 3;
-        if (r11.yield(path3, c75151) == coroutine_suspended) {
+        anonymousClass1.L$0 = null;
+        anonymousClass1.L$1 = null;
+        anonymousClass1.L$2 = null;
+        anonymousClass1.L$3 = null;
+        anonymousClass1.L$4 = null;
+        anonymousClass1.label = 3;
+        if (sequenceScope2.yield(path3, anonymousClass1) == coroutine_suspended) {
             return coroutine_suspended;
         }
         return Unit.INSTANCE;

@@ -23,7 +23,6 @@ import androidx.camera.core.processing.util.GLUtils;
 import androidx.concurrent.futures.CallbackToFutureAdapter;
 import androidx.core.util.Consumer;
 import androidx.core.util.Preconditions;
-import com.disney.p026id.android.lightbox.WebToNativeBridgeBase;
 import com.google.common.util.concurrent.ListenableFuture;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -40,7 +39,7 @@ import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.atomic.AtomicBoolean;
 import kotlin.Triple;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class DefaultSurfaceProcessor implements SurfaceProcessorInternal, SurfaceTexture.OnFrameAvailableListener {
     private final Executor mGlExecutor;
     final Handler mGlHandler;
@@ -199,7 +198,7 @@ public class DefaultSurfaceProcessor implements SurfaceProcessorInternal, Surfac
 
     @Override // androidx.camera.core.processing.SurfaceProcessorInternal
     @NonNull
-    public ListenableFuture<Void> snapshot(@IntRange(from = 0, m4to = WebToNativeBridgeBase.CLOSE_WAIT_DURATION_MILLISECONDS) final int i, @IntRange(from = 0, m4to = 359) final int i2) {
+    public ListenableFuture<Void> snapshot(@IntRange(from = 0, to = 100) final int i, @IntRange(from = 0, to = 359) final int i2) {
         return Futures.nonCancellationPropagating(CallbackToFutureAdapter.getFuture(new CallbackToFutureAdapter.Resolver() { // from class: androidx.camera.core.processing.DefaultSurfaceProcessor$$ExternalSyntheticLambda5
             @Override // androidx.concurrent.futures.CallbackToFutureAdapter.Resolver
             public final Object attachCompleter(CallbackToFutureAdapter.Completer completer) {
@@ -210,11 +209,11 @@ public class DefaultSurfaceProcessor implements SurfaceProcessorInternal, Surfac
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ Object lambda$snapshot$8(int i, int i2, final CallbackToFutureAdapter.Completer completer) {
-        final AutoValue_DefaultSurfaceProcessor_PendingSnapshot autoValue_DefaultSurfaceProcessor_PendingSnapshotM55of = PendingSnapshot.m55of(i, i2, completer);
+        final AutoValue_DefaultSurfaceProcessor_PendingSnapshot autoValue_DefaultSurfaceProcessor_PendingSnapshotOf = PendingSnapshot.of(i, i2, completer);
         executeSafely(new Runnable() { // from class: androidx.camera.core.processing.DefaultSurfaceProcessor$$ExternalSyntheticLambda6
             @Override // java.lang.Runnable
             public final void run() {
-                this.f$0.lambda$snapshot$6(autoValue_DefaultSurfaceProcessor_PendingSnapshotM55of);
+                this.f$0.lambda$snapshot$6(autoValue_DefaultSurfaceProcessor_PendingSnapshotOf);
             }
         }, new Runnable() { // from class: androidx.camera.core.processing.DefaultSurfaceProcessor$$ExternalSyntheticLambda7
             @Override // java.lang.Runnable
@@ -251,7 +250,7 @@ public class DefaultSurfaceProcessor implements SurfaceProcessorInternal, Surfac
                 try {
                     this.mGlRenderer.render(surfaceTexture.getTimestamp(), this.mSurfaceOutputMatrix, surface);
                 } catch (RuntimeException e) {
-                    Logger.m31e("DefaultSurfaceProcessor", "Failed to render with OpenGL.", e);
+                    Logger.e("DefaultSurfaceProcessor", "Failed to render with OpenGL.", e);
                 }
             } else {
                 Preconditions.checkState(surfaceOutput.getFormat() == 256, "Unsupported format: " + surfaceOutput.getFormat());
@@ -408,7 +407,7 @@ public class DefaultSurfaceProcessor implements SurfaceProcessorInternal, Surfac
                 }
             });
         } catch (RejectedExecutionException e) {
-            Logger.m35w("DefaultSurfaceProcessor", "Unable to executor runnable", e);
+            Logger.w("DefaultSurfaceProcessor", "Unable to executor runnable", e);
             runnable2.run();
         }
     }
@@ -432,8 +431,7 @@ public class DefaultSurfaceProcessor implements SurfaceProcessorInternal, Surfac
         PendingSnapshot() {
         }
 
-        /* JADX INFO: renamed from: of */
-        static AutoValue_DefaultSurfaceProcessor_PendingSnapshot m55of(int i, int i2, CallbackToFutureAdapter.Completer completer) {
+        static AutoValue_DefaultSurfaceProcessor_PendingSnapshot of(int i, int i2, CallbackToFutureAdapter.Completer completer) {
             return new AutoValue_DefaultSurfaceProcessor_PendingSnapshot(i, i2, completer);
         }
     }

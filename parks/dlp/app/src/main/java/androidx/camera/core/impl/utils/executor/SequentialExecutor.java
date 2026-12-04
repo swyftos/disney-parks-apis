@@ -6,7 +6,7 @@ import java.util.Deque;
 import java.util.concurrent.Executor;
 import java.util.concurrent.RejectedExecutionException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 final class SequentialExecutor implements Executor {
     private final Executor mExecutor;
     final Deque mQueue = new ArrayDeque();
@@ -126,7 +126,7 @@ final class SequentialExecutor implements Executor {
          */
         /* JADX WARN: Code restructure failed: missing block: B:30:0x0052, code lost:
         
-            androidx.camera.core.Logger.m31e("SequentialExecutor", "Exception while executing runnable " + r3, r2);
+            androidx.camera.core.Logger.e("SequentialExecutor", "Exception while executing runnable " + r3, r2);
          */
         /* JADX WARN: Code restructure failed: missing block: B:47:?, code lost:
         

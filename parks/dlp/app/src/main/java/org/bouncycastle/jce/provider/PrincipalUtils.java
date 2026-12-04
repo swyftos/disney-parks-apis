@@ -8,7 +8,7 @@ import org.bouncycastle.asn1.x500.X500Name;
 import org.bouncycastle.jcajce.interfaces.BCX509Certificate;
 import org.bouncycastle.x509.X509AttributeCertificate;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 abstract class PrincipalUtils {
     static X500Name getCA(TrustAnchor trustAnchor) {
         return getX500Name(notNull(trustAnchor).getCA());

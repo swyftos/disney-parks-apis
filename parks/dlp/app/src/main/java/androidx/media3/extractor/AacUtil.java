@@ -4,14 +4,13 @@ import androidx.media3.common.ParserException;
 import androidx.media3.common.util.Log;
 import androidx.media3.common.util.ParsableBitArray;
 import androidx.media3.common.util.UnstableApi;
-import ch.qos.logback.core.net.SyslogConstants;
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class AacUtil {
     public static final int AAC_ELD_MAX_RATE_BYTES_PER_SECOND = 8000;
@@ -133,7 +132,7 @@ public final class AacUtil {
     }
 
     public static byte[] buildAudioSpecificConfig(int i, int i2, int i3) {
-        return new byte[]{(byte) (((i << 3) & 248) | ((i2 >> 1) & 7)), (byte) (((i2 << 7) & 128) | ((i3 << 3) & SyslogConstants.LOG_CLOCK))};
+        return new byte[]{(byte) (((i << 3) & 248) | ((i2 >> 1) & 7)), (byte) (((i2 << 7) & 128) | ((i3 << 3) & 120))};
     }
 
     private static int getAudioObjectType(ParsableBitArray parsableBitArray) {
@@ -157,7 +156,7 @@ public final class AacUtil {
 
     private static void parseGaSpecificConfig(ParsableBitArray parsableBitArray, int i, int i2) {
         if (parsableBitArray.readBit()) {
-            Log.m230w("AacUtil", "Unexpected frameLengthFlag = 1");
+            Log.w("AacUtil", "Unexpected frameLengthFlag = 1");
         }
         if (parsableBitArray.readBit()) {
             parsableBitArray.skipBits(14);

@@ -30,7 +30,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class FragmentStateAdapter extends RecyclerView.Adapter<FragmentViewHolder> implements StatefulAdapter {
     FragmentEventDispatcher mFragmentEventDispatcher;
     final FragmentManager mFragmentManager;
@@ -139,7 +139,7 @@ public abstract class FragmentStateAdapter extends RecyclerView.Adapter<Fragment
                 }
             }
         }
-        Iterator<E> it = arraySet.iterator();
+        Iterator it = arraySet.iterator();
         while (it.hasNext()) {
             removeFragment(((Long) it.next()).longValue());
         }
@@ -224,7 +224,6 @@ public abstract class FragmentStateAdapter extends RecyclerView.Adapter<Fragment
             return;
         }
         this.mLifecycle.addObserver(new LifecycleEventObserver() { // from class: androidx.viewpager2.adapter.FragmentStateAdapter.1
-            @Override // androidx.lifecycle.LifecycleEventObserver
             public void onStateChanged(LifecycleOwner lifecycleOwner, Lifecycle.Event event) {
                 if (FragmentStateAdapter.this.shouldDelayFragmentTransactions()) {
                     return;
@@ -239,7 +238,6 @@ public abstract class FragmentStateAdapter extends RecyclerView.Adapter<Fragment
 
     private void scheduleViewAttach(final Fragment fragment, final FrameLayout frameLayout) {
         this.mFragmentManager.registerFragmentLifecycleCallbacks(new FragmentManager.FragmentLifecycleCallbacks() { // from class: androidx.viewpager2.adapter.FragmentStateAdapter.2
-            @Override // androidx.fragment.app.FragmentManager.FragmentLifecycleCallbacks
             public void onFragmentViewCreated(FragmentManager fragmentManager, Fragment fragment2, View view, Bundle bundle) {
                 if (fragment2 == fragment) {
                     fragmentManager.unregisterFragmentLifecycleCallbacks(this);
@@ -356,9 +354,9 @@ public abstract class FragmentStateAdapter extends RecyclerView.Adapter<Fragment
                 this.mFragments.put(parseIdFromKey(str, "f#"), this.mFragmentManager.getFragment(bundle, str));
             } else if (isValidKey(str, "s#")) {
                 long idFromKey = parseIdFromKey(str, "s#");
-                Fragment.SavedState savedState = (Fragment.SavedState) bundle.getParcelable(str);
+                Fragment.SavedState parcelable2 = bundle.getParcelable(str);
                 if (containsItem(idFromKey)) {
-                    this.mSavedStates.put(idFromKey, savedState);
+                    this.mSavedStates.put(idFromKey, parcelable2);
                 }
             } else {
                 throw new IllegalArgumentException("Unexpected key in savedState: " + str);
@@ -384,7 +382,6 @@ public abstract class FragmentStateAdapter extends RecyclerView.Adapter<Fragment
             }
         };
         this.mLifecycle.addObserver(new LifecycleEventObserver() { // from class: androidx.viewpager2.adapter.FragmentStateAdapter.4
-            @Override // androidx.lifecycle.LifecycleEventObserver
             public void onStateChanged(LifecycleOwner lifecycleOwner, Lifecycle.Event event) {
                 if (event == Lifecycle.Event.ON_DESTROY) {
                     handler.removeCallbacks(runnable);
@@ -441,7 +438,6 @@ public abstract class FragmentStateAdapter extends RecyclerView.Adapter<Fragment
             this.mDataObserver = dataSetChangeObserver;
             FragmentStateAdapter.this.registerAdapterDataObserver(dataSetChangeObserver);
             LifecycleEventObserver lifecycleEventObserver = new LifecycleEventObserver() { // from class: androidx.viewpager2.adapter.FragmentStateAdapter.FragmentMaxLifecycleEnforcer.3
-                @Override // androidx.lifecycle.LifecycleEventObserver
                 public void onStateChanged(LifecycleOwner lifecycleOwner, Lifecycle.Event event) {
                     FragmentMaxLifecycleEnforcer.this.updateFragmentMaxLifecycle(false);
                 }

@@ -3,6 +3,7 @@ package com.fasterxml.jackson.databind;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.ObjectIdGenerator;
 import com.fasterxml.jackson.annotation.ObjectIdResolver;
+import com.fasterxml.jackson.core.JsonLocation;
 import com.fasterxml.jackson.databind.cfg.HandlerInstantiator;
 import com.fasterxml.jackson.databind.cfg.MapperConfig;
 import com.fasterxml.jackson.databind.introspect.Annotated;
@@ -15,7 +16,7 @@ import java.lang.reflect.Type;
 import java.util.Locale;
 import java.util.TimeZone;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class DatabindContext {
     public abstract boolean canOverrideAccessModifiers();
 
@@ -183,7 +184,7 @@ public abstract class DatabindContext {
         if (str.length() <= 500) {
             return str;
         }
-        return str.substring(0, 500) + "]...[" + str.substring(str.length() - 500);
+        return str.substring(0, JsonLocation.MAX_CONTENT_SNIPPET) + "]...[" + str.substring(str.length() - JsonLocation.MAX_CONTENT_SNIPPET);
     }
 
     protected String _quotedString(String str) {

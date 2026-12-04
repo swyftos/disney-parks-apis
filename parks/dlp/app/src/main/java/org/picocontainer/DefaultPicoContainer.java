@@ -36,7 +36,7 @@ import org.picocontainer.monitors.NullComponentMonitor;
 import org.picocontainer.parameters.BasicComponentParameter;
 import org.picocontainer.parameters.DefaultConstructorParameter;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class DefaultPicoContainer implements MutablePicoContainer, Converting, ComponentMonitorStrategy, Serializable {
     private final Set children;
     private final Set childrenStarted;
@@ -159,9 +159,7 @@ public class DefaultPicoContainer implements MutablePicoContainer, Converting, C
     }
 
     public static class KnowsContainerAdapter<T> implements ComponentAdapter<T> {
-
-        /* JADX INFO: renamed from: ca */
-        private final ComponentAdapter f4945ca;
+        private final ComponentAdapter ca;
         private final PicoContainer ctr;
 
         @Override // org.picocontainer.ComponentAdapter
@@ -170,7 +168,7 @@ public class DefaultPicoContainer implements MutablePicoContainer, Converting, C
         }
 
         public KnowsContainerAdapter(ComponentAdapter<T> componentAdapter, PicoContainer picoContainer) {
-            this.f4945ca = componentAdapter;
+            this.ca = componentAdapter;
             this.ctr = picoContainer;
         }
 
@@ -180,42 +178,42 @@ public class DefaultPicoContainer implements MutablePicoContainer, Converting, C
 
         @Override // org.picocontainer.ComponentAdapter
         public Object getComponentKey() {
-            return this.f4945ca.getComponentKey();
+            return this.ca.getComponentKey();
         }
 
         @Override // org.picocontainer.ComponentAdapter
         public Class<? extends T> getComponentImplementation() {
-            return this.f4945ca.getComponentImplementation();
+            return this.ca.getComponentImplementation();
         }
 
         @Override // org.picocontainer.ComponentAdapter
         public T getComponentInstance(PicoContainer picoContainer) throws PicoCompositionException {
-            return (T) this.f4945ca.getComponentInstance(picoContainer);
+            return (T) this.ca.getComponentInstance(picoContainer);
         }
 
         @Override // org.picocontainer.ComponentAdapter
         public T getComponentInstance(PicoContainer picoContainer, Type type) throws PicoCompositionException {
-            return (T) this.f4945ca.getComponentInstance(picoContainer, type);
+            return (T) this.ca.getComponentInstance(picoContainer, type);
         }
 
         @Override // org.picocontainer.ComponentAdapter
         public void verify(PicoContainer picoContainer) throws PicoCompositionException {
-            this.f4945ca.verify(picoContainer);
+            this.ca.verify(picoContainer);
         }
 
         @Override // org.picocontainer.ComponentAdapter
         public void accept(PicoVisitor picoVisitor) {
-            this.f4945ca.accept(picoVisitor);
+            this.ca.accept(picoVisitor);
         }
 
         @Override // org.picocontainer.ComponentAdapter
         public ComponentAdapter getDelegate() {
-            return this.f4945ca.getDelegate();
+            return this.ca.getDelegate();
         }
 
         @Override // org.picocontainer.ComponentAdapter
         public <U extends ComponentAdapter> U findAdapterOfType(Class<U> cls) {
-            return (U) this.f4945ca.findAdapterOfType(cls);
+            return (U) this.ca.findAdapterOfType(cls);
         }
     }
 
@@ -436,7 +434,7 @@ public class DefaultPicoContainer implements MutablePicoContainer, Converting, C
     public Object getComponent(Object obj, Type type) {
         synchronized (this) {
             try {
-                C80681 c80681 = null;
+                AnonymousClass1 anonymousClass1 = null;
                 if (this.intoThreadLocal == null) {
                     this.intoThreadLocal = new IntoThreadLocal();
                 }
@@ -515,10 +513,10 @@ public class DefaultPicoContainer implements MutablePicoContainer, Converting, C
                 return decorateComponent(defaultPicoContainer, obj);
             } catch (AbstractInjector.AmbiguousComponentResolutionException e2) {
                 e = e2;
-                defaultPicoContainer = obj;
             }
         } catch (AbstractInjector.AmbiguousComponentResolutionException e3) {
             e = e3;
+            defaultPicoContainer = obj;
         }
     }
 
@@ -722,8 +720,7 @@ public class DefaultPicoContainer implements MutablePicoContainer, Converting, C
     }
 
     @Override // org.picocontainer.MutablePicoContainer
-    /* JADX INFO: renamed from: as */
-    public MutablePicoContainer mo2129as(Properties... propertiesArr) {
+    public MutablePicoContainer as(Properties... propertiesArr) {
         return new AsPropertiesPicoContainer(propertiesArr);
     }
 
@@ -878,8 +875,7 @@ public class DefaultPicoContainer implements MutablePicoContainer, Converting, C
         }
 
         @Override // org.picocontainer.containers.AbstractDelegatingMutablePicoContainer, org.picocontainer.MutablePicoContainer
-        /* JADX INFO: renamed from: as */
-        public MutablePicoContainer mo2129as(Properties... propertiesArr) {
+        public MutablePicoContainer as(Properties... propertiesArr) {
             throw new PicoCompositionException("Syntax 'as(FOO).as(BAR)' not allowed, do 'as(FOO, BAR)' instead");
         }
 

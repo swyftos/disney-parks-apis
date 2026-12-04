@@ -10,7 +10,7 @@ import com.google.maps.android.collections.CircleManager;
 import com.rnmaps.fabric.event.OnPressEvent;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class MapCircle extends MapFeature {
     private LatLng center;
     private Circle circle;
@@ -36,7 +36,7 @@ public class MapCircle extends MapFeature {
 
     public static Map<String, Object> getExportedCustomBubblingEventTypeConstants() {
         MapBuilder.Builder builder = MapBuilder.builder();
-        builder.put(OnPressEvent.EVENT_NAME, MapBuilder.m1373of("registrationName", OnPressEvent.EVENT_NAME));
+        builder.put(OnPressEvent.EVENT_NAME, MapBuilder.of("registrationName", OnPressEvent.EVENT_NAME));
         return builder.build();
     }
 

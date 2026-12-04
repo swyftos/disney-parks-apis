@@ -8,7 +8,7 @@ import com.fasterxml.jackson.databind.SerializerProvider;
 import java.io.IOException;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class BinaryNode extends ValueNode {
     static final BinaryNode EMPTY_BINARY_NODE = new BinaryNode(new byte[0]);
     private static final long serialVersionUID = 2;

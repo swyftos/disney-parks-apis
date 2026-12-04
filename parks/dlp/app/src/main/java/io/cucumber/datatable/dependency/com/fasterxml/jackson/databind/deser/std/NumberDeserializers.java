@@ -1,11 +1,8 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.deser.std;
 
-import androidx.camera.video.AudioStats;
-import com.allegion.analytics.tracker.AlAppCenterEventTracker;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonParser;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.JsonToken;
-import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.p103io.NumberInput;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.io.NumberInput;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.DeserializationContext;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.DeserializationFeature;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.JsonDeserializer;
@@ -17,8 +14,10 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.HashSet;
+import kotlin.jvm.internal.IntCompanionObject;
+import org.picocontainer.Characteristics;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class NumberDeserializers {
     private static final HashSet _classNames = new HashSet();
 
@@ -191,11 +190,11 @@ public class NumberDeserializers {
             }
             if (currentToken == JsonToken.VALUE_STRING) {
                 String strTrim = jsonParser.getText().trim();
-                if ("true".equals(strTrim) || AlAppCenterEventTracker.APPCENTER_PROPERTY_SUCCESSFUL_TRUE.equals(strTrim)) {
+                if (Characteristics.TRUE.equals(strTrim) || "True".equals(strTrim)) {
                     _verifyStringForScalarCoercion(deserializationContext, strTrim);
                     return Boolean.TRUE;
                 }
-                if ("false".equals(strTrim) || AlAppCenterEventTracker.APPCENTER_PROPERTY_SUCCESSFUL_FALSE.equals(strTrim)) {
+                if (Characteristics.FALSE.equals(strTrim) || "False".equals(strTrim)) {
                     _verifyStringForScalarCoercion(deserializationContext, strTrim);
                     return Boolean.FALSE;
                 }
@@ -366,8 +365,8 @@ public class NumberDeserializers {
             return super.getNullAccessPattern();
         }
 
-        public CharacterDeserializer(Class<Character> cls, Character ch2) {
-            super(cls, ch2, (char) 0);
+        public CharacterDeserializer(Class<Character> cls, Character ch) {
+            super(cls, ch, (char) 0);
         }
 
         @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.JsonDeserializer
@@ -472,7 +471,7 @@ public class NumberDeserializers {
                 if (length > 9) {
                     long j = Long.parseLong(strTrim);
                     if (_intOverflow(j)) {
-                        return (Integer) deserializationContext.handleWeirdStringValue(this._valueClass, strTrim, String.format("Overflow: numeric value (%s) out of range of Integer (%d - %d)", strTrim, Integer.MIN_VALUE, Integer.MAX_VALUE), new Object[0]);
+                        return (Integer) deserializationContext.handleWeirdStringValue(this._valueClass, strTrim, String.format("Overflow: numeric value (%s) out of range of Integer (%d - %d)", strTrim, Integer.valueOf(IntCompanionObject.MIN_VALUE), Integer.valueOf(IntCompanionObject.MAX_VALUE)), new Object[0]);
                     }
                     return Integer.valueOf((int) j);
                 }
@@ -555,7 +554,7 @@ public class NumberDeserializers {
     @JacksonStdImpl
     public static class FloatDeserializer extends PrimitiveOrWrapperDeserializer<Float> {
         private static final long serialVersionUID = 1;
-        static final FloatDeserializer primitiveInstance = new FloatDeserializer(Float.TYPE, Float.valueOf(BitmapDescriptorFactory.HUE_RED));
+        static final FloatDeserializer primitiveInstance = new FloatDeserializer(Float.TYPE, Float.valueOf(0.0f));
         static final FloatDeserializer wrapperInstance = new FloatDeserializer(Float.class, null);
 
         @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.deser.std.NumberDeserializers.PrimitiveOrWrapperDeserializer, io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.JsonDeserializer
@@ -569,7 +568,7 @@ public class NumberDeserializers {
         }
 
         public FloatDeserializer(Class<Float> cls, Float f) {
-            super(cls, f, Float.valueOf(BitmapDescriptorFactory.HUE_RED));
+            super(cls, f, Float.valueOf(0.0f));
         }
 
         @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.JsonDeserializer
@@ -622,7 +621,7 @@ public class NumberDeserializers {
     @JacksonStdImpl
     public static class DoubleDeserializer extends PrimitiveOrWrapperDeserializer<Double> {
         private static final long serialVersionUID = 1;
-        static final DoubleDeserializer primitiveInstance = new DoubleDeserializer(Double.TYPE, Double.valueOf(AudioStats.AUDIO_AMPLITUDE_NONE));
+        static final DoubleDeserializer primitiveInstance = new DoubleDeserializer(Double.TYPE, Double.valueOf(0.0d));
         static final DoubleDeserializer wrapperInstance = new DoubleDeserializer(Double.class, null);
 
         @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.deser.std.NumberDeserializers.PrimitiveOrWrapperDeserializer, io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.JsonDeserializer
@@ -636,7 +635,7 @@ public class NumberDeserializers {
         }
 
         public DoubleDeserializer(Class<Double> cls, Double d) {
-            super(cls, d, Double.valueOf(AudioStats.AUDIO_AMPLITUDE_NONE));
+            super(cls, d, Double.valueOf(0.0d));
         }
 
         @Override // io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.JsonDeserializer
@@ -800,7 +799,7 @@ public class NumberDeserializers {
                 }
             }
             if (currentTokenId == 7) {
-                int i = C66931.$SwitchMap$com$fasterxml$jackson$core$JsonParser$NumberType[jsonParser.getNumberType().ordinal()];
+                int i = AnonymousClass1.$SwitchMap$com$fasterxml$jackson$core$JsonParser$NumberType[jsonParser.getNumberType().ordinal()];
                 if (i == 1 || i == 2 || i == 3) {
                     return jsonParser.getBigIntegerValue();
                 }
@@ -814,8 +813,8 @@ public class NumberDeserializers {
         }
     }
 
-    /* JADX INFO: renamed from: io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.deser.std.NumberDeserializers$1 */
-    static /* synthetic */ class C66931 {
+    /* JADX INFO: renamed from: io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.deser.std.NumberDeserializers$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$fasterxml$jackson$core$JsonParser$NumberType;
 
         static {

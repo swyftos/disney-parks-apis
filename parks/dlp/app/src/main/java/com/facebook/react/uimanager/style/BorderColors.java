@@ -2,10 +2,9 @@ package com.facebook.react.uimanager.style;
 
 import android.content.Context;
 import androidx.annotation.ColorInt;
+import com.disney.id.android.tracker.OneIDTrackerEvent;
 import com.facebook.react.modules.i18nmanager.I18nUtil;
 import com.facebook.react.uimanager.ViewProps;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
-import com.urbanairship.json.matchers.ExactValueMatcher;
 import java.util.Arrays;
 import kotlin.Metadata;
 import kotlin.jvm.JvmInline;
@@ -13,8 +12,8 @@ import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes3.dex */
-@Metadata(m1835d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0011\n\u0002\u0010\b\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0007\n\u0002\u0010\u000e\n\u0002\b\u0003\b\u0081@\u0018\u00002\u00020\u0001B\u0019\u0012\u0010\b\u0003\u0010\u0002\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00040\u0003¢\u0006\u0004\b\u0005\u0010\u0006J\u001d\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\u00042\u0006\u0010\r\u001a\u00020\u000e¢\u0006\u0004\b\u000f\u0010\u0010J\u001a\u0010\u0011\u001a\u00020\u00122\b\u0010\u0013\u001a\u0004\u0018\u00010\u0001HÖ\u0003¢\u0006\u0004\b\u0014\u0010\u0015J\u0010\u0010\u0016\u001a\u00020\u0004HÖ\u0001¢\u0006\u0004\b\u0017\u0010\u0018J\u0010\u0010\u0019\u001a\u00020\u001aHÖ\u0001¢\u0006\u0004\b\u001b\u0010\u001cR\u001b\u0010\u0002\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00040\u0003¢\u0006\n\n\u0002\u0010\t\u001a\u0004\b\u0007\u0010\b\u0088\u0001\u0002¨\u0006\u001d"}, m1836d2 = {"Lcom/facebook/react/uimanager/style/BorderColors;", "", "edgeColors", "", "", "constructor-impl", "([Ljava/lang/Integer;)[Ljava/lang/Integer;", "getEdgeColors", "()[Ljava/lang/Integer;", "[Ljava/lang/Integer;", "resolve", "Lcom/facebook/react/uimanager/style/ColorEdges;", ViewProps.LAYOUT_DIRECTION, "context", "Landroid/content/Context;", "resolve-impl", "([Ljava/lang/Integer;ILandroid/content/Context;)Lcom/facebook/react/uimanager/style/ColorEdges;", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "equals-impl", "([Ljava/lang/Integer;Ljava/lang/Object;)Z", "hashCode", "hashCode-impl", "([Ljava/lang/Integer;)I", "toString", "", "toString-impl", "([Ljava/lang/Integer;)Ljava/lang/String;", "ReactAndroid_release"}, m1837k = 1, m1838mv = {2, 0, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
+@Metadata(d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0011\n\u0002\u0010\b\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0007\n\u0002\u0010\u000e\n\u0002\b\u0003\b\u0081@\u0018\u00002\u00020\u0001B\u0019\u0012\u0010\b\u0003\u0010\u0002\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00040\u0003¢\u0006\u0004\b\u0005\u0010\u0006J\u001d\u0010\n\u001a\u00020\u000b2\u0006\u0010\f\u001a\u00020\u00042\u0006\u0010\r\u001a\u00020\u000e¢\u0006\u0004\b\u000f\u0010\u0010J\u001a\u0010\u0011\u001a\u00020\u00122\b\u0010\u0013\u001a\u0004\u0018\u00010\u0001HÖ\u0003¢\u0006\u0004\b\u0014\u0010\u0015J\u0010\u0010\u0016\u001a\u00020\u0004HÖ\u0001¢\u0006\u0004\b\u0017\u0010\u0018J\u0010\u0010\u0019\u001a\u00020\u001aHÖ\u0001¢\u0006\u0004\b\u001b\u0010\u001cR\u001b\u0010\u0002\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00040\u0003¢\u0006\n\n\u0002\u0010\t\u001a\u0004\b\u0007\u0010\b\u0088\u0001\u0002¨\u0006\u001d"}, d2 = {"Lcom/facebook/react/uimanager/style/BorderColors;", "", "edgeColors", "", "", "constructor-impl", "([Ljava/lang/Integer;)[Ljava/lang/Integer;", "getEdgeColors", "()[Ljava/lang/Integer;", "[Ljava/lang/Integer;", "resolve", "Lcom/facebook/react/uimanager/style/ColorEdges;", ViewProps.LAYOUT_DIRECTION, OneIDTrackerEvent.EVENT_PARAM_REPORTING_CONTEXT, "Landroid/content/Context;", "resolve-impl", "([Ljava/lang/Integer;ILandroid/content/Context;)Lcom/facebook/react/uimanager/style/ColorEdges;", "equals", "", "other", "equals-impl", "([Ljava/lang/Integer;Ljava/lang/Object;)Z", "hashCode", "hashCode-impl", "([Ljava/lang/Integer;)I", "toString", "", "toString-impl", "([Ljava/lang/Integer;)Ljava/lang/String;", "ReactAndroid_release"}, k = 1, mv = {2, 0, 0}, xi = 48)
 @JvmInline
 public final class BorderColors {
 
@@ -22,51 +21,51 @@ public final class BorderColors {
     private final Integer[] edgeColors;
 
     /* JADX INFO: renamed from: box-impl, reason: not valid java name */
-    public static final /* synthetic */ BorderColors m4485boximpl(Integer[] numArr) {
+    public static final /* synthetic */ BorderColors m1718boximpl(Integer[] numArr) {
         return new BorderColors(numArr);
     }
 
     @NotNull
     /* JADX INFO: renamed from: constructor-impl, reason: not valid java name */
-    public static Integer[] m4486constructorimpl(@ColorInt @NotNull Integer[] edgeColors) {
-        Intrinsics.checkNotNullParameter(edgeColors, "edgeColors");
-        return edgeColors;
+    public static Integer[] m1719constructorimpl(@ColorInt @NotNull Integer[] numArr) {
+        Intrinsics.checkNotNullParameter(numArr, "edgeColors");
+        return numArr;
     }
 
     /* JADX INFO: renamed from: equals-impl, reason: not valid java name */
-    public static boolean m4488equalsimpl(Integer[] numArr, Object obj) {
-        return (obj instanceof BorderColors) && Intrinsics.areEqual(numArr, ((BorderColors) obj).m4493unboximpl());
+    public static boolean m1721equalsimpl(Integer[] numArr, Object obj) {
+        return (obj instanceof BorderColors) && Intrinsics.areEqual(numArr, ((BorderColors) obj).m1726unboximpl());
     }
 
     /* JADX INFO: renamed from: equals-impl0, reason: not valid java name */
-    public static final boolean m4489equalsimpl0(Integer[] numArr, Integer[] numArr2) {
+    public static final boolean m1722equalsimpl0(Integer[] numArr, Integer[] numArr2) {
         return Intrinsics.areEqual(numArr, numArr2);
     }
 
     /* JADX INFO: renamed from: hashCode-impl, reason: not valid java name */
-    public static int m4490hashCodeimpl(Integer[] numArr) {
+    public static int m1723hashCodeimpl(Integer[] numArr) {
         return Arrays.hashCode(numArr);
     }
 
     /* JADX INFO: renamed from: toString-impl, reason: not valid java name */
-    public static String m4492toStringimpl(Integer[] numArr) {
+    public static String m1725toStringimpl(Integer[] numArr) {
         return "BorderColors(edgeColors=" + Arrays.toString(numArr) + ")";
     }
 
     public boolean equals(Object obj) {
-        return m4488equalsimpl(this.edgeColors, obj);
+        return m1721equalsimpl(this.edgeColors, obj);
     }
 
     public int hashCode() {
-        return m4490hashCodeimpl(this.edgeColors);
+        return m1723hashCodeimpl(this.edgeColors);
     }
 
     public String toString() {
-        return m4492toStringimpl(this.edgeColors);
+        return m1725toStringimpl(this.edgeColors);
     }
 
     /* JADX INFO: renamed from: unbox-impl, reason: not valid java name */
-    public final /* synthetic */ Integer[] m4493unboximpl() {
+    public final /* synthetic */ Integer[] m1726unboximpl() {
         return this.edgeColors;
     }
 
@@ -75,11 +74,11 @@ public final class BorderColors {
     }
 
     /* JADX INFO: renamed from: constructor-impl$default, reason: not valid java name */
-    public static /* synthetic */ Integer[] m4487constructorimpl$default(Integer[] numArr, int i, DefaultConstructorMarker defaultConstructorMarker) {
+    public static /* synthetic */ Integer[] m1720constructorimpl$default(Integer[] numArr, int i, DefaultConstructorMarker defaultConstructorMarker) {
         if ((i & 1) != 0) {
             numArr = new Integer[LogicalEdge.values().length];
         }
-        return m4486constructorimpl(numArr);
+        return m1719constructorimpl(numArr);
     }
 
     @NotNull
@@ -89,9 +88,9 @@ public final class BorderColors {
 
     @NotNull
     /* JADX INFO: renamed from: resolve-impl, reason: not valid java name */
-    public static final ColorEdges m4491resolveimpl(Integer[] numArr, int i, @NotNull Context context) {
+    public static final ColorEdges m1724resolveimpl(Integer[] numArr, int i, @NotNull Context context) {
         ColorEdges colorEdges;
-        Intrinsics.checkNotNullParameter(context, "context");
+        Intrinsics.checkNotNullParameter(context, OneIDTrackerEvent.EVENT_PARAM_REPORTING_CONTEXT);
         int iIntValue = -16777216;
         if (i == 0) {
             Integer num = numArr[LogicalEdge.START.ordinal()];

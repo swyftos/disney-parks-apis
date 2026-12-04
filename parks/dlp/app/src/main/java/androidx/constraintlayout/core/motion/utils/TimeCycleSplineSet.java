@@ -4,11 +4,10 @@ import androidx.camera.video.AudioStats;
 import androidx.constraintlayout.core.motion.CustomAttribute;
 import androidx.constraintlayout.core.motion.CustomVariable;
 import androidx.constraintlayout.core.motion.MotionWidget;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.lang.reflect.Array;
 import java.text.DecimalFormat;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public abstract class TimeCycleSplineSet {
     protected static final int CURVE_OFFSET = 2;
     protected static final int CURVE_PERIOD = 1;
@@ -141,7 +140,7 @@ public abstract class TimeCycleSplineSet {
                 float floatValue = keyCache.getFloatValue(motionWidget, this.mAttributeName, 0);
                 this.last_cycle = floatValue;
                 if (Float.isNaN(floatValue)) {
-                    this.last_cycle = BitmapDescriptorFactory.HUE_RED;
+                    this.last_cycle = 0.0f;
                 }
             }
             float f4 = (float) ((((double) this.last_cycle) + ((j2 * 1.0E-9d) * ((double) f2))) % 1.0d);
@@ -162,7 +161,7 @@ public abstract class TimeCycleSplineSet {
                 i++;
             }
             motionWidget.setInterpolatedValue(this.mConstraintAttributeList.valueAt(0), this.mCache);
-            if (f2 != BitmapDescriptorFactory.HUE_RED) {
+            if (f2 != 0.0f) {
                 this.mContinue = true;
             }
             return this.mContinue;
@@ -334,7 +333,7 @@ public abstract class TimeCycleSplineSet {
                 float floatValue = keyCache.getFloatValue(motionWidget, this.mAttributeName, 0);
                 this.last_cycle = floatValue;
                 if (Float.isNaN(floatValue)) {
-                    this.last_cycle = BitmapDescriptorFactory.HUE_RED;
+                    this.last_cycle = 0.0f;
                 }
             }
             float f4 = (float) ((((double) this.last_cycle) + ((j2 * 1.0E-9d) * ((double) f2))) % 1.0d);
@@ -355,7 +354,7 @@ public abstract class TimeCycleSplineSet {
                 i++;
             }
             this.mConstraintAttributeList.valueAt(0).setInterpolatedValue(motionWidget, this.mCache);
-            if (f2 != BitmapDescriptorFactory.HUE_RED) {
+            if (f2 != 0.0f) {
                 this.mContinue = true;
             }
             return this.mContinue;

@@ -1,14 +1,13 @@
 package org.bouncycastle.mime;
 
-import com.google.common.base.Ascii;
 import java.io.FilterOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 import org.bouncycastle.mime.smime.SMimeParserContext;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class CanonicalOutputStream extends FilterOutputStream {
-    protected static byte[] newline = {Ascii.f3522CR, 10};
+    protected static byte[] newline = {13, 10};
     private final boolean is7Bit;
     protected int lastb;
 

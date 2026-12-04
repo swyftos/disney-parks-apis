@@ -43,7 +43,7 @@ import java.util.concurrent.ConcurrentMap;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicLongArray;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class Gson {
     static final Strictness DEFAULT_STRICTNESS = null;
     final List builderFactories;
@@ -450,11 +450,11 @@ public final class Gson {
                     jsonWriter.setStrictness(strictness);
                     jsonWriter.setHtmlSafe(zIsHtmlSafe);
                     jsonWriter.setSerializeNulls(serializeNulls);
-                } catch (IOException e) {
-                    throw new JsonIOException(e);
+                } catch (AssertionError e) {
+                    throw new AssertionError("AssertionError (GSON 2.13.2): " + e.getMessage(), e);
                 }
-            } catch (AssertionError e2) {
-                throw new AssertionError("AssertionError (GSON 2.13.2): " + e2.getMessage(), e2);
+            } catch (IOException e2) {
+                throw new JsonIOException(e2);
             }
         } catch (Throwable th) {
             jsonWriter.setStrictness(strictness);
@@ -601,21 +601,21 @@ public final class Gson {
                             jsonReader.setStrictness(strictness);
                             return null;
                         }
-                    } catch (AssertionError e2) {
-                        throw new AssertionError("AssertionError (GSON 2.13.2): " + e2.getMessage(), e2);
-                    } catch (IllegalStateException e3) {
-                        throw new JsonSyntaxException(e3);
+                    } catch (EOFException e2) {
+                        e = e2;
+                        z = true;
                     }
-                } catch (IOException e4) {
-                    throw new JsonSyntaxException(e4);
+                } catch (IOException e3) {
+                    throw new JsonSyntaxException(e3);
                 }
-            } catch (Throwable th) {
-                jsonReader.setStrictness(strictness);
-                throw th;
+            } catch (AssertionError e4) {
+                throw new AssertionError("AssertionError (GSON 2.13.2): " + e4.getMessage(), e4);
+            } catch (IllegalStateException e5) {
+                throw new JsonSyntaxException(e5);
             }
-        } catch (EOFException e5) {
-            e = e5;
-            z = true;
+        } catch (Throwable th) {
+            jsonReader.setStrictness(strictness);
+            throw th;
         }
     }
 

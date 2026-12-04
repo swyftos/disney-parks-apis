@@ -1,6 +1,6 @@
 package com.michaelflisar.lumberjack;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public enum FileLoggingMode {
     DAILY_ROLLOVER("%d"),
     MONTHLY_ROLLOVER("%d{yyyy/MM}/"),

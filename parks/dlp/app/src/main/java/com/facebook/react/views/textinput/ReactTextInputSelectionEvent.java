@@ -6,7 +6,7 @@ import com.facebook.react.bridge.WritableMap;
 import com.facebook.react.uimanager.ViewProps;
 import com.facebook.react.uimanager.events.Event;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 class ReactTextInputSelectionEvent extends Event<ReactTextInputSelectionEvent> {
     private static final String EVENT_NAME = "topSelectionChange";
     private int mSelectionEnd;
@@ -30,8 +30,7 @@ class ReactTextInputSelectionEvent extends Event<ReactTextInputSelectionEvent> {
 
     @Override // com.facebook.react.uimanager.events.Event
     @Nullable
-    /* JADX INFO: renamed from: getEventData */
-    protected WritableMap getData() {
+    protected WritableMap getEventData() {
         WritableMap writableMapCreateMap = Arguments.createMap();
         WritableMap writableMapCreateMap2 = Arguments.createMap();
         writableMapCreateMap2.putInt(ViewProps.END, this.mSelectionEnd);

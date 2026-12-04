@@ -2,7 +2,7 @@ package com.google.common.util.concurrent;
 
 import com.google.common.base.Preconditions;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class Platform {
     static boolean isInstanceOfThrowableClass(Throwable th, Class cls) {
         return cls.isInstance(th);

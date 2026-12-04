@@ -7,23 +7,21 @@ import org.hamcrest.Matcher;
 import org.hamcrest.core.AnyOf;
 import org.hamcrest.core.IsNull;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class IsEmptyString extends BaseMatcher<String> {
     private static final IsEmptyString INSTANCE;
     private static final Matcher NULL_OR_EMPTY_INSTANCE;
 
     static {
-        IsEmptyString isEmptyString = new IsEmptyString();
+        Matcher isEmptyString = new IsEmptyString();
         INSTANCE = isEmptyString;
-        NULL_OR_EMPTY_INSTANCE = AnyOf.anyOf(IsNull.nullValue(), isEmptyString);
+        NULL_OR_EMPTY_INSTANCE = AnyOf.anyOf(new Matcher[]{IsNull.nullValue(), isEmptyString});
     }
 
-    @Override // org.hamcrest.Matcher
     public boolean matches(Object obj) {
         return obj != null && (obj instanceof String) && ((String) obj).equals("");
     }
 
-    @Override // org.hamcrest.SelfDescribing
     public void describeTo(Description description) {
         description.appendText("an empty string");
     }

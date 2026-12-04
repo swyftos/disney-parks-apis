@@ -14,7 +14,7 @@ import com.facebook.soloader.SoLoader;
 import com.swmansion.reanimated.NativeWorkletsModuleSpec;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @ReactModule(name = NativeWorkletsModuleSpec.NAME)
 public class WorkletsModule extends NativeWorkletsModuleSpec {
     private final AndroidUIScheduler mAndroidUIScheduler;
@@ -57,7 +57,6 @@ public class WorkletsModule extends NativeWorkletsModuleSpec {
         return true;
     }
 
-    @Override // com.facebook.react.bridge.BaseJavaModule, com.facebook.react.bridge.NativeModule, com.facebook.react.turbomodule.core.interfaces.TurboModule
     public void invalidate() {
         invalidateCpp();
         this.mAndroidUIScheduler.deactivate();

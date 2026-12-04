@@ -32,10 +32,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.annotation.RestrictTo;
-import androidx.camera.video.AudioStats;
 import androidx.core.util.Preconditions;
 import androidx.core.view.ViewCompat;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.animation.AnimationUtils;
 import com.google.android.material.canvas.CanvasCompat;
 import com.google.android.material.internal.ViewUtils;
@@ -45,7 +43,7 @@ import com.google.android.material.shape.Shapeable;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @RequiresApi(21)
 public final class MaterialContainerTransform extends Transition {
     private static final ProgressThresholdsGroup DEFAULT_RETURN_THRESHOLDS;
@@ -87,7 +85,7 @@ public final class MaterialContainerTransform extends Transition {
     private int startViewId;
     private int transitionDirection;
     private static final String[] TRANSITION_PROPS = {"materialContainerTransition:bounds", "materialContainerTransition:shapeAppearance"};
-    private static final ProgressThresholdsGroup DEFAULT_ENTER_THRESHOLDS = new ProgressThresholdsGroup(new ProgressThresholds(BitmapDescriptorFactory.HUE_RED, 0.25f), new ProgressThresholds(BitmapDescriptorFactory.HUE_RED, 1.0f), new ProgressThresholds(BitmapDescriptorFactory.HUE_RED, 1.0f), new ProgressThresholds(BitmapDescriptorFactory.HUE_RED, 0.75f));
+    private static final ProgressThresholdsGroup DEFAULT_ENTER_THRESHOLDS = new ProgressThresholdsGroup(new ProgressThresholds(0.0f, 0.25f), new ProgressThresholds(0.0f, 1.0f), new ProgressThresholds(0.0f, 1.0f), new ProgressThresholds(0.0f, 0.75f));
     private static final ProgressThresholdsGroup DEFAULT_ENTER_THRESHOLDS_ARC = new ProgressThresholdsGroup(new ProgressThresholds(0.1f, 0.4f), new ProgressThresholds(0.1f, 1.0f), new ProgressThresholds(0.1f, 1.0f), new ProgressThresholds(0.1f, 0.9f));
 
     @Retention(RetentionPolicy.SOURCE)
@@ -106,8 +104,8 @@ public final class MaterialContainerTransform extends Transition {
     }
 
     static {
-        DEFAULT_RETURN_THRESHOLDS = new ProgressThresholdsGroup(new ProgressThresholds(0.6f, 0.9f), new ProgressThresholds(BitmapDescriptorFactory.HUE_RED, 1.0f), new ProgressThresholds(BitmapDescriptorFactory.HUE_RED, 0.9f), new ProgressThresholds(0.3f, 0.9f));
-        DEFAULT_RETURN_THRESHOLDS_ARC = new ProgressThresholdsGroup(new ProgressThresholds(0.6f, 0.9f), new ProgressThresholds(BitmapDescriptorFactory.HUE_RED, 0.9f), new ProgressThresholds(BitmapDescriptorFactory.HUE_RED, 0.9f), new ProgressThresholds(0.2f, 0.9f));
+        DEFAULT_RETURN_THRESHOLDS = new ProgressThresholdsGroup(new ProgressThresholds(0.6f, 0.9f), new ProgressThresholds(0.0f, 1.0f), new ProgressThresholds(0.0f, 0.9f), new ProgressThresholds(0.3f, 0.9f));
+        DEFAULT_RETURN_THRESHOLDS_ARC = new ProgressThresholdsGroup(new ProgressThresholds(0.6f, 0.9f), new ProgressThresholds(0.0f, 0.9f), new ProgressThresholds(0.0f, 0.9f), new ProgressThresholds(0.2f, 0.9f));
     }
 
     public MaterialContainerTransform() {
@@ -467,7 +465,7 @@ public final class MaterialContainerTransform extends Transition {
                 }
                 final TransitionDrawable transitionDrawable = new TransitionDrawable(getPathMotion(), view2, rectF, shapeAppearanceModel, getElevationOrDefault(this.startElevation, view2), view3, rectF2, shapeAppearanceModel2, getElevationOrDefault(this.endElevation, view3), this.containerColor, this.startContainerColor, this.endContainerColor, this.scrimColor, zIsEntering, this.elevationShadowEnabled, FadeModeEvaluators.get(this.fadeMode, zIsEntering), FitModeEvaluators.get(this.fitMode, zIsEntering, rectF, rectF2), buildThresholdsGroup(zIsEntering), this.drawDebugEnabled);
                 transitionDrawable.setBounds(Math.round(rectFCalculateDrawableBounds.left), Math.round(rectFCalculateDrawableBounds.top), Math.round(rectFCalculateDrawableBounds.right), Math.round(rectFCalculateDrawableBounds.bottom));
-                ValueAnimator valueAnimatorOfFloat = ValueAnimator.ofFloat(BitmapDescriptorFactory.HUE_RED, 1.0f);
+                ValueAnimator valueAnimatorOfFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
                 valueAnimatorOfFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.google.android.material.transition.platform.MaterialContainerTransform.1
                     @Override // android.animation.ValueAnimator.AnimatorUpdateListener
                     public void onAnimationUpdate(ValueAnimator valueAnimator) {
@@ -478,8 +476,8 @@ public final class MaterialContainerTransform extends Transition {
                     @Override // com.google.android.material.transition.platform.TransitionListenerAdapter, android.transition.Transition.TransitionListener
                     public void onTransitionStart(Transition transition) {
                         ViewUtils.getOverlay(viewFindAncestorById).add(transitionDrawable);
-                        view2.setAlpha(BitmapDescriptorFactory.HUE_RED);
-                        view3.setAlpha(BitmapDescriptorFactory.HUE_RED);
+                        view2.setAlpha(0.0f);
+                        view3.setAlpha(0.0f);
                     }
 
                     @Override // com.google.android.material.transition.platform.TransitionListenerAdapter, android.transition.Transition.TransitionListener
@@ -518,7 +516,7 @@ public final class MaterialContainerTransform extends Transition {
             locationOnScreen.offset(f, f2);
             return locationOnScreen;
         }
-        return new RectF(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED, view.getWidth(), view.getHeight());
+        return new RectF(0.0f, 0.0f, view.getWidth(), view.getHeight());
     }
 
     private boolean isEntering(RectF rectF, RectF rectF2) {
@@ -653,7 +651,7 @@ public final class MaterialContainerTransform extends Transition {
             paint4.setShader(TransitionUtils.createColorShader(i4));
             paint5.setStyle(Paint.Style.STROKE);
             paint5.setStrokeWidth(10.0f);
-            updateProgress(BitmapDescriptorFactory.HUE_RED);
+            updateProgress(0.0f);
         }
 
         @Override // android.graphics.drawable.Drawable
@@ -662,7 +660,7 @@ public final class MaterialContainerTransform extends Transition {
                 canvas.drawRect(getBounds(), this.scrimPaint);
             }
             int iSave = this.drawDebugEnabled ? canvas.save() : -1;
-            if (this.elevationShadowEnabled && this.currentElevation > BitmapDescriptorFactory.HUE_RED) {
+            if (this.elevationShadowEnabled && this.currentElevation > 0.0f) {
                 drawElevationShadow(canvas);
             }
             this.maskEvaluator.clip(canvas);
@@ -753,12 +751,12 @@ public final class MaterialContainerTransform extends Transition {
             float f2;
             float f3;
             this.progress = f;
-            this.scrimPaint.setAlpha((int) (this.entering ? TransitionUtils.lerp(BitmapDescriptorFactory.HUE_RED, 255.0f, f) : TransitionUtils.lerp(255.0f, BitmapDescriptorFactory.HUE_RED, f)));
+            this.scrimPaint.setAlpha((int) (this.entering ? TransitionUtils.lerp(0.0f, 255.0f, f) : TransitionUtils.lerp(255.0f, 0.0f, f)));
             this.motionPathMeasure.getPosTan(this.motionPathLength * f, this.motionPathPosition, null);
             float[] fArr = this.motionPathPosition;
             float f4 = fArr[0];
             float f5 = fArr[1];
-            if (f > 1.0f || f < BitmapDescriptorFactory.HUE_RED) {
+            if (f > 1.0f || f < 0.0f) {
                 if (f > 1.0f) {
                     f3 = (f - 1.0f) / 0.00999999f;
                     f2 = 0.99f;
@@ -788,7 +786,7 @@ public final class MaterialContainerTransform extends Transition {
             float fFloatValue2 = ((Float) Preconditions.checkNotNull(Float.valueOf(this.progressThresholds.scaleMask.end))).floatValue();
             boolean zShouldMaskStartBounds = this.fitModeEvaluator.shouldMaskStartBounds(this.fitModeResult);
             RectF rectF3 = zShouldMaskStartBounds ? this.currentStartBoundsMasked : this.currentEndBoundsMasked;
-            float fLerp = TransitionUtils.lerp(BitmapDescriptorFactory.HUE_RED, 1.0f, fFloatValue, fFloatValue2, f);
+            float fLerp = TransitionUtils.lerp(0.0f, 1.0f, fFloatValue, fFloatValue2, f);
             if (!zShouldMaskStartBounds) {
                 fLerp = 1.0f - fLerp;
             }
@@ -826,7 +824,7 @@ public final class MaterialContainerTransform extends Transition {
 
         private void drawDebugCumulativePath(Canvas canvas, RectF rectF, Path path, int i) {
             PointF motionPathPoint = getMotionPathPoint(rectF);
-            if (this.progress == BitmapDescriptorFactory.HUE_RED) {
+            if (this.progress == 0.0f) {
                 path.reset();
                 path.moveTo(motionPathPoint.x, motionPathPoint.y);
             } else {
@@ -846,17 +844,17 @@ public final class MaterialContainerTransform extends Transition {
         private final float end;
         private final float start;
 
-        public ProgressThresholds(@FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d) float f, @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d) float f2) {
+        public ProgressThresholds(@FloatRange(from = 0.0d, to = 1.0d) float f, @FloatRange(from = 0.0d, to = 1.0d) float f2) {
             this.start = f;
             this.end = f2;
         }
 
-        @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d)
+        @FloatRange(from = 0.0d, to = 1.0d)
         public float getStart() {
             return this.start;
         }
 
-        @FloatRange(from = AudioStats.AUDIO_AMPLITUDE_NONE, m3to = 1.0d)
+        @FloatRange(from = 0.0d, to = 1.0d)
         public float getEnd() {
             return this.end;
         }

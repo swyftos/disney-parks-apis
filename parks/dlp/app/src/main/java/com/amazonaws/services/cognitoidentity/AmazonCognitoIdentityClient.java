@@ -110,7 +110,7 @@ import com.amazonaws.util.AWSRequestMetrics;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class AmazonCognitoIdentityClient extends AmazonWebServiceClient implements AmazonCognitoIdentity {
     private AWSCredentialsProvider awsCredentialsProvider;
     protected List<JsonErrorUnmarshaller> jsonErrorUnmarshallers;
@@ -217,7 +217,6 @@ public class AmazonCognitoIdentityClient extends AmazonWebServiceClient implemen
                 }
             } catch (Throwable th3) {
                 th = th3;
-                r4 = createIdentityPoolRequest;
                 response = null;
                 awsRequestMetrics.endEvent(AWSRequestMetrics.Field.ClientExecuteTime);
                 endClientExecution(awsRequestMetrics, r4, response, true);
@@ -225,6 +224,7 @@ public class AmazonCognitoIdentityClient extends AmazonWebServiceClient implemen
             }
         } catch (Throwable th4) {
             th = th4;
+            r4 = createIdentityPoolRequest;
             response = null;
             awsRequestMetrics.endEvent(AWSRequestMetrics.Field.ClientExecuteTime);
             endClientExecution(awsRequestMetrics, r4, response, true);
@@ -269,7 +269,6 @@ public class AmazonCognitoIdentityClient extends AmazonWebServiceClient implemen
                 }
             } catch (Throwable th3) {
                 th = th3;
-                r4 = deleteIdentitiesRequest;
                 response = null;
                 awsRequestMetrics.endEvent(AWSRequestMetrics.Field.ClientExecuteTime);
                 endClientExecution(awsRequestMetrics, r4, response, true);
@@ -277,6 +276,7 @@ public class AmazonCognitoIdentityClient extends AmazonWebServiceClient implemen
             }
         } catch (Throwable th4) {
             th = th4;
+            r4 = deleteIdentitiesRequest;
             response = null;
             awsRequestMetrics.endEvent(AWSRequestMetrics.Field.ClientExecuteTime);
             endClientExecution(awsRequestMetrics, r4, response, true);
@@ -317,13 +317,13 @@ public class AmazonCognitoIdentityClient extends AmazonWebServiceClient implemen
                 }
             } catch (Throwable th3) {
                 th = th3;
-                deleteIdentityPoolRequest = 0;
                 awsRequestMetrics.endEvent(AWSRequestMetrics.Field.ClientExecuteTime);
                 endClientExecution(awsRequestMetrics, deleteIdentityPoolRequest, null, true);
                 throw th;
             }
         } catch (Throwable th4) {
             th = th4;
+            deleteIdentityPoolRequest = 0;
             awsRequestMetrics.endEvent(AWSRequestMetrics.Field.ClientExecuteTime);
             endClientExecution(awsRequestMetrics, deleteIdentityPoolRequest, null, true);
             throw th;
@@ -367,7 +367,6 @@ public class AmazonCognitoIdentityClient extends AmazonWebServiceClient implemen
                 }
             } catch (Throwable th3) {
                 th = th3;
-                r4 = describeIdentityRequest;
                 response = null;
                 awsRequestMetrics.endEvent(AWSRequestMetrics.Field.ClientExecuteTime);
                 endClientExecution(awsRequestMetrics, r4, response, true);
@@ -375,6 +374,7 @@ public class AmazonCognitoIdentityClient extends AmazonWebServiceClient implemen
             }
         } catch (Throwable th4) {
             th = th4;
+            r4 = describeIdentityRequest;
             response = null;
             awsRequestMetrics.endEvent(AWSRequestMetrics.Field.ClientExecuteTime);
             endClientExecution(awsRequestMetrics, r4, response, true);
@@ -419,7 +419,6 @@ public class AmazonCognitoIdentityClient extends AmazonWebServiceClient implemen
                 }
             } catch (Throwable th3) {
                 th = th3;
-                r4 = describeIdentityPoolRequest;
                 response = null;
                 awsRequestMetrics.endEvent(AWSRequestMetrics.Field.ClientExecuteTime);
                 endClientExecution(awsRequestMetrics, r4, response, true);
@@ -427,6 +426,7 @@ public class AmazonCognitoIdentityClient extends AmazonWebServiceClient implemen
             }
         } catch (Throwable th4) {
             th = th4;
+            r4 = describeIdentityPoolRequest;
             response = null;
             awsRequestMetrics.endEvent(AWSRequestMetrics.Field.ClientExecuteTime);
             endClientExecution(awsRequestMetrics, r4, response, true);
@@ -471,7 +471,6 @@ public class AmazonCognitoIdentityClient extends AmazonWebServiceClient implemen
                 }
             } catch (Throwable th3) {
                 th = th3;
-                r4 = getCredentialsForIdentityRequest;
                 response = null;
                 awsRequestMetrics.endEvent(AWSRequestMetrics.Field.ClientExecuteTime);
                 endClientExecution(awsRequestMetrics, r4, response, true);
@@ -479,6 +478,7 @@ public class AmazonCognitoIdentityClient extends AmazonWebServiceClient implemen
             }
         } catch (Throwable th4) {
             th = th4;
+            r4 = getCredentialsForIdentityRequest;
             response = null;
             awsRequestMetrics.endEvent(AWSRequestMetrics.Field.ClientExecuteTime);
             endClientExecution(awsRequestMetrics, r4, response, true);
@@ -523,7 +523,6 @@ public class AmazonCognitoIdentityClient extends AmazonWebServiceClient implemen
                 }
             } catch (Throwable th3) {
                 th = th3;
-                r4 = getIdRequest;
                 response = null;
                 awsRequestMetrics.endEvent(AWSRequestMetrics.Field.ClientExecuteTime);
                 endClientExecution(awsRequestMetrics, r4, response, true);
@@ -531,6 +530,7 @@ public class AmazonCognitoIdentityClient extends AmazonWebServiceClient implemen
             }
         } catch (Throwable th4) {
             th = th4;
+            r4 = getIdRequest;
             response = null;
             awsRequestMetrics.endEvent(AWSRequestMetrics.Field.ClientExecuteTime);
             endClientExecution(awsRequestMetrics, r4, response, true);
@@ -575,7 +575,6 @@ public class AmazonCognitoIdentityClient extends AmazonWebServiceClient implemen
                 }
             } catch (Throwable th3) {
                 th = th3;
-                r4 = getIdentityPoolRolesRequest;
                 response = null;
                 awsRequestMetrics.endEvent(AWSRequestMetrics.Field.ClientExecuteTime);
                 endClientExecution(awsRequestMetrics, r4, response, true);
@@ -583,6 +582,7 @@ public class AmazonCognitoIdentityClient extends AmazonWebServiceClient implemen
             }
         } catch (Throwable th4) {
             th = th4;
+            r4 = getIdentityPoolRolesRequest;
             response = null;
             awsRequestMetrics.endEvent(AWSRequestMetrics.Field.ClientExecuteTime);
             endClientExecution(awsRequestMetrics, r4, response, true);
@@ -627,7 +627,6 @@ public class AmazonCognitoIdentityClient extends AmazonWebServiceClient implemen
                 }
             } catch (Throwable th3) {
                 th = th3;
-                r4 = getOpenIdTokenRequest;
                 response = null;
                 awsRequestMetrics.endEvent(AWSRequestMetrics.Field.ClientExecuteTime);
                 endClientExecution(awsRequestMetrics, r4, response, true);
@@ -635,6 +634,7 @@ public class AmazonCognitoIdentityClient extends AmazonWebServiceClient implemen
             }
         } catch (Throwable th4) {
             th = th4;
+            r4 = getOpenIdTokenRequest;
             response = null;
             awsRequestMetrics.endEvent(AWSRequestMetrics.Field.ClientExecuteTime);
             endClientExecution(awsRequestMetrics, r4, response, true);
@@ -679,7 +679,6 @@ public class AmazonCognitoIdentityClient extends AmazonWebServiceClient implemen
                 }
             } catch (Throwable th3) {
                 th = th3;
-                r4 = getOpenIdTokenForDeveloperIdentityRequest;
                 response = null;
                 awsRequestMetrics.endEvent(AWSRequestMetrics.Field.ClientExecuteTime);
                 endClientExecution(awsRequestMetrics, r4, response, true);
@@ -687,6 +686,7 @@ public class AmazonCognitoIdentityClient extends AmazonWebServiceClient implemen
             }
         } catch (Throwable th4) {
             th = th4;
+            r4 = getOpenIdTokenForDeveloperIdentityRequest;
             response = null;
             awsRequestMetrics.endEvent(AWSRequestMetrics.Field.ClientExecuteTime);
             endClientExecution(awsRequestMetrics, r4, response, true);
@@ -731,7 +731,6 @@ public class AmazonCognitoIdentityClient extends AmazonWebServiceClient implemen
                 }
             } catch (Throwable th3) {
                 th = th3;
-                r4 = listIdentitiesRequest;
                 response = null;
                 awsRequestMetrics.endEvent(AWSRequestMetrics.Field.ClientExecuteTime);
                 endClientExecution(awsRequestMetrics, r4, response, true);
@@ -739,6 +738,7 @@ public class AmazonCognitoIdentityClient extends AmazonWebServiceClient implemen
             }
         } catch (Throwable th4) {
             th = th4;
+            r4 = listIdentitiesRequest;
             response = null;
             awsRequestMetrics.endEvent(AWSRequestMetrics.Field.ClientExecuteTime);
             endClientExecution(awsRequestMetrics, r4, response, true);
@@ -783,7 +783,6 @@ public class AmazonCognitoIdentityClient extends AmazonWebServiceClient implemen
                 }
             } catch (Throwable th3) {
                 th = th3;
-                r4 = listIdentityPoolsRequest;
                 response = null;
                 awsRequestMetrics.endEvent(AWSRequestMetrics.Field.ClientExecuteTime);
                 endClientExecution(awsRequestMetrics, r4, response, true);
@@ -791,6 +790,7 @@ public class AmazonCognitoIdentityClient extends AmazonWebServiceClient implemen
             }
         } catch (Throwable th4) {
             th = th4;
+            r4 = listIdentityPoolsRequest;
             response = null;
             awsRequestMetrics.endEvent(AWSRequestMetrics.Field.ClientExecuteTime);
             endClientExecution(awsRequestMetrics, r4, response, true);
@@ -835,7 +835,6 @@ public class AmazonCognitoIdentityClient extends AmazonWebServiceClient implemen
                 }
             } catch (Throwable th3) {
                 th = th3;
-                r4 = listTagsForResourceRequest;
                 response = null;
                 awsRequestMetrics.endEvent(AWSRequestMetrics.Field.ClientExecuteTime);
                 endClientExecution(awsRequestMetrics, r4, response, true);
@@ -843,6 +842,7 @@ public class AmazonCognitoIdentityClient extends AmazonWebServiceClient implemen
             }
         } catch (Throwable th4) {
             th = th4;
+            r4 = listTagsForResourceRequest;
             response = null;
             awsRequestMetrics.endEvent(AWSRequestMetrics.Field.ClientExecuteTime);
             endClientExecution(awsRequestMetrics, r4, response, true);
@@ -887,7 +887,6 @@ public class AmazonCognitoIdentityClient extends AmazonWebServiceClient implemen
                 }
             } catch (Throwable th3) {
                 th = th3;
-                r4 = lookupDeveloperIdentityRequest;
                 response = null;
                 awsRequestMetrics.endEvent(AWSRequestMetrics.Field.ClientExecuteTime);
                 endClientExecution(awsRequestMetrics, r4, response, true);
@@ -895,6 +894,7 @@ public class AmazonCognitoIdentityClient extends AmazonWebServiceClient implemen
             }
         } catch (Throwable th4) {
             th = th4;
+            r4 = lookupDeveloperIdentityRequest;
             response = null;
             awsRequestMetrics.endEvent(AWSRequestMetrics.Field.ClientExecuteTime);
             endClientExecution(awsRequestMetrics, r4, response, true);
@@ -939,7 +939,6 @@ public class AmazonCognitoIdentityClient extends AmazonWebServiceClient implemen
                 }
             } catch (Throwable th3) {
                 th = th3;
-                r4 = mergeDeveloperIdentitiesRequest;
                 response = null;
                 awsRequestMetrics.endEvent(AWSRequestMetrics.Field.ClientExecuteTime);
                 endClientExecution(awsRequestMetrics, r4, response, true);
@@ -947,6 +946,7 @@ public class AmazonCognitoIdentityClient extends AmazonWebServiceClient implemen
             }
         } catch (Throwable th4) {
             th = th4;
+            r4 = mergeDeveloperIdentitiesRequest;
             response = null;
             awsRequestMetrics.endEvent(AWSRequestMetrics.Field.ClientExecuteTime);
             endClientExecution(awsRequestMetrics, r4, response, true);
@@ -987,13 +987,13 @@ public class AmazonCognitoIdentityClient extends AmazonWebServiceClient implemen
                 }
             } catch (Throwable th3) {
                 th = th3;
-                setIdentityPoolRolesRequest = 0;
                 awsRequestMetrics.endEvent(AWSRequestMetrics.Field.ClientExecuteTime);
                 endClientExecution(awsRequestMetrics, setIdentityPoolRolesRequest, null, true);
                 throw th;
             }
         } catch (Throwable th4) {
             th = th4;
+            setIdentityPoolRolesRequest = 0;
             awsRequestMetrics.endEvent(AWSRequestMetrics.Field.ClientExecuteTime);
             endClientExecution(awsRequestMetrics, setIdentityPoolRolesRequest, null, true);
             throw th;
@@ -1037,7 +1037,6 @@ public class AmazonCognitoIdentityClient extends AmazonWebServiceClient implemen
                 }
             } catch (Throwable th3) {
                 th = th3;
-                r4 = tagResourceRequest;
                 response = null;
                 awsRequestMetrics.endEvent(AWSRequestMetrics.Field.ClientExecuteTime);
                 endClientExecution(awsRequestMetrics, r4, response, true);
@@ -1045,6 +1044,7 @@ public class AmazonCognitoIdentityClient extends AmazonWebServiceClient implemen
             }
         } catch (Throwable th4) {
             th = th4;
+            r4 = tagResourceRequest;
             response = null;
             awsRequestMetrics.endEvent(AWSRequestMetrics.Field.ClientExecuteTime);
             endClientExecution(awsRequestMetrics, r4, response, true);
@@ -1085,13 +1085,13 @@ public class AmazonCognitoIdentityClient extends AmazonWebServiceClient implemen
                 }
             } catch (Throwable th3) {
                 th = th3;
-                unlinkDeveloperIdentityRequest = 0;
                 awsRequestMetrics.endEvent(AWSRequestMetrics.Field.ClientExecuteTime);
                 endClientExecution(awsRequestMetrics, unlinkDeveloperIdentityRequest, null, true);
                 throw th;
             }
         } catch (Throwable th4) {
             th = th4;
+            unlinkDeveloperIdentityRequest = 0;
             awsRequestMetrics.endEvent(AWSRequestMetrics.Field.ClientExecuteTime);
             endClientExecution(awsRequestMetrics, unlinkDeveloperIdentityRequest, null, true);
             throw th;
@@ -1131,13 +1131,13 @@ public class AmazonCognitoIdentityClient extends AmazonWebServiceClient implemen
                 }
             } catch (Throwable th3) {
                 th = th3;
-                unlinkIdentityRequest = 0;
                 awsRequestMetrics.endEvent(AWSRequestMetrics.Field.ClientExecuteTime);
                 endClientExecution(awsRequestMetrics, unlinkIdentityRequest, null, true);
                 throw th;
             }
         } catch (Throwable th4) {
             th = th4;
+            unlinkIdentityRequest = 0;
             awsRequestMetrics.endEvent(AWSRequestMetrics.Field.ClientExecuteTime);
             endClientExecution(awsRequestMetrics, unlinkIdentityRequest, null, true);
             throw th;
@@ -1181,7 +1181,6 @@ public class AmazonCognitoIdentityClient extends AmazonWebServiceClient implemen
                 }
             } catch (Throwable th3) {
                 th = th3;
-                r4 = untagResourceRequest;
                 response = null;
                 awsRequestMetrics.endEvent(AWSRequestMetrics.Field.ClientExecuteTime);
                 endClientExecution(awsRequestMetrics, r4, response, true);
@@ -1189,6 +1188,7 @@ public class AmazonCognitoIdentityClient extends AmazonWebServiceClient implemen
             }
         } catch (Throwable th4) {
             th = th4;
+            r4 = untagResourceRequest;
             response = null;
             awsRequestMetrics.endEvent(AWSRequestMetrics.Field.ClientExecuteTime);
             endClientExecution(awsRequestMetrics, r4, response, true);
@@ -1233,7 +1233,6 @@ public class AmazonCognitoIdentityClient extends AmazonWebServiceClient implemen
                 }
             } catch (Throwable th3) {
                 th = th3;
-                r4 = updateIdentityPoolRequest;
                 response = null;
                 awsRequestMetrics.endEvent(AWSRequestMetrics.Field.ClientExecuteTime);
                 endClientExecution(awsRequestMetrics, r4, response, true);
@@ -1241,6 +1240,7 @@ public class AmazonCognitoIdentityClient extends AmazonWebServiceClient implemen
             }
         } catch (Throwable th4) {
             th = th4;
+            r4 = updateIdentityPoolRequest;
             response = null;
             awsRequestMetrics.endEvent(AWSRequestMetrics.Field.ClientExecuteTime);
             endClientExecution(awsRequestMetrics, r4, response, true);

@@ -2,7 +2,7 @@ package com.google.android.gms.internal.base;
 
 import android.graphics.drawable.Drawable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zah extends Drawable.ConstantState {
     @Override // android.graphics.drawable.Drawable.ConstantState
     public final int getChangingConfigurations() {

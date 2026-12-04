@@ -6,7 +6,7 @@ import io.reactivex.functions.BiPredicate;
 import io.reactivex.functions.Function;
 import io.reactivex.internal.observers.BasicFuseableObserver;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class ObservableDistinctUntilChanged<T, K> extends AbstractObservableWithUpstream {
     final BiPredicate comparer;
     final Function keySelector;
@@ -70,7 +70,7 @@ public final class ObservableDistinctUntilChanged<T, K> extends AbstractObservab
         @Override // io.reactivex.internal.fuseable.SimpleQueue
         public Object poll() throws Exception {
             while (true) {
-                T tPoll = this.f3842qd.poll();
+                T tPoll = this.qd.poll();
                 if (tPoll == null) {
                     return null;
                 }

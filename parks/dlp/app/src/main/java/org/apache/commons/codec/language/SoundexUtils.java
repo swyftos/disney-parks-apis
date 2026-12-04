@@ -3,7 +3,7 @@ package org.apache.commons.codec.language;
 import java.util.Locale;
 import org.apache.commons.codec.StringEncoder;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 abstract class SoundexUtils {
     static String clean(String str) {
         if (str == null || str.length() == 0) {

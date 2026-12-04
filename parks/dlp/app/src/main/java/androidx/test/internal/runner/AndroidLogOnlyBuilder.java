@@ -13,7 +13,7 @@ import org.junit.internal.runners.SuiteMethod;
 import org.junit.runner.Runner;
 import org.junit.runners.model.RunnerBuilder;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class AndroidLogOnlyBuilder extends RunnerBuilder {
     private final AndroidRunnerBuilder builder;
     private int runnerCount = 0;
@@ -26,12 +26,11 @@ class AndroidLogOnlyBuilder extends RunnerBuilder {
         this.builder = new AndroidRunnerBuilder(this, androidRunnerParams, z, list);
     }
 
-    @Override // org.junit.runners.model.RunnerBuilder
-    public Runner runnerForClass(Class cls) throws Exception {
+    public Runner runnerForClass(Class cls) {
         this.runnerCount++;
         if (AndroidRunnerBuilderUtil.isJUnit3Test(cls)) {
             if (!this.scanningPath || AndroidRunnerBuilderUtil.hasJUnit3TestMethod(cls)) {
-                return new JUnit38ClassRunner(new NonExecutingTestSuite((Class<?>) cls));
+                return new JUnit38ClassRunner((Test) new NonExecutingTestSuite((Class<?>) cls));
             }
             return null;
         }
@@ -39,11 +38,11 @@ class AndroidLogOnlyBuilder extends RunnerBuilder {
             if (this.runnerParams.isIgnoreSuiteMethods()) {
                 return null;
             }
-            Test testTestFromSuiteMethod = SuiteMethod.testFromSuiteMethod(cls);
-            if (!(testTestFromSuiteMethod instanceof TestSuite)) {
+            TestSuite testSuiteTestFromSuiteMethod = SuiteMethod.testFromSuiteMethod(cls);
+            if (!(testSuiteTestFromSuiteMethod instanceof TestSuite)) {
                 throw new IllegalArgumentException(cls.getName().concat("#suite() did not return a TestSuite"));
             }
-            return new JUnit38ClassRunner(new NonExecutingTestSuite((TestSuite) testTestFromSuiteMethod));
+            return new JUnit38ClassRunner((Test) new NonExecutingTestSuite(testSuiteTestFromSuiteMethod));
         }
         int i = this.runnerCount;
         Runner runnerRunnerForClass = this.builder.runnerForClass(cls);

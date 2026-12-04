@@ -1,12 +1,11 @@
 package kotlin.reflect.jvm.internal.impl.serialization.deserialization;
 
-import ch.qos.logback.core.CoreConstants;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import kotlin.NoWhenBranchMatchedException;
 import kotlin.collections.CollectionsKt;
 import kotlin.collections.MapsKt;
 import kotlin.jvm.functions.Function0;
@@ -57,12 +56,10 @@ import kotlin.sequences.SequencesKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 @SourceDebugExtension({"SMAP\nTypeDeserializer.kt\nKotlin\n*S Kotlin\n*F\n+ 1 TypeDeserializer.kt\norg/jetbrains/kotlin/serialization/deserialization/TypeDeserializer\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n+ 3 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,300:1\n1557#2:301\n1628#2,3:302\n1567#2:305\n1598#2,4:306\n1557#2:311\n1628#2,3:312\n1#3:310\n*S KotlinDebug\n*F\n+ 1 TypeDeserializer.kt\norg/jetbrains/kotlin/serialization/deserialization/TypeDeserializer\n*L\n76#1:301\n76#1:302,3\n105#1:305\n105#1:306,4\n246#1:311\n246#1:312,3\n*E\n"})
 public final class TypeDeserializer {
-
-    /* JADX INFO: renamed from: c */
-    private final DeserializationContext f3945c;
+    private final DeserializationContext c;
     private final Function1 classifierDescriptors;
     private final String containerPresentableName;
     private final String debugName;
@@ -70,47 +67,45 @@ public final class TypeDeserializer {
     private final Function1 typeAliasDescriptors;
     private final Map typeParameterDescriptors;
 
-    public TypeDeserializer(@NotNull DeserializationContext c, @Nullable TypeDeserializer typeDeserializer, @NotNull List<ProtoBuf.TypeParameter> typeParameterProtos, @NotNull String debugName, @NotNull String containerPresentableName) {
+    public TypeDeserializer(@NotNull DeserializationContext deserializationContext, @Nullable TypeDeserializer typeDeserializer, @NotNull List<ProtoBuf.TypeParameter> list, @NotNull String str, @NotNull String str2) {
         Map linkedHashMap;
-        Intrinsics.checkNotNullParameter(c, "c");
-        Intrinsics.checkNotNullParameter(typeParameterProtos, "typeParameterProtos");
-        Intrinsics.checkNotNullParameter(debugName, "debugName");
-        Intrinsics.checkNotNullParameter(containerPresentableName, "containerPresentableName");
-        this.f3945c = c;
+        Intrinsics.checkNotNullParameter(deserializationContext, "c");
+        Intrinsics.checkNotNullParameter(list, "typeParameterProtos");
+        Intrinsics.checkNotNullParameter(str, "debugName");
+        Intrinsics.checkNotNullParameter(str2, "containerPresentableName");
+        this.c = deserializationContext;
         this.parent = typeDeserializer;
-        this.debugName = debugName;
-        this.containerPresentableName = containerPresentableName;
-        this.classifierDescriptors = c.getStorageManager().createMemoizedFunctionWithNullableValues(new Function1(this) { // from class: kotlin.reflect.jvm.internal.impl.serialization.deserialization.TypeDeserializer$$Lambda$0
+        this.debugName = str;
+        this.containerPresentableName = str2;
+        this.classifierDescriptors = deserializationContext.getStorageManager().createMemoizedFunctionWithNullableValues(new Function1(this) { // from class: kotlin.reflect.jvm.internal.impl.serialization.deserialization.TypeDeserializer$$Lambda$0
             private final TypeDeserializer arg$0;
 
             {
                 this.arg$0 = this;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
                 return this.arg$0.computeClassifierDescriptor(((Number) obj).intValue());
             }
         });
-        this.typeAliasDescriptors = c.getStorageManager().createMemoizedFunctionWithNullableValues(new Function1(this) { // from class: kotlin.reflect.jvm.internal.impl.serialization.deserialization.TypeDeserializer$$Lambda$1
+        this.typeAliasDescriptors = deserializationContext.getStorageManager().createMemoizedFunctionWithNullableValues(new Function1(this) { // from class: kotlin.reflect.jvm.internal.impl.serialization.deserialization.TypeDeserializer$$Lambda$1
             private final TypeDeserializer arg$0;
 
             {
                 this.arg$0 = this;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
                 return this.arg$0.computeTypeAliasDescriptor(((Number) obj).intValue());
             }
         });
-        if (typeParameterProtos.isEmpty()) {
+        if (list.isEmpty()) {
             linkedHashMap = MapsKt.emptyMap();
         } else {
             linkedHashMap = new LinkedHashMap();
             int i = 0;
-            for (ProtoBuf.TypeParameter typeParameter : typeParameterProtos) {
-                linkedHashMap.put(Integer.valueOf(typeParameter.getId()), new DeserializedTypeParameterDescriptor(this.f3945c, typeParameter, i));
+            for (ProtoBuf.TypeParameter typeParameter : list) {
+                linkedHashMap.put(Integer.valueOf(typeParameter.getId()), new DeserializedTypeParameterDescriptor(this.c, typeParameter, i));
                 i++;
             }
         }
@@ -123,16 +118,16 @@ public final class TypeDeserializer {
     }
 
     @NotNull
-    public final KotlinType type(@NotNull ProtoBuf.Type proto) {
-        Intrinsics.checkNotNullParameter(proto, "proto");
-        if (proto.hasFlexibleTypeCapabilitiesId()) {
-            String string = this.f3945c.getNameResolver().getString(proto.getFlexibleTypeCapabilitiesId());
-            SimpleType simpleTypeSimpleType$default = simpleType$default(this, proto, false, 2, null);
-            ProtoBuf.Type typeFlexibleUpperBound = ProtoTypeTableUtilKt.flexibleUpperBound(proto, this.f3945c.getTypeTable());
+    public final KotlinType type(@NotNull ProtoBuf.Type type) {
+        Intrinsics.checkNotNullParameter(type, "proto");
+        if (type.hasFlexibleTypeCapabilitiesId()) {
+            String string = this.c.getNameResolver().getString(type.getFlexibleTypeCapabilitiesId());
+            SimpleType simpleTypeSimpleType$default = simpleType$default(this, type, false, 2, null);
+            ProtoBuf.Type typeFlexibleUpperBound = ProtoTypeTableUtilKt.flexibleUpperBound(type, this.c.getTypeTable());
             Intrinsics.checkNotNull(typeFlexibleUpperBound);
-            return this.f3945c.getComponents().getFlexibleTypeDeserializer().create(proto, string, simpleTypeSimpleType$default, simpleType$default(this, typeFlexibleUpperBound, false, 2, null));
+            return this.c.getComponents().getFlexibleTypeDeserializer().create(type, string, simpleTypeSimpleType$default, simpleType$default(this, typeFlexibleUpperBound, false, 2, null));
         }
-        return simpleType(proto, true);
+        return simpleType(type, true);
     }
 
     public static /* synthetic */ SimpleType simpleType$default(TypeDeserializer typeDeserializer, ProtoBuf.Type type, boolean z, int i, Object obj) {
@@ -143,39 +138,38 @@ public final class TypeDeserializer {
     }
 
     @NotNull
-    public final SimpleType simpleType(@NotNull final ProtoBuf.Type proto, boolean z) {
+    public final SimpleType simpleType(@NotNull final ProtoBuf.Type type, boolean z) {
         SimpleType simpleTypeComputeLocalClassifierReplacementType;
         SimpleType simpleTypeSimpleType$default;
         SimpleType simpleTypeWithAbbreviation;
-        Intrinsics.checkNotNullParameter(proto, "proto");
-        if (proto.hasClassName()) {
-            simpleTypeComputeLocalClassifierReplacementType = computeLocalClassifierReplacementType(proto.getClassName());
+        Intrinsics.checkNotNullParameter(type, "proto");
+        if (type.hasClassName()) {
+            simpleTypeComputeLocalClassifierReplacementType = computeLocalClassifierReplacementType(type.getClassName());
         } else {
-            simpleTypeComputeLocalClassifierReplacementType = proto.hasTypeAliasName() ? computeLocalClassifierReplacementType(proto.getTypeAliasName()) : null;
+            simpleTypeComputeLocalClassifierReplacementType = type.hasTypeAliasName() ? computeLocalClassifierReplacementType(type.getTypeAliasName()) : null;
         }
         if (simpleTypeComputeLocalClassifierReplacementType != null) {
             return simpleTypeComputeLocalClassifierReplacementType;
         }
-        TypeConstructor typeConstructor = typeConstructor(proto);
-        if (ErrorUtils.isError(typeConstructor.mo5739getDeclarationDescriptor())) {
+        TypeConstructor typeConstructor = typeConstructor(type);
+        if (ErrorUtils.isError(typeConstructor.mo32getDeclarationDescriptor())) {
             return ErrorUtils.INSTANCE.createErrorType(ErrorTypeKind.TYPE_FOR_ERROR_TYPE_CONSTRUCTOR, typeConstructor, typeConstructor.toString());
         }
-        DeserializedAnnotations deserializedAnnotations = new DeserializedAnnotations(this.f3945c.getStorageManager(), new Function0(this, proto) { // from class: kotlin.reflect.jvm.internal.impl.serialization.deserialization.TypeDeserializer$$Lambda$2
+        DeserializedAnnotations deserializedAnnotations = new DeserializedAnnotations(this.c.getStorageManager(), new Function0(this, type) { // from class: kotlin.reflect.jvm.internal.impl.serialization.deserialization.TypeDeserializer$$Lambda$2
             private final TypeDeserializer arg$0;
             private final ProtoBuf.Type arg$1;
 
             {
                 this.arg$0 = this;
-                this.arg$1 = proto;
+                this.arg$1 = type;
             }
 
-            @Override // kotlin.jvm.functions.Function0
             public Object invoke() {
                 return TypeDeserializer.simpleType$lambda$3(this.arg$0, this.arg$1);
             }
         });
-        TypeAttributes attributes = toAttributes(this.f3945c.getComponents().getTypeAttributeTranslators(), deserializedAnnotations, typeConstructor, this.f3945c.getContainingDeclaration());
-        List listSimpleType$collectAllArguments = simpleType$collectAllArguments(proto, this);
+        TypeAttributes attributes = toAttributes(this.c.getComponents().getTypeAttributeTranslators(), deserializedAnnotations, typeConstructor, this.c.getContainingDeclaration());
+        List listSimpleType$collectAllArguments = simpleType$collectAllArguments(type, this);
         ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(listSimpleType$collectAllArguments, 10));
         int i = 0;
         for (Object obj : listSimpleType$collectAllArguments) {
@@ -189,44 +183,44 @@ public final class TypeDeserializer {
             i = i2;
         }
         List list = CollectionsKt.toList(arrayList);
-        ClassifierDescriptor classifierDescriptorMo5739getDeclarationDescriptor = typeConstructor.mo5739getDeclarationDescriptor();
-        if (z && (classifierDescriptorMo5739getDeclarationDescriptor instanceof TypeAliasDescriptor)) {
-            SimpleType simpleTypeComputeExpandedType = KotlinTypeFactory.computeExpandedType((TypeAliasDescriptor) classifierDescriptorMo5739getDeclarationDescriptor, list);
-            simpleTypeSimpleType$default = simpleTypeComputeExpandedType.makeNullableAsSpecified(KotlinTypeKt.isNullable(simpleTypeComputeExpandedType) || proto.getNullable()).replaceAttributes(toAttributes(this.f3945c.getComponents().getTypeAttributeTranslators(), Annotations.Companion.create(CollectionsKt.plus((Iterable) deserializedAnnotations, (Iterable) simpleTypeComputeExpandedType.getAnnotations())), typeConstructor, this.f3945c.getContainingDeclaration()));
-        } else if (Flags.SUSPEND_TYPE.get(proto.getFlags()).booleanValue()) {
-            simpleTypeSimpleType$default = createSuspendFunctionType(attributes, typeConstructor, list, proto.getNullable());
+        ClassifierDescriptor classifierDescriptorMo32getDeclarationDescriptor = typeConstructor.mo32getDeclarationDescriptor();
+        if (z && (classifierDescriptorMo32getDeclarationDescriptor instanceof TypeAliasDescriptor)) {
+            SimpleType simpleTypeComputeExpandedType = KotlinTypeFactory.computeExpandedType((TypeAliasDescriptor) classifierDescriptorMo32getDeclarationDescriptor, list);
+            simpleTypeSimpleType$default = simpleTypeComputeExpandedType.makeNullableAsSpecified(KotlinTypeKt.isNullable(simpleTypeComputeExpandedType) || type.getNullable()).replaceAttributes(toAttributes(this.c.getComponents().getTypeAttributeTranslators(), Annotations.Companion.create(CollectionsKt.plus(deserializedAnnotations, simpleTypeComputeExpandedType.getAnnotations())), typeConstructor, this.c.getContainingDeclaration()));
+        } else if (Flags.SUSPEND_TYPE.get(type.getFlags()).booleanValue()) {
+            simpleTypeSimpleType$default = createSuspendFunctionType(attributes, typeConstructor, list, type.getNullable());
         } else {
-            simpleTypeSimpleType$default = KotlinTypeFactory.simpleType$default(attributes, typeConstructor, list, proto.getNullable(), (KotlinTypeRefiner) null, 16, (Object) null);
-            if (Flags.DEFINITELY_NOT_NULL_TYPE.get(proto.getFlags()).booleanValue()) {
+            simpleTypeSimpleType$default = KotlinTypeFactory.simpleType$default(attributes, typeConstructor, list, type.getNullable(), (KotlinTypeRefiner) null, 16, (Object) null);
+            if (Flags.DEFINITELY_NOT_NULL_TYPE.get(type.getFlags()).booleanValue()) {
                 DefinitelyNotNullType definitelyNotNullTypeMakeDefinitelyNotNull$default = DefinitelyNotNullType.Companion.makeDefinitelyNotNull$default(DefinitelyNotNullType.Companion, simpleTypeSimpleType$default, true, false, 4, null);
                 if (definitelyNotNullTypeMakeDefinitelyNotNull$default == null) {
-                    throw new IllegalStateException(("null DefinitelyNotNullType for '" + simpleTypeSimpleType$default + CoreConstants.SINGLE_QUOTE_CHAR).toString());
+                    throw new IllegalStateException(("null DefinitelyNotNullType for '" + simpleTypeSimpleType$default + '\'').toString());
                 }
                 simpleTypeSimpleType$default = definitelyNotNullTypeMakeDefinitelyNotNull$default;
             }
         }
-        ProtoBuf.Type typeAbbreviatedType = ProtoTypeTableUtilKt.abbreviatedType(proto, this.f3945c.getTypeTable());
+        ProtoBuf.Type typeAbbreviatedType = ProtoTypeTableUtilKt.abbreviatedType(type, this.c.getTypeTable());
         return (typeAbbreviatedType == null || (simpleTypeWithAbbreviation = SpecialTypesKt.withAbbreviation(simpleTypeSimpleType$default, simpleType(typeAbbreviatedType, false))) == null) ? simpleTypeSimpleType$default : simpleTypeWithAbbreviation;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public static final List simpleType$lambda$3(TypeDeserializer typeDeserializer, ProtoBuf.Type type) {
-        return typeDeserializer.f3945c.getComponents().getAnnotationAndConstantLoader().loadTypeAnnotations(type, typeDeserializer.f3945c.getNameResolver());
+        return typeDeserializer.c.getComponents().getAnnotationAndConstantLoader().loadTypeAnnotations(type, typeDeserializer.c.getNameResolver());
     }
 
     private static final List simpleType$collectAllArguments(ProtoBuf.Type type, TypeDeserializer typeDeserializer) {
         List<ProtoBuf.Type.Argument> argumentList = type.getArgumentList();
         Intrinsics.checkNotNullExpressionValue(argumentList, "getArgumentList(...)");
-        ProtoBuf.Type typeOuterType = ProtoTypeTableUtilKt.outerType(type, typeDeserializer.f3945c.getTypeTable());
+        ProtoBuf.Type typeOuterType = ProtoTypeTableUtilKt.outerType(type, typeDeserializer.c.getTypeTable());
         List listSimpleType$collectAllArguments = typeOuterType != null ? simpleType$collectAllArguments(typeOuterType, typeDeserializer) : null;
         if (listSimpleType$collectAllArguments == null) {
             listSimpleType$collectAllArguments = CollectionsKt.emptyList();
         }
-        return CollectionsKt.plus((Collection) argumentList, (Iterable) listSimpleType$collectAllArguments);
+        return CollectionsKt.plus(argumentList, listSimpleType$collectAllArguments);
     }
 
     private static final ClassDescriptor typeConstructor$notFoundClass(final TypeDeserializer typeDeserializer, ProtoBuf.Type type, int i) {
-        ClassId classId = NameResolverUtilKt.getClassId(typeDeserializer.f3945c.getNameResolver(), i);
+        ClassId classId = NameResolverUtilKt.getClassId(typeDeserializer.c.getNameResolver(), i);
         List<Integer> mutableList = SequencesKt.toMutableList(SequencesKt.map(SequencesKt.generateSequence(type, (Function1<? super ProtoBuf.Type, ? extends ProtoBuf.Type>) new Function1(typeDeserializer) { // from class: kotlin.reflect.jvm.internal.impl.serialization.deserialization.TypeDeserializer$$Lambda$3
             private final TypeDeserializer arg$0;
 
@@ -234,33 +228,27 @@ public final class TypeDeserializer {
                 this.arg$0 = typeDeserializer;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
                 return TypeDeserializer.typeConstructor$notFoundClass$lambda$8(this.arg$0, (ProtoBuf.Type) obj);
             }
         }), new Function1() { // from class: kotlin.reflect.jvm.internal.impl.serialization.deserialization.TypeDeserializer$$Lambda$4
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
                 return Integer.valueOf(TypeDeserializer.typeConstructor$notFoundClass$lambda$9((ProtoBuf.Type) obj));
             }
         }));
-        int iCount = SequencesKt.count(SequencesKt.generateSequence(classId, new PropertyReference1() { // from class: kotlin.reflect.jvm.internal.impl.serialization.deserialization.TypeDeserializer$typeConstructor$notFoundClass$classNestingLevel$1
-            @Override // kotlin.jvm.internal.CallableReference
+        int iCount = SequencesKt.count(SequencesKt.generateSequence(classId, (Function1<? super ClassId, ? extends ClassId>) new PropertyReference1() { // from class: kotlin.reflect.jvm.internal.impl.serialization.deserialization.TypeDeserializer$typeConstructor$notFoundClass$classNestingLevel$1
             public KDeclarationContainer getOwner() {
                 return Reflection.getOrCreateKotlinClass(ClassId.class);
             }
 
-            @Override // kotlin.reflect.KProperty1
             public Object get(Object obj) {
                 return ((ClassId) obj).getOuterClassId();
             }
 
-            @Override // kotlin.jvm.internal.CallableReference, kotlin.reflect.KCallable
             public String getName() {
                 return "outerClassId";
             }
 
-            @Override // kotlin.jvm.internal.CallableReference
             public String getSignature() {
                 return "getOuterClassId()Lorg/jetbrains/kotlin/name/ClassId;";
             }
@@ -268,19 +256,19 @@ public final class TypeDeserializer {
         while (mutableList.size() < iCount) {
             mutableList.add(0);
         }
-        return typeDeserializer.f3945c.getComponents().getNotFoundClasses().getClass(classId, mutableList);
+        return typeDeserializer.c.getComponents().getNotFoundClasses().getClass(classId, mutableList);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final ProtoBuf.Type typeConstructor$notFoundClass$lambda$8(TypeDeserializer typeDeserializer, ProtoBuf.Type it) {
-        Intrinsics.checkNotNullParameter(it, "it");
-        return ProtoTypeTableUtilKt.outerType(it, typeDeserializer.f3945c.getTypeTable());
+    public static final ProtoBuf.Type typeConstructor$notFoundClass$lambda$8(TypeDeserializer typeDeserializer, ProtoBuf.Type type) {
+        Intrinsics.checkNotNullParameter(type, "it");
+        return ProtoTypeTableUtilKt.outerType(type, typeDeserializer.c.getTypeTable());
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final int typeConstructor$notFoundClass$lambda$9(ProtoBuf.Type it) {
-        Intrinsics.checkNotNullParameter(it, "it");
-        return it.getArgumentCount();
+    public static final int typeConstructor$notFoundClass$lambda$9(ProtoBuf.Type type) {
+        Intrinsics.checkNotNullParameter(type, "it");
+        return type.getArgumentCount();
     }
 
     private final TypeConstructor typeConstructor(ProtoBuf.Type type) {
@@ -297,7 +285,7 @@ public final class TypeDeserializer {
                 return ErrorUtils.INSTANCE.createErrorTypeConstructor(ErrorTypeKind.CANNOT_LOAD_DESERIALIZE_TYPE_PARAMETER, String.valueOf(type.getTypeParameter()), this.containerPresentableName);
             }
         } else if (type.hasTypeParameterName()) {
-            String string = this.f3945c.getNameResolver().getString(type.getTypeParameterName());
+            String string = this.c.getNameResolver().getString(type.getTypeParameterName());
             Iterator<T> it = getOwnTypeParameters().iterator();
             do {
                 if (!it.hasNext()) {
@@ -308,7 +296,7 @@ public final class TypeDeserializer {
             } while (!Intrinsics.areEqual(((TypeParameterDescriptor) next).getName().asString(), string));
             classifierDescriptorTypeConstructor$notFoundClass = (TypeParameterDescriptor) next;
             if (classifierDescriptorTypeConstructor$notFoundClass == null) {
-                return ErrorUtils.INSTANCE.createErrorTypeConstructor(ErrorTypeKind.CANNOT_LOAD_DESERIALIZE_TYPE_PARAMETER_BY_NAME, string, this.f3945c.getContainingDeclaration().toString());
+                return ErrorUtils.INSTANCE.createErrorTypeConstructor(ErrorTypeKind.CANNOT_LOAD_DESERIALIZE_TYPE_PARAMETER_BY_NAME, string, this.c.getContainingDeclaration().toString());
             }
         } else if (type.hasTypeAliasName()) {
             classifierDescriptorTypeConstructor$notFoundClass = (ClassifierDescriptor) this.typeAliasDescriptors.invoke(Integer.valueOf(type.getTypeAliasName()));
@@ -350,18 +338,18 @@ public final class TypeDeserializer {
 
     private final SimpleType transformRuntimeFunctionTypeToSuspendFunction(KotlinType kotlinType) {
         KotlinType type;
-        TypeProjection typeProjection = (TypeProjection) CollectionsKt.lastOrNull((List) FunctionTypesKt.getValueParameterTypesFromFunctionType(kotlinType));
+        TypeProjection typeProjection = (TypeProjection) CollectionsKt.lastOrNull(FunctionTypesKt.getValueParameterTypesFromFunctionType(kotlinType));
         if (typeProjection == null || (type = typeProjection.getType()) == null) {
             return null;
         }
-        ClassifierDescriptor classifierDescriptorMo5739getDeclarationDescriptor = type.getConstructor().mo5739getDeclarationDescriptor();
-        FqName fqNameSafe = classifierDescriptorMo5739getDeclarationDescriptor != null ? DescriptorUtilsKt.getFqNameSafe(classifierDescriptorMo5739getDeclarationDescriptor) : null;
+        ClassifierDescriptor classifierDescriptorMo32getDeclarationDescriptor = type.getConstructor().mo32getDeclarationDescriptor();
+        FqName fqNameSafe = classifierDescriptorMo32getDeclarationDescriptor != null ? DescriptorUtilsKt.getFqNameSafe(classifierDescriptorMo32getDeclarationDescriptor) : null;
         if (type.getArguments().size() != 1 || (!Intrinsics.areEqual(fqNameSafe, StandardNames.CONTINUATION_INTERFACE_FQ_NAME) && !Intrinsics.areEqual(fqNameSafe, TypeDeserializerKt.EXPERIMENTAL_CONTINUATION_FQ_NAME))) {
             return (SimpleType) kotlinType;
         }
-        KotlinType type2 = ((TypeProjection) CollectionsKt.single((List) type.getArguments())).getType();
+        KotlinType type2 = ((TypeProjection) CollectionsKt.single(type.getArguments())).getType();
         Intrinsics.checkNotNullExpressionValue(type2, "getType(...)");
-        DeclarationDescriptor containingDeclaration = this.f3945c.getContainingDeclaration();
+        DeclarationDescriptor containingDeclaration = this.c.getContainingDeclaration();
         CallableDescriptor callableDescriptor = containingDeclaration instanceof CallableDescriptor ? (CallableDescriptor) containingDeclaration : null;
         if (Intrinsics.areEqual(callableDescriptor != null ? DescriptorUtilsKt.fqNameOrNull(callableDescriptor) : null, SuspendFunctionTypeUtilKt.KOTLIN_SUSPEND_BUILT_IN_FUNCTION_FQ_NAME)) {
             return createSimpleSuspendFunctionType(kotlinType, type2);
@@ -397,33 +385,34 @@ public final class TypeDeserializer {
 
     /* JADX INFO: Access modifiers changed from: private */
     public final ClassifierDescriptor computeClassifierDescriptor(int i) {
-        ClassId classId = NameResolverUtilKt.getClassId(this.f3945c.getNameResolver(), i);
+        ClassId classId = NameResolverUtilKt.getClassId(this.c.getNameResolver(), i);
         if (classId.isLocal()) {
-            return this.f3945c.getComponents().deserializeClass(classId);
+            return this.c.getComponents().deserializeClass(classId);
         }
-        return FindClassInModuleKt.findClassifierAcrossModuleDependencies(this.f3945c.getComponents().getModuleDescriptor(), classId);
+        return FindClassInModuleKt.findClassifierAcrossModuleDependencies(this.c.getComponents().getModuleDescriptor(), classId);
     }
 
     private final SimpleType computeLocalClassifierReplacementType(int i) {
-        if (NameResolverUtilKt.getClassId(this.f3945c.getNameResolver(), i).isLocal()) {
-            return this.f3945c.getComponents().getLocalClassifierTypeSettings().getReplacementTypeForLocalClassifiers();
+        if (NameResolverUtilKt.getClassId(this.c.getNameResolver(), i).isLocal()) {
+            return this.c.getComponents().getLocalClassifierTypeSettings().getReplacementTypeForLocalClassifiers();
         }
         return null;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public final ClassifierDescriptor computeTypeAliasDescriptor(int i) {
-        ClassId classId = NameResolverUtilKt.getClassId(this.f3945c.getNameResolver(), i);
+        ClassId classId = NameResolverUtilKt.getClassId(this.c.getNameResolver(), i);
         if (classId.isLocal()) {
             return null;
         }
-        return FindClassInModuleKt.findTypeAliasAcrossModuleDependencies(this.f3945c.getComponents().getModuleDescriptor(), classId);
+        return FindClassInModuleKt.findTypeAliasAcrossModuleDependencies(this.c.getComponents().getModuleDescriptor(), classId);
     }
 
-    private final TypeProjection typeArgument(TypeParameterDescriptor typeParameterDescriptor, ProtoBuf.Type.Argument argument) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: kotlin.NoWhenBranchMatchedException */
+    private final TypeProjection typeArgument(TypeParameterDescriptor typeParameterDescriptor, ProtoBuf.Type.Argument argument) throws NoWhenBranchMatchedException {
         if (argument.getProjection() == ProtoBuf.Type.Argument.Projection.STAR) {
             if (typeParameterDescriptor == null) {
-                return new StarProjectionForAbsentTypeParameter(this.f3945c.getComponents().getModuleDescriptor().getBuiltIns());
+                return new StarProjectionForAbsentTypeParameter(this.c.getComponents().getModuleDescriptor().getBuiltIns());
             }
             return new StarProjectionImpl(typeParameterDescriptor);
         }
@@ -431,7 +420,7 @@ public final class TypeDeserializer {
         ProtoBuf.Type.Argument.Projection projection = argument.getProjection();
         Intrinsics.checkNotNullExpressionValue(projection, "getProjection(...)");
         Variance variance = protoEnumFlags.variance(projection);
-        ProtoBuf.Type type = ProtoTypeTableUtilKt.type(argument, this.f3945c.getTypeTable());
+        ProtoBuf.Type type = ProtoTypeTableUtilKt.type(argument, this.c.getTypeTable());
         if (type == null) {
             return new TypeProjectionImpl(ErrorUtils.createErrorType(ErrorTypeKind.NO_RECORDED_TYPE, argument.toString()));
         }

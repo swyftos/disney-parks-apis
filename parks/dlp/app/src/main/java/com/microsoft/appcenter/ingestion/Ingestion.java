@@ -6,7 +6,7 @@ import com.microsoft.appcenter.ingestion.models.LogContainer;
 import java.io.Closeable;
 import java.util.UUID;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public interface Ingestion extends Closeable {
     void reopen();
 

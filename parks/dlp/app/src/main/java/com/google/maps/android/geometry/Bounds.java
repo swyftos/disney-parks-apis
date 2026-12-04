@@ -1,6 +1,6 @@
 package com.google.maps.android.geometry;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class Bounds {
     public final double maxX;
     public final double maxY;
@@ -23,7 +23,7 @@ public class Bounds {
     }
 
     public boolean contains(Point point) {
-        return contains(point.f3580x, point.f3581y);
+        return contains(point.x, point.y);
     }
 
     public boolean intersects(double d, double d2, double d3, double d4) {

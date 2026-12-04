@@ -3,7 +3,7 @@ package kotlin.sequences;
 import java.util.Iterator;
 import kotlin.collections.EmptyIterator;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class EmptySequence implements Sequence, DropTakeSequence {
     public static final EmptySequence INSTANCE = new EmptySequence();
 

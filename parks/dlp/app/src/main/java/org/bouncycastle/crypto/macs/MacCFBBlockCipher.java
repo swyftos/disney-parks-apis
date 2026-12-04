@@ -6,11 +6,9 @@ import org.bouncycastle.crypto.DataLengthException;
 import org.bouncycastle.crypto.OutputLengthException;
 import org.bouncycastle.crypto.params.ParametersWithIV;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 class MacCFBBlockCipher {
-
-    /* JADX INFO: renamed from: IV */
-    private byte[] f4444IV;
+    private byte[] IV;
     private int blockSize;
     private byte[] cfbOutV;
     private byte[] cfbV;
@@ -19,7 +17,7 @@ class MacCFBBlockCipher {
     public MacCFBBlockCipher(BlockCipher blockCipher, int i) {
         this.cipher = blockCipher;
         this.blockSize = i / 8;
-        this.f4444IV = new byte[blockCipher.getBlockSize()];
+        this.IV = new byte[blockCipher.getBlockSize()];
         this.cfbV = new byte[blockCipher.getBlockSize()];
         this.cfbOutV = new byte[blockCipher.getBlockSize()];
     }
@@ -42,7 +40,7 @@ class MacCFBBlockCipher {
             ParametersWithIV parametersWithIV = (ParametersWithIV) cipherParameters;
             byte[] iv = parametersWithIV.getIV();
             int length = iv.length;
-            byte[] bArr = this.f4444IV;
+            byte[] bArr = this.IV;
             if (length < bArr.length) {
                 System.arraycopy(iv, 0, bArr, bArr.length - iv.length, iv.length);
             } else {
@@ -85,7 +83,7 @@ class MacCFBBlockCipher {
     }
 
     public void reset() {
-        byte[] bArr = this.f4444IV;
+        byte[] bArr = this.IV;
         System.arraycopy(bArr, 0, this.cfbV, 0, bArr.length);
         this.cipher.reset();
     }

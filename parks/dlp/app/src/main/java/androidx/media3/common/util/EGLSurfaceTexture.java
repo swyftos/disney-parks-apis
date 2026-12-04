@@ -15,7 +15,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class EGLSurfaceTexture implements SurfaceTexture.OnFrameAvailableListener, Runnable {
     private static final int[] EGL_CONFIG_ATTRIBUTES = {12352, 4, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 0, 12327, 12344, 12339, 4, 12344};
@@ -63,6 +63,7 @@ public final class EGLSurfaceTexture implements SurfaceTexture.OnFrameAvailableL
         surfaceTexture.setOnFrameAvailableListener(this);
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     public void release() {
         this.handler.removeCallbacks(this);
         try {

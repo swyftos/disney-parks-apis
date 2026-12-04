@@ -1,9 +1,6 @@
 package com.urbanairship.contacts;
 
 import androidx.core.util.ObjectsCompat;
-import ch.qos.logback.core.CoreConstants;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
-import com.urbanairship.analytics.CustomEvent;
 import com.urbanairship.json.JsonMap;
 import com.urbanairship.json.JsonSerializable;
 import com.urbanairship.json.JsonValue;
@@ -17,8 +14,8 @@ import kotlin.jvm.internal.Intrinsics;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\t\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\u0018\u0000 \u00192\u00020\u0001:\u0001\u0019B)\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\b\u0010\u0005\u001a\u0004\u0018\u00010\u0006\u0012\u0006\u0010\u0007\u001a\u00020\b¢\u0006\u0002\u0010\tJ\u0013\u0010\u0010\u001a\u00020\b2\b\u0010\u0011\u001a\u0004\u0018\u00010\u0012H\u0096\u0002J\b\u0010\u0013\u001a\u00020\u0014H\u0016J\b\u0010\u0015\u001a\u00020\u0016H\u0016J\b\u0010\u0017\u001a\u00020\u0018H\u0016R\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0011\u0010\u0007\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\fR\u0013\u0010\u0005\u001a\u0004\u0018\u00010\u0006¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u000b¨\u0006\u001a"}, m1836d2 = {"Lcom/urbanairship/contacts/EmailRegistrationOptions;", "Lcom/urbanairship/json/JsonSerializable;", "transactionalOptedIn", "", "commercialOptedIn", CustomEvent.PROPERTIES, "Lcom/urbanairship/json/JsonMap;", "isDoubleOptIn", "", "(JJLcom/urbanairship/json/JsonMap;Z)V", "getCommercialOptedIn", "()J", "()Z", "getProperties", "()Lcom/urbanairship/json/JsonMap;", "getTransactionalOptedIn", ExactValueMatcher.EQUALS_VALUE_KEY, ETCPaymentMethod.OTHER, "", "hashCode", "", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "toString", "", "Companion", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\t\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\u0018\u0000 \u00192\u00020\u0001:\u0001\u0019B)\b\u0002\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\b\u0010\u0005\u001a\u0004\u0018\u00010\u0006\u0012\u0006\u0010\u0007\u001a\u00020\b¢\u0006\u0002\u0010\tJ\u0013\u0010\u0010\u001a\u00020\b2\b\u0010\u0011\u001a\u0004\u0018\u00010\u0012H\u0096\u0002J\b\u0010\u0013\u001a\u00020\u0014H\u0016J\b\u0010\u0015\u001a\u00020\u0016H\u0016J\b\u0010\u0017\u001a\u00020\u0018H\u0016R\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0011\u0010\u0007\u001a\u00020\b¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\fR\u0013\u0010\u0005\u001a\u0004\u0018\u00010\u0006¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u000b¨\u0006\u001a"}, d2 = {"Lcom/urbanairship/contacts/EmailRegistrationOptions;", "Lcom/urbanairship/json/JsonSerializable;", "transactionalOptedIn", "", "commercialOptedIn", "properties", "Lcom/urbanairship/json/JsonMap;", "isDoubleOptIn", "", "(JJLcom/urbanairship/json/JsonMap;Z)V", "getCommercialOptedIn", "()J", "()Z", "getProperties", "()Lcom/urbanairship/json/JsonMap;", "getTransactionalOptedIn", ExactValueMatcher.EQUALS_VALUE_KEY, "other", "", "hashCode", "", "toJsonValue", "Lcom/urbanairship/json/JsonValue;", "toString", "", "Companion", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 public final class EmailRegistrationOptions implements JsonSerializable {
 
     /* JADX INFO: renamed from: Companion, reason: from kotlin metadata */
@@ -109,8 +106,9 @@ public final class EmailRegistrationOptions implements JsonSerializable {
 
     @Override // com.urbanairship.json.JsonSerializable
     @NotNull
-    public JsonValue toJsonValue() {
-        JsonValue jsonValue = JsonMap.newBuilder().put("transactional_opted_in", this.transactionalOptedIn).put("commercial_opted_in", this.commercialOptedIn).put(CustomEvent.PROPERTIES, this.properties).put("double_opt_in", this.isDoubleOptIn).build().toJsonValue();
+    /* JADX INFO: renamed from: toJsonValue */
+    public JsonValue getJsonValue() {
+        JsonValue jsonValue = JsonMap.newBuilder().put("transactional_opted_in", this.transactionalOptedIn).put("commercial_opted_in", this.commercialOptedIn).put("properties", this.properties).put("double_opt_in", this.isDoubleOptIn).build().getJsonValue();
         Intrinsics.checkNotNullExpressionValue(jsonValue, "toJsonValue(...)");
         return jsonValue;
     }
@@ -128,15 +126,15 @@ public final class EmailRegistrationOptions implements JsonSerializable {
     }
 
     public int hashCode() {
-        return ObjectsCompat.hash(Long.valueOf(this.transactionalOptedIn), Long.valueOf(this.commercialOptedIn), this.properties, Boolean.valueOf(this.isDoubleOptIn));
+        return ObjectsCompat.hash(new Object[]{Long.valueOf(this.transactionalOptedIn), Long.valueOf(this.commercialOptedIn), this.properties, Boolean.valueOf(this.isDoubleOptIn)});
     }
 
     @NotNull
     public String toString() {
-        return "EmailRegistrationOptions(transactionalOptedIn=" + this.transactionalOptedIn + ", commercialOptedIn=" + this.commercialOptedIn + ", properties=" + this.properties + ", isDoubleOptIn=" + this.isDoubleOptIn + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+        return "EmailRegistrationOptions(transactionalOptedIn=" + this.transactionalOptedIn + ", commercialOptedIn=" + this.commercialOptedIn + ", properties=" + this.properties + ", isDoubleOptIn=" + this.isDoubleOptIn + ')';
     }
 
-    @Metadata(m1835d1 = {"\u00008\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J,\u0010\b\u001a\u00020\t2\n\b\u0002\u0010\n\u001a\u0004\u0018\u00010\u000b2\n\b\u0002\u0010\f\u001a\u0004\u0018\u00010\u000b2\n\b\u0002\u0010\r\u001a\u0004\u0018\u00010\u000eH\u0007J\u0015\u0010\u000f\u001a\u00020\t2\u0006\u0010\u0010\u001a\u00020\u0011H\u0000¢\u0006\u0002\b\u0012J(\u0010\u0013\u001a\u00020\t2\n\b\u0002\u0010\f\u001a\u0004\u0018\u00010\u000b2\n\b\u0002\u0010\r\u001a\u0004\u0018\u00010\u000e2\u0006\u0010\u0014\u001a\u00020\u0015H\u0007R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0016"}, m1836d2 = {"Lcom/urbanairship/contacts/EmailRegistrationOptions$Companion;", "", "()V", "COMMERCIAL_OPTED_IN_KEY", "", "DOUBLE_OPT_IN_KEY", "PROPERTIES_KEY", "TRANSACTIONAL_OPTED_IN_KEY", "commercialOptions", "Lcom/urbanairship/contacts/EmailRegistrationOptions;", "commercialOptedIn", "Ljava/util/Date;", "transactionalOptedIn", CustomEvent.PROPERTIES, "Lcom/urbanairship/json/JsonMap;", "fromJson", "value", "Lcom/urbanairship/json/JsonValue;", "fromJson$urbanairship_core_release", "options", "doubleOptIn", "", "urbanairship-core_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u00008\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J,\u0010\b\u001a\u00020\t2\n\b\u0002\u0010\n\u001a\u0004\u0018\u00010\u000b2\n\b\u0002\u0010\f\u001a\u0004\u0018\u00010\u000b2\n\b\u0002\u0010\r\u001a\u0004\u0018\u00010\u000eH\u0007J\u0015\u0010\u000f\u001a\u00020\t2\u0006\u0010\u0010\u001a\u00020\u0011H\u0000¢\u0006\u0002\b\u0012J(\u0010\u0013\u001a\u00020\t2\n\b\u0002\u0010\f\u001a\u0004\u0018\u00010\u000b2\n\b\u0002\u0010\r\u001a\u0004\u0018\u00010\u000e2\u0006\u0010\u0014\u001a\u00020\u0015H\u0007R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0016"}, d2 = {"Lcom/urbanairship/contacts/EmailRegistrationOptions$Companion;", "", "()V", "COMMERCIAL_OPTED_IN_KEY", "", "DOUBLE_OPT_IN_KEY", "PROPERTIES_KEY", "TRANSACTIONAL_OPTED_IN_KEY", "commercialOptions", "Lcom/urbanairship/contacts/EmailRegistrationOptions;", "commercialOptedIn", "Ljava/util/Date;", "transactionalOptedIn", "properties", "Lcom/urbanairship/json/JsonMap;", "fromJson", "value", "Lcom/urbanairship/json/JsonValue;", "fromJson$urbanairship_core_release", "options", "doubleOptIn", "", "urbanairship-core_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final class Companion {
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
@@ -222,7 +220,7 @@ public final class EmailRegistrationOptions implements JsonSerializable {
             Intrinsics.checkNotNullParameter(value, "value");
             JsonMap jsonMapOptMap = value.optMap();
             Intrinsics.checkNotNullExpressionValue(jsonMapOptMap, "optMap(...)");
-            return new EmailRegistrationOptions(jsonMapOptMap.opt("transactional_opted_in").getLong(-1L), jsonMapOptMap.opt("commercial_opted_in").getLong(-1L), jsonMapOptMap.opt(CustomEvent.PROPERTIES).getMap(), jsonMapOptMap.opt("double_opt_in").getBoolean(false), null);
+            return new EmailRegistrationOptions(jsonMapOptMap.opt("transactional_opted_in").getLong(-1L), jsonMapOptMap.opt("commercial_opted_in").getLong(-1L), jsonMapOptMap.opt("properties").getMap(), jsonMapOptMap.opt("double_opt_in").getBoolean(false), null);
         }
     }
 }

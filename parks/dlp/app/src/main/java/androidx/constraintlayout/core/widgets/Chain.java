@@ -3,10 +3,9 @@ package androidx.constraintlayout.core.widgets;
 import androidx.constraintlayout.core.ArrayRow;
 import androidx.constraintlayout.core.LinearSystem;
 import androidx.constraintlayout.core.SolverVariable;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.ArrayList;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class Chain {
     public static final boolean USE_CHAIN_OPTIMIZATION = false;
 
@@ -203,7 +202,7 @@ public class Chain {
         ArrayList<ConstraintWidget> arrayList = chainHead.mWeightedMatchConstraintsWidgets;
         if (arrayList != null && (size = arrayList.size()) > 1) {
             float f5 = (!chainHead.mHasUndefinedWeights || chainHead.mHasComplexMatchWeights) ? f4 : chainHead.mWidgetsMatchCount;
-            float f6 = BitmapDescriptorFactory.HUE_RED;
+            float f6 = 0.0f;
             float f7 = 0.0f;
             ConstraintWidget constraintWidget9 = null;
             int i12 = 0;
@@ -222,9 +221,9 @@ public class Chain {
                     i12++;
                     size = size;
                     arrayList = arrayList;
-                    f6 = BitmapDescriptorFactory.HUE_RED;
+                    f6 = 0.0f;
                 }
-                if (f8 == BitmapDescriptorFactory.HUE_RED) {
+                if (f8 == 0.0f) {
                     ConstraintAnchor[] constraintAnchorArr3 = constraintWidget10.mListAnchors;
                     linearSystem.addEquality(constraintAnchorArr3[i2 + 1].mSolverVariable, constraintAnchorArr3[i2].mSolverVariable, 0, 8);
                     arrayList = arrayList;
@@ -248,7 +247,7 @@ public class Chain {
                 i12++;
                 size = size;
                 arrayList = arrayList;
-                f6 = BitmapDescriptorFactory.HUE_RED;
+                f6 = 0.0f;
             }
         }
         if (constraintWidget3 != null && (constraintWidget3 == constraintWidget4 || z3)) {

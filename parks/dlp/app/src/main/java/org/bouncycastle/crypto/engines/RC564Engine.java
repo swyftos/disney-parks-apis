@@ -4,13 +4,11 @@ import org.bouncycastle.crypto.BlockCipher;
 import org.bouncycastle.crypto.CipherParameters;
 import org.bouncycastle.crypto.params.RC5Parameters;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class RC564Engine implements BlockCipher {
     private boolean forEncryption;
     private int _noRounds = 12;
-
-    /* JADX INFO: renamed from: _S */
-    private long[] f4384_S = null;
+    private long[] _S = null;
 
     private long bytesToWord(byte[] bArr, int i) {
         long j = 0;
@@ -25,21 +23,21 @@ public class RC564Engine implements BlockCipher {
         long jBytesToWord2 = bytesToWord(bArr, i + 8);
         for (int i3 = this._noRounds; i3 >= 1; i3--) {
             int i4 = i3 * 2;
-            jBytesToWord2 = rotateRight(jBytesToWord2 - this.f4384_S[i4 + 1], jBytesToWord) ^ jBytesToWord;
-            jBytesToWord = rotateRight(jBytesToWord - this.f4384_S[i4], jBytesToWord2) ^ jBytesToWord2;
+            jBytesToWord2 = rotateRight(jBytesToWord2 - this._S[i4 + 1], jBytesToWord) ^ jBytesToWord;
+            jBytesToWord = rotateRight(jBytesToWord - this._S[i4], jBytesToWord2) ^ jBytesToWord2;
         }
-        wordToBytes(jBytesToWord - this.f4384_S[0], bArr2, i2);
-        wordToBytes(jBytesToWord2 - this.f4384_S[1], bArr2, i2 + 8);
+        wordToBytes(jBytesToWord - this._S[0], bArr2, i2);
+        wordToBytes(jBytesToWord2 - this._S[1], bArr2, i2 + 8);
         return 16;
     }
 
     private int encryptBlock(byte[] bArr, int i, byte[] bArr2, int i2) {
-        long jBytesToWord = bytesToWord(bArr, i) + this.f4384_S[0];
-        long jBytesToWord2 = bytesToWord(bArr, i + 8) + this.f4384_S[1];
+        long jBytesToWord = bytesToWord(bArr, i) + this._S[0];
+        long jBytesToWord2 = bytesToWord(bArr, i + 8) + this._S[1];
         for (int i3 = 1; i3 <= this._noRounds; i3++) {
             int i4 = i3 * 2;
-            jBytesToWord = rotateLeft(jBytesToWord ^ jBytesToWord2, jBytesToWord2) + this.f4384_S[i4];
-            jBytesToWord2 = rotateLeft(jBytesToWord2 ^ jBytesToWord, jBytesToWord) + this.f4384_S[i4 + 1];
+            jBytesToWord = rotateLeft(jBytesToWord ^ jBytesToWord2, jBytesToWord2) + this._S[i4];
+            jBytesToWord2 = rotateLeft(jBytesToWord2 ^ jBytesToWord, jBytesToWord) + this._S[i4 + 1];
         }
         wordToBytes(jBytesToWord, bArr2, i2);
         wordToBytes(jBytesToWord2, bArr2, i2 + 8);
@@ -65,11 +63,11 @@ public class RC564Engine implements BlockCipher {
             jArr2[i2] = jArr2[i2] + (((long) (bArr[i] & 255)) << ((i % 8) * 8));
         }
         long[] jArr3 = new long[(this._noRounds + 1) * 2];
-        this.f4384_S = jArr3;
+        this._S = jArr3;
         jArr3[0] = -5196783011329398165L;
         int i3 = 1;
         while (true) {
-            jArr = this.f4384_S;
+            jArr = this._S;
             if (i3 >= jArr.length) {
                 break;
             }
@@ -82,12 +80,12 @@ public class RC564Engine implements BlockCipher {
         int length3 = 0;
         int i4 = 0;
         for (int i5 = 0; i5 < length2; i5++) {
-            long[] jArr4 = this.f4384_S;
+            long[] jArr4 = this._S;
             jRotateLeft = rotateLeft(jArr4[length3] + jRotateLeft + jRotateLeft2, 3L);
             jArr4[length3] = jRotateLeft;
             jRotateLeft2 = rotateLeft(jArr2[i4] + jRotateLeft + jRotateLeft2, jRotateLeft2 + jRotateLeft);
             jArr2[i4] = jRotateLeft2;
-            length3 = (length3 + 1) % this.f4384_S.length;
+            length3 = (length3 + 1) % this._S.length;
             i4 = (i4 + 1) % length;
         }
     }

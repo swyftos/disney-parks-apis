@@ -2,9 +2,10 @@ package org.bouncycastle.math.raw;
 
 import java.math.BigInteger;
 import org.bouncycastle.asn1.cmc.BodyPartID;
+import org.bouncycastle.asn1.cmp.PKIFailureInfo;
 import org.bouncycastle.util.Pack;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class Nat256 {
     public static int add(int[] iArr, int i, int[] iArr2, int i2, int[] iArr3, int i3) {
         long j = (((long) iArr[i]) & BodyPartID.bodyIdMax) + (((long) iArr2[i2]) & BodyPartID.bodyIdMax);
@@ -252,8 +253,7 @@ public abstract class Nat256 {
         return zGte;
     }
 
-    /* JADX INFO: renamed from: eq */
-    public static boolean m2104eq(int[] iArr, int[] iArr2) {
+    public static boolean eq(int[] iArr, int[] iArr2) {
         for (int i = 7; i >= 0; i--) {
             if (iArr[i] != iArr2[i]) {
                 return false;
@@ -310,7 +310,7 @@ public abstract class Nat256 {
 
     public static boolean gte(int[] iArr, int i, int[] iArr2, int i2) {
         for (int i3 = 7; i3 >= 0; i3--) {
-            int i4 = iArr[i + i3] ^ Integer.MIN_VALUE;
+            int i4 = iArr[i + i3] ^ PKIFailureInfo.systemUnavail;
             int i5 = Integer.MIN_VALUE ^ iArr2[i2 + i3];
             if (i4 < i5) {
                 return false;
@@ -324,7 +324,7 @@ public abstract class Nat256 {
 
     public static boolean gte(int[] iArr, int[] iArr2) {
         for (int i = 7; i >= 0; i--) {
-            int i2 = iArr[i] ^ Integer.MIN_VALUE;
+            int i2 = iArr[i] ^ PKIFailureInfo.systemUnavail;
             int i3 = Integer.MIN_VALUE ^ iArr2[i];
             if (i2 < i3) {
                 return false;

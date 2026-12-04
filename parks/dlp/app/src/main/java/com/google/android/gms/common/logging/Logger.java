@@ -5,9 +5,8 @@ import androidx.annotation.NonNull;
 import com.google.android.gms.common.annotation.KeepForSdk;
 import com.google.android.gms.common.internal.GmsLogger;
 import java.util.Locale;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @KeepForSdk
 public class Logger {
     private final String zza;
@@ -22,7 +21,7 @@ public class Logger {
             string = "";
         } else {
             StringBuilder sb = new StringBuilder();
-            sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+            sb.append('[');
             for (String str2 : strArr) {
                 if (sb.length() > 1) {
                     sb.append(",");
@@ -43,16 +42,14 @@ public class Logger {
     }
 
     @KeepForSdk
-    /* JADX INFO: renamed from: d */
-    public void m1456d(@NonNull String str, @NonNull Object... objArr) {
+    public void d(@NonNull String str, @NonNull Object... objArr) {
         if (isLoggable(3)) {
             Log.d(this.zza, format(str, objArr));
         }
     }
 
     @KeepForSdk
-    /* JADX INFO: renamed from: e */
-    public void m1457e(@NonNull String str, @NonNull Throwable th, @NonNull Object... objArr) {
+    public void e(@NonNull String str, @NonNull Throwable th, @NonNull Object... objArr) {
         Log.e(this.zza, format(str, objArr), th);
     }
 
@@ -72,8 +69,7 @@ public class Logger {
     }
 
     @KeepForSdk
-    /* JADX INFO: renamed from: i */
-    public void m1459i(@NonNull String str, @NonNull Object... objArr) {
+    public void i(@NonNull String str, @NonNull Object... objArr) {
         Log.i(this.zza, format(str, objArr));
     }
 
@@ -83,16 +79,14 @@ public class Logger {
     }
 
     @KeepForSdk
-    /* JADX INFO: renamed from: v */
-    public void m1460v(@NonNull String str, @NonNull Throwable th, @NonNull Object... objArr) {
+    public void v(@NonNull String str, @NonNull Throwable th, @NonNull Object... objArr) {
         if (isLoggable(2)) {
             Log.v(this.zza, format(str, objArr), th);
         }
     }
 
     @KeepForSdk
-    /* JADX INFO: renamed from: w */
-    public void m1462w(@NonNull String str, @NonNull Object... objArr) {
+    public void w(@NonNull String str, @NonNull Object... objArr) {
         Log.w(this.zza, format(str, objArr));
     }
 
@@ -102,8 +96,7 @@ public class Logger {
     }
 
     @KeepForSdk
-    /* JADX INFO: renamed from: e */
-    public void m1458e(@NonNull String str, @NonNull Object... objArr) {
+    public void e(@NonNull String str, @NonNull Object... objArr) {
         Log.e(this.zza, format(str, objArr));
     }
 
@@ -113,8 +106,7 @@ public class Logger {
     }
 
     @KeepForSdk
-    /* JADX INFO: renamed from: v */
-    public void m1461v(@NonNull String str, @NonNull Object... objArr) {
+    public void v(@NonNull String str, @NonNull Object... objArr) {
         if (isLoggable(2)) {
             Log.v(this.zza, format(str, objArr));
         }

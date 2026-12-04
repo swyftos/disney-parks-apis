@@ -18,7 +18,7 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class Excluder implements TypeAdapterFactory, Cloneable {
     public static final Excluder DEFAULT = new Excluder();
     private boolean requireExpose;
@@ -30,7 +30,7 @@ public final class Excluder implements TypeAdapterFactory, Cloneable {
 
     /* JADX INFO: Access modifiers changed from: protected */
     /* JADX INFO: renamed from: clone, reason: merged with bridge method [inline-methods] */
-    public Excluder m2891clone() {
+    public Excluder m191clone() {
         try {
             return (Excluder) super.clone();
         } catch (CloneNotSupportedException e) {
@@ -39,45 +39,45 @@ public final class Excluder implements TypeAdapterFactory, Cloneable {
     }
 
     public Excluder withVersion(double d) {
-        Excluder excluderM2891clone = m2891clone();
-        excluderM2891clone.version = d;
-        return excluderM2891clone;
+        Excluder excluderM191clone = m191clone();
+        excluderM191clone.version = d;
+        return excluderM191clone;
     }
 
     public Excluder withModifiers(int... iArr) {
-        Excluder excluderM2891clone = m2891clone();
-        excluderM2891clone.modifiers = 0;
+        Excluder excluderM191clone = m191clone();
+        excluderM191clone.modifiers = 0;
         for (int i : iArr) {
-            excluderM2891clone.modifiers = i | excluderM2891clone.modifiers;
+            excluderM191clone.modifiers = i | excluderM191clone.modifiers;
         }
-        return excluderM2891clone;
+        return excluderM191clone;
     }
 
     public Excluder disableInnerClassSerialization() {
-        Excluder excluderM2891clone = m2891clone();
-        excluderM2891clone.serializeInnerClasses = false;
-        return excluderM2891clone;
+        Excluder excluderM191clone = m191clone();
+        excluderM191clone.serializeInnerClasses = false;
+        return excluderM191clone;
     }
 
     public Excluder excludeFieldsWithoutExposeAnnotation() {
-        Excluder excluderM2891clone = m2891clone();
-        excluderM2891clone.requireExpose = true;
-        return excluderM2891clone;
+        Excluder excluderM191clone = m191clone();
+        excluderM191clone.requireExpose = true;
+        return excluderM191clone;
     }
 
     public Excluder withExclusionStrategy(ExclusionStrategy exclusionStrategy, boolean z, boolean z2) {
-        Excluder excluderM2891clone = m2891clone();
+        Excluder excluderM191clone = m191clone();
         if (z) {
             ArrayList arrayList = new ArrayList(this.serializationStrategies);
-            excluderM2891clone.serializationStrategies = arrayList;
+            excluderM191clone.serializationStrategies = arrayList;
             arrayList.add(exclusionStrategy);
         }
         if (z2) {
             ArrayList arrayList2 = new ArrayList(this.deserializationStrategies);
-            excluderM2891clone.deserializationStrategies = arrayList2;
+            excluderM191clone.deserializationStrategies = arrayList2;
             arrayList2.add(exclusionStrategy);
         }
-        return excluderM2891clone;
+        return excluderM191clone;
     }
 
     @Override // com.appdynamics.repacked.gson.TypeAdapterFactory

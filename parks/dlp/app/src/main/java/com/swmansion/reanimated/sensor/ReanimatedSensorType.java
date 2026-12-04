@@ -1,6 +1,6 @@
 package com.swmansion.reanimated.sensor;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public enum ReanimatedSensorType {
     ACCELEROMETER(10),
     GYROSCOPE(4),

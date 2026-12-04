@@ -11,11 +11,10 @@ import androidx.annotation.Dimension;
 import androidx.annotation.NonNull;
 import androidx.annotation.RestrictTo;
 import androidx.annotation.StyleRes;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.material.R;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class ShapeAppearanceModel {
     public static final CornerSize PILL = new RelativeCornerSize(0.5f);
     EdgeTreatment bottomEdge;
@@ -56,10 +55,10 @@ public class ShapeAppearanceModel {
             this.topRightCorner = MaterialShapeUtils.createDefaultCornerTreatment();
             this.bottomRightCorner = MaterialShapeUtils.createDefaultCornerTreatment();
             this.bottomLeftCorner = MaterialShapeUtils.createDefaultCornerTreatment();
-            this.topLeftCornerSize = new AbsoluteCornerSize(BitmapDescriptorFactory.HUE_RED);
-            this.topRightCornerSize = new AbsoluteCornerSize(BitmapDescriptorFactory.HUE_RED);
-            this.bottomRightCornerSize = new AbsoluteCornerSize(BitmapDescriptorFactory.HUE_RED);
-            this.bottomLeftCornerSize = new AbsoluteCornerSize(BitmapDescriptorFactory.HUE_RED);
+            this.topLeftCornerSize = new AbsoluteCornerSize(0.0f);
+            this.topRightCornerSize = new AbsoluteCornerSize(0.0f);
+            this.bottomRightCornerSize = new AbsoluteCornerSize(0.0f);
+            this.bottomLeftCornerSize = new AbsoluteCornerSize(0.0f);
             this.topEdge = MaterialShapeUtils.createDefaultEdgeTreatment();
             this.rightEdge = MaterialShapeUtils.createDefaultEdgeTreatment();
             this.bottomEdge = MaterialShapeUtils.createDefaultEdgeTreatment();
@@ -71,10 +70,10 @@ public class ShapeAppearanceModel {
             this.topRightCorner = MaterialShapeUtils.createDefaultCornerTreatment();
             this.bottomRightCorner = MaterialShapeUtils.createDefaultCornerTreatment();
             this.bottomLeftCorner = MaterialShapeUtils.createDefaultCornerTreatment();
-            this.topLeftCornerSize = new AbsoluteCornerSize(BitmapDescriptorFactory.HUE_RED);
-            this.topRightCornerSize = new AbsoluteCornerSize(BitmapDescriptorFactory.HUE_RED);
-            this.bottomRightCornerSize = new AbsoluteCornerSize(BitmapDescriptorFactory.HUE_RED);
-            this.bottomLeftCornerSize = new AbsoluteCornerSize(BitmapDescriptorFactory.HUE_RED);
+            this.topLeftCornerSize = new AbsoluteCornerSize(0.0f);
+            this.topRightCornerSize = new AbsoluteCornerSize(0.0f);
+            this.bottomRightCornerSize = new AbsoluteCornerSize(0.0f);
+            this.bottomLeftCornerSize = new AbsoluteCornerSize(0.0f);
             this.topEdge = MaterialShapeUtils.createDefaultEdgeTreatment();
             this.rightEdge = MaterialShapeUtils.createDefaultEdgeTreatment();
             this.bottomEdge = MaterialShapeUtils.createDefaultEdgeTreatment();
@@ -402,10 +401,10 @@ public class ShapeAppearanceModel {
         this.topRightCorner = MaterialShapeUtils.createDefaultCornerTreatment();
         this.bottomRightCorner = MaterialShapeUtils.createDefaultCornerTreatment();
         this.bottomLeftCorner = MaterialShapeUtils.createDefaultCornerTreatment();
-        this.topLeftCornerSize = new AbsoluteCornerSize(BitmapDescriptorFactory.HUE_RED);
-        this.topRightCornerSize = new AbsoluteCornerSize(BitmapDescriptorFactory.HUE_RED);
-        this.bottomRightCornerSize = new AbsoluteCornerSize(BitmapDescriptorFactory.HUE_RED);
-        this.bottomLeftCornerSize = new AbsoluteCornerSize(BitmapDescriptorFactory.HUE_RED);
+        this.topLeftCornerSize = new AbsoluteCornerSize(0.0f);
+        this.topRightCornerSize = new AbsoluteCornerSize(0.0f);
+        this.bottomRightCornerSize = new AbsoluteCornerSize(0.0f);
+        this.bottomLeftCornerSize = new AbsoluteCornerSize(0.0f);
         this.topEdge = MaterialShapeUtils.createDefaultEdgeTreatment();
         this.rightEdge = MaterialShapeUtils.createDefaultEdgeTreatment();
         this.bottomEdge = MaterialShapeUtils.createDefaultEdgeTreatment();

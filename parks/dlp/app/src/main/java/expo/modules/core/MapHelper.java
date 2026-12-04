@@ -1,11 +1,10 @@
 package expo.modules.core;
 
-import androidx.camera.video.AudioStats;
 import expo.modules.core.interfaces.Arguments;
 import java.util.List;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class MapHelper implements Arguments {
     private Map mMap;
 
@@ -36,7 +35,7 @@ public class MapHelper implements Arguments {
 
     @Override // expo.modules.core.interfaces.Arguments
     public double getDouble(String str) {
-        return getDouble(str, AudioStats.AUDIO_AMPLITUDE_NONE);
+        return getDouble(str, 0.0d);
     }
 
     @Override // expo.modules.core.interfaces.Arguments

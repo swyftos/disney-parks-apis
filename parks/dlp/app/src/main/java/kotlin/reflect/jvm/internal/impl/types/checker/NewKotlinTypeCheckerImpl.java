@@ -9,7 +9,7 @@ import kotlin.reflect.jvm.internal.impl.types.TypeCheckerState;
 import kotlin.reflect.jvm.internal.impl.types.UnwrappedType;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class NewKotlinTypeCheckerImpl implements NewKotlinTypeChecker {
     private final KotlinTypePreparator kotlinTypePreparator;
     private final KotlinTypeRefiner kotlinTypeRefiner;
@@ -47,30 +47,30 @@ public final class NewKotlinTypeCheckerImpl implements NewKotlinTypeChecker {
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.types.checker.KotlinTypeChecker
-    public boolean isSubtypeOf(@NotNull KotlinType subtype, @NotNull KotlinType supertype) {
-        Intrinsics.checkNotNullParameter(subtype, "subtype");
-        Intrinsics.checkNotNullParameter(supertype, "supertype");
-        return isSubtypeOf(ClassicTypeCheckerStateKt.createClassicTypeCheckerState$default(true, false, null, getKotlinTypePreparator(), getKotlinTypeRefiner(), 6, null), subtype.unwrap(), supertype.unwrap());
+    public boolean isSubtypeOf(@NotNull KotlinType kotlinType, @NotNull KotlinType kotlinType2) {
+        Intrinsics.checkNotNullParameter(kotlinType, "subtype");
+        Intrinsics.checkNotNullParameter(kotlinType2, "supertype");
+        return isSubtypeOf(ClassicTypeCheckerStateKt.createClassicTypeCheckerState$default(true, false, null, getKotlinTypePreparator(), getKotlinTypeRefiner(), 6, null), kotlinType.unwrap(), kotlinType2.unwrap());
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.types.checker.KotlinTypeChecker
-    public boolean equalTypes(@NotNull KotlinType a2, @NotNull KotlinType b) {
-        Intrinsics.checkNotNullParameter(a2, "a");
-        Intrinsics.checkNotNullParameter(b, "b");
-        return equalTypes(ClassicTypeCheckerStateKt.createClassicTypeCheckerState$default(false, false, null, getKotlinTypePreparator(), getKotlinTypeRefiner(), 6, null), a2.unwrap(), b.unwrap());
+    public boolean equalTypes(@NotNull KotlinType kotlinType, @NotNull KotlinType kotlinType2) {
+        Intrinsics.checkNotNullParameter(kotlinType, "a");
+        Intrinsics.checkNotNullParameter(kotlinType2, "b");
+        return equalTypes(ClassicTypeCheckerStateKt.createClassicTypeCheckerState$default(false, false, null, getKotlinTypePreparator(), getKotlinTypeRefiner(), 6, null), kotlinType.unwrap(), kotlinType2.unwrap());
     }
 
-    public final boolean equalTypes(@NotNull TypeCheckerState typeCheckerState, @NotNull UnwrappedType a2, @NotNull UnwrappedType b) {
+    public final boolean equalTypes(@NotNull TypeCheckerState typeCheckerState, @NotNull UnwrappedType unwrappedType, @NotNull UnwrappedType unwrappedType2) {
         Intrinsics.checkNotNullParameter(typeCheckerState, "<this>");
-        Intrinsics.checkNotNullParameter(a2, "a");
-        Intrinsics.checkNotNullParameter(b, "b");
-        return AbstractTypeChecker.INSTANCE.equalTypes(typeCheckerState, a2, b);
+        Intrinsics.checkNotNullParameter(unwrappedType, "a");
+        Intrinsics.checkNotNullParameter(unwrappedType2, "b");
+        return AbstractTypeChecker.INSTANCE.equalTypes(typeCheckerState, unwrappedType, unwrappedType2);
     }
 
-    public final boolean isSubtypeOf(@NotNull TypeCheckerState typeCheckerState, @NotNull UnwrappedType subType, @NotNull UnwrappedType superType) {
+    public final boolean isSubtypeOf(@NotNull TypeCheckerState typeCheckerState, @NotNull UnwrappedType unwrappedType, @NotNull UnwrappedType unwrappedType2) {
         Intrinsics.checkNotNullParameter(typeCheckerState, "<this>");
-        Intrinsics.checkNotNullParameter(subType, "subType");
-        Intrinsics.checkNotNullParameter(superType, "superType");
-        return AbstractTypeChecker.isSubtypeOf$default(AbstractTypeChecker.INSTANCE, typeCheckerState, subType, superType, false, 8, null);
+        Intrinsics.checkNotNullParameter(unwrappedType, "subType");
+        Intrinsics.checkNotNullParameter(unwrappedType2, "superType");
+        return AbstractTypeChecker.isSubtypeOf$default(AbstractTypeChecker.INSTANCE, typeCheckerState, unwrappedType, unwrappedType2, false, 8, null);
     }
 }

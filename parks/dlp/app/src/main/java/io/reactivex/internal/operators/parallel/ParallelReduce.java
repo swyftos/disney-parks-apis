@@ -9,10 +9,11 @@ import io.reactivex.internal.subscriptions.SubscriptionHelper;
 import io.reactivex.parallel.ParallelFlowable;
 import io.reactivex.plugins.RxJavaPlugins;
 import java.util.concurrent.Callable;
+import kotlin.jvm.internal.LongCompanionObject;
 import org.reactivestreams.Subscriber;
 import org.reactivestreams.Subscription;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class ParallelReduce<T, R> extends ParallelFlowable<R> {
     final Callable initialSupplier;
     final BiFunction reducer;
@@ -70,7 +71,7 @@ public final class ParallelReduce<T, R> extends ParallelFlowable<R> {
             if (SubscriptionHelper.validate(this.upstream, subscription)) {
                 this.upstream = subscription;
                 this.downstream.onSubscribe(this);
-                subscription.request(Long.MAX_VALUE);
+                subscription.request(LongCompanionObject.MAX_VALUE);
             }
         }
 

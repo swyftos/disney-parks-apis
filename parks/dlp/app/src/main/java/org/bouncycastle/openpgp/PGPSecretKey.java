@@ -1,6 +1,5 @@
 package org.bouncycastle.openpgp;
 
-import androidx.core.view.MotionEventCompat;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -33,7 +32,7 @@ import org.bouncycastle.openpgp.operator.PBESecretKeyEncryptor;
 import org.bouncycastle.openpgp.operator.PGPContentSignerBuilder;
 import org.bouncycastle.openpgp.operator.PGPDigestCalculator;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class PGPSecretKey {
     PGPPublicKey pub;
     SecretKeyPacket secret;
@@ -318,7 +317,7 @@ public class PGPSecretKey {
             bArr[i4] = secretKeyData[i4];
             int i11 = i4 + 1;
             bArr[i11] = secretKeyData[i11];
-            int i12 = (secretKeyData[i11] & 255) | ((secretKeyData[i4] << 8) & MotionEventCompat.ACTION_POINTER_INDEX_MASK);
+            int i12 = (secretKeyData[i11] & 255) | ((secretKeyData[i4] << 8) & 65280);
             int i13 = 0;
             while (i2 < length - 2) {
                 i13 += bArr[i2] & 255;

@@ -5,7 +5,7 @@ import java.util.Map;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.asn1.nist.NISTObjectIdentifiers;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class LMSigParameters {
     public static final LMSigParameters lms_sha256_n32_h10;
     public static final LMSigParameters lms_sha256_n32_h15;
@@ -14,12 +14,8 @@ public class LMSigParameters {
     public static final LMSigParameters lms_sha256_n32_h5;
     private static Map paramBuilders;
     private final ASN1ObjectIdentifier digestOid;
-
-    /* JADX INFO: renamed from: h */
-    private final int f4856h;
-
-    /* JADX INFO: renamed from: m */
-    private final int f4857m;
+    private final int h;
+    private final int m;
     private final int type;
 
     static {
@@ -47,8 +43,8 @@ public class LMSigParameters {
 
     protected LMSigParameters(int i, int i2, int i3, ASN1ObjectIdentifier aSN1ObjectIdentifier) {
         this.type = i;
-        this.f4857m = i2;
-        this.f4856h = i3;
+        this.m = i2;
+        this.h = i3;
         this.digestOid = aSN1ObjectIdentifier;
     }
 
@@ -61,11 +57,11 @@ public class LMSigParameters {
     }
 
     public int getH() {
-        return this.f4856h;
+        return this.h;
     }
 
     public int getM() {
-        return this.f4857m;
+        return this.m;
     }
 
     public int getType() {

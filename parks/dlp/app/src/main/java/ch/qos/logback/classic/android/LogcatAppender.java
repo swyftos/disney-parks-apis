@@ -1,13 +1,14 @@
 package ch.qos.logback.classic.android;
 
 import android.util.Log;
+import androidx.webkit.ProxyConfig;
 import ch.qos.logback.classic.PatternLayout;
 import ch.qos.logback.classic.encoder.PatternLayoutEncoder;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.Layout;
 import ch.qos.logback.core.UnsynchronizedAppenderBase;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class LogcatAppender extends UnsynchronizedAppenderBase<ILoggingEvent> {
     private PatternLayoutEncoder encoder = null;
     private PatternLayoutEncoder tagEncoder = null;
@@ -69,7 +70,7 @@ public class LogcatAppender extends UnsynchronizedAppenderBase<ILoggingEvent> {
         if (!this.checkLoggable || strDoLayout.length() <= 23) {
             return strDoLayout;
         }
-        return strDoLayout.substring(0, 22) + "*";
+        return strDoLayout.substring(0, 22) + ProxyConfig.MATCH_ALL_SCHEMES;
     }
 
     public PatternLayoutEncoder getTagEncoder() {

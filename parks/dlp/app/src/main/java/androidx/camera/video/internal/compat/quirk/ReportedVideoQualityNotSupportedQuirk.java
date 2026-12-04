@@ -8,7 +8,7 @@ import androidx.camera.video.Quality;
 import java.util.Arrays;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class ReportedVideoQualityNotSupportedQuirk implements VideoQualityQuirk, SurfaceProcessingQuirk {
     static boolean load() {
         return isHuaweiMate20() || isHuaweiMate20Pro() || isVivoY91i() || isHuaweiP40Lite() || isOppoPht110();
@@ -40,10 +40,10 @@ public class ReportedVideoQualityNotSupportedQuirk implements VideoQualityQuirk,
             return quality == Quality.UHD;
         }
         if (isVivoY91i()) {
-            return quality == Quality.f28HD || quality == Quality.FHD;
+            return quality == Quality.HD || quality == Quality.FHD;
         }
         if (isHuaweiP40Lite()) {
-            return cameraInfoInternal.getLensFacing() == 0 && (quality == Quality.FHD || quality == Quality.f28HD);
+            return cameraInfoInternal.getLensFacing() == 0 && (quality == Quality.FHD || quality == Quality.HD);
         }
         if (isOppoPht110()) {
             return cameraInfoInternal.getLensFacing() == 1 && quality == Quality.UHD;

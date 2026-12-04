@@ -25,8 +25,9 @@ import org.bouncycastle.asn1.DERIA5String;
 import org.bouncycastle.asn1.DERSequence;
 import org.bouncycastle.asn1.x509.AlgorithmIdentifier;
 import org.bouncycastle.asn1.x509.SubjectPublicKeyInfo;
+import org.bouncycastle.jce.provider.BouncyCastleProvider;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class NetscapeCertRequest extends ASN1Object {
     String challenge;
     DERBitString content;
@@ -66,7 +67,7 @@ public class NetscapeCertRequest extends ASN1Object {
             X509EncodedKeySpec x509EncodedKeySpec = new X509EncodedKeySpec(new DERBitString(subjectPublicKeyInfo).getBytes());
             AlgorithmIdentifier algorithm = subjectPublicKeyInfo.getAlgorithm();
             this.keyAlg = algorithm;
-            this.pubkey = KeyFactory.getInstance(algorithm.getAlgorithm().getId(), "BC").generatePublic(x509EncodedKeySpec);
+            this.pubkey = KeyFactory.getInstance(algorithm.getAlgorithm().getId(), BouncyCastleProvider.PROVIDER_NAME).generatePublic(x509EncodedKeySpec);
         } catch (Exception e) {
             throw new IllegalArgumentException(e.toString());
         }
@@ -128,7 +129,7 @@ public class NetscapeCertRequest extends ASN1Object {
     }
 
     public void sign(PrivateKey privateKey, SecureRandom secureRandom) throws InvalidKeySpecException, NoSuchAlgorithmException, SignatureException, InvalidKeyException, NoSuchProviderException {
-        Signature signature = Signature.getInstance(this.sigAlg.getAlgorithm().getId(), "BC");
+        Signature signature = Signature.getInstance(this.sigAlg.getAlgorithm().getId(), BouncyCastleProvider.PROVIDER_NAME);
         if (secureRandom != null) {
             signature.initSign(privateKey, secureRandom);
         } else {
@@ -164,7 +165,7 @@ public class NetscapeCertRequest extends ASN1Object {
         if (!str.equals(this.challenge)) {
             return false;
         }
-        Signature signature = Signature.getInstance(this.sigAlg.getAlgorithm().getId(), "BC");
+        Signature signature = Signature.getInstance(this.sigAlg.getAlgorithm().getId(), BouncyCastleProvider.PROVIDER_NAME);
         signature.initVerify(this.pubkey);
         signature.update(this.content.getBytes());
         return signature.verify(this.sigBits);

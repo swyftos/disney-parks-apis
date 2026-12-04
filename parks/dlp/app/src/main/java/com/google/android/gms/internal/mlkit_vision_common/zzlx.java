@@ -1,13 +1,13 @@
 package com.google.android.gms.internal.mlkit_vision_common;
 
 import android.os.SystemClock;
-import androidx.camera.video.AudioStats;
+import com.fasterxml.jackson.core.JsonLocation;
 import java.io.Closeable;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public class zzlx implements Closeable {
     private static final Map zza = new HashMap();
     private final String zzb;
@@ -26,7 +26,7 @@ public class zzlx implements Closeable {
 
     private final void zza() {
         this.zzc = 0;
-        this.zzd = AudioStats.AUDIO_AMPLITUDE_NONE;
+        this.zzd = 0.0d;
         this.zze = 0L;
         this.zzg = 2147483647L;
         this.zzh = -2147483648L;
@@ -64,7 +64,7 @@ public class zzlx implements Closeable {
             String.format(Locale.US, "[%s] cur=%dus, counts=%d, min=%dus, max=%dus, avg=%dus", this.zzb, Long.valueOf(j), Integer.valueOf(this.zzc), Long.valueOf(this.zzg), Long.valueOf(this.zzh), Integer.valueOf((int) (this.zzd / ((double) this.zzc))));
             zzmw.zza();
         }
-        if (this.zzc % 500 == 0) {
+        if (this.zzc % JsonLocation.MAX_CONTENT_SNIPPET == 0) {
             zza();
         }
     }

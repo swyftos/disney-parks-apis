@@ -1,10 +1,11 @@
 package com.google.protobuf;
 
+import com.google.common.primitives.UnsignedBytes;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class IterableByteBufferInputStream extends InputStream {
     private long currentAddress;
     private byte[] currentArray;
@@ -66,11 +67,11 @@ class IterableByteBufferInputStream extends InputStream {
             return -1;
         }
         if (this.hasArray) {
-            int i = this.currentArray[this.currentByteBufferPos + this.currentArrayOffset] & 255;
+            int i = this.currentArray[this.currentByteBufferPos + this.currentArrayOffset] & UnsignedBytes.MAX_VALUE;
             updateCurrentByteBufferPos(1);
             return i;
         }
-        int i2 = UnsafeUtil.getByte(((long) this.currentByteBufferPos) + this.currentAddress) & 255;
+        int i2 = UnsafeUtil.getByte(((long) this.currentByteBufferPos) + this.currentAddress) & UnsignedBytes.MAX_VALUE;
         updateCurrentByteBufferPos(1);
         return i2;
     }

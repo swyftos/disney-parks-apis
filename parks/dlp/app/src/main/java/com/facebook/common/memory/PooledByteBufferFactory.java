@@ -3,7 +3,7 @@ package com.facebook.common.memory;
 import java.io.IOException;
 import java.io.InputStream;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public interface PooledByteBufferFactory {
     PooledByteBuffer newByteBuffer(int i);
 

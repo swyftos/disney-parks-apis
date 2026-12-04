@@ -2,7 +2,7 @@ package com.amazonaws.util;
 
 import java.util.Collection;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class ValidationUtils {
     public static <T> T assertNotNull(T t, String str) {
         if (t != null) {

@@ -21,7 +21,7 @@ import com.amazonaws.services.securitytoken.model.GetFederationTokenResult;
 import com.amazonaws.services.securitytoken.model.GetSessionTokenRequest;
 import com.amazonaws.services.securitytoken.model.GetSessionTokenResult;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public interface AWSSecurityTokenService {
     AssumeRoleResult assumeRole(AssumeRoleRequest assumeRoleRequest) throws AmazonClientException;
 

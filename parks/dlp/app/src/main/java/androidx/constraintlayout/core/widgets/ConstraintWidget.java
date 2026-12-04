@@ -12,16 +12,13 @@ import androidx.constraintlayout.core.widgets.analyzer.HorizontalWidgetRun;
 import androidx.constraintlayout.core.widgets.analyzer.VerticalWidgetRun;
 import androidx.constraintlayout.core.widgets.analyzer.WidgetRun;
 import androidx.exifinterface.media.ExifInterface;
-import com.facebook.react.uimanager.ViewProps;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.tagcommander.lib.p193serverside.schemas.TCEventPropertiesNames;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class ConstraintWidget {
     public static final int ANCHOR_BASELINE = 4;
     public static final int ANCHOR_BOTTOM = 3;
@@ -137,12 +134,8 @@ public class ConstraintWidget {
     int mWidth;
     private int mWidthOverride;
     private int mWrapBehaviorInParent;
-
-    /* JADX INFO: renamed from: mX */
-    protected int f55mX;
-
-    /* JADX INFO: renamed from: mY */
-    protected int f56mY;
+    protected int mX;
+    protected int mY;
     public boolean measured;
     private boolean resolvedHorizontal;
     private boolean resolvedVertical;
@@ -190,12 +183,12 @@ public class ConstraintWidget {
 
     public void setFinalLeft(int i) {
         this.mLeft.setFinalValue(i);
-        this.f55mX = i;
+        this.mX = i;
     }
 
     public void setFinalTop(int i) {
         this.mTop.setFinalValue(i);
-        this.f56mY = i;
+        this.mY = i;
     }
 
     public void resetSolvingPassFlag() {
@@ -225,7 +218,7 @@ public class ConstraintWidget {
         }
         this.mLeft.setFinalValue(i);
         this.mRight.setFinalValue(i2);
-        this.f55mX = i;
+        this.mX = i;
         this.mWidth = i2 - i;
         this.resolvedHorizontal = true;
     }
@@ -236,7 +229,7 @@ public class ConstraintWidget {
         }
         this.mTop.setFinalValue(i);
         this.mBottom.setFinalValue(i2);
-        this.f56mY = i;
+        this.mY = i;
         this.mHeight = i2 - i;
         if (this.hasBaseline) {
             this.mBaseline.setFinalValue(i + this.mBaselineDistance);
@@ -248,7 +241,7 @@ public class ConstraintWidget {
         if (this.hasBaseline) {
             int i2 = i - this.mBaselineDistance;
             int i3 = this.mHeight + i2;
-            this.f56mY = i2;
+            this.mY = i2;
             this.mTop.setFinalValue(i2);
             this.mBottom.setFinalValue(i3);
             this.mBaseline.setFinalValue(i);
@@ -333,11 +326,11 @@ public class ConstraintWidget {
     }
 
     public boolean isSpreadWidth() {
-        return this.mMatchConstraintDefaultWidth == 0 && this.mDimensionRatio == BitmapDescriptorFactory.HUE_RED && this.mMatchConstraintMinWidth == 0 && this.mMatchConstraintMaxWidth == 0 && this.mListDimensionBehaviors[0] == DimensionBehaviour.MATCH_CONSTRAINT;
+        return this.mMatchConstraintDefaultWidth == 0 && this.mDimensionRatio == 0.0f && this.mMatchConstraintMinWidth == 0 && this.mMatchConstraintMaxWidth == 0 && this.mListDimensionBehaviors[0] == DimensionBehaviour.MATCH_CONSTRAINT;
     }
 
     public boolean isSpreadHeight() {
-        return this.mMatchConstraintDefaultHeight == 0 && this.mDimensionRatio == BitmapDescriptorFactory.HUE_RED && this.mMatchConstraintMinHeight == 0 && this.mMatchConstraintMaxHeight == 0 && this.mListDimensionBehaviors[1] == DimensionBehaviour.MATCH_CONSTRAINT;
+        return this.mMatchConstraintDefaultHeight == 0 && this.mDimensionRatio == 0.0f && this.mMatchConstraintMinHeight == 0 && this.mMatchConstraintMaxHeight == 0 && this.mListDimensionBehaviors[1] == DimensionBehaviour.MATCH_CONSTRAINT;
     }
 
     public void setHasBaseline(boolean z) {
@@ -407,13 +400,13 @@ public class ConstraintWidget {
         this.mCenterY.reset();
         this.mCenter.reset();
         this.mParent = null;
-        this.mCircleConstraintAngle = BitmapDescriptorFactory.HUE_RED;
+        this.mCircleConstraintAngle = 0.0f;
         this.mWidth = 0;
         this.mHeight = 0;
-        this.mDimensionRatio = BitmapDescriptorFactory.HUE_RED;
+        this.mDimensionRatio = 0.0f;
         this.mDimensionRatioSide = -1;
-        this.f55mX = 0;
-        this.f56mY = 0;
+        this.mX = 0;
+        this.mY = 0;
         this.mOffsetX = 0;
         this.mOffsetY = 0;
         this.mBaselineDistance = 0;
@@ -521,7 +514,7 @@ public class ConstraintWidget {
     }
 
     private void serializeDimensionRatio(StringBuilder sb, String str, float f, int i) {
-        if (f == BitmapDescriptorFactory.HUE_RED) {
+        if (f == 0.0f) {
             return;
         }
         sb.append(str);
@@ -536,7 +529,7 @@ public class ConstraintWidget {
     private void serializeSize(StringBuilder sb, String str, int i, int i2, int i3, int i4, int i5, int i6, float f, float f2) {
         sb.append(str);
         sb.append(" :  {\n");
-        serializeAttribute(sb, TCEventPropertiesNames.TCP_SIZE, i, Integer.MIN_VALUE);
+        serializeAttribute(sb, "size", i, Integer.MIN_VALUE);
         serializeAttribute(sb, "min", i2, 0);
         serializeAttribute(sb, "max", i3, Integer.MAX_VALUE);
         serializeAttribute(sb, "matchMin", i5, 0);
@@ -547,10 +540,10 @@ public class ConstraintWidget {
 
     public StringBuilder serialize(StringBuilder sb) {
         sb.append("{\n");
-        serializeAnchor(sb, ViewProps.LEFT, this.mLeft);
-        serializeAnchor(sb, ViewProps.TOP, this.mTop);
-        serializeAnchor(sb, ViewProps.RIGHT, this.mRight);
-        serializeAnchor(sb, ViewProps.BOTTOM, this.mBottom);
+        serializeAnchor(sb, "left", this.mLeft);
+        serializeAnchor(sb, "top", this.mTop);
+        serializeAnchor(sb, "right", this.mRight);
+        serializeAnchor(sb, "bottom", this.mBottom);
         serializeAnchor(sb, "baseline", this.mBaseline);
         serializeAnchor(sb, "centerX", this.mCenterX);
         serializeAnchor(sb, "centerY", this.mCenterY);
@@ -616,7 +609,7 @@ public class ConstraintWidget {
         this.mResolvedDimensionRatioSide = -1;
         this.mResolvedDimensionRatio = 1.0f;
         this.mMaxDimension = new int[]{Integer.MAX_VALUE, Integer.MAX_VALUE};
-        this.mCircleConstraintAngle = BitmapDescriptorFactory.HUE_RED;
+        this.mCircleConstraintAngle = 0.0f;
         this.hasBaseline = false;
         this.mInVirtualLayout = false;
         this.mLastHorizontalMeasureSpec = 0;
@@ -638,10 +631,10 @@ public class ConstraintWidget {
         this.mParent = null;
         this.mWidth = 0;
         this.mHeight = 0;
-        this.mDimensionRatio = BitmapDescriptorFactory.HUE_RED;
+        this.mDimensionRatio = 0.0f;
         this.mDimensionRatioSide = -1;
-        this.f55mX = 0;
-        this.f56mY = 0;
+        this.mX = 0;
+        this.mY = 0;
         this.mRelX = 0;
         this.mRelY = 0;
         this.mOffsetX = 0;
@@ -700,7 +693,7 @@ public class ConstraintWidget {
         this.mResolvedDimensionRatioSide = -1;
         this.mResolvedDimensionRatio = 1.0f;
         this.mMaxDimension = new int[]{Integer.MAX_VALUE, Integer.MAX_VALUE};
-        this.mCircleConstraintAngle = BitmapDescriptorFactory.HUE_RED;
+        this.mCircleConstraintAngle = 0.0f;
         this.hasBaseline = false;
         this.mInVirtualLayout = false;
         this.mLastHorizontalMeasureSpec = 0;
@@ -722,10 +715,10 @@ public class ConstraintWidget {
         this.mParent = null;
         this.mWidth = 0;
         this.mHeight = 0;
-        this.mDimensionRatio = BitmapDescriptorFactory.HUE_RED;
+        this.mDimensionRatio = 0.0f;
         this.mDimensionRatioSide = -1;
-        this.f55mX = 0;
-        this.f56mY = 0;
+        this.mX = 0;
+        this.mY = 0;
         this.mRelX = 0;
         this.mRelY = 0;
         this.mOffsetX = 0;
@@ -785,7 +778,7 @@ public class ConstraintWidget {
         this.mResolvedDimensionRatioSide = -1;
         this.mResolvedDimensionRatio = 1.0f;
         this.mMaxDimension = new int[]{Integer.MAX_VALUE, Integer.MAX_VALUE};
-        this.mCircleConstraintAngle = BitmapDescriptorFactory.HUE_RED;
+        this.mCircleConstraintAngle = 0.0f;
         this.hasBaseline = false;
         this.mInVirtualLayout = false;
         this.mLastHorizontalMeasureSpec = 0;
@@ -805,7 +798,7 @@ public class ConstraintWidget {
         DimensionBehaviour dimensionBehaviour = DimensionBehaviour.FIXED;
         this.mListDimensionBehaviors = new DimensionBehaviour[]{dimensionBehaviour, dimensionBehaviour};
         this.mParent = null;
-        this.mDimensionRatio = BitmapDescriptorFactory.HUE_RED;
+        this.mDimensionRatio = 0.0f;
         this.mDimensionRatioSide = -1;
         this.mRelX = 0;
         this.mRelY = 0;
@@ -830,8 +823,8 @@ public class ConstraintWidget {
         this.mVerticalNextWidget = null;
         this.horizontalGroup = -1;
         this.verticalGroup = -1;
-        this.f55mX = i;
-        this.f56mY = i2;
+        this.mX = i;
+        this.mY = i2;
         this.mWidth = i3;
         this.mHeight = i4;
         addAnchors();
@@ -986,9 +979,9 @@ public class ConstraintWidget {
         }
         sb.append(str2);
         sb.append("(");
-        sb.append(this.f55mX);
+        sb.append(this.mX);
         sb.append(", ");
-        sb.append(this.f56mY);
+        sb.append(this.mY);
         sb.append(") - (");
         sb.append(this.mWidth);
         sb.append(" x ");
@@ -1000,17 +993,17 @@ public class ConstraintWidget {
     public int getX() {
         ConstraintWidget constraintWidget = this.mParent;
         if (constraintWidget != null && (constraintWidget instanceof ConstraintWidgetContainer)) {
-            return ((ConstraintWidgetContainer) constraintWidget).mPaddingLeft + this.f55mX;
+            return ((ConstraintWidgetContainer) constraintWidget).mPaddingLeft + this.mX;
         }
-        return this.f55mX;
+        return this.mX;
     }
 
     public int getY() {
         ConstraintWidget constraintWidget = this.mParent;
         if (constraintWidget != null && (constraintWidget instanceof ConstraintWidgetContainer)) {
-            return ((ConstraintWidgetContainer) constraintWidget).mPaddingTop + this.f56mY;
+            return ((ConstraintWidgetContainer) constraintWidget).mPaddingTop + this.mY;
         }
-        return this.f56mY;
+        return this.mY;
     }
 
     public int getWidth() {
@@ -1078,11 +1071,11 @@ public class ConstraintWidget {
     }
 
     protected int getRootX() {
-        return this.f55mX + this.mOffsetX;
+        return this.mX + this.mOffsetX;
     }
 
     protected int getRootY() {
-        return this.f56mY + this.mOffsetY;
+        return this.mY + this.mOffsetY;
     }
 
     public int getMinWidth() {
@@ -1156,16 +1149,16 @@ public class ConstraintWidget {
     }
 
     public void setX(int i) {
-        this.f55mX = i;
+        this.mX = i;
     }
 
     public void setY(int i) {
-        this.f56mY = i;
+        this.mY = i;
     }
 
     public void setOrigin(int i, int i2) {
-        this.f55mX = i;
-        this.f56mY = i2;
+        this.mX = i;
+        this.mY = i2;
     }
 
     public void setOffset(int i, int i2) {
@@ -1174,7 +1167,7 @@ public class ConstraintWidget {
     }
 
     public void setGoneMargin(ConstraintAnchor.Type type, int i) {
-        int i2 = C03791.f57x6930e354[type.ordinal()];
+        int i2 = AnonymousClass1.$SwitchMap$androidx$constraintlayout$core$widgets$ConstraintAnchor$Type[type.ordinal()];
         if (i2 == 1) {
             this.mLeft.mGoneMargin = i;
             return;
@@ -1227,7 +1220,7 @@ public class ConstraintWidget {
         }
         this.mMatchConstraintMaxWidth = i3;
         this.mMatchConstraintPercentWidth = f;
-        if (f <= BitmapDescriptorFactory.HUE_RED || f >= 1.0f || i != 0) {
+        if (f <= 0.0f || f >= 1.0f || i != 0) {
             return;
         }
         this.mMatchConstraintDefaultWidth = 2;
@@ -1241,7 +1234,7 @@ public class ConstraintWidget {
         }
         this.mMatchConstraintMaxHeight = i3;
         this.mMatchConstraintPercentHeight = f;
-        if (f <= BitmapDescriptorFactory.HUE_RED || f >= 1.0f || i != 0) {
+        if (f <= 0.0f || f >= 1.0f || i != 0) {
             return;
         }
         this.mMatchConstraintDefaultHeight = 2;
@@ -1254,7 +1247,7 @@ public class ConstraintWidget {
         float fAbs;
         int i = 0;
         if (str == null || str.length() == 0) {
-            this.mDimensionRatio = BitmapDescriptorFactory.HUE_RED;
+            this.mDimensionRatio = 0.0f;
             return;
         }
         int length = str.length();
@@ -1279,7 +1272,7 @@ public class ConstraintWidget {
                 } else {
                     float f = Float.parseFloat(strSubstring2);
                     float f2 = Float.parseFloat(strSubstring3);
-                    if (f <= BitmapDescriptorFactory.HUE_RED || f2 <= BitmapDescriptorFactory.HUE_RED) {
+                    if (f <= 0.0f || f2 <= 0.0f) {
                         fAbs = i;
                     } else if (i3 == 1) {
                         fAbs = Math.abs(f2 / f);
@@ -1359,8 +1352,8 @@ public class ConstraintWidget {
         int i6;
         int i7 = i3 - i;
         int i8 = i4 - i2;
-        this.f55mX = i;
-        this.f56mY = i2;
+        this.mX = i;
+        this.mY = i2;
         if (this.mVisibility == 8) {
             this.mWidth = 0;
             this.mHeight = 0;
@@ -1412,7 +1405,7 @@ public class ConstraintWidget {
     }
 
     public void setHorizontalDimension(int i, int i2) {
-        this.f55mX = i;
+        this.mX = i;
         int i3 = i2 - i;
         this.mWidth = i3;
         int i4 = this.mMinWidth;
@@ -1422,7 +1415,7 @@ public class ConstraintWidget {
     }
 
     public void setVerticalDimension(int i, int i2) {
-        this.f56mY = i;
+        this.mY = i;
         int i3 = i2 - i;
         this.mHeight = i3;
         int i4 = this.mMinHeight;
@@ -1696,7 +1689,7 @@ public class ConstraintWidget {
     }
 
     public ConstraintAnchor getAnchor(ConstraintAnchor.Type type) {
-        switch (C03791.f57x6930e354[type.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$androidx$constraintlayout$core$widgets$ConstraintAnchor$Type[type.ordinal()]) {
             case 1:
                 return this.mLeft;
             case 2:
@@ -1980,8 +1973,8 @@ public class ConstraintWidget {
         boolean z12 = this.resolvedHorizontal;
         if (z12 || this.resolvedVertical) {
             if (z12) {
-                linearSystem.addEquality(solverVariableCreateObjectVariable3, this.f55mX);
-                linearSystem.addEquality(solverVariableCreateObjectVariable4, this.f55mX + this.mWidth);
+                linearSystem.addEquality(solverVariableCreateObjectVariable3, this.mX);
+                linearSystem.addEquality(solverVariableCreateObjectVariable4, this.mX + this.mWidth);
                 if (z2 && (constraintWidget2 = this.mParent) != null) {
                     if (this.OPTIMIZE_WRAP_ON_RESOLVED) {
                         ConstraintWidgetContainer constraintWidgetContainer = (ConstraintWidgetContainer) constraintWidget2;
@@ -1993,10 +1986,10 @@ public class ConstraintWidget {
                 }
             }
             if (this.resolvedVertical) {
-                linearSystem.addEquality(solverVariableCreateObjectVariable5, this.f56mY);
-                linearSystem.addEquality(solverVariableCreateObjectVariable6, this.f56mY + this.mHeight);
+                linearSystem.addEquality(solverVariableCreateObjectVariable5, this.mY);
+                linearSystem.addEquality(solverVariableCreateObjectVariable6, this.mY + this.mHeight);
                 if (this.mBaseline.hasDependents()) {
-                    linearSystem.addEquality(solverVariableCreateObjectVariable7, this.f56mY + this.mBaselineDistance);
+                    linearSystem.addEquality(solverVariableCreateObjectVariable7, this.mY + this.mBaselineDistance);
                 }
                 if (z3 && (constraintWidget = this.mParent) != null) {
                     if (this.OPTIMIZE_WRAP_ON_RESOLVED) {
@@ -2097,7 +2090,7 @@ public class ConstraintWidget {
         SolverVariable solverVariable5 = solverVariableCreateObjectVariable5;
         int i19 = this.mMatchConstraintDefaultWidth;
         int i20 = this.mMatchConstraintDefaultHeight;
-        if (f > BitmapDescriptorFactory.HUE_RED && this.mVisibility != 8) {
+        if (f > 0.0f && this.mVisibility != 8) {
             if (dimensionBehaviour3 == dimensionBehaviour4 && i19 == 0) {
                 i19 = 3;
             }
@@ -2162,7 +2155,7 @@ public class ConstraintWidget {
                         DimensionBehaviour dimensionBehaviour6 = dimensionBehaviourArr[0];
                         ConstraintAnchor constraintAnchor = this.mLeft;
                         ConstraintAnchor constraintAnchor2 = this.mRight;
-                        int i22 = this.f55mX;
+                        int i22 = this.mX;
                         int i23 = this.mMinWidth;
                         int i24 = this.mMaxDimension[0];
                         float f2 = this.mHorizontalBiasPercent;
@@ -2194,7 +2187,7 @@ public class ConstraintWidget {
                             DimensionBehaviour dimensionBehaviour7 = dimensionBehaviourArr[0];
                             ConstraintAnchor constraintAnchor3 = this.mLeft;
                             ConstraintAnchor constraintAnchor4 = this.mRight;
-                            int i25 = this.f55mX;
+                            int i25 = this.mX;
                             int i26 = this.mMinWidth;
                             int i27 = this.mMaxDimension[0];
                             float f3 = this.mHorizontalBiasPercent;
@@ -2287,7 +2280,7 @@ public class ConstraintWidget {
                                 }
                                 boolean z20 = r16.isTerminalWidget[i6];
                                 DimensionBehaviour[] dimensionBehaviourArr3 = r16.mListDimensionBehaviors;
-                                applyConstraints(linearSystem, false, z3, z2, z20, solverVariableCreateObjectVariable9, solverVariableCreateObjectVariable8, dimensionBehaviourArr3[i6], r9, r16.mTop, r16.mBottom, r16.f56mY, i, r16.mMinHeight, r16.mMaxDimension[i6], r16.mVerticalBiasPercent, z7, dimensionBehaviourArr3[0] == dimensionBehaviour4, z4, z5, z18, i20, i19, r16.mMatchConstraintMinHeight, r16.mMatchConstraintMaxHeight, r16.mMatchConstraintPercentHeight, r27);
+                                applyConstraints(linearSystem, false, z3, z2, z20, solverVariableCreateObjectVariable9, solverVariableCreateObjectVariable8, dimensionBehaviourArr3[i6], r9, r16.mTop, r16.mBottom, r16.mY, i, r16.mMinHeight, r16.mMaxDimension[i6], r16.mVerticalBiasPercent, z7, dimensionBehaviourArr3[0] == dimensionBehaviour4, z4, z5, z18, i20, i19, r16.mMatchConstraintMinHeight, r16.mMatchConstraintMaxHeight, r16.mMatchConstraintPercentHeight, r27);
                             }
                             if (z6) {
                                 if (this.mResolvedDimensionRatioSide == 1) {
@@ -2899,7 +2892,7 @@ public class ConstraintWidget {
             i29++;
         }
         int i30 = z6 ? 3 : i5;
-        int i31 = C03791.f58x6d00e4a2[dimensionBehaviour.ordinal()];
+        int i31 = AnonymousClass1.$SwitchMap$androidx$constraintlayout$core$widgets$ConstraintWidget$DimensionBehaviour[dimensionBehaviour.ordinal()];
         if (i31 != 1 && i31 != 2 && i31 != 3 && i31 == 4) {
             i9 = i30;
             z12 = i9 != 4;
@@ -3031,7 +3024,7 @@ public class ConstraintWidget {
                         i16 = i32;
                     } else {
                         ConstraintWidget constraintWidget5 = constraintAnchor3.mOwner;
-                        if (constraintWidget5.mDimensionRatio != BitmapDescriptorFactory.HUE_RED) {
+                        if (constraintWidget5.mDimensionRatio != 0.0f) {
                             DimensionBehaviour[] dimensionBehaviourArr = constraintWidget5.mListDimensionBehaviors;
                             DimensionBehaviour dimensionBehaviour2 = dimensionBehaviourArr[i15];
                             DimensionBehaviour dimensionBehaviour3 = DimensionBehaviour.MATCH_CONSTRAINT;
@@ -3682,70 +3675,66 @@ public class ConstraintWidget {
         }
     }
 
-    /* JADX INFO: renamed from: androidx.constraintlayout.core.widgets.ConstraintWidget$1 */
-    static /* synthetic */ class C03791 {
-
-        /* JADX INFO: renamed from: $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintAnchor$Type */
-        static final /* synthetic */ int[] f57x6930e354;
-
-        /* JADX INFO: renamed from: $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintWidget$DimensionBehaviour */
-        static final /* synthetic */ int[] f58x6d00e4a2;
+    /* JADX INFO: renamed from: androidx.constraintlayout.core.widgets.ConstraintWidget$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
+        static final /* synthetic */ int[] $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintAnchor$Type;
+        static final /* synthetic */ int[] $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintWidget$DimensionBehaviour;
 
         static {
             int[] iArr = new int[DimensionBehaviour.values().length];
-            f58x6d00e4a2 = iArr;
+            $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintWidget$DimensionBehaviour = iArr;
             try {
                 iArr[DimensionBehaviour.FIXED.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f58x6d00e4a2[DimensionBehaviour.WRAP_CONTENT.ordinal()] = 2;
+                $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintWidget$DimensionBehaviour[DimensionBehaviour.WRAP_CONTENT.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                f58x6d00e4a2[DimensionBehaviour.MATCH_PARENT.ordinal()] = 3;
+                $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintWidget$DimensionBehaviour[DimensionBehaviour.MATCH_PARENT.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
             try {
-                f58x6d00e4a2[DimensionBehaviour.MATCH_CONSTRAINT.ordinal()] = 4;
+                $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintWidget$DimensionBehaviour[DimensionBehaviour.MATCH_CONSTRAINT.ordinal()] = 4;
             } catch (NoSuchFieldError unused4) {
             }
             int[] iArr2 = new int[ConstraintAnchor.Type.values().length];
-            f57x6930e354 = iArr2;
+            $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintAnchor$Type = iArr2;
             try {
                 iArr2[ConstraintAnchor.Type.LEFT.ordinal()] = 1;
             } catch (NoSuchFieldError unused5) {
             }
             try {
-                f57x6930e354[ConstraintAnchor.Type.TOP.ordinal()] = 2;
+                $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintAnchor$Type[ConstraintAnchor.Type.TOP.ordinal()] = 2;
             } catch (NoSuchFieldError unused6) {
             }
             try {
-                f57x6930e354[ConstraintAnchor.Type.RIGHT.ordinal()] = 3;
+                $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintAnchor$Type[ConstraintAnchor.Type.RIGHT.ordinal()] = 3;
             } catch (NoSuchFieldError unused7) {
             }
             try {
-                f57x6930e354[ConstraintAnchor.Type.BOTTOM.ordinal()] = 4;
+                $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintAnchor$Type[ConstraintAnchor.Type.BOTTOM.ordinal()] = 4;
             } catch (NoSuchFieldError unused8) {
             }
             try {
-                f57x6930e354[ConstraintAnchor.Type.BASELINE.ordinal()] = 5;
+                $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintAnchor$Type[ConstraintAnchor.Type.BASELINE.ordinal()] = 5;
             } catch (NoSuchFieldError unused9) {
             }
             try {
-                f57x6930e354[ConstraintAnchor.Type.CENTER.ordinal()] = 6;
+                $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintAnchor$Type[ConstraintAnchor.Type.CENTER.ordinal()] = 6;
             } catch (NoSuchFieldError unused10) {
             }
             try {
-                f57x6930e354[ConstraintAnchor.Type.CENTER_X.ordinal()] = 7;
+                $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintAnchor$Type[ConstraintAnchor.Type.CENTER_X.ordinal()] = 7;
             } catch (NoSuchFieldError unused11) {
             }
             try {
-                f57x6930e354[ConstraintAnchor.Type.CENTER_Y.ordinal()] = 8;
+                $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintAnchor$Type[ConstraintAnchor.Type.CENTER_Y.ordinal()] = 8;
             } catch (NoSuchFieldError unused12) {
             }
             try {
-                f57x6930e354[ConstraintAnchor.Type.NONE.ordinal()] = 9;
+                $SwitchMap$androidx$constraintlayout$core$widgets$ConstraintAnchor$Type[ConstraintAnchor.Type.NONE.ordinal()] = 9;
             } catch (NoSuchFieldError unused13) {
             }
         }
@@ -3825,8 +3814,8 @@ public class ConstraintWidget {
         this.mHeight = constraintWidget.mHeight;
         this.mDimensionRatio = constraintWidget.mDimensionRatio;
         this.mDimensionRatioSide = constraintWidget.mDimensionRatioSide;
-        this.f55mX = constraintWidget.f55mX;
-        this.f56mY = constraintWidget.f56mY;
+        this.mX = constraintWidget.mX;
+        this.mY = constraintWidget.mY;
         this.mRelX = constraintWidget.mRelX;
         this.mRelY = constraintWidget.mRelY;
         this.mOffsetX = constraintWidget.mOffsetX;
@@ -3895,10 +3884,10 @@ public class ConstraintWidget {
         int i8 = i5 - i3;
         int i9 = i6 - i4;
         if (zIsResolved) {
-            this.f55mX = i3;
+            this.mX = i3;
         }
         if (zIsResolved2) {
-            this.f56mY = i4;
+            this.mY = i4;
         }
         if (this.mVisibility == 8) {
             this.mWidth = 0;
@@ -3986,14 +3975,14 @@ public class ConstraintWidget {
         sb.append("\n");
         sb.append("    actualHeight:" + this.mHeight);
         sb.append("\n");
-        sb.append("    actualLeft:" + this.f55mX);
+        sb.append("    actualLeft:" + this.mX);
         sb.append("\n");
-        sb.append("    actualTop:" + this.f56mY);
+        sb.append("    actualTop:" + this.mY);
         sb.append("\n");
-        getSceneString(sb, ViewProps.LEFT, this.mLeft);
-        getSceneString(sb, ViewProps.TOP, this.mTop);
-        getSceneString(sb, ViewProps.RIGHT, this.mRight);
-        getSceneString(sb, ViewProps.BOTTOM, this.mBottom);
+        getSceneString(sb, "left", this.mLeft);
+        getSceneString(sb, "top", this.mTop);
+        getSceneString(sb, "right", this.mRight);
+        getSceneString(sb, "bottom", this.mBottom);
         getSceneString(sb, "baseline", this.mBaseline);
         getSceneString(sb, "centerX", this.mCenterX);
         getSceneString(sb, "centerY", this.mCenterY);

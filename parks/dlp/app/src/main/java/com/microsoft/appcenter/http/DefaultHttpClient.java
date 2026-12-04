@@ -9,7 +9,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.RejectedExecutionException;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class DefaultHttpClient implements HttpClient, DefaultHttpClientCallTask.Tracker {
     public static final String CONTENT_TYPE_KEY = "Content-Type";
     public static final String METHOD_DELETE = "DELETE";

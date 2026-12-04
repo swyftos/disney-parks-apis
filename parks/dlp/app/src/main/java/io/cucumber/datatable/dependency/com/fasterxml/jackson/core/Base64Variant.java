@@ -1,11 +1,11 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.core;
 
-import com.google.common.base.Ascii;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.util.ByteArrayBuilder;
 import java.io.Serializable;
 import java.util.Arrays;
+import kotlin.UByte;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class Base64Variant implements Serializable {
     public static final int BASE64_VALUE_INVALID = -1;
     public static final int BASE64_VALUE_PADDING = -2;
@@ -228,9 +228,9 @@ public final class Base64Variant implements Serializable {
         int i2 = 0;
         while (i2 <= i) {
             int i3 = i2 + 2;
-            int i4 = ((bArr[i2 + 1] & 255) | (bArr[i2] << 8)) << 8;
+            int i4 = ((bArr[i2 + 1] & UByte.MAX_VALUE) | (bArr[i2] << 8)) << 8;
             i2 += 3;
-            encodeBase64Chunk(sb, i4 | (bArr[i3] & 255));
+            encodeBase64Chunk(sb, i4 | (bArr[i3] & UByte.MAX_VALUE));
             maxLineLength--;
             if (maxLineLength <= 0) {
                 sb.append('\\');
@@ -241,9 +241,9 @@ public final class Base64Variant implements Serializable {
         int i5 = length - i2;
         if (i5 > 0) {
             int i6 = i2 + 1;
-            int i7 = bArr[i2] << Ascii.DLE;
+            int i7 = bArr[i2] << 16;
             if (i5 == 2) {
-                i7 |= (bArr[i6] & 255) << 8;
+                i7 |= (bArr[i6] & UByte.MAX_VALUE) << 8;
             }
             encodeBase64Partial(sb, i7, i5);
         }

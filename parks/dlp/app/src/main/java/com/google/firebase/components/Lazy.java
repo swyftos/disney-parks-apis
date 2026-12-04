@@ -2,7 +2,7 @@ package com.google.firebase.components;
 
 import com.google.firebase.inject.Provider;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class Lazy<T> implements Provider<T> {
     private static final Object UNINITIALIZED = new Object();
     private volatile Object instance = UNINITIALIZED;

@@ -6,7 +6,7 @@ import android.graphics.BitmapFactory;
 import android.util.Log;
 import java.io.InputStream;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class RoundedBitmapDrawableFactory {
     public static RoundedBitmapDrawable create(Resources resources, Bitmap bitmap) {
         return new RoundedBitmapDrawable21(resources, bitmap);

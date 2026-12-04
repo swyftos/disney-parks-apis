@@ -5,7 +5,7 @@ import androidx.test.internal.events.client.TestEventClientConnectListener;
 import androidx.test.internal.events.client.TestEventServiceConnection;
 import androidx.test.orchestrator.callback.OrchestratorV1Connection;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final /* synthetic */ class AndroidJUnitRunner$$Lambda$0 implements TestEventClientArgs.ConnectionFactory {
     static final TestEventClientArgs.ConnectionFactory $instance = new AndroidJUnitRunner$$Lambda$0();
 

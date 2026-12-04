@@ -16,9 +16,8 @@ import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.NoSuchElementException;
 import java.util.Set;
-import kotlinx.coroutines.internal.LockFreeTaskQueueCore;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class CompactHashSet extends AbstractSet implements Serializable {
     transient Object[] elements;
     private transient int[] entries;
@@ -48,7 +47,7 @@ class CompactHashSet extends AbstractSet implements Serializable {
 
     void init(int i) {
         Preconditions.checkArgument(i >= 0, "Expected size must be >= 0");
-        this.metadata = Ints.constrainToRange(i, 1, LockFreeTaskQueueCore.MAX_CAPACITY_MASK);
+        this.metadata = Ints.constrainToRange(i, 1, 1073741823);
     }
 
     boolean needsAllocArrays() {
@@ -165,7 +164,7 @@ class CompactHashSet extends AbstractSet implements Serializable {
     private void resizeMeMaybe(int i) {
         int iMin;
         int length = requireEntries().length;
-        if (i <= length || (iMin = Math.min(LockFreeTaskQueueCore.MAX_CAPACITY_MASK, (Math.max(1, length >>> 1) + length) | 1)) == length) {
+        if (i <= length || (iMin = Math.min(1073741823, (Math.max(1, length >>> 1) + length) | 1)) == length) {
             return;
         }
         resizeEntries(iMin);
@@ -395,7 +394,7 @@ class CompactHashSet extends AbstractSet implements Serializable {
         incrementModCount();
         Set setDelegateOrNull = delegateOrNull();
         if (setDelegateOrNull != null) {
-            this.metadata = Ints.constrainToRange(size(), 3, LockFreeTaskQueueCore.MAX_CAPACITY_MASK);
+            this.metadata = Ints.constrainToRange(size(), 3, 1073741823);
             setDelegateOrNull.clear();
             this.table = null;
             this.size = 0;

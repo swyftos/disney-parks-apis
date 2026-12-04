@@ -5,7 +5,7 @@ import kotlin.coroutines.Continuation;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final class AutomationPreparer$prepareInfo$1 extends ContinuationImpl {
     Object L$0;
     Object L$1;
@@ -24,11 +24,10 @@ final class AutomationPreparer$prepareInfo$1 extends ContinuationImpl {
         this.this$0 = automationPreparer;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         this.result = obj;
         this.label |= Integer.MIN_VALUE;
-        Object objM5048prepareInfoyxL6bBk = this.this$0.m5048prepareInfoyxL6bBk(null, null, null, null, this);
-        return objM5048prepareInfoyxL6bBk == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objM5048prepareInfoyxL6bBk : Result.m5276boximpl(objM5048prepareInfoyxL6bBk);
+        Object objM383prepareInfoyxL6bBk = this.this$0.m383prepareInfoyxL6bBk(null, null, null, null, this);
+        return objM383prepareInfoyxL6bBk == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objM383prepareInfoyxL6bBk : Result.box-impl(objM383prepareInfoyxL6bBk);
     }
 }

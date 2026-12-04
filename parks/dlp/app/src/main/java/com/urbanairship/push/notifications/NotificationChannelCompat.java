@@ -12,13 +12,12 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.annotation.RestrictTo;
 import androidx.annotation.XmlRes;
-import ch.qos.logback.core.CoreConstants;
-import com.tagcommander.lib.p193serverside.schemas.TCVideoEventPropertiesNames;
 import com.urbanairship.UALog;
 import com.urbanairship.json.JsonList;
 import com.urbanairship.json.JsonMap;
 import com.urbanairship.json.JsonSerializable;
 import com.urbanairship.json.JsonValue;
+import com.urbanairship.preferencecenter.data.PreferenceCenterConfig;
 import com.urbanairship.util.AttributeSetConfigParser;
 import com.urbanairship.util.UAStringUtil;
 import java.util.ArrayList;
@@ -26,7 +25,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class NotificationChannelCompat implements JsonSerializable {
     private boolean bypassDnd;
     private String description;
@@ -210,9 +209,8 @@ public class NotificationChannelCompat implements JsonSerializable {
 
     @Override // com.urbanairship.json.JsonSerializable
     @NonNull
-    /* JADX INFO: renamed from: toJsonValue */
-    public JsonValue getJsonValue() {
-        return JsonMap.newBuilder().putOpt("can_bypass_dnd", Boolean.valueOf(getBypassDnd())).putOpt("can_show_badge", Boolean.valueOf(getShowBadge())).putOpt("should_show_lights", Boolean.valueOf(shouldShowLights())).putOpt("should_vibrate", Boolean.valueOf(shouldVibrate())).putOpt("description", getDescription()).putOpt("group", getGroup()).putOpt("id", getId()).putOpt("importance", Integer.valueOf(getImportance())).putOpt("light_color", Integer.valueOf(getLightColor())).putOpt("lockscreen_visibility", Integer.valueOf(getLockscreenVisibility())).putOpt("name", getName().toString()).putOpt(TCVideoEventPropertiesNames.TCV_SOUND, getSound() != null ? getSound().toString() : null).putOpt("vibration_pattern", JsonValue.wrapOpt(getVibrationPattern())).build().getJsonValue();
+    public JsonValue toJsonValue() {
+        return JsonMap.newBuilder().putOpt("can_bypass_dnd", Boolean.valueOf(getBypassDnd())).putOpt("can_show_badge", Boolean.valueOf(getShowBadge())).putOpt("should_show_lights", Boolean.valueOf(shouldShowLights())).putOpt("should_vibrate", Boolean.valueOf(shouldVibrate())).putOpt("description", getDescription()).putOpt("group", getGroup()).putOpt(PreferenceCenterConfig.KEY_ID, getId()).putOpt("importance", Integer.valueOf(getImportance())).putOpt("light_color", Integer.valueOf(getLightColor())).putOpt("lockscreen_visibility", Integer.valueOf(getLockscreenVisibility())).putOpt("name", getName().toString()).putOpt("sound", getSound() != null ? getSound().toString() : null).putOpt("vibration_pattern", JsonValue.wrapOpt(getVibrationPattern())).build().toJsonValue();
     }
 
     public boolean equals(Object obj) {
@@ -265,14 +263,14 @@ public class NotificationChannelCompat implements JsonSerializable {
 
     @NonNull
     public String toString() {
-        return "NotificationChannelCompat{bypassDnd=" + this.bypassDnd + ", showBadge=" + this.showBadge + ", showLights=" + this.showLights + ", shouldVibrate=" + this.shouldVibrate + ", description='" + this.description + CoreConstants.SINGLE_QUOTE_CHAR + ", group='" + this.group + CoreConstants.SINGLE_QUOTE_CHAR + ", identifier='" + this.identifier + CoreConstants.SINGLE_QUOTE_CHAR + ", name=" + ((Object) this.name) + ", sound=" + this.sound + ", importance=" + this.importance + ", lightColor=" + this.lightColor + ", lockscreenVisibility=" + this.lockscreenVisibility + ", vibrationPattern=" + Arrays.toString(this.vibrationPattern) + '}';
+        return "NotificationChannelCompat{bypassDnd=" + this.bypassDnd + ", showBadge=" + this.showBadge + ", showLights=" + this.showLights + ", shouldVibrate=" + this.shouldVibrate + ", description='" + this.description + "', group='" + this.group + "', identifier='" + this.identifier + "', name=" + ((Object) this.name) + ", sound=" + this.sound + ", importance=" + this.importance + ", lightColor=" + this.lightColor + ", lockscreenVisibility=" + this.lockscreenVisibility + ", vibrationPattern=" + Arrays.toString(this.vibrationPattern) + '}';
     }
 
     @Nullable
     public static NotificationChannelCompat fromJson(@NonNull JsonValue jsonValue) {
         JsonMap map = jsonValue.getMap();
         if (map != null) {
-            String string = map.opt("id").getString();
+            String string = map.opt(PreferenceCenterConfig.KEY_ID).getString();
             String string2 = map.opt("name").getString();
             int i = map.opt("importance").getInt(-1);
             if (string != null && string2 != null && i != -1) {
@@ -286,7 +284,7 @@ public class NotificationChannelCompat implements JsonSerializable {
                 notificationChannelCompat.setLightColor(map.opt("light_color").getInt(0));
                 notificationChannelCompat.setLockscreenVisibility(map.opt("lockscreen_visibility").getInt(-1000));
                 notificationChannelCompat.setName(map.opt("name").optString());
-                String string3 = map.opt(TCVideoEventPropertiesNames.TCV_SOUND).getString();
+                String string3 = map.opt("sound").getString();
                 if (!UAStringUtil.isEmpty(string3)) {
                     notificationChannelCompat.setSound(Uri.parse(string3));
                 }
@@ -301,7 +299,7 @@ public class NotificationChannelCompat implements JsonSerializable {
                 return notificationChannelCompat;
             }
         }
-        UALog.m1744e("Unable to deserialize notification channel: %s", jsonValue);
+        UALog.e("Unable to deserialize notification channel: %s", new Object[]{jsonValue});
         return null;
     }
 
@@ -312,7 +310,7 @@ public class NotificationChannelCompat implements JsonSerializable {
         try {
             return parseChannels(context, xml);
         } catch (Exception e) {
-            UALog.m1746e(e, "Failed to parse channels", new Object[0]);
+            UALog.e(e, "Failed to parse channels", new Object[0]);
             return Collections.emptyList();
         } finally {
             xml.close();
@@ -325,10 +323,10 @@ public class NotificationChannelCompat implements JsonSerializable {
             if (2 == xmlResourceParser.getEventType() && "NotificationChannel".equals(xmlResourceParser.getName())) {
                 AttributeSetConfigParser attributeSetConfigParser = new AttributeSetConfigParser(context, Xml.asAttributeSet(xmlResourceParser));
                 String string = attributeSetConfigParser.getString("name");
-                String string2 = attributeSetConfigParser.getString("id");
+                String string2 = attributeSetConfigParser.getString(PreferenceCenterConfig.KEY_ID);
                 int i = attributeSetConfigParser.getInt("importance", -1);
                 if (UAStringUtil.isEmpty(string) || UAStringUtil.isEmpty(string2) || i == -1) {
-                    UALog.m1744e("Invalid notification channel. Missing name (%s), id (%s), or importance (%s)", string, string2, Integer.valueOf(i));
+                    UALog.e("Invalid notification channel. Missing name (%s), id (%s), or importance (%s)", new Object[]{string, string2, Integer.valueOf(i)});
                 } else {
                     NotificationChannelCompat notificationChannelCompat = new NotificationChannelCompat(string2, string, i);
                     notificationChannelCompat.setBypassDnd(attributeSetConfigParser.getBoolean("can_bypass_dnd", false));
@@ -339,11 +337,11 @@ public class NotificationChannelCompat implements JsonSerializable {
                     notificationChannelCompat.setGroup(attributeSetConfigParser.getString("group"));
                     notificationChannelCompat.setLightColor(attributeSetConfigParser.getColor("light_color", 0));
                     notificationChannelCompat.setLockscreenVisibility(attributeSetConfigParser.getInt("lockscreen_visibility", -1000));
-                    int rawResourceId = attributeSetConfigParser.getRawResourceId(TCVideoEventPropertiesNames.TCV_SOUND);
+                    int rawResourceId = attributeSetConfigParser.getRawResourceId("sound");
                     if (rawResourceId != 0) {
                         notificationChannelCompat.setSound(Uri.parse("android.resource://" + context.getPackageName() + "/raw/" + context.getResources().getResourceEntryName(rawResourceId)));
                     } else {
-                        String string3 = attributeSetConfigParser.getString(TCVideoEventPropertiesNames.TCV_SOUND);
+                        String string3 = attributeSetConfigParser.getString("sound");
                         if (!UAStringUtil.isEmpty(string3)) {
                             notificationChannelCompat.setSound(Uri.parse(string3));
                         }

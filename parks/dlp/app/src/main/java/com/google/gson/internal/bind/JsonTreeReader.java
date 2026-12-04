@@ -13,9 +13,8 @@ import java.io.Reader;
 import java.util.Arrays;
 import java.util.Iterator;
 import java.util.Map;
-import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class JsonTreeReader extends JsonReader {
     private int[] pathIndices;
     private String[] pathNames;
@@ -284,8 +283,8 @@ public final class JsonTreeReader extends JsonReader {
         this.stackSize = 1;
     }
 
-    /* JADX INFO: renamed from: com.google.gson.internal.bind.JsonTreeReader$2 */
-    static /* synthetic */ class C42402 {
+    /* JADX INFO: renamed from: com.google.gson.internal.bind.JsonTreeReader$2, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass2 {
         static final /* synthetic */ int[] $SwitchMap$com$google$gson$stream$JsonToken;
 
         static {
@@ -312,7 +311,7 @@ public final class JsonTreeReader extends JsonReader {
 
     @Override // com.google.gson.stream.JsonReader
     public void skipValue() throws IOException {
-        int i = C42402.$SwitchMap$com$google$gson$stream$JsonToken[peek().ordinal()];
+        int i = AnonymousClass2.$SwitchMap$com$google$gson$stream$JsonToken[peek().ordinal()];
         if (i == 1) {
             nextName(true);
             return;
@@ -379,9 +378,9 @@ public final class JsonTreeReader extends JsonReader {
                         if (z && i3 > 0 && (i == i2 - 1 || i == i2 - 2)) {
                             i3--;
                         }
-                        sb.append(AbstractJsonLexerKt.BEGIN_LIST);
+                        sb.append('[');
                         sb.append(i3);
-                        sb.append(AbstractJsonLexerKt.END_LIST);
+                        sb.append(']');
                     }
                 } else if ((obj instanceof JsonObject) && (i = i + 1) < i2 && (objArr[i] instanceof Iterator)) {
                     sb.append('.');

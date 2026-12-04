@@ -17,7 +17,6 @@ import android.widget.Checkable;
 import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.TextView;
-import androidx.core.view.ViewCompat;
 import androidx.test.annotation.Beta;
 import androidx.test.espresso.core.internal.deps.guava.base.Preconditions;
 import androidx.test.espresso.core.internal.deps.guava.base.Predicate;
@@ -34,25 +33,23 @@ import org.hamcrest.Matchers;
 import org.hamcrest.StringDescription;
 import org.hamcrest.TypeSafeDiagnosingMatcher;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public final class ViewMatchers {
     private static final Pattern RESOURCE_ID_PATTERN = Pattern.compile("\\d+");
 
-    /* JADX INFO: renamed from: androidx.test.espresso.matcher.ViewMatchers$2 */
-    static /* synthetic */ class C14262 {
-
-        /* JADX INFO: renamed from: $SwitchMap$androidx$test$espresso$matcher$ViewMatchers$WithCharSequenceMatcher$TextViewMethod */
-        static final /* synthetic */ int[] f166x6a05bebb;
+    /* JADX INFO: renamed from: androidx.test.espresso.matcher.ViewMatchers$2, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass2 {
+        static final /* synthetic */ int[] $SwitchMap$androidx$test$espresso$matcher$ViewMatchers$WithCharSequenceMatcher$TextViewMethod;
 
         static {
             int[] iArr = new int[WithCharSequenceMatcher.TextViewMethod.values().length];
-            f166x6a05bebb = iArr;
+            $SwitchMap$androidx$test$espresso$matcher$ViewMatchers$WithCharSequenceMatcher$TextViewMethod = iArr;
             try {
                 iArr[WithCharSequenceMatcher.TextViewMethod.GET_TEXT.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                f166x6a05bebb[WithCharSequenceMatcher.TextViewMethod.GET_HINT.ordinal()] = 2;
+                $SwitchMap$androidx$test$espresso$matcher$ViewMatchers$WithCharSequenceMatcher$TextViewMethod[WithCharSequenceMatcher.TextViewMethod.GET_HINT.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
         }
@@ -84,13 +81,11 @@ public final class ViewMatchers {
         private HasContentDescriptionMatcher() {
         }
 
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("view.getContentDescription() is not null");
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
-        @Override // org.hamcrest.TypeSafeDiagnosingMatcher
         public boolean matchesSafely(View view, Description description) {
             if (view.getContentDescription() != null) {
                 return true;
@@ -114,7 +109,6 @@ public final class ViewMatchers {
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
-        @Override // org.hamcrest.TypeSafeDiagnosingMatcher
         public boolean matchesSafely(final View view, Description description) {
             if (!this.isViewGroupMatcher.matches(view)) {
                 description.appendText("view ");
@@ -141,7 +135,6 @@ public final class ViewMatchers {
             return false;
         }
 
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("(view ").appendDescriptionOf(this.isViewGroupMatcher).appendText(" and has descendant matching ").appendDescriptionOf(this.descendantMatcher).appendText(")");
         }
@@ -175,13 +168,11 @@ public final class ViewMatchers {
             this.hasFocus = z;
         }
 
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("view.hasFocus() is ").appendValue(Boolean.valueOf(this.hasFocus));
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
-        @Override // org.hamcrest.TypeSafeDiagnosingMatcher
         public boolean matchesSafely(View view, Description description) {
             boolean zHasFocus = view.hasFocus();
             if (zHasFocus == this.hasFocus) {
@@ -200,7 +191,6 @@ public final class ViewMatchers {
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
-        @Override // org.hamcrest.TypeSafeDiagnosingMatcher
         public boolean matchesSafely(View view, Description description) {
             EditorInfo editorInfo = new EditorInfo();
             if (view.onCreateInputConnection(editorInfo) == null) {
@@ -219,7 +209,6 @@ public final class ViewMatchers {
             return false;
         }
 
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("(view.onCreateInputConnection() is not null and editorInfo.actionId ").appendDescriptionOf(this.imeActionMatcher).appendText(")");
         }
@@ -275,7 +264,6 @@ public final class ViewMatchers {
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
-        @Override // org.hamcrest.TypeSafeDiagnosingMatcher
         public boolean matchesSafely(View view, Description description) {
             ViewParent parent = view.getParent();
             if (!this.parentMatcher.matches(parent)) {
@@ -298,7 +286,6 @@ public final class ViewMatchers {
             return false;
         }
 
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("(view.getParent() ").appendDescriptionOf(this.parentMatcher).appendText(" and has a sibling matching ").appendDescriptionOf(this.siblingMatcher).appendText(")");
         }
@@ -311,13 +298,11 @@ public final class ViewMatchers {
             this.clazz = (Class) Preconditions.checkNotNull(cls);
         }
 
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("is assignable from class ").appendValue(this.clazz);
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
-        @Override // org.hamcrest.TypeSafeDiagnosingMatcher
         public boolean matchesSafely(View view, Description description) {
             if (this.clazz.isAssignableFrom(view.getClass())) {
                 return true;
@@ -334,13 +319,11 @@ public final class ViewMatchers {
             this.isClickable = z;
         }
 
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("view.isClickable() is ").appendValue(Boolean.valueOf(this.isClickable));
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
-        @Override // org.hamcrest.TypeSafeDiagnosingMatcher
         public boolean matchesSafely(View view, Description description) {
             boolean zIsClickable = view.isClickable();
             if (zIsClickable == this.isClickable) {
@@ -369,7 +352,6 @@ public final class ViewMatchers {
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
-        @Override // org.hamcrest.TypeSafeDiagnosingMatcher
         public boolean matchesSafely(View view, Description description) {
             boolean zCheckAncestors = checkAncestors(view.getParent());
             if (!zCheckAncestors) {
@@ -378,7 +360,6 @@ public final class ViewMatchers {
             return zCheckAncestors;
         }
 
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("is descendant of a view matching ").appendDescriptionOf(this.ancestorMatcher);
         }
@@ -393,7 +374,6 @@ public final class ViewMatchers {
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
-        @Override // org.hamcrest.TypeSafeDiagnosingMatcher
         public boolean matchesSafely(View view, Description description) {
             if (!this.visibilityMatcher.matches(view)) {
                 this.visibilityMatcher.describeMismatch(view, description);
@@ -406,7 +386,6 @@ public final class ViewMatchers {
             return false;
         }
 
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("(").appendDescriptionOf(this.visibilityMatcher).appendText(" and view.getGlobalVisibleRect() to return non-empty rectangle)");
         }
@@ -431,7 +410,6 @@ public final class ViewMatchers {
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
-        @Override // org.hamcrest.TypeSafeDiagnosingMatcher
         public boolean matchesSafely(View view, Description description) {
             if (!this.visibilityMatchers.matches(view)) {
                 this.visibilityMatchers.describeMismatch(view, description);
@@ -461,7 +439,6 @@ public final class ViewMatchers {
             return false;
         }
 
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("(").appendDescriptionOf(this.visibilityMatchers).appendText(" and view.getGlobalVisibleRect() covers at least ").appendValue(Integer.valueOf(this.areaPercentage)).appendText(" percent of the view's area)");
         }
@@ -474,13 +451,11 @@ public final class ViewMatchers {
             this.isEnabled = z;
         }
 
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("view.isEnabled() is ").appendValue(Boolean.valueOf(this.isEnabled));
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
-        @Override // org.hamcrest.TypeSafeDiagnosingMatcher
         public boolean matchesSafely(View view, Description description) {
             boolean zIsEnabled = view.isEnabled();
             if (zIsEnabled == this.isEnabled) {
@@ -498,13 +473,11 @@ public final class ViewMatchers {
             this.isFocusable = z;
         }
 
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("view.isFocusable() is ").appendValue(Boolean.valueOf(this.isFocusable));
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
-        @Override // org.hamcrest.TypeSafeDiagnosingMatcher
         public boolean matchesSafely(View view, Description description) {
             boolean zIsFocusable = view.isFocusable();
             if (zIsFocusable == this.isFocusable) {
@@ -522,13 +495,11 @@ public final class ViewMatchers {
             this.isFocused = z;
         }
 
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("view.isFocused() is ").appendValue(Boolean.valueOf(this.isFocused));
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
-        @Override // org.hamcrest.TypeSafeDiagnosingMatcher
         public boolean matchesSafely(View view, Description description) {
             boolean zIsFocused = view.isFocused();
             if (zIsFocused == this.isFocused) {
@@ -563,13 +534,11 @@ public final class ViewMatchers {
         private IsRootMatcher() {
         }
 
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("view.getRootView() to equal view");
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
-        @Override // org.hamcrest.TypeSafeDiagnosingMatcher
         public boolean matchesSafely(View view, Description description) {
             View rootView = view.getRootView();
             if (rootView == view) {
@@ -587,13 +556,11 @@ public final class ViewMatchers {
             this.isSelected = z;
         }
 
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("view.isSelected() is ").appendValue(Boolean.valueOf(this.isSelected));
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
-        @Override // org.hamcrest.TypeSafeDiagnosingMatcher
         public boolean matchesSafely(View view, Description description) {
             boolean zIsSelected = view.isSelected();
             if (zIsSelected == this.isSelected) {
@@ -609,13 +576,11 @@ public final class ViewMatchers {
         private SupportsInputMethodsMatcher() {
         }
 
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("view.onCreateInputConnection() is not null");
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
-        @Override // org.hamcrest.TypeSafeDiagnosingMatcher
         public boolean matchesSafely(View view, Description description) {
             if (view.onCreateInputConnection(new EditorInfo()) != null) {
                 return true;
@@ -669,13 +634,11 @@ public final class ViewMatchers {
             this.alpha = f;
         }
 
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("view.getAlpha() is ").appendValue(Float.valueOf(this.alpha));
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
-        @Override // org.hamcrest.TypeSafeDiagnosingMatcher
         public boolean matchesSafely(View view, Description description) {
             float alpha = view.getAlpha();
             if (alpha == this.alpha) {
@@ -705,7 +668,7 @@ public final class ViewMatchers {
 
         @Override // androidx.test.espresso.matcher.BoundedDiagnosingMatcher
         protected void describeMoreTo(Description description) {
-            int i = C14262.f166x6a05bebb[this.method.ordinal()];
+            int i = AnonymousClass2.$SwitchMap$androidx$test$espresso$matcher$ViewMatchers$WithCharSequenceMatcher$TextViewMethod[this.method.ordinal()];
             if (i == 1) {
                 description.appendText("view.getText()");
             } else if (i == 2) {
@@ -731,7 +694,7 @@ public final class ViewMatchers {
                 }
                 this.resourceName = ViewMatchers.safeGetResourceEntryName(textView.getResources(), this.resourceId);
             }
-            int i = C14262.f166x6a05bebb[this.method.ordinal()];
+            int i = AnonymousClass2.$SwitchMap$androidx$test$espresso$matcher$ViewMatchers$WithCharSequenceMatcher$TextViewMethod[this.method.ordinal()];
             if (i == 1) {
                 text = textView.getText();
                 description.appendText("view.getText() was ");
@@ -785,7 +748,6 @@ public final class ViewMatchers {
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
-        @Override // org.hamcrest.TypeSafeDiagnosingMatcher
         public boolean matchesSafely(View view, Description description) {
             if (!this.viewGroupMatcher.matches(view)) {
                 description.appendText("view ");
@@ -802,7 +764,6 @@ public final class ViewMatchers {
             return false;
         }
 
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("(view ").appendDescriptionOf(this.viewGroupMatcher).appendText(" and has child matching: ").appendDescriptionOf(this.childMatcher).appendText(")");
         }
@@ -816,7 +777,6 @@ public final class ViewMatchers {
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
-        @Override // org.hamcrest.TypeSafeDiagnosingMatcher
         public boolean matchesSafely(View view, Description description) {
             String name = view.getClass().getName();
             if (this.classNameMatcher.matches(name)) {
@@ -827,7 +787,6 @@ public final class ViewMatchers {
             return false;
         }
 
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("view.getClass().getName() matches: ").appendDescriptionOf(this.classNameMatcher);
         }
@@ -845,7 +804,6 @@ public final class ViewMatchers {
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
-        @Override // org.hamcrest.TypeSafeDiagnosingMatcher
         public boolean matchesSafely(View view, Description description) {
             if (this.expectedText == null) {
                 try {
@@ -866,7 +824,6 @@ public final class ViewMatchers {
             return false;
         }
 
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("view.getContentDescription() to match resource id ").appendValue(Integer.valueOf(this.resourceId));
             if (this.resourceName != null) {
@@ -886,7 +843,6 @@ public final class ViewMatchers {
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
-        @Override // org.hamcrest.TypeSafeDiagnosingMatcher
         public boolean matchesSafely(View view, Description description) {
             CharSequence contentDescription = view.getContentDescription();
             if (this.charSequenceMatcher.matches(contentDescription)) {
@@ -897,7 +853,6 @@ public final class ViewMatchers {
             return false;
         }
 
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("view.getContentDescription() ").appendDescriptionOf(this.charSequenceMatcher);
         }
@@ -910,13 +865,11 @@ public final class ViewMatchers {
             this.textMatcher = matcher;
         }
 
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("view.getContentDescription() ").appendDescriptionOf(this.textMatcher);
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
-        @Override // org.hamcrest.TypeSafeDiagnosingMatcher
         public boolean matchesSafely(View view, Description description) {
             String string = view.getContentDescription() != null ? view.getContentDescription().toString() : null;
             if (this.textMatcher.matches(string)) {
@@ -935,13 +888,11 @@ public final class ViewMatchers {
             this.visibility = visibility;
         }
 
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("view has effective visibility ").appendValue(this.visibility);
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
-        @Override // org.hamcrest.TypeSafeDiagnosingMatcher
         public boolean matchesSafely(View view, Description description) {
             if (this.visibility.getValue() != 0) {
                 if (view.getVisibility() == this.visibility.getValue()) {
@@ -1024,13 +975,11 @@ public final class ViewMatchers {
             return stringBuffer.toString();
         }
 
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("view.getId() ").appendText(getViewIdString(this.viewIdMatcher.toString()));
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
-        @Override // org.hamcrest.TypeSafeDiagnosingMatcher
         public boolean matchesSafely(View view, Description description) {
             this.resources = view.getResources();
             boolean zMatches = this.viewIdMatcher.matches(Integer.valueOf(view.getId()));
@@ -1078,7 +1027,6 @@ public final class ViewMatchers {
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
-        @Override // org.hamcrest.TypeSafeDiagnosingMatcher
         public boolean matchesSafely(View view, Description description) {
             ViewParent parent = view.getParent();
             if (!this.parentViewGroupMatcher.matches(parent)) {
@@ -1101,7 +1049,6 @@ public final class ViewMatchers {
             return false;
         }
 
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("(view.getParent() ").appendDescriptionOf(this.parentViewGroupMatcher).appendText(" and is at child index ").appendValue(Integer.valueOf(this.index)).appendText(")");
         }
@@ -1114,13 +1061,11 @@ public final class ViewMatchers {
             this.parentMatcher = matcher;
         }
 
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("view.getParent() ").appendDescriptionOf(this.parentMatcher);
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
-        @Override // org.hamcrest.TypeSafeDiagnosingMatcher
         public boolean matchesSafely(View view, Description description) {
             ViewParent parent = view.getParent();
             if (this.parentMatcher.matches(parent)) {
@@ -1140,7 +1085,6 @@ public final class ViewMatchers {
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
-        @Override // org.hamcrest.TypeSafeDiagnosingMatcher
         public boolean matchesSafely(View view, Description description) {
             int id = view.getId();
             if (id == -1) {
@@ -1167,7 +1111,6 @@ public final class ViewMatchers {
             return false;
         }
 
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("view.getId()'s resource name should match ").appendDescriptionOf(this.stringMatcher);
         }
@@ -1255,7 +1198,6 @@ public final class ViewMatchers {
             this.objectMatcher = matcher;
         }
 
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             int i = this.key;
             StringBuilder sb = new StringBuilder(25);
@@ -1266,7 +1208,6 @@ public final class ViewMatchers {
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
-        @Override // org.hamcrest.TypeSafeDiagnosingMatcher
         public boolean matchesSafely(View view, Description description) {
             Object tag = view.getTag(this.key);
             if (this.objectMatcher.matches(tag)) {
@@ -1290,13 +1231,11 @@ public final class ViewMatchers {
             this.tagValueMatcher = matcher;
         }
 
-        @Override // org.hamcrest.SelfDescribing
         public void describeTo(Description description) {
             description.appendText("view.getTag() ").appendDescriptionOf(this.tagValueMatcher);
         }
 
         /* JADX INFO: Access modifiers changed from: protected */
-        @Override // org.hamcrest.TypeSafeDiagnosingMatcher
         public boolean matchesSafely(View view, Description description) {
             Object tag = view.getTag();
             if (this.tagValueMatcher.matches(tag)) {
@@ -1342,7 +1281,8 @@ public final class ViewMatchers {
         }
     }
 
-    public static <T> void assertThat(T t, Matcher<T> matcher) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: junit.framework.AssertionFailedError */
+    public static <T> void assertThat(T t, Matcher<T> matcher) throws AssertionFailedError {
         assertThat("", t, matcher);
     }
 
@@ -1375,7 +1315,7 @@ public final class ViewMatchers {
     }
 
     public static Matcher<View> hasErrorText(String str) {
-        return hasErrorText((Matcher<String>) Matchers.m2121is(str));
+        return hasErrorText((Matcher<String>) Matchers.is(str));
     }
 
     public static Matcher<View> hasFocus() {
@@ -1383,7 +1323,7 @@ public final class ViewMatchers {
     }
 
     public static Matcher<View> hasImeAction(int i) {
-        return hasImeAction((Matcher<Integer>) Matchers.m2121is(Integer.valueOf(i)));
+        return hasImeAction((Matcher<Integer>) Matchers.is(Integer.valueOf(i)));
     }
 
     public static Matcher<View> hasLinks() {
@@ -1404,7 +1344,7 @@ public final class ViewMatchers {
             private Context context;
 
             private String getColorHex(int i2) {
-                return String.format(Locale.ROOT, "#%02X%06X", Integer.valueOf(Color.alpha(i2) & 255), Integer.valueOf(i2 & ViewCompat.MEASURED_SIZE_MASK));
+                return String.format(Locale.ROOT, "#%02X%06X", Integer.valueOf(Color.alpha(i2) & 255), Integer.valueOf(i2 & 16777215));
             }
 
             @Override // androidx.test.espresso.matcher.BoundedDiagnosingMatcher
@@ -1436,7 +1376,7 @@ public final class ViewMatchers {
     }
 
     public static Matcher<View> isChecked() {
-        return withCheckBoxState(Matchers.m2121is(Boolean.TRUE));
+        return withCheckBoxState(Matchers.is(Boolean.TRUE));
     }
 
     public static Matcher<View> isClickable() {
@@ -1478,7 +1418,7 @@ public final class ViewMatchers {
     }
 
     public static Matcher<View> isNotChecked() {
-        return withCheckBoxState(Matchers.m2121is(Boolean.FALSE));
+        return withCheckBoxState(Matchers.is(Boolean.FALSE));
     }
 
     public static Matcher<View> isNotClickable() {
@@ -1511,7 +1451,7 @@ public final class ViewMatchers {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static boolean isViewIdGenerated(int i) {
-        return ((-16777216) & i) == 0 && (i & ViewCompat.MEASURED_SIZE_MASK) != 0;
+        return ((-16777216) & i) == 0 && (i & 16777215) != 0;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -1571,7 +1511,7 @@ public final class ViewMatchers {
     }
 
     public static Matcher<View> withId(int i) {
-        return withId((Matcher<Integer>) Matchers.m2121is(Integer.valueOf(i)));
+        return withId((Matcher<Integer>) Matchers.is(Integer.valueOf(i)));
     }
 
     public static Matcher<View> withInputType(int i) {
@@ -1588,7 +1528,7 @@ public final class ViewMatchers {
     }
 
     public static Matcher<View> withResourceName(String str) {
-        return withResourceName((Matcher<String>) Matchers.m2121is(str));
+        return withResourceName((Matcher<String>) Matchers.is(str));
     }
 
     public static Matcher<View> withSpinnerText(int i) {
@@ -1596,7 +1536,7 @@ public final class ViewMatchers {
     }
 
     public static Matcher<View> withSubstring(String str) {
-        return withText(Matchers.containsString(str));
+        return withText((Matcher<String>) Matchers.containsString(str));
     }
 
     public static Matcher<View> withTagKey(int i) {
@@ -1620,11 +1560,11 @@ public final class ViewMatchers {
     }
 
     public static Matcher<View> withContentDescription(String str) {
-        return new WithContentDescriptionTextMatcher(Matchers.m2121is(str));
+        return new WithContentDescriptionTextMatcher(Matchers.is(str));
     }
 
     public static Matcher<View> withHint(String str) {
-        return withHint((Matcher<String>) Matchers.m2121is((String) Preconditions.checkNotNull(str)));
+        return withHint((Matcher<String>) Matchers.is((String) Preconditions.checkNotNull(str)));
     }
 
     public static Matcher<View> withId(Matcher<Integer> matcher) {
@@ -1636,7 +1576,7 @@ public final class ViewMatchers {
     }
 
     public static Matcher<View> withSpinnerText(String str) {
-        return withSpinnerText((Matcher<String>) Matchers.m2121is(str));
+        return withSpinnerText((Matcher<String>) Matchers.is(str));
     }
 
     public static Matcher<View> withTagKey(int i, Matcher<?> matcher) {
@@ -1644,11 +1584,12 @@ public final class ViewMatchers {
     }
 
     public static Matcher<View> withText(String str) {
-        return withText((Matcher<String>) Matchers.m2121is(str));
+        return withText((Matcher<String>) Matchers.is(str));
     }
 
+    /* JADX INFO: Thrown type has an unknown type hierarchy: junit.framework.AssertionFailedError */
     /* JADX WARN: Multi-variable type inference failed */
-    public static <T> void assertThat(String str, T t, Matcher<T> matcher) {
+    public static <T> void assertThat(String str, T t, Matcher<T> matcher) throws AssertionFailedError {
         if (matcher.matches(t)) {
             return;
         }

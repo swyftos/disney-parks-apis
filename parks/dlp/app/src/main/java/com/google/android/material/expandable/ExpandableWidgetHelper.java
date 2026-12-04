@@ -2,12 +2,11 @@ package com.google.android.material.expandable;
 
 import android.os.Bundle;
 import android.view.View;
-import android.view.ViewParent;
 import androidx.annotation.IdRes;
 import androidx.annotation.NonNull;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public final class ExpandableWidgetHelper {
     private boolean expanded = false;
     private int expandedComponentIdHint = 0;
@@ -57,9 +56,9 @@ public final class ExpandableWidgetHelper {
     }
 
     private void dispatchExpandedStateChanged() {
-        ViewParent parent = this.widget.getParent();
+        CoordinatorLayout parent = this.widget.getParent();
         if (parent instanceof CoordinatorLayout) {
-            ((CoordinatorLayout) parent).dispatchDependentViewsChanged(this.widget);
+            parent.dispatchDependentViewsChanged(this.widget);
         }
     }
 }

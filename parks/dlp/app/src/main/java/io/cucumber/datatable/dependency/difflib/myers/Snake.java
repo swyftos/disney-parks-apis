@@ -1,6 +1,6 @@
 package io.cucumber.datatable.dependency.difflib.myers;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class Snake extends PathNode {
     @Override // io.cucumber.datatable.dependency.difflib.myers.PathNode
     public boolean isSnake() {

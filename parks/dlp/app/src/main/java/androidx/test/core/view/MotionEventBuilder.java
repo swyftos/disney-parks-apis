@@ -2,11 +2,10 @@ package androidx.test.core.view;
 
 import android.os.SystemClock;
 import android.view.MotionEvent;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class MotionEventBuilder {
     private long downTime = 0;
     private long eventTime = SystemClock.uptimeMillis();
@@ -16,8 +15,8 @@ public class MotionEventBuilder {
     private List pointerCoordsList = new ArrayList();
     private int metaState = 0;
     private int buttonState = 0;
-    private float xPrecision = BitmapDescriptorFactory.HUE_RED;
-    private float yPrecision = BitmapDescriptorFactory.HUE_RED;
+    private float xPrecision = 0.0f;
+    private float yPrecision = 0.0f;
     private int deviceId = 0;
     private int edgeFlags = 0;
     private int source = 0;
@@ -108,7 +107,7 @@ public class MotionEventBuilder {
 
     public MotionEvent build() {
         if (this.pointerPropertiesList.size() == 0) {
-            setPointer(BitmapDescriptorFactory.HUE_RED, BitmapDescriptorFactory.HUE_RED);
+            setPointer(0.0f, 0.0f);
         }
         int i = this.actionIndex;
         if (i != -1) {

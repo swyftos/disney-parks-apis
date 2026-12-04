@@ -7,7 +7,7 @@ import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.bridge.UiThreadUtil;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class AndroidUIScheduler {
     private final ReactApplicationContext mContext;
     private final AtomicBoolean mActive = new AtomicBoolean(true);
@@ -47,7 +47,6 @@ public class AndroidUIScheduler {
     @DoNotStrip
     private void scheduleTriggerOnUI() {
         UiThreadUtil.runOnUiThread(new GuardedRunnable(this.mContext.getExceptionHandler()) { // from class: com.swmansion.worklets.AndroidUIScheduler.1
-            @Override // com.facebook.react.bridge.GuardedRunnable
             public void runGuarded() {
                 AndroidUIScheduler.this.mUIThreadRunnable.run();
             }

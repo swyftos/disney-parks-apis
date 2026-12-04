@@ -7,7 +7,7 @@ import java.util.concurrent.RunnableFuture;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public abstract class RunnableFutureTask<R, E extends Exception> implements RunnableFuture<R> {
     private boolean canceled;
@@ -101,20 +101,20 @@ public abstract class RunnableFutureTask<R, E extends Exception> implements Runn
                             this.workThread = null;
                             Thread.interrupted();
                         }
-                    } catch (Exception e) {
-                        this.exception = e;
+                    } catch (Throwable th) {
                         synchronized (this.cancelLock) {
                             this.finished.open();
                             this.workThread = null;
                             Thread.interrupted();
+                            throw th;
                         }
                     }
-                } catch (Throwable th) {
+                } catch (Exception e) {
+                    this.exception = e;
                     synchronized (this.cancelLock) {
                         this.finished.open();
                         this.workThread = null;
                         Thread.interrupted();
-                        throw th;
                     }
                 }
             } catch (Throwable th2) {

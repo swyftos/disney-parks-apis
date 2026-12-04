@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class GeoJsonMultiLineString extends MultiGeometry {
     public GeoJsonMultiLineString(List<GeoJsonLineString> list) {
         super(list);

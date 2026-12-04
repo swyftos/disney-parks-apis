@@ -13,7 +13,7 @@ import kotlinx.coroutines.selects.SelectClause2;
 import kotlinx.coroutines.selects.SelectClause2Impl;
 import kotlinx.coroutines.selects.SelectInstance;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class LazyActorCoroutine extends ActorCoroutine {
     private Continuation continuation;
 
@@ -42,9 +42,9 @@ final class LazyActorCoroutine extends ActorCoroutine {
 
     @Override // kotlinx.coroutines.channels.ChannelCoroutine, kotlinx.coroutines.channels.SendChannel
     /* JADX INFO: renamed from: trySend-JP2dKIU */
-    public Object mo5925trySendJP2dKIU(Object obj) {
+    public Object mo234trySendJP2dKIU(Object obj) {
         start();
-        return super.mo5925trySendJP2dKIU(obj);
+        return super.mo234trySendJP2dKIU(obj);
     }
 
     @Override // kotlinx.coroutines.channels.ChannelCoroutine, kotlinx.coroutines.channels.SendChannel

@@ -2,6 +2,7 @@ package com.bumptech.glide.load.model;
 
 import android.net.Uri;
 import androidx.annotation.NonNull;
+import androidx.webkit.ProxyConfig;
 import com.bumptech.glide.load.Options;
 import java.io.InputStream;
 import java.util.Arrays;
@@ -9,9 +10,9 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class UrlUriLoader<Data> implements ModelLoader<Uri, Data> {
-    private static final Set SCHEMES = Collections.unmodifiableSet(new HashSet(Arrays.asList("http", "https")));
+    private static final Set SCHEMES = Collections.unmodifiableSet(new HashSet(Arrays.asList(ProxyConfig.MATCH_HTTP, ProxyConfig.MATCH_HTTPS)));
     private final ModelLoader urlLoader;
 
     public UrlUriLoader(ModelLoader<GlideUrl, Data> modelLoader) {

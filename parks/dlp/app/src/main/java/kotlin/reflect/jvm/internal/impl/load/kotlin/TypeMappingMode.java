@@ -1,8 +1,5 @@
 package kotlin.reflect.jvm.internal.impl.load.kotlin;
 
-import androidx.core.app.FrameMetricsAggregator;
-import androidx.media3.exoplayer.analytics.AnalyticsListener;
-import com.contentsquare.android.api.Currencies;
 import kotlin.jvm.JvmField;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
@@ -10,7 +7,7 @@ import kotlin.reflect.jvm.internal.impl.types.Variance;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class TypeMappingMode {
 
     @JvmField
@@ -80,7 +77,7 @@ public final class TypeMappingMode {
     }
 
     public TypeMappingMode() {
-        this(false, false, false, false, false, null, false, null, null, false, AnalyticsListener.EVENT_DRM_KEYS_LOADED, null);
+        this(false, false, false, false, false, null, false, null, null, false, 1023, null);
     }
 
     public TypeMappingMode(boolean z, boolean z2, boolean z3, boolean z4, boolean z5, @Nullable TypeMappingMode typeMappingMode, boolean z6, @Nullable TypeMappingMode typeMappingMode2, @Nullable TypeMappingMode typeMappingMode3, boolean z7) {
@@ -147,7 +144,7 @@ public final class TypeMappingMode {
         TypeMappingMode typeMappingMode2 = null;
         TypeMappingMode typeMappingMode3 = null;
         boolean z6 = false;
-        TypeMappingMode typeMappingMode4 = new TypeMappingMode(z, false, z2, z3, z4, typeMappingMode, z5, typeMappingMode2, typeMappingMode3, z6, AnalyticsListener.EVENT_DRM_KEYS_LOADED, defaultConstructorMarker);
+        TypeMappingMode typeMappingMode4 = new TypeMappingMode(z, false, z2, z3, z4, typeMappingMode, z5, typeMappingMode2, typeMappingMode3, z6, 1023, defaultConstructorMarker);
         GENERIC_ARGUMENT = typeMappingMode4;
         DefaultConstructorMarker defaultConstructorMarker2 = null;
         boolean z7 = false;
@@ -159,7 +156,7 @@ public final class TypeMappingMode {
         TypeMappingMode typeMappingMode5 = null;
         TypeMappingMode typeMappingMode6 = null;
         boolean z13 = true;
-        TypeMappingMode typeMappingMode7 = new TypeMappingMode(z7, z8, z9, z10, z11, null, z12, typeMappingMode5, typeMappingMode6, z13, FrameMetricsAggregator.EVERY_DURATION, defaultConstructorMarker2);
+        TypeMappingMode typeMappingMode7 = new TypeMappingMode(z7, z8, z9, z10, z11, null, z12, typeMappingMode5, typeMappingMode6, z13, 511, defaultConstructorMarker2);
         GENERIC_ARGUMENT_UAST = typeMappingMode7;
         RETURN_TYPE_BOXED = new TypeMappingMode(z, true, z2, z3, z4, typeMappingMode, z5, typeMappingMode2, typeMappingMode3, z6, 1021, defaultConstructorMarker);
         int i = 988;
@@ -170,17 +167,17 @@ public final class TypeMappingMode {
         boolean z15 = true;
         SUPER_TYPE = new TypeMappingMode(z, z14, z2, z15, z4, typeMappingMode4, z5, typeMappingMode2, typeMappingMode3, z6, 983, defaultConstructorMarker);
         SUPER_TYPE_KOTLIN_COLLECTIONS_AS_IS = new TypeMappingMode(z, z14, z2, z15, z4, typeMappingMode4, z5, typeMappingMode2, typeMappingMode3, z6, 919, defaultConstructorMarker);
-        VALUE_FOR_ANNOTATION = new TypeMappingMode(z, z14, true, false, z4, typeMappingMode4, z5, typeMappingMode2, typeMappingMode3, z6, Currencies.BOV, defaultConstructorMarker);
+        VALUE_FOR_ANNOTATION = new TypeMappingMode(z, z14, true, false, z4, typeMappingMode4, z5, typeMappingMode2, typeMappingMode3, z6, 984, defaultConstructorMarker);
     }
 
     @NotNull
-    public final TypeMappingMode toGenericArgumentMode(@NotNull Variance effectiveVariance, boolean z) {
+    public final TypeMappingMode toGenericArgumentMode(@NotNull Variance variance, boolean z) {
         TypeMappingMode typeMappingMode;
-        Intrinsics.checkNotNullParameter(effectiveVariance, "effectiveVariance");
+        Intrinsics.checkNotNullParameter(variance, "effectiveVariance");
         if (z && this.isForAnnotationParameter) {
             return this;
         }
-        int i = WhenMappings.$EnumSwitchMapping$0[effectiveVariance.ordinal()];
+        int i = WhenMappings.$EnumSwitchMapping$0[variance.ordinal()];
         if (i == 1) {
             typeMappingMode = this.genericContravariantArgumentMode;
             if (typeMappingMode == null) {

@@ -1,9 +1,10 @@
 package org.bouncycastle.asn1;
 
+import org.bouncycastle.asn1.eac.EACTags;
 import org.bouncycastle.util.Arrays;
 import org.bouncycastle.util.Strings;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class DERPrintableString extends ASN1Primitive implements ASN1String {
     private final byte[] string;
 
@@ -49,17 +50,17 @@ public class DERPrintableString extends ASN1Primitive implements ASN1String {
             }
             if (('a' > cCharAt || cCharAt > 'z') && (('A' > cCharAt || cCharAt > 'Z') && (('0' > cCharAt || cCharAt > '9') && cCharAt != ' ' && cCharAt != ':' && cCharAt != '=' && cCharAt != '?'))) {
                 switch (cCharAt) {
-                    case '\'':
+                    case EACTags.INTERCHANGE_CONTROL /* 39 */:
                     case '(':
-                    case ')':
+                    case EACTags.INTERCHANGE_PROFILE /* 41 */:
                         continue;
                     default:
                         switch (cCharAt) {
-                            case '+':
-                            case ',':
-                            case '-':
+                            case EACTags.DATE_OF_BIRTH /* 43 */:
+                            case EACTags.CARDHOLDER_NATIONALITY /* 44 */:
+                            case EACTags.LANGUAGE_PREFERENCES /* 45 */:
                             case '.':
-                            case '/':
+                            case EACTags.PIN_USAGE_POLICY /* 47 */:
                                 break;
                             default:
                                 return false;

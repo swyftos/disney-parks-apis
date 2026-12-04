@@ -13,7 +13,7 @@ import androidx.media3.exoplayer.source.chunk.MediaChunkIterator;
 import androidx.media3.exoplayer.upstream.BandwidthMeter;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public interface ExoTrackSelection extends TrackSelection {
 
@@ -74,7 +74,7 @@ public interface ExoTrackSelection extends TrackSelection {
 
         public Definition(TrackGroup trackGroup, int[] iArr, int i) {
             if (iArr.length == 0) {
-                Log.m227e("ETSDefinition", "Empty tracks are not allowed", new IllegalArgumentException());
+                Log.e("ETSDefinition", "Empty tracks are not allowed", new IllegalArgumentException());
             }
             this.group = trackGroup;
             this.tracks = iArr;

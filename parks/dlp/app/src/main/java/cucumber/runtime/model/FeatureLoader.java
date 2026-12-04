@@ -1,13 +1,13 @@
 package cucumber.runtime.model;
 
-import cucumber.runtime.p101io.Resource;
-import cucumber.runtime.p101io.ResourceLoader;
+import cucumber.runtime.io.Resource;
+import cucumber.runtime.io.ResourceLoader;
 import io.cucumber.core.model.FeatureIdentifier;
 import java.net.URI;
 import java.util.Iterator;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class FeatureLoader {
     private final ResourceLoader resourceLoader;
 

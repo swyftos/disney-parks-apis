@@ -6,9 +6,9 @@ import com.airbnb.lottie.model.content.RoundedCorners;
 import com.airbnb.lottie.parser.moshi.JsonReader;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class RoundedCornersParser {
-    private static final JsonReader.Options NAMES = JsonReader.Options.m434of("nm", "r", "hd");
+    private static final JsonReader.Options NAMES = JsonReader.Options.of("nm", "r", "hd");
 
     static RoundedCorners parse(JsonReader jsonReader, LottieComposition lottieComposition) throws IOException {
         boolean zNextBoolean = false;

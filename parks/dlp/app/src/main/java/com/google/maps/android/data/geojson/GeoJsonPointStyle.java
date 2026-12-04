@@ -6,7 +6,7 @@ import com.google.android.gms.maps.model.MarkerOptions;
 import com.google.maps.android.data.Style;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class GeoJsonPointStyle extends Style implements GeoJsonStyle {
     private static final String[] GEOMETRY_TYPE = {"Point", "MultiPoint", "GeometryCollection"};
 

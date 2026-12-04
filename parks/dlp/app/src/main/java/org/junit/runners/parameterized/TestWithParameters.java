@@ -6,7 +6,7 @@ import java.util.List;
 import org.junit.internal.Checks;
 import org.junit.runners.model.TestClass;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class TestWithParameters {
     private final String name;
     private final List parameters;

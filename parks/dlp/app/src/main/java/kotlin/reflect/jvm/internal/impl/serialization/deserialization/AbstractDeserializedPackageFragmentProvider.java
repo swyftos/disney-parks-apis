@@ -17,7 +17,7 @@ import kotlin.reflect.jvm.internal.impl.utils.CollectionsKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class AbstractDeserializedPackageFragmentProvider implements PackageFragmentProviderOptimized {
     protected DeserializationComponents components;
     private final KotlinMetadataFinder finder;
@@ -28,12 +28,12 @@ public abstract class AbstractDeserializedPackageFragmentProvider implements Pac
     @Nullable
     protected abstract DeserializedPackageFragment findPackage(@NotNull FqName fqName);
 
-    public AbstractDeserializedPackageFragmentProvider(@NotNull StorageManager storageManager, @NotNull KotlinMetadataFinder finder, @NotNull ModuleDescriptor moduleDescriptor) {
+    public AbstractDeserializedPackageFragmentProvider(@NotNull StorageManager storageManager, @NotNull KotlinMetadataFinder kotlinMetadataFinder, @NotNull ModuleDescriptor moduleDescriptor) {
         Intrinsics.checkNotNullParameter(storageManager, "storageManager");
-        Intrinsics.checkNotNullParameter(finder, "finder");
+        Intrinsics.checkNotNullParameter(kotlinMetadataFinder, "finder");
         Intrinsics.checkNotNullParameter(moduleDescriptor, "moduleDescriptor");
         this.storageManager = storageManager;
-        this.finder = finder;
+        this.finder = kotlinMetadataFinder;
         this.moduleDescriptor = moduleDescriptor;
         this.fragments = storageManager.createMemoizedFunctionWithNullableValues(new Function1(this) { // from class: kotlin.reflect.jvm.internal.impl.serialization.deserialization.AbstractDeserializedPackageFragmentProvider$$Lambda$0
             private final AbstractDeserializedPackageFragmentProvider arg$0;
@@ -42,7 +42,6 @@ public abstract class AbstractDeserializedPackageFragmentProvider implements Pac
                 this.arg$0 = this;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
                 return AbstractDeserializedPackageFragmentProvider.fragments$lambda$1(this.arg$0, (FqName) obj);
             }
@@ -91,10 +90,10 @@ public abstract class AbstractDeserializedPackageFragmentProvider implements Pac
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.descriptors.PackageFragmentProviderOptimized
-    public void collectPackageFragments(@NotNull FqName fqName, @NotNull Collection<PackageFragmentDescriptor> packageFragments) {
+    public void collectPackageFragments(@NotNull FqName fqName, @NotNull Collection<PackageFragmentDescriptor> collection) {
         Intrinsics.checkNotNullParameter(fqName, "fqName");
-        Intrinsics.checkNotNullParameter(packageFragments, "packageFragments");
-        CollectionsKt.addIfNotNull(packageFragments, this.fragments.invoke(fqName));
+        Intrinsics.checkNotNullParameter(collection, "packageFragments");
+        CollectionsKt.addIfNotNull(collection, this.fragments.invoke(fqName));
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.descriptors.PackageFragmentProviderOptimized
@@ -119,9 +118,9 @@ public abstract class AbstractDeserializedPackageFragmentProvider implements Pac
 
     @Override // kotlin.reflect.jvm.internal.impl.descriptors.PackageFragmentProvider
     @NotNull
-    public Collection<FqName> getSubPackagesOf(@NotNull FqName fqName, @NotNull Function1<? super Name, Boolean> nameFilter) {
+    public Collection<FqName> getSubPackagesOf(@NotNull FqName fqName, @NotNull Function1<? super Name, Boolean> function1) {
         Intrinsics.checkNotNullParameter(fqName, "fqName");
-        Intrinsics.checkNotNullParameter(nameFilter, "nameFilter");
+        Intrinsics.checkNotNullParameter(function1, "nameFilter");
         return SetsKt.emptySet();
     }
 }

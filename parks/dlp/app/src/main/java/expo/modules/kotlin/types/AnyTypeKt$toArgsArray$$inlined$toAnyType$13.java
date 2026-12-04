@@ -1,13 +1,12 @@
 package expo.modules.kotlin.types;
 
-import ch.qos.logback.core.net.SyslogConstants;
 import kotlin.Metadata;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.reflect.KType;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1837k = 3, m1838mv = {2, 0, 0}, m1840xi = SyslogConstants.LOG_LOCAL6)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(k = 3, mv = {2, 0, 0}, xi = 176)
 public final class AnyTypeKt$toArgsArray$$inlined$toAnyType$13 implements Function0<KType> {
     public static final AnyTypeKt$toArgsArray$$inlined$toAnyType$13 INSTANCE = new AnyTypeKt$toArgsArray$$inlined$toAnyType$13();
 

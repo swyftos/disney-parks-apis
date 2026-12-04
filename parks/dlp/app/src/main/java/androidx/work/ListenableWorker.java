@@ -11,16 +11,17 @@ import androidx.annotation.RequiresApi;
 import androidx.annotation.RestrictTo;
 import androidx.work.impl.utils.futures.SettableFuture;
 import androidx.work.impl.utils.taskexecutor.TaskExecutor;
+import ch.qos.logback.core.CoreConstants;
 import com.google.common.util.concurrent.ListenableFuture;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public abstract class ListenableWorker {
     private Context mAppContext;
-    private volatile int mStopReason = -256;
+    private volatile int mStopReason = WorkInfo.STOP_REASON_NOT_STOPPED;
     private boolean mUsed;
     private WorkerParameters mWorkerParams;
 
@@ -211,7 +212,7 @@ public abstract class ListenableWorker {
 
             @NonNull
             public String toString() {
-                return "Success {mOutputData=" + this.mOutputData + '}';
+                return "Success {mOutputData=" + this.mOutputData + CoreConstants.CURLY_RIGHT;
             }
         }
 
@@ -249,7 +250,7 @@ public abstract class ListenableWorker {
 
             @NonNull
             public String toString() {
-                return "Failure {mOutputData=" + this.mOutputData + '}';
+                return "Failure {mOutputData=" + this.mOutputData + CoreConstants.CURLY_RIGHT;
             }
         }
 

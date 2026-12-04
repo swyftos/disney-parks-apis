@@ -1,5 +1,6 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.core.util;
 
+import com.urbanairship.json.matchers.VersionMatcher;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.Version;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.Versioned;
 import java.io.Closeable;
@@ -8,7 +9,7 @@ import java.io.InputStream;
 import java.util.Properties;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class VersionUtil {
     private static final Pattern V_SEP = Pattern.compile("[-_./;:]");
 
@@ -47,7 +48,7 @@ public class VersionUtil {
             try {
                 Properties properties = new Properties();
                 properties.load(resourceAsStream);
-                return parseVersion(properties.getProperty("version"), properties.getProperty("groupId"), properties.getProperty("artifactId"));
+                return parseVersion(properties.getProperty(VersionMatcher.ALTERNATE_VERSION_KEY), properties.getProperty("groupId"), properties.getProperty("artifactId"));
             } catch (IOException unused) {
             } finally {
                 _close(resourceAsStream);

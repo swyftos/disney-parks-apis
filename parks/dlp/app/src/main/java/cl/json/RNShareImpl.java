@@ -5,7 +5,7 @@ import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.net.Uri;
 import android.util.Log;
-import androidx.core.app.NotificationCompat;
+import androidx.work.impl.WorkDatabaseVersions;
 import cl.json.social.DiscordShare;
 import cl.json.social.EmailShare;
 import cl.json.social.FacebookPagesManagerShare;
@@ -27,7 +27,6 @@ import cl.json.social.TwitterShare;
 import cl.json.social.ViberShare;
 import cl.json.social.WhatsAppBusinessShare;
 import cl.json.social.WhatsAppShare;
-import com.disney.p026id.android.tracker.OneIDTrackerEvent;
 import com.facebook.react.bridge.ActivityEventListener;
 import com.facebook.react.bridge.Arguments;
 import com.facebook.react.bridge.Promise;
@@ -38,13 +37,12 @@ import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class RNShareImpl implements ActivityEventListener {
     public static final String NAME = "RNShare";
     static ReactApplicationContext RCTContext = null;
     public static final int SHARE_REQUEST_CODE = 16845;
 
-    @Override // com.facebook.react.bridge.ActivityEventListener
     public void onNewIntent(Intent intent) {
     }
 
@@ -52,20 +50,19 @@ public class RNShareImpl implements ActivityEventListener {
         if (i == 16845) {
             if (i2 == 0) {
                 WritableMap writableMapCreateMap = Arguments.createMap();
-                writableMapCreateMap.putBoolean(OneIDTrackerEvent.EVENT_PARAM_SUCCESS, false);
+                writableMapCreateMap.putBoolean("success", false);
                 writableMapCreateMap.putString("message", "CANCELED");
                 TargetChosenReceiver.callbackResolve(writableMapCreateMap);
                 return;
             }
             if (i2 == -1) {
                 WritableMap writableMapCreateMap2 = Arguments.createMap();
-                writableMapCreateMap2.putBoolean(OneIDTrackerEvent.EVENT_PARAM_SUCCESS, true);
+                writableMapCreateMap2.putBoolean("success", true);
                 TargetChosenReceiver.callbackResolve(writableMapCreateMap2);
             }
         }
     }
 
-    @Override // com.facebook.react.bridge.ActivityEventListener
     public void onActivityResult(Activity activity, int i, int i2, Intent intent) {
         onActivityResult(i, i2, intent);
     }
@@ -92,7 +89,7 @@ public class RNShareImpl implements ActivityEventListener {
         discord;
 
         public static ShareIntent getShareClass(String str, ReactApplicationContext reactApplicationContext) {
-            switch (C17471.$SwitchMap$cl$json$RNShareImpl$SHARES[valueOf(str).ordinal()]) {
+            switch (AnonymousClass1.$SwitchMap$cl$json$RNShareImpl$SHARES[valueOf(str).ordinal()]) {
                 case 1:
                     return new GenericShare(reactApplicationContext);
                 case 2:
@@ -125,9 +122,9 @@ public class RNShareImpl implements ActivityEventListener {
                     return new MessengerShare(reactApplicationContext);
                 case 16:
                     return new LinkedinShare(reactApplicationContext);
-                case 17:
+                case WorkDatabaseVersions.VERSION_17 /* 17 */:
                     return new TelegramShare(reactApplicationContext);
-                case 18:
+                case WorkDatabaseVersions.VERSION_18 /* 18 */:
                     return new ViberShare(reactApplicationContext);
                 case 19:
                     return new DiscordShare(reactApplicationContext);
@@ -137,8 +134,8 @@ public class RNShareImpl implements ActivityEventListener {
         }
     }
 
-    /* JADX INFO: renamed from: cl.json.RNShareImpl$1 */
-    static /* synthetic */ class C17471 {
+    /* JADX INFO: renamed from: cl.json.RNShareImpl$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$cl$json$RNShareImpl$SHARES;
 
         static {
@@ -253,9 +250,9 @@ public class RNShareImpl implements ActivityEventListener {
 
     public void shareSingle(ReadableMap readableMap, Promise promise) {
         TargetChosenReceiver.registerCallbacks(promise);
-        if (ShareIntent.hasValidKey(NotificationCompat.CATEGORY_SOCIAL, readableMap)) {
+        if (ShareIntent.hasValidKey("social", readableMap)) {
             try {
-                ShareIntent shareClass = SHARES.getShareClass(readableMap.getString(NotificationCompat.CATEGORY_SOCIAL), RCTContext);
+                ShareIntent shareClass = SHARES.getShareClass(readableMap.getString("social"), RCTContext);
                 if (shareClass != null) {
                     shareClass.open(readableMap);
                     return;

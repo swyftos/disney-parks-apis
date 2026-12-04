@@ -4,8 +4,9 @@ import java.io.StringWriter;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
+import kotlinx.p000serialization.json.internal.AbstractJsonLexerKt;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 abstract class HttpUtil {
 
     static class Headers extends HashMap {
@@ -68,9 +69,7 @@ abstract class HttpUtil {
 
     static class PartLexer {
         int last = 0;
-
-        /* JADX INFO: renamed from: p */
-        int f4615p = 0;
+        int p = 0;
         private final String src;
 
         PartLexer(String str) {
@@ -78,54 +77,54 @@ abstract class HttpUtil {
         }
 
         private String consumeAlpha() {
-            char cCharAt = this.src.charAt(this.f4615p);
-            while (this.f4615p < this.src.length() && ((cCharAt >= 'a' && cCharAt <= 'z') || (cCharAt >= 'A' && cCharAt <= 'Z'))) {
-                int i = this.f4615p + 1;
-                this.f4615p = i;
+            char cCharAt = this.src.charAt(this.p);
+            while (this.p < this.src.length() && ((cCharAt >= 'a' && cCharAt <= 'z') || (cCharAt >= 'A' && cCharAt <= 'Z'))) {
+                int i = this.p + 1;
+                this.p = i;
                 cCharAt = this.src.charAt(i);
             }
-            String strSubstring = this.src.substring(this.last, this.f4615p);
-            this.last = this.f4615p;
+            String strSubstring = this.src.substring(this.last, this.p);
+            this.last = this.p;
             return strSubstring;
         }
 
         private boolean consumeIf(char c) {
-            if (this.f4615p >= this.src.length() || this.src.charAt(this.f4615p) != c) {
+            if (this.p >= this.src.length() || this.src.charAt(this.p) != c) {
                 return false;
             }
-            this.f4615p++;
+            this.p++;
             return true;
         }
 
         private String consumeUntil(char c) {
-            while (this.f4615p < this.src.length() && this.src.charAt(this.f4615p) != c) {
-                this.f4615p++;
+            while (this.p < this.src.length() && this.src.charAt(this.p) != c) {
+                this.p++;
             }
-            String strSubstring = this.src.substring(this.last, this.f4615p);
-            this.last = this.f4615p;
+            String strSubstring = this.src.substring(this.last, this.p);
+            this.last = this.p;
             return strSubstring;
         }
 
         private void discard() {
-            this.last = this.f4615p;
+            this.last = this.p;
         }
 
         private void discard(int i) {
-            int i2 = this.f4615p + i;
-            this.f4615p = i2;
+            int i2 = this.p + i;
+            this.p = i2;
             this.last = i2;
         }
 
         private void skipWhiteSpace() {
-            while (this.f4615p < this.src.length() && this.src.charAt(this.f4615p) < '!') {
-                this.f4615p++;
+            while (this.p < this.src.length() && this.src.charAt(this.p) < '!') {
+                this.p++;
             }
-            this.last = this.f4615p;
+            this.last = this.p;
         }
 
         Map Parse() {
             HashMap map = new HashMap();
-            while (this.f4615p < this.src.length()) {
+            while (this.p < this.src.length()) {
                 skipWhiteSpace();
                 String strConsumeAlpha = consumeAlpha();
                 if (strConsumeAlpha.length() == 0) {
@@ -144,7 +143,7 @@ abstract class HttpUtil {
                 discard(1);
                 map.put(strConsumeAlpha, strConsumeUntil);
                 skipWhiteSpace();
-                if (!consumeIf(',')) {
+                if (!consumeIf(AbstractJsonLexerKt.COMMA)) {
                     break;
                 }
                 discard();

@@ -7,7 +7,7 @@ import com.google.mlkit.common.model.RemoteModel;
 import com.google.mlkit.common.sdkinternal.ModelType;
 import com.google.mlkit.common.sdkinternal.SharedPrefManager;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public final class zzst {
     private static final GmsLogger zza = new GmsLogger("RemoteModelUtils", "");
 
@@ -40,7 +40,7 @@ public final class zzst {
         if (zzsjVar.zzg()) {
             long modelDownloadBeginTimeMs = sharedPrefManager.getModelDownloadBeginTimeMs(remoteModel);
             if (modelDownloadBeginTimeMs == 0) {
-                zza.m1449w("RemoteModelUtils", "Model downloaded without its beginning time recorded.");
+                zza.w("RemoteModelUtils", "Model downloaded without its beginning time recorded.");
             } else {
                 long modelFirstUseTimeMs = sharedPrefManager.getModelFirstUseTimeMs(remoteModel);
                 if (modelFirstUseTimeMs == 0) {
@@ -53,7 +53,7 @@ public final class zzst {
         if (zzsjVar.zzf()) {
             long modelDownloadBeginTimeMs2 = sharedPrefManager.getModelDownloadBeginTimeMs(remoteModel);
             if (modelDownloadBeginTimeMs2 == 0) {
-                zza.m1449w("RemoteModelUtils", "Model downloaded without its beginning time recorded.");
+                zza.w("RemoteModelUtils", "Model downloaded without its beginning time recorded.");
             } else {
                 zzmzVar.zze(Long.valueOf(SystemClock.elapsedRealtime() - modelDownloadBeginTimeMs2));
             }

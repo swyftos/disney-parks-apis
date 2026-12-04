@@ -8,7 +8,7 @@ import com.google.android.gms.common.annotation.KeepForSdk;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @KeepForSdk
 public class WithinAppServiceBinder extends Binder {
     private final IntentHandler intentHandler;
@@ -37,7 +37,6 @@ public class WithinAppServiceBinder extends Binder {
                 this.arg$1 = bindRequest;
             }
 
-            @Override // com.google.android.gms.tasks.OnCompleteListener
             public final void onComplete(Task task) {
                 this.arg$1.finish();
             }

@@ -1,9 +1,10 @@
 package org.hamcrest.core;
 
+import org.apache.commons.lang3.StringUtils;
 import org.hamcrest.Description;
 import org.hamcrest.TypeSafeMatcher;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public abstract class SubstringMatcher extends TypeSafeMatcher<String> {
     protected final String substring;
 
@@ -27,6 +28,6 @@ public abstract class SubstringMatcher extends TypeSafeMatcher<String> {
 
     @Override // org.hamcrest.SelfDescribing
     public void describeTo(Description description) {
-        description.appendText("a string ").appendText(relationship()).appendText(" ").appendValue(this.substring);
+        description.appendText("a string ").appendText(relationship()).appendText(StringUtils.SPACE).appendValue(this.substring);
     }
 }

@@ -1,10 +1,10 @@
 package androidx.core.view;
 
 import android.annotation.SuppressLint;
-import androidx.lifecycle.Lifecycle;
-import androidx.lifecycle.LifecycleOwner;
+import androidx.savedstate.Lifecycle;
+import androidx.savedstate.LifecycleOwner;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public interface MenuHost {
     void addMenuProvider(MenuProvider menuProvider);
 

@@ -18,29 +18,26 @@ import kotlin.sequences.SequencesKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class LazyJavaAnnotations implements Annotations {
     private final MemoizedFunctionToNullable annotationDescriptors;
     private final JavaAnnotationOwner annotationOwner;
     private final boolean areAnnotationsFreshlySupported;
+    private final LazyJavaResolverContext c;
 
-    /* JADX INFO: renamed from: c */
-    private final LazyJavaResolverContext f3929c;
-
-    public LazyJavaAnnotations(@NotNull LazyJavaResolverContext c, @NotNull JavaAnnotationOwner annotationOwner, boolean z) {
-        Intrinsics.checkNotNullParameter(c, "c");
-        Intrinsics.checkNotNullParameter(annotationOwner, "annotationOwner");
-        this.f3929c = c;
-        this.annotationOwner = annotationOwner;
+    public LazyJavaAnnotations(@NotNull LazyJavaResolverContext lazyJavaResolverContext, @NotNull JavaAnnotationOwner javaAnnotationOwner, boolean z) {
+        Intrinsics.checkNotNullParameter(lazyJavaResolverContext, "c");
+        Intrinsics.checkNotNullParameter(javaAnnotationOwner, "annotationOwner");
+        this.c = lazyJavaResolverContext;
+        this.annotationOwner = javaAnnotationOwner;
         this.areAnnotationsFreshlySupported = z;
-        this.annotationDescriptors = c.getComponents().getStorageManager().createMemoizedFunctionWithNullableValues(new Function1(this) { // from class: kotlin.reflect.jvm.internal.impl.load.java.lazy.LazyJavaAnnotations$$Lambda$0
+        this.annotationDescriptors = lazyJavaResolverContext.getComponents().getStorageManager().createMemoizedFunctionWithNullableValues(new Function1(this) { // from class: kotlin.reflect.jvm.internal.impl.load.java.lazy.LazyJavaAnnotations$$Lambda$0
             private final LazyJavaAnnotations arg$0;
 
             {
                 this.arg$0 = this;
             }
 
-            @Override // kotlin.jvm.functions.Function1
             public Object invoke(Object obj) {
                 return LazyJavaAnnotations.annotationDescriptors$lambda$0(this.arg$0, (JavaAnnotation) obj);
             }
@@ -57,25 +54,25 @@ public final class LazyJavaAnnotations implements Annotations {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static final AnnotationDescriptor annotationDescriptors$lambda$0(LazyJavaAnnotations lazyJavaAnnotations, JavaAnnotation annotation) {
-        Intrinsics.checkNotNullParameter(annotation, "annotation");
-        return JavaAnnotationMapper.INSTANCE.mapOrResolveJavaAnnotation(annotation, lazyJavaAnnotations.f3929c, lazyJavaAnnotations.areAnnotationsFreshlySupported);
+    public static final AnnotationDescriptor annotationDescriptors$lambda$0(LazyJavaAnnotations lazyJavaAnnotations, JavaAnnotation javaAnnotation) {
+        Intrinsics.checkNotNullParameter(javaAnnotation, "annotation");
+        return JavaAnnotationMapper.INSTANCE.mapOrResolveJavaAnnotation(javaAnnotation, lazyJavaAnnotations.c, lazyJavaAnnotations.areAnnotationsFreshlySupported);
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.descriptors.annotations.Annotations
     @Nullable
     /* JADX INFO: renamed from: findAnnotation */
-    public AnnotationDescriptor mo5734findAnnotation(@NotNull FqName fqName) {
+    public AnnotationDescriptor mo18findAnnotation(@NotNull FqName fqName) {
         AnnotationDescriptor annotationDescriptor;
         Intrinsics.checkNotNullParameter(fqName, "fqName");
         JavaAnnotation javaAnnotationFindAnnotation = this.annotationOwner.findAnnotation(fqName);
-        return (javaAnnotationFindAnnotation == null || (annotationDescriptor = (AnnotationDescriptor) this.annotationDescriptors.invoke(javaAnnotationFindAnnotation)) == null) ? JavaAnnotationMapper.INSTANCE.findMappedJavaAnnotation(fqName, this.annotationOwner, this.f3929c) : annotationDescriptor;
+        return (javaAnnotationFindAnnotation == null || (annotationDescriptor = (AnnotationDescriptor) this.annotationDescriptors.invoke(javaAnnotationFindAnnotation)) == null) ? JavaAnnotationMapper.INSTANCE.findMappedJavaAnnotation(fqName, this.annotationOwner, this.c) : annotationDescriptor;
     }
 
     @Override // java.lang.Iterable
     @NotNull
     public Iterator<AnnotationDescriptor> iterator() {
-        return SequencesKt.filterNotNull(SequencesKt.plus((Sequence<? extends AnnotationDescriptor>) SequencesKt.map(CollectionsKt.asSequence(this.annotationOwner.getAnnotations()), this.annotationDescriptors), JavaAnnotationMapper.INSTANCE.findMappedJavaAnnotation(StandardNames.FqNames.deprecated, this.annotationOwner, this.f3929c))).iterator();
+        return SequencesKt.filterNotNull(SequencesKt.plus((Sequence<? extends AnnotationDescriptor>) SequencesKt.map(CollectionsKt.asSequence(this.annotationOwner.getAnnotations()), this.annotationDescriptors), JavaAnnotationMapper.INSTANCE.findMappedJavaAnnotation(StandardNames.FqNames.deprecated, this.annotationOwner, this.c))).iterator();
     }
 
     @Override // kotlin.reflect.jvm.internal.impl.descriptors.annotations.Annotations

@@ -6,7 +6,7 @@ import androidx.webkit.WebViewMediaIntegrityApiStatusConfig;
 import java.util.Set;
 import org.chromium.support_lib_boundary.WebSettingsBoundaryInterface;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class WebSettingsAdapter {
     private final WebSettingsBoundaryInterface mBoundaryInterface;
 

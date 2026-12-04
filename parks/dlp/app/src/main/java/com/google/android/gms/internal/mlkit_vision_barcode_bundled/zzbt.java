@@ -6,7 +6,7 @@ import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelWriter;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @SafeParcelable.Class(creator = "MultiScaleDecodingOptionsParcelCreator")
 public final class zzbt extends AbstractSafeParcelable {
     public static final Parcelable.Creator<zzbt> CREATOR = new zzbu();
@@ -15,7 +15,7 @@ public final class zzbt extends AbstractSafeParcelable {
     private final boolean zzc;
 
     @SafeParcelable.Constructor
-    public zzbt(@SafeParcelable.Param(m1452id = 1) float[] fArr, @SafeParcelable.Param(m1452id = 2) int i, @SafeParcelable.Param(m1452id = 3) boolean z) {
+    public zzbt(@SafeParcelable.Param(id = 1) float[] fArr, @SafeParcelable.Param(id = 2) int i, @SafeParcelable.Param(id = 3) boolean z) {
         this.zza = fArr;
         this.zzb = i;
         this.zzc = z;

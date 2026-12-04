@@ -6,7 +6,7 @@ import android.view.View;
 import androidx.annotation.NonNull;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class ViewOffsetBehavior extends CoordinatorLayout.Behavior {
     private int tempLeftRightOffset;
     private int tempTopBottomOffset;
@@ -23,7 +23,6 @@ abstract class ViewOffsetBehavior extends CoordinatorLayout.Behavior {
         this.tempLeftRightOffset = 0;
     }
 
-    @Override // androidx.coordinatorlayout.widget.CoordinatorLayout.Behavior
     public boolean onLayoutChild(CoordinatorLayout coordinatorLayout, View view, int i) {
         layoutChild(coordinatorLayout, view, i);
         if (this.viewOffsetHelper == null) {

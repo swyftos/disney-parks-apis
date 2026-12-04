@@ -2,7 +2,7 @@ package com.swmansion.reanimated.layoutReanimation;
 
 import android.view.View;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class SharedElement {
     public View sourceView;
     public Snapshot sourceViewSnapshot;

@@ -8,7 +8,7 @@ import com.amazonaws.services.securitytoken.model.DecodeAuthorizationMessageRequ
 import com.amazonaws.transform.Marshaller;
 import com.amazonaws.util.StringUtils;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public class DecodeAuthorizationMessageRequestMarshaller implements Marshaller<Request<DecodeAuthorizationMessageRequest>, DecodeAuthorizationMessageRequest> {
     @Override // com.amazonaws.transform.Marshaller
     public Request<DecodeAuthorizationMessageRequest> marshall(DecodeAuthorizationMessageRequest decodeAuthorizationMessageRequest) {
@@ -17,7 +17,7 @@ public class DecodeAuthorizationMessageRequestMarshaller implements Marshaller<R
         }
         DefaultRequest defaultRequest = new DefaultRequest(decodeAuthorizationMessageRequest, "AWSSecurityTokenService");
         defaultRequest.addParameter(JsonDocumentFields.ACTION, "DecodeAuthorizationMessage");
-        defaultRequest.addParameter("Version", "2011-06-15");
+        defaultRequest.addParameter(JsonDocumentFields.VERSION, "2011-06-15");
         if (decodeAuthorizationMessageRequest.getEncodedMessage() != null) {
             defaultRequest.addParameter("EncodedMessage", StringUtils.fromString(decodeAuthorizationMessageRequest.getEncodedMessage()));
         }

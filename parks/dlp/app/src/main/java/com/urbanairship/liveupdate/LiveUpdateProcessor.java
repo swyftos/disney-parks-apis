@@ -1,11 +1,8 @@
 package com.urbanairship.liveupdate;
 
 import androidx.annotation.VisibleForTesting;
-import ch.qos.logback.core.CoreConstants;
-import com.tagcommander.lib.p193serverside.ETCPaymentMethod;
 import com.urbanairship.AirshipDispatchers;
 import com.urbanairship.UALog;
-import com.urbanairship.android.framework.proxy.proxies.LiveUpdateRequest;
 import com.urbanairship.channel.LiveUpdateMutation;
 import com.urbanairship.json.JsonMap;
 import com.urbanairship.json.matchers.ExactValueMatcher;
@@ -13,7 +10,9 @@ import com.urbanairship.liveupdate.data.LiveUpdateContent;
 import com.urbanairship.liveupdate.data.LiveUpdateDao;
 import com.urbanairship.liveupdate.data.LiveUpdateState;
 import com.urbanairship.liveupdate.data.LiveUpdateStateWithContent;
+import com.urbanairship.messagecenter.MessageCenter;
 import com.urbanairship.push.PushMessage;
+import expo.modules.interfaces.permissions.PermissionsResponse;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.concurrent.CancellationException;
@@ -21,20 +20,25 @@ import kotlin.Metadata;
 import kotlin.ResultKt;
 import kotlin.Unit;
 import kotlin.coroutines.Continuation;
+import kotlin.coroutines.CoroutineContext;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.ContinuationImpl;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
+import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.IntCompanionObject;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.SourceDebugExtension;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineDispatcher;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
+import kotlinx.coroutines.CoroutineStart;
 import kotlinx.coroutines.Dispatchers;
 import kotlinx.coroutines.Job;
 import kotlinx.coroutines.SupervisorKt;
+import kotlinx.coroutines.channels.BufferOverflow;
 import kotlinx.coroutines.channels.Channel;
 import kotlinx.coroutines.channels.ChannelKt;
 import kotlinx.coroutines.channels.ChannelResult;
@@ -43,8 +47,8 @@ import kotlinx.coroutines.flow.FlowKt;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes5.dex */
-@Metadata(m1835d1 = {"\u0000|\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\b\u0000\u0018\u00002\u00020\u0001:\u0003:;<B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\u0015\u0010\"\u001a\u00020#2\u0006\u0010$\u001a\u00020\u001cH\u0000¢\u0006\u0002\b%J\u0016\u0010&\u001a\u00020#2\u0006\u0010$\u001a\u00020\u001cH\u0082@¢\u0006\u0002\u0010'J&\u0010(\u001a\n\u0012\u0004\u0012\u00020#\u0018\u00010)2\u0006\u0010$\u001a\u00020*H\u0082@ø\u0001\u0000ø\u0001\u0001¢\u0006\u0004\b+\u0010,J\u000e\u0010-\u001a\u00020#H\u0082@¢\u0006\u0002\u0010.J\u0016\u0010/\u001a\u00020#2\u0006\u0010$\u001a\u000200H\u0082@¢\u0006\u0002\u00101J\u0016\u00102\u001a\u00020#2\u0006\u0010$\u001a\u000203H\u0082@¢\u0006\u0002\u00104J\u0016\u00105\u001a\u00020#2\u0006\u0010$\u001a\u000206H\u0082@¢\u0006\u0002\u00107J\b\u00108\u001a\u00020#H\u0002J\u000e\u00109\u001a\u00020#H\u0082@¢\u0006\u0002\u0010.R\u0014\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\t0\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\n\u001a\b\u0012\u0004\u0012\u00020\u000b0\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0017\u0010\f\u001a\b\u0012\u0004\u0012\u00020\u000e0\r¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u0017\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\t0\r¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0010R\u001a\u0010\u0013\u001a\u00020\u00148@X\u0081\u0004¢\u0006\f\u0012\u0004\b\u0015\u0010\u0016\u001a\u0004\b\u0017\u0010\u0018R\u0017\u0010\u0019\u001a\b\u0012\u0004\u0012\u00020\u000b0\r¢\u0006\b\n\u0000\u001a\u0004\b\u001a\u0010\u0010R\u0014\u0010\u001b\u001a\b\u0012\u0004\u0012\u00020\u001c0\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u001d\u001a\u0004\u0018\u00010\u001eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001f\u001a\u00020 X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010!\u001a\b\u0012\u0004\u0012\u00020\u000e0\bX\u0082\u0004¢\u0006\u0002\n\u0000\u0082\u0002\u000b\n\u0002\b!\n\u0005\b¡\u001e0\u0001¨\u0006="}, m1836d2 = {"Lcom/urbanairship/liveupdate/LiveUpdateProcessor;", "", "dao", "Lcom/urbanairship/liveupdate/data/LiveUpdateDao;", "dispatcher", "Lkotlinx/coroutines/CoroutineDispatcher;", "(Lcom/urbanairship/liveupdate/data/LiveUpdateDao;Lkotlinx/coroutines/CoroutineDispatcher;)V", "callbacks", "Lkotlinx/coroutines/channels/Channel;", "Lcom/urbanairship/liveupdate/LiveUpdateProcessor$HandlerCallback;", "cancels", "Lcom/urbanairship/liveupdate/LiveUpdateProcessor$NotificationCancel;", "channelUpdates", "Lkotlinx/coroutines/flow/Flow;", "Lcom/urbanairship/channel/LiveUpdateMutation;", "getChannelUpdates", "()Lkotlinx/coroutines/flow/Flow;", "handlerCallbacks", "getHandlerCallbacks", "isProcessing", "", "isProcessing$urbanairship_live_update_release$annotations", "()V", "isProcessing$urbanairship_live_update_release", "()Z", "notificationCancels", "getNotificationCancels", "operationQueue", "Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation;", "processJob", "Lkotlinx/coroutines/Job;", "scope", "Lkotlinx/coroutines/CoroutineScope;", "updates", "enqueue", "", "operation", "enqueue$urbanairship_live_update_release", "process", "(Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "processCancel", "Lkotlinx/coroutines/channels/ChannelResult;", "Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation$Cancel;", "processCancel--JK-KAw", "(Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation$Cancel;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "processClearAll", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "processStart", "Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation$Start;", "(Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation$Start;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "processStop", "Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation$Stop;", "(Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation$Stop;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "processUpdate", "Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation$Update;", "(Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation$Update;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "tryStartProcessing", "tryStopProcessing", "HandlerCallback", "NotificationCancel", "Operation", "urbanairship-live-update_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
+@Metadata(d1 = {"\u0000|\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\b\u0000\u0018\u00002\u00020\u0001:\u0003:;<B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\u0015\u0010\"\u001a\u00020#2\u0006\u0010$\u001a\u00020\u001cH\u0000¢\u0006\u0002\b%J\u0016\u0010&\u001a\u00020#2\u0006\u0010$\u001a\u00020\u001cH\u0082@¢\u0006\u0002\u0010'J&\u0010(\u001a\n\u0012\u0004\u0012\u00020#\u0018\u00010)2\u0006\u0010$\u001a\u00020*H\u0082@ø\u0001\u0000ø\u0001\u0001¢\u0006\u0004\b+\u0010,J\u000e\u0010-\u001a\u00020#H\u0082@¢\u0006\u0002\u0010.J\u0016\u0010/\u001a\u00020#2\u0006\u0010$\u001a\u000200H\u0082@¢\u0006\u0002\u00101J\u0016\u00102\u001a\u00020#2\u0006\u0010$\u001a\u000203H\u0082@¢\u0006\u0002\u00104J\u0016\u00105\u001a\u00020#2\u0006\u0010$\u001a\u000206H\u0082@¢\u0006\u0002\u00107J\b\u00108\u001a\u00020#H\u0002J\u000e\u00109\u001a\u00020#H\u0082@¢\u0006\u0002\u0010.R\u0014\u0010\u0007\u001a\b\u0012\u0004\u0012\u00020\t0\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\n\u001a\b\u0012\u0004\u0012\u00020\u000b0\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0017\u0010\f\u001a\b\u0012\u0004\u0012\u00020\u000e0\r¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u0017\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\t0\r¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0010R\u001a\u0010\u0013\u001a\u00020\u00148@X\u0081\u0004¢\u0006\f\u0012\u0004\b\u0015\u0010\u0016\u001a\u0004\b\u0017\u0010\u0018R\u0017\u0010\u0019\u001a\b\u0012\u0004\u0012\u00020\u000b0\r¢\u0006\b\n\u0000\u001a\u0004\b\u001a\u0010\u0010R\u0014\u0010\u001b\u001a\b\u0012\u0004\u0012\u00020\u001c0\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u001d\u001a\u0004\u0018\u00010\u001eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001f\u001a\u00020 X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010!\u001a\b\u0012\u0004\u0012\u00020\u000e0\bX\u0082\u0004¢\u0006\u0002\n\u0000\u0082\u0002\u000b\n\u0002\b!\n\u0005\b¡\u001e0\u0001¨\u0006="}, d2 = {"Lcom/urbanairship/liveupdate/LiveUpdateProcessor;", "", "dao", "Lcom/urbanairship/liveupdate/data/LiveUpdateDao;", "dispatcher", "Lkotlinx/coroutines/CoroutineDispatcher;", "(Lcom/urbanairship/liveupdate/data/LiveUpdateDao;Lkotlinx/coroutines/CoroutineDispatcher;)V", "callbacks", "Lkotlinx/coroutines/channels/Channel;", "Lcom/urbanairship/liveupdate/LiveUpdateProcessor$HandlerCallback;", "cancels", "Lcom/urbanairship/liveupdate/LiveUpdateProcessor$NotificationCancel;", "channelUpdates", "Lkotlinx/coroutines/flow/Flow;", "Lcom/urbanairship/channel/LiveUpdateMutation;", "getChannelUpdates", "()Lkotlinx/coroutines/flow/Flow;", "handlerCallbacks", "getHandlerCallbacks", "isProcessing", "", "isProcessing$urbanairship_live_update_release$annotations", "()V", "isProcessing$urbanairship_live_update_release", "()Z", "notificationCancels", "getNotificationCancels", "operationQueue", "Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation;", "processJob", "Lkotlinx/coroutines/Job;", PermissionsResponse.SCOPE_KEY, "Lkotlinx/coroutines/CoroutineScope;", "updates", "enqueue", "", "operation", "enqueue$urbanairship_live_update_release", "process", "(Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "processCancel", "Lkotlinx/coroutines/channels/ChannelResult;", "Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation$Cancel;", "processCancel--JK-KAw", "(Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation$Cancel;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "processClearAll", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "processStart", "Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation$Start;", "(Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation$Start;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "processStop", "Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation$Stop;", "(Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation$Stop;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "processUpdate", "Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation$Update;", "(Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation$Update;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "tryStartProcessing", "tryStopProcessing", "HandlerCallback", "NotificationCancel", "Operation", "urbanairship-live-update_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
 @SourceDebugExtension({"SMAP\nLiveUpdateProcessor.kt\nKotlin\n*S Kotlin\n*F\n+ 1 LiveUpdateProcessor.kt\ncom/urbanairship/liveupdate/LiveUpdateProcessor\n+ 2 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n+ 3 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,290:1\n1603#2,9:291\n1855#2:300\n1856#2:303\n1612#2:304\n1855#2,2:305\n1#3:301\n1#3:302\n*S KotlinDebug\n*F\n+ 1 LiveUpdateProcessor.kt\ncom/urbanairship/liveupdate/LiveUpdateProcessor\n*L\n224#1:291,9\n224#1:300\n224#1:303\n224#1:304\n227#1:305,2\n224#1:302\n*E\n"})
 public final class LiveUpdateProcessor {
     private final Channel callbacks;
@@ -58,26 +62,26 @@ public final class LiveUpdateProcessor {
     private final CoroutineScope scope;
     private final Channel updates;
 
-    /* JADX INFO: renamed from: com.urbanairship.liveupdate.LiveUpdateProcessor$processClearAll$1 */
-    static final class C53971 extends ContinuationImpl {
+    /* JADX INFO: renamed from: com.urbanairship.liveupdate.LiveUpdateProcessor$processClearAll$1, reason: invalid class name */
+    static final class AnonymousClass1 extends ContinuationImpl {
         Object L$0;
         int label;
         /* synthetic */ Object result;
 
-        C53971(Continuation continuation) {
+        AnonymousClass1(Continuation continuation) {
             super(continuation);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             this.result = obj;
-            this.label |= Integer.MIN_VALUE;
+            this.label |= IntCompanionObject.MIN_VALUE;
             return LiveUpdateProcessor.this.processClearAll(this);
         }
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.liveupdate.LiveUpdateProcessor$processStart$1 */
-    static final class C53981 extends ContinuationImpl {
+    /* JADX INFO: renamed from: com.urbanairship.liveupdate.LiveUpdateProcessor$processStart$1, reason: invalid class name and case insensitive filesystem */
+    static final class C04841 extends ContinuationImpl {
         Object L$0;
         Object L$1;
         Object L$2;
@@ -86,20 +90,20 @@ public final class LiveUpdateProcessor {
         int label;
         /* synthetic */ Object result;
 
-        C53981(Continuation continuation) {
+        C04841(Continuation continuation) {
             super(continuation);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             this.result = obj;
-            this.label |= Integer.MIN_VALUE;
+            this.label |= IntCompanionObject.MIN_VALUE;
             return LiveUpdateProcessor.this.processStart(null, this);
         }
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.liveupdate.LiveUpdateProcessor$processStop$1 */
-    static final class C53991 extends ContinuationImpl {
+    /* JADX INFO: renamed from: com.urbanairship.liveupdate.LiveUpdateProcessor$processStop$1, reason: invalid class name and case insensitive filesystem */
+    static final class C04851 extends ContinuationImpl {
         long J$0;
         Object L$0;
         Object L$1;
@@ -109,20 +113,20 @@ public final class LiveUpdateProcessor {
         int label;
         /* synthetic */ Object result;
 
-        C53991(Continuation continuation) {
+        C04851(Continuation continuation) {
             super(continuation);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             this.result = obj;
-            this.label |= Integer.MIN_VALUE;
+            this.label |= IntCompanionObject.MIN_VALUE;
             return LiveUpdateProcessor.this.processStop(null, this);
         }
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.liveupdate.LiveUpdateProcessor$processUpdate$1 */
-    static final class C54001 extends ContinuationImpl {
+    /* JADX INFO: renamed from: com.urbanairship.liveupdate.LiveUpdateProcessor$processUpdate$1, reason: invalid class name and case insensitive filesystem */
+    static final class C04861 extends ContinuationImpl {
         Object L$0;
         Object L$1;
         Object L$2;
@@ -131,32 +135,32 @@ public final class LiveUpdateProcessor {
         int label;
         /* synthetic */ Object result;
 
-        C54001(Continuation continuation) {
+        C04861(Continuation continuation) {
             super(continuation);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             this.result = obj;
-            this.label |= Integer.MIN_VALUE;
+            this.label |= IntCompanionObject.MIN_VALUE;
             return LiveUpdateProcessor.this.processUpdate(null, this);
         }
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.liveupdate.LiveUpdateProcessor$tryStopProcessing$1 */
-    static final class C54021 extends ContinuationImpl {
+    /* JADX INFO: renamed from: com.urbanairship.liveupdate.LiveUpdateProcessor$tryStopProcessing$1, reason: invalid class name and case insensitive filesystem */
+    static final class C04881 extends ContinuationImpl {
         Object L$0;
         int label;
         /* synthetic */ Object result;
 
-        C54021(Continuation continuation) {
+        C04881(Continuation continuation) {
             super(continuation);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             this.result = obj;
-            this.label |= Integer.MIN_VALUE;
+            this.label |= IntCompanionObject.MIN_VALUE;
             return LiveUpdateProcessor.this.tryStopProcessing(this);
         }
     }
@@ -170,16 +174,16 @@ public final class LiveUpdateProcessor {
         Intrinsics.checkNotNullParameter(dispatcher, "dispatcher");
         this.dao = dao;
         this.scope = CoroutineScopeKt.CoroutineScope(dispatcher.plus(SupervisorKt.SupervisorJob$default((Job) null, 1, (Object) null)));
-        Channel channelChannel$default = ChannelKt.Channel$default(Integer.MAX_VALUE, null, null, 6, null);
+        Channel channelChannel$default = ChannelKt.Channel$default(IntCompanionObject.MAX_VALUE, (BufferOverflow) null, (Function1) null, 6, (Object) null);
         this.callbacks = channelChannel$default;
         this.handlerCallbacks = FlowKt.flowOn(FlowKt.receiveAsFlow(channelChannel$default), Dispatchers.getDefault());
-        Channel channelChannel$default2 = ChannelKt.Channel$default(Integer.MAX_VALUE, null, null, 6, null);
+        Channel channelChannel$default2 = ChannelKt.Channel$default(IntCompanionObject.MAX_VALUE, (BufferOverflow) null, (Function1) null, 6, (Object) null);
         this.cancels = channelChannel$default2;
         this.notificationCancels = FlowKt.flowOn(FlowKt.receiveAsFlow(channelChannel$default2), Dispatchers.getDefault());
-        Channel channelChannel$default3 = ChannelKt.Channel$default(Integer.MAX_VALUE, null, null, 6, null);
+        Channel channelChannel$default3 = ChannelKt.Channel$default(IntCompanionObject.MAX_VALUE, (BufferOverflow) null, (Function1) null, 6, (Object) null);
         this.updates = channelChannel$default3;
         this.channelUpdates = FlowKt.flowOn(FlowKt.receiveAsFlow(channelChannel$default3), Dispatchers.getDefault());
-        this.operationQueue = ChannelKt.Channel$default(Integer.MAX_VALUE, null, null, 6, null);
+        this.operationQueue = ChannelKt.Channel$default(IntCompanionObject.MAX_VALUE, (BufferOverflow) null, (Function1) null, 6, (Object) null);
     }
 
     public /* synthetic */ LiveUpdateProcessor(LiveUpdateDao liveUpdateDao, CoroutineDispatcher coroutineDispatcher, int i, DefaultConstructorMarker defaultConstructorMarker) {
@@ -191,7 +195,7 @@ public final class LiveUpdateProcessor {
         return this.handlerCallbacks;
     }
 
-    @Metadata(m1835d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\t\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\b\u0080\b\u0018\u00002\u00020\u0001B\u0015\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003¢\u0006\u0002\u0010\u0005J\t\u0010\t\u001a\u00020\u0003HÆ\u0003J\t\u0010\n\u001a\u00020\u0003HÆ\u0003J\u001d\u0010\u000b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\f\u001a\u00020\r2\b\u0010\u000e\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u000f\u001a\u00020\u0010HÖ\u0001J\t\u0010\u0011\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\u0007¨\u0006\u0012"}, m1836d2 = {"Lcom/urbanairship/liveupdate/LiveUpdateProcessor$NotificationCancel;", "", "type", "", "name", "(Ljava/lang/String;Ljava/lang/String;)V", "getName", "()Ljava/lang/String;", "getType", "component1", "component2", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "hashCode", "", "toString", "urbanairship-live-update_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\t\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\b\u0080\b\u0018\u00002\u00020\u0001B\u0015\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003¢\u0006\u0002\u0010\u0005J\t\u0010\t\u001a\u00020\u0003HÆ\u0003J\t\u0010\n\u001a\u00020\u0003HÆ\u0003J\u001d\u0010\u000b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\f\u001a\u00020\r2\b\u0010\u000e\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u000f\u001a\u00020\u0010HÖ\u0001J\t\u0010\u0011\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0006\u0010\u0007R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\u0007¨\u0006\u0012"}, d2 = {"Lcom/urbanairship/liveupdate/LiveUpdateProcessor$NotificationCancel;", "", "type", "", "name", "(Ljava/lang/String;Ljava/lang/String;)V", "getName", "()Ljava/lang/String;", "getType", "component1", "component2", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "hashCode", "", "toString", "urbanairship-live-update_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class NotificationCancel {
         private final String name;
         private final String type;
@@ -242,7 +246,7 @@ public final class LiveUpdateProcessor {
 
         @NotNull
         public String toString() {
-            return "NotificationCancel(type=" + this.type + ", name=" + this.name + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "NotificationCancel(type=" + this.type + ", name=" + this.name + ')';
         }
 
         public NotificationCancel(@NotNull String type, @NotNull String name) {
@@ -280,34 +284,34 @@ public final class LiveUpdateProcessor {
 
     public final void enqueue$urbanairship_live_update_release(@NotNull Operation operation) {
         Intrinsics.checkNotNullParameter(operation, "operation");
-        this.operationQueue.mo5925trySendJP2dKIU(operation);
+        this.operationQueue.trySend-JP2dKIU(operation);
         tryStartProcessing();
     }
 
     private final void tryStartProcessing() {
         Job job = this.processJob;
         if (job == null || job == null || !job.isActive()) {
-            this.processJob = BuildersKt__Builders_commonKt.launch$default(this.scope, null, null, new C54011(null), 3, null);
+            this.processJob = BuildersKt.launch$default(this.scope, (CoroutineContext) null, (CoroutineStart) null, new C04871(null), 3, (Object) null);
         }
     }
 
-    /* JADX INFO: renamed from: com.urbanairship.liveupdate.LiveUpdateProcessor$tryStartProcessing$1 */
-    static final class C54011 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: com.urbanairship.liveupdate.LiveUpdateProcessor$tryStartProcessing$1, reason: invalid class name and case insensitive filesystem */
+    static final class C04871 extends SuspendLambda implements Function2 {
         Object L$0;
         int label;
 
-        C54011(Continuation continuation) {
+        C04871(Continuation continuation) {
             super(2, continuation);
         }
 
         @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            return LiveUpdateProcessor.this.new C54011(continuation);
+            return LiveUpdateProcessor.this.new C04871(continuation);
         }
 
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(CoroutineScope coroutineScope, Continuation continuation) {
-            return ((C54011) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
+            return ((C04871) create(coroutineScope, continuation)).invokeSuspend(Unit.INSTANCE);
         }
 
         /* JADX WARN: Code duplicated, block: B:14:0x0046 A[RETURN] */
@@ -354,7 +358,7 @@ public final class LiveUpdateProcessor {
                 kotlin.ResultKt.throwOnFailure(r8)
                 java.lang.String r8 = "Live Update processor started."
                 java.lang.Object[] r1 = new java.lang.Object[r2]
-                com.urbanairship.UALog.m1751v(r8, r1)
+                com.urbanairship.UALog.v(r8, r1)
                 com.urbanairship.liveupdate.LiveUpdateProcessor r8 = com.urbanairship.liveupdate.LiveUpdateProcessor.this
                 kotlinx.coroutines.channels.Channel r8 = com.urbanairship.liveupdate.LiveUpdateProcessor.access$getOperationQueue$p(r8)
                 kotlinx.coroutines.channels.ChannelIterator r8 = r8.iterator()
@@ -383,39 +387,39 @@ public final class LiveUpdateProcessor {
             L65:
                 java.lang.String r7 = "Live Update processor finished."
                 java.lang.Object[] r8 = new java.lang.Object[r2]
-                com.urbanairship.UALog.m1751v(r7, r8)
+                com.urbanairship.UALog.v(r7, r8)
                 kotlin.Unit r7 = kotlin.Unit.INSTANCE
                 return r7
             */
-            throw new UnsupportedOperationException("Method not decompiled: com.urbanairship.liveupdate.LiveUpdateProcessor.C54011.invokeSuspend(java.lang.Object):java.lang.Object");
+            throw new UnsupportedOperationException("Method not decompiled: com.urbanairship.liveupdate.LiveUpdateProcessor.C04871.invokeSuspend(java.lang.Object):java.lang.Object");
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX WARN: Code duplicated, block: B:7:0x0013  */
     public final Object tryStopProcessing(Continuation continuation) {
-        C54021 c54021;
-        if (continuation instanceof C54021) {
-            c54021 = (C54021) continuation;
-            int i = c54021.label;
-            if ((i & Integer.MIN_VALUE) != 0) {
-                c54021.label = i - Integer.MIN_VALUE;
+        C04881 c04881;
+        if (continuation instanceof C04881) {
+            c04881 = (C04881) continuation;
+            int i = c04881.label;
+            if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                c04881.label = i - IntCompanionObject.MIN_VALUE;
             } else {
-                c54021 = new C54021(continuation);
+                c04881 = new C04881(continuation);
             }
         } else {
-            c54021 = new C54021(continuation);
+            c04881 = new C04881(continuation);
         }
-        Object objIsAnyActive = c54021.result;
+        Object objIsAnyActive = c04881.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i2 = c54021.label;
+        int i2 = c04881.label;
         if (i2 == 0) {
             ResultKt.throwOnFailure(objIsAnyActive);
             if (this.operationQueue.isEmpty()) {
                 LiveUpdateDao liveUpdateDao = this.dao;
-                c54021.L$0 = this;
-                c54021.label = 1;
-                objIsAnyActive = liveUpdateDao.isAnyActive(c54021);
+                c04881.L$0 = this;
+                c04881.label = 1;
+                objIsAnyActive = liveUpdateDao.isAnyActive(c04881);
                 if (objIsAnyActive == coroutine_suspended) {
                     return coroutine_suspended;
                 }
@@ -425,7 +429,7 @@ public final class LiveUpdateProcessor {
         if (i2 != 1) {
             throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
         }
-        this = (LiveUpdateProcessor) c54021.L$0;
+        this = (LiveUpdateProcessor) c04881.L$0;
         ResultKt.throwOnFailure(objIsAnyActive);
         if (!((Boolean) objIsAnyActive).booleanValue()) {
             Job job = this.processJob;
@@ -433,7 +437,7 @@ public final class LiveUpdateProcessor {
                 Job.DefaultImpls.cancel$default(job, (CancellationException) null, 1, (Object) null);
             }
             this.processJob = null;
-            UALog.m1751v("Live Update processor stopped.", new Object[0]);
+            UALog.v("Live Update processor stopped.", new Object[0]);
         }
         return Unit.INSTANCE;
     }
@@ -453,8 +457,8 @@ public final class LiveUpdateProcessor {
             return objProcessStop == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objProcessStop : Unit.INSTANCE;
         }
         if (operation instanceof Operation.Cancel) {
-            Object objM5145processCancelJKKAw = m5145processCancelJKKAw((Operation.Cancel) operation, continuation);
-            return objM5145processCancelJKKAw == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objM5145processCancelJKKAw : Unit.INSTANCE;
+            Object objM78processCancelJKKAw = m78processCancelJKKAw((Operation.Cancel) operation, continuation);
+            return objM78processCancelJKKAw == IntrinsicsKt.getCOROUTINE_SUSPENDED() ? objM78processCancelJKKAw : Unit.INSTANCE;
         }
         if (!(operation instanceof Operation.ClearAll)) {
             return Unit.INSTANCE;
@@ -466,7 +470,7 @@ public final class LiveUpdateProcessor {
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX WARN: Code duplicated, block: B:7:0x0019  */
     public final Object processStart(Operation.Start start, Continuation continuation) {
-        C53981 c53981;
+        C04841 c04841;
         Object obj;
         Operation.Start start2;
         LiveUpdateProcessor liveUpdateProcessor;
@@ -476,29 +480,29 @@ public final class LiveUpdateProcessor {
         Operation.Start start4;
         LiveUpdateProcessor liveUpdateProcessor2 = this;
         Operation.Start start5 = start;
-        if (continuation instanceof C53981) {
-            c53981 = (C53981) continuation;
-            int i = c53981.label;
-            if ((i & Integer.MIN_VALUE) != 0) {
-                c53981.label = i - Integer.MIN_VALUE;
+        if (continuation instanceof C04841) {
+            c04841 = (C04841) continuation;
+            int i = c04841.label;
+            if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                c04841.label = i - IntCompanionObject.MIN_VALUE;
             } else {
-                c53981 = liveUpdateProcessor2.new C53981(continuation);
+                c04841 = liveUpdateProcessor2.new C04841(continuation);
             }
         } else {
-            c53981 = liveUpdateProcessor2.new C53981(continuation);
+            c04841 = liveUpdateProcessor2.new C04841(continuation);
         }
-        Object obj2 = c53981.result;
+        Object obj2 = c04841.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i2 = c53981.label;
+        int i2 = c04841.label;
         if (i2 == 0) {
             ResultKt.throwOnFailure(obj2);
             LiveUpdateDao liveUpdateDao = liveUpdateProcessor2.dao;
             String name = start.getName();
-            c53981.L$0 = liveUpdateProcessor2;
-            c53981.L$1 = start5;
-            c53981.L$2 = start5;
-            c53981.label = 1;
-            Object state = liveUpdateDao.getState(name, c53981);
+            c04841.L$0 = liveUpdateProcessor2;
+            c04841.L$1 = start5;
+            c04841.L$2 = start5;
+            c04841.label = 1;
+            Object state = liveUpdateDao.getState(name, c04841);
             if (state == coroutine_suspended) {
                 return coroutine_suspended;
             }
@@ -506,9 +510,9 @@ public final class LiveUpdateProcessor {
             start2 = start5;
         } else {
             if (i2 == 1) {
-                Operation.Start start6 = (Operation.Start) c53981.L$2;
-                Operation.Start start7 = (Operation.Start) c53981.L$1;
-                LiveUpdateProcessor liveUpdateProcessor3 = (LiveUpdateProcessor) c53981.L$0;
+                Operation.Start start6 = (Operation.Start) c04841.L$2;
+                Operation.Start start7 = (Operation.Start) c04841.L$1;
+                LiveUpdateProcessor liveUpdateProcessor3 = (LiveUpdateProcessor) c04841.L$0;
                 ResultKt.throwOnFailure(obj2);
                 start5 = start6;
                 liveUpdateProcessor2 = liveUpdateProcessor3;
@@ -518,20 +522,20 @@ public final class LiveUpdateProcessor {
                 if (i2 != 2) {
                     throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
                 }
-                liveUpdateState = (LiveUpdateState) c53981.L$4;
-                liveUpdateContent = (LiveUpdateContent) c53981.L$3;
-                start3 = (Operation.Start) c53981.L$2;
-                start4 = (Operation.Start) c53981.L$1;
-                liveUpdateProcessor = (LiveUpdateProcessor) c53981.L$0;
+                liveUpdateState = (LiveUpdateState) c04841.L$4;
+                liveUpdateContent = (LiveUpdateContent) c04841.L$3;
+                start3 = (Operation.Start) c04841.L$2;
+                start4 = (Operation.Start) c04841.L$1;
+                liveUpdateProcessor = (LiveUpdateProcessor) c04841.L$0;
                 ResultKt.throwOnFailure(obj2);
             }
-            liveUpdateProcessor.updates.mo5925trySendJP2dKIU(new LiveUpdateMutation.Set(start3.getName(), start3.getTimestamp(), 0L, 4, null));
-            liveUpdateProcessor.callbacks.mo5925trySendJP2dKIU(new HandlerCallback(LiveUpdateEvent.START, LiveUpdate.INSTANCE.from$urbanairship_live_update_release(liveUpdateState, liveUpdateContent), start4.getMessage()));
+            liveUpdateProcessor.updates.trySend-JP2dKIU(new LiveUpdateMutation.Set(start3.getName(), start3.getTimestamp(), 0L, 4, null));
+            liveUpdateProcessor.callbacks.trySend-JP2dKIU(new HandlerCallback(LiveUpdateEvent.START, LiveUpdate.INSTANCE.from$urbanairship_live_update_release(liveUpdateState, liveUpdateContent), start4.getMessage()));
             return Unit.INSTANCE;
         }
         LiveUpdateState liveUpdateState2 = (LiveUpdateState) obj;
         if ((liveUpdateState2 != null ? liveUpdateState2.getTimestamp() : 0L) > start5.getTimestamp()) {
-            UALog.m1754w("Ignored start for Live Update '" + start5.getName() + "'. Start event was stale.", new Object[0]);
+            UALog.w("Ignored start for Live Update '" + start5.getName() + "'. Start event was stale.", new Object[0]);
             return Unit.INSTANCE;
         }
         if (liveUpdateState2 != null && liveUpdateState2.isActive() && !Intrinsics.areEqual(liveUpdateState2.getType(), start5.getType())) {
@@ -540,19 +544,19 @@ public final class LiveUpdateProcessor {
             return Unit.INSTANCE;
         }
         if (liveUpdateState2 != null && liveUpdateState2.isActive()) {
-            UALog.m1754w("Ignored start for Live Update '" + start5.getName() + "'. Already started.", new Object[0]);
+            UALog.w("Ignored start for Live Update '" + start5.getName() + "'. Already started.", new Object[0]);
             return Unit.INSTANCE;
         }
         LiveUpdateState liveUpdateState3 = new LiveUpdateState(start5.getName(), start5.getType(), true, start5.getTimestamp(), start5.getDismissalTimestamp());
         LiveUpdateContent liveUpdateContent2 = new LiveUpdateContent(start5.getName(), start5.getContent(), start5.getTimestamp());
         LiveUpdateDao liveUpdateDao2 = liveUpdateProcessor2.dao;
-        c53981.L$0 = liveUpdateProcessor2;
-        c53981.L$1 = start2;
-        c53981.L$2 = start5;
-        c53981.L$3 = liveUpdateContent2;
-        c53981.L$4 = liveUpdateState3;
-        c53981.label = 2;
-        if (liveUpdateDao2.upsert(liveUpdateState3, liveUpdateContent2, c53981) == coroutine_suspended) {
+        c04841.L$0 = liveUpdateProcessor2;
+        c04841.L$1 = start2;
+        c04841.L$2 = start5;
+        c04841.L$3 = liveUpdateContent2;
+        c04841.L$4 = liveUpdateState3;
+        c04841.label = 2;
+        if (liveUpdateDao2.upsert(liveUpdateState3, liveUpdateContent2, c04841) == coroutine_suspended) {
             return coroutine_suspended;
         }
         liveUpdateProcessor = liveUpdateProcessor2;
@@ -560,8 +564,8 @@ public final class LiveUpdateProcessor {
         liveUpdateState = liveUpdateState3;
         liveUpdateContent = liveUpdateContent2;
         start4 = start2;
-        liveUpdateProcessor.updates.mo5925trySendJP2dKIU(new LiveUpdateMutation.Set(start3.getName(), start3.getTimestamp(), 0L, 4, null));
-        liveUpdateProcessor.callbacks.mo5925trySendJP2dKIU(new HandlerCallback(LiveUpdateEvent.START, LiveUpdate.INSTANCE.from$urbanairship_live_update_release(liveUpdateState, liveUpdateContent), start4.getMessage()));
+        liveUpdateProcessor.updates.trySend-JP2dKIU(new LiveUpdateMutation.Set(start3.getName(), start3.getTimestamp(), 0L, 4, null));
+        liveUpdateProcessor.callbacks.trySend-JP2dKIU(new HandlerCallback(LiveUpdateEvent.START, LiveUpdate.INSTANCE.from$urbanairship_live_update_release(liveUpdateState, liveUpdateContent), start4.getMessage()));
         return Unit.INSTANCE;
     }
 
@@ -570,7 +574,7 @@ public final class LiveUpdateProcessor {
     /* JADX WARN: Code duplicated, block: B:7:0x0019  */
     /* JADX WARN: Instruction removed from duplicated block: B:48:0x013d, please report this as an issue */
     public final Object processUpdate(Operation.Update update, Continuation continuation) {
-        C54001 c54001;
+        C04861 c04861;
         Object obj;
         Operation.Update update2;
         LiveUpdateState liveUpdateStateCopy$default;
@@ -584,25 +588,25 @@ public final class LiveUpdateProcessor {
         LiveUpdateState state2;
         LiveUpdateProcessor liveUpdateProcessor2 = this;
         Operation.Update update5 = update;
-        if (continuation instanceof C54001) {
-            c54001 = (C54001) continuation;
-            int i = c54001.label;
-            if ((i & Integer.MIN_VALUE) != 0) {
-                c54001.label = i - Integer.MIN_VALUE;
+        if (continuation instanceof C04861) {
+            c04861 = (C04861) continuation;
+            int i = c04861.label;
+            if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                c04861.label = i - IntCompanionObject.MIN_VALUE;
             } else {
-                c54001 = liveUpdateProcessor2.new C54001(continuation);
+                c04861 = liveUpdateProcessor2.new C04861(continuation);
             }
         } else {
-            c54001 = liveUpdateProcessor2.new C54001(continuation);
+            c04861 = liveUpdateProcessor2.new C04861(continuation);
         }
-        Object obj2 = c54001.result;
+        Object obj2 = c04861.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i2 = c54001.label;
+        int i2 = c04861.label;
         if (i2 != 0) {
             if (i2 == 1) {
-                Operation.Update update6 = (Operation.Update) c54001.L$2;
-                Operation.Update update7 = (Operation.Update) c54001.L$1;
-                LiveUpdateProcessor liveUpdateProcessor3 = (LiveUpdateProcessor) c54001.L$0;
+                Operation.Update update6 = (Operation.Update) c04861.L$2;
+                Operation.Update update7 = (Operation.Update) c04861.L$1;
+                LiveUpdateProcessor liveUpdateProcessor3 = (LiveUpdateProcessor) c04861.L$0;
                 ResultKt.throwOnFailure(obj2);
                 update5 = update6;
                 liveUpdateProcessor2 = liveUpdateProcessor3;
@@ -612,28 +616,28 @@ public final class LiveUpdateProcessor {
                 if (i2 != 2) {
                     throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
                 }
-                liveUpdateContent = (LiveUpdateContent) c54001.L$4;
-                liveUpdateStateWithContent = (LiveUpdateStateWithContent) c54001.L$3;
-                update3 = (Operation.Update) c54001.L$2;
-                update4 = (Operation.Update) c54001.L$1;
-                liveUpdateProcessor = (LiveUpdateProcessor) c54001.L$0;
+                liveUpdateContent = (LiveUpdateContent) c04861.L$4;
+                liveUpdateStateWithContent = (LiveUpdateStateWithContent) c04861.L$3;
+                update3 = (Operation.Update) c04861.L$2;
+                update4 = (Operation.Update) c04861.L$1;
+                liveUpdateProcessor = (LiveUpdateProcessor) c04861.L$0;
                 ResultKt.throwOnFailure(obj2);
             }
             if (liveUpdateStateWithContent == null && (state2 = liveUpdateStateWithContent.getState()) != null && state2.isActive()) {
-                liveUpdateProcessor.callbacks.mo5925trySendJP2dKIU(new HandlerCallback(LiveUpdateEvent.UPDATE, LiveUpdate.INSTANCE.from$urbanairship_live_update_release(liveUpdateStateWithContent.getState(), liveUpdateContent), update4.getMessage()));
+                liveUpdateProcessor.callbacks.trySend-JP2dKIU(new HandlerCallback(LiveUpdateEvent.UPDATE, LiveUpdate.INSTANCE.from$urbanairship_live_update_release(liveUpdateStateWithContent.getState(), liveUpdateContent), update4.getMessage()));
             } else {
-                UALog.m1754w("Ignoring Live Update for '" + update3.getName() + "'. Live Update is not started!", new Object[0]);
+                UALog.w("Ignoring Live Update for '" + update3.getName() + "'. Live Update is not started!", new Object[0]);
             }
             return Unit.INSTANCE;
         }
         ResultKt.throwOnFailure(obj2);
         LiveUpdateDao liveUpdateDao = liveUpdateProcessor2.dao;
         String name = update.getName();
-        c54001.L$0 = liveUpdateProcessor2;
-        c54001.L$1 = update5;
-        c54001.L$2 = update5;
-        c54001.label = 1;
-        Object obj3 = liveUpdateDao.get(name, c54001);
+        c04861.L$0 = liveUpdateProcessor2;
+        c04861.L$1 = update5;
+        c04861.L$2 = update5;
+        c04861.label = 1;
+        Object obj3 = liveUpdateDao.get(name, c04861);
         if (obj3 == coroutine_suspended) {
             return coroutine_suspended;
         }
@@ -641,7 +645,7 @@ public final class LiveUpdateProcessor {
         update2 = update5;
         LiveUpdateStateWithContent liveUpdateStateWithContent2 = (LiveUpdateStateWithContent) obj;
         if (((liveUpdateStateWithContent2 == null || (content = liveUpdateStateWithContent2.getContent()) == null) ? -1L : content.getTimestamp()) > update5.getTimestamp()) {
-            UALog.m1751v("Ignoring stale Live Update content for '" + update5.getName() + "': " + update5.getContent(), new Object[0]);
+            UALog.v("Ignoring stale Live Update content for '" + update5.getName() + "': " + update5.getContent(), new Object[0]);
             return Unit.INSTANCE;
         }
         if (liveUpdateStateWithContent2 == null || (state = liveUpdateStateWithContent2.getState()) == null) {
@@ -655,13 +659,13 @@ public final class LiveUpdateProcessor {
         }
         LiveUpdateContent liveUpdateContent2 = new LiveUpdateContent(update5.getName(), update5.getContent(), update5.getTimestamp());
         LiveUpdateDao liveUpdateDao2 = liveUpdateProcessor2.dao;
-        c54001.L$0 = liveUpdateProcessor2;
-        c54001.L$1 = update2;
-        c54001.L$2 = update5;
-        c54001.L$3 = liveUpdateStateWithContent2;
-        c54001.L$4 = liveUpdateContent2;
-        c54001.label = 2;
-        if (liveUpdateDao2.upsert(liveUpdateStateCopy$default, liveUpdateContent2, c54001) == coroutine_suspended) {
+        c04861.L$0 = liveUpdateProcessor2;
+        c04861.L$1 = update2;
+        c04861.L$2 = update5;
+        c04861.L$3 = liveUpdateStateWithContent2;
+        c04861.L$4 = liveUpdateContent2;
+        c04861.label = 2;
+        if (liveUpdateDao2.upsert(liveUpdateStateCopy$default, liveUpdateContent2, c04861) == coroutine_suspended) {
             return coroutine_suspended;
         }
         liveUpdateProcessor = liveUpdateProcessor2;
@@ -670,9 +674,9 @@ public final class LiveUpdateProcessor {
         liveUpdateContent = liveUpdateContent2;
         update4 = update2;
         if (liveUpdateStateWithContent == null) {
-            UALog.m1754w("Ignoring Live Update for '" + update3.getName() + "'. Live Update is not started!", new Object[0]);
+            UALog.w("Ignoring Live Update for '" + update3.getName() + "'. Live Update is not started!", new Object[0]);
         } else {
-            UALog.m1754w("Ignoring Live Update for '" + update3.getName() + "'. Live Update is not started!", new Object[0]);
+            UALog.w("Ignoring Live Update for '" + update3.getName() + "'. Live Update is not started!", new Object[0]);
         }
         return Unit.INSTANCE;
     }
@@ -688,7 +692,7 @@ public final class LiveUpdateProcessor {
     /* JADX WARN: Code duplicated, block: B:7:0x0019  */
     /* JADX WARN: Code duplicated, block: B:83:0x0204 A[RETURN] */
     public final Object processStop(Operation.Stop stop, Continuation continuation) throws Throwable {
-        C53991 c53991;
+        C04851 c04851;
         Object obj;
         Object obj2;
         Operation.Stop stop2;
@@ -705,30 +709,30 @@ public final class LiveUpdateProcessor {
         Object obj4;
         LiveUpdateProcessor liveUpdateProcessor = this;
         Operation.Stop stop5 = stop;
-        if (continuation instanceof C53991) {
-            c53991 = (C53991) continuation;
-            int i = c53991.label;
-            if ((i & Integer.MIN_VALUE) != 0) {
-                c53991.label = i - Integer.MIN_VALUE;
+        if (continuation instanceof C04851) {
+            c04851 = (C04851) continuation;
+            int i = c04851.label;
+            if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                c04851.label = i - IntCompanionObject.MIN_VALUE;
             } else {
-                c53991 = liveUpdateProcessor.new C53991(continuation);
+                c04851 = liveUpdateProcessor.new C04851(continuation);
             }
         } else {
-            c53991 = liveUpdateProcessor.new C53991(continuation);
+            c04851 = liveUpdateProcessor.new C04851(continuation);
         }
-        Object obj5 = c53991.result;
+        Object obj5 = c04851.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         try {
-            switch (c53991.label) {
+            switch (c04851.label) {
                 case 0:
                     ResultKt.throwOnFailure(obj5);
                     LiveUpdateDao liveUpdateDao = liveUpdateProcessor.dao;
                     String name = stop.getName();
-                    c53991.L$0 = liveUpdateProcessor;
-                    c53991.L$1 = stop5;
-                    c53991.L$2 = stop5;
-                    c53991.label = 1;
-                    Object obj6 = liveUpdateDao.get(name, c53991);
+                    c04851.L$0 = liveUpdateProcessor;
+                    c04851.L$1 = stop5;
+                    c04851.L$2 = stop5;
+                    c04851.label = 1;
+                    Object obj6 = liveUpdateDao.get(name, c04851);
                     if (obj6 == coroutine_suspended) {
                         return coroutine_suspended;
                     }
@@ -748,13 +752,13 @@ public final class LiveUpdateProcessor {
                     if (state != null || liveUpdateContentCopy$default == null || !state.isActive()) {
                         obj = coroutine_suspended;
                         try {
-                            UALog.m1754w("Ignored end for Live Update '" + stop5.getName() + "'. Live Update is not started!", new Object[0]);
+                            UALog.w("Ignored end for Live Update '" + stop5.getName() + "'. Live Update is not started!", new Object[0]);
                             unit = Unit.INSTANCE;
-                            c53991.L$0 = unit;
-                            c53991.L$1 = null;
-                            c53991.L$2 = null;
-                            c53991.label = 2;
-                            if (liveUpdateProcessor.tryStopProcessing(c53991) == obj) {
+                            c04851.L$0 = unit;
+                            c04851.L$1 = null;
+                            c04851.L$2 = null;
+                            c04851.label = 2;
+                            if (liveUpdateProcessor.tryStopProcessing(c04851) == obj) {
                                 return obj;
                             }
                             return unit;
@@ -764,13 +768,13 @@ public final class LiveUpdateProcessor {
                     } else {
                         long timestamp = state.getTimestamp();
                         if (timestamp > stop5.getTimestamp()) {
-                            UALog.m1751v("Ignored end for Live Update '" + stop5.getName() + "'. Stop event was stale.", new Object[0]);
+                            UALog.v("Ignored end for Live Update '" + stop5.getName() + "'. Stop event was stale.", new Object[0]);
                             Unit unit2 = Unit.INSTANCE;
-                            c53991.L$0 = unit2;
-                            c53991.L$1 = null;
-                            c53991.L$2 = null;
-                            c53991.label = 3;
-                            return liveUpdateProcessor.tryStopProcessing(c53991) == coroutine_suspended ? coroutine_suspended : unit2;
+                            c04851.L$0 = unit2;
+                            c04851.L$1 = null;
+                            c04851.L$2 = null;
+                            c04851.label = 3;
+                            return liveUpdateProcessor.tryStopProcessing(c04851) == coroutine_suspended ? coroutine_suspended : unit2;
                         }
                         long timestamp2 = stop5.getTimestamp();
                         Long dismissalTimestamp = stop5.getDismissalTimestamp();
@@ -782,40 +786,40 @@ public final class LiveUpdateProcessor {
                             liveUpdateContentCopy$default = LiveUpdateContent.copy$default(liveUpdateContentCopy$default, null, stop5.getContent(), stop5.getTimestamp(), 1, null);
                         }
                         LiveUpdateDao liveUpdateDao2 = liveUpdateProcessor.dao;
-                        c53991.L$0 = liveUpdateProcessor;
-                        c53991.L$1 = stop2;
-                        c53991.L$2 = stop5;
-                        c53991.L$3 = liveUpdateStateCopy$default;
-                        c53991.L$4 = liveUpdateContentCopy$default;
+                        c04851.L$0 = liveUpdateProcessor;
+                        c04851.L$1 = stop2;
+                        c04851.L$2 = stop5;
+                        c04851.L$3 = liveUpdateStateCopy$default;
+                        c04851.L$4 = liveUpdateContentCopy$default;
                         j = timestamp;
-                        c53991.J$0 = j;
-                        c53991.label = 4;
-                        if (liveUpdateDao2.upsert(liveUpdateStateCopy$default, liveUpdateContentCopy$default, c53991) == coroutine_suspended) {
+                        c04851.J$0 = j;
+                        c04851.label = 4;
+                        if (liveUpdateDao2.upsert(liveUpdateStateCopy$default, liveUpdateContentCopy$default, c04851) == coroutine_suspended) {
                             return coroutine_suspended;
                         }
                         stop3 = stop2;
                         stop4 = stop5;
                         liveUpdateState = liveUpdateStateCopy$default;
                         try {
-                            liveUpdateProcessor.updates.mo5925trySendJP2dKIU(new LiveUpdateMutation.Remove(stop4.getName(), j, 0L, 4, null));
-                            liveUpdateProcessor.callbacks.mo5925trySendJP2dKIU(new HandlerCallback(LiveUpdateEvent.END, LiveUpdate.INSTANCE.from$urbanairship_live_update_release(liveUpdateState, liveUpdateContentCopy$default), stop3.getMessage()));
+                            liveUpdateProcessor.updates.trySend-JP2dKIU(new LiveUpdateMutation.Remove(stop4.getName(), j, 0L, 4, null));
+                            liveUpdateProcessor.callbacks.trySend-JP2dKIU(new HandlerCallback(LiveUpdateEvent.END, LiveUpdate.INSTANCE.from$urbanairship_live_update_release(liveUpdateState, liveUpdateContentCopy$default), stop3.getMessage()));
                             LiveUpdateDao liveUpdateDao3 = liveUpdateProcessor.dao;
                             String name2 = stop4.getName();
-                            c53991.L$0 = liveUpdateProcessor;
+                            c04851.L$0 = liveUpdateProcessor;
                             obj3 = null;
-                            c53991.L$1 = null;
-                            c53991.L$2 = null;
-                            c53991.L$3 = null;
-                            c53991.L$4 = null;
-                            c53991.label = 5;
-                            objDeleteContent = liveUpdateDao3.deleteContent(name2, c53991);
+                            c04851.L$1 = null;
+                            c04851.L$2 = null;
+                            c04851.L$3 = null;
+                            c04851.L$4 = null;
+                            c04851.label = 5;
+                            objDeleteContent = liveUpdateDao3.deleteContent(name2, c04851);
                             obj4 = coroutine_suspended;
                             if (objDeleteContent == obj4) {
                                 return obj4;
                             }
-                            c53991.L$0 = obj3;
-                            c53991.label = 6;
-                            if (liveUpdateProcessor.tryStopProcessing(c53991) == obj4) {
+                            c04851.L$0 = obj3;
+                            c04851.label = 6;
+                            if (liveUpdateProcessor.tryStopProcessing(c04851) == obj4) {
                                 return obj4;
                             }
                             return Unit.INSTANCE;
@@ -824,20 +828,20 @@ public final class LiveUpdateProcessor {
                             obj = coroutine_suspended;
                         }
                     }
-                    c53991.L$0 = th;
-                    c53991.L$1 = null;
-                    c53991.L$2 = null;
-                    c53991.L$3 = null;
-                    c53991.L$4 = null;
-                    c53991.label = 7;
-                    if (liveUpdateProcessor.tryStopProcessing(c53991) == obj) {
+                    c04851.L$0 = th;
+                    c04851.L$1 = null;
+                    c04851.L$2 = null;
+                    c04851.L$3 = null;
+                    c04851.L$4 = null;
+                    c04851.label = 7;
+                    if (liveUpdateProcessor.tryStopProcessing(c04851) == obj) {
                         return obj;
                     }
                     throw th;
                 case 1:
-                    stop5 = (Operation.Stop) c53991.L$2;
-                    Operation.Stop stop6 = (Operation.Stop) c53991.L$1;
-                    LiveUpdateProcessor liveUpdateProcessor2 = (LiveUpdateProcessor) c53991.L$0;
+                    stop5 = (Operation.Stop) c04851.L$2;
+                    Operation.Stop stop6 = (Operation.Stop) c04851.L$1;
+                    LiveUpdateProcessor liveUpdateProcessor2 = (LiveUpdateProcessor) c04851.L$0;
                     try {
                         ResultKt.throwOnFailure(obj5);
                         stop2 = stop6;
@@ -857,13 +861,13 @@ public final class LiveUpdateProcessor {
                         if (state != null) {
                         }
                         obj = coroutine_suspended;
-                        UALog.m1754w("Ignored end for Live Update '" + stop5.getName() + "'. Live Update is not started!", new Object[0]);
+                        UALog.w("Ignored end for Live Update '" + stop5.getName() + "'. Live Update is not started!", new Object[0]);
                         unit = Unit.INSTANCE;
-                        c53991.L$0 = unit;
-                        c53991.L$1 = null;
-                        c53991.L$2 = null;
-                        c53991.label = 2;
-                        if (liveUpdateProcessor.tryStopProcessing(c53991) == obj) {
+                        c04851.L$0 = unit;
+                        c04851.L$1 = null;
+                        c04851.L$2 = null;
+                        c04851.label = 2;
+                        if (liveUpdateProcessor.tryStopProcessing(c04851) == obj) {
                             return obj;
                         }
                         return unit;
@@ -874,20 +878,20 @@ public final class LiveUpdateProcessor {
                     }
                     break;
                 case 2:
-                    Unit unit3 = (Unit) c53991.L$0;
+                    Unit unit3 = (Unit) c04851.L$0;
                     ResultKt.throwOnFailure(obj5);
                     return unit3;
                 case 3:
-                    Unit unit4 = (Unit) c53991.L$0;
+                    Unit unit4 = (Unit) c04851.L$0;
                     ResultKt.throwOnFailure(obj5);
                     return unit4;
                 case 4:
-                    long j2 = c53991.J$0;
-                    liveUpdateContentCopy$default = (LiveUpdateContent) c53991.L$4;
-                    LiveUpdateState liveUpdateState2 = (LiveUpdateState) c53991.L$3;
-                    Operation.Stop stop7 = (Operation.Stop) c53991.L$2;
-                    Operation.Stop stop8 = (Operation.Stop) c53991.L$1;
-                    LiveUpdateProcessor liveUpdateProcessor3 = (LiveUpdateProcessor) c53991.L$0;
+                    long j2 = c04851.J$0;
+                    liveUpdateContentCopy$default = (LiveUpdateContent) c04851.L$4;
+                    LiveUpdateState liveUpdateState2 = (LiveUpdateState) c04851.L$3;
+                    Operation.Stop stop7 = (Operation.Stop) c04851.L$2;
+                    Operation.Stop stop8 = (Operation.Stop) c04851.L$1;
+                    LiveUpdateProcessor liveUpdateProcessor3 = (LiveUpdateProcessor) c04851.L$0;
                     try {
                         ResultKt.throwOnFailure(obj5);
                         stop4 = stop7;
@@ -895,25 +899,25 @@ public final class LiveUpdateProcessor {
                         liveUpdateState = liveUpdateState2;
                         liveUpdateProcessor = liveUpdateProcessor3;
                         j = j2;
-                        liveUpdateProcessor.updates.mo5925trySendJP2dKIU(new LiveUpdateMutation.Remove(stop4.getName(), j, 0L, 4, null));
-                        liveUpdateProcessor.callbacks.mo5925trySendJP2dKIU(new HandlerCallback(LiveUpdateEvent.END, LiveUpdate.INSTANCE.from$urbanairship_live_update_release(liveUpdateState, liveUpdateContentCopy$default), stop3.getMessage()));
+                        liveUpdateProcessor.updates.trySend-JP2dKIU(new LiveUpdateMutation.Remove(stop4.getName(), j, 0L, 4, null));
+                        liveUpdateProcessor.callbacks.trySend-JP2dKIU(new HandlerCallback(LiveUpdateEvent.END, LiveUpdate.INSTANCE.from$urbanairship_live_update_release(liveUpdateState, liveUpdateContentCopy$default), stop3.getMessage()));
                         LiveUpdateDao liveUpdateDao4 = liveUpdateProcessor.dao;
                         String name3 = stop4.getName();
-                        c53991.L$0 = liveUpdateProcessor;
+                        c04851.L$0 = liveUpdateProcessor;
                         obj3 = null;
-                        c53991.L$1 = null;
-                        c53991.L$2 = null;
-                        c53991.L$3 = null;
-                        c53991.L$4 = null;
-                        c53991.label = 5;
-                        objDeleteContent = liveUpdateDao4.deleteContent(name3, c53991);
+                        c04851.L$1 = null;
+                        c04851.L$2 = null;
+                        c04851.L$3 = null;
+                        c04851.L$4 = null;
+                        c04851.label = 5;
+                        objDeleteContent = liveUpdateDao4.deleteContent(name3, c04851);
                         obj4 = coroutine_suspended;
                         if (objDeleteContent == obj4) {
                             return obj4;
                         }
-                        c53991.L$0 = obj3;
-                        c53991.label = 6;
-                        if (liveUpdateProcessor.tryStopProcessing(c53991) == obj4) {
+                        c04851.L$0 = obj3;
+                        c04851.label = 6;
+                        if (liveUpdateProcessor.tryStopProcessing(c04851) == obj4) {
                             return obj4;
                         }
                         return Unit.INSTANCE;
@@ -924,13 +928,13 @@ public final class LiveUpdateProcessor {
                     }
                     break;
                 case 5:
-                    liveUpdateProcessor = (LiveUpdateProcessor) c53991.L$0;
+                    liveUpdateProcessor = (LiveUpdateProcessor) c04851.L$0;
                     ResultKt.throwOnFailure(obj5);
                     obj4 = coroutine_suspended;
                     obj3 = null;
-                    c53991.L$0 = obj3;
-                    c53991.label = 6;
-                    if (liveUpdateProcessor.tryStopProcessing(c53991) == obj4) {
+                    c04851.L$0 = obj3;
+                    c04851.label = 6;
+                    if (liveUpdateProcessor.tryStopProcessing(c04851) == obj4) {
                         return obj4;
                     }
                     return Unit.INSTANCE;
@@ -938,7 +942,7 @@ public final class LiveUpdateProcessor {
                     ResultKt.throwOnFailure(obj5);
                     return Unit.INSTANCE;
                 case 7:
-                    Throwable th5 = (Throwable) c53991.L$0;
+                    Throwable th5 = (Throwable) c04851.L$0;
                     ResultKt.throwOnFailure(obj5);
                     throw th5;
                 default:
@@ -953,13 +957,13 @@ public final class LiveUpdateProcessor {
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX WARN: Code duplicated, block: B:7:0x0013  */
     /* JADX INFO: renamed from: processCancel--JK-KAw, reason: not valid java name */
-    public final Object m5145processCancelJKKAw(Operation.Cancel cancel, Continuation continuation) {
+    public final Object m78processCancelJKKAw(Operation.Cancel cancel, Continuation continuation) {
         LiveUpdateProcessor$processCancel$1 liveUpdateProcessor$processCancel$1;
         if (continuation instanceof LiveUpdateProcessor$processCancel$1) {
             liveUpdateProcessor$processCancel$1 = (LiveUpdateProcessor$processCancel$1) continuation;
             int i = liveUpdateProcessor$processCancel$1.label;
-            if ((i & Integer.MIN_VALUE) != 0) {
-                liveUpdateProcessor$processCancel$1.label = i - Integer.MIN_VALUE;
+            if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                liveUpdateProcessor$processCancel$1.label = i - IntCompanionObject.MIN_VALUE;
             } else {
                 liveUpdateProcessor$processCancel$1 = new LiveUpdateProcessor$processCancel$1(this, continuation);
             }
@@ -990,7 +994,7 @@ public final class LiveUpdateProcessor {
         }
         LiveUpdateState liveUpdateState = (LiveUpdateState) state;
         if (liveUpdateState != null) {
-            return ChannelResult.m5940boximpl(this.cancels.mo5925trySendJP2dKIU(new NotificationCancel(liveUpdateState.getType(), cancel.getName())));
+            return ChannelResult.box-impl(this.cancels.trySend-JP2dKIU(new NotificationCancel(liveUpdateState.getType(), cancel.getName())));
         }
         return null;
     }
@@ -999,40 +1003,40 @@ public final class LiveUpdateProcessor {
     /* JADX WARN: Code duplicated, block: B:39:0x00bd A[RETURN] */
     /* JADX WARN: Code duplicated, block: B:7:0x0013  */
     public final Object processClearAll(Continuation continuation) {
-        C53971 c53971;
-        if (continuation instanceof C53971) {
-            c53971 = (C53971) continuation;
-            int i = c53971.label;
-            if ((i & Integer.MIN_VALUE) != 0) {
-                c53971.label = i - Integer.MIN_VALUE;
+        AnonymousClass1 anonymousClass1;
+        if (continuation instanceof AnonymousClass1) {
+            anonymousClass1 = (AnonymousClass1) continuation;
+            int i = anonymousClass1.label;
+            if ((i & IntCompanionObject.MIN_VALUE) != 0) {
+                anonymousClass1.label = i - IntCompanionObject.MIN_VALUE;
             } else {
-                c53971 = new C53971(continuation);
+                anonymousClass1 = new AnonymousClass1(continuation);
             }
         } else {
-            c53971 = new C53971(continuation);
+            anonymousClass1 = new AnonymousClass1(continuation);
         }
-        Object allActive = c53971.result;
+        Object allActive = anonymousClass1.result;
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
-        int i2 = c53971.label;
+        int i2 = anonymousClass1.label;
         if (i2 == 0) {
             ResultKt.throwOnFailure(allActive);
             LiveUpdateDao liveUpdateDao = this.dao;
-            c53971.L$0 = this;
-            c53971.label = 1;
-            allActive = liveUpdateDao.getAllActive(c53971);
+            anonymousClass1.L$0 = this;
+            anonymousClass1.label = 1;
+            allActive = liveUpdateDao.getAllActive(anonymousClass1);
             if (allActive == coroutine_suspended) {
                 return coroutine_suspended;
             }
         } else {
             if (i2 == 1) {
-                this = (LiveUpdateProcessor) c53971.L$0;
+                this = (LiveUpdateProcessor) anonymousClass1.L$0;
                 ResultKt.throwOnFailure(allActive);
             } else if (i2 == 2) {
-                this = (LiveUpdateProcessor) c53971.L$0;
+                this = (LiveUpdateProcessor) anonymousClass1.L$0;
                 ResultKt.throwOnFailure(allActive);
-                c53971.L$0 = null;
-                c53971.label = 3;
-                if (this.tryStopProcessing(c53971) == coroutine_suspended) {
+                anonymousClass1.L$0 = null;
+                anonymousClass1.label = 3;
+                if (this.tryStopProcessing(anonymousClass1) == coroutine_suspended) {
                     return coroutine_suspended;
                 }
             } else {
@@ -1053,23 +1057,23 @@ public final class LiveUpdateProcessor {
         }
         Iterator it = arrayList.iterator();
         while (it.hasNext()) {
-            this.callbacks.mo5925trySendJP2dKIU(new HandlerCallback(LiveUpdateEvent.END, (LiveUpdate) it.next(), null));
+            this.callbacks.trySend-JP2dKIU(new HandlerCallback(LiveUpdateEvent.END, (LiveUpdate) it.next(), null));
         }
         LiveUpdateDao liveUpdateDao2 = this.dao;
-        c53971.L$0 = this;
-        c53971.label = 2;
-        if (liveUpdateDao2.deleteAll(c53971) == coroutine_suspended) {
+        anonymousClass1.L$0 = this;
+        anonymousClass1.label = 2;
+        if (liveUpdateDao2.deleteAll(anonymousClass1) == coroutine_suspended) {
             return coroutine_suspended;
         }
-        c53971.L$0 = null;
-        c53971.label = 3;
-        if (this.tryStopProcessing(c53971) == coroutine_suspended) {
+        anonymousClass1.L$0 = null;
+        anonymousClass1.label = 3;
+        if (this.tryStopProcessing(anonymousClass1) == coroutine_suspended) {
             return coroutine_suspended;
         }
         return Unit.INSTANCE;
     }
 
-    @Metadata(m1835d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\t\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b1\u0018\u00002\u00020\u0001:\u0005\u0007\b\t\n\u000bB\u0007\b\u0004¢\u0006\u0002\u0010\u0002R\u0012\u0010\u0003\u001a\u00020\u0004X¦\u0004¢\u0006\u0006\u001a\u0004\b\u0005\u0010\u0006\u0082\u0001\u0005\f\r\u000e\u000f\u0010¨\u0006\u0011"}, m1836d2 = {"Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation;", "", "()V", "timestamp", "", "getTimestamp", "()J", "Cancel", "ClearAll", "Start", "Stop", "Update", "Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation$Cancel;", "Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation$ClearAll;", "Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation$Start;", "Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation$Stop;", "Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation$Update;", "urbanairship-live-update_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\t\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\b1\u0018\u00002\u00020\u0001:\u0005\u0007\b\t\n\u000bB\u0007\b\u0004¢\u0006\u0002\u0010\u0002R\u0012\u0010\u0003\u001a\u00020\u0004X¦\u0004¢\u0006\u0006\u001a\u0004\b\u0005\u0010\u0006\u0082\u0001\u0005\f\r\u000e\u000f\u0010¨\u0006\u0011"}, d2 = {"Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation;", "", "()V", "timestamp", "", "getTimestamp", "()J", "Cancel", "ClearAll", "Start", "Stop", "Update", "Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation$Cancel;", "Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation$ClearAll;", "Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation$Start;", "Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation$Stop;", "Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation$Update;", "urbanairship-live-update_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     @VisibleForTesting
     public static abstract class Operation {
         public /* synthetic */ Operation(DefaultConstructorMarker defaultConstructorMarker) {
@@ -1081,7 +1085,7 @@ public final class LiveUpdateProcessor {
         private Operation() {
         }
 
-        @Metadata(m1835d1 = {"\u0000<\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0016\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B=\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00020\b\u0012\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\b\u0012\n\b\u0002\u0010\n\u001a\u0004\u0018\u00010\u000b¢\u0006\u0002\u0010\fJ\t\u0010\u0019\u001a\u00020\u0003HÆ\u0003J\t\u0010\u001a\u001a\u00020\u0003HÆ\u0003J\t\u0010\u001b\u001a\u00020\u0006HÆ\u0003J\t\u0010\u001c\u001a\u00020\bHÆ\u0003J\u0010\u0010\u001d\u001a\u0004\u0018\u00010\bHÆ\u0003¢\u0006\u0002\u0010\u0010J\u000b\u0010\u001e\u001a\u0004\u0018\u00010\u000bHÆ\u0003JN\u0010\u001f\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00062\b\b\u0002\u0010\u0007\u001a\u00020\b2\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\b2\n\b\u0002\u0010\n\u001a\u0004\u0018\u00010\u000bHÆ\u0001¢\u0006\u0002\u0010 J\u0013\u0010!\u001a\u00020\"2\b\u0010#\u001a\u0004\u0018\u00010$HÖ\u0003J\t\u0010%\u001a\u00020&HÖ\u0001J\t\u0010'\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0015\u0010\t\u001a\u0004\u0018\u00010\b¢\u0006\n\n\u0002\u0010\u0011\u001a\u0004\b\u000f\u0010\u0010R\u0013\u0010\n\u001a\u0004\u0018\u00010\u000b¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0013R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0015R\u0014\u0010\u0007\u001a\u00020\bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0017R\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0018\u0010\u0015¨\u0006("}, m1836d2 = {"Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation$Start;", "Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation;", "name", "", "type", "content", "Lcom/urbanairship/json/JsonMap;", "timestamp", "", LiveUpdateRequest.DISMISSAL_TIMESTAMP, "message", "Lcom/urbanairship/push/PushMessage;", "(Ljava/lang/String;Ljava/lang/String;Lcom/urbanairship/json/JsonMap;JLjava/lang/Long;Lcom/urbanairship/push/PushMessage;)V", "getContent", "()Lcom/urbanairship/json/JsonMap;", "getDismissalTimestamp", "()Ljava/lang/Long;", "Ljava/lang/Long;", "getMessage", "()Lcom/urbanairship/push/PushMessage;", "getName", "()Ljava/lang/String;", "getTimestamp", "()J", "getType", "component1", "component2", "component3", "component4", "component5", "component6", "copy", "(Ljava/lang/String;Ljava/lang/String;Lcom/urbanairship/json/JsonMap;JLjava/lang/Long;Lcom/urbanairship/push/PushMessage;)Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation$Start;", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "urbanairship-live-update_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000<\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0016\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B=\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00020\b\u0012\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\b\u0012\n\b\u0002\u0010\n\u001a\u0004\u0018\u00010\u000b¢\u0006\u0002\u0010\fJ\t\u0010\u0019\u001a\u00020\u0003HÆ\u0003J\t\u0010\u001a\u001a\u00020\u0003HÆ\u0003J\t\u0010\u001b\u001a\u00020\u0006HÆ\u0003J\t\u0010\u001c\u001a\u00020\bHÆ\u0003J\u0010\u0010\u001d\u001a\u0004\u0018\u00010\bHÆ\u0003¢\u0006\u0002\u0010\u0010J\u000b\u0010\u001e\u001a\u0004\u0018\u00010\u000bHÆ\u0003JN\u0010\u001f\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00062\b\b\u0002\u0010\u0007\u001a\u00020\b2\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\b2\n\b\u0002\u0010\n\u001a\u0004\u0018\u00010\u000bHÆ\u0001¢\u0006\u0002\u0010 J\u0013\u0010!\u001a\u00020\"2\b\u0010#\u001a\u0004\u0018\u00010$HÖ\u0003J\t\u0010%\u001a\u00020&HÖ\u0001J\t\u0010'\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0005\u001a\u00020\u0006¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0015\u0010\t\u001a\u0004\u0018\u00010\b¢\u0006\n\n\u0002\u0010\u0011\u001a\u0004\b\u000f\u0010\u0010R\u0013\u0010\n\u001a\u0004\u0018\u00010\u000b¢\u0006\b\n\u0000\u001a\u0004\b\u0012\u0010\u0013R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0014\u0010\u0015R\u0014\u0010\u0007\u001a\u00020\bX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0016\u0010\u0017R\u0011\u0010\u0004\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0018\u0010\u0015¨\u0006("}, d2 = {"Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation$Start;", "Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation;", "name", "", "type", "content", "Lcom/urbanairship/json/JsonMap;", "timestamp", "", "dismissalTimestamp", MessageCenter.MESSAGE_DATA_SCHEME, "Lcom/urbanairship/push/PushMessage;", "(Ljava/lang/String;Ljava/lang/String;Lcom/urbanairship/json/JsonMap;JLjava/lang/Long;Lcom/urbanairship/push/PushMessage;)V", "getContent", "()Lcom/urbanairship/json/JsonMap;", "getDismissalTimestamp", "()Ljava/lang/Long;", "Ljava/lang/Long;", "getMessage", "()Lcom/urbanairship/push/PushMessage;", "getName", "()Ljava/lang/String;", "getTimestamp", "()J", "getType", "component1", "component2", "component3", "component4", "component5", "component6", "copy", "(Ljava/lang/String;Ljava/lang/String;Lcom/urbanairship/json/JsonMap;JLjava/lang/Long;Lcom/urbanairship/push/PushMessage;)Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation$Start;", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toString", "urbanairship-live-update_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         public static final /* data */ class Start extends Operation {
             private final JsonMap content;
             private final Long dismissalTimestamp;
@@ -1180,7 +1184,7 @@ public final class LiveUpdateProcessor {
 
             @NotNull
             public String toString() {
-                return "Start(name=" + this.name + ", type=" + this.type + ", content=" + this.content + ", timestamp=" + this.timestamp + ", dismissalTimestamp=" + this.dismissalTimestamp + ", message=" + this.message + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+                return "Start(name=" + this.name + ", type=" + this.type + ", content=" + this.content + ", timestamp=" + this.timestamp + ", dismissalTimestamp=" + this.dismissalTimestamp + ", message=" + this.message + ')';
             }
 
             public /* synthetic */ Start(String str, String str2, JsonMap jsonMap, long j, Long l, PushMessage pushMessage, int i, DefaultConstructorMarker defaultConstructorMarker) {
@@ -1232,7 +1236,7 @@ public final class LiveUpdateProcessor {
             }
         }
 
-        @Metadata(m1835d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0014\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B5\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\u0007\u0012\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\n¢\u0006\u0002\u0010\u000bJ\t\u0010\u0017\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0018\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0019\u001a\u00020\u0007HÆ\u0003J\u0010\u0010\u001a\u001a\u0004\u0018\u00010\u0007HÆ\u0003¢\u0006\u0002\u0010\u000fJ\u000b\u0010\u001b\u001a\u0004\u0018\u00010\nHÆ\u0003JD\u0010\u001c\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00072\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\u00072\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\nHÆ\u0001¢\u0006\u0002\u0010\u001dJ\u0013\u0010\u001e\u001a\u00020\u001f2\b\u0010 \u001a\u0004\u0018\u00010!HÖ\u0003J\t\u0010\"\u001a\u00020#HÖ\u0001J\t\u0010$\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0015\u0010\b\u001a\u0004\u0018\u00010\u0007¢\u0006\n\n\u0002\u0010\u0010\u001a\u0004\b\u000e\u0010\u000fR\u0013\u0010\t\u001a\u0004\u0018\u00010\n¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014R\u0014\u0010\u0006\u001a\u00020\u0007X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0016¨\u0006%"}, m1836d2 = {"Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation$Update;", "Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation;", "name", "", "content", "Lcom/urbanairship/json/JsonMap;", "timestamp", "", LiveUpdateRequest.DISMISSAL_TIMESTAMP, "message", "Lcom/urbanairship/push/PushMessage;", "(Ljava/lang/String;Lcom/urbanairship/json/JsonMap;JLjava/lang/Long;Lcom/urbanairship/push/PushMessage;)V", "getContent", "()Lcom/urbanairship/json/JsonMap;", "getDismissalTimestamp", "()Ljava/lang/Long;", "Ljava/lang/Long;", "getMessage", "()Lcom/urbanairship/push/PushMessage;", "getName", "()Ljava/lang/String;", "getTimestamp", "()J", "component1", "component2", "component3", "component4", "component5", "copy", "(Ljava/lang/String;Lcom/urbanairship/json/JsonMap;JLjava/lang/Long;Lcom/urbanairship/push/PushMessage;)Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation$Update;", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "urbanairship-live-update_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0014\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B5\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\u0007\u0012\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\n¢\u0006\u0002\u0010\u000bJ\t\u0010\u0017\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0018\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0019\u001a\u00020\u0007HÆ\u0003J\u0010\u0010\u001a\u001a\u0004\u0018\u00010\u0007HÆ\u0003¢\u0006\u0002\u0010\u000fJ\u000b\u0010\u001b\u001a\u0004\u0018\u00010\nHÆ\u0003JD\u0010\u001c\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00072\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\u00072\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\nHÆ\u0001¢\u0006\u0002\u0010\u001dJ\u0013\u0010\u001e\u001a\u00020\u001f2\b\u0010 \u001a\u0004\u0018\u00010!HÖ\u0003J\t\u0010\"\u001a\u00020#HÖ\u0001J\t\u0010$\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0015\u0010\b\u001a\u0004\u0018\u00010\u0007¢\u0006\n\n\u0002\u0010\u0010\u001a\u0004\b\u000e\u0010\u000fR\u0013\u0010\t\u001a\u0004\u0018\u00010\n¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014R\u0014\u0010\u0006\u001a\u00020\u0007X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0016¨\u0006%"}, d2 = {"Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation$Update;", "Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation;", "name", "", "content", "Lcom/urbanairship/json/JsonMap;", "timestamp", "", "dismissalTimestamp", MessageCenter.MESSAGE_DATA_SCHEME, "Lcom/urbanairship/push/PushMessage;", "(Ljava/lang/String;Lcom/urbanairship/json/JsonMap;JLjava/lang/Long;Lcom/urbanairship/push/PushMessage;)V", "getContent", "()Lcom/urbanairship/json/JsonMap;", "getDismissalTimestamp", "()Ljava/lang/Long;", "Ljava/lang/Long;", "getMessage", "()Lcom/urbanairship/push/PushMessage;", "getName", "()Ljava/lang/String;", "getTimestamp", "()J", "component1", "component2", "component3", "component4", "component5", "copy", "(Ljava/lang/String;Lcom/urbanairship/json/JsonMap;JLjava/lang/Long;Lcom/urbanairship/push/PushMessage;)Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation$Update;", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toString", "urbanairship-live-update_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         public static final /* data */ class Update extends Operation {
             private final JsonMap content;
             private final Long dismissalTimestamp;
@@ -1319,7 +1323,7 @@ public final class LiveUpdateProcessor {
 
             @NotNull
             public String toString() {
-                return "Update(name=" + this.name + ", content=" + this.content + ", timestamp=" + this.timestamp + ", dismissalTimestamp=" + this.dismissalTimestamp + ", message=" + this.message + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+                return "Update(name=" + this.name + ", content=" + this.content + ", timestamp=" + this.timestamp + ", dismissalTimestamp=" + this.dismissalTimestamp + ", message=" + this.message + ')';
             }
 
             public /* synthetic */ Update(String str, JsonMap jsonMap, long j, Long l, PushMessage pushMessage, int i, DefaultConstructorMarker defaultConstructorMarker) {
@@ -1364,7 +1368,7 @@ public final class LiveUpdateProcessor {
             }
         }
 
-        @Metadata(m1835d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0014\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B9\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\u0007\u0012\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\n¢\u0006\u0002\u0010\u000bJ\t\u0010\u0017\u001a\u00020\u0003HÆ\u0003J\u000b\u0010\u0018\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\t\u0010\u0019\u001a\u00020\u0007HÆ\u0003J\u0010\u0010\u001a\u001a\u0004\u0018\u00010\u0007HÆ\u0003¢\u0006\u0002\u0010\u000fJ\u000b\u0010\u001b\u001a\u0004\u0018\u00010\nHÆ\u0003JF\u0010\u001c\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00072\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\u00072\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\nHÆ\u0001¢\u0006\u0002\u0010\u001dJ\u0013\u0010\u001e\u001a\u00020\u001f2\b\u0010 \u001a\u0004\u0018\u00010!HÖ\u0003J\t\u0010\"\u001a\u00020#HÖ\u0001J\t\u0010$\u001a\u00020\u0003HÖ\u0001R\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0015\u0010\b\u001a\u0004\u0018\u00010\u0007¢\u0006\n\n\u0002\u0010\u0010\u001a\u0004\b\u000e\u0010\u000fR\u0013\u0010\t\u001a\u0004\u0018\u00010\n¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014R\u0014\u0010\u0006\u001a\u00020\u0007X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0016¨\u0006%"}, m1836d2 = {"Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation$Stop;", "Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation;", "name", "", "content", "Lcom/urbanairship/json/JsonMap;", "timestamp", "", LiveUpdateRequest.DISMISSAL_TIMESTAMP, "message", "Lcom/urbanairship/push/PushMessage;", "(Ljava/lang/String;Lcom/urbanairship/json/JsonMap;JLjava/lang/Long;Lcom/urbanairship/push/PushMessage;)V", "getContent", "()Lcom/urbanairship/json/JsonMap;", "getDismissalTimestamp", "()Ljava/lang/Long;", "Ljava/lang/Long;", "getMessage", "()Lcom/urbanairship/push/PushMessage;", "getName", "()Ljava/lang/String;", "getTimestamp", "()J", "component1", "component2", "component3", "component4", "component5", "copy", "(Ljava/lang/String;Lcom/urbanairship/json/JsonMap;JLjava/lang/Long;Lcom/urbanairship/push/PushMessage;)Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation$Stop;", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "urbanairship-live-update_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0014\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B9\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\u0007\u0012\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\n¢\u0006\u0002\u0010\u000bJ\t\u0010\u0017\u001a\u00020\u0003HÆ\u0003J\u000b\u0010\u0018\u001a\u0004\u0018\u00010\u0005HÆ\u0003J\t\u0010\u0019\u001a\u00020\u0007HÆ\u0003J\u0010\u0010\u001a\u001a\u0004\u0018\u00010\u0007HÆ\u0003¢\u0006\u0002\u0010\u000fJ\u000b\u0010\u001b\u001a\u0004\u0018\u00010\nHÆ\u0003JF\u0010\u001c\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u00072\n\b\u0002\u0010\b\u001a\u0004\u0018\u00010\u00072\n\b\u0002\u0010\t\u001a\u0004\u0018\u00010\nHÆ\u0001¢\u0006\u0002\u0010\u001dJ\u0013\u0010\u001e\u001a\u00020\u001f2\b\u0010 \u001a\u0004\u0018\u00010!HÖ\u0003J\t\u0010\"\u001a\u00020#HÖ\u0001J\t\u0010$\u001a\u00020\u0003HÖ\u0001R\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0015\u0010\b\u001a\u0004\u0018\u00010\u0007¢\u0006\n\n\u0002\u0010\u0010\u001a\u0004\b\u000e\u0010\u000fR\u0013\u0010\t\u001a\u0004\u0018\u00010\n¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014R\u0014\u0010\u0006\u001a\u00020\u0007X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0016¨\u0006%"}, d2 = {"Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation$Stop;", "Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation;", "name", "", "content", "Lcom/urbanairship/json/JsonMap;", "timestamp", "", "dismissalTimestamp", MessageCenter.MESSAGE_DATA_SCHEME, "Lcom/urbanairship/push/PushMessage;", "(Ljava/lang/String;Lcom/urbanairship/json/JsonMap;JLjava/lang/Long;Lcom/urbanairship/push/PushMessage;)V", "getContent", "()Lcom/urbanairship/json/JsonMap;", "getDismissalTimestamp", "()Ljava/lang/Long;", "Ljava/lang/Long;", "getMessage", "()Lcom/urbanairship/push/PushMessage;", "getName", "()Ljava/lang/String;", "getTimestamp", "()J", "component1", "component2", "component3", "component4", "component5", "copy", "(Ljava/lang/String;Lcom/urbanairship/json/JsonMap;JLjava/lang/Long;Lcom/urbanairship/push/PushMessage;)Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation$Stop;", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toString", "urbanairship-live-update_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         public static final /* data */ class Stop extends Operation {
             private final JsonMap content;
             private final Long dismissalTimestamp;
@@ -1452,7 +1456,7 @@ public final class LiveUpdateProcessor {
 
             @NotNull
             public String toString() {
-                return "Stop(name=" + this.name + ", content=" + this.content + ", timestamp=" + this.timestamp + ", dismissalTimestamp=" + this.dismissalTimestamp + ", message=" + this.message + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+                return "Stop(name=" + this.name + ", content=" + this.content + ", timestamp=" + this.timestamp + ", dismissalTimestamp=" + this.dismissalTimestamp + ", message=" + this.message + ')';
             }
 
             public /* synthetic */ Stop(String str, JsonMap jsonMap, long j, Long l, PushMessage pushMessage, int i, DefaultConstructorMarker defaultConstructorMarker) {
@@ -1496,7 +1500,7 @@ public final class LiveUpdateProcessor {
             }
         }
 
-        @Metadata(m1835d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\t\n\u0002\b\t\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\t\u0010\u000b\u001a\u00020\u0003HÆ\u0003J\t\u0010\f\u001a\u00020\u0005HÆ\u0003J\u001d\u0010\r\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0005HÆ\u0001J\u0013\u0010\u000e\u001a\u00020\u000f2\b\u0010\u0010\u001a\u0004\u0018\u00010\u0011HÖ\u0003J\t\u0010\u0012\u001a\u00020\u0013HÖ\u0001J\t\u0010\u0014\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0014\u0010\u0004\u001a\u00020\u0005X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\n¨\u0006\u0015"}, m1836d2 = {"Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation$Cancel;", "Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation;", "name", "", "timestamp", "", "(Ljava/lang/String;J)V", "getName", "()Ljava/lang/String;", "getTimestamp", "()J", "component1", "component2", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "urbanairship-live-update_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\t\n\u0002\b\t\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\t\u0010\u000b\u001a\u00020\u0003HÆ\u0003J\t\u0010\f\u001a\u00020\u0005HÆ\u0003J\u001d\u0010\r\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u0005HÆ\u0001J\u0013\u0010\u000e\u001a\u00020\u000f2\b\u0010\u0010\u001a\u0004\u0018\u00010\u0011HÖ\u0003J\t\u0010\u0012\u001a\u00020\u0013HÖ\u0001J\t\u0010\u0014\u001a\u00020\u0003HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0014\u0010\u0004\u001a\u00020\u0005X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\n¨\u0006\u0015"}, d2 = {"Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation$Cancel;", "Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation;", "name", "", "timestamp", "", "(Ljava/lang/String;J)V", "getName", "()Ljava/lang/String;", "getTimestamp", "()J", "component1", "component2", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toString", "urbanairship-live-update_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         public static final /* data */ class Cancel extends Operation {
             private final String name;
             private final long timestamp;
@@ -1545,7 +1549,7 @@ public final class LiveUpdateProcessor {
 
             @NotNull
             public String toString() {
-                return "Cancel(name=" + this.name + ", timestamp=" + this.timestamp + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+                return "Cancel(name=" + this.name + ", timestamp=" + this.timestamp + ')';
             }
 
             public /* synthetic */ Cancel(String str, long j, int i, DefaultConstructorMarker defaultConstructorMarker) {
@@ -1571,7 +1575,7 @@ public final class LiveUpdateProcessor {
             }
         }
 
-        @Metadata(m1835d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\u000f\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001J\t\u0010\u000f\u001a\u00020\u0010HÖ\u0001R\u0014\u0010\u0002\u001a\u00020\u0003X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0011"}, m1836d2 = {"Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation$ClearAll;", "Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation;", "timestamp", "", "(J)V", "getTimestamp", "()J", "component1", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "", "hashCode", "", "toString", "", "urbanairship-live-update_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+        @Metadata(d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B\u000f\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\t\u0010\u0007\u001a\u00020\u0003HÆ\u0003J\u0013\u0010\b\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u0003HÆ\u0001J\u0013\u0010\t\u001a\u00020\n2\b\u0010\u000b\u001a\u0004\u0018\u00010\fHÖ\u0003J\t\u0010\r\u001a\u00020\u000eHÖ\u0001J\t\u0010\u000f\u001a\u00020\u0010HÖ\u0001R\u0014\u0010\u0002\u001a\u00020\u0003X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0011"}, d2 = {"Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation$ClearAll;", "Lcom/urbanairship/liveupdate/LiveUpdateProcessor$Operation;", "timestamp", "", "(J)V", "getTimestamp", "()J", "component1", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "", "hashCode", "", "toString", "", "urbanairship-live-update_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
         public static final /* data */ class ClearAll extends Operation {
             private final long timestamp;
 
@@ -1609,7 +1613,7 @@ public final class LiveUpdateProcessor {
 
             @NotNull
             public String toString() {
-                return "ClearAll(timestamp=" + this.timestamp + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+                return "ClearAll(timestamp=" + this.timestamp + ')';
             }
 
             public /* synthetic */ ClearAll(long j, int i, DefaultConstructorMarker defaultConstructorMarker) {
@@ -1628,7 +1632,7 @@ public final class LiveUpdateProcessor {
         }
     }
 
-    @Metadata(m1835d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0080\b\u0018\u00002\u00020\u0001B\u001f\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007¢\u0006\u0002\u0010\bJ\t\u0010\u000f\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0010\u001a\u00020\u0005HÆ\u0003J\u000b\u0010\u0011\u001a\u0004\u0018\u00010\u0007HÆ\u0003J)\u0010\u0012\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0007HÆ\u0001J\u0013\u0010\u0013\u001a\u00020\u00142\b\u0010\u0015\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u0016\u001a\u00020\u0017HÖ\u0001J\t\u0010\u0018\u001a\u00020\u0019HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0013\u0010\u0006\u001a\u0004\u0018\u00010\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u001a"}, m1836d2 = {"Lcom/urbanairship/liveupdate/LiveUpdateProcessor$HandlerCallback;", "", "action", "Lcom/urbanairship/liveupdate/LiveUpdateEvent;", "update", "Lcom/urbanairship/liveupdate/LiveUpdate;", "message", "Lcom/urbanairship/push/PushMessage;", "(Lcom/urbanairship/liveupdate/LiveUpdateEvent;Lcom/urbanairship/liveupdate/LiveUpdate;Lcom/urbanairship/push/PushMessage;)V", "getAction", "()Lcom/urbanairship/liveupdate/LiveUpdateEvent;", "getMessage", "()Lcom/urbanairship/push/PushMessage;", "getUpdate", "()Lcom/urbanairship/liveupdate/LiveUpdate;", "component1", "component2", "component3", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", ETCPaymentMethod.OTHER, "hashCode", "", "toString", "", "urbanairship-live-update_release"}, m1837k = 1, m1838mv = {1, 9, 0}, m1840xi = 48)
+    @Metadata(d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\b\u0080\b\u0018\u00002\u00020\u0001B\u001f\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007¢\u0006\u0002\u0010\bJ\t\u0010\u000f\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0010\u001a\u00020\u0005HÆ\u0003J\u000b\u0010\u0011\u001a\u0004\u0018\u00010\u0007HÆ\u0003J)\u0010\u0012\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u0007HÆ\u0001J\u0013\u0010\u0013\u001a\u00020\u00142\b\u0010\u0015\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u0016\u001a\u00020\u0017HÖ\u0001J\t\u0010\u0018\u001a\u00020\u0019HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u0013\u0010\u0006\u001a\u0004\u0018\u00010\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000e¨\u0006\u001a"}, d2 = {"Lcom/urbanairship/liveupdate/LiveUpdateProcessor$HandlerCallback;", "", "action", "Lcom/urbanairship/liveupdate/LiveUpdateEvent;", "update", "Lcom/urbanairship/liveupdate/LiveUpdate;", MessageCenter.MESSAGE_DATA_SCHEME, "Lcom/urbanairship/push/PushMessage;", "(Lcom/urbanairship/liveupdate/LiveUpdateEvent;Lcom/urbanairship/liveupdate/LiveUpdate;Lcom/urbanairship/push/PushMessage;)V", "getAction", "()Lcom/urbanairship/liveupdate/LiveUpdateEvent;", "getMessage", "()Lcom/urbanairship/push/PushMessage;", "getUpdate", "()Lcom/urbanairship/liveupdate/LiveUpdate;", "component1", "component2", "component3", "copy", ExactValueMatcher.EQUALS_VALUE_KEY, "", "other", "hashCode", "", "toString", "", "urbanairship-live-update_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
     public static final /* data */ class HandlerCallback {
         private final LiveUpdateEvent action;
         private final PushMessage message;
@@ -1691,7 +1695,7 @@ public final class LiveUpdateProcessor {
 
         @NotNull
         public String toString() {
-            return "HandlerCallback(action=" + this.action + ", update=" + this.update + ", message=" + this.message + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+            return "HandlerCallback(action=" + this.action + ", update=" + this.update + ", message=" + this.message + ')';
         }
 
         public HandlerCallback(@NotNull LiveUpdateEvent action, @NotNull LiveUpdate update, @Nullable PushMessage pushMessage) {

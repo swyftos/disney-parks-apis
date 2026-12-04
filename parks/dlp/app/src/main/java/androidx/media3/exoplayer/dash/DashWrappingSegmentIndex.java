@@ -1,11 +1,11 @@
 package androidx.media3.exoplayer.dash;
 
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.exoplayer.dash.manifest.RangedUri;
 import androidx.media3.extractor.ChunkIndex;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public final class DashWrappingSegmentIndex implements DashSegmentIndex {
     private final ChunkIndex chunkIndex;
@@ -23,7 +23,7 @@ public final class DashWrappingSegmentIndex implements DashSegmentIndex {
 
     @Override // androidx.media3.exoplayer.dash.DashSegmentIndex
     public long getNextSegmentAvailableTimeUs(long j, long j2) {
-        return C0740C.TIME_UNSET;
+        return C.TIME_UNSET;
     }
 
     @Override // androidx.media3.exoplayer.dash.DashSegmentIndex

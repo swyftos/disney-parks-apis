@@ -15,9 +15,10 @@ import android.support.v4.media.RatingCompat;
 import android.text.TextUtils;
 import android.view.KeyEvent;
 import androidx.annotation.RestrictTo;
+import androidx.core.view.MotionEventCompat;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY})
 public interface IMediaSession extends IInterface {
     public static final String DESCRIPTOR = "android.support.v4.media.session.IMediaSession";
@@ -546,7 +547,7 @@ public interface IMediaSession extends IInterface {
                     prepareFromUri((Uri) _Parcel.readTypedObject(parcel, Uri.CREATOR), (Bundle) _Parcel.readTypedObject(parcel, Bundle.CREATOR));
                     parcel2.writeNoException();
                     return true;
-                case 37:
+                case MotionEventCompat.AXIS_GENERIC_6 /* 37 */:
                     int repeatMode = getRepeatMode();
                     parcel2.writeNoException();
                     parcel2.writeInt(repeatMode);
@@ -556,15 +557,15 @@ public interface IMediaSession extends IInterface {
                     parcel2.writeNoException();
                     parcel2.writeInt(zIsShuffleModeEnabledRemoved ? 1 : 0);
                     return true;
-                case 39:
+                case MotionEventCompat.AXIS_GENERIC_8 /* 39 */:
                     setRepeatMode(parcel.readInt());
                     parcel2.writeNoException();
                     return true;
-                case 40:
+                case MotionEventCompat.AXIS_GENERIC_9 /* 40 */:
                     setShuffleModeEnabledRemoved(parcel.readInt() != 0);
                     parcel2.writeNoException();
                     return true;
-                case 41:
+                case MotionEventCompat.AXIS_GENERIC_10 /* 41 */:
                     addQueueItem((MediaDescriptionCompat) _Parcel.readTypedObject(parcel, MediaDescriptionCompat.CREATOR));
                     parcel2.writeNoException();
                     return true;
@@ -572,11 +573,11 @@ public interface IMediaSession extends IInterface {
                     addQueueItemAt((MediaDescriptionCompat) _Parcel.readTypedObject(parcel, MediaDescriptionCompat.CREATOR), parcel.readInt());
                     parcel2.writeNoException();
                     return true;
-                case 43:
+                case MotionEventCompat.AXIS_GENERIC_12 /* 43 */:
                     removeQueueItem((MediaDescriptionCompat) _Parcel.readTypedObject(parcel, MediaDescriptionCompat.CREATOR));
                     parcel2.writeNoException();
                     return true;
-                case 44:
+                case MotionEventCompat.AXIS_GENERIC_13 /* 44 */:
                     removeQueueItemAt(parcel.readInt());
                     parcel2.writeNoException();
                     return true;
@@ -585,11 +586,11 @@ public interface IMediaSession extends IInterface {
                     parcel2.writeNoException();
                     parcel2.writeInt(zIsCaptioningEnabled ? 1 : 0);
                     return true;
-                case 46:
+                case MotionEventCompat.AXIS_GENERIC_15 /* 46 */:
                     setCaptioningEnabled(parcel.readInt() != 0);
                     parcel2.writeNoException();
                     return true;
-                case 47:
+                case MotionEventCompat.AXIS_GENERIC_16 /* 47 */:
                     int shuffleMode = getShuffleMode();
                     parcel2.writeNoException();
                     parcel2.writeInt(shuffleMode);

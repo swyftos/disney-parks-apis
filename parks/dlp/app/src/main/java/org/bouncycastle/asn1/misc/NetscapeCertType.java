@@ -3,7 +3,7 @@ package org.bouncycastle.asn1.misc;
 import org.bouncycastle.asn1.ASN1BitString;
 import org.bouncycastle.asn1.DERBitString;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class NetscapeCertType extends DERBitString {
     public static final int objectSigning = 16;
     public static final int objectSigningCA = 1;

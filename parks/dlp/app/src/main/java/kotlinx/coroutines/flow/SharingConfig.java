@@ -3,7 +3,7 @@ package kotlinx.coroutines.flow;
 import kotlin.coroutines.CoroutineContext;
 import kotlinx.coroutines.channels.BufferOverflow;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class SharingConfig {
     public final CoroutineContext context;
     public final int extraBufferCapacity;

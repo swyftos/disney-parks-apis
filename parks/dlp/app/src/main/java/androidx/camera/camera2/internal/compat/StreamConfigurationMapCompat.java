@@ -9,7 +9,7 @@ import androidx.camera.core.Logger;
 import java.util.HashMap;
 import java.util.Map;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public class StreamConfigurationMapCompat {
     private final StreamConfigurationMapCompatImpl mImpl;
     private final OutputSizesCorrector mOutputSizesCorrector;
@@ -57,7 +57,7 @@ public class StreamConfigurationMapCompat {
         }
         Size[] outputSizes = this.mImpl.getOutputSizes(i);
         if (outputSizes == null || outputSizes.length == 0) {
-            Logger.m34w("StreamConfigurationMapCompat", "Retrieved output sizes array is null or empty for format " + i);
+            Logger.w("StreamConfigurationMapCompat", "Retrieved output sizes array is null or empty for format " + i);
             return outputSizes;
         }
         Size[] sizeArrApplyQuirks = this.mOutputSizesCorrector.applyQuirks(outputSizes, i);
@@ -75,7 +75,7 @@ public class StreamConfigurationMapCompat {
         }
         Size[] outputSizes = this.mImpl.getOutputSizes(cls);
         if (outputSizes == null || outputSizes.length == 0) {
-            Logger.m34w("StreamConfigurationMapCompat", "Retrieved output sizes array is null or empty for class " + cls);
+            Logger.w("StreamConfigurationMapCompat", "Retrieved output sizes array is null or empty for class " + cls);
             return outputSizes;
         }
         Size[] sizeArrApplyQuirks = this.mOutputSizesCorrector.applyQuirks(outputSizes, cls);

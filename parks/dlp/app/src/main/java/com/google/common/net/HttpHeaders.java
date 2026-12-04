@@ -2,7 +2,7 @@ package com.google.common.net;
 
 import com.google.common.annotations.GwtCompatible;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 @GwtCompatible
 public final class HttpHeaders {
     public static final String ACCEPT = "Accept";
@@ -132,9 +132,7 @@ public final class HttpHeaders {
     public static final String SOURCE_MAP = "SourceMap";
     public static final String STRICT_TRANSPORT_SECURITY = "Strict-Transport-Security";
     public static final String SUPPORTS_LOADING_MODE = "Supports-Loading-Mode";
-
-    /* JADX INFO: renamed from: TE */
-    public static final String f3566TE = "TE";
+    public static final String TE = "TE";
     public static final String TIMING_ALLOW_ORIGIN = "Timing-Allow-Origin";
     public static final String TRAILER = "Trailer";
     public static final String TRANSFER_ENCODING = "Transfer-Encoding";

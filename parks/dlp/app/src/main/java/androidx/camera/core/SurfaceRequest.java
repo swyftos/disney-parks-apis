@@ -26,7 +26,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 public final class SurfaceRequest {
 
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
@@ -211,13 +211,13 @@ public final class SurfaceRequest {
             Futures.addCallback(this.mSessionStatusFuture, new FutureCallback() { // from class: androidx.camera.core.SurfaceRequest.4
                 @Override // androidx.camera.core.impl.utils.futures.FutureCallback
                 public void onSuccess(Void r2) {
-                    consumer.accept(Result.m40of(0, surface));
+                    consumer.accept(Result.of(0, surface));
                 }
 
                 @Override // androidx.camera.core.impl.utils.futures.FutureCallback
                 public void onFailure(Throwable th) {
                     Preconditions.checkState(th instanceof RequestCancelledException, "Camera surface session should only fail with request cancellation. Instead failed due to:\n" + th);
-                    consumer.accept(Result.m40of(1, surface));
+                    consumer.accept(Result.of(1, surface));
                 }
             }, executor);
             return;
@@ -243,12 +243,12 @@ public final class SurfaceRequest {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ void lambda$provideSurface$4(Consumer consumer, Surface surface) {
-        consumer.accept(Result.m40of(3, surface));
+        consumer.accept(Result.of(3, surface));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ void lambda$provideSurface$5(Consumer consumer, Surface surface) {
-        consumer.accept(Result.m40of(4, surface));
+        consumer.accept(Result.of(4, surface));
     }
 
     public boolean willNotProvideSurface() {
@@ -359,8 +359,7 @@ public final class SurfaceRequest {
         @NonNull
         public abstract Surface getSurface();
 
-        /* JADX INFO: renamed from: of */
-        static Result m40of(int i, Surface surface) {
+        static Result of(int i, Surface surface) {
             return new AutoValue_SurfaceRequest_Result(i, surface);
         }
 
@@ -387,8 +386,7 @@ public final class SurfaceRequest {
 
         @NonNull
         @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
-        /* JADX INFO: renamed from: of */
-        public static TransformationInfo m41of(@NonNull Rect rect, int i, int i2, boolean z, @NonNull Matrix matrix, boolean z2) {
+        public static TransformationInfo of(@NonNull Rect rect, int i, int i2, boolean z, @NonNull Matrix matrix, boolean z2) {
             return new AutoValue_SurfaceRequest_TransformationInfo(rect, i, i2, z, matrix, z2);
         }
 

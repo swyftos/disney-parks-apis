@@ -10,8 +10,9 @@ import kotlinx.coroutines.channels.ProducerScope;
 import kotlinx.coroutines.channels.SendChannel;
 import kotlinx.coroutines.flow.Flow;
 import kotlinx.coroutines.flow.FlowCollector;
+import org.bouncycastle.asn1.cmp.PKIFailureInfo;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class CombineKt$zipImpl$1$1$second$1 extends SuspendLambda implements Function2 {
     final /* synthetic */ Flow $flow2;
     private /* synthetic */ Object L$0;
@@ -23,23 +24,21 @@ final class CombineKt$zipImpl$1$1$second$1 extends SuspendLambda implements Func
         this.$flow2 = flow;
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Continuation create(Object obj, Continuation continuation) {
         CombineKt$zipImpl$1$1$second$1 combineKt$zipImpl$1$1$second$1 = new CombineKt$zipImpl$1$1$second$1(this.$flow2, continuation);
         combineKt$zipImpl$1$1$second$1.L$0 = obj;
         return combineKt$zipImpl$1$1$second$1;
     }
 
-    @Override // kotlin.jvm.functions.Function2
     public final Object invoke(ProducerScope producerScope, Continuation continuation) {
-        return ((CombineKt$zipImpl$1$1$second$1) create(producerScope, continuation)).invokeSuspend(Unit.INSTANCE);
+        return create(producerScope, continuation).invokeSuspend(Unit.INSTANCE);
     }
 
-    /* JADX INFO: renamed from: kotlinx.coroutines.flow.internal.CombineKt$zipImpl$1$1$second$1$1 */
-    static final class C74381 implements FlowCollector {
+    /* JADX INFO: renamed from: kotlinx.coroutines.flow.internal.CombineKt$zipImpl$1$1$second$1$1, reason: invalid class name */
+    static final class AnonymousClass1 implements FlowCollector {
         final /* synthetic */ ProducerScope $$this$produce;
 
-        C74381(ProducerScope producerScope) {
+        AnonymousClass1(ProducerScope producerScope) {
             this.$$this$produce = producerScope;
         }
 
@@ -50,8 +49,8 @@ final class CombineKt$zipImpl$1$1$second$1 extends SuspendLambda implements Func
             if (continuation instanceof CombineKt$zipImpl$1$1$second$1$1$emit$1) {
                 combineKt$zipImpl$1$1$second$1$1$emit$1 = (CombineKt$zipImpl$1$1$second$1$1$emit$1) continuation;
                 int i = combineKt$zipImpl$1$1$second$1$1$emit$1.label;
-                if ((i & Integer.MIN_VALUE) != 0) {
-                    combineKt$zipImpl$1$1$second$1$1$emit$1.label = i - Integer.MIN_VALUE;
+                if ((i & PKIFailureInfo.systemUnavail) != 0) {
+                    combineKt$zipImpl$1$1$second$1$1$emit$1.label = i - PKIFailureInfo.systemUnavail;
                 } else {
                     combineKt$zipImpl$1$1$second$1$1$emit$1 = new CombineKt$zipImpl$1$1$second$1$1$emit$1(this, continuation);
                 }
@@ -81,7 +80,6 @@ final class CombineKt$zipImpl$1$1$second$1 extends SuspendLambda implements Func
         }
     }
 
-    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
     public final Object invokeSuspend(Object obj) {
         Object coroutine_suspended = IntrinsicsKt.getCOROUTINE_SUSPENDED();
         int i = this.label;
@@ -89,9 +87,9 @@ final class CombineKt$zipImpl$1$1$second$1 extends SuspendLambda implements Func
             ResultKt.throwOnFailure(obj);
             ProducerScope producerScope = (ProducerScope) this.L$0;
             Flow flow = this.$flow2;
-            C74381 c74381 = new C74381(producerScope);
+            AnonymousClass1 anonymousClass1 = new AnonymousClass1(producerScope);
             this.label = 1;
-            if (flow.collect(c74381, this) == coroutine_suspended) {
+            if (flow.collect(anonymousClass1, this) == coroutine_suspended) {
                 return coroutine_suspended;
             }
         } else {

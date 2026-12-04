@@ -1,9 +1,10 @@
 package org.bouncycastle.asn1;
 
 import java.math.BigInteger;
+import org.bouncycastle.bcpg.sig.RevocationKeyTags;
 import org.bouncycastle.util.Arrays;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class ASN1Enumerated extends ASN1Primitive {
     private static ASN1Enumerated[] cache = new ASN1Enumerated[12];
     private final byte[] bytes;
@@ -29,7 +30,7 @@ public class ASN1Enumerated extends ASN1Primitive {
         if (ASN1Integer.isMalformed(bArr)) {
             throw new IllegalArgumentException("malformed enumerated");
         }
-        if ((bArr[0] & 128) != 0) {
+        if ((bArr[0] & RevocationKeyTags.CLASS_DEFAULT) != 0) {
             throw new IllegalArgumentException("enumerated must be non-negative");
         }
         this.bytes = Arrays.clone(bArr);

@@ -8,26 +8,26 @@ import java.util.List;
 import java.util.Set;
 import java.util.concurrent.Executor;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class CaptureSessionRepository {
     final Executor mExecutor;
     final Object mLock = new Object();
     final Set mCaptureSessions = new LinkedHashSet();
     final Set mClosingCaptureSession = new LinkedHashSet();
     final Set mCreatingCaptureSessions = new LinkedHashSet();
-    private final CameraDevice.StateCallback mCameraStateCallback = new C02041();
+    private final CameraDevice.StateCallback mCameraStateCallback = new AnonymousClass1();
 
     CaptureSessionRepository(Executor executor) {
         this.mExecutor = executor;
     }
 
-    /* JADX INFO: renamed from: androidx.camera.camera2.internal.CaptureSessionRepository$1 */
-    class C02041 extends CameraDevice.StateCallback {
+    /* JADX INFO: renamed from: androidx.camera.camera2.internal.CaptureSessionRepository$1, reason: invalid class name */
+    class AnonymousClass1 extends CameraDevice.StateCallback {
         @Override // android.hardware.camera2.CameraDevice.StateCallback
         public void onOpened(CameraDevice cameraDevice) {
         }
 
-        C02041() {
+        AnonymousClass1() {
         }
 
         @Override // android.hardware.camera2.CameraDevice.StateCallback
@@ -72,7 +72,7 @@ class CaptureSessionRepository {
             CaptureSessionRepository.this.mExecutor.execute(new Runnable() { // from class: androidx.camera.camera2.internal.CaptureSessionRepository$1$$ExternalSyntheticLambda1
                 @Override // java.lang.Runnable
                 public final void run() {
-                    CaptureSessionRepository.C02041.lambda$dispatchOnError$1(linkedHashSet, i);
+                    CaptureSessionRepository.AnonymousClass1.lambda$dispatchOnError$1(linkedHashSet, i);
                 }
             });
         }

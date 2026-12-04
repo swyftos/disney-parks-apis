@@ -4,7 +4,7 @@ import android.net.Uri;
 import android.text.TextUtils;
 import android.util.Base64;
 import android.util.Pair;
-import androidx.media3.common.C0740C;
+import androidx.media3.common.C;
 import androidx.media3.common.DrmInitData;
 import androidx.media3.common.Format;
 import androidx.media3.common.MimeTypes;
@@ -28,7 +28,7 @@ import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
 import org.xmlpull.v1.XmlPullParserFactory;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 @UnstableApi
 public class SsManifestParser implements ParsingLoadable.Parser<SsManifest> {
     private final XmlPullParserFactory xmlParserFactory;
@@ -399,9 +399,9 @@ public class SsManifestParser implements ParsingLoadable.Parser<SsManifest> {
 
         private void parseStreamFragmentStartTag(XmlPullParser xmlPullParser) throws ParserException {
             int size = this.startTimes.size();
-            long jLongValue = parseLong(xmlPullParser, "t", C0740C.TIME_UNSET);
+            long jLongValue = parseLong(xmlPullParser, "t", C.TIME_UNSET);
             int i = 1;
-            if (jLongValue == C0740C.TIME_UNSET) {
+            if (jLongValue == C.TIME_UNSET) {
                 if (size == 0) {
                     jLongValue = 0;
                 } else if (this.lastChunkDuration != -1) {
@@ -411,9 +411,9 @@ public class SsManifestParser implements ParsingLoadable.Parser<SsManifest> {
                 }
             }
             this.startTimes.add(Long.valueOf(jLongValue));
-            this.lastChunkDuration = parseLong(xmlPullParser, "d", C0740C.TIME_UNSET);
+            this.lastChunkDuration = parseLong(xmlPullParser, "d", C.TIME_UNSET);
             long j = parseLong(xmlPullParser, "r", 1L);
-            if (j > 1 && this.lastChunkDuration == C0740C.TIME_UNSET) {
+            if (j > 1 && this.lastChunkDuration == C.TIME_UNSET) {
                 throw ParserException.createForMalformedManifest("Repeated chunk with unspecified duration", null);
             }
             while (true) {
@@ -464,7 +464,7 @@ public class SsManifestParser implements ParsingLoadable.Parser<SsManifest> {
                 if (MimeTypes.BASE_TYPE_VIDEO.equalsIgnoreCase(attributeValue)) {
                     return 2;
                 }
-                if ("text".equalsIgnoreCase(attributeValue)) {
+                if (MimeTypes.BASE_TYPE_TEXT.equalsIgnoreCase(attributeValue)) {
                     return 3;
                 }
                 throw ParserException.createForMalformedManifest("Invalid key value[" + attributeValue + "]", null);
@@ -494,7 +494,7 @@ public class SsManifestParser implements ParsingLoadable.Parser<SsManifest> {
             super(elementParser, str, "QualityLevel");
         }
 
-        /* JADX WARN: Code duplicated, block: B:27:0x00b0  */
+        /* JADX WARN: Code duplicated, block: B:27:0x00b1  */
         @Override // androidx.media3.exoplayer.smoothstreaming.manifest.SsManifestParser.ElementParser
         public void parseStartTag(XmlPullParser xmlPullParser) throws ParserException {
             int i;

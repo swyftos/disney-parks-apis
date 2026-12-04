@@ -1,6 +1,5 @@
 package io.cucumber.datatable.dependency.com.fasterxml.jackson.core;
 
-import androidx.camera.video.AudioStats;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.async.NonBlockingInputFeeder;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.type.TypeReference;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.util.RequestPayload;
@@ -12,7 +11,7 @@ import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.Iterator;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class JsonParser implements Closeable, Versioned {
     protected int _features;
     protected transient RequestPayload _requestPayload;
@@ -417,7 +416,7 @@ public abstract class JsonParser implements Closeable, Versioned {
     }
 
     public double getValueAsDouble() throws IOException {
-        return getValueAsDouble(AudioStats.AUDIO_AMPLITUDE_NONE);
+        return getValueAsDouble(0.0d);
     }
 
     public boolean getValueAsBoolean() throws IOException {

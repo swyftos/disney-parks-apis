@@ -21,9 +21,9 @@ import com.facebook.react.uimanager.PixelUtil;
 import com.facebook.react.uimanager.ReactStylesDiffMap;
 import com.facebook.react.uimanager.RootView;
 import com.facebook.react.uimanager.ViewManager;
-import com.facebook.react.views.modal.ReactModalHostManager;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import com.google.common.primitives.Ints;
 import com.swmansion.reanimated.Utils;
+import com.swmansion.rnscreens.Screen;
 import com.swmansion.rnscreens.ScreenStackViewManager;
 import com.swmansion.rnscreens.ScreenViewManager;
 import com.swmansion.worklets.AndroidUIScheduler;
@@ -34,9 +34,8 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Map;
 import javax.annotation.Nullable;
-import org.slf4j.Marker;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class AnimationsManager implements ViewHierarchyObserver {
     private ReactContext mContext;
     private NativeMethodsHolder mNativeMethodsHolder;
@@ -159,7 +158,7 @@ public class AnimationsManager implements ViewHierarchyObserver {
     private void checkDuplicateSharedTag(View view) {
         int id = view.getId();
         ViewParent parent = view.getParent();
-        while (parent != 0 && !parent.getClass().getSimpleName().equals("Screen")) {
+        while (parent != 0 && !parent.getClass().getSimpleName().equals(Screen.TAG)) {
             parent = parent.getParent();
         }
         if (parent != 0) {
@@ -167,7 +166,8 @@ public class AnimationsManager implements ViewHierarchyObserver {
         }
     }
 
-    public void progressLayoutAnimation(int i, Map<String, Object> map, boolean z) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.facebook.react.uimanager.IllegalViewOperationException */
+    public void progressLayoutAnimation(int i, Map<String, Object> map, boolean z) throws IllegalViewOperationException {
         ViewGroup viewGroup;
         View viewResolveView = resolveView(i);
         if (viewResolveView == null || (viewGroup = (ViewGroup) viewResolveView.getParent()) == null) {
@@ -213,7 +213,7 @@ public class AnimationsManager implements ViewHierarchyObserver {
         StringBuilder sb = new StringBuilder();
         int i2 = 0;
         for (int i3 = 0; i3 < i; i3++) {
-            sb.append(Marker.ANY_NON_NULL_MARKER);
+            sb.append("+");
         }
         sb.append(" TAG:");
         sb.append(view.getId());
@@ -260,8 +260,8 @@ public class AnimationsManager implements ViewHierarchyObserver {
             map2.put("windowWidth", Float.valueOf(PixelUtil.toDIPFromPixel(displayMetrics.widthPixels)));
             map2.put("windowHeight", Float.valueOf(PixelUtil.toDIPFromPixel(i)));
         } else {
-            map2.put("windowWidth", Float.valueOf(PixelUtil.toDIPFromPixel(BitmapDescriptorFactory.HUE_RED)));
-            map2.put("windowHeight", Float.valueOf(PixelUtil.toDIPFromPixel(BitmapDescriptorFactory.HUE_RED)));
+            map2.put("windowWidth", Float.valueOf(PixelUtil.toDIPFromPixel(0.0f)));
+            map2.put("windowHeight", Float.valueOf(PixelUtil.toDIPFromPixel(0.0f)));
         }
         return map2;
     }
@@ -271,7 +271,8 @@ public class AnimationsManager implements ViewHierarchyObserver {
         this.mSharedTransitionManager.setNativeMethods(nativeMethodsHolder);
     }
 
-    public void setNewProps(Map<String, Object> map, View view, ViewManager viewManager, ViewManager viewManager2, Integer num, boolean z) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.facebook.react.uimanager.IllegalViewOperationException */
+    public void setNewProps(Map<String, Object> map, View view, ViewManager viewManager, ViewManager viewManager2, Integer num, boolean z) throws IllegalViewOperationException {
         float dIPFromPixel;
         float dIPFromPixel2;
         float dIPFromPixel3;
@@ -369,18 +370,18 @@ public class AnimationsManager implements ViewHierarchyObserver {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public void updateLayout(View view, ViewManager viewManager, int i, float f, float f2, float f3, float f4, boolean z) {
+    /* JADX INFO: Thrown type has an unknown type hierarchy: com.facebook.react.uimanager.IllegalViewOperationException */
+    public void updateLayout(View view, ViewManager viewManager, int i, float f, float f2, float f3, float f4, boolean z) throws IllegalViewOperationException {
         int iRound = Math.round(PixelUtil.toPixelFromDIP(f));
         int iRound2 = Math.round(PixelUtil.toPixelFromDIP(f2));
         int iRound3 = Math.round(PixelUtil.toPixelFromDIP(f3));
         int iRound4 = Math.round(PixelUtil.toPixelFromDIP(f4));
-        view.measure(View.MeasureSpec.makeMeasureSpec(iRound3, 1073741824), View.MeasureSpec.makeMeasureSpec(iRound4, 1073741824));
+        view.measure(View.MeasureSpec.makeMeasureSpec(iRound3, Ints.MAX_POWER_OF_TWO), View.MeasureSpec.makeMeasureSpec(iRound4, Ints.MAX_POWER_OF_TWO));
         ViewParent parent = view.getParent();
         if (parent instanceof RootView) {
             parent.requestLayout();
         }
-        if (i % 10 == 1 && viewManager != 0) {
+        if (i % 10 == 1 && viewManager != null) {
             if (!(viewManager instanceof IViewManagerWithChildren)) {
                 throw new IllegalViewOperationException("[Reanimated] Trying to use view with tag " + i + " as a parent, but its Manager doesn't implement IViewManagerWithChildren.");
             }
@@ -419,7 +420,7 @@ public class AnimationsManager implements ViewHierarchyObserver {
         ViewManager viewManagerResolveViewManager = resolveViewManager(id);
         if (viewManagerResolveViewManager != null) {
             String name = viewManagerResolveViewManager.getName();
-            if (name.equals(ReactModalHostManager.REACT_CLASS) || name.equals(ScreenViewManager.REACT_CLASS) || name.equals(ScreenStackViewManager.REACT_CLASS)) {
+            if (name.equals("RCTModalHostView") || name.equals(ScreenViewManager.REACT_CLASS) || name.equals(ScreenStackViewManager.REACT_CLASS)) {
                 cancelAnimationsRecursive(view);
                 return false;
             }

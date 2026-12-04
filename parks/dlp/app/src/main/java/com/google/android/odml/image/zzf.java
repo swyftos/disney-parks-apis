@@ -2,7 +2,7 @@ package com.google.android.odml.image;
 
 import java.nio.ByteBuffer;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 final class zzf implements zzg {
     private final ByteBuffer zza;
     private final ImageProperties zzb;

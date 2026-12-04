@@ -1,6 +1,6 @@
 package com.fasterxml.jackson.databind;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 public abstract class AbstractTypeResolver {
     public JavaType findTypeMapping(DeserializationConfig deserializationConfig, JavaType javaType) {
         return null;

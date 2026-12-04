@@ -5,7 +5,7 @@ import androidx.annotation.NonNull;
 import com.microsoft.appcenter.ingestion.Ingestion;
 import com.microsoft.appcenter.ingestion.models.Log;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public interface Channel {
 
     public interface GroupListener {
@@ -42,7 +42,7 @@ public interface Channel {
 
     void clear(String str);
 
-    void enqueue(@NonNull Log log, @NonNull String str, @IntRange(from = 1, m4to = 2) int i);
+    void enqueue(@NonNull Log log, @NonNull String str, @IntRange(from = 1, to = 2) int i);
 
     void invalidateDeviceCache();
 

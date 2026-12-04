@@ -1,8 +1,6 @@
 package com.google.android.gms.internal.mlkit_vision_barcode;
 
-import ch.qos.logback.core.CoreConstants;
-
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 final class zzez implements zzfe {
     private final int zza;
     private final zzfd zzb;
@@ -36,7 +34,7 @@ final class zzez implements zzfe {
 
     @Override // java.lang.annotation.Annotation
     public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + this.zza + "intEncoding=" + this.zzb + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + this.zza + "intEncoding=" + this.zzb + ')';
     }
 
     @Override // com.google.android.gms.internal.mlkit_vision_barcode.zzfe

@@ -11,7 +11,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class GridBasedAlgorithm<T extends ClusterItem> extends AbstractAlgorithm<T> {
     private int mGridSize = 100;
     private final Set mItems = Collections.synchronizedSet(new HashSet());
@@ -80,10 +80,10 @@ public class GridBasedAlgorithm<T extends ClusterItem> extends AbstractAlgorithm
                 while (it.hasNext()) {
                     ClusterItem clusterItem = (ClusterItem) it.next();
                     Point point = sphericalMercatorProjection.toPoint(clusterItem.getPosition());
-                    long coord = getCoord(jCeil, point.f3580x, point.f3581y);
+                    long coord = getCoord(jCeil, point.x, point.y);
                     StaticCluster staticCluster = (StaticCluster) longSparseArray.get(coord);
                     if (staticCluster == 0) {
-                        staticCluster = new StaticCluster(sphericalMercatorProjection.toLatLng(new com.google.maps.android.geometry.Point(Math.floor(point.f3580x) + 0.5d, Math.floor(point.f3581y) + 0.5d)));
+                        staticCluster = new StaticCluster(sphericalMercatorProjection.toLatLng(new com.google.maps.android.geometry.Point(Math.floor(point.x) + 0.5d, Math.floor(point.y) + 0.5d)));
                         longSparseArray.put(coord, staticCluster);
                         hashSet.add(staticCluster);
                     }

@@ -4,7 +4,7 @@ import kotlin.reflect.jvm.internal.impl.metadata.ProtoBuf;
 import kotlin.reflect.jvm.internal.impl.protobuf.Internal;
 import org.jetbrains.annotations.NotNull;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class Flags {
     public static final FlagField<ProtoBuf.Class.Kind> CLASS_KIND;
     public static final BooleanFlagField DECLARES_DEFAULT_VALUE;

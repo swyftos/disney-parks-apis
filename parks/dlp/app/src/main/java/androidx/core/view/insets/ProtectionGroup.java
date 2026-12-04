@@ -5,7 +5,7 @@ import androidx.core.graphics.Insets;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes.dex */
 class ProtectionGroup implements SystemBarStateMonitor.Callback {
     private int mAnimationCount;
     private boolean mDisposed;

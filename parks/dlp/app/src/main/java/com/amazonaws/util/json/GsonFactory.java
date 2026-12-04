@@ -5,14 +5,13 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
 import com.google.gson.stream.JsonWriter;
 import java.io.EOFException;
-import java.io.IOException;
 import java.io.Reader;
 import java.io.Writer;
 import java.math.BigDecimal;
 import java.nio.ByteBuffer;
 import java.util.Date;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 final class GsonFactory implements AwsJsonFactory {
     GsonFactory() {
     }
@@ -35,27 +34,27 @@ final class GsonFactory implements AwsJsonFactory {
         }
 
         @Override // com.amazonaws.util.json.AwsJsonReader
-        public void beginArray() throws IOException {
+        public void beginArray() {
             this.reader.beginArray();
         }
 
         @Override // com.amazonaws.util.json.AwsJsonReader
-        public void endArray() throws IOException {
+        public void endArray() {
             this.reader.endArray();
         }
 
         @Override // com.amazonaws.util.json.AwsJsonReader
-        public void beginObject() throws IOException {
+        public void beginObject() {
             this.reader.beginObject();
         }
 
         @Override // com.amazonaws.util.json.AwsJsonReader
-        public void endObject() throws IOException {
+        public void endObject() {
             this.reader.endObject();
         }
 
         @Override // com.amazonaws.util.json.AwsJsonReader
-        public boolean isContainer() throws IOException {
+        public boolean isContainer() {
             JsonToken jsonTokenPeek = this.reader.peek();
             return JsonToken.BEGIN_ARRAY.equals(jsonTokenPeek) || JsonToken.BEGIN_OBJECT.equals(jsonTokenPeek);
         }
@@ -71,7 +70,7 @@ final class GsonFactory implements AwsJsonFactory {
         }
 
         @Override // com.amazonaws.util.json.AwsJsonReader
-        public String nextString() throws IOException {
+        public String nextString() {
             JsonToken jsonTokenPeek = this.reader.peek();
             if (JsonToken.NULL.equals(jsonTokenPeek)) {
                 this.reader.nextNull();
@@ -84,7 +83,7 @@ final class GsonFactory implements AwsJsonFactory {
         }
 
         @Override // com.amazonaws.util.json.AwsJsonReader
-        public void skipValue() throws IOException {
+        public void skipValue() {
             this.reader.skipValue();
         }
 
@@ -98,13 +97,13 @@ final class GsonFactory implements AwsJsonFactory {
         }
 
         @Override // com.amazonaws.util.json.AwsJsonReader
-        public void close() throws IOException {
+        public void close() {
             this.reader.close();
         }
     }
 
-    /* JADX INFO: renamed from: com.amazonaws.util.json.GsonFactory$1 */
-    static /* synthetic */ class C20361 {
+    /* JADX INFO: renamed from: com.amazonaws.util.json.GsonFactory$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$google$gson$stream$JsonToken;
 
         static {
@@ -158,7 +157,7 @@ final class GsonFactory implements AwsJsonFactory {
         if (jsonToken == null) {
             return null;
         }
-        switch (C20361.$SwitchMap$com$google$gson$stream$JsonToken[jsonToken.ordinal()]) {
+        switch (AnonymousClass1.$SwitchMap$com$google$gson$stream$JsonToken[jsonToken.ordinal()]) {
             case 1:
                 return AwsJsonToken.BEGIN_ARRAY;
             case 2:
@@ -192,73 +191,73 @@ final class GsonFactory implements AwsJsonFactory {
         }
 
         @Override // com.amazonaws.util.json.AwsJsonWriter
-        public AwsJsonWriter beginArray() throws IOException {
+        public AwsJsonWriter beginArray() {
             this.writer.beginArray();
             return this;
         }
 
         @Override // com.amazonaws.util.json.AwsJsonWriter
-        public AwsJsonWriter endArray() throws IOException {
+        public AwsJsonWriter endArray() {
             this.writer.endArray();
             return this;
         }
 
         @Override // com.amazonaws.util.json.AwsJsonWriter
-        public AwsJsonWriter beginObject() throws IOException {
+        public AwsJsonWriter beginObject() {
             this.writer.beginObject();
             return this;
         }
 
         @Override // com.amazonaws.util.json.AwsJsonWriter
-        public AwsJsonWriter endObject() throws IOException {
+        public AwsJsonWriter endObject() {
             this.writer.endObject();
             return this;
         }
 
         @Override // com.amazonaws.util.json.AwsJsonWriter
-        public AwsJsonWriter name(String str) throws IOException {
+        public AwsJsonWriter name(String str) {
             this.writer.name(str);
             return this;
         }
 
         @Override // com.amazonaws.util.json.AwsJsonWriter
-        public AwsJsonWriter value(String str) throws IOException {
+        public AwsJsonWriter value(String str) {
             this.writer.value(str);
             return this;
         }
 
         @Override // com.amazonaws.util.json.AwsJsonWriter
-        public AwsJsonWriter value(boolean z) throws IOException {
+        public AwsJsonWriter value(boolean z) {
             this.writer.value(z);
             return this;
         }
 
         @Override // com.amazonaws.util.json.AwsJsonWriter
-        public AwsJsonWriter value(double d) throws IOException {
+        public AwsJsonWriter value(double d) {
             this.writer.value(d);
             return this;
         }
 
         @Override // com.amazonaws.util.json.AwsJsonWriter
-        public AwsJsonWriter value(long j) throws IOException {
+        public AwsJsonWriter value(long j) {
             this.writer.value(j);
             return this;
         }
 
         @Override // com.amazonaws.util.json.AwsJsonWriter
-        public AwsJsonWriter value(Number number) throws IOException {
+        public AwsJsonWriter value(Number number) {
             this.writer.value(number);
             return this;
         }
 
         @Override // com.amazonaws.util.json.AwsJsonWriter
-        public AwsJsonWriter value(Date date) throws IOException {
+        public AwsJsonWriter value(Date date) {
             this.writer.value(BigDecimal.valueOf(date.getTime()).scaleByPowerOfTen(-3));
             return this;
         }
 
         @Override // com.amazonaws.util.json.AwsJsonWriter
-        public AwsJsonWriter value(ByteBuffer byteBuffer) throws IOException {
+        public AwsJsonWriter value(ByteBuffer byteBuffer) {
             byteBuffer.mark();
             int iRemaining = byteBuffer.remaining();
             byte[] bArr = new byte[iRemaining];
@@ -269,18 +268,18 @@ final class GsonFactory implements AwsJsonFactory {
         }
 
         @Override // com.amazonaws.util.json.AwsJsonWriter
-        public AwsJsonWriter value() throws IOException {
+        public AwsJsonWriter value() {
             this.writer.nullValue();
             return this;
         }
 
         @Override // com.amazonaws.util.json.AwsJsonWriter
-        public void flush() throws IOException {
+        public void flush() {
             this.writer.flush();
         }
 
         @Override // com.amazonaws.util.json.AwsJsonWriter
-        public void close() throws IOException {
+        public void close() {
             this.writer.close();
         }
     }

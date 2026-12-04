@@ -1,6 +1,5 @@
 package kotlinx.coroutines.flow;
 
-import ch.qos.logback.core.CoreConstants;
 import java.util.List;
 import kotlin.ResultKt;
 import kotlin.Unit;
@@ -9,11 +8,12 @@ import kotlin.coroutines.Continuation;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.coroutines.jvm.internal.Boxing;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
+import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.functions.Function3;
 import kotlinx.coroutines.DelayKt;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 final class StartedWhileSubscribed implements SharingStarted {
     private final long replayExpiration;
     private final long stopTimeout;
@@ -30,33 +30,31 @@ final class StartedWhileSubscribed implements SharingStarted {
         throw new IllegalArgumentException(("replayExpiration(" + j2 + " ms) cannot be negative").toString());
     }
 
-    /* JADX INFO: renamed from: kotlinx.coroutines.flow.StartedWhileSubscribed$command$1 */
-    static final class C74261 extends SuspendLambda implements Function3 {
+    /* JADX INFO: renamed from: kotlinx.coroutines.flow.StartedWhileSubscribed$command$1, reason: invalid class name */
+    static final class AnonymousClass1 extends SuspendLambda implements Function3 {
         /* synthetic */ int I$0;
         private /* synthetic */ Object L$0;
         int label;
 
-        C74261(Continuation continuation) {
+        AnonymousClass1(Continuation continuation) {
             super(3, continuation);
         }
 
-        @Override // kotlin.jvm.functions.Function3
         public /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2, Object obj3) {
             return invoke((FlowCollector) obj, ((Number) obj2).intValue(), (Continuation) obj3);
         }
 
         public final Object invoke(FlowCollector flowCollector, int i, Continuation continuation) {
-            C74261 c74261 = StartedWhileSubscribed.this.new C74261(continuation);
-            c74261.L$0 = flowCollector;
-            c74261.I$0 = i;
-            return c74261.invokeSuspend(Unit.INSTANCE);
+            AnonymousClass1 anonymousClass1 = StartedWhileSubscribed.this.new AnonymousClass1(continuation);
+            anonymousClass1.L$0 = flowCollector;
+            anonymousClass1.I$0 = i;
+            return anonymousClass1.invokeSuspend(Unit.INSTANCE);
         }
 
         /* JADX WARN: Code duplicated, block: B:26:0x0070  */
         /* JADX WARN: Code duplicated, block: B:28:0x007c A[RETURN] */
         /* JADX WARN: Code duplicated, block: B:31:0x008d A[RETURN] */
         /* JADX WARN: Code duplicated, block: B:34:0x009b A[RETURN] */
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             FlowCollector flowCollector;
             SharingCommand sharingCommand;
@@ -150,31 +148,28 @@ final class StartedWhileSubscribed implements SharingStarted {
 
     @Override // kotlinx.coroutines.flow.SharingStarted
     public Flow command(StateFlow stateFlow) {
-        return FlowKt.distinctUntilChanged(FlowKt.dropWhile(FlowKt.transformLatest(stateFlow, new C74261(null)), new C74272(null)));
+        return FlowKt.distinctUntilChanged(FlowKt.dropWhile(FlowKt.transformLatest(stateFlow, new AnonymousClass1(null)), new AnonymousClass2(null)));
     }
 
-    /* JADX INFO: renamed from: kotlinx.coroutines.flow.StartedWhileSubscribed$command$2 */
-    static final class C74272 extends SuspendLambda implements Function2 {
+    /* JADX INFO: renamed from: kotlinx.coroutines.flow.StartedWhileSubscribed$command$2, reason: invalid class name */
+    static final class AnonymousClass2 extends SuspendLambda implements Function2 {
         /* synthetic */ Object L$0;
         int label;
 
-        C74272(Continuation continuation) {
+        AnonymousClass2(Continuation continuation) {
             super(2, continuation);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Continuation create(Object obj, Continuation continuation) {
-            C74272 c74272 = new C74272(continuation);
-            c74272.L$0 = obj;
-            return c74272;
+            AnonymousClass2 anonymousClass2 = new AnonymousClass2(continuation);
+            anonymousClass2.L$0 = obj;
+            return anonymousClass2;
         }
 
-        @Override // kotlin.jvm.functions.Function2
         public final Object invoke(SharingCommand sharingCommand, Continuation continuation) {
-            return ((C74272) create(sharingCommand, continuation)).invokeSuspend(Unit.INSTANCE);
+            return create(sharingCommand, continuation).invokeSuspend(Unit.INSTANCE);
         }
 
-        @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
         public final Object invokeSuspend(Object obj) {
             IntrinsicsKt.getCOROUTINE_SUSPENDED();
             if (this.label != 0) {
@@ -193,7 +188,7 @@ final class StartedWhileSubscribed implements SharingStarted {
         if (this.replayExpiration < Long.MAX_VALUE) {
             listCreateListBuilder.add("replayExpiration=" + this.replayExpiration + "ms");
         }
-        return "SharingStarted.WhileSubscribed(" + CollectionsKt.joinToString$default(CollectionsKt.build(listCreateListBuilder), null, null, null, 0, null, null, 63, null) + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+        return "SharingStarted.WhileSubscribed(" + CollectionsKt.joinToString$default(CollectionsKt.build(listCreateListBuilder), (CharSequence) null, (CharSequence) null, (CharSequence) null, 0, (CharSequence) null, (Function1) null, 63, (Object) null) + ')';
     }
 
     public boolean equals(Object obj) {

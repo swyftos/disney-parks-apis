@@ -1,12 +1,13 @@
 package com.amazonaws.util;
 
+import com.allegion.analytics.tracker.AlAppCenterEventTracker;
 import com.amazonaws.internal.SdkFilterInputStream;
 import java.io.BufferedInputStream;
 import java.io.FilterInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 class NamespaceRemovingInputStream extends SdkFilterInputStream {
     private boolean hasRemovedNamespace;
     private final byte[] lookAheadData;
@@ -67,11 +68,11 @@ class NamespaceRemovingInputStream extends SdkFilterInputStream {
         if (!stringPrefixSlicer.removePrefix("xmlns")) {
             return -1;
         }
-        stringPrefixSlicer.removeRepeatingPrefix(" ");
+        stringPrefixSlicer.removeRepeatingPrefix(AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER);
         if (!stringPrefixSlicer.removePrefix("=")) {
             return -1;
         }
-        stringPrefixSlicer.removeRepeatingPrefix(" ");
+        stringPrefixSlicer.removeRepeatingPrefix(AlAppCenterEventTracker.APPCENTER_PROPERTY_DELIMETER);
         if (stringPrefixSlicer.removePrefix("\"") && stringPrefixSlicer.removePrefixEndingWith("\"")) {
             return str.length() - stringPrefixSlicer.getString().length();
         }
@@ -79,42 +80,40 @@ class NamespaceRemovingInputStream extends SdkFilterInputStream {
     }
 
     private static final class StringPrefixSlicer {
-
-        /* JADX INFO: renamed from: s */
-        private String f396s;
+        private String s;
 
         public StringPrefixSlicer(String str) {
-            this.f396s = str;
+            this.s = str;
         }
 
         public String getString() {
-            return this.f396s;
+            return this.s;
         }
 
         public boolean removePrefix(String str) {
-            if (!this.f396s.startsWith(str)) {
+            if (!this.s.startsWith(str)) {
                 return false;
             }
-            this.f396s = this.f396s.substring(str.length());
+            this.s = this.s.substring(str.length());
             return true;
         }
 
         public boolean removeRepeatingPrefix(String str) {
-            if (!this.f396s.startsWith(str)) {
+            if (!this.s.startsWith(str)) {
                 return false;
             }
-            while (this.f396s.startsWith(str)) {
-                this.f396s = this.f396s.substring(str.length());
+            while (this.s.startsWith(str)) {
+                this.s = this.s.substring(str.length());
             }
             return true;
         }
 
         public boolean removePrefixEndingWith(String str) {
-            int iIndexOf = this.f396s.indexOf(str);
+            int iIndexOf = this.s.indexOf(str);
             if (iIndexOf < 0) {
                 return false;
             }
-            this.f396s = this.f396s.substring(iIndexOf + str.length());
+            this.s = this.s.substring(iIndexOf + str.length());
             return true;
         }
     }

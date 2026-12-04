@@ -2,12 +2,12 @@ package io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.ser.impl
 
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.annotation.ObjectIdGenerator;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.SerializableString;
-import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.p103io.SerializedString;
+import io.cucumber.datatable.dependency.com.fasterxml.jackson.core.io.SerializedString;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.JavaType;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.JsonSerializer;
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.PropertyName;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class ObjectIdWriter {
     public final boolean alwaysAsId;
     public final ObjectIdGenerator<?> generator;

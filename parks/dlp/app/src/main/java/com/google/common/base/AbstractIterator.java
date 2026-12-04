@@ -3,7 +3,7 @@ package com.google.common.base;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 abstract class AbstractIterator implements Iterator {
     private Object next;
     private State state = State.NOT_READY;
@@ -25,8 +25,8 @@ abstract class AbstractIterator implements Iterator {
         return null;
     }
 
-    /* JADX INFO: renamed from: com.google.common.base.AbstractIterator$1 */
-    static /* synthetic */ class C37441 {
+    /* JADX INFO: renamed from: com.google.common.base.AbstractIterator$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] $SwitchMap$com$google$common$base$AbstractIterator$State;
 
         static {
@@ -46,7 +46,7 @@ abstract class AbstractIterator implements Iterator {
     @Override // java.util.Iterator
     public final boolean hasNext() {
         Preconditions.checkState(this.state != State.FAILED);
-        int i = C37441.$SwitchMap$com$google$common$base$AbstractIterator$State[this.state.ordinal()];
+        int i = AnonymousClass1.$SwitchMap$com$google$common$base$AbstractIterator$State[this.state.ordinal()];
         if (i == 1) {
             return false;
         }

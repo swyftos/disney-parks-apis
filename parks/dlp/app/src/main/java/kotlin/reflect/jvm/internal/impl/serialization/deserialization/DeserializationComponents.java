@@ -27,10 +27,11 @@ import kotlin.reflect.jvm.internal.impl.storage.StorageManager;
 import kotlin.reflect.jvm.internal.impl.types.DefaultTypeAttributeTranslator;
 import kotlin.reflect.jvm.internal.impl.types.TypeAttributeTranslator;
 import kotlin.reflect.jvm.internal.impl.types.checker.NewKotlinTypeChecker;
+import org.bouncycastle.asn1.cmp.PKIFailureInfo;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public final class DeserializationComponents {
     private final AdditionalClassPartsProvider additionalClassPartsProvider;
     private final AnnotationAndConstantLoader annotationAndConstantLoader;
@@ -54,10 +55,10 @@ public final class DeserializationComponents {
     private final StorageManager storageManager;
     private final List typeAttributeTranslators;
 
-    public DeserializationComponents(@NotNull StorageManager storageManager, @NotNull ModuleDescriptor moduleDescriptor, @NotNull DeserializationConfiguration configuration, @NotNull ClassDataFinder classDataFinder, @NotNull AnnotationAndConstantLoader<? extends AnnotationDescriptor, ? extends ConstantValue<?>> annotationAndConstantLoader, @NotNull PackageFragmentProvider packageFragmentProvider, @NotNull LocalClassifierTypeSettings localClassifierTypeSettings, @NotNull ErrorReporter errorReporter, @NotNull LookupTracker lookupTracker, @NotNull FlexibleTypeDeserializer flexibleTypeDeserializer, @NotNull Iterable<? extends ClassDescriptorFactory> fictitiousClassDescriptorFactories, @NotNull NotFoundClasses notFoundClasses, @NotNull ContractDeserializer contractDeserializer, @NotNull AdditionalClassPartsProvider additionalClassPartsProvider, @NotNull PlatformDependentDeclarationFilter platformDependentDeclarationFilter, @NotNull ExtensionRegistryLite extensionRegistryLite, @NotNull NewKotlinTypeChecker kotlinTypeChecker, @NotNull SamConversionResolver samConversionResolver, @NotNull List<? extends TypeAttributeTranslator> typeAttributeTranslators, @NotNull EnumEntriesDeserializationSupport enumEntriesDeserializationSupport) {
+    public DeserializationComponents(@NotNull StorageManager storageManager, @NotNull ModuleDescriptor moduleDescriptor, @NotNull DeserializationConfiguration deserializationConfiguration, @NotNull ClassDataFinder classDataFinder, @NotNull AnnotationAndConstantLoader<? extends AnnotationDescriptor, ? extends ConstantValue<?>> annotationAndConstantLoader, @NotNull PackageFragmentProvider packageFragmentProvider, @NotNull LocalClassifierTypeSettings localClassifierTypeSettings, @NotNull ErrorReporter errorReporter, @NotNull LookupTracker lookupTracker, @NotNull FlexibleTypeDeserializer flexibleTypeDeserializer, @NotNull Iterable<? extends ClassDescriptorFactory> iterable, @NotNull NotFoundClasses notFoundClasses, @NotNull ContractDeserializer contractDeserializer, @NotNull AdditionalClassPartsProvider additionalClassPartsProvider, @NotNull PlatformDependentDeclarationFilter platformDependentDeclarationFilter, @NotNull ExtensionRegistryLite extensionRegistryLite, @NotNull NewKotlinTypeChecker newKotlinTypeChecker, @NotNull SamConversionResolver samConversionResolver, @NotNull List<? extends TypeAttributeTranslator> list, @NotNull EnumEntriesDeserializationSupport enumEntriesDeserializationSupport) {
         Intrinsics.checkNotNullParameter(storageManager, "storageManager");
         Intrinsics.checkNotNullParameter(moduleDescriptor, "moduleDescriptor");
-        Intrinsics.checkNotNullParameter(configuration, "configuration");
+        Intrinsics.checkNotNullParameter(deserializationConfiguration, "configuration");
         Intrinsics.checkNotNullParameter(classDataFinder, "classDataFinder");
         Intrinsics.checkNotNullParameter(annotationAndConstantLoader, "annotationAndConstantLoader");
         Intrinsics.checkNotNullParameter(packageFragmentProvider, "packageFragmentProvider");
@@ -65,19 +66,19 @@ public final class DeserializationComponents {
         Intrinsics.checkNotNullParameter(errorReporter, "errorReporter");
         Intrinsics.checkNotNullParameter(lookupTracker, "lookupTracker");
         Intrinsics.checkNotNullParameter(flexibleTypeDeserializer, "flexibleTypeDeserializer");
-        Intrinsics.checkNotNullParameter(fictitiousClassDescriptorFactories, "fictitiousClassDescriptorFactories");
+        Intrinsics.checkNotNullParameter(iterable, "fictitiousClassDescriptorFactories");
         Intrinsics.checkNotNullParameter(notFoundClasses, "notFoundClasses");
         Intrinsics.checkNotNullParameter(contractDeserializer, "contractDeserializer");
         Intrinsics.checkNotNullParameter(additionalClassPartsProvider, "additionalClassPartsProvider");
         Intrinsics.checkNotNullParameter(platformDependentDeclarationFilter, "platformDependentDeclarationFilter");
         Intrinsics.checkNotNullParameter(extensionRegistryLite, "extensionRegistryLite");
-        Intrinsics.checkNotNullParameter(kotlinTypeChecker, "kotlinTypeChecker");
+        Intrinsics.checkNotNullParameter(newKotlinTypeChecker, "kotlinTypeChecker");
         Intrinsics.checkNotNullParameter(samConversionResolver, "samConversionResolver");
-        Intrinsics.checkNotNullParameter(typeAttributeTranslators, "typeAttributeTranslators");
+        Intrinsics.checkNotNullParameter(list, "typeAttributeTranslators");
         Intrinsics.checkNotNullParameter(enumEntriesDeserializationSupport, "enumEntriesDeserializationSupport");
         this.storageManager = storageManager;
         this.moduleDescriptor = moduleDescriptor;
-        this.configuration = configuration;
+        this.configuration = deserializationConfiguration;
         this.classDataFinder = classDataFinder;
         this.annotationAndConstantLoader = annotationAndConstantLoader;
         this.packageFragmentProvider = packageFragmentProvider;
@@ -85,15 +86,15 @@ public final class DeserializationComponents {
         this.errorReporter = errorReporter;
         this.lookupTracker = lookupTracker;
         this.flexibleTypeDeserializer = flexibleTypeDeserializer;
-        this.fictitiousClassDescriptorFactories = fictitiousClassDescriptorFactories;
+        this.fictitiousClassDescriptorFactories = iterable;
         this.notFoundClasses = notFoundClasses;
         this.contractDeserializer = contractDeserializer;
         this.additionalClassPartsProvider = additionalClassPartsProvider;
         this.platformDependentDeclarationFilter = platformDependentDeclarationFilter;
         this.extensionRegistryLite = extensionRegistryLite;
-        this.kotlinTypeChecker = kotlinTypeChecker;
+        this.kotlinTypeChecker = newKotlinTypeChecker;
         this.samConversionResolver = samConversionResolver;
-        this.typeAttributeTranslators = typeAttributeTranslators;
+        this.typeAttributeTranslators = list;
         this.enumEntriesDeserializationSupport = enumEntriesDeserializationSupport;
         this.classDeserializer = new ClassDeserializer(this);
     }
@@ -164,7 +165,7 @@ public final class DeserializationComponents {
     }
 
     public /* synthetic */ DeserializationComponents(StorageManager storageManager, ModuleDescriptor moduleDescriptor, DeserializationConfiguration deserializationConfiguration, ClassDataFinder classDataFinder, AnnotationAndConstantLoader annotationAndConstantLoader, PackageFragmentProvider packageFragmentProvider, LocalClassifierTypeSettings localClassifierTypeSettings, ErrorReporter errorReporter, LookupTracker lookupTracker, FlexibleTypeDeserializer flexibleTypeDeserializer, Iterable iterable, NotFoundClasses notFoundClasses, ContractDeserializer contractDeserializer, AdditionalClassPartsProvider additionalClassPartsProvider, PlatformDependentDeclarationFilter platformDependentDeclarationFilter, ExtensionRegistryLite extensionRegistryLite, NewKotlinTypeChecker newKotlinTypeChecker, SamConversionResolver samConversionResolver, List list, EnumEntriesDeserializationSupport enumEntriesDeserializationSupport, int i, DefaultConstructorMarker defaultConstructorMarker) {
-        this(storageManager, moduleDescriptor, deserializationConfiguration, classDataFinder, annotationAndConstantLoader, packageFragmentProvider, localClassifierTypeSettings, errorReporter, lookupTracker, flexibleTypeDeserializer, iterable, notFoundClasses, contractDeserializer, (i & 8192) != 0 ? AdditionalClassPartsProvider.None.INSTANCE : additionalClassPartsProvider, (i & 16384) != 0 ? PlatformDependentDeclarationFilter.All.INSTANCE : platformDependentDeclarationFilter, extensionRegistryLite, (65536 & i) != 0 ? NewKotlinTypeChecker.Companion.getDefault() : newKotlinTypeChecker, samConversionResolver, (262144 & i) != 0 ? CollectionsKt.listOf(DefaultTypeAttributeTranslator.INSTANCE) : list, (i & 524288) != 0 ? EnumEntriesDeserializationSupport.Default.INSTANCE : enumEntriesDeserializationSupport);
+        this(storageManager, moduleDescriptor, deserializationConfiguration, classDataFinder, annotationAndConstantLoader, packageFragmentProvider, localClassifierTypeSettings, errorReporter, lookupTracker, flexibleTypeDeserializer, iterable, notFoundClasses, contractDeserializer, (i & 8192) != 0 ? AdditionalClassPartsProvider.None.INSTANCE : additionalClassPartsProvider, (i & 16384) != 0 ? PlatformDependentDeclarationFilter.All.INSTANCE : platformDependentDeclarationFilter, extensionRegistryLite, (65536 & i) != 0 ? NewKotlinTypeChecker.Companion.getDefault() : newKotlinTypeChecker, samConversionResolver, (262144 & i) != 0 ? CollectionsKt.listOf(DefaultTypeAttributeTranslator.INSTANCE) : list, (i & PKIFailureInfo.signerNotTrusted) != 0 ? EnumEntriesDeserializationSupport.Default.INSTANCE : enumEntriesDeserializationSupport);
     }
 
     @NotNull
@@ -209,12 +210,12 @@ public final class DeserializationComponents {
     }
 
     @NotNull
-    public final DeserializationContext createContext(@NotNull PackageFragmentDescriptor descriptor, @NotNull NameResolver nameResolver, @NotNull TypeTable typeTable, @NotNull VersionRequirementTable versionRequirementTable, @NotNull BinaryVersion metadataVersion, @Nullable DeserializedContainerSource deserializedContainerSource) {
-        Intrinsics.checkNotNullParameter(descriptor, "descriptor");
+    public final DeserializationContext createContext(@NotNull PackageFragmentDescriptor packageFragmentDescriptor, @NotNull NameResolver nameResolver, @NotNull TypeTable typeTable, @NotNull VersionRequirementTable versionRequirementTable, @NotNull BinaryVersion binaryVersion, @Nullable DeserializedContainerSource deserializedContainerSource) {
+        Intrinsics.checkNotNullParameter(packageFragmentDescriptor, "descriptor");
         Intrinsics.checkNotNullParameter(nameResolver, "nameResolver");
         Intrinsics.checkNotNullParameter(typeTable, "typeTable");
         Intrinsics.checkNotNullParameter(versionRequirementTable, "versionRequirementTable");
-        Intrinsics.checkNotNullParameter(metadataVersion, "metadataVersion");
-        return new DeserializationContext(this, nameResolver, descriptor, typeTable, versionRequirementTable, metadataVersion, deserializedContainerSource, null, CollectionsKt.emptyList());
+        Intrinsics.checkNotNullParameter(binaryVersion, "metadataVersion");
+        return new DeserializationContext(this, nameResolver, packageFragmentDescriptor, typeTable, versionRequirementTable, binaryVersion, deserializedContainerSource, null, CollectionsKt.emptyList());
     }
 }

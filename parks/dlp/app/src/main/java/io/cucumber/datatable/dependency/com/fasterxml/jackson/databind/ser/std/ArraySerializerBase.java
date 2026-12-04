@@ -14,7 +14,7 @@ import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.ser.Conta
 import io.cucumber.datatable.dependency.com.fasterxml.jackson.databind.ser.ContextualSerializer;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public abstract class ArraySerializerBase<T> extends ContainerSerializer<T> implements ContextualSerializer {
     protected final BeanProperty _property;
     protected final Boolean _unwrapSingle;

@@ -5,7 +5,7 @@ import java.util.Map;
 import java.util.Set;
 import org.slf4j.spi.MDCAdapter;
 
-/* JADX INFO: loaded from: classes7.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class BasicMDCAdapter implements MDCAdapter {
     private InheritableThreadLocal inheritableThreadLocal = new InheritableThreadLocal() { // from class: org.slf4j.helpers.BasicMDCAdapter.1
         /* JADX INFO: Access modifiers changed from: protected */

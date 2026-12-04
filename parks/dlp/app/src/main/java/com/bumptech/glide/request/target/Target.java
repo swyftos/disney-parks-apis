@@ -7,7 +7,7 @@ import com.bumptech.glide.manager.LifecycleListener;
 import com.bumptech.glide.request.Request;
 import com.bumptech.glide.request.transition.Transition;
 
-/* JADX INFO: loaded from: classes2.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes2.dex */
 public interface Target<R> extends LifecycleListener {
     public static final int SIZE_ORIGINAL = Integer.MIN_VALUE;
 

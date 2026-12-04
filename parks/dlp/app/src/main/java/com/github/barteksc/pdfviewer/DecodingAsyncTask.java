@@ -6,7 +6,7 @@ import io.legere.pdfiumandroid.PdfiumCore;
 import io.legere.pdfiumandroid.util.Size;
 import java.lang.ref.WeakReference;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 class DecodingAsyncTask extends AsyncTask {
     private boolean cancelled = false;
     private DocumentSource docSource;

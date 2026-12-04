@@ -4,7 +4,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RestrictTo;
 import androidx.annotation.Size;
-import androidx.collection.ScatterMapKt;
+import com.google.firebase.messaging.Constants;
 import com.urbanairship.UALog;
 import com.urbanairship.analytics.ConversionData;
 import com.urbanairship.analytics.Event;
@@ -18,7 +18,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.Locale;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 public class RegionEvent extends Event implements JsonSerializable {
     public static final int BOUNDARY_EVENT_ENTER = 1;
     public static final int BOUNDARY_EVENT_EXIT = 2;
@@ -84,14 +84,13 @@ public class RegionEvent extends Event implements JsonSerializable {
         return createEventData();
     }
 
-    @Override // com.urbanairship.json.JsonSerializable
     @NonNull
     public JsonValue toJsonValue() {
         return createEventData().toJsonValue();
     }
 
     private JsonMap createEventData() {
-        JsonMap.Builder builderPut = JsonMap.newBuilder().put(REGION_ID, this.regionId).put("source", this.source).put("action", this.boundaryEvent == 1 ? "enter" : "exit");
+        JsonMap.Builder builderPut = JsonMap.newBuilder().put(REGION_ID, this.regionId).put(Constants.ScionAnalytics.PARAM_SOURCE, this.source).put("action", this.boundaryEvent == 1 ? "enter" : "exit");
         ProximityRegion proximityRegion = this.proximityRegion;
         if (proximityRegion != null && proximityRegion.isValid()) {
             JsonMap.Builder builderPutOpt = JsonMap.newBuilder().put("proximity_id", this.proximityRegion.getProximityId()).put("major", this.proximityRegion.getMajor()).put("minor", this.proximityRegion.getMinor()).putOpt("rssi", this.proximityRegion.getRssi());
@@ -128,22 +127,22 @@ public class RegionEvent extends Event implements JsonSerializable {
     public boolean isValid() {
         String str = this.regionId;
         if (str == null || this.source == null) {
-            UALog.m1744e("The region ID and source must not be null.", new Object[0]);
+            UALog.e("The region ID and source must not be null.", new Object[0]);
             return false;
         }
         if (!regionEventCharacterCountIsValid(str)) {
-            UALog.m1744e("The region ID must not be greater than %s or less than %s characters in length.", 255, 1);
+            UALog.e("The region ID must not be greater than %s or less than %s characters in length.", 255, 1);
             return false;
         }
         if (!regionEventCharacterCountIsValid(this.source)) {
-            UALog.m1744e("The source must not be greater than %s or less than %s characters in length.", 255, 1);
+            UALog.e("The source must not be greater than %s or less than %s characters in length.", 255, 1);
             return false;
         }
         int i = this.boundaryEvent;
         if (i >= 1 && i <= 2) {
             return true;
         }
-        UALog.m1744e("The boundary event must either be an entrance (%s) or an exit (%s).", 1, 2);
+        UALog.e("The boundary event must either be an entrance (%s) or an exit (%s).", 1, 2);
         return false;
     }
 
@@ -158,13 +157,13 @@ public class RegionEvent extends Event implements JsonSerializable {
         }
 
         @NonNull
-        public Builder setRegionId(@NonNull @Size(max = ScatterMapKt.Sentinel, min = 1) String str) {
+        public Builder setRegionId(@NonNull @Size(max = 255, min = 1) String str) {
             this.regionId = str;
             return this;
         }
 
         @NonNull
-        public Builder setSource(@NonNull @Size(max = ScatterMapKt.Sentinel, min = 1) String str) {
+        public Builder setSource(@NonNull @Size(max = 255, min = 1) String str) {
             this.source = str;
             return this;
         }

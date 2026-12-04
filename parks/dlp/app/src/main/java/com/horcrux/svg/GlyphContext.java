@@ -1,11 +1,10 @@
 package com.horcrux.svg;
 
-import androidx.camera.video.AudioStats;
 import com.facebook.react.bridge.ReadableMap;
 import java.util.ArrayList;
 import javax.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes4.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes4.dex */
 class GlyphContext {
     private double mDX;
     private int mDXIndex;
@@ -33,18 +32,14 @@ class GlyphContext {
     private final float mScale;
     private int mTop;
     private final float mWidth;
-
-    /* JADX INFO: renamed from: mX */
-    private double f3622mX;
+    private double mX;
     private int mXIndex;
     private final ArrayList<Integer> mXIndices;
     private SVGLength[] mXs;
     private final ArrayList<SVGLength[]> mXsContext;
     private int mXsIndex;
     private final ArrayList<Integer> mXsIndices;
-
-    /* JADX INFO: renamed from: mY */
-    private double f3623mY;
+    private double mY;
     private int mYIndex;
     private final ArrayList<Integer> mYIndices;
     private SVGLength[] mYs;
@@ -96,7 +91,7 @@ class GlyphContext {
         this.mYs = new SVGLength[0];
         this.mDXs = new SVGLength[0];
         this.mDYs = new SVGLength[0];
-        this.mRs = new double[]{AudioStats.AUDIO_AMPLITUDE_NONE};
+        this.mRs = new double[]{0.0d};
         this.mXIndex = -1;
         this.mYIndex = -1;
         this.mDXIndex = -1;
@@ -130,10 +125,10 @@ class GlyphContext {
         this.mDXIndex = -1;
         this.mYIndex = -1;
         this.mXIndex = -1;
-        this.mDY = AudioStats.AUDIO_AMPLITUDE_NONE;
-        this.mDX = AudioStats.AUDIO_AMPLITUDE_NONE;
-        this.f3623mY = AudioStats.AUDIO_AMPLITUDE_NONE;
-        this.f3622mX = AudioStats.AUDIO_AMPLITUDE_NONE;
+        this.mDY = 0.0d;
+        this.mDX = 0.0d;
+        this.mY = 0.0d;
+        this.mX = 0.0d;
     }
 
     FontData getFont() {
@@ -300,12 +295,12 @@ class GlyphContext {
         int i = this.mXIndex + 1;
         SVGLength[] sVGLengthArr = this.mXs;
         if (i < sVGLengthArr.length) {
-            this.mDX = AudioStats.AUDIO_AMPLITUDE_NONE;
+            this.mDX = 0.0d;
             this.mXIndex = i;
-            this.f3622mX = PropHelper.fromRelative(sVGLengthArr[i], this.mWidth, AudioStats.AUDIO_AMPLITUDE_NONE, this.mScale, this.mFontSize);
+            this.mX = PropHelper.fromRelative(sVGLengthArr[i], this.mWidth, 0.0d, this.mScale, this.mFontSize);
         }
-        double d2 = this.f3622mX + d;
-        this.f3622mX = d2;
+        double d2 = this.mX + d;
+        this.mX = d2;
         return d2;
     }
 
@@ -314,11 +309,11 @@ class GlyphContext {
         int i = this.mYIndex + 1;
         SVGLength[] sVGLengthArr = this.mYs;
         if (i < sVGLengthArr.length) {
-            this.mDY = AudioStats.AUDIO_AMPLITUDE_NONE;
+            this.mDY = 0.0d;
             this.mYIndex = i;
-            this.f3623mY = PropHelper.fromRelative(sVGLengthArr[i], this.mHeight, AudioStats.AUDIO_AMPLITUDE_NONE, this.mScale, this.mFontSize);
+            this.mY = PropHelper.fromRelative(sVGLengthArr[i], this.mHeight, 0.0d, this.mScale, this.mFontSize);
         }
-        return this.f3623mY;
+        return this.mY;
     }
 
     double nextDeltaX() {
@@ -327,7 +322,7 @@ class GlyphContext {
         SVGLength[] sVGLengthArr = this.mDXs;
         if (i < sVGLengthArr.length) {
             this.mDXIndex = i;
-            this.mDX += PropHelper.fromRelative(sVGLengthArr[i], this.mWidth, AudioStats.AUDIO_AMPLITUDE_NONE, this.mScale, this.mFontSize);
+            this.mDX += PropHelper.fromRelative(sVGLengthArr[i], this.mWidth, 0.0d, this.mScale, this.mFontSize);
         }
         return this.mDX;
     }
@@ -338,7 +333,7 @@ class GlyphContext {
         SVGLength[] sVGLengthArr = this.mDYs;
         if (i < sVGLengthArr.length) {
             this.mDYIndex = i;
-            this.mDY += PropHelper.fromRelative(sVGLengthArr[i], this.mHeight, AudioStats.AUDIO_AMPLITUDE_NONE, this.mScale, this.mFontSize);
+            this.mDY += PropHelper.fromRelative(sVGLengthArr[i], this.mHeight, 0.0d, this.mScale, this.mFontSize);
         }
         return this.mDY;
     }

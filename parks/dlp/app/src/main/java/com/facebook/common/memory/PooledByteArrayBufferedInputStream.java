@@ -4,11 +4,12 @@ import com.facebook.common.internal.Preconditions;
 import com.facebook.common.logging.FLog;
 import com.facebook.common.references.ResourceReleaser;
 import com.facebook.infer.annotation.Nullsafe;
+import com.fasterxml.jackson.dataformat.cbor.CBORConstants;
 import java.io.IOException;
 import java.io.InputStream;
 import javax.annotation.concurrent.NotThreadSafe;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @NotThreadSafe
 @Nullsafe(Nullsafe.Mode.LOCAL)
 public class PooledByteArrayBufferedInputStream extends InputStream {
@@ -35,7 +36,7 @@ public class PooledByteArrayBufferedInputStream extends InputStream {
         byte[] bArr = this.mByteArray;
         int i = this.mBufferOffset;
         this.mBufferOffset = i + 1;
-        return bArr[i] & 255;
+        return bArr[i] & CBORConstants.BYTE_BREAK;
     }
 
     @Override // java.io.InputStream
@@ -104,7 +105,7 @@ public class PooledByteArrayBufferedInputStream extends InputStream {
 
     protected void finalize() throws Throwable {
         if (!this.mClosed) {
-            FLog.m1291e("PooledByteInputStream", "Finalized without closing");
+            FLog.e("PooledByteInputStream", "Finalized without closing");
             close();
         }
         super.finalize();

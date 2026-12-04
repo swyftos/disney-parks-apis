@@ -8,7 +8,7 @@ import java.lang.annotation.Target;
 import java.lang.reflect.Member;
 import java.lang.reflect.Modifier;
 
-/* JADX INFO: loaded from: classes3.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes3.dex */
 @JacksonAnnotation
 @Target({ElementType.ANNOTATION_TYPE, ElementType.TYPE})
 @Retention(RetentionPolicy.RUNTIME)
@@ -32,7 +32,7 @@ public @interface JsonAutoDetect {
         DEFAULT;
 
         public boolean isVisible(Member member) {
-            int i = C33311.f3405x23d16a11[ordinal()];
+            int i = AnonymousClass1.$SwitchMap$com$fasterxml$jackson$annotation$JsonAutoDetect$Visibility[ordinal()];
             if (i == 1) {
                 return true;
             }
@@ -94,7 +94,7 @@ public @interface JsonAutoDetect {
             Visibility visibility3;
             Visibility visibility4;
             Visibility visibility5 = Visibility.DEFAULT;
-            int i = C33311.$SwitchMap$com$fasterxml$jackson$annotation$PropertyAccessor[propertyAccessor.ordinal()];
+            int i = AnonymousClass1.$SwitchMap$com$fasterxml$jackson$annotation$PropertyAccessor[propertyAccessor.ordinal()];
             if (i != 1) {
                 if (i == 2) {
                     visibility3 = visibility5;
@@ -259,11 +259,9 @@ public @interface JsonAutoDetect {
         }
     }
 
-    /* JADX INFO: renamed from: com.fasterxml.jackson.annotation.JsonAutoDetect$1 */
-    static /* synthetic */ class C33311 {
-
-        /* JADX INFO: renamed from: $SwitchMap$com$fasterxml$jackson$annotation$JsonAutoDetect$Visibility */
-        static final /* synthetic */ int[] f3405x23d16a11;
+    /* JADX INFO: renamed from: com.fasterxml.jackson.annotation.JsonAutoDetect$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
+        static final /* synthetic */ int[] $SwitchMap$com$fasterxml$jackson$annotation$JsonAutoDetect$Visibility;
         static final /* synthetic */ int[] $SwitchMap$com$fasterxml$jackson$annotation$PropertyAccessor;
 
         static {
@@ -298,25 +296,25 @@ public @interface JsonAutoDetect {
             } catch (NoSuchFieldError unused7) {
             }
             int[] iArr2 = new int[Visibility.values().length];
-            f3405x23d16a11 = iArr2;
+            $SwitchMap$com$fasterxml$jackson$annotation$JsonAutoDetect$Visibility = iArr2;
             try {
                 iArr2[Visibility.ANY.ordinal()] = 1;
             } catch (NoSuchFieldError unused8) {
             }
             try {
-                f3405x23d16a11[Visibility.NONE.ordinal()] = 2;
+                $SwitchMap$com$fasterxml$jackson$annotation$JsonAutoDetect$Visibility[Visibility.NONE.ordinal()] = 2;
             } catch (NoSuchFieldError unused9) {
             }
             try {
-                f3405x23d16a11[Visibility.NON_PRIVATE.ordinal()] = 3;
+                $SwitchMap$com$fasterxml$jackson$annotation$JsonAutoDetect$Visibility[Visibility.NON_PRIVATE.ordinal()] = 3;
             } catch (NoSuchFieldError unused10) {
             }
             try {
-                f3405x23d16a11[Visibility.PROTECTED_AND_PUBLIC.ordinal()] = 4;
+                $SwitchMap$com$fasterxml$jackson$annotation$JsonAutoDetect$Visibility[Visibility.PROTECTED_AND_PUBLIC.ordinal()] = 4;
             } catch (NoSuchFieldError unused11) {
             }
             try {
-                f3405x23d16a11[Visibility.PUBLIC_ONLY.ordinal()] = 5;
+                $SwitchMap$com$fasterxml$jackson$annotation$JsonAutoDetect$Visibility[Visibility.PUBLIC_ONLY.ordinal()] = 5;
             } catch (NoSuchFieldError unused12) {
             }
         }

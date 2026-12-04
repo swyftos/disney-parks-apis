@@ -6,7 +6,7 @@ import org.bouncycastle.crypto.DataLengthException;
 import org.bouncycastle.crypto.OutputLengthException;
 import org.bouncycastle.crypto.params.KeyParameter;
 
-/* JADX INFO: loaded from: classes6.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes6.dex */
 public class SkipjackEngine implements BlockCipher {
     static short[] ftable = {163, 215, 9, 131, 248, 72, 246, 244, 179, 33, 21, 120, 153, 177, 175, 249, 231, 45, 77, 138, 206, 76, 202, 46, 82, 149, 217, 30, 78, 56, 68, 40, 10, 223, 2, 160, 23, 241, 96, 104, 18, 183, 122, 195, 233, 250, 61, 83, 150, 132, 107, 186, 242, 99, 154, 25, 124, 174, 229, 245, 247, 22, 106, 162, 57, 182, 123, 15, 193, 147, 129, 27, 238, 180, 26, 234, 208, 145, 47, 184, 85, 185, 218, 133, 63, 65, 191, 224, 90, 88, 128, 95, 102, 11, 216, 144, 53, 213, 192, 167, 51, 6, 101, 105, 69, 0, 148, 86, 109, 152, 155, 118, 151, 252, 178, 194, 176, 254, 219, 32, 225, 235, 214, 228, 221, 71, 74, 29, 66, 237, 158, 110, 73, 60, 205, 67, 39, 210, 7, 212, 222, 199, 103, 24, 137, 203, 48, 31, 141, 198, 143, 170, 200, 116, 220, 201, 93, 92, 49, 164, 112, 136, 97, 44, 159, 13, 43, 135, 80, 130, 84, 100, 38, 125, 3, 64, 52, 75, 28, 115, 209, 196, 253, 59, 204, 251, 127, 171, 230, 62, 91, 165, 173, 4, 35, 156, 20, 81, 34, 240, 41, 121, 113, 126, 255, 140, 14, 226, 12, 239, 188, 114, 117, 111, 55, 161, 236, 211, 142, 98, 139, 134, 16, 232, 8, 119, 17, 190, 146, 79, 36, 197, 50, 54, 157, 207, 243, 166, 187, 172, 94, 108, 169, 19, 87, 37, 181, 227, 189, 168, 58, 1, 5, 89, 42, 70};
     private boolean encrypting;
@@ -15,8 +15,7 @@ public class SkipjackEngine implements BlockCipher {
     private int[] key2;
     private int[] key3;
 
-    /* JADX INFO: renamed from: g */
-    private int m2079g(int i, int i2) {
+    private int g(int i, int i2) {
         int i3 = (i2 >> 8) & 255;
         int i4 = i2 & 255;
         short[] sArr = ftable;
@@ -26,8 +25,7 @@ public class SkipjackEngine implements BlockCipher {
         return (i7 << 8) + (sArr[this.key3[i] ^ i7] ^ i6);
     }
 
-    /* JADX INFO: renamed from: h */
-    private int m2080h(int i, int i2) {
+    private int h(int i, int i2) {
         int i3 = i2 & 255;
         int i4 = (i2 >> 8) & 255;
         short[] sArr = ftable;
@@ -46,25 +44,25 @@ public class SkipjackEngine implements BlockCipher {
         for (int i8 = 0; i8 < 2; i8++) {
             int i9 = 0;
             while (i9 < 8) {
-                int iM2080h = m2080h(i7, i4);
-                int i10 = (i5 ^ iM2080h) ^ (i7 + 1);
+                int iH = h(i7, i4);
+                int i10 = (i5 ^ iH) ^ (i7 + 1);
                 i7--;
                 i9++;
                 int i11 = i6;
                 i6 = i3;
-                i3 = iM2080h;
+                i3 = iH;
                 i4 = i10;
                 i5 = i11;
             }
             int i12 = 0;
             while (i12 < 8) {
                 int i13 = (i3 ^ i4) ^ (i7 + 1);
-                int iM2080h2 = m2080h(i7, i4);
+                int iH2 = h(i7, i4);
                 i7--;
                 i12++;
                 int i14 = i6;
                 i6 = i13;
-                i3 = iM2080h2;
+                i3 = iH2;
                 i4 = i5;
                 i5 = i14;
             }
@@ -89,12 +87,12 @@ public class SkipjackEngine implements BlockCipher {
         for (int i8 = 0; i8 < 2; i8++) {
             int i9 = 0;
             while (i9 < 8) {
-                int iM2079g = m2079g(i7, i3);
+                int iG = g(i7, i3);
                 i7++;
                 i9++;
                 int i10 = i4;
-                i4 = iM2079g;
-                i3 = (i6 ^ iM2079g) ^ i7;
+                i4 = iG;
+                i3 = (i6 ^ iG) ^ i7;
                 i6 = i5;
                 i5 = i10;
             }
@@ -102,10 +100,10 @@ public class SkipjackEngine implements BlockCipher {
             while (i11 < 8) {
                 int i12 = i7 + 1;
                 int i13 = (i4 ^ i3) ^ i12;
-                int iM2079g2 = m2079g(i7, i3);
+                int iG2 = g(i7, i3);
                 i11++;
                 i7 = i12;
-                i4 = iM2079g2;
+                i4 = iG2;
                 i3 = i6;
                 i6 = i5;
                 i5 = i13;

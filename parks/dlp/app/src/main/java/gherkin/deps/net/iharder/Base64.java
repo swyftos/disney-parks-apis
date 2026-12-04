@@ -1,8 +1,5 @@
 package gherkin.deps.net.iharder;
 
-import androidx.core.view.MotionEventCompat;
-import com.fasterxml.jackson.dataformat.cbor.CBORConstants;
-import com.google.common.base.Ascii;
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
 import java.io.ByteArrayInputStream;
@@ -22,10 +19,10 @@ import java.nio.ByteBuffer;
 import java.nio.CharBuffer;
 import java.util.zip.GZIPInputStream;
 import java.util.zip.GZIPOutputStream;
-import okio.Utf8;
-import org.apache.commons.codec.CharEncoding;
+import kotlin.UByte;
+import kotlin.io.ConstantsKt;
 
-/* JADX INFO: loaded from: classes5.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public class Base64 {
     public static final int DECODE = 0;
     public static final int DONT_GUNZIP = 4;
@@ -35,12 +32,12 @@ public class Base64 {
     public static final int NO_OPTIONS = 0;
     public static final int ORDERED = 32;
     public static final int URL_SAFE = 16;
-    private static final byte[] _STANDARD_ALPHABET = {65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, CBORConstants.BYTE_STRING_1BYTE_LEN, CBORConstants.BYTE_STRING_2BYTE_LEN, 122, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 43, 47};
-    private static final byte[] _STANDARD_DECODABET = {-9, -9, -9, -9, -9, -9, -9, -9, -9, -5, -5, -9, -9, -5, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -5, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, 62, -9, -9, -9, Utf8.REPLACEMENT_BYTE, 52, 53, 54, 55, 56, 57, 58, 59, 60, kotlin.p163io.encoding.Base64.padSymbol, -9, -9, -9, -1, -9, -9, -9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, Ascii.f3535VT, Ascii.f3524FF, Ascii.f3522CR, Ascii.f3532SO, Ascii.f3531SI, Ascii.DLE, 17, Ascii.DC2, 19, Ascii.DC4, Ascii.NAK, Ascii.SYN, Ascii.ETB, Ascii.CAN, Ascii.f3523EM, -9, -9, -9, -9, -9, -9, Ascii.SUB, Ascii.ESC, Ascii.f3525FS, Ascii.f3526GS, Ascii.f3530RS, Ascii.f3534US, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9};
-    private static final byte[] _URL_SAFE_ALPHABET = {65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, CBORConstants.BYTE_STRING_1BYTE_LEN, CBORConstants.BYTE_STRING_2BYTE_LEN, 122, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 45, 95};
-    private static final byte[] _URL_SAFE_DECODABET = {-9, -9, -9, -9, -9, -9, -9, -9, -9, -5, -5, -9, -9, -5, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -5, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, 62, -9, -9, 52, 53, 54, 55, 56, 57, 58, 59, 60, kotlin.p163io.encoding.Base64.padSymbol, -9, -9, -9, -1, -9, -9, -9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, Ascii.f3535VT, Ascii.f3524FF, Ascii.f3522CR, Ascii.f3532SO, Ascii.f3531SI, Ascii.DLE, 17, Ascii.DC2, 19, Ascii.DC4, Ascii.NAK, Ascii.SYN, Ascii.ETB, Ascii.CAN, Ascii.f3523EM, -9, -9, -9, -9, Utf8.REPLACEMENT_BYTE, -9, Ascii.SUB, Ascii.ESC, Ascii.f3525FS, Ascii.f3526GS, Ascii.f3530RS, Ascii.f3534US, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9};
-    private static final byte[] _ORDERED_ALPHABET = {45, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 95, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, CBORConstants.BYTE_STRING_1BYTE_LEN, CBORConstants.BYTE_STRING_2BYTE_LEN, 122};
-    private static final byte[] _ORDERED_DECODABET = {-9, -9, -9, -9, -9, -9, -9, -9, -9, -5, -5, -9, -9, -5, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -5, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, 0, -9, -9, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, -9, -9, -9, -1, -9, -9, -9, Ascii.f3535VT, Ascii.f3524FF, Ascii.f3522CR, Ascii.f3532SO, Ascii.f3531SI, Ascii.DLE, 17, Ascii.DC2, 19, Ascii.DC4, Ascii.NAK, Ascii.SYN, Ascii.ETB, Ascii.CAN, Ascii.f3523EM, Ascii.SUB, Ascii.ESC, Ascii.f3525FS, Ascii.f3526GS, Ascii.f3530RS, Ascii.f3534US, 32, 33, 34, 35, 36, -9, -9, -9, -9, 37, -9, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, kotlin.p163io.encoding.Base64.padSymbol, 62, Utf8.REPLACEMENT_BYTE, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9};
+    private static final byte[] _STANDARD_ALPHABET = {65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 43, 47};
+    private static final byte[] _STANDARD_DECODABET = {-9, -9, -9, -9, -9, -9, -9, -9, -9, -5, -5, -9, -9, -5, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -5, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, 62, -9, -9, -9, 63, 52, 53, 54, 55, 56, 57, 58, 59, 60, kotlin.io.encoding.Base64.padSymbol, -9, -9, -9, -1, -9, -9, -9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, -9, -9, -9, -9, -9, -9, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9};
+    private static final byte[] _URL_SAFE_ALPHABET = {65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 45, 95};
+    private static final byte[] _URL_SAFE_DECODABET = {-9, -9, -9, -9, -9, -9, -9, -9, -9, -5, -5, -9, -9, -5, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -5, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, 62, -9, -9, 52, 53, 54, 55, 56, 57, 58, 59, 60, kotlin.io.encoding.Base64.padSymbol, -9, -9, -9, -1, -9, -9, -9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, -9, -9, -9, -9, 63, -9, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9};
+    private static final byte[] _ORDERED_ALPHABET = {45, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 95, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122};
+    private static final byte[] _ORDERED_DECODABET = {-9, -9, -9, -9, -9, -9, -9, -9, -9, -5, -5, -9, -9, -5, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -5, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, 0, -9, -9, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, -9, -9, -9, -1, -9, -9, -9, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, -9, -9, -9, -9, 37, -9, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, kotlin.io.encoding.Base64.padSymbol, 62, 63, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9, -9};
 
     private static final byte[] getAlphabet(int i) {
         if ((i & 16) == 16) {
@@ -72,19 +69,19 @@ public class Base64 {
     /* JADX INFO: Access modifiers changed from: private */
     public static byte[] encode3to4(byte[] bArr, int i, int i2, byte[] bArr2, int i3, int i4) {
         byte[] alphabet = getAlphabet(i4);
-        int i5 = (i2 > 0 ? (bArr[i] << Ascii.CAN) >>> 8 : 0) | (i2 > 1 ? (bArr[i + 1] << Ascii.CAN) >>> 16 : 0) | (i2 > 2 ? (bArr[i + 2] << Ascii.CAN) >>> 24 : 0);
+        int i5 = (i2 > 0 ? (bArr[i] << 24) >>> 8 : 0) | (i2 > 1 ? (bArr[i + 1] << 24) >>> 16 : 0) | (i2 > 2 ? (bArr[i + 2] << 24) >>> 24 : 0);
         if (i2 == 1) {
             bArr2[i3] = alphabet[i5 >>> 18];
             bArr2[i3 + 1] = alphabet[(i5 >>> 12) & 63];
-            bArr2[i3 + 2] = kotlin.p163io.encoding.Base64.padSymbol;
-            bArr2[i3 + 3] = kotlin.p163io.encoding.Base64.padSymbol;
+            bArr2[i3 + 2] = kotlin.io.encoding.Base64.padSymbol;
+            bArr2[i3 + 3] = kotlin.io.encoding.Base64.padSymbol;
             return bArr2;
         }
         if (i2 == 2) {
             bArr2[i3] = alphabet[i5 >>> 18];
             bArr2[i3 + 1] = alphabet[(i5 >>> 12) & 63];
             bArr2[i3 + 2] = alphabet[(i5 >>> 6) & 63];
-            bArr2[i3 + 3] = kotlin.p163io.encoding.Base64.padSymbol;
+            bArr2[i3 + 3] = kotlin.io.encoding.Base64.padSymbol;
             return bArr2;
         }
         if (i2 != 3) {
@@ -116,7 +113,7 @@ public class Base64 {
             byteBuffer.get(bArr, 0, iMin);
             encode3to4(bArr2, bArr, iMin, 0);
             for (int i = 0; i < 4; i++) {
-                charBuffer.put((char) (bArr2[i] & 255));
+                charBuffer.put((char) (bArr2[i] & UByte.MAX_VALUE));
             }
         }
     }
@@ -204,7 +201,7 @@ public class Base64 {
                     } catch (Exception unused8) {
                     }
                     try {
-                        return new String(byteArrayOutputStream.toByteArray(), CharEncoding.US_ASCII);
+                        return new String(byteArrayOutputStream.toByteArray(), "US-ASCII");
                     } catch (UnsupportedEncodingException unused9) {
                         return new String(byteArrayOutputStream.toByteArray());
                     }
@@ -265,7 +262,7 @@ public class Base64 {
     public static String encodeBytes(byte[] bArr, int i, int i2, int i3) throws Throwable {
         byte[] bArrEncodeBytesToBytes = encodeBytesToBytes(bArr, i, i2, i3);
         try {
-            return new String(bArrEncodeBytesToBytes, CharEncoding.US_ASCII);
+            return new String(bArrEncodeBytesToBytes, "US-ASCII");
         } catch (UnsupportedEncodingException unused) {
             return new String(bArrEncodeBytesToBytes);
         }
@@ -435,17 +432,17 @@ public class Base64 {
         byte[] decodabet = getDecodabet(i3);
         byte b = bArr[i + 2];
         if (b == 61) {
-            bArr2[i2] = (byte) ((((decodabet[bArr[i + 1]] & 255) << 12) | ((decodabet[bArr[i]] & 255) << 18)) >>> 16);
+            bArr2[i2] = (byte) ((((decodabet[bArr[i + 1]] & UByte.MAX_VALUE) << 12) | ((decodabet[bArr[i]] & UByte.MAX_VALUE) << 18)) >>> 16);
             return 1;
         }
         byte b2 = bArr[i4];
         if (b2 == 61) {
-            int i6 = ((decodabet[bArr[i + 1]] & 255) << 12) | ((decodabet[bArr[i]] & 255) << 18) | ((decodabet[b] & 255) << 6);
+            int i6 = ((decodabet[bArr[i + 1]] & UByte.MAX_VALUE) << 12) | ((decodabet[bArr[i]] & UByte.MAX_VALUE) << 18) | ((decodabet[b] & UByte.MAX_VALUE) << 6);
             bArr2[i2] = (byte) (i6 >>> 16);
             bArr2[i2 + 1] = (byte) (i6 >>> 8);
             return 2;
         }
-        int i7 = ((decodabet[bArr[i + 1]] & 255) << 12) | ((decodabet[bArr[i]] & 255) << 18) | ((decodabet[b] & 255) << 6) | (decodabet[b2] & 255);
+        int i7 = ((decodabet[bArr[i + 1]] & UByte.MAX_VALUE) << 12) | ((decodabet[bArr[i]] & UByte.MAX_VALUE) << 18) | ((decodabet[b] & UByte.MAX_VALUE) << 6) | (decodabet[b2] & UByte.MAX_VALUE);
         bArr2[i2] = (byte) (i7 >> 16);
         bArr2[i2 + 1] = (byte) (i7 >> 8);
         bArr2[i5] = (byte) i7;
@@ -477,9 +474,9 @@ public class Base64 {
         int iDecode4to3 = 0;
         while (i < i4) {
             byte b = bArr[i];
-            byte b2 = decodabet[b & 255];
+            byte b2 = decodabet[b & UByte.MAX_VALUE];
             if (b2 < -5) {
-                throw new IOException(String.format("Bad Base64 input character decimal %d in array position %d", Integer.valueOf(bArr[i] & 255), Integer.valueOf(i)));
+                throw new IOException(String.format("Bad Base64 input character decimal %d in array position %d", Integer.valueOf(bArr[i] & UByte.MAX_VALUE), Integer.valueOf(i)));
             }
             if (b2 >= -1) {
                 int i6 = i5 + 1;
@@ -506,28 +503,25 @@ public class Base64 {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r3v0, types: [int] */
     /* JADX WARN: Type inference failed for: r3v13 */
     /* JADX WARN: Type inference failed for: r3v14 */
-    /* JADX WARN: Type inference failed for: r3v3 */
-    /* JADX WARN: Type inference failed for: r3v6, types: [java.io.ByteArrayInputStream] */
     /* JADX WARN: Type inference failed for: r3v7 */
     public static byte[] decode(String str, int i) throws Throwable {
         byte[] bytes;
-        ?? length;
+        ByteArrayInputStream length;
         ByteArrayInputStream byteArrayInputStream;
         GZIPInputStream gZIPInputStream;
         if (str == null) {
             throw new NullPointerException("Input string was null.");
         }
         try {
-            bytes = str.getBytes(CharEncoding.US_ASCII);
+            bytes = str.getBytes("US-ASCII");
         } catch (UnsupportedEncodingException unused) {
             bytes = str.getBytes();
         }
         byte[] bArrDecode = decode(bytes, 0, bytes.length, i);
         boolean z = (i & 4) != 0;
-        if (bArrDecode != null && (length = bArrDecode.length) >= 4 && !z && 35615 == ((bArrDecode[0] & 255) | ((bArrDecode[1] << 8) & MotionEventCompat.ACTION_POINTER_INDEX_MASK))) {
+        if (bArrDecode != null && (length = bArrDecode.length) >= 4 && !z && 35615 == ((bArrDecode[0] & UByte.MAX_VALUE) | ((bArrDecode[1] << 8) & 65280))) {
             byte[] bArr = new byte[2048];
             ByteArrayOutputStream byteArrayOutputStream = null;
             try {
@@ -597,16 +591,16 @@ public class Base64 {
                         byteArrayInputStream = null;
                         gZIPInputStream = null;
                     }
-                } catch (IOException e4) {
-                    e = e4;
-                    byteArrayInputStream = null;
-                    gZIPInputStream = null;
-                } catch (Throwable th5) {
-                    th = th5;
-                    byteArrayInputStream = null;
-                    gZIPInputStream = null;
+                } catch (Exception unused5) {
                 }
-            } catch (Exception unused5) {
+            } catch (IOException e4) {
+                e = e4;
+                byteArrayInputStream = null;
+                gZIPInputStream = null;
+            } catch (Throwable th5) {
+                th = th5;
+                byteArrayInputStream = null;
+                gZIPInputStream = null;
             }
             try {
                 gZIPInputStream.close();
@@ -683,17 +677,17 @@ public class Base64 {
                         throw th;
                     }
                 }
-            } catch (IOException e3) {
-                throw e3;
-            } catch (ClassNotFoundException e4) {
-                throw e4;
             } catch (Throwable th2) {
                 th = th2;
-                r3 = 0;
+                r3 = classLoader;
             }
+        } catch (IOException e3) {
+            throw e3;
+        } catch (ClassNotFoundException e4) {
+            throw e4;
         } catch (Throwable th3) {
             th = th3;
-            r3 = classLoader;
+            r3 = 0;
         }
     }
 
@@ -721,11 +715,11 @@ public class Base64 {
                     }
                     throw th;
                 }
-            } catch (IOException e2) {
-                throw e2;
+            } catch (Throwable th2) {
+                th = th2;
             }
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (IOException e2) {
+            throw e2;
         }
     }
 
@@ -735,7 +729,7 @@ public class Base64 {
             try {
                 OutputStream outputStream2 = new OutputStream(new FileOutputStream(str2), 0);
                 try {
-                    outputStream2.write(str.getBytes(CharEncoding.US_ASCII));
+                    outputStream2.write(str.getBytes("US-ASCII"));
                     try {
                         outputStream2.close();
                     } catch (Exception unused) {
@@ -750,11 +744,11 @@ public class Base64 {
                     }
                     throw th;
                 }
-            } catch (Throwable th2) {
-                th = th2;
+            } catch (IOException e2) {
+                throw e2;
             }
-        } catch (IOException e2) {
-            throw e2;
+        } catch (Throwable th2) {
+            th = th2;
         }
     }
 
@@ -771,7 +765,7 @@ public class Base64 {
                 int i = 0;
                 while (true) {
                     try {
-                        int i2 = inputStream2.read(bArr, i, 4096);
+                        int i2 = inputStream2.read(bArr, i, ConstantsKt.DEFAULT_BLOCK_SIZE);
                         if (i2 < 0) {
                             break;
                         }
@@ -795,11 +789,11 @@ public class Base64 {
                 } catch (Exception unused2) {
                 }
                 return bArr2;
-            } catch (IOException e2) {
-                throw e2;
+            } catch (Throwable th2) {
+                th = th2;
             }
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (IOException e2) {
+            throw e2;
         }
     }
 
@@ -812,7 +806,7 @@ public class Base64 {
             int i = 0;
             while (true) {
                 try {
-                    int i2 = inputStream2.read(bArr, i, 4096);
+                    int i2 = inputStream2.read(bArr, i, ConstantsKt.DEFAULT_BLOCK_SIZE);
                     if (i2 < 0) {
                         break;
                     }
@@ -830,7 +824,7 @@ public class Base64 {
                     throw th;
                 }
             }
-            String str2 = new String(bArr, 0, i, CharEncoding.US_ASCII);
+            String str2 = new String(bArr, 0, i, "US-ASCII");
             try {
                 inputStream2.close();
             } catch (Exception unused2) {
@@ -848,7 +842,7 @@ public class Base64 {
             try {
                 BufferedOutputStream bufferedOutputStream2 = new BufferedOutputStream(new FileOutputStream(str2));
                 try {
-                    bufferedOutputStream2.write(strEncodeFromFile.getBytes(CharEncoding.US_ASCII));
+                    bufferedOutputStream2.write(strEncodeFromFile.getBytes("US-ASCII"));
                     try {
                         bufferedOutputStream2.close();
                     } catch (Exception unused) {
@@ -863,11 +857,11 @@ public class Base64 {
                     }
                     throw th;
                 }
-            } catch (IOException e2) {
-                throw e2;
+            } catch (Throwable th2) {
+                th = th2;
             }
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (IOException e2) {
+            throw e2;
         }
     }
 
@@ -893,11 +887,11 @@ public class Base64 {
                     }
                     throw th;
                 }
-            } catch (IOException e2) {
-                throw e2;
+            } catch (Throwable th2) {
+                th = th2;
             }
-        } catch (Throwable th2) {
-            th = th2;
+        } catch (IOException e2) {
+            throw e2;
         }
     }
 
@@ -994,7 +988,7 @@ public class Base64 {
                 if (i7 >= this.bufferLength) {
                     this.position = -1;
                 }
-                return b & 255;
+                return b & UByte.MAX_VALUE;
             }
             throw new IOException("Error in Base64 code reading stream.");
         }
@@ -1016,9 +1010,7 @@ public class Base64 {
     }
 
     public static class OutputStream extends FilterOutputStream {
-
-        /* JADX INFO: renamed from: b4 */
-        private byte[] f3797b4;
+        private byte[] b4;
         private boolean breakLines;
         private byte[] buffer;
         private int bufferLength;
@@ -1044,7 +1036,7 @@ public class Base64 {
             this.position = 0;
             this.lineLength = 0;
             this.suspendEncoding = false;
-            this.f3797b4 = new byte[4];
+            this.b4 = new byte[4];
             this.options = i;
             this.decodabet = Base64.getDecodabet(i);
         }
@@ -1063,7 +1055,7 @@ public class Base64 {
                 bArr[i2] = (byte) i;
                 int i4 = this.bufferLength;
                 if (i3 >= i4) {
-                    ((FilterOutputStream) this).out.write(Base64.encode3to4(this.f3797b4, bArr, i4, this.options));
+                    ((FilterOutputStream) this).out.write(Base64.encode3to4(this.b4, bArr, i4, this.options));
                     int i5 = this.lineLength + 4;
                     this.lineLength = i5;
                     if (this.breakLines && i5 >= 76) {
@@ -1088,7 +1080,7 @@ public class Base64 {
             this.position = i7;
             bArr2[i6] = (byte) i;
             if (i7 >= this.bufferLength) {
-                ((FilterOutputStream) this).out.write(this.f3797b4, 0, Base64.decode4to3(bArr2, 0, this.f3797b4, 0, this.options));
+                ((FilterOutputStream) this).out.write(this.b4, 0, Base64.decode4to3(bArr2, 0, this.b4, 0, this.options));
                 this.position = 0;
             }
         }
@@ -1108,7 +1100,7 @@ public class Base64 {
             int i = this.position;
             if (i > 0) {
                 if (this.encode) {
-                    ((FilterOutputStream) this).out.write(Base64.encode3to4(this.f3797b4, this.buffer, i, this.options));
+                    ((FilterOutputStream) this).out.write(Base64.encode3to4(this.b4, this.buffer, i, this.options));
                     this.position = 0;
                     return;
                 }

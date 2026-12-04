@@ -6,13 +6,12 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes7.dex */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\disney-parks-research\dlp-dex\classes5.dex */
 public final class Invocation {
     private final List arguments;
     private final Method method;
 
-    /* JADX INFO: renamed from: of */
-    public static Invocation m2148of(Method method, List<?> list) {
+    public static Invocation of(Method method, List<?> list) {
         Objects.requireNonNull(method, "method == null");
         Objects.requireNonNull(list, "arguments == null");
         return new Invocation(method, new ArrayList(list));
